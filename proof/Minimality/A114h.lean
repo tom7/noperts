@@ -61,7 +61,7 @@ theorem lex0164_gen (c : WCtx x F s t) (hn : 0 < nB3 F) (h8 : 0 < ⟪F.N 8, bv F
 /-! ## Part 1: pure-real facts -/
 
 /-- `m v0 <= lam (v0 - lam)` from `m u θ <= Q <= lam (θ - lam)` and `lam u = v0 (u - η)` (so `m <= lam η / u`) -/
-theorem mv0_114h {m u v0 lam θ Q : ℝ} (hu : 1 < u) (hv0 : 0 < v0) (hθ0 : 0 < θ) (hθ1 : θ < 1)
+private theorem mv0_114h {m u v0 lam θ Q : ℝ} (hu : 1 < u) (hv0 : 0 < v0) (hθ0 : 0 < θ) (hθ1 : θ < 1)
     (hQmu : m * u * θ ≤ Q) (hQ : Q ≤ lam * (θ - lam))
     (e1 : lam * u = v0 * (u - (1 - lam))) : m * v0 ≤ lam * (v0 - lam) := by
   have h1 : m * u ≤ lam * (1 - lam) := by
@@ -76,7 +76,7 @@ theorem mv0_114h {m u v0 lam θ Q : ℝ} (hu : 1 < u) (hv0 : 0 < v0) (hθ0 : 0 <
   exact le_of_mul_le_mul_left h5 (by linarith)
 
 /-- `p u = v0 u - m (u - v0)` from `nB3/G3 = 1 - v0/u`, `p = 1 - (nB3/G3)(m+η)` -/
-theorem ep_114h {p m lam u v0 U : ℝ} (hu : 0 < u) (hv0 : v0 * (u - (1 - lam)) = lam * u)
+private theorem ep_114h {p m lam u v0 U : ℝ} (hu : 0 < u) (hv0 : v0 * (u - (1 - lam)) = lam * u)
     (hU : U = 1 - v0 / u) (hp : p = 1 - U * (m + 1 - lam)) : p * u = v0 * u - m * (u - v0) := by
   have := A114c.p_eq_v0_114c hu.ne' hv0 hU hp
   rw [this, hU]; field_simp

@@ -54,11 +54,11 @@ def IsDepthSeparatedPair {k : ℕ} (p : ZMod k → ℝ²) (z : ZMod k → ℝ) (
       ((∀ s : ℕ, 0 < s → s ≤ (a - c).val → z (c + s) < z c) ∧
         ∀ s : ℕ, (a - c).val < s → s < k → z c < z (c + s)))
 
-theorem cross2_outNormal_left (x y w : ℝ²) : cross2 (outNormal x y) w = ⟪w, y - x⟫ := by
+private theorem cross2_outNormal_left (x y w : ℝ²) : cross2 (outNormal x y) w = ⟪w, y - x⟫ := by
   simp [outNormal, cross2, PiLp.inner_apply, Fin.sum_univ_two]; ring
 
 /-- Nondecreasing steps between two values that do not increase are zero. -/
-theorem step_eq_zero_of_nonneg {w : ℕ → ℝ} {i j : ℕ} (h : ∀ s, i ≤ s → s < j → 0 ≤ w (s + 1) - w s)
+private theorem step_eq_zero_of_nonneg {w : ℕ → ℝ} {i j : ℕ} (h : ∀ s, i ≤ s → s < j → 0 ≤ w (s + 1) - w s)
     (hji : w j ≤ w i) : ∀ s, i ≤ s → s < j → w (s + 1) - w s = 0 := by
   have mono : ∀ s t, i ≤ s → s ≤ t → t ≤ j → w s ≤ w t := by
     intro s t hs hst htj
@@ -134,7 +134,7 @@ end IsCcwPolygon
 
 /-- **Theorem 8.10, core (one orientation).**  The chain from `c` to `a` lies
 above `z c`, the chain from `a + 1` back to `c` below. -/
-theorem forces_parallel_of_depthSeparated_aux {k : ℕ} [NeZero k] {p : ZMod k → ℝ²}
+private theorem forces_parallel_of_depthSeparated_aux {k : ℕ} [NeZero k] {p : ZMod k → ℝ²}
     {z : ZMod k → ℝ} (hp : IsCcwPolygon p) {a c : ZMod k}
     (hc : -outNormal (p a) (p (a + 1)) ∈ normalConeAt (convexHull ℝ (Set.range p)) (p c))
     (hA : ∀ s : ℕ, 0 < s → s ≤ (a - c).val → z c < z (c + s))
@@ -313,7 +313,7 @@ theorem exists_firstOrderInward_of_depthSeparated (V : Finset ℝ³) {k : ℕ} [
 
 /-- **Theorem 8.10 at a rotated view.**  The points are given before rotating
 by `R`. -/
-theorem exists_firstOrderInward_image_of_depthSeparated (V : Finset ℝ³)
+private theorem exists_firstOrderInward_image_of_depthSeparated (V : Finset ℝ³)
     (R : Matrix (Fin 3) (Fin 3) ℝ) {k : ℕ} [NeZero k] (x : ZMod k → ℝ³) (hxV : ∀ i, x i ∈ V)
     (hp : IsCcwPolygon (fun i => proj_xy (R.toEuclideanLin (x i))))
     (hin : ∀ v ∈ V, (∀ i, v ≠ x i) → proj_xy (R.toEuclideanLin v) ∈

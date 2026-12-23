@@ -28,7 +28,7 @@ open scoped RealInnerProductSpace Matrix
 open Module
 
 /-- Affine images of collinear sets are collinear. -/
-theorem collinear_image_affine {E F : Type*} [AddCommGroup E] [Module ℝ E] [AddCommGroup F]
+private theorem collinear_image_affine {E F : Type*} [AddCommGroup E] [Module ℝ E] [AddCommGroup F]
     [Module ℝ F] (f : E →ᵃ[ℝ] F) {s : Set E} (h : Collinear ℝ s) : Collinear ℝ (f '' s) := by
   rw [collinear_iff_exists_forall_eq_smul_vadd] at h ⊢
   obtain ⟨p₀, v, hv⟩ := h
@@ -39,7 +39,7 @@ theorem collinear_image_affine {E F : Type*} [AddCommGroup E] [Module ℝ E] [Ad
 
 /-- A set of points of the plane, not all on one line, has a convex hull with
 nonempty interior. -/
-theorem interior_convexHull_nonempty_of_not_collinear {S : Set ℝ²} (h : ¬ Collinear ℝ S) :
+private theorem interior_convexHull_nonempty_of_not_collinear {S : Set ℝ²} (h : ¬ Collinear ℝ S) :
     (interior (convexHull ℝ S)).Nonempty := by
   rw [interior_convexHull_nonempty_iff_affineSpan_eq_top]
   have hne : S.Nonempty := by
@@ -55,7 +55,7 @@ theorem interior_convexHull_nonempty_of_not_collinear {S : Set ℝ²} (h : ¬ Co
 
 /-- The convex hull of a set of points of the plane lying on one line has empty
 interior. -/
-theorem interior_convexHull_eq_empty_of_collinear {S : Set ℝ²} (h : Collinear ℝ S) :
+private theorem interior_convexHull_eq_empty_of_collinear {S : Set ℝ²} (h : Collinear ℝ S) :
     interior (convexHull ℝ S) = ∅ := by
   rw [Set.eq_empty_iff_forall_notMem]
   intro x hx
@@ -71,7 +71,7 @@ a unit direction `(c, s)` and a unit vector `u` such that the segment
 `{o + ⟪(c, s), q⟫ u | q ∈ P}`, for a suitable offset `o`, lies in the interior
 of `P`: the width of `P` in direction `(c, s)` is less than the diameter of
 `P`, so a shrunk copy of a diameter chord fits inside. -/
-theorem exists_short_shadow (W : Finset ℝ²) (hW : ¬ Collinear ℝ (W : Set ℝ²)) :
+private theorem exists_short_shadow (W : Finset ℝ²) (hW : ¬ Collinear ℝ (W : Set ℝ²)) :
     ∃ c s : ℝ, c ^ 2 + s ^ 2 = 1 ∧ ∃ u : ℝ², u 0 ^ 2 + u 1 ^ 2 = 1 ∧ ∃ o : ℝ²,
       ∀ q ∈ convexHull ℝ (W : Set ℝ²),
         o + (c * q 0 + s * q 1) • u ∈ interior (convexHull ℝ (W : Set ℝ²)) := by

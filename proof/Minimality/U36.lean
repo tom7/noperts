@@ -46,7 +46,7 @@ theorem n1_eq (F : S0xFac 9 s0x_S24 x) :
   linear_combination e
 
 /-- `016` lex UP at `(b, x0 - x2)` for `q ≤ 1`. -/
-theorem n1_lex (F : S0xFac 9 s0x_S24 x) (hq : oblX2 x 3 ≤ 1) :
+private theorem n1_lex (F : S0xFac 9 s0x_S24 x) (hq : oblX2 x 3 ≤ 1) :
     LexPos3 ⟪F.N 1, x 3 - x 2⟫ ⟪F.N 1, x 0 - x 2⟫ ⟪F.N 1, (0 : ℝ³)⟫ := by
   have h2 := F.neg 1 2 (by decide)
   rcases hq.lt_or_eq with hq | hq
@@ -70,7 +70,7 @@ theorem n5_neg (F : S0xFac 9 s0x_S24 x) : ⟪F.N 5, x 3 - x 2⟫ < 0 := by
   rw [nb_eq, F.zero 5 2 (by decide)]; linarith [F.neg 5 3 (by decide)]
 
 /-- `235`, `236` (`t = 6, 7`): edge-on at `b`, DOWN at the tilt `x0 - x2`. -/
-theorem nEdge_lex (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (h2 : 2 ∈ s0x_S24 t) (h3 : 3 ∈ s0x_S24 t)
+private theorem nEdge_lex (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (h2 : 2 ∈ s0x_S24 t) (h3 : 3 ∈ s0x_S24 t)
     (h0 : 0 ∉ s0x_S24 t) :
     LexPos3 (-⟪F.N t, x 3 - x 2⟫) (-⟪F.N t, x 0 - x 2⟫) (-⟪F.N t, (0 : ℝ³)⟫) := by
   right

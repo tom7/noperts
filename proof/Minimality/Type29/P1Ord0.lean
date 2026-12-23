@@ -61,7 +61,7 @@ private lemma kappa_gap_id0 (a b h c e k : ℝ) :
   ring
 
 /-- Case A of `exchange2` is impossible at `q = 0`. -/
-theorem caseA0_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
+private theorem caseA0_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
     (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (hs1 : 1 < s) (hq0 : a * (1 - k) = c * (1 - h)) (hk1 : k < 1) (hhk : h < k) (hha : h < a)

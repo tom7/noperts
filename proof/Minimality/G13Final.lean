@@ -32,7 +32,7 @@ variable {x : Fin 7 → ℝ³}
 
 /-! ### 1. Claim 1a (all `b1` points, no `Fail`/`Tie` needed): `h3 < 1 ∧ h3 < h4` -/
 
-theorem h3h34_core (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem h3h34_core (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hR : ¬ IsRupert (univ.image x)) (hb : G13b1 x F) : h012 x 3 < 1 ∧ h012 x 3 < h012 x 4 := by
   have hch := chamber24_of_hole hCR
   have hCR' := hCR
@@ -122,7 +122,7 @@ theorem r_gt_c_pure {c r h3 h4 : ℝ} (hc : 0 < c) (hr : 0 < r) (h31 : h3 < 1) (
   nlinarith [mul_pos hc (sub_pos.mpr h34), mul_nonneg (sub_nonneg.mpr h) (sub_pos.mpr h4lt).le]
 
 /-- Frame form: on `b1` (and `¬ IsRupert`), `h4 < 1` and `c < r`. -/
-theorem r_gt_c_of_b1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem r_gt_c_of_b1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hR : ¬ IsRupert (univ.image x)) (hb : G13b1 x F) :
     h012 x 4 < 1 ∧ Yf x 4 2 < Yf x 3 2 := by
   obtain ⟨h31, h34⟩ := h3h34_core F hCR hR hb
@@ -148,7 +148,7 @@ theorem r_gt_c_of_b1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain 
 /-! ### 4. NoTwoMax5 -/
 
 /-- Case I of A371 sec. 1 without the hypothesis `W3 ≤ W2` (needs `c ≤ r`). -/
-theorem caseI_pure {a b c d e f p q r s t o4 o5 W0 W2 W6 : ℝ}
+private theorem caseI_pure {a b c d e f p q r s t o4 o5 W0 W2 W6 : ℝ}
     (ht : 0 < t) (hb : 0 < b) (hc0 : 0 < c) (hf : 0 < f) (ho4 : 0 < o4)
     (e4 : a + c - o4 * b = 1) (e5 : d + e - o5 * f = 1)
     (hp : p = 1 + s * (a - 1) + t * (d - 1)) (hq : q = s * b + t * e) (hr : r = s * c + t * f)
@@ -181,7 +181,7 @@ theorem caseI_pure {a b c d e f p q r s t o4 o5 W0 W2 W6 : ℝ}
     linarith
 
 /-- **A372 conjunct 2, pure.** -/
-theorem twoMax_pure {d e f p q r o4 W0 W2 W6 : ℝ} (hf : 0 < f) (ho4 : 0 < o4) (hfr : f ≤ r)
+private theorem twoMax_pure {d e f p q r o4 W0 W2 W6 : ℝ} (hf : 0 < f) (ho4 : 0 < o4) (hfr : f ≤ r)
     (hΔ : 0 < d * r - p * f)
     (hS : o4 * (f * (q - 1) - r * (e - 1)) + (d * r - p * f) ≤ 0)
     (hF2 : W0 < W2) (hu : 0 < o4 * W0 + W2)
@@ -207,7 +207,7 @@ theorem twoMax_pure {d e f p q r o4 W0 W2 W6 : ℝ} (hf : 0 < f) (ho4 : 0 < o4) 
 
 /-! ### 5. Frame forms -/
 
-theorem viewA_basic (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem viewA_basic (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hb : G13b1 x F) :
     ⟪x 0 - x 1, uViewA x⟫ < ⟪x 2 - x 1, uViewA x⟫ ∧
       0 < omega4 x * ⟪x 0 - x 1, uViewA x⟫ + ⟪x 2 - x 1, uViewA x⟫ := by
@@ -231,12 +231,12 @@ theorem viewA_basic (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x
   have h2 : ⟪x 0 - x 2, uViewA x⟫ < 0 := hF2
   linarith
 
-theorem zA_le_iff (x : Fin 7 → ℝ³) (i j : Fin 7) :
+private theorem zA_le_iff (x : Fin 7 → ℝ³) (i j : Fin 7) :
     zA x i ≤ zA x j ↔ ⟪x i - x 1, uViewA x⟫ ≤ ⟪x j - x 1, uViewA x⟫ := by
   unfold zA; rw [inner_sub_left, inner_sub_left]; constructor <;> intro h <;> linarith
 
 /-- Conjunct 1 core: with `c ≤ r`, `¬ (zA3 ≤ zA4 ∧ zA0 ≤ zA4)`. -/
-theorem noAlt34_of_b1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem noAlt34_of_b1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hb : G13b1 x F) (hrc : Yf x 4 2 ≤ Yf x 3 2) :
     ¬ (zA x 3 ≤ zA x 4 ∧ zA x 0 ≤ zA x 4) := by
   obtain ⟨hF2', hu⟩ := viewA_basic F hCR hb
@@ -255,7 +255,7 @@ theorem noAlt34_of_b1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain
     (W2 := ⟪x 2 - x 1, uViewA x⟫) (W6 := ⟪x 6 - x 1, uViewA x⟫) ht hcR.pb4 hcR.pc4 hcR.pc5
     hcR.po4 hcR.e4 hcR.e5 hp hcR.qb hcR.qc hcR.l046_5 hcR.l025_4 hrc hF2' hu ⟨g2, g3⟩
 
-theorem noTwoMax1_of_b1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem noTwoMax1_of_b1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hR : ¬ IsRupert (univ.image x)) (hb : G13b1 x F) :
     ¬ LPA x (x 4 - x 0) ∨ ¬ LPA x (x 4 - x 3) := by
   by_contra hcon
@@ -268,7 +268,7 @@ theorem noTwoMax1_of_b1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDoma
   · have := LPv_nonneg l0
     unfold zA; rw [inner_sub_left] at this; linarith
 
-theorem noTwoMax2_of_b1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem noTwoMax2_of_b1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hb : G13b1 x F) (hN6 : LPA x (-F.N 6)) :
     ¬ LPA x (x 2 - x 5) ∨ ¬ LPA x (x 3 - x 5) := by
   by_contra hcon
@@ -313,7 +313,7 @@ theorem noTwoMax2_of_b1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDoma
     (by linarith) hS hF2' hu g2 g3
 
 /-- **`G13NoTwoMax5Hyp` on every `b1` point** (`CoreRestDomain`, `¬ IsRupert`). -/
-theorem g13NoTwoMax5_of_b1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem g13NoTwoMax5_of_b1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hR : ¬ IsRupert (univ.image x)) (hb : G13b1 x F) : G13NoTwoMax5Hyp x F := by
   intro hN6
   refine ⟨?_, noTwoMax2_of_b1 F hCR hb hN6⟩
@@ -322,7 +322,7 @@ theorem g13NoTwoMax5_of_b1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestD
   · exact Or.inr (Or.inr h)
 
 /-- Weak NoAlt on every `b1` point. -/
-theorem g13WeakNoAlt_of_b1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem g13WeakNoAlt_of_b1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hR : ¬ IsRupert (univ.image x)) (hb : G13b1 x F) : G13WeakNoAlt x := by
   have hc := g13TieC_core F hCR hR hb
   have hrc := (r_gt_c_of_b1 F hCR hR hb).2

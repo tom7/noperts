@@ -55,7 +55,7 @@ abbrev rfE26P : List (List ViewGen.RimAtom) :=
     [(1, 4, 0, .neg)], [(2, 0, 0, .neg)], [(2, 3, 0, .neg)], [(2, 4, 0, .neg)], [(4, 0, 1, .pos), (4, 3, 1, .pos)]]
 
 /-- The certificate: rim `0 1 2 3 4`, `0345` up at level 1 as a fact, every other facet sign by membership. -/
-theorem e26P_ok : ViewGen.viewOK levE26P rimEM UEM DnEM [(3, 0, .pos)] rfE26P [] [] = true := by decide
+private theorem e26P_ok : ViewGen.viewOK levE26P rimEM UEM DnEM [(3, 0, .pos)] rfE26P [] [] = true := by decide
 
 /-- Negative control: without the level-2 clause the rim is not certified (`4` could be a valley). -/
 example : ViewGen.viewOK levE26P rimEM UEM DnEM [(3, 0, .pos)]
@@ -69,7 +69,7 @@ example : ViewGen.viewOK levE26P rimEM UEM DnEM [(3, 0, .pos)]
 
 /-- **Two vectors orthogonal to `u, v` are parallel** (inner-product form, named lemma "E26Ppar"):
 `|d|² ⟪N, z⟫ = ⟪z, d⟫ ⟪N, d⟫` for every `z`, when `d, N ⊥ u, v` and `u, v` are independent (Gram `G > 0`). -/
-theorem e26p_par (u v d N z : ℝ³) (hdu : ⟪d, u⟫ = 0) (hdv : ⟪d, v⟫ = 0) (hNu : ⟪N, u⟫ = 0) (hNv : ⟪N, v⟫ = 0)
+private theorem e26p_par (u v d N z : ℝ³) (hdu : ⟪d, u⟫ = 0) (hdv : ⟪d, v⟫ = 0) (hNu : ⟪N, u⟫ = 0) (hNv : ⟪N, v⟫ = 0)
     (hG : 0 < ⟪u, u⟫ * ⟪v, v⟫ - ⟪u, v⟫ ^ 2) : ⟪d, d⟫ * ⟪N, z⟫ = ⟪z, d⟫ * ⟪N, d⟫ := by
   have g1 := Q45.gram_decomp u v z N
   have g2 := Q45.gram_decomp u v z d
@@ -89,7 +89,7 @@ theorem e26p_par (u v d N z : ℝ³) (hdu : ⟪d, u⟫ = 0) (hdv : ⟪d, v⟫ = 
 /-- **The level-2 letter of the edge-`26` view** (named lemma "E26Plev2"): on `TBs1`, `D = 0`, `τ > 0`,
 `⟪e4, x 2 - x 0⟫ < 0` or `⟪e5, x 2 - x 0⟫ > 0`.  The plane coordinates `p < 0 < q` of `x 2 - x 0` come from the
 facets `025` and `046` (signs of `det3` products via `ie26_par`), then `|p e4 + q e5|² > 0`. -/
-theorem e26p_lev2 (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusBs1 x) (hD0 : ⟪x 2 - x 6, x 4 - x 0⟫ = 0)
+private theorem e26p_lev2 (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusBs1 x) (hD0 : ⟪x 2 - x 6, x 4 - x 0⟫ = 0)
     (htau : 0 < ⟪x 0 - x 1, x 2 - x 6⟫) : ⟪x 4 - x 0, x 2 - x 0⟫ < 0 ∨ 0 < ⟪x 5 - x 0, x 2 - x 0⟫ := by
   have h3d : 0 < ⟪F.N 3, x 2 - x 6⟫ := by
     rw [real_inner_comm]; exact (pos_iff_pos_of_mul_pos (ie26_par F hT hD0 htau.ne')).1 htau
@@ -259,7 +259,7 @@ abbrev rfE26Q : List (List ViewGen.RimAtom) :=
     [(1, 4, 0, .neg)], [(2, 0, 0, .neg)], [(2, 3, 0, .neg)], [(2, 4, 0, .neg)]]
 
 /-- The certificate on `D > 0` (no level-2 rim letter: the tied top pair `3 4` is adjacent on the rim). -/
-theorem e26Q_ok : ViewGen.viewOK levE26P rimEM UEM DnEM [(3, 0, .pos)] rfE26Q [] [] = true := by decide
+private theorem e26Q_ok : ViewGen.viewOK levE26P rimEM UEM DnEM [(3, 0, .pos)] rfE26Q [] [] = true := by decide
 
 /-- Negative control: without `2` below `0` the `D > 0` rim is not certified. -/
 example : ViewGen.viewOK levE26P rimEM UEM DnEM [(3, 0, .pos)]
@@ -270,7 +270,7 @@ example : ViewGen.viewOK levE26P rimEM UEM DnEM [(3, 0, .pos)]
 are orthogonal to `e5`, so `G' d = α' N3 + β' N025` (`G' > 0` the Gram determinant of `N3, N025`); `D ≥ 0` gives
 `β' ≤ 0` (evaluate at `e4`), `τ > 0` gives `α' > 0` (at `x 1 - x 0`), then `⟪N3, d⟫ > 0` (at `d`) and
 `⟪x 2 - x 0, d⟫ < 0` (at `x 2 - x 0`, where `N025` vanishes). -/
-theorem e26q_dep (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusBs1 x) (hD : 0 ≤ ⟪x 2 - x 6, x 4 - x 0⟫)
+private theorem e26q_dep (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusBs1 x) (hD : 0 ≤ ⟪x 2 - x 6, x 4 - x 0⟫)
     (htau : 0 < ⟪x 0 - x 1, x 2 - x 6⟫) :
     0 < ⟪F.N 3, x 2 - x 6⟫ ∧ ⟪x 2 - x 0, x 2 - x 6⟫ < 0 := by
   set d := x 2 - x 6
@@ -401,7 +401,7 @@ def E26M27Fail (F : S0xFac 9 s0x_S24 x) : Prop :=
   E26M23Fail F ∧ ⟪x 0 - x 1, x 2 - x 6⟫ ≤ 0
 
 /-- **Off every lex cell an `E26M23Fail` point on `s = 1` (`TBs1`) is in `E26M27Fail`.** -/
-theorem e26M27Fail_of (F : S0xFac 9 s0x_S24 x) {t : ℝ} (ht : 0 < t)
+private theorem e26M27Fail_of (F : S0xFac 9 s0x_S24 x) {t : ℝ} (ht : 0 < t)
     (hdec : x 3 - x 0 = (1 : ℝ) • (x 4 - x 0) + t • (x 5 - x 0)) (hT : Q45TieLocusBs1 x) (hF : E26M23Fail F)
     (hL : ¬ Gen.LexAny F) : E26M27Fail F :=
   ⟨hF, not_lt.1 fun htau => hL (lexAny_of_e26Edge F ht hdec hT hF.1.1.1.1.1 htau)⟩
@@ -416,7 +416,7 @@ def E26M27Res (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop :=
 
 /-- **`E26M23Res` off every lex cell is in `E26M27Res`** (the decomposition of `x 3` gives `s = 1` / `t = 1`
 in the form `lexAny_of_e26Edge` needs, on both sides). -/
-theorem e26M27Res_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
+private theorem e26M27Res_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (h : E26M23Res F s t) (hL : ¬ Gen.LexAny F) :
     E26M27Res F s t := by
   refine ⟨fun hs1 hT hB => e26M27Fail_of F ht (by rw [hd, hs1]) hT (h.1 hs1 hT hB) hL,

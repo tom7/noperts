@@ -57,11 +57,11 @@ theorem k0asm_be_t1 (F : S0xFac 9 s0x_S24 x)
     · linarith
 
 -- from h_k0asm_be_tlt1_1.lean
-theorem k0asm_be_tlt1_id : k0c2 x - k0DK x = oblX0 x 4 := by
+private theorem k0asm_be_tlt1_id : k0c2 x - k0DK x = oblX0 x 4 := by
   unfold k0c2 k0DK
   ring
 
-theorem k0asm_be_tlt1_ge (F : S0xFac 9 s0x_S24 x)
+private theorem k0asm_be_tlt1_ge (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t)
@@ -88,7 +88,7 @@ theorem k0asm_be_tlt1 (F : S0xFac 9 s0x_S24 x)
   linarith
 
 -- from h_k0asm_ord_W_1.lean
-theorem k0asm_ord_W_prod (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
+private theorem k0asm_ord_W_prod (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     0 < vmAl x ∧ 0 < vmGa x ∧ 0 < vmC x := by
@@ -126,7 +126,7 @@ theorem k0asm_ord_V (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
   nlinarith [h1, h2, e]
 
 -- from h_k0asm_ord_U_1.lean
-theorem k0asm_ord_U_alg {A C ga be al m t : ℝ} (hA : 0 < A) (hga : 0 < ga)
+private theorem k0asm_ord_U_alg {A C ga be al m t : ℝ} (hA : 0 < A) (hga : 0 < ga)
     (hm : 0 < m) (ht1 : 1 < t) (hbe : be < 1) (hal : al = m * be) (hx : A * al ≤ C * ga) :
     m * ((t * be - 1) / ga) * A < (t - 1) * C := by
   rw [hal] at hx
@@ -157,7 +157,7 @@ theorem k0asm_ord_U (F : S0xFac 9 s0x_S24 x)
   exact k0asm_ord_U_alg hA hga (by linarith) ht1 hbe hal hx
 
 -- from h_k0asm_h7_iff_1.lean
-theorem k0asm_h7_iff_neg4 (F : S0xFac 9 s0x_S24 x) : F.f 7 (x 4) < 0 := F.neg 7 4 (by decide)
+private theorem k0asm_h7_iff_neg4 (F : S0xFac 9 s0x_S24 x) : F.f 7 (x 4) < 0 := F.neg 7 4 (by decide)
 
 theorem k0asm_h7_iff (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
@@ -175,7 +175,7 @@ theorem k0asm_h7_iff (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
     nlinarith [mul_pos hk (neg_pos.mpr hn)]
 
 -- from h_k0asm_k7_id_1.lean
-theorem k0asm_k7_id_alg (m t be ga al a4 a5 c2 c6 : ℝ) (hm : 0 < m) (ht : 0 < t) (hal : 0 < al)
+private theorem k0asm_k7_id_alg (m t be ga al a4 a5 c2 c6 : ℝ) (hm : 0 < m) (ht : 0 < t) (hal : 0 < al)
     (hc2 : 0 < c2) (r1 : c2 * al * t = a4 * m) (r2 : c2 * be * t = a4) (r3 : c2 * ga = c6)
     (hc6 : c6 = c2 + a5 - a4) :
     (be + ga - 1) / al * m * a4 = a4 + t * (a5 - a4) := by
@@ -216,7 +216,7 @@ theorem k0asm_k7_id (F : S0xFac 9 s0x_S24 x)
     (k0c2 x) (k0c6 x) hm ht0 hal hc2 r1 r2 r3 hc6
 
 -- from h_k0asm_k7_nonneg_1.lean
-theorem k0asm_k7_nonneg_f7diff (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
+private theorem k0asm_k7_nonneg_f7diff (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     F.f 7 (x 0) - F.f 7 (x 4) = wKap7 x * F.f 7 (x 4) := by
   have hal := vm_alpha_pos F hc hRA hdec
@@ -237,7 +237,7 @@ theorem k0asm_k7_nonneg_alm (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hkJ : det3 (x 
   apply mul_left_cancel₀ hne
   linear_combination wr1 - (s + t - 1) * wr2
 
-theorem k0asm_k7_nonneg_key (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem k0asm_k7_nonneg_key (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t)
     (hne : k0c2 x * t ≠ 0)

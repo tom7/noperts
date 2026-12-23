@@ -33,13 +33,13 @@ theorem alg_B3 {p q r m B0 B2 B6 : ℝ} (hp : 0 < p) (hr : 1 < r) (hm : p + q �
   nlinarith [mul_pos (sub_pos.2 hr) hW, mul_nonneg hp.le (sub_nonneg.2 hB),
     mul_nonneg (sub_nonneg.2 hm) (neg_nonneg.2 hB2)]
 
-theorem alg_B5 {d e f m B0 B2 B6 : ℝ} (hd : 0 < d) (hf : 0 < f) (hm : d + e - 1 = m * f)
+private theorem alg_B5 {d e f m B0 B2 B6 : ℝ} (hd : 0 < d) (hf : 0 < f) (hm : d + e - 1 = m * f)
     (hB : B2 ≤ B0) (hW : 0 < B6 + m * B2) : B2 < d * B0 + e * B2 + f * B6 := by
   have : d * B0 + e * B2 + f * B6 - B2 = d * (B0 - B2) + f * (B6 + m * B2) := by
     linear_combination B2 * hm
   nlinarith [mul_nonneg hd.le (sub_nonneg.2 hB), mul_pos hf hW]
 
-theorem alg_B4 {a b c m B0 B2 B6 : ℝ} (hc : 0 < c) (h1 : a + b - 1 < c * m) (h2 : a < 1 → b ≤ c * m)
+private theorem alg_B4 {a b c m B0 B2 B6 : ℝ} (hc : 0 < c) (h1 : a + b - 1 < c * m) (h2 : a < 1 → b ≤ c * m)
     (hB : B2 ≤ B0) (hB0 : B0 ≤ 0) (hB2 : B2 ≤ 0) (hW : 0 < B6 + m * B2) :
     B0 < a * B0 + b * B2 + c * B6 := by
   rcases le_or_gt 1 a with ha | ha
@@ -48,7 +48,7 @@ theorem alg_B4 {a b c m B0 B2 B6 : ℝ} (hc : 0 < c) (h1 : a + b - 1 < c * m) (h
   · nlinarith [mul_nonneg (sub_pos.2 ha).le (neg_nonneg.2 hB0),
       mul_nonneg (sub_nonneg.2 (h2 ha)) (neg_nonneg.2 hB2), mul_pos hc hW]
 
-theorem alg_B64 {a b c m B0 B2 B6 : ℝ} (ha : 0 < a) (hm : 0 < m) (hab : 0 < a + b)
+private theorem alg_B64 {a b c m B0 B2 B6 : ℝ} (ha : 0 < a) (hm : 0 < m) (hab : 0 < a + b)
     (hc : a + b < m * (c - 1)) (hB : B2 ≤ B0) (hB2 : B2 ≤ 0) (hW : 0 < B6 + m * B2) :
     B6 < a * B0 + b * B2 + c * B6 := by
   have hc1 : 0 < c - 1 := (mul_pos_iff_of_pos_left hm).1 (by linarith)
@@ -91,7 +91,7 @@ theorem n8_alg {a b c p q r w m u0 u2 g : ℝ} (hg : 0 < g) (hu2 : u2 < g) (hp :
     mul_lt_mul_of_pos_right hmr hc1]
 
 /-- `n6 . W0 > 0` algebra. -/
-theorem alg_n6 {p q r d e f m h α γ : ℝ} (hd : 0 < d) (hm0 : 0 < m) (hh : 0 < h) (hrd : 0 < r * d - p * f)
+private theorem alg_n6 {p q r d e f m h α γ : ℝ} (hd : 0 < d) (hm0 : 0 < m) (hh : 0 < h) (hrd : 0 < r * d - p * f)
     (hmr : p + q < m * (r - 1)) (hmf : d + e - 1 = m * f)
     (e3 : h = p * α + q * h + r * γ) (e5 : h = d * α + e * h + f * γ) : 0 < m * h + γ := by
   have key : (r * d - p * f) * (m * h + γ) = d * (m * r - p - q + 1) * h := by
@@ -122,7 +122,7 @@ theorem alg_cm_b {a b c d e f l m q r s t : ℝ} (hb : 0 < b) (hc : 0 < c) (hf :
 
 /-! ## 2. small frame facts -/
 
-theorem pos_obl (F : S0xFac 9 s0x_S24 x) :
+private theorem pos_obl (F : S0xFac 9 s0x_S24 x) :
     0 < oblX0 x 3 ∧ 0 < oblX2 x 3 ∧ 0 < oblX0 x 4 ∧ 0 < oblX2 x 4 ∧ 0 < oblX6 x 4 ∧
     0 < oblX0 x 5 ∧ 0 < oblX2 x 5 ∧ 0 < oblX6 x 5 := by
   have T := T24.M4.type24OfFac F
@@ -130,13 +130,13 @@ theorem pos_obl (F : S0xFac 9 s0x_S24 x) :
     T.X2_pos (v := 4) (by decide), T.X6_pos (v := 4) (by decide), T.X0_pos (v := 5) (by decide),
     T.X2_pos (v := 5) (by decide), T.X6_pos (v := 5) (by decide)⟩
 
-theorem om5_mul (F : S0xFac 9 s0x_S24 x) : omega5 x * oblX6 x 5 = oblX0 x 5 + oblX2 x 5 - 1 := by
+private theorem om5_mul (F : S0xFac 9 s0x_S24 x) : omega5 x * oblX6 x 5 = oblX0 x 5 + oblX2 x 5 - 1 := by
   have h := yf52_mul_o5 F
   obtain ⟨y0, y1, y2⟩ := yf_obl F 5
   rw [o5_eq_omega5 F, y0, y1, y2] at h
   linear_combination h
 
-theorem f2_x6 (F : S0xFac 9 s0x_S24 x) : F.f 2 (x 6) = (o5_of x + 1) * F.f 2 (x 1) := by
+private theorem f2_x6 (F : S0xFac 9 s0x_S24 x) : F.f 2 (x 6) = (o5_of x + 1) * F.f 2 (x 1) := by
   have e5 := b17_frep F 2 5
   rw [F.zero 2 5 (by decide), F.zero 2 0 (by decide), F.zero 2 2 (by decide)] at e5
   obtain ⟨y0, y1, y2⟩ := yf_obl F 5
@@ -146,7 +146,7 @@ theorem f2_x6 (F : S0xFac 9 s0x_S24 x) : F.f 2 (x 6) = (o5_of x + 1) * F.f 2 (x 
   apply mul_left_cancel₀ hk
   linear_combination (-1 : ℝ) * e5 + (-F.f 2 (x 1)) * ho
 
-theorem f4_x2 (F : S0xFac 9 s0x_S24 x) :
+private theorem f4_x2 (F : S0xFac 9 s0x_S24 x) :
     F.f 4 (x 2) - F.f 4 (x 1) = -(omega4 x) * (-F.f 4 (x 1)) := by
   have hb : 0 < oblX2 x 4 := (T24.M4.type24OfFac F).X2_pos (v := 4) (by decide)
   have h44 := b17_frep F 4 4
@@ -156,7 +156,7 @@ theorem f4_x2 (F : S0xFac 9 s0x_S24 x) :
   apply mul_left_cancel₀ hb.ne'
   linear_combination (-1 : ℝ) * h44 - F.f 4 (x 1) * hl
 
-theorem hst_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem hst_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht : 0 < t) : 1 < s + t := by
   have e := congrArg (fun y => ⟪F.N 7, y⟫) hx3
   simp only [inner_add_right, real_inner_smul_right, F.inner_sub] at e
@@ -197,7 +197,7 @@ theorem cm_gt (F : S0xFac 9 s0x_S24 x) : oblX0 x 4 + oblX2 x 4 - 1 < oblX6 x 4 *
   nlinarith [mul_nonneg (neg_nonneg.2 h1.le) (sub_nonneg.2 hc)]
 
 /-- `d + f - 1 < e l` (strict support of face `046` at `x5`). -/
-theorem df_lt (F : S0xFac 9 s0x_S24 x) : oblX0 x 5 + oblX6 x 5 - 1 < oblX2 x 5 * omega4 x := by
+private theorem df_lt (F : S0xFac 9 s0x_S24 x) : oblX0 x 5 + oblX6 x 5 - 1 < oblX2 x 5 * omega4 x := by
   have e := b17_frep F 4 5
   rw [F.zero 4 0 (by decide), F.zero 4 6 (by decide)] at e
   have h5 := F.neg 4 5 (by decide)
@@ -212,7 +212,7 @@ theorem df_lt (F : S0xFac 9 s0x_S24 x) : oblX0 x 5 + oblX6 x 5 - 1 < oblX2 x 5 *
   nlinarith [mul_nonneg (neg_nonneg.2 h1.le) (sub_nonneg.2 hc)]
 
 /-- `w a - b - c + 1 > 0` at `x4` (strict `236` support), as `B17.wd_pos` at `x5`. -/
-theorem wa4_pos (F : S0xFac 9 s0x_S24 x) :
+private theorem wa4_pos (F : S0xFac 9 s0x_S24 x) :
     0 < omega3 x * oblX0 x 4 - oblX2 x 4 - oblX6 x 4 + 1 := by
   have T := T24.M4.type24OfFac F
   have hp : 0 < oblX0 x 3 := T.X0_pos (v := 3) (by decide)
@@ -264,10 +264,10 @@ theorem quad_qr (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
 /-- `W0 = (0, m, 1)` in the frame `(e0, e2, e6)`. -/
 noncomputable def W0 (x : Fin 7 → ℝ³) : ℝ³ := capView x 0 (omega5 x) 1
 
-theorem W0_eq (x : Fin 7 → ℝ³) : W0 x = omega5 x • (x 2 - x 1) + (x 6 - x 1) := by
+private theorem W0_eq (x : Fin 7 → ℝ³) : W0 x = omega5 x • (x 2 - x 1) + (x 6 - x 1) := by
   simp [W0, capView]
 
-theorem inner_N_W0 (F : S0xFac 9 s0x_S24 x) (t : Fin 9) :
+private theorem inner_N_W0 (F : S0xFac 9 s0x_S24 x) (t : Fin 9) :
     ⟪F.N t, W0 x⟫ = omega5 x * (F.f t (x 2) - F.f t (x 1)) + (F.f t (x 6) - F.f t (x 1)) := by
   rw [W0_eq, inner_add_right, real_inner_smul_right, F.inner_sub, F.inner_sub]
 
@@ -276,15 +276,15 @@ theorem n0_W0 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 0, W0 x⟫ < 0 := by
   have := F.neg 0 6 (by decide)
   linarith
 
-theorem n1_W0 (F : S0xFac 9 s0x_S24 x) (hm : 0 < omega5 x) : ⟪F.N 1, W0 x⟫ < 0 := by
+private theorem n1_W0 (F : S0xFac 9 s0x_S24 x) (hm : 0 < omega5 x) : ⟪F.N 1, W0 x⟫ < 0 := by
   rw [inner_N_W0, F.zero 1 1 (by decide), F.zero 1 6 (by decide)]
   have := mul_neg_of_pos_of_neg hm (F.neg 1 2 (by decide))
   linarith
 
-theorem n2_W0 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 2, W0 x⟫ = 0 := by
+private theorem n2_W0 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 2, W0 x⟫ = 0 := by
   rw [inner_N_W0, F.zero 2 2 (by decide), f2_x6 F, o5_eq_omega5 F]; ring
 
-theorem n5_W0 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 5, W0 x⟫ = 0 := by
+private theorem n5_W0 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 5, W0 x⟫ = 0 := by
   rw [inner_N_W0, F.zero 5 2 (by decide), F.zero 5 1 (by decide), F.zero 5 6 (by decide)]; ring
 
 theorem n7_W0 (F : S0xFac 9 s0x_S24 x) (hm : 0 < omega5 x) : 0 < ⟪F.N 7, W0 x⟫ := by
@@ -292,7 +292,7 @@ theorem n7_W0 (F : S0xFac 9 s0x_S24 x) (hm : 0 < omega5 x) : 0 < ⟪F.N 7, W0 x�
   have := mul_pos hm (neg_pos.2 (F.neg 7 1 (by decide)))
   nlinarith [neg_pos.2 (F.neg 7 1 (by decide))]
 
-theorem n4_W0 (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) : ⟪F.N 4, W0 x⟫ < 0 := by
+private theorem n4_W0 (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) : ⟪F.N 4, W0 x⟫ < 0 := by
   have h45 : 1 < omega4 x * omega5 x := Minimality.omega_prod_gt_one hC.2.1 hC.2.2.1 hC.1 (by
     have h := hC.2.2.2
     unfold Delta24 at h
@@ -301,7 +301,7 @@ theorem n4_W0 (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) : ⟪F.N 4, W0 x⟫ < 0 :
   have hf1 := F.neg 4 1 (by decide)
   nlinarith [mul_pos (neg_pos.2 hf1) (sub_pos.2 h45)]
 
-theorem n6_W0 (F : S0xFac 9 s0x_S24 x) (hm0 : 0 < omega5 x)
+private theorem n6_W0 (F : S0xFac 9 s0x_S24 x) (hm0 : 0 < omega5 x)
     (hmr : oblX0 x 3 + oblX2 x 3 < omega5 x * (oblX6 x 3 - 1)) : 0 < ⟪F.N 6, W0 x⟫ := by
   obtain ⟨hp, hq, -, -, -, hd, he, hf⟩ := pos_obl F
   have hrd := rd_pf_pos F
@@ -319,17 +319,17 @@ theorem n6_W0 (F : S0xFac 9 s0x_S24 x) (hm0 : 0 < omega5 x)
 
 /-! ## 4. depth facts at `W0` -/
 
-theorem depth_rep (F : S0xFac 9 s0x_S24 x) (v : Fin 7) :
+private theorem depth_rep (F : S0xFac 9 s0x_S24 x) (v : Fin 7) :
     ⟪x v - x 1, W0 x⟫ = oblX0 x v * ⟪x 0 - x 1, W0 x⟫ + oblX2 x v * ⟪x 2 - x 1, W0 x⟫ +
       oblX6 x v * ⟪x 6 - x 1, W0 x⟫ := by
   rw [Minimality.Cell2LC.hrep x F v]
   simp only [inner_add_left, real_inner_smul_left]
 
-theorem B0_nonpos (hO : OB1 x) (hm0 : 0 < omega5 x) : ⟪x 0 - x 1, W0 x⟫ ≤ 0 := by
+private theorem B0_nonpos (hO : OB1 x) (hm0 : 0 < omega5 x) : ⟪x 0 - x 1, W0 x⟫ ≤ 0 := by
   rw [W0_eq, inner_add_right, real_inner_smul_right]
   exact add_nonpos (mul_nonpos_of_nonneg_of_nonpos hm0.le hO.1) hO.2.1
 
-theorem B20_le (hm : o5_of x * A025 x + delta012 x ≤ 0) (F : S0xFac 9 s0x_S24 x) :
+private theorem B20_le (hm : o5_of x * A025 x + delta012 x ≤ 0) (F : S0xFac 9 s0x_S24 x) :
     ⟪x 2 - x 1, W0 x⟫ ≤ ⟪x 0 - x 1, W0 x⟫ := by
   have g01 : Gm x 0 1 = ⟪x 0 - x 1, x 2 - x 1⟫ := rfl
   have g02 : Gm x 0 2 = ⟪x 0 - x 1, x 6 - x 1⟫ := rfl
@@ -342,7 +342,7 @@ theorem B20_le (hm : o5_of x * A025 x + delta012 x ≤ 0) (F : S0xFac 9 s0x_S24 
   have c02 : ⟪x 2 - x 1, x 0 - x 1⟫ = ⟪x 0 - x 1, x 2 - x 1⟫ := real_inner_comm _ _
   nlinarith [hm]
 
-theorem W0_pos (F : S0xFac 9 s0x_S24 x) (hm0 : 0 < omega5 x) :
+private theorem W0_pos (F : S0xFac 9 s0x_S24 x) (hm0 : 0 < omega5 x) :
     0 < ⟪x 6 - x 1, W0 x⟫ + omega5 x * ⟪x 2 - x 1, W0 x⟫ := by
   have hne : W0 x ≠ 0 := fun h0 => by
     have := n7_W0 F hm0
@@ -434,7 +434,7 @@ theorem wz_depth (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) (hO : OB1 x) (hm0 : 0 
 
 /-! ## 5. the closer -/
 
-theorem tie20 (hB : 0 < B025 x) : ⟪x 2, x 0 - x 1⟫ < ⟪x 0, x 0 - x 1⟫ := by
+private theorem tie20 (hB : 0 < B025 x) : ⟪x 2, x 0 - x 1⟫ < ⟪x 0, x 0 - x 1⟫ := by
   have g00 : Gm x 0 0 = ⟪x 0 - x 1, x 0 - x 1⟫ := rfl
   have g01 : Gm x 0 1 = ⟪x 0 - x 1, x 2 - x 1⟫ := rfl
   have c := real_inner_comm (x 0 - x 1) (x 2 - x 1)

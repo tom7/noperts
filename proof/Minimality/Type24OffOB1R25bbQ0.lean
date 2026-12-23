@@ -78,7 +78,7 @@ theorem r25bb_q0_par (F : S0xFac 9 s0x_S24 x)
   rw [show x 3 = x 3 - x 0 + x 0 by abel, this]; abel
 
 /-- The six box-corner hypotheses of `isRupert_box_of_facets` from R25bb and `Q = 0`. -/
-theorem r25bb_q0_hyps (F : S0xFac 9 s0x_S24 x)
+private theorem r25bb_q0_hyps (F : S0xFac 9 s0x_S24 x)
     (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0) (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0)
     (hra : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hb : ⟪x 2, x 5 - x 0⟫ = ⟪x 5, x 5 - x 0⟫)
     (he : ⟪x 2 - x 5, x 4 - x 0⟫ = 0) (hr5 : ⟪x 0 - x 5, x 3 - x 5⟫ = 0)

@@ -159,7 +159,7 @@ def Res236W (B : BoxP) : Prop :=
     ¬ ⟪x 6, A20Mirror.a20ViewMirror F⟫ < ⟪x 0, A20Mirror.a20ViewMirror F⟫ → False
 
 /-- **Cell 1 for a box `B`**: `C ∧ B ∧ q, r ≤ 1` is empty given the two leaves. -/
-theorem cell1_of (B : BoxP) (hT : Tie236W B) (hRes : Res236W B) {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
+private theorem cell1_of (B : BoxP) (hT : Tie236W B) (hRes : Res236W B) {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (hCR : CoreRestDomain x F s t) (hB : B x F) (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) : False := by
   have hHR := holeRows_of_qr hCR hq hr
   have hO : OB1 x := hCR.1
@@ -234,18 +234,18 @@ def MixRB : BoxP := fun x F => BoxL1a x F ∧ BoxR1b x F
 
 /-! ## Crown wiring -/
 
-theorem strict_of_noF5 (h : CrownStrictNoF5) : A11.CrownARgt1Strict := by
+private theorem strict_of_noF5 (h : CrownStrictNoF5) : A11.CrownARgt1Strict := by
   intro x F s t hCR hq hr hk h2 h20 hA
   by_cases hF : F5SectorA x F
   · exact hCR.2.1.1.2.2.2.1 (B17.f5_sectorA_lexAny F hF.1 hF.2.1 hF.2.2.1 hF.2.2.2)
   · exact h x F s t hCR hq hr hk h2 h20 hA hF
 
 /-- The strict crown is `BoxL2`. -/
-theorem boxL2_of_strict {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem boxL2_of_strict {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (h20 : ⟪x 2, C2E9.bE9 x⟫ < ⟪x 0, C2E9.bE9 x⟫) : BoxL2 x F :=
   ⟨A8.n4V_nonpos hCR, lt_of_not_ge fun h => absurd ((C2CrownA.n7_V012_nonpos_iff F).1 h) (not_le.2 h20)⟩
 
-theorem noF5_of (hN : CrownStrictNoT246) (hB : CrownStrictT246Bad) : CrownStrictNoF5 := by
+private theorem noF5_of (hN : CrownStrictNoT246) (hB : CrownStrictT246Bad) : CrownStrictNoF5 := by
   intro x F s t hCR hq hr hk h2 h20 hA hF
   have hb := boxL2_of_strict hCR h20
   have s48 : Surv48 x F := B17.b17_e5 hCR hb
@@ -258,7 +258,7 @@ theorem noF5_of (hN : CrownStrictNoT246) (hB : CrownStrictT246Bad) : CrownStrict
     · exact hB x F s t hCR hq hr hk h2 h20 hA hF ⟨hh, hj, f6, t4, n2, n3, n4, n8⟩ hBad s48 s35
   · exact hN x F s t hCR hq hr hk h2 h20 hA hF hT s48 s35
 
-theorem empty_of_strict_nonstrict (hS : A11.CrownARgt1Strict) (hN : CrownARgt1NonStrict) :
+private theorem empty_of_strict_nonstrict (hS : A11.CrownARgt1Strict) (hN : CrownARgt1NonStrict) :
     A11.CrownARgt1Empty := by
   intro x F s t hCR hq hr hk h2 hA
   by_cases h20 : ⟪x 2, C2E9.bE9 x⟫ < ⟪x 0, C2E9.bE9 x⟫
@@ -266,7 +266,7 @@ theorem empty_of_strict_nonstrict (hS : A11.CrownARgt1Strict) (hN : CrownARgt1No
   · exact hN x F s t hCR hq hr hk h2 h20 hA trivial
 
 /-- The non-strict crown lies in `BoxL1` (tie `z0 = z2`) and, from `q ≤ 1`, in `BoxR1`. -/
-theorem boxes_of_ns {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem boxes_of_ns {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (h20 : ¬ ⟪x 2, C2E9.bE9 x⟫ < ⟪x 0, C2E9.bE9 x⟫) : BoxL1 x F ∧ BoxR1 x F := by
   have hCR' := G13Assembly2.coreRest_mirror hCR (G10DUWire.notRupert_of_coreRest hCR)
   obtain ⟨-, -, y32⟩ := G13Q.yf_pi24_swapQ F 3 3 rfl
@@ -274,7 +274,7 @@ theorem boxes_of_ns {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x
   exact ⟨A8.n4V_nonpos hCR', A8.n7V_nonpos hCR' (by rw [y32]; exact hq)⟩
 
 /-- **Non-strict crown** from the four box corners; `L1a ∧ R1a ∧ a > 1` by the Cell-2 assembly. -/
-theorem nonstrict_of (hK0 : C2K0.C2ResK0R) (hTie : A11.C2ResTie) (hRem : CrownNS Rem2B)
+private theorem nonstrict_of (hK0 : C2K0.C2ResK0R) (hTie : A11.C2ResTie) (hRem : CrownNS Rem2B)
     (hMR : CrownNS MixRB) (hML : CrownNS MixB) (hTT : CrownNS TTB) : CrownARgt1NonStrict := by
   intro x F s t hCR hq hr hk h2 h20 hA _
   obtain ⟨hL1, hR1⟩ := boxes_of_ns hCR hq h20
@@ -300,7 +300,7 @@ theorem nonstrict_of (hK0 : C2K0.C2ResK0R) (hTie : A11.C2ResTie) (hRem : CrownNS
 /-! ## Equivalent forms of the leaves (for the report) -/
 
 /-- On `C ∧ r ≤ 1`: `BoxL1b ↔ FlatL` (`a + b = 1`, `G02 = G12 = 0`), a special position. -/
-theorem boxL1b_iff_flatL {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem boxL1b_iff_flatL {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hr : Yf x 3 2 ≤ 1) : BoxL1b x F ↔ A8.FlatL x := by
   constructor
   · intro hL
@@ -337,9 +337,9 @@ theorem crownNS_rem2_iff : CrownNS Rem2B ↔ A8.P10Rem2Small := by
   exact ⟨fun h x F s t hCR hL hR hr ha => h x F s t hCR ⟨hL, hR, ha⟩ hr,
     fun h x F s t hCR hb hr => h x F s t hCR hb.1 hb.2.1 hr hb.2.2⟩
 
-theorem crownNS_mixR_iff : CrownNS MixRB ↔ RGt1Empty MixRB := crownNS_iff MixRB (fun _ _ hb => hb.1.1)
-theorem crownNS_mixL_iff : CrownNS MixB ↔ RGt1Empty MixB := crownNS_iff MixB (fun _ _ hb => hb.1.1)
-theorem crownNS_tt_iff : CrownNS TTB ↔ RGt1Empty TTB := crownNS_iff TTB (fun _ _ hb => hb.1.1)
+private theorem crownNS_mixR_iff : CrownNS MixRB ↔ RGt1Empty MixRB := crownNS_iff MixRB (fun _ _ hb => hb.1.1)
+private theorem crownNS_mixL_iff : CrownNS MixB ↔ RGt1Empty MixB := crownNS_iff MixB (fun _ _ hb => hb.1.1)
+private theorem crownNS_tt_iff : CrownNS TTB ↔ RGt1Empty TTB := crownNS_iff TTB (fun _ _ hb => hb.1.1)
 
 /-! ### Monotonicity in the box and the box-free corollary -/
 

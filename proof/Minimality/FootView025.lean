@@ -255,7 +255,7 @@ theorem h025_502 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hD : Den025 x �
     inner_add_left, v025_perp_20 F, zero_add]
   exact div_self hD
 
-theorem h025_L5 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hD : Den025 x ≠ 0)
+private theorem h025_L5 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hD : Den025 x ≠ 0)
     {s t : ℝ} (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     h025 x 3 - 1 = s * (h025 x 4 - 1) - t := by
   have hdot := congrArg (fun v => ⟪v, V025 x⟫) hx3
@@ -381,7 +381,7 @@ private theorem det3_edge_same_sign_of_cyc_025 {N : ℕ} (hN : 2 ≤ N) {x : Fin
 
 /-- Generic `LCRows F 2 0 2 5` (`LCTriAny F`) closer from any `S0xCycUD` rim (`N ≥ 2`, `k ≥ 3`)
 with `c 0 = 0`, `c 1 = 2`, `∀ i, c i ≠ 5`, and `IsCyclicUnimodal (skipAt (fun i => h025 x (c i)) 0)`. -/
-theorem lcTriAny_of_v025_cyc
+private theorem lcTriAny_of_v025_cyc
     {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hD : 0 < Den025 x) (hN0 : 0 < ⟪F.N 0, V025 x⟫) (hN2 : ⟪F.N 2, V025 x⟫ = 0)
     {N : ℕ} [NeZero N] (hN : 2 ≤ N)

@@ -49,7 +49,7 @@ theorem NoHDNAt.smul_view {V : Finset ℝ³} {u : ℝ³} (h : NoHDNAt V u) {c : 
 
 /-- The line of two planes is orthogonal to the normal of the first plane: `planeLine` is also
 `[C D A] B − [C D B] A`. -/
-theorem planeLine_alt (p₀ p₁ p₂ q₀ q₁ q₂ : ℝ³) :
+private theorem planeLine_alt (p₀ p₁ p₂ q₀ q₁ q₂ : ℝ³) :
     planeLine p₀ p₁ p₂ q₀ q₁ q₂ = det3 (q₁ - q₀) (q₂ - q₀) (p₁ - p₀) • (p₂ - p₀) -
       det3 (q₁ - q₀) (q₂ - q₀) (p₂ - p₀) • (p₁ - p₀) := by
   ext i; fin_cases i <;>

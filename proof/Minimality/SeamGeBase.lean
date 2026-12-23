@@ -19,7 +19,7 @@ namespace Minimality.SeamGeBase
 
 /-! ### Pure algebra on the frame coordinates `x4 = (a,b,c)`, `x5 = (d,e,f)`, `x3 = (p,q,r)` -/
 
-theorem ac_gt {a b c d e f s t p q r : ℝ} (hs : 0 < s) (ht : 0 < t)
+private theorem ac_gt {a b c d e f s t p q r : ℝ} (hs : 0 < s) (ht : 0 < t)
     (hp : p = 1 + s * (a - 1) + t * (d - 1)) (hq : q = s * b + t * e) (hr : r = s * c + t * f)
     (hb : 0 < b) (hp0 : 0 < p) (hr0 : 0 < r) (b2 : 1 < a + b + c) (c6 : 1 < d + e + f)
     (hg : b * (p + r) - (a + c - 1) * (q - 1) = 0) : 1 < a + c := by
@@ -37,7 +37,7 @@ theorem ac_gt {a b c d e f s t p q r : ℝ} (hs : 0 < s) (ht : 0 < t)
   have e : (1 - a - c) * (1 - q) = b * (p + r) := by linear_combination (-1) * hg
   nlinarith [mul_pos (sub_pos.2 (by linarith : 1 - a - c < b)) hq1, mul_pos hb (sub_pos.2 hpqr)]
 
-theorem q_gt {a b c d e f s t p q r : ℝ} (hs : 0 < s) (ht : 0 < t)
+private theorem q_gt {a b c d e f s t p q r : ℝ} (hs : 0 < s) (ht : 0 < t)
     (hp : p = 1 + s * (a - 1) + t * (d - 1)) (hq : q = s * b + t * e) (hr : r = s * c + t * f)
     (hb : 0 < b) (hp0 : 0 < p) (hr0 : 0 < r) (b2 : 1 < a + b + c) (c6 : 1 < d + e + f)
     (hg : b * (p + r) - (a + c - 1) * (q - 1) = 0) : 1 < q := by
@@ -46,7 +46,7 @@ theorem q_gt {a b c d e f s t p q r : ℝ} (hs : 0 < s) (ht : 0 < t)
   push Not at h
   nlinarith [mul_pos hb (add_pos hp0 hr0), mul_nonneg (sub_pos.2 hac).le (sub_nonneg.2 h)]
 
-theorem I1_id {a b c d e f s t p q r : ℝ} (hp : p = 1 + s * (a - 1) + t * (d - 1))
+private theorem I1_id {a b c d e f s t p q r : ℝ} (hp : p = 1 + s * (a - 1) + t * (d - 1))
     (hq : q = s * b + t * e) (hr : r = s * c + t * f)
     (hg : b * (p + r) - (a + c - 1) * (q - 1) = 0) :
     (c * (q - 1) - b * r) * (e * (p + r) - (q - 1) * (d + f - 1)) =
@@ -54,7 +54,7 @@ theorem I1_id {a b c d e f s t p q r : ℝ} (hp : p = 1 + s * (a - 1) + t * (d -
   subst hp hq hr
   linear_combination (-f + b * f * s - c * e * s) * hg
 
-theorem I2_id {a b c d e f s t p q r : ℝ} (hp : p = 1 + s * (a - 1) + t * (d - 1))
+private theorem I2_id {a b c d e f s t p q r : ℝ} (hp : p = 1 + s * (a - 1) + t * (d - 1))
     (hq : q = s * b + t * e) (hr : r = s * c + t * f)
     (hg : b * (p + r) - (a + c - 1) * (q - 1) = 0) :
     ((q - 1) - c * (q - 1) + b * r) * (p + q + r - 1) =
@@ -109,7 +109,7 @@ theorem facts_expand {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
   simp at b2 c6 c4 d4 d0
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> nlinarith [b2, c6, c4, d4, d0]
 
-theorem decomp_explicit {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hb : 1 < b3 x) (hg : gdet x = 0) :
+private theorem decomp_explicit {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hb : 1 < b3 x) (hg : gdet x = 0) :
     x 4 - x 0 = (frameY x 1 0 2 6 4 2 - (frameY x 1 0 2 6 4 1 / (frameY x 1 0 2 6 3 1 - 1)) *
         frameY x 1 0 2 6 3 2) • (x 6 - x 0) +
       (frameY x 1 0 2 6 4 1 / (frameY x 1 0 2 6 3 1 - 1)) • (x 3 - x 2) := by
@@ -157,11 +157,11 @@ theorem seam_base0 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h
 section metric
 variable {x : Fin 7 → ℝ³} {B A s t : ℝ}
 
-theorem ip_ha5 (C : Coord x B A s t) : ⟪x 5 - x 0, x 5 - x 2⟫ =
+private theorem ip_ha5 (C : Coord x B A s t) : ⟪x 5 - x 0, x 5 - x 2⟫ =
     -((t - 1) * gm x 2 2 + (B * s - 1) * gm x 0 2 - A * s * gm x 1 2) := by
   rw [C.ip 5 0 5 2 (by decide) (by decide) (by decide) (by decide)]; gev
 
-theorem ip_ha56 (C : Coord x B A s t) : ⟪x 5 - x 0, x 6 - x 0⟫ = -gm x 1 2 := by
+private theorem ip_ha56 (C : Coord x B A s t) : ⟪x 5 - x 0, x 6 - x 0⟫ = -gm x 1 2 := by
   rw [C.ip 5 0 6 0 (by decide) (by decide) (by decide) (by decide)]; gev
 
 /-- **Item 2, `t >= 1`**: `(t-1) H33 = ha5 + A s ha56 - (B s - 1) h5` (`h5 = 0`). -/

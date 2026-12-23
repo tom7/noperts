@@ -15,7 +15,7 @@ open Finset
 section
 variable {V F₁ F₂ H : Finset ℝ³} {n₁ n₂ : ℝ³} {h₁ h₂ : ℝ}
 
-theorem mem_V_cases (P : IsPrismPair V F₁ F₂ H n₁ n₂ h₁ h₂) {y : ℝ³} (hy : y ∈ V) :
+private theorem mem_V_cases (P : IsPrismPair V F₁ F₂ H n₁ n₂ h₁ h₂) {y : ℝ³} (hy : y ∈ V) :
     y ∈ F₁ ∨ y ∈ F₂ ∨ y ∈ H := by
   have := P.union ▸ hy
   simp only [mem_union] at this
@@ -43,7 +43,7 @@ theorem face2_lt {n₁ n₂ y A : ℝ³} {h₂ : ℝ} (hn : n₂ ≠ 0) (hy : �
   have hp := real_inner_self_pos.mpr hn
   nlinarith
 
-theorem hidden_lt {n d e q : ℝ³} (hn : n ≠ 0) (hnd : ⟪n, d⟫ = 0) (hne : ⟪n, e⟫ = 0)
+private theorem hidden_lt {n d e q : ℝ³} (hn : n ≠ 0) (hnd : ⟪n, d⟫ = 0) (hne : ⟪n, e⟫ = 0)
     (hpos : 0 < ⟪cross n d, e⟫) (hd : det3 e q d < 0) : ⟪n, q⟫ < 0 := by
   have g := det3_gram n e q d
   rw [hne, hnd] at g
@@ -71,7 +71,7 @@ theorem IsPrismPair.A₂_ne_B₂ (P : IsPrismPair V F₁ F₂ H n₁ n₂ h₁ h
   linarith
 
 /-- Hidden points are strictly below both planes. -/
-theorem hidden_planes (P : IsPrismPair V F₁ F₂ H n₁ n₂ h₁ h₂) (E : PVEnds F₁ F₂ n₁ n₂ h₁ h₂)
+private theorem hidden_planes (P : IsPrismPair V F₁ F₂ H n₁ n₂ h₁ h₂) (E : PVEnds F₁ F₂ n₁ n₂ h₁ h₂)
     {p : ℝ³} (hp : PVHidden E p) : ⟪n₁, p⟫ < h₁ ∧ ⟪n₂, p⟫ < h₂ := by
   obtain ⟨c1, -, c3, -⟩ := hp
   have hAB := P.A₁_ne_B₁ E

@@ -38,7 +38,7 @@ theorem s0x_affine_eval (F : S0xFac 9 s0x_S24 x) (p : ℝ³) (v : Fin 3 → ℝ�
   simp only [inner_add_right, inner_smul_right]
   rw [← F.hN t (x 0) (x 1), ← F.hN t (x 2) (x 1), ← F.hN t (x 6) (x 1)]
 
-theorem type24_sigma5_gt_one (F : S0xFac 9 s0x_S24 x) (p : ℝ³) (v : Fin 3 → ℝ³) (y : Fin 7 → Fin 3 → ℝ)
+private theorem type24_sigma5_gt_one (F : S0xFac 9 s0x_S24 x) (p : ℝ³) (v : Fin 3 → ℝ³) (y : Fin 7 → Fin 3 → ℝ)
     (hxy : ∀ i, x i = p + ∑ e, y i e • v e) (hp : p = x 1)
     (hv0 : v 0 = x 0 - x 1) (hv1 : v 1 = x 2 - x 1) (hv2 : v 2 = x 6 - x 1) :
     1 < ∑ e, y 5 e := by
@@ -79,7 +79,7 @@ theorem type24_sigma5_gt_one (F : S0xFac 9 s0x_S24 x) (p : ℝ³) (v : Fin 3 →
     linarith
   linarith
 
-theorem type24_sigma4_gt_one (F : S0xFac 9 s0x_S24 x) (p : ℝ³) (v : Fin 3 → ℝ³) (y : Fin 7 → Fin 3 → ℝ)
+private theorem type24_sigma4_gt_one (F : S0xFac 9 s0x_S24 x) (p : ℝ³) (v : Fin 3 → ℝ³) (y : Fin 7 → Fin 3 → ℝ)
     (hxy : ∀ i, x i = p + ∑ e, y i e • v e) (hp : p = x 1)
     (hv0 : v 0 = x 0 - x 1) (hv1 : v 1 = x 2 - x 1) (hv2 : v 2 = x 6 - x 1) :
     1 < ∑ e, y 4 e := by
@@ -120,7 +120,7 @@ theorem type24_sigma4_gt_one (F : S0xFac 9 s0x_S24 x) (p : ℝ³) (v : Fin 3 →
     linarith
   linarith
 
-theorem type24_sigma3_gt_one (F : S0xFac 9 s0x_S24 x) (p : ℝ³) (v : Fin 3 → ℝ³) (y : Fin 7 → Fin 3 → ℝ)
+private theorem type24_sigma3_gt_one (F : S0xFac 9 s0x_S24 x) (p : ℝ³) (v : Fin 3 → ℝ³) (y : Fin 7 → Fin 3 → ℝ)
     (hxy : ∀ i, x i = p + ∑ e, y i e • v e) (hp : p = x 1)
     (hv0 : v 0 = x 0 - x 1) (hv1 : v 1 = x 2 - x 1) (hv2 : v 2 = x 6 - x 1) :
     1 < ∑ e, y 3 e := by
@@ -161,7 +161,7 @@ theorem type24_sigma3_gt_one (F : S0xFac 9 s0x_S24 x) (p : ℝ³) (v : Fin 3 →
     linarith
   linarith
 
-theorem type24_sigma_ends (F : S0xFac 9 s0x_S24 x) (p : ℝ³) (v : Fin 3 → ℝ³) (y : Fin 7 → Fin 3 → ℝ)
+private theorem type24_sigma_ends (F : S0xFac 9 s0x_S24 x) (p : ℝ³) (v : Fin 3 → ℝ³) (y : Fin 7 → Fin 3 → ℝ)
     (hxy : ∀ i, x i = p + ∑ e, y i e • v e) (hp : p = x 1)
     (hv0 : v 0 = x 0 - x 1) (hv1 : v 1 = x 2 - x 1) (hv2 : v 2 = x 6 - x 1) :
     (∑ e, y 0 e = 1) ∧ (∑ e, y 2 e = 1) ∧ (∑ e, y 6 e = 1) := by

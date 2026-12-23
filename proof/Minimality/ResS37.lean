@@ -27,7 +27,7 @@ def P9 (x : Fin 7 → ℝ³) : Prop :=
 
 /-! ## 1. algebra: `n8 . E >= 0` gives `c > 1`, `m (c - 1) > a + b` -/
 
-theorem cm_alg (p q r a b c w m I J : ℝ) (hp : 0 < p) (hq : 0 < q) (hr : 1 < r) (ha : 0 < a) (hb : 0 < b)
+private theorem cm_alg (p q r a b c w m I J : ℝ) (hp : 0 < p) (hq : 0 < q) (hr : 1 < r) (ha : 0 < a) (hb : 0 < b)
     (hw : w * p = q + r - 1) (hmr : p + q < m * (r - 1)) (hJ : J < 1)
     (e1 : p * I + q * J + r = 1) (e2 : a * I + b * J + c = 1)
     (hX : 0 < w * a - b - c + 1) (hJI : 0 ≤ J - I) : 1 < c ∧ a + b < m * (c - 1) := by
@@ -91,19 +91,19 @@ theorem c_m_of_n8E (F : S0xFac 9 s0x_S24 x) (hr : 1 < Yf x 3 2)
   rw [b0, b1, b2]
   exact this
 
-theorem n8N_alg (A B C m d e f b2 U0 U2 g n8N : ℝ) (hn : n8N = d * U0 + e * U2 + f * g - U0)
+private theorem n8N_alg (A B C m d e f b2 U0 U2 g n8N : ℝ) (hn : n8N = d * U0 + e * U2 + f * g - U0)
     (ho : f * m = d + e - 1) (hb : b2 = e * (A + B) - f * (m * B - C)) :
     (A + B) * n8N = f * ((A * m + C) * U0 + (B * m - C) * U2 + (A + B) * g) + b2 * (U2 - U0) := by
   subst hn hb
   linear_combination (-(A + B) * U0) * ho
 
-theorem gram_aux (Av Bv Cv : ℝ³) (d e f : ℝ) :
+private theorem gram_aux (Av Bv Cv : ℝ³) (d e f : ℝ) :
     ⟪(d - 1) • Av + e • Bv + f • Cv, Bv - Av⟫ =
       (d - 1) * (⟪Av, Bv⟫ - ⟪Av, Av⟫) + e * (⟪Bv, Bv⟫ - ⟪Av, Bv⟫) + f * (⟪Cv, Bv⟫ - ⟪Cv, Av⟫) := by
   simp only [inner_add_left, inner_sub_right, real_inner_smul_left]
   rw [real_inner_comm Av Bv]; ring
 
-theorem b2_frame (F : S0xFac 9 s0x_S24 x) :
+private theorem b2_frame (F : S0xFac 9 s0x_S24 x) :
     ⟪x 5 - x 0, x 2 - x 0⟫ =
       Yf x 5 1 * (A025 x + B025 x) - Yf x 5 2 * (o5_of x * B025 x - delta012 x) := by
   have h5 : x 5 - x 0 = (Yf x 5 0 - 1) • (x 0 - x 1) + Yf x 5 1 • (x 2 - x 1) + Yf x 5 2 • (x 6 - x 1) := by
@@ -434,7 +434,7 @@ theorem p9h_reduce {F : S0xFac 9 s0x_S24 x} {t : ℝ} (hF : CrownFacts x F 1 t) 
 
 /-! ## 5. ResS37 -/
 
-theorem s37_close (F : S0xFac 9 s0x_S24 x)
+private theorem s37_close (F : S0xFac 9 s0x_S24 x)
     (h5 : ⟪F.N 5, x 5 - x 0⟫ < 0) (h7 : 0 < ⟪F.N 7, x 5 - x 0⟫) (h8 : 0 < ⟪F.N 8, x 5 - x 0⟫)
     (prs : List (ℕ × ℕ)) (h : ∀ p ∈ prs, LL x (x 5 - x 0) (-(x 4 - x 0)) (-(x 2 - x 0))
       (ppShort (p.1 : ℕ)) (ppShort (p.2 : ℕ))) (hok : pairsRU 4 prs = true) : Gen.LexAny F := by
@@ -456,7 +456,7 @@ theorem s37_close (F : S0xFac 9 s0x_S24 x)
     · exact lp_neg (f5_n4 F)
     · exact lp_neg h5
 
-theorem resS37_reduce' {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t)
+private theorem resS37_reduce' {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t)
     (h5 : ⟪F.N 5, x 5 - x 0⟫ < 0) (hs : s < 1) (h8 : 0 < ⟪F.N 8, x 5 - x 0⟫) (hst : Stratum37 x) :
     P8 x ∨ P9 x := by
   have hx3 := facts_hx3 hF

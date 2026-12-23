@@ -35,7 +35,7 @@ variable {x : Fin 7 → ℝ³}
 theorem n3_ne (F : S0xFac 9 s0x_S24 x) : F.N 3 ≠ 0 :=
   n_ne_zero F 3 0 2 (by rw [F.zero 3 0 (by decide)]; exact (F.neg 3 2 (by decide)).ne')
 
-theorem inner_v1p' (F : S0xFac 9 s0x_S24 x) (τ : ℝ) (i j : Fin 7) :
+private theorem inner_v1p' (F : S0xFac 9 s0x_S24 x) (τ : ℝ) (i j : Fin 7) :
     ⟪x j - x i, v1p F τ⟫ =
       -⟪x j - x i, x 2 - x 0⟫ + τ * ((Yf x j 2 - Yf x i 2) * (-F.f 0 (x 6))) := by
   have h : ⟪x j - x i, F.N 0⟫ = (Yf x j 2 - Yf x i 2) * F.f 0 (x 6) := by
@@ -323,7 +323,7 @@ theorem v012_rim026435 (F : S0xFac 9 s0x_S24 x) (u v1 v2 : ℝ³) (hu : u ≠ 0)
 
 /-! ### 3. `BoxL2`: `N4 < 0` and `N6 > 0` -/
 
-theorem boxL2_n4_neg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem boxL2_n4_neg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hb : BoxL2 x F) : ⟪F.N 4, V012 x⟫ < 0 := by
   have hch := chamber24_of_hole hCR
   obtain ⟨hO, _⟩ := hCR
@@ -343,7 +343,7 @@ theorem boxL2_n4_neg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain 
   have hp34 := hch.cham.p34
   nlinarith [mul_pos hB (sub_pos.2 hp34)]
 
-theorem boxL2_n6_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem boxL2_n6_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hb : BoxL2 x F) : 0 < ⟪F.N 6, V012 x⟫ := by
   by_contra h6; push Not at h6
   have hFC := noFC hCR
@@ -388,7 +388,7 @@ theorem boxL2_n6_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain 
 /-! ### 4. `BoxL2`: the four sign patterns at the flipped view -/
 
 /-- Common data at the flipped view `(V012, v1p τ, v2p τ)` for `τ > 0`. -/
-theorem boxL2_pp (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem boxL2_pp (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hb : BoxL2 x F) {τ : ℝ} (hτ : 0 < τ)
     (h3 : LPv (V012 x) (v1p F τ) (v2p F τ) (F.N 3)) (h8 : LPv (V012 x) (v1p F τ) (v2p F τ) (F.N 8)) :
     IsRupert (univ.image x) := by
@@ -406,7 +406,7 @@ theorem boxL2_pp (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F 
   exact uniP1 (fun i : ZMod 4 => zz ((![0, 2, 6, 4] : ZMod 4 → Fin 7) i))
     (inj_rim (by decide : Function.Injective (![0, 2, 6, 4] : ZMod 4 → Fin 7)) zz hzinj) o20 o62
 
-theorem boxL2_nn (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem boxL2_nn (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hb : BoxL2 x F) {τ : ℝ} (hτ : 0 < τ)
     (h3 : LPv (V012 x) (v1p F τ) (v2p F τ) (-F.N 3)) (h8 : LPv (V012 x) (v1p F τ) (v2p F τ) (-F.N 8)) :
     IsRupert (univ.image x) := by
@@ -433,7 +433,7 @@ theorem boxL2_nn (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F 
   exact uniP2 (fun i : ZMod 5 => zz ((![0, 2, 6, 3, 5] : ZMod 5 → Fin 7) i))
     (inj_rim (by decide : Function.Injective (![0, 2, 6, 3, 5] : ZMod 5 → Fin 7)) zz hzinj) o20 o62 hL
 
-theorem boxL2_pn (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem boxL2_pn (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hR : ¬ IsRupert (univ.image x)) (hb : BoxL2 x F) {τ : ℝ} (hτ : 0 < τ)
     (hτ0 : 0 < ⟪x 4 - x 0, v1p F τ⟫)
     (h3 : LPv (V012 x) (v1p F τ) (v2p F τ) (F.N 3)) (h8 : LPv (V012 x) (v1p F τ) (v2p F τ) (-F.N 8)) :
@@ -461,7 +461,7 @@ theorem boxL2_pn (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F 
   have := zl_lt_of_tie B.hMpos (v1p F τ) (v2p F τ) (i := 0) (j := 4) (by rw [B.hh0, e]) hτ0
   exact lt_asymm this hk.1
 
-theorem boxL2_np (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem boxL2_np (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hR : ¬ IsRupert (univ.image x)) (hb : BoxL2 x F) {τ : ℝ} (hτ : 0 < τ)
     (hτc : Yf x 4 2 < Yf x 3 2 → 0 < ⟪x 3 - x 4, v1p F τ⟫)
     (h3 : LPv (V012 x) (v1p F τ) (v2p F τ) (-F.N 3)) (h8 : LPv (V012 x) (v1p F τ) (v2p F τ) (F.N 8)) :
@@ -516,9 +516,9 @@ theorem boxL2_np (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F 
   obtain ⟨h4lt, hcr⟩ := r_gt_c_pure hc hr h31 h34s hid
   exact ⟨h31, h34s, h4lt, h64, hcr⟩
 
-theorem lpv_pos_of {u v1 v2 w : ℝ³} (h : 0 < ⟪w, u⟫) : LPv u v1 v2 w := Or.inl h
+private theorem lpv_pos_of {u v1 v2 w : ℝ³} (h : 0 < ⟪w, u⟫) : LPv u v1 v2 w := Or.inl h
 
-theorem lpv_neg_of {u v1 v2 w : ℝ³} (h : ⟪w, u⟫ < 0) : LPv u v1 v2 (-w) :=
+private theorem lpv_neg_of {u v1 v2 w : ℝ³} (h : ⟪w, u⟫ < 0) : LPv u v1 v2 (-w) :=
   Or.inl (by rw [inner_neg_left]; linarith)
 
 /-- **A374 Sec. 1 (conclusion), `BoxL2`.** -/

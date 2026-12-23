@@ -30,9 +30,9 @@ def pat3 : Fin 8 → Bool := ![true, false, true, false, true, false, true, fals
 /-- The cycle `0,5,3,4,6`. -/
 def cyc3 : ZMod 5 → Fin 7 := ![0, 5, 3, 4, 6]
 
-theorem cyc3_ok : S0xCycOK h20s_S cyc3 pat3 := by decide
+private theorem cyc3_ok : S0xCycOK h20s_S cyc3 pat3 := by decide
 
-theorem cyc3_inj : Function.Injective cyc3 := by decide
+private theorem cyc3_inj : Function.Injective cyc3 := by decide
 
 variable {x : Fin 7 → ℝ³} (F : Frame20 x)
 
@@ -165,12 +165,12 @@ def pat8 : Fin 8 → Bool := ![false, true, true, false, false, false, false, fa
 /-- The cycle `0,1,3,5,2` (boundary of `B ∪ C`). -/
 def cyc8 : ZMod 5 → Fin 7 := ![0, 1, 3, 5, 2]
 
-theorem cyc8_ok : S0xCycOK h20s_S cyc8 pat8 := by decide
+private theorem cyc8_ok : S0xCycOK h20s_S cyc8 pat8 := by decide
 
-theorem cyc8_inj : Function.Injective cyc8 := by decide
+private theorem cyc8_inj : Function.Injective cyc8 := by decide
 
 /-- The identity `R1 * P1 + hm * VM = - Vq * Q`. -/
-lemma id_R1P1 (S : Shape20) :
+private lemma id_R1P1 (S : Shape20) :
     ((1-S.sp)*E0 S + (1-S.tm)*S.kp) * P1 S + S.hm * VM S = -(Vq S * Qq S) := by
   unfold E0 P1 VM Vq Mq Qq; ring
 
@@ -178,7 +178,7 @@ variable {x : Fin 7 → ℝ³} (F : Frame20 x)
 
 /-- **L8**: on I_MC with `Q = 0`, `A > 0`, `VM > 0` the point set is Rupert (the view `x0 - x6`
 with the facets `A`, `E`, `F` edge-on, resolved by the tilt `x5 - x0`). -/
-theorem imc_L8 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
+private theorem imc_L8 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
     (hE1 : (-F.S.sm*F.S.tm*F.S.tp + F.S.sm*F.S.tm + F.S.sm*F.S.tp - F.S.sm) * F.a12 +
       (F.S.hm*F.S.hp + F.S.hp*F.S.km*F.S.tm - F.S.hp*F.S.km) * F.gg = 0)
     (hE2 : (F.S.tm*F.S.tp - F.S.tm - F.S.tp + 1) * (F.a11 - F.a12) +
@@ -330,7 +330,7 @@ namespace Minimality.CaseC20
 namespace IMCT
 
 /-- A small positive `eps` with `eps * b < X` is available for each of finitely many pairs. -/
-lemma eps_aux {X b e : ℝ} (hX : 0 < X) (hb : 0 < b) (he : e ≤ X / (2 * b)) : e * b < X := by
+private lemma eps_aux {X b e : ℝ} (hX : 0 < X) (hb : 0 < b) (he : e ≤ X / (2 * b)) : e * b < X := by
   have h1 := mul_le_mul_of_nonneg_right he hb.le
   have h2 : X / (2 * b) * b = X / 2 := by field_simp
   linarith
@@ -341,16 +341,16 @@ def pat9 : Fin 8 → Bool := ![true, true, true, true, true, true, true, false]
 /-- The silhouette cycle `2,5,4,6` (the boundary of `H`). -/
 def cyc9 : ZMod 4 → Fin 7 := ![2, 5, 4, 6]
 
-theorem cyc9_ok : S0xCycOK h20s_S cyc9 pat9 := by decide
+private theorem cyc9_ok : S0xCycOK h20s_S cyc9 pat9 := by decide
 
-theorem cyc9_inj : Function.Injective cyc9 := by decide
+private theorem cyc9_inj : Function.Injective cyc9 := by decide
 
 variable {x : Fin 7 → ℝ³} (F : Frame20 x)
 
 /-- **L9'**: in the special position `lam = 0` with `a12 ux + a22 uy = 0` (the depth of `x6` at the
 line view of `B`, `D` vanishes), given the strict facings `LA, LE, LF, LG > 0` of the other facets,
 the point set is Rupert; the view is moved off the line of `B`, `D` by a small `eps`. -/
-theorem imc_L9p (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
+private theorem imc_L9p (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
     (hE1 : (-F.S.sm*F.S.tm*F.S.tp + F.S.sm*F.S.tm + F.S.sm*F.S.tp - F.S.sm) * F.a12 +
       (F.S.hm*F.S.hp + F.S.hp*F.S.km*F.S.tm - F.S.hp*F.S.km) * F.gg = 0)
     (hLA : 0 < LA F.S) (hLE : 0 < LE F.S) (hLF : 0 < LF F.S) (hLG : 0 < LG F.S)
@@ -459,20 +459,20 @@ namespace IMCT
 def pat11 : Fin 8 → Bool := ![true, false, true, true, true, false, true, false]
 /-- The cycle `0,5,4,6`. -/
 def cyc11 : ZMod 4 → Fin 7 := ![0, 5, 4, 6]
-theorem cyc11_ok : S0xCycOK h20s_S cyc11 pat11 := by decide
-theorem cyc11_inj : Function.Injective cyc11 := by decide
+private theorem cyc11_ok : S0xCycOK h20s_S cyc11 pat11 := by decide
+private theorem cyc11_inj : Function.Injective cyc11 := by decide
 
 /-- Pattern of L12: up `A E F G`, down `B C D H`. -/
 def pat12 : Fin 8 → Bool := ![true, false, false, false, true, true, true, false]
 /-- The cycle `0,1,3,4,6,2`. -/
 def cyc12 : ZMod 6 → Fin 7 := ![0, 1, 3, 4, 6, 2]
-theorem cyc12_ok : S0xCycOK h20s_S cyc12 pat12 := by decide
-theorem cyc12_inj : Function.Injective cyc12 := by decide
+private theorem cyc12_ok : S0xCycOK h20s_S cyc12 pat12 := by decide
+private theorem cyc12_inj : Function.Injective cyc12 := by decide
 
 variable {x : Fin 7 → ℝ³} (F : Frame20 x)
 
 /-- The common facing values at the view `x3 - x5 = (tm, 0, -hm)` in stratum Z (`Vq = 0`). -/
-lemma zfacings (hV : Vq F.S = 0) :
+private lemma zfacings (hV : Vq F.S = 0) :
     nf F.S ⟨F.S.tm, 0, -F.S.hm⟩ 0 = F.S.hm * F.S.sm ∧
     nf F.S ⟨F.S.tm, 0, -F.S.hm⟩ 1 = -(F.S.sp * c0 F.S) ∧
     nf F.S ⟨F.S.tm, 0, -F.S.hm⟩ 2 = 0 ∧
@@ -492,7 +492,7 @@ lemma zfacings (hV : Vq F.S = 0) :
   · rw [nf_H]; dsimp only; ring
 
 /-- The depths at the view `x3 - x5` (Z, `A > 0`): `z1 - z3`, `z3 - z4` scaled by `c = (1-tm)(1-tp)`. -/
-lemma zdepths (hE1 : (-F.S.sm*F.S.tm*F.S.tp + F.S.sm*F.S.tm + F.S.sm*F.S.tp - F.S.sm) * F.a12 +
+private lemma zdepths (hE1 : (-F.S.sm*F.S.tm*F.S.tp + F.S.sm*F.S.tm + F.S.sm*F.S.tp - F.S.sm) * F.a12 +
       (F.S.hm*F.S.hp + F.S.hp*F.S.km*F.S.tm - F.S.hp*F.S.km) * F.gg = 0)
     (hE2 : (F.S.tm*F.S.tp - F.S.tm - F.S.tp + 1) * (F.a11 - F.a12) +
       (F.S.tm*F.S.tp - F.S.tm - F.S.tp + 1) * F.a12 + (-F.S.hm*F.S.hp) * F.gg = 0) :
@@ -515,7 +515,7 @@ lemma zdepths (hE1 : (-F.S.sm*F.S.tm*F.S.tp + F.S.sm*F.S.tm + F.S.sm*F.S.tp - F.
 /-- Common positivity and setup for L11 and L12 are inside each theorem; this is **L11**:
 in stratum `Vq = 0` with `A > 0`, `Q ≥ 0`, if `z0 < z6` or `z4 < z6` at the view `x3 - x5`, the
 point set is Rupert (cycle `0,5,4,6`, tilt `(0,-1,0)`). -/
-theorem imc_L11 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
+private theorem imc_L11 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
     (hE1 : (-F.S.sm*F.S.tm*F.S.tp + F.S.sm*F.S.tm + F.S.sm*F.S.tp - F.S.sm) * F.a12 +
       (F.S.hm*F.S.hp + F.S.hp*F.S.km*F.S.tm - F.S.hp*F.S.km) * F.gg = 0)
     (hE2 : (F.S.tm*F.S.tp - F.S.tm - F.S.tp + 1) * (F.a11 - F.a12) +
@@ -589,7 +589,7 @@ theorem imc_L11 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFace
 
 /-- **L12**: in stratum `Vq = 0` with `A > 0`, `K > 0`, if `z6 < z4` and `z6 ≤ z0` at the view
 `x3 - x5`, the point set is Rupert (cycle `0,1,3,4,6,2`, tilt `(0,1,0)`). -/
-theorem imc_L12 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
+private theorem imc_L12 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
     (hE1 : (-F.S.sm*F.S.tm*F.S.tp + F.S.sm*F.S.tm + F.S.sm*F.S.tp - F.S.sm) * F.a12 +
       (F.S.hm*F.S.hp + F.S.hp*F.S.km*F.S.tm - F.S.hp*F.S.km) * F.gg = 0)
     (hE2 : (F.S.tm*F.S.tp - F.S.tm - F.S.tp + 1) * (F.a11 - F.a12) +
@@ -700,7 +700,7 @@ namespace IMCT
 variable (S : Shape20)
 
 /-- On `Vq <= 0` the quantity `A` is positive: `(1-tp) Vq = -(1-sp) tp A + tm roof` and `roof > 0`. -/
-lemma A_pos_of_Vq (hV : Vq S ≤ 0) : 0 < Aq S := by
+private lemma A_pos_of_Vq (hV : Vq S ≤ 0) : 0 < Aq S := by
   have e : (1 - S.tp) * Vq S = -(1 - S.sp) * S.tp * Aq S
       + S.tm * (S.hp * (1 - S.sp) - S.kp * (1 - S.tp)) := by unfold Vq Aq; ring
   have h1 := S.tp1; have h2 := S.roofP; have h3 := S.tm_pos; have h4 := S.sp1; have h5 := S.tp_pos
@@ -710,7 +710,7 @@ lemma A_pos_of_Vq (hV : Vq S ≤ 0) : 0 < Aq S := by
     mul_nonneg h1.le (neg_nonneg.2 hV)]
 
 /-- If `K = 0` and `Q >= 0` then `VM > 0` (so the tree never reaches `VM <= 0` with `K = 0`). -/
-lemma VM_pos_of_K0 (hK : Kq S = 0) (hQ : 0 ≤ Qq S) : 0 < VM S := by
+private lemma VM_pos_of_K0 (hK : Kq S = 0) (hQ : 0 ≤ Qq S) : 0 < VM S := by
   have hkm : S.km = S.hm := by unfold Kq at hK; linarith
   have h1 := S.tp1; have h3 := S.tm_pos; have h4 := S.sp1; have h5 := S.tp_pos
   have hsm := S.sm_pos; have hhp := S.hp_pos; have hkp := S.kp_pos; have hkm0 := S.km_pos
@@ -727,7 +727,7 @@ lemma VM_pos_of_K0 (hK : Kq S = 0) (hQ : 0 ≤ Qq S) : 0 < VM S := by
   linarith [mul_pos (mul_pos h4 hhp) h3, mul_pos hkp hpos]
 
 /-- `E0 > 0` follows from `Q >= 0` and `den > 0`, since `Q = sm E0 - den`. -/
-lemma E0_pos (hden : 0 < S.hm + S.km * S.tm - S.km) (hQ : 0 ≤ Qq S) :
+private lemma E0_pos (hden : 0 < S.hm + S.km * S.tm - S.km) (hQ : 0 ≤ Qq S) :
     0 < S.hm * S.tp - S.hp * (1 - S.tm) := by
   have e : S.sm * (S.hm * S.tp - S.hp * (1 - S.tm)) = Qq S + (S.hm + S.km * S.tm - S.km) := by
     unfold Qq; ring
@@ -762,7 +762,7 @@ variable (F : Frame20 x)
 
 /-- Leaves L7 and L8: with `Q >= 0`, `A > 0`, `F15 >= 0`, `VM > 0` the set is Rupert
 (L7 when `Q > 0`, the tilted leaf L8 when `Q = 0`). -/
-lemma imc_L78 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
+private lemma imc_L78 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
     (hI : F.IMC) (hQ : 0 ≤ Qq F.S) (hA : 0 < Aq F.S) (hF : 0 ≤ F15 F.S) (hVM : 0 < VM F.S) :
     IsRupert (univ.image x) := by
   rcases hQ.eq_or_lt with h | h

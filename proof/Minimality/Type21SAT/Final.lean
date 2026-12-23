@@ -24,7 +24,7 @@ open Minimality.H29.SAT
 variable {x : Fin 7 → ℝ³}
 
 /-- **The facets of a realized type 21 shape.** -/
-theorem facets_of_realizes3 (hR : RealizesFaces x (sevenTypeFaces 20)) : Nonempty (Facets21 x) := by
+private theorem facets_of_realizes3 (hR : RealizesFaces x (sevenTypeFaces 20)) : Nonempty (Facets21 x) := by
   have hf : sevenTypeFaces 20 = [{0, 1, 4}, {0, 1, 5}, {0, 2, 5, 6}, {0, 4, 6}, {1, 3, 4}, {1, 3, 5},
       {2, 3, 4, 6}, {2, 3, 5}] := by decide
   have key : ∀ i j : Fin 7, i ≠ j → ∃ f ∈ sevenTypeFaces 20, i ∈ f ∧ j ∉ f := by
@@ -52,7 +52,7 @@ theorem facets_of_realizes3 (hR : RealizesFaces x (sevenTypeFaces 20)) : Nonempt
 
 /-- **Case B, both chiralities.**  If the numbered clauses of core B are unsatisfiable, every shape with `Facets21 x` and
 `D ∥ H` is Rupert (the other chirality by the reflection). -/
-theorem caseB_all (hB : CoreUnsatB) {x : Fin 7 → ℝ³} (T : Facets21 x)
+private theorem caseB_all (hB : CoreUnsatB) {x : Fin 7 → ℝ³} (T : Facets21 x)
     (hpar : ∃ r : ℝ, T.f046.N = r • T.f235.N) : IsRupert (univ.image x) := by
   by_cases hc : 0 < det3 (x 0 - x 2) (x 3 - x 2) (x 6 - x 2)
   · exact caseB_of_unsat_T hB T hc hpar

@@ -50,7 +50,7 @@ theorem FarDepthOK.symm {Q1 Q2 : Finset ℝ³} {far1 far2 : ℝ³ → Prop} {d :
       c p' hp' f' dp q' hq' f dq (Ne.symm ne) e.symm⟩)
 
 /-- `FarDepthOK` only depends on the far predicates on the faces. -/
-theorem FarDepthOK.congr {Q1 Q2 : Finset ℝ³} {far1 far2 far1' far2' : ℝ³ → Prop}
+private theorem FarDepthOK.congr {Q1 Q2 : Finset ℝ³} {far1 far2 far1' far2' : ℝ³ → Prop}
     {d : ℝ³ → ℝ} (h : FarDepthOK Q1 Q2 far1 far2 d) (h1 : ∀ p ∈ Q1, far1 p ↔ far1' p)
     (h2 : ∀ q ∈ Q2, far2 q ↔ far2' q) : FarDepthOK Q1 Q2 far1' far2' d := by
   intro p hp q hq hpq f1 f2 hd
@@ -152,7 +152,7 @@ theorem RectOK.symm {Q1 Q2 : Finset ℝ³} {far1 far2 : ℝ³ → Prop} {d : ℝ
     rw [Finset.union_comm]
     exact h3 w hw hp.symm
 
-theorem RectOK.congr {Q1 Q2 : Finset ℝ³} {far1 far2 far1' far2' : ℝ³ → Prop} {d : ℝ³ → ℝ}
+private theorem RectOK.congr {Q1 Q2 : Finset ℝ³} {far1 far2 far1' far2' : ℝ³ → Prop} {d : ℝ³ → ℝ}
     (h : RectOK Q1 Q2 far1 far2 d) (h1 : ∀ p ∈ Q1, far1 p ↔ far1' p)
     (h2 : ∀ q ∈ Q2, far2 q ↔ far2' q) : RectOK Q1 Q2 far1' far2' d := by
   rcases h with h | h | ⟨c1, c2, c3⟩
@@ -228,7 +228,7 @@ theorem FarDepthOKT.symm {Q1 Q2 : Finset ℝ³} {far1 far2 : ℝ³ → Prop} {d 
     · exact Or.inr c.symm
 
 /-- `FarDepthOKT` only depends on the far predicates on the faces. -/
-theorem FarDepthOKT.congr {Q1 Q2 : Finset ℝ³} {far1 far2 far1' far2' : ℝ³ → Prop}
+private theorem FarDepthOKT.congr {Q1 Q2 : Finset ℝ³} {far1 far2 far1' far2' : ℝ³ → Prop}
     {d : ℝ³ → ℝ} (h : FarDepthOKT Q1 Q2 far1 far2 d) (h1 : ∀ p ∈ Q1, far1 p ↔ far1' p)
     (h2 : ∀ q ∈ Q2, far2 q ↔ far2' q) : FarDepthOKT Q1 Q2 far1' far2' d := by
   intro p hp q hq hpq f1 f2 hd
@@ -294,7 +294,7 @@ theorem FarDepthOKT.map {Q1 Q2 : Finset ℝ³} {far1 far2 far1' far2' : ℝ³ �
 `hfar_of_sep`: all tops different from both ends of the other face; exactly one face with a
 vertical far edge; or both with a vertical far edge, and not the rectangle (tops or bottoms
 differ). -/
-theorem sep_of_farDepth {Q1 Q2 : Finset ℝ³} {far1 far2 : ℝ³ → Prop}
+private theorem sep_of_farDepth {Q1 Q2 : Finset ℝ³} {far1 far2 : ℝ³ → Prop}
     (hT : FarDepthOK Q1 Q2 far1 far2 (fun p => p 2))
     (hpq : ∀ p ∈ Q1, ∀ q ∈ Q2, far1 p → p ≠ q) {cz cz' dz dz' : ℝ} {pU pL qU qL : ℝ³}
     (hpU : pU ∈ Q1) (fU : far1 pU) (zU : pU 2 = cz) (hpL : pL ∈ Q1) (fL : far1 pL)
@@ -352,7 +352,7 @@ theorem sep_of_farDepth {Q1 Q2 : Finset ℝ³} {far1 far2 : ℝ³ → Prop}
 
 /-- **From `FarDepthOKT` to the chain hypothesis of the frames** (as `sep_of_farDepth`): with a
 the rectangle allowed (`RectOK`, `TRI`) the full rectangle is also allowed. -/
-theorem sep_of_farDepthT {Q1 Q2 : Finset ℝ³} {far1 far2 : ℝ³ → Prop}
+private theorem sep_of_farDepthT {Q1 Q2 : Finset ℝ³} {far1 far2 : ℝ³ → Prop}
     {TRI : Prop} (hTRI : RectOK Q1 Q2 far1 far2 (fun p => p 2) → TRI)
     (hT : FarDepthOKT Q1 Q2 far1 far2 (fun p => p 2))
     (hpq : ∀ p ∈ Q1, ∀ q ∈ Q2, far1 p → p ≠ q) {cz cz' dz dz' : ℝ} {pU pL qU qL : ℝ³}
@@ -423,7 +423,7 @@ line allowed, with the far-depth condition `FarDepthOKT`.** As
 parallel to the view, anywhere on a face).  When both faces have a vertical far edge the tilt
 sector is chosen by the depths of the far ends, tops or bottoms (`isRupert_vertex_frame_par'`,
 FEWER-FACES-PROOFS.md Proposition 23.19); only the full rectangle is excluded. -/
-theorem isRupert_vertex_coords_par' (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q1 Q2 : Finset ℝ³)
+private theorem isRupert_vertex_coords_par' (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q1 Q2 : Finset ℝ³)
     (v : ℝ³) (a b : ℝ³ → ℝ) (hy : ∀ p ∈ V, p = oblPt O r1 r2 (a p) (b p) (p 2))
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hint : Q1 ∩ Q2 = {v})
     (hb1 : ∀ p ∈ Q1, b p = 0) (hb1' : ∀ p ∈ V, p ∉ Q1 → 0 < b p)
@@ -718,7 +718,7 @@ set_option maxHeartbeats 4000000 in
 /-- **Lemma T over a vertex, the planes vertical, segments parallel to the
 view line allowed** (as `isRupert_facets_vertex_vertical` without `hpar`), with no
 unique-far-end condition (`isRupert_vertex_coords_par'`). -/
-theorem isRupert_facets_vertex_vertical_par' (V Q1 Q2 : Finset ℝ³) (v : ℝ³)
+private theorem isRupert_facets_vertex_vertical_par' (V Q1 Q2 : Finset ℝ³) (v : ℝ³)
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hint : Q1 ∩ Q2 = {v}) (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ)
     (z1 : ∀ p ∈ Q1, f1 p = 0) (n1 : ∀ p ∈ V, p ∉ Q1 → f1 p < 0)
     (z2 : ∀ p ∈ Q2, f2 p = 0) (n2 : ∀ p ∈ V, p ∉ Q2 → f2 p < 0)
@@ -834,7 +834,7 @@ theorem isRupert_facets_vertex_vertical_par' (V Q1 Q2 : Finset ℝ³) (v : ℝ³
 set_option maxHeartbeats 4000000 in
 /-- **Lemma T over a vertex, any frame, segments parallel to the view line
 allowed** (as `isRupert_facets_vertex` without `hpar`), with no unique-far-end condition. -/
-theorem isRupert_facets_vertex_par' (V Q1 Q2 : Finset ℝ³) (v : ℝ³)
+private theorem isRupert_facets_vertex_par' (V Q1 Q2 : Finset ℝ³) (v : ℝ³)
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hint : Q1 ∩ Q2 = {v}) (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ)
     (z1 : ∀ p ∈ Q1, f1 p = 0) (n1 : ∀ p ∈ V, p ∉ Q1 → f1 p < 0)
     (z2 : ∀ p ∈ Q2, f2 p = 0) (n2 : ∀ p ∈ V, p ∉ Q2 → f2 p < 0)
@@ -1001,7 +1001,7 @@ set_option maxHeartbeats 4000000 in
 /-- **Lemma T over an edge in coordinates, segments parallel to the view line
 allowed** (as `isRupert_edge_coords` without the injectivity hypotheses), with no
 unique-far-end condition (`isRupert_edge_frame_par'`). -/
-theorem isRupert_edge_coords_par' (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q1 Q2 : Finset ℝ³)
+private theorem isRupert_edge_coords_par' (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q1 Q2 : Finset ℝ³)
     (v w : ℝ³) (hvw : v 2 < w 2) (a b : ℝ³ → ℝ)
     (hy : ∀ p ∈ V, p = oblPt O r1 r2 (a p) (b p) (p 2))
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hint : Q1 ∩ Q2 = {v, w})
@@ -1284,7 +1284,7 @@ set_option maxHeartbeats 4000000 in
 /-- **Lemma T over an edge, the edge vertical (`v` below `w`), segments parallel
 to it allowed** (as `isRupert_facets_edge_vertical_lt` without `hpar`), with no
 unique-far-end condition. -/
-theorem isRupert_facets_edge_vertical_lt_par' (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) (hvw : v 2 < w 2)
+private theorem isRupert_facets_edge_vertical_lt_par' (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) (hvw : v 2 < w 2)
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hint : Q1 ∩ Q2 = {v, w}) (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ)
     (z1 : ∀ p ∈ Q1, f1 p = 0) (n1 : ∀ p ∈ V, p ∉ Q1 → f1 p < 0)
     (z2 : ∀ p ∈ Q2, f2 p = 0) (n2 : ∀ p ∈ V, p ∉ Q2 → f2 p < 0)
@@ -1393,7 +1393,7 @@ theorem isRupert_facets_edge_vertical_lt_par' (V Q1 Q2 : Finset ℝ³) (v w : �
 
 /-- **Lemma T over an edge, the edge vertical, segments parallel to it
 allowed, with no unique-far-end condition.** -/
-theorem isRupert_facets_edge_vertical_par' (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) 
+private theorem isRupert_facets_edge_vertical_par' (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) 
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hint : Q1 ∩ Q2 = {v, w}) (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ)
     (z1 : ∀ p ∈ Q1, f1 p = 0) (n1 : ∀ p ∈ V, p ∉ Q1 → f1 p < 0)
     (z2 : ∀ p ∈ Q2, f2 p = 0) (n2 : ∀ p ∈ V, p ∉ Q2 → f2 p < 0)
@@ -1430,7 +1430,7 @@ theorem isRupert_facets_edge_vertical_par' (V Q1 Q2 : Finset ℝ³) (v w : ℝ³
 set_option maxHeartbeats 4000000 in
 /-- **Lemma T over an edge, any frame, segments parallel to the edge allowed**
 (as `isRupert_facets_edge` without `hpar`), with no unique-far-end condition. -/
-theorem isRupert_facets_edge_par' (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) (hvw : v ≠ w)
+private theorem isRupert_facets_edge_par' (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) (hvw : v ≠ w)
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hint : Q1 ∩ Q2 = {v, w}) (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ)
     (z1 : ∀ p ∈ Q1, f1 p = 0) (n1 : ∀ p ∈ V, p ∉ Q1 → f1 p < 0)
     (z2 : ∀ p ∈ Q2, f2 p = 0) (n2 : ∀ p ∈ V, p ∉ Q2 → f2 p < 0)

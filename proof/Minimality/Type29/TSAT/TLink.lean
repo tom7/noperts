@@ -22,7 +22,7 @@ namespace Minimality.H29T.SAT
 open Minimality.H29.SAT
 
 /-- A list of rows covers: the clause covers one of them. -/
-theorem holdsW_of_cover {g : Geo} {cl : List LitW} {rows : List (List LitW)}
+private theorem holdsW_of_cover {g : Geo} {cl : List LitW} {rows : List (List LitW)}
     (hr : ∀ s ∈ rows, HoldsW (rhoW g) s) (hc : rows.any (fun s => coversW cl s) = true) :
     HoldsW (rhoW g) cl := by
   obtain ⟨s, hs, h⟩ := List.any_eq_true.mp hc
@@ -59,7 +59,7 @@ def linkChk (t e1 e2 f h : Nat) (kap : Int) : Bool :=
   decide (t < 9) && decide (e1 < e2) && decide (e2 < 21) && decide (f < h) && decide (h < 21) &&
   inFe t e1 && inFe t e2 && !oppSides t e1 e2 && decide (kap ≠ 0) && decide (Aconst t e1 e2 = kap)
 
-theorem link_sound {g : Geo} (hG : GeoOK g) {t e1 e2 f h : Nat} {kap : Int}
+private theorem link_sound {g : Geo} (hG : GeoOK g) {t e1 e2 f h : Nat} {kap : Int}
     (hc : linkChk t e1 e2 f h kap = true) : ∀ cl ∈ linkRows t e1 e2 f h kap, HoldsW (rhoW g) cl := by
   simp only [linkChk, Bool.and_eq_true, Bool.not_eq_true', decide_eq_true_eq] at hc
   obtain ⟨⟨⟨⟨⟨⟨⟨⟨⟨ht, h12⟩, h2⟩, hfh⟩, hh⟩, i1⟩, i2⟩, -⟩, hk0⟩, hk⟩ := hc
@@ -112,7 +112,7 @@ theorem link_cover {g : Geo} (hG : GeoOK g) {t e1 e2 f h : Nat} {kap : Int}
 
 /-! ### Family 31: Pluecker -/
 
-theorem plucker_id (n a b c d : ℝ³) :
+private theorem plucker_id (n a b c d : ℝ³) :
     det3 n a b * det3 n c d - det3 n a c * det3 n b d + det3 n a d * det3 n b c = 0 := by
   simp only [det3_expand]; ring
 
@@ -121,7 +121,7 @@ def plkRows (t a b c d : Nat) : List (List LitW) :=
 
 def plkChk (_t a b c d : Nat) : Bool := decide (a < b) && decide (b < c) && decide (c < d)
 
-theorem plk_sound {g : Geo} {t a b c d : Nat} :
+private theorem plk_sound {g : Geo} {t a b c d : Nat} :
     ∀ cl ∈ plkRows t a b c d, HoldsW (rhoW g) cl := by
   have P := fun x y => SgW_P g t x y
   refine z4W_sound (mulW (P a b) (P c d)) (mulW (P a c) (P b d)).neg (mulW (P a d) (P b c))
@@ -136,13 +136,13 @@ theorem plk_cover {g : Geo} {t a b c d : Nat} {cl : List LitW}
 
 /-! ### Family 32: Cramer -/
 
-theorem cramer_id (N u v w l : ℝ³) (h : ⟪l, N⟫ = 0) :
+private theorem cramer_id (N u v w l : ℝ³) (h : ⟪l, N⟫ = 0) :
     ⟪l, u⟫ * det3 v w N - ⟪l, v⟫ * det3 u w N + ⟪l, w⟫ * det3 u v N = 0 := by
   have fd := four_dep N u v w l
   rw [Minimality.H29.SAT.det3_cyc N v w, Minimality.H29.SAT.det3_cyc N u w, Minimality.H29.SAT.det3_cyc N u v] at fd
   linear_combination (-1 : ℝ) * fd + det3 u v w * h
 
-theorem cross_inner_self_left (a b : ℝ³) : ⟪cross a b, a⟫ = 0 := by
+private theorem cross_inner_self_left (a b : ℝ³) : ⟪cross a b, a⟫ = 0 := by
   simp only [inn3, cross_apply_zero, cross_apply_one, cross_apply_two]; ring
 
 /-- The functional of the Cramer row: `kind = 0`: `T(x, .)`; `kind = 1`: `lineS(t, x, .)` given by the `LS` line `(view, k)`. -/
@@ -159,7 +159,7 @@ def cramChk (t kind x view : Nat) (k : Int) (a b c : Nat) : Bool :=
   (if kind = 0 then decide (x < 21) && inFe t x
    else decide (kind = 1) && decide (x < 9) && lsOK t x view k)
 
-theorem lfun_sound {g : Geo} (hG : GeoOK g) {t kind x view : Nat} {k : Int}
+private theorem lfun_sound {g : Geo} (hG : GeoOK g) {t kind x view : Nat} {k : Int}
     (hc : (if kind = 0 then decide (x < 21) && inFe t x
            else decide (kind = 1) && decide (x < 9) && lsOK t x view k) = true) :
     ∃ l : ℝ³, ⟪l, g.N t⟫ = 0 ∧ ∀ w, w < 21 → SgW (rhoW g) (lfunS kind view k x w) ⟪l, g.dv w⟫ := by
@@ -176,7 +176,7 @@ theorem lfun_sound {g : Geo} (hG : GeoOK g) {t kind x view : Nat} {k : Int}
     obtain ⟨⟨-, -⟩, hl⟩ := hc
     exact ⟨cross (g.N t) (g.N x), cross_inner_self_left _ _, fun w hw => ls_sound hG.hF hG.hO hl hw⟩
 
-theorem cram_sound {g : Geo} (hG : GeoOK g) {t kind x view : Nat} {k : Int} {a b c : Nat}
+private theorem cram_sound {g : Geo} (hG : GeoOK g) {t kind x view : Nat} {k : Int} {a b c : Nat}
     (hc : cramChk t kind x view k a b c = true) :
     ∀ cl ∈ cramRows t kind x view k a b c, HoldsW (rhoW g) cl := by
   simp only [cramChk, Bool.and_eq_true, decide_eq_true_eq] at hc
@@ -204,7 +204,7 @@ def prowRows (t f a b c : Nat) : List (List LitW) :=
 
 def prowChk (_t _f a b c : Nat) : Bool := decide (a < b) && decide (b < c) && decide (c < 7)
 
-theorem oW_sound {g : Geo} (t f : Nat) {a b : Nat} (hab : a ≠ b) (ha : a < 7) (hb : b < 7) :
+private theorem oW_sound {g : Geo} (t f : Nat) {a b : Nat} (hab : a ≠ b) (ha : a < 7) (hb : b < 7) :
     SgW (rhoW g) (oW t f a b) (det3 (g.dv f) (g.x a - g.x b) (g.N t)) := by
   have key : ∀ a < 7, ∀ b < 7, a < b → EI a b < 21 ∧ EA (EI a b) = a ∧ EB (EI a b) = b := by
     decide +kernel
@@ -227,7 +227,7 @@ theorem oW_sound {g : Geo} (t f : Nat) {a b : Nat} (hab : a ≠ b) (ha : a < 7) 
     rw [e] at this
     exact this
 
-theorem prow_sound {g : Geo} {t f a b c : Nat} (hc : prowChk t f a b c = true) :
+private theorem prow_sound {g : Geo} {t f a b c : Nat} (hc : prowChk t f a b c = true) :
     ∀ cl ∈ prowRows t f a b c, HoldsW (rhoW g) cl := by
   simp only [prowChk, Bool.and_eq_true, decide_eq_true_eq] at hc
   obtain ⟨⟨hab, hbc⟩, hc7⟩ := hc

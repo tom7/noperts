@@ -62,7 +62,7 @@ theorem AllP.mem {α : Type} {P : α → Prop} : ∀ {l : List α}, AllP P l →
     · exact h.1
     · exact AllP.mem (l := c :: l) h.2 a ha
 
-theorem AnyP.exists {α : Type} {P : α → Prop} : ∀ {l : List α}, AnyP P l → ∃ a ∈ l, P a
+private theorem AnyP.exists {α : Type} {P : α → Prop} : ∀ {l : List α}, AnyP P l → ∃ a ∈ l, P a
   | [], h => h.elim
   | [b], h => ⟨b, List.mem_singleton_self b, h⟩
   | b :: c :: l, h => by
@@ -103,7 +103,7 @@ theorem lexLt3_trans {p q r : ℝ × ℝ × ℝ} (h1 : LexLt3 p q) (h2 : LexLt3 
     | (right; exact ⟨by linarith, Or.inl (by linarith)⟩)
     | (right; exact ⟨by linarith, Or.inr ⟨by linarith, by linarith⟩⟩)
 
-theorem lexLt3_irrefl (p : ℝ × ℝ × ℝ) : ¬ LexLt3 p p := by
+private theorem lexLt3_irrefl (p : ℝ × ℝ × ℝ) : ¬ LexLt3 p p := by
   unfold LexLt3 LexPos3
   simp only [sub_self, lt_self_iff_false, true_and, false_or, not_false_eq_true]
 
@@ -117,7 +117,7 @@ def wStep (R : List (ℕ × ℕ)) (p : ℕ) : List (ℕ × ℕ) :=
 /-- Transitive closure of a pair list on positions `0 … k-1` (Warshall). -/
 def closeW (k : ℕ) (R : List (ℕ × ℕ)) : List (ℕ × ℕ) := (List.range k).foldl wStep R
 
-theorem wStep_sound {P : ℕ → ℕ → Prop} (htr : ∀ a b c, P a b → P b c → P a c) {R : List (ℕ × ℕ)}
+private theorem wStep_sound {P : ℕ → ℕ → Prop} (htr : ∀ a b c, P a b → P b c → P a c) {R : List (ℕ × ℕ)}
     (h : ∀ q ∈ R, P q.1 q.2) (p : ℕ) : ∀ q ∈ wStep R p, P q.1 q.2 := by
   intro q hq
   simp only [wStep, List.mem_append, List.mem_flatMap, List.mem_filter, List.mem_map, beq_iff_eq] at hq
@@ -176,7 +176,7 @@ theorem robUniLex_of_pairs {k : ℕ} [NeZero k] (z : ZMod k → ℝ × ℝ × �
   · have := hR _ h1; simp only [cB, cS] at this; exact Or.inr (Or.inr (Or.inl this))
   · have := hR _ h1; simp only [cS] at this; exact Or.inr (Or.inr (Or.inr this))
 
-theorem robUniLex_of_cnf' {k : ℕ} [NeZero k] (z : ZMod k → ℝ × ℝ × ℝ) (cls : List (List (ℕ × ℕ)))
+private theorem robUniLex_of_cnf' {k : ℕ} [NeZero k] (z : ZMod k → ℝ × ℝ × ℝ) (cls : List (List (ℕ × ℕ)))
     (h : ∀ cl ∈ cls, ∃ p ∈ cl, LexLt3 (z p.1) (z p.2)) (hok : cnfRU k cls = true) : RobUniLex z := by
   obtain ⟨ch, hch, hall⟩ := exists_choice h
   exact robUniLex_of_pairs z ch hall (List.all_eq_true.1 hok ch hch)
@@ -219,16 +219,16 @@ def CmpRel (s : SignType) (a b : ℝ) : Prop :=
   | .zero => a = b
   | .neg => a < b
 
-theorem SgnRel.neg {s : SignType} {r : ℝ} (h : SgnRel s r) : SgnRel (-s) (-r) := by
+private theorem SgnRel.neg {s : SignType} {r : ℝ} (h : SgnRel s r) : SgnRel (-s) (-r) := by
   cases s
   · change -r = 0; change r = 0 at h; rw [h, neg_zero]
   · change 0 < -r; change r < 0 at h; linarith
   · change -r < 0; change 0 < r at h; linarith
 
-theorem CmpRel.sgn {s : SignType} {a b : ℝ} (h : CmpRel s a b) : SgnRel s (a - b) := by
+private theorem CmpRel.sgn {s : SignType} {a b : ℝ} (h : CmpRel s a b) : SgnRel s (a - b) := by
   cases s <;> simp only [CmpRel, SgnRel] at h ⊢ <;> linarith
 
-theorem CmpRel.sgn_swap {s : SignType} {a b : ℝ} (h : CmpRel s b a) : SgnRel (-s) (a - b) := by
+private theorem CmpRel.sgn_swap {s : SignType} {a b : ℝ} (h : CmpRel s b a) : SgnRel (-s) (a - b) := by
   have := h.sgn.neg
   rwa [neg_sub] at this
 
@@ -243,7 +243,7 @@ def pairSgn (t : Fin 9) (a b : Fin 7) : Option SignType :=
   | false, true => some .neg
   | false, false => none
 
-theorem pairSgn_sound (F : S0xFac 9 s0x_S24 x) {t : Fin 9} {a b : Fin 7} {s : SignType}
+private theorem pairSgn_sound (F : S0xFac 9 s0x_S24 x) {t : Fin 9} {a b : Fin 7} {s : SignType}
     (h : pairSgn t a b = some s) : SgnRel s (F.f t (x a) - F.f t (x b)) := by
   unfold pairSgn memS at h
   by_cases ha : a ∈ s0x_S24 t <;> by_cases hb : b ∈ s0x_S24 t <;>
@@ -281,7 +281,7 @@ def Lev.rimSgn (v w : Fin 7) : Lev → Option SignType
   | .nrm t p => cond p (pairSgn t v w) ((pairSgn t v w).map Neg.neg)
   | .free => none
 
-theorem Lev.facSgn_sound (F : S0xFac 9 s0x_S24 x) (fr : ℝ³) {lv : Lev} {t : Fin 9} {s : SignType}
+private theorem Lev.facSgn_sound (F : S0xFac 9 s0x_S24 x) (fr : ℝ³) {lv : Lev} {t : Fin 9} {s : SignType}
     (h : lv.facSgn t = some s) : SgnRel s ⟪F.N t, lv.vec F fr⟫ := by
   cases lv with
   | pair a b =>
@@ -298,7 +298,7 @@ theorem Lev.facSgn_sound (F : S0xFac 9 s0x_S24 x) (fr : ℝ³) {lv : Lev} {t : F
     · exact hN
   | free => simp [Lev.facSgn] at h
 
-theorem Lev.rimSgn_sound (F : S0xFac 9 s0x_S24 x) (fr : ℝ³) {lv : Lev} {v w : Fin 7} {s : SignType}
+private theorem Lev.rimSgn_sound (F : S0xFac 9 s0x_S24 x) (fr : ℝ³) {lv : Lev} {v w : Fin 7} {s : SignType}
     (h : lv.rimSgn v w = some s) : SgnRel s (⟪x v, lv.vec F fr⟫ - ⟪x w, lv.vec F fr⟫) := by
   rw [← inner_sub_left]
   cases lv with
@@ -378,7 +378,7 @@ def rimSgnK (L : Fin 3 → Lev) (rf : List RimAtom) (v w : Fin 7) (l : Fin 3) : 
     | some p => some (-p.2.2.2)
     | none => (L l).rimSgn v w
 
-theorem facSgnK_sound (F : S0xFac 9 s0x_S24 x) (L : Fin 3 → Lev) (fr : Fin 3 → ℝ³) {ff : List FacFact}
+private theorem facSgnK_sound (F : S0xFac 9 s0x_S24 x) (L : Fin 3 → Lev) (fr : Fin 3 → ℝ³) {ff : List FacFact}
     (hff : FacFacts F L fr ff) (t : Fin 9) (l : Fin 3) (s : SignType) (h : facSgnK L ff t l = some s) :
     SgnRel s ⟪F.N t, (L l).vec F (fr l)⟫ := by
   unfold facSgnK at h
@@ -395,7 +395,7 @@ theorem facSgnK_sound (F : S0xFac 9 s0x_S24 x) (L : Fin 3 → Lev) (fr : Fin 3 �
     exact this
   · exact Lev.facSgn_sound F (fr l) h
 
-theorem rimSgnK_sound (F : S0xFac 9 s0x_S24 x) (L : Fin 3 → Lev) (fr : Fin 3 → ℝ³) {rf : List RimAtom}
+private theorem rimSgnK_sound (F : S0xFac 9 s0x_S24 x) (L : Fin 3 → Lev) (fr : Fin 3 → ℝ³) {rf : List RimAtom}
     (hrf : ∀ p ∈ rf, CmpRel p.2.2.2 ⟪x p.1, (L p.2.2.1).vec F (fr p.2.2.1)⟫
       ⟪x p.2.1, (L p.2.2.1).vec F (fr p.2.2.1)⟫)
     (v w : Fin 7) (l : Fin 3) (s : SignType) (h : rimSgnK L rf v w l = some s) :
@@ -438,7 +438,7 @@ def lexB : Option SignType → Option SignType → Option SignType → Bool
 /-- Negated known sign. -/
 def negO (o : Option SignType) : Option SignType := o.map Neg.neg
 
-theorem lexB_sound {o0 o1 o2 : Option SignType} {a b c : ℝ} (h : lexB o0 o1 o2 = true)
+private theorem lexB_sound {o0 o1 o2 : Option SignType} {a b c : ℝ} (h : lexB o0 o1 o2 = true)
     (h0 : ∀ s, o0 = some s → SgnRel s a) (h1 : ∀ s, o1 = some s → SgnRel s b)
     (h2 : ∀ s, o2 = some s → SgnRel s c) : LexPos3 a b c := by
   unfold lexB at h
@@ -448,7 +448,7 @@ theorem lexB_sound {o0 o1 o2 : Option SignType} {a b c : ℝ} (h : lexB o0 o1 o2
   · exact Or.inr ⟨h0 _ rfl, Or.inr ⟨h1 _ rfl, h2 _ rfl⟩⟩
   · exact absurd h Bool.false_ne_true
 
-theorem negO_sound {o : Option SignType} {a : ℝ} (h : ∀ s, o = some s → SgnRel s a) :
+private theorem negO_sound {o : Option SignType} {a : ℝ} (h : ∀ s, o = some s → SgnRel s a) :
     ∀ s, negO o = some s → SgnRel s (-a) := by
   intro s hs
   simp only [negO, Option.map_eq_some_iff] at hs
@@ -511,12 +511,12 @@ def viewOK (L : Fin 3 → Lev) {k : ℕ} [NeZero k] (c : ZMod k → Fin 7) (U Dn
 
 /-! ### Soundness -/
 
-theorem posOf_sound {k : ℕ} {c : ZMod k → Fin 7} {v : Fin 7} {i : ℕ} (h : posOf c v = some i) :
+private theorem posOf_sound {k : ℕ} {c : ZMod k → Fin 7} {v : Fin 7} {i : ℕ} (h : posOf c v = some i) :
     c (i : ZMod k) = v := by
   have := List.find?_some h
   simpa using this
 
-theorem clausePos_sound (F : S0xFac 9 s0x_S24 x) (L : Fin 3 → Lev) (fr : Fin 3 → ℝ³) {k : ℕ}
+private theorem clausePos_sound (F : S0xFac 9 s0x_S24 x) (L : Fin 3 → Lev) (fr : Fin 3 → ℝ³) {k : ℕ}
     (c : ZMod k → Fin 7) : ∀ (cl : List (Fin 7 × Fin 7)) (cl' : List (ℕ × ℕ)), clausePos c cl = some cl' →
       (∃ p ∈ cl, LexLt3 (lexZ F L fr p.1) (lexZ F L fr p.2)) →
       ∃ q ∈ cl', LexLt3 (lexZ F L fr (c (q.1 : ZMod k))) (lexZ F L fr (c (q.2 : ZMod k)))
@@ -541,7 +541,7 @@ theorem clausePos_sound (F : S0xFac 9 s0x_S24 x) (L : Fin 3 → Lev) (fr : Fin 3
         exact ⟨q', List.mem_cons_of_mem _ hq', h'⟩
     · exact absurd h (by simp)
 
-theorem facOK_sound (F : S0xFac 9 s0x_S24 x) (L : Fin 3 → Lev) (fr : Fin 3 → ℝ³) {U Dn : Finset (Fin 9)}
+private theorem facOK_sound (F : S0xFac 9 s0x_S24 x) (L : Fin 3 → Lev) (fr : Fin 3 → ℝ³) {U Dn : Finset (Fin 9)}
     {ff : List FacFact} (hff : FacFacts F L fr ff) {lf : List (Fin 9 × Bool)} (hlf : LexFacFacts F L fr lf)
     (hok : facOK L U Dn ff lf = true) :
     (∀ t ∈ U, LexPos3 ⟪F.N t, (L 0).vec F (fr 0)⟫ ⟪F.N t, (L 1).vec F (fr 1)⟫ ⟪F.N t, (L 2).vec F (fr 2)⟫) ∧
@@ -567,7 +567,7 @@ theorem facOK_sound (F : S0xFac 9 s0x_S24 x) (L : Fin 3 → Lev) (fr : Fin 3 →
     · exact hl _ h1
     · exact lexB_sound h1 (negO_sound (hs t 0)) (negO_sound (hs t 1)) (negO_sound (hs t 2))
 
-theorem rimOK_sound (F : S0xFac 9 s0x_S24 x) (L : Fin 3 → Lev) (fr : Fin 3 → ℝ³) {k : ℕ} [NeZero k]
+private theorem rimOK_sound (F : S0xFac 9 s0x_S24 x) (L : Fin 3 → Lev) (fr : Fin 3 → ℝ³) {k : ℕ} [NeZero k]
     (c : ZMod k → Fin 7) {rf : List (List RimAtom)} (hrf : RimFacts F L fr rf)
     {lr : List (List (Fin 7 × Fin 7))} (hlr : LexRimFacts F L fr lr) (hok : rimOK L c rf lr = true) :
     RobUniLex fun i => lexZ F L fr (c i) := by

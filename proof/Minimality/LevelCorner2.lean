@@ -23,7 +23,7 @@ open Minimality (pt pt_zero pt_one pt_two cross IsFrame orthoFrameMat orthoFrame
   isRupert_of_frame_image)
 
 /-- `a e + b` is eventually positive as `e → ∞` when `a ≥ 0` and `b > 0` in case `a = 0`. -/
-theorem lc2_ev_affine (a b : ℝ) (ha : 0 ≤ a) (hb : a = 0 → 0 < b) :
+private theorem lc2_ev_affine (a b : ℝ) (ha : 0 ≤ a) (hb : a = 0 → 0 < b) :
     ∀ᶠ e in atTop, 0 < e * a + b := by
   rcases ha.eq_or_lt with h | h
   · refine Eventually.of_forall fun e => ?_
@@ -70,7 +70,7 @@ theorem exists_window2 {ι : Type*} [Finite ι] (h y : ι → ℝ) (lev : ι →
 
 /-- The Level Corner Slide Lemma with several level points, motion parameters given: every
 point other than `J` is short of `J` or level with it (off the floor) with the tilt inequality. -/
-theorem level_core2_param {n : ℕ} (x : Fin n → ℝ³) (c J M P W : Fin n) (L H e A t1 Tm : ℝ)
+private theorem level_core2_param {n : ℕ} (x : Fin n → ℝ³) (c J M P W : Fin n) (L H e A t1 Tm : ℝ)
     (hL : 0 < L) (hH : 0 < H) (hc : x c = pt 0 0 0) (hJ : x J = pt 0 L 0) (hM : x M = pt 0 0 H)
     (hQ : ∀ i, 0 ≤ x i 1 ∧ 0 ≤ x i 2)
     (hD : ∀ i, i ≠ c → i ≠ J → i ≠ M → 0 < x i 0)
@@ -176,7 +176,7 @@ theorem level_core2 {n : ℕ} (x : Fin n → ℝ³) (c J M P W : Fin n) (L H : �
   intro i hiJ
   exact (hNj i hiJ).imp id fun h => ⟨h.1, h.2.1, hAP i ⟨hiJ, h⟩⟩
 
-theorem level_core2_rupert {n : ℕ} (x : Fin n → ℝ³) (c J M P W : Fin n) (L H : ℝ)
+private theorem level_core2_rupert {n : ℕ} (x : Fin n → ℝ³) (c J M P W : Fin n) (L H : ℝ)
     (hL : 0 < L) (hH : 0 < H) (hc : x c = pt 0 0 0) (hJ : x J = pt 0 L 0) (hM : x M = pt 0 0 H)
     (hQ : ∀ i, 0 ≤ x i 1 ∧ 0 ≤ x i 2)
     (hD : ∀ i, i ≠ c → i ≠ J → i ≠ M → 0 < x i 0)

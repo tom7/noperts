@@ -36,28 +36,28 @@ variable {x : Fin 7 → ℝ³}
 noncomputable def cbW (x : Fin 7 → ℝ³) : ℝ³ :=
   ⟪x 5 - x 0, x 5 - x 0⟫ • (x 4 - x 0) - ⟪x 4 - x 0, x 5 - x 0⟫ • (x 5 - x 0)
 
-theorem cb_ww_gen (e4 e5 : ℝ³) :
+private theorem cb_ww_gen (e4 e5 : ℝ³) :
     ⟪⟪e5, e5⟫ • e4 - ⟪e4, e5⟫ • e5, ⟪e5, e5⟫ • e4 - ⟪e4, e5⟫ • e5⟫ =
       ⟪e5, e5⟫ * (⟪e4, e4⟫ * ⟪e5, e5⟫ - ⟪e4, e5⟫ ^ 2) := by
   have c' : ⟪e5, e4⟫ = ⟪e4, e5⟫ := real_inner_comm _ _
   simp only [inner_sub_left, inner_sub_right, real_inner_smul_left, real_inner_smul_right, c']
   ring
 
-theorem cb_we4_gen (e4 e5 : ℝ³) :
+private theorem cb_we4_gen (e4 e5 : ℝ³) :
     ⟪⟪e5, e5⟫ • e4 - ⟪e4, e5⟫ • e5, e4⟫ = ⟪e4, e4⟫ * ⟪e5, e5⟫ - ⟪e4, e5⟫ ^ 2 := by
   have c' : ⟪e5, e4⟫ = ⟪e4, e5⟫ := real_inner_comm _ _
   simp only [inner_sub_left, real_inner_smul_left, c']
   ring
 
-theorem cb_we5_gen (e4 e5 : ℝ³) :
+private theorem cb_we5_gen (e4 e5 : ℝ³) :
     ⟪⟪e5, e5⟫ • e4 - ⟪e4, e5⟫ • e5, e5⟫ = 0 := by
   simp only [inner_sub_left, real_inner_smul_left]
   ring
 
-theorem cb_g5_pos (F : S0xFac 9 s0x_S24 x) : 0 < ⟪x 5 - x 0, x 5 - x 0⟫ :=
+private theorem cb_g5_pos (F : S0xFac 9 s0x_S24 x) : 0 < ⟪x 5 - x 0, x 5 - x 0⟫ :=
   real_inner_self_pos.mpr (ViewGen.sub_ne_zero_of_ne F (by decide))
 
-theorem cb_w_N2 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 2, cbW x⟫ < 0 := by
+private theorem cb_w_N2 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 2, cbW x⟫ < 0 := by
   have i4 : ⟪F.N 2, x 4 - x 0⟫ = F.f 2 (x 4) - F.f 2 (x 0) := F.inner_sub 2 4 0
   have i5 : ⟪F.N 2, x 5 - x 0⟫ = F.f 2 (x 5) - F.f 2 (x 0) := F.inner_sub 2 5 0
   have hn5 := cb_g5_pos F
@@ -67,7 +67,7 @@ theorem cb_w_N2 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 2, cbW x⟫ < 0 := by
     F.zero 2 5 (by decide)]
   nlinarith [mul_pos hn5 (neg_pos.mpr f4)]
 
-theorem cb_w_ne (F : S0xFac 9 s0x_S24 x) : cbW x ≠ 0 := fun h => by
+private theorem cb_w_ne (F : S0xFac 9 s0x_S24 x) : cbW x ≠ 0 := fun h => by
   have := cb_w_N2 F
   rw [h, inner_zero_right] at this
   exact lt_irrefl _ this
@@ -83,28 +83,28 @@ theorem cb_G (F : S0xFac 9 s0x_S24 x) :
   push Not at h
   nlinarith [mul_nonneg hn5.le (neg_nonneg.mpr h)]
 
-theorem cb_N3_ne (F : S0xFac 9 s0x_S24 x) : F.N 3 ≠ 0 := by
+private theorem cb_N3_ne (F : S0xFac 9 s0x_S24 x) : F.N 3 ≠ 0 := by
   intro h
   have h1 := F.neg 3 2 (by decide)
   have h2 := F.inner_sub 3 2 0
   rw [h, inner_zero_left, F.zero 3 0 (by decide)] at h2
   linarith
 
-theorem cb_N3e4 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 3, x 4 - x 0⟫ = 0 := by
+private theorem cb_N3e4 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 3, x 4 - x 0⟫ = 0 := by
   rw [F.inner_sub, F.zero 3 4 (by decide), F.zero 3 0 (by decide)]; ring
 
-theorem cb_N3e5 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 3, x 5 - x 0⟫ = 0 := by
+private theorem cb_N3e5 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 3, x 5 - x 0⟫ = 0 := by
   rw [F.inner_sub, F.zero 3 5 (by decide), F.zero 3 0 (by decide)]; ring
 
-theorem cb_N3w (F : S0xFac 9 s0x_S24 x) : ⟪F.N 3, cbW x⟫ = 0 := by
+private theorem cb_N3w (F : S0xFac 9 s0x_S24 x) : ⟪F.N 3, cbW x⟫ = 0 := by
   unfold cbW
   rw [inner_sub_right, inner_smul_right, inner_smul_right, cb_N3e4, cb_N3e5]; ring
 
-theorem cb_e5w (x : Fin 7 → ℝ³) : ⟪x 5 - x 0, cbW x⟫ = 0 := by
+private theorem cb_e5w (x : Fin 7 → ℝ³) : ⟪x 5 - x 0, cbW x⟫ = 0 := by
   rw [real_inner_comm]; unfold cbW; exact cb_we5_gen _ _
 
 /-- Every vector is `p N3 + q e5 + r w`. -/
-theorem cb_orth (F : S0xFac 9 s0x_S24 x) (y : ℝ³) :
+private theorem cb_orth (F : S0xFac 9 s0x_S24 x) (y : ℝ³) :
     ∃ p q r : ℝ, y = p • F.N 3 + q • (x 5 - x 0) + r • cbW x :=
   glc_orth3 (F.N 3) (x 5 - x 0) (cbW x) y (cb_N3_ne F) (ViewGen.sub_ne_zero_of_ne F (by decide))
     (cb_w_ne F) (cb_N3e5 F) (cb_N3w F) (cb_e5w x)
@@ -114,7 +114,7 @@ theorem cb_dvI {k : ℝ} (hk : x 6 - x 2 = k • cbW x) (v : ℝ³) :
   rw [hk, real_inner_smul_right]; unfold cbW
   rw [inner_sub_right, inner_smul_right, inner_smul_right]
 
-theorem cb_tie (hT : Q45TieLocusB1 x) (a b : Fin 7) (ha : a = 2 ∨ a = 4 ∨ a = 6) (hb : b = 2 ∨ b = 4 ∨ b = 6) :
+private theorem cb_tie (hT : Q45TieLocusB1 x) (a b : Fin 7) (ha : a = 2 ∨ a = 4 ∨ a = 6) (hb : b = 2 ∨ b = 4 ∨ b = 6) :
     ⟪x a - x b, x 5 - x 0⟫ = 0 := by
   rw [inner_sub_left]
   have := hT.1; have := hT.2
@@ -129,7 +129,7 @@ theorem cb_pi (hnH : ¬ HlexB1 x) (hT : Q45TieLocusB1 x) : 0 ≤ ⟪x 6 - x 4, x
   have : x 4 - x 6 = -(x 6 - x 4) := by abel
   rw [this, inner_neg_left]; linarith
 
-theorem cb_x62e4 {k : ℝ} (hk : x 6 - x 2 = k • cbW x) :
+private theorem cb_x62e4 {k : ℝ} (hk : x 6 - x 2 = k • cbW x) :
     ⟪x 6 - x 2, x 4 - x 0⟫ = k * (⟪x 4 - x 0, x 4 - x 0⟫ * ⟪x 5 - x 0, x 5 - x 0⟫ - ⟪x 4 - x 0, x 5 - x 0⟫ ^ 2) := by
   rw [hk, real_inner_smul_left]; unfold cbW; rw [cb_we4_gen]
 
@@ -170,7 +170,7 @@ theorem b1tx2cb_kappa (F : S0xFac 9 s0x_S24 x) (hnH : ¬ HlexB1 x) (hT : Q45TieL
   rw [← h0, zero_smul] at hdv
   exact Minimality.T24.Cell.pt7_x2_ne_x6 F (sub_eq_zero.mp hdv).symm
 
-theorem b1tx2cb_lx2 (F : S0xFac 9 s0x_S24 x) (hnH : ¬ HlexB1 x) (hT : Q45TieLocusB1 x)
+private theorem b1tx2cb_lx2 (F : S0xFac 9 s0x_S24 x) (hnH : ¬ HlexB1 x) (hT : Q45TieLocusB1 x)
     (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) : ⟪x 2 - x 6, x 4 - x 0⟫ ≠ 0 := by
   obtain ⟨k, hk, hkw⟩ := b1tx2cb_kappa F hnH hT hS3
   have hG := cb_G F
@@ -179,7 +179,7 @@ theorem b1tx2cb_lx2 (F : S0xFac 9 s0x_S24 x) (hnH : ¬ HlexB1 x) (hT : Q45TieLoc
   have := mul_pos hk hG
   linarith
 
-theorem cb_z60_eq {k : ℝ} (hT : Q45TieLocusB1 x) (hk : x 6 - x 2 = k • cbW x) :
+private theorem cb_z60_eq {k : ℝ} (hT : Q45TieLocusB1 x) (hk : x 6 - x 2 = k • cbW x) :
     ⟪x 6 - x 0, x 6 - x 2⟫ = k * (⟪x 5 - x 0, x 5 - x 0⟫ * ⟪x 6 - x 4, x 4 - x 0⟫ +
       (⟪x 4 - x 0, x 4 - x 0⟫ * ⟪x 5 - x 0, x 5 - x 0⟫ - ⟪x 4 - x 0, x 5 - x 0⟫ ^ 2)) := by
   rw [cb_dvI hk]
@@ -199,7 +199,7 @@ theorem b1tx2cb_z60 (F : S0xFac 9 s0x_S24 x) (hnH : ¬ HlexB1 x) (hT : Q45TieLoc
   have := cb_G F
   exact mul_pos hk (by linarith)
 
-theorem cb_z63_eq {s t k : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hT : Q45TieLocusB1 x)
+private theorem cb_z63_eq {s t k : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hT : Q45TieLocusB1 x)
     (hkw : x 6 - x 2 = k • cbW x) :
     ⟪x 3 - x 6, x 6 - x 2⟫ = -(k * (⟪x 5 - x 0, x 5 - x 0⟫ * ⟪x 6 - x 4, x 4 - x 0⟫ +
       (1 - s) * (⟪x 4 - x 0, x 4 - x 0⟫ * ⟪x 5 - x 0, x 5 - x 0⟫ - ⟪x 4 - x 0, x 5 - x 0⟫ ^ 2))) := by
@@ -220,7 +220,7 @@ theorem cb_z63_eq {s t k : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5
   rw [h4, h5, h3e4, h3e5, h1, h2]
   ring
 
-theorem b1tx2cb_z63 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem b1tx2cb_z63 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs1 : s < 1) (hnH : ¬ HlexB1 x)
     (hT : Q45TieLocusB1 x) (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) : ⟪x 3 - x 6, x 6 - x 2⟫ < 0 := by
   obtain ⟨k, hk, hkw⟩ := b1tx2cb_kappa F hnH hT hS3
@@ -237,7 +237,7 @@ theorem b1tx2cb_z63 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
 
 set_option maxHeartbeats 1000000 in
 /-- **z16**: `z1 < z6` along `u0 = x6 - x2` (needs `a4 = oblX0 x 4 >= 1`, i.e. `f5 x4 <= f5 x0`). -/
-theorem b1tx2cb_z16 (F : S0xFac 9 s0x_S24 x) (hnH : ¬ HlexB1 x) (hT : Q45TieLocusB1 x)
+private theorem b1tx2cb_z16 (F : S0xFac 9 s0x_S24 x) (hnH : ¬ HlexB1 x) (hT : Q45TieLocusB1 x)
     (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (h4 : F.f 5 (x 4) ≤ F.f 5 (x 0)) :
     ⟪x 1 - x 6, x 6 - x 2⟫ < 0 := by
   obtain ⟨k, hk, hkw⟩ := b1tx2cb_kappa F hnH hT hS3
@@ -311,7 +311,7 @@ theorem cb_obl (F : S0xFac 9 s0x_S24 x) (v : Fin 7) (h : 1 ≤ oblX0 x v) : F.f 
 
 set_option maxHeartbeats 1000000 in
 /-- **argmin of `f5` on `{0, 3, 5}` is `3`, strictly** (spec 15.2; needs `f5 x5 <= f5 x0`, class B). -/
-theorem b1tx2cb_f5 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem b1tx2cb_f5 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hnH : ¬ HlexB1 x) (hT : Q45TieLocusB1 x)
     (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (hC : F.f 3 (x 6) < F.f 3 (x 1))
     (h5 : F.f 5 (x 5) ≤ F.f 5 (x 0)) :
@@ -401,7 +401,7 @@ theorem b1tx2cb_f5 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
   refine ⟨by linarith, by linarith, by linarith⟩
 
 /-- **`B1TX2CSep` is a theorem on class B** (spec 15.2, "CSep"). -/
-theorem b1tx2cb_sep (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem b1tx2cb_sep (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs1 : s < 1) (hnH : ¬ HlexB1 x)
     (hT : Q45TieLocusB1 x) (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (hC : F.f 3 (x 6) < F.f 3 (x 1))
     (h5 : F.f 5 (x 5) ≤ F.f 5 (x 0)) : B1TX2CSep F := by
@@ -423,7 +423,7 @@ def B1TX2CLet' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
 set_option maxHeartbeats 1000000 in
 /-- View C (`b1tx2dg_viewC`) with its letters as separate hypotheses, the far vertex fixed to `3`, and the
 unused letters `t21, t20, t23` dropped. -/
-theorem b1tx2cb_viewC_core (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem b1tx2cb_viewC_core (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs1 : s < 1) (hnH : ¬ HlexB1 x)
     (hT : Q45TieLocusB1 x) (hX2 : F.f 3 (x 2) ≤ F.f 3 (x 6))
     (l10 : ⟪x 1 - x 0, x 6 - x 2⟫ ≠ 0) (l13 : ⟪x 1 - x 3, x 6 - x 2⟫ ≠ 0)

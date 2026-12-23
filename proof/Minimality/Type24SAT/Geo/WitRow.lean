@@ -52,19 +52,19 @@ def witOK (p : List Nat) (cl : List Lit) : Bool :=
   coversF cl (witLits e mask sigp sig d eps zr)
 
 /-- A set of at most two facets is empty, one or two facets. -/
-theorem zcase : ∀ z < 512, popc z ≤ 2 → (∀ t : Fin 9, bits z t = false) ∨
+private theorem zcase : ∀ z < 512, popc z ≤ 2 → (∀ t : Fin 9, bits z t = false) ∨
     (∃ t0 : Fin 9, ∀ t : Fin 9, bits z t = true ↔ t = t0) ∨
     (∃ t0 t1 : Fin 9, t0 ≠ t1 ∧ ∀ t : Fin 9, bits z t = true ↔ (t = t0 ∨ t = t1)) := by
   decide +kernel
 
 /-- A set of at most one facet has no two distinct facets. -/
-theorem popc1 : ∀ z < 512, popc z ≤ 1 → ∀ t0 t1 : Fin 9, bits z t0 = true → bits z t1 = true → t0 = t1 := by
+private theorem popc1 : ∀ z < 512, popc z ≤ 1 → ∀ t0 t1 : Fin 9, bits z t0 = true → bits z t1 = true → t0 = t1 := by
   decide +kernel
 
 set_option synthInstance.maxSize 1024 in
 set_option synthInstance.maxHeartbeats 400000 in
 /-- A mask with at least three facets has a third facet beside two of its facets. -/
-theorem third_facet : ∀ m < 512, 3 ≤ popc m → ∀ t0 t1 : Fin 9, bits m t0 = true → bits m t1 = true →
+private theorem third_facet : ∀ m < 512, 3 ≤ popc m → ∀ t0 t1 : Fin 9, bits m t0 = true → bits m t1 = true →
     t0 ≠ t1 → ∃ s : Fin 9, bits m s = true ∧ s ≠ t0 ∧ s ≠ t1 := by
   decide +kernel
 
@@ -73,7 +73,7 @@ theorem facet_pair : ∀ t0 t1 : Fin 9, t0 ≠ t1 → (s0x_S24 t0).Nonempty ∧ 
   decide +kernel
 
 /-- **The core of the witness soundness**: all literals of the witness clause false is impossible. -/
-theorem wit_core {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hG : GeoOK (geoF F))
+private theorem wit_core {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hG : GeoOK (geoF F))
     (e d mask sig sigp zr eps : Nat) (_he : e < 43) (hd : d < 43) (hmask : mask < 512)
     (hzero : zr < 512) (heps : eps = 1 ∨ eps = 999) (hsig : sigOK sig mask sigp = true)
     (hz2 : popc zr ≤ 2) (hz3 : popc zr ≤ 1 ∨ 3 ≤ popc mask)

@@ -21,7 +21,7 @@ theorems that mention `Copl2456`, `LexAny`, `FacetCellF` (these live on `x : Fin
 
 /-- Core of `chi, psi > 0` (A47 sec. 1b): from `h012(3) > 1` (that is `r mu < p + q - 1`), `q <= 1`,
 `w p = q + r - 1`, the diagonal cap row `g + i <= w (X + i)`, one gets `j < X + i`. -/
-theorem j_lt_Xi {g X i j k p q r w μ : ℝ} (hg : 0 < g) (hd : i ^ 2 < g * X) (hX : 0 < X)
+private theorem j_lt_Xi {g X i j k p q r w μ : ℝ} (hg : 0 < g) (hd : i ^ 2 < g * X) (hX : 0 < X)
     (hi : 0 ≤ i) (hj : 0 ≤ j) (hk : 0 ≤ k) (hp : 0 < p) (hw : 0 < w)
     (hμ : μ * (g * X - i ^ 2) = (X + i) * j + (g + i) * k)
     (hwp : w * p = q + r - 1) (hq : q ≤ 1) (h3 : r * μ < p + q - 1)
@@ -84,12 +84,12 @@ def sJ (A2 E : V) (θ : ℝ) : V := A2 - θ • E
 /-- `T(y) = W - y sJ` -/
 def sT (W A2 E : V) (θ y : ℝ) : V := W - y • sJ A2 E θ
 
-theorem Gram.hEW (G : Gram W E A2 Q D δ χ θ) : ⟪E, W⟫ = 0 := by rw [real_inner_comm]; exact G.hWE
+private theorem Gram.hEW (G : Gram W E A2 Q D δ χ θ) : ⟪E, W⟫ = 0 := by rw [real_inner_comm]; exact G.hWE
 
 theorem Gram.J_E (G : Gram W E A2 Q D δ χ θ) : ⟪sJ A2 E θ, E⟫ = 0 := by
   simp only [sJ, inner_sub_left, real_inner_smul_left, G.hAE, G.hE]; linarith [G.hθ]
 
-theorem Gram.E_J (G : Gram W E A2 Q D δ χ θ) : ⟪E, sJ A2 E θ⟫ = 0 := by
+private theorem Gram.E_J (G : Gram W E A2 Q D δ χ θ) : ⟪E, sJ A2 E θ⟫ = 0 := by
   rw [real_inner_comm]; exact G.J_E
 
 theorem Gram.J_W (G : Gram W E A2 Q D δ χ θ) : ⟪sJ A2 E θ, W⟫ = -δ := by
@@ -227,7 +227,7 @@ theorem star_lt {c e Q' S ys p : ℝ} (hQ : 0 < Q') (hc : 0 < c) (hys : 0 < ys) 
   linarith
 
 /-- local dichotomy at a point `ys` for one side. -/
-theorem bad_local {c e Q' S ys : ℝ} (hQ : 0 < Q') (hc : 0 < c) (hys : 0 < ys) :
+private theorem bad_local {c e Q' S ys : ℝ} (hQ : 0 < Q') (hc : 0 < c) (hys : 0 < ys) :
     (Q' ≤ ys * S ∧ ys * e < c ∧ ∃ ε : ℝ, 0 < ε ∧ ∀ y, ys < y → y < ys + ε → Bad c e Q' S y) ∨
     (∃ ε : ℝ, 0 < ε ∧ ∀ y, ys < y → y < ys + ε → ¬ Bad c e Q' S y) := by
   by_cases hg : Q' ≤ ys * S ∧ ys * e < c
@@ -266,7 +266,7 @@ theorem bad_local {c e Q' S ys : ℝ} (hQ : 0 < Q') (hc : 0 < c) (hys : 0 < ys) 
         nlinarith
 
 /-- A side that is not eventually bounded: `¬ (0 < S ∧ e <= 0)` gives an upper bound on the bad set. -/
-theorem bad_bounded {c e Q' S : ℝ} (hQ : 0 < Q') (h : ¬ (0 < S ∧ e ≤ 0)) :
+private theorem bad_bounded {c e Q' S : ℝ} (hQ : 0 < Q') (h : ¬ (0 < S ∧ e ≤ 0)) :
     ∃ M : ℝ, ∀ y, 0 < y → Bad c e Q' S y → y < M := by
   by_cases hS : 0 < S
   · have he : 0 < e := by

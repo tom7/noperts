@@ -35,7 +35,7 @@ theorem hst_of_fac (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
   nlinarith [mul_nonneg (sub_nonneg.2 h) (neg_nonneg.2 n0.le), mul_pos hs (neg_pos.2 n4),
     mul_pos ht (neg_pos.2 n5)]
 
-theorem f2_x6 (F : S0xFac 9 s0x_S24 x) : F.f 2 (x 6) = (o5_of x + 1) * F.f 2 (x 1) := by
+private theorem f2_x6 (F : S0xFac 9 s0x_S24 x) : F.f 2 (x 6) = (o5_of x + 1) * F.f 2 (x 1) := by
   have e5 := b17_frep F 2 5
   rw [F.zero 2 5 (by decide), F.zero 2 0 (by decide), F.zero 2 2 (by decide)] at e5
   obtain ⟨y0, y1, y2⟩ := yf_obl F 5

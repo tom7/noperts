@@ -203,7 +203,7 @@ theorem j64g_lexn {a b c : ℝ} (h1 : a ≤ 0) (h2 : a = 0 → b < 0) : LexPos3 
   j64g_lex (by linarith) (fun h => by have := h2 (by linarith); linarith)
 
 /-- Not lex-down and not `(0, 0, _)` gives lex-up. -/
-theorem j64g_lex_up {a b c : ℝ} (hz : ¬ (a = 0 ∧ b = 0)) (h : ¬ LexPos3 (-a) (-b) (-c)) : LexPos3 a b c := by
+private theorem j64g_lex_up {a b c : ℝ} (hz : ¬ (a = 0 ∧ b = 0)) (h : ¬ LexPos3 (-a) (-b) (-c)) : LexPos3 a b c := by
   unfold LexPos3 at h ⊢
   rcases lt_trichotomy a 0 with ha | ha | ha
   · exact absurd (Or.inl (by linarith)) h
@@ -216,7 +216,7 @@ theorem j64g_lex_up {a b c : ℝ} (hz : ¬ (a = 0 ∧ b = 0)) (h : ¬ LexPos3 (-
 /-! ### The `w25` views (`5 < 2` along `u0`) -/
 
 /-- Signs at `w25`: `⟪x 2 - x 5, w25⟫ = 0`, `⟪x 6 - x 4, w25⟫ = 0`, `0 < ⟪x 0 - x 5, w25⟫`, `3 ≤ 5`. -/
-theorem j64g_w25 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
+private theorem j64g_w25 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
     (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0) (hv3 : ⟪x 5, x 5 - x 0⟫ ≤ ⟪x 3, x 5 - x 0⟫)
     (hv2 : ⟪x 5, x 5 - x 0⟫ ≤ ⟪x 2, x 5 - x 0⟫) (h52 : ⟪x 5, x 0 - x 3⟫ < ⟪x 2, x 0 - x 3⟫) :
     ⟪x 2 - x 5, w25 x⟫ = 0 ∧ ⟪x 6 - x 4, w25 x⟫ = 0 ∧ 0 < ⟪x 0 - x 5, w25 x⟫ ∧
@@ -244,7 +244,7 @@ theorem j64g_w25 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
 
 /-- Facet signs at `w25` from membership (`012 016 046` up, `235` down, `0345` edge-on, `025` and `126` at least
 edge-on, strictly up when `β > 0`). -/
-theorem j64g_f25 (F : S0xFac 9 s0x_S24 x) (ha4 : 1 ≤ oblX0 x 4) (ha5 : 1 ≤ oblX0 x 5)
+private theorem j64g_f25 (F : S0xFac 9 s0x_S24 x) (ha4 : 1 ≤ oblX0 x 4) (ha5 : 1 ≤ oblX0 x 5)
     (hw : 1 < oblX0 x 4 ∨ 1 < oblX0 x 5)
     (hv2 : ⟪x 5, x 5 - x 0⟫ ≤ ⟪x 2, x 5 - x 0⟫) (h52 : ⟪x 5, x 0 - x 3⟫ < ⟪x 2, x 0 - x 3⟫) :
     0 < ⟪F.N 0, w25 x⟫ ∧ 0 < ⟪F.N 1, w25 x⟫ ∧ 0 < ⟪F.N 4, w25 x⟫ ∧ ⟪F.N 3, w25 x⟫ = 0 ∧
@@ -279,7 +279,7 @@ theorem j64g_f25 (F : S0xFac 9 s0x_S24 x) (ha4 : 1 ≤ oblX0 x 4) (ha5 : 1 ≤ o
 
 /-- **For `c > 0` the facets `236`, `346` are down along `w25`** (`j64e5_quad`: both down along `x 0 - x 5` when
 `s < 1`, and along `u0` by membership). -/
-theorem j64g_78 (F : S0xFac 9 s0x_S24 x) (hra : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hc : 0 < ⟪x 4 - x 0, x 5 - x 0⟫)
+private theorem j64g_78 (F : S0xFac 9 s0x_S24 x) (hra : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hc : 0 < ⟪x 4 - x 0, x 5 - x 0⟫)
     (hv2 : ⟪x 5, x 5 - x 0⟫ ≤ ⟪x 2, x 5 - x 0⟫) (h52 : ⟪x 5, x 0 - x 3⟫ < ⟪x 2, x 0 - x 3⟫) :
     ⟪F.N 7, w25 x⟫ < 0 ∧ ⟪F.N 8, w25 x⟫ < 0 := by
   obtain ⟨s, t, hs0, ht0, _hst, hdec⟩ := Minimality.T24.RimFromSigns.lemmaM_quad_decomp F
@@ -314,7 +314,7 @@ set_option maxHeartbeats 2000000 in
 /-- **`J64G3a`: `5 < 2` along `u0` and `5` below `4` along `w25`**: the view `(w25, x 0 - x 3, N3)` is a lex cell
 when `236` is down along `w25` (rim `3 4 6 2 5` if `346` is down, `2 5 3 6` if it is up; `2 ~ 5` at level 1
 broken by `u0`, `3 ≤ 5` at level 1 broken by `u0`). -/
-theorem lexAny_of_j64G3a (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
+private theorem lexAny_of_j64G3a (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
     (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0) (ha4 : 1 ≤ oblX0 x 4) (ha5 : 1 ≤ oblX0 x 5)
     (hw : 1 < oblX0 x 4 ∨ 1 < oblX0 x 5) (hv3 : ⟪x 5, x 5 - x 0⟫ ≤ ⟪x 3, x 5 - x 0⟫)
     (hv2 : ⟪x 5, x 5 - x 0⟫ ≤ ⟪x 2, x 5 - x 0⟫) (h52 : ⟪x 5, x 0 - x 3⟫ < ⟪x 2, x 0 - x 3⟫)
@@ -352,7 +352,7 @@ theorem lexAny_of_j64G3a (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0�
 set_option maxHeartbeats 2000000 in
 /-- **`J64G3b`: `5 < 2` along `u0`, `5` above `4` along `w25` and `β > 0`**: the view `(w25, x 3 - x 0, -N3)` is a
 lex cell when `236`, `346` are down along `w25` (rim `0 5 2 6 4`). -/
-theorem lexAny_of_j64G3b (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
+private theorem lexAny_of_j64G3b (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
     (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0) (ha4 : 1 ≤ oblX0 x 4) (ha5 : 1 ≤ oblX0 x 5)
     (hw : 1 < oblX0 x 4 ∨ 1 < oblX0 x 5) (hv3 : ⟪x 5, x 5 - x 0⟫ ≤ ⟪x 3, x 5 - x 0⟫)
     (hv2 : ⟪x 5, x 5 - x 0⟫ < ⟪x 2, x 5 - x 0⟫) (h52 : ⟪x 5, x 0 - x 3⟫ < ⟪x 2, x 0 - x 3⟫)
@@ -381,7 +381,7 @@ theorem lexAny_of_j64G3b (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0�
 
 /-- **`w24` in the cone of `x 5 - x 3`, `x 0 - x 3`**: `s ⟪N, w24⟫ = q t ⟪N, x 5 - x 3⟫ + (s p - q (t - 1)) ⟪N, u0⟫`
 (`t (x 5 - x 3) = s (x 0 - x 4) + (t - 1) (x 0 - x 3)`). -/
-theorem j64g_dec24 {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (N : ℝ³) :
+private theorem j64g_dec24 {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (N : ℝ³) :
     s * ⟪N, w24 x⟫ = ⟪x 2 - x 4, x 3 - x 0⟫ * t * ⟪N, x 5 - x 3⟫ +
       (s * ⟪x 2 - x 4, x 0 - x 4⟫ - ⟪x 2 - x 4, x 3 - x 0⟫ * (t - 1)) * ⟪N, x 0 - x 3⟫ := by
   have i1 : ⟪N, x 0 - x 3⟫ = -(s * ⟪N, x 4 - x 0⟫ + t * ⟪N, x 5 - x 0⟫) := by
@@ -396,7 +396,7 @@ theorem j64g_dec24 {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 
 
 /-- Signs at `w24` (`p, q > 0`): `2 ~ 4 ~ 6` at level 1, `3` below `4`; `012 016 025 046 126` up, `0345` edge-on,
 `346` down. -/
-theorem j64g_w24 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
+private theorem j64g_w24 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
     (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0) (hra : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (ha4 : 1 ≤ oblX0 x 4)
     (ha5 : 1 ≤ oblX0 x 5) (hw : 1 < oblX0 x 4 ∨ 1 < oblX0 x 5)
     (h26 : ⟪x 2, x 0 - x 3⟫ < ⟪x 6, x 0 - x 3⟫) :
@@ -438,7 +438,7 @@ theorem j64g_w24 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
 
 /-- **`235` at or below level along `w24` (Carbon's identity)**: then `236` is down, `3 < 5` along `w24`, `5 < 0`
 when `235` is strictly down, and `235` is down along `x 4 - x 0` when it is edge-on along `w24`. -/
-theorem j64g_J4a (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
+private theorem j64g_J4a (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
     (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0) (hra : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
     (hv3 : ⟪x 5, x 5 - x 0⟫ ≤ ⟪x 3, x 5 - x 0⟫) (h26 : ⟪x 2, x 0 - x 3⟫ < ⟪x 6, x 0 - x 3⟫)
     (hn6 : ⟪F.N 6, w24 x⟫ ≤ 0) :
@@ -511,7 +511,7 @@ def DnG4b : Finset (Fin 9) := {7, 8}
 set_option maxHeartbeats 2000000 in
 /-- **`J64G4a1`: the long tail with `235` down and `5` above `4` along `w24`**: the view `(w24, x 0 - x 4, -N3)`
 is a lex cell (rim `0 5 2 6 4`; `2 ~ 4 ~ 6` at level 1, `6 < 2` along `x 0 - x 4` by `p > 0`). -/
-theorem lexAny_of_j64G4a1 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
+private theorem lexAny_of_j64G4a1 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
     (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0) (hra : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (ha4 : 1 ≤ oblX0 x 4)
     (ha5 : 1 ≤ oblX0 x 5) (hw : 1 < oblX0 x 4 ∨ 1 < oblX0 x 5) (hv3 : ⟪x 5, x 5 - x 0⟫ ≤ ⟪x 3, x 5 - x 0⟫)
     (h26 : ⟪x 2, x 0 - x 3⟫ < ⟪x 6, x 0 - x 3⟫) (hn6 : ⟪F.N 6, w24 x⟫ < 0) (h54 : 0 < ⟪x 5 - x 4, w24 x⟫) :
@@ -537,7 +537,7 @@ theorem lexAny_of_j64G4a1 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0
 set_option maxHeartbeats 2000000 in
 /-- **`J64G4a2`: the long tail with `235` at or below level and `5` below `4` along `w24`**: the view
 `(w24, x 4 - x 0, N3)` is a lex cell (rim `3 4 6 2 5`; `235` down at level 2 when edge-on at level 1). -/
-theorem lexAny_of_j64G4a2 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
+private theorem lexAny_of_j64G4a2 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
     (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0) (hra : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (ha4 : 1 ≤ oblX0 x 4)
     (ha5 : 1 ≤ oblX0 x 5) (hw : 1 < oblX0 x 4 ∨ 1 < oblX0 x 5) (hv3 : ⟪x 5, x 5 - x 0⟫ ≤ ⟪x 3, x 5 - x 0⟫)
     (h26 : ⟪x 2, x 0 - x 3⟫ < ⟪x 6, x 0 - x 3⟫) (hn6 : ⟪F.N 6, w24 x⟫ ≤ 0) (h54 : ⟪x 5 - x 4, w24 x⟫ < 0) :
@@ -563,7 +563,7 @@ theorem lexAny_of_j64G4a2 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0
 set_option maxHeartbeats 2000000 in
 /-- **`J64G4b`: the long tail with `235` up along `w24` and `236` lex-down in `(w24, x 4 - x 0, N3)`**: that view
 is a lex cell (rim `3 4 6 2`, no tie: `3 < 2` at level 1, `2 < 6` at level 2, `6 < 4` at level 3). -/
-theorem lexAny_of_j64G4b (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
+private theorem lexAny_of_j64G4b (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
     (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0) (hra : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (ha4 : 1 ≤ oblX0 x 4)
     (ha5 : 1 ≤ oblX0 x 5) (hw : 1 < oblX0 x 4 ∨ 1 < oblX0 x 5)
     (h26 : ⟪x 2, x 0 - x 3⟫ < ⟪x 6, x 0 - x 3⟫) (hn6 : 0 < ⟪F.N 6, w24 x⟫)
@@ -585,7 +585,7 @@ theorem lexAny_of_j64G4b (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0�
 /-- **The long tail with `236` not lex-down: a facet cell of `346`** (its neighbours `0345 046 236` are up in
 `(w24, x 4 - x 0, N3)`, `346` is down; `236` cannot be edge-on at levels 1 and 2: `⟪N236, w24⟫ = p f236(x 0)` when
 `⟪N236, x 0 - x 4⟫ = 0`). -/
-theorem facetCellF_of_j64G4b (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
+private theorem facetCellF_of_j64G4b (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
     (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0) (hra : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (ha4 : 1 ≤ oblX0 x 4)
     (ha5 : 1 ≤ oblX0 x 5) (hw : 1 < oblX0 x 4 ∨ 1 < oblX0 x 5)
     (h26 : ⟪x 2, x 0 - x 3⟫ < ⟪x 6, x 0 - x 3⟫)
@@ -690,7 +690,7 @@ def J64RightG {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   J64GL F ∧ J64GL (Sym.sym24 F)
 
 /-- **Without a lex cell and a facet cell, `J64RightG F`** (`j64GL_of` for `F` and `π24 F`). -/
-theorem j64RightG_of (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) (hC : ¬ Z0.FacetCellF F) : J64RightG F :=
+private theorem j64RightG_of (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) (hC : ¬ Z0.FacetCellF F) : J64RightG F :=
   ⟨j64GL_of F hL hC, j64GL_of (Sym.sym24 F) (fun h => hL (Sym.lexAny_sym F h)) (fun h => hC (j64g_fc_sym F h))⟩
 
 /-- `Q45ResWR38` with the `5`-valley of the right-angle ties narrowed (`J64RightG`). -/

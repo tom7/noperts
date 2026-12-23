@@ -42,7 +42,7 @@ open Minimality.LexCell Minimality.GenRev Minimality.T24.ViewGen
 
 /-- **`Δ025 = Δ235 = 0` on the `64` tie makes `x 5 - x 2` perpendicular to the face too**, and opposite to
 `x 6 - x 4`: Gram with `N2, N6` (both `x 5 - x 2` and `x 6 - x 4` are `⊥ N2, N6`, a line). -/
-theorem j64_par25 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
+private theorem j64_par25 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
     (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0) (h6 : F.f 6 (x 4) - F.f 6 (x 6) = 0)
     (h2 : F.f 2 (x 4) - F.f 2 (x 6) = 0) :
     ⟪x 5 - x 2, x 4 - x 0⟫ = 0 ∧ ⟪x 5 - x 2, x 5 - x 0⟫ = 0 ∧ ⟪x 5 - x 2, x 6 - x 4⟫ < 0 := by
@@ -112,7 +112,7 @@ theorem j64_d34 {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 -
   rw [show x 3 - x 4 = (x 3 - x 0) - (x 4 - x 0) by abel, hdec]; module
 
 /-- The obtuse angle `0 4 3` in the face frame: `(s - 1) |e4|² + t ⟪e4, e5⟫ > 0`. -/
-theorem j64_obt_frame {s t : ℝ} (hob : ⟪x 0 - x 4, x 3 - x 4⟫ < 0)
+private theorem j64_obt_frame {s t : ℝ} (hob : ⟪x 0 - x 4, x 3 - x 4⟫ < 0)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     0 < (s - 1) * ⟪x 4 - x 0, x 4 - x 0⟫ + t * ⟪x 4 - x 0, x 5 - x 0⟫ := by
   rw [j64_d34 hdec, show x 0 - x 4 = -(x 4 - x 0) by abel] at hob
@@ -139,7 +139,7 @@ theorem j64_f8_05 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
   linear_combination h3
 
 /-- `126` along `x 0 - x 5`: `f126(x 0) - f126(x 5) = (1 - a5) f126(x 0)` (`fac_eval`). -/
-theorem j64_f5_05 (F : S0xFac 9 s0x_S24 x) :
+private theorem j64_f5_05 (F : S0xFac 9 s0x_S24 x) :
     F.f 5 (x 0) - F.f 5 (x 5) = (1 - oblX0 x 5) * F.f 5 (x 0) := by
   have e := M4.fac_eval F 5 5
   rw [F.zero 5 1 (by decide), F.zero 5 2 (by decide), F.zero 5 6 (by decide)] at e
@@ -241,7 +241,7 @@ def DnB' : Finset (Fin 9) := {2, 3, 6}
 /-- **The rim facts of views B and B'** on the codim-4 piece with `⟪e4, e5⟫ ≤ 0`, along `x 0 - x 5`:
 `2 ~ 5` (`j64_par25`), `5 < 3` and `2 < 3` (`-s ⟪e4, e5⟫ + (1 - t) |e5|² > 0`, `t < 1`), `2 < 0`, `0 ≤ 4`; and
 `346` up (`s > 1`, `j64_f8_05`). -/
-theorem j64B_facts (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
+private theorem j64B_facts (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
     (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0) (hob : ⟪x 0 - x 4, x 3 - x 4⟫ < 0) (h435 : ⟪x 4 - x 3, x 5 - x 3⟫ ≤ 0)
     (h6 : F.f 6 (x 4) - F.f 6 (x 6) = 0) (h2 : F.f 2 (x 4) - F.f 2 (x 6) = 0)
     (hb : ⟪x 4 - x 0, x 5 - x 0⟫ ≤ 0) :
@@ -309,7 +309,7 @@ theorem lexAny_of_j64B (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫
 
 /-- **View B' closes the codim-4 piece when `⟪e4, e5⟫ ≤ 0`, `236` is up along `x 0 - x 5` and `a5 ≥ 1`**:
 `(x 0 - x 5, x 6 - x 5, x 4 - x 6)`, rim `0 4 3 2` (`025 0345 235` down; `2` lowest, `0 < 4` at level 1 or 2). -/
-theorem lexAny_of_j64B' (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
+private theorem lexAny_of_j64B' (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
     (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0) (hob : ⟪x 0 - x 4, x 3 - x 4⟫ < 0) (h435 : ⟪x 4 - x 3, x 5 - x 3⟫ ≤ 0)
     (h6 : F.f 6 (x 4) - F.f 6 (x 6) = 0) (h2 : F.f 2 (x 4) - F.f 2 (x 6) = 0)
     (hb : ⟪x 4 - x 0, x 5 - x 0⟫ ≤ 0) (ha5 : 1 ≤ oblX0 x 5) (h7 : F.f 7 (x 5) < F.f 7 (x 0)) :
@@ -333,7 +333,7 @@ theorem lexAny_of_j64B' (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0�
       ⟨c04, r04', r20, r23⟩ [] trivial [] trivial (by decide)
 
 /-- **The codim-4 piece is closed off `⟪e4, e5⟫ ≤ 0 ∧ a5 ≤ 1`** (views A', B, B'). -/
-theorem lexAny_of_j64C4 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
+private theorem lexAny_of_j64C4 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
     (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0) (hob : ⟪x 0 - x 4, x 3 - x 4⟫ < 0) (h435 : ⟪x 4 - x 3, x 5 - x 3⟫ ≤ 0)
     (h6 : F.f 6 (x 4) - F.f 6 (x 6) = 0) (h2 : F.f 2 (x 4) - F.f 2 (x 6) = 0)
     (h : 0 < ⟪x 4 - x 0, x 5 - x 0⟫ ∨ 1 < oblX0 x 5) : Gen.LexAny F := by
@@ -353,7 +353,7 @@ theorem lexAny_of_j64C4 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0�
 the face `0345` alone up, rim `0 4 3 5`.  `046 346` are edge-on at level 1 and down at level 2 (`x 6` on them,
 `x 5` not).  Rim (level 2, `D v = ⟪x v - x 0, x 5 - x 6⟫`, `D3 = s D4 + t D5`): `4 < 5` (`D5 - D4 = |x 5 - x 4|²`),
 `4 < 0 ∨ 4 < 3` and `0 < 5 ∨ 3 < 5` (the diagonals of the convex face cross). -/
-theorem lexAny_of_j64Face (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
+private theorem lexAny_of_j64Face (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
     (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0) (h2 : F.f 2 (x 4) - F.f 2 (x 6) < 0)
     (h6 : F.f 6 (x 4) - F.f 6 (x 6) < 0) : Gen.LexAny F := by
   obtain ⟨s, t, hs0, ht0, hst, hdec⟩ := Minimality.T24.RimFromSigns.lemmaM_quad_decomp F

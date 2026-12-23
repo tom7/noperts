@@ -61,7 +61,7 @@ theorem k0asm_R2 (F : S0xFac 9 s0x_S24 x)
     exact lexAny_of_W_g F hkJ hc hRA hdec ht0 hst hDK hΔ h4 hreg (Or.inl ⟨ht1.le, Or.inl ht1⟩)
 
 -- from h_k0asm_R3_1.lean
-theorem k0asm_R3_vs (F : S0xFac 9 s0x_S24 x)
+private theorem k0asm_R3_vs (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t)
@@ -77,7 +77,7 @@ theorem k0asm_R3_vs (F : S0xFac 9 s0x_S24 x)
   have h7 : F.f 7 (x 0) < F.f 7 (x 4) := vm_bonus F hkJ hc hRA hdec ht0 ht1.le hDK
   exact lexAny_of_vacstar_g F hkJ hc hRA hdec hs ht0 hDK ht1.ge (Or.inr hDKs) hB1 h7 hreg
 
-theorem k0asm_R3_W (F : S0xFac 9 s0x_S24 x)
+private theorem k0asm_R3_W (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
@@ -100,7 +100,7 @@ theorem k0asm_R3 (F : S0xFac 9 s0x_S24 x)
     exact k0asm_R3_W F hkJ hc hRA hdec ht0 hst hDK hΔ h4 ht1 hDKs hbe hcase2
 
 -- from h_k0asm_R3_dk0_1.lean
-theorem k0asm_R3_dk0_wk6 {t : ℝ} (ht1 : t = 1) (hbe : vmBe x = 1) : wKap6 x t = 0 := by
+private theorem k0asm_R3_dk0_wk6 {t : ℝ} (ht1 : t = 1) (hbe : vmBe x = 1) : wKap6 x t = 0 := by
   unfold wKap6
   rw [ht1, hbe]
   norm_num
@@ -121,7 +121,7 @@ theorem k0asm_R3_dk0 (F : S0xFac 9 s0x_S24 x)
     (Or.inr ⟨ht1.le, by rw [h6, zero_mul]; exact hC⟩)
 
 -- from h_k0asm_R5_1.lean
-theorem k0asm_R5_c1 (F : S0xFac 9 s0x_S24 x)
+private theorem k0asm_R5_c1 (F : S0xFac 9 s0x_S24 x)
     (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hbe : 1 ≤ vmBe x) (hx : vmA x * vmAl x ≤ vmC x * vmGa x) :
@@ -135,7 +135,7 @@ theorem k0asm_R5_c1 (F : S0xFac 9 s0x_S24 x)
     rw [e]; nlinarith [mul_nonneg hC.le (sub_nonneg.2 hbe)]
   exact le_of_mul_le_mul_right key hal
 
-theorem k0asm_R5_c2_be1 (F : S0xFac 9 s0x_S24 x)
+private theorem k0asm_R5_c2_be1 (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (ht1 : 1 ≤ t)
@@ -160,7 +160,7 @@ theorem k0asm_R5_c2_be1 (F : S0xFac 9 s0x_S24 x)
     nlinarith [mul_le_mul_of_nonneg_left hx' (by linarith : (0:ℝ) ≤ t - 1)]
   exact le_of_mul_le_mul_right key hga
 
-theorem k0asm_R5_g2 {x : Fin 7 → ℝ³} {s t : ℝ}
+private theorem k0asm_R5_g2 {x : Fin 7 → ℝ³} {s t : ℝ}
     (hnG2 : ¬ (vmA x ≤ wKap7 x * vmC x ∧ (s + t - 1) * wKap6 x t * vmA x ≤ (t - 1) * vmC x ∧
       (1 < oblX0 x 4 → vmC x * vmGa x * (1 - 1 / oblX0 x 4) ≤ vmA x * vmAl x)))
     (c1 : vmA x ≤ wKap7 x * vmC x) (c2 : (s + t - 1) * wKap6 x t * vmA x ≤ (t - 1) * vmC x) :
@@ -174,7 +174,7 @@ theorem k0asm_R5_g2 {x : Fin 7 → ℝ³} {s t : ℝ}
   push Not at hl
   exact hnG2 ⟨c1, c2, fun _ => hl⟩
 
-theorem k0asm_R5_fin (F : S0xFac 9 s0x_S24 x)
+private theorem k0asm_R5_fin (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s)

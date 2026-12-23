@@ -49,12 +49,12 @@ theorem ne_zero_of_mem_badDirs {V : Finset ℝ³} {l : ℝ³} (h : l ∈ badDirs
   (mem_filter.mp h).2
 
 open Classical in
-theorem cross_mem_badDirs {V : Finset ℝ³} {a b c d : ℝ³} (ha : a ∈ V) (hb : b ∈ V) (hc : c ∈ V)
+private theorem cross_mem_badDirs {V : Finset ℝ³} {a b c d : ℝ³} (ha : a ∈ V) (hb : b ∈ V) (hc : c ∈ V)
     (hd : d ∈ V) (h0 : cross (b - a) (d - c) ≠ 0) : cross (b - a) (d - c) ∈ badDirs V :=
   mem_filter.mpr ⟨mem_biUnion.mpr ⟨(a, b, c, d), by simp [ha, hb, hc, hd], by simp⟩, h0⟩
 
 open Classical in
-theorem perpTo_mem_badDirs {V : Finset ℝ³} {a b c d : ℝ³} (ha : a ∈ V) (hb : b ∈ V) (hc : c ∈ V)
+private theorem perpTo_mem_badDirs {V : Finset ℝ³} {a b c d : ℝ³} (ha : a ∈ V) (hb : b ∈ V) (hc : c ∈ V)
     (hd : d ∈ V) (h0 : perpTo (c - a) (d - b) ≠ 0) : perpTo (c - a) (d - b) ∈ badDirs V :=
   mem_filter.mpr ⟨mem_biUnion.mpr ⟨(a, b, c, d), by simp [ha, hb, hc, hd], by simp⟩, h0⟩
 

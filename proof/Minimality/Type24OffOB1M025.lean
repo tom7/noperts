@@ -41,7 +41,7 @@ structure M025Core {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop where
   d3 : 0 < ⟪F.N 3, m025_n x⟫
   d6 : 0 < ⟪F.N 6, m025_n x⟫
 
-theorem m025_core (F : S0xFac 9 s0x_S24 x) (d3 : 0 < ⟪F.N 3, m025_n x⟫) (d6 : 0 < ⟪F.N 6, m025_n x⟫) :
+private theorem m025_core (F : S0xFac 9 s0x_S24 x) (d3 : 0 < ⟪F.N 3, m025_n x⟫) (d6 : 0 < ⟪F.N 6, m025_n x⟫) :
     M025Core F := by
   refine ⟨?_, ?_, ?_, d3, d6⟩
   · have h2 : ⟪F.N 2, x 2 - x 0⟫ = 0 := by
@@ -57,17 +57,17 @@ theorem m025_core (F : S0xFac 9 s0x_S24 x) (d3 : 0 < ⟪F.N 3, m025_n x⟫) (d6 
     rw [h0, inner_zero_right] at d3
     exact lt_irrefl _ d3
 
-theorem m025_dep {F : S0xFac 9 s0x_S24 x} (hC : M025Core F) (t σ : ℝ) :
+private theorem m025_dep {F : S0xFac 9 s0x_S24 x} (hC : M025Core F) (t σ : ℝ) :
     ⟪x 2, m025_n x + t • (σ • (x 2 - x 0))⟫ - ⟪x 0, m025_n x + t • (σ • (x 2 - x 0))⟫ =
       t * σ * ⟪x 2 - x 0, x 2 - x 0⟫ := by
   rw [← inner_sub_left, inner_add_right, hC.D0, real_inner_smul_right, real_inner_smul_right]; ring
 
-theorem m025_z20 {F : S0xFac 9 s0x_S24 x} (hC : M025Core F) : ⟪x 2, m025_n x⟫ = ⟪x 0, m025_n x⟫ := by
+private theorem m025_z20 {F : S0xFac 9 s0x_S24 x} (hC : M025Core F) : ⟪x 2, m025_n x⟫ = ⟪x 0, m025_n x⟫ := by
   have := hC.D0
   rw [inner_sub_left] at this; linarith
 
 /-- `5` lies over the chord `02` (`0345`, `235` up at the view). -/
-theorem m025_mid {F : S0xFac 9 s0x_S24 x} (hC : M025Core F) (q : Fin 7) (hq : q ∈ s0x_S24 2)
+private theorem m025_mid {F : S0xFac 9 s0x_S24 x} (hC : M025Core F) (q : Fin 7) (hq : q ∈ s0x_S24 2)
     (hq0 : q ≠ 0) (hq2 : q ≠ 2) :
     ∃ s δ : ℝ, 0 < s ∧ s < 1 ∧ δ ≠ 0 ∧ x q = x 0 + s • (x 2 - x 0) + δ • m025_n x := by
   have hq' : q = 5 := by revert q; decide
@@ -77,7 +77,7 @@ theorem m025_mid {F : S0xFac 9 s0x_S24 x} (hC : M025Core F) (q : Fin 7) (hq : q 
     (mul_pos hC.d3 hC.d6)
 
 /-- The far vertex of a rim off `025`: the one of least `f2`, from pairwise distinct `f2` letters. -/
-theorem m025_far {k : ℕ} [NeZero k] (F : S0xFac 9 s0x_S24 x) (r : ZMod k → Fin 7) (a : ZMod k)
+private theorem m025_far {k : ℕ} [NeZero k] (F : S0xFac 9 s0x_S24 x) (r : ZMod k → Fin 7) (a : ZMod k)
     (hr0 : r a = 0) (hr1 : r (a + 1) = 2)
     (hex : ∃ i, r i ∉ s0x_S24 2)
     (hf : ∀ i j : ZMod k, i ≠ j → r i ∉ s0x_S24 2 → r j ∉ s0x_S24 2 → F.f 2 (x (r i)) ≠ F.f 2 (x (r j)))
@@ -100,7 +100,7 @@ theorem m025_far {k : ℕ} [NeZero k] (F : S0xFac 9 s0x_S24 x) (r : ZMod k → F
   · rw [hr0, hr1]; exact hoff _ hw
 
 /-- **The slide engine for the chord `02` at the base view.** -/
-theorem m025_slide {k : ℕ} [NeZero k] (hk : 3 ≤ k) {F : S0xFac 9 s0x_S24 x} (hC : M025Core F)
+private theorem m025_slide {k : ℕ} [NeZero k] (hk : 3 ≤ k) {F : S0xFac 9 s0x_S24 x} (hC : M025Core F)
     (σ : ℝ) (hσ : σ ≠ 0) (r : ZMod k → Fin 7) (tn tp sp : ZMod k → Fin 9)
     (hcert : Minimality.T24.Mer.RimCert 2 r 0 tn tp sp)
     (hr0 : r 0 = 0) (hr1 : r (0 + 1) = 2) (hex : ∃ i, r i ∉ s0x_S24 2)
@@ -146,10 +146,10 @@ def m025Tp264 : ZMod 4 → Fin 9 := ![2, 7, 8, 3]
 def m025Sp264 : ZMod 4 → Fin 9 := ![3, 0, 1, 8]
 
 set_option synthInstance.maxSize 1024 in
-theorem m025_cert264 : Minimality.T24.Mer.RimCert 2 m025Rim264 0 m025Tn264 m025Tp264 m025Sp264 := by decide
+private theorem m025_cert264 : Minimality.T24.Mer.RimCert 2 m025Rim264 0 m025Tn264 m025Tp264 m025Sp264 := by decide
 
 /-- **Rim `0 2 6 4`** (`126`, `046` down, `236`, `346` up, `0345` up): slide `σ = -1`. -/
-theorem m025_fcv_264 {F : S0xFac 9 s0x_S24 x} (hC : M025Core F)
+private theorem m025_fcv_264 {F : S0xFac 9 s0x_S24 x} (hC : M025Core F)
     (hN5 : ⟪F.N 5, m025_n x⟫ < 0) (hN7 : 0 < ⟪F.N 7, m025_n x⟫) (hN4 : ⟪F.N 4, m025_n x⟫ < 0)
     (hN8 : 0 < ⟪F.N 8, m025_n x⟫) (h04 : ⟪x 0, m025_n x⟫ < ⟪x 4, m025_n x⟫)
     (h60 : ⟪x 6, m025_n x⟫ ≠ ⟪x 0, m025_n x⟫) (h64 : ⟪x 6, m025_n x⟫ ≠ ⟪x 4, m025_n x⟫)
@@ -203,10 +203,10 @@ def m025Tp236 : ZMod 4 → Fin 9 := ![2, 6, 8, 4]
 def m025Sp236 : ZMod 4 → Fin 9 := ![3, 0, 3, 5]
 
 set_option synthInstance.maxSize 1024 in
-theorem m025_cert236 : Minimality.T24.Mer.RimCert 2 m025Rim236 0 m025Tn236 m025Tp236 m025Sp236 := by decide
+private theorem m025_cert236 : Minimality.T24.Mer.RimCert 2 m025Rim236 0 m025Tn236 m025Tp236 m025Sp236 := by decide
 
 /-- **Rim `0 2 3 6`** (`236`, `016` down, `235`, `346`, `046` up): slide `σ = -1`. -/
-theorem m025_fcv_236 {F : S0xFac 9 s0x_S24 x} (hC : M025Core F)
+private theorem m025_fcv_236 {F : S0xFac 9 s0x_S24 x} (hC : M025Core F)
     (hN7 : ⟪F.N 7, m025_n x⟫ < 0) (hN8 : 0 < ⟪F.N 8, m025_n x⟫) (hN1 : ⟪F.N 1, m025_n x⟫ < 0)
     (hN4 : 0 < ⟪F.N 4, m025_n x⟫) (h06 : ⟪x 0, m025_n x⟫ < ⟪x 6, m025_n x⟫)
     (h30 : ⟪x 3, m025_n x⟫ ≠ ⟪x 0, m025_n x⟫) (h36 : ⟪x 3, m025_n x⟫ ≠ ⟪x 6, m025_n x⟫)
@@ -285,11 +285,11 @@ def m025Tp2361 : ZMod 5 → Fin 9 := ![2, 6, 8, 1, 1]
 def m025Sp2361 : ZMod 5 → Fin 9 := ![3, 5, 3, 4, 5]
 
 set_option synthInstance.maxSize 1024 in
-theorem m025_cert2361 : Minimality.T24.Mer.RimCert 2 m025Rim2361 0 m025Tn2361 m025Tp2361 m025Sp2361 := by decide
+private theorem m025_cert2361 : Minimality.T24.Mer.RimCert 2 m025Rim2361 0 m025Tn2361 m025Tp2361 m025Sp2361 := by decide
 
 /-- **Rim `0 2 3 6 1`** (`012`, `126`, `236` down, `016`, `346` up, `0345`, `235` up; `z0 < z3`, `z1 < z6`):
 slide `σ = 1`. -/
-theorem m025_fcv_2361 {F : S0xFac 9 s0x_S24 x} (hC : M025Core F)
+private theorem m025_fcv_2361 {F : S0xFac 9 s0x_S24 x} (hC : M025Core F)
     (hN0 : ⟪F.N 0, m025_n x⟫ < 0) (hN1 : 0 < ⟪F.N 1, m025_n x⟫) (hN5 : ⟪F.N 5, m025_n x⟫ < 0)
     (hN7 : ⟪F.N 7, m025_n x⟫ < 0) (hN8 : 0 < ⟪F.N 8, m025_n x⟫)
     (h03 : ⟪x 0, m025_n x⟫ < ⟪x 3, m025_n x⟫) (h16 : ⟪x 1, m025_n x⟫ < ⟪x 6, m025_n x⟫)
@@ -351,10 +351,10 @@ def m025Tp234 : ZMod 4 → Fin 9 := ![2, 6, 3, 3]
 def m025Sp234 : ZMod 4 → Fin 9 := ![3, 5, 7, 8]
 
 set_option synthInstance.maxSize 1024 in
-theorem m025_cert234 : Minimality.T24.Mer.RimCert 2 m025Rim234 0 m025Tn234 m025Tp234 m025Sp234 := by decide
+private theorem m025_cert234 : Minimality.T24.Mer.RimCert 2 m025Rim234 0 m025Tn234 m025Tp234 m025Sp234 := by decide
 
 /-- **Rim `0 2 3 4`** (`236`, `346`, `046` down, `0345`, `235` up; `z4 < z0 < z3`): slide `σ = 1`. -/
-theorem m025_fcv_234 {F : S0xFac 9 s0x_S24 x} (hC : M025Core F)
+private theorem m025_fcv_234 {F : S0xFac 9 s0x_S24 x} (hC : M025Core F)
     (hN7 : ⟪F.N 7, m025_n x⟫ < 0) (hN8 : ⟪F.N 8, m025_n x⟫ < 0) (hN4 : ⟪F.N 4, m025_n x⟫ < 0)
     (h03 : ⟪x 0, m025_n x⟫ < ⟪x 3, m025_n x⟫) (h40 : ⟪x 4, m025_n x⟫ < ⟪x 0, m025_n x⟫)
     (hf34 : F.f 2 (x 3) ≠ F.f 2 (x 4)) : FaceChordView F 2 := by
@@ -401,7 +401,7 @@ theorem m025_fcv_234 {F : S0xFac 9 s0x_S24 x} (hC : M025Core F)
 /-! ## Rim `0 2 3 6 4` with a depth-separated pair (vertex `2` against the edge `4 0`) -/
 
 /-- The sign of a `det3` product persists along a slide for small `t > 0`. -/
-theorem m025_ev_detprod {e y e2 u0 w : ℝ³} (h : det3 e y u0 * det3 e e2 u0 < 0) :
+private theorem m025_ev_detprod {e y e2 u0 w : ℝ³} (h : det3 e y u0 * det3 e e2 u0 < 0) :
     ∀ᶠ t in 𝓝[>] (0 : ℝ), det3 e y (u0 + t • w) * det3 e e2 (u0 + t • w) < 0 := by
   have hf : (fun t : ℝ => det3 e y (u0 + t • w) * det3 e e2 (u0 + t • w)) =
       fun t => (det3 e y u0 + t * det3 e y w) * (det3 e e2 u0 + t * det3 e e2 w) := by
@@ -421,12 +421,12 @@ def m025Tp23640 : ZMod 5 → Fin 9 := ![2, 6, 8, 8, 3]
 def m025Sp23640 : ZMod 5 → Fin 9 := ![3, 5, 3, 7, 8]
 
 set_option synthInstance.maxSize 1024 in
-theorem m025_cert23640 : Minimality.T24.Mer.RimCert 2 m025Rim23640 0 m025Tn23640 m025Tp23640 m025Sp23640 := by decide
+private theorem m025_cert23640 : Minimality.T24.Mer.RimCert 2 m025Rim23640 0 m025Tn23640 m025Tp23640 m025Sp23640 := by decide
 
 /-- **Rim `0 2 3 6 4`, depth-separated** (`236`, `046` down, `346` up, `z0 < z6 < z4 < z3`, vertex `2` the
 far vertex of the edge `4 0`): slide `σ = 1`, `DepthSepAt` with `a = 4`, `c = 2` (the parallel-pair letters
 are the four `det3` letters at the base view). -/
-theorem m025_fcv_23640 {F : S0xFac 9 s0x_S24 x} (hC : M025Core F)
+private theorem m025_fcv_23640 {F : S0xFac 9 s0x_S24 x} (hC : M025Core F)
     (hN7 : ⟪F.N 7, m025_n x⟫ < 0) (hN8 : 0 < ⟪F.N 8, m025_n x⟫) (hN4 : ⟪F.N 4, m025_n x⟫ < 0)
     (h06 : ⟪x 0, m025_n x⟫ < ⟪x 6, m025_n x⟫) (h64 : ⟪x 6, m025_n x⟫ < ⟪x 4, m025_n x⟫)
     (h43 : ⟪x 4, m025_n x⟫ < ⟪x 3, m025_n x⟫)
@@ -540,7 +540,7 @@ structure M235Core {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop where
   d2 : 0 < ⟪F.N 2, m235_n x⟫
   d3 : 0 < ⟪F.N 3, m235_n x⟫
 
-theorem m235_core (F : S0xFac 9 s0x_S24 x) (d2 : 0 < ⟪F.N 2, m235_n x⟫) (d3 : 0 < ⟪F.N 3, m235_n x⟫) :
+private theorem m235_core (F : S0xFac 9 s0x_S24 x) (d2 : 0 < ⟪F.N 2, m235_n x⟫) (d3 : 0 < ⟪F.N 3, m235_n x⟫) :
     M235Core F := by
   refine ⟨?_, ?_, ?_, d2, d3⟩
   · have h2 : ⟪F.N 6, x 3 - x 2⟫ = 0 := by
@@ -556,17 +556,17 @@ theorem m235_core (F : S0xFac 9 s0x_S24 x) (d2 : 0 < ⟪F.N 2, m235_n x⟫) (d3 
     rw [h0, inner_zero_right] at d2
     exact lt_irrefl _ d2
 
-theorem m235_dep {F : S0xFac 9 s0x_S24 x} (hC : M235Core F) (t σ : ℝ) :
+private theorem m235_dep {F : S0xFac 9 s0x_S24 x} (hC : M235Core F) (t σ : ℝ) :
     ⟪x 3, m235_n x + t • (σ • (x 3 - x 2))⟫ - ⟪x 2, m235_n x + t • (σ • (x 3 - x 2))⟫ =
       t * σ * ⟪x 3 - x 2, x 3 - x 2⟫ := by
   rw [← inner_sub_left, inner_add_right, hC.D0, real_inner_smul_right, real_inner_smul_right]; ring
 
-theorem m235_z32 {F : S0xFac 9 s0x_S24 x} (hC : M235Core F) : ⟪x 3, m235_n x⟫ = ⟪x 2, m235_n x⟫ := by
+private theorem m235_z32 {F : S0xFac 9 s0x_S24 x} (hC : M235Core F) : ⟪x 3, m235_n x⟫ = ⟪x 2, m235_n x⟫ := by
   have := hC.D0
   rw [inner_sub_left] at this; linarith
 
 /-- `5` lies over the chord `23` (`025`, `0345` up at the view). -/
-theorem m235_mid {F : S0xFac 9 s0x_S24 x} (hC : M235Core F) (q : Fin 7) (hq : q ∈ s0x_S24 6)
+private theorem m235_mid {F : S0xFac 9 s0x_S24 x} (hC : M235Core F) (q : Fin 7) (hq : q ∈ s0x_S24 6)
     (hq0 : q ≠ 2) (hq2 : q ≠ 3) :
     ∃ s δ : ℝ, 0 < s ∧ s < 1 ∧ δ ≠ 0 ∧ x q = x 2 + s • (x 3 - x 2) + δ • m235_n x := by
   have hq' : q = 5 := by revert q; decide
@@ -576,7 +576,7 @@ theorem m235_mid {F : S0xFac 9 s0x_S24 x} (hC : M235Core F) (q : Fin 7) (hq : q 
     (mul_pos hC.d2 hC.d3)
 
 /-- The far vertex of a rim off `235`: the one of least `f2`, from pairwise distinct `f2` letters. -/
-theorem m235_far {k : ℕ} [NeZero k] (F : S0xFac 9 s0x_S24 x) (r : ZMod k → Fin 7) (a : ZMod k)
+private theorem m235_far {k : ℕ} [NeZero k] (F : S0xFac 9 s0x_S24 x) (r : ZMod k → Fin 7) (a : ZMod k)
     (hr0 : r a = 2) (hr1 : r (a + 1) = 3)
     (hex : ∃ i, r i ∉ s0x_S24 6)
     (hf : ∀ i j : ZMod k, i ≠ j → r i ∉ s0x_S24 6 → r j ∉ s0x_S24 6 → F.f 6 (x (r i)) ≠ F.f 6 (x (r j)))
@@ -599,7 +599,7 @@ theorem m235_far {k : ℕ} [NeZero k] (F : S0xFac 9 s0x_S24 x) (r : ZMod k → F
   · rw [hr0, hr1]; exact hoff _ hw
 
 /-- **The slide engine for the chord `23` at the base view of `235`.** -/
-theorem m235_slide {k : ℕ} [NeZero k] (hk : 3 ≤ k) {F : S0xFac 9 s0x_S24 x} (hC : M235Core F)
+private theorem m235_slide {k : ℕ} [NeZero k] (hk : 3 ≤ k) {F : S0xFac 9 s0x_S24 x} (hC : M235Core F)
     (σ : ℝ) (hσ : σ ≠ 0) (r : ZMod k → Fin 7) (tn tp sp : ZMod k → Fin 9)
     (hcert : Minimality.T24.Mer.RimCert 6 r 0 tn tp sp)
     (hr0 : r 0 = 2) (hr1 : r (0 + 1) = 3) (hex : ∃ i, r i ∉ s0x_S24 6)
@@ -643,11 +643,11 @@ def m235Tp2346 : ZMod 4 → Fin 9 := ![6, 3, 4, 5]
 def m235Sp2346 : ZMod 4 → Fin 9 := ![2, 7, 3, 8]
 
 set_option synthInstance.maxSize 1024 in
-theorem m235_cert2346 : Minimality.T24.Mer.RimCert 6 m235Rim2346 0 m235Tn2346 m235Tp2346 m235Sp2346 := by decide
+private theorem m235_cert2346 : Minimality.T24.Mer.RimCert 6 m235Rim2346 0 m235Tn2346 m235Tp2346 m235Sp2346 := by decide
 
 /-- **Rim `2 3 4 6` at the view of `235`** (`346`, `236` down, `046`, `126` up, `025`, `0345` up; `z2 < z4`,
 `z6 < z4`): slide `σ = 1`. -/
-theorem m235_fcv_2346 {F : S0xFac 9 s0x_S24 x} (hC : M235Core F)
+private theorem m235_fcv_2346 {F : S0xFac 9 s0x_S24 x} (hC : M235Core F)
     (hN8 : ⟪F.N 8, m235_n x⟫ < 0) (hN4 : 0 < ⟪F.N 4, m235_n x⟫) (hN7 : ⟪F.N 7, m235_n x⟫ < 0)
     (hN5 : 0 < ⟪F.N 5, m235_n x⟫) (h24 : ⟪x 2, m235_n x⟫ < ⟪x 4, m235_n x⟫)
     (h64 : ⟪x 6, m235_n x⟫ < ⟪x 4, m235_n x⟫) (h62 : ⟪x 6, m235_n x⟫ ≠ ⟪x 2, m235_n x⟫)
@@ -700,7 +700,7 @@ def M235Let {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
     ⟪x 6, m235_n x⟫ < ⟪x 4, m235_n x⟫ ∧ ⟪x 6, m235_n x⟫ ≠ ⟪x 2, m235_n x⟫ ∧ F.f 6 (x 4) ≠ F.f 6 (x 6)
 
 /-- [PROVED] `M235Let` gives `FaceChordView F 6`. -/
-theorem m235_faceChordView (F : S0xFac 9 s0x_S24 x) (hL : M235Let F) : FaceChordView F 6 := by
+private theorem m235_faceChordView (F : S0xFac 9 s0x_S24 x) (hL : M235Let F) : FaceChordView F 6 := by
   obtain ⟨⟨d2, d3⟩, a8, a4, a7, a5, h24, h64, h62, hf⟩ := hL
   exact m235_fcv_2346 (m235_core F d2 d3) a8 a4 a7 a5 h24 h64 h62 hf
 
@@ -717,7 +717,7 @@ def M025LetDS {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
     det3 (x 0 - x 4) (x 4 - x 2) (m025_n x) * det3 (x 0 - x 4) (x 2 - x 4) (m025_n x) < 0
 
 /-- [PROVED] `M025LetDS` gives `FaceChordView F 2`. -/
-theorem m025_faceChordViewDS (F : S0xFac 9 s0x_S24 x) (hL : M025LetDS F) : FaceChordView F 2 := by
+private theorem m025_faceChordViewDS (F : S0xFac 9 s0x_S24 x) (hL : M025LetDS F) : FaceChordView F 2 := by
   obtain ⟨⟨d3, d6⟩, a7, a8, a4, h06, h64, h43, f36, f34, f64, p0, p3, p6, p4⟩ := hL
   exact m025_fcv_23640 (m025_core F d3 d6) a7 a8 a4 h06 h64 h43 f36 f34 f64 p0 p3 p6 p4
 

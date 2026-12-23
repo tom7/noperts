@@ -31,7 +31,7 @@ section Scalars
 variable {p m h κ u v R lam θ d0 Q B0 v0 R0 P D4 D5 L : ℝ}
 
 /-- `R u - η v = u λ + κ` (A114 2c) -/
-theorem uR_eta (hu : 0 < u) (hv0 : 0 < v0) (e1 : (1 - lam) / u + lam / v0 = 1)
+private theorem uR_eta (hu : 0 < u) (hv0 : 0 < v0) (e1 : (1 - lam) / u + lam / v0 = 1)
     (e2 : R = v0 * (1 + κ / u)) (eR : R = v + κ) :
     R * u - (1 - lam) * v = u * lam + κ := by
   have e1' : (1 - lam) * v0 + lam * u = u * v0 := by field_simp at e1; linarith
@@ -100,7 +100,7 @@ theorem gaps_114m (hp : 0 < p) (hm : 0 < m) (hκ0 : 0 ≤ κ) (hκm : κ < m) (h
     linarith
 
 /-- (1) `n8 (p A + h C) > 0`, pure real part: `I8, J8` from the incidences of `x3, x4` with facet 346 -/
-theorem h8_scalar {F4 I8 J8 : ℝ} (hp : 0 < p) (hm : 0 < m) (hh : 0 < h) (hκ0 : 0 ≤ κ) (hκm : κ < m)
+private theorem h8_scalar {F4 I8 J8 : ℝ} (hp : 0 < p) (hm : 0 < m) (hh : 0 < h) (hκ0 : 0 ≤ κ) (hκm : κ < m)
     (hl1 : lam < 1) (hF4 : 0 < F4) (hD4 : m * F4 ≤ 1 - F4 * v)
     (e1 : p * I8 + (m + (1 - lam)) * J8 = 1 - (h + lam))
     (e2 : (1 - F4 * (v - p)) * I8 + F4 * (m - κ) * J8 = 1 - F4 * (h + (v + κ))) :
@@ -130,7 +130,7 @@ open Minimality.A114e Minimality.A114i Minimality.A114k
 variable {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
 
 /-- the facet-346 incidences of `x3, x4` in oblique coordinates (`κ8 = <N8, C>`) -/
-theorem inc8_114m (F : S0xFac 9 s0x_S24 x) (v : Fin 7) (hv : v = 3 ∨ v = 4) :
+private theorem inc8_114m (F : S0xFac 9 s0x_S24 x) (v : Fin 7) (hv : v = 3 ∨ v = 4) :
     oblX0 x v * ⟪F.N 8, x 0 - x 1⟫ + oblX2 x v * ⟪F.N 8, x 2 - x 1⟫ +
       oblX6 x v * ⟪F.N 8, x 6 - x 1⟫ = ⟪F.N 8, x 6 - x 1⟫ := by
   have T := Minimality.T24.M4.type24OfFac F

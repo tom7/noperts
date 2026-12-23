@@ -46,7 +46,7 @@ open Minimality.LexCell Minimality.GenRev Minimality.T24.ViewGen
 with `m = (A be, -B ae)` the identities `|m|² E(P1, P2) = D(m, P1) E(m, P2) - E(m, P1) D(m, P2)`,
 `|n|² E(P1, P2) = E(n, r) D(n, P1)` and `|n|² D(r, P2) = A B E(n, r) E(n, P2)` (`r = P2 - P1 ⊥ n`) give
 `D(n, P1) D(r, P2) = A B E(n, P2) E(P1, P2) > 0`. -/
-theorem j64h_alg {A B a1 b1 a2 b2 ae be L0 L1 : ℝ} (hA : 0 < A) (hB : 0 < B) (hL0 : 0 < L0)
+private theorem j64h_alg {A B a1 b1 a2 b2 ae be L0 L1 : ℝ} (hA : 0 < A) (hB : 0 < B) (hL0 : 0 < L0)
     (hn5 : B * ae * L0 + A * be * L1 < 0) (hn1 : 0 < B * a1 * L0 + A * b1 * L1)
     (hr : B * a2 * L0 + A * b2 * L1 = B * a1 * L0 + A * b1 * L1)
     (ha1 : 0 < a1) (hb1 : 0 < b1) (ha2 : 0 < a2) (hb2 : 0 < b2) (hae : ae < 0) (hbe : 0 < be)
@@ -204,7 +204,7 @@ theorem j64h_46d (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0) 
 
 /-- **`1` below `2` along `d = x 2 - x 6` on the double wall** (`c > 0`, `1` at or below `6` and `6` at or below
 `2` along `e5`): `j64h_alg` in the cube-corner frame (`N012` down on `e4`, `e5`, up on `x 1 - x 6`; `12 ⊥ N012`). -/
-theorem j64h_12 (F : S0xFac 9 s0x_S24 x) (ha4 : oblX0 x 4 = 1) (ha5 : oblX0 x 5 = 1)
+private theorem j64h_12 (F : S0xFac 9 s0x_S24 x) (ha4 : oblX0 x 4 = 1) (ha5 : oblX0 x 5 = 1)
     (hra : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hc : 0 < ⟪x 4 - x 0, x 5 - x 0⟫)
     (h16 : ⟪x 1, x 5 - x 0⟫ ≤ ⟪x 6, x 5 - x 0⟫) (h26 : ⟪x 6, x 5 - x 0⟫ ≤ ⟪x 2, x 5 - x 0⟫) :
     ⟪x 1, x 2 - x 6⟫ < ⟪x 2, x 2 - x 6⟫ := by
@@ -383,7 +383,7 @@ def J64RightH {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   J64HL F ∧ J64HL (Sym.sym24 F)
 
 /-- **Without a lex cell, `J64RightH F`** (`j64HL_of` for `F` and `π24 F`). -/
-theorem j64RightH_of (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) : J64RightH F :=
+private theorem j64RightH_of (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) : J64RightH F :=
   ⟨j64HL_of F hL, j64HL_of (Sym.sym24 F) (fun h => hL (Sym.lexAny_sym F h))⟩
 
 /-- `Q45ResWR43` with the double wall of the right-angle ties narrowed (`J64RightH`). -/

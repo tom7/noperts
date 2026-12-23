@@ -181,7 +181,7 @@ theorem TiltSign.eventually {a b u₀ v : ℝ³} (h : TiltSign a b u₀ v) :
   simp only [det3_add_smul]; exact eventually_pos_affine h
 
 /-- The determinant tests of Lemma 8.0 hold for all small tilts. -/
-theorem eventually_tilted_dets (V : Finset ℝ³) (u₀ v : ℝ³) {k : ℕ} [NeZero k]
+private theorem eventually_tilted_dets (V : Finset ℝ³) (u₀ v : ℝ³) {k : ℕ} [NeZero k]
     (x : ZMod k → ℝ³)
     (hcyc : ∀ i j, j ≠ i → j ≠ i + 1 → TiltSign (x (i + 1) - x i) (x j - x i) u₀ v)
     (hrest : ∀ y ∈ V, (∀ j, y ≠ x j) → ∀ i, TiltSign (x (i + 1) - x i) (y - x i) u₀ v) :

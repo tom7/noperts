@@ -81,7 +81,7 @@ theorem vb_f4 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 4, vbU x⟫ < 0 := by
   nlinarith [mul_pos hC (neg_pos.2 f3)]
 
 /-- `f7` of `V_BC` has the sign of `C - lambda B`. -/
-theorem vb_f7 (F : S0xFac 9 s0x_S24 x) :
+private theorem vb_f7 (F : S0xFac 9 s0x_S24 x) :
     ⟪F.N 7, vbU x⟫ = (-F.f 7 (x 4)) * (vmC x - vbLam x * vmB x) := by
   rw [vb_pair, F.zero 7 3 (by decide), F.zero 7 6 (by decide)]; ring
 
@@ -102,7 +102,7 @@ theorem vb_f7_neg (F : S0xFac 9 s0x_S24 x) (hlC : vmC x / vmB x < vbLam x) : ⟪
 
 /-! ### Depth pairings -/
 
-theorem vb_orth (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
+private theorem vb_orth (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     ⟪x 0 - x 4, vbU x⟫ = 0 ∧ ⟪x 3 - x 4, vbU x⟫ = vmC x * vmB x ∧
       ⟪x 6 - x 4, vbU x⟫ = -(vbLam x * vmB x * vmC x) ∧

@@ -139,7 +139,7 @@ theorem facts_up {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : B17Facts x F s t) :
     R17 x ≤ (rho17 x - N17 x) * P17 x := by
   unfold B17Facts at h; obtain ⟨-, -, -, -, -, -, -, -, hup, -⟩ := h; exact hup
 
-theorem p17_pos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) : 0 < P17 x := by
+private theorem p17_pos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) : 0 < P17 x := by
   have hCR := facts_dom hF
   have hb := facts_boxL2 hF
   have hup := facts_up hF
@@ -300,7 +300,7 @@ theorem b1_nonneg {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t)
     mul_nonneg hf.le (neg_nonneg.2 hO.2.1)]
 
 /-- `Z2 > 0`: `b1 < b2` -/
-theorem b12_of_b17 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) (hd : Yf x 5 0 ≤ 1) :
+private theorem b12_of_b17 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) (hd : Yf x 5 0 ≤ 1) :
     ⟪x 1 - x 0, x 5 - x 0⟫ < ⟪x 2 - x 0, x 5 - x 0⟫ := by
   have hO : OB1 x := (facts_dom hF).1
   obtain ⟨hA, hB, -, -⟩ := FootView012b.v012_pos_of_ob1 F hO

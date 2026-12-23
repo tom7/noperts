@@ -17,13 +17,13 @@ namespace Minimality.T24.Par
 open Minimality.Split Minimality.Split.HEL
 open Minimality (cross)
 
-theorem recI_LPpos {A B A' : ℝ} (h : 0 < A') (e : A = A') : LP A B := Or.inl (e ▸ h)
-theorem recI_LPzero {A B B' : ℝ} (hA : A = 0) (hB : 0 < B') (e : B = B') : LP A B :=
+private theorem recI_LPpos {A B A' : ℝ} (h : 0 < A') (e : A = A') : LP A B := Or.inl (e ▸ h)
+private theorem recI_LPzero {A B B' : ℝ} (hA : A = 0) (hB : 0 < B') (e : B = B') : LP A B :=
   Or.inr ⟨hA, e ▸ hB⟩
 
 macro "rowtac" : tactic => `(tactic| (simp [boxCfg, Minimality.cross] <;> field_simp <;> ring))
 
-theorem recI_core {L c y2 y6 xi ze b r dl M : ℝ} (hL : 0 < L) (hc : 0 < c) (hy6 : 0 < y6)
+private theorem recI_core {L c y2 y6 xi ze b r dl M : ℝ} (hL : 0 < L) (hc : 0 < c) (hy6 : 0 < y6)
     (hy : y6 < y2) (hxi : 0 < xi) (hlo : y6 * xi + y2 * ze < b)
 
     (hr : 0 < r) (hdl : 0 < dl) (hdl2 : 2 * (y2 - y6) * dl = r * c * y2) (hM : 1 ≤ M)
@@ -99,7 +99,7 @@ theorem recI_core {L c y2 y6 xi ze b r dl M : ℝ} (hL : 0 < L) (hc : 0 < c) (hy
         (mul_pos hL (sub_pos.2 hM6)) ?_
       rowtac
 
-theorem recI_exM {g1 D1 g2 D2 g3 D3 : ℝ} (h1 : 0 < D1) (h2 : 0 < D2) (h3 : 0 < D3) :
+private theorem recI_exM {g1 D1 g2 D2 g3 D3 : ℝ} (h1 : 0 < D1) (h2 : 0 < D2) (h3 : 0 < D3) :
     ∃ M : ℝ, 1 ≤ M ∧ g1 < M * D1 ∧ g2 < M * D2 ∧ g3 < M * D3 := by
   refine ⟨1 + |g1| / D1 + |g2| / D2 + |g3| / D3, ?_, ?_, ?_, ?_⟩
   · have := div_nonneg (abs_nonneg g1) h1.le

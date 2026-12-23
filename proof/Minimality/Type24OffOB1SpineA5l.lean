@@ -27,7 +27,7 @@ namespace Minimality.T24.OSpec
 variable {x : Fin 7 → ℝ³}
 
 /-- Pure real core of `wB > 0`.  `hq : 0 < q` is needed in the tie branch `q = c`. -/
-theorem spa5o_wB_pos {g c q wB : ℝ} (hq : 0 < q) (hG : c ^ 2 < g * q)
+private theorem spa5o_wB_pos {g c q wB : ℝ} (hq : 0 < q) (hG : c ^ 2 < g * q)
     (hlex : 0 < q - c ∨ (q - c = 0 ∧ 0 < c - g)) (hmid : q - c ≤ wB) : 0 < wB := by
   rcases hlex with h | ⟨h, h'⟩
   · linarith

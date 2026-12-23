@@ -31,32 +31,32 @@ variable {x : Fin 7 → ℝ³}
 
 def K0RegP (x : Fin 7 → ℝ³) (w : ℝ³) : Prop := ⟪w, x 4 - x 0⟫ = 0 ∧ ⟪w, x 5 - x 0⟫ = 0
 
-theorem k0reg_P_neg {x : Fin 7 → ℝ³} {w : ℝ³} (h : K0RegP x w) : K0RegP x (-w) := by
+private theorem k0reg_P_neg {x : Fin 7 → ℝ³} {w : ℝ³} (h : K0RegP x w) : K0RegP x (-w) := by
   unfold K0RegP at *; rw [inner_neg_left, inner_neg_left, h.1, h.2]; simp
 
-theorem k0reg_P_e {x : Fin 7 → ℝ³} {w : ℝ³} (h : K0RegP x w) : ⟪w, x 5 - x 4⟫ = 0 := by
+private theorem k0reg_P_e {x : Fin 7 → ℝ³} {w : ℝ³} (h : K0RegP x w) : ⟪w, x 5 - x 4⟫ = 0 := by
   have : x 5 - x 4 = (x 5 - x 0) - (x 4 - x 0) := by abel
   rw [this, inner_sub_right, h.1, h.2]; simp
 
-theorem k0reg_in25 (x : Fin 7 → ℝ³) (v : Fin 7) :
+private theorem k0reg_in25 (x : Fin 7 → ℝ³) (v : Fin 7) :
     ⟪x v - x 5, x 4 - x 5⟫ = ‖x 5 - x 4‖ ^ 2 - ⟪x v - x 4, x 5 - x 4⟫ := by
   have e1 : x v - x 5 = (x v - x 4) - (x 5 - x 4) := by abel
   have e2 : x 4 - x 5 = -(x 5 - x 4) := by abel
   rw [e1, e2, inner_neg_right, inner_sub_left, real_inner_self_eq_norm_sq]; ring
 
-theorem k0reg_dec_inner {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (w : ℝ³) (P Q R : ℝ)
+private theorem k0reg_dec_inner {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (w : ℝ³) (P Q R : ℝ)
     (h : P • w = Q • (x 5 - x 4) + R • F.N 3) (v : ℝ³) :
     P * ⟪w, v⟫ = Q * ⟪x 5 - x 4, v⟫ + R * ⟪F.N 3, v⟫ := by
   have := congrArg (fun y => ⟪y, v⟫) h
   simp only [inner_add_left, real_inner_smul_left] at this
   linarith
 
-theorem k0reg_Nv (F : S0xFac 9 s0x_S24 x) : ⟪F.N 3, x 4 - x 0⟫ = 0 ∧ ⟪F.N 3, x 5 - x 0⟫ = 0 := by
+private theorem k0reg_Nv (F : S0xFac 9 s0x_S24 x) : ⟪F.N 3, x 4 - x 0⟫ = 0 ∧ ⟪F.N 3, x 5 - x 0⟫ = 0 := by
   constructor
   · linarith [F.hN 3 (x 4) (x 0), F.zero 3 4 (by decide), F.zero 3 0 (by decide)]
   · linarith [F.hN 3 (x 5) (x 0), F.zero 3 5 (by decide), F.zero 3 0 (by decide)]
 
-theorem k0reg_pos (F : S0xFac 9 s0x_S24 x) :
+private theorem k0reg_pos (F : S0xFac 9 s0x_S24 x) :
     0 < ‖x 5 - x 4‖ ^ 2 * ⟪F.N 3, F.N 3⟫ := by
   have hn0 : F.N 3 ≠ 0 := by
     intro h
@@ -68,7 +68,7 @@ theorem k0reg_pos (F : S0xFac 9 s0x_S24 x) :
   exact mul_pos (pow_pos (norm_pos_iff.2 (k0p3_ne F 5 4 (by decide))) 2)
     (real_inner_self_pos.2 hn0)
 
-theorem k0reg_ch64 (F : S0xFac 9 s0x_S24 x) (hdec : K0DecK F)
+private theorem k0reg_ch64 (F : S0xFac 9 s0x_S24 x) (hdec : K0DecK F)
     (h : ⟪x 6 - x 4, x 5 - x 4⟫ = 0) : K0Ch64 x := by
   have hp := k0reg_pos F
   obtain ⟨n4, n5⟩ := k0reg_Nv F
@@ -81,7 +81,7 @@ theorem k0reg_ch64 (F : S0xFac 9 s0x_S24 x) (hdec : K0DecK F)
   · have : (‖x 5 - x 4‖ ^ 2 * ⟪F.N 3, F.N 3⟫) * ⟪x 6 - x 4, x 5 - x 0⟫ = 0 := by linarith
     exact (mul_eq_zero.1 this).resolve_left hp.ne'
 
-theorem k0reg_ch52 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem k0reg_ch52 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hdec : K0DecK F) (h : ⟪x 2 - x 4, x 5 - x 4⟫ = ‖x 5 - x 4‖ ^ 2) : K0Ch52 x := by
   have hp := k0reg_pos F
   obtain ⟨n4, n5⟩ := k0reg_Nv F
@@ -101,7 +101,7 @@ theorem k0reg_ch52 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) 
       linear_combination k4
     exact (mul_eq_zero.1 this).resolve_left hp.ne'
 
-theorem k0reg_symI (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem k0reg_symI (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hdec : K0DecK F) (h2 : ⟪x 6 - x 4, x 5 - x 4⟫ < 0)
     (h1 : ⟪x 2 - x 4, x 5 - x 4⟫ < ‖x 5 - x 4‖ ^ 2) : K0RegI (Sym.sym24 F) := by
   have hd2 := k0_dec2 F hkJ hdec
@@ -119,7 +119,7 @@ theorem k0reg_symI (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) 
 
 /-! ### Real-number cores -/
 
-theorem k0reg_num62 {a4 a5 c2 c6 L t6 t2 : ℝ} (ha4 : 0 < a4) (ha5 : 0 < a5) (hL : 0 < L)
+private theorem k0reg_num62 {a4 a5 c2 c6 L t6 t2 : ℝ} (ha4 : 0 < a4) (ha5 : 0 < a5) (hL : 0 < L)
     (hK : c6 * t6 + a4 * L = c2 * t2) (hR : c6 - c2 = a5 - a4) (h : t6 = t2) :
     (0 < t6 ∧ L < t2) ∨ (t6 < 0 ∧ t2 < L) := by
   subst h
@@ -134,7 +134,7 @@ theorem k0reg_num62 {a4 a5 c2 c6 L t6 t2 : ℝ} (ha4 : 0 < a4) (ha5 : 0 < a5) (h
     refine ⟨h0, ?_⟩
     nlinarith [mul_pos ha5 hL]
 
-theorem k0reg_num65 {a4 a5 c2 c6 L t6 t2 : ℝ} (ha5 : 0 < a5) (hL : 0 < L) (hc2 : 0 < c2)
+private theorem k0reg_num65 {a4 a5 c2 c6 L t6 t2 : ℝ} (ha5 : 0 < a5) (hL : 0 < L) (hc2 : 0 < c2)
     (hK : c6 * t6 + a4 * L = c2 * t2) (hR : c6 - c2 = a5 - a4) (h : t6 = L) :
     (0 < t6 ∧ L < t2) := by
   subst h
@@ -142,14 +142,14 @@ theorem k0reg_num65 {a4 a5 c2 c6 L t6 t2 : ℝ} (ha5 : 0 < a5) (hL : 0 < L) (hc2
   have : c2 * (t6 - t6) < c2 * (t2 - t6) := by nlinarith [mul_pos ha5 hL]
   nlinarith [mul_pos ha5 hL]
 
-theorem k0reg_num42 {a4 c2 c6 L t6 t2 : ℝ} (ha4 : 0 < a4) (hL : 0 < L) (hc6 : 0 < c6)
+private theorem k0reg_num42 {a4 c2 c6 L t6 t2 : ℝ} (ha4 : 0 < a4) (hL : 0 < L) (hc6 : 0 < c6)
     (hK : c6 * t6 + a4 * L = c2 * t2) (h : t2 = 0) : (t6 < 0 ∧ t2 < L) := by
   subst h
   refine ⟨?_, hL⟩
   by_contra hh; push Not at hh
   nlinarith [mul_nonneg hc6.le hh, mul_pos ha4 hL]
 
-theorem k0reg_numS4a {c2 c6 DK L t6 t2 : ℝ} (hc2 : 0 < c2) (hc6 : 0 < c6) (hL : 0 < L)
+private theorem k0reg_numS4a {c2 c6 DK L t6 t2 : ℝ} (hc2 : 0 < c2) (hc6 : 0 < c6) (hL : 0 < L)
     (hDK : DK ≤ 0) (h0 : 0 ≤ t6) (K4b : c6 * t6 - c2 * (t2 - L) = DK * L) :
     t6 = 0 ∨ (0 < t6 ∧ L < t2) := by
   rcases h0.eq_or_lt with h | h
@@ -160,7 +160,7 @@ theorem k0reg_numS4a {c2 c6 DK L t6 t2 : ℝ} (hc2 : 0 < c2) (hc6 : 0 < c6) (hL 
     have := (mul_pos_iff_of_pos_left hc2).1 this
     linarith
 
-theorem k0reg_numS4b {a4 c2 c6 DK L t6 t2 : ℝ} (hc2 : 0 < c2) (hc6 : 0 < c6) (hL : 0 < L)
+private theorem k0reg_numS4b {a4 c2 c6 DK L t6 t2 : ℝ} (hc2 : 0 < c2) (hc6 : 0 < c6) (hL : 0 < L)
     (hDK : DK ≤ 0) (hd : DK = c2 - a4) (K4a : c6 * t6 + a4 * L = c2 * t2) (h2 : t2 ≤ L) :
     t6 = 0 ∨ t2 = L ∨ (t6 < 0 ∧ t2 < L) := by
   have hle : t6 ≤ 0 := by
@@ -179,7 +179,7 @@ def K0Nm (x : Fin 7 → ℝ³) : Prop :=
   (0 < ⟪x 6 - x 4, x 5 - x 4⟫ ∧ ‖x 5 - x 4‖ ^ 2 < ⟪x 2 - x 4, x 5 - x 4⟫) ∨
   (⟪x 6 - x 4, x 5 - x 4⟫ < 0 ∧ ⟪x 2 - x 4, x 5 - x 4⟫ < ‖x 5 - x 4‖ ^ 2)
 
-theorem k0reg_finish (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem k0reg_finish (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hdec : K0DecK F) (hn : K0Nm x) :
     K0Ch64 x ∨ K0Ch52 x ∨ K0RegI F ∨ K0RegI (Sym.sym24 F) := by
   rcases hn with h | h | ⟨h1, h2⟩ | ⟨h1, h2⟩
@@ -189,7 +189,7 @@ theorem k0reg_finish (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6
   · exact Or.inr (Or.inr (Or.inr (k0reg_symI F hkJ hdec h1 h2)))
 
 /-- Common numeric facts. -/
-theorem k0reg_facts (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) :
+private theorem k0reg_facts (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) :
     0 < oblX0 x 4 ∧ 0 < oblX0 x 5 ∧ 0 < ‖x 5 - x 4‖ ^ 2 ∧ k0c6 x - k0c2 x = oblX0 x 5 - oblX0 x 4 ∧
     k0DK x = k0c2 x - oblX0 x 4 ∧
     k0c6 x * ⟪x 6 - x 4, x 5 - x 4⟫ + oblX0 x 4 * ‖x 5 - x 4‖ ^ 2 = k0c2 x * ⟪x 2 - x 4, x 5 - x 4⟫ ∧
@@ -204,7 +204,7 @@ theorem k0reg_facts (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6)
     pow_pos (norm_pos_iff.2 (k0p3_ne F 5 4 (by decide))) 2, by linarith, ?_, ka, kb⟩
   unfold k0DK k0c2; ring
 
-theorem k0reg_S2 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem k0reg_S2 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (b3 : 0 < k0c2 x) (b4 : 0 < k0c6 x) (hL : Q45S2LocusJ0_e5 x) :
     K0Ch64 x ∨ K0Ch52 x ∨ (K0DecK F ∧ K0Nm x) := by
   obtain ⟨ha4, ha5, hLp, hR, hD, K4a, K4b⟩ := k0reg_facts F hkJ
@@ -262,7 +262,7 @@ theorem k0reg_S2 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x
     | exact c45 hP | exact c45 (neg 4 5 hP) | exact c62 hP | exact c62 (neg 2 6 hP)
     | exact c65 hP | exact c65 (neg 5 6 hP) | exact c42 hP | exact c42 (neg 2 4 hP))
 
-theorem k0reg_S4 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem k0reg_S4 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (b3 : 0 < k0c2 x) (b4 : 0 < k0c6 x) (hD0 : k0DK x ≤ 0) (hS : Q45S4LocusJ0 F) :
     K0DecK F ∧ K0Nm x := by
   obtain ⟨ha4, ha5, hLp, hR, hD, K4a, K4b⟩ := k0reg_facts F hkJ

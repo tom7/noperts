@@ -32,7 +32,7 @@ variable {x : Fin 7 → ℝ³}
 /-! ### `1 - q < lam < r` (tie-free, A611 Sec. 2) -/
 
 /-- strict Cauchy-Schwarz from independence. -/
-theorem gram2_pos (u v : ℝ³) (hu : 0 < ⟪u, u⟫) (hind : ∀ α β : ℝ, β ≠ 0 → α • u + β • v ≠ 0) :
+private theorem gram2_pos (u v : ℝ³) (hu : 0 < ⟪u, u⟫) (hind : ∀ α β : ℝ, β ≠ 0 → α • u + β • v ≠ 0) :
     ⟪u, v⟫ ^ 2 < ⟪u, u⟫ * ⟪v, v⟫ := by
   have hC := real_inner_mul_inner_self_le u v
   by_contra hn
@@ -44,20 +44,20 @@ theorem gram2_pos (u v : ℝ³) (hu : 0 < ⟪u, u⟫) (hind : ∀ α β : ℝ, �
   have hz := inner_self_eq_zero.1 hww
   exact hind (-⟪u, v⟫) ⟪u, u⟫ hu.ne' (by rw [← hz]; module)
 
-theorem pdY (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) :
+private theorem pdY (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) :
     ⟪x 0 - x 1, x 6 - x 1⟫ ^ 2 < ⟪x 0 - x 1, x 0 - x 1⟫ * ⟪x 6 - x 1, x 6 - x 1⟫ := by
   obtain ⟨-, hg, -, -, -, -⟩ := A585.slice_data F hO
   have hdet := T24.HC.det3_e026_ne F
   refine gram2_pos _ _ hg (fun α β hβ h => hdet ?_)
   exact det3_eq_zero_of_lin (α := α) (β := 0) (γ := β) (by rw [← h]; simp) (by tauto)
 
-theorem pdX (F : S0xFac 9 s0x_S24 x) :
+private theorem pdX (F : S0xFac 9 s0x_S24 x) :
     ⟪x 0 - x 1, x 2 - x 1⟫ ^ 2 < ⟪x 0 - x 1, x 0 - x 1⟫ * ⟪x 2 - x 1, x 2 - x 1⟫ := by
   have h := C2E9.c2_gram_pos F
   simp only [C2E9.cG00, C2E9.cG11, C2E9.ch01] at h
   nlinarith [h]
 
-theorem pd_core {o3 g X i : ℝ} (hX : 0 < X) (h0 : 0 ≤ -g + o3 * X + (o3 - 1) * i) (hpd : i ^ 2 < g * X)
+private theorem pd_core {o3 g X i : ℝ} (hX : 0 < X) (h0 : 0 ≤ -g + o3 * X + (o3 - 1) * i) (hpd : i ^ 2 < g * X)
     (hi : 0 ≤ i) : i < o3 * X := by
   have h1 : 0 < (X + i) * (o3 * X - i) := by nlinarith [mul_nonneg hX.le h0]
   have := (pos_iff_pos_of_mul_pos h1).1 (by linarith)
@@ -95,7 +95,7 @@ theorem lam_core_gen {p q r o3 g X Y i j k lam : ℝ} (hp : 0 < p) (ho : p * o3 
   have := (pos_iff_pos_of_mul_pos m2).2 hden
   constructor <;> linarith
 
-theorem holeRow0_frame (hR : LC126Red.HoleRows x) :
+private theorem holeRow0_frame (hR : LC126Red.HoleRows x) :
     0 ≤ -⟪x 0 - x 1, x 0 - x 1⟫ + omega3 x * ⟪x 2 - x 1, x 2 - x 1⟫ +
       (omega3 x - 1) * -⟪x 0 - x 1, x 2 - x 1⟫ := by
   have h := hR.1
@@ -156,15 +156,15 @@ def rim260 : ZMod 3 → Fin 7 := ![2, 6, 0]
 def rim2640 : ZMod 4 → Fin 7 := ![2, 6, 4, 0]
 def rim26405 : ZMod 5 → Fin 7 := ![2, 6, 4, 0, 5]
 
-theorem rim260_inj : Function.Injective rim260 := by decide
-theorem rim2640_inj : Function.Injective rim2640 := by decide
-theorem rim26405_inj : Function.Injective rim26405 := by decide
+private theorem rim260_inj : Function.Injective rim260 := by decide
+private theorem rim2640_inj : Function.Injective rim2640 := by decide
+private theorem rim26405_inj : Function.Injective rim26405 := by decide
 
-theorem rim260_path : S0xPathUD s0x_S24 rim260 {0, 1, 5} {2, 4} := by unfold S0xPathUD; decide
-theorem rim2640_path : S0xPathUD s0x_S24 rim2640 {0, 4, 5} {2, 3, 8} := by unfold S0xPathUD; decide
-theorem rim26405_path : S0xPathUD s0x_S24 rim26405 {2, 4, 5} {3, 6, 8} := by unfold S0xPathUD; decide
+private theorem rim260_path : S0xPathUD s0x_S24 rim260 {0, 1, 5} {2, 4} := by unfold S0xPathUD; decide
+private theorem rim2640_path : S0xPathUD s0x_S24 rim2640 {0, 4, 5} {2, 3, 8} := by unfold S0xPathUD; decide
+private theorem rim26405_path : S0xPathUD s0x_S24 rim26405 {2, 4, 5} {3, 6, 8} := by unfold S0xPathUD; decide
 
-theorem unimodal_two (z : ZMod 2 → ℝ) (hinj : Function.Injective z) : IsCyclicUnimodal z := by
+private theorem unimodal_two (z : ZMod 2 → ℝ) (hinj : Function.Injective z) : IsCyclicUnimodal z := by
   have h01 : z 0 ≠ z 1 := fun h => absurd (hinj h) (by decide)
   by_cases h : z 1 < z 0
   · refine isCyclicUnimodal_of_top (le_refl 2) hinj 0 ?_

@@ -28,7 +28,7 @@ macro "dt2" : tactic =>
 section tab
 variable {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ}
 
-theorem h3_of (H : Facts Y s t) :
+private theorem h3_of (H : Facts Y s t) :
     Y 3 = s • (Y 4 - ![1, 0, 0]) + t • (Y 5 - ![1, 0, 0]) + ![1, 0, 0] := by
   rw [← H.hY0]; exact eq_add_of_sub_eq H.hx3
 

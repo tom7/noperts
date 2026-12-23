@@ -93,7 +93,7 @@ theorem j64_n4_prop (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 
 
 /-- **At `a4 = 1` the region forces `t < 1`**: `a3 b5 - a5 b3 = b5 (1 - t) - s a5 b4` (`a3 = 1 + t (a5 - 1)`,
 `b3 = s b4 + t b5`), and `b4, b5 > 0` (`016`). -/
-theorem j64_t_lt_one_a41 (F : S0xFac 9 s0x_S24 x) (ha4 : oblX0 x 4 = 1) (ha5 : 1 ≤ oblX0 x 5)
+private theorem j64_t_lt_one_a41 (F : S0xFac 9 s0x_S24 x) (ha4 : oblX0 x 4 = 1) (ha5 : 1 ≤ oblX0 x 5)
     (b2 : 0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3) {s t : ℝ} (hs : 0 < s)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) : t < 1 := by
   have ev5 : ∀ v : Fin 7, F.f 5 (x v) = oblX0 x v * F.f 5 (x 0) := by

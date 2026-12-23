@@ -66,7 +66,7 @@ def CaseT16 (x : Fin 7 → ℝ³) : Prop :=
   ⟪x 0 - x 3, x 1 - x 6⟫ ≠ 0 ∨ ⟪x 0 - x 6, x 1 - x 6⟫ ≠ 0
 
 /-- The mirror image has the same inner products. -/
-theorem caseT16_mir (y : Fin 7 → ℝ³) : CaseT16 (fun i => mir (y i)) ↔ CaseT16 y := by
+private theorem caseT16_mir (y : Fin 7 → ℝ³) : CaseT16 (fun i => mir (y i)) ↔ CaseT16 y := by
   simp only [CaseT16, ← mir_sub, mir_inner]
 
 /-- The 18 shape entries of `Z` vanish (`F.N t` the normal of facet `t`). -/
@@ -81,7 +81,7 @@ def ZShape16 (y : Fin 7 → ℝ³) (F : S0xFac 8 Minimality.V2.fIdx y) : Prop :=
   det3 (y 4 - y 3) (y 5 - y 3) (y 1 - y 6) = 0 ∧ det3 (F.N 2) (F.N 3) (F.N 5) = 0
 
 /-- The mirror image has the same zero entries. -/
-theorem zShape16_mir (y : Fin 7 → ℝ³) (F : S0xFac 8 Minimality.V2.fIdx y) :
+private theorem zShape16_mir (y : Fin 7 → ℝ³) (F : S0xFac 8 Minimality.V2.fIdx y) :
     ZShape16 (fun i => mir (y i)) (mirFac F) ↔ ZShape16 y F := by
   simp only [ZShape16, mirFac, ← mir_sub, mir_det3, mir_inner, neg_eq_zero]
 

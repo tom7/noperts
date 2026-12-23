@@ -31,25 +31,25 @@ def c12346 : ZMod 5 → Fin 7 := ![1, 2, 3, 4, 6]
 /-- Rim `![0,1,2,3,4]`. -/
 def c01234 : ZMod 5 → Fin 7 := ![0, 1, 2, 3, 4]
 
-theorem inj_c12346 : Function.Injective c12346 := by
+private theorem inj_c12346 : Function.Injective c12346 := by
   intro i j h
   have hZ : ∀ z : ZMod 5, z = 0 ∨ z = 1 ∨ z = 2 ∨ z = 3 ∨ z = 4 := by decide
   rcases hZ i with rfl | rfl | rfl | rfl | rfl <;> rcases hZ j with rfl | rfl | rfl | rfl | rfl <;>
     simp_all [c12346]
 
-theorem inj_c01234 : Function.Injective c01234 := by
+private theorem inj_c01234 : Function.Injective c01234 := by
   intro i j h
   have hZ : ∀ z : ZMod 5, z = 0 ∨ z = 1 ∨ z = 2 ∨ z = 3 ∨ z = 4 := by decide
   rcases hZ i with rfl | rfl | rfl | rfl | rfl <;> rcases hZ j with rfl | rfl | rfl | rfl | rfl <;>
     simp_all [c01234]
 
 /-- CNF for `![1,2,3,4,6]`: `6 < 1 < 2 < 3` (vertex `4` free). -/
-theorem robUniLex_12346 (z : ZMod 5 → ℝ × ℝ × ℝ)
+private theorem robUniLex_12346 (z : ZMod 5 → ℝ × ℝ × ℝ)
     (h40 : LexLt3 (z 4) (z 0)) (h01 : LexLt3 (z 0) (z 1)) (h12 : LexLt3 (z 1) (z 2)) : RobUniLex z :=
   T24.ViewGen.robUniLex_of_cnf z [[(4, 0)], [(0, 1)], [(1, 2)]] ⟨h40, h01, h12⟩ (by decide)
 
 /-- CNF for `![0,1,2,3,4]`: `1 < 0`, `2 < 3`, `3 < 4 ∨ 0 < 4`, `1, 2` comparable. -/
-theorem robUniLex_01234 (z : ZMod 5 → ℝ × ℝ × ℝ)
+private theorem robUniLex_01234 (z : ZMod 5 → ℝ × ℝ × ℝ)
     (h10 : LexLt3 (z 1) (z 0)) (h23 : LexLt3 (z 2) (z 3))
     (h4 : LexLt3 (z 3) (z 4) ∨ LexLt3 (z 0) (z 4))
     (h12 : LexLt3 (z 2) (z 1) ∨ LexLt3 (z 1) (z 2)) : RobUniLex z :=
@@ -69,7 +69,7 @@ theorem h61_of_ob1 (hx : Function.Injective x) (hO : ⟪x 0 - x 1, x 6 - x 1⟫ 
   linarith
 
 /-- OB1 at vertex 1 gives `h1 < h0` at `b = x0 - x6` (angle `1-0-6` acute). -/
-theorem h10_of_ob1 (hx : Function.Injective x) (hO : ⟪x 0 - x 1, x 6 - x 1⟫ ≤ 0) :
+private theorem h10_of_ob1 (hx : Function.Injective x) (hO : ⟪x 0 - x 1, x 6 - x 1⟫ ≤ 0) :
     ⟪x 1, x 0 - x 6⟫ < ⟪x 0, x 0 - x 6⟫ := by
   have hne : x 0 - x 1 ≠ 0 := sub_ne_zero.mpr (fun h => absurd (hx h) (by decide))
   have hp := real_inner_self_pos.mpr hne
@@ -78,7 +78,7 @@ theorem h10_of_ob1 (hx : Function.Injective x) (hO : ⟪x 0 - x 1, x 6 - x 1⟫ 
   linarith
 
 /-- OB1 at vertex 1 gives `⟪x1, x2 - x0⟫ < ⟪x2, x2 - x0⟫` (angle `1-2-0` acute). -/
-theorem t12_of_ob1 (hx : Function.Injective x) (hO : ⟪x 0 - x 1, x 2 - x 1⟫ ≤ 0) :
+private theorem t12_of_ob1 (hx : Function.Injective x) (hO : ⟪x 0 - x 1, x 2 - x 1⟫ ≤ 0) :
     ⟪x 1, x 2 - x 0⟫ < ⟪x 2, x 2 - x 0⟫ := by
   have hne : x 2 - x 1 ≠ 0 := sub_ne_zero.mpr (fun h => absurd (hx h) (by decide))
   have hp := real_inner_self_pos.mpr hne
@@ -96,7 +96,7 @@ theorem h23_of_z (h60 : ⟪x 6, x 3 - x 2⟫ < ⟪x 0, x 3 - x 2⟫) :
 variable (F : S0xFac 9 s0x_S24 x)
 
 /-- Leaf 6U: view `(x0 - x6, x0 - x2, 0)`, rim `12346` (`U = {A,B,C,D,E,G}`, `Dn = {F,H,I}`). -/
-theorem seam6_up (hγ : ⟪F.N 6, x 6 - x 0⟫ < 0)
+private theorem seam6_up (hγ : ⟪F.N 6, x 6 - x 0⟫ < 0)
     (h61 : ⟪x 6, x 0 - x 6⟫ < ⟪x 1, x 0 - x 6⟫) (h12 : ⟪x 1, x 0 - x 6⟫ < ⟪x 2, x 0 - x 6⟫)
     (h23 : ⟪x 2, x 0 - x 6⟫ < ⟪x 3, x 0 - x 6⟫) : IsRupert (univ.image x) := by
   let U0 : Finset (Fin 9) := {0, 1, 2, 3, 4, 6}
@@ -136,7 +136,7 @@ theorem seam6_up (hγ : ⟪F.N 6, x 6 - x 0⟫ < 0)
     · simpa [c12346] using h23
 
 /-- Leaf 6D: view `(x0 - x6, x2 - x0, 0)`, rim `01234` (`U = {A,C,D,G}`, `Dn = {B,E,F,H,I}`). -/
-theorem seam6_down (hγ : ⟪F.N 6, x 6 - x 0⟫ ≤ 0)
+private theorem seam6_down (hγ : ⟪F.N 6, x 6 - x 0⟫ ≤ 0)
     (h10 : ⟪x 1, x 0 - x 6⟫ < ⟪x 0, x 0 - x 6⟫) (h23 : ⟪x 2, x 0 - x 6⟫ < ⟪x 3, x 0 - x 6⟫)
     (h21 : ⟪x 2, x 0 - x 6⟫ ≤ ⟪x 1, x 0 - x 6⟫) (t12 : ⟪x 1, x 2 - x 0⟫ < ⟪x 2, x 2 - x 0⟫)
     (h4 : ⟪x 3, x 0 - x 6⟫ < ⟪x 4, x 0 - x 6⟫ ∨ ⟪x 0, x 0 - x 6⟫ < ⟪x 4, x 0 - x 6⟫) :
@@ -208,7 +208,7 @@ def MidG0SeamRG0 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s
   ⟪x 1, x 0 - x 6⟫ < ⟪x 2, x 0 - x 6⟫ → IsRupert (univ.image x)
 
 /-- **s186**: `MidG0SeamR` from the edge-06 residue and the `γ = 0` slice. -/
-theorem midG0SeamR_of (oR6 : MidG0SeamR6) (oG0 : MidG0SeamRG0) : MidG0SeamR := by
+private theorem midG0SeamR_of (oR6 : MidG0SeamR6) (oG0 : MidG0SeamRG0) : MidG0SeamR := by
   intro x F s t hM hg h5 h60 hγ hε ha5 ha0 h30 h40
   obtain ⟨⟨⟨hO02, hO06, _⟩, _⟩, _⟩ := id hM
   have hx := EdgeViewLink.inj_of_fac24 F

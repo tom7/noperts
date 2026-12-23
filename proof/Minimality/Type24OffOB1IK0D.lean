@@ -69,7 +69,7 @@ theorem s3_f3_le (F : S0xFac 9 s0x_S24 x) (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (h4 
     mul_nonneg (by linarith : (0 : ℝ) ≤ oblX0 x 4 - 1) (by linarith : (0 : ℝ) ≤ -F.f 3 (x 1))]
 
 /-- `0345` lex-down in `E61View` (`S3`, `a4 ≥ 1`). -/
-theorem e61_f3 (F : S0xFac 9 s0x_S24 x) (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (h4 : 1 ≤ oblX0 x 4) :
+private theorem e61_f3 (F : S0xFac 9 s0x_S24 x) (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (h4 : 1 ≤ oblX0 x 4) :
     FacLex F levE61 (fun _ => 0) 3 false := by
   have hle := s3_f3_le F hS3 h4
   have z3 : F.f 3 (x 3) = 0 := F.zero 3 3 (by decide)
@@ -81,7 +81,7 @@ theorem e61_f3 (F : S0xFac 9 s0x_S24 x) (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (h4 : 
   · exact Or.inr ⟨by linarith, Or.inl (by linarith)⟩
 
 /-- `025` down along `x 6 - x 1` (`a5 ≥ 1`, `b5, c5 > 0`). -/
-theorem e61_f2 (F : S0xFac 9 s0x_S24 x) (h5 : 1 ≤ oblX0 x 5) : ⟪F.N 2, x 6 - x 1⟫ < 0 := by
+private theorem e61_f2 (F : S0xFac 9 s0x_S24 x) (h5 : 1 ≤ oblX0 x 5) : ⟪F.N 2, x 6 - x 1⟫ < 0 := by
   have T := M4.type24OfFac F
   have hb5 : 0 < oblX2 x 5 := T.X2_pos (by decide)
   have hc5 : 0 < oblX6 x 5 := T.X6_pos (by decide)
@@ -100,7 +100,7 @@ theorem e61_f2 (F : S0xFac 9 s0x_S24 x) (h5 : 1 ≤ oblX0 x 5) : ⟪F.N 2, x 6 -
     (by linarith : (0 : ℝ) < -F.f 2 (x 1))]
 
 /-- `235` lex-down in `E61View` when it is not up along `x 6 - x 1`. -/
-theorem e61_f6dn (F : S0xFac 9 s0x_S24 x) (h6 : ⟪F.N 6, x 6 - x 1⟫ ≤ 0) :
+private theorem e61_f6dn (F : S0xFac 9 s0x_S24 x) (h6 : ⟪F.N 6, x 6 - x 1⟫ ≤ 0) :
     FacLex F levE61 (fun _ => 0) 6 false := by
   have n1 : F.f 6 (x 1) < 0 := F.neg 6 1 (by decide)
   have z3 : F.f 6 (x 3) = 0 := F.zero 6 3 (by decide)
@@ -110,12 +110,12 @@ theorem e61_f6dn (F : S0xFac 9 s0x_S24 x) (h6 : ⟪F.N 6, x 6 - x 1⟫ ≤ 0) :
   · exact Or.inl (by linarith)
   · exact Or.inr ⟨by linarith, Or.inl (by linarith)⟩
 
-theorem e61B_ok : viewOK levE61 rimE61B UE61B DnE61B [(2, 0, .neg)]
+private theorem e61B_ok : viewOK levE61 rimE61B UE61B DnE61B [(2, 0, .neg)]
     [[(0, 1, 0, .neg)], [(1, 2, 0, .neg)], [(0, 4, 0, .neg)], [(2, 3, 0, .neg), (4, 3, 0, .neg)]]
     [(3, false), (6, false)] [] = true := by
   decide
 
-theorem e61A_ok : viewOK levE61 rimE61A UE61A DnE61A [(2, 0, .neg), (6, 0, .pos)]
+private theorem e61A_ok : viewOK levE61 rimE61A UE61A DnE61A [(2, 0, .neg), (6, 0, .pos)]
     [[(0, 1, 0, .neg)], [(1, 2, 0, .neg)], [(0, 4, 0, .neg)], [(2, 5, 0, .neg)], [(5, 3, 0, .neg)]] [(3, false)] [] =
       true := by
   decide
@@ -156,7 +156,7 @@ theorem lexAny_of_e61 (F : S0xFac 9 s0x_S24 x) (hS3 : F.f 3 (x 2) = F.f 3 (x 6))
 
 /-- On the `0 / 1` tie along `x 2 - x 6`, with `0` below `1` along `x 6 - x 1`, `¬ OB1` puts `1` below `2` along
 `x 6 - x 1` (the same tie identity as `e12_one_low`). -/
-theorem e61_one_two (hO : ¬ H24K.SAT.OB1 x) (h01 : ⟪x 0 - x 1, x 2 - x 6⟫ = 0)
+private theorem e61_one_two (hO : ¬ H24K.SAT.OB1 x) (h01 : ⟪x 0 - x 1, x 2 - x 6⟫ = 0)
     (hlo : ⟪x 0, x 6 - x 1⟫ < ⟪x 1, x 6 - x 1⟫) : ⟪x 1, x 6 - x 1⟫ < ⟪x 2, x 6 - x 1⟫ := by
   have e : ⟪x 0 - x 1, x 2 - x 1⟫ = ⟪x 0 - x 1, x 6 - x 1⟫ + ⟪x 0 - x 1, x 2 - x 6⟫ := by
     rw [← inner_add_right]; congr 1; abel
@@ -189,7 +189,7 @@ def K0V61Res (F : S0xFac 9 s0x_S24 x) : Prop :=
       (0 < ⟪F.N 6, x 6 - x 1⟫ ∧ (⟪x 5, x 6 - x 1⟫ ≤ ⟪x 2, x 6 - x 1⟫ ∨ ⟪x 3, x 6 - x 1⟫ ≤ ⟪x 5, x 6 - x 1⟫))
 
 /-- **Off the lex cells an `E61View` letter fails on the tie** (`lexAny_of_k0s3_e61`). -/
-theorem k0V61Res_of (F : S0xFac 9 s0x_S24 x) (hO : ¬ H24K.SAT.OB1 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
+private theorem k0V61Res_of (F : S0xFac 9 s0x_S24 x) (hO : ¬ H24K.SAT.OB1 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
     (hL : ¬ Gen.LexAny F) : K0V61Res F := by
   intro hS3 h01
   by_contra hc

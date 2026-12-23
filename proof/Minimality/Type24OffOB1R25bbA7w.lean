@@ -134,7 +134,7 @@ theorem r25bbl_ev_ne_uA7 (x : Fin 7 → ℝ³) (y : ℝ³) (hβ : 0 < r25bbl_bet
 
 set_option maxHeartbeats 3200000 in
 /-- **A7 witness anchor** (R25bb, `Q < 0`): for small `eps > 0` the weak A7 letters hold at `u(eps)`. -/
-theorem r25bbl_A7w_anchor (F : S0xFac 9 s0x_S24 x)
+private theorem r25bbl_A7w_anchor (F : S0xFac 9 s0x_S24 x)
     (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0) (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0)
     (hra : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hb : ⟪x 2, x 5 - x 0⟫ = ⟪x 5, x 5 - x 0⟫)
     (he : ⟪x 2 - x 5, x 4 - x 0⟫ = 0) (hr5 : ⟪x 0 - x 5, x 3 - x 5⟫ = 0)

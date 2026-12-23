@@ -38,7 +38,7 @@ def Stratum {n : ℕ} (x : Fin n → ℝ³) (u v p q m : Fin n) : Prop :=
 
 /-! ### Weighted relations -/
 
-theorem five_hi {A B C D E p q u m v k : ℝ} (hA : 0 < A) (hB : 0 < B) (hC : 0 < C) (hD : 0 < D)
+private theorem five_hi {A B C D E p q u m v k : ℝ} (hA : 0 < A) (hB : 0 < B) (hC : 0 < C) (hD : 0 < D)
     (hE : 0 < E) (hs : A + B = C + D + E) (h : A * p + B * q = C * u + D * m + E * v)
     (h1 : k ≤ p) (h2 : k ≤ q) (h3 : u ≤ k) (h4 : m ≤ k) (hvu : v < u) : False := by
   have e1 := mul_nonneg hA.le (sub_nonneg.2 h1)
@@ -49,7 +49,7 @@ theorem five_hi {A B C D E p q u m v k : ℝ} (hA : 0 < A) (hB : 0 < B) (hC : 0 
   have e6 : (A + B) * k = (C + D + E) * k := by rw [hs]
   linarith
 
-theorem five_lo {A B C D E p q u m v k : ℝ} (hA : 0 < A) (hB : 0 < B) (hC : 0 < C) (hD : 0 < D)
+private theorem five_lo {A B C D E p q u m v k : ℝ} (hA : 0 < A) (hB : 0 < B) (hC : 0 < C) (hD : 0 < D)
     (hE : 0 < E) (hs : A + B = C + D + E) (h : A * p + B * q = C * u + D * m + E * v)
     (h1 : p ≤ k) (h2 : q ≤ k) (h3 : k ≤ v) (h4 : k ≤ m) (hvu : v < u) : False := by
   have e1 := mul_nonneg hA.le (sub_nonneg.2 h1)
@@ -60,7 +60,7 @@ theorem five_lo {A B C D E p q u m v k : ℝ} (hA : 0 < A) (hB : 0 < B) (hC : 0 
   have e6 : (A + B) * k = (C + D + E) * k := by rw [hs]
   linarith
 
-theorem four_sep {a b c d u q w v k : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d)
+private theorem four_sep {a b c d u q w v k : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d)
     (hs : a + b = c + d) (h : a * u + b * q = c * w + d * v)
     (h1 : k ≤ u) (h2 : k ≤ q) (h3 : w ≤ k) (h4 : v ≤ k) (hvu : v < u) : False := by
   have e1 := mul_nonneg ha.le (sub_nonneg.2 h1)
@@ -121,7 +121,7 @@ theorem exists_sep (F : S0xFac m' S x) (hn : ¬ Gen.LexAny F) {k : ℕ} [NeZero 
 
 /-! ### The two rims -/
 
-theorem le_zero_of_eps {a c : ℝ} (h : ∀ ε : ℝ, 0 < ε → a + ε * c ≤ 0) : a ≤ 0 := by
+private theorem le_zero_of_eps {a c : ℝ} (h : ∀ ε : ℝ, 0 < ε → a + ε * c ≤ 0) : a ≤ 0 := by
   by_contra ha
   push Not at ha
   have hc : 0 < |c| + 1 := by positivity
@@ -133,13 +133,13 @@ theorem le_zero_of_eps {a c : ℝ} (h : ∀ ε : ℝ, 0 < ε → a + ε * c ≤ 
   linarith
 
 /-- A weighted relation of points, evaluated on a depth. -/
-theorem rel5 {A B C D E : ℝ} {p q u m v : ℝ³}
+private theorem rel5 {A B C D E : ℝ} {p q u m v : ℝ³}
     (h : A • p + B • q = C • u + D • m + E • v) (b : ℝ³) :
     A * ⟪p, b⟫ + B * ⟪q, b⟫ = C * ⟪u, b⟫ + D * ⟪m, b⟫ + E * ⟪v, b⟫ := by
   have := congrArg (fun z => ⟪z, b⟫) h
   simpa only [inner_add_left, real_inner_smul_left] using this
 
-theorem rel4 {A B C D : ℝ} {p q u m : ℝ³}
+private theorem rel4 {A B C D : ℝ} {p q u m : ℝ³}
     (h : A • p + B • q = C • u + D • m) (b : ℝ³) :
     A * ⟪p, b⟫ + B * ⟪q, b⟫ = C * ⟪u, b⟫ + D * ⟪m, b⟫ := by
   have := congrArg (fun z => ⟪z, b⟫) h
@@ -156,7 +156,7 @@ def Circ4 (x : Fin n → ℝ³) (u q w v : Fin n) : Prop :=
     a • x u + b • x q = c • x w + d • x v
 
 /-- The rim through `v`, tilt `-e`: the opposite vertex is weakly below `p` and `q`. -/
-theorem rim_v (F : S0xFac m' S x) (hn : ¬ Gen.LexAny F) {u v p q m : Fin n} {t1 t2 : Fin m'}
+private theorem rim_v (F : S0xFac m' S x) (hn : ¬ Gen.LexAny F) {u v p q m : Fin n} {t1 t2 : Fin m'}
     (huv : x u ≠ x v) (hC1 : Circ5 x p q u m v)
     {U Dn : Finset (Fin m')} (hc : Function.Injective (![p, v, q, m] : ZMod 4 → Fin n))
     (hcyc : S0xCycUD (k := 4) S (![p, v, q, m] : ZMod 4 → Fin n) U Dn)
@@ -188,7 +188,7 @@ theorem rim_v (F : S0xFac m' S x) (hn : ¬ Gen.LexAny F) {u v p q m : Fin n} {t1
       (max_le k2 k4) hlt).elim
 
 /-- The 4-rim through `u`, tilt `e`. -/
-theorem rim_u4 (F : S0xFac m' S x) (hn : ¬ Gen.LexAny F) {u v p q m : Fin n} {t1 t2 : Fin m'}
+private theorem rim_u4 (F : S0xFac m' S x) (hn : ¬ Gen.LexAny F) {u v p q m : Fin n} {t1 t2 : Fin m'}
     (huv : x u ≠ x v) (hC1 : Circ5 x p q u m v)
     {U Dn : Finset (Fin m')} (hc : Function.Injective (![p, u, q, m] : ZMod 4 → Fin n))
     (hcyc : S0xCycUD (k := 4) S (![p, u, q, m] : ZMod 4 → Fin n) U Dn)
@@ -221,7 +221,7 @@ theorem rim_u4 (F : S0xFac m' S x) (hn : ¬ Gen.LexAny F) {u v p q m : Fin n} {t
 
 /-- The 5-rim through `u` and a further vertex `w` of the (quadrilateral) facet `u, w, q, v`, tilt `e`.
 The four weak inequalities are the output of `rim_v`. -/
-theorem rim_u5 (F : S0xFac m' S x) (hn : ¬ Gen.LexAny F) {u v p q m w : Fin n} {t1 t2 : Fin m'}
+private theorem rim_u5 (F : S0xFac m' S x) (hn : ¬ Gen.LexAny F) {u v p q m w : Fin n} {t1 t2 : Fin m'}
     (huv : x u ≠ x v) (hC1 : Circ5 x p q u m v) (hC3 : Circ5 x p w u m v) (hC2 : Circ4 x u q w v)
     {U Dn : Finset (Fin m')} (hc : Function.Injective (![p, u, w, q, m] : ZMod 5 → Fin n))
     (hcyc : S0xCycUD (k := 5) S (![p, u, w, q, m] : ZMod 5 → Fin n) U Dn)
@@ -317,7 +317,7 @@ theorem rim_u5 (F : S0xFac m' S x) (hn : ¬ Gen.LexAny F) {u v p q m w : Fin n} 
       exact (five_hi hA hB hC hD' hE hs r1 vmp vmq k2 le_rfl hlt).elim
 
 /-- A triple tie lies strictly between the two ends of the edge. -/
-theorem between {u v p q m : Fin n} (huv : x u ≠ x v) (hC1 : Circ5 x p q u m v)
+private theorem between {u v p q m : Fin n} (huv : x u ≠ x v) (hC1 : Circ5 x p q u m v)
     (h1 : ⟪x p, x u - x v⟫ = ⟪x m, x u - x v⟫) (h2 : ⟪x q, x u - x v⟫ = ⟪x m, x u - x v⟫) :
     0 < ⟪x u - x m, x u - x v⟫ ∧ ⟪x v - x m, x u - x v⟫ < 0 := by
   obtain ⟨A, B, C, D, E, hA, hB, hC, hD', hE, hs, hr⟩ := hC1
@@ -330,7 +330,7 @@ theorem between {u v p q m : Fin n} (huv : x u ≠ x v) (hC1 : Circ5 x p q u m v
   · exact five_lo hA hB hC hD' hE hs hr' le_rfl le_rfl hh le_rfl hlt
 
 /-- From the pointwise statement over the open tilt cone to the closed inner-product form. -/
-theorem stratum_of_tilts (F : S0xFac m' S x) {u v p q m : Fin n} {t1 t2 : Fin m'}
+private theorem stratum_of_tilts (F : S0xFac m' S x) {u v p q m : Fin n} {t1 t2 : Fin m'}
     (huv : x u ≠ x v) (hC1 : Circ5 x p q u m v)
     (hp1 : p ∈ S t1) (hv1 : v ∈ S t1) (hq1 : q ∉ S t1) (hq2 : q ∈ S t2) (hv2 : v ∈ S t2) (hp2 : p ∉ S t2)
     (h : ∀ e : ℝ³, ⟪F.N t1, e⟫ < 0 → ⟪F.N t2, e⟫ < 0 →
@@ -371,7 +371,7 @@ theorem stratum_of_tilts (F : S0xFac m' S x) {u v p q m : Fin n} {t1 t2 : Fin m'
     linarith
 
 /-- **Edge view, two 4-rims.** -/
-theorem tie44 (F : S0xFac m' S x) (hn : ¬ Gen.LexAny F) {u v p q m : Fin n} (t1 t2 : Fin m')
+private theorem tie44 (F : S0xFac m' S x) (hn : ¬ Gen.LexAny F) {u v p q m : Fin n} (t1 t2 : Fin m')
     (hS : u ∈ S t1 ∧ v ∈ S t1 ∧ p ∈ S t1 ∧ q ∉ S t1 ∧ u ∈ S t2 ∧ v ∈ S t2 ∧ q ∈ S t2 ∧ p ∉ S t2)
     (huv : x u ≠ x v) (hC1 : Circ5 x p q u m v) (U1 Dn1 U2 Dn2 : Finset (Fin m'))
     (hc1 : Function.Injective (![p, u, q, m] : ZMod 4 → Fin n) ∧
@@ -392,7 +392,7 @@ theorem tie44 (F : S0xFac m' S x) (hn : ¬ Gen.LexAny F) {u v p q m : Fin n} (t1
   exact ⟨e1, e2, key_tilt k1 e1, key_tilt k2 e2⟩
 
 /-- **Edge view of a quadrilateral facet `u, w, q, v`**: a 5-rim through `u, w` and a 4-rim through `v`. -/
-theorem tie45 (F : S0xFac m' S x) (hn : ¬ Gen.LexAny F) {u v p q m w : Fin n} (t1 t2 : Fin m')
+private theorem tie45 (F : S0xFac m' S x) (hn : ¬ Gen.LexAny F) {u v p q m w : Fin n} (t1 t2 : Fin m')
     (hS : u ∈ S t1 ∧ v ∈ S t1 ∧ p ∈ S t1 ∧ q ∉ S t1 ∧ u ∈ S t2 ∧ v ∈ S t2 ∧ q ∈ S t2 ∧ p ∉ S t2)
     (huv : x u ≠ x v) (hC1 : Circ5 x p q u m v) (hC3 : Circ5 x p w u m v) (hC2 : Circ4 x u q w v)
     (U1 Dn1 U2 Dn2 : Finset (Fin m'))
@@ -473,7 +473,7 @@ theorem circ_06_135 (N : NF29 x) (hb0 : 0 < N.b0) : Circ5 x 0 6 1 3 5 := by
   rw [N.x0, N.x6, N.x1, N.x3, N.x5]; simp only [nfP]; module
 
 /-- The diagonals of the quadrilateral facet `1456`. -/
-theorem circ_16_45 (N : NF29 x) : Circ4 x 1 6 4 5 := by
+private theorem circ_16_45 (N : NF29 x) : Circ4 x 1 6 4 5 := by
   refine ⟨N.s + N.t - 1, 1, N.s, N.t, by linarith [N.hst], one_pos, N.hs, N.ht, by ring, ?_⟩
   rw [N.x1, N.x6, N.x4, N.x5]; simp only [nfP]; module
 
@@ -482,7 +482,7 @@ theorem Circ5.swap {n : ℕ} {x : Fin n → ℝ³} {p q u m v : Fin n} (h : Circ
   obtain ⟨A, B, C, D, E, hA, hB, hC, hD, hE, hs, hr⟩ := h
   exact ⟨A, B, E, D, C, hA, hB, hE, hD, hC, by linarith, by rw [hr]; module⟩
 
-theorem circ_54_61 (N : NF29 x) : Circ4 x 5 4 6 1 := by
+private theorem circ_54_61 (N : NF29 x) : Circ4 x 5 4 6 1 := by
   obtain ⟨a, b, c, d, ha, hb, hc, hd, hs, hr⟩ := circ_16_45 N
   exact ⟨d, c, b, a, hd, hc, hb, ha, by linarith, by rw [add_comm, ← hr]; module⟩
 
@@ -573,7 +573,7 @@ theorem facing_rev {t : Fin 9} {F : S0xFac 9 s0x_S29 x} {i j : Fin 7} :
     ⟪F.N t, x j - x i⟫ = -⟪F.N t, x i - x j⟫ := by rw [← inner_neg_right, neg_sub]
 
 /-- **E15a3 with ties.** -/
-theorem e15a3_stratum (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (hb0 : 0 < N.b0)
+private theorem e15a3_stratum (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (hb0 : 0 < N.b0)
     (h2 : 0 < ⟪(s0x_fac29 N.facets).N 2, x 1 - x 5⟫) (h6 : 0 < ⟪(s0x_fac29 N.facets).N 6, x 1 - x 5⟫)
     (h7 : ⟪(s0x_fac29 N.facets).N 7, x 1 - x 5⟫ < 0) : Stratum x 5 1 0 4 3 := by
   have h2' : ⟪(s0x_fac29 N.facets).N 2, x 5 - x 1⟫ < 0 := by rw [facing_rev]; linarith
@@ -637,7 +637,7 @@ theorem e15a3_closed (N : NF29 x) (hOB : OB6 x) (hn : ¬ LexAny29 (s0x_fac29 N.f
   linarith [hOB.1]
 
 /-- For `1 < h0` both facings of `E03aHyp` hold, so a residual shape lies on the `E03a` stratum. -/
-theorem e03a_stratum_of_h0 (N : NF29 x) (hD : StageGDomain N) (h0 : 1 < N.h0)
+private theorem e03a_stratum_of_h0 (N : NF29 x) (hD : StageGDomain N) (h0 : 1 < N.h0)
     (hn : ¬ LexAny29 (s0x_fac29 N.facets)) : Stratum x 0 3 2 5 1 := by
   have hD2 := stageG_D2pos N
   refine e03a_stratum N hn hD.ha2 ?_ ?_
@@ -665,13 +665,13 @@ local macro "strata" h:ident h':ident : tactic =>
              obtain ⟨b1, b2, b3, b4, b5, b6, b7, b8⟩ := $h':ident
              linarith))
 
-theorem not_e03a_e15a2 (h : Stratum x 0 3 2 5 1) (h' : Stratum x 1 5 0 6 3) : False := by
+private theorem not_e03a_e15a2 (h : Stratum x 0 3 2 5 1) (h' : Stratum x 1 5 0 6 3) : False := by
   strata h h'
 
 /-! ### The slab `1 < h0` -/
 
 /-- At `s = 1` (facet 346 edge-on too) the 5-rim `0 1 4 6 3` closes the `E03a` stratum when `g5 > 0`. -/
-theorem e03a_s_one (N : NF29 x) (hb0 : 0 < N.b0) (hs : N.s = 1) (hg : 0 < g5 N)
+private theorem e03a_s_one (N : NF29 x) (hb0 : 0 < N.b0) (hs : N.s = 1) (hg : 0 < g5 N)
     (h : Stratum x 0 3 2 5 1) : LexAny29 (s0x_fac29 N.facets) := by
   by_contra hn
   have hD := stageG_D2pos N

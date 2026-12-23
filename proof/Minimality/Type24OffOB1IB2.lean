@@ -38,7 +38,7 @@ section IB2
 /-- **An acute angle `0 4 3` in the quad needs `t > 1` and `h4 < h5`** (heights along `x3 - x4`): from
 `(s + t - 1) (x0 - x4) = t (x5 - x4) + (x4 - x3)`, `(s + t - 1) ⟪x0 - x4, E'⟫ = t (h5 - h4) - (h3 - h4)` with
 `0 ≤ h5 - h4 ≤ h3 - h4`.  No facet structure is used. -/
-theorem b2c_ii_t {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 1 < s) (ht : 0 < t)
+private theorem b2c_ii_t {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 1 < s) (ht : 0 < t)
     (h35 : ⟪x 5, x 3 - x 4⟫ ≤ ⟪x 3, x 3 - x 4⟫) (h45 : ⟪x 4, x 3 - x 4⟫ ≤ ⟪x 5, x 3 - x 4⟫)
     (h : 0 < ⟪x 0 - x 4, x 3 - x 4⟫) : 1 < t ∧ ⟪x 4, x 3 - x 4⟫ < ⟪x 5, x 3 - x 4⟫ := by
   have hw : (s + t - 1) • (x 0 - x 4) = t • (x 5 - x 4) + (x 4 - x 3) := by
@@ -57,7 +57,7 @@ def B2CLet3 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
     ∃ s t : ℝ, 1 < s ∧ 1 < t ∧ x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
 
 /-- **`B2CLet2 ⊆ B2CLet3` on the branch** (`b2c_ii_t`). -/
-theorem b2cLet3_of (F : S0xFac 9 s0x_S24 x) (hB : T234BrL F) (h : B2CLet2 F) : B2CLet3 F := by
+private theorem b2cLet3_of (F : S0xFac 9 s0x_S24 x) (hB : T234BrL F) (h : B2CLet2 F) : B2CLet3 F := by
   refine ⟨h, fun ha => ?_⟩
   obtain ⟨⟨⟨s, t, hs, ht, hd, -, -, -⟩, -, h35⟩, h45⟩ := hB
   obtain ⟨ht1, h45s⟩ := b2c_ii_t hd hs ht h35 h45 ha

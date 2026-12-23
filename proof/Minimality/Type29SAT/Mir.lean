@@ -24,9 +24,9 @@ namespace Minimality.H29.SAT
 /-- The reflection `diag(1, 1, -1)`. -/
 noncomputable def mir (v : ℝ³) : ℝ³ := !₂[v 0, v 1, -v 2]
 
-theorem mir_apply0 (v : ℝ³) : mir v 0 = v 0 := by simp [mir]
-theorem mir_apply1 (v : ℝ³) : mir v 1 = v 1 := by simp [mir]
-theorem mir_apply2 (v : ℝ³) : mir v 2 = - v 2 := by simp [mir]
+private theorem mir_apply0 (v : ℝ³) : mir v 0 = v 0 := by simp [mir]
+private theorem mir_apply1 (v : ℝ³) : mir v 1 = v 1 := by simp [mir]
+private theorem mir_apply2 (v : ℝ³) : mir v 2 = - v 2 := by simp [mir]
 
 /-- The reflection is an involution. -/
 theorem mir_mir (v : ℝ³) : mir (mir v) = v := by
@@ -62,12 +62,12 @@ noncomputable def mirFac {n m : ℕ} {S : Fin m → Finset (Fin n)} {x : Fin n �
 def Mx : Matrix (Fin 3) (Fin 3) ℝ := !![1, 0, 0; 0, 1, 0; 0, 0, -1]
 
 /-- The matrix acts as `mir`. -/
-theorem Mx_lin (v : ℝ³) : Mx.toEuclideanLin v = mir v := by
+private theorem Mx_lin (v : ℝ³) : Mx.toEuclideanLin v = mir v := by
   ext i; fin_cases i <;>
     simp [Mx, Matrix.toLpLin_apply, dotProduct, Fin.sum_univ_three, mir]
 
 /-- The matrix is orthogonal. -/
-theorem Mx_mem : Mx ∈ Matrix.orthogonalGroup (Fin 3) ℝ := by
+private theorem Mx_mem : Mx ∈ Matrix.orthogonalGroup (Fin 3) ℝ := by
   rw [Matrix.mem_orthogonalGroup_iff]
   ext i j; fin_cases i <;> fin_cases j <;> simp [Mx, Matrix.mul_apply, Fin.sum_univ_three]
 

@@ -56,7 +56,7 @@ def DnFl : Finset (Fin 9) := {3, 6, 7, 8}
 def levFl : Fin 3 → Lev := ![.pair 0 5, .pair 0 4, .nrm 3 false]
 
 /-- `236` is down at level 1 on `s = 1`: `t (f7(x 5) - f7(x 0)) = -f7(x 4) > 0`. -/
-theorem ib0_n7 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : s = 1) (ht0 : 0 < t)
+private theorem ib0_n7 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : s = 1) (ht0 : 0 < t)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) : ⟪F.N 7, x 0 - x 5⟫ < 0 := by
   have h3 := congrArg (fun v => ⟪F.N 7, v⟫) hdec
   simp only [inner_add_right, real_inner_smul_right] at h3
@@ -67,7 +67,7 @@ theorem ib0_n7 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : s = 1) (ht0 : 0 < t)
   nlinarith
 
 /-- `346` is edge-on at level 1 on `s = 1`: `t (f8(x 5) - f8(x 0)) = f8(x 3) - f8(x 4) = 0`. -/
-theorem ib0_n8 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : s = 1) (ht0 : 0 < t)
+private theorem ib0_n8 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : s = 1) (ht0 : 0 < t)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) : ⟪F.N 8, x 0 - x 5⟫ = 0 := by
   have h3 := congrArg (fun v => ⟪F.N 8, v⟫) hdec
   simp only [inner_add_right, real_inner_smul_right] at h3
@@ -80,7 +80,7 @@ theorem ib0_n8 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : s = 1) (ht0 : 0 < t)
   · linarith
 
 /-- `126` is lex-up in the flipped view: level 1 for `a5 > 1`, level 3 on the double wall (`bs_n53_neg`). -/
-theorem ib0_n5 (F : S0xFac 9 s0x_S24 x) (ha : 1 < oblX0 x 5 ∨ (oblX0 x 5 = 1 ∧ oblX0 x 4 = 1)) :
+private theorem ib0_n5 (F : S0xFac 9 s0x_S24 x) (ha : 1 < oblX0 x 5 ∨ (oblX0 x 5 = 1 ∧ oblX0 x 4 = 1)) :
     LexPos3 ⟪F.N 5, x 0 - x 5⟫ ⟪F.N 5, x 0 - x 4⟫ ⟪F.N 5, -F.N 3⟫ := by
   have h0 := F.neg 5 0 (by decide)
   rcases ha with h5 | ⟨h5, h4⟩
@@ -141,7 +141,7 @@ example : viewOK ![.pair 0 5, .pair 4 0, .nrm 3 false] rimFl UFl DnFl [(7, 0, .n
 and `⟪x 3 - x 6, e5⟫ = 0`, `⟪x 6 - x 5, e5⟫ > 0`.  (`u = x 2 - x 6`, `v = x 3 - x 6` are `⊥ e5` and `⊥ N7`, so
 `gram_decomp` gives `G ⟪e5, w⟫ = det(u, v, w) K5`, `G ⟪N7, w⟫ = det(u, v, w) K7`; at `w = x 4 - x 3 = -t e5` and
 `w = x 5 - x 3` this is `-t |e5|² f7(x 5) = ⟪e5, x 5 - x 3⟫ f7(x 4)`.) -/
-theorem ib0_h65 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : s = 1) (ht0 : 0 < t)
+private theorem ib0_h65 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : s = 1) (ht0 : 0 < t)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hT : Q45TieLocusBs1 x)
     (hB : ⟪x 3 - x 6, x 5 - x 0⟫ = 0) : 0 < ⟪x 6 - x 5, x 5 - x 0⟫ := by
   unfold Q45TieLocusBs1 at hT
@@ -192,7 +192,7 @@ theorem ib0_h65 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : s = 1) (ht0 : 0 < t)
 
 /-- **The `B = 0` edge is closed** (`Bs1Flip` with `ib0_h65`): on `s = 1`, `TBs1`, `126` up and
 `⟪x 3 - x 6, e5⟫ = 0` the flipped mirror Bs view is a lex cell. -/
-theorem lexAny_of_b0 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : s = 1) (ht0 : 0 < t)
+private theorem lexAny_of_b0 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : s = 1) (ht0 : 0 < t)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hT : Q45TieLocusBs1 x)
     (ha : 1 < oblX0 x 5 ∨ (oblX0 x 5 = 1 ∧ oblX0 x 4 = 1)) (hB : ⟪x 3 - x 6, x 5 - x 0⟫ = 0) :
     Gen.LexAny F := by
@@ -215,7 +215,7 @@ def Bs1Res3 (x : Fin 7 → ℝ³) (s t : ℝ) : Prop :=
     0 < ⟪x 3 - x 2, x 4 - x 0⟫ ∧ (⟪x 2 - x 5, x 4 - x 0⟫ ≤ 0 ∨ ⟪x 2 - x 4, x 4 - x 0⟫ ≤ 0))
 
 /-- The `s = 1` side for any solid of the family (used for `F` and `Sym.sym24 F`). -/
-theorem bs1Res3_side (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs0 : 0 < s) (ht0 : 0 < t)
+private theorem bs1Res3_side (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs0 : 0 < s) (ht0 : 0 < t)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hL : ¬ Gen.LexAny F) (hs : s = 1)
     (hT : Q45TieLocusBs1 x) (ha : 1 < oblX0 x 5 ∨ (oblX0 x 5 = 1 ∧ oblX0 x 4 = 1)) :
     0 < ⟪x 3 - x 6, x 5 - x 0⟫ ∧ (⟪x 6 - x 4, x 5 - x 0⟫ ≤ 0 ∨ ⟪x 6 - x 5, x 5 - x 0⟫ ≤ 0) := by
@@ -260,7 +260,7 @@ theorem q45ResWR14_of_R6 {F : S0xFac 9 s0x_S24 x} (hL : ¬ Gen.LexAny F) (h : Q4
 /-! ### The B2 branch letters (`B2CLet`, OSPEC28) narrowed -/
 
 /-- **`012` is up at level 2 of the T234 view on `T234Br`**: `⟪N0, x 4 - x 3⟫ = (1 - s) f0(x 4) - t f0(x 5) > 0`. -/
-theorem b2c_n0E (F : S0xFac 9 s0x_S24 x) (hB : T234Br F) : 0 < ⟪F.N 0, x 4 - x 3⟫ := by
+private theorem b2c_n0E (F : S0xFac 9 s0x_S24 x) (hB : T234Br F) : 0 < ⟪F.N 0, x 4 - x 3⟫ := by
   obtain ⟨s, t, hs, ht, hd, -, -, -⟩ := hB
   have h3 := congrArg (fun v => ⟪F.N 0, v⟫) hd
   simp only [inner_add_right, real_inner_smul_right] at h3
@@ -272,7 +272,7 @@ theorem b2c_n0E (F : S0xFac 9 s0x_S24 x) (hB : T234Br F) : 0 < ⟪F.N 0, x 4 - x
 
 /-- So `012` is up or down in every T234 view `(b, x 4 - x 3, x 5 - x 6)` on `T234Br` (never edge-on at all
 levels). -/
-theorem b2c_n0_lex (F : S0xFac 9 s0x_S24 x) (hB : T234Br F) (b : ℝ³) : T234Up F b 0 ∨ T234Dn F b 0 := by
+private theorem b2c_n0_lex (F : S0xFac 9 s0x_S24 x) (hB : T234Br F) (b : ℝ³) : T234Up F b 0 ∨ T234Dn F b 0 := by
   unfold T234Up T234Dn LexPos3
   rcases lt_trichotomy ⟪F.N 0, b⟫ 0 with h | h | h
   · right; left; linarith
@@ -281,7 +281,7 @@ theorem b2c_n0_lex (F : S0xFac 9 s0x_S24 x) (hB : T234Br F) (b : ℝ³) : T234Up
 
 /-- **The cone corner `h4 = h5` of the branch forces `kJ = 0`**: on `T234BrJ` with `⟪x 4, x 3 - x 4⟫ = ⟪x 5, x 3 -
 x 4⟫` the vector `E = x 4 - x 3` is orthogonal to `x 2 - x 6`, `x 5 - x 6`, `x 4 - x 6` (`gram_decomp`). -/
-theorem b2c_kJ (F : S0xFac 9 s0x_S24 x) (hB : T234BrJ F) (h45 : ⟪x 4, x 3 - x 4⟫ = ⟪x 5, x 3 - x 4⟫) :
+private theorem b2c_kJ (F : S0xFac 9 s0x_S24 x) (hB : T234BrJ F) (h45 : ⟪x 4, x 3 - x 4⟫ = ⟪x 5, x 3 - x 4⟫) :
     det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0 := by
   obtain ⟨t52, t62⟩ := b2c_ties F hB
   obtain ⟨-, h56, -⟩ := hB
@@ -318,7 +318,7 @@ theorem b2c_kJ (F : S0xFac 9 s0x_S24 x) (hB : T234BrJ F) (h45 : ⟪x 4, x 3 - x 
 
 /-- **On the double wall `126` is down at `t234C = 0`** (`t234_prod5` with `t234_z6`: edge-on at level 1; `a3 = a4`
 makes it edge-on at level 2; level 3 is `-f5(x 5) > 0`). -/
-theorem b2c_dn5_dw (F : S0xFac 9 s0x_S24 x) (hB : T234BrL F) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1)
+private theorem b2c_dn5_dw (F : S0xFac 9 s0x_S24 x) (hB : T234BrL F) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1)
     (hC : t234C x = 0) : T234Dn F (t234b x) 5 := by
   obtain ⟨β, -, hβ⟩ := t234_prod5 F hB
   have hz := t234_z6 F hB.1.1
@@ -345,7 +345,7 @@ def B2CLet2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   (t234C x < 0 ∧ b2cQd x ≤ 0 ∧ 0 < ⟪x 0 - x 4, x 3 - x 4⟫ ∧ ⟪x 4 - x 0, x 5 - x 0⟫ < 0)
 
 /-- **`B2CLet ⊆ B2CLet2` on the branch** (`b2c_n0_lex`, `b2c_kJ`, `b2c_dn5_dw`). -/
-theorem b2cLet2_of (F : S0xFac 9 s0x_S24 x) (hB : T234BrL F) (h : B2CLet F) : B2CLet2 F := by
+private theorem b2cLet2_of (F : S0xFac 9 s0x_S24 x) (hB : T234BrL F) (h : B2CLet F) : B2CLet2 F := by
   rcases h with ⟨hX, hC, ha | hb | hc⟩ | hii | ⟨-, hu, hd⟩
   · exact Or.inl ⟨hX, hC, Or.inl ⟨ha.1, ha.2.1, ha.2.2, b2c_kJ F hB.1 ha.2.1⟩⟩
   · exact absurd (b2c_n0_lex F hB.1.1 (t234b x)) (by tauto)

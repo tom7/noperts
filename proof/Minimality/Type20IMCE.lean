@@ -254,7 +254,7 @@ variable {x : Fin 7 → ℝ³}
 
 /-- In the corner normal form the facing polynomial of every facet at the view `(ux, uy, hm uz)` is
 `hm` times the normal `NN`. -/
-lemma nf_eq (S : Shape20) {q kk : ℝ} (hkm : S.km = S.hm) (hhp : S.hp = S.hm*q) (hkp : S.kp = S.hm*kk)
+private lemma nf_eq (S : Shape20) {q kk : ℝ} (hkm : S.km = S.hm) (hhp : S.hp = S.hm*q) (hkp : S.kp = S.hm*kk)
     (htp : S.tp = 1 - q*S.tm) (ux uy uz : ℝ) (t : Fin 8) :
     IMCT.nf S ⟨ux, uy, S.hm*uz⟩ t = S.hm * NN q S.tm S.sp S.sm kk ux uy uz t := by
   fin_cases t
@@ -324,7 +324,7 @@ def Kc (q tm sp sm kk : ℝ) : ℝ :=
   sm*(1-tm)*(kk*tm - q*tm*(1-sp)) - (1-sp)*(1-q*tm)*tm*(1-sm)
 
 /-- Shape for a valley plateau: `z3 = z2` is the minimum, then `z4 < z0 < z1`. -/
-theorem ruL {z : ZMod 5 → ℝ} (h01 : z 0 < z 1) (h40 : z 4 < z 0) (h34 : z 3 < z 4)
+private theorem ruL {z : ZMod 5 → ℝ} (h01 : z 0 < z 1) (h40 : z 4 < z 0) (h34 : z 3 < z 4)
     (h23 : z 2 = z 3) : RobUni z := by robuni5
 
 /-- Facts used everywhere: positivity of the basic quantities. -/
@@ -453,7 +453,7 @@ lemma lp3 {a b : ℝ} (ha : 0 ≤ a) (hb : 0 < b) : h21b_LP a b := by
   · exact Or.inr ⟨h.symm, hb⟩
 
 /-- Five-cycle shape of W: `z0 < z1`, `z3 < z2`, and the point 4 is below 0 or below 3. -/
-theorem ruW {z : ZMod 5 → ℝ} (h01 : z 0 < z 1) (h32 : z 3 < z 2) (h4 : z 4 < z 0 ∨ z 4 < z 3) :
+private theorem ruW {z : ZMod 5 → ℝ} (h01 : z 0 < z 1) (h32 : z 3 < z 2) (h4 : z 4 < z 0 ∨ z 4 < z 3) :
     RobUni z := by
   rcases h4 with h4 | h4 <;> robuni5
 
@@ -558,7 +558,7 @@ def Bd (q tm sp sm kk : ℝ) : ℝ :=
   sp*(q*tm + (1-q*tm)*(sm-tm)) - kk*(1-q*tm)*sm*(1+tm-sm)
 
 /-- Four-cycle shape: `z0 < z1 < z2` suffices. -/
-theorem ru4 {z : ZMod 4 → ℝ} (h01 : z 0 < z 1) (h12 : z 1 < z 2) : RobUni z := by
+private theorem ru4 {z : ZMod 4 → ℝ} (h01 : z 0 < z 1) (h12 : z 1 < z 2) : RobUni z := by
   refine robUni4 ?_ ?_
   · rintro ⟨a1, a2, a3, a4⟩; linarith
   · rintro ⟨a1, a2, a3, a4⟩; linarith
@@ -634,7 +634,7 @@ namespace Minimality.CaseC20
 namespace Cor
 
 /-- Four-cycle shape: `z3 < z0 < z1`. -/
-theorem ru4' {z : ZMod 4 → ℝ} (h01 : z 0 < z 1) (h30 : z 3 < z 0) : RobUni z := by
+private theorem ru4' {z : ZMod 4 → ℝ} (h01 : z 0 < z 1) (h30 : z 3 < z 0) : RobUni z := by
   refine robUni4 ?_ ?_
   · rintro ⟨a1, a2, a3, a4⟩; linarith
   · rintro ⟨a1, a2, a3, a4⟩; linarith

@@ -162,7 +162,7 @@ open Minimality.OffBandT2Cert Minimality.OffBandT2Res4 Minimality.OffBandT2Signs
   Minimality.OffBandT2X0Close
 
 /-- **x0_close_all'**: `x0_close_all` without `p ≠ a`. -/
-theorem x0_close_all' (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ)
+private theorem x0_close_all' (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ)
     (hdom : CoreRestDomain x F s t) (hT : Tail x) (hL : 0 ≤ Lam2 x) (hLD : 0 ≤ LamD (Yf x))
     (hg' : gdet (x ∘ pi24) < 0) (hst : sigma542 F ≤ tau542 F) (hσ : sigma542 F = 0)
     (hτ0 : OffBandT2Wire.tauB (frameY x 1 0 2 6) s t = 0) (hn : ¬ T24.Q45HalfPred F)
@@ -201,14 +201,14 @@ noncomputable def frV5 (x : Fin 7 → ℝ³) (d : ℝ) : ℝ³ := d • (x 5 - x
 /-- The levels of V5: `(w0, x3 - x0, x0 - x4)`. -/
 def levV5 : Fin 3 → Lev := ![.free, .pair 3 0, .pair 0 4]
 
-theorem frV5_inner (F : S0xFac 9 s0x_S24 x) (d : ℝ) (k : Fin 9) :
+private theorem frV5_inner (F : S0xFac 9 s0x_S24 x) (d : ℝ) (k : Fin 9) :
     ⟪F.N k, frV5 x d⟫ = d * (F.f k (x 5) - F.f k (x 0)) + (1 - d) * (F.f k (x 5) - F.f k (x 2)) := by
   unfold frV5
   rw [inner_add_right, real_inner_smul_right, real_inner_smul_right, F.inner_sub, F.inner_sub]
 
 /-- **(A-L0) V5 view lemma**: facet signs at level 0 (`025`, `126` edge-on; up = `235`, `236`), facet `126`
 down at level 1, rim `2 5 3 6` with `zeta5 = zeta3 < zeta6 < zeta2` and the tie broken at level 1. -/
-theorem lexAny_of_v5 (F : S0xFac 9 s0x_S24 x) (d : ℝ)
+private theorem lexAny_of_v5 (F : S0xFac 9 s0x_S24 x) (d : ℝ)
     (f0 : ⟪F.N 0, frV5 x d⟫ < 0) (f1 : ⟪F.N 1, frV5 x d⟫ < 0) (f2 : ⟪F.N 2, frV5 x d⟫ = 0)
     (f3 : ⟪F.N 3, frV5 x d⟫ < 0) (f4 : ⟪F.N 4, frV5 x d⟫ < 0) (f5 : ⟪F.N 5, frV5 x d⟫ = 0)
     (f5' : ⟪F.N 5, x 3 - x 0⟫ < 0) (f6 : 0 < ⟪F.N 6, frV5 x d⟫) (f7 : 0 < ⟪F.N 7, frV5 x d⟫)
@@ -231,7 +231,7 @@ section Abs
 variable {α β u : ℝ³}
 
 /-- (I1, abstract) `⟪x3 - x5, w0⟫ = 0` on the pins: `x3 - x5 = s α + (t - 1) β`, `w0 = d β + (1 - d) u`. -/
-theorem v5_I1_abs {s t d : ℝ} (P1 : ⟪u, α⟫ = 0) (P2 : ⟪u, β⟫ = 0)
+private theorem v5_I1_abs {s t d : ℝ} (P1 : ⟪u, α⟫ = 0) (P2 : ⟪u, β⟫ = 0)
     (P4 : s * ⟪α, β⟫ + (t - 1) * ⟪β, β⟫ = 0) :
     ⟪s • α + (t - 1) • β, d • β + (1 - d) • u⟫ = 0 := by
   have hαu : ⟪α, u⟫ = 0 := by rw [real_inner_comm]; exact P1
@@ -240,7 +240,7 @@ theorem v5_I1_abs {s t d : ℝ} (P1 : ⟪u, α⟫ = 0) (P2 : ⟪u, β⟫ = 0)
   linear_combination d * P4
 
 /-- (I2, abstract) `t (t-1) (zeta2 - zeta6) = d (s-1)(s+t-1)|α|² + t (t-1)(1 - lam)(d - 1)|u|²`. -/
-theorem v5_I2_abs {s t lam d : ℝ} (P1 : ⟪u, α⟫ = 0) (P2 : ⟪u, β⟫ = 0)
+private theorem v5_I2_abs {s t lam d : ℝ} (P1 : ⟪u, α⟫ = 0) (P2 : ⟪u, β⟫ = 0)
     (P3 : (s - 1) * ⟪α, α⟫ + t * ⟪α, β⟫ = 0) (P4 : s * ⟪α, β⟫ + (t - 1) * ⟪β, β⟫ = 0) :
     t * (t - 1) * ⟪β - α + (lam - 1) • u, d • β + (1 - d) • u⟫ =
       d * (s - 1) * (s + t - 1) * ⟪α, α⟫ + t * (t - 1) * (1 - lam) * (d - 1) * ⟪u, u⟫ := by
@@ -251,7 +251,7 @@ theorem v5_I2_abs {s t lam d : ℝ} (P1 : ⟪u, α⟫ = 0) (P2 : ⟪u, β⟫ = 0
   linear_combination d * t * P4 - d * (s + t - 1) * P3
 
 /-- (I3, abstract) `zeta6 - zeta3 = lam (lam d - 1)|u|² + d (z2 - z6)` (`z` at view `x6 - x3`). -/
-theorem v5_I3_abs {s t lam d : ℝ} (P1 : ⟪u, α⟫ = 0) (P2 : ⟪u, β⟫ = 0)
+private theorem v5_I3_abs {s t lam d : ℝ} (P1 : ⟪u, α⟫ = 0) (P2 : ⟪u, β⟫ = 0)
     (P3 : (s - 1) * ⟪α, α⟫ + t * ⟪α, β⟫ = 0) :
     ⟪(1 - s) • α - t • β - lam • u, d • β + (1 - d) • u⟫ =
       lam * (lam * d - 1) * ⟪u, u⟫ + d * ⟪β - α + (lam - 1) • u, (1 - s) • α - t • β - lam • u⟫ := by
@@ -298,7 +298,7 @@ theorem v5_rel (F : S0xFac 9 s0x_S24 x) {s t lam d e f : ℝ} (h6 : x 4 - x 6 = 
   · simp only [hc]; linear_combination E3
 
 /-- **V5 on the pinned X = 0 family** (`a = lam d > 1`, `d > 1`, `z6 <= z2` at `x6 - x3`). -/
-theorem v5_close (F : S0xFac 9 s0x_S24 x) {s t lam d e f : ℝ} (hs : 1 < s) (ht : 1 < t)
+private theorem v5_close (F : S0xFac 9 s0x_S24 x) {s t lam d e f : ℝ} (hs : 1 < s) (ht : 1 < t)
     (hl : 0 < lam) (hd : 1 < d) (ha : 1 < lam * d) (he : 1 < e) (hf : 0 < f)
     (h6 : x 4 - x 6 = lam • (x 5 - x 2))
     (h1 : (d + e + f - 1) • (x 1 - x 0) =
@@ -455,7 +455,7 @@ variable {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
 
 /-- (A-L2) On `x4 - x6 = lam (x5 - x2)` (so `kJ = 0`), `Q45HalfPred` forces `a > 1` and `d > 1`
 (third clause of `Q45HalfHyp`, read through `f5_frame`). -/
-theorem q45_ad (hdom : CoreRestDomain x F s t) {lam : ℝ}
+private theorem q45_ad (hdom : CoreRestDomain x F s t) {lam : ℝ}
     (ha : frameY x 1 0 2 6 4 0 = lam * frameY x 1 0 2 6 5 0)
     (hb : frameY x 1 0 2 6 4 1 = lam * (frameY x 1 0 2 6 5 1 - 1))
     (hc : frameY x 1 0 2 6 4 2 = 1 + lam * frameY x 1 0 2 6 5 2)
@@ -485,7 +485,7 @@ theorem q45_ad (hdom : CoreRestDomain x F s t) {lam : ℝ}
 
 /-- **x0_close_q45 (A-L3)**: the `x0_close_rows` hypotheses (no `p ≠ a`), `tauB = 0`, `Q45HalfPred`, and not
 (branch 1 with `N_z < 0`): contradiction.  Branch 1 with `N_z >= 0` by V1 (`x0_close`), branches 2 / 3 by V5. -/
-theorem x0_close_q45 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ)
+private theorem x0_close_q45 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ)
     (hdom : CoreRestDomain x F s t) (hT : Tail x) (hL : 0 ≤ Lam2 x) (hLD : 0 ≤ LamD (Yf x))
     (hg' : gdet (x ∘ pi24) < 0) (hst : sigma542 F ≤ tau542 F) (hσ : sigma542 F = 0)
     (h02 : ⟪x 0, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫)

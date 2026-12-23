@@ -42,7 +42,7 @@ open Minimality.LexCell Minimality.T24.ViewGen
 /-! ### Pure algebra -/
 
 /-- **Cell A identity** (Carbon A99 Thm 1.3 A): `0 < 6` or `3 < 6` along `x 1 - x 4`. -/
-theorem k0q_algA {h0 h1 h2 h3 h4 h5 h6 E B Z a b4 c4 l s t L : ℝ}
+private theorem k0q_algA {h0 h1 h2 h3 h4 h5 h6 E B Z a b4 c4 l s t L : ℝ}
     (e0 : h0 = h1 + E) (e2 : h2 = h1 + B) (e6 : h6 = h2 + Z)
     (e4 : h4 = h1 + (a * E + (b4 + c4) * B + c4 * Z)) (e5 : h5 = h4 - l * Z)
     (e3 : h3 = h0 + s * (h4 - h0) + t * (h5 - h0))
@@ -73,7 +73,7 @@ theorem k0q_algA {h0 h1 h2 h3 h4 h5 h6 E B Z a b4 c4 l s t L : ℝ}
   linarith
 
 /-- **Cell B identity** (Carbon A99 Thm 1.3 B): `3 < 2` or `3 < 5` along `x 1 - x 4`, for every `p`. -/
-theorem k0q_algB {h0 h1 h2 h3 h4 h5 E B Z a b4 c4 l s t L : ℝ}
+private theorem k0q_algB {h0 h1 h2 h3 h4 h5 E B Z a b4 c4 l s t L : ℝ}
     (e0 : h0 = h1 + E) (e2 : h2 = h1 + B) (e4 : h4 = h1 + (a * E + (b4 + c4) * B + c4 * Z))
     (e5 : h5 = h4 - l * Z) (e3 : h3 = h0 + s * (h4 - h0) + t * (h5 - h0))
     (hL : 0 < L) (hQ : 0 < L * (h1 - h4) - Z ^ 2) (hZ : 0 ≤ Z) (ha : 1 ≤ a) (hb4 : 0 < b4) (hc5 : 0 < c4 - l)
@@ -107,7 +107,7 @@ theorem k0q_algB {h0 h1 h2 h3 h4 h5 E B Z a b4 c4 l s t L : ℝ}
   linarith
 
 /-- **Cell C identity** (Carbon A99 Thm 1.3 C): `p > 0` gives `5 < 2` along `x 1 - x 4`. -/
-theorem k0q_algC {h0 h1 h2 h4 h5 E B Z a b4 c4 l s t L : ℝ}
+private theorem k0q_algC {h0 h1 h2 h4 h5 E B Z a b4 c4 l s t L : ℝ}
     (e0 : h0 = h1 + E) (e2 : h2 = h1 + B) (e4 : h4 = h1 + (a * E + (b4 + c4) * B + c4 * Z))
     (e5 : h5 = h4 - l * Z)
     (hL : 0 < L) (hQ : 0 < L * (h1 - h4) - Z ^ 2) (hZ : 0 ≤ Z) (ha : 1 ≤ a) (hb4 : 0 < b4) (hc5 : 0 < c4 - l)
@@ -141,7 +141,7 @@ theorem k0q_algC {h0 h1 h2 h4 h5 E B Z a b4 c4 l s t L : ℝ}
 
 /-- **The depths along `u = x 1 - x 4` on the tie** in terms of `E = ⟪x 0 - x 1, u⟫`, `B = ⟪x 2 - x 1, u⟫`,
 `Z = ⟪x 6 - x 2, u⟫ = -zK 4`, and strict Cauchy–Schwarz `|d|² (h1 - h4) > Z²`. -/
-theorem k0q_frame (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem k0q_frame (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (h4 : 1 ≤ oblX0 x 4) (h01 : ⟪x 0 - x 1, x 2 - x 6⟫ = 0) :
     ⟪x 0, x 1 - x 4⟫ = ⟪x 1, x 1 - x 4⟫ + ⟪x 0 - x 1, x 1 - x 4⟫ ∧ ⟪x 2, x 1 - x 4⟫ = ⟪x 1, x 1 - x 4⟫ + ⟪x 2 - x 1, x 1 - x 4⟫ ∧
       ⟪x 6, x 1 - x 4⟫ = ⟪x 2, x 1 - x 4⟫ + ⟪x 6 - x 2, x 1 - x 4⟫ ∧
@@ -192,7 +192,7 @@ theorem k0q_frame (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (
 /-! ### The cell letters of `V2` as shapes -/
 
 /-- `236` along `x 1 - x 4`: `a3 ⟪N 7, u⟫ = f7(x 1) (a - (σ - 1) S)`. -/
-theorem k0q_s7 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem k0q_s7 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (h4 : 1 ≤ oblX0 x 4)
     (hbr : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
@@ -210,7 +210,7 @@ theorem k0q_s7 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4
   rw [key7, ha3, hb3, hc3]; ring
 
 /-- `235` along `x 1 - x 4`: `(σ - 1)(a - 1 + S) ⟪N 6, u⟫ = -f6(x 6) M6`. -/
-theorem k0q_s6 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem k0q_s6 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (h4 : 1 ≤ oblX0 x 4) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     (s + t - 1) * (oblX0 x 4 - 1 + oblX2 x 4 + oblX6 x 4) * ⟪F.N 6, x 1 - x 4⟫ = -F.f 6 (x 6) *
@@ -232,7 +232,7 @@ theorem k0q_s6 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4
     (oblX0 x 4) * E2 + (s + t - 1) * E3
 
 /-- Level-1 strict comparison gives the lex comparison in `V2`. -/
-theorem k0q_lt (F : S0xFac 9 s0x_S24 x) {a b : Fin 7} (h : ⟪x a, x 1 - x 4⟫ < ⟪x b, x 1 - x 4⟫) :
+private theorem k0q_lt (F : S0xFac 9 s0x_S24 x) {a b : Fin 7} (h : ⟪x a, x 1 - x 4⟫ < ⟪x b, x 1 - x 4⟫) :
     LexLt3 (zN F a) (zN F b) :=
   Or.inl (by show 0 < ⟪x b, x 1 - x 4⟫ - ⟪x a, x 1 - x 4⟫; linarith)
 
@@ -240,7 +240,7 @@ theorem k0q_lt (F : S0xFac 9 s0x_S24 x) {a b : Fin 7} (h : ⟪x a, x 1 - x 4⟫ 
 
 /-- **Lemma K0V2R: `K0V2Rim2` holds** on the tie with `zK 4 ≤ 0`, under `CbarIn` and the frame brackets
 (Carbon A99 Part 1, refereed: `k0q_algA` / `k0q_algB` / `k0q_algC` on `k0q_frame`, cells by `k0q_s7` / `k0q_s6`). -/
-theorem k0q_rim2 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem k0q_rim2 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (h4 : 1 ≤ oblX0 x 4)
     (hbr : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
     (hb1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0) (h01 : ⟪x 0 - x 1, x 2 - x 6⟫ = 0) {s t : ℝ}
@@ -342,7 +342,7 @@ def K0Q0Res (F : S0xFac 9 s0x_S24 x) : Prop :=
     zK x 5 ≤ 0 ∧ K0ITie F ∧ oblX0 x 4 = 1 ∧ 0 < zK x 4 ∧ ¬ K0V1Rim F
 
 /-- **`K0P0Res` gives `K0Q0Res`** under `CbarIn` and the frame brackets (`k0q_rim2`). -/
-theorem k0Q0Res_of (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4)
+private theorem k0Q0Res_of (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4)
     (hbr : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
     (hb1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
     (hst : 1 < s + t) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hC : CbarIn x)

@@ -28,7 +28,7 @@ namespace Minimality.T24.Par
 open Minimality Minimality.H21 Minimality.T24.SAT
 
 /-- A robustly unimodal 5-cycle with a tied valley `{2, 3}`: `z 2 = z 3 < z 4 < z 0`, `z 2 < z 1`. -/
-theorem robUni_v5c (z : ZMod 5 → ℝ) (h23 : z 2 = z 3) (h21 : z 2 < z 1) (h34 : z 3 < z 4)
+private theorem robUni_v5c (z : ZMod 5 → ℝ) (h23 : z 2 = z 3) (h21 : z 2 < z 1) (h34 : z 3 < z 4)
     (h40 : z 4 < z 0) : RobUni z := by
   have tab : ((0 : ZMod 5) + 1 = 1) ∧
       ((0 : ZMod 5) + 2 = 2) ∧

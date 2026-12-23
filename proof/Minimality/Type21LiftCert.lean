@@ -53,17 +53,17 @@ local macro "edge21_perm" : tactic => `(tactic| (
   (unfold SPair at h ⊢; rcases h with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> simp [h1, h2])))
 
 /-- The edges under `σ1 = (04)(35)`. -/
-theorem Edge21.sigma1 {a a' b b' c c' d v w : ℝ³} (h : Edge21 b b' a a' c c' d v w) :
+private theorem Edge21.sigma1 {a a' b b' c c' d v w : ℝ³} (h : Edge21 b b' a a' c c' d v w) :
     Edge21 a a' b b' c c' d v w := by
   edge21_perm
 
 /-- The edges under `σ2 = (05)(34)(26)` (the octahedron `K − 6` with the cap `6`). -/
-theorem Edge21.sigma2 {a a' b b' c c' d v w : ℝ³} (h : Edge21 b' b a' a c d c' v w) :
+private theorem Edge21.sigma2 {a a' b b' c c' d v w : ℝ³} (h : Edge21 b' b a' a c d c' v w) :
     Edge21 a a' b b' c c' d v w := by
   edge21_perm
 
 /-- The edges under `σ2σ1`. -/
-theorem Edge21.sigma21 {a a' b b' c c' d v w : ℝ³} (h : Edge21 a' a b' b c d c' v w) :
+private theorem Edge21.sigma21 {a a' b b' c c' d v w : ℝ³} (h : Edge21 a' a b' b c d c' v w) :
     Edge21 a a' b b' c c' d v w := by
   edge21_perm
 
@@ -98,7 +98,7 @@ def QEdge5 (K : Finset ℝ³) (_a a' b _b' c c' d v w : ℝ³) : Prop :=
   QAData K v w c c' b ∨ QAData K v w c' c b ∨ QAData K v w c d a' ∨ QAData K v w d c a'
 
 /-- `QEdge5` under `σ2` (the octahedron `K − 6`): the same four alternatives. -/
-theorem QEdge5.sigma2 {K : Finset ℝ³} {a a' b b' c c' d v w : ℝ³}
+private theorem QEdge5.sigma2 {K : Finset ℝ³} {a a' b b' c c' d v w : ℝ³}
     (h : QEdge5 K b' b a' a c d c' v w) : QEdge5 K a a' b b' c c' d v w := by
   rcases h with h | h | h | h
   · exact Or.inr (Or.inr (Or.inl h))
@@ -114,7 +114,7 @@ def REdge21 (K : Finset ℝ³) (a a' b b' c v w : ℝ³) : Prop :=
     (QAData K v w A B c ∨ QAData K v w B A c ∨ RimCertPts K (w - v) (tri v A B) ∨
       RimCertPts K (w - v) (tri v B A))
 
-theorem REdge21.sigma1 {K : Finset ℝ³} {a a' b b' c v w : ℝ³} (h : REdge21 K b b' a a' c v w) :
+private theorem REdge21.sigma1 {K : Finset ℝ³} {a a' b b' c v w : ℝ³} (h : REdge21 K b b' a a' c v w) :
     REdge21 K a a' b b' c v w := by
   obtain ⟨A, B, hA, hB, h⟩ := h
   refine ⟨B, A, hB.symm, hA.symm, ?_⟩
@@ -124,7 +124,7 @@ theorem REdge21.sigma1 {K : Finset ℝ³} {a a' b b' c v w : ℝ³} (h : REdge21
   · exact Or.inr (Or.inr (Or.inr h))
   · exact Or.inr (Or.inr (Or.inl h))
 
-theorem REdge21.sigma2 {K : Finset ℝ³} {a a' b b' c v w : ℝ³} (h : REdge21 K b' b a' a c v w) :
+private theorem REdge21.sigma2 {K : Finset ℝ³} {a a' b b' c v w : ℝ³} (h : REdge21 K b' b a' a c v w) :
     REdge21 K a a' b b' c v w := by
   obtain ⟨A, B, hA, hB, h⟩ := h
   exact ⟨A, B, hA.symm, hB.symm, h⟩
@@ -200,7 +200,7 @@ theorem lemmaE_of_dep {x x' y y' p p' : ℝ³} {L : ℝ³ → ℝ} (hL : IsDep x
       _ = _ := by rw [this]; ring
   linarith only [mul_pos hxy hc, sq_nonneg (L y * f y), this]
 
-theorem lemmaE_swap (p p' y' x y : ℝ³) :
+private theorem lemmaE_swap (p p' y' x y : ℝ³) :
     det3 (p - p') (y' - p') (x - p') * det3 (p - p') (y' - p') (y - p') =
       det3 (p' - p) (y' - p) (x - p) * det3 (p' - p) (y' - p) (y - p) := by
   simp only [det3_expand, PiLp.sub_apply]; ring

@@ -221,7 +221,7 @@ theorem weakSep_det_sign {a a' b b' u v : ℝ³}
   linarith [mul_self_nonneg (⟪u, v⟫ * S)]
 
 /-- The end of Corollary 13.3 for two tests sharing a diagonal, from the two sign facts. -/
-theorem not_both_of_signs {a a' b b' c c' u v : ℝ³}
+private theorem not_both_of_signs {a a' b b' c c' u v : ℝ³}
     (A : 0 ≤ ⟪u, v⟫ * (det3 u (a - a') (b' - b) * det3 v (a - a') (b' - b)))
     (B : 0 ≤ ⟪v, u⟫ * (det3 v (a - a') (c' - c) * det3 u (a - a') (c' - c)))
     (hne : ⟪u, v⟫ ≠ 0)

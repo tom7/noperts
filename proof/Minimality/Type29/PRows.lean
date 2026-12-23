@@ -35,9 +35,9 @@ local macro "cls_tac" : tactic =>
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
     first | (left; linarith) | (right; left; linarith) | (right; right; left; linarith) | (right; right; right; linarith)))
 
-theorem rim1_A (h34 : d 3 < d 4) (h21 : d 2 < d 1) (h10 : d 1 < d 0) : Cls d := by cls_tac
-theorem rim1_A' (h23 : d 2 < d 3) (h34 : d 3 < d 4) (h21 : d 2 ≤ d 1) (h10 : d 1 < d 0) : Cls d := by cls_tac
-theorem rim2_B (h32 : d 3 < d 2) (h43 : d 4 < d 3) (h21 : d 2 < d 1) : Cls d := by cls_tac
+private theorem rim1_A (h34 : d 3 < d 4) (h21 : d 2 < d 1) (h10 : d 1 < d 0) : Cls d := by cls_tac
+private theorem rim1_A' (h23 : d 2 < d 3) (h34 : d 3 < d 4) (h21 : d 2 ≤ d 1) (h10 : d 1 < d 0) : Cls d := by cls_tac
+private theorem rim2_B (h32 : d 3 < d 2) (h43 : d 4 < d 3) (h21 : d 2 < d 1) : Cls d := by cls_tac
 end orders
 
 section geom
@@ -166,7 +166,7 @@ theorem row_flat (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (h
   · left; simp [sg1435, ffp]; linarith
 
 /-- `corner_false` with `q ≤ 0`. -/
-theorem corner_false0 (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
+private theorem corner_false0 (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (hs1 : 1 < s) (hn : 0 < 1 - b - h)
     (hq : a * (1 - k) - c * (1 - h) ≤ 0) (h7 : t * a ≤ (s - 1) * (1 - b - h)) : False := by
   have h1h : 0 < 1 - h := by linarith [H.hb]

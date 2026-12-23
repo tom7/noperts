@@ -58,11 +58,11 @@ theorem P_eq (g : Geo) (t f q : Nat) : Pp g t f q = ⟪wf g t f, g.dv q⟫ := by
   unfold Pp wf; vec_ring
 
 /-- `<dplus, x> = <wf, N x x>` for every vector. -/
-theorem inner_dplus (g : Geo) (t f : Nat) (x : ℝ³) : ⟪dplus g t f, x⟫ = ⟪wf g t f, cross (g.N t) x⟫ := by
+private theorem inner_dplus (g : Geo) (t f : Nat) (x : ℝ³) : ⟪dplus g t f, x⟫ = ⟪wf g t f, cross (g.N t) x⟫ := by
   unfold dplus wf; vec_ring
 
 /-- `R(f,q) = <wf, N x D_q>`. -/
-theorem R_eq (g : Geo) (t f q : Nat) : Rr g t f q = ⟪wf g t f, cross (g.N t) (g.dv q)⟫ :=
+private theorem R_eq (g : Geo) (t f q : Nat) : Rr g t f q = ⟪wf g t f, cross (g.N t) (g.dv q)⟫ :=
   inner_dplus g t f _
 
 /-- `K(s) = |N|^2 <D_f, N_s> - <N, D_f> <N, N_s>`. -/
@@ -71,7 +71,7 @@ theorem K_expand (g : Geo) (t f s : Nat) :
   unfold Kk dplus; vec_ring
 
 /-- `K(s) = <wf, N x N_s>`. -/
-theorem K_eq (g : Geo) (t f s : Nat) : Kk g t f s = ⟪wf g t f, cross (g.N t) (g.N s)⟫ :=
+private theorem K_eq (g : Geo) (t f s : Nat) : Kk g t f s = ⟪wf g t f, cross (g.N t) (g.N s)⟫ :=
   inner_dplus g t f _
 
 /-- The depth of `d_f` itself: `P(f,f) = 0`, `R(f,f) = |wf|^2`. -/
@@ -92,7 +92,7 @@ theorem inner_N_dplus (g : Geo) (t f : Nat) : ⟪g.N t, dplus g t f⟫ = 0 := by
 
 /-- **The master identity** (DESIGN 4.6), for all vectors:
 `det(N,x,y) |N x D|^2 = det(N,x,D) R(y) + R(x) det(N,D,y)`, `R(z) = <N x D, N x z>`. -/
-theorem master_id (N D x y : ℝ³) :
+private theorem master_id (N D x y : ℝ³) :
     det3 N x y * ⟪cross N D, cross N D⟫ =
       det3 N x D * ⟪cross N D, cross N y⟫ + ⟪cross N D, cross N x⟫ * det3 N D y := by
   vec_ring
@@ -227,7 +227,7 @@ def PS (t f q : Nat) : S3 :=
   if f < q then atomS (V.kv t f q) else if q < f then negS (atomS (V.kv t q f)) else zeroS
 
 /-- **`P` has its sign**, no hypothesis (zero or not). -/
-theorem Sg_P (g : Geo) (t f q : Nat) : Sg3 (rho g) (PS t f q) (Pp g t f q) := by
+private theorem Sg_P (g : Geo) (t f q : Nat) : Sg3 (rho g) (PS t f q) (Pp g t f q) := by
   unfold PS
   by_cases h1 : f < q
   · rw [ite_eq_left h1]
@@ -252,12 +252,12 @@ def KS (t f s : Nat) : S3W := ((true, W.ka t f s true), (true, W.ka t f s false)
 def Z0L (t f : Nat) : LitW := (true, W.z0 t f)
 
 /-- Off `Z0`: `RH` has the sign of `R(f,q)`. -/
-theorem SgW_RH_off {g : Geo} {t f : Nat} (hz : ¬ Z0 g t f) (q : Nat) :
+private theorem SgW_RH_off {g : Geo} {t f : Nat} (hz : ¬ Z0 g t f) (q : Nat) :
     SgW (rhoW g) (RS t f q) (Rr g t f q) := by
   simp [SgW, RS, evalW, rhoW, hz]
 
 /-- Under `Z0`: `RH` has the sign of `<D_f, D_q>`. -/
-theorem SgW_RH_on {g : Geo} {t f : Nat} (hz : Z0 g t f) (q : Nat) :
+private theorem SgW_RH_on {g : Geo} {t f : Nat} (hz : Z0 g t f) (q : Nat) :
     SgW (rhoW g) (RS t f q) ⟪g.dv f, g.dv q⟫ := by
   simp [SgW, RS, evalW, rhoW, hz]
 
@@ -268,12 +268,12 @@ theorem SgW_RH (g : Geo) (t f q : Nat) : SgW (rhoW g) (RS t f q) (Rtie g t f q) 
   · simp only [Rtie, hz, ite_false]; exact SgW_RH_off hz q
 
 /-- Off `Z0`: `KA` has the sign of `K(s)`. -/
-theorem SgW_KA_off {g : Geo} {t f : Nat} (hz : ¬ Z0 g t f) (s : Nat) :
+private theorem SgW_KA_off {g : Geo} {t f : Nat} (hz : ¬ Z0 g t f) (s : Nat) :
     SgW (rhoW g) (KS t f s) (Kk g t f s) := by
   simp [SgW, KS, evalW, rhoW, hz]
 
 /-- Under `Z0`: `KA` is `+` (the sign of `1`). -/
-theorem SgW_KA_on {g : Geo} {t f : Nat} (hz : Z0 g t f) (s : Nat) :
+private theorem SgW_KA_on {g : Geo} {t f : Nat} (hz : Z0 g t f) (s : Nat) :
     SgW (rhoW g) (KS t f s) 1 := by
   simp [SgW, KS, evalW, rhoW, hz]
 
@@ -328,10 +328,10 @@ def lsLineChk (t s view : Nat) (k : Int) : Bool :=
     ((decide ((lines.getD (view - 21) (0, 0)) = (t, s)) && decide (k = 1)) ||
      (decide ((lines.getD (view - 21) (0, 0)) = (s, t)) && decide (k = -1)))
 
-theorem Ls_eq_inner (g : Geo) (t s x : Nat) : Ls g t s x = ⟪cross (g.N t) (g.N s), g.dv x⟫ := rfl
+private theorem Ls_eq_inner (g : Geo) (t s x : Nat) : Ls g t s x = ⟪cross (g.N t) (g.N s), g.dv x⟫ := rfl
 
 /-- **`LS` for a non-adjacent pair** (line view): `lineS(t,s,x) = k T(view,x)`, for a difference `x < 21`. -/
-theorem ls_line_sound (g : Geo) {t s view : Nat} {k : Int} (h : lsLineChk t s view k = true) {x : Nat} (hx : x < 21) :
+private theorem ls_line_sound (g : Geo) {t s view : Nat} {k : Int} (h : lsLineChk t s view k = true) {x : Nat} (hx : x < 21) :
     Sg3 (rho g) (lsS view k x) (Ls g t s x) := by
   simp only [lsLineChk, Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] at h
   obtain ⟨h21, h⟩ := h
@@ -354,7 +354,7 @@ theorem ls_line_sound (g : Geo) {t s view : Nat} {k : Int} (h : lsLineChk t s vi
     rw [e] at T'
     exact T'
 
-theorem EA_EB_lt7 : ∀ e < 21, EA e < 7 ∧ EB e < 7 := by decide
+private theorem EA_EB_lt7 : ∀ e < 21, EA e < 7 ∧ EB e < 7 := by decide
 
 /-- Check of an `LS` line for an adjacent pair sharing the edge `view < 21`: with `p = EA view`, `q = EB view`, there are
 `r'` of `s` off `t` and `s'` of `t` off `s`, `D_view` is the difference of two points of both facets, and `k = 1` iff
@@ -369,7 +369,7 @@ def lsAdjChk (t s view : Nat) (k : Int) : Bool :=
     (List.range 8).any fun f => inF f (EA view) && !inF f (EB view)
 
 /-- **`LS` for an adjacent pair** (shared edge `view`): `lineS(t,s,x) = k T(view,x)`, `k = CE` of the encoder, for `x < 21`. -/
-theorem ls_adj_sound {g : Geo} (hF : FacOK g) (hO : OriOK g) {t s view : Nat} {k : Int}
+private theorem ls_adj_sound {g : Geo} (hF : FacOK g) (hO : OriOK g) {t s view : Nat} {k : Int}
     (h : lsAdjChk t s view k = true) {x : Nat} (hx : x < 21) :
     Sg3 (rho g) (lsS view k x) (Ls g t s x) := by
   simp only [lsAdjChk, Bool.and_eq_true, Bool.not_eq_true', Bool.or_eq_true, decide_eq_true_eq,

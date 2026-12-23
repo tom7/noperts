@@ -20,7 +20,7 @@ open Minimality.A85 Minimality.A91
 variable {x : Fin 7 → ℝ³}
 
 /-- lex version of `A91.robUniLex_four` -/
-theorem robUniLex_four3_101q (z : ZMod 4 → ℝ × ℝ × ℝ) (h1 : LexLt3 (z 3) (z 0)) (h2 : LexLt3 (z 0) (z 1))
+private theorem robUniLex_four3_101q (z : ZMod 4 → ℝ × ℝ × ℝ) (h1 : LexLt3 (z 3) (z 0)) (h2 : LexLt3 (z 0) (z 1))
     (h3 : LexLt3 (z 3) (z 2)) : RobUniLex z := by
   have hK : ∀ i j, Kk4 i j → LexLt3 (z i) (z j) := by
     intro i j h
@@ -38,7 +38,7 @@ theorem robUniLex_four3_101q (z : ZMod 4 → ℝ × ℝ × ℝ) (h1 : LexLt3 (z 
   · exact Or.inr (Or.inr (Or.inr (hK _ _ h)))
 
 def rim6321_101q : ZMod 4 → Fin 7 := ![6, 3, 2, 1]
-theorem rim6321_inj_101q : Function.Injective rim6321_101q := by decide
+private theorem rim6321_inj_101q : Function.Injective rim6321_101q := by decide
 
 /-- Lex `LexAny` leaf on rim `6-3-2-1` (= `1-6-3-2` rotated, minimum `1`): lex levels `b, d1, d2`,
 up `{5,7}`, down the rest; depths `1 < 6 < 3`, `1 < 2` lexicographically. -/

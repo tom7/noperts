@@ -50,26 +50,26 @@ open Minimality.LexCell
 variable {x : Fin 7 → ℝ³}
 
 /-- Cramer's rule dotted with `N`: `⟪N, d⟫ det[a, b, c] = ⟪N, a⟫ det[d, b, c] + ⟪N, b⟫ det[a, d, c] + ⟪N, c⟫ det[a, b, d]`. -/
-theorem b2c_cramer (N a b c d : ℝ³) :
+private theorem b2c_cramer (N a b c d : ℝ³) :
     ⟪N, d⟫ * ⟪a, cross b c⟫ =
       ⟪N, a⟫ * ⟪d, cross b c⟫ + ⟪N, b⟫ * ⟪a, cross d c⟫ + ⟪N, c⟫ * ⟪a, cross b d⟫ := by
   simp only [t234_inner3, cross_apply_zero, cross_apply_one, cross_apply_two]; ring
 
 /-- `det[a, b, E × g] = ⟪a, E⟫ ⟪b, g⟫ - ⟪a, g⟫ ⟪b, E⟫`. -/
-theorem b2c_binet (a b E g : ℝ³) : ⟪a, cross b (cross E g)⟫ = ⟪a, E⟫ * ⟪b, g⟫ - ⟪a, g⟫ * ⟪b, E⟫ := by
+private theorem b2c_binet (a b E g : ℝ³) : ⟪a, cross b (cross E g)⟫ = ⟪a, E⟫ * ⟪b, g⟫ - ⟪a, g⟫ * ⟪b, E⟫ := by
   simp only [t234_inner3, cross_apply_zero, cross_apply_one, cross_apply_two]; ring
 
 /-- `det[E × g, v, E] = ⟪v, E⟫ ⟪E, g⟫ - ⟪v, g⟫ |E|²`. -/
-theorem b2c_binet2 (v E g : ℝ³) : ⟪cross E g, cross v E⟫ = ⟪v, E⟫ * ⟪E, g⟫ - ⟪v, g⟫ * ⟪E, E⟫ := by
+private theorem b2c_binet2 (v E g : ℝ³) : ⟪cross E g, cross v E⟫ = ⟪v, E⟫ * ⟪E, g⟫ - ⟪v, g⟫ * ⟪E, E⟫ := by
   simp only [t234_inner3, cross_apply_zero, cross_apply_one, cross_apply_two]; ring
 
 /-- `det[u, E × g, E] = ⟪u, g⟫ |E|² - ⟪u, E⟫ ⟪E, g⟫`. -/
-theorem b2c_binet3 (u E g : ℝ³) : ⟪u, cross (cross E g) E⟫ = ⟪u, g⟫ * ⟪E, E⟫ - ⟪u, E⟫ * ⟪E, g⟫ := by
+private theorem b2c_binet3 (u E g : ℝ³) : ⟪u, cross (cross E g) E⟫ = ⟪u, g⟫ * ⟪E, E⟫ - ⟪u, E⟫ * ⟪E, g⟫ := by
   simp only [t234_inner3, cross_apply_zero, cross_apply_one, cross_apply_two]; ring
 
 /-- **The view in the basis of two tie-plane vectors** (`u, v ⊥ E`): `⟪N, E × g⟫ ⟪u, v × E⟫ = |E|² (⟪u, g⟫ ⟪N, v⟫ -
 ⟪v, g⟫ ⟪N, u⟫)`. -/
-theorem b2c_span_id (N E g u v : ℝ³) (hu : ⟪u, E⟫ = 0) (hv : ⟪v, E⟫ = 0) :
+private theorem b2c_span_id (N E g u v : ℝ³) (hu : ⟪u, E⟫ = 0) (hv : ⟪v, E⟫ = 0) :
     ⟪N, cross E g⟫ * ⟪u, cross v E⟫ = ⟪E, E⟫ * (⟪u, g⟫ * ⟪N, v⟫ - ⟪v, g⟫ * ⟪N, u⟫) := by
   have c := b2c_cramer N u v E (cross E g)
   rw [b2c_binet2, b2c_binet3, b2c_binet, hu, hv] at c
@@ -90,7 +90,7 @@ theorem b2c_ties (F : S0xFac 9 s0x_S24 x) (hB : T234BrJ F) :
   · simp only [t234_inner3, PiLp.sub_apply] at htie h56 ⊢; linear_combination htie + h56
 
 /-- **The facet identity at `x 2`** on `T234BrJ`: `⟪N, n234⟫ D = |E|² (t234C ⟪N, x5 - x2⟫ - c25 ⟪N, x6 - x2⟫)`. -/
-theorem b2c_fac_id (F : S0xFac 9 s0x_S24 x) (hB : T234BrJ F) (N : ℝ³) :
+private theorem b2c_fac_id (F : S0xFac 9 s0x_S24 x) (hB : T234BrJ F) (N : ℝ³) :
     ⟪N, n234 x⟫ * b2cD x = ⟪x 4 - x 3, x 4 - x 3⟫ * (t234C x * ⟪N, x 5 - x 2⟫ - b2cC25 x * ⟪N, x 6 - x 2⟫) := by
   obtain ⟨hu, hv⟩ := b2c_ties F hB
   rw [n234_eq, b2cD, b2c_span_id N _ _ _ _ hu hv, t234C, b2cC25]
@@ -121,12 +121,12 @@ theorem b2c_ee_pos (F : S0xFac 9 s0x_S24 x) : 0 < ⟪x 4 - x 3, x 4 - x 3⟫ := 
   nlinarith [real_inner_comm (x 3) (x 4)]
 
 /-- `⟪v, t234b⟫ ⟪w, t234b⟫ = ⟪v, n234⟫ ⟪w, n234⟫`. -/
-theorem b2c_prod (v w : ℝ³) : ⟪v, t234b x⟫ * ⟪w, t234b x⟫ = ⟪v, n234 x⟫ * ⟪w, n234 x⟫ := by
+private theorem b2c_prod (v w : ℝ³) : ⟪v, t234b x⟫ * ⟪w, t234b x⟫ = ⟪v, n234 x⟫ * ⟪w, n234 x⟫ := by
   rcases t234b_cases x with e | e <;> rw [e]
   rw [inner_neg_right, inner_neg_right, neg_mul_neg]
 
 /-- `235` is up at level 1 (strict) on `T234BrJ`. -/
-theorem b2c_up6_pos (F : S0xFac 9 s0x_S24 x) (hB : T234BrJ F) : 0 < ⟪F.N 6, t234b x⟫ := by
+private theorem b2c_up6_pos (F : S0xFac 9 s0x_S24 x) (hB : T234BrJ F) : 0 < ⟪F.N 6, t234b x⟫ := by
   obtain ⟨⟨s, t, hs, ht, hd, hb1, htie, h25⟩, h56, h35⟩ := hB
   have hp := t234_up6_prod F hs ht hd htie h56 h35 h25
   have h5 := (t234_derived F ⟨s, t, hs, ht, hd, hb1, htie, h25⟩).1
@@ -136,7 +136,7 @@ theorem b2c_up6_pos (F : S0xFac 9 s0x_S24 x) (hB : T234BrJ F) : 0 < ⟪F.N 6, t2
 
 /-- **`025` is up at `t234b` on the whole B2 branch**: `⟪N2, n⟫ D` and `⟪N6, n⟫ D` are `-|E|² c25 f(x6)` for the
 facets `025` and `235`, so the two facets have one sign at level 1, and `235` is up. -/
-theorem b2c_up2 (F : S0xFac 9 s0x_S24 x) (hB : T234BrJ F) : 0 < ⟪F.N 2, t234b x⟫ := by
+private theorem b2c_up2 (F : S0xFac 9 s0x_S24 x) (hB : T234BrJ F) : 0 < ⟪F.N 2, t234b x⟫ := by
   have I2 := b2c_fac_id F hB (F.N 2)
   have I6 := b2c_fac_id F hB (F.N 6)
   rw [F.inner_sub 2 5 2, F.inner_sub 2 6 2, F.zero 2 5 (by decide), F.zero 2 2 (by decide)] at I2
@@ -161,7 +161,7 @@ theorem b2c_up2 (F : S0xFac 9 s0x_S24 x) (hB : T234BrJ F) : 0 < ⟪F.N 2, t234b 
   nlinarith [mul_nonpos_of_nonpos_of_nonneg (not_lt.mp hn) h6.le]
 
 /-- `236` is up at level 1 (strict) when `t234C < 0` (`t234_prod7`). -/
-theorem b2c_up7_pos (F : S0xFac 9 s0x_S24 x) (hB : T234BrJ F) (hc : t234C x < 0) : 0 < ⟪F.N 7, t234b x⟫ := by
+private theorem b2c_up7_pos (F : S0xFac 9 s0x_S24 x) (hB : T234BrJ F) (hc : t234C x < 0) : 0 < ⟪F.N 7, t234b x⟫ := by
   have hq := t234_z6 F hB.1
   obtain ⟨htau, e6, -⟩ := t234_tau_eqs F hB
   have htie26 : ⟪x 2, x 3 - x 4⟫ = ⟪x 6, x 3 - x 4⟫ := by
@@ -176,7 +176,7 @@ theorem b2c_up7_pos (F : S0xFac 9 s0x_S24 x) (hB : T234BrJ F) (hc : t234C x < 0)
 
 /-- **`012` is up at `t234b` when `t234C < 0`**: `⟪N0, n⟫ D = |E|² (t234C f0(x5) - c25 f0(x6))` and `⟪N7, n⟫ D = |E|²
 t234C f7(x5)` are both positive multiples of `|E|²`, and `236` is up. -/
-theorem b2c_up0_of_neg (F : S0xFac 9 s0x_S24 x) (hB : T234BrJ F) (hc : t234C x < 0) : 0 < ⟪F.N 0, t234b x⟫ := by
+private theorem b2c_up0_of_neg (F : S0xFac 9 s0x_S24 x) (hB : T234BrJ F) (hc : t234C x < 0) : 0 < ⟪F.N 0, t234b x⟫ := by
   have I0 := b2c_fac_id F hB (F.N 0)
   have I7 := b2c_fac_id F hB (F.N 7)
   rw [F.inner_sub 0 5 2, F.inner_sub 0 6 2, F.zero 0 2 (by decide)] at I0
@@ -214,7 +214,7 @@ noncomputable def b2cQd (x : Fin 7 → ℝ³) : ℝ :=
 
 /-- **The `046` identity** (no branch hypothesis): `f8(x0) ⟪N4, n⟫ ⟪x6 - x2, n⟫ X6 = -f4(x3) f8(x2) Qd X6`
 (Cramer for `046` and `346` in the basis `x0 - x4, x6 - x4, E`, and `t234_prod8`). -/
-theorem b2c_dn4_prod (F : S0xFac 9 s0x_S24 x) :
+private theorem b2c_dn4_prod (F : S0xFac 9 s0x_S24 x) :
     F.f 8 (x 0) * (⟪F.N 4, n234 x⟫ * ⟪x 6 - x 2, n234 x⟫) * t234X6 x =
       -(F.f 4 (x 3) * F.f 8 (x 2) * b2cQd x * t234X6 x) := by
   set E := x 4 - x 3 with hE
@@ -244,7 +244,7 @@ theorem b2c_dn4_prod (F : S0xFac 9 s0x_S24 x) :
     (⟪x 6 - x 2, n234 x⟫ * ⟪F.N 4, n234 x⟫) * c8 + (F.f 4 (x 3) * b2cQd x) * p8
 
 /-- **`046` is down at `t234b` when `X6 > 0` and `Qd > 0`** (`b2c_dn4_prod`; `z6 < z2`). -/
-theorem b2c_dn4_of (F : S0xFac 9 s0x_S24 x) (hB : T234Br F) (hX : 0 < t234X6 x) (hQ : 0 < b2cQd x) :
+private theorem b2c_dn4_of (F : S0xFac 9 s0x_S24 x) (hB : T234Br F) (hX : 0 < t234X6 x) (hQ : 0 < b2cQd x) :
     T234Dn F (t234b x) 4 := by
   have hp := b2c_dn4_prod F
   rw [← b2c_prod] at hp
@@ -263,7 +263,7 @@ theorem b2c_dn4_of (F : S0xFac 9 s0x_S24 x) (hB : T234Br F) (hX : 0 < t234X6 x) 
   nlinarith [mul_nonpos_of_nonneg_of_nonpos (by linarith [not_lt.mp hn] : 0 ≤ ⟪F.N 4, t234b x⟫) hq.le]
 
 /-- `X5 = |E|² ⟪x5 - x3, g⟫ - ⟪E, x5 - x3⟫ ⟪E, g⟫ > 0` on the branch (`t234_up3_prod`, `t234_triple_perp`). -/
-theorem b2c_X5_pos (F : S0xFac 9 s0x_S24 x) (hB : T234Br F) :
+private theorem b2c_X5_pos (F : S0xFac 9 s0x_S24 x) (hB : T234Br F) :
     0 < ⟪x 4 - x 3, x 4 - x 3⟫ * ⟪x 5 - x 3, x 2 - x 3⟫ - ⟪x 4 - x 3, x 5 - x 3⟫ * ⟪x 4 - x 3, x 2 - x 3⟫ := by
   obtain ⟨s, t, hs, ht, hd, -, htie, h25⟩ := hB
   have hp := t234_up3_prod F hs ht hd htie h25
@@ -280,7 +280,7 @@ theorem b2c_X5_pos (F : S0xFac 9 s0x_S24 x) (hB : T234Br F) :
 /-- **`Qd > 0` when `t234C < 0` and the angle `0 4 3` is not acute** (`T234BrL`): `(s + t - 1) Qd = X6 + t m k` with
 `m = ⟪x5 - x4, E⟫ ≤ 0`, `k = ⟪x6 - x5, g⟫ = c25 - t234C > 0`, `t m + |E|² = (s + t - 1) ⟪x0 - x4, E⟫ ≥ 0` and
 `X6 - |E|² k = X5 > 0`. -/
-theorem b2c_qd_pos (F : S0xFac 9 s0x_S24 x) (hB : T234BrL F) (hc : t234C x < 0)
+private theorem b2c_qd_pos (F : S0xFac 9 s0x_S24 x) (hB : T234BrL F) (hc : t234C x < 0)
     (h043 : ⟪x 0 - x 4, x 3 - x 4⟫ ≤ 0) : 0 < b2cQd x := by
   have hX5 := b2c_X5_pos F hB.1.1
   have hC := b2c_c25_pos F hB.1
@@ -327,7 +327,7 @@ theorem b2c_qd_pos (F : S0xFac 9 s0x_S24 x) (hB : T234BrL F) (hc : t234C x < 0)
 
 /-- On `T234BrJ` an acute angle `0 4 3` needs an obtuse face angle at `0`: `⟪x0 - x4, x3 - x4⟫ = -((s - 1) |e4|² +
 t ⟪e4, e5⟫)`. -/
-theorem b2c_e45_neg (F : S0xFac 9 s0x_S24 x) (hB : T234Br F) (h : 0 < ⟪x 0 - x 4, x 3 - x 4⟫) :
+private theorem b2c_e45_neg (F : S0xFac 9 s0x_S24 x) (hB : T234Br F) (h : 0 < ⟪x 0 - x 4, x 3 - x 4⟫) :
     ⟪x 4 - x 0, x 5 - x 0⟫ < 0 := by
   obtain ⟨s, t, hs, ht, hd, -⟩ := hB
   have h34 : x 3 - x 4 = (s - 1) • (x 4 - x 0) + t • (x 5 - x 0) := by
@@ -341,7 +341,7 @@ theorem b2c_e45_neg (F : S0xFac 9 s0x_S24 x) (hB : T234Br F) (h : 0 < ⟪x 0 - x
 /-! ### The residue on the branch -/
 
 /-- A facet with a nonzero level-3 value is up or down. -/
-theorem b2c_up_or_dn (F : S0xFac 9 s0x_S24 x) (b : ℝ³) (t : Fin 9) (h : ⟪F.N t, x 5 - x 6⟫ < 0) :
+private theorem b2c_up_or_dn (F : S0xFac 9 s0x_S24 x) (b : ℝ³) (t : Fin 9) (h : ⟪F.N t, x 5 - x 6⟫ < 0) :
     T234Up F b t ∨ T234Dn F b t := by
   unfold T234Up T234Dn LexPos3
   rcases lt_trichotomy ⟪F.N t, b⟫ 0 with h1 | h1 | h1
@@ -352,10 +352,10 @@ theorem b2c_up_or_dn (F : S0xFac 9 s0x_S24 x) (b : ℝ³) (t : Fin 9) (h : ⟪F.
     · left; right; exact ⟨h1, Or.inl h2⟩
   · left; left; exact h1
 
-theorem b2c_n1 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 1, x 5 - x 6⟫ < 0 := by
+private theorem b2c_n1 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 1, x 5 - x 6⟫ < 0 := by
   rw [F.inner_sub 1 5 6, F.zero 1 6 (by decide)]; have := F.neg 1 5 (by decide); linarith
 
-theorem b2c_n4 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 4, x 5 - x 6⟫ < 0 := by
+private theorem b2c_n4 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 4, x 5 - x 6⟫ < 0 := by
   rw [F.inner_sub 4 5 6, F.zero 4 6 (by decide)]; have := F.neg 4 5 (by decide); linarith
 
 /-- What is left of the T234 letters on the B2 branch after OSPEC28: special positions of the cone (`X6 = 0 = h5 - h4`
@@ -370,7 +370,7 @@ def B2CLet {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   (t234X6 x < 0 ∧ ¬ T234Up F (t234b x) 0 ∧ ¬ T234Dn F (t234b x) 0)
 
 /-- **Off the T234 cells the branch is in `B2CLet`** (`b2c_up2`, `b2c_up0_of_neg`, `b2c_dn4_of`, `b2c_qd_pos`). -/
-theorem b2c_letters (F : S0xFac 9 s0x_S24 x) (hB : T234BrL F) (hn : ¬ T234RedN F) : B2CLet F := by
+private theorem b2c_letters (F : S0xFac 9 s0x_S24 x) (hB : T234BrL F) (hn : ¬ T234RedN F) : B2CLet F := by
   have u2 : T234Up F (t234b x) 2 := Or.inl (b2c_up2 F hB.1)
   rcases lt_or_ge (t234X6 x) 0 with hX | hX
   · -- `X6 < 0`
@@ -451,13 +451,13 @@ theorem b2c_letters (F : S0xFac 9 s0x_S24 x) (hB : T234BrL F) (hn : ¬ T234RedN 
 def B2CRes {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop := T234BrL F → B2CLet F
 
 /-- `Q45ResWN` gives `B2CRes` for `F` and its mirror. -/
-theorem b2cRes_of_N {F : S0xFac 9 s0x_S24 x} (h : Q45ResWN F) : B2CRes F ∧ B2CRes (Sym.sym24 F) := by
+private theorem b2cRes_of_N {F : S0xFac 9 s0x_S24 x} (h : Q45ResWN F) : B2CRes F ∧ B2CRes (Sym.sym24 F) := by
   obtain ⟨s, t, -, -, -, -, -, hA, hB⟩ := h
   exact ⟨fun hBr => b2c_letters F hBr (fun hR => hA (Or.inr ⟨hBr, hR⟩)),
     fun hBr => b2c_letters (Sym.sym24 F) hBr (fun hR => hB (Or.inr ⟨hBr, hR⟩))⟩
 
 /-- `Q45ResWR2U` gives `Q45ResWN`. -/
-theorem q45ResWN_of_R2U {F : S0xFac 9 s0x_S24 x} (h : Q45ResWR2U F) : Q45ResWN F :=
+private theorem q45ResWN_of_R2U {F : S0xFac 9 s0x_S24 x} (h : Q45ResWR2U F) : Q45ResWN F :=
   q45ResWN_of_O (q45ResWO_of_P h.1.1.1.1)
 
 /-! ### The narrowed Props -/

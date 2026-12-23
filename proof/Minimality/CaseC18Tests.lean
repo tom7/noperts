@@ -65,7 +65,7 @@ lemma GG_eq (a b : C3) : F.toFrame7.GG a b =
 
 end Frame18
 
-theorem A_of_pos4 {p q r s z0 z1 z2 z3 : ℝ} (hp : 0 < p) (hq : 0 < q) (hr : 0 < r) (hs : 0 < s)
+private theorem A_of_pos4 {p q r s z0 z1 z2 z3 : ℝ} (hp : 0 < p) (hq : 0 < q) (hr : 0 < r) (hs : 0 < s)
     (hT : p + q = r + s) (h : 0 < p * z1 + q * z3 - r * z2 - s * z0) :
     z0 < z1 ∨ z0 < z3 ∨ z2 < z1 ∨ z2 < z3 := by
   by_contra hc
@@ -83,7 +83,7 @@ theorem A_of_pos4 {p q r s z0 z1 z2 z3 : ℝ} (hp : 0 < p) (hq : 0 < q) (hr : 0 
     mul_nonneg (mul_pos hq hs).le (sub_nonneg.2 c2),
     mul_nonneg (mul_pos hq hr).le (sub_nonneg.2 c4)]
 
-theorem A_lex4 {z w : ZMod 4 → ℝ} {p q r s : ℝ} (hp : 0 < p) (hq : 0 < q) (hr : 0 < r)
+private theorem A_lex4 {z w : ZMod 4 → ℝ} {p q r s : ℝ} (hp : 0 < p) (hq : 0 < q) (hr : 0 < r)
     (hs : 0 < s) (hT : p + q = r + s) (h : 0 < p * z 1 + q * z 3 - r * z 2 - s * z 0) :
     (z 0 < z 1 ∨ (z 0 = z 1 ∧ w 0 < w 1)) ∨ (z 0 < z 3 ∨ (z 0 = z 3 ∧ w 0 < w 3)) ∨
       (z 2 < z 1 ∨ (z 2 = z 1 ∧ w 2 < w 1)) ∨ (z 2 < z 3 ∨ (z 2 = z 3 ∧ w 2 < w 3)) := by
@@ -96,7 +96,7 @@ theorem A_lex4 {z w : ZMod 4 → ℝ} {p q r s : ℝ} (hp : 0 < p) (hq : 0 < q) 
 lemma fin7_cases (j : Fin 7) : j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 3 ∨ j = 4 ∨ j = 5 ∨ j = 6 := by
   revert j; decide
 
-theorem tB_cyc (S : Shape18) (_B2 : S.hm * S.tp < S.hp * (1 - S.tm)) (_B3 : S.km * S.tp < S.hp * (1 - S.sm)) :
+private theorem tB_cyc (S : Shape18) (_B2 : S.hm * S.tp < S.hp * (1 - S.tm)) (_B3 : S.km * S.tp < S.hp * (1 - S.sm)) :
     ∀ i j : ZMod 4, j ≠ i → j ≠ i + 1 →
       ST 1 ⟨S.tp, 0, S.hp⟩ ⟨-2 * S.tp + 1, S.sp, -2 * S.hp + S.kp⟩
         ((quad (⟨S.tp, 0, S.hp⟩ : C3) ⟨1, 0, 0⟩ ⟨0, 1, 0⟩ ⟨0, S.sp, S.kp⟩ (i + 1)).sub
@@ -118,7 +118,7 @@ theorem tB_cyc (S : Shape18) (_B2 : S.hm * S.tp < S.hp * (1 - S.tm)) (_B3 : S.km
     first
     | (left; linarith [a1, a2, a3, a4, a5])
 
-theorem tB_rest2 (S : Shape18) (B3 : S.km * S.tp < S.hp * (1 - S.sm)) :
+private theorem tB_rest2 (S : Shape18) (B3 : S.km * S.tp < S.hp * (1 - S.sm)) :
     ∀ i : ZMod 4,
       ST 1 ⟨S.tp, 0, S.hp⟩ ⟨-2 * S.tp + 1, S.sp, -2 * S.hp + S.kp⟩
         ((quad (⟨S.tp, 0, S.hp⟩ : C3) ⟨1, 0, 0⟩ ⟨0, 1, 0⟩ ⟨0, S.sp, S.kp⟩ (i + 1)).sub
@@ -138,7 +138,7 @@ theorem tB_rest2 (S : Shape18) (B3 : S.km * S.tp < S.hp * (1 - S.sm)) :
     first
     | (left; linarith [a1, a2, a3, a4, a5, a6])
 
-theorem tB_rest5 (S : Shape18) (_B2 : S.hm * S.tp < S.hp * (1 - S.tm)) (_B3 : S.km * S.tp < S.hp * (1 - S.sm)) :
+private theorem tB_rest5 (S : Shape18) (_B2 : S.hm * S.tp < S.hp * (1 - S.tm)) (_B3 : S.km * S.tp < S.hp * (1 - S.sm)) :
     ∀ i : ZMod 4,
       ST 1 ⟨S.tp, 0, S.hp⟩ ⟨-2 * S.tp + 1, S.sp, -2 * S.hp + S.kp⟩
         ((quad (⟨S.tp, 0, S.hp⟩ : C3) ⟨1, 0, 0⟩ ⟨0, 1, 0⟩ ⟨0, S.sp, S.kp⟩ (i + 1)).sub
@@ -156,7 +156,7 @@ theorem tB_rest5 (S : Shape18) (_B2 : S.hm * S.tp < S.hp * (1 - S.tm)) (_B3 : S.
     | (left; linarith [a1, a2, a3])
     | (right; refine ⟨by ring, by linarith [a1, a2, a3]⟩)
 
-theorem tB_rest6 (S : Shape18) (B2 : S.hm * S.tp < S.hp * (1 - S.tm)) :
+private theorem tB_rest6 (S : Shape18) (B2 : S.hm * S.tp < S.hp * (1 - S.tm)) :
     ∀ i : ZMod 4,
       ST 1 ⟨S.tp, 0, S.hp⟩ ⟨-2 * S.tp + 1, S.sp, -2 * S.hp + S.kp⟩
         ((quad (⟨S.tp, 0, S.hp⟩ : C3) ⟨1, 0, 0⟩ ⟨0, 1, 0⟩ ⟨0, S.sp, S.kp⟩ (i + 1)).sub
@@ -486,7 +486,7 @@ theorem t31c (hα : F.a12 < F.a11) (hβ : F.a12 < F.a22) (Hp : F.S.hm * F.S.sm <
 
 end Frame18
 
-theorem tA1_cyc (S : Shape18) (_A1 : S.hm * (1 - S.tp) < S.hp * S.tm) :
+private theorem tA1_cyc (S : Shape18) (_A1 : S.hm * (1 - S.tp) < S.hp * S.tm) :
     ∀ i j : ZMod 4, j ≠ i → j ≠ i + 1 →
       ST 1 ⟨S.tp - 1, 0, S.hp⟩ ⟨-2 * S.tp, 1, -2 * S.hp⟩
         ((quad (⟨S.tp, 0, S.hp⟩ : C3) ⟨0, 1, 0⟩ ⟨0, S.sm, -S.km⟩ ⟨0, 0, 0⟩ (i + 1)).sub
@@ -507,7 +507,7 @@ theorem tA1_cyc (S : Shape18) (_A1 : S.hm * (1 - S.tp) < S.hp * S.tm) :
     first
     | (left; linarith [a1, a2, a3, a4])
 
-theorem tA1_rest1 (S : Shape18) (_A1 : S.hm * (1 - S.tp) < S.hp * S.tm) :
+private theorem tA1_rest1 (S : Shape18) (_A1 : S.hm * (1 - S.tp) < S.hp * S.tm) :
     ∀ i : ZMod 4,
       ST 1 ⟨S.tp - 1, 0, S.hp⟩ ⟨-2 * S.tp, 1, -2 * S.hp⟩
         ((quad (⟨S.tp, 0, S.hp⟩ : C3) ⟨0, 1, 0⟩ ⟨0, S.sm, -S.km⟩ ⟨0, 0, 0⟩ (i + 1)).sub
@@ -527,7 +527,7 @@ theorem tA1_rest1 (S : Shape18) (_A1 : S.hm * (1 - S.tp) < S.hp * S.tm) :
     first
     | (left; linarith [a1, a2, a3, a4, a5, a6])
 
-theorem tA1_rest3 (S : Shape18) (_A1 : S.hm * (1 - S.tp) < S.hp * S.tm) :
+private theorem tA1_rest3 (S : Shape18) (_A1 : S.hm * (1 - S.tp) < S.hp * S.tm) :
     ∀ i : ZMod 4,
       ST 1 ⟨S.tp - 1, 0, S.hp⟩ ⟨-2 * S.tp, 1, -2 * S.hp⟩
         ((quad (⟨S.tp, 0, S.hp⟩ : C3) ⟨0, 1, 0⟩ ⟨0, S.sm, -S.km⟩ ⟨0, 0, 0⟩ (i + 1)).sub
@@ -546,7 +546,7 @@ theorem tA1_rest3 (S : Shape18) (_A1 : S.hm * (1 - S.tp) < S.hp * S.tm) :
     | (left; linarith [a1, a2, a3, a4])
     | (right; refine ⟨by ring, by linarith [a1, a2, a3, a4]⟩)
 
-theorem tA1_rest6 (S : Shape18) (A1 : S.hm * (1 - S.tp) < S.hp * S.tm) :
+private theorem tA1_rest6 (S : Shape18) (A1 : S.hm * (1 - S.tp) < S.hp * S.tm) :
     ∀ i : ZMod 4,
       ST 1 ⟨S.tp - 1, 0, S.hp⟩ ⟨-2 * S.tp, 1, -2 * S.hp⟩
         ((quad (⟨S.tp, 0, S.hp⟩ : C3) ⟨0, 1, 0⟩ ⟨0, S.sm, -S.km⟩ ⟨0, 0, 0⟩ (i + 1)).sub
@@ -618,7 +618,7 @@ theorem tA1 (A1 : F.S.hm * (1 - F.S.tp) < F.S.hp * F.S.tm) (hg : 0 < F.g12) :
     nlinarith [mul_pos (mul_pos F.S.km_pos htp) (add_pos (mul_pos (mul_pos (sub_pos.2 htp1) (sub_pos.2 htp1)) hA11) (mul_pos (mul_pos hhp hhp) hgg))]
 
 end Frame18
-theorem tA2_cyc (S : Shape18) {b : ℝ} (_hb : 0 < b) (A1 : S.hm * (1 - S.tp) < S.hp * S.tm) (_A2 : S.km * S.tm < S.sm * (S.hp * S.tm + S.tp * S.hm)) (_A3 : S.km * (1 - S.tm) < S.hp * S.sm * (1 - S.tm) + S.hm * (1 - S.tp * S.sm)) :
+private theorem tA2_cyc (S : Shape18) {b : ℝ} (_hb : 0 < b) (A1 : S.hm * (1 - S.tp) < S.hp * S.tm) (_A2 : S.km * S.tm < S.sm * (S.hp * S.tm + S.tp * S.hm)) (_A3 : S.km * (1 - S.tm) < S.hp * S.sm * (1 - S.tm) + S.hm * (1 - S.tp * S.sm)) :
     ∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 →
       ST 1 ⟨S.tp, -1, S.hp⟩ ⟨-b * S.tp - S.tp + 1, b * S.sp, -b * S.hp + b * S.kp - S.hp⟩
         ((quint (⟨S.tp, 0, S.hp⟩ : C3) ⟨0, S.sp, S.kp⟩ ⟨0, 0, 0⟩ ⟨S.tm, 0, -S.hm⟩ ⟨1, 0, 0⟩ (i + 1)).sub
@@ -652,7 +652,7 @@ theorem tA2_cyc (S : Shape18) {b : ℝ} (_hb : 0 < b) (A1 : S.hm * (1 - S.tp) < 
     first
     | (left; linarith [a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17])
 
-theorem tA2_rest2 (S : Shape18) {b : ℝ} (_hb : 0 < b) (_A1 : S.hm * (1 - S.tp) < S.hp * S.tm) (A2 : S.km * S.tm < S.sm * (S.hp * S.tm + S.tp * S.hm)) (A3 : S.km * (1 - S.tm) < S.hp * S.sm * (1 - S.tm) + S.hm * (1 - S.tp * S.sm)) :
+private theorem tA2_rest2 (S : Shape18) {b : ℝ} (_hb : 0 < b) (_A1 : S.hm * (1 - S.tp) < S.hp * S.tm) (A2 : S.km * S.tm < S.sm * (S.hp * S.tm + S.tp * S.hm)) (A3 : S.km * (1 - S.tm) < S.hp * S.sm * (1 - S.tm) + S.hm * (1 - S.tp * S.sm)) :
     ∀ i : ZMod 5,
       ST 1 ⟨S.tp, -1, S.hp⟩ ⟨-b * S.tp - S.tp + 1, b * S.sp, -b * S.hp + b * S.kp - S.hp⟩
         ((quint (⟨S.tp, 0, S.hp⟩ : C3) ⟨0, S.sp, S.kp⟩ ⟨0, 0, 0⟩ ⟨S.tm, 0, -S.hm⟩ ⟨1, 0, 0⟩ (i + 1)).sub
@@ -674,7 +674,7 @@ theorem tA2_rest2 (S : Shape18) {b : ℝ} (_hb : 0 < b) (_A1 : S.hm * (1 - S.tp)
     first
     | (left; linarith [a1, a2, a3, a4, a5, a6, a7, a8])
 
-theorem tA2_rest4 (S : Shape18) {b : ℝ} (hb : 0 < b) (A1 : S.hm * (1 - S.tp) < S.hp * S.tm) (_A2 : S.km * S.tm < S.sm * (S.hp * S.tm + S.tp * S.hm)) (_A3 : S.km * (1 - S.tm) < S.hp * S.sm * (1 - S.tm) + S.hm * (1 - S.tp * S.sm)) :
+private theorem tA2_rest4 (S : Shape18) {b : ℝ} (hb : 0 < b) (A1 : S.hm * (1 - S.tp) < S.hp * S.tm) (_A2 : S.km * S.tm < S.sm * (S.hp * S.tm + S.tp * S.hm)) (_A3 : S.km * (1 - S.tm) < S.hp * S.sm * (1 - S.tm) + S.hm * (1 - S.tp * S.sm)) :
     ∀ i : ZMod 5,
       ST 1 ⟨S.tp, -1, S.hp⟩ ⟨-b * S.tp - S.tp + 1, b * S.sp, -b * S.hp + b * S.kp - S.hp⟩
         ((quint (⟨S.tp, 0, S.hp⟩ : C3) ⟨0, S.sp, S.kp⟩ ⟨0, 0, 0⟩ ⟨S.tm, 0, -S.hm⟩ ⟨1, 0, 0⟩ (i + 1)).sub
@@ -708,7 +708,7 @@ lemma A1_of (h : F.S.am < F.S.bp) : F.S.hm * (1 - F.S.tp) < F.S.hp * F.S.tm := b
 
 /-- **Family A, `T2`** (the edge crossing at `m1+ xb`, apex `m1+`): unimodal when `⟨u₁, u₂⟩ ≤ 0`.
 The rim is `(m1+, m2+, v, m1-, xa)`; the tilt `(xa - m1+) + b (m2+ - m1+)`. -/
-theorem tA2 (A1 : F.S.hm * (1 - F.S.tp) < F.S.hp * F.S.tm)
+private theorem tA2 (A1 : F.S.hm * (1 - F.S.tp) < F.S.hp * F.S.tm)
     (A2 : F.S.km * F.S.tm < F.S.sm * (F.S.hp * F.S.tm + F.S.tp * F.S.hm))
     (A3 : F.S.km * (1 - F.S.tm) < F.S.hp * F.S.sm * (1 - F.S.tm) + F.S.hm * (1 - F.S.tp * F.S.sm))
     (hg : F.g12 ≤ 0) : IsRupert (Finset.univ.image x) := by
@@ -819,7 +819,7 @@ end Frame18
 def InQuad2 (S : Shape18) (Y Z : ℝ) : Prop :=
   Z < S.cp * Y ∧ Z < S.dp * (1 - Y) ∧ -Z < S.cm * Y ∧ -Z < S.dm * (1 - Y)
 
-lemma quad2_weights (S : Shape18) {Y Z : ℝ} (h : InQuad2 S Y Z) :
+private lemma quad2_weights (S : Shape18) {Y Z : ℝ} (h : InQuad2 S Y Z) :
     ∃ m0 m1 m3 m4 : ℝ, 0 < m0 ∧ 0 < m1 ∧ 0 < m3 ∧ 0 < m4 ∧ m0 + m1 + m3 + m4 = 1 ∧
       m3 + S.sp * m1 + S.sm * m4 = Y ∧ S.kp * m1 - S.km * m4 = Z := by
   obtain ⟨h1, h2, h3, h4⟩ := h
@@ -865,7 +865,7 @@ lemma quad2_weights (S : Shape18) {Y Z : ℝ} (h : InQuad2 S Y Z) :
 namespace Frame18
 variable {x : Fin 7 → ℝ³} (F : Frame18 x)
 
-lemma cross_F2 (i : Fin 7) {τ p q r Y Z : ℝ}
+private lemma cross_F2 (i : Fin 7) {τ p q r Y Z : ℝ}
     (hp : (F.toFrame7.ptC i).x + τ * p = 0)
     (hY : (F.toFrame7.ptC i).y + τ * q = Y) (hZ : (F.toFrame7.ptC i).z + τ * r = Z)
     (hin : InQuad2 F.S Y Z) :

@@ -60,7 +60,7 @@ theorem coplanar_of_plane {S : Set ℝ³} {N : ℝ³} (hN : N ≠ 0) {c : ℝ}
     _ = 2 := by rw [← finrank_eq_rank, h2]; rfl
 
 /-- A plane has empty interior. -/
-theorem interior_plane_eq_empty {N : ℝ³} (hN : N ≠ 0) (c : ℝ) :
+private theorem interior_plane_eq_empty {N : ℝ³} (hN : N ≠ 0) (c : ℝ) :
     interior {x : ℝ³ | ⟪N, x⟫ = c} = ∅ := by
   rw [Set.eq_empty_iff_forall_notMem]
   intro x hx
@@ -78,7 +78,7 @@ theorem interior_plane_eq_empty {N : ℝ³} (hN : N ≠ 0) (c : ℝ) :
   linarith
 
 /-- The hull of a planar set has empty interior. -/
-theorem interior_convexHull_eq_empty_of_plane {S : Set ℝ³} {N : ℝ³} (hN : N ≠ 0) {c : ℝ}
+private theorem interior_convexHull_eq_empty_of_plane {S : Set ℝ³} {N : ℝ³} (hN : N ≠ 0) {c : ℝ}
     (h : ∀ x ∈ S, ⟪N, x⟫ = c) : interior (convexHull ℝ S) = ∅ := by
   apply Set.eq_empty_of_subset_empty
   rw [← interior_plane_eq_empty hN c]

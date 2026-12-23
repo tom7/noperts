@@ -23,15 +23,15 @@ open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Mi
 namespace Minimality.T24.OSpec
 variable {x : Fin 7 → ℝ³}
 
-theorem jrI_posdiv {E X t : ℝ} (ht : 0 < t) (h : E = X / t) (hX : 0 < X) : 0 < E := by
+private theorem jrI_posdiv {E X t : ℝ} (ht : 0 < t) (h : E = X / t) (hX : 0 < X) : 0 < E := by
   rw [h]; exact div_pos hX ht
 
-theorem jrI_lexdiv {a b c t : ℝ} (ht : 0 < t) (h : LexPos3 a b c) : LexPos3 (a / t) b c := by
+private theorem jrI_lexdiv {a b c t : ℝ} (ht : 0 < t) (h : LexPos3 a b c) : LexPos3 (a / t) b c := by
   rcases h with h | ⟨h0, h1⟩
   · exact Or.inl (div_pos h ht)
   · exact Or.inr ⟨by rw [h0, zero_div], h1⟩
 
-theorem jrI_ip {s t : ℝ} (hRA : J64RA64w x) (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
+private theorem jrI_ip {s t : ℝ} (hRA : J64RA64w x) (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (α β γ p q r : ℝ) :
     ⟪α • (x 0 - x 4) + β • (x 3 - x 4) + γ • (x 6 - x 4), p • (x 0 - x 4) + q • (x 3 - x 4) + r • (x 6 - x 4)⟫
       = α * p * vmA x + β * q * vmB x + γ * r * vmC x := by
@@ -43,11 +43,11 @@ theorem jrI_ip {s t : ℝ} (hRA : J64RA64w x) (hd : x 3 - x 0 = s • (x 4 - x 0
     hba, hca, hcb]
   unfold vmA vmB vmC; ring
 
-theorem jrI_e5 {s t : ℝ} (ht0 : 0 < t) (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
+private theorem jrI_e5 {s t : ℝ} (ht0 : 0 < t) (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     x 5 - x 0 = ((s + t - 1) / t - 1) • (x 0 - x 4) + (1 / t) • (x 3 - x 4) + (0 : ℝ) • (x 6 - x 4) := by
   rw [show x 5 - x 0 = (x 5 - x 4) - (x 0 - x 4) by abel, jc_x5 ht0 hd]; module
 
-theorem jrI_coord (hRA : J64RA64w x) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
+private theorem jrI_coord (hRA : J64RA64w x) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (ht0 : 0 < t) (y : ℝ³) (α β γ : ℝ)
     (hy : y = α • (x 0 - x 4) + β • (x 3 - x 4) + γ • (x 6 - x 4)) :
     ⟪y, x 5 - x 0⟫ = (β * vmB x - (1 - s) * α * vmA x) / t := by
@@ -55,7 +55,7 @@ theorem jrI_coord (hRA : J64RA64w x) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - 
   field_simp
   ring
 
-theorem jrI_lt (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hRA : J64RA64w x)
+private theorem jrI_lt (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hRA : J64RA64w x)
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (v w : Fin 7)
     (α β γ α' β' γ' : ℝ)
     (hv : x v - x 4 = α • (x 0 - x 4) + β • (x 3 - x 4) + γ • (x 6 - x 4))
@@ -76,7 +76,7 @@ theorem jrI_lt (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hRA : J64RA64w x)
   rwa [sub_div] at this
 
 /-- rank lemma, case G3 -/
-theorem jr_rankG3 (z : ZMod 5 → ℝ × ℝ × ℝ)
+private theorem jr_rankG3 (z : ZMod 5 → ℝ × ℝ × ℝ)
     (L10 : LexLt3 (z 1) (z 0)) (L12 : LexLt3 (z 1) (z 2)) (L13 : LexLt3 (z 1) (z 3))
     (L14 : LexLt3 (z 1) (z 4)) (L02 : LexLt3 (z 0) (z 2)) (L03 : LexLt3 (z 0) (z 3))
     (L04 : LexLt3 (z 0) (z 4)) (L23 : LexLt3 (z 2) (z 3)) : RobUniLex z := by
@@ -98,7 +98,7 @@ theorem jr_rankG3 (z : ZMod 5 → ℝ × ℝ × ℝ)
   · exact Or.inr (Or.inr (Or.inl (hr _ _ h)))
   · exact Or.inr (Or.inr (Or.inr (hr _ _ h)))
 
-theorem jr_rankG2 (z : ZMod 5 → ℝ × ℝ × ℝ)
+private theorem jr_rankG2 (z : ZMod 5 → ℝ × ℝ × ℝ)
     (L10 : LexLt3 (z 1) (z 0)) (L12 : LexLt3 (z 1) (z 2)) (L13 : LexLt3 (z 1) (z 3))
     (L14 : LexLt3 (z 1) (z 4)) (L02 : LexLt3 (z 0) (z 2)) (L03 : LexLt3 (z 0) (z 3))
     (L04 : LexLt3 (z 0) (z 4)) (L43 : LexLt3 (z 4) (z 3)) : RobUniLex z := by
@@ -122,7 +122,7 @@ theorem jr_rankG2 (z : ZMod 5 → ℝ × ℝ × ℝ)
 
 /-! ### piece facts, regime I -/
 
-theorem j0pI_hi (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem j0pI_hi (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t)
     (hnH : ⟪x 6, x 5 - x 0⟫ < max ⟪x 4, x 5 - x 0⟫ ⟪x 2, x 5 - x 0⟫) :
     (1 - s) * vmAl x * vmA x < vmBe x * vmB x := by
@@ -146,7 +146,7 @@ theorem j0pI_hi (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   have := (div_pos_iff_of_pos_right ht0).1 this
   linarith
 
-theorem j0pI_noTie (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem j0pI_noTie (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t)
     (hnH : ⟪x 6, x 5 - x 0⟫ < max ⟪x 4, x 5 - x 0⟫ ⟪x 2, x 5 - x 0⟫) :
     s < 1 → vmBe x * vmB x ≠ (1 - s) * vmAl x * vmA x := fun _ h =>
@@ -162,7 +162,7 @@ open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Mi
 namespace Minimality.T24.OSpec
 variable {x : Fin 7 → ℝ³}
 
-theorem jrI_pi5 {s t A B al be : ℝ} (hA : 0 < A) (hbe : 0 < be) (hs1 : s ≤ 1)
+private theorem jrI_pi5 {s t A B al be : ℝ} (hA : 0 < A) (hbe : 0 < be) (hs1 : s ≤ 1)
     (hD : (s + t - 1) * be < al) (hP : (1 - s) * al * A < be * B) :
     (1 - s) * (s + t - 1) * A < B := by
   have h1s : 0 ≤ 1 - s := by linarith
@@ -171,7 +171,7 @@ theorem jrI_pi5 {s t A B al be : ℝ} (hA : 0 < A) (hbe : 0 < be) (hs1 : s ≤ 1
   have h2 : be * ((1 - s) * (s + t - 1) * A) < be * B := by nlinarith
   exact lt_of_mul_lt_mul_left h2 hbe.le
 
-theorem jrI_G3 {s t A B al be : ℝ} (hA : 0 < A) (hbe : 0 < be) (hs1 : s ≤ 1) (ht1 : t < 1)
+private theorem jrI_G3 {s t A B al be : ℝ} (hA : 0 < A) (hbe : 0 < be) (hs1 : s ≤ 1) (ht1 : t < 1)
     (hP : (1 - s) * al * A < be * B) (hf : (s + t - 1) * be ≤ (1 - t) * al) :
     (1 - s) * (s + t - 1) * A < (1 - t) * B := by
   have h1s : 0 ≤ 1 - s := by linarith
@@ -183,7 +183,7 @@ theorem jrI_G3 {s t A B al be : ℝ} (hA : 0 < A) (hbe : 0 < be) (hs1 : s ≤ 1)
   exact lt_of_mul_lt_mul_left h2 hbe.le
 
 /-- G2: the pair (2 -> 5) in the lex order, branch `t be <= 1`. -/
-theorem jrI_G2 {s t A B al be : ℝ} (ht0 : 0 < t) (hA : 0 < A) (hbe : 0 < be) (hs1 : s ≤ 1)
+private theorem jrI_G2 {s t A B al be : ℝ} (ht0 : 0 < t) (hA : 0 < A) (hbe : 0 < be) (hs1 : s ≤ 1)
     (hD : (s + t - 1) * be < al) (hP : (1 - s) * al * A < be * B) (hf : t * be ≤ 1) :
     LexPos3 ((1 - t * be) * B + (1 - s) * A * (t * al - (s + t - 1)))
       (A * (t * al - (s + t - 1))) 0 := by
@@ -222,7 +222,7 @@ theorem jrI_G2 {s t A B al be : ℝ} (ht0 : 0 < t) (hA : 0 < A) (hbe : 0 < be) (
     nlinarith [mul_pos hA (mul_pos ht0 (sub_pos.2 hal1))]
 
 set_option maxHeartbeats 2000000 in
-theorem j0pI_tiltm (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem j0pI_tiltm (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
     (hD : (s + t - 1) * vmBe x < vmAl x) (hs1 : s ≤ 1)
     (hnH : ⟪x 6, x 5 - x 0⟫ < max ⟪x 4, x 5 - x 0⟫ ⟪x 2, x 5 - x 0⟫)
@@ -276,7 +276,7 @@ theorem j0pI_tiltm (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     refine jrI_lt F hRA hd ht0 3 5 0 1 0 ((s + t - 1) / t) (1 / t) 0 h3 h5' (jc_lp1 ?_)
     exact jrI_posdiv ht0 (X := (1 - t) * vmB x - (1 - s) * (s + t - 1) * vmA x) (by field_simp; ring) (by linarith)
 
-theorem j0pI_hbt (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem j0pI_hbt (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
     (hD : (s + t - 1) * vmBe x < vmAl x) (hs1 : s ≤ 1)
     (hnH : ⟪x 6, x 5 - x 0⟫ < max ⟪x 4, x 5 - x 0⟫ ⟪x 2, x 5 - x 0⟫)
@@ -284,7 +284,7 @@ theorem j0pI_hbt (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   by_contra h
   exact hT (Or.inr (j0pI_tiltm F hRA hd ht0 hst hD hs1 hnH (Or.inl (not_lt.1 h))))
 
-theorem j0pI_hE53 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem j0pI_hE53 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
     (hD : (s + t - 1) * vmBe x < vmAl x) (hs1 : s ≤ 1)
     (hnH : ⟪x 6, x 5 - x 0⟫ < max ⟪x 4, x 5 - x 0⟫ ⟪x 2, x 5 - x 0⟫)
@@ -312,7 +312,7 @@ variable (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 3 - x 4
 include hc hRA hdec
 
 /-- Cell C25346, general form (facets 0, 1 and the tie `3 4` comparison are not needed). -/
-theorem j0pc_C25346_gen (hu6 : ⟪u, x 6 - x 4⟫ = 0) (dA : 0 < ⟪u, x 0 - x 4⟫) (dB : ⟪u, x 3 - x 4⟫ < 0)
+private theorem j0pc_C25346_gen (hu6 : ⟪u, x 6 - x 4⟫ = 0) (dA : 0 < ⟪u, x 0 - x 4⟫) (dB : ⟪u, x 3 - x 4⟫ < 0)
     (f2 : 0 < ⟪F.N 2, u⟫) (f5 : 0 < ⟪F.N 5, u⟫)
     (f6 : ⟪F.N 6, u⟫ < 0) (f7 : ⟪F.N 7, u⟫ < 0)
     (z62 : 0 < ⟪u, x 6 - x 2⟫) (z25 : 0 < ⟪u, x 2 - x 5⟫) (z53 : ⟪u, x 3 - x 5⟫ < 0) : Gen.LexAny F := by
@@ -339,14 +339,14 @@ end C
 
 /-! ### depth conditions at `u w` -/
 
-theorem j0dispI_z62 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem j0dispI_z62 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (w : ℝ) :
     0 < ⟪(vmA x)⁻¹ • (x 0 - x 4) - (w / vmB x) • (x 3 - x 4), x 6 - x 2⟫ ↔ vmAl x < w * vmBe x := by
   change 0 < ⟪j0u x w, x 6 - x 2⟫ ↔ _
   rw [show x 6 - x 2 = (x 6 - x 4) - (x 2 - x 4) by abel, inner_sub_right, j0u_e6 hRA hd, j0u_e2 F]
   constructor <;> intro h <;> linarith
 
-theorem j0dispI_z25 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem j0dispI_z25 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (w : ℝ) :
     0 < ⟪(vmA x)⁻¹ • (x 0 - x 4) - (w / vmB x) • (x 3 - x 4), x 2 - x 5⟫ ↔
       w * (t * vmBe x - 1) < t * vmAl x - (s + t - 1) := by
@@ -359,7 +359,7 @@ theorem j0dispI_z25 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   rw [j0u_pos_iff _ _ ht0, mul_comm, key]
   constructor <;> intro h <;> nlinarith
 
-theorem j0dispI_z53 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem j0dispI_z53 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (w : ℝ) :
     ⟪(vmA x)⁻¹ • (x 0 - x 4) - (w / vmB x) • (x 3 - x 4), x 3 - x 5⟫ < 0 ↔ (1 - t) * w < s + t - 1 := by
   change ⟪j0u x w, x 3 - x 5⟫ < 0 ↔ _
@@ -372,7 +372,7 @@ theorem j0dispI_z53 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   constructor <;> intro h <;> nlinarith
 
 /-- The explicit-view cell theorem, regime I (extra hypothesis `h4`, as in `j0disp_cell`). -/
-theorem j0dispI_cell (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem j0dispI_cell (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
     (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (hcor : 1 < oblX0 x 4 ∨ 1 < oblX0 x 5) {w : ℝ} (hw : 0 < w)
     (h2 : w * (1 - s) * vmA x < vmB x) (hf6 : (t - 1) * vmB x < (s + t - 1) * vmA x * w)
@@ -389,7 +389,7 @@ theorem j0dispI_cell (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
 
 /-! ### failure implications -/
 
-theorem j0dispI_D05_hyps (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem j0dispI_D05_hyps (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s)
     (hD : (s + t - 1) * vmBe x < vmAl x) (hbt : 1 < t * vmBe x) (hs1 : s < 1)
     (hfail : vmBe x * vmB x < (1 - s) * vmAl x * vmA x) :
@@ -406,7 +406,7 @@ theorem j0dispI_D05_hyps (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   unfold a131nC2 at hn2
   nlinarith [mul_pos h1s hga, mul_pos h1s hs]
 
-theorem j0dispI_D35p_hyps (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem j0dispI_D35p_hyps (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s)
     (hD : (s + t - 1) * vmBe x < vmAl x) (hbt : 1 < t * vmBe x) (ht1 : 1 < t)
     (hfail : vmB x * (t * vmBe x - 1) * (t - 1) ≥ (s + t - 1) * vmA x * (t * vmAl x - (s + t - 1))) :
@@ -431,7 +431,7 @@ theorem j0dispI_D35p_hyps (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ
 
 /-! ### existence of the view parameter, regime I -/
 
-theorem j0wI_exists {A B al be s t : ℝ} (hA : 0 < A) (hB : 0 < B) (hal : 0 < al) (hbe : 0 < be)
+private theorem j0wI_exists {A B al be s t : ℝ} (hA : 0 < A) (hB : 0 < B) (hal : 0 < al) (hbe : 0 < be)
     (hs : 0 < s) (ht0 : 0 < t) (hm : 0 < s + t - 1) (htb : 1 < t * be) (hD : (s + t - 1) * be < al)
     (hP2 : s < 1 → (1 - s) * al * A < be * B) (hE : t < 1 → (1 - t) * al < (s + t - 1) * be)
     (hF6 : 1 < t → (t - 1) * B * (t * be - 1) < (s + t - 1) * A * (t * al - (s + t - 1))) :
@@ -511,7 +511,7 @@ theorem j0wI_exists {A B al be s t : ℝ} (hA : 0 < A) (hB : 0 < B) (hal : 0 < a
 
 /-! ### the regime I dispatch -/
 
-theorem j0dispI (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem j0dispI (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
     (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (hcor : 1 < oblX0 x 4 ∨ 1 < oblX0 x 5)
     (hD : (s + t - 1) * vmBe x < vmAl x) (hbt : 1 < t * vmBe x)
@@ -578,7 +578,7 @@ theorem j0I_close_res (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
 
 /-! ### regime IV piece facts -/
 
-theorem j0pIV_hi (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem j0pIV_hi (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t)
     (hnH : min ⟪x 2, x 3 - x 5⟫ ⟪x 4, x 3 - x 5⟫ < max ⟪x 6, x 3 - x 5⟫ ⟪x 5, x 3 - x 5⟫) :
     (t - 1) * vmBe x * vmB x < (s + t - 1) * vmAl x * vmA x ∨ (s + t - 1) ^ 2 * vmA x < (t - 1) * vmB x := by

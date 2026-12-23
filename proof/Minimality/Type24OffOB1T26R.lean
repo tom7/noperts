@@ -29,7 +29,7 @@ variable {x : Fin 7 → ℝ³}
 /-- Pure real core of the T26R emptiness (coordinates `nu la mu` in the orthogonal frame `x0-x4, x3-x4, x6-x4`
 with squared lengths `p q r`). `(1-nu5) nu2 p = la5 la2 q` is the `2 ~ 6` tie along `e5`; `E, g` are the coefficients
 of facet `016`, `C, D` those of facet `025`. -/
-theorem t26_core (p q r nu1 la1 mu1 nu2 la2 mu2 nu5 la5 E g C D : ℝ)
+private theorem t26_core (p q r nu1 la1 mu1 nu2 la2 mu2 nu5 la5 E g C D : ℝ)
     (hp : 0 < p) (hq : 0 < q) (hr : 0 < r) (hnu1 : 0 < nu1) (hnu2 : 0 < nu2) (hla1 : 0 < la1) (hla2 : 0 < la2)
     (hla5 : 0 < la5) (hmu1 : 0 < mu1) (hmu2 : 0 < mu2) (tie : (1 - nu5) * nu2 * p = la5 * la2 * q)
     (hE : 0 < E) (hE1 : E = E * (nu1 + mu1) + la1 * g) (hE5 : nu5 * E + la5 * g - E < 0)
@@ -66,7 +66,7 @@ theorem t26_core (p q r nu1 la1 mu1 nu2 la2 mu2 nu5 la5 E g C D : ℝ)
       nlinarith [mul_nonneg hmu1.le (neg_nonneg.2 hX), mul_nonneg (sub_nonneg.2 hmu1'.le) (neg_nonneg.2 hY)]
 
 /-- Inner product in an orthogonal frame. -/
-theorem t26_ip (u0 u3 N : ℝ³) (h03 : ⟪u0, u3⟫ = 0) (h0N : ⟪u0, N⟫ = 0) (h3N : ⟪u3, N⟫ = 0)
+private theorem t26_ip (u0 u3 N : ℝ³) (h03 : ⟪u0, u3⟫ = 0) (h0N : ⟪u0, N⟫ = 0) (h3N : ⟪u3, N⟫ = 0)
     (a b c a' b' c' : ℝ) :
     ⟪a • u0 + b • N + c • u3, a' • u0 + b' • N + c' • u3⟫ =
       a * a' * ⟪u0, u0⟫ + b * b' * ⟪N, N⟫ + c * c' * ⟪u3, u3⟫ := by

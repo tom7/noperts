@@ -28,40 +28,40 @@ open Minimality.WallEdges (chi dlt lam F4 F5 L4 L5 K4 mm hh)
 variable {x : Fin 7 → ℝ³}
 
 def rimC : ZMod 5 → Fin 7 := ![0, 5, 2, 6, 4]
-theorem rimC_inj : Function.Injective rimC := by decide
+private theorem rimC_inj : Function.Injective rimC := by decide
 
 /-- up facets `{3,6,7,8}` -/
 def patC : Fin 9 → Bool := fun t => decide (t = 3 ∨ t = 6 ∨ t = 7 ∨ t = 8)
 
 set_option synthInstance.maxSize 4096 in
 set_option synthInstance.maxHeartbeats 400000 in
-theorem rimC_ok : S0xCycOK s0x_S24 rimC patC := by
+private theorem rimC_ok : S0xCycOK s0x_S24 rimC patC := by
   unfold S0xCycOK; decide +kernel
 
 set_option synthInstance.maxSize 4096 in
 set_option synthInstance.maxHeartbeats 400000 in
-theorem rowsC1 : ∀ i j : ZMod 5, i ≠ 4 → (j = i ∨ j = i + 1) → j ≠ 3 →
+private theorem rowsC1 : ∀ i j : ZMod 5, i ≠ 4 → (j = i ∨ j = i + 1) → j ≠ 3 →
     (i = 0 ∧ j = 0) ∨ (i = 0 ∧ j = 1) ∨ (i = 1 ∧ j = 1) ∨ (i = 1 ∧ j = 2) ∨ (i = 2 ∧ j = 2) ∨
       (i = 3 ∧ j = 4) := by decide
 
 set_option synthInstance.maxSize 4096 in
 set_option synthInstance.maxHeartbeats 400000 in
-theorem rowsC2 : ∀ i j : ZMod 5, i ≠ 2 → (j = i ∨ j = i + 1) → j ≠ 4 →
+private theorem rowsC2 : ∀ i j : ZMod 5, i ≠ 2 → (j = i ∨ j = i + 1) → j ≠ 4 →
     (i = 0 ∧ j = 0) ∨ (i = 0 ∧ j = 1) ∨ (i = 1 ∧ j = 1) ∨ (i = 1 ∧ j = 2) ∨ (i = 3 ∧ j = 3) ∨
       (i = 4 ∧ j = 0) := by decide
 
-theorem rc0 : rimC 0 = 0 := by decide
-theorem rc1 : rimC 1 = 5 := by decide
-theorem rc2 : rimC 2 = 2 := by decide
-theorem rc3 : rimC 3 = 6 := by decide
-theorem rc4 : rimC 4 = 4 := by decide
-theorem rs0 : rimC (0 + 1) = 5 := by decide
-theorem rs1 : rimC (1 + 1) = 2 := by decide
-theorem rs2 : rimC (2 + 1) = 6 := by decide
-theorem rs3 : rimC (3 + 1) = 4 := by decide
-theorem rs4 : rimC (4 + 1) = 0 := by decide
+private theorem rc0 : rimC 0 = 0 := by decide
+private theorem rc1 : rimC 1 = 5 := by decide
+private theorem rc2 : rimC 2 = 2 := by decide
+private theorem rc3 : rimC 3 = 6 := by decide
+private theorem rc4 : rimC 4 = 4 := by decide
+private theorem rs0 : rimC (0 + 1) = 5 := by decide
+private theorem rs1 : rimC (1 + 1) = 2 := by decide
+private theorem rs2 : rimC (2 + 1) = 6 := by decide
+private theorem rs3 : rimC (3 + 1) = 4 := by decide
+private theorem rs4 : rimC (4 + 1) = 0 := by decide
 
-theorem lex_cong {a b c a' b' c' : ℝ} (h : LexPos3 a b c) (ha : a = a') (hb : b = b') (hc : c = c') :
+private theorem lex_cong {a b c a' b' c' : ℝ} (h : LexPos3 a b c) (ha : a = a') (hb : b = b') (hc : c = c') :
     LexPos3 a' b' c' := by subst ha hb hc; exact h
 
 /-- Rim `0-5-2-6-4`, base `04` (edge 4->0), corner `6`; lex view `(b, d1, d2)`.
@@ -200,7 +200,7 @@ theorem sc_11 (hp : 0 < p) (hθ0 : 0 < θ) (hθ1 : θ < 1) (hd0 : 0 < d0) (hR0 :
   exact pos_of_mul_pos_right h2 hd0.le
 
 /-- (14): `Q (v + D) <= u (Q - D L + R B0)` on `[0, d0]` -/
-theorem sc_14 (hp : 0 < p) (hθ0 : 0 < θ) (hθ1 : θ < 1) (hd0 : 0 < d0) (hR0 : 0 ≤ R0) (hκ : 0 ≤ κ)
+private theorem sc_14 (hp : 0 < p) (hθ0 : 0 < θ) (hθ1 : θ < 1) (hd0 : 0 < d0) (hR0 : 0 ≤ R0) (hκ : 0 ≤ κ)
     (hv : 0 < v) (hvp : v < p) (hu1 : 1 ≤ u) (hvu : v ≤ u) (hl0 : 0 < lam)
     (eP : P = R0 + θ * (1 - θ)) (eQ : Q = p * d0 * P) (eR : R = v + κ)
     (eB0 : B0 = v * (1 - θ) + κ) (eL : L = v * R0 - κ * θ)
@@ -251,7 +251,7 @@ theorem sc_14 (hp : 0 < p) (hθ0 : 0 < θ) (hθ1 : θ < 1) (hd0 : 0 < d0) (hR0 :
 set_option maxHeartbeats 800000 in
 /-- the three depth gaps at `M` (9)-(12), (14) in scalar form: `z5 - z2 > 0`, `z6 - z5 > 0`, `z4 - z5 > 0`
 (in units of `F4 DD`). -/
-theorem gaps_vu (D5 D4 : ℝ) (hp : 0 < p) (hm : 0 < m) (hκ : 0 ≤ κ) (hκm : κ < m) (hmL : m ≤ lam)
+private theorem gaps_vu (D5 D4 : ℝ) (hp : 0 < p) (hm : 0 < m) (hκ : 0 ≤ κ) (hκm : κ < m) (hmL : m ≤ lam)
     (hθ0 : 0 < θ) (hθ1 : θ < 1) (hd0 : 0 < d0) (hR0 : 0 ≤ R0)
     (hv : 0 < v) (hvp : v < p) (hu1 : 1 ≤ u) (hvu : v ≤ u)
     (hv0 : 0 < v0)
@@ -313,7 +313,7 @@ structure Ctx2 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop
 
 /-! ported from A83 (they use only `N, R, d, χ`) -/
 
-theorem dlt_zero_2 (c : Ctx2 x F s t) : dlt x = 0 := by
+private theorem dlt_zero_2 (c : Ctx2 x F s t) : dlt x = 0 := by
   have h := c.d
   have e : Tie236.Vv x = -WallEdges.Wv x := WallEdges.Vv_eq_neg x
   rw [e] at h
@@ -323,7 +323,7 @@ theorem dlt_zero_2 (c : Ctx2 x F s t) : dlt x = 0 := by
   have : ⟪x 0 - x 2, WallEdges.Wv x⟫ = ⟪x 0, WallEdges.Wv x⟫ - ⟪x 2, WallEdges.Wv x⟫ := inner_sub_left _ _ _
   linarith
 
-theorem PP_pos_2 (c : Ctx2 x F s t) : 0 < PP x := by
+private theorem PP_pos_2 (c : Ctx2 x F s t) : 0 < PP x := by
   have hp0 : 0 < pp x := (Minimality.T24.M4.type24OfFac F).X0_pos (v := 3) (by decide)
   have h1 : pp x ≤ ys F := c.R.1
   rcases (PP_nonneg (x := x)).lt_or_eq with h | h
@@ -333,7 +333,7 @@ theorem PP_pos_2 (c : Ctx2 x F s t) : 0 < PP x := by
     have : ys F = 0 := by unfold ys s3; rw [hJ]; simp
     linarith
 
-theorem kap_lt_2 (c : Ctx2 x F s t) : enKa x < WallEdges.mm x := by
+private theorem kap_lt_2 (c : Ctx2 x F s t) : enKa x < WallEdges.mm x := by
   have W := A54.wd_of A54.psiPos c.N
   have T := Minimality.T24.M4.type24OfFac F
   have hF4 := WallEdges.F4_pos F W.H.hO W.H.hR W.H.hC
@@ -343,7 +343,7 @@ theorem kap_lt_2 (c : Ctx2 x F s t) : enKa x < WallEdges.mm x := by
   by_contra hc; push Not at hc
   nlinarith [mul_nonneg hF4.le (sub_nonneg.2 hc)]
 
-theorem scA_of_2 (c : Ctx2 x F s t) : ScA (sdOf x) := by
+private theorem scA_of_2 (c : Ctx2 x F s t) : ScA (sdOf x) := by
   have W := A54.wd_of A54.psiPos c.N
   have T := Minimality.T24.M4.type24OfFac F
   have hF4 := WallEdges.F4_pos F W.H.hO W.H.hR W.H.hC
@@ -376,27 +376,27 @@ theorem scA_of_2 (c : Ctx2 x F s t) : ScA (sdOf x) := by
     unfold enD0; rw [hdl]; simp only [zero_add, mul_zero, add_zero]
     field_simp
 
-theorem vecM_2 (c : Ctx2 x F s t) : x 4 - x 0 = WallEdges.F4 x • WallEdges.Wv x + (WallEdges.L4 x - 1) • (x 0 - x 2) +
+private theorem vecM_2 (c : Ctx2 x F s t) : x 4 - x 0 = WallEdges.F4 x • WallEdges.Wv x + (WallEdges.L4 x - 1) • (x 0 - x 2) +
     (WallEdges.K4 x - WallEdges.L4 x + 1) • (x 6 - x 2) := by
   have W := A54.wd_of A54.psiPos c.N
   have := WallEdges.id4 F W.H.hO W.H.hR
   rw [show x 4 - x 0 = (x 4 - x 6) + (x 6 - x 2) - (x 0 - x 2) by abel, this]
   module
 
-theorem vec4_2 (c : Ctx2 x F s t) : x 4 - x 2 = WallEdges.F4 x • WallEdges.Wv x + WallEdges.L4 x • (x 0 - x 2) +
+private theorem vec4_2 (c : Ctx2 x F s t) : x 4 - x 2 = WallEdges.F4 x • WallEdges.Wv x + WallEdges.L4 x • (x 0 - x 2) +
     (WallEdges.K4 x - WallEdges.L4 x + 1) • (x 6 - x 2) := by
   have W := A54.wd_of A54.psiPos c.N
   have := WallEdges.id4 F W.H.hO W.H.hR
   rw [show x 4 - x 2 = (x 4 - x 6) + (x 6 - x 2) by abel, this]
   module
 
-theorem vec5_2 (c : Ctx2 x F s t) : x 5 - x 2 = WallEdges.F5 x • WallEdges.Wv x + WallEdges.L5 x • (x 0 - x 2) +
+private theorem vec5_2 (c : Ctx2 x F s t) : x 5 - x 2 = WallEdges.F5 x • WallEdges.Wv x + WallEdges.L5 x • (x 0 - x 2) +
     (0:ℝ) • (x 6 - x 2) := by
   have W := A54.wd_of A54.psiPos c.N
   rw [WallEdges.id3 F W.H.hhp W.H.hwall]; simp
 
 /-- `z5 - z2 = F4 * DD * F5 (Q - D5 L)` at `M`; `z6 - z2 = F4 DD B0`; `z4 - z2 = F4 DD F4 (Q - D4 L + R B0)` -/
-theorem bridge52_2 (c : Ctx2 x F s t) :
+private theorem bridge52_2 (c : Ctx2 x F s t) :
     ⟪x 5 - x 2, x 4 - x 0⟫ = WallEdges.F4 x * DD x * (WallEdges.F5 x * ((sdOf x).Q - (sdOf x).D5 * (sdOf x).L)) := by
   have W := A54.wd_of A54.psiPos c.N
   have hF4 := (WallEdges.F4_pos F W.H.hO W.H.hR W.H.hC).ne'
@@ -408,7 +408,7 @@ theorem bridge52_2 (c : Ctx2 x F s t) :
   field_simp
   ring
 
-theorem bridge62_2 (c : Ctx2 x F s t) :
+private theorem bridge62_2 (c : Ctx2 x F s t) :
     ⟪x 6 - x 2, x 4 - x 0⟫ = WallEdges.F4 x * DD x * (sdOf x).B0 := by
   have W := A54.wd_of A54.psiPos c.N
   have hF4 := (WallEdges.F4_pos F W.H.hO W.H.hR W.H.hC).ne'
@@ -419,7 +419,7 @@ theorem bridge62_2 (c : Ctx2 x F s t) :
   field_simp
   ring
 
-theorem bridge42_2 (c : Ctx2 x F s t) :
+private theorem bridge42_2 (c : Ctx2 x F s t) :
     ⟪x 4 - x 2, x 4 - x 0⟫ = WallEdges.F4 x * DD x *
       (WallEdges.F4 x * ((sdOf x).Q - (sdOf x).D4 * (sdOf x).L + (sdOf x).R * (sdOf x).B0)) := by
   have W := A54.wd_of A54.psiPos c.N
@@ -430,13 +430,13 @@ theorem bridge42_2 (c : Ctx2 x F s t) :
   simp only [sdOf, enV4, enKa, A54.D4, enRR, en_AA F, hc]
   field_simp
   ring
-theorem F5_eq_2 (c : Ctx2 x F s t) : WallEdges.F5 x = 1 / ((sdOf x).u + (sdOf x).D5) := by
+private theorem F5_eq_2 (c : Ctx2 x F s t) : WallEdges.F5 x = 1 / ((sdOf x).u + (sdOf x).D5) := by
   have W := A54.wd_of A54.psiPos c.N
   have hF := (WallEdges.F5_pos F W.H.hhp).ne'
   simp only [sdOf, enU, A54.D5]
   field_simp
   ring
-theorem F4_eq_2 (c : Ctx2 x F s t) : WallEdges.F4 x = 1 / ((sdOf x).v + (sdOf x).D4) := by
+private theorem F4_eq_2 (c : Ctx2 x F s t) : WallEdges.F4 x = 1 / ((sdOf x).v + (sdOf x).D4) := by
   have W := A54.wd_of A54.psiPos c.N
   have hF := (WallEdges.F4_pos F W.H.hO W.H.hR W.H.hC).ne'
   simp only [sdOf, enV4, A54.D4]
@@ -510,7 +510,7 @@ theorem reg2_of (c : Ctx2 x F s t) : Reg2 (sdOf x) := by
     field_simp
     linarith
 
-theorem facings2 (c : Ctx2 x F s t) : 0 < ⟪F.N 6, x 4 - x 0⟫ ∧ 0 < ⟪F.N 8, x 4 - x 0⟫ := by
+private theorem facings2 (c : Ctx2 x F s t) : 0 < ⟪F.N 6, x 4 - x 0⟫ ∧ 0 < ⟪F.N 8, x 4 - x 0⟫ := by
   have hCR := c.N.1
   have hs : 0 < s := hCR.2.2.2.2.1
   have ht1 := c.ht
@@ -524,7 +524,7 @@ theorem facings2 (c : Ctx2 x F s t) : 0 < ⟪F.N 6, x 4 - x 0⟫ ∧ 0 < ⟪F.N 
     nlinarith [mul_nonneg hs.le (neg_nonneg.2 hc), mul_pos (sub_pos.2 ht1) (neg_pos.2 hn)]
   · rw [F.inner_sub, F.zero 8 4 (by decide)]; linarith [F.neg 8 0 (by decide)]
 
-theorem gm_pos83_2 (c : Ctx2 x F s t) : 0 < q83A x * q83B x - q83AB x ^ 2 ∧ 0 < q83A x * q83C x - q83AC x ^ 2 ∧
+private theorem gm_pos83_2 (c : Ctx2 x F s t) : 0 < q83A x * q83B x - q83AB x ^ 2 ∧ 0 < q83A x * q83C x - q83AC x ^ 2 ∧
     q83AB x ≤ 0 ∧ q83AC x ≤ 0 ∧ q83BC x ≤ 0 ∧ 0 < q83A x ∧ 0 < q83B x ∧ 0 < q83C x := by
   have W := A54.wd_of A54.psiPos c.N
   have hO := W.H.hO
@@ -549,7 +549,7 @@ theorem gm_pos83_2 (c : Ctx2 x F s t) : 0 < q83A x * q83B x - q83AB x ^ 2 ∧ 0 
   · exact hO.1
   · exact hO.2.1
   · exact hO.2.2
-theorem gram_data_2 (c : Ctx2 x F s t) :
+private theorem gram_data_2 (c : Ctx2 x F s t) :
     pp x * q83AC x + mm x * q83BC x + hh x * q83C x = pp x * q83AB x + mm x * q83B x + hh x * q83BC x ∧
     pp x * q83A x + mm x * q83AB x + hh x * q83AC x = pp x * q83AB x + mm x * q83B x + hh x * q83BC x ∧
     DD x = q83C x - 2 * q83BC x + q83B x ∧
@@ -611,7 +611,7 @@ theorem gram_data_2 (c : Ctx2 x F s t) :
   · unfold q83A q83AB q83AC q83B q83BC; rw [hWA2, hWB, hcb]
   · rw [hQ]; rw [hWB, hcb] at hQP; unfold q83AB q83B q83BC; linarith [hQP]
   
-theorem sc10_k3_2 (c : Ctx2 x F s t) :
+private theorem sc10_k3_2 (c : Ctx2 x F s t) :
     (sdOf x).m * (sdOf x).u ≤ (sdOf x).p * (sdOf x).d0 * ((sdOf x).R0 + (1 - (sdOf x).θ)) := by
   have W := A54.wd_of A54.psiPos c.N
   have hRup := G10DUWire.notRupert_of_coreRest c.N.1
@@ -662,7 +662,7 @@ theorem sc10_k3_2 (c : Ctx2 x F s t) :
   show mm x * enU x ≤ pp x * enD0 x * (⟪x 0 - x 2, x 0 - x 2⟫ / DD x - th x + (1 - th x))
   apply le_of_mul_le_mul_right _ (by linarith : 0 < 1 + enMu' x)
   linarith [h1, K4]
-theorem sc_q2 (c : Ctx2 x F s t) : QQ x / DD x ≤ enU x * lam x * th x ∧
+private theorem sc_q2 (c : Ctx2 x F s t) : QQ x / DD x ≤ enU x * lam x * th x ∧
     QQ x / DD x ≤ (1 - lam x) * (enV4 x * (1 - th x) + enKa x) := by
   have W := A54.wd_of A54.psiPos c.N
   have hF4 := WallEdges.F4_pos F W.H.hO W.H.hR W.H.hC
@@ -714,7 +714,7 @@ theorem sc_q2 (c : Ctx2 x F s t) : QQ x / DD x ≤ enU x * lam x * th x ∧
       have : 0 < F4 x * DD x * (enKa x + enV4 x * (1 - th x)) := by
         apply mul_pos (mul_pos hF4 hD); nlinarith
       nlinarith [this]
-theorem scD_vec2 (c : Ctx2 x F s t) :
+private theorem scD_vec2 (c : Ctx2 x F s t) :
     ∃ α β : ℝ, 0 < α ∧ 0 < β ∧ Tv x (ys F) = α • (x 4 - x 0) + β • (x 5 - x 0) := by
   have W := A54.wd_of A54.psiPos c.N
   have hF4 := WallEdges.F4_pos F W.H.hO W.H.hR W.H.hC
@@ -793,7 +793,7 @@ theorem scD_vec2 (c : Ctx2 x F s t) :
         (α * (K4 x + 1 - L4 x)) • (x 6 - x 2) := by rw [c1, c2, c3]
     _ = _ := by module
 
-theorem scD_n6_2 (c : Ctx2 x F s t) : 0 < C5 x (ys F) := by
+private theorem scD_n6_2 (c : Ctx2 x F s t) : 0 < C5 x (ys F) := by
   have W := A54.wd_of A54.psiPos c.N
   have hp0 : 0 < pp x := (Minimality.T24.M4.type24OfFac F).X0_pos (v := 3) (by decide)
   have hy0 : 0 < ys F := lt_of_lt_of_le hp0 c.R.1
@@ -818,7 +818,7 @@ theorem scD_n6_2 (c : Ctx2 x F s t) : 0 < C5 x (ys F) := by
       (-⟪F.N 6, x 6 - x 2⟫) * (ys F * (enR0 F (th x) * lam x + lam x / D5 x - th x)) := by ring
   linarith
 
-theorem scD_n8_2 (c : Ctx2 x F s t) : 0 < C4 x (ys F) := by
+private theorem scD_n8_2 (c : Ctx2 x F s t) : 0 < C4 x (ys F) := by
   have W := A54.wd_of A54.psiPos c.N
   have hp0 : 0 < pp x := (Minimality.T24.M4.type24OfFac F).X0_pos (v := 3) (by decide)
   have hy0 : 0 < ys F := lt_of_lt_of_le hp0 c.R.1
@@ -879,17 +879,17 @@ theorem scD_of_2 (c : Ctx2 x F s t) : ScD (sdOf x) := by
 
 /-- (3) `Q <= u λ θ`, `Q <= η B0`, (6) `m u <= p d0 (R0 + σ)`.
 NEEDS: `A83.sc_q`, `sc10_k23` ported (they call `sc6_of`; use `reg2_of`). -/
-theorem sc8q_2 (c : Ctx2 x F s t) : (sdOf x).Q ≤ (sdOf x).u * (sdOf x).lam * (sdOf x).θ ∧
+private theorem sc8q_2 (c : Ctx2 x F s t) : (sdOf x).Q ≤ (sdOf x).u * (sdOf x).lam * (sdOf x).θ ∧
     (sdOf x).Q ≤ (1 - (sdOf x).lam) * (sdOf x).B0 ∧
     (sdOf x).m * (sdOf x).u ≤ (sdOf x).p * (sdOf x).d0 * ((sdOf x).R0 + (1 - (sdOf x).θ)) :=
   ⟨(sc_q2 c).1, (sc_q2 c).2, sc10_k3_2 c⟩
 
 /-- tangent caps (8): `0 < D4, D5 <= d0`.  NEEDS: port of `A83.scD_of` (uses `A82.wallM_facings`, which needs `V > U`;
 the n6/n8 facings at `M` do not: re-derive from the quad relation, as in `wallM_facings`). -/
-theorem scD2 (c : Ctx2 x F s t) : ScD (sdOf x) := scD_of_2 c
+private theorem scD2 (c : Ctx2 x F s t) : ScD (sdOf x) := scD_of_2 c
 
 /-- `a > 1` is `v < p`: `a - 1 = F4 (p - v)`. -/
-theorem v_lt_p (c : Ctx2 x F s t) : (sdOf x).v < (sdOf x).p := by
+private theorem v_lt_p (c : Ctx2 x F s t) : (sdOf x).v < (sdOf x).p := by
   have W := A54.wd_of A54.psiPos c.N
   have hF4 := WallEdges.F4_pos F W.H.hO W.H.hR W.H.hC
   have eV : WallEdges.F4 x * A57.enV4 x = 1 - WallEdges.L4 x := by
@@ -904,7 +904,7 @@ theorem v_lt_p (c : Ctx2 x F s t) : (sdOf x).v < (sdOf x).p := by
   nlinarith [mul_nonneg hF4.le (sub_nonneg.2 hc)]
 
 /-- the three depth gaps at `M`, raw form (`bridge52/62/42` of A83 with `Ctx2`, then `gaps_vu`). -/
-theorem raw_gaps2 (c : Ctx2 x F s t) :
+private theorem raw_gaps2 (c : Ctx2 x F s t) :
     0 < ⟪x 5 - x 2, x 4 - x 0⟫ ∧ ⟪x 5 - x 2, x 4 - x 0⟫ < ⟪x 6 - x 2, x 4 - x 0⟫ ∧
       ⟪x 5 - x 2, x 4 - x 0⟫ < ⟪x 4 - x 2, x 4 - x 0⟫ := by
   have a := scA_of_2 c
@@ -966,7 +966,7 @@ theorem z60_pos2 (c : Ctx2 x F s t) : 0 < ⟪x 6 - x 0, x 4 - x 0⟫ := by
   nlinarith [mul_nonneg hκ0 (mul_nonneg (sub_pos.2 hth1).le hD.le)]
 
 
-theorem lex_dich {a b c : ℝ} (h : ¬ LexPos3 a b c) (h' : ¬ LexPos3 (-a) (-b) (-c)) :
+private theorem lex_dich {a b c : ℝ} (h : ¬ LexPos3 a b c) (h' : ¬ LexPos3 (-a) (-b) (-c)) :
     a = 0 ∧ b = 0 ∧ c = 0 := by
   unfold LexPos3 at h h'
   rcases lt_trichotomy a 0 with ha | ha | ha
@@ -982,13 +982,13 @@ theorem lex_dich {a b c : ℝ} (h : ¬ LexPos3 a b c) (h' : ¬ LexPos3 (-a) (-b)
     · exact absurd (Or.inr ⟨rfl, Or.inl hb⟩) h
   · exact absurd (Or.inl ha) h
 
-theorem n3_self_pos (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 3, F.N 3⟫ := by
+private theorem n3_self_pos (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 3, F.N 3⟫ := by
   have h := n3A_pos F
   refine real_inner_self_pos.2 (fun h0 => ?_)
   rw [h0, inner_zero_left] at h; exact lt_irrefl _ h
 
 /-- `σ = -det3 N3 N M`, its square is positive, and the row property (Gram positivity from facet `2`). -/
-theorem rowdetC (F : S0xFac 9 s0x_S24 x) : ∃ σ : ℝ, σ = -det3 (F.N 3) (x 5 - x 0) (x 4 - x 0) ∧ 0 < σ * σ ∧
+private theorem rowdetC (F : S0xFac 9 s0x_S24 x) : ∃ σ : ℝ, σ = -det3 (F.N 3) (x 5 - x 0) (x 4 - x 0) ∧ 0 < σ * σ ∧
     ∀ (E : ℝ³) (s0 : ℝ), 0 < s0 * (-⟪F.N 3, E⟫) → 0 < σ * s0 * det3 E (x 5 - x 0) (x 4 - x 0) := by
   have hN3N : ⟪F.N 3, x 5 - x 0⟫ = 0 := by
     rw [F.inner_sub, F.zero 3 5 (by decide), F.zero 3 0 (by decide)]; ring
@@ -1017,7 +1017,7 @@ theorem rowdetC (F : S0xFac 9 s0x_S24 x) : ∃ σ : ℝ, σ = -det3 (F.N 3) (x 5
       (Minimality.A50.det_row E (x 5 - x 0) (x 4 - x 0) (F.N 3) hN3N hN3M) hs
 
 /-- strict `V < U`: `n3(x6 - x2) < 0` (else `u = v0 = v = 1` and `p <= y* = 1`, contradicting `v < p`). -/
-theorem vu_strict (c : Ctx2 x F s t) : ⟪F.N 3, x 6 - x 2⟫ < 0 := by
+private theorem vu_strict (c : Ctx2 x F s t) : ⟪F.N 3, x 6 - x 2⟫ < 0 := by
   by_contra hc; push Not at hc
   have he : ⟪F.N 3, x 6 - x 2⟫ = 0 := le_antisymm c.hV hc
   have W := A54.wd_of A54.psiPos c.N
@@ -1053,7 +1053,7 @@ theorem vu_strict (c : Ctx2 x F s t) : ⟪F.N 3, x 6 - x 2⟫ < 0 := by
   have : (sdOf x).p = pp x := rfl
   linarith
 
-theorem fac_lex (c : Ctx2 x F s t) : ∀ t : Fin 9,
+private theorem fac_lex (c : Ctx2 x F s t) : ∀ t : Fin 9,
     LexPos3 (if patC t then ⟪F.N t, x 4 - x 0⟫ else -⟪F.N t, x 4 - x 0⟫)
       (if patC t then ⟪F.N t, x 5 - x 0⟫ else -⟪F.N t, x 5 - x 0⟫)
       (if patC t then ⟪F.N t, F.N 3⟫ else -⟪F.N t, F.N 3⟫) := by
@@ -1111,7 +1111,7 @@ theorem fac_lex (c : Ctx2 x F s t) : ∀ t : Fin 9,
   · rw [ite_eq_left (by decide), ite_eq_left (by decide), ite_eq_left (by decide)]; exact Or.inl h8M
 
 /-- `x4 - x6` is not orthogonal to all of `M, N, n3` (their determinant is nonzero). -/
-theorem trich46 (F : S0xFac 9 s0x_S24 x) :
+private theorem trich46 (F : S0xFac 9 s0x_S24 x) :
     LexPos3 ⟪x 4 - x 6, x 4 - x 0⟫ ⟪x 4 - x 6, x 5 - x 0⟫ ⟪x 4 - x 6, F.N 3⟫ ∨
     LexPos3 ⟪x 6 - x 4, x 4 - x 0⟫ ⟪x 6 - x 4, x 5 - x 0⟫ ⟪x 6 - x 4, F.N 3⟫ := by
   by_contra hcon
@@ -1131,7 +1131,7 @@ theorem trich46 (F : S0xFac 9 s0x_S24 x) :
   exact (H24.SAT.inj_of_fac F).ne (show (4 : Fin 7) ≠ 6 by decide) (sub_eq_zero.1 hz)
 
 /-- determinant rows over base `04` (heights `K6 > K2 > K5 > K0 = K4 = 0`, `V < U < 1`). -/
-theorem dets_case1 (c : Ctx2 x F s t) : ∃ sg : ℝ,
+private theorem dets_case1 (c : Ctx2 x F s t) : ∃ sg : ℝ,
     LexPos3 (-(sg * det3 (x 5 - x 0) (x 0 - x 4) (x 4 - x 0))) (-(sg * det3 (x 5 - x 0) (x 0 - x 4) (x 5 - x 0)))
       (-(sg * det3 (x 5 - x 0) (x 0 - x 4) (F.N 3))) ∧
     LexPos3 (-(sg * det3 (x 2 - x 5) (x 0 - x 4) (x 4 - x 0))) (-(sg * det3 (x 2 - x 5) (x 0 - x 4) (x 5 - x 0)))
@@ -1167,7 +1167,7 @@ theorem dets_case1 (c : Ctx2 x F s t) : ∃ sg : ℝ,
     rw [e2]; have := hrow (x 4 - x 6) (-1) (by rw [nE3]; linarith); linarith
 
 /-- `u > 1 >= v` (strict `V < U` gives `u > 1`). -/
-theorem u_gt_v (c : Ctx2 x F s t) : (sdOf x).v < (sdOf x).u := by
+private theorem u_gt_v (c : Ctx2 x F s t) : (sdOf x).v < (sdOf x).u := by
   have W := A54.wd_of A54.psiPos c.N
   have ha : 0 < ⟪F.N 3, x 0 - x 2⟫ := en_a3 F
   have hom := en_om F
@@ -1183,7 +1183,7 @@ theorem u_gt_v (c : Ctx2 x F s t) : (sdOf x).v < (sdOf x).u := by
   linarith [r.hv0v, r.hv01]
 
 /-- determinant rows over base `26` (heights `K4 > K0 > K5 > 0`; the tilt `kε` of Astra becomes lex level 3). -/
-theorem dets_case2 (c : Ctx2 x F s t) : ∃ sg : ℝ,
+private theorem dets_case2 (c : Ctx2 x F s t) : ∃ sg : ℝ,
     LexPos3 (-(sg * det3 (x 5 - x 0) (x 6 - x 2) (x 4 - x 0))) (-(sg * det3 (x 5 - x 0) (x 6 - x 2) (x 5 - x 0)))
       (-(sg * det3 (x 5 - x 0) (x 6 - x 2) (F.N 3))) ∧
     LexPos3 (-(sg * det3 (x 2 - x 5) (x 6 - x 2) (x 4 - x 0))) (-(sg * det3 (x 2 - x 5) (x 6 - x 2) (x 5 - x 0)))
@@ -1270,7 +1270,7 @@ theorem dets_case2 (c : Ctx2 x F s t) : ∃ sg : ℝ,
     rw [k4]; nlinarith [mul_pos hDl0 Q0]
 
 /-- first-component depth facts at `M` assembled from `raw_gaps2`, `z_rim2`, `|M|^2 > 0`. -/
-theorem depth_first (c : Ctx2 x F s t) :
+private theorem depth_first (c : Ctx2 x F s t) :
     0 < ⟪x 6 - x 2, x 4 - x 0⟫ ∧ 0 < ⟪x 6 - x 5, x 4 - x 0⟫ ∧ 0 < ⟪x 6 - x 0, x 4 - x 0⟫ ∧
     0 < ⟪x 4 - x 2, x 4 - x 0⟫ - ⟪x 5 - x 2, x 4 - x 0⟫ ∧ 0 < ⟪x 4 - x 5, x 4 - x 0⟫ ∧
     0 < ⟪x 4 - x 0, x 4 - x 0⟫ ∧ 0 < ⟪x 4 - x 2, x 4 - x 0⟫ := by

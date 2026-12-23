@@ -34,7 +34,7 @@ variable {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
 /-! ### 1. the raw M gaps for `p < η v` -/
 
 set_option maxHeartbeats 1600000 in
-theorem raw_gaps_114m (c : W3 x F s t) (hp : (sdOf x).p < (1 - (sdOf x).lam) * (sdOf x).v)
+private theorem raw_gaps_114m (c : W3 x F s t) (hp : (sdOf x).p < (1 - (sdOf x).lam) * (sdOf x).v)
     (h10 : (sdOf x).m ≤ (sdOf x).D4 → (sdOf x).p * (sdOf x).d0 * (1 - (sdOf x).θ) -
       (sdOf x).u * ((sdOf x).lam - (sdOf x).m) ≤ (sdOf x).p * (sdOf x).D5) :
     0 < ⟪x 5 - x 2, x 4 - x 0⟫ ∧ ⟪x 5 - x 2, x 4 - x 0⟫ < ⟪x 6 - x 2, x 4 - x 0⟫ ∧
@@ -70,7 +70,7 @@ theorem raw_gaps_114m (c : W3 x F s t) (hp : (sdOf x).p < (1 - (sdOf x).lam) * (
 
 /-! ### 2. `R0 > 0`, `k <= j`, the secondary level `C` -/
 
-theorem R0pos_114n (c : W3 x F s t) (hp : (sdOf x).p < (1 - (sdOf x).lam) * (sdOf x).v) :
+private theorem R0pos_114n (c : W3 x F s t) (hp : (sdOf x).p < (1 - (sdOf x).lam) * (sdOf x).v) :
     0 < (sdOf x).R0 := by
   have c2 := ctx2b_of_w3_101b c
   have a := scA_of_2_101b c2
@@ -103,7 +103,7 @@ theorem kj_114n (c : W3 x F s t)
   nlinarith [mul_pos hZ (sub_pos.2 hc)]
 
 /-- `<x5 - x0, C> > 0` when `k <= j` -/
-theorem sec5_114n (c : Ctx2b101b x F s t) (hkj : -q83BC x / DD x ≤ -q83AC x / DD x) :
+private theorem sec5_114n (c : Ctx2b101b x F s t) (hkj : -q83BC x / DD x ≤ -q83AC x / DD x) :
     0 < ⟪x 5 - x 0, x 6 - x 1⟫ := by
   have G := gf_of_ctx c
   have b := reg2_of_101b c
@@ -148,7 +148,7 @@ theorem l05_of_114n (c : Ctx2b101b x F s t) (T : ℝ³) (h0 : ⟪x 0 - x 1, T⟫
 
 /-! ### 3. strict `z5 > z0` for `D > 0` -/
 
-theorem rowP_z5s {g i j k X Y p m h Q : ℝ} (G : GF g i j k X Y p m h Q) {θ H R0 d u : ℝ} (hθ0 : 0 < θ)
+private theorem rowP_z5s {g i j k X Y p m h Q : ℝ} (G : GF g i j k X Y p m h Q) {θ H R0 d u : ℝ} (hθ0 : 0 < θ)
     (hθ : θ = i - j + k + X) (hH : H = g + 2 * i + X) (hR0 : R0 = H - θ)
     (hd : Q = p * d * (R0 + θ * (1 - θ))) (hd0 : 0 < d) (hR00 : 0 < R0)
     (hD : 0 < h * (1 - θ) - p * R0) (hk3 : m * u ≤ p * d * (R0 + (1 - θ))) :
@@ -222,7 +222,7 @@ theorem rowsP_strict_114n (c : W3 x F s t) (hp : (sdOf x).p < (1 - (sdOf x).lam)
 
 /-! ### 4. facet 6 incidences and (10) from (13) -/
 
-theorem inc6_114n (F : S0xFac 9 s0x_S24 x) (v : Fin 7) (hv : v = 3 ∨ v = 5) :
+private theorem inc6_114n (F : S0xFac 9 s0x_S24 x) (v : Fin 7) (hv : v = 3 ∨ v = 5) :
     oblX0 x v * ⟪F.N 6, x 0 - x 1⟫ + (oblX2 x v - 1) * ⟪F.N 6, x 2 - x 1⟫ +
       oblX6 x v * ⟪F.N 6, x 6 - x 1⟫ = 0 := by
   have T := Minimality.T24.M4.type24OfFac F
@@ -241,7 +241,7 @@ theorem inc6_114n (F : S0xFac 9 s0x_S24 x) (v : Fin 7) (hv : v = 3 ∨ v = 5) :
 
 set_option maxHeartbeats 1600000 in
 /-- (10) from the rows: the common core, for any `ξ` and view `T = pA + (h + mξ)C` -/
-theorem h10_core (c : W3 x F s t) (hV : 0 < Minimality.A101.V3 x F)
+private theorem h10_core (c : W3 x F s t) (hV : 0 < Minimality.A101.V3 x F)
     (hD4 : (sdOf x).m ≤ (sdOf x).D4) (ξ : ℝ) (hξ0 : 0 ≤ ξ) (hξ1 : ξ < 1)
     (hmp : (sdOf x).d0 * (1 - th x) ≤ mm x * (1 - ξ))
     (T : ℝ³) (hT : T = pp x • (x 0 - x 1) + (0:ℝ) • (x 2 - x 1) + (hh x + mm x * ξ) • (x 6 - x 1))
@@ -340,7 +340,7 @@ theorem h10_114n (c : W3 x F s t) (hp : (sdOf x).p < (1 - (sdOf x).lam) * (sdOf 
 
 /-! ### 5. the split -/
 
-theorem M_gaps_114n (c : W3 x F s t) (hp : (sdOf x).p < (1 - (sdOf x).lam) * (sdOf x).v) :
+private theorem M_gaps_114n (c : W3 x F s t) (hp : (sdOf x).p < (1 - (sdOf x).lam) * (sdOf x).v) :
     zM x 2 < zM x 5 ∧ zM x 5 < zM x 6 ∧ zM x 5 < zM x 4 ∧ zM x 5 < zM x 3 := by
   have c2 := ctx2b_of_w3_101b c
   obtain ⟨g1, g2, g3⟩ := raw_gaps_114m c hp (h10_114n c hp)

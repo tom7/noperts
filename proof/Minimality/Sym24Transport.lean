@@ -54,7 +54,7 @@ theorem isRupert_of_comp_pi24 {x : Fin 7 → ℝ³} (h : IsRupert (univ.image (x
   rwa [Minimality.CaseC18.isRupert_image_comp_perm] at h
 
 /-- Generic transport of `FaceChordView` along a relabelling of vertices and facets. -/
-theorem faceChordView_transport {N nf : ℕ} {S S' : Fin nf → Finset (Fin N)} {x : Fin N → ℝ³}
+private theorem faceChordView_transport {N nf : ℕ} {S S' : Fin nf → Finset (Fin N)} {x : Fin N → ℝ³}
     (π : Equiv.Perm (Fin N)) (σ : Equiv.Perm (Fin nf))
     {F : S0xFac nf S x} {F' : S0xFac nf S' (x ∘ π)}
     (hN : ∀ t, F'.N t = F.N (σ t)) (hf : ∀ t, F'.f t = F.f (σ t))

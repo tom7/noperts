@@ -137,7 +137,7 @@ theorem eq_nfP_cramer {o E₁ E₂ E₃ : ℝ³} (hD : det3 E₁ E₂ E₃ ≠ 0
   rw [add_assoc, add_assoc, ← add_assoc (_ • E₁), ← this]; abel
 
 /-- An affine function at a point given in the frame `x 3; x 0 − x 3, x 5 − x 3, x 6 − x 3`. -/
-theorem face_nf {x : Fin 7 → ℝ³} {S : Finset (Fin 7)} (F : Face16 x S) {v : ℝ³} {α β γ : ℝ}
+private theorem face_nf {x : Fin 7 → ℝ³} {S : Finset (Fin 7)} (F : Face16 x S) {v : ℝ³} {α β γ : ℝ}
     (h : v = nfP (x 3) (x 0 - x 3) (x 5 - x 3) (x 6 - x 3) α β γ) :
     F.f v = F.f (x 3) + α * (F.f (x 0) - F.f (x 3)) + β * (F.f (x 5) - F.f (x 3)) +
       γ * (F.f (x 6) - F.f (x 3)) := by

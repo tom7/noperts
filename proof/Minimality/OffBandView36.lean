@@ -61,7 +61,7 @@ def cp552 : ZMod 5 → Fin 5 := ![0, 2, 4, 1, 3]
 
 def idx552 : Fin 5 → Fin 7 := ![0, 2, 4, 5, 6]
 
-theorem cLink3_eq : ∀ i, cLink3 i = idx552 (cp552 i) := by decide
+private theorem cLink3_eq : ∀ i, cLink3 i = idx552 (cp552 i) := by decide
 
 /-- No weak alternating quadruple in the rim order of the ranks. -/
 def NoViol (r : Fin 5 → Fin 5) : Prop :=
@@ -80,7 +80,7 @@ theorem fin_cover : ∀ r : Fin 5 → Fin 5,
     NoViol r ∨ (r 2 < r 1 ∧ r 1 < r 4) ∨ (r 3 < r 4 ∧ r 4 < r 1) := by
   decide +kernel
 
-theorem robUni_of_noViol (x : Fin 7 → ℝ³) (b d1 d2 : ℝ³)
+private theorem robUni_of_noViol (x : Fin 7 → ℝ³) (b d1 d2 : ℝ³)
     (h : NoViol (rk552 (fun i => ⟪x (idx552 i), b⟫))) :
     Minimality.LexCell.RobUniLex
       (fun i : ZMod 5 => (⟪x (cLink3 i), b⟫, ⟪x (cLink3 i), d1⟫, ⟪x (cLink3 i), d2⟫)) := by
@@ -149,7 +149,7 @@ theorem lexAny_view36 (hC : 0 < ⟪F.N 2, x 6 - x 3⟫)
         linarith
 
 /-- Pair `(3, 2)` at `u = x 6 - x 3`: `z5, z0, z4 < z6 < z2` (`z6` separates `{2} | {5, 0, 4}`). -/
-theorem isRupert_view36_pat2 (hC : 0 < ⟪F.N 2, x 6 - x 3⟫)
+private theorem isRupert_view36_pat2 (hC : 0 < ⟪F.N 2, x 6 - x 3⟫)
     (hpp : ParPairAt (fun i => x (cLink3 i)) (x 6 - x 3) 3 2)
     (hz5 : ⟪x 5, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫)
     (hz0 : ⟪x 0, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫)

@@ -67,7 +67,7 @@ noncomputable def ptC (j : Fin 7) : C3 := ⟨F.cx j, F.cy j, F.cz j⟩
 
 end Frame09
 
-lemma affineIndependent_of_pair {a b c : ℝ³}
+private lemma affineIndependent_of_pair {a b c : ℝ³}
     (h : ∀ s t : ℝ, s • (b - a) + t • (c - a) = 0 → s = 0 ∧ t = 0) :
     AffineIndependent ℝ ![a, b, c] := by
   rw [affineIndependent_iff_not_collinear_set]
@@ -125,7 +125,7 @@ noncomputable def GG (a b : C3) : ℝ := Gf F.a11 F.a12 F.a22 F.gg a b
 noncomputable def basis : Module.Basis (Fin 3) ℝ ℝ³ :=
   basisOfLinearIndependentOfCardEqFinrank F.indep (by simp)
 
-lemma basis_apply (i : Fin 3) : F.basis i = ![F.u1, F.u2, F.e] i := by
+private lemma basis_apply (i : Fin 3) : F.basis i = ![F.u1, F.u2, F.e] i := by
   simp [basis]
 
 lemma inner_frame (a b c a' b' c' : ℝ) :
@@ -330,7 +330,7 @@ noncomputable def toFrame7 : CaseC18.Frame7 x where
 `a₁ cx + a₂ cy + a₃ cz = c₀` (frame coordinates), contains three points of independent
 directions, and along the view `u₀ = p u₁ + q u₂ + r e` (with `a₁ p + a₂ q + a₃ r ≠ 0`)
 every other point of the set reaches a point of `W` with positive weights. -/
-theorem rupert_crossing (hx : Function.Injective x) (I : Finset (Fin 7)) (j0 j1 j2 : Fin 7)
+private theorem rupert_crossing (hx : Function.Injective x) (I : Finset (Fin 7)) (j0 j1 j2 : Fin 7)
     (h0 : j0 ∈ I) (h1 : j1 ∈ I) (h2 : j2 ∈ I)
     (hind : ∀ s t : ℝ,
       s * (F.cx j1 - F.cx j0) + t * (F.cx j2 - F.cx j0) = 0 →
@@ -384,7 +384,7 @@ lemma weights_core {tp tm hp hm X Z u0 l0 : ℝ} (htp : 0 < tp) (htp1 : tp < 1) 
 def InQuad1 (S : Shape09) (X Z : ℝ) : Prop :=
   Z < S.ap * X ∧ Z < S.bp * (1 - X) ∧ -Z < S.am * X ∧ -Z < S.bm * (1 - X)
 
-lemma quad1_weights (S : Shape09) {X Z : ℝ} (h : InQuad1 S X Z) :
+private lemma quad1_weights (S : Shape09) {X Z : ℝ} (h : InQuad1 S X Z) :
     ∃ m0 m1 m3 m4 : ℝ, 0 < m0 ∧ 0 < m1 ∧ 0 < m3 ∧ 0 < m4 ∧ m0 + m1 + m3 + m4 = 1 ∧
       m3 + S.tp * m1 + S.tm * m4 = X ∧ S.hp * m1 - S.hm * m4 = Z := by
   obtain ⟨h1, h2, h3, h4⟩ := h
@@ -431,7 +431,7 @@ lemma quad1_weights (S : Shape09) {X Z : ℝ} (h : InQuad1 S X Z) :
 def InQuadL (S : Shape09) (X Y : ℝ) : Prop :=
   0 < X ∧ 0 < Y ∧ X + Y < 1 ∧ 1 < X / S.tm + Y / S.sm
 
-lemma quadL_weights (S : Shape09) {X Y : ℝ} (h : InQuadL S X Y) :
+private lemma quadL_weights (S : Shape09) {X Y : ℝ} (h : InQuadL S X Y) :
     ∃ m3 m4 m5 m6 : ℝ, 0 < m3 ∧ 0 < m4 ∧ 0 < m5 ∧ 0 < m6 ∧ m3 + m4 + m5 + m6 = 1 ∧
       m3 + S.tm * m4 = X ∧ m5 + S.sm * m6 = Y := by
   obtain ⟨hX, hY, hs, hq⟩ := h
@@ -473,7 +473,7 @@ namespace Shape09
 variable (S : Shape09)
 
 /-- 27.17's proof: from the four inequalities, the views `u₀ = -α u₁ + u₂ - γ e`. -/
-theorem exists_view_of_T5F1 (hT : S.T5F1) :
+private theorem exists_view_of_T5F1 (hT : S.T5F1) :
     ∃ α γ : ℝ, InQuad1 S α γ ∧ InQuad1 S (S.sp * α) (S.kp + S.sp * γ) ∧
       InQuad1 S (S.sm * α) (-S.km + S.sm * γ) := by
   obtain ⟨α, hα1, hα2, hα3, hα4⟩ := hT
@@ -528,14 +528,14 @@ theorem exists_view_of_T5F1 (hT : S.T5F1) :
   · have := mul_lt_mul_of_pos_left l1 hsm; linarith
   · have := mul_lt_mul_of_pos_left l3 hsm; linarith
 
-lemma f1_eq : S.f1 = S.hp + S.bm * (1 - S.tp) := by
+private lemma f1_eq : S.f1 = S.hp + S.bm * (1 - S.tp) := by
   unfold f1; have := S.bp_mul; linarith
 
-lemma f2_eq : S.f2 = S.kp + S.bm * (1 - S.sp) := by
+private lemma f2_eq : S.f2 = S.kp + S.bm * (1 - S.sp) := by
   unfold f2; have := S.dp_mul; linarith
 
 /-- 27.57's inequalities: the views `u₀ = w₁ u₁ + w₂ u₂ + (b-(w₁ + w₂) - 1) e`. -/
-theorem exists_view_of_Q3456 (hQ : S.Q3456) :
+private theorem exists_view_of_Q3456 (hQ : S.Q3456) :
     ∃ w1 w2 : ℝ, InQuadL S (S.bm * w1) (S.bm * w2) ∧
       InQuadL S (S.tp + S.f1 * w1) (S.f1 * w2) ∧ InQuadL S (S.f2 * w1) (S.sp + S.f2 * w2) := by
   obtain ⟨w1, w2, hw1, hw2, hM, hN⟩ := hQ
@@ -574,7 +574,7 @@ end Shape09
 namespace Frame09
 variable {x : Fin 7 → ℝ³} (F : Frame09 x)
 
-lemma cross_F1 (i : Fin 7) {τ p q r X Z : ℝ} (hq : F.cy i + τ * q = 0)
+private lemma cross_F1 (i : Fin 7) {τ p q r X Z : ℝ} (hq : F.cy i + τ * q = 0)
     (hX : F.cx i + τ * p = X) (hZ : F.cz i + τ * r = Z) (hin : InQuad1 F.S X Z) :
     ∃ (τ : ℝ) (m : Fin 7 → ℝ), (∀ j ∈ ({0, 1, 3, 4} : Finset (Fin 7)), 0 < m j) ∧
       ∑ j ∈ ({0, 1, 3, 4} : Finset (Fin 7)), m j = 1 ∧
@@ -593,7 +593,7 @@ lemma cross_F1 (i : Fin 7) {τ p q r X Z : ℝ} (hq : F.cy i + τ * q = 0)
 
 /-- **Theorem 5 with `W = F1`, from a view** `u₀ = -α u₁ + u₂ - γ e` (27.17's proof): the three
 points `x 5, x 2, x 6` land in the open quad of `F1`. -/
-theorem rupert_of_F1_view (hx : Function.Injective x) (α γ : ℝ)
+private theorem rupert_of_F1_view (hx : Function.Injective x) (α γ : ℝ)
     (h5 : InQuad1 F.S α γ) (h2 : InQuad1 F.S (F.S.sp * α) (F.S.kp + F.S.sp * γ))
     (h6 : InQuad1 F.S (F.S.sm * α) (-F.S.km + F.S.sm * γ)) :
     IsRupert (Finset.univ.image x) := by
@@ -618,7 +618,7 @@ theorem rupert_of_F1_view (hx : Function.Injective x) (α γ : ℝ)
     · exact F.cross_F1 6 (τ := -F.S.sm) (by simp [cy]) (by simp [cx]) (by simp [cz]) h6
 
 /-- **Theorem 5 with `W` the lower quad `3456`** (27.57), the cross lemma. -/
-lemma cross_L (i : Fin 7) {τ p q r X Y : ℝ} (hX : F.cx i + τ * p = X)
+private lemma cross_L (i : Fin 7) {τ p q r X Y : ℝ} (hX : F.cx i + τ * p = X)
     (hY : F.cy i + τ * q = Y) (hZ : F.cz i + τ * r = -F.S.bm * (1 - X - Y))
     (hin : InQuadL F.S X Y) :
     ∃ (τ : ℝ) (m : Fin 7 → ℝ), (∀ j ∈ ({3, 4, 5, 6} : Finset (Fin 7)), 0 < m j) ∧
@@ -640,7 +640,7 @@ lemma cross_L (i : Fin 7) {τ p q r X Y : ℝ} (hX : F.cx i + τ * p = X)
     rw [← h1, h2]
     linear_combination (-F.S.bm) * hs + F.S.bm * hxx + F.S.bm * hyy
 
-theorem rupert_of_lower_view (hx : Function.Injective x) (w1 w2 : ℝ)
+private theorem rupert_of_lower_view (hx : Function.Injective x) (w1 w2 : ℝ)
     (h0 : InQuadL F.S (F.S.bm * w1) (F.S.bm * w2))
     (h1 : InQuadL F.S (F.S.tp + F.S.f1 * w1) (F.S.f1 * w2))
     (h2 : InQuadL F.S (F.S.f2 * w1) (F.S.sp + F.S.f2 * w2)) :

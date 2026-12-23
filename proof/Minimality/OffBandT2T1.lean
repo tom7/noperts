@@ -34,7 +34,7 @@ macro "mexp1" : tactic => `(tactic| (
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_succ, Matrix.cons_val,
     Matrix.head_cons, Fin.succ_zero_eq_one, Fin.succ_one_eq_two]))
 
-theorem mOf_t1 (a b c d e f s : ℝ) :
+private theorem mOf_t1 (a b c d e f s : ℝ) :
     mOf (t2S9 (shT1 a b c d e f s)) (t2R9 (shT1 a b c d e f s)) (lamT1 c e f s) =
       fun k => -muT1 e f s * cfG ![a - 1, b, c] ![a - 1, b, c] k := by
   funext k
@@ -46,11 +46,11 @@ theorem mOf_t1 (a b c d e f s : ℝ) :
   · mexp1; ring
   · mexp1; ring
 
-theorem gam_t1 (a b c d e f s : ℝ) :
+private theorem gam_t1 (a b c d e f s : ℝ) :
     gam (shT1 a b c d e f s) = -s * c * Xf a b c d e f := by
   simp only [gam, shT1, Xf]; ring
 
-theorem certOK9_t1 (a b c d e f s : ℝ) (hs : 1 < s) (hb : 0 < b) (hc : 0 < c) (he : 0 < e)
+private theorem certOK9_t1 (a b c d e f s : ℝ) (hs : 1 < s) (hb : 0 < b) (hc : 0 < c) (he : 0 < e)
     (hf : 0 < f) (hX : 0 ≤ Xf a b c d e f) : CertOK9 (shT1 a b c d e f s) (lamT1 c e f s) := by
   have hs1 : 0 < s - 1 := by linarith
   have hse : 0 < s + e - 1 := by linarith

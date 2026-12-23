@@ -26,43 +26,43 @@ variable {x : Fin 7 → ℝ³}
 
 def k0wl_L54 : Fin 3 → Lev := ![.pair 5 4, .pair 0 1, .pair 3 2]
 
-theorem k0wl_ok54A_1 : viewOK k0wl_L54 k0tl_c01234 {0, 2, 3, 6} {1, 4, 5, 7, 8} [(0, 0, .pos), (1, 0, .neg), (5, 0, .neg), (7, 0, .neg)]
+private theorem k0wl_ok54A_1 : viewOK k0wl_L54 k0tl_c01234 {0, 2, 3, 6} {1, 4, 5, 7, 8} [(0, 0, .pos), (1, 0, .neg), (5, 0, .neg), (7, 0, .neg)]
     [[(1, 0, 0, .pos)], [(2, 1, 0, .pos)], [(3, 2, 0, .pos)], [(4, 3, 0, .neg)], [(0, 4, 0, .pos)]] []
     [] = true := by decide
 
-theorem k0wl_ok54A_1p : viewOK k0wl_L54 k0tl_c01234 {0, 2, 3, 6} {1, 4, 5, 7, 8} [(0, 0, .pos), (1, 0, .neg), (5, 0, .neg), (7, 0, .neg)]
+private theorem k0wl_ok54A_1p : viewOK k0wl_L54 k0tl_c01234 {0, 2, 3, 6} {1, 4, 5, 7, 8} [(0, 0, .pos), (1, 0, .neg), (5, 0, .neg), (7, 0, .neg)]
     [[(1, 0, 0, .pos)], [(2, 1, 0, .pos)], [(3, 2, 0, .zero)], [(3, 2, 1, .pos)], [(4, 3, 0, .neg)], [(0, 4, 0, .pos)]] []
     [] = true := by decide
 
-theorem k0wl_ok54A_1n : viewOK k0wl_L54 k0tl_c01234 {0, 2, 3, 6} {1, 4, 5, 7, 8} [(0, 0, .pos), (1, 0, .neg), (5, 0, .neg), (7, 0, .neg)]
+private theorem k0wl_ok54A_1n : viewOK k0wl_L54 k0tl_c01234 {0, 2, 3, 6} {1, 4, 5, 7, 8} [(0, 0, .pos), (1, 0, .neg), (5, 0, .neg), (7, 0, .neg)]
     [[(1, 0, 0, .pos)], [(2, 1, 0, .pos)], [(3, 2, 0, .zero)], [(3, 2, 1, .neg)], [(4, 3, 0, .neg)], [(0, 4, 0, .pos)]] []
     [] = true := by decide
 
-theorem k0wl_ok54A_10 : viewOK k0wl_L54 k0tl_c01234 {0, 2, 3, 6} {1, 4, 5, 7, 8} [(0, 0, .pos), (1, 0, .neg), (5, 0, .neg), (7, 0, .neg)]
+private theorem k0wl_ok54A_10 : viewOK k0wl_L54 k0tl_c01234 {0, 2, 3, 6} {1, 4, 5, 7, 8} [(0, 0, .pos), (1, 0, .neg), (5, 0, .neg), (7, 0, .neg)]
     [[(1, 0, 0, .pos)], [(2, 1, 0, .pos)], [(3, 2, 0, .zero)], [(3, 2, 1, .zero)], [(4, 3, 0, .neg)], [(0, 4, 0, .pos)]] []
     [] = true := by decide
 
-theorem k0wl_ok54A_2 : viewOK k0wl_L54 k0tl_c01234 {0, 2, 3, 6} {1, 4, 5, 7, 8} [(0, 0, .pos), (1, 0, .neg), (5, 0, .neg), (7, 0, .neg)]
+private theorem k0wl_ok54A_2 : viewOK k0wl_L54 k0tl_c01234 {0, 2, 3, 6} {1, 4, 5, 7, 8} [(0, 0, .pos), (1, 0, .neg), (5, 0, .neg), (7, 0, .neg)]
     [[(1, 0, 0, .pos)], [(3, 2, 0, .neg)], [(4, 3, 0, .neg)], [(0, 4, 0, .pos)]] []
     [] = true := by decide
 
-theorem k0wl_ok54B_1 : viewOK k0wl_L54 k0tl_c01234 {0, 2, 3, 6} {1, 4, 5, 7, 8} [(0, 0, .pos), (1, 0, .neg), (5, 0, .zero), (7, 0, .zero), (7, 1, .neg)]
+private theorem k0wl_ok54B_1 : viewOK k0wl_L54 k0tl_c01234 {0, 2, 3, 6} {1, 4, 5, 7, 8} [(0, 0, .pos), (1, 0, .neg), (5, 0, .zero), (7, 0, .zero), (7, 1, .neg)]
     [[(1, 0, 0, .pos)], [(2, 1, 0, .pos)], [(3, 2, 0, .pos)], [(4, 3, 0, .neg)], [(0, 4, 0, .pos)]] []
     [] = true := by decide
 
-theorem k0wl_ok54B_1p : viewOK k0wl_L54 k0tl_c01234 {0, 2, 3, 6} {1, 4, 5, 7, 8} [(0, 0, .pos), (1, 0, .neg), (5, 0, .zero), (7, 0, .zero), (7, 1, .neg)]
+private theorem k0wl_ok54B_1p : viewOK k0wl_L54 k0tl_c01234 {0, 2, 3, 6} {1, 4, 5, 7, 8} [(0, 0, .pos), (1, 0, .neg), (5, 0, .zero), (7, 0, .zero), (7, 1, .neg)]
     [[(1, 0, 0, .pos)], [(2, 1, 0, .pos)], [(3, 2, 0, .zero)], [(3, 2, 1, .pos)], [(4, 3, 0, .neg)], [(0, 4, 0, .pos)]] []
     [] = true := by decide
 
-theorem k0wl_ok54B_1n : viewOK k0wl_L54 k0tl_c01234 {0, 2, 3, 6} {1, 4, 5, 7, 8} [(0, 0, .pos), (1, 0, .neg), (5, 0, .zero), (7, 0, .zero), (7, 1, .neg)]
+private theorem k0wl_ok54B_1n : viewOK k0wl_L54 k0tl_c01234 {0, 2, 3, 6} {1, 4, 5, 7, 8} [(0, 0, .pos), (1, 0, .neg), (5, 0, .zero), (7, 0, .zero), (7, 1, .neg)]
     [[(1, 0, 0, .pos)], [(2, 1, 0, .pos)], [(3, 2, 0, .zero)], [(3, 2, 1, .neg)], [(4, 3, 0, .neg)], [(0, 4, 0, .pos)]] []
     [] = true := by decide
 
-theorem k0wl_ok54B_10 : viewOK k0wl_L54 k0tl_c01234 {0, 2, 3, 6} {1, 4, 5, 7, 8} [(0, 0, .pos), (1, 0, .neg), (5, 0, .zero), (7, 0, .zero), (7, 1, .neg)]
+private theorem k0wl_ok54B_10 : viewOK k0wl_L54 k0tl_c01234 {0, 2, 3, 6} {1, 4, 5, 7, 8} [(0, 0, .pos), (1, 0, .neg), (5, 0, .zero), (7, 0, .zero), (7, 1, .neg)]
     [[(1, 0, 0, .pos)], [(2, 1, 0, .pos)], [(3, 2, 0, .zero)], [(3, 2, 1, .zero)], [(4, 3, 0, .neg)], [(0, 4, 0, .pos)]] []
     [] = true := by decide
 
-theorem k0wl_ok54B_2 : viewOK k0wl_L54 k0tl_c01234 {0, 2, 3, 6} {1, 4, 5, 7, 8} [(0, 0, .pos), (1, 0, .neg), (5, 0, .zero), (7, 0, .zero), (7, 1, .neg)]
+private theorem k0wl_ok54B_2 : viewOK k0wl_L54 k0tl_c01234 {0, 2, 3, 6} {1, 4, 5, 7, 8} [(0, 0, .pos), (1, 0, .neg), (5, 0, .zero), (7, 0, .zero), (7, 1, .neg)]
     [[(1, 0, 0, .pos)], [(3, 2, 0, .neg)], [(4, 3, 0, .neg)], [(0, 4, 0, .pos)]] []
     [] = true := by decide
 
@@ -118,7 +118,7 @@ theorem lexAny_of_e54g1 (F : S0xFac 9 s0x_S24 x) (h5 : ⟪F.N 5, x 5 - x 4⟫ = 
 
 /-! e32b0: e32b with facet 1 tied at level 0 (level 1 `x0 - x2` is positive by membership). -/
 
-theorem k0Q2_cornC (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x) (a1 b1 c1 a2 b2 g p q : ℝ)
+private theorem k0Q2_cornC (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x) (a1 b1 c1 a2 b2 g p q : ℝ)
     (hx1 : x 1 - x 4 = a1 • (x 0 - x 4) + b1 • (x 3 - x 4) + c1 • (x 6 - x 4))
     (hx2 : x 2 - x 4 = a2 • (x 0 - x 4) + b2 • (x 3 - x 4) + g • (x 6 - x 4))
     (hx5 : x 5 - x 4 = p • (x 0 - x 4) + q • (x 3 - x 4))

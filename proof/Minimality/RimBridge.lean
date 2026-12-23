@@ -11,14 +11,14 @@ open scoped RealInnerProductSpace
 open Minimality Minimality.H21 Minimality.Circle012Lex
 
 /-- Binet-Cauchy: `det3 (n x m) y w = <n,y><m,w> - <n,w><m,y>`. -/
-theorem det3_cross_left (n m y w : ℝ³) :
+private theorem det3_cross_left (n m y w : ℝ³) :
     det3 (cross n m) y w = ⟪n, y⟫ * ⟪m, w⟫ - ⟪n, w⟫ * ⟪m, y⟫ := by
   simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
-theorem inner_cross_self_pos {n m : ℝ³} (hc : cross n m ≠ 0) : 0 < ⟪cross n m, cross n m⟫ :=
+private theorem inner_cross_self_pos {n m : ℝ³} (hc : cross n m ≠ 0) : 0 < ⟪cross n m, cross n m⟫ :=
   real_inner_self_pos.mpr hc
 
-theorem key_real (n0 n1 n2 m0 m1 m2 d0 d1 d2 : ℝ) (hn : d0 * n0 + d1 * n1 + d2 * n2 = 0)
+private theorem key_real (n0 n1 n2 m0 m1 m2 d0 d1 d2 : ℝ) (hn : d0 * n0 + d1 * n1 + d2 * n2 = 0)
     (hm : d0 * m0 + d1 * m1 + d2 * m2 = 0) :
     ((n1 * m2 - n2 * m1) ^ 2 + (n2 * m0 - n0 * m2) ^ 2 + (n0 * m1 - n1 * m0) ^ 2) * d0 =
       (d0 * (n1 * m2 - n2 * m1) + d1 * (n2 * m0 - n0 * m2) + d2 * (n0 * m1 - n1 * m0)) *
@@ -54,10 +54,10 @@ theorem exists_smul_cross {n m d : ℝ³} (hc : cross n m ≠ 0) (hn : ⟪d, n�
   · simp only [Fin.reduceFinMk, PiLp.smul_apply, smul_eq_mul, e2]
     rw [div_mul_eq_mul_div, eq_div_iff hcc]; linarith [h2]
 
-theorem rb_det3_smul_left (l : ℝ) (a b c : ℝ³) : det3 (l • a) b c = l * det3 a b c := by
+private theorem rb_det3_smul_left (l : ℝ) (a b c : ℝ³) : det3 (l • a) b c = l * det3 a b c := by
   simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
-theorem rb_inner_cross_self_eq (n m : ℝ³) :
+private theorem rb_inner_cross_self_eq (n m : ℝ³) :
     ⟪cross n m, cross n m⟫ = det3 (cross n m) n m := by
   rw [det3_cross_left]
   simp only [PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial, cross,

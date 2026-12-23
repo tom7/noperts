@@ -94,7 +94,7 @@ theorem depth_injective {b d1 d2 y : ℝ³} (hdet : Split.det3 b d1 d2 ≠ 0)
   exact (mul_eq_zero.1 (key i)).resolve_left hdet
 
 /-- Core: a crossing cannot carry a weak lex double peak `p, q ≤ r, s` unless `p` and `r` have equal depth triples. -/
-theorem crossOf_lexClause_aux {p q r s b d1 d2 : ℝ³} (h : CrossOf p q r s)
+private theorem crossOf_lexClause_aux {p q r s b d1 d2 : ℝ³} (h : CrossOf p q r s)
     (hdet : Split.det3 b d1 d2 ≠ 0) (hpr : p ≠ r) : LexClause p q r s b d1 d2 := by
   by_contra hn
   unfold LexClause LexLt3 at hn

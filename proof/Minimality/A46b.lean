@@ -24,9 +24,9 @@ variable {x : Fin 7 → ℝ³}
 
 /-! ### 2. the transverse signs `nu, rho > 0` (A46 (5), (6)) -/
 
-theorem cap_e20 (x : Fin 7 → ℝ³) : x 2 - x 0 = capView x (-1) 1 0 := by simp only [capView]; module
-theorem cap_e26 (x : Fin 7 → ℝ³) : x 2 - x 6 = capView x 0 1 (-1) := by simp only [capView]; module
-theorem cap_e60 (x : Fin 7 → ℝ³) : x 6 - x 0 = capView x (-1) 0 1 := by simp only [capView]; module
+private theorem cap_e20 (x : Fin 7 → ℝ³) : x 2 - x 0 = capView x (-1) 1 0 := by simp only [capView]; module
+private theorem cap_e26 (x : Fin 7 → ℝ³) : x 2 - x 6 = capView x 0 1 (-1) := by simp only [capView]; module
+private theorem cap_e60 (x : Fin 7 → ℝ³) : x 6 - x 0 = capView x (-1) 0 1 := by simp only [capView]; module
 
 /-- Both strict cap consequences: `j < X + i`, `i < Y + j` (`A8.pkg2` caps + `HoleRows`). -/
 theorem gram_strict (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)

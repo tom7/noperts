@@ -106,7 +106,7 @@ lemma S_pos {k θ z : ℝ} (hk0 : 0 < k) (hθ0 : 2 / 5 < θ) (hz0 : 1 / 10 ≤ z
   have : 0 ≤ k * θ * z := by positivity
   linarith
 
-lemma d_lt_one {k θ : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ0 : 2 / 5 < θ) :
+private lemma d_lt_one {k θ : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ0 : 2 / 5 < θ) :
     d k θ < 1 := by
   unfold d U; nlinarith [mul_pos hk0 (show 0 < θ by linarith)]
 
@@ -129,7 +129,7 @@ lemma G_le {k θ z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ0 : 2 / 5 < θ)
 
 set_option maxHeartbeats 800000 in
 /-- Core algebra of section 1c. -/
-lemma core_alg (n k θ z U P S Y G T : ℝ) (hk : 0 < k) (hθ : 0 < θ) (hz : 0 < z)
+private lemma core_alg (n k θ z U P S Y G T : ℝ) (hk : 0 < k) (hθ : 0 < θ) (hz : 0 < z)
     (hn : 0 < n) (hU : 0 < U) (hP : 0 < P) (hS : 1 ≤ S) (hz1 : z < 1)
     (hY : 0 < Y) (hT : 0 < T) (hG : 0 < G)
     (hGb : G ≤ k * θ * (U * S - n * P))
@@ -266,7 +266,7 @@ lemma sig1_bounds {k θ z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ0 : 0 < θ)
       mul_nonneg (sub_nonneg.2 hz5.le) (sub_nonneg.2 hz1.le), sq_nonneg (2 * z - 1)]
 
 /-- Section 4, `θ ≤ 1/2`. -/
-lemma sec4_small (k θ z σ Y P S : ℝ) (hk5 : 1 / 2 < k) (hk6 : k < 62 / 100)
+private lemma sec4_small (k θ z σ Y P S : ℝ) (hk5 : 1 / 2 < k) (hk6 : k < 62 / 100)
     (hθ0 : 2 / 5 < θ) (hθ5 : θ ≤ 1 / 2) (hnθ : 1 - k < θ * z) (hz1 : z < 1)
     (hσ0 : 0 ≤ σ) (hσ : σ ≤ z ^ 2) (hY : k * (1 - θ) ≤ Y)
     (hP : P = 1 - θ + θ * z) (hS : S = 1 + k * θ * z)
@@ -298,7 +298,7 @@ lemma sec4_small (k θ z σ Y P S : ℝ) (hk5 : 1 / 2 < k) (hk6 : k < 62 / 100)
     mul_nonneg (mul_nonneg (sub_nonneg.2 hz1.le) hw.le) (show 0 ≤ 1 / 2 - θ by linarith),
     mul_nonneg (sub_nonneg.2 hθ5) (mul_nonneg hw.le (sub_nonneg.2 hz1.le))]
 
-lemma poly_pos (z : ℝ) (h0 : 3 / 5 ≤ z) (h1 : z ≤ 1) :
+private lemma poly_pos (z : ℝ) (h0 : 3 / 5 ≤ z) (h1 : z ≤ 1) :
     0 < z * (1 + 5 / 4 * z) * (62 / 100) * (1044 / 1000) * (38 / 100)
       - (1 + 5 / 4 * z) * (1 - z) * (z - 1044 / 1000 * (38 / 100))
       - z ^ 2 * (62 / 100) * (z ^ 2 * (119 / 100 - 38 / 100 * z)) := by
@@ -309,7 +309,7 @@ lemma poly_pos (z : ℝ) (h0 : 3 / 5 ≤ z) (h1 : z ≤ 1) :
     mul_nonneg (mul_nonneg a a) (sq_nonneg (z - 4 / 5))]
 
 /-- Section 4, `θ ≥ 1/2`: the `1.044` strengthening (22). -/
-lemma sec4_cancel (k θ z P S Q U n : ℝ) (hk5 : 1 / 2 < k) (hk6 : k < 62 / 100)
+private lemma sec4_cancel (k θ z P S Q U n : ℝ) (hk5 : 1 / 2 < k) (hk6 : k < 62 / 100)
     (hθ5 : 1 / 2 ≤ θ) (hθk : θ < k) (hz1 : z < 1) (hz0 : 0 < z)
     (hn : n = 1 - k) (hU : U = 1 - θ) (hP : P = U + θ * z) (hS : S = 1 + k * θ * z)
     (hQ : Q = k * θ * P)
@@ -371,7 +371,7 @@ lemma sec4_cancel (k θ z P S Q U n : ℝ) (hk5 : 1 / 2 < k) (hk6 : k < 62 / 100
 
 set_option maxHeartbeats 800000 in
 /-- Section 4, `θ ≥ 1/2`: the final contradiction. -/
-lemma sec4_final (k θ z σ Y P S U n : ℝ) (hk5 : 1 / 2 < k) (hk6 : k < 62 / 100)
+private lemma sec4_final (k θ z σ Y P S U n : ℝ) (hk5 : 1 / 2 < k) (hk6 : k < 62 / 100)
     (hθ5 : 1 / 2 ≤ θ) (hz6 : 6 / 10 < z) (hz1 : z < 1)
     (hn : n = 1 - k) (hU : U = 1 - θ) (hP : P = U + θ * z) (hS : S = 1 + k * θ * z)
     (hP0 : 0 < P) (hSge : 1 + z / 4 ≤ S) (hcancel : 1044 / 1000 * (n * P) ≤ z * U)
@@ -452,7 +452,7 @@ lemma sec4_final (k θ z σ Y P S U n : ℝ) (hk5 : 1 / 2 < k) (hk6 : k < 62 / 1
   linarith [mul_pos hP0 hmono]
 
 /-- Section 4, `θ ≥ 1/2`. -/
-lemma sec4_big (k θ z σ Y P S Q U n : ℝ) (hk5 : 1 / 2 < k) (hk6 : k < 62 / 100)
+private lemma sec4_big (k θ z σ Y P S Q U n : ℝ) (hk5 : 1 / 2 < k) (hk6 : k < 62 / 100)
     (hθ5 : 1 / 2 ≤ θ) (hθk : θ < k) (hz6 : 6 / 10 < z) (hz1 : z < 1)
     (hn : n = 1 - k) (hU : U = 1 - θ) (hP : P = U + θ * z) (hS : S = 1 + k * θ * z)
     (hQ : Q = k * θ * P)

@@ -40,7 +40,7 @@ theorem parT_ok : ∀ t : Fin 9, (2 : Fin 7) ∈ s0x_S24 t →
 noncomputable def muT {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (d : ℝ³) (ε : ℝ) (t : Fin 9) : ℝ :=
   if (2 : Fin 7) ∈ s0x_S24 t then -(F.f t (x 2 + ε • d)) / F.f (parT t) (x 2 + ε • d) else 0
 
-theorem F_eval {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (y : ℝ³) :
+private theorem F_eval {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (y : ℝ³) :
     F.f t y = F.f t 0 + ⟪F.N t, y⟫ := by
   have := F.hN t y 0
   simp only [sub_zero] at this

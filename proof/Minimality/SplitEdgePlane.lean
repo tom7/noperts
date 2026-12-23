@@ -30,7 +30,7 @@ def EPRows {k : ℕ} (X : ZMod k → ℝ³) (w : ℝ³) (a : ZMod k) (s α μ : 
 
 /-- **A71 Theorem 1.1.**  A non-degenerate `SplitRows` view carries an Edge-Plane certificate
 at the same `w` and base edge `a`. -/
-theorem epRows_of_splitRows {k : ℕ} [NeZero k] (hk : 3 ≤ k) (X : ZMod k → ℝ³) (w : ℝ³)
+private theorem epRows_of_splitRows {k : ℕ} [NeZero k] (hk : 3 ≤ k) (X : ZMod k → ℝ³) (w : ℝ³)
     (a c : ZMod k) (σ : ℝ)
     (hca : c ≠ a) (hca1 : c ≠ a + 1) (hS : SplitRows X w a c σ)
     (hD : ⟪X (a + 1) - X a, w⟫ ≠ 0)
@@ -204,7 +204,7 @@ open scoped Topology
 open Filter Minimality.H21
 
 /-- Core of `split_core`, exposing the Edge-Plane data of the perturbed view. -/
-theorem split_core_ep {n k : ℕ} [NeZero k] (hk : 3 ≤ k) (x : Fin n → ℝ³) (hx : Function.Injective x)
+private theorem split_core_ep {n k : ℕ} [NeZero k] (hk : 3 ≤ k) (x : Fin n → ℝ³) (hx : Function.Injective x)
     (hseg : NoBetween x) (lab : ZMod k → Fin n) (hinj : Function.Injective lab) (w₀ : ℝ³)
     (hrim : StrictRimN x w₀ lab) (a c : ZMod k) (σ : ℝ) (hca : c ≠ a) (hca1 : c ≠ a + 1)
     (hrows : SplitRows (fun i => x (lab i)) w₀ a c σ) :

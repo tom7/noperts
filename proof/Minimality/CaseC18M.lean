@@ -39,7 +39,7 @@ def QRob {k : ℕ} [NeZero k] (z : ZMod k → ℝ) : Prop :=
   ∃ δ > 0, ∀ z' : ZMod k → ℝ, (∀ i, |z' i - z i| < δ) → Function.Injective z' →
     IsCyclicUnimodal z'
 
-theorem sup_lt_iff_aux {k : ℕ} [NeZero k] (z z' : ZMod k → ℝ) {δ : ℝ} (hδ : 0 < δ) :
+private theorem sup_lt_iff_aux {k : ℕ} [NeZero k] (z z' : ZMod k → ℝ) {δ : ℝ} (hδ : 0 < δ) :
     (∀ i, |z' i - z i| < δ) ↔ dist z' z < δ := by
   rw [dist_pi_lt_iff hδ]; simp [Real.dist_eq]
 
@@ -57,7 +57,7 @@ theorem QRob_open {k : ℕ} [NeZero k] : IsOpen {z : ZMod k → ℝ | QRob z} :=
     _ ≤ |z' i - y i| + |y i - z i| := abs_add_le _ _
     _ < δ := by linarith
 
-theorem IsCyclicUnimodal.comp_strictMono_aux {k : ℕ} [NeZero k] {w : ZMod k → ℝ}
+private theorem IsCyclicUnimodal.comp_strictMono_aux {k : ℕ} [NeZero k] {w : ZMod k → ℝ}
     (hw : IsCyclicUnimodal w) {f : ℝ → ℝ} (hf : StrictMono f) :
     IsCyclicUnimodal (fun i => f (w i)) := by
   refine ⟨hf.injective.comp hw.1, ?_⟩
@@ -83,7 +83,7 @@ theorem QRob_smul {k : ℕ} [NeZero k] {z : ZMod k → ℝ} {a : ℝ} (ha : 0 < 
   have e : (fun i => a * (z' i / a)) = z' := by funext i; field_simp
   rw [e] at this; exact this
 
-theorem QRob_shift {k : ℕ} [NeZero k] {z : ZMod k → ℝ} (a : ℝ) (h : QRob z) : QRob fun i => z i + a := by
+private theorem QRob_shift {k : ℕ} [NeZero k] {z : ZMod k → ℝ} (a : ℝ) (h : QRob z) : QRob fun i => z i + a := by
   obtain ⟨δ, hδ, h⟩ := h
   refine ⟨δ, hδ, fun z' hz' hinj => ?_⟩
   have hu := h (fun i => z' i - a) (fun i => by
@@ -96,12 +96,12 @@ theorem QRob_shift {k : ℕ} [NeZero k] {z : ZMod k → ℝ} (a : ℝ) (h : QRob
   have e : (fun i => z' i - a + a) = z' := by funext i; ring
   rw [e] at this; exact this
 
-theorem QRob_unimodal {k : ℕ} [NeZero k] {z : ZMod k → ℝ} (hinj : Function.Injective z) (h : QRob z) :
+private theorem QRob_unimodal {k : ℕ} [NeZero k] {z : ZMod k → ℝ} (hinj : Function.Injective z) (h : QRob z) :
     IsCyclicUnimodal z := by
   obtain ⟨δ, hδ, h⟩ := h
   exact h z (fun i => by simpa using hδ) hinj
 
-theorem rob_levelL {k : ℕ} [NeZero k] {z : ZMod k → ℝ} (hz : IsRobustUnimodal z)
+private theorem rob_levelL {k : ℕ} [NeZero k] {z : ZMod k → ℝ} (hz : IsRobustUnimodal z)
     {P0 P1 P2 P3 : ZMod k}
     (hP : ∃ (B : ZMod k) (a b c d : ℕ), a < b ∧ b < c ∧ c < d ∧ d < k ∧
       P0 = B + a ∧ P1 = B + b ∧ P2 = B + c ∧ P3 = B + d)
@@ -126,7 +126,7 @@ theorem rob_levelL {k : ℕ} [NeZero k] {z : ZMod k → ℝ} (hz : IsRobustUnimo
       · exact hz.noTriple _ _ _ n12 n23 n13 heq h2.symm
     · exact hz.noTriple _ _ _ n01 n12 n02 h1.symm heq
 
-theorem rob_quad_rot {k : ℕ} [NeZero k] {P0 P1 P2 P3 : ZMod k}
+private theorem rob_quad_rot {k : ℕ} [NeZero k] {P0 P1 P2 P3 : ZMod k}
     (hP : ∃ (B : ZMod k) (a b c d : ℕ), a < b ∧ b < c ∧ c < d ∧ d < k ∧
       P0 = B + a ∧ P1 = B + b ∧ P2 = B + c ∧ P3 = B + d) :
     ∃ (B : ZMod k) (a b c d : ℕ), a < b ∧ b < c ∧ c < d ∧ d < k ∧
@@ -139,7 +139,7 @@ theorem rob_quad_rot {k : ℕ} [NeZero k] {P0 P1 P2 P3 : ZMod k}
   · exact (zmod_add_natCast_wrap B hab (by omega)).symm
 
 /-- Four positions in cyclic order cannot have both "low" ones weakly below both "high" ones. -/
-theorem rob_weak4 {k : ℕ} [NeZero k] {z : ZMod k → ℝ} (hz : IsRobustUnimodal z)
+private theorem rob_weak4 {k : ℕ} [NeZero k] {z : ZMod k → ℝ} (hz : IsRobustUnimodal z)
     {P0 P1 P2 P3 : ZMod k}
     (hP : ∃ (B : ZMod k) (a b c d : ℕ), a < b ∧ b < c ∧ c < d ∧ d < k ∧
       P0 = B + a ∧ P1 = B + b ∧ P2 = B + c ∧ P3 = B + d)
@@ -275,7 +275,7 @@ theorem robust_cycC {R Z2 X Z1 T : ℝ} (hXT : X < T) (hZ1 : Z1 < T) (hR : min Z
 
 set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
-theorem robust_cycCp {R Z2 X Zp Z1 T : ℝ} (hXT : X < T) (hZ1 : Z1 < T) (hZp : Zp < X)
+private theorem robust_cycCp {R Z2 X Zp Z1 T : ℝ} (hXT : X < T) (hZ1 : Z1 < T) (hZp : Zp < X)
     (hR : min Z2 T < R) (h : X < Z2) :
     IsRobustUnimodal (k := 6) (fun i : ZMod 6 => ![R, Z2, X, Zp, Z1, T] i) := by
   rw [min_lt_iff] at hR
@@ -285,7 +285,7 @@ theorem robust_cycCp {R Z2 X Zp Z1 T : ℝ} (hXT : X < T) (hZ1 : Z1 < T) (hZp : 
 
 set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
-theorem robust_cycBp {V Z2 X T Z1 : ℝ} (h1 : V < Z2) (h2 : Z2 < X) (h3 : X < T) (h4 : Z1 < T) :
+private theorem robust_cycBp {V Z2 X T Z1 : ℝ} (h1 : V < Z2) (h2 : Z2 < X) (h3 : X < T) (h4 : Z1 < T) :
     IsRobustUnimodal (k := 5) (fun i : ZMod 5 => ![V, Z2, X, T, Z1] i) := by
   refine Minimality.isRobustUnimodal_vec5 ?_ ?_ ?_ ?_ ?_
     <;> refine ⟨fun ⟨_, _, _, _⟩ => ?_, fun ⟨_, _, _, _⟩ => ?_⟩
@@ -302,22 +302,22 @@ theorem robust_cycS2 {V Z2 T Z1 : ℝ} (h1 : V < Z2) (h2 : Z2 < T) (h4 : Z1 < T)
 
 def Q5s (z : ZMod 5 → ℝ) : Prop := z 1 < z 0 ∧ z 2 < z 0 ∧ z 3 < z 4 ∧ z 2 < z 4 ∧ z 2 < z 3
 
-theorem Q5s_open : IsOpen {z : ZMod 5 → ℝ | Q5s z} := by
+private theorem Q5s_open : IsOpen {z : ZMod 5 → ℝ | Q5s z} := by
   have hlt : ∀ i j : ZMod 5, IsOpen {z : ZMod 5 → ℝ | z i < z j} := fun i j =>
     isOpen_lt (continuous_apply i) (continuous_apply j)
   simp only [Q5s, Set.ofPred_and]
   exact (hlt 1 0).inter ((hlt 2 0).inter ((hlt 3 4).inter ((hlt 2 4).inter (hlt 2 3))))
 
-theorem Q5s_smul {z : ZMod 5 → ℝ} {a : ℝ} (ha : 0 < a) (h : Q5s z) : Q5s fun i => a * z i := by
+private theorem Q5s_smul {z : ZMod 5 → ℝ} {a : ℝ} (ha : 0 < a) (h : Q5s z) : Q5s fun i => a * z i := by
   obtain ⟨h1, h2, h3, h4, h5⟩ := h
   exact ⟨mul_lt_mul_of_pos_left h1 ha, mul_lt_mul_of_pos_left h2 ha,
     mul_lt_mul_of_pos_left h3 ha, mul_lt_mul_of_pos_left h4 ha, mul_lt_mul_of_pos_left h5 ha⟩
 
-theorem Q5s_shift {z : ZMod 5 → ℝ} (a : ℝ) (h : Q5s z) : Q5s fun i => z i + a := by
+private theorem Q5s_shift {z : ZMod 5 → ℝ} (a : ℝ) (h : Q5s z) : Q5s fun i => z i + a := by
   obtain ⟨h1, h2, h3, h4, h5⟩ := h
   exact ⟨by linarith, by linarith, by linarith, by linarith, by linarith⟩
 
-theorem Q5s_unimodal {z : ZMod 5 → ℝ} (hinj : Function.Injective z) (h : Q5s z) :
+private theorem Q5s_unimodal {z : ZMod 5 → ℝ} (hinj : Function.Injective z) (h : Q5s z) :
     IsCyclicUnimodal z := by
   obtain ⟨h1, h2, h3, h4, h5⟩ := h
   obtain ⟨a0, a1, a2, a3, a4⟩ := zmod5_add_one
@@ -341,7 +341,7 @@ theorem Q5s_unimodal {z : ZMod 5 → ℝ} (hinj : Function.Injective z) (h : Q5s
     · right; rw [a3]; exact h3
     · right; rw [a4]; exact h6
 
-theorem Q5s_eventually {z w : ZMod 5 → ℝ}
+private theorem Q5s_eventually {z w : ZMod 5 → ℝ}
     (h1 : z 1 < z 0 ∨ (z 1 = z 0 ∧ w 1 < w 0)) (h2 : z 2 < z 0 ∨ (z 2 = z 0 ∧ w 2 < w 0))
     (h3 : z 3 < z 4 ∨ (z 3 = z 4 ∧ w 3 < w 4)) (h4 : z 2 < z 4 ∨ (z 2 = z 4 ∧ w 2 < w 4))
     (h5 : z 2 < z 3 ∨ (z 2 = z 3 ∧ w 2 < w 3)) :
@@ -352,22 +352,22 @@ theorem Q5s_eventually {z w : ZMod 5 → ℝ}
 def Q6m (z : ZMod 6 → ℝ) : Prop :=
   z 2 < z 1 ∧ z 2 < z 3 ∧ z 3 < z 4 ∧ z 4 < z 5 ∧ z 5 < z 0
 
-theorem Q6m_open : IsOpen {z : ZMod 6 → ℝ | Q6m z} := by
+private theorem Q6m_open : IsOpen {z : ZMod 6 → ℝ | Q6m z} := by
   have hlt : ∀ i j : ZMod 6, IsOpen {z : ZMod 6 → ℝ | z i < z j} := fun i j =>
     isOpen_lt (continuous_apply i) (continuous_apply j)
   simp only [Q6m, Set.ofPred_and]
   exact (hlt 2 1).inter ((hlt 2 3).inter ((hlt 3 4).inter ((hlt 4 5).inter (hlt 5 0))))
 
-theorem Q6m_smul {z : ZMod 6 → ℝ} {a : ℝ} (ha : 0 < a) (h : Q6m z) : Q6m fun i => a * z i := by
+private theorem Q6m_smul {z : ZMod 6 → ℝ} {a : ℝ} (ha : 0 < a) (h : Q6m z) : Q6m fun i => a * z i := by
   obtain ⟨h1, h2, h3, h4, h5⟩ := h
   exact ⟨mul_lt_mul_of_pos_left h1 ha, mul_lt_mul_of_pos_left h2 ha,
     mul_lt_mul_of_pos_left h3 ha, mul_lt_mul_of_pos_left h4 ha, mul_lt_mul_of_pos_left h5 ha⟩
 
-theorem Q6m_shift {z : ZMod 6 → ℝ} (a : ℝ) (h : Q6m z) : Q6m fun i => z i + a := by
+private theorem Q6m_shift {z : ZMod 6 → ℝ} (a : ℝ) (h : Q6m z) : Q6m fun i => z i + a := by
   obtain ⟨h1, h2, h3, h4, h5⟩ := h
   exact ⟨by linarith, by linarith, by linarith, by linarith, by linarith⟩
 
-theorem Q6m_unimodal {z : ZMod 6 → ℝ} (hinj : Function.Injective z) (h : Q6m z) :
+private theorem Q6m_unimodal {z : ZMod 6 → ℝ} (hinj : Function.Injective z) (h : Q6m z) :
     IsCyclicUnimodal z := by
   obtain ⟨h1, h2, h3, h4, h5⟩ := h
   have hc : ∀ i : ZMod 6, i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 ∨ i = 5 := by decide
@@ -394,7 +394,7 @@ theorem Q6m_unimodal {z : ZMod 6 → ℝ} (hinj : Function.Injective z) (h : Q6m
     · right; rw [a4]; exact h4
     · right; rw [a5]; exact h5
 
-theorem Q6m_eventually {z w : ZMod 6 → ℝ}
+private theorem Q6m_eventually {z w : ZMod 6 → ℝ}
     (h1 : z 2 < z 1 ∨ (z 2 = z 1 ∧ w 2 < w 1)) (h2 : z 2 < z 3 ∨ (z 2 = z 3 ∧ w 2 < w 3))
     (h3 : z 3 < z 4 ∨ (z 3 = z 4 ∧ w 3 < w 4)) (h4 : z 4 < z 5 ∨ (z 4 = z 5 ∧ w 4 < w 5))
     (h5 : z 5 < z 0 ∨ (z 5 = z 0 ∧ w 5 < w 0)) :
@@ -442,12 +442,12 @@ theorem u0Z2_sub_X : F.u0Z2 - F.u0X = (1 - F.S.sm) * F.S.tm * (F.gg * F.S.am * F
   linear_combination (-(F.gg * F.S.km)) * h1 - (F.gg * F.S.am * F.S.tm) * h2
 
 /-- `Z1 - X = tm (a11 tp - g am hp - a12)`. -/
-theorem u0Z1_sub_X : F.u0Z1 - F.u0X = F.S.tm * (F.a11 * F.S.tp - F.gg * F.S.am * F.S.hp - F.a12) := by
+private theorem u0Z1_sub_X : F.u0Z1 - F.u0X = F.S.tm * (F.a11 * F.S.tp - F.gg * F.S.am * F.S.hp - F.a12) := by
   have h1 := F.S.am_mul
   unfold u0Z1 u0X
   linear_combination (F.gg * F.S.hp) * h1
 
-theorem u0X_lt_T (hα : F.a12 < F.a11) : F.u0X < F.u0T := by
+private theorem u0X_lt_T (hα : F.a12 < F.a11) : F.u0X < F.u0T := by
   unfold u0X u0T
   exact mul_lt_mul_of_pos_right hα F.S.tm_pos
 
@@ -467,7 +467,7 @@ theorem u0Z2_pos : 0 < F.u0Z2 := by
   unfold u0Z2
   linarith
 
-theorem u0Z2p_lt_X : F.u0Z2p < F.u0X := by
+private theorem u0Z2p_lt_X : F.u0Z2p < F.u0X := by
   have h1 := mul_pos (mul_pos F.g_pos F.S.hm_pos) F.S.kp_pos
   have h2 : F.a12 * F.S.tm * F.S.sp < F.a12 * F.S.tm := by
     have hA12 : 0 < F.a12 := F.A12_pos
@@ -531,7 +531,7 @@ namespace Shape18
 variable (S : Shape18)
 
 /-- `am < bp` cleared: `hm (1 - tp) < tm hp`. -/
-theorem hX_of_ab (hab : S.am < S.bp) : S.hm * (1 - S.tp) < S.tm * S.hp := by
+private theorem hX_of_ab (hab : S.am < S.bp) : S.hm * (1 - S.tp) < S.tm * S.hp := by
   have h1 := S.am_mul
   have h2 := S.bp_mul
   have : 0 < 1 - S.tp := by linarith [S.tp_lt]
@@ -539,7 +539,7 @@ theorem hX_of_ab (hab : S.am < S.bp) : S.hm * (1 - S.tp) < S.tm * S.hp := by
   nlin [S.tm_pos]
 
 /-- `dp ≤ A1 tp` cleared: `tm kp ≤ (hm tp + tm hp)(1 - sp)`. -/
-theorem hV_of_le (hV : S.dp ≤ S.A1 * S.tp) : S.tm * S.kp ≤ (S.hm * S.tp + S.tm * S.hp) * (1 - S.sp) := by
+private theorem hV_of_le (hV : S.dp ≤ S.A1 * S.tp) : S.tm * S.kp ≤ (S.hm * S.tp + S.tm * S.hp) * (1 - S.sp) := by
   have h1 := S.dp_mul
   have h2 := S.ap_mul
   have h3 := S.am_mul
@@ -561,7 +561,7 @@ theorem H_eq : S.hm * S.tp + S.tm * S.hp = S.tm * (S.A1 * S.tp) := by
   unfold Shape18.A1
   linear_combination (-S.tm) * h2 - S.tp * h3
 
-theorem hV_of_lt (hV : S.dp < S.A1 * S.tp) : S.tm * S.kp < (S.hm * S.tp + S.tm * S.hp) * (1 - S.sp) := by
+private theorem hV_of_lt (hV : S.dp < S.A1 * S.tp) : S.tm * S.kp < (S.hm * S.tp + S.tm * S.hp) * (1 - S.sp) := by
   have h1 := S.dp_mul
   have h2 := S.ap_mul
   have h3 := S.am_mul
@@ -610,7 +610,7 @@ theorem rimB_cyc (S : Shape18) (P q : ℝ) :
     | (left; nlin [mul_pos a11 a7, mul_pos a11 a9, mul_pos a11 a10, mul_pos a5 a9, mul_pos a5 a7])
 
 set_option maxHeartbeats 1000000 in
-theorem rimB_rest (S : Shape18) (P q : ℝ) (hP : P < 0) (hV1 : S.sm * S.hm * q + S.tm * S.km * P < 0)
+private theorem rimB_rest (S : Shape18) (P q : ℝ) (hP : P < 0) (hV1 : S.sm * S.hm * q + S.tm * S.km * P < 0)
     (hX : S.hm * (1 - S.tp) < S.tm * S.hp)
     (hV : S.tm * S.kp ≤ (S.hm * S.tp + S.tm * S.hp) * (1 - S.sp))
     (hM2 : S.tm * S.kp = (S.hm * S.tp + S.tm * S.hp) * (1 - S.sp) →
@@ -659,7 +659,7 @@ theorem rimB_rest (S : Shape18) (P q : ℝ) (hP : P < 0) (hV1 : S.sm * S.hm * q 
 
 
 set_option maxHeartbeats 1000000 in
-theorem rimC_cyc (S : Shape18) (P q : ℝ) (hP : 0 < P)
+private theorem rimC_cyc (S : Shape18) (P q : ℝ) (hP : 0 < P)
     (hX : S.hm * (1 - S.tp) < S.tm * S.hp) :
     ∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 →
       ST 1 ⟨S.tm, 0, -S.hm⟩ ⟨q, P, 0⟩
@@ -693,7 +693,7 @@ theorem rimC_cyc (S : Shape18) (P q : ℝ) (hP : 0 < P)
     | (left; nlin [mul_pos a11 a7, mul_pos a11 a9, mul_pos a11 a10, mul_pos a5 a9, mul_pos a5 a7, mul_pos a14 a3, mul_pos a14 a5, mul_pos a2 a5, mul_pos a2 a14, mul_pos a14 a2])
 
 set_option maxHeartbeats 1000000 in
-theorem rimC_rest (S : Shape18) (P q : ℝ) (hP : 0 < P) (hV1 : 0 < S.sm * S.hm * q + S.tm * S.km * P)
+private theorem rimC_rest (S : Shape18) (P q : ℝ) (hP : 0 < P) (hV1 : 0 < S.sm * S.hm * q + S.tm * S.km * P)
     (hX : S.hm * (1 - S.tp) < S.tm * S.hp)
     (hV : S.tm * S.kp ≤ (S.hm * S.tp + S.tm * S.hp) * (1 - S.sp))
     (hM2 : S.tm * S.kp = (S.hm * S.tp + S.tm * S.hp) * (1 - S.sp) →
@@ -756,7 +756,7 @@ end hex6
 
 /-! rim (C+) `(m1-, m2-, xb, m2+, m1+, xa)` at `u0`, `dp = A1 tp`, tilt `(q, P, 0)` -/
 set_option maxHeartbeats 2000000 in
-theorem rimCp_cyc (S : Shape18) (P q : ℝ) (hP : 0 < P)
+private theorem rimCp_cyc (S : Shape18) (P q : ℝ) (hP : 0 < P)
     (hX : S.hm * (1 - S.tp) < S.tm * S.hp)
     (hVe : S.tm * S.kp = (S.hm * S.tp + S.tm * S.hp) * (1 - S.sp))
     (hM2 : 0 < S.hm * q + (S.hm * S.tp + S.tm * S.hp) * P) :
@@ -806,7 +806,7 @@ theorem rimCp_cyc (S : Shape18) (P q : ℝ) (hP : 0 < P)
     | (left; nlin [mul_pos a11 a7, mul_pos a11 a9, mul_pos a11 a10, mul_pos a5 a9, mul_pos a5 a7, mul_pos a14 a3, mul_pos a14 a5, mul_pos a2 a5, mul_pos a2 a14, mul_pos a14 a2, mul_pos a15 a3, mul_pos a16 a3, mul_pos a16 a2])
 
 set_option maxHeartbeats 2000000 in
-theorem rimCp_rest (S : Shape18) (P q : ℝ) (hP : 0 < P) (hV1 : 0 < S.sm * S.hm * q + S.tm * S.km * P)
+private theorem rimCp_rest (S : Shape18) (P q : ℝ) (hP : 0 < P) (hV1 : 0 < S.sm * S.hm * q + S.tm * S.km * P)
     (hX : S.hm * (1 - S.tp) < S.tm * S.hp) :
     ∀ i : ZMod 6,
       ST 1 ⟨S.tm, 0, -S.hm⟩ ⟨q, P, 0⟩
@@ -844,7 +844,7 @@ theorem rimCp_rest (S : Shape18) (P q : ℝ) (hP : 0 < P) (hV1 : 0 < S.sm * S.hm
 
 /-! rim (mixed) `(xa, m1-, v, m2-, xb, m1+)` at `u0`, `dp = A1 tp`, tilt `(q, P, 0)`, `P > 0`, `V1 < 0`, `M2 < 0` -/
 set_option maxHeartbeats 2000000 in
-theorem rimM_cyc (S : Shape18) (P q : ℝ) (hP : 0 < P) (hV1 : S.sm * S.hm * q + S.tm * S.km * P < 0)
+private theorem rimM_cyc (S : Shape18) (P q : ℝ) (hP : 0 < P) (hV1 : S.sm * S.hm * q + S.tm * S.km * P < 0)
     (hX : S.hm * (1 - S.tp) < S.tm * S.hp)
     (hVe : S.tm * S.kp = (S.hm * S.tp + S.tm * S.hp) * (1 - S.sp))
     (hM2 : S.hm * q + (S.hm * S.tp + S.tm * S.hp) * P < 0) :
@@ -891,7 +891,7 @@ theorem rimM_cyc (S : Shape18) (P q : ℝ) (hP : 0 < P) (hV1 : S.sm * S.hm * q +
     | (left; nlin [mul_pos a11 a7, mul_pos a11 a9, mul_pos a11 a10, mul_pos a5 a9, mul_pos a5 a7, mul_pos a14 a3, mul_pos a14 a5, mul_pos a2 a5, mul_pos a2 a14, mul_pos a15 a3, mul_pos a16 a3, mul_pos a16 a2, mul_pos a11 nV, mul_pos a2 nV, mul_pos a3 nV, mul_pos a1 nV])
 
 set_option maxHeartbeats 2000000 in
-theorem rimM_rest (S : Shape18) (P q : ℝ) (hP : 0 < P) (hV1 : S.sm * S.hm * q + S.tm * S.km * P < 0)
+private theorem rimM_rest (S : Shape18) (P q : ℝ) (hP : 0 < P) (hV1 : S.sm * S.hm * q + S.tm * S.km * P < 0)
     (hX : S.hm * (1 - S.tp) < S.tm * S.hp)
     (hVe : S.tm * S.kp = (S.hm * S.tp + S.tm * S.hp) * (1 - S.sp))
     (hM2 : S.hm * q + (S.hm * S.tp + S.tm * S.hp) * P < 0) :
@@ -942,7 +942,7 @@ theorem rimM_rest (S : Shape18) (P q : ℝ) (hP : 0 < P) (hV1 : S.sm * S.hm * q 
 /-! ### Group C helpers: rims at `am = bp` (the double `m1+ = xa + h u0`), pure real lemmas -/
 
 set_option maxHeartbeats 1000000 in
-theorem rimBp_cyc (sm km tm hm h q P : ℝ) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km) (htm : 0 < tm)
+private theorem rimBp_cyc (sm km tm hm h q P : ℝ) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km) (htm : 0 < tm)
     (hhm : 0 < hm) (hh : h < 0) (hP : P < 0) (hV1 : sm * hm * q + tm * km * P < 0)
     (hQ : q + P < 0) :
     ∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 →
@@ -972,7 +972,7 @@ theorem rimBp_cyc (sm km tm hm h q P : ℝ) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm 
     | (left; nlin [mul_pos a11 a7, mul_pos htm a8, mul_pos a7 a13, mul_pos htm a13, mul_pos hhm a13])
 
 set_option maxHeartbeats 1000000 in
-theorem rimBp_rest (sm km sp kp tm hm h q P : ℝ) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km) (htm : 0 < tm)
+private theorem rimBp_rest (sm km sp kp tm hm h q P : ℝ) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km) (htm : 0 < tm)
     (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (hV : tm * kp < hm * (1 - sp))
     (hhm : 0 < hm) (hh : h < 0) (hP : P < 0) (hV1 : sm * hm * q + tm * km * P < 0)
     (hQ : q + P < 0) (w : C3) (hw : w = ⟨0, sp, kp⟩ ∨ w = ⟨tm, 0, -hm⟩) :
@@ -1002,7 +1002,7 @@ theorem rimBp_rest (sm km sp kp tm hm h q P : ℝ) (hsm : 0 < sm) (hsm1 : sm < 1
     | (left; nlin [mul_pos a11 a7, mul_pos htm a8, mul_pos a7 a13, mul_pos htm a13, mul_pos hhm a13, mul_pos a16 a13, mul_pos a17 a13, mul_pos hsp a13, mul_pos htm (mul_pos hsm hkp), mul_pos htm (mul_pos hkm hsp), mul_pos htm (mul_pos a11 hkp), mul_pos htm (mul_pos hkm a17)])
 
 set_option maxHeartbeats 1000000 in
-theorem rimCe_cyc (sm km tm hm h q P : ℝ) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km) (htm : 0 < tm)
+private theorem rimCe_cyc (sm km tm hm h q P : ℝ) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km) (htm : 0 < tm)
     (hhm : 0 < hm) (hh : h < 0) (hP : 0 < P) (hV1 : 0 < sm * hm * q + tm * km * P)
     (hQ : 0 < q + P) :
     ∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 →
@@ -1031,7 +1031,7 @@ theorem rimCe_cyc (sm km tm hm h q P : ℝ) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm 
     | (left; nlin [mul_pos a11 a7, mul_pos htm a8, mul_pos a7 hP, mul_pos htm hP, mul_pos hhm hP, mul_pos a12 hP, mul_pos (mul_pos a12 hhm) hP, mul_pos a12 a14, mul_pos (mul_pos a12 hhm) a14, mul_pos hhm a14, mul_pos a12 a15, mul_pos htm a14, mul_pos hhm a14])
 
 set_option maxHeartbeats 1000000 in
-theorem rimCe_rest (sm km sp kp tm hm h q P : ℝ) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km) (htm : 0 < tm)
+private theorem rimCe_rest (sm km sp kp tm hm h q P : ℝ) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km) (htm : 0 < tm)
     (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (hV : tm * kp < hm * (1 - sp))
     (hhm : 0 < hm) (hh : h < 0) (hP : 0 < P) (hV1 : 0 < sm * hm * q + tm * km * P)
     (hQ : 0 < q + P) (w : C3) (hw : w = ⟨0, sp, kp⟩ ∨ w = ⟨0, 0, 0⟩) :
@@ -1060,7 +1060,7 @@ theorem rimCe_rest (sm km sp kp tm hm h q P : ℝ) (hsm : 0 < sm) (hsm1 : sm < 1
     | (left; nlin [mul_pos a11 a7, mul_pos htm a8, mul_pos a7 hP, mul_pos htm hP, mul_pos hhm hP, mul_pos a12 hP, mul_pos (mul_pos a12 hhm) hP, mul_pos a12 a14, mul_pos (mul_pos a12 hhm) a14, mul_pos hhm a14, mul_pos a12 a15, mul_pos htm a14, mul_pos a16 hP, mul_pos a17 hP, mul_pos hsp hP, mul_pos htm (mul_pos hsm hkp), mul_pos htm (mul_pos hkm hsp), mul_pos htm (mul_pos a11 hkp), mul_pos htm (mul_pos hkm a17)])
 
 set_option maxHeartbeats 1000000 in
-theorem rimDp_cyc (sm km tm hm h q P : ℝ) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km) (htm : 0 < tm)
+private theorem rimDp_cyc (sm km tm hm h q P : ℝ) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km) (htm : 0 < tm)
     (hhm : 0 < hm) (hh : h < 0) (hP : 0 < P) (hV1 : sm * hm * q + tm * km * P < 0)
     (hQ : q + P < 0) :
     ∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 →
@@ -1089,7 +1089,7 @@ theorem rimDp_cyc (sm km tm hm h q P : ℝ) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm 
     | (left; nlin [mul_pos a11 a7, mul_pos htm a8, mul_pos a7 hP, mul_pos htm hP, mul_pos hhm hP, mul_pos a12 hP, mul_pos (mul_pos a12 hhm) hP, mul_pos a12 a14, mul_pos (mul_pos a12 hhm) a14, mul_pos hhm a14, mul_pos a12 a15, mul_pos htm a14, mul_pos hhm a14])
 
 set_option maxHeartbeats 1000000 in
-theorem rimDp_rest (sm km sp kp tm hm h q P : ℝ) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km) (htm : 0 < tm)
+private theorem rimDp_rest (sm km sp kp tm hm h q P : ℝ) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km) (htm : 0 < tm)
     (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (hV : tm * kp < hm * (1 - sp))
     (hhm : 0 < hm) (hh : h < 0) (hP : 0 < P) (hV1 : sm * hm * q + tm * km * P < 0)
     (hQ : q + P < 0) (w : C3) (hw : w = ⟨0, sp, kp⟩ ∨ w = ⟨1 + h * tm, 0, -h * hm⟩) :
@@ -1117,7 +1117,7 @@ theorem rimDp_rest (sm km sp kp tm hm h q P : ℝ) (hsm : 0 < sm) (hsm1 : sm < 1
        · nlin [mul_pos a12 hP, mul_pos (mul_pos a12 hhm) hP, mul_pos (mul_pos a12 hhm) a14, mul_pos a12 a14, mul_pos (mul_pos a12 hhm) a15,mul_pos a12 a15, mul_pos (mul_pos a12 a11) a14, mul_pos (mul_pos a12 hhm) a11, mul_pos (mul_pos a12 a7) hP, mul_pos (mul_pos a12 htm) hP, mul_pos (mul_pos a12 htm) a14, mul_pos hsp (mul_pos a12 a14), mul_pos (mul_pos a12 hsp) hP, mul_pos (mul_pos a12 a16) hP, mul_pos (mul_pos a12 hhm) (mul_pos a17 hP)])
     | (left; nlin [mul_pos a11 a7, mul_pos htm a8, mul_pos a7 hP, mul_pos htm hP, mul_pos hhm hP, mul_pos a12 hP, mul_pos (mul_pos a12 hhm) hP, mul_pos a12 a14, mul_pos (mul_pos a12 hhm) a14, mul_pos hhm a14, mul_pos a12 a15, mul_pos htm a14, mul_pos a16 hP, mul_pos a17 hP, mul_pos hsp hP, mul_pos htm (mul_pos hsm hkp), mul_pos htm (mul_pos hkm hsp), mul_pos htm (mul_pos a11 hkp), mul_pos htm (mul_pos hkm a17)])
 
-theorem exists_h_of_double {tm hm tp hp : ℝ} (hhm : 0 < hm) (hhp : 0 < hp) (htp : 0 < tp)
+private theorem exists_h_of_double {tm hm tp hp : ℝ} (hhm : 0 < hm) (hhp : 0 < hp) (htp : 0 < tp)
     (hE : hm * (1 - tp) = tm * hp) :
     ∃ h : ℝ, h < 0 ∧ 0 < 1 + h * tm ∧ (⟨tp, 0, hp⟩ : C3) = ⟨1 + h * tm, 0, -h * hm⟩ := by
   have hm0 : hm ≠ 0 := hhm.ne'
@@ -1129,7 +1129,7 @@ theorem exists_h_of_double {tm hm tp hp : ℝ} (hhm : 0 < hm) (hhp : 0 < hp) (ht
   · have h2 : hp = -(-hp / hm) * hm := by field_simp
     rw [← h1, ← h2]
 
-theorem rimBp_cyc' (sm km tm hm tp hp q P : ℝ) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km) (htm : 0 < tm)
+private theorem rimBp_cyc' (sm km tm hm tp hp q P : ℝ) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km) (htm : 0 < tm)
     (hhm : 0 < hm) (hhp : 0 < hp) (htp : 0 < tp) (hE : hm * (1 - tp) = tm * hp)
     (hP : P < 0) (hV1 : sm * hm * q + tm * km * P < 0) (hQ : q + P < 0) :
     ∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 →
@@ -1142,7 +1142,7 @@ theorem rimBp_cyc' (sm km tm hm tp hp q P : ℝ) (hsm : 0 < sm) (hsm1 : sm < 1) 
   rw [e]
   exact rimBp_cyc sm km tm hm h q P hsm hsm1 hkm htm hhm hh hP hV1 hQ
 
-theorem rimBp_rest' (sm km sp kp tm hm tp hp q P : ℝ) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km)
+private theorem rimBp_rest' (sm km sp kp tm hm tp hp q P : ℝ) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km)
     (htm : 0 < tm) (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (hV : tm * kp < hm * (1 - sp))
     (hhm : 0 < hm) (hhp : 0 < hp) (htp : 0 < tp) (hE : hm * (1 - tp) = tm * hp)
     (hP : P < 0) (hV1 : sm * hm * q + tm * km * P < 0) (hQ : q + P < 0) (w : C3)
@@ -1156,7 +1156,7 @@ theorem rimBp_rest' (sm km sp kp tm hm tp hp q P : ℝ) (hsm : 0 < sm) (hsm1 : s
   rw [e]
   exact rimBp_rest sm km sp kp tm hm h q P hsm hsm1 hkm htm hsp hsp1 hkp hV hhm hh hP hV1 hQ w hw
 
-theorem rimCe_cyc' (sm km tm hm tp hp q P : ℝ) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km) (htm : 0 < tm)
+private theorem rimCe_cyc' (sm km tm hm tp hp q P : ℝ) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km) (htm : 0 < tm)
     (hhm : 0 < hm) (hhp : 0 < hp) (htp : 0 < tp) (hE : hm * (1 - tp) = tm * hp)
     (hP : 0 < P) (hV1 : 0 < sm * hm * q + tm * km * P) (hQ : 0 < q + P) :
     ∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 →
@@ -1169,7 +1169,7 @@ theorem rimCe_cyc' (sm km tm hm tp hp q P : ℝ) (hsm : 0 < sm) (hsm1 : sm < 1) 
   rw [e]
   exact rimCe_cyc sm km tm hm h q P hsm hsm1 hkm htm hhm hh hP hV1 hQ
 
-theorem rimCe_rest' (sm km sp kp tm hm tp hp q P : ℝ) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km)
+private theorem rimCe_rest' (sm km sp kp tm hm tp hp q P : ℝ) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km)
     (htm : 0 < tm) (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (hV : tm * kp < hm * (1 - sp))
     (hhm : 0 < hm) (hhp : 0 < hp) (htp : 0 < tp) (hE : hm * (1 - tp) = tm * hp)
     (hP : 0 < P) (hV1 : 0 < sm * hm * q + tm * km * P) (hQ : 0 < q + P) (w : C3)
@@ -1183,7 +1183,7 @@ theorem rimCe_rest' (sm km sp kp tm hm tp hp q P : ℝ) (hsm : 0 < sm) (hsm1 : s
   rw [e]
   exact rimCe_rest sm km sp kp tm hm h q P hsm hsm1 hkm htm hsp hsp1 hkp hV hhm hh hP hV1 hQ w hw
 
-theorem rimDp_cyc' (sm km tm hm tp hp q P : ℝ) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km) (htm : 0 < tm)
+private theorem rimDp_cyc' (sm km tm hm tp hp q P : ℝ) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km) (htm : 0 < tm)
     (hhm : 0 < hm) (hhp : 0 < hp) (htp : 0 < tp) (hE : hm * (1 - tp) = tm * hp)
     (hP : 0 < P) (hV1 : sm * hm * q + tm * km * P < 0) (hQ : q + P < 0) :
     ∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 →
@@ -1195,7 +1195,7 @@ theorem rimDp_cyc' (sm km tm hm tp hp q P : ℝ) (hsm : 0 < sm) (hsm1 : sm < 1) 
   obtain ⟨h, hh, htp', e⟩ := exists_h_of_double hhm hhp htp hE
   exact rimDp_cyc sm km tm hm h q P hsm hsm1 hkm htm hhm hh hP hV1 hQ
 
-theorem rimDp_rest' (sm km sp kp tm hm tp hp q P : ℝ) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km)
+private theorem rimDp_rest' (sm km sp kp tm hm tp hp q P : ℝ) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km)
     (htm : 0 < tm) (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (hV : tm * kp < hm * (1 - sp))
     (hhm : 0 < hm) (hhp : 0 < hp) (htp : 0 < tp) (hE : hm * (1 - tp) = tm * hp)
     (hP : 0 < P) (hV1 : sm * hm * q + tm * km * P < 0) (hQ : q + P < 0) (w : C3)
@@ -1238,7 +1238,7 @@ theorem hVs_of_eq (hab : S.am = S.bp) : S.tm * S.kp < S.hm * (1 - S.sp) := by
 
 end Shape18
 
-theorem Q5t_eventually_lex {z w : ZMod 5 → ℝ} (h1 : z 2 < z 1 ∨ (z 2 = z 1 ∧ w 2 < w 1))
+private theorem Q5t_eventually_lex {z w : ZMod 5 → ℝ} (h1 : z 2 < z 1 ∨ (z 2 = z 1 ∧ w 2 < w 1))
     (h2 : z 2 < z 3 ∨ (z 2 = z 3 ∧ w 2 < w 3)) (h3 : z 3 < z 4 ∨ (z 3 = z 4 ∧ w 3 < w 4))
     (h4 : z 4 < z 0 ∨ (z 4 = z 0 ∧ w 4 < w 0)) :
     ∀ᶠ s in 𝓝[>] (0 : ℝ), Q5t fun i => z i + s * w i := by
@@ -1250,7 +1250,7 @@ theorem Q5t_eventually_lex {z w : ZMod 5 → ℝ} (h1 : z 2 < z 1 ∨ (z 2 = z 1
 /-! ### Group D: sector tests for Theorem R and Lemma LV -/
 
 set_option maxHeartbeats 1000000 in
-theorem rimS1_cyc (sm km tm hm P q : ℝ) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km) (htm : 0 < tm)
+private theorem rimS1_cyc (sm km tm hm P q : ℝ) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km) (htm : 0 < tm)
     (hhm : 0 < hm) :
     ∀ i j : ZMod 4, j ≠ i → j ≠ i + 1 →
       ST 1 ⟨tm, 0, -hm⟩ ⟨q, P, 0⟩
@@ -1271,7 +1271,7 @@ theorem rimS1_cyc (sm km tm hm P q : ℝ) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 
     (left; nlin [mul_pos a11 a7, mul_pos htm a8])
 
 set_option maxHeartbeats 1000000 in
-theorem rimS1_rest (sm km sp kp tm hm tp hp P q : ℝ) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km)
+private theorem rimS1_rest (sm km sp kp tm hm tp hp P q : ℝ) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km)
     (htm : 0 < tm) (hhm : 0 < hm) (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htp : 0 < tp)
     (htp1 : tp < 1) (hhp : 0 < hp) (hB : tm * hp < hm * (1 - tp)) (hV : tm * kp < hm * (1 - sp))
     (hP : 0 < P) (hV1 : 0 < sm * hm * q + tm * km * P) (w : C3)
@@ -1301,7 +1301,7 @@ theorem rimS1_rest (sm km sp kp tm hm tp hp P q : ℝ) (hsm : 0 < sm) (hsm1 : sm
 
 
 set_option maxHeartbeats 1000000 in
-theorem rimS2_cyc (sm km tm hm tp hp P q : ℝ) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km)
+private theorem rimS2_cyc (sm km tm hm tp hp P q : ℝ) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km)
     (htm : 0 < tm) (hhm : 0 < hm) (htp : 0 < tp) (hhp : 0 < hp)
     (hB : tm * hp < hm * (1 - tp)) (hP : P < 0) (hV1 : sm * hm * q + tm * km * P < 0) :
     ∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 →
@@ -1330,7 +1330,7 @@ theorem rimS2_cyc (sm km tm hm tp hp P q : ℝ) (hsm : 0 < sm) (hsm1 : sm < 1) (
     | (left; nlin [mul_pos a11 a7, mul_pos htm a8, mul_pos a7 a13, mul_pos htm a13, mul_pos hhm a13, mul_pos a14 a13, mul_pos a14 htm, mul_pos a11 (mul_pos hhm htp), mul_pos a11 (mul_pos htm hhp), mul_pos hhp a13, mul_pos htp a13, mul_pos a14 a15])
 
 set_option maxHeartbeats 1000000 in
-theorem rimS2_rest (sm km sp kp tm hm tp hp P q : ℝ) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km)
+private theorem rimS2_rest (sm km sp kp tm hm tp hp P q : ℝ) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km)
     (htm : 0 < tm) (hhm : 0 < hm) (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htp : 0 < tp)
     (hhp : 0 < hp) (hB : tm * hp < hm * (1 - tp)) (hV : tm * kp < hm * (1 - sp))
     (hP : P < 0) (hV1 : sm * hm * q + tm * km * P < 0) (w : C3)
@@ -1361,7 +1361,7 @@ theorem rimS2_rest (sm km sp kp tm hm tp hp P q : ℝ) (hsm : 0 < sm) (hsm1 : sm
 
 
 set_option maxHeartbeats 1000000 in
-theorem rimLV_cyc (tp hp tm hm T : ℝ) (htp : 0 < tp) (hhp : 0 < hp) (htm : 0 < tm) (hhm : 0 < hm)
+private theorem rimLV_cyc (tp hp tm hm T : ℝ) (htp : 0 < tp) (hhp : 0 < hp) (htm : 0 < tm) (hhm : 0 < hm)
     (h1 : 0 < hp - T * tp) (h2 : 0 < hm + T * tm) :
     ∀ i j : ZMod 4, j ≠ i → j ≠ i + 1 →
       ST 1 ⟨1, 0, T⟩ ⟨0, -1, 0⟩
@@ -1383,7 +1383,7 @@ theorem rimLV_cyc (tp hp tm hm T : ℝ) (htp : 0 < tp) (hhp : 0 < hp) (htm : 0 <
     | (left; nlin [mul_pos htp hhm, mul_pos htm hhp, mul_pos h1 h2, mul_pos htp htm, mul_pos hhp hhm, mul_pos htp h2, mul_pos htm h1, mul_pos hhp h2, mul_pos hhm h1])
 
 set_option maxHeartbeats 1000000 in
-theorem rimLV_rest (sm km sp kp tp hp tm hm T : ℝ) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km)
+private theorem rimLV_rest (sm km sp kp tp hp tm hm T : ℝ) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km)
     (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (hhp : 0 < hp)
     (hhm : 0 < hm)
     (h1 : 0 < hp - T * tp) (h2 : 0 < hm + T * tm) (hx1 : 0 < hp - T * tp + T) (hx2 : 0 < hm + T * tm - T)
@@ -1413,7 +1413,7 @@ namespace Shape18
 variable (S : Shape18)
 
 /-- `bp < am` cleared: `tm hp < hm (1 - tp)` (`m1+` on the open segment `(E1, xa)`). -/
-theorem hB_of_lt (hb : S.bp < S.am) : S.tm * S.hp < S.hm * (1 - S.tp) := by
+private theorem hB_of_lt (hb : S.bp < S.am) : S.tm * S.hp < S.hm * (1 - S.tp) := by
   have h1 := S.am_mul
   have h2 := S.bp_mul
   have : 0 < 1 - S.tp := by linarith [S.tp_lt]
@@ -1421,7 +1421,7 @@ theorem hB_of_lt (hb : S.bp < S.am) : S.tm * S.hp < S.hm * (1 - S.tp) := by
   nlin [S.tm_pos]
 
 /-- For `bp < am`, `m2+` is strictly inside: `tm kp < hm (1 - sp)` (`dp < bp < am`). -/
-theorem hVs_of_lt (hb : S.bp < S.am) : S.tm * S.kp < S.hm * (1 - S.sp) := by
+private theorem hVs_of_lt (hb : S.bp < S.am) : S.tm * S.kp < S.hm * (1 - S.sp) := by
   have h1 := S.am_mul
   have h2 := S.dp_mul
   have h3 : S.dp < S.am := lt_trans S.dp_lt_bp hb
@@ -1430,7 +1430,7 @@ theorem hVs_of_lt (hb : S.bp < S.am) : S.tm * S.kp < S.hm * (1 - S.sp) := by
   nlin [S.tm_pos]
 
 /-- `D2p = tp tm (1-sp)(1-sm)(A1 - μ+ - μ-)`. -/
-theorem D2p_eq :
+private theorem D2p_eq :
     S.D2p = S.tp * S.tm * (1 - S.sp) * (1 - S.sm) * (S.A1 - S.mup - S.mum) := by
   have e1 := S.am_mul; have e2 := S.ap_mul; have e3 := S.dm_mul; have e4 := S.dp_mul
   have e5 := S.mum_mul; have e6 := S.mup_mul
@@ -1461,12 +1461,12 @@ theorem GGc_u0 :
   exact h
 
 /-- The tilted depth of explicit coordinates. -/
-theorem GGc_tilt (a b c q P : ℝ) :
+private theorem GGc_tilt (a b c q P : ℝ) :
     F.toFrame7.GG ⟨a, b, c⟩ ⟨q, P, 0⟩ = F.a11 * (a * q) + F.a12 * (a * P + q * b) + F.a22 * (b * P) := by
   rw [F.GG_eq]; ring
 
 /-- Rim (B) `(v, m2-, xb, m1+)` at `u0` with tilt `(q, P, 0)`: the generic bridge. -/
-theorem rimB_rupert (P q : ℝ) (hP : P < 0) (hV1 : F.S.sm * F.S.hm * q + F.S.tm * F.S.km * P < 0)
+private theorem rimB_rupert (P q : ℝ) (hP : P < 0) (hV1 : F.S.sm * F.S.hm * q + F.S.tm * F.S.km * P < 0)
     (hX : F.S.hm * (1 - F.S.tp) < F.S.tm * F.S.hp)
     (hV : F.S.tm * F.S.kp ≤ (F.S.hm * F.S.tp + F.S.tm * F.S.hp) * (1 - F.S.sp))
     (hM2 : F.S.tm * F.S.kp = (F.S.hm * F.S.tp + F.S.tm * F.S.hp) * (1 - F.S.sp) →
@@ -1491,7 +1491,7 @@ theorem rimB_rupert (P q : ℝ) (hP : P < 0) (hV1 : F.S.sm * F.S.hm * q + F.S.tm
 
 
 /-- Rim (C) `(m1-, m2-, xb, m1+, xa)` at `u0` with tilt `(q, P, 0)`, robust depths. -/
-theorem rimC_rupert (P q : ℝ) (hP : 0 < P) (hV1 : 0 < F.S.sm * F.S.hm * q + F.S.tm * F.S.km * P)
+private theorem rimC_rupert (P q : ℝ) (hP : 0 < P) (hV1 : 0 < F.S.sm * F.S.hm * q + F.S.tm * F.S.km * P)
     (hX : F.S.hm * (1 - F.S.tp) < F.S.tm * F.S.hp)
     (hV : F.S.tm * F.S.kp ≤ (F.S.hm * F.S.tp + F.S.tm * F.S.hp) * (1 - F.S.sp))
     (hM2 : F.S.tm * F.S.kp = (F.S.hm * F.S.tp + F.S.tm * F.S.hp) * (1 - F.S.sp) →
@@ -1531,7 +1531,7 @@ theorem rimC_rupert (P q : ℝ) (hP : 0 < P) (hV1 : 0 < F.S.sm * F.S.hm * q + F.
 
 
 /-- Rim (C+) `(m1-, m2-, xb, m2+, m1+, xa)` at `u0` with tilt `(q, P, 0)`, robust depths. -/
-theorem rimCp_rupert (P q : ℝ) (hP : 0 < P) (hV1 : 0 < F.S.sm * F.S.hm * q + F.S.tm * F.S.km * P)
+private theorem rimCp_rupert (P q : ℝ) (hP : 0 < P) (hV1 : 0 < F.S.sm * F.S.hm * q + F.S.tm * F.S.km * P)
     (hX : F.S.hm * (1 - F.S.tp) < F.S.tm * F.S.hp)
     (hVe : F.S.tm * F.S.kp = (F.S.hm * F.S.tp + F.S.tm * F.S.hp) * (1 - F.S.sp))
     (hM2 : 0 < F.S.hm * q + (F.S.hm * F.S.tp + F.S.tm * F.S.hp) * P)
@@ -1571,7 +1571,7 @@ theorem rimCp_rupert (P q : ℝ) (hP : 0 < P) (hV1 : 0 < F.S.sm * F.S.hm * q + F
 
 /-- Mixed rim `(xa, m1-, v, m2-, xb, m1+)` = `(3,6,5,2,4,0)` at `u0`, tilt `(q, P, 0)`, with `Q6m`
 at the tilted depths of the hex coordinates. -/
-theorem rimM_rupert (P q : ℝ) (hP : 0 < P) (hV1 : F.S.sm * F.S.hm * q + F.S.tm * F.S.km * P < 0)
+private theorem rimM_rupert (P q : ℝ) (hP : 0 < P) (hV1 : F.S.sm * F.S.hm * q + F.S.tm * F.S.km * P < 0)
     (hX : F.S.hm * (1 - F.S.tp) < F.S.tm * F.S.hp)
     (hVe : F.S.tm * F.S.kp = (F.S.hm * F.S.tp + F.S.tm * F.S.hp) * (1 - F.S.sp))
     (hM2 : F.S.hm * q + (F.S.hm * F.S.tp + F.S.tm * F.S.hp) * P < 0)
@@ -1919,7 +1919,7 @@ theorem thmM (hα : F.a12 < F.a11) (hab : F.S.am < F.S.bp) (hV : F.S.dp ≤ F.S.
 /-! ### Group C: Theorem M' (`a- = b+`, corner `cm ≤ am`) -/
 
 /-- ST data of the rim (B') `(v, m2-, xb, xa, m1+)` = `(5,2,4,3,0)` at `am = bp`. -/
-theorem rimBp_st (hab : F.S.am = F.S.bp) (P q : ℝ) (hP : P < 0)
+private theorem rimBp_st (hab : F.S.am = F.S.bp) (P q : ℝ) (hP : P < 0)
     (hV1 : F.S.sm * F.S.hm * q + F.S.tm * F.S.km * P < 0) (hQ : q + P < 0) :
     (∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 →
       ST 1 ⟨F.S.tm, 0, -F.S.hm⟩ ⟨q, P, 0⟩
@@ -1975,7 +1975,7 @@ theorem rimBp_rupert (hab : F.S.am = F.S.bp) (P q : ℝ) (hP : P < 0)
   rw [this]; exact hz
 
 /-- ST data of the rim (C) `(m1-, m2-, xb, m1+, xa)` = `(6,2,4,0,3)` at `am = bp`. -/
-theorem rimCe_st (hab : F.S.am = F.S.bp) (P q : ℝ) (hP : 0 < P)
+private theorem rimCe_st (hab : F.S.am = F.S.bp) (P q : ℝ) (hP : 0 < P)
     (hV1 : 0 < F.S.sm * F.S.hm * q + F.S.tm * F.S.km * P) (hQ : 0 < q + P) :
     (∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 →
       ST 1 ⟨F.S.tm, 0, -F.S.hm⟩ ⟨q, P, 0⟩
@@ -2031,7 +2031,7 @@ theorem rimCe_rupert (hab : F.S.am = F.S.bp) (P q : ℝ) (hP : 0 < P)
   rw [this]; exact hz
 
 /-- Rim (C) at `am = bp`, depth pattern `Q5s` (lex). -/
-theorem rimCe_rupert_Q5s (hab : F.S.am = F.S.bp) (P q : ℝ) (hP : 0 < P)
+private theorem rimCe_rupert_Q5s (hab : F.S.am = F.S.bp) (P q : ℝ) (hP : 0 < P)
     (hV1 : 0 < F.S.sm * F.S.hm * q + F.S.tm * F.S.km * P) (hQ : 0 < q + P)
     (hQe : ∀ᶠ s in 𝓝[>] (0 : ℝ), Q5s fun i : ZMod 5 =>
       F.toFrame7.GG (quint (⟨F.S.tm, 0, -F.S.hm⟩ : C3) ⟨0, F.S.sm, -F.S.km⟩ ⟨0, 1, 0⟩ ⟨F.S.tp, 0, F.S.hp⟩ ⟨1, 0, 0⟩ i)
@@ -2051,7 +2051,7 @@ theorem rimCe_rupert_Q5s (hab : F.S.am = F.S.bp) (P q : ℝ) (hP : 0 < P)
   simp only [hc]; exact hQe
 
 /-- ST data of the rim (D') `(xa, m1-, v, m2-, xb)` = `(3,6,5,2,4)` at `am = bp`. -/
-theorem rimDp_st (hab : F.S.am = F.S.bp) (P q : ℝ) (hP : 0 < P)
+private theorem rimDp_st (hab : F.S.am = F.S.bp) (P q : ℝ) (hP : 0 < P)
     (hV1 : F.S.sm * F.S.hm * q + F.S.tm * F.S.km * P < 0) (hQ : q + P < 0) :
     (∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 →
       ST 1 ⟨F.S.tm, 0, -F.S.hm⟩ ⟨q, P, 0⟩
@@ -2085,7 +2085,7 @@ theorem rimDp_st (hab : F.S.am = F.S.bp) (P q : ℝ) (hP : 0 < P)
     · exact absurd (by simp [quint_1]) (hj' 1)
 
 /-- Rim (D') at `am = bp`, depth pattern `Q5t` (lex). -/
-theorem rimDp_rupert (hab : F.S.am = F.S.bp) (P q : ℝ) (hP : 0 < P)
+private theorem rimDp_rupert (hab : F.S.am = F.S.bp) (P q : ℝ) (hP : 0 < P)
     (hV1 : F.S.sm * F.S.hm * q + F.S.tm * F.S.km * P < 0) (hQ : q + P < 0)
     (hQe : ∀ᶠ s in 𝓝[>] (0 : ℝ), Q5t fun i : ZMod 5 =>
       F.toFrame7.GG (quint (⟨1, 0, 0⟩ : C3) ⟨F.S.tm, 0, -F.S.hm⟩ ⟨0, 0, 0⟩ ⟨0, F.S.sm, -F.S.km⟩ ⟨0, 1, 0⟩ i)
@@ -2251,7 +2251,7 @@ theorem thmMp (hα : F.a12 < F.a11) (hab : F.S.am = F.S.bp) (hc : F.S.cm ≤ F.S
 
 /-- Rim (S1) `(m1-, m2-, xb, xa)` = `(6,2,4,3)` at `u0`, tilt `(q, P, 0)` with `P > 0`, `V1 > 0`: the
 bridge, with a `Q4` hypothesis on the tilted depths. -/
-theorem rimS1_rupert (hb : F.S.bp < F.S.am) (P q : ℝ) (hP : 0 < P)
+private theorem rimS1_rupert (hb : F.S.bp < F.S.am) (P q : ℝ) (hP : 0 < P)
     (hV1 : 0 < F.S.sm * F.S.hm * q + F.S.tm * F.S.km * P)
     (hQe : ∀ᶠ s in 𝓝[>] (0 : ℝ), Q4 fun i => F.toFrame7.GG
         (quad (⟨F.S.tm, 0, -F.S.hm⟩ : C3) ⟨0, F.S.sm, -F.S.km⟩ ⟨0, 1, 0⟩ ⟨1, 0, 0⟩ i) ⟨F.S.tm, 0, -F.S.hm⟩ +
@@ -2275,7 +2275,7 @@ theorem rimS1_rupert (hb : F.S.bp < F.S.am) (P q : ℝ) (hP : 0 < P)
   · exact absurd rfl h0
 
 /-- Rim (S2) `(v, m2-, xb, xa, m1+)` = `(5,2,4,3,0)` at `u0`, tilt `P < 0`, `V1 < 0`, robust depths. -/
-theorem rimS2_rupert (hb : F.S.bp < F.S.am) (P q : ℝ) (hP : P < 0)
+private theorem rimS2_rupert (hb : F.S.bp < F.S.am) (P q : ℝ) (hP : P < 0)
     (hV1 : F.S.sm * F.S.hm * q + F.S.tm * F.S.km * P < 0)
     (hz : IsRobustUnimodal (k := 5) fun i : ZMod 5 => ![0, F.u0Z2, F.u0X, F.u0T, F.u0Z1] i) :
     IsRupert (Finset.univ.image x) := by

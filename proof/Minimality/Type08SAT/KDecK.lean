@@ -34,7 +34,7 @@ def rowSK (U : List LitW) (Cs : List (List LitW)) (chunks : List (List W)) (n : 
   rowSKc U Cs (decRow n).1 (decRow n).2.1 ((decRow n).2.2.map (litOfCW chunks))
 
 /-- A checked row holds under `rhoW` of every non-Rupert type 08 shape, given the class literals `U` and the the class clauses `Cs`. -/
-theorem rowSKc_holds (U : List LitW) (Cs : List (List LitW)) (F : S0xFac 7 f08 x) (hx : Function.Injective x)
+private theorem rowSKc_holds (U : List LitW) (Cs : List (List LitW)) (F : S0xFac 7 f08 x) (hx : Function.Injective x)
     (hNR : ¬ IsRupert (univ.image x)) (hG : GeoOK (geoF F)) (hU : ∀ l ∈ U, evalW (rhoW (geoF F)) l = true)
     (hC : ∀ C ∈ Cs, HoldsW (rhoW (geoF F)) C)
     {fam : Nat} {p : List Nat} {cl : List LitW} (h : rowSKc U Cs fam p cl = true) : HoldsW (rhoW (geoF F)) cl := by

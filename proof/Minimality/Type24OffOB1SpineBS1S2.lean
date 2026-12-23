@@ -36,7 +36,7 @@ variable {x : Fin 7 → ℝ³}
 
 /-- Pure core: the depth relation `<e5, e5> = β (m2 Z2 - Z6 + m4 Z4)` with `h6hi` and `m2 + m4 > 1`, `β > 0`
 puts `z6` above `z0` and `max (z2, z4)` above `z0`. -/
-theorem bs1_depth_core {β m2 m4 E Z2 Z4 Z6 : ℝ} (hβ : 0 < β) (hm2 : 0 < m2) (hm4 : 0 < m4)
+private theorem bs1_depth_core {β m2 m4 E Z2 Z4 Z6 : ℝ} (hβ : 0 < β) (hm2 : 0 < m2) (hm4 : 0 < m4)
     (hm : 1 < m2 + m4) (hE : 0 < E) (h2 : Z2 ≤ Z6) (h4 : Z4 ≤ Z6)
     (hrel : E = β * (m2 * Z2 - Z6 + m4 * Z4)) : 0 < Z6 ∧ (0 < Z2 ∨ 0 < Z4) := by
   have hz6 : 0 < Z6 := by
@@ -51,13 +51,13 @@ theorem bs1_depth_core {β m2 m4 E Z2 Z4 Z6 : ℝ} (hβ : 0 < β) (hm2 : 0 < m2)
   nlinarith [mul_nonneg hβ.le (mul_nonneg hm2.le (neg_nonneg.2 c2)), mul_nonneg hβ.le (mul_nonneg hm4.le (neg_nonneg.2 c4)),
     mul_pos hβ hz6]
 
-theorem bs1_rep (F : S0xFac 9 s0x_S24 x) (v : Fin 7) :
+private theorem bs1_rep (F : S0xFac 9 s0x_S24 x) (v : Fin 7) :
     x v - x 1 = oblX0 x v • (x 0 - x 1) + oblX2 x v • (x 2 - x 1) + oblX6 x v • (x 6 - x 1) := by
   have T := type24OfFac F
   rw [T.rep v]; abel
 
 /-- `det3 (x0 - x6) (x2 - x6) (x4 - x6) = S4 * det24`, `S4 = a4 + b4 + c4 - 1`. -/
-theorem bs1_det_r (F : S0xFac 9 s0x_S24 x) :
+private theorem bs1_det_r (F : S0xFac 9 s0x_S24 x) :
     det3 (x 0 - x 6) (x 2 - x 6) (x 4 - x 6) =
       (oblX0 x 4 + oblX2 x 4 + oblX6 x 4 - 1) * det24 x := by
   have er : x 0 - x 6 = (1:ℝ) • (x 0 - x 1) + (0:ℝ) • (x 2 - x 1) + (-1:ℝ) • (x 6 - x 1) := by module
@@ -69,7 +69,7 @@ theorem bs1_det_r (F : S0xFac 9 s0x_S24 x) :
   rw [er, ep, eq', Minimality.T24.M4.det3_frame]
   ring
 
-theorem bs1_det24 (x : Fin 7 → ℝ³) : det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) = det24 x := by
+private theorem bs1_det24 (x : Fin 7 → ℝ³) : det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) = det24 x := by
   have := Minimality.T24.M4.det3_frame x 1 0 0 0 1 0 0 0 1
   simpa using this
 
@@ -129,7 +129,7 @@ def bs1Rim5 : ZMod 5 → Fin 7 := ![0, 4, 3, 6, 2]
 def bs1U5 : Finset (Fin 9) := {2, 3, 6, 7}
 def bs1Dn5 : Finset (Fin 9) := {0, 1, 4, 5, 8}
 
-theorem bs1_x34 {t : ℝ} (hd : x 3 - x 0 = (1:ℝ) • (x 4 - x 0) + t • (x 5 - x 0)) :
+private theorem bs1_x34 {t : ℝ} (hd : x 3 - x 0 = (1:ℝ) • (x 4 - x 0) + t • (x 5 - x 0)) :
     x 3 - x 4 = t • (x 5 - x 0) := by
   calc x 3 - x 4 = (x 3 - x 0) - (x 4 - x 0) := by abel
     _ = _ := by rw [hd]; module

@@ -50,7 +50,7 @@ def CrownARgt1Strict : Prop :=
 
 /-! ### Crown B is impossible when `p + q > 1` (the crown-B part of `C2Asm.cell2_ctx`, no box, no `gdet`) -/
 
-theorem crownB_false_pq (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hr : 1 < oblX6 x 3) (hq : oblX2 x 3 ≤ 1)
+private theorem crownB_false_pq (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hr : 1 < oblX6 x 3) (hq : oblX2 x 3 ≤ 1)
     (hpq : 1 < oblX0 x 3 + oblX2 x 3) (hk : 0 ≤ ⟪F.N 3, C2E9.bE9 x⟫) (hB : C2Asm.CrownB x) : False := by
   have ho := C2E9.omega3_pos_of_r F hr
   rcases le_or_gt (oblX6 x 4) (oblX6 x 3) with hcr | hcr
@@ -76,7 +76,7 @@ theorem crownB_false_pq (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hr : 1 < oblX6 x 
 /-! ### `RN7` lies in crown A -/
 
 /-- `RN7` (`N7·V = 0`, `h3 ≥ 1 > h4`) gives `z0 = z2`, `z4 < z0 ≤ z3` at `bE9`, hence crown A. -/
-theorem crownA_of_rn7 (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hRN : G13Corner3Proof.RN7 x F) :
+private theorem crownA_of_rn7 (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hRN : G13Corner3Proof.RN7 x F) :
     C2Asm.CrownA x := by
   obtain ⟨-, h7, -, -, -, -, -, h3, h4⟩ := hRN
   have e7 := C2CrownA.n7_V012_eq_bE9 F
@@ -159,7 +159,7 @@ theorem crown_data_of_rgt1 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestD
 
 /-! ### (a) `CrownARgt1Empty ⟹ q, r ≤ 1` on `C` -/
 
-theorem coreRest_r_le (hE : CrownARgt1Empty) {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
+private theorem coreRest_r_le (hE : CrownARgt1Empty) {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (hCR : CoreRestDomain x F s t) : Yf x 3 2 ≤ 1 := by
   by_contra hr
   push Not at hr
@@ -221,7 +221,7 @@ theorem tie_rows_of_L1a {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDoma
 /-- Algebraic core of the `q = 1` endpoint of `z6 < z2` at `e = x2 - x0` (A11 §1b): weak inequality from the tie
 and `z0 ≤ z3`; equality forces `G01 = G12 = 0`, `G02 = -G11`, `G00 = ω G11`, and then the mirror tie-04 row
 `⟪x5 - x0, x3 - x2⟫ = 0` contradicts the Cauchy-Schwarz bound for `e0, e6`. -/
-theorem z62_alg_q1 (e0 e2 e6 : ℝ³) (p q r w d e f : ℝ) (hq1 : q = 1) (hp : 0 < p) (hf : 0 < f) (hw0 : 0 < w)
+private theorem z62_alg_q1 (e0 e2 e6 : ℝ³) (p q r w d e f : ℝ) (hq1 : q = 1) (hp : 0 < p) (hf : 0 < f) (hw0 : 0 < w)
     (hw : w * p = q + r - 1) (h01 : ⟪e0, e2⟫ ≤ 0) (h26 : ⟪e2, e6⟫ ≤ 0)
     (hcs : 0 < ⟪e0, e0⟫ * ⟪e6, e6⟫ - ⟪e0, e6⟫ ^ 2)
     (htie : ⟪e2 - e0, e0 + w • e2⟫ = 0) (h30 : 0 ≤ ⟪(p • e0 + q • e2 + r • e6) - e0, e0 + w • e2⟫)
@@ -282,7 +282,7 @@ theorem z62_alg_q1 (e0 e2 e6 : ℝ³) (p q r w d e f : ℝ) (hq1 : q = 1) (hp : 
   exact lt_irrefl 0 hcs
 
 /-- The `q = 1` endpoint at `x`, given the mirror tie-04 row `⟪x0, x3 - x2⟫ = ⟪x5, x3 - x2⟫`. -/
-theorem z6_lt_z2_e_q1 (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hq : oblX2 x 3 = 1)
+private theorem z6_lt_z2_e_q1 (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hq : oblX2 x 3 = 1)
     (htie : ⟪x 0, C2E9.bE9 x⟫ = ⟪x 2, C2E9.bE9 x⟫) (h03 : ⟪x 0, C2E9.bE9 x⟫ ≤ ⟪x 3, C2E9.bE9 x⟫)
     (h04 : ⟪x 0, x 3 - x 2⟫ = ⟪x 5, x 3 - x 2⟫) : ⟪x 6, x 2 - x 0⟫ < ⟪x 2, x 2 - x 0⟫ := by
   have T := T24.M4.type24OfFac F
@@ -320,7 +320,7 @@ theorem z6_lt_z2_e_q1 (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hq : oblX2 x 3 = 1)
 
 /-- **A11 §1b endpoint**: on `C` with `q = 1`, the tie and `z0 ≤ z3` at `bE9` give `z6 < z2` at `e = x2 - x0`
 (the mirror `TailFacetTieWeak` endpoint supplies the tie-04 row; no `r > 1`, no `p + q > 1`). -/
-theorem z6_lt_z2_e_q1' {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t) (hq : oblX2 x 3 = 1)
+private theorem z6_lt_z2_e_q1' {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t) (hq : oblX2 x 3 = 1)
     (htie : ⟪x 0, C2E9.bE9 x⟫ = ⟪x 2, C2E9.bE9 x⟫) (h03 : ⟪x 0, C2E9.bE9 x⟫ ≤ ⟪x 3, C2E9.bE9 x⟫) :
     ⟪x 6, x 2 - x 0⟫ < ⟪x 2, x 2 - x 0⟫ := by
   have hCR' := G13Assembly2.coreRest_mirror hCR (G10DUWire.notRupert_of_coreRest hCR)
@@ -389,7 +389,7 @@ theorem c2ResTie_iff : C2ResTie ↔ C2Asm.C2ResTieQ1 ∧ C2Asm.C2ResTieE5 := by
 /-! ## Job 2 (A11 §1c): `C ∧ L1a ∧ r > 1 ⟹ RN7` with the strict beta sign -/
 
 /-- On the tie `z0 = z2` at `bE9`, `V012 = A • bE9` (`A = G11 - G01`). -/
-theorem v012_eq_of_tie (htie : ⟪x 0, C2E9.bE9 x⟫ = ⟪x 2, C2E9.bE9 x⟫) :
+private theorem v012_eq_of_tie (htie : ⟪x 0, C2E9.bE9 x⟫ = ⟪x 2, C2E9.bE9 x⟫) :
     V012 x = (Gm x 1 1 - Gm x 0 1) • C2E9.bE9 x := by
   have g00 : Gm x 0 0 = ⟪x 0 - x 1, x 0 - x 1⟫ := rfl
   have g01 : Gm x 0 1 = ⟪x 0 - x 1, x 2 - x 1⟫ := rfl
@@ -404,7 +404,7 @@ theorem v012_eq_of_tie (htie : ⟪x 0, C2E9.bE9 x⟫ = ⟪x 2, C2E9.bE9 x⟫) :
   rw [V012_eq, hBw, C2E9.bE9, capView]; module
 
 /-- On the tie, `z0 ≤ z3` at `bE9` gives `h3 ≥ 1`. -/
-theorem h3_ge_of_tie (F : S0xFac 9 s0x_S24 x) (hO : OB1 x)
+private theorem h3_ge_of_tie (F : S0xFac 9 s0x_S24 x) (hO : OB1 x)
     (htie : ⟪x 0, C2E9.bE9 x⟫ = ⟪x 2, C2E9.bE9 x⟫) (h03 : ⟪x 0, C2E9.bE9 x⟫ ≤ ⟪x 3, C2E9.bE9 x⟫) :
     1 ≤ h012 x 3 := by
   obtain ⟨hA, -, hM, -⟩ := FootView012b.v012_pos_of_ob1 F hO
@@ -494,7 +494,7 @@ theorem c2Ctx_facts {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (C : C2Asm.C2Ctx x F s 
 /-! ## Job 2 (A11 §2b, test 3): `p + q > 1` from `r ≤ 1`, and both on `q, r ≤ 1` -/
 
 /-- `C ∧ r ≤ 1 ⟹ p + q > 1` (`h3 > 1` from `A8.pkg2`, `h3 = p + q - r μ`, `μ ≥ 0`). -/
-theorem pq_gt_of_r_le {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem pq_gt_of_r_le {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hr : Yf x 3 2 ≤ 1) : 1 < Yf x 3 0 + Yf x 3 1 := by
   have h3 := (A8.pkg2 hCR hr).2.2.1
   obtain ⟨-, -, hM, hmu⟩ := FootView012b.v012_pos_of_ob1 F hCR.1

@@ -39,7 +39,7 @@ variable {n : Type*} [Fintype n]
 
 omit [Fintype n] in
 /-- The two splitting facts: `(S_ab - s_a s_b) G_ab ≥ 0` termwise, `s = √ diag S`. -/
-theorem split_term_nonneg (S G : Matrix n n ℝ) (hSd : ∀ a, 0 ≤ S a a)
+private theorem split_term_nonneg (S G : Matrix n n ℝ) (hSd : ∀ a, 0 ≤ S a a)
     (hSo : ∀ a b, a ≠ b → S a b ≤ √(S a a) * √(S b b))
     (hGo : ∀ a b, a ≠ b → G a b ≤ 0) (a b : n) :
     0 ≤ (S a b - √(S a a) * √(S b b)) * G a b := by
@@ -57,7 +57,7 @@ theorem pairing_split (S G : Matrix n n ℝ) :
   rw [← sum_add_distrib]
   exact sum_congr rfl fun b _ => by ring
 
-theorem rank_one_nonneg (G : Matrix n n ℝ) (hG : G.PosSemidef) (s : n → ℝ) :
+private theorem rank_one_nonneg (G : Matrix n n ℝ) (hG : G.PosSemidef) (s : n → ℝ) :
     0 ≤ ∑ a, ∑ b, s a * s b * G a b := by
   have h := hG.dotProduct_mulVec_nonneg s
   have : ∑ a, ∑ b, s a * s b * G a b = star s ⬝ᵥ (G *ᵥ s) := by
@@ -138,7 +138,7 @@ variable {Y : Finset (Fin 3 → ℝ)} {ι : Type*} [Fintype ι]
 noncomputable def certMatrix (L : ι → EQLeaf Y) : Matrix (Fin 3) (Fin 3) ℝ :=
   fun a b => - ∑ i, (L i).lam * ((L i).σ a * (L i).ρ b + (L i).σ b * (L i).ρ a) / 2
 
-theorem leaf_pairing (G : Matrix (Fin 3) (Fin 3) ℝ) (hsym : ∀ a b, G a b = G b a)
+private theorem leaf_pairing (G : Matrix (Fin 3) (Fin 3) ℝ) (hsym : ∀ a b, G a b = G b a)
     (lam : ℝ) (σ ρ : Fin 3 → ℝ) :
     ∑ a, ∑ b, lam * ((σ a * ρ b + σ b * ρ a) / 2 * G a b) = lam * ((G *ᵥ σ) ⬝ᵥ ρ) := by
   simp only [Fin.sum_univ_three, dotProduct, mulVec, Fin.sum_univ_three]
@@ -164,14 +164,14 @@ theorem pairing_certMatrix (L : ι → EQLeaf Y) (G : Matrix (Fin 3) (Fin 3) ℝ
         G a b) := Finset.sum_comm
     _ = _ := sum_congr rfl fun i _ => h2 i
 
-theorem gram_symm (E : Matrix (Fin 3) (Fin 3) ℝ) (a b : Fin 3) :
+private theorem gram_symm (E : Matrix (Fin 3) (Fin 3) ℝ) (a b : Fin 3) :
     (Eᵀ * E) a b = (Eᵀ * E) b a := by
   simp only [Matrix.mul_apply, Matrix.transpose_apply]
   exact sum_congr rfl fun c _ => mul_comm _ _
 
 /-- A positive pairing `∑ S_ab G_ab` of the certificate matrix with a symmetric `G` gives a leaf with
 `(G σ_i) ⬝ᵥ ρ_i < 0`. -/
-theorem exists_neg_leaf (L : ι → EQLeaf Y)
+private theorem exists_neg_leaf (L : ι → EQLeaf Y)
     (G : Matrix (Fin 3) (Fin 3) ℝ) (hsym : ∀ a b, G a b = G b a)
     (hpos : 0 < ∑ a, ∑ b, certMatrix L a b * G a b) : ∃ i, (G *ᵥ (L i).σ) ⬝ᵥ (L i).ρ < 0 := by
   rw [pairing_certMatrix L G hsym] at hpos
@@ -194,10 +194,10 @@ theorem isRupert_of_neg_leaf (L : ι → EQLeaf Y) (E : Matrix (Fin 3) (Fin 3) �
   exact isRupert_of_conv_pair_closure (L i).hk E hE (L i).y (L i).hy Y (L i).hyY (L i).hρ
     (L i).hσ hneg
 
-theorem gram_psd (E : Matrix (Fin 3) (Fin 3) ℝ) : (Eᵀ * E).PosSemidef := by
+private theorem gram_psd (E : Matrix (Fin 3) (Fin 3) ℝ) : (Eᵀ * E).PosSemidef := by
   simpa using Matrix.posSemidef_conjTranspose_mul_self E
 
-theorem gram_ne_zero (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det) : Eᵀ * E ≠ 0 := by
+private theorem gram_ne_zero (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det) : Eᵀ * E ≠ 0 := by
   intro h
   have := congrArg Matrix.det h
   rw [Matrix.det_mul, Matrix.det_transpose, Matrix.det_zero] at this
@@ -216,7 +216,7 @@ theorem isRupert_of_eq_cert (L : ι → EQLeaf Y)
     (pairing_pos_of_psd_obtuse _ _ hSd hSo (gram_psd E) (gram_ne_zero E hE) hGo)
 
 /-- A point is in the closure of `S` if the segment from it towards `q₀` enters `S` immediately. -/
-theorem mem_closure_of_segment {S : Set (Fin 3 → ℝ)} {ρ q₀ : Fin 3 → ℝ}
+private theorem mem_closure_of_segment {S : Set (Fin 3 → ℝ)} {ρ q₀ : Fin 3 → ℝ}
     (h : ∀ t : ℝ, 0 < t → t ≤ 1 → (1 - t) • ρ + t • q₀ ∈ S) : ρ ∈ closure S := by
   have hc : Continuous fun t : ℝ => (1 - t) • ρ + t • q₀ := by fun_prop
   have h0 : Filter.Tendsto (fun t : ℝ => (1 - t) • ρ + t • q₀) (nhdsWithin 0 (Set.Ioi 0))
@@ -272,7 +272,7 @@ noncomputable def EQLeaf.ofNonstrict {Y : Finset (Fin 3 → ℝ)} {k : ℕ} (hk 
 
 /-- Sqrt-free form of the strict off-diagonal condition of Lemma D: `S_ab ≤ 0` or
 `S_ab² < S_aa S_bb` (with `S_aa, S_bb > 0`) gives `S_ab < √S_aa √S_bb`. -/
-theorem lt_sqrt_mul_of_sq {s a b : ℝ} (ha : 0 < a) (hb : 0 < b) (h : s ≤ 0 ∨ s ^ 2 < a * b) :
+private theorem lt_sqrt_mul_of_sq {s a b : ℝ} (ha : 0 < a) (hb : 0 < b) (h : s ≤ 0 ∨ s ^ 2 < a * b) :
     s < √a * √b := by
   rcases h with h | h
   · exact lt_of_le_of_lt h (mul_pos (Real.sqrt_pos.2 ha) (Real.sqrt_pos.2 hb))

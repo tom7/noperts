@@ -19,21 +19,21 @@ open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimali
 /-! ### pure real core (A127 2a `E > LB`, A131 sec. 3) -/
 
 /-- A-orthogonalization identities (`u X - v k = i`, `v Y - u k = j`) -/
-theorem orth_F {g X Y i j k e f β u v : ℝ} (hu : u * X - v * k = i) (hv : v * Y - u * k = j) :
+private theorem orth_F {g X Y i j k e f β u v : ℝ} (hu : u * X - v * k = i) (hv : v * Y - u * k = j) :
     β * g + e * i + f * j = (u + v) * (e * X + β * i - f * k) -
       v * ((e * X + β * i - f * k) - (f * Y + β * j - e * k)) + β * (g - u * i - v * j) := by
   linear_combination (-e) * hu + (-f) * hv
 
-theorem orth_LA {g X Y i j k q r δ u v : ℝ} (hu : u * X - v * k = i) (hv : v * Y - u * k = j) :
+private theorem orth_LA {g X Y i j k q r δ u v : ℝ} (hu : u * X - v * k = i) (hv : v * Y - u * k = j) :
     -δ * g - q * i - r * j = -δ * (g - u * i - v * j) - u * (q * X + δ * i - r * k) -
       v * (r * Y + δ * j - q * k) := by
   linear_combination q * hu + r * hv
 
-theorem orth_gi {g X i j k u v : ℝ} (hu : u * X - v * k = i) :
+private theorem orth_gi {g X i j k u v : ℝ} (hu : u * X - v * k = i) :
     g + i = (g - u * i - v * j) + (u + v) * (X + i) - v * (X + i - j + k) := by
   linear_combination (-1 : ℝ) * hu
 
-theorem orth_S2 {g X i j k u v : ℝ} (hu : u * X - v * k = i) :
+private theorem orth_S2 {g X i j k u v : ℝ} (hu : u * X - v * k = i) :
     g + X + 2 * i = (g - u * i - v * j) + (1 + (u + v)) * (X + i) - v * (X + i - j + k) := by
   linear_combination (-1 : ℝ) * hu
 
@@ -66,7 +66,7 @@ theorem E_pos_F {E D F w Yj gj : ℝ} (hYj : 0 < Yj) (hgj : 0 < gj) (hw : 0 < w)
   · nlinarith [mul_nonneg hD (sub_pos.2 hgw).le, mul_pos hw (sub_pos.2 hDE), mul_pos hYj (sub_pos.2 hDE)]
   · nlinarith [mul_neg_of_pos_of_neg hgj hD, mul_pos hw hE, mul_pos hYj hE]
 
-theorem F'_lt {F' D' w Xi gi : ℝ} (hXi : 0 < Xi) (hgw : gi < w * Xi) (hD : 0 < D') (hc : Xi * F' ≤ gi * D') :
+private theorem F'_lt {F' D' w Xi gi : ℝ} (hXi : 0 < Xi) (hgw : gi < w * Xi) (hD : 0 < D') (hc : Xi * F' ≤ gi * D') :
     F' < w * D' := by
   by_contra hge; push Not at hge
   nlinarith [mul_pos hD (sub_pos.2 hgw), mul_nonneg hXi.le (sub_nonneg.2 hge)]
@@ -132,7 +132,7 @@ theorem core_neg {E LB LA LC J0 F g0 u v ν Q β f p δ : ℝ}
   nlinarith [hLA', t1, t2, t3, t4, t5, hP5, hF]
 
 /-- `J0 = s ρ - t ν`, `Q0 = s (w D' - F') + t (w E - F)`, `LA = -s F' - t F`, `LB = s D' + t E` -/
-theorem quad_rows {g X Y i j k p q r a b c d e f s t : ℝ}
+private theorem quad_rows {g X Y i j k p q r a b c d e f s t : ℝ}
     (hp : p = 1 + s * (a - 1) + t * (d - 1)) (hq : q = s * b + t * e) (hr : r = s * c + t * f) :
     (-(1 - p) * g - q * i - r * j = -s * ((1 - a) * g + b * i + c * j) - t * ((1 - d) * g + e * i + f * j)) ∧
     (q * X + (1 - p) * i - r * k = s * (b * X + (1 - a) * i - c * k) + t * (e * X + (1 - d) * i - f * k)) ∧
@@ -143,7 +143,7 @@ theorem quad_rows {g X Y i j k p q r a b c d e f s t : ℝ}
   refine ⟨by ring, by ring, by ring⟩
 
 /-- `P5 <= 0` in the form (6): `Q LB + f J0 - β LA <= E + F` -/
-theorem p5_form {g X Y i j k p q r d e f : ℝ} :
+private theorem p5_form {g X Y i j k p q r d e f : ℝ} :
     -p * ((1 - d) * g + e * i + f * j) + (q - 1) * (e * X + (1 - d) * i - f * k) +
       r * (f * Y + (1 - d) * j - e * k) =
     -((e * X + (1 - d) * i - f * k) + ((1 - d) * g + e * i + f * j) -
@@ -157,25 +157,25 @@ theorem f_gt_bZ {s t a d c f p r : ℝ} (hp : p = 1 + s * (a - 1) + t * (d - 1))
     (1 - d) * (c - r) < f * (p - a) := by
   subst hp hr; nlinarith [mul_pos (sub_pos.2 hs1) hW]
 
-theorem fin_nonneg {E F LA LB J0 Q0 Z f β Q w : ℝ} (hQ0 : Q0 = LA + w * LB)
+private theorem fin_nonneg {E F LA LB J0 Q0 Z f β Q w : ℝ} (hQ0 : Q0 = LA + w * LB)
     (h5 : Q * LB + f * J0 - β * LA ≤ E + F) (hFb : F ≤ (Q - 1 + β * w) * E) (hbz : β * Z < f)
     (hdep : Q0 ≤ Z * J0) (hJ0 : 0 < J0) (hβ : 0 ≤ β) (hQβw : 0 < Q + β * w) : LB < E := by
   by_contra hle; push Not at hle
   nlinarith [mul_pos (sub_pos.2 hbz) hJ0, mul_nonneg hβ (sub_nonneg.2 hdep),
     mul_nonneg hQβw.le (sub_nonneg.2 hle)]
 
-theorem Q0_id {g X i j k p q r a b c d e f s t w : ℝ}
+private theorem Q0_id {g X i j k p q r a b c d e f s t w : ℝ}
     (hp : p = 1 + s * (a - 1) + t * (d - 1)) (hq : q = s * b + t * e) (hr : r = s * c + t * f) :
     (-(1 - p) * g - q * i - r * j) + w * (q * X + (1 - p) * i - r * k) =
       s * (w * (b * X + (1 - a) * i - c * k) - ((1 - a) * g + b * i + c * j)) +
       t * (w * (e * X + (1 - d) * i - f * k) - ((1 - d) * g + e * i + f * j)) := by
   subst hp hq hr; ring
 
-theorem nuJ_id {X Y i j k d e f : ℝ} :
+private theorem nuJ_id {X Y i j k d e f : ℝ} :
     ((e * X + (1 - d) * i - f * k) - (f * Y + (1 - d) * j - e * k)) - (1 - d) * (X + i - j + k) =
       (e + f - (1 - d)) * (X + k) - f * (X + Y + 2 * k) := by ring
 
-theorem EF_id {g X i j k d e f w : ℝ} :
+private theorem EF_id {g X i j k d e f w : ℝ} :
     (e + f + (1 - d) * w) * (g + X + 2 * i) +
       ((e + f - (1 - d)) * w * (X + i) - ((1 + w) * f * (X + i - j + k) + (e + f - (1 - d)) * (g + i))) =
     (1 + w) * ((e * X + (1 - d) * i - f * k) + ((1 - d) * g + e * i + f * j)) := by ring
@@ -341,7 +341,7 @@ variable {x : Fin 7 → ℝ³}
 noncomputable def b2vec (x : Fin 7 → ℝ³) (P Q R : ℝ) : ℝ³ :=
   P • (x 0 - x 1) + Q • (x 2 - x 1) + R • (x 6 - x 1)
 
-theorem b2ipv (x : Fin 7 → ℝ³) (P Q R P' Q' R' : ℝ) :
+private theorem b2ipv (x : Fin 7 → ℝ³) (P Q R P' Q' R' : ℝ) :
     ⟪b2vec x P Q R, b2vec x P' Q' R'⟫ = P * P' * Gm x 0 0 + (P * Q' + Q * P') * Gm x 0 1 +
       (P * R' + R * P') * Gm x 0 2 + Q * Q' * Gm x 1 1 + (Q * R' + R * Q') * Gm x 1 2 +
       R * R' * Gm x 2 2 := by
@@ -349,8 +349,8 @@ theorem b2ipv (x : Fin 7 → ℝ³) (P Q R P' Q' R' : ℝ) :
   unfold b2vec
   rw [inner_c3, ← c00, ← c01, ← c02, ← c11, ← c12, ← c22]
 
-theorem b2vA (x : Fin 7 → ℝ³) : x 0 - x 1 = b2vec x 1 0 0 := by unfold b2vec; module
-theorem b2vB (x : Fin 7 → ℝ³) : x 2 - x 1 = b2vec x 0 1 0 := by unfold b2vec; module
+private theorem b2vA (x : Fin 7 → ℝ³) : x 0 - x 1 = b2vec x 1 0 0 := by unfold b2vec; module
+private theorem b2vB (x : Fin 7 → ℝ³) : x 2 - x 1 = b2vec x 0 1 0 := by unfold b2vec; module
 theorem b2vC (x : Fin 7 → ℝ³) : x 6 - x 1 = b2vec x 0 0 1 := by unfold b2vec; module
 theorem b2vN (F : S0xFac 9 s0x_S24 x) (v : Fin 7) :
     x v - x 0 = b2vec x (oblX0 x v - 1) (oblX2 x v) (oblX6 x v) := by
@@ -361,7 +361,7 @@ theorem b2vD (F : S0xFac 9 s0x_S24 x) (u v : Fin 7) :
   unfold b2vec
   rw [show x u - x v = (x u - x 1) - (x v - x 1) by abel, A66.coord_eq F u, A66.coord_eq F v]; module
 
-theorem b2gm_sym (x : Fin 7 → ℝ³) :
+private theorem b2gm_sym (x : Fin 7 → ℝ³) :
     Gm x 1 0 = Gm x 0 1 ∧ Gm x 2 0 = Gm x 0 2 ∧ Gm x 2 1 = Gm x 1 2 := by
   refine ⟨?_, ?_, ?_⟩ <;> simp [Gm, frameGram] <;> exact real_inner_comm _ _
 
@@ -459,7 +459,7 @@ theorem b2_nuE (x : Fin 7 → ℝ³) :
   rw [show x 2 - x 6 = (x 2 - x 1) - (x 6 - x 1) by abel, inner_sub_right,
     real_inner_comm (x 5 - x 0) (x 2 - x 1), real_inner_comm (x 5 - x 0) (x 6 - x 1)]
 
-theorem b2_rhoE (x : Fin 7 → ℝ³) :
+private theorem b2_rhoE (x : Fin 7 → ℝ³) :
     -⟪x 4 - x 0, x 2 - x 6⟫ = ⟪x 6 - x 1, x 4 - x 0⟫ - ⟪x 2 - x 1, x 4 - x 0⟫ := by
   rw [show x 2 - x 6 = (x 2 - x 1) - (x 6 - x 1) by abel, inner_sub_right,
     real_inner_comm (x 4 - x 0) (x 2 - x 1), real_inner_comm (x 4 - x 0) (x 6 - x 1)]; ring

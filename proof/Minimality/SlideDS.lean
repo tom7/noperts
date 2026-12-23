@@ -435,7 +435,7 @@ theorem isRupert_of_slideG (V M : Finset ℝ³) (u₀ e : ℝ³) (hu₀ : u₀ �
 
 /-- A product of two affine functions of `t`, negative at `0`, stays negative for small
 `t > 0`. -/
-theorem eventually_mul_affine_neg {A B C D : ℝ} (h : A * C < 0) :
+private theorem eventually_mul_affine_neg {A B C D : ℝ} (h : A * C < 0) :
     ∀ᶠ t in 𝓝[>] (0 : ℝ), (A + t * B) * (C + t * D) < 0 := by
   have hc : Continuous fun t : ℝ => (A + t * B) * (C + t * D) := by fun_prop
   have h0 : (fun t : ℝ => (A + t * B) * (C + t * D)) 0 < 0 := by simpa using h

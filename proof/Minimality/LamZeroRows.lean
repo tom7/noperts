@@ -18,7 +18,7 @@ open Finset Filter Minimality Minimality.RimCell Minimality.T24.ResidueRows Mini
   Minimality.WedgeClosure Minimality.PStarPivot Minimality.TailLamPos
 
 /-- Lam = 0 case: closure of the cell cone of `rho1` via the wedge lemma. -/
-lemma rho1_closure_lam0 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
+private lemma rho1_closure_lam0 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
     (hw : 0 < Y 3 1 + Y 3 2 - 1) (hq1 : 1 < Y 3 1)
     (hXi : 0 < (Matrix.of ![Y 5 - Y 0, Y 2 - Y 0, ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1]]).det)
     (hLam0 : (Matrix.of ![Y 5 - Y 0, Y 4 - Y 0, ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1]]).det = 0)
@@ -295,7 +295,7 @@ lemma rho1_closure_lam0 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s
   exact ⟨hy_inj, hyY, hwedge.1, hwedge.2⟩
 
 /-- `rho1` cell-cone closure at `Lam ≥ 0`. -/
-lemma rho1_mem_closure_cellSet_ge {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
+private lemma rho1_mem_closure_cellSet_ge {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
     (hw : 0 < Y 3 1 + Y 3 2 - 1) (hq1 : 1 < Y 3 1)
     (hXi : 0 < (Matrix.of ![Y 5 - Y 0, Y 2 - Y 0, ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1]]).det)
     (hLam : 0 ≤ (Matrix.of ![Y 5 - Y 0, Y 4 - Y 0, ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1]]).det)
@@ -365,13 +365,13 @@ noncomputable def YT1120 : Fin 7 → Fin 3 → ℝ :=
 noncomputable def sT1120 : ℝ := (803469 / 1000000 : ℝ)
 noncomputable def tT1120 : ℝ := (6983821230888890899 / 2290794190264687500 : ℝ)
 
-lemma facts_H176 : Facts YH176 sH176 tH176 := by
+private lemma facts_H176 : Facts YH176 sH176 tH176 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
   first
   | (funext i; fin_cases i <;> norm_num [YH176, sH176, tH176])
   | (norm_num [YH176, sH176, tH176, Matrix.det_fin_three])
 
-lemma hyps_H176 :
+private lemma hyps_H176 :
     0 < YH176 3 1 + YH176 3 2 - 1 ∧ 1 < YH176 3 1 ∧
     0 < (Matrix.of ![YH176 5 - YH176 0, YH176 2 - YH176 0, ![YH176 3 0, 0, YH176 3 1 + YH176 3 2 - 1]]).det ∧
     (Matrix.of ![YH176 5 - YH176 0, YH176 4 - YH176 0, ![YH176 3 0, 0, YH176 3 1 + YH176 3 2 - 1]]).det = 0 ∧
@@ -388,13 +388,13 @@ example : let y : ZMod 4 → Fin 3 → ℝ := ![YH176 0, YH176 5, YH176 3, YH176
   obtain ⟨a, b, c, d, e⟩ := hyps_H176
   exact rho1_mem_closure_cellSet_ge facts_H176 a b c d.ge e
 
-lemma facts_T1120 : Facts YT1120 sT1120 tT1120 := by
+private lemma facts_T1120 : Facts YT1120 sT1120 tT1120 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
   first
   | (funext i; fin_cases i <;> norm_num [YT1120, sT1120, tT1120])
   | (norm_num [YT1120, sT1120, tT1120, Matrix.det_fin_three])
 
-lemma hyps_T1120 :
+private lemma hyps_T1120 :
     0 < YT1120 3 1 + YT1120 3 2 - 1 ∧ 1 < YT1120 3 1 ∧
     0 < (Matrix.of ![YT1120 5 - YT1120 0, YT1120 2 - YT1120 0, ![YT1120 3 0, 0, YT1120 3 1 + YT1120 3 2 - 1]]).det ∧
     (Matrix.of ![YT1120 5 - YT1120 0, YT1120 4 - YT1120 0, ![YT1120 3 0, 0, YT1120 3 1 + YT1120 3 2 - 1]]).det = 0 ∧

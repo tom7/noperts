@@ -26,12 +26,12 @@ open Finset Filter
 /-! ### The oblique frame -/
 
 /-- Generators against an oblique test vector `μ1 r1 + μ2 r2`. -/
-theorem inner_cross_ez_obl (O r1 r2 : ℝ²) (a b z a' b' z' μ1 μ2 : ℝ) :
+private theorem inner_cross_ez_obl (O r1 r2 : ℝ²) (a b z a' b' z' μ1 μ2 : ℝ) :
     ⟪cross ez (oblPt O r1 r2 a b z - oblPt O r1 r2 a' b' z'), oblPt 0 r1 r2 μ1 μ2 0⟫ =
       ((a - a') * μ2 - (b - b') * μ1) * cross2 r1 r2 := by
   simp [cross, ez, oblPt, cross2, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
-theorem inner_cross_obl_ez (O r1 r2 : ℝ²) (a b z a' b' z' μ1 μ2 : ℝ) :
+private theorem inner_cross_obl_ez (O r1 r2 : ℝ²) (a b z a' b' z' μ1 μ2 : ℝ) :
     ⟪cross (oblPt O r1 r2 a b z - oblPt O r1 r2 a' b' z') ez, oblPt 0 r1 r2 μ1 μ2 0⟫ =
       -(((a - a') * μ2 - (b - b') * μ1) * cross2 r1 r2) := by
   simp [cross, ez, oblPt, cross2, PiLp.inner_apply, Fin.sum_univ_three]; ring
@@ -46,7 +46,7 @@ theorem farDet_obl (O r1 r2 : ℝ²) (A A0 B B1 c z0 z1 : ℝ) :
         (r1 0 * (B * r2 0 - A * r1 0) + r1 1 * (B * r2 1 - A * r1 1)) := by
   simp [farDet, cross, ez, oblPt, cross2, PiLp.inner_apply]; ring
 
-theorem farDet_obl_neg (O r1 r2 : ℝ²) (A A0 B B1 c z0 z1 : ℝ) :
+private theorem farDet_obl_neg (O r1 r2 : ℝ²) (A A0 B B1 c z0 z1 : ℝ) :
     farDet (cross (oblPt O r1 r2 0 B1 z1 - oblPt O r1 r2 0 B c) ez)
       (cross (oblPt O r1 r2 0 B c - oblPt O r1 r2 A 0 c) ez)
       (cross ez (oblPt O r1 r2 A0 0 z0 - oblPt O r1 r2 A 0 c))
@@ -56,26 +56,26 @@ theorem farDet_obl_neg (O r1 r2 : ℝ²) (A A0 B B1 c z0 z1 : ℝ) :
   simp [farDet, cross, ez, oblPt, cross2, PiLp.inner_apply]; ring
 
 /-- The right angle at `a` in the oblique frame. -/
-theorem inner_obl_right_a (O r1 r2 : ℝ²) (A B c A0 z0 : ℝ) :
+private theorem inner_obl_right_a (O r1 r2 : ℝ²) (A B c A0 z0 : ℝ) :
     ⟪oblPt O r1 r2 A 0 c - oblPt O r1 r2 0 B c, oblPt O r1 r2 A0 0 z0 - oblPt O r1 r2 A 0 c⟫ =
       (A - A0) * (r1 0 * (B * r2 0 - A * r1 0) + r1 1 * (B * r2 1 - A * r1 1)) := by
   simp [oblPt, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
 /-- The right angle at `b` in the oblique frame. -/
-theorem inner_obl_right_b (O r1 r2 : ℝ²) (A B c B1 z1 : ℝ) :
+private theorem inner_obl_right_b (O r1 r2 : ℝ²) (A B c B1 z1 : ℝ) :
     ⟪oblPt O r1 r2 A 0 c - oblPt O r1 r2 0 B c, oblPt O r1 r2 0 B1 z1 - oblPt O r1 r2 0 B c⟫ =
       (B1 - B) * (r2 0 * (A * r1 0 - B * r2 0) + r2 1 * (A * r1 1 - B * r2 1)) := by
   simp [oblPt, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
 /-- Torques about a far end of the generators, in the oblique frame. -/
-theorem torque_obl_left (O r1 r2 : ℝ²) (a b z a' b' z' a2 b2 z2 a3 b3 z3 : ℝ) :
+private theorem torque_obl_left (O r1 r2 : ℝ²) (a b z a' b' z' a2 b2 z2 a3 b3 z3 : ℝ) :
     ⟪cross (oblPt O r1 r2 a b z - oblPt O r1 r2 a' b' z')
       (cross ez (oblPt O r1 r2 a2 b2 z2 - oblPt O r1 r2 a3 b3 z3)), ez⟫ =
       ((a - a') * r1 0 + (b - b') * r2 0) * ((a2 - a3) * r1 0 + (b2 - b3) * r2 0) +
       ((a - a') * r1 1 + (b - b') * r2 1) * ((a2 - a3) * r1 1 + (b2 - b3) * r2 1) := by
   simp [cross, ez, oblPt, PiLp.inner_apply]; ring
 
-theorem torque_obl_right (O r1 r2 : ℝ²) (a b z a' b' z' a2 b2 z2 a3 b3 z3 : ℝ) :
+private theorem torque_obl_right (O r1 r2 : ℝ²) (a b z a' b' z' a2 b2 z2 a3 b3 z3 : ℝ) :
     ⟪cross (oblPt O r1 r2 a b z - oblPt O r1 r2 a' b' z')
       (cross (oblPt O r1 r2 a2 b2 z2 - oblPt O r1 r2 a3 b3 z3) ez), ez⟫ =
       -(((a - a') * r1 0 + (b - b') * r2 0) * ((a2 - a3) * r1 0 + (b2 - b3) * r2 0) +
@@ -83,14 +83,14 @@ theorem torque_obl_right (O r1 r2 : ℝ²) (a b z a' b' z' a2 b2 z2 a3 b3 z3 : �
   simp [cross, ez, oblPt, PiLp.inner_apply]; ring
 
 /-- The `2 × 2` determinants of `tie_core_right`, in the oblique frame. -/
-theorem det2_obl (O r1 r2 : ℝ²) (A B B1 c z1 : ℝ) :
+private theorem det2_obl (O r1 r2 : ℝ²) (A B B1 c z1 : ℝ) :
     cross (oblPt O r1 r2 0 B c - oblPt O r1 r2 A 0 c) ez 0 *
         cross (oblPt O r1 r2 0 B1 z1 - oblPt O r1 r2 0 B c) ez 1 -
       cross (oblPt O r1 r2 0 B c - oblPt O r1 r2 A 0 c) ez 1 *
         cross (oblPt O r1 r2 0 B1 z1 - oblPt O r1 r2 0 B c) ez 0 = A * (B - B1) * cross2 r1 r2 := by
   simp [cross, ez, oblPt, cross2]; ring
 
-theorem det2_obl_neg (O r1 r2 : ℝ²) (A A0 B c z0 : ℝ) :
+private theorem det2_obl_neg (O r1 r2 : ℝ²) (A A0 B c z0 : ℝ) :
     cross (oblPt O r1 r2 0 B c - oblPt O r1 r2 A 0 c) ez 0 *
         cross ez (oblPt O r1 r2 A0 0 z0 - oblPt O r1 r2 A 0 c) 1 -
       cross (oblPt O r1 r2 0 B c - oblPt O r1 r2 A 0 c) ez 1 *
@@ -559,7 +559,7 @@ theorem gt_min_ends_of_conc {f : ℕ → ℝ} {m : ℕ}
 
 /-- A tilt `(α, β)` for the robust tie always exists: `⟪b - a, α r1 + β r2⟫ ≠ 0`
 for `(1, 1)` or `(1, 2)`, since `b - a` is not orthogonal to both `r1` and `r2`. -/
-theorem exists_tie_tilt' (r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (A B : ℝ) (hB : 0 < B) :
+private theorem exists_tie_tilt' (r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (A B : ℝ) (hB : 0 < B) :
     ∃ α β : ℝ, 0 < α ∧ 0 < β ∧ (0 < ⟪oblPt 0 r1 r2 (-A) B 0, oblPt 0 r1 r2 α β 0⟫ ∨
       ⟪oblPt 0 r1 r2 (-A) B 0, oblPt 0 r1 r2 α β 0⟫ < 0) := by
   set p1 := r1 0 * (B * r2 0 - A * r1 0) + r1 1 * (B * r2 1 - A * r1 1)
@@ -589,7 +589,7 @@ set_option maxHeartbeats 8000000 in
 /-- **Lemma T at the tie, robust form, from chains.** The setting of
 `isRupert_vertex_frame_tie` with the far depths tied and the apex off the tie
 depth: `V` (a solid) is Rupert. -/
-theorem isRupert_vertex_frame_robust (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
+private theorem isRupert_vertex_frame_robust (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
     {z0 : ℝ}
     (hU1 : ∃ m ca cz, ChainOK Q1 z0 1 m ca cz) (hL1 : ∃ m ca cz, ChainOK Q1 z0 (-1) m ca cz)
     (hU2 : ∃ m ca cz, ChainOK Q2 z0 1 m ca cz) (hL2 : ∃ m ca cz, ChainOK Q2 z0 (-1) m ca cz)
@@ -767,7 +767,7 @@ theorem exists_chainOK_uniq (S : Finset (ℝ × ℝ)) (z0 : ℝ) (h0 : (0, z0) �
 /-- **Chains over an edge when the far end is the unique point of largest `a`, middles on a
 vertical allowed.** As `exists_chainOK_edge`, with the injectivity of `a` off the second apex
 point replaced by the uniqueness of the far end (`exists_chainOK_uniq`). -/
-theorem exists_chainOK_edge_uniq (S : Finset (ℝ × ℝ)) (zs zo s : ℝ) (hs : s = 1 ∨ s = -1)
+private theorem exists_chainOK_edge_uniq (S : Finset (ℝ × ℝ)) (zs zo s : ℝ) (hs : s = 1 ∨ s = -1)
     (hso : s * zo < s * zs) (h0 : (0, zs) ∈ S)
     (hpos : ∀ q ∈ S, q ≠ (0, zs) → q ≠ (0, zo) → 0 < q.1) (hne : ∃ q ∈ S, 0 < q.1)
     (hcol : ∀ p ∈ S, ∀ q ∈ S, ∀ r ∈ S, p ≠ q → p ≠ r → q ≠ r →
@@ -936,7 +936,7 @@ set_option maxHeartbeats 4000000 in
 /-- **Lemma T at the tie over an edge, robust form, from chains.** The setting of
 `isRupert_edge_frame_tie` with the far depths tied: the apex vertex strictly
 beyond the tied depth (one of the two always is) starts both chains (`edge_robust_core`); `V` a solid. -/
-theorem isRupert_edge_frame_robust (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
+private theorem isRupert_edge_frame_robust (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
     {zx zx' : ℝ} (hxx : zx < zx')
     (hU1 : ∃ m ca cz, ChainOK Q1 zx' 1 m ca cz) (hL1 : ∃ m ca cz, ChainOK Q1 zx (-1) m ca cz)
     (hU2 : ∃ m ca cz, ChainOK Q2 zx' 1 m ca cz) (hL2 : ∃ m ca cz, ChainOK Q2 zx (-1) m ca cz)
@@ -1024,7 +1024,7 @@ theorem TieHER.swap {Q1 Q2 : Finset ℝ³} {v w p q : ℝ³} {h : ℝ³ → ℝ}
   · exact Or.inl H.swap
   · exact Or.inr e.symm
 
-theorem TieHER.comm {Q1 Q2 : Finset ℝ³} {v w p q : ℝ³} {h : ℝ³ → ℝ} (H : TieHER Q1 Q2 v w p q h) :
+private theorem TieHER.comm {Q1 Q2 : Finset ℝ³} {v w p q : ℝ³} {h : ℝ³ → ℝ} (H : TieHER Q1 Q2 v w p q h) :
     TieHER Q1 Q2 w v p q h := by
   rcases H with H | e
   · exact Or.inl H.comm
@@ -1060,7 +1060,7 @@ set_option maxHeartbeats 4000000 in
 /-- **Lemma T over an edge, in frame coordinates.**  The points of `V` are
 `oblPt O r1 r2 (a p) (b p) (p 2)`; `Q1` lies on the ray `b = 0`, `Q2` on `a = 0`,
 they share the vertical edge `v w`, every other point at `a, b > 0`. -/
-theorem isRupert_edge_coords_tieR (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q1 Q2 : Finset ℝ³)
+private theorem isRupert_edge_coords_tieR (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q1 Q2 : Finset ℝ³)
     (v w : ℝ³) (hvw : v 2 < w 2) (a b : ℝ³ → ℝ)
     (hy : ∀ p ∈ V, p = oblPt O r1 r2 (a p) (b p) (p 2))
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hint : Q1 ∩ Q2 = {v, w})
@@ -1350,7 +1350,7 @@ theorem isRupert_edge_coords_tieR (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V 
 
 set_option maxHeartbeats 4000000 in
 /-- **Lemma T over an edge, the edge vertical**, with `v` below `w`. -/
-theorem isRupert_facets_edge_vertical_lt_tieR (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) (hvw : v 2 < w 2)
+private theorem isRupert_facets_edge_vertical_lt_tieR (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) (hvw : v 2 < w 2)
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hint : Q1 ∩ Q2 = {v, w}) (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ)
     (z1 : ∀ p ∈ Q1, f1 p = 0) (n1 : ∀ p ∈ V, p ∉ Q1 → f1 p < 0)
     (z2 : ∀ p ∈ Q2, f2 p = 0) (n2 : ∀ p ∈ V, p ∉ Q2 → f2 p < 0)
@@ -1471,7 +1471,7 @@ theorem isRupert_facets_edge_vertical_lt_tieR (V Q1 Q2 : Finset ℝ³) (v w : �
       hb1 hb1' ha2 ha2' ⟨p1, hp1, hp12⟩ ⟨p2, hp2, hp21⟩ hcol hmid hfar' hin' hsol
 
 /-- **Lemma T over an edge, the edge vertical.** -/
-theorem isRupert_facets_edge_vertical_tieR (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) 
+private theorem isRupert_facets_edge_vertical_tieR (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) 
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hint : Q1 ∩ Q2 = {v, w}) (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ)
     (z1 : ∀ p ∈ Q1, f1 p = 0) (n1 : ∀ p ∈ V, p ∉ Q1 → f1 p < 0)
     (z2 : ∀ p ∈ Q2, f2 p = 0) (n2 : ∀ p ∈ V, p ∉ Q2 → f2 p < 0)
@@ -1515,7 +1515,7 @@ sharing the edge `v w`, viewed along it: no three points collinear, no other
 segment parallel to it, distinct far depths along it, and every point off both
 facets inside the shadow triangle of the edge and some `xa ∈ Q1 \ Q2`,
 `xb ∈ Q2 \ Q1`. -/
-theorem isRupert_facets_edge_tieR (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) (hvw : v ≠ w)
+private theorem isRupert_facets_edge_tieR (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) (hvw : v ≠ w)
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hint : Q1 ∩ Q2 = {v, w}) (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ)
     (z1 : ∀ p ∈ Q1, f1 p = 0) (n1 : ∀ p ∈ V, p ∉ Q1 → f1 p < 0)
     (z2 : ∀ p ∈ Q2, f2 p = 0) (n2 : ∀ p ∈ V, p ∉ Q2 → f2 p < 0)
@@ -1646,7 +1646,7 @@ theorem isRupert_of_facets_edge_tieR (V : Finset ℝ³) (hgen : NoThreeCollinear
 /-- **Lemma T at the tie over an edge with a triangle face, middle and hidden parallels
 allowed**: `EdgePar` gives `EdgeTieR` (the triangle settles any tie of the far ends: `TieHE`;
 the parallel clause is the same, FEWER-FACES-PROOFS.md Proposition 23.19 (2), (3)). -/
-theorem edgeTieR_of_tri {V Q1 Q2 : Finset ℝ³} {v w : ℝ³} (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V)
+private theorem edgeTieR_of_tri {V Q1 Q2 : Finset ℝ³} {v w : ℝ³} (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V)
     (hv1 : v ∈ Q1) (hw1 : w ∈ Q1) (hv2 : v ∈ Q2) (hw2 : w ∈ Q2) (hvw : v ≠ w)
     (h12 : ∃ x ∈ Q1, x ∉ Q2) (h21 : ∃ x ∈ Q2, x ∉ Q1) (hcard : Q1.card = 3 ∨ Q2.card = 3)
     (hpar : EdgePar V Q1 Q2 v w) : EdgeTieR V Q1 Q2 v w :=

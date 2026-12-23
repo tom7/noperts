@@ -21,7 +21,7 @@ namespace LeafB24
 
 /-! ### Persistence along the tilt `u + ε e` -/
 
-theorem inner_tilt (a u e : ℝ³) (ε : ℝ) : ⟪a, u + ε • e⟫ = ⟪a, u⟫ + ε * ⟪a, e⟫ := by
+private theorem inner_tilt (a u e : ℝ³) (ε : ℝ) : ⟪a, u + ε • e⟫ = ⟪a, u⟫ + ε * ⟪a, e⟫ := by
   rw [inner_add_right, real_inner_smul_right]
 
 theorem ev_inner_lt {a b u : ℝ³} (e : ℝ³)

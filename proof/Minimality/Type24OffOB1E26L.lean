@@ -88,14 +88,14 @@ theorem e26L_bc_pos (F : S0xFac 9 s0x_S24 x)
   exact pos_of_mul_pos_right hp (mul_pos ha4 ha5).le
 
 /-- **Identity `A`** (any `w` level on `x 2`, `x 6`): `dVU ⟪x 6 - x 1, w⟫ = a3 ⟪x 6 - x 4, w⟫ + a4 ⟪x 3 - x 6, w⟫`. -/
-theorem e26L_idA (F : S0xFac 9 s0x_S24 x) (w : ℝ³) (hw : ⟪x 2, w⟫ = ⟪x 6, w⟫) :
+private theorem e26L_idA (F : S0xFac 9 s0x_S24 x) (w : ℝ³) (hw : ⟪x 2, w⟫ = ⟪x 6, w⟫) :
     (oblX0 x 3 * (1 - oblX2 x 4 - oblX6 x 4) + oblX0 x 4 * (oblX2 x 3 + oblX6 x 3 - 1)) * ⟪x 6 - x 1, w⟫ =
       oblX0 x 3 * ⟪x 6 - x 4, w⟫ + oblX0 x 4 * ⟪x 3 - x 6, w⟫ := by
   rw [inner_sub_left, inner_sub_left, inner_sub_left, e26L_q F 3 w, e26L_q F 4 w, hw]
   ring
 
 /-- **Identity `E`**: `dVU ⟪e4, w⟫ = dVE ⟪x 6 - x 4, w⟫ + (a4 - 1 + σ4) ⟪x 3 - x 6, w⟫`. -/
-theorem e26L_idE (F : S0xFac 9 s0x_S24 x) (w : ℝ³) (hw : ⟪x 2, w⟫ = ⟪x 6, w⟫) :
+private theorem e26L_idE (F : S0xFac 9 s0x_S24 x) (w : ℝ³) (hw : ⟪x 2, w⟫ = ⟪x 6, w⟫) :
     (oblX0 x 3 * (1 - oblX2 x 4 - oblX6 x 4) + oblX0 x 4 * (oblX2 x 3 + oblX6 x 3 - 1)) * ⟪x 4 - x 0, w⟫ =
       (oblX0 x 3 * (oblX2 x 4 + oblX6 x 4) - (oblX2 x 3 + oblX6 x 3 - 1) * (oblX0 x 4 - 1)) * ⟪x 6 - x 4, w⟫ +
         (oblX0 x 4 - 1 + oblX2 x 4 + oblX6 x 4) * ⟪x 3 - x 6, w⟫ := by
@@ -103,7 +103,7 @@ theorem e26L_idE (F : S0xFac 9 s0x_S24 x) (w : ℝ³) (hw : ⟪x 2, w⟫ = ⟪x 
   ring
 
 /-- **Identity `C`** on `TBs1`: `σ5 X = (a5 - 1) τ + b5 |d|²`. -/
-theorem e26L_idC (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusBs1 x) :
+private theorem e26L_idC (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusBs1 x) :
     (oblX2 x 5 + oblX6 x 5) * ⟪x 1 - x 6, x 2 - x 6⟫ =
       (oblX0 x 5 - 1) * ⟪x 0 - x 1, x 2 - x 6⟫ + oblX2 x 5 * ⟪x 2 - x 6, x 2 - x 6⟫ := by
   have tie : ⟪x 5, x 2 - x 6⟫ = ⟪x 0, x 2 - x 6⟫ := by
@@ -117,7 +117,7 @@ theorem e26L_idC (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusBs1 x) :
   linear_combination q5 - tie
 
 /-- **Identity `D`** on `TBs1`: `σ5 ⟪x 6 - x 2, e4⟫ = τ Z + |d|² (b5 c4 - b4 c5)`, `Z = (a5 - 1) σ4 - σ5 (a4 - 1)`. -/
-theorem e26L_idD (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusBs1 x) :
+private theorem e26L_idD (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusBs1 x) :
     (oblX2 x 5 + oblX6 x 5) * ⟪x 6 - x 2, x 4 - x 0⟫ =
       ⟪x 0 - x 1, x 2 - x 6⟫ * ((oblX0 x 5 - 1) * (oblX2 x 4 + oblX6 x 4) - (oblX2 x 5 + oblX6 x 5) * (oblX0 x 4 - 1)) +
         ⟪x 2 - x 6, x 2 - x 6⟫ * (oblX2 x 5 * oblX6 x 4 - oblX2 x 4 * oblX6 x 5) := by
@@ -192,7 +192,7 @@ theorem e26L_dVE_s1 (F : S0xFac 9 s0x_S24 x) {t : ℝ}
   rw [ha', hb, hc]; unfold e26LZ; ring
 
 /-- **Letter `A` from `h6hi` on the e26 side** (`TBs1` only; no `s = 1`). -/
-theorem e26L_A (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusBs1 x)
+private theorem e26L_A (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusBs1 x)
     (hhi : ⟪x 4, x 5 - x 0⟫ ≤ ⟪x 6, x 5 - x 0⟫) (hB : 0 < ⟪x 3 - x 6, x 5 - x 0⟫) :
     ⟪x 1 - x 6, x 5 - x 0⟫ < 0 := by
   have T := M4.type24OfFac F
@@ -207,7 +207,7 @@ theorem e26L_A (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusBs1 x)
   rw [← neg_sub (x 6) (x 1), inner_neg_left]; linarith
 
 /-- **Letter `E` unless `dVE < 0`.** -/
-theorem e26L_E (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (hT : Q45TieLocusBs1 x)
+private theorem e26L_E (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (hT : Q45TieLocusBs1 x)
     (hhi : ⟪x 4, x 5 - x 0⟫ ≤ ⟪x 6, x 5 - x 0⟫) (hB : 0 < ⟪x 3 - x 6, x 5 - x 0⟫)
     (hE : 0 ≤ oblX0 x 3 * (oblX2 x 4 + oblX6 x 4) - (oblX2 x 3 + oblX6 x 3 - 1) * (oblX0 x 4 - 1)) :
     0 < ⟪x 4 - x 0, x 5 - x 0⟫ := by
@@ -263,7 +263,7 @@ def E26LFail (x : Fin 7 → ℝ³) (t : ℝ) : Prop :=
 
 /-- **Off `E26CondI` on `s = 1` / `TBs1` / `h6hi` / the e26 side, an explicit failure holds** (letter `A` never
 fails, `e26L_A`; `B` is the side). -/
-theorem e26L_letters (F : S0xFac 9 s0x_S24 x) {t : ℝ} (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
+private theorem e26L_letters (F : S0xFac 9 s0x_S24 x) {t : ℝ} (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
     (hbc : 0 < oblX2 x 5 * oblX6 x 4 - oblX2 x 4 * oblX6 x 5)
     (hdec : x 3 - x 0 = (1 : ℝ) • (x 4 - x 0) + t • (x 5 - x 0)) (hT : Q45TieLocusBs1 x)
     (hhi : ⟪x 4, x 5 - x 0⟫ ≤ ⟪x 6, x 5 - x 0⟫) (hB : 0 < ⟪x 3 - x 6, x 5 - x 0⟫) (hn : ¬ E26CondI F)
@@ -456,7 +456,7 @@ def E26LRes (x : Fin 7 → ℝ³) (s t : ℝ) : Prop :=
 
 /-- **Off both e26 views the letters fail explicitly** (`not_e26CondI_of_resS`, `e26L_letters` for `F` and
 `Sym.sym24 F`). -/
-theorem e26LRes_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs0 : 0 < s) (ht0 : 0 < t)
+private theorem e26LRes_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs0 : 0 < s) (ht0 : 0 < t)
     (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
     (b3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
     (b4 : 0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5)

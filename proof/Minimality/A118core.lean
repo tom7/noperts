@@ -39,23 +39,23 @@ structure Core (p m h κ u R lam θ d Q R0 l : ℝ) : Prop where
 
 variable {p m h κ u R lam θ d Q R0 l : ℝ}
 
-theorem Q_pos (c : Core p m h κ u R lam θ d Q R0 l) : 0 < Q := by
+private theorem Q_pos (c : Core p m h κ u R lam θ d Q R0 l) : 0 < Q := by
   rw [c.eQ]
   have : 0 < R0 + θ * (1 - θ) := by nlinarith [c.hR0, mul_pos c.hθ0 (sub_pos.2 c.hθ1)]
   exact mul_pos (mul_pos c.hp c.hd) this
 
-theorem lam_lt_θ (c : Core p m h κ u R lam θ d Q R0 l) : lam < θ := by
+private theorem lam_lt_θ (c : Core p m h κ u R lam θ d Q R0 l) : lam < θ := by
   have := Q_pos c; have := c.hQv
   by_contra hh; push Not at hh
   nlinarith [c.hl0]
 
-theorem lam_lt_one (c : Core p m h κ u R lam θ d Q R0 l) : lam < 1 := by
+private theorem lam_lt_one (c : Core p m h κ u R lam θ d Q R0 l) : lam < 1 := by
   have := lam_lt_θ c; linarith [c.hθ1]
 
 theorem m_pos (c : Core p m h κ u R lam θ d Q R0 l) : 0 < m := lt_of_le_of_lt c.hκ0 c.hκm
 
 /-- `m ≤ λ η` -/
-theorem m_le (c : Core p m h κ u R lam θ d Q R0 l) : m ≤ lam * (1 - lam) := by
+private theorem m_le (c : Core p m h κ u R lam θ d Q R0 l) : m ≤ lam * (1 - lam) := by
   have hθ := lam_lt_θ c
   have h1 : m * θ ≤ m * u * θ := by nlinarith [mul_nonneg (m_pos c).le (sub_nonneg.2 c.hu), c.hθ0]
   have h2 : lam * (θ - lam) ≤ lam * (1 - lam) * θ := by
@@ -63,7 +63,7 @@ theorem m_le (c : Core p m h κ u R lam θ d Q R0 l) : m ≤ lam * (1 - lam) := 
   have : m * θ ≤ lam * (1 - lam) * θ := by linarith [c.hQmu, c.hQv]
   exact le_of_mul_le_mul_right this c.hθ0
 
-theorem sig_le_lam (c : Core p m h κ u R lam θ d Q R0 l) (hd : 1 - lam + κ ≤ d) : 1 - θ ≤ lam := by
+private theorem sig_le_lam (c : Core p m h κ u R lam θ d Q R0 l) (hd : 1 - lam + κ ≤ d) : 1 - θ ≤ lam := by
   have h1 := m_le c
   have hη : 0 < 1 - lam := by linarith [lam_lt_one c]
   have hσ : 0 ≤ 1 - θ := by linarith [c.hθ1]
@@ -71,17 +71,17 @@ theorem sig_le_lam (c : Core p m h κ u R lam θ d Q R0 l) (hd : 1 - lam + κ �
     nlinarith [mul_le_mul_of_nonneg_right (show 1 - lam ≤ d by linarith [c.hκ0]) hσ, c.hsd]
   nlinarith
 
-theorem eta_le_θ (c : Core p m h κ u R lam θ d Q R0 l) (hd : 1 - lam + κ ≤ d) : 1 - lam ≤ θ := by
+private theorem eta_le_θ (c : Core p m h κ u R lam θ d Q R0 l) (hd : 1 - lam + κ ≤ d) : 1 - lam ≤ θ := by
   linarith [sig_le_lam c hd]
 
-theorem etaθ_le_h (c : Core p m h κ u R lam θ d Q R0 l) (hd : 1 - lam + κ ≤ d) : (1 - lam) * θ ≤ h := by
+private theorem etaθ_le_h (c : Core p m h κ u R lam θ d Q R0 l) (hd : 1 - lam + κ ≤ d) : (1 - lam) * θ ≤ h := by
   nlinarith [mul_le_mul_of_nonneg_right (show 1 - lam ≤ d by linarith [c.hκ0]) c.hθ0.le, c.htd]
 
-theorem b_nonneg (c : Core p m h κ u R lam θ d Q R0 l) (hd : 1 - lam + κ ≤ d) : κ ≤ d * (1 - θ) := by
+private theorem b_nonneg (c : Core p m h κ u R lam θ d Q R0 l) (hd : 1 - lam + κ ≤ d) : κ ≤ d * (1 - θ) := by
   nlinarith [c.htd, c.hhη]
 
 /-- (2a) `θ (m - κ) ≤ b = dσ - κ` -/
-theorem est2a (c : Core p m h κ u R lam θ d Q R0 l) (hd : 1 - lam + κ ≤ d) :
+private theorem est2a (c : Core p m h κ u R lam θ d Q R0 l) (hd : 1 - lam + κ ≤ d) :
     θ * (m - κ) ≤ d * (1 - θ) - κ := by
   have hσ : 0 ≤ 1 - θ := by linarith [c.hθ1]
   have h1 : h * (1 - θ) ≤ (1 - lam) * (1 - θ) := mul_le_mul_of_nonneg_right c.hhη hσ
@@ -89,11 +89,11 @@ theorem est2a (c : Core p m h κ u R lam θ d Q R0 l) (hd : 1 - lam + κ ≤ d) 
     mul_le_mul_of_nonneg_right (by linarith) hσ
   nlinarith [c.h6]
 
-theorem B_pos (c : Core p m h κ u R lam θ d Q R0 l) : 0 < R * (1 - θ) + κ * θ := by
+private theorem B_pos (c : Core p m h κ u R lam θ d Q R0 l) : 0 < R * (1 - θ) + κ * θ := by
   nlinarith [mul_pos c.hR (sub_pos.2 c.hθ1), mul_nonneg c.hκ0 c.hθ0.le]
 
 /-- (2b) `B ≥ θσ` -/
-theorem B_ge (c : Core p m h κ u R lam θ d Q R0 l) (hd : 1 - lam + κ ≤ d) :
+private theorem B_ge (c : Core p m h κ u R lam θ d Q R0 l) (hd : 1 - lam + κ ≤ d) :
     θ * (1 - θ) ≤ R * (1 - θ) + κ * θ := by
   have hη : 0 < 1 - lam := by linarith [lam_lt_one c]
   have hσ : 0 ≤ 1 - θ := by linarith [c.hθ1]
@@ -107,7 +107,7 @@ theorem B_ge (c : Core p m h κ u R lam θ d Q R0 l) (hd : 1 - lam + κ ≤ d) :
     nlinarith [c.hQmu, c.hQη]
   exact le_of_mul_le_mul_left h3 hη
 
-theorem B_ge_hσ (c : Core p m h κ u R lam θ d Q R0 l) (hd : 1 - lam + κ ≤ d) :
+private theorem B_ge_hσ (c : Core p m h κ u R lam θ d Q R0 l) (hd : 1 - lam + κ ≤ d) :
     h * (1 - θ) ≤ R * (1 - θ) + κ * θ := by
   have := B_ge c hd
   have hσ : 0 ≤ 1 - θ := by linarith [c.hθ1]
@@ -115,7 +115,7 @@ theorem B_ge_hσ (c : Core p m h κ u R lam θ d Q R0 l) (hd : 1 - lam + κ ≤ 
   nlinarith [mul_le_mul_of_nonneg_right this hσ]
 
 /-- (3) exact compensation inequality -/
-theorem est3 (c : Core p m h κ u R lam θ d Q R0 l) (hd : 1 - lam + κ ≤ d) :
+private theorem est3 (c : Core p m h κ u R lam θ d Q R0 l) (hd : 1 - lam + κ ≤ d) :
     θ * h * ((R * (1 - θ) + κ * θ) - (p * (1 - θ) + κ)) ≤
       (R * (1 - θ) + κ * θ) * (d * (1 - θ) - κ) := by
   have hσ : 0 ≤ 1 - θ := by linarith [c.hθ1]
@@ -133,7 +133,7 @@ theorem est3 (c : Core p m h κ u R lam θ d Q R0 l) (hd : 1 - lam + κ ≤ d) :
     mul_le_mul_of_nonneg_right hBh hb
   rw [e]; linarith
 
-theorem p_le_eta (c : Core p m h κ u R lam θ d Q R0 l) (hd : 1 - lam + κ ≤ d) :
+private theorem p_le_eta (c : Core p m h κ u R lam θ d Q R0 l) (hd : 1 - lam + κ ≤ d) :
     p ≤ (1 - lam) * (1 - l) := by
   have hσ : 0 < 1 - θ := sub_pos.2 c.hθ1
   have hη : 0 < 1 - lam := by linarith [lam_lt_one c]
@@ -148,21 +148,21 @@ theorem p_le_eta (c : Core p m h κ u R lam θ d Q R0 l) (hd : 1 - lam + κ ≤ 
   have h4 : 0 < (1 - θ) * (R + d * θ) := mul_pos hσ hS
   nlinarith
 
-theorem p_le_eta2 (c : Core p m h κ u R lam θ d Q R0 l) (hd : 1 - lam + κ ≤ d) :
+private theorem p_le_eta2 (c : Core p m h κ u R lam θ d Q R0 l) (hd : 1 - lam + κ ≤ d) :
     p ≤ (1 - lam) ^ 2 := by
   have := p_le_eta c hd
   nlinarith [lam_lt_one c, c.hlle, c.hl0]
 
-theorem R_le_eta (c : Core p m h κ u R lam θ d Q R0 l) (hd : 1 - lam + κ ≤ d) : R ≤ 1 - lam := by
+private theorem R_le_eta (c : Core p m h κ u R lam θ d Q R0 l) (hd : 1 - lam + κ ≤ d) : R ≤ 1 - lam := by
   have := p_le_eta2 c hd; have := c.hRp; have := m_le c; nlinarith
 
-theorem θp_ge (c : Core p m h κ u R lam θ d Q R0 l) (hd : 1 - lam + κ ≤ d) :
+private theorem θp_ge (c : Core p m h κ u R lam θ d Q R0 l) (hd : 1 - lam + κ ≤ d) :
     p + d * (1 - θ) ≤ θ := by
   have := p_le_eta2 c hd; have := eta_le_θ c hd; have := c.hsd; have := m_le c
   nlinarith [c.hl0, lam_lt_one c]
 
 /-- (4) `(p+d) Q ≤ θ h p S` -/
-theorem est4 (c : Core p m h κ u R lam θ d Q R0 l) (hd : 1 - lam + κ ≤ d) :
+private theorem est4 (c : Core p m h κ u R lam θ d Q R0 l) (hd : 1 - lam + κ ≤ d) :
     (p + d) * Q ≤ θ * h * p * (R + d * θ) := by
   have hRη := R_le_eta c hd
   have hθp := θp_ge c hd
@@ -192,10 +192,10 @@ theorem est4 (c : Core p m h κ u R lam θ d Q R0 l) (hd : 1 - lam + κ ≤ d) :
   nlinarith
 
 /-- (5)/(6) identities, in the form used -/
-theorem id5 (p l κ Q S σ : ℝ) :
+private theorem id5 (p l κ Q S σ : ℝ) :
     (1 - l) * (Q + κ * S) = S * (p * σ + κ) + ((1 - l) * Q - (p * σ + l * κ) * S) := by ring
 
-theorem id6 (p d l κ Q S σ : ℝ) :
+private theorem id6 (p d l κ Q S σ : ℝ) :
     (p + d * l) * (Q + κ * S) =
       (p + d) * Q - p * S * (d * σ - κ) - d * ((1 - l) * Q - (p * σ + l * κ) * S) := by ring
 

@@ -32,7 +32,7 @@ variable {x : Fin 7 → ℝ³}
 def A1TCut (x : Fin 7 → ℝ³) : Prop :=
   ∀ s t : ℝ, ¬ H24K.SAT.OB1 x → A1TBase x s t → ⟪x 2 - x 6, x 5 - x 0⟫ = 0 → False
 
-theorem a1tCut_of_lexAny {F : S0xFac 9 s0x_S24 x} (hA : ¬ Gen.LexAny F) : A1TCut x :=
+private theorem a1tCut_of_lexAny {F : S0xFac 9 s0x_S24 x} (hA : ¬ Gen.LexAny F) : A1TCut x :=
   fun _ _ hO L tie => hA (a1t_lexAny F L hO tie)
 
 /-- [PROVED] **On the hole, `A1TCut` holds on both sides.** -/

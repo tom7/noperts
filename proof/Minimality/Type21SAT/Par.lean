@@ -18,7 +18,7 @@ open scoped RealInnerProductSpace
 namespace Minimality.H21
 
 /-- Polynomial form: `a` orthogonal to `u` and `d` is `<n, a> / |n|^2` times `n = u x d` (three coordinates). -/
-theorem perp_coords (u0 u1 u2 d0 d1 d2 a0 a1 a2 : ℝ) (hu : a0 * u0 + a1 * u1 + a2 * u2 = 0)
+private theorem perp_coords (u0 u1 u2 d0 d1 d2 a0 a1 a2 : ℝ) (hu : a0 * u0 + a1 * u1 + a2 * u2 = 0)
     (hd : a0 * d0 + a1 * d1 + a2 * d2 = 0) :
     let n0 := u1 * d2 - u2 * d1
     let n1 := u2 * d0 - u0 * d2

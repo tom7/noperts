@@ -19,7 +19,7 @@ namespace Shape20
 def w_T1 (_ : Shape20) (θ : ℝ) : C3 := ⟨0, θ, -1⟩
 end Shape20
 
-theorem pent1_cyc (S : Shape20) (θ : ℝ) (hθ0 : 0 < θ) (hθ2 : θ * S.km < S.sm)
+private theorem pent1_cyc (S : Shape20) (θ : ℝ) (hθ0 : 0 < θ) (hθ2 : θ * S.km < S.sm)
     (hA : S.hm*S.tp - S.hm + S.hp*S.tm ≤ 0) :
     Cyc5 (-1) S.u_tA (S.w_T1 θ) (⟨0, 0, 0⟩ : C3) ⟨S.tm, 0, -S.hm⟩ ⟨0, S.sm, -S.km⟩ ⟨0, 1, 0⟩ ⟨S.tp, 0, S.hp⟩ := by
   obtain ⟨htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := S.pos_facts
@@ -62,7 +62,7 @@ theorem pent1_cyc (S : Shape20) (θ : ℝ) (hθ0 : 0 < θ) (hθ2 : θ * S.km < S
   · simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_tA, Shape20.w_T1]
     left; linarith [hhp]
 
-theorem pent1_rest1 (S : Shape20) (θ : ℝ) (hθ0 : 0 < θ) (hθ1 : θ * S.hp < 1 - S.tp) :
+private theorem pent1_rest1 (S : Shape20) (θ : ℝ) (hθ0 : 0 < θ) (hθ1 : θ * S.hp < 1 - S.tp) :
     Rest5 (-1) S.u_tA (S.w_T1 θ) (⟨0, 0, 0⟩ : C3) ⟨S.tm, 0, -S.hm⟩ ⟨0, S.sm, -S.km⟩ ⟨0, 1, 0⟩ ⟨S.tp, 0, S.hp⟩
       ⟨1, 0, 0⟩ := by
   obtain ⟨htp, htm, hsp, hsm, hhp, hhm, hkp, hkm, htp1, htm1, hsp1, hsm1, rp, rm⟩ := S.pos_facts
@@ -78,7 +78,7 @@ theorem pent1_rest1 (S : Shape20) (θ : ℝ) (hθ0 : 0 < θ) (hθ1 : θ * S.hp <
   · simp only [CaseC09.ST, Dc, C3.sub, Shape20.u_tA, Shape20.w_T1]
     right; refine ⟨by ring, ?_⟩; linarith [mul_pos hθ0 hhp]
 
-theorem pent1_rest2 (S : Shape20) (θ : ℝ) (hθ0 : 0 < θ)
+private theorem pent1_rest2 (S : Shape20) (θ : ℝ) (hθ0 : 0 < θ)
     (hA : S.hm*S.tp - S.hm + S.hp*S.tm ≤ 0) :
     Rest5 (-1) S.u_tA (S.w_T1 θ) (⟨0, 0, 0⟩ : C3) ⟨S.tm, 0, -S.hm⟩ ⟨0, S.sm, -S.km⟩ ⟨0, 1, 0⟩ ⟨S.tp, 0, S.hp⟩
       ⟨0, S.sp, S.kp⟩ := by
@@ -104,7 +104,7 @@ theorem pent1_rest2 (S : Shape20) (θ : ℝ) (hθ0 : 0 < θ)
     left; linarith [mul_pos hhp hsp]
 
 /-- The pentagon test at the sector `(0, θ, -1)` of the view `u_tA`. -/
-theorem Frame20.pent1 {x : Fin 7 → ℝ³} (F : Frame20 x) (θ : ℝ) (hθ0 : 0 < θ)
+private theorem Frame20.pent1 {x : Fin 7 → ℝ³} (F : Frame20 x) (θ : ℝ) (hθ0 : 0 < θ)
     (hθ1 : θ * F.S.hp < 1 - F.S.tp) (hθ2 : θ * F.S.km < F.S.sm)
     (hA : F.S.hm*F.S.tp - F.S.hm + F.S.hp*F.S.tm ≤ 0)
     (hD1 : F.dep F.S.u_tA 3 < F.dep F.S.u_tA 5) (hD2 : F.dep F.S.u_tA 6 < F.dep F.S.u_tA 0)
@@ -147,7 +147,7 @@ theorem Frame20.pent1 {x : Fin 7 → ℝ³} (F : Frame20 x) (θ : ℝ) (hθ0 : 0
   · simpa only [Frame20.dep, F.ptC_0, F.ptC_1, F.ptC_2, F.ptC_3, F.ptC_4, F.ptC_5, F.ptC_6] using h3
   · simpa only [Frame20.dep, F.ptC_0, F.ptC_1, F.ptC_2, F.ptC_3, F.ptC_4, F.ptC_5, F.ptC_6] using h4
 
-theorem exists_theta (S : Shape20) : ∃ θ : ℝ, 0 < θ ∧ θ * S.hp < 1 - S.tp ∧ θ * S.km < S.sm := by
+private theorem exists_theta (S : Shape20) : ∃ θ : ℝ, 0 < θ ∧ θ * S.hp < 1 - S.tp ∧ θ * S.km < S.sm := by
   have htp1 : 0 < 1 - S.tp := sub_pos.2 S.tp_lt
   have hD : 0 < S.hp * S.sm + (1 - S.tp) * S.km :=
     add_pos (mul_pos S.hp_pos S.sm_pos) (mul_pos htp1 S.km_pos)

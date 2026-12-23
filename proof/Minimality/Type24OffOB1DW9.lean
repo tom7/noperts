@@ -85,7 +85,7 @@ theorem epm_row_eq (E d D w : ℝ³) (α μ K ε : ℝ) (hD : ⟪D, w⟫ ≠ 0) 
   field_simp
   ring
 
-theorem epm_ev_side {α μ K z0 zn T0 Tn Ed ED zD : ℝ} (h : 0 < (α + μ * z0) * T0) :
+private theorem epm_ev_side {α μ K z0 zn T0 Tn Ed ED zD : ℝ} (h : 0 < (α + μ * z0) * T0) :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ),
       0 < (α + μ * (z0 - ε * zn)) * (T0 - ε * Tn) + ε * K * (Ed * zD - ED * (z0 - ε * zn)) := by
   have hc : Continuous fun ε : ℝ =>
@@ -95,7 +95,7 @@ theorem epm_ev_side {α μ K z0 zn T0 Tn Ed ED zD : ℝ} (h : 0 < (α + μ * z0)
     convert hc.tendsto 0 using 2; ring
   exact nhdsWithin_le_nhds (ht.eventually (lt_mem_nhds h))
 
-theorem epm_ev_top {α μ K z0 zn Tn Ed ED zD : ℝ} (h : 0 < -(α + μ * z0) * Tn + K * (Ed * zD - ED * z0)) :
+private theorem epm_ev_top {α μ K z0 zn Tn Ed ED zD : ℝ} (h : 0 < -(α + μ * z0) * Tn + K * (Ed * zD - ED * z0)) :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ),
       0 < (α + μ * (z0 - ε * zn)) * (0 - ε * Tn) + ε * K * (Ed * zD - ED * (z0 - ε * zn)) := by
   have hc : Continuous fun ε : ℝ => -(α + μ * (z0 - ε * zn)) * Tn + K * (Ed * zD - ED * (z0 - ε * zn)) := by
@@ -111,7 +111,7 @@ theorem epm_ev_top {α μ K z0 zn Tn Ed ED zD : ℝ} (h : 0 < -(α + μ * z0) * 
 
 /-- **One row along `w0 - ε n`** (`⟪D, n⟫ = 0`): a row that vanishes at `ε = 0` with positive first order, or a row
 positive at `ε = 0`, is positive for all small `ε > 0` (with `s = ε K ⟪D, w⟫ / |w|²`). -/
-theorem epm_row_ev (E d D w0 n : ℝ³) (α μ K : ℝ) (hDn : ⟪D, n⟫ = 0) (hD0 : ⟪D, w0⟫ ≠ 0)
+private theorem epm_row_ev (E d D w0 n : ℝ³) (α μ K : ℝ) (hDn : ⟪D, n⟫ = 0) (hD0 : ⟪D, w0⟫ ≠ 0)
     (h : (Split.det3 E D w0 = 0 ∧
         0 < -(α + μ * ⟪d, w0⟫) * Split.det3 E D n + K * (⟪E, d⟫ * ⟪D, w0⟫ - ⟪E, D⟫ * ⟪d, w0⟫)) ∨
       0 < (α + μ * ⟪d, w0⟫) * Split.det3 E D w0) :
@@ -147,7 +147,7 @@ def epn : Fin 7 → ℝ := ![1, 0, 0, 1, 1, 1, 0]
 /-- The view `w = -(2P) q + (P + Q) p - ε n`. -/
 noncomputable def epW (q p n : ℝ³) (P Q ε : ℝ) : ℝ³ := frv q p n (-(2 * P)) (P + Q) 0 - ε • frv q p n 0 0 1
 
-theorem epW_eq (q p n : ℝ³) (P Q ε : ℝ) : epW q p n P Q ε = frv q p n (-(2 * P)) (P + Q) (-ε) := by
+private theorem epW_eq (q p n : ℝ³) (P Q ε : ℝ) : epW q p n P Q ε = frv q p n (-(2 * P)) (P + Q) (-ε) := by
   unfold epW frv; module
 
 /-- `α = Δ ζ L0 / 2` (`ζ = P (P - Q) / 2`, `L0 = P Q ((4c + 1) P - Q) / 4`). -/
@@ -179,7 +179,7 @@ set_option maxHeartbeats 4000000 in
 orthogonal frame `(q, p, n)`, `c > 0`, `0 < Q < P`, `Q = (2c + 1)(2d - 1) P`, `Δ ≠ 0`: for all small `ε > 0`, at
 `epW` the vertex `6` is hidden in the triangle `1 2 5` and the rim `0 4 3 5 2 1` carries Edge-Plane rows (base edge
 `2 → 1`, `α = epAl`, `μ = epMu`, `s = ε epK ⟪y 1 - y 2, w⟫ / |w|²`). -/
-theorem epm_rows (q p n : ℝ³) (y : Fin 7 → ℝ³) {c d P Q N Δ : ℝ} (hpq : ⟪p, q⟫ = 0) (hpn : ⟪p, n⟫ = 0)
+private theorem epm_rows (q p n : ℝ³) (y : Fin 7 → ℝ³) {c d P Q N Δ : ℝ} (hpq : ⟪p, q⟫ = 0) (hpn : ⟪p, n⟫ = 0)
     (hqn : ⟪q, n⟫ = 0) (hPd : ⟪p, p⟫ = P) (hQd : ⟪q, q⟫ = Q) (hNd : ⟪n, n⟫ = N) (hΔd : Split.det3 q p n = Δ)
     (hfr : ∀ j, y j - y 1 = frv q p n (epq j) (epp c d j) (epn j)) (hc : 0 < c) (hQ0 : 0 < Q) (hPQ : Q < P)
     (hrel : Q = (2 * c + 1) * (2 * d - 1) * P) (hΔ : Δ ≠ 0) :
@@ -318,7 +318,7 @@ set_option maxHeartbeats 1000000 in
 `n = x 4 - x 6`, `c = oblX2 x 4`, `d = s b4 + t b5 - c`: `p ⊥ q`, `p ⊥ n`, `q ⊥ n` (`|x 2 - x 1| = |x 6 - x 1|` from the
 right angles at `4`, `5` and the mirror), `x 0 - x 1 = n - c p`, `x 3 - x 1 = n + d p`, `x 5 - x 1 = n + (x 2 - x 1)`,
 and `|q|² = (2c + 1)(2d - 1)|p|²` (the right angle at `4`). -/
-theorem dwm_frame (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
+private theorem dwm_frame (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hR : DwRA45 x) (hτ : ⟪x 0 - x 1, x 2 - x 6⟫ = 0)
     (hM : ⟪x 3 - x 0, x 2 - x 6⟫ = 0) :
     ⟪(x 2 - x 1) + (x 6 - x 1), x 2 - x 6⟫ = 0 ∧ ⟪(x 2 - x 1) + (x 6 - x 1), x 4 - x 6⟫ = 0 ∧
@@ -420,7 +420,7 @@ theorem dwm_frame (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 
 
 /-! ### The cell -/
 
-theorem epm_ev_aff {A B : ℝ} (h : 0 < A ∨ (A = 0 ∧ 0 < B)) : ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < A + ε * B := by
+private theorem epm_ev_aff {A B : ℝ} (h : 0 < A ∨ (A = 0 ∧ 0 < B)) : ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < A + ε * B := by
   rcases h with h | ⟨rfl, hB⟩
   · have hc : Continuous fun ε : ℝ => A + ε * B := by fun_prop
     have ht : Tendsto (fun ε : ℝ => A + ε * B) (𝓝 0) (𝓝 A) := by convert hc.tendsto 0 using 2; ring
@@ -436,7 +436,7 @@ noncomputable def epV0 (F : S0xFac 9 s0x_S24 x) (P Q : ℝ) (t : Fin 9) : ℝ :=
 set_option maxHeartbeats 2000000 in
 /-- **The open cell `cellEPM`** at `epW` for all small `ε > 0`: up `016 046 126 235 236 346`, down `012 025 0345`;
 `0345` and `126` are edge-on at `ε = 0` (the top and bottom faces of the double wall), decided by `-ε n`. -/
-theorem epm_cell (F : S0xFac 9 s0x_S24 x) {c d P Q : ℝ}
+private theorem epm_cell (F : S0xFac 9 s0x_S24 x) {c d P Q : ℝ}
     (h0 : (x 0 - x 1) + c • ((x 2 - x 1) + (x 6 - x 1)) = x 4 - x 6)
     (h3 : x 3 - x 1 = (x 4 - x 6) + d • ((x 2 - x 1) + (x 6 - x 1)))
     (h5 : x 5 - x 1 = (x 4 - x 6) + (x 2 - x 1)) (hc : 0 < c) (hQ0 : 0 < Q) (hPQ : Q < P)

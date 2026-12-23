@@ -81,7 +81,7 @@ theorem exists_seq_eval_ne_zero_fin {m : ℕ} {P : MvPolynomial (Fin m) ℝ} (hP
 /-- The shear `y ↦ y + s ⟪e, y⟫ b`; with `e ⊥ b` it preserves determinants. -/
 noncomputable def restore (s : ℝ) (e b : ℝ³) (y : ℝ³) : ℝ³ := y + (s * ⟪e, y⟫) • b
 
-theorem restore_add (s : ℝ) (e b y z : ℝ³) :
+private theorem restore_add (s : ℝ) (e b y z : ℝ³) :
     restore s e b (y + z) = restore s e b y + restore s e b z := by
   simp only [restore, inner_add_right]; module
 
@@ -89,7 +89,7 @@ theorem restore_sub (s : ℝ) (e b y z : ℝ³) :
     restore s e b (y - z) = restore s e b y - restore s e b z := by
   simp only [restore, inner_sub_right]; module
 
-theorem restore_smul (s : ℝ) (e b y : ℝ³) (c : ℝ) :
+private theorem restore_smul (s : ℝ) (e b y : ℝ³) (c : ℝ) :
     restore s e b (c • y) = c • restore s e b y := by
   simp only [restore, real_inner_smul_right]; module
 
@@ -120,7 +120,7 @@ theorem tendsto_restore {ι : Type*} {l : Filter ι} {s : ι → ℝ} {e b y : �
 
 /-! ### Named views in the limit -/
 
-theorem tendsto_planeLine {ι : Type*} {l : Filter ι} {p₀ p₁ p₂ q₀ q₁ q₂ : ι → ℝ³}
+private theorem tendsto_planeLine {ι : Type*} {l : Filter ι} {p₀ p₁ p₂ q₀ q₁ q₂ : ι → ℝ³}
     {a₀ a₁ a₂ b₀ b₁ b₂ : ℝ³} (h₀ : Tendsto p₀ l (𝓝 a₀)) (h₁ : Tendsto p₁ l (𝓝 a₁))
     (h₂ : Tendsto p₂ l (𝓝 a₂)) (k₀ : Tendsto q₀ l (𝓝 b₀)) (k₁ : Tendsto q₁ l (𝓝 b₁))
     (k₂ : Tendsto q₂ l (𝓝 b₂)) :

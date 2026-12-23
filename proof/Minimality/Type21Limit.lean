@@ -200,33 +200,33 @@ section Map
 
 variable {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S) (θ : Fin 7 → R)
 
-theorem map_co21 (i : Fin 7) (k : Fin 3) : φ (co21 θ i k) = co21 (φ ∘ θ) i k := by
+private theorem map_co21 (i : Fin 7) (k : Fin 3) : φ (co21 θ i k) = co21 (φ ∘ θ) i k := by
   fin_cases i <;> fin_cases k <;> simp [co21]
 
-theorem map_co21_sub (i j : Fin 7) : (fun k => φ ((co21 θ j - co21 θ i) k)) =
+private theorem map_co21_sub (i j : Fin 7) : (fun k => φ ((co21 θ j - co21 θ i) k)) =
     co21 (φ ∘ θ) j - co21 (φ ∘ θ) i := by
   funext k; simp only [Pi.sub_apply, map_sub, map_co21]
 
-theorem map_dR (a b c : Fin 3 → R) : φ (dR a b c) = dR (fun k => φ (a k)) (fun k => φ (b k))
+private theorem map_dR (a b c : Fin 3 → R) : φ (dR a b c) = dR (fun k => φ (a k)) (fun k => φ (b k))
     (fun k => φ (c k)) := by
   simp only [dR, map_add, map_sub, map_mul]
 
-theorem map_d21 (i j k l m : Fin 7) : φ (d21 θ i j k l m) = d21 (φ ∘ θ) i j k l m := by
+private theorem map_d21 (i j k l m : Fin 7) : φ (d21 θ i j k l m) = d21 (φ ∘ θ) i j k l m := by
   simp only [d21, map_dR, map_co21_sub]
 
-theorem map_par21 (i j k l : Fin 7) : φ (par21 θ i j k l) = par21 (φ ∘ θ) i j k l := by
+private theorem map_par21 (i j k l : Fin 7) : φ (par21 θ i j k l) = par21 (φ ∘ θ) i j k l := by
   simp only [par21, crSq, map_add, map_sub, map_mul, map_pow]
   simp only [← map_co21_sub]
 
-theorem map_plv21 (t : Fin 8) : (fun k => φ (plv21 θ t k)) = plv21 (φ ∘ θ) t := by
+private theorem map_plv21 (t : Fin 8) : (fun k => φ (plv21 θ t k)) = plv21 (φ ∘ θ) t := by
   funext k
   simp only [plv21, plR, map_sub, map_mul, map_dR, map_co21_sub]
   simp only [Pi.sub_apply, map_sub, map_co21]
 
-theorem map_vt21 (X Y Z : Fin 7) (t : Fin 8) : φ (vt21 θ X Y Z t) = vt21 (φ ∘ θ) X Y Z t := by
+private theorem map_vt21 (X Y Z : Fin 7) (t : Fin 8) : φ (vt21 θ X Y Z t) = vt21 (φ ∘ θ) X Y Z t := by
   simp only [vt21, map_dR, map_co21_sub, map_plv21]
 
-theorem map_gen21 : φ (gen21 θ) = gen21 (φ ∘ θ) := by
+private theorem map_gen21 : φ (gen21 θ) = gen21 (φ ∘ θ) := by
   simp only [gen21, map_mul, map_prod, apply_ite φ, map_one, map_d21, map_par21, map_vt21]
 
 end Map
@@ -234,22 +234,22 @@ end Map
 /-- An integer point off the special positions. -/
 def thZ21 : Fin 7 → ℤ := ![-7, -9, 6, -1, 8, -2, -3]
 
-theorem gen21_thZ_pp : ∀ i j k l m : Fin 7, [i, j, k, l, m].Nodup → d21 thZ21 i j k l m ≠ 0 := by
+private theorem gen21_thZ_pp : ∀ i j k l m : Fin 7, [i, j, k, l, m].Nodup → d21 thZ21 i j k l m ≠ 0 := by
   decide +kernel
 
-theorem gen21_thZ_pr : ∀ i j k l : Fin 7, i ≠ j → k ≠ l →
+private theorem gen21_thZ_pr : ∀ i j k l : Fin 7, i ≠ j → k ≠ l →
     ¬ ((i = k ∧ j = l) ∨ (i = l ∧ j = k)) → par21 thZ21 i j k l ≠ 0 := by
   decide +kernel
 
-theorem gen21_thZ_eq : ∀ e : Fin 5,
+private theorem gen21_thZ_eq : ∀ e : Fin 5,
     d21 thZ21 (eq21 e).1 (eq21 e).2.1 (eq21 e).2.2.1 (eq21 e).1 (eq21 e).2.2.2 ≠ 0 := by
   decide +kernel
 
-theorem gen21_thZ_vt : ∀ e : Fin 12,
+private theorem gen21_thZ_vt : ∀ e : Fin 12,
     vt21 thZ21 (tests21 e).1 (tests21 e).2.1 (tests21 e).2.2.1 (tests21 e).2.2.2 ≠ 0 := by
   decide +kernel
 
-theorem gen21_thZ : gen21 thZ21 ≠ 0 := by
+private theorem gen21_thZ : gen21 thZ21 ≠ 0 := by
   refine mul_ne_zero (mul_ne_zero (mul_ne_zero ?_ ?_) ?_) ?_
   · refine Finset.prod_ne_zero_iff.mpr fun τ _ => ?_
     split_ifs with h
@@ -266,7 +266,7 @@ open MvPolynomial in
 /-- **The special positions of the cover as one polynomial** in the seven parameters. -/
 noncomputable def genPoly21 : MvPolynomial (Fin 7) ℝ := gen21 (X : Fin 7 → MvPolynomial (Fin 7) ℝ)
 
-theorem eval_genPoly21 (θ : Fin 7 → ℝ) : MvPolynomial.eval θ genPoly21 = gen21 θ := by
+private theorem eval_genPoly21 (θ : Fin 7 → ℝ) : MvPolynomial.eval θ genPoly21 = gen21 θ := by
   rw [genPoly21, map_gen21]
   congr 1
   funext i
@@ -284,13 +284,13 @@ theorem genPoly21_ne_zero : genPoly21 ≠ 0 := by
 
 /-! ### Shapes in the frame -/
 
-theorem nfShape21_sub (o E₁ E₂ E₃ : ℝ³) (θ : Fin 7 → ℝ) (i j : Fin 7) :
+private theorem nfShape21_sub (o E₁ E₂ E₃ : ℝ³) (θ : Fin 7 → ℝ) (i j : Fin 7) :
     nfShape21 o E₁ E₂ E₃ θ j - nfShape21 o E₁ E₂ E₃ θ i =
       nfV E₁ E₂ E₃ (co21 θ j 0 - co21 θ i 0) (co21 θ j 1 - co21 θ i 1)
         (co21 θ j 2 - co21 θ i 2) :=
   nfP_sub _ _ _ _ _ _ _ _ _ _
 
-theorem det3_nfShape21 (o E₁ E₂ E₃ : ℝ³) (θ : Fin 7 → ℝ) (i j k l m : Fin 7) :
+private theorem det3_nfShape21 (o E₁ E₂ E₃ : ℝ³) (θ : Fin 7 → ℝ) (i j k l m : Fin 7) :
     det3 (nfShape21 o E₁ E₂ E₃ θ j - nfShape21 o E₁ E₂ E₃ θ i)
       (nfShape21 o E₁ E₂ E₃ θ k - nfShape21 o E₁ E₂ E₃ θ i)
       (nfShape21 o E₁ E₂ E₃ θ m - nfShape21 o E₁ E₂ E₃ θ l) =
@@ -298,7 +298,7 @@ theorem det3_nfShape21 (o E₁ E₂ E₃ : ℝ³) (θ : Fin 7 → ℝ) (i j k l 
   rw [nfShape21_sub, nfShape21_sub, nfShape21_sub, det3_nfV]
   simp only [d21, dR, det3c, Pi.sub_apply]
 
-theorem vtxView21_nfShape (o E₁ E₂ E₃ : ℝ³) (θ : Fin 7 → ℝ) (t : Fin 8) :
+private theorem vtxView21_nfShape (o E₁ E₂ E₃ : ℝ³) (θ : Fin 7 → ℝ) (t : Fin 8) :
     vtxView21 (nfShape21 o E₁ E₂ E₃ θ) t =
       det3 E₁ E₂ E₃ • nfV E₁ E₂ E₃ (plv21 θ t 0) (plv21 θ t 1) (plv21 θ t 2) := by
   simp only [vtxView21, planeLine]
@@ -308,7 +308,7 @@ theorem vtxView21_nfShape (o E₁ E₂ E₃ : ℝ³) (θ : Fin 7 → ℝ) (t : F
   simp only [PiLp.sub_apply, PiLp.smul_apply, PiLp.add_apply, smul_eq_mul]
   ring
 
-theorem det3_vtx_nfShape21 (o E₁ E₂ E₃ : ℝ³) (θ : Fin 7 → ℝ) (X Y Z : Fin 7) (t : Fin 8) :
+private theorem det3_vtx_nfShape21 (o E₁ E₂ E₃ : ℝ³) (θ : Fin 7 → ℝ) (X Y Z : Fin 7) (t : Fin 8) :
     det3 (nfShape21 o E₁ E₂ E₃ θ Y - nfShape21 o E₁ E₂ E₃ θ X)
       (nfShape21 o E₁ E₂ E₃ θ Z - nfShape21 o E₁ E₂ E₃ θ X)
       (vtxView21 (nfShape21 o E₁ E₂ E₃ θ) t) =
@@ -318,7 +318,7 @@ theorem det3_vtx_nfShape21 (o E₁ E₂ E₃ : ℝ³) (θ : Fin 7 → ℝ) (X Y 
 
 /-- **A direction of a vertex crossing is a multiple of its named view**, and a test that is
 nonzero at the named view is nonzero at it. -/
-theorem vtxView21_of_perp (y : Fin 7 → ℝ³) (t : Fin 8) {X Y Z : Fin 7} {u : ℝ³} (hu : u ≠ 0)
+private theorem vtxView21_of_perp (y : Fin 7 → ℝ³) (t : Fin 8) {X Y Z : Fin 7} {u : ℝ³} (hu : u ≠ 0)
     (h₁ : det3 (y (vtx21 t).1.2.1 - y (vtx21 t).1.1) (y (vtx21 t).1.2.2 - y (vtx21 t).1.1) u = 0)
     (h₂ : det3 (y (vtx21 t).2.2.1 - y (vtx21 t).2.1) (y (vtx21 t).2.2.2 - y (vtx21 t).2.1) u = 0)
     (hT : det3 (y Y - y X) (y Z - y X) (vtxView21 y t) ≠ 0) :
@@ -336,7 +336,7 @@ theorem vtxView21_of_perp (y : Fin 7 → ℝ³) (t : Fin 8) {X Y Z : Fin 7} {u :
 /-! ### The normal form of a type-21 shape -/
 
 /-- A facet's normal is nonzero, so three vectors along the facet are dependent. -/
-theorem Face16.det_eq_zero {x : Fin 7 → ℝ³} {S : Finset (Fin 7)} (F : Face16 x S) {m : Fin 7}
+private theorem Face16.det_eq_zero {x : Fin 7 → ℝ³} {S : Finset (Fin 7)} (F : Face16 x S) {m : Fin 7}
     (hm : m ∉ S) {a b c d e f : Fin 7} (ha : a ∈ S) (hb : b ∈ S) (hc : c ∈ S) (hd : d ∈ S)
     (he : e ∈ S) (hf : f ∈ S) : det3 (x b - x a) (x d - x c) (x f - x e) = 0 := by
   have hN : F.N ≠ 0 := by
@@ -394,7 +394,7 @@ theorem Facets21.eq_nfShape {x : Fin 7 → ℝ³} (T : Facets21 x) :
   · show x 6 = nfP (x 2) (x 0 - x 2) (x 3 - x 2) (x 6 - x 2) 0 0 1
     simp only [nfP, one_smul, zero_smul, add_zero]; abel
 
-theorem tendsto_nfShape21 {ι : Type*} {l : Filter ι} {o E₁ E₂ E₃ : ι → ℝ³} {o₀ F₁ F₂ F₃ : ℝ³}
+private theorem tendsto_nfShape21 {ι : Type*} {l : Filter ι} {o E₁ E₂ E₃ : ι → ℝ³} {o₀ F₁ F₂ F₃ : ℝ³}
     {θ : ι → Fin 7 → ℝ} {θ₀ : Fin 7 → ℝ} (ho : Tendsto o l (𝓝 o₀))
     (h₁ : Tendsto E₁ l (𝓝 F₁)) (h₂ : Tendsto E₂ l (𝓝 F₂)) (h₃ : Tendsto E₃ l (𝓝 F₃))
     (hθ : Tendsto θ l (𝓝 θ₀)) (i : Fin 7) :
@@ -408,14 +408,14 @@ theorem tendsto_nfShape21 {ι : Type*} {l : Filter ι} {o E₁ E₂ E₃ : ι �
       first | exact tendsto_const_nhds | exact cj _
   exact tendsto_nfP ho h₁ h₂ h₃ (c 0) (c 1) (c 2)
 
-theorem restore_nfShape21 (s : ℝ) (e b o E₁ E₂ E₃ : ℝ³) (θ : Fin 7 → ℝ) :
+private theorem restore_nfShape21 (s : ℝ) (e b o E₁ E₂ E₃ : ℝ³) (θ : Fin 7 → ℝ) :
     (fun i => restore s e b (nfShape21 o E₁ E₂ E₃ θ i)) =
       nfShape21 (restore s e b o) (restore s e b E₁) (restore s e b E₂) (restore s e b E₃) θ := by
   funext i; exact restore_nfP s e b o E₁ E₂ E₃ _ _ _
 
 /-! ### Named views and ties -/
 
-theorem view21_restore {s : ℝ} {e b : ℝ³} (h : ⟪e, b⟫ = 0) (y : Fin 7 → ℝ³)
+private theorem view21_restore {s : ℝ} {e b : ℝ³} (h : ⟪e, b⟫ = 0) (y : Fin 7 → ℝ³)
     (v : (Fin 7 × Fin 7) ⊕ Fin 8) :
     view21 (fun i => restore s e b (y i)) v = restore s e b (view21 y v) := by
   rcases v with ⟨i, j⟩ | t
@@ -437,13 +437,13 @@ def OneTie21 (x : Fin 7 → ℝ³) : Prop :=
   ∀ v s t v' s' t', TieInst21 x v s t → TieInst21 x v' s' t' → SameTie21 v s t v' s' t'
 
 /-- One equation holds at every shape where the other does. -/
-theorem SameTie21.inner_eq_zero {v : (Fin 7 × Fin 7) ⊕ Fin 8} {s t : Fin 7}
+private theorem SameTie21.inner_eq_zero {v : (Fin 7 × Fin 7) ⊕ Fin 8} {s t : Fin 7}
     {v' : (Fin 7 × Fin 7) ⊕ Fin 8} {s' t' : Fin 7} (h : SameTie21 v s t v' s' t')
     (y : Fin 7 → ℝ³) (h0 : ⟪y s - y t, view21 y v⟫ = 0) : ⟪y s' - y t', view21 y v'⟫ = 0 :=
   SameTieG.inner_eq_zero (fun _ _ _ => rfl) h y h0
 
 /-- **At most one tie at a named view** of a shape whose ties are ties of `x`. -/
-theorem oneTieAt_of_ties21 {x y : Fin 7 → ℝ³} (htie : OneTie21 x)
+private theorem oneTieAt_of_ties21 {x y : Fin 7 → ℝ³} (htie : OneTie21 x)
     (hsub : ∀ v a b, a ≠ b → view21 y v ≠ 0 → ⟪y a - y b, view21 y v⟫ = 0 → TieInst21 x v a b)
     (v : (Fin 7 × Fin 7) ⊕ Fin 8) (hv : view21 y v ≠ 0) :
     OneTieAt (univ.image y) (view21 y v) :=
@@ -451,7 +451,7 @@ theorem oneTieAt_of_ties21 {x y : Fin 7 → ℝ³} (htie : OneTie21 x)
 
 /-- **Strict comparisons persist**: eventually every tie of `K_n` at a named view is a tie of the
 limit `x`. -/
-theorem eventually_ties21 {x : Fin 7 → ℝ³} {K : ℕ → Fin 7 → ℝ³}
+private theorem eventually_ties21 {x : Fin 7 → ℝ³} {K : ℕ → Fin 7 → ℝ³}
     (hK : ∀ m, Tendsto (fun n => K n m) atTop (𝓝 (x m))) :
     ∀ᶠ n in atTop, ∀ v a b, ⟪K n a - K n b, view21 (K n) v⟫ = 0 →
       ⟪x a - x b, view21 x v⟫ = 0 :=
@@ -461,7 +461,7 @@ theorem eventually_ties21 {x : Fin 7 → ℝ³} {K : ℕ → Fin 7 → ℝ³}
 
 /-- **Two facets through a common vertex have a nonzero line**: if the normals were parallel,
 the facet `P` would vanish on the facet `Q`. -/
-theorem planeLine_ne_zero_of_faces {x : Fin 7 → ℝ³} {SP SQ : Finset (Fin 7)} (FP : Face16 x SP)
+private theorem planeLine_ne_zero_of_faces {x : Fin 7 → ℝ³} {SP SQ : Finset (Fin 7)} (FP : Face16 x SP)
     (FQ : Face16 x SQ) {p₀ p₁ p₂ q₁ q₂ m n : Fin 7} (h0P : p₀ ∈ SP) (h1 : p₁ ∈ SP) (h2 : p₂ ∈ SP)
     (h0Q : p₀ ∈ SQ) (hq1 : q₁ ∈ SQ) (hq2 : q₂ ∈ SQ) (hmQ : m ∈ SQ) (hmP : m ∉ SP) (hn : n ∉ SQ)
     (hc1 : cross (x p₁ - x p₀) (x p₂ - x p₀) ≠ 0) (hc2 : cross (x q₁ - x p₀) (x q₂ - x p₀) ≠ 0) :
@@ -579,12 +579,12 @@ noncomputable def detAff (κ : ℝ) (P Q R : ℝ³) : ℝ³ →ᵃ[ℝ] ℝ wher
       PiLp.sub_apply]
     ring
 
-theorem detAff_apply (κ : ℝ) (P Q R y : ℝ³) :
+private theorem detAff_apply (κ : ℝ) (P Q R y : ℝ³) :
     detAff κ P Q R y = κ * det3 (Q - P) (R - P) (y - P) := rfl
 
 /-- **A facet function is a multiple of the determinant** through three non-collinear points of
 the facet. -/
-theorem Face16.eq_det {x : Fin 7 → ℝ³} {S : Finset (Fin 7)} (F : Face16 x S) {P Q R : Fin 7}
+private theorem Face16.eq_det {x : Fin 7 → ℝ³} {S : Finset (Fin 7)} (F : Face16 x S) {P Q R : Fin 7}
     (hP : P ∈ S) (hQ : Q ∈ S) (hR : R ∈ S) (hc : cross (x Q - x P) (x R - x P) ≠ 0) :
     ∃ κ : ℝ, ∀ y, F.f y = κ * det3 (x Q - x P) (x R - x P) (y - x P) := by
   set e := cross (x Q - x P) (x R - x P) with he
@@ -602,27 +602,27 @@ section Generic
 
 variable {o E₁ E₂ E₃ : ℝ³} {θ : Fin 7 → ℝ}
 
-theorem gen21_pp (h : gen21 θ ≠ 0) {i j k l m : Fin 7} (hn : [i, j, k, l, m].Nodup) :
+private theorem gen21_pp (h : gen21 θ ≠ 0) {i j k l m : Fin 7} (hn : [i, j, k, l, m].Nodup) :
     d21 θ i j k l m ≠ 0 := by
   have h1 := left_ne_zero_of_mul (left_ne_zero_of_mul (left_ne_zero_of_mul h))
   have := Finset.prod_ne_zero_iff.mp h1 (i, j, k, l, m) (mem_univ _)
   simpa only [show pp21 (i, j, k, l, m) from hn, ite_true] using this
 
-theorem gen21_pr (h : gen21 θ ≠ 0) {i j k l : Fin 7} (h1 : i ≠ j) (h2 : k ≠ l)
+private theorem gen21_pr (h : gen21 θ ≠ 0) {i j k l : Fin 7} (h1 : i ≠ j) (h2 : k ≠ l)
     (h3 : ¬ ((i = k ∧ j = l) ∨ (i = l ∧ j = k))) : par21 θ i j k l ≠ 0 := by
   have h' := right_ne_zero_of_mul (left_ne_zero_of_mul (left_ne_zero_of_mul h))
   have := Finset.prod_ne_zero_iff.mp h' (i, j, k, l) (mem_univ _)
   simpa only [show pr21 (i, j, k, l) from ⟨h1, h2, h3⟩, ite_true] using this
 
-theorem gen21_eq (h : gen21 θ ≠ 0) (e : Fin 5) :
+private theorem gen21_eq (h : gen21 θ ≠ 0) (e : Fin 5) :
     d21 θ (eq21 e).1 (eq21 e).2.1 (eq21 e).2.2.1 (eq21 e).1 (eq21 e).2.2.2 ≠ 0 :=
   Finset.prod_ne_zero_iff.mp (right_ne_zero_of_mul (left_ne_zero_of_mul h)) e (mem_univ _)
 
-theorem gen21_vt (h : gen21 θ ≠ 0) (e : Fin 12) :
+private theorem gen21_vt (h : gen21 θ ≠ 0) (e : Fin 12) :
     vt21 θ (tests21 e).1 (tests21 e).2.1 (tests21 e).2.2.1 (tests21 e).2.2.2 ≠ 0 :=
   Finset.prod_ne_zero_iff.mp (right_ne_zero_of_mul h) e (mem_univ _)
 
-theorem nfV_inj (hD : det3 E₁ E₂ E₃ ≠ 0) {a b c a' b' c' : ℝ}
+private theorem nfV_inj (hD : det3 E₁ E₂ E₃ ≠ 0) {a b c a' b' c' : ℝ}
     (h : nfV E₁ E₂ E₃ a b c = nfV E₁ E₂ E₃ a' b' c') : a = a' ∧ b = b' ∧ c = c' := by
   by_contra hne
   have h0 : nfV E₁ E₂ E₃ (a - a') (b - b') (c - c') = 0 := by
@@ -633,10 +633,10 @@ theorem nfV_inj (hD : det3 E₁ E₂ E₃ ≠ 0) {a b c a' b' c' : ℝ}
   push Not at h'
   exact hne ⟨by linarith [h'.1], by linarith [h'.2.1], by linarith [h'.2.2]⟩
 
-theorem exists_three_others : ∀ i j : Fin 7, i ≠ j → ∃ k l m : Fin 7, [i, j, k, l, m].Nodup := by
+private theorem exists_three_others : ∀ i j : Fin 7, i ≠ j → ∃ k l m : Fin 7, [i, j, k, l, m].Nodup := by
   decide +kernel
 
-theorem nfShape21_inj (hD : det3 E₁ E₂ E₃ ≠ 0) (h : gen21 θ ≠ 0) :
+private theorem nfShape21_inj (hD : det3 E₁ E₂ E₃ ≠ 0) (h : gen21 θ ≠ 0) :
     Function.Injective (nfShape21 o E₁ E₂ E₃ θ) := by
   intro i j e
   by_contra hij
@@ -649,7 +649,7 @@ theorem nfShape21_inj (hD : det3 E₁ E₂ E₃ ≠ 0) (h : gen21 θ ≠ 0) :
   simp only [d21, dR, Pi.sub_apply, c0, c1, c2]
   ring
 
-theorem nfShape21_noPlaneParallel (hD : det3 E₁ E₂ E₃ ≠ 0) (h : gen21 θ ≠ 0) :
+private theorem nfShape21_noPlaneParallel (hD : det3 E₁ E₂ E₃ ≠ 0) (h : gen21 θ ≠ 0) :
     NoPlaneParallel (univ.image (nfShape21 o E₁ E₂ E₃ θ)) := by
   intro p hp q hq r hr v hv w hw hn
   obtain ⟨i, -, rfl⟩ := mem_image.mp hp
@@ -661,7 +661,7 @@ theorem nfShape21_noPlaneParallel (hD : det3 E₁ E₂ E₃ ≠ 0) (h : gen21 θ
   refine mul_ne_zero (gen21_pp h ?_) hD
   exact List.Nodup.of_map (nfShape21 o E₁ E₂ E₃ θ) hn
 
-theorem nfShape21_par (hD : det3 E₁ E₂ E₃ ≠ 0) (h : gen21 θ ≠ 0) :
+private theorem nfShape21_par (hD : det3 E₁ E₂ E₃ ≠ 0) (h : gen21 θ ≠ 0) :
     ∀ a ∈ univ.image (nfShape21 o E₁ E₂ E₃ θ), ∀ b ∈ univ.image (nfShape21 o E₁ E₂ E₃ θ),
       ∀ c ∈ univ.image (nfShape21 o E₁ E₂ E₃ θ), ∀ d ∈ univ.image (nfShape21 o E₁ E₂ E₃ θ),
       a ≠ b → c ≠ d → ({a, b} : Finset ℝ³) ≠ {c, d} → ∀ t : ℝ, b - a ≠ t • (d - c) := by
@@ -686,13 +686,13 @@ theorem nfShape21_par (hD : det3 E₁ E₂ E₃ ≠ 0) (h : gen21 θ ≠ 0) :
   simp only [par21, crSq, Pi.sub_apply, c0, c1, c2]
   ring
 
-theorem nfShape21_eq (hD : det3 E₁ E₂ E₃ ≠ 0) (h : gen21 θ ≠ 0) (e : Fin 5) :
+private theorem nfShape21_eq (hD : det3 E₁ E₂ E₃ ≠ 0) (h : gen21 θ ≠ 0) (e : Fin 5) :
     det3 (nfShape21 o E₁ E₂ E₃ θ (eq21 e).2.1 - nfShape21 o E₁ E₂ E₃ θ (eq21 e).1)
       (nfShape21 o E₁ E₂ E₃ θ (eq21 e).2.2.1 - nfShape21 o E₁ E₂ E₃ θ (eq21 e).1)
       (nfShape21 o E₁ E₂ E₃ θ (eq21 e).2.2.2 - nfShape21 o E₁ E₂ E₃ θ (eq21 e).1) ≠ 0 := by
   rw [det3_nfShape21]; exact mul_ne_zero (gen21_eq h e) hD
 
-theorem nfShape21_test (hD : det3 E₁ E₂ E₃ ≠ 0) (h : gen21 θ ≠ 0) (e : Fin 12) :
+private theorem nfShape21_test (hD : det3 E₁ E₂ E₃ ≠ 0) (h : gen21 θ ≠ 0) (e : Fin 12) :
     det3 (nfShape21 o E₁ E₂ E₃ θ (tests21 e).2.1 - nfShape21 o E₁ E₂ E₃ θ (tests21 e).1)
       (nfShape21 o E₁ E₂ E₃ θ (tests21 e).2.2.1 - nfShape21 o E₁ E₂ E₃ θ (tests21 e).1)
       (vtxView21 (nfShape21 o E₁ E₂ E₃ θ) (tests21 e).2.2.2) ≠ 0 := by
@@ -713,7 +713,7 @@ def NamedP21 (P : (Fin 7 × Fin 7) ⊕ Fin 8 → Prop) (x : Fin 7 → ℝ³) (u 
   ∃ v : (Fin 7 × Fin 7) ⊕ Fin 8, P v ∧ ∃ c : ℝ, c ≠ 0 ∧ u = c • view21 x v
 
 /-- **The edges of the cap labelling are the thirteen edges.** -/
-theorem edge21_labels {x : Fin 7 → ℝ³} (hx : Function.Injective x) {i j : Fin 7}
+private theorem edge21_labels {x : Fin 7 → ℝ³} (hx : Function.Injective x) {i j : Fin 7}
     (h : Edge21 (x 0) (x 3) (x 4) (x 5) (x 1) (x 6) (x 2) (x i) (x j)) :
     ({i, j} : Finset (Fin 7)) ∈ edgeSet21 := by
   unfold Edge21 SPair at h
@@ -756,7 +756,7 @@ theorem CertP21.exists_certL {P : (Fin 7 × Fin 7) ⊕ Fin 8 → Prop} {y : Fin 
   · exact ⟨Sum.inr (Sum.inr lab), hv, hat⟩
 
 /-- **Lemma 18.2 for one labelled certificate along a sequence of type-21 shapes.** -/
-theorem isRupert_of_certL_seq21 {x : Fin 7 → ℝ³} (T : Facets21 x)
+private theorem isRupert_of_certL_seq21 {x : Fin 7 → ℝ³} (T : Facets21 x)
     {P : (Fin 7 × Fin 7) ⊕ Fin 8 → Prop}
     (hnd : ∀ v, P v → view21 x v ≠ 0 → NoHDNAt (univ.image x) (view21 x v))
     (K : ℕ → Fin 7 → ℝ³) (hK : ∀ m, Tendsto (fun n => K n m) atTop (𝓝 (x m)))
@@ -810,7 +810,7 @@ theorem isRupert_of_cert_seq21 {x : Fin 7 → ℝ³} (T : Facets21 x)
 
 /-! ### The cover at a generic normal-form shape -/
 
-theorem pair_eq_pair21 {a b i j : Fin 7} (h : ({i, j} : Finset (Fin 7)) = {a, b}) :
+private theorem pair_eq_pair21 {a b i j : Fin 7} (h : ({i, j} : Finset (Fin 7)) = {a, b}) :
     (i = a ∧ j = b) ∨ (i = b ∧ j = a) := by
   have h' := congrArg (fun s : Finset (Fin 7) => (s : Set (Fin 7))) h
   simp only [Finset.coe_insert, Finset.coe_singleton] at h'
@@ -861,7 +861,7 @@ def VRimN (K : Finset ℝ³) (b b' c c' d u w : ℝ³) : Prop :=
       (∃ s : ℝ, (s = 1 ∨ s = -1) ∧ VQuadCone b c c' d u (s • w)) ∧ VDelta b b' c c' d) ∨
     RimCertPts K u (tri b d c)
 
-theorem VRimN.rimCert {K : Finset ℝ³} {b b' c c' d u w : ℝ³} (h : VRimN K b b' c c' d u w) :
+private theorem VRimN.rimCert {K : Finset ℝ³} {b b' c c' d u w : ℝ³} (h : VRimN K b b' c c' d u w) :
     RimCert K u :=
   h.elim (·.1.rimCert4) (·.rimCert3)
 
@@ -881,24 +881,24 @@ def VtxDat21 (y : Fin 7 → ℝ³) (t : Fin 8) (u : ℝ³) : Prop :=
       VRimN (univ.image y) (y 3) (y 0) (y 1) (y 2) (y 6) u (vtxView21 y 6),
     True, True, True, True] : Fin 8 → Prop) t
 
-theorem vtxDat21_0 (y : Fin 7 → ℝ³) (u : ℝ³) : VtxDat21 y 0 u =
+private theorem vtxDat21_0 (y : Fin 7 → ℝ³) (u : ℝ³) : VtxDat21 y 0 u =
     (T1Rim (univ.image y) (y 0) (y 3) (y 4) (y 5) u ∨
       VRimN (univ.image y) (y 0) (y 3) (y 1) (y 6) (y 2) u (vtxView21 y 5)) := rfl
 
-theorem vtxDat21_1 (y : Fin 7 → ℝ³) (u : ℝ³) : VtxDat21 y 1 u =
+private theorem vtxDat21_1 (y : Fin 7 → ℝ³) (u : ℝ³) : VtxDat21 y 1 u =
     (T1Rim (univ.image y) (y 4) (y 5) (y 0) (y 3) u ∨
       VRimN (univ.image y) (y 4) (y 5) (y 1) (y 6) (y 2) u (vtxView21 y 4)) := rfl
 
-theorem vtxDat21_2 (y : Fin 7 → ℝ³) (u : ℝ³) : VtxDat21 y 2 u =
+private theorem vtxDat21_2 (y : Fin 7 → ℝ³) (u : ℝ³) : VtxDat21 y 2 u =
     (T1Rim (univ.image y) (y 5) (y 4) (y 3) (y 0) u ∨
       VRimN (univ.image y) (y 5) (y 4) (y 1) (y 2) (y 6) u (vtxView21 y 7)) := rfl
 
-theorem vtxDat21_3 (y : Fin 7 → ℝ³) (u : ℝ³) : VtxDat21 y 3 u =
+private theorem vtxDat21_3 (y : Fin 7 → ℝ³) (u : ℝ³) : VtxDat21 y 3 u =
     (T1Rim (univ.image y) (y 3) (y 0) (y 5) (y 4) u ∨
       VRimN (univ.image y) (y 3) (y 0) (y 1) (y 2) (y 6) u (vtxView21 y 6)) := rfl
 
 /-- `V`'s data with the direction of `V′`'s line as a multiple of a vector `w`. -/
-theorem VRim.toN {K : Finset ℝ³} {a a' b b' c c' d u w : ℝ³} (h : VRim K a a' b b' c c' d u)
+private theorem VRim.toN {K : Finset ℝ³} {a a' b b' c c' d u w : ℝ³} (h : VRim K a a' b b' c c' d u)
     (hw : ∀ y : ℝ³, y ≠ 0 → det3 (a - b) (c' - b) y = 0 → det3 (a' - b) (c - b) y = 0 →
       ∃ k : ℝ, k ≠ 0 ∧ y = k • w) : VRimN K b b' c c' d u w := by
   rcases h with ⟨hq, ⟨y, hy0, h1, h2, hcone⟩, hΔ⟩ | ht
@@ -934,7 +934,7 @@ certificate of tier Q at `06`, `46`, `25`, `23` with its data (`CertQ21`), one a
 its data (`CertD21`). -/
 def CertX21 (y : Fin 7 → ℝ³) : Prop := CertP21 UsedX21 y ∨ CertQ21 y ∨ CertW21 y ∨ CertD21 y
 
-theorem QAData.rimCert {K : Finset ℝ³} {v w a b c : ℝ³} (h : QAData K v w a b c) :
+private theorem QAData.rimCert {K : Finset ℝ³} {v w a b c : ℝ³} (h : QAData K v w a b c) :
     RimCert K (w - v) := by
   rcases h.1 with h | h
   exacts [h.2.rimCert4, h.2.rimCert4]
@@ -957,7 +957,7 @@ theorem QEdge21.rimCert {K : Finset ℝ³} {P P' R R' c D C' v w : ℝ³}
   rcases h with ⟨-, -, h | h⟩ | ⟨-, -, h | h | h | h⟩
   exacts [qa h, qa h, qa h, qa h, h.rimCert4, h.rimCert4]
 
-theorem Cert21.of_certV {y : Fin 7 → ℝ³} (hy : Function.Injective y)
+private theorem Cert21.of_certV {y : Fin 7 → ℝ³} (hy : Function.Injective y)
     (h : CertV (univ.image y) (VtxL21 y)
       (SegOK21 (univ.image y) (y 0) (y 3) (y 4) (y 5) (y 1) (y 6) (y 2))) :
     CertX21 y := by
@@ -1014,7 +1014,7 @@ theorem Cert21.of_certV {y : Fin 7 → ℝ³} (hy : Function.Injective y)
 /-- **One vertex test at a generic shape**: a direction of the test's line (given by the two
 planes in the labels of `vtx21`) is a nonzero multiple of the named view, and the far-side test
 is nonzero there. -/
-theorem test21_of_perp {o E₁ E₂ E₃ : ℝ³} {θ : Fin 7 → ℝ} (hD : det3 E₁ E₂ E₃ ≠ 0)
+private theorem test21_of_perp {o E₁ E₂ E₃ : ℝ³} {θ : Fin 7 → ℝ} (hD : det3 E₁ E₂ E₃ ≠ 0)
     (hg : gen21 θ ≠ 0) (e : Fin 12) {u : ℝ³} (hu : u ≠ 0)
     (h₁ : det3 (nfShape21 o E₁ E₂ E₃ θ (vtx21 (tests21 e).2.2.2).1.2.1 -
         nfShape21 o E₁ E₂ E₃ θ (vtx21 (tests21 e).2.2.2).1.1)
@@ -1031,12 +1031,12 @@ theorem test21_of_perp {o E₁ E₂ E₃ : ℝ³} {θ : Fin 7 → ℝ} (hD : det
   exact ⟨hdet, c, hc, rfl⟩
 
 /-- The facet functions of a normal-form shape vanish on their facets. -/
-theorem detAff_nfShape21 (κ : ℝ) (o E₁ E₂ E₃ : ℝ³) (θ : Fin 7 → ℝ) (P Q R i : Fin 7) :
+private theorem detAff_nfShape21 (κ : ℝ) (o E₁ E₂ E₃ : ℝ³) (θ : Fin 7 → ℝ) (P Q R i : Fin 7) :
     detAff κ (nfShape21 o E₁ E₂ E₃ θ P) (nfShape21 o E₁ E₂ E₃ θ Q) (nfShape21 o E₁ E₂ E₃ θ R)
       (nfShape21 o E₁ E₂ E₃ θ i) = κ * (d21 θ P Q R P i * det3 E₁ E₂ E₃) := by
   rw [detAff_apply, det3_nfShape21]
 
-theorem d21_facets (θ : Fin 7 → ℝ) :
+private theorem d21_facets (θ : Fin 7 → ℝ) :
     (∀ i ∈ ({0, 1, 4} : Finset (Fin 7)), d21 θ 0 1 4 0 i = 0) ∧
     (∀ i ∈ ({0, 1, 5} : Finset (Fin 7)), d21 θ 0 1 5 0 i = 0) ∧
     (∀ i ∈ ({0, 2, 5, 6} : Finset (Fin 7)), d21 θ 2 0 6 2 i = 0) ∧
@@ -1064,7 +1064,7 @@ def facS : Fin 8 → Finset (Fin 7) :=
 noncomputable def fac21 (κ : Fin 8 → ℝ) (y : Fin 7 → ℝ³) (f : Fin 8) : ℝ³ →ᵃ[ℝ] ℝ :=
   detAff (κ f) (y (facT f).1) (y (facT f).2.1) (y (facT f).2.2)
 
-theorem fac21_zero (κ : Fin 8 → ℝ) (o E₁ E₂ E₃ : ℝ³) (θ : Fin 7 → ℝ) (f : Fin 8) (i : Fin 7)
+private theorem fac21_zero (κ : Fin 8 → ℝ) (o E₁ E₂ E₃ : ℝ³) (θ : Fin 7 → ℝ) (f : Fin 8) (i : Fin 7)
     (hi : i ∈ facS f) : fac21 κ (nfShape21 o E₁ E₂ E₃ θ) f (nfShape21 o E₁ E₂ E₃ θ i) = 0 := by
   rw [fac21, detAff_nfShape21]
   obtain ⟨d0, d1, d2, d3, d4, d5, d6, d7⟩ := d21_facets θ
@@ -1074,7 +1074,7 @@ theorem fac21_zero (κ : Fin 8 → ℝ) (o E₁ E₂ E₃ : ℝ³) (θ : Fin 7 �
   rw [this, zero_mul, mul_zero]
 
 /-- Directions along the plane of `0256` (middle coordinate zero). -/
-theorem det3_plane0256 (o E₁ E₂ E₃ u : ℝ³) (θ : Fin 7 → ℝ) {i j k l : Fin 7}
+private theorem det3_plane0256 (o E₁ E₂ E₃ u : ℝ³) (θ : Fin 7 → ℝ) {i j k l : Fin 7}
     (hi : co21 θ i 1 = 0) (hj : co21 θ j 1 = 0) (hk : co21 θ k 1 = 0) (hl : co21 θ l 1 = 0) :
     det3 (nfShape21 o E₁ E₂ E₃ θ j - nfShape21 o E₁ E₂ E₃ θ i)
       (nfShape21 o E₁ E₂ E₃ θ l - nfShape21 o E₁ E₂ E₃ θ k) u =
@@ -1092,7 +1092,7 @@ theorem det3_plane0256 (o E₁ E₂ E₃ u : ℝ³) (θ : Fin 7 → ℝ) {i j k 
   ring
 
 /-- Directions along the plane of `2346` (first coordinate zero). -/
-theorem det3_plane2346 (o E₁ E₂ E₃ u : ℝ³) (θ : Fin 7 → ℝ) {i j k l : Fin 7}
+private theorem det3_plane2346 (o E₁ E₂ E₃ u : ℝ³) (θ : Fin 7 → ℝ) {i j k l : Fin 7}
     (hi : co21 θ i 0 = 0) (hj : co21 θ j 0 = 0) (hk : co21 θ k 0 = 0) (hl : co21 θ l 0 = 0) :
     det3 (nfShape21 o E₁ E₂ E₃ θ j - nfShape21 o E₁ E₂ E₃ θ i)
       (nfShape21 o E₁ E₂ E₃ θ l - nfShape21 o E₁ E₂ E₃ θ k) u =
@@ -1357,7 +1357,7 @@ theorem noTieAt_or {x y : Fin 7 → ℝ³} (htie : OneTie21 x)
 
 /-- **The facet functions of a type-21 shape as determinants** (`fac21`): nonzero constants, and
 the facet inequalities. -/
-theorem Facets21.exists_kappa {x : Fin 7 → ℝ³} (T : Facets21 x) :
+private theorem Facets21.exists_kappa {x : Fin 7 → ℝ³} (T : Facets21 x) :
     ∃ κ : Fin 8 → ℝ, (∀ f, κ f ≠ 0) ∧ ∀ f i, i ∉ facS f → fac21 κ x f (x i) < 0 := by
   have ne : ∀ {i j : Fin 7}, i ≠ j → x i ≠ x j := fun h => T.inj.ne h
   have hD := T.det_ne

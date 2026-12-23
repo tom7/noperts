@@ -48,7 +48,7 @@ def D05326 : Finset (Fin 9) := {3, 4, 7}
 
 theorem cyc0536 : S0xCycUD s0x_S24 c0536 U0536 D0536 := by decide
 theorem cyc04625 : S0xCycUD s0x_S24 c04625 U04625 D04625 := by decide
-theorem cyc01234 : S0xCycUD s0x_S24 c01234 U01234 D01234 := by decide
+private theorem cyc01234 : S0xCycUD s0x_S24 c01234 U01234 D01234 := by decide
 theorem cyc05326 : S0xCycUD s0x_S24 c05326 U05326 D05326 := by decide
 
 open Minimality.RimCell in

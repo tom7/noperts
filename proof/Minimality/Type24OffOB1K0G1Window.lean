@@ -187,7 +187,7 @@ theorem k0ws_a4 (a1 b1 c1 a2 b2 g : ℝ) (hF06 : 0 < a1 * b2 - a2 * b1 - b1 * g 
   rw [le_div_iff₀ hF06] at h4
   linarith
 
-theorem k0ws_facts (a1 b1 c1 a2 b2 g : ℝ) (ha1 : 1 ≤ a1) (hb1 : 0 < b1) (hc1 : 0 < c1) (ha2 : 0 < a2)
+private theorem k0ws_facts (a1 b1 c1 a2 b2 g : ℝ) (ha1 : 1 ≤ a1) (hb1 : 0 < b1) (hc1 : 0 < c1) (ha2 : 0 < a2)
     (hg : 1 < g) (hF04 : 0 < b2 * c1 - b1 * g)
     (hF03 : 0 < -a1 * g + a2 * c1 - b1 * g + b2 * c1 - c1 + g) (hF13 : 0 < a1 + b1 + c1 - 1)
     (hF54 : 0 < a1 * b2 - a2 * b1) (hA4 : 0 ≤ (1 - c1) * b2 + (g - 1) * b1) :
@@ -217,7 +217,7 @@ theorem k0ws_facts (a1 b1 c1 a2 b2 g : ℝ) (ha1 : 1 ≤ a1) (hb1 : 0 < b1) (hc1
   have := (pos_iff_pos_of_mul_pos h).1 hF13
   linarith
 
-theorem k0ws_W123 (α β lam a1 b1 c1 a2 b2 g : ℝ)
+private theorem k0ws_W123 (α β lam a1 b1 c1 a2 b2 g : ℝ)
     (hF06 : 0 < a1 * b2 - a2 * b1 - b1 * g + b1 + b2 * c1 - b2)
     (hF71 : 0 < a1 * b2 + a1 * g - a1 - a2 * b1 - a2 * c1 + a2)
     (hF03 : 0 < -a1 * g + a2 * c1 - b1 * g + b2 * c1 - c1 + g)
@@ -229,7 +229,7 @@ theorem k0ws_W123 (α β lam a1 b1 c1 a2 b2 g : ℝ)
     nlinarith [mul_pos hF71 W012, mul_pos hF03 (sub_pos.2 W126)]
   exact (pos_iff_pos_of_mul_pos h).1 hF06
 
-theorem k0ws_depth_hi (a1 b1 a2 b2 lam : ℝ) (hl : 1 < lam) (hbb : b1 < b2) (hab : a1 + b1 < a2 + b2)
+private theorem k0ws_depth_hi (a1 b1 a2 b2 lam : ℝ) (hl : 1 < lam) (hbb : b1 < b2) (hab : a1 + b1 < a2 + b2)
     (hD : a2 + lam * b2 ≠ lam) :
     (a2 + lam * b2 < lam ∧ (a1 + lam * b1 < 1 ∨ a1 + lam * b1 < a2 + lam * b2)) ∨
       (lam < a2 + lam * b2 ∧ a1 + lam * b1 < a2 + lam * b2) := by
@@ -238,7 +238,7 @@ theorem k0ws_depth_hi (a1 b1 a2 b2 lam : ℝ) (hl : 1 < lam) (hbb : b1 < b2) (ha
   · exact Or.inl ⟨h1, Or.inr h⟩
   · exact Or.inr ⟨h1, h⟩
 
-theorem k0ws_window (a1 b1 c1 a2 b2 g p q : ℝ) (ha1 : 1 ≤ a1) (hc1 : 0 < c1)
+private theorem k0ws_window (a1 b1 c1 a2 b2 g p q : ℝ) (ha1 : 1 ≤ a1) (hc1 : 0 < c1)
     (ha2 : 0 < a2) (hg : 1 < g) (hp : 0 < p) (hq : 1 < q)
     (hF04 : 0 < b2 * c1 - b1 * g) (hF06 : 0 < a1 * b2 - a2 * b1 - b1 * g + b1 + b2 * c1 - b2)
     (hF13 : 0 < a1 + b1 + c1 - 1) (hF71 : 0 < a1 * b2 + a1 * g - a1 - a2 * b1 - a2 * c1 + a2)
@@ -311,7 +311,7 @@ theorem k0ws_window (a1 b1 c1 a2 b2 g p q : ℝ) (ha1 : 1 ≤ a1) (hc1 : 0 < c1)
     have hν : 0 < ν := lt_trans hl0 h1
     nlinarith [mul_nonneg hν.le hy]
 
-theorem k0ws_toW (α β lam : ℝ) (hα : 0 < α) (hβ : 0 < β) (hlam : 0 < lam)
+private theorem k0ws_toW (α β lam : ℝ) (hα : 0 < α) (hβ : 0 < β) (hlam : 0 < lam)
     (a1 b1 c1 a2 b2 g p q : ℝ) (hp1 : p ≤ 1) (hq : 1 < q)
     (hF06 : 0 < a1 * b2 - a2 * b1 - b1 * g + b1 + b2 * c1 - b2)
     (hF71 : 0 < a1 * b2 + a1 * g - a1 - a2 * b1 - a2 * c1 + a2)
@@ -342,7 +342,7 @@ theorem k0ws_toW (α β lam : ℝ) (hα : 0 < α) (hβ : 0 < β) (hlam : 0 < lam
   have : lam * α * (p - 1) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (by positivity) (by linarith)
   nlinarith [mul_pos hβ (by linarith : (0:ℝ) < q)]
 
-theorem k0ws_choose (α β : ℝ) (hα : 0 < α) (hβ : 0 < β)
+private theorem k0ws_choose (α β : ℝ) (hα : 0 < α) (hβ : 0 < β)
     (a1 b1 c1 a2 b2 g p q : ℝ) (ha1 : 1 ≤ a1) (hb1 : 0 < b1) (hc1 : 0 < c1) (ha2 : 0 < a2)
     (hb2 : 0 < b2) (hg : 1 < g) (hp : 0 < p) (hp1 : p ≤ 1) (hq : 1 < q)
     (hF04 : 0 < b2 * c1 - b1 * g) (hF06 : 0 < a1 * b2 - a2 * b1 - b1 * g + b1 + b2 * c1 - b2)

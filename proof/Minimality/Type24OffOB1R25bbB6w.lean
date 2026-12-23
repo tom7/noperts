@@ -44,7 +44,7 @@ def R25bbLetAt_b6w (F : S0xFac 9 s0x_S24 x) (u : ℝ³) : Prop :=
   ⟪F.N 6, cross (x 3 - x 2) (x 4 - x 2)⟫ ≠ 0 ∧ ⟪F.N 6, cross (x 3 - x 2) (x 0 - x 2)⟫ ≠ 0 ∧
   ⟪F.N 6, cross (x 3 - x 2) (x 1 - x 2)⟫ ≠ 0
 
-theorem r25bbl_fcv_b6w_at (F : S0xFac 9 s0x_S24 x) (u : ℝ³) (hnu : ⟪F.N 6, u⟫ = 0)
+private theorem r25bbl_fcv_b6w_at (F : S0xFac 9 s0x_S24 x) (u : ℝ³) (hnu : ⟪F.N 6, u⟫ = 0)
     (hL : R25bbLetAt_b6w F u) : FaceChordView F 6 := by
   obtain ⟨h8, h3, h4, h1, h0, h5, h2, h7, d43, d32, d21, d20, d01, hf0, hf1, hf2, ho4, ho0, ho1⟩ := hL
   have dp : 0 < ⟪F.N 2, u⟫ * ⟪F.N 3, u⟫ := mul_pos h2 h3
@@ -97,7 +97,7 @@ theorem r25bbl_fcv_b6w_at (F : S0xFac 9 s0x_S24 x) (u : ℝ³) (hnu : ⟪F.N 6, 
 set_option maxHeartbeats 3200000 in
 /-- **B6 witness anchor** (R25bb, `Q < 0`): an interior point `lam` of the explicit interval gives the B6 letters
 at `r25bbl_ub6 x lam`. -/
-theorem r25bbl_b6w_anchor (F : S0xFac 9 s0x_S24 x)
+private theorem r25bbl_b6w_anchor (F : S0xFac 9 s0x_S24 x)
     (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0) (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0)
     (hra : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hb : ⟪x 2, x 5 - x 0⟫ = ⟪x 5, x 5 - x 0⟫)
     (he : ⟪x 2 - x 5, x 4 - x 0⟫ = 0) (hr5 : ⟪x 0 - x 5, x 3 - x 5⟫ = 0)

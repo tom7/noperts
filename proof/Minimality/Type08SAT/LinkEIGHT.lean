@@ -21,7 +21,7 @@ namespace Minimality.H08K.SAT
 open Minimality.SAT.Checker Minimality.H08.SAT.Lrat
 
 /-- **The numbered clauses of the core are unsatisfiable**, from the kernel-checked LRAT certificate. -/
-theorem coreUnsatEIGHT : Minimality.H08.SAT.CoreUnsat rowsEIGHT := by
+private theorem coreUnsatEIGHT : Minimality.H08.SAT.CoreUnsat rowsEIGHT := by
   intro ρ hρ
   apply EIGHTunsat ρ
   intro c hc

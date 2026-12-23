@@ -95,7 +95,7 @@ def Nrm (t : Fin 8) (a b d : ℝ) : Prop :=
     ⟪FF.N t, F.e⟫ = l * d
 
 /-- Scaled coordinates `s α = m a` with `s, m > 0` give a positive multiple. -/
-lemma nrm_of {α β δ a b d s m : ℝ} (hs : 0 < s) (hm : 0 < m) (h1 : s * α = m * a)
+private lemma nrm_of {α β δ a b d s m : ℝ} (hs : 0 < s) (hm : 0 < m) (h1 : s * α = m * a)
     (h2 : s * β = m * b) (h3 : s * δ = m * d) :
     ∃ l : ℝ, 0 < l ∧ α = l * a ∧ β = l * b ∧ δ = l * d := by
   refine ⟨m / s, div_pos hm hs, ?_, ?_, ?_⟩ <;> field_simp <;> linarith
@@ -348,7 +348,7 @@ theorem robUni_mul_pos {k : ℕ} {z : ZMod k → ℝ} (h : RobUni z) {m : ℝ} (
     le_of_mul_le_mul_left h3 hm, le_of_mul_le_mul_left h4 hm⟩
 
 /-- `RobUni` is preserved by multiplication by any nonzero constant. -/
-theorem robUni_mul {k : ℕ} {z : ZMod k → ℝ} (h : RobUni z) {m : ℝ} (hm : m ≠ 0) :
+private theorem robUni_mul {k : ℕ} {z : ZMod k → ℝ} (h : RobUni z) {m : ℝ} (hm : m ≠ 0) :
     RobUni (fun i => m * z i) := by
   rcases lt_or_gt_of_ne hm with hn | hp
   · have := robUni_neg (robUni_mul_pos h (neg_pos.2 hn))
@@ -392,7 +392,7 @@ def IMC : Prop :=
 
 /-- On I_MC the Gram entries are `a11 = r hm sm`, `a12 = r den`, `hp gg = r sm c`, `a22 = r B`
 with `r > 0`, `den > 0` and `B >= den` (`den = hm + km tm - km`, `c = (1-tm)(1-tp)`). -/
-lemma par_aux (hI : F.IMC) : ∃ r B : ℝ, 0 < r ∧ 0 < F.S.hm + F.S.km * F.S.tm - F.S.km ∧
+private lemma par_aux (hI : F.IMC) : ∃ r B : ℝ, 0 < r ∧ 0 < F.S.hm + F.S.km * F.S.tm - F.S.km ∧
     F.S.hm + F.S.km * F.S.tm - F.S.km ≤ B ∧ F.a11 = r * (F.S.hm * F.S.sm) ∧
     F.a12 = r * (F.S.hm + F.S.km * F.S.tm - F.S.km) ∧
     F.S.hp * F.gg = r * (F.S.sm * ((1 - F.S.tm) * (1 - F.S.tp))) ∧ F.a22 = r * B := by
@@ -490,7 +490,7 @@ lemma par (hI : F.IMC) : ∃ r B : ℝ, F.Par r B := by
   exact ⟨r, B, ⟨a, b, c, d, e, f, g⟩⟩
 
 /-- A comparison of polynomial depths gives the comparison of the true depths. -/
-lemma Par.dep_lt {r B : ℝ} (P : F.Par r B) (q : C3) {i j : Fin 7}
+private lemma Par.dep_lt {r B : ℝ} (P : F.Par r B) (q : C3) {i j : Fin 7}
     (h : F.Dd B q i < F.Dd B q j) : F.dep q i < F.dep q j := by
   have hp := F.S.hp_pos
   have a := F.hp_dep P.h11 P.h12 P.hg P.h22 q i
@@ -503,7 +503,7 @@ lemma Par.dep_lt {r B : ℝ} (P : F.Par r B) (q : C3) {i j : Fin 7}
   linarith
 
 /-- Equality of polynomial depths gives equality of the true depths. -/
-lemma Par.dep_eq {r B : ℝ} (P : F.Par r B) (q : C3) {i j : Fin 7}
+private lemma Par.dep_eq {r B : ℝ} (P : F.Par r B) (q : C3) {i j : Fin 7}
     (h : F.Dd B q i = F.Dd B q j) : F.dep q i = F.dep q j := by
   have hp := F.S.hp_pos
   have a := F.hp_dep P.h11 P.h12 P.hg P.h22 q i
@@ -520,7 +520,7 @@ section Imp
 variable {x : Fin 7 → ℝ³} {F : Frame20 x} {FF : S0xFac 8 h20s_S x}
 
 /-- A segment-view facing is a positive multiple of the coordinate form. -/
-lemma Nrm.seg_val {t : Fin 8} {a b d : ℝ} (h : F.Nrm FF t a b d) {i j : Fin 7} {q : C3}
+private lemma Nrm.seg_val {t : Fin 8} {a b d : ℝ} (h : F.Nrm FF t a b d) {i j : Fin 7} {q : C3}
     (hq : x j - x i = F.toFrame7.fvC q) :
     ∃ l : ℝ, 0 < l ∧ FF.f t (x j) - FF.f t (x i) = l * (q.x * a + q.y * b + q.z * d) := by
   obtain ⟨l, hl, e1, e2, e3⟩ := h
@@ -540,7 +540,7 @@ lemma Nrm.seg_neg {t : Fin 8} {a b d : ℝ} (h : F.Nrm FF t a b d) {i j : Fin 7}
   rw [e]; exact mul_neg_of_pos_of_neg hl hp
 
 /-- A line-view facing is `nu * l * (w . n)` with `l > 0`. -/
-lemma Nrm.line_val {t : Fin 8} {a b d : ℝ} (h : F.Nrm FF t a b d) (ν wx wy wz : ℝ) :
+private lemma Nrm.line_val {t : Fin 8} {a b d : ℝ} (h : F.Nrm FF t a b d) (ν wx wy wz : ℝ) :
     ∃ l : ℝ, 0 < l ∧
       ⟪FF.N t, F.toFrame7.fvC ⟨ν * wx, ν * wy, ν * wz⟩⟫ = ν * (l * (wx * a + wy * b + wz * d)) := by
   obtain ⟨l, hl, e1, e2, e3⟩ := h
@@ -589,7 +589,7 @@ lemma robUni_line {k : ℕ} (c : ZMod k → Fin 7) (w : C3) {ν : ℝ} (hν : ν
   exact F.dep_scale ν w.x w.y w.z (c a)
 
 /-- A cross product is nonzero if some pairing minor against `p, r` is. -/
-lemma cross_ne_zero' (a b p r : ℝ³) (h : ⟪a, p⟫ * ⟪b, r⟫ ≠ ⟪a, r⟫ * ⟪b, p⟫) : cross a b ≠ 0 := by
+private lemma cross_ne_zero' (a b p r : ℝ³) (h : ⟪a, p⟫ * ⟪b, r⟫ ≠ ⟪a, r⟫ * ⟪b, p⟫) : cross a b ≠ 0 := by
   intro h0
   have := inner_cross_cross a b p r
   rw [h0] at this

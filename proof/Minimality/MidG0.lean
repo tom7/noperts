@@ -70,7 +70,7 @@ theorem isRupert_mid_viewP_g0 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
       exact neg_pos.mpr (F.neg 5 3 (by decide))
 
 /-- Pentagon rim certificate: `z5 < z0`, `z5 < z4`, `z6 < z4`, and `z2 < z5 or z2 < z6`. -/
-theorem robUniLex_pent_g0 (z : ZMod 5 → ℝ × ℝ × ℝ)
+private theorem robUniLex_pent_g0 (z : ZMod 5 → ℝ × ℝ × ℝ)
     (h10 : LexLt3 (z 1) (z 0)) (h14 : LexLt3 (z 1) (z 4)) (h34 : LexLt3 (z 3) (z 4))
     (h2 : LexLt3 (z 2) (z 1) ∨ LexLt3 (z 2) (z 3)) : RobUniLex z :=
   T24.ViewGen.robUniLex_of_cnf z [[(1, 0)], [(1, 4)], [(3, 4)], [(2, 1), (2, 3)]]
@@ -78,7 +78,7 @@ theorem robUniLex_pent_g0 (z : ZMod 5 → ℝ × ℝ × ℝ)
 
 /-- At `g = 0`, `u = x3 - x2` lies in the plane of `E = 046`: `u = α (x4 - x0) + β (x6 - x0)`
 with `α > 0` (facet `B` down) and `α + β > 0` (facet `I` up). -/
-theorem g0_decomp {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+private theorem g0_decomp {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hB : ⟪F.N 1, x 3 - x 2⟫ < 0) (hE0 : ⟪F.N 4, x 3 - x 2⟫ = 0) :
     ∃ α β : ℝ, 0 < α ∧ 0 < α + β ∧ x 3 - x 2 = α • (x 4 - x 0) + β • (x 6 - x 0) := by
   have hB4 : ⟪F.N 1, x 4 - x 0⟫ < 0 := by
@@ -147,7 +147,7 @@ theorem g0_z6_lt_z4 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   nlinarith [mul_le_mul_of_nonneg_left hc hα.le, mul_nonpos_of_nonneg_of_nonpos hαβ.le (sub_nonpos.mpr h6)]
 
 /-- `z4 ≤ z5 < z0` forces `z3 < z5` (from `hx3` and facet `I`: `(s + t - 1) f8(x0) = t f8(x5)`). -/
-theorem g0_z3_lt_z5 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem g0_z3_lt_z5 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hs : 0 < s) (ht : 0 < t) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (h5 : ⟪x 5, x 3 - x 2⟫ < ⟪x 0, x 3 - x 2⟫) (h45 : ⟪x 4, x 3 - x 2⟫ ≤ ⟪x 5, x 3 - x 2⟫) :
     ⟪x 3, x 3 - x 2⟫ < ⟪x 5, x 3 - x 2⟫ := by
@@ -162,7 +162,7 @@ theorem g0_z3_lt_z5 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
   nlinarith [mul_le_mul_of_nonneg_left h45 hs.le]
 
 /-- **s174**: at `g = 0`, `z5 < z0` and `z6 ≤ z0` close (view P or view A). -/
-theorem isRupert_mid_g0_down {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem isRupert_mid_g0_down {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hs : 0 < s) (ht : 0 < t) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hB : ⟪F.N 1, x 3 - x 2⟫ < 0) (hE0 : ⟪F.N 4, x 3 - x 2⟫ = 0)
     (h5 : ⟪x 5, x 3 - x 2⟫ < ⟪x 0, x 3 - x 2⟫) (h6 : ⟪x 6, x 3 - x 2⟫ ≤ ⟪x 0, x 3 - x 2⟫) :
@@ -198,7 +198,7 @@ theorem isRupert_mid_g0_down {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t
     · exact ⟨(0, 1), by decide, Or.inl (by simpa [cQuad23] using sub_pos.mpr h5)⟩
 
 /-- Seam part: `z5 = z0` and `⟪x5 - x0, x2 - x0⟫ < 0` close by view A (second key breaks the tie). -/
-theorem isRupert_mid_g0_seamA {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem isRupert_mid_g0_seamA {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hs : 0 < s) (ht : 0 < t) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hB : ⟪F.N 1, x 3 - x 2⟫ < 0) (hE0 : ⟪F.N 4, x 3 - x 2⟫ = 0)
     (h5 : ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫) (hw : ⟪x 5 - x 0, x 2 - x 0⟫ < 0) :
@@ -229,7 +229,7 @@ theorem isRupert_mid_g0_seamA {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s 
 
 /-- View A'': `LexCell` on rim `![0,5,3,6]` at `(x3 - x2, x6 - x2, x5 - x2)` (`g = 0`; `H` edge-on
 to second order, down at third; `E` up and `G` down at second order). -/
-theorem isRupert_mid_viewA2_g0 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+private theorem isRupert_mid_viewA2_g0 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hB : ⟪F.N 1, x 3 - x 2⟫ < 0) (hE0 : ⟪F.N 4, x 3 - x 2⟫ = 0)
     (hR : RobUniLex (fun i => (⟪x (cQuad23 i), x 3 - x 2⟫, ⟪x (cQuad23 i), x 6 - x 2⟫,
       ⟪x (cQuad23 i), x 5 - x 2⟫))) :
@@ -275,7 +275,7 @@ theorem isRupert_mid_viewA2_g0 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
         exact neg_pos.mpr (F.neg 7 5 (by decide))
 
 /-- Seam part: `z5 = z0` and `⟪x5 - x0, x6 - x2⟫ > 0` close by view A''. -/
-theorem isRupert_mid_g0_seamA2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem isRupert_mid_g0_seamA2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hs : 0 < s) (ht : 0 < t) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hB : ⟪F.N 1, x 3 - x 2⟫ < 0) (hE0 : ⟪F.N 4, x 3 - x 2⟫ = 0)
     (h5 : ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫) (hw : 0 < ⟪x 5 - x 0, x 6 - x 2⟫) :
@@ -310,7 +310,7 @@ def MidG0Seam : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t 
   ⟪x 5 - x 0, x 6 - x 2⟫ ≤ 0 → IsRupert (univ.image x)
 
 /-- Every middle shape at `g = 0` is Rupert, given the seam residue (no tie / `G0Side` split). -/
-theorem isRupert_mid_g0 (oS : MidG0Seam) {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
+private theorem isRupert_mid_g0 (oS : MidG0Seam) {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (hM : MidShape x F s t) (hg : gdet x = 0) : IsRupert (univ.image x) := by
   have hM' := hM
   obtain ⟨hdom, hb⟩ := hM
@@ -329,7 +329,7 @@ theorem isRupert_mid_g0 (oS : MidG0Seam) {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x
       · exact isRupert_mid_g0_seamA2 F hs ht hx3 hB hE0 h5 hw2
       · exact oS x F s t hM' hg h5 h6 (not_lt.mp hw) (not_lt.mp hw2)
 
-theorem midG0Open_of_seam (oS : MidG0Seam) : MidG0Open :=
+private theorem midG0Open_of_seam (oS : MidG0Seam) : MidG0Open :=
   fun _ _ _ _ hM hg _ => isRupert_mid_g0 oS hM hg
 
 /-- The middle piece with `MidG0Open` reduced to the seam `MidG0Seam`. -/

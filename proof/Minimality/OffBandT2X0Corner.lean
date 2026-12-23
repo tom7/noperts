@@ -28,7 +28,7 @@ namespace Minimality.OffBandT2X0Corner
 
 section Coords
 
-theorem coord_inner {v g e f : ℝ³} {k a b q : ℝ} (hv : k • v = a • g + b • e + q • f)
+private theorem coord_inner {v g e f : ℝ³} {k a b q : ℝ} (hv : k • v = a • g + b • e + q • f)
     (hef : ⟪e, f⟫ = 0) (heg : ⟪e, g⟫ = 0) (hfg : ⟪f, g⟫ = 0) :
     k * ⟪v, g⟫ = a * ⟪g, g⟫ ∧ k * ⟪v, e⟫ = b * ⟪e, e⟫ ∧ k * ⟪v, f⟫ = q * ⟪f, f⟫ := by
   have hge : ⟪g, e⟫ = 0 := by rw [real_inner_comm]; exact heg
@@ -43,35 +43,35 @@ theorem coord_inner {v g e f : ℝ³} {k a b q : ℝ} (hv : k • v = a • g + 
   · rw [h1, hge, hfe]; ring
   · rw [h1, hgf, hef]; ring
 
-theorem tr_pos {k a X G : ℝ} (hk : 0 < k) (hG : 0 < G) (h : k * X = a * G) (ha : 0 < a) : 0 < X :=
+private theorem tr_pos {k a X G : ℝ} (hk : 0 < k) (hG : 0 < G) (h : k * X = a * G) (ha : 0 < a) : 0 < X :=
   (pos_iff_pos_of_mul_pos (h ▸ mul_pos ha hG)).1 hk
 
-theorem tr_nonneg {k a X G : ℝ} (hk : 0 < k) (hG : 0 < G) (h : k * X = a * G) (ha : 0 ≤ a) : 0 ≤ X := by
+private theorem tr_nonneg {k a X G : ℝ} (hk : 0 < k) (hG : 0 < G) (h : k * X = a * G) (ha : 0 ≤ a) : 0 ≤ X := by
   by_contra hX
   nlinarith [mul_nonneg ha hG.le, mul_neg_of_pos_of_neg hk (not_le.1 hX)]
 
-theorem tr_lt {k a X G : ℝ} (hk : 0 < k) (hG : 0 < G) (h : k * X = a * G) (ha : a < k) : X < G := by
+private theorem tr_lt {k a X G : ℝ} (hk : 0 < k) (hG : 0 < G) (h : k * X = a * G) (ha : a < k) : X < G := by
   have : k * X < k * G := by rw [h]; exact mul_lt_mul_of_pos_right ha hG
   exact lt_of_mul_lt_mul_left this hk.le
 
-theorem tr_gt {k a X G : ℝ} (hk : 0 < k) (hG : 0 < G) (h : k * X = a * G) (ha : k < a) : G < X := by
+private theorem tr_gt {k a X G : ℝ} (hk : 0 < k) (hG : 0 < G) (h : k * X = a * G) (ha : k < a) : G < X := by
   have : k * G < k * X := by rw [h]; exact mul_lt_mul_of_pos_right ha hG
   exact lt_of_mul_lt_mul_left this hk.le
 
-theorem tr_le {k a X G : ℝ} (hk : 0 < k) (hG : 0 < G) (h : k * X = a * G) (ha : a ≤ k) : X ≤ G := by
+private theorem tr_le {k a X G : ℝ} (hk : 0 < k) (hG : 0 < G) (h : k * X = a * G) (ha : a ≤ k) : X ≤ G := by
   have : k * X ≤ k * G := by rw [h]; exact mul_le_mul_of_nonneg_right ha hG.le
   exact le_of_mul_le_mul_left this hk
 
-theorem tr_eq {k a X G : ℝ} (hk : 0 < k) (h : k * X = a * G) (ha : a = k) : X = G := by
+private theorem tr_eq {k a X G : ℝ} (hk : 0 < k) (h : k * X = a * G) (ha : a = k) : X = G := by
   rw [ha] at h; exact mul_left_cancel₀ hk.ne' h
 
-theorem tr_zero {k a X G : ℝ} (hk : 0 < k) (h : k * X = a * G) (ha : a = 0) : X = 0 := by
+private theorem tr_zero {k a X G : ℝ} (hk : 0 < k) (h : k * X = a * G) (ha : a = 0) : X = 0 := by
   rw [ha, zero_mul] at h
   rcases mul_eq_zero.1 h with h | h
   · exact absurd h hk.ne'
   · exact h
 
-theorem tr_zero_rev {k a X G : ℝ} (hG : 0 < G) (h : k * X = a * G) (hX : X = 0) : a = 0 := by
+private theorem tr_zero_rev {k a X G : ℝ} (hG : 0 < G) (h : k * X = a * G) (hX : X = 0) : a = 0 := by
   rw [hX, mul_zero] at h
   rcases mul_eq_zero.1 h.symm with h | h
   · exact h
@@ -80,7 +80,7 @@ theorem tr_zero_rev {k a X G : ℝ} (hG : 0 < G) (h : k * X = a * G) (hX : X = 0
 /-- **Corner Slide Lemma in scaled orthogonal coordinates.**  `k i • (x i - x c) = a i • g + b i • e + q i • f`
 with `e = x J - x c`, `f = x M - x c`, `g` pairwise orthogonal and `k > 0`: the hypotheses of `corner_euclid`
 become sign conditions on `a, b, q, k`. -/
-theorem corner_coords {n : ℕ} (x : Fin n → ℝ³) (c J M : Fin n) (g : ℝ³) (k a b q : Fin n → ℝ)
+private theorem corner_coords {n : ℕ} (x : Fin n → ℝ³) (c J M : Fin n) (g : ℝ³) (k a b q : Fin n → ℝ)
     (hJ : x J ≠ x c) (hM : x M ≠ x c) (hg0 : g ≠ 0)
     (hef : ⟪x J - x c, x M - x c⟫ = 0) (heg : ⟪x J - x c, g⟫ = 0) (hfg : ⟪x M - x c, g⟫ = 0)
     (hx : ∀ i, k i • (x i - x c) = a i • g + b i • (x J - x c) + q i • (x M - x c))
@@ -100,7 +100,7 @@ theorem corner_coords {n : ℕ} (x : Fin n → ℝ³) (c J M : Fin n) (g : ℝ³
   · obtain ⟨j, hj⟩ := hOm; exact ⟨j, tr_gt (hk j) hF (C j).2.2 hj⟩
 
 /-- **Level Corner Slide Lemma in scaled orthogonal coordinates.** -/
-theorem level_coords {n : ℕ} (x : Fin n → ℝ³) (c J M P W : Fin n) (g : ℝ³) (k a b q : Fin n → ℝ)
+private theorem level_coords {n : ℕ} (x : Fin n → ℝ³) (c J M P W : Fin n) (g : ℝ³) (k a b q : Fin n → ℝ)
     (hJ : x J ≠ x c) (hM : x M ≠ x c) (hg0 : g ≠ 0)
     (hef : ⟪x J - x c, x M - x c⟫ = 0) (heg : ⟪x J - x c, g⟫ = 0) (hfg : ⟪x M - x c, g⟫ = 0)
     (hx : ∀ i, k i • (x i - x c) = a i • g + b i • (x J - x c) + q i • (x M - x c))
@@ -137,7 +137,7 @@ open Minimality.OffBandT2Res8 Minimality.OffBandT2Res13
 variable {x : Fin 7 → ℝ³} {s t lam d e f : ℝ}
 
 /-- Orthogonality facts in the pinned basis. -/
-theorem x0_orth (h6 : x 4 - x 6 = lam • (x 5 - x 2)) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
+private theorem x0_orth (h6 : x 4 - x 6 = lam • (x 5 - x 2)) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hP : X0Pins x) :
     ⟪x 3 - x 4, x 6 - x 4⟫ = 0 ∧ ⟪x 3 - x 4, x 0 - x 4⟫ = 0 ∧ ⟪x 6 - x 4, x 0 - x 4⟫ = 0 ∧
     ⟪x 3 - x 5, x 2 - x 5⟫ = 0 ∧ ⟪x 3 - x 5, x 0 - x 5⟫ = 0 ∧ ⟪x 2 - x 5, x 0 - x 5⟫ = 0 := by
@@ -172,7 +172,7 @@ variable (hinj : Function.Injective x) (hs : 1 < s) (ht : 1 < t) (hl : 0 < lam) 
 include hinj hs ht hl hd he hf h6 h1 hx3 hP
 
 /-- Call A: `lam < 1`, corner 4, J = 3, M = 6, depth `x0 - x4`, witness 2. -/
-theorem x0_rupert_lt (hlt : lam < 1) : IsRupert (univ.image x) := by
+private theorem x0_rupert_lt (hlt : lam < 1) : IsRupert (univ.image x) := by
   obtain ⟨o1, o2, o3, -, -, -⟩ := x0_orth h6 hx3 hP
   have hD0 : 0 < d + e + f - 1 := by linarith
   have ht0 : 0 < t := by linarith
@@ -213,7 +213,7 @@ theorem x0_rupert_lt (hlt : lam < 1) : IsRupert (univ.image x) := by
   · show t * lam < t; nlinarith
 
 /-- Call B: `1 < lam`, corner 5, J = 3, M = 2, depth `x0 - x5`, witness 6. -/
-theorem x0_rupert_gt (hgt : 1 < lam) : IsRupert (univ.image x) := by
+private theorem x0_rupert_gt (hgt : 1 < lam) : IsRupert (univ.image x) := by
   obtain ⟨-, -, -, o1, o2, o3⟩ := x0_orth h6 hx3 hP
   have hD0 : 0 < d + e + f - 1 := by linarith
   have ht0 : 0 < t := by linarith
@@ -250,7 +250,7 @@ theorem x0_rupert_gt (hgt : 1 < lam) : IsRupert (univ.image x) := by
 
 /-- Call C: `lam = 1` (needs `1 < d`), Level Corner Slide at corner 4, J = 6, M = 0, depth `x3 - x4`,
 level point 2, wall point 5. -/
-theorem x0_rupert_eq (heq : lam = 1) (hd1 : 1 < d) : IsRupert (univ.image x) := by
+private theorem x0_rupert_eq (heq : lam = 1) (hd1 : 1 < d) : IsRupert (univ.image x) := by
   obtain ⟨o1, o2, o3, -, -, -⟩ := x0_orth h6 hx3 hP
   subst heq
   have hD0 : 0 < d + e + f - 1 := by linarith
@@ -295,7 +295,7 @@ theorem x0_rupert_eq (heq : lam = 1) (hd1 : 1 < d) : IsRupert (univ.image x) := 
       rcases h0 with h0 | h0 <;> linarith
 
 /-- **x0_rupert**: the pinned X = 0 family is Rupert for every `|u|`, given `1 < d` when `lam = 1`. -/
-theorem x0_rupert (hd1 : lam = 1 → 1 < d) : IsRupert (univ.image x) := by
+private theorem x0_rupert (hd1 : lam = 1 → 1 < d) : IsRupert (univ.image x) := by
   rcases lt_trichotomy lam 1 with h | h | h
   · exact x0_rupert_lt hinj hs ht hl hd he hf h6 h1 hx3 hP h
   · exact x0_rupert_eq hinj hs ht hl hd he hf h6 h1 hx3 hP h (hd1 h)

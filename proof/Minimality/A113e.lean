@@ -35,7 +35,7 @@ noncomputable def dv (x : Fin 7 → ℝ³) : ℝ³ := x 0 - x 6
 section
 variable (F)
 /-- `<N t, x a - x b>` -/
-theorem iv (t : Fin 9) (a b : Fin 7) : ⟪F.N t, x a - x b⟫ = F.f t (x a) - F.f t (x b) := F.inner_sub t a b
+private theorem iv (t : Fin 9) (a b : Fin 7) : ⟪F.N t, x a - x b⟫ = F.f t (x a) - F.f t (x b) := F.inner_sub t a b
 
 theorem G3_eq : G3 F = - F.f 3 (x 1) := by
   unfold G3; rw [iv, F.zero 3 0 (by decide)]; ring
@@ -44,18 +44,18 @@ theorem G3_pos : 0 < G3 F := by rw [G3_eq]; linarith [F.neg 3 1 (by decide)]
 
 theorem nB3_eq : nB3 F = F.f 3 (x 2) - F.f 3 (x 1) := by unfold nB3; rw [iv]
 
-theorem G3_sub_nB3 : 0 < G3 F - nB3 F := by
+private theorem G3_sub_nB3 : 0 < G3 F - nB3 F := by
   rw [G3_eq, nB3_eq]; linarith [F.neg 3 2 (by decide)]
 
 /-- general expansion of facet values at the view `bv` -/
-theorem nbv (t : Fin 9) :
+private theorem nbv (t : Fin 9) :
     ⟪F.N t, bv F⟫ = G3 F * (F.f t (x 2) - F.f t (x 1)) - nB3 F * (F.f t (x 0) - F.f t (x 1)) := by
   unfold bv
   rw [inner_sub_right, real_inner_smul_right, real_inner_smul_right, iv, iv]
 end
 
 /-- `nB3 > 0` (Astra: `U > 0`), from `p < 1` and `V <= U` -/
-theorem nB3_pos (c : WCtx x F s t) (hp : pp x < 1 - lam x) : 0 < nB3 F := by
+private theorem nB3_pos (c : WCtx x F s t) (hp : pp x < 1 - lam x) : 0 < nB3 F := by
   have W := A54.wd_of A54.psiPos c.N
   have hl0 := W.H.lamp
   obtain ⟨y0, y1, y2⟩ := TailK1aClose.yf_obl F 3
@@ -82,7 +82,7 @@ theorem nB3_pos (c : WCtx x F s t) (hp : pp x < 1 - lam x) : 0 < nB3 F := by
 section
 variable (F)
 
-theorem nd (t : Fin 9) : ⟪F.N t, dv x⟫ = F.f t (x 0) - F.f t (x 6) := by unfold dv; rw [iv]
+private theorem nd (t : Fin 9) : ⟪F.N t, dv x⟫ = F.f t (x 0) - F.f t (x 6) := by unfold dv; rw [iv]
 
 theorem sg0 : FU F (bv F) (dv x) (0 : ℝ³) 0 := by
   have h := nbv F 0
@@ -146,7 +146,7 @@ end
 
 theorem dep (v w : Fin 7) : ⟪x v, bv F⟫ - ⟪x w, bv F⟫ = ⟪x v - x w, bv F⟫ := by rw [inner_sub_left]
 
-theorem bv_inner (a : Fin 7) :
+private theorem bv_inner (a : Fin 7) :
     ⟪x a - x 1, bv F⟫ = G3 F * ⟪x a - x 1, x 2 - x 1⟫ - nB3 F * ⟪x a - x 1, x 0 - x 1⟫ := by
   unfold bv; rw [inner_sub_right, real_inner_smul_right, real_inner_smul_right]
 

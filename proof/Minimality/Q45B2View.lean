@@ -57,9 +57,9 @@ def rimB2B : ZMod 5 → Fin 7 := ![0, 1, 2, 3, 4]
 def UB2B : Finset (Fin 9) := {0, 3, 6}
 def DnB2B : Finset (Fin 9) := {1, 4, 5, 7, 8}
 
-theorem rimB2A_cyc : S0xCycUD s0x_S24 rimB2A UB2A DnB2A := by decide
+private theorem rimB2A_cyc : S0xCycUD s0x_S24 rimB2A UB2A DnB2A := by decide
 theorem rimB2B_cyc : S0xCycUD s0x_S24 rimB2B UB2B DnB2B := by decide
-theorem rimB2A_inj : Function.Injective rimB2A := by decide
+private theorem rimB2A_inj : Function.Injective rimB2A := by decide
 theorem rimB2B_inj : Function.Injective rimB2B := by decide
 
 /-- Facet `t` is up in the lex view `(bB2, N3, -e4)`. -/
@@ -83,7 +83,7 @@ theorem inner_N3_bB2 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 3, bB2 F⟫ = 0 := by
   simp only [bB2, inner_sub_right, real_inner_smul_right]; rw [real_inner_comm (F.N 3) (F.N 8)]; ring
 
 /-- `bB2` points into the face from the edge `3 4`: `⟪x 0 - x 3, bB2⟫ = -|N3|² f8(x 0) > 0`. -/
-theorem inner_x03_bB2 (F : S0xFac 9 s0x_S24 x) : 0 < ⟪x 0 - x 3, bB2 F⟫ := by
+private theorem inner_x03_bB2 (F : S0xFac 9 s0x_S24 x) : 0 < ⟪x 0 - x 3, bB2 F⟫ := by
   have h3 : ⟪F.N 3, x 0 - x 3⟫ = 0 := by
     rw [F.inner_sub 3 0 3, F.zero 3 0 (by decide), F.zero 3 3 (by decide)]; ring
   have h8 : ⟪F.N 8, x 0 - x 3⟫ = F.f 8 (x 0) := by
@@ -100,11 +100,11 @@ theorem bB2_ne_zero (F : S0xFac 9 s0x_S24 x) : bB2 F ≠ 0 := by
   intro h; have := inner_x03_bB2 F; rw [h, inner_zero_right] at this; exact lt_irrefl _ this
 
 /-- The face `0345` is up in the lex view (decided by `d1 = N3`). -/
-theorem b2_up3 (F : S0xFac 9 s0x_S24 x) : B2Up F 3 :=
+private theorem b2_up3 (F : S0xFac 9 s0x_S24 x) : B2Up F 3 :=
   Or.inr ⟨inner_N3_bB2 F, Or.inl (real_inner_self_pos.mpr (n3_ne_zero F))⟩
 
 /-- The facet `346` is down: `|N3|² ⟪N8, bB2⟫ = -|bB2|²`. -/
-theorem b2_dn8 (F : S0xFac 9 s0x_S24 x) : B2Dn F 8 := by
+private theorem b2_dn8 (F : S0xFac 9 s0x_S24 x) : B2Dn F 8 := by
   have hNN : 0 < ⟪F.N 3, F.N 3⟫ := real_inner_self_pos.mpr (n3_ne_zero F)
   have hbb : 0 < ⟪bB2 F, bB2 F⟫ := real_inner_self_pos.mpr (bB2_ne_zero F)
   have e := inner_sub_left (𝕜 := ℝ) (⟪F.N 8, F.N 3⟫ • F.N 3) (⟪F.N 3, F.N 3⟫ • F.N 8) (bB2 F)
@@ -130,11 +130,11 @@ theorem sign_side (u v w N : ℝ³) (hNu : ⟪N, u⟫ = 0) (hwv : ⟪w, v⟫ = 0
     (⟪u, u⟫ * ⟪v, v⟫ - ⟪u, v⟫ ^ 2) * ⟪N, w⟫ = -(⟪u, v⟫ * ⟪w, u⟫ * ⟪N, v⟫) := by
   rw [gram_decomp, hNu, hwv, hdet]; ring
 
-theorem gram_nonneg (u v : ℝ³) : 0 ≤ ⟪u, u⟫ * ⟪v, v⟫ - ⟪u, v⟫ ^ 2 := by
+private theorem gram_nonneg (u v : ℝ³) : 0 ≤ ⟪u, u⟫ * ⟪v, v⟫ - ⟪u, v⟫ ^ 2 := by
   have := real_inner_mul_inner_self_le u v; nlinarith
 
 /-- `bB2` is in the face plane: coplanar with any two face-plane vectors. -/
-theorem det_bB2 (F : S0xFac 9 s0x_S24 x) {u v : ℝ³} (hu : ⟪F.N 3, u⟫ = 0) (hv : ⟪F.N 3, v⟫ = 0) :
+private theorem det_bB2 (F : S0xFac 9 s0x_S24 x) {u v : ℝ³} (hu : ⟪F.N 3, u⟫ = 0) (hv : ⟪F.N 3, v⟫ = 0) :
     det3 u v (bB2 F) = 0 := by
   have h := det_perp' u v (bB2 F) (F.N 3) hu hv
   rw [inner_N3_bB2, mul_zero] at h

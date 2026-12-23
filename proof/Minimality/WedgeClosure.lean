@@ -17,7 +17,7 @@ open Finset Filter Minimality Minimality.RimCell Minimality.T24.ResidueRows
 
 /-- (1) Wedge direction: `n = α a + β b` (α, β ≥ 0, α + β > 0), `0 < det[a,b,ρ]` gives
 `0 < n . (b x ρ + ρ x a)`. -/
-theorem wedge_dir_pos {a b ρ n : Fin 3 → ℝ} (hab : 0 < (Matrix.of ![a, b, ρ]).det)
+private theorem wedge_dir_pos {a b ρ n : Fin 3 → ℝ} (hab : 0 < (Matrix.of ![a, b, ρ]).det)
     {α β : ℝ} (hα : 0 ≤ α) (hβ : 0 ≤ β) (hαβ : 0 < α + β) (hn : n = α • a + β • b) :
     0 < dotp n (cr3 b ρ + cr3 ρ a) := by
   have key : dotp n (cr3 b ρ + cr3 ρ a) = (α + β) * (Matrix.of ![a, b, ρ]).det := by

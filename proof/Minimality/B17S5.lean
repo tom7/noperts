@@ -111,7 +111,7 @@ theorem mmShort_closer (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
     · exact h25
     · exact h63
 
-theorem mmLong_closer (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
+private theorem mmLong_closer (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
     (f6 : FU F b d e 6) (f7 : FU F b d e 7) (f8 : FU F b d e 8)
     (g2 : FD F b d e 2) (g3 : FD F b d e 3) (g4 : FD F b d e 4) (g5 : FD F b d e 5)
     (h25 : LL x b d e 2 5) (h64 : LL x b d e 6 4) (h3 : LL x b d e 4 3 ∨ LL x b d e 5 3) :

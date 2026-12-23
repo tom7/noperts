@@ -28,7 +28,7 @@ variable {x : Fin 7 → ℝ³}
 
 /-! ### caps -/
 
-theorem cap_pure2 {p q r g X i j k m : ℝ} (hg : 0 < g) (hr : 0 ≤ r) (hi : 0 ≤ i)
+private theorem cap_pure2 {p q r g X i j k m : ℝ} (hg : 0 < g) (hr : 0 ≤ r) (hi : 0 ≤ i)
     (hj : 0 ≤ j) (hk : 0 ≤ k) (hD : 0 < g * X - i ^ 2) (hq : q ≤ 1)
     (hm : m = ((X + i) * j + (g + i) * k) / (g * X - i ^ 2)) (hcap : 1 < p + q - r * m) :
     r * j < p * g := by
@@ -40,7 +40,7 @@ theorem cap_pure2 {p q r g X i j k m : ℝ} (hg : 0 < g) (hr : 0 ≤ r) (hi : 0 
   have h3 : r * j / g < p := by rw [mul_div_assoc]; linarith
   exact (div_lt_iff₀ hg).1 h3
 
-theorem cap_r (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem cap_r (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) :
     Yf x 3 2 * (-Gm x 0 2) < Yf x 3 0 * Gm x 0 0 := by
   have hO : OB1 x := hCR.1
@@ -58,7 +58,7 @@ theorem cap_r (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t
   · nlinarith [hM, neg_sq (Gm x 0 1)]
   · rw [mu012_eq]; congr 1; ring
 
-theorem cap_q (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem cap_q (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) :
     Yf x 3 1 * (-Gm x 0 1) < Yf x 3 0 * Gm x 0 0 := by
   have hCR' := G13Assembly2.coreRest_mirror hCR (G10DUWire.notRupert_of_coreRest hCR)
@@ -91,7 +91,7 @@ theorem gm_inner (x : Fin 7 → ℝ³) :
     Gm x 1 2 = ⟪x 2 - x 1, x 6 - x 1⟫ ∧ Gm x 2 2 = ⟪x 6 - x 1, x 6 - x 1⟫ := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [Gm, frameGram]
 
-theorem a88_ipA (x : Fin 7 → ℝ³) (b0 b1 b2 : ℝ) :
+private theorem a88_ipA (x : Fin 7 → ℝ³) (b0 b1 b2 : ℝ) :
     ⟪x 0 - x 1, b0 • (x 0 - x 1) + b1 • (x 2 - x 1) + b2 • (x 6 - x 1)⟫ =
       b0 * Gm x 0 0 + b1 * Gm x 0 1 + b2 * Gm x 0 2 := by
   obtain ⟨g00, g01, g02, -⟩ := gm_inner x
@@ -110,7 +110,7 @@ theorem a88_v_eq (F : S0xFac 9 s0x_S24 x) :
   calc x 3 - x 2 = (x 3 - x 1) - (x 2 - x 1) := by abel
     _ = _ := by rw [h]; module
 
-theorem m4_eq (F : S0xFac 9 s0x_S24 x) :
+private theorem m4_eq (F : S0xFac 9 s0x_S24 x) :
     x 4 - x 0 = (Yf x 4 0 - 1) • (x 0 - x 1) + Yf x 4 1 • (x 2 - x 1) + Yf x 4 2 • (x 6 - x 1) := by
   have h := a88_xi_eq F 4
   calc x 4 - x 0 = (x 4 - x 1) - (x 0 - x 1) := by abel
@@ -136,7 +136,7 @@ theorem guard_order (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x
   · rw [a88_v_eq F, a88_ipA]
     nlinarith [mul_nonneg (sub_nonneg.2 hq) (neg_nonneg.2 g01)]
 
-theorem lt_of_pos (a b c w : ℝ³) (h1 : 0 < ⟪c - a, w⟫) (h2 : 0 < ⟪a - b, w⟫) :
+private theorem lt_of_pos (a b c w : ℝ³) (h1 : 0 < ⟪c - a, w⟫) (h2 : 0 < ⟪a - b, w⟫) :
     ⟪a, w⟫ < ⟪c, w⟫ ∧ ⟪b, w⟫ < ⟪c, w⟫ := by
   rw [inner_sub_left] at h1 h2
   constructor <;> linarith
@@ -153,7 +153,7 @@ theorem guard_iff (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F
 
 /-! ### foot -/
 
-theorem foot_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem foot_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) :
     ∃ l : ℝ, 0 < l ∧ l < 1 ∧
       0 < ⟪x 4 - x 0, (1 - l) • (x 3 - x 2) + l • (x 3 - x 6)⟫ ∧
@@ -169,7 +169,7 @@ theorem foot_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F 
   · rw [inner_sub_left]; linarith
   · rw [inner_sub_left]; linarith
 
-theorem foot_L (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem foot_L (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) :
     ∃ l : ℝ, 0 < l ∧ l < 1 ∧ 0 < ⟪x 5 - x 0, (1 - l) • (x 3 - x 2) + l • (x 3 - x 6)⟫ ∧
       0 < (1 - l) * ⟪x 3 - x 0, x 3 - x 2⟫ + l * ⟪x 3 - x 0, x 3 - x 6⟫ := by

@@ -10,11 +10,11 @@ namespace Minimality
 open scoped RealInnerProductSpace
 open Finset
 
-theorem ofFn_head? {m : ℕ} (hm : 0 < m) (g : Fin m → ℝ) : (List.ofFn g).head? = some (g ⟨0, hm⟩) := by
+private theorem ofFn_head? {m : ℕ} (hm : 0 < m) (g : Fin m → ℝ) : (List.ofFn g).head? = some (g ⟨0, hm⟩) := by
   rw [List.head?_eq_getElem?]
   simp [hm]
 
-theorem ofFn_getLast? {m : ℕ} (hm : 0 < m) (g : Fin m → ℝ) :
+private theorem ofFn_getLast? {m : ℕ} (hm : 0 < m) (g : Fin m → ℝ) :
     (List.ofFn g).getLast? = some (g ⟨m - 1, by omega⟩) := by
   rw [List.getLast?_eq_getElem?]
   simp [hm]

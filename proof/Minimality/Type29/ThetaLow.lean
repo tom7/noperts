@@ -16,7 +16,7 @@ noncomputable section
 
 set_option maxHeartbeats 2000000 in
 /-- A203 (6), with `Σ` replaced by any `sg` dominating `Q^2/4`. -/
-theorem six {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ r) (sg : ℝ)
+private theorem six {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ r) (sg : ℝ)
     (hsg : (1 + (2 * z - 1) * θ * ζ) ^ 2 / 4 ≤ sg) :
     y ≤ θ * (1 - z) + k * P θ z * sg / (S k θ z + z) := by
   have hk0 : 0 < k := lt_trans I.hh I.hhk
@@ -95,7 +95,7 @@ theorem six {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ r) (sg
   linarith
 
 /-- A203 (10) for any `θ ≤ 2/5`: `n < 4/9`. -/
-theorem ten {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ r) (hθ : θ ≤ 2 / 5) :
+private theorem ten {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ r) (hθ : θ ≤ 2 / 5) :
     5 / 9 < k := by
   have hk0 : 0 < k := lt_trans I.hh I.hhk
   have hz0 := I.hz0
@@ -159,7 +159,7 @@ theorem ten {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ r) (h�
     mul_nonneg (by linarith : (0:ℝ) ≤ 2 / 5 - θ) (by linarith : (0:ℝ) ≤ θ + 2), h3, hk, hθ, hθ0]
 
 
-theorem aux_fin {n z θ S P : ℝ} (hθ0 : 0 < θ) (hθ1 : θ < 1) (hz0 : 0 < z) (hz1 : z < 1)
+private theorem aux_fin {n z θ S P : ℝ} (hθ0 : 0 < θ) (hθ1 : θ < 1) (hz0 : 0 < z) (hz1 : z < 1)
     (hS : 1 ≤ S) (hP : P = 1 - θ + θ * z)
     (hmain : n * (S - z) * P < z * ((1 - n) * (1 - θ) * (1 + θ * z) - n * θ * z)) : n < z := by
   by_contra h
@@ -189,7 +189,7 @@ theorem aux_fin {n z θ S P : ℝ} (hθ0 : 0 < θ) (hθ1 : θ < 1) (hz0 : 0 < z)
 
 set_option maxHeartbeats 0 in
 /-- A203 `n < z` (from the Wall18 comparison (8)). -/
-theorem n_lt_z {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ r) : 1 - k < z := by
+private theorem n_lt_z {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ r) : 1 - k < z := by
   have hk0 : 0 < k := lt_trans I.hh I.hhk
   have hz0 := I.hz0
   have hz1 := I.hz1

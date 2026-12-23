@@ -93,7 +93,7 @@ theorem row_pb (h : PW x F s t) : oblX0 x 3 * oblX2 x 4 < mF x * oblX0 x 4 := by
   by_contra hc; push Not at hc
   linarith only [mul_nonneg hnp.le (sub_nonneg.2 hc), key]
 
-theorem shape3 (h : PW x F s t) :
+private theorem shape3 (h : PW x F s t) :
     oblX0 x 3 = 1 + s * (oblX0 x 4 - 1) + t * (oblX0 x 5 - 1) ∧ oblX6 x 3 = s * oblX6 x 4 + t * oblX6 x 5 := by
   obtain ⟨q1, -, q3⟩ := A61.quad_obl F h.cr.2.2.2.2.1 h.cr.2.2.2.2.2.1 h.cr.2.2.2.2.2.2.1
   exact ⟨by linarith only [q1], q3⟩

@@ -96,7 +96,7 @@ private theorem x0_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (v : Fin 7
 
 /-! ### 1. A349 -/
 
-theorem lpa_x4_x5 {x : Fin 7 → ℝ³} {s t : ℝ} (ht : 0 < t) (hst : 1 < s + t)
+private theorem lpa_x4_x5 {x : Fin 7 → ℝ³} {s t : ℝ} (ht : 0 < t) (hst : 1 < s + t)
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (h43 : LPA x (x 4 - x 3)) (h40 : LPA x (x 4 - x 0)) : LPA x (x 4 - x 5) := by
   have h3 := sub_eq_iff_eq_add'.mp hx3
@@ -158,7 +158,7 @@ theorem a349_noTwoMax5 {x : Fin 7 → ℝ³} {s t : ℝ} (ht : 0 < t) (hst : 1 <
 
 /-- Pure-real core of `N8.V < 0` on `BoxL1`: `(A, B)` in the cone spanned by the endpoint vectors
 `(p, O3)` and `(O4, b)`, where `N8` evaluates to `(r - 1) f8(x2) < 0` and `(c - 1) f8(x0) < 0`. -/
-theorem n8_pure {u0 u2 k p q r a b c A B : ℝ} (h80 : u0 - k < 0) (h82 : u2 - k < 0)
+private theorem n8_pure {u0 u2 k p q r a b c A B : ℝ} (h80 : u0 - k < 0) (h82 : u2 - k < 0)
     (hp3 : p * u0 + q * u2 = (1 - r) * k) (hp4 : a * u0 + b * u2 = (1 - c) * k)
     (hr : 1 < r) (hc : 1 < c) (hA : 0 < A) (hB : 0 < B)
     (h7 : B * p ≤ A * (q + r - 1)) (h4 : A * b ≤ B * (a + c - 1))

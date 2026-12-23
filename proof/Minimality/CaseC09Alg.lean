@@ -25,7 +25,7 @@ namespace Minimality.CaseC09
 
 /-! ### Real-variable lemmas for the comparisons of 27.57 -/
 
-lemma x_lt_y {X Y P Q : ℝ} (hY : 0 < Y) (hP : 0 < P) (hXY : X < Y) (hPQ : P < Q) :
+private lemma x_lt_y {X Y P Q : ℝ} (hY : 0 < Y) (hP : 0 < P) (hXY : X < Y) (hPQ : P < Q) :
     X * P < Y * Q := by
   rcases le_or_gt X 0 with h | h
   · nlinarith [mul_pos hY (hP.trans hPQ)]
@@ -38,16 +38,16 @@ lemma tmsm_lt {tm sm sp : ℝ} (htm : 0 < tm) (hsp1 : sp < 1) (hsm1 : sm < 1) (h
   · nlinarith [mul_pos hsm (sub_pos.2 hsp1), mul_nonneg htm.le (sub_nonneg.2 h)]
   · nlinarith [mul_nonneg (sub_pos.2 h).le (sub_nonneg.2 hts), mul_pos (sub_pos.2 h) (sub_pos.2 hsm1)]
 
-lemma cmp_12 {tp tm bp bm am : ℝ} (htp1 : tp < 1) (htm : 0 < tm) (hbpa : bp < am)
+private lemma cmp_12 {tp tm bp bm am : ℝ} (htp1 : tp < 1) (htm : 0 < tm) (hbpa : bp < am)
     (R : bm * (1 - tm) = am * tm) : tm * ((1 - tp) * (bp + bm)) < (1 - tp) * bm := by
   have h1 : tm * (bp + bm) < bm := by nlinarith [mul_lt_mul_of_pos_left hbpa htm]
   nlinarith [mul_lt_mul_of_pos_left h1 (sub_pos.2 htp1)]
 
-lemma cmp_21 {tp tm bp bm : ℝ} (htp1 : tp < 1) (htm1 : tm < 1) (hbp : 0 < bp) (hbm : 0 < bm) :
+private lemma cmp_21 {tp tm bp bm : ℝ} (htp1 : tp < 1) (htm1 : tm < 1) (hbp : 0 < bp) (hbm : 0 < bm) :
     (tm - tp) * bm < (1 - tp) * (bp + bm) := by
   nlinarith [mul_pos (sub_pos.2 htp1) hbp, mul_pos (sub_pos.2 htm1) hbm]
 
-lemma cmp_23 {tp tm sp bp bm dp am : ℝ} (htp : 0 < tp) (htp1 : tp < 1) (htm : 0 < tm)
+private lemma cmp_23 {tp tm sp bp bm dp am : ℝ} (htp : 0 < tp) (htp1 : tp < 1) (htm : 0 < tm)
     (htm1 : tm < 1) (hbp : 0 < bp) (hbm : 0 < bm) (hdp : 0 < dp) (had : dp < am)
     (R : bm * (1 - tm) = am * tm) (hp1 : sp < 1) :
     (tm - tp) * ((1 - sp) * (dp + bm)) < (1 - sp) * ((1 - tp) * (bp + bm)) := by
@@ -61,7 +61,7 @@ lemma cmp_23 {tp tm sp bp bm dp am : ℝ} (htp : 0 < tp) (htp1 : tp < 1) (htm : 
     nlinarith
   nlinarith [mul_lt_mul_of_pos_left key (sub_pos.2 hp1)]
 
-lemma alpha_exists {lo hi p R : ℝ} (hlo : lo < hi) (hmid : p * lo < R) :
+private lemma alpha_exists {lo hi p R : ℝ} (hlo : lo < hi) (hmid : p * lo < R) :
     ∃ α : ℝ, lo < α ∧ α < hi ∧ p * α < R := by
   rcases le_or_gt p 0 with hp | hp
   · refine ⟨(lo + hi) / 2, by linarith, by linarith, ?_⟩
@@ -75,7 +75,7 @@ lemma alpha_exists {lo hi p R : ℝ} (hlo : lo < hi) (hmid : p * lo < R) :
       linarith
     exact ⟨lo + ε, by linarith, by linarith, by nlinarith⟩
 
-lemma lo_lt_of {A1 A2 B1 e q : ℝ} (hA1 : 0 < A1) (hB1 : 0 < B1) (he : e ≤ q)
+private lemma lo_lt_of {A1 A2 B1 e q : ℝ} (hA1 : 0 < A1) (hB1 : 0 < B1) (he : e ≤ q)
     (hP : q * A1 < B1 * (A1 - A2)) : A2 / A1 < 1 - e / B1 := by
   have h1 : e / B1 ≤ q / B1 := div_le_div_of_nonneg_right he hB1.le
   have h2 : q / B1 < 1 - A2 / A1 := by

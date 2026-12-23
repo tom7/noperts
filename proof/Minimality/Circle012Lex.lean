@@ -43,7 +43,7 @@ def LexPos3 (a₀ a₁ a₂ : ℝ) : Prop :=
 def StrictUnimodalQ {k : ℕ} [NeZero k] (z : ZMod k → ℝ) : Prop :=
   ∃ p : ZMod k, ∀ i : ZMod k, i ≠ p → z i < z (i - 1) ∨ z i < z (i + 1)
 
-theorem strictUnimodalQ_isOpen {k : ℕ} [NeZero k] : IsOpen {z : ZMod k → ℝ | StrictUnimodalQ z} := by
+private theorem strictUnimodalQ_isOpen {k : ℕ} [NeZero k] : IsOpen {z : ZMod k → ℝ | StrictUnimodalQ z} := by
   have heq : {z : ZMod k → ℝ | StrictUnimodalQ z} =
       ⋃ p : ZMod k, ⋂ i : ZMod k,
         ({z : ZMod k → ℝ | i = p} ∪ {z : ZMod k → ℝ | z i < z (i - 1)} ∪
@@ -68,7 +68,7 @@ theorem strictUnimodalQ_isOpen {k : ℕ} [NeZero k] : IsOpen {z : ZMod k → ℝ
   · exact isOpen_lt (continuous_apply i) (continuous_apply (i - 1))
   · exact isOpen_lt (continuous_apply i) (continuous_apply (i + 1))
 
-theorem strictUnimodalQ_scale {k : ℕ} [NeZero k] (z : ZMod k → ℝ) (c : ℝ) (hc : 0 < c)
+private theorem strictUnimodalQ_scale {k : ℕ} [NeZero k] (z : ZMod k → ℝ) (c : ℝ) (hc : 0 < c)
     (hz : StrictUnimodalQ z) : StrictUnimodalQ (fun i => c * z i) := by
   obtain ⟨p, hp⟩ := hz
   refine ⟨p, fun i hi => ?_⟩
@@ -76,7 +76,7 @@ theorem strictUnimodalQ_scale {k : ℕ} [NeZero k] (z : ZMod k → ℝ) (c : ℝ
   · exact Or.inl (mul_lt_mul_of_pos_left h hc)
   · exact Or.inr (mul_lt_mul_of_pos_left h hc)
 
-theorem strictUnimodalQ_isCyclicUnimodal {k : ℕ} [NeZero k] (hk : 3 ≤ k) (z : ZMod k → ℝ)
+private theorem strictUnimodalQ_isCyclicUnimodal {k : ℕ} [NeZero k] (hk : 3 ≤ k) (z : ZMod k → ℝ)
     (hinj : Function.Injective z) (hz : StrictUnimodalQ z) : IsCyclicUnimodal z := by
   obtain ⟨p, hp⟩ := hz
   refine ⟨hinj, ?_⟩

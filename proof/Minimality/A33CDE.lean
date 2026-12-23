@@ -36,7 +36,7 @@ private theorem lexLt3_iff_toLex'' (p q : ℝ × ℝ × ℝ) :
     · exact Or.inr ⟨by linarith, Or.inl (by linarith)⟩
     · exact Or.inr ⟨by linarith, Or.inr ⟨by linarith, by linarith⟩⟩
 
-theorem ru5R {α : Type*} [LinearOrder α] {z : ZMod 5 → α} (h01 : z 0 < z 1) (h32 : z 3 < z 2)
+private theorem ru5R {α : Type*} [LinearOrder α] {z : ZMod 5 → α} (h01 : z 0 < z 1) (h32 : z 3 < z 2)
     (h43 : z 4 < z 3) : GenRev.RobUniO z := by
   obtain ⟨a01, a02, a03, a04, a11, a12, a13, a14, a21, a22, a23, a24, a31, a32, a33, a34,
     a41, a42, a43, a44⟩ := Minimality.C2Up025.zmod5_add_tab
@@ -258,7 +258,7 @@ theorem uC_eq (F : S0xFac 9 s0x_S24 x) :
   rw [u_expand F]; simp only [inner_add_right, real_inner_smul_right]
   rw [real_inner_comm (x 0 - x 1) (x 6 - x 1), real_inner_comm (x 2 - x 1) (x 6 - x 1)]
 
-theorem eRx (F : S0xFac 9 s0x_S24 x) :
+private theorem eRx (F : S0xFac 9 s0x_S24 x) :
     x 3 - x 2 = oblX0 x 3 • (x 0 - x 1) + (oblX2 x 3 - 1) • (x 2 - x 1) + oblX6 x 3 • (x 6 - x 1) := by
   have h3 := hxY F 3
   rw [(yf_obl F 3).1, (yf_obl F 3).2.1, (yf_obl F 3).2.2] at h3

@@ -54,7 +54,7 @@ def K0ITie (F : S0xFac 9 s0x_S24 x) : Prop :=
 /-! ### The two identities -/
 
 /-- Sign transfer along `a - b = μ (c - d)`, `μ > 0`, weak and strict. -/
-theorem k0i_sgn {a b c d μ : ℝ} (hμ : 0 < μ) (hp : a - b = μ * (c - d)) :
+private theorem k0i_sgn {a b c d μ : ℝ} (hμ : 0 < μ) (hp : a - b = μ * (c - d)) :
     (d ≤ c → b ≤ a) ∧ (c < d → a < b) ∧ (d < c → b < a) := by
   refine ⟨fun h => ?_, fun h => ?_, fun h => ?_⟩
   · nlinarith [mul_nonneg hμ.le (by linarith : (0 : ℝ) ≤ c - d)]
@@ -63,7 +63,7 @@ theorem k0i_sgn {a b c d μ : ℝ} (hμ : 0 < μ) (hp : a - b = μ * (c - d)) :
 
 /-- The decomposition `ψ3 - ψ0 = s (ψ4 - ψ0) + t (ψ5 - ψ0)` (`s, t > 0`, `s + t > 1`, `ψ0 < ψ4`) puts `3` above
 `4` when `4 ≤ 5`, and above `5` when `0 ≤ 5 < 4`. -/
-theorem k0i_three {p0 p3 p4 p5 s t : ℝ} (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t) (h04 : p0 < p4)
+private theorem k0i_three {p0 p3 p4 p5 s t : ℝ} (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t) (h04 : p0 < p4)
     (h3 : p3 - p0 = s * (p4 - p0) + t * (p5 - p0)) :
     (p4 ≤ p5 → p4 < p3) ∧ (p0 ≤ p5 → p5 < p4 → p5 < p3) := by
   refine ⟨fun h => ?_, fun h h' => ?_⟩
@@ -73,7 +73,7 @@ theorem k0i_three {p0 p3 p4 p5 s t : ℝ} (hs : 0 < s) (ht : 0 < t) (hst : 1 < s
       mul_pos hs (by linarith : (0 : ℝ) < p4 - p5)]
 
 /-- The decomposition of `x 3 - x 0` along `x 4 - x 0`. -/
-theorem k0i_dec {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
+private theorem k0i_dec {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     ps40 x 3 - ps40 x 0 = s * (ps40 x 4 - ps40 x 0) + t * (ps40 x 5 - ps40 x 0) := by
   have hd := congrArg (fun v => ⟪v, x 4 - x 0⟫) hdec
   simp only [inner_sub_left, inner_add_left, real_inner_smul_left] at hd
@@ -83,7 +83,7 @@ theorem k0i_dec {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 -
 
 /-- **`K0I`: no edge-40 view means class `R1b`, class `R2` or a tie** (on `kJ = 0 ∩ S3`, `a4 ≥ 1`, the frame
 bracket, the decomposition with `s, t > 0`, `s + t > 1`).  No metric letter, no tie `G01 = G02`, no sign of `g`. -/
-theorem k0I_split (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem k0I_split (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (h4 : 1 ≤ oblX0 x 4) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
     (hst : 1 < s + t) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hbr : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4) (hN : ¬ E40Good F) :
@@ -142,12 +142,12 @@ open Minimality.LexCell Minimality.T24.ViewGen
 
 /-- Rim `0 1 6 3 5` (`346` down) with `0 < 1 < 6` (lex) along `E2EView`: robustly unimodal when `3` is not a
 valley. -/
-theorem e2eNB_ok : viewOK levE2E rimEB UEB DnEB [(4, 0, .neg)] [] [(3, false), (8, false)]
+private theorem e2eNB_ok : viewOK levE2E rimEB UEB DnEB [(4, 0, .neg)] [] [(3, false), (8, false)]
     [[(0, 1)], [(1, 6)], [(6, 3), (5, 3)]] = true := by
   decide
 
 /-- Rim `0 1 6 4 3 5` (`346` up) with `0 < 1 < 6`: robustly unimodal when neither `4` nor `3` is a valley. -/
-theorem e2eNA_ok : viewOK levE2E rimE12A UE12A DnE12A [(4, 0, .neg), (8, 0, .pos)] [] [(3, false)]
+private theorem e2eNA_ok : viewOK levE2E rimE12A UE12A DnE12A [(4, 0, .neg), (8, 0, .pos)] [] [(3, false)]
     [[(0, 1)], [(1, 6)], [(6, 4), (3, 4)], [(4, 3), (5, 3)]] = true := by
   decide
 
@@ -185,7 +185,7 @@ theorem lexAny_of_e2eN (F : S0xFac 9 s0x_S24 x) (hS3 : F.f 3 (x 2) = F.f 3 (x 6)
 
 /-- On the K0 tie with `g ≤ 0` (`CbarIn`, off `OB1`) the two low letters hold: `0` lex-below `1` in `E2EView`
 (level 1 `g < 0`; at `g = 0` level 2 is the tie and level 3 is `k0g_l7_neg`), and `1 < 6` (`e12_one_low`). -/
-theorem e2eN_low (F : S0xFac 9 s0x_S24 x) (hO : ¬ H24K.SAT.OB1 x) (hC : CbarIn x)
+private theorem e2eN_low (F : S0xFac 9 s0x_S24 x) (hO : ¬ H24K.SAT.OB1 x) (hC : CbarIn x)
     (h01 : ⟪x 0 - x 1, x 2 - x 6⟫ = 0) (hg : ⟪x 0 - x 1, x 2 - x 1⟫ ≤ 0) :
     LexLt3 (lexZ F levE2E (fun _ => 0) 0) (lexZ F levE2E (fun _ => 0) 1) ∧
       ⟪x 1, x 2 - x 1⟫ < ⟪x 6, x 2 - x 1⟫ := by
@@ -215,7 +215,7 @@ def K0I0Res (F : S0xFac 9 s0x_S24 x) : Prop :=
 
 /-- **Off the lex cells the K0 tie is in `R1b`, `R2` or a tie, with a second valley along `x 2 - x 1`**
 (`k0I_split` with `K0H0Res`; `lexAny_of_e2eN` with `e2eN_low`, `g ≤ 0` from `K0G0Res`). -/
-theorem k0I0Res_of (F : S0xFac 9 s0x_S24 x) (hO : ¬ H24K.SAT.OB1 x) (hC : CbarIn x) (h4 : 1 ≤ oblX0 x 4)
+private theorem k0I0Res_of (F : S0xFac 9 s0x_S24 x) (hO : ¬ H24K.SAT.OB1 x) (hC : CbarIn x) (h4 : 1 ≤ oblX0 x 4)
     {s t : ℝ} (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hbr : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4) (hG0 : K0G0Res F) (hH : K0H0Res F)
     (hL : ¬ Gen.LexAny F) : K0I0Res F := by

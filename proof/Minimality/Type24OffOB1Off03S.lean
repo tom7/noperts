@@ -28,7 +28,7 @@ open Minimality.T24.Mer
 
 variable {x : Fin 7 → ℝ³}
 
-theorem t9_ev_detprod {e y e2 u0 w : ℝ³} (h : det3 e y u0 * det3 e e2 u0 < 0) :
+private theorem t9_ev_detprod {e y e2 u0 w : ℝ³} (h : det3 e y u0 * det3 e e2 u0 < 0) :
     ∀ᶠ t in 𝓝[>] (0 : ℝ), det3 e y (u0 + t • w) * det3 e e2 (u0 + t • w) < 0 := by
   have hf : (fun t : ℝ => det3 e y (u0 + t • w) * det3 e e2 (u0 + t • w)) =
       fun t => (det3 e y u0 + t * det3 e y w) * (det3 e e2 u0 + t * det3 e e2 w) := by
@@ -42,19 +42,19 @@ theorem t9_ev_detprod {e y e2 u0 w : ℝ³} (h : det3 e y u0 * det3 e e2 u0 < 0)
   filter_upwards [(hc.eventually (gt_mem_nhds h0)).filter_mono nhdsWithin_le_nhds] with t ht
   exact ht
 
-theorem t9_slide_inner (p q : Fin 7) (t σ : ℝ) :
+private theorem t9_slide_inner (p q : Fin 7) (t σ : ℝ) :
     ⟪x p, off03_n x + t • (σ • (x 3 - x 0))⟫ - ⟪x q, off03_n x + t • (σ • (x 3 - x 0))⟫ =
       ⟪x p - x q, off03_n x⟫ + t * σ * ⟪x p - x q, x 3 - x 0⟫ := by
   rw [← inner_sub_left, inner_add_right, real_inner_smul_right, real_inner_smul_right]; ring
 
-theorem t9_det_neg (a b c d : ℝ³) : det3 a (b - c) d = - det3 a (c - b) d := by
+private theorem t9_det_neg (a b c d : ℝ³) : det3 a (b - c) d = - det3 a (c - b) d := by
   simp only [det3_expand, PiLp.sub_apply]; ring
 
-theorem t9_det_add (a v d : ℝ³) : det3 a (a + v) d = det3 a v d := by
+private theorem t9_det_add (a v d : ℝ³) : det3 a (a + v) d = det3 a v d := by
   simp only [det3_expand, PiLp.add_apply]; ring
 
 /-- the four slide facts shared by T9 / T10: `x 1` strictly between `x 0` and `x 3` along `e` at the tie. -/
-theorem t9_tie_facts (hz30 : ⟪x 3, off03_n x⟫ = ⟪x 0, off03_n x⟫) (h10 : ⟪x 1, off03_n x⟫ = ⟪x 0, off03_n x⟫) :
+private theorem t9_tie_facts (hz30 : ⟪x 3, off03_n x⟫ = ⟪x 0, off03_n x⟫) (h10 : ⟪x 1, off03_n x⟫ = ⟪x 0, off03_n x⟫) :
     ⟪x 1 - x 3, off03_n x⟫ = 0 ∧ ⟪x 0 - x 3, off03_n x⟫ = 0 ∧
     ⟪x 1 - x 3, x 3 - x 0⟫ = ⟪x 1 - x 0, x 3 - x 0⟫ - ⟪x 3 - x 0, x 3 - x 0⟫ ∧
     ⟪x 0 - x 3, x 3 - x 0⟫ = - ⟪x 3 - x 0, x 3 - x 0⟫ := by
@@ -66,7 +66,7 @@ theorem t9_tie_facts (hz30 : ⟪x 3, off03_n x⟫ = ⟪x 0, off03_n x⟫) (h10 :
 
 /-- **T9**: rim `0 3 2 6 1`, tie `z1 = z0` with `x 1` strictly between `x 0` and `x 3` along `e`, `z2 < z0`,
 `σ = -1`; the rim is depth-separated (a = 2, c = 1: edge `2 6`, vertex `3`). -/
-theorem off03tb_fcv_2613 {F : S0xFac 9 s0x_S24 x} (hC : Off03Core F) (hT : Off03Tie1 (x := x))
+private theorem off03tb_fcv_2613 {F : S0xFac 9 s0x_S24 x} (hC : Off03Core F) (hT : Off03Tie1 (x := x))
     (hd2 : ⟪x 1 - x 0, x 3 - x 0⟫ < ⟪x 3 - x 0, x 3 - x 0⟫)
     (h20 : ⟪x 2, off03_n x⟫ < ⟪x 0, off03_n x⟫)
     (hf26 : F.f 3 (x 2) < F.f 3 (x 6)) (hf21 : F.f 3 (x 2) < F.f 3 (x 1))
@@ -152,7 +152,7 @@ theorem off03tb_fcv_2613 {F : S0xFac 9 s0x_S24 x} (hC : Off03Core F) (hT : Off03
 
 /-- **T10**: rim `0 3 6 2 1`, tie `z1 = z0` with `x 1` strictly between, `z2 < z0`, `σ = +1`; depth-separated
 (a = 2, c = 1: edge `6 2`, vertex `3`). -/
-theorem off03tb_fcv_6213 {F : S0xFac 9 s0x_S24 x} (hC : Off03Core F) (hT : Off03Tie1 (x := x))
+private theorem off03tb_fcv_6213 {F : S0xFac 9 s0x_S24 x} (hC : Off03Core F) (hT : Off03Tie1 (x := x))
     (hd2 : ⟪x 1 - x 0, x 3 - x 0⟫ < ⟪x 3 - x 0, x 3 - x 0⟫)
     (h20 : ⟪x 2, off03_n x⟫ < ⟪x 0, off03_n x⟫)
     (hf62 : F.f 3 (x 6) < F.f 3 (x 2)) (hf61 : F.f 3 (x 6) < F.f 3 (x 1))
@@ -285,7 +285,7 @@ theorem off03_slide_r {k : ℕ} [NeZero k] (hk : 3 ≤ k) {F : S0xFac 9 s0x_S24 
 
 /-- **Rim `0 3 6 1`, generic, rim-only letters**: only `z1 ≠ z0` and `f3(1) ≠ f3(6)`; `x 2` is off the rim and is
 not constrained (no `z2 ≠ z0`, `z1 ≠ z2`, `f3(1) ≠ f3(2)`, `f3(2) ≠ f3(6)`). -/
-theorem off03_fcv_61r
+private theorem off03_fcv_61r
     {F : S0xFac 9 s0x_S24 x} (hC : Off03Core F)
     (h10 : ⟪x 1, off03_n x⟫ ≠ ⟪x 0, off03_n x⟫) (hf16 : F.f 3 (x 1) ≠ F.f 3 (x 6))
     (hN0 : ⟪F.N 0, off03_n x⟫ < 0) (hN1 : 0 < ⟪F.N 1, off03_n x⟫) (hN5 : ⟪F.N 5, off03_n x⟫ < 0)

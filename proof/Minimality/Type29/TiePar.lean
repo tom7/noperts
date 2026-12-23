@@ -404,7 +404,7 @@ theorem lu_be_zero (N : NF29 x) (hb0 : 0 < N.b0) (hst : 1 < N.s + N.t) (hs : N.s
 
 /-- **T1 Step 1 (`R2`)**: view `(x 2 - x 0, x 2 - x 4, 0)` on the 4-vertex rim `0143`.
     If it fails, then `X ≥ Y` and `z_1 ≥ z_4` (since `p_0 = b/t + h > h`). -/
-theorem r2_step1 (N : NF29 x) (hb0 : 0 < N.b0) (hst : 1 < N.s + N.t) (hkh : N.h0 < N.h2)
+private theorem r2_step1 (N : NF29 x) (hb0 : 0 < N.b0) (hst : 1 < N.s + N.t) (hkh : N.h0 < N.h2)
     (hX : N.t * (-N.a0 - N.h0) = (1 - N.s) * N.b0)
     (hgz : N.t * (N.h2 - -N.a2) = (1 - N.s) * -N.b2)
     (hm_pos : 0 < (N.b0 + -N.b2) / N.t - (N.h2 - N.h0))
@@ -516,7 +516,7 @@ theorem r2_step1 (N : NF29 x) (hb0 : 0 < N.b0) (hst : 1 < N.s + N.t) (hkh : N.h0
 
 /-- **T1 Step 1 (`R1`)**: view `(x 2 - x 0, x 4 - x 6, x 3 - x 1)` on the 5-vertex rim `12364`.
     Given `X ≥ Y` and `z_1 ≥ z_4` (from `r2_step1`), if it fails then `z_1 = z_4` and `K ≤ 0`. -/
-theorem r1_step1 (N : NF29 x) (hst : 1 < N.s + N.t) (hkh : N.h0 < N.h2)
+private theorem r1_step1 (N : NF29 x) (hst : 1 < N.s + N.t) (hkh : N.h0 < N.h2)
     (hX : N.t * (-N.a0 - N.h0) = (1 - N.s) * N.b0)
     (hgz : N.t * (N.h2 - -N.a2) = (1 - N.s) * -N.b2)
     (hbe : 0 ≤ N.s * N.h2 - (1 - N.t) * -N.a2 - N.s * -N.b2)

@@ -27,7 +27,7 @@ namespace Minimality.H29.W2
 
 /-! ## 1. DiagElim -/
 
-theorem three_zero {O1 O2 O3 g1 g2 g3 : ℝ} (h1 : 0 < O1) (h2 : 0 < O2) (h3 : 0 < O3)
+private theorem three_zero {O1 O2 O3 g1 g2 g3 : ℝ} (h1 : 0 < O1) (h2 : 0 < O2) (h3 : 0 < O3)
     (k1 : g1 ≤ 0) (k2 : g2 ≤ 0) (k3 : g3 ≤ 0) (h : 0 ≤ O1 * g1 + O2 * g2 + O3 * g3) :
     g1 = 0 ∧ g2 = 0 ∧ g3 = 0 := by
   have p1 := mul_nonpos_of_nonneg_of_nonpos h1.le k1
@@ -40,12 +40,12 @@ theorem three_zero {O1 O2 O3 g1 g2 g3 : ℝ} (h1 : 0 < O1) (h2 : 0 < O2) (h3 : 0
 
 /-! ## 2. Signed turn cone in `ℝ³` -/
 
-theorem det3_smul_rightW2 (a b p : ℝ³) (σ : ℝ) : det3 a b (σ • p) = σ * det3 a b p := by
+private theorem det3_smul_rightW2 (a b p : ℝ³) (σ : ℝ) : det3 a b (σ • p) = σ * det3 a b p := by
   simp only [det3_expand, PiLp.smul_apply, smul_eq_mul]; ring
 
 /-- `RobUni` is invariant under negating the depths (copy of `H20S.robUni_neg`, `Type20Leaf`, not imported
 here). -/
-theorem robUni_neg' {k : ℕ} {z : ZMod k → ℝ} (h : RobUni z) : RobUni (fun i => - z i) := by
+private theorem robUni_neg' {k : ℕ} {z : ZMod k → ℝ} (h : RobUni z) : RobUni (fun i => - z i) := by
   intro B b c d hb hbc hcd hd hh
   apply h (B + b) (c - b) (d - b) (k - b) (by omega) (by omega) (by omega) (by omega)
   have e1 : (B + (b : ZMod k)) + ((c - b : ℕ) : ZMod k) = B + c := by
@@ -59,7 +59,7 @@ theorem robUni_neg' {k : ℕ} {z : ZMod k → ℝ} (h : RobUni z) : RobUni (fun 
   obtain ⟨h1, h2, h3, h4⟩ := hh
   exact ⟨by linarith, by linarith, by linarith, by linarith⟩
 
-theorem robUni_of_smul {k : ℕ} {z : ZMod k → ℝ} {σ : ℝ} (hσ : σ ≠ 0)
+private theorem robUni_of_smul {k : ℕ} {z : ZMod k → ℝ} {σ : ℝ} (hσ : σ ≠ 0)
     (h : RobUni (fun i => σ * z i)) : RobUni z := by
   rcases lt_or_gt_of_ne hσ with hn | hp
   · have h1 := robUni_neg' h
@@ -102,7 +102,7 @@ theorem turnCone_row {k : ℕ} [NeZero k] (hk : 3 ≤ k) (P : ZMod k → ℝ³) 
   nlinarith
 
 /-- A base view is weakly in the turn cone. -/
-theorem weak_of_conv {k : ℕ} [NeZero k] (hk : 3 ≤ k) (P : ZMod k → ℝ³) (σ : ℝ) {p : ℝ³}
+private theorem weak_of_conv {k : ℕ} [NeZero k] (hk : 3 ≤ k) (P : ZMod k → ℝ³) (σ : ℝ) {p : ℝ³}
     (hp : ∀ i j l : ZMod k, CycBetween i j l → 0 < σ * det3 (P j - P i) (P l - P i) p) :
     ∀ i, 0 ≤ σ * det3 (P (i + 1) - P i) (P (i + 2) - P i) p := by
   intro i
@@ -113,7 +113,7 @@ theorem weak_of_conv {k : ℕ} [NeZero k] (hk : 3 ≤ k) (P : ZMod k → ℝ³) 
   exact this.le
 
 /-- Base view from the edge form (every other rim vertex strictly on one side of each rim edge). -/
-theorem convR3_of_edge {k : ℕ} [NeZero k] (hk : 3 ≤ k) (P : ZMod k → ℝ³) (σ : ℝ) (p : ℝ³)
+private theorem convR3_of_edge {k : ℕ} [NeZero k] (hk : 3 ≤ k) (P : ZMod k → ℝ³) (σ : ℝ) (p : ℝ³)
     (hedge : ∀ i j : ZMod k, j ≠ i → j ≠ i + 1 → 0 < σ * det3 (P (i + 1) - P i) (P j - P i) p) :
     ∀ i j l : ZMod k, CycBetween i j l → 0 < σ * det3 (P j - P i) (P l - P i) p := by
   intro i j l h
@@ -126,7 +126,7 @@ theorem convR3_of_edge {k : ℕ} [NeZero k] (hk : 3 ≤ k) (P : ZMod k → ℝ³
   simpa only [WithLp.ofLp_sub] using this
 
 /-- Base view of a quadrilateral: the four consecutive turns. -/
-theorem convR3_four (P : ZMod 4 → ℝ³) (σ : ℝ) (p : ℝ³)
+private theorem convR3_four (P : ZMod 4 → ℝ³) (σ : ℝ) (p : ℝ³)
     (h : ∀ i, 0 < σ * det3 (P (i + 1) - P i) (P (i + 2) - P i) p) :
     ∀ i j l : ZMod 4, CycBetween i j l → 0 < σ * det3 (P j - P i) (P l - P i) p := by
   intro i j l hc
@@ -149,13 +149,13 @@ def SegFac (T : Facets29 x) (i j : Fin 7) (pat : Fin 9 → Bool) : Prop :=
     (pat t = true → 0 < (s0x_fac29 T).f t (x j) - (s0x_fac29 T).f t (x i)) ∧
     (pat t = false → (s0x_fac29 T).f t (x j) - (s0x_fac29 T).f t (x i) < 0)
 
-theorem notRob_tr (pat : Fin 9 → Bool) {k : ℕ} (hk : h29g_k pat = k) (c : ZMod k → Fin 7)
+private theorem notRob_tr (pat : Fin 9 → Bool) {k : ℕ} (hk : h29g_k pat = k) (c : ZMod k → Fin 7)
     (hc : ∀ a : ZMod k, c a = (h29g_cyc pat).getD a.val 0) (u : ℝ³)
     (h : ¬ RobUni (fun a : ZMod (h29g_k pat) => ⟪x (h29g_c pat a), u⟫)) :
     ¬ RobUni (fun a : ZMod k => ⟪x (c a), u⟫) :=
   fun h' => h (h29g_robUni_tr pat hk c hc u h')
 
-theorem seg_notRob (T : Facets29 x) (hres : H29GenResid T) {i j : Fin 7} {pat : Fin 9 → Bool}
+private theorem seg_notRob (T : Facets29 x) (hres : H29GenResid T) {i j : Fin 7} {pat : Fin 9 → Bool}
     (hg : (h29g_seg i j pat).Good s0x_S29) (hfac : SegFac T i j pat) :
     ¬ RobUni (fun a : ZMod (h29g_k pat) => ⟪x (h29g_c pat a), x j - x i⟫) :=
   fun h => hres.1 i j pat ⟨hg, hfac, h⟩
@@ -177,7 +177,7 @@ theorem h29g_seg_row (T : Facets29 x) (hres : H29GenResid T) {i j : Fin 7} {pat 
     (notRob_tr pat hk c hc _ (seg_notRob T hres hg hfac)) hw
 
 /-- Segment bridge with the view itself as base view. -/
-theorem h29g_seg_row_self (T : Facets29 x) (hres : H29GenResid T) {i j : Fin 7}
+private theorem h29g_seg_row_self (T : Facets29 x) (hres : H29GenResid T) {i j : Fin 7}
     {pat : Fin 9 → Bool} (hg : (h29g_seg i j pat).Good s0x_S29) (hfac : SegFac T i j pat)
     {k : ℕ} [NeZero k] (hk3 : 3 ≤ k) (hk : h29g_k pat = k) (c : ZMod k → Fin 7)
     (hc : ∀ a : ZMod k, c a = (h29g_cyc pat).getD a.val 0) (σ : ℝ) {w : ℝ³}
@@ -212,36 +212,36 @@ def pat15 : Fin 9 → Bool := ![false, true, false, true, false, true, false, tr
 /-- seg13 pattern `--++--+++` (rim 02465, all facings forced). -/
 def pat13 : Fin 9 → Bool := ![false, false, true, true, false, false, true, true, true]
 
-theorem good15 : (h29g_seg 1 5 pat15).Good s0x_S29 := by decide
-theorem good13 : (h29g_seg 1 3 pat13).Good s0x_S29 := by decide
-theorem k15 : h29g_k pat15 = 4 := by decide
-theorem k13 : h29g_k pat13 = 5 := by decide
-theorem c15 : ∀ a : ZMod 4, (![0, 1, 4, 3] : ZMod 4 → Fin 7) a = (h29g_cyc pat15).getD a.val 0 := by
+private theorem good15 : (h29g_seg 1 5 pat15).Good s0x_S29 := by decide
+private theorem good13 : (h29g_seg 1 3 pat13).Good s0x_S29 := by decide
+private theorem k15 : h29g_k pat15 = 4 := by decide
+private theorem k13 : h29g_k pat13 = 5 := by decide
+private theorem c15 : ∀ a : ZMod 4, (![0, 1, 4, 3] : ZMod 4 → Fin 7) a = (h29g_cyc pat15).getD a.val 0 := by
   intro a; fin_cases a <;> decide
-theorem c13 : ∀ a : ZMod 5, (![0, 2, 4, 6, 5] : ZMod 5 → Fin 7) a =
+private theorem c13 : ∀ a : ZMod 5, (![0, 2, 4, 6, 5] : ZMod 5 → Fin 7) a =
     (h29g_cyc pat13).getD a.val 0 := by
   intro a; fin_cases a <;> decide
 
-theorem slk_pos (N : NF29 x) (t : Fin 9) (i : Fin 7) (h : i ∉ s0x_S29 t) : 0 < slk N t i := by
+private theorem slk_pos (N : NF29 x) (t : Fin 9) (i : Fin 7) (h : i ∉ s0x_S29 t) : 0 < slk N t i := by
   unfold slk
   exact div_pos (neg_pos.2 ((s0x_fac29 N.facets).neg t i h)) (stageG_D2pos N)
 
-theorem slk_C_51 (N : NF29 x) : slk N 2 5 - slk N 2 1 = g5 N := by
+private theorem slk_C_51 (N : NF29 x) : slk N 2 5 - slk N 2 1 = g5 N := by
   rw [slk_023, slk_023]
   simp only [Matrix.cons_val, StageG.g5]
   ring
 
-theorem slk_G_51 (N : NF29 x) : slk N 6 5 - slk N 6 1 = 1 - N.a2 - N.h2 := by
+private theorem slk_G_51 (N : NF29 x) : slk N 6 5 - slk N 6 1 = 1 - N.a2 - N.h2 := by
   rw [slk_234, slk_234]
   simp only [Matrix.cons_val]
   ring
 
-theorem slk_H_51 (N : NF29 x) : slk N 7 5 - slk N 7 1 = N.s - 1 := by
+private theorem slk_H_51 (N : NF29 x) : slk N 7 5 - slk N 7 1 = N.s - 1 := by
   rw [slk_346, slk_346]
   simp only [Matrix.cons_val]
   ring
 
-theorem fac15 (N : NF29 x) (hg5 : 0 < g5 N) (hah : N.a2 + N.h2 < 1) (hs1 : N.s < 1) :
+private theorem fac15 (N : NF29 x) (hg5 : 0 < g5 N) (hah : N.a2 + N.h2 < 1) (hs1 : N.s < 1) :
     SegFac N.facets 1 5 pat15 := by
   have hD := stageG_D2pos N
   intro t hi hj
@@ -260,41 +260,41 @@ theorem fac15 (N : NF29 x) (hg5 : 0 < g5 N) (hah : N.a2 + N.h2 < 1) (hs1 : N.s <
     have := slk_H_51 N
     exact ⟨fun _ => by nlinarith [mul_pos hD (sub_pos.2 hs1)], fun h => absurd h (by decide)⟩
 
-theorem fac13 (N : NF29 x) : SegFac N.facets 1 3 pat13 := by
+private theorem fac13 (N : NF29 x) : SegFac N.facets 1 3 pat13 := by
   intro t hi hj
   have H : ∀ t : Fin 9, (1 : Fin 7) ∉ s0x_S29 t → (3 : Fin 7) ∉ s0x_S29 t → False := by decide
   exact (H t hi hj).elim
 
-theorem dpos (N : NF29 x) {q : ℝ} (hq : 0 < q) : 0 < N.D * (q * det3 N.E₁ N.E₂ N.E₃) := by
+private theorem dpos (N : NF29 x) {q : ℝ} (hq : 0 < q) : 0 < N.D * (q * det3 N.E₁ N.E₂ N.E₃) := by
   have := stageG_D2pos N
   unfold NF29.D at this ⊢
   nlinarith
 
-theorem dnn (N : NF29 x) {q : ℝ} (hq : 0 ≤ q) : 0 ≤ N.D * (q * det3 N.E₁ N.E₂ N.E₃) := by
+private theorem dnn (N : NF29 x) {q : ℝ} (hq : 0 ≤ q) : 0 ≤ N.D * (q * det3 N.E₁ N.E₂ N.E₃) := by
   have := stageG_D2pos N
   unfold NF29.D at this ⊢
   nlinarith
 
-theorem dneg (N : NF29 x) {q : ℝ} (hq : q < 0) : 0 < -N.D * (q * det3 N.E₁ N.E₂ N.E₃) := by
+private theorem dneg (N : NF29 x) {q : ℝ} (hq : q < 0) : 0 < -N.D * (q * det3 N.E₁ N.E₂ N.E₃) := by
   have := stageG_D2pos N
   unfold NF29.D at this ⊢
   nlinarith
 
-theorem dnp (N : NF29 x) {q : ℝ} (hq : q ≤ 0) : 0 ≤ -N.D * (q * det3 N.E₁ N.E₂ N.E₃) := by
+private theorem dnp (N : NF29 x) {q : ℝ} (hq : q ≤ 0) : 0 ≤ -N.D * (q * det3 N.E₁ N.E₂ N.E₃) := by
   have := stageG_D2pos N
   unfold NF29.D at this ⊢
   nlinarith
 
-theorem zmod4_forall {Q : ZMod 4 → Prop} (h0 : Q 0) (h1 : Q 1) (h2 : Q 2) (h3 : Q 3) : ∀ a, Q a := by
+private theorem zmod4_forall {Q : ZMod 4 → Prop} (h0 : Q 0) (h1 : Q 1) (h2 : Q 2) (h3 : Q 3) : ∀ a, Q a := by
   intro a; fin_cases a
   exacts [h0, h1, h2, h3]
 
-theorem zmod5_forall {Q : ZMod 5 → Prop} (h0 : Q 0) (h1 : Q 1) (h2 : Q 2) (h3 : Q 3) (h4 : Q 4) :
+private theorem zmod5_forall {Q : ZMod 5 → Prop} (h0 : Q 0) (h1 : Q 1) (h2 : Q 2) (h3 : Q 3) (h4 : Q 4) :
     ∀ a, Q a := by
   intro a; fin_cases a
   exacts [h0, h1, h2, h3, h4]
 
-theorem zmod5_edge {Q : ZMod 5 → ZMod 5 → Prop}
+private theorem zmod5_edge {Q : ZMod 5 → ZMod 5 → Prop}
     (q02 : Q 0 2) (q03 : Q 0 3) (q04 : Q 0 4) (q13 : Q 1 3) (q14 : Q 1 4) (q10 : Q 1 0)
     (q24 : Q 2 4) (q20 : Q 2 0) (q21 : Q 2 1) (q30 : Q 3 0) (q31 : Q 3 1) (q32 : Q 3 2)
     (q41 : Q 4 1) (q42 : Q 4 2) (q43 : Q 4 3) :
@@ -304,7 +304,7 @@ theorem zmod5_edge {Q : ZMod 5 → ZMod 5 → Prop}
     | exact absurd rfl h1 | exact absurd rfl h2 | assumption
 
 /-- Row 1 of L1: `⟪x4 - x3, x5 - x1⟫ ≥ 0`. -/
-theorem l1_row1 (N : NF29 x) (hres : H29GenResid N.facets) (hb0 : 0 < N.b0) (hg5 : 0 < g5 N)
+private theorem l1_row1 (N : NF29 x) (hres : H29GenResid N.facets) (hb0 : 0 < N.b0) (hg5 : 0 < g5 N)
     (hah : N.a2 + N.h2 < 1) (hs1 : N.s < 1) : 0 ≤ ⟪x 4 - x 3, x 5 - x 1⟫ := by
   have e0 : 0 < N.D * det3 (x 1 - x 0) (x 4 - x 0) (x 5 - x 1) := by
     nf29_simp N; refine dpos N ?_; simp only [det3c]; nlinarith [N.hh0]
@@ -328,7 +328,7 @@ theorem l1_row1 (N : NF29 x) (hres : H29GenResid N.facets) (hb0 : 0 < N.b0) (hg5
     hp (zmod4_forall f0 f1 f2 f3)
 
 /-- Row 2 of L1: `⟪x6 - x4, x3 - x1⟫ ≥ 0`. -/
-theorem l1_row2 (N : NF29 x) (hres : H29GenResid N.facets) (hS : 0 < S N) (hW0 : W0L1 N ≤ 0)
+private theorem l1_row2 (N : NF29 x) (hres : H29GenResid N.facets) (hS : 0 < S N) (hW0 : W0L1 N ≤ 0)
     (hW4 : W4L1 N ≤ 0) : 0 ≤ ⟪x 6 - x 4, x 3 - x 1⟫ := by
   have sH0 := slk_pos N 7 0 (by decide)
   rw [slk_346] at sH0; simp at sH0
@@ -384,7 +384,7 @@ theorem l1_row2 (N : NF29 x) (hres : H29GenResid N.facets) (hS : 0 < S N) (hW0 :
     hp (zmod5_forall f0 f1 f2 f3 f4)
 
 /-- The AXB identity of L1 (t29S1 sec. 3). -/
-theorem l1_identity (N : NF29 x) :
+private theorem l1_identity (N : NF29 x) :
     S N * (⟪x 4 - x 3, x 5 - x 1⟫ + ⟪x 6 - x 4, x 3 - x 1⟫) =
       S N * ⟪x 4 - x 6, x 5 - x 6⟫ + (1 - N.t) * ⟪x 3 - x 6, x 4 - x 6⟫ +
         (1 - N.s) * ⟪x 3 - x 6, x 5 - x 6⟫ := by
@@ -427,23 +427,23 @@ noncomputable def V29 (N : NF29 x) : ℝ :=
   N.h0 * (1 - N.a2 - N.b2 - N.h2) - N.h2 * (1 - N.a0 - N.b0 - N.h0)
 
 /-- Identity: `W0 = t V - F4 S`. -/
-theorem w0_identity (N : NF29 x) :
+private theorem w0_identity (N : NF29 x) :
     W0L1 N = N.t * V29 N - (N.h2 * N.b0 - N.h0 * N.b2) * (N.s + N.t - 1) := by
   unfold W0L1 V29; ring
 
 /-- Identity: `W4 = (1-s) V - F5 S`. -/
-theorem w4_identity (N : NF29 x) :
+private theorem w4_identity (N : NF29 x) :
     W4L1 N = (1 - N.s) * V29 N - (N.h0 * N.a2 - N.h2 * N.a0) * (N.s + N.t - 1) := by
   unfold W4L1 V29; ring
 
 /-- `W0L1 <= 0` from NF29 and K1a (`V < 0`; `V <= 0` suffices). -/
-theorem w0_le (N : NF29 x) (hV : V29 N ≤ 0) : W0L1 N ≤ 0 := by
+private theorem w0_le (N : NF29 x) (hV : V29 N ≤ 0) : W0L1 N ≤ 0 := by
   have h1 := N.hF4; have h2 := N.hst; have h3 := N.ht
   rw [w0_identity]
   nlinarith [mul_nonneg h3.le (neg_nonneg.2 hV), mul_pos h1 (show 0 < N.s + N.t - 1 by linarith)]
 
 /-- `W4L1 <= 0` from NF29, `s <= 1` and K1a. -/
-theorem w4_le (N : NF29 x) (hs1 : N.s ≤ 1) (hV : V29 N ≤ 0) : W4L1 N ≤ 0 := by
+private theorem w4_le (N : NF29 x) (hs1 : N.s ≤ 1) (hV : V29 N ≤ 0) : W4L1 N ≤ 0 := by
   have h1 := N.hF5; have h2 := N.hst
   rw [w4_identity]
   nlinarith [mul_nonneg (sub_nonneg.2 hs1) (neg_nonneg.2 hV), mul_pos h1 (show 0 < N.s + N.t - 1 by linarith)]

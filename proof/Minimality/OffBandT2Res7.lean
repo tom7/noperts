@@ -35,7 +35,7 @@ variable {x : Fin 7 → ℝ³}
 /-! ## (1) The T2 decomposition -/
 
 /-- Any facet functional applied to a vector identity `x2 - x5 = al (x3 - x4) + be (x6 - x4)`. -/
-theorem t2_app (F : S0xFac 9 s0x_S24 x) {al be : ℝ}
+private theorem t2_app (F : S0xFac 9 s0x_S24 x) {al be : ℝ}
     (hd : x 2 - x 5 = al • (x 3 - x 4) + be • (x 6 - x 4)) (k : Fin 9) :
     F.f k (x 2) - F.f k (x 5) = al * (F.f k (x 3) - F.f k (x 4)) + be * (F.f k (x 6) - F.f k (x 4)) := by
   have := congrArg (fun w => ⟪F.N k, w⟫) hd
@@ -131,14 +131,14 @@ theorem lex3_total {a b c a' b' c' : ℝ} (h : ¬ (a = a' ∧ b = b' ∧ c = c')
   · exact Or.inr (lex3_of_1 h1)
 
 /-- `64` tie: `4 < 6 < 2 < 5` makes `rimP3` robustly unimodal. -/
-theorem j64_pure (b d h : Fin 7 → ℝ) (e1 : b 6 = b 4) (e2 : d 6 = d 4) (hh : h 6 < h 4)
+private theorem j64_pure (b d h : Fin 7 → ℝ) (e1 : b 6 = b 4) (e2 : d 6 = d 4) (hh : h 6 < h 4)
     (h42 : b 4 < b 2) (h25 : b 2 < b 5) :
     RobUniLex (fun i => (b (rimP3 i), d (rimP3 i), -h (rimP3 i))) :=
   robUniLex_five_C1 _ (lex3_of_3 e1.symm e2.symm (show -h 4 < -h 6 by linarith))
     (lex3_of_1 (show b 6 < b 2 by linarith)) (lex3_of_1 h25)
 
 /-- `52` tie: the increasing run `4 < 3 < 5 < 2` makes `rimP3` robustly unimodal (6 comparable to 4 and 2). -/
-theorem j52_pure (b d h : Fin 7 → ℝ) (h43 : b 4 < b 3) (h35 : b 3 < b 5) (e1 : b 5 = b 2) (e2 : d 5 = d 2)
+private theorem j52_pure (b d h : Fin 7 → ℝ) (h43 : b 4 < b 3) (h35 : b 3 < b 5) (e1 : b 5 = b 2) (e2 : d 5 = d 2)
     (hh : h 2 < h 5)
     (c64 : LexLt3 (b 6, d 6, -h 6) (b 4, d 4, -h 4) ∨ LexLt3 (b 4, d 4, -h 4) (b 6, d 6, -h 6))
     (c62 : LexLt3 (b 6, d 6, -h 6) (b 2, d 2, -h 2) ∨ LexLt3 (b 2, d 2, -h 2) (b 6, d 6, -h 6)) :
@@ -173,10 +173,10 @@ theorem b34_lt (F : S0xFac 9 s0x_S24 x) : ⟪x 4, x 3 - x 4⟫ < ⟪x 3, x 3 - x
   linarith
 
 /-- `⟪x0, U⟫ - ⟪x2, U⟫ = |U|² - ⟪x5 - x0, U⟫` for `U = x5 - x2`. -/
-theorem r1_id : ⟪x 0, x 5 - x 2⟫ - ⟪x 2, x 5 - x 2⟫ = ⟪x 5 - x 2, x 5 - x 2⟫ - ⟪x 5 - x 0, x 5 - x 2⟫ := by
+private theorem r1_id : ⟪x 0, x 5 - x 2⟫ - ⟪x 2, x 5 - x 2⟫ = ⟪x 5 - x 2, x 5 - x 2⟫ - ⟪x 5 - x 0, x 5 - x 2⟫ := by
   rw [← inner_sub_left, ← inner_sub_left]; congr 1; abel
 
-theorem inner_id3 {V E B W : ℝ³} {a b c : ℝ} (h : a • E = b • B - c • W) :
+private theorem inner_id3 {V E B W : ℝ³} {a b c : ℝ} (h : a • E = b • B - c • W) :
     a * ⟪V, E⟫ = b * ⟪V, B⟫ - c * ⟪V, W⟫ := by
   have := congrArg (fun w => ⟪V, w⟫) h
   simpa only [inner_sub_right, real_inner_smul_right] using this
@@ -371,7 +371,7 @@ theorem lexAny_j52 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
 
 /-! ## (6) The Q45 disjunct off the f4 tie and off `J52Tie` -/
 
-theorem lexAny_t2_q45 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem lexAny_t2_q45 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 1 < s) (ht : 0 < t)
     (hσ : sigma542 F = 0) (h4 : F.f 4 (x 5) < F.f 4 (x 2)) (h02 : ⟪x 0, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫)
     (hR : ResB2T x s ∨ (ResJ0b F s ∧ Q45S2AdjJ0 x (x 3 - x 4) (x 4 - x 0) ∧

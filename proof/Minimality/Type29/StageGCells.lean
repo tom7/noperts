@@ -88,14 +88,14 @@ def patI14 : Fin 9 → Bool := ![false, false, false, false, false, false, true,
 
 /-! ### Decidable parts -/
 
-theorem goodI14 : (h29g_seg 1 4 patI14).Good s0x_S29 := by decide
-theorem goodII14 : (h29g_seg 1 4 capSegment1235Pattern).Good s0x_S29 := by decide
-theorem good27 : (h29g_lin 2 7 facet023Rim0143Pattern).Good s0x_S29 := by decide
-theorem good72 : (h29g_lin 7 2 facet023Rim0143Pattern).Good s0x_S29 := by decide
+private theorem goodI14 : (h29g_seg 1 4 patI14).Good s0x_S29 := by decide
+private theorem goodII14 : (h29g_seg 1 4 capSegment1235Pattern).Good s0x_S29 := by decide
+private theorem good27 : (h29g_lin 2 7 facet023Rim0143Pattern).Good s0x_S29 := by decide
+private theorem good72 : (h29g_lin 7 2 facet023Rim0143Pattern).Good s0x_S29 := by decide
 
 /-! ### Facet values -/
 
-theorem ofPoly_f_x {S' : Finset (Fin 7)} (N : NF29 x) (P' Q' R' : Fin 7) (σ : ℝ) (p : Fin 7 → ℝ)
+private theorem ofPoly_f_x {S' : Finset (Fin 7)} (N : NF29 x) (P' Q' R' : Fin 7) (σ : ℝ) (p : Fin 7 → ℝ)
     (hp : ∀ i, det3 (x Q' - x P') (x R' - x P') (x i - x P') = p i * N.D)
     (h0 : ∀ i ∈ S', p i = 0) (h1 : ∀ i ∉ S', 0 < σ * p i) (i : Fin 7) :
     (Face16.ofPoly N P' Q' R' σ p hp h0 h1).f (x i) = -(N.D ^ 2) * (σ * p i) := by
@@ -209,19 +209,19 @@ theorem slk_356 (N : NF29 x) (i : Fin 7) :
   field_simp
 
 -- The needed slack differences, as computed from `Type29Faces` (checked numerically, factor 1).
-theorem slk_C_41 (N : NF29 x) : slk N 2 4 - slk N 2 1 = g4 N := by
+private theorem slk_C_41 (N : NF29 x) : slk N 2 4 - slk N 2 1 = g4 N := by
   rw [slk_023, slk_023]
   try simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Fin.isValue, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]
   try simp only [StageG.d, StageG.f, StageG.S, StageG.M, StageG.P, StageG.Q, StageG.g4, StageG.g5, StageG.J4, StageG.J5, StageG.R, StageG.P0, StageG.D2, StageG.r, StageG.Bst]
   ring
 
-theorem slk_D_41 (N : NF29 x) : slk N 3 4 - slk N 3 1 = d N - (-N.a0) := by
+private theorem slk_D_41 (N : NF29 x) : slk N 3 4 - slk N 3 1 = d N - (-N.a0) := by
   rw [slk_035, slk_035]
   try simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Fin.isValue, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]
   try simp only [StageG.d, StageG.f, StageG.S, StageG.M, StageG.P, StageG.Q, StageG.g4, StageG.g5, StageG.J4, StageG.J5, StageG.R, StageG.P0, StageG.D2, StageG.r, StageG.Bst]
   ring
 
-theorem slk_I_41 (N : NF29 x) : slk N 8 4 - slk N 8 1 = N.t - 1 := by
+private theorem slk_I_41 (N : NF29 x) : slk N 8 4 - slk N 8 1 = N.t - 1 := by
   rw [slk_356, slk_356]
   try simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Fin.isValue, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]
   try simp only [StageG.d, StageG.f, StageG.S, StageG.M, StageG.P, StageG.Q, StageG.g4, StageG.g5, StageG.J4, StageG.J5, StageG.R, StageG.P0, StageG.D2, StageG.r, StageG.Bst]
@@ -238,21 +238,21 @@ theorem linFace_A (N : NF29 x) : linFace N 0 = M N * (P0 N - D2 N) := by
   try simp only [StageG.d, StageG.f, StageG.S, StageG.M, StageG.P, StageG.Q, StageG.g4, StageG.g5, StageG.J4, StageG.J5, StageG.R, StageG.P0, StageG.D2, StageG.r, StageG.Bst]
   ring
 
-theorem linFace_B (N : NF29 x) : linFace N 1 = -Bst N := by
+private theorem linFace_B (N : NF29 x) : linFace N 1 = -Bst N := by
   unfold linFace
   rw [slk_015, slk_015, slk_015]
   try simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Fin.isValue, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]
   try simp only [StageG.d, StageG.f, StageG.S, StageG.M, StageG.P, StageG.Q, StageG.g4, StageG.g5, StageG.J4, StageG.J5, StageG.R, StageG.P0, StageG.D2, StageG.r, StageG.Bst]
   ring
 
-theorem linFace_C (N : NF29 x) : linFace N 2 = 0 := by
+private theorem linFace_C (N : NF29 x) : linFace N 2 = 0 := by
   unfold linFace
   rw [slk_023, slk_023, slk_023]
   try simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Fin.isValue, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]
   try simp only [StageG.d, StageG.f, StageG.S, StageG.M, StageG.P, StageG.Q, StageG.g4, StageG.g5, StageG.J4, StageG.J5, StageG.R, StageG.P0, StageG.D2, StageG.r, StageG.Bst]
   ring
 
-theorem linFace_D (N : NF29 x) : linFace N 3 = -(P0 N * J5 N) := by
+private theorem linFace_D (N : NF29 x) : linFace N 3 = -(P0 N * J5 N) := by
   unfold linFace
   rw [slk_035, slk_035, slk_035]
   try simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Fin.isValue, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]
@@ -266,35 +266,35 @@ theorem linFace_E (N : NF29 x) : linFace N 4 = -N.b2 * P0 N + (P N + N.b2) * D2 
   try simp only [StageG.d, StageG.f, StageG.S, StageG.M, StageG.P, StageG.Q, StageG.g4, StageG.g5, StageG.J4, StageG.J5, StageG.R, StageG.P0, StageG.D2, StageG.r, StageG.Bst]
   ring
 
-theorem linFace_F (N : NF29 x) : linFace N 5 = -r N := by
+private theorem linFace_F (N : NF29 x) : linFace N 5 = -r N := by
   unfold linFace
   rw [slk_1456, slk_1456, slk_1456]
   try simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Fin.isValue, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]
   try simp only [StageG.d, StageG.f, StageG.S, StageG.M, StageG.P, StageG.Q, StageG.g4, StageG.g5, StageG.J4, StageG.J5, StageG.R, StageG.P0, StageG.D2, StageG.r, StageG.Bst]
   ring
 
-theorem linFace_G (N : NF29 x) : linFace N 6 = D2 N * J4 N := by
+private theorem linFace_G (N : NF29 x) : linFace N 6 = D2 N * J4 N := by
   unfold linFace
   rw [slk_234, slk_234, slk_234]
   try simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Fin.isValue, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]
   try simp only [StageG.d, StageG.f, StageG.S, StageG.M, StageG.P, StageG.Q, StageG.g4, StageG.g5, StageG.J4, StageG.J5, StageG.R, StageG.P0, StageG.D2, StageG.r, StageG.Bst]
   ring
 
-theorem linFace_H (N : NF29 x) : linFace N 7 = 0 := by
+private theorem linFace_H (N : NF29 x) : linFace N 7 = 0 := by
   unfold linFace
   rw [slk_346, slk_346, slk_346]
   try simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Fin.isValue, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]
   try simp only [StageG.d, StageG.f, StageG.S, StageG.M, StageG.P, StageG.Q, StageG.g4, StageG.g5, StageG.J4, StageG.J5, StageG.R, StageG.P0, StageG.D2, StageG.r, StageG.Bst]
   ring
 
-theorem linFace_I (N : NF29 x) : linFace N 8 = -(S N * R N) := by
+private theorem linFace_I (N : NF29 x) : linFace N 8 = -(S N * R N) := by
   unfold linFace
   rw [slk_356, slk_356, slk_356]
   try simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Fin.isValue, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]
   try simp only [StageG.d, StageG.f, StageG.S, StageG.M, StageG.P, StageG.Q, StageG.g4, StageG.g5, StageG.J4, StageG.J5, StageG.R, StageG.P0, StageG.D2, StageG.r, StageG.Bst]
   ring
 
-theorem inner_V (N : NF29 x) (t : Fin 9) :
+private theorem inner_V (N : NF29 x) (t : Fin 9) :
     ⟪(s0x_fac29 N.facets).N t, V N⟫ = N.D ^ 2 * linFace N t := by
   have h1 := (s0x_fac29 N.facets).inner_sub t 3 6
   have h2 := (s0x_fac29 N.facets).inner_sub t 4 6
@@ -318,24 +318,24 @@ theorem stageG_pos (N : NF29 x) (hb0 : 0 < N.b0) :
 /-! ### The vector identities -/
 
 /-- `S X = (t-1) B₄ - t B₅` (A163 (1)). -/
-theorem stageG_S_smul_X (N : NF29 x) :
+private theorem stageG_S_smul_X (N : NF29 x) :
     S N • (x 4 - x 1) = (N.t - 1) • (x 4 - x 6) - N.t • (x 5 - x 6) := by
   unfold S; nf29_vec N
 
-theorem stageG_X_eq (N : NF29 x) :
+private theorem stageG_X_eq (N : NF29 x) :
     x 4 - x 1 = (1 / S N) • ((N.t - 1) • (x 4 - x 6) - N.t • (x 5 - x 6)) := by
   have hS : S N ≠ 0 := by unfold S; linarith [N.hst]
   rw [← stageG_S_smul_X, smul_smul, one_div, inv_mul_cancel₀ hS, one_smul]
 
 /-- A163 (8), corrected: `-b V = M P₀ X + t J₄ O - (b r + t h J₄) L`. -/
-theorem stageG_hrel (N : NF29 x) :
+private theorem stageG_hrel (N : NF29 x) :
     -N.b0 • V N = (M N * P0 N) • (x 4 - x 1) + (N.t * J4 N) • (x 0 - x 1) -
       (N.b0 * r N + N.t * N.h0 * J4 N) • (x 3 - x 1) := by
   unfold V r J4 R M g4 g5 P0 d S
   nf29_vec N
 
 /-- A163 (10), corrected: `A₀ + A₁ - A₂ = J₄ P₀`. -/
-theorem stageG_id10 (N : NF29 x) :
+private theorem stageG_id10 (N : NF29 x) :
     M N * P0 N + N.t * J4 N - (N.b0 * r N + N.t * N.h0 * J4 N) = J4 N * P0 N := by
   unfold r J4 R M g4 g5 P0 d S; ring
 
@@ -347,7 +347,7 @@ theorem robUni_smul29 {k : ℕ} {z : ZMod k → ℝ} (hz : RobUni z) {κ : ℝ} 
   exact hz B b c d h1 h2 h3 h4 ⟨le_of_mul_le_mul_left e1 hκ, le_of_mul_le_mul_left e2 hκ,
     le_of_mul_le_mul_left e3 hκ, le_of_mul_le_mul_left e4 hκ⟩
 
-theorem tmZ4_eq (z : Fin 7 → ℝ) (c0 c1 c2 c3 : Fin 7) :
+private theorem tmZ4_eq (z : Fin 7 → ℝ) (c0 c1 c2 c3 : Fin 7) :
     tmZ4 (z c0) (z c1) (z c2) (z c3) = fun i : ZMod 4 => z ((![c0, c1, c2, c3] : ZMod 4 → Fin 7) i) := by
   funext i; fin_cases i <;> rfl
 
@@ -362,7 +362,7 @@ theorem cross_swap29 (a b : ℝ³) : cross a b = -cross b a := by
   fin_cases i <;> simp [cross] <;> ring
 
 /-- `cross N_C N_H` is a nonzero multiple of `V`. -/
-theorem cross27_eq (N : NF29 x) (hb0 : 0 < N.b0) (hr : 0 < r N) :
+private theorem cross27_eq (N : NF29 x) (hb0 : 0 < N.b0) (hr : 0 < r N) :
     ∃ κ : ℝ, κ ≠ 0 ∧ cross ((s0x_fac29 N.facets).N 2) ((s0x_fac29 N.facets).N 7) = κ • V N := by
   set F := s0x_fac29 N.facets with hF
   obtain ⟨hS, hd, hf, hM, hP, hQ, hJ4, hJ5, hR, hD2, hP0⟩ := stageG_pos N hb0
@@ -404,7 +404,7 @@ theorem cross27_eq (N : NF29 x) (hb0 : 0 < N.b0) (hr : 0 < r N) :
   rw [hσ, smul_smul, inv_mul_cancel₀ hσ0, one_smul]
 
 /-- The fixed facings of `V` match `+-+-+-+--` off `C`, `H`. -/
-theorem linCH_facings (N : NF29 x) (hb0 : 0 < N.b0) (hr : 0 < r N) (hB : 0 < Bst N)
+private theorem linCH_facings (N : NF29 x) (hb0 : 0 < N.b0) (hr : 0 < r N) (hB : 0 < Bst N)
     (hPD : D2 N < P0 N) : ∀ t : Fin 9, t ≠ 2 → t ≠ 7 →
       (facet023Rim0143Pattern t = true → 0 < ⟪(s0x_fac29 N.facets).N t, V N⟫) ∧
       (facet023Rim0143Pattern t = false → ⟪(s0x_fac29 N.facets).N t, V N⟫ < 0) := by
@@ -432,7 +432,7 @@ theorem linCH_facings (N : NF29 x) (hb0 : 0 < N.b0) (hr : 0 < r N) (hB : 0 < Bst
     exact ⟨fun h => absurd h (by decide), fun _ => by nlinarith [mul_pos hS hR]⟩
 
 /-- A line leaf at a facet pair whose cross product is a positive multiple of `V`. -/
-theorem linCH_view_leaf (N : NF29 x) (X Y : Fin 9) (hXY : (X = 2 ∧ Y = 7) ∨ (X = 7 ∧ Y = 2))
+private theorem linCH_view_leaf (N : NF29 x) (X Y : Fin 9) (hXY : (X = 2 ∧ Y = 7) ∨ (X = 7 ∧ Y = 2))
     (κ : ℝ) (hκ : 0 < κ) (hW : cross ((s0x_fac29 N.facets).N X) ((s0x_fac29 N.facets).N Y) = κ • V N)
     (hgood : (h29g_lin X Y facet023Rim0143Pattern).Good s0x_S29)
     (hfac : ∀ t : Fin 9, t ≠ 2 → t ≠ 7 →
@@ -461,7 +461,7 @@ theorem linCH_view_leaf (N : NF29 x) (X Y : Fin 9) (hXY : (X = 2 ∧ Y = 7) ∨ 
     exact robUni_smul29 hRob hκ
 
 /-- **linCH leaf from RobUni at `V`** (either orientation of the facet pair). -/
-theorem linCH_leaf (N : NF29 x) (hb0 : 0 < N.b0) (hr : 0 < r N) (hB : 0 < Bst N)
+private theorem linCH_leaf (N : NF29 x) (hb0 : 0 < N.b0) (hr : 0 < r N) (hB : 0 < Bst N)
     (hPD : D2 N < P0 N)
     (hU : RobUni (tmZ4 ⟪x 0 - x 1, V N⟫ 0 ⟪x 4 - x 1, V N⟫ ⟪x 3 - x 1, V N⟫)) :
     H29GLinLeaf N.facets 2 7 facet023Rim0143Pattern ∨
@@ -483,7 +483,7 @@ theorem linCH_leaf (N : NF29 x) (hb0 : 0 < N.b0) (hr : 0 < r N) (hB : 0 < Bst N)
 
 /-! ### Cell I -/
 
-theorem seg14_cellI_facings (N : NF29 x) (hC : CellI N) :
+private theorem seg14_cellI_facings (N : NF29 x) (hC : CellI N) :
     ∀ t, (1 : Fin 7) ∉ s0x_S29 t → (4 : Fin 7) ∉ s0x_S29 t →
       (patI14 t = true → 0 < (s0x_fac29 N.facets).f t (x 4) - (s0x_fac29 N.facets).f t (x 1)) ∧
       (patI14 t = false → (s0x_fac29 N.facets).f t (x 4) - (s0x_fac29 N.facets).f t (x 1) < 0) := by
@@ -543,7 +543,7 @@ theorem cellI_leaf (N : NF29 x) (hb0 : 0 < N.b0) (hOB : OB6 x) (hC : CellI N) :
 
 /-! ### Cell II -/
 
-theorem seg14_cellII_facings (N : NF29 x) (hC : CellII N) :
+private theorem seg14_cellII_facings (N : NF29 x) (hC : CellII N) :
     ∀ t, (1 : Fin 7) ∉ s0x_S29 t → (4 : Fin 7) ∉ s0x_S29 t →
       (capSegment1235Pattern t = true →
         0 < (s0x_fac29 N.facets).f t (x 4) - (s0x_fac29 N.facets).f t (x 1)) ∧
@@ -568,7 +568,7 @@ theorem seg14_cellII_facings (N : NF29 x) (hC : CellII N) :
     exact ⟨fun _ => by nlinarith [mul_pos hD (sub_pos.2 ht1)], fun h => absurd h (by decide)⟩
 
 /-- `U = L - sX - tY`, `B₄ = (1-s)X - tY`, `Z = -cX - eY + kL` in the frame at `x 1`. -/
-theorem stageG_frame_ids (N : NF29 x) :
+private theorem stageG_frame_ids (N : NF29 x) :
     x 3 - x 6 = (x 3 - x 1) - N.s • (x 4 - x 1) - N.t • (x 5 - x 1) ∧
     x 4 - x 6 = (1 - N.s) • (x 4 - x 1) - N.t • (x 5 - x 1) ∧
     x 2 - x 1 = -(-N.a2) • (x 4 - x 1) - (-N.b2) • (x 5 - x 1) + N.h2 • (x 3 - x 1) := by

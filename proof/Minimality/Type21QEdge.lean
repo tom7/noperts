@@ -294,7 +294,7 @@ theorem isRupert_qEdge21 {x : Fin 7 → ℝ³} (T : Facets21 x) {P P' R R' D C' 
 /-! ### Type 21 with the edges of tier Q closed -/
 
 /-- The certificates of tier Q at one edge, as certificates at the view along it. -/
-theorem QE21.certP {y : Fin 7 → ℝ³} {P P' R R' D C' : Fin 7} (h : QE21 y P P' R R' D C') :
+private theorem QE21.certP {y : Fin 7 → ℝ³} {P P' R R' D C' : Fin 7} (h : QE21 y P P' R R' D C') :
     CertP21 (fun v => v = .inl (P, C') ∨ v = .inl (C', P)) y := by
   rcases h with h | h
   · exact ⟨_, ⟨.inl (P, C'), Or.inl rfl, 1, one_ne_zero, (one_smul _ _).symm⟩, h.rimCert⟩

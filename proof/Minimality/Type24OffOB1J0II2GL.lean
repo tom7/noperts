@@ -22,7 +22,7 @@ open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Mi
 namespace Minimality.T24.OSpec
 variable {x : Fin 7 → ℝ³}
 
-theorem jg_ip (a b c : ℝ³) (hab : ⟪a, b⟫ = 0) (hac : ⟪a, c⟫ = 0) (hbc : ⟪b, c⟫ = 0)
+private theorem jg_ip (a b c : ℝ³) (hab : ⟪a, b⟫ = 0) (hac : ⟪a, c⟫ = 0) (hbc : ⟪b, c⟫ = 0)
     (α β γ α' β' γ' : ℝ) :
     ⟪α • a + β • b + γ • c, α' • a + β' • b + γ' • c⟫ =
       α * α' * ⟪a, a⟫ + β * β' * ⟪b, b⟫ + γ * γ' * ⟪c, c⟫ := by
@@ -88,7 +88,7 @@ theorem jg_coords (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hRA : J64RA64w x)
   · rw [key _ _ _ _ _ _ _ _ e7 e8]; ring
 
 /-- The facet `7` (`236`) in the frame. -/
-theorem jg_n7 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hRA : J64RA64w x)
+private theorem jg_n7 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hRA : J64RA64w x)
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) :
     ∃ g fa : ℝ, 0 < g ∧ vmAl x * fa = -(g * (vmBe x + vmGa x - 1)) ∧
       ⟪F.N 7, x 0 - x 5⟫ = -((s - 1) * fa + g) / t ∧ ⟪F.N 7, x 0 - x 3⟫ = fa - g := by
@@ -113,12 +113,12 @@ theorem jg_n7 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hRA : J64RA64w x)
     field_simp; ring
   · rw [show x 0 - x 3 = (x 0 - x 4) - (x 3 - x 4) by abel, inner_sub_right, i0, i3]
 
-theorem jg_w25 (N : ℝ³) (P Q : ℝ) (hP : ⟪x 2 - x 5, x 5 - x 0⟫ = P) (hQ : ⟪x 2 - x 5, x 0 - x 3⟫ = Q) :
+private theorem jg_w25 (N : ℝ³) (P Q : ℝ) (hP : ⟪x 2 - x 5, x 5 - x 0⟫ = P) (hQ : ⟪x 2 - x 5, x 0 - x 3⟫ = Q) :
     ⟪N, w25 x⟫ = Q * ⟪N, x 0 - x 5⟫ + P * ⟪N, x 0 - x 3⟫ := by
   rw [j64g_iw25, hP, hQ]
 
 /-- `X < 0` (handproofs C3). -/
-theorem jg_X {s t A B al be P Q : ℝ} (ht0 : 0 < t)
+private theorem jg_X {s t A B al be P Q : ℝ} (ht0 : 0 < t)
     (hP : P = ((t * al - (s + t - 1)) * (s - 1) * A + (t * be - 1) * B) / t ^ 2)
     (hQ : Q = ((t * al - (s + t - 1)) * A - (t * be - 1) * B) / t) :
     Q * (-((s + t - 1) * (s - 1) * A + B) / t ^ 2) + P * (((s + t - 1) * A - B) / t) =
@@ -127,7 +127,7 @@ theorem jg_X {s t A B al be P Q : ℝ} (ht0 : 0 < t)
   field_simp
   ring
 
-theorem jg_Xneg {s t A B al be : ℝ} (ht0 : 0 < t) (hA : 0 < A) (hB : 0 < B) (hs : 0 < s)
+private theorem jg_Xneg {s t A B al be : ℝ} (ht0 : 0 < t) (hA : 0 < A) (hB : 0 < B) (hs : 0 < s)
     (hD : (s + t - 1) * be < al) : -(s * (al - (s + t - 1) * be) * A * B / t ^ 2) < 0 := by
   have : 0 < s * (al - (s + t - 1) * be) * A * B / t ^ 2 := by
     apply div_pos _ (by positivity)
@@ -136,7 +136,7 @@ theorem jg_Xneg {s t A B al be : ℝ} (ht0 : 0 < t) (hA : 0 < A) (hB : 0 < B) (h
   linarith
 
 /-- `P > 0` (handproofs C1). -/
-theorem jg_Ppos {s t A B al be : ℝ} (ht1 : 1 < t) (hA : 0 < A) (hB : 0 < B) (hs1 : 1 < s)
+private theorem jg_Ppos {s t A B al be : ℝ} (ht1 : 1 < t) (hA : 0 < A) (hB : 0 < B) (hs1 : 1 < s)
     (hD : (s + t - 1) * be < al) (htb : 1 < t * be) :
     0 < ((t * al - (s + t - 1)) * (s - 1) * A + (t * be - 1) * B) / t ^ 2 := by
   have hm : 0 < s + t - 1 := by linarith
@@ -149,7 +149,7 @@ theorem jg_Ppos {s t A B al be : ℝ} (ht1 : 1 < t) (hA : 0 < A) (hB : 0 < B) (h
   positivity
 
 /-- `Y < 0` (handproofs C2). -/
-theorem jg_Y {s t A B al be : ℝ} (ht0 : 0 < t) (hA : 0 < A) (hB : 0 < B)
+private theorem jg_Y {s t A B al be : ℝ} (ht0 : 0 < t) (hA : 0 < A) (hB : 0 < B)
     (hD : (s + t - 1) * be < al) :
     al * A * (((s + t - 1) * A - B) / t) + (be * B - al * A) * ((s + t - 1) * A / t) < 0 := by
   have : al * A * (((s + t - 1) * A - B) / t) + (be * B - al * A) * ((s + t - 1) * A / t) =
@@ -161,7 +161,7 @@ theorem jg_Y {s t A B al be : ℝ} (ht0 : 0 < t) (hA : 0 < A) (hB : 0 < B)
   linarith
 
 /-- `n7 . w25 < 0` for `k > 0` (handproofs C3), polynomial core. -/
-theorem jg_n7neg {s t al be ga P Q g fa : ℝ} (ht1 : 1 < t) (hs1 : 1 < s)
+private theorem jg_n7neg {s t al be ga P Q g fa : ℝ} (ht1 : 1 < t) (hs1 : 1 < s)
     (hD : (s + t - 1) * be < al) (htb : 1 < t * be) (hga : ga ≤ 1) (hbg : 1 < be + ga)
     (hP : 0 < P) (hg : 0 < g) (hfa : al * fa = -(g * (be + ga - 1))) (hk : 0 < Q) :
     Q * (-((s - 1) * fa + g) / t) + P * (fa - g) < 0 := by

@@ -166,7 +166,7 @@ theorem not_bad_of_crossing {x y y' p p' : ℝ³} {g : ℝ³ → ℝ} {N : ℝ³
   linarith [mul_pos hγ huu]
 
 /-- The four-vector identity behind Cramer's rule in a projection along `e`. -/
-theorem det3_four_proj (b c d e : ℝ³) :
+private theorem det3_four_proj (b c d e : ℝ³) :
     det3 c d e • b + det3 d b e • c + det3 b c e • d = det3 b c d • e := by
   ext i; fin_cases i <;>
     simp only [det3_expand, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, PiLp.add_apply,
@@ -231,7 +231,7 @@ theorem inTri_cap_BD {c e a b a' b' d : ℝ³}
   linarith
 
 /-- A linear relation among four vectors passes to `det3 (·) W e`. -/
-theorem det3_lin_left {X₁ X₂ X₃ X₄ : ℝ³} {α₁ α₂ α₃ α₄ : ℝ}
+private theorem det3_lin_left {X₁ X₂ X₃ X₄ : ℝ³} {α₁ α₂ α₃ α₄ : ℝ}
     (h : α₁ • X₁ + α₂ • X₂ + α₃ • X₃ + α₄ • X₄ = 0) (W e : ℝ³) :
     α₁ * det3 X₁ W e + α₂ * det3 X₂ W e + α₃ * det3 X₃ W e + α₄ * det3 X₄ W e = 0 := by
   have h0 := congrArg (· 0) h; have h1 := congrArg (· 1) h; have h2 := congrArg (· 2) h
@@ -452,12 +452,12 @@ theorem IsCap.Qac_coords' {a a' b b' c c' d : ℝ³} {F : OctFacets a a' b b' c 
   rw [← hco, F.abc.hP, F.abc.hR] at hf
   nlinarith [hd.abc]
 
-theorem IsCap.Qac_coords {a a' b b' c c' d : ℝ³} {F : OctFacets a a' b b' c c'} (hd : IsCap F d) :
+private theorem IsCap.Qac_coords {a a' b b' c c' d : ℝ³} {F : OctFacets a a' b b' c c'} (hd : IsCap F d) :
     ∃ α β : ℝ, 0 < α ∧ 0 < β ∧ 1 < α + β ∧ b' = d + α • (a - d) + β • (c - d) :=
   let ⟨h1, h2, h3, h4⟩ := hd.Qac_coords'; ⟨_, _, h1, h2, h3, h4⟩
 
 /-- `Q_bc = (d, b, a', c)` is convex. -/
-theorem IsCap.Qbc_coords {a a' b b' c c' d : ℝ³} {F : OctFacets a a' b b' c c'} (hd : IsCap F d) :
+private theorem IsCap.Qbc_coords {a a' b b' c c' d : ℝ³} {F : OctFacets a a' b b' c c'} (hd : IsCap F d) :
     ∃ α β : ℝ, 0 < α ∧ 0 < β ∧ 1 < α + β ∧ a' = d + α • (b - d) + β • (c - d) :=
   hd.perm₁₂.Qac_coords
 

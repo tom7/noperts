@@ -19,7 +19,7 @@ open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimal
   Minimality.ChainTails3 Minimality.G13Carbon Minimality.G13Generic Minimality.W7Circle
 
 /-- **A361 master lemma** (pure real). -/
-theorem no_h5_lt_h3_of_fr {a b c d e f s t r o5 h3 h4 h5 mu : ℝ}
+private theorem no_h5_lt_h3_of_fr {a b c d e f s t r o5 h3 h4 h5 mu : ℝ}
     (hs : 0 < s) (hf : 0 < f) (hr : r = s * c + t * f) (hfr : f ≤ r)
     (he5 : d + e - o5 * f = 1) (hl : a + b - o5 * c < 1)
     (hh4 : h4 = a + b - c * mu) (hh5 : h5 = d + e - f * mu)
@@ -39,7 +39,7 @@ theorem no_h5_lt_h3_of_fr {a b c d e f s t r o5 h3 h4 h5 mu : ℝ}
   nlinarith [mul_pos hs hX]
 
 /-- Instantiation at the tree's heights. -/
-theorem no_h5_lt_h3_at {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem no_h5_lt_h3_at {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hMne : M22_012 x ≠ 0) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hch : Chamber24 x s t) (hfr : Yf x 5 2 ≤ Yf x 3 2) :
     ¬ (h012 x 5 < 1 ∧ h012 x 5 < h012 x 3) := by
@@ -74,7 +74,7 @@ private theorem x0_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (v : Fin 7
   exact (Minimality.T24.M4.type24OfFac F).X0_pos (v := v) (by rcases hv with rfl | rfl | rfl <;> decide)
 
 /-- A361 item 4. -/
-theorem boxL1b_fail_false {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (ht : 0 < t)
+private theorem boxL1b_fail_false {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (ht : 0 < t)
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hO : OB1 x) (hC : Minimality.T24.CbarIn x) (hL1b : BoxL1b x F) (hnT : ¬ LC012Tie x F)
     (hF : LC012Fail x F) (hfr : Yf x 5 2 ≤ Yf x 3 2) (hch : Chamber24 x s t) : False := by

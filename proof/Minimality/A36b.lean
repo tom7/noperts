@@ -45,7 +45,7 @@ theorem perp_line (a b p q : ℝ³) (hli : LinearIndependent ℝ ![a, b]) (hp : 
   have := congrArg Subtype.val hc
   simpa using this.symm
 
-theorem li_pair_5226 (F : S0xFac 9 s0x_S24 x) : LinearIndependent ℝ ![x 5 - x 2, x 2 - x 6] := by
+private theorem li_pair_5226 (F : S0xFac 9 s0x_S24 x) : LinearIndependent ℝ ![x 5 - x 2, x 2 - x 6] := by
   have hinj := Minimality.H24.SAT.inj_of_fac F
   rw [LinearIndependent.pair_iff]
   intro α β hαβ
@@ -65,7 +65,7 @@ theorem li_pair_5226 (F : S0xFac 9 s0x_S24 x) : LinearIndependent ℝ ![x 5 - x 
   · exact h
   · exact absurd (sub_eq_zero.1 h) (hinj.ne (by decide))
 
-theorem li_N3N4 (F : S0xFac 9 s0x_S24 x) : LinearIndependent ℝ ![F.N 3, F.N 4] := by
+private theorem li_N3N4 (F : S0xFac 9 s0x_S24 x) : LinearIndependent ℝ ![F.N 3, F.N 4] := by
   rw [LinearIndependent.pair_iff]
   intro α β hαβ
   have h := congrArg (fun v => ⟪v, x 6 - x 0⟫) hαβ
@@ -84,7 +84,7 @@ theorem li_N3N4 (F : S0xFac 9 s0x_S24 x) : LinearIndependent ℝ ![F.N 3, F.N 4]
   · exact h'
   · exact absurd h' (N_ne_zero F 4)
 
-theorem li_yu (F : S0xFac 9 s0x_S24 x) : LinearIndependent ℝ ![x 2 - x 5, x 3 - x 5] := by
+private theorem li_yu (F : S0xFac 9 s0x_S24 x) : LinearIndependent ℝ ![x 2 - x 5, x 3 - x 5] := by
   have hinj := Minimality.H24.SAT.inj_of_fac F
   rw [LinearIndependent.pair_iff]
   intro α β hαβ
@@ -211,7 +211,7 @@ theorem f4_neg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (hO 
   rw [hκ, real_inner_smul_left] at hZE
   nlinarith [mul_nonneg hκpos.le (neg_nonneg.2 hME)]
 
-theorem q_eq (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) :
+private theorem q_eq (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) :
     Yf x 3 1 = s * Yf x 4 1 + t * Yf x 5 1 := by
   have e := congrArg (fun y => ⟪F.N 1, y⟫) (h38_hx3 hF)
   simp only [inner_add_right, real_inner_smul_right, F.inner_sub] at e
@@ -422,7 +422,7 @@ def JLow (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
 def RedD3 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (t : ℝ) : Prop :=
   RedD x F t ∧ R5 x < 1 ∧ (Yf x 3 1 = 1 ∨ Orth235 x F ∨ JLow x F)
 
-theorem redD_split (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : B17Facts x F s t) (hO : Open38 x)
+private theorem redD_split (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : B17Facts x F s t) (hO : Open38 x)
     (hD : RedD x F t) : RedA x ∨ RedD3 x F t := by
   by_cases h5 : R5 x < 1
   · right

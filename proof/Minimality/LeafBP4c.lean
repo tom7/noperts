@@ -139,7 +139,7 @@ theorem nC_pos (h : PW x F s t) : 0 < ⟪F.N 3, x 6 - x 1⟫ := by
   by_contra hc; push Not at hc
   nlinarith [mul_nonneg r0.le (neg_nonneg.2 hc), mul_pos hκ (sub_pos.2 h.p1), mul_pos q0 (neg_pos.2 hB)]
 
-theorem dp_id (F : S0xFac 9 s0x_S24 x) :
+private theorem dp_id (F : S0xFac 9 s0x_S24 x) :
     ⟪F.N 3, x 0 - x 1⟫ * (oblX0 x 5 - oblX0 x 3) =
       (oblX6 x 3 - oblX6 x 5) * ⟪F.N 3, x 6 - x 1⟫ - (oblX2 x 5 - oblX2 x 3) * ⟪F.N 3, x 2 - x 1⟫ := by
   have E3 := n3_frame_eqs F 3 (by decide)
@@ -158,7 +158,7 @@ theorem j8m_of_j6 (F : S0xFac 9 s0x_S24 x) (h : 0 ≤ ⟪F.N 6, x 6 - x 1⟫) : 
   rw [e1, e2, e3]
   exact div_nonneg h hd.le
 
-theorem K8m (h : PW x F s t) : oblX0 x 3 * (1 - oblX2 x 5) - oblX0 x 5 * (1 - oblX2 x 3) ≤ 0 := by
+private theorem K8m (h : PW x F s t) : oblX0 x 3 * (1 - oblX2 x 5) - oblX0 x 5 * (1 - oblX2 x 3) ≤ 0 := by
   have hK := A61.k8_nonpos (Sym.sym24 F) (j8m_of_j6 F h.j6)
   unfold A59.K8 at hK
   rw [(A61.obl_m F 4 5 rfl).1, (A61.obl_m F 3 3 rfl).1, (A61.obl_m F 4 5 rfl).2.2,
@@ -190,7 +190,7 @@ theorem dp_of (h : PW x F s t) : oblX0 x 3 < oblX0 x 5 := by
 
 /-! ### the crossing input for `B2 > 0` and the assembly -/
 
-theorem pure_h40 {s t a d c f p r : ℝ} (hp : p = 1 + s * (a - 1) + t * (d - 1)) (hr : r = s * c + t * f) :
+private theorem pure_h40 {s t a d c f p r : ℝ} (hp : p = 1 + s * (a - 1) + t * (d - 1)) (hr : r = s * c + t * f) :
     (p - a) * c - (1 - a) * (c - r) = t * ((1 - a) * f - (1 - d) * c) := by
   subst hp hr; ring
 

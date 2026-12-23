@@ -44,10 +44,10 @@ namespace Minimality
 open Finset Filter Topology
 open scoped RealInnerProductSpace
 
-theorem cross2_R2 (r1 r2 : ℝ²) : cross2 (r2 - r1) (-r1) = cross2 r1 r2 := by
+private theorem cross2_R2 (r1 r2 : ℝ²) : cross2 (r2 - r1) (-r1) = cross2 r1 r2 := by
   unfold cross2; simp; ring
 
-theorem cross2_R3 (r1 r2 : ℝ²) : cross2 (-r2) (r1 - r2) = cross2 r1 r2 := by
+private theorem cross2_R3 (r1 r2 : ℝ²) : cross2 (-r2) (r1 - r2) = cross2 r1 r2 := by
   unfold cross2; simp; ring
 
 /-- The oblique frame at the corner `O + r1`, rays toward `O + r2` and `O`. -/
@@ -61,7 +61,7 @@ theorem oblPt_R3 (O r1 r2 : ℝ²) (a b z : ℝ) :
   ext j; fin_cases j <;> simp [oblPt] <;> ring
 
 /-- Three points with collinear frame coordinates are collinear. -/
-theorem oblPt_sub_smul (O r1 r2 : ℝ²) {a1 b1 z1 a2 b2 z2 a3 b3 z3 t : ℝ}
+private theorem oblPt_sub_smul (O r1 r2 : ℝ²) {a1 b1 z1 a2 b2 z2 a3 b3 z3 t : ℝ}
     (ha : a3 - a1 = t * (a2 - a1)) (hb : b3 - b1 = t * (b2 - b1)) (hz : z3 - z1 = t * (z2 - z1)) :
     oblPt O r1 r2 a3 b3 z3 - oblPt O r1 r2 a1 b1 z1 =
       t • (oblPt O r1 r2 a2 b2 z2 - oblPt O r1 r2 a1 b1 z1) := by
@@ -94,7 +94,7 @@ theorem SpecLevel.swap {Q1 Q2 G : Finset ℝ³} {v w xa xb : ℝ³} {h : ℝ³ �
   · rw [← k]; exact c2 p hp a b c
   · rw [← k]; exact cG p hp b a
 
-theorem SpecLevel.swapEnds {Q1 Q2 G : Finset ℝ³} {v w xa xb : ℝ³} {h : ℝ³ → ℝ}
+private theorem SpecLevel.swapEnds {Q1 Q2 G : Finset ℝ³} {v w xa xb : ℝ³} {h : ℝ³ → ℝ}
     (H : SpecLevel Q1 Q2 G v w xa xb h) : SpecLevel Q1 Q2 G w v xa xb h := by
   intro u σ hu hσ e1 e2 m1 m2 c1 c2 cG
   obtain ⟨p, hp, a, b, c⟩ := m1
@@ -580,7 +580,7 @@ set_option maxHeartbeats 8000000 in
 /-- **The special value, the edge vertical**, with `v` below `w`: the faces `Q1`, `Q2`
 (functionals `f1`, `f2`) contain the vertical line through `v`, and the plane of the third
 face `G` is parallel to the edge `v w` (`fG w = fG v`). -/
-theorem isRupert_special_vertical_lt (V Q1 Q2 G : Finset ℝ³) (v w : ℝ³) (hvw : v 2 < w 2)
+private theorem isRupert_special_vertical_lt (V Q1 Q2 G : Finset ℝ³) (v w : ℝ³) (hvw : v 2 < w 2)
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hGV : G ⊆ V) (hint : Q1 ∩ Q2 = {v, w})
     (f1 f2 fG : ℝ³ →ᵃ[ℝ] ℝ)
     (z1 : ∀ p ∈ Q1, f1 p = 0) (n1 : ∀ p ∈ V, p ∉ Q1 → f1 p < 0)
@@ -927,7 +927,7 @@ theorem edgePar_of_cover {V Q1 Q2 G : Finset ℝ³} {v w : ℝ³} (f1 f2 fG : �
 
 /-- `edgePar_of_cover`'s separation hypothesis for labelled points, from its index form
 (decidable). -/
-theorem sep_of_index {x : Fin 7 → ℝ³} (hx : Function.Injective x) (A B C : Finset (Fin 7))
+private theorem sep_of_index {x : Fin 7 → ℝ³} (hx : Function.Injective x) (A B C : Finset (Fin 7))
     (i0 i1 : Fin 7)
     (h : ∀ i j : Fin 7, i ≠ j → (i ∈ A ↔ j ∈ A) → (i ∈ B ↔ j ∈ B) → (i ∈ C ↔ j ∈ C) →
       (i = i0 ∧ j = i1) ∨ (i = i1 ∧ j = i0)) :
@@ -1133,7 +1133,7 @@ theorem Tri3Level.map {Q1 Q2 G : Finset ℝ³} {v xa xb : ℝ³} {h h' : ℝ³ �
 
 /-- A face with at most two vertices `n1`, `n2` besides its corners `x`, `y` (at depth `c`)
 and two vertices strictly above and below `c` has exactly those. -/
-theorem two_middles {Q : Finset ℝ³} {x y n1 n2 mp mn : ℝ³} {c : ℝ}
+private theorem two_middles {Q : Finset ℝ³} {x y n1 n2 mp mn : ℝ³} {c : ℝ}
     (hQ : ∀ p ∈ Q, p = x ∨ p = y ∨ p = n1 ∨ p = n2) (hx : x 2 = c) (hy : y 2 = c)
     (hmp : mp ∈ Q) (hmn : mn ∈ Q) (hzp : c < mp 2) (hzn : mn 2 < c) :
     ∀ p ∈ Q, p = x ∨ p = y ∨ p = mp ∨ p = mn := by

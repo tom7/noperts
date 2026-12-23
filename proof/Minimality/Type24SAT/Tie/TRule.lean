@@ -50,32 +50,32 @@ def lsTab : List (List (Nat × Int)) := [
 def lsT (t s : Nat) : Nat × Int := (lsTab.getD t []).getD s (0, 0)
 
 /-- Every off-diagonal entry of the table passes T2's check. -/
-theorem lsT_ok : ∀ t < 9, ∀ s < 9, t ≠ s → lsOK t s (lsT t s).1 (lsT t s).2 = true := by decide +kernel
+private theorem lsT_ok : ∀ t < 9, ∀ s < 9, t ≠ s → lsOK t s (lsT t s).1 (lsT t s).2 = true := by decide +kernel
 
 /-- The facing sign `Fp(s)` of the leaf `(t, f, sd)` with the table's `lineS`. -/
 def FpT (t f sd s : Nat) : S3W := FpW t f sd (lsT t s).1 (lsT t s).2 s
 
 /-- `Fp(s)` is the lex sign of `(-L(s,f), sigma Ktie(s))`. -/
-theorem FpT_lex {g : Geo} (hG : GeoOK g) {t s f : Nat} (ht : t < 9) (hs : s < 9) (hts : t ≠ s) (hf : f < 21)
+private theorem FpT_lex {g : Geo} (hG : GeoOK g) {t s f : Nat} (ht : t < 9) (hs : s < 9) (hts : t ≠ s) (hf : f < 21)
     (sd : Nat) : LexSg (rhoW g) (FpT t f sd s) (-Ls g t s f) (sdR sd * Ktie g t f s) :=
   FpW_lex hG (lsT_ok t ht s hs hts) hf sd
 
 /-! ### Small facts -/
 
-theorem lp3_of_lp {a b c : ℝ} (h : h21b_LP a b) : LP3 a b c := by
+private theorem lp3_of_lp {a b c : ℝ} (h : h21b_LP a b) : LP3 a b c := by
   rcases h with h | ⟨h1, h2⟩
   · exact Or.inl h
   · exact Or.inr ⟨h1, Or.inl h2⟩
 
-theorem lp3_of_zero {a b c : ℝ} (ha : a = 0) (hb : b = 0) (hc : 0 < c) : LP3 a b c :=
+private theorem lp3_of_zero {a b c : ℝ} (ha : a = 0) (hb : b = 0) (hc : 0 < c) : LP3 a b c :=
   Or.inr ⟨ha, Or.inr ⟨hb, hc⟩⟩
 
-theorem sdR_ne (sd : Nat) : sdR sd ≠ 0 := by unfold sdR; split_ifs <;> norm_num
+private theorem sdR_ne (sd : Nat) : sdR sd ≠ 0 := by unfold sdR; split_ifs <;> norm_num
 
-theorem sdR_pm (sd : Nat) : sdR sd = 1 ∨ sdR sd = -1 := by unfold sdR; split_ifs <;> simp
+private theorem sdR_pm (sd : Nat) : sdR sd = 1 ∨ sdR sd = -1 := by unfold sdR; split_ifs <;> simp
 
 /-- The literals of `cl` that `s` asks for are all false when `cl` does not hold. -/
-theorem false_of_covers {ρ : W → Bool} (hP : ProperW ρ) {cl s : List LitW} (hc : coversW cl s = true)
+private theorem false_of_covers {ρ : W → Bool} (hP : ProperW ρ) {cl s : List LitW} (hc : coversW cl s = true)
     (hn : ¬ HoldsW ρ cl) : ∀ l ∈ s, evalW ρ l = false := by
   intro l hl
   by_contra h'
@@ -125,21 +125,21 @@ def tieOK (t f sd pp zs1 : Nat) (cl : List LitW) : Bool :=
   decide (tieParOK t f sd pp zs1) && cycChk pp L && (L.length == 3 || altChk L cyc) &&
     coversW cl (tieLits t f sd pp zs1 cyc)
 
-theorem mem_tieCtx_st {t f sd pp zs1 s : Nat} {l : LitW} (hs : s < 9)
+private theorem mem_tieCtx_st {t f sd pp zs1 s : Nat} {l : LitW} (hs : s < 9)
     (hl : l ∈ stLits t f sd pp zs1 s) : l ∈ tieCtxLits t f sd pp zs1 := by
   unfold tieCtxLits
   exact List.mem_append_left _ (List.mem_flatMap.mpr ⟨s, List.mem_range.mpr hs, hl⟩)
 
-theorem mem_tieCtx_z0 {t f sd pp zs1 : Nat} : Z0L t f ∈ tieCtxLits t f sd pp zs1 := by
+private theorem mem_tieCtx_z0 {t f sd pp zs1 : Nat} : Z0L t f ∈ tieCtxLits t f sd pp zs1 := by
   unfold tieCtxLits
   exact List.mem_append_right _ (List.mem_singleton_self _)
 
-theorem mem_tieLits_ctx {t f sd pp zs1 : Nat} {cyc : List Nat} {l : LitW} (hl : l ∈ tieCtxLits t f sd pp zs1) :
+private theorem mem_tieLits_ctx {t f sd pp zs1 : Nat} {cyc : List Nat} {l : LitW} (hl : l ∈ tieCtxLits t f sd pp zs1) :
     l ∈ tieLits t f sd pp zs1 cyc := by
   unfold tieLits
   exact List.mem_append_left _ hl
 
-theorem mem_tieLits_fail {t f sd pp zs1 : Nat} {cyc : List Nat} (h : 3 < (patCyc.getD pp []).length) :
+private theorem mem_tieLits_fail {t f sd pp zs1 : Nat} {cyc : List Nat} (h : 3 < (patCyc.getD pp []).length) :
     ((true, W.tfail t f sd cyc) : LitW) ∈ tieLits t f sd pp zs1 cyc := by
   unfold tieLits
   rw [ite_eq_left h]
@@ -150,7 +150,7 @@ theorem mem_tieLits_fail {t f sd pp zs1 : Nat} {cyc : List Nat} (h : 3 < (patCyc
 /-- **`tie_hfac`.**  Off `Z0`, all state literals false give the lex facings `LP3 (N.u, N.d, N.w)` of every facet at
 `u = wf`, `d = sigma dplus`, `w = tau N_t`: `t` by the tilt, a strict facet by `Fp`, the zero facet `zs` because it is
 antiparallel to `t` (T5) and has the opposite sign in the pattern. -/
-theorem tie_hfac {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hG : GeoOK (geoF F)) {t f sd pp zs1 : Nat}
+private theorem tie_hfac {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hG : GeoOK (geoF F)) {t f sd pp zs1 : Nat}
     (hp : tieParOK t f sd pp zs1) (hZ : ¬ Z0 (geoF F) t f)
     (hno : ∀ l ∈ tieCtxLits t f sd pp zs1, evalW (rhoW (geoF F)) l = false) (r : Fin 9) :
     (bits pp r = true → LP3 ⟪F.N r, wf (geoF F) t f⟫ ⟪F.N r, sdR sd • dplus (geoF F) t f⟫
@@ -245,7 +245,7 @@ theorem tie_hfac {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hG : GeoOK (geo
 /-! ### The rim at the tie leaf -/
 
 /-- If a matching alternation has the four lex inequalities, `tfail` is true (off `Z0`). -/
-theorem rhoW_tfail_of (g : Geo) {t f sd : Nat} {cyc : List Nat} (hZ : ¬ Z0 g t f) {a : Nat × Nat × Nat × Nat}
+private theorem rhoW_tfail_of (g : Geo) {t f sd : Nat} {cyc : List Nat} (hZ : ¬ Z0 g t f) {a : Nat × Nat × Nat × Nat}
     (ha : a ∈ alts cyc) {p1 p2 q1 q2 : Nat} (hm : Mt a p1 p2 q1 q2)
     (h11 : ¬ lexLtT g t f sd p1 q1) (h12 : ¬ lexLtT g t f sd p1 q2) (h21 : ¬ lexLtT g t f sd p2 q1)
     (h22 : ¬ lexLtT g t f sd p2 q2) : rhoW g (W.tfail t f sd cyc) = true := by
@@ -259,7 +259,7 @@ theorem rhoW_tfail_of (g : Geo) {t f sd : Nat} {cyc : List Nat} (hZ : ¬ Z0 g t 
 
 /-- **`robUniL_of_altT`**: `tfail` false and `AltCover2` give `RobUniL` of the depths `<x, wf>` along the cycle
 with the tie-break `<x, sigma dplus>`. -/
-theorem robUniL_of_altT {k : ℕ} [NeZero k] (g : Geo) {x : Fin 7 → ℝ³} (hx : ∀ i : Fin 7, g.x i.val = x i)
+private theorem robUniL_of_altT {k : ℕ} [NeZero k] (g : Geo) {x : Fin 7 → ℝ³} (hx : ∀ i : Fin 7, g.x i.val = x i)
     {t f sd : Nat} {c : ZMod k → Fin 7} {cyc : List Nat} (hA : AltCover2 c cyc) (hZ : ¬ Z0 g t f)
     (hf : rhoW g (W.tfail t f sd cyc) = false) :
     RobUniL (fun a : ZMod k => ⟪x (c a), wf g t f⟫) (fun a : ZMod k => ⟪x (c a), sdR sd • dplus g t f⟫) := by
@@ -289,7 +289,7 @@ theorem robUniL_of_altT {k : ℕ} [NeZero k] (g : Geo) {x : Fin 7 → ℝ³} (hx
 all context literals false (state of every facet and the guard `Z0`) give the cycle facts of the pattern's silhouette,
 `Z0` false (so `u = wf != 0`), and the lex facings `LP3` of every facet at `u = wf`, `d = sigma dplus`, `w = tau N_t`
 (the `hfac` of `s0x_lex2_rupert` and `split_lex2_rupert`). -/
-theorem tie_ctx {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hG : GeoOK (geoF F))
+private theorem tie_ctx {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hG : GeoOK (geoF F))
     {t f sd pp zs1 : Nat} (hp : tieParOK t f sd pp zs1)
     (hcyc : cycChk pp (patCyc.getD pp []) = true)
     (hno : ∀ l ∈ tieCtxLits t f sd pp zs1, evalW (rhoW (geoF F)) l = false) :
@@ -354,7 +354,7 @@ theorem tieOK_sound {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hx : Functio
 /-! ### Families 38 and 39: the defining rows of `ty` and `tfail` -/
 
 /-- Off `Z0`, the second literal of `ordD(p,q)` ("lex negative") is true exactly when `lexLtT p q`. -/
-theorem ordDW_neg_iff {g : Geo} {t f : Nat} (hv : g.dv f ≠ 0) (hZ : ¬ Z0 g t f) (sd : Nat) {p q : Nat}
+private theorem ordDW_neg_iff {g : Geo} {t f : Nat} (hv : g.dv f ≠ 0) (hZ : ¬ Z0 g t f) (sd : Nat) {p q : Nat}
     (hp : p < 7) (hq : q < 7) (hpq : p ≠ q) :
     evalW (rhoW g) (ordDW t f sd p q).2 = true ↔ lexLtT g t f sd p q := by
   have h := (ordDW_lex (t := t) hv sd hp hq hpq).2
@@ -396,7 +396,7 @@ which the coverage checks). -/
 def chk38 (t f sd p1 p2 q1 q2 : Nat) (cl : List LitW) : Bool :=
   decide (f < 21 ∧ altOK p1 p2 q1 q2) && anyCovW cl (tyRows t f sd p1 p2 q1 q2)
 
-theorem ty_row {g : Geo} (hG : GeoOK g) {t f sd p1 p2 q1 q2 p q : Nat} (hf : f < 21) (hp : p < 7) (hq : q < 7)
+private theorem ty_row {g : Geo} (hG : GeoOK g) {t f sd p1 p2 q1 q2 p q : Nat} (hf : f < 21) (hp : p < 7) (hq : q < 7)
     (hpq : p ≠ q) (hsem : rhoW g (W.ty t f sd p1 p2 q1 q2) = true → ¬ lexLtT g t f sd p q) :
     HoldsW (rhoW g) [(false, W.ty t f sd p1 p2 q1 q2), tyLit t f sd p q] := by
   cases hy : rhoW g (W.ty t f sd p1 p2 q1 q2)
@@ -447,7 +447,7 @@ def chk39 (t f sd : Nat) (c : List Nat) (cl : List LitW) : Bool :=
   decide (f < 21) && (alts c).all (fun a => decide (altOK a.1 a.2.1 a.2.2.1 a.2.2.2)) &&
     coversW cl (tfailRow t f sd c)
 
-theorem evalW_eq_ltrueW {g : Geo} {l : LitW} (h : (l == ltrueW) = true) : evalW (rhoW g) l = true := by
+private theorem evalW_eq_ltrueW {g : Geo} {l : LitW} (h : (l == ltrueW) = true) : evalW (rhoW g) l = true := by
   have : l = ltrueW := by simpa using h
   subst this; exact evalW_ltrueW g
 

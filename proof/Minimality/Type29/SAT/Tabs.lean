@@ -30,11 +30,11 @@ def triOf (a b c : Nat) : S3 := ((fastFind triTree a b c).map fun r => r.ent).ge
 /-- The normal table. -/
 def nlOf (a b c : Nat) : S3 := ((fastFind nlTree a b c).map fun r => r.ent (a, b, c)).getD zeroS
 
-theorem triOf_eq (a b c : Nat) :
+private theorem triOf_eq (a b c : Nat) :
     triOf a b c = ((triRoutes.find? fun r => r.1 == (a, b, c)).map fun r => r.2.ent).getD zeroS := by
   unfold triOf; rw [triTree_find, Option.map_map]; rfl
 
-theorem nlOf_eq (a b c : Nat) :
+private theorem nlOf_eq (a b c : Nat) :
     nlOf a b c = ((nlRoutes.find? fun r => r.1 == (a, b, c)).map fun r => r.2.ent r.1).getD zeroS := by
   unfold nlOf
   rw [nlTree_find]

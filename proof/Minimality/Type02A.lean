@@ -57,7 +57,7 @@ theorem robust5_A {p0 p1 p2 p3 p4 : ℝ} (h1 : p1 < p0) (h2 : p0 < p4) (h3 : p4 
 set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
 set_option maxHeartbeats 1000000 in
-theorem cyc_A0B5 (tp tm sp sm κp κm : ℝ) (htp : 0 < tp) (htp1 : tp < 1) (htm : 0 < tm) (htm1 : tm < 1)
+private theorem cyc_A0B5 (tp tm sp sm κp κm : ℝ) (htp : 0 < tp) (htp1 : tp < 1) (htm : 0 < tm) (htm1 : tm < 1)
     (hsp1 : sp < 1) (hsm1 : sm < 1) (hκp : 0 < κp) (hκm : 0 < κm)
     (hA : tp < sp) (hB : tm < sm) :
     ∀ i j : ZMod 4, j ≠ i → j ≠ i + 1 →
@@ -85,7 +85,7 @@ theorem cyc_A0B5 (tp tm sp sm κp κm : ℝ) (htp : 0 < tp) (htp1 : tp < 1) (htm
 set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
 set_option maxHeartbeats 1000000 in
-theorem rest_A0B5 (tp tm sp sm κp κm : ℝ) (htp : 0 < tp) (htp1 : tp < 1) (htm : 0 < tm) (htm1 : tm < 1)
+private theorem rest_A0B5 (tp tm sp sm κp κm : ℝ) (htp : 0 < tp) (htp1 : tp < 1) (htm : 0 < tm) (htm1 : tm < 1)
     (hsp : 0 < sp) (hsp1 : sp < 1) (hsm1 : sm < 1) (hκp : 0 < κp) (hκm : 0 < κm)
     (hA : tp < sp) (hB : tm < sm) (j' : Fin 7) (hw : j' = 1 ∨ j' = 4 ∨ j' = 6) :
     ∀ i : ZMod 4,
@@ -108,7 +108,7 @@ theorem rest_A0B5 (tp tm sp sm κp κm : ℝ) (htp : 0 < tp) (htp1 : tp < 1) (ht
 set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
 set_option maxHeartbeats 1000000 in
-theorem cyc_A1B5 (tp tm sp sm κp κm : ℝ) (htp : 0 < tp) (htp1 : tp < 1) (htm : 0 < tm) (htm1 : tm < 1)
+private theorem cyc_A1B5 (tp tm sp sm κp κm : ℝ) (htp : 0 < tp) (htp1 : tp < 1) (htm : 0 < tm) (htm1 : tm < 1)
     (hsp : 0 < sp) (hsp1 : sp < 1) (hsm1 : sm < 1) (hκp : 0 < κp) (hκm : 0 < κm)
     (hA : sp < tp) (hB : tm < sm) :
     ∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 →
@@ -136,7 +136,7 @@ theorem cyc_A1B5 (tp tm sp sm κp κm : ℝ) (htp : 0 < tp) (htp1 : tp < 1) (htm
 set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
 set_option maxHeartbeats 1000000 in
-theorem rest_A1B5 (tp tm sp sm κp κm : ℝ) (htp : 0 < tp) (htp1 : tp < 1) (htm : 0 < tm) (htm1 : tm < 1)
+private theorem rest_A1B5 (tp tm sp sm κp κm : ℝ) (htp : 0 < tp) (htp1 : tp < 1) (htm : 0 < tm) (htm1 : tm < 1)
     (hsp : 0 < sp) (hsp1 : sp < 1) (hsm1 : sm < 1) (hκp : 0 < κp) (hκm : 0 < κm)
     (hA : sp < tp) (hB : tm < sm) (j' : Fin 7) (hw : j' = 4 ∨ j' = 6) :
     ∀ i : ZMod 5,
@@ -159,7 +159,7 @@ theorem rest_A1B5 (tp tm sp sm κp κm : ℝ) (htp : 0 < tp) (htp1 : tp < 1) (ht
 set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
 set_option maxHeartbeats 1000000 in
-theorem cyc_A1B6 (tp tm sp sm κp κm : ℝ) (htp1 : tp < 1) (htm1 : tm < 1)
+private theorem cyc_A1B6 (tp tm sp sm κp κm : ℝ) (htp1 : tp < 1) (htm1 : tm < 1)
     (hsp : 0 < sp) (hsp1 : sp < 1) (hsm : 0 < sm) (hsm1 : sm < 1) (hκp : 0 < κp) (hκm : 0 < κm)
     (hA : sp < tp) (hB : sm < tm) :
     ∀ i j : ZMod 4, j ≠ i → j ≠ i + 1 →
@@ -187,7 +187,7 @@ theorem cyc_A1B6 (tp tm sp sm κp κm : ℝ) (htp1 : tp < 1) (htm1 : tm < 1)
 set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
 set_option maxHeartbeats 1000000 in
-theorem rest_A1B6 (tp tm sp sm κp κm : ℝ) (htp : 0 < tp) (htp1 : tp < 1) (htm : 0 < tm) (htm1 : tm < 1)
+private theorem rest_A1B6 (tp tm sp sm κp κm : ℝ) (htp : 0 < tp) (htp1 : tp < 1) (htm : 0 < tm) (htm1 : tm < 1)
     (hsp : 0 < sp) (hsp1 : sp < 1) (hsm : 0 < sm) (hsm1 : sm < 1) (hκp : 0 < κp) (hκm : 0 < κm)
     (hA : sp < tp) (hB : sm < tm) (j' : Fin 7) (hw : j' = 3 ∨ j' = 0 ∨ j' = 5) :
     ∀ i : ZMod 4,
@@ -211,12 +211,12 @@ theorem rest_A1B6 (tp tm sp sm κp κm : ℝ) (htp : 0 < tp) (htp1 : tp < 1) (ht
 
 /-! ### Depth cycles (pure real) -/
 
-theorem rob_A0B5 {α tp tm : ℝ} (hα : 0 < α) (htm : 0 < tm) (htm1 : tm < 1) :
+private theorem rob_A0B5 {α tp tm : ℝ} (hα : 0 < α) (htm : 0 < tm) (htm1 : tm < 1) :
     IsRobustUnimodal (quad (-(α * tm)) (-α) (-(α * tp)) 0) :=
   robust_quad_of_nws (Or.inr (Or.inl (by nlinarith [mul_pos hα htm])))
     (Or.inl (by nlinarith [mul_pos hα (sub_pos.2 htm1)]))
 
-theorem rob_A1B6 {γ sp sm : ℝ} (hγ : 0 < γ) (hsm : 0 < sm) (hsm1 : sm < 1) :
+private theorem rob_A1B6 {γ sp sm : ℝ} (hγ : 0 < γ) (hsm : 0 < sm) (hsm1 : sm < 1) :
     IsRobustUnimodal (quad (γ * sm) γ (γ * sp) 0) :=
   robust_quad_of_nws (Or.inl (by nlinarith [mul_pos hγ (sub_pos.2 hsm1)]))
     (Or.inr (Or.inl (by nlinarith [mul_pos hγ hsm])))

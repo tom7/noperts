@@ -44,7 +44,7 @@ private theorem ip3 (a b : ℝ³) : ⟪a, b⟫ = a 0 * b 0 + a 1 * b 1 + a 2 * b
   ring
 
 /-- Cauchy-Binet in `ℝ³`: `det E * det P = det [⟪p_i, e_j⟫]`. -/
-theorem det3_mul_det3_inner (p q r e0 e1 e2 : ℝ³) :
+private theorem det3_mul_det3_inner (p q r e0 e1 e2 : ℝ³) :
     det3 e0 e1 e2 * det3 p q r =
       ⟪p, e0⟫ * (⟪q, e1⟫ * ⟪r, e2⟫ - ⟪q, e2⟫ * ⟪r, e1⟫)
       - ⟪p, e1⟫ * (⟪q, e0⟫ * ⟪r, e2⟫ - ⟪q, e2⟫ * ⟪r, e0⟫)

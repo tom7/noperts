@@ -89,7 +89,7 @@ theorem vol3_mul_inner (N1 N2 N3 e1 e2 e3 : ℝ³) :
 
 /-- A face of `x` from a set of labels (`Face16`): two labels on different sides of it give
 different points. -/
-theorem Face16.mem_iff {x : Fin 7 → ℝ³} {S : Finset (Fin 7)} (F : Face16 x S) {i j : Fin 7}
+private theorem Face16.mem_iff {x : Fin 7 → ℝ³} {S : Finset (Fin 7)} (F : Face16 x S) {i j : Fin 7}
     (h : x i = x j) : i ∈ S ↔ j ∈ S := by
   constructor
   · intro hi; by_contra hj
@@ -176,10 +176,10 @@ theorem omega_prod_gt_one {a b c : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
 
 namespace Type24
 
-theorem f_eq_inner {x : Fin 7 → ℝ³} {S : Finset (Fin 7)} (F : Face16 x S) (i j : Fin 7) :
+private theorem f_eq_inner {x : Fin 7 → ℝ³} {S : Finset (Fin 7)} (F : Face16 x S) (i j : Fin 7) :
     ⟪F.N, x i - x j⟫ = F.f (x i) - F.f (x j) := (F.hN (x i) (x j)).symm
 
-theorem f_le {x : Fin 7 → ℝ³} {S : Finset (Fin 7)} (F : Face16 x S) (v : Fin 7) :
+private theorem f_le {x : Fin 7 → ℝ³} {S : Finset (Fin 7)} (F : Face16 x S) (v : Fin 7) :
     F.f (x v) ≤ 0 := by
   by_cases h : v ∈ S
   · exact (F.zero v h).le
@@ -216,7 +216,7 @@ theorem rep (v : Fin 7) : x v = x 1 + oblX0 x v • (x 0 - x 1) + oblX2 x v • 
   cramer_vec (x 1) (x 0) (x 2) (x 6) (x v) T.det_ne
 
 /-- A face functional in oblique coordinates. -/
-theorem eval {S : Finset (Fin 7)} (F : Face16 x S) (v : Fin 7) :
+private theorem eval {S : Finset (Fin 7)} (F : Face16 x S) (v : Fin 7) :
     F.f (x v) = F.f (x 1) + oblX0 x v * (F.f (x 0) - F.f (x 1)) +
       oblX2 x v * (F.f (x 2) - F.f (x 1)) + oblX6 x v * (F.f (x 6) - F.f (x 1)) := by
   conv_lhs => rw [T.rep v]
@@ -263,7 +263,7 @@ theorem eq5 : oblX0 x 5 + oblX2 x 5 - omega5 x * oblX6 x 5 = 1 := by
 
 /-- **The side face `236` in oblique coordinates**: its functional is
 `f(x 1) (1 − (X2 + X6 − ω3 X0))`. -/
-theorem side236 (v : Fin 7) :
+private theorem side236 (v : Fin 7) :
     T.t236.f (x v) = T.t236.f (x 1) * (1 - (oblX2 x v + oblX6 x v - omega3 x * oblX0 x v)) := by
   have e := T.eval T.t236 v
   have e3 := T.eval T.t236 3
@@ -297,7 +297,7 @@ theorem side046 (v : Fin 7) :
   rw [e]; linear_combination oblX2 x v * k'
 
 /-- The side face `025`: `f(x 1) (1 − (X0 + X2 − ω5 X6))`. -/
-theorem side025 (v : Fin 7) :
+private theorem side025 (v : Fin 7) :
     T.t025.f (x v) = T.t025.f (x 1) * (1 - (oblX0 x v + oblX2 x v - omega5 x * oblX6 x v)) := by
   have e := T.eval T.t025 v
   have e5 := T.eval T.t025 5

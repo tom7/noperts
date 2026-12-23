@@ -31,7 +31,7 @@ variable {x : Fin 7 → ℝ³}
 section Lin
 variable {α : Type*} [LinearOrder α]
 
-theorem five_A_lin (z : ZMod 5 → α) (h1 : z 1 < z 0) (h3 : z 3 < z 0) (h41 : z 1 < z 4) (h43 : z 3 < z 4) (h : z 2 < z 1 ∨ z 2 < z 3) :
+private theorem five_A_lin (z : ZMod 5 → α) (h1 : z 1 < z 0) (h3 : z 3 < z 0) (h41 : z 1 < z 4) (h43 : z 3 < z 4) (h : z 2 < z 1 ∨ z 2 < z 3) :
     Minimality.GenRev.RobUniO z := by
   intro B b c d hb hbc hcd hd
   have hB : B = 0 ∨ B = 1 ∨ B = 2 ∨ B = 3 ∨ B = 4 := by revert B; decide
@@ -62,7 +62,7 @@ theorem five_A_lin (z : ZMod 5 → α) (h1 : z 1 < z 0) (h3 : z 3 < z 0) (h41 : 
       show (4 : ZMod 5) + 4 = 3 from rfl] <;>
     (rintro ⟨q1, q2, q3, q4⟩; rcases h with h | h <;> order)
 
-theorem five_B_lin (z : ZMod 5 → α) (h01 : z 0 < z 1) (h41 : z 4 < z 1) (h43 : z 4 < z 3) (h12 : z 1 < z 2) :
+private theorem five_B_lin (z : ZMod 5 → α) (h01 : z 0 < z 1) (h41 : z 4 < z 1) (h43 : z 4 < z 3) (h12 : z 1 < z 2) :
     Minimality.GenRev.RobUniO z := by
   intro B b c d hb hbc hcd hd
   have hB : B = 0 ∨ B = 1 ∨ B = 2 ∨ B = 3 ∨ B = 4 := by revert B; decide
@@ -93,7 +93,7 @@ theorem five_B_lin (z : ZMod 5 → α) (h01 : z 0 < z 1) (h41 : z 4 < z 1) (h43 
       show (4 : ZMod 5) + 4 = 3 from rfl] <;>
     (rintro ⟨q1, q2, q3, q4⟩; order)
 
-theorem five_C1_lin (z : ZMod 5 → α) (h10 : z 1 < z 0) (h04 : z 0 < z 4) (h43 : z 4 < z 3) :
+private theorem five_C1_lin (z : ZMod 5 → α) (h10 : z 1 < z 0) (h04 : z 0 < z 4) (h43 : z 4 < z 3) :
     Minimality.GenRev.RobUniO z := by
   intro B b c d hb hbc hcd hd
   have hB : B = 0 ∨ B = 1 ∨ B = 2 ∨ B = 3 ∨ B = 4 := by revert B; decide
@@ -124,7 +124,7 @@ theorem five_C1_lin (z : ZMod 5 → α) (h10 : z 1 < z 0) (h04 : z 0 < z 4) (h43
       show (4 : ZMod 5) + 4 = 3 from rfl] <;>
     (rintro ⟨q1, q2, q3, q4⟩; order)
 
-theorem five_C2_lin (z : ZMod 5 → α) (h34 : z 3 < z 4) (h40 : z 4 < z 0) (h01 : z 0 < z 1) :
+private theorem five_C2_lin (z : ZMod 5 → α) (h34 : z 3 < z 4) (h40 : z 4 < z 0) (h01 : z 0 < z 1) :
     Minimality.GenRev.RobUniO z := by
   intro B b c d hb hbc hcd hd
   have hB : B = 0 ∨ B = 1 ∨ B = 2 ∨ B = 3 ∨ B = 4 := by revert B; decide
@@ -159,13 +159,13 @@ end Lin
 
 section Wrap
 open Minimality.GenRev
-theorem robUniLex_five_A (z : ZMod 5 → ℝ × ℝ × ℝ) (h1 : LexLt3 (z 1) (z 0)) (h3 : LexLt3 (z 3) (z 0))
+private theorem robUniLex_five_A (z : ZMod 5 → ℝ × ℝ × ℝ) (h1 : LexLt3 (z 1) (z 0)) (h3 : LexLt3 (z 3) (z 0))
     (h41 : LexLt3 (z 1) (z 4)) (h43 : LexLt3 (z 3) (z 4)) (h : LexLt3 (z 2) (z 1) ∨ LexLt3 (z 2) (z 3)) :
     RobUniLex z := by
   rw [robUniLex_iff_O]
   exact five_A_lin _ (lexLt3_toLex' h1) (lexLt3_toLex' h3) (lexLt3_toLex' h41) (lexLt3_toLex' h43)
     (h.imp lexLt3_toLex' lexLt3_toLex')
-theorem robUniLex_five_B (z : ZMod 5 → ℝ × ℝ × ℝ) (h01 : LexLt3 (z 0) (z 1))
+private theorem robUniLex_five_B (z : ZMod 5 → ℝ × ℝ × ℝ) (h01 : LexLt3 (z 0) (z 1))
     (h41 : LexLt3 (z 4) (z 1)) (h43 : LexLt3 (z 4) (z 3)) (h12 : LexLt3 (z 1) (z 2)) : RobUniLex z := by
   rw [robUniLex_iff_O]
   exact five_B_lin _ (lexLt3_toLex' h01) (lexLt3_toLex' h41) (lexLt3_toLex' h43)
@@ -174,7 +174,7 @@ theorem robUniLex_five_C1 (z : ZMod 5 → ℝ × ℝ × ℝ) (h10 : LexLt3 (z 1)
     (h43 : LexLt3 (z 4) (z 3)) : RobUniLex z := by
   rw [robUniLex_iff_O]
   exact five_C1_lin _ (lexLt3_toLex' h10) (lexLt3_toLex' h04) (lexLt3_toLex' h43)
-theorem robUniLex_five_C2 (z : ZMod 5 → ℝ × ℝ × ℝ) (h34 : LexLt3 (z 3) (z 4)) (h40 : LexLt3 (z 4) (z 0))
+private theorem robUniLex_five_C2 (z : ZMod 5 → ℝ × ℝ × ℝ) (h34 : LexLt3 (z 3) (z 4)) (h40 : LexLt3 (z 4) (z 0))
     (h01 : LexLt3 (z 0) (z 1)) : RobUniLex z := by
   rw [robUniLex_iff_O]
   exact five_C2_lin _ (lexLt3_toLex' h34) (lexLt3_toLex' h40) (lexLt3_toLex' h01)
@@ -183,12 +183,12 @@ end Wrap
 /-- Two-level lexicographic `<`. -/
 def Lt2 (b d b' d' : ℝ) : Prop := b < b' ∨ (b = b' ∧ d < d')
 
-theorem lex3_of_lt2 {b d b' d' : ℝ} (h : Lt2 b d b' d') (k l : ℝ) : LexLt3 (b, d, k) (b', d', l) := by
+private theorem lex3_of_lt2 {b d b' d' : ℝ} (h : Lt2 b d b' d') (k l : ℝ) : LexLt3 (b, d, k) (b', d', l) := by
   rcases h with h | ⟨h1, h2⟩
   · exact lex3_of_1 h
   · exact lex3_of_2 h1 h2
 
-theorem lt2_total {b d b' d' : ℝ} (hne : ¬ (b = b' ∧ d = d')) : Lt2 b d b' d' ∨ Lt2 b' d' b d := by
+private theorem lt2_total {b d b' d' : ℝ} (hne : ¬ (b = b' ∧ d = d')) : Lt2 b d b' d' ∨ Lt2 b' d' b d := by
   rcases lt_trichotomy b b' with h | h | h
   · exact Or.inl (Or.inl h)
   · subst h
@@ -346,7 +346,7 @@ theorem adjJ0b_core (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hNT : ¬ J0TiltOK F (x
 
 /-- **J0b residue after the tilt, `S2adj` leftover discharged**: `LexAny`, the right-angle `64` tie `J64RA64w`
 (antecedent of `J64IL F`), or the right-angle `52` tie `J64RA52` (antecedent of `J64IL (sym24 F)`). -/
-theorem s2adj_resJ0bU {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hU : ResJ0bU F s)
+private theorem s2adj_resJ0bU {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hU : ResJ0bU F s)
     (hA : Q45S2AdjJ0 x (x 3 - x 4) (x 4 - x 0))
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t)
     (h4a : 1 ≤ oblX0 x 4) (h5a : 1 ≤ oblX0 x 5)
@@ -362,7 +362,7 @@ theorem s2adj_resJ0bU {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hU : ResJ0bU F s)
   obtain ⟨⟨⟨hk, hs1, hin, hloc⟩, hleft⟩, hNT⟩ := hU
   exact adjJ0b_core F hNT hJ hdec hs1 ht (adj_cases hA)
 
-theorem s2adj_resJ0bF {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : ResJ0bF F s)
+private theorem s2adj_resJ0bF {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : ResJ0bF F s)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t)
     (h4a : 1 ≤ oblX0 x 4) (h5a : 1 ≤ oblX0 x 5) (hω : 0 < omega3 x)
     (b1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0)
@@ -375,7 +375,7 @@ theorem s2adj_resJ0bF {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : ResJ0bF F s)
   · exact Or.inl hL
 
 /-- **J0d, the `pi24` mirror**: `LexAny`, `J64RA64w x` or `J64RA52 x`. -/
-theorem s2adj_resJ0dU {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hU : ResJ0dU F t)
+private theorem s2adj_resJ0dU {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hU : ResJ0dU F t)
     (hA : Q45S2AdjJ0 x (x 3 - x 5) (x 5 - x 0))
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s)
     (h4a : 1 ≤ oblX0 x 4) (h5a : 1 ≤ oblX0 x 5)
@@ -412,7 +412,7 @@ theorem s2adj_resJ0dU {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hU : ResJ0dU F t)
   · exact Or.inr ((J64RA52_iff x).2 h)
   · exact Or.inl h
 
-theorem s2adj_resJ0dF {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : ResJ0dF F t)
+private theorem s2adj_resJ0dF {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : ResJ0dF F t)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s)
     (h4a : 1 ≤ oblX0 x 4) (h5a : 1 ≤ oblX0 x 5) (hω : 0 < omega3 x)
     (b1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0)

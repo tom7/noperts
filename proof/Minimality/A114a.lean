@@ -13,7 +13,7 @@ section Scalars
 variable {p m h κ u v R lam θ d0 Q B0 v0 R0 P U V D4 D5 : ℝ}
 
 /-- (9) of A114 2a: `θ η H0 n <= (η - H0) Q` with `H0 = u - p`, `n = m - κ`. -/
-theorem sc9 (hp : 0 < p) (hθ0 : 0 < θ) (hθ1 : θ < 1)
+private theorem sc9 (hp : 0 < p) (hθ0 : 0 < θ) (hθ1 : θ < 1)
     (hl1 : lam < 1) (hR : 0 ≤ R)
     (hH0 : 0 < u - p)
     (eP : P = R0 + θ * (1 - θ)) (eQ : Q = p * d0 * P) (eB0 : B0 = v * (1 - θ) + κ) (eR : R = v + κ)

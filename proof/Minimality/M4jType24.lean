@@ -27,7 +27,7 @@ noncomputable def crL (x : Fin 7 → ℝ³) (_p q r s : Fin 7) : ℝ :=
 noncomputable def crM (x : Fin 7 → ℝ³) (p q _r s : Fin 7) : ℝ :=
   -((oblX0 x p - oblX0 x q) * (oblX6 x s - oblX6 x q) - (oblX6 x p - oblX6 x q) * (oblX0 x s - oblX0 x q))
 
-theorem cr_planar (x : Fin 7 → ℝ³) {p q r s : Fin 7} (hD : crD x p q r s ≠ 0) :
+private theorem cr_planar (x : Fin 7 → ℝ³) {p q r s : Fin 7} (hD : crD x p q r s ≠ 0) :
     crL x p q r s / crD x p q r s * oblX0 x p + (1 - crL x p q r s / crD x p q r s) * oblX0 x q =
       crM x p q r s / crD x p q r s * oblX0 x r + (1 - crM x p q r s / crD x p q r s) * oblX0 x s ∧
     crL x p q r s / crD x p q r s * oblX6 x p + (1 - crL x p q r s / crD x p q r s) * oblX6 x q =
@@ -44,7 +44,7 @@ theorem cr_planar (x : Fin 7 → ℝ³) {p q r s : Fin 7} (hD : crD x p q r s �
   · field_simp; linear_combination i2
 
 /-- A front pair from planar crossing parameters in `[0,1]` and a positive height. -/
-theorem front_gen {x : Fin 7 → ℝ³} (T : Type24 x) {p q r s : Fin 7} (hD : crD x p q r s ≠ 0)
+private theorem front_gen {x : Fin 7 → ℝ³} (T : Type24 x) {p q r s : Fin 7} (hD : crD x p q r s ≠ 0)
     (hl0 : 0 ≤ crL x p q r s / crD x p q r s) (hl1 : crL x p q r s / crD x p q r s ≤ 1)
     (hm0 : 0 ≤ crM x p q r s / crD x p q r s) (hm1 : crM x p q r s / crD x p q r s ≤ 1)
     (he : 0 < crL x p q r s / crD x p q r s * oblX2 x p +
@@ -69,7 +69,7 @@ theorem front_gen {x : Fin 7 → ℝ³} (T : Type24 x) {p q r s : Fin 7} (hD : c
   linear_combination (x 0 i - x 1 i) * ha + (x 6 i - x 1 i) * hc
 
 /-- Front pair `p q` over a back pair `r s` lying on a down-facing facet `t`. -/
-theorem front_dn {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {p q r s : Fin 7} {t : Fin 9}
+private theorem front_dn {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {p q r s : Fin 7} {t : Fin 9}
     (hD : crD x p q r s ≠ 0)
     (hl0 : 0 ≤ crL x p q r s / crD x p q r s) (hl1 : crL x p q r s / crD x p q r s ≤ 1)
     (hm0 : 0 ≤ crM x p q r s / crD x p q r s) (hm1 : crM x p q r s / crD x p q r s ≤ 1)
@@ -98,7 +98,7 @@ theorem front_dn {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {p q r s : Fin 7
   linarith only [mul_nonneg_of_nonpos_of_nonpos hB.le hcon, key, hneg]
 
 /-- Front pair `p q` lying on an up-facing facet `t`, over a pair `r s`. -/
-theorem front_up {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {p q r s : Fin 7} {t : Fin 9}
+private theorem front_up {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {p q r s : Fin 7} {t : Fin 9}
     (hD : crD x p q r s ≠ 0)
     (hl0 : 0 ≤ crL x p q r s / crD x p q r s) (hl1 : crL x p q r s / crD x p q r s ≤ 1)
     (hm0 : 0 ≤ crM x p q r s / crD x p q r s) (hm1 : crM x p q r s / crD x p q r s ≤ 1)
@@ -126,7 +126,7 @@ theorem front_up {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {p q r s : Fin 7
   linarith only [mul_nonneg hB.le (neg_nonneg.2 hcon), key, hneg]
 
 /-- Silhouette edge `u v` (up facet `U`, down facet `D`): every vertex `w` is on the same side. -/
-theorem edge_orient {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {U D : Fin 9} {u v w w1 : Fin 7}
+private theorem edge_orient {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {U D : Fin 9} {u v w w1 : Fin 7}
     (hU : 0 < F.f U (x 2) - F.f U (x 1)) (hD : F.f D (x 2) - F.f D (x 1) < 0)
     (huU : F.f U (x u) = 0) (huD : F.f D (x u) = 0) (hvU : F.f U (x v) = 0) (hvD : F.f D (x v) = 0)
     (hw : F.f U (x w) < 0 ∨ F.f D (x w) < 0) (hw1 : F.f U (x w1) < 0 ∨ F.f D (x w1) < 0)
@@ -509,7 +509,7 @@ private theorem cN6_inj : Function.Injective cN6 := by decide
 private theorem cN6_cyc : S0xCycUD s0x_S24 cN6 {0, 2, 5, 6, 7, 8} {1, 3, 4} := by decide
 
 /-- The leaf: 6-rim `1 0 5 3 4 6` at `(eb, -ea - ec, ea)`. -/
-theorem lexAny_neg6_leaf {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+private theorem lexAny_neg6_leaf {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hdet : Split.det3 (x 2 - x 1) (-(x 0 - x 1) - (x 6 - x 1)) (x 0 - x 1) ≠ 0)
     (hN0 : ⟪F.N 0, x 2 - x 1⟫ = 0) (hN0d : 0 < ⟪F.N 0, -(x 0 - x 1) - (x 6 - x 1)⟫)
     (hN5 : ⟪F.N 5, x 2 - x 1⟫ = 0) (hN5d : 0 < ⟪F.N 5, -(x 0 - x 1) - (x 6 - x 1)⟫)
@@ -588,7 +588,7 @@ theorem lexAny_neg6_leaf {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
       f36_54 (lexClause_of_z m2345)
 
 /-- Depth facts of the six vertices at `eb` and Lemma M: the bundle used by the 14 not-`M` clauses. -/
-theorem neg6_depth {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+private theorem neg6_depth {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hab : 0 < ⟪x 0 - x 1, x 2 - x 1⟫) (hbc : ⟪x 2 - x 1, x 6 - x 1⟫ ≤ 0) :
     (¬ (max (z x (x 2 - x 1) 0) (z x (x 2 - x 1) 3) ≤ min (z x (x 2 - x 1) 1) (z x (x 2 - x 1) 5))) ∧
     (¬ (max (z x (x 2 - x 1) 0) (z x (x 2 - x 1) 4) ≤ min (z x (x 2 - x 1) 1) (z x (x 2 - x 1) 5))) ∧

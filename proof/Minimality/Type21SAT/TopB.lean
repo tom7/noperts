@@ -25,7 +25,7 @@ open Minimality.H29.SAT
 variable {x : Fin 7 → ℝ³}
 
 /-- The four units are true when `D ∥ H`: the atoms `<N_D, x2 - x3>`, `<N_D, x2 - x5>` vanish. -/
-theorem units_hold (F : S0xFac 8 S21 x) (hpar : ∃ r : ℝ, F.N 3 = r • F.N 7) :
+private theorem units_hold (F : S0xFac 8 S21 x) (hpar : ∃ r : ℝ, F.N 3 = r • F.N 7) :
     ∀ s ∈ unitsB, Holds (rho (geoF F)) s := by
   obtain ⟨r, hr⟩ := hpar
   have eN3 : (geoF F).N 3 = F.N 3 := geoF_N F 3
@@ -55,7 +55,7 @@ def CoreUnsatB : Prop :=
   ∀ ρ : Nat → Bool, ¬ ∀ ch ∈ rowsB, ∀ n ∈ ch, ∃ c ∈ (decRow n).2.2, ((c % 2 == 0) == ρ (c / 2)) = true
 
 /-- Every row of core B passes the kernel checks. -/
-theorem rowsB_ok : ∀ ch ∈ rowsB, ∀ n ∈ ch, rowDB n = true := by
+private theorem rowsB_ok : ∀ ch ∈ rowsB, ∀ n ∈ ch, rowDB n = true := by
   intro ch hch n hn
   simp only [rowsB, List.mem_cons, List.not_mem_nil, or_false] at hch
   rcases hch with rfl | rfl | rfl | rfl | rfl | rfl | rfl
@@ -68,7 +68,7 @@ theorem rowsB_ok : ∀ ch ∈ rowsB, ∀ n ∈ ch, rowDB n = true := by
   · exact List.all_eq_true.mp bchunk6 n hn
 
 /-- **Every row of core B is true of the real data** of a non-Rupert type 21 shape with `D ∥ H`. -/
-theorem rowsB_holds (F : S0xFac 8 S21 x) (hG : GeoOK (geoF F)) (hNR : ¬ IsRupert (univ.image x))
+private theorem rowsB_holds (F : S0xFac 8 S21 x) (hG : GeoOK (geoF F)) (hNR : ¬ IsRupert (univ.image x))
     (hpar : ∃ r : ℝ, F.N 3 = r • F.N 7) :
     ∀ ch ∈ rowsB, ∀ n ∈ ch, Holds (rho (geoF F)) ((decRow n).2.2.map litOfB) := by
   intro ch hch n hn
@@ -99,7 +99,7 @@ theorem rowsB_holds (F : S0xFac 8 S21 x) (hG : GeoOK (geoF F)) (hNR : ¬ IsRuper
   · exact lexDefOK_sound _ hG h
 
 /-- A clause that holds under `rho` gives the numbered-clause condition for the assignment `i -> rho (name i)`. -/
-theorem code_of_holdsB (g : Geo) (n : Nat) (h : Holds (rho g) ((decRow n).2.2.map litOfB)) :
+private theorem code_of_holdsB (g : Geo) (n : Nat) (h : Holds (rho g) ((decRow n).2.2.map litOfB)) :
     ∃ c ∈ (decRow n).2.2, ((c % 2 == 0) == evalL (rho g) (nmB (c / 2))) = true := by
   obtain ⟨l, hl, hev⟩ := h
   obtain ⟨c, hc, rfl⟩ := List.mem_map.mp hl
@@ -115,7 +115,7 @@ theorem code_of_holdsB (g : Geo) (n : Nat) (h : Holds (rho g) ((decRow n).2.2.ma
 
 /-- **Top theorem for core B.**  If the numbered clauses of core B are unsatisfiable, every type 21 shape of the
 chirality of `S0` with `D ∥ H` (`N_D` a multiple of `N_H`) is Rupert. -/
-theorem caseB_of_unsat (hB : CoreUnsatB) (F : S0xFac 8 S21 x)
+private theorem caseB_of_unsat (hB : CoreUnsatB) (F : S0xFac 8 S21 x)
     (hchir : 0 < det3 (x 0 - x 2) (x 3 - x 2) (x 6 - x 2))
     (hpar : ∃ r : ℝ, F.N 3 = r • F.N 7) : IsRupert (univ.image x) := by
   by_contra hNR

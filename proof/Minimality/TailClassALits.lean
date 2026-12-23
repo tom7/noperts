@@ -37,7 +37,7 @@ macro "chkA" : tactic => `(tactic| (
     H.hY0, H.hY1, H.hY2, H.hY6, e30, e31, e32]
   ring))
 
-theorem wdg_pos {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hq1 : 1 < Y 3 1) :
+private theorem wdg_pos {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hq1 : 1 < Y 3 1) :
     0 < WDG Y := by
   obtain ⟨e30, e31, e32⟩ := e3_of H
   have c3 : cK Y 3 < 0 := H.c3
@@ -81,7 +81,7 @@ theorem hOm1_of {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hq1
   rw [key]
   nlinarith [mul_nonneg hL f1.le, mul_pos (mul_pos a1 d5) (sub_pos.2 hq1)]
 
-theorem xc_pos' {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hq1 : 1 < Y 3 1)
+private theorem xc_pos' {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hq1 : 1 < Y 3 1)
     (hr1 : Y 3 2 < 1) : 0 < Xc Y := Xc_pos H hq1 hr1 (wdg_pos H hq1)
 
 theorem hDel_of {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hq1 : 1 < Y 3 1)
@@ -146,7 +146,7 @@ theorem pA0_of {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
   have key : cr36 (Y 3 - Y 6) (Y 4 - Y 3) (Y 2 - Y 3) = dD Y 4 := by chkA
   rw [key]; exact d4
 
-theorem pAj0_of {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr1 : Y 3 2 < 1)
+private theorem pAj0_of {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr1 : Y 3 2 < 1)
     (hnD : Y 4 0 * (1 - Y 3 2) - Y 3 0 * (1 - Y 4 2) < 0) :
     cr36 (Y 3 - Y 6) (Y 4 - Y 3) (Y 0 - Y 2) < 0 := by
   obtain ⟨e30, e31, e32⟩ := e3_of H
@@ -172,7 +172,7 @@ theorem pB0_of {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     ring
   rw [key]; nlinarith [mul_pos H.ht a2]
 
-theorem pBj1_of {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hA4 : 1 < Y 4 0 + Y 4 2)
+private theorem pBj1_of {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hA4 : 1 < Y 4 0 + Y 4 2)
     (hr1 : Y 3 2 < 1) (hnD : Y 4 0 * (1 - Y 3 2) - Y 3 0 * (1 - Y 4 2) < 0) :
     cr36 (Y 3 - Y 6) (Y 0 - Y 4) (Y 1 - Y 2) < 0 := by
   obtain ⟨e30, e31, e32⟩ := e3_of H
@@ -194,7 +194,7 @@ theorem pBj3_of {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hq1
   have key : cr36 (Y 3 - Y 6) (Y 0 - Y 4) (Y 3 - Y 2) = -(dD Y 0 - dD Y 4) := by chkA
   rw [key]; linarith [k4_pos H hq1 hL]
 
-theorem classALits_of {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
+private theorem classALits_of {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (C : TailCtx x F s t) (hA : ClassA x F) (hL : 0 ≤ LamD (Yf x)) : ClassALits (Yf x) := by
   have H : Facts (Yf x) s t := C.facts
   have hr1 : Yf x 3 2 < 1 := (facA_iff F).1 hA.facing0

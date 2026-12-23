@@ -65,7 +65,7 @@ variable {g i j k y p q r d e f s t a b c m h U V δ μ u0 v0 : ℝ}
   (S : Sc120 g i j k y p q r d e f s t a b c m h U V δ μ u0 v0)
 include S
 
-theorem basic : 0 < g ∧ 0 < y ∧ 0 < k ∧ 0 < d + e + f - 1 ∧ 0 < q + r - 1 ∧ 0 < δ ∧ 0 < v0 ∧ 0 ≤ u0 ∧
+private theorem basic : 0 < g ∧ 0 < y ∧ 0 < k ∧ 0 < d + e + f - 1 ∧ 0 < q + r - 1 ∧ 0 < δ ∧ 0 < v0 ∧ 0 ≤ u0 ∧
     g * u0 - j * v0 = i ∧ y * v0 - j * u0 = k ∧ 0 ≤ μ := by
   have hi := S.hi; have hj := S.hj; have hW := S.hW; have hY2 := S.hY2; have hΔ := S.hΔ
   have hg : 0 < g := by linarith [sq_nonneg i]
@@ -92,7 +92,7 @@ theorem basic : 0 < g ∧ 0 < y ∧ 0 < k ∧ 0 < d + e + f - 1 ∧ 0 < q + r - 
     exact nonneg_of_mul_nonneg_left this hW
 
 /-- (T2) `δ < h` (the second foot sign) -/
-theorem delta_lt_h : δ < h := by
+private theorem delta_lt_h : δ < h := by
   obtain ⟨hg, hy, hk, hD, hK, hδ0, -⟩ := basic S
   have h1 := S.h5b
   have h2 := S.hδ
@@ -102,7 +102,7 @@ theorem delta_lt_h : δ < h := by
   exact lt_of_mul_lt_mul_right this hD.le
 
 /-- `p i < K`, `0 < q - p i` -/
-theorem pi_lt : p * i < q + r - 1 ∧ 0 < q - p * i := by
+private theorem pi_lt : p * i < q + r - 1 ∧ 0 < q - p * i := by
   obtain ⟨hg, hy, hk, hD, hK, hδ0, -⟩ := basic S
   have hi := S.hi
   have hW := S.hW
@@ -113,7 +113,7 @@ theorem pi_lt : p * i < q + r - 1 ∧ 0 < q - p * i := by
   exact ⟨h2, by linarith [S.hr1]⟩
 
 /-- (T1) `b0 μ ≥ (p+q) k` -/
-theorem b0mu : (p + q) * k ≤ (q - p * i) * μ := by
+private theorem b0mu : (p + q) * k ≤ (q - p * i) * μ := by
   obtain ⟨hg, hy, hk, hD, hK, hδ0, -⟩ := basic S
   obtain ⟨-, hb0⟩ := pi_lt S
   have hi := S.hi; have hW := S.hW; have hj := S.hj
@@ -127,7 +127,7 @@ theorem b0mu : (p + q) * k ≤ (q - p * i) * μ := by
   exact le_of_mul_le_mul_left h2 hW
 
 /-- (T3) strengthened `shape_103e` -/
-theorem shape120 : (p + h) * μ * r + h * (1 - q) < p * (p + m + h - 1) := by
+private theorem shape120 : (p + h) * μ * r + h * (1 - q) < p * (p + m + h - 1) := by
   obtain ⟨hg, hy, hk, hD, hK, hδ0, hv, hu, -, -, hμ0⟩ := basic S
   have hp := S.hp0; have hr1 := S.hr1; have hq1 := S.hq1; have hs := S.hs; have ht := S.ht
   have hb := S.hb; have hc := S.hc; have hf := S.hf0; have ha := S.ha; have hm := S.hm
@@ -167,7 +167,7 @@ theorem shape120 : (p + h) * μ * r + h * (1 - q) < p * (p + m + h - 1) := by
       (p + m) * (u0 + v0) * (q - s * b) := by rw [hq']; ring
   linarith [E, t1, t3, t4, t5', id]
 
-theorem n_gt_one : 1 < p + (q + r - 1) ∧ r * μ < p + (q + r - 1) - 1 := by
+private theorem n_gt_one : 1 < p + (q + r - 1) ∧ r * μ < p + (q + r - 1) - 1 := by
   obtain ⟨hg, hy, hk, hD, hK, hδ0, hv, hu, -, -, hμ0⟩ := basic S
   have hsh := shape120 S
   have hh := S.hh; have hp := S.hp0; have hmh := S.hmh
@@ -188,7 +188,7 @@ theorem n_gt_one : 1 < p + (q + r - 1) ∧ r * μ < p + (q + r - 1) - 1 := by
   exact lt_of_mul_lt_mul_left this hp.le
 
 /-- (5) and `n c0 < n - 1`, `0 < c0 < 1` -/
-theorem c0_facts (c0 : ℝ) (hc0 : c0 * (q - p * i) = r * k) :
+private theorem c0_facts (c0 : ℝ) (hc0 : c0 * (q - p * i) = r * k) :
     0 < c0 ∧ c0 < 1 ∧ (p + δ) * ((p + (q + r - 1)) * c0 + (1 - q)) < p ^ 2 ∧
       (p + (q + r - 1)) * c0 < p + (q + r - 1) - 1 := by
   obtain ⟨hg, hy, hk, hD, hK, hδ0, hv, hu, -, -, hμ0⟩ := basic S
@@ -228,7 +228,7 @@ theorem c0_facts (c0 : ℝ) (hc0 : c0 * (q - p * i) = r * k) :
     nlinarith
   · linarith [mul_nonneg hp.le (sub_nonneg.2 hr1.le), mul_nonneg hδ0.le (sub_nonneg.2 hq1), mul_pos hp hp]
 
-theorem zF (F z w : ℝ) (hF : F * e = f) (hz : z * f = 1 - d) (hw : w * e = 1 - d) :
+private theorem zF (F z w : ℝ) (hF : F * e = f) (hz : z * f = 1 - d) (hw : w * e = 1 - d) :
     0 < F ∧ 0 < z ∧ z < 1 ∧ 0 < w ∧ w = F * z := by
   obtain ⟨hg, hy, hk, hD, hK, hδ0, hv, hu, -⟩ := basic S
   have he := S.he0; have hf := S.hf0; have hd1 := S.hd1
@@ -249,7 +249,7 @@ theorem zF (F z w : ℝ) (hF : F * e = f) (hz : z * f = 1 - d) (hw : w * e = 1 -
     linear_combination hw - hz - z * hF
   exact ⟨hF0, hz0, hz1, hw0, hwz⟩
 
-theorem shape4 (F z w : ℝ) (hF : F * e = f) (hz : z * f = 1 - d) (hw : w * e = 1 - d) :
+private theorem shape4 (F z w : ℝ) (hF : F * e = f) (hz : z * f = 1 - d) (hw : w * e = 1 - d) :
     p * (1 + i + F) < (q + r - 1) * (1 - w) ∧ δ * (1 + (F - w)) = (p + (q + r - 1)) * F ∧
       (1 + i) ^ 2 < (g + i) * (1 + (F - w)) := by
   obtain ⟨hF0, hz0, hz1, hw0, hwz⟩ := zF S F z w hF hz hw
@@ -292,7 +292,7 @@ theorem shape4 (F z w : ℝ) (hF : F * e = f) (hz : z * f = 1 - d) (hw : w * e =
   rw [hX] at h3 hδX
   linarith
 
-theorem pK (F z w : ℝ) (hF : F * e = f) (hz : z * f = 1 - d) (hw : w * e = 1 - d) :
+private theorem pK (F z w : ℝ) (hF : F * e = f) (hz : z * f = 1 - d) (hw : w * e = 1 - d) :
     p < q + r - 1 := by
   obtain ⟨h4, -⟩ := shape4 S F z w hF hz hw
   obtain ⟨hF0, hz0, hz1, hw0, hwz⟩ := zF S F z w hF hz hw
@@ -300,7 +300,7 @@ theorem pK (F z w : ℝ) (hF : F * e = f) (hz : z * f = 1 - d) (hw : w * e = 1 -
   linarith [mul_nonneg S.hp0.le S.hi, mul_pos S.hp0 hF0, mul_pos (by linarith [S.hmh, S.hm, S.hh] : (0:ℝ) < q + r - 1) hw0]
 
 set_option maxHeartbeats 4000000 in
-theorem Zgt (F z w : ℝ) (hF : F * e = f) (hz : z * f = 1 - d) (hw : w * e = 1 - d) :
+private theorem Zgt (F z w : ℝ) (hF : F * e = f) (hz : z * f = 1 - d) (hw : w * e = 1 - d) :
     q < r * y - p * g + (1 - q) * (k - i) + (r - p) * j := by
   obtain ⟨hF0, hz0, hz1, hw0, hwz⟩ := zF S F z w hF hz hw
   obtain ⟨h4, hδX, hg1⟩ := shape4 S F z w hF hz hw
@@ -380,7 +380,7 @@ theorem Zgt (F z w : ℝ) (hF : F * e = f) (hz : z * f = 1 - d) (hw : w * e = 1 
     linarith only [s4, hfin]
   exact sub_pos.1 (pos_of_mul_pos_right hpos (sub_nonneg.2 hr1.le))
 
-theorem wZ (F z w : ℝ) (hF : F * e = f) (hz : z * f = 1 - d) (hw : w * e = 1 - d) :
+private theorem wZ (F z w : ℝ) (hF : F * e = f) (hz : z * f = 1 - d) (hw : w * e = 1 - d) :
     w * (r * y - p * g + (1 - q) * (k - i) + (r - p) * j) ≤ 1 - q := by
   obtain ⟨hF0, hz0, hz1, hw0, hwz⟩ := zF S F z w hF hz hw
   obtain ⟨hg, hy, hk, hD, hK, hδ0, hv, hu, hu', hy', hμ0⟩ := basic S
@@ -406,7 +406,7 @@ theorem wZ (F z w : ℝ) (hF : F * e = f) (hz : z * f = 1 - d) (hw : w * e = 1 -
   have : e * (w * Z) ≤ e * (1 - q) := by linarith
   exact le_of_mul_le_mul_left this he
 
-theorem wbound (F z w : ℝ) (hF : F * e = f) (hz : z * f = 1 - d) (hw : w * e = 1 - d) :
+private theorem wbound (F z w : ℝ) (hF : F * e = f) (hz : z * f = 1 - d) (hw : w * e = 1 - d) :
     q * (F * z) ≤ 1 - q := by
   obtain ⟨hF0, hz0, hz1, hw0, hwz⟩ := zF S F z w hF hz hw
   have h := wZ S F z w hF hz hw
@@ -414,7 +414,7 @@ theorem wbound (F z w : ℝ) (hF : F * e = f) (hz : z * f = 1 - d) (hw : w * e =
   rw [← hwz]
   linarith [mul_le_mul_of_nonneg_left hZ.le hw0.le]
 
-theorem nuX (F w X : ℝ) (hF : F * e = f) (hw : w * e = 1 - d) (hX : X = F - w) :
+private theorem nuX (F w X : ℝ) (hF : F * e = f) (hw : w * e = 1 - d) (hX : X = F - w) :
     u0 + v0 ≤ X := by
   have he := S.he0
   have hnu : e * (u0 + v0) ≤ e * X := by
@@ -423,7 +423,7 @@ theorem nuX (F w X : ℝ) (hF : F * e = f) (hw : w * e = 1 - d) (hX : X = F - w)
     linarith
   exact le_of_mul_le_mul_left hnu he
 
-theorem alpha_rel (F z u : ℝ) (hF : F * e = f) (hz : z * f = 1 - d) (hu : u * (d + e + f - 1) = f) :
+private theorem alpha_rel (F z u : ℝ) (hF : F * e = f) (hz : z * f = 1 - d) (hu : u * (d + e + f - 1) = f) :
     F * (1 - u * (1 - z)) = u ∧ (1 - u * (1 - z)) * (d + e + f - 1) = e := by
   obtain ⟨hg, hy, hk, hD, hK, hδ0, -⟩ := basic S
   have hαD : (1 - u * (1 - z)) * (d + e + f - 1) = e := by
@@ -432,12 +432,12 @@ theorem alpha_rel (F z u : ℝ) (hF : F * e = f) (hz : z * f = 1 - d) (hu : u * 
   apply mul_right_cancel₀ hD.ne'
   linear_combination F * hαD + hF - hu
 
-theorem delta_eq (u : ℝ) (hu : u * (d + e + f - 1) = f) : δ = (p + (q + r - 1)) * u := by
+private theorem delta_eq (u : ℝ) (hu : u * (d + e + f - 1) = f) : δ = (p + (q + r - 1)) * u := by
   obtain ⟨hg, hy, hk, hD, hK, hδ0, -⟩ := basic S
   apply mul_right_cancel₀ hD.ne'
   linear_combination S.hδ - (p + (q + r - 1)) * hu
 
-theorem delta_lt_r : δ < r := by
+private theorem delta_lt_r : δ < r := by
   have := delta_lt_h S
   have := S.hmh; have := S.hm; have := S.hq1
   linarith
@@ -495,7 +495,7 @@ theorem hPalpha (F z w u c0 : ℝ) (hF : F * e = f) (hz : z * f = 1 - d) (hw : w
   linarith
 
 set_option maxHeartbeats 4000000 in
-theorem h13 (F z w c0 : ℝ) (hF : F * e = f) (hz : z * f = 1 - d) (hw : w * e = 1 - d)
+private theorem h13 (F z w c0 : ℝ) (hF : F * e = f) (hz : z * f = 1 - d) (hw : w * e = 1 - d)
     (hc0 : c0 * (q - p * i) = r * k) :
     δ * (1 - z) < p * z → q * c0 * z ≤ (1 - z) * ((1 - q) + q * (F * z)) := by
   intro H12
@@ -602,7 +602,7 @@ theorem h13 (F z w c0 : ℝ) (hF : F * e = f) (hz : z * f = 1 - d) (hw : w * e =
   have s8 : F * (q * c0 * z) ≤ F * ((1 - z) * ((1 - q) + q * (F * z))) := by linarith [s7]
   exact le_of_mul_le_mul_left s8 hF0
 
-theorem ineq10_scalar (F z w u c0 : ℝ) (hF : F * e = f) (hz : z * f = 1 - d) (hw : w * e = 1 - d)
+private theorem ineq10_scalar (F z w u c0 : ℝ) (hF : F * e = f) (hz : z * f = 1 - d) (hw : w * e = 1 - d)
     (hu : u * (d + e + f - 1) = f) (hc0 : c0 * (q - p * i) = r * k) :
     (q - (1 - c0) * ((1 - r) + δ)) * (r - q * F) * (1 + u * z) < q * (r - δ) := by
   obtain ⟨hc00, hc01, h5, -⟩ := c0_facts S c0 hc0

@@ -32,7 +32,7 @@ structure Coord (x : Fin 7 → ℝ³) (B A s t : ℝ) : Prop where
   h4 : x 4 - x 0 = B • (x 3 - x 2) - A • (x 0 - x 6)
   h3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)
 
-theorem Coord.key {x : Fin 7 → ℝ³} {B A s t : ℝ} (C : Coord x B A s t) (i : Fin 7) (hi : i ≠ 1) :
+private theorem Coord.key {x : Fin 7 → ℝ³} {B A s t : ℝ} (C : Coord x B A s t) (i : Fin 7) (hi : i ≠ 1) :
     x i - x 0 = ∑ j, cfx B A s t i j • vb x j := by
   have e3 : x 3 - x 0 = (s * B) • (x 3 - x 2) + (-(s * A)) • (x 0 - x 6) + t • (x 5 - x 0) := by
     rw [C.h3, C.h4]; module

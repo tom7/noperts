@@ -97,7 +97,7 @@ theorem k0l_f2 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 2, wK x⟫ = -zK x 5 * F.f 2 (x
 theorem k0l_f3d' (F : S0xFac 9 s0x_S24 x) (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) : ⟪F.N 3, x 2 - x 6⟫ = 0 := by
   rw [F.inner_sub, hS3, sub_self]
 
-theorem k0l_neg (v : ℝ³) : ⟪v, x 2 - x 6⟫ = -⟪v, x 6 - x 2⟫ := by
+private theorem k0l_neg (v : ℝ³) : ⟪v, x 2 - x 6⟫ = -⟪v, x 6 - x 2⟫ := by
   rw [← neg_sub (x 6) (x 2), inner_neg_right]
 
 /-! ### The views -/
@@ -111,37 +111,37 @@ def rimL2 : ZMod 4 → Fin 7 := ![3, 5, 2, 6]
 def rimL3 : ZMod 4 → Fin 7 := ![3, 4, 6, 2]
 
 /-- II: `U = {6, 7}`. -/
-theorem l2_ok : viewOK levL1 rimL2 {6, 7} {0, 1, 2, 3, 4, 5, 8}
+private theorem l2_ok : viewOK levL1 rimL2 {6, 7} {0, 1, 2, 3, 4, 5, 8}
     [(0, 0, .neg), (1, 0, .neg), (4, 0, .neg), (5, 0, .neg), (6, 0, .pos), (7, 0, .pos), (8, 0, .neg),
       (3, 0, .zero), (3, 1, .zero)] [] [(2, false)] [[(5, 3)], [(2, 6)]] = true := by
   decide
 
 /-- III: `U = {7, 8}`. -/
-theorem l3_ok : viewOK levL2 rimL3 {7, 8} {0, 1, 2, 3, 4, 5, 6}
+private theorem l3_ok : viewOK levL2 rimL3 {7, 8} {0, 1, 2, 3, 4, 5, 6}
     [(0, 0, .neg), (1, 0, .neg), (2, 0, .neg), (4, 0, .neg), (5, 0, .neg), (6, 0, .neg), (7, 0, .pos),
       (8, 0, .pos), (3, 0, .zero), (3, 1, .zero)] [] [] [[(4, 3)], [(6, 2)]] = true := by
   decide
 
 /-- I, `C4 < C2`: `U = {3, 6, 7, 8}`, rim `0 5 2 6 4` (`346` as a lex letter: level at `wK` when `zK 3 = zK 4`). -/
-theorem l1a_ok : viewOK levL3 rimK2 {3, 6, 7, 8} {0, 1, 2, 4, 5}
+private theorem l1a_ok : viewOK levL3 rimK2 {3, 6, 7, 8} {0, 1, 2, 4, 5}
     [(0, 0, .neg), (1, 0, .neg), (4, 0, .neg), (5, 0, .neg), (6, 0, .pos), (7, 0, .pos), (3, 0, .zero),
       (3, 1, .zero)] [] [(2, false), (8, true)] [[(0, 5)], [(5, 4)], [(4, 2)], [(2, 6)]] = true := by
   decide
 
 /-- I, `C2 < C4`: `U = {6, 7, 8}`, rim `4 3 5 2 6`. -/
-theorem l1b_ok : viewOK levL1 rimK3 {6, 7, 8} {0, 1, 2, 3, 4, 5}
+private theorem l1b_ok : viewOK levL1 rimK3 {6, 7, 8} {0, 1, 2, 3, 4, 5}
     [(0, 0, .neg), (1, 0, .neg), (4, 0, .neg), (5, 0, .neg), (6, 0, .pos), (7, 0, .pos), (3, 0, .zero),
       (3, 1, .zero)] [] [(2, false), (8, true)] [[(2, 6)], [(6, 5)], [(5, 4)], [(4, 3)]] = true := by
   decide
 
 /-- IIIb, `C4 < C2`: rim `0 5 2 6 4` (`235` level at `wK`, up along `x 2 - x 6`). -/
-theorem l4a_ok : viewOK levL4 rimK2 {3, 6, 7, 8} {0, 1, 2, 4, 5}
+private theorem l4a_ok : viewOK levL4 rimK2 {3, 6, 7, 8} {0, 1, 2, 4, 5}
     [(0, 0, .neg), (1, 0, .neg), (2, 0, .neg), (4, 0, .neg), (5, 0, .neg), (6, 0, .zero), (7, 0, .pos),
       (8, 0, .pos), (3, 0, .zero), (3, 1, .zero)] [] [] [[(0, 4)], [(4, 5)], [(5, 6)], [(6, 2)]] = true := by
   decide
 
 /-- IIIb, `C2 < C4`: rim `4 3 5 2 6`. -/
-theorem l4b_ok : viewOK levL2 rimK3 {6, 7, 8} {0, 1, 2, 3, 4, 5}
+private theorem l4b_ok : viewOK levL2 rimK3 {6, 7, 8} {0, 1, 2, 3, 4, 5}
     [(0, 0, .neg), (1, 0, .neg), (2, 0, .neg), (4, 0, .neg), (5, 0, .neg), (6, 0, .zero), (7, 0, .pos),
       (8, 0, .pos), (3, 0, .zero), (3, 1, .zero)] [] [] [[(6, 2)], [(2, 4)], [(4, 5)], [(5, 3)]] = true := by
   decide
@@ -161,7 +161,7 @@ example : viewOK levL1 rimK2 {3, 6, 7, 8} {0, 1, 2, 4, 5}
 /-! ### Whole-facet letters -/
 
 /-- `025` lex-down along `(wK, d, ·)` for `zK 5 ≤ 0`. -/
-theorem k0l_l2 (F : S0xFac 9 s0x_S24 x) (hz5 : zK x 5 ≤ 0) (c : ℝ) :
+private theorem k0l_l2 (F : S0xFac 9 s0x_S24 x) (hz5 : zK x 5 ≤ 0) (c : ℝ) :
     LexPos3 (-⟪F.N 2, wK x⟫) (-⟪F.N 2, x 6 - x 2⟫) c := by
   have n4 := F.neg 2 4 (by decide)
   have n6 := F.neg 2 6 (by decide)
@@ -171,7 +171,7 @@ theorem k0l_l2 (F : S0xFac 9 s0x_S24 x) (hz5 : zK x 5 ≤ 0) (c : ℝ) :
   · rw [h]; exact Or.inr ⟨by ring, Or.inl (by linarith)⟩
 
 /-- `346` lex-up along `(wK, d, ·)` for `zK 3 ≤ zK 4` (level at `wK` when `zK 3 = zK 4`, up along `d`). -/
-theorem k0l_l8 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (ht : 0 < t)
+private theorem k0l_l8 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (ht : 0 < t)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (h34 : zK x 3 ≤ zK x 4) (c : ℝ) :
     LexPos3 ⟪F.N 8, wK x⟫ ⟪F.N 8, x 6 - x 2⟫ c := by
   have sp := (k0l_sp F hdec).2
@@ -189,7 +189,7 @@ theorem k0l_l8 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (ht : 0 < t)
 /-! ### The six views (facts as hypotheses) -/
 
 /-- II (`235` up, `346` down along `wK`): `(wK, d, -N 3)`, rim `3 5 2 6`; any `C2 - C4`. -/
-theorem k0lv_II (F : S0xFac 9 s0x_S24 x) (f0 : ⟪F.N 0, wK x⟫ < 0) (f1 : ⟪F.N 1, wK x⟫ < 0)
+private theorem k0lv_II (F : S0xFac 9 s0x_S24 x) (f0 : ⟪F.N 0, wK x⟫ < 0) (f1 : ⟪F.N 1, wK x⟫ < 0)
     (f4 : ⟪F.N 4, wK x⟫ < 0) (f5 : ⟪F.N 5, wK x⟫ < 0) (f7 : 0 < ⟪F.N 7, wK x⟫) (f3 : ⟪F.N 3, wK x⟫ = 0)
     (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (h43 : ⟪x 4, wK x⟫ < ⟪x 3, wK x⟫)
     (h45 : ⟪x 4, wK x⟫ = ⟪x 5, wK x⟫)
@@ -203,7 +203,7 @@ theorem k0lv_II (F : S0xFac 9 s0x_S24 x) (f0 : ⟪F.N 0, wK x⟫ < 0) (f1 : ⟪F
       lexLt3_of_eq_lt (by show ⟪x 2, wK x⟫ = ⟪x 6, wK x⟫; exact k0k_c26 x) r26⟩ l2_ok
 
 /-- III (`235` down, `346` up along `wK`, `zK 5 < 0`): `(wK, -d, -N 3)`, rim `3 4 6 2`; any `C2 - C4`. -/
-theorem k0lv_III (F : S0xFac 9 s0x_S24 x) (f0 : ⟪F.N 0, wK x⟫ < 0) (f1 : ⟪F.N 1, wK x⟫ < 0)
+private theorem k0lv_III (F : S0xFac 9 s0x_S24 x) (f0 : ⟪F.N 0, wK x⟫ < 0) (f1 : ⟪F.N 1, wK x⟫ < 0)
     (f4 : ⟪F.N 4, wK x⟫ < 0) (f5 : ⟪F.N 5, wK x⟫ < 0) (f7 : 0 < ⟪F.N 7, wK x⟫) (f3 : ⟪F.N 3, wK x⟫ = 0)
     (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (h43 : ⟪x 4, wK x⟫ < ⟪x 3, wK x⟫)
     (r26 : ⟪x 2, x 6 - x 2⟫ < ⟪x 6, x 6 - x 2⟫) (f2 : ⟪F.N 2, wK x⟫ < 0) (f6 : ⟪F.N 6, wK x⟫ < 0)
@@ -217,7 +217,7 @@ theorem k0lv_III (F : S0xFac 9 s0x_S24 x) (f0 : ⟪F.N 0, wK x⟫ < 0) (f1 : ⟪
       lexLt3_of_eq_lt (by show ⟪x 6, wK x⟫ = ⟪x 2, wK x⟫; exact (k0k_c26 x).symm) q26⟩ l3_ok
 
 /-- I, `C2 < C4` (`235` up, `346` lex-up): `(wK, d, -N 3)`, rim `4 3 5 2 6`. -/
-theorem k0lv_Ib (F : S0xFac 9 s0x_S24 x) (f0 : ⟪F.N 0, wK x⟫ < 0) (f1 : ⟪F.N 1, wK x⟫ < 0)
+private theorem k0lv_Ib (F : S0xFac 9 s0x_S24 x) (f0 : ⟪F.N 0, wK x⟫ < 0) (f1 : ⟪F.N 1, wK x⟫ < 0)
     (f4 : ⟪F.N 4, wK x⟫ < 0) (f5 : ⟪F.N 5, wK x⟫ < 0) (f7 : 0 < ⟪F.N 7, wK x⟫) (f3 : ⟪F.N 3, wK x⟫ = 0)
     (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (h43 : ⟪x 4, wK x⟫ < ⟪x 3, wK x⟫)
     (h45 : ⟪x 4, wK x⟫ = ⟪x 5, wK x⟫) (r54 : ⟪x 5, x 6 - x 2⟫ < ⟪x 4, x 6 - x 2⟫)
@@ -233,7 +233,7 @@ theorem k0lv_Ib (F : S0xFac 9 s0x_S24 x) (f0 : ⟪F.N 0, wK x⟫ < 0) (f1 : ⟪F
       lexLt3_of_lt (by show ⟪x 4, wK x⟫ < ⟪x 3, wK x⟫; linarith)⟩ l1b_ok
 
 /-- I, `C4 < C2`: `(wK, d, N 3)`, rim `0 5 2 6 4`. -/
-theorem k0lv_Ia (F : S0xFac 9 s0x_S24 x) (f0 : ⟪F.N 0, wK x⟫ < 0) (f1 : ⟪F.N 1, wK x⟫ < 0)
+private theorem k0lv_Ia (F : S0xFac 9 s0x_S24 x) (f0 : ⟪F.N 0, wK x⟫ < 0) (f1 : ⟪F.N 1, wK x⟫ < 0)
     (f4 : ⟪F.N 4, wK x⟫ < 0) (f5 : ⟪F.N 5, wK x⟫ < 0) (f7 : 0 < ⟪F.N 7, wK x⟫) (f3 : ⟪F.N 3, wK x⟫ = 0)
     (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (h04 : ⟪x 0, wK x⟫ < ⟪x 4, wK x⟫)
     (h45 : ⟪x 4, wK x⟫ = ⟪x 5, wK x⟫) (r54 : ⟪x 5, x 6 - x 2⟫ < ⟪x 4, x 6 - x 2⟫)
@@ -249,7 +249,7 @@ theorem k0lv_Ia (F : S0xFac 9 s0x_S24 x) (f0 : ⟪F.N 0, wK x⟫ < 0) (f1 : ⟪F
       lexLt3_of_eq_lt (by show ⟪x 2, wK x⟫ = ⟪x 6, wK x⟫; exact k0k_c26 x) r26⟩ l1a_ok
 
 /-- IIIb, `C2 < C4` (`235` level, `346` up along `wK`, `zK 5 < 0`): `(wK, -d, -N 3)`, rim `4 3 5 2 6`. -/
-theorem k0lv_IIIbb (F : S0xFac 9 s0x_S24 x) (f0 : ⟪F.N 0, wK x⟫ < 0) (f1 : ⟪F.N 1, wK x⟫ < 0)
+private theorem k0lv_IIIbb (F : S0xFac 9 s0x_S24 x) (f0 : ⟪F.N 0, wK x⟫ < 0) (f1 : ⟪F.N 1, wK x⟫ < 0)
     (f4 : ⟪F.N 4, wK x⟫ < 0) (f5 : ⟪F.N 5, wK x⟫ < 0) (f7 : 0 < ⟪F.N 7, wK x⟫) (f3 : ⟪F.N 3, wK x⟫ = 0)
     (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (h43 : ⟪x 4, wK x⟫ < ⟪x 3, wK x⟫)
     (h45 : ⟪x 4, wK x⟫ = ⟪x 5, wK x⟫) (r54 : ⟪x 5, x 6 - x 2⟫ < ⟪x 4, x 6 - x 2⟫)
@@ -267,7 +267,7 @@ theorem k0lv_IIIbb (F : S0xFac 9 s0x_S24 x) (f0 : ⟪F.N 0, wK x⟫ < 0) (f1 : �
       lexLt3_of_lt (by show ⟪x 5, wK x⟫ < ⟪x 3, wK x⟫; linarith)⟩ l4b_ok
 
 /-- IIIb, `C4 < C2`: `(wK, -d, N 3)`, rim `0 5 2 6 4`. -/
-theorem k0lv_IIIba (F : S0xFac 9 s0x_S24 x) (f0 : ⟪F.N 0, wK x⟫ < 0) (f1 : ⟪F.N 1, wK x⟫ < 0)
+private theorem k0lv_IIIba (F : S0xFac 9 s0x_S24 x) (f0 : ⟪F.N 0, wK x⟫ < 0) (f1 : ⟪F.N 1, wK x⟫ < 0)
     (f4 : ⟪F.N 4, wK x⟫ < 0) (f5 : ⟪F.N 5, wK x⟫ < 0) (f7 : 0 < ⟪F.N 7, wK x⟫) (f3 : ⟪F.N 3, wK x⟫ = 0)
     (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (h04 : ⟪x 0, wK x⟫ < ⟪x 4, wK x⟫)
     (h45 : ⟪x 4, wK x⟫ = ⟪x 5, wK x⟫) (r54 : ⟪x 5, x 6 - x 2⟫ < ⟪x 4, x 6 - x 2⟫)
@@ -356,7 +356,7 @@ def K0L0Res (F : S0xFac 9 s0x_S24 x) : Prop :=
 
 /-- **Off the lex cells the K0 tie satisfies `K0L0Res`** (`k0I_split`'s classes via `K0I0Res`, `zK 4 > 0` on both,
 `lexAny_of_k0l`; `zK 5 ≤ 0` from `K0K0Res`). -/
-theorem k0L0Res_of (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
+private theorem k0L0Res_of (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
     (hst : 1 < s + t) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hbr : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4) (hI : K0I0Res F) (hK : K0K0Res F)
     (hL : ¬ Gen.LexAny F) : K0L0Res F := by

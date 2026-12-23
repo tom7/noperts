@@ -49,7 +49,7 @@ theorem jl4_of_jl3 {F : S0xFac 9 s0x_S24 x} (h : J64JL3 F) : J64JL4 F := by
   · exact (t26r_false F h4 h5 hra h62 hT).elim
 
 /-- [PROVED] `J64JL4 ⊆ J64JL3`. -/
-theorem jl3_of_jl4 {F : S0xFac 9 s0x_S24 x} (h : J64JL4 F) : J64JL3 F := by
+private theorem jl3_of_jl4 {F : S0xFac 9 s0x_S24 x} (h : J64JL4 F) : J64JL3 F := by
   intro h4 h5 hra a4 a5 b1 b2
   obtain ⟨hoff, hA | hB⟩ := h h4 h5 hra a4 a5 b1 b2
   · exact ⟨hoff, Or.inl hA⟩

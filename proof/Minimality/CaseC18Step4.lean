@@ -38,7 +38,7 @@ noncomputable def torque3 {k : ℕ} (x : ZMod k → ℝ³) (u : ℝ³) (a c : ZM
 
 /-- The screen torque of the rotated polygon is `torque3` (a rotation preserves inner products;
 the vertical component of `R (x c - q)` is `⟪x c - q, u⟫ / r = 0`). -/
-theorem pairTorque_rot_eq {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R ∈ SO3) {u : ℝ³} {r : ℝ}
+private theorem pairTorque_rot_eq {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R ∈ SO3) {u : ℝ³} {r : ℝ}
     (hr : 0 < r) (hRu : R.toEuclideanLin u = r • ez) {k : ℕ} (x : ZMod k → ℝ³) (a c : ZMod k)
     (hden : ⟪x (a + 1) - x a, u⟫ ≠ 0) :
     pairTorque (fun i => proj_xy (R.toEuclideanLin (x i))) (fun i => (R.toEuclideanLin (x i)) 2) a c
@@ -79,7 +79,7 @@ theorem pairTorque_rot_eq {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R ∈ SO3) {u :
 
 /-- `DepthSepAt` (the first conjunct, `c` strictly farthest from the line of `e`) gives
 `PairInterior` of the screen polygon: both neighbours of `c` have `⟪n_e, ·⟫` larger. -/
-theorem pairInterior_of_depthSepAt {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R ∈ SO3) {u : ℝ³} {r : ℝ}
+private theorem pairInterior_of_depthSepAt {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R ∈ SO3) {u : ℝ³} {r : ℝ}
     (hr : 0 < r) (hRu : R.toEuclideanLin u = r • ez) {k : ℕ} [NeZero k] (x : ZMod k → ℝ³)
     (hk : 3 ≤ k)
     (hcyc : ∀ i j, j ≠ i → j ≠ i + 1 → 0 < det3 (x (i + 1) - x i) (x j - x i) u)
@@ -150,7 +150,7 @@ theorem eventually_torque3_ne_zero {k : ℕ} (x : ZMod k → ℝ³) (u₀ e : �
     exact (hc.eventually (isOpen_ne.mem_nhds (by simpa using h0))).filter_mono nhdsWithin_le_nhds
   filter_upwards [hden', hτ'] with t h1 h2 using ⟨h1, h2⟩
 
-theorem torque3_smul {k : ℕ} (x : ZMod k → ℝ³) (u : ℝ³) (a c : ZMod k) {ε : ℝ} (hε : ε ≠ 0) :
+private theorem torque3_smul {k : ℕ} (x : ZMod k → ℝ³) (u : ℝ³) (a c : ZMod k) {ε : ℝ} (hε : ε ≠ 0) :
     torque3 x (ε • u) a c = torque3 x u a c := by
   unfold torque3
   simp only [real_inner_smul_right]
@@ -297,7 +297,7 @@ end Frame7
 
 /-! ### Type 18: the slide on `Δ`'s circle -/
 
-theorem Dc_slide (a b u e : C3) (η : ℝ) :
+private theorem Dc_slide (a b u e : C3) (η : ℝ) :
     Dc a b (C3.slide u e η) = Dc a b u + η * Dc a b e := by
   simp only [Dc, C3.slide]; ring
 

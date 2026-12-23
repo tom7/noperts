@@ -24,7 +24,7 @@ theorem k0fc_detU_coord (e0 e3 e6 : ℝ³) (ν A1 B1 C1 A2 B2 C2 : ℝ) :
       det3 e0 e3 e6 * (B1 * C2 - C1 * B2 - ν * (A1 * C2 - C1 * A2)) := by
   simp only [det3_expand, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]; ring
 
-theorem k0fc_D0_sq (e0 e3 e6 : ℝ³) (h03 : ⟪e0, e3⟫ = 0) (h06 : ⟪e0, e6⟫ = 0) (h36 : ⟪e3, e6⟫ = 0) :
+private theorem k0fc_D0_sq (e0 e3 e6 : ℝ³) (h03 : ⟪e0, e3⟫ = 0) (h06 : ⟪e0, e6⟫ = 0) (h36 : ⟪e3, e6⟫ = 0) :
     det3 e0 e3 e6 ^ 2 = ⟪e0, e0⟫ * ⟪e3, e3⟫ * ⟪e6, e6⟫ := by
   have key : det3 e0 e3 e6 ^ 2 = ⟪e0, e0⟫ * ⟪e3, e3⟫ * ⟪e6, e6⟫ + 2 * ⟪e0, e3⟫ * ⟪e0, e6⟫ * ⟪e3, e6⟫
       - ⟪e0, e0⟫ * ⟪e3, e6⟫ ^ 2 - ⟪e3, e3⟫ * ⟪e0, e6⟫ ^ 2 - ⟪e6, e6⟫ * ⟪e0, e3⟫ ^ 2 := by

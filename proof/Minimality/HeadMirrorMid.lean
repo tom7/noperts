@@ -47,7 +47,7 @@ noncomputable def facAff532 {x : Fin 7 → ℝ³} (G : S0xFac 9 s0x_S24 x) (t : 
     linarith
 
 /-- The mirror of a type-24 solid is Rupert or lies in `Hole24` (at some facet data). -/
-theorem mirror_or_hole {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
+private theorem mirror_or_hole {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     IsRupert (univ.image (x ∘ pi24)) ∨ ∃ G : S0xFac 9 s0x_S24 (x ∘ pi24), Hole24 (x ∘ pi24) G := by
   have hh : ∀ t i, (i ∈ s0x_S24 t → facAff532 (sym24 F) t ((x ∘ pi24) i) = 0) ∧
       (i ∉ s0x_S24 t → facAff532 (sym24 F) t ((x ∘ pi24) i) < 0) :=

@@ -39,12 +39,12 @@ open Filter Finset Minimality Minimality.RimCell Minimality.T24 Minimality.T24.R
 
 /-! ### Real helpers -/
 
-theorem det3_tilt574 (E V u w v : ℝ³) (c ε : ℝ) :
+private theorem det3_tilt574 (E V u w v : ℝ³) (c ε : ℝ) :
     Minimality.det3 E V (u + ε • (c • w + v)) =
       Minimality.det3 E V u + ε * (c * Minimality.det3 E V w + Minimality.det3 E V v) := by
   simp only [Minimality.det3, inner_add_right, real_inner_smul_right]
 
-theorem ev_prod_neg {A A' B B' : ℝ} (h : A * B < 0 ∨ (A = 0 ∧ A' * B < 0)) :
+private theorem ev_prod_neg {A A' B B' : ℝ} (h : A * B < 0 ∨ (A = 0 ∧ A' * B < 0)) :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ), (A + ε * A') * (B + ε * B') < 0 := by
   rcases h with h | ⟨hA, h⟩
   · have hc : Continuous fun ε : ℝ => (A + ε * A') * (B + ε * B') := by fun_prop
@@ -59,7 +59,7 @@ theorem ev_prod_neg {A A' B B' : ℝ} (h : A * B < 0 ∨ (A = 0 ∧ A' * B < 0))
     exact mul_neg_of_pos_of_neg hε h2
 
 /-- One entry of a parallel pair along the tilt `u + ε (c w + v)`. -/
-theorem ev_pp_entry {E V V' u w v : ℝ³} {c : ℝ}
+private theorem ev_pp_entry {E V V' u w v : ℝ³} {c : ℝ}
     (h : Minimality.det3 E V u * Minimality.det3 E V' u < 0 ∨
       (Minimality.det3 E V u = 0 ∧
         (c * Minimality.det3 E V w + Minimality.det3 E V v) * Minimality.det3 E V' u < 0)) :
@@ -68,7 +68,7 @@ theorem ev_pp_entry {E V V' u w v : ℝ³} {c : ℝ}
   simp only [det3_tilt574]
   exact ev_prod_neg h
 
-theorem prod_sq_neg {p q D : ℝ} (h : p * q < 0) (hD : D ≠ 0) : (p * D) * (q * D) < 0 := by
+private theorem prod_sq_neg {p q D : ℝ} (h : p * q < 0) (hD : D ≠ 0) : (p * D) * (q * D) < 0 := by
   have : (p * D) * (q * D) = (p * q) * D ^ 2 := by ring
   rw [this]; exact mul_neg_of_neg_of_pos h (by positivity)
 
@@ -78,7 +78,7 @@ section facets
 variable {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
 
 /-- Pair `(3, 2)`: `z5, z0, z4 < z6 < z2`. -/
-theorem dsz32 (u : ℝ³) (hz5 : ⟪x 5, u⟫ < ⟪x 6, u⟫) (hz0 : ⟪x 0, u⟫ < ⟪x 6, u⟫)
+private theorem dsz32 (u : ℝ³) (hz5 : ⟪x 5, u⟫ < ⟪x 6, u⟫) (hz0 : ⟪x 0, u⟫ < ⟪x 6, u⟫)
     (hz4 : ⟪x 4, u⟫ < ⟪x 6, u⟫) (hz2 : ⟪x 6, u⟫ < ⟪x 2, u⟫) :
     DepthSepZ (fun i => ⟪x (cLink3 i), u⟫) 3 2 := by
   left
@@ -93,7 +93,7 @@ theorem dsz32 (u : ℝ³) (hz5 : ⟪x 5, u⟫ < ⟪x 6, u⟫) (hz0 : ⟪x 0, u�
     · simpa only [show cLink3 (2 + 4) = 4 by decide, show cLink3 2 = 6 by decide] using hz4
 
 /-- Pair `(1, 3)`: `z4, z0, z5 < z2 < z6`. -/
-theorem dsz13 (u : ℝ³) (hz4 : ⟪x 4, u⟫ < ⟪x 2, u⟫) (hz0 : ⟪x 0, u⟫ < ⟪x 2, u⟫)
+private theorem dsz13 (u : ℝ³) (hz4 : ⟪x 4, u⟫ < ⟪x 2, u⟫) (hz0 : ⟪x 0, u⟫ < ⟪x 2, u⟫)
     (hz5 : ⟪x 5, u⟫ < ⟪x 2, u⟫) (hz6 : ⟪x 2, u⟫ < ⟪x 6, u⟫) :
     DepthSepZ (fun i => ⟪x (cLink3 i), u⟫) 1 3 := by
   right
@@ -112,7 +112,7 @@ theorem dsz13 (u : ℝ³) (hz4 : ⟪x 4, u⟫ < ⟪x 2, u⟫) (hz0 : ⟪x 0, u�
 /-- View `u₀ = x 6 - x 3`, rim `0 4 6 2 5`, tilt `d c = c (x 4 - x 3) + (x 2 - x 3)` (`c > 0`): the up
 facets `1 2 4 5` strictly up at `u₀`, `3 6` strictly down, `7 8` edge-on and back along `d c`.
 A pair depth-separated along the tilts `d (l μ)`, `l ∈ {1, 2}`, gives Rupert. -/
-theorem engine (hC : 0 < ⟪F.N 2, x 6 - x 3⟫) {μ : ℝ} (hμ : 0 < μ) {a b : ZMod 5}
+private theorem engine (hC : 0 < ⟪F.N 2, x 6 - x 3⟫) {μ : ℝ} (hμ : 0 < μ) {a b : ZMod 5}
     (hds : ∀ l : ℝ, (l = 1 ∨ l = 2) → ∀ᶠ ε in 𝓝[>] (0 : ℝ),
       DepthSepAt (fun i => x (cLink3 i))
         (x 6 - x 3 + ε • ((l * μ) • (x 4 - x 3) + (x 2 - x 3))) a b) :
@@ -159,7 +159,7 @@ theorem engine (hC : 0 < ⟪F.N 2, x 6 - x 3⟫) {μ : ℝ} (hμ : 0 < μ) {a b 
       rw [F.inner_sub, F.zero 8 6 (by decide), F.zero 8 3 (by decide)]; simp
 
 /-- **The tie `z2 = z6` at view `x 6 - x 3`** (A288 §1): pair `(3, 2)` along the tilt. -/
-theorem isRupert_view36_tie32 (hC : 0 < ⟪F.N 2, x 6 - x 3⟫)
+private theorem isRupert_view36_tie32 (hC : 0 < ⟪F.N 2, x 6 - x 3⟫)
     (hpp : ∀ c : ℝ, 0 < c → ∀ᶠ ε in 𝓝[>] (0 : ℝ), ParPairAt (fun i => x (cLink3 i))
       (x 6 - x 3 + ε • (c • (x 4 - x 3) + (x 2 - x 3))) 3 2)
     (hz5 : ⟪x 5, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫)
@@ -205,7 +205,7 @@ end facets
 
 /-- **General form of T1.**  `⟪N0, x3 - x6⟫ < 0`, `0 ≤ ⟪N2, x6 - x3⟫` and `sigma ≤ tau` are not
 needed (`g' < 0` gives the strict `0 < ⟪N2, x6 - x3⟫`). -/
-theorem offBandTie26_gen {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
+private theorem offBandTie26_gen {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (hdom : CoreRestDomain x F s t) (hT : Tail x) (hL : 0 ≤ Lam2 x) (hLD : 0 ≤ LamD (Yf x))
     (hg' : gdet (x ∘ pi24) < 0) (hσ : sigma542 F < 0)
     (h26 : ⟪x 2, x 6 - x 3⟫ = ⟪x 6, x 6 - x 3⟫) : IsRupert (univ.image x) := by
@@ -216,10 +216,10 @@ theorem offBandTie26_gen {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : �
   exact isRupert_view36_tie32 F (n2u_pos F hg') (fun c _ => FaceCircle.ev_parPairAt _ hpp)
     (by linarith) h06 h46 h26
 
-theorem offBandTie26_proof : OffBandDepths.OffBandTie26 :=
+private theorem offBandTie26_proof : OffBandDepths.OffBandTie26 :=
   fun _ _ _ _ hdom hT _ hL _ hLD hg' _ hσ h26 => offBandTie26_gen hdom hT hL hLD hg' hσ h26
 
-theorem offBandStrict_proof : OffBandShape.OffBandStrict :=
+private theorem offBandStrict_proof : OffBandShape.OffBandStrict :=
   offBandStrict_of_tie26 offBandTie26_proof
 
 /-! ### T2: `sigma542 = 0` -/
@@ -268,7 +268,7 @@ theorem tie_data {s t a b g : ℝ} (R : Rel F s t a b g) (hσ : sigma542 F = 0)
     mul_nonpos_of_nonpos_of_nonneg (by linarith) h2.le
   nlinarith [mul_pos hk hags]
 
-theorem b_gt_one {s t a b g : ℝ} (R : Rel F s t a b g) (hb : F.f 4 (x 2) < F.f 4 (x 5)) : 1 < b := by
+private theorem b_gt_one {s t a b g : ℝ} (R : Rel F s t a b g) (hb : F.f 4 (x 2) < F.f 4 (x 5)) : 1 < b := by
   have e42 := R.e42
   have n45 := F.neg 4 5 (by decide)
   by_contra hn
@@ -276,7 +276,7 @@ theorem b_gt_one {s t a b g : ℝ} (R : Rel F s t a b g) (hb : F.f 4 (x 2) < F.f
   nlinarith [mul_nonneg (sub_nonneg.2 hn) (neg_nonneg.2 n45.le)]
 
 /-- `sigma = 0`, `F.f 4 (x 2) < F.f 4 (x 5)`: the pair `(3, 2)` along every tilt `c (x4-x3) + (x2-x3)`. -/
-theorem ev_pp32_tie {s t : ℝ} (ht : 0 < t)
+private theorem ev_pp32_tie {s t : ℝ} (ht : 0 < t)
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hC : 0 < ⟪F.N 2, x 6 - x 3⟫)
     (hσ : sigma542 F = 0) (hb : F.f 4 (x 2) < F.f 4 (x 5)) (c : ℝ) :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ), ParPairAt (fun i => x (cLink3 i))
@@ -343,7 +343,7 @@ theorem ev_pp32_tie {s t : ℝ} (ht : 0 < t)
     nlinarith [mul_pos h2 h2]
 
 /-- `sigma = 0`, `F.f 4 (x 2) < F.f 4 (x 5)`: the pair `(1, 3)` along every tilt. -/
-theorem ev_pp13_tie {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
+private theorem ev_pp13_tie {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hC : 0 < ⟪F.N 2, x 6 - x 3⟫)
     (hσ : sigma542 F = 0) (hb : F.f 4 (x 2) < F.f 4 (x 5)) (c : ℝ) :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ), ParPairAt (fun i => x (cLink3 i))
@@ -427,7 +427,7 @@ def OffBandETieLow : Prop :=
 
 /-- The depth trichotomy at view `x 6 - x 3` (four strict facts): the lex cell, or one of the
 three residual patterns. -/
-theorem view36_cases {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : 0 < ⟪F.N 2, x 6 - x 3⟫)
+private theorem view36_cases {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : 0 < ⟪F.N 2, x 6 - x 3⟫)
     (h02 : ⟪x 0, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫) (h46 : ⟪x 4, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫)
     (h52 : ⟪x 5, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫) (h06 : ⟪x 0, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫) :
     IsRupert (univ.image x) ∨
@@ -462,7 +462,7 @@ theorem view36_cases {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : 0 < �
     · exact Or.inr (Or.inr (Or.inl ⟨(rk552_lt_iff zf 3 4).2 a3, (rk552_lt_iff zf 4 1).2 a4⟩))
 
 /-- **T2, closed half** (A288 §2): `sigma = 0` and `F.f 4 (x 2) < F.f 4 (x 5)`. -/
-theorem offBandETie_hi {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
+private theorem offBandETie_hi {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (hdom : CoreRestDomain x F s t) (hT : Tail x) (hL : 0 ≤ Lam2 x) (hLD : 0 ≤ LamD (Yf x))
     (hg' : gdet (x ∘ pi24) < 0) (hσ : sigma542 F = 0) (hb : F.f 4 (x 2) < F.f 4 (x 5)) :
     IsRupert (univ.image x) := by
@@ -484,7 +484,7 @@ theorem offBandETie_hi {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ
     exact depthSepAt_of h1 h2
   · exact isRupert_view36_tie32 F hC (fun c _ => pp32 c) (by linarith) h06 h46 h26
 
-theorem offBandETie_of_low (h : OffBandETieLow) : OffBandShape.OffBandETie := by
+private theorem offBandETie_of_low (h : OffBandETieLow) : OffBandShape.OffBandETie := by
   intro x F s t hdom hT hN0 hL hC hLD hg' hst hσ
   by_cases hb : F.f 4 (x 2) < F.f 4 (x 5)
   · exact offBandETie_hi hdom hT hL hLD hg' hσ hb

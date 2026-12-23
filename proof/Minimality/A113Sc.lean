@@ -14,7 +14,7 @@ set_option autoImplicit false
 namespace Minimality.A113b
 
 /-- (20), multiplied out: `δ h (p θ) <= (λ - m)(v0 - λ)(θ - λ)` with `δ = m - d σ`. -/
-theorem est20 {p m h θ lam d R Q v0 : ℝ} (hp : 0 < p) (hm : 0 < m) (hθ0 : 0 < θ)
+private theorem est20 {p m h θ lam d R Q v0 : ℝ} (hp : 0 < p) (hm : 0 < m) (hθ0 : 0 < θ)
     (hlt : lam < θ) (hd : 0 < d) (hh : 0 < h)
     (h6 : m * θ ≤ h * (1 - θ))
     (cap : h * R ≤ Q + p * d * θ ^ 2) (hRp : p * θ ≤ R) (hQ : Q ≤ lam * (θ - lam))
@@ -33,7 +33,7 @@ theorem est20 {p m h θ lam d R Q v0 : ℝ} (hp : 0 < p) (hm : 0 < m) (hθ0 : 0 
   nlinarith [s1, s2, s4]
 
 /-- (21), multiplied out -/
-theorem est21 {p θ lam d h : ℝ} (hp : 0 < p) (hl0 : 0 < lam) (hlt : lam < θ) (hθ1 : θ < 1) (hd : 0 < d)
+private theorem est21 {p θ lam d h : ℝ} (hp : 0 < p) (hl0 : 0 < lam) (hlt : lam < θ) (hθ1 : θ < 1) (hd : 0 < d)
     (hlh : lam < h) (hθd : θ * d ≤ h) (hph : 1 ≤ p + h) :
     (θ - lam) * (lam * (p + d) + d * h) ≤ θ * h * (p + d) := by
   have hθ0 : 0 < θ := by linarith

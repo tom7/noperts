@@ -81,7 +81,7 @@ macro "idtac" : tactic => `(tactic| (
 
 include hY0 hY2 hY3 hs in
 /-- **(S1)** `P1 |rA|² = -p r A + d0 C - r d0 (p G02 + W G12)`. -/
-theorem idS1 :
+private theorem idS1 :
     (p + q - 1) * pr G (rA Y) (rA Y) =
       -p * r * pr G (Y 0 - Y 2) (rA Y) + (p + q + r - 1) * pr G (Y 3 - Y 2) (rA Y)
       - r * (p + q + r - 1) * (p * G 0 2 + (q + r - 1) * G 1 2) := by
@@ -89,7 +89,7 @@ theorem idS1 :
 
 include hY0 hY6 hY3 hs in
 /-- **(S2)** `P2 |rho1|² = -p q R1 + d0 P36 - q d0 (p G01 + W G12)`. -/
-theorem idS2 :
+private theorem idS2 :
     (p + r - 1) * pr G (rho1 Y) (rho1 Y) =
       -p * q * pr G (Y 0 - Y 6) (rho1 Y) + (p + q + r - 1) * pr G (Y 3 - Y 6) (rho1 Y)
       - q * (p + q + r - 1) * (p * G 0 1 + (q + r - 1) * G 1 2) := by
@@ -97,7 +97,7 @@ theorem idS2 :
 
 include hY0 hY2 hY6 hY3 hs in
 /-- **(F06)** (A286 §2 remark): `W P1 (z6 - z0) = q(q-1) A + q C + (r-1) P1 R1 - q d0 (p G02 + W G12)`. -/
-theorem idF06 :
+private theorem idF06 :
     (q + r - 1) * (p + q - 1) * pr G (Y 6 - Y 3) (Y 6 - Y 0) =
       q * (q - 1) * pr G (Y 0 - Y 2) (rA Y) + q * pr G (Y 3 - Y 2) (rA Y)
       + (r - 1) * (p + q - 1) * pr G (Y 0 - Y 6) (rho1 Y)
@@ -106,14 +106,14 @@ theorem idF06 :
 
 include hY0 hY6 hY3 hY4 hs in
 /-- **(I2)** `d0 (z6 - z4) = R6 + d4 (z6 - z0)`. -/
-theorem idI2 :
+private theorem idI2 :
     (p + q + r - 1) * pr G (Y 6 - Y 3) (Y 6 - Y 4) =
       pr G (Y 3 - Y 6) (rho4 Y) + (a * (q + r - 1) - p * (b + c - 1)) * pr G (Y 6 - Y 3) (Y 6 - Y 0) := by
   idtac
 
 include hY0 hY2 hY6 hY3 hs in
 /-- **(I3)** `W P2 (z2 - z0) = q P2 A + (r-1)² R1 + (r-1) P36 - (r-1) d0 (p G01 + W G12)`. -/
-theorem idI3 :
+private theorem idI3 :
     (q + r - 1) * (p + r - 1) * pr G (Y 6 - Y 3) (Y 2 - Y 0) =
       q * (p + r - 1) * pr G (Y 0 - Y 2) (rA Y) + (r - 1) ^ 2 * pr G (Y 0 - Y 6) (rho1 Y)
       + (r - 1) * pr G (Y 3 - Y 6) (rho1 Y)
@@ -122,7 +122,7 @@ theorem idI3 :
 
 include hY0 hY2 hY6 hY3 hY5 hs in
 /-- **(I4a)** with `d5 = d W - p (e + f - 1)`, `hAW' = W (d + e - 1) - f p`, `K_A = P1 q d5 - p hAW'`. -/
-theorem idI4a :
+private theorem idI4a :
     (p + q - 1) * (p + r - 1) * (q + r - 1) * (p + q + r - 1) * pr G (Y 6 - Y 3) (Y 2 - Y 5) =
       (p + r - 1) * ((p + q - 1) * q * (d * (q + r - 1) - p * (e + f - 1))
           - p * ((q + r - 1) * (d + e - 1) - f * p)) * pr G (Y 0 - Y 2) (rA Y)
@@ -138,7 +138,7 @@ theorem idI4a :
 
 include hY0 hY2 hY6 hY3 hY5 hs in
 /-- **(I4b)** (the `K_A < 0` branch; `-K_A` multiplies `|rA|²`). -/
-theorem idI4b :
+private theorem idI4b :
     p * r * (p + r - 1) * (q + r - 1) * (p + q + r - 1) * pr G (Y 6 - Y 3) (Y 2 - Y 5) =
       (p + r - 1) * (-((p + q - 1) * q * (d * (q + r - 1) - p * (e + f - 1))
           - p * ((q + r - 1) * (d + e - 1) - f * p))) * pr G (rA Y) (rA Y)
@@ -177,18 +177,18 @@ macro "dtac" H:term : tactic => `(tactic| (
   rw [hp, hq, hr]
   ring))
 
-theorem lam_eq (H : Facts Y s t) :
+private theorem lam_eq (H : Facts Y s t) :
     (Matrix.of ![Y 5 - Y 0, Y 4 - Y 0, ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1]]).det = LamD Y := by
   dtac H
 
-theorem xi_eq (H : Facts Y s t) :
+private theorem xi_eq (H : Facts Y s t) :
     (Matrix.of ![Y 5 - Y 0, Y 2 - Y 0, ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1]]).det =
       s * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 2 - Y 0]).det +
       (-(Matrix.of ![Y 2 - Y 0, Y 5 - Y 0, Y 6 - Y 0]).det) * (Y 3 1 - 1) := by
   dtac H
 
 /-- **(I-Om1)** `d0 Om1 = p s Lam + q W d5`. -/
-theorem idOm1 (H : Facts Y s t) :
+private theorem idOm1 (H : Facts Y s t) :
     (Y 3 0 + Y 3 1 + Y 3 2 - 1) *
       (Matrix.of ![Y 3 - Y 5, Y 1 - Y 5, ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1]]).det =
       Y 3 0 * s * (Matrix.of ![Y 5 - Y 0, Y 4 - Y 0, ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1]]).det +
@@ -196,7 +196,7 @@ theorem idOm1 (H : Facts Y s t) :
   dtac H
 
 /-- `q Q = b d0 + t Lam`. -/
-theorem idQ (H : Facts Y s t) :
+private theorem idQ (H : Facts Y s t) :
     Y 3 1 * ((Y 4 0 + Y 4 1 + Y 4 2 - 1) -
       t * ((Y 4 0 - 1) * (Y 5 1 + Y 5 2) - (Y 5 0 - 1) * (Y 4 1 + Y 4 2))) =
       Y 4 1 * (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 0 - Y 2]).det +
@@ -204,18 +204,18 @@ theorem idQ (H : Facts Y s t) :
   dtac H
 
 /-- `hAW' = s a2 + (q - 1)(-c6)`. -/
-theorem hAWm_eq (H : Facts Y s t) :
+private theorem hAWm_eq (H : Facts Y s t) :
     (Y 3 1 + Y 3 2 - 1) * (Y 5 0 + Y 5 1 - 1) - Y 5 2 * Y 3 0 =
       s * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 2 - Y 0]).det +
       (Y 3 1 - 1) * (-(Matrix.of ![Y 2 - Y 0, Y 5 - Y 0, Y 6 - Y 0]).det) := by
   dtac H
 
-theorem d4f_eq (H : Facts Y s t) :
+private theorem d4f_eq (H : Facts Y s t) :
     (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 4 - Y 2]).det =
       Y 4 0 * (Y 3 1 + Y 3 2 - 1) - Y 3 0 * (Y 4 1 + Y 4 2 - 1) := by
   dtac H
 
-theorem d5f_eq (H : Facts Y s t) :
+private theorem d5f_eq (H : Facts Y s t) :
     (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 5 - Y 2]).det =
       Y 5 0 * (Y 3 1 + Y 3 2 - 1) - Y 3 0 * (Y 5 1 + Y 5 2 - 1) := by
   dtac H
@@ -287,10 +287,10 @@ end rows
 
 /-! ### (2) Signs: the four strict depth facts -/
 
-theorem le0 {k z : ℝ} (hk : 0 < k) (h : k * z ≤ 0) : z ≤ 0 := by
+private theorem le0 {k z : ℝ} (hk : 0 < k) (h : k * z ≤ 0) : z ≤ 0 := by
   by_contra hz; push Not at hz; linarith [mul_pos hk hz]
 
-theorem sgn06 {p q r A C R1 X NA Z : ℝ} (hp : 0 < p) (hq : 1 < q) (hr : 1 < r)
+private theorem sgn06 {p q r A C R1 X NA Z : ℝ} (hp : 0 < p) (hq : 1 < q) (hr : 1 < r)
     (hA : 0 ≤ A) (hC : 0 ≤ C) (hR1 : 0 ≤ R1) (hX : X ≤ 0) (hNA : 0 < NA)
     (hF : (q + r - 1) * (p + q - 1) * Z =
       q * (q - 1) * A + q * C + (r - 1) * (p + q - 1) * R1 - q * (p + q + r - 1) * X)
@@ -315,14 +315,14 @@ theorem sgn06 {p q r A C R1 X NA Z : ℝ} (hp : 0 < p) (hq : 1 < q) (hr : 1 < r)
   have hP : 0 < (p + q - 1) * NA := mul_pos (by linarith) hNA
   linarith
 
-theorem sgn46 {d0 d4 Z46 R6 Z06 : ℝ} (hd0 : 0 < d0) (hd4 : 0 < d4) (hR6 : 0 ≤ R6) (hZ : 0 < Z06)
+private theorem sgn46 {d0 d4 Z46 R6 Z06 : ℝ} (hd0 : 0 < d0) (hd4 : 0 < d4) (hR6 : 0 ≤ R6) (hZ : 0 < Z06)
     (hI : d0 * Z46 = R6 + d4 * Z06) : 0 < Z46 := by
   by_contra h
   push Not at h
   have := mul_nonpos_of_nonneg_of_nonpos hd0.le h
   linarith [mul_pos hd4 hZ]
 
-theorem sgn02 {p q r A R1 P36 X N1 Z : ℝ} (hp : 0 < p) (hq : 1 < q) (hr : 1 < r)
+private theorem sgn02 {p q r A R1 P36 X N1 Z : ℝ} (hp : 0 < p) (hq : 1 < q) (hr : 1 < r)
     (hA : 0 ≤ A) (hR1 : 0 ≤ R1) (hP36 : 0 ≤ P36) (hX : X ≤ 0) (hN1 : 0 < N1)
     (hI : (q + r - 1) * (p + r - 1) * Z =
       q * (p + r - 1) * A + (r - 1) ^ 2 * R1 + (r - 1) * P36 - (r - 1) * (p + q + r - 1) * X)
@@ -349,7 +349,7 @@ theorem sgn02 {p q r A R1 P36 X N1 Z : ℝ} (hp : 0 < p) (hq : 1 < q) (hr : 1 < 
   have hP : 0 < (p + r - 1) * N1 := mul_pos (by linarith) hN1
   linarith
 
-theorem sgn25 {p q r f d5 hAW A C R1 P36 X0 X1 NA N1 Z : ℝ} (hp : 0 < p) (hq : 1 < q) (hr : 1 < r)
+private theorem sgn25 {p q r f d5 hAW A C R1 P36 X0 X1 NA N1 Z : ℝ} (hp : 0 < p) (hq : 1 < q) (hr : 1 < r)
     (hf : 0 < f) (hd5 : 0 < d5) (hAWnn : 0 ≤ hAW)
     (hA : 0 ≤ A) (hC : 0 ≤ C) (hR1 : 0 ≤ R1) (hP36 : 0 ≤ P36) (hX0 : X0 ≤ 0) (hX1 : X1 ≤ 0)
     (hNA : 0 < NA) (hN1 : 0 < N1)
@@ -426,7 +426,7 @@ theorem sgn25 {p q r f d5 hAW A C R1 P36 X0 X1 NA N1 Z : ℝ} (hp : 0 < p) (hq :
     linarith
 
 /-- **Frame form**: rows `A, C, R1, P36, R6 ≥ 0`, OB1, PD, `q, r > 1` give the four strict facts. -/
-theorem depths_frame {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
+private theorem depths_frame {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
     (hq : 1 < Y 3 1) (hr : 1 < Y 3 2)
     (G : Matrix (Fin 3) (Fin 3) ℝ) (hs : ∀ i j, G i j = G j i)
     (h01 : G 0 1 ≤ 0) (h02 : G 0 2 ≤ 0) (h12 : G 1 2 ≤ 0)
@@ -594,7 +594,7 @@ instance decNoViol (r : Fin 5 → Fin 5) : Decidable (OffBandView36.NoViol r) :=
 set_option maxRecDepth 100000 in
 /-- At the tie `r 1 = r 4` (`z2 = z6`) the rim `0 4 6 2 5` has no weak alternation unless
 `z4, z5 ≤ z0`. -/
-theorem fin_tie5 : ∀ a b c d e : Fin 5,
+private theorem fin_tie5 : ∀ a b c d e : Fin 5,
     a < b → c < e → d < b → a < e → b = e → (a < c ∨ a < d) →
     OffBandView36.NoViol ![a, b, c, d, e] := by
   decide +kernel

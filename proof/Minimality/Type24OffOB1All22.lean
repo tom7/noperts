@@ -35,7 +35,7 @@ def B1TClassBCut {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
     F.f 3 (x 2) = F.f 3 (x 6) → F.f 3 (x 6) < F.f 3 (x 1) → 1 ≤ oblX0 x 4 → 1 ≤ oblX0 x 5 →
       ¬ B1TX2CLet' F
 
-theorem b1tClassBCut_of_hole {F : S0xFac 9 s0x_S24 x} (hF : HoleFull x F) : B1TClassBCut F := by
+private theorem b1tClassBCut_of_hole {F : S0xFac 9 s0x_S24 x} (hF : HoleFull x F) : B1TClassBCut F := by
   intro s t hR hd hS3 hC a4 a5 hL
   exact hF.1.2.2.1 ⟨5, b1tx2cb_viewC F hd hR.2.1 hR.2.2.2.1 hR.2.2.2.2 hS3 hL hC (cb_obl F 4 a4)
     (cb_obl F 5 a5)⟩

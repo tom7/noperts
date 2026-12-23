@@ -125,16 +125,16 @@ theorem ca_depths (A B C : ℝ³) {p q r w : ℝ} (hO2 : ⟪A, C⟫ ≤ 0) (hO3 
 /-- rim `0-1-2-3-4`. -/
 def rimCA : ZMod 5 → Fin 7 := ![0, 1, 2, 3, 4]
 
-theorem rimCA_inj : Function.Injective rimCA := by decide
+private theorem rimCA_inj : Function.Injective rimCA := by decide
 
-theorem rimCA_cyc : S0xCycUD s0x_S24 rimCA {1, 4, 5, 7, 8} {0, 2, 3, 6} := by decide +kernel
+private theorem rimCA_cyc : S0xCycUD s0x_S24 rimCA {1, 4, 5, 7, 8} {0, 2, 3, 6} := by decide +kernel
 
-theorem lexLt3_trans_a34 {p q r : ℝ × ℝ × ℝ} (h1 : LexLt3 p q) (h2 : LexLt3 q r) : LexLt3 p r := by
+private theorem lexLt3_trans_a34 {p q r : ℝ × ℝ × ℝ} (h1 : LexLt3 p q) (h2 : LexLt3 q r) : LexLt3 p r := by
   rw [HeadAltitude.lexLt3_iff_key] at *
   exact lt_trans h1 h2
 
 /-- lex-positive from a first coordinate `>= 0` and a positive second one. -/
-theorem lp_of_nonneg_pos {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 < b) : LexPos3 a b c := by
+private theorem lp_of_nonneg_pos {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 < b) : LexPos3 a b c := by
   rcases ha.lt_or_eq with h | h
   · exact Or.inl h
   · exact Or.inr ⟨h.symm, Or.inl hb⟩
@@ -206,47 +206,47 @@ theorem ca_cut (F : S0xFac 9 s0x_S24 x) {p q r w : ℝ}
 
 /-! ## (1b) the P-view closer at `q = 1` -/
 
-theorem nP_eq34 (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (w : ℝ) :
+private theorem nP_eq34 (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (w : ℝ) :
     ⟪F.N t, (x 0 - x 1) + w • (x 6 - x 1)⟫ =
       (F.f t (x 0) - F.f t (x 1)) + w * (F.f t (x 6) - F.f t (x 1)) := by
   rw [inner_add_right, real_inner_smul_right, F.inner_sub, F.inner_sub]
 
-theorem nB_eq (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (h : ℝ) :
+private theorem nB_eq (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (h : ℝ) :
     ⟪F.N t, (x 2 - x 1) - h • (x 6 - x 1)⟫ =
       (F.f t (x 2) - F.f t (x 1)) - h * (F.f t (x 6) - F.f t (x 1)) := by
   rw [inner_sub_right, real_inner_smul_right, F.inner_sub, F.inner_sub]
 
 def rimP6a : ZMod 5 → Fin 7 := ![0, 6, 3, 2, 5]
 def rimP4a : ZMod 4 → Fin 7 := ![0, 6, 2, 5]
-theorem rimP6a_inj : Function.Injective rimP6a := by decide
-theorem rimP4a_inj : Function.Injective rimP4a := by decide
-theorem rimP6a_cyc : S0xCycUD s0x_S24 rimP6a {3, 4, 6, 8} {0, 1, 2, 5, 7} := by decide +kernel
-theorem rimP4a_cyc : S0xCycUD s0x_S24 rimP4a {3, 4, 6, 7, 8} {0, 1, 2, 5} := by decide +kernel
+private theorem rimP6a_inj : Function.Injective rimP6a := by decide
+private theorem rimP4a_inj : Function.Injective rimP4a := by decide
+private theorem rimP6a_cyc : S0xCycUD s0x_S24 rimP6a {3, 4, 6, 8} {0, 1, 2, 5, 7} := by decide +kernel
+private theorem rimP4a_cyc : S0xCycUD s0x_S24 rimP4a {3, 4, 6, 7, 8} {0, 1, 2, 5} := by decide +kernel
 
-theorem aux_P6 (A C : ℝ³) (w : ℝ) : ⟪C - A, A + w • C⟫ = w * ⟪C, C - A⟫ - ⟪A, A - C⟫ := by
+private theorem aux_P6 (A C : ℝ³) (w : ℝ) : ⟪C - A, A + w • C⟫ = w * ⟪C, C - A⟫ - ⟪A, A - C⟫ := by
   have c : ⟪C, A⟫ = ⟪A, C⟫ := real_inner_comm _ _
   simp only [inner_add_right, inner_sub_left, inner_sub_right, real_inner_smul_right, c]
   ring
-theorem aux_Yj (A C : ℝ³) (h : ⟪A, C⟫ ≤ 0) (hC : C ≠ 0) : 0 < ⟪C, C - A⟫ := by
+private theorem aux_Yj (A C : ℝ³) (h : ⟪A, C⟫ ≤ 0) (hC : C ≠ 0) : 0 < ⟪C, C - A⟫ := by
   have c : ⟪C, A⟫ = ⟪A, C⟫ := real_inner_comm _ _
   have := real_inner_self_pos.2 hC
   simp only [inner_sub_right, c]; linarith
-theorem aux_CAB (A B C : ℝ³) (h : ℝ) : ⟪C - A, B - h • C⟫ = ⟪B, C - A⟫ - h * ⟪C, C - A⟫ := by
+private theorem aux_CAB (A B C : ℝ³) (h : ℝ) : ⟪C - A, B - h • C⟫ = ⟪B, C - A⟫ - h * ⟪C, C - A⟫ := by
   have c : ⟪C, A⟫ = ⟪A, C⟫ := real_inner_comm _ _
   rw [real_inner_comm (C - A) B]
   simp only [inner_sub_right, real_inner_smul_right, inner_sub_left, c]
   ring
-theorem aux_pos4 {w a : ℝ} (hw : 0 < w) (ha : a < 0) : 0 < (0 - a) + w * (0 - a) := by nlinarith
-theorem aux_neg0 {w a : ℝ} (hw : 0 < w) (ha : a < 0) : (0 - 0) + w * (a - 0) < 0 := by nlinarith
-theorem aux_neg5 {w a : ℝ} (ha : a < 0) : (a - 0) + w * (0 - 0) < 0 := by nlinarith
-theorem aux_v3 (H P V : ℝ³) {w c : ℝ} (hw : 0 < w) (hc : 0 < c) (e : w • V = H + c • P)
+private theorem aux_pos4 {w a : ℝ} (hw : 0 < w) (ha : a < 0) : 0 < (0 - a) + w * (0 - a) := by nlinarith
+private theorem aux_neg0 {w a : ℝ} (hw : 0 < w) (ha : a < 0) : (0 - 0) + w * (a - 0) < 0 := by nlinarith
+private theorem aux_neg5 {w a : ℝ} (ha : a < 0) : (a - 0) + w * (0 - 0) < 0 := by nlinarith
+private theorem aux_v3 (H P V : ℝ³) {w c : ℝ} (hw : 0 < w) (hc : 0 < c) (e : w • V = H + c • P)
     (hHP : 0 ≤ ⟪H, P⟫) (hP : P ≠ 0) : 0 < ⟪V, P⟫ := by
   have h2 := congrArg (fun v => ⟪v, P⟫) e
   simp only [real_inner_smul_left, inner_add_left] at h2
   have hPP := real_inner_self_pos.2 hP
   by_contra hcn; push Not at hcn
   nlinarith [mul_nonneg hw.le (neg_nonneg.2 hcn), mul_pos hc hPP]
-theorem aux_HP (R P H : ℝ³) {p : ℝ} (hp : 0 < p) (e : R = p • P) (h : 0 ≤ ⟪R, H⟫) : 0 ≤ ⟪H, P⟫ := by
+private theorem aux_HP (R P H : ℝ³) {p : ℝ} (hp : 0 < p) (e : R = p • P) (h : 0 ≤ ⟪R, H⟫) : 0 ≤ ⟪H, P⟫ := by
   rw [e, real_inner_smul_left] at h
   rw [real_inner_comm]
   by_contra hc; push Not at hc; nlinarith [mul_pos hp (neg_pos.2 hc)]

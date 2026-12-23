@@ -37,7 +37,7 @@ def rowKs (U : List LitW) (Cs : List (List LitW)) (chunks : List (List W)) (n : 
   rowKsc U Cs (decRow n).1 (decRow n).2.1 ((decRow n).2.2.map (litOfCW chunks))
 
 /-- A checked row holds under `rhoW` of every non-Rupert type 24 shape, given the class literals `U` and clauses `Cs`. -/
-theorem rowKsc_holds (U : List LitW) (Cs : List (List LitW)) (F : S0xFac 9 s0x_S24 x) (hx : Function.Injective x)
+private theorem rowKsc_holds (U : List LitW) (Cs : List (List LitW)) (F : S0xFac 9 s0x_S24 x) (hx : Function.Injective x)
     (hNR : ¬ IsRupert (univ.image x)) (hG : GeoOK (geoF F)) (hU : ∀ l ∈ U, evalW (rhoW (geoF F)) l = true)
     (hC : ∀ C ∈ Cs, HoldsW (rhoW (geoF F)) C)
     {fam : Nat} {p : List Nat} {cl : List LitW} (h : rowKsc U Cs fam p cl = true) : HoldsW (rhoW (geoF F)) cl := by

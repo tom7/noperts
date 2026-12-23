@@ -40,7 +40,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 /-- A point of `conv W` outside `W` minimizing a linear functional `ℓ` over
 `W` is a combination of at least two distinct minimizers. -/
-theorem exists_two_of_mem_convexHull_of_isMin (W : Finset E) (ℓ : E →ₗ[ℝ] ℝ) {x : E}
+private theorem exists_two_of_mem_convexHull_of_isMin (W : Finset E) (ℓ : E →ₗ[ℝ] ℝ) {x : E}
     (hx : x ∈ convexHull ℝ (W : Set E)) (hxW : x ∉ W) (hmin : ∀ y ∈ W, ℓ x ≤ ℓ y) :
     ∃ y₁ ∈ W, ∃ y₂ ∈ W, y₁ ≠ y₂ ∧ ℓ y₁ = ℓ x ∧ ℓ y₂ = ℓ x := by
   classical
@@ -153,26 +153,26 @@ end General
 
 section Helpers
 
-theorem inner_rot90_left_self (u : ℝ²) : ⟪rot90 u, u⟫ = 0 := by
+private theorem inner_rot90_left_self (u : ℝ²) : ⟪rot90 u, u⟫ = 0 := by
   simp [rot90, PiLp.inner_apply, Fin.sum_univ_two]; ring
 
-theorem inner_rot90_right_self (u : ℝ²) : ⟪u, rot90 u⟫ = 0 := by
+private theorem inner_rot90_right_self (u : ℝ²) : ⟪u, rot90 u⟫ = 0 := by
   rw [real_inner_comm]; exact inner_rot90_left_self u
 
 /-- Orthogonal decomposition along `u` and `J u`. -/
-theorem norm_sq_smul_eq (u p : ℝ²) :
+private theorem norm_sq_smul_eq (u p : ℝ²) :
     ‖u‖ ^ 2 • p = ⟪u, p⟫ • u + ⟪rot90 u, p⟫ • rot90 u := by
   have hn : ‖u‖ ^ 2 = u 0 ^ 2 + u 1 ^ 2 := by
     rw [EuclideanSpace.real_norm_sq_eq, Fin.sum_univ_two]
   ext i
   fin_cases i <;> simp [rot90, PiLp.inner_apply, Fin.sum_univ_two, hn] <;> ring
 
-theorem inner_rot90_rot90 (u : ℝ²) : ⟪rot90 u, rot90 u⟫ = ‖u‖ ^ 2 := by
+private theorem inner_rot90_rot90 (u : ℝ²) : ⟪rot90 u, rot90 u⟫ = ‖u‖ ^ 2 := by
   rw [real_inner_self_eq_norm_sq, EuclideanSpace.real_norm_sq_eq,
     EuclideanSpace.real_norm_sq_eq, Fin.sum_univ_two, Fin.sum_univ_two]
   simp [rot90]; ring
 
-theorem eq_of_inner_eq_of_inner_rot90_eq {u : ℝ²} (hu : u ≠ 0) {p q : ℝ²}
+private theorem eq_of_inner_eq_of_inner_rot90_eq {u : ℝ²} (hu : u ≠ 0) {p q : ℝ²}
     (hx : ⟪u, p⟫ = ⟪u, q⟫) (hy : ⟪rot90 u, p⟫ = ⟪rot90 u, q⟫) : p = q := by
   have hn : ‖u‖ ^ 2 ≠ 0 := by positivity
   have := norm_sq_smul_eq u p
@@ -181,7 +181,7 @@ theorem eq_of_inner_eq_of_inner_rot90_eq {u : ℝ²} (hu : u ≠ 0) {p q : ℝ²
 
 /-- Disjoint compact convex nonempty subsets of `ℝ` are strictly separated
 by a point `y₀`, with orientation `κ`. -/
-theorem exists_strict_separation_real {A B : Set ℝ} (hA : IsCompact A) (hB : IsCompact B)
+private theorem exists_strict_separation_real {A B : Set ℝ} (hA : IsCompact A) (hB : IsCompact B)
     (hAc : Convex ℝ A) (hBc : Convex ℝ B) (hAn : A.Nonempty) (hBn : B.Nonempty)
     (hdisj : Disjoint A B) :
     ∃ κ y₀ : ℝ, (∀ y ∈ A, 0 < κ * (y₀ - y)) ∧ (∀ y ∈ B, κ * (y₀ - y) < 0) := by
@@ -210,7 +210,7 @@ theorem exists_strict_separation_real {A B : Set ℝ} (hA : IsCompact A) (hB : I
 
 /-- If `f ≤ 0` on a compact set and `g < 0` wherever `f = 0`, then
 `f + δ g < 0` for some `δ > 0`. -/
-theorem exists_pos_add_smul_neg {X : Type*} [TopologicalSpace X] {K : Set X}
+private theorem exists_pos_add_smul_neg {X : Type*} [TopologicalSpace X] {K : Set X}
     (hK : IsCompact K) {f g : X → ℝ}
     (hf : Continuous f) (hg : Continuous g) (hf0 : ∀ n ∈ K, f n ≤ 0)
     (hfg : ∀ n ∈ K, f n = 0 → g n < 0) :

@@ -18,7 +18,7 @@ open Minimality.H24T.SAT
 open Minimality.H24.SAT.Lrat
 
 /-- **The numbered clauses of core ONES are unsatisfiable**, from the kernel-checked LRAT certificate. -/
-theorem coreUnsatONES : Minimality.H24.SAT.CoreUnsat rowsONES := by
+private theorem coreUnsatONES : Minimality.H24.SAT.CoreUnsat rowsONES := by
   intro ρ hρ
   apply ONESunsat ρ
   intro c hc

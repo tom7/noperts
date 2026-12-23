@@ -38,7 +38,7 @@ noncomputable def spa5r_MD (x : Fin 7 → ℝ³) (N3 : ℝ³) : ℝ³ :=
   det3 (x 4 - x 0) (x 5 - x 0) (x 6 - x 0) • cross (x 2 - x 6) N3
 
 /-- Parallelism: `N ⊥ P, R` gives `det3 P R Y • N = ⟪N, Y⟫ • (P × R)`. -/
-theorem spa5r_V {P R Y N : ℝ³} (h1 : ⟪N, P⟫ = 0) (h2 : ⟪N, R⟫ = 0) :
+private theorem spa5r_V {P R Y N : ℝ³} (h1 : ⟪N, P⟫ = 0) (h2 : ⟪N, R⟫ = 0) :
     det3 P R Y • N = ⟪N, Y⟫ • cross P R := by
   simp only [PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial] at h1 h2
   ext i
@@ -61,7 +61,7 @@ theorem spa5r_par1 {N P R Y Z : ℝ³} (h1 : ⟪N, P⟫ = 0) (h2 : ⟪N, R⟫ = 
   linear_combination e
 
 /-- Coefficient determinant in the frame `e4 e5 e6`. -/
-theorem spa5r_det3_coef (e4 e5 e6 : ℝ³) (pa pb pk ra rb rk ya yb yk : ℝ) :
+private theorem spa5r_det3_coef (e4 e5 e6 : ℝ³) (pa pb pk ra rb rk ya yb yk : ℝ) :
     det3 (pa • e4 + pb • e5 + pk • e6) (ra • e4 + rb • e5 + rk • e6) (ya • e4 + yb • e5 + yk • e6) =
       (pa * (rb * yk - rk * yb) - pb * (ra * yk - rk * ya) + pk * (ra * yb - rb * ya)) * det3 e4 e5 e6 := by
   simp only [det3_expand]
@@ -69,7 +69,7 @@ theorem spa5r_det3_coef (e4 e5 e6 : ℝ³) (pa pb pk ra rb rk ya yb yk : ℝ) :
   ring
 
 /-- `BC`: the `2 x 2` determinant of the projection to `span(w, N3)` (Binet). -/
-theorem spa5r_BC (e4 e5 e6 N3 w : ℝ³) (pa pb pk ra rb rk : ℝ) (h4 : ⟪N3, e4⟫ = 0) (h5 : ⟪N3, e5⟫ = 0) :
+private theorem spa5r_BC (e4 e5 e6 N3 w : ℝ³) (pa pb pk ra rb rk : ℝ) (h4 : ⟪N3, e4⟫ = 0) (h5 : ⟪N3, e5⟫ = 0) :
     det3 (pa • e4 + pb • e5 + pk • e6) (ra • e4 + rb • e5 + rk • e6) (cross w N3) =
       ⟪N3, e6⟫ * ((rk * pa - pk * ra) * ⟪e4, w⟫ + (rk * pb - pk * rb) * ⟪e5, w⟫) := by
   have b := spa5n_binet (pa • e4 + pb • e5 + pk • e6) (ra • e4 + rb • e5 + rk • e6) w N3
@@ -96,14 +96,14 @@ theorem spa5r_facet_id {e4 e5 e6 N N3 w P R Y : ℝ³} {pa pb pk ra rb rk ya yb 
   rw [real_inner_smul_right]
   linear_combination key
 
-theorem spa5r_inner_cross (y w N : ℝ³) : ⟪y, cross w N⟫ = ⟪cross y w, N⟫ := by
+private theorem spa5r_inner_cross (y w N : ℝ³) : ⟪y, cross w N⟫ = ⟪cross y w, N⟫ := by
   simp only [PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial, cross]
   simp
   ring
 
 /-- Depth identity, vector form: `⟪y, MD⟫ = ⟪N3, e6⟫ Gm (pa be - pb al + pk (u be - v al))`
 for `y = pa e4 + pb e5 + pk e6`, `w = al e4 + be e5`. -/
-theorem spa5r_depth_vec {e4 e5 e6 N3 : ℝ³} {pa pb pk α β u v : ℝ} (h4 : ⟪N3, e4⟫ = 0) (h5 : ⟪N3, e5⟫ = 0)
+private theorem spa5r_depth_vec {e4 e5 e6 N3 : ℝ³} {pa pb pk α β u v : ℝ} (h4 : ⟪N3, e4⟫ = 0) (h5 : ⟪N3, e5⟫ = 0)
     (ha : ⟪e4, e6⟫ = u * ⟪e4, e4⟫ + v * ⟪e4, e5⟫) (hb : ⟪e5, e6⟫ = u * ⟪e4, e5⟫ + v * ⟪e5, e5⟫) :
     ⟪pa • e4 + pb • e5 + pk • e6, det3 e4 e5 e6 • cross (α • e4 + β • e5) N3⟫ =
       ⟪N3, e6⟫ * ((⟪e4, e4⟫ * ⟪e5, e5⟫ - ⟪e4, e5⟫ ^ 2) * (pa * β - pb * α + pk * (u * β - v * α))) := by
@@ -169,7 +169,7 @@ theorem spa5r_N5_sign {X d K c1 : ℝ} (hd : 0 < d) (hK : 0 < K) (hc1 : c1 ≤ 1
       have : X * d = 0 := by rw [h]; ring
       exact (mul_eq_zero.1 this).resolve_right hd.ne'
 
-theorem spa5r_pos_of_neg_neg {X r R : ℝ} (hr : r < 0) (hR : R < 0) (h : X * r = R) : 0 < X := by
+private theorem spa5r_pos_of_neg_neg {X r R : ℝ} (hr : r < 0) (hR : R < 0) (h : X * r = R) : 0 < X := by
   by_contra hX; push Not at hX; linarith [mul_nonneg_of_nonpos_of_nonpos hX hr.le]
 theorem spa5r_neg_of_pos_neg {X r R : ℝ} (hr : 0 < r) (hR : R < 0) (h : X * r = R) : X < 0 := by
   by_contra hX; push Not at hX; linarith [mul_nonneg hX hr.le]
@@ -198,7 +198,7 @@ theorem spa5r_negg (F : S0xFac 9 s0x_S24 x) (i : Fin 9) (j k : Fin 7) (hj : j �
   rw [F.inner_sub, F.zero i k hk]; linarith [F.neg i j hj]
 
 /-- `c = ⟪e4, e5⟫ >= 0` (the argument of `spa5o_z21_geom`). -/
-theorem spa5r_c_nonneg {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aW F s)
+private theorem spa5r_c_nonneg {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0)) : 0 ≤ ⟪x 4 - x 0, x 5 - x 0⟫ := by
   obtain ⟨u, v, hu, ha, hb, hq, hG, h1, h2, h3, hα, hβ⟩ := spa5n_ctx hT hn hNT hd
@@ -288,7 +288,7 @@ theorem spa5r_N2_pos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     linear_combination id
   exact spa5r_pos_of_neg_neg (by norm_num) (mul_neg_of_neg_of_pos hY (mul_pos_of_neg_of_neg hN (by linarith))) key
 
-theorem spa5r_N1_eq {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
+private theorem spa5r_N1_eq {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) {a b c1 : ℝ}
@@ -324,7 +324,7 @@ theorem spa5r_N1_eq {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     linear_combination id
   exact spa5r_scale (by nlinarith [mul_pos_of_neg_of_neg hY hN]) key
 
-theorem spa5r_N4_eq {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
+private theorem spa5r_N4_eq {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) {a b c1 : ℝ}
@@ -359,7 +359,7 @@ theorem spa5r_N4_eq {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     linear_combination (-1 : ℝ) * id
   exact spa5r_scale (by linarith only [mul_pos_of_neg_of_neg hY hN]) key
 
-theorem spa5r_N7_neg {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
+private theorem spa5r_N7_neg {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) {a b c1 : ℝ}
@@ -400,7 +400,7 @@ theorem spa5r_N7_neg {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     linear_combination id
   exact spa5r_neg_of_pos_neg (by nlinarith) (mul_neg_of_neg_of_pos hY (mul_pos_of_neg_of_neg hN (by linarith))) key
 
-theorem spa5r_N8_neg {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
+private theorem spa5r_N8_neg {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) {a b c1 : ℝ}
@@ -448,7 +448,7 @@ theorem spa5r_N8_neg {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
   rw [← hz2] at key
   exact spa5r_neg_of_pos_neg ht (mul_neg_of_neg_of_pos hY (mul_pos_of_neg_of_neg hN hz')) key
 
-theorem spa5r_N5_iff {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
+private theorem spa5r_N5_iff {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) {a b c1 : ℝ}
@@ -531,7 +531,7 @@ theorem spa5r_depth {F : S0xFac 9 s0x_S24 x} {α β u v pa pb pk : ℝ} {y : ℝ
   ring
 
 /-- The `Tq = be` identity, geometric: `-al ⟪x4 - x6, w⟫ = (u-1) ⟪w, w⟫ - wB (Tq - be)`. -/
-theorem spa5r_Tq_geom {α β u v : ℝ}
+private theorem spa5r_Tq_geom {α β u v : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
     (ha : ⟪x 4 - x 0, x 6 - x 0⟫ = u * ⟪x 4 - x 0, x 4 - x 0⟫ + v * ⟪x 4 - x 0, x 5 - x 0⟫)
     (hb : ⟪x 5 - x 0, x 6 - x 0⟫ = u * ⟪x 4 - x 0, x 5 - x 0⟫ + v * ⟪x 5 - x 0, x 5 - x 0⟫) :
@@ -552,7 +552,7 @@ theorem spa5r_Tq_geom {α β u v : ℝ}
   ring
 
 /-- `N ⊥ w, N3, w × N3`, `w ⊥ N3`, `w ≠ 0`, `N3 ≠ 0` give `N = 0`. -/
-theorem spa5r_perp3 {N w N3 : ℝ³} (h1 : ⟪N, w⟫ = 0) (h2 : ⟪N, N3⟫ = 0) (h3 : ⟪N, cross w N3⟫ = 0)
+private theorem spa5r_perp3 {N w N3 : ℝ³} (h1 : ⟪N, w⟫ = 0) (h2 : ⟪N, N3⟫ = 0) (h3 : ⟪N, cross w N3⟫ = 0)
     (hw : ⟪w, N3⟫ = 0) (hw0 : 0 < ⟪w, w⟫) (hN0 : 0 < ⟪N3, N3⟫) : N = 0 := by
   have V := spa5r_V (Y := cross w N3) h1 h2
   have b := spa5n_binet w N3 w N3

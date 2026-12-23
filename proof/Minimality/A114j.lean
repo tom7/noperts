@@ -31,7 +31,7 @@ variable {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
 
 /-! ## Part 1: `J6 <= 0` (A114 3a) and the n6 facts replacing `t >= 1` -/
 
-theorem n6C_nonpos_114j (c : W3 x F s t) (hV : A101.V3 x F = 0) (he : oblX2 x 5 ≤ oblX2 x 3) :
+private theorem n6C_nonpos_114j (c : W3 x F s t) (hV : A101.V3 x F = 0) (he : oblX2 x 5 ≤ oblX2 x 3) :
     ⟪F.N 6, x 6 - x 1⟫ ≤ 0 := by
   have hV' : ⟪F.N 3, x 6 - x 1⟫ = 0 := hV
   rcases he.lt_or_eq with hlt | heq
@@ -47,13 +47,13 @@ theorem n6C_nonpos_114j (c : W3 x F s t) (hV : A101.V3 x F = 0) (he : oblX2 x 5 
     have := (mul_eq_zero.1 h0).resolve_left hpos.ne'
     exact this.le
 
-theorem n6_01_j (c : WCtx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
+private theorem n6_01_j (c : WCtx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
     (hC : ⟪F.N 6, x 6 - x 1⟫ ≤ 0) : ⟪F.N 6, Tp x (0, 1)⟫ < 0 := by
   have hA := (n6A_pos_101s c hQ hC).1
   rw [tp_inner]; simp only [zero_mul, one_mul]
   linarith
 
-theorem n6Tw_le_114j (c : WCtx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
+private theorem n6Tw_le_114j (c : WCtx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
     (hC : ⟪F.N 6, x 6 - x 1⟫ ≤ 0) : ⟪F.N 6, Tw x (L0' (sdOf x))⟫ ≤ 0 := by
   have a := scA_of_c c
   obtain ⟨hA0, hA⟩ := n6A_pos_101s c hQ hC
@@ -88,7 +88,7 @@ theorem n6Tw_le_114j (c : WCtx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sd
   nlinarith [mul_pos a.hp hn]
 
 /-- signs of facets 2,3,4 at `Tp (l, xs0)` (copy of `signs101u`, endpoint signs without `G4`) -/
-theorem signs_114j (c : WCtx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
+private theorem signs_114j (c : WCtx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
     {xs0 : ℝ} (h0 : 0 < xs0) (h1 : xs0 ≤ xV96J x) :
     ⟪F.N 2, Tp x (l96J x, xs0)⟫ < 0 ∧ ⟪F.N 3, Tp x (l96J x, xs0)⟫ < 0 ∧
     ⟪F.N 4, Tp x (l96J x, xs0)⟫ ≤ 0 := by
@@ -112,7 +112,7 @@ theorem signs_114j (c : WCtx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf
     (line_neg96J c hQ 4 (Or.inr (Or.inr rfl)) h0 h1 V4).1⟩
 
 /-- `n6 <= 0` along the whole line `y = l`, `xs > 0` (copy of `n6le_101u` with `n6(C) <= 0` as input) -/
-theorem n6le_114j (c : WCtx x F s t) (hC : ⟪F.N 6, x 6 - x 1⟫ ≤ 0) {xs : ℝ} (h0 : 0 < xs) :
+private theorem n6le_114j (c : WCtx x F s t) (hC : ⟪F.N 6, x 6 - x 1⟫ ≤ 0) {xs : ℝ} (h0 : 0 < xs) :
     ⟪F.N 6, Tp x (l96J x, xs)⟫ ≤ 0 := by
   have a := scA_of_c c
   have hrel : (sdOf x).p * ⟪F.N 6, x 0 - x 1⟫ + (1 - ((sdOf x).lam - (sdOf x).m)) * ⟪F.N 6, x 2 - x 1⟫ +
@@ -136,7 +136,7 @@ theorem n6le_114j (c : WCtx x F s t) (hC : ⟪F.N 6, x 6 - x 1⟫ ≤ 0) {xs : �
 
 /-! ## Part 2: `T*` estimates without `t >= 1` (the n6 input is `hC`); `hlt_g`, `d3x_113b`, `d4_113b` are reused -/
 
-theorem d3xa_j (c : WCtx x F s t)
+private theorem d3xa_j (c : WCtx x F s t)
     (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
     (hDb : D96J x ≤ (sdOf x).lam * ((sdOf x).m / (sdOf x).d0 - (1 - (sdOf x).θ)))
     {xs0 : ℝ} (hBC : ⟪x 2 - x 1, x 6 - x 1⟫ < 0)
@@ -191,7 +191,7 @@ theorem d3xa_j (c : WCtx x F s t)
 
 
 /-- (17), `z4 > z2`: `(p + D4) w + p R - D4 h > 0`; from `w > -lam` (d3) and `D4 (h + lam) <= p (R - lam)` -/
-theorem d4a_j (c : WCtx x F s t) (hD : (sdOf x).D4 * (sdOf x).h ≤ (sdOf x).p * (sdOf x).R)
+private theorem d4a_j (c : WCtx x F s t) (hD : (sdOf x).D4 * (sdOf x).h ≤ (sdOf x).p * (sdOf x).R)
     (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
     (hDb : D96J x ≤ (sdOf x).lam * ((sdOf x).m / (sdOf x).d0 - (1 - (sdOf x).θ)))
     {xs0 : ℝ} (hBC : ⟪x 2 - x 1, x 6 - x 1⟫ < 0)
@@ -245,7 +245,7 @@ theorem d4a_j (c : WCtx x F s t) (hD : (sdOf x).D4 * (sdOf x).h ≤ (sdOf x).p *
 
 
 /-- 2b starting point (needs `D > 0`, i.e. `k > i`): `(eps, 1)` has `f > 0`, `g3 > 0` and lies in `Om96J`. -/
-theorem start_j (c : WCtx x F s t) (hC : ⟪F.N 6, x 6 - x 1⟫ ≤ 0)
+private theorem start_j (c : WCtx x F s t) (hC : ⟪F.N 6, x 6 - x 1⟫ ≤ 0)
     (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam)) (hD : 0 < D96J x) :
     ∃ p0 ∈ Om96J F, 0 < f96J F p0 ∧ 0 < g96J x p0 := by
   have hl := l96_posJ c hQ
@@ -290,7 +290,7 @@ theorem start_j (c : WCtx x F s t) (hC : ⟪F.N 6, x 6 - x 1⟫ ≤ 0)
 
 
 /-- the limit point `P0 = (0, i/k)` lies in `closure (Om96J F)` (curve `(eps^2, i/k + eps)`). -/
-theorem limit_mem_j (c : WCtx x F s t) (hC : ⟪F.N 6, x 6 - x 1⟫ ≤ 0)
+private theorem limit_mem_j (c : WCtx x F s t) (hC : ⟪F.N 6, x 6 - x 1⟫ ≤ 0)
     (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam)) (hD : 0 < D96J x) :
     (0, ⟪x 2 - x 1, x 0 - x 1⟫ / ⟪x 2 - x 1, x 6 - x 1⟫) ∈ closure (Om96J F) := by
   obtain ⟨-, -, hAB, hAC, hBC0, -, -, hCC⟩ := gm_pos83_c c
@@ -346,7 +346,7 @@ theorem limit_mem_j (c : WCtx x F s t) (hC : ⟪F.N 6, x 6 - x 1⟫ ≤ 0)
 
 
 /-- 2c finish: `g3(P0) >= 0` -/
-theorem limit_j (c : WCtx x F s t) (hC : ⟪F.N 6, x 6 - x 1⟫ ≤ 0) (hL : ¬ Gen.LexAny F)
+private theorem limit_j (c : WCtx x F s t) (hC : ⟪F.N 6, x 6 - x 1⟫ ≤ 0) (hL : ¬ Gen.LexAny F)
     (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam)) (hD : 0 < D96J x) :
     0 ≤ g96J x (0, ⟪x 2 - x 1, x 0 - x 1⟫ / ⟪x 2 - x 1, x 6 - x 1⟫) := by
   obtain ⟨p0, hp0, hf0, hg0⟩ := start_j c hC hQ hD
@@ -503,7 +503,7 @@ theorem D_bound_j (c : WCtx x F s t) (hC : ⟪F.N 6, x 6 - x 1⟫ ≤ 0) (hL : �
 
 /-! ## Part 3: claim 4 -/
 
-theorem hDb_114j (c : WCtx x F s t) (hC : ⟪F.N 6, x 6 - x 1⟫ ≤ 0)
+private theorem hDb_114j (c : WCtx x F s t) (hC : ⟪F.N 6, x 6 - x 1⟫ ≤ 0)
     (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam)) :
     D96J x ≤ (sdOf x).lam * ((sdOf x).m / (sdOf x).d0 - (1 - (sdOf x).θ)) := by
   have a := scA_of_c c

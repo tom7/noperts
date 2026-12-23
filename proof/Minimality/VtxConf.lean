@@ -81,19 +81,19 @@ theorem inner_Na_v (E : VtxConf V u v a c b p q n Na Nb κa κb) : ⟪Na, v⟫ =
 theorem inner_Na_a (E : VtxConf V u v a c b p q n Na Nb κa κb) : ⟪Na, a⟫ = κa :=
   (E.faceA a E.ha).mp (Or.inr (Or.inl rfl))
 
-theorem inner_Nb_v (E : VtxConf V u v a c b p q n Na Nb κa κb) : ⟪Nb, v⟫ = κb :=
+private theorem inner_Nb_v (E : VtxConf V u v a c b p q n Na Nb κa κb) : ⟪Nb, v⟫ = κb :=
   (E.faceB v E.hv).mp (Or.inl rfl)
 
-theorem inner_Nb_b (E : VtxConf V u v a c b p q n Na Nb κa κb) : ⟪Nb, b⟫ = κb :=
+private theorem inner_Nb_b (E : VtxConf V u v a c b p q n Na Nb κa κb) : ⟪Nb, b⟫ = κb :=
   (E.faceB b E.hb).mp (Or.inr (Or.inl rfl))
 
-theorem inner_Nb_n (E : VtxConf V u v a c b p q n Na Nb κa κb) : ⟪Nb, n⟫ = κb :=
+private theorem inner_Nb_n (E : VtxConf V u v a c b p q n Na Nb κa κb) : ⟪Nb, n⟫ = κb :=
   (E.faceB n E.hn).mp (Or.inr (Or.inr rfl))
 
 theorem Na_av (E : VtxConf V u v a c b p q n Na Nb κa κb) : ⟪Na, a - v⟫ = 0 := by
   rw [inner_sub_right, E.inner_Na_a, E.inner_Na_v, sub_self]
 
-theorem Nb_bv (E : VtxConf V u v a c b p q n Na Nb κa κb) : ⟪Nb, b - v⟫ = 0 := by
+private theorem Nb_bv (E : VtxConf V u v a c b p q n Na Nb κa κb) : ⟪Nb, b - v⟫ = 0 := by
   rw [inner_sub_right, E.inner_Nb_b, E.inner_Nb_v, sub_self]
 
 /-- A point of `V` off the face `F_a` lies strictly below it. -/
@@ -103,7 +103,7 @@ theorem Na_lt (E : VtxConf V u v a c b p q n Na Nb κa κb) {z : ℝ³} (hz : z 
     rcases (E.faceA z hz).mpr e with e | e | e | e
     exacts [h1 e, h2 e, h3 e, h4 e]
 
-theorem Nb_lt (E : VtxConf V u v a c b p q n Na Nb κa κb) {z : ℝ³} (hz : z ∈ V)
+private theorem Nb_lt (E : VtxConf V u v a c b p q n Na Nb κa κb) {z : ℝ³} (hz : z ∈ V)
     (h1 : z ≠ v) (h2 : z ≠ b) (h3 : z ≠ n) : ⟪Nb, z⟫ < κb :=
   lt_of_le_of_ne (E.faceB_le z hz) fun e => by
     rcases (E.faceB z hz).mpr e with e | e | e
@@ -114,7 +114,7 @@ theorem Na_bv (E : VtxConf V u v a c b p q n Na Nb κa κb) : ⟪Na, b - v⟫ < 
   have := E.Na_lt E.hb (Ne.symm hvb) (Ne.symm hab) hbp hbq
   rw [inner_sub_right, E.inner_Na_v]; linarith
 
-theorem Nb_av (E : VtxConf V u v a c b p q n Na Nb κa κb) : ⟪Nb, a - v⟫ < 0 := by
+private theorem Nb_av (E : VtxConf V u v a c b p q n Na Nb κa κb) : ⟪Nb, a - v⟫ < 0 := by
   obtain ⟨hva, -, -, -, -, -, -, hab, -, -, han, -⟩ := E.ne7
   have := E.Nb_lt E.ha (Ne.symm hva) hab han
   rw [inner_sub_right, E.inner_Nb_v]; linarith
@@ -123,10 +123,10 @@ theorem cross_ne (E : VtxConf V u v a c b p q n Na Nb κa κb) {y y' : ℝ³} (h
     (hy' : y' ∈ V) (hne : y ≠ y') : cross (y' - y) u ≠ 0 :=
   E.par y hy y' hy' hne
 
-theorem cross_av (E : VtxConf V u v a c b p q n Na Nb κa κb) : cross (a - v) u ≠ 0 :=
+private theorem cross_av (E : VtxConf V u v a c b p q n Na Nb κa κb) : cross (a - v) u ≠ 0 :=
   E.cross_ne E.hv E.ha E.ne7.1
 
-theorem cross_bv (E : VtxConf V u v a c b p q n Na Nb κa κb) : cross (b - v) u ≠ 0 :=
+private theorem cross_bv (E : VtxConf V u v a c b p q n Na Nb κa κb) : cross (b - v) u ≠ 0 :=
   E.cross_ne E.hv E.hb E.ne7.2.2.1
 
 /-- The test along the side `v a` is a multiple of the face functional of `F_a`. -/
@@ -136,7 +136,7 @@ theorem det_a_rel (E : VtxConf V u v a c b p q n Na Nb κa κb) (X : ℝ³) :
   rw [real_inner_comm Na u, E.Na_u, real_inner_comm Na (a - v), E.Na_av] at this
   linarith
 
-theorem det_b_rel (E : VtxConf V u v a c b p q n Na Nb κa κb) (X : ℝ³) :
+private theorem det_b_rel (E : VtxConf V u v a c b p q n Na Nb κa κb) (X : ℝ³) :
     det3 (v - b) X u * ⟪Nb, a - v⟫ = det3 (v - b) (a - v) u * ⟪Nb, X⟫ := by
   have hbv : ⟪Nb, v - b⟫ = 0 := by rw [inner_sub_right, E.inner_Nb_b, E.inner_Nb_v, sub_self]
   have := det3_mul_inner_sub (v - b) u X (a - v) Nb
@@ -253,14 +253,14 @@ theorem cyc (E : VtxConf V u v a c b p q n Na Nb κa κb) :
     rw [e]; exact E.dba_pos
   · exact E.det_b_pos E.hc hvc.symm hcb hcn
 
-theorem Na_ne (E : VtxConf V u v a c b p q n Na Nb κa κb) : Na ≠ 0 := by
+private theorem Na_ne (E : VtxConf V u v a c b p q n Na Nb κa κb) : Na ≠ 0 := by
   intro h0; have := E.Na_bv; rw [h0, inner_zero_left] at this; exact lt_irrefl _ this
 
-theorem Nb_ne (E : VtxConf V u v a c b p q n Na Nb κa κb) : Nb ≠ 0 := by
+private theorem Nb_ne (E : VtxConf V u v a c b p q n Na Nb κa κb) : Nb ≠ 0 := by
   intro h0; have := E.Nb_av; rw [h0, inner_zero_left] at this; exact lt_irrefl _ this
 
 /-- A point of `F_a` over the open side `(v, a)`, from its coordinates in the face. -/
-theorem side_s (E : VtxConf V u v a c b p q n Na Nb κa κb) {m : ℝ³} (hmV : m ∈ V)
+private theorem side_s (E : VtxConf V u v a c b p q n Na Nb κa κb) {m : ℝ³} (hmV : m ∈ V)
     (hmv : m ≠ v) (hma : m ≠ a) {s δ : ℝ} (hmeq : m = v + s • (a - v) + δ • u) :
     0 < s ∧ s < 1 := by
   obtain ⟨hva, hvc, hvb, -, -, -, hac, hab, -⟩ := E.ne7

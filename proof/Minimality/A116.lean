@@ -24,13 +24,13 @@ open Minimality.A97 Minimality.A66 Minimality.A99 Minimality.A103 Minimality.A10
 variable {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
 
 /-- value of the facet-`t` form on the view `a A + b B - C` -/
-theorem fvT_116 (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (a b : ℝ) :
+private theorem fvT_116 (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (a b : ℝ) :
     ⟪F.N t, V3_103 x a b (-1)⟫ = a * (F.f t (x 0) - F.f t (x 1)) + b * (F.f t (x 2) - F.f t (x 1))
       - (F.f t (x 6) - F.f t (x 1)) := by
   rw [fv_103]; ring
 
 /-- the view lemma: facet signs of `T = alpha A + beta B - C` and the two rim comparisons -/
-theorem lexany_view_116 (c : Ctx F s t) (hK : 1 < Yf x 3 1 + Yf x 3 2)
+private theorem lexany_view_116 (c : Ctx F s t) (hK : 1 < Yf x 3 1 + Yf x 3 2)
     (α β : ℝ) (hα : 0 < α) (hβ : 0 < β) (hs : α + β ≤ 1)
     (hU : α + Uq103 F * β < Vq103 F)
     (h6 : α * (F.f 6 (x 0) - F.f 6 (x 1)) + β * (F.f 6 (x 2) - F.f 6 (x 1)) <
@@ -103,7 +103,7 @@ theorem lexany_view_116 (c : Ctx F s t) (hK : 1 < Yf x 3 1 + Yf x 3 2)
         Or.inl (by dsimp only [rim4_103, Matrix.cons_val]; linarith)⟩
 
 /-- facet 6 at the view `V A - C`: `V a - c < 0` (as `fD6_103`, but as a plain inequality) -/
-theorem row6_116 (c : Ctx F s t) (hqe : Yf x 3 1 < Yf x 5 1) :
+private theorem row6_116 (c : Ctx F s t) (hqe : Yf x 3 1 < Yf x 5 1) :
     Vq103 F * (F.f 6 (x 0) - F.f 6 (x 1)) - (F.f 6 (x 6) - F.f 6 (x 1)) < 0 := by
   have hU1 := Uq103_lt_one F
   have inc3 := inc_103 F 3 (Or.inl rfl)

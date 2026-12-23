@@ -35,7 +35,7 @@ def lexSW (a b : S3W) : S3W :=
   (orW a.1 (andW (andW a.1.neg a.2.neg) b.1), orW a.2 (andW (andW a.1.neg a.2.neg) b.2))
 
 /-- **`lexS_sound`.** -/
-theorem lexS_sound {ρ : W → Bool} (hP : ProperW ρ) (hG : GateOKW ρ) {a b : S3W} {ra rb : ℝ}
+private theorem lexS_sound {ρ : W → Bool} (hP : ProperW ρ) (hG : GateOKW ρ) {a b : S3W} {ra rb : ℝ}
     (ha : SgW ρ a ra) (hb : SgW ρ b rb) : LexSg ρ (lexSW a b) ra rb := by
   obtain ⟨a1, a2⟩ := ha
   obtain ⟨b1, b2⟩ := hb
@@ -48,14 +48,14 @@ theorem lexS_sound {ρ : W → Bool} (hP : ProperW ρ) (hG : GateOKW ρ) {a b : 
     | (subst h'; simp [h, not_lt.mpr h.le])
     | simp [h, h', h.ne, h.ne', not_lt.mpr h.le, not_lt.mpr h'.le]
 
-theorem LexSg_neg {ρ : W → Bool} {t : S3W} {a b : ℝ} (h : LexSg ρ t a b) : LexSg ρ (negSW t) (-a) (-b) := by
+private theorem LexSg_neg {ρ : W → Bool} {t : S3W} {a b : ℝ} (h : LexSg ρ t a b) : LexSg ρ (negSW t) (-a) (-b) := by
   refine ⟨h.2, ?_⟩
   simpa [negSW] using h.1
 
-theorem LexSg_congr {ρ : W → Bool} {t : S3W} {a b a' b' : ℝ} (h : LexSg ρ t a b) (ha : a = a') (hb : b = b') :
+private theorem LexSg_congr {ρ : W → Bool} {t : S3W} {a b a' b' : ℝ} (h : LexSg ρ t a b) (ha : a = a') (hb : b = b') :
     LexSg ρ t a' b' := by subst ha; subst hb; exact h
 
-theorem lp_excl {a b : ℝ} (h : h21b_LP a b) : ¬ h21b_LP (-a) (-b) := by
+private theorem lp_excl {a b : ℝ} (h : h21b_LP a b) : ¬ h21b_LP (-a) (-b) := by
   unfold h21b_LP at *
   rintro h'
   rcases h with h | ⟨h1, h2⟩ <;> rcases h' with h' | ⟨h3, h4⟩ <;> linarith
@@ -72,7 +72,7 @@ theorem lp_none {a b : ℝ} (h1 : ¬ h21b_LP a b) (h2 : ¬ h21b_LP (-a) (-b)) : 
   · exact absurd (Or.inl ha) h1
 
 /-- The lex sign is the real sign of `a + eps * b` for all small `eps > 0`. -/
-theorem lex_eps {ρ : W → Bool} {t : S3W} {a b : ℝ} (h : LexSg ρ t a b) :
+private theorem lex_eps {ρ : W → Bool} {t : S3W} {a b : ℝ} (h : LexSg ρ t a b) :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ), SgW ρ t (a + ε * b) := by
   by_cases h1 : h21b_LP a b
   · filter_upwards [eventually_pos_affine h1] with ε hε
@@ -92,7 +92,7 @@ theorem lex_eps {ρ : W → Bool} {t : S3W} {a b : ℝ} (h : LexSg ρ t a b) :
 
 /-- **`lex_z3`.**  If three lex signs have first components and second components each summing to 0, the
 three-term zsum clauses hold (`z4W` with the zero sign as fourth term). -/
-theorem lex_z3 {ρ : W → Bool} (hP : ProperW ρ) {t1 t2 t3 : S3W} {a1 b1 a2 b2 a3 b3 : ℝ}
+private theorem lex_z3 {ρ : W → Bool} (hP : ProperW ρ) {t1 t2 t3 : S3W} {a1 b1 a2 b2 a3 b3 : ℝ}
     (h1 : LexSg ρ t1 a1 b1) (h2 : LexSg ρ t2 a2 b2) (h3 : LexSg ρ t3 a3 b3)
     (ha : a1 + a2 + a3 = 0) (hb : b1 + b2 + b3 = 0) :
     ∀ cl ∈ z4W t1 t2 t3 zeroSW, HoldsW ρ cl := by
@@ -105,7 +105,7 @@ theorem lex_z3 {ρ : W → Bool} (hP : ProperW ρ) {t1 t2 t3 : S3W} {a1 b1 a2 b2
 /-- `kS(side, x)`: `x` for side `+` (`sd = 1`), else its negation. -/
 def kSW (sd : Nat) (x : S3W) : S3W := if sd = 1 then x else negSW x
 
-theorem kSW_sg {ρ : W → Bool} {x : S3W} {r : ℝ} (sd : Nat) (h : SgW ρ x r) : SgW ρ (kSW sd x) (sdR sd * r) := by
+private theorem kSW_sg {ρ : W → Bool} {x : S3W} {r : ℝ} (sd : Nat) (h : SgW ρ x r) : SgW ρ (kSW sd x) (sdR sd * r) := by
   unfold kSW sdR
   by_cases hs : sd = 1
   · simpa [hs] using h
@@ -122,11 +122,11 @@ def ordDW (t f sd a b : Nat) : S3W := if a < b then DpW t f sd (EI a b) else neg
 /-- The vector whose inner product with `D_q` is the second order depth `R(f,q)` (`Rtie`). -/
 noncomputable def Gv (g : Geo) (t f : Nat) : ℝ³ := if Z0 g t f then g.dv f else dplus g t f
 
-theorem Rtie_eq (g : Geo) (t f q : Nat) : Rtie g t f q = ⟪Gv g t f, g.dv q⟫ := by
+private theorem Rtie_eq (g : Geo) (t f q : Nat) : Rtie g t f q = ⟪Gv g t f, g.dv q⟫ := by
   unfold Rtie Gv
   by_cases hz : Z0 g t f <;> simp [hz, Rr]
 
-theorem dv_EI (g : Geo) {a b : Nat} (ha : a < 7) (hb : b < 7) (hab : a < b) :
+private theorem dv_EI (g : Geo) {a b : Nat} (ha : a < 7) (hb : b < 7) (hab : a < b) :
     g.dv (EI a b) = g.x a - g.x b := by
   have h := vv_EI g hab hb
   have h21 := EI_lt21 a ha b hb hab
@@ -144,11 +144,11 @@ theorem Rff_pos {g : Geo} {t f : Nat} (hv : g.dv f ≠ 0) : 0 < Rtie g t f f := 
 
 theorem evalW_ltrueW (g : Geo) : evalW (rhoW g) ltrueW = true := by
   simp [evalW, ltrueW, rhoW, rho]
-theorem evalW_lfalseW (g : Geo) : evalW (rhoW g) lfalseW = false := by
+private theorem evalW_lfalseW (g : Geo) : evalW (rhoW g) lfalseW = false := by
   simp [evalW, lfalseW, rhoW, rho]
 
 /-- `Dp(q)` is the lex sign of `(P(f,q), side R(f,q) / R(f,f))`. -/
-theorem DpW_lex {g : Geo} {t f : Nat} (hv : g.dv f ≠ 0) (sd q : Nat) :
+private theorem DpW_lex {g : Geo} {t f : Nat} (hv : g.dv f ≠ 0) (sd q : Nat) :
     LexSg (rhoW g) (DpW t f sd q) (Pp g t f q) ((Rtie g t f f)⁻¹ * (sdR sd * Rtie g t f q)) := by
   have hR := Rff_pos (t := t) hv
   by_cases hq : q = f
@@ -184,7 +184,7 @@ theorem ordDW_lex {g : Geo} {t f : Nat} (hv : g.dv f ≠ 0) (sd : Nat) {a b : Na
     · rw [inner_sub_right, inner_sub_right]; ring
 
 /-- Family 34, real form: the three-term zsum of `ordD` at the tie view. -/
-theorem fam34_core {g : Geo} (hG : GeoOK g) {t f : Nat} (hf : f < 21) (sd : Nat) {a b c : Nat}
+private theorem fam34_core {g : Geo} (hG : GeoOK g) {t f : Nat} (hf : f < 21) (sd : Nat) {a b c : Nat}
     (ha : a < 7) (hb : b < 7) (hc : c < 7) (hab : a ≠ b) (hbc : b ≠ c) (hca : c ≠ a) :
     ∀ cl ∈ z4W (ordDW t f sd a b) (ordDW t f sd b c) (ordDW t f sd c a) zeroSW, HoldsW (rhoW g) cl := by
   have hv := dv_ne hG hf
@@ -217,7 +217,7 @@ theorem fam34_sound {g : Geo} (hG : GeoOK g) {t f sd a b c : Nat} {cl : List Lit
 
 /-! ### Family 35: second order axioms -/
 
-theorem HoldsW_append {ρ : W → Bool} {a b : List LitW} : HoldsW ρ (a ++ b) ↔ HoldsW ρ a ∨ HoldsW ρ b := by
+private theorem HoldsW_append {ρ : W → Bool} {a b : List LitW} : HoldsW ρ (a ++ b) ↔ HoldsW ρ a ∨ HoldsW ρ b := by
   unfold HoldsW
   constructor
   · rintro ⟨l, h, e⟩
@@ -228,7 +228,7 @@ theorem HoldsW_append {ρ : W → Bool} {a b : List LitW} : HoldsW ρ (a ++ b) �
     · exact ⟨l, List.mem_append.mpr (Or.inl h), e⟩
     · exact ⟨l, List.mem_append.mpr (Or.inr h), e⟩
 
-theorem not_holds_append {ρ : W → Bool} {a b : List LitW} (h : ¬ HoldsW ρ (a ++ b)) :
+private theorem not_holds_append {ρ : W → Bool} {a b : List LitW} (h : ¬ HoldsW ρ (a ++ b)) :
     ¬ HoldsW ρ a ∧ ¬ HoldsW ρ b := by
   rw [HoldsW_append] at h; exact not_or.mp h
 
@@ -240,20 +240,20 @@ def eqNL (x : S3W) (sg : Int) : List LitW :=
 def forceL (b : List LitW) (x : S3W) (sg : Int) : List (List LitW) :=
   if 0 < sg then [b ++ [x.1]] else if sg < 0 then [b ++ [x.2]] else [b ++ [x.1.neg], b ++ [x.2.neg]]
 
-theorem single_neg_false {ρ : W → Bool} {l : LitW} (hn : ¬ HoldsW ρ [l.neg]) : evalW ρ l = true := by
+private theorem single_neg_false {ρ : W → Bool} {l : LitW} (hn : ¬ HoldsW ρ [l.neg]) : evalW ρ l = true := by
   by_contra e
   apply hn
   refine ⟨l.neg, by simp, ?_⟩
   rw [evalW_neg]; simpa using e
 
-theorem pair_zero {ρ : W → Bool} {x : S3W} {r : ℝ} (h : SgW ρ x r) (hn : ¬ HoldsW ρ [x.1, x.2]) : r = 0 := by
+private theorem pair_zero {ρ : W → Bool} {x : S3W} {r : ℝ} (h : SgW ρ x r) (hn : ¬ HoldsW ρ [x.1, x.2]) : r = 0 := by
   have e1 : evalW ρ x.1 ≠ true := fun e => hn ⟨x.1, by simp, e⟩
   have e2 : evalW ρ x.2 ≠ true := fun e => hn ⟨x.2, by simp, e⟩
   have a1 : ¬ 0 < r := fun hr => e1 (h.1.mpr hr)
   have a2 : ¬ r < 0 := fun hr => e2 (h.2.mpr hr)
   exact le_antisymm (not_lt.mp a1) (not_lt.mp a2)
 
-theorem eqNL_sem {ρ : W → Bool} {x : S3W} {r : ℝ} (h : SgW ρ x r) (sg : Int)
+private theorem eqNL_sem {ρ : W → Bool} {x : S3W} {r : ℝ} (h : SgW ρ x r) (sg : Int)
     (hn : ¬ HoldsW ρ (eqNL x sg)) : (0 < sg → 0 < r) ∧ (sg < 0 → r < 0) ∧ (sg = 0 → r = 0) := by
   rcases lt_trichotomy sg 0 with hs | hs | hs
   · have : eqNL x sg = [x.2.neg] := by simp [eqNL, not_lt.mpr hs.le, hs]
@@ -269,7 +269,7 @@ theorem eqNL_sem {ρ : W → Bool} {x : S3W} {r : ℝ} (h : SgW ρ x r) (sg : In
     exact ⟨fun _ => h.1.mp (single_neg_false hn), fun h' => absurd h' (not_lt.mpr hs.le),
       fun h' => absurd h' hs.ne'⟩
 
-theorem forceL_sound {ρ : W → Bool} {b : List LitW} {x : S3W} {r : ℝ} (sg : Int) (hx : SgW ρ x r)
+private theorem forceL_sound {ρ : W → Bool} {b : List LitW} {x : S3W} {r : ℝ} (sg : Int) (hx : SgW ρ x r)
     (hb : ¬ HoldsW ρ b → (0 < sg → 0 < r) ∧ (sg < 0 → r < 0) ∧ (sg = 0 → r = 0)) :
     ∀ c ∈ forceL b x sg, HoldsW ρ c := by
   intro c hc
@@ -301,7 +301,7 @@ theorem forceL_sound {ρ : W → Bool} {b : List LitW} {x : S3W} {r : ℝ} (sg :
 
 /-- The sign algebra of the master identity: `B W = A R`, `W > 0`, `A` of sign `s1`, `B` of sign `s2`,
 so `R` has the sign `s1 s2`. -/
-theorem sign_core {W A R B : ℝ} (hW : 0 < W) (e : B * W = A * R) {s1 s2 : Int}
+private theorem sign_core {W A R B : ℝ} (hW : 0 < W) (e : B * W = A * R) {s1 s2 : Int}
     (hs1 : s1 = 1 ∨ s1 = -1) (hs2 : s2 = -1 ∨ s2 = 0 ∨ s2 = 1)
     (hA1 : 0 < s1 → 0 < A) (hA2 : s1 < 0 → A < 0)
     (hB1 : 0 < s2 → 0 < B) (hB2 : s2 < 0 → B < 0) (hB3 : s2 = 0 → B = 0) :
@@ -335,7 +335,7 @@ theorem sign_core {W A R B : ℝ} (hW : 0 < W) (e : B * W = A * R) {s1 s2 : Int}
     nlinarith [mul_pos hB hW, mul_nonneg (neg_nonneg.mpr hA.le) h']
 
 /-- Family 35 kind 0: `Z0 -> P(f,b) = 0`, as the clauses `{-z, -P.p}`, `{-z, -P.q}`. -/
-theorem z0_rows (g : Geo) (t f b : Nat) :
+private theorem z0_rows (g : Geo) (t f b : Nat) :
     ∀ c ∈ [[(Z0L t f).neg, (liftS (PS t f b)).1.neg], [(Z0L t f).neg, (liftS (PS t f b)).2.neg]],
       HoldsW (rhoW g) c := by
   intro c hc
@@ -362,7 +362,7 @@ theorem z0_rows (g : Geo) (t f b : Nat) :
     · exact ⟨_, by simp, hl⟩
 
 /-- Family 35 kind 1 (RH rows). -/
-theorem rh_rows {g : Geo} (t f x b : Nat) {s1 s2 : Int} (hs1 : s1 = 1 ∨ s1 = -1)
+private theorem rh_rows {g : Geo} (t f x b : Nat) {s1 s2 : Int} (hs1 : s1 = 1 ∨ s1 = -1)
     (hs2 : s2 = -1 ∨ s2 = 0 ∨ s2 = 1) :
     ∀ c ∈ forceL ([(liftS (PS t f x)).1, (liftS (PS t f x)).2] ++ eqNL (liftS (PS t b f)) s1 ++
       eqNL (liftS (PS t b x)) s2) (RS t f x) (s1 * s2), HoldsW (rhoW g) c := by
@@ -385,7 +385,7 @@ theorem rh_rows {g : Geo} (t f x b : Nat) {s1 s2 : Int} (hs1 : s1 = 1 ∨ s1 = -
   simpa [Rtie, hz] using key
 
 /-- Family 35 kind 2 (KA rows). -/
-theorem ka_rows {g : Geo} (hG : GeoOK g) {t f s b : Nat} (hf : f < 21) (hb : b < 21) {view : Nat} {k : Int}
+private theorem ka_rows {g : Geo} (hG : GeoOK g) {t f s b : Nat} (hf : f < 21) (hb : b < 21) {view : Nat} {k : Int}
     (hl : lsOK t s view k = true) {s1 s2 : Int} (hs1 : s1 = 1 ∨ s1 = -1)
     (hs2 : s2 = -1 ∨ s2 = 0 ∨ s2 = 1) :
     ∀ c ∈ forceL ([(liftS (lsS view k f)).1, (liftS (lsS view k f)).2] ++ eqNL (liftS (PS t f b)) s1 ++

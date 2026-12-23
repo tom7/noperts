@@ -86,14 +86,14 @@ theorem c2_gram_pos (F : S0xFac 9 s0x_S24 x) : 0 < cG00 x * cG11 x - ch01 x ^ 2 
 /-! ### Pure algebra -/
 
 /-- (1b) the 2-row identity. -/
-theorem identity_1b (p q r a b c z0 z2 z3 z4 z6 : ℝ)
+private theorem identity_1b (p q r a b c z0 z2 z3 z4 z6 : ℝ)
     (h3 : z3 = p * z0 + q * z2 + r * z6) (h4 : z4 = a * z0 + b * z2 + c * z6) :
     (q - b) * (z2 - z3) + (1 - q) * (z4 - z3) =
       (a * (1 - q) - p * (1 - b)) * z0 + (c * (1 - q) - r * (1 - b)) * z6 := by
   subst h3 h4; ring
 
 /-- (2.0) the PD identity. -/
-theorem identity_20 (o3 g00 g11 ch01 z0 z2 : ℝ) (h0 : z0 = g00 - o3 * ch01)
+private theorem identity_20 (o3 g00 g11 ch01 z0 z2 : ℝ) (h0 : z0 = g00 - o3 * ch01)
     (h2 : z2 = o3 * g11 - ch01) :
     g00 * z2 + ch01 * z0 = o3 * (g00 * g11 - ch01 ^ 2) := by
   subst h0 h2; ring

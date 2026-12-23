@@ -42,7 +42,7 @@ theorem inner_V236 (F : S0xFac 9 s0x_S24 x) (t : Fin 9) :
 
 /-! ### pure cores -/
 
-theorem core1 {f1 f0 f2 f3 f6 p q r lam : ℝ} (h1 : f2 < 0) (h6 : f6 = 0) (h0 : f0 = 0) (h1' : f1 = 0)
+private theorem core1 {f1 f0 f2 f3 f6 p q r lam : ℝ} (h1 : f2 < 0) (h6 : f6 = 0) (h0 : f0 = 0) (h1' : f1 = 0)
     (e3 : f3 = f1 + p * (f0 - f1) + q * (f2 - f1) + r * (f6 - f1)) (h : 1 - q < lam) :
     0 < (f2 - f3) - lam * (f2 - f6) := by
   subst h6 h0 h1'
@@ -86,10 +86,10 @@ theorem holeRow4_frame (hR : LC126Red.HoleRows x) :
     Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons] at h4
   linear_combination h4
 
-theorem num_core (u2 u6 w : ℝ³) : ⟪u2 - w, u2 - u6⟫ = ⟪u2, u2⟫ - ⟪u2, u6⟫ - (⟪w, u2⟫ - ⟪w, u6⟫) := by
+private theorem num_core (u2 u6 w : ℝ³) : ⟪u2 - w, u2 - u6⟫ = ⟪u2, u2⟫ - ⟪u2, u6⟫ - (⟪w, u2⟫ - ⟪w, u6⟫) := by
   simp only [inner_sub_left, inner_sub_right]; ring
 
-theorem den_core (u2 u6 : ℝ³) : ⟪u2 - u6, u2 - u6⟫ = ⟪u2, u2⟫ - 2 * ⟪u2, u6⟫ + ⟪u6, u6⟫ := by
+private theorem den_core (u2 u6 : ℝ³) : ⟪u2 - u6, u2 - u6⟫ = ⟪u2, u2⟫ - 2 * ⟪u2, u6⟫ + ⟪u6, u6⟫ := by
   have := real_inner_comm u2 u6
   simp only [inner_sub_left, inner_sub_right]; linarith
 

@@ -30,7 +30,7 @@ def J64RightG10 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   J64RightG9 F ∧ R25zCut F ∧ R25zCut (Sym.sym24 F)
 
 /-- [PROVED] On the hole, `J64RightG9 ⊆ J64RightG10`. -/
-theorem all12_rightG10_of {F : S0xFac 9 s0x_S24 x} (h : J64RightG9 F) (hF : HoleFull x F) : J64RightG10 F :=
+private theorem all12_rightG10_of {F : S0xFac 9 s0x_S24 x} (h : J64RightG9 F) (hF : HoleFull x F) : J64RightG10 F :=
   ⟨h, (r25zCut_of_hole hF).1, (r25zCut_of_hole hF).2⟩
 
 /-- [OPEN residue] **`Q45ResWAll11` with `J64RightG10` for `J64RightG9`**. -/

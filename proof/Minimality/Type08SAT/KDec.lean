@@ -66,7 +66,7 @@ def rowSc (U : List LitW) (fam : Nat) (p : List Nat) (cl : List LitW) : Bool :=
   rowWc U fam p cl || rowSplit fam p cl
 
 /-- A checked split row holds under `rhoW` of every non-Rupert type 08 shape with `GeoOK`. -/
-theorem rowSplit_holds (F : S0xFac 7 f08 x) (hx : Function.Injective x)
+private theorem rowSplit_holds (F : S0xFac 7 f08 x) (hx : Function.Injective x)
     (hNR : ¬ IsRupert (univ.image x)) (hG : GeoOK (geoF F))
     {fam : Nat} {p : List Nat} {cl : List LitW} (h : rowSplit fam p cl = true) : HoldsW (rhoW (geoF F)) cl := by
   unfold rowSplit at h

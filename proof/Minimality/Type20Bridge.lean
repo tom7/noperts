@@ -277,7 +277,7 @@ namespace Minimality.CaseC20
 
 set_option maxRecDepth 100000 in
 /-- The relabelling `R` maps each face of type 20 to a face of type 20. -/
-lemma rperm_faces : ∀ f ∈ sevenTypeFaces 19, f.image rperm ∈ sevenTypeFaces 19 := by decide
+private lemma rperm_faces : ∀ f ∈ sevenTypeFaces 19, f.image rperm ∈ sevenTypeFaces 19 := by decide
 
 /-- If `x` realizes the faces of type 20, so does the relabelled point set `x ∘ R`. -/
 lemma realizesFaces_rperm {x : Fin 7 → ℝ³} (hR : RealizesFaces x (sevenTypeFaces 19)) :

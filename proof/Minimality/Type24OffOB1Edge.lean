@@ -66,8 +66,8 @@ abbrev rfE26N1 : List (List ViewGen.RimAtom) :=
   [[(5, 0, 0, .zero)], [(3, 0, 0, .pos)], [(3, 5, 0, .pos)], [(1, 0, 0, .pos)], [(1, 5, 0, .pos)],
     [(6, 3, 0, .pos)], [(6, 0, 0, .pos)], [(6, 5, 0, .pos)]]
 
-theorem e26N0_ok : ViewGen.viewOK levE26N rimEN UEN DnEN [(3, 0, .neg)] rfE26N0 [] [] = true := by decide
-theorem e26N1_ok : ViewGen.viewOK levE26N rimEN UEN DnEN [(3, 0, .neg)] rfE26N1 [] [] = true := by decide
+private theorem e26N0_ok : ViewGen.viewOK levE26N rimEN UEN DnEN [(3, 0, .neg)] rfE26N0 [] [] = true := by decide
+private theorem e26N1_ok : ViewGen.viewOK levE26N rimEN UEN DnEN [(3, 0, .neg)] rfE26N1 [] [] = true := by decide
 
 /-- Negative control: without the level-2 clause the `D = 0` rim is not certified. -/
 example : ViewGen.viewOK levE26N rimEN UEN DnEN [(3, 0, .neg)] (rfE26N0.take 9) [] [] = false := by decide
@@ -80,7 +80,7 @@ example : ViewGen.viewOK levE26N rimEN UEN DnEN [(3, 0, .neg)]
 
 /-- **`2` above `0` along `d` when `τ < 0`** (named lemma "E26Ny"): along `d` the oblique decomposition of `x 5`
 reads `(1 - a5) τ = b5 τ2 + c5 (τ2 - |d|²)` (`TBs1`), with `a5 ≥ 1`, `b5, c5 > 0`. -/
-theorem e26n_y (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusBs1 x) (h5 : 1 ≤ oblX0 x 5)
+private theorem e26n_y (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusBs1 x) (h5 : 1 ≤ oblX0 x 5)
     (htau : ⟪x 0 - x 1, x 2 - x 6⟫ < 0) : 0 < ⟪x 2 - x 0, x 2 - x 6⟫ := by
   have T := M4.type24OfFac F
   have hb5 : 0 < oblX2 x 5 := T.X2_pos (v := 5) (by decide)
@@ -107,7 +107,7 @@ theorem e26n_y (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusBs1 x) (h5 : 1 ≤ oblX
 
 /-- **`0345` down along `d` when `2` is above `0`** (named lemma "E26Ndep"): `G' d = α' N3 + β' N025` in
 `e5^⊥`; `β' ≤ 0` (`D ≥ 0` at `e4`), `α' < 0` (at `x 2 - x 0`), then at `d`: `α' ⟪d, N3⟫ ≥ G' |d|² > 0`. -/
-theorem e26n_dep (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusBs1 x) (hD : 0 ≤ ⟪x 2 - x 6, x 4 - x 0⟫)
+private theorem e26n_dep (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusBs1 x) (hD : 0 ≤ ⟪x 2 - x 6, x 4 - x 0⟫)
     (hy : 0 < ⟪x 2 - x 0, x 2 - x 6⟫) : ⟪F.N 3, x 2 - x 6⟫ < 0 := by
   set d := x 2 - x 6
   set N := F.N 3
@@ -183,7 +183,7 @@ theorem e26n_dep (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusBs1 x) (hD : 0 ≤ �
 /-- **`6` above `4` along `d` when `0345` is down** (named lemma "E26Nsix"): `G'' d = α'' N3 + β'' N346` in
 `e5^⊥` (`x 3 - x 4 = t e5`); `β'' ≥ 0` (`D ≥ 0` at `e4`), `α''` has the sign of `⟪N3, d⟫` (at `d`), and at
 `x 6 - x 4` only the `N3` term is left. -/
-theorem e26n_six (F : S0xFac 9 s0x_S24 x) {t : ℝ} (ht : 0 < t)
+private theorem e26n_six (F : S0xFac 9 s0x_S24 x) {t : ℝ} (ht : 0 < t)
     (hdec : x 3 - x 0 = (1 : ℝ) • (x 4 - x 0) + t • (x 5 - x 0)) (hT : Q45TieLocusBs1 x)
     (hD : 0 ≤ ⟪x 2 - x 6, x 4 - x 0⟫) (h3 : ⟪F.N 3, x 2 - x 6⟫ < 0) :
     ⟪x 4, x 2 - x 6⟫ < ⟪x 6, x 2 - x 6⟫ := by
@@ -267,7 +267,7 @@ theorem e26n_six (F : S0xFac 9 s0x_S24 x) {t : ℝ} (ht : 0 < t)
 /-- **The bottom tie `3 5 0` at `D = 0`** (named lemma "E26Nlev2"): along `w = x 2 - x 5`, `5` is below `0` or
 below `3`.  `w = λ a + μ b + ν d` (`a = x 0 - x 5`, `b = x 3 - x 5`, `d ⊥ a, b`); `ν > 0` from `N3`, `λ > 0`
 from `N235`, `μ > 0` from `N025`, and `λ ⟪w, a⟫ + μ ⟪w, b⟫ = |λ a + μ b|² > 0`. -/
-theorem e26n_lev2 (F : S0xFac 9 s0x_S24 x) {t : ℝ}
+private theorem e26n_lev2 (F : S0xFac 9 s0x_S24 x) {t : ℝ}
     (hdec : x 3 - x 0 = (1 : ℝ) • (x 4 - x 0) + t • (x 5 - x 0)) (hT : Q45TieLocusBs1 x)
     (hD0 : ⟪x 2 - x 6, x 4 - x 0⟫ = 0) (h3 : ⟪F.N 3, x 2 - x 6⟫ < 0) :
     0 < ⟪x 2 - x 5, x 0 - x 5⟫ ∨ 0 < ⟪x 2 - x 5, x 3 - x 5⟫ := by
@@ -414,7 +414,7 @@ theorem lexAny_of_e26EdgeAll (F : S0xFac 9 s0x_S24 x) {t : ℝ} (ht : 0 < t)
 /-! ### E26 lineage: `E26M27Fail` is empty under the corner -/
 
 /-- **`E26M27Fail` is empty off the lex cells** (`a5 ≥ 1`): it has `D ≥ 0`, `τ Z < 0` and `τ ≤ 0`, so `τ < 0`. -/
-theorem e26M27Fail_false (F : S0xFac 9 s0x_S24 x) {t : ℝ} (ht : 0 < t)
+private theorem e26M27Fail_false (F : S0xFac 9 s0x_S24 x) {t : ℝ} (ht : 0 < t)
     (hdec : x 3 - x 0 = (1 : ℝ) • (x 4 - x 0) + t • (x 5 - x 0)) (hT : Q45TieLocusBs1 x)
     (h5 : 1 ≤ oblX0 x 5) (hF : E26M27Fail F) (hL : ¬ Gen.LexAny F) : False := by
   have hE := hF.1.1.1.1.1
@@ -431,7 +431,7 @@ def E26M28Res (x : Fin 7 → ℝ³) (s t : ℝ) : Prop :=
   E26M28Res1 x s ∧ E26M28Res1 (x ∘ Sym.pi24) t
 
 /-- **`E26M27Res` off every lex cell, under `a4, a5 ≥ 1`, is `E26M28Res`.** -/
-theorem e26M28Res_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
+private theorem e26M28Res_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
     (h : E26M27Res F s t) (hL : ¬ Gen.LexAny F) : E26M28Res x s t := by
   refine ⟨fun hs1 hT => not_lt.1 fun hB => e26M27Fail_false F ht (by rw [hd, hs1]) hT h5 (h.1 hs1 hT hB) hL,
@@ -466,7 +466,7 @@ def Bs1N1 (x : Fin 7 → ℝ³) (s : ℝ) : Prop :=
 def Bs1Res4 (x : Fin 7 → ℝ³) (s t : ℝ) : Prop :=
   Bs1Res3 x s t ∧ Bs1N1 x s ∧ Bs1N1 (x ∘ Sym.pi24) t
 
-theorem bs1N1_side (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (ht0 : 0 < t)
+private theorem bs1N1_side (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (ht0 : 0 < t)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hL : ¬ Gen.LexAny F) : Bs1N1 x s := by
   intro hs hT ha
   have h5 : 1 ≤ oblX0 x 5 := by
@@ -478,7 +478,7 @@ theorem bs1N1_side (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (ht0 : 0 < t)
   exact hL (lexAny_of_e26EdgeAll F ht0 (by rw [hdec, hs]) hT h5 hc.1 hc.2)
 
 /-- **Off the lex cells `Bs1Res4` holds.** -/
-theorem bs1Res4_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs0 : 0 < s) (ht0 : 0 < t)
+private theorem bs1Res4_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs0 : 0 < s) (ht0 : 0 < t)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hL : ¬ Gen.LexAny F) : Bs1Res4 x s t := by
   have hdec' : (x ∘ Sym.pi24) 3 - (x ∘ Sym.pi24) 0 =
       t • ((x ∘ Sym.pi24) 4 - (x ∘ Sym.pi24) 0) + s • ((x ∘ Sym.pi24) 5 - (x ∘ Sym.pi24) 0) := by

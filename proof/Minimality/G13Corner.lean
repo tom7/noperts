@@ -30,10 +30,10 @@ variable {x : Fin 7 → ℝ³}
 
 /-! ### 0. Small helpers -/
 
-theorem nonpos_of_lexneg {a b c : ℝ} (h : LexPos3 (-a) (-b) (-c)) : a ≤ 0 := by
+private theorem nonpos_of_lexneg {a b c : ℝ} (h : LexPos3 (-a) (-b) (-c)) : a ≤ 0 := by
   rcases h with h | ⟨h, _⟩ <;> linarith
 
-theorem nonneg_of_lexpos {a b c : ℝ} (h : LexPos3 a b c) : 0 ≤ a := by
+private theorem nonneg_of_lexpos {a b c : ℝ} (h : LexPos3 a b c) : 0 ≤ a := by
   rcases h with h | ⟨h, _⟩ <;> linarith
 
 theorem lneg_of_LPv {F : S0xFac 9 s0x_S24 x} {u v1 v2 : ℝ³} {k : Fin 9} (h : LPv u v1 v2 (-F.N k)) :
@@ -58,7 +58,7 @@ theorem ev_small_pos {a b : ℝ} (ha : 0 < a) : ∀ᶠ τ : ℝ in nhdsWithin 0 
 
 /-! ### 1. Lexicographic facet-cell lemma -/
 
-theorem lex3_ev_pos {a b c : ℝ} (h : LexPos3 a b c) :
+private theorem lex3_ev_pos {a b c : ℝ} (h : LexPos3 a b c) :
     ∀ᶠ ε : ℝ in nhdsWithin 0 (Set.Ioi 0), 0 < a + ε * b + ε ^ 2 * c := by
   have hpos : ∀ᶠ ε : ℝ in nhdsWithin 0 (Set.Ioi 0), 0 < ε := self_mem_nhdsWithin
   rcases h with ha | ⟨ha, hb | ⟨hb, hc⟩⟩
@@ -78,7 +78,7 @@ theorem lex3_ev_pos {a b c : ℝ} (h : LexPos3 a b c) :
   · filter_upwards [hpos] with ε he
     rw [ha, hb]; simp only [zero_add, mul_zero, add_zero]; positivity
 
-theorem lex3_ev_neg {a b c : ℝ} (h : LexPos3 (-a) (-b) (-c)) :
+private theorem lex3_ev_neg {a b c : ℝ} (h : LexPos3 (-a) (-b) (-c)) :
     ∀ᶠ ε : ℝ in nhdsWithin 0 (Set.Ioi 0), a + ε * b + ε ^ 2 * c < 0 := by
   filter_upwards [lex3_ev_pos h] with ε h'
   linarith
@@ -122,16 +122,16 @@ theorem inner_v1t_gen (F : S0xFac 9 s0x_S24 x) (τ : ℝ) (w : ℝ³) :
     ⟪w, v1t F τ⟫ = ⟪w, x 2 - x 0⟫ + τ * ⟪w, -F.N 0⟫ := by
   rw [v1t, inner_add_right, real_inner_smul_right]
 
-theorem v1p_N0 (F : S0xFac 9 s0x_S24 x) (B : TCBase F) (τ : ℝ) :
+private theorem v1p_N0 (F : S0xFac 9 s0x_S24 x) (B : TCBase F) (τ : ℝ) :
     ⟪F.N 0, v1p F τ⟫ = -(τ * ⟪F.N 0, F.N 0⟫) := by
   rw [inner_v1p, B.hP0, inner_neg_right]; ring
 
-theorem v1p_P (F : S0xFac 9 s0x_S24 x) (B : TCBase F) (τ : ℝ) :
+private theorem v1p_P (F : S0xFac 9 s0x_S24 x) (B : TCBase F) (τ : ℝ) :
     ⟪x 2 - x 0, v1p F τ⟫ = -⟪x 2 - x 0, x 2 - x 0⟫ := by
   have h : ⟪x 2 - x 0, F.N 0⟫ = 0 := by rw [real_inner_comm]; exact B.hP0
   rw [inner_v1p, inner_neg_right, h]; ring
 
-theorem det_gen (F : S0xFac 9 s0x_S24 x) (B : TCBase F) {v1 : ℝ³} (hv : ⟪F.N 0, v1⟫ < 0) :
+private theorem det_gen (F : S0xFac 9 s0x_S24 x) (B : TCBase F) {v1 : ℝ³} (hv : ⟪F.N 0, v1⟫ < 0) :
     Minimality.det3 (V012 x) v1 (Minimality.cross (V012 x) v1) ≠ 0 := by
   have hcr : Minimality.cross (V012 x) v1 ≠ 0 := by
     intro hz
@@ -177,7 +177,7 @@ theorem np7 (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 7, x 2 - x 0⟫ := by
   rw [F.inner_sub, F.zero 7 2 (by decide)]
   have := F.neg 7 0 (by decide); linarith
 
-theorem det_VPN (F : S0xFac 9 s0x_S24 x) (B : TCBase F) :
+private theorem det_VPN (F : S0xFac 9 s0x_S24 x) (B : TCBase F) :
     Minimality.det3 (V012 x) (x 2 - x 0) (-F.N 0) ≠ 0 := by
   have hinj := Minimality.H24.SAT.inj_of_fac F
   have hN0ne : F.N 0 ≠ 0 := fun h0 => by
@@ -189,7 +189,7 @@ theorem det_VPN (F : S0xFac 9 s0x_S24 x) (B : TCBase F) :
   · rw [inner_neg_right, real_inner_comm, B.hP0, neg_zero]
 
 /-- `N3` and `N6` cannot both be orthogonal to `V012` and `N0` (they would be parallel, but they share the edge 35). -/
-theorem n3_n6_not_par (F : S0xFac 9 s0x_S24 x) (B : TCBase F)
+private theorem n3_n6_not_par (F : S0xFac 9 s0x_S24 x) (B : TCBase F)
     (h3V : ⟪F.N 3, V012 x⟫ = 0) (h3b : ⟪F.N 3, -F.N 0⟫ = 0)
     (h6V : ⟪F.N 6, V012 x⟫ = 0) (h6b : ⟪F.N 6, -F.N 0⟫ = 0) : False := by
   have hw : (⟪F.N 6, x 2 - x 0⟫ • F.N 3 - ⟪F.N 3, x 2 - x 0⟫ • F.N 6) = 0 := by
@@ -228,7 +228,7 @@ theorem uniC4_of {α : Type*} [LinearOrder α] (f : ZMod 4 → α) (p : ZMod 4)
   · exact h3 hi.symm
 
 /-- Rim `0-2-3-5` at the flipped view (`f = z0, z2, z3, z5`): `z2 < z0` and `0` or `3` below `5`. -/
-theorem uni2350 {α : Type*} [LinearOrder α] (f : ZMod 4 → α) (h10 : f 1 < f 0)
+private theorem uni2350 {α : Type*} [LinearOrder α] (f : ZMod 4 → α) (h10 : f 1 < f 0)
     (hL : f 0 < f 3 ∨ f 2 < f 3) (n23 : f 2 ≠ f 3) (n03 : f 0 ≠ f 3) : UniC f := by
   by_cases h : f 0 < f 3
   · rcases lt_or_gt_of_ne n23 with h' | h'
@@ -239,28 +239,28 @@ theorem uni2350 {α : Type*} [LinearOrder α] (f : ZMod 4 → α) (h10 : f 1 < f
     exact uniC4_of f 0 (by cl) (by cl) (by cl) (by cl)
 
 /-- Rim `0-2-3-5` at the unflipped view: `z0 < z2 < z3`. -/
-theorem uni2350b {α : Type*} [LinearOrder α] (f : ZMod 4 → α) (h01 : f 0 < f 1) (h12 : f 1 < f 2)
+private theorem uni2350b {α : Type*} [LinearOrder α] (f : ZMod 4 → α) (h01 : f 0 < f 1) (h12 : f 1 < f 2)
     (n23 : f 2 ≠ f 3) : UniC f := by
   rcases lt_or_gt_of_ne n23 with h' | h'
   · exact uniC4_of f 3 (by cl) (by cl) (by cl) (by cl)
   · exact uniC4_of f 2 (by cl) (by cl) (by cl) (by cl)
 
-theorem uniP21 {α : Type*} [LinearOrder α] (f : ZMod 5 → α) (h10 : f 1 < f 0) (h21 : f 2 < f 1)
+private theorem uniP21 {α : Type*} [LinearOrder α] (f : ZMod 5 → α) (h10 : f 1 < f 0) (h21 : f 2 < f 1)
     (h41 : f 4 < f 1) (hm : f 3 < f 2 ∨ f 3 < f 4) : UniC f :=
   uniC5_of f 0 (by cl) (by cl) (by cl) (by cl) (by cl)
 
-theorem uniP34 {α : Type*} [LinearOrder α] (f : ZMod 4 → α) (h10 : f 1 < f 0) (h21 : f 2 < f 1)
+private theorem uniP34 {α : Type*} [LinearOrder α] (f : ZMod 4 → α) (h10 : f 1 < f 0) (h21 : f 2 < f 1)
     (h31 : f 3 < f 1) : UniC f :=
   uniC4_of f 0 (by cl) (by cl) (by cl) (by cl)
 
 /-- Rim `0-2-6-4`: `z0 < z2`, `z6 < z2`, `z4 < z0`. -/
-theorem uni0264 {α : Type*} [LinearOrder α] (f : ZMod 4 → α) (h01 : f 0 < f 1) (h21 : f 2 < f 1)
+private theorem uni0264 {α : Type*} [LinearOrder α] (f : ZMod 4 → α) (h01 : f 0 < f 1) (h21 : f 2 < f 1)
     (h30 : f 3 < f 0) : UniC f :=
   uniC4_of f 1 (by cl) (by cl) (by cl) (by cl)
 
 /-! ### 5. New rim bridges -/
 
-theorem v012_rim2350 (F : S0xFac 9 s0x_S24 x) (u v1 v2 : ℝ³) (hu : u ≠ 0)
+private theorem v012_rim2350 (F : S0xFac 9 s0x_S24 x) (u v1 v2 : ℝ³) (hu : u ≠ 0)
     (hN0 : LexPos3 (-⟪F.N 0, u⟫) (-⟪F.N 0, v1⟫) (-⟪F.N 0, v2⟫))
     (hN7 : LexPos3 (-⟪F.N 7, u⟫) (-⟪F.N 7, v1⟫) (-⟪F.N 7, v2⟫))
     (hN3 : LexPos3 (-⟪F.N 3, u⟫) (-⟪F.N 3, v1⟫) (-⟪F.N 3, v2⟫))
@@ -436,7 +436,7 @@ theorem flip_pos_close (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomai
 /-! ### 7. `stepA` with lex-negative `N7` and lex-positive `N3` -/
 
 /-- `stepA_rupert` of `G13TieC` with `N7` lex-negative (`N7.V ≤ 0`) and `N3` lex-positive at the view. -/
-theorem stepA_lex (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem stepA_lex (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     {τ : ℝ} (hτ : 0 < τ)
     (hN4 : LexPos3 (-⟪F.N 4, V012 x⟫) (-⟪F.N 4, v1t F τ⟫) (-⟪F.N 4, v2t F τ⟫))
     (hN7 : LexPos3 (-⟪F.N 7, V012 x⟫) (-⟪F.N 7, v1t F τ⟫) (-⟪F.N 7, v2t F τ⟫))
@@ -497,7 +497,7 @@ theorem stepA_lex (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F
 def K7 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
   ⟪F.N 7, V012 x⟫ < 0 ∨ (⟪F.N 7, V012 x⟫ = 0 ∧ ⟪F.N 7, -F.N 0⟫ < 0)
 
-theorem k7_ev (F : S0xFac 9 s0x_S24 x) (hK : K7 x F) :
+private theorem k7_ev (F : S0xFac 9 s0x_S24 x) (hK : K7 x F) :
     (∀ᶠ τ : ℝ in atTop, LexPos3 (-⟪F.N 7, V012 x⟫) (-⟪F.N 7, v1t F τ⟫) (-⟪F.N 7, v2t F τ⟫)) ∧
     (∀ᶠ τ : ℝ in atTop, LexPos3 (-⟪F.N 7, V012 x⟫) (-⟪F.N 7, v1p F τ⟫) (-⟪F.N 7, v2p F τ⟫)) := by
   rcases hK with h | ⟨h0, hβ⟩
@@ -510,7 +510,7 @@ theorem k7_ev (F : S0xFac 9 s0x_S24 x) (hK : K7 x F) :
     · rw [inner_v1t_gen]; linarith
     · rw [inner_v1p]; linarith
 
-theorem ev_z23 (F : S0xFac 9 s0x_S24 x) (B : TCBase F) (hr : 0 < Yf x 3 2) :
+private theorem ev_z23 (F : S0xFac 9 s0x_S24 x) (B : TCBase F) (hr : 0 < Yf x 3 2) :
     ∀ᶠ τ : ℝ in atTop, 0 < ⟪x 3 - x 2, v1t F τ⟫ := by
   have := aff_pos (a := ⟪x 3 - x 2, x 2 - x 0⟫) (b := (Yf x 3 2 - Yf x 2 2) * (-F.f 0 (x 6)))
     (Or.inl (mul_pos (by rw [B.hY22]; linarith) B.hK0))
@@ -531,7 +531,7 @@ theorem facet2_false {F : S0xFac 9 s0x_S24 x} (hFC : ¬ FacetCellF F) {u v1 v2 :
   rcases hs with rfl | rfl | rfl <;> assumption
 
 /-- `N3.V = 0` and `⟨N3, -N0⟩ = 0` (A370 Case 1B, third subcase). -/
-theorem n3zero_b0 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem n3zero_b0 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hN4 : ⟪F.N 4, V012 x⟫ < 0) (hh4 : h012 x 4 < 1) (hK : K7 x F)
     (h3 : ⟪F.N 3, V012 x⟫ = 0) (hb : ⟪F.N 3, -F.N 0⟫ = 0) : IsRupert (univ.image x) := by
   have hCR' := hCR
@@ -573,7 +573,7 @@ theorem n3zero_b0 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F
       exact flip_pos_close F hCR' hτ (fN4 _ _) h7 (hpp τ) (Or.inl h6) hh3 hh4
 
 /-- `N3.V = 0` sub-corner of the `K7` closure (A370 Case 1B). -/
-theorem n3zero_closed (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem n3zero_closed (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hN4 : ⟪F.N 4, V012 x⟫ < 0) (hh4 : h012 x 4 < 1) (hK : K7 x F)
     (h3 : ⟪F.N 3, V012 x⟫ = 0) : IsRupert (univ.image x) := by
   have hCR' := hCR

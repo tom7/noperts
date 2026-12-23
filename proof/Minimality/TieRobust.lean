@@ -51,10 +51,10 @@ theorem ev_small {k : ℝ} : ∀ᶠ ε in 𝓝[>] (0 : ℝ), ε * k < 1 := by
 theorem inner_tw (x v : ℝ³) (ε : ℝ) : ⟪x, tw v ε⟫ = x 2 + ε * ⟪x, v⟫ := by
   rw [tw, inner_add_right, real_inner_smul_right, inner_ez]
 
-theorem cross_tw_left (v d : ℝ³) (ε : ℝ) : cross (tw v ε) d = cross ez d + ε • cross v d := by
+private theorem cross_tw_left (v d : ℝ³) (ε : ℝ) : cross (tw v ε) d = cross ez d + ε • cross v d := by
   ext i; fin_cases i <;> simp [tw, cross, ez] <;> ring
 
-theorem cross_tw_right (v d : ℝ³) (ε : ℝ) : cross d (tw v ε) = cross d ez + ε • cross d v := by
+private theorem cross_tw_right (v d : ℝ³) (ε : ℝ) : cross d (tw v ε) = cross d ez + ε • cross d v := by
   ext i; fin_cases i <;> simp [tw, cross, ez] <;> ring
 
 theorem cross_neg_sub (w a b : ℝ³) : cross w (a - b) = cross (b - a) w := by
@@ -285,13 +285,13 @@ theorem tie_no_forces_at (V X : Finset ℝ³) (w a b a0 b1 m p : ℝ³) (nb0 nb1
   · rw [hyb, hFb, hκ3, hκ2, zero_smul, zero_smul, add_zero]
   exact hzero y hy hyX hya hyb
 
-theorem continuous_farDet (v a0 a b b1 : ℝ³) :
+private theorem continuous_farDet (v a0 a b b1 : ℝ³) :
     Continuous fun ε : ℝ => farDet (cross (tw v ε) (a0 - a)) (cross (b - a) (tw v ε))
       (cross (b1 - b) (tw v ε)) a b (tw v ε) := by
   simp only [farDet, cross, tw, PiLp.inner_apply, Fin.sum_univ_three]
   fun_prop
 
-theorem farDet_zero (v a0 a b b1 : ℝ³) :
+private theorem farDet_zero (v a0 a b b1 : ℝ³) :
     farDet (cross (tw v 0) (a0 - a)) (cross (b - a) (tw v 0)) (cross (b1 - b) (tw v 0)) a b (tw v 0) =
       farDet (cross ez (a0 - a)) (cross (b - a) ez) (cross (b1 - b) ez) a b ez := by
   simp [tw]
@@ -302,39 +302,39 @@ theorem ev_abs_le {f : ℝ → ℝ} (hf : Continuous f) :
     (hf.abs.continuousAt).eventually (gt_mem_nhds (by linarith))
   exact (h.filter_mono nhdsWithin_le_nhds).mono fun _ h => h.le
 
-theorem continuous_tgen_inner (nb0 nb1 : ℝ³ → ℝ³) (v x : ℝ³) (j : ℝ³ × Bool) :
+private theorem continuous_tgen_inner (nb0 nb1 : ℝ³ → ℝ³) (v x : ℝ³) (j : ℝ³ × Bool) :
     Continuous fun ε : ℝ => ⟪tgen nb0 nb1 (tw v ε) j, x⟫ := by
   unfold tgen; split_ifs <;> (simp only [cross, tw, PiLp.inner_apply, Fin.sum_univ_three]; fun_prop)
 
-theorem continuous_tgen_comp (nb0 nb1 : ℝ³ → ℝ³) (v : ℝ³) (j : ℝ³ × Bool) (i : Fin 3) :
+private theorem continuous_tgen_comp (nb0 nb1 : ℝ³ → ℝ³) (v : ℝ³) (j : ℝ³ × Bool) (i : Fin 3) :
     Continuous fun ε : ℝ => tgen nb0 nb1 (tw v ε) j i := by
   unfold tgen; split_ifs <;> (simp only [cross, tw]; fin_cases i <;> (simp; fun_prop))
 
-theorem continuous_tgen_torque (nb0 nb1 : ℝ³ → ℝ³) (v : ℝ³) (j : ℝ³ × Bool) :
+private theorem continuous_tgen_torque (nb0 nb1 : ℝ³ → ℝ³) (v : ℝ³) (j : ℝ³ × Bool) :
     Continuous fun ε : ℝ => ⟪cross j.1 (tgen nb0 nb1 (tw v ε) j), tw v ε⟫ := by
   unfold tgen; split_ifs <;> (simp only [cross, tw, PiLp.inner_apply, Fin.sum_univ_three]; fun_prop)
 
-theorem continuous_cross_inner (d x : ℝ³) (v : ℝ³) :
+private theorem continuous_cross_inner (d x : ℝ³) (v : ℝ³) :
     Continuous fun ε : ℝ => ⟪cross d (tw v ε), x⟫ := by
   simp only [cross, tw, PiLp.inner_apply, Fin.sum_univ_three]; fun_prop
 
-theorem continuous_cross_inner' (d x : ℝ³) (v : ℝ³) :
+private theorem continuous_cross_inner' (d x : ℝ³) (v : ℝ³) :
     Continuous fun ε : ℝ => ⟪cross (tw v ε) d, x⟫ := by
   simp only [cross, tw, PiLp.inner_apply, Fin.sum_univ_three]; fun_prop
 
-theorem continuous_cross_comp (d v : ℝ³) (i : Fin 3) :
+private theorem continuous_cross_comp (d v : ℝ³) (i : Fin 3) :
     Continuous fun ε : ℝ => cross d (tw v ε) i := by
   simp only [cross, tw]; fin_cases i <;> (simp; fun_prop)
 
-theorem continuous_cross_comp' (d v : ℝ³) (i : Fin 3) :
+private theorem continuous_cross_comp' (d v : ℝ³) (i : Fin 3) :
     Continuous fun ε : ℝ => cross (tw v ε) d i := by
   simp only [cross, tw]; fin_cases i <;> (simp; fun_prop)
 
-theorem continuous_torque (y d v : ℝ³) :
+private theorem continuous_torque (y d v : ℝ³) :
     Continuous fun ε : ℝ => ⟪cross y (cross d (tw v ε)), tw v ε⟫ := by
   simp only [cross, tw, PiLp.inner_apply, Fin.sum_univ_three]; fun_prop
 
-theorem continuous_torque' (y d v : ℝ³) :
+private theorem continuous_torque' (y d v : ℝ³) :
     Continuous fun ε : ℝ => ⟪cross y (cross (tw v ε) d), tw v ε⟫ := by
   simp only [cross, tw, PiLp.inner_apply, Fin.sum_univ_three]; fun_prop
 
@@ -708,16 +708,16 @@ noncomputable def mirY (z : ℝ³) : ℝ³ := !₂[z 0, -z 1, z 2]
 @[simp] theorem mirY_1 (z : ℝ³) : mirY z 1 = -z 1 := rfl
 @[simp] theorem mirY_2 (z : ℝ³) : mirY z 2 = z 2 := rfl
 
-theorem mirY_mirY (z : ℝ³) : mirY (mirY z) = z := by
+private theorem mirY_mirY (z : ℝ³) : mirY (mirY z) = z := by
   ext i; fin_cases i <;> simp [mirY]
 
-theorem mirY_injective : Function.Injective mirY := fun a b h => by
+private theorem mirY_injective : Function.Injective mirY := fun a b h => by
   rw [← mirY_mirY a, h, mirY_mirY]
 
 theorem mirY_sub (a b : ℝ³) : mirY a - mirY b = mirY (a - b) := by
   ext i; fin_cases i <;> simp [mirY, neg_add_eq_sub]
 
-theorem mirY_ez : mirY ez = ez := by
+private theorem mirY_ez : mirY ez = ez := by
   ext i; fin_cases i <;> simp [mirY, ez]
 
 theorem inner_mirY (a b : ℝ³) : ⟪mirY a, mirY b⟫ = ⟪a, b⟫ := by
@@ -734,11 +734,11 @@ theorem cross_ez_mirY (a : ℝ³) : cross ez (mirY a) = mirY (cross a ez) := by
   conv_lhs => rw [← mirY_ez]
   rw [cross_mirY]
 
-theorem det3_mirY (a b c : ℝ³) : det3 (mirY a) (mirY b) (mirY c) = det3 b a c := by
+private theorem det3_mirY (a b c : ℝ³) : det3 (mirY a) (mirY b) (mirY c) = det3 b a c := by
   simp only [det3, cross_mirY, inner_mirY]
 
 /-- A mirrored `TiltSign` of a reversed edge `a b`, tested at `c`. -/
-theorem tiltSign_mirY {a b c v : ℝ³} (h : TiltSign (b - a) (c - a) ez v) :
+private theorem tiltSign_mirY {a b c v : ℝ³} (h : TiltSign (b - a) (c - a) ez v) :
     TiltSign (mirY a - mirY b) (mirY c - mirY b) ez (mirY v) := by
   have e : ∀ u : ℝ³, det3 (mirY a - mirY b) (mirY c - mirY b) (mirY u) = det3 (b - a) (c - a) u := by
     intro u

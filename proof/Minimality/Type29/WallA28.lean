@@ -54,7 +54,7 @@ private lemma bern4_nn {t c0 c1 c2 c3 c4 : ℝ}
   positivity
 
 /-- Tangent-line upper bound on `√(1 - l / 3.274)` for `2.8 ≤ l ≤ 3.274`. -/
-lemma sqrt_bound_a28_hi {l : ℝ} (hl1 : (28 : ℝ) / 10 ≤ l) (hl2 : l ≤ (3274 : ℝ) / 1000) :
+private lemma sqrt_bound_a28_hi {l : ℝ} (hl1 : (28 : ℝ) / 10 ≤ l) (hl2 : l ≤ (3274 : ℝ) / 1000) :
     √(1 - l / ((3274 : ℝ) / 1000)) ≤ (381 : ℝ) / 1000 - (40 : ℝ) / 100 * (l - (28 : ℝ) / 10) := by
   set rhs := (381 : ℝ) / 1000 - (40 : ℝ) / 100 * (l - (28 : ℝ) / 10)
   by_cases hr : 0 ≤ rhs
@@ -64,7 +64,7 @@ lemma sqrt_bound_a28_hi {l : ℝ} (hl1 : (28 : ℝ) / 10 ≤ l) (hl2 : l ≤ (32
     exfalso; dsimp only [rhs] at hr; linarith only [hl2, hr]
 
 /-- **`a28_gap_smallR`** (`A194` §1e): when `R < 1.12`, `W/√p + μ E₀/(ρ√p) < 1`. -/
-lemma a28_gap_smallR {l : ℝ} (hl : l ≤ (112 : ℝ) / 100) :
+private lemma a28_gap_smallR {l : ℝ} (hl : l ≤ (112 : ℝ) / 100) :
     (1038 : ℝ) / 1000 * √(1 - 1 / ((113 : ℝ) / 100)) +
       (112 : ℝ) / 100 * ((194 : ℝ) / 1000) * ((1038 : ℝ) / 1000 * l + (201 : ℝ) / 1000) < 1 := by
   have hs : √(1 - 1 / ((113 : ℝ) / 100)) ≤ (35 : ℝ) / 100 := by
@@ -72,7 +72,7 @@ lemma a28_gap_smallR {l : ℝ} (hl : l ≤ (112 : ℝ) / 100) :
   linarith only [hs, hl]
 
 /-- **`a28_gap_lt`** (`A194` §1e, `k < 1`): strict gap on `0.945 ≤ l ≤ 3.274` with `K = 1`. -/
-theorem a28_gap_lt {l : ℝ} (hl1 : (945 : ℝ) / 1000 ≤ l) (hl2 : l ≤ (3274 : ℝ) / 1000) :
+private theorem a28_gap_lt {l : ℝ} (hl1 : (945 : ℝ) / 1000 ≤ l) (hl2 : l ≤ (3274 : ℝ) / 1000) :
     (l ≤ (12 : ℝ) / 10 →
       √(((1341 : ℝ) / 1000) / (l ^ 2 + (1341 : ℝ) / 1000)) +
         (194 : ℝ) / 1000 * (l + (201 : ℝ) / 1000) < 1) ∧
@@ -122,7 +122,7 @@ theorem a28_gap_lt {l : ℝ} (hl1 : (945 : ℝ) / 1000 ≤ l) (hl2 : l ≤ (3274
     linarith only [hsb, hlo]
 
 /-- **`a28_gap_ge`** (`A194` §1e, `k ≥ 1`): strict gap on `0.945 ≤ l ≤ 3.274` with `K = 1.038`. -/
-theorem a28_gap_ge {l : ℝ} (hl1 : (945 : ℝ) / 1000 ≤ l) (hl2 : l ≤ (3274 : ℝ) / 1000) :
+private theorem a28_gap_ge {l : ℝ} (hl1 : (945 : ℝ) / 1000 ≤ l) (hl2 : l ≤ (3274 : ℝ) / 1000) :
     (l ≤ (12 : ℝ) / 10 →
       (1038 : ℝ) / 1000 * √(((1095 : ℝ) / 1000) / (l ^ 2 + (1095 : ℝ) / 1000)) +
         (194 : ℝ) / 1000 * ((1038 : ℝ) / 1000 * l + (160 : ℝ) / 1000) < 1) ∧
@@ -176,7 +176,7 @@ theorem a28_gap_ge {l : ℝ} (hl1 : (945 : ℝ) / 1000 ≤ l) (hl2 : l ≤ (3274
 /-- **`a28_scale`** (`A194` §1b `(11)–(13)`): for `28 ≤ a`, forces
     `ε < 0.079`, `r - h < 1.12`, `r < 2.12`, `δ < 0.089`, `D > 0.893 w`,
     `z - v > 0.835`, `z - v ≥ (a - 1 - ε) w`, and `(a - 1 - ε)(1 - δ) ≥ (24.5 / 28) a`. -/
-theorem a28_scale {a b h c e k s t nu v w x_ D : ℝ}
+private theorem a28_scale {a b h c e k s t nu v w x_ D : ℝ}
     (ha28 : 28 ≤ a) (hb : 0 < b) (hh : 0 < h) (hh1 : h ≤ 1)
     (hs1 : 1 < s)
     (hδ_nn : 0 ≤ 1 - b - (a - h) / (s - 1) * (e / ((1 + c - k) / (s - 1))))
@@ -328,7 +328,7 @@ theorem a28_scale {a b h c e k s t nu v w x_ D : ℝ}
   exact ⟨hr_h, hε_lt, hrh_lt, hr_lt, hδ_lt, hD_lb, hzv_gt, hzv_ge_aw, hdenom, hv_ub_a, hw_ub, hb_le1, hz_le_1d⟩
 
 /-- **`a28_delta_improved`** (`A194` `(9)`): sharp `δ ≤ ε (r - h)` from `(O - Y).P ≥ 0`, `Z.V ≤ 0`, `N ≤ w`. -/
-lemma a28_delta_improved {h r R ε δ w x_ N D L : ℝ}
+private lemma a28_delta_improved {h r R ε δ w x_ N D L : ℝ}
     (hh : 0 < h) (hR1 : 1 < R) (hr_eq : r = h * R) (hε_pos : 0 < ε)
     (hw_pos : 0 < w) (hN_le_w : N ≤ w) (hN_le_D : N ≤ D) (hRx : w ≤ R * x_)
     (hEP : R * D + (R * x_ - w + δ / h) * w ≤ L)
@@ -346,7 +346,7 @@ lemma a28_delta_improved {h r R ε δ w x_ N D L : ℝ}
 
 /-- **`a28_rate_lt`** (`A194` §1c `(15)–(19)`): on `k < 1` at `28 ≤ a`,
     `k R - C < 1.21`, `R < 3.26`, and `0.884 < k`. -/
-theorem a28_rate_lt {a h r R C k ε δ v w N D : ℝ}
+private theorem a28_rate_lt {a h r R C k ε δ v w N D : ℝ}
     (ha28 : 28 ≤ a) (hh : 0 < h) (hh1 : h ≤ 1) (hk : 0 < k) (hk1 : k < 1)
     (hR1 : 1 < R) (hr_eq : r = h * R) (hr_def : r = (a - h) * ε) (hCr : C < r)
     (hε_pos : 0 < ε) (hε_lt : ε < (79 : ℝ) / 1000)
@@ -504,7 +504,7 @@ theorem a28_rate_lt {a h r R C k ε δ v w N D : ℝ}
   exact ⟨hkR_C, hR_326, hk_gt884⟩
 
 /-- **`a28_rate_ge`** (`A194` §1c `(19)`): on `k ≥ 1` at `28 ≤ a`, `k < 1.038` and `R < 3.26`. -/
-theorem a28_rate_ge {a h r u k ε E δ : ℝ}
+private theorem a28_rate_ge {a h r u k ε E δ : ℝ}
     (ha28 : 28 ≤ a) (hh : 0 < h) (hk1 : 1 ≤ k)
     (hε_pos : 0 < ε) (hε_lt : ε < (79 : ℝ) / 1000)
     (hE_pos : 0 < E) (hE_lt1 : E < 1) (hδ_nn : 0 ≤ δ)
@@ -553,7 +553,7 @@ theorem a28_rate_ge {a h r u k ε E δ : ℝ}
   exact ⟨hk_lt, hR_lt⟩
 
 /-- **`a28_excursion_ge`** (`A194` §1c `(20)`): on `k ≥ 1`, `C - k y < 0.011`. -/
-theorem a28_excursion_ge {a u C k ε y w D N : ℝ}
+private theorem a28_excursion_ge {a u C k ε y w D N : ℝ}
     (ha28 : 28 ≤ a) (hk1 : 1 ≤ k) (hk_lt : k < (1038 : ℝ) / 1000) (hε_pos : 0 < ε) (hC_eq : C = u - ε)
     (hw_pos : 0 < w) (hw_ub : w ≤ 1 / a) (hD_lb : (893 : ℝ) / 1000 * w < D)
     (hN_pos : 0 < N) (hy_eq : y = D / N)
@@ -598,7 +598,7 @@ theorem a28_excursion_ge {a u C k ε y w D N : ℝ}
     linarith only [h2, h3, hC_eq, hε_pos]
 
 /-- **`a28_excursion_lt`** (`A194` §1c `(20)–(23)`): on `k < 1` at `28 ≤ a`, `C - k y < 0.079`. -/
-theorem a28_excursion_lt {a h r R C u k ε δ y w x_ N D L : ℝ}
+private theorem a28_excursion_lt {a h r R C u k ε δ y w x_ N D L : ℝ}
     (ha28 : 28 ≤ a) (hh : 0 < h) (hh1 : h ≤ 1)
     (hk_gt : (884 : ℝ) / 1000 < k) (hk1 : k < 1) (hhk : h < k)
     (hR1 : 1 < R) (hR_lt : R < (326 : ℝ) / 100) (hr_eq : r = h * R) (hr_def : r = (a - h) * ε)

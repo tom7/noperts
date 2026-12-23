@@ -45,17 +45,17 @@ def c01634 : ZMod 5 → Fin 7 := ![0, 1, 6, 3, 4]
 def c0164 : ZMod 4 → Fin 7 := ![0, 1, 6, 4]
 def c12346 : ZMod 5 → Fin 7 := ![1, 2, 3, 4, 6]
 theorem c01635_inj : Function.Injective c01635 := by decide
-theorem c016435_inj : Function.Injective c016435 := by decide
-theorem c01634_inj : Function.Injective c01634 := by decide
+private theorem c016435_inj : Function.Injective c016435 := by decide
+private theorem c01634_inj : Function.Injective c01634 := by decide
 theorem c0164_inj : Function.Injective c0164 := by decide
 theorem c12346_inj : Function.Injective c12346 := by decide
 theorem c01635_cyc : S0xCycUD s0x_S24 c01635 {0, 2, 5, 6, 7} {1, 3, 4, 8} := by decide +kernel
-theorem c016435_cyc : S0xCycUD s0x_S24 c016435 {0, 2, 5, 6, 7, 8} {1, 3, 4} := by decide +kernel
-theorem c01634_cyc : S0xCycUD s0x_S24 c01634 {0, 2, 3, 5, 6, 7} {1, 4, 8} := by decide +kernel
+private theorem c016435_cyc : S0xCycUD s0x_S24 c016435 {0, 2, 5, 6, 7, 8} {1, 3, 4} := by decide +kernel
+private theorem c01634_cyc : S0xCycUD s0x_S24 c01634 {0, 2, 3, 5, 6, 7} {1, 4, 8} := by decide +kernel
 theorem c0164_cyc : S0xCycUD s0x_S24 c0164 {0, 2, 3, 5, 6, 7, 8} {1, 4} := by decide +kernel
 theorem c12346_cyc : S0xCycUD s0x_S24 c12346 {5, 7, 8} {0, 1, 2, 3, 4, 6} := by decide +kernel
 
-theorem cl01635 (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
+private theorem cl01635 (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
     (f0 : FU F b d e 0) (f2 : FU F b d e 2) (f5 : FU F b d e 5) (f6 : FU F b d e 6) (f7 : FU F b d e 7)
     (g1 : FD F b d e 1) (g3 : FD F b d e 3) (g4 : FD F b d e 4) (g8 : FD F b d e 8)
     (l01 : LL x b d e 0 1) (l16 : LL x b d e 1 6) (l63 : LL x b d e 6 3) (l05 : LL x b d e 0 5) :
@@ -73,7 +73,7 @@ theorem cl01635 (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
     rcases hp with rfl | rfl | rfl | rfl
     exacts [l01, l16, l63, l05]
 
-theorem cl016435 (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
+private theorem cl016435 (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
     (f0 : FU F b d e 0) (f2 : FU F b d e 2) (f5 : FU F b d e 5) (f6 : FU F b d e 6) (f7 : FU F b d e 7)
     (f8 : FU F b d e 8) (g1 : FD F b d e 1) (g3 : FD F b d e 3) (g4 : FD F b d e 4)
     (l01 : LL x b d e 0 1) (l16 : LL x b d e 1 6) (l64 : LL x b d e 6 4) (l05 : LL x b d e 0 5)
@@ -91,7 +91,7 @@ theorem cl016435 (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
     rcases hp with rfl | rfl | rfl | rfl | rfl
     exacts [l01, l16, l64, l05, l53]
 
-theorem cl01634 (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
+private theorem cl01634 (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
     (f0 : FU F b d e 0) (f2 : FU F b d e 2) (f3 : FU F b d e 3) (f5 : FU F b d e 5) (f6 : FU F b d e 6)
     (f7 : FU F b d e 7) (g1 : FD F b d e 1) (g4 : FD F b d e 4) (g8 : FD F b d e 8)
     (l01 : LL x b d e 0 1) (l16 : LL x b d e 1 6) (l63 : LL x b d e 6 3) (l04 : LL x b d e 0 4) :
@@ -109,7 +109,7 @@ theorem cl01634 (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
     rcases hp with rfl | rfl | rfl | rfl
     exacts [l01, l16, l63, l04]
 
-theorem cl0164 (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
+private theorem cl0164 (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
     (f0 : FU F b d e 0) (f2 : FU F b d e 2) (f3 : FU F b d e 3) (f5 : FU F b d e 5) (f6 : FU F b d e 6)
     (f7 : FU F b d e 7) (f8 : FU F b d e 8) (g1 : FD F b d e 1) (g4 : FD F b d e 4)
     (l01 : LL x b d e 0 1) (l16 : LL x b d e 1 6) (l64 : LL x b d e 6 4) : Gen.LexAny F := by
@@ -164,7 +164,7 @@ theorem ik_h38 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : H38Facts x F s t) (hO 
   · exact h.2.2.2.2.2.2.2.2.1
   · exact h.2.2.2.2.2.2.1
 
-theorem ipx' (v : Fin 7) (y : ℝ³) : ⟪x v, y⟫ = ⟪x v - x 1, y⟫ + ⟪x 1, y⟫ := by
+private theorem ipx' (v : Fin 7) (y : ℝ³) : ⟪x v, y⟫ = ⟪x v - x 1, y⟫ + ⟪x 1, y⟫ := by
   rw [inner_sub_left]; ring
 
 /-! ## sec. 2: `k = 0`, `j > 0` (view `B, -A, -C`) -/

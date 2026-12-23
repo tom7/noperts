@@ -25,7 +25,7 @@ open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Min
 /-! ### F0 : `z1 < z0` at the view `u = x0 - x6` -/
 
 /-- Frame level: `z0 - z1 = g00 - g02`. -/
-theorem tailK2_f0_bil (g00 g02 : ℝ) (h00 : 0 < g00) (h02 : g02 ≤ 0) : 0 < g00 - g02 := by linarith
+private theorem tailK2_f0_bil (g00 g02 : ℝ) (h00 : 0 < g00) (h02 : g02 ≤ 0) : 0 < g00 - g02 := by linarith
 
 /-- (F0) `z1 < z0` at `u = x0 - x6`: `z0 - z1 = <x0-x1, x0-x6> = g00 - g02 = |E0|^2 + (-g02) > 0`.
 Needs only `x0 ≠ x1` and OB02. -/
@@ -51,7 +51,7 @@ noncomputable def Gm (x : Fin 7 → ℝ³) : Matrix (Fin 3) (Fin 3) ℝ := Matri
 theorem Gm_symm (x : Fin 7 → ℝ³) : (Gm x)ᵀ = Gm x := by
   ext i j; simp [Gm, frameGram_symm x 1 0 2 6 j i]
 
-theorem inner_z {x : Fin 7 → ℝ³} {s t : ℝ} (H : Facts (Yf x) s t) (hE : (frameE x 1 0 2 6).det ≠ 0)
+private theorem inner_z {x : Fin 7 → ℝ³} {s t : ℝ} (H : Facts (Yf x) s t) (hE : (frameE x 1 0 2 6).det ≠ 0)
     (a : Fin 7) :
     ⟪x a - x 1, x 0 - x 6⟫ = ((Gm x) *ᵥ (Yf x 0 - Yf x 6)) ⬝ᵥ Yf x a := by
   have := inner_frameGram x 1 0 2 6 hE a 1 0 6
@@ -82,7 +82,7 @@ theorem Gm_pd {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 0) (w : Fin
 /-- Screen cross product in the frame: `(y1, y0 + y2)` is the screen position of `x0 - x6 = (1,0,-1)`. -/
 def cr60 (e y : Fin 3 → ℝ) : ℝ := e 1 * (y 0 + y 2) - (e 0 + e 2) * y 1
 
-theorem det3_view60 {x : Fin 7 → ℝ³} {s t : ℝ} (H : Facts (Yf x) s t) (hE : (frameE x 1 0 2 6).det ≠ 0)
+private theorem det3_view60 {x : Fin 7 → ℝ³} {s t : ℝ} (H : Facts (Yf x) s t) (hE : (frameE x 1 0 2 6).det ≠ 0)
     (i j k l : Fin 7) :
     det3 (x i - x j) (x k - x l) (x 0 - x 6) =
       Delta x * cr60 (Yf x i - Yf x j) (Yf x k - Yf x l) := by
@@ -99,7 +99,7 @@ theorem Delta_ne60 {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 0) : D
 
 def cI60 : ZMod 5 → Fin 7 := ![0, 1, 2, 3, 4]
 
-theorem pp_gen {x : Fin 7 → ℝ³} {s t : ℝ} (H : Facts (Yf x) s t) (hE : (frameE x 1 0 2 6).det ≠ 0)
+private theorem pp_gen {x : Fin 7 → ℝ³} {s t : ℝ} (H : Facts (Yf x) s t) (hE : (frameE x 1 0 2 6).det ≠ 0)
     (a b : ZMod 5)
     (hd0 : 0 < cr60 (Yf x (cI60 (a + 1)) - Yf x (cI60 a)) (Yf x (cI60 b) - Yf x (cI60 a)))
     (hdj : ∀ j : ZMod 5, j ≠ b →
@@ -127,9 +127,9 @@ structure Lit (x : Fin 7 → ℝ³) : Prop where
   hg : Yf x 4 1 * (Yf x 3 0 + Yf x 3 2) - (Yf x 4 0 + Yf x 4 2 - 1) * (Yf x 3 1 - 1) < 0
   hb3 : Yf x 4 1 * (Yf x 3 0 + Yf x 3 2 - 1) - Yf x 3 1 * (Yf x 4 0 + Yf x 4 2 - 1) < 0
 
-theorem zc5_60 : ∀ i : ZMod 5, i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 := by decide
+private theorem zc5_60 : ∀ i : ZMod 5, i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 := by decide
 
-theorem pp_A {x : Fin 7 → ℝ³} {s t : ℝ} (H : Facts (Yf x) s t)
+private theorem pp_A {x : Fin 7 → ℝ³} {s t : ℝ} (H : Facts (Yf x) s t)
     (hE : (frameE x 1 0 2 6).det ≠ 0) (L : Lit x) :
     ParPairAt (fun i => x (cI60 i)) (x 0 - x 6) 0 3 := by
   have p30 := H.p30; have p32 := H.p32; have p41 := H.p41
@@ -155,7 +155,7 @@ theorem pp_A {x : Fin 7 → ℝ³} {s t : ℝ} (H : Facts (Yf x) s t)
       simp [cr60, H.hY0, H.hY1, H.hY2]
       nlinarith
 
-theorem pp_Ap {x : Fin 7 → ℝ³} {s t : ℝ} (H : Facts (Yf x) s t)
+private theorem pp_Ap {x : Fin 7 → ℝ³} {s t : ℝ} (H : Facts (Yf x) s t)
     (hE : (frameE x 1 0 2 6).det ≠ 0) (L : Lit x) :
     ParPairAt (fun i => x (cI60 i)) (x 0 - x 6) 4 3 := by
   have p30 := H.p30; have p32 := H.p32; have p41 := H.p41
@@ -181,7 +181,7 @@ theorem pp_Ap {x : Fin 7 → ℝ³} {s t : ℝ} (H : Facts (Yf x) s t)
       simp [cr60, H.hY0, H.hY1, H.hY2]
       nlinarith
 
-theorem pp_B {x : Fin 7 → ℝ³} {s t : ℝ} (H : Facts (Yf x) s t)
+private theorem pp_B {x : Fin 7 → ℝ³} {s t : ℝ} (H : Facts (Yf x) s t)
     (hE : (frameE x 1 0 2 6).det ≠ 0) (L : Lit x) :
     ParPairAt (fun i => x (cI60 i)) (x 0 - x 6) 1 4 := by
   have p30 := H.p30; have p32 := H.p32; have p41 := H.p41
@@ -207,7 +207,7 @@ theorem pp_B {x : Fin 7 → ℝ³} {s t : ℝ} (H : Facts (Yf x) s t)
       nlinarith
     · exact absurd rfl hj
 
-theorem pp_C {x : Fin 7 → ℝ³} {s t : ℝ} (H : Facts (Yf x) s t)
+private theorem pp_C {x : Fin 7 → ℝ³} {s t : ℝ} (H : Facts (Yf x) s t)
     (hE : (frameE x 1 0 2 6).det ≠ 0) (L : Lit x) :
     ParPairAt (fun i => x (cI60 i)) (x 0 - x 6) 3 1 := by
   have p30 := H.p30; have p32 := H.p32; have p41 := H.p41
@@ -251,10 +251,10 @@ def IAp : EdgeInst 9 7 s0x_S24 := mkI 4 3
 def IB : EdgeInst 9 7 s0x_S24 := mkI 1 4
 def IC : EdgeInst 9 7 s0x_S24 := mkI 3 1
 
-theorem cyc60 : S0xCycUD s0x_S24 cI60 ({0, 3, 6} : Finset (Fin 9)) ({1, 4, 5, 7, 8} : Finset (Fin 9)) := by
+private theorem cyc60 : S0xCycUD s0x_S24 cI60 ({0, 3, 6} : Finset (Fin 9)) ({1, 4, 5, 7, 8} : Finset (Fin 9)) := by
   decide +kernel
 
-theorem shapeA : InstShape IA 3 {1, 2} {0, 4} := by
+private theorem shapeA : InstShape IA 3 {1, 2} {0, 4} := by
   have hv : (IA.a - IA.b).val = 2 := by decide
   refine ⟨by decide, Or.inr ⟨?_, ?_⟩⟩
   · intro s h0 h1; rw [hv] at h1; interval_cases s <;> decide
@@ -262,7 +262,7 @@ theorem shapeA : InstShape IA 3 {1, 2} {0, 4} := by
     have h1' : s < 5 := h1
     interval_cases s <;> first | omega | decide
 
-theorem shapeAp : InstShape IAp 3 {0, 1, 2} {4} := by
+private theorem shapeAp : InstShape IAp 3 {0, 1, 2} {4} := by
   have hv : (IAp.a - IAp.b).val = 1 := by decide
   refine ⟨by decide, Or.inr ⟨?_, ?_⟩⟩
   · intro s h0 h1; rw [hv] at h1; interval_cases s; decide
@@ -270,7 +270,7 @@ theorem shapeAp : InstShape IAp 3 {0, 1, 2} {4} := by
     have h1' : s < 5 := h1
     interval_cases s <;> first | omega | decide
 
-theorem shapeB : InstShape IB 4 {2, 3} {0, 1} := by
+private theorem shapeB : InstShape IB 4 {2, 3} {0, 1} := by
   have hv : (IB.a - IB.b).val = 2 := by decide
   refine ⟨by decide, Or.inr ⟨?_, ?_⟩⟩
   · intro s h0 h1; rw [hv] at h1; interval_cases s <;> decide
@@ -278,7 +278,7 @@ theorem shapeB : InstShape IB 4 {2, 3} {0, 1} := by
     have h1' : s < 5 := h1
     interval_cases s <;> first | omega | decide
 
-theorem shapeC : InstShape IC 1 {2, 3} {0, 4} := by
+private theorem shapeC : InstShape IC 1 {2, 3} {0, 4} := by
   have hv : (IC.a - IC.b).val = 2 := by decide
   refine ⟨by decide, Or.inl ⟨?_, ?_⟩⟩
   · intro s h0 h1; rw [hv] at h1; interval_cases s <;> decide
@@ -287,7 +287,7 @@ theorem shapeC : InstShape IC 1 {2, 3} {0, 4} := by
     interval_cases s <;> first | omega | decide
 
 /-- **The depth cover at view 60 from three facts**: `z2 < z3 < z4` and `z1 < z0`. -/
-theorem cover60 {m : ℕ} {S : Fin m → Finset (Fin 7)} {x : Fin 7 → ℝ³} (u : ℝ³)
+private theorem cover60 {m : ℕ} {S : Fin m → Finset (Fin 7)} {x : Fin 7 → ℝ³} (u : ℝ³)
     (IA IAp IB IC : EdgeInst m 7 S) (sA : InstShape IA 3 {1, 2} {0, 4})
     (sAp : InstShape IAp 3 {0, 1, 2} {4}) (sB : InstShape IB 4 {2, 3} {0, 1})
     (sC : InstShape IC 1 {2, 3} {0, 4})

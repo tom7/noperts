@@ -67,7 +67,7 @@ private lemma key_not_rev {q q2 q3 u v : ℝ³}
 
 /-- **Rim `14235`** (5-cycle): `U = {5, 6, 7, 8}`, `Dn = {0, 1, 2, 3, 4}`,
     depths `z2 < z1 = z5 < z4`, `z3 < z1`, and `z5 < z1` at `q2`. -/
-theorem rim14235 (N : NF29 x) {q q2 q3 : ℝ³}
+private theorem rim14235 (N : NF29 x) {q q2 q3 : ℝ³}
     (f0 : ⟪(s0x_fac29 N.facets).N 0, q⟫ < 0)
     (f1 : ⟪(s0x_fac29 N.facets).N 1, q⟫ = 0)
     (f1' : ⟪(s0x_fac29 N.facets).N 1, q2⟫ = 0)
@@ -127,7 +127,7 @@ theorem rim14235 (N : NF29 x) {q q2 q3 : ℝ³}
 
 /-- **Rim `1235`** (4-cycle): `U = {4, 5, 6, 7, 8}`, `Dn = {0, 1, 2, 3}`,
     depths `z2 < z1 = z5`, `z3 < z1`, and `z5 < z1` at `q2`. -/
-theorem rim1235 (N : NF29 x) {q q2 q3 : ℝ³}
+private theorem rim1235 (N : NF29 x) {q q2 q3 : ℝ³}
     (f0 : ⟪(s0x_fac29 N.facets).N 0, q⟫ < 0)
     (f1 : ⟪(s0x_fac29 N.facets).N 1, q⟫ = 0)
     (f1' : ⟪(s0x_fac29 N.facets).N 1, q2⟫ = 0)
@@ -238,7 +238,7 @@ private theorem rimM01463_local (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.face
       rcases hz with h01 | h03 <;> linarith
 
 /-- Local copy of `PlanarRegion.rowE` (equation `(6)`). -/
-theorem rowE_local (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k s t)
+private theorem rowE_local (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k s t)
     (hs : 0 ≤ s - 1) (ht : 0 < t)
     (g4 : h * e < k * (1 - b)) (g6 : 0 < (1 + c - k) * (1 - b) - e * (a - h))
     (h5 : ⟪x 5 - x 1, x 0 - x 5⟫ < 0) :
@@ -950,7 +950,7 @@ theorem perpV_core (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
   exact ⟨hXV_neg, heq7, hZV, hvl⟩
 
 /-- Core proof of equations `(4)`, `(5)`, `(7)` of Astra `A186` §1. -/
-theorem perpVT (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
+private theorem perpVT (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (hs : 1 < s) (ht : t < 1) (hh1 : h ≤ 1) (hhk : h < k) (hha : h < a)
     (hg : 0 < 1 + c - k) (hHM : k * b + h * e < a * e + b * c)

@@ -63,7 +63,7 @@ def nEnt3 (a b c : Nat) : S3 :=
     (if a < c then negS (nlOf b a c) else if b < c then nlOf b c a else negS (nlOf c b a))
 
 /-- All 56 sorted triples of facets are in the normal table. -/
-theorem nl_keys : ∀ a < 9, ∀ b < 9, ∀ c < 9, a < b → b < c → hasKey3 nlRoutes a b c = true := by
+private theorem nl_keys : ∀ a < 9, ∀ b < 9, ∀ c < 9, a < b → b < c → hasKey3 nlRoutes a b c = true := by
   decide +kernel
 
 /-- `nEnt3` tells the truth about `det3` of three normals. -/

@@ -26,19 +26,19 @@ open Finset Minimality Minimality.RimCell Minimality.T24 Minimality.T24.ResidueR
 
 /-! ## Step 1: pure real identities -/
 
-theorem id_Lpos (a b c d e f: ℝ) :
+private theorem id_Lpos (a b c d e f: ℝ) :
     (d + e + f - 1) * (a*(e-1) - b*d) =
       (d + e - 1) * ((e-1)*(a+c-1) - b*(d+f)) +
         (e-1) * (-(c*(d+e-1) - f*(a+b-1) - (d+e+f-1))) := by ring
 
-theorem id_P4ii (a b c d e f s t : ℝ) :
+private theorem id_P4ii (a b c d e f s t : ℝ) :
     (s-1) * ((e-1)*(a+c-1) - b*(d+f)) *
         ((s*b+t*e)*d - (1+s*(a-1)+t*(d-1))*(e-1)) =
       (a*(e-1) - b*d) * (t * ((s*c+t*f - 1)*(d+e-1) - f*((1+s*(a-1)+t*(d-1)) + (s*b+t*e)))) -
       ((a*(e-1) - b*d) + (s-1)*((a-1)*(e-1) - b*d)) *
         ((s-1)*((e-1)*(a+c-1) - b*(d+f)) + t*(c*(d+e-1) - f*(a+b-1) - (d+e+f-1))) := by ring
 
-theorem id_P4ii0 (a b d e s t: ℝ) :
+private theorem id_P4ii0 (a b d e s t: ℝ) :
     (s*b+t*e)*d - (1+s*(a-1)+t*(d-1))*(e-1) =
       t*d + (s+t-1)*(e-1) - s*(a*(e-1) - b*d) := by ring
 
@@ -48,7 +48,7 @@ set_option hygiene false in
 macro "exH" l:Lean.Parser.Tactic.location : tactic => `(tactic| simp only [Matrix.det_fin_three, Matrix.of_apply,
   Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] $l)
 
-theorem t2_core {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hs1 : 1 < s)
+private theorem t2_core {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hs1 : 1 < s)
     (hσ : sigB Y s t = 0) (hτ : 0 ≤ tauB Y s t) (hA4 : 1 < Y 4 0 + Y 4 2) :
     0 < Y 5 0 + Y 5 1 + Y 5 2 - 1 ∧ 1 < Y 5 1 ∧
     0 ≤ (Y 5 1 - 1) * (Y 4 0 + Y 4 2 - 1) - Y 4 1 * (Y 5 0 + Y 5 2) := by
@@ -185,7 +185,7 @@ theorem p4N_of {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hs1 
 
 /-! ## Step 3: L8 for `Gamma_46 ≥ 0` via the tilt `(0, M, 1)` -/
 
-theorem exists_M598 {A F b g : ℝ} (hA : 0 < A) (hF : 0 < F) (hb : 0 < b) :
+private theorem exists_M598 {A F b g : ℝ} (hA : 0 < A) (hF : 0 < F) (hb : 0 < b) :
     ∃ M : ℝ, 0 < M * A - b ∧ 0 < M * F + g := by
   refine ⟨(b + |g| + 1) / A + (|g| + 1) / F, ?_, ?_⟩
   · rw [add_mul, div_mul_cancel₀ _ hA.ne']
@@ -195,7 +195,7 @@ theorem exists_M598 {A F b g : ℝ} (hA : 0 < A) (hF : 0 < F) (hb : 0 < b) :
 
 open Minimality.HeadRowsC0234 in
 set_option maxHeartbeats 4000000 in
-theorem rho4_mem' {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
+private theorem rho4_mem' {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
     (hA4 : 0 < Y 4 0 + Y 4 2 - 1) (hc : 1 < Y 4 2)
     (hAW : Y 4 1 * Y 3 0 < (Y 4 0 + Y 4 2 - 1) * (Y 3 1 + Y 3 2 - 1))
     (h42 : Y 4 2 * dg Y < Y 3 2 * (-dB2 Y))
@@ -278,7 +278,7 @@ theorem rho4_mem' {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
     exact Or.inr ⟨h0, lt_of_lt_of_eq hM1 h.symm⟩
 
 open Minimality.HeadRowsC0234 in
-theorem c0234b' {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
+private theorem c0234b' {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
     (hA4 : 0 < Y 4 0 + Y 4 2 - 1) (hc : 1 < Y 4 2)
     (hAW : Y 4 1 * Y 3 0 < (Y 4 0 + Y 4 2 - 1) * (Y 3 1 + Y 3 2 - 1))
     (h42 : Y 4 2 * dg Y < Y 3 2 * (-dB2 Y))
@@ -298,7 +298,7 @@ theorem c0234b' {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
 
 open Minimality.HeadRowsC0234 in
 /-- **L8 row** on `Gamma_46 ≥ 0`. -/
-theorem l8_Y' {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hA4 : 1 < Y 4 0 + Y 4 2)
+private theorem l8_Y' {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hA4 : 1 < Y 4 0 + Y 4 2)
     (hs1 : 1 < s) (hde : 1 ≤ Y 5 0 + Y 5 1) (hgm : 0 < gmB Y)
     (hdg : (Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det < 0)
     (hσ : sigB Y s t = 0) (hG : 0 ≤ gam46 Y)
@@ -401,7 +401,7 @@ macro "chkS7" : tactic => `(tactic| (
 
 /-! ## Label 7: cycle 6352 -/
 
-lemma yS7_inj {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) : Function.Injective (yS7 Y) := by
+private lemma yS7_inj {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) : Function.Injective (yS7 Y) := by
   have hne := ne_all H
   intro i j hij
   have hi := zc4S i
@@ -409,14 +409,14 @@ lemma yS7_inj {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) : Func
   rcases hi with rfl | rfl | rfl | rfl <;> rcases hj with rfl | rfl | rfl | rfl <;>
     first | rfl | (dsimp [yS7] at hij; exact absurd hij (hne _ _ (by decide)))
 
-lemma yS7_mem {Y : Fin 7 → Fin 3 → ℝ} :
+private lemma yS7_mem {Y : Fin 7 → Fin 3 → ℝ} :
     ∀ i : ZMod 4, yS7 Y i ∈ (Finset.univ.image Y : Finset (Fin 3 → ℝ)) := by
   intro i
   have hi := zc4S i
   rcases hi with rfl | rfl | rfl | rfl <;> exact Finset.mem_image_of_mem Y (Finset.mem_univ _)
 
 set_option maxHeartbeats 4000000 in
-theorem rayS7_mem {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hx1 : 0 < s - 1) (hx2 : 0 < -(Y 4 0)*(Y 5 2)*s + (Y 4 0)*(Y 5 2) + (Y 4 2)*(Y 5 0)*s - (Y 4 2)*(Y 5 0) + (Y 5 2)*s + (Y 5 2)*t - (Y 5 2)) (hx3 : 0 < -(Y 4 0)*(Y 5 1)*s + (Y 4 0)*(Y 5 1) - (Y 4 0)*(Y 5 2)*s + (Y 4 0)*(Y 5 2) + (Y 4 0)*s - (Y 4 0) + (Y 4 1)*(Y 5 0)*s - (Y 4 1)*(Y 5 0) + (Y 4 2)*(Y 5 0)*s - (Y 4 2)*(Y 5 0) + (Y 5 0)*t + (Y 5 1)*s + (Y 5 1)*t - (Y 5 1) + (Y 5 2)*s + (Y 5 2)*t - (Y 5 2) - s - t + 1) (hx4 : 0 < (Y 4 0)*s - (Y 4 0) + (Y 4 1)*s - (Y 4 1) + (Y 4 2)*s - (Y 4 2) + (Y 5 0)*t + (Y 5 1)*t + (Y 5 2)*t - s - t + 1) (hx5 : 0 < (Y 4 0)*s - (Y 4 0) + (Y 5 0)*t - s - t + 1) :
+private theorem rayS7_mem {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hx1 : 0 < s - 1) (hx2 : 0 < -(Y 4 0)*(Y 5 2)*s + (Y 4 0)*(Y 5 2) + (Y 4 2)*(Y 5 0)*s - (Y 4 2)*(Y 5 0) + (Y 5 2)*s + (Y 5 2)*t - (Y 5 2)) (hx3 : 0 < -(Y 4 0)*(Y 5 1)*s + (Y 4 0)*(Y 5 1) - (Y 4 0)*(Y 5 2)*s + (Y 4 0)*(Y 5 2) + (Y 4 0)*s - (Y 4 0) + (Y 4 1)*(Y 5 0)*s - (Y 4 1)*(Y 5 0) + (Y 4 2)*(Y 5 0)*s - (Y 4 2)*(Y 5 0) + (Y 5 0)*t + (Y 5 1)*s + (Y 5 1)*t - (Y 5 1) + (Y 5 2)*s + (Y 5 2)*t - (Y 5 2) - s - t + 1) (hx4 : 0 < (Y 4 0)*s - (Y 4 0) + (Y 4 1)*s - (Y 4 1) + (Y 4 2)*s - (Y 4 2) + (Y 5 0)*t + (Y 5 1)*t + (Y 5 2)*t - s - t + 1) (hx5 : 0 < (Y 4 0)*s - (Y 4 0) + (Y 5 0)*t - s - t + 1) :
     (∃ q₀, q₀ ∈ cellSet (Finset.univ.image Y) (yS7 Y)) ∧
       rayS7 Y ∈ closure (cellSet (Finset.univ.image Y) (yS7 Y)) := by
   obtain ⟨e30, e31, e32⟩ := x3coordsS H
@@ -475,7 +475,7 @@ theorem rayS7_mem {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (h
     exact Or.inl (lt_of_lt_of_eq hx3 h.symm)
 
 set_option maxHeartbeats 4000000 in
-theorem sigS7_mem {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) 
+private theorem sigS7_mem {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) 
     (hq₀ : ∃ q₀, q₀ ∈ cellSet (Finset.univ.image Y) (yS7 Y)) :
     sigS7 Y ∈ closure (convSet (yS7 Y)) := by
   obtain ⟨e30, e31, e32⟩ := x3coordsS H
@@ -498,7 +498,7 @@ theorem sigS7_mem {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
     exact le_of_le_of_eq (H.d5).le h.symm
 
 /-- Row (label 7): conv-pair on the cycle 6352 with ray `rayS7` and cone vector `sigS7`. -/
-theorem label7_of_not_rupert {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hx1 : 0 < s - 1) (hx2 : 0 < -(Y 4 0)*(Y 5 2)*s + (Y 4 0)*(Y 5 2) + (Y 4 2)*(Y 5 0)*s - (Y 4 2)*(Y 5 0) + (Y 5 2)*s + (Y 5 2)*t - (Y 5 2)) (hx3 : 0 < -(Y 4 0)*(Y 5 1)*s + (Y 4 0)*(Y 5 1) - (Y 4 0)*(Y 5 2)*s + (Y 4 0)*(Y 5 2) + (Y 4 0)*s - (Y 4 0) + (Y 4 1)*(Y 5 0)*s - (Y 4 1)*(Y 5 0) + (Y 4 2)*(Y 5 0)*s - (Y 4 2)*(Y 5 0) + (Y 5 0)*t + (Y 5 1)*s + (Y 5 1)*t - (Y 5 1) + (Y 5 2)*s + (Y 5 2)*t - (Y 5 2) - s - t + 1) (hx4 : 0 < (Y 4 0)*s - (Y 4 0) + (Y 4 1)*s - (Y 4 1) + (Y 4 2)*s - (Y 4 2) + (Y 5 0)*t + (Y 5 1)*t + (Y 5 2)*t - s - t + 1) (hx5 : 0 < (Y 4 0)*s - (Y 4 0) + (Y 5 0)*t - s - t + 1)
+private theorem label7_of_not_rupert {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hx1 : 0 < s - 1) (hx2 : 0 < -(Y 4 0)*(Y 5 2)*s + (Y 4 0)*(Y 5 2) + (Y 4 2)*(Y 5 0)*s - (Y 4 2)*(Y 5 0) + (Y 5 2)*s + (Y 5 2)*t - (Y 5 2)) (hx3 : 0 < -(Y 4 0)*(Y 5 1)*s + (Y 4 0)*(Y 5 1) - (Y 4 0)*(Y 5 2)*s + (Y 4 0)*(Y 5 2) + (Y 4 0)*s - (Y 4 0) + (Y 4 1)*(Y 5 0)*s - (Y 4 1)*(Y 5 0) + (Y 4 2)*(Y 5 0)*s - (Y 4 2)*(Y 5 0) + (Y 5 0)*t + (Y 5 1)*s + (Y 5 1)*t - (Y 5 1) + (Y 5 2)*s + (Y 5 2)*t - (Y 5 2) - s - t + 1) (hx4 : 0 < (Y 4 0)*s - (Y 4 0) + (Y 4 1)*s - (Y 4 1) + (Y 4 2)*s - (Y 4 2) + (Y 5 0)*t + (Y 5 1)*t + (Y 5 2)*t - s - t + 1) (hx5 : 0 < (Y 4 0)*s - (Y 4 0) + (Y 5 0)*t - s - t + 1)
     (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
     (hnot : ¬ IsRupert ((Finset.univ.image Y).image (emb E))) :
     0 ≤ ((Eᵀ * E) *ᵥ sigS7 Y) ⬝ᵥ rayS7 Y := by
@@ -542,7 +542,7 @@ section xlevel2
 variable {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
 
 /-- L5 row on `Gamma_46 ≤ 0`: for `Gamma_46 = 0` from the L8 row (`f1 * R8 = (a+c-1) * R5`). -/
-theorem l5_of_T2_le (hdom : CoreRestDomain x F s t) (hT : Tail x) (hL : 0 ≤ Lam2 x)
+private theorem l5_of_T2_le (hdom : CoreRestDomain x F s t) (hT : Tail x) (hL : 0 ≤ Lam2 x)
     (hg' : gdet (x ∘ pi24) < 0) (hσ : sigma542 F = 0) (hG : gam46 (frameY x 1 0 2 6) ≤ 0)
     (hR : ¬ IsRupert (univ.image x)) :
     0 ≤ pr (Gm x) (sigS5 (frameY x 1 0 2 6)) (rayS5 (frameY x 1 0 2 6)) := by

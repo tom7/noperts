@@ -57,20 +57,20 @@ instance (g : Fin 4 → Fin 4) : Decidable (I3A g) := by unfold I3A; infer_insta
 instance (g : Fin 4 → Fin 4) : Decidable (I4A g) := by unfold I4A; infer_instance
 instance (g : Fin 4 → Fin 4) : Decidable (ExcA g) := by unfold ExcA; infer_instance
 
-theorem good5 : ∀ g : Fin 4 → Fin 4, ¬ AltA g → I3A g → I4A g → ¬ ExcA g →
+private theorem good5 : ∀ g : Fin 4 → Fin 4, ¬ AltA g → I3A g → I4A g → ¬ ExcA g →
     pairsRU 5 (prsC 5 c5 (keyF g 0)) = true ∨ pairsRU 5 (prsC 5 c5 (keyF g 1)) = true := by
   decide +kernel
 
-theorem good4a : ∀ g : Fin 4 → Fin 4,
+private theorem good4a : ∀ g : Fin 4 → Fin 4,
     pairsRU 4 (prsC 4 c4a (keyF g 0)) = true ∨ pairsRU 4 (prsC 4 c4a (keyF g 1)) = true := by
   decide +kernel
 
-theorem good4b : ∀ g : Fin 4 → Fin 4,
+private theorem good4b : ∀ g : Fin 4 → Fin 4,
     pairsRU 4 (prsC 4 c4b (keyF g 0)) = true ∨ pairsRU 4 (prsC 4 c4b (keyF g 1)) = true := by
   decide +kernel
 
 /-- ranks of four reals -/
-theorem rank_exists (D : Fin 4 → ℝ) : ∃ g : Fin 4 → Fin 4, ∀ i j, D i < D j ↔ g i < g j := by
+private theorem rank_exists (D : Fin 4 → ℝ) : ∃ g : Fin 4 → Fin 4, ∀ i j, D i < D j ↔ g i < g j := by
   classical
   have hc : ∀ i : Fin 4, (Finset.univ.filter fun j => D j < D i).card < 4 := by
     intro i
@@ -115,7 +115,7 @@ structure ViewData (x : Fin 7 → ℝ³) (b d e : ℝ³) (g : Fin 4 → Fin 4) (
   l3b : σ = 1 → ⟪x 6, e⟫ < ⟪x 2, e⟫
   rank : ∀ i j : Fin 4, ![⟪x 2, b⟫, ⟪x 0, b⟫, ⟪x 4, b⟫, ⟪x 5, b⟫] i < ![⟪x 2, b⟫, ⟪x 0, b⟫, ⟪x 4, b⟫, ⟪x 5, b⟫] j ↔ g i < g j
 
-theorem ViewData.dep {b d e : ℝ³} {g : Fin 4 → Fin 4} {σ : Fin 2} (H : ViewData x b d e g σ) (u : Fin 7)
+private theorem ViewData.dep {b d e : ℝ³} {g : Fin 4 → Fin 4} {σ : Fin 2} (H : ViewData x b d e g σ) (u : Fin 7)
     (hu : InRim u) : ⟪x u, b⟫ = ![⟪x 2, b⟫, ⟪x 0, b⟫, ⟪x 4, b⟫, ⟪x 5, b⟫] (clsF u) := by
   rcases hu with rfl | rfl | rfl | rfl | rfl
   · rw [show clsF 2 = 0 by decide]; rfl
@@ -124,10 +124,10 @@ theorem ViewData.dep {b d e : ℝ³} {g : Fin 4 → Fin 4} {σ : Fin 2} (H : Vie
   · rw [show clsF 4 = 2 by decide]; rfl
   · rw [show clsF 5 = 3 by decide]; rfl
 
-theorem decl_a : ∀ u v : Fin 7, flF u < flF v → (u = 2 ∨ u = 6) ∧ (v = 0 ∨ v = 4 ∨ v = 5 ∨ v = 1 ∨ v = 3) := by
+private theorem decl_a : ∀ u v : Fin 7, flF u < flF v → (u = 2 ∨ u = 6) ∧ (v = 0 ∨ v = 4 ∨ v = 5 ∨ v = 1 ∨ v = 3) := by
   decide
 
-theorem decl_b : ∀ (σ : Fin 2) (u v : Fin 7), InRim u → InRim v → flF u = flF v → slF σ u < slF σ v →
+private theorem decl_b : ∀ (σ : Fin 2) (u v : Fin 7), InRim u → InRim v → flF u = flF v → slF σ u < slF σ v →
     (σ = 0 ∧ u = 2 ∧ v = 6) ∨ (σ = 1 ∧ u = 6 ∧ v = 2) := by
   decide
 
@@ -200,7 +200,7 @@ theorem n7_V (F : S0xFac 9 s0x_S24 x) : ⟪F.N 7, Vv x⟫ = 0 := by
   rw [U36f.inner_V236, F.zero 7 2 (by decide), F.zero 7 3 (by decide), F.zero 7 6 (by decide)]
   ring
 
-theorem l2_gt (F : S0xFac 9 s0x_S24 x) (w : Fin 7) (hw : w ∉ s0x_S24 7) :
+private theorem l2_gt (F : S0xFac 9 s0x_S24 x) (w : Fin 7) (hw : w ∉ s0x_S24 7) :
     ⟪x 2, -F.N 7⟫ < ⟪x w, -F.N 7⟫ := by
   have h := F.inner_sub 7 w 2
   rw [F.zero 7 2 (by decide), inner_sub_right] at h
@@ -226,7 +226,7 @@ theorem n7_pos (F : S0xFac 9 s0x_S24 x) : 0 < -⟪F.N 7, -F.N 7⟫ := by
   rw [inner_neg_right, neg_neg]
   exact real_inner_self_pos.2 hne
 
-theorem viewV (F : S0xFac 9 s0x_S24 x) (σ : Fin 2) (g : Fin 4 → Fin 4)
+private theorem viewV (F : S0xFac 9 s0x_S24 x) (σ : Fin 2) (g : Fin 4 → Fin 4)
     (hg : ∀ i j : Fin 4, ![⟪x 2, Vv x⟫, ⟪x 0, Vv x⟫, ⟪x 4, Vv x⟫, ⟪x 5, Vv x⟫] i <
       ![⟪x 2, Vv x⟫, ⟪x 0, Vv x⟫, ⟪x 4, Vv x⟫, ⟪x 5, Vv x⟫] j ↔ g i < g j) :
     ViewData x (Vv x) (-F.N 7) (eσ x σ) g σ := by
@@ -260,7 +260,7 @@ def Exc (x : Fin 7 → ℝ³) : Prop :=
   ⟪x 0, Vv x⟫ < ⟪x 2, Vv x⟫ ∧ ⟪x 4, Vv x⟫ ≤ ⟪x 0, Vv x⟫ ∧ ⟪x 5, Vv x⟫ ≤ ⟪x 0, Vv x⟫ ∧
     (⟪x 4, Vv x⟫ = ⟪x 0, Vv x⟫ ∨ ⟪x 5, Vv x⟫ = ⟪x 0, Vv x⟫)
 
-theorem transfer {P O R S : ℝ} {g : Fin 4 → Fin 4} (hg : ∀ i j : Fin 4, ![P, O, R, S] i < ![P, O, R, S] j ↔ g i < g j)
+private theorem transfer {P O R S : ℝ} {g : Fin 4 → Fin 4} (hg : ∀ i j : Fin 4, ![P, O, R, S] i < ![P, O, R, S] j ↔ g i < g j)
     (hA : ¬ (max R S < min P O ∨ max P O < min R S))
     (h3 : O ≤ P → R < P ∧ S < P) (h4 : P < O → min R S < O)
     (hE : ¬ (O < P ∧ R ≤ O ∧ S ≤ O ∧ (R = O ∨ S = O))) :
@@ -322,10 +322,10 @@ theorem transfer {P O R S : ℝ} {g : Fin 4 → Fin 4} (hg : ∀ i j : Fin 4, ![
 
 /-! ## the closers -/
 
-theorem facU_of (F : S0xFac 9 s0x_S24 x) (U : Finset (Fin 9)) (b d e : ℝ³) (h : ∀ t ∈ U, 0 < ⟪F.N t, b⟫) :
+private theorem facU_of (F : S0xFac 9 s0x_S24 x) (U : Finset (Fin 9)) (b d e : ℝ³) (h : ∀ t ∈ U, 0 < ⟪F.N t, b⟫) :
     ∀ t ∈ U, LexPos3 ⟪F.N t, b⟫ ⟪F.N t, d⟫ ⟪F.N t, e⟫ := fun t ht => lp_pos (h t ht)
 
-theorem facD_of (F : S0xFac 9 s0x_S24 x) (Dn : Finset (Fin 9)) (b d e : ℝ³)
+private theorem facD_of (F : S0xFac 9 s0x_S24 x) (Dn : Finset (Fin 9)) (b d e : ℝ³)
     (h : ∀ t ∈ Dn, t ≠ 7 → ⟪F.N t, b⟫ < 0) (h7 : -⟪F.N 7, b⟫ = 0) (h7' : 0 < -⟪F.N 7, d⟫) :
     ∀ t ∈ Dn, LexPos3 (-⟪F.N t, b⟫) (-⟪F.N t, d⟫) (-⟪F.N t, e⟫) := by
   intro t ht
@@ -377,7 +377,7 @@ theorem q3_lex (F : S0xFac 9 s0x_S24 x) (hS : U36g.Sig6 F) (h2 : ⟪F.N 2, Vv x�
 
 /-! ## the depth inequalities (3), (4) of Astra A24 sec. 2 -/
 
-theorem i3_core {zz O P z3 R p q r α β γ f1 f0 : ℝ}
+private theorem i3_core {zz O P z3 R p q r α β γ f1 f0 : ℝ}
     (hD : z3 < P) (hz3 : z3 - zz = p * (O - zz) + (q + r) * (P - zz))
     (hR : R - zz = α * (O - zz) + (β + γ) * (P - zz))
     (hp : 0 < p) (hα : 0 < α) (hs1 : 1 < α + β + γ) (hf1 : f1 < 0)
@@ -420,7 +420,7 @@ theorem i3_core {zz O P z3 R p q r α β γ f1 f0 : ℝ}
       rw [this, hh0]; ring
     linarith
 
-theorem frame_z (F : S0xFac 9 s0x_S24 x) (v : Fin 7) :
+private theorem frame_z (F : S0xFac 9 s0x_S24 x) (v : Fin 7) :
     ⟪x v, Vv x⟫ - ⟪x 1, Vv x⟫ = oblX0 x v * (⟪x 0, Vv x⟫ - ⟪x 1, Vv x⟫) +
       oblX2 x v * (⟪x 2, Vv x⟫ - ⟪x 1, Vv x⟫) + oblX6 x v * (⟪x 6, Vv x⟫ - ⟪x 1, Vv x⟫) := by
   have h := congrArg (fun y => ⟪y, Vv x⟫) (Cell2LC.hrep x F v)
@@ -443,7 +443,7 @@ theorem z3_lt (F : S0xFac 9 s0x_S24 x) (hS : U36g.Sig6 F) : ⟪x 3, Vv x⟫ < �
   simp only [inner_sub_left, real_inner_smul_left, h2, mul_zero, sub_zero] at h3
   linarith
 
-theorem ineq3_v (F : S0xFac 9 s0x_S24 x) (hS : U36g.Sig6 F) (v : Fin 7) (hv7 : v ∉ s0x_S24 7)
+private theorem ineq3_v (F : S0xFac 9 s0x_S24 x) (hS : U36g.Sig6 F) (v : Fin 7) (hv7 : v ∉ s0x_S24 7)
     (hv3 : v ∈ s0x_S24 3) (h0 : v ∉ ({1, 2, 6} : Finset (Fin 7))) (h2 : v ∉ ({0, 1, 6} : Finset (Fin 7)))
     (h6 : v ∉ ({0, 1, 2} : Finset (Fin 7))) (hOP : ⟪x 0, Vv x⟫ ≤ ⟪x 2, Vv x⟫) :
     ⟪x v, Vv x⟫ < ⟪x 2, Vv x⟫ := by
@@ -615,7 +615,7 @@ theorem ll62 (F : S0xFac 9 s0x_S24 x) : LL x (Vv x) (x 2 - x 6) (-F.N 7) 6 2 := 
   exact ll_of_eq_lt (footVec_tie (hx.ne (by decide))).symm key
 
 /-- **Wall `N2 = 0`, `N4 >= 0`, rim `2 - 6 - 4 - 0`, view `(V236, x6 - x2, -N7)`**. -/
-theorem wallA_close (F : S0xFac 9 s0x_S24 x) (hS : U36g.Sig6 F) (hN2 : ⟪F.N 2, Vv x⟫ = 0)
+private theorem wallA_close (F : S0xFac 9 s0x_S24 x) (hS : U36g.Sig6 F) (hN2 : ⟪F.N 2, Vv x⟫ = 0)
     (hN4 : 0 ≤ ⟪F.N 4, Vv x⟫)
     (h : LL x (Vv x) (x 6 - x 2) (-F.N 7) 0 2 ∨ LL x (Vv x) (x 6 - x 2) (-F.N 7) 6 4 ∨
       LL x (Vv x) (x 6 - x 2) (-F.N 7) 0 4) : Gen.LexAny F := by
@@ -657,7 +657,7 @@ theorem wallA_close (F : S0xFac 9 s0x_S24 x) (hS : U36g.Sig6 F) (hN2 : ⟪F.N 2,
           · exact h) (by decide)
 
 /-- **Wall `N4 = 0`, `N2 >= 0`, rim `2 - 6 - 0 - 5`, view `(V236, x2 - x6, -N7)`**. -/
-theorem wallB_close (F : S0xFac 9 s0x_S24 x) (hS : U36g.Sig6 F) (hN4 : ⟪F.N 4, Vv x⟫ = 0)
+private theorem wallB_close (F : S0xFac 9 s0x_S24 x) (hS : U36g.Sig6 F) (hN4 : ⟪F.N 4, Vv x⟫ = 0)
     (hN2 : 0 ≤ ⟪F.N 2, Vv x⟫)
     (h : LL x (Vv x) (x 2 - x 6) (-F.N 7) 2 5 ∨ LL x (Vv x) (x 2 - x 6) (-F.N 7) 0 6 ∨
       LL x (Vv x) (x 2 - x 6) (-F.N 7) 0 5) : Gen.LexAny F := by
@@ -712,7 +712,7 @@ theorem wallB_close (F : S0xFac 9 s0x_S24 x) (hS : U36g.Sig6 F) (hN4 : ⟪F.N 4,
 
 /-- **Wall `N2 = 0`, `N4 >= 0`, view `(V236, x0 - x2, x6 - x2)`** (Astra A24: `O > P`, `(x0 - x2).E < 0`):
 rim `2 - 6 - 4 - 0` with `6 < 2` at level 2 and `2 < 0` by depth. -/
-theorem wallC_close (F : S0xFac 9 s0x_S24 x) (hS : U36g.Sig6 F) (hN2 : ⟪F.N 2, Vv x⟫ = 0)
+private theorem wallC_close (F : S0xFac 9 s0x_S24 x) (hS : U36g.Sig6 F) (hN2 : ⟪F.N 2, Vv x⟫ = 0)
     (hN4 : 0 ≤ ⟪F.N 4, Vv x⟫) (hPO : ⟪x 2, Vv x⟫ < ⟪x 0, Vv x⟫)
     (hc : ⟪x 6 - x 2, x 0 - x 2⟫ < 0) : Gen.LexAny F := by
   obtain ⟨s0, s1, s5, s3, s6, s8⟩ := hS
@@ -760,7 +760,7 @@ theorem wallC_close (F : S0xFac 9 s0x_S24 x) (hS : U36g.Sig6 F) (hN2 : ⟪F.N 2,
         · exact ll_of_lt hPO) (by decide)
 
 /-- **Wall `N4 = 0`, `N2 >= 0`, view `(V236, x0 - x6, x2 - x6)`**: the mirror of `wallC_close`. -/
-theorem wallD_close (F : S0xFac 9 s0x_S24 x) (hS : U36g.Sig6 F) (hN4 : ⟪F.N 4, Vv x⟫ = 0)
+private theorem wallD_close (F : S0xFac 9 s0x_S24 x) (hS : U36g.Sig6 F) (hN4 : ⟪F.N 4, Vv x⟫ = 0)
     (hN2 : 0 ≤ ⟪F.N 2, Vv x⟫) (hPO : ⟪x 2, Vv x⟫ < ⟪x 0, Vv x⟫)
     (hc : ⟪x 2 - x 6, x 0 - x 6⟫ < 0) : Gen.LexAny F := by
   obtain ⟨s0, s1, s5, s3, s6, s8⟩ := hS

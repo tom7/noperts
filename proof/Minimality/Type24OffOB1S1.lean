@@ -44,7 +44,7 @@ open Minimality.LexCell
 
 /-- **A 5-cycle with `z3 < z2 < z1`, `z3 < z1` and `z4 < z0` is `RobUniLex`** (every alternating quadruple has an
 even position strictly below an odd one; no comparison of `z0, z1` or of `z3, z4` is needed). -/
-theorem robUniLex_five_bs1 (z : ZMod 5 → ℝ × ℝ × ℝ) (h21 : LexLt3 (z 2) (z 1)) (h32 : LexLt3 (z 3) (z 2))
+private theorem robUniLex_five_bs1 (z : ZMod 5 → ℝ × ℝ × ℝ) (h21 : LexLt3 (z 2) (z 1)) (h32 : LexLt3 (z 3) (z 2))
     (h31 : LexLt3 (z 3) (z 1)) (h40 : LexLt3 (z 4) (z 0)) : RobUniLex z := by
   intro B b c d hb hbc hcd hd
   have hB : B = 0 ∨ B = 1 ∨ B = 2 ∨ B = 3 ∨ B = 4 := by revert B; decide
@@ -129,7 +129,7 @@ theorem bsCondSym_of_s1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : s = 1) (ht0 :
 
 /-- `2` below `0` along `e5` is automatic on `s = 1`, `TBs1` when `6` is below `3` and the angle at `0` is not
 obtuse: `⟪x 2 - x 0, e5⟫ = ⟪x 6 - x 0, e5⟫ > ⟪x 3 - x 0, e5⟫ = ⟪e4, e5⟫ + t |e5|²`. -/
-theorem bs1_h20 {s t : ℝ} (hs : s = 1) (ht0 : 0 < t) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
+private theorem bs1_h20 {s t : ℝ} (hs : s = 1) (ht0 : 0 < t) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hT : Q45TieLocusBs1 x) (h36 : ⟪x 3 - x 6, x 5 - x 0⟫ < 0) (hg : 0 ≤ ⟪x 4 - x 0, x 5 - x 0⟫) :
     0 < ⟪x 2 - x 0, x 5 - x 0⟫ := by
   unfold Q45TieLocusBs1 at hT
@@ -176,7 +176,7 @@ theorem bsCond_of_t1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs0 : 0 < s) (ht : t 
 
 /-- `6` below `0` along `e4` is automatic on `t = 1`, `TCt1` when `2` is below `3` and the angle at `0` is not
 obtuse (mirror of `bs1_h20`). -/
-theorem bs1_h60 {s t : ℝ} (hs0 : 0 < s) (ht : t = 1) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
+private theorem bs1_h60 {s t : ℝ} (hs0 : 0 < s) (ht : t = 1) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hT : Q45TieLocusCt1 x) (h32 : ⟪x 3 - x 2, x 4 - x 0⟫ < 0) (hg : 0 ≤ ⟪x 4 - x 0, x 5 - x 0⟫) :
     0 < ⟪x 6 - x 0, x 4 - x 0⟫ := by
   unfold Q45TieLocusCt1 at hT
@@ -200,7 +200,7 @@ def Bs1Res (x : Fin 7 → ℝ³) (s t : ℝ) : Prop :=
     0 ≤ ⟪x 3 - x 2, x 4 - x 0⟫ ∨ (⟪x 4 - x 0, x 5 - x 0⟫ < 0 ∧ ⟪x 6 - x 0, x 4 - x 0⟫ ≤ 0))
 
 /-- **Off both Bs cuts the tie letters hold** (`bsCondSym_of_s1`, `bsCond_of_t1`, `bs1_h20`, `bs1_h60`). -/
-theorem bs1Res_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs0 : 0 < s) (ht0 : 0 < t)
+private theorem bs1Res_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs0 : 0 < s) (ht0 : 0 < t)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hB : ¬ BsCond F t) (hBs : ¬ BsCondSym F s) :
     Bs1Res x s t := by
   constructor

@@ -49,7 +49,7 @@ variable (S : Shape18)
 
 end Shape18
 
-theorem quadTie_of_nws {z0 z1 z2 z3 : ℝ} (hA : z0 < z1 ∨ z0 < z3 ∨ z2 < z1 ∨ z2 < z3)
+private theorem quadTie_of_nws {z0 z1 z2 z3 : ℝ} (hA : z0 < z1 ∨ z0 < z3 ∨ z2 < z1 ∨ z2 < z3)
     (hB : z1 < z0 ∨ z3 < z0 ∨ z1 < z2 ∨ z3 < z2) : QuadTie z0 z1 z2 z3 := by
   unfold QuadTie
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩

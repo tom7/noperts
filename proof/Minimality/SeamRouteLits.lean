@@ -102,7 +102,7 @@ structure FD (x : Fin 7 → ℝ³) (s t a b c d e f : ℝ) : Prop where
     (-(a*e*s) + a*f*t - a*f + a*s + b*d*s + b*f*s + b*f*t - b*f - c*d*t + c*d - c*e*s - c*e*t
       + c*e + c*s + c*t - c + d*t - d + e*s + e*t - e - s - t + 1)
 
-theorem phi_aff {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (k : Fin 9) (i : Fin 7) (u0 u1 u2 : ℝ)
+private theorem phi_aff {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (k : Fin 9) (i : Fin 7) (u0 u1 u2 : ℝ)
     (h : x i - x 1 = u0 • (x 0 - x 1) + u1 • (x 2 - x 1) + u2 • (x 6 - x 1)) :
     F.f k (x i) = F.f k (x 1) + u0 * (F.f k (x 0) - F.f k (x 1)) + u1 * (F.f k (x 2) - F.f k (x 1))
       + u2 * (F.f k (x 6) - F.f k (x 1)) := by
@@ -111,7 +111,7 @@ theorem phi_aff {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (k : Fin 9) (i : 
     real_inner_smul_right, F.inner_sub, F.inner_sub, F.inner_sub] at this
   linarith
 
-theorem fd_facts {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {a b c d e f : ℝ}
+private theorem fd_facts {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {a b c d e f : ℝ}
     (h4 : x 4 - x 1 = a • (x 0 - x 1) + b • (x 2 - x 1) + c • (x 6 - x 1))
     (h5 : x 5 - x 1 = d • (x 0 - x 1) + e • (x 2 - x 1) + f • (x 6 - x 1))
     (hb : 0 < b) (hf : 0 < f) :
@@ -149,7 +149,7 @@ theorem fd_facts {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {a b c d e f : �
     nlinarith [mul_nonneg (neg_nonneg.2 m41.le) (by linarith : 0 ≤ 1 - a - b - c),
       mul_neg_of_pos_of_neg hb m42]
 
-theorem fd_eqs {x : Fin 7 → ℝ³} {a b c d e f s t : ℝ}
+private theorem fd_eqs {x : Fin 7 → ℝ³} {a b c d e f s t : ℝ}
     (h4 : x 4 - x 1 = a • (x 0 - x 1) + b • (x 2 - x 1) + c • (x 6 - x 1))
     (h5 : x 5 - x 1 = d • (x 0 - x 1) + e • (x 2 - x 1) + f • (x 6 - x 1))
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hb : 0 < b) (hc : 0 < c) (he : 0 < e)

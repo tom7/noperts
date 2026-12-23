@@ -34,7 +34,7 @@ def K0AsmRest5 (x : Fin 7 → ℝ³) (s t : ℝ) : Prop :=
   (1 < t ∧ 1 < s ∧ vmA x ≤ wKap7 x * vmC x ∧ (s + t - 1) * wKap6 x t * vmA x ≤ (t - 1) * vmC x ∧
       (1 < oblX0 x 4 → vmC x * vmGa x * (1 - 1 / oblX0 x 4) ≤ vmA x * vmAl x))
 
-theorem k0asm_rest5 (F : S0xFac 9 s0x_S24 x)
+private theorem k0asm_rest5 (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht : 0 < t)
@@ -80,7 +80,7 @@ theorem k0OpenRAr_reduce6 {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24
 def J0AsmRestIII38 (x : Fin 7 → ℝ³) (s t : ℝ) : Prop :=
   J0AsmRestIII x s t ∧ (s = 1 → vmBe x ≤ 1)
 
-theorem j0III_cut (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem j0III_cut (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (h4 : 1 ≤ oblX0 x 4)
     (r : J0AsmRestIII x s t) : Gen.LexAny F ∨ J0AsmRestIII38 x s t := by
   by_cases hb : s = 1 ∧ 1 < vmBe x

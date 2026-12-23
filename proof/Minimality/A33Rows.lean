@@ -128,7 +128,7 @@ theorem e23_closer (F : S0xFac 9 s0x_S24 x) (hq : oblX2 x 3 ≤ 1)
 
 /-! ## (2) rows (5) -/
 
-theorem diff_id {F : S0xFac 9 s0x_S24 x} :
+private theorem diff_id {F : S0xFac 9 s0x_S24 x} :
     ⟪x 5 - x 0, x 3 - x 2⟫ = Yf x 3 0 * ⟪x 5 - x 0, (x 0 - x 1) + omega3 x • (x 6 - x 1)⟫ +
       (1 - Yf x 3 1) * ⟪x 5 - x 0, x 6 - x 2⟫ := by
   have := Edge02.b3_sub_b2_eq F (x := x)
@@ -247,12 +247,12 @@ theorem eq_add {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s 
   rw [b5e, b5f, iA, iB, hb2']
   nlinarith [mul_pos hcpos (sub_pos.2 hu)]
 
-theorem d_eq2 (a b : Fin 7) (N : ℝ³) :
+private theorem d_eq2 (a b : Fin 7) (N : ℝ³) :
     ⟪x a - x b, N⟫ = ⟪x a - x 0, N⟫ - ⟪x b - x 0, N⟫ := by
   rw [← inner_sub_left]; congr 1; abel
 
 /-- **(8)**: on either crown (`CoreRestDomain`, `r > 1`), `b2 > 0`: `b3 ≤ b6 ⟹ b5 < b2 = b3 = b6`. -/
-theorem eight {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t) (hr : 1 < Yf x 3 2)
+private theorem eight {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t) (hr : 1 < Yf x 3 2)
     (hb2 : 0 < ⟪x 2 - x 0, x 5 - x 0⟫) (h : ⟪x 3 - x 0, x 5 - x 0⟫ ≤ ⟪x 6 - x 0, x 5 - x 0⟫) :
     ⟪x 5 - x 0, x 5 - x 0⟫ < ⟪x 2 - x 0, x 5 - x 0⟫ ∧ ⟪x 3 - x 0, x 5 - x 0⟫ = ⟪x 2 - x 0, x 5 - x 0⟫ ∧
       ⟪x 6 - x 0, x 5 - x 0⟫ = ⟪x 2 - x 0, x 5 - x 0⟫ := by

@@ -20,12 +20,12 @@ variable {x : Fin 7 → ℝ³}
 
 def k0hz_L54z : Fin 3 → Lev := ![.pair 5 4, .pair 3 2, .pair 0 3]
 
-theorem k0hz_ok54z : viewOK k0hz_L54z k0e36_cm {2, 3, 6} {0, 1, 4, 5, 7, 8}
+private theorem k0hz_ok54z : viewOK k0hz_L54z k0e36_cm {2, 3, 6} {0, 1, 4, 5, 7, 8}
     [(0, 0, .zero), (1, 0, .neg), (5, 0, .neg), (7, 0, .neg)]
     [[(2, 0, 0, .pos)], [(4, 3, 0, .neg)], [(0, 4, 0, .pos)]] []
     [[(3, 2), (2, 3)]] = true := by decide
 
-theorem k0hz_lexAny (F : S0xFac 9 s0x_S24 x) (h0 : ⟪F.N 0, x 5 - x 4⟫ = 0)
+private theorem k0hz_lexAny (F : S0xFac 9 s0x_S24 x) (h0 : ⟪F.N 0, x 5 - x 4⟫ = 0)
     (h1 : ⟪F.N 1, x 5 - x 4⟫ < 0) (h5 : ⟪F.N 5, x 5 - x 4⟫ < 0) (h7 : ⟪F.N 7, x 5 - x 4⟫ < 0)
     (r02 : 0 < ⟪x 2 - x 0, x 5 - x 4⟫) (r34 : ⟪x 4 - x 3, x 5 - x 4⟫ < 0)
     (r40 : 0 < ⟪x 0 - x 4, x 5 - x 4⟫) (r23 : ⟪x 3 - x 2, x 3 - x 2⟫ ≠ 0) :
@@ -36,7 +36,7 @@ theorem k0hz_lexAny (F : S0xFac 9 s0x_S24 x) (h0 : ⟪F.N 0, x 5 - x 4⟫ = 0)
     ⟨k0r4z_pos _ _ _ r02, k0e36_negl _ _ _ r34, k0r4z_pos _ _ _ r40⟩
     [] trivial [[(3, 2), (2, 3)]] (k0le_lexne _ _ _ _ _ (Or.inr (Or.inl r23))) k0hz_ok54z
 
-theorem k0hz_ne (F : S0xFac 9 s0x_S24 x) : ⟪x 3 - x 2, x 3 - x 2⟫ ≠ 0 := by
+private theorem k0hz_ne (F : S0xFac 9 s0x_S24 x) : ⟪x 3 - x 2, x 3 - x 2⟫ ≠ 0 := by
   intro h
   have h' : x 3 - x 2 = 0 := inner_self_eq_zero.1 h
   have e : x 3 = x 2 := sub_eq_zero.1 h'
@@ -44,7 +44,7 @@ theorem k0hz_ne (F : S0xFac 9 s0x_S24 x) : ⟪x 3 - x 2, x 3 - x 2⟫ ≠ 0 := b
   have z := F.zero 3 3 (by decide)
   rw [e] at z; linarith
 
-theorem k0hz_g (F : S0xFac 9 s0x_S24 x) {g mu q : ℝ}
+private theorem k0hz_g (F : S0xFac 9 s0x_S24 x) {g mu q : ℝ}
     (hx2 : x 2 - x 4 = mu • (x 0 - x 4) + (mu * q) • (x 3 - x 4) + g • (x 6 - x 4))
     (hx5 : x 5 - x 4 = (1 : ℝ) • (x 0 - x 4) + q • (x 3 - x 4))
     (hmu : 1 < mu) (hz : ⟪F.N 0, x 5 - x 4⟫ = 0) : g ≠ 1 := by
@@ -62,7 +62,7 @@ theorem k0hz_g (F : S0xFac 9 s0x_S24 x) {g mu q : ℝ}
   have : F.f 0 (x 6) = 0 := by linear_combination mu * L05 - mu * hz - L02
   linarith
 set_option maxHeartbeats 2000000 in
-theorem k0hz_core (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x) {a1 b1 c1 g mu q : ℝ}
+private theorem k0hz_core (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x) {a1 b1 c1 g mu q : ℝ}
     (hx1 : x 1 - x 4 = a1 • (x 0 - x 4) + b1 • (x 3 - x 4) + c1 • (x 6 - x 4))
     (hx2 : x 2 - x 4 = mu • (x 0 - x 4) + (mu * q) • (x 3 - x 4) + g • (x 6 - x 4))
     (hx5 : x 5 - x 4 = (1 : ℝ) • (x 0 - x 4) + q • (x 3 - x 4))

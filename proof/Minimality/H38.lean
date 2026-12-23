@@ -50,7 +50,7 @@ section
 variable (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
 include F
 
-theorem n4u_nonneg_h {s t : ℝ} (hF : H38Facts x F s t) (ht : t ≤ 1) : 0 ≤ ⟪F.N 4, x 3 - x 5⟫ := by
+private theorem n4u_nonneg_h {s t : ℝ} (hF : H38Facts x F s t) (ht : t ≤ 1) : 0 ≤ ⟪F.N 4, x 3 - x 5⟫ := by
   rw [u_decomp_h F hF, inner_add_right, real_inner_smul_right, real_inner_smul_right, nv' F 4 4 0,
     nv' F 4 5 0, F.zero 4 4 (by decide), F.zero 4 0 (by decide)]
   nlinarith [F.neg 4 5 (by decide)]
@@ -61,7 +61,7 @@ section
 variable (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
 include F
 
-theorem yu_main_h {s t : ℝ} (hF : H38Facts x F s t) (hO : Open38 x) (ht : t ≤ 1) :
+private theorem yu_main_h {s t : ℝ} (hF : H38Facts x F s t) (hO : Open38 x) (ht : t ≤ 1) :
     0 ≤ ⟪x 2 - x 5, x 3 - x 5⟫ ∧ (⟪x 2 - x 5, x 3 - x 5⟫ = 0 →
       t = 1 ∧ ⟪x 4 - x 0, x 5 - x 0⟫ = 0 ∧ ⟪x 4 - x 0, x 2 - x 0⟫ = 0) := by
   have hCR := h38_dom hF
@@ -336,7 +336,7 @@ section
 variable (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
 include F
 
-theorem n4u_yf_h (hF : H38Facts x F s t) (ht : t ≤ 1) :
+private theorem n4u_yf_h (hF : H38Facts x F s t) (ht : t ≤ 1) :
     0 ≤ (Yf x 3 2 - Yf x 5 2) + omega4 x * (Yf x 5 1 - Yf x 3 1) - (Yf x 5 0 - Yf x 3 0) := by
   have h4 := n4u_nonneg_h F hF ht
   rw [Edge35.n4_expr F] at h4
@@ -353,7 +353,7 @@ section
 variable (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
 include F
 
-theorem K_nonneg_h (hF : H38Facts x F s t) (hq : Yf x 3 1 < 1) : 0 ≤ Kc F := by
+private theorem K_nonneg_h (hF : H38Facts x F s t) (hq : Yf x 3 1 < 1) : 0 ≤ Kc F := by
   obtain ⟨e1, e2⟩ := Kc_eqs F
   have hm := mirror_cut F hF hq
   have hrd : 0 < Yf x 3 2 * Yf x 5 0 - Yf x 3 0 * Yf x 5 2 := by
@@ -371,7 +371,7 @@ section
 variable (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
 include F
 
-theorem ik_of_KL_h (hF : H38Facts x F s t) (hKL : Kc F ≤ Lc F) : gI x ≤ gK x := by
+private theorem ik_of_KL_h (hF : H38Facts x F s t) (hKL : Kc F ≤ Lc F) : gI x ≤ gK x := by
   by_contra hik; push Not at hik
   have hCR := h38_dom hF
   have hO : OB1 x := hCR.1
@@ -411,7 +411,7 @@ section
 variable (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
 include F
 
-theorem n2P_neg_h (hF : H38Facts x F s t) :
+private theorem n2P_neg_h (hF : H38Facts x F s t) :
     ⟪F.N 2, (x 0 - x 1) + omega3 x • (x 6 - x 1)⟫ < 0 := by
   obtain ⟨hd, he, hf⟩ := yf_pos' F 5 (by decide)
   have hw := w_pos (h38_dom hF)
@@ -440,7 +440,7 @@ section
 variable (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
 include F
 
-theorem common_rows_h (hF : H38Facts x F s t) :
+private theorem common_rows_h (hF : H38Facts x F s t) :
     0 ≤ ⟪x 3 - x 2, (x 0 - x 1) + omega3 x • (x 2 - x 1)⟫ ∧
     ⟪x 0 - x 1, x 0 - x 6⟫ ≤ omega3 x * ⟪x 6 - x 1, x 6 - x 0⟫ ∧
     0 ≤ ⟪x 5 - x 0, (x 0 - x 1) + omega3 x • (x 6 - x 1)⟫ ∧
@@ -463,7 +463,7 @@ section
 variable (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
 include F
 
-theorem NP_zero_h (hF : H38Facts x F s t) (hq1 : Yf x 3 1 = 1) :
+private theorem NP_zero_h (hF : H38Facts x F s t) (hq1 : Yf x 3 1 = 1) :
     ⟪x 5 - x 0, (x 0 - x 1) + omega3 x • (x 6 - x 1)⟫ = 0 := by
   obtain ⟨-, -, hNP, b3, -⟩ := common_rows_h F hF
   have h1 : ⟪x 3 - x 2, x 5 - x 0⟫ ≤ 0 := by
@@ -476,7 +476,7 @@ section
 variable (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
 include F
 
-theorem pview_close_h (hF : H38Facts x F s t) (hq1 : Yf x 3 1 = 1) (he : Yf x 5 1 ≤ 1)
+private theorem pview_close_h (hF : H38Facts x F s t) (hq1 : Yf x 3 1 = 1) (he : Yf x 5 1 ≤ 1)
     (hz6 : 0 < ⟪x 6 - x 1, x 5 - x 0⟫) : False := by
   have hCR := h38_dom hF
   have hO : OB1 x := hCR.1
@@ -503,7 +503,7 @@ section
 variable (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
 include F
 
-theorem q1_core_h (hF : H38Facts x F s t) (hq1 : Yf x 3 1 = 1) (he : Yf x 5 1 < 1) :
+private theorem q1_core_h (hF : H38Facts x F s t) (hq1 : Yf x 3 1 = 1) (he : Yf x 5 1 < 1) :
     Kc F < 0 ∧ 0 < Lc F ∧ gI x ≤ gK x ∧ ⟪x 6 - x 1, x 5 - x 0⟫ ≤ 0 ∧ 1 ≤ Yf x 5 0 ∧
     ⟪x 5 - x 0, (x 0 - x 1) + omega3 x • (x 6 - x 1)⟫ = 0 ∧
     (Yf x 5 0 = 1 → gI x = 0 ∧ gJ x = 0 ∧ Yf x 5 2 * gY x = Yf x 5 1 * gK x) := by
@@ -570,7 +570,7 @@ section
 variable (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
 include F
 
-theorem mix_close_h (hF : H38Facts x F s t) (ht : t ≤ 1) (hq : Yf x 3 1 < 1)
+private theorem mix_close_h (hF : H38Facts x F s t) (ht : t ≤ 1) (hq : Yf x 3 1 < 1)
     (hpd : Yf x 3 0 < Yf x 5 0) (hqe : Yf x 5 1 < Yf x 3 1)
     (hy : 0 < ⟪x 2 - x 5, x 3 - x 5⟫) (hBu : 0 < ⟪x 2 - x 1, x 3 - x 5⟫) : HighMix x F t := by
   have hK0 := K_nonneg_h F hF hq
@@ -598,7 +598,7 @@ variable (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
 include F
 
 set_option maxHeartbeats 1000000 in
-theorem highT_core_h (hF : H38Facts x F s t) (hq : Yf x 3 1 < 1) (ht1 : 1 ≤ t) :
+private theorem highT_core_h (hF : H38Facts x F s t) (hq : Yf x 3 1 < 1) (ht1 : 1 ≤ t) :
     Yf x 3 0 < Yf x 5 0 ∧ Yf x 5 1 < Yf x 3 1 ∧ Yf x 5 2 < Yf x 3 2 ∧ Yf x 4 0 < 1 ∧
     Kc F < Lc F ∧ 0 ≤ Kc F ∧ gI x ≤ gK x ∧
     Yf x 4 1 + Yf x 4 2 * Kc F ≤ (1 - Yf x 4 0) * Lc F ∧
@@ -672,7 +672,7 @@ variable (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
 include F
 
 set_option maxHeartbeats 1000000 in
-theorem exc_false_h (hF : H38Facts x F s t) (ht : t ≤ 1) (hq1 : Yf x 3 1 = 1) (he1 : Yf x 5 1 = 1)
+private theorem exc_false_h (hF : H38Facts x F s t) (ht : t ≤ 1) (hq1 : Yf x 3 1 = 1) (he1 : Yf x 5 1 = 1)
     (hpd : Yf x 3 0 < Yf x 5 0)
     (hres : 0 < ⟪x 2 - x 1, x 3 - x 5⟫ ∨ (⟪x 0 - x 1, x 2 - x 1⟫ = 0 ∧ ⟪x 2 - x 1, x 6 - x 1⟫ = 0)) :
     False := by
@@ -764,7 +764,7 @@ section
 variable (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
 include F
 
-theorem high38_reduce_h (hF : H38Facts x F s t) (hO : Open38 x) :
+private theorem high38_reduce_h (hF : H38Facts x F s t) (hO : Open38 x) :
     HighMix x F t ∨ HighT x F t ∨ HighQ1 x F t := by
   have hA33 := open38_a33_h F hF hO
   have hs := h38_hs hF

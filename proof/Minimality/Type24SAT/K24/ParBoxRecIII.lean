@@ -17,12 +17,12 @@ namespace Minimality.T24.Par
 open Minimality.Split Minimality.Split.HEL
 open Minimality (cross)
 
-theorem iii_mem (L c y2 y6 xi ze b : ℝ) (j : Fin 7) :
+private theorem iii_mem (L c y2 y6 xi ze b : ℝ) (j : Fin 7) :
     boxCfg L c y2 y6 xi ze b j ∈ univ.image (boxCfg L c y2 y6 xi ze b) :=
   Finset.mem_image.2 ⟨j, mem_univ _, rfl⟩
 
 /-- row at 4: cone (6,3). -/
-theorem iii_row4 {L c y2 y6 xi ze b r c0y c0z c1y c1z : ℝ} (hL : 0 < L) (hc : 0 < c) (hy6 : 0 < y6)
+private theorem iii_row4 {L c y2 y6 xi ze b r c0y c0z c1y c1z : ℝ} (hL : 0 < L) (hc : 0 < c) (hy6 : 0 < y6)
     (hm : y6 < c1y) (he : 0 < -c1z) :
     LexTiltCert (univ.image (boxCfg L c y2 y6 xi ze b)) !₂[-L, 0, 0] !₂[0, -r, -1] 0
       !₂[-1, -(c1y - c0y)/L, -(c1z-c0z)/L] !₂[0, -c0z, c0y] (boxCfg L c y2 y6 xi ze b 4) := by
@@ -33,7 +33,7 @@ theorem iii_row4 {L c y2 y6 xi ze b r c0y c0z c1y c1z : ℝ} (hL : 0 < L) (hc : 
   · left; simp [boxCfg]; field_simp; nlinarith [mul_pos (mul_pos hL hy6) (sub_pos.2 hm)]
 
 /-- row at 3: cone (4,5). -/
-theorem iii_row3 {L c y2 y6 xi ze b r c0y c0z c1y c1z : ℝ} (hL : 0 < L) (hc : 0 < c) (hr : 0 < r)
+private theorem iii_row3 {L c y2 y6 xi ze b r c0y c0z c1y c1z : ℝ} (hL : 0 < L) (hc : 0 < c) (hr : 0 < r)
     (he : 0 < -c1z) (h3 : r * c1y < c - c1z) :
     LexTiltCert (univ.image (boxCfg L c y2 y6 xi ze b)) !₂[-L, 0, 0] !₂[0, -r, -1] 0
       !₂[-1, -(c1y - c0y)/L, -(c1z-c0z)/L] !₂[0, -c0z, c0y] (boxCfg L c y2 y6 xi ze b 3) := by
@@ -45,7 +45,7 @@ theorem iii_row3 {L c y2 y6 xi ze b r c0y c0z c1y c1z : ℝ} (hL : 0 < L) (hc : 
   · left; simp [boxCfg]; field_simp; linarith [mul_pos (mul_pos hL hc) (by linarith : 0 < c - c1z)]
 
 /-- row at 5: cone (3,2). -/
-theorem iii_row5 {L c y2 y6 xi ze b r c0y c0z c1y c1z : ℝ} (hL : 0 < L) (hy6 : 0 < y6)
+private theorem iii_row5 {L c y2 y6 xi ze b r c0y c0z c1y c1z : ℝ} (hL : 0 < L) (hy6 : 0 < y6)
     (hy : y6 ≤ y2) (hc0y : c0y < 0) (h5 : 0 < (c - c0z) - r * c0y) :
     LexTiltCert (univ.image (boxCfg L c y2 y6 xi ze b)) !₂[-L, 0, 0] !₂[0, -r, -1] 0
       !₂[-1, -(c1y - c0y)/L, -(c1z-c0z)/L] !₂[0, -c0z, c0y] (boxCfg L c y2 y6 xi ze b 5) := by
@@ -58,7 +58,7 @@ theorem iii_row5 {L c y2 y6 xi ze b r c0y c0z c1y c1z : ℝ} (hL : 0 < L) (hy6 :
     linarith [mul_pos hL h5]
 
 /-- row at 2: cone (5,1). -/
-theorem iii_row2 {L c y2 y6 xi ze b r c0y c0z c1y c1z : ℝ} (hL : 0 < L) (hc : 0 < c) (hy6 : 0 < y6)
+private theorem iii_row2 {L c y2 y6 xi ze b r c0y c0z c1y c1z : ℝ} (hL : 0 < L) (hc : 0 < c) (hy6 : 0 < y6)
     (hy : y6 ≤ y2) (hze : ze < 1) (hb : y2 ≤ b) (hc0y : c0y < 0) (hc0z : c < c0z) :
     LexTiltCert (univ.image (boxCfg L c y2 y6 xi ze b)) !₂[-L, 0, 0] !₂[0, -r, -1] 0
       !₂[-1, -(c1y - c0y)/L, -(c1z-c0z)/L] !₂[0, -c0z, c0y] (boxCfg L c y2 y6 xi ze b 2) := by
@@ -73,7 +73,7 @@ theorem iii_row2 {L c y2 y6 xi ze b r c0y c0z c1y c1z : ℝ} (hL : 0 < L) (hc : 
   · left; simp [boxCfg]; field_simp; linarith [mul_pos (mul_pos hL hy2) (by linarith : (0:ℝ) < y2 - c0y)]
 
 /-- row at 6: cone (1,4). -/
-theorem iii_row6 {L c y2 y6 xi ze b r c0y c0z c1y c1z : ℝ} (hL : 0 < L) (hc : 0 < c) (hy6 : 0 < y6)
+private theorem iii_row6 {L c y2 y6 xi ze b r c0y c0z c1y c1z : ℝ} (hL : 0 < L) (hc : 0 < c) (hy6 : 0 < y6)
     (hze : 0 < ze) (hm : y6 < c1y) (h6 : 0 < (c1y - y6) * (b - y6) + ze * c * c1z) :
     LexTiltCert (univ.image (boxCfg L c y2 y6 xi ze b)) !₂[-L, 0, 0] !₂[0, -r, -1] 0
       !₂[-1, -(c1y - c0y)/L, -(c1z-c0z)/L] !₂[0, -c0z, c0y] (boxCfg L c y2 y6 xi ze b 6) := by
@@ -84,7 +84,7 @@ theorem iii_row6 {L c y2 y6 xi ze b r c0y c0z c1y c1z : ℝ} (hL : 0 < L) (hc : 
   · left; simp [boxCfg]; field_simp; linarith [mul_pos hL h6]
 
 /-- row at 1: cone (2,6). -/
-theorem iii_row1 {L c y2 y6 xi ze b r c0y c0z c1y c1z : ℝ} (hL : 0 < L) (hc : 0 < c)
+private theorem iii_row1 {L c y2 y6 xi ze b r c0y c0z c1y c1z : ℝ} (hL : 0 < L) (hc : 0 < c)
     (hze : 0 < ze) (hze1 : ze < 1) (hb : y2 ≤ b) (hby : y6 < b)
     (hE1 : 0 < (b - y6) * ((1 - xi) * c0y + xi * c1y - b) + ze * c * ((1 - xi) * c0z + xi * c1z - ze * c))
     (hE2 : 0 < (b - y2) * (b - ((1 - xi) * c0y + xi * c1y)) + (c - ze * c) * ((1 - xi) * c0z + xi * c1z - ze * c)) :

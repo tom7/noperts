@@ -23,14 +23,14 @@ open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimal
   Minimality.Circle012Lex Minimality.RimBridge
 
 /-- Two distinct facets of the type-24 family that share two vertices `p, q` cannot both contain a third vertex `r`. -/
-theorem s24_edge_off : ∀ a b : Fin 9, a ≠ b →
+private theorem s24_edge_off : ∀ a b : Fin 9, a ≠ b →
     ∀ p q r : Fin 7, p ≠ q → r ≠ p → r ≠ q →
     p ∈ s0x_S24 a → q ∈ s0x_S24 a → p ∈ s0x_S24 b → q ∈ s0x_S24 b →
     r ∉ s0x_S24 a ∨ r ∉ s0x_S24 b := by
   decide +kernel
 
 /-- Lex-positivity of a nonnegative combination `ca * A + cb * B` of two lex-nonnegative triples (not both coefficients zero). -/
-theorem lexPos3_comb_nonneg {A₀ A₁ A₂ B₀ B₁ B₂ ca cb : ℝ}
+private theorem lexPos3_comb_nonneg {A₀ A₁ A₂ B₀ B₁ B₂ ca cb : ℝ}
     (hA : LexPos3 A₀ A₁ A₂) (hB : LexPos3 B₀ B₁ B₂)
     (hca : 0 ≤ ca) (hcb : 0 ≤ cb) (hpos : 0 < ca ∨ 0 < cb) :
     LexPos3 (ca * B₀ + cb * A₀) (ca * B₁ + cb * A₁) (ca * B₂ + cb * A₂) := by
@@ -78,7 +78,7 @@ theorem lexPos3_comb_nonneg {A₀ A₁ A₂ B₀ B₁ B₂ ca cb : ℝ}
         by rcases hpos with h | h <;> nlinarith⟩⟩
 
 /-- Rim-edge determinant as a `LexPos3` triple from two facet facings along an edge `x i - x j` (the edge lies on both facets). -/
-theorem det3_edge_lex3_of_facings {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+private theorem det3_edge_lex3_of_facings {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     {i j : Fin 7} {a b : Fin 9} (hia : i ∈ s0x_S24 a) (hib : i ∈ s0x_S24 b)
     {l : ℝ} (hl : x j - x i = l • Minimality.cross (F.N a) (F.N b)) (hl0 : l < 0)
     {q : Fin 7} (hq : q ∉ s0x_S24 a ∨ q ∉ s0x_S24 b) {u v₁ v₂ : ℝ³}
@@ -100,14 +100,14 @@ theorem det3_edge_lex3_of_facings {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   convert hcomb using 1 <;> ring
 
 /-- If `cross a b = 0` then `det3 d a b = 0`. -/
-theorem det3_cross_eq_zero_of_cross_zero {d a b : ℝ³}
+private theorem det3_cross_eq_zero_of_cross_zero {d a b : ℝ³}
     (hcr : Minimality.cross a b = 0) : Minimality.det3 d a b = 0 := by
   have h : Minimality.det3 d a b = Minimality.det3 a b d := by
     simp only [Minimality.det3_expand]; ring
   rw [h, Minimality.det3, hcr, inner_zero_left]
 
 /-- Rim bridge: a rim in `x` whose consecutive edges lie on two facets with the given facings, plus lex-unimodal heights, gives `IsRupert`. -/
-theorem isRupert_of_rimFacings {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+private theorem isRupert_of_rimFacings {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (u₀ v₁ v₂ : ℝ³) (hu₀ : u₀ ≠ 0)
     {k : ℕ} [NeZero k] (hk : 3 ≤ k) (r : ZMod k → Fin 7) (hr_inj : Function.Injective r)
     (a b : ZMod k → Fin 9)

@@ -165,7 +165,7 @@ theorem rimN (b p l0 l1 l2 : ℝ) (hb : 0 < b) (hb1 : 0 < 1 - b) (hp : 0 < p) (h
   rcases hAB with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
     fin_cases m <;> first | exact absurd rfl h0 | exact absurd rfl h1 | assumption
 
-theorem rowsN (b p e h L l0 l1 l2 : ℝ) (hb : 0 < b) (hb1 : 0 < 1 - b) (hp : 0 < p) (hp1 : 0 ≤ 1 - p) (he : 0 < e) (hh : 0 < h)
+private theorem rowsN (b p e h L l0 l1 l2 : ℝ) (hb : 0 < b) (hb1 : 0 < 1 - b) (hp : 0 < p) (hp1 : 0 ≤ 1 - p) (he : 0 < e) (hh : 0 < h)
     (h0 : 0 < l0) (h1 : 0 < l1) (h2 : 0 < l2)
     (n1 : l1 + (1 - b) * l0 < p * (1 - b) * l2) (n3 : L * l2 < h * l1)
     (n4 : e * l0 + b * h * l1 < L * l2) :
@@ -217,7 +217,7 @@ theorem rowsN (b p e h L l0 l1 l2 : ℝ) (hb : 0 < b) (hb1 : 0 < 1 - b) (hp : 0 
   simp only [List.mem_cons, Prod.mk.injEq, List.not_mem_nil, or_false] at hAB
   rcases hAB with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ <;> assumption
 
-theorem rimDa (b p l0 l1 l2 : ℝ) (hb : 0 < b) (hb1 : 0 < 1 - b) (hp : 0 < p) (hp1 : 0 ≤ 1 - p)
+private theorem rimDa (b p l0 l1 l2 : ℝ) (hb : 0 < b) (hb1 : 0 < 1 - b) (hp : 0 < p) (hp1 : 0 ≤ 1 - p)
     (h0 : 0 < l0) (h1 : 0 < l1) (h2 : 0 < l2) (d3 : p * (1 - b) * l2 < (1 - b) * l0 + l1)
     (d4 : p * l1 < l0 + l2) :
     RimOK 1 b p [(0, 2), (2, 5), (5, 1), (1, 6), (6, 0)] ![l0, l1, l2] := by
@@ -327,7 +327,7 @@ theorem rimDa (b p l0 l1 l2 : ℝ) (hb : 0 < b) (hb1 : 0 < 1 - b) (hp : 0 < p) (
   rcases hAB with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
     fin_cases m <;> first | exact absurd rfl h0 | exact absurd rfl h1 | assumption
 
-theorem rowsDa (b p e h L l0 l1 l2 : ℝ) (hb : 0 < b) (hb1 : 0 < 1 - b) (hh : 0 < h) (hL : 0 < L)
+private theorem rowsDa (b p e h L l0 l1 l2 : ℝ) (hb : 0 < b) (hb1 : 0 < 1 - b) (hh : 0 < h) (hL : 0 < L)
     (h0 : 0 < l0) (h1 : 0 < l1) (h2 : 0 < l2)
     (d1 : e * l0 < (1 - b) * h * l1) (d2 : h * l1 < L * l2) :
     RowsOK 1 b p e h L
@@ -369,7 +369,7 @@ theorem rowsDa (b p e h L l0 l1 l2 : ℝ) (hb : 0 < b) (hb1 : 0 < 1 - b) (hh : 0
 
 
 /-- A view for the leaf `Da` (`p (1 - b) h ≤ L`). -/
-theorem exDa (b p e h L : ℝ) (hb : 0 < b) (hb1 : 0 < 1 - b) (hp : 0 < p) (hp1 : 0 ≤ 1 - p) (he : 0 < e)
+private theorem exDa (b p e h L : ℝ) (hb : 0 < b) (hb1 : 0 < 1 - b) (hp : 0 < p) (hp1 : 0 ≤ 1 - p) (he : 0 < e)
     (hh : 0 < h) (hL : 0 < L) (hk : p * (1 - b) * h ≤ L) :
     ∃ l0 l1 l2 : ℝ, 0 < l0 ∧ 0 < l1 ∧ 0 < l2 ∧ e * l0 < (1 - b) * h * l1 ∧ h * l1 < L * l2 ∧
       p * (1 - b) * l2 < (1 - b) * l0 + l1 ∧ p * l1 < l0 + l2 := by
@@ -396,7 +396,7 @@ theorem exDa (b p e h L : ℝ) (hb : 0 < b) (hb1 : 0 < 1 - b) (hp : 0 < p) (hp1 
         mul_pos (show (0 : ℝ) < 2 * e * (2 * e * p + 2 * (1 - b) * L) by positivity) hm]
 
 /-- A view for the leaf `N` (`L < p (1 - b) h`). -/
-theorem exN (b p e h L : ℝ) (hb : 0 < b) (hb1 : 0 < 1 - b) (hp : 0 < p) (he : 0 < e)
+private theorem exN (b p e h L : ℝ) (hb : 0 < b) (hb1 : 0 < 1 - b) (hp : 0 < p) (he : 0 < e)
     (hh : 0 < h) (hL : 0 < L) (hk : L < p * (1 - b) * h) :
     ∃ l0 l1 l2 : ℝ, 0 < l0 ∧ 0 < l1 ∧ 0 < l2 ∧ l1 + (1 - b) * l0 < p * (1 - b) * l2 ∧ l0 + l1 < p * l2 ∧
       L * l2 < h * l1 ∧ e * l0 + b * h * l1 < L * l2 := by
@@ -430,7 +430,7 @@ def labN : ZMod 6 → Fin 7 := ![0, 2, 4, 5, 1, 6]
 
 set_option synthInstance.maxHeartbeats 2000000 in
 set_option synthInstance.maxSize 4096 in
-theorem rlN : ∀ i j : ZMod 6, i ≠ 1 → (j = i ∨ j = i + 1) → j ≠ 5 →
+private theorem rlN : ∀ i j : ZMod 6, i ≠ 1 → (j = i ∨ j = i + 1) → j ≠ 5 →
     (labN i, labN (i + 1), labN j) ∈
       ([(0, 2, 0), (0, 2, 2), (4, 5, 4), (4, 5, 5), (5, 1, 5), (5, 1, 1), (1, 6, 1), (6, 0, 0)]
         : List (Fin 7 × Fin 7 × Fin 7)) := by decide

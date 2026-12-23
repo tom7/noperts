@@ -109,7 +109,7 @@ noncomputable def affineElimination {ι : Type*} (a b : ι → ℝ) : ι ⊕ (ι
   Sum.elim (fun i => if a i ≤ 0 then b i else 1)
     (fun ij => if 0 < a ij.1 ∧ a ij.2 < 0 then b ij.2/(-a ij.2)+b ij.1/a ij.1 else 1)
 
-theorem affineElimination_pos {ι : Type*} (a b : ι → ℝ) :
+private theorem affineElimination_pos {ι : Type*} (a b : ι → ℝ) :
     (∀ i, 0 < affineElimination a b i) ↔ PositiveAffineInterval a b := by
   constructor
   · intro h
@@ -132,7 +132,7 @@ theorem affineElimination_pos {ι : Type*} (a b : ι → ℝ) :
         linarith only [hh]
       · simp [affineElimination,hi]
 
-theorem affineElimination_affine {ι : Type*} (a b c : ι → ℝ) (e : ℝ)
+private theorem affineElimination_affine {ι : Type*} (a b c : ι → ℝ) (e : ℝ)
     (i : ι ⊕ (ι × ι)) :
     affineElimination a (fun j => b j+e*c j) i =
       affineElimination a b i+e*(affineElimination a (fun j => b j+c j) i-affineElimination a b i) := by

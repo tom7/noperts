@@ -41,7 +41,7 @@ theorem s0x_robUni_of_isRobustUnimodal {k : ℕ} {z : ZMod k → ℝ} (hz : IsRo
 
 /-- A strict refinement `z'` (distinct entries, keeping every strict comparison of `z`) of a
 `RobUni` sequence is cyclically unimodal. -/
-theorem s0x_cyclicUni_of_order {k : ℕ} [NeZero k] (hk : 3 ≤ k)
+private theorem s0x_cyclicUni_of_order {k : ℕ} [NeZero k] (hk : 3 ≤ k)
     {z z' : ZMod k → ℝ} (hz : RobUni z) (hord : ∀ i j, z i < z j → z' i < z' j)
     (hinj : Function.Injective z') : IsCyclicUnimodal z' := by
   refine isCyclicUnimodal_of_localMax_unique (by omega) z' hinj ?_
@@ -99,7 +99,7 @@ theorem s0x_cyclicUni_of_order {k : ℕ} [NeZero k] (hk : 3 ≤ k)
   exact hz a c n d hc.1 hc.2 hd.1 hd.2 ⟨hle _ _ c1, hle _ _ c2, hle _ _ c3, hle _ _ c4⟩
 
 /-- Two distinct lex pairs are lex comparable. -/
-theorem s0x_lexLt_total {k : ℕ} {z w : ZMod k → ℝ} (hinj : ∀ i j, z i = z j → w i = w j → i = j)
+private theorem s0x_lexLt_total {k : ℕ} {z w : ZMod k → ℝ} (hinj : ∀ i j, z i = z j → w i = w j → i = j)
     {i j : ZMod k} (hij : i ≠ j) :
     LexLt (z i, w i) (z j, w j) ∨ LexLt (z j, w j) (z i, w i) := by
   unfold LexLt; dsimp only

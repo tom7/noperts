@@ -48,11 +48,11 @@ theorem fCoord (F : S0xFac 9 s0x_S24 x) (k : Fin 9) :
   simp only [inner_add_right, real_inner_smul_right, F.inner_sub] at h
   exact h
 
-theorem pEta {S : SD} (a : ScA S) (b : Sc6 S) (k : Sc10 S) : 1 - S.lam < S.p := by
+private theorem pEta {S : SD} (a : ScA S) (b : Sc6 S) (k : Sc10 S) : 1 - S.lam < S.p := by
   have := k.k1; have := a.eR; have := a.hκ0; have := a.hmL; have := b.hv01; have := b.hv0v
   linarith
 
-theorem facetSigns (c : Ctx x F s t) {y : ℝ} (hy0 : 0 < y) (hyη : y ≤ 1 - WallEdges.lam x)
+private theorem facetSigns (c : Ctx x F s t) {y : ℝ} (hy0 : 0 < y) (hyη : y ≤ 1 - WallEdges.lam x)
     (hyp : y < oblX0 x 3) :
     ⟪F.N 0, WallEdges.Wv x - y • (x 0 - x 2)⟫ < 0 ∧ ⟪F.N 1, WallEdges.Wv x - y • (x 0 - x 2)⟫ < 0 ∧
     ⟪F.N 2, WallEdges.Wv x - y • (x 0 - x 2)⟫ = 0 ∧ 0 < ⟪F.N 3, WallEdges.Wv x - y • (x 0 - x 2)⟫ ∧
@@ -177,7 +177,7 @@ theorem x46 (c : Ctx x F s t) : x 4 - x 6 = WallEdges.F4 x • WallEdges.Wv x + 
   have := vec4 c
   rw [show x 4 - x 6 = (x 4 - x 2) - (x 6 - x 2) by abel, this]; module
 
-theorem depthIds (c : Ctx x F s t) (y : ℝ) :
+private theorem depthIds (c : Ctx x F s t) (y : ℝ) :
     ⟪x 2 - x 6, WallEdges.Wv x - y • (x 0 - x 2)⟫ = y * WallEdges.chi x ∧
     ⟪x 6 - x 0, WallEdges.Wv x - y • (x 0 - x 2)⟫ = y * (⟪x 0 - x 2, x 0 - x 2⟫ - WallEdges.chi x) ∧
     ⟪x 5 - x 0, WallEdges.Wv x - y • (x 0 - x 2)⟫ =
@@ -202,7 +202,7 @@ theorem depthIds (c : Ctx x F s t) (y : ℝ) :
   · rw [gI' F (WallEdges.F4 x) (WallEdges.L4 x) (WallEdges.K4 x - WallEdges.L4 x) 0 1 0 (x46 c) hI, d0, ai]
     ring
 
-theorem X_id (c : Ctx x F s t) :
+private theorem X_id (c : Ctx x F s t) :
     WallEdges.L4 x * ⟪x 0 - x 2, x 0 - x 2⟫ + (WallEdges.K4 x - WallEdges.L4 x) * WallEdges.chi x =
       WallEdges.F4 x * DD x * ((sdOf x).D4 * (sdOf x).R0 + (sdOf x).κ * (sdOf x).θ) := by
   have W := A54.wd_of A54.psiPos c.N
@@ -213,7 +213,7 @@ theorem X_id (c : Ctx x F s t) :
   ring
 
 /-- the core: `X > 0` and `Q <= η X` give a lex silhouette (`y = Q / X`). -/
-theorem core04625 (c : Ctx x F s t) (hR0 : 0 < (sdOf x).R0)
+private theorem core04625 (c : Ctx x F s t) (hR0 : 0 < (sdOf x).R0)
     (hX : 0 < (sdOf x).D4 * (sdOf x).R0 + (sdOf x).κ * (sdOf x).θ)
     (hQ : (sdOf x).Q ≤ (1 - (sdOf x).lam) * ((sdOf x).D4 * (sdOf x).R0 + (sdOf x).κ * (sdOf x).θ)) :
     False := by
@@ -349,12 +349,12 @@ theorem lexIneq04625 (c : Ctx x F s t) (hR0 : 0 < (sdOf x).R0) :
 
 /-! ## sec. 1c: scalar consequences (pure algebra) -/
 
-theorem p_gt_eta {S : SD} (a : ScA S) (b : Sc6 S) (k : Sc10 S) : 1 - S.lam < S.p := by
+private theorem p_gt_eta {S : SD} (a : ScA S) (b : Sc6 S) (k : Sc10 S) : 1 - S.lam < S.p := by
   have := k.k1; have := a.eR; have := a.hκ0; have := a.hmL; have := b.hv01; have := b.hv0v
   linarith
 
 /-- (11) `D4 R0 < R σ` -/
-theorem eq11_alg {S : SD} (a : ScA S) (b : Sc6 S) (g : Sc8 S)
+private theorem eq11_alg {S : SD} (a : ScA S) (b : Sc6 S) (g : Sc8 S)
     (hs : 0 < S.D4 * S.R0 + S.κ * S.θ → (1 - S.lam) * (S.D4 * S.R0 + S.κ * S.θ) < S.Q) :
     S.D4 * S.R0 < S.R * (1 - S.θ) := by
   have hη : 0 < 1 - S.lam := by have := a.hl1; linarith
@@ -371,7 +371,7 @@ theorem eq11_alg {S : SD} (a : ScA S) (b : Sc6 S) (g : Sc8 S)
     have := mul_pos hR hσ
     linarith
 
-theorem eq11 (c : Ctx x F s t) : (sdOf x).D4 * (sdOf x).R0 < (sdOf x).R * (1 - (sdOf x).θ) := by
+private theorem eq11 (c : Ctx x F s t) : (sdOf x).D4 * (sdOf x).R0 < (sdOf x).R * (1 - (sdOf x).θ) := by
   have a := scA_of c
   have b := sc6_of c
   have g := sc8_of c
@@ -383,7 +383,7 @@ theorem eq11 (c : Ctx x F s t) : (sdOf x).D4 * (sdOf x).R0 < (sdOf x).R * (1 - (
     exact (lexIneq04625 c h0).2 (p_gt_eta a b (sc10_of c)) b.hηu hp
 
 /-- (14) `m < λ` from `Q <= λ(θ-λ)` and `Q >= m u θ` -/
-theorem m_lt_lam {S : SD} (a : ScA S) (b : Sc6 S)
+private theorem m_lt_lam {S : SD} (a : ScA S) (b : Sc6 S)
     (hQ : S.Q ≤ S.lam * (S.θ - S.lam)) (hQmu : S.θ * (S.m * S.u) ≤ S.Q) : S.m < S.lam := by
   have hu : 0 < S.u := by have := b.hηu; have := a.hl1; linarith
   have hl : 0 < S.lam := by
@@ -421,7 +421,7 @@ theorem ipA (W E a d : ℝ³) (q r k : ℝ) (hWE : ⟪W, E⟫ = 0) (haW : ⟪a, 
     hEW, haW]
   ring
 
-theorem z_facts (c : Ctx x F s t) (k : ℝ) :
+private theorem z_facts (c : Ctx x F s t) (k : ℝ) :
     ⟪x 3 - x 0, WallEdges.Wv x + k • (x 6 - x 2)⟫ = QQ x + WallEdges.lam x * k * DD x - k * WallEdges.chi x ∧
     (pp x + WallEdges.mm x + WallEdges.hh x) * ⟪x 0 - x 1, WallEdges.Wv x + k • (x 6 - x 2)⟫ =
       QQ x + k * (WallEdges.mm x * WallEdges.chi x - WallEdges.hh x * (DD x - WallEdges.chi x)) ∧
@@ -458,7 +458,7 @@ theorem z_facts (c : Ctx x F s t) (k : ℝ) :
   · rw [← hZ', ← real_inner_smul_left, hZ, p2, part1, hq1, hr1]; ring
   · rw [h60]; linarith [p3]
 
-theorem Qh_alg {S : SD} (a : ScA S) (k : Sc10 S) : S.h * S.R * (1 - S.θ) ≤ S.Q := by
+private theorem Qh_alg {S : SD} (a : ScA S) (k : Sc10 S) : S.h * S.R * (1 - S.θ) ≤ S.Q := by
   have hσ : 0 ≤ 1 - S.θ := by linarith [a.hθ1]
   have hpd : 0 < S.p * S.d0 := mul_pos a.hp a.hd0
   have h1 := mul_le_mul_of_nonneg_left k.k4 hσ
@@ -470,7 +470,7 @@ theorem Qh_alg {S : SD} (a : ScA S) (k : Sc10 S) : S.h * S.R * (1 - S.θ) ≤ S.
 theorem R_gt_lam {S : SD} (a : ScA S) (b : Sc6 S) : S.lam < S.R := by
   have := a.eR; have := a.hκ0; have := b.hv0v; have := b.hv01; have := a.hl1; linarith
 
-theorem posQ_alg {S : SD} (a : ScA S) (b : Sc6 S) (k : Sc10 S) :
+private theorem posQ_alg {S : SD} (a : ScA S) (b : Sc6 S) (k : Sc10 S) :
     0 < S.Q + S.lam * (S.m * S.θ - S.h * (1 - S.θ)) := by
   have hσ : 0 < 1 - S.θ := by linarith [a.hθ1]
   have hl : 0 < S.lam := by linarith [a.hm, a.hmL]
@@ -507,7 +507,7 @@ theorem j8_mirror' (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x 
   exact j8_split' (Sym.sym24 F) hCR' (by rw [y31]; exact hr) (by rw [y32]; exact hq) h02 hP5 hJ hg
 
 
-theorem z_x20 (c : Ctx x F s t) (k : ℝ) :
+private theorem z_x20 (c : Ctx x F s t) (k : ℝ) :
     ⟪x 2 - x 0, WallEdges.Wv x + k • (x 6 - x 2)⟫ = -k * WallEdges.chi x := by
   have haW : ⟪x 0 - x 2, WallEdges.Wv x⟫ = 0 := by
     have := dlt_zero c; unfold WallEdges.dlt at this; linarith
@@ -526,7 +526,7 @@ theorem Qmu_alg {S : SD} (a : ScA S) (k : Sc10 S) : S.m * S.u * S.θ ≤ S.Q := 
   have h3 : S.p * S.d0 * (S.θ * (S.R0 + (1 - S.θ))) ≤ S.p * S.d0 * S.P := mul_le_mul_of_nonneg_left h2 hpd.le
   rw [a.eQ]; nlinarith [h1, h3]
 
-theorem guard_alg {S : SD} (a : ScA S) (b : Sc6 S) (k : Sc10 S)
+private theorem guard_alg {S : SD} (a : ScA S) (b : Sc6 S) (k : Sc10 S)
     (hQ : S.Q ≤ S.lam * (S.θ - S.lam)) :
     0 < S.Q + (1 - S.lam) * (S.θ - S.lam) ∧
     0 < S.Q + (S.lam - 1) * (S.m * S.θ - S.h * (1 - S.θ)) := by
@@ -543,7 +543,7 @@ theorem guard_alg {S : SD} (a : ScA S) (b : Sc6 S) (k : Sc10 S)
   · nlinarith [mul_pos hη hθl]
   · nlinarith [mul_pos (mul_pos a.hm a.hθ0) (sub_pos.2 b.hηu), mul_pos (mul_pos hη a.hh) hσ]
 
-theorem M_E_pos (c : Ctx x F s t) : 0 < ⟪x 4 - x 0, x 6 - x 2⟫ := by
+private theorem M_E_pos (c : Ctx x F s t) : 0 < ⟪x 4 - x 0, x 6 - x 2⟫ := by
   have W := A54.wd_of A54.psiPos c.N
   have hF4 := WallEdges.F4_pos F W.H.hO W.H.hR W.H.hC
   have hDD := DD_pos F
@@ -752,7 +752,7 @@ noncomputable def Tw (x : Fin 7 → ℝ³) (L : ℝ) : ℝ³ :=
   (x 6 - x 0) + L • (WallEdges.Wv x + (sdOf x).κ • (x 6 - x 2))
 
 /-- `L0 < 1/v` (pure algebra from (9); `hl : λ - m < p` is `A11.pq_pr_gt`) -/
-theorem L0'_lt {S : SD} (a : ScA S) (b : Sc6 S) (k : Sc10 S)
+private theorem L0'_lt {S : SD} (a : ScA S) (b : Sc6 S) (k : Sc10 S)
     (hl : S.lam - S.m < S.p) : L0' S < 1 / S.v := by
   have hv : 0 < S.v := by have := b.hv01; have := b.hv0v; linarith
   have hd : 0 < S.lam - S.κ := by have := a.hκm; have := a.hmL; linarith
@@ -777,7 +777,7 @@ theorem lam_sub_m_lt_p (c : Ctx x F s t) : (sdOf x).lam - (sdOf x).m < (sdOf x).
   have e3 : oblX2 x 3 = Yf x 3 1 := by simp [Yf, hob]
   rw [e1, e2, e3]; linarith
 
-theorem L0'_lt_of (c : Ctx x F s t) : L0' (sdOf x) < 1 / (sdOf x).v :=
+private theorem L0'_lt_of (c : Ctx x F s t) : L0' (sdOf x) < 1 / (sdOf x).v :=
   L0'_lt (scA_of c) (sc6_of c) (sc10_of c) (lam_sub_m_lt_p c)
 /-! ## a90z: endpoint helpers -/
 
@@ -867,7 +867,7 @@ theorem n3Tw (c : Ctx x F s t) {L : ℝ} (hL : L * (sdOf x).v < 1) : ⟪F.N 3, T
     mul_pos (mul_pos ha (by have := a.hκ0; linarith)) (by linarith)
   nlinarith
 
-theorem M6_nonpos (c : Ctx x F s t) (h1t : 1 ≤ t) : ⟪F.N 6, x 4 - x 0⟫ ≤ 0 := by
+private theorem M6_nonpos (c : Ctx x F s t) (h1t : 1 ≤ t) : ⟪F.N 6, x 4 - x 0⟫ ≤ 0 := by
   have hCR := c.N.1
   have hs0 : 0 < s := hCR.2.2.2.2.1
   have hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0) := hCR.2.2.2.2.2.2.1
@@ -939,7 +939,7 @@ theorem d3Tw (c : Ctx x F s t) (L : ℝ) :
   rw [hv, Tw_eq, gI F, dlt_zero c, hcDD F, hQ]
   simp only [sdOf]; ring
 
-theorem d4Tw (c : Ctx x F s t) (L : ℝ) :
+private theorem d4Tw (c : Ctx x F s t) (L : ℝ) :
     ⟪x 4 - x 2, Tw x L⟫ = DD x * WallEdges.F4 x * ((sdOf x).R * (1 - (sdOf x).θ) - (sdOf x).D4 * (sdOf x).R0 +
       L * ((sdOf x).Q + (sdOf x).κ * ((sdOf x).R + (sdOf x).D4 * (sdOf x).θ))) := by
   have W := A54.wd_of A54.psiPos c.N
@@ -964,7 +964,7 @@ theorem d4Tw (c : Ctx x F s t) (L : ℝ) :
   rw [hθ]
   linear_combination (-(1 - (sdOf x).θ + L * (sdOf x).κ) * DD x) * hFv
 
-theorem Q_mu_alg {S : SD} (a : ScA S) (k : Sc10 S) : S.θ * (S.m * S.u) ≤ S.Q := by
+private theorem Q_mu_alg {S : SD} (a : ScA S) (k : Sc10 S) : S.θ * (S.m * S.u) ≤ S.Q := by
   have hp := a.hp; have hd0 := a.hd0; have hθ := a.hθ0; have hR0 := a.hR0
   have k3 := k.k3
   rw [a.eQ, a.eP]
@@ -981,7 +981,7 @@ theorem L0_pos (c : Ctx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).�
   have hμ : (sdOf x).κ < (sdOf x).lam := lt_of_lt_of_le a.hκm a.hmL
   exact div_pos (lm_pos c hQ) (mul_pos a.hp (sub_pos.2 hμ))
 
-theorem Lv_lt (c : Ctx x F s t) : L0' (sdOf x) * (sdOf x).v < 1 := by
+private theorem Lv_lt (c : Ctx x F s t) : L0' (sdOf x) * (sdOf x).v < 1 := by
   have b := sc6_of c
   have hv : 0 < (sdOf x).v := by have := b.hv01; have := b.hv0v; linarith
   exact (lt_div_iff₀ hv).1 (L0'_lt_of c)
@@ -1120,7 +1120,7 @@ theorem r34_alg (p m κ lam v D4 L F4 : ℝ) (hp : 0 < p) (hmκ : κ < m) (hμ :
     nlinarith [mul_nonneg hμp.le (neg_nonneg.2 h)]
   nlinarith [mul_pos hF4p hX]
 
-theorem split_z2pos (c : Ctx x F s t) (h1t : 1 ≤ t)
+private theorem split_z2pos (c : Ctx x F s t) (h1t : 1 ≤ t)
     (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
     (hz : 0 < ⟪x 2 - x 1, Tw x (L0' (sdOf x))⟫) : Gen.SplitAny F := by
   have W := A54.wd_of A54.psiPos c.N

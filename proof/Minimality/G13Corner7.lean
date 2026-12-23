@@ -47,7 +47,7 @@ def Letter025 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
     (0 < ⟪F.N 8, V025 x⟫ ∧ ¬ AltQuad025 (h025 x 2) (h025 x 6) (h025 x 3) (h025 x 4)))
 
 /-- On the family above, `LC025Fail` is exactly pattern `#11` (`N8 > 0`, `AltQuad025 (h2,h6,h3,h4)`). -/
-theorem letter025_not_fail {F : S0xFac 9 s0x_S24 x} (hL : Letter025 x F) : ¬ LC025Fail x F := by
+private theorem letter025_not_fail {F : S0xFac 9 s0x_S24 x} (hL : Letter025 x F) : ¬ LC025Fail x F := by
   obtain ⟨h3, h4, h6, h7, -, -, -, h8⟩ := hL
   intro hf
   unfold LC025Fail at hf

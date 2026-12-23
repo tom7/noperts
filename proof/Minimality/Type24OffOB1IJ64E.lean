@@ -146,7 +146,7 @@ def UE5A : Finset (Fin 9) := {6, 7, 8}
 def DnE5A : Finset (Fin 9) := {0, 1, 2, 3, 4, 5}
 
 /-- `126` is lex-down in the view `(e5, x 4 - x 5, *)` off the double wall (`a5 ≥ 1`, `a4 > 1` or `a5 > 1`). -/
-theorem j64e5_l5 (F : S0xFac 9 s0x_S24 x) (ha5 : 1 ≤ oblX0 x 5) (ha : 1 < oblX0 x 4 ∨ 1 < oblX0 x 5) (w : ℝ) :
+private theorem j64e5_l5 (F : S0xFac 9 s0x_S24 x) (ha5 : 1 ≤ oblX0 x 5) (ha : 1 < oblX0 x 4 ∨ 1 < oblX0 x 5) (w : ℝ) :
     LexPos3 (-⟪F.N 5, x 5 - x 0⟫) (-⟪F.N 5, x 4 - x 5⟫) w := by
   have v5 : ⟪F.N 5, x 5 - x 0⟫ = (oblX0 x 5 - 1) * F.f 5 (x 0) := by
     rw [F.inner_sub 5 5 0, j64e5_ev5 F 5]; ring
@@ -200,7 +200,7 @@ set_option maxHeartbeats 1000000 in
 /-- **`J64E5C`: the `c < 0` twin of `J64E5A`**: on the tie (`x 6 - x 4 ⊥ e5`) with the right angle, `⟪e4, e5⟫ < 0`
 (`346` down along `e5`), `236` up along `e5`, off the double wall, and `5` above `2` or `3` or `2` below `6` along
 `e5`, the view `(x 5 - x 0, x 4 - x 5, -N3)` is a lex cell (up `235 236`, rim `2 5 3 6`). -/
-theorem lexAny_of_j64E5C (F : S0xFac 9 s0x_S24 x) (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0)
+private theorem lexAny_of_j64E5C (F : S0xFac 9 s0x_S24 x) (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0)
     (hra : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hc : ⟪x 4 - x 0, x 5 - x 0⟫ < 0) (h236 : 0 < ⟪F.N 7, x 5 - x 0⟫)
     (ha5 : 1 ≤ oblX0 x 5) (ha : 1 < oblX0 x 4 ∨ 1 < oblX0 x 5)
     (hlet : ⟪x 2, x 5 - x 0⟫ < ⟪x 5, x 5 - x 0⟫ ∨ ⟪x 3, x 5 - x 0⟫ < ⟪x 5, x 5 - x 0⟫ ∨
@@ -245,7 +245,7 @@ def J64E5L {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
         ⟪x 6, x 5 - x 0⟫ ≤ ⟪x 2, x 5 - x 0⟫))
 
 /-- `¬ (a ≤ 1 ∧ b ≤ 1) → 1 < a ∨ 1 < b`. -/
-theorem j64e5_dw {a b : ℝ} (h : ¬ (a ≤ 1 ∧ b ≤ 1)) : 1 < a ∨ 1 < b := by
+private theorem j64e5_dw {a b : ℝ} (h : ¬ (a ≤ 1 ∧ b ≤ 1)) : 1 < a ∨ 1 < b := by
   rcases not_and_or.mp h with h | h
   · exact Or.inl (not_le.mp h)
   · exact Or.inr (not_le.mp h)
@@ -283,7 +283,7 @@ def J64RightE {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   J64E5L F ∧ J64E5L (Sym.sym24 F)
 
 /-- **Without a lex cell, in the region (`a4, a5 ≥ 1`), `J64RightE F`** (`j64E5L_of` for `F` and `π24 F`). -/
-theorem j64RightE_of (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) (ha4 : 1 ≤ oblX0 x 4)
+private theorem j64RightE_of (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) (ha4 : 1 ≤ oblX0 x 4)
     (ha5 : 1 ≤ oblX0 x 5) : J64RightE F :=
   ⟨j64E5L_of F hL ha5, j64E5L_of (Sym.sym24 F) (fun h => hL (Sym.lexAny_sym F h))
     (by rw [Sym.oblX0_comp_pi24, Sym.pi24_5]; exact ha4)⟩

@@ -53,7 +53,7 @@ theorem exists_hull_minimal (V : Finset ℝ³) :
   omega
 
 /-- At most three points are coplanar. -/
-theorem coplanar_of_card_le_three (S : Finset ℝ³) (h : S.card ≤ 3) : Coplanar ℝ (S : Set ℝ³) := by
+private theorem coplanar_of_card_le_three (S : Finset ℝ³) (h : S.card ≤ 3) : Coplanar ℝ (S : Set ℝ³) := by
   classical
   have key : finrank ℝ (vectorSpan ℝ (S : Set ℝ³)) ≤ 2 := by
     rcases S.eq_empty_or_nonempty with rfl | hne
@@ -80,7 +80,7 @@ theorem affineIndependent_of_cross_ne_zero {a b c : ℝ³} (h : cross (b - a) (c
   ext i; fin_cases i <;> simp [cross] <;> ring
 
 /-- If the segment `DE` meets the line `BC`, the four points are coplanar. -/
-theorem det4_eq_zero_of_meet {B C D E : ℝ³} {s γ : ℝ}
+private theorem det4_eq_zero_of_meet {B C D E : ℝ³} {s γ : ℝ}
     (h : D + s • (E - D) = B + γ • (C - B)) : det4 B C D E = 0 := by
   have h0 := congrArg (fun x : ℝ³ => x 0) h
   have h1 := congrArg (fun x : ℝ³ => x 1) h
@@ -99,7 +99,7 @@ theorem det4_eq_zero_of_meet {B C D E : ℝ³} {s γ : ℝ}
 
 /-- **Five points in general position** with a segment `DE` meeting the
 triangle `ABC` are Rupert. -/
-theorem isRupert_five (V : Finset ℝ³) {A B C D E : ℝ³}
+private theorem isRupert_five (V : Finset ℝ³) {A B C D E : ℝ³}
     (hVsub : ∀ x ∈ V, x = A ∨ x = B ∨ x = C ∨ x = D ∨ x = E)
     (hA : A ∈ V) (hB : B ∈ V) (hC : C ∈ V) (hD : D ∈ V) (hE : E ∈ V)
     (hAB : A ≠ B) (hAC : A ≠ C) (hBC : B ≠ C)

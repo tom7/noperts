@@ -405,7 +405,7 @@ namespace Shape20
 variable (S : Shape20)
 
 lemma roofP : 0 < (S.hp*(1-S.sp)-S.kp*(1-S.tp)) := by linarith only [S.roof_p']
-lemma lroofP : 0 < (S.km*(1-S.tm)-S.hm*(1-S.sm)) := by linarith only [S.roof_m']
+private lemma lroofP : 0 < (S.km*(1-S.tm)-S.hm*(1-S.sm)) := by linarith only [S.roof_m']
 
 /-- `D16 = km tm - hm sm > 0` when `A > 0`, `K >= 0`, `Vq <= 0`, `VM <= 0`. -/
 lemma alg_D16 (hA : 0 < (S.hm*S.tp-S.hm+S.hp*S.tm)) (hK : 0 ≤ (S.km-S.hm)) (hV : ((1-S.sp)*(S.hm*S.tp+S.hp*S.tm)-S.kp*S.tm) ≤ 0) (hVM : (((1-S.sp)*(S.hm*S.tp+S.hp*S.tm)-S.kp*S.tm)-S.tp*(S.km*(1-S.sp)-S.kp*S.sm)) ≤ 0) : 0 < (S.km*S.tm-S.hm*S.sm) := by
@@ -507,7 +507,7 @@ lemma alg_LA (hQ : 0 ≤ (S.km*(1-S.tm)-S.hm*(1-S.sm*S.tp)-S.hp*S.sm*(1-S.tm))) 
     linarith only [mul_nonneg sm.le (neg_nonneg.2 hV), mul_nonneg tp.le (mul_nonneg sm.le (neg_nonneg.2 hV)), h5]
 
 /-- `B16 = hp sp - kp tp > 0` from `LG <= 0`, `D16 > 0`, `E0 > 0` (L10). -/
-lemma alg_B16 (hD : 0 < (S.km*S.tm-S.hm*S.sm)) (hE0 : 0 < (S.hm*S.tp-S.hp*(1-S.tm))) (hLG : (S.tp*(S.km*S.tm-S.hm*S.sm)*(S.km*S.sp+S.kp*S.sm)-(S.hp*S.km*S.sp*S.tm-S.hm*S.kp*S.sm*S.tp)) ≤ 0) : 0 < (S.hp*S.sp-S.kp*S.tp) := by
+private lemma alg_B16 (hD : 0 < (S.km*S.tm-S.hm*S.sm)) (hE0 : 0 < (S.hm*S.tp-S.hp*(1-S.tm))) (hLG : (S.tp*(S.km*S.tm-S.hm*S.sm)*(S.km*S.sp+S.kp*S.sm)-(S.hp*S.km*S.sp*S.tm-S.hm*S.kp*S.sm*S.tp)) ≤ 0) : 0 < (S.hp*S.sp-S.kp*S.tp) := by
   have tp := S.tp_pos; have tm := S.tm_pos; have hm := S.hm_pos; have sm := S.sm_pos
   have sp := S.sp_pos; have hp := S.hp_pos; have kp := S.kp_pos; have km := S.km_pos
   have hs' := S.sm1; have ht := S.tm1; have lroof := S.lroofP
@@ -549,7 +549,7 @@ namespace Minimality.H20S
 
 /-- Robust unimodality of the 4-cycle `(2,5,4,6)` of the chord depths: `z5 = 0`, `z6 = g2`,
 `z2 = sp g2 + kp g3`, `z4 = sm g2 - km g3`, with `(g2, g3) != 0`. -/
-theorem robUni4_L9 {z : ZMod 4 → ℝ} {sp sm kp km g3 : ℝ} (hsp : 0 < sp) (hsp1 : sp < 1)
+private theorem robUni4_L9 {z : ZMod 4 → ℝ} {sp sm kp km g3 : ℝ} (hsp : 0 < sp) (hsp1 : sp < 1)
     (hsm : 0 < sm) (hsm1 : sm < 1) (hkp : 0 < kp) (hkm : 0 < km)
     (h0 : z 0 = sp * z 3 + kp * g3) (h1 : z 1 = 0) (h2 : z 2 = sm * z 3 - km * g3)
     (hne : z 3 ≠ 0 ∨ g3 ≠ 0) : RobUni z := by
@@ -804,13 +804,13 @@ def h20s_s15 : S0xSeg 7 8 5 where
   pat := ![true, false, false, false, true, false, true, false]
   c := ![0, 1, 3, 4, 6]
 
-theorem h20s_s13_good : h20s_s13.Good h20s_S := by decide
+private theorem h20s_s13_good : h20s_s13.Good h20s_S := by decide
 theorem h20s_s15_good : h20s_s15.Good h20s_S := by decide
 
 variable {x : Fin 7 → ℝ³}
 
 /-- I_MC, `s13:25346[AvCv]`: literals `B- F- H+`. -/
-theorem h20s_I_s13 (F : S0xFac 8 h20s_S x) (hx : Function.Injective x)
+private theorem h20s_I_s13 (F : S0xFac 8 h20s_S x) (hx : Function.Injective x)
     (hB : F.f 1 (x 3) - F.f 1 (x 1) < 0) (hF : F.f 5 (x 3) - F.f 5 (x 1) < 0)
     (hH : 0 < F.f 7 (x 3) - F.f 7 (x 1))
     (hU : RobUni (fun a : ZMod 5 => ⟪x (h20s_s13.c a), x 3 - x 1⟫)) :
@@ -818,7 +818,7 @@ theorem h20s_I_s13 (F : S0xFac 8 h20s_S x) (hx : Function.Injective x)
   s0x_seg_rupert F hx h20s_s13 h20s_s13_good ⟨by h20s_lits, hU⟩
 
 /-- I_MC, `s15:01346[C^]`: literal `F-`. -/
-theorem h20s_I_s15 (F : S0xFac 8 h20s_S x) (hx : Function.Injective x)
+private theorem h20s_I_s15 (F : S0xFac 8 h20s_S x) (hx : Function.Injective x)
     (hF : F.f 5 (x 1) - F.f 5 (x 5) < 0)
     (hU : RobUni (fun a : ZMod 5 => ⟪x (h20s_s15.c a), x 1 - x 5⟫)) :
     IsRupert (univ.image x) :=
@@ -832,7 +832,7 @@ namespace Frame20
 variable {x : Fin 7 → ℝ³} (F : Frame20 x)
 
 /-- Wrapper: `<=` between true depths from `<=` between polynomial depths. -/
-lemma dle {r B : ℝ} (P : F.Par r B) (q : C3) {i j : Fin 7} (h : F.Dd B q i ≤ F.Dd B q j) :
+private lemma dle {r B : ℝ} (P : F.Par r B) (q : C3) {i j : Fin 7} (h : F.Dd B q i ≤ F.Dd B q j) :
     F.dep q i ≤ F.dep q j := by
   rcases h.lt_or_eq with h | h
   · exact (F.dlt P q h).le

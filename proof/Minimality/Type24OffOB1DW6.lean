@@ -53,12 +53,12 @@ def DwC7 (F : S0xFac 9 s0x_S24 x) : Prop :=
 def DwC7s (F : S0xFac 9 s0x_S24 x) : Prop :=
   0 < ⟪x 0 - x 5, x 0 - x 5⟫ * F.f 7 (x 5) - ⟪x 5 - x 2, x 5 - x 2⟫ * (F.f 7 (x 0) - F.f 7 (x 5))
 
-theorem dw7_nA (F : S0xFac 9 s0x_S24 x) (t : Fin 9) :
+private theorem dw7_nA (F : S0xFac 9 s0x_S24 x) (t : Fin 9) :
     ⟪F.N t, dwVA x⟫ = ⟪x 0 - x 4, x 0 - x 4⟫ * (F.f t (x 4) - F.f t (x 6)) -
       ⟪x 4 - x 6, x 4 - x 6⟫ * (F.f t (x 0) - F.f t (x 4)) := by
   rw [dwVA, inner_sub_right, real_inner_smul_right, real_inner_smul_right, F.inner_sub t 4 6, F.inner_sub t 0 4]
 
-theorem dw7_rA (y : ℝ³) :
+private theorem dw7_rA (y : ℝ³) :
     ⟪y, dwVA x⟫ = ⟪x 0 - x 4, x 0 - x 4⟫ * ⟪y, x 4 - x 6⟫ - ⟪x 4 - x 6, x 4 - x 6⟫ * ⟪y, x 0 - x 4⟫ := by
   rw [dwVA, inner_sub_right, real_inner_smul_right, real_inner_smul_right]
 
@@ -92,7 +92,7 @@ theorem dw7_c4 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (h46 : DwV46 x)
 set_option maxHeartbeats 1000000 in
 /-- **View A `(vA, N4, x 0 - x 6)` is a lex cell** on `x 4` above `x 6`, `x 5` above `x 2`, with the right top
 angle at `4`, when the facet `236` is up (`DwC7`): rim `0 5 2 6`, up `0345 046 235 236 346`. -/
-theorem dw7_viewA (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
+private theorem dw7_viewA (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
     (hs : 0 < s) (ht : 0 < t) (hs1 : s < 1) (ht1 : t < 1) (hst : 1 < s + t)
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (h46 : DwV46 x) (h52 : DwV52 x)
     (hτ : ⟪x 0 - x 1, x 2 - x 6⟫ = 0) (ha6 : 0 < ⟪x 1 - x 6, x 2 - x 6⟫) (ha2 : 0 < ⟪x 1 - x 2, x 6 - x 2⟫)
@@ -206,7 +206,7 @@ theorem dw7_viewA (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 
 
 /-- **Mirror of view A: `(vA', N2, x 0 - x 2)`**, `vA' = |x 0 - x 5|² (x 5 - x 2) - |x 5 - x 2|² (x 0 - x 5)`
 (`dw7_viewA` for `π24 x`), right top angle at `5`, letter `DwC7s`. -/
-theorem dw7_viewA_sym (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
+private theorem dw7_viewA_sym (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
     (hs : 0 < s) (ht : 0 < t) (hs1 : s < 1) (ht1 : t < 1) (hst : 1 < s + t)
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (h46 : DwV46 x) (h52 : DwV52 x)
     (hτ : ⟪x 0 - x 1, x 2 - x 6⟫ = 0) (ha6 : 0 < ⟪x 1 - x 6, x 2 - x 6⟫) (ha2 : 0 < ⟪x 1 - x 2, x 6 - x 2⟫)
@@ -238,7 +238,7 @@ theorem dw7_viewA_sym (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX
 def DwRA45F (F : S0xFac 9 s0x_S24 x) : Prop := DwRA45 x ∧ ¬ DwC7 F ∧ ¬ DwC7s F
 
 /-- **`DwRA45` splits**: view A, its mirror, or the flat part `DwRA45F`. -/
-theorem dw7_ra45 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1)
+private theorem dw7_ra45 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1)
     (b1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0)
     (b2 : 0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
     (hst : 1 < s + t) (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hS : DwSpec x)

@@ -29,7 +29,7 @@ def eqNL : List Nat → List Nat → Bool
   | _, _ => false
 
 /-- The list equality is equality. -/
-theorem eqNL_iff : ∀ (a b : List Nat), eqNL a b = true ↔ a = b
+private theorem eqNL_iff : ∀ (a b : List Nat), eqNL a b = true ↔ a = b
   | [], [] => by simp [eqNL]
   | [], _ :: _ => by simp [eqNL]
   | _ :: _, [] => by simp [eqNL]
@@ -59,7 +59,7 @@ def eqV : V → V → Bool
   | _, _ => false
 
 /-- `eqV` is equality of variables. -/
-theorem eqV_iff : ∀ (a b : V), eqV a b = true ↔ a = b := by
+private theorem eqV_iff : ∀ (a b : V), eqV a b = true ↔ a = b := by
   intro a
   induction a with
   | tru => intro b; cases b <;> simp [eqV]

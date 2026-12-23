@@ -100,12 +100,12 @@ def C3.rimg (u : C3) : C3 := ⟨u.y, u.x, -u.z⟩
 
 lemma rFrame_S : F.rFrame.S = F.S.swap := rfl
 
-lemma rFrame_ptC (j : Fin 7) :
+private lemma rFrame_ptC (j : Fin 7) :
     F.rFrame.toFrame7.ptC j = C3.rimg (F.toFrame7.ptC (rperm j)) := by
   fin_cases j <;>
     simp [Frame20.toFrame7, Frame20.pt, Frame20.rFrame, Shape20.swap, rperm, C3.rimg]
 
-lemma rFrame_GG (a b : C3) :
+private lemma rFrame_GG (a b : C3) :
     F.rFrame.toFrame7.GG a b = F.toFrame7.GG (C3.rimg a) (C3.rimg b) := by
   have h11 : F.rFrame.a11 = F.a22 := rfl
   have h22 : F.rFrame.a22 = F.a11 := rfl

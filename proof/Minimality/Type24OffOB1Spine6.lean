@@ -26,7 +26,7 @@ namespace Minimality.T24.OSpec
 variable {x : Fin 7 → ℝ³}
 
 /-- **Engine, rim `0 3 6 1`, far vertex `1`** (`f1 < f6`; transversality of the foot of `x 1`). -/
-theorem sp6_fcv_k4_far1 (F : S0xFac 9 s0x_S24 x) (u : ℝ³) (hN3 : ⟪F.N 3, u⟫ = 0)
+private theorem sp6_fcv_k4_far1 (F : S0xFac 9 s0x_S24 x) (u : ℝ³) (hN3 : ⟪F.N 3, u⟫ = 0)
     (hN1 : 0 < ⟪F.N 1, u⟫) (hN0 : ⟪F.N 0, u⟫ < 0) (hN5 : ⟪F.N 5, u⟫ < 0) (hN7 : ⟪F.N 7, u⟫ < 0)
     (hN8 : 0 < ⟪F.N 8, u⟫) (hN4 : 0 < ⟪F.N 4, u⟫)
     (hmid : ∀ q ∈ s0x_S24 3, q ≠ 0 → q ≠ 3 → ∃ s δ : ℝ, 0 < s ∧ s < 1 ∧ δ ≠ 0 ∧

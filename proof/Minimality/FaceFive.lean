@@ -24,13 +24,13 @@ open Finset Filter
 /-- The unit vector along `y`. -/
 noncomputable def ey : ℝ³ := EuclideanSpace.single 1 1
 
-theorem ey_ne_zero : ey ≠ 0 := by
+private theorem ey_ne_zero : ey ≠ 0 := by
   intro h; have := congrArg (fun v : ℝ³ => v 1) h; simp [ey] at this
 
-theorem inner_ey (x : ℝ³) : ⟪x, ey⟫ = x 1 := by
+private theorem inner_ey (x : ℝ³) : ⟪x, ey⟫ = x 1 := by
   simp [ey, PiLp.inner_apply]
 
-theorem det3_ey (a b : ℝ³) : det3 a b ey = a 2 * b 0 - a 0 * b 2 := by
+private theorem det3_ey (a b : ℝ³) : det3 a b ey = a 2 * b 0 - a 0 * b 2 := by
   simp [det3, inner_ey, cross]
 
 theorem det3_ez (a b : ℝ³) : det3 a b ez = a 0 * b 1 - a 1 * b 0 := by
@@ -77,10 +77,10 @@ theorem isCyclicUnimodal_smul {k : ℕ} [NeZero k] {z : ZMod k → ℝ} {c : ℝ
   ext i
   simp only [mem_filter, mem_univ, true_and, mul_lt_mul_iff_right₀ hc]
 
-theorem liftPt_proj {h : ℝ} {y : ℝ³} (hy : y 2 = h) : liftPt (proj_xy y) h = y := by
+private theorem liftPt_proj {h : ℝ} {y : ℝ³} (hy : y 2 = h) : liftPt (proj_xy y) h = y := by
   ext i; fin_cases i <;> simp [liftPt, proj_xy, hy]
 
-theorem fin_val_add_one_of_lt {n : ℕ} (j : Fin (n + 1)) (hj : j.val < n) :
+private theorem fin_val_add_one_of_lt {n : ℕ} (j : Fin (n + 1)) (hj : j.val < n) :
     (j + 1).val = j.val + 1 := by
   rw [Fin.val_add_one]
   split_ifs with h
@@ -391,7 +391,7 @@ theorem isRupert_edgeOn (V : Finset ℝ³) (h : ℝ) (A B p : ℝ³) (hV : ∀ y
     (fun z => IsCyclicUnimodal z) isOpen_isCyclicUnimodal
     (fun z c hc hz => isCyclicUnimodal_smul hc hz) hev (fun z _ hz => hz)
 
-theorem rotZ_apply (c s : ℝ) (y : ℝ³) :
+private theorem rotZ_apply (c s : ℝ) (y : ℝ³) :
     (rotZ c s).toEuclideanLin y = !₂[c * y 0 - s * y 1, s * y 0 + c * y 1, y 2] := by
   ext i; fin_cases i <;> simp [rotZ, Matrix.toLpLin_apply, dotProduct, Fin.sum_univ_three]; ring
 
@@ -543,30 +543,30 @@ theorem isRupert_edgeOn_dir (V : Finset ℝ³) (h : ℝ) (u A B p : ℝ³) (hu2 
     · exact Or.inl (hdivlt _ _ h')
     · exact Or.inr (hdivlt _ _ h')
 
-theorem det3_add_mid (v w w' u : ℝ³) : det3 v (w + w') u = det3 v w u + det3 v w' u := by
+private theorem det3_add_mid (v w w' u : ℝ³) : det3 v (w + w') u = det3 v w u + det3 v w' u := by
   simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
-theorem det3_smul_mid (v w u : ℝ³) (c : ℝ) : det3 v (c • w) u = c * det3 v w u := by
+private theorem det3_smul_mid (v w u : ℝ³) (c : ℝ) : det3 v (c • w) u = c * det3 v w u := by
   simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
-theorem det3_mid_right (v u : ℝ³) : det3 v u u = 0 := by
+private theorem det3_mid_right (v u : ℝ³) : det3 v u u = 0 := by
   simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
-theorem det3_horiz (v w u : ℝ³) (hw : w 2 = 0) (hu : u 2 = 0) :
+private theorem det3_horiz (v w u : ℝ³) (hw : w 2 = 0) (hu : u 2 = 0) :
     det3 v w u = v 2 * tval u w := by
   simp [det3, cross, tval, PiLp.inner_apply, Fin.sum_univ_three, hw, hu]; ring
 
-theorem tval_sub (u a b : ℝ³) : tval u (a - b) = tval u a - tval u b := by
+private theorem tval_sub (u a b : ℝ³) : tval u (a - b) = tval u a - tval u b := by
   simp [tval]; ring
 
-theorem tval_neg (u y : ℝ³) : tval (-u) y = -tval u y := by simp [tval]; ring
+private theorem tval_neg (u y : ℝ³) : tval (-u) y = -tval u y := by simp [tval]; ring
 
 /-- **Case I at a given view.**  The face `Q = V ∩ {z = h}` (strictly convex
 position, `tval u` and `⟪·, u⟫` injective on it), two points `p`, `q` below
 it and no others; `q` lies on the line through `x = α a + β b + θ p` along `u`
 (`a ≠ b` in `Q`, `α, β > 0`, `α + β + θ = 1`).  Then `V` is Rupert, by the edge-on
 lemma at `u` or at `-u`. -/
-theorem isRupert_caseI_at (V : Finset ℝ³) (h : ℝ) (u p q a b : ℝ³) (hu2 : u 2 = 0) (hu : u ≠ 0)
+private theorem isRupert_caseI_at (V : Finset ℝ³) (h : ℝ) (u p q a b : ℝ³) (hu2 : u 2 = 0) (hu : u ≠ 0)
     (hV : ∀ y ∈ V, y 2 ≤ h)
     (hconv : ConvPos ((V.filter fun y => y 2 = h).image proj_xy))
     (hxinj : Set.InjOn (tval u) (V.filter fun y => y 2 = h))
@@ -664,7 +664,7 @@ theorem isRupert_caseI_at (V : Finset ℝ³) (h : ℝ) (u p q a b : ℝ³) (hu2 
         (by linarith only [hc.1, hc.2, hdeep.1, hdeep.2]))
 
 /-- Three distinct collinear points violate strict convex position. -/
-theorem ConvPos.cross2_ne {S : Finset ℝ²} (hS : ConvPos S) {a b c : ℝ²} (ha : a ∈ S)
+private theorem ConvPos.cross2_ne {S : Finset ℝ²} (hS : ConvPos S) {a b c : ℝ²} (ha : a ∈ S)
     (hb : b ∈ S) (hc : c ∈ S) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) :
     cross2 (b - a) (c - a) ≠ 0 := by
   classical
@@ -1061,7 +1061,7 @@ theorem isRupert_cycle_edgeOn (V : Finset ℝ³) (v p : ℝ³) {m : ℕ} (hm : 2
     (fun z c hc hz => isCyclicUnimodal_smul hc hz) hev (fun z _ hz => hz)
 
 /-- Points of the face with a common `x`: at most two (strict convex position). -/
-theorem ConvPos.eq_of_same_x {S : Finset ℝ²} (hS : ConvPos S) {a b c : ℝ²} (ha : a ∈ S)
+private theorem ConvPos.eq_of_same_x {S : Finset ℝ²} (hS : ConvPos S) {a b c : ℝ²} (ha : a ∈ S)
     (hb : b ∈ S) (hc : c ∈ S) (hab : a 0 = b 0) (hac : a 0 = c 0) :
     a = b ∨ a = c ∨ b = c := by
   by_contra hne
@@ -1126,7 +1126,7 @@ theorem det3_gen (a b v : ℝ³) : det3 a b v =
 /-! ### Determinant tests at the view `ey` with the tilt `v = (v₀, 0, 1)` -/
 
 /-- A chain edge of the face (`x` increasing). -/
-theorem tiltSign_chain {h : ℝ} {c c' y v : ℝ³} (hc : c 2 = h) (hc' : c' 2 = h)
+private theorem tiltSign_chain {h : ℝ} {c c' y v : ℝ³} (hc : c 2 = h) (hc' : c' 2 = h)
     (hcc' : c 0 < c' 0) (hv2 : v 2 = 1) (hyh : y 2 ≤ h)
     (hcr : y 2 = h → 0 < (c' 0 - c 0) * (y 1 - c 1) - (c' 1 - c 1) * (y 0 - c 0)) :
     TiltSign (c' - c) (y - c) ey v := by
@@ -1141,7 +1141,7 @@ theorem tiltSign_chain {h : ℝ} {c c' y v : ℝ³} (hc : c 2 = h) (hc' : c' 2 =
     nlinarith only [hcc', hyh]
 
 /-- The vertical edge `atop → alo` over the `x`-minimal end. -/
-theorem tiltSign_vertA {h : ℝ} {atop alo y v : ℝ³} (hx : alo 0 = atop 0) (hz : alo 2 = h)
+private theorem tiltSign_vertA {h : ℝ} {atop alo y v : ℝ³} (hx : alo 0 = atop 0) (hz : alo 2 = h)
     (hz' : atop 2 = h) (hlt : alo 1 < atop 1) (hv1 : v 1 = 0) (hv2 : v 2 = 1)
     (hy : 0 < (y 0 - atop 0) - (y 2 - h) * v 0) : TiltSign (alo - atop) (y - atop) ey v := by
   right
@@ -1152,7 +1152,7 @@ theorem tiltSign_vertA {h : ℝ} {atop alo y v : ℝ³} (hx : alo 0 = atop 0) (h
     nlinarith only [hlt, hy]
 
 /-- The vertical edge `blo → btop` over the `x`-maximal end. -/
-theorem tiltSign_vertB {h : ℝ} {blo btop y v : ℝ³} (hx : btop 0 = blo 0) (hz : btop 2 = h)
+private theorem tiltSign_vertB {h : ℝ} {blo btop y v : ℝ³} (hx : btop 0 = blo 0) (hz : btop 2 = h)
     (hz' : blo 2 = h) (hlt : blo 1 < btop 1) (hv1 : v 1 = 0) (hv2 : v 2 = 1)
     (hy : 0 < (y 2 - h) * v 0 - (y 0 - blo 0)) : TiltSign (btop - blo) (y - blo) ey v := by
   right
@@ -1163,7 +1163,7 @@ theorem tiltSign_vertB {h : ℝ} {blo btop y v : ℝ³} (hx : btop 0 = blo 0) (h
     nlinarith only [hlt, hy]
 
 /-- The edge `btop → p`. -/
-theorem tiltSign_Bp {h : ℝ} {btop p y v : ℝ³} (hz : btop 2 = h) (hph : p 2 < h)
+private theorem tiltSign_Bp {h : ℝ} {btop p y v : ℝ³} (hz : btop 2 = h) (hph : p 2 < h)
     (hv1 : v 1 = 0) (hv2 : v 2 = 1) (hCB : 0 < (p 2 - h) * v 0 + (btop 0 - p 0))
     (hy : (y 2 = h ∧ y 0 < btop 0) ∨ (y 2 = h ∧ y 0 = btop 0 ∧ y 1 < btop 1) ∨
       (∃ lam : ℝ, 0 < lam ∧ y = p - lam • ey)) : TiltSign (p - btop) (y - btop) ey v := by
@@ -1182,7 +1182,7 @@ theorem tiltSign_Bp {h : ℝ} {btop p y v : ℝ³} (hz : btop 2 = h) (hph : p 2 
     · rw [det3_gen]; simp [ey, hv1, hv2, hz]; linarith only [mul_pos hlam hCB]
 
 /-- The edge `p → atop`. -/
-theorem tiltSign_pA {h : ℝ} {atop p y v : ℝ³} (hz : atop 2 = h) (hph : p 2 < h)
+private theorem tiltSign_pA {h : ℝ} {atop p y v : ℝ³} (hz : atop 2 = h) (hph : p 2 < h)
     (hv1 : v 1 = 0) (hv2 : v 2 = 1) (hCA : 0 < (h - p 2) * v 0 + (p 0 - atop 0))
     (hy : (y 2 = h ∧ atop 0 < y 0) ∨ (y 2 = h ∧ y 0 = atop 0 ∧ y 1 < atop 1) ∨
       (∃ lam : ℝ, 0 < lam ∧ y = p - lam • ey)) : TiltSign (atop - p) (y - p) ey v := by
@@ -1206,7 +1206,7 @@ is directly behind `p`).  If `p` is deeper than the top point at one `x`-end
 of the face, the tilt `ey + ε v` with `v = (v₀, 0, 1)` for a suitable `v₀`
 shows the face's lower chain (with the top points at the ends) and `p`, hiding
 `q`; this is unimodal. -/
-theorem isRupert_caseII_view (V : Finset ℝ³) (h : ℝ) (p q : ℝ³) {lam : ℝ} (hlam : 0 < lam)
+private theorem isRupert_caseII_view (V : Finset ℝ³) (h : ℝ) (p q : ℝ³) {lam : ℝ} (hlam : 0 < lam)
     (hV : ∀ y ∈ V, y 2 ≤ h)
     (hconv : ConvPos ((V.filter fun y => y 2 = h).image proj_xy))
     (hQ3 : 2 < (V.filter fun y => y 2 = h).card)
@@ -1671,7 +1671,7 @@ theorem isRupert_caseII_view (V : Finset ℝ³) (h : ℝ) (p q : ℝ³) {lam : �
 /-- **Two interior points `d` apart.**  If `d = Σ c y • y` with `Σ c = 0` and the
 negative parts of `c` summing to less than one, then some `w` has `w` and
 `w + d` in the interior of the hull. -/
-theorem exists_interior_pair {S : Finset ℝ²} (hint : (interior (convexHull ℝ (S : Set ℝ²))).Nonempty)
+private theorem exists_interior_pair {S : Finset ℝ²} (hint : (interior (convexHull ℝ (S : Set ℝ²))).Nonempty)
     (c : ℝ² → ℝ) (d : ℝ²) (hc0 : ∑ y ∈ S, c y = 0) (hcd : ∑ y ∈ S, c y • y = d)
     (hneg : ∑ y ∈ S, max 0 (-c y) < 1) :
     ∃ w, w ∈ interior (convexHull ℝ (S : Set ℝ²)) ∧
@@ -1703,7 +1703,7 @@ set_option maxHeartbeats 1000000 in
 vertical chords `aL aH`, `bL bH` of length at least `lam`, and the fifth point
 `C` lies strictly between them, above the top side or below the bottom side.
 Then two interior points are `(0, lam)` apart. -/
-theorem fallback_witness (aL aH bL bH C : ℝ²) {lam : ℝ} (hlam : 0 < lam)
+private theorem fallback_witness (aL aH bL bH C : ℝ²) {lam : ℝ} (hlam : 0 < lam)
     (hxa : aL 0 = aH 0) (hxb : bL 0 = bH 0) (hab : aH 0 < bH 0) (hC1 : aH 0 < C 0)
     (hC2 : C 0 < bH 0) (hlA : lam ≤ aH 1 - aL 1) (hlB : lam ≤ bH 1 - bL 1)
     (hCaL : C ≠ aL) (hCaH : C ≠ aH) (hCbL : C ≠ bL) (hCbH : C ≠ bH)
@@ -1877,7 +1877,7 @@ theorem fallback_witness (aL aH bL bH C : ℝ²) {lam : ℝ} (hlam : 0 < lam)
 /-- **The fallback of case II** (§2B): both `x`-ends of
 the face carry a point at least as deep as `p` and a point at most as deep as
 `q`.  Then Theorem 5 (the waist lemma) applies with the face as the waist. -/
-theorem isRupert_caseII_fallback (V : Finset ℝ³) (h : ℝ) (p q : ℝ³) {lam : ℝ} (hlam : 0 < lam)
+private theorem isRupert_caseII_fallback (V : Finset ℝ³) (h : ℝ) (p q : ℝ³) {lam : ℝ} (hlam : 0 < lam)
     (hV : ∀ y ∈ V, y 2 ≤ h)
     (hconv : ConvPos ((V.filter fun y => y 2 = h).image proj_xy))
     (hQ5 : (V.filter fun y => y 2 = h).card = 5)
@@ -2037,13 +2037,13 @@ theorem isRupert_caseII_fallback (V : Finset ℝ³) (h : ℝ) (p q : ℝ³) {lam
       · simp [proj_xy, ht, hfac2]
       · simp [proj_xy, ht, hfac2]
 
-theorem rotZ180_apply (y : ℝ³) : (rotZ (-1) 0).toEuclideanLin y = !₂[-y 0, -y 1, y 2] := by
+private theorem rotZ180_apply (y : ℝ³) : (rotZ (-1) 0).toEuclideanLin y = !₂[-y 0, -y 1, y 2] := by
   rw [rotZ_apply]; ext i; fin_cases i <;> simp
 
 /-- **Case II in the standard frame**: the face `z = h` has five points, and `p`,
 `q = p - λ ey` are the only points below it.  The view along `ey` (front `p`),
 the view along `-ey` (front `q`), or the fallback applies. -/
-theorem isRupert_caseII_std (V : Finset ℝ³) (h : ℝ) (p q : ℝ³) {lam : ℝ} (hlam : 0 < lam)
+private theorem isRupert_caseII_std (V : Finset ℝ³) (h : ℝ) (p q : ℝ³) {lam : ℝ} (hlam : 0 < lam)
     (hV : ∀ y ∈ V, y 2 ≤ h)
     (hconv : ConvPos ((V.filter fun y => y 2 = h).image proj_xy))
     (hQ5 : (V.filter fun y => y 2 = h).card = 5)
@@ -2214,7 +2214,7 @@ theorem isRupert_caseII (V : Finset ℝ³) (h : ℝ) (p q : ℝ³) (hV : ∀ y �
 
 /-- **Theorem A for five face points, standard frame**: seven points, five of
 them on the face `z = h` in strictly convex position, the others below. -/
-theorem isRupert_face5_std (V : Finset ℝ³) (h : ℝ) (hcard : V.card = 7)
+private theorem isRupert_face5_std (V : Finset ℝ³) (h : ℝ) (hcard : V.card = 7)
     (hV : ∀ y ∈ V, y 2 ≤ h)
     (hconv : ConvPos ((V.filter fun y => y 2 = h).image proj_xy))
     (hQ5 : (V.filter fun y => y 2 = h).card = 5) : IsRupert V := by
@@ -2248,7 +2248,7 @@ theorem isRupert_of_convexHull_eq {V W : Finset ℝ³}
 
 /-- Points of a horizontal plane, none in the hull of the others, project to a
 set in strictly convex position. -/
-theorem convPos_of_extreme_plane {P : Finset ℝ³} {h : ℝ} (hP : ∀ w ∈ P, w 2 = h)
+private theorem convPos_of_extreme_plane {P : Finset ℝ³} {h : ℝ} (hP : ∀ w ∈ P, w 2 = h)
     (hext : ∀ w ∈ P, w ∉ convexHull ℝ ((P.erase w : Finset ℝ³) : Set ℝ³)) :
     ConvPos (P.image proj_xy) := by
   classical

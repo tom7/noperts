@@ -41,7 +41,7 @@ noncomputable def h236 (x : Fin 7 → ℝ³) (v : Fin 7) : ℝ :=
   1 - (oblX2 x v + oblX6 x v - omega3 x * oblX0 x v)
 
 /-- **Pencil decomposition** (oblique projection onto plane 236 along edge 12). -/
-theorem pencil236_decomp {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (v : Fin 7) :
+private theorem pencil236_decomp {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (v : Fin 7) :
     x v - x 2 = oblX0 x v • u07 x + oblX6 x v • (x 6 - x 2) + h236 x v • (x 1 - x 2) := by
   have T := type24OfFac F
   have h1 : x v - x 1 = oblX0 x v • (x 0 - x 1) + oblX2 x v • (x 2 - x 1) +
@@ -180,7 +180,7 @@ theorem hh4_of_cbar {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn 
   rw [this]; exact mul_pos hb4 (by linarith)
 
 /-- Facet 025 at vertex 4 (extracted from the proof of `cross35_pos`): `a4 + b4 - om5 c4 < 1`. -/
-theorem f025_x4_lt {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
+private theorem f025_x4_lt {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     oblX0 x 4 + oblX2 x 4 - omega5 x * oblX6 x 4 < 1 := by
   have T := Minimality.T24.M4.type24OfFac F
   have hc5 : 0 < oblX6 x 5 := T.X6_pos (v := 5) (by decide)

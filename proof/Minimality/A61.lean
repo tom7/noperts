@@ -70,14 +70,14 @@ theorem det_rowF (A B C : ℝ³) {e N w : ℝ³} {a1 b1 c1 a2 b2 c2 a3 b3 c3 : �
         Minimality.det3 A B C := by
   subst he hN hw; exact det_frame A B C _ _ _ _ _ _ _ _ _
 
-theorem lex_scale {k a b c : ℝ} (hk : 0 < k) (h : LexPos3 a b c) : LexPos3 (k * a) (k * b) (k * c) := by
+private theorem lex_scale {k a b c : ℝ} (hk : 0 < k) (h : LexPos3 a b c) : LexPos3 (k * a) (k * b) (k * c) := by
   rcases h with h | ⟨h0, h1 | ⟨h1, h2⟩⟩
   · exact Or.inl (mul_pos hk h)
   · exact Or.inr ⟨by rw [h0, mul_zero], Or.inl (mul_pos hk h1)⟩
   · exact Or.inr ⟨by rw [h0, mul_zero], Or.inr ⟨by rw [h1, mul_zero], mul_pos hk h2⟩⟩
 
 /-- A split row determinant from frame coefficients (`σ = σ0`). -/
-theorem lex_rowdet {σ0 s d1 d2 d3 D1 D2 D3 : ℝ} (hσ : σ0 ≠ 0) (e1 : D1 = d1 * σ0) (e2 : D2 = d2 * σ0)
+private theorem lex_rowdet {σ0 s d1 d2 d3 D1 D2 D3 : ℝ} (hσ : σ0 ≠ 0) (e1 : D1 = d1 * σ0) (e2 : D2 = d2 * σ0)
     (e3 : D3 = d3 * σ0) (h : LexPos3 (s * d1) (s * d2) (s * d3)) :
     LexPos3 (σ0 * s * D1) (σ0 * s * D2) (σ0 * s * D3) := by
   subst e1 e2 e3
@@ -86,7 +86,7 @@ theorem lex_rowdet {σ0 s d1 d2 d3 D1 D2 D3 : ℝ} (hσ : σ0 ≠ 0) (e1 : D1 = 
   exact lex_scale (mul_self_pos.2 hσ) h
 
 /-- Same with `σ = -σ0`. -/
-theorem lex_rowdet' {σ0 s d1 d2 d3 D1 D2 D3 : ℝ} (hσ : σ0 ≠ 0) (e1 : D1 = d1 * σ0) (e2 : D2 = d2 * σ0)
+private theorem lex_rowdet' {σ0 s d1 d2 d3 D1 D2 D3 : ℝ} (hσ : σ0 ≠ 0) (e1 : D1 = d1 * σ0) (e2 : D2 = d2 * σ0)
     (e3 : D3 = d3 * σ0) (h : LexPos3 (-s * d1) (-s * d2) (-s * d3)) :
     LexPos3 (-σ0 * s * D1) (-σ0 * s * D2) (-σ0 * s * D3) := by
   subst e1 e2 e3
@@ -95,21 +95,21 @@ theorem lex_rowdet' {σ0 s d1 d2 d3 D1 D2 D3 : ℝ} (hσ : σ0 ≠ 0) (e1 : D1 =
   exact lex_scale (mul_self_pos.2 hσ) h
 
 /-- Depth row, `v` below the corner `w`, sign `s = -1`. -/
-theorem dep_below {b d e : ℝ³} {v w : Fin 7} (h : LL x b d e v w) :
+private theorem dep_below {b d e : ℝ³} {v w : Fin 7} (h : LL x b d e v w) :
     LexPos3 (-1 * ⟪x v - x w, b⟫) (-1 * ⟪x v - x w, d⟫) (-1 * ⟪x v - x w, e⟫) := by
   have e' : ∀ y : ℝ³, -1 * ⟪x v - x w, y⟫ = ⟪x w, y⟫ - ⟪x v, y⟫ := fun y => by
     rw [inner_sub_left]; ring
   rw [e', e', e']; exact h
 
 /-- Depth row, `v` above the corner `w`, sign `s = 1`. -/
-theorem dep_above {b d e : ℝ³} {v w : Fin 7} (h : LL x b d e w v) :
+private theorem dep_above {b d e : ℝ³} {v w : Fin 7} (h : LL x b d e w v) :
     LexPos3 (1 * ⟪x v - x w, b⟫) (1 * ⟪x v - x w, d⟫) (1 * ⟪x v - x w, e⟫) := by
   have e' : ∀ y : ℝ³, 1 * ⟪x v - x w, y⟫ = ⟪x v, y⟫ - ⟪x w, y⟫ := fun y => by
     rw [inner_sub_left]; ring
   rw [e', e', e']; exact h
 
 /-- `LexPos3 a`, `¬ LexPos3 b` give `LexPos3 (a - b)` (total lex order; used as `z0 <lex z3 <=lex z1`). -/
-theorem lexpos_sub {a1 a2 a3 b1 b2 b3 : ℝ} (h1 : LexPos3 a1 a2 a3) (h2 : ¬ LexPos3 b1 b2 b3) :
+private theorem lexpos_sub {a1 a2 a3 b1 b2 b3 : ℝ} (h1 : LexPos3 a1 a2 a3) (h2 : ¬ LexPos3 b1 b2 b3) :
     LexPos3 (a1 - b1) (a2 - b2) (a3 - b3) := by
   unfold LexPos3 at *
   have f1 : b1 ≤ 0 := not_lt.1 fun h => h2 (Or.inl h)
@@ -132,7 +132,7 @@ theorem lexpos_sub {a1 a2 a3 b1 b2 b3 : ℝ} (h1 : LexPos3 a1 a2 a3) (h2 : ¬ Le
 /-! ## Frame facts -/
 
 /-- `T(Z)` in the frame (`M4.eq3`: `q + r - ω p = 1`; `Res236K.x3x6_cap`). -/
-theorem TZ_cap (F : S0xFac 9 s0x_S24 x) (Z : ℝ) :
+private theorem TZ_cap (F : S0xFac 9 s0x_S24 x) (Z : ℝ) :
     TZ x Z = (1 : ℝ) • (x 0 - x 1) + (omega3 x + Z) • (x 2 - x 1) + (-Z) • (x 6 - x 1) := by
   have hp : 0 < oblX0 x 3 := (M4.type24OfFac F).X0_pos (v := 3) (by decide)
   unfold TZ A58.Vk
@@ -144,7 +144,7 @@ theorem TZ_cap (F : S0xFac 9 s0x_S24 x) (Z : ℝ) :
   match_scalars <;> field_simp <;> ring
 
 /-- `T(Z) + P D = Vk x (1/p) (Z - h + P)` (linearity of `Vk` in `P`). -/
-theorem TZ_add (Z P : ℝ) :
+private theorem TZ_add (Z P : ℝ) :
     TZ x Z + P • (x 2 - x 6) = A58.Vk x (1 / oblX0 x 3) (Z - (1 - oblX6 x 3) / oblX0 x 3 + P) := by
   unfold TZ A58.Vk
   module
@@ -194,7 +194,7 @@ theorem quad_obl (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
   refine ⟨by linarith, by linarith, by linarith⟩
 
 /-- `G8 = 1 - b - c + ω a > 0`: strict support of 236 at 4 (`F.neg 7 4`, `Res236K.inner_cap7` on `x4 - x1`). -/
-theorem g8_pos (F : S0xFac 9 s0x_S24 x) : 0 < 1 - oblX2 x 4 - oblX6 x 4 + omega3 x * oblX0 x 4 := by
+private theorem g8_pos (F : S0xFac 9 s0x_S24 x) : 0 < 1 - oblX2 x 4 - oblX6 x 4 + omega3 x * oblX0 x 4 := by
   have h4 := F.neg 7 4 (by decide)
   have h1 := F.neg 7 1 (by decide)
   have h := inner_cap7 F (oblX0 x 4) (oblX2 x 4) (oblX6 x 4)
@@ -205,7 +205,7 @@ theorem g8_pos (F : S0xFac 9 s0x_S24 x) : 0 < 1 - oblX2 x 4 - oblX6 x 4 + omega3
   nlinarith [mul_nonneg_of_nonpos_of_nonpos h1.le hG]
 
 /-- A61 (16): `(p - a) n3(T(Z)) = -G8 n3(B)` at the crossing (`n3(x4 - x3) = 0`: `F.zero 3 3/4`). -/
-theorem n3_TZ (F : S0xFac 9 s0x_S24 x) (Z : ℝ)
+private theorem n3_TZ (F : S0xFac 9 s0x_S24 x) (Z : ℝ)
     (hcross : (oblX0 x 3 - oblX0 x 4) * Z = oblX6 x 4 - oblX6 x 3) :
     (oblX0 x 3 - oblX0 x 4) * ⟪F.N 3, TZ x Z⟫ =
       -(1 - oblX2 x 4 - oblX6 x 4 + omega3 x * oblX0 x 4) * ⟪F.N 3, x 2 - x 1⟫ := by
@@ -230,7 +230,7 @@ theorem k8_nonpos (F : S0xFac 9 s0x_S24 x) (hJ : 0 ≤ A59.J8 F) : A59.K8 x ≤ 
   by_contra h; push Not at h; nlinarith [mul_pos h hk]
 
 /-- A61 (14): `p (p - a) (z* - h) = -K8 >= 0`, so `h <= z*`; also `r <= c`. -/
-theorem zstar_ge (F : S0xFac 9 s0x_S24 x) (hJ : 0 ≤ A59.J8 F) (hpa : oblX0 x 4 < oblX0 x 3) :
+private theorem zstar_ge (F : S0xFac 9 s0x_S24 x) (hJ : 0 ≤ A59.J8 F) (hpa : oblX0 x 4 < oblX0 x 3) :
     (1 - oblX6 x 3) / oblX0 x 3 ≤ zstar x := by
   have hp : 0 < oblX0 x 3 := (M4.type24OfFac F).X0_pos (v := 3) (by decide)
   have hK := k8_nonpos F hJ
@@ -518,7 +518,7 @@ theorem closeA (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s 
     hn3 h02 h40 h03 (A59.hvD_of F hCR hq hr)
 
 /-- `[40, B, T(z*)] > 0` when `a >= 1` (`1 - a <= 0 <= z*`, `c > 0`). -/
-theorem h40c_of (F : S0xFac 9 s0x_S24 x) (hJ : 0 ≤ A59.J8 F) (hpa : oblX0 x 4 < oblX0 x 3)
+private theorem h40c_of (F : S0xFac 9 s0x_S24 x) (hJ : 0 ≤ A59.J8 F) (hpa : oblX0 x 4 < oblX0 x 3)
     (hr : oblX6 x 3 ≤ 1) (ha : 1 ≤ oblX0 x 4) : 0 < oblX6 x 4 - (1 - oblX0 x 4) * zstar x := by
   have Tt := M4.type24OfFac F
   have hp : 0 < oblX0 x 3 := Tt.X0_pos (v := 3) (by decide)

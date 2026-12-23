@@ -9,7 +9,7 @@ public import Minimality.Generic.PV.PVChain
 namespace Minimality
 open Finset
 
-theorem vshaped_nat {n : ℕ} (g : ℕ → ℝ) (hn : 0 < n)
+private theorem vshaped_nat {n : ℕ} (g : ℕ → ℝ) (hn : 0 < n)
     (hinj : ∀ i j, i < n → j < n → g i = g j → i = j)
     (hc : ∀ k, k + 2 < n → g (k + 1) < max (g k) (g (k + 2))) :
     ∃ m, m < n ∧ (∀ i j, i < j → j ≤ m → g j < g i) ∧ (∀ i j, m ≤ i → i < j → j < n → g i < g j) := by

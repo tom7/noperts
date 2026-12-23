@@ -28,12 +28,12 @@ theorem mem_rightPrism {k : ℕ} [NeZero k] (p : ZMod k → ℝ²) (h : ℝ) (x 
     x ∈ rightPrism p h ↔ (∃ j, liftPt (p j) 0 = x) ∨ ∃ j, liftPt (p j) h = x := by
   simp [rightPrism]
 
-theorem det3_tilt (a b : ℝ³) (v : ℝ²) (ε : ℝ) :
+private theorem det3_tilt (a b : ℝ³) (v : ℝ²) (ε : ℝ) :
     det3 a b (ez + ε • liftPt v 0) = cross2 (proj_xy a) (proj_xy b) +
       ε * (a 2 * cross2 (proj_xy b) v - b 2 * cross2 (proj_xy a) v) := by
   simp [det3, cross, cross2, ez, liftPt, proj_xy, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
-theorem tilt_test {a b : ℝ³} (v : ℝ²)
+private theorem tilt_test {a b : ℝ³} (v : ℝ²)
     (h : 0 < cross2 (proj_xy a) (proj_xy b) ∨ (cross2 (proj_xy a) (proj_xy b) = 0 ∧
       0 < a 2 * cross2 (proj_xy b) v - b 2 * cross2 (proj_xy a) v)) :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < det3 a b (ez + ε • liftPt v 0) := by
@@ -147,7 +147,7 @@ theorem cert_down {q qp : ℝ²} {z d : ℝ} (hu : liftPt q (z + d) ∈ V) (hp :
   · rw [liftPt_sub_liftPt, sub_self, show z - (z + d) = -d by ring]; exact t3
 
 /-- A hidden point, strictly inside the triangle `qm q qp` shifted by `d`. -/
-theorem cert_hidden {q qm qp : ℝ²} {z d : ℝ} (hm : liftPt qm (z + d) ∈ V)
+private theorem cert_hidden {q qm qp : ℝ²} {z d : ℝ} (hm : liftPt qm (z + d) ∈ V)
     (h0 : liftPt q (z + d) ∈ V) (hp : liftPt qp (z + d) ∈ V)
     (hE : 0 < cross2 (q - qm) (qp - q))
     (h1 : 0 < d * cross2 (q - qm) v) (h2 : 0 < d * cross2 (qp - q) v) :
@@ -186,7 +186,7 @@ theorem isCcwPolygon_tri {a b c : ℝ²} (h0 : 0 < cross2 (b - a) (c - a)) :
   · show 0 < cross2 (c - b) (a - b); rw [e1]; exact h0
   · show 0 < cross2 (a - c) (b - c); rw [e2]; exact h0
 
-theorem exists_zmod3 {P : ZMod 3 → Prop} : (∃ j, P j) ↔ P 0 ∨ P 1 ∨ P 2 := by
+private theorem exists_zmod3 {P : ZMod 3 → Prop} : (∃ j, P j) ↔ P 0 ∨ P 1 ∨ P 2 := by
   constructor
   · rintro ⟨j, hj⟩
     have : ∀ i : ZMod 3, i = 0 ∨ i = 1 ∨ i = 2 := by decide
@@ -400,7 +400,7 @@ theorem isRupert_rightPrism {k : ℕ} [NeZero k] (p : ZMod k → ℝ²) (hp : Is
     Eventually.of_forall fun _ _y hy => absurd (Finset.mem_sdiff.mp hy).1 (Finset.mem_sdiff.mp hy).2
 
 /-- Right translation prisms over a triangle, in any position. -/
-theorem isRupert_translationPrism_right (A B C w : ℝ³)
+private theorem isRupert_translationPrism_right (A B C w : ℝ³)
     (hind : AffineIndependent ℝ ![A, B, C, A + w]) (hB : ⟪w, B - A⟫ = 0) (hC : ⟪w, C - A⟫ = 0) :
     IsRupert {A, B, C, A + w, B + w, C + w} := by
   classical

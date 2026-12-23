@@ -49,7 +49,7 @@ private theorem lexLt3_iff_toLex' (p q : ℝ × ℝ × ℝ) :
     · exact Or.inr ⟨by linarith, Or.inl (by linarith)⟩
     · exact Or.inr ⟨by linarith, Or.inr ⟨by linarith, by linarith⟩⟩
 
-theorem ru4g {α : Type*} [LinearOrder α] {v0 v1 v2 v3 : α}
+private theorem ru4g {α : Type*} [LinearOrder α] {v0 v1 v2 v3 : α}
     (H : ¬ (v1 ≤ v0 ∧ v1 ≤ v2 ∧ v3 ≤ v0 ∧ v3 ≤ v2) ∧ ¬ (v2 ≤ v1 ∧ v2 ≤ v3 ∧ v0 ≤ v1 ∧ v0 ≤ v3) ∧
       ¬ (v3 ≤ v2 ∧ v3 ≤ v0 ∧ v1 ≤ v2 ∧ v1 ≤ v0) ∧ ¬ (v0 ≤ v3 ∧ v0 ≤ v1 ∧ v2 ≤ v3 ∧ v2 ≤ v1)) :
     GenRev.RobUniO (fun i : ZMod 4 => ![v0,v1,v2,v3] i) := by
@@ -120,11 +120,11 @@ theorem nv' (t : Fin 9) (a b : Fin 7) : ⟪F.N t, x a - x b⟫ = F.f t (x a) - F
 /-- the view `P = A + w C` (`A = x0 - x1`, `C = x6 - x1`). -/
 noncomputable def Pv (x : Fin 7 → ℝ³) : ℝ³ := (x 0 - x 1) + omega3 x • (x 6 - x 1)
 
-theorem nP_eq (t : Fin 9) :
+private theorem nP_eq (t : Fin 9) :
     ⟪F.N t, Pv x⟫ = (F.f t (x 0) - F.f t (x 1)) + omega3 x * (F.f t (x 6) - F.f t (x 1)) := by
   unfold Pv; rw [inner_add_right, real_inner_smul_right, nv' F t 0 1, nv' F t 6 1]
 
-theorem Pv_decomp (hwp : omega3 x * oblX0 x 3 = oblX2 x 3 + oblX6 x 3 - 1) :
+private theorem Pv_decomp (hwp : omega3 x * oblX0 x 3 = oblX2 x 3 + oblX6 x 3 - 1) :
     oblX0 x 3 • Pv x = oblX2 x 3 • (x 3 - x 2) + (1 - oblX2 x 3) • (x 3 - x 6) := by
   have hx := hxY F 3
   rw [(yf_obl F 3).1, (yf_obl F 3).2.1, (yf_obl F 3).2.2] at hx
@@ -165,7 +165,7 @@ theorem n4P_pos (hw : 0 < omega3 x) : 0 < ⟪F.N 4, Pv x⟫ := by
   rw [nP_eq, F.zero 4 0 (by decide), F.zero 4 6 (by decide)]
   nlinarith [F.neg 4 1 (by decide)]
 
-theorem n5P_neg : ⟪F.N 5, Pv x⟫ < 0 := by
+private theorem n5P_neg : ⟪F.N 5, Pv x⟫ < 0 := by
   rw [nP_eq, F.zero 5 1 (by decide), F.zero 5 6 (by decide)]
   nlinarith [F.neg 5 0 (by decide)]
 
@@ -184,7 +184,7 @@ theorem n0R_neg : ⟪F.N 0, x 3 - x 2⟫ < 0 := by
   rw [nv', F.zero 0 2 (by decide)]; linarith [F.neg 0 3 (by decide)]
 theorem n5R_neg : ⟪F.N 5, x 3 - x 2⟫ < 0 := by
   rw [nv', F.zero 5 2 (by decide)]; linarith [F.neg 5 3 (by decide)]
-theorem n1R_expr : ⟪F.N 1, x 3 - x 2⟫ = (oblX2 x 3 - 1) * F.f 1 (x 2) := by
+private theorem n1R_expr : ⟪F.N 1, x 3 - x 2⟫ = (oblX2 x 3 - 1) * F.f 1 (x 2) := by
   rw [nv', Edge35.f1_rep F 3]; ring
 
 theorem n0u_le (hfr : oblX6 x 5 ≤ oblX6 x 3) : ⟪F.N 0, x 3 - x 5⟫ ≤ 0 := by
@@ -257,7 +257,7 @@ theorem closerA (F : S0xFac 9 s0x_S24 x) (hw : 0 < omega3 x)
 
 /-! ## 3. `r ≥ f` -/
 
-theorem eps1 (a c : ℝ) (ha : 0 < a) :
+private theorem eps1 (a c : ℝ) (ha : 0 < a) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ ε : ℝ, 0 < ε → ε ≤ δ → 0 < a + ε * c := by
   refine ⟨a / (|c| + 1), by positivity, fun ε hε hεδ => ?_⟩
   have h1 : ε * |c| ≤ a / (|c| + 1) * |c| := mul_le_mul_of_nonneg_right hεδ (abs_nonneg _)
@@ -269,7 +269,7 @@ section frle
 variable (F : S0xFac 9 s0x_S24 x)
 include F
 
-theorem li36 : LinearIndependent ℝ ![F.N 3, F.N 6] := by
+private theorem li36 : LinearIndependent ℝ ![F.N 3, F.N 6] := by
   rw [LinearIndependent.pair_iff]
   intro s t h
   have h1 := congrArg (fun v => ⟪v, x 5 - x 2⟫) h
@@ -319,7 +319,7 @@ end frle
 
 /-! ## 4. Gram strictness and Case B -/
 
-theorem gram2_of (A B Z : ℝ³) (hg : 0 < ⟪A, A⟫) (hZA : ⟪Z, A⟫ = 0) (hZB : ⟪Z, B⟫ ≠ 0) :
+private theorem gram2_of (A B Z : ℝ³) (hg : 0 < ⟪A, A⟫) (hZA : ⟪Z, A⟫ = 0) (hZB : ⟪Z, B⟫ ≠ 0) :
     ⟪A, B⟫ ^ 2 < ⟪A, A⟫ * ⟪B, B⟫ := by
   have hv0 : (⟪A, A⟫ • B - ⟪A, B⟫ • A) ≠ 0 := by
     intro h0
@@ -333,14 +333,14 @@ theorem gram2_of (A B Z : ℝ³) (hg : 0 < ⟪A, A⟫) (hZA : ⟪Z, A⟫ = 0) (h
     real_inner_comm A B] at hvv
   nlinarith [mul_pos hg hvv]
 
-theorem gram_AB (F : S0xFac 9 s0x_S24 x) :
+private theorem gram_AB (F : S0xFac 9 s0x_S24 x) :
     ⟪x 0 - x 1, x 2 - x 1⟫ ^ 2 < ⟪x 0 - x 1, x 0 - x 1⟫ * ⟪x 2 - x 1, x 2 - x 1⟫ := by
   have hx := Minimality.H24.SAT.inj_of_fac F
   refine gram2_of _ _ (F.N 1) (real_inner_self_pos.2 (sub_ne_zero.mpr (hx.ne (by decide)))) ?_ ?_
   · rw [nv' F 1 0 1, F.zero 1 0 (by decide), F.zero 1 1 (by decide)]; ring
   · rw [nv' F 1 2 1, F.zero 1 1 (by decide)]; linarith [F.neg 1 2 (by decide)]
 
-theorem caseB_alg {a b c g X gAB gAC gBC : ℝ} (ha : a < 0) (hb : b ≤ 0) (hc : 0 ≤ c) (hg : 0 < g)
+private theorem caseB_alg {a b c g X gAB gAC gBC : ℝ} (ha : a < 0) (hb : b ≤ 0) (hc : 0 ≤ c) (hg : 0 < g)
     (hAB : gAB ≤ 0) (hAC : gAC ≤ 0) (hBC : gBC ≤ 0) (hG : gAB ^ 2 < g * X)
     (hlt : a * g + b * gAB + c * gAC < a * gAB + b * X + c * gBC) :
     a * g + b * gAB + c * gAC < 0 := by
@@ -605,7 +605,7 @@ section assembly
 variable (F : S0xFac 9 s0x_S24 x)
 include F
 
-theorem open38_a33 {s t : ℝ} (hF : B17Facts x F s t) (hO : Open38 x) : A33Res x t := by
+private theorem open38_a33 {s t : ℝ} (hF : B17Facts x F s t) (hO : Open38 x) : A33Res x t := by
   by_cases ht1 : 1 < t
   · exact Or.inl ht1
   push Not at ht1

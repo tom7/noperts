@@ -29,7 +29,7 @@ namespace Cor
 
 /-- The last depth fact of T: `z2 < 0` or `z2 < z6`, in abstract form
 (`z = z6`, `e` the quantity `kk tm - p`). -/
-lemma z2_lt (sp kk sm t z e : ℝ) (sp0 : 0 < sp) (sp1 : sp < 1) (kk0 : 0 < kk) (sm0 : 0 < sm)
+private lemma z2_lt (sp kk sm t z e : ℝ) (sp0 : 0 < sp) (sp1 : sp < 1) (kk0 : 0 < kk) (sm0 : 0 < sm)
     (sm1 : sm < 1) (t0 : 0 < t) (hG : kk*(1-sm) - sp < 0) (hC : 0 < sm*t*e - (1-sm)*z) :
     sp*z - kk*sm*t*e < 0 ∨ sp*z - kk*sm*t*e < z := by
   have s1 : 0 < 1 - sm := by linarith only [sm1]
@@ -66,7 +66,7 @@ lemma z2_lt (sp kk sm t z e : ℝ) (sp0 : 0 < sp) (sp1 : sp < 1) (kk0 : 0 < kk) 
     linarith only [h6, h9]
 
 /-- **Leaf T**: view `u = (tp, -sp, q - kk)` (`x0 - x2`), tilt `(2 tp, -1, 2 q)`. -/
-theorem leaf_T {q tm sp sm kk B : ℝ} (h : Hy q tm sp sm kk B) (hK : 0 ≤ Kc q tm sp sm kk)
+private theorem leaf_T {q tm sp sm kk B : ℝ} (h : Hy q tm sp sm kk B) (hK : 0 ≤ Kc q tm sp sm kk)
     (hG : Kg sp sm kk < 0) (hBp : psiN tm sm ≤ B*(sm*(1-sm))) (hBd : Bd q tm sp sm kk ≤ 0) :
     LeafOK q tm sp sm kk B cycT patT (1-q*tm) (-sp) (q-kk) (2*(1-q*tm)) (-1) (2*q) := by
   obtain ⟨tm0, sm0, sp0, q0, tp0, kk0, t1, r1, s1, q2, tmsm⟩ := h.pf
@@ -162,11 +162,11 @@ namespace Minimality.CaseC20
 namespace Cor
 
 /-- Five-cycle shape of Wt: `z0 < z1`, `z3 < z2`, `z4 < z0`, `z4 < z3`. -/
-theorem ruWt {z : ZMod 5 → ℝ} (h01 : z 0 < z 1) (h32 : z 3 < z 2) (h40 : z 4 < z 0)
+private theorem ruWt {z : ZMod 5 → ℝ} (h01 : z 0 < z 1) (h32 : z 3 < z 2) (h40 : z 4 < z 0)
     (h43 : z 4 < z 3) : RobUni z := by robuni5
 
 /-- Negativity of the facet `F` value at the view of Wt. -/
-lemma Wt_F_neg {q tm sp sm kk B : ℝ} (h : Hy q tm sp sm kk B) :
+private lemma Wt_F_neg {q tm sp sm kk B : ℝ} (h : Hy q tm sp sm kk B) :
     q*tm*(1-sm)*(kk - q*(1-sp)) - (1-q*tm)*(kk*(1-sm) + (1-sp)*(1-q*tm)) < 0 := by
   obtain ⟨tm0, sm0, sp0, q0, tp0, kk0, t1, r1, s1, q2, tmsm⟩ := h.pf
   have hroof := h.roof
@@ -191,7 +191,7 @@ lemma Wt_F_neg {q tm sp sm kk B : ℝ} (h : Hy q tm sp sm kk B) :
 
 set_option maxHeartbeats 800000 in
 /-- **Leaf Wt**: view `u = (p (1-sm), -(1-sm), -tp)`, tilt `(-(1-tm), 0, -1)` (`x3 - x1`). -/
-theorem leaf_Wt {q tm sp sm kk B : ℝ} (h : Hy q tm sp sm kk B) (hK : Kc q tm sp sm kk = 0)
+private theorem leaf_Wt {q tm sp sm kk B : ℝ} (h : Hy q tm sp sm kk B) (hK : Kc q tm sp sm kk = 0)
     (hG : 0 ≤ Kg sp sm kk) (hC : Cone q tm sp sm kk B = 0) :
     LeafOK q tm sp sm kk B cycWt patWt (q*tm*(1-sm)) (-(1-sm)) (-(1-q*tm)) (-(1-tm)) 0 (-1) := by
   obtain ⟨tm0, sm0, sp0, q0, tp0, kk0, t1, r1, s1, q2, tmsm⟩ := h.pf
@@ -323,7 +323,7 @@ variable {x : Fin 7 → ℝ³} (F : Frame20 x)
 passes to the corner normal form (`hp = hm q`, `kp = hm kk`, `km = hm`, `tp = 1 - q tm`, depths
 `b * zN`) and splits by the signs of `Kc`, `Kg`, `B - psi`, `Bd` and `(Kc, C1)` into the six leaves
 L6K, W, Wt, Y, X, T. -/
-theorem imc_corner (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
+private theorem imc_corner (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
     (hI : F.IMC) (hA : (F.S.hm*F.S.tp-F.S.hm+F.S.hp*F.S.tm) = 0) (hK : (F.S.km-F.S.hm) = 0) (hQ : 0 ≤ (F.S.km*(1-F.S.tm)-F.S.hm*(1-F.S.sm*F.S.tp)-F.S.hp*F.S.sm*(1-F.S.tm))) (hF : 0 ≤ (F.S.kp-F.S.hp*(1-F.S.sp))) :
     IsRupert (Finset.univ.image x) := by
   obtain ⟨b, q, kk, B, hb, hkm, hhp, hkp, htp, hH, hdep⟩ := Cor.corner_data F hI hA hK hQ hF
@@ -370,7 +370,7 @@ variable {x : Fin 7 → ℝ³} (F : Frame20 x)
 /-- **I_MC is Rupert**, modulo the corner leaf `hCorner` (`imc_corner`) and the tie leaf `hZt`
 (`imc_Zt`).  Case tree: `A < 0` (L1); `A = 0, Q < 0` (L3); `A > 0, Q < 0` (L2); `A >= 0, Q >= 0`
 is `imc_main` (L4-L12, corner, tie). -/
-theorem isRupert_IMC (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
+private theorem isRupert_IMC (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
     (hI : F.IMC) (hCorner : F.CornerStmt) (hZt : F.ZtStmt) : IsRupert (univ.image x) := by
   rcases lt_or_ge (Aq F.S) 0 with hA | hA
   · exact F.imc_L1 hx hR hI hA
@@ -383,7 +383,7 @@ theorem isRupert_IMC (hx : Function.Injective x) (hR : RealizesFaces x (sevenTyp
 /-- **The `R`-image of I_MC** (lines 279, 285 of `CaseC20Face`): the swapped equations are Rupert,
 by `isRupert_IMC` for the frame of `x ∘ rperm`, whose corner and tie leaves are the hypotheses
 `hCorner`, `hZt` for `F.rFrame`. -/
-theorem isRupert_IMC_R (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
+private theorem isRupert_IMC_R (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
     (hO : (-F.S.sm*F.S.sp*F.S.tp + F.S.sm*F.S.tp + F.S.sp*F.S.tp - F.S.tp) * F.a12 +
       (F.S.hp*F.S.km*F.S.sp - F.S.hp*F.S.km + F.S.km*F.S.kp) * F.gg = 0)
     (hL : (F.S.sm*F.S.sp - F.S.sm - F.S.sp + 1) * (F.a22 - F.a12) +

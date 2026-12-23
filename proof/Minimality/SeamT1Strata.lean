@@ -29,7 +29,7 @@ open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Min
   Minimality.SeamT1NegS Minimality.T24.SeamCarve Minimality.T24.Corner Minimality.T24.Stmt
   Minimality.MidG0SeamT1 Minimality.MidG0SeamT1B Minimality.SeamT1Wire
 
-theorem isRupert_seam_t1_s_one {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem isRupert_seam_t1_s_one {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hs1 : s = 1) (ht : t = 1) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hg : gdet x = 0) : IsRupert (Finset.univ.image x) := by
   subst hs1 ht
@@ -60,21 +60,21 @@ theorem seamT1SOne_proof : SeamT1SOne := by
 section ids
 variable {x : Fin 7 → ℝ³} {B A s t : ℝ}
 
-theorem lit43_I1 (C : Coord x B A s t) (ht : t = 1) :
+private theorem lit43_I1 (C : Coord x B A s t) (ht : t = 1) :
     det3 (x 6 - x 3) (x 2 - x 5) (x 2 - x 3) = Dv x * (s * A) := by
   subst ht
   rw [det_vb C 6 3 2 5 2 3 (by decide) (by decide) (by decide) (by decide) (by decide)
     (by decide)]
   congr 1; simp [cfx]
 
-theorem litJb_I2 (C : Coord x B A s t) (ht : t = 1) :
+private theorem litJb_I2 (C : Coord x B A s t) (ht : t = 1) :
     det3 (x 2 - x 6) (x 4 - x 0) (x 2 - x 3) = Dv x * (-A) := by
   subst ht
   rw [det_vb C 2 6 4 0 2 3 (by decide) (by decide) (by decide) (by decide) (by decide)
     (by decide)]
   congr 1; simp [cfx]
 
-theorem litJc_I3 (C : Coord x B A s t) (ht : t = 1) :
+private theorem litJc_I3 (C : Coord x B A s t) (ht : t = 1) :
     det3 (x 4 - x 0) (x 6 - x 2) (x 2 - x 3) = Dv x * (-A) := by
   subst ht
   rw [det_vb C 4 0 6 2 2 3 (by decide) (by decide) (by decide) (by decide) (by decide)
@@ -85,20 +85,20 @@ end ids
 
 /-! ### wedge and tie facings -/
 
-theorem wedge38 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
+private theorem wedge38 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     ∀ t ∈ ({3, 8} : Finset (Fin 9)), ⟪F.N t, x 2 - x 3⟫ < 0 := by
   intro t ht
   simp only [Finset.mem_insert, Finset.mem_singleton] at ht
   rcases ht with rfl | rfl <;> exact face_down_of_mem F (by decide) (by decide)
 
-theorem zd43 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
+private theorem zd43 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     ∀ t ∈ ({3, 8} : Finset (Fin 9)), ⟪F.N t, x 4 - x 3⟫ = 0 := by
   intro t ht
   simp only [Finset.mem_insert, Finset.mem_singleton] at ht
   rcases ht with rfl | rfl <;>
   · rw [F.inner_sub, F.zero _ 4 (by decide), F.zero _ 3 (by decide)]; simp
 
-theorem zd34 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
+private theorem zd34 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     ∀ t ∈ ({3, 8} : Finset (Fin 9)), ⟪F.N t, x 3 - x 4⟫ = 0 := by
   intro t ht
   simp only [Finset.mem_insert, Finset.mem_singleton] at ht
@@ -107,7 +107,7 @@ theorem zd34 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
 
 /-! ### FO parallel-pair literals -/
 
-theorem ppJbFO {x : Fin 7 → ℝ³} {d : ℝ³} (g0 : 0 < det3 (x 2 - x 6) (x 0 - x 6) (x 4 - x 3))
+private theorem ppJbFO {x : Fin 7 → ℝ³} {d : ℝ³} (g0 : 0 < det3 (x 2 - x 6) (x 0 - x 6) (x 4 - x 3))
     (g1 : det3 (x 2 - x 6) (x 4 - x 0) (x 4 - x 3) ≤ 0)
     (g2 : det3 (x 2 - x 6) (x 4 - x 0) (x 4 - x 3) = 0 →
       det3 (x 2 - x 6) (x 4 - x 0) d * det3 (x 2 - x 6) (x 0 - x 6) (x 4 - x 3) < 0) :
@@ -128,7 +128,7 @@ theorem ppJbFO {x : Fin 7 → ℝ³} {d : ℝ³} (g0 : 0 < det3 (x 2 - x 6) (x 0
     change det3 (x 2 - x 6) (x 2 - x 0) (x 4 - x 3) * det3 (x 2 - x 6) (x 0 - x 6) (x 4 - x 3) < 0
     rw [detB]; nlinarith
 
-theorem ppJcFO {x : Fin 7 → ℝ³} {d : ℝ³} (g0 : 0 < det3 (x 4 - x 0) (x 2 - x 0) (x 4 - x 3))
+private theorem ppJcFO {x : Fin 7 → ℝ³} {d : ℝ³} (g0 : 0 < det3 (x 4 - x 0) (x 2 - x 0) (x 4 - x 3))
     (g1 : det3 (x 4 - x 0) (x 6 - x 2) (x 4 - x 3) ≤ 0)
     (g2 : det3 (x 4 - x 0) (x 6 - x 2) (x 4 - x 3) = 0 →
       det3 (x 4 - x 0) (x 6 - x 2) d * det3 (x 4 - x 0) (x 2 - x 0) (x 4 - x 3) < 0) :
@@ -149,7 +149,7 @@ theorem ppJcFO {x : Fin 7 → ℝ³} {d : ℝ³} (g0 : 0 < det3 (x 4 - x 0) (x 2
       exact ⟨h, g2 h⟩
   · exact absurd rfl hj
 
-theorem pp43FO {x : Fin 7 → ℝ³} (g0 : det3 (x 6 - x 3) (x 5 - x 3) (x 3 - x 4) < 0)
+private theorem pp43FO {x : Fin 7 → ℝ³} (g0 : det3 (x 6 - x 3) (x 5 - x 3) (x 3 - x 4) < 0)
     (g1 : 0 ≤ det3 (x 6 - x 3) (x 2 - x 5) (x 3 - x 4))
     (g2 : 0 < det3 (x 6 - x 3) (x 2 - x 5) (x 2 - x 3)) :
     ParPairFO (fun i => x (I43.c i)) (x 3 - x 4) (x 2 - x 3) I43.a I43.b := by
@@ -175,7 +175,7 @@ theorem pp43FO {x : Fin 7 → ℝ³} (g0 : det3 (x 6 - x 3) (x 5 - x 3) (x 3 - x
 
 /-! ### (c) `s < 1`, `B ≤ A`, `1 - A - sB ≤ 0` -/
 
-theorem core_lt_AgeB {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs1 : s < 1)
+private theorem core_lt_AgeB {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs1 : s < 1)
     (hs0 : 0 < s) (ht : t = 1) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hg : gdet x = 0) (hD : 0 < Delta x) (R : Rows x)
     (hκ : ∀ B A : ℝ, Coord x B A s t → 1 - A - s * B ≤ 0)
@@ -238,7 +238,7 @@ theorem core_lt_AgeB {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} 
         rw [litJc_I3 C ht, litJc0 C ht]
         nlinarith [mul_pos (mul_pos hDv hDv) (mul_pos hA0 hA0)]
 
-theorem core_lt_AltB' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs1 : s < 1)
+private theorem core_lt_AltB' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs1 : s < 1)
     (hs0 : 0 < s) (ht : t = 1) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hg : gdet x = 0) (hD : 0 < Delta x) (R : Rows x)
     (hκ : ∀ B A : ℝ, Coord x B A s t → 1 - A - s * B ≤ 0)
@@ -279,7 +279,7 @@ theorem core_lt_AltB' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
 
 /-! ### (b) `s > 1`, `1 - A - sB ≤ 0` -/
 
-theorem core_gt' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs1 : 1 < s) (ht : t = 1)
+private theorem core_gt' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs1 : 1 < s) (ht : t = 1)
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hg : gdet x = 0) (hD : 0 < Delta x)
     (R : Rows x) (h43 : ⟪x 4, x 0 - x 6⟫ ≤ ⟪x 3, x 0 - x 6⟫)
     (hκ : ∀ B A : ℝ, Coord x B A s t → 1 - A - s * B ≤ 0)
@@ -337,7 +337,7 @@ theorem core_gt' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs1
 
 /-! ### wrappers (both orientations) -/
 
-theorem isRupert_seam_t1_s_gt_one' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem isRupert_seam_t1_s_gt_one' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hs1 : 1 < s) (ht : t = 1) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hg : gdet x = 0)
     (h5 : ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫)
@@ -367,7 +367,7 @@ theorem isRupert_seam_t1_s_gt_one' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x
     · rw [hY]; exact hS
   · exact core_gt' F hs1 ht hx3 hg hpos R h43 hκ hS
 
-theorem isRupert_seam_t1_s_lt_one_AgeB {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem isRupert_seam_t1_s_lt_one_AgeB {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hs0 : 0 < s) (hs1 : s < 1) (ht : t = 1)
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hg : gdet x = 0)
     (h5 : ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫)
@@ -404,7 +404,7 @@ theorem isRupert_seam_t1_s_lt_one_AgeB {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S
     · rw [hY]; exact hap
   · exact core_lt_AgeB F hs1 hs0 ht hx3 hg hpos R hκ hAB hcr hap
 
-theorem isRupert_seam_t1_s_lt_one_AltB'' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem isRupert_seam_t1_s_lt_one_AltB'' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hs0 : 0 < s) (hs1 : s < 1) (ht : t = 1)
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hg : gdet x = 0)
     (h5 : ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫)

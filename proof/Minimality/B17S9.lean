@@ -35,30 +35,30 @@ variable {x : Fin 7 → ℝ³}
 /-! ## 0. order-reasoning tools -/
 
 /-- RobUni of the rim function relative to `x 0`. -/
-theorem robUni_rel {k : ℕ} (c : ZMod k → Fin 7) (w : ℝ³) {v : ZMod k → ℝ}
+private theorem robUni_rel {k : ℕ} (c : ZMod k → Fin 7) (w : ℝ³) {v : ZMod k → ℝ}
     (hv : ∀ i, v i = ⟪x (c i), w⟫ - ⟪x 0, w⟫) (h : RobUni v) : RobUni (fun i => ⟪x (c i), w⟫) := by
   intro B b c' d hb h1 h2 h3 ⟨e1, e2, e3, e4⟩
   apply h B b c' d hb h1 h2 h3
   simp only [hv]
   refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith
 
-theorem cases4 (i : ZMod 4) : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 := by revert i; decide
-theorem cases5 (i : ZMod 5) : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 := by revert i; decide
+private theorem cases4 (i : ZMod 4) : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 := by revert i; decide
+private theorem cases5 (i : ZMod 5) : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 := by revert i; decide
 
-theorem key_mmShort (w : ℝ³) (i : ZMod 4) :
+private theorem key_mmShort (w : ℝ³) (i : ZMod 4) :
     ![⟪x 2 - x 0, w⟫, ⟪x 5 - x 0, w⟫, ⟪x 3 - x 0, w⟫, ⟪x 6 - x 0, w⟫] i = ⟪x (mmShort i), w⟫ - ⟪x 0, w⟫ := by
   rcases cases4 i with rfl | rfl | rfl | rfl <;> simp [mmShort, inner_sub_left]
 
-theorem key_ppShort (w : ℝ³) (i : ZMod 4) :
+private theorem key_ppShort (w : ℝ³) (i : ZMod 4) :
     ![0, ⟪x 2 - x 0, w⟫, ⟪x 6 - x 0, w⟫, ⟪x 4 - x 0, w⟫] i = ⟪x (ppShort i), w⟫ - ⟪x 0, w⟫ := by
   rcases cases4 i with rfl | rfl | rfl | rfl <;> simp [ppShort, inner_sub_left]
 
-theorem key_mmLong (w : ℝ³) (i : ZMod 5) :
+private theorem key_mmLong (w : ℝ³) (i : ZMod 5) :
     ![⟪x 2 - x 0, w⟫, ⟪x 5 - x 0, w⟫, ⟪x 3 - x 0, w⟫, ⟪x 4 - x 0, w⟫, ⟪x 6 - x 0, w⟫] i =
       ⟪x (mmLong i), w⟫ - ⟪x 0, w⟫ := by
   rcases cases5 i with rfl | rfl | rfl | rfl | rfl <;> simp [mmLong, inner_sub_left]
 
-theorem key_ppLong (w : ℝ³) (i : ZMod 5) :
+private theorem key_ppLong (w : ℝ³) (i : ZMod 5) :
     ![0, ⟪x 2 - x 0, w⟫, ⟪x 6 - x 0, w⟫, ⟪x 3 - x 0, w⟫, ⟪x 4 - x 0, w⟫] i =
       ⟪x (ppLong i), w⟫ - ⟪x 0, w⟫ := by
   rcases cases5 i with rfl | rfl | rfl | rfl | rfl <;> simp [ppLong, inner_sub_left]
@@ -310,7 +310,7 @@ theorem f5_sectorB_lexAny (F : S0xFac 9 s0x_S24 x)
   · rw [inner_neg_right, inner_neg_right, neg_neg, neg_neg]; exact h8
 
 /-- **Sector B'** (`s < 1`): tilts `-F4`, `-E`, rim `0-2-6-4`, up `2,3,6,7,8`, down `0,1,4,5`. -/
-theorem f5_sectorB'_lexAny (F : S0xFac 9 s0x_S24 x)
+private theorem f5_sectorB'_lexAny (F : S0xFac 9 s0x_S24 x)
     (h5 : ⟪F.N 5, x 5 - x 0⟫ < 0) (h7 : 0 < ⟪F.N 7, x 5 - x 0⟫)
     (h8 : LexPos3 ⟪F.N 8, x 5 - x 0⟫ (-⟪F.N 8, x 4 - x 0⟫) (-⟪F.N 8, x 2 - x 0⟫))
     (hrob : RobUni (fun i : ZMod 4 => ![0, ⟪x 2 - x 0, x 5 - x 0⟫, ⟪x 6 - x 0, x 5 - x 0⟫,

@@ -27,7 +27,7 @@ namespace Minimality.T24.OSpec
 variable {x : Fin 7 → ℝ³}
 
 /-- **2A.** `b1` and the corner tie `ResB2T` give `T234BrL F`. -/
-theorem sp2_b2t_brL (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : ResB2T x s) (ht : 0 < t)
+private theorem sp2_b2t_brL (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : ResB2T x s) (ht : 0 < t)
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hb1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0) : T234BrL F :=
   t234BrL_of_resB2T F h ht hd hb1
@@ -44,7 +44,7 @@ theorem sp2_kOm_pi24 (x : Fin 7 → ℝ³) : kOm (x ∘ Sym.pi24) = - kOm x := b
   ring
 
 /-- The mirror carries the corner tie `T-C2` to `T-B2` (swapping the roles of `s` and `t`). -/
-theorem sp2_resC2T_mirror {t : ℝ} (h : ResC2T x t) : ResB2T (x ∘ Sym.pi24) t := by
+private theorem sp2_resC2T_mirror {t : ℝ} (h : ResC2T x t) : ResB2T (x ∘ Sym.pi24) t := by
   obtain ⟨hk, ht, hm, hl, hT⟩ := h
   refine ⟨?_, ht, ?_, ?_, ?_⟩
   · rw [sp2_kOm_pi24]; linarith
@@ -79,7 +79,7 @@ theorem sp2_c2t_empty {F : S0xFac 9 s0x_S24 x} (hR : Q45ResWAll12 F) {s t : ℝ}
   exact hR.2.2.2.2.1.2.2.1 (sp2_b2t_brL (Sym.sym24 F) (sp2_resC2T_mirror h) hs hd' hb1)
 
 /-- The two decomposition coefficients of `x 3 - x 0` in `e4, e5` are unique (facet `046` kills `e4`, not `e5`). -/
-theorem sp2_dec_unique (F : S0xFac 9 s0x_S24 x) {s t s' t' : ℝ}
+private theorem sp2_dec_unique (F : S0xFac 9 s0x_S24 x) {s t s' t' : ℝ}
     (h : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (h' : x 3 - x 0 = s' • (x 4 - x 0) + t' • (x 5 - x 0)) : s = s' ∧ t = t' := by
   have e : (s - s') • (x 4 - x 0) + (t - t') • (x 5 - x 0) = 0 := by
@@ -104,7 +104,7 @@ theorem sp2_dec_unique (F : S0xFac 9 s0x_S24 x) {s t s' t' : ℝ}
 
 /-- **2B.** On `s = 1` with the tie `TieBs1`, `Q45ResWR33` (`E26M28Res1`) and `Q45ResWR34` (`Bs1Res3`) contradict if
 `1 < a5`. -/
-theorem sp2_bs1_not_gt {F : S0xFac 9 s0x_S24 x} (h33 : Q45ResWR33 F) (h34 : Q45ResWR34 F) {s t : ℝ}
+private theorem sp2_bs1_not_gt {F : S0xFac 9 s0x_S24 x} (h33 : Q45ResWR33 F) (h34 : Q45ResWR34 F) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : s = 1) (hT : Q45TieLocusBs1 x) :
     ¬ 1 < oblX0 x 5 := by
   intro ha
@@ -125,7 +125,7 @@ theorem sp2_bs1_wall {F : S0xFac 9 s0x_S24 x} (hR : Q45ResWAll12 F) {s t : ℝ}
   exact ⟨e5, fun h4 => hR.1 h4 e5⟩
 
 /-- **2B mirror.** `t = 1` with `Q45TieLocusCt1`: contradiction if `1 < a4`. -/
-theorem sp2_ct1_not_gt {F : S0xFac 9 s0x_S24 x} (h33 : Q45ResWR33 F) (h34 : Q45ResWR34 F) {s t : ℝ}
+private theorem sp2_ct1_not_gt {F : S0xFac 9 s0x_S24 x} (h33 : Q45ResWR33 F) (h34 : Q45ResWR34 F) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : t = 1) (hT : Q45TieLocusCt1 x) :
     ¬ 1 < oblX0 x 4 := by
   intro ha

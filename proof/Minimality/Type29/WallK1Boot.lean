@@ -18,7 +18,7 @@ namespace Minimality.H29.WallK1Wrap
 
 /-- Derives `(29)` from `(28)` (`A198` §2b): minimizes over `b1 ∈ [0, Δ]` by log-concavity,
     rules out `b1 = Δ`, and weakens `Δ → 1` at `b1 = 0`. -/
-lemma k1_eq29_of_eq28 {ε k R Δ b1 cA cL cR : ℝ}
+private lemma k1_eq29_of_eq28 {ε k R Δ b1 cA cL cR : ℝ}
     (hε_pos : 0 < ε) (hε_lt01 : ε < (1 : ℝ) / 10) (hk : 1 ≤ k)
     (hR : 1 < R) (hΔ_pos : 0 < Δ) (hΔ_lt1 : Δ < 1)
     (hb0 : 0 ≤ b1) (hbΔ : b1 ≤ Δ)

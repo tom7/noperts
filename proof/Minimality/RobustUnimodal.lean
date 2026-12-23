@@ -147,7 +147,7 @@ theorem isRobustUnimodal_of_single_tie {k : ℕ} {z zp zm : ZMod k → ℝ} {i j
           (hpres _ _ h2).1⟩
 
 /-- Strict comparisons survive in the limit, all at once. -/
-theorem eventually_strict_order {k : ℕ} [NeZero k] {ι : Type*} {l : Filter ι}
+private theorem eventually_strict_order {k : ℕ} [NeZero k] {ι : Type*} {l : Filter ι}
     {zs : ι → ZMod k → ℝ} {z : ZMod k → ℝ}
     (hlim : ∀ i, Filter.Tendsto (fun n => zs n i) l (nhds (z i))) :
     ∀ᶠ n in l, ∀ a b, z a < z b → zs n a < zs n b := by
@@ -181,7 +181,7 @@ order, pairwise distinct). -/
 def CycBetween {k : ℕ} (i j l : ZMod k) : Prop :=
   0 < (j - i).val ∧ (j - i).val < (l - i).val
 
-theorem zmod_val_add_natCast_sub {k : ℕ} [NeZero k] (B : ZMod k) {a b : ℕ} (hab : a ≤ b)
+private theorem zmod_val_add_natCast_sub {k : ℕ} [NeZero k] (B : ZMod k) {a b : ℕ} (hab : a ≤ b)
     (hbk : b < k) : (B + (b : ZMod k) - (B + a)).val = b - a := by
   rw [show B + (b : ZMod k) - (B + a) = ((b - a : ℕ) : ZMod k) by
     rw [Nat.cast_sub hab]; ring, ZMod.val_natCast, Nat.mod_eq_of_lt (by omega)]
@@ -193,7 +193,7 @@ theorem cycBetween_of_lt {k : ℕ} [NeZero k] (B : ZMod k) {a b c : ℕ} (hab : 
   omega
 
 /-- Three distinct positions are in one of the two cyclic orders. -/
-theorem cycBetween_or {k : ℕ} [NeZero k] {i j l : ZMod k} (hij : i ≠ j) (hjl : j ≠ l)
+private theorem cycBetween_or {k : ℕ} [NeZero k] {i j l : ZMod k} (hij : i ≠ j) (hjl : j ≠ l)
     (hil : i ≠ l) : CycBetween i j l ∨ CycBetween i l j := by
   have h1 : 0 < (j - i).val := (ZMod.val_pos).mpr (sub_ne_zero.mpr hij.symm)
   have h2 : 0 < (l - i).val := (ZMod.val_pos).mpr (sub_ne_zero.mpr hil.symm)
@@ -210,7 +210,7 @@ theorem CycBetween.ne {k : ℕ} [NeZero k] {i j l : ZMod k} (h : CycBetween i j 
     fun e => by rw [e, sub_self, ZMod.val_zero] at h2; omega⟩
 
 /-- The four positions `i, j, l, n` read from `i` in cyclic order. -/
-theorem exists_offsets_of_cycBetween {k : ℕ} [NeZero k] {i j l n : ZMod k}
+private theorem exists_offsets_of_cycBetween {k : ℕ} [NeZero k] {i j l n : ZMod k}
     (h1 : CycBetween i j l) (h2 : CycBetween i l n) :
     ∃ b c d : ℕ, 0 < b ∧ b < c ∧ c < d ∧ d < k ∧ j = i + b ∧ l = i + c ∧ n = i + d :=
   ⟨(j - i).val, (l - i).val, (n - i).val, h1.1, h1.2, h2.2, ZMod.val_lt _,
@@ -252,7 +252,7 @@ theorem IsRobustUnimodal.comp {k k' : ℕ} [NeZero k] [NeZero k'] {z : ZMod k �
 
 /-- **Fan triangles of a strictly convex polygon are positive**: corners `i, i + a, i + b`
 (`0 < a < b < k`) are in counterclockwise order. -/
-theorem IsCcwPolygon.cross2_fan_pos {k : ℕ} [NeZero k] {p : ZMod k → ℝ²} (hp : IsCcwPolygon p)
+private theorem IsCcwPolygon.cross2_fan_pos {k : ℕ} [NeZero k] {p : ZMod k → ℝ²} (hp : IsCcwPolygon p)
     (i : ZMod k) {a b : ℕ} (ha : 0 < a) (hab : a < b) (hbk : b < k) :
     0 < cross2 (p (i + a) - p i) (p (i + b) - p i) := by
   have hk := hp.1

@@ -92,10 +92,10 @@ def T234ViewOK {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
 def UTD : Finset (Fin 9) := {2, 3, 6}
 def DnTD : Finset (Fin 9) := {0, 1, 4, 5, 7, 8}
 
-theorem rimTD_cyc : S0xCycUD s0x_S24 rimDB UTD DnTD := by decide
+private theorem rimTD_cyc : S0xCycUD s0x_S24 rimDB UTD DnTD := by decide
 
 /-- `x 3` is at the depth of `x 2` along `± n234`. -/
-theorem t234_tie3 {b : ℝ³} (hb : b = n234 x ∨ b = -n234 x) : ⟪x 3, b⟫ = ⟪x 2, b⟫ := by
+private theorem t234_tie3 {b : ℝ³} (hb : b = n234 x ∨ b = -n234 x) : ⟪x 3, b⟫ = ⟪x 2, b⟫ := by
   have h : ⟪x 3 - x 2, b⟫ = 0 := by
     rcases hb with rfl | rfl
     · rw [real_inner_comm]; exact inner_cross_left _ _
@@ -103,7 +103,7 @@ theorem t234_tie3 {b : ℝ³} (hb : b = n234 x ∨ b = -n234 x) : ⟪x 3, b⟫ =
   rw [inner_sub_left] at h; linarith
 
 /-- `x 4` is at the depth of `x 2` along `± n234`. -/
-theorem t234_tie4 {b : ℝ³} (hb : b = n234 x ∨ b = -n234 x) : ⟪x 4, b⟫ = ⟪x 2, b⟫ := by
+private theorem t234_tie4 {b : ℝ³} (hb : b = n234 x ∨ b = -n234 x) : ⟪x 4, b⟫ = ⟪x 2, b⟫ := by
   have h : ⟪x 4 - x 2, b⟫ = 0 := by
     rcases hb with rfl | rfl
     · rw [real_inner_comm]; exact inner_cross_right _ _
@@ -200,7 +200,7 @@ theorem t234_inner3 (a b : ℝ³) : ⟪a, b⟫ = a 0 * b 0 + a 1 * b 1 + a 2 * b
   simp only [PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial]; ring
 
 /-- `b ⊥` the plane `2 3 4`. -/
-theorem t234_perp {b : ℝ³} (hb : b = n234 x ∨ b = -n234 x) :
+private theorem t234_perp {b : ℝ³} (hb : b = n234 x ∨ b = -n234 x) :
     ⟪x 3 - x 2, b⟫ = 0 ∧ ⟪x 4 - x 2, b⟫ = 0 := by
   have h3 := t234_tie3 (x := x) hb
   have h4 := t234_tie4 (x := x) hb
@@ -208,7 +208,7 @@ theorem t234_perp {b : ℝ³} (hb : b = n234 x ∨ b = -n234 x) :
 
 /-- **The z0 letter is affine**: across the plane `2 3 4`, `x 0` and `x 5` lie on one side, `(s + t - 1) ⟪x0 - x2, b⟫ =
 t ⟪x5 - x2, b⟫` (`x 0`, `x 5` in the face `0345`, on one side of its edge line `3 4`). -/
-theorem t234_z0 {b : ℝ³} (hb : b = n234 x ∨ b = -n234 x) {s t : ℝ}
+private theorem t234_z0 {b : ℝ³} (hb : b = n234 x ∨ b = -n234 x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     (s + t - 1) * ⟪x 0 - x 2, b⟫ = t * ⟪x 5 - x 2, b⟫ := by
   obtain ⟨h3, h4⟩ := t234_perp hb
@@ -255,7 +255,7 @@ theorem t234_obl3_bc (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hd : x 3 - x 0 = s �
 the plane `2 3 4` where `x 0` lies, `x 1` lies too.  With `G_i = ⟪x i - x 1, b⟫`: `G0 P = G2 R` (`P = a3 c4 - a4 c3 >
 0`) and `P - R = c4 A3 - c3 A4 > 0` (`A = a + b - 1`; `α (c4 A3 - c3 A4) = f3(x 2) (c3 b4 - c4 b3)` from the face
 `0345`, and `c4 b3 - c3 b4 = (t / s) (c3 b5 - c5 b3) > 0` by `cross35_pos`). -/
-theorem t234_z1 (F : S0xFac 9 s0x_S24 x) {b : ℝ³} (hb : b = n234 x ∨ b = -n234 x) {s t : ℝ} (hs : 0 < s)
+private theorem t234_z1 (F : S0xFac 9 s0x_S24 x) {b : ℝ³} (hb : b = n234 x ∨ b = -n234 x) {s t : ℝ} (hs : 0 < s)
     (ht : 0 < t) (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hb1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0) (h0 : 0 < ⟪x 0 - x 2, b⟫) :
     0 < ⟪x 1 - x 2, b⟫ := by
@@ -447,7 +447,7 @@ theorem t234_derived (F : S0xFac 9 s0x_S24 x) (hB : T234Br F) :
   exact ⟨h53.1, h53.2, by linarith, by linarith⟩
 
 /-- The B2 corner tie supplies `T234Br` (`⟪x 2 - x 5, e5⟫ ≥ 0` is `¬ HlexB2` at the pair `2, 5` on the tie). -/
-theorem t234Br_of_resB2T (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : ResB2T x s) (ht : 0 < t)
+private theorem t234Br_of_resB2T (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : ResB2T x s) (ht : 0 < t)
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hb1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0) : T234Br F := by
   obtain ⟨-, hs, -, hl, htie, -⟩ := h
@@ -470,7 +470,7 @@ variable {x : Fin 7 → ℝ³}
 
 /-- Three vectors `⊥ E ≠ 0` with `N ⊥ g, a`, `⟪N, w⟫ ≠ 0`, `M ⊥ a`, `⟪M, g⟫ ≠ 0`, `a ≠ 0` cannot exist (they would be
 coplanar, so `g × a = 0`, so `g ∥ a`). -/
-theorem t234_coplanar_false (N M E g a w : ℝ³) (hNg : ⟪N, g⟫ = 0) (hNa : ⟪N, a⟫ = 0) (hNw : ⟪N, w⟫ ≠ 0)
+private theorem t234_coplanar_false (N M E g a w : ℝ³) (hNg : ⟪N, g⟫ = 0) (hNa : ⟪N, a⟫ = 0) (hNw : ⟪N, w⟫ ≠ 0)
     (hMa : ⟪M, a⟫ = 0) (hMg : ⟪M, g⟫ ≠ 0) (ha : a ≠ 0) (hE : E ≠ 0) (hEg : ⟪E, g⟫ = 0) (hEa : ⟪E, a⟫ = 0)
     (hEw : ⟪E, w⟫ = 0) : False := by
   rw [t234_inner3] at hNg hNa hNw hMa hMg hEg hEa hEw
@@ -503,7 +503,7 @@ theorem t234_coplanar_false (N M E g a w : ℝ³) (hNg : ⟪N, g⟫ = 0) (hNa : 
 /-- **`x 3` strictly above the tie plane** (B2 branch): `τ = ⟪x 5 - x 3, x 4 - x 3⟫ > 0`.  `≥` is `¬ HlexB2` at the
 pair `3, 5`; equality would put `x 2, x 3, x 5, x 6` in one plane `⊥ e34` (with the tie `h2 = h5 = h6`), impossible
 since `x 6` is off the facet `235` (`t234_coplanar_false`). -/
-theorem t234_tau_pos (F : S0xFac 9 s0x_S24 x) (htie : ⟪x 2, x 3 - x 4⟫ = ⟪x 5, x 3 - x 4⟫)
+private theorem t234_tau_pos (F : S0xFac 9 s0x_S24 x) (htie : ⟪x 2, x 3 - x 4⟫ = ⟪x 5, x 3 - x 4⟫)
     (htie6 : ⟪x 5, x 3 - x 4⟫ = ⟪x 6, x 3 - x 4⟫) (h35 : ⟪x 5, x 3 - x 4⟫ ≤ ⟪x 3, x 3 - x 4⟫) :
     0 < ⟪x 5 - x 3, x 4 - x 3⟫ := by
   have e : ⟪x 5 - x 3, x 4 - x 3⟫ = ⟪x 3, x 3 - x 4⟫ - ⟪x 5, x 3 - x 4⟫ := by
@@ -536,7 +536,7 @@ theorem t234_tau_pos (F : S0xFac 9 s0x_S24 x) (htie : ⟪x 2, x 3 - x 4⟫ = ⟪
   · rw [F.inner_sub 3 2 3, F.zero 3 3 (by decide), sub_zero]; exact (F.neg 3 2 (by decide)).ne
 
 /-- `n234 = (x 2 - x 3) × (x 4 - x 3)` up to sign. -/
-theorem n234_eq_neg (x : Fin 7 → ℝ³) : cross (x 2 - x 3) (x 4 - x 3) = -n234 x := by
+private theorem n234_eq_neg (x : Fin 7 → ℝ³) : cross (x 2 - x 3) (x 4 - x 3) = -n234 x := by
   ext i; fin_cases i <;>
     simp [n234] <;> ring
 
@@ -648,7 +648,7 @@ theorem t234_up6 (F : S0xFac 9 s0x_S24 x) (hB : T234BrJ F) : T234Up F (t234b x) 
     rw [inner_neg_right]; linarith
 
 /-- The B2 corner tie supplies `T234BrJ`. -/
-theorem t234BrJ_of_resB2T (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : ResB2T x s) (ht : 0 < t)
+private theorem t234BrJ_of_resB2T (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : ResB2T x s) (ht : 0 < t)
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hb1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0) : T234BrJ F := by
   refine ⟨t234Br_of_resB2T F h ht hd hb1, h.2.2.2.2.2, ?_⟩
@@ -675,11 +675,11 @@ theorem t234_cramer (N a E w g : ℝ³) :
   simp only [t234_inner3, cross_apply_zero, cross_apply_one, cross_apply_two]; ring
 
 /-- `⟪w, E × a⟫ = -⟪a, E × w⟫`. -/
-theorem t234_triple_swap (a E w : ℝ³) : ⟪w, cross E a⟫ = -⟪a, cross E w⟫ := by
+private theorem t234_triple_swap (a E w : ℝ³) : ⟪w, cross E a⟫ = -⟪a, cross E w⟫ := by
   simp only [t234_inner3, cross_apply_zero, cross_apply_one, cross_apply_two]; ring
 
 /-- Binet-Cauchy for two triple products sharing `E`, `g` (the Gram determinant of `(N, E, g)` against `(d, E, g)`). -/
-theorem t234_gram (N d E g : ℝ³) :
+private theorem t234_gram (N d E g : ℝ³) :
     ⟪N, cross E g⟫ * ⟪d, cross E g⟫ =
       ⟪N, d⟫ * (⟪E, E⟫ * ⟪g, g⟫ - ⟪E, g⟫ * ⟪E, g⟫) - ⟪N, E⟫ * (⟪E, d⟫ * ⟪g, g⟫ - ⟪E, g⟫ * ⟪g, d⟫) +
         ⟪N, g⟫ * (⟪E, d⟫ * ⟪g, E⟫ - ⟪E, E⟫ * ⟪g, d⟫) := by
@@ -690,7 +690,7 @@ wedge of the edge `3 4` between the faces `0345` (through `x 5`) and `346` (thro
 edge and a point of the wedge separates the two faces.  With `D = ⟪x5 - x3, E × (x6 - x3)⟫`, `E = x4 - x3`:
 `⟪x5 - x2, n⟫ f3(x6) = D f3(x2)` and `⟪x6 - x2, n⟫ f8(x5) = -D f8(x2)` (`t234_cramer` with `N3 ⊥ x5 - x3, E` and
 `N8 ⊥ x6 - x3, E`). -/
-theorem t234_z6_of (F : S0xFac 9 s0x_S24 x) {b : ℝ³} (hb : b = n234 x ∨ b = -n234 x)
+private theorem t234_z6_of (F : S0xFac 9 s0x_S24 x) {b : ℝ³} (hb : b = n234 x ∨ b = -n234 x)
     (h5 : 0 < ⟪x 5 - x 2, b⟫) : ⟪x 6 - x 2, b⟫ < 0 := by
   have hP : ∀ i : Fin 7, ⟪x i - x 2, n234 x⟫ = ⟪x i - x 3, cross (x 4 - x 3) (x 2 - x 3)⟫ := by
     intro i
@@ -751,7 +751,7 @@ theorem t234_z6 (F : S0xFac 9 s0x_S24 x) (hB : T234Br F) : ⟪x 6 - x 2, t234b x
 
 /-- A product sign decides a down letter: if `A q = K c` with `q < 0 < K` and the facet is down at the lower levels
 when edge-on at level 1, then the facet is down iff `c ≥ 0`. -/
-theorem t234_lexDn_iff {A B C q K c : ℝ} (hq : q < 0) (hK : 0 < K) (hp : A * q = K * c)
+private theorem t234_lexDn_iff {A B C q K c : ℝ} (hq : q < 0) (hK : 0 < K) (hp : A * q = K * c)
     (h0 : 0 < -B ∨ (-B = 0 ∧ 0 < -C)) : LexPos3 (-A) (-B) (-C) ↔ 0 ≤ c := by
   constructor
   · intro h
@@ -992,7 +992,7 @@ variable {x : Fin 7 → ℝ³}
 /-! ### OSPEC17 (c): `E26Cond` from inner-product signs (the dihedral signs `⟪N5, N3⟫`, `⟪N7, N3⟫` on `TBs1`) -/
 
 /-- A triple product in a frame `p q r`. -/
-theorem e26_frame_triple (p q r : ℝ³) (u0 u1 u2 v0 v1 v2 w0 w1 w2 : ℝ) :
+private theorem e26_frame_triple (p q r : ℝ³) (u0 u1 u2 v0 v1 v2 w0 w1 w2 : ℝ) :
     ⟪u0 • p + u1 • q + u2 • r, cross (v0 • p + v1 • q + v2 • r) (w0 • p + w1 • q + w2 • r)⟫ =
       (u0 * (v1 * w2 - v2 * w1) - u1 * (v0 * w2 - v2 * w0) + u2 * (v0 * w1 - v1 * w0)) * ⟪p, cross q r⟫ := by
   simp only [t234_inner3, cross_apply_zero, cross_apply_one, cross_apply_two, PiLp.add_apply, PiLp.smul_apply,
@@ -1003,7 +1003,7 @@ theorem e26_triple_cyc (a b c : ℝ³) : ⟪a, cross b c⟫ = ⟪c, cross a b⟫
   simp only [t234_inner3, cross_apply_zero, cross_apply_one, cross_apply_two]; ring
 
 /-- Antisymmetry of the triple product in its last two slots. -/
-theorem e26_triple_anti (a b c : ℝ³) : ⟪a, cross b c⟫ = -⟪a, cross c b⟫ := by
+private theorem e26_triple_anti (a b c : ℝ³) : ⟪a, cross b c⟫ = -⟪a, cross c b⟫ := by
   simp only [t234_inner3, cross_apply_zero, cross_apply_one, cross_apply_two]; ring
 
 /-- **The dihedral sign at an edge `2 6` facet against `0345` on `TBs1`** (Binet-Cauchy, three `t234_gram` and two
@@ -1108,7 +1108,7 @@ theorem e26_dihedral (F : S0xFac 9 s0x_S24 x) (N : ℝ³) (w : Fin 7) (hNd : ⟪
   linarith
 
 /-- The frame determinant as a triple product. -/
-theorem e26_det24_eq (x : Fin 7 → ℝ³) : det24 x = ⟪x 0 - x 1, cross (x 2 - x 1) (x 6 - x 1)⟫ := by
+private theorem e26_det24_eq (x : Fin 7 → ℝ³) : det24 x = ⟪x 0 - x 1, cross (x 2 - x 1) (x 6 - x 1)⟫ := by
   simp only [det24, vol3, t234_inner3, cross_apply_zero, cross_apply_one, cross_apply_two]; ring
 
 /-- **The two orientation products** (frame at `1`): `O1 O2(1) = -(c4 b5 - c5 b4) D² < 0` and `O1 O2(3) = (c4 b5 - c5
@@ -1174,7 +1174,7 @@ def E26CondI {x : Fin 7 → ℝ³} (_F : S0xFac 9 s0x_S24 x) : Prop :=
   ⟪x 1 - x 6, x 5 - x 0⟫ < 0 ∧ 0 < ⟪x 3 - x 6, x 5 - x 0⟫ ∧ ⟪x 6 - x 1, x 2 - x 6⟫ < 0 ∧
     ⟪x 2 - x 6, x 4 - x 0⟫ < 0 ∧ 0 < ⟪x 4 - x 0, x 5 - x 0⟫
 
-theorem e26Cond_of_I (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s)
+private theorem e26Cond_of_I (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s)
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hT : Q45TieLocusBs1 x) (h : E26CondI F) : E26Cond F := by
   obtain ⟨h1, h3, h61, hd4, hac⟩ := h
   have hde5 : ⟪x 2 - x 6, x 5 - x 0⟫ = 0 := by

@@ -53,7 +53,7 @@ structure A1TBase (x : Fin 7 → ℝ³) (s t : ℝ) : Prop where
   b4 : 0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5
 
 /-- Coordinates of `x 3` from the decomposition. -/
-theorem a1t_coords {s t : ℝ} (L : A1TBase x s t) :
+private theorem a1t_coords {s t : ℝ} (L : A1TBase x s t) :
     oblX0 x 3 = 1 + s * (oblX0 x 4 - 1) ∧ oblX2 x 3 = s * oblX2 x 4 + t * oblX2 x 5 ∧
       oblX6 x 3 = s * oblX6 x 4 + t * oblX6 x 5 := by
   have hD := det24_ne_of_oblX0_eq_one L.h5
@@ -76,7 +76,7 @@ theorem a1t_pos (F : S0xFac 9 s0x_S24 x) :
     T.X2_pos (v := 5) (by decide), T.X6_pos (v := 5) (by decide)⟩
 
 /-- The bracket combination `b5 c4 - b4 c5 > 0` from `B3`, `B4`. -/
-theorem a1t_K {a4 b4 c4 b5 c5 : ℝ} (hb5 : 0 < b5) (hc5 : 0 < c5) (b3 : 0 < a4 * b5 - 1 * b4)
+private theorem a1t_K {a4 b4 c4 b5 c5 : ℝ} (hb5 : 0 < b5) (hc5 : 0 < c5) (b3 : 0 < a4 * b5 - 1 * b4)
     (b4' : 0 < 1 * c4 - a4 * c5) : 0 < c4 * b5 - b4 * c5 := by
   nlinarith [mul_pos hb5 b4', mul_pos hc5 b3]
 
@@ -111,7 +111,7 @@ theorem a1t_f3 {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (L : A1TBase x s t) :
   nlinarith [mul_nonneg hc5.le (sub_nonneg.2 hh), mul_pos hb5 hp2]
 
 /-- Facet `046`: `f4 x2 < f4 x1`. -/
-theorem a1t_f4 {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (L : A1TBase x s t) :
+private theorem a1t_f4 {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (L : A1TBase x s t) :
     F.f 4 (x 2) < F.f 4 (x 1) := by
   obtain ⟨hb4, hc4, -, -⟩ := a1t_pos F
   have e4 := fac_eval F 4 4
@@ -134,7 +134,7 @@ theorem a1t_f2 {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (L : A1TBase x s t) :
   nlinarith [mul_nonneg hc5.le (sub_nonneg.2 hh), mul_pos hb5 (neg_pos.2 n1)]
 
 /-- Facet `346`: `f8 x1 < f8 x2`. -/
-theorem a1t_f8 {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (L : A1TBase x s t) :
+private theorem a1t_f8 {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (L : A1TBase x s t) :
     F.f 8 (x 1) < F.f 8 (x 2) := by
   obtain ⟨hb4, hc4, hb5, hc5⟩ := a1t_pos F
   obtain ⟨ha3, hb3, hc3⟩ := a1t_coords L
@@ -167,7 +167,7 @@ theorem a1t_f8 {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (L : A1TBase x s t) :
   linarith
 
 /-- The depth along `x1 - w` is minus the coordinate along `w - x1`. -/
-theorem a1t_depth (p q r : ℝ³) : ⟪p, q - r⟫ = ⟪q, q - r⟫ - ⟪p - q, r - q⟫ := by
+private theorem a1t_depth (p q r : ℝ³) : ⟪p, q - r⟫ = ⟪q, q - r⟫ - ⟪p - q, r - q⟫ := by
   simp only [inner_sub_left, inner_sub_right]; ring
 
 

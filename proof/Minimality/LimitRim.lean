@@ -128,7 +128,7 @@ theorem inner_eq_proj_of_perp {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R ∈ SO3) 
     exact (mul_eq_zero.mp this).resolve_left hr
   rw [inner_proj_xy_of_horizontal h2, inner_toEuclideanLin_SO3 hR]
 
-theorem tendsto_perp {ι : Type*} {l : Filter ι} {us : ι → ℝ³} {u w : ℝ³} (hu : u ≠ 0)
+private theorem tendsto_perp {ι : Type*} {l : Filter ι} {us : ι → ℝ³} {u w : ℝ³} (hu : u ≠ 0)
     (hus : Tendsto us l (𝓝 u)) (hw : ⟪w, u⟫ = 0) :
     Tendsto (fun t => w - (⟪w, us t⟫ / ⟪us t, us t⟫) • us t) l (𝓝 w) := by
   have huu : ⟪u, u⟫ ≠ 0 := (real_inner_self_pos.mpr hu).ne'
@@ -159,7 +159,7 @@ theorem suppIn_of_tendsto {k : ℕ} [NeZero k] {ι : Type*} {l : Filter ι} {us 
 
 /-! ### Cyclic order by values, and enumerations -/
 
-theorem zmod_val_sub_cases {k : ℕ} [NeZero k] (i j : ZMod k) :
+private theorem zmod_val_sub_cases {k : ℕ} [NeZero k] (i j : ZMod k) :
     (j - i).val = if i.val ≤ j.val then j.val - i.val else j.val + k - i.val := by
   split_ifs with h
   · exact ZMod.val_sub h
@@ -172,7 +172,7 @@ theorem zmod_val_sub_cases {k : ℕ} [NeZero k] (i j : ZMod k) :
 
 /-- **Cyclic order by values**: `j` lies between `i` and `l` iff the values are in one of the
 three rotations of increasing order. -/
-theorem cycBetween_iff_val {k : ℕ} [NeZero k] {i j l : ZMod k} :
+private theorem cycBetween_iff_val {k : ℕ} [NeZero k] {i j l : ZMod k} :
     CycBetween i j l ↔ (i.val < j.val ∧ j.val < l.val) ∨ (j.val < l.val ∧ l.val < i.val) ∨
       (l.val < i.val ∧ i.val < j.val) := by
   have hi := ZMod.val_lt i; have hj := ZMod.val_lt j; have hl := ZMod.val_lt l
@@ -180,7 +180,7 @@ theorem cycBetween_iff_val {k : ℕ} [NeZero k] {i j l : ZMod k} :
   rw [zmod_val_sub_cases i j, zmod_val_sub_cases i l]
   split_ifs <;> omega
 
-theorem cycBetween_of_val_mono {k k' : ℕ} [NeZero k] [NeZero k'] {σ : ZMod k' → ZMod k}
+private theorem cycBetween_of_val_mono {k k' : ℕ} [NeZero k] [NeZero k'] {σ : ZMod k' → ZMod k}
     (hσ : ∀ j j' : ZMod k', j.val < j'.val → (σ j).val < (σ j').val) {i j l : ZMod k'}
     (h : CycBetween i j l) : CycBetween (σ i) (σ j) (σ l) := by
   rw [cycBetween_iff_val] at h ⊢
@@ -190,7 +190,7 @@ theorem cycBetween_of_val_mono {k k' : ℕ} [NeZero k] [NeZero k'] {σ : ZMod k'
   · exact Or.inr (Or.inr ⟨hσ _ _ h1, hσ _ _ h2⟩)
 
 /-- A side and any third corner are in cyclic order. -/
-theorem cycBetween_add_one {k : ℕ} [NeZero k] (hk : 3 ≤ k) {a b : ZMod k} (h1 : b ≠ a)
+private theorem cycBetween_add_one {k : ℕ} [NeZero k] (hk : 3 ≤ k) {a b : ZMod k} (h1 : b ≠ a)
     (h2 : b ≠ a + 1) : CycBetween a (a + 1) b := by
   have e1 : (a + 1 - a : ZMod k) = ((1 : ℕ) : ZMod k) := by push_cast; ring
   have v1 : (a + 1 - a : ZMod k).val = 1 := by
@@ -207,7 +207,7 @@ theorem cycBetween_add_one {k : ℕ} [NeZero k] (hk : 3 ≤ k) {a b : ZMod k} (h
   omega
 
 /-- **The increasing enumeration** of a nonempty set of positions. -/
-theorem exists_enum {k : ℕ} [NeZero k] (S : Finset (ZMod k)) [NeZero S.card] :
+private theorem exists_enum {k : ℕ} [NeZero k] (S : Finset (ZMod k)) [NeZero S.card] :
     ∃ σ : ZMod S.card → ZMod k, (∀ j, σ j ∈ S) ∧ (∀ i ∈ S, ∃ j, σ j = i) ∧
       ∀ j j' : ZMod S.card, j.val < j'.val → (σ j).val < (σ j').val := by
   classical
@@ -237,7 +237,7 @@ theorem exists_enum {k : ℕ} [NeZero k] (S : Finset (ZMod k)) [NeZero S.card] :
 
 /-! ### Extreme points in the plane -/
 
-theorem eq_smul_of_cross2_eq_zero {d v : ℝ²} (hd : d ≠ 0) (h : cross2 d v = 0) :
+private theorem eq_smul_of_cross2_eq_zero {d v : ℝ²} (hd : d ≠ 0) (h : cross2 d v = 0) :
     v = (⟪v, d⟫ / ⟪d, d⟫) • d := by
   have hdd : ⟪d, d⟫ ≠ 0 := (real_inner_self_pos.mpr hd).ne'
   have hA : ⟪v, d⟫ = v 0 * d 0 + v 1 * d 1 := by
@@ -253,7 +253,7 @@ theorem eq_smul_of_cross2_eq_zero {d v : ℝ²} (hd : d ≠ 0) (h : cross2 d v =
     rw [hA, hB, div_mul_eq_mul_div, eq_div_iff hdd]; linear_combination (d 0) * h
 
 /-- **Three distinct extreme points are not collinear.** -/
-theorem cross2_ne_zero_of_extremePoints {A : Set ℝ²} {a b c : ℝ²}
+private theorem cross2_ne_zero_of_extremePoints {A : Set ℝ²} {a b c : ℝ²}
     (ha : a ∈ A.extremePoints ℝ) (hb : b ∈ A.extremePoints ℝ) (hc : c ∈ A.extremePoints ℝ)
     (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) : cross2 (b - a) (c - a) ≠ 0 := by
   intro h
@@ -292,7 +292,7 @@ theorem cross2_ne_zero_of_extremePoints {A : Set ℝ²} {a b c : ℝ²}
         field_simp; ring⟩
     exact hab this.1
 
-theorem cross2_eq_zero_of_mem_segment {e₁ e₂ z₁ z₂ z₃ : ℝ²} (h₁ : z₁ ∈ segment ℝ e₁ e₂)
+private theorem cross2_eq_zero_of_mem_segment {e₁ e₂ z₁ z₂ z₃ : ℝ²} (h₁ : z₁ ∈ segment ℝ e₁ e₂)
     (h₂ : z₂ ∈ segment ℝ e₁ e₂) (h₃ : z₃ ∈ segment ℝ e₁ e₂) : cross2 (z₂ - z₁) (z₃ - z₁) = 0 := by
   rw [segment_eq_image'] at h₁ h₂ h₃
   obtain ⟨t₁, -, rfl⟩ := h₁
@@ -301,7 +301,7 @@ theorem cross2_eq_zero_of_mem_segment {e₁ e₂ z₁ z₂ z₃ : ℝ²} (h₁ :
   simp only [cross2, PiLp.sub_apply, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
   ring
 
-theorem exists_pair_of_card_le_two {α : Type*} [DecidableEq α] [Inhabited α] (S : Finset α)
+private theorem exists_pair_of_card_le_two {α : Type*} [DecidableEq α] [Inhabited α] (S : Finset α)
     (h : S.card ≤ 2) : ∃ a b, ∀ x ∈ S, x = a ∨ x = b := by
   interval_cases hS : S.card
   · exact ⟨default, default, fun x hx => absurd hx (by rw [card_eq_zero.mp hS]; simp)⟩
@@ -413,7 +413,7 @@ theorem IsCcwPolygon.mem_side_of_mem_convexHull {k : ℕ} [NeZero k] {q : ZMod k
     nlinarith
 
 /-- A vector with zero screen projection is a multiple of the view. -/
-theorem eq_smul_of_proj_rot_eq_zero {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R ∈ SO3) {u : ℝ³}
+private theorem eq_smul_of_proj_rot_eq_zero {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R ∈ SO3) {u : ℝ³}
     {r : ℝ} (hr : r ≠ 0) (hRu : R.toEuclideanLin u = r • ez) {v : ℝ³}
     (hv : proj_xy (R.toEuclideanLin v) = 0) : v = ((R.toEuclideanLin v) 2 / r) • u := by
   apply (so3Isometry hR).injective
@@ -424,11 +424,11 @@ theorem eq_smul_of_proj_rot_eq_zero {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R ∈
   simp only [proj_xy] at h0 h1
   ext i; fin_cases i <;> simp_all [ez]
 
-theorem inner_rot_eq_cross2 (d e : ℝ²) : ⟪!₂[-(d 1), d 0], e⟫ = cross2 d e := by
+private theorem inner_rot_eq_cross2 (d e : ℝ²) : ⟪!₂[-(d 1), d 0], e⟫ = cross2 d e := by
   simp [PiLp.inner_apply, Fin.sum_univ_two, cross2]; ring
 
 /-- **A screen functional lifts** to a functional orthogonal to the view. -/
-theorem exists_lift_screen {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R ∈ SO3) {u : ℝ³} {r : ℝ}
+private theorem exists_lift_screen {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R ∈ SO3) {u : ℝ³} {r : ℝ}
     (hRu : R.toEuclideanLin u = r • ez) (ν : ℝ²) :
     ∃ w : ℝ³, (∀ v, ⟪w, v⟫ = ⟪ν, proj_xy (R.toEuclideanLin v)⟫) ∧ ⟪w, u⟫ = 0 ∧
       (ν ≠ 0 → w ≠ 0) := by
@@ -495,7 +495,7 @@ theorem RimGeomG.cyc_all {n k : ℕ} [NeZero k] {x : Fin n → ℝ³} {u : ℝ³
 
 /-- The screen frame at a view `u` with a weakly convex labelled rim: the projected labels turn
 weakly left, their hull contains every projected point, and they are not on one line. -/
-theorem exists_screen_frame {n : ℕ} (x : Fin n → ℝ³)
+private theorem exists_screen_frame {n : ℕ} (x : Fin n → ℝ³)
     (hsp : ∃ i j l m : Fin n, det3 (x j - x i) (x l - x i) (x m - x i) ≠ 0)
     {k : ℕ} [NeZero k] (lab : ZMod k → Fin n) {u : ℝ³} (hu : u ≠ 0)
     (hW : ∀ a b c, CycBetween a b c → 0 ≤ det3 (x (lab b) - x (lab a)) (x (lab c) - x (lab a)) u)

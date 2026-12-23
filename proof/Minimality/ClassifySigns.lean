@@ -139,7 +139,7 @@ abbrev PSig := Fin 35 → Option SignType
 def Ext (P : PSig) (σ : Fin 35 → SignType) : Prop := ∀ i s, P i = some s → σ i = s
 
 /-- Extending by the value of `σ` at `v`. -/
-theorem Ext.update {P : PSig} {σ : Fin 35 → SignType} (h : Ext P σ) (v : Fin 35) :
+private theorem Ext.update {P : PSig} {σ : Fin 35 → SignType} (h : Ext P σ) (v : Fin 35) :
     Ext (Function.update P v (some (σ v))) σ := by
   intro i s hi
   by_cases hiv : i = v
@@ -161,7 +161,7 @@ def dfd (P : PSig) (a b c d : Fin 7) : Bool := (psg P a b c d).isSome
 def pv (P : PSig) (a b c d : Fin 7) : SignType := (psg P a b c d).getD .zero
 
 /-- A decided sign of a partial vector is the sign of every extension. -/
-theorem fsg_of_dfd {P : PSig} {σ : Fin 35 → SignType} (h : Ext P σ) {a b c d : Fin 7}
+private theorem fsg_of_dfd {P : PSig} {σ : Fin 35 → SignType} (h : Ext P σ) {a b c d : Fin 7}
     (hd : dfd P a b c d = true) : fsg σ a b c d = pv P a b c d := by
   unfold dfd at hd
   unfold pv fsg
@@ -269,7 +269,7 @@ def slt : SignType → SignType → Bool
   | .zero, .pos => true
   | _, _ => false
 
-theorem slt_iff (a b : SignType) : slt a b = true ↔ a < b := by
+private theorem slt_iff (a b : SignType) : slt a b = true ↔ a < b := by
   cases a <;> cases b <;> decide
 
 /-- The sign of `act σ h i` is decided by `P`. -/
@@ -343,7 +343,7 @@ def check : Cert → PSig → Bool
 
 /-! ### Soundness -/
 
-theorem injB_spec {h : Fin 7 → Fin 7} (hb : injB h = true) : Function.Injective h := by
+private theorem injB_spec {h : Fin 7 → Fin 7} (hb : injB h = true) : Function.Injective h := by
   intro i j hij
   simp only [injB, List.all_eq_true, List.mem_finRange, true_implies, Bool.or_eq_true,
     bne_iff_ne, ne_eq, beq_iff_eq] at hb
@@ -351,14 +351,14 @@ theorem injB_spec {h : Fin 7 → Fin 7} (hb : injB h = true) : Function.Injectiv
   · exact absurd hij h1
   · exact h1
 
-theorem qpresB_spec {h : Fin 7 → Fin 7} (hb : qpresB h = true) (i : Fin 7) :
+private theorem qpresB_spec {h : Fin 7 → Fin 7} (hb : qpresB h = true) (i : Fin 7) :
     (h i).val < 4 ↔ i.val < 4 := by
   simp only [qpresB, List.all_eq_true, List.mem_finRange, true_implies, beq_iff_eq,
     decide_eq_decide] at hb
   exact hb i
 
 /-- A decided lexicographic comparison holds for every extension. -/
-theorem symLess_sound {P : PSig} {σ : Fin 35 → SignType} (hE : Ext P σ) (h : Fin 7 → Fin 7) :
+private theorem symLess_sound {P : PSig} {σ : Fin 35 → SignType} (hE : Ext P σ) (h : Fin 7 → Fin 7) :
     ∀ l, symLess P h l = true → List.Lex (· < ·) (l.map (act σ h)) (l.map σ)
   | [], hl => by simp [symLess] at hl
   | v :: vs, hl => by
@@ -377,7 +377,7 @@ theorem symLess_sound {P : PSig} {σ : Fin 35 → SignType} (hE : Ext P σ) (h :
     · rw [hact, hσ, heq]
       exact List.Lex.cons (symLess_sound hE h vs hrest)
 
-theorem faceT_sound {P : PSig} {σ : Fin 35 → SignType} (hE : Ext P σ) {g : List (Fin 7)}
+private theorem faceT_sound {P : PSig} {σ : Fin 35 → SignType} (hE : Ext P σ) {g : List (Fin 7)}
     {t0 t1 t2 : Fin 7} (hb : faceT P g t0 t1 t2 = true) :
     ∃ s : SignType, s ≠ .zero ∧
       ∀ j, (j ∈ g → fsg σ t0 t1 t2 j = .zero) ∧ (j ∉ g → fsg σ t0 t1 t2 j = s) := by
@@ -401,7 +401,7 @@ theorem faceT_sound {P : PSig} {σ : Fin 35 → SignType} (hE : Ext P σ) {g : L
   · exact ⟨.pos, by decide, key _ hb⟩
   · exact ⟨.neg, by decide, key _ hb⟩
 
-theorem faceB_sound {P : PSig} {σ : Fin 35 → SignType} (hE : Ext P σ) {g : List (Fin 7)}
+private theorem faceB_sound {P : PSig} {σ : Fin 35 → SignType} (hE : Ext P σ) {g : List (Fin 7)}
     (hb : faceB P g = true) : FaceF σ g := by
   simp only [faceB, List.any_eq_true] at hb
   obtain ⟨t, ht, hb⟩ := hb

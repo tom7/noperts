@@ -70,7 +70,7 @@ theorem inner_N1_e4_neg : ⟪F.N 1, e4 x⟫ < 0 := by
 
 /-- Normal 2 inner `e5` is zero: `⟪F.N 2, e5 x⟫ = 0`.
 Corner-frame meaning: facet 2 is `025`, which contains the edge `0 -> 5` (`e5`). -/
-theorem inner_N2_e5_eq_zero : ⟪F.N 2, e5 x⟫ = 0 := by
+private theorem inner_N2_e5_eq_zero : ⟪F.N 2, e5 x⟫ = 0 := by
   dsimp [e5]
   have := (F.hN 2 (x 5) (x 0)).symm
   rw [F.zero 2 5 (by decide), F.zero 2 0 (by decide), sub_self] at this
@@ -87,7 +87,7 @@ theorem inner_N2_e4_neg : ⟪F.N 2, e4 x⟫ < 0 := by
 
 /-- Normal 3 inner `e4` is zero: `⟪F.N 3, e4 x⟫ = 0`.
 Corner-frame meaning: facet 3 is `0345`, which contains `e4`. -/
-theorem inner_N3_e4_eq_zero : ⟪F.N 3, e4 x⟫ = 0 := by
+private theorem inner_N3_e4_eq_zero : ⟪F.N 3, e4 x⟫ = 0 := by
   dsimp [e4]
   have := (F.hN 3 (x 4) (x 0)).symm
   rw [F.zero 3 4 (by decide), F.zero 3 0 (by decide), sub_self] at this
@@ -95,7 +95,7 @@ theorem inner_N3_e4_eq_zero : ⟪F.N 3, e4 x⟫ = 0 := by
 
 /-- Normal 3 inner `e5` is zero: `⟪F.N 3, e5 x⟫ = 0`.
 Corner-frame meaning: facet 3 is `0345`, which contains `e5`. -/
-theorem inner_N3_e5_eq_zero : ⟪F.N 3, e5 x⟫ = 0 := by
+private theorem inner_N3_e5_eq_zero : ⟪F.N 3, e5 x⟫ = 0 := by
   dsimp [e5]
   have := (F.hN 3 (x 5) (x 0)).symm
   rw [F.zero 3 5 (by decide), F.zero 3 0 (by decide), sub_self] at this
@@ -103,7 +103,7 @@ theorem inner_N3_e5_eq_zero : ⟪F.N 3, e5 x⟫ = 0 := by
 
 /-- Normal 4 inner `e4` is zero: `⟪F.N 4, e4 x⟫ = 0`.
 Corner-frame meaning: facet 4 is `046`, which contains `e4`. -/
-theorem inner_N4_e4_eq_zero : ⟪F.N 4, e4 x⟫ = 0 := by
+private theorem inner_N4_e4_eq_zero : ⟪F.N 4, e4 x⟫ = 0 := by
   dsimp [e4]
   have := (F.hN 4 (x 4) (x 0)).symm
   rw [F.zero 4 4 (by decide), F.zero 4 0 (by decide), sub_self] at this
@@ -130,7 +130,7 @@ theorem inner_N6_e5_pos : 0 < ⟪F.N 6, e5 x⟫ := by
 
 /-- Normal 6 coefficient relation: `s * ⟪F.N 6, e4 x⟫ = (1 - t) * ⟪F.N 6, e5 x⟫`.
 Corner-frame meaning: follows from `x 3 - x 0 = s • e4 + t • e5` and vertices 3, 5 on facet 6. -/
-theorem inner_N6_e4_eq (s t : ℝ) (hdecomp : x 3 - x 0 = s • e4 x + t • e5 x) :
+private theorem inner_N6_e4_eq (s t : ℝ) (hdecomp : x 3 - x 0 = s • e4 x + t • e5 x) :
     s * ⟪F.N 6, e4 x⟫ = (1 - t) * ⟪F.N 6, e5 x⟫ := by
   have h3 : ⟪F.N 6, x 3 - x 0⟫ = ⟪F.N 6, e5 x⟫ := by
     dsimp [e5]
@@ -155,7 +155,7 @@ theorem inner_N8_e4_pos : 0 < ⟪F.N 8, e4 x⟫ := by
 
 /-- Normal 8 coefficient relation: `t * ⟪F.N 8, e5 x⟫ = (1 - s) * ⟪F.N 8, e4 x⟫`.
 Corner-frame meaning: follows from `x 3 - x 0 = s • e4 + t • e5` and vertices 3, 4 on facet 8. -/
-theorem inner_N8_e5_eq (s t : ℝ) (hdecomp : x 3 - x 0 = s • e4 x + t • e5 x) :
+private theorem inner_N8_e5_eq (s t : ℝ) (hdecomp : x 3 - x 0 = s • e4 x + t • e5 x) :
     t * ⟪F.N 8, e5 x⟫ = (1 - s) * ⟪F.N 8, e4 x⟫ := by
   have h3 : ⟪F.N 8, x 3 - x 0⟫ = ⟪F.N 8, e4 x⟫ := by
     dsimp [e4]
@@ -243,7 +243,7 @@ theorem inner_N8_u_Pi (s t α β : ℝ) (hdecomp : x 3 - x 0 = s • e4 x + t �
     _ = (α * (1 - s) + β * t) * ⟪F.N 8, e4 x⟫ := by ring
 
 /-- Decomposition of `(s + t - 1) • u_Pi x α β` into the basis `(e35, e34)`. -/
-theorem u_Pi_in_e35_e34 (s t α β : ℝ) (hdecomp : x 3 - x 0 = s • e4 x + t • e5 x) :
+private theorem u_Pi_in_e35_e34 (s t α β : ℝ) (hdecomp : x 3 - x 0 = s • e4 x + t • e5 x) :
     (s + t - 1) • u_Pi x α β = (α * (1 - s) + β * t) • e35 x + (α * s + β * (1 - t)) • e34 x := by
   ext j
   have hd := congr_arg (fun (v : ℝ³) => v j) hdecomp
@@ -312,7 +312,7 @@ theorem cross_ne_zero_of_facet_sign {N nf : ℕ} {S : Fin nf → Finset (Fin N)}
   exact hu h0
 
 /-- Non-zero cross product from opposing signs at distinct endpoints. -/
-theorem cross_ne_zero_of_opp_endpoints {N nf : ℕ} {S : Fin nf → Finset (Fin N)} {x : Fin N → ℝ³}
+private theorem cross_ne_zero_of_opp_endpoints {N nf : ℕ} {S : Fin nf → Finset (Fin N)} {x : Fin N → ℝ³}
     (F : S0xFac nf S x) (f1 f2 : Fin nf) (p q : Fin N)
     (hp1 : p ∈ S f1) (hq1 : q ∉ S f1)
     (hp2 : p ∉ S f2) (hq2 : q ∈ S f2)
@@ -359,7 +359,7 @@ theorem cross_ne_zero_of_opp_endpoints {N nf : ℕ} {S : Fin nf → Finset (Fin 
 /-- Generalized rim convexity and interior positioning from silhouette signs
 for an arbitrary edge-on facet `tc : Fin 9` and any interior vertex `I : Fin 7`
 off all four rim facets. -/
-theorem quadRim_of_signs_gen {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {u : ℝ³}
+private theorem quadRim_of_signs_gen {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {u : ℝ³}
     (P A B Q : Fin 7)
     (t0 t0' tc t2 t2' t3 t3' : Fin 9)
     (hP0 : P ∈ s0x_S24 t0 ∧ P ∈ s0x_S24 t0')
@@ -451,7 +451,7 @@ theorem quadRim_of_signs_gen {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {u :
     · exact sign_transfer hσ03 (hσ₃ I hI3)
 
 /-- Generalized rim convexity and vertex 1 interior position from silhouette signs. -/
-theorem quadRim_of_signs {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {u : ℝ³}
+private theorem quadRim_of_signs {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {u : ℝ³}
     (P A B Q : Fin 7)
     (t0 t0' t2 t2' t3 t3' : Fin 9)
     (hP0 : P ∈ s0x_S24 t0 ∧ P ∈ s0x_S24 t0')

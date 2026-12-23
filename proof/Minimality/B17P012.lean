@@ -56,7 +56,7 @@ theorem np_alg (a8 b8 c8 a b c p q r w μ : ℝ) (hp : 0 < p) (hr : 1 < r) (ha :
   nlinarith [i1, i2, K]
 
 /-- feasibility of the tilt for `n8 = 0`: `C (b8 - a8) < c8 (A + B)`. -/
-theorem feas1 (A B C p q r a8 b8 c8 : ℝ) (hA : 0 < A) (hB : 0 < B) (hr : 1 < r) (hb8 : 0 < b8)
+private theorem feas1 (A B C p q r a8 b8 c8 : ℝ) (hA : 0 < A) (hB : 0 < B) (hr : 1 < r) (hb8 : 0 < b8)
     (hv : A * a8 + B * b8 = 0) (E3 : (r - 1) * c8 + p * a8 + q * b8 = 0)
     (K0 : 0 < p * B - q * A - (r - 1) * C) : C * (b8 - a8) < c8 * (A + B) := by
   have h2 : A * (r - 1) * c8 = b8 * (p * B - q * A) := by linear_combination A * E3 - p * hv
@@ -71,7 +71,7 @@ theorem feas1 (A B C p q r a8 b8 c8 : ℝ) (hA : 0 < A) (hB : 0 < B) (hr : 1 < r
   linarith
 
 /-- feasibility of the tilt for `n3 = n8 = 0`: `-c3 B b8 < c8 A a3`. -/
-theorem feas2 (A B p q r a8 b8 c8 a3 b3 c3 w : ℝ) (hA : 0 < A) (hB : 0 < B) (hp : 0 < p) (hr : 1 < r)
+private theorem feas2 (A B p q r a8 b8 c8 a3 b3 c3 w : ℝ) (hA : 0 < A) (hB : 0 < B) (hp : 0 < p) (hr : 1 < r)
     (hw : w * p = q + r - 1) (hD : w * A < B) (hb8 : 0 < b8) (ha3 : 0 < a3)
     (hv8 : A * a8 + B * b8 = 0) (E8 : (r - 1) * c8 + p * a8 + q * b8 = 0)
     (hv3 : A * a3 + B * b3 = 0) (E3 : (p - 1) * a3 + q * b3 + r * c3 = 0) :
@@ -99,7 +99,7 @@ theorem exists_gamma (EE C c8 d8 : ℝ) (hEE : 0 < EE) (hd : 0 < d8) (h : C * d8
   · rw [div_lt_iff₀ hEE] at g1; linarith
   · rw [lt_div_iff₀ hd] at g2; linarith
 
-theorem exists_gamma2 (EE C c8 d8 c3 e3 : ℝ) (hEE : 0 < EE) (hd : 0 < d8) (he : 0 < e3)
+private theorem exists_gamma2 (EE C c8 d8 c3 e3 : ℝ) (hEE : 0 < EE) (hd : 0 < d8) (he : 0 < e3)
     (h : C * d8 < c8 * EE) (h' : -c3 * d8 < c8 * e3) :
     ∃ γ : ℝ, C - γ * EE < 0 ∧ 0 < c8 - γ * d8 ∧ 0 < c3 + γ * e3 := by
   have h1 : C / EE < c8 / d8 := by rw [div_lt_div_iff₀ hEE hd]; linarith
@@ -114,36 +114,36 @@ theorem exists_gamma2 (EE C c8 d8 c3 e3 : ℝ) (hEE : 0 < EE) (hd : 0 < d8) (he 
 
 /-! ## 1. facet and depth helpers at `V012` -/
 
-theorem inner_V012_eq (F : S0xFac 9 s0x_S24 x) (t : Fin 9) :
+private theorem inner_V012_eq (F : S0xFac 9 s0x_S24 x) (t : Fin 9) :
     ⟪F.N t, V012 x⟫ = (Gm x 1 1 - Gm x 0 1) * (F.f t (x 0) - F.f t (x 1)) +
       (Gm x 0 0 - Gm x 0 1) * (F.f t (x 2) - F.f t (x 1)) := by
   rw [V012_eq, inner_add_right, real_inner_smul_right, real_inner_smul_right, F.inner_sub, F.inner_sub]
 
-theorem dlt_h (hM : 0 < M22_012 x) {i j : Fin 7} (h : h012 x i < h012 x j) :
+private theorem dlt_h (hM : 0 < M22_012 x) {i j : Fin 7} (h : h012 x i < h012 x j) :
     ⟪x i, V012 x⟫ < ⟪x j, V012 x⟫ := by
   have e := inner_diff_h hM.ne' i j
   rw [inner_sub_left] at e
   nlinarith [mul_pos hM (sub_pos.2 h)]
 
-theorem deq_h (hM : 0 < M22_012 x) {i j : Fin 7} (h : h012 x i = h012 x j) :
+private theorem deq_h (hM : 0 < M22_012 x) {i j : Fin 7} (h : h012 x i = h012 x j) :
     ⟪x i, V012 x⟫ = ⟪x j, V012 x⟫ := by
   have e := inner_diff_h hM.ne' i j
   rw [inner_sub_left, h, sub_self, mul_zero] at e
   linarith
 
-theorem inner_v1 (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (γ : ℝ) :
+private theorem inner_v1 (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (γ : ℝ) :
     ⟪F.N t, x 6 - x 1 - γ • (x 2 - x 0)⟫ =
       (F.f t (x 6) - F.f t (x 1)) - γ * (F.f t (x 2) - F.f t (x 0)) := by
   rw [inner_sub_right, real_inner_smul_right, F.inner_sub, F.inner_sub]
 
-theorem inner_gram_aux (e0 e1 e2 : ℝ³) (γ : ℝ) :
+private theorem inner_gram_aux (e0 e1 e2 : ℝ³) (γ : ℝ) :
     ⟪e0 - e1, e2 - γ • (e1 - e0)⟫ =
       -(⟪e1, e2⟫ - ⟪e0, e2⟫) + γ * ((⟪e1, e1⟫ - ⟪e0, e1⟫) + (⟪e0, e0⟫ - ⟪e0, e1⟫)) := by
   have c : ⟪e1, e0⟫ = ⟪e0, e1⟫ := real_inner_comm e0 e1
   simp only [inner_sub_left, inner_sub_right, real_inner_smul_right, c]
   ring
 
-theorem inner_x02_v1 (γ : ℝ) :
+private theorem inner_x02_v1 (γ : ℝ) :
     ⟪x 0 - x 2, x 6 - x 1 - γ • (x 2 - x 0)⟫ =
       -(Gm x 1 2 - Gm x 0 2) +
         γ * ((Gm x 1 1 - Gm x 0 1) + (Gm x 0 0 - Gm x 0 1)) := by
@@ -178,7 +178,7 @@ theorem closerA (F : S0xFac 9 s0x_S24 x) (h0 : ⟪F.N 0, V012 x⟫ = 0) (h5 : �
     [] trivial [] trivial (by decide +kernel)
 
 /-- `n3 = 0, n8 < 0`, and `3` below `4` or `6`: view `(V012, -E, E2)`, rim `0-2-6-3-4`. -/
-theorem closerD (F : S0xFac 9 s0x_S24 x) (h0 : ⟪F.N 0, V012 x⟫ = 0) (h4 : ⟪F.N 4, V012 x⟫ < 0)
+private theorem closerD (F : S0xFac 9 s0x_S24 x) (h0 : ⟪F.N 0, V012 x⟫ = 0) (h4 : ⟪F.N 4, V012 x⟫ < 0)
     (h5 : ⟪F.N 5, V012 x⟫ < 0) (h8 : ⟪F.N 8, V012 x⟫ < 0) (h3 : ⟪F.N 3, V012 x⟫ = 0)
     (h2 : 0 < ⟪F.N 2, V012 x⟫) (h7 : 0 < ⟪F.N 7, V012 x⟫)
     (e20 : ⟪x 2, V012 x⟫ = ⟪x 0, V012 x⟫) (l62 : ⟪x 6, V012 x⟫ < ⟪x 2, V012 x⟫)
@@ -191,7 +191,7 @@ theorem closerD (F : S0xFac 9 s0x_S24 x) (h0 : ⟪F.N 0, V012 x⟫ = 0) (h4 : �
     [] trivial [] trivial (by decide +kernel)
 
 /-- `n3 = 0, n8 > 0`: view `(V012, -E, E2)`, rim `0-2-6-4`. -/
-theorem closerE (F : S0xFac 9 s0x_S24 x) (h0 : ⟪F.N 0, V012 x⟫ = 0) (h4 : ⟪F.N 4, V012 x⟫ < 0)
+private theorem closerE (F : S0xFac 9 s0x_S24 x) (h0 : ⟪F.N 0, V012 x⟫ = 0) (h4 : ⟪F.N 4, V012 x⟫ < 0)
     (h5 : ⟪F.N 5, V012 x⟫ < 0) (h8 : 0 < ⟪F.N 8, V012 x⟫) (h3 : ⟪F.N 3, V012 x⟫ = 0)
     (h2 : 0 < ⟪F.N 2, V012 x⟫) (h7 : 0 < ⟪F.N 7, V012 x⟫)
     (e20 : ⟪x 2, V012 x⟫ = ⟪x 0, V012 x⟫) (l62 : ⟪x 6, V012 x⟫ < ⟪x 2, V012 x⟫) : Gen.LexAny F := by
@@ -216,7 +216,7 @@ theorem closerB (F : S0xFac 9 s0x_S24 x) (γ : ℝ) (h0 : ⟪F.N 0, V012 x⟫ = 
     (by decide +kernel)
 
 /-- `n3 = 0, n8 = 0`: view `(V012, E2 - γ E)`, rim `0-2-6-4`. -/
-theorem closerC (F : S0xFac 9 s0x_S24 x) (γ : ℝ) (h0 : ⟪F.N 0, V012 x⟫ = 0)
+private theorem closerC (F : S0xFac 9 s0x_S24 x) (γ : ℝ) (h0 : ⟪F.N 0, V012 x⟫ = 0)
     (h4 : ⟪F.N 4, V012 x⟫ < 0) (h5 : ⟪F.N 5, V012 x⟫ < 0) (h8 : ⟪F.N 8, V012 x⟫ = 0)
     (h3 : ⟪F.N 3, V012 x⟫ = 0) (h2 : 0 < ⟪F.N 2, V012 x⟫) (h7 : 0 < ⟪F.N 7, V012 x⟫)
     (f01 : ⟪F.N 0, x 6 - x 1 - γ • (x 2 - x 0)⟫ < 0) (f81 : 0 < ⟪F.N 8, x 6 - x 1 - γ • (x 2 - x 0)⟫)
@@ -231,7 +231,7 @@ theorem closerC (F : S0xFac 9 s0x_S24 x) (γ : ℝ) (h0 : ⟪F.N 0, V012 x⟫ = 
     (by decide +kernel)
 
 /-- `feas2` in the form used for the tilt interval. -/
-theorem feas2' (A B p q r a8 b8 c8 a3 b3 c3 w : ℝ) (hA : 0 < A) (hB : 0 < B) (hp : 0 < p) (hr : 1 < r)
+private theorem feas2' (A B p q r a8 b8 c8 a3 b3 c3 w : ℝ) (hA : 0 < A) (hB : 0 < B) (hp : 0 < p) (hr : 1 < r)
     (hw : w * p = q + r - 1) (hD : w * A < B) (hb8 : 0 < b8) (ha3 : 0 < a3)
     (hv8 : A * a8 + B * b8 = 0) (E8 : (r - 1) * c8 + p * a8 + q * b8 = 0)
     (hv3 : A * a3 + B * b3 = 0) (E3 : (p - 1) * a3 + q * b3 + r * c3 = 0) :
@@ -293,7 +293,7 @@ theorem n8_facts (F : S0xFac 9 s0x_S24 x) (hr : 1 < oblX6 x 3) (hA : 0 < Gm x 1 
   refine ⟨hb8, ?_⟩
   nlinarith [mul_pos hw hb8]
 
-theorem inner_rep_aux (e0 e1 e2 : ℝ³) (p q r : ℝ) :
+private theorem inner_rep_aux (e0 e1 e2 : ℝ³) (p q r : ℝ) :
     ⟪p • e0 + q • e1 + (r - 1) • e2, e1 - e0⟫ =
       -(p * (⟪e0, e0⟫ - ⟪e0, e1⟫) - q * (⟪e1, e1⟫ - ⟪e0, e1⟫) -
         (r - 1) * (⟪e1, e2⟫ - ⟪e0, e2⟫)) := by
@@ -304,7 +304,7 @@ theorem inner_rep_aux (e0 e1 e2 : ℝ³) (p q r : ℝ) :
   ring
 
 /-- `z3 < z6` at `E` as the positivity of `K0 = pB - qA - (r-1) C`. -/
-theorem K0_of_rows (F : S0xFac 9 s0x_S24 x)
+private theorem K0_of_rows (F : S0xFac 9 s0x_S24 x)
     (hz : ⟪x 3, x 2 - x 0⟫ < ⟪x 6, x 2 - x 0⟫) :
     0 < oblX0 x 3 * (Gm x 0 0 - Gm x 0 1) - oblX2 x 3 * (Gm x 1 1 - Gm x 0 1) -
       (oblX6 x 3 - 1) * (Gm x 1 2 - Gm x 0 2) := by

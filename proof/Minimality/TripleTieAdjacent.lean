@@ -39,7 +39,7 @@ theorem aff_grad (f : ℝ³ →ᵃ[ℝ] ℝ) : ∃ n : ℝ³, ∀ x x', f x' - f
   simp [PiLp.inner_apply, Fin.sum_univ_three]; ring
 
 /-- Three vectors orthogonal to three independent ones are zero (`cross n1 n2 ≠ 0`, `e ≠ 0`). -/
-theorem eq_zero_of_perp3 {n1 n2 e w : ℝ³} (hk : cross n1 n2 ≠ 0) (he : e ≠ 0)
+private theorem eq_zero_of_perp3 {n1 n2 e w : ℝ³} (hk : cross n1 n2 ≠ 0) (he : e ≠ 0)
     (h1 : ⟪n1, e⟫ = 0) (h2 : ⟪n2, e⟫ = 0) (h3 : ⟪n1, w⟫ = 0) (h4 : ⟪n2, w⟫ = 0)
     (h5 : ⟪e, w⟫ = 0) : w = 0 := by
   obtain ⟨c, hc⟩ := exists_smul_of_perp2 hk he h1 h2 h3 h4
@@ -143,7 +143,7 @@ theorem TieFrame.aff {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {v p q e : ℝ³} (F : TieF
 `a` of `Q1` and a middle `b` of `Q2`, not through `v`, forces the depths of `a` and `b`
 relative to `v` to have the same sign.  Otherwise the segment `a b` crosses the depth of `v`
 at an interior point of the triangle `v p q` of the hull. -/
-theorem TieFrame.cross_pos {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {v p q e : ℝ³} (F : TieFrame f1 f2 v p q e)
+private theorem TieFrame.cross_pos {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {v p q e : ℝ³} (F : TieFrame f1 f2 v p q e)
     {a b : ℝ³} (ha1 : f1 a = 0) (hb2 : f2 b = 0) (ha : f2 p ≤ f2 a) (ha0 : f2 a < 0)
     (hb : f1 q ≤ f1 b) (hb0 : f1 b < 0) (hna : ∀ c : ℝ, a - p ≠ c • e)
     (hnb : ∀ c : ℝ, b - q ≠ c • e) {φ : ℝ³ →ᵃ[ℝ] ℝ} (hφa : φ a = 0) (hφb : φ b = 0)
@@ -191,7 +191,7 @@ theorem TieFrame.cross_pos {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {v p q e : ℝ³} (F 
 
 /-- A face through `v` and the far end `p` (a triangle of the type) makes `Q1` one-sided: its
 other two points `a1`, `a2` are strictly on one side of the depth of `v`. -/
-theorem TieFrame.oneSided_left {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {v p q e : ℝ³} (F : TieFrame f1 f2 v p q e)
+private theorem TieFrame.oneSided_left {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {v p q e : ℝ³} (F : TieFrame f1 f2 v p q e)
     {a1 a2 : ℝ³} (ha1 : f1 a1 = 0) (ha2 : f1 a2 = 0) {φ : ℝ³ →ᵃ[ℝ] ℝ} (hv : φ v = 0)
     (hp : φ p = 0) (h1 : φ a1 < 0) (h2 : φ a2 < 0) :
     ∃ σ : ℝ, (σ = 1 ∨ σ = -1) ∧ σ * ⟪a1, e⟫ < σ * ⟪v, e⟫ ∧ σ * ⟪a2, e⟫ < σ * ⟪v, e⟫ := by
@@ -228,7 +228,7 @@ at the other two points of the quadrilateral) and two facets avoiding `v` throug
 `b1`, resp. `a1` and `b2` (`C1`, `C2`), `TriGenPar` gives `TriGenTieO`: at the triple tie of any
 far ends, `Q1` or `Q2` is one-sided (`TieHT`).  The opposite far ends `P`, `Q` are excluded by
 the two facets `C1`, `C2` (`TieFrame.cross_pos`), a far end next to `v` by the triangle. -/
-theorem triGenTieO_of_quads {V Q1 Q2 : Finset ℝ³} {v P a1 a2 Q b1 b2 : ℝ³}
+private theorem triGenTieO_of_quads {V Q1 Q2 : Finset ℝ³} {v P a1 a2 Q b1 b2 : ℝ³}
     (hQ1 : ∀ y, y ∈ Q1 ↔ y = v ∨ y = P ∨ y = a1 ∨ y = a2)
     (hQ2 : ∀ y, y ∈ Q2 ↔ y = v ∨ y = Q ∨ y = b1 ∨ y = b2)
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hint : Q1 ∩ Q2 = {v})
@@ -375,7 +375,7 @@ theorem triGenTieO_of_quads {V Q1 Q2 : Finset ℝ³} {v P a1 a2 Q b1 b2 : ℝ³}
 
 /-- `triGenTieO_of_quads` for the labelled points of a realized type: the quadrilaterals
 `q1 = {v, P, a1, a2}`, `q2 = {v, Q, b1, b2}` and the facets `Ta1, …, C2` are faces of `fs`. -/
-theorem triGenTieO_of_realizes {x : Fin 7 → ℝ³} (hx : Function.Injective x)
+private theorem triGenTieO_of_realizes {x : Fin 7 → ℝ³} (hx : Function.Injective x)
     {fs : List (Finset (Fin 7))} (hR : RealizesFaces x fs) (q1 q2 : Finset (Fin 7))
     (v P a1 a2 Q b1 b2 : Fin 7) (hq1 : q1 = {v, P, a1, a2}) (hq2 : q2 = {v, Q, b1, b2})
     (hint : q1 ∩ q2 = {v})

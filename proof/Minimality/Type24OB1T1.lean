@@ -46,7 +46,7 @@ theorem pt7_x2_ne_x6 (F : S0xFac 9 s0x_S24 x) : x 2 ≠ x 6 := fun h => by
   exact lt_irrefl 0 h06
 
 /-- `z₂ - z₆` along `pt7W x` is `‖x₂ - x₆‖² (l - l*)`. -/
-theorem pt7_d26 (hne : x 2 ≠ x 6) (l : ℝ) :
+private theorem pt7_d26 (hne : x 2 ≠ x 6) (l : ℝ) :
     ⟪x 2, pt7W x l⟫ - ⟪x 6, pt7W x l⟫ = ⟪x 2 - x 6, x 2 - x 6⟫ * (l - pt7LStar x) := by
   have hpos : 0 < ⟪x 2 - x 6, x 2 - x 6⟫ := real_inner_self_pos.mpr (sub_ne_zero.mpr hne)
   have hw : pt7W x l = (x 3 - x 2) + l • (x 2 - x 6) := by

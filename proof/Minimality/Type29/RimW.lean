@@ -125,7 +125,7 @@ theorem modesW (N : NF29 x) (hN : IsNopert (univ.image x)) {a b h c e k s t : �
     · exact absurd (p'.trans n2.le) (not_le.2 (n4 (p'.trans h)))
 
 /-- `z6 < z4` at a view `u1 B + u2 C` with `u1 ≥ 0 ≥ u2`, from `OB6`. -/
-theorem z64 (N : NF29 x) (hOB : OB6 x) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) {w0 w1 : ℝ}
+private theorem z64 (N : NF29 x) (hOB : OB6 x) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) {w0 w1 : ℝ}
     (h8 : 0 < ffp a b h c e k s t w0 w1 0 8) (h7 : ffp a b h c e k s t w0 w1 0 7 ≤ 0) : ⟪x 4, Y N w0 w1 0⟫ < ⟪x 6, Y N w0 w1 0⟫ := by
   have hsg : 0 < s + t - 1 := by linarith [H.hst]
   have hB : 0 < ⟪x 4 - x 6, x 4 - x 6⟫ := real_inner_self_pos.2 (sub_ne_zero.2 (N.inj.ne (by decide)))
@@ -188,7 +188,7 @@ theorem row12_C (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb
     · right; constructor <;> simp [rimSgn, ffp] <;> linarith
 
 /-- The rows 0, 1 and 0, 2 of the rim 0142 at the line of the facets 015 and 023, `p = -F1 x F2`. -/
-theorem rows_p (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
+private theorem rows_p (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (hL : h < a) (h1 : h ≤ 1) (hb : b - 1 < a - h) (hJ : h * c < a * (k - 1)) :
     ⟪x 1, Y N (a * (a * (1 - k) - c * (1 - h))) (-(h * (a * e + b * c) + a * (b * (1 - k) + e * (1 - h)))) (-(h * (a * (1 - k) - c * (1 - h))))⟫ ≤
       ⟪x 0, Y N (a * (a * (1 - k) - c * (1 - h))) (-(h * (a * e + b * c) + a * (b * (1 - k) + e * (1 - h)))) (-(h * (a * (1 - k) - c * (1 - h))))⟫ ∧

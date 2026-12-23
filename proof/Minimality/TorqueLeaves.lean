@@ -24,11 +24,11 @@ open LeafB24 FaceCircle
 view `u` is `⟪Wv E V, u⟫ / ⟪E, u⟫`. -/
 noncomputable def Wv (E V : ℝ³) : ℝ³ := ⟪V, E⟫ • E - ⟪E, E⟫ • V
 
-theorem inner_Wv (E V u : ℝ³) : ⟪Wv E V, u⟫ = ⟪V, E⟫ * ⟪E, u⟫ - ⟪E, E⟫ * ⟪V, u⟫ := by
+private theorem inner_Wv (E V u : ℝ³) : ⟪Wv E V, u⟫ = ⟪V, E⟫ * ⟪E, u⟫ - ⟪E, E⟫ * ⟪V, u⟫ := by
   simp only [Wv, inner_sub_left, real_inner_smul_left]
 
 /-- **Bridge**: `torque3 · ⟪E,u⟫ = ⟪W, u⟫`. -/
-theorem torque3_mul_inner {k : ℕ} (x : ZMod k → ℝ³) (u : ℝ³) (a c : ZMod k)
+private theorem torque3_mul_inner {k : ℕ} (x : ZMod k → ℝ³) (u : ℝ³) (a c : ZMod k)
     (hden : ⟪x (a + 1) - x a, u⟫ ≠ 0) :
     torque3 x u a c * ⟪x (a + 1) - x a, u⟫ = ⟪Wv (x (a + 1) - x a) (x c - x a), u⟫ := by
   unfold torque3
@@ -41,7 +41,7 @@ theorem torque3_mul_inner {k : ℕ} (x : ZMod k → ℝ³) (u : ℝ³) (a c : ZM
   field_simp
 
 /-- A depth-separated pair has a nonconstant edge depth. -/
-theorem inner_edge_ne_of_depthSepAt {k : ℕ} [NeZero k] (hk : 3 ≤ k) {x : ZMod k → ℝ³} {u : ℝ³} {a c : ZMod k}
+private theorem inner_edge_ne_of_depthSepAt {k : ℕ} [NeZero k] (hk : 3 ≤ k) {x : ZMod k → ℝ³} {u : ℝ³} {a c : ZMod k}
     (hds : DepthSepAt x u a c) : ⟪x (a + 1) - x a, u⟫ ≠ 0 := by
   obtain ⟨hn, hz⟩ := hds
   have hc1 : c + 1 ≠ c := by

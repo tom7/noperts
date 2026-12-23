@@ -42,7 +42,7 @@ theorem pr_eq (hs : ∀ i j, G i j = G j i) (u v : Fin 3 → ℝ) :
   simp [hs 1 0, hs 2 0, hs 2 1]
   ring
 
-theorem diag_pos (hpd : ∀ w : Fin 3 → ℝ, w ≠ 0 → 0 < pr G w w) :
+private theorem diag_pos (hpd : ∀ w : Fin 3 → ℝ, w ≠ 0 → 0 < pr G w w) :
     0 < G 0 0 ∧ 0 < G 1 1 ∧ 0 < G 2 2 := by
   refine ⟨?_, ?_, ?_⟩
   · have h := hpd ![1, 0, 0] (fun h => by simpa using congrFun h 0)
@@ -53,7 +53,7 @@ theorem diag_pos (hpd : ∀ w : Fin 3 → ℝ, w ≠ 0 → 0 < pr G w w) :
     simpa [pr, Matrix.mulVec, dotProduct, Fin.sum_univ_three] using h
 
 /-- **Root-free closer**: `κ (-M) ⪰ u uᵀ` entrywise in the OB1 dual sense. -/
-theorem gform_neg (hs : ∀ i j, G i j = G j i) (h01 : G 0 1 ≤ 0) (h02 : G 0 2 ≤ 0)
+private theorem gform_neg (hs : ∀ i j, G i j = G j i) (h01 : G 0 1 ≤ 0) (h02 : G 0 2 ≤ 0)
     (h12 : G 1 2 ≤ 0) (hpd : ∀ w : Fin 3 → ℝ, w ≠ 0 → 0 < pr G w w)
     (m : Fin 6 → ℝ) (κ : ℝ) (hκ : 0 < κ) (u : Fin 3 → ℝ) (hu : u ≠ 0)
     (c0 : u 0 ^ 2 ≤ -κ * m 0) (c1 : u 1 ^ 2 ≤ -κ * m 1) (c2 : u 2 ^ 2 ≤ -κ * m 2)
@@ -81,7 +81,7 @@ def ObDualOK (m : Fin 6 → ℝ) : Prop :=
   m 0 ≤ 0 ∧ m 1 ≤ 0 ∧ m 2 ≤ 0 ∧ (m 0 < 0 ∨ m 1 < 0 ∨ m 2 < 0) ∧
     PairOK (m 0) (m 1) (m 3) ∧ PairOK (m 0) (m 2) (m 4) ∧ PairOK (m 1) (m 2) (m 5)
 
-theorem pair_ok {x y z : ℝ} (hx : x ≤ 0) (hy : y ≤ 0) (h : PairOK x y z) :
+private theorem pair_ok {x y z : ℝ} (hx : x ≤ 0) (hy : y ≤ 0) (h : PairOK x y z) :
     -(1 * z) ≤ 2 * (Real.sqrt (-x) * Real.sqrt (-y)) := by
   have hs : 0 ≤ Real.sqrt (-x) * Real.sqrt (-y) := by positivity
   rcases h with h | h
@@ -92,7 +92,7 @@ theorem pair_ok {x y z : ℝ} (hx : x ≤ 0) (hy : y ≤ 0) (h : PairOK x y z) :
     push Not at hc
     nlinarith [mul_self_lt_mul_self (by positivity : (0:ℝ) ≤ 2 * (Real.sqrt (-x) * Real.sqrt (-y))) hc]
 
-theorem dualOK_neg (hs : ∀ i j, G i j = G j i) (h01 : G 0 1 ≤ 0) (h02 : G 0 2 ≤ 0)
+private theorem dualOK_neg (hs : ∀ i j, G i j = G j i) (h01 : G 0 1 ≤ 0) (h02 : G 0 2 ≤ 0)
     (h12 : G 1 2 ≤ 0) (hpd : ∀ w : Fin 3 → ℝ, w ≠ 0 → 0 < pr G w w)
     (m : Fin 6 → ℝ) (hm : ObDualOK m) : gform G m < 0 := by
   obtain ⟨d0, d1, d2, hneg, p01, p02, p12⟩ := hm
@@ -161,7 +161,7 @@ def gam (x : Sh) : ℝ :=
 /-! ### A289 `plane_pd_closer` (z = 0 plane) and the two natural cells -/
 
 /-- A289 §1A (indices 1 ↔ 2 swapped): `A = <(1,-1,0), (p,W,0)>`, `T = <(-dx,dz,dy), (u,v,0)>`. -/
-theorem plane_id (hs : ∀ i j, G i j = G j i) (p W u v dx dy dz : ℝ) :
+private theorem plane_id (hs : ∀ i j, G i j = G j i) (p W u v dx dy dz : ℝ) :
     (W ^ 2 * (dx * u) + p ^ 2 * (dz * v)) * pr G ![1, -1, 0] ![p, W, 0]
       + p * W * (W + p) * pr G ![-dx, dz, dy] ![u, v, 0]
       = -(W * (dx * u) - p * (dz * v)) * pr G ![p, W, 0] ![p, W, 0]
@@ -170,7 +170,7 @@ theorem plane_id (hs : ∀ i j, G i j = G j i) (p W u v dx dy dz : ℝ) :
   simp only [pr_eq hs, gform, cfG, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
   ring
 
-theorem plane_z (hs : ∀ i j, G i j = G j i) (h01 : G 0 1 ≤ 0) (h02 : G 0 2 ≤ 0)
+private theorem plane_z (hs : ∀ i j, G i j = G j i) (h01 : G 0 1 ≤ 0) (h02 : G 0 2 ≤ 0)
     (h12 : G 1 2 ≤ 0) (hpd : ∀ w : Fin 3 → ℝ, w ≠ 0 → 0 < pr G w w)
     {p W u v dx dy dz : ℝ} (hp : 0 < p) (hW : 0 < W)
     (hΔ : 0 < W * (dx * u) - p * (dz * v)) (hu : 0 ≤ u) (hv : 0 ≤ v) (hdy : 0 ≤ dy)
@@ -222,7 +222,7 @@ structure T2F (x : Sh) : Prop where
   hd5 : 0 ≤ x.d * (x.q + x.r - 1) - x.p * (x.e + x.f - 1)
   hAW : 0 ≤ (x.q + x.r - 1) * (x.a + x.c - 1) - x.p * x.b
 
-theorem vec_eq3 {u v : Fin 3 → ℝ} (h0 : u 0 = v 0) (h1 : u 1 = v 1) (h2 : u 2 = v 2) : u = v := by
+private theorem vec_eq3 {u v : Fin 3 → ℝ} (h0 : u 0 = v 0) (h1 : u 1 = v 1) (h2 : u 2 = v 2) : u = v := by
   funext i; fin_cases i <;> assumption
 
 theorem cellA5_false (x : Sh) (hx : T2F x) (hs : ∀ i j, G i j = G j i) (h01 : G 0 1 ≤ 0)

@@ -331,7 +331,7 @@ theorem step1 (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets))
 
 /-- **T3 Step 2a (`s < 1`)**: closes all cases via `(-D, Q, 0)` on `0143`,
     `(-D, -Q, 0)` on `056432`, and `(-D, P, Q)` on `0143` at the tie `R = u`. -/
-theorem step2a (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (hOB : OB6 x)
+private theorem step2a (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (hOB : OB6 x)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (hh1 : h = 1) (hk1 : k = 1) (hs1 : s < 1)
     (hDv : ⟪x 5 - x 1, a • (x 4 - x 1) - b • (x 5 - x 1)⟫ ≤ 0)
@@ -557,7 +557,7 @@ theorem step2a (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (hOB : OB6 x
 
 /-- **T3 Step 2b (`1 ≤ s`)**: closes `R > T` via `(-D, Q, 0)` on `01463` / `0143` and
     `R < T` via `(-D, -Q, 0)` on `05632` (or `OB6` if `s = 1`), leaving `⟪U, D⟫ = 0`. -/
-theorem step2b (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (hOB : OB6 x)
+private theorem step2b (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (hOB : OB6 x)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (hh1 : h = 1) (hk1 : k = 1) (hs1 : 1 ≤ s)
     (hDv : ⟪x 5 - x 1, a • (x 4 - x 1) - b • (x 5 - x 1)⟫ ≤ 0)
@@ -773,7 +773,7 @@ variable {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ}
 
 /-- **T3 Step 3 (`a ≤ s`)**: with `1 ≤ s` and `⟪U, D⟫ = 0`, if `a ≤ s` then
     `w > 0` closes via `(-v, -D, Q)` on rim `12305`, and `w = 0` contradicts `⟪U, P⟫ ≥ 0`. -/
-theorem step3_le (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (hOB : OB6 x)
+private theorem step3_le (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (hOB : OB6 x)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (hh1 : h = 1) (hk1 : k = 1) (_hs1 : 1 ≤ s) (has : a ≤ s)
     (hUD : ⟪x 3 - x 6, x 5 - x 1⟫ = 0)
@@ -971,7 +971,7 @@ theorem step3_le (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (hOB : OB6
 
 /-- **T3 Step 3 (`s = 1`, `1 < a`)**: with `λ = (1 + a) / 2`, view `(-D, Q - λ • P, 0)`
     closes rim `0143`. -/
-theorem step3_s1 (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets))
+private theorem step3_s1 (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets))
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (hh1 : h = 1) (hk1 : k = 1) (hs1 : s = 1) (ha1 : 1 < a)
     (hUD : ⟪x 3 - x 6, x 5 - x 1⟫ = 0)
@@ -1161,7 +1161,7 @@ private lemma rim01465_U_contra (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.face
 
 /-- **T3 Step 3 (`1 < s`, `s < a`)**: with `⟪U, D⟫ = 0` and `⟪B, C⟫ < 0`,
     view `(-U, B, C)` closes rim `02465`, `021465`, or `01465`. -/
-theorem step3_gt (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets))
+private theorem step3_gt (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets))
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (hh1 : h = 1) (hk1 : k = 1) (hs1 : 1 < s) (hsa : s < a)
     (hUD : ⟪x 3 - x 6, x 5 - x 1⟫ = 0)

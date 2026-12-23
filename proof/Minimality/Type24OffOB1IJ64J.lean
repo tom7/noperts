@@ -78,7 +78,7 @@ theorem lexAny_of_j64T02 (F : S0xFac 9 s0x_S24 x) (hra : ⟪x 0 - x 4, x 3 - x 4
     ⟨r04, h62.symm, r26⟩ [(5, false)] l5 [] trivial (by decide)
 
 /-- On the tie `2 ~ 6` along `e5` (and `x 6 - x 4 ⊥ e5`), `0 ~ 5` along `x 4 - x 2` and along `x 6 - x 4`. -/
-theorem j64j_05 (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0) (h62 : ⟪x 6, x 5 - x 0⟫ = ⟪x 2, x 5 - x 0⟫) :
+private theorem j64j_05 (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0) (h62 : ⟪x 6, x 5 - x 0⟫ = ⟪x 2, x 5 - x 0⟫) :
     ⟪x 0, x 4 - x 2⟫ = ⟪x 5, x 4 - x 2⟫ ∧ ⟪x 0, x 6 - x 4⟫ = ⟪x 5, x 6 - x 4⟫ := by
   have e1 : ⟪x 5 - x 0, x 6 - x 4⟫ = 0 := by rw [real_inner_comm]; exact h5
   have e2 : ⟪x 5 - x 0, x 2 - x 6⟫ = 0 := by
@@ -112,7 +112,7 @@ set_option maxHeartbeats 2000000 in
 /-- **`J64T42b`**: as `J64T42a` with `016` not down along `x 4 - x 2` (then lex-up: `⟪N016, x 6 - x 4⟫ > 0`), rim
 `0 1 6 3 5`; the letters along `x 4 - x 2`: `5 < 3` and not both `1` and `3` local maxima (`3 < 6`, `1 < 6` or
 `1 < 0`). -/
-theorem lexAny_of_j64T42b (F : S0xFac 9 s0x_S24 x) (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0)
+private theorem lexAny_of_j64T42b (F : S0xFac 9 s0x_S24 x) (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0)
     (h62 : ⟪x 6, x 5 - x 0⟫ = ⟪x 2, x 5 - x 0⟫) (hN1 : 0 ≤ ⟪F.N 1, x 4 - x 2⟫)
     (h53 : ⟪x 5, x 4 - x 2⟫ < ⟪x 3, x 4 - x 2⟫)
     (hl : ⟪x 3, x 4 - x 2⟫ < ⟪x 6, x 4 - x 2⟫ ∨ ⟪x 1, x 4 - x 2⟫ < ⟪x 6, x 4 - x 2⟫ ∨
@@ -128,7 +128,7 @@ theorem lexAny_of_j64T42b (F : S0xFac 9 s0x_S24 x) (h5 : ⟪x 6 - x 4, x 5 - x 0
 /-- **The facet cell of `0345` from two overhangs** (any configuration): if `025` and `235` both face away from
 `x 4 - x 6` (`⟪N, x 4 - x 6⟫ < 0`), the direction `x 4 - x 6 + ε (x 5 - x 6)` (small `ε > 0`) sees `0345` and none
 of its neighbours `025 046 235 346` (`046`, `346` contain `4` and `6`; `5` is off both). -/
-theorem facetCellF_of_j64j_ov (F : S0xFac 9 s0x_S24 x) (o2 : ⟪F.N 2, x 4 - x 6⟫ < 0)
+private theorem facetCellF_of_j64j_ov (F : S0xFac 9 s0x_S24 x) (o2 : ⟪F.N 2, x 4 - x 6⟫ < 0)
     (o6 : ⟪F.N 6, x 4 - x 6⟫ < 0) : Z0.FacetCellF F := by
   have u3 : LexPos3 ⟪F.N 3, x 4 - x 6⟫ ⟪F.N 3, x 5 - x 6⟫ 0 :=
     Or.inl (j64g_up F (t := 3) (a := 4) (b := 6) (by decide) (by decide))
@@ -153,7 +153,7 @@ theorem facetCellF_of_j64j_ov (F : S0xFac 9 s0x_S24 x) (o2 : ⟪F.N 2, x 4 - x 6
     rcases this with rfl | rfl | rfl | rfl <;> rw [iv] <;> linarith
 
 /-- `0345` is edge-on along the bottom edge `x 1 - x 6` of the double wall (as `j64h_n3d`). -/
-theorem j64j_n3m (F : S0xFac 9 s0x_S24 x) (ha4 : oblX0 x 4 = 1) (ha5 : oblX0 x 5 = 1)
+private theorem j64j_n3m (F : S0xFac 9 s0x_S24 x) (ha4 : oblX0 x 4 = 1) (ha5 : oblX0 x 5 = 1)
     (hra : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) : ⟪F.N 3, x 1 - x 6⟫ = 0 := by
   have hA : 0 < ⟪x 0 - x 4, x 0 - x 4⟫ := real_inner_self_pos.2 (sub_ne_zero_of_ne F (by decide))
   have hB : 0 < ⟪x 3 - x 4, x 3 - x 4⟫ := real_inner_self_pos.2 (sub_ne_zero_of_ne F (by decide))
@@ -166,7 +166,7 @@ theorem j64j_n3m (F : S0xFac 9 s0x_S24 x) (ha4 : oblX0 x 4 = 1) (ha5 : oblX0 x 5
   · exact h
 
 /-- `4` below `3` along `x 1 - x 6` on the double wall (cube-corner coordinates of `x 1 - x 6`). -/
-theorem j64j_43m (F : S0xFac 9 s0x_S24 x) (ha4 : oblX0 x 4 = 1) (ha5 : oblX0 x 5 = 1)
+private theorem j64j_43m (F : S0xFac 9 s0x_S24 x) (ha4 : oblX0 x 4 = 1) (ha5 : oblX0 x 5 = 1)
     (hra : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) : ⟪x 4, x 1 - x 6⟫ < ⟪x 3, x 1 - x 6⟫ := by
   have p1 := j64h_pos F ha4 ha5 hra (j64h_n5b F (a := 1) (b := 6) (by decide) (by decide))
   have hb1 := p1.2 (j64g_dn F (t := 4) (a := 1) (b := 6) (by decide) (by decide))
@@ -189,7 +189,7 @@ set_option maxHeartbeats 2000000 in
 the bottom edge `16`, `(x 1 - x 6, x 4 - x 6, x 4 - x 6)`, is a lex cell (up `012 025 0345`: `016 126 0345` are
 edge-on along `x 1 - x 6` and decided by the vertical edge `x 4 - x 6`; rim `0 1 2 5 3 4`, monotone from `4` to
 `0`). -/
-theorem lexAny_of_j64Ea (F : S0xFac 9 s0x_S24 x) (ha4 : oblX0 x 4 = 1) (ha5 : oblX0 x 5 = 1)
+private theorem lexAny_of_j64Ea (F : S0xFac 9 s0x_S24 x) (ha4 : oblX0 x 4 = 1) (ha5 : oblX0 x 5 = 1)
     (hra : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hE : J64EaLet F) : Gen.LexAny F := by
   obtain ⟨u2, u6, h35, h52, h21, h10⟩ := hE
   exact lexAny_of_view F ![.pair 1 6, .pair 4 6, .pair 4 6] 0 rimEa UEa DnEa
@@ -240,7 +240,7 @@ def J64JL {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
 
 /-- **Without a lex cell or a facet cell the right-angle `64` tie satisfies `J64JL`** (`j64IL_of`,
 `facetCellF_of_j64j_ov`, `lexAny_of_j64Ea`, `lexAny_of_j64T02`, `lexAny_of_j64T42a / b`). -/
-theorem j64JL_of (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) (hC : ¬ Z0.FacetCellF F) : J64JL F := by
+private theorem j64JL_of (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) (hC : ¬ Z0.FacetCellF F) : J64JL F := by
   intro h4 h5 hra ha4 ha5 hw1 hw2
   rcases j64IL_of F hL h4 h5 hra ha4 ha5 hw1 hw2 with ⟨e4, e5, hc, h01⟩ | ⟨hoff, hv | hsm | ⟨hv, hc, h62⟩⟩
   · exact Or.inl ⟨e4, e5, hc, h01, fun ⟨o2, o6⟩ => hC (facetCellF_of_j64j_ov F o2 o6),
@@ -261,7 +261,7 @@ def J64RightJ {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   J64JL F ∧ J64JL (Sym.sym24 F)
 
 /-- **Without a lex cell or a facet cell, `J64RightJ F`** (`j64JL_of` for `F` and `π24 F`). -/
-theorem j64RightJ_of (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) (hC : ¬ Z0.FacetCellF F) : J64RightJ F :=
+private theorem j64RightJ_of (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) (hC : ¬ Z0.FacetCellF F) : J64RightJ F :=
   ⟨j64JL_of F hL hC, j64JL_of (Sym.sym24 F) (fun h => hL (Sym.lexAny_sym F h)) (fun h => hC (j64g_fc_sym F h))⟩
 
 /-- `Q45ResWR48` with the right-angle residue narrowed by J64T (`J64RightJ`). -/

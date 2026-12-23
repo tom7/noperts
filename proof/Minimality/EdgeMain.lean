@@ -50,7 +50,7 @@ variable {V : Finset ℝ³} {u v w a b c : ℝ³} {h : ℝ} {Na Nb : ℝ³} {κa
   {Ma Mb : Finset ℝ³}
 
 /-- A vector perpendicular to `u` and to the chord `a − v` is a multiple of `N_a`. -/
-theorem eq_smul_Na (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) {X : ℝ³}
+private theorem eq_smul_Na (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) {X : ℝ³}
     (hXu : ⟪X, u⟫ = 0) (hXa : ⟪X, a - v⟫ = 0) : ∃ r : ℝ, X = r • Na := by
   set C := cross (a - v) u with hC
   have hC0 : C ≠ 0 := E.cross_av
@@ -67,7 +67,7 @@ theorem eq_smul_Na (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) {X : ℝ³
   rw [ht, ht', smul_smul, div_mul_cancel₀ _ ht'0]
 
 /-- The middle of `F_a` is on `w`'s side of the chord (`δ h > 0`) or on the far side. -/
-theorem midA_side (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) {m : ℝ³} (hm : m ∈ Ma) :
+private theorem midA_side (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) {m : ℝ³} (hm : m ∈ Ma) :
     (∃ k : ℝ, 0 < k ∧ cross (a - v) (m - v) = k • cross (a - v) (w - v)) ∨ OppA v w a m := by
   obtain ⟨s, δ, hs0, hs1, hmeq⟩ := E.midA_coords hm
   have hδ := E.midA_delta_ne hm hs0 hs1 hmeq
@@ -82,7 +82,7 @@ theorem midA_side (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) {m : ℝ³}
   · exact Or.inr ⟨δ / h, hk, key⟩
   · exact Or.inl ⟨δ / h, hk, key⟩
 
-theorem midB_side (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) {m : ℝ³} (hm : m ∈ Mb) :
+private theorem midB_side (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) {m : ℝ³} (hm : m ∈ Mb) :
     (∃ k : ℝ, 0 < k ∧ cross (v - b) (m - b) = k • cross (v - b) (w - b)) ∨
       OppA v w b m := by
   rcases E.mirror.midA_side hm with ⟨k, hk, hk'⟩ | ⟨k, hk, hk'⟩
@@ -98,7 +98,7 @@ theorem midB_side (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) {m : ℝ³}
 /-- **(H1) of the configuration** (Theorem 22.8's depths, in the orientation `v − w`): with
 `F_a`'s middle `m` on the far side of its chord, distinct depths, `K_v` without and `K_w` with a
 weak saddle, and the slide rim `v m a c b` not strictly unimodal. -/
-theorem h1_of_config (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) {m : ℝ³} (hm : m ∈ Ma)
+private theorem h1_of_config (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) {m : ℝ³} (hm : m ∈ Ma)
     (hopp : OppA v w a m) (hdist : ∀ y ∈ V, ∀ y' ∈ V, y ≠ y' → ⟪y, u⟫ ≠ ⟪y', u⟫)
     (hz : NWS4 (quad ⟪v, u⟫ ⟪a, u⟫ ⟪c, u⟫ ⟪b, u⟫))
     (hKw : ¬ NWS4 (quad ⟪w, u⟫ ⟪a, u⟫ ⟪c, u⟫ ⟪b, u⟫))
@@ -208,7 +208,7 @@ theorem exists_of_not_noPersist {k : ℕ} {R : ZMod k → ℝ³} {u e : ℝ³}
     obtain ⟨k, hk⟩ := hc i j Y hY Y' hY' hne hu he
     exact absurd (hall k).2 (not_le.mpr (hk (hall k).1))
 
-theorem inner_chord_of_slide {X : ℝ³} {h : ℝ} (hh : h ≠ 0) {p q : ℝ³}
+private theorem inner_chord_of_slide {X : ℝ³} {h : ℝ} (hh : h ≠ 0) {p q : ℝ³}
     (he : ⟪X, h • (p - q)⟫ = 0) : ⟪X, q - p⟫ = 0 := by
   rw [real_inner_smul_right] at he
   have := (mul_eq_zero.mp he).resolve_left hh
@@ -440,7 +440,7 @@ theorem isRupert_caseC (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) {m m' 
   linarith [k1.2.1, k2.2.2.1]
 
 /-- The mirror of `RealA` is the mirror's `RealB`. -/
-theorem realB_mirror {v w a : ℝ³} {Ma : Finset ℝ³} (h : RealA v w a Ma) : RealB v w a Ma := by
+private theorem realB_mirror {v w a : ℝ³} {Ma : Finset ℝ³} (h : RealA v w a Ma) : RealB v w a Ma := by
   intro m hm
   obtain ⟨k, hk, hk'⟩ := h m hm
   refine ⟨k, hk, ?_⟩

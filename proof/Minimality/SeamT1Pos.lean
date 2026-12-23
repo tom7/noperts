@@ -27,7 +27,7 @@ theorem parPairFO_of_parPairAt {k : ℕ} {p : ZMod k → ℝ³} {u : ℝ³} {a c
     (h : ParPairAt p u a c) (d : ℝ³) : ParPairFO p u d a c :=
   fun j hj => Or.inl (h j hj)
 
-theorem isOpen_parPairFO {k : ℕ} [NeZero k] (p : ZMod k → ℝ³) (u : ℝ³) (a c : ZMod k) :
+private theorem isOpen_parPairFO {k : ℕ} [NeZero k] (p : ZMod k → ℝ³) (u : ℝ³) (a c : ZMod k) :
     IsOpen {d : ℝ³ | ParPairFO p u d a c} := by
   have : {d : ℝ³ | ParPairFO p u d a c} = ⋂ j : ZMod k, {d : ℝ³ | j ≠ c →
       ((det3 (p (a + 1) - p a) (p j - p c) u * det3 (p (a + 1) - p a) (p c - p a) u < 0) ∨
@@ -48,7 +48,7 @@ theorem isOpen_parPairFO {k : ℕ} [NeZero k] (p : ZMod k → ℝ³) (u : ℝ³)
     exact isOpen_lt hc continuous_const
   · simp [hj, q, r]
 
-theorem ev_parPairFO {k : ℕ} [NeZero k] {p : ZMod k → ℝ³} {u d : ℝ³} {a c : ZMod k}
+private theorem ev_parPairFO {k : ℕ} [NeZero k] {p : ZMod k → ℝ³} {u d : ℝ³} {a c : ZMod k}
     (h : ParPairFO p u d a c) : ∀ᶠ ε in 𝓝[>] (0 : ℝ), ParPairAt p (u + ε • d) a c := by
   refine Filter.eventually_all.2 fun j => ?_
   by_cases hj : j = c
@@ -190,7 +190,7 @@ open Minimality.SeamUniform
 section lits
 variable {x : Fin 7 → ℝ³} {B A s t : ℝ}
 
-theorem lit1_g0 (C : Coord x B A s t) (hA : 0 < A) (hs : 0 < s) (ht1 : 1 ≤ t) (hD : 0 < Dv x) :
+private theorem lit1_g0 (C : Coord x B A s t) (hA : 0 < A) (hs : 0 < s) (ht1 : 1 ≤ t) (hD : 0 < Dv x) :
     0 < det3 (x 5 - x 2) (x 6 - x 2) (x 2 - x 3) := by
   rw [det_vb C 5 2 6 2 2 3 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)]
   simp [cfx]
@@ -199,70 +199,70 @@ theorem lit1_g0 (C : Coord x B A s t) (hA : 0 < A) (hs : 0 < s) (ht1 : 1 ≤ t) 
   have := mul_pos hD h
   nlinarith
 
-theorem lit1_g1 (C : Coord x B A s t) (ht : t = 1) :
+private theorem lit1_g1 (C : Coord x B A s t) (ht : t = 1) :
     det3 (x 5 - x 2) (x 0 - x 6) (x 2 - x 3) = 0 := by
   rw [det_vb C 5 2 0 6 2 3 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)]
   subst ht; simp [cfx]
 
-theorem lit1_g2 (C : Coord x B A s t) (ht : t = 1) :
+private theorem lit1_g2 (C : Coord x B A s t) (ht : t = 1) :
     det3 (x 5 - x 2) (x 4 - x 6) (x 2 - x 3) = 0 := by
   rw [det_vb C 5 2 4 6 2 3 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)]
   subst ht; simp [cfx]
 
-theorem lit1_h1 (C : Coord x B A s t) (ht : t = 1) :
+private theorem lit1_h1 (C : Coord x B A s t) (ht : t = 1) :
     det3 (x 5 - x 2) (x 0 - x 6) (x 4 - x 2) = Dv x * (-(1 - s * B)) := by
   rw [det_vb C 5 2 0 6 4 2 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)]
   subst ht; simp [cfx]
 
-theorem lit1_h2 (C : Coord x B A s t) (ht : t = 1) :
+private theorem lit1_h2 (C : Coord x B A s t) (ht : t = 1) :
     det3 (x 5 - x 2) (x 4 - x 6) (x 4 - x 2) = Dv x * (-(1 - A - s * B)) := by
   rw [det_vb C 5 2 4 6 4 2 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)]
   congr 1; subst ht; simp [cfx]; ring
 
-theorem lit1_g0c (C : Coord x B A s t) (hA1 : A < 1) (ht1 : 0 < t) (hD : 0 < Dv x) :
+private theorem lit1_g0c (C : Coord x B A s t) (hA1 : A < 1) (ht1 : 0 < t) (hD : 0 < Dv x) :
     0 < det3 (x 6 - x 4) (x 2 - x 4) (x 2 - x 3) := by
   have e : det3 (x 6 - x 4) (x 2 - x 4) (x 2 - x 3) = Dv x * ((1 - A) * t) := by
     rw [det_vb C 6 4 2 4 2 3 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)]
     congr 1; simp [cfx]; ring
   rw [e]; exact mul_pos hD (mul_pos (sub_pos.2 hA1) ht1)
 
-theorem lit1_g1c (C : Coord x B A s t) (hA1 : A < 1) (ht1 : 0 < t) (hD : 0 < Dv x) :
+private theorem lit1_g1c (C : Coord x B A s t) (hA1 : A < 1) (ht1 : 0 < t) (hD : 0 < Dv x) :
     det3 (x 6 - x 4) (x 0 - x 2) (x 2 - x 3) < 0 := by
   have e : det3 (x 6 - x 4) (x 0 - x 2) (x 2 - x 3) = -(Dv x * ((1 - A) * t)) := by
     rw [det_vb C 6 4 0 2 2 3 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)]
     simp [cfx]; ring
   rw [e]; exact neg_neg_of_pos (mul_pos hD (mul_pos (sub_pos.2 hA1) ht1))
 
-theorem lit1_g2c (C : Coord x B A s t) (ht : t = 1) :
+private theorem lit1_g2c (C : Coord x B A s t) (ht : t = 1) :
     det3 (x 6 - x 4) (x 5 - x 2) (x 2 - x 3) = 0 := by
   rw [det_vb C 6 4 5 2 2 3 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)]
   subst ht; simp [cfx]
 
-theorem lit1_h2c (C : Coord x B A s t) (ht : t = 1) :
+private theorem lit1_h2c (C : Coord x B A s t) (ht : t = 1) :
     det3 (x 6 - x 4) (x 5 - x 2) (x 4 - x 2) = Dv x * (-(1 - A - s * B)) := by
   rw [det_vb C 6 4 5 2 4 2 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)]
   congr 1; subst ht; simp [cfx]; ring
 
-theorem lit1_g0d (C : Coord x B A s t) (hA0 : 0 < A) (ht1 : 0 < t) (hD : 0 < Dv x) :
+private theorem lit1_g0d (C : Coord x B A s t) (hA0 : 0 < A) (ht1 : 0 < t) (hD : 0 < Dv x) :
     0 < det3 (x 4 - x 0) (x 2 - x 0) (x 2 - x 3) := by
   have e : det3 (x 4 - x 0) (x 2 - x 0) (x 2 - x 3) = Dv x * (A * t) := by
     rw [det_vb C 4 0 2 0 2 3 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)]
     congr 1; simp [cfx]
   rw [e]; exact mul_pos hD (mul_pos hA0 ht1)
 
-theorem lit1_g1d (C : Coord x B A s t) (hA0 : 0 < A) (ht1 : 0 < t) (hD : 0 < Dv x) :
+private theorem lit1_g1d (C : Coord x B A s t) (hA0 : 0 < A) (ht1 : 0 < t) (hD : 0 < Dv x) :
     det3 (x 4 - x 0) (x 6 - x 2) (x 2 - x 3) < 0 := by
   have e : det3 (x 4 - x 0) (x 6 - x 2) (x 2 - x 3) = -(Dv x * (A * t)) := by
     rw [det_vb C 4 0 6 2 2 3 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)]
     simp [cfx]
   rw [e]; exact neg_neg_of_pos (mul_pos hD (mul_pos hA0 ht1))
 
-theorem lit1_g2d (C : Coord x B A s t) (ht : t = 1) :
+private theorem lit1_g2d (C : Coord x B A s t) (ht : t = 1) :
     det3 (x 4 - x 0) (x 5 - x 2) (x 2 - x 3) = 0 := by
   rw [det_vb C 4 0 5 2 2 3 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)]
   subst ht; simp [cfx]
 
-theorem lit1_h2d (C : Coord x B A s t) (ht : t = 1) :
+private theorem lit1_h2d (C : Coord x B A s t) (ht : t = 1) :
     det3 (x 4 - x 0) (x 5 - x 2) (x 4 - x 2) = Dv x * (-A) := by
   rw [det_vb C 4 0 5 2 4 2 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)]
   subst ht; simp [cfx]; ring
@@ -270,7 +270,7 @@ theorem lit1_h2d (C : Coord x B A s t) (ht : t = 1) :
 end lits
 
 /-- First-order ParPair literals for `I32a`. -/
-theorem pp32a' {x : Fin 7 → ℝ³} {d : ℝ³}
+private theorem pp32a' {x : Fin 7 → ℝ³} {d : ℝ³}
     (g0 : 0 < det3 (x 5 - x 2) (x 6 - x 2) (x 2 - x 3))
     (g1 : det3 (x 5 - x 2) (x 0 - x 6) (x 2 - x 3) = 0)
     (h1 : det3 (x 5 - x 2) (x 0 - x 6) d < 0)
@@ -297,7 +297,7 @@ theorem pp32a' {x : Fin 7 → ℝ³} {d : ℝ³}
     rw [n4]; nlinarith
 
 /-- First-order ParPair literals for `I32c`. -/
-theorem pp32c' {x : Fin 7 → ℝ³} {d : ℝ³}
+private theorem pp32c' {x : Fin 7 → ℝ³} {d : ℝ³}
     (g0 : 0 < det3 (x 6 - x 4) (x 2 - x 4) (x 2 - x 3))
     (g1 : det3 (x 6 - x 4) (x 0 - x 2) (x 2 - x 3) < 0)
     (g2 : det3 (x 6 - x 4) (x 5 - x 2) (x 2 - x 3) = 0)
@@ -326,7 +326,7 @@ theorem pp32c' {x : Fin 7 → ℝ³} {d : ℝ³}
     exact ⟨g2, mul_neg_of_neg_of_pos h2 g0⟩
 
 /-- First-order ParPair literals for `I32d`. -/
-theorem pp32d' {x : Fin 7 → ℝ³} {d : ℝ³}
+private theorem pp32d' {x : Fin 7 → ℝ³} {d : ℝ³}
     (g0 : 0 < det3 (x 4 - x 0) (x 2 - x 0) (x 2 - x 3))
     (g1 : det3 (x 4 - x 0) (x 6 - x 2) (x 2 - x 3) < 0)
     (g2 : det3 (x 4 - x 0) (x 5 - x 2) (x 2 - x 3) = 0)

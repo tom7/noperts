@@ -80,7 +80,7 @@ theorem hT_row (F : S0xFac 9 s0x_S24 x)
   linarith
 
 /-- pure algebra: `w (j + w k) <= w X - i`. -/
-theorem crown_alg (X i j k g w p q r : ℝ) (hw : 0 < w) (hr : 1 < r) (hq : q ≤ 1)
+private theorem crown_alg (X i j k g w p q r : ℝ) (hw : 0 < w) (hr : 1 < r) (hq : q ≤ 1)
     (hwp : w * p = q + r - 1) (hR : g + i = w * (X + i)) (hQ : 0 ≤ w * X - i)
     (hT : 0 ≤ p * (g + w * (-i)) + (q - 1) * (-i + w * X) + r * (-j + w * (-k))) :
     w * (j + w * k) ≤ w * X - i := by
@@ -95,7 +95,7 @@ theorem crown_alg (X i j k g w p q r : ℝ) (hw : 0 < w) (hr : 1 < r) (hq : q �
   have : r * (w * X - i) < r * (w * (j + w * k)) := mul_lt_mul_of_pos_left hn (by linarith)
   nlinarith
 
-theorem chi_zero_alg (X i j k w : ℝ) (hw : 0 < w) (hi : 0 ≤ i) (hk : 0 ≤ k)
+private theorem chi_zero_alg (X i j k w : ℝ) (hw : 0 < w) (hi : 0 ≤ i) (hk : 0 ≤ k)
     (hm : w * (j + w * k) ≤ w * X - i) (hchi : X + i + k - j ≤ 0) : i = 0 ∧ k = 0 ∧ j = X := by
   have e1 : 0 ≤ (1 + w) * i := mul_nonneg (by linarith) hi
   have e2 : 0 ≤ (w + w ^ 2) * k := mul_nonneg (by positivity) hk

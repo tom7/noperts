@@ -69,7 +69,7 @@ theorem Shape09.thm_27_58' (S : Shape09) (hts : S.tm < S.sm) (hca : S.cp < S.ap)
 section T09S
 variable {tp hp tm hm sp kp sm km : ℝ}
 
-theorem t1_cycE (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1)
+private theorem t1_cycE (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1)
     (hhm : 0 < hm) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km)
     (H2 : hm * (1 - sp) = tm * kp) :
     ∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 →
@@ -105,7 +105,7 @@ theorem t1_cycE (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm : 0 < tm) (ht
     | (right; refine ⟨by linarith, by linarith⟩)
     | (left; nlinarith)
 
-theorem t1_rest1E (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
+private theorem t1_rest1E (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1) (hhm : 0 < hm) (hsm : 0 < sm) (hsm1 : sm < 1)
     (hkm : 0 < km) (H1 : hp * tm + hm * tp < hm) (H2 : hm * (1 - sp) = tm * kp) :
     ∀ i : ZMod 5,
@@ -139,7 +139,7 @@ theorem t1_rest1E (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) 
     | (left; linarith)
     | (right; refine ⟨by linarith, by linarith⟩)
 
-theorem t2_rest1E (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
+private theorem t2_rest1E (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1) (hhm : 0 < hm) (hsm : 0 < sm) (hsm1 : sm < 1)
     (hkm : 0 < km) (H3 : sm * hp = (km * sp + sm * kp) * (1 - tp)) :
     ∀ i : ZMod 4,
@@ -168,7 +168,7 @@ theorem t2_rest1E (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) 
     | (left; linarith)
     | (right; refine ⟨by linarith, by nlinarith⟩)
 
-theorem t1_cycD (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1)
+private theorem t1_cycD (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1)
     (hhm : 0 < hm) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km)
     (H2 : hm * (1 - sp) < tm * kp) (dx : ℝ) :
     ∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 →
@@ -203,7 +203,7 @@ theorem t1_cycD (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm : 0 < tm) (ht
       quint_4]
     left; linarith
 
-theorem t1_rest0D (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1)
+private theorem t1_rest0D (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1)
     (hhm : 0 < hm) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km) (dx : ℝ) (hl : -(tm * km) < dx * (sm * hm)) :
     ∀ i : ZMod 5,
       ST (-1) ⟨tm, 0, -hm⟩ ⟨dx, 1, 0⟩
@@ -227,7 +227,7 @@ theorem t1_rest0D (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm : 0 < tm) (
     | (left; linarith)
     | (right; refine ⟨by linarith, by linarith⟩)
 
-theorem t1_rest1D (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
+private theorem t1_rest1D (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1) (hhm : 0 < hm) (hsm : 0 < sm) (hsm1 : sm < 1)
     (hkm : 0 < km) (H1 : hp * tm + hm * tp = hm) (H2 : hm * (1 - sp) < tm * kp) (dx : ℝ) (hr : dx * (sp * hm) < tm * kp - hm) :
     ∀ i : ZMod 5,

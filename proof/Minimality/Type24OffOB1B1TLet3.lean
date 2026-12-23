@@ -26,7 +26,7 @@ namespace Minimality.T24.OSpec
 variable {x : Fin 7 → ℝ³}
 
 /-- Pure algebra of the `N5` letter. -/
-theorem b3n5_alg {a4 b4 c4 a5 b5 c5 G6 c n : ℝ} (ha4 : 1 ≤ a4) (hb4 : 0 < b4) (hc4 : 0 < c4)
+private theorem b3n5_alg {a4 b4 c4 a5 b5 c5 G6 c n : ℝ} (ha4 : 1 ≤ a4) (hb4 : 0 < b4) (hc4 : 0 < c4)
     (hG : (a4 + b4 + c4 - 1) * G6 = a4 * c) (hn : n = (a5 + b5 + c5 - 1) * G6 - (a5 - 1) * c)
     (hc : 0 < c) (hW : (a5 - 1) * (b4 + c4) - (a4 - 1) * (b5 + c5) < 0) :
     0 < n * (a4 - 1) - c * (a5 - 1) := by
@@ -40,7 +40,7 @@ theorem b3n5_alg {a4 b4 c4 a5 b5 c5 G6 c n : ℝ} (ha4 : 1 ≤ a4) (hb4 : 0 < b4
   exact (mul_pos_iff_of_pos_left hS).mp hpos
 
 /-- Pure algebra of the `N0` letter. -/
-theorem b3n0_alg {a4 b4 c4 a5 b5 c5 G6 c n : ℝ} (ha4 : 1 ≤ a4) (hb4 : 0 < b4) (hc4 : 0 < c4)
+private theorem b3n0_alg {a4 b4 c4 a5 b5 c5 G6 c n : ℝ} (ha4 : 1 ≤ a4) (hb4 : 0 < b4) (hc4 : 0 < c4)
     (hG : (a4 + b4 + c4 - 1) * G6 = a4 * c) (hn : n = (a5 + b5 + c5 - 1) * G6 - (a5 - 1) * c)
     (hc : 0 < c) (hW : (a5 - 1) * (b4 + c4) - (a4 - 1) * (b5 + c5) < 0)
     (hK : a5 * (b4 + c4 - 1) - a4 * (b5 + c5 - 1) < 0) (hB4 : a4 * c5 < a5 * c4) :
@@ -90,7 +90,7 @@ theorem obl_inner (hD : det24 x ≠ 0) (v : Fin 7) (w : ℝ³) :
   rw [e, inner_add_left, inner_add_left, real_inner_smul_left, real_inner_smul_left, real_inner_smul_left]
 
 /-- `kOm < 0` is `K_aff < 0`. -/
-theorem kOm_neg_iff (hD : det24 x ≠ 0) (hK : kOm x < 0) :
+private theorem kOm_neg_iff (hD : det24 x ≠ 0) (hK : kOm x < 0) :
     oblX0 x 5 * (oblX2 x 4 + oblX6 x 4 - 1) - oblX0 x 4 * (oblX2 x 5 + oblX6 x 5 - 1) < 0 := by
   have e : ∀ v : Fin 7, x v - x 1 = oblX0 x v • (x 0 - x 1) + oblX2 x v • (x 2 - x 1) + oblX6 x v • (x 6 - x 1) := by
     intro v
@@ -148,7 +148,7 @@ theorem w_neg_of_X6 (F : S0xFac 9 s0x_S24 x) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - 
   nlinarith [mul_nonneg (neg_nonneg.2 P.le) hh]
 
 /-- The Gram data of the tie `H5` in the oblique frame (A119 section 2.1). -/
-theorem sp6_gram (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) :
+private theorem sp6_gram (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) :
     ∃ G6 : ℝ, (oblX0 x 4 + oblX2 x 4 + oblX6 x 4 - 1) * G6 = oblX0 x 4 * ⟪x 4 - x 0, x 5 - x 0⟫ ∧
       ⟪x 5 - x 0, x 5 - x 0⟫ = (oblX0 x 5 + oblX2 x 5 + oblX6 x 5 - 1) * G6 -
         (oblX0 x 5 - 1) * ⟪x 4 - x 0, x 5 - x 0⟫ := by
@@ -225,7 +225,7 @@ def B1TLet3 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
       ⟪x 1, sp4U x⟫ ≠ ⟪x 0, sp4U x⟫ ∧ ⟪x 1, sp4U x⟫ ≠ ⟪x 3, sp4U x⟫ ∧ ⟪x 1, sp4U x⟫ ≠ ⟪x 6, sp4U x⟫)
 
 /-- `B1TLet'''` plus the derived letters gives `B1TLet''` on `X6`. -/
-theorem b1tLet''_of_let3 (F : S0xFac 9 s0x_S24 x) (hnH : ¬ HlexB1 x) (hT : Q45TieLocusB1 x)
+private theorem b1tLet''_of_let3 (F : S0xFac 9 s0x_S24 x) (hnH : ¬ HlexB1 x) (hT : Q45TieLocusB1 x)
     (hK : kOm x < 0) (h4 : 1 ≤ oblX0 x 4) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
     (hB4 : 0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5) (hX6 : F.f 3 (x 6) < F.f 3 (x 2))
     (hL : B1TLet3 F) : B1TLet'' F := by

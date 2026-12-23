@@ -72,7 +72,7 @@ theorem det3_frame (o a b u X Y Z : ℝ³) (rX qX tX rY qY tY rZ qZ tZ : ℝ)
   ring
 
 /-- The value matrix of `g_A`, `g_B` and the depth on the frame `o; A, B, v`. -/
-theorem frame_hdet {gA gB : ℝ³ → ℝ} {o v A B : ℝ³}
+private theorem frame_hdet {gA gB : ℝ³ → ℝ} {o v A B : ℝ³}
     (gAo : gA o = 0) (gAv : gA v = 0) (gAA : gA A = 0) (gAB : gA B ≠ 0)
     (gBo : gB o = 0) (gBv : gB v = 0) (gBB : gB B = 0) (gBA : gB A ≠ 0) (hov : o ≠ v) :
     (gA A - gA o) * ((gB B - gB o) * (⟪v, v - o⟫ - ⟪o, v - o⟫) -
@@ -219,7 +219,7 @@ middles `mA = o + s (A − o) + t (v − o)`, `mB = o + s' (B − o) + t' (v −
 and `P = o + r (A − o) + q (B − o) + τ (v − o)` with `r, q > 0`, `r + q ≠ 1`.  Given (b)
 and "not bad" at a corner (`r + q > 1`), distinct depths and no horizontal double
 normals, the seven points are Rupert. -/
-theorem lemmaU_coords_pos
+private theorem lemmaU_coords_pos
     (hnodup : [o, v, A, mA, B, mB, P].Nodup)
     (hmA : mA = o + s • (A - o) + t • (v - o)) (hs0 : 0 < s) (hs1 : s < 1) (ht : t ≠ 0)
     (hts : t + s - 1 ≠ 0)
@@ -611,7 +611,7 @@ theorem Type16.coords0235 {x : Fin 7 → ℝ³} (T : Type16 x) :
     (T.t245.neg 0 dec_rfl)
 
 /-- The quadrilateral `1356` (cyclic `3, 6, 1, 5`) in the frame `3; 6, 5`. -/
-theorem Type16.coords1356 {x : Fin 7 → ℝ³} (T : Type16 x) :
+private theorem Type16.coords1356 {x : Fin 7 → ℝ³} (T : Type16 x) :
     0 < T.q0235.f (x 1) / T.q0235.f (x 6) ∧ 0 < T.t036.f (x 1) / T.t036.f (x 5) ∧
     1 < T.q0235.f (x 1) / T.q0235.f (x 6) + T.t036.f (x 1) / T.t036.f (x 5) ∧
     x 1 = x 3 + (T.q0235.f (x 1) / T.q0235.f (x 6)) • (x 6 - x 3) +

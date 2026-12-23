@@ -89,7 +89,7 @@ lemma min_lt_max_of_not_le {a b c d : ℝ} (h : ¬ (max c d ≤ min a b)) :
   lt_of_not_ge h
 
 /-- Strict inequality between inner products along `b` persists along `b + ε • d` for small `ε > 0`. -/
-lemma eventually_inner_lt (v w b d : ℝ³) (h : ⟪v, b⟫ < ⟪w, b⟫) :
+private lemma eventually_inner_lt (v w b d : ℝ³) (h : ⟪v, b⟫ < ⟪w, b⟫) :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ), ⟪v, b + ε • d⟫ < ⟪w, b + ε • d⟫ := by
   have hlin : ∀ x : ℝ³, ∀ ε : ℝ, ⟪x, b + ε • d⟫ = ⟪x, b⟫ + ε * ⟪x, d⟫ := by
     intro x ε; rw [inner_add_right, real_inner_smul_right]
@@ -153,7 +153,7 @@ lemma eventually_min02_lt_max13 (p : ZMod 4 → ℝ³) (b d : ℝ³)
       _ ≤ max ⟪p 1, b + ε • d⟫ ⟪p 3, b + ε • d⟫ := le_max_right _ _
 
 /-- An affine expression `A + ε * B` with `A ≠ 0 ∨ B ≠ 0` is eventually nonzero in `𝓝[>] 0`. -/
-lemma eventually_ne_affine_or {A B : ℝ} (h : A ≠ 0 ∨ B ≠ 0) :
+private lemma eventually_ne_affine_or {A B : ℝ} (h : A ≠ 0 ∨ B ≠ 0) :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ), A + ε * B ≠ 0 := by
   rcases h with hA | hB
   · by_cases hB : B = 0

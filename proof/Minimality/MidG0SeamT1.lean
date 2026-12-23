@@ -35,7 +35,7 @@ theorem orientC (F : S0xFac 9 s0x_S24 x) : ∃ ε : ℝ, 0 < ε * Ar F 2 0 5 2 :
       (by decide) (by decide) (by decide) (by decide)
       (-1) (-1) (-1) (1) (1) c0 (by ar_eq) (by ar_eq) (by norm_num) (by norm_num) |> fun h2 => ⟨1, by rw [sw]; linarith⟩
 
-theorem inner_G1 (F : S0xFac 9 s0x_S24 x) (hγ : ⟪F.N 6, x 6 - x 0⟫ = 0) :
+private theorem inner_G1 (F : S0xFac 9 s0x_S24 x) (hγ : ⟪F.N 6, x 6 - x 0⟫ = 0) :
     det3 (x 3 - x 2) (x 5 - x 2) (x 6 - x 0) = 0 := by
   have := det_perp' (x 3 - x 2) (x 5 - x 2) (x 6 - x 0) (F.N 6)
     (perp24 F 6 3 2 (by decide) (by decide)) (perp24 F 6 5 2 (by decide) (by decide))
@@ -74,7 +74,7 @@ theorem G1_expand {s t : ℝ} (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 
   simp only [det3_expand, PiLp.sub_apply, hc]; ring
 
 /-- **Goal (1)**: on the `γ = 0` slice of the middle piece, `t = 1`. -/
-theorem t_eq_one_of_gamma {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hM : MidShape x F s t)
+private theorem t_eq_one_of_gamma {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hM : MidShape x F s t)
     (hg : gdet x = 0) (hγ : ⟪F.N 6, x 6 - x 0⟫ = 0) : t = 1 := by
   obtain ⟨⟨_, _, _, _, hs, ht, hx3, _⟩, _⟩ := hM
   obtain ⟨ε, hε⟩ := orientC F
@@ -146,7 +146,7 @@ def MidG0SeamRT1 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s
   ⟪x 0, x 3 - x 2⟫ ≤ ⟪x 3, x 3 - x 2⟫ → ⟪x 0, x 3 - x 2⟫ ≤ ⟪x 4, x 3 - x 2⟫ →
   ⟪x 1, x 0 - x 6⟫ < ⟪x 2, x 0 - x 6⟫ → IsRupert (univ.image x)
 
-theorem midG0SeamRG0_of (o : MidG0SeamRT1) : MidG0SeamRG0 := by
+private theorem midG0SeamRG0_of (o : MidG0SeamRT1) : MidG0SeamRG0 := by
   intro x F s t hM hg h5 h60 hγ _ ha5 ha0 h30 h40 h12
   exact o x F s t hM hg h5 h60 (t_eq_one_of_gamma hM hg hγ) ha5 ha0 h30 h40 h12
 

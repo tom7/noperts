@@ -31,7 +31,7 @@ namespace Minimality.H29.WallK1
 /-! ## Step 1: Exact Bernstein basis certificates (`A198` §2a `(25)` and §2c) -/
 
 /-- Exact degree-3 Bernstein proof of `(d0(l) + l)(d0(l) + 2l)² < 4 l (1 + l)` on `[0.0514, 1/3]`. -/
-lemma k1_poly25 {l : ℝ} (hl1 : (514 : ℝ) / 10000 ≤ l) (hl2 : l ≤ (1 : ℝ) / 3) :
+private lemma k1_poly25 {l : ℝ} (hl1 : (514 : ℝ) / 10000 ≤ l) (hl2 : l ≤ (1 : ℝ) / 3) :
     let d0 := (514 : ℝ) / 1000 + (38 : ℝ) / 100 * (l - (514 : ℝ) / 10000)
     (d0 + l) * (d0 + 2 * l) ^ 2 < 4 * l * (1 + l) := by
   set t := (l - (514 : ℝ) / 10000) / ((1 : ℝ) / 3 - (514 : ℝ) / 10000)
@@ -64,7 +64,7 @@ lemma k1_poly25 {l : ℝ} (hl1 : (514 : ℝ) / 10000 ≤ l) (hl2 : l ≤ (1 : �
   nlinarith only [h1, h2, h3, h4, hpos_s]
 
 /-- Exact degree-4 Bernstein chord upper bound on `[0.957, 1.35]`. -/
-lemma sqrt_bound_k1_lo {l : ℝ} (hl1 : (957 : ℝ) / 1000 ≤ l) (hl2 : l ≤ (135 : ℝ) / 100) :
+private lemma sqrt_bound_k1_lo {l : ℝ} (hl1 : (957 : ℝ) / 1000 ≤ l) (hl2 : l ≤ (135 : ℝ) / 100) :
     √((1042 : ℝ) / 1000 / ((1042 : ℝ) / 1000 + (1031 : ℝ) / 1000 * l ^ 2)) ≤
       (1039 : ℝ) / 1000 - (323 : ℝ) / 1000 * l := by
   have hr_nn : 0 ≤ (1039 : ℝ) / 1000 - (323 : ℝ) / 1000 * l := by linarith only [hl2]
@@ -100,7 +100,7 @@ lemma sqrt_bound_k1_lo {l : ℝ} (hl1 : (957 : ℝ) / 1000 ≤ l) (hl2 : l ≤ (
   exact Real.sqrt_le_iff.mpr ⟨hr_nn, hdiv⟩
 
 /-- Exact degree-4 Bernstein chord upper bound on `[1.35, 2.2]`. -/
-lemma sqrt_bound_k1_hi {l : ℝ} (hl1 : (135 : ℝ) / 100 ≤ l) (hl2 : l ≤ (22 : ℝ) / 10) :
+private lemma sqrt_bound_k1_hi {l : ℝ} (hl1 : (135 : ℝ) / 100 ≤ l) (hl2 : l ≤ (22 : ℝ) / 10) :
     √((1042 : ℝ) / 1000 / ((1042 : ℝ) / 1000 + (1031 : ℝ) / 1000 * l ^ 2)) ≤
       (891 : ℝ) / 1000 - (214 : ℝ) / 1000 * l := by
   have hr_nn : 0 ≤ (891 : ℝ) / 1000 - (214 : ℝ) / 1000 * l := by linarith only [hl2]
@@ -136,7 +136,7 @@ lemma sqrt_bound_k1_hi {l : ℝ} (hl1 : (135 : ℝ) / 100 ≤ l) (hl2 : l ≤ (2
   exact Real.sqrt_le_iff.mpr ⟨hr_nn, hdiv⟩
 
 /-- **`k1_gap`** (`A198` §2c): strict needle gap on `0.957 ≤ l ≤ 2.2` (`R ≥ 1.1`). -/
-theorem k1_gap {l : ℝ} (hl1 : (957 : ℝ) / 1000 ≤ l) (hl2 : l ≤ (22 : ℝ) / 10) :
+private theorem k1_gap {l : ℝ} (hl1 : (957 : ℝ) / 1000 ≤ l) (hl2 : l ≤ (22 : ℝ) / 10) :
     (1031 : ℝ) / 1000 * √((1042 : ℝ) / 1000 / ((1042 : ℝ) / 1000 + (1031 : ℝ) / 1000 * l ^ 2)) +
       (217 : ℝ) / 1000 * (l + (91 : ℝ) / 1000) < 1 := by
   rcases le_or_gt l ((135 : ℝ) / 100) with hlo | hhi
@@ -146,7 +146,7 @@ theorem k1_gap {l : ℝ} (hl1 : (957 : ℝ) / 1000 ≤ l) (hl2 : l ≤ (22 : ℝ
     nlinarith only [hb, hhi, hl2]
 
 /-- **`k1_smallR_gap`** (`A198` §2c): strict needle gap for `R < 1.1`. -/
-theorem k1_smallR_gap :
+private theorem k1_smallR_gap :
     (1031 : ℝ) / 1000 * √(1 - 1 / ((1105 : ℝ) / 1000)) +
       (217 : ℝ) / 1000 * ((1031 : ℝ) / 1000 * ((11 : ℝ) / 10) + (91 : ℝ) / 1000) / ((916 : ℝ) / 1000) < 1 := by
   have hsq : √(1 - 1 / ((1105 : ℝ) / 1000)) ≤ (309 : ℝ) / 1000 :=
@@ -159,7 +159,7 @@ theorem k1_smallR_gap :
     if `L(z) ≤ (max 0 (c0 - c1 * z))^2 / (d * (1 + e * z))` for an affine `L`,
     and `L(hi) > (max 0 (c0 - c1 * hi))^2 / (d * (1 + e * hi))`,
     then `L(lo) ≤ (max 0 (c0 - c1 * lo))^2 / (d * (1 + e * lo))`. -/
-lemma endpoint_lo_of_pospart_sq_div {lo hi z c0 c1 e d A B : ℝ}
+private lemma endpoint_lo_of_pospart_sq_div {lo hi z c0 c1 e d A B : ℝ}
     (hlo_z : lo ≤ z) (hz_hi : z ≤ hi)
     (he : 0 < e) (hd : 0 < d) (hy_lo : 0 < 1 + e * lo)
     (h_at_z : A * z + B ≤ (max 0 (c0 - c1 * z)) ^ 2 / (d * (1 + e * z)))

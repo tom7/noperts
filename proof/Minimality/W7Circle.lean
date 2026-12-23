@@ -140,12 +140,12 @@ theorem w7_f0 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : ℝ) :
   rw [w7_inner, F.zero 0 0 (by decide), F.zero 0 1 (by decide), F.zero 0 2 (by decide)]
   ring
 
-theorem w7_f1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : ℝ) :
+private theorem w7_f1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : ℝ) :
     ⟪F.N 1, w7 x t⟫ = t * F.f 1 (x 2) := by
   rw [w7_inner, F.zero 1 0 (by decide), F.zero 1 1 (by decide), F.zero 1 6 (by decide)]
   ring
 
-theorem w7_f5 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : ℝ) :
+private theorem w7_f5 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : ℝ) :
     ⟪F.N 5, w7 x t⟫ = F.f 5 (x 0) := by
   rw [w7_inner, F.zero 5 1 (by decide), F.zero 5 2 (by decide), F.zero 5 6 (by decide)]
   ring
@@ -200,7 +200,7 @@ theorem x3_sub_x6 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   module
 
 /-- (c) -/
-theorem t2_sub_t4 {x : Fin 7 → ℝ³} (hC : CbarIn x) :
+private theorem t2_sub_t4 {x : Fin 7 → ℝ³} (hC : CbarIn x) :
     t2 x - t4 x = Delta24 x / ((1 + omega4 x) * (1 + omega5 x)) := by
   have h4 : (0 : ℝ) < 1 + omega4 x := by linarith [hC.2.1]
   have h5 : (0 : ℝ) < 1 + omega5 x := by linarith [hC.2.2.1]

@@ -60,11 +60,11 @@ theorem lexup_le (a b c : ℝ) (h : 0 < a ∨ (a = 0 ∧ 0 < b)) : LexPos3 a b c
   · exact Or.inl h
   · exact Or.inr ⟨h0, Or.inl h1⟩
 
-theorem v1_inner (F : S0xFac 9 s0x_S24 x) (k : Fin 9) (ε : ℝ) :
+private theorem v1_inner (F : S0xFac 9 s0x_S24 x) (k : Fin 9) (ε : ℝ) :
     ⟪F.N k, w7v1 x ε⟫ = ε * (F.f k (x 2) - F.f k (x 6)) := by
   rw [w7v1, real_inner_smul_right, F.inner_sub]
 
-theorem zt_le_of_zlw2_lt {ε t : ℝ} {i j : Fin 7} (h : zlw2 x ε t i < zlw2 x ε t j) :
+private theorem zt_le_of_zlw2_lt {ε t : ℝ} {i j : Fin 7} (h : zlw2 x ε t i < zlw2 x ε t j) :
     zt x t i ≤ zt x t j := by
   by_contra hc; push Not at hc
   exact absurd (zlw2_lt_of_zt_lt ε t hc) (not_lt.2 h.le)
@@ -156,7 +156,7 @@ ties `z3 = z5` or `z3 = z6`). -/
 def PatII7w (x : Fin 7 → ℝ³) : Prop :=
   zt x (tstar x) 3 ≤ zt x (tstar x) 5 ∧ zt x (tstar x) 3 ≤ zt x (tstar x) 6
 
-theorem t6_pos (F : S0xFac 9 s0x_S24 x) (hq : 1 < Yf x 3 1) : 0 < t6 x :=
+private theorem t6_pos (F : S0xFac 9 s0x_S24 x) (hq : 1 < Yf x 3 1) : 0 < t6 x :=
   div_pos (by linarith) (yf3_0_pos' F)
 
 theorem tstar_pos (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) (hq : 1 < Yf x 3 1) : 0 < tstar x :=
@@ -167,7 +167,7 @@ theorem tstar_le_o3 (hC : CbarIn x) : tstar x ≤ omega3 x :=
 
 /-! ### 5. `N3 . w7(t4)` in frame coordinates (correction to A381: `N3 > 0` is NOT free for `t4 < t6`) -/
 
-theorem n3_t4_real {h f2 f6 a b c o3 o4 T : ℝ} (hT : T * (1 + o4) = 1 + o3)
+private theorem n3_t4_real {h f2 f6 a b c o3 o4 T : ℝ} (hT : T * (1 + o4) = 1 + o3)
     (ho4 : o4 * b = a + c - 1) (R4 : h = a * h + b * (f2 + h) + c * (f6 + h)) :
     (h + T * (f2 + h) + (o3 - T) * (f6 + h)) * (a + b + c - 1) =
       -f6 * (b + c + o3 * (1 - a)) := by

@@ -100,7 +100,7 @@ theorem proj_frameMat (u u' v : ℝ³) :
 `⟪e,v⟫ ∈ [a,a+μ]`, `⟪n,v⟫ ∈ [b,b+w]`.  Outer view: orthonormal `u, u'`; three vertices project
 to `(x₀,y₀)`, `(x₀+D,y₀)` (base of length `D`) and `(x₃,y₀+h)` (apex at height `h`, foot
 `x₃ ∈ [x₀, x₀+D]`).  If `μ/D + w/h < 1`, a `μ × w` rectangle fits strictly inside the triangle. -/
-theorem boxApplies_of_plate_triangle (V : Finset ℝ³)
+private theorem boxApplies_of_plate_triangle (V : Finset ℝ³)
     (e n u u' : ℝ³) (hee : ⟪e, e⟫ = 1) (hnn : ⟪n, n⟫ = 1) (hen : ⟪e, n⟫ = 0)
     (huu : ⟪u, u⟫ = 1) (hu'u' : ⟪u', u'⟫ = 1) (huu' : ⟪u, u'⟫ = 0)
     (a b μ w D h x₀ y₀ x₃ : ℝ) (hμ : 0 < μ) (hw : 0 < w) (hD : 0 < D) (hh : 0 < h)

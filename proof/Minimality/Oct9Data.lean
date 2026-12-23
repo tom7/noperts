@@ -29,7 +29,7 @@ structure FacetFn (V : Finset ℝ³) (P Q R : ℝ³) where
   hR : f R = 0
   neg : ∀ w ∈ V, w ≠ P → w ≠ Q → w ≠ R → f w < 0
 
-theorem IsFacetTriangle.nonempty_facetFn {V : Finset ℝ³} {P Q R : ℝ³}
+private theorem IsFacetTriangle.nonempty_facetFn {V : Finset ℝ³} {P Q R : ℝ³}
     (h : IsFacetTriangle V P Q R) : Nonempty (FacetFn V P Q R) := by
   obtain ⟨f, fP, fQ, fR, hf⟩ := h
   obtain ⟨N, hN⟩ := exists_normal_of_affine f

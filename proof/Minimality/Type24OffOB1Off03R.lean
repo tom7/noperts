@@ -82,7 +82,7 @@ def Off03Tie1 {x : Fin 7 → ℝ³} : Prop :=
     ⟪x 1 - x 0, x 3 - x 0⟫ ≠ ⟪x 3 - x 0, x 3 - x 0⟫
 
 /-- Rim `0 3 6 1`, tie `z1 = z0`, `σ = 1`: `016` up, `126` down, `236` down, `012` down (`x 2` not used). -/
-theorem off03tb_fcv_61 {F : S0xFac 9 s0x_S24 x} (hC : Off03Core F) (hT : Off03Tie1 (x := x))
+private theorem off03tb_fcv_61 {F : S0xFac 9 s0x_S24 x} (hC : Off03Core F) (hT : Off03Tie1 (x := x))
     (hf16 : F.f 3 (x 6) < F.f 3 (x 1))
     (hN0 : ⟪F.N 0, off03_n x⟫ < 0) (hN1 : 0 < ⟪F.N 1, off03_n x⟫) (hN5 : ⟪F.N 5, off03_n x⟫ < 0)
     (hN7 : ⟪F.N 7, off03_n x⟫ < 0) : FaceChordView F 3 := by
@@ -134,7 +134,7 @@ theorem off03tb_fcv_61 {F : S0xFac 9 s0x_S24 x} (hC : Off03Core F) (hT : Off03Ti
     · rw [r2]; exact off03_hoff hC 6 l0.ne'
 
 /-- Rim `0 3 2 1`, tie `z1 = z0`, `z0 < z2`, `σ = 1`: `236` up, `012` down, `126` up, `016` up (`x 6` not used). -/
-theorem off03tb_fcv_21p {F : S0xFac 9 s0x_S24 x} (hC : Off03Core F) (hT : Off03Tie1 (x := x))
+private theorem off03tb_fcv_21p {F : S0xFac 9 s0x_S24 x} (hC : Off03Core F) (hT : Off03Tie1 (x := x))
     (h02 : ⟪x 0, off03_n x⟫ < ⟪x 2, off03_n x⟫) (hf21 : F.f 3 (x 2) < F.f 3 (x 1))
     (hN0 : ⟪F.N 0, off03_n x⟫ < 0) (hN1 : 0 < ⟪F.N 1, off03_n x⟫) (hN5 : 0 < ⟪F.N 5, off03_n x⟫)
     (hN7 : 0 < ⟪F.N 7, off03_n x⟫) : FaceChordView F 3 := by
@@ -185,7 +185,7 @@ theorem off03tb_fcv_21p {F : S0xFac 9 s0x_S24 x} (hC : Off03Core F) (hT : Off03T
     · rw [r2]; exact off03_hoff hC 2 h02.ne'
 
 /-- Rim `0 3 2 1`, tie `z1 = z0`, `z2 < z0`, `σ = -1`. -/
-theorem off03tb_fcv_21m {F : S0xFac 9 s0x_S24 x} (hC : Off03Core F) (hT : Off03Tie1 (x := x))
+private theorem off03tb_fcv_21m {F : S0xFac 9 s0x_S24 x} (hC : Off03Core F) (hT : Off03Tie1 (x := x))
     (h20 : ⟪x 2, off03_n x⟫ < ⟪x 0, off03_n x⟫) (hf21 : F.f 3 (x 2) < F.f 3 (x 1))
     (hN0 : ⟪F.N 0, off03_n x⟫ < 0) (hN1 : 0 < ⟪F.N 1, off03_n x⟫) (hN5 : 0 < ⟪F.N 5, off03_n x⟫)
     (hN7 : 0 < ⟪F.N 7, off03_n x⟫) : FaceChordView F 3 := by
@@ -243,11 +243,11 @@ def off03Tp2163 : ZMod 5 → Fin 9 := ![3, 8, 1, 0, 0]
 def off03Sp2163 : ZMod 5 → Fin 9 := ![0, 6, 4, 1, 5]
 
 set_option synthInstance.maxSize 1024 in
-theorem off03_cert2163 : Minimality.T24.Mer.RimCert 3 off03Rim2163 0 off03Tn2163 off03Tp2163 off03Sp2163 := by
+private theorem off03_cert2163 : Minimality.T24.Mer.RimCert 3 off03Rim2163 0 off03Tn2163 off03Tp2163 off03Sp2163 := by
   decide
 
 /-- **Rim `0 3 6 1 2`, generic** (`236`, `126` down, `016`, `012` up, `z2 < z1`): slide `σ = 1`. -/
-theorem off03_fcv_2163
+private theorem off03_fcv_2163
     {F : S0xFac 9 s0x_S24 x} (hC : Off03Core F)
     (h10 : ⟪x 1, off03_n x⟫ ≠ ⟪x 0, off03_n x⟫) (h20 : ⟪x 2, off03_n x⟫ ≠ ⟪x 0, off03_n x⟫)
     (h12 : ⟪x 1, off03_n x⟫ ≠ ⟪x 2, off03_n x⟫) (hf : Off03F3 F)
@@ -285,7 +285,7 @@ theorem off03_fcv_2163
       (intro h; linarith)
 
 /-- **Rim `0 3 6 1 2`, tie `z1 = z0`, `z2 < z0`**, `σ = 1`. -/
-theorem off03tb_fcv_2163 {F : S0xFac 9 s0x_S24 x} (hC : Off03Core F) (hT : Off03Tie1 (x := x))
+private theorem off03tb_fcv_2163 {F : S0xFac 9 s0x_S24 x} (hC : Off03Core F) (hT : Off03Tie1 (x := x))
     (h20 : ⟪x 2, off03_n x⟫ < ⟪x 0, off03_n x⟫)
     (hf1 : F.f 3 (x 6) < F.f 3 (x 1) ∨ F.f 3 (x 2) < F.f 3 (x 1)) (hf26 : F.f 3 (x 2) ≠ F.f 3 (x 6))
     (hN0 : 0 < ⟪F.N 0, off03_n x⟫) (hN1 : 0 < ⟪F.N 1, off03_n x⟫) (hN5 : ⟪F.N 5, off03_n x⟫ < 0)

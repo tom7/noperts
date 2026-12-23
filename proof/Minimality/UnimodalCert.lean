@@ -50,20 +50,20 @@ section Algebra
 
 variable (a b c t u y ω τ : ℝ³) (η : ℝ)
 
-theorem det3_eq_inner_cross : det3 a b u = ⟪cross u a, b⟫ := by
+private theorem det3_eq_inner_cross : det3 a b u = ⟪cross u a, b⟫ := by
   simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
-theorem det3_sub_comm_left : det3 (y - c) b u = -det3 (c - y) b u := by
+private theorem det3_sub_comm_left : det3 (y - c) b u = -det3 (c - y) b u := by
   simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
 /-- The velocity under the translation `τ + η t`. -/
-theorem det3_vel_perturb :
+private theorem det3_vel_perturb :
     det3 a (cross ω y + (τ + η • t)) u = det3 a (cross ω y + τ) u + η * det3 a t u := by
   simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
 end Algebra
 
-theorem cross2_sub_sub (a b q : ℝ²) : cross2 (a - q) (b - q) = cross2 (b - a) (q - a) := by
+private theorem cross2_sub_sub (a b q : ℝ²) : cross2 (a - q) (b - q) = cross2 (b - a) (q - a) := by
   simp [cross2]; ring
 
 theorem eventually_ne_affine {A B : ℝ} (hB : B ≠ 0) :
@@ -153,7 +153,7 @@ end Polygon
 
 /-- **Theorem 7.3 at a rotated view.**  The rotated form of
 `exists_firstOrderInward_of_unimodal`: the points are given before rotating. -/
-theorem exists_firstOrderInward_image_of_unimodal (V : Finset ℝ³) (R : Matrix (Fin 3) (Fin 3) ℝ)
+private theorem exists_firstOrderInward_image_of_unimodal (V : Finset ℝ³) (R : Matrix (Fin 3) (Fin 3) ℝ)
     {k : ℕ} [NeZero k] (x : ZMod k → ℝ³) (hxV : ∀ i, x i ∈ V)
     (hp : IsCcwPolygon (fun i => proj_xy (R.toEuclideanLin (x i))))
     (hin : ∀ v ∈ V, (∀ i, v ≠ x i) → proj_xy (R.toEuclideanLin v) ∈

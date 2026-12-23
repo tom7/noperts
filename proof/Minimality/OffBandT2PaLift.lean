@@ -15,23 +15,23 @@ open Minimality Minimality.OffBandT2Cert Minimality.OffBandT2Res4 Minimality.Off
 
 /-! ## (1) identity (B), per component -/
 
-theorem identB (Z1 Z2 d e f rho0 rho1 : ℝ) (k : Fin 6) :
+private theorem identB (Z1 Z2 d e f rho0 rho1 : ℝ) (k : Fin 6) :
     Z2 * rho1 * cfG ![-d, 1 - e, -f] ![0, Z1, Z2] k +
       ((e - 1) * Z2 - f * Z1) * cfG ![0, Z1, Z2] ![rho0, rho1, 0] k =
     -f * rho1 * cfG ![0, Z1, Z2] ![0, Z1, Z2] k +
       (((e - 1) * Z2 - f * Z1) * rho0 - d * Z2 * rho1) * cfG ![1, 0, 0] ![0, Z1, Z2] k := by
   fin_cases k <;> simp [cfG] <;> ring
 
-theorem cfG_Z (Z1 Z2 : ℝ) :
+private theorem cfG_Z (Z1 Z2 : ℝ) :
     cfG ![0, Z1, Z2] ![0, Z1, Z2] = ![0, Z1 * Z1, Z2 * Z2, 0, 0, Z1 * Z2 + Z2 * Z1] := by
   funext k; fin_cases k <;> simp [cfG]
 
-theorem cfG_e0Z (Z1 Z2 : ℝ) : cfG ![1, 0, 0] ![0, Z1, Z2] = ![0, 0, 0, Z1, Z2, 0] := by
+private theorem cfG_e0Z (Z1 Z2 : ℝ) : cfG ![1, 0, 0] ![0, Z1, Z2] = ![0, 0, 0, Z1, Z2, 0] := by
   funext k; fin_cases k <;> simp [cfG]
 
 /-! ## (2) the target is ObDualOK -/
 
-theorem obDual_target (Z1 Z2 f rho1 D : ℝ) (hf : 0 < f) (hρ : 0 < rho1) (h1 : 0 ≤ Z1) (h2 : 0 ≤ Z2)
+private theorem obDual_target (Z1 Z2 f rho1 D : ℝ) (hf : 0 < f) (hρ : 0 < rho1) (h1 : 0 ≤ Z1) (h2 : 0 ≤ Z2)
     (hZ : Z1 ≠ 0 ∨ Z2 ≠ 0) (hD : 0 ≤ D) :
     ObDualOK ![0, -f * rho1 * (Z1 * Z1), -f * rho1 * (Z2 * Z2), D * Z1, D * Z2,
       -f * rho1 * (Z1 * Z2 + Z2 * Z1)] := by
@@ -60,7 +60,7 @@ theorem obDual_target (Z1 Z2 f rho1 D : ℝ) (hf : 0 < f) (hρ : 0 < rho1) (h1 :
 
 /-! ## (3) the lift, generic label -/
 
-theorem lift_core (x : Sh) (hpa : x.p = x.a) (hqb : 0 ≤ x.q - x.b) (hrc : 0 ≤ x.r - x.c)
+private theorem lift_core (x : Sh) (hpa : x.p = x.a) (hqb : 0 ≤ x.q - x.b) (hrc : 0 ≤ x.r - x.c)
     (hZ : x.q ≠ x.b ∨ x.r ≠ x.c) (hf : 0 < x.f) (lab : Fin 9) (rho0 rho1 : ℝ) (hl7 : lab ≠ 7)
     (hlabS : t2S9 x lab = ![x.p - x.a, x.q - x.b, x.r - x.c])
     (hlabR : t2R9 x lab = ![rho0, rho1, 0]) (hρ : 0 < rho1)
@@ -161,7 +161,7 @@ theorem certOK9_pa_lift (x : Sh) (hpa : x.p = x.a) (hqb : 0 ≤ x.q - x.b) (hrc 
 
 /-! ## (5) cell C1 at `p = a` -/
 
-theorem certOK9_C1_pa (x : Sh) (hx : T2F x) (hc : 0 < x.c) (hf : 0 < x.f) (hpa : x.p = x.a)
+private theorem certOK9_C1_pa (x : Sh) (hx : T2F x) (hc : 0 < x.c) (hf : 0 < x.f) (hpa : x.p = x.a)
     (hhd5 : 0 < hd5 x) (hB4 : 0 < B4 x) (hT1 : 0 < T1 x) (hF1 : 0 < F1c x) (hL : 0 < Lc1 x)
     (htie : tie x = 0) : ∃ lam, CertOK9 x lam := by
   have hb := hx.hb

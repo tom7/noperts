@@ -166,7 +166,7 @@ theorem k0q2_facets (F : S0xFac 9 s0x_S24 x) {a1 b1 c1 g mu q : ℝ}
 
 /-! ### letters e54n with g = 1, and the facet-0 tie variants -/
 
-theorem k0q2_ok54ng1 : viewOK k0le_L54n k0e36_cm {2, 3, 6} {0, 1, 4, 5, 7, 8}
+private theorem k0q2_ok54ng1 : viewOK k0le_L54n k0e36_cm {2, 3, 6} {0, 1, 4, 5, 7, 8}
     [(0, 0, .neg), (1, 0, .neg), (5, 0, .zero), (7, 0, .zero), (7, 1, .neg)]
     [[(2, 0, 0, .pos)], [(4, 3, 0, .neg)], [(0, 4, 0, .pos)]] []
     [[(3, 2), (2, 3)]] = true := by decide

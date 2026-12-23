@@ -68,7 +68,7 @@ theorem v4063_fA6 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht1 : 1 < t
   have hG := not_lt.1 hc
   nlinarith [mul_nonneg hs.le (neg_nonneg.2 hG)]
 
-theorem v4063_fA7 (F : S0xFac 9 s0x_S24 x) (h7 : F.f 7 (x 4) < F.f 7 (x 0)) :
+private theorem v4063_fA7 (F : S0xFac 9 s0x_S24 x) (h7 : F.f 7 (x 4) < F.f 7 (x 0)) :
     0 < ⟪F.N 7, x 0 - x 4⟫ := by
   rw [← F.hN 7 (x 0) (x 4)]; linarith
 

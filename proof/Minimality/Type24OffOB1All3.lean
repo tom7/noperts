@@ -43,7 +43,7 @@ theorem jgl_46u (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0) (
   j64g_46 (j64g_63 F h4 h5)
 
 /-- `6 < 2` along the edge `x 0 - x 4` (`j64g_p` and `4 ~ 6` along it). -/
-theorem jgl_62 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
+private theorem jgl_62 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
     (hra : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) : ⟪x 6, x 0 - x 4⟫ < ⟪x 2, x 0 - x 4⟫ := by
   have p := j64g_p F h4 hra
   have h40 : ⟪x 6 - x 4, x 0 - x 4⟫ = 0 := by
@@ -88,7 +88,7 @@ theorem lexAny_of_jglA (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫
 set_option maxHeartbeats 1000000 in
 /-- **`JGLB`: `2 ~ 5` along `u0`, `2 < 6` along `u0`, `5` strictly below `2` along `e5`**: the edge view
 `(x 0 - x 3, x 5 - x 0, N3)` is a lex cell (rim `3 4 6 2 5`). -/
-theorem lexAny_of_jglB (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
+private theorem lexAny_of_jglB (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
     (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0) (ha4 : 1 ≤ oblX0 x 4) (ha5 : 1 ≤ oblX0 x 5)
     (hw : 1 < oblX0 x 4 ∨ 1 < oblX0 x 5) (hv3 : ⟪x 5, x 5 - x 0⟫ ≤ ⟪x 3, x 5 - x 0⟫)
     (h25 : ⟪x 2, x 0 - x 3⟫ = ⟪x 5, x 0 - x 3⟫) (hb : ⟪x 5, x 5 - x 0⟫ < ⟪x 2, x 5 - x 0⟫)
@@ -116,7 +116,7 @@ def J64GL2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
       (⟪x 5 - x 4, w24 x⟫ = 0 ∨ (⟪F.N 6, w24 x⟫ = 0 ∧ 0 < ⟪x 5 - x 4, w24 x⟫)))
 
 /-- **Without a lex cell, `J64GL ⊆ J64GL2`** (`JGLA`, `JGLB`, `JGLC`). -/
-theorem jgl_GL2_of {F : S0xFac 9 s0x_S24 x} (hL : ¬ Gen.LexAny F) (h : J64GL F) : J64GL2 F := by
+private theorem jgl_GL2_of {F : S0xFac 9 s0x_S24 x} (hL : ¬ Gen.LexAny F) (h : J64GL F) : J64GL2 F := by
   intro h4 h5 hra ha4 ha5 hw hv2 hv3
   rcases h h4 h5 hra ha4 ha5 hw hv2 hv3 with h1 | ⟨h25, h26⟩ | h3 | h4'
   · rcases hv2.lt_or_eq with b | b
@@ -134,7 +134,7 @@ def J64RightG2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   J64GL2 F ∧ J64GL2 (Sym.sym24 F)
 
 /-- **Without a lex cell, `J64RightG ⊆ J64RightG2`**. -/
-theorem jgl_rightG2_of {F : S0xFac 9 s0x_S24 x} (hL : ¬ Gen.LexAny F) (h : J64RightG F) : J64RightG2 F :=
+private theorem jgl_rightG2_of {F : S0xFac 9 s0x_S24 x} (hL : ¬ Gen.LexAny F) (h : J64RightG F) : J64RightG2 F :=
   ⟨jgl_GL2_of hL h.1, jgl_GL2_of (fun h' => hL (Sym.lexAny_sym F h')) h.2⟩
 
 end JGL
@@ -149,7 +149,7 @@ def Q45ResWAll4 (F : S0xFac 9 s0x_S24 x) : Prop :=
     (Q45ResWR9 F ∧ K0S3TieRes F ∧ K0V61Res F ∧ K0E12GRes F)
 
 /-- [PROVED] On the hole, `Q45ResWAll3 ⊆ Q45ResWAll4`. -/
-theorem q45ResWAll4_of_all3 {F : S0xFac 9 s0x_S24 x} (h : Q45ResWAll3 F) (hF : HoleFull x F) :
+private theorem q45ResWAll4_of_all3 {F : S0xFac 9 s0x_S24 x} (h : Q45ResWAll3 F) (hF : HoleFull x F) :
     Q45ResWAll4 F := by
   obtain ⟨hw, hk, hR33, hR34, hR24, ⟨hR31, hG, hJ, hJs⟩, hK⟩ := h
   exact ⟨hw, hk, hR33, hR34, hR24, ⟨hR31, jgl_rightG2_of hF.1.2.2.2.1 hG, hJ, hJs⟩, hK⟩

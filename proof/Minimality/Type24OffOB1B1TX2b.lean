@@ -31,7 +31,7 @@ variable {x : Fin 7 → ℝ³}
 
 /-- Pure real core of `Z1w` (spec 7.2): in the shadow coordinates, `x1 = a e2 + b e6 + d e4`,
 `z - z0 = w1 X + w2 Y`. -/
-theorem b1tx2_Z1w_core {a b d m2 m4 s w1 w2 : ℝ} (ha : 0 < a) (hd : d < 0) (hw0 : 0 < 1 - a - b - d)
+private theorem b1tx2_Z1w_core {a b d m2 m4 s w1 w2 : ℝ} (ha : 0 < a) (hd : d < 0) (hw0 : 0 < 1 - a - b - d)
     (hm2 : 0 < m2) (hm2' : m2 ≤ 1) (hm4 : 0 < m4) (hm24 : 1 < m2 + m4) (hs : 0 < s) (hs1 : s < 1)
     (hr : 0 < b * m4 + d) (hτ : w1 * (1 - m2) - w2 * m4 < 0) :
     (a + b * m2) * w1 + (b * m4 + d) * w2 < 0 ∨
@@ -158,7 +158,7 @@ theorem b1tx2_e5dec (F : S0xFac 9 s0x_S24 x) :
   rw [h, hb2e, hb4e]
 
 /-- Shadow of `x6` along `u0 = x6 - x2` (spec 7.2). -/
-theorem b1tx2_shadow (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) :
+private theorem b1tx2_shadow (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) :
     ⟪x 6 - x 0, x 6 - x 2⟫ = (F.f 3 (x 6) / F.f 3 (x 2)) * ⟪x 2 - x 0, x 6 - x 2⟫ +
       (F.f 2 (x 6) / F.f 2 (x 4)) * ⟪x 4 - x 0, x 6 - x 2⟫ := by
   obtain ⟨b6, hb6, h⟩ := b1tx2_e5dec F
@@ -172,7 +172,7 @@ theorem b1tx2_shadow (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) :
   · linarith
 
 /-- `m2 + m4 > 1` (spec 7.2). -/
-theorem b1tx2_m24 (F : S0xFac 9 s0x_S24 x) (hnH : ¬ HlexB1 x) (hT : Q45TieLocusB1 x) :
+private theorem b1tx2_m24 (F : S0xFac 9 s0x_S24 x) (hnH : ¬ HlexB1 x) (hT : Q45TieLocusB1 x) :
     1 < F.f 3 (x 6) / F.f 3 (x 2) + F.f 2 (x 6) / F.f 2 (x 4) := by
   obtain ⟨b6, hb6, h⟩ := b1tx2_e5dec F
   have hc := sp4_c_pos F hnH

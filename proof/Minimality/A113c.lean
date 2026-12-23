@@ -41,7 +41,7 @@ theorem z0E_113c (F : S0xFac 9 s0x_S24 x) :
   unfold pp
   linear_combination e + (mm x + hh x) * hch
 
-theorem z0pos_113c (c : WCtx x F s t)
+private theorem z0pos_113c (c : WCtx x F s t)
     (hn : (sdOf x).h * (1 - (sdOf x).θ) < (sdOf x).m * (sdOf x).θ) : 0 < ⟪x 0 - x 1, x 6 - x 2⟫ := by
   have a := scA_of_c c
   have hZ : 0 < pp x + mm x + hh x := by

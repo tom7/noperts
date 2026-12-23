@@ -45,7 +45,7 @@ theorem alg_e (gg gb gc bc YY w d1 e f : ℝ) (hw : 0 < w) (hgb : gb ≤ 0) (hbc
       mul_le_mul_of_nonneg_left (le_trans hAB hCA) hf.le]
   exact le_of_mul_le_mul_right this hBpos
 
-theorem gram_N (a b c n : ℝ³) (d' e f w : ℝ) (hn : n = d' • a + e • b + f • c) :
+private theorem gram_N (a b c n : ℝ³) (d' e f w : ℝ) (hn : n = d' • a + e • b + f • c) :
     ⟪n, a + w • c⟫ = d' * (⟪a, a⟫ + w * ⟪a, c⟫) + e * (⟪a, b⟫ + w * ⟪b, c⟫) + f * (⟪a, c⟫ + w * ⟪c, c⟫) ∧
     ⟪a, n⟫ = d' * ⟪a, a⟫ + e * ⟪a, b⟫ + f * ⟪a, c⟫ ∧
     ⟪c, n⟫ = d' * ⟪a, c⟫ + e * ⟪b, c⟫ + f * ⟪c, c⟫ ∧
@@ -56,7 +56,7 @@ theorem gram_N (a b c n : ℝ³) (d' e f w : ℝ) (hn : n = d' • a + e • b +
     simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right,
       real_inner_comm a b, real_inner_comm a c, real_inner_comm b c] <;> ring
 
-theorem gram_PP (a b c : ℝ³) (w : ℝ) :
+private theorem gram_PP (a b c : ℝ³) (w : ℝ) :
     ⟪a + w • c, a + w • b⟫ = ⟪a, a⟫ + w * ⟪a, b⟫ + w * ⟪a, c⟫ + w ^ 2 * ⟪b, c⟫ ∧
     ⟪a + w • c, a + w • c⟫ = ⟪a, a⟫ + 2 * w * ⟪a, c⟫ + w ^ 2 * ⟪c, c⟫ := by
   refine ⟨?_, ?_⟩ <;>
@@ -65,7 +65,7 @@ theorem gram_PP (a b c : ℝ³) (w : ℝ) :
 
 /-! ## data from `FCtx` -/
 
-theorem d_ge1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : A41f2.FCtx x F s t) : 1 ≤ Yf x 5 0 := by
+private theorem d_ge1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : A41f2.FCtx x F s t) : 1 ≤ Yf x 5 0 := by
   obtain ⟨C, hk, -, hE⟩ := C
   obtain ⟨hq1, ht1, he1, hNP, hK, hL, -⟩ := hE
   have hCR := C.1
@@ -76,7 +76,7 @@ theorem d_ge1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : A41f2.FCtx x F s t) : 1 
   by_contra h; push Not at h
   nlinarith [mul_pos_of_neg_of_neg (sub_neg.2 h) hf5]
 
-theorem pdata (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : A41f2.FCtx x F s t) :
+private theorem pdata (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : A41f2.FCtx x F s t) :
     x 3 - x 2 = Yf x 3 0 • ((x 0 - x 1) + omega3 x • (x 6 - x 1)) ∧
     ⟪x 5 - x 0, (x 0 - x 1) + omega3 x • (x 6 - x 1)⟫ = 0 := by
   obtain ⟨C, hk, -, hE⟩ := C
@@ -129,7 +129,7 @@ theorem caps_e (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : A41f2.FCtx x F s t) :
     (by linarith [hmr]) hPP hPos (by linarith) he hf hNP0
   linarith
 
-theorem n7Pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : A41f2.FCtx x F s t) :
+private theorem n7Pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : A41f2.FCtx x F s t) :
     0 < ⟪F.N 7, x 5 - x 0⟫ := by
   have hc := caps_e F C
   have hd1 := d_ge1 F C

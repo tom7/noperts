@@ -176,7 +176,7 @@ theorem eventually_det3_lin (e V₀ V₁ u₀ u₁ : ℝ³)
     rw [hexp, h0, zero_add]; exact mul_pos hκ h2
 
 /-- The velocity of a point under a motion affine in `κ` is affine in `κ`. -/
-theorem cross_add_smul_vel (ω₀ ω₁ τ₀ τ₁ x : ℝ³) (κ : ℝ) :
+private theorem cross_add_smul_vel (ω₀ ω₁ τ₀ τ₁ x : ℝ³) (κ : ℝ) :
     cross (ω₀ + κ • ω₁) x + (τ₀ + κ • τ₁) = (cross ω₀ x + τ₀) + κ • (cross ω₁ x + τ₁) := by
   ext i; fin_cases i <;>
     simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, cross_apply_zero, cross_apply_one,
@@ -215,7 +215,7 @@ macro "rd_unfold" : tactic =>
     hgv_def] ; rd_simp))
 
 /-- `RdHidden` with the triangle's orientation reversed. -/
-theorem rdHidden_of_neg {V : Finset ℝ³} {w x a b c : ℝ³} (ha : a ∈ V) (hb : b ∈ V) (hc : c ∈ V)
+private theorem rdHidden_of_neg {V : Finset ℝ³} {w x a b c : ℝ³} (ha : a ∈ V) (hb : b ∈ V) (hc : c ∈ V)
     (h0 : det3 (b - a) (c - a) w < 0) (h1 : det3 (b - a) (x - a) w < 0)
     (h2 : det3 (c - b) (x - b) w < 0) (h3 : det3 (a - c) (x - c) w < 0) : RdHidden V w x := by
   refine ⟨a, ha, c, hc, b, hb, ?_, ?_, ?_, ?_⟩
@@ -254,14 +254,14 @@ def RdSlideHidden (V : Finset ℝ³) (T U x : ℝ³) : Prop :=
     SlideTest ρ (b - a) (x - a) T U ∧ SlideTest ρ (c - b) (x - b) T U ∧
     SlideTest ρ (a - c) (x - c) T U
 
-theorem RdSlideHidden.eventually {V : Finset ℝ³} {T U x : ℝ³} (h : RdSlideHidden V T U x) :
+private theorem RdSlideHidden.eventually {V : Finset ℝ³} {T U x : ℝ³} (h : RdSlideHidden V T U x) :
     ∀ᶠ κ in 𝓝[>] (0 : ℝ), RdHidden V (T + κ • U) x := by
   obtain ⟨ρ, -, a, ha, b, hb, c, hc, h0, h1, h2, h3⟩ := h
   filter_upwards [eventually_det3_slide h0, eventually_det3_slide h1, eventually_det3_slide h2,
     eventually_det3_slide h3] with κ e0 e1 e2 e3
   exact rdHidden_of_sign ha hb hc e0 e1 e2 e3
 
-theorem SlideTest.sub_smul {ρ : ℝ} {X Y T U : ℝ³} (h : SlideTest ρ X Y T U) (t : ℝ) :
+private theorem SlideTest.sub_smul {ρ : ℝ} {X Y T U : ℝ³} (h : SlideTest ρ X Y T U) (t : ℝ) :
     SlideTest ρ X Y T (U - t • T) := by
   rcases h with h | ⟨h0, h1⟩
   · exact Or.inl h
@@ -270,7 +270,7 @@ theorem SlideTest.sub_smul {ρ : ℝ} {X Y T U : ℝ³} (h : SlideTest ρ X Y T 
       simp only [det3_expand, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]; ring
     rw [this, h0, mul_zero, sub_zero]; exact h1
 
-theorem RdSlideHidden.sub_smul {V : Finset ℝ³} {T U x : ℝ³} (h : RdSlideHidden V T U x)
+private theorem RdSlideHidden.sub_smul {V : Finset ℝ³} {T U x : ℝ³} (h : RdSlideHidden V T U x)
     (t : ℝ) : RdSlideHidden V T (U - t • T) x := by
   obtain ⟨ρ, hρ, a, ha, b, hb, c, hc, h0, h1, h2, h3⟩ := h
   exact ⟨ρ, hρ, a, ha, b, hb, c, hc, h0.sub_smul t, h1.sub_smul t, h2.sub_smul t, h3.sub_smul t⟩

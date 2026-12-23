@@ -36,7 +36,7 @@ open Finset Classify
 
 /-- An affine function vanishing at three non-collinear labelled points is a multiple of their
 orientation determinant. -/
-theorem facet_mul_det {x : Fin 7 → ℝ³} (φ : ℝ³ →ᵃ[ℝ] ℝ) {a b c : Fin 7} (ha : φ (x a) = 0)
+private theorem facet_mul_det {x : Fin 7 → ℝ³} (φ : ℝ³ →ᵃ[ℝ] ℝ) {a b c : Fin 7} (ha : φ (x a) = 0)
     (hb : φ (x b) = 0) (hc : φ (x c) = 0) (hn : cross (x b - x a) (x c - x a) ≠ 0) :
     ∃ m κ : ℝ, 0 < m ∧ ∀ z, φ (x z) * m = κ * D x a b c z := by
   obtain ⟨L, hL⟩ := exists_normal_of_affine φ
@@ -51,7 +51,7 @@ theorem facet_mul_det {x : Fin 7 → ℝ³} (φ : ℝ³ →ᵃ[ℝ] ℝ) {a b c 
   linarith
 
 /-- Two points beneath a facet have orientation determinants of one sign with its triple. -/
-theorem facet_same_sign {x : Fin 7 → ℝ³} (φ : ℝ³ →ᵃ[ℝ] ℝ) {a b c : Fin 7} (ha : φ (x a) = 0)
+private theorem facet_same_sign {x : Fin 7 → ℝ³} (φ : ℝ³ →ᵃ[ℝ] ℝ) {a b c : Fin 7} (ha : φ (x a) = 0)
     (hb : φ (x b) = 0) (hc : φ (x c) = 0) (hn : cross (x b - x a) (x c - x a) ≠ 0) {z w : Fin 7}
     (hz : φ (x z) < 0) (hw : φ (x w) < 0) : 0 < D x a b c z * D x a b c w := by
   obtain ⟨m, κ, hm, h⟩ := facet_mul_det φ ha hb hc hn
@@ -64,7 +64,7 @@ theorem facet_same_sign {x : Fin 7 → ℝ³} (φ : ℝ³ →ᵃ[ℝ] ℝ) {a b 
   nlinarith [mul_nonpos_of_nonneg_of_nonpos (sq_nonneg κ) hle]
 
 /-- A point on a facet (beneath which some point lies) is coplanar with its triple. -/
-theorem facet_det_zero {x : Fin 7 → ℝ³} (φ : ℝ³ →ᵃ[ℝ] ℝ) {a b c : Fin 7} (ha : φ (x a) = 0)
+private theorem facet_det_zero {x : Fin 7 → ℝ³} (φ : ℝ³ →ᵃ[ℝ] ℝ) {a b c : Fin 7} (ha : φ (x a) = 0)
     (hb : φ (x b) = 0) (hc : φ (x c) = 0) (hn : cross (x b - x a) (x c - x a) ≠ 0) {z w : Fin 7}
     (hz : φ (x z) = 0) (hw : φ (x w) < 0) : D x a b c z = 0 := by
   obtain ⟨m, κ, hm, h⟩ := facet_mul_det φ ha hb hc hn
@@ -78,7 +78,7 @@ theorem facet_det_zero {x : Fin 7 → ℝ³} (φ : ℝ³ →ᵃ[ℝ] ℝ) {a b c
   exact (mul_eq_zero.mp h1.symm).resolve_left hκ
 
 /-- A point beneath a facet is off the plane of its triple. -/
-theorem facet_det_ne {x : Fin 7 → ℝ³} (φ : ℝ³ →ᵃ[ℝ] ℝ) {a b c : Fin 7} (ha : φ (x a) = 0)
+private theorem facet_det_ne {x : Fin 7 → ℝ³} (φ : ℝ³ →ᵃ[ℝ] ℝ) {a b c : Fin 7} (ha : φ (x a) = 0)
     (hb : φ (x b) = 0) (hc : φ (x c) = 0) (hn : cross (x b - x a) (x c - x a) ≠ 0) {w : Fin 7}
     (hw : φ (x w) < 0) : D x a b c w ≠ 0 := by
   have := facet_same_sign φ ha hb hc hn hw hw
@@ -87,7 +87,7 @@ theorem facet_det_ne {x : Fin 7 → ℝ³} (φ : ℝ³ →ᵃ[ℝ] ℝ) {a b c :
   exact lt_irrefl _ this
 
 /-- In convex position no three labelled points are collinear. -/
-theorem cross_ne_of_hvert {x : Fin 7 → ℝ³} (hx : Function.Injective x)
+private theorem cross_ne_of_hvert {x : Fin 7 → ℝ³} (hx : Function.Injective x)
     (hvert : ∀ v ∈ univ.image x, v ∉ convexHull ℝ (((univ.image x).erase v : Finset ℝ³) : Set ℝ³))
     {a b c : Fin 7} (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) :
     cross (x b - x a) (x c - x a) ≠ 0 := by
@@ -152,7 +152,7 @@ noncomputable def facetFn345 {x : Fin 7 → ℝ³} (c : ℝ) (h0 : c * D x 3 4 5
 
 /-- Each of `0, 2` lies on the other side of `345` than `6`, at an edge `35` (`34`) of `K`
 whose two faces contain them. -/
-theorem psi_edge {u v w1 w2 p q : ℝ} (huv : 0 < u * v) (hw : 0 < w1 * w2)
+private theorem psi_edge {u v w1 w2 p q : ℝ} (huv : 0 < u * v) (hw : 0 < w1 * w2)
     (e : v = -w1) (hp : p = u) (hq : q = w2) : p * q < 0 := by
   rw [hp, hq]
   rw [e] at huv
@@ -164,7 +164,7 @@ theorem psi_edge {u v w1 w2 p q : ℝ} (huv : 0 < u * v) (hw : 0 < w1 * w2)
   nlinarith [mul_self_nonneg w1]
 
 /-- Two points on the other side than a third are on one side. -/
-theorem same_side {a b c : ℝ} (h1 : a * c < 0) (h2 : b * c < 0) : -b * a < 0 := by
+private theorem same_side {a b c : ℝ} (h1 : a * c < 0) (h2 : b * c < 0) : -b * a < 0 := by
   have h := mul_pos_of_neg_of_neg h1 h2
   have e : (a * c) * (b * c) = (b * a) * c ^ 2 := by ring
   rw [e] at h
@@ -204,6 +204,14 @@ theorem type29_cap {x : Fin 7 → ℝ³} (hx : Function.Injective x)
     facetFnK φQ _ hQ 4 1 5 (by decide) (by decide) (by decide) (by decide)
   let F_apbpc : FacetFn {x 0, x 4, x 1, x 3, x 2, x 5} (x 4) (x 3) (x 2) :=
     facetFnK φ234 _ h234 4 3 2 (by decide) (by decide) (by decide) (by decide)
+  -- the signs at `6`, also read off before the context grows
+  have k0 : F_apbcp.f (x 6) = 0 := (hQ 6).1 (by decide)
+  have k1 : F_abc.f (x 6) < 0 := (h012 6).2 (by decide)
+  have k2 : F_abcp.f (x 6) < 0 := (h015 6).2 (by decide)
+  have k3 : F_abpc.f (x 6) < 0 := (h023 6).2 (by decide)
+  have k4 : F_abpcp.f (x 6) < 0 := (h035 6).2 (by decide)
+  have k5 : F_apbc.f (x 6) < 0 := (h124 6).2 (by decide)
+  have k6 : F_apbpc.f (x 6) < 0 := (h234 6).2 (by decide)
   -- `0, 6` and `2, 6` on opposite sides of `345`
   have s035 := facet_same_sign φ035 ((h035 0).1 (by decide)) ((h035 3).1 (by decide))
     ((h035 5).1 (by decide)) (nc 0 3 5 (by decide) (by decide) (by decide))
@@ -341,9 +349,7 @@ theorem type29_cap {x : Fin 7 → ℝ³} (hx : Function.Injective x)
       a'bc' := F_apbcp
       a'b'c := F_apbpc
       a'b'c' := F_apbpcp }
-  refine ⟨F, ⟨(hQ 6).1 (by decide), ?_, (h012 6).2 (by decide), (h015 6).2 (by decide),
-    (h023 6).2 (by decide), (h035 6).2 (by decide), (h124 6).2 (by decide),
-    (h234 6).2 (by decide)⟩⟩
+  refine ⟨F, ⟨k0, ?_, k1, k2, k3, k4, k5, k6⟩⟩
   show 0 < -D x 3 4 5 1 * det4 (x 3) (x 4) (x 5) (x 6)
   have : det4 (x 3) (x 4) (x 5) (x 6) = D x 3 4 5 6 := rfl
   rw [this]

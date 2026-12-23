@@ -39,13 +39,13 @@ noncomputable def vy (x : Fin 7 → ℝ³) : ℝ := (1 - oblX0 x 5) * oblX6 x 4 
 /-! ## Pure algebra -/
 
 /-- Coplanarity of `x3` with the quad `0345`, times `κ`. -/
-theorem algCop (p q r a b c d e f κ Y Z : ℝ) (R3 : κ = p * κ + q * Y + r * Z)
+private theorem algCop (p q r a b c d e f κ Y Z : ℝ) (R3 : κ = p * κ + q * Y + r * Z)
     (R4 : κ = a * κ + b * Y + c * Z) (R5 : κ = d * κ + e * Y + f * Z) :
     κ * ((c * e - b * f) * (1 - p) - (q * ((1 - d) * c - (1 - a) * f) + r * ((1 - a) * e - (1 - d) * b))) = 0 := by
   linear_combination (c * e - b * f) * R3 + q * (f * R4 - c * R5) + r * (-e * R4 + b * R5)
 
 /-- `t > 0` from facet `046`: `v0 * f3 = (c q - b r) * f5`. -/
-theorem algT (p q r a b c d e f κ Y f3 f5 : ℝ)
+private theorem algT (p q r a b c d e f κ Y f3 f5 : ℝ)
     (Cop : (c * e - b * f) * (1 - p) = q * ((1 - d) * c - (1 - a) * f) + r * ((1 - a) * e - (1 - d) * b))
     (R3 : f3 + κ = p * κ + q * Y + r * κ) (R4 : κ = a * κ + b * Y + c * κ)
     (R5 : f5 + κ = d * κ + e * Y + f * κ) :

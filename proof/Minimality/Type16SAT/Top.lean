@@ -31,7 +31,7 @@ namespace Minimality.H16.SAT
 variable {x : Fin 7 → ℝ³}
 
 /-- Points of a facet list are points of the shape, and the facet is one of eight. -/
-theorem inF_lt (t i : Nat) (h : inF t i = true) : t < 8 ∧ i < 7 := by
+private theorem inF_lt (t i : Nat) (h : inF t i = true) : t < 8 ∧ i < 7 := by
   have ht : t < 8 := by
     by_contra hc
     have e : FSl.getD t [] = [] := by
@@ -43,7 +43,7 @@ theorem inF_lt (t i : Nat) (h : inF t i = true) : t < 8 ∧ i < 7 := by
   exact key t ht i (by simpa [inF] using h)
 
 /-- **`FacOK` of the real data of a type 16 shape.** -/
-theorem facOK_geoF (F : S0xFac 8 V2.fIdx x) : FacOK (geoF F) := by
+private theorem facOK_geoF (F : S0xFac 8 V2.fIdx x) : FacOK (geoF F) := by
   have key : ∀ (t i j : Nat) (ht : t < 8) (hi : i < 7) (hj : j < 7),
       ⟪(geoF F).N t, (geoF F).x i - (geoF F).x j⟫ = F.f ⟨t, ht⟩ (x ⟨i, hi⟩) - F.f ⟨t, ht⟩ (x ⟨j, hj⟩) := by
     intro t i j ht hi hj

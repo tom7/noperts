@@ -53,14 +53,14 @@ def Q4 (z : ZMod 4 → ℝ) : Prop :=
   (z 0 < z 1 ∨ z 0 < z 3 ∨ z 2 < z 1 ∨ z 2 < z 3) ∧
     (z 1 < z 0 ∨ z 3 < z 0 ∨ z 1 < z 2 ∨ z 3 < z 2)
 
-theorem Q4_open : IsOpen {z : ZMod 4 → ℝ | Q4 z} := by
+private theorem Q4_open : IsOpen {z : ZMod 4 → ℝ | Q4 z} := by
   have hlt : ∀ i j : ZMod 4, IsOpen {z : ZMod 4 → ℝ | z i < z j} := fun i j =>
     isOpen_lt (continuous_apply i) (continuous_apply j)
   simp only [Q4, Set.ofPred_and, Set.ofPred_or]
   exact (((hlt 0 1).union ((hlt 0 3).union ((hlt 2 1).union (hlt 2 3)))).inter
     (((hlt 1 0).union ((hlt 3 0).union ((hlt 1 2).union (hlt 3 2))))))
 
-theorem Q4_smul {z : ZMod 4 → ℝ} {a : ℝ} (ha : 0 < a) (h : Q4 z) : Q4 fun i => a * z i := by
+private theorem Q4_smul {z : ZMod 4 → ℝ} {a : ℝ} (ha : 0 < a) (h : Q4 z) : Q4 fun i => a * z i := by
   have key : ∀ {p q : ℝ}, p < q → a * p < a * q := fun h => mul_lt_mul_of_pos_left h ha
   obtain ⟨h1, h2⟩ := h
   refine ⟨?_, ?_⟩
@@ -71,7 +71,7 @@ theorem Q4_smul {z : ZMod 4 → ℝ} {a : ℝ} (ha : 0 < a) (h : Q4 z) : Q4 fun 
     exacts [Or.inl (key h), Or.inr (Or.inl (key h)), Or.inr (Or.inr (Or.inl (key h))),
       Or.inr (Or.inr (Or.inr (key h)))]
 
-theorem Q4_shift {z : ZMod 4 → ℝ} (a : ℝ) (h : Q4 z) : Q4 fun i => z i + a := by
+private theorem Q4_shift {z : ZMod 4 → ℝ} (a : ℝ) (h : Q4 z) : Q4 fun i => z i + a := by
   obtain ⟨h1, h2⟩ := h
   refine ⟨?_, ?_⟩
   · rcases h1 with h | h | h | h
@@ -81,7 +81,7 @@ theorem Q4_shift {z : ZMod 4 → ℝ} (a : ℝ) (h : Q4 z) : Q4 fun i => z i + a
     exacts [Or.inl (by linarith), Or.inr (Or.inl (by linarith)),
       Or.inr (Or.inr (Or.inl (by linarith))), Or.inr (Or.inr (Or.inr (by linarith)))]
 
-theorem Q4_unimodal {z : ZMod 4 → ℝ} (hinj : Function.Injective z) (h : Q4 z) :
+private theorem Q4_unimodal {z : ZMod 4 → ℝ} (hinj : Function.Injective z) (h : Q4 z) :
     IsCyclicUnimodal z := by
   obtain ⟨h1, h2⟩ := h
   refine isCyclicUnimodal_four hinj ⟨h1, h2, ?_, ?_⟩
@@ -121,7 +121,7 @@ theorem t31II_cyc (hsp : 0 < sp) (hsp1 : sp < 1)
     (left; linarith)
 
 /-- The three remaining points in case II, one lemma for each. -/
-theorem t31II_rest1 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
+private theorem t31II_rest1 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1) (hhm : 0 < hm)
     (roof : hp * (1 - sp) < kp * (1 - tp)) (H31 : hp * sp < kp * tp) :
     ∀ i : ZMod 4,
@@ -221,7 +221,7 @@ end T31
 section T31A
 variable {tp hp tm hm sp kp sm km : ℝ}
 
-theorem t31IA_cyc (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (hsm : 0 < sm) (hsm1 : sm < 1)
+private theorem t31IA_cyc (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (hsm : 0 < sm) (hsm1 : sm < 1)
     (hkm : 0 < km) :
     ∀ i j : ZMod 4, j ≠ i → j ≠ i + 1 →
       ST 1 ⟨1, -1, 0⟩ ⟨1, 0, 0⟩
@@ -248,7 +248,7 @@ theorem t31IA_cyc (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (hsm : 0 < sm) (
     simp only [ST, Dc, C3.sub, b0, b1, b2, b3, quad_0, quad_1, quad_2, quad_3]
     (left; linarith)
 
-theorem t31IA_rest1 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
+private theorem t31IA_rest1 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hkp : 0 < kp) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km)
     (roof : hp * (1 - sp) < kp * (1 - tp)) (H31 : hp * sp < kp * tp) :
     ∀ i : ZMod 4,
@@ -276,7 +276,7 @@ theorem t31IA_rest1 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1
   · simp only [ST, Dc, C3.sub, b0, b1, b2, b3, quad_0, quad_1, quad_2, quad_3]
     (left; linarith)
 
-theorem t31IA_rest3 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (hsm : 0 < sm) (hsm1 : sm < 1)
+private theorem t31IA_rest3 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (hsm : 0 < sm) (hsm1 : sm < 1)
     (hkm : 0 < km) :
     ∀ i : ZMod 4,
       ST 1 ⟨1, -1, 0⟩ ⟨1, 0, 0⟩
@@ -302,7 +302,7 @@ theorem t31IA_rest3 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (hsm : 0 < sm)
     | (left; linarith)
     | (right; refine ⟨by ring, by linarith⟩)
 
-theorem t31IA_rest4 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1)
+private theorem t31IA_rest4 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1)
     (hhm : 0 < hm) (hsm : 0 < sm) 
     (hkm : 0 < km) (hst : sm < tm) (Km : km * (1 - tm) = (1 - sm) * hm) :
     ∀ i : ZMod 4,
@@ -343,7 +343,7 @@ end T31A
 section T31B
 variable {tp hp tm hm sp kp sm km : ℝ}
 
-theorem t31IB_cyc (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
+private theorem t31IB_cyc (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hkp : 0 < kp) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km)
     (roof : hp * (1 - sp) < kp * (1 - tp)) (H31 : kp * tp < hp * sp) :
     ∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 →
@@ -382,7 +382,7 @@ theorem t31IB_cyc (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) 
     simp only [ST, Dc, C3.sub, b0, b1, b2, b3, b4, quint_0, quint_1, quint_2, quint_3, quint_4]
     (left; nlinarith)
 
-theorem t31IB_rest3 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
+private theorem t31IB_rest3 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hkp : 0 < kp) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km)
     (roof : hp * (1 - sp) < kp * (1 - tp)) (H31 : kp * tp < hp * sp) :
     ∀ i : ZMod 5,
@@ -420,7 +420,7 @@ theorem t31IB_rest3 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1
     | (left; linarith)
     | (right; refine ⟨by ring, by linarith⟩)
 
-theorem t31IB_rest4 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
+private theorem t31IB_rest4 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1) (hhm : 0 < hm) (hsm : 0 < sm)
     (hkm : 0 < km) (hst : sm < tm) (Km : km * (1 - tm) = (1 - sm) * hm)
     (roof : hp * (1 - sp) < kp * (1 - tp)) (H31 : kp * tp < hp * sp) :
@@ -471,7 +471,7 @@ section AM
 variable {tp hp tm hm sp kp sm km : ℝ}
 
 /-- `T1`: the edge crossing at `m2+ xb`, view `u₁ = m2+ - xb`, rim `(v, m1-, xa, m2+)`. -/
-theorem am1_cyc (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1)
+private theorem am1_cyc (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1)
     (hhm : 0 < hm) :
     ∀ i j : ZMod 4, j ≠ i → j ≠ i + 1 →
       ST 1 ⟨0, sp - 1, kp⟩ ⟨1, -2 * sp, -2 * kp⟩
@@ -502,7 +502,7 @@ theorem am1_cyc (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm : 0 < tm) (ht
     simp only [ST, Dc, C3.sub, b0, b1, b2, b3, quad_0, quad_1, quad_2, quad_3]
     (left; linarith)
 
-theorem am1_rest1 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
+private theorem am1_rest1 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1) (hhm : 0 < hm)
     (roof : hp * (1 - sp) < kp * (1 - tp)) :
     ∀ i : ZMod 4,
@@ -536,7 +536,7 @@ theorem am1_rest1 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) 
   · simp only [ST, Dc, C3.sub, b0, b1, b2, b3, quad_0, quad_1, quad_2, quad_3]
     (left; nlinarith)
 
-theorem am1_rest5 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1)
+private theorem am1_rest5 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1)
     (hhm : 0 < hm) :
     ∀ i : ZMod 4,
       ST 1 ⟨0, sp - 1, kp⟩ ⟨1, -2 * sp, -2 * kp⟩
@@ -564,7 +564,7 @@ theorem am1_rest5 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm : 0 < tm) (
     | (left; linarith)
     | (right; refine ⟨by ring, by linarith⟩)
 
-theorem am1_rest6 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1)
+private theorem am1_rest6 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1)
     (hhm : 0 < hm) (hsm1 : sm < 1) (hkm : 0 < km)
     (A1 : (1 - sp) * km < sm * kp) :
     ∀ i : ZMod 4,
@@ -599,7 +599,7 @@ theorem am1_rest6 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm : 0 < tm) (
 
 /-- `T2`: the edge crossing at `m2+ xa`, view `u₂ = m2+ - xa`, rim `(m2+, m1+, v, m2-, xb)`; the
 tilt `(xb - m2+) + b (m1+ - m2+)`. -/
-theorem am2_cyc {b : ℝ} (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp)
+private theorem am2_cyc {b : ℝ} (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp)
     (htp1 : tp < 1) (hhp : 0 < hp) (hkp : 0 < kp) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km)
     (roof : hp * (1 - sp) < kp * (1 - tp)) :
     ∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 →
@@ -637,7 +637,7 @@ theorem am2_cyc {b : ℝ} (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp)
     simp only [ST, Dc, C3.sub, b0, b1, b2, b3, b4, quint_0, quint_1, quint_2, quint_3, quint_4]
     (left; nlinarith)
 
-theorem am2_rest3 {b : ℝ} (hb : 0 < b) (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp)
+private theorem am2_rest3 {b : ℝ} (hb : 0 < b) (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp)
     (htp1 : tp < 1) (hhp : 0 < hp) (hkp : 0 < kp) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km)
     (roof : hp * (1 - sp) < kp * (1 - tp)) :
     ∀ i : ZMod 5,
@@ -679,7 +679,7 @@ theorem am2_rest3 {b : ℝ} (hb : 0 < b) (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0
     | (left; linarith)
     | (right; refine ⟨by ring, by nlinarith⟩)
 
-theorem am2_rest4 {b : ℝ} (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp)
+private theorem am2_rest4 {b : ℝ} (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp)
     (htp1 : tp < 1) (hhp : 0 < hp) (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1) (hhm : 0 < hm)
     (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km)
     (roof : hp * (1 - sp) < kp * (1 - tp))
@@ -733,7 +733,7 @@ theorem am2_rest4 {b : ℝ} (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp)
 
 /-- The three impossible double peaks of `T2` (`FEWER-FACES-PROOFS.md` 27.27, translated by `M`):
 the depths are `z = c₀ ζ + c₂ Y + c₃ Z` on the screen coordinates `(Y, Z, ζ)`. -/
-theorem am2_pair13 {c0 c2 c3 z0 z1 z2 z3 z4 : ℝ} (hc0 : 0 < c0) (htp : 0 < tp) (htp1 : tp < 1)
+private theorem am2_pair13 {c0 c2 c3 z0 z1 z2 z3 z4 : ℝ} (hc0 : 0 < c0) (htp : 0 < tp) (htp1 : tp < 1)
     (hhp : 0 < hp) (hsm1 : sm < 1) (hsm : 0 < sm) (hkm : 0 < km)
     (e0 : z0 = c2 * sp + c3 * kp) (e1 : z1 = -c0 * tp + c2 * sp * tp + c3 * (hp + kp * tp))
     (e2 : z2 = 0) (e3 : z3 = c2 * sm - c3 * km) (e4 : z4 = c2) :
@@ -750,7 +750,7 @@ theorem am2_pair13 {c0 c2 c3 z0 z1 z2 z3 z4 : ℝ} (hc0 : 0 < c0) (htp : 0 < tp)
     mul_nonneg hm3.le (sub_nonneg.2 c3'), mul_nonneg hm4.le (sub_nonneg.2 c4),
     mul_pos hc0 (mul_pos htp hkm)]
 
-theorem am2_pair14 {c0 c2 c3 z0 z1 z2 z3 z4 : ℝ} (hc0 : 0 < c0) (htp : 0 < tp) (htp1 : tp < 1)
+private theorem am2_pair14 {c0 c2 c3 z0 z1 z2 z3 z4 : ℝ} (hc0 : 0 < c0) (htp : 0 < tp) (htp1 : tp < 1)
     (hhp : 0 < hp) (hsp : 0 < sp) (hsp1 : sp < 1)
     (roof : hp * (1 - sp) < kp * (1 - tp))
     (e0 : z0 = c2 * sp + c3 * kp) (e1 : z1 = -c0 * tp + c2 * sp * tp + c3 * (hp + kp * tp))
@@ -771,7 +771,7 @@ theorem am2_pair14 {c0 c2 c3 z0 z1 z2 z3 z4 : ℝ} (hc0 : 0 < c0) (htp : 0 < tp)
     mul_nonneg hm6.le (sub_nonneg.2 c6),
     mul_pos hc0 (add_pos (mul_pos htp hm1) (mul_pos htp hm2))]
 
-theorem am2_pair24 {c0 c2 c3 z0 z1 z2 z3 z4 : ℝ} (hc3 : 0 < c3) (hsm : 0 < sm) (hsm1 : sm < 1)
+private theorem am2_pair24 {c0 c2 c3 z0 z1 z2 z3 z4 : ℝ} (hc3 : 0 < c3) (hsm : 0 < sm) (hsm1 : sm < 1)
     (hkm : 0 < km) (hsp1 : sp < 1) (hkp : 0 < kp)
     (A1 : (1 - sp) * km < sm * kp)
     (e0 : z0 = c2 * sp + c3 * kp) (e1 : z1 = -c0 * tp + c2 * sp * tp + c3 * (hp + kp * tp))
@@ -837,22 +837,22 @@ theorem Q4_eventually {z w : ZMod 4 → ℝ}
 def Q5c (z : ZMod 5 → ℝ) : Prop :=
   z 1 < z 0 ∧ z 2 < z 1 ∧ z 2 < z 3 ∧ z 3 < z 4 ∧ z 0 < z 4
 
-theorem Q5c_open : IsOpen {z : ZMod 5 → ℝ | Q5c z} := by
+private theorem Q5c_open : IsOpen {z : ZMod 5 → ℝ | Q5c z} := by
   have hlt : ∀ i j : ZMod 5, IsOpen {z : ZMod 5 → ℝ | z i < z j} := fun i j =>
     isOpen_lt (continuous_apply i) (continuous_apply j)
   simp only [Q5c, Set.ofPred_and]
   exact (hlt 1 0).inter ((hlt 2 1).inter ((hlt 2 3).inter ((hlt 3 4).inter (hlt 0 4))))
 
-theorem Q5c_smul {z : ZMod 5 → ℝ} {a : ℝ} (ha : 0 < a) (h : Q5c z) : Q5c fun i => a * z i := by
+private theorem Q5c_smul {z : ZMod 5 → ℝ} {a : ℝ} (ha : 0 < a) (h : Q5c z) : Q5c fun i => a * z i := by
   obtain ⟨h1, h2, h3, h4, h5⟩ := h
   exact ⟨mul_lt_mul_of_pos_left h1 ha, mul_lt_mul_of_pos_left h2 ha,
     mul_lt_mul_of_pos_left h3 ha, mul_lt_mul_of_pos_left h4 ha, mul_lt_mul_of_pos_left h5 ha⟩
 
-theorem Q5c_shift {z : ZMod 5 → ℝ} (a : ℝ) (h : Q5c z) : Q5c fun i => z i + a := by
+private theorem Q5c_shift {z : ZMod 5 → ℝ} (a : ℝ) (h : Q5c z) : Q5c fun i => z i + a := by
   obtain ⟨h1, h2, h3, h4, h5⟩ := h
   exact ⟨by linarith, by linarith, by linarith, by linarith, by linarith⟩
 
-theorem Q5c_unimodal {z : ZMod 5 → ℝ} (hinj : Function.Injective z) (h : Q5c z) :
+private theorem Q5c_unimodal {z : ZMod 5 → ℝ} (hinj : Function.Injective z) (h : Q5c z) :
     IsCyclicUnimodal z := by
   obtain ⟨h1, h2, h3, h4, h5⟩ := h
   obtain ⟨a0, a1, a2, a3, a4⟩ := zmod5_add_one
@@ -895,7 +895,7 @@ def Q5p (z : ZMod 5 → ℝ) : Prop :=
   (z 3 < z 2 ∨ z 3 < z 4 ∨ z 0 < z 4 ∨ z 0 < z 1) ∧
   (z 4 < z 3 ∨ z 4 < z 0 ∨ z 1 < z 0 ∨ z 1 < z 2)
 
-theorem Q5p_open : IsOpen {z : ZMod 5 → ℝ | Q5p z} := by
+private theorem Q5p_open : IsOpen {z : ZMod 5 → ℝ | Q5p z} := by
   have hlt : ∀ i j : ZMod 5, IsOpen {z : ZMod 5 → ℝ | z i < z j} := fun i j =>
     isOpen_lt (continuous_apply i) (continuous_apply j)
   have h4 : ∀ a b c d e f g h : ZMod 5, IsOpen {z : ZMod 5 → ℝ |
@@ -905,7 +905,7 @@ theorem Q5p_open : IsOpen {z : ZMod 5 → ℝ | Q5p z} := by
   exact (h4 0 4 0 1 2 1 2 3).inter ((h4 1 0 1 2 3 2 3 4).inter ((h4 2 1 2 3 4 3 4 0).inter
     ((h4 3 2 3 4 0 4 0 1).inter (h4 4 3 4 0 1 0 1 2))))
 
-theorem Q5p_smul {z : ZMod 5 → ℝ} {a : ℝ} (ha : 0 < a) (h : Q5p z) : Q5p fun i => a * z i := by
+private theorem Q5p_smul {z : ZMod 5 → ℝ} {a : ℝ} (ha : 0 < a) (h : Q5p z) : Q5p fun i => a * z i := by
   have key : ∀ {p q : ℝ}, p < q → a * p < a * q := fun h => mul_lt_mul_of_pos_left h ha
   obtain ⟨q0, q1, q2, q3, q4⟩ := h
   have m : ∀ {i1 j1 i2 j2 i3 j3 i4 j4 : ZMod 5},
@@ -917,7 +917,7 @@ theorem Q5p_smul {z : ZMod 5 → ℝ} {a : ℝ} (ha : 0 < a) (h : Q5p z) : Q5p f
       Or.inr (Or.inr (Or.inr (key h)))]
   exact ⟨m q0, m q1, m q2, m q3, m q4⟩
 
-theorem Q5p_shift {z : ZMod 5 → ℝ} (a : ℝ) (h : Q5p z) : Q5p fun i => z i + a := by
+private theorem Q5p_shift {z : ZMod 5 → ℝ} (a : ℝ) (h : Q5p z) : Q5p fun i => z i + a := by
   obtain ⟨q0, q1, q2, q3, q4⟩ := h
   have m : ∀ {i1 j1 i2 j2 i3 j3 i4 j4 : ZMod 5},
       (z i1 < z j1 ∨ z i2 < z j2 ∨ z i3 < z j3 ∨ z i4 < z j4) →
@@ -928,7 +928,7 @@ theorem Q5p_shift {z : ZMod 5 → ℝ} (a : ℝ) (h : Q5p z) : Q5p fun i => z i 
       Or.inr (Or.inr (Or.inl (by linarith))), Or.inr (Or.inr (Or.inr (by linarith)))]
   exact ⟨m q0, m q1, m q2, m q3, m q4⟩
 
-theorem Q5p_unimodal {z : ZMod 5 → ℝ} (hinj : Function.Injective z) (h : Q5p z) :
+private theorem Q5p_unimodal {z : ZMod 5 → ℝ} (hinj : Function.Injective z) (h : Q5p z) :
     IsCyclicUnimodal z := by
   obtain ⟨q0, q1, q2, q3, q4⟩ := h
   obtain ⟨a0, a1, a2, a3, a4⟩ := zmod5_add_one
@@ -978,7 +978,7 @@ theorem Q5p_eventually {z w : ZMod 5 → ℝ}
 section T32
 variable {tp hp tm hm sp kp sm km : ℝ}
 
-theorem t32_cyc (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
+private theorem t32_cyc (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hkp : 0 < kp) (roof : hp * (1 - sp) < kp * (1 - tp)) :
     ∀ i j : ZMod 4, j ≠ i → j ≠ i + 1 →
       ST (-1) ⟨0, sp, kp⟩ ⟨tp, 1 - 2 * sp, hp - 2 * kp⟩
@@ -1003,7 +1003,7 @@ theorem t32_cyc (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (h
     simp only [ST, Dc, C3.sub, b0, b1, b2, b3, quad_0, quad_1, quad_2, quad_3]
     (left; linarith)
 
-theorem t32_rest0 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
+private theorem t32_rest0 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hkp : 0 < kp) :
     ∀ i : ZMod 4,
       ST (-1) ⟨0, sp, kp⟩ ⟨tp, 1 - 2 * sp, hp - 2 * kp⟩
@@ -1028,7 +1028,7 @@ theorem t32_rest0 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) 
     | (right; refine ⟨by ring, by linarith⟩)
 
 /-- `m1-` is strictly inside the shadow (needs `c+ > b-`). -/
-theorem t32_rest4 (hsp : 0 < sp) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
+private theorem t32_rest4 (hsp : 0 < sp) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1) (hhm : 0 < hm)
     (H32 : hm * sp < kp * (1 - tm)) :
     ∀ i : ZMod 4,
@@ -1058,7 +1058,7 @@ theorem t32_rest4 (hsp : 0 < sp) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (left; linarith)
 
 /-- `m2-` lies on the side `[m2+, xb]` of the shadow (the face `0256` is seen edge-on). -/
-theorem t32_rest6 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
+private theorem t32_rest6 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hkp : 0 < kp) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km)
     (hy6 : kp * sm + sp * km < kp) :
     ∀ i : ZMod 4,
@@ -1091,7 +1091,7 @@ theorem t32_rest6 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) 
 
 end T32
 
-theorem B_of_neg {p q r z0 z1 z2 z3 : ℝ} (hp : 0 < p) (hq : 0 < q) (hr : 0 < r)
+private theorem B_of_neg {p q r z0 z1 z2 z3 : ℝ} (hp : 0 < p) (hq : 0 < q) (hr : 0 < r)
     (h : p * z1 + (q + r) * z3 - (q + p) * z0 - r * z2 < 0) :
     z1 < z0 ∨ z3 < z0 ∨ z1 < z2 ∨ z3 < z2 := by
   by_contra hc
@@ -1110,7 +1110,7 @@ theorem B_lex {z w : ZMod 4 → ℝ} {p q r : ℝ} (hp : 0 < p) (hq : 0 < q) (hr
   · exact Or.inr (Or.inr (Or.inl (Or.inl h)))
   · exact Or.inr (Or.inr (Or.inr (Or.inl h)))
 
-theorem B_of_neg4 {p q r s z0 z1 z2 z3 : ℝ} (hp : 0 < p) (hq : 0 < q) (hr : 0 < r) (hs : 0 < s)
+private theorem B_of_neg4 {p q r s z0 z1 z2 z3 : ℝ} (hp : 0 < p) (hq : 0 < q) (hr : 0 < r) (hs : 0 < s)
     (hT : p + q = r + s) (h : p * z1 + q * z3 - r * z2 - s * z0 < 0) :
     z1 < z0 ∨ z3 < z0 ∨ z1 < z2 ∨ z3 < z2 := by
   by_contra hc
@@ -1127,7 +1127,7 @@ theorem B_of_neg4 {p q r s z0 z1 z2 z3 : ℝ} (hp : 0 < p) (hq : 0 < q) (hr : 0 
     mul_nonneg (mul_pos hq hs).le (sub_nonneg.2 c2),
     mul_nonneg (mul_pos hq hr).le (sub_nonneg.2 c4)]
 
-theorem B_lex4 {z w : ZMod 4 → ℝ} {p q r s : ℝ} (hp : 0 < p) (hq : 0 < q) (hr : 0 < r)
+private theorem B_lex4 {z w : ZMod 4 → ℝ} {p q r s : ℝ} (hp : 0 < p) (hq : 0 < q) (hr : 0 < r)
     (hs : 0 < s) (hT : p + q = r + s) (h : p * z 1 + q * z 3 - r * z 2 - s * z 0 < 0) :
     (z 1 < z 0 ∨ (z 1 = z 0 ∧ w 1 < w 0)) ∨ (z 3 < z 0 ∨ (z 3 = z 0 ∧ w 3 < w 0)) ∨
       (z 1 < z 2 ∨ (z 1 = z 2 ∧ w 1 < w 2)) ∨ (z 3 < z 2 ∨ (z 3 = z 2 ∧ w 3 < w 2)) := by
@@ -1359,7 +1359,7 @@ variable {x : Fin 7 → ℝ³} (F : Frame09 x)
 lemma fin7_cases (j : Fin 7) : j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 3 ∨ j = 4 ∨ j = 5 ∨ j = 6 := by
   revert j; decide
 
-lemma ptC_eq (j : Fin 7) : F.ptC j = ⟨F.cx j, F.cy j, F.cz j⟩ := rfl
+private lemma ptC_eq (j : Fin 7) : F.ptC j = ⟨F.cx j, F.cy j, F.cz j⟩ := rfl
 
 lemma roof' : F.S.hp * (1 - F.S.sp) < F.S.kp * (1 - F.S.tp) := by
   have h := F.S.bp_lt_dp
@@ -1367,12 +1367,12 @@ lemma roof' : F.S.hp * (1 - F.S.sp) < F.S.kp * (1 - F.S.tp) := by
   have hs := F.S.sp_lt; have ht := F.S.tp_lt
   nlinarith [mul_lt_mul_of_pos_right h (mul_pos (sub_pos.2 ht) (sub_pos.2 hs))]
 
-lemma H32_of (h : F.S.bm < F.S.cp) : F.S.hm * F.S.sp < F.S.kp * (1 - F.S.tm) := by
+private lemma H32_of (h : F.S.bm < F.S.cp) : F.S.hm * F.S.sp < F.S.kp * (1 - F.S.tm) := by
   have e1 := F.S.bm_mul; have e2 := F.S.cp_mul
   have hs := F.S.sp_pos; have ht := F.S.tm_lt
   nlinarith [mul_lt_mul_of_pos_right h (mul_pos (sub_pos.2 ht) hs)]
 
-lemma hy6_of (h : F.S.bm < F.S.cp) : F.S.kp * F.S.sm + F.S.sp * F.S.km < F.S.kp := by
+private lemma hy6_of (h : F.S.bm < F.S.cp) : F.S.kp * F.S.sm + F.S.sp * F.S.km < F.S.kp := by
   have e1 := F.S.km_eq; have e2 := F.S.cp_mul
   have hs := F.S.sp_pos; have hm := F.S.sm_lt
   nlinarith [mul_lt_mul_of_pos_left h (mul_pos hs (sub_pos.2 hm))]
@@ -1380,7 +1380,7 @@ lemma hy6_of (h : F.S.bm < F.S.cp) : F.S.kp * F.S.sm + F.S.sp * F.S.km < F.S.kp 
 /-- **27.32's `M`-image** (Proposition 27.32, `c+ > d- = b-`): the edge crossing at `m2+ v` with
 apex `m2+`; the rim is `(m2+, xb, xa, m1+)`, and the only failure pattern needs
 `φ(xa - xb) ≥ 0`, but `φ(xa - xb) = s+ (A12 - A22) < 0`. -/
-theorem t32M (hA : F.a12 < F.a22) (h : F.S.bm < F.S.cp) :
+private theorem t32M (hA : F.a12 < F.a22) (h : F.S.bm < F.S.cp) :
     IsRupert (Finset.univ.image x) := by
   have hsp := F.S.sp_pos; have hsp1 := F.S.sp_lt; have htp := F.S.tp_pos; have htp1 := F.S.tp_lt
   have hhp := F.S.hp_pos; have hkp := F.S.kp_pos; have htm := F.S.tm_pos; have htm1 := F.S.tm_lt
@@ -1439,7 +1439,7 @@ lemma ptC_pts :
 
 /-- **27.31, case II** (`t- < s-`, `a+ < c+`; the edge crossing at `xa xb`, apex `xa`): the rim
 `(v, m1-, xa, m2+)` of the folded plane, the tilt `-u₁`. -/
-theorem t31II (hA1 : F.a12 ≤ F.a11) (hts : F.S.tm < F.S.sm) (hac : F.S.ap < F.S.cp) :
+private theorem t31II (hA1 : F.a12 ≤ F.a11) (hts : F.S.tm < F.S.sm) (hac : F.S.ap < F.S.cp) :
     IsRupert (Finset.univ.image x) := by
   have hsp := F.S.sp_pos; have hsp1 := F.S.sp_lt; have htp := F.S.tp_pos; have htp1 := F.S.tp_lt
   have hhp := F.S.hp_pos; have hkp := F.S.kp_pos; have htm := F.S.tm_pos; have htm1 := F.S.tm_lt
@@ -1488,7 +1488,7 @@ theorem t31II (hA1 : F.a12 ≤ F.a11) (hts : F.S.tm < F.S.sm) (hac : F.S.ap < F.
 
 /-- **27.31, case I-A** (`s- < t-`, `a+ < c+`; apex `xb`): the rim `(v, m2-, xb, m2+)`, the tilt
 `+u₁`. -/
-theorem t31IA (hA2 : F.a12 < F.a22) (hst : F.S.sm < F.S.tm) (hac : F.S.ap < F.S.cp) :
+private theorem t31IA (hA2 : F.a12 < F.a22) (hst : F.S.sm < F.S.tm) (hac : F.S.ap < F.S.cp) :
     IsRupert (Finset.univ.image x) := by
   have hsp := F.S.sp_pos; have hsp1 := F.S.sp_lt; have htp := F.S.tp_pos; have htp1 := F.S.tp_lt
   have hhp := F.S.hp_pos; have hkp := F.S.kp_pos; have htm := F.S.tm_pos; have htm1 := F.S.tm_lt
@@ -1528,7 +1528,7 @@ lemma H31'_of (h : F.S.cp < F.S.ap) : F.S.kp * F.S.tp < F.S.hp * F.S.sp := by
 
 /-- **27.31, case I-B** (`s- < t-`, `a+ > c+`; apex `xb`): the rim `(v, m2-, xb, m2+, m1+)`,
 the tilt `+u₁`. -/
-theorem t31IB (hA1 : F.a12 ≤ F.a11) (hA2 : F.a12 < F.a22) (hst : F.S.sm < F.S.tm)
+private theorem t31IB (hA1 : F.a12 ≤ F.a11) (hA2 : F.a12 < F.a22) (hst : F.S.sm < F.S.tm)
     (hac : F.S.cp < F.S.ap) : IsRupert (Finset.univ.image x) := by
   have hsp := F.S.sp_pos; have hsp1 := F.S.sp_lt; have htp := F.S.tp_pos; have htp1 := F.S.tp_lt
   have hhp := F.S.hp_pos; have hkp := F.S.kp_pos; have htm := F.S.tm_pos; have htm1 := F.S.tm_lt
@@ -1580,7 +1580,7 @@ theorem t31IB (hA1 : F.a12 ≤ F.a11) (hA2 : F.a12 < F.a22) (hst : F.S.sm < F.S.
           linarith [mul_pos h11 htp]
 
 /-- **Theorem 27.31 for type 09** (off the special positions `t- = s-`, `a+ = c+`). -/
-theorem t31 (hA1 : F.a12 ≤ F.a11) (hA2 : F.a12 < F.a22) :
+private theorem t31 (hA1 : F.a12 ≤ F.a11) (hA2 : F.a12 < F.a22) :
     F.S.tm ≠ F.S.sm → F.S.ap ≠ F.S.cp → (¬ F.S.tm < F.S.sm ∨ ¬ F.S.cp < F.S.ap) →
       IsRupert (Finset.univ.image x) := by
   intro h1 h2 h3
@@ -1605,7 +1605,7 @@ noncomputable def g12 : ℝ :=
   F.a12 * (1 - F.S.sp) - F.a22 * F.S.sp * (1 - F.S.sp) + F.gg * F.S.kp ^ 2
 
 /-- **`A^M`, the test `T1`** (edge crossing at `m2+ xb`): unimodal when `⟨u₁, u₂⟩ > 0`. -/
-theorem amT1 (hg : 0 < F.g12) (A1 : F.S.cm < F.S.dp) :
+private theorem amT1 (hg : 0 < F.g12) (A1 : F.S.cm < F.S.dp) :
     IsRupert (Finset.univ.image x) := by
   have hsp := F.S.sp_pos; have hsp1 := F.S.sp_lt; have htp := F.S.tp_pos; have htp1 := F.S.tp_lt
   have hhp := F.S.hp_pos; have hkp := F.S.kp_pos; have htm := F.S.tm_pos; have htm1 := F.S.tm_lt
@@ -1645,7 +1645,7 @@ theorem amT1 (hg : 0 < F.g12) (A1 : F.S.cm < F.S.dp) :
     · simp only [hzz, hPq, GG, Gf, quad_0, quad_1, quad_2, quad_3]
       linarith [mul_pos hsp (mul_pos hhm hnu)]
 
-lemma A2_of (h : F.S.hm < F.S.tm * (F.S.kp + F.S.sp * F.S.cm)) :
+private lemma A2_of (h : F.S.hm < F.S.tm * (F.S.kp + F.S.sp * F.S.cm)) :
     F.S.hm * F.S.sm < F.S.tm * F.S.kp * F.S.sm + F.S.tm * F.S.sp * F.S.km := by
   have e := F.S.cm_mul
   have hs := F.S.sm_pos
@@ -1654,7 +1654,7 @@ lemma A2_of (h : F.S.hm < F.S.tm * (F.S.kp + F.S.sp * F.S.cm)) :
       F.S.tm * F.S.kp * F.S.sm + F.S.tm * F.S.sp * F.S.km := by rw [← e]; ring
   linarith
 
-lemma A3_of (h : F.S.hm < F.S.kp * F.S.tm + F.S.dm * (1 - F.S.sp * F.S.tm)) :
+private lemma A3_of (h : F.S.hm < F.S.kp * F.S.tm + F.S.dm * (1 - F.S.sp * F.S.tm)) :
     F.S.hm * (1 - F.S.sm) < F.S.kp * F.S.tm * (1 - F.S.sm) + F.S.km * (1 - F.S.sp * F.S.tm) := by
   have e1 := F.S.dm_eq; have e2 := F.S.km_eq
   have hs := F.S.sm_lt
@@ -1665,7 +1665,7 @@ lemma A3_of (h : F.S.hm < F.S.kp * F.S.tm + F.S.dm * (1 - F.S.sp * F.S.tm)) :
   linarith
 
 /-- **`A^M`, the test `T2`** (edge crossing at `m2+ xa`): unimodal when `⟨u₁, u₂⟩ ≤ 0`. -/
-theorem amT2 (hg : F.g12 ≤ 0) (A1 : F.S.cm < F.S.dp)
+private theorem amT2 (hg : F.g12 ≤ 0) (A1 : F.S.cm < F.S.dp)
     (A2 : F.S.hm < F.S.tm * (F.S.kp + F.S.sp * F.S.cm))
     (A3 : F.S.hm < F.S.kp * F.S.tm + F.S.dm * (1 - F.S.sp * F.S.tm)) :
     IsRupert (Finset.univ.image x) := by
@@ -1742,7 +1742,7 @@ theorem amT2 (hg : F.g12 ≤ 0) (A1 : F.S.cm < F.S.dp)
 /-- **Corollary 27.29, row `A^M`** (type 09): at the frame's metric, the pair of tests at `m2+`
 (`T1` at `m2+ xb`, `T2` at `m2+ xa`) — one of them is unimodal according to the sign of
 `⟨u₁, u₂⟩_G`.  No acuteness is needed. -/
-theorem amM (h : F.S.AM) : IsRupert (Finset.univ.image x) := by
+private theorem amM (h : F.S.AM) : IsRupert (Finset.univ.image x) := by
   obtain ⟨A1, A2, A3⟩ := h
   by_cases hg : 0 < F.g12
   · exact F.amT1 hg A1

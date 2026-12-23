@@ -28,7 +28,7 @@ open Minimality Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT Minimality.
 namespace Minimality.T24.A19
 
 /-- Frame form of `b1245`: `a5 c4 - a4 c5`. -/
-theorem frame1245 {x : Fin 7 → ℝ³} (hD : det24 x ≠ 0) :
+private theorem frame1245 {x : Fin 7 → ℝ³} (hD : det24 x ≠ 0) :
     oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 = b1245 x / det24 x := by
   have := plucker (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) (x 4 - x 1) (x 5 - x 1)
   unfold oblX0 oblX6 b1245

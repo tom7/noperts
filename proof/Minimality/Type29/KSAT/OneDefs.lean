@@ -81,19 +81,19 @@ def clausesOne : List (List LitW) :=
 variable {x : Fin 7 → ℝ³}
 
 /-- A nonzero atom makes one of its two literals true. -/
-theorem pm_true (g : Geo) (v : V) (hv : rho g v = decide (0 < g.atom v)) (h : g.atom v ≠ 0) :
+private theorem pm_true (g : Geo) (v : V) (hv : rho g v = decide (0 < g.atom v)) (h : g.atom v ≠ 0) :
     evalW (rhoW g) (true, W.base v) = true ∨ evalW (rhoW g) (true, W.base (V.ng v)) = true := by
   rcases lt_or_gt_of_ne h with h | h
   · right; show evalL (rho g) (true, V.ng v) = true; simp [evalL, rho, h]
   · left; show evalL (rho g) (true, v) = true; simp [evalL, hv, h]
 
-theorem tpq_true (g : Geo) (e f : Nat) (h : ⟪g.vv e, g.vv f⟫ ≠ 0) :
+private theorem tpq_true (g : Geo) (e f : Nat) (h : ⟪g.vv e, g.vv f⟫ ≠ 0) :
     evalW (rhoW g) (true, W.base (V.tp e f)) = true ∨ evalW (rhoW g) (true, W.base (V.tq e f)) = true := by
   rcases lt_or_gt_of_ne h with h | h
   · right; simp [evalW, rhoW_base, rho, h]
   · left; simp [evalW, rhoW_base, rho, h]
 
-theorem unitsOne_true (F : S0xFac 9 s0x_S29 x) (h : det3 (x 2 - x 0) (x 4 - x 0) (x 5 - x 0) ≤ 0) :
+private theorem unitsOne_true (F : S0xFac 9 s0x_S29 x) (h : det3 (x 2 - x 0) (x 4 - x 0) (x 5 - x 0) ≤ 0) :
     ∀ l ∈ unitsOne, evalW (rhoW (geoF F)) l = true := by
   have e0 : (geoF F).x 0 = x 0 := geoF_x F 0
   have e2 : (geoF F).x 2 = x 2 := geoF_x F 2
@@ -105,7 +105,7 @@ theorem unitsOne_true (F : S0xFac 9 s0x_S29 x) (h : det3 (x 2 - x 0) (x 4 - x 0)
   show evalL (rho (geoF F)) (false, V.br 0 2 4 5) = true
   simp [evalL, rho, Geo.atom, e0, e2, e4, e5, not_lt.2 h]
 
-theorem clausesRg_true (F : S0xFac 9 s0x_S29 x) (h : ¬ K1aOBr x) :
+private theorem clausesRg_true (F : S0xFac 9 s0x_S29 x) (h : ¬ K1aOBr x) :
     ∀ C ∈ clausesRg, HoldsW (rhoW (geoF F)) C := by
   have e0 : (geoF F).x 0 = x 0 := geoF_x F 0
   have e1 : (geoF F).x 1 = x 1 := geoF_x F 1
@@ -182,7 +182,7 @@ theorem clausesRg_true (F : S0xFac 9 s0x_S29 x) (h : ¬ K1aOBr x) :
     · exact ⟨_, by simp [notK1a], q2 z2.ge⟩
     · exact ⟨_, by simp [notK1a], q3 z3.ge⟩
 
-theorem offZ_true (F : S0xFac 9 s0x_S29 x) (h : ¬ CornerZ x) : HoldsW (rhoW (geoF F)) offZ := by
+private theorem offZ_true (F : S0xFac 9 s0x_S29 x) (h : ¬ CornerZ x) : HoldsW (rhoW (geoF F)) offZ := by
   have e3 : (geoF F).x 3 = x 3 := geoF_x F 3
   have e4 : (geoF F).x 4 = x 4 := geoF_x F 4
   have e5 : (geoF F).x 5 = x 5 := geoF_x F 5
@@ -197,7 +197,7 @@ theorem offZ_true (F : S0xFac 9 s0x_S29 x) (h : ¬ CornerZ x) : HoldsW (rhoW (ge
   · rcases tpq_true (geoF F) 17 20 (by rwa [v17, v20]) with t | t <;> exact ⟨_, by simp [offZ], t⟩
   · rcases tpq_true (geoF F) 19 20 (by rwa [v19, v20]) with t | t <;> exact ⟨_, by simp [offZ], t⟩
 
-theorem offB_true (F : S0xFac 9 s0x_S29 x) (h : ¬ (¬ K2NZ F ∧ CaseB x)) : HoldsW (rhoW (geoF F)) offB := by
+private theorem offB_true (F : S0xFac 9 s0x_S29 x) (h : ¬ (¬ K2NZ F ∧ CaseB x)) : HoldsW (rhoW (geoF F)) offB := by
   have e0 : (geoF F).x 0 = x 0 := geoF_x F 0
   have e1 : (geoF F).x 1 = x 1 := geoF_x F 1
   have e3 : (geoF F).x 3 = x 3 := geoF_x F 3
@@ -226,7 +226,7 @@ theorem offB_true (F : S0xFac 9 s0x_S29 x) (h : ¬ (¬ K2NZ F ∧ CaseB x)) : Ho
   · rcases tpq_true (geoF F) 4 8 (by rwa [v4, v8, real_inner_comm]) with t | t <;> exact ⟨_, by simp [offB], t⟩
 
 /-- The two clauses of the Slide leaf hold under the residue hypothesis `CaseBRes` (overhang at both ends of `15`). -/
-theorem clausesSlide_true (F : S0xFac 9 s0x_S29 x) (h : CaseBRes x) :
+private theorem clausesSlide_true (F : S0xFac 9 s0x_S29 x) (h : CaseBRes x) :
     ∀ C ∈ clausesSlide, HoldsW (rhoW (geoF F)) C := by
   have e0 : (geoF F).x 0 = x 0 := geoF_x F 0
   have e1 : (geoF F).x 1 = x 1 := geoF_x F 1
@@ -278,7 +278,7 @@ theorem clausesSlide_true (F : S0xFac 9 s0x_S29 x) (h : CaseBRes x) :
       have : ¬ 0 < ⟪x 1 - x 5, x 3 - x 5⟫ := by rw [real_inner_comm]; linarith
       simpa [evalL, rho, v9, v16] using this
 
-theorem clausesOne_true (F : S0xFac 9 s0x_S29 x) (hNR : ¬ IsRupert (univ.image x)) (hK : ¬ K1aOBr x)
+private theorem clausesOne_true (F : S0xFac 9 s0x_S29 x) (hNR : ¬ IsRupert (univ.image x)) (hK : ¬ K1aOBr x)
     (hS : ¬ SlideStr x F) : ∀ C ∈ clausesOne, HoldsW (rhoW (geoF F)) C := by
   intro C hC
   simp only [clausesOne, List.mem_append, List.mem_map] at hC

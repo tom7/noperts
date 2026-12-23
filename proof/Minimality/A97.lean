@@ -24,7 +24,7 @@ variable {x : Fin 7 → ℝ³}
 
 /-! ### (0) T facet signs without s < 1 (A95 sec. 1a (2)) and the copied A65 closers with `n8(T) > 0` -/
 
-theorem T_signs0 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem T_signs0 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (ht1 : t < 1) :
     ⟪F.N 0, Tv x⟫ < 0 ∧ ⟪F.N 1, Tv x⟫ < 0 ∧ ⟪F.N 2, Tv x⟫ < 0 ∧ ⟪F.N 3, Tv x⟫ = 0 ∧
       ⟪F.N 4, Tv x⟫ < 0 ∧ 0 < ⟪F.N 6, Tv x⟫ ∧ 0 < ⟪F.N 7, Tv x⟫ := by
@@ -85,7 +85,7 @@ theorem T_signsX (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F 
   obtain ⟨a, b, c, d, e, f, g⟩ := T_signs0 F hCR hq hr hR ht1
   exact ⟨a, b, c, d, e, f, g, h8⟩
 
-theorem depth_45X (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem depth_45X (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (h8 : 0 < ⟪F.N 8, Tv x⟫) (ht1 : t < 1) :
     ⟪x 0, Tv x⟫ < ⟪x 4, Tv x⟫ ∧ ⟪x 0, Tv x⟫ < ⟪x 5, Tv x⟫ := by
   obtain ⟨hD0, hW0, hQ0, hDW, hDQ, hWQ⟩ := frame_orth F hCR hq hr hR
@@ -116,7 +116,7 @@ theorem depth_45X (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F
 
 /-! ## 2b: tilts and the generic closers -/
 
-theorem upPX (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem upPX (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (h8 : 0 < ⟪F.N 8, Tv x⟫) (ht1 : t < 1)
     (R e : ℝ³) (h3 : 0 < ⟪F.N 3, R⟫) :
     ∀ t ∈ ({3, 6, 7, 8} : Finset (Fin 9)), LexPos3 ⟪F.N t, Tv x⟫ ⟪F.N t, R⟫ ⟪F.N t, e⟫ := by
@@ -130,7 +130,7 @@ theorem upPX (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
   · exact Or.inl s8
 
 /-- Facet rows for `rimP` (down `{0,1,2,4,5}`). -/
-theorem dnPX (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem dnPX (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (h8 : 0 < ⟪F.N 8, Tv x⟫) (ht1 : t < 1)
     (R e : ℝ³) (h5 : ⟪F.N 5, Tv x⟫ < 0 ∨ (⟪F.N 5, Tv x⟫ = 0 ∧ ⟪F.N 5, R⟫ < 0)) :
     ∀ t ∈ ({0, 1, 2, 4, 5} : Finset (Fin 9)),
@@ -148,7 +148,7 @@ theorem dnPX (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     · exact lex_dn_tie h h'
 
 /-- Facet rows for `rimN` (up `{6,7,8}`). -/
-theorem upNX (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem upNX (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (h8 : 0 < ⟪F.N 8, Tv x⟫) (ht1 : t < 1)
     (R e : ℝ³) :
     ∀ t ∈ ({6, 7, 8} : Finset (Fin 9)), LexPos3 ⟪F.N t, Tv x⟫ ⟪F.N t, R⟫ ⟪F.N t, e⟫ := by
@@ -161,7 +161,7 @@ theorem upNX (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
   · exact Or.inl s8
 
 /-- Facet rows for `rimN` (down `{0,..,5}`; `3` at level 2). -/
-theorem dnNX (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem dnNX (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (h8 : 0 < ⟪F.N 8, Tv x⟫) (ht1 : t < 1)
     (R e : ℝ³) (h3 : ⟪F.N 3, R⟫ < 0) (h5 : ⟪F.N 5, Tv x⟫ < 0) :
     ∀ t ∈ ({0, 1, 2, 3, 4, 5} : Finset (Fin 9)),
@@ -177,7 +177,7 @@ theorem dnNX (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
   · exact lp_neg s4
   · exact lp_neg h5
 
-theorem close_low4X (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem close_low4X (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (h8 : 0 < ⟪F.N 8, Tv x⟫) (ht1 : t < 1)
     (R : ℝ³) (h3 : 0 < ⟪F.N 3, R⟫) (hDR : 0 < ⟪x 2 - x 6, R⟫)
     (h5 : ⟪F.N 5, Tv x⟫ < 0 ∨ (⟪F.N 5, Tv x⟫ = 0 ∧ ⟪F.N 5, R⟫ < 0))
@@ -194,7 +194,7 @@ theorem close_low4X (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x
   · exact ll_of_eq_lt T_z26.symm hDR'
   · exact ll_of_lt d5
 
-theorem close_low5X (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem close_low5X (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (h8 : 0 < ⟪F.N 8, Tv x⟫) (ht1 : t < 1)
     (R : ℝ³) (h3 : 0 < ⟪F.N 3, R⟫) (hDR : ⟪x 2 - x 6, R⟫ < 0)
     (h5 : ⟪F.N 5, Tv x⟫ < 0 ∨ (⟪F.N 5, Tv x⟫ = 0 ∧ ⟪F.N 5, R⟫ < 0))
@@ -212,7 +212,7 @@ theorem close_low5X (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x
   · exact ll_of_lt d4
 
 /-- `z3 > z4` or `z3 > z5` (any view `Tv`): `s + t > 1` and `z4, z5 > z0`. -/
-theorem z3_gt_minX (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem z3_gt_minX (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (h8 : 0 < ⟪F.N 8, Tv x⟫) (ht1 : t < 1) :
     ⟪x 4, Tv x⟫ < ⟪x 3, Tv x⟫ ∨ ⟪x 5, Tv x⟫ < ⟪x 3, Tv x⟫ := by
   have hx3 := hCR.2.2.2.2.2.2.1
@@ -226,7 +226,7 @@ theorem z3_gt_minX (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x 
   · left; nlinarith [mul_nonneg ht.le (sub_nonneg.2 h), mul_pos hst (sub_pos.2 d4)]
   · right; nlinarith [mul_nonneg hs.le (sub_nonneg.2 h), mul_pos hst (sub_pos.2 d5)]
 
-theorem close_highX (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem close_highX (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (h8 : 0 < ⟪F.N 8, Tv x⟫) (ht1 : t < 1)
     (R : ℝ³) (h3 : ⟪F.N 3, R⟫ < 0) (hDR : 0 < ⟪x 2 - x 6, R⟫) (h5 : ⟪F.N 5, Tv x⟫ < 0)
     (h4 : ⟪x 2, Tv x⟫ < ⟪x 4, Tv x⟫) (h5' : ⟪x 2, Tv x⟫ < ⟪x 5, Tv x⟫) : Gen.LexAny F := by
@@ -253,7 +253,7 @@ theorem close_highX (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x
     · exact ll_of_lt (show ⟪x 6, Tv x⟫ < ⟪x 4, Tv x⟫ by rw [← T_z26]; exact h4)
     · exact ll_of_lt h
 
-theorem close_tie4X (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem close_tie4X (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (h8 : 0 < ⟪F.N 8, Tv x⟫) (ht1 : t < 1)
     (R : ℝ³) (h3 : ⟪F.N 3, R⟫ < 0) (hDR : 0 < ⟪x 2 - x 6, R⟫) (h5 : ⟪F.N 5, Tv x⟫ < 0)
     (h4 : ⟪x 4, Tv x⟫ = ⟪x 2, Tv x⟫) (h5' : ⟪x 2, Tv x⟫ < ⟪x 5, Tv x⟫) : Gen.LexAny F := by
@@ -292,7 +292,7 @@ theorem close_tie4X (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x
     · exact ll_of_lt h43
     · exact ll_64 h46 t46 h
 
-theorem close_tie5X (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem close_tie5X (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (h8 : 0 < ⟪F.N 8, Tv x⟫) (ht1 : t < 1)
     (R : ℝ³) (h3 : ⟪F.N 3, R⟫ < 0) (hDR : ⟪x 2 - x 6, R⟫ < 0) (h5 : ⟪F.N 5, Tv x⟫ < 0)
     (h5' : ⟪x 5, Tv x⟫ = ⟪x 2, Tv x⟫) (h4 : ⟪x 2, Tv x⟫ < ⟪x 4, Tv x⟫) : Gen.LexAny F := by
@@ -360,13 +360,13 @@ theorem tau_pos_genericX (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDom
 /-! ### (1) new lemmas -/
 
 def rimQ4 : ZMod 4 → Fin 7 := ![3, 5, 2, 6]
-theorem rimQ4_inj : Function.Injective rimQ4 := by decide
-theorem rimQ4_cyc : S0xCycUD s0x_S24 rimQ4 {6, 7} {0, 1, 2, 3, 4, 5, 8} := by decide +kernel
+private theorem rimQ4_inj : Function.Injective rimQ4 := by decide
+private theorem rimQ4_cyc : S0xCycUD s0x_S24 rimQ4 {6, 7} {0, 1, 2, 3, 4, 5, 8} := by decide +kernel
 
-theorem prs4_ok : pairsRU 4 [(3, 2), (2, 1), (3, 0)] = true ∧ pairsRU 4 [(1, 2), (2, 3), (3, 0)] = true ∧
+private theorem prs4_ok : pairsRU 4 [(3, 2), (2, 1), (3, 0)] = true ∧ pairsRU 4 [(1, 2), (2, 3), (3, 0)] = true ∧
     pairsRU 4 [(3, 2), (2, 1), (1, 0)] = true := by decide
 
-theorem TW_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem TW_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) :
     0 < ⟪Tv x, A65.Wv x⟫ := by
   have hρ : 0 < rho x := A46b.rho_pos F hCR hq hr hR (HB.hB_of_core hCR hq hr).1
@@ -375,7 +375,7 @@ theorem TW_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s 
   unfold Tv; rw [inner_add_left, real_inner_smul_left, real_inner_smul_left]
   nlinarith [mul_pos hν m4, mul_pos hρ m5]
 
-theorem z32T (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem z32T (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) :
     ⟪x 2, Tv x⟫ < ⟪x 3, Tv x⟫ := by
   have hTW := TW_pos F hCR hq hr hR
@@ -390,13 +390,13 @@ theorem z32T (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
   rw [e, real_inner_comm, inner_sub_left] at hTW
   linarith
 
-theorem Wperp' (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem Wperp' (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) :
     ⟪x 6, A65.Wv x⟫ = ⟪x 2, A65.Wv x⟫ := by
   have h := (A65.frame_orth F hCR hq hr hR).2.2.2.1
   rw [inner_sub_left] at h; linarith
 
-theorem tau_n8_nonpos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem tau_n8_nonpos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (ht1 : t < 1)
     (hτ : 0 < tau x) (h8 : ⟪F.N 8, Tv x⟫ ≤ 0) : Gen.LexAny F := by
   obtain ⟨s0, s1, s2, s3, s4, s6, s7⟩ := T_signs0 F hCR hq hr hR ht1
@@ -469,7 +469,7 @@ theorem ll_total97 (b d : ℝ³) {v w : Fin 7} (hne : x v ≠ x w) :
     · exact Or.inr (ll_of_eq_lt h.symm h')
   · exact Or.inr (ll_of_lt h)
 
-theorem n8A_pos97 (F : S0xFac 9 s0x_S24 x) (hr : Yf x 3 2 ≤ 1) (hJ : ⟪F.N 8, x 2 - x 1⟫ < 0) :
+private theorem n8A_pos97 (F : S0xFac 9 s0x_S24 x) (hr : Yf x 3 2 ≤ 1) (hJ : ⟪F.N 8, x 2 - x 1⟫ < 0) :
     0 < ⟪F.N 8, x 0 - x 1⟫ := by
   have Tt := Minimality.T24.M4.type24OfFac F
   have hp : 0 < oblX0 x 3 := Tt.X0_pos (v := 3) (by decide)
@@ -490,9 +490,9 @@ theorem n8A_pos97 (F : S0xFac 9 s0x_S24 x) (hr : Yf x 3 2 ≤ 1) (hJ : ⟪F.N 8,
     mul_nonneg kpos.le (sub_nonneg.2 hr')]
 
 def rimK : ZMod 5 → Fin 7 := ![1, 2, 5, 3, 6]
-theorem rimK_inj : Function.Injective rimK := by decide
-theorem rimK_cyc : S0xCycUD s0x_S24 rimK {5, 6, 7} {0, 1, 2, 3, 4, 8} := by decide +kernel
-theorem prsK_ok :
+private theorem rimK_inj : Function.Injective rimK := by decide
+private theorem rimK_cyc : S0xCycUD s0x_S24 rimK {5, 6, 7} {0, 1, 2, 3, 4, 8} := by decide +kernel
+private theorem prsK_ok :
     pairsRU 5 [(4, 0), (0, 1), (4, 3), (3, 2), (1, 2)] = true ∧
     pairsRU 5 [(4, 0), (0, 1), (4, 3), (3, 2), (2, 1)] = true ∧
     pairsRU 5 [(0, 4), (0, 1), (4, 3), (3, 2), (1, 2)] = true ∧
@@ -665,7 +665,7 @@ theorem LE_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s 
   by_contra hn; push Not at hn
   nlinarith [mul_nonneg (sub_pos.2 hl1).le (neg_nonneg.2 hn)]
 
-theorem low5L (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem low5L (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (h8 : 0 < ⟪F.N 8, Tv x⟫)
     (ht1 : t < 1) (hτ : 0 < tau x) (hLE : 0 < ⟪x 6 - x 2, x 3 - x 0⟫)
     (hRn : ⟪x 5 - x 2, x 3 - x 0⟫ < 0) (h5 : ⟪x 5, Tv x⟫ = ⟪x 2, Tv x⟫) : Gen.LexAny F := by
@@ -734,7 +734,7 @@ theorem par_pos (N F' T L W : ℝ³) (hNT : ⟪N, T⟫ = 0) (hNL : ⟪N, L⟫ = 
       _ = _ := by rw [dN E]; ring
 
 /-- `0 < tau`, all coordinates of `T`: `n3 . T = 0` forces `n3(B) < 0` when `n3(C) >= 0`. -/
-theorem n3B_neg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem n3B_neg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (hτ : 0 < tau x)
     (hC : 0 ≤ ⟪F.N 3, x 6 - x 1⟫) : ⟪F.N 3, x 2 - x 1⟫ < 0 := by
   have hρ : 0 < rho x := A46b.rho_pos F hCR hq hr hR (HB.hB_of_core hCR hq hr).1
@@ -768,7 +768,7 @@ theorem n3B_neg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s
   nlinarith [mul_pos hτ hA, mul_nonneg hβ.le h, mul_nonneg hγ.le hC]
 
 /-- facet-3 sign `U < V` in the `R = 0` case (A95 sec. 1b (4)). -/
-theorem UV_R0 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem UV_R0 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (ht1 : t < 1)
     (hτ : 0 < tau x) (h5 : ⟪x 5, Tv x⟫ = ⟪x 2, Tv x⟫) (hLE : 0 < ⟪x 6 - x 2, x 3 - x 0⟫)
     (hJ6 : 0 ≤ ⟪F.N 6, x 6 - x 1⟫) (hkj : Gm x 1 2 ≤ Gm x 0 2) (hP5z : P5 x = 0)
@@ -937,7 +937,7 @@ theorem split_gen (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F
   · exact Minimality.A50.row_mk3 _ _ _ _ σ (-1) dep4 det4a
   · exact Minimality.A50.row_mk3 _ _ _ _ σ (-1) dep0 det4a
 
-theorem dep4_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem dep4_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (h8 : 0 < ⟪F.N 8, Tv x⟫)
     (ht1 : t < 1) (h4 : ⟪x 4, Tv x⟫ = ⟪x 2, Tv x⟫) (h5 : ⟪x 5, Tv x⟫ = ⟪x 2, Tv x⟫)
     (hLE : 0 < ⟪x 6 - x 2, x 3 - x 0⟫) (hR0 : ⟪x 5 - x 2, x 3 - x 0⟫ = 0) :
@@ -1017,7 +1017,7 @@ theorem dep4_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F 
     linear_combination (oblX0 x 4) * hR0 + ⟪x 2 - x 1, x 3 - x 0⟫ * hI
   linarith only [key, mul_nonneg hd.le (neg_nonneg.2 hn), mul_pos (sub_pos.2 hcd) hLE]
 
-theorem tie_R0 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem tie_R0 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (ht1 : t < 1)
     (h8 : 0 < ⟪F.N 8, Tv x⟫) (hτ : 0 < tau x)
     (h4 : ⟪x 4, Tv x⟫ = ⟪x 2, Tv x⟫) (h5 : ⟪x 5, Tv x⟫ = ⟪x 2, Tv x⟫)
@@ -1146,7 +1146,7 @@ theorem b5_n3neg_n8neg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomai
 
 /-! ### (3) the `B5 > 0` closures: pencil helpers -/
 
-theorem w0_nsigns (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem w0_nsigns (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F)
     (hB5 : 0 < B5x x) (hJ6 : 0 ≤ ⟪F.N 6, x 6 - x 1⟫) :
     ⟪F.N 0, w0 x⟫ < 0 ∧ ⟪F.N 1, w0 x⟫ < 0 ∧ ⟪F.N 2, w0 x⟫ < 0 ∧ ⟪F.N 4, w0 x⟫ < 0 ∧
@@ -1165,7 +1165,7 @@ theorem w0_nsigns (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F
   · rw [key]; exact mul_pos hκ p7
 
 /-- orthogonal expansion on `E-perp` (`E = x2 - x6`, basis `W, N7`). -/
-theorem exp3 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem exp3 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (k : Fin 9) (v : ℝ³)
     (hv : ⟪v, x 2 - x 6⟫ = 0) :
     ⟪F.N k, v⟫ = ⟪F.N k, A65.Wv x⟫ * (⟪v, A65.Wv x⟫ / ⟪A65.Wv x, A65.Wv x⟫) +
@@ -1175,7 +1175,7 @@ theorem exp3 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
   rw [hv] at this
   rw [this]; ring
 
-theorem core1 {A3 A8 B3 B8 pw qw pT qT n3w n8w n8T : ℝ} (h3w : n3w = A3 * pw + B3 * qw)
+private theorem core1 {A3 A8 B3 B8 pw qw pT qT n3w n8w n8T : ℝ} (h3w : n3w = A3 * pw + B3 * qw)
     (h3T : 0 = A3 * pT + B3 * qT) (h8w : n8w = A8 * pw + B8 * qw) (h8T : n8T = A8 * pT + B8 * qT)
     (hA3 : 0 < A3) (hA8 : 0 < A8) (hqT : 0 < qT) (hqw : 0 < qw) (hn3 : 0 < n3w) (hn8T : 0 < n8T) :
     0 < n8w := by
@@ -1188,7 +1188,7 @@ theorem core1 {A3 A8 B3 B8 pw qw pT qT n3w n8w n8T : ℝ} (h3w : n3w = A3 * pw +
   by_contra h; push Not at h
   nlinarith [mul_nonneg hqT.le (neg_nonneg.2 h), mul_pos hqw hn8T, mul_pos hA8 hD]
 
-theorem core2 {A3 A5 B3 B5 pw qw pT qT n5w n5T : ℝ} (h3w : 0 = A3 * pw + B3 * qw)
+private theorem core2 {A3 A5 B3 B5 pw qw pT qT n5w n5T : ℝ} (h3w : 0 = A3 * pw + B3 * qw)
     (h3T : 0 = A3 * pT + B3 * qT) (h5w : n5w = A5 * pw + B5 * qw) (h5T : n5T = A5 * pT + B5 * qT)
     (hA3 : 0 < A3) (hqT : 0 < qT) (hqw : 0 < qw) (hn5 : n5w < 0) : n5T < 0 := by
   have e1 : A3 * (qT * pw - qw * pT) = 0 := by linear_combination (-qT) * h3w + qw * h3T
@@ -1201,7 +1201,7 @@ theorem core2 {A3 A5 B3 B5 pw qw pT qT n5w n5T : ℝ} (h3w : 0 = A3 * pw + B3 * 
   by_contra h; push Not at h
   nlinarith [mul_nonneg hqw.le h, mul_neg_of_pos_of_neg hqT hn5]
 
-theorem w0_perpE (F : S0xFac 9 s0x_S24 x) : ⟪w0 x, x 2 - x 6⟫ = 0 := by
+private theorem w0_perpE (F : S0xFac 9 s0x_S24 x) : ⟪w0 x, x 2 - x 6⟫ = 0 := by
   obtain ⟨-, d26, -⟩ := w0_depths F (hd5 F)
   rw [real_inner_comm (x 2 - x 6) (w0 x), inner_sub_left]; linarith
 
@@ -1248,9 +1248,9 @@ theorem s_gt_one (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F 
   linarith
 
 def rimR6 : ZMod 6 → Fin 7 := ![0, 4, 3, 6, 2, 5]
-theorem rimR6_inj : Function.Injective rimR6 := by decide
-theorem rimR6_cyc : S0xCycUD s0x_S24 rimR6 {3, 6, 7} {0, 1, 2, 4, 5, 8} := by decide +kernel
-theorem prsR6_ok : pairsRU 6 [(0, 1), (1, 2), (0, 5), (5, 4), (4, 3), (3, 2)] = true := by decide
+private theorem rimR6_inj : Function.Injective rimR6 := by decide
+private theorem rimR6_cyc : S0xCycUD s0x_S24 rimR6 {3, 6, 7} {0, 1, 2, 4, 5, 8} := by decide +kernel
+private theorem prsR6_ok : pairsRU 6 [(0, 1), (1, 2), (0, 5), (5, 4), (4, 3), (3, 2)] = true := by decide
 
 /-- 3a, `n3(w0) > 0`, `n8(w0) <= 0`: `s > 1` (W, T span E-perp; `w0` a positive combination), then rim
 `0-4-3-6-2-5` with paths `0<4<3`, `0<5<2<6<3`. -/
@@ -1397,10 +1397,10 @@ theorem b5_n3zero (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F
   exact tau_pos_closed F hCR hq hr hR ht1 hA hJ hJ' hG hP5 hkj hτ
 
 def rimKJ : ZMod 5 → Fin 7 := ![0, 1, 6, 3, 5]
-theorem rimKJ_inj : Function.Injective rimKJ := by decide
-theorem rimKJ_cyc : S0xCycUD s0x_S24 rimKJ {1, 3, 4, 8} {0, 2, 5, 6, 7} := by decide +kernel
+private theorem rimKJ_inj : Function.Injective rimKJ := by decide
+private theorem rimKJ_cyc : S0xCycUD s0x_S24 rimKJ {1, 3, 4, 8} {0, 2, 5, 6, 7} := by decide +kernel
 
-theorem a98_inner_AB (x : Fin 7 → ℝ³) (b0 b1 b2 : ℝ) :
+private theorem a98_inner_AB (x : Fin 7 → ℝ³) (b0 b1 b2 : ℝ) :
     ⟪b0 • (x 0 - x 1) + b1 • (x 2 - x 1) + b2 • (x 6 - x 1), x 0 - x 2⟫ =
       b0 * (Gm x 0 0 - Gm x 0 1) + b1 * (Gm x 0 1 - Gm x 1 1) + b2 * (Gm x 0 2 - Gm x 1 2) := by
   have e : x 0 - x 2 = (x 0 - x 1) - (x 2 - x 1) := by abel
@@ -1551,7 +1551,7 @@ theorem b5_pos_closed (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain
     · exact hnl (guard_lex_n3pos F hCR hq hr hR hB5 hJ6 ht1 h3 h8)
     · exact hnl (b5_n3pos_n8nonpos F hCR hq hr hR hB5 hJ6 ht1 h3 (not_lt.1 h8))
 
-theorem tau_pos_closed' (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem tau_pos_closed' (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (hP5 : P5 x ≤ 0)
     (hA : ¬ ⟪x 2, A20.a20View F⟫ < ⟪x 0, A20.a20View F⟫) (hJ : J8 F < 0) (hG : ¬ Guard x)
     (hJ' : 0 ≤ J8 (Sym.sym24 F)) (ht1 : t < 1) (hτ : 0 < tau x) : False :=

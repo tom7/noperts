@@ -79,7 +79,7 @@ theorem rowsD (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 
   · rw [← neg_sub (x 1) (x 4), inner_neg_left]; linarith
 
 /-- `b Q` in the depths of the rim 0143. -/
-theorem QQ_b (N : NF29 x) (L : Lt N a b h c e k s t) : b • QQ x h k = (k * b + h * e) • (x 0 - x 1) +
+private theorem QQ_b (N : NF29 x) (L : Lt N a b h c e k s t) : b • QQ x h k = (k * b + h * e) • (x 0 - x 1) +
     (h * ((a * e + b * c) - (k * b + h * e))) • (x 4 - x 1) - (h * (k * b + h * e)) • (x 3 - x 4) := by
   unfold QQ
   rw [L.ha, L.hb, L.hh, L.hc, L.he, L.hk, N.x0, N.x1, N.x2, N.x3, N.x4]; simp only [nfP]; module

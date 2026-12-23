@@ -38,7 +38,7 @@ noncomputable def toS0xFac (T : Facets21 x) : S0xFac 8 S21 x where
 
 /-- **Not parallel `D`, `H`, geometrically**: if the normals of the facets `D` (3) and `H` (7) are not proportional, then
 `<N_D, x2 - x3>` and `<N_D, x2 - x5>` are not both zero. -/
-theorem offDH_of_nonpar (F : S0xFac 8 S21 x) (h : ¬ ∃ r : ℝ, F.N 3 = r • F.N 7) :
+private theorem offDH_of_nonpar (F : S0xFac 8 S21 x) (h : ¬ ∃ r : ℝ, F.N 3 = r • F.N 7) :
     ¬ (⟪F.N 3, x 2 - x 3⟫ = 0 ∧ ⟪F.N 3, x 2 - x 5⟫ = 0) := by
   rintro ⟨h1, h2⟩
   have hx := inj_of_fac F

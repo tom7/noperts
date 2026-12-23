@@ -67,7 +67,7 @@ theorem inner_N_Y (N : NF29 x) (L : Lt N a b h c e k s t) (v0 v1 v2 : ℝ) (i : 
   · simp [slk_356, ffp, ha', hb', hh', hc', he', hk', hs', ht']; ring
 
 /-- The rim 1235 with `x2` below `x1` and `x3` below `x5`. -/
-theorem rimM1235 (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) {v0 v1 : ℝ³}
+private theorem rimM1235 (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) {v0 v1 : ℝ³}
     (hU : ∀ t ∈ ({0, 1, 2, 3} : Finset (Fin 9)), 0 < ⟪(s0x_fac29 N.facets).N t, v0⟫ ∨
       ⟪(s0x_fac29 N.facets).N t, v0⟫ = 0 ∧ 0 < ⟪(s0x_fac29 N.facets).N t, v1⟫)
     (hDn : ∀ t ∈ ({4, 5, 6, 7, 8} : Finset (Fin 9)), 0 < -⟪(s0x_fac29 N.facets).N t, v0⟫ ∨
@@ -92,7 +92,7 @@ theorem rimM1235 (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) {v0 v1 : �
       linarith
 
 /-- The rim 12305, when facet 035 has changed sides. -/
-theorem rimM12305 (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) {v0 v1 : ℝ³}
+private theorem rimM12305 (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) {v0 v1 : ℝ³}
     (hU : ∀ t ∈ ({0, 1, 2} : Finset (Fin 9)), 0 < ⟪(s0x_fac29 N.facets).N t, v0⟫ ∨
       ⟪(s0x_fac29 N.facets).N t, v0⟫ = 0 ∧ 0 < ⟪(s0x_fac29 N.facets).N t, v1⟫)
     (hDn : ∀ t ∈ ({3, 4, 5, 6, 7, 8} : Finset (Fin 9)), 0 < -⟪(s0x_fac29 N.facets).N t, v0⟫ ∨
@@ -117,7 +117,7 @@ theorem rimM12305 (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) {v0 v1 : 
       linarith
 
 /-- The rim 1205, when the facets 023 and 035 have changed sides. -/
-theorem rimM1205 (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) {v0 v1 : ℝ³}
+private theorem rimM1205 (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) {v0 v1 : ℝ³}
     (hU : ∀ t ∈ ({0, 1} : Finset (Fin 9)), 0 < ⟪(s0x_fac29 N.facets).N t, v0⟫ ∨
       ⟪(s0x_fac29 N.facets).N t, v0⟫ = 0 ∧ 0 < ⟪(s0x_fac29 N.facets).N t, v1⟫)
     (hDn : ∀ t ∈ ({2, 3, 4, 5, 6, 7, 8} : Finset (Fin 9)), 0 < -⟪(s0x_fac29 N.facets).N t, v0⟫ ∨
@@ -142,7 +142,7 @@ theorem rimM1205 (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) {v0 v1 : �
       linarith
 
 /-- **The row of the moving view**, strict form: at `W = -a' X + b' Y` between `x5 - x6` and `x1 - x4`. -/
-theorem rowW0 (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (hs : 1 < s)
+private theorem rowW0 (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (hs : 1 < s)
     (hg : 0 < 1 + c - k) (h1 : h ≤ 1) (hq : a * (1 - k) - c * (1 - h) ≤ 0) (hL : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c))
     {a' b' : ℝ} (ha : 0 < a') (hb : 0 < b') (hab : s * b' < (1 - t) * a')
     (z5 : 0 < ⟪x 5 - x 1, b' • (x 5 - x 1) - a' • (x 4 - x 1)⟫) (z4 : ⟪x 4 - x 1, b' • (x 5 - x 1) - a' • (x 4 - x 1)⟫ < 0)
@@ -251,7 +251,7 @@ theorem rowW0 (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k 
             | exact Or.inl (neg_pos.2 n8))
         (by linarith) (by linarith)
 
-theorem eps1 {p q : ℝ} (hp : p < 0) : ∃ d, 0 < d ∧ ∀ ε, 0 < ε → ε ≤ d → p + ε * q < 0 := by
+private theorem eps1 {p q : ℝ} (hp : p < 0) : ∃ d, 0 < d ∧ ∀ ε, 0 < ε → ε ≤ d → p + ε * q < 0 := by
   refine ⟨-p / (2 * (|q| + 1)), div_pos (by linarith) (by positivity), fun ε h0 h => ?_⟩
   rw [le_div_iff₀ (by positivity)] at h
   linarith [mul_le_mul_of_nonneg_left (le_abs_self q) h0.le, mul_nonneg h0.le (abs_nonneg q)]

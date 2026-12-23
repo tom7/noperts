@@ -26,7 +26,7 @@ open Minimality.WallEdges (chi dlt lam F4 F5 L4 L5 K4 mm hh)
 variable {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
 
 /-- scalar core of (16)+(17) for `z3`: from the three Gram identities of `Z T*` in the frame `W, I, E` -/
-theorem d3s113b (p m h θ lam d0 R0 DD l xs e g3 QQ PP : ℝ) (hp : 0 < p) (hm : 0 < m) (hh : 0 < h)
+private theorem d3s113b (p m h θ lam d0 R0 DD l xs e g3 QQ PP : ℝ) (hp : 0 < p) (hm : 0 < m) (hh : 0 < h)
     (hθ0 : 0 < θ) (hd0 : 0 < d0) (hl : 0 < l)
     (hml : m = lam - p * l) (hc1 : (1 - θ) * d0 ≤ m) (he : 0 < e)
     (h14 : h * (1 - θ) - p * R0 ≤ lam * (m / d0 - (1 - θ)))
@@ -137,13 +137,13 @@ theorem d3x_113b (c : WCtx x F s t)
     (by linarith) c8.c1 he hDb hQd hPP (by linear_combination gB) (by linear_combination gG)
     (by linear_combination gE)
 
-theorem e1_alg113b {l u v : ℝ} (hu : 0 < u) (hv : 0 < v) (e : (1 - l) / u + l / v = 1) :
+private theorem e1_alg113b {l u v : ℝ} (hu : 0 < u) (hv : 0 < v) (e : (1 - l) / u + l / v = 1) :
     (1 - l) * v + l * u = u * v := by
   have hu' := hu.ne'; have hv' := hv.ne'
   field_simp at e; linarith
 
 /-- `λ <= p R` -/
-theorem lam_le_pR_113b (c : WCtx x F s t) : (sdOf x).lam ≤ (sdOf x).p * (sdOf x).R := by
+private theorem lam_le_pR_113b (c : WCtx x F s t) : (sdOf x).lam ≤ (sdOf x).p * (sdOf x).R := by
   have a := scA_of_c c
   have b := reg2_of_c c
   have k2 := sc10_k2_101k c
@@ -160,13 +160,13 @@ theorem lam_le_pR_113b (c : WCtx x F s t) : (sdOf x).lam ≤ (sdOf x).p * (sdOf 
     mul_le_mul hpq hRv b.hv0.le a.hp.le
   nlinarith [mul_nonneg hl0.le (sub_nonneg.2 b.hu1)]
 
-theorem d0_le_one_113b (c : WCtx x F s t) : (sdOf x).d0 ≤ 1 := by
+private theorem d0_le_one_113b (c : WCtx x F s t) : (sdOf x).d0 ≤ 1 := by
   have a := scA_of_c c
   have c1 := (sc8_of_g c).c1
   have c2 : (sdOf x).θ * (sdOf x).d0 ≤ (sdOf x).h := sc_θd_c c
   nlinarith [a.hmL, a.hhη]
 
-theorem lam_lt_h_113b (c : WCtx x F s t) (hD : (sdOf x).p * (sdOf x).R < (sdOf x).D4 * (sdOf x).h)
+private theorem lam_lt_h_113b (c : WCtx x F s t) (hD : (sdOf x).p * (sdOf x).R < (sdOf x).D4 * (sdOf x).h)
     (hD4d : (sdOf x).D4 ≤ (sdOf x).d0) : (sdOf x).lam < (sdOf x).h := by
   have a := scA_of_c c
   have h1 := lam_le_pR_113b c
@@ -180,7 +180,7 @@ theorem lam_lt_h_113b (c : WCtx x F s t) (hD : (sdOf x).p * (sdOf x).R < (sdOf x
   linarith
 
 /-- (22) at a wall point -/
-theorem est22_of_c (c : WCtx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
+private theorem est22_of_c (c : WCtx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
     (h6 : (sdOf x).m * (sdOf x).θ ≤ (sdOf x).h * (1 - (sdOf x).θ)) (hlh : (sdOf x).lam < (sdOf x).h) :
     ((sdOf x).m - (sdOf x).d0 * (1 - (sdOf x).θ)) * ((sdOf x).lam * ((sdOf x).p + (sdOf x).d0) + (sdOf x).d0 * (sdOf x).h) <
       ((sdOf x).lam - (sdOf x).m) * ((sdOf x).R + (sdOf x).d0 * (sdOf x).θ) * ((sdOf x).p + (sdOf x).d0) := by
@@ -333,7 +333,7 @@ theorem d4_113b (c : WCtx x F s t) (hD : (sdOf x).p * (sdOf x).R < (sdOf x).D4 *
   exact d4sJ _ _ _ _ _ (WallEdges.F4 x) (WallEdges.L4 x) (WallEdges.K4 x) (sdOf x).p (sdOf x).h (sdOf x).lam
     (sdOf x).D4 (sdOf x).R hF4 hD4 hR hW hg4' a.hp hpos hg3'
 
-theorem depths113b (c : WCtx x F s t) (hD : (sdOf x).p * (sdOf x).R < (sdOf x).D4 * (sdOf x).h)
+private theorem depths113b (c : WCtx x F s t) (hD : (sdOf x).p * (sdOf x).R < (sdOf x).D4 * (sdOf x).h)
     (h6 : (sdOf x).m * (sdOf x).θ ≤ (sdOf x).h * (1 - (sdOf x).θ)) (hD4d : (sdOf x).D4 ≤ (sdOf x).d0)
     (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
     (hDb : D96J x ≤ (sdOf x).lam * ((sdOf x).m / (sdOf x).d0 - (1 - (sdOf x).θ)))
@@ -343,7 +343,7 @@ theorem depths113b (c : WCtx x F s t) (hD : (sdOf x).p * (sdOf x).R < (sdOf x).D
       0 < ⟪x 6 - x 2, Tp x (l96J x, xs0)⟫ :=
   ⟨(d3x_113b c hQ hDb hBC hz2).1, d4_113b c hD h6 hD4d hQ hDb hBC hz2, d6_96J c hQ hBC hz2⟩
 
-theorem finish113b (c : WCtx x F s t) (h1t : 1 ≤ t) (hD : (sdOf x).p * (sdOf x).R < (sdOf x).D4 * (sdOf x).h)
+private theorem finish113b (c : WCtx x F s t) (h1t : 1 ≤ t) (hD : (sdOf x).p * (sdOf x).R < (sdOf x).D4 * (sdOf x).h)
     (h6 : (sdOf x).m * (sdOf x).θ ≤ (sdOf x).h * (1 - (sdOf x).θ)) (hD4d : (sdOf x).D4 ≤ (sdOf x).d0)
     (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
     (hz : ⟪x 2 - x 1, Tw x (L0' (sdOf x))⟫ ≤ 0)
@@ -354,7 +354,7 @@ theorem finish113b (c : WCtx x F s t) (h1t : 1 ≤ t) (hD : (sdOf x).p * (sdOf x
   obtain ⟨d3, d4, d6⟩ := depths113b c hD h6 hD4d hQ hDb hBC hz2
   exact split_of_tstar96J c hQ h0 hBC hz2 n2 n3 n4 n6 d3 d4 d6
 
-theorem scD_vec_113b (c : WCtx x F s t) :
+private theorem scD_vec_113b (c : WCtx x F s t) :
     ∃ α β : ℝ, 0 < α ∧ 0 < β ∧ Tv x (ys F) = α • (x 4 - x 0) + β • (x 5 - x 0) := by
   have W := A54.wd_of A54.psiPos c.N
   have hF4 := WallEdges.F4_pos F W.H.hO W.H.hR W.H.hC
@@ -433,7 +433,7 @@ theorem scD_vec_113b (c : WCtx x F s t) :
         (α * (K4 x + 1 - L4 x)) • (x 6 - x 2) := by rw [c1, c2, c3]
     _ = _ := by module
 
-theorem scD_n8_113b (c : WCtx x F s t) (hs1 : s < 1) : 0 < C4 x (ys F) := by
+private theorem scD_n8_113b (c : WCtx x F s t) (hs1 : s < 1) : 0 < C4 x (ys F) := by
   have W := A54.wd_of A54.psiPos c.N
   have hp0 : 0 < pp x := (Minimality.T24.M4.type24OfFac F).X0_pos (v := 3) (by decide)
   have hy0 : 0 < ys F := lt_of_lt_of_le hp0 c.R.1
@@ -482,7 +482,7 @@ theorem D4_le_d0_113b (c : WCtx x F s t) (hs1 : s < 1) : (sdOf x).D4 ≤ (sdOf x
   show D4 x ≤ enD0 x
   rw [hd0, le_div_iff₀ (mul_pos hp0 hP)]; nlinarith [g4]
 
-theorem claim2_core_113b (c : WCtx x F s t) (ht : 1 ≤ t) (hz : z2end (sdOf x) ≤ 0)
+private theorem claim2_core_113b (c : WCtx x F s t) (ht : 1 ≤ t) (hz : z2end (sdOf x) ≤ 0)
     (hD : (sdOf x).p * (sdOf x).R < (sdOf x).D4 * (sdOf x).h)
     (h6 : (sdOf x).m * (sdOf x).θ ≤ (sdOf x).h * (1 - (sdOf x).θ)) (hD4d : (sdOf x).D4 ≤ (sdOf x).d0) :
     Gen.SplitAny F := by

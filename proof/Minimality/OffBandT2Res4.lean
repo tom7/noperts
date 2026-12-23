@@ -37,7 +37,7 @@ theorem f1_pos_T2 {a b c d e f : ℝ} (hb : 0 < b) (hc : 0 < c) (hac : 1 ≤ a +
     rw [hk]; nlinarith [mul_pos hb ha2, mul_nonneg hc.le hX]
   exact pos_of_mul_pos_right h hp.le
 
-theorem f2_pos_T2 {a b c d e f s t : ℝ} (ha : 0 < a) (hb : 0 < b) (ht : 0 < t)
+private theorem f2_pos_T2 {a b c d e f s t : ℝ} (ha : 0 < a) (hb : 0 < b) (ht : 0 < t)
     (hst : 0 < s + t - 1) (hac : 1 ≤ a + c) (ha2 : 0 < c*(d+e-1) - f*(a+b-1))
     (hσ : (s-1)*((e-1)*(a+c-1) - b*(d+f)) + t*(c*(d+e-1) - f*(a+b-1) - (d+e+f-1)) = 0) :
     0 < t*((c*(d+e-1) - f*(a+b-1)) - f) + (s-1)*(c*(e-1) - b*f) := by
@@ -86,7 +86,7 @@ theorem f12_Y {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hs1 :
 
 open Minimality.HeadRowsC0234 in
 set_option maxHeartbeats 8000000 in
-theorem n5Ray_mem {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
+private theorem n5Ray_mem {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
     (hσ : OffBandT2Wire.sigB Y s t = 0)
     (hX : 0 ≤ (Y 5 1 - 1) * (Y 4 0 + Y 4 2 - 1) - Y 4 1 * (Y 5 0 + Y 5 2))
     (hF1 : 0 < Y 4 2 * (Y 5 1 - 1) - Y 4 1 * Y 5 2)
@@ -180,7 +180,7 @@ theorem n5Ray_mem {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
       exact Or.inr ⟨h.trans hx.symm, lt_of_lt_of_eq H.a6 hd.symm⟩
 
 open Minimality.HeadRowsC0234 in
-theorem sig04_mem {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
+private theorem sig04_mem {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
     (hq₀ : ∃ q₀, q₀ ∈ cellSet (Finset.univ.image Y) (y0234 Y)) :
     (Y 0 - Y 4) ∈ closure (convSet (y0234 Y)) := by
   obtain ⟨e30, e31, e32⟩ := OffBandT2Rows.x3coordsS H
@@ -237,7 +237,7 @@ def CertOK9 (x : Sh) (lam : Fin 9 → ℝ) : Prop :=
   (∀ i, 0 ≤ lam i) ∧ (gam x ≤ 0 → lam 6 = 0) ∧ (0 < gam x → lam 5 = 0) ∧
     ObDualOK (mOf (t2S9 x) (t2R9 x) lam)
 
-theorem t2_close9 (x : Sh) (hs : ∀ i j, G i j = G j i) (h01 : G 0 1 ≤ 0) (h02 : G 0 2 ≤ 0)
+private theorem t2_close9 (x : Sh) (hs : ∀ i j, G i j = G j i) (h01 : G 0 1 ≤ 0) (h02 : G 0 2 ≤ 0)
     (h12 : G 1 2 ≤ 0) (hpd : ∀ w : Fin 3 → ℝ, w ≠ 0 → 0 < pr G w w)
     (hrow : ∀ i, i ≠ 5 → i ≠ 6 → 0 ≤ pr G (t2S9 x i) (t2R9 x i))
     (hL5 : gam x ≤ 0 → 0 ≤ pr G (t2S9 x 5) (t2R9 x 5))
@@ -258,7 +258,7 @@ theorem t2_close9 (x : Sh) (hs : ∀ i j, G i j = G j i) (h01 : G 0 1 ≤ 0) (h0
   exact mul_nonneg (hl i) (hrow i i5 i6)
 
 /-- **The 9-row T2 certificate**: `CellA5 ∨ CellA8 ∨ ∃ lam, CertOK9`. -/
-theorem t2_certificate9 (x : Sh) (hx : T2F x) (hs : ∀ i j, G i j = G j i) (h01 : G 0 1 ≤ 0)
+private theorem t2_certificate9 (x : Sh) (hx : T2F x) (hs : ∀ i j, G i j = G j i) (h01 : G 0 1 ≤ 0)
     (h02 : G 0 2 ≤ 0) (h12 : G 1 2 ≤ 0) (hpd : ∀ w : Fin 3 → ℝ, w ≠ 0 → 0 < pr G w w)
     (hrow : ∀ i, i ≠ 5 → i ≠ 6 → 0 ≤ pr G (t2S9 x i) (t2R9 x i))
     (hL5 : gam x ≤ 0 → 0 ≤ pr G (t2S9 x 5) (t2R9 x 5))
@@ -271,7 +271,7 @@ theorem t2_certificate9 (x : Sh) (hx : T2F x) (hs : ∀ i j, G i j = G j i) (h01
   · exact t2_close9 x hs h01 h02 h12 hpd hrow hL5 hL8 lam h
 
 /-- **Y-frame form** of `t2_certificate9` (rows of `t2_certificate_Y` plus `N5`). -/
-theorem t2_certificate9_Y {Y : Fin 7 → Fin 3 → ℝ} {p q r a b c d e f : ℝ}
+private theorem t2_certificate9_Y {Y : Fin 7 → Fin 3 → ℝ} {p q r a b c d e f : ℝ}
     (hY0 : Y 0 = ![1, 0, 0]) (hY2 : Y 2 = ![0, 1, 0]) (hY6 : Y 6 = ![0, 0, 1])
     (hY3 : Y 3 = ![p, q, r]) (hY4 : Y 4 = ![a, b, c]) (hY5 : Y 5 = ![d, e, f])
     (hx : T2F ⟨p, q, r, a, b, c, d, e, f⟩)

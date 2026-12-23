@@ -269,7 +269,7 @@ def J64RL {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
     (⟪F.N 6, x 4 - x 0⟫ ≤ 0 ∨ (⟪x 0, x 4 - x 0⟫ ≤ ⟪x 5, x 4 - x 0⟫ ∧ ⟪x 2, x 4 - x 0⟫ ≤ ⟪x 5, x 4 - x 0⟫))
 
 /-- **Without a lex cell the right-angle `64` tie satisfies `J64RL`** (`lexAny_of_j64RN4`, `lexAny_of_j64RE4`). -/
-theorem j64RL_of (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) (ha4 : 1 ≤ oblX0 x 4)
+private theorem j64RL_of (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) (ha4 : 1 ≤ oblX0 x 4)
     (ha5 : 1 ≤ oblX0 x 5) : J64RL F := by
   intro h4 h5 hra
   refine ⟨?_, ?_⟩
@@ -304,7 +304,7 @@ def J64RightL {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   J64RL F ∧ J64RL (Sym.sym24 F)
 
 /-- **Without a lex cell, in the region (`a4, a5 ≥ 1`), `J64RightL F`** (`j64RL_of` for `F` and `π24 F`). -/
-theorem j64RightL_of (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) (ha4 : 1 ≤ oblX0 x 4)
+private theorem j64RightL_of (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) (ha4 : 1 ≤ oblX0 x 4)
     (ha5 : 1 ≤ oblX0 x 5) : J64RightL F :=
   ⟨j64RL_of F hL ha4 ha5, j64RL_of (Sym.sym24 F) (fun h => hL (Sym.lexAny_sym F h))
     (by rw [Sym.oblX0_comp_pi24, Sym.pi24_4]; exact ha5) (by rw [Sym.oblX0_comp_pi24, Sym.pi24_5]; exact ha4)⟩

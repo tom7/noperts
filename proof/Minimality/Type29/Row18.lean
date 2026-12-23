@@ -45,7 +45,7 @@ def Wall18N (N : NF29 x) : Prop :=
 
 /-- Rim **`036415`** (6-cycle): `U = {0, 1, 2, 4, 6, 7}`, `Dn = {3, 5, 8}`,
     depths `z0 < z3 < z6 < z4` and `z5 < z1`. -/
-theorem rim036415 (N : NF29 x) {q q2 q3 : ℝ³}
+private theorem rim036415 (N : NF29 x) {q q2 q3 : ℝ³}
     (f0 : 0 < ⟪(s0x_fac29 N.facets).N 0, q⟫)
     (f1 : 0 < ⟪(s0x_fac29 N.facets).N 1, q⟫)
     (f2 : ⟪(s0x_fac29 N.facets).N 2, q⟫ = 0) (f2' : 0 < ⟪(s0x_fac29 N.facets).N 2, q2⟫)
@@ -111,7 +111,7 @@ theorem rim036415 (N : NF29 x) {q q2 q3 : ℝ³}
 
 /-- Rim **`03415`** (5-cycle): `U = {0, 1, 2, 4, 6}`, `Dn = {3, 5, 7, 8}`,
     depths `z0 < z3 < z4` and `z5 < z1`. -/
-theorem rim03415 (N : NF29 x) {q q2 q3 : ℝ³}
+private theorem rim03415 (N : NF29 x) {q q2 q3 : ℝ³}
     (f0 : 0 < ⟪(s0x_fac29 N.facets).N 0, q⟫)
     (f1 : 0 < ⟪(s0x_fac29 N.facets).N 1, q⟫)
     (f2 : ⟪(s0x_fac29 N.facets).N 2, q⟫ = 0) (f2' : 0 < ⟪(s0x_fac29 N.facets).N 2, q2⟫)
@@ -162,7 +162,7 @@ theorem rim03415 (N : NF29 x) {q q2 q3 : ℝ³}
 
 set_option maxHeartbeats 400000 in
 /-- Core letter-level proof of row `(18)` (`A186` §3). -/
-theorem row18 (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
+private theorem row18 (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (hs : 1 < s) (ht : t < 1) (hh1 : h ≤ 1) (hk1 : k < 1) (hg : 0 < 1 + c - k)
     (hq : a * (1 - k) - c * (1 - h) < 0)

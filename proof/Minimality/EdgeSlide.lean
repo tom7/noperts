@@ -64,7 +64,7 @@ theorem midB_delta_ne (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) {m : �
 
 /-- The middles of `F_a` (and `w`) lie over the open side `(v, a)` at the views
 `u + t e` of `F_a`'s circle, `e = h (v − a)`, for small `t > 0`. -/
-theorem eventually_midA (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) :
+private theorem eventually_midA (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) :
     ∀ m ∈ insert w Ma, ∀ᶠ t in 𝓝[>] (0 : ℝ), ∃ s δ : ℝ, 0 < s ∧ s < 1 ∧ δ ≠ 0 ∧
       m = v + s • (a - v) + δ • (u + t • (h • (v - a))) := by
   intro m hm
@@ -92,7 +92,7 @@ theorem v_ne_w (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) : v ≠ w := b
     simpa using h2
   exact smul_ne_zero E.hh E.hu this
 
-theorem quad_not_midA (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) (i : ZMod 4) :
+private theorem quad_not_midA (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) (i : ZMod 4) :
     quad v a c b i ∉ insert w Ma := by
   rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
     simp only [quad_0, quad_1, quad_2, quad_3, mem_insert, not_or]
@@ -103,7 +103,7 @@ theorem quad_not_midA (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) (i : ZM
 
 /-- A middle of `F_b`, realized on `F_a`'s circle, is hidden at first order along
 `e = h (v − a)`. -/
-theorem slideTest_midB (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb)
+private theorem slideTest_midB (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb)
     (hRB : RealB v w b Mb) {y : ℝ³} (hy : y ∈ Mb) :
     SlideTest 1 (v - b) (y - b) u (h • (v - a)) := by
   obtain ⟨k, hk, hk'⟩ := hRB y hy

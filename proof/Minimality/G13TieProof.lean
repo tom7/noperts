@@ -47,7 +47,7 @@ theorem f_expand'' (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (i : Fin 7) :
     real_inner_smul_right, real_inner_smul_right, real_inner_smul_right,
     F.inner_sub t 0 1, F.inner_sub t 2 1, F.inner_sub t 6 1]
 
-theorem f4_21q (F : S0xFac 9 s0x_S24 x) :
+private theorem f4_21q (F : S0xFac 9 s0x_S24 x) :
     F.f 4 (x 2) - F.f 4 (x 1) = -omega4 x * (-F.f 4 (x 1)) := by
   have h4 := f_expand'' F 4 4
   rw [F.zero 4 4 (by decide), F.zero 4 0 (by decide), F.zero 4 6 (by decide)] at h4
@@ -62,7 +62,7 @@ theorem n4_v012_eq' (F : S0xFac 9 s0x_S24 x) :
     F.inner_sub 4 0 1, F.inner_sub 4 2 1, f4_21q F, F.zero 4 0 (by decide)]
   ring
 
-theorem n3_v012_eq' (F : S0xFac 9 s0x_S24 x) :
+private theorem n3_v012_eq' (F : S0xFac 9 s0x_S24 x) :
     ⟪F.N 3, V012 x⟫ =
       (-F.f 3 (x 1)) * (Gm x 1 1 - Gm x 0 1) + (F.f 3 (x 2) - F.f 3 (x 1)) * (Gm x 0 0 - Gm x 0 1) := by
   rw [V012_eq, inner_add_right, real_inner_smul_right, real_inner_smul_right,
@@ -110,7 +110,7 @@ theorem l1_n3_pos (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (h4 : 0 ≤ ⟪F.N 4, V0
 /-! ### 2. Lemma L2 -/
 
 /-- **L2, pure real form.** -/
-theorem l2_pure {d e f o5 p q r h3 h5 mu : ℝ} (hf : 0 < f) (hfr : f ≤ r)
+private theorem l2_pure {d e f o5 p q r h3 h5 mu : ℝ} (hf : 0 < f) (hfr : f ≤ r)
     (he5 : d + e - o5 * f = 1) (hl : p + q - o5 * r < 1)
     (hh3 : h3 = p + q - r * mu) (hh5 : h5 = d + e - f * mu) :
     1 < h5 ∨ h3 < h5 := by

@@ -30,7 +30,7 @@ variable {L : ℝ³ → Prop}
 
 /-- **Step 1 of Theorem 9.9 in Gale form** (`κ_A, κ_B, κ_C > 0`, `W = C` admissible,
 `[c a] > 0`): `b → a` and `a' → b'` are quad edges. -/
-theorem step1_gale_pos {a a' b b' c c' : ℝ³} (F : OctFacets a a' b b' c c')
+private theorem step1_gale_pos {a a' b b' c c' : ℝ³} (F : OctFacets a a' b b' c c')
     (G : GaleData a a' b b' c c') (hκa : 0 < galeD G.l G.m a a')
     (hκb : 0 < galeD G.l G.m b b') (hκc : 0 < galeD G.l G.m c c')
     (hfc : 0 < galeF G.l G.m a b c c) (hfc' : 0 < galeF G.l G.m a b c c')

@@ -22,7 +22,7 @@ namespace Minimality.T24.OSpec
 variable {x : Fin 7 → ℝ³}
 
 /-- **Dual-basis cone lemma**: `v1 v2 v3` with dual functionals `Na Nb Nc` (`Na ⟂ v2 v3`, ...) and nonzero diagonal. -/
-theorem sp5_cone (v1 v2 v3 w Na Nb Nc : ℝ³)
+private theorem sp5_cone (v1 v2 v3 w Na Nb Nc : ℝ³)
     (a2 : ⟪Na, v2⟫ = 0) (a3 : ⟪Na, v3⟫ = 0) (b1 : ⟪Nb, v1⟫ = 0) (b3 : ⟪Nb, v3⟫ = 0)
     (c1 : ⟪Nc, v1⟫ = 0) (c2 : ⟪Nc, v2⟫ = 0)
     (da : ⟪Na, v1⟫ ≠ 0) (db : ⟪Nb, v2⟫ ≠ 0) (dc : ⟪Nc, v3⟫ ≠ 0) :
@@ -81,7 +81,7 @@ theorem sp5_dec4 (F : S0xFac 9 s0x_S24 x) (q : Fin 7) :
   exact h
 
 /-- Cone at the vertex `5` (edges `50`, `52`, `53`, dual facets `6`, `3`, `2`). -/
-theorem sp5_dec5 (F : S0xFac 9 s0x_S24 x) (q : Fin 7) :
+private theorem sp5_dec5 (F : S0xFac 9 s0x_S24 x) (q : Fin 7) :
     x q - x 5 = (F.f 6 (x q) / F.f 6 (x 0)) • (x 0 - x 5) + (F.f 3 (x q) / F.f 3 (x 2)) • (x 2 - x 5) +
       (F.f 2 (x q) / F.f 2 (x 3)) • (x 3 - x 5) := by
   have z6 : ∀ i j, i ∈ s0x_S24 6 → j ∈ s0x_S24 6 → ⟪F.N 6, x i - x j⟫ = 0 := fun i j hi hj => by
@@ -244,7 +244,7 @@ theorem sp5_N78 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     exact pos_of_mul_pos_right this ht.le
 
 /-- **Binet-Cauchy**. -/
-theorem sp5_binet (a b c d : ℝ³) :
+private theorem sp5_binet (a b c d : ℝ³) :
     ⟪cross a b, cross c d⟫ = ⟪a, c⟫ * ⟪b, d⟫ - ⟪a, d⟫ * ⟪b, c⟫ := by
   simp only [cross, PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial]
   simp; ring

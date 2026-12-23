@@ -24,7 +24,7 @@ namespace Minimality
 
 open scoped RealInnerProductSpace Topology
 open Finset Filter
-theorem SlideTest.smul_T {ρ : ℝ} {X Y T U : ℝ³} (h : SlideTest ρ X Y T U) {r : ℝ} (hr : 0 < r) :
+private theorem SlideTest.smul_T {ρ : ℝ} {X Y T U : ℝ³} (h : SlideTest ρ X Y T U) {r : ℝ} (hr : 0 < r) :
     SlideTest ρ X Y (r • T) U := by
   have hs : det3 X Y (r • T) = r * det3 X Y T := by
     simp only [det3_expand, PiLp.smul_apply, smul_eq_mul]; ring
@@ -32,13 +32,13 @@ theorem SlideTest.smul_T {ρ : ℝ} {X Y T U : ℝ³} (h : SlideTest ρ X Y T U)
   · left; rw [hs]; nlinarith only [h, hr]
   · exact Or.inr ⟨by rw [hs, h0, mul_zero], h1⟩
 
-theorem RdSlideHidden.smul_T {V : Finset ℝ³} {T U x : ℝ³} (h : RdSlideHidden V T U x) {r : ℝ}
+private theorem RdSlideHidden.smul_T {V : Finset ℝ³} {T U x : ℝ³} (h : RdSlideHidden V T U x) {r : ℝ}
     (hr : 0 < r) : RdSlideHidden V (r • T) U x := by
   obtain ⟨ρ, hρ, a, ha, b, hb, c, hc, h0, h1, h2, h3⟩ := h
   exact ⟨ρ, hρ, a, ha, b, hb, c, hc, h0.smul_T hr, h1.smul_T hr, h2.smul_T hr, h3.smul_T hr⟩
 
 /-- Points hidden at first order stay so in frame coordinates (either orientation). -/
-theorem RdSlideHidden.frame {V : Finset ℝ³} {v S T N U x : ℝ³} (hF : IsFrame S T N)
+private theorem RdSlideHidden.frame {V : Finset ℝ³} {v S T N U x : ℝ³} (hF : IsFrame S T N)
     (h : RdSlideHidden V T U x) :
     RdSlideHidden (V.image fun y => (orthoFrameMat S T N).toEuclideanLin (y - v)) (pt 0 1 0)
       (pt ⟪U, S⟫ ⟪U, T⟫ ⟪U, N⟫) ((orthoFrameMat S T N).toEuclideanLin (x - v)) := by

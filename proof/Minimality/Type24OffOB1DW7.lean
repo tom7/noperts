@@ -63,17 +63,17 @@ def DwB7s (F : S0xFac 9 s0x_S24 x) : Prop :=
 def DwB6s (F : S0xFac 9 s0x_S24 x) : Prop :=
   0 < ⟪x 0 - x 6, x 0 - x 6⟫ * (F.f 6 (x 1) - F.f 6 (x 6)) - ⟪x 1 - x 6, x 0 - x 6⟫ * (F.f 6 (x 0) - F.f 6 (x 6))
 
-theorem dw8_nB (F : S0xFac 9 s0x_S24 x) (t : Fin 9) :
+private theorem dw8_nB (F : S0xFac 9 s0x_S24 x) (t : Fin 9) :
     ⟪F.N t, dwVB x⟫ = ⟪x 0 - x 2, x 0 - x 2⟫ * (F.f t (x 1) - F.f t (x 2)) -
       ⟪x 1 - x 2, x 0 - x 2⟫ * (F.f t (x 0) - F.f t (x 2)) := by
   rw [dwVB, inner_sub_right, real_inner_smul_right, real_inner_smul_right, F.inner_sub t 1 2, F.inner_sub t 0 2]
 
-theorem dw8_rB (y : ℝ³) :
+private theorem dw8_rB (y : ℝ³) :
     ⟪y, dwVB x⟫ = ⟪x 0 - x 2, x 0 - x 2⟫ * ⟪y, x 1 - x 2⟫ - ⟪x 1 - x 2, x 0 - x 2⟫ * ⟪y, x 0 - x 2⟫ := by
   rw [dwVB, inner_sub_right, real_inner_smul_right, real_inner_smul_right]
 
 /-- With `x 5 - x 2 = x 4 - x 6`: `x 6 - x 2 = e4 - e5`. -/
-theorem dw8_g62 (hE : x 5 - x 2 = x 4 - x 6) : x 6 - x 2 = (x 4 - x 0) - (x 5 - x 0) := by
+private theorem dw8_g62 (hE : x 5 - x 2 = x 4 - x 6) : x 6 - x 2 = (x 4 - x 0) - (x 5 - x 0) := by
   calc x 6 - x 2 = (x 4 - x 0) - (x 5 - x 0) + ((x 5 - x 2) - (x 4 - x 6)) := by abel
     _ = (x 4 - x 0) - (x 5 - x 0) := by rw [hE, sub_self, add_zero]
 
@@ -92,7 +92,7 @@ theorem dw8_master (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hE : x 5 - x 
 
 /-- The Gram facts of view B on the double wall with `x 5 - x 2 = x 4 - x 6`: `E = |w|² + |e5|²` and
 `S G = (1 - c4) ⟪e4, e5⟫ + c4 |e5|²`. -/
-theorem dw8_EG (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) (h46 : DwV46 x)
+private theorem dw8_EG (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) (h46 : DwV46 x)
     (hE : x 5 - x 2 = x 4 - x 6) :
     ⟪x 0 - x 2, x 0 - x 2⟫ = ⟪x 4 - x 6, x 4 - x 6⟫ + ⟪x 5 - x 0, x 5 - x 0⟫ ∧
     (oblX2 x 4 + oblX6 x 4) * ⟪x 1 - x 2, x 0 - x 2⟫ =
@@ -116,7 +116,7 @@ theorem dw8_EG (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 =
   linarith
 
 /-- `S ⟪N t, vB⟫` through the facet values at `0 4 5 6`. -/
-theorem dw8_snB (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hE : x 5 - x 2 = x 4 - x 6) (t : Fin 9) :
+private theorem dw8_snB (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hE : x 5 - x 2 = x 4 - x 6) (t : Fin 9) :
     (oblX2 x 4 + oblX6 x 4) * ⟪F.N t, dwVB x⟫ =
       -⟪x 0 - x 2, x 0 - x 2⟫ * ((1 - oblX6 x 4) * (F.f t (x 4) - F.f t (x 0)) +
         oblX6 x 4 * (F.f t (x 5) - F.f t (x 0))) -
@@ -133,7 +133,7 @@ theorem dw8_snB (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hE : x 5 - x 2 =
 set_option maxHeartbeats 1000000 in
 /-- **View B `(vB, N0, x 0 - x 2)` is a lex cell** on `DwRA45` (both vertical edges, right top angles at `4` and
 `5`, `τ = 0`) when the facets `236` and `346` are up (`DwB7`, `DwB8`): rim `0 2 3 4`, up `012 016 046 126 236 346`. -/
-theorem dw8_viewB (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
+private theorem dw8_viewB (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
     (hs : 0 < s) (ht : 0 < t) (hs1 : s < 1) (hst : 1 < s + t)
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (h46 : DwV46 x) (h52 : DwV52 x)
     (hτ : ⟪x 0 - x 1, x 2 - x 6⟫ = 0) (ha6 : 0 < ⟪x 1 - x 6, x 2 - x 6⟫) (ha2 : 0 < ⟪x 1 - x 2, x 6 - x 2⟫)
@@ -285,7 +285,7 @@ theorem dw8_viewB (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 
 
 /-- **Mirror of view B: `(vB', N1, x 0 - x 6)`**, `vB' = |x 0 - x 6|² (x 1 - x 6) - ⟪x 1 - x 6, x 0 - x 6⟫ (x 0 - x 6)`
 (`dw8_viewB` for `π24 x`; genleaves cell `F1 ∩ T06`, rim `0 5 3 6`), letters `DwB7s` (`236` up), `DwB6s` (`235` up). -/
-theorem dw8_viewB_sym (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
+private theorem dw8_viewB_sym (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
     (hs : 0 < s) (ht : 0 < t) (ht1 : t < 1) (hst : 1 < s + t)
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (h46 : DwV46 x) (h52 : DwV52 x)
     (hτ : ⟪x 0 - x 1, x 2 - x 6⟫ = 0) (ha6 : 0 < ⟪x 1 - x 6, x 2 - x 6⟫) (ha2 : 0 < ⟪x 1 - x 2, x 6 - x 2⟫)
@@ -324,7 +324,7 @@ theorem dw8_viewB_sym (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX
 def DwRA45G (F : S0xFac 9 s0x_S24 x) : Prop := DwRA45F F ∧ ¬ (DwB7 F ∧ DwB8 F) ∧ ¬ (DwB7s F ∧ DwB6s F)
 
 /-- **`DwRA45F` splits**: view B, its mirror, or `DwRA45G`. -/
-theorem dw8_ra45F (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1)
+private theorem dw8_ra45F (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1)
     (b1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0)
     (b2 : 0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
     (hst : 1 < s + t) (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hS : DwSpec x)

@@ -13,9 +13,9 @@ open scoped RealInnerProductSpace Matrix
 open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24.Z0 Minimality.T24.Sym
   Minimality.TailFlipFacet Minimality.Frame Minimality.TailLamNeg Minimality.RimCell
 
-theorem nb_sig : ∀ t s : Fin 9, s ∈ nb t ↔ sig24 s ∈ nb (sig24 t) := by decide
+private theorem nb_sig : ∀ t s : Fin 9, s ∈ nb t ↔ sig24 s ∈ nb (sig24 t) := by decide
 
-theorem facetCellF_sym {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h : FacetCellF (sym24 F)) :
+private theorem facetCellF_sym {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h : FacetCellF (sym24 F)) :
     FacetCellF F := by
   obtain ⟨t, u, hu, hn⟩ := h
   refine ⟨sig24 t, u, by simpa using hu, fun s hs => ?_⟩
@@ -57,7 +57,7 @@ theorem frameY_pi24 {x : Fin 7 → ℝ³} (hdet : (frameE x 1 0 2 6).det ≠ 0) 
   rw [hY] at h2
   exact h2
 
-theorem aD_pi24 (Y : Fin 7 → Fin 3 → ℝ) (i : Fin 7) :
+private theorem aD_pi24 (Y : Fin 7 → Fin 3 → ℝ) (i : Fin 7) :
     aD (fun j => Y (pi24 j) ∘ sg) i = aD Y (pi24 i) := by
   have e : ∀ j, (Y (pi24 j) ∘ sg) = ![Y (pi24 j) 0, Y (pi24 j) 2, Y (pi24 j) 1] := by
     intro j; funext c; fin_cases c <;> simp [sg, Equiv.swap_apply_def]
@@ -70,7 +70,7 @@ theorem aD_pi24 (Y : Fin 7 → Fin 3 → ℝ) (i : Fin 7) :
     simp [Matrix.det_fin_three, pi24] <;> ring
 
 /-- explicit form: `Lam_2 = (1 - r) a2 + r a6`, with `r = Y 3 2` in the frame of `x`. -/
-theorem lamD_pi24 {x : Fin 7 → ℝ³} (hdet : (frameE x 1 0 2 6).det ≠ 0) :
+private theorem lamD_pi24 {x : Fin 7 → ℝ³} (hdet : (frameE x 1 0 2 6).det ≠ 0) :
     LamD (frameY (x ∘ pi24) 1 0 2 6)
       = (1 - frameY x 1 0 2 6 3 2) * aD (frameY x 1 0 2 6) 2
         + frameY x 1 0 2 6 3 2 * aD (frameY x 1 0 2 6) 6 := by
@@ -84,7 +84,7 @@ theorem lamD_pi24 {x : Fin 7 → ℝ³} (hdet : (frameE x 1 0 2 6).det ≠ 0) :
   have h6 : pi24 6 = 2 := rfl
   rw [this, h6]; ring
 
-theorem tail_lam2_neg_rupert_frame {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+private theorem tail_lam2_neg_rupert_frame {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hLam2 : LamD (frameY (x ∘ pi24) 1 0 2 6) < 0)

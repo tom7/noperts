@@ -37,7 +37,7 @@ open scoped RealInnerProductSpace
 
 /-- Three linear forms killing a common nonzero vector have a vanishing determinant
 against any three vectors (the determinant of the products factors through `det N = 0`). -/
-theorem det3_zero_real (a1 b1 c1 a2 b2 c2 a3 b3 c3 x1 y1 z1 x2 y2 z2 x3 y3 z3 d0 d1 d2 : ℝ)
+private theorem det3_zero_real (a1 b1 c1 a2 b2 c2 a3 b3 c3 x1 y1 z1 x2 y2 z2 x3 y3 z3 d0 d1 d2 : ℝ)
     (hd : d0 ≠ 0 ∨ d1 ≠ 0 ∨ d2 ≠ 0) (h1 : a1 * d0 + b1 * d1 + c1 * d2 = 0)
     (h2 : a2 * d0 + b2 * d1 + c2 * d2 = 0) (h3 : a3 * d0 + b3 * d1 + c3 * d2 = 0) :
     (a1 * x1 + b1 * y1 + c1 * z1) *
@@ -71,7 +71,7 @@ theorem det3_zero_real (a1 b1 c1 a2 b2 c2 a3 b3 c3 x1 y1 z1 x2 y2 z2 x3 y3 z3 d0
   linear_combination dU * hN
 
 /-- An affine function in coordinates, vanishing at `p`, is a linear form in `x - p`. -/
-theorem aff_sub_rep {f : ℝ³ → ℝ}
+private theorem aff_sub_rep {f : ℝ³ → ℝ}
     (hf : ∃ K α β γ : ℝ, ∀ x : ℝ³, f x = K + α * x 0 + β * x 1 + γ * x 2)
     {p : ℝ³} (hp : f p = 0) :
     ∃ α β γ : ℝ, ∀ x : ℝ³, f x = α * (x 0 - p 0) + β * (x 1 - p 1) + γ * (x 2 - p 2) := by
@@ -159,7 +159,7 @@ theorem depth_rep (σ k : ℝ) (e : ℝ³) :
 /-! ### The bare level triangle -/
 
 /-- Two lines of the Gram matrix of `r1`, `r2` are not both equal (`r1 ≠ r2`). -/
-theorem gram_ne_of_cross2 {r1 r2 : ℝ²} (hρ : 0 < cross2 r1 r2) :
+private theorem gram_ne_of_cross2 {r1 r2 : ℝ²} (hρ : 0 < cross2 r1 r2) :
     r1 0 * r1 0 + r1 1 * r1 1 ≠ r1 0 * r2 0 + r1 1 * r2 1 ∨
       r1 0 * r2 0 + r1 1 * r2 1 ≠ r2 0 * r2 0 + r2 1 * r2 1 := by
   by_contra h

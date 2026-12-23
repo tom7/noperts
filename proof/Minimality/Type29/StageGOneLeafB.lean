@@ -110,7 +110,7 @@ theorem lin_leaf_pair (N : NF29 x) (X Y : Fin 9) (pat : Fin 9 → Bool) {k : ℕ
 /-- rim 0143 pattern, negated (`facet023Rim0143Pattern` with all bits flipped). -/
 def patT1 : Fin 9 → Bool := ![false, true, false, true, false, true, false, true, true]
 
-theorem goodT1 : (h29g_seg 1 5 patT1).Good s0x_S29 := by decide
+private theorem goodT1 : (h29g_seg 1 5 patT1).Good s0x_S29 := by decide
 
 /-- **Cell T1**: `g5 > 0`, `1 + c - k > 0`, `s < 1`, `h <= 1`. -/
 def CellT1 (N : NF29 x) : Prop := 0 < g5 N ∧ 0 < gH N ∧ N.s < 1 ∧ N.h0 ≤ 1
@@ -122,7 +122,7 @@ theorem slk15_6 (N : NF29 x) : slk N 6 5 - slk N 6 1 = gH N := by
 theorem slk15_7 (N : NF29 x) : slk N 7 5 - slk N 7 1 = N.s - 1 := by
   rw [slk_346, slk_346]; ev_simp2; ring
 
-theorem seg15_facings (N : NF29 x) (hC : CellT1 N) :
+private theorem seg15_facings (N : NF29 x) (hC : CellT1 N) :
     ∀ t, (1 : Fin 7) ∉ s0x_S29 t → (5 : Fin 7) ∉ s0x_S29 t →
       (patT1 t = true →
         0 < (s0x_fac29 N.facets).f t (x 5) - (s0x_fac29 N.facets).f t (x 1)) ∧
@@ -144,7 +144,7 @@ theorem seg15_facings (N : NF29 x) (hC : CellT1 N) :
     exact ⟨fun _ => by nlinarith [mul_pos hD (sub_pos.2 hs)], fun h => absurd h (by decide)⟩
 
 /-- Pure algebra of T1. `a = -a0`, `b = b0`, `h = h0`; `d_i = <x_i - x_1, x_5 - x_1>`. -/
-theorem t1_robUni (a b h s t d0 d1 d3 d4 d5 : ℝ) (ha : 0 < a) (hb : 0 < b) (hh0 : 0 < h)
+private theorem t1_robUni (a b h s t d0 d1 d3 d4 d5 : ℝ) (ha : 0 < a) (hb : 0 < b) (hh0 : 0 < h)
     (hh1 : h ≤ 1) (hs0 : 0 < s) (hs : s < 1)
     (hP0 : 0 < t * (1 + a - h) - b * (1 - s))
     (hd1 : d1 = 0) (hd5 : 0 < d5) (hd0 : d0 = -a * d4 + b * d5 + h * d3)
@@ -169,7 +169,7 @@ theorem t1_robUni (a b h s t d0 d1 d3 d4 d5 : ℝ) (ha : 0 < a) (hb : 0 < b) (hh
     nlinarith [mul_nonneg h1h (neg_nonneg.2 e3), mul_nonneg hh0.le (sub_nonneg.2 e4),
       mul_nonneg ha.le (neg_nonneg.2 e1), mul_pos hb hd5]
 
-theorem seg15_rob (N : NF29 x) (hb0 : 0 < N.b0) (hOB : OB6 x) (hC : CellT1 N) :
+private theorem seg15_rob (N : NF29 x) (hb0 : 0 < N.b0) (hOB : OB6 x) (hC : CellT1 N) :
     RobUni (fun a : ZMod 4 => ⟪x ((![0, 1, 4, 3] : ZMod 4 → Fin 7) a), x 5 - x 1⟫) := by
   obtain ⟨hg5, hg, hs, hh⟩ := hC
   have hS : 0 < S N := by unfold S; linarith [N.hst]
@@ -209,7 +209,7 @@ theorem seg15_rob (N : NF29 x) (hb0 : 0 < N.b0) (hOB : OB6 x) (hC : CellT1 N) :
   rw [e] at hRob0
   exact CornerSnap.robUni_of_sub_eq (fun i j => by simp only [inner_sub_left]; ring) hRob0
 
-theorem cellT1_leaf (N : NF29 x) (hb0 : 0 < N.b0) (hOB : OB6 x) (hC : CellT1 N) :
+private theorem cellT1_leaf (N : NF29 x) (hb0 : 0 < N.b0) (hOB : OB6 x) (hC : CellT1 N) :
     H29GSegLeaf N.facets 1 5 patT1 := by
   refine ⟨goodT1, seg15_facings N hC, ?_⟩
   exact h29g_robUni_tr patT1 (k := 4) (by decide) ![0, 1, 4, 3]
@@ -225,14 +225,14 @@ theorem not_cellT1_of_genResid (N : NF29 x) (hb0 : 0 < N.b0) (hOB : OB6 x)
 /-- rim 1435 pattern, negated (`patIII` with all bits flipped). -/
 def patT0 : Fin 9 → Bool := ![false, false, false, false, false, true, false, true, true]
 
-theorem goodT0 : (h29g_seg 5 6 patT0).Good s0x_S29 := by decide
+private theorem goodT0 : (h29g_seg 5 6 patT0).Good s0x_S29 := by decide
 
 /-- **Cell T0**: `t > 1`, `(t-1) Q + s P > 0`, `(t-1) g5 + s g4 > 0`, `(t-1)(1+c-k) > e s`. -/
 def CellT0 (N : NF29 x) : Prop :=
   1 < N.t ∧ 0 < (N.t - 1) * Q N + N.s * P N ∧ 0 < (N.t - 1) * g5 N + N.s * g4 N ∧
     N.s * (-N.b2) < (N.t - 1) * gH N
 
-theorem seg56T0_facings (N : NF29 x) (hC : CellT0 N) :
+private theorem seg56T0_facings (N : NF29 x) (hC : CellT0 N) :
     ∀ t, (5 : Fin 7) ∉ s0x_S29 t → (6 : Fin 7) ∉ s0x_S29 t →
       (patT0 t = true →
         0 < (s0x_fac29 N.facets).f t (x 6) - (s0x_fac29 N.facets).f t (x 5)) ∧
@@ -269,7 +269,7 @@ theorem t0_robUni (s t d1 d3 d4 d5 : ℝ) (hS : 0 < s + t - 1) (ht : 1 < t)
     nlinarith [mul_nonneg hS.le (sub_nonneg.2 e3), mul_nonneg (sub_nonneg.2 ht.le) (neg_nonneg.2 hd4),
       mul_pos (by linarith : (0:ℝ) < t) hd5]
 
-theorem seg56T0_rob (N : NF29 x) (hOB : OB6 x) (hC : CellT0 N) :
+private theorem seg56T0_rob (N : NF29 x) (hOB : OB6 x) (hC : CellT0 N) :
     RobUni (fun a : ZMod 4 => ⟪x ((![1, 4, 3, 5] : ZMod 4 → Fin 7) a), x 6 - x 5⟫) := by
   obtain ⟨ht1, h0, h2, h6⟩ := hC
   have hS : 0 < S N := by unfold S; linarith [N.hst]
@@ -310,8 +310,8 @@ theorem not_cellT0_of_genResid (N : NF29 x) (hOB : OB6 x) (hres : H29GenResid N.
 /-- rim 1235 pattern, negated (`capSegment1235Pattern` with all bits flipped). -/
 def patNC : Fin 9 → Bool := ![true, true, true, true, false, false, false, false, false]
 
-theorem goodT2_05 : (h29g_lin 0 5 patNC).Good s0x_S29 := by decide
-theorem goodT2_50 : (h29g_lin 5 0 patNC).Good s0x_S29 := by decide
+private theorem goodT2_05 : (h29g_lin 0 5 patNC).Good s0x_S29 := by decide
+private theorem goodT2_50 : (h29g_lin 5 0 patNC).Good s0x_S29 := by decide
 
 /-- **Cell T2** (`c = -a2`, `k = h2`, `h = h0`): `c > 0`, `h < k <= 1`, `(t-1) Q + s P < 0`,
 `c < k s`, `c t < e s`, `t Q + (s-1) P > 0`. -/
@@ -325,33 +325,33 @@ noncomputable def VT2 (N : NF29 x) : ℝ³ := N.h2 • (x 0 - x 1) - N.h0 • (x
 noncomputable def faceT2 (N : NF29 x) (t : Fin 9) : ℝ :=
   -(N.h2 * (slk N t 0 - slk N t 1) - N.h0 * (slk N t 2 - slk N t 1))
 
-theorem faceT2_0 (N : NF29 x) : faceT2 N 0 = 0 := by
+private theorem faceT2_0 (N : NF29 x) : faceT2 N 0 = 0 := by
   unfold faceT2; rw [slk_012, slk_012, slk_012]; ev_simp2; ring
-theorem faceT2_1 (N : NF29 x) : faceT2 N 1 = N.h0 * Q N := by
+private theorem faceT2_1 (N : NF29 x) : faceT2 N 1 = N.h0 * Q N := by
   unfold faceT2; rw [slk_015, slk_015, slk_015]; ev_simp2; ring
-theorem faceT2_2 (N : NF29 x) : faceT2 N 2 = (N.h2 - N.h0) * M N := by
+private theorem faceT2_2 (N : NF29 x) : faceT2 N 2 = (N.h2 - N.h0) * M N := by
   unfold faceT2; rw [slk_023, slk_023, slk_023]; ev_simp2; ring
-theorem faceT2_3 (N : NF29 x) : faceT2 N 3 = N.h0 * M N + (1 - N.h0) * Q N := by
+private theorem faceT2_3 (N : NF29 x) : faceT2 N 3 = N.h0 * M N + (1 - N.h0) * Q N := by
   unfold faceT2; rw [slk_035, slk_035, slk_035]; ev_simp2; ring
-theorem faceT2_4 (N : NF29 x) : faceT2 N 4 = -(N.h2 * P N) := by
+private theorem faceT2_4 (N : NF29 x) : faceT2 N 4 = -(N.h2 * P N) := by
   unfold faceT2; rw [slk_124, slk_124, slk_124]; ev_simp2; ring
-theorem faceT2_5 (N : NF29 x) : faceT2 N 5 = 0 := by
+private theorem faceT2_5 (N : NF29 x) : faceT2 N 5 = 0 := by
   unfold faceT2; rw [slk_1456, slk_1456, slk_1456]; ev_simp2; ring
-theorem faceT2_6 (N : NF29 x) : faceT2 N 6 = -(N.h2 * M N + (1 - N.h2) * P N) := by
+private theorem faceT2_6 (N : NF29 x) : faceT2 N 6 = -(N.h2 * M N + (1 - N.h2) * P N) := by
   unfold faceT2; rw [slk_234, slk_234, slk_234]; ev_simp2; ring
-theorem faceT2_7 (N : NF29 x) : faceT2 N 7 = -(N.t * Q N + (N.s - 1) * P N) := by
+private theorem faceT2_7 (N : NF29 x) : faceT2 N 7 = -(N.t * Q N + (N.s - 1) * P N) := by
   unfold faceT2; rw [slk_346, slk_346, slk_346]; ev_simp2; ring
-theorem faceT2_8 (N : NF29 x) : faceT2 N 8 = (N.t - 1) * Q N + N.s * P N := by
+private theorem faceT2_8 (N : NF29 x) : faceT2 N 8 = (N.t - 1) * Q N + N.s * P N := by
   unfold faceT2; rw [slk_356, slk_356, slk_356]; ev_simp2; ring
 
-theorem inner_V2 (N : NF29 x) (t : Fin 9) :
+private theorem inner_V2 (N : NF29 x) (t : Fin 9) :
     ⟪(s0x_fac29 N.facets).N t, VT2 N⟫ = N.D ^ 2 * faceT2 N t := by
   have h1 := (s0x_fac29 N.facets).inner_sub t 0 1
   have h2 := (s0x_fac29 N.facets).inner_sub t 2 1
   simp only [VT2, inner_sub_right, real_inner_smul_right, h1, h2, stageG_fval, faceT2]
   ring
 
-theorem V2_ne (N : NF29 x) : VT2 N ≠ 0 := by
+private theorem V2_ne (N : NF29 x) : VT2 N ≠ 0 := by
   intro h0
   have := inner_V2 N 1
   rw [h0, inner_zero_right, faceT2_1] at this
@@ -359,7 +359,7 @@ theorem V2_ne (N : NF29 x) : VT2 N ≠ 0 := by
   have := mul_pos (mul_pos N.hh0 hQ) (stageG_D2pos N)
   nlinarith
 
-theorem V2_facings (N : NF29 x) (hC : CellT2 N) : ∀ t : Fin 9, t ≠ 0 → t ≠ 5 →
+private theorem V2_facings (N : NF29 x) (hC : CellT2 N) : ∀ t : Fin 9, t ≠ 0 → t ≠ 5 →
     (patNC t = true → 0 < ⟪(s0x_fac29 N.facets).N t, VT2 N⟫) ∧
     (patNC t = false → ⟪(s0x_fac29 N.facets).N t, VT2 N⟫ < 0) := by
   obtain ⟨ha2, hhk, hk1, hA, hcs, hct, hB⟩ := hC
@@ -389,7 +389,7 @@ theorem V2_facings (N : NF29 x) (hC : CellT2 N) : ∀ t : Fin 9, t ≠ 0 → t �
     exact ⟨fun h => absurd h (by decide), fun _ => by nlinarith [mul_pos hD (neg_pos.2 hA)]⟩
 
 /-- Pure algebra of T2. `c = -a2`, `e = -b2`, `k = h2`; `d_i = <x_i - x_1, V>`. -/
-theorem t2_robUni (c e k P Q s t d1 d2 d3 d4 d5 : ℝ) (hc : 0 < c) (he : 0 < e) (hk0 : 0 < k)
+private theorem t2_robUni (c e k P Q s t d1 d2 d3 d4 d5 : ℝ) (hc : 0 < c) (he : 0 < e) (hk0 : 0 < k)
     (hk1 : k ≤ 1) (hP : 0 < P) (hQ : 0 < Q) (hcs : c < k * s) (hct : c * t < e * s)
     (hd1 : d1 = 0) (hv : 0 < P * d5 - Q * d4) (hd2 : d2 = -c * d4 - e * d5 + k * d3)
     (hd3 : d3 ≤ s * d4 + t * d5) : RobUni (tmZ4 d1 d2 d3 d5) := by
@@ -425,7 +425,7 @@ theorem t2_robUni (c e k P Q s t d1 d2 d3 d4 d5 : ℝ) (hc : 0 < c) (he : 0 < e)
     rw [hd4, hd5] at hv
     simp at hv
 
-theorem V2_rob (N : NF29 x) (hOB : OB6 x) (hC : CellT2 N) :
+private theorem V2_rob (N : NF29 x) (hOB : OB6 x) (hC : CellT2 N) :
     RobUni (fun a : ZMod 4 => ⟪x ((![1, 2, 3, 5] : ZMod 4 → Fin 7) a), VT2 N⟫) := by
   have hC' := hC
   obtain ⟨ha2, hhk, hk1, hA, hcs, hct, hB⟩ := hC
@@ -470,7 +470,7 @@ theorem V2_rob (N : NF29 x) (hOB : OB6 x) (hC : CellT2 N) :
   rw [e] at hRob0
   exact CornerSnap.robUni_of_sub_eq (fun i j => by simp only [inner_sub_left]; ring) hRob0
 
-theorem cellT2_leaf (N : NF29 x) (hOB : OB6 x) (hC : CellT2 N) :
+private theorem cellT2_leaf (N : NF29 x) (hOB : OB6 x) (hC : CellT2 N) :
     H29GLinLeaf N.facets 0 5 patNC ∨ H29GLinLeaf N.facets 5 0 patNC := by
   have hD := stageG_D2pos N
   have hF := s0x_fac29 N.facets
@@ -549,14 +549,14 @@ theorem inner_V3 (N : NF29 x) (t : Fin 9) :
     faceT3]
   ring
 
-theorem V3_ne (N : NF29 x) (hC : CellT3 N) : VT3 N ≠ 0 := by
+private theorem V3_ne (N : NF29 x) (hC : CellT3 N) : VT3 N ≠ 0 := by
   intro h0
   have := inner_V3 N 5
   rw [h0, inner_zero_right, faceT3_5] at this
   have := mul_pos (mul_pos N.hh0 (sub_pos.2 hC.1)) (stageG_D2pos N)
   nlinarith
 
-theorem V3_facings (N : NF29 x) (hC : CellT3 N) : ∀ t : Fin 9, t ≠ 1 → t ≠ 7 →
+private theorem V3_facings (N : NF29 x) (hC : CellT3 N) : ∀ t : Fin 9, t ≠ 1 → t ≠ 7 →
     (patT1 t = true → 0 < ⟪(s0x_fac29 N.facets).N t, VT3 N⟫) ∧
     (patT1 t = false → ⟪(s0x_fac29 N.facets).N t, VT3 N⟫ < 0) := by
   obtain ⟨hs1, ht1, hh1, ha, hE2, hE3, hE4⟩ := hC
@@ -624,7 +624,7 @@ theorem t3_robUni (a b h s t ρ Rb d0 d1 d3 d4 d5 : ℝ) (ha : 0 < a) (hb : 0 < 
       mul_nonneg (mul_nonneg hRbp.le (sub_nonneg.2 hha)) (neg_nonneg.2 e1),
       mul_nonneg (mul_nonneg hRbp.le hh0.le) (sub_nonneg.2 e2)]
 
-theorem V3_rob (N : NF29 x) (hb0 : 0 < N.b0) (hOB : OB6 x) (hC : CellT3 N) :
+private theorem V3_rob (N : NF29 x) (hb0 : 0 < N.b0) (hOB : OB6 x) (hC : CellT3 N) :
     RobUni (fun a : ZMod 4 => ⟪x ((![0, 1, 4, 3] : ZMod 4 → Fin 7) a), VT3 N⟫) := by
   have hC' := hC
   obtain ⟨hs1, ht1, hh1, ha, hE2, hE3, hE4⟩ := hC

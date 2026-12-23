@@ -44,7 +44,7 @@ namespace Minimality.PL29
 /-! ### Generic helpers -/
 
 /-- The facets of type 29 separate the vertices, so the vertices are distinct. -/
-theorem inj29 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x) : Function.Injective x := by
+private theorem inj29 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x) : Function.Injective x := by
   intro i j h
   by_contra hne
   have key : ∀ i j : Fin 7, i ≠ j → ∃ t : Fin 9, i ∈ s0x_S29 t ∧ j ∉ s0x_S29 t := by decide
@@ -54,7 +54,7 @@ theorem inj29 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x) : Function.Injectiv
   rw [h] at h1; linarith
 
 /-- An affine dependency evaluated on the affine function `det3 u v (· - z)`. -/
-theorem det3_dep_sum {p : ℕ} (y : Fin p → ℝ³) (mu : Fin p → ℝ) (hsum : ∑ i, mu i = 0)
+private theorem det3_dep_sum {p : ℕ} (y : Fin p → ℝ³) (mu : Fin p → ℝ) (hsum : ∑ i, mu i = 0)
     (hdep : ∑ i, mu i • y i = 0) (u v z : ℝ³) :
     ∑ i, mu i * det3 u v (y i - z) = 0 := by
   have h1 : ∀ i, mu i * det3 u v (y i - z) =
@@ -66,14 +66,14 @@ theorem det3_dep_sum {p : ℕ} (y : Fin p → ℝ³) (mu : Fin p → ℝ) (hsum 
   exact this
 
 /-- Plane relation: all weighted points but `i`, `j` on the plane `det3 u v (· - z) = 0`. -/
-theorem plane_rel {p : ℕ} (y : Fin p → ℝ³) (mu : Fin p → ℝ) (hsum : ∑ i, mu i = 0)
+private theorem plane_rel {p : ℕ} (y : Fin p → ℝ³) (mu : Fin p → ℝ) (hsum : ∑ i, mu i = 0)
     (hdep : ∑ i, mu i • y i = 0) (u v z : ℝ³) {i j : Fin p} (hij : i ≠ j)
     (hon : ∀ l, l ≠ i → l ≠ j → det3 u v (y l - z) = 0) :
     mu i * det3 u v (y i - z) + mu j * det3 u v (y j - z) = 0 := by
   have h := det3_dep_sum y mu hsum hdep u v z
   rwa [Fintype.sum_eq_add i j hij (fun l hl => by rw [hon l hl.1 hl.2, mul_zero])] at h
 
-theorem sign_rel_same {a b ga gb : ℝ} (h : a * ga + b * gb = 0) (hg : 0 < ga * gb) :
+private theorem sign_rel_same {a b ga gb : ℝ} (h : a * ga + b * gb = 0) (hg : 0 < ga * gb) :
     SignType.sign a = -SignType.sign b := by
   have hgb : gb ≠ 0 := by rintro rfl; simp at hg
   have hsq : 0 < gb ^ 2 := by positivity
@@ -84,7 +84,7 @@ theorem sign_rel_same {a b ga gb : ℝ} (h : a * ga + b * gb = 0) (hg : 0 < ga *
     rw [Left.sign_neg, sign_mul, sign_pos hsq, mul_one]
   rw [← h1, e, h2]
 
-theorem sign_rel_opp {a b ga gb : ℝ} (h : a * ga + b * gb = 0) (hg : ga * gb < 0) :
+private theorem sign_rel_opp {a b ga gb : ℝ} (h : a * ga + b * gb = 0) (hg : ga * gb < 0) :
     SignType.sign a = SignType.sign b := by
   have hgb : gb ≠ 0 := by rintro rfl; simp at hg
   have hsq : 0 < gb ^ 2 := by positivity
@@ -97,10 +97,10 @@ theorem sign_rel_opp {a b ga gb : ℝ} (h : a * ga + b * gb = 0) (hg : ga * gb <
   rw [neg_inj] at this
   exact this
 
-theorem sgn_cases : ∀ a b : SignType, a ≠ 0 → b ≠ 0 → a * b = 1 ∨ a * b = -1 := by decide
+private theorem sgn_cases : ∀ a b : SignType, a ≠ 0 → b ≠ 0 → a * b = 1 ∨ a * b = -1 := by decide
 
 /-- A nonzero dependency whose signs are `s` up to a common sign gives one with signs `s`. -/
-theorem dep_normalize {p : ℕ} (y : Fin p → ℝ³) (mu : Fin p → ℝ) (hsum : ∑ i, mu i = 0)
+private theorem dep_normalize {p : ℕ} (y : Fin p → ℝ³) (mu : Fin p → ℝ) (hsum : ∑ i, mu i = 0)
     (hdep : ∑ i, mu i • y i = 0) (hne : ∃ i, mu i ≠ 0) (s : Fin p → SignType) (k : Fin p)
     (hk : s k ≠ 0) (hrel : ∀ i, SignType.sign (mu i) = s i * s k * SignType.sign (mu k)) :
     ∃ mu' : Fin p → ℝ, ∑ i, mu' i = 0 ∧ ∑ i, mu' i • y i = 0 ∧
@@ -260,7 +260,7 @@ noncomputable def PlaneSide (x : Fin 7 → ℝ³) (z a b i j : Fin 7) : ℝ :=
   det3 (x a - x z) (x b - x z) (x i - x z) * det3 (x a - x z) (x b - x z) (x j - x z)
 
 /-- Plane relation, with points of weight zero allowed off the plane. -/
-theorem plane_rel0 {p : ℕ} (y : Fin p → ℝ³) (mu : Fin p → ℝ) (hsum : ∑ i, mu i = 0)
+private theorem plane_rel0 {p : ℕ} (y : Fin p → ℝ³) (mu : Fin p → ℝ) (hsum : ∑ i, mu i = 0)
     (hdep : ∑ i, mu i • y i = 0) (u v z : ℝ³) {i j : Fin p} (hij : i ≠ j)
     (hon : ∀ l, l ≠ i → l ≠ j → det3 u v (y l - z) = 0 ∨ mu l = 0) :
     mu i * det3 u v (y i - z) + mu j * det3 u v (y j - z) = 0 := by
@@ -275,32 +275,32 @@ theorem plane_rel0 {p : ℕ} (y : Fin p → ℝ³) (mu : Fin p → ℝ) (hsum : 
 section NF
 variable {x : Fin 7 → ℝ³}
 
-theorem ps23501_nf (N : NF29 x) : PlaneSide x 2 3 5 0 1 =
+private theorem ps23501_nf (N : NF29 x) : PlaneSide x 2 3 5 0 1 =
     (N.a2 * (1 - N.b0 - N.h0) - N.a0 * (1 - N.b2 - N.h2)) * N.a2 * det3 N.E₁ N.E₂ N.E₃ ^ 2 := by
   unfold PlaneSide; rw [N.x0, N.x1, N.x2, N.x3, N.x5]; simp only [nfP_sub, det3_nfV, det3c]; ring
 
-theorem ps13402_nf (N : NF29 x) : PlaneSide x 1 3 4 0 2 =
+private theorem ps13402_nf (N : NF29 x) : PlaneSide x 1 3 4 0 2 =
     N.b0 * N.b2 * det3 N.E₁ N.E₂ N.E₃ ^ 2 := by
   unfold PlaneSide; rw [N.x0, N.x1, N.x2, N.x3, N.x4]; simp only [nfP_sub, det3_nfV, det3c]; ring
 
-theorem ps13405_nf (N : NF29 x) : PlaneSide x 1 3 4 0 5 =
+private theorem ps13405_nf (N : NF29 x) : PlaneSide x 1 3 4 0 5 =
     N.b0 * det3 N.E₁ N.E₂ N.E₃ ^ 2 := by
   unfold PlaneSide; rw [N.x0, N.x1, N.x3, N.x4, N.x5]; simp only [nfP_sub, det3_nfV, det3c]; ring
 
-theorem ps23514_nf (N : NF29 x) : PlaneSide x 2 3 5 1 4 =
+private theorem ps23514_nf (N : NF29 x) : PlaneSide x 2 3 5 1 4 =
     -(N.a2 * (1 - N.a2 - N.b2 - N.h2)) * det3 N.E₁ N.E₂ N.E₃ ^ 2 := by
   unfold PlaneSide; rw [N.x1, N.x2, N.x3, N.x4, N.x5]; simp only [nfP_sub, det3_nfV, det3c]; ring
 
-theorem ps24501_nf (N : NF29 x) : PlaneSide x 2 4 5 0 1 =
+private theorem ps24501_nf (N : NF29 x) : PlaneSide x 2 4 5 0 1 =
     -(N.V * N.h2) * det3 N.E₁ N.E₂ N.E₃ ^ 2 := by
   unfold PlaneSide NF29.V; rw [N.x0, N.x1, N.x2, N.x4, N.x5]; simp only [nfP_sub, det3_nfV, det3c]
   ring
 
-theorem nf_D2 (N : NF29 x) : 0 < det3 N.E₁ N.E₂ N.E₃ ^ 2 := by
+private theorem nf_D2 (N : NF29 x) : 0 < det3 N.E₁ N.E₂ N.E₃ ^ 2 := by
   have := N.hD; positivity
 
 /-- `[0235] > 0` (vertex 2 below facet 035). -/
-theorem nf_q35 (N : NF29 x) : 0 < N.a2 * (1 - N.b0 - N.h0) - N.a0 * (1 - N.b2 - N.h2) := by
+private theorem nf_q35 (N : NF29 x) : 0 < N.a2 * (1 - N.b0 - N.h0) - N.a0 * (1 - N.b2 - N.h2) := by
   nlinarith [N.hE35]
 
 theorem ps23501_neg (N : NF29 x) (ha2 : N.a2 < 0) : PlaneSide x 2 3 5 0 1 < 0 := by

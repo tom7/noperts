@@ -11,7 +11,7 @@ set_option autoImplicit false
 namespace Minimality.LeafB.Upper3S
 
 /-- A138 (22): from `R5 >= th + B1 u`, `R5 < h Z1`, `th > h + (1-h) t B1 / p` -/
-theorem step22 {p t h B1 u Z1 R5 θ : ℝ} (hp : 0 < p)
+private theorem step22 {p t h B1 u Z1 R5 θ : ℝ} (hp : 0 < p)
     (hθ : p * h + (1 - h) * t * B1 < p * θ)
     (hneg : θ + B1 * u ≤ R5) (h19 : R5 < h * Z1) :
     B1 * ((1 - h) * t + p * u) < p * h * (Z1 - 1) := by
@@ -54,7 +54,7 @@ theorem case_gt1 {p t h n B1 u Z1 R5 θ K : ℝ} (hp : 0 < p) (hp1 : p < 1) (hh 
   nlinarith [mul_nonneg hB.le (mul_nonneg hp.le hu)]
 
 /-- d>1, i>j, `p u >= h (n-1)` -/
-theorem case_gt2 {p t h n B1 u Z1 R5 θ K : ℝ} (hp : 0 < p) (hn : 1 < n) (hh : 0 < h) (h1h : h < 1)
+private theorem case_gt2 {p t h n B1 u Z1 R5 θ K : ℝ} (hp : 0 < p) (hn : 1 < n) (hh : 0 < h) (h1h : h < 1)
     (ht : 0 < t) (hB : 0 < B1) (hu : 0 ≤ u)
     (hθ : p * h + (1 - h) * t * B1 < p * θ)
     (hneg : θ + B1 * u ≤ R5) (h19 : R5 < h * Z1) (hK : 0 < K - p * u)
@@ -92,7 +92,7 @@ theorem case_gt2 {p t h n B1 u Z1 R5 θ K : ℝ} (hp : 0 < p) (hn : 1 < n) (hh :
   linarith
 
 /-- A138 (19): `R5 < h Z1` and `n Z1 <= C5` -/
-theorem step19 {n x h f d v σ A1 J C5 R5 Z1 : ℝ} (hn : 0 < n) (hx : 0 < x) (hd : 0 ≤ d) (hv : 0 ≤ v)
+private theorem step19 {n x h f d v σ A1 J C5 R5 Z1 : ℝ} (hn : 0 < n) (hx : 0 < x) (hd : 0 ≤ d) (hv : 0 ≤ v)
     (hσ : 0 ≤ σ) (hhn : h < n) (hhx : h < n * x) (hJ : J = A1 * x - v) (hC5 : C5 = d * A1 + σ)
     (hR5 : R5 = f - d * v - σ) (hf : n * f < h * C5) (hZ : n * x * Z1 = d * J) :
     R5 < h * Z1 ∧ n * Z1 ≤ C5 := by
@@ -172,7 +172,7 @@ theorem th_bound {p q r a b s t h m B1 d θ : ℝ} (ha0 : 0 < a) (hap : a < p) (
     mul_nonneg ha0.le (sub_nonneg.2 hr1)]
 
 /-- (12): `p(n-1) > h + n t B1` -/
-theorem lem12 {p n K h m s t a b c f r B1 : ℝ} (hp : 0 < p) (hh : 0 < h) (hm : 0 < m)
+private theorem lem12 {p n K h m s t a b c f r B1 : ℝ} (hp : 0 < p) (hh : 0 < h) (hm : 0 < m)
     (hn : n = p + K) (hmh : m + h = K) (hnb : n * b < m * (b + c - (1 - a))) (hbα : 1 - a ≤ b)
     (hs : 0 < s) (ht : 0 < t) (hf : 0 ≤ f) (hqp : p = 1 - s * (1 - a) + t * B1)
     (hqr : r = s * c + t * f) (hr1 : r ≤ 1) :
@@ -187,7 +187,7 @@ theorem lem12 {p n K h m s t a b c f r B1 : ℝ} (hp : 0 < p) (hh : 0 < h) (hm :
   nlinarith [mul_le_mul_of_nonneg_left hr1 hm.le]
 
 /-- (20): `p (Z1 - 1) < n B1 (1 - t Z1)` -/
-theorem lem20 {p n K h t B1 Z1 : ℝ} (hh : 0 < h) (hK1 : K ≤ 1)
+private theorem lem20 {p n K h t B1 Z1 : ℝ} (hh : 0 < h) (hK1 : K ≤ 1)
     (hZ : 0 < Z1) (hZb : (p * n - K * h) * Z1 < p + n * B1) (h12' : h + n * t * B1 < p * (n - 1)) :
     p * (Z1 - 1) < n * B1 * (1 - t * Z1) := by
   have h1 : p + n * t * B1 ≤ p * n - K * h := by nlinarith
@@ -250,7 +250,7 @@ theorem lem_Zbound {p n K w h Z1 B1 C5 f e i j g X Y k Jh xh : ℝ} (hp : 0 < p)
   linarith [s6, e3]
 
 /-- (21): `u ν ≤ d g0` -/
-theorem lem21 {g X Y i j k e f d u v g0 E D F0 : ℝ}
+private theorem lem21 {g X Y i j k e f d u v g0 E D F0 : ℝ}
     (hE : E = e * X + (1 - d) * i - f * k) (hD : D = f * Y + (1 - d) * j - e * k)
     (hF : F0 = (1 - d) * g + e * i + f * j)
     (hu : u * X - v * k = i) (hv : v * Y - u * k = j) (hg0 : g0 = g - u * i - v * j)
@@ -273,7 +273,7 @@ theorem lem21 {g X Y i j k e f d u v g0 E D F0 : ℝ}
   exact le_of_mul_le_mul_right h3 hYj
 
 /-- (23): `n h < t (n e - m C5)` -/
-theorem lem23 {p q r a b c d e f s t n h m : ℝ} (hs : 0 < s) (hr1 : r ≤ 1)
+private theorem lem23 {p q r a b c d e f s t n h m : ℝ} (hs : 0 < s) (hr1 : r ≤ 1)
     (hqp : p = 1 + s * (a - 1) + t * (d - 1)) (hqq : q = s * b + t * e) (hqr : r = s * c + t * f)
     (hmh : m + h = q + r - 1) (hn : n = p + (q + r - 1)) (hnb : n * b < m * (b + c - (1 - a))) (hn0 : 0 < n) :
     n * h < t * (n * e - m * (e + f - (1 - d))) := by
@@ -340,7 +340,7 @@ theorem lem_case1 {p K h m u v μ X Y k i j n d σ C5 : ℝ}
   nlinarith [mul_le_mul_of_nonneg_left C hd0, mul_nonneg hm.le hσ]
 
 /-- `i > j` branch -/
-theorem lem_case2 {p K h m u v μ X Y k i j n d σ C5 Z1 : ℝ}
+private theorem lem_case2 {p K h m u v μ X Y k i j n d σ C5 Z1 : ℝ}
     (hu : u * X - v * k = i) (hv : v * Y - u * k = j) (hv0 : 0 ≤ v) (hp0 : 0 ≤ p) (hμ : μ = u + v)
     (hh : h * (X + Y + 2 * k) = n * (X + k) - p * (X + i - j + k)) (hn : n = p + K)
     (hmh : m + h = K) (hm : 0 < m) (hij : j ≤ i) (hσ : 0 ≤ σ)

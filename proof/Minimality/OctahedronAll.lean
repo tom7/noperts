@@ -25,7 +25,7 @@ open scoped RealInnerProductSpace Topology
 open Finset Filter
 
 /-- Normalized labels: `κ_W > 0` for the three opposite pairs. -/
-theorem isRupert_octahedron_normalized {a a' b b' c c' : ℝ³} (h : IsOctahedron a a' b b' c c')
+private theorem isRupert_octahedron_normalized {a a' b b' c c' : ℝ³} (h : IsOctahedron a a' b b' c c')
     (G : GaleData a a' b b' c c') (hκa : 0 < galeD G.l G.m a a')
     (hκb : 0 < galeD G.l G.m b b') (hκc : 0 < galeD G.l G.m c c') :
     IsRupert {a, a', b, b', c, c'} := by
@@ -34,7 +34,7 @@ theorem isRupert_octahedron_normalized {a a' b b' c c' : ℝ³} (h : IsOctahedro
   · exact isRupert_octahedron_generic h G hκa hκb hκc hf
 
 /-- Nonzero `κ` on all three pairs: relabel within each pair. -/
-theorem isRupert_octahedron_nonplanar {a a' b b' c c' : ℝ³} (h : IsOctahedron a a' b b' c c')
+private theorem isRupert_octahedron_nonplanar {a a' b b' c c' : ℝ³} (h : IsOctahedron a a' b b' c c')
     (G : GaleData a a' b b' c c') (hκa : galeD G.l G.m a a' ≠ 0)
     (hκb : galeD G.l G.m b b' ≠ 0) (hκc : galeD G.l G.m c c' ≠ 0) :
     IsRupert {a, a', b, b', c, c'} := by

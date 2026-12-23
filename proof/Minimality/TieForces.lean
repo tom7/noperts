@@ -37,7 +37,7 @@ namespace Minimality
 open Finset
 
 /-- Cramer's rule for three columns in `ℝ³`, as scalars. -/
-theorem cramer3 {a1 a2 a3 b1 b2 b3 d1 d2 d3 x y z r1 r2 r3 : ℝ}
+private theorem cramer3 {a1 a2 a3 b1 b2 b3 d1 d2 d3 x y z r1 r2 r3 : ℝ}
     (e1 : x * a1 + y * b1 + z * d1 = r1) (e2 : x * a2 + y * b2 + z * d2 = r2)
     (e3 : x * a3 + y * b3 + z * d3 = r3) :
     x * (a1 * (b2 * d3 - b3 * d2) - a2 * (b1 * d3 - b3 * d1) + a3 * (b1 * d2 - b2 * d1)) =
@@ -45,7 +45,7 @@ theorem cramer3 {a1 a2 a3 b1 b2 b3 d1 d2 d3 x y z r1 r2 r3 : ℝ}
   subst e1 e2 e3; ring
 
 /-- `|u * v - w * t| ≤ 2 K²` for entries bounded by `K`. -/
-theorem abs_sub_mul_le {u v w t K : ℝ} (hu : |u| ≤ K) (hv : |v| ≤ K) (hw : |w| ≤ K)
+private theorem abs_sub_mul_le {u v w t K : ℝ} (hu : |u| ≤ K) (hv : |v| ≤ K) (hw : |w| ≤ K)
     (ht : |t| ≤ K) : |u * v - w * t| ≤ 2 * K ^ 2 := by
   have hK : 0 ≤ K := (abs_nonneg u).trans hu
   calc |u * v - w * t| ≤ |u * v| + |w * t| := abs_sub _ _

@@ -23,7 +23,7 @@ macro "stfin2" hs:(ppSpace ident)* : tactic => do
 set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
 set_option maxHeartbeats 1000000 in
-theorem cyc_V1B5 (tp tm sp sm κp κm : ℝ) (htp : 0 < tp) (htp1 : tp < 1) (htm : 0 < tm) (htm1 : tm < 1)
+private theorem cyc_V1B5 (tp tm sp sm κp κm : ℝ) (htp : 0 < tp) (htp1 : tp < 1) (htm : 0 < tm) (htm1 : tm < 1)
     (hsp1 : sp < 1) (hsm1 : sm < 1) (hκp : 0 < κp) (hκm : 0 < κm)
     (hA : sp = tp) (hB : tm < sm) :
     ∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 →
@@ -52,7 +52,7 @@ theorem cyc_V1B5 (tp tm sp sm κp κm : ℝ) (htp : 0 < tp) (htp1 : tp < 1) (htm
 set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
 set_option maxHeartbeats 1000000 in
-theorem rest_V1B5 (tp tm sp sm κp κm : ℝ) (htp : 0 < tp) (htp1 : tp < 1) (htm : 0 < tm) (htm1 : tm < 1)
+private theorem rest_V1B5 (tp tm sp sm κp κm : ℝ) (htp : 0 < tp) (htp1 : tp < 1) (htm : 0 < tm) (htm1 : tm < 1)
     (hsp1 : sp < 1) (hsm1 : sm < 1) (hκp : 0 < κp) (hκm : 0 < κm)
     (hA : sp = tp) (hB : tm < sm) (j' : Fin 7) (hw : j' = 4 ∨ j' = 6) :
     ∀ i : ZMod 5,
@@ -76,7 +76,7 @@ theorem rest_V1B5 (tp tm sp sm κp κm : ℝ) (htp : 0 < tp) (htp1 : tp < 1) (ht
 set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
 set_option maxHeartbeats 1000000 in
-theorem cyc_V1B6 (tp tm sp sm κp κm : ℝ) (htp : 0 < tp) (htp1 : tp < 1) (htm1 : tm < 1)
+private theorem cyc_V1B6 (tp tm sp sm κp κm : ℝ) (htp : 0 < tp) (htp1 : tp < 1) (htm1 : tm < 1)
     (hsp1 : sp < 1) (hsm : 0 < sm) (hsm1 : sm < 1) (hκp : 0 < κp) (hκm : 0 < κm)
     (hA : sp = tp) (hB : sm < tm) :
     ∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 →
@@ -105,7 +105,7 @@ theorem cyc_V1B6 (tp tm sp sm κp κm : ℝ) (htp : 0 < tp) (htp1 : tp < 1) (htm
 set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
 set_option maxHeartbeats 1000000 in
-theorem rest_V1B6 (tp tm sp sm κp κm : ℝ) (htp : 0 < tp) (htp1 : tp < 1) (htm : 0 < tm) (htm1 : tm < 1)
+private theorem rest_V1B6 (tp tm sp sm κp κm : ℝ) (htp : 0 < tp) (htp1 : tp < 1) (htm : 0 < tm) (htm1 : tm < 1)
     (hsp1 : sp < 1) (hsm1 : sm < 1) (hκp : 0 < κp) (hκm : 0 < κm)
     (hA : sp = tp) (hB : sm < tm) (j' : Fin 7) (hw : j' = 3 ∨ j' = 5) :
     ∀ i : ZMod 5,
@@ -130,7 +130,7 @@ set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
 /-- Pure-real robust unimodality of the 5-cycle `![p0, p1, p2, p3, p4]` with `p3` the minimum, `p1` the maximum, and the
 two monotone paths `p3 < p2 < p1`, `p3 < p4 < p0 < p1`. -/
-theorem robust5_B {p0 p1 p2 p3 p4 : ℝ} (h1 : p3 < p2) (h2 : p2 < p1) (h3 : p3 < p4) (h4 : p4 < p0) (h5 : p0 < p1) :
+private theorem robust5_B {p0 p1 p2 p3 p4 : ℝ} (h1 : p3 < p2) (h2 : p2 < p1) (h3 : p3 < p4) (h4 : p4 < p0) (h5 : p0 < p1) :
     IsRobustUnimodal (k := 5) (fun i : ZMod 5 => ![p0, p1, p2, p3, p4] i) := by
   have hB : ∀ B : ZMod 5, B = 0 ∨ B = 1 ∨ B = 2 ∨ B = 3 ∨ B = 4 := by decide
   refine ⟨?_, ?_, ?_⟩
@@ -144,7 +144,7 @@ theorem robust5_B {p0 p1 p2 p3 p4 : ℝ} (h1 : p3 < p2) (h2 : p2 < p1) (h3 : p3 
 set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
 set_option maxHeartbeats 1000000 in
-theorem cyc_V12 (tp tm sp sm κp κm : ℝ) (htp : 0 < tp) (htp1 : tp < 1) (htm : 0 < tm) (htm1 : tm < 1)
+private theorem cyc_V12 (tp tm sp sm κp κm : ℝ) (htp : 0 < tp) (htp1 : tp < 1) (htm : 0 < tm) (htm1 : tm < 1)
     (hsp1 : sp < 1) (hsm1 : sm < 1) (hκp : 0 < κp) (hκm : 0 < κm)
     (hA : sp = tp) (hB : sm = tm) :
     ∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 →
@@ -173,7 +173,7 @@ theorem cyc_V12 (tp tm sp sm κp κm : ℝ) (htp : 0 < tp) (htp1 : tp < 1) (htm 
 set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
 set_option maxHeartbeats 1000000 in
-theorem rest_V12 (tp tm sp sm κp κm : ℝ) (htp : 0 < tp) (htp1 : tp < 1) (htm : 0 < tm) (htm1 : tm < 1)
+private theorem rest_V12 (tp tm sp sm κp κm : ℝ) (htp : 0 < tp) (htp1 : tp < 1) (htm : 0 < tm) (htm1 : tm < 1)
     (hsp : 0 < sp) (hsp1 : sp < 1) (hsm : 0 < sm) (hsm1 : sm < 1) (hκp : 0 < κp) (hκm : 0 < κm)
     (hA : sp = tp) (hB : sm = tm) (j' : Fin 7) (hw : j' = 0 ∨ j' = 6) :
     ∀ i : ZMod 5,
@@ -197,7 +197,7 @@ theorem rest_V12 (tp tm sp sm κp κm : ℝ) (htp : 0 < tp) (htp1 : tp < 1) (htm
 set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
 /-- Pure-real robust unimodality of the 5-cycle `![p0, p1, p2, p3, p4]` with `p1` the minimum, `p2` the maximum (adjacent) and the monotone path `p1 < p0 < p4 < p3 < p2`. -/
-theorem robust5_C {p0 p1 p2 p3 p4 : ℝ} (h1 : p1 < p0) (h2 : p0 < p4) (h3 : p4 < p3) (h4 : p3 < p2) :
+private theorem robust5_C {p0 p1 p2 p3 p4 : ℝ} (h1 : p1 < p0) (h2 : p0 < p4) (h3 : p4 < p3) (h4 : p3 < p2) :
     IsRobustUnimodal (k := 5) (fun i : ZMod 5 => ![p0, p1, p2, p3, p4] i) := by
   have hB : ∀ B : ZMod 5, B = 0 ∨ B = 1 ∨ B = 2 ∨ B = 3 ∨ B = 4 := by decide
   refine ⟨?_, ?_, ?_⟩

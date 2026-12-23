@@ -37,7 +37,7 @@ variable {x : Fin 7 → ℝ³}
 
 /-! ### 1. Generalized flipped-view closers (`BoxL2` patterns with `N7` lex-positive at `v1p τ` only) -/
 
-theorem n7p_pp (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem n7p_pp (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     {τ : ℝ} (hτ : 0 < τ)
     (hN7 : LexPos3 ⟪F.N 7, V012 x⟫ ⟪F.N 7, v1p F τ⟫ ⟪F.N 7, v2p F τ⟫)
     (hN4 : ⟪F.N 4, V012 x⟫ < 0)
@@ -56,7 +56,7 @@ theorem n7p_pp (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s 
   exact uniP1 (fun i : ZMod 4 => zz ((![0, 2, 6, 4] : ZMod 4 → Fin 7) i))
     (inj_rim (by decide : Function.Injective (![0, 2, 6, 4] : ZMod 4 → Fin 7)) zz hzinj) o20 o62
 
-theorem n7p_nn (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem n7p_nn (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     {τ : ℝ} (hτ : 0 < τ)
     (hN7 : LexPos3 ⟪F.N 7, V012 x⟫ ⟪F.N 7, v1p F τ⟫ ⟪F.N 7, v2p F τ⟫)
     (hN6 : 0 < ⟪F.N 6, V012 x⟫)
@@ -84,7 +84,7 @@ theorem n7p_nn (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s 
   exact uniP2 (fun i : ZMod 5 => zz ((![0, 2, 6, 3, 5] : ZMod 5 → Fin 7) i))
     (inj_rim (by decide : Function.Injective (![0, 2, 6, 3, 5] : ZMod 5 → Fin 7)) zz hzinj) o20 o62 hL
 
-theorem n7p_pn (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem n7p_pn (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hR : ¬ IsRupert (univ.image x)) {τ : ℝ} (hτ : 0 < τ)
     (hN7 : LexPos3 ⟪F.N 7, V012 x⟫ ⟪F.N 7, v1p F τ⟫ ⟪F.N 7, v2p F τ⟫)
     (hN4 : ⟪F.N 4, V012 x⟫ < 0)
@@ -113,7 +113,7 @@ theorem n7p_pn (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s 
   have := zl_lt_of_tie B.hMpos (v1p F τ) (v2p F τ) (i := 0) (j := 4) (by rw [B.hh0, e]) hτ0
   exact lt_asymm this hk.1
 
-theorem n7p_np (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem n7p_np (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hR : ¬ IsRupert (univ.image x)) {τ : ℝ} (hτ : 0 < τ)
     (hN7 : LexPos3 ⟪F.N 7, V012 x⟫ ⟪F.N 7, v1p F τ⟫ ⟪F.N 7, v2p F τ⟫)
     (hN4 : ⟪F.N 4, V012 x⟫ < 0)
@@ -170,7 +170,7 @@ theorem n7p_np (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s 
   exact ⟨h31, h34s, h4lt, h64, hcr⟩
 
 /-- Weak form of `s2_close_flipped` (BoxV012): `h4 ≥ 1` with the tie `h4 = 1` broken by `⟨x4 - x0, v1p τ⟩ > 0`. -/
-theorem s2_close_flipped_weak (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem s2_close_flipped_weak (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     {τ : ℝ} (hτ : 0 < τ)
     (hN4 : LexPos3 (-⟪F.N 4, V012 x⟫) (-⟪F.N 4, v1p F τ⟫) (-⟪F.N 4, v2p F τ⟫))
     (hN7 : LexPos3 (-⟪F.N 7, V012 x⟫) (-⟪F.N 7, v1p F τ⟫) (-⟪F.N 7, v2p F τ⟫))
@@ -210,7 +210,7 @@ theorem s2_close_flipped_weak (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRe
 /-! ### 2. Facts on the corner -/
 
 /-- `¬ K7` on `BoxL1`: `N7.V012 = 0` and `0 ≤ ⟨N7, -N0⟩`. -/
-theorem corner_n7zero {F : S0xFac 9 s0x_S24 x} (hL : BoxL1 x F) (hK : ¬ K7 x F) :
+private theorem corner_n7zero {F : S0xFac 9 s0x_S24 x} (hL : BoxL1 x F) (hK : ¬ K7 x F) :
     ⟪F.N 7, V012 x⟫ = 0 ∧ 0 ≤ ⟪F.N 7, -F.N 0⟫ := by
   unfold K7 at hK
   push Not at hK
@@ -218,14 +218,14 @@ theorem corner_n7zero {F : S0xFac 9 s0x_S24 x} (hL : BoxL1 x F) (hK : ¬ K7 x F)
   exact ⟨h7, hK.2 h7⟩
 
 /-- Kill 1: `N4.V012 = 0` is impossible with `N7.V012 = 0` (`o3 o4 > 1`). -/
-theorem corner_n4_neg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem corner_n4_neg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hN4 : ⟪F.N 4, V012 x⟫ ≤ 0) (h7 : ⟪F.N 7, V012 x⟫ = 0) : ⟪F.N 4, V012 x⟫ < 0 := by
   rcases hN4.lt_or_eq with h | h
   · exact h
   · exact absurd h7 (n7_ne_of_n4 F (chamber24_of_hole hCR) hCR.1 h)
 
 /-- At `N7.V012 = 0`, `r ≤ 1` forces `N3.V012 > 0` (A376 `[ID-N3-AT-N7ZERO]`). -/
-theorem n3_pos_of_r_le_one (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hch : Chamber24 x s t) (hO : OB1 x)
+private theorem n3_pos_of_r_le_one (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hch : Chamber24 x s t) (hO : OB1 x)
     (h7 : ⟪F.N 7, V012 x⟫ = 0) (hr1 : Yf x 3 2 ≤ 1) : 0 < ⟪F.N 3, V012 x⟫ := by
   have hp := hch.cham.pa3
   have hA : 0 < Gm x 1 1 - Gm x 0 1 := (v012_pos_of_ob1 F hO).1
@@ -239,7 +239,7 @@ theorem n3_pos_of_r_le_one (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hch : Chamber24
   nlinarith [mul_nonpos_of_nonneg_of_nonpos hp.le h]
 
 /-- At `N7.V012 = 0`: `0 ≤ N8.V012` forces `r ≤ 1` (A376 `[ID-N8-AT-N7ZERO]`). -/
-theorem r_le_one_of_n8_nonneg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hch : Chamber24 x s t) (hO : OB1 x)
+private theorem r_le_one_of_n8_nonneg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hch : Chamber24 x s t) (hO : OB1 x)
     (h7 : ⟪F.N 7, V012 x⟫ = 0) (h8 : 0 ≤ ⟪F.N 8, V012 x⟫) : Yf x 3 2 ≤ 1 := by
   have hp := hch.cham.pa3
   have hA : 0 < Gm x 1 1 - Gm x 0 1 := (v012_pos_of_ob1 F hO).1
@@ -261,13 +261,13 @@ theorem h5_gt_one_of_h3 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDoma
   · linarith
 
 /-- `N7` lex-negative at `v1p τ` for all `τ > 0` when `N7.V = 0` and `⟨N7, -N0⟩ = 0`. -/
-theorem n7_lexneg_p (F : S0xFac 9 s0x_S24 x) (τ : ℝ) (h7 : ⟪F.N 7, V012 x⟫ = 0)
+private theorem n7_lexneg_p (F : S0xFac 9 s0x_S24 x) (τ : ℝ) (h7 : ⟪F.N 7, V012 x⟫ = 0)
     (hb : ⟪F.N 7, -F.N 0⟫ = 0) :
     LexPos3 (-⟪F.N 7, V012 x⟫) (-⟪F.N 7, v1p F τ⟫) (-⟪F.N 7, v2p F τ⟫) :=
   Or.inr ⟨by rw [h7]; simp, Or.inl (by rw [inner_v1p, hb]; linarith [np7 F])⟩
 
 /-- `N7` lex-positive at `v1p τ` for large `τ` when `N7.V = 0` and `⟨N7, -N0⟩ > 0`. -/
-theorem n7_lexpos_p_ev (F : S0xFac 9 s0x_S24 x) (h7 : ⟪F.N 7, V012 x⟫ = 0)
+private theorem n7_lexpos_p_ev (F : S0xFac 9 s0x_S24 x) (h7 : ⟪F.N 7, V012 x⟫ = 0)
     (hb : 0 < ⟪F.N 7, -F.N 0⟫) :
     ∀ᶠ τ : ℝ in atTop, LexPos3 ⟪F.N 7, V012 x⟫ ⟪F.N 7, v1p F τ⟫ ⟪F.N 7, v2p F τ⟫ := by
   have e := aff_pos (a := -⟪F.N 7, x 2 - x 0⟫) (b := ⟪F.N 7, -F.N 0⟫) (Or.inl hb)
@@ -275,7 +275,7 @@ theorem n7_lexpos_p_ev (F : S0xFac 9 s0x_S24 x) (h7 : ⟪F.N 7, V012 x⟫ = 0)
 
 /-! ### 3. Kill 2: `⟨N7, -N0⟩ > 0` forces `h4 < 1` (the `BoxL2` patterns at `v1p τ`, `τ` large) -/
 
-theorem beta_pos_h4_lt_one (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem beta_pos_h4_lt_one (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hR : ¬ IsRupert (univ.image x)) (hN4 : ⟪F.N 4, V012 x⟫ < 0) (hN6 : 0 < ⟪F.N 6, V012 x⟫)
     (h7 : ⟪F.N 7, V012 x⟫ = 0) (hb : 0 < ⟪F.N 7, -F.N 0⟫) : h012 x 4 < 1 := by
   have hCR' := hCR
@@ -301,7 +301,7 @@ theorem beta_pos_h4_lt_one (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestD
 
 /-! ### 4. Kill 3: `⟨N7, -N0⟩ = 0`, `h4 ≥ 1`, `N3.V ≥ 0`, `N8.V < 0` -/
 
-theorem beta_zero_n8_neg_closed (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem beta_zero_n8_neg_closed (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hN4 : ⟪F.N 4, V012 x⟫ < 0) (h7 : ⟪F.N 7, V012 x⟫ = 0) (hb : ⟪F.N 7, -F.N 0⟫ = 0)
     (h4 : 1 ≤ h012 x 4) (h8 : ⟪F.N 8, V012 x⟫ < 0) : IsRupert (univ.image x) := by
   have hCR' := hCR

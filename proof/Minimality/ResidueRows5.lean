@@ -41,7 +41,7 @@ namespace Minimality.T24.ResidueRows
 from `Facts`, `0 < Y 4 1` (`H.p41`) and `0 < Y 3 0 + Y 3 2` (`H.p30 + H.p32`), so whenever
 `g ≤ 0`, `0 < (Y 4 0 + Y 4 2 - 1) * (Y 3 1 - 1)` and hence `1 < Y 3 1 ↔ 1 < Y 4 0 + Y 4 2`.
 (Note: `1 < Y 4 0 + Y 4 2` is not derivable from `Facts` alone; e.g. `b2 < 0` gives `1 < a4 + b4 + c4`.) -/
-theorem tail_b3_iff {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
+private theorem tail_b3_iff {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
     (hg : (Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det ≤ 0) :
     0 < Y 4 1 ∧ 0 < Y 3 0 + Y 3 2 ∧
     0 < (Y 4 0 + Y 4 2 - 1) * (Y 3 1 - 1) ∧

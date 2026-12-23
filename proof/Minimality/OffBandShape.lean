@@ -23,7 +23,7 @@ open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Min
 
 /-! ### Vector algebra -/
 
-theorem det3_c (A B C : ℝ³) (a1 a2 a3 b1 b2 b3 c1 c2 c3 : ℝ) :
+private theorem det3_c (A B C : ℝ³) (a1 a2 a3 b1 b2 b3 c1 c2 c3 : ℝ) :
     Minimality.det3 (a1 • A + a2 • B + a3 • C) (b1 • A + b2 • B + b3 • C)
       (c1 • A + c2 • B + c3 • C) =
     (a1 * (b2 * c3 - b3 * c2) - a2 * (b1 * c3 - b3 * c1) + a3 * (b1 * c2 - b2 * c1)) *
@@ -33,7 +33,7 @@ theorem det3_c (A B C : ℝ³) (a1 a2 a3 b1 b2 b3 c1 c2 c3 : ℝ) :
   simp
   ring
 
-theorem det3_mul (A B C D E G : ℝ³) :
+private theorem det3_mul (A B C D E G : ℝ³) :
     Minimality.det3 A B C * Minimality.det3 D E G =
       ⟪A, D⟫ * (⟪B, E⟫ * ⟪C, G⟫ - ⟪B, G⟫ * ⟪C, E⟫)
       - ⟪A, E⟫ * (⟪B, D⟫ * ⟪C, G⟫ - ⟪B, G⟫ * ⟪C, D⟫)
@@ -43,7 +43,7 @@ theorem det3_mul (A B C D E G : ℝ³) :
   simp
   ring
 
-theorem cramerV558 (A B C w : ℝ³) :
+private theorem cramerV558 (A B C w : ℝ³) :
     Minimality.det3 A B C • w = Minimality.det3 w B C • A + Minimality.det3 A w C • B
       + Minimality.det3 A B w • C := by
   ext i
@@ -59,7 +59,7 @@ theorem cramerV558 (A B C w : ℝ³) :
 section vals
 variable {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
 
-theorem val3 (τ : Fin 9) {i j l m : Fin 7} {p q r : ℝ}
+private theorem val3 (τ : Fin 9) {i j l m : Fin 7} {p q r : ℝ}
     (hx : x i - x 0 = p • (x j - x 0) + q • (x l - x 0) + r • (x m - x 0)) :
     F.f τ (x i) - F.f τ (x 0) = p * (F.f τ (x j) - F.f τ (x 0)) + q * (F.f τ (x l) - F.f τ (x 0))
       + r * (F.f τ (x m) - F.f τ (x 0)) := by
@@ -89,7 +89,7 @@ theorem delta_ne : Minimality.det3 (x 4 - x 0) (x 5 - x 0) (x 6 - x 0) ≠ 0 := 
     mul_neg_of_pos_of_neg (mul_pos_of_neg_of_neg n24 n36) n45
   linarith
 
-theorem exists_abg (hΔ : Minimality.det3 (x 4 - x 0) (x 5 - x 0) (x 6 - x 0) ≠ 0) :
+private theorem exists_abg (hΔ : Minimality.det3 (x 4 - x 0) (x 5 - x 0) (x 6 - x 0) ≠ 0) :
     ∃ a b g : ℝ, x 2 - x 0 = a • (x 4 - x 0) + b • (x 5 - x 0) + g • (x 6 - x 0) := by
   have h := cramerV558 (x 4 - x 0) (x 5 - x 0) (x 6 - x 0) (x 2 - x 0)
   refine ⟨Minimality.det3 (x 2 - x 0) (x 5 - x 0) (x 6 - x 0) / Minimality.det3 (x 4 - x 0) (x 5 - x 0) (x 6 - x 0),
@@ -187,7 +187,7 @@ theorem alg_d4 (R : Rel F s t a b g) :
   unfold sigma542
   linear_combination (s + t - 1) * R.e82 + (1 - a - b - g) * R.e83
 
-theorem alg_d2c (R : Rel F s t a b g) :
+private theorem alg_d2c (R : Rel F s t a b g) :
     (s + t - 1) * g * F.f 6 (x 6) = F.f 6 (x 4) * (a * (1 - t) - s + b * s + g * s) := by
   linear_combination (-(s + t - 1)) * R.e62 + (-(1 - a - b - g)) * R.e63
 
@@ -195,7 +195,7 @@ theorem alg_D2 (R : Rel F s t a b g) :
     F.f 8 (x 5) * (t * (1 - a - g) + (s - 1) * b) = (s + t - 1) * F.f 8 (x 2) := by
   linear_combination (-(s + t - 1)) * R.e82 + (-(1 - a - b - g)) * R.e83
 
-theorem d4_neg (R : Rel F s t a b g) (hσ : sigma542 F < 0) :
+private theorem d4_neg (R : Rel F s t a b g) (hσ : sigma542 F < 0) :
     (1 - b) * (s - 1) + t * (a + g) < 0 := by
   have h := alg_d4 F R
   have n85 := F.neg 8 5 (by decide)
@@ -205,7 +205,7 @@ theorem d4_neg (R : Rel F s t a b g) (hσ : sigma542 F < 0) :
   have : 0 ≤ -(F.f 8 (x 5)) * ((1 - b) * (s - 1) + t * (a + g)) := mul_nonneg (by linarith) hn
   linarith [mul_neg_of_pos_of_neg hk hσ]
 
-theorem d4_pos (R : Rel F s t a b g) (hσ : 0 < sigma542 F) :
+private theorem d4_pos (R : Rel F s t a b g) (hσ : 0 < sigma542 F) :
     0 < (1 - b) * (s - 1) + t * (a + g) := by
   have h := alg_d4 F R
   have n85 := F.neg 8 5 (by decide)
@@ -228,7 +228,7 @@ theorem d2c_pos (R : Rel F s t a b g) : 0 < a * (1 - t) - s + b * s + g * s := b
     mul_nonneg_of_nonpos_of_nonpos n64.le hn
   linarith [mul_pos hk hg, mul_neg_of_pos_of_neg (mul_pos hk hg) n66]
 
-theorem apgs_nonneg (R : Rel F s t a b g) (hC : 0 ≤ ⟪F.N 2, x 6 - x 3⟫) : 0 ≤ a + g * s := by
+private theorem apgs_nonneg (R : Rel F s t a b g) (hC : 0 ≤ ⟪F.N 2, x 6 - x 3⟫) : 0 ≤ a + g * s := by
   rw [F.inner_sub] at hC
   have e22 := R.e22
   have e23 := R.e23
@@ -239,7 +239,7 @@ theorem apgs_nonneg (R : Rel F s t a b g) (hC : 0 ≤ ⟪F.N 2, x 6 - x 3⟫) : 
   have : (a + g * s) * F.f 2 (x 4) > 0 := mul_pos_of_neg_of_neg hn n24
   nlinarith [mul_nonneg hg.le hC]
 
-theorem s558_gt_one (hs : 0 < s) (R : Rel F s t a b g) (hσ : sigma542 F < 0) (hC : 0 ≤ ⟪F.N 2, x 6 - x 3⟫) :
+private theorem s558_gt_one (hs : 0 < s) (R : Rel F s t a b g) (hσ : sigma542 F < 0) (hC : 0 ≤ ⟪F.N 2, x 6 - x 3⟫) :
     1 < s := by
   have h1 := d4_neg F R hσ
   have h2 := d2c_pos F R
@@ -259,7 +259,7 @@ theorem s558_gt_one (hs : 0 < s) (R : Rel F s t a b g) (hσ : sigma542 F < 0) (h
 def cf (s t a b g : ℝ) : Fin 7 → ℝ × ℝ × ℝ :=
   ![(0, 0, 0), (0, 0, 0), (a, b, g), (s, t, 0), (1, 0, 0), (0, 1, 0), (0, 0, 1)]
 
-theorem xdiff {x : Fin 7 → ℝ³} {s t a b g : ℝ}
+private theorem xdiff {x : Fin 7 → ℝ³} {s t a b g : ℝ}
     (hx2 : x 2 - x 0 = a • (x 4 - x 0) + b • (x 5 - x 0) + g • (x 6 - x 0))
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (i j : Fin 7) (hi : i ≠ 1) (hj : j ≠ 1) :
     x i - x j = ((cf s t a b g i).1 - (cf s t a b g j).1) • (x 4 - x 0)
@@ -301,13 +301,13 @@ theorem det3_pts {x : Fin 7 → ℝ³} {s t a b g : ℝ}
     xdiff hx2 hx3 i3 j3 (Ne.symm h5) (Ne.symm h6), det3_c]
 
 
-theorem prod_lt {c d D : ℝ} (hcd : c * d < 0) (hD : D ≠ 0) : (c * D) * (d * D) < 0 := by
+private theorem prod_lt {c d D : ℝ} (hcd : c * d < 0) (hD : D ≠ 0) : (c * D) * (d * D) < 0 := by
   have : (c * D) * (d * D) = (c * d) * D ^ 2 := by ring
   rw [this]
   exact mul_neg_of_neg_of_pos hcd (by positivity)
 
 /-- `E > 0` (here `sigma < 0`) and the off-band sign give the parallel pair `(1, 3)`. -/
-theorem parPair13_of {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
+private theorem parPair13_of {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hσ : sigma542 F < 0) (hC : 0 ≤ ⟪F.N 2, x 6 - x 3⟫) :
     ParPairAt (fun i => x (cLink3 i)) (x 6 - x 3) 1 3 := by
@@ -454,7 +454,7 @@ theorem exists_eps (p q m n : ℝ) (hp : p < 0) (hq : q < 0) :
 
 /-- **Cell 3 when `E < 0 < F`** (`sigma, tau > 0`): the quadrilateral facet `{0,3,4,5}` faces the view
 `u* + ε r` while its four neighbours `4, 8, 6, 2` face away. -/
-theorem cell3_of_EF {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
+private theorem cell3_of_EF {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hσ : 0 < sigma542 F) (hτ : 0 < tau542 F) : Z0.FacetCellF F := by
   obtain ⟨a, b, g, hx2, R⟩ := rel_of F ht hx3
@@ -594,7 +594,7 @@ theorem n2u_pos (h : gdet (x ∘ pi24) < 0) : 0 < ⟪F.N 2, x 6 - x 3⟫ := by
 
 /-- **(4)** Under the `OffBandHalf` hypotheses (only `¬ FacetCellF` and `sigma ≤ tau` are used):
 `sigma ≤ 0`, i.e. `E ≥ 0`.  The stratum `E < 0 < F` is the facet cell `3`. -/
-theorem sigma_nonpos {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
+private theorem sigma_nonpos {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hnf : ¬ Z0.FacetCellF F) (hsig : sigma542 F ≤ tau542 F) : sigma542 F ≤ 0 := by
   by_contra hn

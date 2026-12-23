@@ -99,7 +99,7 @@ public theorem omega35_gt_one {x : Fin 7 → ℝ³} (hC : Minimality.T24.CbarIn 
   exact Minimality.omega_prod_gt_one hC.1 hC.2.2.1 hC.2.1 (by linarith)
 
 /-- `1 < omega4 x * omega5 x` on `CbarIn x`. -/
-public theorem omega45_gt_one {x : Fin 7 → ℝ³} (hC : Minimality.T24.CbarIn x) :
+theorem omega45_gt_one {x : Fin 7 → ℝ³} (hC : Minimality.T24.CbarIn x) :
     1 < omega4 x * omega5 x := by
   have hD : 0 ≤ Delta24 x := hC.2.2.2
   dsimp only [Delta24] at hD

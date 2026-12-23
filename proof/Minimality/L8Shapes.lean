@@ -27,7 +27,7 @@ open Finset Filter
 /-- The combination `a f₁ + b f₂ + c f₃`. -/
 def cmb (f₁ f₂ f₃ : ℝ³) (a b c : ℝ) : ℝ³ := a • f₁ + b • f₂ + c • f₃
 
-theorem cmb_sub (f₁ f₂ f₃ : ℝ³) (a b c a' b' c' : ℝ) :
+private theorem cmb_sub (f₁ f₂ f₃ : ℝ³) (a b c a' b' c' : ℝ) :
     cmb f₁ f₂ f₃ a b c - cmb f₁ f₂ f₃ a' b' c' = cmb f₁ f₂ f₃ (a - a') (b - b') (c - c') := by
   simp only [cmb]; module
 
@@ -142,7 +142,7 @@ theorem det3_pos_or_neg {Δ : ℝ} (h : Δ ≠ 0) : ∃ σ : ℝ, (σ = 1 ∨ σ
 
 /-- **T5 with `S₁S₄ ∥ S₂S₃`** (the L6 exceptions), in normal form:
 `S₄ = S₁ + k (S₃ - S₂)` and `K = a₁ E - β₁ S₃ + c₁ S₂ + t₁ S₁`. -/
-theorem isRupert_T5_parallel {E S₁ S₂ S₃ : ℝ³} (hΔ : det3 (S₁ - E) (S₂ - E) (S₃ - E) ≠ 0)
+private theorem isRupert_T5_parallel {E S₁ S₂ S₃ : ℝ³} (hΔ : det3 (S₁ - E) (S₂ - E) (S₃ - E) ≠ 0)
     {k a₁ β₁ c₁ t₁ : ℝ} (hk : 0 < k) (ha₁ : 0 < a₁) (hβ₁ : 0 < β₁)
     (ht₁ : 0 < t₁) (hs : a₁ - β₁ + c₁ + t₁ = 1) (hbc : β₁ < c₁) :
     IsRupert {E, S₁, S₂, S₃, S₁ + k • (S₃ - S₂), a₁ • E - β₁ • S₃ + c₁ • S₂ + t₁ • S₁} := by

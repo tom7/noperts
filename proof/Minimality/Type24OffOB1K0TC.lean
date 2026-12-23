@@ -23,17 +23,17 @@ open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Mi
 namespace Minimality.T24.OSpec
 variable {x : Fin 7 → ℝ³}
 
-theorem tc_pair (F : S0xFac 9 s0x_S24 x) (k : Fin 9) :
+private theorem tc_pair (F : S0xFac 9 s0x_S24 x) (k : Fin 9) :
     ⟪F.N k, tcU x⟫ = vmC x * (F.f k (x 3) - F.f k (x 6)) := by
   unfold tcU
   rw [real_inner_smul_right, F.inner_sub]
 
-theorem tc_key (y : ℝ³) :
+private theorem tc_key (y : ℝ³) :
     ⟪y, tcU x⟫ = vmC x * (⟪y, x 3 - x 4⟫ - ⟪y, x 6 - x 4⟫) := by
   unfold tcU
   rw [show x 3 - x 6 = (x 3 - x 4) - (x 6 - x 4) by abel, real_inner_smul_right, inner_sub_right]
 
-theorem tc_ortho (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
+private theorem tc_ortho (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     ⟪x 0 - x 4, tcU x⟫ = 0 ∧ ⟪x 3 - x 4, tcU x⟫ = vmC x * vmB x := by
   obtain ⟨hA, hB, hC⟩ := vm_ABC_pos F
@@ -43,7 +43,7 @@ theorem tc_ortho (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
   · rw [tc_key, hRA, hCA']; ring
   · rw [tc_key, hCB']; unfold vmB; ring
 
-theorem tc_z2 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
+private theorem tc_z2 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (htie : vmC x / vmB x = vmBe x / vmGa x) : ⟪x 2 - x 4, tcU x⟫ = 0 := by
   obtain ⟨hA, hB, hC⟩ := vm_ABC_pos F
@@ -54,25 +54,25 @@ theorem tc_z2 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
   rw [tc_key, hb, hg]
   linear_combination (-vmC x) * h2
 
-theorem tc_f3 (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 3, tcU x⟫ := by
+private theorem tc_f3 (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 3, tcU x⟫ := by
   obtain ⟨-, -, hC⟩ := vm_ABC_pos F
   have f6 : F.f 3 (x 6) < 0 := F.neg 3 6 (by decide)
   rw [tc_pair, F.zero 3 3 (by decide)]
   nlinarith [mul_pos hC (neg_pos.2 f6)]
 
-theorem tc_f4 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 4, tcU x⟫ < 0 := by
+private theorem tc_f4 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 4, tcU x⟫ < 0 := by
   obtain ⟨-, -, hC⟩ := vm_ABC_pos F
   have f3 : F.f 4 (x 3) < 0 := F.neg 4 3 (by decide)
   rw [tc_pair, F.zero 4 6 (by decide)]
   nlinarith [mul_pos hC (neg_pos.2 f3)]
 
-theorem tc_f7z (F : S0xFac 9 s0x_S24 x) : ⟪F.N 7, tcU x⟫ = 0 := by
+private theorem tc_f7z (F : S0xFac 9 s0x_S24 x) : ⟪F.N 7, tcU x⟫ = 0 := by
   rw [tc_pair, F.zero 7 3 (by decide), F.zero 7 6 (by decide)]; ring
 
-theorem tc_f8z (F : S0xFac 9 s0x_S24 x) : ⟪F.N 8, tcU x⟫ = 0 := by
+private theorem tc_f8z (F : S0xFac 9 s0x_S24 x) : ⟪F.N 8, tcU x⟫ = 0 := by
   rw [tc_pair, F.zero 8 3 (by decide), F.zero 8 6 (by decide)]; ring
 
-theorem tc_f8l (F : S0xFac 9 s0x_S24 x) : ⟪F.N 8, x 0 - x 4⟫ < 0 := by
+private theorem tc_f8l (F : S0xFac 9 s0x_S24 x) : ⟪F.N 8, x 0 - x 4⟫ < 0 := by
   rw [F.inner_sub, F.zero 8 4 (by decide)]
   have := F.neg 8 0 (by decide)
   linarith
@@ -102,17 +102,17 @@ def tcL2 : Fin 3 → Lev := ![.free, .free, .pair 3 4]
 
 noncomputable def tcFr2 (x : Fin 7 → ℝ³) : Fin 3 → ℝ³ := ![tcU x, tcW x, 0]
 
-theorem tc_w (v : Fin 7) : ⟪x v, tcW x⟫ = ⟪x v, x 0 - x 4⟫ + tcEta x * ⟪x v, x 3 - x 4⟫ := by
+private theorem tc_w (v : Fin 7) : ⟪x v, tcW x⟫ = ⟪x v, x 0 - x 4⟫ + tcEta x * ⟪x v, x 3 - x 4⟫ := by
   unfold tcW; rw [inner_add_right, real_inner_smul_right]
 
-theorem tc_hid (hB : 0 < vmB x) (hbe : 0 < vmBe x) :
+private theorem tc_hid (hB : 0 < vmB x) (hbe : 0 < vmBe x) :
     tcEta x * (vmBe x * vmB x) = (vmA x * (1 - vmAl x) + wKap7 x * (vmBe x * vmB x)) / 2 := by
   have h1 := hB.ne'
   have h2 := hbe.ne'
   unfold tcEta
   field_simp
 
-theorem tc_hX (hA : 0 < vmA x) (hB : 0 < vmB x) (hga : 0 < vmGa x)
+private theorem tc_hX (hA : 0 < vmA x) (hB : 0 < vmB x) (hga : 0 < vmGa x)
     (htie : vmC x / vmB x = vmBe x / vmGa x) (hk7 : 0 < wKap7 x)
     (hCA : (1 - vmAl x) / (vmGa x * wKap7 x) < vmC x / vmA x) :
     (1 - vmAl x) * vmA x < wKap7 x * (vmBe x * vmB x) := by
@@ -124,7 +124,7 @@ theorem tc_hX (hA : 0 < vmA x) (hB : 0 < vmB x) (hga : 0 < vmGa x)
     linear_combination wKap7 x * h2
   linarith
 
-theorem tc_f7w (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
+private theorem tc_f7w (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (htie : vmC x / vmB x = vmBe x / vmGa x) (hk7 : 0 < wKap7 x)
     (hCA : (1 - vmAl x) / (vmGa x * wKap7 x) < vmC x / vmA x) : ⟪F.N 7, tcW x⟫ < 0 := by
@@ -144,14 +144,14 @@ theorem tc_f7w (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
   rw [inner_add_right, real_inner_smul_right, h37, tc_P7 F hc hRA hdec]
   nlinarith [mul_pos (sub_pos.2 hlt) hQ]
 
-theorem tc_f8w (F : S0xFac 9 s0x_S24 x) : ⟪F.N 8, tcW x⟫ < 0 := by
+private theorem tc_f8w (F : S0xFac 9 s0x_S24 x) : ⟪F.N 8, tcW x⟫ < 0 := by
   have h38 : ⟪F.N 8, x 3 - x 4⟫ = 0 := by
     rw [F.inner_sub, F.zero 8 3 (by decide), F.zero 8 4 (by decide)]; ring
   unfold tcW
   rw [inner_add_right, real_inner_smul_right, h38, mul_zero, add_zero]
   exact tc_f8l F
 
-theorem tc_lex2 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
+private theorem tc_lex2 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (htie : vmC x / vmB x = vmBe x / vmGa x) (hk7 : 0 < wKap7 x)
     (hCA : (1 - vmAl x) / (vmGa x * wKap7 x) < vmC x / vmA x) :

@@ -32,7 +32,7 @@ noncomputable def liftL : ℝ² →ₗ[ℝ] ℝ³ where
 theorem liftL_proj_xy {p : ℝ³} (hp : p 2 = 0) : liftL (proj_xy p) = p := by
   ext i; fin_cases i <;> simp [liftL, proj_xy, hp]
 
-theorem proj_xy_ez : proj_xy ez = 0 := by
+private theorem proj_xy_ez : proj_xy ez = 0 := by
   ext i; fin_cases i <;> simp [proj_xy, ez]
 
 theorem inner_ez (x : ℝ³) : ⟪x, ez⟫ = x 2 := by
@@ -46,7 +46,7 @@ noncomputable def badNormals (P : Finset ℝ³) : Finset ℝ³ :=
   (((P ×ˢ P).filter (fun q => q.1 ≠ q.2)).image (fun q => q.2 - q.1)) ∪
   (((P ×ˢ P).filter (fun q => q.1 ≠ q.2)).image (fun q => rot90h (q.2 - q.1)))
 
-theorem badNormals_spec {P : Finset ℝ³} (hP : ∀ p ∈ P, p 2 = 0) :
+private theorem badNormals_spec {P : Finset ℝ³} (hP : ∀ p ∈ P, p 2 = 0) :
     ∀ l ∈ badNormals P, l 2 = 0 ∧ (l 0 ≠ 0 ∨ l 1 ≠ 0) := by
   intro l hl
   simp only [badNormals, Finset.mem_union, Finset.mem_image, Finset.mem_filter,
@@ -76,7 +76,7 @@ theorem badNormals_spec {P : Finset ℝ³} (hP : ∀ p ∈ P, p 2 = 0) :
 
 /-- A view avoiding the bad planes is orthogonal to no double normal of the
 waist. -/
-theorem inner_ne_zero_of_badNormals {P : Finset ℝ³} (hP : ∀ p ∈ P, p 2 = 0) (u : ℝ³)
+private theorem inner_ne_zero_of_badNormals {P : Finset ℝ³} (hP : ∀ p ∈ P, p 2 = 0) (u : ℝ³)
     (hu : ∀ l ∈ badNormals P, ⟪l, u⟫ ≠ 0) (δ : ℝ³)
     (hδ : IsDoubleNormalDir (convexHull ℝ (P : Set ℝ³)) δ) : ⟪δ, u⟫ ≠ 0 := by
   have hδ' := hδ
@@ -140,7 +140,7 @@ theorem inner_ne_zero_of_badNormals {P : Finset ℝ³} (hP : ∀ p ∈ P, p 2 = 
     exact hs.symm
 
 /-- Some horizontal direction is off all bad planes. -/
-theorem exists_avoid_badNormals {P : Finset ℝ³} (hP : ∀ p ∈ P, p 2 = 0) :
+private theorem exists_avoid_badNormals {P : Finset ℝ³} (hP : ∀ p ∈ P, p 2 = 0) :
     ∃ ζ : ℝ³, ∀ l ∈ badNormals P, ⟪l, ζ⟫ ≠ 0 := by
   classical
   obtain ⟨s, hs⟩ := Infinite.exists_notMem_finset ((badNormals P).image (fun l => -(l 0) / l 1))

@@ -26,21 +26,21 @@ variable {x : Fin 7 → ℝ³} (F : Frame20 x)
 
 def e1_pat : Fin 8 → Bool := ![false, true, true, false, true, true, false, false]
 def e1_c : ZMod 5 → Fin 7 := ![1, 3, 5, 2, 6]
-theorem e1_cyc : S0xCycOK h20s_S e1_c e1_pat := by decide
-theorem e1_inj : Function.Injective e1_c := by decide
+private theorem e1_cyc : S0xCycOK h20s_S e1_c e1_pat := by decide
+private theorem e1_inj : Function.Injective e1_c := by decide
 
 def u2_pat : Fin 8 → Bool := ![true, false, false, false, true, false, true, false]
 def u2_c : ZMod 5 → Fin 7 := ![0, 1, 3, 4, 6]
-theorem u2_cyc : S0xCycOK h20s_S u2_c u2_pat := by decide
-theorem u2_inj : Function.Injective u2_c := by decide
+private theorem u2_cyc : S0xCycOK h20s_S u2_c u2_pat := by decide
+private theorem u2_inj : Function.Injective u2_c := by decide
 
 def u1_pat : Fin 8 → Bool := ![true, false, true, false, true, false, true, false]
 def u1_c : ZMod 5 → Fin 7 := ![0, 5, 3, 4, 6]
-theorem u1_cyc : S0xCycOK h20s_S u1_c u1_pat := by decide
-theorem u1_inj : Function.Injective u1_c := by decide
+private theorem u1_cyc : S0xCycOK h20s_S u1_c u1_pat := by decide
+private theorem u1_inj : Function.Injective u1_c := by decide
 
 /-- Facings at the view `u0 = (1,0,-1)` (the direction of `x1 - x0`). -/
-lemma u0_nf (S : Shape20) (hN : NF S) :
+private lemma u0_nf (S : Shape20) (hN : NF S) :
     nf S ⟨1, 0, -1⟩ 0 = S.sm ∧ nf S ⟨1, 0, -1⟩ 1 = -S.sp ∧ nf S ⟨1, 0, -1⟩ 2 = 0 ∧
     nf S ⟨1, 0, -1⟩ 3 = 0 ∧ nf S ⟨1, 0, -1⟩ 4 = 0 ∧ nf S ⟨1, 0, -1⟩ 5 = S.kp + S.sp - 1 ∧
     nf S ⟨1, 0, -1⟩ 6 = S.km + 1 - S.sm ∧ nf S ⟨1, 0, -1⟩ 7 = -S.kp := by
@@ -55,7 +55,7 @@ lemma u0_nf (S : Shape20) (hN : NF S) :
   · simp only [nf_H]; ring
 
 /-- Depths at `u0 = (1,0,-1)`. -/
-lemma u0_dep (hN : NF F.S) :
+private lemma u0_dep (hN : NF F.S) :
     F.dep ⟨1, 0, -1⟩ 0 = F.a11 * F.S.tp - F.gg * (1-F.S.tp) ∧ F.dep ⟨1, 0, -1⟩ 1 = F.a11 ∧
     F.dep ⟨1, 0, -1⟩ 3 = F.S.tm * (F.a11 + F.gg) ∧ F.dep ⟨1, 0, -1⟩ 4 = F.a12 * F.S.sm + F.gg * F.S.km ∧
     F.dep ⟨1, 0, -1⟩ 5 = 0 ∧ F.dep ⟨1, 0, -1⟩ 6 = F.a12 := by
@@ -67,7 +67,7 @@ lemma u0_dep (hN : NF F.S) :
   · rw [Frame20.dep_6]; ring
 
 /-- Strict facings at `u0` shared by U2 and U1 (facets `A B F G H`). -/
-lemma u0_strict (hN : NF F.S) :
+private lemma u0_strict (hN : NF F.S) :
     0 < nf F.S ⟨1, 0, -1⟩ 0 ∧ nf F.S ⟨1, 0, -1⟩ 1 < 0 ∧ nf F.S ⟨1, 0, -1⟩ 5 < 0 ∧
     0 < nf F.S ⟨1, 0, -1⟩ 6 ∧ nf F.S ⟨1, 0, -1⟩ 7 < 0 := by
   obtain ⟨uA, uB, -, -, -, uF, uG, uH⟩ := u0_nf F.S hN
@@ -82,7 +82,7 @@ lemma u0_strict (hN : NF F.S) :
 
 /-- E1: line view `u = (0,-1,1)` (the line `E ∩ H`) tilted by `(1,1,0)`, cycle `13526`;
 needs `km <= sm` and `ph > 0`. -/
-theorem ia_E1 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
+private theorem ia_E1 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
     (hN : NF F.S) (hk : F.S.km ≤ F.S.sm) (hph : 0 < (F.a12*(1-F.S.tm)-F.gg*F.S.tm)) : IsRupert (univ.image x) := by
   have sm0 := F.S.sm_pos; have sm1 := F.S.sm1; have tm0 := F.S.tm_pos; have tp1 := F.S.tp1
   have tm1 := F.S.tm1; have tp0 := F.S.tp_pos; have kp0 := F.S.kp_pos; have km0 := F.S.km_pos
@@ -131,7 +131,7 @@ theorem ia_E1 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 
       rw [z6, z2]; nlinarith only [mul_pos hg kp0, F.A22_pos, h22, ha, sm0, sm1, sp1]
 
 /-- S56: segment view `x6 - x5`, cycle `01462`; needs `A56 > 0` and `Lp >= 0`. -/
-theorem ia_S56 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
+private theorem ia_S56 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
     (hN : NF F.S) (hA : 0 < (F.S.km*(1-F.S.tm)-F.S.tm)) (hL : 0 ≤ ((1-F.S.sm)*(F.a22*F.S.sm-F.a12)-F.gg*F.S.km^2)) : IsRupert (univ.image x) := by
   have sm0 := F.S.sm_pos; have sm1 := F.S.sm1; have tm0 := F.S.tm_pos; have tp1 := F.S.tp1
   have tp0 := F.S.tp_pos; have km0 := F.S.km_pos; have sp0 := F.S.sp_pos; have sp1 := F.S.sp1
@@ -159,7 +159,7 @@ theorem ia_S56 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces
     rw [z4, z6]; nlinarith only [hL, ha, hg, sm0, sm1]
 
 /-- U2: the view `u0` tilted by `(1,1,0)`, cycle `01346`; needs `Phi > 0` and `Y < 0 or Z4 < 0`. -/
-theorem ia_U2 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
+private theorem ia_U2 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
     (hN : NF F.S) (hP : 0 < (F.gg*F.S.km-F.a12*(1-F.S.sm))) (hYZ : (F.a11*(1-F.S.tm)-F.gg*F.S.tm) < 0 ∨ (F.a12*F.S.sm+F.gg*(F.S.km-F.S.tm)-F.a11*F.S.tm) < 0) : IsRupert (univ.image x) := by
   have sm0 := F.S.sm_pos; have tm0 := F.S.tm_pos; have tp1 := F.S.tp1; have km0 := F.S.km_pos
   have ha : 0 < F.a12 := F.A12_pos; have hg : 0 < F.gg := F.g_pos
@@ -193,7 +193,7 @@ theorem ia_U2 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 
       · right; linarith only [h]
 
 /-- U1: the view `u0` tilted by `(2,-1,0)`, cycle `05346`; needs `km <= sm`, `Phi > 0`, `Lq < 0`. -/
-theorem ia_U1 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
+private theorem ia_U1 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
     (hN : NF F.S) (hk : F.S.km ≤ F.S.sm) (hP : 0 < (F.gg*F.S.km-F.a12*(1-F.S.sm))) (hL : (F.a11*F.S.tp-F.a12-F.gg*(1-F.S.tp)) < 0) : IsRupert (univ.image x) := by
   have sm0 := F.S.sm_pos; have tm0 := F.S.tm_pos; have tp1 := F.S.tp1; have km0 := F.S.km_pos
   have ha : 0 < F.a12 := F.A12_pos; have hg : 0 < F.gg := F.g_pos
@@ -245,19 +245,19 @@ variable {x : Fin 7 → ℝ³} (F : Frame20 x)
 
 def laha_pat : Fin 8 → Bool := ![false, false, false, false, true, true, true, false]
 def laha_c : ZMod 5 → Fin 7 := ![0, 1, 4, 6, 2]
-theorem laha_cyc : S0xCycOK h20s_S laha_c laha_pat := by decide
-theorem laha_inj : Function.Injective laha_c := by decide
+private theorem laha_cyc : S0xCycOK h20s_S laha_c laha_pat := by decide
+private theorem laha_inj : Function.Injective laha_c := by decide
 
 def lahb_pat : Fin 8 → Bool := ![false, true, false, false, true, true, true, true]
 def lahb_c : ZMod 4 → Fin 7 := ![0, 1, 4, 5]
-theorem lahb_cyc : S0xCycOK h20s_S lahb_c lahb_pat := by decide
-theorem lahb_inj : Function.Injective lahb_c := by decide
+private theorem lahb_cyc : S0xCycOK h20s_S lahb_c lahb_pat := by decide
+private theorem lahb_inj : Function.Injective lahb_c := by decide
 
 /-- The line view `lq = (0, sm(1-tm), -A56)` (the line `A ∩ H`). -/
 noncomputable def lq (S : Shape20) : C3 := ⟨0, S.sm*(1-S.tm), -(S.km*(1-S.tm)-S.tm)⟩
 
 /-- Facings at `lq`, with `e = sm(1-tm)`, `f = -A56`. -/
-lemma lq_nf (S : Shape20) (hN : NF S) :
+private lemma lq_nf (S : Shape20) (hN : NF S) :
     nf S (lq S) 0 = 0 ∧
     nf S (lq S) 1 = S.tp * (S.sp*(S.tm-S.km*(1-S.tm))-S.kp*S.sm*(1-S.tm)) ∧
     nf S (lq S) 2 = -(S.tm*(S.sm*(1-S.tm))) ∧
@@ -278,7 +278,7 @@ lemma lq_nf (S : Shape20) (hN : NF S) :
   · simp only [nf_H]; ring
 
 /-- Depths at `lq`. -/
-lemma lq_dep (hN : NF F.S) :
+private lemma lq_dep (hN : NF F.S) :
     F.dep (lq F.S) 0 = F.S.tp*F.a12*(F.S.sm*(1-F.S.tm)) + F.gg*(F.S.tm-F.S.km*(1-F.S.tm))*(1-F.S.tp) ∧
     F.dep (lq F.S) 1 = F.a12*(F.S.sm*(1-F.S.tm)) ∧
     F.dep (lq F.S) 4 = F.S.sm*F.a22*(F.S.sm*(1-F.S.tm)) - F.gg*F.S.km*(F.S.tm-F.S.km*(1-F.S.tm)) ∧
@@ -291,7 +291,7 @@ lemma lq_dep (hN : NF F.S) :
   · rw [Frame20.dep_6]; ring
 
 /-- Common facts of LAHa and LAHb at `lq`: the facings of `A C D E F G` and the three depth inequalities. -/
-lemma lah_common (hN : NF F.S) (h56 : (F.S.km*(1-F.S.tm)-F.S.tm) ≤ 0) (hL : 0 ≤ ((1-F.S.sm)*(F.a22*F.S.sm-F.a12)-F.gg*F.S.km^2)) (hX : 0 < ((1-F.S.tm)*F.S.sm*F.a12+F.gg*(F.S.km*(1-F.S.tm)-F.S.tm))) :
+private lemma lah_common (hN : NF F.S) (h56 : (F.S.km*(1-F.S.tm)-F.S.tm) ≤ 0) (hL : 0 ≤ ((1-F.S.sm)*(F.a22*F.S.sm-F.a12)-F.gg*F.S.km^2)) (hX : 0 < ((1-F.S.tm)*F.S.sm*F.a12+F.gg*(F.S.km*(1-F.S.tm)-F.S.tm))) :
     0 < F.dep (lq F.S) 4 - F.dep (lq F.S) 1 ∧ 0 < F.dep (lq F.S) 6 - F.dep (lq F.S) 4 ∧
     0 < F.dep (lq F.S) 1 - F.dep (lq F.S) 0 ∧ 0 < F.dep (lq F.S) 0 := by
   obtain ⟨z0, z1, z4, z5, z6⟩ := lq_dep F hN
@@ -321,7 +321,7 @@ lemma lah_common (hN : NF F.S) (h56 : (F.S.km*(1-F.S.tm)-F.S.tm) ≤ 0) (hL : 0 
 
 /-- LAHa: the line view `lq` tilted by `(1-tm, 0, 2tm)`, cycle `01462`; needs `Lp >= 0`, `A56 <= 0`,
 `X > 0`, `a25 < 0`. -/
-theorem ia_LAHa (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
+private theorem ia_LAHa (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
     (hN : NF F.S) (hL : 0 ≤ ((1-F.S.sm)*(F.a22*F.S.sm-F.a12)-F.gg*F.S.km^2)) (h56 : (F.S.km*(1-F.S.tm)-F.S.tm) ≤ 0) (hX : 0 < ((1-F.S.tm)*F.S.sm*F.a12+F.gg*(F.S.km*(1-F.S.tm)-F.S.tm))) (h25 : (F.S.sp*(F.S.tm-F.S.km*(1-F.S.tm))-F.S.kp*F.S.sm*(1-F.S.tm)) < 0) :
     IsRupert (univ.image x) := by
   have sm0 := F.S.sm_pos; have sm1 := F.S.sm1; have tm0 := F.S.tm_pos; have tp1 := F.S.tp1
@@ -375,7 +375,7 @@ variable {x : Fin 7 → ℝ³} (F : Frame20 x)
 
 /-- LAHb: the line view `lq` tilted by `(-1,0,0)`, cycle `0145`; needs `Lp >= 0`, `A56 <= 0`, `X > 0`,
 `a25 >= 0`. -/
-theorem ia_LAHb (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
+private theorem ia_LAHb (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
     (hN : NF F.S) (hL : 0 ≤ ((1-F.S.sm)*(F.a22*F.S.sm-F.a12)-F.gg*F.S.km^2)) (h56 : (F.S.km*(1-F.S.tm)-F.S.tm) ≤ 0) (hX : 0 < ((1-F.S.tm)*F.S.sm*F.a12+F.gg*(F.S.km*(1-F.S.tm)-F.S.tm))) (h25 : 0 ≤ (F.S.sp*(F.S.tm-F.S.km*(1-F.S.tm))-F.S.kp*F.S.sm*(1-F.S.tm))) :
     IsRupert (univ.image x) := by
   have sm0 := F.S.sm_pos; have sm1 := F.S.sm1; have tm0 := F.S.tm_pos; have tp1 := F.S.tp1
@@ -415,7 +415,7 @@ theorem ia_LAHb (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFace
       linarith only [c4, h2']
 
 /-- C6: segment view `x1 - x4`, cycle `46253`; needs `A2 > 0`, `Lp >= 0`, `B14 > 0`, `A14 > 0`. -/
-theorem ia_C6 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
+private theorem ia_C6 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
     (hN : NF F.S) (hA : 0 < (F.S.km*F.S.sp-F.S.kp*(1-F.S.sm))) (hL : 0 ≤ ((1-F.S.sm)*(F.a22*F.S.sm-F.a12)-F.gg*F.S.km^2)) (hB : 0 < (F.S.tp*(F.S.kp*F.S.sm+F.S.km*F.S.sp)-F.S.sp*(1-F.S.tp))) (hA14 : 0 < (F.S.kp*(1-F.S.tp*F.S.sm)-(1-F.S.tp)*(1-F.S.sp)+F.S.km*F.S.tp*(1-F.S.sp))) :
     IsRupert (univ.image x) := by
   have sm0 := F.S.sm_pos; have sm1 := F.S.sm1; have tm0 := F.S.tm_pos; have tp1 := F.S.tp1
@@ -470,7 +470,7 @@ theorem ia_C6 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 
     linarith only [this]
 
 /-- S15: segment view `x1 - x5`, cycle `01346`; needs `rho > 0` and `a12 < a11 tp`. -/
-theorem ia_S15 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
+private theorem ia_S15 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
     (hN : NF F.S) (hr : 0 < ((1-F.S.sp)*(1-F.S.tp)-F.S.kp)) (hq : F.a12 < F.a11 * F.S.tp) : IsRupert (univ.image x) := by
   have sm0 := F.S.sm_pos; have sm1 := F.S.sm1; have tm0 := F.S.tm_pos; have tp1 := F.S.tp1
   have tm1 := F.S.tm1; have tp0 := F.S.tp_pos
@@ -518,12 +518,12 @@ variable {x : Fin 7 → ℝ³} (F : Frame20 x)
 
 def w_pat : Fin 8 → Bool := ![false, false, false, false, true, true, true, false]
 def w_c : ZMod 5 → Fin 7 := ![0, 1, 4, 6, 2]
-theorem w_cyc : S0xCycOK h20s_S w_c w_pat := by decide
-theorem w_inj : Function.Injective w_c := by decide
+private theorem w_cyc : S0xCycOK h20s_S w_c w_pat := by decide
+private theorem w_inj : Function.Injective w_c := by decide
 
 /-- LCF: the line view `(xh, 0, rho)` (the line `C ∩ F`, `xh = tp(1-sp)`) tilted by `(0, 1-sp, -(kp+1-sp))`,
 cycle `01346`; needs `rho <= 0`, `Kf > 0`, `Y >= 0`, `Lq >= 0`. -/
-theorem ia_LCF (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
+private theorem ia_LCF (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
     (hN : NF F.S) (hr : ((1-F.S.sp)*(1-F.S.tp)-F.S.kp) ≤ 0) (hK : 0 < ((1-F.S.sp)*F.S.tp*F.a12*(1-F.S.sm)+F.gg*F.S.km*((1-F.S.sp)*(1-F.S.tp)-F.S.kp))) (hY : 0 ≤ (F.a11*(1-F.S.tm)-F.gg*F.S.tm)) (hL : 0 ≤ (F.a11*F.S.tp-F.a12-F.gg*(1-F.S.tp))) :
     IsRupert (univ.image x) := by
   have sm0 := F.S.sm_pos; have sm1 := F.S.sm1; have tm0 := F.S.tm_pos; have tp1 := F.S.tp1
@@ -605,7 +605,7 @@ theorem ia_LCF (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces
 set_option maxHeartbeats 1000000 in
 /-- W: the segment view `x6 - x4` tilted by `(1,0,0)`, cycle `01462`; needs `A2 <= 0`, `Phi > 0`, `Lp >= 0`,
 `Kf <= 0` and `P < km`. -/
-theorem ia_W (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
+private theorem ia_W (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
     (hN : NF F.S) (hA : (F.S.km*F.S.sp-F.S.kp*(1-F.S.sm)) ≤ 0) (hP : 0 < (F.gg*F.S.km-F.a12*(1-F.S.sm))) (hL : 0 ≤ ((1-F.S.sm)*(F.a22*F.S.sm-F.a12)-F.gg*F.S.km^2)) (hK : ((1-F.S.sp)*F.S.tp*F.a12*(1-F.S.sm)+F.gg*F.S.km*((1-F.S.sp)*(1-F.S.tp)-F.S.kp)) ≤ 0)
     (hkm : 1 - F.S.tp < F.S.km) : IsRupert (univ.image x) := by
   have sm0 := F.S.sm_pos; have sm1 := F.S.sm1; have tm0 := F.S.tm_pos; have tp1 := F.S.tp1
@@ -778,7 +778,7 @@ theorem isRupert_IA (hx : Function.Injective x) (hR : RealizesFaces x (sevenType
   exact IAT.tree F' hx hR hN
 
 /-- **The `R`-image of I_A** (line 274 of `CaseC20Face.lean`, copied verbatim). -/
-theorem isRupert_IA_R (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
+private theorem isRupert_IA_R (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
     (hA : F.S.km*F.S.sp + F.S.kp*F.S.sm - F.S.kp = 0) : IsRupert (Finset.univ.image x) := by
   refine rupert_of_r (F.rFrame.isRupert_IA (hx.comp rperm_bijective.1) (realizesFaces_rperm hR) ?_)
   simp only [rFrame_S, Shape20.swap]; linear_combination hA

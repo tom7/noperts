@@ -24,7 +24,7 @@ namespace Minimality
 
 /-- **Outside `C̄` in one frame lemma**: the whole outside-`C̄` argument in one frame lemma (window + corner view), for any simple
 vertex `o` whose three neighbour pairs lie on side planes with shape ratios `wac wbc wab`. -/
-theorem isRupert_outsideCbar_frame (V : Finset ℝ³) (o pa pb pc : ℝ³)
+private theorem isRupert_outsideCbar_frame (V : Finset ℝ³) (o pa pb pc : ℝ³)
     (ha : pa ∈ V) (hb : pb ∈ V) (hc : pc ∈ V)
     (hD : vol3 (pa - o) (pb - o) (pc - o) ≠ 0) {wac wbc wab : ℝ}
     (hC : ¬ (0 < wac ∧ 0 < wbc ∧ 0 < wab ∧ 0 ≤ wac * wbc * wab - wac - wbc - wab - 2))

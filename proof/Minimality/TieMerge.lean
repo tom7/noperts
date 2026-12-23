@@ -36,7 +36,7 @@ open scoped RealInnerProductSpace Topology
 open Finset Filter
 
 /-- Strict comparisons kept, both sides injective: cyclic unimodality transfers. -/
-theorem isCyclicUnimodal_of_refine {k : ℕ} [NeZero k] {z w : ZMod k → ℝ}
+private theorem isCyclicUnimodal_of_refine {k : ℕ} [NeZero k] {z w : ZMod k → ℝ}
     (hz : IsCyclicUnimodal z) (hw : Function.Injective w) (hord : ∀ p q, z p < z q → w p < w q) :
     IsCyclicUnimodal w := by
   have hiff : ∀ p q, z p < z q ↔ w p < w q := by

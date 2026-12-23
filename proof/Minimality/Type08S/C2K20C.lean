@@ -25,19 +25,19 @@ namespace Minimality
 namespace Type08Sp
 namespace C2
 
-theorem k20_vel (κ ψ lam : ℝ) (M v q : ℝ²) (z : ℝ) :
+private theorem k20_vel (κ ψ lam : ℝ) (M v q : ℝ²) (z : ℝ) :
     proj_xy (cross (k20ω κ ψ v) (liftPt q z) + k20τ ψ lam M v) =
       ψ • rot90 (q - M) - lam • v + (z * κ) • v := by
   ext i; fin_cases i <;> simp [cross, liftPt, proj_xy, rot90, k20ω, k20τ] <;> ring
 
-theorem k20_affine_neg {c d : ℝ} (hc : c < 0) : ∃ δ > 0, ∀ t, 0 < t → t < δ → c + t * d < 0 := by
+private theorem k20_affine_neg {c d : ℝ} (hc : c < 0) : ∃ δ > 0, ∀ t, 0 < t → t < δ → c + t * d < 0 := by
   refine ⟨-c / (|d| + 1), div_pos (by linarith) (by positivity), fun t ht htδ => ?_⟩
   have h1 : t * d ≤ t * |d| := mul_le_mul_of_nonneg_left (le_abs_self d) ht.le
   have h2 : t * (|d| + 1) < -c := by rwa [lt_div_iff₀ (by positivity)] at htδ
   linarith [abs_nonneg d]
 
 /-- A tilt direction generic for the triangle and pointing out at `e` (`cross2 (e-s) v < 0`, `cross2 (t-e) v < 0`). -/
-theorem k20_pick_v (o s t e : ℝ²) (hccw : 0 < cross2 (s - o) (t - o)) (hE : 0 < cross2 (e - s) (t - e)) :
+private theorem k20_pick_v (o s t e : ℝ²) (hccw : 0 < cross2 (s - o) (t - o)) (hE : 0 < cross2 (e - s) (t - e)) :
     ∃ v : ℝ², (∀ i, cross2 (tri o s t (i + 1) - tri o s t i) v ≠ 0) ∧
       (∀ i j, i ≠ j → ⟪v, tri o s t i - tri o s t j⟫ ≠ 0) ∧
       cross2 (e - s) v < 0 ∧ cross2 (t - e) v < 0 := by

@@ -26,23 +26,23 @@ set_option relaxedAutoImplicit false
 namespace Minimality.T24.OSpec
 
 
-theorem ca_inner (a b : ℝ³) : ⟪a, b⟫ = a 0 * b 0 + a 1 * b 1 + a 2 * b 2 := by
+private theorem ca_inner (a b : ℝ³) : ⟪a, b⟫ = a 0 * b 0 + a 1 * b 1 + a 2 * b 2 := by
   simp only [PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial]
   ring
 
-theorem ca_crs0 (a b : ℝ³) : (crs3 a b) 0 = a 1 * b 2 - a 2 * b 1 := by simp [crs3]
-theorem ca_crs1 (a b : ℝ³) : (crs3 a b) 1 = a 2 * b 0 - a 0 * b 2 := by simp [crs3]
-theorem ca_crs2 (a b : ℝ³) : (crs3 a b) 2 = a 0 * b 1 - a 1 * b 0 := by simp [crs3]
+private theorem ca_crs0 (a b : ℝ³) : (crs3 a b) 0 = a 1 * b 2 - a 2 * b 1 := by simp [crs3]
+private theorem ca_crs1 (a b : ℝ³) : (crs3 a b) 1 = a 2 * b 0 - a 0 * b 2 := by simp [crs3]
+private theorem ca_crs2 (a b : ℝ³) : (crs3 a b) 2 = a 0 * b 1 - a 1 * b 0 := by simp [crs3]
 
 /-- `vol3 e4 e5 (crs3 e4 e5) = |W|^2` -/
-theorem ca_vol_W (u v : ℝ³) : vol3 u v (crs3 u v) = ⟪crs3 u v, crs3 u v⟫ := by
+private theorem ca_vol_W (u v : ℝ³) : vol3 u v (crs3 u v) = ⟪crs3 u v, crs3 u v⟫ := by
   simp only [ca_inner, vol3, ca_crs0, ca_crs1, ca_crs2]; ring
 
-theorem ca_vol_inner (u v w : ℝ³) : vol3 u v w = ⟪crs3 u v, w⟫ := by
+private theorem ca_vol_inner (u v w : ℝ³) : vol3 u v w = ⟪crs3 u v, w⟫ := by
   simp only [ca_inner, vol3, ca_crs0, ca_crs1, ca_crs2]; ring
 
 /-- three vectors orthogonal to a nonzero `N` are coplanar -/
-theorem ca_coplanar (a b c N : ℝ³) (hN : N ≠ 0) (ha : ⟪N, a⟫ = 0) (hb : ⟪N, b⟫ = 0)
+private theorem ca_coplanar (a b c N : ℝ³) (hN : N ≠ 0) (ha : ⟪N, a⟫ = 0) (hb : ⟪N, b⟫ = 0)
     (hc : ⟪N, c⟫ = 0) : vol3 a b c = 0 := by
   have hNN : 0 < ⟪N, N⟫ := real_inner_self_pos.mpr hN
   have : vol3 a b c * ⟪N, N⟫ = 0 := by
@@ -55,7 +55,7 @@ theorem ca_coplanar (a b c N : ℝ³) (hN : N ≠ 0) (ha : ⟪N, a⟫ = 0) (hb :
   · linarith
 
 /-- `N` orthogonal to `e4, e5`: `|W|^2 <N,v> = <N,W> <W,v>`. -/
-theorem ca_parallel (e4 e5 N v : ℝ³) (h4 : ⟪N, e4⟫ = 0) (h5 : ⟪N, e5⟫ = 0) :
+private theorem ca_parallel (e4 e5 N v : ℝ³) (h4 : ⟪N, e4⟫ = 0) (h5 : ⟪N, e5⟫ = 0) :
     ⟪crs3 e4 e5, crs3 e4 e5⟫ * ⟪N, v⟫ = ⟪N, crs3 e4 e5⟫ * ⟪crs3 e4 e5, v⟫ := by
   simp only [ca_inner, ca_crs0, ca_crs1, ca_crs2] at h4 h5 ⊢
   set w0 := e4 1 * e5 2 - e4 2 * e5 1 with hw0

@@ -33,7 +33,7 @@ noncomputable def vT (x : Fin 7 → ℝ³) : ℝ³ := capView x 0 (-2) 1
 /-- the tilted view `b' + δ (e6 - 2 e2)` -/
 noncomputable def wT (x : Fin 7 → ℝ³) (δ : ℝ) : ℝ³ := capView x 1 (omega3 x - 2 * δ) δ
 
-theorem inner_wT (y : ℝ³) (δ : ℝ) : ⟪y, wT x δ⟫ = ⟪y, bE9 x⟫ + ⟪y, vT x⟫ * δ := by
+private theorem inner_wT (y : ℝ³) (δ : ℝ) : ⟪y, wT x δ⟫ = ⟪y, bE9 x⟫ + ⟪y, vT x⟫ * δ := by
   simp only [wT, bE9, vT, capView, inner_add_right, real_inner_smul_right]; ring
 
 theorem c0234_inj : Function.Injective Cell0234.c0234 := by decide
@@ -65,7 +65,7 @@ theorem n5_b (F : S0xFac 9 s0x_S24 x) : ⟪F.N 5, bE9 x⟫ < 0 := by
   linarith [F.neg 5 0 (by decide)]
 
 /-- the closed cell `0234` at `b'` -/
-theorem cellLe_b (F : S0xFac 9 s0x_S24 x) (h3 : 0 < omega3 x)
+private theorem cellLe_b (F : S0xFac 9 s0x_S24 x) (h3 : 0 < omega3 x)
     (k3 : 0 < ⟪F.N 3, bE9 x⟫) (k4 : ⟪F.N 4, bE9 x⟫ < 0) (k6 : 0 < ⟪F.N 6, bE9 x⟫)
     (k8 : ⟪F.N 8, bE9 x⟫ < 0) : CellLe F Cell0234.U0234 Cell0234.Dn0234 (bE9 x) := by
   refine ⟨fun t ht => ?_, fun t ht => ?_⟩
@@ -84,7 +84,7 @@ theorem cellLe_b (F : S0xFac 9 s0x_S24 x) (h3 : 0 < omega3 x)
     · exact k8.le
 
 /-- the open cell `0234` near `b'` -/
-theorem cellAt_w (F : S0xFac 9 s0x_S24 x) (h3 : 0 < omega3 x)
+private theorem cellAt_w (F : S0xFac 9 s0x_S24 x) (h3 : 0 < omega3 x)
     (k3 : 0 < ⟪F.N 3, bE9 x⟫) (k4 : ⟪F.N 4, bE9 x⟫ < 0) (k6 : 0 < ⟪F.N 6, bE9 x⟫)
     (k8 : ⟪F.N 8, bE9 x⟫ < 0) : ∃ δ : ℝ, CellAt F Cell0234.U0234 Cell0234.Dn0234 (wT x δ) := by
   have ep : ∀ t : Fin 9, 0 < ⟪F.N t, bE9 x⟫ → ∀ᶠ δ : ℝ in 𝓝[>] 0, 0 < ⟪F.N t, wT x δ⟫ :=

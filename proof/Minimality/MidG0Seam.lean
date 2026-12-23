@@ -27,7 +27,7 @@ open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt
 /-- Rim `![0,5,3,2,6]`. -/
 def c05326 : ZMod 5 → Fin 7 := ![0, 5, 3, 2, 6]
 
-theorem inj_c05326 : Function.Injective c05326 := by
+private theorem inj_c05326 : Function.Injective c05326 := by
   intro i j h
   have hZ : ∀ z : ZMod 5, z = 0 ∨ z = 1 ∨ z = 2 ∨ z = 3 ∨ z = 4 := by decide
   rcases hZ i with rfl | rfl | rfl | rfl | rfl <;> rcases hZ j with rfl | rfl | rfl | rfl | rfl <;>
@@ -36,27 +36,27 @@ theorem inj_c05326 : Function.Injective c05326 := by
 section
 variable {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
 
-theorem sUD : 0 < ⟪F.N 3, x 3 - x 2⟫ := by
+private theorem sUD : 0 < ⟪F.N 3, x 3 - x 2⟫ := by
   rw [F.inner_sub, F.zero 3 3 (by decide), zero_sub]; exact neg_pos.mpr (F.neg 3 2 (by decide))
-theorem sUI : 0 < ⟪F.N 8, x 3 - x 2⟫ := by
+private theorem sUI : 0 < ⟪F.N 8, x 3 - x 2⟫ := by
   rw [F.inner_sub, F.zero 8 3 (by decide), zero_sub]; exact neg_pos.mpr (F.neg 8 2 (by decide))
-theorem sUA : 0 < -⟪F.N 0, x 3 - x 2⟫ := by
+private theorem sUA : 0 < -⟪F.N 0, x 3 - x 2⟫ := by
   rw [← inner_neg_right, neg_sub, F.inner_sub, F.zero 0 2 (by decide), zero_sub]
   exact neg_pos.mpr (F.neg 0 3 (by decide))
-theorem sUC : 0 < -⟪F.N 2, x 3 - x 2⟫ := by
+private theorem sUC : 0 < -⟪F.N 2, x 3 - x 2⟫ := by
   rw [← inner_neg_right, neg_sub, F.inner_sub, F.zero 2 2 (by decide), zero_sub]
   exact neg_pos.mpr (F.neg 2 3 (by decide))
-theorem sUF : 0 < -⟪F.N 5, x 3 - x 2⟫ := by
+private theorem sUF : 0 < -⟪F.N 5, x 3 - x 2⟫ := by
   rw [← inner_neg_right, neg_sub, F.inner_sub, F.zero 5 2 (by decide), zero_sub]
   exact neg_pos.mpr (F.neg 5 3 (by decide))
-theorem sUG : ⟪F.N 6, x 3 - x 2⟫ = 0 := by
+private theorem sUG : ⟪F.N 6, x 3 - x 2⟫ = 0 := by
   rw [F.inner_sub, F.zero 6 3 (by decide), F.zero 6 2 (by decide), sub_zero]
-theorem sUH : ⟪F.N 7, x 3 - x 2⟫ = 0 := by
+private theorem sUH : ⟪F.N 7, x 3 - x 2⟫ = 0 := by
   rw [F.inner_sub, F.zero 7 3 (by decide), F.zero 7 2 (by decide), sub_zero]
 end
 
 /-- Rim `![0,5,2,6]` at `(u, d1, d2)`: `U = {D,E,G,H,I}`, `Dn = {A,B,C,F}`. -/
-theorem isRupert_rim0526 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (d1 d2 : ℝ³)
+private theorem isRupert_rim0526 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (d1 d2 : ℝ³)
     (hB : ⟪F.N 1, x 3 - x 2⟫ < 0)
     (hE : LexPos3 ⟪F.N 4, x 3 - x 2⟫ ⟪F.N 4, d1⟫ ⟪F.N 4, d2⟫)
     (hG : LexPos3 ⟪F.N 6, x 3 - x 2⟫ ⟪F.N 6, d1⟫ ⟪F.N 6, d2⟫)
@@ -86,7 +86,7 @@ theorem isRupert_rim0526 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (d1 d2 :
     · exact Or.inl (sUF F)
 
 /-- Rim `![0,5,3,6]` at `(u, d1, d2)`: `U = {D,E,I}`, `Dn = {A,B,C,F,G,H}`. -/
-theorem isRupert_rim0536 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (d1 d2 : ℝ³)
+private theorem isRupert_rim0536 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (d1 d2 : ℝ³)
     (hB : ⟪F.N 1, x 3 - x 2⟫ < 0)
     (hE : LexPos3 ⟪F.N 4, x 3 - x 2⟫ ⟪F.N 4, d1⟫ ⟪F.N 4, d2⟫)
     (hG : LexPos3 (-⟪F.N 6, x 3 - x 2⟫) (-⟪F.N 6, d1⟫) (-⟪F.N 6, d2⟫))
@@ -116,7 +116,7 @@ theorem isRupert_rim0536 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (d1 d2 :
     · exact hH
 
 /-- Rim `![0,5,3,2,6]` at `(u, d1, d2)`: `U = {D,E,H,I}`, `Dn = {A,B,C,F,G}`. -/
-theorem isRupert_rim05326 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (d1 d2 : ℝ³)
+private theorem isRupert_rim05326 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (d1 d2 : ℝ³)
     (hB : ⟪F.N 1, x 3 - x 2⟫ < 0)
     (hE : LexPos3 ⟪F.N 4, x 3 - x 2⟫ ⟪F.N 4, d1⟫ ⟪F.N 4, d2⟫)
     (hG : LexPos3 (-⟪F.N 6, x 3 - x 2⟫) (-⟪F.N 6, d1⟫) (-⟪F.N 6, d2⟫))
@@ -146,14 +146,14 @@ theorem isRupert_rim05326 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (d1 d2 
     · exact hG
 
 /-- CNF certificate for the pentagon `![0,5,3,2,6]`: `0 < 5`, `2 < 3`, `2 < 5`, `6 < 0`, `6 < 5`, `2 < 0`. -/
-theorem robUniLex_05326 (z : ZMod 5 → ℝ × ℝ × ℝ)
+private theorem robUniLex_05326 (z : ZMod 5 → ℝ × ℝ × ℝ)
     (h01 : LexLt3 (z 0) (z 1)) (h32 : LexLt3 (z 3) (z 2)) (h31 : LexLt3 (z 3) (z 1))
     (h40 : LexLt3 (z 4) (z 0)) (h41 : LexLt3 (z 4) (z 1)) (h30 : LexLt3 (z 3) (z 0)) : RobUniLex z :=
   T24.ViewGen.robUniLex_of_cnf z [[(0, 1)], [(3, 2)], [(3, 1)], [(4, 0)], [(4, 1)], [(3, 0)]]
     ⟨h01, h32, h31, h40, h41, h30⟩ (by decide)
 
 /-- CNF certificate for the pentagon `![0,5,2,6,4]` with `{0,5}` on top and `z6 < z4`. -/
-theorem robUniLex_pent_top (z : ZMod 5 → ℝ × ℝ × ℝ)
+private theorem robUniLex_pent_top (z : ZMod 5 → ℝ × ℝ × ℝ)
     (h21 : LexLt3 (z 2) (z 1)) (h40 : LexLt3 (z 4) (z 0)) (h34 : LexLt3 (z 3) (z 4))
     (h30 : LexLt3 (z 3) (z 0)) (h20 : LexLt3 (z 2) (z 0)) (h41 : LexLt3 (z 4) (z 1))
     (h31 : LexLt3 (z 3) (z 1)) : RobUniLex z :=
@@ -168,7 +168,7 @@ theorem lexEqLt_s181 {p q : ℝ × ℝ × ℝ} (h1 : p.1 = q.1) (h2 : p.2.1 < q.
   Or.inr ⟨by rw [h1, sub_self], Or.inl (sub_pos.mpr h2)⟩
 
 /-- The seam data shared by all leaves: piercing facts at `u`. -/
-theorem seam_pierce {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem seam_pierce {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hs : 0 < s) (ht : 0 < t) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (h5 : ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫) (h6 : ⟪x 6, x 3 - x 2⟫ ≤ ⟪x 0, x 3 - x 2⟫) :
     ⟪x 2, x 3 - x 2⟫ < ⟪x 3, x 3 - x 2⟫ ∧ ⟪x 2, x 3 - x 2⟫ < ⟪x 5, x 3 - x 2⟫ ∧
@@ -197,7 +197,7 @@ theorem seam_pierce {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     · exact Or.inr (Or.inr h)
 
 /-- Leaf V3: `⟪N_G, x6 - x0⟫ > 0`: rim `0526` at `(u, x6 - x0, x6 - x2)`. -/
-theorem seam_V3 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+private theorem seam_V3 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hB : ⟪F.N 1, x 3 - x 2⟫ < 0) (hE0 : ⟪F.N 4, x 3 - x 2⟫ = 0)
     (h52 : ⟪x 2, x 3 - x 2⟫ < ⟪x 5, x 3 - x 2⟫) (h60 : ⟪x 6, x 3 - x 2⟫ < ⟪x 0, x 3 - x 2⟫)
     (hγ : 0 < ⟪F.N 6, x 6 - x 0⟫) : IsRupert (univ.image x) := by
@@ -214,7 +214,7 @@ theorem seam_V3 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     · simpa [cQuad32] using h60
 
 /-- Leaf V3': `⟪N_E, x5 - x2⟫ < 0`: rim `0526` at `(u, x2 - x5, x2 - x0)`. -/
-theorem seam_V3' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+private theorem seam_V3' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hB : ⟪F.N 1, x 3 - x 2⟫ < 0) (hE0 : ⟪F.N 4, x 3 - x 2⟫ = 0)
     (h52 : ⟪x 2, x 3 - x 2⟫ < ⟪x 5, x 3 - x 2⟫) (h60 : ⟪x 6, x 3 - x 2⟫ < ⟪x 0, x 3 - x 2⟫)
     (hε : ⟪F.N 4, x 5 - x 2⟫ < 0) : IsRupert (univ.image x) := by
@@ -232,7 +232,7 @@ theorem seam_V3' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     · simpa [cQuad32] using h60
 
 /-- Leaf U4: `⟪N_E, x5 - x2⟫ ≥ 0` and angle `0-5-2` acute: rim `0536` at `(u, x5 - x2, x0 - x2)`. -/
-theorem seam_U4 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+private theorem seam_U4 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hB : ⟪F.N 1, x 3 - x 2⟫ < 0) (hE0 : ⟪F.N 4, x 3 - x 2⟫ = 0)
     (h5 : ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫)
     (L1 : ⟪x 5, x 3 - x 2⟫ < ⟪x 3, x 3 - x 2⟫ ∨ ⟪x 6, x 3 - x 2⟫ < ⟪x 3, x 3 - x 2⟫ ∨
@@ -260,7 +260,7 @@ theorem seam_U4 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
       · exact ⟨(0, 3), by decide, lexLt_s181 (by simpa [cQuad23] using h)⟩
 
 /-- Leaf Q1: `⟪N_G, x6 - x0⟫ ≤ 0` and angle `5-0-6` acute: rim `05326` at `(u, x6 - x0, x6 - x2)`. -/
-theorem seam_Q1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+private theorem seam_Q1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hB : ⟪F.N 1, x 3 - x 2⟫ < 0) (hE0 : ⟪F.N 4, x 3 - x 2⟫ = 0)
     (h5 : ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫)
     (h23 : ⟪x 2, x 3 - x 2⟫ < ⟪x 3, x 3 - x 2⟫) (h52 : ⟪x 2, x 3 - x 2⟫ < ⟪x 5, x 3 - x 2⟫)
@@ -290,7 +290,7 @@ theorem seam_Q1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     · simpa [c05326, ← h5] using h52
 
 /-- Leaf A: `z3 < z0` on the seam: view A (`d1 = x0 - x2`), `{0,5}` on top. -/
-theorem seam_A {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+private theorem seam_A {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hB : ⟪F.N 1, x 3 - x 2⟫ < 0) (hE0 : ⟪F.N 4, x 3 - x 2⟫ = 0)
     (h5 : ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫)
     (h60 : ⟪x 6, x 3 - x 2⟫ < ⟪x 0, x 3 - x 2⟫) (h30 : ⟪x 3, x 3 - x 2⟫ < ⟪x 0, x 3 - x 2⟫) :
@@ -301,7 +301,7 @@ theorem seam_A {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   · simpa [cQuad23] using h60
 
 /-- Leaf P: `z4 < z0` on the seam: view P (`d1 = x2 - x0`), `{0,5}` on top. -/
-theorem seam_P {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+private theorem seam_P {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hB : ⟪F.N 1, x 3 - x 2⟫ < 0) (hE0 : ⟪F.N 4, x 3 - x 2⟫ = 0)
     (h5 : ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫)
     (h52 : ⟪x 2, x 3 - x 2⟫ < ⟪x 5, x 3 - x 2⟫)
@@ -434,7 +434,7 @@ theorem midG0SeamT056 : MidG0SeamT056 := by
     · simpa [cQuad23] using h63
 
 /-- **s181**: `MidG0Seam` from the residue `MidG0SeamR` and the `T056` part. -/
-theorem midG0Seam_of (oR : MidG0SeamR) (oT : MidG0SeamT056) : MidG0Seam := by
+private theorem midG0Seam_of (oR : MidG0SeamR) (oT : MidG0SeamT056) : MidG0Seam := by
   intro x F s t hM hg h5 h6 hw1 hw2
   rcases h6.lt_or_eq with h60 | h60
   swap

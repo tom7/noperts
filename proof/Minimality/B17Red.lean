@@ -27,9 +27,9 @@ theorem rimN_cyc : S0xCycUD s0x_S24 rimN {3, 6, 7, 8} {0, 1, 2, 4, 5} := by deci
 def rimW : ZMod 5 → Fin 7 := ![1, 2, 5, 3, 6]
 def rimV : ZMod 6 → Fin 7 := ![1, 2, 5, 3, 4, 6]
 theorem rimW_inj : Function.Injective rimW := by decide
-theorem rimV_inj : Function.Injective rimV := by decide
+private theorem rimV_inj : Function.Injective rimV := by decide
 theorem rimW_cyc : S0xCycUD s0x_S24 rimW {5, 6, 7} {0, 1, 2, 3, 4, 8} := by decide +kernel
-theorem rimV_cyc : S0xCycUD s0x_S24 rimV {5, 6, 7, 8} {0, 1, 2, 3, 4} := by decide +kernel
+private theorem rimV_cyc : S0xCycUD s0x_S24 rimV {5, 6, 7, 8} {0, 1, 2, 3, 4} := by decide +kernel
 
 example : pairsRU 5 [(0, 1), (1, 2), (4, 3)] = true := by decide
 example : pairsRU 5 [(0, 1), (3, 2), (4, 3)] = true := by decide
@@ -60,7 +60,7 @@ theorem fac_NEM_dn (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (ht : t ∈ ({0, 1, 2, 3
   · exact lp_tie (by rw [f5_n3 F, neg_zero]) (neg_pos.2 (C2Up025.e_n3 F))
   · exact lp_neg (f5_n4 F)
 
-theorem sector125_closer (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem sector125_closer (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) (hs : 1 < s)
     (h5 : 0 ≤ ⟪F.N 5, x 5 - x 0⟫) (h7 : 0 < ⟪F.N 7, x 5 - x 0⟫)
     (prs : List (ℕ × ℕ)) (h : ∀ p ∈ prs, LL x (x 5 - x 0) (x 2 - x 0) (x 4 - x 0)
@@ -78,7 +78,7 @@ theorem sector125_closer (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     · subst h8; exact lp_neg ((n8_F5_sign F hx3 ht).1 hs)
     · exact fac_NEM_dn F t' (by revert ht' h8; revert t'; decide)
 
-theorem sector125346_closer (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem sector125346_closer (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) (hs : s ≤ 1)
     (h8E : s = 1 → 0 ≤ ⟪F.N 8, x 2 - x 0⟫)
     (h5 : 0 ≤ ⟪F.N 5, x 5 - x 0⟫) (h7 : 0 < ⟪F.N 7, x 5 - x 0⟫)
@@ -217,7 +217,7 @@ theorem ll_tie {v w : Fin 7} {b d e : ℝ³} (x : Fin 7 → ℝ³) (h0 : ⟪x w 
   · exact Or.inl (by simp only; linarith)
   · exact Or.inr ⟨by simp only; linarith, by simp only; linarith⟩
 
-theorem s1_B_pure {t b2 b3 b4 b5 b6 : ℝ} (ht : 0 < t) (hb2 : 0 < b2) (hb5 : 0 < b5) (h3 : b3 = b4 + t * b5)
+private theorem s1_B_pure {t b2 b3 b4 b5 b6 : ℝ} (ht : 0 < t) (hb2 : 0 < b2) (hb5 : 0 < b5) (h3 : b3 = b4 + t * b5)
     (hB : ¬ RobUni (fun i : ZMod 5 => ![0, b2, b6, b3, b4] i)) : b6 ≤ b3 ∧ b6 ≤ b2 := by
   by_contra hn
   apply hB
@@ -228,7 +228,7 @@ theorem s1_B_pure {t b2 b3 b4 b5 b6 : ℝ} (ht : 0 < t) (hb2 : 0 < b2) (hb5 : 0 
   rcases hd with hd | hd <;> rcases lt_or_ge b4 0 with h4 | h4 <;>
     (repeat' apply And.intro) <;> (rintro ⟨e1, e2, e3, e4⟩; linarith)
 
-theorem s1_A_pure {t b2 b3 b4 b5 b6 : ℝ} (ht : 0 < t) (hb5 : 0 < b5) (h3 : b3 = b4 + t * b5) (h64 : b6 < b4)
+private theorem s1_A_pure {t b2 b3 b4 b5 b6 : ℝ} (ht : 0 < t) (hb5 : 0 < b5) (h3 : b3 = b4 + t * b5) (h64 : b6 < b4)
     (hd : b2 < b5 ∨ b3 < b5) : RobUni (fun i : ZMod 5 => ![b2, b5, b3, b4, b6] i) := by
   have := mul_pos ht hb5
   apply ru5_of
@@ -261,7 +261,7 @@ theorem sectorN_closer (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     · exact lp_neg (f5_n4 F)
     · exact lp_neg h5
 
-theorem sectorA'_closer (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem sectorA'_closer (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) (hs : s ≤ 1)
     (h5 : ⟪F.N 5, x 5 - x 0⟫ < 0) (h7 : 0 < ⟪F.N 7, x 5 - x 0⟫)
     (prs : List (ℕ × ℕ)) (h : ∀ p ∈ prs, LL x (x 5 - x 0) (x 4 - x 0) (x 2 - x 0)

@@ -25,7 +25,7 @@ open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimal
 
 /-! ### 2. Lexicographic algebra -/
 
-theorem lex_add {a0 a1 a2 b0 b1 b2 : ℝ} (ha : LexPos3 a0 a1 a2) (hb : LexPos3 b0 b1 b2) :
+private theorem lex_add {a0 a1 a2 b0 b1 b2 : ℝ} (ha : LexPos3 a0 a1 a2) (hb : LexPos3 b0 b1 b2) :
     LexPos3 (a0 + b0) (a1 + b1) (a2 + b2) := by
   rcases ha with h0 | ⟨h0, h1 | ⟨h1, h2⟩⟩ <;> rcases hb with g0 | ⟨g0, g1 | ⟨g1, g2⟩⟩ <;>
   first
@@ -33,14 +33,14 @@ theorem lex_add {a0 a1 a2 b0 b1 b2 : ℝ} (ha : LexPos3 a0 a1 a2) (hb : LexPos3 
   | exact Or.inr ⟨by linarith, Or.inl (by linarith)⟩
   | exact Or.inr ⟨by linarith, Or.inr ⟨by linarith, by linarith⟩⟩
 
-theorem lex_smul {c a0 a1 a2 : ℝ} (hc : 0 < c) (ha : LexPos3 a0 a1 a2) :
+private theorem lex_smul {c a0 a1 a2 : ℝ} (hc : 0 < c) (ha : LexPos3 a0 a1 a2) :
     LexPos3 (c * a0) (c * a1) (c * a2) := by
   rcases ha with h0 | ⟨h0, h1 | ⟨h1, h2⟩⟩
   · exact Or.inl (mul_pos hc h0)
   · exact Or.inr ⟨by rw [h0]; ring, Or.inl (mul_pos hc h1)⟩
   · exact Or.inr ⟨by rw [h0]; ring, Or.inr ⟨by rw [h1]; ring, mul_pos hc h2⟩⟩
 
-theorem lex_trich (a0 a1 a2 : ℝ) :
+private theorem lex_trich (a0 a1 a2 : ℝ) :
     LexPos3 a0 a1 a2 ∨ LexPos3 (-a0) (-a1) (-a2) ∨ (a0 = 0 ∧ a1 = 0 ∧ a2 = 0) := by
   rcases lt_trichotomy a0 0 with h0 | h0 | h0
   · exact Or.inr (Or.inl (Or.inl (by linarith)))
@@ -80,7 +80,7 @@ private theorem Gm_inner' (x : Fin 7 → ℝ³) (i j : Fin 3) :
 
 /-- **Target 1a.** `z0 - z2` at view A (Euclidean heights `⟪x i, uViewA x⟫`):
 `⟪x 0 - x 2, uViewA x⟫ = omega4 * g00 - g11 + (1 - omega4) * g01`. -/
-theorem z02_eq (x : Fin 7 → ℝ³) :
+private theorem z02_eq (x : Fin 7 → ℝ³) :
     ⟪x 0 - x 2, uViewA x⟫ =
       omega4 x * Gm x 0 0 - Gm x 1 1 + (1 - omega4 x) * Gm x 0 1 := by
   have g00 := Gm_inner' x 0 0
@@ -98,7 +98,7 @@ theorem z02_eq (x : Fin 7 → ℝ³) :
   ring
 
 /-- **Target 1b.** `⟪N4, V012⟫ = f4(x1) * (z0 - z2)`, so (`f4(x1) < 0`) `z0 < z2 ↔ 0 < ⟪N4, V012⟫`. -/
-theorem N4_V012_eq {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
+private theorem N4_V012_eq {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     ⟪F.N 4, V012 x⟫ = F.f 4 (x 1) * ⟪x 0 - x 2, uViewA x⟫ := by
   rw [V012_eq, inner_add_right, real_inner_smul_right, real_inner_smul_right, F.inner_sub 4 0 1,
     F.inner_sub 4 2 1, F.zero 4 0 (by decide), f4_relA F, z02_eq]

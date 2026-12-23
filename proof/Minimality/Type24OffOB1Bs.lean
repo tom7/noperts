@@ -52,10 +52,10 @@ def rimBB : ZMod 5 → Fin 7 := ![0, 5, 3, 2, 6]
 def UBB : Finset (Fin 9) := {0, 1, 2, 5, 6}
 def DnBB : Finset (Fin 9) := {3, 4, 7, 8}
 
-theorem rimBA_cyc : S0xCycUD s0x_S24 rimBA UBA DnBA := by decide
-theorem rimBA_inj : Function.Injective rimBA := by decide
-theorem rimBB_cyc : S0xCycUD s0x_S24 rimBB UBB DnBB := by decide
-theorem rimBB_inj : Function.Injective rimBB := by decide
+private theorem rimBA_cyc : S0xCycUD s0x_S24 rimBA UBA DnBA := by decide
+private theorem rimBA_inj : Function.Injective rimBA := by decide
+private theorem rimBB_cyc : S0xCycUD s0x_S24 rimBB UBB DnBB := by decide
+private theorem rimBB_inj : Function.Injective rimBB := by decide
 
 /-- Facet `t` is up in the Bs view `(x 0 - x 4, x 5 - x 0, -N3)`. -/
 def BsUp {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fin 9) : Prop :=
@@ -75,20 +75,20 @@ def BsViewOK {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   BsUp F 5 ∧ BsDn F 7 ∧ ((BsDn F 6 ∧ RobUniLex (bsZ F rimBA)) ∨ (BsUp F 6 ∧ RobUniLex (bsZ F rimBB)))
 
 /-- A facet through `0` but not `4` is up (level 1). -/
-theorem bs_up_of_mem (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (h0 : (0 : Fin 7) ∈ s0x_S24 t)
+private theorem bs_up_of_mem (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (h0 : (0 : Fin 7) ∈ s0x_S24 t)
     (h4 : (4 : Fin 7) ∉ s0x_S24 t) : BsUp F t := by
   left
   rw [F.inner_sub t 0 4, F.zero t 0 h0]
   linarith [F.neg t 4 h4]
 
 /-- `346` is down (level 1). -/
-theorem bs_dn8 (F : S0xFac 9 s0x_S24 x) : BsDn F 8 := by
+private theorem bs_dn8 (F : S0xFac 9 s0x_S24 x) : BsDn F 8 := by
   left
   rw [F.inner_sub 8 0 4, F.zero 8 4 (by decide)]
   linarith [F.neg 8 0 (by decide)]
 
 /-- `046` is down (level 2: `f4(x 5) < 0`). -/
-theorem bs_dn4 (F : S0xFac 9 s0x_S24 x) : BsDn F 4 := by
+private theorem bs_dn4 (F : S0xFac 9 s0x_S24 x) : BsDn F 4 := by
   right
   refine ⟨?_, Or.inl ?_⟩
   · rw [F.inner_sub 4 0 4, F.zero 4 0 (by decide), F.zero 4 4 (by decide)]; ring
@@ -96,7 +96,7 @@ theorem bs_dn4 (F : S0xFac 9 s0x_S24 x) : BsDn F 4 := by
     linarith [F.neg 4 5 (by decide)]
 
 /-- `0345` is down (level 3: `|N3|² > 0`). -/
-theorem bs_dn3 (F : S0xFac 9 s0x_S24 x) : BsDn F 3 := by
+private theorem bs_dn3 (F : S0xFac 9 s0x_S24 x) : BsDn F 3 := by
   right
   refine ⟨?_, Or.inr ⟨?_, ?_⟩⟩
   · rw [F.inner_sub 3 0 4, F.zero 3 0 (by decide), F.zero 3 4 (by decide)]; ring
@@ -141,7 +141,7 @@ theorem bs_f5_obl (F : S0xFac 9 s0x_S24 x) (v : Fin 7) : F.f 5 (x v) = oblX0 x v
   ring
 
 /-- `126` is up off the wall `a4 = 1` (level 1). -/
-theorem bs_up5 (F : S0xFac 9 s0x_S24 x) (h4 : 1 < oblX0 x 4) : BsUp F 5 := by
+private theorem bs_up5 (F : S0xFac 9 s0x_S24 x) (h4 : 1 < oblX0 x 4) : BsUp F 5 := by
   have e := (sgn_a F 4 h4.le).resolve_right h4.ne'
   left
   rw [← neg_sub, inner_neg_right]; linarith
@@ -192,7 +192,7 @@ theorem bs_n53_neg (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x
   linarith
 
 /-- `126` is up on the double wall `a4 = a5 = 1` (level 3: `⟪N5, -N3⟫ > 0`, `bs_n53_neg`). -/
-theorem bs_up5_dw (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) : BsUp F 5 := by
+private theorem bs_up5_dw (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) : BsUp F 5 := by
   right
   refine ⟨?_, Or.inr ⟨?_, ?_⟩⟩
   · rw [F.inner_sub 5 0 4, bs_f5_obl F 4, hw4]; ring
@@ -200,7 +200,7 @@ theorem bs_up5_dw (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 
   · rw [inner_neg_right]; linarith [bs_n53_neg F hw4 hw5]
 
 /-- `235` is down for `t < 1` (level 1, `k0_f6`). -/
-theorem bs_dn6 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs0 : 0 < s) (ht1 : t < 1)
+private theorem bs_dn6 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs0 : 0 < s) (ht1 : t < 1)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) : BsDn F 6 := by
   have e := k0_f6 F hdec
   have h0 := F.neg 6 0 (by decide)
@@ -211,7 +211,7 @@ theorem bs_dn6 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs0 : 0 < s) (ht1 : t < 1)
   linarith
 
 /-- `235` is up for `t ≥ 1` (level 1 for `t > 1`; level 2 at `t = 1`: `⟪N6, x 5 - x 0⟫ = -f6(x 0) > 0`). -/
-theorem bs_up6 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs0 : 0 < s) (ht1 : 1 ≤ t)
+private theorem bs_up6 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs0 : 0 < s) (ht1 : 1 ≤ t)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) : BsUp F 6 := by
   have e := k0_f6 F hdec
   have h0 := F.neg 6 0 (by decide)
@@ -237,7 +237,7 @@ theorem bs_f7 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hdec : x 3 - x 0 = s • (x 
   rw [F.inner_sub 7 0 4]; linarith
 
 /-- `236` is down for `t ≤ 1` (level 1, `bs_f7`). -/
-theorem bs_dn7 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs0 : 0 < s) (ht0 : 0 < t) (ht1 : t ≤ 1)
+private theorem bs_dn7 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs0 : 0 < s) (ht0 : 0 < t) (ht1 : t ≤ 1)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) : BsDn F 7 := by
   have e := bs_f7 F hdec
   have h0 := F.neg 7 0 (by decide)
@@ -247,7 +247,7 @@ theorem bs_dn7 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs0 : 0 < s) (ht0 : 0 < t) 
   by_contra hc; push Not at hc; nlinarith
 
 /-- `236` is down on the wall `a4 = 1` (level 1: `f7(x 4) - f7(x 0) = -(b4 + c4) f7(x 1) > 0`). -/
-theorem bs_dn7_wall (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) : BsDn F 7 := by
+private theorem bs_dn7_wall (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) : BsDn F 7 := by
   have T := M4.type24OfFac F
   have hb4 : 0 < oblX2 x 4 := T.X2_pos (by decide)
   have hc4 : 0 < oblX6 x 4 := T.X6_pos (by decide)
@@ -310,7 +310,7 @@ def Q45ResWB {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
 
 /-- **The Bs views (and the face-on J0 views) cut the residue**: a point of `Q45ResSTF` is `LexAny` or in
 `Q45ResSTB`. -/
-theorem q45_resB_local (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs0 : 0 < s) (ht0 : 0 < t)
+private theorem q45_resB_local (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs0 : 0 < s) (ht0 : 0 < t)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (h : Q45ResSTF F s t) :
     Gen.LexAny F ∨ Q45ResSTB F s t := by
   by_cases hA : BsCond F t
@@ -326,7 +326,7 @@ theorem q45_resB_local (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs0 : 0 < s) (ht0 :
   exact Or.inr ⟨h, hA, hB, hJ, hK, hK'⟩
 
 /-- **Global form**: on the corner every point has `LexAny`, `AnyFaceChord`, is Rupert, or lies in `Q45ResWB`. -/
-theorem q45_resB (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) :
+private theorem q45_resB (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) :
     Gen.LexAny F ∨ Gen.AnyFaceChord F ∨ IsRupert (univ.image x) ∨ Q45ResWB F := by
   rcases q45_resF F h4 h5 with h | h | h | ⟨s, t, hs0, ht, hst, hd, h⟩
   · exact Or.inl h
@@ -399,7 +399,7 @@ theorem j64_perp (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0) 
   · rw [F.inner_sub 8 6 4, F.zero 8 6 (by decide), F.zero 8 4 (by decide)]; ring
 
 /-- `346` is down at `bB2`: `|N3|² ⟪N8, bB2⟫ = -|bB2|²`. -/
-theorem n8_bB2_neg (F : S0xFac 9 s0x_S24 x) : ⟪F.N 8, bB2 F⟫ < 0 := by
+private theorem n8_bB2_neg (F : S0xFac 9 s0x_S24 x) : ⟪F.N 8, bB2 F⟫ < 0 := by
   have hNN : 0 < ⟪F.N 3, F.N 3⟫ := real_inner_self_pos.mpr (n3_ne_zero F)
   have hbb : 0 < ⟪bB2 F, bB2 F⟫ := real_inner_self_pos.mpr (bB2_ne_zero F)
   have e := inner_sub_left (𝕜 := ℝ) (⟪F.N 8, F.N 3⟫ • F.N 3) (⟪F.N 3, F.N 3⟫ • F.N 8) (bB2 F)
@@ -445,7 +445,7 @@ section K0Tie
 open Minimality.LexCell
 
 /-- A 5-cycle with `z4 < z3` at level 3 only and `z3 < z2 < z1` at level 1 is `RobUniLex`, whatever `z0`. -/
-theorem robUniLex_five_k0 (z : ZMod 5 → ℝ × ℝ × ℝ) (e1 : (z 4).1 = (z 3).1) (e2 : (z 4).2.1 = (z 3).2.1)
+private theorem robUniLex_five_k0 (z : ZMod 5 → ℝ × ℝ × ℝ) (e1 : (z 4).1 = (z 3).1) (e2 : (z 4).2.1 = (z 3).2.1)
     (h43 : (z 4).2.2 < (z 3).2.2) (h32 : (z 3).1 < (z 2).1) (h21 : (z 2).1 < (z 1).1) : RobUniLex z := by
   intro B b c d hb hbc hcd hd
   have hB : B = 0 ∨ B = 1 ∨ B = 2 ∨ B = 3 ∨ B = 4 := by revert B; decide
@@ -566,7 +566,7 @@ section DwK0
 open Minimality.GenRev Minimality.LexCell
 
 /-- The no-alternation hypothesis of `robUniO_of_noAlt` for `k = 6` from a finite (decidable) check. -/
-theorem halt6_of (Mn Mx : Finset (ZMod 6))
+private theorem halt6_of (Mn Mx : Finset (ZMod 6))
     (h : ∀ B : ZMod 6, ∀ b c d : Fin 6, 0 < b.val → b.val < c.val → c.val < d.val →
       ¬ (B ∈ Mx ∧ B + (b.val : ZMod 6) ∈ Mn ∧ B + (c.val : ZMod 6) ∈ Mx ∧ B + (d.val : ZMod 6) ∈ Mn)) :
     ∀ (B : ZMod 6) (b c d : ℕ), 0 < b → b < c → c < d → d < 6 →
@@ -574,10 +574,10 @@ theorem halt6_of (Mn Mx : Finset (ZMod 6))
   fun B b c d hb hbc hcd hd => h B ⟨b, by omega⟩ ⟨c, by omega⟩ ⟨d, hd⟩ hb hbc hcd
 
 /-- Typing aid for the valley condition of `robUniO_of_noAlt` (`k = 6`). -/
-theorem hMn_aux {α : Type*} [LinearOrder α] (z : ZMod 6 → α) (Mn : Finset (ZMod 6))
+private theorem hMn_aux {α : Type*} [LinearOrder α] (z : ZMod 6 → α) (Mn : Finset (ZMod 6))
     (h : ∀ v ∉ Mn, z (v - 1) < z v ∨ z (v + 1) < z v) : ∀ v ∉ Mn, z (v - 1) < z v ∨ z (v + 1) < z v := h
 /-- Typing aid for the peak condition of `robUniO_of_noAlt` (`k = 6`). -/
-theorem hMx_aux {α : Type*} [LinearOrder α] (z : ZMod 6 → α) (Mx : Finset (ZMod 6))
+private theorem hMx_aux {α : Type*} [LinearOrder α] (z : ZMod 6 → α) (Mx : Finset (ZMod 6))
     (h : ∀ v ∉ Mx, z v < z (v - 1) ∨ z v < z (v + 1)) : ∀ v ∉ Mx, z v < z (v - 1) ∨ z v < z (v + 1) := h
 
 set_option linter.unusedSimpArgs false in
@@ -586,7 +586,7 @@ set_option linter.unusedTactic false in
 /-- The combinatorial core of `robUniLex_six_dw` over any linear order: with `3 ∉ Mx` (`hV`), `0 ∉ Mn` (`hL`) and
 one clause of each junction, `robUniO_of_noAlt` applies with the sets of the 9 cases (two candidate peaks and two
 candidate valleys never alternate). -/
-theorem robUniO_six_dw {α : Type*} [LinearOrder α] (z : ZMod 6 → α)
+private theorem robUniO_six_dw {α : Type*} [LinearOrder α] (z : ZMod 6 → α)
     (hV : z 3 < z 2 ∨ z 3 < z 4) (hL : z 5 < z 0 ∨ z 1 < z 0)
     (c1 : z 4 < z 5 ∨ z 4 < z 3 ∨ z 0 < z 5) (c2 : z 2 < z 1 ∨ z 2 < z 3 ∨ z 0 < z 1) : RobUniO z := by
   rcases c1 with p | p | p <;> rcases c2 with q | q | q
@@ -640,7 +640,7 @@ noncomputable def k0P {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (v : Fin 7)
 def K0DViewOK {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   K0Dn F 5 ∧ K0Dn F 6 ∧ K0Dn F 7 ∧ RobUniLex (k0Z F rimKD)
 
-theorem lexAny_of_k0DView (F : S0xFac 9 s0x_S24 x) (h : K0DViewOK F) : Gen.LexAny F := by
+private theorem lexAny_of_k0DView (F : S0xFac 9 s0x_S24 x) (h : K0DViewOK F) : Gen.LexAny F := by
   obtain ⟨h5, h6, h7, hR⟩ := h
   refine ⟨6, inferInstance, rimKD, UKD, DnKD, x 0 - x 4, x 0 - x 5, F.N 3, by norm_num, rimKD_inj,
     rimKD_cyc, ?_, ?_, hR⟩
@@ -654,11 +654,11 @@ theorem lexAny_of_k0DView (F : S0xFac 9 s0x_S24 x) (h : K0DViewOK F) : Gen.LexAn
     rcases ht with rfl | rfl | rfl | rfl
     exacts [h5, h6, h7, k0_dn8 F]
 
-theorem lexAny_of_k0DView_sym (F : S0xFac 9 s0x_S24 x) (h : K0DViewOK (Sym.sym24 F)) : Gen.LexAny F :=
+private theorem lexAny_of_k0DView_sym (F : S0xFac 9 s0x_S24 x) (h : K0DViewOK (Sym.sym24 F)) : Gen.LexAny F :=
   Sym.lexAny_sym F (lexAny_of_k0DView (Sym.sym24 F) h)
 
 /-- `126` is down on the double wall (level 3, `bs_n53_neg`). -/
-theorem k0_dn5_dw (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) : K0Dn F 5 := by
+private theorem k0_dn5_dw (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) : K0Dn F 5 := by
   right
   refine ⟨?_, Or.inr ⟨?_, ?_⟩⟩
   · rw [F.inner_sub 5 0 4, bs_f5_obl F 4, hw4]; ring
@@ -666,7 +666,7 @@ theorem k0_dn5_dw (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 
   · linarith [bs_n53_neg F hw4 hw5]
 
 /-- `236` is down on the wall `a4 = 1` (level 1). -/
-theorem k0_dn7_wall (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) : K0Dn F 7 := by
+private theorem k0_dn7_wall (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) : K0Dn F 7 := by
   have T := M4.type24OfFac F
   have hb4 : 0 < oblX2 x 4 := T.X2_pos (by decide)
   have hc4 : 0 < oblX6 x 4 := T.X6_pos (by decide)
@@ -678,7 +678,7 @@ theorem k0_dn7_wall (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) : K0Dn F 7 :=
 
 /-- On the wall `a4 = 1`, `1` is above `6` or `2` (level 1): `x 4 - x 0 = b4 (x 2 - x 1) + c4 (x 6 - x 1)`, so
 `|e4|² = b4 ⟪x 2 - x 1, e4⟫ + c4 ⟪x 6 - x 1, e4⟫ > 0`. -/
-theorem k0_lam_wall (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) :
+private theorem k0_lam_wall (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) :
     LexLt3 (k0P F 6) (k0P F 1) ∨ LexLt3 (k0P F 2) (k0P F 1) := by
   have T := M4.type24OfFac F
   have hb4 : 0 < oblX2 x 4 := T.X2_pos (by decide)
@@ -710,7 +710,7 @@ theorem k0_lam_wall (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) :
   nlinarith
 
 /-- For `t ≤ 1` (and `s + t > 1`) `3` is below `5` or `4` (level 1): the chain `5 3 4` is not peaked at `3`. -/
-theorem k0_vee (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs0 : 0 < s) (ht0 : 0 < t) (ht1 : t ≤ 1) (hst : 1 < s + t)
+private theorem k0_vee (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs0 : 0 < s) (ht0 : 0 < t) (ht1 : t ≤ 1) (hst : 1 < s + t)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     LexLt3 (k0P F 3) (k0P F 5) ∨ LexLt3 (k0P F 3) (k0P F 4) := by
   have hu : x 4 - x 0 ≠ 0 := by
@@ -746,7 +746,7 @@ def DwK0C {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
     (LexLt3 (k0P F 5) (k0P F 2) ∨ LexLt3 (k0P F 5) (k0P F 3) ∨ LexLt3 (k0P F 1) (k0P F 2))
 
 /-- **The K0 view on the double wall from the junction clauses**: `a4 = a5 = 1`, `t ≤ 1`, `DwK0C`. -/
-theorem k0DViewOK_of (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
+private theorem k0DViewOK_of (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
     (hs0 : 0 < s) (ht0 : 0 < t) (ht1 : t ≤ 1) (hst : 1 < s + t)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hC : DwK0C F) : K0DViewOK F := by
   refine ⟨k0_dn5_dw F hw4 hw5, k0_dn6 F hs0 ht1 hdec, k0_dn7_wall F hw4, ?_⟩
@@ -754,7 +754,7 @@ theorem k0DViewOK_of (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0
   exact robUniLex_six_dw (k0Z F rimKD) (k0_vee F hs0 ht0 ht1 hst hdec) (k0_lam_wall F hw4) c1 c2
 
 /-- The mirror form (the K0 view of `π24 x` on the double wall, at `(t, s)`). -/
-theorem k0DViewOK_sym_of (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
+private theorem k0DViewOK_sym_of (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
     (hs0 : 0 < s) (ht0 : 0 < t) (hs1 : s ≤ 1) (hst : 1 < s + t)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hC : DwK0C (Sym.sym24 F)) :
     K0DViewOK (Sym.sym24 F) := by
@@ -781,7 +781,7 @@ def Q45ResWD {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   ∃ s t : ℝ, 0 < s ∧ 0 < t ∧ 1 < s + t ∧ x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0) ∧ Q45ResSTD F s t
 
 /-- **The double-wall K0 views cut the residue**: a point of `Q45ResSTB` is `LexAny` or in `Q45ResSTD`. -/
-theorem q45_resD_local (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs0 : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
+private theorem q45_resD_local (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs0 : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (h : Q45ResSTB F s t) :
     Gen.LexAny F ∨ Q45ResSTD F s t := by
   by_cases hA : DwK0Cut F t

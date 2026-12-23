@@ -59,7 +59,7 @@ theorem cs_strict (y J Q : ℝ³) (hJ : 0 < ⟪J, J⟫) (hQJ : ⟪Q, J⟫ = 0) (
 
 /-- sec. 1 / 1a, the scalar core: `m = z0 > 0`, `m < lam L`, `z2 <= 0`, `k = h m <= lam L`,
 `z4 < z6` and `y.N L = -m y.J`. -/
-theorem core {L m yJ yN nn S s lam h n8J n8N : ℝ} (hL : 0 < L) (hS : 0 < S) (hs : 0 < s)
+private theorem core {L m yJ yN nn S s lam h n8J n8N : ℝ} (hL : 0 < L) (hS : 0 < S) (hs : 0 < s)
     (hlam : 0 < lam) (hh : 0 < h)
     (ZJ : (S + h) * m = s * lam * L) (Zy : (S + h) * yN + s * lam * yJ = 0)
     (ZN : s * lam * m < (S + h) * nn) (MN : nn ≤ lam * m) (DN : yN < (1 - lam) * m) (yN0 : 0 ≤ yN)
@@ -156,18 +156,18 @@ def c16 : ZMod 5 → Fin 7 := ![1, 6, 3, 5, 0]
 def patP : Fin 9 → Bool := fun t => decide (t = 1 ∨ t = 4 ∨ t = 5 ∨ t = 7 ∨ t = 8)
 def patM : Fin 9 → Bool := fun t => decide (t = 1 ∨ t = 3 ∨ t = 4 ∨ t = 8)
 
-theorem cP_inj : Function.Injective cP := by decide
-theorem cM_inj : Function.Injective cM := by decide
+private theorem cP_inj : Function.Injective cP := by decide
+private theorem cM_inj : Function.Injective cM := by decide
 theorem c5263_inj : Function.Injective c5263 := by decide
-theorem c12_inj : Function.Injective c12 := by decide
-theorem c16_inj : Function.Injective c16 := by decide
-theorem cP_cyc : S0xCycUD s0x_S24 cP {1, 4, 5, 7, 8} {0, 2, 3, 6} := by decide +kernel
-theorem cM_cyc : S0xCycUD s0x_S24 cM {1, 3, 4, 8} {0, 2, 5, 6, 7} := by decide +kernel
+private theorem c12_inj : Function.Injective c12 := by decide
+private theorem c16_inj : Function.Injective c16 := by decide
+private theorem cP_cyc : S0xCycUD s0x_S24 cP {1, 4, 5, 7, 8} {0, 2, 3, 6} := by decide +kernel
+private theorem cM_cyc : S0xCycUD s0x_S24 cM {1, 3, 4, 8} {0, 2, 5, 6, 7} := by decide +kernel
 theorem c5263_cyc : S0xCycUD s0x_S24 c5263 {6, 7} {0, 1, 2, 3, 4, 5, 8} := by decide +kernel
-theorem c12_ok : S0xCycOK s0x_S24 c12 patP := by unfold S0xCycOK; decide
-theorem c16_ok : S0xCycOK s0x_S24 c16 patM := by unfold S0xCycOK; decide
+private theorem c12_ok : S0xCycOK s0x_S24 c12 patP := by unfold S0xCycOK; decide
+private theorem c16_ok : S0xCycOK s0x_S24 c16 patM := by unfold S0xCycOK; decide
 
-theorem rows_cF : ∀ i j : Fin 5, i ≠ 0 → (j = i ∨ j = i + 1) → j ≠ 2 →
+private theorem rows_cF : ∀ i j : Fin 5, i ≠ 0 → (j = i ∨ j = i + 1) → j ≠ 2 →
     (i = 1 ∧ j = 1) ∨ (i = 2 ∧ j = 3) ∨ (i = 3 ∧ j = 3) ∨ (i = 3 ∧ j = 4) ∨ (i = 4 ∧ j = 4) ∨
       (i = 4 ∧ j = 0) := by decide
 
@@ -183,21 +183,21 @@ theorem llG {b d e : ℝ³} {v w : Fin 7}
   simp only [inner_sub_left] at h
   exact h
 
-theorem dr_pos {dep J d1 d2 : ℝ³} (h : 0 < ⟪dep, J⟫) :
+private theorem dr_pos {dep J d1 d2 : ℝ³} (h : 0 < ⟪dep, J⟫) :
     LexPos3 (1 * ⟪dep, J⟫) (1 * ⟪dep, d1⟫) (1 * ⟪dep, d2⟫) := Or.inl (by linarith)
 
-theorem dr_neg {dep J d1 d2 : ℝ³} (h : ⟪dep, J⟫ < 0) :
+private theorem dr_neg {dep J d1 d2 : ℝ³} (h : ⟪dep, J⟫ < 0) :
     LexPos3 ((-1) * ⟪dep, J⟫) ((-1) * ⟪dep, d1⟫) ((-1) * ⟪dep, d2⟫) := Or.inl (by linarith)
 
-theorem dr_t1 {dep J d1 d2 : ℝ³} (h0 : ⟪dep, J⟫ = 0) (h1 : 0 < ⟪dep, d1⟫) :
+private theorem dr_t1 {dep J d1 d2 : ℝ³} (h0 : ⟪dep, J⟫ = 0) (h1 : 0 < ⟪dep, d1⟫) :
     LexPos3 (1 * ⟪dep, J⟫) (1 * ⟪dep, d1⟫) (1 * ⟪dep, d2⟫) :=
   Or.inr ⟨by rw [h0]; ring, Or.inl (by linarith)⟩
 
-theorem dr_t2 {dep J d1 d2 : ℝ³} (h0 : ⟪dep, J⟫ = 0) (h1 : ⟪dep, d1⟫ = 0) (h2 : 0 < ⟪dep, d2⟫) :
+private theorem dr_t2 {dep J d1 d2 : ℝ³} (h0 : ⟪dep, J⟫ = 0) (h1 : ⟪dep, d1⟫ = 0) (h2 : 0 < ⟪dep, d2⟫) :
     LexPos3 (1 * ⟪dep, J⟫) (1 * ⟪dep, d1⟫) (1 * ⟪dep, d2⟫) :=
   Or.inr ⟨by rw [h0]; ring, Or.inr ⟨by rw [h1]; ring, by linarith⟩⟩
 
-theorem rowH (F : S0xFac 9 s0x_S24 x) {J d1 d2 dep E T : ℝ³} {s0 s : ℝ} (zNp : ⟪J, F.N 5⟫ = 0)
+private theorem rowH (F : S0xFac 9 s0x_S24 x) {J d1 d2 dep E T : ℝ³} {s0 s : ℝ} (zNp : ⟪J, F.N 5⟫ = 0)
     (z3 : ⟪J, F.N 3⟫ = 0) (zz : 0 < ⟪J, J⟫)
     (h1 : LexPos3 (s * ⟪dep, J⟫) (s * ⟪dep, d1⟫) (s * ⟪dep, d2⟫)) (hT5 : ⟪F.N 5, T⟫ = 0)
     (hc : 0 < s0 * s * (⟪F.N 5, E⟫ * ⟪F.N 3, T⟫)) :
@@ -208,7 +208,7 @@ theorem rowH (F : S0xFac 9 s0x_S24 x) {J d1 d2 dep E T : ℝ³} {s0 s : ℝ} (zN
   have e3 : ⟪T, F.N 5⟫ = 0 := by rw [real_inner_comm]; exact hT5
   rw [e1, e2, e3, mul_zero, sub_zero]; exact hc
 
-theorem facP (F : S0xFac 9 s0x_S24 x) {b d1 d2 : ℝ³} (h0 : ⟪F.N 0, b⟫ < 0) (h1 : 0 < ⟪F.N 1, b⟫)
+private theorem facP (F : S0xFac 9 s0x_S24 x) {b d1 d2 : ℝ³} (h0 : ⟪F.N 0, b⟫ < 0) (h1 : 0 < ⟪F.N 1, b⟫)
     (h2 : ⟪F.N 2, b⟫ < 0) (h3 : ⟪F.N 3, b⟫ = 0) (h3' : ⟪F.N 3, d1⟫ < 0) (h4 : 0 < ⟪F.N 4, b⟫)
     (h5 : ⟪F.N 5, b⟫ = 0) (h5' : 0 < ⟪F.N 5, d1⟫) (h6 : ⟪F.N 6, b⟫ < 0) (h7 : ⟪F.N 7, b⟫ = 0)
     (h7' : 0 < ⟪F.N 7, d1⟫) (h8 : 0 < ⟪F.N 8, b⟫) :
@@ -227,7 +227,7 @@ theorem facP (F : S0xFac 9 s0x_S24 x) {b d1 d2 : ℝ³} (h0 : ⟪F.N 0, b⟫ < 0
   · exact Or.inr ⟨by simp [patP, h7], Or.inl (by simp [patP]; linarith)⟩
   · exact Or.inl (by simp [patP]; linarith)
 
-theorem facM (F : S0xFac 9 s0x_S24 x) {b d1 d2 : ℝ³} (h0 : ⟪F.N 0, b⟫ < 0) (h1 : 0 < ⟪F.N 1, b⟫)
+private theorem facM (F : S0xFac 9 s0x_S24 x) {b d1 d2 : ℝ³} (h0 : ⟪F.N 0, b⟫ < 0) (h1 : 0 < ⟪F.N 1, b⟫)
     (h2 : ⟪F.N 2, b⟫ < 0) (h3 : ⟪F.N 3, b⟫ = 0) (h3' : 0 < ⟪F.N 3, d1⟫) (h4 : 0 < ⟪F.N 4, b⟫)
     (h5 : ⟪F.N 5, b⟫ = 0) (h5' : ⟪F.N 5, d1⟫ < 0) (h6 : ⟪F.N 6, b⟫ < 0) (h7 : ⟪F.N 7, b⟫ = 0)
     (h7' : ⟪F.N 7, d1⟫ < 0) (h8 : 0 < ⟪F.N 8, b⟫) :
@@ -248,14 +248,14 @@ theorem facM (F : S0xFac 9 s0x_S24 x) {b d1 d2 : ℝ³} (h0 : ⟪F.N 0, b⟫ < 0
 
 /-! ## sec. 1: the vector form of `x3 - x5` and the signs (2) -/
 
-theorem e3_of (F : S0xFac 9 s0x_S24 x) {s t lam : ℝ} (C : PgCtx x F s t)
+private theorem e3_of (F : S0xFac 9 s0x_S24 x) {s t lam : ℝ} (C : PgCtx x F s t)
     (e4 : x 4 - x 5 = lam • (x 6 - x 2)) :
     x 3 - x 5 = (s + t - 1) • (x 5 - x 0) + (s * lam) • (x 6 - x 2) := by
   rw [show x 3 - x 5 = (x 3 - x 0) - (x 5 - x 0) by abel, h38_hx3 C.hF,
     show x 4 - x 0 = (x 4 - x 5) + (x 5 - x 0) by abel, e4]
   module
 
-theorem n5facts (F : S0xFac 9 s0x_S24 x) {s t lam : ℝ} (C : PgCtx x F s t)
+private theorem n5facts (F : S0xFac 9 s0x_S24 x) {s t lam : ℝ} (C : PgCtx x F s t)
     (e4 : x 4 - x 5 = lam • (x 6 - x 2)) :
     ⟪F.N 5, x 5 - x 0⟫ < 0 ∧ ⟪F.N 5, x 3 - x 5⟫ < 0 := by
   have hs := h38_hs C.hF
@@ -392,7 +392,7 @@ theorem zdata_orth (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t) {lam
   · rw [real_inner_comm]; exact hDN
 
 /-- sec. 1: the data (3), (4) on both branches. -/
-theorem zdata (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t) {lam : ℝ} (hlam : 0 < lam)
+private theorem zdata (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t) {lam : ℝ} (hlam : 0 < lam)
     (e4 : x 4 - x 5 = lam • (x 6 - x 2)) :
     ∃ h : ℝ, 0 < h ∧ ⟪x 2 - x 5, (x 3 - x 5) + h • (x 5 - x 0)⟫ = 0 ∧
       ⟪x 6 - x 2, (x 3 - x 5) + h • (x 5 - x 0)⟫ = 0 ∧ 0 < ⟪x 5 - x 0, (x 3 - x 5) + h • (x 5 - x 0)⟫ ∧

@@ -98,7 +98,7 @@ theorem failbig (g : Geo) (e : Nat) (c : List Nat) :
 def ordE (d ep p q : Nat) : S3 := if ep = 1 then ordS d p q else negS (ordS d p q)
 
 /-- `ordE` tells the truth. -/
-theorem Sg3_ordE (g : Geo) (d ep p q : Nat) (hv : d < 21 → g.vv d ≠ 0) (hab : p ≠ q) (hp : p < 7) (hq : q < 7)
+private theorem Sg3_ordE (g : Geo) (d ep p q : Nat) (hv : d < 21 → g.vv d ≠ 0) (hab : p ≠ q) (hp : p < 7) (hq : q < 7)
     (hd : ∀ a b, a < b → b < 7 → g.vv (EI a b) = g.x a - g.x b) :
     Sg3 (rho g) (ordE d ep p q) (epR ep * g.z d p q) := by
   have s := Sg3_ordS g d p q hv hab hp hq hd

@@ -22,7 +22,7 @@ open scoped RealInnerProductSpace Topology
 open Finset Filter
 
 /-- A hidden point `y` over the triangle `q₁ q₂ q₃` of bottom points (at height `0`). -/
-theorem cert_hidden_bottom (V : Finset ℝ³) (v : ℝ²) (ω τ : ℝ³) {q₁ q₂ q₃ : ℝ²} {y : ℝ³}
+private theorem cert_hidden_bottom (V : Finset ℝ³) (v : ℝ²) (ω τ : ℝ³) {q₁ q₂ q₃ : ℝ²} {y : ℝ³}
     (h1 : liftPt q₁ 0 ∈ V) (h2 : liftPt q₂ 0 ∈ V) (h3 : liftPt q₃ 0 ∈ V)
     (hE : 0 < cross2 (q₂ - q₁) (q₃ - q₁))
     (e1 : 0 < cross2 (q₂ - q₁) (proj_xy y - q₁))
@@ -46,7 +46,7 @@ theorem cert_hidden_bottom (V : Finset ℝ³) (v : ℝ²) (ω τ : ℝ³) {q₁ 
 /-- **Theorem 8.1 with a hidden cap point**: a right prism over a strictly convex polygon,
 together with one point `y` (at any height) projecting strictly inside a triangle of polygon
 vertices, is Rupert. -/
-theorem isRupert_rightPrism_cap {k : ℕ} [NeZero k] (p : ZMod k → ℝ²) (hp : IsCcwPolygon p) {h : ℝ}
+private theorem isRupert_rightPrism_cap {k : ℕ} [NeZero k] (p : ZMod k → ℝ²) (hp : IsCcwPolygon p) {h : ℝ}
     (hh : 0 < h) (y : ℝ³) (i₁ i₂ i₃ : ZMod k)
     (hy0 : 0 < cross2 (p i₂ - p i₁) (p i₃ - p i₁))
     (hy1 : 0 < cross2 (p i₂ - p i₁) (proj_xy y - p i₁))
@@ -65,12 +65,12 @@ theorem isRupert_rightPrism_cap {k : ℕ} [NeZero k] (p : ZMod k → ℝ²) (hp 
     · exact absurd hz' (Finset.mem_sdiff.mp hz).2
   rw [this]; exact hε
 
-theorem six_swap {α : Type*} [DecidableEq α] (a b c d e f : α) :
+private theorem six_swap {α : Type*} [DecidableEq α] (a b c d e f : α) :
     ({a, b, c, d, e, f} : Finset α) = {a, c, b, d, f, e} := by
   ext x; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
 
 /-- Cramer's rule for `det3`, applied to a linear functional. -/
-theorem det3_cramer_lin (g : ℝ³ →ₗ[ℝ] ℝ) (u v w z : ℝ³) :
+private theorem det3_cramer_lin (g : ℝ³ →ₗ[ℝ] ℝ) (u v w z : ℝ³) :
     det3 u v w * g z = det3 z v w * g u + det3 u z w * g v + det3 u v z * g w := by
   have h : det3 u v w • z = det3 z v w • u + det3 u z w • v + det3 u v z • w := by
     ext i; fin_cases i <;>
@@ -80,7 +80,7 @@ theorem det3_cramer_lin (g : ℝ³ →ₗ[ℝ] ℝ) (u v w z : ℝ³) :
 
 /-- A capped right translation prism over a triangle: the cap `y` projects (along `w`)
 strictly inside the triangle `ABC`, expressed by three signed determinants. -/
-theorem isRupert_cap_translationPrism_right (A B C w y : ℝ³) (hw0 : w ≠ 0)
+private theorem isRupert_cap_translationPrism_right (A B C w y : ℝ³) (hw0 : w ≠ 0)
     (hB : ⟪w, B - A⟫ = 0) (hC : ⟪w, C - A⟫ = 0)
     (hD : det3 (B - A) (C - A) w ≠ 0)
     (h1 : 0 < det3 (B - A) (C - A) w * det3 (B - A) (y - A) w)
@@ -173,20 +173,20 @@ theorem isRupert_cap_translationPrism_right (A B C w y : ℝ³) (hw0 : w ≠ 0)
       (by rw [hy0p]; show 0 < cross2 (0 - c) (q - c); rw [k7]; nlinarith)
     rwa [rightPrism_tri] at this
 
-theorem det3_cross_self (v w : ℝ³) :
+private theorem det3_cross_self (v w : ℝ³) :
     det3 (cross v w) v w = ⟪v, v⟫ * ⟪w, w⟫ - ⟪v, w⟫ ^ 2 := by
   simp only [det3, PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial,
     cross_apply_zero, cross_apply_one, cross_apply_two]
   ring
 
-theorem det3_sub_sub (u v z w : ℝ³) :
+private theorem det3_sub_sub (u v z w : ℝ³) :
     det3 (v - u) (z - u) w = det3 u v w - det3 z v w - det3 u z w := by
   simp only [det3, PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial,
     cross_apply_zero, cross_apply_one, cross_apply_two]
   simp only [PiLp.sub_apply]
   ring
 
-theorem t10_sign1 {D E g₁ g₂ : ℝ} (hD : 0 < D * D) (h : D * g₂ = E * g₁) (hg₁ : g₁ < 0)
+private theorem t10_sign1 {D E g₁ g₂ : ℝ} (hD : 0 < D * D) (h : D * g₂ = E * g₁) (hg₁ : g₁ < 0)
     (hg₂ : g₂ < 0) : 0 < D * E := by
   by_contra hneg
   push Not at hneg
@@ -195,7 +195,7 @@ theorem t10_sign1 {D E g₁ g₂ : ℝ} (hD : 0 < D * D) (h : D * g₂ = E * g�
   have h2 : 0 ≤ (D * E) * g₁ := mul_nonneg_of_nonpos_of_nonpos hneg hg₁.le
   linarith only [e, h1, h2]
 
-theorem t10_sign2 {D T ρ g : ℝ} (hρ : 0 < ρ) (hD : 0 < D * D) (h : D * g = T * ρ)
+private theorem t10_sign2 {D T ρ g : ℝ} (hρ : 0 < ρ) (hD : 0 < D * D) (h : D * g = T * ρ)
     (hg : g < ρ) : 0 < D * (D - T) := by
   by_contra hneg
   push Not at hneg
@@ -204,7 +204,7 @@ theorem t10_sign2 {D T ρ g : ℝ} (hρ : 0 < ρ) (hD : 0 < D * D) (h : D * g = 
   have h2 : ρ * (D * (D - T)) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hρ.le hneg
   linarith only [e, h1, h2]
 
-theorem affine_linear_sub (φ : ℝ³ →ᵃ[ℝ] ℝ) (a b : ℝ³) : φ.linear (a - b) = φ a - φ b := by
+private theorem affine_linear_sub (φ : ℝ³ →ᵃ[ℝ] ℝ) (a b : ℝ³) : φ.linear (a - b) = φ a - φ b := by
   simpa using φ.linear_apply_vsub a b
 
 /-- **The capped right prism of type 10 is Rupert.**  The apex `x 0` lies strictly on the

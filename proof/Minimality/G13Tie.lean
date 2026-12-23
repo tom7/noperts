@@ -29,7 +29,7 @@ variable {x : Fin 7 → ℝ³}
 
 /-- `g13_generic` with `LC012Fail`, `N7.V < 0`, `G13N8b1` replaced by `1 < c`: the ONLY place the
 Fail pattern is used is to get `c > 1`; view A itself needs `N4.V > 0`, `c > 1`, weak NoAlt, NoTwoMax5. -/
-theorem g13_generic_c (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem g13_generic_c (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hCR : CoreRestDomain x F s t) (hf4 : 0 < ⟪F.N 4, V012 x⟫) (hc : 1 < Yf x 4 2)
     (hW : G13WeakNoAlt x) (hM : G13NoTwoMax5Hyp x F) : IsRupert (univ.image x) := by
   have hC : CbarIn x := cbarIn_of_coreRestDomain hCR

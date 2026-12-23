@@ -41,47 +41,47 @@ macro "dx" : tactic => `(tactic| ((try simp only [dA, gg, LamY]); (try rw [h3]);
   Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply,
   Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]))
 
-theorem ok1 {a b v u w d : Fin 3 → ℝ} (c : ℝ) (h : (Matrix.of ![b - a, v - a, u]).det = c)
+private theorem ok1 {a b v u w d : Fin 3 → ℝ} (c : ℝ) (h : (Matrix.of ![b - a, v - a, u]).det = c)
     (hc : 0 < c) : RowOK a b v u w d := Or.inl (h ▸ hc)
 
-theorem ok2 {a b v u w d : Fin 3 → ℝ} (c : ℝ) (h0 : (Matrix.of ![b - a, v - a, u]).det = 0)
+private theorem ok2 {a b v u w d : Fin 3 → ℝ} (c : ℝ) (h0 : (Matrix.of ![b - a, v - a, u]).det = 0)
     (h : -(Matrix.of ![b - a, v - a, w]).det = c) (hc : 0 < c) : RowOK a b v u w d :=
   Or.inr (Or.inl ⟨h0, h ▸ hc⟩)
 
-theorem ok3 {a b v u w d : Fin 3 → ℝ} (c : ℝ) (h0 : (Matrix.of ![b - a, v - a, u]).det = 0)
+private theorem ok3 {a b v u w d : Fin 3 → ℝ} (c : ℝ) (h0 : (Matrix.of ![b - a, v - a, u]).det = 0)
     (h5 : (Matrix.of ![b - a, v - a, w]).det = 0) (h : (Matrix.of ![b - a, v - a, d]).det = c)
     (hc : 0 < c) : RowOK a b v u w d :=
   Or.inr (Or.inr ⟨h0, h5, h ▸ hc⟩)
 
 /-- the `F (q - b)` rows: `b < q` gives option 1, `b = q` option 2 with `u_k = uk > 0`. -/
-theorem ok_split {a b v u w d : Fin 3 → ℝ} (F q bb uk : ℝ) (hF : 0 < F) (hbq : bb ≤ q) (huk : 0 < uk)
+private theorem ok_split {a b v u w d : Fin 3 → ℝ} (F q bb uk : ℝ) (hF : 0 < F) (hbq : bb ≤ q) (huk : 0 < uk)
     (hu : (Matrix.of ![b - a, v - a, u]).det = F * (q - bb))
     (hw : -(Matrix.of ![b - a, v - a, w]).det = uk) : RowOK a b v u w d := by
   rcases hbq.lt_or_eq with h | h
   · exact Or.inl (by rw [hu]; exact mul_pos hF (sub_pos.2 h))
   · exact Or.inr (Or.inl ⟨by rw [hu, h]; ring, hw ▸ huk⟩)
 
-theorem pos_ets {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (ht1 : 1 < t) :
+private theorem pos_ets {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (ht1 : 1 < t) :
     0 < Y 5 1 * (t - 1) + Y 4 1 * s := by
   have := mul_pos H.p51 (sub_pos.2 ht1); have := mul_pos H.p41 H.hs; linarith
 
-theorem pos_et {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
+private theorem pos_et {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     0 < Y 5 1 * t + Y 4 1 * s := by
   have := mul_pos H.p51 H.ht; have := mul_pos H.p41 H.hs; linarith
 
-theorem id_g {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
+private theorem id_g {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     (Y 3 1 + Y 3 2 - 1) * gx Y = -LamY Y + Y 3 0 * dA Y 1 := by
   have h3 : Y 3 = s • (Y 4 - Y 0) + t • (Y 5 - Y 0) + Y 0 := eq_add_of_sub_eq H.hx3
   dx; ring
 
-theorem gx_pos {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) 
+private theorem gx_pos {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) 
     (hq1 : 1 < Y 3 1) (hLam : LamY Y < 0) : 0 < gx Y := by
   have hW : 0 < Y 3 1 + Y 3 2 - 1 := by linarith [H.p32]
   have : 0 < (Y 3 1 + Y 3 2 - 1) * gx Y := by
     rw [id_g H]; have h30 : 0 < Y 3 0 * dA Y 1 := mul_pos H.p30 H.a1; linarith
   exact pos_of_mul_pos_right this hW.le
 
-theorem cell_y1' {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (ht1 : 1 < t)
+private theorem cell_y1' {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (ht1 : 1 < t)
     (hq1 : 1 < Y 3 1) (hbq : Y 4 1 ≤ Y 3 1) (hLam : LamY Y < 0) :
     ∀ᶠ M : ℝ in atTop, (∃ q₀, q₀ ∈ cellSet (Finset.univ.image Y) (y1 Y)) ∧
       (M • gg Y - (-(Y 4 - Y 0))) ∈ closure (cellSet (Finset.univ.image Y) (y1 Y)) := by
@@ -132,7 +132,7 @@ theorem cell_y1' {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (ht
   · show RowOK (Y 6) (Y 0) (Y 5) (gg Y) (-(Y 4 - Y 0)) (Y 0 - Y 1)
     exact ok1 (Y 5 1 * dA Y 6) (by dx; ring) (mul_pos H.p51 H.a6)
 
-theorem cell_y2' {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (ht1 : 1 < t)
+private theorem cell_y2' {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (ht1 : 1 < t)
     (hq1 : 1 < Y 3 1) (hbq : Y 4 1 ≤ Y 3 1) (hLam : LamY Y < 0) :
     ∀ᶠ M : ℝ in atTop, (∃ q₀, q₀ ∈ cellSet (Finset.univ.image Y) (y2 Y)) ∧
       (M • gg Y - (-(Y 4 - Y 0))) ∈ closure (cellSet (Finset.univ.image Y) (y2 Y)) := by
@@ -183,7 +183,7 @@ theorem cell_y2' {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (ht
   · show RowOK (Y 6) (Y 0) (Y 5) (gg Y) (-(Y 4 - Y 0)) (Y 1 - Y 0)
     exact ok1 (Y 5 1 * dA Y 6) (by dx; ring) (mul_pos H.p51 H.a6)
 
-theorem eo_core_Y' {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (ht1 : 1 < t)
+private theorem eo_core_Y' {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (ht1 : 1 < t)
     (hq1 : 1 < Y 3 1) (hbq : Y 4 1 ≤ Y 3 1) (hLam : LamY Y < 0)
     (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
     (hnot : ¬ IsRupert ((Finset.univ.image Y).image (emb E))) :

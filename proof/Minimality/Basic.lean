@@ -98,7 +98,7 @@ theorem isRupert_congr_hull {V V' : Finset ℝ³}
 theorem outerShadow_one (S : Set ℝ³) : outerShadow 1 S = proj_xy '' S := by
   ext x; simp [outerShadow]
 
-theorem transpose_mem_SO3 {Q : Matrix (Fin 3) (Fin 3) ℝ} (hQ : Q ∈ SO3) : Qᵀ ∈ SO3 := by
+private theorem transpose_mem_SO3 {Q : Matrix (Fin 3) (Fin 3) ℝ} (hQ : Q ∈ SO3) : Qᵀ ∈ SO3 := by
   have := (Matrix.mem_specialOrthogonalGroup_iff).mp hQ
   rw [Matrix.mem_specialOrthogonalGroup_iff, Matrix.mem_orthogonalGroup_iff]
   exact ⟨by simpa using (Matrix.mem_orthogonalGroup_iff' (Fin 3) ℝ).mp this.1,

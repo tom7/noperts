@@ -54,7 +54,7 @@ theorem suppIn_quint {u v m a c b z : ℝ³} (h : SuppIn u (quad v a c b) z) :
 
 /-- **Depth-separated pairs of `v m a c b`** at the vertex `c'` (`3` or `4`) and the edge `a'`
 (`0` or `1`), from the four or five depth comparisons. -/
-theorem depthSepAt_quint {x : ZMod 5 → ℝ³} {u : ℝ³} {a' c' : ZMod 5}
+private theorem depthSepAt_quint {x : ZMod 5 → ℝ³} {u : ℝ³} {a' c' : ZMod 5}
     (hdet : ∀ j, j ≠ c' →
       det3 (x (a' + 1) - x a') (x j - x c') u * det3 (x (a' + 1) - x a') (x c' - x a') u < 0)
     (hz : (∀ j : ZMod 5, j ≠ c' → (j - c').val ≤ (a' - c').val → ⟪x c', u⟫ < ⟪x j, u⟫) ∧

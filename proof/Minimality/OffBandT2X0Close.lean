@@ -31,7 +31,7 @@ section Abs
 
 /-- (L659c, abstract) `α = x4 - x0`, `β = x5 - x0`, `u = x5 - x2`; left vector `W (x1 - x2)`,
 right vector `x6 - x0 = α - lam u`. -/
-theorem e06_E2_abs {α β u : ℝ³} {s t lam d f : ℝ} (P1 : ⟪u, α⟫ = 0) (P2 : ⟪u, β⟫ = 0)
+private theorem e06_E2_abs {α β u : ℝ³} {s t lam d f : ℝ} (P1 : ⟪u, α⟫ = 0) (P2 : ⟪u, β⟫ = 0)
     (P3 : (s - 1) * ⟪α, α⟫ + t * ⟪α, β⟫ = 0) :
     t * ⟪f • α - (d + f) • β + (d + f - 1 - lam * f) • u, α - lam • u⟫ =
       ⟪α, α⟫ * (f * t + (d + f) * (s - 1)) + t * lam * (1 - d + (lam - 1) * f) * ⟪u, u⟫ := by
@@ -52,7 +52,7 @@ open Minimality Minimality.H21 Minimality.T24.SAT Minimality.OffBandT2Res8 Minim
 variable {x : Fin 7 → ℝ³}
 
 /-- (L659a) `F235`: facet 6 (235) is down along `x6 - x0` (metric-free; any `lam`). -/
-theorem e06_f235_X0 (F : S0xFac 9 s0x_S24 x) {s t lam : ℝ} (hs : 0 < s) (ht : 1 < t)
+private theorem e06_f235_X0 (F : S0xFac 9 s0x_S24 x) {s t lam : ℝ} (hs : 0 < s) (ht : 1 < t)
     (h6 : x 4 - x 6 = lam • (x 5 - x 2))
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) : F.f 6 (x 6) < F.f 6 (x 0) := by
   have z2 := F.zero 6 2 (by decide)
@@ -77,7 +77,7 @@ theorem e06_f235_X0 (F : S0xFac 9 s0x_S24 x) {s t lam : ℝ} (hs : 0 < s) (ht : 
   linarith
 
 /-- (L659c) the E2 identity at point level. -/
-theorem e06_E2_X0 {s t lam d e f : ℝ} (h6 : x 4 - x 6 = lam • (x 5 - x 2))
+private theorem e06_E2_X0 {s t lam d e f : ℝ} (h6 : x 4 - x 6 = lam • (x 5 - x 2))
     (h1 : (d + e + f - 1) • (x 1 - x 0) =
       f • (x 4 - x 0) + (e - 1) • (x 5 - x 0) - (e + lam * f) • (x 5 - x 2))
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hP : X0Pins x) :
@@ -97,7 +97,7 @@ theorem e06_E2_X0 {s t lam d e f : ℝ} (h6 : x 4 - x 6 = lam • (x 5 - x 2))
   exact e06_E2_abs hP.1 hP.2.1 P3
 
 /-- h46 on the pinned family: `⟪x6 - x4, x6 - x0⟫ = lam² |u|²`. -/
-theorem e06_h46_ident {lam : ℝ} (h6 : x 4 - x 6 = lam • (x 5 - x 2)) (hP : X0Pins x) :
+private theorem e06_h46_ident {lam : ℝ} (h6 : x 4 - x 6 = lam • (x 5 - x 2)) (hP : X0Pins x) :
     ⟪x 6 - x 4, x 6 - x 0⟫ = lam ^ 2 * ⟪x 5 - x 2, x 5 - x 2⟫ := by
   have e64 : x 6 - x 4 = (-lam) • (x 5 - x 2) := by
     rw [neg_smul, ← h6]; abel
@@ -108,7 +108,7 @@ theorem e06_h46_ident {lam : ℝ} (h6 : x 4 - x 6 = lam • (x 5 - x 2)) (hP : X
   ring
 
 /-- **Edge-06 on the pinned X = 0 family**, `lam >= 1`, `d <= 1`; `h32` (the E3 letter) as input. -/
-theorem e06_pts (F : S0xFac 9 s0x_S24 x) {s t lam d e f : ℝ} (hs : 1 < s) (ht : 1 < t)
+private theorem e06_pts (F : S0xFac 9 s0x_S24 x) {s t lam d e f : ℝ} (hs : 1 < s) (ht : 1 < t)
     (hl : 1 ≤ lam) (hd : 0 < d) (hd1 : d ≤ 1) (he : 1 < e) (hf : 0 < f)
     (h6 : x 4 - x 6 = lam • (x 5 - x 2))
     (h1 : (d + e + f - 1) • (x 1 - x 0) =
@@ -160,7 +160,7 @@ open Minimality.OffBandT2Cert Minimality.OffBandT2Res4 Minimality.OffBandT2Signs
 variable {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
 
 /-- (L659b, frame form) `q ⟪x2 - x3, x6 - x0⟫ = R1 + (q - 1) ⟪x6 - x0, x6 - x3⟫`, any metric. -/
-theorem e06_E3 (F : S0xFac 9 s0x_S24 x) (H : Facts (frameY x 1 0 2 6) s t) :
+private theorem e06_E3 (F : S0xFac 9 s0x_S24 x) (H : Facts (frameY x 1 0 2 6) s t) :
     frameY x 1 0 2 6 3 1 * ⟪x 2 - x 3, x 6 - x 0⟫ =
       pr (Gm x) (frameY x 1 0 2 6 0 - frameY x 1 0 2 6 6) (rho1 (frameY x 1 0 2 6)) +
         (frameY x 1 0 2 6 3 1 - 1) * ⟪x 6 - x 0, x 6 - x 3⟫ := by
@@ -173,7 +173,7 @@ theorem e06_E3 (F : S0xFac 9 s0x_S24 x) (H : Facts (frameY x 1 0 2 6) s t) :
   ring
 
 /-- The E3 letter `z3 < z2` at view `x6 - x0`: from `b3 > 1`, `R1 >= 0` and `z0 < z6` at `x6 - x3`. -/
-theorem e06_h32 (F : S0xFac 9 s0x_S24 x) (H : Facts (frameY x 1 0 2 6) s t)
+private theorem e06_h32 (F : S0xFac 9 s0x_S24 x) (H : Facts (frameY x 1 0 2 6) s t)
     (hq : 1 < frameY x 1 0 2 6 3 1)
     (hR1 : 0 ≤ pr (Gm x) (frameY x 1 0 2 6 0 - frameY x 1 0 2 6 6) (rho1 (frameY x 1 0 2 6)))
     (h06 : ⟪x 0, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫) : ⟪x 3, x 6 - x 0⟫ < ⟪x 2, x 6 - x 0⟫ := by

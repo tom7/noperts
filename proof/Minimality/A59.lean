@@ -74,7 +74,7 @@ theorem row_of {dep e N b d1 d2 : ℝ³} (σ s : ℝ)
       LexPos3 (σ * s' * Minimality.det3 e N b) (σ * s' * Minimality.det3 e N d1)
         (σ * s' * Minimality.det3 e N d2) := ⟨s, hdep, hdet⟩
 
-theorem rowsF3 : ∀ i j : Fin 5, i ≠ 3 → (j = i ∨ j = i + 1) → j ≠ 2 →
+private theorem rowsF3 : ∀ i j : Fin 5, i ≠ 3 → (j = i ∨ j = i + 1) → j ≠ 2 →
     (i = 0 ∧ j = 0) ∨ (i = 0 ∧ j = 1) ∨ (i = 1 ∧ j = 1) ∨ (i = 2 ∧ j = 3) ∨ (i = 4 ∧ j = 4) ∨
       (i = 4 ∧ j = 0) := by decide
 theorem rowsZ3 : ∀ i j : ZMod 5, i ≠ 3 → (j = i ∨ j = i + 1) → j ≠ 2 →
@@ -83,7 +83,7 @@ theorem rowsZ3 : ∀ i j : ZMod 5, i ≠ 3 → (j = i ∨ j = i + 1) → j ≠ 2
 
 /-! ## Facet signs at the lex view `(u, D, A)` -/
 
-theorem fac_lex (F : S0xFac 9 s0x_S24 x) (hr : oblX6 x 3 ≤ 1) (hω3 : 0 < omega3 x)
+private theorem fac_lex (F : S0xFac 9 s0x_S24 x) (hr : oblX6 x 3 ≤ 1) (hω3 : 0 < omega3 x)
     (hω5 : 0 < omega5 x) :
     ∀ t : Fin 9, LexPos3 (if A54.patT4 t then ⟪F.N t, x 3 - x 6⟫ else -⟪F.N t, x 3 - x 6⟫)
       (if A54.patT4 t then ⟪F.N t, x 2 - x 6⟫ else -⟪F.N t, x 2 - x 6⟫)
@@ -133,7 +133,7 @@ theorem fac_lex (F : S0xFac 9 s0x_S24 x) (hr : oblX6 x 3 ≤ 1) (hω3 : 0 < omeg
 /-! ## A59 1a: `z3 > z2`, base `34`, corner `2` -/
 
 /-- Binet-Cauchy for the edge `34` (facets `3, 8`). -/
-theorem det_a (F : S0xFac 9 s0x_S24 x) (e w : ℝ³) (hw : ⟪F.N 8, w⟫ = 0) :
+private theorem det_a (F : S0xFac 9 s0x_S24 x) (e w : ℝ³) (hw : ⟪F.N 8, w⟫ = 0) :
     -Minimality.det3 (F.N 8) (F.N 3) (x 4 - x 3) * Minimality.det3 e (x 4 - x 3) w =
       ⟪x 4 - x 3, x 4 - x 3⟫ * ⟪F.N 8, e⟫ * ⟪F.N 3, w⟫ := by
   have h := Gen.det3_mul_det3_ortho (F.N 8) (F.N 3) (x 4 - x 3) e (x 4 - x 3) w

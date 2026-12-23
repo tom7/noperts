@@ -94,14 +94,14 @@ theorem SSlin.neg {x : ℕ → ℝ} {m : ℕ} (h : SSlin x m) : SSlin (fun n => 
   · exact Or.inl ⟨fun n a b => by linarith [h1 n a b], fun n a b => by linarith [h2 n a b]⟩
 
 /-- Partial sums grow along a nonnegative stretch. -/
-theorem psum_mono {x : ℕ → ℝ} {a b : ℕ} (hab : a ≤ b) (h : ∀ r, a ≤ r → r < b → 0 ≤ x r) :
+private theorem psum_mono {x : ℕ → ℝ} {a b : ℕ} (hab : a ≤ b) (h : ∀ r, a ≤ r → r < b → 0 ≤ x r) :
     ∑ r ∈ range a, x r ≤ ∑ r ∈ range b, x r := by
   rw [← sum_range_add_sum_Ico _ hab]
   have : 0 ≤ ∑ r ∈ Ico a b, x r := sum_nonneg fun r hr => by
     rw [mem_Ico] at hr; exact h r hr.1 hr.2
   linarith
 
-theorem psum_anti {x : ℕ → ℝ} {a b : ℕ} (hab : a ≤ b) (h : ∀ r, a ≤ r → r < b → x r ≤ 0) :
+private theorem psum_anti {x : ℕ → ℝ} {a b : ℕ} (hab : a ≤ b) (h : ∀ r, a ≤ r → r < b → x r ≤ 0) :
     ∑ r ∈ range b, x r ≤ ∑ r ∈ range a, x r := by
   rw [← sum_range_add_sum_Ico _ hab]
   have : ∑ r ∈ Ico a b, x r ≤ 0 := sum_nonpos fun r hr => by
@@ -112,7 +112,7 @@ theorem psum_anti {x : ℕ → ℝ} {a b : ℕ} (hab : a ≤ b) (h : ∀ r, a �
 partial sums from the midpoint of edge `0`.  If the midpoint of edge `T` is at
 level `0` too, and neither edge is level, the vertices `1..T` and
 `T+1..m` lie strictly on opposite sides. -/
-theorem sign_lemma (x : ℕ → ℝ) (m T : ℕ) (hT0 : 0 < T) (hTm : T < m) (hSS : SSlin x m)
+private theorem sign_lemma (x : ℕ → ℝ) (m T : ℕ) (hT0 : 0 < T) (hTm : T < m) (hSS : SSlin x m)
     (hsum : ∑ r ∈ range m, x r = 0)
     (hmid : (∑ r ∈ range T, x r - x 0 / 2) + x T / 2 = 0) (ha : x 0 ≠ 0) (hb : x T ≠ 0) :
     (∀ n, 1 ≤ n → n ≤ T → 0 < x 0 * (∑ r ∈ range n, x r - x 0 / 2)) ∧
@@ -205,7 +205,7 @@ theorem sign_lemma (x : ℕ → ℝ) (m T : ℕ) (hT0 : 0 < T) (hTm : T < m) (hS
 `Σ g = 0`, `Σ ζ g = 0`, and the cyclic depth increments
 `w n = ζ n - ζ (n-1)` (`ζ m := ζ 0`), the weighted sum of the levels
 `cross2 D (V n - P)` vanishes. -/
-theorem abel_identity (g : ℕ → ℝ²) (ζ : ℕ → ℝ) (m : ℕ) (hm : 0 < m)
+private theorem abel_identity (g : ℕ → ℝ²) (ζ : ℕ → ℝ) (m : ℕ) (hm : 0 < m)
     (h1 : ∑ s ∈ range m, g s = 0) (h2 : ∑ s ∈ range m, ζ s • g s = 0) (D P : ℝ²) :
     ∑ n ∈ Ico 1 (m + 1), ((if n = m then ζ 0 else ζ n) - ζ (n - 1)) *
       cross2 D (∑ s ∈ range n, g s - P) = 0 := by
@@ -242,7 +242,7 @@ theorem abel_identity (g : ℕ → ℝ²) (ζ : ℕ → ℝ) (m : ℕ) (hm : 0 <
   rw [e2, e3, sub_self]
 
 /-- Rotating the index of a sum over `range m`. -/
-theorem sum_range_rotate {M : Type*} [AddCommMonoid M] (f : ℕ → M) (m T : ℕ) (hT : T < m) :
+private theorem sum_range_rotate {M : Type*} [AddCommMonoid M] (f : ℕ → M) (m T : ℕ) (hT : T < m) :
     ∑ s ∈ range m, f ((T + s) % m) = ∑ s ∈ range m, f s := by
   rw [← sum_range_add_sum_Ico _ (show m - T ≤ m by omega)]
   have e1 : ∑ s ∈ range (m - T), f ((T + s) % m) = ∑ r ∈ Ico T m, f r := by

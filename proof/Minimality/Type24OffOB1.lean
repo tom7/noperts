@@ -32,7 +32,7 @@ namespace Minimality.T24.OSpec
 
 /-- **S7 with the minimal hypotheses**: off `OB1`, on the bracket region `Reg.ROff`, every point inside `CbarIn` has
 a lex cell (`LexAny F`). -/
-theorem rOff_lexAny {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) (hRo : Reg.ROff x)
+private theorem rOff_lexAny {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) (hRo : Reg.ROff x)
     (h1245 : 0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5) : LexAny F := by
   by_contra hU
   obtain ⟨hO, h1234, h1356, h1456, ha⟩ := hRo
@@ -52,7 +52,7 @@ theorem rOff_lexAny {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn 
   · exact rOff_core_all F hC h1234 h1356 h1456 hO hU hCp
 
 /-- The three frame brackets plus `CbarIn`, off `OB1`, and no lex cell force `a4 ≥ 1` and `a5 ≥ 1`. -/
-theorem offWall_of_brackets {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
+private theorem offWall_of_brackets {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
     (hO : ¬ H24K.SAT.OB1 x)
     (h1234 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0)
     (h1356 : 0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3)

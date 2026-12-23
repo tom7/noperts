@@ -188,7 +188,7 @@ theorem rimEB_pi_val : ∀ i : ℕ, i < 5 → (Sym.pi24 (rimEB (i : ZMod 5))).va
 
 /-- **One of the two e26 rims is `RobUniLex`** on `kJ = 0 ∩ S3` (corner `a4 ≥ 1`, frame sign `a4 b5 > a5 b4`, a
 decomposition), off the level-1 tie of `0` and `1`. -/
-theorem k0s3_rim (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem k0s3_rim (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (h4 : 1 ≤ oblX0 x 4)
     (b3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4) {s t : ℝ} (hs0 : 0 < s) (ht0 : 0 < t)
     (hst : 1 < s + t) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
@@ -277,7 +277,7 @@ def K0E26Res (F : S0xFac 9 s0x_S24 x) (t : ℝ) : Prop :=
       ¬ BsCond F t
 
 /-- **Off the lex cells the K0 ∩ S3 letters fail** (`lexAny_of_k0P`, `bsViewOK_of`). -/
-theorem k0E26Res_of (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4)
+private theorem k0E26Res_of (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4)
     (b3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4) {s t : ℝ} (hs0 : 0 < s) (ht0 : 0 < t)
     (hst : 1 < s + t) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hL : ¬ Gen.LexAny F) :
     K0E26Res F t := by

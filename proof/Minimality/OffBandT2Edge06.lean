@@ -20,7 +20,7 @@ variable {x : Fin 7 → ℝ³}
 def levE06 : Fin 3 → Lev := ![.pair 6 0, .pair 3 0, .pair 4 0]
 
 /-- Facet 6 (235) is down along `x6 - x0` iff `f6 x6 < f6 x0`. -/
-theorem e06_f6 (F : S0xFac 9 s0x_S24 x) (h : F.f 6 (x 6) < F.f 6 (x 0)) :
+private theorem e06_f6 (F : S0xFac 9 s0x_S24 x) (h : F.f 6 (x 6) < F.f 6 (x 0)) :
     ⟪F.N 6, (levE06 0).vec F ((![0, 0, 0] : Fin 3 → ℝ³) 0)⟫ < 0 := by
   have := F.inner_sub 6 6 0
   simp only [levE06, Matrix.cons_val_zero, Lev.vec]

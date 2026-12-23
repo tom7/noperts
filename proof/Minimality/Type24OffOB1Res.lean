@@ -106,7 +106,7 @@ def Q45ResW {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
 
 /-! ### The corner ties are forced -/
 
-theorem tieB1_of_not_hlex (h6hi : max ⟪x 4, x 5 - x 0⟫ ⟪x 2, x 5 - x 0⟫ ≤ ⟪x 6, x 5 - x 0⟫)
+private theorem tieB1_of_not_hlex (h6hi : max ⟪x 4, x 5 - x 0⟫ ⟪x 2, x 5 - x 0⟫ ≤ ⟪x 6, x 5 - x 0⟫)
     (hl : ¬ HlexB1 x) : Q45TieLocusB1 x := by
   have h4 : 0 ≤ ⟪x 4 - x 6, x 5 - x 0⟫ := by
     by_contra h; exact hl ⟨4, by decide, 6, by decide, Or.inl (not_le.mp h)⟩
@@ -130,7 +130,7 @@ theorem tieB2_of_not_hlex
   have := min_le_right ⟪x 6, x 3 - x 4⟫ ⟪x 5, x 3 - x 4⟫
   exact ⟨by linarith, by linarith⟩
 
-theorem tieC1_of_not_hlex (h2hi : max ⟪x 6, x 4 - x 0⟫ ⟪x 5, x 4 - x 0⟫ ≤ ⟪x 2, x 4 - x 0⟫)
+private theorem tieC1_of_not_hlex (h2hi : max ⟪x 6, x 4 - x 0⟫ ⟪x 5, x 4 - x 0⟫ ≤ ⟪x 2, x 4 - x 0⟫)
     (hl : ¬ HlexC1 x) : Q45TieLocusC1 x := by
   have h6 : 0 ≤ ⟪x 6 - x 2, x 4 - x 0⟫ := by
     by_contra h; exact hl ⟨6, by decide, 2, by decide, Or.inl (not_le.mp h)⟩
@@ -141,7 +141,7 @@ theorem tieC1_of_not_hlex (h2hi : max ⟪x 6, x 4 - x 0⟫ ⟪x 5, x 4 - x 0⟫ 
   have := le_max_right ⟪x 6, x 4 - x 0⟫ ⟪x 5, x 4 - x 0⟫
   exact ⟨by linarith, by linarith⟩
 
-theorem tieC2_of_not_hlex
+private theorem tieC2_of_not_hlex
     (h2hi : max ⟪x 6, x 3 - x 5⟫ ⟪x 5, x 3 - x 5⟫ ≤ min ⟪x 2, x 3 - x 5⟫ ⟪x 4, x 3 - x 5⟫)
     (hl : ¬ HlexC2 x) : Q45TieLocusC2 x := by
   have h4 : 0 ≤ ⟪x 6 - x 4, x 3 - x 5⟫ := by
@@ -169,7 +169,7 @@ theorem sgn_a (F : S0xFac 9 s0x_S24 x) (v : Fin 7) (h : 1 ≤ oblX0 x v) :
   · exact Or.inr h.symm
 
 /-- `⟪N5, x3 - x4⟫ < 0` for `1 < s` on the corner, unless `a4 = a5 = 1`. -/
-theorem sgn_34 (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) {s t : ℝ} (hs : 1 < s)
+private theorem sgn_34 (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) {s t : ℝ} (hs : 1 < s)
     (ht : 0 < t) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     ⟪F.N 5, x 3 - x 4⟫ < 0 ∨ (oblX0 x 4 = 1 ∧ oblX0 x 5 = 1) := by
   by_cases hw : oblX0 x 4 = 1 ∧ oblX0 x 5 = 1
@@ -193,7 +193,7 @@ theorem sgn_34 (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0
   nlinarith
 
 /-- `⟪N5, x3 - x5⟫ < 0` for `1 < t` on the corner, unless `a4 = a5 = 1`. -/
-theorem sgn_35 (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) {s t : ℝ} (hs : 0 < s)
+private theorem sgn_35 (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) {s t : ℝ} (hs : 0 < s)
     (ht : 1 < t) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     ⟪F.N 5, x 3 - x 5⟫ < 0 ∨ (oblX0 x 4 = 1 ∧ oblX0 x 5 = 1) := by
   by_cases hw : oblX0 x 4 = 1 ∧ oblX0 x 5 = 1
@@ -221,7 +221,7 @@ theorem sgn_35 (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0
 /-- **Q45 dispatcher on the corner `a4, a5 ≥ 1`, residue form.**  At the decomposition `(s, t)` every point has a
 lex cell, a face chord on facet `0345`, or lies in `Q45ResST F s t`.  Same branches and leaves as
 `q45_half_cell_local`; no `Q45HalfHyp` (`sgn_a`, `sgn_34`, `sgn_35`), the corner cells as lex cells. -/
-theorem q45_res_local (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
+private theorem q45_res_local (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
     (s t : ℝ) (hs0 : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
     (hdecomp : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     Gen.LexAny F ∨ Gen.AnyFaceChord F ∨ Q45ResST F s t := by
@@ -326,7 +326,7 @@ theorem q45_res_local (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 �
       · exact res (Or.inl (Or.inr (Or.inr (Or.inr hw))))
 
 /-- **Global form** (`s, t` from `lemmaM_quad_decomp`). -/
-theorem q45_res (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) :
+private theorem q45_res (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) :
     Gen.LexAny F ∨ Gen.AnyFaceChord F ∨ Q45ResW F := by
   obtain ⟨s, t, hs0, ht, hst, hdecomp⟩ := Minimality.T24.RimFromSigns.lemmaM_quad_decomp F
   rcases q45_res_local F h4 h5 s t hs0 ht hst hdecomp with h | h | h
@@ -390,7 +390,7 @@ def Q45ResWE {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
 
 /-- **The J0 chords shrink the J0 pieces and the walls.**  On the corner, a point of `Q45ResST` is Rupert (J0 chord
 with the far pair, or with the farther vertex on a wall) or lies in `Q45ResSTE`. -/
-theorem q45_resE_local (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
+private theorem q45_resE_local (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
     (s t : ℝ) (hs0 : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
     (hdecomp : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (h : Q45ResST F s t) :
     IsRupert (univ.image x) ∨ Q45ResSTE F s t := by
@@ -500,7 +500,7 @@ theorem q45_resE_local (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 �
       · exact Or.inr (Or.inl (Or.inr (Or.inr (Or.inr hw))))
 
 /-- **Global form**: on the corner every point has `LexAny`, `AnyFaceChord`, is Rupert, or lies in `Q45ResWE`. -/
-theorem q45_resE (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) :
+private theorem q45_resE (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) :
     Gen.LexAny F ∨ Gen.AnyFaceChord F ∨ IsRupert (univ.image x) ∨ Q45ResWE F := by
   rcases q45_res F h4 h5 with h | h | ⟨s, t, hs0, ht, hst, hd, h⟩
   · exact Or.inl h
@@ -597,7 +597,7 @@ private theorem swapS2 {B D : ℝ³} : (¬ ∀ i j : ZMod 4, i ≠ j →
   simp only [or_comm]
 
 /-- **The J0 tilt shrinks the J0 pieces and the J0 walls**: a point of `Q45ResSTE` is `LexAny` or in `Q45ResSTT`. -/
-theorem q45_resT_local (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
+private theorem q45_resT_local (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
     (s t : ℝ) (hs0 : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
     (hdecomp : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (h : Q45ResSTE F s t) :
     Gen.LexAny F ∨ Q45ResSTT F s t := by
@@ -774,7 +774,7 @@ theorem q45_resT_local (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 �
     · exact Or.inr (Or.inl (Or.inr (Or.inr (Or.inr hw))))
 
 /-- **Global form**: on the corner every point has `LexAny`, `AnyFaceChord`, is Rupert, or lies in `Q45ResWT`. -/
-theorem q45_resT (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) :
+private theorem q45_resT (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) :
     Gen.LexAny F ∨ Gen.AnyFaceChord F ∨ IsRupert (univ.image x) ∨ Q45ResWT F := by
   rcases q45_resE F h4 h5 with h | h | h | ⟨s, t, hs0, ht, hst, hd, h⟩
   · exact Or.inl h
@@ -824,7 +824,7 @@ def Q45ResWU {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   ∃ s t : ℝ, 0 < s ∧ 0 < t ∧ 1 < s + t ∧ x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0) ∧ Q45ResSTU F s t
 
 /-- **The lex tilt shrinks the J0 pieces and the J0 walls**: a point of `Q45ResSTT` is `LexAny` or in `Q45ResSTU`. -/
-theorem q45_resU_local (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
+private theorem q45_resU_local (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
     (s t : ℝ) (hs0 : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
     (hdecomp : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (h : Q45ResSTT F s t) :
     Gen.LexAny F ∨ Q45ResSTU F s t := by
@@ -938,7 +938,7 @@ theorem q45_resU_local (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 �
     · exact Or.inr (both hw)
 
 /-- **Global form**: on the corner every point has `LexAny`, `AnyFaceChord`, is Rupert, or lies in `Q45ResWU`. -/
-theorem q45_resU (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) :
+private theorem q45_resU (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) :
     Gen.LexAny F ∨ Gen.AnyFaceChord F ∨ IsRupert (univ.image x) ∨ Q45ResWU F := by
   rcases q45_resT F h4 h5 with h | h | h | ⟨s, t, hs0, ht, hst, hd, h⟩
   · exact Or.inl h
@@ -971,7 +971,7 @@ def Q45ResWV {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   ∃ s t : ℝ, 0 < s ∧ 0 < t ∧ 1 < s + t ∧ x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0) ∧ Q45ResSTV F s t
 
 /-- **The face-plane view on the corner ties**: a point of `Q45ResSTU` is `LexAny` or in `Q45ResSTV`. -/
-theorem q45_resV_local (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : Q45ResSTU F s t) :
+private theorem q45_resV_local (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : Q45ResSTU F s t) :
     Gen.LexAny F ∨ Q45ResSTV F s t := by
   rcases h with h | h | h | h | h | h | h | h | h | h | h | h
   · exact Or.inr (Or.inl h)
@@ -993,7 +993,7 @@ theorem q45_resV_local (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : Q45ResSTU F s t
   · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (h))))))))))))
 
 /-- **Global form**: on the corner every point has `LexAny`, `AnyFaceChord`, is Rupert, or lies in `Q45ResWV`. -/
-theorem q45_resV (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) :
+private theorem q45_resV (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) :
     Gen.LexAny F ∨ Gen.AnyFaceChord F ∨ IsRupert (univ.image x) ∨ Q45ResWV F := by
   rcases q45_resU F h4 h5 with h | h | h | ⟨s, t, hs0, ht, hst, hd, h⟩
   · exact Or.inl h
@@ -1035,7 +1035,7 @@ def Q45ResWX {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   ∃ s t : ℝ, 0 < s ∧ 0 < t ∧ 1 < s + t ∧ x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0) ∧ Q45ResSTX F s t
 
 /-- **The depth-separated J0 chord shrinks the J0 pieces**: a point of `Q45ResSTV` is Rupert or in `Q45ResSTX`. -/
-theorem q45_resX_local (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
+private theorem q45_resX_local (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
     (s t : ℝ) (hs0 : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
     (hdecomp : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (h : Q45ResSTV F s t) :
     IsRupert (univ.image x) ∨ Q45ResSTX F s t := by
@@ -1118,7 +1118,7 @@ theorem q45_resX_local (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 �
     · exact Or.inr (both hw)
 
 /-- **Global form**: on the corner every point has `LexAny`, `AnyFaceChord`, is Rupert, or lies in `Q45ResWX`. -/
-theorem q45_resX (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) :
+private theorem q45_resX (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) :
     Gen.LexAny F ∨ Gen.AnyFaceChord F ∨ IsRupert (univ.image x) ∨ Q45ResWX F := by
   rcases q45_resV F h4 h5 with h | h | h | ⟨s, t, hs0, ht, hst, hd, h⟩
   · exact Or.inl h
@@ -1137,7 +1137,7 @@ its mirror `W4ViewOK (Sym.sym24 F)`.  Mechanism of two of its four conditions (`
 sub-branch `K-`, `t < 1`, `h2hi`).  The walls of `ResWallU` keep the points where both views fail. -/
 
 /-- `126` is up in the wall view on `a4 = 1` off the double wall. -/
-theorem w4_up5_of_wall (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (h5 : 1 < oblX0 x 5) : W4Up F 5 := by
+private theorem w4_up5_of_wall (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (h5 : 1 < oblX0 x 5) : W4Up F 5 := by
   have e1 : ⟪F.N 5, x 0 - x 4⟫ = 0 := by
     rw [← neg_sub, inner_neg_right, n5_zero F hw4, neg_zero]
   have e2 : ⟪F.N 5, x 2 - x 6⟫ = 0 := by
@@ -1148,7 +1148,7 @@ theorem w4_up5_of_wall (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (h5 : 1 < 
 
 /-- `235` is down in the wall view for `t < 1` (`x 3 - x 0 = s e4 + t e5`, `s > 0`): `x 0` is farther from the edge
 line `3 5` of the face `0345` than `x 4`. -/
-theorem w4_dn6_of_t (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs0 : 0 < s) (ht1 : t < 1)
+private theorem w4_dn6_of_t (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs0 : 0 < s) (ht1 : t < 1)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) : W4Dn F 6 := by
   have h3 := congrArg (fun v => ⟪F.N 6, v⟫) hdec
   simp only [inner_add_right, real_inner_smul_right] at h3
@@ -1176,7 +1176,7 @@ def Q45ResWY {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   ∃ s t : ℝ, 0 < s ∧ 0 < t ∧ 1 < s + t ∧ x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0) ∧ Q45ResSTY F s t
 
 /-- **The wall views shrink the walls**: a point of `Q45ResSTX` is `LexAny` or in `Q45ResSTY`. -/
-theorem q45_resY_local (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : Q45ResSTX F s t) :
+private theorem q45_resY_local (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : Q45ResSTX F s t) :
     Gen.LexAny F ∨ Q45ResSTY F s t := by
   rcases h with h | h
   · by_cases hA : W4ViewOK F
@@ -1187,7 +1187,7 @@ theorem q45_resY_local (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : Q45ResSTX F s t
   · exact Or.inr (Or.inr h)
 
 /-- **Global form**: on the corner every point has `LexAny`, `AnyFaceChord`, is Rupert, or lies in `Q45ResWY`. -/
-theorem q45_resY (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) :
+private theorem q45_resY (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) :
     Gen.LexAny F ∨ Gen.AnyFaceChord F ∨ IsRupert (univ.image x) ∨ Q45ResWY F := by
   rcases q45_resX F h4 h5 with h | h | h | ⟨s, t, hs0, ht, hst, hd, h⟩
   · exact Or.inl h
@@ -1211,7 +1211,7 @@ above `x 5` or `x 6` at level 1, while `x 2` is strictly below one of them off t
 double wall or the corner tie; on the corner they equal `ResWallY` / `Q45ResWY` / `OpenSpecialY`. -/
 
 /-- On the wall `a4 = 1` the facet `046` puts `x 5` below it: `b5 c4 - b4 c5 > b4 (a5 - 1)` (oblique coordinates). -/
-theorem w4_M_pos (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) :
+private theorem w4_M_pos (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) :
     oblX2 x 4 * (oblX0 x 5 - 1) < oblX2 x 5 * oblX6 x 4 - oblX2 x 4 * oblX6 x 5 := by
   have T := M4.type24OfFac F
   have hb4 : 0 < oblX2 x 4 := T.X2_pos (by decide)
@@ -1232,7 +1232,7 @@ theorem w4_M_pos (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) :
   linarith
 
 /-- **`0345` is down in the wall view** on `a4 = 1` off the double wall: `f3(x 2) < f3(x 6)`. -/
-theorem w4_dn3_of_wall (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (h5 : 1 < oblX0 x 5) : W4Dn F 3 := by
+private theorem w4_dn3_of_wall (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (h5 : 1 < oblX0 x 5) : W4Dn F 3 := by
   have T := M4.type24OfFac F
   have hb4 : 0 < oblX2 x 4 := T.X2_pos (by decide)
   have hc4 : 0 < oblX6 x 4 := T.X6_pos (by decide)
@@ -1262,7 +1262,7 @@ theorem w4_dn3_of_wall (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (h5 : 1 < 
   rw [F.inner_sub 3 2 6]; linarith
 
 /-- **`236` is down in the wall view** on `a4 = 1` (level 1: `f7(x 4) - f7(x 0) = -(b4 + c4) f7(x 1) > 0`). -/
-theorem w4_dn7_of_wall (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) : W4Dn F 7 := by
+private theorem w4_dn7_of_wall (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) : W4Dn F 7 := by
   have T := M4.type24OfFac F
   have hb4 : 0 < oblX2 x 4 := T.X2_pos (by decide)
   have hc4 : 0 < oblX6 x 4 := T.X6_pos (by decide)
@@ -1275,7 +1275,7 @@ theorem w4_dn7_of_wall (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) : W4Dn F 7
 /-- **The cone identity of the wall view** (`a4 = 1`): `S |e4|² = L ⟪x5-x0,e4⟫ + L (a5-1) ⟪x6-x0,e4⟫ + M ⟪x6-x2,e4⟫`
 with `S = a5 + b5 + c5 - 1`, `L = b4 + c4`, `M = b5 c4 - b4 c5 - b4 (a5 - 1)`: `e4` lies in the cone of
 `x5 - x0, x6 - x0, x6 - x2` (Farkas certificate of the above pair of the rim `0 5 2 6`). -/
-theorem w4_cone (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (w : ℝ³) :
+private theorem w4_cone (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (w : ℝ³) :
     (oblX0 x 5 + oblX2 x 5 + oblX6 x 5 - 1) * ⟪x 4 - x 0, w⟫ =
       (oblX2 x 4 + oblX6 x 4) * ⟪x 5 - x 0, w⟫ + (oblX2 x 4 + oblX6 x 4) * (oblX0 x 5 - 1) * ⟪x 6 - x 0, w⟫ +
         (oblX2 x 5 * oblX6 x 4 - oblX2 x 4 * oblX6 x 5 - oblX2 x 4 * (oblX0 x 5 - 1)) * ⟪x 6 - x 2, w⟫ := by
@@ -1297,7 +1297,7 @@ open Minimality.LexCell in
 /-- **The rim `0 5 2 6` is `RobUniLex` in the wall view** on `a4 = 1` in the corner sub-branch `h2hi` off the tie
 `T-C1`: `x 2` is strictly below `x 5` or `x 6` at level 1 (`h2hi`, not the tie) and `x 0` strictly above `x 5` or
 `x 6` at level 1 (`w4_cone`: `e4` is in the cone of `x5 - x0, x6 - x0, x6 - x2`, and `⟪x6 - x2, e4⟫ ≤ 0`). -/
-theorem w4_robUni_of_hi (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (h5 : 1 ≤ oblX0 x 5)
+private theorem w4_robUni_of_hi (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (h5 : 1 ≤ oblX0 x 5)
     (hhi : max ⟪x 6, x 4 - x 0⟫ ⟪x 5, x 4 - x 0⟫ ≤ ⟪x 2, x 4 - x 0⟫) (hnt : ¬ Q45TieLocusC1 x) :
     RobUniLex (w4Z F rimW4) := by
   have T := M4.type24OfFac F
@@ -1354,7 +1354,7 @@ theorem w4_robUni_of_hi (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (h5 : 1 �
 
 /-- **The wall view from branch hypotheses only**: on `a4 = 1 < a5`, `t < 1`, in the corner sub-branch `h2hi` off
 the tie `T-C1`, `W4ViewOK F` holds. -/
-theorem w4ViewOK_of_hi (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (h5 : 1 < oblX0 x 5) {s t : ℝ}
+private theorem w4ViewOK_of_hi (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (h5 : 1 < oblX0 x 5) {s t : ℝ}
     (hs0 : 0 < s) (ht1 : t < 1) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hhi : max ⟪x 6, x 4 - x 0⟫ ⟪x 5, x 4 - x 0⟫ ≤ ⟪x 2, x 4 - x 0⟫) (hnt : ¬ Q45TieLocusC1 x) : W4ViewOK F :=
   ⟨w4_dn3_of_wall F hw4 h5, w4_up5_of_wall F hw4 h5, w4_dn6_of_t F hs0 ht1 hdec, w4_dn7_of_wall F hw4,
@@ -1362,7 +1362,7 @@ theorem w4ViewOK_of_hi (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (h5 : 1 < 
 
 /-- **The mirror form** (`a5 = 1 < a4`, `s < 1`, the corner sub-branch `h6hi` off the tie `T-B1`): `W4ViewOK` of the
 mirrored solid (`π = (2 6)(4 5)`), i.e. the view `(x 0 - x 5, x 6 - x 2, x 0 - x 4)` of `x`. -/
-theorem w4ViewOK_sym_of_hi (F : S0xFac 9 s0x_S24 x) (hw5 : oblX0 x 5 = 1) (h4 : 1 < oblX0 x 4) {s t : ℝ}
+private theorem w4ViewOK_sym_of_hi (F : S0xFac 9 s0x_S24 x) (hw5 : oblX0 x 5 = 1) (h4 : 1 < oblX0 x 4) {s t : ℝ}
     (ht0 : 0 < t) (hs1 : s < 1) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hhi : max ⟪x 4, x 5 - x 0⟫ ⟪x 2, x 5 - x 0⟫ ≤ ⟪x 6, x 5 - x 0⟫) (hnt : ¬ Q45TieLocusB1 x) :
     W4ViewOK (Sym.sym24 F) := by
@@ -1397,7 +1397,7 @@ def ResWallZ {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop :
 
 /-- `ResWallY = ResWallZ` on the corner (`a4, a5 ≥ 1`, `s, t > 0`): the corner sub-branches of the walls fail the
 wall view only at `s = 1` / `t = 1`, the double wall or the corner tie. -/
-theorem resWallZ_of_Y (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) {s t : ℝ}
+private theorem resWallZ_of_Y (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) {s t : ℝ}
     (hs0 : 0 < s) (ht0 : 0 < t) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (h : ResWallY F s t) :
     ResWallZ F s t := by
   obtain ⟨hU, hA, hB⟩ := h
@@ -1428,7 +1428,7 @@ def Q45ResWZ {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   ∃ s t : ℝ, 0 < s ∧ 0 < t ∧ 1 < s + t ∧ x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0) ∧ Q45ResSTZ F s t
 
 /-- `Q45ResWY = Q45ResWZ` on the corner. -/
-theorem q45ResWZ_of_Y (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (h : Q45ResWY F) :
+private theorem q45ResWZ_of_Y (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (h : Q45ResWY F) :
     Q45ResWZ F := by
   obtain ⟨s, t, hs, ht, hst, hd, h⟩ := h
   refine ⟨s, t, hs, ht, hst, hd, ?_⟩
@@ -1461,10 +1461,10 @@ def rimK4 : ZMod 4 → Fin 7 := ![2, 3, 4, 6]
 def UK4 : Finset (Fin 9) := {0, 1, 2, 3, 4, 5, 6}
 def DnK4 : Finset (Fin 9) := {7, 8}
 
-theorem rimK5_cyc : S0xCycUD s0x_S24 rimK5 UK5 DnK5 := by decide
-theorem rimK5_inj : Function.Injective rimK5 := by decide
-theorem rimK4_cyc : S0xCycUD s0x_S24 rimK4 UK4 DnK4 := by decide
-theorem rimK4_inj : Function.Injective rimK4 := by decide
+private theorem rimK5_cyc : S0xCycUD s0x_S24 rimK5 UK5 DnK5 := by decide
+private theorem rimK5_inj : Function.Injective rimK5 := by decide
+private theorem rimK4_cyc : S0xCycUD s0x_S24 rimK4 UK4 DnK4 := by decide
+private theorem rimK4_inj : Function.Injective rimK4 := by decide
 
 /-- Facet `t` is up in the K0 view `(x 0 - x 4, x 0 - x 5, N3)`. -/
 def K0Up {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fin 9) : Prop :=
@@ -1617,7 +1617,7 @@ theorem kJ_obl (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4
 
 /-- **`236` is down in the K0 view** on `kJ = 0` when `a4 (t - 1) < t a5` (level 1): with `a5 f7(x 4) = a4 f7(x 5)`
 (`kJ_obl`) and `f7(x 3) = 0`, `(f7(x 0) - f7(x 4)) (s a4 + t a5) = f7(x 0) (t a5 - a4 (t - 1))`. -/
-theorem k0_dn7 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem k0_dn7 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (h4 : 0 < oblX0 x 4) (h5 : 0 < oblX0 x 5) {s t : ℝ} (hs0 : 0 < s) (ht0 : 0 < t)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (h7 : oblX0 x 4 * (t - 1) < t * oblX0 x 5) :
     K0Dn F 7 := by
@@ -1703,7 +1703,7 @@ def ResK0K {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop :=
       (s * oblX0 x 4 ≤ oblX0 x 5 * (s - 1) ∨ ¬ K0RU (Sym.sym24 F) s)))
 
 /-- **The K0 views cut `ResK0`**: a point of `ResK0` is `LexAny` or in `ResK0K`. -/
-theorem resK0K_of (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) {s t : ℝ} (hs0 : 0 < s)
+private theorem resK0K_of (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) {s t : ℝ} (hs0 : 0 < s)
     (ht0 : 0 < t) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (h : ResK0 F) :
     Gen.LexAny F ∨ ResK0K F s t := by
   by_cases hw : oblX0 x 4 = 1 ∨ oblX0 x 5 = 1
@@ -1731,7 +1731,7 @@ def Q45ResWK {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   ∃ s t : ℝ, 0 < s ∧ 0 < t ∧ 1 < s + t ∧ x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0) ∧ Q45ResSTK F s t
 
 /-- **The K0 views shrink `ResK0`**: a point of `Q45ResSTZ` is `LexAny` or in `Q45ResSTK`. -/
-theorem q45_resK_local (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) {s t : ℝ}
+private theorem q45_resK_local (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) {s t : ℝ}
     (hs0 : 0 < s) (ht0 : 0 < t) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (h : Q45ResSTZ F s t) :
     Gen.LexAny F ∨ Q45ResSTK F s t := by
   rcases h with h | h | h | h | h | h | h | h
@@ -1747,7 +1747,7 @@ theorem q45_resK_local (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 �
   · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr h)))))))
 
 /-- **Global form**: on the corner every point has `LexAny`, `AnyFaceChord`, is Rupert, or lies in `Q45ResWK`. -/
-theorem q45_resK (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) :
+private theorem q45_resK (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) :
     Gen.LexAny F ∨ Gen.AnyFaceChord F ∨ IsRupert (univ.image x) ∨ Q45ResWK F := by
   rcases q45_resY F h4 h5 with h | h | h | h
   · exact Or.inl h
@@ -1791,8 +1791,8 @@ theorem rimFA_cyc : S0xCycUD s0x_S24 rimFA UFA DnFA := by decide
 theorem rimFA_inj : Function.Injective rimFA := by decide
 theorem rimFB_cyc : S0xCycUD s0x_S24 rimFB UFB DnFB := by decide
 theorem rimFB_inj : Function.Injective rimFB := by decide
-theorem rimFC_cyc : S0xCycUD s0x_S24 rimFC UFC DnFC := by decide
-theorem rimFC_inj : Function.Injective rimFC := by decide
+private theorem rimFC_cyc : S0xCycUD s0x_S24 rimFC UFC DnFC := by decide
+private theorem rimFC_inj : Function.Injective rimFC := by decide
 theorem rimFD_cyc : S0xCycUD s0x_S24 rimFD UFD DnFD := by decide
 theorem rimFD_inj : Function.Injective rimFD := by decide
 
@@ -1803,7 +1803,7 @@ def FaceOnCell {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {k : ℕ} (c : ZMo
   (∀ t ∈ Dn, LexPos3 (-⟪F.N t, F.N 3⟫) (-⟪F.N t, bB2 F⟫) (-⟪F.N t, x 0 - x 4⟫)) ∧
   RobUniLex (fun i => (⟪x (c i), F.N 3⟫, ⟪x (c i), bB2 F⟫, ⟪x (c i), x 0 - x 4⟫))
 
-theorem lexAny_of_faceOnCell (F : S0xFac 9 s0x_S24 x) {k : ℕ} [NeZero k] (hk : 4 ≤ k) {c : ZMod k → Fin 7}
+private theorem lexAny_of_faceOnCell (F : S0xFac 9 s0x_S24 x) {k : ℕ} [NeZero k] (hk : 4 ≤ k) {c : ZMod k → Fin 7}
     (hc : Function.Injective c) {U Dn : Finset (Fin 9)} (hcyc : S0xCycUD s0x_S24 c U Dn)
     (h : FaceOnCell F c U Dn) : Gen.LexAny F :=
   ⟨k, inferInstance, c, U, Dn, F.N 3, bB2 F, x 0 - x 4, hk, hc, hcyc, h.1, h.2.1, h.2.2⟩
@@ -1824,7 +1824,7 @@ theorem lexAny_of_j64View (F : S0xFac 9 s0x_S24 x) (h : J64ViewOK F) : Gen.LexAn
   · exact lexAny_of_faceOnCell F le_rfl rimFD_inj rimFD_cyc h
 
 /-- **The mirror form** (`π = (2 6)(4 5)`): the view `(N3, ⟨N6,N3⟩ N3 - |N3|² N6, x 0 - x 5)` of `x`. -/
-theorem lexAny_of_j64View_sym (F : S0xFac 9 s0x_S24 x) (h : J64ViewOK (Sym.sym24 F)) : Gen.LexAny F :=
+private theorem lexAny_of_j64View_sym (F : S0xFac 9 s0x_S24 x) (h : J64ViewOK (Sym.sym24 F)) : Gen.LexAny F :=
   Sym.lexAny_sym F (lexAny_of_j64View (Sym.sym24 F) h)
 
 end J64
@@ -1850,7 +1850,7 @@ def Q45ResWF {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   ∃ s t : ℝ, 0 < s ∧ 0 < t ∧ 1 < s + t ∧ x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0) ∧ Q45ResSTF F s t
 
 /-- **The face-on J0 views shrink the J0 pieces**: a point of `Q45ResSTK` is `LexAny` or in `Q45ResSTF`. -/
-theorem q45_resF_local (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : Q45ResSTK F s t) :
+private theorem q45_resF_local (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : Q45ResSTK F s t) :
     Gen.LexAny F ∨ Q45ResSTF F s t := by
   by_cases hJ : JFaceOK F
   · exact Or.inl (lexAny_of_jFace F hJ)

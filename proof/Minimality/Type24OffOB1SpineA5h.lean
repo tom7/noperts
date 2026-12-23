@@ -33,7 +33,7 @@ example : ∃ (e4 e5 n : ℝ³), ⟪n, e4⟫ = 0 ∧ ⟪n, e5⟫ = 0 ∧ 0 < ⟪
     simp [PiLp.inner_apply, Fin.sum_univ_three]
 
 /-- Vector form of `u > 1` (copy of the front part of `spa5_U1_vec`). -/
-theorem spa5_u_vec {n e4 e5 p : ℝ³} {α β : ℝ} (h4 : ⟪n, e4⟫ = 0) (h5 : ⟪n, e5⟫ = 0)
+private theorem spa5_u_vec {n e4 e5 p : ℝ³} {α β : ℝ} (h4 : ⟪n, e4⟫ = 0) (h5 : ⟪n, e5⟫ = 0)
     (hD : det3 e4 e5 p ≠ 0) (hnp : ⟪n, p⟫ ≠ 0) (hq : 0 < ⟪e5, e5⟫)
     (hmid : 0 < ⟪e4 - p, e5⟫ ∨ (⟪e4 - p, e5⟫ = 0 ∧ 0 < ⟪e4 - p, e4⟫))
     (hcq : 0 ≤ ⟪e5 - e4, e5⟫) (h52 : 0 ≤ ⟪p + (α • e4 + β • e5) - e5, e5⟫) (hs : α + β < 0)

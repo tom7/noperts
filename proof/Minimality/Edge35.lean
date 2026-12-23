@@ -48,7 +48,7 @@ theorem f1_rep (F : S0xFac 9 s0x_S24 x) (v : Fin 7) :
   rw [F.zero 1 0 (by decide), F.zero 1 1 (by decide), F.zero 1 6 (by decide)] at e
   linear_combination e
 
-theorem f5_rep (F : S0xFac 9 s0x_S24 x) (v : Fin 7) :
+private theorem f5_rep (F : S0xFac 9 s0x_S24 x) (v : Fin 7) :
     F.f 5 (x v) = oblX0 x v * F.f 5 (x 0) := by
   have e := C2E36.f_rep F 5 v
   rw [F.zero 5 1 (by decide), F.zero 5 2 (by decide), F.zero 5 6 (by decide)] at e

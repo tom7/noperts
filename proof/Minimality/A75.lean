@@ -183,7 +183,7 @@ theorem wall_coords {F : S0xFac 9 s0x_S24 x} (W : Wall x F) :
 
 def patW : Fin 9 → Bool := fun t => decide (t = 0 ∨ t = 1 ∨ t = 4 ∨ t = 5 ∨ t = 7)
 
-theorem facW {F : S0xFac 9 s0x_S24 x} (W : Wall x F) (h4 : 0 < ⟪F.N 4, Tie236.Vv x⟫) :
+private theorem facW {F : S0xFac 9 s0x_S24 x} (W : Wall x F) (h4 : 0 < ⟪F.N 4, Tie236.Vv x⟫) :
     ∀ t : Fin 9,
       LexPos3 (if patW t then ⟪F.N t, Tie236.Vv x⟫ else -⟪F.N t, Tie236.Vv x⟫)
         (if patW t then ⟪F.N t, -(x 0 - x 2)⟫ else -⟪F.N t, -(x 0 - x 2)⟫)
@@ -208,18 +208,18 @@ theorem facW {F : S0xFac 9 s0x_S24 x} (W : Wall x F) (h4 : 0 < ⟪F.N 4, Tie236.
 
 def rimW : ZMod 5 → Fin 7 := ![2, 3, 6, 4, 0]
 
-theorem rimW_inj : Function.Injective rimW := by decide
-theorem rimW_pat : S0xCycOK s0x_S24 rimW patW := by unfold S0xCycOK; decide
+private theorem rimW_inj : Function.Injective rimW := by decide
+private theorem rimW_pat : S0xCycOK s0x_S24 rimW patW := by unfold S0xCycOK; decide
 
 set_option synthInstance.maxSize 4096 in
 set_option synthInstance.maxHeartbeats 400000 in
-theorem rowsA : ∀ i j : ZMod 5, i ≠ 3 → (j = i ∨ j = i + 1) → j ≠ 0 →
+private theorem rowsA : ∀ i j : ZMod 5, i ≠ 3 → (j = i ∨ j = i + 1) → j ≠ 0 →
     (i = 0 ∧ j = 1) ∨ (i = 1 ∧ j = 1) ∨ (i = 1 ∧ j = 2) ∨ (i = 2 ∧ j = 2) ∨ (i = 2 ∧ j = 3) ∨
       (i = 4 ∧ j = 4) := by decide
 
 set_option synthInstance.maxSize 4096 in
 set_option synthInstance.maxHeartbeats 400000 in
-theorem rowsB : ∀ i j : ZMod 5, i ≠ 0 → (j = i ∨ j = i + 1) → j ≠ 4 →
+private theorem rowsB : ∀ i j : ZMod 5, i ≠ 0 → (j = i ∨ j = i + 1) → j ≠ 4 →
     (i = 1 ∧ j = 1) ∨ (i = 1 ∧ j = 2) ∨ (i = 2 ∧ j = 2) ∨ (i = 2 ∧ j = 3) ∨ (i = 3 ∧ j = 3) ∨
       (i = 4 ∧ j = 0) := by decide
 
@@ -229,7 +229,7 @@ def Row (b d1 d2 : ℝ³) (σ : ℝ) (p q e bs : ℝ³) : Prop :=
     LexPos3 (σ * s * det3 e bs b) (σ * s * det3 e bs d1) (σ * s * det3 e bs d2)
 
 /-- Base edge `40`, corner `2` (Astra A75 2a). -/
-theorem asmA {F : S0xFac 9 s0x_S24 x} (b d1 d2 : ℝ³) (σ : ℝ)
+private theorem asmA {F : S0xFac 9 s0x_S24 x} (b d1 d2 : ℝ³) (σ : ℝ)
     (hfac : ∀ t : Fin 9, LexPos3 (if patW t then ⟪F.N t, b⟫ else -⟪F.N t, b⟫)
       (if patW t then ⟪F.N t, d1⟫ else -⟪F.N t, d1⟫) (if patW t then ⟪F.N t, d2⟫ else -⟪F.N t, d2⟫))
     (r01 : Row b d1 d2 σ (x 3) (x 2) (x 3 - x 2) (x 0 - x 4))
@@ -251,7 +251,7 @@ theorem asmA {F : S0xFac 9 s0x_S24 x} (b d1 d2 : ℝ³) (σ : ℝ)
   · exact r44
 
 /-- Base edge `23`, corner `0` (Astra A75 2b). -/
-theorem asmB {F : S0xFac 9 s0x_S24 x} (b d1 d2 : ℝ³) (σ : ℝ)
+private theorem asmB {F : S0xFac 9 s0x_S24 x} (b d1 d2 : ℝ³) (σ : ℝ)
     (hfac : ∀ t : Fin 9, LexPos3 (if patW t then ⟪F.N t, b⟫ else -⟪F.N t, b⟫)
       (if patW t then ⟪F.N t, d1⟫ else -⟪F.N t, d1⟫) (if patW t then ⟪F.N t, d2⟫ else -⟪F.N t, d2⟫))
     (r11 : Row b d1 d2 σ (x 3) (x 0) (x 6 - x 3) (x 3 - x 2))
@@ -274,10 +274,10 @@ theorem asmB {F : S0xFac 9 s0x_S24 x} (b d1 d2 : ℝ³) (σ : ℝ)
 
 /-! ## edge coordinates -/
 
-theorem pp1 {T c : ℝ} (hT : T ≠ 0) (hc : 0 < c) : 0 < T * (c * T) := by
+private theorem pp1 {T c : ℝ} (hT : T ≠ 0) (hc : 0 < c) : 0 < T * (c * T) := by
   nlinarith [mul_pos hc (mul_self_pos.2 hT)]
 
-theorem edgeEq {F : S0xFac 9 s0x_S24 x} (W : Wall x F) {u v g : ℝ}
+private theorem edgeEq {F : S0xFac 9 s0x_S24 x} (W : Wall x F) {u v g : ℝ}
     (hw : x 4 - x 2 = u • (x 6 - x 2) + v • (x 0 - x 2) + g • Tie236.Vv x) :
     x 3 - x 2 = WallEdges.lam x • (x 6 - x 2) + (0 : ℝ) • (x 0 - x 2) + (-1 : ℝ) • Tie236.Vv x ∧
     x 6 - x 3 = (1 - WallEdges.lam x) • (x 6 - x 2) + (0 : ℝ) • (x 0 - x 2) + (1 : ℝ) • Tie236.Vv x ∧
@@ -295,7 +295,7 @@ theorem edgeEq {F : S0xFac 9 s0x_S24 x} (W : Wall x F) {u v g : ℝ}
   · have : x 2 - x 0 = -(x 0 - x 2) := by abel
     rw [this]; module
 
-theorem viewEq (x : Fin 7 → ℝ³) :
+private theorem viewEq (x : Fin 7 → ℝ³) :
     Tie236.Vv x = (0 : ℝ) • (x 6 - x 2) + (0 : ℝ) • (x 0 - x 2) + (1 : ℝ) • Tie236.Vv x ∧
     -(x 0 - x 2) = (0 : ℝ) • (x 6 - x 2) + (-1 : ℝ) • (x 0 - x 2) + (0 : ℝ) • Tie236.Vv x := by
   constructor <;> module
@@ -350,7 +350,7 @@ theorem wall_deltaPos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : A54.N2Hyp x F s 
 
 /-! ## A75 2b -/
 
-theorem wall_delta0_split {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : A54.N2Hyp x F s t)
+private theorem wall_delta0_split {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : A54.N2Hyp x F s t)
     (hd : ⟪x 0, Tie236.Vv x⟫ = ⟪x 2, Tie236.Vv x⟫)
     (hχ : ⟪x 0 - x 2, x 0 - x 2⟫ < WallEdges.chi x) (n4p : 0 < ⟪F.N 4, Tie236.Vv x⟫) :
     Gen.SplitAny F := by
@@ -418,7 +418,7 @@ theorem wall_delta0_split {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : A54.N2Hyp x 
     rw [f4]; linarith [pp1 hT l0]
 
 /-- The four-rim `2-3-6-0` when `n4(V) = 0` (Astra A75 2b). -/
-theorem wall_delta0_lex {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : A54.N2Hyp x F s t)
+private theorem wall_delta0_lex {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : A54.N2Hyp x F s t)
     (hd : ⟪x 0, Tie236.Vv x⟫ = ⟪x 2, Tie236.Vv x⟫)
     (hχ : ⟪x 0 - x 2, x 0 - x 2⟫ < WallEdges.chi x) (n40 : ⟪F.N 4, Tie236.Vv x⟫ = 0) :
     Gen.LexAny F := by

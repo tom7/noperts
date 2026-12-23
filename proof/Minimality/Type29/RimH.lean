@@ -24,7 +24,7 @@ namespace Minimality.H29.RimH
 open Minimality.H29.Edge34 Minimality.H29.RimE
 
 /-- The joint failure contradicts `0 < |x2 - x1|²`. -/
-theorem joint {a b c e h k s t p0 p3 p4 p5 : ℝ} (hh : 0 < h) (hk0 : 0 < k) (hZ : 0 < k * a - h * c) (hH : 0 < k * b + h * e) (ht : 0 < t)
+private theorem joint {a b c e h k s t p0 p3 p4 p5 : ℝ} (hh : 0 < h) (hk0 : 0 < k) (hZ : 0 < k * a - h * c) (hH : 0 < k * b + h * e) (ht : 0 < t)
     (hm : s < 1 → (1 - s) * (k * b + h * e - k) ≤ t * (k * a - h * c)) (q4 : p4 ≤ 0) (q0 : p0 ≤ 0) (q05 : p0 ≤ p5) (q46 : p4 < s * p4 + t * p5)
     (e0 : p0 = -a * p4 + b * p5 + h * p3) (vv : 0 < -c * p4 + -e * p5 + k * p3) : False := by
   subst e0

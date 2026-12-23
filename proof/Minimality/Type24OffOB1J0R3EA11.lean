@@ -27,7 +27,7 @@ local macro "ips " I:term : tactic => `(tactic| simp only [JIp.ip0A $I, JIp.ip0B
   JIp.ip5A $I, JIp.ip5B $I, JIp.ip5C $I, JIp.ip6A $I, JIp.ip6B $I, JIp.ip6C $I])
 
 /-- clause at s = t = 1 -/
-theorem j0r3_ea11_cl (F : S0xFac 9 s0x_S24 x) (I : JIp x 1 1) (hB : 0 < vmB x) :
+private theorem j0r3_ea11_cl (F : S0xFac 9 s0x_S24 x) (I : JIp x 1 1) (hB : 0 < vmB x) :
     LexLt3 (lexZ F eaL (![0, 0, 0] : Fin 3 → ℝ³) 0) (lexZ F eaL (![0, 0, 0] : Fin 3 → ℝ³) 5) ∨
     LexLt3 (lexZ F eaL (![0, 0, 0] : Fin 3 → ℝ³) 2) (lexZ F eaL (![0, 0, 0] : Fin 3 → ℝ³) 5) := by
   left
@@ -38,7 +38,7 @@ theorem j0r3_ea11_cl (F : S0xFac 9 s0x_S24 x) (I : JIp x 1 1) (hB : 0 < vmB x) :
   exact hB
 
 /-- facet 6 at level 1 (second level) -/
-theorem j0r3_ea11_f6 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
+private theorem j0r3_ea11_f6 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hs : s = 1) (ht : t = 1) (hga : 0 < vmGa x) (hbe : 1 < vmBe x) :
     LexPos3 (-⟪F.N 6, x 0 - x 4⟫) (-⟪F.N 6, x 6 - x 4⟫) (-⟪F.N 6, x 3 - x 4⟫) := by

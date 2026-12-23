@@ -25,7 +25,7 @@ open Finset Filter Topology
 open scoped RealInnerProductSpace
 
 /-- A window whose ends descend into it contains a strict local minimum. -/
-theorem exists_localMin_window {k : ℕ} (z : ZMod k → ℝ) (hz : Function.Injective z)
+private theorem exists_localMin_window {k : ℕ} (z : ZMod k → ℝ) (hz : Function.Injective z)
     (B : ZMod k) (L : ℕ) (hL : L < k) (h2 : 2 ≤ L)
     (h0 : z (B + (1 : ℕ)) < z B) (h1 : z (B + (L - 1 : ℕ)) < z (B + L)) :
     ∃ p : ℕ, 0 < p ∧ p < L ∧ z (B + p) < z (B + p - 1) ∧ z (B + p) < z (B + p + 1) := by
@@ -42,7 +42,7 @@ theorem exists_localMin_window {k : ℕ} (z : ZMod k → ℝ) (hz : Function.Inj
 
 /-- At most one local minimum forces at most one local maximum: between two
 local maxima (either way round the cycle) there is a local minimum. -/
-theorem localMax_unique_of_localMin_unique {k : ℕ} [NeZero k] (z : ZMod k → ℝ)
+private theorem localMax_unique_of_localMin_unique {k : ℕ} [NeZero k] (z : ZMod k → ℝ)
     (hz : Function.Injective z)
     (hmin : ∀ a b : ZMod k, z a < z (a - 1) → z a < z (a + 1) →
       z b < z (b - 1) → z b < z (b + 1) → a = b)
@@ -109,7 +109,7 @@ A plane through a vertex `b` (depth `zb`) and points at oblique coordinates
 or (Q4) of the argument with denominators cleared. -/
 
 /-- Both coefficients negative: the point is below `zb`. -/
-theorem plane_below {T1 T2 S U zb x y c : ℝ} (hT1 : 0 < T1) (hT2 : 0 < T2) (hS : 0 < S)
+private theorem plane_below {T1 T2 S U zb x y c : ℝ} (hT1 : 0 < T1) (hT2 : 0 < T2) (hS : 0 < S)
     (hU : 0 < U) (hpl : T1 * T2 * (c - zb) = S * T2 * (x - zb) + U * T1 * (y - zb))
     (hx : x < zb) (hy : y < zb) : c < zb := by
   have h1 : S * T2 * (x - zb) < 0 := mul_neg_of_pos_of_neg (mul_pos hS hT2) (by linarith only [hx])
@@ -121,7 +121,7 @@ theorem plane_below {T1 T2 S U zb x y c : ℝ} (hT1 : 0 < T1) (hT2 : 0 < T2) (hS
 /-- The far chord: if the point lies beyond the chord between the two points
 (`S/T1 + U/T2 > 1`) and both coefficients are negative, it is below one of
 them. -/
-theorem plane_far {T1 T2 S U zb x y c : ℝ} (hT1 : 0 < T1) (hT2 : 0 < T2) (hS : 0 < S)
+private theorem plane_far {T1 T2 S U zb x y c : ℝ} (hT1 : 0 < T1) (hT2 : 0 < T2) (hS : 0 < S)
     (hU : 0 < U) (hpl : T1 * T2 * (c - zb) = S * T2 * (x - zb) + U * T1 * (y - zb))
     (hch : T1 * T2 < S * T2 + U * T1) (hx : x < zb) (hy : y < zb) (hcx : x < c) (hcy : y < c) :
     False := by
@@ -139,7 +139,7 @@ theorem plane_far {T1 T2 S U zb x y c : ℝ} (hT1 : 0 < T1) (hT2 : 0 < T2) (hS :
 `(T1, 0)` with `T0 < T1` on a strictly convex lower chain `b, x, w`, and the
 point `c` beyond the chord from `w` to `y`. Then `c` is not above both `w`
 and `y`. -/
-theorem plane_mixed {T0 T1 T5 S U zb x y w c : ℝ} (hT0 : 0 < T0) (hT5 : 0 < T5) (hS : 0 < S)
+private theorem plane_mixed {T0 T1 T5 S U zb x y w c : ℝ} (hT0 : 0 < T0) (hT5 : 0 < T5) (hS : 0 < S)
     (hU : 0 < U) (hT01 : T0 < T1)
     (hpl : T0 * T5 * (c - zb) = S * T5 * (x - zb) + U * T0 * (y - zb))
     (hconv : (x - zb) * (T1 - T0) < (w - x) * T0)
@@ -371,7 +371,7 @@ theorem cycles02_A1B6 {z0 z1 z2 z3 z4 z5 z6 t0 t1 t5 t6 s2 u2 : ℝ} (h34 : z3 <
 
 set_option linter.unreachableTactic false in
 set_option linter.unusedTactic false in
-theorem cycles02_A0B6 {z0 z1 z2 z3 z4 z5 z6 t0 t1 t5 t6 s2 u2 : ℝ} (h34 : z3 < z4)
+private theorem cycles02_A0B6 {z0 z1 z2 z3 z4 z5 z6 t0 t1 t5 t6 s2 u2 : ℝ} (h34 : z3 < z4)
     (ht0 : 0 < t0) (ht1 : 0 < t1) (ht5 : 0 < t5) (ht6 : 0 < t6) (hs2 : 0 < s2) (hu2 : 0 < u2)
     (hQ3 : t0 * t5 * (z2 - z3) = s2 * t5 * (z0 - z3) + u2 * t0 * (z5 - z3))
     (hQ4 : t1 * t6 * (z2 - z4) = s2 * t6 * (z1 - z4) + u2 * t1 * (z6 - z4))
@@ -433,7 +433,7 @@ theorem cycles02_A0B6 {z0 z1 z2 z3 z4 z5 z6 t0 t1 t5 t6 s2 u2 : ℝ} (h34 : z3 <
 
 set_option linter.unreachableTactic false in
 set_option linter.unusedTactic false in
-theorem cycles02_A1B5 {z0 z1 z2 z3 z4 z5 z6 t0 t1 t5 t6 s2 u2 : ℝ} (h34 : z3 < z4)
+private theorem cycles02_A1B5 {z0 z1 z2 z3 z4 z5 z6 t0 t1 t5 t6 s2 u2 : ℝ} (h34 : z3 < z4)
     (ht0 : 0 < t0) (ht1 : 0 < t1) (ht5 : 0 < t5) (ht6 : 0 < t6) (hs2 : 0 < s2) (hu2 : 0 < u2)
     (hQ3 : t0 * t5 * (z2 - z3) = s2 * t5 * (z0 - z3) + u2 * t0 * (z5 - z3))
     (hQ4 : t1 * t6 * (z2 - z4) = s2 * t6 * (z1 - z4) + u2 * t1 * (z6 - z4))
@@ -493,7 +493,7 @@ theorem cycles02_A1B5 {z0 z1 z2 z3 z4 z5 z6 t0 t1 t5 t6 s2 u2 : ℝ} (h34 : z3 <
 
 set_option linter.unreachableTactic false in
 set_option linter.unusedTactic false in
-theorem cycles02_A0B5 {z0 z1 z2 z3 z4 z5 z6 t0 t1 t5 t6 s2 u2 : ℝ} (h34 : z3 < z4)
+private theorem cycles02_A0B5 {z0 z1 z2 z3 z4 z5 z6 t0 t1 t5 t6 s2 u2 : ℝ} (h34 : z3 < z4)
     (ht0 : 0 < t0) (ht1 : 0 < t1) (ht5 : 0 < t5) (ht6 : 0 < t6) (hs2 : 0 < s2) (hu2 : 0 < u2)
     (hQ3 : t0 * t5 * (z2 - z3) = s2 * t5 * (z0 - z3) + u2 * t0 * (z5 - z3))
     (hQ4 : t1 * t6 * (z2 - z4) = s2 * t6 * (z1 - z4) + u2 * t1 * (z6 - z4))
@@ -626,7 +626,7 @@ theorem tiltOK_side2_on {bp bq zp zq by' zy α β : ℝ}
 
 /-- The far edge from `A = (tA, 0)` to `2 = (s2, u2)`, beyond the chord to
 `B = (0, tB)`. -/
-theorem tiltOK_farA {tA tB s2 u2 zp zq ay by' zy α β : ℝ} (hA : 0 < tA)
+private theorem tiltOK_farA {tA tB s2 u2 zp zq ay by' zy α β : ℝ} (hA : 0 < tA)
     (hu2 : 0 < u2) (hch : tA * tB < s2 * tB + u2 * tA)
     (hy : (by' = 0 ∧ ay < tA) ∨ (ay = 0 ∧ 0 ≤ by' ∧ by' ≤ tB)) :
     TiltOK tA 0 zp s2 u2 zq ay by' zy α β := by
@@ -639,7 +639,7 @@ theorem tiltOK_farA {tA tB s2 u2 zp zq ay by' zy α β : ℝ} (hA : 0 < tA)
     · linarith only [mul_nonneg (sub_nonneg.mpr h2) (sub_pos.mpr hs).le, hch]
 
 /-- The far edge from `2 = (s2, u2)` to `B = (0, tB)`. -/
-theorem tiltOK_farB {tA tB s2 u2 zp zq ay by' zy α β : ℝ} (hB : 0 < tB)
+private theorem tiltOK_farB {tA tB s2 u2 zp zq ay by' zy α β : ℝ} (hB : 0 < tB)
     (hs2 : 0 < s2) (hch : tA * tB < s2 * tB + u2 * tA)
     (hy : (ay = 0 ∧ by' < tB) ∨ (by' = 0 ∧ 0 ≤ ay ∧ ay ≤ tA)) :
     TiltOK s2 u2 zp 0 tB zq ay by' zy α β := by
@@ -683,7 +683,7 @@ theorem isCyclicUnimodal_of_localMax_unique {k : ℕ} [NeZero k] (hk : 2 ≤ k) 
   simpa only [neg_lt_neg_iff] using hmin
 
 /-- Unimodal limit depths stay unimodal under small tilts. -/
-theorem eventually_unimodal_tilt {k : ℕ} [NeZero k] (x : ZMod k → ℝ³) (u₀ v : ℝ³)
+private theorem eventually_unimodal_tilt {k : ℕ} [NeZero k] (x : ZMod k → ℝ³) (u₀ v : ℝ³)
     (hu : IsCyclicUnimodal fun i => ⟪x i, u₀⟫) :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ), IsCyclicUnimodal fun i => ⟪x i, u₀ + ε • v⟫ := by
   have hc : Continuous fun ε : ℝ => fun i => ⟪x i, u₀ + ε • v⟫ := by fun_prop
@@ -712,7 +712,7 @@ kinds above. -/
 set_option maxHeartbeats 4000000 in
 set_option linter.unreachableTactic false in
 set_option linter.unusedTactic false in
-theorem rupert02_W_A1B6 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
+private theorem rupert02_W_A1B6 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
     {t0 t1 t5 t6 s2 u2 z0 z1 z2 z3 z4 z5 z6 : ℝ} (ht0 : 0 < t0) (ht1 : 0 < t1) (ht5 : 0 < t5)
     (ht6 : 0 < t6) (hs2 : 0 < s2) (hu2 : 0 < u2)
     (hQ1 : ConvQuad 0 z3 t0 z0 t1 z1 0 z4) (hQ2 : ConvQuad 0 z3 t5 z5 t6 z6 0 z4)
@@ -783,7 +783,7 @@ theorem rupert02_W_A1B6 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
 set_option maxHeartbeats 4000000 in
 set_option linter.unreachableTactic false in
 set_option linter.unusedTactic false in
-theorem rupert02_W_A0B6 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
+private theorem rupert02_W_A0B6 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
     {t0 t1 t5 t6 s2 u2 z0 z1 z2 z3 z4 z5 z6 : ℝ} (ht0 : 0 < t0) (ht1 : 0 < t1) (ht5 : 0 < t5)
     (ht6 : 0 < t6) (hs2 : 0 < s2) (hu2 : 0 < u2)
     (hQ1 : ConvQuad 0 z3 t0 z0 t1 z1 0 z4) (hQ2 : ConvQuad 0 z3 t5 z5 t6 z6 0 z4)
@@ -855,7 +855,7 @@ theorem rupert02_W_A0B6 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
 set_option maxHeartbeats 4000000 in
 set_option linter.unreachableTactic false in
 set_option linter.unusedTactic false in
-theorem rupert02_W_A1B5 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
+private theorem rupert02_W_A1B5 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
     {t0 t1 t5 t6 s2 u2 z0 z1 z2 z3 z4 z5 z6 : ℝ} (ht0 : 0 < t0) (ht1 : 0 < t1) (ht5 : 0 < t5)
     (ht6 : 0 < t6) (hs2 : 0 < s2) (hu2 : 0 < u2)
     (hQ1 : ConvQuad 0 z3 t0 z0 t1 z1 0 z4) (hQ2 : ConvQuad 0 z3 t5 z5 t6 z6 0 z4)
@@ -927,7 +927,7 @@ theorem rupert02_W_A1B5 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
 set_option maxHeartbeats 4000000 in
 set_option linter.unreachableTactic false in
 set_option linter.unusedTactic false in
-theorem rupert02_W_A0B5 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
+private theorem rupert02_W_A0B5 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
     {t0 t1 t5 t6 s2 u2 z0 z1 z2 z3 z4 z5 z6 : ℝ} (ht0 : 0 < t0) (ht1 : 0 < t1) (ht5 : 0 < t5)
     (ht6 : 0 < t6) (hs2 : 0 < s2) (hu2 : 0 < u2)
     (hQ1 : ConvQuad 0 z3 t0 z0 t1 z1 0 z4) (hQ2 : ConvQuad 0 z3 t5 z5 t6 z6 0 z4)
@@ -1000,7 +1000,7 @@ theorem rupert02_W_A0B5 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
 set_option maxHeartbeats 4000000 in
 set_option linter.unreachableTactic false in
 set_option linter.unusedTactic false in
-theorem rupert02_M_A1B6 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
+private theorem rupert02_M_A1B6 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
     {t0 t1 t5 t6 s2 u2 z0 z1 z2 z3 z4 z5 z6 : ℝ} (ht0 : 0 < t0) (ht1 : 0 < t1) (ht5 : 0 < t5)
     (ht6 : 0 < t6) (hs2 : 0 < s2) (hu2 : 0 < u2)
     (hQ1 : ConvQuad 0 z3 t0 z0 t1 z1 0 z4) (hQ2 : ConvQuad 0 z3 t5 z5 t6 z6 0 z4)
@@ -1073,7 +1073,7 @@ theorem rupert02_M_A1B6 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
 set_option maxHeartbeats 4000000 in
 set_option linter.unreachableTactic false in
 set_option linter.unusedTactic false in
-theorem rupert02_M_A0B6 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
+private theorem rupert02_M_A0B6 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
     {t0 t1 t5 t6 s2 u2 z0 z1 z2 z3 z4 z5 z6 : ℝ} (ht0 : 0 < t0) (ht1 : 0 < t1) (ht5 : 0 < t5)
     (ht6 : 0 < t6) (hs2 : 0 < s2) (hu2 : 0 < u2)
     (hQ1 : ConvQuad 0 z3 t0 z0 t1 z1 0 z4) (hQ2 : ConvQuad 0 z3 t5 z5 t6 z6 0 z4)
@@ -1145,7 +1145,7 @@ theorem rupert02_M_A0B6 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
 set_option maxHeartbeats 4000000 in
 set_option linter.unreachableTactic false in
 set_option linter.unusedTactic false in
-theorem rupert02_M_A1B5 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
+private theorem rupert02_M_A1B5 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
     {t0 t1 t5 t6 s2 u2 z0 z1 z2 z3 z4 z5 z6 : ℝ} (ht0 : 0 < t0) (ht1 : 0 < t1) (ht5 : 0 < t5)
     (ht6 : 0 < t6) (hs2 : 0 < s2) (hu2 : 0 < u2)
     (hQ1 : ConvQuad 0 z3 t0 z0 t1 z1 0 z4) (hQ2 : ConvQuad 0 z3 t5 z5 t6 z6 0 z4)
@@ -1217,7 +1217,7 @@ theorem rupert02_M_A1B5 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
 set_option maxHeartbeats 4000000 in
 set_option linter.unreachableTactic false in
 set_option linter.unusedTactic false in
-theorem rupert02_M_A0B5 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
+private theorem rupert02_M_A0B5 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
     {t0 t1 t5 t6 s2 u2 z0 z1 z2 z3 z4 z5 z6 : ℝ} (ht0 : 0 < t0) (ht1 : 0 < t1) (ht5 : 0 < t5)
     (ht6 : 0 < t6) (hs2 : 0 < s2) (hu2 : 0 < u2)
     (hQ1 : ConvQuad 0 z3 t0 z0 t1 z1 0 z4) (hQ2 : ConvQuad 0 z3 t5 z5 t6 z6 0 z4)
@@ -1362,7 +1362,7 @@ theorem isRupert_type02_frame (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
 
 An affine function in oblique coordinates is `K + α a + β b + γ z`. -/
 
-theorem affine_obl (f : ℝ³ →ᵃ[ℝ] ℝ) (O r1 r2 : ℝ²) :
+private theorem affine_obl (f : ℝ³ →ᵃ[ℝ] ℝ) (O r1 r2 : ℝ²) :
     ∃ K α β γ : ℝ, ∀ a b z : ℝ, f (oblPt O r1 r2 a b z) = K + α * a + β * b + γ * z := by
   set N : ℝ³ := (InnerProductSpace.toDual ℝ ℝ³).symm (LinearMap.toContinuousLinearMap f.linear)
     with hN
@@ -1413,12 +1413,12 @@ theorem sheets_on_chord {μ ν tA tB ZA ZB Z2 Z3 Z4 K3 α3 β3 γ3 K4 α4 β4 γ
   linarith only [g3, g4]
 
 /-- Sign bookkeeping: `a < 0`, `a b < 0` give `b > 0`. -/
-theorem pos_of_neg_mul {a b : ℝ} (ha : a < 0) (h : a * b < 0) : 0 < b := by
+private theorem pos_of_neg_mul {a b : ℝ} (ha : a < 0) (h : a * b < 0) : 0 < b := by
   by_contra hb; push Not at hb
   have := mul_nonneg_of_nonpos_of_nonpos ha.le hb; linarith only [h, this]
 
 /-- `0 < a`, `a b < 0` give `b < 0`. -/
-theorem neg_of_pos_mul {a b : ℝ} (ha : 0 < a) (h : a * b < 0) : b < 0 := by
+private theorem neg_of_pos_mul {a b : ℝ} (ha : 0 < a) (h : a * b < 0) : b < 0 := by
   by_contra hb; push Not at hb
   have := mul_nonneg ha.le hb; linarith only [h, this]
 
@@ -1599,7 +1599,7 @@ theorem isRupert_type02_obl (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
     (Ne.symm hG1') (Ne.symm hG2') hch hZ
 
 /-- Seven points as a literal set. -/
-theorem univ_image_fin7 {α : Type*} [DecidableEq α] (y : Fin 7 → α) :
+private theorem univ_image_fin7 {α : Type*} [DecidableEq α] (y : Fin 7 → α) :
     Finset.univ.image y = {y 0, y 1, y 2, y 3, y 4, y 5, y 6} := by
   ext p
   simp only [Finset.mem_image, Finset.mem_univ, true_and, Finset.mem_insert, Finset.mem_singleton]

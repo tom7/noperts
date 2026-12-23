@@ -28,7 +28,7 @@ open Finset
 theorem inner_liftH (n : ℝ²) (x : ℝ³) : ⟪liftH n, x⟫ = ⟪n, proj_xy x⟫ := by
   simp [liftH, proj_xy, PiLp.inner_apply, Fin.sum_univ_three, Fin.sum_univ_two]
 
-theorem proj_liftH (n : ℝ²) : proj_xy (liftH n) = n := by
+private theorem proj_liftH (n : ℝ²) : proj_xy (liftH n) = n := by
   ext i; fin_cases i <;> simp [liftH, proj_xy]
 
 /-- A solid has a shadow with nonempty interior at every rotation. -/

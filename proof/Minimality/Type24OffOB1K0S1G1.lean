@@ -45,7 +45,7 @@ def G1RegQ (p q r A B C : ℝ) : Prop :=
 
 /-- The three regions cover everything (`G1RegQ` is the complement of the other two; the content is that `G1RegQ` is exactly
 `C (s - d) < max (2 A d, B (s + d))` up to the order of `A, B`). -/
-theorem k0s1g1_Q_iff (p q r A B C : ℝ) :
+private theorem k0s1g1_Q_iff (p q r A B C : ℝ) :
     G1RegQ p q r A B C ↔
       ((A < B ∧ C * ((r - q) - (1 - p)) < 2 * A * (1 - p)) ∨
        (B < A ∧ C * ((r - q) - (1 - p)) < B * ((r - q) + (1 - p))) ∨
@@ -68,9 +68,9 @@ theorem k0s1g1_Q_iff (p q r A B C : ℝ) :
 
 /-! Frame helpers for the `g = 1` cells. -/
 
-theorem g1_div (a b : ℝ) (hb : 0 < b) : ∃ l : ℝ, l * b = a := ⟨a / b, div_mul_cancel₀ a hb.ne'⟩
+private theorem g1_div (a b : ℝ) (hb : 0 < b) : ∃ l : ℝ, l * b = a := ⟨a / b, div_mul_cancel₀ a hb.ne'⟩
 
-theorem g1_kappa (e a s8 s : ℝ) (he : 0 < e) (ha : 0 < a) (h8 : 0 < s8) (hs : 0 < s) :
+private theorem g1_kappa (e a s8 s : ℝ) (he : 0 < e) (ha : 0 < a) (h8 : 0 < s8) (hs : 0 < s) :
     ∃ κ : ℝ, 0 < κ ∧ κ < e ∧ a * κ < s8 ∧ a * κ < s := by
   have hW : 0 < 1 / e + a / s8 + a / s := by positivity
   have h1 : e * (1 / e) = 1 := by field_simp
@@ -95,19 +95,19 @@ def g1cK : ZMod 5 → Fin 7 := ![0, 1, 6, 3, 5]
 def g1PatH : Fin 9 → Bool := fun t => decide (t = 0 ∨ t = 2 ∨ t = 3 ∨ t = 6)
 def g1PatK : Fin 9 → Bool := fun t => decide (t = 0 ∨ t = 2 ∨ t = 5 ∨ t = 6 ∨ t = 7)
 
-theorem g1_zm5 : ∀ i : ZMod 5, i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 := by decide
-theorem g1_fin7 : ∀ v : Fin 7, v = 0 ∨ v = 1 ∨ v = 2 ∨ v = 3 ∨ v = 4 ∨ v = 5 ∨ v = 6 := by decide
-theorem g1_fin9 : ∀ t : Fin 9, t = 0 ∨ t = 1 ∨ t = 2 ∨ t = 3 ∨ t = 4 ∨ t = 5 ∨ t = 6 ∨ t = 7 ∨ t = 8 := by
+private theorem g1_zm5 : ∀ i : ZMod 5, i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 := by decide
+private theorem g1_fin7 : ∀ v : Fin 7, v = 0 ∨ v = 1 ∨ v = 2 ∨ v = 3 ∨ v = 4 ∨ v = 5 ∨ v = 6 := by decide
+private theorem g1_fin9 : ∀ t : Fin 9, t = 0 ∨ t = 1 ∨ t = 2 ∨ t = 3 ∨ t = 4 ∨ t = 5 ∨ t = 6 ∨ t = 7 ∨ t = 8 := by
   decide
-theorem g1_s1 : (1 : ZMod 5) + 1 = 2 := rfl
-theorem g1_s2 : (2 : ZMod 5) + 1 = 3 := rfl
-theorem g1_s3 : (3 : ZMod 5) + 1 = 4 := rfl
-theorem g1_s4 : (4 : ZMod 5) + 1 = 0 := rfl
+private theorem g1_s1 : (1 : ZMod 5) + 1 = 2 := rfl
+private theorem g1_s2 : (2 : ZMod 5) + 1 = 3 := rfl
+private theorem g1_s3 : (3 : ZMod 5) + 1 = 4 := rfl
+private theorem g1_s4 : (4 : ZMod 5) + 1 = 0 := rfl
 
 /-- Sign pattern of a facet value. -/
 abbrev G1Sg (b : Bool) (E : ℝ) : Prop := (b = true → 0 < E) ∧ (b = false → E < 0)
 
-theorem g1_sg {b : Bool} {k E v : ℝ} (hk : 0 < k) (hv : v = k * E) (h : G1Sg b E) :
+private theorem g1_sg {b : Bool} {k E v : ℝ} (hk : 0 < k) (hv : v = k * E) (h : G1Sg b E) :
     (b = true → 0 < v) ∧ (b = false → v < 0) :=
   ⟨fun hb => hv ▸ mul_pos hk (h.1 hb), fun hb => hv ▸ mul_neg_of_pos_of_neg hk (h.2 hb)⟩
 
@@ -124,7 +124,7 @@ def G1Rows (A B C p q r : ℝ) (c : ZMod 5 → Fin 7) (u0 u1 u2 : ℝ) (a cc : Z
           ((g1V0 p (c (a + 1)) - g1V0 p (c a)) * u1 - (g1V1 q (c (a + 1)) - g1V1 q (c a)) * u0)))
 
 /-- The generic `g = 1` cell: a cycle, a pattern, a view, rows and facet signs give an open-cell split. -/
-theorem g1_core (F : S0xFac 9 s0x_S24 x)
+private theorem g1_core (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
     (hdec : x 3 - x 0 = (1 : ℝ) • (x 4 - x 0) + (1 : ℝ) • (x 5 - x 0))
@@ -197,7 +197,7 @@ theorem g1_core (F : S0xFac 9 s0x_S24 x)
 
 /-! Vertex 1. -/
 
-theorem g1_x1_aux (F : S0xFac 9 s0x_S24 x)
+private theorem g1_x1_aux (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
     (hdec : x 3 - x 0 = (1 : ℝ) • (x 4 - x 0) + (1 : ℝ) • (x 5 - x 0))
@@ -322,7 +322,7 @@ theorem g1_x1_aux (F : S0xFac 9 s0x_S24 x)
     rw [f5 u0 u1 u2]
     linear_combination (-u0 + u1) * hlb + (-u2) * hla
 
-theorem k0s1g1_x1 (F : S0xFac 9 s0x_S24 x)
+private theorem k0s1g1_x1 (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
     (hdec : x 3 - x 0 = (1 : ℝ) • (x 4 - x 0) + (1 : ℝ) • (x 5 - x 0))
@@ -339,7 +339,7 @@ theorem k0s1g1_x1 (F : S0xFac 9 s0x_S24 x)
 
 /-! Windows. -/
 
-theorem g1H_window (A B C p q r : ℝ) (hA : 0 < A) (hB : 0 < B) (hC : 0 < C) (hq : 0 < q)
+private theorem g1H_window (A B C p q r : ℝ) (hA : 0 < A) (hB : 0 < B) (hC : 0 < C) (hq : 0 < q)
     (hr : r ≤ 1) (hp1 : 1 - (r - q) < p) (hp2 : p < 1) (hAB : A ≤ B)
     (hreg : 2 * A * (1 - p) ≤ C * ((r - q) - (1 - p))) :
     ∃ T ε : ℝ, 0 < ε ∧ 0 < T ∧ 1 - ε < T ∧ (1 - p) * (1 + ε) < (r - q) * T ∧
@@ -377,7 +377,7 @@ theorem g1H_window (A B C p q r : ℝ) (hA : 0 < A) (hB : 0 < B) (hC : 0 < C) (h
   · rw [hCe]; nlinarith [mul_pos (sub_pos.2 hp2) (mul_pos hA hκ)]
   · rw [hCe]; nlinarith [mul_pos hA hκ]
 
-theorem g1K_window (A B C p q r : ℝ) (hB : 0 < B) (hC : 0 < C) (hq : 0 < q)
+private theorem g1K_window (A B C p q r : ℝ) (hB : 0 < B) (hC : 0 < C) (hq : 0 < q)
     (hqr : q < r) (hr : r ≤ 1) (hp1 : 1 - (r - q) < p) (hp2 : p < 1) (hBA : B ≤ A)
     (hreg : B * ((r - q) + (1 - p)) ≤ C * ((r - q) - (1 - p))) :
     ∃ T ε : ℝ, 0 < ε ∧ 1 < T ∧ 0 < (r - q) * T - (1 - p) + (1 - p) * ε ∧ q * (T + ε) < p + r - 1 ∧
@@ -433,7 +433,7 @@ theorem g1K_window (A B C p q r : ℝ) (hB : 0 < B) (hC : 0 < C) (hq : 0 < q)
 
 /-! Rows. -/
 
-theorem g1H_rows (A B C p q r T ε : ℝ) (hB : 0 < B)
+private theorem g1H_rows (A B C p q r T ε : ℝ) (hB : 0 < B)
     (pW0 : 0 < (r - q) * T - (1 - p) * (1 + ε)) (pD0 : 0 < B - A * T)
     (pD1 : 0 < (1 - q) * B + r * (C * ε) - p * A * T) (pD2 : 0 < A * T - C * ε)
     (pR2 : 0 < (1 - q) * (T + ε) + p - r) (pR3 : 0 < (1 - r) * T + (1 - p) * ε)
@@ -449,7 +449,7 @@ theorem g1H_rows (A B C p q r T ε : ℝ) (hB : 0 < B)
        nlinarith [mul_pos pD0 pW0, mul_pos pD1 pW0, mul_pos pD2 pR2, mul_pos hB pR3, mul_pos hB pR4,
          mul_pos pD0 pR4])
 
-theorem g1K_rows (A B C p q r T ε : ℝ)
+private theorem g1K_rows (A B C p q r T ε : ℝ)
     (pW1 : 0 < (p + r - 1) - q * (T + ε)) (pD0 : 0 < A * T - B)
     (pD1 : 0 < p * A * T - (1 - q) * B + r * (C * ε)) (pD2 : 0 < B - C * ε) (pD4 : 0 < A * T)
     (pR2 : 0 < (1 - r - q) * T + p * (1 + ε)) (pR3 : 0 < q * ε + (1 - r))
@@ -467,7 +467,7 @@ theorem g1K_rows (A B C p q r T ε : ℝ)
 
 /-! The cells. -/
 
-theorem k0s1g1_H_cell (F : S0xFac 9 s0x_S24 x)
+private theorem k0s1g1_H_cell (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
     (hdec : x 3 - x 0 = (1 : ℝ) • (x 4 - x 0) + (1 : ℝ) • (x 5 - x 0))
@@ -500,7 +500,7 @@ theorem k0s1g1_H_cell (F : S0xFac 9 s0x_S24 x)
     ⟨fun h => absurd h (by decide), fun _ => by linarith⟩
     ⟨fun h => absurd h (by decide), fun _ => by linarith⟩
 
-theorem k0s1g1_K_cell (F : S0xFac 9 s0x_S24 x)
+private theorem k0s1g1_K_cell (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
     (hdec : x 3 - x 0 = (1 : ℝ) • (x 4 - x 0) + (1 : ℝ) • (x 5 - x 0))
@@ -535,7 +535,7 @@ theorem k0s1g1_K_cell (F : S0xFac 9 s0x_S24 x)
     ⟨fun h => absurd h (by decide), fun _ => by linarith⟩
 
 /-- Choice of `t` in an open window `(lo, T)`: the anchor order of `A t`, `B`, `e` is strict (four anchors). -/
-theorem g1q_pick (A B e lo T : ℝ) (hA : 0 < A) (hlT : lo < T)
+private theorem g1q_pick (A B e lo T : ℝ) (hA : 0 < A) (hlT : lo < T)
     (h : e < B ∨ (B < e ∧ e < A * T)) :
     ∃ t, lo < t ∧ t < T ∧
       ((e < A * t ∧ A * t < B) ∨ (e < B ∧ B < A * t) ∨ (A * t < e ∧ e < B) ∨ (B < e ∧ e < A * t)) := by
@@ -561,7 +561,7 @@ theorem g1q_pick (A B e lo T : ℝ) (hA : 0 < A) (hlT : lo < T)
     exact ⟨t, h3, h4, Or.inr (Or.inr (Or.inr ⟨h1, h5⟩))⟩
 
 /-- Explicit window for Q: `eps`, `t` with `eps > 0`, `t > 0`, `1 - eps < t`, `s t < d (1 + eps)` and a strict anchor order. -/
-theorem g1q_exists (s d A B C : ℝ) (hd : 0 < d) (hds : d < s) (hA : 0 < A) (hB : 0 < B) (hC : 0 < C)
+private theorem g1q_exists (s d A B C : ℝ) (hd : 0 < d) (hds : d < s) (hA : 0 < A) (hB : 0 < B) (hC : 0 < C)
     (hreg : C * (s - d) < 2 * A * d ∨ C * (s - d) < B * (s + d)) :
     ∃ eps t : ℝ, 0 < eps ∧ 0 < t ∧ 1 - eps < t ∧ s * t < d * (1 + eps) ∧
       ((C * eps < A * t ∧ A * t < B) ∨ (C * eps < B ∧ B < A * t) ∨
@@ -660,7 +660,7 @@ private theorem g1qY2_2 : g1qY2 2 = 0 := rfl
 private theorem g1qY2_3 : g1qY2 3 = 0 := rfl
 private theorem fin9_cases' : ∀ t : Fin 9, t = 0 ∨ t = 1 ∨ t = 2 ∨ t = 3 ∨ t = 4 ∨ t = 5 ∨ t = 6 ∨ t = 7 ∨ t = 8 := by decide
 
-theorem g1q_rowsQ0 (A B C u0 u1 u2 z0 z1 e : ℝ) (hz0 : A * u0 = z0) (hz1 : B * u1 = z1) (hz2 : C * u2 = -e)
+private theorem g1q_rowsQ0 (A B C u0 u1 u2 z0 z1 e : ℝ) (hz0 : A * u0 = z0) (hz1 : B * u1 = z1) (hz2 : C * u2 = -e)
     (hu0 : 0 < u0) (hu1 : 0 < u1) (hu2 : u2 < 0) (p0 : 0 < z0)
     (hord : e < z0 ∧ z0 < z1) :
     ∀ i j : ZMod 4, i ≠ 0 → (j = i ∨ j = i + 1) → j ≠ 2 →
@@ -687,7 +687,7 @@ theorem g1q_rowsQ0 (A B C u0 u1 u2 z0 z1 e : ℝ) (hz0 : A * u0 = z0) (hz1 : B *
         g1qY1_2, g1qY1_3, g1qY2_0, g1qY2_1, g1qY2_2, g1qY2_3]
        nlinarith [mul_pos q1 hu0, mul_pos q1 hu1, mul_pos q1 hu2', mul_pos q2 hu0, mul_pos q2 hu1, mul_pos q2 hu2', mul_pos q3 hu0, mul_pos q3 hu1, mul_pos q3 hu2', mul_pos p0 hu0, mul_pos p0 hu1, mul_pos p0 hu2'])
 
-theorem g1q_rowsQ1 (A B C u0 u1 u2 z0 z1 e : ℝ) (hz0 : A * u0 = z0) (hz1 : B * u1 = z1) (hz2 : C * u2 = -e)
+private theorem g1q_rowsQ1 (A B C u0 u1 u2 z0 z1 e : ℝ) (hz0 : A * u0 = z0) (hz1 : B * u1 = z1) (hz2 : C * u2 = -e)
     (hu0 : 0 < u0) (hu1 : 0 < u1) (hu2 : u2 < 0) (p0 : 0 < z0)
     (hord : e < z1 ∧ z1 < z0) :
     ∀ i j : ZMod 4, i ≠ 1 → (j = i ∨ j = i + 1) → j ≠ 0 →
@@ -714,7 +714,7 @@ theorem g1q_rowsQ1 (A B C u0 u1 u2 z0 z1 e : ℝ) (hz0 : A * u0 = z0) (hz1 : B *
         g1qY1_2, g1qY1_3, g1qY2_0, g1qY2_1, g1qY2_2, g1qY2_3]
        nlinarith [mul_pos q1 hu0, mul_pos q1 hu1, mul_pos q1 hu2', mul_pos q2 hu0, mul_pos q2 hu1, mul_pos q2 hu2', mul_pos q3 hu0, mul_pos q3 hu1, mul_pos q3 hu2', mul_pos p0 hu0, mul_pos p0 hu1, mul_pos p0 hu2'])
 
-theorem g1q_rowsQ2 (A B C u0 u1 u2 z0 z1 e : ℝ) (hz0 : A * u0 = z0) (hz1 : B * u1 = z1) (hz2 : C * u2 = -e)
+private theorem g1q_rowsQ2 (A B C u0 u1 u2 z0 z1 e : ℝ) (hz0 : A * u0 = z0) (hz1 : B * u1 = z1) (hz2 : C * u2 = -e)
     (hu0 : 0 < u0) (hu2 : u2 < 0) (p0 : 0 < z0)
     (hord : z0 < e ∧ e < z1) :
     ∀ i j : ZMod 4, i ≠ 2 → (j = i ∨ j = i + 1) → j ≠ 1 →
@@ -741,7 +741,7 @@ theorem g1q_rowsQ2 (A B C u0 u1 u2 z0 z1 e : ℝ) (hz0 : A * u0 = z0) (hz1 : B *
         g1qY1_2, g1qY1_3, g1qY2_0, g1qY2_1, g1qY2_2, g1qY2_3]
        nlinarith [mul_pos q1 hu0, mul_pos q1 hu2', mul_pos q2 hu0, mul_pos q2 hu2', mul_pos q3 hu0, mul_pos q3 hu2', mul_pos p0 hu0, mul_pos p0 hu2'])
 
-theorem g1q_rowsQ3 (A B C u0 u1 u2 z0 z1 e : ℝ) (hz0 : A * u0 = z0) (hz1 : B * u1 = z1) (hz2 : C * u2 = -e)
+private theorem g1q_rowsQ3 (A B C u0 u1 u2 z0 z1 e : ℝ) (hz0 : A * u0 = z0) (hz1 : B * u1 = z1) (hz2 : C * u2 = -e)
     (hu1 : 0 < u1) (hu2 : u2 < 0) (p1 : 0 < z1)
     (hord : z1 < e ∧ e < z0) :
     ∀ i j : ZMod 4, i ≠ 3 → (j = i ∨ j = i + 1) → j ≠ 1 →
@@ -768,7 +768,7 @@ theorem g1q_rowsQ3 (A B C u0 u1 u2 z0 z1 e : ℝ) (hz0 : A * u0 = z0) (hz1 : B *
         g1qY1_2, g1qY1_3, g1qY2_0, g1qY2_1, g1qY2_2, g1qY2_3]
        nlinarith [mul_pos q1 hu1, mul_pos q1 hu2', mul_pos q2 hu1, mul_pos q2 hu2', mul_pos q3 hu1, mul_pos q3 hu2', mul_pos p1 hu1, mul_pos p1 hu2'])
 
-theorem g1q_rows_ex (A B C u0 u1 u2 z0 z1 e : ℝ) (hz0 : A * u0 = z0) (hz1 : B * u1 = z1) (hz2 : C * u2 = -e)
+private theorem g1q_rows_ex (A B C u0 u1 u2 z0 z1 e : ℝ) (hz0 : A * u0 = z0) (hz1 : B * u1 = z1) (hz2 : C * u2 = -e)
     (hu0 : 0 < u0) (hu1 : 0 < u1) (hu2 : u2 < 0) (p0 : 0 < z0) (p1 : 0 < z1)
     (hord : (e < z0 ∧ z0 < z1) ∨ (e < z1 ∧ z1 < z0) ∨ (z0 < e ∧ e < z1) ∨ (z1 < e ∧ e < z0)) :
     ∃ (a cc : ZMod 4) (σ : ℝ), cc ≠ a ∧ cc ≠ a + 1 ∧
@@ -788,7 +788,7 @@ theorem g1q_rows_ex (A B C u0 u1 u2 z0 z1 e : ℝ) (hz0 : A * u0 = z0) (hz1 : B 
 f0, f1, f5 enter).  Four anchors by the order of `z0 = A t`, `z1 = B`, `e = C eps` (`e` not the largest):
 Q0 (a,cc,sigma) = (0,2,+1) for e < z0 < z1; Q1 (1,0,-1) for e < z1 < z0; Q2 (2,1,-1) for z0 < e < z1; Q3 (3,1,+1) for z1 < e < z0.
 Region `G1RegQ`; the view `(t, 1, -eps)` has `eps > (s-d)/(s+d)`, `1 - eps < t < d (1 + eps)/s`. -/
-theorem k0s1g1_Q_cell (F : S0xFac 9 s0x_S24 x)
+private theorem k0s1g1_Q_cell (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
     (hdec : x 3 - x 0 = (1 : ℝ) • (x 4 - x 0) + (1 : ℝ) • (x 5 - x 0))
@@ -861,7 +861,7 @@ theorem k0s1g1_Q_cell (F : S0xFac 9 s0x_S24 x)
     exact ⟨fun h => absurd h (by decide), fun _ => neg_lt_zero.2 (mul_pos hc8 ht0)⟩
 
 /-- The `g = 1` letter: the three cells cover the sub-stratum. -/
-theorem k0s1g1_close (F : S0xFac 9 s0x_S24 x)
+private theorem k0s1g1_close (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
     (hdec : x 3 - x 0 = (1 : ℝ) • (x 4 - x 0) + (1 : ℝ) • (x 5 - x 0))

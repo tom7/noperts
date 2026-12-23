@@ -34,7 +34,7 @@ def V2 (a h e : ℝ) : ℝ := -((a - h) * e)
 section facets
 variable {a b h c e k s t u : ℝ}
 
-lemma fac0 (ha : 0 < a) (hb : 0 < b) (hh : 0 < h) (hc : 0 < c) (he : 0 < e) (hk : 0 < k)
+private lemma fac0 (ha : 0 < a) (hb : 0 < b) (hh : 0 < h) (hc : 0 < c) (he : 0 < e) (hk : 0 < k)
     (hha : h < a) (hg : 0 < 1 + c - k) (hK : h < k * a - h * c)
     (hu0 : 0 < u) (hu1 : u < h * (1 + c - k)) :
     ffp a b h c e k s t (V1 a h c k u) (V2 a h e) u 0 < 0 := by
@@ -52,13 +52,13 @@ lemma fac0 (ha : 0 < a) (hb : 0 < b) (hh : 0 < h) (hc : 0 < c) (he : 0 < e) (hk 
   have := pos_of_mul_pos_right this (mul_pos hh hg).le
   linarith
 
-lemma fac1 (hh : 0 < h) (hha : h < a) (hu1 : u < h * (1 + c - k)) :
+private lemma fac1 (hh : 0 < h) (hha : h < a) (hu1 : u < h * (1 + c - k)) :
     ffp a b h c e k s t (V1 a h c k u) (V2 a h e) u 1 < 0 := by
   have : ffp a b h c e k s t (V1 a h c k u) (V2 a h e) u 1 = -((a - h) * (h * (1 + c - k) - u)) := by
     rw [ffp_1]; unfold V1; ring
   rw [this]; have := mul_pos (sub_pos.2 hha) (sub_pos.2 hu1); linarith
 
-lemma fac2 (ha : 0 < a) (hb : 0 < b) (hh : 0 < h) (hc : 0 < c) (he : 0 < e)
+private lemma fac2 (ha : 0 < a) (hb : 0 < b) (hh : 0 < h) (hc : 0 < c) (he : 0 < e)
     (hha : h < a) (hg : 0 < 1 + c - k) (hk1 : k < 1) (hh1 : h < 1) (hu0 : 0 < u) :
     ffp a b h c e k s t (V1 a h c k u) (V2 a h e) u 2 < 0 := by
   have hid : -(ffp a b h c e k s t (V1 a h c k u) (V2 a h e) u 2) =
@@ -74,7 +74,7 @@ lemma fac2 (ha : 0 < a) (hb : 0 < b) (hh : 0 < h) (hc : 0 < c) (he : 0 < e)
       have := mul_pos ha he; have := mul_pos hb hc; linarith)
   linarith
 
-lemma fac3 (ha : 0 < a) (hh : 0 < h) (hha : h < a) (hb1 : 0 < 1 - b - h + a) (hu0 : 0 < u)
+private lemma fac3 (ha : 0 < a) (hh : 0 < h) (hha : h < a) (hb1 : 0 < 1 - b - h + a) (hu0 : 0 < u)
     (hv : a * e + b * c - b * k + b + c * h - c - h * k + h + k - 1 ≤ 0) :
     ffp a b h c e k s t (V1 a h c k u) (V2 a h e) u 3 < 0 := by
   have hid : ffp a b h c e k s t (V1 a h c k u) (V2 a h e) u 3 =
@@ -83,7 +83,7 @@ lemma fac3 (ha : 0 < a) (hh : 0 < h) (hha : h < a) (hb1 : 0 < 1 - b - h + a) (hu
   rw [hid]
   nlinarith [mul_nonneg (neg_nonneg.2 hv) (sub_pos.2 hha).le, mul_pos hu0 hb1]
 
-lemma fac4 (he : 0 < e) (hg : 0 < 1 + c - k) (hK : h < k * a - h * c) (hu1 : u < h * (1 + c - k)) :
+private lemma fac4 (he : 0 < e) (hg : 0 < 1 + c - k) (hK : h < k * a - h * c) (hu1 : u < h * (1 + c - k)) :
     ffp a b h c e k s t (V1 a h c k u) (V2 a h e) u 4 < 0 := by
   have : ffp a b h c e k s t (V1 a h c k u) (V2 a h e) u 4 =
       -(e * ((a - h) * k - u)) := by rw [ffp_4]; unfold V2; ring
@@ -91,17 +91,17 @@ lemma fac4 (he : 0 < e) (hg : 0 < 1 + c - k) (hK : h < k * a - h * c) (hu1 : u <
   have : 0 < (a - h) * k - u := by nlinarith
   have := mul_pos he this; linarith
 
-lemma fac6 : ffp a b h c e k s t (V1 a h c k u) (V2 a h e) u 6 = 0 := by
+private lemma fac6 : ffp a b h c e k s t (V1 a h c k u) (V2 a h e) u 6 = 0 := by
   rw [ffp_6]; unfold V1 V2; ring
 
-lemma fac7 (hs1 : 1 < s) (he : 0 < e) (hht : 0 < t) (hha : h < a)
+private lemma fac7 (hs1 : 1 < s) (he : 0 < e) (hht : 0 < t) (hha : h < a)
     (hgn1 : 0 < t * (c - k) - (s - 1) * e) :
     0 < ffp a b h c e k s t (V1 a h c k u) (V2 a h e) u 7 := by
   have : ffp a b h c e k s t (V1 a h c k u) (V2 a h e) u 7 =
       (a - h) * (t * (c - k) - (s - 1) * e + t) := by rw [ffp_7]; unfold V1 V2; ring
   rw [this]; exact mul_pos (by linarith) (by linarith)
 
-lemma fac8 (hs1 : 1 < s) (ht1 : t < 1) (ht0 : 0 < t)
+private lemma fac8 (hs1 : 1 < s) (ht1 : t < 1) (ht0 : 0 < t)
     (hUU : 0 ≤ (1 - t) * (a * (1 + c - k)) + s * (e * (a - h) - h * (1 + c - k)))
     (hu1 : u < h * (1 + c - k)) :
     0 < ffp a b h c e k s t (V1 a h c k u) (V2 a h e) u 8 := by
@@ -112,7 +112,7 @@ lemma fac8 (hs1 : 1 < s) (ht1 : t < 1) (ht0 : 0 < t)
   have := mul_pos (sub_pos.2 hu1) (by linarith : 0 < s + t - 1)
   linarith
 
-lemma pick_u {m d L : ℝ} (hm : 0 < m) (hd : 0 < d) (hL : 0 ≤ L) :
+private lemma pick_u {m d L : ℝ} (hm : 0 < m) (hd : 0 < d) (hL : 0 ≤ L) :
     ∃ u : ℝ, 0 < u ∧ u < d ∧ d * (m - u * L) = u * (m + d) := by
   have hden : 0 < m + d * L + d := by nlinarith [mul_nonneg hd.le hL]
   refine ⟨d * m / (m + d * L + d), div_pos (mul_pos hd hm) hden, ?_, ?_⟩

@@ -58,7 +58,7 @@ def J0Tests {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (u : ℝ³) (ρ : ℝ
   (∀ q ∈ s0x_S24 3, (∀ j : ZMod 4, q ≠ quad 6 4 5 2 j) → ∃ s δ : ℝ, 0 < s ∧ s < 1 ∧ δ ≠ 0 ∧
     x q = x (quad 6 4 5 2 1) + s • (x (quad 6 4 5 2 (1 + 1)) - x (quad 6 4 5 2 1)) + δ • u)
 
-theorem J0Chord.of_tests {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {u : ℝ³} {ρ : ℝ} (h : J0Tests F u ρ)
+private theorem J0Chord.of_tests {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {u : ℝ³} {ρ : ℝ} (h : J0Tests F u ρ)
     (hinj : Function.Injective (fun i : ZMod 4 => ⟪x (quad 6 4 5 2 i), u⟫))
     (hz : UniOrSep (fun i : ZMod 4 => x (quad 6 4 5 2 i)) u) : J0Chord F u ρ :=
   ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2, hinj, hz⟩
@@ -81,7 +81,7 @@ def J0ExtraW {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (u : ℝ³) : Prop :
     ⟪x 0, u⟫ < max ⟪x 4, u⟫ ⟪x 5, u⟫ ∧ min ⟪x 4, u⟫ ⟪x 5, u⟫ < ⟪x 3, u⟫
 
 /-- A view that reads the lex order at `(B, D)` separates every pair that is not orthogonal to both `B` and `D`. -/
-theorem ne_of_lexOr {x : Fin 7 → ℝ³} {B D u : ℝ³}
+private theorem ne_of_lexOr {x : Fin 7 → ℝ³} {B D u : ℝ³}
     (hlex : ∀ a c : Fin 7, (0 < ⟪x a - x c, B⟫ ∨ (⟪x a - x c, B⟫ = 0 ∧ 0 < ⟪x a - x c, D⟫)) →
       ⟪x c, u⟫ < ⟪x a, u⟫) {a c : Fin 7} (h : ⟪x a - x c, B⟫ ≠ 0 ∨ ⟪x a - x c, D⟫ ≠ 0) :
     ⟪x a, u⟫ ≠ ⟪x c, u⟫ := by
@@ -97,7 +97,7 @@ theorem ne_of_lexOr {x : Fin 7 → ℝ³} {B D u : ℝ³}
   · have := hlex a c (Or.inl hb); linarith
 
 /-- With the adjacent rim pairs off the S2 locus, a lex-reading view has adjacent-distinct rim depths. -/
-theorem adj_of_lex {x : Fin 7 → ℝ³} {B D u : ℝ³}
+private theorem adj_of_lex {x : Fin 7 → ℝ³} {B D u : ℝ³}
     (hlex : ∀ a c : Fin 7, (0 < ⟪x a - x c, B⟫ ∨ (⟪x a - x c, B⟫ = 0 ∧ 0 < ⟪x a - x c, D⟫)) →
       ⟪x c, u⟫ < ⟪x a, u⟫)
     (h : ∀ i : ZMod 4, ⟪quad (x 6) (x 4) (x 5) (x 2) i - quad (x 6) (x 4) (x 5) (x 2) (i + 1), B⟫ ≠ 0 ∨
@@ -111,7 +111,7 @@ theorem adj_of_lex {x : Fin 7 → ℝ³} {B D u : ℝ³}
   rw [hq, hq]
   exact ne_of_lexOr hlex hi
 
-theorem depth_lt_max_of_mid {A B q u : ℝ³} {s δ : ℝ} (hs0 : 0 < s) (hs1 : s < 1) (hδ : δ < 0) (hu : u ≠ 0)
+private theorem depth_lt_max_of_mid {A B q u : ℝ³} {s δ : ℝ} (hs0 : 0 < s) (hs1 : s < 1) (hδ : δ < 0) (hu : u ≠ 0)
     (h : q = A + s • (B - A) + δ • u) : ⟪q, u⟫ < max ⟪A, u⟫ ⟪B, u⟫ := by
   have hq : ⟪q, u⟫ = (1 - s) * ⟪A, u⟫ + s * ⟪B, u⟫ + δ * ⟪u, u⟫ := by
     rw [h, inner_add_left, inner_add_left, real_inner_smul_left, real_inner_smul_left, inner_sub_left]; ring
@@ -121,7 +121,7 @@ theorem depth_lt_max_of_mid {A B q u : ℝ³} {s δ : ℝ} (hs0 : 0 < s) (hs1 : 
   · rw [max_eq_right hAB]; nlinarith
   · rw [max_eq_left hAB]; nlinarith
 
-theorem min_lt_depth_of_mid {A B q u : ℝ³} {s δ : ℝ} (hs0 : 0 < s) (hs1 : s < 1) (hδ : 0 < δ) (hu : u ≠ 0)
+private theorem min_lt_depth_of_mid {A B q u : ℝ³} {s δ : ℝ} (hs0 : 0 < s) (hs1 : s < 1) (hδ : 0 < δ) (hu : u ≠ 0)
     (h : q = A + s • (B - A) + δ • u) : min ⟪A, u⟫ ⟪B, u⟫ < ⟪q, u⟫ := by
   have hq : ⟪q, u⟫ = (1 - s) * ⟪A, u⟫ + s * ⟪B, u⟫ + δ * ⟪u, u⟫ := by
     rw [h, inner_add_left, inner_add_left, real_inner_smul_left, real_inner_smul_left, inner_sub_left]; ring
@@ -159,7 +159,7 @@ theorem strictUnimodal_four_of_adj (z : ZMod 4 → ℝ) (hadj : ∀ i, z i ≠ z
     simp [*, not_lt_of_gt] <;> (exfalso; rcases hn with h | h | h | h <;> rcases hp with h' | h' | h' | h' <;> linarith)
 
 /-- `unimodal_quad_Kplus` with adjacent-distinct depths only (opposite corners may tie). -/
-theorem unimodal_quad_Kplus_adj (p : ZMod 4 → ℝ³) (u : ℝ³) (ρ : ℝ)
+private theorem unimodal_quad_Kplus_adj (p : ZMod 4 → ℝ³) (u : ℝ³) (ρ : ℝ)
     (hadj : ∀ i, ⟪p i, u⟫ ≠ ⟪p (i + 1), u⟫)
     (hcyc : ∀ i, 0 < ρ * triD p u i)
     (hk : 0 < ρ * det3 (p 2 - p 0) (p 3 - p 1) (p 0 - p 1))
@@ -172,7 +172,7 @@ theorem unimodal_quad_Kplus_adj (p : ZMod 4 → ℝ³) (u : ℝ³) (ρ : ℝ)
   exact strictUnimodal_four_of_adj (fun i => ⟪p i, u⟫) hadj hn hp
 
 /-- `unimodal_quad_Kminus` with adjacent-distinct depths only. -/
-theorem unimodal_quad_Kminus_adj (p : ZMod 4 → ℝ³) (u : ℝ³) (ρ : ℝ)
+private theorem unimodal_quad_Kminus_adj (p : ZMod 4 → ℝ³) (u : ℝ³) (ρ : ℝ)
     (hadj : ∀ i, ⟪p i, u⟫ ≠ ⟪p (i + 1), u⟫)
     (hcyc : ∀ i, 0 < ρ * triD p u i)
     (hk : ρ * det3 (p 2 - p 0) (p 3 - p 1) (p 0 - p 1) < 0)
@@ -1057,7 +1057,7 @@ theorem isRupert_of_j0Chord {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {u : 
 
 /-- **The J0 chord with the farther vertex** (the end of `q45_*` in Q45J0.lean): `J0Chord`, no tie `f3(x2) ≠ f3(x6)`
 and the farther vertex's foot off the chord give the face chord. -/
-theorem faceChordView_of_j0Chord {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {u : ℝ³} {ρ : ℝ} (h : J0Chord F u ρ)
+private theorem faceChordView_of_j0Chord {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {u : ℝ³} {ρ : ℝ} (h : J0Chord F u ρ)
     (hS3 : F.f 3 (x 2) ≠ F.f 3 (x 6))
     (hS4 : ⟪F.N 3, cross (x 5 - x 4) (x (if F.f 3 (x 2) < F.f 3 (x 6) then 2 else 6) - x 4)⟫ ≠ 0 ∨
            ⟪x (if F.f 3 (x 2) < F.f 3 (x 6) then 2 else 6) - x 4, x 5 - x 4⟫ < 0 ∨

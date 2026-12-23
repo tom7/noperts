@@ -366,7 +366,7 @@ open Minimality Minimality.CaseC20 Minimality.CaseC09 Minimality.CaseC18 Minimal
 namespace Minimality.H20S
 
 /-- Sums in `ZMod 6`, for rewriting cycle positions. -/
-theorem zmod6_sums :     ((0:ZMod 6) + 1 = 1) ∧
+private theorem zmod6_sums :     ((0:ZMod 6) + 1 = 1) ∧
     ((0:ZMod 6) + 2 = 2) ∧
     ((0:ZMod 6) + 3 = 3) ∧
     ((0:ZMod 6) + 4 = 4) ∧

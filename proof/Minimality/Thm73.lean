@@ -75,7 +75,7 @@ theorem exists_localMax_window {k : ℕ} (z : ZMod k → ℝ) (hz : Function.Inj
     rw [Nat.cast_succ, ← add_assoc] at h2
     exact h2 this
 
-theorem natCast_mod_two {k : ℕ} {x y : ℕ} (hx : x < k) (hy : y < 2 * k)
+private theorem natCast_mod_two {k : ℕ} {x y : ℕ} (hx : x < k) (hy : y < 2 * k)
     (h : (x : ZMod k) = (y : ZMod k)) : x = y ∨ x + k = y := by
   rw [ZMod.natCast_eq_natCast_iff', Nat.mod_eq_of_lt hx] at h
   by_cases hyk : y < k
@@ -85,7 +85,7 @@ theorem natCast_mod_two {k : ℕ} {x y : ℕ} (hx : x < k) (hy : y < 2 * k)
     omega
 
 /-- A cyclically unimodal sequence has at most one strict local maximum. -/
-theorem IsCyclicUnimodal.eq_of_localMax {k : ℕ} [NeZero k] {z : ZMod k → ℝ}
+private theorem IsCyclicUnimodal.eq_of_localMax {k : ℕ} [NeZero k] {z : ZMod k → ℝ}
     (hz : IsCyclicUnimodal z) {q1 q2 : ZMod k}
     (h1 : z (q1 - 1) < z q1 ∧ z (q1 + 1) < z q1) (h2 : z (q2 - 1) < z q2 ∧ z (q2 + 1) < z q2) :
     q1 = q2 := by
@@ -168,7 +168,7 @@ theorem sum_zmod_eq_sum_range {k : ℕ} [NeZero k] {M : Type*} [AddCommMonoid M]
   exact h
 
 /-- Sign pattern with two free positions `0` and `t`. -/
-theorem SSlin_of_two_free (c : ℕ → ℝ) (k t : ℕ) (htk : t ≤ k)
+private theorem SSlin_of_two_free (c : ℕ → ℝ) (k t : ℕ) (htk : t ≤ k)
     (hpos : ∀ n, 1 ≤ n → n < t → 0 ≤ c n) (hneg : ∀ n, t + 1 ≤ n → n < k → c n ≤ 0) :
     SSlin c k := by
   by_cases ht0 : t = 0
@@ -214,14 +214,14 @@ theorem SSlin_of_two_free (c : ℕ → ℝ) (k t : ℕ) (htk : t ≤ k)
           · omega
           · push Not at h; exact (h h1).le
 
-theorem mod_add_lt {k o n : ℕ} (ho : o < k) (hn : n < k) :
+private theorem mod_add_lt {k o n : ℕ} (ho : o < k) (hn : n < k) :
     (o + n) % k = if o + n < k then o + n else o + n - k := by
   split_ifs with h
   · exact Nat.mod_eq_of_lt h
   · rw [Nat.mod_eq_sub_mod (by omega), Nat.mod_eq_of_lt (by omega)]
 
 /-- The sign-switch property survives a cyclic rotation of the index. -/
-theorem SSlin_rotate {x : ℕ → ℝ} {k : ℕ} (hx : SSlin x k) (o : ℕ) (ho : o < k) :
+private theorem SSlin_rotate {x : ℕ → ℝ} {k : ℕ} (hx : SSlin x k) (o : ℕ) (ho : o < k) :
     SSlin (fun n => x ((o + n) % k)) k := by
   -- the case "nonnegative on `[i, j)`, nonpositive outside"
   have caseA : ∀ x : ℕ → ℝ, ∀ i j, i ≤ j → j ≤ k → (∀ n, i ≤ n → n < j → 0 ≤ x n) →
@@ -266,7 +266,7 @@ theorem cross2_outNormal (D x y : ℝ²) : cross2 D (outNormal x y) = -⟪D, y -
 
 /-- The force at a corner, tested against `D`, is a nonnegative combination of
 the (negated) increments of `⟪D, ·⟫` along the two edges at the corner. -/
-theorem IsCcwPolygon.corner_value {k : ℕ} {p : ZMod k → ℝ²} (hp : IsCcwPolygon p) (i : ZMod k)
+private theorem IsCcwPolygon.corner_value {k : ℕ} {p : ZMod k → ℝ²} (hp : IsCcwPolygon p) (i : ZMod k)
     {f : ℝ²} (hf : f ∈ normalConeAt (convexHull ℝ (Set.range p)) (p i)) (D : ℝ²) :
     ∃ a b : ℝ, 0 ≤ a ∧ 0 ≤ b ∧
       cross2 D f = a * -⟪D, p i - p (i - 1)⟫ + b * -⟪D, p (i + 1) - p i⟫ := by
@@ -275,11 +275,11 @@ theorem IsCcwPolygon.corner_value {k : ℕ} {p : ZMod k → ℝ²} (hp : IsCcwPo
   rw [cross2_add_right, cross2_smul_right, cross2_smul_right, cross2_outNormal,
     cross2_outNormal]
 
-theorem zmod_add_natCast_pred {k : ℕ} (M : ZMod k) {n : ℕ} (hn : 1 ≤ n) :
+private theorem zmod_add_natCast_pred {k : ℕ} (M : ZMod k) {n : ℕ} (hn : 1 ≤ n) :
     M + (n : ZMod k) - 1 = M + ((n - 1 : ℕ) : ZMod k) := by
   rw [Nat.cast_sub hn, Nat.cast_one]; ring
 
-theorem zmod_add_natCast_succ {k : ℕ} (M : ZMod k) (n : ℕ) :
+private theorem zmod_add_natCast_succ {k : ℕ} (M : ZMod k) (n : ℕ) :
     M + (n : ZMod k) + 1 = M + ((n + 1 : ℕ) : ZMod k) := by
   rw [Nat.cast_succ]; ring
 
@@ -371,7 +371,7 @@ theorem norm_sq_smul_of_cross2 {v e : ℝ²} (h : cross2 v e = 0) :
 
 /-- The hull of the corners lies in the slab between the extreme values of a
 linear functional. -/
-theorem convexHull_le_of_corners {k : ℕ} {p : ZMod k → ℝ²} {e : ℝ²} {M : ℝ}
+private theorem convexHull_le_of_corners {k : ℕ} {p : ZMod k → ℝ²} {e : ℝ²} {M : ℝ}
     (h : ∀ i, ⟪e, p i⟫ ≤ M) : ∀ q ∈ convexHull ℝ (Set.range p), ⟪e, q⟫ ≤ M := by
   intro q hq
   have : convexHull ℝ (Set.range p) ⊆ {q | ⟪e, q⟫ ≤ M} :=
@@ -379,7 +379,7 @@ theorem convexHull_le_of_corners {k : ℕ} {p : ZMod k → ℝ²} {e : ℝ²} {M
       (convex_halfSpace_le (innerₛₗ ℝ e).isLinear M)
   exact this hq
 
-theorem convexHull_ge_of_corners {k : ℕ} {p : ZMod k → ℝ²} {e : ℝ²} {μ : ℝ}
+private theorem convexHull_ge_of_corners {k : ℕ} {p : ZMod k → ℝ²} {e : ℝ²} {μ : ℝ}
     (h : ∀ i, μ ≤ ⟪e, p i⟫) : ∀ q ∈ convexHull ℝ (Set.range p), μ ≤ ⟪e, q⟫ := by
   intro q hq
   have : convexHull ℝ (Set.range p) ⊆ {q | μ ≤ ⟪e, q⟫} :=
@@ -389,7 +389,7 @@ theorem convexHull_ge_of_corners {k : ℕ} {p : ZMod k → ℝ²} {e : ℝ²} {�
 
 /-- The corners maximising a nonzero linear functional lie in one edge
 `{a, a + 1}`. -/
-theorem IsCcwPolygon.max_edge {k : ℕ} [NeZero k] {p : ZMod k → ℝ²} (hp : IsCcwPolygon p)
+private theorem IsCcwPolygon.max_edge {k : ℕ} [NeZero k] {p : ZMod k → ℝ²} (hp : IsCcwPolygon p)
     {e : ℝ²} (he : e ≠ 0) (B : ZMod k) (hB : ∀ l, ⟪e, p l⟫ ≤ ⟪e, p B⟫) (S : ZMod k → Prop)
     (hS : ∀ i, S i → ⟪e, p i⟫ = ⟪e, p B⟫) :
     ∃ a : ZMod k, ∀ i, S i → i = a ∨ i = a + 1 := by
@@ -591,7 +591,7 @@ theorem IsCcwPolygon.injective {k : ℕ} {p : ZMod k → ℝ²} (hp : IsCcwPolyg
     simp [cross2] at h
 
 /-- Three points with positive orientation are affinely independent. -/
-theorem affineIndependent_of_cross2_pos {a b c : ℝ²} (h : 0 < cross2 (b - a) (c - a)) :
+private theorem affineIndependent_of_cross2_pos {a b c : ℝ²} (h : 0 < cross2 (b - a) (c - a)) :
     AffineIndependent ℝ ![a, b, c] := by
   rw [affineIndependent_iff_not_collinear_set]
   intro hcol

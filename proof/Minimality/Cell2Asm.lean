@@ -68,7 +68,7 @@ theorem z6_le_z1 (hO : OB1 x) (ho : 0 < omega3 x) : ⟪x 6, C2E9.bE9 x⟫ ≤ �
   nlinarith [mul_nonneg ho.le a2]
 
 /-- `z0 + ω3 z2 > 0` (frame-relative depths at `b'`; positive definiteness). -/
-theorem pd_b (F : S0xFac 9 s0x_S24 x) (ho : 0 < omega3 x) :
+private theorem pd_b (F : S0xFac 9 s0x_S24 x) (ho : 0 < omega3 x) :
     0 < (⟪x 0, C2E9.bE9 x⟫ - ⟪x 1, C2E9.bE9 x⟫) + omega3 x * (⟪x 2, C2E9.bE9 x⟫ - ⟪x 1, C2E9.bE9 x⟫) := by
   rw [C2E9.bE9_z0, C2E9.bE9_z2]
   have hC := C2E9.c2_gram_pos F
@@ -142,7 +142,7 @@ theorem c_lt_r_of_k1 (F : S0xFac 9 s0x_S24 x) (hk : ⟪F.N 3, C2E9.bE9 x⟫ < 0)
 /-! ### Crown B -/
 
 /-- Algebraic core of `crownB_false_cle` (`f1, f2, f6` = facet-`0345` values at `x1, x2, x6`). -/
-theorem cle_core {p q r a b c f1 f2 f6 Z0 Z2 Z6 o : ℝ}
+private theorem cle_core {p q r a b c f1 f2 f6 Z0 Z2 Z6 o : ℝ}
     (e3 : 0 = f1 + p * (0 - f1) + q * (f2 - f1) + r * (f6 - f1))
     (e4 : 0 = f1 + a * (0 - f1) + b * (f2 - f1) + c * (f6 - f1))
     (hf1 : f1 < 0) (hf2 : f2 < 0) (ho : 0 < o) (hk : 0 ≤ -f1 + o * (f2 - f1)) (hpd : 0 < Z0 + o * Z2)
@@ -296,7 +296,7 @@ def Cell2Residue : Prop := C2ResK0 ∧ C2ResTieQ1 ∧ C2ResTieE5 ∧ C2ResBEx �
 
 /-! ### Assembly -/
 
-theorem cell2_ctx (hRes : Cell2Residue) {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (C : C2Ctx x F s t) :
+private theorem cell2_ctx (hRes : Cell2Residue) {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (C : C2Ctx x F s t) :
     IsRupert (univ.image x) := by
   obtain ⟨hCR, -, hB, -, -, -, hq, hr, -, -, -⟩ := id C
   obtain ⟨y30, y31, y32⟩ := TailK1aClose.yf_obl F 3

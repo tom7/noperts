@@ -104,16 +104,16 @@ macro "rowtac5" : tactic => `(tactic| (
   | (right; constructor <;> linarith only [mul_pos hk a1, mul_pos hk a2, mul_pos (mul_pos hk ha1) a1, mul_pos (mul_pos hk ha1) a2, mul_pos (mul_pos hk ha2) a1, mul_pos (mul_pos hk ha3) a1, mul_pos (mul_pos hk ha3) a2, mul_pos (mul_pos hk ha4) a1, mul_pos (mul_pos hk ha4) a2, mul_pos (mul_pos hk a1) a3, mul_pos (mul_pos hk a1) a4, mul_pos (mul_pos hk a2) a3, mul_pos (mul_pos hk a2) a4, mul_pos hl a3, mul_pos hl a4, mul_pos (mul_pos hl ha1) a3, mul_pos (mul_pos hl ha1) a4, mul_pos (mul_pos hl ha2) a3, mul_pos (mul_pos hl ha2) a4, mul_pos (mul_pos hl ha3) a4, mul_pos (mul_pos hl ha4) a3, mul_pos (mul_pos hl a1) a3, mul_pos (mul_pos hl a1) a4, mul_pos (mul_pos hl a2) a3, mul_pos (mul_pos hl a2) a4, mul_pos hk hAB, mul_pos (mul_pos hk hBB) a1, mul_pos (mul_pos hk hBB) a2, mul_pos hl hBB, mul_pos (mul_pos hl hBB) a1, mul_pos (mul_pos hl hBB) a2])))
 
 
-theorem Pt_quad (P : Fin 7 → C3) (a b c d : Fin 7) (i : ZMod 4) :
+private theorem Pt_quad (P : Fin 7 → C3) (a b c d : Fin 7) (i : ZMod 4) :
     P (quad a b c d i) = Qd P a b c d i := by
   rcases zmod4_cases i with rfl | rfl | rfl | rfl <;> rfl
 
-theorem Pt_quint (P : Fin 7 → C3) (a b c d e : Fin 7) (i : ZMod 5) :
+private theorem Pt_quint (P : Fin 7 → C3) (a b c d e : Fin 7) (i : ZMod 5) :
     P (quint a b c d e i) = Qn P a b c d e i := by
   rcases zmod5_cases i with rfl | rfl | rfl | rfl | rfl <;> rfl
 
 /-- glue for 4-cycles at the 34 view -/
-theorem glue4 (F : Frame02 x) (hr : gA12 x = gA11 x) {P : Fin 7 → C3} (hP : F.toFrame7.ptC = P)
+private theorem glue4 (F : Frame02 x) (hr : gA12 x = gA11 x) {P : Fin 7 → C3} (hP : F.toFrame7.ptC = P)
     (a b c d : Fin 7) (σ : ℝ) (v : C3)
     (hcyc : ∀ i j : ZMod 4, j ≠ i → j ≠ i + 1 →
       ST σ ⟨-1, 1, 0⟩ v ((Qd P a b c d (i + 1)).sub (Qd P a b c d i)) ((Qd P a b c d j).sub (Qd P a b c d i)))
@@ -141,7 +141,7 @@ theorem glue4 (F : Frame02 x) (hr : gA12 x = gA11 x) {P : Fin 7 → C3} (hP : F.
     rw [e]; exact hz
 
 /-- glue for 5-cycles at the 34 view -/
-theorem glue5 (F : Frame02 x) (hr : gA12 x = gA11 x) {P : Fin 7 → C3} (hP : F.toFrame7.ptC = P)
+private theorem glue5 (F : Frame02 x) (hr : gA12 x = gA11 x) {P : Fin 7 → C3} (hP : F.toFrame7.ptC = P)
     (a b c d e : Fin 7) (σ : ℝ) (v : C3)
     (hcyc : ∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 →
       ST σ ⟨-1, 1, 0⟩ v ((Qn P a b c d e (i + 1)).sub (Qn P a b c d e i)) ((Qn P a b c d e j).sub (Qn P a b c d e i)))
@@ -177,7 +177,7 @@ variable (tp sp tm sm k l : ℝ) (ha1 : 0 < tp) (ha2 : 0 < sp) (ha3 : 0 < tm) (h
 
 set_option maxHeartbeats 4000000 in
 include ha1 ha2 ha3 ha4 hk hl a1 a2 a3 a4 in
-theorem cyc_A1B6 (hA : sp < tp) (hB : sm < tm) :
+private theorem cyc_A1B6 (hA : sp < tp) (hB : sm < tm) :
     ∀ i j : ZMod 4, j ≠ i → j ≠ i + 1 →
       ST (-1) ⟨-1, 1, 0⟩ ⟨-1, 0, 0⟩
         ((Qd (Pt tp sp tm sm k l) 2 6 4 1 (i + 1)).sub (Qd (Pt tp sp tm sm k l) 2 6 4 1 i))
@@ -193,7 +193,7 @@ theorem cyc_A1B6 (hA : sp < tp) (hB : sm < tm) :
 
 set_option maxHeartbeats 4000000 in
 include ha1 ha2 ha3 ha4 hk hl a1 a2 a3 a4 in
-theorem rest_A1B6 (hA : sp < tp) (hB : sm < tm) (w : Fin 7) (hw : w = 0 ∨ w = 3 ∨ w = 5) :
+private theorem rest_A1B6 (hA : sp < tp) (hB : sm < tm) (w : Fin 7) (hw : w = 0 ∨ w = 3 ∨ w = 5) :
     ∀ i : ZMod 4,
       ST (-1) ⟨-1, 1, 0⟩ ⟨-1, 0, 0⟩
         ((Qd (Pt tp sp tm sm k l) 2 6 4 1 (i + 1)).sub (Qd (Pt tp sp tm sm k l) 2 6 4 1 i))
@@ -208,7 +208,7 @@ theorem rest_A1B6 (hA : sp < tp) (hB : sm < tm) (w : Fin 7) (hw : w = 0 ∨ w = 
 
 set_option maxHeartbeats 4000000 in
 include ha1 ha2 ha3 ha4 hk hl a1 a2 a3 a4 in
-theorem cyc_A1B5 (hA : sp < tp) (hB : tm < sm) :
+private theorem cyc_A1B5 (hA : sp < tp) (hB : tm < sm) :
     ∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 →
       ST (-1) ⟨-1, 1, 0⟩ ⟨-1, 0, 0⟩
         ((Qn (Pt tp sp tm sm k l) 2 5 6 4 1 (i + 1)).sub (Qn (Pt tp sp tm sm k l) 2 5 6 4 1 i))
@@ -223,7 +223,7 @@ theorem cyc_A1B5 (hA : sp < tp) (hB : tm < sm) :
 
 set_option maxHeartbeats 4000000 in
 include ha1 ha2 ha3 ha4 hk hl a1 a2 a3 a4 in
-theorem rest_A1B5 (hA : sp < tp) (hB : tm < sm) (w : Fin 7) (hw : w = 0 ∨ w = 3) :
+private theorem rest_A1B5 (hA : sp < tp) (hB : tm < sm) (w : Fin 7) (hw : w = 0 ∨ w = 3) :
     ∀ i : ZMod 5,
       ST (-1) ⟨-1, 1, 0⟩ ⟨-1, 0, 0⟩
         ((Qn (Pt tp sp tm sm k l) 2 5 6 4 1 (i + 1)).sub (Qn (Pt tp sp tm sm k l) 2 5 6 4 1 i))
@@ -237,7 +237,7 @@ theorem rest_A1B5 (hA : sp < tp) (hB : tm < sm) (w : Fin 7) (hw : w = 0 ∨ w = 
 
 set_option maxHeartbeats 4000000 in
 include ha1 ha2 ha3 ha4 hk hl a1 a2 a3 a4 in
-theorem cyc_V1B6 (hA : sp = tp) (hB : sm < tm) :
+private theorem cyc_V1B6 (hA : sp = tp) (hB : sm < tm) :
     ∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 →
       ST (-1) ⟨-1, 1, 0⟩ ⟨-1, 0, 0⟩
         ((Qn (Pt tp sp tm sm k l) 0 2 6 4 1 (i + 1)).sub (Qn (Pt tp sp tm sm k l) 0 2 6 4 1 i))
@@ -253,7 +253,7 @@ theorem cyc_V1B6 (hA : sp = tp) (hB : sm < tm) :
 
 set_option maxHeartbeats 4000000 in
 include ha1 ha2 ha3 ha4 hk hl a1 a2 a3 a4 in
-theorem rest_V1B6 (hA : sp = tp) (hB : sm < tm) (w : Fin 7) (hw : w = 3 ∨ w = 5) :
+private theorem rest_V1B6 (hA : sp = tp) (hB : sm < tm) (w : Fin 7) (hw : w = 3 ∨ w = 5) :
     ∀ i : ZMod 5,
       ST (-1) ⟨-1, 1, 0⟩ ⟨-1, 0, 0⟩
         ((Qn (Pt tp sp tm sm k l) 0 2 6 4 1 (i + 1)).sub (Qn (Pt tp sp tm sm k l) 0 2 6 4 1 i))
@@ -268,7 +268,7 @@ theorem rest_V1B6 (hA : sp = tp) (hB : sm < tm) (w : Fin 7) (hw : w = 3 ∨ w = 
 
 set_option maxHeartbeats 4000000 in
 include ha1 ha2 ha3 ha4 hk hl a1 a2 a3 a4 in
-theorem cyc_A0B5 (hA : tp < sp) (hB : tm < sm) :
+private theorem cyc_A0B5 (hA : tp < sp) (hB : tm < sm) :
     ∀ i j : ZMod 4, j ≠ i → j ≠ i + 1 →
       ST (-1) ⟨-1, 1, 0⟩ ⟨1, 0, 0⟩
         ((Qd (Pt tp sp tm sm k l) 5 3 0 2 (i + 1)).sub (Qd (Pt tp sp tm sm k l) 5 3 0 2 i))
@@ -283,7 +283,7 @@ theorem cyc_A0B5 (hA : tp < sp) (hB : tm < sm) :
 
 set_option maxHeartbeats 4000000 in
 include ha1 ha2 ha3 ha4 hk hl a1 a2 a3 a4 in
-theorem rest_A0B5 (hA : tp < sp) (hB : tm < sm) (w : Fin 7) (hw : w = 1 ∨ w = 4 ∨ w = 6) :
+private theorem rest_A0B5 (hA : tp < sp) (hB : tm < sm) (w : Fin 7) (hw : w = 1 ∨ w = 4 ∨ w = 6) :
     ∀ i : ZMod 4,
       ST (-1) ⟨-1, 1, 0⟩ ⟨1, 0, 0⟩
         ((Qd (Pt tp sp tm sm k l) 5 3 0 2 (i + 1)).sub (Qd (Pt tp sp tm sm k l) 5 3 0 2 i))
@@ -297,12 +297,12 @@ theorem rest_A0B5 (hA : tp < sp) (hB : tm < sm) (w : Fin 7) (hw : w = 1 ∨ w = 
 
 end rows
 
-theorem Qd_y (P : Fin 7 → C3) (a b c d : Fin 7) (D : ℝ) :
+private theorem Qd_y (P : Fin 7 → C3) (a b c d : Fin 7) (D : ℝ) :
     (fun i : ZMod 4 => (Qd P a b c d i).y * D) = quad ((P a).y * D) ((P b).y * D) ((P c).y * D) ((P d).y * D) := by
   funext i
   rcases zmod4_cases i with rfl | rfl | rfl | rfl <;> rfl
 
-theorem Qn_y (P : Fin 7 → C3) (a b c d e : Fin 7) (D : ℝ) :
+private theorem Qn_y (P : Fin 7 → C3) (a b c d e : Fin 7) (D : ℝ) :
     (fun i : ZMod 5 => (Qn P a b c d e i).y * D) =
       quint ((P a).y * D) ((P b).y * D) ((P c).y * D) ((P d).y * D) ((P e).y * D) := by
   funext i

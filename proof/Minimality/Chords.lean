@@ -54,28 +54,28 @@ section Algebra
 
 variable (a b r u w X ω τ : ℝ³) (s δ : ℝ)
 
-theorem det3_middle_side :
+private theorem det3_middle_side :
     det3 (b - a) (a + s • (b - a) + δ • u - a) w = δ * det3 (b - a) u w := by
   simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
-theorem det3_middle_corner :
+private theorem det3_middle_corner :
     det3 (b - (a + s • (b - a) + δ • u)) (a - (a + s • (b - a) + δ • u)) w =
       -(δ * det3 (b - a) u w) := by
   simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
-theorem det3_middle_r_b :
+private theorem det3_middle_r_b :
     det3 (r - b) (a + s • (b - a) + δ • u - b) u = (1 - s) * det3 (b - a) (r - a) u := by
   simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
-theorem det3_middle_a_r :
+private theorem det3_middle_a_r :
     det3 (a - r) (a + s • (b - a) + δ • u - r) u = s * det3 (b - a) (r - a) u := by
   simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
-theorem det3_middle_b_vel :
+private theorem det3_middle_b_vel :
     det3 (b - (a + s • (b - a) + δ • u)) X u = (1 - s) * det3 (b - a) X u := by
   simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
-theorem det3_middle_a_vel :
+private theorem det3_middle_a_vel :
     det3 (a + s • (b - a) + δ • u - a) X u = s * det3 (b - a) X u := by
   simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 

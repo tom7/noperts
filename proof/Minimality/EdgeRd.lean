@@ -77,7 +77,7 @@ theorem h1_core {zv zm zf zgf zgv zw s : ℝ} (hs0 : 0 < s) (hs1 : s < 1)
 through `m, f, g_f`): `m` above the chord (`t_m > 0 > t_f`, `0 < s_m < s_f`) and (H4)
 `σ_vf < σ_g` give (H2) `σ_mf < σ_g`; the foot `λ f = g_v + μ (g_f − g_v)` of the double normal
 on the open chord gives `D(v) > 0 > D(f)`. -/
-theorem rd_coords' {sm tm sf tf s1 t1 s2 t2 lam mu : ℝ}
+private theorem rd_coords' {sm tm sf tf s1 t1 s2 t2 lam mu : ℝ}
     (hsm : 0 < sm) (hmf : sm < sf) (htm : 0 < tm) (htf : tf < 0) (h12 : s1 < s2)
     (hH4 : tf * (s2 - s1) < sf * (t2 - t1))
     (hl0 : 0 < lam) (hl1 : lam < 1) (hcs : lam * sf = s1 + mu * (s2 - s1))

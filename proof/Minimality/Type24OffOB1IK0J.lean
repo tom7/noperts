@@ -59,28 +59,28 @@ def Q4 (x : Fin 7 → ℝ³) (w : ℝ³) (a b c d : Fin 7) : Prop :=
 
 /-! ### The rim certificates -/
 
-theorem j36_ok : viewOK levJ36 rimJ0264 {2, 3, 6, 7, 8} {0, 1, 4, 5} [(0, 0, .neg), (2, 0, .pos)] [] []
+private theorem j36_ok : viewOK levJ36 rimJ0264 {2, 3, 6, 7, 8} {0, 1, 4, 5} [(0, 0, .neg), (2, 0, .pos)] [] []
     [[(2, 0), (4, 0), (2, 6), (4, 6)], [(0, 2), (6, 2), (0, 4), (6, 4)]] = true := by
   decide
 
-theorem j25a_ok : viewOK levJ25 rimJ0536 {0, 1, 2, 5, 6, 7} {3, 4, 8} [(1, 0, .pos), (4, 0, .neg), (8, 0, .neg)]
+private theorem j25a_ok : viewOK levJ25 rimJ0536 {0, 1, 2, 5, 6, 7} {3, 4, 8} [(1, 0, .pos), (4, 0, .neg), (8, 0, .neg)]
     [] [] [[(5, 0), (6, 0), (5, 3), (6, 3)], [(0, 5), (3, 5), (0, 6), (3, 6)]] = true := by
   decide
 
-theorem j25b_ok : viewOK levJ25 rimJ0435 {0, 1, 2, 4, 5, 6, 7, 8} {3} [(1, 0, .pos), (4, 0, .pos), (8, 0, .pos)]
+private theorem j25b_ok : viewOK levJ25 rimJ0435 {0, 1, 2, 4, 5, 6, 7, 8} {3} [(1, 0, .pos), (4, 0, .pos), (8, 0, .pos)]
     [] [] [[(4, 0), (5, 0), (4, 3), (5, 3)], [(0, 4), (3, 4), (0, 5), (3, 5)]] = true := by
   decide
 
-theorem j23_ok : viewOK levJ23 rimJ0536 {0, 1, 2, 5, 6, 7} {3, 4, 8} [(1, 0, .pos), (4, 0, .neg), (7, 2, .pos)]
+private theorem j23_ok : viewOK levJ23 rimJ0536 {0, 1, 2, 5, 6, 7} {3, 4, 8} [(1, 0, .pos), (4, 0, .neg), (7, 2, .pos)]
     [] [] [[(5, 0), (6, 0), (5, 3), (6, 3)], [(0, 5), (3, 5), (0, 6), (3, 6)]] = true := by
   decide
 
-theorem j50_ok : viewOK levJ50 rimJ0264 {2, 3, 6, 7, 8} {0, 1, 4, 5} [(5, 0, .neg), (7, 0, .pos), (8, 0, .pos)]
+private theorem j50_ok : viewOK levJ50 rimJ0264 {2, 3, 6, 7, 8} {0, 1, 4, 5} [(5, 0, .neg), (7, 0, .pos), (8, 0, .pos)]
     [] [] [[(2, 0), (4, 0), (2, 6), (4, 6)], [(0, 2), (6, 2), (0, 4), (6, 4)]] = true := by
   decide
 
 /-- Rim `0 1 6 3 5` of `J23` (`016` down): `3` at the bottom, `5 < 0`, `1` not a valley. -/
-theorem j23b_ok : viewOK levJ23 rimJ01635 {0, 2, 5, 6, 7} {1, 3, 4, 8} [(1, 0, .neg), (4, 0, .neg), (7, 2, .pos)]
+private theorem j23b_ok : viewOK levJ23 rimJ01635 {0, 2, 5, 6, 7} {1, 3, 4, 8} [(1, 0, .neg), (4, 0, .neg), (7, 2, .pos)]
     [] [] [[(3, 5)], [(3, 6)], [(5, 0)], [(0, 1), (6, 1)]] = true := by
   decide
 
@@ -127,7 +127,7 @@ theorem k0j_f26 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 
   linarith
 
 /-- The `Q4` letter as the lex clauses of the view. -/
-theorem k0j_q4 (F : S0xFac 9 s0x_S24 x) (L : Fin 3 → Lev) {a b c d : Fin 7}
+private theorem k0j_q4 (F : S0xFac 9 s0x_S24 x) (L : Fin 3 → Lev) {a b c d : Fin 7}
     (h : Q4 x ((L 0).vec F 0) a b c d) :
     LexRimFacts F L (fun _ => 0) [[(b, a), (d, a), (b, c), (d, c)], [(a, b), (c, b), (a, d), (c, d)]] :=
   ⟨h.1.imp lexLt3_of_lt (Or.imp lexLt3_of_lt (Or.imp lexLt3_of_lt lexLt3_of_lt)),
@@ -164,7 +164,7 @@ def K0J0Res (F : S0xFac 9 s0x_S24 x) : Prop :=
   det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0 → F.f 3 (x 2) = F.f 3 (x 6) → ¬ K0JGood F
 
 /-- **Off the lex cells `kJ = 0 ∩ S3` has no `K0JGood`** (`lexAny_of_k0j`). -/
-theorem k0J0Res_of (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) {s t : ℝ} (hst : 1 < s + t)
+private theorem k0J0Res_of (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) {s t : ℝ} (hst : 1 < s + t)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hL : ¬ Gen.LexAny F) : K0J0Res F :=
   fun hkJ hS3 hG => hL (lexAny_of_k0j F hkJ hS3 h4 hst hdec hG)
 

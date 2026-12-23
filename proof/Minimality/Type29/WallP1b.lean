@@ -35,7 +35,7 @@ namespace Minimality.H29.P1A205
 variable {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ}
 
 /-- A205 section 3c in the frame `X = x4 - x1`, `Y = x5 - x1`, `P = x3 - x4`. -/
-theorem alg3c (X Y P : ℝ³)
+private theorem alg3c (X Y P : ℝ³)
     (hq0 : a * (1 - k) = c * (1 - h)) (hh : 0 < h) (hhk : h < k) (hk1 : k < 1) (hha : h < a)
     (he : 0 ≤ e) (hck : k < c)
     (r13 : ⟪k • P - (1 + c - k) • X - e • Y, -(1 - k) • P - (1 + c - k) • X - e • Y⟫ ≤ 0)
@@ -54,45 +54,45 @@ theorem alg3c (X Y P : ℝ³)
 
 /-! ### The frame `X = x4 - x1`, `Y = x5 - x1`, `P = x3 - x4` -/
 
-theorem fr24 (N : NF29 x) (L : Lt N a b h c e k s t) :
+private theorem fr24 (N : NF29 x) (L : Lt N a b h c e k s t) :
     x 2 - x 4 = k • (x 3 - x 4) - (1 + c - k) • (x 4 - x 1) - e • (x 5 - x 1) := by
   rw [L.hc, L.he, L.hk, N.x1, N.x2, N.x3, N.x4, N.x5]; simp only [nfP]; module
 
-theorem fr23 (N : NF29 x) (L : Lt N a b h c e k s t) :
+private theorem fr23 (N : NF29 x) (L : Lt N a b h c e k s t) :
     x 2 - x 3 = -(1 - k) • (x 3 - x 4) - (1 + c - k) • (x 4 - x 1) - e • (x 5 - x 1) := by
   rw [L.hc, L.he, L.hk, N.x1, N.x2, N.x3, N.x4, N.x5]; simp only [nfP]; module
 
-theorem fr02 (N : NF29 x) (L : Lt N a b h c e k s t) :
+private theorem fr02 (N : NF29 x) (L : Lt N a b h c e k s t) :
     x 0 - x 2 = (h - k) • (x 3 - x 4) + (h - a - k + c) • (x 4 - x 1) + (b + e) • (x 5 - x 1) := by
   rw [L.ha, L.hb, L.hh, L.hc, L.he, L.hk, N.x0, N.x1, N.x2, N.x3, N.x4, N.x5]; simp only [nfP]; module
 
-theorem fr03 (N : NF29 x) (L : Lt N a b h c e k s t) :
+private theorem fr03 (N : NF29 x) (L : Lt N a b h c e k s t) :
     x 0 - x 3 = (h - 1) • (x 3 - x 4) + (h - a - 1) • (x 4 - x 1) + b • (x 5 - x 1) := by
   rw [L.ha, L.hb, L.hh, N.x0, N.x1, N.x3, N.x4, N.x5]; simp only [nfP]; module
 
-theorem fr05 (N : NF29 x) (L : Lt N a b h c e k s t) :
+private theorem fr05 (N : NF29 x) (L : Lt N a b h c e k s t) :
     x 0 - x 5 = h • (x 3 - x 4) + (h - a) • (x 4 - x 1) + (b - 1) • (x 5 - x 1) := by
   rw [L.ha, L.hb, L.hh, N.x0, N.x1, N.x3, N.x4, N.x5]; simp only [nfP]; module
 
-theorem fr46 (N : NF29 x) (L : Lt N a b h c e k s t) :
+private theorem fr46 (N : NF29 x) (L : Lt N a b h c e k s t) :
     x 4 - x 6 = (1 - s) • (x 4 - x 1) - t • (x 5 - x 1) := by
   rw [L.hs, L.ht, N.x1, N.x4, N.x5, N.x6]; simp only [nfP]; module
 
-theorem fr56 (N : NF29 x) (L : Lt N a b h c e k s t) :
+private theorem fr56 (N : NF29 x) (L : Lt N a b h c e k s t) :
     x 5 - x 6 = -s • (x 4 - x 1) + (1 - t) • (x 5 - x 1) := by
   rw [L.hs, L.ht, N.x1, N.x4, N.x5, N.x6]; simp only [nfP]; module
 
-theorem frQ (N : NF29 x) (L : Lt N a b h c e k s t) :
+private theorem frQ (N : NF29 x) (L : Lt N a b h c e k s t) :
     QQ x h k = -(k * a - h * c) • (x 4 - x 1) + (k * b + h * e) • (x 5 - x 1) := by
   rw [QQ_eq N L]; module
 
-theorem frT (x : Fin 7 → ℝ³) :
+private theorem frT (x : Fin 7 → ℝ³) :
     TT x a h c e k = (h * (1 + c - k)) • (x 3 - x 4) - (a - h) • ((1 + c - k) • (x 4 - x 1) + e • (x 5 - x 1)) := by
   unfold TT
   rw [show x 3 - x 1 = (x 3 - x 4) + (x 4 - x 1) by abel]; module
 
 /-- **Row (13)** (A205 3b): `(A - X) D ≤ 0`, via `Far.row_D`. -/
-theorem row13_0 (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
+private theorem row13_0 (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (hg : 0 < 1 + c - k) (hJ : a * (k - 1) - h * c < 0) (hk1 : k < 1) (hs1 : 1 < s)
     (hKh : h ≤ k * a - h * c) (hm1 : 0 < (1 + c - k) * (1 - b) - e * (a - h))
     (hL : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c))

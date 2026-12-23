@@ -29,7 +29,7 @@ theorem h8_108 {p q r d e f a b c : ℝ} (hp : 0 < p) (hc : 0 < c) (hb : b < 0) 
   linarith
 
 /-- the scalar core -/
-theorem key108 {g i j k y p q r d f μ δ : ℝ} (hi : 0 ≤ i) (hj : 0 ≤ j) (hjk : j < k)
+private theorem key108 {g i j k y p q r d f μ δ : ℝ} (hi : 0 ≤ i) (hj : 0 ≤ j) (hjk : j < k)
     (hW : 0 < g - i ^ 2) (hp0 : 0 < p) (hp1 : p < 1)
     (hr0 : 0 < r) (hr1 : r < 1) (hd0 : 0 < d) (hdp : p < d)
     (hμ : μ * (g - i ^ 2) = (1 + i) * j + (g + i) * k)
@@ -99,7 +99,7 @@ theorem key108 {g i j k y p q r d f μ δ : ℝ} (hi : 0 ≤ i) (hj : 0 ≤ j) (
 /-! ### facet signs at `R = -A + (1 + μ z) B + z C` (raw facet values) -/
 
 /-- facet 2 (025): `n2(R) < 0` -/
-theorem n2_108 {f1 f6 d e f μ z : ℝ} (hf1 : f1 < 0) (hf : 0 < f) (hz : 0 < z)
+private theorem n2_108 {f1 f6 d e f μ z : ℝ} (hf1 : f1 < 0) (hf : 0 < f) (hz : 0 < z)
     (hμ5 : f * μ < d + e - 1) (E : 0 - f1 = d * (0 - f1) + e * (0 - f1) + f * (f6 - f1)) :
     -1 * (0 - f1) + (1 + μ * z) * (0 - f1) + z * (f6 - f1) < 0 := by
   have key : f * (-1 * (0 - f1) + (1 + μ * z) * (0 - f1) + z * (f6 - f1)) =
@@ -110,7 +110,7 @@ theorem n2_108 {f1 f6 d e f μ z : ℝ} (hf1 : f1 < 0) (hf : 0 < f) (hz : 0 < z)
   nlinarith [mul_nonneg hf.le hn]
 
 /-- facet 4 (046): `f2 - f1 < 0` from `a + c > 1` -/
-theorem b4_108 {f1 f2 a b c : ℝ} (hf1 : f1 < 0) (hb : 0 < b) (hac : 1 < a + c)
+private theorem b4_108 {f1 f2 a b c : ℝ} (hf1 : f1 < 0) (hb : 0 < b) (hac : 1 < a + c)
     (E : 0 - f1 = a * (0 - f1) + b * (f2 - f1) + c * (0 - f1)) : f2 - f1 < 0 := by
   have key : b * (f2 - f1) = f1 * (a + c - 1) := by linear_combination -E
   have : b * (f2 - f1) < 0 := by rw [key]; exact mul_neg_of_neg_of_pos hf1 (by linarith)
@@ -118,17 +118,17 @@ theorem b4_108 {f1 f2 a b c : ℝ} (hf1 : f1 < 0) (hb : 0 < b) (hac : 1 < a + c)
   nlinarith [mul_nonneg hb.le hn]
 
 /-- facet 4: `n4(R) < 0` -/
-theorem n4_108 {f1 f2 y z : ℝ} (hf1 : f1 < 0) (hb4 : f2 - f1 < 0) (hz1 : z < 1)
+private theorem n4_108 {f1 f2 y z : ℝ} (hf1 : f1 < 0) (hb4 : f2 - f1 < 0) (hz1 : z < 1)
     (hy : 0 < y) : -1 * (0 - f1) + y * (f2 - f1) + z * (0 - f1) < 0 := by
   nlinarith [mul_pos hy (neg_pos.2 hb4), mul_pos (sub_pos.2 hz1) (neg_pos.2 hf1)]
 
 /-- facet 6 (235): `n6(R) > 0` -/
-theorem n6_108 {f0 f1 f6 μ z : ℝ} (hf0 : f0 < 0) (hf1 : f1 < 0) (hj6 : 0 ≤ f6 - f1) (hμ : 0 ≤ μ)
+private theorem n6_108 {f0 f1 f6 μ z : ℝ} (hf0 : f0 < 0) (hf1 : f1 < 0) (hj6 : 0 ≤ f6 - f1) (hμ : 0 ≤ μ)
     (hz : 0 < z) : 0 < -1 * (f0 - f1) + (1 + μ * z) * (0 - f1) + z * (f6 - f1) := by
   nlinarith [mul_nonneg hμ (mul_pos hz (neg_pos.2 hf1)).le, mul_nonneg hz.le hj6]
 
 /-- facet 8 (346): `n8(R) < 0` -/
-theorem n8_108 {p q r a b c y z : ℝ} (hp : 0 < p) (hc : 0 < c) (hb : b < 0) (hq : 0 < q)
+private theorem n8_108 {p q r a b c y z : ℝ} (hp : 0 < p) (hc : 0 < c) (hb : b < 0) (hq : 0 < q)
     (hv3 : p * a + q * b = (1 - r) * c) (hpz : p * z < 1 - r) (hy : 0 < y) :
     -1 * a + y * b + z * c < 0 := by
   have h1 : p * z * c < (1 - r) * c := mul_lt_mul_of_pos_right hpz hc

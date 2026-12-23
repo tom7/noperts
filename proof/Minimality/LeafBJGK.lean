@@ -10,7 +10,7 @@ namespace Minimality.LeafB.JGKCore
 
 set_option maxHeartbeats 1000000 in
 /-- A149 (16) with (17)-(20).  `X = 1 - i`; `m` is `mu126`. -/
-theorem cap16 {l X j k Y B M c0 c1 R0 z m : ℝ}
+private theorem cap16 {l X j k Y B M c0 c1 R0 z m : ℝ}
     (hi : 0 ≤ 1 - X) (hk : 0 ≤ k) (hX : 0 < X) (hXY : 0 < X * Y - k ^ 2)
     (hh0 : 0 < j - k) (hh1 : j - k < 1) (hB0 : 0 < B) (hB1 : B ≤ 1) (hl : 0 < l)
     (hM : l + (1 + l) * (1 - B) < M)
@@ -177,7 +177,7 @@ theorem cap16 {l X j k Y B M c0 c1 R0 z m : ℝ}
   linarith [h20, K3, mul_nonneg hc1pos.le hnn]
 
 /-- A149 3a: `i W ≤ l δ` and `R0 ≥ E D`. -/
-theorem metric3a {l i j k Y B M : ℝ}
+private theorem metric3a {l i j k Y B M : ℝ}
     (hl : 0 < l) (hi : 0 ≤ i) (hk : 0 ≤ k) (hj : 0 ≤ j) (hg : 0 < l - i) (hY : 0 < Y)
     (hB0 : 0 < B) (hB1 : B ≤ 1) (hM : 0 < M) (hkl : k < l)
     (cap7 : (M + B) * ((Y + j) * i + (l - i + j) * k) ≤ (1 - B) * ((l - i) * Y - j ^ 2)) :
@@ -233,7 +233,7 @@ theorem delta_W {l i B M : ℝ} (hl : 0 < l)
     l * ((M + B) - l * (1 - B)) ≤ ((l - i) * (1 - i) - i ^ 2) * (M + 1) := by
   nlinarith [mul_le_mul_of_nonneg_left hiW (by linarith : (0:ℝ) ≤ 1 + l)]
 
-theorem F27 {l h B M A1 B1 : ℝ} (hl : 0 < l) (hh0 : 0 < h) (hh1 : h < 1)
+private theorem F27 {l h B M A1 B1 : ℝ} (hl : 0 < l) (hh0 : 0 < h) (hh1 : h < 1)
     (hB0 : 0 < B) (hB1 : B ≤ 1) (hM : l + h + (1 + l) * (1 - B) < M)
     (hA1 : A1 * (M + 1) = M * ((M + B) - l * (1 - B) + 1))
     (hB1d : B1 * M = (M + B) * ((M + B) + l * B)) :
@@ -261,7 +261,7 @@ theorem F27 {l h B M A1 B1 : ℝ} (hl : 0 < l) (hh0 : 0 < h) (hh1 : h < 1)
     rw [hA1]
   nlinarith [t1, t2, t3, hε]
 
-theorem F28' {l h μ B M : ℝ} (hl : 0 < l) (hh0 : 0 < h) (hB1 : B ≤ 1)
+private theorem F28' {l h μ B M : ℝ} (hl : 0 < l) (hh0 : 0 < h) (hB1 : B ≤ 1)
     (hM : l + h + (1 + l) * (1 - B) < M) (hhμ : h ≤ l * μ) (hμ0 : 0 < μ)
     (hμM : μ * (M + 2) < M) :
     (μ + h) * ((M + B) - l * (1 - B) + 1) ≤ (1 + l) * (M + 1) := by
@@ -280,7 +280,7 @@ theorem F28' {l h μ B M : ℝ} (hl : 0 < l) (hh0 : 0 < h) (hB1 : B ≤ 1)
   nlinarith
 
 set_option maxHeartbeats 1000000 in
-theorem cmp {l h μ B M ν B1 aL bL S : ℝ} (hl : 0 < l) (hh0 : 0 < h) (hh1 : h < 1)
+private theorem cmp {l h μ B M ν B1 aL bL S : ℝ} (hl : 0 < l) (hh0 : 0 < h) (hh1 : h < 1)
     (hB0 : 0 < B) (hB1 : B ≤ 1) (hμ0 : 0 < μ) (hhμ : h ≤ l * μ) (hμM : μ * (M + 2) < M)
     (hM : l + h + (1 + l) * (1 - B) < M)
     (hν : ν * (M + 1) = (M + B) - l * (1 - B) + 1)

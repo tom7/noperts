@@ -12,12 +12,12 @@ namespace Minimality.A113a
 variable {p m h κ u v0 R lam θ d Q D4 R0 : ℝ}
 
 /-- regime `d >= η + κ`: basic consequences -/
-theorem b0_nonneg (c : Sc p m h κ u v0 R lam θ d Q D4 R0) (hd : 1 - lam + κ ≤ d) :
+private theorem b0_nonneg (c : Sc p m h κ u v0 R lam θ d Q D4 R0) (hd : 1 - lam + κ ≤ d) :
     κ ≤ d * (1 - θ) := by
   linarith [c.htd, c.hhη]
 
 /-- the Sc fields plus `hL`, `hG` give the A118 `Core` hypotheses with `l = p L` -/
-theorem toCore (c : Sc p m h κ u v0 R lam θ d Q D4 R0) {L : ℝ} (hL : L * p * (lam - κ) = lam - m)
+private theorem toCore (c : Sc p m h κ u v0 R lam θ d Q D4 R0) {L : ℝ} (hL : L * p * (lam - κ) = lam - m)
     (hG : R * (1 - θ) - D4 * R0 + L * (Q + κ * (R + D4 * θ)) ≤ 0) :
     Minimality.A118.Core p m h κ u R lam θ d Q R0 (p * L) := by
   have hl := pL_pos c hL

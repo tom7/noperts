@@ -38,7 +38,7 @@ open scoped RealInnerProductSpace
 /-- Lexicographic comparison in `s z`, then `s w`. -/
 def LexS (s z w z' w' : ℝ) : Prop := s * z < s * z' ∨ (z = z' ∧ s * w < s * w')
 
-theorem runSeq_add_const {K L c : ℕ} {s : ℝ} {z : ZMod K → ℝ} (k : ℝ)
+private theorem runSeq_add_const {K L c : ℕ} {s : ℝ} {z : ZMod K → ℝ} (k : ℝ)
     (h : RunSeq K L c s z) : RunSeq K L c s (fun i => z i + k) := by
   have m : ∀ a b : ZMod K, s * z a < s * z b → s * (z a + k) < s * (z b + k) := by
     intro a b hab; rw [mul_add, mul_add]; linarith
@@ -250,7 +250,7 @@ def TripleF (Q1 Q2 : ℝ → ℝ → Prop) (z0 : ℝ) (r1 r2 : ℝ²) (A zA B zB
     0 < r2 0 * (A * r1 0 - B * r2 0) + r2 1 * (A * r1 1 - B * r2 1))
 
 /-- A chain on the empty side of a one-sided face is a single edge. -/
-theorem ChainOK.eq_one_of_oneSided {Q : ℝ → ℝ → Prop} {z0 σ : ℝ} {m : ℕ} {ca cz : ℕ → ℝ}
+private theorem ChainOK.eq_one_of_oneSided {Q : ℝ → ℝ → Prop} {z0 σ : ℝ} {m : ℕ} {ca cz : ℕ → ℝ}
     (C : ChainOK Q z0 σ m ca cz) (hfar : cz m = z0)
     (h : ∀ a z, Q a z → ¬ (a = 0 ∧ z = z0) → ¬ (a = ca m ∧ z = z0) → σ * z < σ * z0) :
     m = 1 := by
@@ -581,13 +581,13 @@ theorem TieHW.map {Rb : Prop} {Q1 Q2 : Finset ℝ³} {v p q : ℝ³} {h h' : ℝ
     · exact Or.inr (Or.inr (Or.inr (by rw [← hlin, ← hlin, hip]; exact H)))
 
 /-- The angle at the far end `p` of the tied triangle in oblique coordinates. -/
-theorem angle_frame1 {O r1 r2 : ℝ²} {p q v : ℝ³} {A B c z0 : ℝ} (hp : p = oblPt O r1 r2 A 0 c)
+private theorem angle_frame1 {O r1 r2 : ℝ²} {p q v : ℝ³} {A B c z0 : ℝ} (hp : p = oblPt O r1 r2 A 0 c)
     (hq : q = oblPt O r1 r2 0 B c) (hv : v = oblPt O r1 r2 0 0 z0) :
     ⟪q - p, p - v⟫ = A * (r1 0 * (B * r2 0 - A * r1 0) + r1 1 * (B * r2 1 - A * r1 1)) := by
   rw [hp, hq, hv]; exact inner_obl_angle1 O r1 r2 A B c z0
 
 /-- The angle at the far end `q`. -/
-theorem angle_frame2 {O r1 r2 : ℝ²} {p q v : ℝ³} {A B c z0 : ℝ} (hp : p = oblPt O r1 r2 A 0 c)
+private theorem angle_frame2 {O r1 r2 : ℝ²} {p q v : ℝ³} {A B c z0 : ℝ} (hp : p = oblPt O r1 r2 A 0 c)
     (hq : q = oblPt O r1 r2 0 B c) (hv : v = oblPt O r1 r2 0 0 z0) :
     ⟪p - q, q - v⟫ = B * (r2 0 * (A * r1 0 - B * r2 0) + r2 1 * (A * r1 1 - B * r2 1)) := by
   rw [show p - q = -(q - p) by abel, inner_neg_left, hp, hq, hv, inner_obl_angle2, neg_neg]
@@ -598,7 +598,7 @@ set_option maxHeartbeats 4000000 in
 the shared vertex is a strict top or bottom of its face (`VTie`).  The points of `V` are
 `oblPt O r1 r2 (a p) (b p) (p 2)`; `Q1` lies on the ray `b = 0`, `Q2` on `a = 0`,
 every other point at `a, b > 0`. -/
-theorem isRupert_vertex_coords_tieW {Rb : Prop} (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q1 Q2 : Finset ℝ³)
+private theorem isRupert_vertex_coords_tieW {Rb : Prop} (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q1 Q2 : Finset ℝ³)
     (v : ℝ³) (a b : ℝ³ → ℝ) (hy : ∀ p ∈ V, p = oblPt O r1 r2 (a p) (b p) (p 2))
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hint : Q1 ∩ Q2 = {v})
     (hb1 : ∀ p ∈ Q1, b p = 0) (hb1' : ∀ p ∈ V, p ∉ Q1 → 0 < b p)
@@ -886,7 +886,7 @@ set_option maxHeartbeats 4000000 in
 /-- **Lemma T over a vertex at the tie, the planes vertical.**  `Q1`, `Q2` are facets
 (functionals `f1`, `f2`) meeting in `v`, both planes containing the vertical line
 through `v`. -/
-theorem isRupert_facets_vertex_vertical_tieW {Rb : Prop} (V Q1 Q2 : Finset ℝ³) (v : ℝ³)
+private theorem isRupert_facets_vertex_vertical_tieW {Rb : Prop} (V Q1 Q2 : Finset ℝ³) (v : ℝ³)
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hint : Q1 ∩ Q2 = {v}) (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ)
     (z1 : ∀ p ∈ Q1, f1 p = 0) (n1 : ∀ p ∈ V, p ∉ Q1 → f1 p < 0)
     (z2 : ∀ p ∈ Q2, f2 p = 0) (n2 : ∀ p ∈ V, p ∉ Q2 → f2 p < 0)
@@ -1019,7 +1019,7 @@ collinear, no segment parallel to `e`, distinct depths along `e` at the far ends
 (the point of `Q1` where `f2` is least, that of `Q2` where `f1` is least), and
 every point off both facets inside the shadow triangle of `v` and some `xa ∈
 Q1`, `xb ∈ Q2`. -/
-theorem isRupert_facets_vertex_tieW {Rb : Prop} (V Q1 Q2 : Finset ℝ³) (v : ℝ³)
+private theorem isRupert_facets_vertex_tieW {Rb : Prop} (V Q1 Q2 : Finset ℝ³) (v : ℝ³)
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hint : Q1 ∩ Q2 = {v}) (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ)
     (z1 : ∀ p ∈ Q1, f1 p = 0) (n1 : ∀ p ∈ V, p ∉ Q1 → f1 p < 0)
     (z2 : ∀ p ∈ Q2, f2 p = 0) (n2 : ∀ p ∈ V, p ∉ Q2 → f2 p < 0)
@@ -1114,7 +1114,7 @@ set_option maxHeartbeats 4000000 in
 with `TriGenFar` at the line of their planes, and every point off both facets
 inside the shadow triangle of `v`, `xa ∈ Q1`, `xb ∈ Q2` (stated with any facet
 functionals `f1`, `f2`): Rupert. -/
-theorem isRupert_of_facets_vertex_tieW {Rb : Prop} (V : Finset ℝ³) (hgen : NoThreeCollinear V)
+private theorem isRupert_of_facets_vertex_tieW {Rb : Prop} (V : Finset ℝ³) (hgen : NoThreeCollinear V)
     (Q1 Q2 : Finset ℝ³) (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (h1f : IsFacet V Q1) (h2f : IsFacet V Q2)
     (v : ℝ³) (hint : Q1 ∩ Q2 = {v}) (hne1 : ∃ p ∈ Q1, p ≠ v) (hne2 : ∃ p ∈ Q2, p ≠ v)
     (hT : TriGenTieW Rb V Q1 Q2 v)
@@ -1193,7 +1193,7 @@ theorem isRupert_of_facets_vertex_tieT (V : Finset ℝ³) (hgen : NoThreeColline
 /-! ### A triangle face settles the triple tie -/
 
 /-- `k × u = 0` for `k = n × e` and `u` orthogonal to `n` and `e`. -/
-theorem cross_cross_perp_zero {n e u : ℝ³} (h1 : ⟪n, u⟫ = 0) (h2 : ⟪e, u⟫ = 0) :
+private theorem cross_cross_perp_zero {n e u : ℝ³} (h1 : ⟪n, u⟫ = 0) (h2 : ⟪e, u⟫ = 0) :
     cross (cross n e) u = 0 := by
   simp only [PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial] at h1 h2
   ext j; fin_cases j

@@ -31,13 +31,13 @@ variable {x : Fin 7 → ℝ³}
 def A115Cut {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   ⟪F.N 1, cross (x 6 - x 0) (x 2 - x 0)⟫ = 0 ∨ F.f 7 (x 0) < F.f 7 (x 1)
 
-theorem a115Cut_of_anyFaceChord {F : S0xFac 9 s0x_S24 x} (hA : ¬ Gen.AnyFaceChord F) : A115Cut F := by
+private theorem a115Cut_of_anyFaceChord {F : S0xFac 9 s0x_S24 x} (hA : ¬ Gen.AnyFaceChord F) : A115Cut F := by
   by_contra h
   rw [A115Cut, not_or, not_lt] at h
   exact hA ⟨1, b1tx2a115_faceChordView_1F F h.1 h.2⟩
 
 /-- [PROVED] **On the hole, `A115Cut` holds on both sides.** -/
-theorem a115Cut_of_hole {F : S0xFac 9 s0x_S24 x} (hF : HoleFull x F) : A115Cut F ∧ A115Cut (sym24 F) := by
+private theorem a115Cut_of_hole {F : S0xFac 9 s0x_S24 x} (hF : HoleFull x F) : A115Cut F ∧ A115Cut (sym24 F) := by
   have hA : ¬ Gen.AnyFaceChord F := hF.1.2.2.1
   refine ⟨a115Cut_of_anyFaceChord hA, a115Cut_of_anyFaceChord fun h => hA ?_⟩
   exact anyFaceChord_of_sym F h

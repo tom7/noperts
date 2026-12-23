@@ -50,7 +50,7 @@ theorem e12_p_pos (F : S0xFac 9 s0x_S24 x) : 0 < ⟪x 2 - x 1, x 2 - x 1⟫ :=
 
 /-- **`K0F36`: `6` below `3` along `x 2 - x 1`** from `g ≥ 0`, `m ≤ p`, `b3 + c3 > 1`, `c3 ≤ 1` (certificate
 `a3 g + (b3 + c3 - 1) p + (1 - c3) (p - m)`). -/
-theorem e12_63_of (F : S0xFac 9 s0x_S24 x) (hg : 0 ≤ ⟪x 0 - x 1, x 2 - x 1⟫)
+private theorem e12_63_of (F : S0xFac 9 s0x_S24 x) (hg : 0 ≤ ⟪x 0 - x 1, x 2 - x 1⟫)
     (hmp : ⟪x 6 - x 1, x 2 - x 1⟫ ≤ ⟪x 2 - x 1, x 2 - x 1⟫) (h3 : 1 < oblX2 x 3 + oblX6 x 3)
     (hc3 : oblX6 x 3 ≤ 1) : ⟪x 6, x 2 - x 1⟫ < ⟪x 3, x 2 - x 1⟫ := by
   have ha3 : 0 < oblX0 x 3 := (M4.type24OfFac F).X0_pos (by decide)
@@ -62,7 +62,7 @@ theorem e12_63_of (F : S0xFac 9 s0x_S24 x) (hg : 0 ≤ ⟪x 0 - x 1, x 2 - x 1�
       ⟪x 2 - x 1, x 2 - x 1⟫ - ⟪x 6 - x 1, x 2 - x 1⟫)]
 
 /-- **`K0F46`: `6` below `4` along `x 2 - x 1`** from `g ≥ 0`, `m ≤ p`, `b4 + c4 > 1`, `c4 ≤ 1`. -/
-theorem e12_64_of (F : S0xFac 9 s0x_S24 x) (hg : 0 ≤ ⟪x 0 - x 1, x 2 - x 1⟫)
+private theorem e12_64_of (F : S0xFac 9 s0x_S24 x) (hg : 0 ≤ ⟪x 0 - x 1, x 2 - x 1⟫)
     (hmp : ⟪x 6 - x 1, x 2 - x 1⟫ ≤ ⟪x 2 - x 1, x 2 - x 1⟫) (h4 : 1 < oblX2 x 4 + oblX6 x 4)
     (hc4 : oblX6 x 4 ≤ 1) : ⟪x 6, x 2 - x 1⟫ < ⟪x 4, x 2 - x 1⟫ := by
   have ha4 : 0 < oblX0 x 4 := (M4.type24OfFac F).X0_pos (by decide)
@@ -74,7 +74,7 @@ theorem e12_64_of (F : S0xFac 9 s0x_S24 x) (hg : 0 ≤ ⟪x 0 - x 1, x 2 - x 1�
       ⟪x 2 - x 1, x 2 - x 1⟫ - ⟪x 6 - x 1, x 2 - x 1⟫)]
 
 /-- **`K0F34`: `4` below `3` along `x 2 - x 1`** from `g ≥ 0`, `m ≤ p`, `a4 ≤ a3`, `σ4 < σ3`, `c3 ≤ c4`. -/
-theorem e12_43_of (F : S0xFac 9 s0x_S24 x) (hg : 0 ≤ ⟪x 0 - x 1, x 2 - x 1⟫)
+private theorem e12_43_of (F : S0xFac 9 s0x_S24 x) (hg : 0 ≤ ⟪x 0 - x 1, x 2 - x 1⟫)
     (hmp : ⟪x 6 - x 1, x 2 - x 1⟫ ≤ ⟪x 2 - x 1, x 2 - x 1⟫) (ha : oblX0 x 4 ≤ oblX0 x 3)
     (hs : oblX2 x 4 + oblX6 x 4 < oblX2 x 3 + oblX6 x 3) (hc : oblX6 x 3 ≤ oblX6 x 4) :
     ⟪x 4, x 2 - x 1⟫ < ⟪x 3, x 2 - x 1⟫ := by
@@ -110,7 +110,7 @@ def K0E12GRes (F : S0xFac 9 s0x_S24 x) : Prop :=
             oblX2 x 3 + oblX6 x 3 ≤ oblX2 x 4 + oblX6 x 4 ∨ oblX6 x 4 < oblX6 x 3))))
 
 /-- **`K0S3TieRes` narrows to `K0E12GRes`** under `CbarIn` (`e12_63_of`, `e12_64_of`, `e12_43_of`). -/
-theorem k0E12GRes_of (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) (hT : K0S3TieRes F) : K0E12GRes F := by
+private theorem k0E12GRes_of (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) (hT : K0S3TieRes F) : K0E12GRes F := by
   intro hS3 h01
   rcases lt_or_ge ⟪x 0 - x 1, x 2 - x 1⟫ 0 with hg | hg
   · exact Or.inl (Or.inl hg)

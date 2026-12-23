@@ -41,8 +41,8 @@ def rimW4 : ZMod 4 → Fin 7 := ![0, 5, 2, 6]
 def UW4 : Finset (Fin 9) := {0, 1, 2, 5}
 def DnW4 : Finset (Fin 9) := {3, 4, 6, 7, 8}
 
-theorem rimW4_cyc : S0xCycUD s0x_S24 rimW4 UW4 DnW4 := by decide
-theorem rimW4_inj : Function.Injective rimW4 := by decide
+private theorem rimW4_cyc : S0xCycUD s0x_S24 rimW4 UW4 DnW4 := by decide
+private theorem rimW4_inj : Function.Injective rimW4 := by decide
 
 /-- Facet `t` is up in the lex view `(x 0 - x 4, x 2 - x 6, x 0 - x 5)`. -/
 def W4Up {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fin 9) : Prop :=
@@ -61,20 +61,20 @@ def W4ViewOK {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   W4Dn F 3 ∧ W4Up F 5 ∧ W4Dn F 6 ∧ W4Dn F 7 ∧ RobUniLex (w4Z F rimW4)
 
 /-- A facet through `0` but not `4` is up (level 1). -/
-theorem w4_up_of_mem (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (h0 : (0 : Fin 7) ∈ s0x_S24 t)
+private theorem w4_up_of_mem (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (h0 : (0 : Fin 7) ∈ s0x_S24 t)
     (h4 : (4 : Fin 7) ∉ s0x_S24 t) : W4Up F t := by
   left
   rw [F.inner_sub t 0 4, F.zero t 0 h0]
   linarith [F.neg t 4 h4]
 
 /-- The facet `346` is down (level 1: `4` in it, `0` not). -/
-theorem w4_dn8 (F : S0xFac 9 s0x_S24 x) : W4Dn F 8 := by
+private theorem w4_dn8 (F : S0xFac 9 s0x_S24 x) : W4Dn F 8 := by
   left
   rw [F.inner_sub 8 0 4, F.zero 8 4 (by decide)]
   linarith [F.neg 8 0 (by decide)]
 
 /-- The facet `046` is down (level 1 zero: `0`, `4` in it; level 2: `6` in it, `2` not). -/
-theorem w4_dn4 (F : S0xFac 9 s0x_S24 x) : W4Dn F 4 := by
+private theorem w4_dn4 (F : S0xFac 9 s0x_S24 x) : W4Dn F 4 := by
   right
   refine ⟨?_, Or.inl ?_⟩
   · rw [F.inner_sub 4 0 4, F.zero 4 0 (by decide), F.zero 4 4 (by decide)]; ring

@@ -51,7 +51,7 @@ def ClassH : Prop :=
 /-- The `y`-coordinate (frame) of the rim corners `m1+, m1-, m2-, xb`. -/
 noncomputable def yv (v : Fin 7) : ℝ := if v = 4 then F.S.sm else if v = 6 then 1 else 0
 
-theorem yv_facts (v : Fin 7) (hv : v = 0 ∨ v = 3 ∨ v = 4 ∨ v = 6) :
+private theorem yv_facts (v : Fin 7) (hv : v = 0 ∨ v = 3 ∨ v = 4 ∨ v = 6) :
     0 ≤ F.yv v ∧ F.yv v ≤ 1 ∧ (F.yv v = 1 → v = 6) ∧ (F.yv v = 0 → v = 0 ∨ v = 3) := by
   have h1 := F.S.sm_pos; have h2 := F.S.sm_lt
   have e0 : F.yv 0 = 0 := by simp [yv]
@@ -64,7 +64,7 @@ theorem yv_facts (v : Fin 7) (hv : v = 0 ∨ v = 3 ∨ v = 4 ∨ v = 6) :
   · rw [e4]; exact ⟨h1.le, h2.le, fun h => absurd h h2.ne, fun h => absurd h h1.ne'⟩
   · rw [e6]; exact ⟨zero_le_one, le_rfl, fun _ => rfl, fun h => by norm_num at h⟩
 
-theorem persist_nu_ne (w : ℝ³) (hw : w ≠ 0) (hA : ⟪w, x 1 - x 5⟫ = 0) (hB : ⟪w, F.e⟫ = 0) :
+private theorem persist_nu_ne (w : ℝ³) (hw : w ≠ 0) (hA : ⟪w, x 1 - x 5⟫ = 0) (hB : ⟪w, F.e⟫ = 0) :
     ⟪w, x 6 - x 5⟫ ≠ 0 := by
   intro h0
   obtain ⟨p, hp⟩ := F.toFrame7.decomp w
@@ -76,7 +76,7 @@ theorem persist_nu_ne (w : ℝ³) (hw : w ≠ 0) (hA : ⟪w, x 1 - x 5⟫ = 0) (
   rw [← hp] at h
   exact inner_self_eq_zero.mp h
 
-theorem persist_vals (w : ℝ³) (hA : ⟪w, x 1 - x 5⟫ = 0) (hB : ⟪w, F.e⟫ = 0) (v : Fin 7)
+private theorem persist_vals (w : ℝ³) (hA : ⟪w, x 1 - x 5⟫ = 0) (hB : ⟪w, F.e⟫ = 0) (v : Fin 7)
     (hv : v = 0 ∨ v = 3 ∨ v = 4 ∨ v = 6) :
     ⟪w, x v - x 5⟫ = F.yv v * ⟪w, x 6 - x 5⟫ := by
   rcases hv with rfl | rfl | rfl | rfl
@@ -90,7 +90,7 @@ theorem persist_vals (w : ℝ³) (hA : ⟪w, x 1 - x 5⟫ = 0) (hB : ⟪w, F.e�
 
 /-- The core of the classification, for a positive `ν = ⟪Y' - Y, u2⟫`: the double normal runs from
 the chord `[m1+, m1-]` to `xb`, and its perpendicularity to `e` is `ClassH`. -/
-theorem persist_core {k : ℕ} [NeZero k] (c : ZMod k → Fin 7)
+private theorem persist_core {k : ℕ} [NeZero k] (c : ZMod k → Fin 7)
     (hcr : ∀ i, c i = 0 ∨ c i = 3 ∨ c i = 4 ∨ c i = 6)
     (h0 : ∃ m, c m = 0) (h6 : ∃ m, c m = 6)
     (i j : ZMod k) (Y Y' : ℝ³) (hY : Y ∈ segment ℝ (x (c i)) (x (c (i + 1))))
@@ -205,7 +205,7 @@ theorem persist_core {k : ℕ} [NeZero k] (c : ZMod k → Fin 7)
 /-- **The persistent-pair classification** for any rim with corners among `m1+, m1-, m2-, xb` that
 contains `m1+` and `xb`, along a slide `u + eta e'` with `u, e'` both in the plane `span(u1, e)`
 (`hperp`: a vector perpendicular to `u` and `e'` is perpendicular to `u1` and `e`). -/
-theorem persist_gen {k : ℕ} [NeZero k] (c : ZMod k → Fin 7)
+private theorem persist_gen {k : ℕ} [NeZero k] (c : ZMod k → Fin 7)
     (hcr : ∀ i, c i = 0 ∨ c i = 3 ∨ c i = 4 ∨ c i = 6)
     (h0 : ∃ m, c m = 0) (h6 : ∃ m, c m = 6) (u e' : C3)
     (hperp : ∀ w : ℝ³, ⟪w, F.toFrame7.fvC u⟫ = 0 → ⟪w, F.toFrame7.fvC e'⟫ = 0 →
@@ -228,7 +228,7 @@ theorem persist_gen {k : ℕ} [NeZero k] (c : ZMod k → Fin 7)
 
 /-- `V`: a vector perpendicular to `u_vN4` and `eF1` is perpendicular to `u1` and `e` (the
 determinant is `Vp + k+ t+ > 0`). -/
-theorem perp_vN4
+private theorem perp_vN4
     (hV : 0 < -F.S.hm*F.S.sp*F.S.tp + F.S.hm*F.S.tp - F.S.hp*F.S.sp*F.S.tm + F.S.hp*F.S.tm - F.S.kp*F.S.tm)
     (w : ℝ³) (h1 : ⟪w, F.toFrame7.fvC F.S.u_vN4⟫ = 0)
     (h2 : ⟪w, F.toFrame7.fvC F.S.eF1⟫ = 0) : ⟪w, x 1 - x 5⟫ = 0 ∧ ⟪w, F.e⟫ = 0 := by
@@ -262,7 +262,7 @@ theorem noPersistHDN_or_classH_vN4
 /-- **`T_A`'s rim `(m1+, xb, m2-, m1-) = (0, 6, 4, 3)` along the circle of `0135`** (slide
 direction `(0,0,-1)`, view `u_tANR`): no persistent double normal, or `ClassH` (same hyperplane as
 `V`).  `fvC u_tANR = (t+ - 1) u1 + h+ e`, `fvC (0,0,-1) = -e`, `t+ < 1`. -/
-theorem noPersistHDN_or_classH_tANR :
+private theorem noPersistHDN_or_classH_tANR :
     NoPersistHDN (fun i : ZMod 4 => x (quad 0 6 4 3 i)) (F.toFrame7.fvC F.S.u_tANR)
         (F.toFrame7.fvC ⟨0, 0, -1⟩) ∨ F.ClassH := by
   refine F.persist_gen (quad 0 6 4 3) (fun i => ?_) ⟨0, by simp [quad_0]⟩ ⟨1, by simp [quad_1]⟩
@@ -290,13 +290,13 @@ namespace Shape20
 variable (S : Shape20)
 
 /-- `m2+ = sp xb + (1 - sp) m1+ - u_vN4` (it lies in the plane of the face, edge-on at `u_vN4`). -/
-theorem Dc_m2p (a P : C3) :
+private theorem Dc_m2p (a P : C3) :
     Dc a ((⟨0, S.sp, S.kp⟩ : C3).sub P) S.u_vN4 =
       S.sp * Dc a ((⟨0, 1, 0⟩ : C3).sub P) S.u_vN4 +
         (1 - S.sp) * Dc a ((⟨S.tp, 0, S.hp⟩ : C3).sub P) S.u_vN4 := by
   simp only [Dc, C3.sub, u_vN4]; ring
 
-theorem m2p_pos (a P : C3) (h1 : 0 ≤ Dc a ((⟨0, 1, 0⟩ : C3).sub P) S.u_vN4)
+private theorem m2p_pos (a P : C3) (h1 : 0 ≤ Dc a ((⟨0, 1, 0⟩ : C3).sub P) S.u_vN4)
     (h2 : 0 ≤ Dc a ((⟨S.tp, 0, S.hp⟩ : C3).sub P) S.u_vN4)
     (h : 0 < Dc a ((⟨0, 1, 0⟩ : C3).sub P) S.u_vN4 ∨ 0 < Dc a ((⟨S.tp, 0, S.hp⟩ : C3).sub P) S.u_vN4) :
     0 < Dc a ((⟨0, S.sp, S.kp⟩ : C3).sub P) S.u_vN4 := by
@@ -307,7 +307,7 @@ theorem m2p_pos (a P : C3) (h1 : 0 ≤ Dc a ((⟨0, 1, 0⟩ : C3).sub P) S.u_vN4
   · linarith only [mul_pos hsp1 h, mul_nonneg hsp.le h1]
 
 /-- The tangent test of `m2+` along the slide: it is exactly `η (Vp + k+ t+)`. -/
-theorem tang_slide (η : ℝ) :
+private theorem tang_slide (η : ℝ) :
     PS 1 (C3.slide S.u_vN4 S.eF1 η) ((⟨S.tp, 0, S.hp⟩ : C3).sub ⟨0, 1, 0⟩)
         ((⟨0, S.sp, S.kp⟩ : C3).sub ⟨0, 1, 0⟩) ↔
       0 < η * ((-S.hm*S.sp*S.tp + S.hm*S.tp - S.hp*S.sp*S.tm + S.hp*S.tm - S.kp*S.tm) + S.kp * S.tp) := by
@@ -318,7 +318,7 @@ theorem tang_slide (η : ℝ) :
   unfold PS
   rw [this, one_mul]
 
-theorem tang_ev
+private theorem tang_ev
     (hV : 0 < -S.hm*S.sp*S.tp + S.hm*S.tp - S.hp*S.sp*S.tm + S.hp*S.tm - S.kp*S.tm) :
     ∀ᶠ η in 𝓝[>] (0 : ℝ), PS 1 (C3.slide S.u_vN4 S.eF1 η)
       ((⟨S.tp, 0, S.hp⟩ : C3).sub ⟨0, 1, 0⟩) ((⟨0, S.sp, S.kp⟩ : C3).sub ⟨0, 1, 0⟩) := by
@@ -326,7 +326,7 @@ theorem tang_ev
   rw [tang_slide]
   exact mul_pos hη (by have := mul_pos S.kp_pos S.tp_pos; linarith)
 
-theorem uD_ne
+private theorem uD_ne
     (hV : 0 < -S.hm*S.sp*S.tp + S.hm*S.tp - S.hp*S.sp*S.tm + S.hp*S.tm - S.kp*S.tm) :
     (S.tm - S.tp) * S.u_vN4.z - (-S.hm - S.hp) * S.u_vN4.x ≠ 0 := by
   have : (S.tm - S.tp) * S.u_vN4.z - (-S.hm - S.hp) * S.u_vN4.x =
@@ -336,7 +336,7 @@ theorem uD_ne
   have := mul_pos S.kp_pos S.tp_pos
   linarith
 
-theorem mid5_ev
+private theorem mid5_ev
     (hV : 0 < -S.hm*S.sp*S.tp + S.hm*S.tp - S.hp*S.sp*S.tm + S.hp*S.tm - S.kp*S.tm)
     (hVW : 0 < -S.hm*S.sp*S.tp + S.hm*S.tp - S.hp*S.sp*S.tm + S.hp*S.sp + S.hp*S.tm - S.hp - S.kp*S.tm + S.kp) :
     ∀ᶠ η in 𝓝[>] (0 : ℝ), ∃ s δ : ℝ, 0 < s ∧ s < 1 ∧ δ ≠ 0 ∧
@@ -346,7 +346,7 @@ theorem mid5_ev
   exact mid_slide_gen S.tp S.hp S.tm (-S.hm) 0 0 S.u_vN4.x S.u_vN4.z S.eF1.x S.eF1.z
     (by simpa [eF1] using S.uD_ne hV) ⟨s, δ, h1, h2, h3, h4, h6⟩
 
-theorem mid1_ev
+private theorem mid1_ev
     (hV : 0 < -S.hm*S.sp*S.tp + S.hm*S.tp - S.hp*S.sp*S.tm + S.hp*S.tm - S.kp*S.tm)
     (hVW : 0 < -S.hm*S.sp*S.tp + S.hm*S.tp - S.hp*S.sp*S.tm + S.hp*S.sp + S.hp*S.tm - S.hp - S.kp*S.tm + S.kp) :
     ∀ᶠ η in 𝓝[>] (0 : ℝ), ∃ s δ : ℝ, 0 < s ∧ s < 1 ∧ δ ≠ 0 ∧
@@ -357,7 +357,7 @@ theorem mid1_ev
     (by simpa [eF1] using S.uD_ne hV) ⟨s, δ, h1, h2, h3, h4, h6⟩
 
 /-- `m2+` projects strictly inside `V`'s 4-cycle rim for small `η > 0` along the slide. -/
-theorem vN4_rest_ev
+private theorem vN4_rest_ev
     (hV : 0 < -S.hm*S.sp*S.tp + S.hm*S.tp - S.hp*S.sp*S.tm + S.hp*S.tm - S.kp*S.tm)
     (hVW : 0 < -S.hm*S.sp*S.tp + S.hm*S.tp - S.hp*S.sp*S.tm + S.hp*S.sp + S.hp*S.tm - S.hp - S.kp*S.tm + S.kp) :
     ∀ᶠ η in 𝓝[>] (0 : ℝ), PRest4 1 (C3.slide S.u_vN4 S.eF1 η) (⟨S.tp, 0, S.hp⟩ : C3)

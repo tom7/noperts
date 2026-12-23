@@ -45,7 +45,7 @@ open Minimality Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT Minimality.
 @[simp] theorem sig24_7 : sig24 7 = 7 := by decide
 @[simp] theorem sig24_8 : sig24 8 = 6 := by decide
 
-theorem det24_comp_pi24 (x : Fin 7 → ℝ³) :
+private theorem det24_comp_pi24 (x : Fin 7 → ℝ³) :
     det24 (x ∘ pi24) = -det24 x := by
   simp only [det24, Function.comp_apply, pi24_0, pi24_1, pi24_2, pi24_6, vol3]
   ring
@@ -83,7 +83,7 @@ theorem omega4_comp_pi24 (x : Fin 7 → ℝ³) :
     omega4 (x ∘ pi24) = omega5 x := by
   simp only [omega4, omega5, oblX0_comp_pi24, oblX2_comp_pi24, oblX6_comp_pi24, pi24_4]
 
-theorem omega5_comp_pi24 (x : Fin 7 → ℝ³) :
+private theorem omega5_comp_pi24 (x : Fin 7 → ℝ³) :
     omega5 (x ∘ pi24) = omega4 x := by
   simp only [omega5, omega4, oblX0_comp_pi24, oblX2_comp_pi24, oblX6_comp_pi24, pi24_5]
 

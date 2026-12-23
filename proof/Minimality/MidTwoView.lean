@@ -23,7 +23,7 @@ open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt
   Minimality.MidAssembly
 
 /-- View A: `LexCell` on rim `![0,5,3,6]` at `(x3 - x2, x0 - x2, 0)`. -/
-theorem isRupert_mid_viewA {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+private theorem isRupert_mid_viewA {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hB : ⟪F.N 1, x 3 - x 2⟫ < 0) (hE : 0 < ⟪F.N 4, x 3 - x 2⟫)
     (hR : RobUniLex (fun i => (⟪x (cQuad23 i), x 3 - x 2⟫, ⟪x (cQuad23 i), x 0 - x 2⟫,
       ⟪x (cQuad23 i), (0 : ℝ³)⟫))) :
@@ -111,7 +111,7 @@ theorem isRupert_mid_viewA_g0 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
         exact neg_pos.mpr (F.neg 7 0 (by decide))
 
 /-- View B: `LexCell` on rim `![0,5,2,6]` at `(x3 - x2, x2 - x0, 0)`. -/
-theorem isRupert_mid_viewB {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+private theorem isRupert_mid_viewB {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hB : ⟪F.N 1, x 3 - x 2⟫ < 0) (hE : 0 < ⟪F.N 4, x 3 - x 2⟫)
     (hR : RobUniLex (fun i => (⟪x (cQuad32 i), x 3 - x 2⟫, ⟪x (cQuad32 i), x 2 - x 0⟫,
       ⟪x (cQuad32 i), (0 : ℝ³)⟫))) :
@@ -182,7 +182,7 @@ theorem mid_firstkey {z0 z2 z3 z5 z6 a0 a2 a3 m5 m6 : ℝ}
         mul_le_mul_of_nonneg_left h ha0.le, mul_lt_mul_of_pos_left h23 ha3]
 
 /-- **s173**: every middle shape with `g > 0` off `T056` is Rupert (views A / B). -/
-theorem isRupert_mid_notT056 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem isRupert_mid_notT056 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hs : 0 < s) (ht : 0 < t) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hB : ⟪F.N 1, x 3 - x 2⟫ < 0) (hE : 0 < ⟪F.N 4, x 3 - x 2⟫)
     (hT : ¬ (⟪x 5 - x 0, x 3 - x 2⟫ = 0 ∧ ⟪x 6 - x 0, x 3 - x 2⟫ = 0)) :
@@ -232,13 +232,13 @@ theorem isRupert_mid_notT056 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t
     · exact hBv (Or.inr h')
     · exact hA (Or.inr h')
 
-theorem midTieOpen_s173 : MidTieOpen := by
+private theorem midTieOpen_s173 : MidTieOpen := by
   intro x F s t hM hg _ hT
   obtain ⟨hdom, hb⟩ := hM
   obtain ⟨_, _, _, _, hs, ht, hx3, _⟩ := hdom
   exact isRupert_mid_notT056 F hs ht hx3 (mid_hB F hb) (mid_hE F hg) hT
 
-theorem midS12ZeroOpen_s173 : MidS12ZeroOpen := by
+private theorem midS12ZeroOpen_s173 : MidS12ZeroOpen := by
   intro x F s t hM hg hd _ _
   obtain ⟨hdom, hb⟩ := hM
   obtain ⟨_, _, _, _, hs, ht, hx3, _⟩ := hdom

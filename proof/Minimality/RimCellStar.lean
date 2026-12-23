@@ -37,7 +37,7 @@ def PPRow (Y : Finset (Fin 3 → ℝ)) (ρ a : Fin 3 → ℝ) : Prop :=
     ((ρ ∈ closure (cellSet Y y) ∧ a ∈ closure (convSet y)) ∨
      (a ∈ closure (cellSet Y y) ∧ ρ ∈ closure (convSet y)))
 
-theorem pairing_symm (G : Matrix (Fin 3) (Fin 3) ℝ) (hG : Gᵀ = G) (a b : Fin 3 → ℝ) :
+private theorem pairing_symm (G : Matrix (Fin 3) (Fin 3) ℝ) (hG : Gᵀ = G) (a b : Fin 3 → ℝ) :
     (G *ᵥ a) ⬝ᵥ b = (G *ᵥ b) ⬝ᵥ a := by
   have : b ᵥ* G = G *ᵥ b := by rw [← Matrix.vecMul_transpose, hG]
   rw [dotProduct_comm, Matrix.dotProduct_mulVec, this]

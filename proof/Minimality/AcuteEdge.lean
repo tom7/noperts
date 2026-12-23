@@ -47,7 +47,7 @@ theorem ev_pos {f : ℝ → ℝ} (hf : Continuous f) (h0 : 0 < f 0) :
     ∀ᶠ s in 𝓝[>] (0:ℝ), 0 < f s :=
   ((hf.tendsto 0).eventually (lt_mem_nhds h0)).filter_mono nhdsWithin_le_nhds
 
-theorem ev_pos_sq {f g : ℝ → ℝ} (hg : Continuous g) (h0 : 0 < g 0) (hfg : ∀ s, f s = s ^ 2 * g s) :
+private theorem ev_pos_sq {f g : ℝ → ℝ} (hg : Continuous g) (h0 : 0 < g 0) (hfg : ∀ s, f s = s ^ 2 * g s) :
     ∀ᶠ s in 𝓝[>] (0:ℝ), 0 < f s := by
   filter_upwards [ev_pos hg h0, self_mem_nhdsWithin] with s hs hs0
   rw [hfg]; exact mul_pos (pow_pos hs0 2) hs
@@ -68,17 +68,17 @@ The mirrored family `U' s = (-s, 1, s³)`, `ω' = (1, 0, -s)`, the same `τ`, al
 noncomputable def U' (s : ℝ) : ℝ³ := pt (-s) 1 (s ^ 3)
 noncomputable def Om' (s : ℝ) : ℝ³ := pt 1 0 (-s)
 
-theorem U'_ne (s : ℝ) : U' s ≠ 0 := by
+private theorem U'_ne (s : ℝ) : U' s ≠ 0 := by
   intro h
   have := congrArg (fun v : ℝ³ => v 1) h
   simp [U'] at this
 
-theorem ev_pos_lin {f g : ℝ → ℝ} (hg : Continuous g) (h0 : 0 < g 0) (hfg : ∀ s, f s = s * g s) :
+private theorem ev_pos_lin {f g : ℝ → ℝ} (hg : Continuous g) (h0 : 0 < g 0) (hfg : ∀ s, f s = s * g s) :
     ∀ᶠ s in 𝓝[>] (0:ℝ), 0 < f s := by
   filter_upwards [ev_pos hg h0, self_mem_nhdsWithin] with s hs hs0
   rw [hfg]; exact mul_pos hs0 hs
 
-theorem row_mid' (L : ℝ) (p : ℝ³) (hL : 0 < L) (hX0 : 0 ≤ p 0) (hXL : p 0 < L) (hY : 0 < p 1)
+private theorem row_mid' (L : ℝ) (p : ℝ³) (hL : 0 < L) (hX0 : 0 ≤ p 0) (hXL : p 0 < L) (hY : 0 < p 1)
     (hZ : p 2 ≤ 0) :
     ∀ᶠ s in 𝓝[>] (0:ℝ), 0 < det3 (pt 0 0 0 - p) (pt L 0 0 - p) (U' s) ∧
       0 < det3 (pt 0 0 0 - p) (cross (Om' s) p + Tau L s) (U' s) ∧
@@ -115,7 +115,7 @@ theorem row_mid' (L : ℝ) (p : ℝ³) (hL : 0 < L) (hX0 : 0 ≤ p 0) (hXL : p 0
   have : 0 < p 1 * s ^ 3 := mul_pos hY (pow_pos (Set.mem_Ioi.1 hs) 3)
   exact mul_pos hL (by linarith)
 
-theorem row_a' (L : ℝ) (q : ℝ³) (hL : 0 < L) (hq : q 2 < 0) :
+private theorem row_a' (L : ℝ) (q : ℝ³) (hL : 0 < L) (hq : q 2 < 0) :
     ∀ᶠ s in 𝓝[>] (0:ℝ), 0 < det3 (pt L 0 0 - pt 0 0 0) (q - pt 0 0 0) (U' s) ∧
       0 < det3 (pt L 0 0 - pt 0 0 0) (cross (Om' s) (pt 0 0 0) + Tau L s) (U' s) ∧
       0 < det3 (pt 0 0 0 - q) (cross (Om' s) (pt 0 0 0) + Tau L s) (U' s) := by
@@ -139,7 +139,7 @@ theorem row_a' (L : ℝ) (q : ℝ³) (hL : 0 < L) (hq : q 2 < 0) :
       (by fun_prop) (by simp; nlinarith) e3] with s hs h1 h3
   exact ⟨h1, by rw [e2]; exact mul_pos hL (pow_pos (Set.mem_Ioi.1 hs) 3), h3⟩
 
-theorem row_b' (L : ℝ) (q : ℝ³) (hL : 0 < L) (hq : q 2 < 0) :
+private theorem row_b' (L : ℝ) (q : ℝ³) (hL : 0 < L) (hq : q 2 < 0) :
     ∀ᶠ s in 𝓝[>] (0:ℝ), 0 < det3 (q - pt L 0 0) (pt 0 0 0 - pt L 0 0) (U' s) ∧
       0 < det3 (q - pt L 0 0) (cross (Om' s) (pt L 0 0) + Tau L s) (U' s) ∧
       0 < det3 (pt L 0 0 - pt 0 0 0) (cross (Om' s) (pt L 0 0) + Tau L s) (U' s) := by
@@ -168,7 +168,7 @@ theorem row_b' (L : ℝ) (q : ℝ³) (hL : 0 < L) (hq : q 2 < 0) :
   exact ⟨h1, h2, by rw [e3]; exact mul_pos (by positivity) h4⟩
 
 /-- **Acute Edge Lemma, normal form with one-sided equality** (points may lie over `a`). -/
-theorem ael_core' {n : ℕ} (x : Fin n → ℝ³) (a b : Fin n) (L : ℝ) (hL : 0 < L)
+private theorem ael_core' {n : ℕ} (x : Fin n → ℝ³) (a b : Fin n) (L : ℝ) (hL : 0 < L)
     (ha : x a = pt 0 0 0) (hb : x b = pt L 0 0)
     (hS : ∀ i, i ≠ a → i ≠ b → 0 ≤ x i 0 ∧ x i 0 < L)
     (hD : ∀ i, i ≠ a → i ≠ b → 0 < x i 1)
@@ -202,7 +202,7 @@ theorem ael_core' {n : ℕ} (x : Fin n → ℝ³) (a b : Fin n) (L : ℝ) (hL : 
   obtain ⟨i, -, rfl⟩ := mem_image.1 hy
   exact hs i
 
-theorem ael_core'_rupert {n : ℕ} (x : Fin n → ℝ³) (a b : Fin n) (L : ℝ) (hL : 0 < L)
+private theorem ael_core'_rupert {n : ℕ} (x : Fin n → ℝ³) (a b : Fin n) (L : ℝ) (hL : 0 < L)
     (ha : x a = pt 0 0 0) (hb : x b = pt L 0 0)
     (hS : ∀ i, i ≠ a → i ≠ b → 0 ≤ x i 0 ∧ x i 0 < L)
     (hD : ∀ i, i ≠ a → i ≠ b → 0 < x i 1)

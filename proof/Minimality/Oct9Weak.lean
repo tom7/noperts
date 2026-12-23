@@ -27,7 +27,7 @@ open Finset Filter
 def TiltSignS (σ : ℝ) (a b u₀ v : ℝ³) : Prop :=
   0 < σ * det3 a b u₀ ∨ (det3 a b u₀ = 0 ∧ 0 < σ * det3 a b v)
 
-theorem IsCyclicUnimodal.of_neg {k : ℕ} [NeZero k] {z : ZMod k → ℝ}
+private theorem IsCyclicUnimodal.of_neg {k : ℕ} [NeZero k] {z : ZMod k → ℝ}
     (h : IsCyclicUnimodal fun i => z (-i)) : IsCyclicUnimodal z := by
   classical
   obtain ⟨hinj, hcard⟩ := h
@@ -105,7 +105,7 @@ theorem isRupert_of_tilted_unimodal_σ (V : Finset ℝ³) (u₀ v : ℝ³) (hu�
         simpa using hz hij
       exact IsCyclicUnimodal.of_neg (hQu _ hinj hQ)
 
-theorem isCyclicUnimodal_of_unique {k : ℕ} [NeZero k] {z : ZMod k → ℝ}
+private theorem isCyclicUnimodal_of_unique {k : ℕ} [NeZero k] {z : ZMod k → ℝ}
     (hinj : Function.Injective z) (m : ZMod k) (hm : z (m - 1) < z m ∧ z (m + 1) < z m)
     (ho : ∀ i, i ≠ m → ¬(z (i - 1) < z i ∧ z (i + 1) < z i)) : IsCyclicUnimodal z := by
   classical
@@ -116,7 +116,7 @@ theorem isCyclicUnimodal_of_unique {k : ℕ} [NeZero k] {z : ZMod k → ℝ}
   · intro hi; by_contra hne; exact ho i hne hi
   · rintro rfl; exact hm
 
-theorem zmod5_table (i : ZMod 5) :
+private theorem zmod5_table (i : ZMod 5) :
     (i = 0 ∧ i - 1 = 4 ∧ i + 1 = 1) ∨ (i = 1 ∧ i - 1 = 0 ∧ i + 1 = 2) ∨
     (i = 2 ∧ i - 1 = 1 ∧ i + 1 = 3) ∨ (i = 3 ∧ i - 1 = 2 ∧ i + 1 = 4) ∨
     (i = 4 ∧ i - 1 = 3 ∧ i + 1 = 0) := by
@@ -128,13 +128,13 @@ def WQ5a (z : ZMod 5 → ℝ) : Prop := z 1 < z 2 ∧ z 4 < z 3 ∧ (z 0 < z 1 �
 /-- The 5-cycle `(x, y, p, y', p')` of Lemma 9.11 (the tie with `ω < t₂`). -/
 def WQ5b (z : ZMod 5 → ℝ) : Prop := z 0 < z 1 ∧ z 2 < z 1 ∧ z 3 < z 2 ∧ z 4 < z 3
 
-theorem isOpen_WQ5a : IsOpen {z : ZMod 5 → ℝ | WQ5a z} := by
+private theorem isOpen_WQ5a : IsOpen {z : ZMod 5 → ℝ | WQ5a z} := by
   have hlt : ∀ i j : ZMod 5, IsOpen {z : ZMod 5 → ℝ | z i < z j} := fun i j =>
     isOpen_lt (continuous_apply i) (continuous_apply j)
   simp only [WQ5a, Set.ofPred_and, Set.ofPred_or]
   exact (hlt 1 2).inter ((hlt 4 3).inter ((hlt 0 1).union (hlt 0 4)))
 
-theorem isOpen_WQ5b : IsOpen {z : ZMod 5 → ℝ | WQ5b z} := by
+private theorem isOpen_WQ5b : IsOpen {z : ZMod 5 → ℝ | WQ5b z} := by
   have hlt : ∀ i j : ZMod 5, IsOpen {z : ZMod 5 → ℝ | z i < z j} := fun i j =>
     isOpen_lt (continuous_apply i) (continuous_apply j)
   simp only [WQ5b, Set.ofPred_and]
@@ -192,7 +192,7 @@ theorem WQ5b.unimodal {z : ZMod 5 → ℝ} (hinj : Function.Injective z) (h : WQ
 /-- **The four-vector identity** behind the tilt tests in a face: if `e`, `w`
 and `u` are coplanar and `⟪N, e⟫ = 0`, then
 `⟪N, u⟫ * det3 e w v = ⟪N, w⟫ * det3 e u v`. -/
-theorem det3_four (N e w u v : ℝ³) :
+private theorem det3_four (N e w u v : ℝ³) :
     ⟪N, u⟫ * det3 e w v = ⟪N, w⟫ * det3 e u v + det3 e w u * ⟪N, v⟫ - det3 w u v * ⟪N, e⟫ := by
   simp only [det3_expand, PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply,
     conj_trivial]; ring
@@ -219,7 +219,7 @@ theorem det3_pos_of_combo_σ {f₁ f₂ : ℝ³ → ℝ} {N₁ N₂ : ℝ³}
   nlinarith
 
 /-- A facet `G` through `P`, `Q`, `R` containing the view direction `u`. -/
-theorem vert_face_pos_σ {V : Finset ℝ³} {P Q R : ℝ³} (G : FacetFn V P Q R) {u : ℝ³}
+private theorem vert_face_pos_σ {V : Finset ℝ³} {P Q R : ℝ³} (G : FacetFn V P Q R) {u : ℝ³}
     (hu : ⟪G.N, u⟫ = 0) {σ : ℝ} {r w : ℝ³}
     (hr : r ∈ V) (hrP : r ≠ P) (hrQ : r ≠ Q) (hrR : r ≠ R) (hw : w ∈ V) (hwP : w ≠ P)
     (hwQ : w ≠ Q) (hwR : w ≠ R) (href : 0 < σ * det3 (Q - P) (r - P) u) :
@@ -228,7 +228,7 @@ theorem vert_face_pos_σ {V : Finset ℝ³} {P Q R : ℝ³} (G : FacetFn V P Q R
     (by have := G.neg r hr hrP hrQ hrR; linarith) (by have := G.neg w hw hwP hwQ hwR; linarith)
 
 /-- A far edge `PQ` between a lower facet `x Q P` and an upper facet `x' Q P`. -/
-theorem far_edge_pos_σ {V : Finset ℝ³} {x x' y P Q : ℝ³} (G : FacetFn V x Q P)
+private theorem far_edge_pos_σ {V : Finset ℝ³} {x x' y P Q : ℝ³} (G : FacetFn V x Q P)
     (H : FacetFn V x' Q P) (hx : x ∈ V) (hx' : x' ∈ V) (hxx' : x ≠ x') (hxP : x ≠ P)
     (hxQ : x ≠ Q) (hx'P : x' ≠ P) (hx'Q : x' ≠ Q) (hGy : G.f y < 0) (hq : H.f x < H.f y)
     {σ : ℝ} {r w : ℝ³} (hr : r ∈ V) (hrP : r ≠ P) (hrQ : r ≠ Q) (hw : w ∈ V) (hwP : w ≠ P)
@@ -250,7 +250,7 @@ theorem far_edge_pos_σ {V : Finset ℝ³} {x x' y P Q : ℝ³} (G : FacetFn V x
 
 /-- The determinant tests at the edge view of a *weak* quad edge `x → y`
 (the face `x' y' p'` contains `u = y - x`), with orientation `σ`. -/
-theorem weak_edge_tests {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
+private theorem weak_edge_tests {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
     (hq₁ : F.a'b'c.f x < F.a'b'c.f y) (hT : F.a'b'c'.f x = F.a'b'c'.f y) {σ : ℝ}
     (hor : 0 < σ * det3 (p - y) (p' - y) (y - x)) :
     (∀ w ∈ ({x, x', y, y', p, p'} : Finset ℝ³), w ≠ y → w ≠ p → w ≠ x →
@@ -292,7 +292,7 @@ theorem weak_edge_tests {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
       (Ne.symm hxp) hw hwp' hwy hwx (by rw [← det3_cyc p' y p]; exact hor)
   exact ⟨E1, E2, E3, E4⟩
 
-theorem inner_four {f : ℝ³ → ℝ} {N : ℝ³} (hf : ∀ y z, f y - f z = ⟪N, y - z⟫)
+private theorem inner_four {f : ℝ³ → ℝ} {N : ℝ³} (hf : ∀ y z, f y - f z = ⟪N, y - z⟫)
     (A B C D : ℝ³) (c₁ c₂ c₃ c₄ : ℝ) (hs : c₁ - c₂ + c₃ - c₄ = 0) :
     ⟪N, c₁ • A - c₂ • B + c₃ • C - c₄ • D⟫ = c₁ * f A - c₂ * f B + c₃ * f C - c₄ * f D := by
   have e : ∀ t, ⟪N, t⟫ = f t - f A + ⟪N, A⟫ := fun t => by rw [hf, inner_sub_right]; ring
@@ -302,7 +302,7 @@ theorem inner_four {f : ℝ³ → ℝ} {N : ℝ³} (hf : ∀ y z, f y - f z = �
 
 /-- **The top face of a weak quad edge** (the face `x' y' p'` containing
 `u = y - x`): four-point identities for an arbitrary point `w`. -/
-theorem weak_top_face {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
+private theorem weak_top_face {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
     (hT : F.a'b'c'.f x = F.a'b'c'.f y) (w : ℝ³) :
     det3 (x' - y') (w - y') (y - x) * (F.a'b'c.f p' * F.ab'c'.f y) =
       det3 (p' - y') (w - y') (y - x) * (-F.ab'c'.f x' * (F.a'b'c.f y - F.a'b'c.f x)) ∧
@@ -366,7 +366,7 @@ theorem weak_top_face {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
 
 /-- Signs on the top face: the tests of the edges `y' → x'` and `x' → p'` have
 the sign of the test of `y' → p'`. -/
-theorem weak_top_signs {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
+private theorem weak_top_signs {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
     (hq₁ : F.a'b'c.f x < F.a'b'c.f y) (hT : F.a'b'c'.f x = F.a'b'c'.f y) {σ : ℝ} {w : ℝ³}
     (hw : 0 < σ * det3 (p' - y') (w - y') (y - x)) :
     0 < σ * det3 (x' - y') (w - y') (y - x) ∧ 0 < σ * det3 (p' - x') (w - x') (y - x) := by
@@ -398,7 +398,7 @@ theorem weak_top_signs {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
     nlinarith [mul_pos hw p4]
 
 /-- Vectors parallel to the top face `x' y' p'` (which contains `u = y - x`). -/
-theorem weak_top_perp {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
+private theorem weak_top_perp {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
     (hT : F.a'b'c'.f x = F.a'b'c'.f y) {a b : ℝ³} (ha : ⟪F.a'b'c'.N, a⟫ = 0)
     (hb : ⟪F.a'b'c'.N, b⟫ = 0) : det3 a b (y - x) = 0 := by
   have hnd := F.nodup
@@ -417,14 +417,14 @@ theorem weak_top_perp {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
   · exact hb
   · rw [← T.hN, hT]; ring
 
-theorem weak_top_N {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p') :
+private theorem weak_top_N {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p') :
     ⟪F.a'b'c'.N, p' - y'⟫ = 0 ∧ ⟪F.a'b'c'.N, x' - y'⟫ = 0 := by
   constructor <;> rw [← F.a'b'c'.hN]
   · rw [F.a'b'c'.hR, F.a'b'c'.hQ]; ring
   · rw [F.a'b'c'.hP, F.a'b'c'.hQ]; ring
 
 /-- The tilt test on the top face, through the lower face `x y' p'`. -/
-theorem weak_tau3 {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
+private theorem weak_tau3 {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
     (hT : F.a'b'c'.f x = F.a'b'c'.f y) (v : ℝ³) :
     F.ab'c'.f y * det3 (p' - y') (x' - y') v = F.ab'c'.f x' * det3 (p' - y') (y - x) v := by
   have h4 := det3_four F.ab'c'.N (p' - y') (x' - y') (y - x) v
@@ -438,7 +438,7 @@ theorem weak_tau3 {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
 
 /-- **Lemma 9.11, the 4-cycle `(y, p, y', p')`** (closing by `y`, lower chain on
 the top face), for a tilt `v` with the three sign conditions. -/
-theorem isRupert_weak_cycle4 {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
+private theorem isRupert_weak_cycle4 {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
     (hq₁ : F.a'b'c.f x < F.a'b'c.f y) (hT : F.a'b'c'.f x = F.a'b'c'.f y) {σ : ℝ}
     (hσ : σ = 1 ∨ σ = -1) (hor : 0 < σ * det3 (p - y) (p' - y) (y - x)) (v : ℝ³)
     (t1 : 0 < σ * det3 (p - y) (x - y) v) (t2 : 0 < σ * det3 (y - p') (x - p') v)
@@ -514,12 +514,12 @@ theorem isRupert_weak_cycle4 {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p
     · exact absurd h h1
     · exact absurd h h3
 
-theorem det3_self_left' (a b : ℝ³) : det3 a a b = 0 := by
+private theorem det3_self_left' (a b : ℝ³) : det3 a a b = 0 := by
   simp only [det3_expand]; ring
 
 /-- **Lemma 9.11, the 5-cycle `(x, p, y', x', p')`** (closing by `x`, upper chain
 on the top face). -/
-theorem isRupert_weak_cycle5a {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
+private theorem isRupert_weak_cycle5a {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
     (hq₁ : F.a'b'c.f x < F.a'b'c.f y) (hT : F.a'b'c'.f x = F.a'b'c'.f y) {σ : ℝ}
     (hσ : σ = 1 ∨ σ = -1) (hor : 0 < σ * det3 (p - y) (p' - y) (y - x)) (v : ℝ³)
     (t1 : 0 < σ * det3 (p - x) (y - x) v) (t2 : 0 < σ * det3 (x - p') (y - p') v)
@@ -600,7 +600,7 @@ theorem isRupert_weak_cycle5a {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' 
 
 /-- **Lemma 9.11, the 5-cycle `(x, y, p, y', p')`** (the vertices over `q`
 in the order `x, y`; lower chain on the top face). -/
-theorem isRupert_weak_cycle5b {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
+private theorem isRupert_weak_cycle5b {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
     (hq₁ : F.a'b'c.f x < F.a'b'c.f y) (hT : F.a'b'c'.f x = F.a'b'c'.f y) {σ : ℝ}
     (hσ : σ = 1 ∨ σ = -1) (hor : 0 < σ * det3 (p - y) (p' - y) (y - x)) (v : ℝ³)
     (t0p : 0 < σ * det3 (y - x) (p - x) v) (t0y' : 0 < σ * det3 (y - x) (y' - x) v)
@@ -684,7 +684,7 @@ theorem isRupert_weak_cycle5b {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' 
     · exact absurd h h4
 
 /-- `quad_edge_lower` with an orientation factor `σ`. -/
-theorem quad_edge_lower_σ {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p') {σ : ℝ}
+private theorem quad_edge_lower_σ {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p') {σ : ℝ}
   (hS₄ : 0 < σ * det3 (p - x) (y' - x) (y - x)) :
     σ * (det3 (y' - p) (p' - p) (y - x) * ⟪x, y - x⟫ +
       det3 (p - x) (p' - x) (y - x) * ⟪y', y - x⟫) <
@@ -734,7 +734,7 @@ theorem quad_edge_lower_σ {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p
   nlinarith
 
 /-- An open condition on the limit depths holds at all small tilts. -/
-theorem eventually_of_isOpen {k : ℕ} {Q : (ZMod k → ℝ) → Prop} (hQo : IsOpen {z | Q z})
+private theorem eventually_of_isOpen {k : ℕ} {Q : (ZMod k → ℝ) → Prop} (hQo : IsOpen {z | Q z})
     (x : ZMod k → ℝ³) (u v : ℝ³) (h0 : Q fun i => ⟪x i, u⟫) :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ), Q fun i => ⟪x i, u + ε • v⟫ := by
   have hc : Continuous fun ε : ℝ => fun i => ⟪x i, u + ε • v⟫ := by fun_prop
@@ -743,7 +743,7 @@ theorem eventually_of_isOpen {k : ℕ} {Q : (ZMod k → ℝ) → Prop} (hQo : Is
   exact this.filter_mono nhdsWithin_le_nhds
 
 /-- A strict comparison of tilted depths, with a lexicographic tie-break. -/
-theorem eventually_depth_lt {a b v u : ℝ³}
+private theorem eventually_depth_lt {a b v u : ℝ³}
     (h : ⟪a, u⟫ < ⟪b, u⟫ ∨ (⟪a, u⟫ = ⟪b, u⟫ ∧ ⟪a, v⟫ < ⟪b, v⟫)) :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ), ⟪a, u + ε • v⟫ < ⟪b, u + ε • v⟫ := by
   have := eventually_pos_affine (A := ⟪b, u⟫ - ⟪a, u⟫) (B := ⟪b, v⟫ - ⟪a, v⟫)
@@ -752,7 +752,7 @@ theorem eventually_depth_lt {a b v u : ℝ³}
   simp only [inner_add_right, real_inner_smul_right]; linarith
 
 /-- An affine test `σ * (A + η * B)` that is eventually positive in `η`. -/
-theorem eventually_test {σ A B : ℝ} (h : 0 < σ * A ∨ (A = 0 ∧ 0 < σ * B)) :
+private theorem eventually_test {σ A B : ℝ} (h : 0 < σ * A ∨ (A = 0 ∧ 0 < σ * B)) :
     ∀ᶠ η in 𝓝[>] (0 : ℝ), 0 < σ * (A + η * B) := by
   have := eventually_pos_affine (A := σ * A) (B := σ * B)
     (by rcases h with h | ⟨h1, h2⟩; exacts [Or.inl h, Or.inr ⟨by rw [h1, mul_zero], h2⟩])
@@ -762,7 +762,7 @@ set_option maxHeartbeats 1600000 in
 /-- **Lemma 9.11** for a weak quad edge `x → y` (orientation `σ`): a passage,
 or the edge is touching, or its lateral edge `p y'` is orthogonal to `y - x`
 and to `p - y` (parallel to the normal of the faces `x y p ∥ x' y' p'`). -/
-theorem isRupert_weak_edge_σ {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
+private theorem isRupert_weak_edge_σ {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
     (hq₁ : F.a'b'c.f x < F.a'b'c.f y) (hT : F.a'b'c'.f x = F.a'b'c'.f y)
     (hTp : F.a'b'c'.f p = F.a'b'c'.f y) {σ : ℝ} (hσ : σ = 1 ∨ σ = -1)
     (hor : 0 < σ * det3 (p - y) (p' - y) (y - x))

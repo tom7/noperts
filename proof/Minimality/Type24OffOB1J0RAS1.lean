@@ -29,17 +29,17 @@ open Minimality.T24.ViewGen
 
 def j0s1Rim : ZMod 5 → Fin 7 := ![2, 5, 3, 4, 6]
 
-theorem j0s1_e {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : s = 1) :
+private theorem j0s1_e {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : s = 1) :
     x 3 - x 4 = t • (x 5 - x 0) := by
   have h : x 3 - x 4 = (x 3 - x 0) - (x 4 - x 0) := by abel
   rw [h, hd, hs]; simp only [one_smul]; abel
 
-theorem j0s1_fac (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem j0s1_fac (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : s = 1) (k : Fin 9) :
     ⟪F.N k, x 3 - x 4⟫ = t * (F.f k (x 5) - F.f k (x 0)) := by
   rw [j0s1_e hd hs, real_inner_smul_right, F.inner_sub]
 
-theorem j0s1_z (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
+private theorem j0s1_z (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (v : Fin 7) (hv : F.f 4 (x v) < 0) : ⟪x 4, x 3 - x 4⟫ < ⟪x v, x 3 - x 4⟫ := by
   have e := vm_expand F hc hRA hd 4 v
@@ -51,7 +51,7 @@ theorem j0s1_z (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
   rw [inner_sub_left] at this
   linarith
 
-theorem j0s1_z0 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
+private theorem j0s1_z0 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     : ⟪x 6, x 3 - x 4⟫ = ⟪x 4, x 3 - x 4⟫ := by
   have e := vm_expand F hc hRA hd 4 6

@@ -37,7 +37,7 @@ variable {x : Fin 7 → ℝ³}
 
 /-! ### 1a. `N3 . w7(t4) < 0` is impossible (facet cell at facet 8) -/
 
-theorem exists_eps3 {A B c d : ℝ} (hA : A < 0) (hB : 0 < B) :
+private theorem exists_eps3 {A B c d : ℝ} (hA : A < 0) (hB : 0 < B) :
     ∃ ε : ℝ, 0 < ε ∧ A - ε * c < 0 ∧ 0 < B - ε * d := by
   have hc : 0 < |c| + 1 := by positivity
   have hd : 0 < |d| + 1 := by positivity
@@ -78,7 +78,7 @@ theorem n3_w7_t4_nonneg (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) (hFC : ¬ Minim
 
 /-! ### 1b. `N3 . w7(t4) = 0`: `x4 - x0 = (a4 - 1) w7(t4)`, hence `t4 < t2` -/
 
-theorem x4_sub_x0_eq (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
+private theorem x4_sub_x0_eq (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
     (h3 : ⟪F.N 3, w7 x (t4 x)⟫ = 0) : x 4 - x 0 = (Yf x 4 0 - 1) • w7 x (t4 x) := by
   have hm := n3_w7_t4_mul F hC
   rw [h3, zero_mul] at hm
@@ -104,7 +104,7 @@ theorem x4_sub_x0_eq (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
   rw [hb, hc]
   module
 
-theorem t4_lt_t2_of_n3_zero (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
+private theorem t4_lt_t2_of_n3_zero (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
     (h3 : ⟪F.N 3, w7 x (t4 x)⟫ = 0) : t4 x < t2 x := by
   refine lt_of_le_of_ne (t4_le_t2 hC) ?_
   intro heq
@@ -134,7 +134,7 @@ macro "edgeTac3 " E:term : tactic => `(tactic|
   | (rw [det3_rev3]; linarith [$E])
   | (rw [det3_rev3, det3_perm23]; linarith [$E]))
 
-theorem n7_E0_neg (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) : ⟪F.N 7, x 0 - x 1⟫ < 0 := by
+private theorem n7_E0_neg (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) : ⟪F.N 7, x 0 - x 1⟫ < 0 := by
   have h := w7_f7 F 0
   simp only [w7, inner_add_right, real_inner_smul_right, F.inner_sub, zero_mul] at h
   rw [F.zero 7 6 (by decide)] at h
@@ -143,7 +143,7 @@ theorem n7_E0_neg (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) : ⟪F.N 7, x 0 - x 1
   have ho : 0 < omega3 x := hC.1
   nlinarith [mul_pos ho (neg_pos.2 h1)]
 
-theorem zl_ne_E0 (F : S0xFac 9 s0x_S24 x) {t : ℝ} (ht : t < omega3 x) {i j : Fin 7} (hij : i ≠ j) :
+private theorem zl_ne_E0 (F : S0xFac 9 s0x_S24 x) {t : ℝ} (ht : t < omega3 x) {i j : Fin 7} (hij : i ≠ j) :
     zl (w7 x t) (x 0 - x 1) (x 2 - x 1) (x i) ≠ zl (w7 x t) (x 0 - x 1) (x 2 - x 1) (x j) := by
   intro h
   apply hij
@@ -180,7 +180,7 @@ theorem zl_ne_E0 (F : S0xFac 9 s0x_S24 x) {t : ℝ} (ht : t < omega3 x) {i j : F
   rw [hpdef] at this
   exact sub_eq_zero.mp this
 
-theorem zt_le_of_zl_lt {t : ℝ} {v1 v2 : ℝ³} {i j : Fin 7}
+private theorem zt_le_of_zl_lt {t : ℝ} {v1 v2 : ℝ³} {i j : Fin 7}
     (h : zl (w7 x t) v1 v2 (x i) < zl (w7 x t) v1 v2 (x j)) : zt x t i ≤ zt x t j := by
   by_contra hc
   push Not at hc
@@ -191,7 +191,7 @@ theorem zt_le_of_zl_lt {t : ℝ} {v1 v2 : ℝ³} {i j : Fin 7}
     linarith
   exact absurd h (not_lt.2 this.le)
 
-theorem zl_lt_of_zt_lt' {t : ℝ} (v1 v2 : ℝ³) {i j : Fin 7} (h : zt x t i < zt x t j) :
+private theorem zl_lt_of_zt_lt' {t : ℝ} (v1 v2 : ℝ³) {i j : Fin 7} (h : zt x t i < zt x t j) :
     zl (w7 x t) v1 v2 (x i) < zl (w7 x t) v1 v2 (x j) := by
   apply zl_lt_of_lt0
   unfold zt at h
@@ -200,7 +200,7 @@ theorem zl_lt_of_zt_lt' {t : ℝ} (v1 v2 : ℝ³) {i j : Fin 7} (h : zt x t i < 
 
 /-- Rim bridge `0-5-3-6` at the lex view `(w7 t, E0, E1)`, `0 < t <= t4`, `t < t2`, `t < t6`,
 `N3 . w7(t) >= 0` (the `E0` tilt puts `G`, `E` UP, `D` DOWN). -/
-theorem isRupert_rim0536_E0 (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) {t : ℝ}
+private theorem isRupert_rim0536_E0 (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) {t : ℝ}
     (ht0 : 0 < t) (ht2 : t < t2 x) (ht4 : t ≤ t4 x) (ht6 : t < t6 x)
     (hN3 : 0 ≤ ⟪F.N 3, w7 x t⟫)
     (h05 : zt x t 0 < zt x t 5) (hII : ¬ (zt x t 3 ≤ zt x t 5 ∧ zt x t 3 ≤ zt x t 6)) :

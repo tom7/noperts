@@ -32,10 +32,10 @@ variable {x : Fin 7 → ℝ³}
 `wE = -A g + be c`, `wB = -A c + be q`, `Tq = u be + v A`. -/
 
 /-- D1: `z1 - z5 = T - wB < 0`. -/
-theorem spa5n_C5 {T wB : ℝ} (hT : T < 0) (hB : 0 ≤ wB) : T - wB < 0 := by linarith
+private theorem spa5n_C5 {T wB : ℝ} (hT : T < 0) (hB : 0 ≤ wB) : T - wB < 0 := by linarith
 
 /-- D3 (atom 6<5): `⟪x5 - x6, w⟫ = -u wE + (1-v) wB > 0`. -/
-theorem spa5n_w65 {g c q u v A be : ℝ} (hu : 0 < u) (hA : 0 < A) (hG : 0 < g * q - c ^ 2) (hq : 0 < q)
+private theorem spa5n_w65 {g c q u v A be : ℝ} (hu : 0 < u) (hA : 0 < A) (hG : 0 < g * q - c ^ 2) (hq : 0 < q)
     (hm : 0 ≤ q - u * c - v * q) (hB : 0 ≤ -A * c + be * q) :
     0 < -u * (-A * g + be * c) + (1 - v) * (-A * c + be * q) := by
   have key : q * (-u * (-A * g + be * c) + (1 - v) * (-A * c + be * q)) =
@@ -45,7 +45,7 @@ theorem spa5n_w65 {g c q u v A be : ℝ} (hu : 0 < u) (hA : 0 < A) (hG : 0 < g *
   exact pos_of_mul_pos_right this hq.le
 
 /-- D8 (atom 3<4 of Em): `⟪x3 - x4, w⟫ = (s-1) wE + t wB > 0`. -/
-theorem spa5n_w34 {g c q s t A be : ℝ} (hs : s ≤ 1) (hst : 1 < s + t) (hA : 0 < A) (hG : 0 < g * q - c ^ 2)
+private theorem spa5n_w34 {g c q s t A be : ℝ} (hs : s ≤ 1) (hst : 1 < s + t) (hA : 0 < A) (hG : 0 < g * q - c ^ 2)
     (hq : 0 < q) (hcq : c ≤ q) (hB : 0 < -A * c + be * q) :
     0 < (s - 1) * (-A * g + be * c) + t * (-A * c + be * q) := by
   have key : q * ((s - 1) * (-A * g + be * c) + t * (-A * c + be * q)) =
@@ -70,14 +70,14 @@ theorem spa5n_Tq_lt {s t A be Tq : ℝ} (hTA : Tq ≤ A) (hF : A * (1 - t) < be 
   linarith
 
 /-- D7: `u ≤ A` (i.e. `u + α ≤ 0`) from `Tq ≤ A`, mid3 and `wB > 0`. -/
-theorem spa5n_u_le {c q u v A be : ℝ} (hA : 0 < A) (hq : 0 < q) (hTA : u * be + v * A ≤ A)
+private theorem spa5n_u_le {c q u v A be : ℝ} (hA : 0 < A) (hq : 0 < q) (hTA : u * be + v * A ≤ A)
     (hm3 : q ≤ (u - A) * c + (v + be) * q) (hB : 0 < -A * c + be * q) : u ≤ A := by
   by_contra h; push Not at h
   have hU : 0 < u - A := sub_pos.2 h
   nlinarith [mul_pos hU hB, mul_nonneg hA.le (sub_nonneg.2 hm3), mul_nonneg hq.le (sub_nonneg.2 hTA)]
 
 /-- D7 (atom 2<0 of Em): `⟪x2 - x0, w⟫ = (u-A) wE + (v+be) wB > 0`. -/
-theorem spa5n_w20 {g c q u v A be : ℝ} (hA : 0 < A) (hG : 0 < g * q - c ^ 2) (hq : 0 < q) (huA : u ≤ A)
+private theorem spa5n_w20 {g c q u v A be : ℝ} (hA : 0 < A) (hG : 0 < g * q - c ^ 2) (hq : 0 < q) (huA : u ≤ A)
     (hm3 : 0 < (u - A) * c + (v + be) * q) (hB : 0 < -A * c + be * q) :
     0 < (u - A) * (-A * g + be * c) + (v + be) * (-A * c + be * q) := by
   have key : q * ((u - A) * (-A * g + be * c) + (v + be) * (-A * c + be * q)) =
@@ -87,11 +87,11 @@ theorem spa5n_w20 {g c q u v A be : ℝ} (hA : 0 < A) (hG : 0 < g * q - c ^ 2) (
   exact pos_of_mul_pos_right this hq.le
 
 /-- D9 (derived half): `p1 - p2 = P + (1-c1)(A-u) > 0`. -/
-theorem spa5n_p12 {P c1 A u : ℝ} (hP : 0 < P) (hc1 : c1 ≤ 1) (hAu : u ≤ A) : 0 < P + (1 - c1) * (A - u) := by
+private theorem spa5n_p12 {P c1 A u : ℝ} (hP : 0 < P) (hc1 : c1 ≤ 1) (hAu : u ≤ A) : 0 < P + (1 - c1) * (A - u) := by
   nlinarith [mul_nonneg (sub_nonneg.2 hc1) (sub_nonneg.2 hAu)]
 
 /-- D6, `rho(x1 - x6) = Gm [(1-c1) Tq - (a be + b A)] > 0` (`al = -A`, so `a be - b al = a be + b A`). -/
-theorem spa5n_rho1 {a b c1 A be Tq : ℝ} (hc1 : c1 ≤ 1) (hT : 0 < Tq) (hab : a * be + b * A < 0) :
+private theorem spa5n_rho1 {a b c1 A be Tq : ℝ} (hc1 : c1 ≤ 1) (hT : 0 < Tq) (hab : a * be + b * A < 0) :
     0 < (1 - c1) * Tq - (a * be + b * A) := by
   nlinarith [mul_nonneg (sub_nonneg.2 hc1) hT.le]
 
@@ -215,7 +215,7 @@ theorem spa5n_Tq_geom {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aW F s)
 /-! ### Dihedral letters (D6): vector algebra -/
 
 /-- `N ⊥ a, b`: `⟪a × b, y⟫ N = ⟪N, y⟫ (a × b)`, in inner-product form with a second such pair. -/
-theorem spa5n_par {a b y N a' b' y' N' : ℝ³} (h1 : ⟪N, a⟫ = 0) (h2 : ⟪N, b⟫ = 0)
+private theorem spa5n_par {a b y N a' b' y' N' : ℝ³} (h1 : ⟪N, a⟫ = 0) (h2 : ⟪N, b⟫ = 0)
     (h1' : ⟪N', a'⟫ = 0) (h2' : ⟪N', b'⟫ = 0) :
     ⟪N, N'⟫ * (det3 a b y * det3 a' b' y') = ⟪N, y⟫ * ⟪N', y'⟫ * ⟪cross a b, cross a' b'⟫ := by
   have V : ∀ (a b y N : ℝ³), ⟪N, a⟫ = 0 → ⟪N, b⟫ = 0 →
@@ -242,14 +242,14 @@ theorem spa5n_binet (y w e4 e5 : ℝ³) :
   simp
   ring
 
-theorem spa5n_det3_frame (e4 e5 e6 : ℝ³) (a b k α β : ℝ) :
+private theorem spa5n_det3_frame (e4 e5 e6 : ℝ³) (a b k α β : ℝ) :
     det3 (a • e4 + b • e5 + k • e6) (α • e4 + β • e5) (-e6) = -(a * β - b * α) * det3 e4 e5 e6 := by
   simp only [det3_expand]
   simp
   ring
 
 /-- Dihedral identity: `N ⊥ y, w` (`y = a e4 + b e5 + k e6`, `w = α e4 + β e5`), `N3 ⊥ e4, e5`. -/
-theorem spa5n_dih_id {e4 e5 e6 N N3 : ℝ³} {α β a b k u v : ℝ}
+private theorem spa5n_dih_id {e4 e5 e6 N N3 : ℝ³} {α β a b k u v : ℝ}
     (hN : ⟪N, a • e4 + b • e5 + k • e6⟫ = 0) (hNw : ⟪N, α • e4 + β • e5⟫ = 0)
     (h4 : ⟪N3, e4⟫ = 0) (h5 : ⟪N3, e5⟫ = 0)
     (ha : ⟪e4, e6⟫ = u * ⟪e4, e4⟫ + v * ⟪e4, e5⟫) (hb : ⟪e5, e6⟫ = u * ⟪e4, e5⟫ + v * ⟪e5, e5⟫) :
@@ -316,7 +316,7 @@ theorem spa5n_frame1 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
 
 /-- Dihedral letters (D6), common part: `⟪N, N3⟫ * (-(a β - b α) * D²) = ⟪N, x0 - x6⟫ ⟪N3, x6 - x0⟫ Gm (...)`
 for a facet `N ∋ x6, x2, y` with `y - x6 = a e4 + b e5 + k e6`. -/
-theorem spa5n_dih_geom {F : S0xFac 9 s0x_S24 x} {i : Fin 9} {y : ℝ³} {α β a b k u v : ℝ}
+private theorem spa5n_dih_geom {F : S0xFac 9 s0x_S24 x} {i : Fin 9} {y : ℝ³} {α β a b k u v : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
     (hy : y = a • (x 4 - x 0) + b • (x 5 - x 0) + k • (x 6 - x 0))
     (hi2 : F.f i (x 2) = 0) (hi6 : F.f i (x 6) = 0) (hiy : ⟪F.N i, y⟫ = 0)

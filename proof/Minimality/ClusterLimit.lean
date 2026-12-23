@@ -39,14 +39,14 @@ open Finset
 noncomputable def viewPt (R : Matrix (Fin 3) (Fin 3) ℝ) (v : ℝ³) : ℝ² :=
   proj_xy (R.toEuclideanLin v)
 
-theorem proj_xy_sub (a b : ℝ³) : proj_xy (a - b) = proj_xy a - proj_xy b := by
+private theorem proj_xy_sub (a b : ℝ³) : proj_xy (a - b) = proj_xy a - proj_xy b := by
   ext i; fin_cases i <;> simp [proj_xy]
 
-theorem viewPt_sub (R : Matrix (Fin 3) (Fin 3) ℝ) (a b : ℝ³) :
+private theorem viewPt_sub (R : Matrix (Fin 3) (Fin 3) ℝ) (a b : ℝ³) :
     viewPt R (a - b) = viewPt R a - viewPt R b := by
   simp [viewPt, map_sub, proj_xy_sub]
 
-theorem norm_proj_xy_le (y : ℝ³) : ‖proj_xy y‖ ≤ ‖y‖ := by
+private theorem norm_proj_xy_le (y : ℝ³) : ‖proj_xy y‖ ≤ ‖y‖ := by
   rw [EuclideanSpace.norm_eq, EuclideanSpace.norm_eq]
   apply Real.sqrt_le_sqrt
   simp only [Fin.sum_univ_two, Fin.sum_univ_three, proj_xy, Real.norm_eq_abs, sq_abs]
@@ -54,14 +54,14 @@ theorem norm_proj_xy_le (y : ℝ³) : ‖proj_xy y‖ ≤ ‖y‖ := by
   nlinarith [sq_nonneg (y 2)]
 
 /-- Orthogonal projection along a view direction is 1-Lipschitz. -/
-theorem norm_viewPt_le {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R ∈ SO3) (v : ℝ³) :
+private theorem norm_viewPt_le {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R ∈ SO3) (v : ℝ³) :
     ‖viewPt R v‖ ≤ ‖v‖ := by
   have h1 := norm_proj_xy_le (R.toEuclideanLin v)
   have h2 : ‖R.toEuclideanLin v‖ = ‖v‖ := (so3Isometry hR).norm_map v
   unfold viewPt
   linarith
 
-theorem abs_cross2_le (a b : ℝ²) : |cross2 a b| ≤ ‖a‖ * ‖b‖ := by
+private theorem abs_cross2_le (a b : ℝ²) : |cross2 a b| ≤ ‖a‖ * ‖b‖ := by
   have ha : ‖a‖ = Real.sqrt (a 0 ^ 2 + a 1 ^ 2) := by
     rw [EuclideanSpace.norm_eq]; simp [Fin.sum_univ_two]
   have hb : ‖b‖ = Real.sqrt (b 0 ^ 2 + b 1 ^ 2) := by
@@ -86,9 +86,9 @@ noncomputable def clusterRadius (R : Matrix (Fin 3) (Fin 3) ℝ) (x₀ x₁ x₂
       (edgeDist (viewPt R x₁) (viewPt R x₂) (viewPt R (centroid3 x₀ x₁ x₂))))
     (edgeDist (viewPt R x₂) (viewPt R x₀) (viewPt R (centroid3 x₀ x₁ x₂)))
 
-theorem cross2_zero_left (b : ℝ²) : cross2 0 b = 0 := by simp [cross2]
+private theorem cross2_zero_left (b : ℝ²) : cross2 0 b = 0 := by simp [cross2]
 
-theorem planar_left (a b g q : ℝ²) (hc : 0 < cross2 (b - a) (g - a))
+private theorem planar_left (a b g q : ℝ²) (hc : 0 < cross2 (b - a) (g - a))
     (hq : ‖q - g‖ < edgeDist a b g) : 0 < cross2 (b - a) (q - a) := by
   have hne : b - a ≠ 0 := by
     intro h; rw [h, cross2_zero_left] at hc; exact lt_irrefl _ hc
@@ -100,7 +100,7 @@ theorem planar_left (a b g q : ℝ²) (hc : 0 < cross2 (b - a) (g - a))
   have h2 := neg_abs_le (cross2 (b - a) (q - g))
   nlinarith
 
-theorem edgeDist_pos (a b g : ℝ²) (hc : 0 < cross2 (b - a) (g - a)) : 0 < edgeDist a b g := by
+private theorem edgeDist_pos (a b g : ℝ²) (hc : 0 < cross2 (b - a) (g - a)) : 0 < edgeDist a b g := by
   have hne : b - a ≠ 0 := by
     intro h; rw [h, cross2_zero_left] at hc; exact lt_irrefl _ hc
   have hb : 0 < ‖b - a‖ := norm_pos_iff.mpr hne
@@ -112,17 +112,17 @@ theorem edgeDist_pos (a b g : ℝ²) (hc : 0 < cross2 (b - a) (g - a)) : 0 < edg
 /-- The 3-cycle `a b c`. -/
 def tri3 {α : Type*} (a b c : α) : ZMod 3 → α := ![a, b, c]
 
-theorem cl_zmod3_cases (i : ZMod 3) : i = 0 ∨ i = 1 ∨ i = 2 := by
+private theorem cl_zmod3_cases (i : ZMod 3) : i = 0 ∨ i = 1 ∨ i = 2 := by
   revert i; decide
 
-theorem zmod3_succ_zero : (0 : ZMod 3) + 1 = 1 := by decide
-theorem zmod3_succ_one : (1 : ZMod 3) + 1 = 2 := by decide
-theorem zmod3_succ_two : (2 : ZMod 3) + 1 = 0 := by decide
-theorem zmod3_pred_zero : (0 : ZMod 3) - 1 = 2 := by decide
-theorem zmod3_pred_one : (1 : ZMod 3) - 1 = 0 := by decide
-theorem zmod3_pred_two : (2 : ZMod 3) - 1 = 1 := by decide
+private theorem zmod3_succ_zero : (0 : ZMod 3) + 1 = 1 := by decide
+private theorem zmod3_succ_one : (1 : ZMod 3) + 1 = 2 := by decide
+private theorem zmod3_succ_two : (2 : ZMod 3) + 1 = 0 := by decide
+private theorem zmod3_pred_zero : (0 : ZMod 3) - 1 = 2 := by decide
+private theorem zmod3_pred_one : (1 : ZMod 3) - 1 = 0 := by decide
+private theorem zmod3_pred_two : (2 : ZMod 3) - 1 = 1 := by decide
 
-theorem isCcwPolygon_three (p : ZMod 3 → ℝ²) (h : 0 < cross2 (p 1 - p 0) (p 2 - p 0)) :
+private theorem isCcwPolygon_three (p : ZMod 3 → ℝ²) (h : 0 < cross2 (p 1 - p 0) (p 2 - p 0)) :
     IsCcwPolygon p := by
   refine ⟨by norm_num, ?_⟩
   intro i j hji hji1
@@ -182,13 +182,13 @@ theorem isCyclicUnimodal_three (z : ZMod 3 → ℝ) (hz : Function.Injective z) 
 
 /-! ### The core statement at a given view -/
 
-theorem viewPt_smul_add (R : Matrix (Fin 3) (Fin 3) ℝ) (x₀ x₁ x₂ : ℝ³) :
+private theorem viewPt_smul_add (R : Matrix (Fin 3) (Fin 3) ℝ) (x₀ x₁ x₂ : ℝ³) :
     viewPt R (centroid3 x₀ x₁ x₂) = (1 / 3 : ℝ) • (viewPt R x₀ + viewPt R x₁ + viewPt R x₂) := by
   ext i; fin_cases i <;>
     simp [viewPt, centroid3, proj_xy, Matrix.toLpLin_apply, Matrix.mulVec, dotProduct,
       Fin.sum_univ_three] <;> ring
 
-theorem viewPt_centroid_eq {R : Matrix (Fin 3) (Fin 3) ℝ} {x₀ x₁ x₂ p : ℝ³} {r : ℝ}
+private theorem viewPt_centroid_eq {R : Matrix (Fin 3) (Fin 3) ℝ} {x₀ x₁ x₂ p : ℝ³} {r : ℝ}
     (hu : R.toEuclideanLin (centroid3 x₀ x₁ x₂ - p) = r • ez) :
     viewPt R (centroid3 x₀ x₁ x₂) = viewPt R p := by
   have h : viewPt R (centroid3 x₀ x₁ x₂ - p) = 0 := by
@@ -198,7 +198,7 @@ theorem viewPt_centroid_eq {R : Matrix (Fin 3) (Fin 3) ℝ} {x₀ x₁ x₂ p : 
 
 /-- The projected centroid is strictly left of each edge of a counterclockwise projected
 triangle. -/
-theorem centroid_cross_pos (R : Matrix (Fin 3) (Fin 3) ℝ) (x₀ x₁ x₂ : ℝ³)
+private theorem centroid_cross_pos (R : Matrix (Fin 3) (Fin 3) ℝ) (x₀ x₁ x₂ : ℝ³)
     (hD : 0 < cross2 (viewPt R x₁ - viewPt R x₀) (viewPt R x₂ - viewPt R x₀)) :
     0 < cross2 (viewPt R x₁ - viewPt R x₀) (viewPt R (centroid3 x₀ x₁ x₂) - viewPt R x₀) ∧
     0 < cross2 (viewPt R x₂ - viewPt R x₁) (viewPt R (centroid3 x₀ x₁ x₂) - viewPt R x₁) ∧
@@ -207,14 +207,14 @@ theorem centroid_cross_pos (R : Matrix (Fin 3) (Fin 3) ℝ) (x₀ x₁ x₂ : �
   simp only [cross2, PiLp.sub_apply, PiLp.smul_apply, PiLp.add_apply, smul_eq_mul] at hD ⊢
   refine ⟨by nlinarith [hD], by nlinarith [hD], by nlinarith [hD]⟩
 
-theorem clusterRadius_pos {R : Matrix (Fin 3) (Fin 3) ℝ} {x₀ x₁ x₂ : ℝ³}
+private theorem clusterRadius_pos {R : Matrix (Fin 3) (Fin 3) ℝ} {x₀ x₁ x₂ : ℝ³}
     (hD : 0 < cross2 (viewPt R x₁ - viewPt R x₀) (viewPt R x₂ - viewPt R x₀)) :
     0 < clusterRadius R x₀ x₁ x₂ := by
   obtain ⟨h0, h1, h2⟩ := centroid_cross_pos R x₀ x₁ x₂ hD
   unfold clusterRadius
   exact lt_min (lt_min (edgeDist_pos _ _ _ h0) (edgeDist_pos _ _ _ h1)) (edgeDist_pos _ _ _ h2)
 
-theorem ne_of_cross_pos {R : Matrix (Fin 3) (Fin 3) ℝ} {x₀ x₁ x₂ : ℝ³}
+private theorem ne_of_cross_pos {R : Matrix (Fin 3) (Fin 3) ℝ} {x₀ x₁ x₂ : ℝ³}
     (hD : 0 < cross2 (viewPt R x₁ - viewPt R x₀) (viewPt R x₂ - viewPt R x₀)) :
     x₀ ≠ x₁ ∧ x₁ ≠ x₂ ∧ x₀ ≠ x₂ := by
   refine ⟨?_, ?_, ?_⟩ <;> intro h <;> subst h <;> simp [cross2, mul_comm] at hD
@@ -277,7 +277,7 @@ theorem inner_cross_eq_det (a b c : ℝ³) :
   simp [cross, PiLp.inner_apply, Fin.sum_univ_three, Matrix.det_fin_three]; ring
 
 /-- The triple product is invariant under rotations. -/
-theorem inner_cross_rot {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R ∈ SO3) (a b c : ℝ³) :
+private theorem inner_cross_rot {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R ∈ SO3) (a b c : ℝ³) :
     ⟪cross (R.toEuclideanLin a) (R.toEuclideanLin b), R.toEuclideanLin c⟫ =
       ⟪cross a b, c⟫ := by
   have hdet : R.det = 1 := (Matrix.mem_specialOrthogonalGroup_iff.mp hR).2
@@ -293,12 +293,12 @@ theorem inner_cross_rot {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R ∈ SO3) (a b c
   rw [inner_cross_eq_det, inner_cross_eq_det, e, Matrix.det_mul, Matrix.det_transpose, hdet,
     mul_one]
 
-theorem toEuclideanLin_mul_apply (A B : Matrix (Fin 3) (Fin 3) ℝ) (v : ℝ³) :
+private theorem toEuclideanLin_mul_apply (A B : Matrix (Fin 3) (Fin 3) ℝ) (v : ℝ³) :
     (A * B).toEuclideanLin v = A.toEuclideanLin (B.toEuclideanLin v) := by
   simp [Matrix.toLpLin_apply, Matrix.mulVec_mulVec]
 
 /-- Flipping the view by a half turn about the x-axis reverses the screen orientation. -/
-theorem viewPt_flip (R : Matrix (Fin 3) (Fin 3) ℝ) (v : ℝ³) :
+private theorem viewPt_flip (R : Matrix (Fin 3) (Fin 3) ℝ) (v : ℝ³) :
     viewPt (rotX (-1) 0 * R) v = !₂[(viewPt R v) 0, -(viewPt R v) 1] := by
   ext i
   simp only [viewPt, toEuclideanLin_mul_apply]
@@ -307,7 +307,7 @@ theorem viewPt_flip (R : Matrix (Fin 3) (Fin 3) ℝ) (v : ℝ³) :
       Matrix.mulVec, Matrix.vecMul, dotProduct, Fin.sum_univ_three]
 
 /-- A view with `R (g - p) = r e_z` and counterclockwise projected triangle. -/
-theorem exists_ccw_view (x₀ x₁ x₂ p : ℝ³)
+private theorem exists_ccw_view (x₀ x₁ x₂ p : ℝ³)
     (hT : ⟪cross (x₁ - x₀) (x₂ - x₀), p - x₀⟫ ≠ 0) :
     ∃ R ∈ SO3, (∃ r : ℝ, R.toEuclideanLin (centroid3 x₀ x₁ x₂ - p) = r • ez) ∧
       0 < cross2 (viewPt R x₁ - viewPt R x₀) (viewPt R x₂ - viewPt R x₀) := by

@@ -23,30 +23,30 @@ namespace Minimality.H29.WallG10
 section
 variable {x : Fin 7 → ℝ³}
 
-theorem parOf_h (N : NF29 x) : (parOf N).h = N.h0 := rfl
-theorem parOf_k (N : NF29 x) : (parOf N).k = N.h2 := rfl
-theorem parOf_l (N : NF29 x) : (parOf N).l = N.h0 / (-N.a0 - N.h0) := rfl
-theorem parOf_g (N : NF29 x) : (parOf N).g = 1 + -N.a2 - N.h2 := rfl
-theorem parOf_f (N : NF29 x) : (parOf N).f = -N.b2 / (1 + -N.a2 - N.h2) := rfl
-theorem parOf_r (N : NF29 x) : (parOf N).r = (N.s - 1) * (N.h0 / (-N.a0 - N.h0)) := rfl
-theorem parOf_J (N : NF29 x) : (parOf N).J = N.t - (N.s - 1) * (-N.b2 / (1 + -N.a2 - N.h2)) := rfl
+private theorem parOf_h (N : NF29 x) : (parOf N).h = N.h0 := rfl
+private theorem parOf_k (N : NF29 x) : (parOf N).k = N.h2 := rfl
+private theorem parOf_l (N : NF29 x) : (parOf N).l = N.h0 / (-N.a0 - N.h0) := rfl
+private theorem parOf_g (N : NF29 x) : (parOf N).g = 1 + -N.a2 - N.h2 := rfl
+private theorem parOf_f (N : NF29 x) : (parOf N).f = -N.b2 / (1 + -N.a2 - N.h2) := rfl
+private theorem parOf_r (N : NF29 x) : (parOf N).r = (N.s - 1) * (N.h0 / (-N.a0 - N.h0)) := rfl
+private theorem parOf_J (N : NF29 x) : (parOf N).J = N.t - (N.s - 1) * (-N.b2 / (1 + -N.a2 - N.h2)) := rfl
 theorem parOf_δ (N : NF29 x) : (parOf N).δ =
     1 - N.b0 - (-N.a0 - N.h0) * (-N.b2 / (1 + -N.a2 - N.h2)) := rfl
 
-theorem parOf_a (N : NF29 x) (h0 : 0 < N.h0) (hha : N.h0 < -N.a0) : (parOf N).a = -N.a0 := by
+private theorem parOf_a (N : NF29 x) (h0 : 0 < N.h0) (hha : N.h0 < -N.a0) : (parOf N).a = -N.a0 := by
   have : -N.a0 - N.h0 ≠ 0 := by linarith
   simp only [G10.Par.a, G10.Par.S, parOf_h, parOf_l]
   field_simp; ring
 
-theorem parOf_b (N : NF29 x) (h0 : 0 < N.h0) (hha : N.h0 < -N.a0) : (parOf N).b = N.b0 := by
+private theorem parOf_b (N : NF29 x) (h0 : 0 < N.h0) (hha : N.h0 < -N.a0) : (parOf N).b = N.b0 := by
   have : -N.a0 - N.h0 ≠ 0 := by linarith
   simp only [G10.Par.b, parOf_h, parOf_l, parOf_δ, parOf_f]
   field_simp; ring
 
-theorem parOf_c (N : NF29 x) : (parOf N).c = -N.a2 := by
+private theorem parOf_c (N : NF29 x) : (parOf N).c = -N.a2 := by
   simp only [G10.Par.c, parOf_g, parOf_k]; ring
 
-theorem parOf_t (N : NF29 x) (h0 : 0 < N.h0) (hha : N.h0 < -N.a0) : (parOf N).t = N.t := by
+private theorem parOf_t (N : NF29 x) (h0 : 0 < N.h0) (hha : N.h0 < -N.a0) : (parOf N).t = N.t := by
   have : -N.a0 - N.h0 ≠ 0 := by linarith
   simp only [G10.Par.t, parOf_r, parOf_l, parOf_J, parOf_f]
   field_simp; ring
@@ -204,37 +204,37 @@ open G10
 
 variable {x : Fin 7 → ℝ³}
 
-theorem YY_pos (N : NF29 x) : 0 < ⟪x 5 - x 1, x 5 - x 1⟫ :=
+private theorem YY_pos (N : NF29 x) : 0 < ⟪x 5 - x 1, x 5 - x 1⟫ :=
   real_inner_self_pos.2 (sub_ne_zero.2 (N.inj.ne (by decide)))
 
-theorem pl (N : NF29 x) : (parOf N).l = N.h0 / (-N.a0 - N.h0) := rfl
-theorem pg (N : NF29 x) : (parOf N).g = 1 + -N.a2 - N.h2 := rfl
-theorem pf (N : NF29 x) : (parOf N).f = -N.b2 / (1 + -N.a2 - N.h2) := rfl
-theorem pk (N : NF29 x) : (parOf N).k = N.h2 := rfl
-theorem pJ (N : NF29 x) : (parOf N).J = N.t - (N.s - 1) * (parOf N).f := rfl
-theorem pδ (N : NF29 x) : (parOf N).δ = 1 - N.b0 - (-N.a0 - N.h0) * (parOf N).f := rfl
-theorem ph (N : NF29 x) : (parOf N).h = N.h0 := rfl
+private theorem pl (N : NF29 x) : (parOf N).l = N.h0 / (-N.a0 - N.h0) := rfl
+private theorem pg (N : NF29 x) : (parOf N).g = 1 + -N.a2 - N.h2 := rfl
+private theorem pf (N : NF29 x) : (parOf N).f = -N.b2 / (1 + -N.a2 - N.h2) := rfl
+private theorem pk (N : NF29 x) : (parOf N).k = N.h2 := rfl
+private theorem pJ (N : NF29 x) : (parOf N).J = N.t - (N.s - 1) * (parOf N).f := rfl
+private theorem pδ (N : NF29 x) : (parOf N).δ = 1 - N.b0 - (-N.a0 - N.h0) * (parOf N).f := rfl
+private theorem ph (N : NF29 x) : (parOf N).h = N.h0 := rfl
 theorem pr (N : NF29 x) : (parOf N).r = (N.s - 1) * (parOf N).l := rfl
 
-theorem ne_l (N : NF29 x) (hha : N.h0 < -N.a0) : (parOf N).l ≠ 0 := by
+private theorem ne_l (N : NF29 x) (hha : N.h0 < -N.a0) : (parOf N).l ≠ 0 := by
   rw [pl]; exact div_ne_zero N.hh0.ne' (sub_pos.2 hha).ne'
 
-theorem pos_g (N : NF29 x) (hck : N.h2 < -N.a2) : 0 < 1 + -N.a2 - N.h2 := by linarith
+private theorem pos_g (N : NF29 x) (hck : N.h2 < -N.a2) : 0 < 1 + -N.a2 - N.h2 := by linarith
 
-theorem sa (N : NF29 x) (hha : N.h0 < -N.a0) : (parOf N).a = -N.a0 := by
+private theorem sa (N : NF29 x) (hha : N.h0 < -N.a0) : (parOf N).a = -N.a0 := by
   have h1 : -N.a0 - N.h0 ≠ 0 := (sub_pos.2 hha).ne'
   have h2 := N.hh0.ne'
   simp only [Par.a, Par.S, pl, ph]; field_simp; ring
 
-theorem sb (N : NF29 x) (hha : N.h0 < -N.a0) : (parOf N).b = N.b0 := by
+private theorem sb (N : NF29 x) (hha : N.h0 < -N.a0) : (parOf N).b = N.b0 := by
   have h1 : -N.a0 - N.h0 ≠ 0 := (sub_pos.2 hha).ne'
   have h2 := N.hh0.ne'
   simp only [Par.b, pδ, pl, ph]; field_simp; ring
 
-theorem sc (N : NF29 x) : (parOf N).c = -N.a2 := by
+private theorem sc (N : NF29 x) : (parOf N).c = -N.a2 := by
   simp only [Par.c, pg, pk]; ring
 
-theorem se (N : NF29 x) (hck : N.h2 < -N.a2) : (parOf N).e = -N.b2 := by
+private theorem se (N : NF29 x) (hck : N.h2 < -N.a2) : (parOf N).e = -N.b2 := by
   have h1 := (pos_g N hck).ne'
   simp only [Par.e, pg, pf]; field_simp
 
@@ -244,17 +244,17 @@ noncomputable def Fv (N : NF29 x) : ℝ³ := (1 / (parOf N).l) • ((x 4 - x 1) 
 noncomputable def vec (N : NF29 x) (u : Fin 3 → ℝ) : ℝ³ :=
   u 0 • Fv N + u 1 • (x 3 - x 4) + u 2 • (x 5 - x 1)
 
-theorem vec_add (N : NF29 x) (u v : Fin 3 → ℝ) : vec N (u + v) = vec N u + vec N v := by
+private theorem vec_add (N : NF29 x) (u v : Fin 3 → ℝ) : vec N (u + v) = vec N u + vec N v := by
   simp only [vec, Pi.add_apply]; module
-theorem vec_sub (N : NF29 x) (u v : Fin 3 → ℝ) : vec N (u - v) = vec N u - vec N v := by
+private theorem vec_sub (N : NF29 x) (u v : Fin 3 → ℝ) : vec N (u - v) = vec N u - vec N v := by
   simp only [vec, Pi.sub_apply]; module
-theorem vec_smul (N : NF29 x) (c : ℝ) (u : Fin 3 → ℝ) : vec N (c • u) = c • vec N u := by
+private theorem vec_smul (N : NF29 x) (c : ℝ) (u : Fin 3 → ℝ) : vec N (c • u) = c • vec N u := by
   simp only [vec, Pi.smul_apply, smul_eq_mul]; module
-theorem vec_mk (N : NF29 x) (a b c : ℝ) :
+private theorem vec_mk (N : NF29 x) (a b c : ℝ) :
     vec N ![a, b, c] = a • Fv N + b • (x 3 - x 4) + c • (x 5 - x 1) := by
   simp [vec]
 
-theorem gram_eq (N : NF29 x) (u v : Fin 3 → ℝ) :
+private theorem gram_eq (N : NF29 x) (u v : Fin 3 → ℝ) :
     (parOf N).gram u v = ⟪vec N u, vec N v⟫ / ⟪x 5 - x 1, x 5 - x 1⟫ := by
   have e1 : (parOf N).N = ⟪Fv N, Fv N⟫ / ⟪x 5 - x 1, x 5 - x 1⟫ := rfl
   have e2 : (parOf N).M = ⟪Fv N, x 3 - x 4⟫ / ⟪x 5 - x 1, x 5 - x 1⟫ := rfl
@@ -270,7 +270,7 @@ theorem gram_eq (N : NF29 x) (u v : Fin 3 → ℝ) :
   field_simp
   ring
 
-theorem hlF (N : NF29 x) (hha : N.h0 < -N.a0) :
+private theorem hlF (N : NF29 x) (hha : N.h0 < -N.a0) :
     (parOf N).l • Fv N = (x 4 - x 1) + (parOf N).f • (x 5 - x 1) := by
   simp only [Fv, smul_smul, mul_one_div_cancel (ne_l N hha), one_smul]
 
@@ -280,28 +280,28 @@ theorem hx0 (N : NF29 x) : x 0 - x 1 =
 theorem hx2 (N : NF29 x) : x 2 - x 1 =
     N.a2 • (x 4 - x 1) + N.b2 • (x 5 - x 1) + N.h2 • (x 3 - x 1) := by
   rw [N.x2, N.x1, N.x3, N.x4, N.x5]; simp only [Minimality.nfP]; module
-theorem hx6 (N : NF29 x) : x 6 - x 1 = N.s • (x 4 - x 1) + N.t • (x 5 - x 1) := by
+private theorem hx6 (N : NF29 x) : x 6 - x 1 = N.s • (x 4 - x 1) + N.t • (x 5 - x 1) := by
   rw [N.x6, N.x1, N.x4, N.x5]; simp only [Minimality.nfP]; module
 
 section dict
 variable (N : NF29 x) (hha : N.h0 < -N.a0) (hck : N.h2 < -N.a2)
 include hha
 
-theorem dX : vec N (parOf N).Xv = x 4 - x 1 := by
+private theorem dX : vec N (parOf N).Xv = x 4 - x 1 := by
   have : (parOf N).Xv = ![(parOf N).l, 0, -(parOf N).f] := rfl
   rw [this, vec_mk, hlF N hha]; module
 
-theorem dZ : vec N (parOf N).Zv = x 3 - x 1 := by
+private theorem dZ : vec N (parOf N).Zv = x 3 - x 1 := by
   have : (parOf N).Zv = ![(parOf N).l, 1, -(parOf N).f] := rfl
   rw [this, vec_mk, hlF N hha]; module
 
 omit hha in
-theorem dY : vec N (parOf N).Yv = x 5 - x 1 := by
+private theorem dY : vec N (parOf N).Yv = x 5 - x 1 := by
   have : (parOf N).Yv = ![0, 0, 1] := rfl
   rw [this, vec_mk]; module
 
 omit hha in
-theorem dP : vec N (parOf N).Pv = x 3 - x 4 := by
+private theorem dP : vec N (parOf N).Pv = x 3 - x 4 := by
   have : (parOf N).Pv = ![0, 1, 0] := rfl
   rw [this, vec_mk]; module
 
@@ -322,7 +322,7 @@ theorem dA : vec N (parOf N).Av = x 2 - x 1 := by
     simp only [Par.q, Par.m, pg, pl, pf]; field_simp; ring
   rw [key, c1, c2, hx2 N]; rfl
 
-theorem dO : vec N (parOf N).Ov = x 0 - x 1 := by
+private theorem dO : vec N (parOf N).Ov = x 0 - x 1 := by
   have hl := ne_l N hha
   have hd : -N.a0 - N.h0 ≠ 0 := (sub_pos.2 hha).ne'
   have hh := N.hh0.ne'
@@ -337,7 +337,7 @@ theorem dO : vec N (parOf N).Ov = x 0 - x 1 := by
     simp only [pl, ph, pδ]; field_simp; ring
   rw [key, c1, c2, hx0 N]; rfl
 
-theorem dQ : vec N (parOf N).Qv = x 6 - x 1 := by
+private theorem dQ : vec N (parOf N).Qv = x 6 - x 1 := by
   have hl := ne_l N hha
   have hd : -N.a0 - N.h0 ≠ 0 := (sub_pos.2 hha).ne'
   have hh := N.hh0.ne'
@@ -357,7 +357,7 @@ theorem dQ : vec N (parOf N).Qv = x 6 - x 1 := by
 noncomputable def Vl : ℝ³ :=
   (1 / N.h0) • ((x 0 - x 1) - (⟪x 0 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫) • (x 5 - x 1))
 
-theorem dV : vec N (parOf N).Vv = Vl N := by
+private theorem dV : vec N (parOf N).Vv = Vl N := by
   have hh := N.hh0.ne'
   have hY := (YY_pos N).ne'
   have hz : ⟪x 0 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫ =
@@ -559,7 +559,7 @@ theorem fld_hAXAZ (N : NF29 x) (hB : WallG10T.Branch N) (hk : N.h2 < 1) (hha : N
   rw [gram_eq, hv1, hv2]
   exact div_nonpos_of_nonpos_of_nonneg (hAXAZ hk) (YY_pos N).le
 
-theorem nu_eq (N : NF29 x) (hha : N.h0 < -N.a0) :
+private theorem nu_eq (N : NF29 x) (hha : N.h0 < -N.a0) :
     (parOf N).nu = ⟪x 4 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫ := by
   have : (parOf N).gram (parOf N).Xv (parOf N).Yv = (parOf N).nu := by
     simp [Par.gram, Par.Xv, Par.Yv, Par.nu]; ring
@@ -636,7 +636,7 @@ theorem fld_hτ (N : NF29 x) (hB : WallG10T.Branch N) (hk : N.h2 < 1) (hck : N.h
   have := (mul_pos_iff_of_pos_left (mul_pos hg hh)).1 hv
   linarith
 
-theorem dg_alg (Rs R ε τ f l r M L : ℝ) (hD : 0 < 1 + f - τ)
+private theorem dg_alg (Rs R ε τ f l r M L : ℝ) (hD : 0 < 1 + f - τ)
     (hRsD : Rs * (1 + f - τ) = R * (1 + f) + ε * τ) (hRr : R * r = 1) (hεr : ε * r = l)
     (hq : Rs * r * M ≤ L) : (1 + l) * τ * M ≤ (L - M) * (1 + f - τ) := by
   have h1 := mul_le_mul_of_nonneg_right hq hD.le
@@ -701,7 +701,7 @@ end Minimality.H29.WallG10
 
 namespace Minimality.H29.WallG10.LB
 
-lemma sup'_div (f : Fin 7 → ℝ) {m : ℝ} (hm : 0 < m) :
+private lemma sup'_div (f : Fin 7 → ℝ) {m : ℝ} (hm : 0 < m) :
     univ.sup' univ_nonempty (fun i => f i / m) = univ.sup' univ_nonempty f / m := by
   obtain ⟨i, -, hi⟩ := Finset.exists_mem_eq_sup' univ_nonempty f
   apply le_antisymm
@@ -709,7 +709,7 @@ lemma sup'_div (f : Fin 7 → ℝ) {m : ℝ} (hm : 0 < m) :
     exact div_le_div_of_nonneg_right (Finset.le_sup' f hj) hm.le
   · rw [hi]; exact Finset.le_sup' (fun i => f i / m) (Finset.mem_univ i)
 
-lemma inf'_div (f : Fin 7 → ℝ) {m : ℝ} (hm : 0 < m) :
+private lemma inf'_div (f : Fin 7 → ℝ) {m : ℝ} (hm : 0 < m) :
     univ.inf' univ_nonempty (fun i => f i / m) = univ.inf' univ_nonempty f / m := by
   obtain ⟨i, -, hi⟩ := Finset.exists_mem_eq_inf' univ_nonempty f
   apply le_antisymm
@@ -717,7 +717,7 @@ lemma inf'_div (f : Fin 7 → ℝ) {m : ℝ} (hm : 0 < m) :
   · apply Finset.le_inf'; intro j hj
     exact div_le_div_of_nonneg_right (Finset.inf'_le f hj) hm.le
 
-lemma expand3 (X Y P : ℝ³) (α β γ α' β' γ' : ℝ) :
+private lemma expand3 (X Y P : ℝ³) (α β γ α' β' γ' : ℝ) :
     ⟪α • X + β • Y + γ • P, α' • X + β' • Y + γ' • P⟫ =
       α * α' * ⟪X, X⟫ + (α * β' + β * α') * ⟪X, Y⟫ + (α * γ' + γ * α') * ⟪X, P⟫
       + β * β' * ⟪Y, Y⟫ + (β * γ' + γ * β') * ⟪Y, P⟫ + γ * γ' * ⟪P, P⟫ := by
@@ -725,7 +725,7 @@ lemma expand3 (X Y P : ℝ³) (α β γ α' β' γ' : ℝ) :
     real_inner_comm X Y, real_inner_comm X P, real_inner_comm Y P]
   ring
 
-lemma ival_eq (P : G10.Par) (a b c e s t : ℝ) (hg : P.g = 1 + c - P.k) (hf : P.f = e / P.g)
+private lemma ival_eq (P : G10.Par) (a b c e s t : ℝ) (hg : P.g = 1 + c - P.k) (hf : P.f = e / P.g)
     (hl : P.l = P.h / (a - P.h)) (hr : P.r = (s - 1) * P.l) (hJ : P.J = t - (s - 1) * P.f)
     (hδ : P.δ = 1 - b - (a - P.h) * P.f) (hh : 0 < P.h) (hg0 : 0 < P.g) (hl0 : 0 < P.l)
     (i : Fin 7) :

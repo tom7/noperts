@@ -45,7 +45,7 @@ def UE12A : Finset (Fin 9) := {0, 2, 5, 6, 7, 8}
 def DnE12A : Finset (Fin 9) := {1, 3, 4}
 
 /-- `0345` lex-down in `E12View` (from `S3` and `a4 ≥ 1`; no `kJ`, no metric letter). -/
-theorem e12_f3 (F : S0xFac 9 s0x_S24 x) (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (h4 : 1 ≤ oblX0 x 4) :
+private theorem e12_f3 (F : S0xFac 9 s0x_S24 x) (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (h4 : 1 ≤ oblX0 x 4) :
     FacLex F levE12 (fun _ => 0) 3 false := by
   have T := M4.type24OfFac F
   have hb4 : 0 < oblX2 x 4 := T.X2_pos (by decide)
@@ -90,7 +90,7 @@ theorem e12_f4 (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) : ⟪F.N 4, x 2 -
     (by linarith : (0 : ℝ) < -F.f 4 (x 1))]
 
 /-- `346` lex-down in `E12View` when it is not up along `x 2 - x 1`. -/
-theorem e12_f8dn (F : S0xFac 9 s0x_S24 x) (h8 : ⟪F.N 8, x 2 - x 1⟫ ≤ 0) :
+private theorem e12_f8dn (F : S0xFac 9 s0x_S24 x) (h8 : ⟪F.N 8, x 2 - x 1⟫ ≤ 0) :
     FacLex F levE12 (fun _ => 0) 8 false := by
   have n2 : F.f 8 (x 2) < 0 := F.neg 8 2 (by decide)
   have z3 : F.f 8 (x 3) = 0 := F.zero 8 3 (by decide)
@@ -100,11 +100,11 @@ theorem e12_f8dn (F : S0xFac 9 s0x_S24 x) (h8 : ⟪F.N 8, x 2 - x 1⟫ ≤ 0) :
   · exact Or.inl (by linarith)
   · exact Or.inr ⟨by linarith, Or.inl (by linarith)⟩
 
-theorem e12B_ok : viewOK levE12 rimEB UEB DnEB [(4, 0, .neg)]
+private theorem e12B_ok : viewOK levE12 rimEB UEB DnEB [(4, 0, .neg)]
     [[(6, 3, 0, .neg)], [(0, 5, 0, .neg)], [(1, 0, 0, .neg), (1, 6, 0, .neg)]] [(3, false), (8, false)] [] = true := by
   decide
 
-theorem e12A_ok : viewOK levE12 rimE12A UE12A DnE12A [(4, 0, .neg), (8, 0, .pos)]
+private theorem e12A_ok : viewOK levE12 rimE12A UE12A DnE12A [(4, 0, .neg), (8, 0, .pos)]
     [[(6, 4, 0, .neg)], [(4, 3, 0, .neg)], [(0, 5, 0, .neg)], [(1, 0, 0, .neg), (1, 6, 0, .neg)]] [(3, false)] [] =
       true := by
   decide
@@ -170,7 +170,7 @@ def K0S3TieRes (F : S0xFac 9 s0x_S24 x) : Prop :=
       (0 < ⟪F.N 8, x 2 - x 1⟫ ∧ (⟪x 4, x 2 - x 1⟫ ≤ ⟪x 6, x 2 - x 1⟫ ∨ ⟪x 3, x 2 - x 1⟫ ≤ ⟪x 4, x 2 - x 1⟫))
 
 /-- **Off the lex cells an `E12View` letter fails on the tie** (`lexAny_of_k0s3_e12`). -/
-theorem k0S3TieRes_of (F : S0xFac 9 s0x_S24 x) (hO : ¬ H24K.SAT.OB1 x) (h4 : 1 ≤ oblX0 x 4)
+private theorem k0S3TieRes_of (F : S0xFac 9 s0x_S24 x) (hO : ¬ H24K.SAT.OB1 x) (h4 : 1 ≤ oblX0 x 4)
     (hL : ¬ Gen.LexAny F) : K0S3TieRes F := by
   intro hS3 h01
   by_contra hc

@@ -47,7 +47,7 @@ theorem lp3_ev {a b c : ℝ} (h : LP3 a b c) :
     exact Eventually.of_forall fun ε => Or.inr ⟨by rw [ha, hb.1]; ring, hb.2⟩
 
 /-- For small `ε > 0`, the depths `z + ε y` weakly compare only when `(z, y)` lex-weakly compares. -/
-theorem lexLE_ev {k : ℕ} [NeZero k] (z y : ZMod k → ℝ) :
+private theorem lexLE_ev {k : ℕ} [NeZero k] (z y : ZMod k → ℝ) :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ), ∀ i j : ZMod k, z i + ε * y i ≤ z j + ε * y j → LexLE z y i j := by
   refine eventually_all.2 fun i => eventually_all.2 fun j => ?_
   by_cases h : LexLE z y i j

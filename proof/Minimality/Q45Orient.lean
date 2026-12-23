@@ -118,7 +118,7 @@ theorem rho_mul_omega_pos_of_inner_neg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S
 
 /-- Algebraic decomposition of plane 026 screen determinant:
 `det3 (x 0 - x 6) (x 2 - x 6) (x k - x 6) = (yk 0 + yk 1 + yk 2 - 1) * Ω`. -/
-theorem det3_02k6_eq_sigma_sub_one_mul_omega (x : Fin 7 → ℝ³)
+private theorem det3_02k6_eq_sigma_sub_one_mul_omega (x : Fin 7 → ℝ³)
     (k : Fin 7) (yk : Fin 3 → ℝ)
     (hyk : x k - x 1 = yk 0 • (x 0 - x 1) + yk 1 • (x 2 - x 1) + yk 2 • (x 6 - x 1)) :
     det3 (x 0 - x 6) (x 2 - x 6) (x k - x 6) =
@@ -214,7 +214,7 @@ theorem omega_mul_det3_0256_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
 `det3 (x 2 - x 6) (x 3 - x 6) (x k - x 6)` has the same sign relative to `Ω`
 as `det3 (x 2 - x 6) (x 3 - x 6) (x 1 - x 6) = y3 0 * Ω`, which is strictly positive
 since `0 < y3 0`. -/
-theorem omega_mul_det3_23k6_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+private theorem omega_mul_det3_23k6_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (k : Fin 7) (hk7 : k ∉ s0x_S24 7)
     (y3 : Fin 3 → ℝ)
     (hy3 : x 3 - x 1 = y3 0 • (x 0 - x 1) + y3 1 • (x 2 - x 1) + y3 2 • (x 6 - x 1))

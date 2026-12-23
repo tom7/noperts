@@ -70,7 +70,7 @@ theorem k0k_D (F : S0xFac 9 s0x_S24 x) : 0 < ⟪x 6 - x 2, x 6 - x 2⟫ :=
   real_inner_self_pos.mpr (sub_ne_zero.mpr fun h => absurd ((M4.type24OfFac F).inj h) (by decide))
 
 /-- **Projection form of `wK`**: `⟪p, wK⟫ = δ (|d|² ⟪p, x 4 - x 0⟫ - zK 4 ⟪p, d⟫)`. -/
-theorem k0k_proj (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem k0k_proj (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (h4 : 1 ≤ oblX0 x 4) (p : ℝ³) :
     ⟪p, wK x⟫ = (oblX2 x 5 - oblX2 x 4) *
       (⟪x 6 - x 2, x 6 - x 2⟫ * ⟪p, x 4 - x 0⟫ - zK x 4 * ⟪p, x 6 - x 2⟫) := by
@@ -147,7 +147,7 @@ theorem k0k_f26w (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x
 
 /-- The facet signs along `wK` for `zK 5 ≤ 0 < zK 4`: `012`, `016`, `046` down, `0345` level, `235`, `236`, `346` up
 (given `235` not down along `x 4 - x 0` and `346` up along `x 5 - x 0`). -/
-theorem k0k_fw (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem k0k_fw (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (h4 : 1 ≤ oblX0 x 4) {s t : ℝ} (hst : 1 < s + t)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hz4 : 0 < zK x 4) (hz5 : zK x 5 ≤ 0)
     (h6 : 0 ≤ ⟪F.N 6, x 4 - x 0⟫) (h8 : 0 < ⟪F.N 8, x 5 - x 0⟫) :
@@ -187,16 +187,16 @@ def rimK1 : ZMod 5 → Fin 7 := ![1, 6, 3, 5, 0]
 def rimK2 : ZMod 5 → Fin 7 := ![0, 5, 2, 6, 4]
 def rimK3 : ZMod 5 → Fin 7 := ![4, 3, 5, 2, 6]
 
-theorem k1_ok : viewOK levK1 rimK1 {0, 2, 5, 6, 7} {1, 3, 4, 8} [] [] [(3, false)]
+private theorem k1_ok : viewOK levK1 rimK1 {0, 2, 5, 6, 7} {1, 3, 4, 8} [] [] [(3, false)]
     [[(0, 1)], [(5, 0)], [(3, 5)]] = true := by
   decide
 
-theorem k2_ok : viewOK levK2 rimK2 {3, 6, 7, 8} {0, 1, 2, 4, 5}
+private theorem k2_ok : viewOK levK2 rimK2 {3, 6, 7, 8} {0, 1, 2, 4, 5}
     [(0, 0, .neg), (1, 0, .neg), (4, 0, .neg), (6, 0, .pos), (7, 0, .pos), (8, 0, .pos), (3, 0, .zero),
       (3, 1, .zero)] [] [(2, false), (5, false)] [[(0, 5)], [(5, 4)], [(4, 2)], [(2, 6)]] = true := by
   decide
 
-theorem k3_ok : viewOK levK3 rimK3 {6, 7, 8} {0, 1, 2, 3, 4, 5}
+private theorem k3_ok : viewOK levK3 rimK3 {6, 7, 8} {0, 1, 2, 3, 4, 5}
     [(0, 0, .neg), (1, 0, .neg), (4, 0, .neg), (5, 0, .neg), (6, 0, .pos), (7, 0, .pos), (8, 0, .pos),
       (3, 0, .zero), (3, 1, .zero)] [] [(2, false)] [[(2, 6)], [(6, 5)], [(5, 4)], [(4, 3)]] = true := by
   decide
@@ -325,7 +325,7 @@ theorem lexAny_of_k0k2 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x
 
 /-- **Branch 3** (`zK 5 ≤ 0`, `2 < 4` along `wK`, `a4 > 1`): the view `(wK, x 6 - x 2, x 1 - x 0)`, rim
 `4 3 5 2 6`. -/
-theorem lexAny_of_k0k3 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem lexAny_of_k0k3 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (hA : 1 < oblX0 x 4) {s t : ℝ} (hst : 1 < s + t)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hbr : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4) (hz4 : 0 < zK x 4) (hz5 : zK x 5 ≤ 0)
@@ -375,7 +375,7 @@ theorem k0k_z4 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4
   nlinarith
 
 /-- On class `R1b`, `δ = b5 - b4 < 1` (`2 < 5 < 4 < 6` along `x 4 - x 0` telescopes). -/
-theorem k0k_d1 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem k0k_d1 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (h4 : 1 ≤ oblX0 x 4)
     (hbr : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4) (hR : K0R1b F) : oblX2 x 5 - oblX2 x 4 < 1 := by
   have hz4 := k0k_z4 F hkJ hS3 h4 hbr hR
@@ -389,7 +389,7 @@ theorem k0k_d1 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4
 
 /-- **On class `R1b`, `346` up along `x 2 - x 1` puts it up along `x 5 - x 0`**:
 `a4 (f(x 5) - f(x 0)) = (a4 δ + b4) (f(x 2) - f(x 1)) - f(x 1) ((a4 - 1)(1 - δ) + c5)` with `0 < δ < 1`. -/
-theorem k0k_f8 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem k0k_f8 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (h4 : 1 ≤ oblX0 x 4)
     (hbr : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4) (hR : K0R1b F)
     (hA8 : 0 < ⟪F.N 8, x 2 - x 1⟫) : 0 < ⟪F.N 8, x 5 - x 0⟫ := by
@@ -421,7 +421,7 @@ theorem k0k_f8 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4
 
 /-- **At `a4 = 1` branch 3 is empty on R1b-A4**: `zK 5 ≤ 0`, `4 ≤ 6` along `x 2 - x 1` and `235` / `4 < 6`
 along `x 4 - x 0` force `4 < 2` along `wK` (Carbon A96 Lemma 2.1(4); `x 4 - x 0 = S e2 + c4 d` at `a4 = 1`). -/
-theorem k0k_a1 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem k0k_a1 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (ha : oblX0 x 4 = 1)
     (hbr : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4) (hR : K0R1b F) (hz5 : zK x 5 ≤ 0)
     (hv : ⟪x 4, x 2 - x 1⟫ ≤ ⟪x 6, x 2 - x 1⟫) : ⟪x 4, wK x⟫ < ⟪x 2, wK x⟫ := by
@@ -504,7 +504,7 @@ def K0KGood (F : S0xFac 9 s0x_S24 x) : Prop :=
     (0 < zK x 4 ∧ 0 ≤ ⟪F.N 6, x 4 - x 0⟫ ∧ 0 < ⟪F.N 8, x 5 - x 0⟫ ∧ zK x 5 ≤ 0 ∧
       (⟪x 4, wK x⟫ < ⟪x 2, wK x⟫ ∨ (1 < oblX0 x 4 ∧ ⟪x 2, wK x⟫ < ⟪x 4, wK x⟫)))
 
-theorem lexAny_of_k0k (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem lexAny_of_k0k (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (h4 : 1 ≤ oblX0 x 4) {s t : ℝ} (hs : 0 < s) (hst : 1 < s + t)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hbr : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4) (h01 : ⟪x 0 - x 1, x 2 - x 6⟫ = 0)
@@ -516,7 +516,7 @@ theorem lexAny_of_k0k (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 
 
 /-- **On R1b-A4 the split leaves only the tie `zK 5 ≤ 0`, `2 = 4` along `wK`** (`k0k_z4`, `k0k_f8`, `k0k_a1`):
 class `R1b`, `346` up along `x 2 - x 1` and `4 ≤ 6` along `x 2 - x 1`, off the tie, give `K0KGood`. -/
-theorem k0kGood_of_A4 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem k0kGood_of_A4 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (h4 : 1 ≤ oblX0 x 4)
     (hbr : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4) (hR : K0R1b F)
     (hA8 : 0 < ⟪F.N 8, x 2 - x 1⟫) (hv : ⟪x 4, x 2 - x 1⟫ ≤ ⟪x 6, x 2 - x 1⟫)
@@ -543,7 +543,7 @@ def K0K0Res (F : S0xFac 9 s0x_S24 x) : Prop :=
 
 /-- **Off the lex cells the K0 tie satisfies `K0K0Res`** (`lexAny_of_k0k`, `k0kGood_of_A4`; `g ≤ 0` from
 `K0G0Res`). -/
-theorem k0K0Res_of (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) {s t : ℝ} (hs : 0 < s) (hst : 1 < s + t)
+private theorem k0K0Res_of (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) {s t : ℝ} (hs : 0 < s) (hst : 1 < s + t)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hbr : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4) (hG0 : K0G0Res F) (hL : ¬ Gen.LexAny F) :
     K0K0Res F := by

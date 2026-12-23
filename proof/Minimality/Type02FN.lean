@@ -23,7 +23,7 @@ variable (tp sm tm k l : ℝ) (ha1 : 0 < tp) (ha3 : 0 < tm) (ha4 : 0 < sm)
 
 set_option maxHeartbeats 4000000 in
 include ha1 ha3 hk hl a1 a3 in
-theorem cycF_B (vx vz : ℝ) :
+private theorem cycF_B (vx vz : ℝ) :
     ∀ i j : ZMod 4, j ≠ i → j ≠ i + 1 →
       ST (-1) ⟨-1, 1, 0⟩ ⟨vx, 0, vz⟩
         ((Qd (Pt tp tp tm sm k l) 5 3 0 2 (i + 1)).sub (Qd (Pt tp tp tm sm k l) 5 3 0 2 i))
@@ -43,7 +43,7 @@ theorem cycF_B (vx vz : ℝ) :
 
 set_option maxHeartbeats 4000000 in
 include ha1 ha3 ha4 hk hl a1 a3 a4 in
-theorem restF_B (hB : tm < sm) (hd : 0 < l * tp - k * (1 - tp)) (w : Fin 7) (hw : w = 1 ∨ w = 4 ∨ w = 6) :
+private theorem restF_B (hB : tm < sm) (hd : 0 < l * tp - k * (1 - tp)) (w : Fin 7) (hw : w = 1 ∨ w = 4 ∨ w = 6) :
     ∀ i : ZMod 4,
       ST (-1) ⟨-1, 1, 0⟩ ⟨2 * tp, 0, k * (1 - tp) + l * tp⟩
         ((Qd (Pt tp tp tm sm k l) 5 3 0 2 (i + 1)).sub (Qd (Pt tp tp tm sm k l) 5 3 0 2 i))

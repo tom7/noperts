@@ -20,7 +20,7 @@ variable {x : Fin 7 → ℝ³}
 
 section closers
 variable (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
-theorem gx_c1 (f0 : FU F b d e 0) (f3 : FU F b d e 3) (f5 : FU F b d e 5) (f8 : FU F b d e 8)
+private theorem gx_c1 (f0 : FU F b d e 0) (f3 : FU F b d e 3) (f5 : FU F b d e 5) (f8 : FU F b d e 8)
     (f1 : FD F b d e 1) (f4 : FD F b d e 4)
     (h01 : LL x b d e 0 1) (h16 : LL x b d e 1 6) : Gen.LexAny F := by
   refine gen_closer F Minimality.Axis24.axC1 (by norm_num) Minimality.Axis24.axC1_inj _ _ Minimality.Axis24.axC1_cyc b d e ?_ ?_ [(0, 1), (1, 2)] ?_ (by decide)
@@ -36,7 +36,7 @@ theorem gx_c1 (f0 : FU F b d e 0) (f3 : FU F b d e 3) (f5 : FU F b d e 5) (f8 : 
     · exact h01
     · exact h16
 
-theorem gx_c2 (f0 : FU F b d e 0) (f3 : FU F b d e 3) (f5 : FU F b d e 5) (f7 : FU F b d e 7)
+private theorem gx_c2 (f0 : FU F b d e 0) (f3 : FU F b d e 3) (f5 : FU F b d e 5) (f7 : FU F b d e 7)
     (f1 : FD F b d e 1) (f4 : FD F b d e 4) (f8 : FD F b d e 8)
     (h01 : LL x b d e 0 1) (h16 : LL x b d e 1 6) (h63 : LL x b d e 6 3) : Gen.LexAny F := by
   refine gen_closer F Minimality.Axis24.axC2 (by norm_num) Minimality.Axis24.axC2_inj _ _ Minimality.Axis24.axC2_cyc b d e ?_ ?_ [(0, 1), (1, 2), (2, 3)] ?_ (by decide)
@@ -53,7 +53,7 @@ theorem gx_c2 (f0 : FU F b d e 0) (f3 : FU F b d e 3) (f5 : FU F b d e 5) (f7 : 
     · exact h16
     · exact h63
 
-theorem gx_c3 (f0 : FU F b d e 0) (f2 : FU F b d e 2) (f5 : FU F b d e 5) (f6 : FU F b d e 6)
+private theorem gx_c3 (f0 : FU F b d e 0) (f2 : FU F b d e 2) (f5 : FU F b d e 5) (f6 : FU F b d e 6)
     (f8 : FU F b d e 8) (f1 : FD F b d e 1) (f3 : FD F b d e 3) (f4 : FD F b d e 4)
     (h01 : LL x b d e 0 1) (h16 : LL x b d e 1 6) (h64 : LL x b d e 6 4)
     (h : LL x b d e 4 3 ∨ LL x b d e 5 3) : Gen.LexAny F := by
@@ -89,7 +89,7 @@ theorem gx_c3 (f0 : FU F b d e 0) (f2 : FU F b d e 2) (f5 : FU F b d e 5) (f6 : 
       · exact h64
       · exact h
 
-theorem gx_c4 (f0 : FU F b d e 0) (f2 : FU F b d e 2) (f5 : FU F b d e 5) (f6 : FU F b d e 6)
+private theorem gx_c4 (f0 : FU F b d e 0) (f2 : FU F b d e 2) (f5 : FU F b d e 5) (f6 : FU F b d e 6)
     (f7 : FU F b d e 7) (f1 : FD F b d e 1) (f3 : FD F b d e 3) (f8 : FD F b d e 8)
     (h01 : LL x b d e 0 1) (h16 : LL x b d e 1 6) (h63 : LL x b d e 6 3) : Gen.LexAny F := by
   refine gen_closer F Minimality.Axis24.axC4 (by norm_num) Minimality.Axis24.axC4_inj _ _ Minimality.Axis24.axC4_cyc b d e ?_ ?_ [(0, 1), (1, 2), (2, 3)] ?_ (by decide)
@@ -116,35 +116,35 @@ variable (F : S0xFac 9 s0x_S24 x) (h0 : ℝ)
 /-- the first view direction `B - h0 A` -/
 noncomputable def axVb (x : Fin 7 → ℝ³) (h0 : ℝ) : ℝ³ := (x 2 - x 1) - h0 • (x 0 - x 1)
 
-theorem ipA : ⟪x 0 - x 1, axVb x h0⟫ = Gm x 0 1 - h0 * Gm x 0 0 := by
+private theorem ipA : ⟪x 0 - x 1, axVb x h0⟫ = Gm x 0 1 - h0 * Gm x 0 0 := by
   have a : ⟪x 0 - x 1, x 2 - x 1⟫ = Gm x 0 1 := rfl
   have b : ⟪x 0 - x 1, x 0 - x 1⟫ = Gm x 0 0 := rfl
   unfold axVb; rw [inner_sub_right, real_inner_smul_right, a, b]
 
-theorem ipB : ⟪x 2 - x 1, axVb x h0⟫ = Gm x 1 1 - h0 * Gm x 0 1 := by
+private theorem ipB : ⟪x 2 - x 1, axVb x h0⟫ = Gm x 1 1 - h0 * Gm x 0 1 := by
   have a : ⟪x 2 - x 1, x 2 - x 1⟫ = Gm x 1 1 := rfl
   have b : ⟪x 2 - x 1, x 0 - x 1⟫ = Gm x 0 1 := by rw [real_inner_comm]; rfl
   unfold axVb; rw [inner_sub_right, real_inner_smul_right, a, b]
 
-theorem ipC : ⟪x 6 - x 1, axVb x h0⟫ = Gm x 1 2 - h0 * Gm x 0 2 := by
+private theorem ipC : ⟪x 6 - x 1, axVb x h0⟫ = Gm x 1 2 - h0 * Gm x 0 2 := by
   have a : ⟪x 6 - x 1, x 2 - x 1⟫ = Gm x 1 2 := by rw [real_inner_comm]; rfl
   have b : ⟪x 6 - x 1, x 0 - x 1⟫ = Gm x 0 2 := by rw [real_inner_comm]; rfl
   unfold axVb; rw [inner_sub_right, real_inner_smul_right, a, b]
 
-theorem ip_l (F : S0xFac 9 s0x_S24 x) (h0 : ℝ) (l : Fin 7) :
+private theorem ip_l (F : S0xFac 9 s0x_S24 x) (h0 : ℝ) (l : Fin 7) :
     ⟪x l - x 1, axVb x h0⟫ = oblX0 x l * (Gm x 0 1 - h0 * Gm x 0 0) + oblX2 x l * (Gm x 1 1 - h0 * Gm x 0 1)
       + oblX6 x l * (Gm x 1 2 - h0 * Gm x 0 2) := by
   rw [Cell2LC.hrep x F l]
   simp only [inner_add_left, real_inner_smul_left]
   rw [ipA, ipB, ipC]
 
-theorem Nb (t : Fin 9) :
+private theorem Nb (t : Fin 9) :
     ⟪F.N t, axVb x h0⟫ = (F.f t (x 2) - F.f t (x 1)) - h0 * (F.f t (x 0) - F.f t (x 1)) := by
   unfold axVb
   rw [inner_sub_right, real_inner_smul_right, F.inner_sub, F.inner_sub]
 
 /-- facet lex signs at the view `(B - h0 A, -A, -C)`, `0 ≤ h0 < 1` -/
-theorem gf0 : FU F (axVb x h0) (x 1 - x 0) (x 1 - x 6) 0 := by
+private theorem gf0 : FU F (axVb x h0) (x 1 - x 0) (x 1 - x 6) 0 := by
   have e1 : ⟪F.N 0, axVb x h0⟫ = 0 := by
     rw [Nb, F.zero 0 2 (by decide), F.zero 0 1 (by decide), F.zero 0 0 (by decide)]; ring
   have e2 : ⟪F.N 0, x 1 - x 0⟫ = 0 := by
@@ -153,13 +153,13 @@ theorem gf0 : FU F (axVb x h0) (x 1 - x 0) (x 1 - x 6) 0 := by
     rw [F.inner_sub, F.zero 0 1 (by decide)]; linarith [F.neg 0 6 (by decide)]
   exact lp_tie2 e1 e2 e3
 
-theorem gf1 : FD F (axVb x h0) (x 1 - x 0) (x 1 - x 6) 1 := by
+private theorem gf1 : FD F (axVb x h0) (x 1 - x 0) (x 1 - x 6) 1 := by
   have ha : ⟪F.N 1, axVb x h0⟫ < 0 := by
     rw [Nb, F.zero 1 1 (by decide), F.zero 1 0 (by decide)]
     linarith [F.neg 1 2 (by decide)]
   exact fd_of ha.le (fun h => absurd h ha.ne)
 
-theorem gf5 (h0n : 0 ≤ h0) : FU F (axVb x h0) (x 1 - x 0) (x 1 - x 6) 5 := by
+private theorem gf5 (h0n : 0 ≤ h0) : FU F (axVb x h0) (x 1 - x 0) (x 1 - x 6) 5 := by
   have n0 := F.neg 5 0 (by decide)
   have ha : 0 ≤ ⟪F.N 5, axVb x h0⟫ := by
     rw [Nb, F.zero 5 1 (by decide), F.zero 5 2 (by decide)]
@@ -168,14 +168,14 @@ theorem gf5 (h0n : 0 ≤ h0) : FU F (axVb x h0) (x 1 - x 0) (x 1 - x 6) 5 := by
     rw [F.inner_sub, F.zero 5 1 (by decide)]; linarith
   exact fu_of ha (fun _ => e2)
 
-theorem gf2 (h1 : h0 < 1) : FU F (axVb x h0) (x 1 - x 0) (x 1 - x 6) 2 := by
+private theorem gf2 (h1 : h0 < 1) : FU F (axVb x h0) (x 1 - x 0) (x 1 - x 6) 2 := by
   have n1 := F.neg 2 1 (by decide)
   have ha : 0 < ⟪F.N 2, axVb x h0⟫ := by
     rw [Nb, F.zero 2 2 (by decide), F.zero 2 0 (by decide)]
     nlinarith [mul_pos (neg_pos.2 n1) (sub_pos.2 h1)]
   exact fu_of ha.le (fun h => absurd h ha.ne')
 
-theorem gf67 (t : Fin 9) (h2 : (2 : Fin 7) ∈ s0x_S24 t) (h1' : (1 : Fin 7) ∉ s0x_S24 t)
+private theorem gf67 (t : Fin 9) (h2 : (2 : Fin 7) ∈ s0x_S24 t) (h1' : (1 : Fin 7) ∉ s0x_S24 t)
     (h0' : (0 : Fin 7) ∉ s0x_S24 t) (h0n : 0 ≤ h0) (h1 : h0 < 1) :
     FU F (axVb x h0) (x 1 - x 0) (x 1 - x 6) t := by
   have n1 := F.neg t 1 h1'
@@ -185,7 +185,7 @@ theorem gf67 (t : Fin 9) (h2 : (2 : Fin 7) ∈ s0x_S24 t) (h1' : (1 : Fin 7) ∉
     nlinarith [mul_pos (neg_pos.2 n1) (sub_pos.2 h1), mul_nonneg h0n (neg_nonneg.2 n0.le)]
   exact fu_of ha.le (fun h => absurd h ha.ne')
 
-theorem gf4 (h0n : 0 ≤ h0) (hn : ⟪F.N 4, x 2 - x 1⟫ ≤ 0) :
+private theorem gf4 (h0n : 0 ≤ h0) (hn : ⟪F.N 4, x 2 - x 1⟫ ≤ 0) :
     FD F (axVb x h0) (x 1 - x 0) (x 1 - x 6) 4 := by
   have n1 := F.neg 4 1 (by decide)
   have hb : ⟪F.N 4, axVb x h0⟫ ≤ 0 := by
@@ -195,14 +195,14 @@ theorem gf4 (h0n : 0 ≤ h0) (hn : ⟪F.N 4, x 2 - x 1⟫ ≤ 0) :
   refine fd_of hb (fun _ => ?_)
   rw [F.inner_sub, F.zero 4 0 (by decide)]; linarith
 
-theorem gf3 :
+private theorem gf3 :
     FU F (axVb x h0) (x 1 - x 0) (x 1 - x 6) 3 ∨ FD F (axVb x h0) (x 1 - x 0) (x 1 - x 6) 3 := by
   by_cases h : 0 < ⟪F.N 3, axVb x h0⟫
   · exact Or.inl (fu_of h.le (fun h0 => absurd h0 h.ne'))
   · refine Or.inr (fd_of (not_lt.1 h) (fun _ => ?_))
     rw [F.inner_sub, F.zero 3 0 (by decide)]; linarith [F.neg 3 1 (by decide)]
 
-theorem gf8 :
+private theorem gf8 :
     FU F (axVb x h0) (x 1 - x 0) (x 1 - x 6) 8 ∨ FD F (axVb x h0) (x 1 - x 0) (x 1 - x 6) 8 := by
   have hc : ⟪F.N 8, x 1 - x 6⟫ < 0 := by
     rw [F.inner_sub, F.zero 8 6 (by decide)]; linarith [F.neg 8 1 (by decide)]
@@ -212,7 +212,7 @@ end gen
 
 /-! ## vertex order -/
 
-theorem gl01 {h0 : ℝ} (hg : 0 < Gm x 0 0) (hz : Gm x 0 1 - h0 * Gm x 0 0 ≤ 0) :
+private theorem gl01 {h0 : ℝ} (hg : 0 < Gm x 0 0) (hz : Gm x 0 1 - h0 * Gm x 0 0 ≤ 0) :
     LL x (axVb x h0) (x 1 - x 0) (x 1 - x 6) 0 1 := by
   have g00 : ⟪x 0 - x 1, x 0 - x 1⟫ = Gm x 0 0 := rfl
   have hA : x 1 - x 0 = -(x 0 - x 1) := by abel
@@ -227,7 +227,7 @@ theorem gl01 {h0 : ℝ} (hg : 0 < Gm x 0 0) (hz : Gm x 0 1 - h0 * Gm x 0 0 ≤ 0
     linarith
   exact ll_of_le_tie e1 e2
 
-theorem gl16 {h0 : ℝ} (hz : Gm x 1 2 - h0 * Gm x 0 2 = 0) (hj : Gm x 0 2 < 0) :
+private theorem gl16 {h0 : ℝ} (hz : Gm x 1 2 - h0 * Gm x 0 2 = 0) (hj : Gm x 0 2 < 0) :
     LL x (axVb x h0) (x 1 - x 0) (x 1 - x 6) 1 6 := by
   have g02 : ⟪x 0 - x 1, x 6 - x 1⟫ = Gm x 0 2 := rfl
   have hA : x 1 - x 0 = -(x 0 - x 1) := by abel
@@ -241,7 +241,7 @@ theorem gl16 {h0 : ℝ} (hz : Gm x 1 2 - h0 * Gm x 0 2 = 0) (hj : Gm x 0 2 < 0) 
     linarith
   exact ll_of_eq_lt e1 e2
 
-theorem gl6l {h0 : ℝ} (l : Fin 7) (hz : Gm x 1 2 - h0 * Gm x 0 2 = 0)
+private theorem gl6l {h0 : ℝ} (l : Fin 7) (hz : Gm x 1 2 - h0 * Gm x 0 2 = 0)
     (hl : 0 < ⟪x l - x 1, axVb x h0⟫) : LL x (axVb x h0) (x 1 - x 0) (x 1 - x 6) 6 l := by
   have h2 : ⟪x l - x 6, axVb x h0⟫ = ⟪x l - x 1, axVb x h0⟫ - ⟪x 6 - x 1, axVb x h0⟫ := by
     rw [← inner_sub_left]; congr 1; abel
@@ -251,7 +251,7 @@ theorem gl6l {h0 : ℝ} (l : Fin 7) (hz : Gm x 1 2 - h0 * Gm x 0 2 = 0)
   linarith
 
 /-- depth of vertex `l` at the first view, cleared of the denominator `j`. -/
-theorem zl_key (F : S0xFac 9 s0x_S24 x) {i j k : ℝ} (hj0 : 0 < j)
+private theorem zl_key (F : S0xFac 9 s0x_S24 x) {i j k : ℝ} (hj0 : 0 < j)
     (hi : Gm x 0 1 = -i) (hj : Gm x 0 2 = -j) (hk : Gm x 1 2 = -k) (l : Fin 7) :
     j * ⟪x l - x 1, axVb x (k / j)⟫ =
       oblX2 x l * (Gm x 1 1 * j + i * k) - oblX0 x l * (i * j + Gm x 0 0 * k) := by

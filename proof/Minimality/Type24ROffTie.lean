@@ -25,7 +25,7 @@ at the tilt).
 
 namespace Minimality.T24.A19
 
-theorem nB_zero_iff {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
+private theorem nB_zero_iff {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     nB x = 0 ↔ F.f 3 (x 2) = F.f 3 (x 1) := by
   constructor
   · intro h

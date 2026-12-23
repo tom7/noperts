@@ -26,7 +26,7 @@ open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Mi
 namespace Minimality.T24.OSpec
 variable {x : Fin 7 → ℝ³}
 
-theorem j0ld_f6_t1 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem j0ld_f6_t1 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hm : 0 < s + t - 1) (ht1 : t = 1) :
     (0 < a131nC6 x s t → ⟪F.N 6, wV1 x⟫ < 0) ∧ (a131nC6 x s t = 0 → ⟪F.N 6, wV1 x⟫ = 0) ∧
     (a131nC6 x s t < 0 → 0 < ⟪F.N 6, wV1 x⟫) ∧ ⟪F.N 6, x 0 - x 4⟫ = 0 := by
@@ -88,7 +88,7 @@ theorem j0ld_f6_t1 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     nlinarith [mul_pos hA (neg_pos.2 this)]
   · rw [F.inner_sub]; exact hnA
 
-theorem j0ld_W_case1 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem j0ld_W_case1 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
     (h4 : 1 ≤ oblX0 x 4)
     (hs1 : s < 1) (ht1 : t = 1)
@@ -142,7 +142,7 @@ theorem j0ld_W_case1 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     show LexPos3 (-⟪F.N 6, wV1 x⟫) (-⟪F.N 6, x 0 - x 4⟫) (-⟪F.N 6, x 4 - x 3⟫)
     exact Or.inr ⟨by rw [g2 hz.symm]; simp, Or.inr ⟨by rw [g4]; simp, by linarith⟩⟩
 
-theorem j0ld_W_case2 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem j0ld_W_case2 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
     (h4 : 1 ≤ oblX0 x 4)
     (hs1 : s < 1) (ht1 : t = 1)
@@ -195,7 +195,7 @@ theorem a132_W_t1 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     · exact absurd h hn
     · exact j0ld_W_case2 F hRA hd ht0 hst h4 hs1 ht1 hx0 hx2 hx7 (not_le.1 hn) h
 
-theorem j0ld_bg (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem j0ld_bg (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
     (ht1 : t ≤ 1) : 1 < vmBe x + vmGa x := by
   obtain ⟨h1, h2, h3⟩ := hRA
@@ -320,7 +320,7 @@ local macro "ips " I:term : tactic => `(tactic| simp only [JIp.ip0A $I, JIp.ip0B
   JIp.ip2B $I, JIp.ip2C $I, JIp.ip3A $I, JIp.ip3B $I, JIp.ip3C $I, JIp.ip4A $I, JIp.ip4B $I, JIp.ip4C $I,
   JIp.ip5A $I, JIp.ip5B $I, JIp.ip5C $I, JIp.ip6A $I, JIp.ip6B $I, JIp.ip6C $I])
 
-theorem j0ld_lex4 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (I : JIp x s t) (hA : 0 < vmA x)
+private theorem j0ld_lex4 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (I : JIp x s t) (hA : 0 < vmA x)
     (hC : 0 < vmC x) (hal : 0 < vmAl x) (hga : 0 < vmGa x) (ht0 : 0 < t) (hm : 0 < s + t - 1) :
     LexLt3 (lexZ F lacL (lacFr x) 6) (lexZ F lacL (lacFr x) 0) ∧
     LexLt3 (lexZ F lacL (lacFr x) 3) (lexZ F lacL (lacFr x) 6) ∧
@@ -335,7 +335,7 @@ theorem j0ld_lex4 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (I : JIp x s t) (hA : 0 <
   · rw [lac_lt, z3, z2]; left; linarith
   · rw [lac_lt, z3, z5]; left; linarith
 
-theorem j0ld_z1w (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
+private theorem j0ld_z1w (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hb : oblX2 x 4 ≤ s * oblX2 x 4 + t * oblX2 x 5) : 1 ≤ ⟪x 1 - x 4, lacU x⟫ := by
   rw [lac_ipu]
@@ -362,7 +362,7 @@ theorem j0ld_z1w (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
   have hn' : a131Al1 x + a131Ga1 x < 1 := not_le.1 hn
   nlinarith [mul_pos (neg_pos.2 g4) (sub_pos.2 hn'), mul_nonneg hbp.le (neg_nonneg.2 nB)]
 
-theorem j0ld_lex01w (F : S0xFac 9 s0x_S24 x)
+private theorem j0ld_lex01w (F : S0xFac 9 s0x_S24 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ} (I : JIp x s t) (hA : 0 < vmA x) (hB : 0 < vmB x) (hC : 0 < vmC x)
     (hF : 0 < a131Be1 x) (ht0 : 0 < t) (h : 1 ≤ ⟪x 1 - x 4, lacU x⟫) :
     LexLt3 (lexZ F lacL (lacFr x) 0) (lexZ F lacL (lacFr x) 1) := by

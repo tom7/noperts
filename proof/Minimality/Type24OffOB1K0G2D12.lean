@@ -23,7 +23,7 @@ open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Mi
 namespace Minimality.T24.K0G2R
 
 /-- S3 > 0 from Dd > 0 (E1), L, 0 < p < a, t b >= 1.  No parameter case split: m (a+b+g-1) q < b s p, then linear in p. -/
-theorem k0g2g_S3 (p q r b g s t m : ℝ) (hm : m = s + t - 1) (hb : 0 < b) (hg : 0 < g) (hs1 : 1 < s) (ht1 : 1 < t) (hp : 0 < p)
+private theorem k0g2g_S3 (p q r b g s t m : ℝ) (hm : m = s + t - 1) (hb : 0 < b) (hg : 0 < g) (hs1 : 1 < s) (ht1 : 1 < t) (hp : 0 < p)
     (htb : 1 ≤ t * b) (hmb : 1 ≤ m * b) (hpm : p < m * b)
     (E1 : q * (m * b + g - 1) + b * (1 - p - r) < 0)
     (L : (t - 1) * p + m * q + m * r - m < 0) :
@@ -61,7 +61,7 @@ theorem k0g2g_S3 (p q r b g s t m : ℝ) (hm : m = s + t - 1) (hb : 0 < b) (hg :
   exact pos_of_mul_pos_right h3 hmm.le
 
 /-- U3: z3 < z5, i.e. m A (a - p) < (t - 1) B (b - q), from D >= 0 and hM (a4 > 1 is derived), no g < 1. -/
-theorem k0g2g_U3 (A B C p q r b g s t m a4 : ℝ) (hm : m = s + t - 1)
+private theorem k0g2g_U3 (A B C p q r b g s t m a4 : ℝ) (hm : m = s + t - 1)
     (hA : 0 < A) (hB : 0 < B) (hb : 0 < b) (hg : 0 < g) (hs1 : 1 < s) (ht1 : 1 < t)
     (hp : 0 < p) (hq : 0 < q) (hr : 0 < r) (hr1 : r < 1) (hrg : r < g) (hqb : q < b)
     (htb : 1 ≤ t * b) (hmb : 1 ≤ m * b) (hpm : p < m * b)
@@ -146,7 +146,7 @@ theorem k0g2g_U3 (A B C p q r b g s t m a4 : ℝ) (hm : m = s + t - 1)
   linarith
 
 /-- G01 < 0 STRICT (the landed `k0g2r_g2_G01` proof with the strict facts B q (b - q) > 0 kept). -/
-theorem k0g2g_G01s (A B C p q r b g M : ℝ) (hA : 0 < A) (hB : 0 < B) (hC : 0 < C) (hq : 0 < q) (hr : 0 < r)
+private theorem k0g2g_G01s (A B C p q r b g M : ℝ) (hA : 0 < A) (hB : 0 < B) (hC : 0 < C) (hq : 0 < q) (hr : 0 < r)
     (hM : 0 < M) (hqb : q < b) (hrg : r < g) (hpM : p < M) (hW : A * M ≤ (b + g - 1) * C)
     (hψ : (1 - p) * (M - p) * (b + g - 1) - M * r * (g - r) ≤ 0) :
     A * (1 - p) * (M - p) + B * (-q) * (b - q) + C * (-r) * (g - r) < 0 := by
@@ -171,7 +171,7 @@ end Minimality.T24.K0G2R
 namespace Minimality.T24.OSpec
 variable {x : Fin 7 → ℝ³}
 
-theorem k0g2_psi (F : S0xFac 9 s0x_S24 x)
+private theorem k0g2_psi (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
@@ -186,7 +186,7 @@ theorem k0g2_psi (F : S0xFac 9 s0x_S24 x)
       (1 - p) * (vmAl x - p) * (vmBe x + vmGa x - 1) - vmAl x * r * (vmGa x - r) ≤ 0 :=
   k0g2d_psi F hkJ hc hRA hdec ht0 hst hDK hB1 hB2 hB3 h4 ht1 hs1 hW hU hM
 
-theorem k0g2_G01 (F : S0xFac 9 s0x_S24 x)
+private theorem k0g2_G01 (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
@@ -201,7 +201,7 @@ theorem k0g2_G01 (F : S0xFac 9 s0x_S24 x)
   k0g2_G01_of_psi F hkJ hc hRA hdec ht0 hDK hB1 hB2 hB3 h4 ht1 hs1 hW (k0g2_psi F hkJ hc hRA hdec ht0 hst hDK hB1 hB2 hB3 h4 ht1 hs1 hW hU hM)
 
 /-- G01 < 0 strict: the proof of `k0g2_G01_of_psi` with the strict form of `k0g2r_g2_G01`. -/
-theorem k0g2_G01s (F : S0xFac 9 s0x_S24 x)
+private theorem k0g2_G01s (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
@@ -235,7 +235,7 @@ theorem k0g2_G01s (F : S0xFac 9 s0x_S24 x)
   linarith
 
 /-- G26 = 0 does not occur in the branch: `k0g2_h16` gives G06 < G26, so G26 = 0 would make G01, G06, G26 all <= 0 (OB1). -/
-theorem k0g2_G26pos (F : S0xFac 9 s0x_S24 x) (hO : ¬ H24K.SAT.OB1 x)
+private theorem k0g2_G26pos (F : S0xFac 9 s0x_S24 x) (hO : ¬ H24K.SAT.OB1 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
@@ -258,7 +258,7 @@ theorem k0g2_G26pos (F : S0xFac 9 s0x_S24 x) (hO : ¬ H24K.SAT.OB1 x)
   exact hO ⟨g01, by linarith, h.symm.le⟩
 
 /-- Facets 3 and 8 of the view D12 (linear: r < g and p < al). -/
-theorem k0g2_fac (F : S0xFac 9 s0x_S24 x)
+private theorem k0g2_fac (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t)
@@ -283,7 +283,7 @@ theorem k0g2_fac (F : S0xFac 9 s0x_S24 x)
   · nlinarith [mul_pos (sub_pos.2 hpm) (neg_pos.2 n0)]
 
 /-- z3 < z5 of the view D12 (U3 of the RISK note), from D >= 0 and hM; no g < 1, no hW / hU / hs / hcell needed. -/
-theorem k0g2_U3 (F : S0xFac 9 s0x_S24 x)
+private theorem k0g2_U3 (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t)
@@ -342,7 +342,7 @@ def d12L : Fin 3 → Lev := ![.pair 1 2, .pair 0 1, .pair 3 0]
 
 /-- The view D12 = (x 1 - x 2, x 0 - x 1, x 3 - x 0): facets up {1, 3, 4, 8}, down {0, 2, 5, 6, 7}, rim 0 1 6 3 5 (computed by
 `lexAny_of_cells`).  `cellsMin`: facet 4 and the rim fact z5 < z6 are not needed. -/
-theorem a13_D12 (F : S0xFac 9 s0x_S24 x)
+private theorem a13_D12 (F : S0xFac 9 s0x_S24 x)
     (f3 : F.f 3 (x 2) < F.f 3 (x 1)) (f8 : F.f 8 (x 2) < F.f 8 (x 1))
     (z35 : ⟪x 3, x 1 - x 2⟫ < ⟪x 5, x 1 - x 2⟫)
     (z61 : ⟪x 6, x 1 - x 2⟫ < ⟪x 1, x 1 - x 2⟫) (z10 : ⟪x 1, x 1 - x 2⟫ < ⟪x 0, x 1 - x 2⟫) :

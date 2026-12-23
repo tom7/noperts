@@ -49,10 +49,10 @@ def DnP0 : Finset (Fin 9) := {2, 4, 5}
 def UP3 : Finset (Fin 9) := {6, 7, 8}
 def DnP3 : Finset (Fin 9) := {2, 3, 4, 5}
 
-theorem rimP0_cyc : S0xCycUD s0x_S24 rimP0 UP0 DnP0 := by decide
-theorem rimP3_cyc : S0xCycUD s0x_S24 rimP3 UP3 DnP3 := by decide
-theorem rimP0_inj : Function.Injective rimP0 := by decide
-theorem rimP3_inj : Function.Injective rimP3 := by decide
+private theorem rimP0_cyc : S0xCycUD s0x_S24 rimP0 UP0 DnP0 := by decide
+private theorem rimP3_cyc : S0xCycUD s0x_S24 rimP3 UP3 DnP3 := by decide
+private theorem rimP0_inj : Function.Injective rimP0 := by decide
+private theorem rimP3_inj : Function.Injective rimP3 := by decide
 
 /-- A strictly monotone corner `v` of a 5-cycle of reals (both incident edges with the same strict sign). -/
 def Mono5 (z : ZMod 5 → ℝ) (v : ZMod 5) : Prop := 0 < (z v - z (v - 1)) * (z (v + 1) - z v)
@@ -112,7 +112,7 @@ theorem lexAny_of_tilt (F : S0xFac 9 s0x_S24 x) {u : ℝ³} (c : ZMod 5 → Fin 
   · exact hm₁
   · rw [Finset.mem_singleton.mp hv']; exact hm₂
 
-theorem lexAny_of_j0Tilt0 (F : S0xFac 9 s0x_S24 x) {u : ℝ³} (h3 : ⟪F.N 3, u⟫ = 0) (hs : J0Signs F u)
+private theorem lexAny_of_j0Tilt0 (F : S0xFac 9 s0x_S24 x) {u : ℝ³} (h3 : ⟪F.N 3, u⟫ = 0) (hs : J0Signs F u)
     (v₁ v₂ : ZMod 5) (hv : v₁ ≠ v₂)
     (h₁ : Mono5 (fun i => ⟪x (rimP0 i), u⟫) v₁) (h₂ : Mono5 (fun i => ⟪x (rimP0 i), u⟫) v₂) :
     Gen.LexAny F := by
@@ -129,7 +129,7 @@ theorem lexAny_of_j0Tilt0 (F : S0xFac 9 s0x_S24 x) {u : ℝ³} (h3 : ⟪F.N 3, u
     rcases ht with rfl | rfl | rfl
     exacts [Or.inl h2, Or.inl h4, Or.inl h5]
 
-theorem lexAny_of_j0Tilt3 (F : S0xFac 9 s0x_S24 x) {u : ℝ³} (h3 : ⟪F.N 3, u⟫ = 0) (hs : J0Signs F u)
+private theorem lexAny_of_j0Tilt3 (F : S0xFac 9 s0x_S24 x) {u : ℝ³} (h3 : ⟪F.N 3, u⟫ = 0) (hs : J0Signs F u)
     (v₁ v₂ : ZMod 5) (hv : v₁ ≠ v₂)
     (h₁ : Mono5 (fun i => ⟪x (rimP3 i), u⟫) v₁) (h₂ : Mono5 (fun i => ⟪x (rimP3 i), u⟫) v₂) :
     Gen.LexAny F := by
@@ -158,7 +158,7 @@ private theorem mono5_4 (a b m c d : ℝ) : Mono5 ![a, b, m, c, d] 4 ↔ 0 < (d 
 unimodal 4-cycle (adjacent distinct, no double peak) whose chord `b c` is not inside a monotone chain gets two strictly
 monotone corners after inserting `q` (if `min b c < q`, used when the chord carries the maximum) or `p` (if
 `p < max b c`, when it carries the minimum) between `b` and `c`. -/
-theorem j0Tilt_corners (a b c d p q : ℝ) (hab : a ≠ b) (hbc : b ≠ c) (hcd : c ≠ d) (hda : d ≠ a)
+private theorem j0Tilt_corners (a b c d p q : ℝ) (hab : a ≠ b) (hbc : b ≠ c) (hcd : c ≠ d) (hda : d ≠ a)
     (hn : a < b ∨ a < d ∨ c < b ∨ c < d) (hp : b < a ∨ b < c ∨ d < a ∨ d < c)
     (hmid : ¬ (a < b ∧ b < c ∧ c < d)) (hmid' : ¬ (d < c ∧ c < b ∧ b < a))
     (hp0 : p < max b c) (hq3 : min b c < q) :
@@ -205,7 +205,7 @@ theorem j0Tilt_corners (a b c d p q : ℝ) (hab : a ≠ b) (hbc : b ≠ c) (hcd 
 
 /-! ### The S4J0 locus: the farther vertex's depth lies between the chord ends -/
 
-theorem perp_id (N a b u : ℝ³) :
+private theorem perp_id (N a b u : ℝ³) :
     ⟪N, N⟫ * (⟪b, u⟫ * ⟪a, a⟫ - ⟪b, a⟫ * ⟪a, u⟫) =
       ⟪N, cross a b⟫ * ⟪N, cross a u⟫ + ⟪cross N (cross a b), a⟫ * ⟪N, u⟫ -
         ⟪cross N (cross a b), u⟫ * ⟪N, a⟫ := by
@@ -213,7 +213,7 @@ theorem perp_id (N a b u : ℝ³) :
 
 /-- On `Q45S4LocusJ0` (foot of the farther vertex `v` on the chord `[x 4, x 5]` along `N3`), at every view `u` of the
 `0345` circle the depth of `v` lies between the depths of `4` and `5` (projection along `N3` keeps the depth). -/
-theorem depth_between_of_s4 (F : S0xFac 9 s0x_S24 x) {u : ℝ³} (h3 : ⟪F.N 3, u⟫ = 0)
+private theorem depth_between_of_s4 (F : S0xFac 9 s0x_S24 x) {u : ℝ³} (h3 : ⟪F.N 3, u⟫ = 0)
     (hS4 : Q45S4LocusJ0 F) :
     min ⟪x 4, u⟫ ⟪x 5, u⟫ ≤ ⟪x (if F.f 3 (x 2) < F.f 3 (x 6) then 2 else 6), u⟫ ∧
       ⟪x (if F.f 3 (x 2) < F.f 3 (x 6) then 2 else 6), u⟫ ≤ max ⟪x 4, u⟫ ⟪x 5, u⟫ := by
@@ -257,7 +257,7 @@ theorem depth_between_of_s4 (F : S0xFac 9 s0x_S24 x) {u : ℝ³} (h3 : ⟪F.N 3,
       nlinarith [mul_nonneg hb (sub_nonneg.2 hle), mul_pos (sub_pos.2 hlt) hA]
 
 /-- A strictly unimodal 4-cycle: adjacent values distinct and no double peak (each diagonal pair is beaten once). -/
-theorem su4_facts {z : ZMod 4 → ℝ} (h : StrictUnimodal z) :
+private theorem su4_facts {z : ZMod 4 → ℝ} (h : StrictUnimodal z) :
     z 0 ≠ z 1 ∧ z 1 ≠ z 2 ∧ z 2 ≠ z 3 ∧ z 3 ≠ z 0 ∧
       (z 0 < z 1 ∨ z 0 < z 3 ∨ z 2 < z 1 ∨ z 2 < z 3) ∧ (z 1 < z 0 ∨ z 1 < z 2 ∨ z 3 < z 0 ∨ z 3 < z 2) := by
   obtain ⟨hne, hcard⟩ := h
@@ -288,7 +288,7 @@ theorem su4_facts {z : ZMod 4 → ℝ} (h : StrictUnimodal z) :
 /-- **A J0 view whose chord is not inside a monotone chain tilts to a lex cell.**  `u` a J0 view (on the `0345`
 circle, `J0Extra`: the J0 facet signs, strictly unimodal rim depths, middle `0` below `max z4 z5`, middle `3` above
 `min z4 z5`); `hmid`, `hmid'`: the rim `6 → 4 → 5 → 2` is not monotone; `j0Tilt_corners` picks the middle to pop. -/
-theorem lexAny_of_j0_noMid (F : S0xFac 9 s0x_S24 x) {u : ℝ³} (h3 : ⟪F.N 3, u⟫ = 0) (hx : J0Extra F u)
+private theorem lexAny_of_j0_noMid (F : S0xFac 9 s0x_S24 x) {u : ℝ³} (h3 : ⟪F.N 3, u⟫ = 0) (hx : J0Extra F u)
     (hmid : ¬ (⟪x 6, u⟫ < ⟪x 4, u⟫ ∧ ⟪x 4, u⟫ < ⟪x 5, u⟫ ∧ ⟪x 5, u⟫ < ⟪x 2, u⟫))
     (hmid' : ¬ (⟪x 2, u⟫ < ⟪x 5, u⟫ ∧ ⟪x 5, u⟫ < ⟪x 4, u⟫ ∧ ⟪x 4, u⟫ < ⟪x 6, u⟫)) : Gen.LexAny F := by
   obtain ⟨hs, huni, h0, h3'⟩ := hx
@@ -311,7 +311,7 @@ theorem lexAny_of_j0_noMid (F : S0xFac 9 s0x_S24 x) {u : ℝ³} (h3 : ⟪F.N 3, 
 
 /-- **Every J0 view on the S4J0 locus tilts to a lex cell**: the farther vertex's depth lies between `z4` and `z5`
 (`depth_between_of_s4`), so the chord is not inside a monotone chain. -/
-theorem lexAny_of_j0S4 (F : S0xFac 9 s0x_S24 x) {u : ℝ³} (h3 : ⟪F.N 3, u⟫ = 0) (hx : J0Extra F u)
+private theorem lexAny_of_j0S4 (F : S0xFac 9 s0x_S24 x) {u : ℝ³} (h3 : ⟪F.N 3, u⟫ = 0) (hx : J0Extra F u)
     (hS4 : Q45S4LocusJ0 F) : Gen.LexAny F := by
   have hb := depth_between_of_s4 F h3 hS4
   refine lexAny_of_j0_noMid F h3 hx ?_ ?_
@@ -324,7 +324,7 @@ theorem lexAny_of_j0S4 (F : S0xFac 9 s0x_S24 x) {u : ℝ³} (h3 : ⟪F.N 3, u⟫
 
 /-- **A J0 view with an opposite depth tie tilts to a lex cell** (`z4 = z2` or `z6 = z5`: the S2 pairs `4 2`, `6 5`
 of the rim `6 4 5 2`): a monotone chain through the chord would separate the tied corners. -/
-theorem lexAny_of_j0_tie (F : S0xFac 9 s0x_S24 x) {u : ℝ³} (h3 : ⟪F.N 3, u⟫ = 0) (hx : J0Extra F u)
+private theorem lexAny_of_j0_tie (F : S0xFac 9 s0x_S24 x) {u : ℝ³} (h3 : ⟪F.N 3, u⟫ = 0) (hx : J0Extra F u)
     (htie : ⟪x 4, u⟫ = ⟪x 2, u⟫ ∨ ⟪x 6, u⟫ = ⟪x 5, u⟫) : Gen.LexAny F := by
   refine lexAny_of_j0_noMid F h3 hx ?_ ?_
   · rintro ⟨c1, c2, c3⟩; rcases htie with h | h <;> linarith
@@ -368,7 +368,7 @@ def J0MidLex (x : Fin 7 → ℝ³) (B D : ℝ³) : Prop :=
     (LexLt2 x B D 2 5 ∧ LexLt2 x B D 5 4 ∧ LexLt2 x B D 4 6)
 
 /-- A strict depth order at a view `u = B + ε D` that reads the lex order (`hlex`) is a lex order. -/
-theorem lexLt2_of_lt {B D u : ℝ³} (hu : ∃ ε : ℝ, u = B + ε • D)
+private theorem lexLt2_of_lt {B D u : ℝ³} (hu : ∃ ε : ℝ, u = B + ε • D)
     (hlex : ∀ a c : Fin 7, (0 < ⟪x a - x c, B⟫ ∨ (⟪x a - x c, B⟫ = 0 ∧ 0 < ⟪x a - x c, D⟫)) →
       ⟪x c, u⟫ < ⟪x a, u⟫) {a c : Fin 7} (h : ⟪x a, u⟫ < ⟪x c, u⟫) : LexLt2 x B D a c := by
   obtain ⟨ε, rfl⟩ := hu
@@ -422,7 +422,7 @@ def J0TiltOK {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (B D : ℝ³) : Prop
 open Minimality.LexCell in
 /-- A `(B, D, N)` lex comparison becomes a `(u, N, 0)` lex comparison at a view `u = B + ε D` reading the `(B, D)`
 lex order. -/
-theorem lexLt3_tilt {B D u N : ℝ³} (hu : ∃ ε : ℝ, u = B + ε • D)
+private theorem lexLt3_tilt {B D u N : ℝ³} (hu : ∃ ε : ℝ, u = B + ε • D)
     (hlex : ∀ a c : Fin 7, (0 < ⟪x a - x c, B⟫ ∨ (⟪x a - x c, B⟫ = 0 ∧ 0 < ⟪x a - x c, D⟫)) →
       ⟪x c, u⟫ < ⟪x a, u⟫) (a c : Fin 7)
     (h : LexLt3 (⟪x a, B⟫, ⟪x a, D⟫, ⟪x a, N⟫) (⟪x c, B⟫, ⟪x c, D⟫, ⟪x c, N⟫)) :
@@ -441,7 +441,7 @@ theorem lexLt3_tilt {B D u N : ℝ³} (hu : ∃ ε : ℝ, u = B + ε • D)
 open Minimality.LexCell in
 /-- **The lex tilt is a lex cell** (generic rim): facings at `u` strict except those decided by `N`, the rim
 `RobUniLex` in the lex order `(B, D, N)`, `u = B + ε D` reading the `(B, D)` lex order. -/
-theorem lexAny_of_tiltLex {k : ℕ} [NeZero k] (hk : 4 ≤ k) (F : S0xFac 9 s0x_S24 x) {u B D N : ℝ³}
+private theorem lexAny_of_tiltLex {k : ℕ} [NeZero k] (hk : 4 ≤ k) (F : S0xFac 9 s0x_S24 x) {u B D N : ℝ³}
     (c : ZMod k → Fin 7) (hc : Function.Injective c) {U Dn : Finset (Fin 9)} (hcyc : S0xCycUD s0x_S24 c U Dn)
     (hU : ∀ t ∈ U, 0 < ⟪F.N t, u⟫ ∨ (⟪F.N t, u⟫ = 0 ∧ 0 < ⟪F.N t, N⟫))
     (hD : ∀ t ∈ Dn, ⟪F.N t, u⟫ < 0 ∨ (⟪F.N t, u⟫ = 0 ∧ ⟪F.N t, N⟫ < 0))

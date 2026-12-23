@@ -29,7 +29,7 @@ private theorem natCast_add_small {k : ℕ} [NeZero k] (B : ZMod k) (a : ℕ) :
     B + (a : ZMod k) = ((B.val + a : ℕ) : ZMod k) := by
   rw [Nat.cast_add, ZMod.natCast_zmod_val]
 
-theorem isRobustUnimodal_of_noAlt {k : ℕ} [NeZero k] (hk : 4 ≤ k) (z : ZMod k → ℝ)
+private theorem isRobustUnimodal_of_noAlt {k : ℕ} [NeZero k] (hk : 4 ≤ k) (z : ZMod k → ℝ)
     (h : ∀ p q r s : ℕ, p < q → q < r → r < s → s < k →
       NoAlt (z p) (z q) (z r) (z s)) : IsRobustUnimodal z := by
   have rot : ∀ (B : ZMod k) (a b c d : ℕ), a < b → b < c → c < d → d < k →

@@ -28,7 +28,7 @@ variable {x : Fin 7 → ℝ³}
 /-! ### Exhaustiveness -/
 
 /-- `V ≤ 0`: Rupert, or class K1 on `OB6` off `Z`. -/
-theorem rupert_or_K1OB_of_V (N : NF29 x) (hV : N.V ≤ 0) :
+private theorem rupert_or_K1OB_of_V (N : NF29 x) (hV : N.V ≤ 0) :
     IsRupert (univ.image x) ∨ (K1_29 N ∧ ¬ Z29 x ∧ OB6 x) := by
   by_cases hK : (N.a2 < 0 ∧ 0 < N.b0 ∧ N.V < 0) ∧ ¬ Z29 x ∧ OB6 x
   · exact Or.inr ⟨Or.inl hK.1, hK.2⟩

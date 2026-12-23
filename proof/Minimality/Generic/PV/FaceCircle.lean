@@ -26,7 +26,7 @@ theorem det3_gram (n a b w : ℝ³) :
   ring
 
 
-theorem inner_self_pos_of_ne {n : ℝ³} (hn : n ≠ 0) : 0 < ⟪n, n⟫ := real_inner_self_pos.mpr hn
+private theorem inner_self_pos_of_ne {n : ℝ³} (hn : n ≠ 0) : 0 < ⟪n, n⟫ := real_inner_self_pos.mpr hn
 
 /-- **The in-plane / off-plane test of one chain edge** (frame-free, sign-parametrized).
 `c → c'` is an edge of a face in the plane `⟪n,·⟫ = h`, the view `u0` is parallel to the plane,
@@ -95,7 +95,7 @@ theorem isRupert_of_rim_key (V : Finset ℝ³) (u₀ v : ℝ³) (hu₀ : u₀ �
     exact Eventually.filter_mono nhdsWithin_le_nhds
       (hc.continuousAt.preimage_mem_nhds (isOpen_isCyclicUnimodal.mem_nhds h0))
 
-theorem zmod_val_add_one {N : ℕ} (hN : 1 ≤ N) (i : ZMod (N + 1)) (hi : i.val < N) :
+private theorem zmod_val_add_one {N : ℕ} (hN : 1 ≤ N) (i : ZMod (N + 1)) (hi : i.val < N) :
     (i + 1).val = i.val + 1 := by
   have : Fact (1 < N + 1) := ⟨by omega⟩
   rw [ZMod.val_add, ZMod.val_one, Nat.mod_eq_of_lt (by omega)]

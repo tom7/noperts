@@ -30,7 +30,7 @@ def K2NZ {y : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 y) : Prop :=
     ⟪F.N 1, y 3 - y 4⟫ = 0)
 
 /-- A vector `M` orthogonal to `E1`, `E2` and not to `E3` (with `E1, E2, E3` independent) has `det3 E1 E2 M <> 0`. -/
-theorem det3_ne_of_perp (E1 E2 E3 M : ℝ³) (hD : det3 E1 E2 E3 ≠ 0) (h1 : ⟪M, E1⟫ = 0) (h2 : ⟪M, E2⟫ = 0)
+private theorem det3_ne_of_perp (E1 E2 E3 M : ℝ³) (hD : det3 E1 E2 E3 ≠ 0) (h1 : ⟪M, E1⟫ = 0) (h2 : ⟪M, E2⟫ = 0)
     (h3 : ⟪M, E3⟫ ≠ 0) : det3 E1 E2 M ≠ 0 := by
   intro h
   have key : det3 E1 E2 M * det3 E1 E2 E3 =
@@ -60,12 +60,12 @@ theorem det3_ne_of_perp (E1 E2 E3 M : ℝ³) (hD : det3 E1 E2 E3 ≠ 0) (h1 : �
 
 variable {x : Fin 7 → ℝ³}
 
-theorem k2_atom1 (N : NF29 x) (M : ℝ³) : det3 (x 1 - x 4) (x 5 - x 6) M = (N.t - 1) * det3 N.E₁ N.E₂ M := by
+private theorem k2_atom1 (N : NF29 x) (M : ℝ³) : det3 (x 1 - x 4) (x 5 - x 6) M = (N.t - 1) * det3 N.E₁ N.E₂ M := by
   simp only [det3_expand, N.x1, N.x4, N.x5, N.x6, nfP, PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply,
     smul_eq_mul]
   ring
 
-theorem k2_atom2 (N : NF29 x) (M : ℝ³) : det3 (x 1 - x 5) (x 4 - x 6) M = (1 - N.s) * det3 N.E₁ N.E₂ M := by
+private theorem k2_atom2 (N : NF29 x) (M : ℝ³) : det3 (x 1 - x 5) (x 4 - x 6) M = (1 - N.s) * det3 N.E₁ N.E₂ M := by
   simp only [det3_expand, N.x1, N.x4, N.x5, N.x6, nfP, PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply,
     smul_eq_mul]
   ring

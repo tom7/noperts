@@ -264,7 +264,7 @@ noncomputable def frameDep (a b c a' v : ℝ³) (t : ℝ³) : ℝ :=
     det3 (b - a) (v - a) (a' - a) - det3 (b - a) (c - a) (v - a)
   else 0
 
-theorem frameDep_isDep {a a' b c v w : ℝ³} (hnd : [a, a', b, v, c, w].Nodup) :
+private theorem frameDep_isDep {a a' b c v w : ℝ³} (hnd : [a, a', b, v, c, w].Nodup) :
     IsDep a a' b v c w (frameDep a b c a' v) := by
   simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false,
     not_or, List.nodup_nil, and_true] at hnd
@@ -276,11 +276,11 @@ theorem frameDep_isDep {a a' b c v w : ℝ³} (hnd : [a, a', b, v, c, w].Nodup) 
   · rw [zero_smul, add_zero]
     linear_combination (norm := module) -hcr
 
-theorem IsDep.swap₂₃' {a a' b b' c c' : ℝ³} {l : ℝ³ → ℝ} (h : IsDep a a' b c' c b' l) :
+private theorem IsDep.swap₂₃' {a a' b b' c c' : ℝ³} {l : ℝ³ → ℝ} (h : IsDep a a' b c' c b' l) :
     IsDep a a' b b' c c' l :=
   ⟨by linarith [h.sum], by rw [← h.vsum]; abel⟩
 
-theorem frame_det_ne {a a' b b' c c' : ℝ³} (F : OctFacets a a' b b' c c') :
+private theorem frame_det_ne {a a' b b' c c' : ℝ³} (F : OctFacets a a' b b' c c') :
     det3 (b - a) (c - a) (a' - a) ≠ 0 := by
   have hnd := F.nodup
   simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false,
@@ -322,7 +322,7 @@ theorem IsOctahedron.nonempty_galeData {a a' b b' c c' : ℝ³} (h : IsOctahedro
   let ⟨F⟩ := h.nonempty_octFacets; F.nonempty_galeData
 
 /-- **Planar equators.** If `κ_A = det(g_a, g_a') = 0`, the equator `b, c, b', c'` is planar. -/
-theorem GaleData.planar_of_kappa {a a' b b' c c' : ℝ³} (G : GaleData a a' b b' c c')
+private theorem GaleData.planar_of_kappa {a a' b b' c c' : ℝ³} (G : GaleData a a' b b' c c')
     (hκ : galeD G.l G.m a a' = 0) : det3 (c - b) (b' - b) (c' - b) = 0 := by
   simp only [galeD] at hκ
   obtain ⟨α, β, hne, h1, h2⟩ : ∃ α β : ℝ, ¬(α = 0 ∧ β = 0) ∧ α * G.l a + β * G.m a = 0 ∧
@@ -358,7 +358,7 @@ theorem isRupert_of_kappa_zero {a a' b b' c c' : ℝ³} (h : IsOctahedron a a' b
   isRupert_planar_equator h (G.planar_of_kappa hκ)
 
 /-- A dependency that is `≤ 0` on the face opposite `abc` vanishes identically. -/
-theorem dep_zero_of_face {a a' b b' c c' : ℝ³} (F : OctFacets a a' b b' c c') {D : ℝ³ → ℝ}
+private theorem dep_zero_of_face {a a' b b' c c' : ℝ³} (F : OctFacets a a' b b' c c') {D : ℝ³ → ℝ}
     (hD : IsDep a a' b b' c c' D) (h1 : D a' ≤ 0) (h2 : D b' ≤ 0) (h3 : D c' ≤ 0) :
     D a = 0 ∧ D a' = 0 ∧ D b = 0 ∧ D b' = 0 ∧ D c = 0 ∧ D c' = 0 := by
   have hnd := F.nodup
@@ -474,7 +474,7 @@ theorem IsDep.galeD' {a a' b b' c c' : ℝ³} {l m : ℝ³ → ℝ} (hl : IsDep 
   have := hl.comb hm (m s) (-l s)
   convert this using 2 with t; simp only [Minimality.galeD]; ring
 
-theorem finset_perm_ba {a a' b b' c c' : ℝ³} :
+private theorem finset_perm_ba {a a' b b' c c' : ℝ³} :
     ({b, b', a, a', c', c} : Finset ℝ³) = {a, a', b, b', c, c'} := by
   ext z; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
 
@@ -482,7 +482,7 @@ theorem finset_perm_a'b' {a a' b b' c c' : ℝ³} :
     ({a', a, b', b, c', c} : Finset ℝ³) = {a, a', b, b', c, c'} := by
   ext z; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
 
-theorem finset_perm_c'c {a a' b b' c c' : ℝ³} :
+private theorem finset_perm_c'c {a a' b b' c c' : ℝ³} :
     ({c', c, b, b', a, a'} : Finset ℝ³) = {a, a', b, b', c, c'} := by
   ext z; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
 
@@ -490,7 +490,7 @@ theorem finset_perm_c'c {a a' b b' c c' : ℝ³} :
 the arc-lemma pair `W = C` and `U = A`: `b → a` and `a' → b'` are quad edges
 (Lemma 9.6) with poles `c'`, `c`, neither is bad (`not_bad_of_dep`), so one of
 them gives a passage by Lemma 9.3, or both are touching and Lemma 9.4 applies. -/
-theorem isRupert_gale_core {a a' b b' c c' : ℝ³} (h : IsOctahedron a a' b b' c c')
+private theorem isRupert_gale_core {a a' b b' c c' : ℝ³} (h : IsOctahedron a a' b b' c c')
     (G : GaleData a a' b b' c c') (hκa : 0 < galeD G.l G.m a a')
     (hκb : 0 < galeD G.l G.m b b') (hκc : 0 < galeD G.l G.m c c')
     (hfc : 0 < galeF G.l G.m a b c c) (hfc' : 0 < galeF G.l G.m a b c c')
@@ -575,7 +575,7 @@ theorem galeF_perm₂₃ (l m : ℝ³ → ℝ) (a b c t : ℝ³) : galeF l m a c
   simp only [galeF]; ring
 
 /-- The generic case with the arc-lemma pair `W = C` (either `U`). -/
-theorem isRupert_gale_W {a a' b b' c c' : ℝ³} (h : IsOctahedron a a' b b' c c')
+private theorem isRupert_gale_W {a a' b b' c c' : ℝ³} (h : IsOctahedron a a' b b' c c')
     (G : GaleData a a' b b' c c') (hκa : 0 < galeD G.l G.m a a')
     (hκb : 0 < galeD G.l G.m b b') (hκc : 0 < galeD G.l G.m c c')
     (hfc : 0 < galeF G.l G.m a b c c) (hfc' : 0 < galeF G.l G.m a b c c') :

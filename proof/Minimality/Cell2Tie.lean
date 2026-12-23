@@ -37,7 +37,7 @@ namespace Minimality.C2Tie
 variable {x : Fin 7 → ℝ³}
 
 /-- `V025` in the frame at `x1`. -/
-theorem V025_eq (x : Fin 7 → ℝ³) :
+private theorem V025_eq (x : Fin 7 → ℝ³) :
     V025 x = (-(Yf x 5 2 * (A025 x * o5_of x + delta012 x))) • (x 0 - x 1) +
       (-(Yf x 5 2 * (B025 x * o5_of x - delta012 x))) • (x 2 - x 1) +
       (-(Yf x 5 2 * (A025 x + B025 x))) • (x 6 - x 1) := by
@@ -46,7 +46,7 @@ theorem V025_eq (x : Fin 7 → ℝ³) :
     Matrix.tail_cons]
 
 /-- **The identity** for `236` at `V025`. -/
-theorem tie_n7_V025_eq (F : S0xFac 9 s0x_S24 x) :
+private theorem tie_n7_V025_eq (F : S0xFac 9 s0x_S24 x) :
     ⟪F.N 7, V025 x⟫ = -(Yf x 5 2) * F.f 7 (x 1) *
       ((o5_of x + 1) * (A025 x * omega3 x - B025 x) + (1 + omega3 x) * (delta012 x - A025 x)) := by
   have h7 := Belt.f7_rel F
@@ -67,11 +67,11 @@ theorem yf52_pos (F : S0xFac 9 s0x_S24 x) : 0 < Yf x 5 2 := by
   have h : Yf x 5 2 = oblX6 x 5 := by simp [Yf, hob]
   rw [h]; exact T.X6_pos (v := 5) (by decide)
 
-theorem aux_tie (a b : ℝ³) (w : ℝ) :
+private theorem aux_tie (a b : ℝ³) (w : ℝ) :
     ⟪b - a, a + w • b⟫ = (⟪a, b⟫ - ⟪a, a⟫) + w * (⟪b, b⟫ - ⟪a, b⟫) := by
   simp only [inner_sub_left, inner_add_right, real_inner_smul_right, real_inner_comm a b]; ring
 
-theorem aux_ang (a b c : ℝ³) : ⟪b - a, c - b⟫ = ⟪b, c⟫ - ⟪b, b⟫ - ⟪a, c⟫ + ⟪a, b⟫ := by
+private theorem aux_ang (a b c : ℝ³) : ⟪b - a, c - b⟫ = ⟪b, c⟫ - ⟪b, b⟫ - ⟪a, c⟫ + ⟪a, b⟫ := by
   simp only [inner_sub_left, inner_sub_right]; ring
 
 /-- The tie `z0 = z2` at `b'` is `A ω3 = B`. -/
@@ -88,7 +88,7 @@ theorem tie_iff_AB (htie : ⟪x 0, bE9 x⟫ = ⟪x 2, bE9 x⟫) : A025 x * omega
   linear_combination ht
 
 /-- The angle of `0 2 6` at `x2` is `δ - A`. -/
-theorem ang_eq (x : Fin 7 → ℝ³) : ⟪x 2 - x 0, x 6 - x 2⟫ = delta012 x - A025 x := by
+private theorem ang_eq (x : Fin 7 → ℝ³) : ⟪x 2 - x 0, x 6 - x 2⟫ = delta012 x - A025 x := by
   have g01 : Gm x 0 1 = ⟪x 0 - x 1, x 2 - x 1⟫ := rfl
   have g11 : Gm x 1 1 = ⟪x 2 - x 1, x 2 - x 1⟫ := rfl
   have g02 : Gm x 0 2 = ⟪x 0 - x 1, x 6 - x 1⟫ := rfl
@@ -106,12 +106,12 @@ theorem n7_V025_tie (F : S0xFac 9 s0x_S24 x) (htie : ⟪x 0, bE9 x⟫ = ⟪x 2, 
   ring
 
 /-- `o5_of = ω5`. -/
-theorem o5_of_eq (F : S0xFac 9 s0x_S24 x) : o5_of x = omega5 x := by
+private theorem o5_of_eq (F : S0xFac 9 s0x_S24 x) : o5_of x = omega5 x := by
   have hE := Minimality.T24.TailCerts.frameE_det_ne_of_fac F
   have hob := Minimality.T24.TailCerts.frameY_eq_obl hE 5
   simp [o5_of, omega5, Yf, hob]
 
-theorem aux_x5 (a b c : ℝ³) (p q r : ℝ) :
+private theorem aux_x5 (a b c : ℝ³) (p q r : ℝ) :
     ⟪(p • a + q • b + r • c) - a, b - a⟫ =
       (p - 1) * (⟪a, b⟫ - ⟪a, a⟫) + q * (⟪b, b⟫ - ⟪a, b⟫) + r * (⟪b, c⟫ - ⟪a, c⟫) := by
   simp only [inner_sub_left, inner_sub_right, inner_add_left, real_inner_smul_left, real_inner_comm a b,

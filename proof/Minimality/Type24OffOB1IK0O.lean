@@ -62,7 +62,7 @@ theorem k0o_delta {A b4 c4 l s t w3 w4 w5 : ℝ} (hA : 1 ≤ A) (hb4 : 0 < b4) (
   nlinarith [mul_pos (pow_pos hM 2) (by linarith : (0 : ℝ) < 1 - (s + t) * l)]
 
 /-- **`c4 < λ (A + b4 + c4)`** from `σ λ ≥ 1` and the frame bracket `A c3 < a3 c4`. -/
-theorem k0o_f2alg {A b4 c4 l s t : ℝ} (hA : 1 ≤ A) (hb4 : 0 < b4) (hc5 : 0 < c4 - l) (hl : 0 < l)
+private theorem k0o_f2alg {A b4 c4 l s t : ℝ} (hA : 1 ≤ A) (hb4 : 0 < b4) (hc5 : 0 < c4 - l) (hl : 0 < l)
     (hs : 0 < s) (hst : 1 < s + t) (hσl : 1 ≤ (s + t) * l)
     (hb1 : A * (s * c4 + t * (c4 - l)) - (1 + (s + t) * (A - 1)) * c4 < 0) : c4 < l * (A + b4 + c4) := by
   have hc4 : 0 < c4 := by linarith
@@ -73,7 +73,7 @@ theorem k0o_f2alg {A b4 c4 l s t : ℝ} (hA : 1 ≤ A) (hb4 : 0 < b4) (hc5 : 0 <
   nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ s + t) (by linarith : (0 : ℝ) ≤ c4 - l * (A + b4 + c4))]
 
 /-- `236` level-1 `≥ 0` (`(σ - 1) S ≥ A`) forces the `235` bracket negative: `A s λ + (σ - 1) c5 < (σ - 1) M λ`. -/
-theorem k0o_67alg {A b4 c4 l s t : ℝ} (hl : 0 < l)
+private theorem k0o_67alg {A b4 c4 l s t : ℝ} (hl : 0 < l)
     (hb1 : A * (s * c4 + t * (c4 - l)) - (1 + (s + t) * (A - 1)) * c4 < 0)
     (h7 : A ≤ (s + t - 1) * (b4 + c4)) :
     A * s * l + (s + t - 1) * (c4 - l) < (s + t - 1) * (A - 1 + b4 + c4) * l := by
@@ -101,7 +101,7 @@ theorem k0o_frame (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (
 /-! ### Fact 1: `025` up along `x 1 - x 4` -/
 
 /-- **`025` up along `x 1 - x 4`** on `T` under `CbarIn` and the frame bracket `a4 c3 < a3 c4`. -/
-theorem k0o_f2 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem k0o_f2 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (h4 : 1 ≤ oblX0 x 4)
     (hbr : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
     (hb1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
@@ -147,7 +147,7 @@ theorem k0o_lex1 {a b c : ℝ} (h : LexPos3 a b c) : 0 ≤ a := by
   · exact h.ge
 
 /-- **`236` level-1 `≥ 0` along `x 1 - x 4` makes `235` level-1 up** on `T` (frame bracket `a4 c3 < a3 c4`). -/
-theorem k0o_67lev (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem k0o_67lev (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (h4 : 1 ≤ oblX0 x 4)
     (hbr : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
     (hb1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0) {s t : ℝ}
@@ -203,7 +203,7 @@ theorem k0o_67lev (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (
   exact pos_of_mul_pos_right hp hM.le
 
 /-- **Fact 2 of `K0V2Hyp`**: not (`235` lex-down and `236` lex-up) in `V2`. -/
-theorem k0o_67 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem k0o_67 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (h4 : 1 ≤ oblX0 x 4)
     (hbr : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
     (hb1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0) {s t : ℝ}
@@ -221,7 +221,7 @@ def K0V2Rim (F : S0xFac 9 s0x_S24 x) : Prop :=
     (FacLex F levN ![0, 0, 0] 6 false → K0N5 F 2)
 
 /-- **`K0V2Hyp` = the rim facts** on `T` under `CbarIn` and the frame brackets. -/
-theorem k0V2Hyp_of_rim (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem k0V2Hyp_of_rim (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (h4 : 1 ≤ oblX0 x 4)
     (hbr : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
     (hb1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
@@ -235,7 +235,7 @@ theorem k0V2Hyp_of_rim (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x
 noncomputable def k0oP (x : Fin 7 → ℝ³) : ℝ := ⟪x 5, x 1 - x 4⟫ - ⟪x 0, x 1 - x 4⟫
 
 /-- **The plane identity** on the tie: `h3 - h5 = (σ - 1) p - s λ zK 4` along `x 1 - x 4`. -/
-theorem k0o_h35 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem k0o_h35 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (h4 : 1 ≤ oblX0 x 4) (h01 : ⟪x 0 - x 1, x 2 - x 6⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     ⟪x 3, x 1 - x 4⟫ - ⟪x 5, x 1 - x 4⟫ =
@@ -258,7 +258,7 @@ theorem k0o_h35 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 
   linear_combination hd - s * hp
 
 /-- **`p ≤ 0` puts `5` below `0`** in `V2` (level 2 `|x 0 - x 5|² > 0` at `p = 0`). -/
-theorem k0o_50 (F : S0xFac 9 s0x_S24 x) (hp : k0oP x ≤ 0) : LexLt3 (zN F 5) (zN F 0) := by
+private theorem k0o_50 (F : S0xFac 9 s0x_S24 x) (hp : k0oP x ≤ 0) : LexLt3 (zN F 5) (zN F 0) := by
   show LexPos3 (⟪x 0, x 1 - x 4⟫ - ⟪x 5, x 1 - x 4⟫) (⟪x 0, x 0 - x 5⟫ - ⟪x 5, x 0 - x 5⟫) _
   rcases hp.lt_or_eq with h | h
   · exact Or.inl (by simp only [k0oP] at h; linarith)
@@ -268,7 +268,7 @@ theorem k0o_50 (F : S0xFac 9 s0x_S24 x) (hp : k0oP x ≤ 0) : LexLt3 (zN F 5) (z
     rw [← inner_sub_left]; exact this
 
 /-- **`p > 0` puts `0` below `5` and `5` below `3`** in `V2` (`zK 4 ≤ 0`, `σ > 1`, `s > 0`, `λ > 0`). -/
-theorem k0o_53 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem k0o_53 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (h4 : 1 ≤ oblX0 x 4)
     (hbr : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4) (h01 : ⟪x 0 - x 1, x 2 - x 6⟫ = 0) {s t : ℝ}
     (hs : 0 < s) (hst : 1 < s + t) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hz4 : zK x 4 ≤ 0)
@@ -292,7 +292,7 @@ def K0V2Rim2 (F : S0xFac 9 s0x_S24 x) : Prop :=
     (FacLex F levN ![0, 0, 0] 6 false → 0 < k0oP x → LexLt3 (zN F 5) (zN F 2) ∨ LexLt3 (zN F 6) (zN F 0))
 
 /-- **`K0V2Rim2 → K0V2Rim`** on the tie with `zK 4 ≤ 0` (`k0o_50`, `k0o_53`). -/
-theorem k0V2Rim_of_rim2 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem k0V2Rim_of_rim2 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (h4 : 1 ≤ oblX0 x 4)
     (hbr : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4) (h01 : ⟪x 0 - x 1, x 2 - x 6⟫ = 0) {s t : ℝ}
     (hs : 0 < s) (hst : 1 < s + t) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hz4 : zK x 4 ≤ 0)
@@ -341,7 +341,7 @@ def K0O0Res (F : S0xFac 9 s0x_S24 x) : Prop :=
     zK x 5 ≤ 0 ∧ K0ITie F ∧ ((oblX0 x 4 = 1 ∧ 0 < zK x 4) ∨ (zK x 4 ≤ 0 ∧ ¬ K0V2Rim2 F))
 
 /-- **`K0N0Res` gives `K0O0Res`** under `CbarIn` and the frame brackets (`k0V2Hyp_of_rim`, `k0V2Rim_of_rim2`). -/
-theorem k0O0Res_of (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4)
+private theorem k0O0Res_of (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4)
     (hbr : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
     (hb1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
     (hst : 1 < s + t) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hC : CbarIn x)

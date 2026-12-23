@@ -15,11 +15,11 @@ open Classical
 namespace Minimality.H29.SAT
 
 /-- Swapping the factors of the cross product negates it. -/
-theorem cross_swap' (a b : ℝ³) : cross b a = -cross a b := by
+private theorem cross_swap' (a b : ℝ³) : cross b a = -cross a b := by
   ext i; fin_cases i <;> simp [cross_apply_zero, cross_apply_one, cross_apply_two] <;> ring
 
 /-- Sign bookkeeping: `c d > 0` and the sign of `s c` give the sign of `s d`. -/
-theorem kap_core (s c : Int) (d : ℝ) (hc : c ≠ 0) (S : 0 < (c : ℝ) * d)
+private theorem kap_core (s c : Int) (d : ℝ) (hc : c ≠ 0) (S : 0 < (c : ℝ) * d)
     (hsc : s * c ≠ 0) : (0 < s * c → 0 < (s : ℝ) * d) ∧ (¬ 0 < s * c → (s : ℝ) * d < 0) := by
   have hc' : (c : ℝ) ≠ 0 := by exact_mod_cast hc
   have e : ∀ _ : Unit, ((s : ℝ) * c) * ((c : ℝ) * d) = (c : ℝ) ^ 2 * ((s : ℝ) * d) := fun _ => by ring
@@ -38,7 +38,7 @@ theorem kap_core (s c : Int) (d : ℝ) (hc : c ≠ 0) (S : 0 < (c : ℝ) * d)
     exact not_le.mp fun h => absurd this (not_lt.mpr (mul_nonneg (sq_nonneg _) h))
 
 /-- The kappa sign of a line row is the sign of `s * det(d1, d2, N a)`, from the constant `Aconst`. -/
-theorem kap_sign {g : Geo} (hO : OriOK g) (a x y : Nat) (s : Int)
+private theorem kap_sign {g : Geo} (hO : OriOK g) (a x y : Nat) (s : Int)
     (hne : s * Aconst a x y ≠ 0) (kp : Bool) (hk : decide (0 < s * Aconst a x y) = kp) :
     (if kp then 0 < (s : ℝ) * det3 (g.dv x) (g.dv y) (g.N a)
       else (s : ℝ) * det3 (g.dv x) (g.dv y) (g.N a) < 0) := by
@@ -51,7 +51,7 @@ theorem kap_sign {g : Geo} (hO : OriOK g) (a x y : Nat) (s : Int)
     simpa using K.1 hk
 
 /-- The `cramer` rows are true. -/
-theorem cramerOK_sound {g : Geo} (hG : GeoOK g) {p : List Nat} {cl : List Lit}
+private theorem cramerOK_sound {g : Geo} (hG : GeoOK g) {p : List Nat} {cl : List Lit}
     (h : cramerOK p cl = true) : Holds (rho g) cl := by
   unfold cramerOK at h
   simp only [hasNl_eq] at h
@@ -61,7 +61,7 @@ theorem cramerOK_sound {g : Geo} (hG : GeoOK g) {p : List Nat} {cl : List Lit}
     (cramer_sound hG.eok _ _ _ _ _ _ k1 k2 k3 k4 ⟨h1, h2⟩ ⟨h1, h2⟩ ⟨h1, h2⟩ ⟨h1, h2⟩)
 
 /-- The `row3` rows are true. -/
-theorem row3OK_sound {g : Geo} (hG : GeoOK g) {p : List Nat} {cl : List Lit}
+private theorem row3OK_sound {g : Geo} (hG : GeoOK g) {p : List Nat} {cl : List Lit}
     (h : row3OK p cl = true) : Holds (rho g) cl := by
   unfold row3OK at h
   simp only [Bool.and_eq_true, decide_eq_true_eq] at h
@@ -70,7 +70,7 @@ theorem row3OK_sound {g : Geo} (hG : GeoOK g) {p : List Nat} {cl : List Lit}
     (row3_sound _ _ _ _ (fun h' => hG.hv _ h') (fun a b hab hb => vv_EI g hab hb) ha hb hc h1 h2 h3)
 
 /-- The `row4` rows are true. -/
-theorem row4OK_sound {g : Geo} (hG : GeoOK g) {p : List Nat} {cl : List Lit}
+private theorem row4OK_sound {g : Geo} (hG : GeoOK g) {p : List Nat} {cl : List Lit}
     (h : row4OK p cl = true) : Holds (rho g) cl := by
   unfold row4OK at h
   simp only [hasTri_eq] at h
@@ -83,7 +83,7 @@ theorem row4OK_sound {g : Geo} (hG : GeoOK g) {p : List Nat} {cl : List Lit}
 theorem lines_ok : ∀ p ∈ lines, p.1 < 9 ∧ p.2 < 9 := by decide +kernel
 
 /-- The `line` rows are true. -/
-theorem lineOK_sound {g : Geo} (hG : GeoOK g) {p : List Nat} {cl : List Lit}
+private theorem lineOK_sound {g : Geo} (hG : GeoOK g) {p : List Nat} {cl : List Lit}
     (h : lineOK p cl = true) : Holds (rho g) cl := by
   unfold lineOK at h
   simp only [Bool.and_eq_true] at h
@@ -125,18 +125,18 @@ theorem lineOK_sound {g : Geo} (hG : GeoOK g) {p : List Nat} {cl : List Lit}
     simpa using hkk
 
 /-- Every atom is true exactly when its entry is positive. -/
-theorem rho_atom (g : Geo) {v : V} (h : isAtom v = true) : rho g v = decide (0 < g.atom v) := by
+private theorem rho_atom (g : Geo) {v : V} (h : isAtom v = true) : rho g v = decide (0 < g.atom v) := by
   cases v <;> simp_all [isAtom, rho]
 
 /-- Sign exclusion rows are true. -/
-theorem signOK_sound (g : Geo) {cl : List Lit} (h : signOK cl = true) : Holds (rho g) cl := by
+private theorem signOK_sound (g : Geo) {cl : List Lit} (h : signOK cl = true) : Holds (rho g) cl := by
   obtain ⟨l, -, hl⟩ := List.any_eq_true.mp h
   simp only [Bool.and_eq_true] at hl
   rw [coversF_eq] at hl
   exact Holds.of_covers (rho_proper g) hl.2 (sign_excl g l.2 (rho_atom g hl.1))
 
 /-- `T` exclusion rows are true. -/
-theorem texclOK_sound (g : Geo) {cl : List Lit} (h : texclOK cl = true) : Holds (rho g) cl := by
+private theorem texclOK_sound (g : Geo) {cl : List Lit} (h : texclOK cl = true) : Holds (rho g) cl := by
   obtain ⟨l, -, hl⟩ := List.any_eq_true.mp h
   obtain ⟨s, v⟩ := l
   cases v <;> simp only [Bool.false_eq_true] at hl
@@ -145,7 +145,7 @@ theorem texclOK_sound (g : Geo) {cl : List Lit} (h : texclOK cl = true) : Holds 
   exact Holds.of_covers (rho_proper g) hl (texcl g e f)
 
 /-- `y` rows are true. -/
-theorem yOK_sound (g : Geo) (hG : GeoOK g) {cl : List Lit} (h : yOK cl = true) : Holds (rho g) cl := by
+private theorem yOK_sound (g : Geo) (hG : GeoOK g) {cl : List Lit} (h : yOK cl = true) : Holds (rho g) cl := by
   obtain ⟨l, -, hl⟩ := List.any_eq_true.mp h
   obtain ⟨s, v⟩ := l
   cases s <;> cases v <;> simp only [Bool.false_eq_true] at hl
@@ -160,7 +160,7 @@ theorem yOK_sound (g : Geo) (hG : GeoOK g) {cl : List Lit} (h : yOK cl = true) :
     (by rcases ha with rfl | rfl <;> rcases hb with rfl | rfl <;> tauto)
 
 /-- `fail` rows are true. -/
-theorem failOK_sound (g : Geo) {cl : List Lit} (h : failOK cl = true) : Holds (rho g) cl := by
+private theorem failOK_sound (g : Geo) {cl : List Lit} (h : failOK cl = true) : Holds (rho g) cl := by
   obtain ⟨l, -, hl⟩ := List.any_eq_true.mp h
   obtain ⟨s, v⟩ := l
   cases s <;> cases v <;> simp only [Bool.false_eq_true] at hl
@@ -169,7 +169,7 @@ theorem failOK_sound (g : Geo) {cl : List Lit} (h : failOK cl = true) : Holds (r
   exact Holds.of_covers (rho_proper g) hl (failbig g e c)
 
 /-- Gate rows are true. -/
-theorem gateOK_sound (g : Geo) {cl : List Lit} (h : gateOK cl = true) : Holds (rho g) cl := by
+private theorem gateOK_sound (g : Geo) {cl : List Lit} (h : gateOK cl = true) : Holds (rho g) cl := by
   obtain ⟨l, -, hl⟩ := List.any_eq_true.mp h
   obtain ⟨s, v⟩ := l
   cases v <;> simp only [Bool.false_eq_true] at hl

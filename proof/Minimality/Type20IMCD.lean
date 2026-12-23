@@ -34,7 +34,7 @@ variable {x : Fin 7 → ℝ³} (F : Frame20 x)
 def u1 (S : Shape20) : C3 := ⟨0, -(1 - S.sm), -S.km⟩
 
 /-- The tie `z4 = z6` at `x3 - x5` is the shape equation `sm c km hm = hp den tm (1 - sm)`. -/
-lemma ztie {r B : ℝ} (P : F.Par r B)
+private lemma ztie {r B : ℝ} (P : F.Par r B)
     (hT : F.dep ⟨F.S.tm, 0, -F.S.hm⟩ 4 = F.dep ⟨F.S.tm, 0, -F.S.hm⟩ 6) :
     F.S.sm * ((1 - F.S.tm) * (1 - F.S.tp)) * F.S.km * F.S.hm =
       F.S.hp * (F.S.hm + F.S.km * F.S.tm - F.S.km) * F.S.tm * (1 - F.S.sm) := by
@@ -47,7 +47,7 @@ lemma ztie {r B : ℝ} (P : F.Par r B)
   linear_combination h2
 
 /-- Polynomial depths at `x4 - x6`, scaled by `hm`, under the tie and `Vq = P1 = 0`. -/
-lemma zdd_u1 (B : ℝ)
+private lemma zdd_u1 (B : ℝ)
     (tie : F.S.sm * ((1 - F.S.tm) * (1 - F.S.tp)) * F.S.km * F.S.hm =
       F.S.hp * (F.S.hm + F.S.km * F.S.tm - F.S.km) * F.S.tm * (1 - F.S.sm))
     (hkm : F.S.km * F.S.tm = F.S.sm * (F.S.hm * F.S.tp + F.S.hp * F.S.tm))
@@ -84,12 +84,12 @@ structure ZCtx (r B : ℝ) : Prop where
   hQ : 0 ≤ F.S.km * (1 - F.S.tm) - F.S.hm * (1 - F.S.sm * F.S.tp) - F.S.hp * F.S.sm * (1 - F.S.tm)
 
 /-- Five-cycle shape of ZW: `z0 < z1`, `z3 < z2`, and `z4` strictly between `z0` and `z3`. -/
-theorem robUni5_ZW {z : ZMod 5 → ℝ} (h01 : z 0 < z 1) (h32 : z 3 < z 2)
+private theorem robUni5_ZW {z : ZMod 5 → ℝ} (h01 : z 0 < z 1) (h32 : z 3 < z 2)
     (h4 : (z 0 < z 4 ∧ z 4 < z 3) ∨ (z 3 < z 4 ∧ z 4 < z 0)) : RobUni z := by
   rcases h4 with ⟨a, b⟩ | ⟨a, b⟩ <;> robuni5
 
 /-- Five-cycle shape of ZWt: `z0 < z1 < z2 = z3`, `z4 = z0`. -/
-theorem robUni5_ZWt {z : ZMod 5 → ℝ} (h01 : z 0 < z 1) (h12 : z 1 < z 2) (h23 : z 2 = z 3)
+private theorem robUni5_ZWt {z : ZMod 5 → ℝ} (h01 : z 0 < z 1) (h12 : z 1 < z 2) (h23 : z 2 = z 3)
     (h40 : z 4 = z 0) : RobUni z := by robuni5
 
 end IMCT
@@ -113,32 +113,32 @@ namespace IMCT
 def patZW : Fin 8 → Bool := ![true, true, true, true, false, false, false, true]
 /-- The cycle `0,1,4,6,2`. -/
 def cycZW : ZMod 5 → Fin 7 := ![0, 1, 4, 6, 2]
-theorem cycZW_ok : S0xCycOK h20s_S cycZW patZW := by decide
-theorem cycZW_inj : Function.Injective cycZW := by decide
+private theorem cycZW_ok : S0xCycOK h20s_S cycZW patZW := by decide
+private theorem cycZW_inj : Function.Injective cycZW := by decide
 
 /-- Pattern of ZWt: up `A B C D`, down `E F G H`. -/
 def patZWt : Fin 8 → Bool := ![true, true, true, true, false, false, false, false]
 /-- The cycle `0,1,4,5,2`. -/
 def cycZWt : ZMod 5 → Fin 7 := ![0, 1, 4, 5, 2]
-theorem cycZWt_ok : S0xCycOK h20s_S cycZWt patZWt := by decide
-theorem cycZWt_inj : Function.Injective cycZWt := by decide
+private theorem cycZWt_ok : S0xCycOK h20s_S cycZWt patZWt := by decide
+private theorem cycZWt_inj : Function.Injective cycZWt := by decide
 
 /-- Pattern of ZY: up `A C D`, down `B E F G H`. -/
 def patZY : Fin 8 → Bool := ![true, false, true, true, false, false, false, false]
 /-- The cycle `0,1,4,5`. -/
 def cycZY : ZMod 4 → Fin 7 := ![0, 1, 4, 5]
-theorem cycZY_ok : S0xCycOK h20s_S cycZY patZY := by decide
-theorem cycZY_inj : Function.Injective cycZY := by decide
+private theorem cycZY_ok : S0xCycOK h20s_S cycZY patZY := by decide
+private theorem cycZY_inj : Function.Injective cycZY := by decide
 
 /-- Pure-real depth order at `u1` (scaled by `hm`): `d0 < d1`. -/
-lemma zc_01 {hp hm s1 den c0 d0 d1 : ℝ} (hp0 : 0 < hp) (hm0 : 0 < hm) (s10 : 0 < s1) (hden : 0 < den)
+private lemma zc_01 {hp hm s1 den c0 d0 d1 : ℝ} (hp0 : 0 < hp) (hm0 : 0 < hm) (s10 : 0 < s1) (hden : 0 < den)
     (hA : 0 < c0 - hm) (e0 : hm * d0 = -(hp * den * s1 * c0)) (e1 : d1 = -(hp * den * s1)) : d0 < d1 := by
   have key := mul_pos (mul_pos (mul_pos hp0 hden) s10) hA
   have : hm * d0 < hm * d1 := by rw [e0, e1]; linarith [key]
   exact lt_of_mul_lt_mul_left this hm0.le
 
 /-- Pure-real: `d6 < d4`. -/
-lemma zc_46 {hp hm s1 sm den c0 B d4 d6 : ℝ} (hp0 : 0 < hp) (hm0 : 0 < hm) (s10 : 0 < s1) (sm0 : 0 < sm)
+private lemma zc_46 {hp hm s1 sm den c0 B d4 d6 : ℝ} (hp0 : 0 < hp) (hm0 : 0 < hm) (s10 : 0 < s1) (sm0 : 0 < sm)
     (hden : 0 < den) (c0p : 0 < c0) (hB : 0 < B) (e4 : hm * d4 = hp * s1 * sm * (den * c0 - hm * B))
     (e6 : d6 = -(hp * B * s1)) (sm1 : sm < 1) : d6 < d4 := by
   have key := mul_pos (mul_pos hp0 s10) (add_pos (mul_pos sm0 (mul_pos hden c0p)) (mul_pos (sub_pos.2 sm1) (mul_pos hm0 hB)))
@@ -146,7 +146,7 @@ lemma zc_46 {hp hm s1 sm den c0 B d4 d6 : ℝ} (hp0 : 0 < hp) (hm0 : 0 < hm) (s1
   exact lt_of_mul_lt_mul_left this hm0.le
 
 /-- Pure-real: `d2` is strictly between `d0` and `d6` when `hm B != den c0`. -/
-lemma zc_2 {hp hm s1 sp den c0 B d0 d2 d6 : ℝ} (hp0 : 0 < hp) (hm0 : 0 < hm) (s10 : 0 < s1)
+private lemma zc_2 {hp hm s1 sp den c0 B d0 d2 d6 : ℝ} (hp0 : 0 < hp) (hm0 : 0 < hm) (s10 : 0 < s1)
     (sp0 : 0 < sp) (sp1 : sp < 1)
     (hne : B * hm ≠ den * c0) (e0 : hm * d0 = -(hp * den * s1 * c0))
     (e2 : hm * d2 = -(hp * s1 * (B * sp * hm + den * (1 - sp) * c0))) (e6 : d6 = -(hp * B * s1)) :
@@ -176,7 +176,7 @@ lemma zc_2 {hp hm s1 sp den c0 B d0 d2 d6 : ℝ} (hp0 : 0 < hp) (hm0 : 0 < hm) (
 variable {x : Fin 7 → ℝ³} (F : Frame20 x)
 
 /-- Basic positivity in the tie case: `c0 > 0`, `den > 0`, `B > 0`, `E0 > 0` and `hp (1-sm) < km tp`. -/
-lemma zbasic {r B : ℝ} (Z : ZCtx F r B) :
+private lemma zbasic {r B : ℝ} (Z : ZCtx F r B) :
     0 < F.S.hm * F.S.tp + F.S.hp * F.S.tm ∧ 0 < F.S.hm + F.S.km * F.S.tm - F.S.km ∧
     0 < B ∧ 0 < F.S.hm * F.S.tp - F.S.hp * (1 - F.S.tm) ∧
     F.S.hp * (1 - F.S.sm) < F.S.km * F.S.tp := by
@@ -197,13 +197,13 @@ lemma zbasic {r B : ℝ} (Z : ZCtx F r B) :
   exact lt_of_mul_lt_mul_left h1 hm0.le
 
 /-- Facing sign of `B` at `u1`: `tm * (kp (1-sm) - sp km) = c0 (1 - sm - sp)`. -/
-lemma zB_u1 {r B : ℝ} (Z : ZCtx F r B) :
+private lemma zB_u1 {r B : ℝ} (Z : ZCtx F r B) :
     F.S.tm * (F.S.kp * (1 - F.S.sm) - F.S.sp * F.S.km) =
       (F.S.hm * F.S.tp + F.S.hp * F.S.tm) * (1 - F.S.sm - F.S.sp) := by
   linear_combination (1 - F.S.sm) * Z.hkp - F.S.sp * Z.hkm
 
 /-- Facing values at `u1 = x4 - x6` that need no case split. -/
-lemma zf_u1 (S : Shape20) :
+private lemma zf_u1 (S : Shape20) :
     nf S (u1 S) 0 = S.km * (1 - S.tm) - S.hm * (1 - S.sm) ∧
     nf S (u1 S) 1 = S.tp * (S.kp * (1 - S.sm) - S.sp * S.km) ∧
     nf S (u1 S) 2 = (S.hm * S.tp + S.hp * S.tm) * (1 - S.sm) ∧
@@ -242,7 +242,7 @@ variable {x : Fin 7 → ℝ³} (F : Frame20 x)
 
 /-- **ZW**: tie case with `sm + sp <= 1` and `a22 != beta` (`B hm != den c0`): cycle `0,1,4,6,2`
 at `x4 - x6`, tilt `(-1,0,0)`; up `A B C D H`, down `E F G`. -/
-theorem imc_ZW (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19)) {r B : ℝ}
+private theorem imc_ZW (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19)) {r B : ℝ}
     (Z : ZCtx F r B) (hs : F.S.sm + F.S.sp ≤ 1)
     (hne : B * F.S.hm ≠ (F.S.hm + F.S.km * F.S.tm - F.S.km) * (F.S.hm * F.S.tp + F.S.hp * F.S.tm)) :
     IsRupert (univ.image x) := by
@@ -319,7 +319,7 @@ namespace Minimality.CaseC20
 namespace IMCT
 
 /-- Pure-real: `d1 < d4` when `sm B hm < den (sm c0 + hm)`. -/
-lemma zc_14 {hp hm s1 sm den c0 B d1 d4 : ℝ} (hp0 : 0 < hp) (hm0 : 0 < hm) (s10 : 0 < s1)
+private lemma zc_14 {hp hm s1 sm den c0 B d1 d4 : ℝ} (hp0 : 0 < hp) (hm0 : 0 < hm) (s10 : 0 < s1)
     (e1 : d1 = -(hp * den * s1)) (e4 : hm * d4 = hp * s1 * sm * (den * c0 - hm * B))
     (hB : sm * B * hm < den * (sm * c0 + hm)) : d1 < d4 := by
   have key := mul_pos (mul_pos hp0 s10) (sub_pos.2 hB)
@@ -329,7 +329,7 @@ lemma zc_14 {hp hm s1 sm den c0 B d1 d4 : ℝ} (hp0 : 0 < hp) (hm0 : 0 < hm) (s1
 variable {x : Fin 7 → ℝ³} (F : Frame20 x)
 
 /-- Facing values of the tilt `(1-sm, 0, 2 km)` used by ZWt and ZY. -/
-lemma zf_v2 (S : Shape20) :
+private lemma zf_v2 (S : Shape20) :
     nf S ⟨1 - S.sm, 0, 2 * S.km⟩ 1 = S.sp * (2 * S.km * S.tp - S.hp * (1 - S.sm)) ∧
     nf S ⟨1 - S.sm, 0, 2 * S.km⟩ 6 = -(S.km * (1 - S.sm)) ∧
     nf S ⟨1 - S.sm, 0, 2 * S.km⟩ 7 = -(S.kp * (1 - S.sm)) := by
@@ -340,7 +340,7 @@ lemma zf_v2 (S : Shape20) :
 
 /-- **ZWt**: tie case with `sm + sp <= 1` and `a22 = beta` (`B hm = den c0`): cycle `0,1,4,5,2` at `x4 - x6`,
 tilt `(1-sm, 0, 2km)`; up `A B C D`, down `E F G H`. -/
-theorem imc_ZWt (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19)) {r B : ℝ}
+private theorem imc_ZWt (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19)) {r B : ℝ}
     (Z : ZCtx F r B) (hs : F.S.sm + F.S.sp ≤ 1)
     (heq : B * F.S.hm = (F.S.hm + F.S.km * F.S.tm - F.S.km) * (F.S.hm * F.S.tp + F.S.hp * F.S.tm)) :
     IsRupert (univ.image x) := by
@@ -415,7 +415,7 @@ theorem imc_ZWt (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFace
 
 /-- **ZY**: tie case with `sm + sp > 1` and `a22 < psi'` (`sm B hm < den (sm c0 + hm)`): cycle `0,1,4,5` at
 `x4 - x6`, tilt `(1-sm, 0, 2km)`; up `A C D`, down `B E F G H`. -/
-theorem imc_ZY (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19)) {r B : ℝ}
+private theorem imc_ZY (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19)) {r B : ℝ}
     (Z : ZCtx F r B) (hs : 1 < F.S.sm + F.S.sp)
     (hpsi : F.S.sm * B * F.S.hm < (F.S.hm + F.S.km * F.S.tm - F.S.km) *
       (F.S.sm * (F.S.hm * F.S.tp + F.S.hp * F.S.tm) + F.S.hm)) :
@@ -503,21 +503,21 @@ noncomputable def ddT4 (hp hm tp tm sp sm km kp B : ℝ) : ℝ := hp*(-B*sm*sp +
 noncomputable def ddT6 (hp hm tp tm sp km B : ℝ) : ℝ := hp*(-B*sp + tp*(hm + km*tm - km))
 
 /-- Identity `hm (d4 - d6) = hp (1-sm) sp (hm B - den c0)` in stratum Z under the tie. -/
-lemma zt_I1 (hp hm tp tm sp sm km kp B : ℝ)
+private lemma zt_I1 (hp hm tp tm sp sm km kp B : ℝ)
     (tie : sm*((1-tm)*(1-tp))*km*hm = hp*(hm+km*tm-km)*tm*(1-sm)) (hkm : km*tm = sm*(hm*tp+hp*tm)) (hkp : kp*tm = (1-sp)*(hm*tp+hp*tm)) :
     (tm) * (hm * (ddT4 hp hm tp tm sp sm km kp B - ddT6 hp hm tp tm sp km B)) = (tm) * (hp*(1-sm)*sp*(hm*B-(hm+km*tm-km)*(hm*tp+hp*tm))) := by
   simp only [ddT4, ddT6]
   linear_combination (-hp*tm + kp*tm) * tie + (-hm*hp*sm*sp*tm*tp + hm*hp*sm*sp*tp + hm*hp*sm*tm*tp - hm*hp*sm*tp + hm*hp*sp*tm*tp - hm*hp*sp*tp - hm*hp*tm*tp + hm*hp*tp - hp^2*sm*sp*tm^2 + hp^2*sm*sp*tm + hp^2*sm*tm^2 - hp^2*sm*tm + hp^2*sp*tm^2 - hp^2*sp*tm - hp^2*tm^2 + hp^2*tm - hp*kp*sm*tm^2 + hp*kp*sm*tm + hp*kp*tm^2 - hp*kp*tm) * hkm + (-hm*hp*sm^2*tm*tp + hm*hp*sm^2*tp + hm*hp*sm*tm*tp - hm*hp*sm*tm - hm*hp*sm*tp + hm*hp*tm - hp^2*sm^2*tm^2 + hp^2*sm^2*tm + hp^2*sm*tm^2 - hp^2*sm*tm) * hkp
 
 /-- Identity `sm km d3 = hp (sm km den tp + sm tp K lroof - den km tm sp)` in stratum Z under the tie. -/
-lemma zt_I2 (hp hm tp tm sp sm km kp : ℝ)
+private lemma zt_I2 (hp hm tp tm sp sm km kp : ℝ)
     (tie : sm*((1-tm)*(1-tp))*km*hm = hp*(hm+km*tm-km)*tm*(1-sm)) (hkm : km*tm = sm*(hm*tp+hp*tm)) (hkp : kp*tm = (1-sp)*(hm*tp+hp*tm)) :
     (tm) * (sm*km*ddT3 hp hm tp tm sp sm km kp) = (tm) * (hp*(sm*km*(hm+km*tm-km)*tp+sm*tp*(km-hm)*(km*(1-tm)-hm*(1-sm))-(hm+km*tm-km)*km*tm*sp)) := by
   simp only [ddT3]
   linear_combination (-hp*sm*tm + kp*sm*tm) * tie + (-hm*hp*sm^2*sp*tm*tp + hm*hp*sm^2*sp*tp + hm*hp*sm^2*tm*tp - hm*hp*sm^2*tp + hm*hp*sm*sp*tm*tp - hm*hp*sm*sp*tm - hm*hp*sm*sp*tp - hm*hp*sm*tm*tp + hm*hp*sm*tp + hm*hp*sp*tm - hp^2*sm^2*sp*tm^2 + hp^2*sm^2*sp*tm + hp^2*sm^2*tm^2 - hp^2*sm^2*tm + hp^2*sm*sp*tm^2 - hp^2*sm*sp*tm - hp^2*sm*tm^2 + hp^2*sm*tm - hp*km*sm*sp*tm^2 + hp*km*sm*sp*tm + hp*km*sp*tm^2 - hp*km*sp*tm - hp*kp*sm^2*tm^2 + hp*kp*sm^2*tm + hp*kp*sm*tm^2 - hp*kp*sm*tm) * hkm + (-hm*hp*sm^3*tm*tp + hm*hp*sm^3*tp + hm*hp*sm^2*tm*tp - hm*hp*sm^2*tm - hm*hp*sm^2*tp + hm*hp*sm*tm - hp^2*sm^3*tm^2 + hp^2*sm^3*tm + hp^2*sm^2*tm^2 - hp^2*sm^2*tm) * hkp
 
 /-- Identity `hm sm d2 = hp (den Cc (1-sm-sp) - sm P sp^2)` in stratum Z under the tie. -/
-lemma zt_I4 (hp hm tp tm sp sm km kp B : ℝ)
+private lemma zt_I4 (hp hm tp tm sp sm km kp B : ℝ)
     (tie : sm*((1-tm)*(1-tp))*km*hm = hp*(hm+km*tm-km)*tm*(1-sm)) (hkm : km*tm = sm*(hm*tp+hp*tm)) (hkp : kp*tm = (1-sp)*(hm*tp+hp*tm)) :
     (km*tm^2) * (hm*sm*ddT2 hp hm tp tm sp sm km kp B) = (km*tm^2) * (hp*((hm+km*tm-km)*((hm*tp+hp*tm)*sp-tp*hm)*(1-sm-sp)-sm*(B*hm-(hm+km*tm-km)*(hm*tp+hp*tm))*sp^2)) := by
   simp only [ddT2]
@@ -543,13 +543,13 @@ namespace Minimality.CaseC20
 namespace IMCT
 
 /-- In stratum Z, `Q >= 0` reads `km - hm >= sm hp`. -/
-lemma zt_K {hp hm tp tm sm km : ℝ}
+private lemma zt_K {hp hm tp tm sm km : ℝ}
     (hkm : km * tm = sm * (hm * tp + hp * tm))
     (hQ : 0 ≤ km * (1 - tm) - hm * (1 - sm * tp) - hp * sm * (1 - tm)) : sm * hp ≤ km - hm := by
   linarith [hkm]
 
 /-- In stratum Z with `Q >= 0`: `tm <= sm tp`. -/
-lemma zt_tm {hp hm tp tm sm km : ℝ} (hm0 : 0 < hm) (tm0 : 0 < tm)
+private lemma zt_tm {hp hm tp tm sm km : ℝ} (hm0 : 0 < hm) (tm0 : 0 < tm)
     (hkm : km * tm = sm * (hm * tp + hp * tm)) (hK : sm * hp ≤ km - hm) : tm ≤ sm * tp := by
   have h := mul_le_mul_of_nonneg_left hK tm0.le
   have : 0 ≤ hm * (sm * tp - tm) := by linarith [h, hkm]
@@ -557,7 +557,7 @@ lemma zt_tm {hp hm tp tm sm km : ℝ} (hm0 : 0 < hm) (tm0 : 0 < tm)
   linarith
 
 /-- The facing `A` at the view `x0 - x2` is positive. -/
-lemma zt_A {hp hm tp tm sp sm km kp : ℝ} (hm0 : 0 < hm) (tm0 : 0 < tm) (sp1 : sp < 1)
+private lemma zt_A {hp hm tp tm sp sm km kp : ℝ} (hm0 : 0 < hm) (tm0 : 0 < tm) (sp1 : sp < 1)
     (hkm : km * tm = sm * (hm * tp + hp * tm)) (hkp : kp * tm = (1 - sp) * (hm * tp + hp * tm))
     (htm : tm ≤ sm * tp) :
     0 < hm * sm * tp - (hm + km * tm - km) * sp - sm * (1 - tm) * (hp - kp) := by
@@ -571,13 +571,13 @@ lemma zt_A {hp hm tp tm sp sm km kp : ℝ} (hm0 : 0 < hm) (tm0 : 0 < tm) (sp1 : 
   exact pos_of_mul_pos_right h1 tm0.le
 
 /-- The facing `D` at the view `x0 - x2` vanishes (planes D and F are parallel). -/
-lemma zt_D {hp hm tp tm sp sm km kp : ℝ}
+private lemma zt_D {hp hm tp tm sp sm km kp : ℝ}
     (hkm : km * tm = sm * (hm * tp + hp * tm)) (hkp : kp * tm = (1 - sp) * (hm * tp + hp * tm)) :
     -(hm * sm) * tp - km * tm * (-sp) - sm * tm * (hp - kp) = 0 := by
   linear_combination sp * hkm + sm * hkp
 
 /-- `sp < tp` from `B16 <= 0` and the upper roof. -/
-lemma zt_sp_tp {hp tp sp kp : ℝ} (hp0 : 0 < hp) (tp0 : 0 < tp) (tp1 : tp < 1)
+private lemma zt_sp_tp {hp tp sp kp : ℝ} (hp0 : 0 < hp) (tp0 : 0 < tp) (tp1 : tp < 1)
     (hB16 : hp * sp - kp * tp ≤ 0) (roof : 0 < hp * (1 - sp) - kp * (1 - tp)) : sp < tp := by
   by_contra hc
   push Not at hc
@@ -590,7 +590,7 @@ lemma zt_sp_tp {hp tp sp kp : ℝ} (hp0 : 0 < hp) (tp0 : 0 < tp) (tp1 : tp < 1)
   linarith
 
 /-- The facing `G` at the view `x0 - x2` is positive (`B16 <= 0`, `sm + sp > 1`). -/
-lemma zt_G {hp hm tp tm sp sm km kp : ℝ} (hp0 : 0 < hp) (hm0 : 0 < hm) (tp0 : 0 < tp)
+private lemma zt_G {hp hm tp tm sp sm km kp : ℝ} (hp0 : 0 < hp) (hm0 : 0 < hm) (tp0 : 0 < tp)
     (tm0 : 0 < tm) (sm1 : sm < 1) (hs : 1 < sm + sp) (hsptp : sp < tp)
     (hkm : km * tm = sm * (hm * tp + hp * tm)) (hkp : kp * tm = (1 - sp) * (hm * tp + hp * tm))
     (hB16 : hp * sp - kp * tp ≤ 0) :
@@ -642,7 +642,7 @@ namespace Minimality.CaseC20
 namespace IMCT
 
 /-- Pure-real: position of `d2` against `0` and `d6` (the case split of GAPS section 2). -/
-lemma zt_z2 {hp hm sm sp den Cc P d2 d6 : ℝ} (hp0 : 0 < hp) (hm0 : 0 < hm) (hden : 0 < den)
+private lemma zt_z2 {hp hm sm sp den Cc P d2 d6 : ℝ} (hp0 : 0 < hp) (hm0 : 0 < hm) (hden : 0 < den)
     (hP : 0 < P) (sm0 : 0 < sm) (sm1 : sm < 1) (sp0 : 0 < sp) (sp1 : sp < 1) (hs : 1 < sm + sp)
     (e2 : hm * sm * d2 = hp * (den * Cc * (1 - sm - sp) - sm * P * sp ^ 2))
     (e6 : hm * d6 = hp * (-(den * Cc) - P * sp)) : d2 < 0 ∨ d2 < d6 := by
@@ -676,21 +676,21 @@ lemma zt_z2 {hp hm sm sp den Cc P d2 d6 : ℝ} (hp0 : 0 < hp) (hm0 : 0 < hm) (hd
       exact lt_of_mul_lt_mul_left this hms.le
 
 /-- Cancelled forms of the three identities of Zt4. -/
-lemma zt_I1c {hp hm tp tm sp sm km kp B : ℝ} (tm0 : 0 < tm)
+private lemma zt_I1c {hp hm tp tm sp sm km kp B : ℝ} (tm0 : 0 < tm)
     (tie : sm*((1-tm)*(1-tp))*km*hm = hp*(hm+km*tm-km)*tm*(1-sm))
     (hkm : km*tm = sm*(hm*tp+hp*tm)) (hkp : kp*tm = (1-sp)*(hm*tp+hp*tm)) :
     hm * (ddT4 hp hm tp tm sp sm km kp B - ddT6 hp hm tp tm sp km B) =
       hp*(1-sm)*sp*(hm*B-(hm+km*tm-km)*(hm*tp+hp*tm)) :=
   mul_left_cancel₀ tm0.ne' (zt_I1 hp hm tp tm sp sm km kp B tie hkm hkp)
 
-lemma zt_I2c {hp hm tp tm sp sm km kp : ℝ} (tm0 : 0 < tm)
+private lemma zt_I2c {hp hm tp tm sp sm km kp : ℝ} (tm0 : 0 < tm)
     (tie : sm*((1-tm)*(1-tp))*km*hm = hp*(hm+km*tm-km)*tm*(1-sm))
     (hkm : km*tm = sm*(hm*tp+hp*tm)) (hkp : kp*tm = (1-sp)*(hm*tp+hp*tm)) :
     sm*km*ddT3 hp hm tp tm sp sm km kp =
       hp*(sm*km*(hm+km*tm-km)*tp+sm*tp*(km-hm)*(km*(1-tm)-hm*(1-sm))-(hm+km*tm-km)*km*tm*sp) :=
   mul_left_cancel₀ tm0.ne' (zt_I2 hp hm tp tm sp sm km kp tie hkm hkp)
 
-lemma zt_I4c {hp hm tp tm sp sm km kp B : ℝ} (tm0 : 0 < tm) (km0 : 0 < km)
+private lemma zt_I4c {hp hm tp tm sp sm km kp B : ℝ} (tm0 : 0 < tm) (km0 : 0 < km)
     (tie : sm*((1-tm)*(1-tp))*km*hm = hp*(hm+km*tm-km)*tm*(1-sm))
     (hkm : km*tm = sm*(hm*tp+hp*tm)) (hkp : kp*tm = (1-sp)*(hm*tp+hp*tm)) :
     hm*sm*ddT2 hp hm tp tm sp sm km kp B =
@@ -698,7 +698,7 @@ lemma zt_I4c {hp hm tp tm sp sm km kp B : ℝ} (tm0 : 0 < tm) (km0 : 0 < km)
   mul_left_cancel₀ (mul_pos km0 (pow_pos tm0 2)).ne' (zt_I4 hp hm tp tm sp sm km kp B tie hkm hkp)
 
 /-- All depth orders of the leaf ZT. -/
-theorem zt_depths {hp hm tp tm sp sm km kp B : ℝ} (hp0 : 0 < hp) (hm0 : 0 < hm) (tm0 : 0 < tm)
+private theorem zt_depths {hp hm tp tm sp sm km kp B : ℝ} (hp0 : 0 < hp) (hm0 : 0 < hm) (tm0 : 0 < tm)
     (sp0 : 0 < sp) (sp1 : sp < 1) (sm0 : 0 < sm) (sm1 : sm < 1) (km0 : 0 < km)
     (hden : 0 < hm + km*tm - km) (lroof : 0 < km*(1-tm) - hm*(1-sm))
     (tie : sm*((1-tm)*(1-tp))*km*hm = hp*(hm+km*tm-km)*tm*(1-sm))
@@ -783,8 +783,8 @@ namespace IMCT
 def patZT : Fin 8 → Bool := ![true, true, true, false, true, true, true, false]
 /-- The cycle `2,5,3,4,6`. -/
 def cycZT : ZMod 5 → Fin 7 := ![2, 5, 3, 4, 6]
-theorem cycZT_ok : S0xCycOK h20s_S cycZT patZT := by decide
-theorem cycZT_inj : Function.Injective cycZT := by decide
+private theorem cycZT_ok : S0xCycOK h20s_S cycZT patZT := by decide
+private theorem cycZT_inj : Function.Injective cycZT := by decide
 
 /-- Five-cycle shape of ZT: peak at position 2, `z3 > z4 > z6`, and `z0 < z1` or `z0 < z4`. -/
 theorem robUni5_ZT {z : ZMod 5 → ℝ} (h12 : z 1 < z 2) (h32 : z 3 < z 2) (h43 : z 4 < z 3)
@@ -798,7 +798,7 @@ variable {x : Fin 7 → ℝ³} (F : Frame20 x)
 
 /-- **ZT**: tie case with `B16 <= 0`, `sm + sp > 1`, `a22 >= psi'`: cycle `2,5,3,4,6` at `x0 - x2`,
 tilt `2 x0 - x6`; up `A B C E F G`, down `D H`. -/
-theorem imc_ZT (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19)) {r B : ℝ}
+private theorem imc_ZT (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19)) {r B : ℝ}
     (Z : ZCtx F r B) (hB16 : F.S.hp * F.S.sp - F.S.kp * F.S.tp ≤ 0) (hs : 1 < F.S.sm + F.S.sp)
     (hpsi : (F.S.hm + F.S.km * F.S.tm - F.S.km) *
       (F.S.sm * (F.S.hm * F.S.tp + F.S.hp * F.S.tm) + F.S.hm) ≤ F.S.sm * B * F.S.hm) :
@@ -893,7 +893,7 @@ namespace Frame20
 variable {x : Fin 7 → ℝ³} (F : Frame20 x)
 
 /-- L10 with the literals `B16 > 0` and `D16 > 0` as hypotheses (view `x6 - x1`, cycle `0,1,4,5`). -/
-theorem imc_L10b (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
+private theorem imc_L10b (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
     (hI : F.IMC) (hD : 0 < (F.S.km*F.S.tm-F.S.hm*F.S.sm)) (hB16 : 0 < (F.S.hp*F.S.sp-F.S.kp*F.S.tp)) : IsRupert (Finset.univ.image x) := by
   set FF := h20s_fac hR with hFF
   obtain ⟨r, B, P⟩ := F.par hI

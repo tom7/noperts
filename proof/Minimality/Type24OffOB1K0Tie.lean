@@ -25,7 +25,7 @@ namespace Minimality.T24.OSpec
 variable {x : Fin 7 → ℝ³}
 
 /-- View 4:603 at the tie, facet 6 down at level 1 (`t > 1`). -/
-theorem m6_view_gt (F : S0xFac 9 s0x_S24 x)
+private theorem m6_view_gt (F : S0xFac 9 s0x_S24 x)
     (hff : FacFacts F k0V4L ![0, 0, 0]
       [(0, 0, .pos), (2, 0, .zero), (2, 1, .neg), (6, 0, .zero), (6, 1, .neg)])
     (hA : LexLt3 (lexZ F k0V4L ![0, 0, 0] 0) (lexZ F k0V4L ![0, 0, 0] 2) ∨
@@ -37,7 +37,7 @@ theorem m6_view_gt (F : S0xFac 9 s0x_S24 x)
     trivial [] trivial [[(0, 2), (3, 2)], [(4, 0), (4, 3)]] ⟨hA, hB⟩ (by decide)
 
 /-- View 4:603 at the tie, facet 6 zero at level 1 and down at level 2 (`t = 1`). -/
-theorem m6_view_one (F : S0xFac 9 s0x_S24 x)
+private theorem m6_view_one (F : S0xFac 9 s0x_S24 x)
     (hff : FacFacts F k0V4L ![0, 0, 0]
       [(0, 0, .pos), (2, 0, .zero), (2, 1, .neg), (6, 0, .zero), (6, 1, .zero), (6, 2, .neg)])
     (hA : LexLt3 (lexZ F k0V4L ![0, 0, 0] 0) (lexZ F k0V4L ![0, 0, 0] 2) ∨

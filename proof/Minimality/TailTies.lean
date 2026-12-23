@@ -28,7 +28,7 @@ open Finset Matrix Minimality Minimality.TailK1Facts Minimality.H21 Minimality.R
 
 /-! ### (B) `D = 0`, `a < p`: class A with a first-order tie tilt -/
 
-theorem pAj0_of0 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr1 : Y 3 2 < 1)
+private theorem pAj0_of0 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr1 : Y 3 2 < 1)
     (hnD : Y 4 0 * (1 - Y 3 2) - Y 3 0 * (1 - Y 4 2) ≤ 0) :
     cr36 (Y 3 - Y 6) (Y 4 - Y 3) (Y 0 - Y 2) < 0 := by
   obtain ⟨e30, e31, e32⟩ := e3_of H
@@ -42,7 +42,7 @@ theorem pAj0_of0 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr
   have := pos_of_mul_pos_right this d1.le
   linarith
 
-theorem pBj1_of0 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hA4 : 1 < Y 4 0 + Y 4 2)
+private theorem pBj1_of0 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hA4 : 1 < Y 4 0 + Y 4 2)
     (hr1 : Y 3 2 < 1) (hnD : Y 4 0 * (1 - Y 3 2) - Y 3 0 * (1 - Y 4 2) ≤ 0) :
     cr36 (Y 3 - Y 6) (Y 0 - Y 4) (Y 1 - Y 2) < 0 := by
   obtain ⟨e30, e31, e32⟩ := e3_of H
@@ -58,12 +58,12 @@ theorem pBj1_of0 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hA
   have := pos_of_mul_pos_right this H.p40.le
   linarith
 
-theorem pAj1_id {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
+private theorem pAj1_id {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     cr36 (Y 3 - Y 6) (Y 4 - Y 3) (Y 1 - Y 2) = Y 4 0 * (1 - Y 3 2) - Y 3 0 * (1 - Y 4 2) := by
   obtain ⟨e30, e31, e32⟩ := e3_of H
   chkA
 
-theorem pAfo_id {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
+private theorem pAfo_id {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     cr36 (Y 1 - Y 6) (Y 4 - Y 3) (Y 1 - Y 2) = Y 4 0 - Y 3 0 := by
   obtain ⟨e30, e31, e32⟩ := e3_of H
   chkA
@@ -73,7 +73,7 @@ structure ClassA0 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop where
   facing0 : 0 < ⟪F.N 0, x 3 - x 6⟫
   hD : Dcls x ≤ 0
 
-theorem classALits_of0 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
+private theorem classALits_of0 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (C : TailCtx x F s t) (hA : ClassA0 x F) (hL : 0 ≤ LamD (Yf x)) : ClassALits (Yf x) := by
   have H : Facts (Yf x) s t := C.facts
   have hr1 : Yf x 3 2 < 1 := (facA_iff F).1 hA.facing0
@@ -100,7 +100,7 @@ theorem classALits_of0 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ
       pBj1 := pBj1_of0 H C.hA4 hr1 hnD
       pBj3 := pBj3_of H hq1 hL }
 
-theorem isRupert_tailA0 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
+private theorem isRupert_tailA0 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (C : TailCtx x F s t) (hA : ClassA0 x F) (hap : Yf x 4 0 < Yf x 3 0)
     (L : ClassALits (Yf x)) :
     IsRupert (Finset.univ.image x) := by
@@ -216,11 +216,11 @@ structure ClassC0 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop where
   facing0 : 0 < ⟪F.N 0, x 3 - x 6⟫
   hD : 0 ≤ Dcls x
 
-theorem tailK2_pa0 (a p r c : ℝ) (hD : 0 ≤ a * (1 - r) - p * (1 - c)) (hA : 0 < r * a - p * c) :
+private theorem tailK2_pa0 (a p r c : ℝ) (hD : 0 ≤ a * (1 - r) - p * (1 - c)) (hA : 0 < r * a - p * c) :
     p < a := by
   have := tailK2_pa_id a p r c; linarith
 
-theorem tailK2_sum0 (a p r c : ℝ) (hD : 0 ≤ a * (1 - r) - p * (1 - c)) (hA : 0 < r * a - p * c)
+private theorem tailK2_sum0 (a p r c : ℝ) (hD : 0 ≤ a * (1 - r) - p * (1 - c)) (hA : 0 < r * a - p * c)
     (ha : 0 < a) (hc : 0 < c) (hk : 0 < a + c - 1) : p + r < a + c := by
   have h := tailK2_sum_id a p r c
   have h1 : 0 ≤ (a + c) * (a * (1 - r) - p * (1 - c)) := mul_nonneg (by linarith) hD
@@ -229,7 +229,7 @@ theorem tailK2_sum0 (a p r c : ℝ) (hD : 0 ≤ a * (1 - r) - p * (1 - c)) (hA :
   have := (pos_iff_pos_of_mul_pos h3).1 ha
   linarith
 
-theorem tailK2_S30 (p q r a b c : ℝ) (hp : 0 < p) (hb : 0 < b) (hk : 0 < a + c - 1)
+private theorem tailK2_S30 (p q r a b c : ℝ) (hp : 0 < p) (hb : 0 < b) (hk : 0 < a + c - 1)
     (hA : 0 < r * a - p * c) (hD : 0 ≤ a * (1 - r) - p * (1 - c))
     (hg : b * (p + r) - (a + c - 1) * (q - 1) < 0)
     (hb3 : 0 < q * (a + c - 1) - b * (p + r - 1)) :
@@ -242,7 +242,7 @@ theorem tailK2_S30 (p q r a b c : ℝ) (hp : 0 < p) (hb : 0 < b) (hk : 0 < a + c
   have h4 : 0 < (a + c - 1) * (a * (q - 1) + p * (1 - b)) := by linarith
   exact (pos_iff_pos_of_mul_pos h4).1 hk
 
-theorem isRupert_tailK20' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem isRupert_tailK20' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hs : 0 < s) (ht : 0 < t) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hf6 : 0 < ⟪F.N 6, x 0 - x 6⟫)
     (hOB : ∀ a b : Fin 3, a ≠ b → frameGram x 1 0 2 6 a b ≤ 0)
@@ -300,7 +300,7 @@ theorem isRupert_tailK20' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : 
   exact isRupert_tailK2_facts F hs ht hx3 hf6
     ⟨hq1, hbq, hsum, hA4, hg', hb3'⟩ ((z_lt_iff H hE 2 3).2 f1) ((z_lt_iff H hE 3 4).2 f2) f0
 
-theorem tailK2_rupert0 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
+private theorem tailK2_rupert0 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (C : TailCtx x F s t) (hC : ClassC0 x F) (hK : CellK2 x)
     (hbq : Yf x 4 1 < Yf x 3 1)
     (hN : 0 ≤ (Yf x 3 1 - 1) * (Yf x 4 2 - Yf x 3 2) - Yf x 3 2 * (Yf x 4 1 - Yf x 3 1))
@@ -353,7 +353,7 @@ theorem tailK2_rupert0 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ
   rw [hG, ← Gm_eq] at r5 r4 rT
   exact hnot (isRupert_tailK20' F C.hs C.ht C.hx3 hf6 C.hGo C.hq1 hr1 hbq hA4 hgdet hD hA r5 r4 rT)
 
-theorem lam_neg_of_bq0 {x : Fin 7 → ℝ³} {s t : ℝ} (H : Facts (Yf x) s t)
+private theorem lam_neg_of_bq0 {x : Fin 7 → ℝ³} {s t : ℝ} (H : Facts (Yf x) s t)
     (hb : Yf x 4 1 = Yf x 3 1) (hq : 1 < Yf x 3 1)
     (hD : 0 ≤ Yf x 4 0 * (1 - Yf x 3 2) - Yf x 3 0 * (1 - Yf x 4 2))
     (hA : 0 < Yf x 3 2 * Yf x 4 0 - Yf x 3 0 * Yf x 4 2) : LamF x < 0 := by
@@ -397,7 +397,7 @@ theorem lam_neg_of_bq0 {x : Fin 7 → ℝ³} {s t : ℝ} (H : Facts (Yf x) s t)
   push Not at hge
   nlinarith [H.ht]
 
-theorem hbq_of_lam0 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
+private theorem hbq_of_lam0 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (C : TailCtx x F s t) (hC : ClassC0 x F) (hK : CellK2 x) (hLam : 0 ≤ LamF x) :
     Yf x 4 1 < Yf x 3 1 := by
   have H : Facts (Yf x) s t := C.facts
@@ -412,13 +412,13 @@ theorem hbq_of_lam0 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     have := lam_neg_of_bq0 H h C.hq1 hD hA
     linarith
 
-theorem tailK2_lampos0 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
+private theorem tailK2_lampos0 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (C : TailCtx x F s t) (hC : ClassC0 x F) (hK : CellK2 x) (hLam : 0 ≤ LamF x)
     (hN : 0 ≤ (Yf x 3 1 - 1) * (Yf x 4 2 - Yf x 3 2) - Yf x 3 2 * (Yf x 4 1 - Yf x 3 1)) :
     IsRupert (Finset.univ.image x) :=
   tailK2_rupert0 C hC hK (hbq_of_lam0 C hC hK hLam) hN (qq_pos_of_lam_nonneg C.facts hLam)
 
-theorem tailK2_lamneg0 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
+private theorem tailK2_lamneg0 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (C : TailCtx x F s t) (hC : ClassC0 x F) (hK : CellK2 x) (hLam : LamF x < 0)
     (hmw : MW x) (hEO : LamF x < 0 → EORows x) :
     IsRupert (Finset.univ.image x) := by
@@ -480,7 +480,7 @@ theorem tailK2_lamneg0 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ
   exact eo_core (g 0) (g 1) (g 2) _ _ _ _ _ _ (by linarith) (by linarith) (by linarith)
     (by linarith) (by nlinarith) hmw
 
-theorem tailK2_all0 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
+private theorem tailK2_all0 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (C : TailCtx x F s t) (hC : ClassC0 x F) (hK : CellK2 x)
     (hN : 0 ≤ (Yf x 3 1 - 1) * (Yf x 4 2 - Yf x 3 2) - Yf x 3 2 * (Yf x 4 1 - Yf x 3 1))
     (hmw : MW x) (hEO : LamF x < 0 → EORows x) :
@@ -489,7 +489,7 @@ theorem tailK2_all0 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
   · exact tailK2_lampos0 C hC hK h hN
   · exact tailK2_lamneg0 C hC hK (not_le.mp h) hmw hEO
 
-theorem mw_of0 {x : Fin 7 → ℝ³} {s t : ℝ} (H : Facts (Yf x) s t)
+private theorem mw_of0 {x : Fin 7 → ℝ³} {s t : ℝ} (H : Facts (Yf x) s t)
     (hD : 0 ≤ Yf x 4 0 * (1 - Yf x 3 2) - Yf x 3 0 * (1 - Yf x 4 2))
     (hA : 0 < Yf x 3 2 * Yf x 4 0 - Yf x 3 0 * Yf x 4 2) : MW x := by
   have h3 : Yf x 3 = s • (Yf x 4 - Yf x 0) + t • (Yf x 5 - Yf x 0) + Yf x 0 :=
@@ -510,7 +510,7 @@ theorem mw_of0 {x : Fin 7 → ℝ³} {s t : ℝ} (H : Facts (Yf x) s t)
   rw [hid]
   exact mul_pos (mul_pos H.ht H.a2) (add_pos_of_nonneg_of_pos hD hA)
 
-theorem tailK2_final0 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
+private theorem tailK2_final0 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (C : TailCtx x F s t) (hC : ClassC0 x F) (hK : CellK2 x) (hEO : LamF x < 0 → EORows x) :
     IsRupert (Finset.univ.image x) := by
   have H : Facts (Yf x) s t := C.facts

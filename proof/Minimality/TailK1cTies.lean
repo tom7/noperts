@@ -25,7 +25,7 @@ open Finset Matrix Minimality Minimality.TailK1Facts Minimality.H21 Minimality.R
 
 /-! ### Part 1: generic first-order transfer at `u = x3 - x6`, `d = x1 - x6` -/
 
-theorem det3_view16 {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 0) (i j k l : Fin 7) :
+private theorem det3_view16 {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 0) (i j k l : Fin 7) :
     det3 (x i - x j) (x k - x l) (x 1 - x 6) =
       Delta x * cr36 (Yf x 1 - Yf x 6) (Yf x i - Yf x j) (Yf x k - Yf x l) := by
   have := Minimality.SeamRoute2.det3_frame (x := x) (Yf x) (frame_decomp209 hE) i j k l 1 6

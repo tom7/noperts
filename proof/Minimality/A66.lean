@@ -36,7 +36,7 @@ def SplitRowsEx {k : ℕ} (X : ZMod k → ℝ³) (w : ℝ³) (a c : ZMod k) (σ 
   ∀ i j : ZMod k, i ≠ a → i ≠ i0 → (j = i ∨ j = i + 1) → j ≠ c →
     0 < σ * (⟪X j - X c, w⟫ * det3 (X (i + 1) - X i) (X (a + 1) - X a) w)
 
-theorem splitRowsEx_ev {k : ℕ} [NeZero k] {X : ZMod k → ℝ³} {u : ℝ³} {a c i0 : ZMod k} {σ : ℝ}
+private theorem splitRowsEx_ev {k : ℕ} [NeZero k] {X : ZMod k → ℝ³} {u : ℝ³} {a c i0 : ZMod k} {σ : ℝ}
     (h : SplitRowsEx X u a c σ i0) (v : ℝ³) :
     ∀ᶠ s in 𝓝[>] (0 : ℝ), SplitRowsEx X (u + s • v) a c σ i0 := by
   refine eventually_all.2 fun i => eventually_all.2 fun j => ev_imp fun hi => ev_imp fun hi0 =>
@@ -46,7 +46,7 @@ theorem splitRowsEx_ev {k : ℕ} [NeZero k] {X : ZMod k → ℝ³} {u : ℝ³} {
   rw [inner_add_right, real_inner_smul_right, det3_add_smul]
   exact hs
 
-theorem splitRowsEx_rev {k : ℕ} {X : ZMod k → ℝ³} {w : ℝ³} {a c i0 : ZMod k} {σ : ℝ}
+private theorem splitRowsEx_rev {k : ℕ} {X : ZMod k → ℝ³} {w : ℝ³} {a c i0 : ZMod k} {σ : ℝ}
     (h : SplitRowsEx X w a c σ i0) :
     SplitRowsEx (fun i => X (-i)) w (-a - 1) (-c) σ (-i0 - 1) := by
   intro i j hi hi0 hj hjc
@@ -530,9 +530,9 @@ def rimM : ZMod 6 → Fin 7 := ![1, 6, 4, 3, 5, 2]
 /-- Up facets `5, 6, 7, 8` (at `N - eps A` and at `M - eps A`). -/
 def patU : Fin 9 → Bool := fun t => decide (t = 5 ∨ t = 6 ∨ t = 7 ∨ t = 8)
 
-theorem rimM_inj : Function.Injective rimM := by decide
+private theorem rimM_inj : Function.Injective rimM := by decide
 theorem rim6_patU : S0xCycOK s0x_S24 rim6 patU := by unfold S0xCycOK; decide
-theorem rimM_patU : S0xCycOK s0x_S24 rimM patU := by unfold S0xCycOK; decide
+private theorem rimM_patU : S0xCycOK s0x_S24 rimM patU := by unfold S0xCycOK; decide
 
 /-- Split rows for base `a = 0`, corner `cc = 4` on a six-rim. -/
 theorem rows6 : ∀ i j : ZMod 6, i ≠ 0 → (j = i ∨ j = i + 1) → j ≠ 4 →
@@ -564,20 +564,20 @@ theorem det3_cc {A B C E U W : ℝ³} {a1 b1 c1 a2 b2 c2 a3 b3 c3 : ℝ}
   ring
 
 /-- `a = d = 1`: `p = 1`. -/
-theorem ad1_p (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem ad1_p (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (ha : oblX0 x 4 = 1) (hd : oblX0 x 5 = 1) : oblX0 x 3 = 1 := by
   obtain ⟨Q0, -, -⟩ := A61.quad_obl F hCR.2.2.2.2.1 hCR.2.2.2.2.2.1 hCR.2.2.2.2.2.2.1
   rw [ha, hd] at Q0; linarith
 
 /-- The quad relation in oblique coordinates. -/
-theorem ad1_quad (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t) :
+private theorem ad1_quad (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t) :
     oblX2 x 3 = s * oblX2 x 4 + t * oblX2 x 5 ∧ oblX6 x 3 = s * oblX6 x 4 + t * oblX6 x 5 := by
   obtain ⟨-, Q1, Q2⟩ := A61.quad_obl F hCR.2.2.2.2.1 hCR.2.2.2.2.2.1 hCR.2.2.2.2.2.2.1
   exact ⟨Q1, Q2⟩
 
 /-- `a = d = 1`: `A = A' + u B + v C` with `A' ⊥ B, C` (copy of the construction in `A65.simTie_ad1`;
 Astra's `u0 = -u`, `v0 = -v`). -/
-theorem ad1_decomp (F : S0xFac 9 s0x_S24 x) (ha : oblX0 x 4 = 1) (hd : oblX0 x 5 = 1) :
+private theorem ad1_decomp (F : S0xFac 9 s0x_S24 x) (ha : oblX0 x 4 = 1) (hd : oblX0 x 5 = 1) :
     ∃ (Ap : ℝ³) (u v : ℝ), ⟪Ap, x 2 - x 1⟫ = 0 ∧ ⟪Ap, x 6 - x 1⟫ = 0 ∧
       x 0 - x 1 = Ap + u • (x 2 - x 1) + v • (x 6 - x 1) := by
   have hκ := n3A_pos F
@@ -602,7 +602,7 @@ theorem ad1_decomp (F : S0xFac 9 s0x_S24 x) (ha : oblX0 x 4 = 1) (hd : oblX0 x 5
   rw [add_assoc, ← hcap]; abel
 
 /-- `a = d = 1`: for `w` with `a_w = 1` and `z_w = H` at `T`, `u + v + b_w + c_w = 1`. -/
-theorem ad1_huv (F : S0xFac 9 s0x_S24 x) {Ap : ℝ³} {u v : ℝ} (ha : oblX0 x 4 = 1) (hd : oblX0 x 5 = 1)
+private theorem ad1_huv (F : S0xFac 9 s0x_S24 x) {Ap : ℝ³} {u v : ℝ} (ha : oblX0 x 4 = 1) (hd : oblX0 x 5 = 1)
     (hApB : ⟪Ap, x 2 - x 1⟫ = 0) (hApC : ⟪Ap, x 6 - x 1⟫ = 0)
     (hA : x 0 - x 1 = Ap + u • (x 2 - x 1) + v • (x 6 - x 1))
     (hH : ⟪x 1, Tv x⟫ < ⟪x 2, Tv x⟫) (w : Fin 7) (hw : oblX0 x w = 1)
@@ -622,7 +622,7 @@ theorem ad1_huv (F : S0xFac 9 s0x_S24 x) {Ap : ℝ³} {u v : ℝ} (ha : oblX0 x 
   linarith
 
 /-- `x4 - x6 = A' + (u + b) D` once `u + v + b + c = 1`. -/
-theorem ad1_e46 (F : S0xFac 9 s0x_S24 x) {Ap : ℝ³} {u v : ℝ} (ha : oblX0 x 4 = 1)
+private theorem ad1_e46 (F : S0xFac 9 s0x_S24 x) {Ap : ℝ³} {u v : ℝ} (ha : oblX0 x 4 = 1)
     (hA : x 0 - x 1 = Ap + u • (x 2 - x 1) + v • (x 6 - x 1))
     (huv4 : u + v + oblX2 x 4 + oblX6 x 4 = 1) :
     x 4 - x 6 = Ap + (u + oblX2 x 4) • (x 2 - x 6) := by
@@ -633,7 +633,7 @@ theorem ad1_e46 (F : S0xFac 9 s0x_S24 x) {Ap : ℝ³} {u v : ℝ} (ha : oblX0 x 
   module
 
 /-- `x5 - x2 = A' + (u + e - 1) D` once `u + v + e + f = 1`. -/
-theorem ad1_e52 (F : S0xFac 9 s0x_S24 x) {Ap : ℝ³} {u v : ℝ} (hd : oblX0 x 5 = 1)
+private theorem ad1_e52 (F : S0xFac 9 s0x_S24 x) {Ap : ℝ³} {u v : ℝ} (hd : oblX0 x 5 = 1)
     (hA : x 0 - x 1 = Ap + u • (x 2 - x 1) + v • (x 6 - x 1))
     (huv5 : u + v + oblX2 x 5 + oblX6 x 5 = 1) :
     x 5 - x 2 = Ap + (u + oblX2 x 5 - 1) • (x 2 - x 6) := by
@@ -644,7 +644,7 @@ theorem ad1_e52 (F : S0xFac 9 s0x_S24 x) {Ap : ℝ³} {u v : ℝ} (hd : oblX0 x 
   module
 
 /-- `A' . R = e3 |A'|^2` for tilts `R = e3 A + mu M`. -/
-theorem ad1_hApR {Ap : ℝ³} {u v : ℝ} (F : S0xFac 9 s0x_S24 x) (ha : oblX0 x 4 = 1)
+private theorem ad1_hApR {Ap : ℝ³} {u v : ℝ} (F : S0xFac 9 s0x_S24 x) (ha : oblX0 x 4 = 1)
     (hApB : ⟪Ap, x 2 - x 1⟫ = 0) (hApC : ⟪Ap, x 6 - x 1⟫ = 0)
     (hA : x 0 - x 1 = Ap + u • (x 2 - x 1) + v • (x 6 - x 1)) :
     ∀ (e3 : ℝ) (R : ℝ³), (∃ μ : ℝ, R = e3 • (x 0 - x 1) + μ • (x 4 - x 0)) →
@@ -658,7 +658,7 @@ theorem ad1_hApR {Ap : ℝ³} {u v : ℝ} (F : S0xFac 9 s0x_S24 x) (ha : oblX0 x
 
 /-- HoleRows 2 and 4 (`Wire60.holeRows_of_qr`) in inner form at `p = 1`: `M.(A + w B) >= 0`, `N.(A + w C) >= 0`,
 `w = omega3 x = q + r - 1`. -/
-theorem holeRows_MN (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem holeRows_MN (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (ha : oblX0 x 4 = 1) (hd : oblX0 x 5 = 1) :
     ∃ w : ℝ, 0 < w ∧ w ≤ 1 ∧ 0 ≤ ⟪x 4 - x 0, (x 0 - x 1) + w • (x 2 - x 1)⟫ ∧
       0 ≤ ⟪x 5 - x 0, (x 0 - x 1) + w • (x 6 - x 1)⟫ := by
@@ -694,7 +694,7 @@ theorem holeRows_MN (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x
 /-! ## Six-rim closers with one lex tie (A65 2e, `b0 ≠ 0`) -/
 
 /-- `close_six` with `z4 = H` broken by the tilt `R` (`(x4 - x6).R > 0`). -/
-theorem close_six_tie4 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem close_six_tie4 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (hs1 : s < 1) (ht1 : t < 1)
     (R : ℝ³) (h3 : ⟪F.N 3, R⟫ < 0)
     (h5 : 0 < ⟪F.N 5, Tv x⟫ ∨ (⟪F.N 5, Tv x⟫ = 0 ∧ 0 < ⟪F.N 5, R⟫))
@@ -751,7 +751,7 @@ theorem close_six_tie4 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomai
     · exact ll_of_lt h
 
 /-- `close_six` with `z5 = H` broken by the tilt `R` (`(x5 - x2).R > 0`). -/
-theorem close_six_tie5 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem close_six_tie5 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (hs1 : s < 1) (ht1 : t < 1)
     (R : ℝ³) (h3 : ⟪F.N 3, R⟫ < 0)
     (h5 : 0 < ⟪F.N 5, Tv x⟫ ∨ (⟪F.N 5, Tv x⟫ = 0 ∧ 0 < ⟪F.N 5, R⟫))
@@ -968,7 +968,7 @@ theorem split_N (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s
 /-- `c = r`: edge 34 is parallel to `B` (`x4 - x3 = (b - q) B`), its split row vanishes for every view.
 EdgePlane spin at base 12 (A65 2e last paragraph): threshold between `max(z6, z4, 0)` and `min(z5, z2, z3)`, spin
 contribution `E.(xj - x1 - (zj / z2) B)`, equal at both ends of 34 and nonzero after a generic perturbation. -/
-theorem ep_N (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem ep_N (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hJ : 0 ≤ A59.J8 F)
     (ha : oblX0 x 4 = 1) (hd : oblX0 x 5 = 1)
     (z2 : ⟪x 4, x 5 - x 0⟫ < ⟪x 2, x 5 - x 0⟫) (z5 : ⟪x 4, x 5 - x 0⟫ < ⟪x 5, x 5 - x 0⟫)
@@ -1265,7 +1265,7 @@ theorem split_M (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s
 
 /-- `e = q`: edge 35 parallel to `C` (`x5 - x3 = (f - r) C`).  EdgePlane spin at base 16 (A66 1c): threshold between
 `max(z1, z2, z5)` and `min(z4, z6, z3)`, contribution `E.(xj - x1 - (zj / z6) C)` (8). -/
-theorem ep_M (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t) (ht1 : t < 1)
+private theorem ep_M (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t) (ht1 : t < 1)
     (ha : oblX0 x 4 = 1) (hd : oblX0 x 5 = 1)
     (z6 : ⟪x 5, x 4 - x 0⟫ < ⟪x 6, x 4 - x 0⟫) (z4 : ⟪x 5, x 4 - x 0⟫ < ⟪x 4, x 4 - x 0⟫)
     (z3 : ⟪x 5, x 4 - x 0⟫ < ⟪x 3, x 4 - x 0⟫) (z2 : ⟪x 2, x 4 - x 0⟫ < ⟪x 5, x 4 - x 0⟫)
@@ -1409,7 +1409,7 @@ theorem ep_M (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
 /-! ## (1) The simultaneous tie `SimTieAD1Res` -/
 
 /-- Gram signs: `M.A <= 0`, `N.A <= 0` (OB1, `M = b B + c C`, `N = e B + f C`). -/
-theorem ad1_MA (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem ad1_MA (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (ha : oblX0 x 4 = 1) : ⟪x 4 - x 0, x 0 - x 1⟫ ≤ 0 := by
   obtain ⟨o1, o2, -⟩ := hCR.1
   have Tt := M4.type24OfFac F
@@ -1420,7 +1420,7 @@ theorem ad1_MA (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s 
   rw [ad1_M F ha, inner_add_left, real_inner_smul_left, real_inner_smul_left]
   nlinarith [mul_nonneg hb.le (neg_nonneg.2 h1), mul_nonneg hc.le (neg_nonneg.2 h2)]
 
-theorem ad1_NA (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem ad1_NA (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hd : oblX0 x 5 = 1) : ⟪x 5 - x 0, x 0 - x 1⟫ ≤ 0 := by
   obtain ⟨o1, o2, -⟩ := hCR.1
   have Tt := M4.type24OfFac F
@@ -1432,7 +1432,7 @@ theorem ad1_NA (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s 
   nlinarith [mul_nonneg hb.le (neg_nonneg.2 h1), mul_nonneg hc.le (neg_nonneg.2 h2)]
 
 /-- `a = d = 1` with both ties: the frame data. -/
-theorem ad1_both (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem ad1_both (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (hs1 : s < 1) (ht1 : t < 1)
     (ha : oblX0 x 4 = 1) (hd : oblX0 x 5 = 1)
     (h4 : ⟪x 4, Tv x⟫ = ⟪x 2, Tv x⟫) (h5 : ⟪x 5, Tv x⟫ = ⟪x 2, Tv x⟫) :
@@ -1452,7 +1452,7 @@ theorem ad1_both (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F 
   · rw [show x 2 - x 6 = (x 2 - x 1) - (x 6 - x 1) by abel, inner_sub_right, hApB, hApC]; ring
 
 /-- The scalar core of `not_both_flat`. -/
-theorem flat_alg (b v w X Y ab ac bc : ℝ) (hb : 0 < b) (hv : 0 < -v) (hw : 0 < w) (hw1 : w ≤ 1)
+private theorem flat_alg (b v w X Y ab ac bc : ℝ) (hb : 0 < b) (hv : 0 < -v) (hw : 0 < w) (hw1 : w ≤ 1)
     (hX : 0 < X) (hab : ab ≤ 0) (hac : ac ≤ 0) (hbc : bc ≤ 0)
     (gAB : ab = -b * X + v * bc) (gAC : ac = -b * bc + v * Y)
     (r2 : 0 ≤ b * ab + (1 - v) * ac + w * (b * X + (1 - v) * bc))
@@ -1479,7 +1479,7 @@ theorem flat_alg (b v w X Y ab ac bc : ℝ) (hb : 0 < b) (hv : 0 < -v) (hw : 0 <
   nlinarith [mul_pos hb hX]
 
 /-- `b = f = 0` of the hole-row identities. -/
-theorem not_both_flat (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem not_both_flat (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (hs1 : s < 1) (ht1 : t < 1)
     (ha : oblX0 x 4 = 1) (hd : oblX0 x 5 = 1)
     (h4 : ⟪x 4, Tv x⟫ = ⟪x 2, Tv x⟫) (h5 : ⟪x 5, Tv x⟫ = ⟪x 2, Tv x⟫)
@@ -1529,7 +1529,7 @@ theorem not_both_flat (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain
     (by linarith [r2]) (by linarith [r5])
 
 /-- Facet `235` at `p = d = 1`: `(e - q) k = (r - f) n6C`. -/
-theorem ad1_J6 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem ad1_J6 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (ha : oblX0 x 4 = 1) (hd : oblX0 x 5 = 1) :
     (oblX2 x 5 - oblX2 x 3) * (-F.f 6 (x 1)) = (oblX6 x 3 - oblX6 x 5) * ⟪F.N 6, x 6 - x 1⟫ := by
   have hp := ad1_p F hCR ha hd
@@ -1544,7 +1544,7 @@ theorem ad1_J6 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s 
   linear_combination e3 - e5
 
 /-- `r - f > 0` from `c - f = e - b > 0`. -/
-theorem ad1_rf (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem ad1_rf (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hcb : oblX6 x 4 = oblX2 x 5 + oblX6 x 5 - oblX2 x 4) (heb : oblX2 x 4 < oblX2 x 5) :
     oblX6 x 5 < oblX6 x 3 := by
   have Tt := M4.type24OfFac F
@@ -1556,7 +1556,7 @@ theorem ad1_rf (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s 
   nlinarith [mul_pos hs (sub_pos.2 heb), mul_pos hst hf]
 
 /-- `e - b > 0` (`c e > b f` at `Qs = 0`). -/
-theorem ad1_eb (F : S0xFac 9 s0x_S24 x) (ha : oblX0 x 4 = 1) (hd : oblX0 x 5 = 1)
+private theorem ad1_eb (F : S0xFac 9 s0x_S24 x) (ha : oblX0 x 4 = 1) (hd : oblX0 x 5 = 1)
     (hcb : oblX6 x 4 = oblX2 x 5 + oblX6 x 5 - oblX2 x 4) : oblX2 x 4 < oblX2 x 5 := by
   have Tt := M4.type24OfFac F
   have he : 0 < oblX2 x 5 := Tt.X2_pos (v := 5) (by decide)
@@ -1568,7 +1568,7 @@ theorem ad1_eb (F : S0xFac 9 s0x_S24 x) (ha : oblX0 x 4 = 1) (hd : oblX0 x 5 = 1
   nlinarith [mul_nonneg (sub_nonneg.2 h) (add_pos he hf).le]
 
 /-- `b0 > 0` (A65 2e): view `N`. -/
-theorem simTie_b0pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem simTie_b0pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (hJ : 0 ≤ A59.J8 F)
     (hs1 : s < 1) (ht1 : t < 1) (ha : oblX0 x 4 = 1) (hd : oblX0 x 5 = 1)
     (h4 : ⟪x 4, Tv x⟫ = ⟪x 2, Tv x⟫) (h5 : ⟪x 5, Tv x⟫ = ⟪x 2, Tv x⟫)
@@ -1640,7 +1640,7 @@ theorem simTie_b0pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain 
   · exact Or.inr (Or.inr (ep_N F hCR hJ ha hd hz2 hz5 hz3 hz6 hz1 hfr h))
 
 /-- `f0 > 0` (mirror of `simTie_b0pos`): view `M`. -/
-theorem simTie_f0pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem simTie_f0pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (hJ' : 0 ≤ A59.J8 (Sym.sym24 F))
     (hs1 : s < 1) (ht1 : t < 1) (ha : oblX0 x 4 = 1) (hd : oblX0 x 5 = 1)
     (h4 : ⟪x 4, Tv x⟫ = ⟪x 2, Tv x⟫) (h5 : ⟪x 5, Tv x⟫ = ⟪x 2, Tv x⟫)
@@ -1726,7 +1726,7 @@ theorem simTieAD1Res : SimTieAD1Res := by
 /-! ## (2) The single equality `SingleEq` -/
 
 /-- `1 < u + v + b_w + c_w` from `z_w > H` at `T`. -/
-theorem ad1_delta (F : S0xFac 9 s0x_S24 x) {Ap : ℝ³} {u v : ℝ} (ha : oblX0 x 4 = 1) (hd : oblX0 x 5 = 1)
+private theorem ad1_delta (F : S0xFac 9 s0x_S24 x) {Ap : ℝ³} {u v : ℝ} (ha : oblX0 x 4 = 1) (hd : oblX0 x 5 = 1)
     (hApB : ⟪Ap, x 2 - x 1⟫ = 0) (hApC : ⟪Ap, x 6 - x 1⟫ = 0)
     (hA : x 0 - x 1 = Ap + u • (x 2 - x 1) + v • (x 6 - x 1))
     (hH : ⟪x 1, Tv x⟫ < ⟪x 2, Tv x⟫) (w : Fin 7) (hw : oblX0 x w = 1)
@@ -1745,7 +1745,7 @@ theorem ad1_delta (F : S0xFac 9 s0x_S24 x) {Ap : ℝ³} {u v : ℝ} (ha : oblX0 
   nlinarith [mul_nonneg (sub_nonneg.2 h) hH'.le]
 
 /-- Scalar core of `f0 > 0` (reflected edge `M`). -/
-theorem f0_alg (b v e f w X Y ab ac bc : ℝ) (hb : 0 < b) (hf : 0 < f) (hX : 0 < X) (hY : 0 < Y)
+private theorem f0_alg (b v e f w X Y ab ac bc : ℝ) (hb : 0 < b) (hf : 0 < f) (hX : 0 < X) (hY : 0 < Y)
     (hw : 0 < w) (hw1 : w ≤ 1) (hab : ab ≤ 0) (hac : ac ≤ 0) (hbc : bc ≤ 0)
     (gAB : ab = -b * X + v * bc) (gAC : ac = -b * bc + v * Y) (hδ : 1 + b - v - f < e)
     (r2 : 0 ≤ b * ab + (1 - v) * ac + w * (b * X + (1 - v) * bc))
@@ -1776,7 +1776,7 @@ theorem f0_alg (b v e f w X Y ab ac bc : ℝ) (hb : 0 < b) (hf : 0 < f) (hX : 0 
       mul_nonneg (sub_nonneg.2 hw1) hi, mul_nonneg hb.le hi]
 
 /-- Scalar core of `b0 > 0` (reflected edge `N`). -/
-theorem b0_alg (u v b c e f w X Y ab ac bc : ℝ) (hb : 0 < b) (hf : 0 < f) (hX : 0 < X)
+private theorem b0_alg (u v b c e f w X Y ab ac bc : ℝ) (hb : 0 < b) (hf : 0 < f) (hX : 0 < X)
     (he : 0 < e) (hw : 0 < w) (hw1 : w ≤ 1) (hab : ab ≤ 0) (hac : ac ≤ 0) (hbc : bc ≤ 0)
     (hu : u + e = 1) (hfv : f = -v) (hδ : 1 < u + v + b + c)
     (gAB : ab = u * X + v * bc) (gAC : ac = u * bc + v * Y)
@@ -1814,7 +1814,7 @@ theorem b0_alg (u v b c e f w X Y ab ac bc : ℝ) (hb : 0 < b) (hf : 0 < f) (hX 
   nlinarith [mul_pos (by linarith : 0 < -u) hX]
 
 /-- `z4 = H < z5` (A65 2e + A66 sec. 1). -/
-theorem singleEq4 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem singleEq4 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (hP4 : P4 x ≤ 0)
     (hJ' : 0 ≤ A59.J8 (Sym.sym24 F)) (hs1 : s < 1) (ht1 : t < 1)
     (ha : oblX0 x 4 = 1) (hd : oblX0 x 5 = 1)
@@ -1962,7 +1962,7 @@ theorem singleEq4 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F
     exact close_six_tie4 F hCR hq hr hR hs1 ht1 R h3 (Or.inr ⟨hn5T, n5R_pos R h3⟩) hH h4 key h5
 
 /-- `z5 = H < z4` (mirror of `singleEq4`). -/
-theorem singleEq5 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem singleEq5 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (hP5 : P5 x ≤ 0)
     (hJ : 0 ≤ A59.J8 F) (hs1 : s < 1) (ht1 : t < 1)
     (ha : oblX0 x 4 = 1) (hd : oblX0 x 5 = 1)

@@ -52,7 +52,7 @@ theorem Acell_eq {x : Fin 7 → ℝ³} {s t : ℝ} (H : Facts (Yf x) s t) :
   simp; ring
 
 /-- Frame algebra: `f` affine, vanishing at `Y2, Y3, Y5`: `(a0 - a6) * Delta1 = g1 * C1`. -/
-theorem f6_aux (p q r p5 q5 r5 g1 a0 a6 : ℝ)
+private theorem f6_aux (p q r p5 q5 r5 g1 a0 a6 : ℝ)
     (E3 : g1 + p * a0 + q * (-g1) + r * a6 = 0) (E5 : g1 + p5 * a0 + q5 * (-g1) + r5 * a6 = 0) :
     (a0 - a6) * (p * r5 - r * p5) =
       g1 * (-(p * (q5 - 1)) + (q - 1) * (p5 + r5) - r * (q5 - 1)) := by

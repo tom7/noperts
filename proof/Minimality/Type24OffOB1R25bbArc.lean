@@ -69,7 +69,7 @@ theorem r25bbl_helly1 {ι : Type*} [Fintype ι] (A B : ι → ℝ) (hc : ∀ k, 
     rw [div_lt_iff₀ h] at this; linarith
 
 /-- Linear family version: vectors `w k` with `0 < <w k, u>` along `u = a + tau b`. -/
-theorem r25bbl_helly_vec {ι : Type*} [Fintype ι] (w : ι → ℝ³) (a b : ℝ³)
+private theorem r25bbl_helly_vec {ι : Type*} [Fintype ι] (w : ι → ℝ³) (a b : ℝ³)
     (hc : ∀ k, ⟪w k, b⟫ = 0 → 0 < ⟪w k, a⟫)
     (hp : ∀ k l, 0 < ⟪w k, b⟫ → ⟪w l, b⟫ < 0 → -⟪w k, a⟫ / ⟪w k, b⟫ < -⟪w l, a⟫ / ⟪w l, b⟫) :
     ∃ tau : ℝ, ∀ k, 0 < ⟪w k, a + tau • b⟫ := by
@@ -90,7 +90,7 @@ noncomputable def r25bbB5W (F : S0xFac 9 s0x_S24 x) (v1 v2 : ℝ³) : Fin 13 →
 compatible (`hpair`, `hconst`; SAMPLED), there is a `tau` with `R25bbLetAt_B5` (so a `FaceChordView F 0`).
 The order letters `v1, v2` (`R25bbOrdNe`) give injectivity of the rim depths; `UniOrSep` of the rim
 (`hU`, SAMPLED: the depth-separated branch is needed on h47_3682 / h48_3986) is a named hypothesis on the chamber. -/
-theorem r25bbl_B5_arc (F : S0xFac 9 s0x_S24 x) (v1 v2 : ℝ³) (hord : R25bbOrdNe x v1 v2)
+private theorem r25bbl_B5_arc (F : S0xFac 9 s0x_S24 x) (v1 v2 : ℝ³) (hord : R25bbOrdNe x v1 v2)
     (hU : ∀ tau : ℝ, (∀ k, 0 < ⟪r25bbB5W F v1 v2 k, r25bbl_uB5 x tau⟫) →
       UniOrSep (fun i : ZMod 5 => x (rimB5 i)) (r25bbl_uB5 x tau))
     (hf5 : F.f 0 (x 3) < F.f 0 (x 5)) (hf6 : F.f 0 (x 3) < F.f 0 (x 6)) (hoff : r25bbl_hoff F 0 1 2 3)
@@ -134,7 +134,7 @@ theorem r25bbl_B5_arc_fcv (F : S0xFac 9 s0x_S24 x) (v1 v2 : ℝ³) (hord : R25bb
 /-! ### u8: facet 346 circle, view `N8 x (x1 + x3 - 2 x6)`, rim `0 1 6 3 5`, chord 6-3 -/
 
 /-- Strict unimodality of a strictly decreasing 5-cycle `z0 > z1 > z2 > z3 > z4`. -/
-theorem r25bbl_su5_dec (z : ZMod 5 → ℝ) (h01 : z 1 < z 0) (h12 : z 2 < z 1) (h23 : z 3 < z 2)
+private theorem r25bbl_su5_dec (z : ZMod 5 → ℝ) (h01 : z 1 < z 0) (h12 : z 2 < z 1) (h23 : z 3 < z 2)
     (h34 : z 4 < z 3) : StrictUnimodal z := by
   have c1 : (0 : ZMod 5) - 1 = 4 := by decide
   have c2 : (1 : ZMod 5) - 1 = 0 := by decide
@@ -216,7 +216,7 @@ theorem r25bbl_fcv_u8_at (F : S0xFac 9 s0x_S24 x) (u : ℝ³) (hnu : ⟪F.N 8, u
 depth `z1 + z3 = 2 z6`. -/
 noncomputable def r25bbl_u8 (F : S0xFac 9 s0x_S24 x) : ℝ³ := cross (F.N 8) (x 1 + x 3 - (2:ℝ) • x 6)
 
-theorem r25bbl_u8_N8 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 8, r25bbl_u8 F⟫ = 0 := by
+private theorem r25bbl_u8_N8 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 8, r25bbl_u8 F⟫ = 0 := by
   unfold r25bbl_u8; simp [cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
 /-- **u8 view**: letters at `u8` or at `-u8` (the key is symmetric in `+-u`) give a face-chord view. -/

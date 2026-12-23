@@ -56,7 +56,7 @@ theorem sum_six {M : Type*} [AddCommMonoid M] {a b c d e f : ℝ³}
 
 /-! ### Dependencies -/
 
-theorem IsDepOn.comb {V : Finset ℝ³} {l m : ℝ³ → ℝ} (hl : IsDepOn V l) (hm : IsDepOn V m)
+private theorem IsDepOn.comb {V : Finset ℝ³} {l m : ℝ³ → ℝ} (hl : IsDepOn V l) (hm : IsDepOn V m)
     (α β : ℝ) : IsDepOn V (fun t => α * l t + β * m t) := by
   constructor
   · rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum, hl.1, hm.1]; ring
@@ -92,7 +92,7 @@ theorem IsDepOn.galeD {V : Finset ℝ³} {l m : ℝ³ → ℝ} (hl : IsDepOn V l
   simp only [Minimality.galeD]; ring
 
 /-- The dependency `t ↦ -⟨g_s, g_t⟩`. -/
-theorem IsDepOn.nu {V : Finset ℝ³} {l m : ℝ³ → ℝ} (hl : IsDepOn V l) (hm : IsDepOn V m)
+private theorem IsDepOn.nu {V : Finset ℝ³} {l m : ℝ³ → ℝ} (hl : IsDepOn V l) (hm : IsDepOn V m)
     (s : ℝ³) : IsDepOn V (fun t => -(l s * l t + m s * m t)) := by
   have := hl.comb hm (-l s) (-m s)
   convert this using 2 with t
@@ -121,7 +121,7 @@ theorem Six.not_single_neg {V : Finset ℝ³} (hS : Six V) {μ : ℝ³ → ℝ} 
     rw [h2, ← neg_smul, smul_smul, inv_mul_cancel₀ (by linarith : -μ v ≠ 0), one_smul]
 
 /-- A dependency that is nonnegative (or nonpositive) everywhere vanishes. -/
-theorem IsDepOn.eq_zero_of_nonpos {V : Finset ℝ³} {μ : ℝ³ → ℝ} (hμ : IsDepOn V μ)
+private theorem IsDepOn.eq_zero_of_nonpos {V : Finset ℝ³} {μ : ℝ³ → ℝ} (hμ : IsDepOn V μ)
     (h : ∀ t ∈ V, μ t ≤ 0) : ∀ t ∈ V, μ t = 0 := by
   exact (Finset.sum_eq_zero_iff_of_nonpos h).mp hμ.1
 
@@ -177,7 +177,7 @@ theorem Six.cross_ne_zero {V : Finset ℝ³} (hS : Six V) {P Q R : ℝ³} (hP : 
     module
 
 /-- A nonzero dependency vanishes at no three points (support at least 4). -/
-theorem Six.no_three_zeros {V : Finset ℝ³} (hS : Six V) {μ : ℝ³ → ℝ} (hμ : IsDepOn V μ)
+private theorem Six.no_three_zeros {V : Finset ℝ³} (hS : Six V) {μ : ℝ³ → ℝ} (hμ : IsDepOn V μ)
     (hne : ∃ t ∈ V, μ t ≠ 0) {a b c : ℝ³} (ha : a ∈ V) (hb : b ∈ V) (hc : c ∈ V) (hab : a ≠ b)
     (hac : a ≠ c) (hbc : b ≠ c) (h0a : μ a = 0) (h0b : μ b = 0) (h0c : μ c = 0) : False := by
   classical
@@ -258,7 +258,7 @@ structure GaleFrame (V : Finset ℝ³) (l m : ℝ³ → ℝ) : Prop where
   base : ∃ D₀ ∈ V, ∃ E₀ ∈ V, l D₀ = -1 ∧ m D₀ = 0 ∧ l E₀ = 0 ∧ m E₀ = -1
 
 /-- Six distinct listed points. -/
-theorem exists_six_of_card {V : Finset ℝ³} (h : V.card = 6) :
+private theorem exists_six_of_card {V : Finset ℝ³} (h : V.card = 6) :
     ∃ a b c d e f : ℝ³, [a, b, c, d, e, f].Nodup ∧ V = {a, b, c, d, e, f} := by
   classical
   obtain ⟨a, V₁, ha, rfl, h₁⟩ := Finset.card_eq_succ.mp h
@@ -273,7 +273,7 @@ theorem exists_six_of_card {V : Finset ℝ³} (h : V.card = 6) :
 
 /-- An affine functional constant on three of four frame points, with zero
 weight on the fourth. -/
-theorem inner_bary_eq {N A B C T X : ℝ³} {a b c d k : ℝ}
+private theorem inner_bary_eq {N A B C T X : ℝ³} {a b c d k : ℝ}
     (hX : X = a • A + b • B + c • C + d • T) (hs : a + b + c + d = 1)
     (hA : a = 0 ∨ ⟪N, A⟫ = k) (hB : b = 0 ∨ ⟪N, B⟫ = k) (hC : c = 0 ∨ ⟪N, C⟫ = k)
     (hT : d = 0 ∨ ⟪N, T⟫ = k) : ⟪N, X⟫ = k := by
@@ -286,7 +286,7 @@ theorem inner_bary_eq {N A B C T X : ℝ³} {a b c d k : ℝ}
   linear_combination eA + eB + eC + eT + k * hs
 
 /-- A Gale frame from an independent tetrahedron `ABCT` and the two other points. -/
-theorem galeFrame_of_det4 {V : Finset ℝ³} (hS : Six V) {A B C T D₀ E₀ : ℝ³}
+private theorem galeFrame_of_det4 {V : Finset ℝ³} (hS : Six V) {A B C T D₀ E₀ : ℝ³}
     (hV : V = {A, B, C, T, D₀, E₀}) (hnd : [A, B, C, T, D₀, E₀].Nodup)
     (hdet : det4 A B C T ≠ 0) : ∃ l m, GaleFrame V l m := by
   classical
@@ -430,7 +430,7 @@ theorem Six.exists_galeFrame {V : Finset ℝ³} (hS : Six V) : ∃ l m, GaleFram
   rcases hx with rfl | rfl | rfl | rfl | rfl | rfl <;> linarith
 
 /-- `galeD l m s ·` is nonzero somewhere. -/
-theorem GaleFrame.exists_galeD_ne {V : Finset ℝ³} {l m : ℝ³ → ℝ} (hF : GaleFrame V l m)
+private theorem GaleFrame.exists_galeD_ne {V : Finset ℝ³} {l m : ℝ³ → ℝ} (hF : GaleFrame V l m)
     {s : ℝ³} (hs : s ∈ V) : ∃ t ∈ V, galeD l m s t ≠ 0 := by
   obtain ⟨D₀, hD, E₀, hE, lD, mD, lE, mE⟩ := hF.base
   rcases hF.ne s hs with h | h
@@ -438,7 +438,7 @@ theorem GaleFrame.exists_galeD_ne {V : Finset ℝ³} {l m : ℝ³ → ℝ} (hF :
   · exact ⟨D₀, hD, by simp only [galeD, lD, mD]; intro h0; apply h; linarith⟩
 
 /-- **(d)** No three Gale vectors are pairwise parallel. -/
-theorem GaleFrame.no_three_parallel {V : Finset ℝ³} {l m : ℝ³ → ℝ} (hS : Six V)
+private theorem GaleFrame.no_three_parallel {V : Finset ℝ³} {l m : ℝ³ → ℝ} (hS : Six V)
     (hF : GaleFrame V l m) {s t u : ℝ³} (hs : s ∈ V) (ht : t ∈ V) (hu : u ∈ V) (hst : s ≠ t)
     (hsu : s ≠ u) (htu : t ≠ u) (h1 : galeD l m s t = 0) (h2 : galeD l m s u = 0) : False := by
   exact hS.no_three_zeros (hF.hl.galeD hF.hm s) (hF.exists_galeD_ne hs) hs ht hu hst hsu htu
@@ -446,7 +446,7 @@ theorem GaleFrame.no_three_parallel {V : Finset ℝ³} {l m : ℝ³ → ℝ} (hS
 
 /-! ### §10.1 (e): facets from Gale signs -/
 
-theorem affOf_apply' (n x : ℝ³) (c : ℝ) : affOf n c x = ⟪n, x⟫ + c := rfl
+private theorem affOf_apply' (n x : ℝ³) (c : ℝ) : affOf n c x = ⟪n, x⟫ + c := rfl
 
 /-- A dependency applied to `x ↦ ⟪N, x⟫ - k`. -/
 theorem IsDepOn.apply_inner {V : Finset ℝ³} {l : ℝ³ → ℝ} (hl : IsDepOn V l) (N : ℝ³) (k : ℝ) :
@@ -465,7 +465,7 @@ theorem gale_rel {V : Finset ℝ³} {l m : ℝ³ → ℝ} (hl : IsDepOn V l) (hm
   rwa [hV, sum_six hnd] at this
 
 /-- The plane of three non-collinear points `P Q R`, as `⟪N, x⟫ = ⟪N, P⟫`. -/
-theorem plane_three (P Q R : ℝ³) :
+private theorem plane_three (P Q R : ℝ³) :
     ⟪cross (Q - P) (R - P), Q⟫ - ⟪cross (Q - P) (R - P), P⟫ = 0 ∧
       ⟪cross (Q - P) (R - P), R⟫ - ⟪cross (Q - P) (R - P), P⟫ = 0 := by
   have h1 := inner_cross_left (Q - P) (R - P)
@@ -474,7 +474,7 @@ theorem plane_three (P Q R : ℝ³) :
   exact ⟨h1, h2⟩
 
 /-- If a plane function vanishes on all six points, `V` is coplanar. -/
-theorem Six.plane_contra {V : Finset ℝ³} (hS : Six V) {a b c d e f : ℝ³}
+private theorem Six.plane_contra {V : Finset ℝ³} (hS : Six V) {a b c d e f : ℝ³}
     (hV : V = {a, b, c, d, e, f}) {N : ℝ³} (hN : N ≠ 0) {k : ℝ} (ha : ⟪N, a⟫ - k = 0)
     (hb : ⟪N, b⟫ - k = 0) (hc : ⟪N, c⟫ - k = 0) (hd : ⟪N, d⟫ - k = 0) (he : ⟪N, e⟫ - k = 0)
     (hf : ⟪N, f⟫ - k = 0) : False := by
@@ -657,7 +657,7 @@ def IsOPair (l m : ℝ³ → ℝ) (s t : ℝ³) : Prop :=
 
 /-- Perturbing a dependency `M` by `δ ν` (`ν < 0` where `M` vanishes): if `M`
 is positive at exactly two points, this is a 2+4 split. -/
-theorem exists_split_of_perturb {V : Finset ℝ³} {M ν : ℝ³ → ℝ} (hM : IsDepOn V M)
+private theorem exists_split_of_perturb {V : Finset ℝ³} {M ν : ℝ³ → ℝ} (hM : IsDepOn V M)
     (hν : IsDepOn V ν) (hνZ : ∀ t ∈ V, M t = 0 → ν t < 0)
     (h2 : (V.filter (fun t => 0 < M t)).card = 2) :
     ∃ D ∈ V, ∃ E ∈ V, D ≠ E ∧ ∃ μ : ℝ³ → ℝ, IsDepOn V μ ∧ 0 < μ D ∧ 0 < μ E ∧
@@ -799,7 +799,7 @@ theorem IsOPair.symm {l m : ℝ³ → ℝ} {s t : ℝ³} (h : IsOPair l m s t) :
   rw [galeD_anti, h2, neg_zero]
 
 /-- The Gale vector of an O-partner is a negative multiple. -/
-theorem IsOPair.coeff {V : Finset ℝ³} {l m : ℝ³ → ℝ} (hF : GaleFrame V l m) {s t : ℝ³}
+private theorem IsOPair.coeff {V : Finset ℝ³} {l m : ℝ³ → ℝ} (hF : GaleFrame V l m) {s t : ℝ³}
     (hs : s ∈ V) (h : IsOPair l m s t) : ∃ a, 0 < a ∧ l t = -a * l s ∧ m t = -a * m s := by
   obtain ⟨-, h2, h3⟩ := h
   have hn : 0 < l s * l s + m s * m s := by
@@ -814,18 +814,18 @@ theorem IsOPair.coeff {V : Finset ℝ³} {l m : ℝ³ → ℝ} (hF : GaleFrame V
     linear_combination l s * h2'
 
 /-- O-partners are unique. -/
-theorem partner_unique {V : Finset ℝ³} (hS : Six V) {l m : ℝ³ → ℝ} (hF : GaleFrame V l m)
+private theorem partner_unique {V : Finset ℝ³} (hS : Six V) {l m : ℝ³ → ℝ} (hF : GaleFrame V l m)
     {s t u : ℝ³} (hs : s ∈ V) (ht : t ∈ V) (hu : u ∈ V) (h1 : IsOPair l m s t)
     (h2 : IsOPair l m s u) : t = u := by
   by_contra htu
   exact hF.no_three_parallel hS hs ht hu h1.1 h2.1 htu h1.2.1 h2.2.1
 
-theorem galeD_pair {l m : ℝ³ → ℝ} {X X' : ℝ³} {a : ℝ} (hl : l X' = -a * l X)
+private theorem galeD_pair {l m : ℝ³ → ℝ} {X X' : ℝ³} {a : ℝ} (hl : l X' = -a * l X)
     (hm : m X' = -a * m X) (s : ℝ³) : galeD l m s X' = -a * galeD l m s X := by
   simp only [galeD, hl, hm]; ring
 
 /-- If every point has an O-partner, the six points split into three O-pairs. -/
-theorem exists_three_pairs {V : Finset ℝ³} (hS : Six V) {l m : ℝ³ → ℝ} (hF : GaleFrame V l m)
+private theorem exists_three_pairs {V : Finset ℝ³} (hS : Six V) {l m : ℝ³ → ℝ} (hF : GaleFrame V l m)
     (hall : ∀ i ∈ V, ∃ j ∈ V, IsOPair l m i j) :
     ∃ A A' B B' C C' : ℝ³, V = {A, A', B, B', C, C'} ∧ [A, A', B, B', C, C'].Nodup ∧
       IsOPair l m A A' ∧ IsOPair l m B B' ∧ IsOPair l m C C' := by
@@ -888,7 +888,7 @@ theorem exists_three_pairs {V : Finset ℝ³} (hS : Six V) {l m : ℝ³ → ℝ}
       ⟨hBB'ne, Ne.symm hCB, Ne.symm hC'B⟩, ⟨Ne.symm hCB', Ne.symm hC'B'⟩, hCC'.1⟩
 
 /-- A frustum pair `X' = O + r (X - O)` with the far point first. -/
-theorem pair_frustum {O X X' : ℝ³} {r : ℝ} (hr : 0 < r) (hr1 : r ≠ 1)
+private theorem pair_frustum {O X X' : ℝ³} {r : ℝ} (hr : 0 < r) (hr1 : r ≠ 1)
     (h : X' = O + r • (X - O)) : ∃ F N : ℝ³, ∃ α : ℝ, (∀ x, (x = X ∨ x = X') ↔ (x = F ∨ x = N)) ∧
       0 < α ∧ α < 1 ∧ N = O + α • (F - O) := by
   rcases lt_or_gt_of_ne hr1 with h1 | h1
@@ -897,7 +897,7 @@ theorem pair_frustum {O X X' : ℝ³} {r : ℝ} (hr : 0 < r) (hr1 : r ≠ 1)
     rw [h, add_sub_cancel_left, smul_smul, inv_mul_cancel₀ hr.ne', one_smul, add_sub_cancel]
 
 /-- A parallel pair `X' = X + s w` with the positive shift. -/
-theorem pair_parallel {X X' w : ℝ³} {s : ℝ} (hs : s ≠ 0) (h : X' = X + s • w) :
+private theorem pair_parallel {X X' w : ℝ³} {s : ℝ} (hs : s ≠ 0) (h : X' = X + s • w) :
     ∃ F N : ℝ³, ∃ σ : ℝ, (∀ x, (x = X ∨ x = X') ↔ (x = F ∨ x = N)) ∧ 0 < σ ∧
       N = F + σ • w := by
   rcases lt_or_gt_of_ne hs with h1 | h1
@@ -905,7 +905,7 @@ theorem pair_parallel {X X' w : ℝ³} {s : ℝ} (hs : s ≠ 0) (h : X' = X + s 
     rw [h, neg_smul, add_neg_cancel_right]
   · exact ⟨X, X', s, fun x => Iff.rfl, h1, h⟩
 
-theorem finset_of_pairs {A A' B B' C C' F₁ N₁ F₂ N₂ F₃ N₃ : ℝ³}
+private theorem finset_of_pairs {A A' B B' C C' F₁ N₁ F₂ N₂ F₃ N₃ : ℝ³}
     (h₁ : ∀ x, (x = A ∨ x = A') ↔ (x = F₁ ∨ x = N₁))
     (h₂ : ∀ x, (x = B ∨ x = B') ↔ (x = F₂ ∨ x = N₂))
     (h₃ : ∀ x, (x = C ∨ x = C') ↔ (x = F₃ ∨ x = N₃)) :
@@ -921,12 +921,12 @@ theorem finset_of_pairs {A A' B B' C C' F₁ N₁ F₂ N₂ F₃ N₃ : ℝ³}
         · rintro (h | h | h | h | h | h) <;> simp only [h, true_or, or_true]
 
 /-- Pair memberships and distinctness of the representatives. -/
-theorem pair_mem {A A' F N : ℝ³} (h : ∀ x, (x = A ∨ x = A') ↔ (x = F ∨ x = N)) :
+private theorem pair_mem {A A' F N : ℝ³} (h : ∀ x, (x = A ∨ x = A') ↔ (x = F ∨ x = N)) :
     (F = A ∨ F = A') ∧ (N = A ∨ N = A') :=
   ⟨(h F).mpr (Or.inl rfl), (h N).mpr (Or.inr rfl)⟩
 
 /-- **Parallel prisms**: lateral edges `A' - A = w`, `B' - B = s_B w`, `C' - C = s_C w`. -/
-theorem isRupert_parallel_of_shifts {V : Finset ℝ³} (hS : Six V) {A A' B B' C C' w : ℝ³}
+private theorem isRupert_parallel_of_shifts {V : Finset ℝ³} (hS : Six V) {A A' B B' C C' w : ℝ³}
     (hV : V = {A, A', B, B', C, C'}) (hnd : [A, A', B, B', C, C'].Nodup) {sB sC : ℝ}
     (hsB : sB ≠ 0) (hsC : sC ≠ 0) (hA' : A' = A + w) (hB' : B' = B + sB • w)
     (hC' : C' = C + sC • w) : IsRupert V := by
@@ -973,7 +973,7 @@ theorem isRupert_parallel_of_shifts {V : Finset ℝ³} (hS : Six V) {A A' B B' C
     rwa [one_smul, ← hA', ← hNB, ← hNC, ← hV'] at this
 
 /-- **Frustums**: three lateral lines through `O`, `X' = O + r_X (X - O)`. -/
-theorem isRupert_frustum_of_ratios {V : Finset ℝ³} (hS : Six V) {A A' B B' C C' O : ℝ³}
+private theorem isRupert_frustum_of_ratios {V : Finset ℝ³} (hS : Six V) {A A' B B' C C' O : ℝ³}
     (hV : V = {A, A', B, B', C, C'}) (hnd : [A, A', B, B', C, C'].Nodup) {rA rB rC : ℝ}
     (hrA : 0 < rA) (hrB : 0 < rB) (hrC : 0 < rC) (hrA1 : rA ≠ 1) (hrB1 : rB ≠ 1) (hrC1 : rC ≠ 1)
     (hA' : A' = O + rA • (A - O)) (hB' : B' = O + rB • (B - O)) (hC' : C' = O + rC • (C - O)) :
@@ -1024,7 +1024,7 @@ theorem isRupert_frustum_of_ratios {V : Finset ℝ³} (hS : Six V) {A A' B B' C 
   exact isRupert_frustum FA FB FC O hind α β γ ⟨hα, hα1⟩ ⟨hβ, hβ1⟩ ⟨hγ, hγ1⟩
 
 /-- Parallel lateral edges from one Gale dependency. -/
-theorem parallel_rel {X X' Y Y' : ℝ³} {LX LY : ℝ}
+private theorem parallel_rel {X X' Y Y' : ℝ³} {LX LY : ℝ}
     (hv : LX • (X - X') + LY • (Y - Y') = 0) (hLY : LY ≠ 0) :
     Y' = Y + (-(LX / LY)) • (X' - X) := by
   have e : LY * (LX / LY) = LX := mul_div_cancel₀ LX hLY
@@ -1034,7 +1034,7 @@ theorem parallel_rel {X X' Y Y' : ℝ³} {LX LY : ℝ}
   · exact absurd h hLY
   · exact sub_eq_zero.mp h
 
-theorem frustum_of_rel {O Y Y' : ℝ³} {y : ℝ} (h2 : (1 - y) • O = Y - y • Y') (hy : y ≠ 0) :
+private theorem frustum_of_rel {O Y Y' : ℝ³} {y : ℝ} (h2 : (1 - y) • O = Y - y • Y') (hy : y ≠ 0) :
     Y' = O + y⁻¹ • (Y - O) := by
   calc Y' = y⁻¹ • (y • Y') := by rw [smul_smul, inv_mul_cancel₀ hy, one_smul]
     _ = y⁻¹ • ((Y - O) + y • O) := by congr 1; linear_combination (norm := module) h2
@@ -1042,7 +1042,7 @@ theorem frustum_of_rel {O Y Y' : ℝ³} {y : ℝ} (h2 : (1 - y) • O = Y - y �
         rw [smul_add, smul_smul, inv_mul_cancel₀ hy, one_smul, add_comm]
 
 /-- Concurrent lateral lines from one Gale dependency. -/
-theorem frustum_rel {O X X' Y Y' : ℝ³} {x y LX LY : ℝ} (hO : (1 - x) • O = X - x • X')
+private theorem frustum_rel {O X X' Y Y' : ℝ³} {x y LX LY : ℝ} (hO : (1 - x) • O = X - x • X')
     (hs : LX * (1 - x) + LY * (1 - y) = 0) (hv : LX • (X - x • X') + LY • (Y - y • Y') = 0)
     (hLY : LY ≠ 0) (hy : y ≠ 0) : Y' = O + y⁻¹ • (Y - O) := by
   have h1 : (LY * (1 - y)) • O = LY • (Y - y • Y') := by
@@ -1053,7 +1053,7 @@ theorem frustum_rel {O X X' Y Y' : ℝ³} {x y LX LY : ℝ} (hO : (1 - x) • O 
   exact frustum_of_rel h2 hy
 
 /-- **Proposition 10.2** for named O-pairs. -/
-theorem isRupert_prism_of_pairs {V : Finset ℝ³} (hS : Six V) {l m : ℝ³ → ℝ}
+private theorem isRupert_prism_of_pairs {V : Finset ℝ³} (hS : Six V) {l m : ℝ³ → ℝ}
     (hF : GaleFrame V l m) {A A' B B' C C' : ℝ³} (hV : V = {A, A', B, B', C, C'})
     (hnd : [A, A', B, B', C, C'].Nodup) (hA : IsOPair l m A A') (hB : IsOPair l m B B')
     (hC : IsOPair l m C C') : IsRupert V := by

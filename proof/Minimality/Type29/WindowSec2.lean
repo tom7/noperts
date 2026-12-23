@@ -39,14 +39,14 @@ end
 section Lemmas
 open Minimality.H29.WindowScalar
 
-lemma P_eq (θ z : ℝ) : P θ z = 1 - θ + θ * z := by unfold P U; ring
-lemma S_eq (k θ z : ℝ) : S k θ z = 1 + k * θ * z := by unfold S l; ring
+private lemma P_eq (θ z : ℝ) : P θ z = 1 - θ + θ * z := by unfold P U; ring
+private lemma S_eq (k θ z : ℝ) : S k θ z = 1 + k * θ * z := by unfold S l; ring
 lemma n_eq (k : ℝ) : n k = 1 - k := rfl
-lemma U_eq (θ : ℝ) : U θ = 1 - θ := rfl
+private lemma U_eq (θ : ℝ) : U θ = 1 - θ := rfl
 
 set_option maxHeartbeats 800000 in
 /-- Variant of `core_alg` giving the `Y`-entry and the `P`-entry of (6). -/
-lemma core2 (n k θ z U P S Y G T : ℝ) (hk : 0 < k) (hθ : 0 < θ) (hz : 0 < z)
+private lemma core2 (n k θ z U P S Y G T : ℝ) (hk : 0 < k) (hθ : 0 < θ) (hz : 0 < z)
     (hn : 0 < n) (hU : 0 < U) (hP : 0 < P) (hS : 1 ≤ S) (hz1 : z < 1)
     (hY : 0 < Y) (hT : 0 < T) (hG : 0 < G)
     (hGb : G ≤ k * θ * (U * S - n * P))
@@ -115,7 +115,7 @@ lemma core2 (n k θ z U P S Y G T : ℝ) (hk : 0 < k) (hθ : 0 < θ) (hz : 0 < z
   refine ⟨by linarith only [h5', h5, e1, e2], ?_⟩
   linarith only [ha]
 
-lemma Fx_mul {k θ z : ℝ} (hθ1 : θ < 13 / 20) (hk0 : 0 < k) (hθ0 : 2 / 5 < θ)
+private lemma Fx_mul {k θ z : ℝ} (hθ1 : θ < 13 / 20) (hk0 : 0 < k) (hθ0 : 2 / 5 < θ)
     (hz0 : 0 ≤ z) :
     Fx k θ z * (U θ * S k θ z ^ 2) = U θ * S k θ z ^ 2
       - k * θ * P θ z * (U θ * S k θ z) + n k * k * θ * P θ z := by
@@ -123,14 +123,14 @@ lemma Fx_mul {k θ z : ℝ} (hθ1 : θ < 13 / 20) (hk0 : 0 < k) (hθ0 : 2 / 5 < 
   have hS : 0 < S k θ z := by rw [S_eq]; positivity
   unfold Fx; field_simp
 
-lemma P_le_one {θ z : ℝ} (hθ0 : 0 ≤ θ) (hz1 : z ≤ 1) : P θ z ≤ 1 := by
+private lemma P_le_one {θ z : ℝ} (hθ0 : 0 ≤ θ) (hz1 : z ≤ 1) : P θ z ≤ 1 := by
   rw [P_eq]; nlinarith [mul_nonneg hθ0 (sub_nonneg.2 hz1)]
 
-lemma P_pos {θ z : ℝ} (hθ1 : θ < 13 / 20) (hz0 : 0 ≤ z) (hθ0 : 0 ≤ θ) : 0 < P θ z := by
+private lemma P_pos {θ z : ℝ} (hθ1 : θ < 13 / 20) (hz0 : 0 ≤ z) (hθ0 : 0 ≤ θ) : 0 < P θ z := by
   rw [P_eq]; nlinarith [mul_nonneg hθ0 hz0]
 
 /-- (6) in division-free form: the three entries. -/
-lemma wall_ext {k θ z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ0 : 2 / 5 < θ)
+private lemma wall_ext {k θ z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ0 : 2 / 5 < θ)
     (hθ1 : θ < 13 / 20) (hz0 : 1 / 10 ≤ z) (hz1 : z < 1)
     (hG : 0 < G k θ z)
     (h1 : n k * (1 / T k θ z - S k θ z)
@@ -178,7 +178,7 @@ lemma wall_ext {k θ z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ0 : 2 / 5 < θ)
         hz0]
     exact le_of_mul_le_mul_right a3 hS2
 
-lemma Fx_ge {k θ z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ0 : 2 / 5 < θ) (hθ1 : θ < 13 / 20)
+private lemma Fx_ge {k θ z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ0 : 2 / 5 < θ) (hθ1 : θ < 13 / 20)
     (hz0 : 0 ≤ z) (hz1 : z ≤ 1) : 3 / 5 ≤ Fx k θ z := by
   have hU := U_pos hθ1
   have hn := n_pos hk1
@@ -194,7 +194,7 @@ lemma Fx_ge {k θ z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ0 : 2 / 5 < θ) (hθ1
     nlinarith only [mul_le_mul_of_nonneg_left e1 e3, hk0, hk1, e2, e1, e3]
   unfold Fx; linarith
 
-lemma Fx_eq {k θ z : ℝ} (hk0 : 0 < k) (hθ0 : 2 / 5 < θ) (hθ1 : θ < 13 / 20) (hz0 : 0 ≤ z) :
+private lemma Fx_eq {k θ z : ℝ} (hk0 : 0 < k) (hθ0 : 2 / 5 < θ) (hθ1 : θ < 13 / 20) (hz0 : 0 ≤ z) :
     θ * Fx k θ z = θ - k * (θ ^ 2 * (1 - θ + θ * z) / (1 + k * θ * z))
       + (1 - k) * k * ((θ / (1 + k * θ * z)) ^ 2 * ((1 - θ + θ * z) / (1 - θ))) := by
   have hU : 1 - θ ≠ 0 := by linarith
@@ -203,7 +203,7 @@ lemma Fx_eq {k θ z : ℝ} (hk0 : 0 < k) (hθ0 : 2 / 5 < θ) (hθ1 : θ < 13 / 2
     exact this.ne'
   unfold Fx; rw [P_eq, S_eq, n_eq, U_eq]; field_simp
 
-lemma ineqQ {k θ₁ θ₂ z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ₁ : 2 / 5 < θ₁) (h12 : θ₁ ≤ θ₂)
+private lemma ineqQ {k θ₁ θ₂ z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ₁ : 2 / 5 < θ₁) (h12 : θ₁ ≤ θ₂)
     (hθ₂ : θ₂ < 13 / 20) (hz0 : 0 ≤ z) (hz1 : z ≤ 1) :
     k * ((1 - θ₁ + θ₁ * z) * (θ₁ + θ₂ + k * z * θ₁ * θ₂))
       ≤ (1 + k * θ₁ * z) * (1 + k * θ₂ * z) := by
@@ -230,7 +230,7 @@ lemma ineqQ {k θ₁ θ₂ z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ₁ : 2 / 5 
     gcongr
   nlinarith only [hk0, hk1, hA, hB]
 
-lemma H_mono {k θ₁ θ₂ z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ₁ : 2 / 5 < θ₁) (h12 : θ₁ ≤ θ₂)
+private lemma H_mono {k θ₁ θ₂ z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ₁ : 2 / 5 < θ₁) (h12 : θ₁ ≤ θ₂)
     (hθ₂ : θ₂ < 13 / 20) (hz0 : 0 ≤ z) (hz1 : z ≤ 1) :
     θ₁ * Fx k θ₁ z ≤ θ₂ * Fx k θ₂ z := by
   have hθ₂0 : 2 / 5 < θ₂ := by linarith
@@ -274,7 +274,7 @@ lemma H_mono {k θ₁ θ₂ z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ₁ : 2 / 5
   have hnk : 0 ≤ (1 - k) * k := mul_nonneg (by linarith) hk0.le
   linarith only [mul_le_mul_of_nonneg_left t2 hnk, t1, t2, hnk]
 
-lemma UF_eq {k θ z : ℝ} (hk0 : 0 < k) (hθ0 : 2 / 5 < θ) (hθ1 : θ < 13 / 20) (hz0 : 0 ≤ z) :
+private lemma UF_eq {k θ z : ℝ} (hk0 : 0 < k) (hθ0 : 2 / 5 < θ) (hθ1 : θ < 13 / 20) (hz0 : 0 ≤ z) :
     (1 - θ) * Fx k θ z = (1 - θ + θ * z) * Wr k θ z := by
   have hU : 1 - θ ≠ 0 := by linarith
   have hP : 1 - θ + θ * z ≠ 0 := by
@@ -284,7 +284,7 @@ lemma UF_eq {k θ z : ℝ} (hk0 : 0 < k) (hθ0 : 2 / 5 < θ) (hθ1 : θ < 13 / 2
     exact this.ne'
   unfold Fx Wr; rw [P_eq, S_eq, n_eq, U_eq]; field_simp; try ring
 
-lemma W_step {k θ₁ θ₂ z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ₁ : 2 / 5 < θ₁) (h12 : θ₁ ≤ θ₂)
+private lemma W_step {k θ₁ θ₂ z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ₁ : 2 / 5 < θ₁) (h12 : θ₁ ≤ θ₂)
     (hθ₂ : θ₂ < 13 / 20) (hz0 : 0 ≤ z) (hz1 : z ≤ 1) :
     Wr k θ₂ z ≤ Wr k θ₁ z
       + (θ₂ - θ₁) * (7 / 10 - z / ((1 - θ₁ + θ₁ * z) * (1 - θ₂ + θ₂ * z))) := by
@@ -348,7 +348,7 @@ lemma W_step {k θ₁ θ₂ z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ₁ : 2 / 5
   rw [hd2] at e
   nlinarith only [mul_le_mul_of_nonneg_left f3 hΔ, e, f1, f2, f3, hΔ]
 
-lemma W_anti {k θ₁ θ₂ z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ₁ : 2 / 5 < θ₁) (h12 : θ₁ ≤ θ₂)
+private lemma W_anti {k θ₁ θ₂ z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ₁ : 2 / 5 < θ₁) (h12 : θ₁ ≤ θ₂)
     (hθ₂ : θ₂ < 13 / 20) (hz0 : 16 / 25 ≤ z) (hz1 : z ≤ 1) :
     Wr k θ₂ z ≤ Wr k θ₁ z := by
   have hw := W_step hk0 hk1 hθ₁ h12 hθ₂ (by linarith) hz1
@@ -366,7 +366,7 @@ lemma W_anti {k θ₁ θ₂ z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ₁ : 2 / 5
     nlinarith only [hk0, hz0, this, hk1, hz1]
   nlinarith only [mul_nonneg (sub_nonneg.2 h12) (sub_nonneg.2 h7), hw, h12, h7]
 
-lemma V_mono {k θ₁ θ₂ z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ₁ : 2 / 5 < θ₁) (h12 : θ₁ ≤ θ₂)
+private lemma V_mono {k θ₁ θ₂ z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ₁ : 2 / 5 < θ₁) (h12 : θ₁ ≤ θ₂)
     (hθ₂ : θ₂ < 13 / 20) (hz0 : 1 / 10 ≤ z) (hz1 : z ≤ 1) :
     (1 - θ₂) * Fx k θ₂ z ≤ (1 - θ₁) * Fx k θ₁ z := by
   have hθ₂0 : 2 / 5 < θ₂ := by linarith
@@ -416,9 +416,9 @@ lemma V_mono {k θ₁ θ₂ z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ₁ : 2 / 5
     mul_le_mul_of_nonneg_left (by linarith) hΔ
   nlinarith only [h1, h2, h5]
 
-lemma mon_nn (s d : ℝ) (hs : 0 ≤ s) (hd : 0 ≤ d) (a b : ℕ) : 0 ≤ s ^ a * d ^ b := by positivity
+private lemma mon_nn (s d : ℝ) (hs : 0 ≤ s) (hd : 0 ≤ d) (a b : ℕ) : 0 ≤ s ^ a * d ^ b := by positivity
 
-lemma mon_up (s d S h : ℝ) (hs : 0 ≤ s) (hd : 0 ≤ d) (hsS : s ≤ S) (hdh : d ≤ h) (a b : ℕ) :
+private lemma mon_up (s d S h : ℝ) (hs : 0 ≤ s) (hd : 0 ≤ d) (hsS : s ≤ S) (hdh : d ≤ h) (a b : ℕ) :
     s ^ (a + 1) * d ^ b ≤ S ^ a * h ^ b * s := by
   have h1 : s ^ a ≤ S ^ a := pow_le_pow_left₀ hs hsS a
   have h2 : d ^ b ≤ h ^ b := pow_le_pow_left₀ hd hdh b
@@ -428,13 +428,13 @@ lemma mon_up (s d S h : ℝ) (hs : 0 ≤ s) (hd : 0 ≤ d) (hsS : s ≤ S) (hdh 
         mul_le_mul_of_nonneg_left (mul_le_mul h1 h2 (by positivity) (by positivity)) hs
     _ = S ^ a * h ^ b * s := by ring
 
-lemma mon_up0 (d h : ℝ) (hd : 0 ≤ d) (hdh : d ≤ h) (b : ℕ) : d ^ (b + 1) ≤ h ^ b * d := by
+private lemma mon_up0 (d h : ℝ) (hd : 0 ≤ d) (hdh : d ≤ h) (b : ℕ) : d ^ (b + 1) ≤ h ^ b * d := by
   have h2 : d ^ b ≤ h ^ b := pow_le_pow_left₀ hd hdh b
   calc d ^ (b + 1) = d * d ^ b := by ring
     _ ≤ d * h ^ b := mul_le_mul_of_nonneg_left h2 hd
     _ = h ^ b * d := by ring
 
-lemma piece1_0 (n z : ℝ) (hz : (1/10) ≤ z) (hzh : z ≤ (1/5))
+private lemma piece1_0 (n z : ℝ) (hz : (1/10) ≤ z) (hzh : z ≤ (1/5))
     (hn : 44/100*z ≤ n) (hn1 : n ≤ 38 / 100) : 0 < Pn n z := by
   obtain ⟨d, hd, rfl⟩ : ∃ d, 0 ≤ d ∧ z = (1/10) + d := ⟨z - (1/10), by linarith, by ring⟩
   obtain ⟨s, hs, rfl⟩ : ∃ s, 0 ≤ s ∧ n = 44/100*((1/10) + d) + s :=
@@ -443,11 +443,11 @@ lemma piece1_0 (n z : ℝ) (hz : (1/10) ≤ z) (hzh : z ≤ (1/5))
   have hsS : s ≤ (42/125) := by nlinarith only [hd, hn1]
   unfold Pn
   linarith [mon_up0 d (1/10) hd hdh 1, mon_nn s d hs hd 1 1, mon_up0 d (1/10) hd hdh 2, mon_up s d (42/125) (1/10) hs hd hsS hdh 0 2, mon_nn s d hs hd 0 4, mon_up s d (42/125) (1/10) hs hd hsS hdh 0 3, mon_up s d (42/125) (1/10) hs hd hsS hdh 1 0, mon_up s d (42/125) (1/10) hs hd hsS hdh 1 1, mon_up s d (42/125) (1/10) hs hd hsS hdh 1 2, mon_nn s d hs hd 0 5, mon_nn s d hs hd 1 4, mon_nn s d hs hd 2 3, mon_up0 d (1/10) hd hdh 5, mon_nn s d hs hd 1 5, mon_nn s d hs hd 2 4, mon_nn s d hs hd 3 0, mon_nn s d hs hd 3 1, mon_nn s d hs hd 3 2, mon_up s d (42/125) (1/10) hs hd hsS hdh 2 3, mon_up0 d (1/10) hd hdh 6, mon_up s d (42/125) (1/10) hs hd hsS hdh 0 6, mon_up s d (42/125) (1/10) hs hd hsS hdh 1 5, mon_up s d (42/125) (1/10) hs hd hsS hdh 2 4, mon_up0 d (1/10) hd hdh 7, mon_up s d (42/125) (1/10) hs hd hsS hdh 0 7, mon_up s d (42/125) (1/10) hs hd hsS hdh 1 6, mon_up s d (42/125) (1/10) hs hd hsS hdh 2 5, mon_up s d (42/125) (1/10) hs hd hsS hdh 3 0, mon_up s d (42/125) (1/10) hs hd hsS hdh 3 1, mon_up s d (42/125) (1/10) hs hd hsS hdh 3 2, mon_up s d (42/125) (1/10) hs hd hsS hdh 3 3, mon_nn s d hs hd 4 4, mon_nn s d hs hd 0 9, mon_nn s d hs hd 1 8, mon_nn s d hs hd 2 7, mon_nn s d hs hd 3 6, mon_nn s d hs hd 4 5, mon_nn s d hs hd 0 10, mon_nn s d hs hd 1 9, mon_nn s d hs hd 2 8, mon_nn s d hs hd 3 7, mon_nn s d hs hd 4 6, mon_nn s d hs hd 5 0, mon_nn s d hs hd 5 1, mon_nn s d hs hd 5 2, mon_nn s d hs hd 5 3, mon_nn s d hs hd 5 4, mon_up s d (42/125) (1/10) hs hd hsS hdh 4 5, mon_up0 d (1/10) hd hdh 10, mon_up s d (42/125) (1/10) hs hd hsS hdh 0 10, mon_up s d (42/125) (1/10) hs hd hsS hdh 1 9, mon_up s d (42/125) (1/10) hs hd hsS hdh 2 8, mon_up s d (42/125) (1/10) hs hd hsS hdh 3 7, mon_up s d (42/125) (1/10) hs hd hsS hdh 4 6, mon_up s d (42/125) (1/10) hs hd hsS hdh 5 0, mon_up s d (42/125) (1/10) hs hd hsS hdh 5 1, mon_up s d (42/125) (1/10) hs hd hsS hdh 5 2, mon_up s d (42/125) (1/10) hs hd hsS hdh 5 3, mon_up s d (42/125) (1/10) hs hd hsS hdh 5 4, mon_up s d (42/125) (1/10) hs hd hsS hdh 5 5]
-lemma num1 (n z : ℝ) (hz0 : (1/10) ≤ z) (hz1 : z ≤ (1/5))
+private lemma num1 (n z : ℝ) (hz0 : (1/10) ≤ z) (hz1 : z ≤ (1/5))
     (hn : 44/100*z ≤ n) (hn1 : n ≤ 38 / 100) : 0 < Pn n z := by
   exact piece1_0 n z (by linarith) hz1 hn hn1
 
-lemma piece2_0 (n z : ℝ) (hz : (1/5) ≤ z) (hzh : z ≤ (1/2))
+private lemma piece2_0 (n z : ℝ) (hz : (1/5) ≤ z) (hzh : z ≤ (1/2))
     (hn : 46/100*z ≤ n) (hn1 : n ≤ 38 / 100) : 0 < Pn n z := by
   obtain ⟨d, hd, rfl⟩ : ∃ d, 0 ≤ d ∧ z = (1/5) + d := ⟨z - (1/5), by linarith, by ring⟩
   obtain ⟨s, hs, rfl⟩ : ∃ s, 0 ≤ s ∧ n = 46/100*((1/5) + d) + s :=
@@ -456,11 +456,11 @@ lemma piece2_0 (n z : ℝ) (hz : (1/5) ≤ z) (hzh : z ≤ (1/2))
   have hsS : s ≤ (36/125) := by nlinarith only [hd, hn1]
   unfold Pn
   linarith [mon_up0 d (3/10) hd hdh 1, mon_up s d (36/125) (3/10) hs hd hsS hdh 0 1, mon_up0 d (3/10) hd hdh 2, mon_up s d (36/125) (3/10) hs hd hsS hdh 0 2, mon_nn s d hs hd 0 4, mon_nn s d hs hd 1 3, mon_up s d (36/125) (3/10) hs hd hsS hdh 1 0, mon_up s d (36/125) (3/10) hs hd hsS hdh 1 1, mon_nn s d hs hd 2 2, mon_nn s d hs hd 0 5, mon_nn s d hs hd 1 4, mon_nn s d hs hd 2 3, mon_up0 d (3/10) hd hdh 5, mon_up s d (36/125) (3/10) hs hd hsS hdh 0 5, mon_up s d (36/125) (3/10) hs hd hsS hdh 1 4, mon_nn s d hs hd 3 0, mon_nn s d hs hd 3 1, mon_nn s d hs hd 3 2, mon_up s d (36/125) (3/10) hs hd hsS hdh 2 3, mon_up0 d (3/10) hd hdh 6, mon_up s d (36/125) (3/10) hs hd hsS hdh 0 6, mon_up s d (36/125) (3/10) hs hd hsS hdh 1 5, mon_up s d (36/125) (3/10) hs hd hsS hdh 2 4, mon_nn s d hs hd 0 8, mon_nn s d hs hd 1 7, mon_nn s d hs hd 2 6, mon_nn s d hs hd 3 5, mon_up s d (36/125) (3/10) hs hd hsS hdh 3 0, mon_up s d (36/125) (3/10) hs hd hsS hdh 3 1, mon_up s d (36/125) (3/10) hs hd hsS hdh 3 2, mon_up s d (36/125) (3/10) hs hd hsS hdh 3 3, mon_nn s d hs hd 4 4, mon_nn s d hs hd 0 9, mon_nn s d hs hd 1 8, mon_nn s d hs hd 2 7, mon_nn s d hs hd 3 6, mon_nn s d hs hd 4 5, mon_up0 d (3/10) hd hdh 9, mon_up s d (36/125) (3/10) hs hd hsS hdh 0 9, mon_up s d (36/125) (3/10) hs hd hsS hdh 1 8, mon_up s d (36/125) (3/10) hs hd hsS hdh 2 7, mon_up s d (36/125) (3/10) hs hd hsS hdh 3 6, mon_nn s d hs hd 5 0, mon_nn s d hs hd 5 1, mon_nn s d hs hd 5 2, mon_nn s d hs hd 5 3, mon_nn s d hs hd 5 4, mon_up s d (36/125) (3/10) hs hd hsS hdh 4 5, mon_up0 d (3/10) hd hdh 10, mon_up s d (36/125) (3/10) hs hd hsS hdh 0 10, mon_up s d (36/125) (3/10) hs hd hsS hdh 1 9, mon_up s d (36/125) (3/10) hs hd hsS hdh 2 8, mon_up s d (36/125) (3/10) hs hd hsS hdh 3 7, mon_up s d (36/125) (3/10) hs hd hsS hdh 4 6, mon_up s d (36/125) (3/10) hs hd hsS hdh 5 0, mon_up s d (36/125) (3/10) hs hd hsS hdh 5 1, mon_up s d (36/125) (3/10) hs hd hsS hdh 5 2, mon_up s d (36/125) (3/10) hs hd hsS hdh 5 3, mon_up s d (36/125) (3/10) hs hd hsS hdh 5 4, mon_up s d (36/125) (3/10) hs hd hsS hdh 5 5]
-lemma num2 (n z : ℝ) (hz0 : (1/5) ≤ z) (hz1 : z ≤ (1/2))
+private lemma num2 (n z : ℝ) (hz0 : (1/5) ≤ z) (hz1 : z ≤ (1/2))
     (hn : 46/100*z ≤ n) (hn1 : n ≤ 38 / 100) : 0 < Pn n z := by
   exact piece2_0 n z (by linarith) hz1 hn hn1
 
-lemma piece3_0 (n z : ℝ) (hz : (1/2) ≤ z) (hzh : z ≤ (16/25))
+private lemma piece3_0 (n z : ℝ) (hz : (1/2) ≤ z) (hzh : z ≤ (16/25))
     (hn : (252/1000+4/10*z)*z ≤ n) (hn1 : n ≤ 38 / 100) : 0 < Pn n z := by
   obtain ⟨d, hd, rfl⟩ : ∃ d, 0 ≤ d ∧ z = (1/2) + d := ⟨z - (1/2), by linarith, by ring⟩
   obtain ⟨s, hs, rfl⟩ : ∃ s, 0 ≤ s ∧ n = (252/1000+4/10*((1/2) + d))*((1/2) + d) + s :=
@@ -469,11 +469,11 @@ lemma piece3_0 (n z : ℝ) (hz : (1/2) ≤ z) (hzh : z ≤ (16/25))
   have hsS : s ≤ (77/500) := by nlinarith only [hd, hn1]
   unfold Pn
   linarith [mon_up0 d (7/50) hd hdh 1, mon_up0 d (7/50) hd hdh 2, mon_up s d (77/500) (7/50) hs hd hsS hdh 0 1, mon_nn s d hs hd 0 4, mon_up s d (77/500) (7/50) hs hd hsS hdh 0 2, mon_nn s d hs hd 0 5, mon_nn s d hs hd 1 3, mon_nn s d hs hd 0 6, mon_nn s d hs hd 1 4, mon_up s d (77/500) (7/50) hs hd hsS hdh 1 0, mon_up s d (77/500) (7/50) hs hd hsS hdh 1 1, mon_nn s d hs hd 2 2, mon_up0 d (7/50) hd hdh 6, mon_up s d (77/500) (7/50) hs hd hsS hdh 0 5, mon_nn s d hs hd 2 3, mon_up0 d (7/50) hd hdh 7, mon_up s d (77/500) (7/50) hs hd hsS hdh 0 6, mon_up s d (77/500) (7/50) hs hd hsS hdh 1 4, mon_nn s d hs hd 0 9, mon_up s d (77/500) (7/50) hs hd hsS hdh 0 7, mon_up s d (77/500) (7/50) hs hd hsS hdh 1 5, mon_nn s d hs hd 3 0, mon_nn s d hs hd 3 1, mon_up s d (77/500) (7/50) hs hd hsS hdh 2 2, mon_up s d (77/500) (7/50) hs hd hsS hdh 2 3, mon_nn s d hs hd 0 10, mon_nn s d hs hd 1 8, mon_nn s d hs hd 2 6, mon_up s d (77/500) (7/50) hs hd hsS hdh 2 4, mon_nn s d hs hd 0 11, mon_nn s d hs hd 1 9, mon_nn s d hs hd 2 7, mon_nn s d hs hd 3 5, mon_up0 d (7/50) hd hdh 11, mon_nn s d hs hd 1 10, mon_nn s d hs hd 2 8, mon_nn s d hs hd 3 6, mon_up s d (77/500) (7/50) hs hd hsS hdh 3 0, mon_up s d (77/500) (7/50) hs hd hsS hdh 3 1, mon_up s d (77/500) (7/50) hs hd hsS hdh 3 2, mon_nn s d hs hd 4 3, mon_nn s d hs hd 4 4, mon_up0 d (7/50) hd hdh 12, mon_up s d (77/500) (7/50) hs hd hsS hdh 0 11, mon_up s d (77/500) (7/50) hs hd hsS hdh 1 9, mon_nn s d hs hd 3 7, mon_nn s d hs hd 4 5, mon_up0 d (7/50) hd hdh 13, mon_up s d (77/500) (7/50) hs hd hsS hdh 0 12, mon_up s d (77/500) (7/50) hs hd hsS hdh 1 10, mon_up s d (77/500) (7/50) hs hd hsS hdh 2 8, mon_up s d (77/500) (7/50) hs hd hsS hdh 3 6, mon_up0 d (7/50) hd hdh 14, mon_up s d (77/500) (7/50) hs hd hsS hdh 0 13, mon_up s d (77/500) (7/50) hs hd hsS hdh 1 11, mon_up s d (77/500) (7/50) hs hd hsS hdh 2 9, mon_up s d (77/500) (7/50) hs hd hsS hdh 3 7, mon_nn s d hs hd 5 0, mon_nn s d hs hd 5 1, mon_nn s d hs hd 5 2, mon_nn s d hs hd 5 3, mon_up s d (77/500) (7/50) hs hd hsS hdh 4 4, mon_up s d (77/500) (7/50) hs hd hsS hdh 4 5, mon_up0 d (7/50) hd hdh 15, mon_up s d (77/500) (7/50) hs hd hsS hdh 0 14, mon_up s d (77/500) (7/50) hs hd hsS hdh 1 12, mon_up s d (77/500) (7/50) hs hd hsS hdh 2 10, mon_up s d (77/500) (7/50) hs hd hsS hdh 3 8, mon_up s d (77/500) (7/50) hs hd hsS hdh 4 6, mon_up0 d (7/50) hd hdh 16, mon_up s d (77/500) (7/50) hs hd hsS hdh 0 15, mon_up s d (77/500) (7/50) hs hd hsS hdh 1 13, mon_up s d (77/500) (7/50) hs hd hsS hdh 2 11, mon_up s d (77/500) (7/50) hs hd hsS hdh 3 9, mon_up s d (77/500) (7/50) hs hd hsS hdh 4 7, mon_up s d (77/500) (7/50) hs hd hsS hdh 5 0, mon_up s d (77/500) (7/50) hs hd hsS hdh 5 1, mon_up s d (77/500) (7/50) hs hd hsS hdh 5 2, mon_up s d (77/500) (7/50) hs hd hsS hdh 5 3, mon_up s d (77/500) (7/50) hs hd hsS hdh 5 4, mon_up s d (77/500) (7/50) hs hd hsS hdh 5 5]
-lemma num3 (n z : ℝ) (hz0 : (1/2) ≤ z) (hz1 : z ≤ (16/25))
+private lemma num3 (n z : ℝ) (hz0 : (1/2) ≤ z) (hz1 : z ≤ (16/25))
     (hn : (252/1000+4/10*z)*z ≤ n) (hn1 : n ≤ 38 / 100) : 0 < Pn n z := by
   exact piece3_0 n z (by linarith) hz1 hn hn1
 
-lemma piece4_0 (n z : ℝ) (hz : (4/5) ≤ z) (hzh : z ≤ (87/100))
+private lemma piece4_0 (n z : ℝ) (hz : (4/5) ≤ z) (hzh : z ≤ (87/100))
     (hn : 508/1000*z^2 ≤ n) (hn1 : n ≤ 38 / 100) : 0 < Pn4 n z := by
   obtain ⟨d, hd, rfl⟩ : ∃ d, 0 ≤ d ∧ z = (4/5) + d := ⟨z - (4/5), by linarith, by ring⟩
   obtain ⟨s, hs, rfl⟩ : ∃ s, 0 ≤ s ∧ n = 508/1000*((4/5) + d)^2 + s :=
@@ -482,14 +482,14 @@ lemma piece4_0 (n z : ℝ) (hz : (4/5) ≤ z) (hzh : z ≤ (87/100))
   have hsS : s ≤ (343/6250) := by nlinarith only [hd, hn1]
   unfold Pn4
   linarith [mon_nn s d hs hd 0 2, mon_nn s d hs hd 0 3, mon_nn s d hs hd 0 4, mon_nn s d hs hd 1 1, mon_nn s d hs hd 1 2, mon_nn s d hs hd 0 5, mon_up s d (343/6250) (7/100) hs hd hsS hdh 0 3, mon_nn s d hs hd 0 6, mon_up s d (343/6250) (7/100) hs hd hsS hdh 0 4, mon_nn s d hs hd 0 7, mon_nn s d hs hd 1 5, mon_nn s d hs hd 0 8, mon_nn s d hs hd 1 6, mon_up s d (343/6250) (7/100) hs hd hsS hdh 1 0, mon_up s d (343/6250) (7/100) hs hd hsS hdh 1 1, mon_up s d (343/6250) (7/100) hs hd hsS hdh 1 2, mon_nn s d hs hd 2 3, mon_nn s d hs hd 2 4, mon_nn s d hs hd 0 9, mon_nn s d hs hd 1 7, mon_nn s d hs hd 2 5, mon_nn s d hs hd 0 10, mon_nn s d hs hd 1 8, mon_nn s d hs hd 2 6, mon_nn s d hs hd 0 11, mon_nn s d hs hd 1 9, mon_nn s d hs hd 2 7, mon_nn s d hs hd 3 0, mon_nn s d hs hd 3 1, mon_nn s d hs hd 3 2, mon_nn s d hs hd 3 3, mon_nn s d hs hd 3 4, mon_nn s d hs hd 3 5]
-lemma num4 (n z : ℝ) (hz0 : (4/5) ≤ z) (hz1 : z ≤ (87/100))
+private lemma num4 (n z : ℝ) (hz0 : (4/5) ≤ z) (hz1 : z ≤ (87/100))
     (hn : 508/1000*z^2 ≤ n) (hn1 : n ≤ 38 / 100) : 0 < Pn4 n z := by
   exact piece4_0 n z (by linarith) hz1 hn hn1
 
 
-lemma n_one_sub (N : ℝ) : n (1 - N) = N := by unfold n; ring
+private lemma n_one_sub (N : ℝ) : n (1 - N) = N := by unfold n; ring
 
-lemma red_theta0 {k θ z : ℝ} (hk62 : 62 / 100 ≤ k) (hk1 : k < 1) (hθ0 : 2 / 5 < θ)
+private lemma red_theta0 {k θ z : ℝ} (hk62 : 62 / 100 ≤ k) (hk1 : k < 1) (hθ0 : 2 / 5 < θ)
     (hθ1 : θ < 13 / 20) (hz0 : 1 / 10 ≤ z) (hz1 : z < 1)
     (E1 : n k ≤ z * θ * Fx k θ z)
     (E2 : n k * (1 - n k * z) ≤ z * U θ * Fx k θ z) :
@@ -527,7 +527,7 @@ lemma red_theta0 {k θ z : ℝ} (hk62 : 62 / 100 ≤ k) (hk1 : k < 1) (hθ0 : 2 
       linarith [h3]
     exact le_of_mul_le_mul_left h4 hB
 
-lemma F0_eval {N z : ℝ} (hB : 0 < 1 - N * z) (hC : 0 < 2 - N * z)
+private lemma F0_eval {N z : ℝ} (hB : 0 < 1 - N * z) (hC : 0 < 2 - N * z)
     (hI : 0 < 2 + z - 2 * N * z) :
     1 / (2 - N * z) * Fx (1 - N) (1 / (2 - N * z)) z
       = ((2 - N * z) * (1 - N * z) * (2 + z - 2 * N * z) ^ 2
@@ -547,7 +547,7 @@ lemma F0_eval {N z : ℝ} (hB : 0 < 1 - N * z) (hC : 0 < 2 - N * z)
   rw [hP, hS, hU, n_one_sub]
   first | (field_simp; ring) | field_simp
 
-lemma pn_of_theta0 {N z : ℝ} (hN0 : 0 < N) (hN1 : N ≤ 38 / 100) (hz0 : 1 / 10 ≤ z)
+private lemma pn_of_theta0 {N z : ℝ} (hN0 : 0 < N) (hN1 : N ≤ 38 / 100) (hz0 : 1 / 10 ≤ z)
     (hz1 : z < 1)
     (h : N ≤ z * (1 / (2 - N * z) * Fx (1 - N) (1 / (2 - N * z)) z)) : Pn N z ≤ 0 := by
   have hnz : N * z < 38 / 100 := by nlinarith only [hN1, hN0, hz1]
@@ -558,7 +558,7 @@ lemma pn_of_theta0 {N z : ℝ} (hN0 : 0 < N) (hN1 : N ≤ 38 / 100) (hz0 : 1 / 1
   unfold Pn
   linarith only [h]
 
-lemma red_theta1 {k θ z θ₁ : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ0 : 2 / 5 < θ)
+private lemma red_theta1 {k θ z θ₁ : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ0 : 2 / 5 < θ)
     (hθ1 : θ < 13 / 20) (hz0 : 16 / 25 ≤ z) (hz1 : z < 1) (hθ₁0 : 2 / 5 < θ₁)
     (hθ₁1 : θ₁ < 13 / 20) (hfix : 1 - θ₁ = θ₁ * (1 - θ₁ + θ₁ * z))
     (E1 : n k ≤ z * θ * Fx k θ z) (E3 : n k * P θ z ≤ z * U θ * Fx k θ z) :
@@ -590,7 +590,7 @@ lemma red_theta1 {k θ z θ₁ : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ0 : 2 / 5 
       _ ≤ z * Wr k θ₁ z := mul_le_mul_of_nonneg_left hW hz
       _ = z * (θ₁ * Fx k θ₁ z) := by rw [hW1]
 
-lemma pn4_of_theta1 {N t : ℝ} (ht0 : 4 / 5 ≤ t) (ht1 : t < 1) (hN0 : 0 < N)
+private lemma pn4_of_theta1 {N t : ℝ} (ht0 : 4 / 5 ≤ t) (ht1 : t < 1) (hN0 : 0 < N)
     (hN1 : N ≤ 38 / 100)
     (h : N ≤ t ^ 2 * (1 / (1 + t) * Fx (1 - N) (1 / (1 + t)) (t ^ 2))) : Pn4 N t ≤ 0 := by
   have h1t : 0 < 1 + t := by linarith

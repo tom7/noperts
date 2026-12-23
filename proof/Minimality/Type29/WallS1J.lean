@@ -36,7 +36,7 @@ section scalar
 variable {a b h c e k s t m : ℝ}
 
 /-- **`Nj ≤ 0` forces `F0 < 0`** (for `h < k`, `H < M`; no sign of `s - 1`, `a` or `J` is needed). -/
-theorem f0_neg_of_nj (hb : 0 < b) (hh : 0 < h) (he : 0 < e) (hk : 0 < k) (ht : 0 < t)
+private theorem f0_neg_of_nj (hb : 0 < b) (hh : 0 < h) (he : 0 < e) (hk : 0 < k) (ht : 0 < t)
     (hhk : h < k) (hM : k * b + h * e < a * e + b * c)
     (hNj : t * (k * a - h * c) + (s - 1) * (k * b + h * e) ≤ 0) :
     t * (a - h - c + k) + (s - 1) * (b + e) < 0 := by
@@ -55,7 +55,7 @@ theorem f0_neg_of_nj (hb : 0 < b) (hh : 0 < h) (he : 0 < e) (hk : 0 < k) (ht : 0
   exact neg_of_mul_neg_right this hk.le
 
 /-- **`RegionW3c` on the tie** `c = s m`, `e = t m`, for `s < 1`, `0 < J`, `0 < Nj`, `0 < L`, `F0 ≥ 0` (E02a), `F1 ≥ 0` (E24). -/
-theorem w3c_of_tie_lt (H : Cvx a b h c e k s t) (ht1 : t < 1) (hs1 : s < 1) (hc : c = s * m) (he : e = t * m) (hah : h < a)
+private theorem w3c_of_tie_lt (H : Cvx a b h c e k s t) (ht1 : t < 1) (hs1 : s < 1) (hc : c = s * m) (he : e = t * m) (hah : h < a)
     (hg : 0 < 1 + c - k) (hJ : h * c < a * (k - 1))
     (hNj : 0 < t * (k * a - h * c) + (s - 1) * (k * b + h * e))
     (hu1 : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c))
@@ -124,7 +124,7 @@ def WallS1JN (N : NF29 x) : Prop :=
     (N.t * -N.a2 = N.s * -N.b2 ∨
       N.t * (N.h2 * -N.a0 - N.h0 * -N.a2) + (N.s - 1) * (N.h2 * N.b0 + N.h0 * -N.b2) ≤ 0) → False
 
-theorem wallS1J_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N) (ht1 : N.t < 1)
+private theorem wallS1J_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N) (ht1 : N.t < 1)
     (hHA : ChamberHA.WallHAN N) : WallS1JN N := by
   intro hs1 hJ hor
   have h1 := Minimality.SlabH0.h0_le_one N hN hD

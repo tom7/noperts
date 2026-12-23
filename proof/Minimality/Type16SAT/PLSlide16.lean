@@ -42,7 +42,7 @@ variable {x : Fin 7 → ℝ³}
 `E₂ ⟂ E₁, E₃`; with `ℓ = ⟪E₃, E₃⟫`, `h = ⟪E₂, E₂⟫`, `c = ⟪E₁, E₃⟫` and the normal
 `W = ℓ E₁ - c E₃` of the rectangle `1356` (`ω = ⟪E₁, W⟫ > 0`), the tables of `⟪x i - x 1, E₃⟫`,
 `⟪x i - x 1, E₂⟫`, `⟪x i - x 1, W⟫`. -/
-theorem pl_data (N : NF16 x) (hg : N.g = 1) (hd : N.d = 1) (hq : N.q = 1)
+private theorem pl_data (N : NF16 x) (hg : N.g = 1) (hd : N.d = 1) (hq : N.q = 1)
     (h1 : ⟪x 0 - x 3, x 1 - x 6⟫ = 0) (h2 : ⟪x 0 - x 6, x 1 - x 6⟫ = 0) :
     ∃ (ℓ h c ω : ℝ) (W : ℝ³), 0 < ℓ ∧ 0 < h ∧ 0 < ω ∧ W ≠ 0 ∧ N.E₂ ≠ 0 ∧ N.E₃ ≠ 0 ∧
       ⟪N.E₃, N.E₃⟫ = ℓ ∧ ⟪N.E₂, N.E₂⟫ = h ∧ ⟪N.E₂, N.E₃⟫ = 0 ∧ ⟪N.E₂, W⟫ = 0 ∧ ⟪N.E₃, W⟫ = 0 ∧
@@ -189,7 +189,7 @@ theorem isRupert_PL_slide_le (N : NF16 x) (hg : N.g = 1) (hd : N.d = 1) (hq : N.
       intro i hi; fin_cases i <;> simp [tA, tY] at hi ⊢ <;> pl_close
 
 /-- **Type 16 on `PL` with `r < 1`**, a special case of `isRupert_PL_slide_le`. -/
-theorem isRupert_PL_slide (N : NF16 x) (hg : N.g = 1) (hd : N.d = 1) (hq : N.q = 1)
+private theorem isRupert_PL_slide (N : NF16 x) (hg : N.g = 1) (hd : N.d = 1) (hq : N.q = 1)
     (h1 : ⟪x 0 - x 3, x 1 - x 6⟫ = 0) (h2 : ⟪x 0 - x 6, x 1 - x 6⟫ = 0) (hr1 : N.r < 1) :
     IsRupert (univ.image x) :=
   isRupert_PL_slide_le N hg hd hq h1 h2 hr1.le (Or.inl hr1)

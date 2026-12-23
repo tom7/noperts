@@ -38,14 +38,14 @@ theorem l1b_w {o3 o4 o5 : ℝ} (ho4 : 0 < o4) (hD : 0 ≤ o3 * o4 * o5 - o3 - o4
   nlinarith [mul_le_mul_of_nonneg_left h1a ho4.le]
 
 /-- `1 < o4 ∧ o3 < o4` (strict) from the weak `l1a_w`, `l1b_w`. -/
-theorem l1b'_w {o3 o4 o5 : ℝ} (ho3 : 0 < o3) (ho5 : 0 < o5) (h1a : o3 * o5 ≤ o5 + 1)
+private theorem l1b'_w {o3 o4 o5 : ℝ} (ho3 : 0 < o3) (ho5 : 0 < o5) (h1a : o3 * o5 ≤ o5 + 1)
     (h1b : o3 + o5 + 2 ≤ o4 * o5) : 1 < o4 ∧ o3 < o4 := by
   constructor
   · by_contra h; push Not at h; nlinarith [mul_le_mul_of_nonneg_right h ho5.le]
   · by_contra h; push Not at h; nlinarith [mul_le_mul_of_nonneg_right h ho5.le]
 
 /-- `K = o4 o5 - o5 - 2 ≥ o3 > 0`. -/
-theorem k_pos {o3 o4 o5 : ℝ} (ho3 : 0 < o3) (h1b : o3 + o5 + 2 ≤ o4 * o5) : 0 < o4 * o5 - o5 - 2 := by
+private theorem k_pos {o3 o4 o5 : ℝ} (ho3 : 0 < o3) (h1b : o3 + o5 + 2 ≤ o4 * o5) : 0 < o4 * o5 - o5 - 2 := by
   linarith
 
 /-- `A583.n4_f1_pos` with weak `1 ≤ d + f` and `K > 0` in place of `M1` (only the `K > 0` certificate). -/
@@ -128,7 +128,7 @@ theorem df_ge_one {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F
 
 /-! ### A601 (c): `A593.fdl_pure` with weak `l1a` / `l1b` (audit only; not used by the `K` route) -/
 
-theorem fdl_pure_w {d e f o3 o4 o5 mu dl B : ℝ} (ho5 : 0 < o5) (hf : 0 < f) (hd : 0 < d) (hB : 0 < B)
+private theorem fdl_pure_w {d e f o3 o4 o5 mu dl B : ℝ} (ho5 : 0 < o5) (hf : 0 < f) (hd : 0 < d) (hB : 0 < B)
     (h35 : 1 < o3 * o5) (h1a : o3 * o5 ≤ o5 + 1) (h1b : o3 + o5 + 2 ≤ o4 * o5)
     (hfo5 : f * o5 = d + e - 1) (h5 : e + f - 1 < d * mu) (hmu : mu ≤ o3) (hdl : o4 * dl ≤ B) :
     f * dl * (o5 + 1) ^ 3 < o5 * (2 * o5 + 1) * d * B := by

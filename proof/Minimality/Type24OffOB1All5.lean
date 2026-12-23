@@ -190,7 +190,7 @@ def J64GL4 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
       (⟪x 5 - x 4, w24 x⟫ = 0 ∨ (⟪F.N 6, w24 x⟫ = 0 ∧ 0 < ⟪x 5 - x 4, w24 x⟫)))
 
 /-- [PROVED] **Without a lex cell, `J64GL3 ⊆ J64GL4`** (`OFFZ-Z1`, `OFFZ-Z2`). -/
-theorem offz_GL4_of {F : S0xFac 9 s0x_S24 x} (hL : ¬ Gen.LexAny F) (h : J64GL3 F) : J64GL4 F := by
+private theorem offz_GL4_of {F : S0xFac 9 s0x_S24 x} (hL : ¬ Gen.LexAny F) (h : J64GL3 F) : J64GL4 F := by
   intro h4 h5 hra ha4 ha5 hw hv2 hv3
   rcases h h4 h5 hra ha4 ha5 hw hv2 hv3 with ⟨h25, hb | hz⟩ | h2 | h3
   · exact Or.inl ⟨h25, Or.inl hb⟩
@@ -204,7 +204,7 @@ def J64RightG4 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   J64GL4 F ∧ J64GL4 (Sym.sym24 F)
 
 /-- [PROVED] **Without a lex cell, `J64RightG3 ⊆ J64RightG4`**. -/
-theorem offz_rightG4_of {F : S0xFac 9 s0x_S24 x} (hL : ¬ Gen.LexAny F) (h : J64RightG3 F) : J64RightG4 F :=
+private theorem offz_rightG4_of {F : S0xFac 9 s0x_S24 x} (hL : ¬ Gen.LexAny F) (h : J64RightG3 F) : J64RightG4 F :=
   ⟨offz_GL4_of hL h.1, offz_GL4_of (fun h' => hL (Sym.lexAny_sym F h')) h.2⟩
 
 end OFFZ
@@ -220,7 +220,7 @@ def Q45ResWAll6 (F : S0xFac 9 s0x_S24 x) : Prop :=
     (Q45ResWR9 F ∧ K0S3TieRes F ∧ K0V61Res F ∧ K0E12GRes F)
 
 /-- [PROVED] On the hole, `Q45ResWAll5 ⊆ Q45ResWAll6`. -/
-theorem q45ResWAll6_of_all5 {F : S0xFac 9 s0x_S24 x} (h : Q45ResWAll5 F) (hF : HoleFull x F) :
+private theorem q45ResWAll6_of_all5 {F : S0xFac 9 s0x_S24 x} (h : Q45ResWAll5 F) (hF : HoleFull x F) :
     Q45ResWAll6 F := by
   obtain ⟨hw, hk, hR33, hR34, hR24, ⟨hR31, hG, hJ, hJs⟩, hK⟩ := h
   exact ⟨hw, hk, hR33, hR34, hR24, ⟨hR31, offz_rightG4_of hF.1.2.2.2.1 hG, hJ, hJs⟩, hK⟩

@@ -38,7 +38,7 @@ structure Frame20 (x : Fin 7 → ℝ³) where
   A12_le_A22 : ⟪x 1 - x 5, x 6 - x 5⟫ ≤ ⟪x 6 - x 5, x 6 - x 5⟫
 
 /-- **The frame from the triple-tie data** (core). -/
-theorem frame20_core (x : Fin 7 → ℝ³) (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ)
+private theorem frame20_core (x : Fin 7 → ℝ³) (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ)
     (hf1 : ∀ i : Fin 7, (i ∈ ({0, 1, 3, 5} : Finset (Fin 7)) → f1 (x i) = 0) ∧
       (i ∉ ({0, 1, 3, 5} : Finset (Fin 7)) → f1 (x i) < 0))
     (hf2 : ∀ i : Fin 7, (i ∈ ({2, 4, 5, 6} : Finset (Fin 7)) → f2 (x i) = 0) ∧

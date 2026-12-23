@@ -18,19 +18,19 @@ variable {α : Type*} [Zero α] {m₁ m₂ : ℕ}
 noncomputable def xr [NeZero (m₁ + m₂)] (c₁ : Fin m₁ → α) (c₂ : Fin m₂ → α) (i : ZMod (m₁ + m₂)) : α :=
   if h : i.val < m₁ then c₁ ⟨i.val, h⟩ else if h2 : i.val - m₁ < m₂ then c₂ ⟨i.val - m₁, h2⟩ else 0
 
-theorem xr_lt [NeZero (m₁ + m₂)] (c₁ : Fin m₁ → α) (c₂ : Fin m₂ → α) (i : ZMod (m₁ + m₂))
+private theorem xr_lt [NeZero (m₁ + m₂)] (c₁ : Fin m₁ → α) (c₂ : Fin m₂ → α) (i : ZMod (m₁ + m₂))
     (h : i.val < m₁) : xr c₁ c₂ i = c₁ ⟨i.val, h⟩ := by simp [xr, h]
 
-theorem xr_ge [NeZero (m₁ + m₂)] (c₁ : Fin m₁ → α) (c₂ : Fin m₂ → α) (i : ZMod (m₁ + m₂))
+private theorem xr_ge [NeZero (m₁ + m₂)] (c₁ : Fin m₁ → α) (c₂ : Fin m₂ → α) (i : ZMod (m₁ + m₂))
     (h : m₁ ≤ i.val) (h2 : i.val - m₁ < m₂) : xr c₁ c₂ i = c₂ ⟨i.val - m₁, h2⟩ := by
   simp [xr, not_lt.mpr h, h2]
 
-theorem zmod_succ_val {k : ℕ} [NeZero k] (hk : 2 ≤ k) (i : ZMod k) (h : i.val + 1 < k) :
+private theorem zmod_succ_val {k : ℕ} [NeZero k] (hk : 2 ≤ k) (i : ZMod k) (h : i.val + 1 < k) :
     (i + 1).val = i.val + 1 := by
   have : Fact (1 < k) := ⟨by omega⟩
   rw [ZMod.val_add_of_lt (by rw [ZMod.val_one]; exact h), ZMod.val_one]
 
-theorem zmod_succ_last {k : ℕ} [NeZero k] (i : ZMod k) (h : i.val + 1 = k) : i + 1 = 0 := by
+private theorem zmod_succ_last {k : ℕ} [NeZero k] (i : ZMod k) (h : i.val + 1 = k) : i + 1 = 0 := by
   have : i = ((k - 1 : ℕ) : ZMod k) := by
     rw [← ZMod.natCast_zmod_val i]; congr 1; omega
   rw [this]

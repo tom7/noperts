@@ -36,7 +36,7 @@ open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Min
 
 /-! ### Helpers -/
 
-theorem Dv_neg (x : Fin 7 → ℝ³) : Dv (fun i => -x i) = -Dv x := by
+private theorem Dv_neg (x : Fin 7 → ℝ³) : Dv (fun i => -x i) = -Dv x := by
   simp only [Dv, det3_expand, PiLp.sub_apply, PiLp.neg_apply]; ring
 
 theorem Dv_ne {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
@@ -50,7 +50,7 @@ theorem Dv_ne {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0
     rw [Dv_neg] at this; intro h; rw [h] at this; simp at this
   · exact (Dv_pos_free F hs ht hx3 hpos).ne'
 
-theorem alg3 (a0 a1 a2 v0 v1 v2 w0 w1 w2 d e : ℝ) (c0 : d * a0 = e * v0) (c1 : d * a1 = e * v1)
+private theorem alg3 (a0 a1 a2 v0 v1 v2 w0 w1 w2 d e : ℝ) (c0 : d * a0 = e * v0) (c1 : d * a1 = e * v1)
     (c2 : d * a2 = e * v2) :
     d * ((a1 * v2 - a2 * v1) * w0 + (a2 * v0 - a0 * v2) * w1 + (a0 * v1 - a1 * v0) * w2) = 0 := by
   linear_combination (v1 * w2 - v2 * w1) * c0 + (v2 * w0 - v0 * w2) * c1 + (v0 * w1 - v1 * w0) * c2
@@ -141,7 +141,7 @@ def SeamT1AeqB : Prop :=
 
 /-! ### (3) assembly -/
 
-theorem pos_any {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem pos_any {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hs : 0 < s) (ht : t = 1) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hg : gdet x = 0) (h60 : ⟪x 6, x 3 - x 2⟫ < ⟪x 0, x 3 - x 2⟫)
     (h5 : ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫)

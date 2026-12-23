@@ -26,12 +26,12 @@ variable {x : Fin 7 → ℝ³}
 /-- The explicit view `u w = e_A / A - (w / B) e_B`. -/
 noncomputable def j0u (x : Fin 7 → ℝ³) (w : ℝ) : ℝ³ := (vmA x)⁻¹ • (x 0 - x 4) - (w / vmB x) • (x 3 - x 4)
 
-theorem j0u_inner (F : S0xFac 9 s0x_S24 x) (k : Fin 9) (w : ℝ) :
+private theorem j0u_inner (F : S0xFac 9 s0x_S24 x) (k : Fin 9) (w : ℝ) :
     ⟪F.N k, j0u x w⟫ = (vmA x)⁻¹ * (F.f k (x 0) - F.f k (x 4)) - (w / vmB x) * (F.f k (x 3) - F.f k (x 4)) := by
   unfold j0u
   rw [inner_sub_right, real_inner_smul_right, real_inner_smul_right, F.inner_sub, F.inner_sub]
 
-theorem j0u_mul (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
+private theorem j0u_mul (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (k : Fin 9) (w : ℝ) :
     ⟪F.N k, j0u x w⟫ * (vmA x * vmB x) =
       (F.f k (x 0) - F.f k (x 4)) * (vmB x - w * (1 - s) * vmA x) + w * t * vmA x * (F.f k (x 0) - F.f k (x 5)) := by
@@ -166,12 +166,12 @@ theorem j0u_e5 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ} (hd : x 3
       rw [hv, inner_add_right, real_inner_smul_right, j0u_eA F hRA, j0u_eB F hRA]
       ring
 
-theorem j0disp_z62_gen (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (w : ℝ) :
+private theorem j0disp_z62_gen (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (w : ℝ) :
     ⟪j0u x w, x 6 - x 2⟫ < 0 ↔ w * vmBe x < vmAl x := by
   rw [show x 6 - x 2 = (x 6 - x 4) - (x 2 - x 4) by abel, inner_sub_right, j0u_e6 hRA hd, j0u_e2 F]
   constructor <;> intro h <;> linarith
 
-theorem j0disp_z25_gen (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (w : ℝ) :
+private theorem j0disp_z25_gen (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (w : ℝ) :
     ⟪j0u x w, x 2 - x 5⟫ < 0 ↔ t * vmAl x - (s + t - 1) < w * (t * vmBe x - 1) := by
   have h5 := j0u_e5 F hRA hd w
   have e2 := j0u_e2 F w
@@ -232,7 +232,7 @@ theorem j0disp_D05_hyps_IV_gen (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t 
       nlinarith
     exact lt_of_mul_lt_mul_right e3 htb.le
 
-theorem j0disp_D35p_n6_gen {s t : ℝ} (ht0 : 0 < t) (hst : 1 < s + t) (ht1 : 1 < t)
+private theorem j0disp_D35p_n6_gen {s t : ℝ} (ht0 : 0 < t) (hst : 1 < s + t) (ht1 : 1 < t)
     (hD : vmAl x < (s + t - 1) * vmBe x) (hlam : s + t - 1 ≤ vmAl x * t) : a131nC6 x s t < 0 := by
   have tbe := j0asm3_tbe ht0 hst hD hlam
   have hm : 0 < s + t - 1 := by linarith

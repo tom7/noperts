@@ -32,7 +32,7 @@ variable {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
 /-- `l = (lam - m)/p` -/
 noncomputable def l96 (x : Fin 7 → ℝ³) : ℝ := ((sdOf x).lam - (sdOf x).m) / (sdOf x).p
 
-theorem aff_fst_sub (l : ℝ) : IsAff (fun q : ℝ × ℝ => q.1 - l) := ⟨-l, 1, 0, fun q => by ring⟩
+private theorem aff_fst_sub (l : ℝ) : IsAff (fun q : ℝ × ℝ => q.1 - l) := ⟨-l, 1, 0, fun q => by ring⟩
 
 /-- the open convex region (A94 (11)) -/
 noncomputable def Om96 (F : S0xFac 9 s0x_S24 x) : Set (ℝ × ℝ) :=
@@ -40,13 +40,13 @@ noncomputable def Om96 (F : S0xFac 9 s0x_S24 x) : Set (ℝ × ℝ) :=
   Hneg (fun q => ⟪F.N 2, Tp x q⟫) ∩ Hneg (fun q => ⟪F.N 3, Tp x q⟫) ∩ Hneg (fun q => ⟪F.N 4, Tp x q⟫) ∩
   Hneg (fun q => ⟪F.N 6, Tp x q⟫) ∩ Hneg (fun q => ⟪x 2 - x 1, Tp x q⟫) ∩ Hneg (fun q => -⟪x 6 - x 1, Tp x q⟫)
 
-theorem Om96_open (F : S0xFac 9 s0x_S24 x) : IsOpen (Om96 F) :=
+private theorem Om96_open (F : S0xFac 9 s0x_S24 x) : IsOpen (Om96 F) :=
   Hneg_open aff_neg_fst |>.inter (Hneg_open aff_neg_snd) |>.inter (Hneg_open (aff_fst_sub (l96 x)))
     |>.inter (Hneg_open (inner_Tp_aff _ x)) |>.inter (Hneg_open (inner_Tp_aff _ x))
     |>.inter (Hneg_open (inner_Tp_aff _ x)) |>.inter (Hneg_open (inner_Tp_aff _ x))
     |>.inter (Hneg_open (inner_Tp_aff _ x)) |>.inter (Hneg_open (aff_neg_inner _ x))
 
-theorem Om96_convex (F : S0xFac 9 s0x_S24 x) : Convex ℝ (Om96 F) :=
+private theorem Om96_convex (F : S0xFac 9 s0x_S24 x) : Convex ℝ (Om96 F) :=
   Hneg_convex aff_neg_fst |>.inter (Hneg_convex aff_neg_snd) |>.inter (Hneg_convex (aff_fst_sub (l96 x)))
     |>.inter (Hneg_convex (inner_Tp_aff _ x)) |>.inter (Hneg_convex (inner_Tp_aff _ x))
     |>.inter (Hneg_convex (inner_Tp_aff _ x)) |>.inter (Hneg_convex (inner_Tp_aff _ x))
@@ -57,10 +57,10 @@ noncomputable def g96 (x : Fin 7 → ℝ³) (q : ℝ × ℝ) : ℝ := ⟪x 3 - x
 
 /-- rim 1-6-4-3-2 (rotation of `A46b.rimC`; depth chain `3 < 2 < 1 < 6` at positions `3,4,0,1`) -/
 def rim16432 : ZMod 5 → Fin 7 := ![1, 6, 4, 3, 2]
-theorem rim16432_inj : Function.Injective rim16432 := by decide
+private theorem rim16432_inj : Function.Injective rim16432 := by decide
 /-- rim 1-6-3-2 (rotation of `A46b.rimD`; minimum `2` at position 3) -/
 def rim1632 : ZMod 4 → Fin 7 := ![1, 6, 3, 2]
-theorem rim1632_inj : Function.Injective rim1632 := by decide
+private theorem rim1632_inj : Function.Injective rim1632 := by decide
 
 /-- closer (a): `f > 0`, `g3 < 0`; rim 1-6-4-3-2, up `{5,7,8}`, down `{0,1,2,3,4,6}` -/
 theorem closer_a (c : Ctx x F s t) (q : ℝ × ℝ) (hq : q ∈ Om96 F) (hf : 0 < f96 F q) (hg : g96 x q < 0) :
@@ -170,7 +170,7 @@ theorem no_coincide96 (F : S0xFac 9 s0x_S24 x) (hneg : ⟪x 3 - x 2, x 3 - x 6�
 
 /-- `(x3-x2).(x3-x6) = Q - lam eta <= -lam sigma < 0` under `Q <= lam (theta - lam)`.
 Needs: the Gram expansion of `(x3-x2).(x3-x6)` in `sdOf` terms (`Q - lam (1-lam)`), `scA_of`, `sc6_of`. -/
-theorem neg_prod96 (c : Ctx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam)) :
+private theorem neg_prod96 (c : Ctx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam)) :
     ⟪x 3 - x 2, x 3 - x 6⟫ < 0 := by
   have a := scA_of c
   have hD := DD_pos F
@@ -196,7 +196,7 @@ theorem neg_prod96 (c : Ctx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf 
 noncomputable def D96 (x : Fin 7 → ℝ³) : ℝ :=
   (sdOf x).h * (1 - (sdOf x).θ) - (sdOf x).p * (sdOf x).R0
 
-theorem z2Tw (c : Ctx x F s t) (L : ℝ) :
+private theorem z2Tw (c : Ctx x F s t) (L : ℝ) :
     ((sdOf x).p + (sdOf x).m + (sdOf x).h) * ⟪x 2 - x 1, Tw x L⟫ =
       DD x * (L * ((sdOf x).Q - (sdOf x).κ * ((sdOf x).p * (sdOf x).θ + (sdOf x).h)) +
         (sdOf x).p * (sdOf x).R0 - (sdOf x).h * (1 - (sdOf x).θ)) := by
@@ -217,15 +217,15 @@ theorem z2Tw (c : Ctx x F s t) (L : ℝ) :
 
 
 /-- `Tp(0,1) = C - A = Tw 0` -/
-theorem Tp_01 (x : Fin 7 → ℝ³) : Tp x (0, 1) = Tw x 0 := by
+private theorem Tp_01 (x : Fin 7 → ℝ³) : Tp x (0, 1) = Tw x 0 := by
   simp only [Tp, Tw]; module
 
 /-- (13): `(p + m + h) z2(Tp(0,1)) = -DD * D` (`z2 = i - k` at Astra's `(x,y) = (1,0)`, negative iff `D > 0`) -/
-theorem z2_C96 (c : Ctx x F s t) :
+private theorem z2_C96 (c : Ctx x F s t) :
     ((sdOf x).p + (sdOf x).m + (sdOf x).h) * ⟪x 2 - x 1, Tp x (0, 1)⟫ = -(DD x * D96 x) := by
   rw [Tp_01, z2Tw c 0]; unfold D96; ring
 
-theorem z2_C_neg96 (c : Ctx x F s t) (hD : 0 < D96 x) : ⟪x 2 - x 1, Tp x (0, 1)⟫ < 0 := by
+private theorem z2_C_neg96 (c : Ctx x F s t) (hD : 0 < D96 x) : ⟪x 2 - x 1, Tp x (0, 1)⟫ < 0 := by
   have a := scA_of c
   have h := z2_C96 c
   have hp : 0 < (sdOf x).p + (sdOf x).m + (sdOf x).h := by linarith [a.hp, a.hm, a.hh]
@@ -233,11 +233,11 @@ theorem z2_C_neg96 (c : Ctx x F s t) (hD : 0 < D96 x) : ⟪x 2 - x 1, Tp x (0, 1
   by_contra hn; push Not at hn
   nlinarith [mul_nonneg hp.le hn]
 
-theorem lam_pos96 (c : Ctx x F s t) : 0 < (sdOf x).lam := by
+private theorem lam_pos96 (c : Ctx x F s t) : 0 < (sdOf x).lam := by
   have a := scA_of c
   linarith [a.hm, a.hmL]
 
-theorem l96_pos (c : Ctx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam)) :
+private theorem l96_pos (c : Ctx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam)) :
     0 < l96 x := div_pos (lm_pos c hQ) (scA_of c).hp
 
 theorem ev_lt0 {g : ℝ → ℝ} (hg : Continuous g) (h : g 0 < 0) :
@@ -248,24 +248,24 @@ theorem ev_gt96 {g : ℝ → ℝ} (hg : Continuous g) (h : 0 < g 0) :
     ∀ᶠ e in nhdsWithin (0:ℝ) (Set.Ioi 0), 0 < g e :=
   eventually_nhdsWithin_of_eventually_nhds ((hg.tendsto 0).eventually (lt_mem_nhds h))
 
-theorem n2_01 (c : Ctx x F s t) : ⟪F.N 2, Tp x (0, 1)⟫ < 0 := by
+private theorem n2_01 (c : Ctx x F s t) : ⟪F.N 2, Tp x (0, 1)⟫ < 0 := by
   rw [Tp_01]; exact n2Tw c le_rfl
-theorem n3_01 (c : Ctx x F s t) : ⟪F.N 3, Tp x (0, 1)⟫ < 0 := by
+private theorem n3_01 (c : Ctx x F s t) : ⟪F.N 3, Tp x (0, 1)⟫ < 0 := by
   rw [Tp_01]; exact n3Tw c (by simp)
-theorem n4_01 (c : Ctx x F s t) : ⟪F.N 4, Tp x (0, 1)⟫ = 0 := by
+private theorem n4_01 (c : Ctx x F s t) : ⟪F.N 4, Tp x (0, 1)⟫ = 0 := by
   rw [Tp_01]; exact n4Tw c 0
-theorem n6_01 (c : Ctx x F s t) (h1t : 1 ≤ t) : ⟪F.N 6, Tp x (0, 1)⟫ < 0 := by
+private theorem n6_01 (c : Ctx x F s t) (h1t : 1 ≤ t) : ⟪F.N 6, Tp x (0, 1)⟫ < 0 := by
   rw [Tp_01]; exact n6Tw c h1t (by simp)
-theorem n8_01 (c : Ctx x F s t) : 0 < ⟪F.N 8, Tp x (0, 1)⟫ := by
+private theorem n8_01 (c : Ctx x F s t) : 0 < ⟪F.N 8, Tp x (0, 1)⟫ := by
   rw [Tp_01]; exact n8Tw c le_rfl
-theorem g3_01 (c : Ctx x F s t) : 0 < ⟪x 3 - x 2, Tp x (0, 1)⟫ := by
+private theorem g3_01 (c : Ctx x F s t) : 0 < ⟪x 3 - x 2, Tp x (0, 1)⟫ := by
   rw [Tp_01, d3Tw c]
   have a := scA_of c
   have hσ : 0 < 1 - (sdOf x).θ := by linarith [a.hθ1]
   have := lam_pos96 c
   exact mul_pos (DD_pos F) (by nlinarith [mul_pos this hσ])
 
-theorem z6_01 (c : Ctx x F s t) : 0 < ⟪x 6 - x 1, Tp x (0, 1)⟫ := by
+private theorem z6_01 (c : Ctx x F s t) : 0 < ⟪x 6 - x 1, Tp x (0, 1)⟫ := by
   have a := scA_of c
   have h2 := z2Tw c 0
   have h6 := d6Tw c 0
@@ -287,7 +287,7 @@ theorem z6_01 (c : Ctx x F s t) : 0 < ⟪x 6 - x 1, Tp x (0, 1)⟫ := by
   exact pos_of_mul_pos_right (this ▸ hpos) hS.le
 
 /-- `n4(B) < 0` (Astra `w4 > 0`): `n4(Tw L) = 0` for `L = 0, 1` -/
-theorem n4B_neg96 (c : Ctx x F s t) : ⟪F.N 4, x 2 - x 1⟫ < 0 := by
+private theorem n4B_neg96 (c : Ctx x F s t) : ⟪F.N 4, x 2 - x 1⟫ < 0 := by
   have a := scA_of c
   have e0 := n4Tw c 0
   have e1 := n4Tw c 1
@@ -302,7 +302,7 @@ theorem n4B_neg96 (c : Ctx x F s t) : ⟪F.N 4, x 2 - x 1⟫ < 0 := by
     linarith [a.hp, a.hh, a.hκ0]) hA]
 
 /-- `n6(C) < 0` (Astra `J6 < 0`) from `t >= 1` -/
-theorem n6C_neg96 (c : Ctx x F s t) (h1t : 1 ≤ t) : ⟪F.N 6, x 6 - x 1⟫ < 0 := by
+private theorem n6C_neg96 (c : Ctx x F s t) (h1t : 1 ≤ t) : ⟪F.N 6, x 6 - x 1⟫ < 0 := by
   have hJ : A59.J8 (Sym.sym24 F) < 0 := by
     by_contra hh; push Not at hh
     have := A59.t_lt_one' F c.N.1 c.N.2.1 c.N.2.2.1 hh; linarith
@@ -318,7 +318,7 @@ theorem n6C_neg96 (c : Ctx x F s t) (h1t : 1 ≤ t) : ⟪F.N 6, x 6 - x 1⟫ < 0
   exact absurd (div_nonneg hn hd.le) (not_le.2 hJ)
 
 /-- `n6(A) > 0` (Astra `I6 > 0`): `p n6A = (lam - m) n6B - (lam + h) n6C` -/
-theorem n6A_pos96 (c : Ctx x F s t) (h1t : 1 ≤ t) : 0 < ⟪F.N 6, x 0 - x 1⟫ := by
+private theorem n6A_pos96 (c : Ctx x F s t) (h1t : 1 ≤ t) : 0 < ⟪F.N 6, x 0 - x 1⟫ := by
   have a := scA_of c
   have hC := n6C_neg96 c h1t
   have hB : 0 < ⟪F.N 6, x 2 - x 1⟫ := by
@@ -352,7 +352,7 @@ theorem facet_P96 (v : ℝ³) (x : Fin 7 → ℝ³) {X : ℝ} (hX0 : 0 ≤ X) (h
   nlinarith [mul_pos (sub_pos.2 hX1) hA, mul_nonneg hX0 (show 0 ≤ ⟪v, x 0 - x 1⟫ - ⟪v, x 6 - x 1⟫ by linarith)]
 
 /-- 2b starting point (needs `D > 0`, i.e. `k > i`): `(eps, 1)` has `f > 0`, `g3 > 0` and lies in `Om96`. -/
-theorem start96 (c : Ctx x F s t) (h1t : 1 ≤ t)
+private theorem start96 (c : Ctx x F s t) (h1t : 1 ≤ t)
     (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam)) (hD : 0 < D96 x) :
     ∃ p0 ∈ Om96 F, 0 < f96 F p0 ∧ 0 < g96 x p0 := by
   have hl := l96_pos c hQ
@@ -451,7 +451,7 @@ theorem limit_mem96 (c : Ctx x F s t) (h1t : 1 ≤ t)
   simpa using this
 
 /-- 2c finish: `g3(P0) >= 0` -/
-theorem limit96 (c : Ctx x F s t) (h1t : 1 ≤ t) (hL : ¬ Gen.LexAny F)
+private theorem limit96 (c : Ctx x F s t) (h1t : 1 ≤ t) (hL : ¬ Gen.LexAny F)
     (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam)) (hD : 0 < D96 x) :
     0 ≤ g96 x (0, ⟪x 2 - x 1, x 0 - x 1⟫ / ⟪x 2 - x 1, x 6 - x 1⟫) := by
   obtain ⟨p0, hp0, hf0, hg0⟩ := start96 c h1t hQ hD
@@ -462,7 +462,7 @@ theorem limit96 (c : Ctx x F s t) (h1t : 1 ≤ t) (hL : ¬ Gen.LexAny F)
   exact hcl (limit_mem96 c h1t hQ hD)
 
 /-- the view `Tp x (0, r)` times `Z = p + m + h`, in the frame `W, x0 - x2, x6 - x2` -/
-theorem ZT_rep96 (F : S0xFac 9 s0x_S24 x) (r : ℝ) :
+private theorem ZT_rep96 (F : S0xFac 9 s0x_S24 x) (r : ℝ) :
     ((sdOf x).p + (sdOf x).m + (sdOf x).h) • Tp x (0, r) =
       (r - 1) • WallEdges.Wv x + (-(((sdOf x).p + (sdOf x).m + (sdOf x).h) + (r - 1) * (sdOf x).p)) • (x 0 - x 2) +
         (((sdOf x).p + (sdOf x).m + (sdOf x).h) * r - (r - 1) * (sdOf x).h) • (x 6 - x 2) := by
@@ -476,7 +476,7 @@ theorem ZT_rep96 (F : S0xFac 9 s0x_S24 x) (r : ℝ) :
   rw [e, smul_add, smul_add, smul_comm _ (r - 1) (x 2 - x 1), hv]
   module
 
-theorem x3_rep96 : x 3 - x 2 = (1:ℝ) • WallEdges.Wv x + (0:ℝ) • (x 0 - x 2) +
+private theorem x3_rep96 : x 3 - x 2 = (1:ℝ) • WallEdges.Wv x + (0:ℝ) • (x 0 - x 2) +
     (sdOf x).lam • (x 6 - x 2) := by
   rw [hT5]; simp [sdOf]
 
@@ -708,7 +708,7 @@ theorem split12346n (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x
 /-! ## 3c: from strict depths at `T*` to a split -/
 
 def rim2361 : ZMod 4 → Fin 7 := ![2, 3, 6, 1]
-theorem rim2361_inj : Function.Injective rim2361 := by decide
+private theorem rim2361_inj : Function.Injective rim2361 := by decide
 
 /-- closer (c): `n8 < 0`, `z2 > 0`, `z3 > z2`, `z6 > z1`: rim `2-3-6-1` (rotation of `1236`), min at 1 -/
 theorem closer_c96 (c : Ctx x F s t) (q : ℝ × ℝ) (hX : 0 < q.2) (hY : 0 < q.1)
@@ -742,7 +742,7 @@ theorem closer_c96 (c : Ctx x F s t) (q : ℝ × ℝ) (hX : 0 < q.2) (hY : 0 < q
       linarith
 
 /-- `r34` at `y = l`, `xs = 1`, and `r23`, `hq` -/
-theorem rises96 (c : Ctx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam)) :
+private theorem rises96 (c : Ctx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam)) :
     Yf x 3 0 * l96 x + (Yf x 3 1 - 1) * 1 ≤ 0 ∧ Yf x 3 1 < 1 ∧
     (Yf x 4 0 - Yf x 3 0) * l96 x + (Yf x 4 1 - Yf x 3 1) * 1 < 0 := by
   have W := A54.wd_of A54.psiPos c.N
@@ -791,7 +791,7 @@ theorem rises96 (c : Ctx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).
       have := a.eR; have := mul_pos hD4 (sub_pos.2 hl1); linarith
     linarith [mul_pos hF4 this]
 
-theorem tp_sub96 (x : Fin 7 → ℝ³) (v : ℝ³) (y xs ε : ℝ) :
+private theorem tp_sub96 (x : Fin 7 → ℝ³) (v : ℝ³) (y xs ε : ℝ) :
     ⟪v, Tp x (y, xs - ε)⟫ = ⟪v, Tp x (y, xs)⟫ - ε * ⟪v, x 6 - x 1⟫ := by
   rw [tp_inner, tp_inner]; simp only; ring
 
@@ -856,7 +856,7 @@ theorem split_of_tstar96 (c : Ctx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * (
 noncomputable def xV96 (x : Fin 7 → ℝ³) : ℝ :=
   (1 + ((sdOf x).h + (sdOf x).κ) * L0' (sdOf x)) / (1 - (sdOf x).p * L0' (sdOf x))
 
-theorem hxs_pos96 (c : Ctx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam)) :
+private theorem hxs_pos96 (c : Ctx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam)) :
     0 < 1 - (sdOf x).p * L0' (sdOf x) := by
   have a := scA_of c
   have hLp := L0_pos c hQ
@@ -870,7 +870,7 @@ theorem hxs_pos96 (c : Ctx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x
     nlinarith [sub_pos.2 hμ]
   nlinarith [a.hκm]
 
-theorem xV_pos96 (c : Ctx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam)) :
+private theorem xV_pos96 (c : Ctx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam)) :
     0 < xV96 x := by
   have a := scA_of c
   have hLp := L0_pos c hQ
@@ -878,7 +878,7 @@ theorem xV_pos96 (c : Ctx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x)
   exact div_pos (add_pos_of_pos_of_nonneg one_pos (mul_nonneg (add_nonneg a.hh.le a.hκ0) hLp.le))
     (hxs_pos96 c hQ)
 
-theorem Tw_Tp96 (c : Ctx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam)) :
+private theorem Tw_Tp96 (c : Ctx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam)) :
     Tw x (L0' (sdOf x)) = (1 - (sdOf x).p * L0' (sdOf x)) • Tp x (l96 x, xV96 x) := by
   have a := scA_of c
   have hμ : (sdOf x).κ < (sdOf x).lam := lt_of_lt_of_le a.hκm a.hmL
@@ -898,12 +898,12 @@ theorem Tw_Tp96 (c : Ctx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).
     unfold xV96; field_simp
   rw [Tw_frame F, ← e1, ← e2]; unfold Tp; module
 
-theorem inner_Tw_Tp96 (c : Ctx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
+private theorem inner_Tw_Tp96 (c : Ctx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
     (v : ℝ³) : ⟪v, Tw x (L0' (sdOf x))⟫ = (1 - (sdOf x).p * L0' (sdOf x)) * ⟪v, Tp x (l96 x, xV96 x)⟫ := by
   rw [Tw_Tp96 c hQ, real_inner_smul_right]
 
 /-- `k > 0`, i.e. `<B, C> < 0`, from `z2(Tw L0') <= 0` -/
-theorem bc_neg96 (c : Ctx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
+private theorem bc_neg96 (c : Ctx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
     (hz : ⟪x 2 - x 1, Tw x (L0' (sdOf x))⟫ ≤ 0) : ⟪x 2 - x 1, x 6 - x 1⟫ < 0 := by
   have W := A54.wd_of A54.psiPos c.N
   obtain ⟨hi, hj, hk⟩ := W.H.hO
@@ -923,7 +923,7 @@ theorem bc_neg96 (c : Ctx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x)
   nlinarith [mul_pos hlpos hB, mul_nonneg hX.le hn]
 
 /-- `T* = Tp (l, xs0)`: `xs0 > 0`, `z2 = 0`, `xs0 <= xV` -/
-theorem exists_xs0_96 (c : Ctx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
+private theorem exists_xs0_96 (c : Ctx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
     (hz : ⟪x 2 - x 1, Tw x (L0' (sdOf x))⟫ ≤ 0) :
     ∃ xs0 : ℝ, 0 < xs0 ∧ xs0 ≤ xV96 x ∧ ⟪x 2 - x 1, Tp x (l96 x, xs0)⟫ = 0 := by
   have W := A54.wd_of A54.psiPos c.N
@@ -953,14 +953,14 @@ theorem exists_xs0_96 (c : Ctx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sd
     by_contra hn; push Not at hn
     nlinarith [mul_pos_of_neg_of_neg (sub_neg.2 hn) hBC]
 
-theorem interp96 {a b t : ℝ} (ha : a < 0) (hb : b ≤ 0) (h0 : 0 ≤ t) (h1 : t ≤ 1) :
+private theorem interp96 {a b t : ℝ} (ha : a < 0) (hb : b ≤ 0) (h0 : 0 ≤ t) (h1 : t ≤ 1) :
     (1 - t) * a + t * b ≤ 0 := by nlinarith [mul_nonneg h0 (neg_nonneg.2 hb), mul_nonneg (sub_nonneg.2 h1) (neg_nonneg.2 ha.le)]
 
-theorem interp96' {a b t : ℝ} (ha : a < 0) (hb : b < 0) (h0 : 0 ≤ t) (h1 : t ≤ 1) :
+private theorem interp96' {a b t : ℝ} (ha : a < 0) (hb : b < 0) (h0 : 0 ≤ t) (h1 : t ≤ 1) :
     (1 - t) * a + t * b < 0 := by nlinarith [mul_nonneg h0 (neg_nonneg.2 hb.le), mul_nonneg (sub_nonneg.2 h1) (neg_nonneg.2 ha.le)]
 
 /-- facets 2,3,4: affine on the line `y = l`: negative at `xs = 0` and `<= 0` at `xs = xV` -/
-theorem line_neg96 (c : Ctx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
+private theorem line_neg96 (c : Ctx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
     (k : Fin 9) (hk : k = 2 ∨ k = 3 ∨ k = 4) {xs0 : ℝ} (h0 : 0 < xs0) (h1 : xs0 ≤ xV96 x)
     (hV : ⟪F.N k, Tp x (l96 x, xV96 x)⟫ ≤ 0) :
     ⟪F.N k, Tp x (l96 x, xs0)⟫ ≤ 0 ∧ (⟪F.N k, Tp x (l96 x, xV96 x)⟫ < 0 → ⟪F.N k, Tp x (l96 x, xs0)⟫ < 0) := by
@@ -988,16 +988,16 @@ theorem line_neg96 (c : Ctx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf 
   rw [e]
   exact ⟨interp96 v0 hV t0 t1, fun hs => interp96' v0 hs t0 t1⟩
 
-theorem hp3_96' (F : S0xFac 9 s0x_S24 x) : Yf x 3 0 = (sdOf x).p := by
+private theorem hp3_96' (F : S0xFac 9 s0x_S24 x) : Yf x 3 0 = (sdOf x).p := by
   obtain ⟨y30, -, -⟩ := Minimality.TailK1aClose.yf_obl F 3
   rw [y30]; rfl
 
-theorem hq3_96' (F : S0xFac 9 s0x_S24 x) : Yf x 3 1 = 1 - ((sdOf x).lam - (sdOf x).m) := by
+private theorem hq3_96' (F : S0xFac 9 s0x_S24 x) : Yf x 3 1 = 1 - ((sdOf x).lam - (sdOf x).m) := by
   obtain ⟨-, y31, -⟩ := Minimality.TailK1aClose.yf_obl F 3
   rw [y31]; show oblX2 x 3 = 1 - (WallEdges.lam x - WallEdges.mm x); unfold WallEdges.mm; ring
 
 /-- the signs at `T*` of facets 2,3,4,6 -/
-theorem signs96 (c : Ctx x F s t) (h1t : 1 ≤ t)
+private theorem signs96 (c : Ctx x F s t) (h1t : 1 ≤ t)
     (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
     {xs0 : ℝ} (h0 : 0 < xs0) (h1 : xs0 ≤ xV96 x) :
     ⟪F.N 2, Tp x (l96 x, xs0)⟫ < 0 ∧ ⟪F.N 3, Tp x (l96 x, xs0)⟫ < 0 ∧
@@ -1079,7 +1079,7 @@ theorem d6_96 (c : Ctx x F s t) (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ
       mul_pos hl (sub_pos.2 cs')]
   exact pos_of_mul_pos_right hpos (neg_pos.2 hbc).le
 
-theorem ZT_rep96' (F : S0xFac 9 s0x_S24 x) (y xs : ℝ) :
+private theorem ZT_rep96' (F : S0xFac 9 s0x_S24 x) (y xs : ℝ) :
     ((sdOf x).p + (sdOf x).m + (sdOf x).h) • Tp x (y, xs) =
       (y + xs - 1) • WallEdges.Wv x +
         (-(((sdOf x).p + (sdOf x).m + (sdOf x).h) + (y + xs - 1) * (sdOf x).p)) • (x 0 - x 2) +
@@ -1095,7 +1095,7 @@ theorem ZT_rep96' (F : S0xFac 9 s0x_S24 x) (y xs : ℝ) :
   module
 
 /-- scalar core of (16)+(17) for `z3`: from the three Gram identities of `Z T*` in the frame `W, I, E` -/
-theorem d3s (p m h θ lam d0 R0 DD l xs e g3 QQ PP : ℝ) (hp : 0 < p) (hm : 0 < m) (hh : 0 < h)
+private theorem d3s (p m h θ lam d0 R0 DD l xs e g3 QQ PP : ℝ) (hp : 0 < p) (hm : 0 < m) (hh : 0 < h)
     (hθ0 : 0 < θ) (hd0 : 0 < d0) (hl : 0 < l)
     (hml : m = lam - p * l) (hc1 : (1 - θ) * d0 ≤ m) (he : 0 < e)
     (h14 : h * (1 - θ) - p * R0 ≤ lam * (m / d0 - (1 - θ)))
@@ -1197,7 +1197,7 @@ theorem d3x_96 (c : Ctx x F s t)
     (by linarith) c8.c1 he hDb hQd hPP (by linear_combination gB) (by linear_combination gG)
     (by linear_combination gE)
 
-theorem d3_96 (c : Ctx x F s t)
+private theorem d3_96 (c : Ctx x F s t)
     (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
     (hDb : D96 x ≤ (sdOf x).lam * ((sdOf x).m / (sdOf x).d0 - (1 - (sdOf x).θ)))
     {xs0 : ℝ} (hBC : ⟪x 2 - x 1, x 6 - x 1⟫ < 0)
@@ -1205,7 +1205,7 @@ theorem d3_96 (c : Ctx x F s t)
   (d3x_96 c hQ hDb hBC hz2).1
 
 /-- 3a: `(u + 2 lam) D <= 2 lam h σ` (from the tangent bound `p <= y*`, caps `k3`, `k12`, and (14)) -/
-theorem fb3a (p m h θ lam d0 R0 u v0 R D : ℝ) (hl1 : lam < 1)
+private theorem fb3a (p m h θ lam d0 R0 u v0 R D : ℝ) (hl1 : lam < 1)
     (hθ0 : 0 < θ) (hd0 : 0 < d0)
     (hηu : 1 - lam < u) (hu1 : u < 1) (hv01 : 1 < v0) (hvR : v0 ≤ R)
     (hpv0 : p < v0) (htan : p * ((1 - θ) * v0 + θ * u) ≤ u * v0)
@@ -1235,7 +1235,7 @@ theorem fb3a (p m h θ lam d0 R0 u v0 R D : ℝ) (hl1 : lam < 1)
   linarith [s7, e]
 
 /-- (4): `(u + 2 lam) R D < 2 lam^2 θ` -/
-theorem fb4 (p h θ lam d0 R0 u R D Q : ℝ) (hp : 0 < p) (hθ0 : 0 < θ) (hθ1 : θ < 1) (hd0 : 0 < d0)
+private theorem fb4 (p h θ lam d0 R0 u R D Q : ℝ) (hp : 0 < p) (hθ0 : 0 < θ) (hθ1 : θ < 1) (hd0 : 0 < d0)
     (hR0 : 0 ≤ R0) (hl0 : 0 < lam) (hR : 0 < R)
     (eQ : Q = p * d0 * (R0 + θ * (1 - θ))) (hQ : Q ≤ lam * (θ - lam))
     (k4 : h * R ≤ p * d0 * (R0 + θ))
@@ -1252,7 +1252,7 @@ theorem fb4 (p h θ lam d0 R0 u R D Q : ℝ) (hp : 0 < p) (hθ0 : 0 < θ) (hθ1 
   nlinarith [h4, mul_pos hl0 hl0]
 
 /-- (5): `R (lam - m) >= lam^2` -/
-theorem fb5 (m θ lam u v0 R Q : ℝ) (hθ0 : 0 < θ) (hθ1 : θ < 1) (hl0 : 0 < lam) (hmL : m ≤ lam)
+private theorem fb5 (m θ lam u v0 R Q : ℝ) (hθ0 : 0 < θ) (hθ1 : θ < 1) (hl0 : 0 < lam) (hmL : m ≤ lam)
     (hu0 : 0 < u) (hv0 : 0 < v0) (hvR : v0 ≤ R) (eu : lam * u = v0 * (u - (1 - lam)))
     (hQ : Q ≤ lam * (θ - lam)) (hmu : m * u * θ ≤ Q) : lam ^ 2 ≤ R * (lam - m) := by
   have hσ : 0 < 1 - θ := by linarith
@@ -1270,7 +1270,7 @@ theorem fb5 (m θ lam u v0 R Q : ℝ) (hθ0 : 0 < θ) (hθ1 : θ < 1) (hl0 : 0 <
   exact h5c.trans (mul_le_mul_of_nonneg_right hvR (sub_nonneg.2 hmL))
 
 /-- (6)+(7): from `K < lam`: `2 p θ < (u + 2 lam)(p θ + h)` -/
-theorem fb7 (p h θ lam d0 u R D4 : ℝ) (hp : 0 < p) (hθ0 : 0 < θ) (hl0 : 0 < lam) (hl1 : lam < 1)
+private theorem fb7 (p h θ lam d0 u R D4 : ℝ) (hp : 0 < p) (hθ0 : 0 < θ) (hl0 : 0 < lam) (hl1 : lam < 1)
     (hhη : h ≤ 1 - lam) (hηu : 1 - lam < u) (hR1 : 1 < R) (c2 : θ * d0 ≤ h)
     (hD4 : 0 < D4) (hD4d : D4 ≤ d0) (hK : p * (R - lam) < D4 * (h + lam)) :
     2 * (p * θ) < (u + 2 * lam) * (p * θ + h) := by
@@ -1289,7 +1289,7 @@ theorem fb7 (p h θ lam d0 u R D4 : ℝ) (hp : 0 < p) (hθ0 : 0 < θ) (hl0 : 0 <
   linarith only [mul_pos hpθ (sub_pos.2 e2), mul_lt_mul_of_pos_left e1 (show 0 < u + 2 * lam by linarith)]
 
 /-- 3a-3c combined: `p D < (lam - m)(p θ + h)` -/
-theorem fb96 (p m h θ lam d0 R0 u v0 R D4 Q D : ℝ) (hp : 0 < p)
+private theorem fb96 (p m h θ lam d0 R0 u v0 R D4 Q D : ℝ) (hp : 0 < p)
     (hθ0 : 0 < θ) (hθ1 : θ < 1) (hl1 : lam < 1) (hmL : m ≤ lam) (hd0 : 0 < d0) (hR0 : 0 ≤ R0)
     (hhη : h ≤ 1 - lam) (hηu : 1 - lam < u) (hu1 : u < 1) (hv01 : 1 < v0) (hvR : v0 ≤ R)
     (eu : lam * u = v0 * (u - (1 - lam))) (hpv0 : p < v0)
@@ -1320,7 +1320,7 @@ theorem fb96 (p m h θ lam d0 R0 u v0 R D4 Q D : ℝ) (hp : 0 < p)
   exact lt_of_mul_lt_mul_left f4 (mul_pos hcR hR0').le
 
 /-- `D4 h < p R` independently of `Kge96` (A99 3d) -/
-theorem D4h96 (p m h θ lam d0 R0 R D4 Q : ℝ) (hp : 0 < p) (hm : 0 < m) (hh : 0 < h)
+private theorem D4h96 (p m h θ lam d0 R0 R D4 Q : ℝ) (hp : 0 < p) (hm : 0 < m) (hh : 0 < h)
     (hθ0 : 0 < θ) (hθ1 : θ < 1) (hmL : m ≤ lam) (hd0 : 0 < d0) (hR0 : 0 ≤ R0)
     (hhη : h ≤ 1 - lam) (hR1 : 1 < R) (k1 : R ≤ p + m)
     (eQ : Q = p * d0 * (R0 + θ * (1 - θ))) (hQ : Q ≤ lam * (θ - lam))
@@ -1347,7 +1347,7 @@ theorem D4h96 (p m h θ lam d0 R0 R D4 Q : ℝ) (hp : 0 < p) (hm : 0 < m) (hh : 
   nlinarith [mul_le_mul_of_nonneg_right hD41 hh.le]
 
 /-- tangent bound `p <= y*` in the form `p ((1 - θ) v0 + θ u) <= u v0` (`1/y* = σ/u + θ/v0`) -/
-theorem tang96 (c : Ctx x F s t) : (sdOf x).p * ((1 - (sdOf x).θ) * (sdOf x).v0 + (sdOf x).θ * (sdOf x).u) ≤
+private theorem tang96 (c : Ctx x F s t) : (sdOf x).p * ((1 - (sdOf x).θ) * (sdOf x).v0 + (sdOf x).θ * (sdOf x).u) ≤
     (sdOf x).u * (sdOf x).v0 := by
   have W := A54.wd_of A54.psiPos c.N
   have ha : 0 < ⟪F.N 3, x 0 - x 2⟫ := en_a3 F
@@ -1389,7 +1389,7 @@ theorem tang96 (c : Ctx x F s t) : (sdOf x).p * ((1 - (sdOf x).θ) * (sdOf x).v0
   linarith
 
 /-- the fallback scalar lemma at the wall point -/
-theorem fb_of (c : Ctx x F s t)
+private theorem fb_of (c : Ctx x F s t)
     (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
     (hDb : D96 x ≤ (sdOf x).lam * ((sdOf x).m / (sdOf x).d0 - (1 - (sdOf x).θ)))
     (hK : (sdOf x).p * ((sdOf x).R - (sdOf x).lam) < (sdOf x).D4 * ((sdOf x).h + (sdOf x).lam)) :
@@ -1424,7 +1424,7 @@ theorem fb_of (c : Ctx x F s t)
     (Qmu_alg a k) rfl hc hD4p (D4_le_d0 c hQ) hK
 
 /-- `D4 h < p R` (A99 3d) at the wall point -/
-theorem D4h_of (c : Ctx x F s t)
+private theorem D4h_of (c : Ctx x F s t)
     (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam)) :
     (sdOf x).D4 * (sdOf x).h < (sdOf x).p * (sdOf x).R := by
   have a := scA_of c
@@ -1439,7 +1439,7 @@ theorem D4h_of (c : Ctx x F s t)
 
 
 /-- scalar core of `z4 > z2`: `p g4 = F4 [(p + D4) g3 + e (p (R - lam) - D4 (h + lam))]` -/
-theorem d4s (W0 i0 e g3 g4 F4 L4 K4 p h lam D4 R : ℝ) (hF4 : 0 < F4) (hD4 : D4 = L4 / F4)
+private theorem d4s (W0 i0 e g3 g4 F4 L4 K4 p h lam D4 R : ℝ) (hF4 : 0 < F4) (hD4 : D4 = L4 / F4)
     (hR : R = (1 - L4) / F4 + K4 / F4) (hW : W0 = p * i0 + h * e)
     (hg4 : g4 = F4 * W0 + L4 * i0 + (K4 - L4 + 1) * e) (hp : 0 < p)
     (hpos : 0 < (p + D4) * g3 + e * (p * (R - lam) - D4 * (h + lam))) (hg3 : g3 = W0 + lam * e) : 0 < g4 := by
@@ -1513,7 +1513,7 @@ theorem d4_96 (c : Ctx x F s t)
   exact d4s _ _ _ _ _ (WallEdges.F4 x) (WallEdges.L4 x) (WallEdges.K4 x) (sdOf x).p (sdOf x).h (sdOf x).lam
     (sdOf x).D4 (sdOf x).R hF4 hD4 hR hW hg4' a.hp hpos hg3'
 
-theorem depths96 (c : Ctx x F s t)
+private theorem depths96 (c : Ctx x F s t)
     (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
     (hDb : D96 x ≤ (sdOf x).lam * ((sdOf x).m / (sdOf x).d0 - (1 - (sdOf x).θ)))
     {xs0 : ℝ} (hBC : ⟪x 2 - x 1, x 6 - x 1⟫ < 0)
@@ -1523,7 +1523,7 @@ theorem depths96 (c : Ctx x F s t)
   ⟨d3_96 c hQ hDb hBC hz2, d4_96 c hQ hDb hBC hz2, d6_96 c hQ hBC hz2⟩
 
 /-- 3a: finish for `V > U` -/
-theorem finish96 (c : Ctx x F s t) (h1t : 1 ≤ t)
+private theorem finish96 (c : Ctx x F s t) (h1t : 1 ≤ t)
     (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
     (hz : ⟪x 2 - x 1, Tw x (L0' (sdOf x))⟫ ≤ 0)
     (hDb : D96 x ≤ (sdOf x).lam * ((sdOf x).m / (sdOf x).d0 - (1 - (sdOf x).θ))) : Gen.SplitAny F := by

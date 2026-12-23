@@ -22,7 +22,7 @@ open Minimality.A59 Minimality.A46 Minimality.A88 Minimality.A65 Minimality.A95 
 
 variable {x : Fin 7 → ℝ³}
 
-theorem obl3 (F : S0xFac 9 s0x_S24 x) : oblX0 x 3 = Yf x 3 0 := ((TailK1aClose.yf_obl F 3).1).symm
+private theorem obl3 (F : S0xFac 9 s0x_S24 x) : oblX0 x 3 = Yf x 3 0 := ((TailK1aClose.yf_obl F 3).1).symm
 
 /-- `p - 1 = s (a - 1) + t (d - 1)` (A coordinates) -/
 theorem p_sub_one (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t) :

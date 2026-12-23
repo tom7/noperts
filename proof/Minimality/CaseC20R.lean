@@ -24,7 +24,7 @@ def rperm : Fin 7 → Fin 7 := ![4, 6, 3, 2, 0, 5, 1]
 
 lemma rperm_bijective : Function.Bijective rperm := by decide
 
-lemma image_rperm (x : Fin 7 → ℝ³) :
+private lemma image_rperm (x : Fin 7 → ℝ³) :
     Finset.univ.image (x ∘ rperm) = Finset.univ.image x := by
   ext p
   simp only [Finset.mem_image, Finset.mem_univ, true_and, Function.comp]

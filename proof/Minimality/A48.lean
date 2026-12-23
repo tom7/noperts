@@ -39,7 +39,7 @@ def patA48 : Fin 9 → Bool := fun t => decide (t = 3 ∨ t = 6 ∨ t = 7 ∨ t 
 theorem cycA48_ok : S0xCycOK s0x_S24 cycA48 patA48 := by
   unfold S0xCycOK; decide
 
-theorem rows_casesF : ∀ i j : Fin 5, i ≠ 2 → (j = i ∨ j = i + 1) → j ≠ 1 →
+private theorem rows_casesF : ∀ i j : Fin 5, i ≠ 2 → (j = i ∨ j = i + 1) → j ≠ 1 →
     (i = 0 ∧ j = 0) ∨ (i = 1 ∧ j = 2) ∨ (i = 3 ∧ j = 3) ∨ (i = 3 ∧ j = 4) ∨ (i = 4 ∧ j = 4) ∨
       (i = 4 ∧ j = 0) := by decide
 
@@ -47,11 +47,11 @@ theorem rows_cases : ∀ i j : ZMod 5, i ≠ 2 → (j = i ∨ j = i + 1) → j �
     (i = 0 ∧ j = 0) ∨ (i = 1 ∧ j = 2) ∨ (i = 3 ∧ j = 3) ∨ (i = 3 ∧ j = 4) ∨ (i = 4 ∧ j = 4) ∨
       (i = 4 ∧ j = 0) := rows_casesF
 
-theorem rows_cases4F : ∀ i j : Fin 5, i ≠ 2 → (j = i ∨ j = i + 1) → j ≠ 4 →
+private theorem rows_cases4F : ∀ i j : Fin 5, i ≠ 2 → (j = i ∨ j = i + 1) → j ≠ 4 →
     (i = 0 ∧ j = 0) ∨ (i = 0 ∧ j = 1) ∨ (i = 1 ∧ j = 1) ∨ (i = 1 ∧ j = 2) ∨ (i = 3 ∧ j = 3) ∨
       (i = 4 ∧ j = 0) := by decide
 
-theorem rows_cases4 : ∀ i j : ZMod 5, i ≠ 2 → (j = i ∨ j = i + 1) → j ≠ 4 →
+private theorem rows_cases4 : ∀ i j : ZMod 5, i ≠ 2 → (j = i ∨ j = i + 1) → j ≠ 4 →
     (i = 0 ∧ j = 0) ∨ (i = 0 ∧ j = 1) ∨ (i = 1 ∧ j = 1) ∨ (i = 1 ∧ j = 2) ∨ (i = 3 ∧ j = 3) ∨
       (i = 4 ∧ j = 0) := rows_cases4F
 
@@ -63,7 +63,7 @@ def RowOK48 (Z d1 d2 : ℝ³) (σ : ℝ) (dep E T : ℝ³) : Prop :=
     LexPos3 (σ * s * Minimality.det3 E T Z) (σ * s * Minimality.det3 E T d1)
       (σ * s * Minimality.det3 E T d2)
 
-theorem gram_row (E T Z Np N3 : ℝ³) (h1 : ⟪Z, Np⟫ = 0) (h2 : ⟪Z, N3⟫ = 0) :
+private theorem gram_row (E T Z Np N3 : ℝ³) (h1 : ⟪Z, Np⟫ = 0) (h2 : ⟪Z, N3⟫ = 0) :
     Minimality.det3 E T Z * Minimality.det3 Z Np N3 =
       ⟪Z, Z⟫ * (⟪E, Np⟫ * ⟪T, N3⟫ - ⟪E, N3⟫ * ⟪T, Np⟫) := by
   have := Gen.det3_mul_det3_ortho E T Z Z Np N3
@@ -112,7 +112,7 @@ section rows
 variable {y A G N Z Np N3 : ℝ³} {a b d A1 G1 q nz : ℝ}
 
 /-- case P (`d > b`, corner 4): rows. -/
-theorem rowP_00 (h : FD48 y A G N Z Np N3 a b d A1 G1 q nz) (hP : 0 < d - b)
+private theorem rowP_00 (h : FD48 y A G N Z Np N3 a b d A1 G1 q nz) (hP : 0 < d - b)
     {dep E T : ℝ³} (hdep : dep = -(A + N)) (hE : E = A + N) (hT : T = y - G) :
     RowOK48 Z ((-1 : ℝ) • Np) N3 (1 * Minimality.det3 Z Np N3) dep E T := by
   obtain ⟨zNp, z3, zz, yZ, AZ, GZ, NZ, hnz, yP, AP, GP, NP, y3, A3, G3, N3', ha, hb, hd, hq, hA1, hAq, hG⟩ := h
@@ -122,7 +122,7 @@ theorem rowP_00 (h : FD48 y A G N Z Np N3 a b d A1 G1 q nz) (hP : 0 < d - b)
   · simp only [inner_add_left, inner_sub_left, AP, NP, A3, N3', y3, G3, yP, GP]
     nlinarith [mul_pos (neg_pos.2 hAq) hP]
 
-theorem rowP_12 (h : FD48 y A G N Z Np N3 a b d A1 G1 q nz)
+private theorem rowP_12 (h : FD48 y A G N Z Np N3 a b d A1 G1 q nz)
     {dep E T : ℝ³} (hdep : dep = G - A) (hE : E = G - A) (hT : T = y - G) :
     RowOK48 Z ((-1 : ℝ) • Np) N3 (1 * Minimality.det3 Z Np N3) dep E T := by
   obtain ⟨zNp, z3, zz, yZ, AZ, GZ, NZ, hnz, yP, AP, GP, NP, y3, A3, G3, N3', ha, hb, hd, hq, hA1, hAq, hG⟩ := h
@@ -133,7 +133,7 @@ theorem rowP_12 (h : FD48 y A G N Z Np N3 a b d A1 G1 q nz)
   · simp only [inner_sub_left, AP, GP, A3, G3, y3, yP]
     nlinarith [mul_pos hd ha, mul_pos hb (sub_pos.2 hG), mul_pos hd (neg_pos.2 hA1)]
 
-theorem rowP_33 (h : FD48 y A G N Z Np N3 a b d A1 G1 q nz) (hP : 0 < d - b)
+private theorem rowP_33 (h : FD48 y A G N Z Np N3 a b d A1 G1 q nz) (hP : 0 < d - b)
     {dep E T : ℝ³} (hdep : dep = y - A) (hE : E = -y) (hT : T = y - G) :
     RowOK48 Z ((-1 : ℝ) • Np) N3 (1 * Minimality.det3 Z Np N3) dep E T := by
   obtain ⟨zNp, z3, zz, yZ, AZ, GZ, NZ, hnz, yP, AP, GP, NP, y3, A3, G3, N3', ha, hb, hd, hq, hA1, hAq, hG⟩ := h
@@ -144,7 +144,7 @@ theorem rowP_33 (h : FD48 y A G N Z Np N3 a b d A1 G1 q nz) (hP : 0 < d - b)
   · simp only [inner_neg_left, inner_sub_left, GP, G3, y3, yP]
     nlinarith [mul_pos ha hd, mul_pos hb (sub_pos.2 hG), mul_pos ha hP]
 
-theorem rowP_34 (h : FD48 y A G N Z Np N3 a b d A1 G1 q nz) (hP : 0 < d - b)
+private theorem rowP_34 (h : FD48 y A G N Z Np N3 a b d A1 G1 q nz) (hP : 0 < d - b)
     {dep E T : ℝ³} (hdep : dep = -A) (hE : E = -y) (hT : T = y - G) :
     RowOK48 Z ((-1 : ℝ) • Np) N3 (1 * Minimality.det3 Z Np N3) dep E T := by
   obtain ⟨zNp, z3, zz, yZ, AZ, GZ, NZ, hnz, yP, AP, GP, NP, y3, A3, G3, N3', ha, hb, hd, hq, hA1, hAq, hG⟩ := h
@@ -155,7 +155,7 @@ theorem rowP_34 (h : FD48 y A G N Z Np N3 a b d A1 G1 q nz) (hP : 0 < d - b)
   · simp only [inner_neg_left, inner_sub_left, GP, G3, y3, yP]
     nlinarith [mul_pos ha hd, mul_pos hb (sub_pos.2 hG), mul_pos ha hP]
 
-theorem rowP_44 (h : FD48 y A G N Z Np N3 a b d A1 G1 q nz) (hP : 0 < d - b)
+private theorem rowP_44 (h : FD48 y A G N Z Np N3 a b d A1 G1 q nz) (hP : 0 < d - b)
     {dep E T : ℝ³} (hdep : dep = -A) (hE : E = -N) (hT : T = y - G) :
     RowOK48 Z ((-1 : ℝ) • Np) N3 (1 * Minimality.det3 Z Np N3) dep E T := by
   obtain ⟨zNp, z3, zz, yZ, AZ, GZ, NZ, hnz, yP, AP, GP, NP, y3, A3, G3, N3', ha, hb, hd, hq, hA1, hAq, hG⟩ := h
@@ -166,7 +166,7 @@ theorem rowP_44 (h : FD48 y A G N Z Np N3 a b d A1 G1 q nz) (hP : 0 < d - b)
   · simp only [inner_neg_left, inner_sub_left, NP, N3', y3, G3, yP, GP]
     nlinarith [mul_pos hq hP]
 
-theorem rowP_40 (h : FD48 y A G N Z Np N3 a b d A1 G1 q nz) (hP : 0 < d - b)
+private theorem rowP_40 (h : FD48 y A G N Z Np N3 a b d A1 G1 q nz) (hP : 0 < d - b)
     {dep E T : ℝ³} (hdep : dep = -(A + N)) (hE : E = -N) (hT : T = y - G) :
     RowOK48 Z ((-1 : ℝ) • Np) N3 (1 * Minimality.det3 Z Np N3) dep E T := by
   obtain ⟨zNp, z3, zz, yZ, AZ, GZ, NZ, hnz, yP, AP, GP, NP, y3, A3, G3, N3', ha, hb, hd, hq, hA1, hAq, hG⟩ := h
@@ -177,7 +177,7 @@ theorem rowP_40 (h : FD48 y A G N Z Np N3 a b d A1 G1 q nz) (hP : 0 < d - b)
     nlinarith [mul_pos hq hP]
 
 /-- case N (`d < b`, corner 5): rows. -/
-theorem rowN_00 (h : FD48 y A G N Z Np N3 a b d A1 G1 q nz) (hP : 0 < b - d)
+private theorem rowN_00 (h : FD48 y A G N Z Np N3 a b d A1 G1 q nz) (hP : 0 < b - d)
     {dep E T : ℝ³} (hdep : dep = -N) (hE : E = A + N) (hT : T = y - G) :
     RowOK48 Z ((1 : ℝ) • Np) N3 ((-1) * Minimality.det3 Z Np N3) dep E T := by
   obtain ⟨zNp, z3, zz, yZ, AZ, GZ, NZ, hnz, yP, AP, GP, NP, y3, A3, G3, N3', ha, hb, hd, hq, hA1, hAq, hG⟩ := h
@@ -187,7 +187,7 @@ theorem rowN_00 (h : FD48 y A G N Z Np N3 a b d A1 G1 q nz) (hP : 0 < b - d)
   · simp only [inner_add_left, inner_sub_left, AP, NP, A3, N3', y3, G3, yP, GP]
     nlinarith [mul_pos (neg_pos.2 hAq) hP]
 
-theorem rowN_01 (h : FD48 y A G N Z Np N3 a b d A1 G1 q nz) (hP : 0 < b - d)
+private theorem rowN_01 (h : FD48 y A G N Z Np N3 a b d A1 G1 q nz) (hP : 0 < b - d)
     {dep E T : ℝ³} (hdep : dep = A) (hE : E = A + N) (hT : T = y - G) :
     RowOK48 Z ((1 : ℝ) • Np) N3 ((-1) * Minimality.det3 Z Np N3) dep E T := by
   obtain ⟨zNp, z3, zz, yZ, AZ, GZ, NZ, hnz, yP, AP, GP, NP, y3, A3, G3, N3', ha, hb, hd, hq, hA1, hAq, hG⟩ := h
@@ -198,7 +198,7 @@ theorem rowN_01 (h : FD48 y A G N Z Np N3 a b d A1 G1 q nz) (hP : 0 < b - d)
   · simp only [inner_add_left, inner_sub_left, AP, NP, A3, N3', y3, G3, yP, GP]
     nlinarith [mul_pos (neg_pos.2 hAq) hP]
 
-theorem rowN_11 (h : FD48 y A G N Z Np N3 a b d A1 G1 q nz)
+private theorem rowN_11 (h : FD48 y A G N Z Np N3 a b d A1 G1 q nz)
     {dep E T : ℝ³} (hdep : dep = A) (hE : E = G - A) (hT : T = y - G) :
     RowOK48 Z ((1 : ℝ) • Np) N3 ((-1) * Minimality.det3 Z Np N3) dep E T := by
   obtain ⟨zNp, z3, zz, yZ, AZ, GZ, NZ, hnz, yP, AP, GP, NP, y3, A3, G3, N3', ha, hb, hd, hq, hA1, hAq, hG⟩ := h
@@ -209,7 +209,7 @@ theorem rowN_11 (h : FD48 y A G N Z Np N3 a b d A1 G1 q nz)
   · simp only [inner_sub_left, AP, GP, A3, G3, y3, yP]
     nlinarith [mul_pos hd ha, mul_pos hb (sub_pos.2 hG), mul_pos hd (neg_pos.2 hA1)]
 
-theorem rowN_12 (h : FD48 y A G N Z Np N3 a b d A1 G1 q nz)
+private theorem rowN_12 (h : FD48 y A G N Z Np N3 a b d A1 G1 q nz)
     {dep E T : ℝ³} (hdep : dep = G) (hE : E = G - A) (hT : T = y - G) :
     RowOK48 Z ((1 : ℝ) • Np) N3 ((-1) * Minimality.det3 Z Np N3) dep E T := by
   obtain ⟨zNp, z3, zz, yZ, AZ, GZ, NZ, hnz, yP, AP, GP, NP, y3, A3, G3, N3', ha, hb, hd, hq, hA1, hAq, hG⟩ := h
@@ -220,7 +220,7 @@ theorem rowN_12 (h : FD48 y A G N Z Np N3 a b d A1 G1 q nz)
   · simp only [inner_sub_left, AP, GP, A3, G3, y3, yP]
     nlinarith [mul_pos hd ha, mul_pos hb (sub_pos.2 hG), mul_pos hd (neg_pos.2 hA1)]
 
-theorem rowN_33 (h : FD48 y A G N Z Np N3 a b d A1 G1 q nz)
+private theorem rowN_33 (h : FD48 y A G N Z Np N3 a b d A1 G1 q nz)
     {dep E T : ℝ³} (hdep : dep = y) (hE : E = -y) (hT : T = y - G) :
     RowOK48 Z ((1 : ℝ) • Np) N3 ((-1) * Minimality.det3 Z Np N3) dep E T := by
   obtain ⟨zNp, z3, zz, yZ, AZ, GZ, NZ, hnz, yP, AP, GP, NP, y3, A3, G3, N3', ha, hb, hd, hq, hA1, hAq, hG⟩ := h
@@ -231,7 +231,7 @@ theorem rowN_33 (h : FD48 y A G N Z Np N3 a b d A1 G1 q nz)
   · simp only [inner_neg_left, inner_sub_left, GP, G3, y3, yP]
     nlinarith [mul_pos ha hd, mul_pos hb (neg_pos.2 (show G1 < 0 by linarith))]
 
-theorem rowN_40 (h : FD48 y A G N Z Np N3 a b d A1 G1 q nz) (hP : 0 < b - d)
+private theorem rowN_40 (h : FD48 y A G N Z Np N3 a b d A1 G1 q nz) (hP : 0 < b - d)
     {dep E T : ℝ³} (hdep : dep = -N) (hE : E = -N) (hT : T = y - G) :
     RowOK48 Z ((1 : ℝ) • Np) N3 ((-1) * Minimality.det3 Z Np N3) dep E T := by
   obtain ⟨zNp, z3, zz, yZ, AZ, GZ, NZ, hnz, yP, AP, GP, NP, y3, A3, G3, N3', ha, hb, hd, hq, hA1, hAq, hG⟩ := h
@@ -258,7 +258,7 @@ structure CoplData (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (Z : ℝ³) : 
   hMN : ⟪x 4 - x 0, x 5 - x 0⟫ < 0
   hDN : 0 < ⟪x 4 - x 6, x 5 - x 0⟫
 
-theorem fd_of_copl (F : S0xFac 9 s0x_S24 x) {Z : ℝ³} (C : CoplData x F Z) :
+private theorem fd_of_copl (F : S0xFac 9 s0x_S24 x) {Z : ℝ³} (C : CoplData x F Z) :
     ∃ (Np : ℝ³) (a b d A1 G1 q nz : ℝ),
       FD48 (x 2 - x 5) (x 4 - x 5) (x 6 - x 5) (x 5 - x 0) Z Np (F.N 3) a b d A1 G1 q nz ∧
       ⟪F.N 3, x 2 - x 6⟫ = d - b ∧ ⟪F.N 3, Np⟫ = 0 ∧ ⟪Np, Np⟫ = q ∧ a = ⟪x 2 - x 5, x 5 - x 0⟫ := by
@@ -326,7 +326,7 @@ theorem fd_of_copl (F : S0xFac 9 s0x_S24 x) {Z : ℝ³} (C : CoplData x F Z) :
 
 /-! ## the split -/
 
-theorem facets48 (F : S0xFac 9 s0x_S24 x) {Z Np : ℝ³} (s2 : ℝ) (hS : SweepSigns F Z)
+private theorem facets48 (F : S0xFac 9 s0x_S24 x) {Z Np : ℝ³} (s2 : ℝ) (hS : SweepSigns F Z)
     (h8 : 0 < ⟪F.N 8, Z⟫) (h3Np : ⟪F.N 3, Np⟫ = 0) (h3n : 0 < ⟪F.N 3, F.N 3⟫) :
     ∀ t : Fin 9, LexPos3 (if patA48 t then ⟪F.N t, Z⟫ else -⟪F.N t, Z⟫)
       (if patA48 t then ⟪F.N t, s2 • Np⟫ else -⟪F.N t, s2 • Np⟫)

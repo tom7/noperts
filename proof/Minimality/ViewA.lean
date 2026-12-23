@@ -82,13 +82,13 @@ theorem v1A_inner {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fin 9) :
     ⟪F.N t, v1A x⟫ = -(F.f t (x 0) - F.f t (x 1)) + omega4 x * (F.f t (x 2) - F.f t (x 1)) := by
   simp [v1A, inner_add_right, real_inner_smul_right, F.inner_sub, inner_neg_right]
 
-theorem v2A_inner {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fin 9) :
+private theorem v2A_inner {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fin 9) :
     ⟪F.N t, v2A x⟫ = F.f t (x 6) - F.f t (x 1) := by
   simp [v2A, F.inner_sub]
 
 /-- **Target 1 (generic facing identity)**: `b * <N_t, u0> = [f_t(x4) - f_t(x0)] - c [f_t(x6) - f_t(x0)]`,
 `b = Yf x 4 1`, `c = Yf x 4 2`, `f_t = F.f t`, `N_t = F.N t`. -/
-theorem facing_identity {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fin 9) :
+private theorem facing_identity {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fin 9) :
     frameY x 1 0 2 6 4 1 * ⟪F.N t, uViewA x⟫ =
       (F.f t (x 4) - F.f t (x 0)) - frameY x 1 0 2 6 4 2 * (F.f t (x 6) - F.f t (x 0)) := by
   rw [uA_inner]
@@ -118,7 +118,7 @@ theorem N0_v2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   rw [v2A_inner, z F 0 1 (by decide)]
   exact ⟨by ring, ng F 0 6 (by decide)⟩
 
-theorem N2_u0 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
+private theorem N2_u0 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     ⟪F.N 2, uViewA x⟫ = (omega4 x + 1) * (-F.f 2 (x 1)) ∧ 0 < -F.f 2 (x 1) := by
   rw [uA_inner, z F 2 0 (by decide), z F 2 2 (by decide)]
   exact ⟨by ring, by linarith [ng F 2 1 (by decide)]⟩

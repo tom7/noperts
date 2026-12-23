@@ -163,14 +163,14 @@ end generic
 /-- The rim cycle `p r q s`. -/
 def cyc4 (p q r s : Fin 7) : ZMod 4 → Fin 7 := ![p, q, r, s]
 
-theorem cyc_inj {p q r s : Fin 7} (h : p ≠ q ∧ p ≠ r ∧ p ≠ s ∧ q ≠ r ∧ q ≠ s ∧ r ≠ s) :
+private theorem cyc_inj {p q r s : Fin 7} (h : p ≠ q ∧ p ≠ r ∧ p ≠ s ∧ q ≠ r ∧ q ≠ s ∧ r ≠ s) :
     Function.Injective (cyc4 p r q s) := by
   obtain ⟨h1, h2, h3, h4, h5, h6⟩ := h
   intro a b hab
   fin_cases a <;> fin_cases b <;>
     first | rfl | (exfalso; simp only [cyc4] at hab; simp_all [eq_comm])
 
-theorem rim_rows_gen {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)) (Y : ℝ³) {p q r s : Fin 7}
+private theorem rim_rows_gen {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)) (Y : ℝ³) {p q r s : Fin 7}
     {f g a1 a2 : Fin 9} {U D : Finset (Fin 9)}
     (hc : Function.Injective (cyc4 p r q s))
     (hud : S0xCycUD s0x_S29 (cyc4 p r q s) U D)
@@ -196,21 +196,21 @@ theorem rim_rows_gen {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.ima
       (hD f hfD) (hD g hgD) (hU a1 h1U) (hU a2 h2U)
   · exact hcon
 
-theorem facing_neg {x : Fin 7 → ℝ³} (N : NF29 x) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) {σ : Fin 9 → ℝ}
+private theorem facing_neg {x : Fin 7 → ℝ³} (N : NF29 x) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) {σ : Fin 9 → ℝ}
     {v : Fin 3 → ℝ} (hv : ConeS σ a b h c e k s t v) {i : Fin 9} (hσ : σ i = -1) :
     ⟪(s0x_fac29 N.facets).N i, Y N (v 0) (v 1) (v 2)⟫ < 0 := by
   rw [inner_Y, ff_eq L]
   have := sgnNeg hσ (hv i)
   nlinarith [stageG_D2pos N]
 
-theorem facing_pos {x : Fin 7 → ℝ³} (N : NF29 x) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) {σ : Fin 9 → ℝ}
+private theorem facing_pos {x : Fin 7 → ℝ³} (N : NF29 x) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) {σ : Fin 9 → ℝ}
     {v : Fin 3 → ℝ} (hv : ConeS σ a b h c e k s t v) {i : Fin 9} (hσ : σ i = 1) :
     0 < ⟪(s0x_fac29 N.facets).N i, Y N (v 0) (v 1) (v 2)⟫ := by
   rw [inner_Y, ff_eq L]
   have := sgnPos hσ (hv i)
   nlinarith [stageG_D2pos N]
 
-theorem strict_gen {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)) {a b h c e k s t : ℝ}
+private theorem strict_gen {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)) {a b h c e k s t : ℝ}
     (L : Lt N a b h c e k s t) {σ : Fin 9 → ℝ} {v : Fin 3 → ℝ} (hv : ConeS σ a b h c e k s t v)
     {p q r s' : Fin 7} {f g a1 a2 : Fin 9} {D : Finset (Fin 9)}
     (hσD : ∀ i ∈ D, σ i = -1) (hσU : ∀ i ∈ (univ \ D : Finset (Fin 9)), σ i = 1)
@@ -244,7 +244,7 @@ def rimPair12 : Fin 12 → Fin 4 → Fin 7 × Fin 7 :=
 local macro "sgnD" : tactic =>
   `(tactic| (intro t ht; fin_cases t <;> first | (exfalso; revert ht; decide) | simp [rimSgn12]))
 
-theorem strict3 {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)) {a b h c e k s t : ℝ}
+private theorem strict3 {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)) {a b h c e k s t : ℝ}
     (L : Lt N a b h c e k s t) {v : Fin 3 → ℝ} (hv : ConeS (rimSgn12 3) a b h c e k s t v) :
     ⟪x 1, Y N (v 0) (v 1) (v 2)⟫ ≤ ⟪x 0, Y N (v 0) (v 1) (v 2)⟫ ∧
     ⟪x 1, Y N (v 0) (v 1) (v 2)⟫ ≤ ⟪x 4, Y N (v 0) (v 1) (v 2)⟫ ∧
@@ -253,7 +253,7 @@ theorem strict3 {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)
   strict_gen N hN L hv (D := {0, 4}) (f := 0) (g := 4) (a1 := 1) (a2 := 2) (by sgnD) (by sgnD)
     (cyc_inj (by decide)) (by unfold S0xCycUD; intro i; fin_cases i <;> decide) (by decide) (by decide)
 
-theorem strict4 {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)) {a b h c e k s t : ℝ}
+private theorem strict4 {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)) {a b h c e k s t : ℝ}
     (L : Lt N a b h c e k s t) {v : Fin 3 → ℝ} (hv : ConeS (rimSgn12 4) a b h c e k s t v) :
     ⟪x 0, Y N (v 0) (v 1) (v 2)⟫ ≤ ⟪x 2, Y N (v 0) (v 1) (v 2)⟫ ∧
     ⟪x 0, Y N (v 0) (v 1) (v 2)⟫ ≤ ⟪x 5, Y N (v 0) (v 1) (v 2)⟫ ∧
@@ -262,7 +262,7 @@ theorem strict4 {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)
   strict_gen N hN L hv (D := {2, 3}) (f := 2) (g := 3) (a1 := 0) (a2 := 6) (by sgnD) (by sgnD)
     (cyc_inj (by decide)) (by unfold S0xCycUD; intro i; fin_cases i <;> decide) (by decide) (by decide)
 
-theorem strict5 {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)) {a b h c e k s t : ℝ}
+private theorem strict5 {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)) {a b h c e k s t : ℝ}
     (L : Lt N a b h c e k s t) {v : Fin 3 → ℝ} (hv : ConeS (rimSgn12 5) a b h c e k s t v) :
     ⟪x 0, Y N (v 0) (v 1) (v 2)⟫ ≤ ⟪x 1, Y N (v 0) (v 1) (v 2)⟫ ∧
     ⟪x 0, Y N (v 0) (v 1) (v 2)⟫ ≤ ⟪x 3, Y N (v 0) (v 1) (v 2)⟫ ∧
@@ -271,7 +271,7 @@ theorem strict5 {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)
   strict_gen N hN L hv (D := {0, 2}) (f := 0) (g := 2) (a1 := 1) (a2 := 4) (by sgnD) (by sgnD)
     (cyc_inj (by decide)) (by unfold S0xCycUD; intro i; fin_cases i <;> decide) (by decide) (by decide)
 
-theorem strict6 {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)) {a b h c e k s t : ℝ}
+private theorem strict6 {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)) {a b h c e k s t : ℝ}
     (L : Lt N a b h c e k s t) {v : Fin 3 → ℝ} (hv : ConeS (rimSgn12 6) a b h c e k s t v) :
     ⟪x 0, Y N (v 0) (v 1) (v 2)⟫ ≤ ⟪x 2, Y N (v 0) (v 1) (v 2)⟫ ∧
     ⟪x 0, Y N (v 0) (v 1) (v 2)⟫ ≤ ⟪x 5, Y N (v 0) (v 1) (v 2)⟫ ∧
@@ -280,7 +280,7 @@ theorem strict6 {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)
   strict_gen N hN L hv (D := {0, 1}) (f := 0) (g := 1) (a1 := 2) (a2 := 4) (by sgnD) (by sgnD)
     (cyc_inj (by decide)) (by unfold S0xCycUD; intro i; fin_cases i <;> decide) (by decide) (by decide)
 
-theorem strict7 {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)) {a b h c e k s t : ℝ}
+private theorem strict7 {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)) {a b h c e k s t : ℝ}
     (L : Lt N a b h c e k s t) {v : Fin 3 → ℝ} (hv : ConeS (rimSgn12 7) a b h c e k s t v) :
     ⟪x 3, Y N (v 0) (v 1) (v 2)⟫ ≤ ⟪x 0, Y N (v 0) (v 1) (v 2)⟫ ∧
     ⟪x 3, Y N (v 0) (v 1) (v 2)⟫ ≤ ⟪x 6, Y N (v 0) (v 1) (v 2)⟫ ∧
@@ -289,7 +289,7 @@ theorem strict7 {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)
   strict_gen N hN L hv (D := {3, 8}) (f := 3) (g := 8) (a1 := 2) (a2 := 1) (by sgnD) (by sgnD)
     (cyc_inj (by decide)) (by unfold S0xCycUD; intro i; fin_cases i <;> decide) (by decide) (by decide)
 
-theorem strict8 {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)) {a b h c e k s t : ℝ}
+private theorem strict8 {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)) {a b h c e k s t : ℝ}
     (L : Lt N a b h c e k s t) {v : Fin 3 → ℝ} (hv : ConeS (rimSgn12 8) a b h c e k s t v) :
     ⟪x 0, Y N (v 0) (v 1) (v 2)⟫ ≤ ⟪x 1, Y N (v 0) (v 1) (v 2)⟫ ∧
     ⟪x 0, Y N (v 0) (v 1) (v 2)⟫ ≤ ⟪x 3, Y N (v 0) (v 1) (v 2)⟫ ∧
@@ -298,7 +298,7 @@ theorem strict8 {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)
   strict_gen N hN L hv (D := {1, 3}) (f := 1) (g := 3) (a1 := 0) (a2 := 5) (by sgnD) (by sgnD)
     (cyc_inj (by decide)) (by unfold S0xCycUD; intro i; fin_cases i <;> decide) (by decide) (by decide)
 
-theorem strict9 {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)) {a b h c e k s t : ℝ}
+private theorem strict9 {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)) {a b h c e k s t : ℝ}
     (L : Lt N a b h c e k s t) {v : Fin 3 → ℝ} (hv : ConeS (rimSgn12 9) a b h c e k s t v) :
     ⟪x 2, Y N (v 0) (v 1) (v 2)⟫ ≤ ⟪x 1, Y N (v 0) (v 1) (v 2)⟫ ∧
     ⟪x 2, Y N (v 0) (v 1) (v 2)⟫ ≤ ⟪x 3, Y N (v 0) (v 1) (v 2)⟫ ∧
@@ -307,7 +307,7 @@ theorem strict9 {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)
   strict_gen N hN L hv (D := {4, 6}) (f := 4) (g := 6) (a1 := 0) (a2 := 5) (by sgnD) (by sgnD)
     (cyc_inj (by decide)) (by unfold S0xCycUD; intro i; fin_cases i <;> decide) (by decide) (by decide)
 
-theorem strict10 {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)) {a b h c e k s t : ℝ}
+private theorem strict10 {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)) {a b h c e k s t : ℝ}
     (L : Lt N a b h c e k s t) {v : Fin 3 → ℝ} (hv : ConeS (rimSgn12 10) a b h c e k s t v) :
     ⟪x 3, Y N (v 0) (v 1) (v 2)⟫ ≤ ⟪x 2, Y N (v 0) (v 1) (v 2)⟫ ∧
     ⟪x 3, Y N (v 0) (v 1) (v 2)⟫ ≤ ⟪x 6, Y N (v 0) (v 1) (v 2)⟫ ∧
@@ -316,7 +316,7 @@ theorem strict10 {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x
   strict_gen N hN L hv (D := {6, 7}) (f := 6) (g := 7) (a1 := 2) (a2 := 4) (by sgnD) (by sgnD)
     (cyc_inj (by decide)) (by unfold S0xCycUD; intro i; fin_cases i <;> decide) (by decide) (by decide)
 
-theorem strict11 {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)) {a b h c e k s t : ℝ}
+private theorem strict11 {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)) {a b h c e k s t : ℝ}
     (L : Lt N a b h c e k s t) {v : Fin 3 → ℝ} (hv : ConeS (rimSgn12 11) a b h c e k s t v) :
     ⟪x 3, Y N (v 0) (v 1) (v 2)⟫ ≤ ⟪x 4, Y N (v 0) (v 1) (v 2)⟫ ∧
     ⟪x 3, Y N (v 0) (v 1) (v 2)⟫ ≤ ⟪x 5, Y N (v 0) (v 1) (v 2)⟫ ∧
@@ -325,7 +325,7 @@ theorem strict11 {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x
   strict_gen N hN L hv (D := {7, 8}) (f := 7) (g := 8) (a1 := 6) (a2 := 5) (by sgnD) (by sgnD)
     (cyc_inj (by decide)) (by unfold S0xCycUD; intro i; fin_cases i <;> decide) (by decide) (by decide)
 
-theorem strict_rows12 {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0)
+private theorem strict_rows12 {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0)
     (hb0 : 0 < N.b0) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) (m : Fin 12) {v : Fin 3 → ℝ}
     (hv : ConeS (rimSgn12 m) a b h c e k s t v) (i : Fin 4) :
     ⟪x (rimPair12 m i).1, Y N (v 0) (v 1) (v 2)⟫ ≤ ⟪x (rimPair12 m i).2, Y N (v 0) (v 1) (v 2)⟫ := by

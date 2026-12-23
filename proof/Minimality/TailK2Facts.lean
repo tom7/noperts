@@ -23,7 +23,7 @@ theorem bil_comm (g00 g11 g22 g01 g02 g12 u0 u1 u2 v0 v1 v2 : ℝ) :
 /-- (F2) `z4 - z3 = <x4 - x3, u>_G > 0` from rows `R4Q = <u, rho4>`, `T12346 = <u, r12>`,
 `g < 0`, `d4 > 0`, `p < a`, `a + c > 1`, `b > 0`, and `|u|_G^2 > 0`.
 `x4 - x3 = y1 rho4 + y2 r12 + c0 u`; strictness from `c0 |u|_G^2` (`c0 > 0` iff `a > p`). -/
-theorem tailK2_f2 (p q r a b c g00 g11 g22 g01 g02 g12 : ℝ)
+private theorem tailK2_f2 (p q r a b c g00 g11 g22 g01 g02 g12 : ℝ)
     (hp : 0 < p) (ha : 0 < a) (hb : 0 < b) (hW : 0 < q + r - 1) (hk : 0 < a + c - 1)
     (hpa : p < a)
     (hg : b * (p + r) - (a + c - 1) * (q - 1) < 0)

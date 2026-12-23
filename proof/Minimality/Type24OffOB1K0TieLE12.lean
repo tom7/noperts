@@ -24,7 +24,7 @@ namespace Minimality.T24.K0fc
 
 variable {x : Fin 7 → ℝ³}
 
-theorem k0tie_d016_neg (A B C a1 b1 c1 b2 g : ℝ) (hA : 0 < A) (hB : 0 < B) (hg : 0 < g)
+private theorem k0tie_d016_neg (A B C a1 b1 c1 b2 g : ℝ) (hA : 0 < A) (hB : 0 < B) (hg : 0 < g)
     (ha0 : 0 ≤ a1) (ha1 : a1 ≤ 1) (hb1 : 0 < b1)
     (hc1 : 0 < c1) (hbc : b1 + c1 < 1) (hW : 0 < c1 * b2 - b1 * g) (htie : C * g = B * b2) :
     -A * a1 * (1 - a1) + B * b1 ^ 2 - C * c1 * (1 - c1) < 0 := by
@@ -50,7 +50,7 @@ theorem k0le_lexne (a b d0 d1 d2 : ℝ³)
   · exact k0r4z_lexne a b d0 d1 d2 (Or.inr h)
   · exact k0e36_lexne3 a b d0 d1 d2 h
 
-theorem k0le_basis (a b c v : ℝ³) (h : det3 a b c ≠ 0) (ha : ⟪v, a⟫ = 0) (hb : ⟪v, b⟫ = 0)
+private theorem k0le_basis (a b c v : ℝ³) (h : det3 a b c ≠ 0) (ha : ⟪v, a⟫ = 0) (hb : ⟪v, b⟫ = 0)
     (hc : ⟪v, c⟫ = 0) : v = 0 := by
   simp only [det3_expand, PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply,
     conj_trivial] at h ha hb hc
@@ -74,34 +74,34 @@ theorem k0le_basis (a b c v : ℝ³) (h : det3 a b c ≠ 0) (ha : ⟪v, a⟫ = 0
     exact (mul_eq_zero.1 this).resolve_left h
   ext i; fin_cases i <;> simp [e0, e1, e2]
 
-theorem k0le_nz (a b c v : ℝ³) (h : det3 a b c ≠ 0) (hv : v ≠ 0) :
+private theorem k0le_nz (a b c v : ℝ³) (h : det3 a b c ≠ 0) (hv : v ≠ 0) :
     ⟪v, a⟫ ≠ 0 ∨ ⟪v, b⟫ ≠ 0 ∨ ⟪v, c⟫ ≠ 0 := by
   by_contra hh; push Not at hh
   exact hv (k0le_basis a b c v h hh.1 hh.2.1 hh.2.2)
 
 def k0le_L12 : Fin 3 → Lev := ![.pair 2 1, .pair 2 4, .pair 0 4]
 
-theorem k0le_ok12_1 : viewOK k0le_L12 k0tl_c01635 {0, 2, 5, 6, 7} {1, 3, 4, 8}
+private theorem k0le_ok12_1 : viewOK k0le_L12 k0tl_c01635 {0, 2, 5, 6, 7} {1, 3, 4, 8}
     [(3, 0, .neg), (4, 0, .neg), (8, 0, .neg)]
     [[(1, 0, 0, .neg)], [(3, 6, 0, .pos)], [(0, 5, 0, .neg)]] []
     [[(6, 1), (1, 6)], [(5, 3), (3, 5)]] = true := by decide
 
-theorem k0le_ok12_2 : viewOK k0le_L12 k0tl_c01635 {0, 2, 5, 6, 7} {1, 3, 4, 8}
+private theorem k0le_ok12_2 : viewOK k0le_L12 k0tl_c01635 {0, 2, 5, 6, 7} {1, 3, 4, 8}
     [(3, 0, .neg), (4, 0, .neg), (8, 0, .neg)]
     [[(1, 0, 0, .neg)], [(3, 6, 0, .pos)], [(5, 3, 0, .pos)]] []
     [[(6, 1), (1, 6)], [(0, 5), (5, 0)]] = true := by decide
 
-theorem k0le_ok12_3 : viewOK k0le_L12 k0tl_c01635 {0, 2, 5, 6, 7} {1, 3, 4, 8}
+private theorem k0le_ok12_3 : viewOK k0le_L12 k0tl_c01635 {0, 2, 5, 6, 7} {1, 3, 4, 8}
     [(3, 0, .neg), (4, 0, .neg), (8, 0, .neg)]
     [[(6, 1, 0, .pos)], [(3, 6, 0, .pos)], [(0, 5, 0, .neg)]] []
     [[(1, 0), (0, 1)], [(5, 3), (3, 5)]] = true := by decide
 
-theorem k0le_ok12_4 : viewOK k0le_L12 k0tl_c01635 {0, 2, 5, 6, 7} {1, 3, 4, 8}
+private theorem k0le_ok12_4 : viewOK k0le_L12 k0tl_c01635 {0, 2, 5, 6, 7} {1, 3, 4, 8}
     [(3, 0, .neg), (4, 0, .neg), (8, 0, .neg)]
     [[(6, 1, 0, .pos)], [(3, 6, 0, .pos)], [(5, 3, 0, .pos)]] []
     [[(1, 0), (0, 1)], [(0, 5), (5, 0)]] = true := by decide
 
-theorem lexAny_of_e12w (F : S0xFac 9 s0x_S24 x) (hD : det3 (x 2 - x 1) (x 2 - x 4) (x 0 - x 4) ≠ 0)
+private theorem lexAny_of_e12w (F : S0xFac 9 s0x_S24 x) (hD : det3 (x 2 - x 1) (x 2 - x 4) (x 0 - x 4) ≠ 0)
     (h3 : F.f 3 (x 2) < F.f 3 (x 1)) (h4 : F.f 4 (x 2) < F.f 4 (x 1))
     (h8 : F.f 8 (x 2) < F.f 8 (x 1)) (r36 : 0 < ⟪x 3 - x 6, x 2 - x 1⟫)
     (hO : ⟪x 1 - x 0, x 2 - x 1⟫ < 0 ∨ 0 < ⟪x 6 - x 1, x 2 - x 1⟫)
@@ -142,7 +142,7 @@ theorem lexAny_of_e12w (F : S0xFac 9 s0x_S24 x) (hD : det3 (x 2 - x 1) (x 2 - x 
       ⟨k0r4z_pos _ _ _ e2, k0r4z_pos _ _ _ r36, k0r4z_pos _ _ _ e4⟩
       [] trivial [[(1, 0), (0, 1)], [(0, 5), (5, 0)]] ⟨l10, l05⟩ k0le_ok12_4
 
-theorem k0le_h5 (p q z0 z3 : ℝ) (hp : 0 < p) (hp1 : p ≤ 1) (hz3 : 0 < z3)
+private theorem k0le_h5 (p q z0 z3 : ℝ) (hp : 0 < p) (hp1 : p ≤ 1) (hz3 : 0 < z3)
     (hpq : 1 < p + q) :
     (1 - p) * z0 - q * z3 < 0 ∨ 0 < p * z0 + (q - 1) * z3 := by
   by_contra hh; push Not at hh
@@ -151,7 +151,7 @@ theorem k0le_h5 (p q z0 z3 : ℝ) (hp : 0 < p) (hp1 : p ≤ 1) (hz3 : 0 < z3)
     mul_pos hz3 (sub_pos.2 hpq)]
 
 set_option maxHeartbeats 1000000 in
-theorem k0R4_tie_core (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x) (a1 b1 c1 a2 b2 g p q : ℝ)
+private theorem k0R4_tie_core (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x) (a1 b1 c1 a2 b2 g p q : ℝ)
     (hx1 : x 1 - x 4 = a1 • (x 0 - x 4) + b1 • (x 3 - x 4) + c1 • (x 6 - x 4))
     (hx2 : x 2 - x 4 = a2 • (x 0 - x 4) + b2 • (x 3 - x 4) + g • (x 6 - x 4))
     (hx5 : x 5 - x 4 = p • (x 0 - x 4) + q • (x 3 - x 4))
@@ -241,7 +241,7 @@ theorem k0R4_tie_core (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x) (a1 b1 c1 a2 b2 
   exact lexAny_of_e12w F hD' f3 f4 f8 r36 hOd h5
 
 
-theorem k0R4_tie_V (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x) (a1 b1 c1 a2 b2 g p q : ℝ)
+private theorem k0R4_tie_V (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x) (a1 b1 c1 a2 b2 g p q : ℝ)
     (hx1 : x 1 - x 4 = a1 • (x 0 - x 4) + b1 • (x 3 - x 4) + c1 • (x 6 - x 4))
     (hx2 : x 2 - x 4 = a2 • (x 0 - x 4) + b2 • (x 3 - x 4) + g • (x 6 - x 4))
     (hx5 : x 5 - x 4 = p • (x 0 - x 4) + q • (x 3 - x 4))
@@ -270,7 +270,7 @@ theorem k0R4_Q2_tie_c (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x) (a1 b1 c1 a2 b2 
 
 def k0le_L54n : Fin 3 → Lev := ![.pair 5 4, .pair 0 1, .pair 0 3]
 
-theorem k0le_ok54n : viewOK k0le_L54n k0e36_cm {2, 3, 6} {0, 1, 4, 5, 7, 8}
+private theorem k0le_ok54n : viewOK k0le_L54n k0e36_cm {2, 3, 6} {0, 1, 4, 5, 7, 8}
     [(0, 0, .neg), (1, 0, .neg), (5, 0, .neg), (7, 0, .neg)]
     [[(2, 0, 0, .pos)], [(4, 3, 0, .neg)], [(0, 4, 0, .pos)]] []
     [[(3, 2), (2, 3)]] = true := by decide

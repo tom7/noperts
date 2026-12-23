@@ -19,7 +19,7 @@ open Minimality (cross)
 
 
 
-theorem iv_c4 {L c y2 y6 xi ze b r c0y c0z p q : ℝ} (hL : 0 < L) (hc : 0 < c) (hy6 : 0 < y6)
+private theorem iv_c4 {L c y2 y6 xi ze b r c0y c0z p q : ℝ} (hL : 0 < L) (hc : 0 < c) (hy6 : 0 < y6)
 
     (h1 : 0 < c0z + q * L) (h2 : c0y + p * L < 0) :
     LexTiltCert (univ.image (boxCfg L c y2 y6 xi ze b)) !₂[-L, 0, 0] !₂[0, -r, -1] 0
@@ -29,7 +29,7 @@ theorem iv_c4 {L c y2 y6 xi ze b r c0y c0z p q : ℝ} (hL : 0 < L) (hc : 0 < c) 
   · left; simp [boxCfg, Minimality.cross]; linarith [mul_pos (mul_pos hL hc) h1]
   · left; simp [boxCfg, Minimality.cross]; linarith [mul_pos (mul_pos hL hy6) (neg_pos.2 h2)]
 
-theorem iv_c3 {L c y2 y6 xi ze b r c0y c0z p q : ℝ} (hL : 0 < L) (hc : 0 < c)
+private theorem iv_c3 {L c y2 y6 xi ze b r c0y c0z p q : ℝ} (hL : 0 < L) (hc : 0 < c)
  (hr : 0 < r)
     (h1 : c < c0z + q * L) (h2 : 0 < c0z + q * L - c + r * (c0y + p * L)) :
     LexTiltCert (univ.image (boxCfg L c y2 y6 xi ze b)) !₂[-L, 0, 0] !₂[0, -r, -1] 0
@@ -39,7 +39,7 @@ theorem iv_c3 {L c y2 y6 xi ze b r c0y c0z p q : ℝ} (hL : 0 < L) (hc : 0 < c)
   · right; refine ⟨by simp [boxCfg, Minimality.cross], ?_⟩; simp [boxCfg, Minimality.cross]; linarith [mul_pos hL h2]
   · left; simp [boxCfg, Minimality.cross]; linarith [mul_pos (mul_pos hL hc) (sub_pos.2 h1)]
 
-theorem iv_c5 {L c y2 y6 xi ze b r c0y c0z p q : ℝ} (hL : 0 < L) (hy2 : 0 < y2)
+private theorem iv_c5 {L c y2 y6 xi ze b r c0y c0z p q : ℝ} (hL : 0 < L) (hy2 : 0 < y2)
 
     (h1 : 0 < c0y) (h2 : 0 < r * c0y + c0z - c) :
     LexTiltCert (univ.image (boxCfg L c y2 y6 xi ze b)) !₂[-L, 0, 0] !₂[0, -r, -1] 0
@@ -49,7 +49,7 @@ theorem iv_c5 {L c y2 y6 xi ze b r c0y c0z p q : ℝ} (hL : 0 < L) (hy2 : 0 < y2
   · left; simp [boxCfg, Minimality.cross]; linarith [mul_pos (mul_pos hL hy2) h1]
   · right; refine ⟨by simp [boxCfg, Minimality.cross], ?_⟩; simp [boxCfg, Minimality.cross]; linarith [mul_pos hL h2]
 
-theorem iv_c6 {L c y2 y6 xi ze b r c0y c0z p q : ℝ} (hL : 0 < L) (hy6 : 0 < y6)
+private theorem iv_c6 {L c y2 y6 xi ze b r c0y c0z p q : ℝ} (hL : 0 < L) (hy6 : 0 < y6)
  (hd : 0 < ze * c)
     (h1 : c0y + p * L < y6) (h2 : (b - y6) * (c0y + p * L) + ze * c * (c0z + q * L) < (b - y6) * y6) :
     LexTiltCert (univ.image (boxCfg L c y2 y6 xi ze b)) !₂[-L, 0, 0] !₂[0, -r, -1] 0
@@ -59,7 +59,7 @@ theorem iv_c6 {L c y2 y6 xi ze b r c0y c0z p q : ℝ} (hL : 0 < L) (hy6 : 0 < y6
   · left; simp [boxCfg, Minimality.cross]; linarith [mul_pos (mul_pos hL hy6) (sub_pos.2 h1)]
   · left; simp [boxCfg, Minimality.cross]; linarith [mul_pos hL (sub_pos.2 h2)]
 
-theorem iv_c2 {L c y2 y6 xi ze b r c0y c0z p q : ℝ} (hL : 0 < L) (hy2 : 0 < y2)
+private theorem iv_c2 {L c y2 y6 xi ze b r c0y c0z p q : ℝ} (hL : 0 < L) (hy2 : 0 < y2)
  (hcd : 0 < c - ze * c)
     (h1 : y2 < c0y) (h2 : (b - y2) * (y2 - c0y) + (c - ze * c) * (c0z - c) < 0) :
     LexTiltCert (univ.image (boxCfg L c y2 y6 xi ze b)) !₂[-L, 0, 0] !₂[0, -r, -1] 0
@@ -69,7 +69,7 @@ theorem iv_c2 {L c y2 y6 xi ze b r c0y c0z p q : ℝ} (hL : 0 < L) (hy2 : 0 < y2
   · left; simp [boxCfg, Minimality.cross]; linarith [mul_pos hL (neg_pos.2 h2)]
   · left; simp [boxCfg, Minimality.cross]; linarith [mul_pos (mul_pos hL hy2) (sub_pos.2 h1)]
 
-theorem iv_c1 {L c y2 y6 xi ze b r c0y c0z p q : ℝ} (hL : 0 < L)
+private theorem iv_c1 {L c y2 y6 xi ze b r c0y c0z p q : ℝ} (hL : 0 < L)
 
     (hy : 0 < b * (c - ze * c) + ze * c * (b - y2)) (h1 : b * (c0y + xi * (p * L)) + ze * c * (c0z + xi * (q * L)) < b * b + ze * c * (ze * c)) (h2 : (y2 - b) * (c0y + xi * (p * L)) + (c - ze * c) * (c0z + xi * (q * L)) < (y2 - b) * b + (c - ze * c) * (ze * c)) :
     LexTiltCert (univ.image (boxCfg L c y2 y6 xi ze b)) !₂[-L, 0, 0] !₂[0, -r, -1] 0

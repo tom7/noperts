@@ -78,7 +78,7 @@ theorem ev_lexPos3 {a b c : ℝ} (h : LexPos3 a b c) :
     simpa using mul_pos (pow_pos this 2) h
 
 /-- A strict lexicographic inequality of depth triples is a strict inequality at the lex point. -/
-theorem ev_lexLt_inner (p q : ℝ³) (b d1 d2 : ℝ³)
+private theorem ev_lexLt_inner (p q : ℝ³) (b d1 d2 : ℝ³)
     (h : LexLt3 (⟪p, b⟫, ⟪p, d1⟫, ⟪p, d2⟫) (⟪q, b⟫, ⟪q, d1⟫, ⟪q, d2⟫)) :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ), ⟪p, b + ε • d1 + ε ^ 2 • d2⟫ < ⟪q, b + ε • d1 + ε ^ 2 • d2⟫ := by
   filter_upwards [ev_lexPos3 h] with ε hε

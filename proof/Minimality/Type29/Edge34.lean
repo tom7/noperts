@@ -84,7 +84,7 @@ theorem F8_aux (H : Cvx a b h c e k s t) (ht1 : t < 1) (h1 : h ≤ 1) (hq : a * 
     rw [e1]
     exact add_pos_of_pos_of_nonneg (mul_pos (sub_pos.2 hk1) H.x0F8) (mul_nonneg (sub_nonneg.2 h1) H.x2F8.le)
 
-theorem F7_aux (H : Cvx a b h c e k s t) (ht1 : t < 1) (h1 : h ≤ 1) (hq : a * (1 - k) - c * (1 - h) < 0)
+private theorem F7_aux (H : Cvx a b h c e k s t) (ht1 : t < 1) (h1 : h ≤ 1) (hq : a * (1 - k) - c * (1 - h) < 0)
     (hD : D3 a b h c e k s t < 0) :
     t * (a * (1 - k) - c * (1 - h)) + (s - 1) * (b * (1 - k) + e * (1 - h)) ≤ 0 := by
   have h8 := F8_aux H ht1 h1 hq
@@ -281,7 +281,7 @@ theorem caseB_false23 (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 
   linarith
 
 /-- The common direction of the facets 015 and 023 is in the closed cone of the rim 0143. -/
-theorem row_0 (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
+private theorem row_0 (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (hq : a * (1 - k) - c * (1 - h) < 0) (hJ : a * (k - 1) ≤ h * c) (hD : D3 a b h c e k s t < 0) :
     0 ≤ ⟪x 3 - x 4, Y N (-(a * (a * (1 - k) - c * (1 - h)))) (h * (a * e + b * c) + a * (b * (1 - k) + e * (1 - h)))
@@ -325,7 +325,7 @@ theorem row_0 (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 
   exact row34 N hN ha2 hb0 L H f0 e1.le e2.ge f3 f4 f5.le f6 (by rw [e7]; exact hD) f8
 
 /-- **Case A is impossible** at the common direction of the facets 015 and 023. -/
-theorem caseA_false (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hOB : OB6 x)
+private theorem caseA_false (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hOB : OB6 x)
     {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (hL : h < a)
     (hq : a * (1 - k) - c * (1 - h) < 0) (hJ : a * (k - 1) ≤ h * c) (hD : D3 a b h c e k s t < 0)
     (hC : 0 ≤ ⟪x 5 - x 6, x 3 - x 4⟫) (h05 : ⟪x 0 - x 5, x 3 - x 4⟫ ≤ 0) : False := by
@@ -387,7 +387,7 @@ theorem caseA_false (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0)
       exact mul_nonneg hX.le (mul_nonneg (by linarith [H.hst]) (by linarith))
 
 /-- **Case B is impossible** at the common direction of the facets 015 and 023. -/
-theorem caseB_false (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hOB : OB6 x)
+private theorem caseB_false (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hOB : OB6 x)
     {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (ht1 : t < 1) (h1 : h ≤ 1)
     (hq : a * (1 - k) - c * (1 - h) < 0) (hJ : a * (k - 1) ≤ h * c) (hD : D3 a b h c e k s t < 0)
     (hC : ⟪x 5 - x 6, x 3 - x 4⟫ ≤ 0) (h20 : ⟪x 2 - x 0, x 3 - x 4⟫ ≤ 0) : False := by

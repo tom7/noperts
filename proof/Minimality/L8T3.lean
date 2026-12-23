@@ -72,7 +72,7 @@ end tri
 
 /-- Corollary 8.0′ for a triangular silhouette (any distinct depths are
 unimodal). -/
-theorem isRupert_of_tilted_three (V : Finset ℝ³) (u₀ v : ℝ³) (hu₀ : u₀ ≠ 0)
+private theorem isRupert_of_tilted_three (V : Finset ℝ³) (u₀ v : ℝ³) (hu₀ : u₀ ≠ 0)
     (x : ZMod 3 → ℝ³) (hxV : ∀ i, x i ∈ V)
     (hcyc : ∀ i j, j ≠ i → j ≠ i + 1 → TiltSign (x (i + 1) - x i) (x j - x i) u₀ v)
     (hrest : ∀ y ∈ V, (∀ j, y ≠ x j) → ∀ i, TiltSign (x (i + 1) - x i) (y - x i) u₀ v) :
@@ -91,7 +91,7 @@ theorem unimodal5_tac {z : ZMod 5 → ℝ} (hinj : Function.Injective z)
       z (j - 1) < z j ∧ z (j + 1) < z j → i = j) : IsCyclicUnimodal z :=
   isCyclicUnimodal_of_atMostOne (by norm_num) hinj h
 
-theorem isCyclicUnimodal_Q5a {z : ZMod 5 → ℝ} (hinj : Function.Injective z)
+private theorem isCyclicUnimodal_Q5a {z : ZMod 5 → ℝ} (hinj : Function.Injective z)
     (h : Q5a z ∨ Q5a fun i => -z i) : IsCyclicUnimodal z := by
   obtain ⟨a0, a1, a2, a3, a4⟩ := zmod5_add_one
   obtain ⟨b0, b1, b2, b3, b4⟩ := zmod5_sub_one
@@ -103,7 +103,7 @@ theorem isCyclicUnimodal_Q5a {z : ZMod 5 → ℝ} (hinj : Function.Injective z)
     first | rfl | (exfalso; rcases h with h | h <;> linarith [hi.1, hi.2, hj.1, hj.2, h.1,
       h.2.1, h.2.2.1, h.2.2.2])
 
-theorem isCyclicUnimodal_Q5b {z : ZMod 5 → ℝ} (hinj : Function.Injective z)
+private theorem isCyclicUnimodal_Q5b {z : ZMod 5 → ℝ} (hinj : Function.Injective z)
     (h : Q5b z ∨ Q5b fun i => -z i) : IsCyclicUnimodal z := by
   obtain ⟨a0, a1, a2, a3, a4⟩ := zmod5_add_one
   obtain ⟨b0, b1, b2, b3, b4⟩ := zmod5_sub_one
@@ -115,7 +115,7 @@ theorem isCyclicUnimodal_Q5b {z : ZMod 5 → ℝ} (hinj : Function.Injective z)
     first | rfl | (exfalso; rcases h with ⟨h1, h2, h3, h4 | h4⟩ | ⟨h1, h2, h3, h4 | h4⟩ <;>
       linarith [hi.1, hi.2, hj.1, hj.2])
 
-theorem isOpen_Q5a : IsOpen {z : ZMod 5 → ℝ | Q5a z ∨ Q5a fun i => -z i} := by
+private theorem isOpen_Q5a : IsOpen {z : ZMod 5 → ℝ | Q5a z ∨ Q5a fun i => -z i} := by
   have hlt : ∀ i j : ZMod 5, IsOpen {z : ZMod 5 → ℝ | z i < z j} := fun i j =>
     isOpen_lt (continuous_apply i) (continuous_apply j)
   have hlt' : ∀ i j : ZMod 5, IsOpen {z : ZMod 5 → ℝ | -z i < -z j} := fun i j =>
@@ -124,7 +124,7 @@ theorem isOpen_Q5a : IsOpen {z : ZMod 5 → ℝ | Q5a z ∨ Q5a fun i => -z i} :
   exact ((hlt 1 0).inter ((hlt 1 2).inter ((hlt 0 4).inter (hlt 2 3)))).union
     ((hlt' 1 0).inter ((hlt' 1 2).inter ((hlt' 0 4).inter (hlt' 2 3))))
 
-theorem isOpen_Q5b : IsOpen {z : ZMod 5 → ℝ | Q5b z ∨ Q5b fun i => -z i} := by
+private theorem isOpen_Q5b : IsOpen {z : ZMod 5 → ℝ | Q5b z ∨ Q5b fun i => -z i} := by
   have hlt : ∀ i j : ZMod 5, IsOpen {z : ZMod 5 → ℝ | z i < z j} := fun i j =>
     isOpen_lt (continuous_apply i) (continuous_apply j)
   have hlt' : ∀ i j : ZMod 5, IsOpen {z : ZMod 5 → ℝ | -z i < -z j} := fun i j =>
@@ -133,7 +133,7 @@ theorem isOpen_Q5b : IsOpen {z : ZMod 5 → ℝ | Q5b z ∨ Q5b fun i => -z i} :
   exact ((hlt 0 1).inter ((hlt 2 1).inter ((hlt 4 0).inter ((hlt 3 2).union (hlt 3 4))))).union
     ((hlt' 0 1).inter ((hlt' 2 1).inter ((hlt' 4 0).inter ((hlt' 3 2).union (hlt' 3 4)))))
 
-theorem Q5a_scale {z : ZMod 5 → ℝ} {c : ℝ} (hc : 0 < c) (h : Q5a z ∨ Q5a fun i => -z i) :
+private theorem Q5a_scale {z : ZMod 5 → ℝ} {c : ℝ} (hc : 0 < c) (h : Q5a z ∨ Q5a fun i => -z i) :
     Q5a (fun i => c * z i) ∨ Q5a fun i => -(c * z i) := by
   simp only [Q5a] at h ⊢
   have k : ∀ {x y : ℝ}, x < y → c * x < c * y := fun hxy => by nlinarith
@@ -142,7 +142,7 @@ theorem Q5a_scale {z : ZMod 5 → ℝ} {c : ℝ} (hc : 0 < c) (h : Q5a z ∨ Q5a
   · exact Or.inl ⟨k h1, k h2, k h3, k h4⟩
   · exact Or.inr ⟨k' h1, k' h2, k' h3, k' h4⟩
 
-theorem Q5b_scale {z : ZMod 5 → ℝ} {c : ℝ} (hc : 0 < c) (h : Q5b z ∨ Q5b fun i => -z i) :
+private theorem Q5b_scale {z : ZMod 5 → ℝ} {c : ℝ} (hc : 0 < c) (h : Q5b z ∨ Q5b fun i => -z i) :
     Q5b (fun i => c * z i) ∨ Q5b fun i => -(c * z i) := by
   simp only [Q5b] at h ⊢
   have k : ∀ {x y : ℝ}, x < y → c * x < c * y := fun hxy => by nlinarith
@@ -153,14 +153,14 @@ theorem Q5b_scale {z : ZMod 5 → ℝ} {c : ℝ} (hc : 0 < c) (h : Q5b z ∨ Q5b
   · exact Or.inr ⟨k' h1, k' h2, k' h3, Or.inl (k' h4)⟩
   · exact Or.inr ⟨k' h1, k' h2, k' h3, Or.inr (k' h4)⟩
 
-theorem Q5a_affine {g : ZMod 5 → ℝ} (h : Q5a g) (c σ : ℝ) (hσ : σ = 1 ∨ σ = -1) :
+private theorem Q5a_affine {g : ZMod 5 → ℝ} (h : Q5a g) (c σ : ℝ) (hσ : σ = 1 ∨ σ = -1) :
     Q5a (fun i => c + σ * g i) ∨ Q5a fun i => -(c + σ * g i) := by
   simp only [Q5a] at h ⊢
   rcases hσ with rfl | rfl
   · left; obtain ⟨h1, h2, h3, h4⟩ := h; refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith
   · right; obtain ⟨h1, h2, h3, h4⟩ := h; refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith
 
-theorem Q5b_affine {g : ZMod 5 → ℝ} (h : Q5b g) (c σ : ℝ) (hσ : σ = 1 ∨ σ = -1) :
+private theorem Q5b_affine {g : ZMod 5 → ℝ} (h : Q5b g) (c σ : ℝ) (hσ : σ = 1 ∨ σ = -1) :
     Q5b (fun i => c + σ * g i) ∨ Q5b fun i => -(c + σ * g i) := by
   simp only [Q5b] at h ⊢
   rcases hσ with rfl | rfl
@@ -173,7 +173,7 @@ theorem Q5b_affine {g : ZMod 5 → ℝ} (h : Q5b g) (c σ : ℝ) (hσ : σ = 1 �
 
 /-! ### Depth case analyses -/
 
-theorem t3_nws_iii {a b c c' a' b' : ℝ} (hcc : c < c') (hA : a < a' ∨ c' < a')
+private theorem t3_nws_iii {a b c c' a' b' : ℝ} (hcc : c < c') (hA : a < a' ∨ c' < a')
     (hB : b < c ∨ b < b') :
     NWS4 (quad a b' c' c) ∨ NWS4 (quad a b' c' a') ∨ NWS4 (quad a b' b c) := by
   by_contra hcon
@@ -185,7 +185,7 @@ theorem t3_nws_iii {a b c c' a' b' : ℝ} (hcc : c < c') (hA : a < a' ∨ c' < a
     linarith [h1.1, h1.2.1, h1.2.2.1, h1.2.2.2, h2.1, h2.2.1, h2.2.2.1, h2.2.2.2,
       h3.1, h3.2.1, h3.2.2.1, h3.2.2.2]
 
-theorem t3_nws_b1 {a b c c' a' b' : ℝ} (hcc : c < c') (hA : a < a' ∨ c' < a') (hbb : b < b') :
+private theorem t3_nws_b1 {a b c c' a' b' : ℝ} (hcc : c < c') (hA : a < a' ∨ c' < a') (hbb : b < b') :
     NWS4 (quad a b' b c) ∨ NWS4 (quad a b' c' c) ∨ Q5a (quint a b b' c' a') := by
   by_contra hcon
   simp only [not_or] at hcon
@@ -202,7 +202,7 @@ theorem t3_nws_b1 {a b c c' a' b' : ℝ} (hcc : c < c') (hA : a < a' ∨ c' < a'
         by linarith [h1.1, h1.2.1, h1.2.2.1, h1.2.2.2, h2.1, h2.2.1, h2.2.2.1, h2.2.2.2],
         by linarith [h1.1, h1.2.1, h1.2.2.1, h1.2.2.2, h2.1, h2.2.1, h2.2.2.1, h2.2.2.2]⟩
 
-theorem t3_nws_a1 {a b c c' a' b' : ℝ} (hcc : c < c') (haa : a < a') (hB : b < c ∨ b < b') :
+private theorem t3_nws_a1 {a b c c' a' b' : ℝ} (hcc : c < c') (haa : a < a') (hB : b < c ∨ b < b') :
     NWS4 (quad a b' c' c) ∨ NWS4 (quad a b' c' a') ∨ Q5b (quint a a' b' b c) := by
   by_contra hcon
   simp only [not_or] at hcon
@@ -224,7 +224,7 @@ theorem t3_nws_a1 {a b c c' a' b' : ℝ} (hcc : c < c') (haa : a < a') (hB : b <
 `(A - C, B - C, C' - C)`: `A' = (α, 0, α')`, `B' = (0, β, β')` with the convex
 quads (`α + α' > 1`, `β + β' > 1`) and the bent quad `ABB'A'` with diagonal
 `AB'` (`α' (1 - β) < β' (1 - α)`). -/
-theorem IsT3.exists_normalForm {A B C A' B' C' : ℝ³} (h : IsT3 A B C A' B' C') :
+private theorem IsT3.exists_normalForm {A B C A' B' C' : ℝ³} (h : IsT3 A B C A' B' C') :
     ∃ α α' β β' : ℝ, 0 < α ∧ 0 < α' ∧ 0 < β ∧ 0 < β' ∧ 1 < α + α' ∧ 1 < β + β' ∧
       α' * (1 - β) < β' * (1 - α) ∧
       A' = C + cmb (A - C) (B - C) (C' - C) α 0 α' ∧
@@ -331,7 +331,7 @@ theorem IsT3.exists_normalForm {A B C A' B' C' : ℝ³} (h : IsT3 A B C A' B' C'
 
 set_option maxHeartbeats 4000000 in
 /-- **T3, case `(X, Y) = (A, B)`**: the silhouette is the face `ABC`. -/
-theorem isRupert_T3_i {A B C C' : ℝ³} (hΔ : det3 (A - C) (B - C) (C' - C) ≠ 0)
+private theorem isRupert_T3_i {A B C C' : ℝ³} (hΔ : det3 (A - C) (B - C) (C' - C) ≠ 0)
     {α α' β β' : ℝ} (hα : 0 < α) (hα' : 0 < α') (hβ : 0 < β) (hβ' : 0 < β')
     (h1α : α < 1) (h1β : β < 1) :
     IsRupert {A, B, C, C + cmb (A - C) (B - C) (C' - C) α 0 α',
@@ -396,7 +396,7 @@ theorem isRupert_T3_i {A B C C' : ℝ³} (hΔ : det3 (A - C) (B - C) (C' - C) �
 
 set_option maxHeartbeats 4000000 in
 /-- **T3, case `(X, Y) = (A', B')`**: the silhouette is the face `A'B'C'`. -/
-theorem isRupert_T3_ii {A B C C' : ℝ³} (hΔ : det3 (A - C) (B - C) (C' - C) ≠ 0)
+private theorem isRupert_T3_ii {A B C C' : ℝ³} (hΔ : det3 (A - C) (B - C) (C' - C) ≠ 0)
     {α α' β β' : ℝ} (hα : 0 < α) (hβ : 0 < β)
     (h1α : 1 < α) (h1β : 1 < β) (haa : 1 < α + α') (hbb : 1 < β + β') :
     IsRupert {A, B, C, C + cmb (A - C) (B - C) (C' - C) α 0 α',
@@ -464,7 +464,7 @@ theorem isRupert_T3_ii {A B C C' : ℝ³} (hΔ : det3 (A - C) (B - C) (C' - C) �
 
 set_option maxHeartbeats 4000000 in
 /-- **T3, case `(X, Y) = (A, B')`**: one of `LU`, `UU`, `LL` is robustly unimodal. -/
-theorem isRupert_T3_iii {A B C C' : ℝ³} (hΔ : det3 (A - C) (B - C) (C' - C) ≠ 0)
+private theorem isRupert_T3_iii {A B C C' : ℝ³} (hΔ : det3 (A - C) (B - C) (C' - C) ≠ 0)
     {α α' β β' : ℝ} (hα : 0 < α) (hα' : 0 < α') (hβ : 0 < β) (hβ' : 0 < β')
     (h1α : α < 1) (h1β : 1 < β) (haa : 1 < α + α') (hbb : 1 < β + β') :
     IsRupert {A, B, C, C + cmb (A - C) (B - C) (C' - C) α 0 α',
@@ -619,7 +619,7 @@ theorem isRupert_T3_iii {A B C C' : ℝ³} (hΔ : det3 (A - C) (B - C) (C' - C) 
 
 set_option maxHeartbeats 4000000 in
 /-- **T3, degenerate case `BB' ∥ CC'`**: `LL`, `LU`, or the 5-cycle `(A, B, B', C', A')`. -/
-theorem isRupert_T3_b1 {A B C C' : ℝ³} (hΔ : det3 (A - C) (B - C) (C' - C) ≠ 0)
+private theorem isRupert_T3_b1 {A B C C' : ℝ³} (hΔ : det3 (A - C) (B - C) (C' - C) ≠ 0)
     {α α' β' : ℝ} (hα : 0 < α) (hα' : 0 < α') (hβ' : 0 < β')
     (h1α : α < 1) (haa : 1 < α + α') :
     IsRupert {A, B, C, C + cmb (A - C) (B - C) (C' - C) α 0 α',
@@ -770,7 +770,7 @@ theorem isRupert_T3_b1 {A B C C' : ℝ³} (hΔ : det3 (A - C) (B - C) (C' - C) �
 
 set_option maxHeartbeats 4000000 in
 /-- **T3, degenerate case `AA' ∥ CC'`**: `LU`, `UU`, or the 5-cycle `(A, A', B', B, C)`. -/
-theorem isRupert_T3_a1 {A B C C' : ℝ³} (hΔ : det3 (A - C) (B - C) (C' - C) ≠ 0)
+private theorem isRupert_T3_a1 {A B C C' : ℝ³} (hΔ : det3 (A - C) (B - C) (C' - C) ≠ 0)
     {α' β β' : ℝ} (hα' : 0 < α') (hβ : 0 < β) (hβ' : 0 < β')
     (h1β : 1 < β) (hbb : 1 < β + β') :
     IsRupert {A, B, C, C + cmb (A - C) (B - C) (C' - C) 1 0 α',

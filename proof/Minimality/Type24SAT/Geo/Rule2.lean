@@ -40,7 +40,7 @@ theorem altFacts {k : ℕ} [NeZero k] {L cyc : List Nat} (hk : L.length = k) (h7
     exact hm
 
 /-- If a matching alternation has four weak inequalities, `fail` is true. -/
-theorem rho_fail_of (g : Geo) {e : Nat} {cyc : List Nat} {t : Nat × Nat × Nat × Nat}
+private theorem rho_fail_of (g : Geo) {e : Nat} {cyc : List Nat} {t : Nat × Nat × Nat × Nat}
     (ht : t ∈ alts cyc) {p1 p2 q1 q2 : Nat} (hm : Mt t p1 p2 q1 q2)
     (h11 : 0 ≤ g.z e p1 q1) (h12 : 0 ≤ g.z e p1 q2) (h21 : 0 ≤ g.z e p2 q1)
     (h22 : 0 ≤ g.z e p2 q2) : rho g (.fail e cyc) = true := by
@@ -52,7 +52,7 @@ theorem rho_fail_of (g : Geo) {e : Nat} {cyc : List Nat} {t : Nat × Nat × Nat 
     simp only [a1, a2, b1, b2] <;> tauto
 
 /-- **`fail` false and `AltCover2` give `RobUni`** of the depths `⟪x (c a), u⟫` along the cycle. -/
-theorem robUni_of_alt {k : ℕ} [NeZero k] (g : Geo) {x : Fin 7 → ℝ³} (hx : ∀ i : Fin 7, g.x i.val = x i)
+private theorem robUni_of_alt {k : ℕ} [NeZero k] (g : Geo) {x : Fin 7 → ℝ³} (hx : ∀ i : Fin 7, g.x i.val = x i)
     {e : Nat} {u : ℝ³} (hu : g.vv e = u) {c : ZMod k → Fin 7} {cyc : List Nat} (hA : AltCover2 c cyc)
     (hf : rho g (.fail e cyc) = false) : RobUni (fun a : ZMod k => ⟪x (c a), u⟫) := by
   intro B b c' d h0 h1 h2 h3 ⟨e1, e2, e3, e4⟩
@@ -106,13 +106,13 @@ def ruleOK (p : List Nat) (cl : List Lit) : Bool :=
   (L.length == 3 || altChk L cyc) && coversF cl (ruleLits e pp mask sigp cyc)
 
 /-- For masks of at most one facet the tope exists. -/
-theorem popc_le1 : ∀ m < 512, popc m < 2 →
+private theorem popc_le1 : ∀ m < 512, popc m < 2 →
     (∃ t0 : Fin 9, ∀ t : Fin 9, bits m t = true → t = t0) ∨ (∀ t : Fin 9, bits m t = false) := by
   decide +kernel
 
 
 /-- A mask below 255 misses a facet. -/
-theorem mask_miss : ∀ m < 511, ∃ t : Fin 9, bits m t = false := by decide +kernel
+private theorem mask_miss : ∀ m < 511, ∃ t : Fin 9, bits m t = false := by decide +kernel
 
 /-- The signature check gives the pattern on the mask, after complementing if needed. -/
 theorem sig_exists {pp mask sigp : Nat} (h : sigOK pp mask sigp = true) :

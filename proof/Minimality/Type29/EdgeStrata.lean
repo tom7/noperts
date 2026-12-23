@@ -112,7 +112,7 @@ theorem half_view (F : S0xFac m' S x) {u v p m : Fin n} (t : Fin m')
     ring
 
 /-- A point strictly above the triangle `u v m`: every facet at `p` faces `w`. -/
-theorem facet_up (F : S0xFac m' S x) {u v p m : Fin n} {a b r : ℝ} {w : ℝ³} (ha : 0 < a) (hb : 0 < b)
+private theorem facet_up (F : S0xFac m' S x) {u v p m : Fin n} {a b r : ℝ} {w : ℝ³} (ha : 0 < a) (hb : 0 < b)
     (hr : 0 < r) (hs : a + b + r = 1) (hw : w = x p - (a • x u + b • x v + r • x m)) (t : Fin m')
     (hp : p ∈ S t) (h : ¬ (u ∈ S t ∧ v ∈ S t ∧ m ∈ S t)) : 0 < ⟪F.N t, w⟫ := by
   have e : w = a • (x p - x u) + b • (x p - x v) + r • (x p - x m) := by
@@ -195,7 +195,7 @@ def Uni4 {K : Type*} [LE K] (a b c d : K) : Prop :=
 def Uni5 {K : Type*} [LE K] (a b c d e : K) : Prop :=
   Uni4 a b c d ∧ Uni4 a b c e ∧ Uni4 a b d e ∧ Uni4 a c d e ∧ Uni4 b c d e
 
-theorem close4 (F : S0xFac m' S x) (hn : ¬ Gen.LexAny F) {c0 c1 c2 c3 : Fin n} {U Dn : Finset (Fin m')}
+private theorem close4 (F : S0xFac m' S x) (hn : ¬ Gen.LexAny F) {c0 c1 c2 c3 : Fin n} {U Dn : Finset (Fin m')}
     {b e d : ℝ³} (h : Uni4 (lexKey (x c0) b e d) (lexKey (x c1) b e d) (lexKey (x c2) b e d) (lexKey (x c3) b e d))
     (hc : Function.Injective (![c0, c1, c2, c3] : ZMod 4 → Fin n))
     (hcyc : S0xCycUD (k := 4) S (![c0, c1, c2, c3] : ZMod 4 → Fin n) U Dn)
@@ -208,7 +208,7 @@ theorem close4 (F : S0xFac m' S x) (hn : ¬ Gen.LexAny F) {c0 c1 c2 c3 : Fin n} 
     exact h.2 ⟨k1, k2, k3, k4⟩
   · exact h.1 (key_of_not_clause hq)
 
-theorem close5 (F : S0xFac m' S x) (hn : ¬ Gen.LexAny F) {c0 c1 c2 c3 c4 : Fin n} {U Dn : Finset (Fin m')}
+private theorem close5 (F : S0xFac m' S x) (hn : ¬ Gen.LexAny F) {c0 c1 c2 c3 c4 : Fin n} {U Dn : Finset (Fin m')}
     {b e d : ℝ³} (h : Uni5 (lexKey (x c0) b e d) (lexKey (x c1) b e d) (lexKey (x c2) b e d)
       (lexKey (x c3) b e d) (lexKey (x c4) b e d))
     (hc : Function.Injective (![c0, c1, c2, c3, c4] : ZMod 5 → Fin n))
@@ -235,15 +235,15 @@ theorem close5 (F : S0xFac m' S x) (hn : ¬ Gen.LexAny F) {c0 c1 c2 c3 c4 : Fin 
 
 /-! ### Choice of the tilt -/
 
-theorem not_key {y z b e d : ℝ³} (h : ⟪z, b⟫ < ⟪y, b⟫) : ¬ lexKey y b e d ≤ lexKey z b e d :=
+private theorem not_key {y z b e d : ℝ³} (h : ⟪z, b⟫ < ⟪y, b⟫) : ¬ lexKey y b e d ≤ lexKey z b e d :=
   fun hk => absurd (key_base hk) (not_le.2 h)
 
-theorem not_key' {y z b e d : ℝ³} (h0 : ⟪y, b⟫ = ⟪z, b⟫) (h : ⟪z, e⟫ < ⟪y, e⟫) :
+private theorem not_key' {y z b e d : ℝ³} (h0 : ⟪y, b⟫ = ⟪z, b⟫) (h : ⟪z, e⟫ < ⟪y, e⟫) :
     ¬ lexKey y b e d ≤ lexKey z b e d :=
   fun hk => absurd (key_tilt hk h0) (not_le.2 h)
 
 /-- A direction along which `m` is above `v`, `v` above `u`. -/
-theorem exists_mono (F : S0xFac m' S x) {u v m : Fin n} (t : Fin m') (ht : u ∈ S t ∧ v ∈ S t ∧ m ∉ S t)
+private theorem exists_mono (F : S0xFac m' S x) {u v m : Fin n} (t : Fin m') (ht : u ∈ S t ∧ v ∈ S t ∧ m ∉ S t)
     (huv : x u ≠ x v) : ∃ e : ℝ³, ⟪x u, e⟫ < ⟪x v, e⟫ ∧ ⟪x v, e⟫ < ⟪x m, e⟫ := by
   have hs := edge_pos F t ht.2.1 ht.2.2
   have hs' : ⟪F.N t, x m - x v⟫ = -⟪F.N t, x v - x m⟫ := by rw [← inner_neg_right, neg_sub]
@@ -337,7 +337,7 @@ theorem exists_uni_tilt (F : S0xFac m' S x) {u v m a b : Fin n} {w : ℝ³} (t1 
         H b u (-F.N t1) (kb u wu (by rw [neg, neg]; linarith)), H b v (-F.N t1) (kb v wv (by rw [neg, neg]; linarith)),
         false_and, and_false, not_false_eq_true, and_self]
 
-theorem lexPos3_or_not {N w e d : ℝ³} (h : ⟪N, d⟫ ≠ 0) : LexPos3 ⟪N, w⟫ ⟪N, e⟫ ⟪N, d⟫ ∨
+private theorem lexPos3_or_not {N w e d : ℝ³} (h : ⟪N, d⟫ ≠ 0) : LexPos3 ⟪N, w⟫ ⟪N, e⟫ ⟪N, d⟫ ∨
     LexPos3 (-⟪N, w⟫) (-⟪N, e⟫) (-⟪N, d⟫) := by
   unfold LexPos3
   simp only [neg_pos, neg_eq_zero]
@@ -358,7 +358,7 @@ end General
 variable {x : Fin 7 → ℝ³}
 
 /-- Depths of the coplanar vertices `1 4 6 5`. -/
-theorem depth_six (N : NF29 x) (w : ℝ³) :
+private theorem depth_six (N : NF29 x) (w : ℝ³) :
     ⟪x 6, w⟫ - ⟪x 1, w⟫ = N.s * (⟪x 4, w⟫ - ⟪x 1, w⟫) + N.t * (⟪x 5, w⟫ - ⟪x 1, w⟫) := by
   have r : x 6 - x 1 = N.s • (x 4 - x 1) + N.t • (x 5 - x 1) := by
     rw [N.x6, N.x1, N.x4, N.x5]; simp only [nfP]; module
@@ -374,7 +374,7 @@ local macro "nface" hp:ident hq:ident : tactic =>
     | assumption))
 
 /-- **Stratum E24 is closed.** -/
-theorem e24_closed (N : NF29 x) (hb0 : 0 < N.b0) (h : Stratum x 2 4 1 3 0) : LexAny29 (s0x_fac29 N.facets) := by
+private theorem e24_closed (N : NF29 x) (hb0 : 0 < N.b0) (h : Stratum x 2 4 1 3 0) : LexAny29 (s0x_fac29 N.facets) := by
   by_contra hn
   obtain ⟨w, wu, wv, wp, -, hp, hq⟩ := normal_view (s0x_fac29 N.facets) 4 6 (by decide) (by decide)
     (show Circ5 x 1 3 2 0 4 from circ5_of_dep (PL29.depB (s0x_fac29 N.facets) (PL29.sep013_24_of_nf N hb0)) (-1) (by decide) 1 3 2 0 4
@@ -388,7 +388,7 @@ theorem e24_closed (N : NF29 x) (hb0 : 0 < N.b0) (h : Stratum x 2 4 1 3 0) : Lex
     (by unfold S0xCycUD; decide) (by nface hp hq) (by nface hp hq)
 
 /-- **Stratum E02a is closed.** -/
-theorem e02a_closed (N : NF29 x) (hb0 : 0 < N.b0) (h : Stratum x 0 2 1 3 4) : LexAny29 (s0x_fac29 N.facets) := by
+private theorem e02a_closed (N : NF29 x) (hb0 : 0 < N.b0) (h : Stratum x 0 2 1 3 4) : LexAny29 (s0x_fac29 N.facets) := by
   by_contra hn
   obtain ⟨w, wu, wv, wp, -, hp, hq⟩ := normal_view (s0x_fac29 N.facets) 0 2 (by decide) (by decide)
     (show Circ5 x 1 3 0 4 2 from circ5_of_dep (PL29.e02a_dep0 (s0x_fac29 N.facets) (PL29.ps13402_neg N hb0)) (-1) (by decide) 1 3 0 4 2
@@ -402,7 +402,7 @@ theorem e02a_closed (N : NF29 x) (hb0 : 0 < N.b0) (h : Stratum x 0 2 1 3 4) : Le
     (by unfold S0xCycUD; decide) (by nface hp hq) (by nface hp hq)
 
 /-- **Stratum E01 is closed.** -/
-theorem e01_closed (N : NF29 x) (ha2 : N.a2 < 0) (h : Stratum x 0 1 2 5 3) : LexAny29 (s0x_fac29 N.facets) := by
+private theorem e01_closed (N : NF29 x) (ha2 : N.a2 < 0) (h : Stratum x 0 1 2 5 3) : LexAny29 (s0x_fac29 N.facets) := by
   by_contra hn
   obtain ⟨w, wu, wv, -, wq, hp, hq⟩ := normal_view (s0x_fac29 N.facets) 0 1 (by decide) (by decide)
     (show Circ5 x 2 5 0 3 1 from circ5_of_dep (PL29.depA (s0x_fac29 N.facets) (PL29.sep123_05_of_nf N ha2)) (-1) (by decide) 2 4 0 3 1
@@ -421,7 +421,7 @@ theorem e01_closed (N : NF29 x) (ha2 : N.a2 < 0) (h : Stratum x 0 1 2 5 3) : Lex
       (by unfold S0xCycUD; decide) (by nface hp hq) (by nface hp hq)
 
 /-- **Stratum E03a is closed** (no bound on `h0`). -/
-theorem e03a_closed (N : NF29 x) (ha2 : N.a2 < 0) (h : Stratum x 0 3 2 5 1) : LexAny29 (s0x_fac29 N.facets) := by
+private theorem e03a_closed (N : NF29 x) (ha2 : N.a2 < 0) (h : Stratum x 0 3 2 5 1) : LexAny29 (s0x_fac29 N.facets) := by
   by_contra hn
   obtain ⟨w, wu, wv, -, wq, hp, hq⟩ := normal_view (s0x_fac29 N.facets) 2 3 (by decide) (by decide)
     (show Circ5 x 2 5 0 1 3 from circ5_of_dep (PL29.e03a_dep0 (s0x_fac29 N.facets) (PL29.ps23501_neg N ha2)) (-1) (by decide) 2 4 0 1 3
@@ -440,7 +440,7 @@ theorem e03a_closed (N : NF29 x) (ha2 : N.a2 < 0) (h : Stratum x 0 3 2 5 1) : Le
       (by unfold S0xCycUD; decide) (by nface hp hq) (by nface hp hq)
 
 /-- **Stratum E15a is closed.** -/
-theorem e15a_closed (N : NF29 x) (hV : N.V < 0) (h : Stratum x 5 1 0 4 2) : LexAny29 (s0x_fac29 N.facets) := by
+private theorem e15a_closed (N : NF29 x) (hV : N.V < 0) (h : Stratum x 5 1 0 4 2) : LexAny29 (s0x_fac29 N.facets) := by
   by_contra hn
   obtain ⟨w, wu, wv, -, wq, hp, hq⟩ := normal_view (s0x_fac29 N.facets) 1 5 (by decide) (by decide)
     (show Circ5 x 0 4 5 2 1 from circ5_of_dep (PL29.e15a_dep0 (s0x_fac29 N.facets) (PL29.ps24501_pos N hV)) 1 (by decide) 0 3 4 2 1
@@ -459,7 +459,7 @@ theorem e15a_closed (N : NF29 x) (hV : N.V < 0) (h : Stratum x 5 1 0 4 2) : LexA
       (by unfold S0xCycUD; decide) (by nface hp hq) (by nface hp hq)
 
 /-- The depth of `2` along a direction in which `1, 5, 3` are tied. -/
-theorem depth_two (N : NF29 x) {w : ℝ³} (h5 : ⟪x 5, w⟫ = ⟪x 3, w⟫) (h1 : ⟪x 1, w⟫ = ⟪x 3, w⟫) :
+private theorem depth_two (N : NF29 x) {w : ℝ³} (h5 : ⟪x 5, w⟫ = ⟪x 3, w⟫) (h1 : ⟪x 1, w⟫ = ⟪x 3, w⟫) :
     ⟪x 2, w⟫ - ⟪x 3, w⟫ = N.a2 * (⟪x 4, w⟫ - ⟪x 3, w⟫) := by
   have r : x 2 - x 1 = N.a2 • (x 4 - x 1) + N.b2 • (x 5 - x 1) + N.h2 • (x 3 - x 1) := by
     rw [N.x2, N.x1, N.x3, N.x4, N.x5]; simp only [nfP]; module
@@ -469,7 +469,7 @@ theorem depth_two (N : NF29 x) {w : ℝ³} (h5 : ⟪x 5, w⟫ = ⟪x 3, w⟫) (h
   linear_combination this
 
 /-- A view in the planes of the facets `124` and `234` is parallel to the edge `24`. -/
-theorem par24 (N : NF29 x) {w : ℝ³} (hw : w ≠ 0) (h4 : ⟪(s0x_fac29 N.facets).N 4, w⟫ = 0)
+private theorem par24 (N : NF29 x) {w : ℝ³} (hw : w ≠ 0) (h4 : ⟪(s0x_fac29 N.facets).N 4, w⟫ = 0)
     (h6 : ⟪(s0x_fac29 N.facets).N 6, w⟫ = 0) {z : ℝ³} (hz : ⟪z, w⟫ = 0) : ⟪x 2 - x 4, z⟫ = 0 := by
   have hD : det3 (x 2 - x 4) (x 1 - x 4) (x 3 - x 4) ≠ 0 := by
     have e : det3 (x 2 - x 4) (x 1 - x 4) (x 3 - x 4) = -N.b2 * det3 N.E₁ N.E₂ N.E₃ := by
@@ -498,7 +498,7 @@ theorem par24 (N : NF29 x) {w : ℝ³} (hw : w ≠ 0) (h4 : ⟪(s0x_fac29 N.face
 
 /-- **The second view** for `E15a2`, when the edge `24` is normal to the plane `153`: `M` is the direction from the foot of
 `3` on the line `15` to `3` (scaled). -/
-theorem e15a2_view (N : NF29 x) (ha2 : N.a2 < 0) (hV : N.V < 0) (hs1 : 1 < N.s)
+private theorem e15a2_view (N : NF29 x) (ha2 : N.a2 < 0) (hV : N.V < 0) (hs1 : 1 < N.s)
     (z1 : ⟪x 2 - x 4, x 1 - x 5⟫ = 0) (z2 : ⟪x 2 - x 4, x 5 - x 3⟫ = 0)
     (hα : 0 < ⟪x 1 - x 3, x 1 - x 5⟫) (hβ : ⟪x 5 - x 3, x 1 - x 5⟫ < 0) :
     ∃ M : ℝ³,
@@ -642,7 +642,7 @@ theorem e15a2_view (N : NF29 x) (ha2 : N.a2 < 0) (hV : N.V < 0) (hs1 : 1 < N.s)
 
 /-- The edge `24` is normal to the plane `153`: two further views close the stratum, according to the sign of
 `⟪x 4 - x 1, x 1 - x 5⟫`. -/
-theorem e15a2_tie (N : NF29 x) (ha2 : N.a2 < 0) (hV : N.V < 0) (hs1 : 1 < N.s)
+private theorem e15a2_tie (N : NF29 x) (ha2 : N.a2 < 0) (hV : N.V < 0) (hs1 : 1 < N.s)
     (z1 : ⟪x 2 - x 4, x 1 - x 5⟫ = 0) (z2 : ⟪x 2 - x 4, x 5 - x 3⟫ = 0)
     (hα : 0 < ⟪x 1 - x 3, x 1 - x 5⟫) (hβ : ⟪x 5 - x 3, x 1 - x 5⟫ < 0) {w : ℝ³}
     (wu : ⟪x 1, w⟫ = ⟪x 3, w⟫) (wv : ⟪x 5, w⟫ = ⟪x 3, w⟫) (y4 : ⟪x 4, w⟫ < ⟪x 3, w⟫)
@@ -694,7 +694,7 @@ theorem e15a2_tie (N : NF29 x) (ha2 : N.a2 < 0) (hV : N.V < 0) (hs1 : 1 < N.s)
         | assumption
 
 /-- **Stratum E15a2 is closed** for `1 < s` (a facing of the cell). -/
-theorem e15a2_closed (N : NF29 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hV : N.V < 0) (hs1 : 1 < N.s)
+private theorem e15a2_closed (N : NF29 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hV : N.V < 0) (hs1 : 1 < N.s)
     (h : Stratum x 1 5 0 6 3) : LexAny29 (s0x_fac29 N.facets) := by
   by_contra hn
   obtain ⟨w, wu, wv, -, wq, hp, hq⟩ := normal_view (s0x_fac29 N.facets) 1 5 (by decide) (by decide)
@@ -747,7 +747,7 @@ theorem e15a2_closed (N : NF29 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hV : N.V < 
         (par24 N hw h4 h6 (by rw [inner_sub_left]; linarith)) h.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2 wu wv y4 h4 h6 hp hq)
 
 /-- `V < 0`: `0` and `1` are on the same side of the plane `245`. -/
-theorem depth_zero (N : NF29 x) (hV : N.V < 0) {w : ℝ³} (h2 : ⟪x 2, w⟫ = ⟪x 5, w⟫) (h4 : ⟪x 4, w⟫ = ⟪x 5, w⟫)
+private theorem depth_zero (N : NF29 x) (hV : N.V < 0) {w : ℝ³} (h2 : ⟪x 2, w⟫ = ⟪x 5, w⟫) (h4 : ⟪x 4, w⟫ = ⟪x 5, w⟫)
     (h1 : ⟪x 5, w⟫ < ⟪x 1, w⟫) : ⟪x 5, w⟫ < ⟪x 0, w⟫ := by
   have r : N.h2 • (x 0 - x 5) = N.h0 • (x 2 - x 5) + (N.h2 * N.a0 - N.h0 * N.a2) • (x 4 - x 5) +
       (N.h2 * (1 - N.a0 - N.b0) - N.h0 * (1 - N.a2 - N.b2)) • (x 1 - x 5) := by
@@ -761,7 +761,7 @@ theorem depth_zero (N : NF29 x) (hV : N.V < 0) {w : ℝ³} (h2 : ⟪x 2, w⟫ = 
   linarith [(mul_pos_iff_of_pos_left N.hh2).1 this]
 
 /-- **Stratum E24a2 is closed.** -/
-theorem e24a2_closed (N : NF29 x) (ha2 : N.a2 < 0) (hV : N.V < 0) (h : Stratum x 2 4 1 3 5) :
+private theorem e24a2_closed (N : NF29 x) (ha2 : N.a2 < 0) (hV : N.V < 0) (h : Stratum x 2 4 1 3 5) :
     LexAny29 (s0x_fac29 N.facets) := by
   by_contra hn
   obtain ⟨w, wu, wv, wp, -, hp, hq⟩ := normal_view (s0x_fac29 N.facets) 4 6 (by decide) (by decide)

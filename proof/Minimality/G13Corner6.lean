@@ -50,24 +50,24 @@ theorem expand_dual (a b y : ℝ³) :
     Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, Fin.zero_eta, Fin.mk_one,
     Fin.reduceFinMk] <;> ring
 
-theorem du_aa (a b : ℝ³) :
+private theorem du_aa (a b : ℝ³) :
     ⟪a, Minimality.cross b (Minimality.cross a b)⟫ = ⟪Minimality.cross a b, Minimality.cross a b⟫ := by
   crd; ring
 
-theorem du_ba (a b : ℝ³) : ⟪b, Minimality.cross b (Minimality.cross a b)⟫ = 0 := by crd; ring
+private theorem du_ba (a b : ℝ³) : ⟪b, Minimality.cross b (Minimality.cross a b)⟫ = 0 := by crd; ring
 
-theorem du_ab (a b : ℝ³) : ⟪a, Minimality.cross (Minimality.cross a b) a⟫ = 0 := by crd; ring
+private theorem du_ab (a b : ℝ³) : ⟪a, Minimality.cross (Minimality.cross a b) a⟫ = 0 := by crd; ring
 
-theorem du_bb (a b : ℝ³) :
+private theorem du_bb (a b : ℝ³) :
     ⟪b, Minimality.cross (Minimality.cross a b) a⟫ = ⟪Minimality.cross a b, Minimality.cross a b⟫ := by
   crd; ring
 
-theorem cross_zero_left' (n : ℝ³) : Minimality.cross 0 n = 0 := by
+private theorem cross_zero_left' (n : ℝ³) : Minimality.cross 0 n = 0 := by
   ext i; fin_cases i <;> simp [Minimality.cross]
 
 /-- **Four sign patterns (A387 section 0).**  For independent `a, b` and `N != 0` there is `v` with
 `<N, v> > 0` and `<a, v>`, `<b, v>` of the same strict sign.  (`N` need not lie in `span(a, b)^perp`.) -/
-theorem exists_v1 (a b N : ℝ³) (hc : Minimality.cross a b ≠ 0) (hN : N ≠ 0) :
+private theorem exists_v1 (a b N : ℝ³) (hc : Minimality.cross a b ≠ 0) (hN : N ≠ 0) :
     ∃ v : ℝ³, 0 < ⟪N, v⟫ ∧ ((0 < ⟪a, v⟫ ∧ 0 < ⟪b, v⟫) ∨ (⟪a, v⟫ < 0 ∧ ⟪b, v⟫ < 0)) := by
   have hd : 0 < ⟪Minimality.cross a b, Minimality.cross a b⟫ := real_inner_self_pos.mpr hc
   have hac : ⟪a, Minimality.cross a b⟫ = 0 := by
@@ -126,7 +126,7 @@ theorem exists_v1 (a b N : ℝ³) (hc : Minimality.cross a b ≠ 0) (hN : N ≠ 
     · exact hN h
   exact pick 1 1 e3 (by norm_num) (by norm_num) (by rw [z1, z2]; nlinarith [sq_pos_of_ne_zero z3])
 
-theorem cross_ne_of (W v1 a : ℝ³) (hW : W ≠ 0) (hWa : ⟪a, W⟫ = 0) (hav : ⟪a, v1⟫ ≠ 0) :
+private theorem cross_ne_of (W v1 a : ℝ³) (hW : W ≠ 0) (hWa : ⟪a, W⟫ = 0) (hav : ⟪a, v1⟫ ≠ 0) :
     Minimality.cross W v1 ≠ 0 := by
   intro hz
   have h1 := inner_cross_cross' W v1 W a
@@ -143,12 +143,12 @@ theorem cross_ne_of (W v1 a : ℝ³) (hW : W ≠ 0) (hWa : ⟪a, W⟫ = 0) (hav 
 
 set_option maxHeartbeats 8000000 in
 /-- Rim `0-2-6-3-4` with `z6 < z2 < z0 < z4 < z3`. -/
-theorem uniQ3d {α : Type*} [LinearOrder α] (f : ZMod 5 → α) (hf : Function.Injective f)
+private theorem uniQ3d {α : Type*} [LinearOrder α] (f : ZMod 5 → α) (hf : Function.Injective f)
     (h10 : f 1 < f 0) (h21 : f 2 < f 1) (h04 : f 0 < f 4) : UniC f :=
   uniP3 f hf h10 h21 (fun h => absurd h.1 (not_lt.2 h04.le))
 
 /-- **`BoxL2` at the decreasing view.**  As `boxA_view`, with `z6 < z2 < z0 < z4` (`z4 < z3` is not needed). -/
-theorem boxA_view_dec (F : S0xFac 9 s0x_S24 x) (u v1 v2 : ℝ³) (hu : u ≠ 0)
+private theorem boxA_view_dec (F : S0xFac 9 s0x_S24 x) (u v1 v2 : ℝ³) (hu : u ≠ 0)
     (hd : Minimality.det3 u v1 v2 ≠ 0)
     (fN0 : LexPos3 (-⟪F.N 0, u⟫) (-⟪F.N 0, v1⟫) (-⟪F.N 0, v2⟫))
     (fN2 : LexPos3 ⟪F.N 2, u⟫ ⟪F.N 2, v1⟫ ⟪F.N 2, v2⟫)
@@ -177,7 +177,7 @@ theorem boxA_view_dec (F : S0xFac 9 s0x_S24 x) (u v1 v2 : ℝ³) (hu : u ≠ 0)
 /-- **A387 section 0.**  The tie `<x2 - x6, W> = 0` (with `<x2 - x0, W> = 0 = <N2, W>`) is closed: choose
 `v1` with `<N2, v1> > 0` and `<x2 - x0, v1>`, `<x6 - x2, v1>` of the same strict sign, and use the
 rims `0-2-6-4` / `0-2-6-3-4` at `(W, v1, W x v1)`. -/
-theorem rn7_closed_tie (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem rn7_closed_tie (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hRN : RN7 x F) (hb7 : 0 < ⟪F.N 7, -F.N 0⟫) (h4W : ⟪F.N 4, V025v x F⟫ < 0)
     (h3W : 0 < ⟪F.N 3, V025v x F⟫)
     (hz26 : ⟪x 2 - x 6, V025v x F⟫ = 0) (hz40 : 0 < ⟪x 4 - x 0, V025v x F⟫)
@@ -276,7 +276,7 @@ macro "huni4_close" p:term : tactic => `(tactic| (
     first | exact absurd rfl hi | (left; order) | (right; order)))
 
 /-- 4-cycle, tie edge `1 2`, opposite edge `3 0`: `f1 < f2` and `f0 < f3`. -/
-theorem huni4_A {α : Type*} [LinearOrder α] (f : ZMod 4 → α) (hf : Function.Injective f)
+private theorem huni4_A {α : Type*} [LinearOrder α] (f : ZMod 4 → α) (hf : Function.Injective f)
     (h1 : f 1 < f 2) (h0 : f 0 < f 3) : HUni f := by
   have n : f 2 ≠ f 3 := fun e => absurd (hf e) (by decide)
   unfold HUni
@@ -285,7 +285,7 @@ theorem huni4_A {α : Type*} [LinearOrder α] (f : ZMod 4 → α) (hf : Function
   · huni4_close 2
 
 /-- 4-cycle, tie edge `1 2`, opposite edge `3 0`: `f2 < f1` and `f3 < f0`. -/
-theorem huni4_B {α : Type*} [LinearOrder α] (f : ZMod 4 → α) (hf : Function.Injective f)
+private theorem huni4_B {α : Type*} [LinearOrder α] (f : ZMod 4 → α) (hf : Function.Injective f)
     (h1 : f 2 < f 1) (h0 : f 3 < f 0) : HUni f := by
   have n : f 0 ≠ f 1 := fun e => absurd (hf e) (by decide)
   unfold HUni
@@ -294,7 +294,7 @@ theorem huni4_B {α : Type*} [LinearOrder α] (f : ZMod 4 → α) (hf : Function
   · huni4_close 0
 
 /-- 4-cycle, tie edge `2 3`, opposite edge `0 1`: `f2 < f3` and `f1 < f0`, or the reverse. -/
-theorem huni4_C {α : Type*} [LinearOrder α] (f : ZMod 4 → α) (hf : Function.Injective f)
+private theorem huni4_C {α : Type*} [LinearOrder α] (f : ZMod 4 → α) (hf : Function.Injective f)
     (h : (f 2 < f 3 ∧ f 1 < f 0) ∨ (f 3 < f 2 ∧ f 0 < f 1)) : HUni f := by
   have n : f 0 ≠ f 3 := fun e => absurd (hf e) (by decide)
   have n' : f 1 ≠ f 2 := fun e => absurd (hf e) (by decide)
@@ -325,7 +325,7 @@ macro "huni5_close" p:term : tactic => `(tactic| (
     first | exact absurd rfl hi | (left; order) | (right; order)))
 
 /-- 5-cycle `0 1 2 3 4`, tie edge `2 3` broken upwards: `f1 < f0`, `f2 < f3 < f4`. -/
-theorem huni5_I {α : Type*} [LinearOrder α] (f : ZMod 5 → α) (hf : Function.Injective f)
+private theorem huni5_I {α : Type*} [LinearOrder α] (f : ZMod 5 → α) (hf : Function.Injective f)
     (h1 : f 1 < f 0) (h2 : f 2 < f 3) (h3 : f 3 < f 4) : HUni f := by
   have n : f 0 ≠ f 4 := fun e => absurd (hf e) (by decide)
   unfold HUni
@@ -334,7 +334,7 @@ theorem huni5_I {α : Type*} [LinearOrder α] (f : ZMod 5 → α) (hf : Function
   · huni5_close 0
 
 /-- 5-cycle, tie edge `2 3` broken downwards: `f3 < f2 < f1`, `f4 < f0`. -/
-theorem huni5_II {α : Type*} [LinearOrder α] (f : ZMod 5 → α) (hf : Function.Injective f)
+private theorem huni5_II {α : Type*} [LinearOrder α] (f : ZMod 5 → α) (hf : Function.Injective f)
     (h1 : f 3 < f 2) (h2 : f 2 < f 1) (h3 : f 4 < f 0) : HUni f := by
   have n : f 0 ≠ f 1 := fun e => absurd (hf e) (by decide)
   unfold HUni
@@ -342,10 +342,10 @@ theorem huni5_II {α : Type*} [LinearOrder α] (f : ZMod 5 → α) (hf : Functio
   · huni5_close 1
   · huni5_close 0
 
-theorem d26_pos (F : S0xFac 9 s0x_S24 x) : 0 < ⟪x 2 - x 6, x 2 - x 6⟫ :=
+private theorem d26_pos (F : S0xFac 9 s0x_S24 x) : 0 < ⟪x 2 - x 6, x 2 - x 6⟫ :=
   real_inner_self_pos.mpr (sub_ne_zero.mpr (Minimality.H24.SAT.inj_of_fac F |>.ne (by decide)))
 
-theorem zlw_26_lt (F : S0xFac 9 s0x_S24 x) {t : ℝ} (hz : zt x t 2 = zt x t 6) :
+private theorem zlw_26_lt (F : S0xFac 9 s0x_S24 x) {t : ℝ} (hz : zt x t 2 = zt x t 6) :
     zlw x 1 t 6 < zlw x 1 t 2 ∧ zlw x (-1) t 2 < zlw x (-1) t 6 := by
   have hD := d26_pos F
   constructor
@@ -356,7 +356,7 @@ theorem zlw_26_lt (F : S0xFac 9 s0x_S24 x) {t : ℝ} (hz : zt x t 2 = zt x t 6) 
 
 /-- **Left regime (rim `0-6-2-5`), A387 section 1.**  `0 < t < t4`, `z2 = z6`, `z0 != z5`: Rupert, with
 no further depth inequality. -/
-theorem t26_left (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) {t : ℝ} (h0 : 0 < t) (h6 : t6 x < t)
+private theorem t26_left (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) {t : ℝ} (h0 : 0 < t) (h6 : t6 x < t)
     (h4 : t < t4 x) (h8 : t < t8 x) (hz : zt x t 2 = zt x t 6) (hne : zt x t 0 ≠ zt x t 5) :
     IsRupert (univ.image x) := by
   obtain ⟨u1, u2⟩ := zlw_26_lt F hz
@@ -372,7 +372,7 @@ theorem t26_left (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) {t : ℝ} (h0 : 0 < t)
       (huni4_B _ (hinj (-1) (by norm_num)) u2 (zlw_lt_of_zt_lt (-1) t h))
 
 /-- **Right regime (rim `0-4-6-2`).**  `t2 < t < o3`, `z2 = z6`, `z0 != z4`: Rupert. -/
-theorem t26_right (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) {t : ℝ} (h2 : t2 x < t) (h6 : t6 x < t)
+private theorem t26_right (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) {t : ℝ} (h2 : t2 x < t) (h6 : t6 x < t)
     (ho : t < omega3 x) (h8 : t < t8 x) (hz : zt x t 2 = zt x t 6) (hne : zt x t 0 ≠ zt x t 4) :
     IsRupert (univ.image x) := by
   obtain ⟨u1, u2⟩ := zlw_26_lt F hz
@@ -389,7 +389,7 @@ theorem t26_right (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) {t : ℝ} (h2 : t2 x 
 
 /-- **Middle regime (rim `0-4-6-2-5`).**  `t4 < t < t2`, `z2 = z6`, and
 `(z4 < z0 and z2 < z5)` or `(z5 < z0 and z6 < z4)`: Rupert. -/
-theorem t26_mid (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) {t : ℝ} (h4 : t4 x < t) (h6 : t6 x < t)
+private theorem t26_mid (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) {t : ℝ} (h4 : t4 x < t) (h6 : t6 x < t)
     (h2 : t < t2 x) (h8 : t < t8 x) (hz : zt x t 2 = zt x t 6)
     (hc : (zt x t 4 < zt x t 0 ∧ zt x t 2 < zt x t 5) ∨ (zt x t 5 < zt x t 0 ∧ zt x t 6 < zt x t 4)) :
     IsRupert (univ.image x) := by
@@ -414,7 +414,7 @@ def T26Good (x : Fin 7 → ℝ³) : Prop :=
         (zt x t 5 < zt x t 0 ∧ zt x t 6 < zt x t 4))) ∨
      (t2 x < t ∧ zt x t 0 ≠ zt x t 4))
 
-theorem isRupert_of_t26Good (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) (h : T26Good x) :
+private theorem isRupert_of_t26Good (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) (h : T26Good x) :
     IsRupert (univ.image x) := by
   obtain ⟨t, h0, h6, h8, ho, hz, hc⟩ := h
   rcases hc with ⟨a, b⟩ | ⟨a, b, c⟩ | ⟨a, b⟩

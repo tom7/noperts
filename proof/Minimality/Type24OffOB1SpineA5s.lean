@@ -59,7 +59,7 @@ theorem jb_L6 {g c q s t α β : ℝ} (hGm : c ^ 2 < g * q) (hq : 0 < q) (hs : 1
     linarith [mul_nonneg hq.le h]
 
 /-- L8 (`235 -` on S3r): 2D Lagrange identity. -/
-theorem jb_L8 {g c q s t α β : ℝ} (hGm : c ^ 2 < g * q) (hq : 0 < q) (hs : 1 < s) (ht : 0 < t) (hα : α < 0)
+private theorem jb_L8 {g c q s t α β : ℝ} (hGm : c ^ 2 < g * q) (hq : 0 < q) (hs : 1 < s) (ht : 0 < t) (hα : α < 0)
     (hβ : 0 < β) (hBy : 0 ≤ (s - 1) * s * g + ((s - 1) * (t - 1) + t * s) * c + t * (t - 1) * q)
     (hG : (s - 1) * (α * g + β * c) + t * (α * c + β * q) < 0) :
     s * (α * g + β * c) + (t - 1) * (α * c + β * q) < 0 := by
@@ -79,19 +79,19 @@ theorem jb_L8 {g c q s t α β : ℝ} (hGm : c ^ 2 < g * q) (hq : 0 < q) (hs : 1
   linarith [mul_nonneg hB2.le h]
 
 /-- L9 (`016 +` on S3r). -/
-theorem jb_L9 {a b w4 wB α β : ℝ} (hb : 0 < b) (hβ : 0 < β) (hw : 0 < α * w4 + β * wB) (hAB : a * β - b * α < 0)
+private theorem jb_L9 {a b w4 wB α β : ℝ} (hb : 0 < b) (hβ : 0 < β) (hw : 0 < α * w4 + β * wB) (hAB : a * β - b * α < 0)
     (h4 : w4 < 0) : 0 < a * w4 + b * wB := by
   have : 0 < β * (a * w4 + b * wB) := by linarith only [mul_pos hb hw, mul_pos_of_neg_of_neg hAB h4]
   exact pos_of_mul_pos_right this hβ.le
 
-theorem jb_gram (e4 e5 : ℝ³) (u1 u2 v1 v2 : ℝ) :
+private theorem jb_gram (e4 e5 : ℝ³) (u1 u2 v1 v2 : ℝ) :
     ⟪u1 • e4 + u2 • e5, v1 • e4 + v2 • e5⟫ =
       u1 * v1 * ⟪e4, e4⟫ + (u1 * v2 + u2 * v1) * ⟪e4, e5⟫ + u2 * v2 * ⟪e5, e5⟫ := by
   simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, real_inner_comm e4 e5]
   ring
 
 /-- Chain: on the reversed side (`G < 0`), `z5 ≤ z4` along `B`. -/
-theorem spa5b_chain {B D : ℝ³} (hmid : J0MidLex x B D) (hG : ⟪x 2 - x 6, B⟫ < 0) : 0 ≤ ⟪x 4 - x 5, B⟫ := by
+private theorem spa5b_chain {B D : ℝ³} (hmid : J0MidLex x B D) (hG : ⟪x 2 - x 6, B⟫ < 0) : 0 ≤ ⟪x 4 - x 5, B⟫ := by
   rcases hmid with ⟨a, b, c⟩ | ⟨a, b, c⟩
   · exfalso
     have a' : 0 ≤ ⟪x 4 - x 6, B⟫ := by rcases a with a | a; exacts [a.le, a.1.ge]
@@ -207,7 +207,7 @@ theorem spa5b_N4_eq {F : S0xFac 9 s0x_S24 x} {s t : ℝ} {α β : ℝ}
     linear_combination (-1 : ℝ) * id
   exact spa5r_scale (by linarith only [mul_pos_of_neg_of_neg hY hN]) key
 
-theorem spa5b_N6_eq {F : S0xFac 9 s0x_S24 x} {s t : ℝ} {α β : ℝ}
+private theorem spa5b_N6_eq {F : S0xFac 9 s0x_S24 x} {s t : ℝ} {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) {a b c1 : ℝ}
     (C : JbCtx F α β s t a b c1) :

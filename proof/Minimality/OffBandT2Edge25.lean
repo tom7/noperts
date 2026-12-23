@@ -19,40 +19,40 @@ variable {x : Fin 7 → ℝ³}
 /-- Edge-25 lex view `(x5 - x2, x2 - x3, x2 - x0)`. -/
 def levE25 : Fin 3 → Lev := ![.pair 5 2, .pair 2 3, .pair 2 0]
 
-theorem e25_inner (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (a b : Fin 7) (fr : ℝ³) :
+private theorem e25_inner (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (a b : Fin 7) (fr : ℝ³) :
     ⟪F.N t, (Lev.pair a b).vec F fr⟫ = F.f t (x a) - F.f t (x b) := F.inner_sub t a b
 
-theorem e25_f1 (F : S0xFac 9 s0x_S24 x) (h : F.f 1 (x 5) < F.f 1 (x 2)) :
+private theorem e25_f1 (F : S0xFac 9 s0x_S24 x) (h : F.f 1 (x 5) < F.f 1 (x 2)) :
     ⟪F.N 1, (levE25 0).vec F ((![0, 0, 0] : Fin 3 → ℝ³) 0)⟫ < 0 := by
   have := e25_inner F 1 5 2 0
   simp only [levE25, Matrix.cons_val_zero] at this ⊢
   rw [this]; linarith
 
-theorem e25_f8 (F : S0xFac 9 s0x_S24 x) (h : F.f 8 (x 2) = F.f 8 (x 5)) :
+private theorem e25_f8 (F : S0xFac 9 s0x_S24 x) (h : F.f 8 (x 2) = F.f 8 (x 5)) :
     ⟪F.N 8, (levE25 0).vec F ((![0, 0, 0] : Fin 3 → ℝ³) 0)⟫ = 0 := by
   have := e25_inner F 8 5 2 0
   simp only [levE25, Matrix.cons_val_zero] at this ⊢
   rw [this]; linarith
 
-theorem e25_f4a (F : S0xFac 9 s0x_S24 x) (h : F.f 4 (x 5) < F.f 4 (x 2)) :
+private theorem e25_f4a (F : S0xFac 9 s0x_S24 x) (h : F.f 4 (x 5) < F.f 4 (x 2)) :
     ⟪F.N 4, (levE25 0).vec F ((![0, 0, 0] : Fin 3 → ℝ³) 0)⟫ < 0 := by
   have := e25_inner F 4 5 2 0
   simp only [levE25, Matrix.cons_val_zero] at this ⊢
   rw [this]; linarith
 
-theorem e25_f4z (F : S0xFac 9 s0x_S24 x) (h : F.f 4 (x 5) = F.f 4 (x 2)) :
+private theorem e25_f4z (F : S0xFac 9 s0x_S24 x) (h : F.f 4 (x 5) = F.f 4 (x 2)) :
     ⟪F.N 4, (levE25 0).vec F ((![0, 0, 0] : Fin 3 → ℝ³) 0)⟫ = 0 := by
   have := e25_inner F 4 5 2 0
   simp only [levE25, Matrix.cons_val_zero] at this ⊢
   rw [this]; linarith
 
-theorem e25_f4l1 (F : S0xFac 9 s0x_S24 x) (h : F.f 4 (x 2) ≤ F.f 4 (x 3)) :
+private theorem e25_f4l1 (F : S0xFac 9 s0x_S24 x) (h : F.f 4 (x 2) ≤ F.f 4 (x 3)) :
     ⟪F.N 4, (levE25 1).vec F ((![0, 0, 0] : Fin 3 → ℝ³) 1)⟫ ≤ 0 := by
   show ⟪F.N 4, x 2 - x 3⟫ ≤ 0
   rw [F.inner_sub]; linarith
 
 /-- The facet-4 group: `f4 x5 ≤ f4 x2`, and at a tie `f4 x2 ≤ f4 x3`. -/
-theorem e25_f4 (F : S0xFac 9 s0x_S24 x)
+private theorem e25_f4 (F : S0xFac 9 s0x_S24 x)
     (h : F.f 4 (x 5) < F.f 4 (x 2) ∨ (F.f 4 (x 5) = F.f 4 (x 2) ∧ F.f 4 (x 2) ≤ F.f 4 (x 3))) :
     ⟪F.N 4, (levE25 0).vec F ((![0, 0, 0] : Fin 3 → ℝ³) 0)⟫ < 0 ∨
       (⟪F.N 4, (levE25 0).vec F ((![0, 0, 0] : Fin 3 → ℝ³) 0)⟫ = 0 ∧

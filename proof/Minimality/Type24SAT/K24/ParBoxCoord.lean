@@ -24,19 +24,19 @@ open scoped RealInnerProductSpace Matrix
 open Finset
 namespace Minimality.T24.Par
 
-theorem inner3 (a b : ℝ³) : ⟪a, b⟫ = a 0 * b 0 + a 1 * b 1 + a 2 * b 2 := by
+private theorem inner3 (a b : ℝ³) : ⟪a, b⟫ = a 0 * b 0 + a 1 * b 1 + a 2 * b 2 := by
   simp only [PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial]; ring
 
 /-- The matrix with rows `f₁, f₂, f₃`. -/
 noncomputable def frameMat (f1 f2 f3 : ℝ³) : Matrix (Fin 3) (Fin 3) ℝ :=
   !![f1 0, f1 1, f1 2; f2 0, f2 1, f2 2; f3 0, f3 1, f3 2]
 
-theorem frameMat_apply (f1 f2 f3 p : ℝ³) :
+private theorem frameMat_apply (f1 f2 f3 p : ℝ³) :
     (frameMat f1 f2 f3).toEuclideanLin p = !₂[⟪f1, p⟫, ⟪f2, p⟫, ⟪f3, p⟫] := by
   ext i
   fin_cases i <;> simp [frameMat, Matrix.toLpLin_apply, dotProduct, Fin.sum_univ_three, inner3]
 
-theorem frameMat_orth {f1 f2 f3 : ℝ³} (h11 : ⟪f1, f1⟫ = 1) (h22 : ⟪f2, f2⟫ = 1) (h33 : ⟪f3, f3⟫ = 1)
+private theorem frameMat_orth {f1 f2 f3 : ℝ³} (h11 : ⟪f1, f1⟫ = 1) (h22 : ⟪f2, f2⟫ = 1) (h33 : ⟪f3, f3⟫ = 1)
     (h12 : ⟪f1, f2⟫ = 0) (h13 : ⟪f1, f3⟫ = 0) (h23 : ⟪f2, f3⟫ = 0) :
     frameMat f1 f2 f3 ∈ Matrix.orthogonalGroup (Fin 3) ℝ := by
   rw [Matrix.mem_orthogonalGroup_iff]
@@ -164,7 +164,7 @@ open Minimality.Split Minimality.Split.HEL
 open Minimality (cross)
 
 /-- The box corner with `y6 ≤ y2`. -/
-theorem box_rupert_ge {L c y2 y6 xi ze b : ℝ} (hL : 0 < L) (hc : 0 < c) (hy6 : 0 < y6) (hy : y6 ≤ y2)
+private theorem box_rupert_ge {L c y2 y6 xi ze b : ℝ} (hL : 0 < L) (hc : 0 < c) (hy6 : 0 < y6) (hy : y6 ≤ y2)
     (hxi : 0 < xi) (hze : 0 < ze) (hlo : y6 * xi + y2 * ze < b) (hhi : b < y2 * (1 - xi) + y6 * (1 - ze)) :
     IsRupert (univ.image (boxCfg L c y2 y6 xi ze b)) := by
   rcases hy.lt_or_eq with hy' | hy'
@@ -184,14 +184,14 @@ theorem box_rupert_ge {L c y2 y6 xi ze b : ℝ} (hL : 0 < L) (hc : 0 < c) (hy6 :
 /-- The coordinate swap `x ↔ z`. -/
 def swapXZ : Matrix (Fin 3) (Fin 3) ℝ := !![0, 0, 1; 0, 1, 0; 1, 0, 0]
 
-theorem swapXZ_mem : swapXZ ∈ Matrix.orthogonalGroup (Fin 3) ℝ := by
+private theorem swapXZ_mem : swapXZ ∈ Matrix.orthogonalGroup (Fin 3) ℝ := by
   rw [Matrix.mem_orthogonalGroup_iff]
   ext i j; fin_cases i <;> fin_cases j <;> simp [swapXZ, Matrix.mul_apply, Fin.sum_univ_three]
 
-theorem swapXZ_apply (p : ℝ³) : swapXZ.toEuclideanLin p = !₂[p 2, p 1, p 0] := by
+private theorem swapXZ_apply (p : ℝ³) : swapXZ.toEuclideanLin p = !₂[p 2, p 1, p 0] := by
   ext i; fin_cases i <;> simp [swapXZ, Matrix.toLpLin_apply, dotProduct, Fin.sum_univ_three]
 
-theorem box_swap {L c y2 y6 xi ze b : ℝ} :
+private theorem box_swap {L c y2 y6 xi ze b : ℝ} :
     (univ.image (boxCfg c L y6 y2 ze xi b)).image (fun p => (0 : ℝ³) + (1 : ℝ) • swapXZ.toEuclideanLin p) =
       univ.image (boxCfg L c y2 y6 xi ze b) := by
   let σ : Fin 7 → Fin 7 := ![0, 1, 6, 3, 5, 4, 2]

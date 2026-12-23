@@ -21,12 +21,12 @@ open Minimality Minimality.H21
 namespace Minimality.H08.SAT
 
 /-- Cramer for `v` in the basis `a, b, n`, dotted with `w`. -/
-theorem cramer_dot (a b n v w : ℝ³) :
+private theorem cramer_dot (a b n v w : ℝ³) :
     det3 a b n * ⟪v, w⟫ = det3 v b n * ⟪a, w⟫ + det3 a v n * ⟪b, w⟫ + det3 a b v * ⟪n, w⟫ := by
   simp only [det3_expand, inn3]; ring
 
 /-- A vector orthogonal to `a` and `b` is a multiple of `n`, if `n` is too and `a, b, n` are independent. -/
-theorem leg_smul {a b n v : ℝ³} (hD : det3 a b n ≠ 0) (ha : ⟪n, a⟫ = 0) (hb : ⟪n, b⟫ = 0) (h1 : ⟪a, v⟫ = 0)
+private theorem leg_smul {a b n v : ℝ³} (hD : det3 a b n ≠ 0) (ha : ⟪n, a⟫ = 0) (hb : ⟪n, b⟫ = 0) (h1 : ⟪a, v⟫ = 0)
     (h2 : ⟪b, v⟫ = 0) : v = (⟪n, v⟫ / ⟪n, n⟫) • n := by
   have hn : ⟪n, n⟫ ≠ 0 := fun h => hD (by
     rw [inner_self_eq_zero.mp h]; simp only [det3_expand]; simp)
@@ -116,7 +116,7 @@ def NotPrism (x : Fin 7 → ℝ³) : Prop :=
   ¬ PrismAt x 0 3 5 4 6 ∧ ¬ PrismAt x 0 5 3 1 6 ∧ ¬ PrismAt x 3 5 0 1 4
 
 /-- `prism_rupert` for the labels of a facet structure. -/
-theorem prismAt_rupert (F : S0xFac 7 f08 x) {p q e a b c : Fin 7} (A C B : Fin 7)
+private theorem prismAt_rupert (F : S0xFac 7 f08 x) {p q e a b c : Fin 7} (A C B : Fin 7)
     (h0 : det3 (x p - x 2) (x q - x 2) (x a - x 2) ≠ 0) (h : PrismAt x p q a b c)
     (hA : 2 ∈ f08 A ∧ p ∈ f08 A ∧ q ∈ f08 A ∧ e ∈ f08 A ∧ a ∉ f08 A ∧ b ∉ f08 A ∧ c ∉ f08 A)
     (hC : 2 ∈ f08 C ∧ p ∈ f08 C ∧ q ∉ f08 C ∧ e ∉ f08 C) (hB : p ∈ f08 B ∧ e ∈ f08 B ∧ 2 ∉ f08 B ∧ q ∉ f08 B)

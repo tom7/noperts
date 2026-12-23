@@ -35,7 +35,7 @@ def B1TClassACut {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
     F.f 3 (x 2) = F.f 3 (x 6) → F.f 3 (x 1) < F.f 3 (x 6) → oblX0 x 4 < 1 ∧ oblX0 x 5 < 1
 
 /-- [PROVED] **`B1TClassACut` holds for every `F`** (no hole needed). -/
-theorem b1tClassACut (F : S0xFac 9 s0x_S24 x) : B1TClassACut F := by
+private theorem b1tClassACut (F : S0xFac 9 s0x_S24 x) : B1TClassACut F := by
   intro s t hR _ hS3 hlt
   have hc : 0 < ⟪x 4 - x 0, x 5 - x 0⟫ := sp4_c_pos F hR.2.2.2.1
   obtain ⟨h1, h2⟩ := hR.2.2.2.2

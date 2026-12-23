@@ -40,11 +40,11 @@ open Finset Minimality Minimality.RimCell Minimality.T24 Minimality.T24.ResidueR
   Minimality.TailEVT Minimality.OffBandView36 Minimality.OffBandDepths Minimality.OffBandShape
 
 set_option maxRecDepth 100000 in
-theorem fin_low : ∀ r : Fin 5 → Fin 5, r 0 < r 1 → r 2 < r 4 → r 3 < r 1 → r 0 < r 4 →
+private theorem fin_low : ∀ r : Fin 5 → Fin 5, r 0 < r 1 → r 2 < r 4 → r 3 < r 1 → r 0 < r 4 →
     ¬ NoViol r → r 2 ≤ r 0 ∧ r 3 ≤ r 0 := by
   decide +kernel
 
-theorem low_of_view36 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : 0 < ⟪F.N 2, x 6 - x 3⟫)
+private theorem low_of_view36 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : 0 < ⟪F.N 2, x 6 - x 3⟫)
     (h02 : ⟪x 0, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫) (h46 : ⟪x 4, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫)
     (h52 : ⟪x 5, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫) (h06 : ⟪x 0, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫) :
     IsRupert (univ.image x) ∨
@@ -61,13 +61,13 @@ theorem low_of_view36 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : 0 < �
   · by_contra h; push Not at h
     exact absurd ((rk552_lt_iff zf 0 3).1 h) (not_lt.2 b)
 
-theorem pr_symm {G : Matrix (Fin 3) (Fin 3) ℝ} (hs : ∀ i j, G i j = G j i) (u v : Fin 3 → ℝ) :
+private theorem pr_symm {G : Matrix (Fin 3) (Fin 3) ℝ} (hs : ∀ i j, G i j = G j i) (u v : Fin 3 → ℝ) :
     pr G u v = pr G v u := by
   simp only [pr, Matrix.mulVec, dotProduct, Fin.sum_univ_three, hs 0 1, hs 0 2, hs 1 2]
   ring
 
 /-- Depth differences at `x 2 - x 3` in Gram form. -/
-theorem z_eq23 {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 0) (i j : Fin 7) :
+private theorem z_eq23 {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 0) (i j : Fin 7) :
     ⟪x j, x 2 - x 3⟫ - ⟪x i, x 2 - x 3⟫ =
       pr (Gm x) (frameY x 1 0 2 6 2 - frameY x 1 0 2 6 3) (frameY x 1 0 2 6 j - frameY x 1 0 2 6 i) := by
   rw [← inner_sub_left, inner_frameGram x 1 0 2 6 hE j i 2 3]
@@ -75,7 +75,7 @@ theorem z_eq23 {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 0) (i j : 
   ring
 
 /-- Mirror: `z'4, z'5 ≤ z'0` at the mirror view, i.e. `z5, z4 ≤ z0` at `x 2 - x 3`. -/
-theorem low_mirror {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
+private theorem low_mirror {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (hdom : CoreRestDomain x F s t) (hT : Tail x) (hL : 0 ≤ Lam2 x) (hLD : 0 ≤ LamD (Yf x))
     (hg' : gdet (x ∘ pi24) < 0) :
     IsRupert (univ.image x) ∨

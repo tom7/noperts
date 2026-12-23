@@ -38,13 +38,13 @@ namespace H21
 variable {n k : ℕ} [NeZero k] {x : Fin n → ℝ³} {c : ZMod k → Fin n} {u₀ v : ℝ³}
 
 /-- A lex positive pair stays lex positive when the second entry moves by `η c`, `η > 0` small. -/
-theorem s0x_lp_ev {a b c : ℝ} (h : h21b_LP a b) :
+private theorem s0x_lp_ev {a b c : ℝ} (h : h21b_LP a b) :
     ∀ᶠ η in 𝓝[>] (0 : ℝ), h21b_LP a (b + η * c) := by
   rcases h with h | ⟨h0, h1⟩
   · exact Eventually.of_forall fun _ => Or.inl h
   · exact (eventually_pos_affine (A := b) (B := c) (Or.inl h1)).mono fun η hη => Or.inr ⟨h0, hη⟩
 
-theorem s0x_ne_ev {b c : ℝ} (h : c ≠ 0) : ∀ᶠ η in 𝓝[>] (0 : ℝ), b + η * c ≠ 0 := by
+private theorem s0x_ne_ev {b c : ℝ} (h : c ≠ 0) : ∀ᶠ η in 𝓝[>] (0 : ℝ), b + η * c ≠ 0 := by
   have : h21b_LP b c ∨ h21b_LP (-b) (-c) := by
     unfold h21b_LP
     rcases lt_trichotomy b 0 with hb | rfl | hb
@@ -59,7 +59,7 @@ theorem s0x_ne_ev {b c : ℝ} (h : c ≠ 0) : ∀ᶠ η in 𝓝[>] (0 : ℝ), b 
 
 /-- **The tilt can be made separating**: lex data at `(u₀, v)` gives lex data at some `(u₀, v')` whose
 tilt separates the cycle points. -/
-theorem s0x_sep_tilt (hx : Function.Injective x) (hc : Function.Injective c)
+private theorem s0x_sep_tilt (hx : Function.Injective x) (hc : Function.Injective c)
     (D : h21b_SilDataL k x c u₀ v) :
     ∃ v' : ℝ³, Nonempty (h21b_SilDataL k x c u₀ v') ∧
       ∀ i j : ZMod k, i ≠ j → ⟪x (c i), v'⟫ ≠ ⟪x (c j), v'⟫ := by
@@ -86,7 +86,7 @@ theorem s0x_sep_tilt (hx : Function.Injective x) (hc : Function.Injective c)
   exact h3 i j hij (by linarith)
 
 /-- Rim-exposing `s0x_sil_cell_lexUni`: the rim is `x ∘ c` or its reverse `x ∘ c ∘ neg`. -/
-theorem s0x_sil_cell_lexUni_rim (hk : 3 ≤ k) (hx : Function.Injective x) (hc : Function.Injective c)
+private theorem s0x_sil_cell_lexUni_rim (hk : 3 ≤ k) (hx : Function.Injective x) (hc : Function.Injective c)
     (D : h21b_SilDataL k x c u₀ v)
     (hL : LexUni (fun i => ⟪x (c i), u₀⟫) (fun i => ⟪x (c i), v⟫)) :
     ∃ (v' : ℝ³) (y : ZMod k → ℝ³), (∀ i, ∃ j, y i = x (c j)) ∧ LexCell (univ.image x) u₀ v' y := by
@@ -107,7 +107,7 @@ theorem s0x_sil_cell_lexUni_rim (hk : 3 ≤ k) (hx : Function.Injective x) (hc :
     exact ⟨v', _, fun i => ⟨-i, rfl⟩, h⟩
 
 /-- Rim-exposing `s0x_sil_cell_lex`. -/
-theorem s0x_sil_cell_lex_rim (hk : 3 ≤ k) (hx : Function.Injective x) (hc : Function.Injective c)
+private theorem s0x_sil_cell_lex_rim (hk : 3 ≤ k) (hx : Function.Injective x) (hc : Function.Injective c)
     (D : h21b_SilDataL k x c u₀ v) (hU : RobUni (fun i => ⟪x (c i), u₀⟫)) :
     ∃ (v' : ℝ³) (y : ZMod k → ℝ³), (∀ i, ∃ j, y i = x (c j)) ∧ LexCell (univ.image x) u₀ v' y := by
   obtain ⟨v', ⟨D'⟩, hv⟩ := s0x_sep_tilt hx hc D

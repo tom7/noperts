@@ -86,7 +86,7 @@ theorem k0_K1 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 
   exact sub_eq_zero.1 e
 
 /-- (K2) `c6 (x6 - x4) - c2 (x2 - x5) = Delta_K (x5 - x4)`. -/
-theorem k0_K2 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) :
+private theorem k0_K2 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) :
     k0c6 x • (x 6 - x 4) - k0c2 x • (x 2 - x 5) = k0DK x • (x 5 - x 4) := by
   have h := k0_K1 F hkJ
   have hk := k0_Kaff_zero F hkJ
@@ -189,7 +189,7 @@ theorem k0_v4_f0 (F : S0xFac 9 s0x_S24 x) :
   rw [F.inner_sub, e4]; ring
 
 /-- `c4 > 1` from `Delta_K > 0` (pi-image of `b5 > 1`). -/
-theorem k0_c4_gt_one (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem k0_c4_gt_one (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hD : 0 < k0DK x) : 1 < oblX6 x 4 := by
   have T := M4.type24OfFac F
   have h5 : 0 < oblX0 x 5 := T.X0_pos (v := 5) (by decide)
@@ -218,7 +218,7 @@ theorem k0_v4_pos (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (
 
 /-! ### (c) The `Delta_K > 0` branch: rim `0 5 3 4` -/
 
-theorem k0_lex_tri {a b c : ℝ} (hb : b ≠ 0) : LexPos3 a b c ∨ LexPos3 (-a) (-b) (-c) := by
+private theorem k0_lex_tri {a b c : ℝ} (hb : b ≠ 0) : LexPos3 a b c ∨ LexPos3 (-a) (-b) (-c) := by
   rcases lt_trichotomy a 0 with h | h | h
   · right; exact Or.inl (by linarith)
   · rcases lt_trichotomy b 0 with h' | h' | h'

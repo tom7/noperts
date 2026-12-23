@@ -39,18 +39,18 @@ def DualOK (S : Fin 3 → Fin 3 → ℝ) : Prop :=
 
 /-- rational-friendly form of `DualOK` (no square root): each off-diagonal entry is `≤ 0` or its
 square is at most the product of the two diagonal entries -/
-theorem dualOK_of_sq (S : Fin 3 → Fin 3 → ℝ) (h1 : ∀ a, 0 ≤ S a a) (h2 : ∃ a, 0 < S a a)
+private theorem dualOK_of_sq (S : Fin 3 → Fin 3 → ℝ) (h1 : ∀ a, 0 ≤ S a a) (h2 : ∃ a, 0 < S a a)
     (h3 : ∀ a b, a ≠ b → S a b ≤ 0 ∨ S a b ^ 2 ≤ S a a * S b b) : DualOK S := by
   refine ⟨h1, h2, fun a b hab => ?_⟩
   rcases h3 a b hab with h | h
   · exact h.trans (Real.sqrt_nonneg _)
   · exact Real.le_sqrt_of_sq_le h
 
-theorem pairG_add_sub (G P Q R : Fin 3 → Fin 3 → ℝ) :
+private theorem pairG_add_sub (G P Q R : Fin 3 → Fin 3 → ℝ) :
     pairG G (fun a b => P a b + Q a b - R a b) = pairG G P + pairG G Q - pairG G R := by
   simp only [pairG, Fin.sum_univ_three]; ring
 
-theorem pairG_sum {T : Type*} (G : Fin 3 → Fin 3 → ℝ) (s : Finset T) (c : T → ℝ)
+private theorem pairG_sum {T : Type*} (G : Fin 3 → Fin 3 → ℝ) (s : Finset T) (c : T → ℝ)
     (F : T → Fin 3 → Fin 3 → ℝ) :
     pairG G (fun a b => ∑ t ∈ s, c t * F t a b) = ∑ t ∈ s, c t * pairG G (F t) := by
   simp only [pairG, Fin.sum_univ_three, Finset.mul_sum, ← Finset.sum_add_distrib]
@@ -58,7 +58,7 @@ theorem pairG_sum {T : Type*} (G : Fin 3 → Fin 3 → ℝ) (s : Finset T) (c : 
   ring
 
 /-- **OB1 cover theorem (abstract form).**  Conclusion: any proposition `P` that every leaf proves. -/
-theorem ob1_cover {ι κ ν : Type*} [Fintype ι] [Fintype κ] [Fintype ν] (P : Prop)
+private theorem ob1_cover {ι κ ν : Type*} [Fintype ι] [Fintype κ] [Fintype ν] (P : Prop)
     (G : Fin 3 → Fin 3 → ℝ)
     (hquad : ∀ r : Fin 3 → ℝ, r ≠ 0 → 0 < ∑ a, ∑ b, r a * G a b * r b)
     (hGo : ∀ a b, a ≠ b → G a b ≤ 0)
@@ -114,7 +114,7 @@ theorem frameGram_eq (x : Fin n → ℝ³) (v p q r : Fin n) (a b : Fin 3) :
 theorem frameGram_symm (x : Fin n → ℝ³) (v p q r : Fin n) (a b : Fin 3) :
     frameGram x v p q r a b = frameGram x v p q r b a := real_inner_comm _ _
 
-theorem quad_eq (E : Matrix (Fin 3) (Fin 3) ℝ) (r : Fin 3 → ℝ) :
+private theorem quad_eq (E : Matrix (Fin 3) (Fin 3) ℝ) (r : Fin 3 → ℝ) :
     ∑ a, ∑ b, r a * (Eᵀ * E) a b * r b = ((Eᵀ * E) *ᵥ r) ⬝ᵥ r := by
   simp only [mulVec, dotProduct, Fin.sum_univ_three]; ring
 

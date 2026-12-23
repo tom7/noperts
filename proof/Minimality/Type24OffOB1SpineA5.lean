@@ -35,16 +35,16 @@ def spa5R (i j : ZMod 5) : Bool :=
 
 set_option synthInstance.maxSize 2000 in
 set_option synthInstance.maxHeartbeats 200000 in
-theorem spa5_key : ∀ B : ZMod 5, ∀ b : ℕ, b < 5 → ∀ c : ℕ, c < 5 → ∀ d : ℕ, d < 5 → 0 < b → b < c → c < d →
+private theorem spa5_key : ∀ B : ZMod 5, ∀ b : ℕ, b < 5 → ∀ c : ℕ, c < 5 → ∀ d : ℕ, d < 5 → 0 < b → b < c → c < d →
     (spa5R B (B + b) = true ∨ spa5R (B + c) (B + b) = true ∨ spa5R B (B + d) = true ∨
       spa5R (B + c) (B + d) = true) := by
   decide
 
-theorem rimP0_0 : rimP0 0 = 6 := by decide
-theorem rimP0_1 : rimP0 1 = 4 := by decide
-theorem rimP0_2 : rimP0 2 = 0 := by decide
-theorem rimP0_3 : rimP0 3 = 5 := by decide
-theorem rimP0_4 : rimP0 4 = 2 := by decide
+private theorem rimP0_0 : rimP0 0 = 6 := by decide
+private theorem rimP0_1 : rimP0 1 = 4 := by decide
+private theorem rimP0_2 : rimP0 2 = 0 := by decide
+private theorem rimP0_3 : rimP0 3 = 5 := by decide
+private theorem rimP0_4 : rimP0 4 = 2 := by decide
 
 /-- **Core (i)**: `z4 < z0 < z5` (first level) with `z6 ≤ z4`, `z5 ≤ z2` make the rim `6 4 0 5 2` robustly unimodal. -/
 theorem spa5_rob0 {B D N : ℝ³} (h64 : ⟪x 6, B⟫ ≤ ⟪x 4, B⟫) (h52 : ⟪x 5, B⟫ ≤ ⟪x 2, B⟫)

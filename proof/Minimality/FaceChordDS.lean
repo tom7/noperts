@@ -28,7 +28,7 @@ namespace FaceChord
 open Minimality.H21
 
 /-- The rim tests at `u` (every non-adjacent vertex strictly on one side of each rim edge) force an injective rim. -/
-theorem injective_of_cyc {k : ℕ} [NeZero k] (hk : 3 ≤ k) (c : ZMod k → ℝ³) {u : ℝ³} {ρ : ℝ}
+private theorem injective_of_cyc {k : ℕ} [NeZero k] (hk : 3 ≤ k) (c : ZMod k → ℝ³) {u : ℝ³} {ρ : ℝ}
     (hcyc : ∀ i j, j ≠ i → j ≠ i + 1 → 0 < ρ * det3 (c (i + 1) - c i) (c j - c i) u) :
     Function.Injective c := by
   intro i j hij
@@ -50,7 +50,7 @@ theorem injective_of_cyc {k : ℕ} [NeZero k] (hk : 3 ≤ k) (c : ZMod k → ℝ
 
 /-- **The far-pair chord leaf with a depth-separated pair.**  `isRupert_faceChord_pair` with the injective rim
 depths and `UniOrSep` at `u` replaced by a `DepthSepAt` pair at `u` (rim depths may tie). -/
-theorem isRupert_faceChord_pair_ds {V M : Finset ℝ³} {k : ℕ} [NeZero k] (hk : 3 ≤ k) (c : ZMod k → ℝ³)
+private theorem isRupert_faceChord_pair_ds {V M : Finset ℝ³} {k : ℕ} [NeZero k] (hk : 3 ≤ k) (c : ZMod k → ℝ³)
     (hcV : ∀ i, c i ∈ V) {n : ℝ³} {κ : ℝ} (hle : ∀ z ∈ V, ⟪n, z⟫ ≤ κ) {a : ZMod k}
     (hA : ⟪n, c a⟫ = κ) (hB : ⟪n, c (a + 1)⟫ = κ) {u : ℝ³} (hnu : ⟪n, u⟫ = 0) {ρ : ℝ}
     (hρ : ρ ≠ 0)

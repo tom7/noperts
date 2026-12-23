@@ -26,7 +26,7 @@ open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Min
 open Minimality.Seam353 Minimality.Seam341
 /-! ### 1. Elimination of p q r -/
 
-theorem f3_solve {p q r d e f s t β α : ℝ} (hw : 1 - s * β ≠ 0)
+private theorem f3_solve {p q r d e f s t β α : ℝ} (hw : 1 - s * β ≠ 0)
     (hR1 : p - 1 = s * (β * p - α) + t * (d - 1)) (hR2 : q = s * (β * (q - 1)) + t * e)
     (hR3 : r = s * (α + β * r) + t * f) :
     p = (1 - s * α + t * (d - 1)) / (1 - s * β) ∧ q = (t * e - s * β) / (1 - s * β) ∧
@@ -36,7 +36,7 @@ theorem f3_solve {p q r d e f s t β α : ℝ} (hw : 1 - s * β ≠ 0)
   · linear_combination hR2
   · linear_combination hR3
 
-theorem f3det_eq {p q r d e f s t β α : ℝ} (hw : 1 - s * β ≠ 0)
+private theorem f3det_eq {p q r d e f s t β α : ℝ} (hw : 1 - s * β ≠ 0)
     (hR1 : p - 1 = s * (β * p - α) + t * (d - 1)) (hR2 : q = s * (β * (q - 1)) + t * e)
     (hR3 : r = s * (α + β * r) + t * f) :
     f3det (ofFrame p q r d e f s t β α) (f3Zq (ofFrame p q r d e f s t β α)) =
@@ -54,16 +54,16 @@ theorem f3det_eq {p q r d e f s t β α : ℝ} (hw : 1 - s * β ≠ 0)
 section closed
 variable {p q r d e f s t β α : ℝ} {D : P1Data}
 
-theorem f3det_eq' (hD : D = ofFrame p q r d e f s t β α) (hw : 1 - s * β ≠ 0)
+private theorem f3det_eq' (hD : D = ofFrame p q r d e f s t β α) (hw : 1 - s * β ≠ 0)
     (hR1 : p - 1 = s * (β * p - α) + t * (d - 1)) (hR2 : q = s * (β * (q - 1)) + t * e)
     (hR3 : r = s * (α + β * r) + t * f) :
     f3det D (f3Zq D) = (s - 1) * sa1 D * (D.L0 - (s - 1) * sa1 D) * (d - 1) * D.dl := by
   subst hD; exact f3det_eq hw hR1 hR2 hR3
 
-theorem sa1_eq : sa1 D = sKe D + D.β * D.dl := by
+private theorem sa1_eq : sa1 D = sKe D + D.β * D.dl := by
   unfold sa1 sKe P1Data.L0; ring
 
-theorem x_id (hD : D = ofFrame p q r d e f s t β α) (hw : 1 - s * β ≠ 0)
+private theorem x_id (hD : D = ofFrame p q r d e f s t β α) (hw : 1 - s * β ≠ 0)
     (hR1 : p - 1 = s * (β * p - α) + t * (d - 1)) (hR2 : q = s * (β * (q - 1)) + t * e)
     (hR3 : r = s * (α + β * r) + t * f) :
     (D.L0 - (s - 1) * sa1 D) * (1 - s * β) = e * α + f * (1 - (s - 1) * β) := by
@@ -73,7 +73,7 @@ theorem x_id (hD : D = ofFrame p q r d e f s t β α) (hw : 1 - s * β ≠ 0)
   field_simp
   ring
 
-theorem c3_eq (hD : D = ofFrame p q r d e f s t β α) (hw : 1 - s * β ≠ 0)
+private theorem c3_eq (hD : D = ofFrame p q r d e f s t β α) (hw : 1 - s * β ≠ 0)
     (hR1 : p - 1 = s * (β * p - α) + t * (d - 1)) (hR2 : q = s * (β * (q - 1)) + t * e)
     (hR3 : r = s * (α + β * r) + t * f) :
     D.c3 = -(s * α * D.dl) := by
@@ -83,7 +83,7 @@ theorem c3_eq (hD : D = ofFrame p q r d e f s t β α) (hw : 1 - s * β ≠ 0)
   field_simp
   ring
 
-theorem sKe_eq (hD : D = ofFrame p q r d e f s t β α) {a b : ℝ}
+private theorem sKe_eq (hD : D = ofFrame p q r d e f s t β α) {a b : ℝ}
     (R4 : a - 1 = β * p - α) (R5 : b = β * (q - 1)) :
     sKe D = b * (d - 1) + e * (1 - a) := by
   subst hD R5
@@ -91,7 +91,7 @@ theorem sKe_eq (hD : D = ofFrame p q r d e f s t β α) {a b : ℝ}
   subst this
   simp only [sKe, ofFrame, fL2]; ring
 
-theorem sKf_eq (hD : D = ofFrame p q r d e f s t β α) {a c : ℝ}
+private theorem sKf_eq (hD : D = ofFrame p q r d e f s t β α) {a c : ℝ}
     (R4 : a - 1 = β * p - α) (R6 : c = α + β * r) :
     sKf D = c * (d - 1) + f * (1 - a) := by
   subst hD R6
@@ -99,7 +99,7 @@ theorem sKf_eq (hD : D = ofFrame p q r d e f s t β α) {a c : ℝ}
   subst this
   simp only [sKf, sdf, sL1, ofFrame, P1Data.L0, fDl, fL0, fL1, fL2]; ring
 
-theorem f3mz_eq (hD : D = ofFrame p q r d e f s t β α) (hw : 1 - s * β ≠ 0)
+private theorem f3mz_eq (hD : D = ofFrame p q r d e f s t β α) (hw : 1 - s * β ≠ 0)
     (hR1 : p - 1 = s * (β * p - α) + t * (d - 1)) (hR2 : q = s * (β * (q - 1)) + t * e)
     (hR3 : r = s * (α + β * r) + t * f)
     (hdet : f3det D (f3Zq D) ≠ 0) (h2 : sa1 D + f ≠ 0) :
@@ -113,7 +113,7 @@ theorem f3mz_eq (hD : D = ofFrame p q r d e f s t β α) (hw : 1 - s * β ≠ 0)
   field_simp
   ring
 
-theorem f3n1_eq (hD : D = ofFrame p q r d e f s t β α) (hw : 1 - s * β ≠ 0)
+private theorem f3n1_eq (hD : D = ofFrame p q r d e f s t β α) (hw : 1 - s * β ≠ 0)
     (hR1 : p - 1 = s * (β * p - α) + t * (d - 1)) (hR2 : q = s * (β * (q - 1)) + t * e)
     (hR3 : r = s * (α + β * r) + t * f)
     (hdet : f3det D (f3Zq D) ≠ 0) (h2 : e * (d - 1) * D.dl * (sa1 D + f) ≠ 0) :
@@ -128,7 +128,7 @@ theorem f3n1_eq (hD : D = ofFrame p q r d e f s t β α) (hw : 1 - s * β ≠ 0)
   field_simp
   ring
 
-theorem f3n2_eq (hD : D = ofFrame p q r d e f s t β α) (hw : 1 - s * β ≠ 0)
+private theorem f3n2_eq (hD : D = ofFrame p q r d e f s t β α) (hw : 1 - s * β ≠ 0)
     (hR1 : p - 1 = s * (β * p - α) + t * (d - 1)) (hR2 : q = s * (β * (q - 1)) + t * e)
     (hR3 : r = s * (α + β * r) + t * f)
     (hdet : f3det D (f3Zq D) ≠ 0) (h2 : e * (d - 1) * D.dl * (sa1 D + f) ≠ 0) :
@@ -166,16 +166,16 @@ structure FrameF (p q r a b c d e f s t β α : ℝ) : Prop where
   ha : a ≤ 1
   hΔ : 0 < fDl p q r d e f
 
-theorem FrameF.hR1 {p q r a b c d e f s t β α : ℝ} (F : FrameF p q r a b c d e f s t β α) :
+private theorem FrameF.hR1 {p q r a b c d e f s t β α : ℝ} (F : FrameF p q r a b c d e f s t β α) :
     p - 1 = s * (β * p - α) + t * (d - 1) := by rw [← F.R4]; exact F.c1
 
-theorem FrameF.hR2 {p q r a b c d e f s t β α : ℝ} (F : FrameF p q r a b c d e f s t β α) :
+private theorem FrameF.hR2 {p q r a b c d e f s t β α : ℝ} (F : FrameF p q r a b c d e f s t β α) :
     q = s * (β * (q - 1)) + t * e := by rw [← F.R5]; exact F.c2
 
-theorem FrameF.hR3 {p q r a b c d e f s t β α : ℝ} (F : FrameF p q r a b c d e f s t β α) :
+private theorem FrameF.hR3 {p q r a b c d e f s t β α : ℝ} (F : FrameF p q r a b c d e f s t β α) :
     r = s * (α + β * r) + t * f := by rw [← F.R6]; exact F.c3
 
-theorem FrameF.hw {p q r a b c d e f s t β α : ℝ} (F : FrameF p q r a b c d e f s t β α) :
+private theorem FrameF.hw {p q r a b c d e f s t β α : ℝ} (F : FrameF p q r a b c d e f s t β α) :
     0 < 1 - s * β := by
   have h := c6_id F.hR1 F.hR2 F.hR3
   have h6 : 0 < d + e + f - 1 := by linarith [F.hd, F.he, F.hf]
@@ -186,7 +186,7 @@ theorem FrameF.hw {p q r a b c d e f s t β α : ℝ} (F : FrameF p q r a b c d 
   nlinarith [mul_nonneg hΔ.le (neg_nonneg.2 hc)]
 
 /-- F3a: every sign literal except those of `ma` and `c` follows from the frame facts. -/
-theorem f3a_pure {p q r a b c d e f s t β α : ℝ} (F : FrameF p q r a b c d e f s t β α)
+private theorem f3a_pure {p q r a b c d e f s t β α : ℝ} (F : FrameF p q r a b c d e f s t β α)
     {D : P1Data} (hD : D = ofFrame p q r d e f s t β α) :
     0 < D.dl ∧ f3det D (f3Zq D) ≠ 0 ∧ D.c3 ≠ 0 ∧ 0 ≤ f3n1 D (f3Zq D) ∧ 0 ≤ f3n2 D (f3Zq D) ∧
       0 < f3mz D (f3Zq D) := by
@@ -234,7 +234,7 @@ theorem f3a_pure {p q r a b c d e f s t β α : ℝ} (F : FrameF p q r a b c d e
 /-- The F3a literals with only `ma` and `c` left. -/
 def F3aLits' (D : P1Data) : Prop := 0 ≤ f3ma D (f3Zq D) ∧ 0 ≤ f3c D (f3Zq D)
 
-theorem F3aLits_of {p q r a b c d e f s t β α : ℝ} (F : FrameF p q r a b c d e f s t β α)
+private theorem F3aLits_of {p q r a b c d e f s t β α : ℝ} (F : FrameF p q r a b c d e f s t β α)
     {D : P1Data} (hD : D = ofFrame p q r d e f s t β α) (L : F3aLits' D) : F3aLits D := by
   obtain ⟨h1, h2, h3, h4, h5, h6⟩ := f3a_pure F hD
   exact ⟨h1, h2, h3, h4, h5, L.1, h6, L.2⟩

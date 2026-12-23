@@ -43,7 +43,7 @@ variable {t u s h z4 z2 : ℝ}
 end Alg
 
 /-- **The frame from the triple-tie data** (core). -/
-theorem frame18_core (x : Fin 7 → ℝ³) (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ)
+private theorem frame18_core (x : Fin 7 → ℝ³) (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ)
     (hf1 : ∀ i : Fin 7, (i ∈ ({0, 3, 5, 6} : Finset (Fin 7)) → f1 (x i) = 0) ∧
       (i ∉ ({0, 3, 5, 6} : Finset (Fin 7)) → f1 (x i) < 0))
     (hf2 : ∀ i : Fin 7, (i ∈ ({1, 2, 4, 5} : Finset (Fin 7)) → f2 (x i) = 0) ∧

@@ -256,7 +256,7 @@ theorem rowW (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k s
   · exact k3 ε h0 l3
 
 /-- **`X.Y < 0`** on `c ≤ k * s` (`A185` (10)). -/
-theorem XY_neg (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k s t)
+private theorem XY_neg (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k s t)
     (H : Cvx a b h c e k s t) (hs : 1 < s) (hg : 0 < 1 + c - k) (h1 : h ≤ 1)
     (hq : a * (1 - k) - c * (1 - h) ≤ 0) (hL : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c))
     (hcks : c ≤ k * s)

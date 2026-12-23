@@ -73,7 +73,7 @@ theorem eventually_forall_mem_interior {ι : Type*} (s : Finset ι) {S : Set ℝ
 
 /-- The screen trajectory of a point under a matrix curve has the screen
 velocity as derivative. -/
-theorem hasDerivAt_proj_curve (R : ℝ → Matrix (Fin 3) (Fin 3) ℝ) (A : Matrix (Fin 3) (Fin 3) ℝ)
+private theorem hasDerivAt_proj_curve (R : ℝ → Matrix (Fin 3) (Fin 3) ℝ) (A : Matrix (Fin 3) (Fin 3) ℝ)
     (hR : ∀ i j, HasDerivAt (fun s => R s i j) (A i j) 0) (v : ℝ³) :
     HasDerivAt (fun s => proj_xy ((R s).toEuclideanLin v)) (proj_xy (A.toEuclideanLin v)) 0 := by
   have hk : ∀ k : Fin 3, HasDerivAt (fun s => R s k 0 * v 0 + R s k 1 * v 1 + R s k 2 * v 2)
@@ -100,7 +100,7 @@ theorem hasDerivAt_proj_curve (R : ℝ → Matrix (Fin 3) (Fin 3) ℝ) (A : Matr
   exact h
 
 /-- The inner shadow of a hull is the hull of the inner shadow of the points. -/
-theorem innerShadow_convexHull (R : Matrix (Fin 3) (Fin 3) ℝ) (o : ℝ²) (V : Set ℝ³) :
+private theorem innerShadow_convexHull (R : Matrix (Fin 3) (Fin 3) ℝ) (o : ℝ²) (V : Set ℝ³) :
     innerShadow R o (convexHull ℝ V) =
       convexHull ℝ ((fun p => o + proj_xy (R.toEuclideanLin p)) '' V) := by
   let f : ℝ³ →ᵃ[ℝ] ℝ² := (AffineEquiv.constVAdd ℝ ℝ² o).toAffineMap.comp
@@ -146,7 +146,7 @@ theorem eventually_innerShadow_subset (V : Finset ℝ³) (ω τ : ℝ³)
 /-- Denominator of the Cayley rotation. -/
 def cayleyDen (v : ℝ³) : ℝ := 1 + v 0 ^ 2 + v 1 ^ 2 + v 2 ^ 2
 
-theorem cayleyDen_pos (v : ℝ³) : 0 < cayleyDen v := by unfold cayleyDen; positivity
+private theorem cayleyDen_pos (v : ℝ³) : 0 < cayleyDen v := by unfold cayleyDen; positivity
 
 /-- The Cayley rotation with Cayley vector `v` (the unit quaternion
 proportional to `(1, v)`); the same matrix as `Noperts.cayleyMatrix`. -/
@@ -162,7 +162,7 @@ noncomputable def cayley (v : ℝ³) : Matrix (Fin 3) (Fin 3) ℝ :=
 noncomputable def rotCurve (ω : ℝ³) (s : ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
   cayley ((s / 2) • ω)
 
-theorem cayley_mem_SO3 (v : ℝ³) : cayley v ∈ SO3 := by
+private theorem cayley_mem_SO3 (v : ℝ³) : cayley v ∈ SO3 := by
   have hd := (cayleyDen_pos v).ne'
   rw [Matrix.mem_specialOrthogonalGroup_iff, Matrix.mem_orthogonalGroup_iff]
   constructor
@@ -176,13 +176,13 @@ theorem cayley_mem_SO3 (v : ℝ³) : cayley v ∈ SO3 := by
     simp only [cayleyDen]
     ring
 
-theorem rotCurve_zero (ω : ℝ³) : rotCurve ω 0 = 1 := by
+private theorem rotCurve_zero (ω : ℝ³) : rotCurve ω 0 = 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [rotCurve, cayley, cayleyDen]
 
 /-- A rational function `c + (s a + s² b) / (1 + s² q)` has derivative `a`
 at `0`. -/
-theorem hasDerivAt_rat_aux (a b c q : ℝ) :
+private theorem hasDerivAt_rat_aux (a b c q : ℝ) :
     HasDerivAt (fun s : ℝ => c + (s * a + s ^ 2 * b) / (1 + s ^ 2 * q)) a 0 := by
   have h1 : HasDerivAt (fun s : ℝ => s * a + s ^ 2 * b) (1 * a + (2 * (0:ℝ) ^ 1 * 1) * b) 0 :=
     ((hasDerivAt_id' (0 : ℝ)).mul_const a).add (((hasDerivAt_id' (0 : ℝ)).pow 2).mul_const b)
@@ -193,7 +193,7 @@ theorem hasDerivAt_rat_aux (a b c q : ℝ) :
 
 /-- Entries of the Cayley curve: `δᵢⱼ + (s Aᵢⱼ + s² (A²)ᵢⱼ / 2) / (1 + s² |ω|²/4)`
 with `A = [ω]×`. -/
-theorem rotCurve_apply (ω : ℝ³) (s : ℝ) (i j : Fin 3) :
+private theorem rotCurve_apply (ω : ℝ³) (s : ℝ) (i j : Fin 3) :
     rotCurve ω s i j = (1 : Matrix (Fin 3) (Fin 3) ℝ) i j +
       (s * crossMatrix ω i j + s ^ 2 * ((crossMatrix ω * crossMatrix ω) i j / 2)) /
         (1 + s ^ 2 * ((ω 0 ^ 2 + ω 1 ^ 2 + ω 2 ^ 2) / 4)) := by
@@ -202,7 +202,7 @@ theorem rotCurve_apply (ω : ℝ³) (s : ℝ) (i j : Fin 3) :
     simp [rotCurve, cayley, cayleyDen, crossMatrix, Matrix.mul_apply, Fin.sum_univ_three] <;>
     field_simp <;> ring
 
-theorem hasDerivAt_rotCurve (ω : ℝ³) (i j : Fin 3) :
+private theorem hasDerivAt_rotCurve (ω : ℝ³) (i j : Fin 3) :
     HasDerivAt (fun s => rotCurve ω s i j) (crossMatrix ω i j) 0 := by
   have h := hasDerivAt_rat_aux (crossMatrix ω i j) ((crossMatrix ω * crossMatrix ω) i j / 2)
     ((1 : Matrix (Fin 3) (Fin 3) ℝ) i j) ((ω 0 ^ 2 + ω 1 ^ 2 + ω 2 ^ 2) / 4)

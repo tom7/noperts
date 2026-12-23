@@ -58,7 +58,7 @@ theorem plucker (A B C p q : ℝ³) :
   simp [Minimality.cross, PiLp.inner_apply, Fin.sum_univ_succ]
   ring
 
-theorem plucker2 (A B C p q : ℝ³) :
+private theorem plucker2 (A B C p q : ℝ³) :
     det3 p q C * vol3 A B C =
       vol3 p B C * vol3 A q C - vol3 q B C * vol3 A p C := by
   unfold det3 vol3
@@ -81,7 +81,7 @@ theorem frame1356 {x : Fin 7 → ℝ³} (hD : det24 x ≠ 0) :
   rw [eq_div_iff hD]; field_simp
   linear_combination (-1 : ℝ) * this
 
-theorem frame1456 {x : Fin 7 → ℝ³} (hD : det24 x ≠ 0) :
+private theorem frame1456 {x : Fin 7 → ℝ³} (hD : det24 x ≠ 0) :
     oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4 = b1456 x / det24 x := by
   have := plucker2 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) (x 4 - x 1) (x 5 - x 1)
   unfold oblX0 oblX2 b1456
@@ -91,7 +91,7 @@ theorem frame1456 {x : Fin 7 → ℝ³} (hD : det24 x ≠ 0) :
 
 /-- Every non-`OB1` disjunct of `Resid24` has the bracket signs `[1234] < 0 < [1356], [1456]` in the reference
 orientation (`[0126] < 0`), or all reversed in the mirror. -/
-theorem resid24_signs {x : Fin 7 → ℝ³} (h : Resid24 x) (hO : ¬ H24K.SAT.OB1 x) :
+private theorem resid24_signs {x : Fin 7 → ℝ³} (h : Resid24 x) (hO : ¬ H24K.SAT.OB1 x) :
     (chi24 x < 0 ∧ b1234 x < 0 ∧ 0 < b1356 x ∧ 0 < b1456 x) ∨
       (0 < chi24 x ∧ 0 < b1234 x ∧ b1356 x < 0 ∧ b1456 x < 0) := by
   rcases h with h | h | h | h

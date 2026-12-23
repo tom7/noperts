@@ -47,7 +47,7 @@ theorem EdgeMid.swap_ab {v w a b m : ℝ³} (h : EdgeMid v w a b m) : EdgeMid v 
 /-- **Lemma E with ties, data form** (`rimCert_edgePair_robust` keeping the closing): the pair
 of closings `(v, a, c, b)`, `(w, a, c, b)` at `u = w − v` with its certified closing and Lemma E
 (`QAData`). -/
-theorem qaData_edgePair_robust {v w a b c : ℝ³} (V : Finset ℝ³)
+private theorem qaData_edgePair_robust {v w a b c : ℝ³} (V : Finset ℝ³)
     (hvV : v ∈ V) (hwV : w ∈ V) (haV : a ∈ V) (hbV : b ∈ V) (hcV : c ∈ V)
     (q₁ : 0 < det3 (a - v) (c - v) (w - v)) (q₂ : 0 < det3 (c - a) (b - a) (w - v))
     (q₃ : 0 < det3 (b - c) (v - c) (w - v)) (q₄ : 0 < det3 (v - b) (a - b) (w - v))
@@ -91,7 +91,7 @@ theorem qaData_edgePair_robust {v w a b c : ℝ³} (V : Finset ℝ³)
     · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr h.shift)))))
 
 /-- **A triangle closing, data form** (`rimCert_edgeTri_robust` keeping the rim). -/
-theorem rimCertPts_edgeTri_robust {v w a b : ℝ³} (V : Finset ℝ³)
+private theorem rimCertPts_edgeTri_robust {v w a b : ℝ³} (V : Finset ℝ³)
     (hvV : v ∈ V) (haV : a ∈ V) (hbV : b ∈ V)
     (hT : 0 < det3 (a - v) (b - v) (w - v))
     (hz : ¬ (⟪v, w - v⟫ = ⟪a, w - v⟫ ∧ ⟪a, w - v⟫ = ⟪b, w - v⟫))
@@ -122,7 +122,7 @@ def RidgeData (K : Finset ℝ³) (v w A B C : ℝ³) : Prop :=
   QAData K v w A B C ∨ QAData K v w B A C ∨ RimCertPts K (w - v) (tri v A B) ∨
     RimCertPts K (w - v) (tri v B A)
 
-theorem RidgeData.rimCert {K : Finset ℝ³} {v w A B C : ℝ³} (h : RidgeData K v w A B C) :
+private theorem RidgeData.rimCert {K : Finset ℝ³} {v w A B C : ℝ³} (h : RidgeData K v w A B C) :
     RimCert K (w - v) := by
   rcases h with h | h | h | h
   · rcases h.1 with h | h; exacts [h.2.rimCert4, h.2.rimCert4]
@@ -138,7 +138,7 @@ corner with `v`, `w` weakly on opposite sides of the plane `A C B` (Lemma E), th
 allowed (`v, A, B` and `A, C, B` not each at one depth: Lemma E with ties,
 `rimCert_edgePair_robust`, and `rimCert_edgeTri_robust`), one closing at `u` is a rim
 certificate (no horizontal double normal assumed). -/
-theorem ridgeData (K : Finset ℝ³) {v w A B C : ℝ³} {fA fB : ℝ³ → ℝ} {NA NB : ℝ³}
+private theorem ridgeData (K : Finset ℝ³) {v w A B C : ℝ³} {fA fB : ℝ³ → ℝ} {NA NB : ℝ³}
     (hfA : ∀ y z, fA y - fA z = ⟪NA, y - z⟫) (hfB : ∀ y z, fB y - fB z = ⟪NB, y - z⟫)
     (hAv : fA v = 0) (hAw : fA w = 0) (hAA : fA A = 0) (hAB : fA B < 0) (hAC : fA C < 0)
     (hBv : fB v = 0) (hBw : fB w = 0) (hBB : fB B = 0) (hBA : fB A < 0) (hBC : fB C < 0)

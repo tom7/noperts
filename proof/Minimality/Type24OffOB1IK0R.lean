@@ -47,11 +47,11 @@ def K0DT (x : Fin 7 → ℝ³) : Prop :=
 
 /-! ### Lex comparisons in the V1 pair -/
 
-theorem k0r_lt1 (F : S0xFac 9 s0x_S24 x) {L : Fin 3 → Lev} (hL : L 0 = .pair 1 6) {a b : Fin 7}
+private theorem k0r_lt1 (F : S0xFac 9 s0x_S24 x) {L : Fin 3 → Lev} (hL : L 0 = .pair 1 6) {a b : Fin 7}
     (h : ⟪x a, x 1 - x 6⟫ < ⟪x b, x 1 - x 6⟫) : LexLt3 (lexZ F L ![0, 0, 0] a) (lexZ F L ![0, 0, 0] b) := by
   left; simp only [lexZ, hL, Lev.vec]; linarith
 
-theorem k0r_lt2 (F : S0xFac 9 s0x_S24 x) {L : Fin 3 → Lev} (hL : L 0 = .pair 1 6) (hL1 : L 1 = .pair 5 3)
+private theorem k0r_lt2 (F : S0xFac 9 s0x_S24 x) {L : Fin 3 → Lev} (hL : L 0 = .pair 1 6) (hL1 : L 1 = .pair 5 3)
     {a b : Fin 7} (h : ⟪x a, x 1 - x 6⟫ = ⟪x b, x 1 - x 6⟫) (h2 : ⟪x a, x 5 - x 3⟫ < ⟪x b, x 5 - x 3⟫) :
     LexLt3 (lexZ F L ![0, 0, 0] a) (lexZ F L ![0, 0, 0] b) := by
   right; simp only [lexZ, hL, hL1, Lev.vec]; exact ⟨by linarith, Or.inl (by linarith)⟩
@@ -59,7 +59,7 @@ theorem k0r_lt2 (F : S0xFac 9 s0x_S24 x) {L : Fin 3 → Lev} (hL : L 0 = .pair 1
 /-! ### The depth identities along `x 1 - x 6` (A99 Thm 2.1) -/
 
 /-- The level-1 and level-2 facts of the V1 pair on the `a4 = 1` face. -/
-theorem k0r_dep (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem k0r_dep (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (hA : oblX0 x 4 = 1)
     (hbr : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
     (hb2 : 0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3) {s t : ℝ} (ht : 0 < t)
@@ -173,7 +173,7 @@ theorem k0r_dep (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 
 
 /-- **Lemma K0V1A (Carbon A99 Thm 2.3, repaired V1 / V1' rule)**: on the `a4 = 1` face of the K0 tie with `zK 4 > 0`
 and `¬ OB1`, `K0V1Rim` holds off the double tie `K0DT`. -/
-theorem k0r_v1rim (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem k0r_v1rim (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (hA : oblX0 x 4 = 1)
     (hbr : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
     (hb2 : 0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3) {s t : ℝ} (ht : 0 < t)
@@ -240,7 +240,7 @@ def ffT : List FacFact := [(3, 0, .pos), (0, 0, .neg), (1, 0, .neg), (4, 0, .neg
   (8, 0, .neg), (2, 1, .neg), (6, 1, .neg)]
 
 /-- `VT`: up `0345` only. -/
-theorem k0r_cellT : cellOK levT rimT {3} {0, 1, 2, 4, 5, 6, 7, 8} ffT [] = true := by decide
+private theorem k0r_cellT : cellOK levT rimT {3} {0, 1, 2, 4, 5, 6, 7, 8} ffT [] = true := by decide
 
 /-- Negative control: `VT` without the `046` sign fails. -/
 example : cellOK levT rimT {3} {0, 1, 2, 4, 5, 6, 7, 8}
@@ -253,7 +253,7 @@ Facets: `0345` up; `012`, `126`, `236` down by membership; `016` down by `b5 = b
 (`b4 (f4(x 5) - f4(x 2)) = S (λ - 1) f4(x 1)`, `f8(x 5) - f8(x 2) = (λ - 1) f8(x 2)`); `025`, `235` level, down at
 level 2.  Rim `0 4 3 5`: level 1 ties (`0345 ⊥ x 5 - x 2`), level 2 `φ v = -⟪x v - x 0, e2⟫`: `φ4 < 0 = φ0` and
 `φ3 = s φ4 + t φ5 < max φ4 φ5` (`s + t > 1`). -/
-theorem k0r_dtv (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem k0r_dtv (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (hA : oblX0 x 4 = 1)
     (hbr : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
     (hb2 : 0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
@@ -385,7 +385,7 @@ def K0R0Res (F : S0xFac 9 s0x_S24 x) : Prop :=
     zK x 5 ≤ 0 ∧ K0ITie F ∧ oblX0 x 4 = 1 ∧ 0 < zK x 4 ∧ K0DT x ∧ oblX2 x 5 - oblX2 x 4 ≤ 1
 
 /-- **Off the lex cells `K0Q0Res` gives `K0R0Res`** (`k0r_v1rim` off `K0DT`, `k0r_dtv` on it with `λ > 1`). -/
-theorem k0R0Res_of (F : S0xFac 9 s0x_S24 x) (hbr : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
+private theorem k0R0Res_of (F : S0xFac 9 s0x_S24 x) (hbr : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
     (hb2 : 0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
     (hst : 1 < s + t) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hOB : ¬ H24K.SAT.OB1 x)
     (hQ : K0Q0Res F) (hL : ¬ Gen.LexAny F) : K0R0Res F := by

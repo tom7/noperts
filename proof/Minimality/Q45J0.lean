@@ -29,7 +29,7 @@ theorem kappa_rim6452 (x : Fin 7 → ℝ³) :
   ring
 
 /-- Helper for unimodality when 0 < ρ * κ (Lemma K rules out 2-high) and base condition rules out 6-high. -/
-theorem unimodal_quad_Kplus (p : ZMod 4 → ℝ³) (u : ℝ³) (ρ : ℝ)
+private theorem unimodal_quad_Kplus (p : ZMod 4 → ℝ³) (u : ℝ³) (ρ : ℝ)
     (hinj : Function.Injective (fun i => ⟪p i, u⟫))
     (hcyc : ∀ i, 0 < ρ * triD p u i)
     (hk : 0 < ρ * det3 (p 2 - p 0) (p 3 - p 1) (p 0 - p 1))
@@ -43,7 +43,7 @@ theorem unimodal_quad_Kplus (p : ZMod 4 → ℝ³) (u : ℝ³) (ρ : ℝ)
   exact Minimality.strictUnimodal_of_cyclic (by decide) hcyc_uni
 
 /-- Helper for unimodality when ρ * κ < 0 (Lemma K rules out 6-high) and base condition rules out 2-high. -/
-theorem unimodal_quad_Kminus (p : ZMod 4 → ℝ³) (u : ℝ³) (ρ : ℝ)
+private theorem unimodal_quad_Kminus (p : ZMod 4 → ℝ³) (u : ℝ³) (ρ : ℝ)
     (hinj : Function.Injective (fun i => ⟪p i, u⟫))
     (hcyc : ∀ i, 0 < ρ * triD p u i)
     (hk : ρ * det3 (p 2 - p 0) (p 3 - p 1) (p 0 - p 1) < 0)
@@ -57,7 +57,7 @@ theorem unimodal_quad_Kminus (p : ZMod 4 → ℝ³) (u : ℝ³) (ρ : ℝ)
   exact Minimality.strictUnimodal_of_cyclic (by decide) hcyc_uni
 
 /-- Helper for unimodality when κ = 0 (Lemma K rules out both strict alternations). -/
-theorem unimodal_quad_K0 (p : ZMod 4 → ℝ³) (u : ℝ³) (ρ : ℝ)
+private theorem unimodal_quad_K0 (p : ZMod 4 → ℝ³) (u : ℝ³) (ρ : ℝ)
     (hinj : Function.Injective (fun i => ⟪p i, u⟫))
     (hcyc : ∀ i, 0 < ρ * triD p u i)
     (hk : det3 (p 2 - p 0) (p 3 - p 1) (p 0 - p 1) = 0) :

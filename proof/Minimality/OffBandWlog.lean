@@ -57,7 +57,7 @@ def OffBandSeamTie : Prop :=
       IsRupert (univ.image x)
 
 /-- `mirror_or_hole` remembering that the mirror facet data is `sym24 F` as functions. -/
-theorem mirror_or_hole' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
+private theorem mirror_or_hole' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     IsRupert (univ.image (x ∘ pi24)) ∨
       ∃ G : S0xFac 9 s0x_S24 (x ∘ pi24), (∀ t y, G.f t y = F.f (sig24 t) y) ∧ Hole24 (x ∘ pi24) G := by
   have hh : ∀ t i, (i ∈ s0x_S24 t → facAff532 (sym24 F) t ((x ∘ pi24) i) = 0) ∧
@@ -114,7 +114,7 @@ theorem lam_mirror {x : Fin 7 → ℝ³} (hdet : (frameE x 1 0 2 6).det ≠ 0) :
     ring
 
 /-- Off band (`0 ≤ ⟪N2, x6 - x3⟫`) forces `g' ≤ 0`. -/
-theorem gdet_mirror_nonpos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+private theorem gdet_mirror_nonpos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (h : 0 ≤ ⟪F.N 2, x 6 - x 3⟫) : gdet (x ∘ pi24) ≤ 0 := by
   have hE := frameE_det_ne_of_fac F
   have h0 := frameY_0 hE

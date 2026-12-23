@@ -48,19 +48,19 @@ theorem split_det3 (a b c : ℝ³) : Minimality.Split.det3 a b c = det3 a b c :=
   rw [Minimality.Split.det3_eq_inner_cross]; rfl
 
 /-- Every two points of type 16 are separated by a facet (the `NoBetween` side condition). -/
-theorem fIdx_sep : ∀ i j : Fin 7, j ≠ i → ∃ T : Fin 8, i ∈ V2.fIdx T ∧ j ∉ V2.fIdx T := by decide
+private theorem fIdx_sep : ∀ i j : Fin 7, j ≠ i → ∃ T : Fin 8, i ∈ V2.fIdx T ∧ j ∉ V2.fIdx T := by decide
 
 theorem noBetween16 {x : Fin 7 → ℝ³} (F : S0xFac 8 V2.fIdx x) : Minimality.Split.NoBetween x :=
   Minimality.Split.noBetween_of_fac F fIdx_sep
 
 /-- Entries of a checked cycle are points. -/
-theorem cycChk_lt7 {pp : Nat} {L : List Nat} (h : cycChk pp L = true) : ∀ v ∈ L, v < 7 := by
+private theorem cycChk_lt7 {pp : Nat} {L : List Nat} (h : cycChk pp L = true) : ∀ v ∈ L, v < 7 := by
   unfold cycChk at h
   simp only [Bool.and_eq_true, List.all_eq_true, decide_eq_true_eq] at h
   exact fun v hv => h.1.1.2 v hv
 
 /-- The vertex cycle of a flag is the cycle map of `cOf`. -/
-theorem cycX_geoF {x : Fin 7 → ℝ³} (F : S0xFac 8 V2.fIdx x) {cyc : List Nat} [NeZero cyc.length]
+private theorem cycX_geoF {x : Fin 7 → ℝ³} (F : S0xFac 8 V2.fIdx x) {cyc : List Nat} [NeZero cyc.length]
     (h7 : ∀ v ∈ cyc, v < 7) : cycX (geoF F) cyc = fun i => x (cOf (k := cyc.length) cyc i) := by
   funext i
   rw [← geoF_x F (cOf cyc i), cOf_val h7 i]
@@ -79,7 +79,7 @@ def tpvOfW (cl : List LitW) (e mask : Nat) : Nat :=
     | _ => none).getD 0
 
 /-- `rhoW` of a flag that is false: a certificate exists. -/
-theorem splitCert_of_sf {g : Geo} {kind view f sd : Nat} {cyc : List Nat}
+private theorem splitCert_of_sf {g : Geo} {kind view f sd : Nat} {cyc : List Nat}
     (h : evalW (rhoW g) ((true, W.sf kind view f sd cyc) : LitW) = false) : SplitCert g kind view f sd cyc := by
   have : rhoW g (W.sf kind view f sd cyc) = false := by simpa [evalW] using h
   rw [rhoW_sf] at this
@@ -165,7 +165,7 @@ def edE (x y : Nat) : Nat := if y < x then EI y x else EI x y
 def edP (x y : Nat) : Bool := decide (y < x)
 
 /-- `x_y - x_x = (+-1) d_(edE x y)`. -/
-theorem dv_edE (g : Geo) {x y : Nat} (hx : x < 7) (hy : y < 7) (hxy : x ≠ y) :
+private theorem dv_edE (g : Geo) {x y : Nat} (hx : x < 7) (hy : y < 7) (hxy : x ≠ y) :
     g.x y - g.x x = (if edP x y then (1 : ℝ) else -1) • g.dv (edE x y) := by
   unfold edP edE
   by_cases h : y < x
@@ -197,7 +197,7 @@ def entK (a b c : Nat) : Bool :=
   else true
 
 /-- **`entS` tells the truth** on a key. -/
-theorem entS_sound {g : Geo} (hG : GeoOK g) {a b c : Nat} (hk : entK a b c = true) :
+private theorem entS_sound {g : Geo} (hG : GeoOK g) {a b c : Nat} (hk : entK a b c = true) :
     Sg3 (rho g) (entS a b c) (det3 (g.dv a) (g.dv b) (g.dv c)) := by
   have E := entOK_tab3 hG.hF hG.hO
   have T : ∀ x y z, hasTri x y z = true →
@@ -237,7 +237,7 @@ def dltW (kind view f e1 e2 : Nat) : S3W :=
 /-- The table key that `dltW` needs. -/
 def dltK (kind view e1 e2 : Nat) : Bool := !(decide (kind = 0 ∧ view < 21)) || entK e1 e2 view
 
-theorem dltW_sound {g : Geo} (hG : GeoOK g) {kind view f e1 e2 : Nat} (hkind : kind = 0 ∨ (kind = 1 ∧ f < 21))
+private theorem dltW_sound {g : Geo} (hG : GeoOK g) {kind view f e1 e2 : Nat} (hkind : kind = 0 ∨ (kind = 1 ∧ f < 21))
     (hk : dltK kind view e1 e2 = true) :
     SgW (rhoW g) (dltW kind view f e1 e2) (det3 (g.dv e1) (g.dv e2) (leafU g kind view f)) := by
   unfold dltW leafU
@@ -271,10 +271,10 @@ def dKey (kind view x y p q : Nat) : Bool :=
   edE x y == edE p q ||
     (if edE x y < edE p q then dltK kind view (edE x y) (edE p q) else dltK kind view (edE p q) (edE x y))
 
-theorem det3_smul12 (s t : ℝ) (a b c : ℝ³) : det3 (s • a) (t • b) c = s * t * det3 a b c := by
+private theorem det3_smul12 (s t : ℝ) (a b c : ℝ³) : det3 (s • a) (t • b) c = s * t * det3 a b c := by
   simp only [det3_expand, PiLp.smul_apply, smul_eq_mul]; ring
 
-theorem dDW_sound {g : Geo} (hG : GeoOK g) {kind view f x y p q : Nat} (hkind : kind = 0 ∨ (kind = 1 ∧ f < 21))
+private theorem dDW_sound {g : Geo} (hG : GeoOK g) {kind view f x y p q : Nat} (hkind : kind = 0 ∨ (kind = 1 ∧ f < 21))
     (hx : x < 7) (hy : y < 7) (hp : p < 7) (hq : q < 7) (hxy : x ≠ y) (hpq : p ≠ q)
     (hk : dKey kind view x y p q = true) :
     SgW (rhoW g) (dDW kind view f x y p q) (det3 (g.x y - g.x x) (g.x q - g.x p) (leafU g kind view f)) := by
@@ -335,19 +335,19 @@ def certOK (kind view f sd a cc sg : Nat) (cyc : List Nat) (cl : List LitW) : Bo
     cyc.all (fun v => decide (v < 7)) && decide cyc.Nodup && certKeys kind view a cyc &&
     coversW cl ((false, W.sf kind view f sd cyc) :: (certRows kind view f sd a cc sg cyc).map LitW.neg)
 
-theorem cv_lt7 {L : List Nat} (h : L.all (fun v => decide (v < 7)) = true) {i : Nat} (hi : i < L.length) :
+private theorem cv_lt7 {L : List Nat} (h : L.all (fun v => decide (v < 7)) = true) {i : Nat} (hi : i < L.length) :
     cv L i < 7 := by
   have := List.all_eq_true.mp h (L[i]) (List.getElem_mem hi)
   simp only [decide_eq_true_eq] at this
   rw [cv, List.getD_eq_getElem _ _ hi]
   exact this
 
-theorem cv_ne {L : List Nat} (h : L.Nodup) {i j : Nat} (hi : i < L.length) (hj : j < L.length) (hij : i ≠ j) :
+private theorem cv_ne {L : List Nat} (h : L.Nodup) {i j : Nat} (hi : i < L.length) (hj : j < L.length) (hij : i ≠ j) :
     cv L i ≠ cv L j := by
   rw [cv, cv, List.getD_eq_getElem _ _ hi, List.getD_eq_getElem _ _ hj]
   exact fun e => hij ((h.getElem_inj_iff).mp e)
 
-theorem mem_certRows {kind view f sd a cc sg : Nat} {cyc : List Nat} {i j : Nat} (hi : i < cyc.length) (hia : i ≠ a)
+private theorem mem_certRows {kind view f sd a cc sg : Nat} {cyc : List Nat} {i j : Nat} (hi : i < cyc.length) (hia : i ≠ a)
     (hj : j = i ∨ j = (i + 1) % cyc.length) (hjc : j ≠ cc) :
     rowL kind view f sd sg (cv cyc j) (cv cyc cc) (cv cyc i) (cv cyc ((i + 1) % cyc.length)) (cv cyc a)
       (cv cyc ((a + 1) % cyc.length)) ∈ certRows kind view f sd a cc sg cyc := by
@@ -358,7 +358,7 @@ theorem mem_certRows {kind view f sd a cc sg : Nat} {cyc : List Nat} {i j : Nat}
   rcases hj with rfl | rfl <;> simp
 
 /-- The product of a lex sign and a strict sign, as a lex statement. -/
-theorem mul3W_lex {ρ : W → Bool} (hP : ProperW ρ) (hG : GateOKW ρ) {a b : S3W} {A B r : ℝ}
+private theorem mul3W_lex {ρ : W → Bool} (hP : ProperW ρ) (hG : GateOKW ρ) {a b : S3W} {A B r : ℝ}
     (ha : LexSg ρ a A B) (hb : SgW ρ b r) :
     (evalW ρ (mul3W a b).1 = true → (h21b_LP A B ∧ 0 < r) ∨ (h21b_LP (-A) (-B) ∧ r < 0)) ∧
     (evalW ρ (mul3W a b).2 = true → (h21b_LP A B ∧ r < 0) ∨ (h21b_LP (-A) (-B) ∧ 0 < r)) := by
@@ -518,13 +518,13 @@ theorem certOK_sound {g : Geo} (hG : GeoOK g) {kind view f sd a cc sg : Nat} {cy
 /-- `Fd(t, e)` of split9.inc: the sign of `<N_t, d_e>`. -/
 def FdW (t e : Nat) : S3W := liftS (fup3 t (EA e) (EB e))
 
-theorem EAB_lt : ∀ e < 21, EA e < 7 ∧ EB e < 7 := by decide
+private theorem EAB_lt : ∀ e < 21, EA e < 7 ∧ EB e < 7 := by decide
 
-theorem FdW_sound {g : Geo} (hG : GeoOK g) {t e : Nat} (he : e < 21) : SgW (rhoW g) (FdW t e) ⟪g.N t, g.dv e⟫ :=
+private theorem FdW_sound {g : Geo} (hG : GeoOK g) {t e : Nat} (he : e < 21) : SgW (rhoW g) (FdW t e) ⟪g.N t, g.dv e⟫ :=
   sgW_rho_lift (fup3_sound hG.hF t (EA e) (EB e) (EAB_lt e he).1 (EAB_lt e he).2)
 
 /-- **Binet-Cauchy** in the form of the `Q` zero sums. -/
-theorem binet_Q (d1 d2 a b : ℝ³) : det3 d1 d2 (cross a b) = ⟪a, d1⟫ * ⟪d2, b⟫ - ⟪d1, b⟫ * ⟪a, d2⟫ := by
+private theorem binet_Q (d1 d2 a b : ℝ³) : det3 d1 d2 (cross a b) = ⟪a, d1⟫ * ⟪d2, b⟫ - ⟪d1, b⟫ * ⟪a, d2⟫ := by
   simp only [det3_expand, inn3, cross_apply_zero, cross_apply_one, cross_apply_two]; ring
 
 /-- The rows of the line `Q` zero sum (family 42, tag `42 key e1 e2`, `key` = line view `e`, `(A, B) = lines[e - 21]`):

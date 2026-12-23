@@ -14,7 +14,7 @@ open Minimality Minimality.OffBandDepths Minimality.OffBandT2Cert Minimality.Off
 /-- I1 on the X = 0 edge (a = lam d, b = lam (e-1), c = 1 + lam f), as a coefficient identity:
 `lam f D1 + L8 + lam (1 + lam f) P4 + lam^2 f N5 = 0` (this is `d (c-1) D1 + d L8 + a c P4 + a (c-1) N5`
 divided by `d`). -/
-theorem I1_cf (x : Sh) (lam : ℝ) (ha : x.a = lam * x.d) (hb : x.b = lam * (x.e - 1))
+private theorem I1_cf (x : Sh) (lam : ℝ) (ha : x.a = lam * x.d) (hb : x.b = lam * (x.e - 1))
     (hc : x.c = 1 + lam * x.f) :
     mOf (t2S9 x) (t2R9 x)
       ![0, lam * x.f, 0, 0, 0, 0, 1, lam * (1 + lam * x.f), lam ^ 2 * x.f] = 0 := by
@@ -27,7 +27,7 @@ theorem I1_cf (x : Sh) (lam : ℝ) (ha : x.a = lam * x.d) (hb : x.b = lam * (x.e
 
 /-- I2 (all T2): `t E D4 + t L2 + (t e - 1) P4 + (s - 1 + t e) N5 = 0`, with `E = e - 1`,
 using only `x3 - x0 = s (x4 - x0) + t (x5 - x0)`. -/
-theorem I2_cf (x : Sh) (s t : ℝ) (hp : x.p = 1 + s * (x.a - 1) + t * (x.d - 1))
+private theorem I2_cf (x : Sh) (s t : ℝ) (hp : x.p = 1 + s * (x.a - 1) + t * (x.d - 1))
     (hq : x.q = s * x.b + t * x.e) (hr : x.r = s * x.c + t * x.f) :
     mOf (t2S9 x) (t2R9 x)
       ![0, 0, t * (x.e - 1), 0, t, 0, 0, t * x.e - 1, s - 1 + t * x.e] = 0 := by
@@ -39,13 +39,13 @@ theorem I2_cf (x : Sh) (s t : ℝ) (hp : x.p = 1 + s * (x.a - 1) + t * (x.d - 1)
     simp [mOf, cfG, t2S9, t2R9, Fin.sum_univ_succ] <;> ring
 
 /-- Weighted sum of rows equals the Gram form of `mOf`. -/
-theorem sum_rows {G : Matrix (Fin 3) (Fin 3) ℝ} (hs : ∀ i j, G i j = G j i) (x : Sh)
+private theorem sum_rows {G : Matrix (Fin 3) (Fin 3) ℝ} (hs : ∀ i j, G i j = G j i) (x : Sh)
     (lam : Fin 9 → ℝ) :
     ∑ i, lam i * pr G (t2S9 x i) (t2R9 x i) = gform G (mOf (t2S9 x) (t2R9 x) lam) := by
   rw [gform_mOf]
   exact Finset.sum_congr rfl (fun i _ => by rw [pr_eq hs])
 
-theorem zero_of_pos_mul {c R : ℝ} (hc : 0 < c) (hR : 0 ≤ R) (h : c * R ≤ 0) : R = 0 := by
+private theorem zero_of_pos_mul {c R : ℝ} (hc : 0 < c) (hR : 0 ≤ R) (h : c * R ≤ 0) : R = 0 := by
   by_contra hne
   have := mul_pos hc (lt_of_le_of_ne hR (Ne.symm hne))
   linarith

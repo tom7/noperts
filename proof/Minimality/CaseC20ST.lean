@@ -31,7 +31,7 @@ def Rest3 (σ : ℝ) (u v P0 P1 P2 m : C3) : Prop :=
   ST σ u v (P1.sub P0) (m.sub P0) ∧ ST σ u v (P2.sub P1) (m.sub P1) ∧
   ST σ u v (P0.sub P2) (m.sub P2)
 
-theorem Cyc3.all {σ : ℝ} {u v P0 P1 P2 : C3} (h : Cyc3 σ u v P0 P1 P2) :
+private theorem Cyc3.all {σ : ℝ} {u v P0 P1 P2 : C3} (h : Cyc3 σ u v P0 P1 P2) :
     ∀ i j : ZMod 3, j ≠ i → j ≠ i + 1 →
       ST σ u v ((tri P0 P1 P2 (i + 1)).sub (tri P0 P1 P2 i))
         ((tri P0 P1 P2 j).sub (tri P0 P1 P2 i)) := by
@@ -45,7 +45,7 @@ theorem Cyc3.all {σ : ℝ} {u v P0 P1 P2 : C3} (h : Cyc3 σ u v P0 P1 P2) :
     simp only [b0, b1, b2, tri_0, tri_1, tri_2]
     assumption
 
-theorem Rest3.all {σ : ℝ} {u v P0 P1 P2 m : C3} (h : Rest3 σ u v P0 P1 P2 m) :
+private theorem Rest3.all {σ : ℝ} {u v P0 P1 P2 m : C3} (h : Rest3 σ u v P0 P1 P2 m) :
     ∀ i : ZMod 3, ST σ u v ((tri P0 P1 P2 (i + 1)).sub (tri P0 P1 P2 i))
         (m.sub (tri P0 P1 P2 i)) := by
   obtain ⟨h1, h2, h3⟩ := h
@@ -67,7 +67,7 @@ def Rest4 (σ : ℝ) (u v P0 P1 P2 P3 m : C3) : Prop :=
   ST σ u v (P1.sub P0) (m.sub P0) ∧ ST σ u v (P2.sub P1) (m.sub P1) ∧
   ST σ u v (P3.sub P2) (m.sub P2) ∧ ST σ u v (P0.sub P3) (m.sub P3)
 
-theorem Cyc4.all {σ : ℝ} {u v P0 P1 P2 P3 : C3} (h : Cyc4 σ u v P0 P1 P2 P3) :
+private theorem Cyc4.all {σ : ℝ} {u v P0 P1 P2 P3 : C3} (h : Cyc4 σ u v P0 P1 P2 P3) :
     ∀ i j : ZMod 4, j ≠ i → j ≠ i + 1 →
       ST σ u v ((quad P0 P1 P2 P3 (i + 1)).sub (quad P0 P1 P2 P3 i))
         ((quad P0 P1 P2 P3 j).sub (quad P0 P1 P2 P3 i)) := by
@@ -81,7 +81,7 @@ theorem Cyc4.all {σ : ℝ} {u v P0 P1 P2 P3 : C3} (h : Cyc4 σ u v P0 P1 P2 P3)
     simp only [b0, b1, b2, b3, quad_0, quad_1, quad_2, quad_3]
     assumption
 
-theorem Rest4.all {σ : ℝ} {u v P0 P1 P2 P3 m : C3} (h : Rest4 σ u v P0 P1 P2 P3 m) :
+private theorem Rest4.all {σ : ℝ} {u v P0 P1 P2 P3 m : C3} (h : Rest4 σ u v P0 P1 P2 P3 m) :
     ∀ i : ZMod 4, ST σ u v ((quad P0 P1 P2 P3 (i + 1)).sub (quad P0 P1 P2 P3 i))
         (m.sub (quad P0 P1 P2 P3 i)) := by
   obtain ⟨h1, h2, h3, h4⟩ := h
@@ -110,7 +110,7 @@ def Rest5 (σ : ℝ) (u v P0 P1 P2 P3 P4 m : C3) : Prop :=
   ST σ u v (P3.sub P2) (m.sub P2) ∧ ST σ u v (P4.sub P3) (m.sub P3) ∧
   ST σ u v (P0.sub P4) (m.sub P4)
 
-theorem Cyc5.all {σ : ℝ} {u v P0 P1 P2 P3 P4 : C3} (h : Cyc5 σ u v P0 P1 P2 P3 P4) :
+private theorem Cyc5.all {σ : ℝ} {u v P0 P1 P2 P3 P4 : C3} (h : Cyc5 σ u v P0 P1 P2 P3 P4) :
     ∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 →
       ST σ u v ((quint P0 P1 P2 P3 P4 (i + 1)).sub (quint P0 P1 P2 P3 P4 i))
         ((quint P0 P1 P2 P3 P4 j).sub (quint P0 P1 P2 P3 P4 i)) := by
@@ -124,7 +124,7 @@ theorem Cyc5.all {σ : ℝ} {u v P0 P1 P2 P3 P4 : C3} (h : Cyc5 σ u v P0 P1 P2 
     simp only [b0, b1, b2, b3, b4, quint_0, quint_1, quint_2, quint_3, quint_4]
     assumption
 
-theorem Rest5.all {σ : ℝ} {u v P0 P1 P2 P3 P4 m : C3} (h : Rest5 σ u v P0 P1 P2 P3 P4 m) :
+private theorem Rest5.all {σ : ℝ} {u v P0 P1 P2 P3 P4 m : C3} (h : Rest5 σ u v P0 P1 P2 P3 P4 m) :
     ∀ i : ZMod 5, ST σ u v ((quint P0 P1 P2 P3 P4 (i + 1)).sub (quint P0 P1 P2 P3 P4 i))
         (m.sub (quint P0 P1 P2 P3 P4 i)) := by
   obtain ⟨h1, h2, h3, h4, h5⟩ := h
@@ -153,7 +153,7 @@ theorem Q4_ev_strict {z w : ZMod 4 → ℝ}
 
 
 /-- `Q5p` eventually from the five strict disjunctions. -/
-theorem Q5p_ev_strict {z w : ZMod 5 → ℝ}
+private theorem Q5p_ev_strict {z w : ZMod 5 → ℝ}
     (h0 : z 0 < z 4 ∨ z 0 < z 1 ∨ z 2 < z 1 ∨ z 2 < z 3)
     (h1 : z 1 < z 0 ∨ z 1 < z 2 ∨ z 3 < z 2 ∨ z 3 < z 4)
     (h2 : z 2 < z 1 ∨ z 2 < z 3 ∨ z 4 < z 3 ∨ z 4 < z 0)

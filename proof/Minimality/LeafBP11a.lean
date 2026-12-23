@@ -48,30 +48,30 @@ theorem Sh.mirror (h : Sh A0 B0 x y H4 H5 Q R Ga Gb W) : Sh B0 A0 y x H5 H4 R Q 
   ⟨h.hB0, h.hB1, h.hA0, h.hA1, h.hR0, h.hR1, h.hQ0, h.hQ1, h.hGb, h.hGa, by linear_combination h.hW,
     h.hH5, h.hH5w, h.hH4, h.hH4w, h.hv, h.hu, h.hyB, h.hxA, by linarith [h.hxy]⟩
 
-theorem Sh.W1 (h : Sh A0 B0 x y H4 H5 Q R Ga Gb W) : 1 < W := by linarith [h.hH4, h.hH4w]
+private theorem Sh.W1 (h : Sh A0 B0 x y H4 H5 Q R Ga Gb W) : 1 < W := by linarith [h.hH4, h.hH4w]
 
-theorem Sh.ya (h : Sh A0 B0 x y H4 H5 Q R Ga Gb W) : y < 1 - x := by
+private theorem Sh.ya (h : Sh A0 B0 x y H4 H5 Q R Ga Gb W) : y < 1 - x := by
   have := h.W1
   nlinarith [h.hxy]
 
 theorem Sh.x1 (h : Sh A0 B0 x y H4 H5 Q R Ga Gb W) : x < 1 := by
   have := h.ya; linarith [h.hyB, h.hB0]
 
-theorem Sh.y1 (h : Sh A0 B0 x y H4 H5 Q R Ga Gb W) : y < 1 := h.mirror.x1
+private theorem Sh.y1 (h : Sh A0 B0 x y H4 H5 Q R Ga Gb W) : y < 1 := h.mirror.x1
 
-theorem Sh.Gapos (h : Sh A0 B0 x y H4 H5 Q R Ga Gb W) : 0 < Ga := by
+private theorem Sh.Gapos (h : Sh A0 B0 x y H4 H5 Q R Ga Gb W) : 0 < Ga := by
   have h1 : 0 < 1 - B0 := by linarith [h.hB1]
   have h2 : 0 < 1 - A0 := by linarith [h.hA1]
   have := h.hGa
   by_contra hn; push Not at hn
   nlinarith [mul_nonneg (neg_nonneg.2 hn) h1.le]
 
-theorem Sh.GaGb (h : Sh A0 B0 x y H4 H5 Q R Ga Gb W) : Ga * Gb = 1 := by
+private theorem Sh.GaGb (h : Sh A0 B0 x y H4 H5 Q R Ga Gb W) : Ga * Gb = 1 := by
   have h2 : 0 < 1 - A0 := by linarith [h.hA1]
   apply mul_right_cancel₀ h2.ne'
   linear_combination Ga * h.hGb + h.hGa
 
-theorem Sh.hWs (h : Sh A0 B0 x y H4 H5 Q R Ga Gb W) : W * (1 - A0) = (1 - R) + Ga * (1 - Q) := by
+private theorem Sh.hWs (h : Sh A0 B0 x y H4 H5 Q R Ga Gb W) : W * (1 - A0) = (1 - R) + Ga * (1 - Q) := by
   have h1 : 0 < 1 - B0 := by linarith [h.hB1]
   apply mul_right_cancel₀ h1.ne'
   linear_combination h.hW - (1 - Q) * h.hGa
@@ -204,7 +204,7 @@ theorem eps_facts (h : Sh A0 B0 x y H4 H5 Q R Ga Gb W) {M ε : ℝ}
   linarith
 
 /-- identity (21)/(22): `(1-A0)(1+H4)(u+ξ) = (1-u)(Ga(1-L-Q) - (R-u))` -/
-theorem I1 (h : Sh A0 B0 x y H4 H5 Q R Ga Gb W) {L : ℝ} (hL : L * Ga = (x - A0) * (1 + H4)) :
+private theorem I1 (h : Sh A0 B0 x y H4 H5 Q R Ga Gb W) {L : ℝ} (hL : L * Ga = (x - A0) * (1 + H4)) :
     (1 - A0) * (1 + H4) * ((x - (1 - x) * H4) + (W - 1 - W * x)) =
       (1 - (x - (1 - x) * H4)) * (Ga * (1 - L - Q) - (R - (x - (1 - x) * H4))) := by
   have hs : (1 - A0) ≠ 0 := by linarith [h.hA1]
@@ -219,7 +219,7 @@ theorem I1 (h : Sh A0 B0 x y H4 H5 Q R Ga Gb W) {L : ℝ} (hL : L * Ga = (x - A0
   ring
 
 /-- (23)+(24) combined: the first endpoint envelope (20). -/
-theorem env (h : Sh A0 B0 x y H4 H5 Q R Ga Gb W) {L M ε g : ℝ} (hL : L * Ga = (x - A0) * (1 + H4))
+private theorem env (h : Sh A0 B0 x y H4 H5 Q R Ga Gb W) {L M ε g : ℝ} (hL : L * Ga = (x - A0) * (1 + H4))
     (hM : M * Gb = (y - B0) * (1 + H5)) (hε : ε * (1 + H5 - M) = W * x * M)
     (hg : (1 - ε) * g ≤ W - 1 - W * x) :
     (1 - M) * ((x - (1 - x) * H4) + g) < Ga * (1 + H4 - L) * (1 - L) := by
@@ -292,7 +292,7 @@ theorem env (h : Sh A0 B0 x y H4 H5 Q R Ga Gb W) {L M ε g : ℝ} (hL : L * Ga =
     linarith
 
 /-- the scalar core: the product of the two endpoint sums is below `ce/(ad)`. -/
-theorem core (h : Sh A0 B0 x y H4 H5 Q R Ga Gb W) {L M ε ε' g g' : ℝ}
+private theorem core (h : Sh A0 B0 x y H4 H5 Q R Ga Gb W) {L M ε ε' g g' : ℝ}
     (hL : L * Ga = (x - A0) * (1 + H4)) (hM : M * Gb = (y - B0) * (1 + H5))
     (hε : ε * (1 + H5 - M) = W * x * M) (hε' : ε' * (1 + H4 - L) = W * y * L)
     (hg : (1 - ε) * g ≤ W - 1 - W * x) (hg' : (1 - ε') * g' ≤ W - 1 - W * y)
@@ -361,13 +361,13 @@ theorem u_alg {a b c C : ℝ} (ha : 0 < a) (hC : C = b + c - (1 - a)) (hCp : 0 <
   field_simp
   ring
 
-theorem h14_alg {a b c : ℝ} (ha : 0 < a) : 1 + (b + c - 1) / a - (b - (1 - a)) / a = c / a := by
+private theorem h14_alg {a b c : ℝ} (ha : 0 < a) : 1 + (b + c - 1) / a - (b - (1 - a)) / a = c / a := by
   have ha0 := ha.ne'
   field_simp
   ring
 
 /-- the (19) chain: `(1 - Wx q') gamma <= w - Wx` -/
-theorem chain19 {g Y i j k w Wx e fb q' : ℝ} (hg : 0 < g) (hY : 0 < Y) (hi : 0 ≤ i) (hj : 0 ≤ j)
+private theorem chain19 {g Y i j k w Wx e fb q' : ℝ} (hg : 0 < g) (hY : 0 < Y) (hi : 0 ≤ i) (hj : 0 ≤ j)
     (hk : 0 ≤ k) (he : 0 < e) (hq' : e * q' = fb) (hcap : e * i ≤ fb * g)
     (h6 : g + j ≤ w * (Y + j) - Wx * (Y + j - i + k)) (hWx : 0 ≤ Wx) :
     (1 - Wx * q') * ((g + j) / (Y + j)) ≤ w - Wx := by
@@ -389,7 +389,7 @@ theorem chain19 {g Y i j k w Wx e fb q' : ℝ} (hg : 0 < g) (hY : 0 < Y) (hi : 0
     rw [mul_assoc, hγ]; exact key
   exact le_of_mul_le_mul_right this hu0
 
-theorem div6 {C b g j Y i k w : ℝ} (hC : 0 < C)
+private theorem div6 {C b g j Y i k w : ℝ} (hC : 0 < C)
     (h6 : C * (g + j) ≤ C * w * (Y + j) - (1 + w) * b * (Y + j - i + k)) :
     g + j ≤ w * (Y + j) - ((1 + w) * (b / C)) * (Y + j - i + k) := by
   have hC0 := hC.ne'
@@ -474,7 +474,7 @@ structure Raw (g X Y i j k a b c d e f p q r U V w m h : ℝ) : Prop where
 section
 variable {g X Y i j k a b c d e f p q r U V w m h : ℝ}
 
-theorem Raw.UVpos (R : Raw g X Y i j k a b c d e f p q r U V w m h) : 0 < U ∨ 0 < V := by
+private theorem Raw.UVpos (R : Raw g X Y i j k a b c d e f p q r U V w m h) : 0 < U ∨ 0 < V := by
   by_contra hn; push Not at hn
   have hU : U = 0 := le_antisymm hn.1 R.hU0
   have hV : V = 0 := le_antisymm hn.2 R.hV0
@@ -490,7 +490,7 @@ theorem Raw.be_pos (R : Raw g X Y i j k a b c d e f p q r U V w m h) : 0 < 1 - d
   · nlinarith [R.hβ, mul_pos hU R.he, mul_nonneg R.hV0 R.hf.le]
   · nlinarith [R.hβ, mul_pos hV R.hf, mul_nonneg R.hU0 R.he.le]
 
-theorem Raw.bal (R : Raw g X Y i j k a b c d e f p q r U V w m h) : 1 - a ≤ b := by
+private theorem Raw.bal (R : Raw g X Y i j k a b c d e f p q r U V w m h) : 1 - a ≤ b := by
   by_contra hn; push Not at hn
   have hX2 : 0 < g * X - i ^ 2 := by linarith [R.hgX]
   have hA4 : 0 ≤ c * ((X + i) * j + (g + i) * k) :=

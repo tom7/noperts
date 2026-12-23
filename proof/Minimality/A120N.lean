@@ -16,7 +16,7 @@ def ipn (g i j k y a0 a1 a2 b0 b1 b2 : ℝ) : ℝ :=
     - (a1 * b2 + a2 * b1) * k + a2 * b2 * y
 
 /-- foot bound with `k >= j` -/
-theorem footk {p K m h f d e i j k y : ℝ} (hp : 0 < p) (hK : 0 < K)
+private theorem footk {p K m h f d e i j k y : ℝ} (hp : 0 < p) (hK : 0 < K)
     (hmh : m + h = K) (hi : 0 ≤ i) (hjk : j ≤ k) (hk0 : 0 ≤ k) (hy : 0 < y) (hf : 0 < f)
     (hM : 0 < d + e - 1)
     (ort : m * (1 + k) = p * (i - j) + h * (y + k)) (h5b : (p + m) * f < h * (d + e - 1)) :
@@ -39,7 +39,7 @@ theorem footk {p K m h f d e i j k y : ℝ} (hp : 0 < p) (hK : 0 < K)
   nlinarith [this]
 
 /-- polynomial core of A120 (7) -/
-theorem K1_120 {i j k y f M : ℝ} (hi : 0 ≤ i) (hj : 0 ≤ j) (hjk : j ≤ k) (hf : 0 < f)
+private theorem K1_120 {i j k y f M : ℝ} (hi : 0 ≤ i) (hj : 0 ≤ j) (hjk : j ≤ k) (hf : 0 < f)
     (hy : 0 ≤ y + k) (hfa : f * (y + k) < (1 + k) * M) :
     ((y - k ^ 2) + ((y + k) * i + (1 + k) * j)) * (i * M + j * f) ≤
       (1 + i) * ((y + k) * i + (1 + k) * j) * M := by
@@ -52,7 +52,7 @@ theorem K1_120 {i j k y f M : ℝ} (hi : 0 ≤ i) (hj : 0 ≤ j) (hjk : j ≤ k)
   nlinarith [h1, h2]
 
 /-- A120 (7), multiplied out: `D (i M + j f) <= (1+i) E1 M` -/
-theorem ineq7_120 {i j k y d e f : ℝ} (hi : 0 ≤ i) (hj : 0 ≤ j) (hjk : j ≤ k) (hf : 0 < f)
+private theorem ineq7_120 {i j k y d e f : ℝ} (hi : 0 ≤ i) (hj : 0 ≤ j) (hjk : j ≤ k) (hf : 0 < f)
     (hY2 : 0 < y - k ^ 2) (hd : 0 < d) (hM : 0 < d + e - 1)
     (hfa : f * (y + k) < (1 + k) * (d + e - 1))
     (hB5 : (1 - e - f) * (y - k ^ 2) + d * ((y + k) * i + (1 + k) * j) ≤ 0) :
@@ -80,7 +80,7 @@ theorem ineq7_120 {i j k y d e f : ℝ} (hi : 0 ≤ i) (hj : 0 ≤ j) (hjk : j �
   exact le_of_mul_le_mul_left this hWN
 
 /-- A120 3a, `d <= 1`: `(1+i) e < DAn (e+f)` where `DAn = d g - (e-1) i - f j` -/
-theorem DA_le_120 {g i j k y d e f : ℝ} (hi : 0 ≤ i) (hj : 0 ≤ j) (hjk : j ≤ k) (hf : 0 < f)
+private theorem DA_le_120 {g i j k y d e f : ℝ} (hi : 0 ≤ i) (hj : 0 ≤ j) (hjk : j ≤ k) (hf : 0 < f)
     (hY2 : 0 < y - k ^ 2) (hd : 0 < d) (he : 0 < e) (hde : 1 < d + e) (hd1 : d ≤ 1)
     (hfa : f * (y + k) < (1 + k) * (d + e - 1))
     (hB5 : (1 - e - f) * (y - k ^ 2) + d * ((y + k) * i + (1 + k) * j) ≤ 0)
@@ -104,7 +104,7 @@ theorem DA_le_120 {g i j k y d e f : ℝ} (hi : 0 ≤ i) (hj : 0 ≤ j) (hjk : j
   nlinarith [key2, hs]
 
 /-- A120 3a, `d >= 1`: `(1+i) e < DAn D` -/
-theorem DA_ge_120 {g i j k y d e f : ℝ} (hi : 0 ≤ i) (hj : 0 ≤ j) (hjk : j ≤ k) (hf : 0 < f)
+private theorem DA_ge_120 {g i j k y d e f : ℝ} (hi : 0 ≤ i) (hj : 0 ≤ j) (hjk : j ≤ k) (hf : 0 < f)
     (hf1 : f < 1) (hY2 : 0 < y - k ^ 2) (hd : 0 < d) (hde : 1 < d + e) (hd1 : 1 ≤ d)
     (hfa : f * (y + k) < (1 + k) * (d + e - 1))
     (hB5 : (1 - e - f) * (y - k ^ 2) + d * ((y + k) * i + (1 + k) * j) ≤ 0)
@@ -119,14 +119,14 @@ theorem DA_ge_120 {g i j k y d e f : ℝ} (hi : 0 ≤ i) (hj : 0 ≤ j) (hjk : j
   nlinarith [key, hs]
 
 /-- `p5` expansion in the `(1+i)`-scaled axis products -/
-theorem p5exp_120 {g i j k y p q r d e f : ℝ}
+private theorem p5exp_120 {g i j k y p q r d e f : ℝ}
     (hP5 : ipn g i j k y (d - 1) e f p (q - 1) r ≤ 0) :
     p * (d * g - (e - 1) * i - f * j) - (1 - q) * (e + (1 - d) * i - f * k) +
       r * (f * y - d * j - (e - 1) * k) ≤ p * (g + i) + r * (k - j) := by
   unfold ipn at hP5; nlinarith [hP5]
 
 /-- the `P` bound: `p (g+i) + r (k-j) <= (1+i) P` -/
-theorem Pbound_120 {g i j k p q r δ c0 : ℝ} (hk0 : 0 ≤ k)
+private theorem Pbound_120 {g i j k p q r δ c0 : ℝ} (hk0 : 0 ≤ k)
     (hr0 : 0 < r) (hb0 : 0 < q - p * i) (hc0 : c0 * (q - p * i) = r * k) (hc1 : c0 < 1)
     (hS : p * (g * k + i * j) ≤ q * (i * k + j))
     (hA : p * (g + i) ≤ (1 + i) * ((q + r - 1) - δ)) :
@@ -145,7 +145,7 @@ theorem Pbound_120 {g i j k p q r δ c0 : ℝ} (hk0 : 0 ≤ k)
   nlinarith [mul_nonneg (sub_nonneg.2 hc1.le) (sub_nonneg.2 hA)]
 
 /-- `n c0 < n - 1` from the shape inequality -/
-theorem hnc_120 {g i j k p q r μ c0 : ℝ} (hi : 0 ≤ i) (hW : 0 < g - i ^ 2)
+private theorem hnc_120 {g i j k p q r μ c0 : ℝ} (hi : 0 ≤ i) (hW : 0 < g - i ^ 2)
     (hr0 : 0 < r) (hr1 : r < 1) (hb0 : 0 < q - p * i)
     (hjk : j ≤ k) (hj : 0 ≤ j)
     (hμ : μ * (g - i ^ 2) = (1 + i) * j + (g + i) * k)
@@ -175,7 +175,7 @@ theorem hnc_120 {g i j k p q r μ c0 : ℝ} (hi : 0 ≤ i) (hW : 0 < g - i ^ 2)
 
 
 /-- `e + f >= 1` from B5 -/
-theorem E1_120 {i j k y d e f : ℝ} (hi : 0 ≤ i) (hj : 0 ≤ j) (hjk : j ≤ k)
+private theorem E1_120 {i j k y d e f : ℝ} (hi : 0 ≤ i) (hj : 0 ≤ j) (hjk : j ≤ k)
     (hY2 : 0 < y - k ^ 2) (hd : 0 < d)
     (hB5 : (1 - e - f) * (y - k ^ 2) + d * ((y + k) * i + (1 + k) * j) ≤ 0) : 0 ≤ e + f - 1 := by
   have hk0 : 0 ≤ k := le_trans hj hjk
@@ -185,14 +185,14 @@ theorem E1_120 {i j k y d e f : ℝ} (hi : 0 ≤ i) (hj : 0 ≤ j) (hjk : j ≤ 
   exact nonneg_of_mul_nonneg_left this hY2
 
 /-- incidence identity `(1-U)(re - qf) = D (r - δ)` -/
-theorem hU_120 {p q r d e f U V δ : ℝ}
+private theorem hU_120 {p q r d e f U V δ : ℝ}
     (hδ : δ * (d + e + f - 1) = (p + (q + r - 1)) * f)
     (inc3 : p + q * U + r * V = 1) (inc5 : d + e * U + f * V = 1) :
     (1 - U) * (r * e - q * f) = (d + e + f - 1) * (r - δ) := by
   linear_combination f * inc3 - r * inc5 + hδ
 
 /-- A120 (10) => the `d < 1` key `P (e+f) < q (1-U) e` -/
-theorem key1_120 {p q r d e f U V δ c0 : ℝ} (hq0 : 0 < q) (hr0 : 0 < r) (hf0 : 0 < f) (he0 : 0 < e)
+private theorem key1_120 {p q r d e f U V δ c0 : ℝ} (hq0 : 0 < q) (hr0 : 0 < r) (hf0 : 0 < f) (he0 : 0 < e)
     (hfr : f < r) (hqe : q < e) (hD : 0 < d + e + f - 1)
     (hδ : δ * (d + e + f - 1) = (p + (q + r - 1)) * f)
     (inc3 : p + q * U + r * V = 1) (inc5 : d + e * U + f * V = 1)
@@ -213,7 +213,7 @@ theorem key1_120 {p q r d e f U V δ c0 : ℝ} (hq0 : 0 < q) (hr0 : 0 < r) (hf0 
   exact lt_of_mul_lt_mul_right h2 hre.le
 
 /-- the `d >= 1` key (valid for all `d`): `P D < q (1-U) e` -/
-theorem key2_120 {p q r d e f U V δ c0 : ℝ} (hq0 : 0 < q) (hq1 : q ≤ 1) (hr0 : 0 < r)
+private theorem key2_120 {p q r d e f U V δ c0 : ℝ} (hq0 : 0 < q) (hq1 : q ≤ 1) (hr0 : 0 < r)
     (hr1 : r < 1) (hf0 : 0 < f) (he0 : 0 < e) (hfr : f < r) (hqe : q < e)
     (hD : 0 < d + e + f - 1) (hδr : δ < r)
     (hδ : δ * (d + e + f - 1) = (p + (q + r - 1)) * f)
@@ -277,7 +277,7 @@ theorem key2_120 {p q r d e f U V δ c0 : ℝ} (hq0 : 0 < q) (hq1 : q ≤ 1) (hr
 set_option maxHeartbeats 1000000 in
 /-- the scalar assembly: `hE` (`V DA - DC > 0`, scaled by `1+i`) from the Guard scalars on `k > j`, `q < e`;
 the `d < 1` case takes A120 (10) as `h10`. -/
-theorem hE_scalar {g i j k y p q r d e f U V δ m h μ : ℝ}
+private theorem hE_scalar {g i j k y p q r d e f U V δ m h μ : ℝ}
     (hi : 0 ≤ i) (hj : 0 ≤ j) (hjk : j < k) (hW : 0 < g - i ^ 2) (hY2 : 0 < y - k ^ 2)
     (hp0 : 0 < p) (hq0 : 0 < q) (hq1 : q ≤ 1) (hr0 : 0 < r) (hr1 : r < 1)
     (hf0 : 0 < f) (hfr : f < r) (hd0 : 0 < d) (he0 : 0 < e) (hde : 1 < d + e) (hqe : q < e)

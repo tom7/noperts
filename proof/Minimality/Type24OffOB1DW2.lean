@@ -44,13 +44,13 @@ variable {x : Fin 7 → ℝ³}
 section HorizDW2
 open Minimality.LexCell
 
-theorem dw2_inner (F : S0xFac 9 s0x_S24 x) (u : Fin 9) (γ δ : ℝ) (a b c d : Fin 7) :
+private theorem dw2_inner (F : S0xFac 9 s0x_S24 x) (u : Fin 9) (γ δ : ℝ) (a b c d : Fin 7) :
     ⟪F.N u, γ • (x a - x b) + δ • (x c - x d)⟫ =
       γ * (F.f u (x a) - F.f u (x b)) + δ * (F.f u (x c) - F.f u (x d)) := by
   rw [inner_add_right, real_inner_smul_right, real_inner_smul_right, F.inner_sub u a b, F.inner_sub u c d]
 
 /-- `c m = p (u - w) + q (v - w)` with `c, p, q > 0` and `m ≠ 0`: `w` is below `u` or `v` along `m`. -/
-theorem dw2_below_of_comb {m u v w : ℝ³} {c p q : ℝ} (hm : m ≠ 0) (hc : 0 < c) (hp : 0 < p) (hq : 0 < q)
+private theorem dw2_below_of_comb {m u v w : ℝ³} {c p q : ℝ} (hm : m ≠ 0) (hc : 0 < c) (hp : 0 < p) (hq : 0 < q)
     (h : c • m = p • (u - w) + q • (v - w)) : ⟪w, m⟫ < ⟪u, m⟫ ∨ ⟪w, m⟫ < ⟪v, m⟫ := by
   have hE : 0 < ⟪m, m⟫ := real_inner_self_pos.mpr hm
   have e := congrArg (fun z => ⟪z, m⟫) h
@@ -60,11 +60,11 @@ theorem dw2_below_of_comb {m u v w : ℝ³} {c p q : ℝ} (hm : m ≠ 0) (hc : 0
   nlinarith [mul_le_mul_of_nonneg_left (sub_nonpos.2 hc'.1) hp.le,
     mul_le_mul_of_nonneg_left (sub_nonpos.2 hc'.2) hq.le, mul_pos hc hE]
 
-theorem dw2_ne_of_inner {m : ℝ³} {N : ℝ³} (h : ⟪N, m⟫ ≠ 0) : m ≠ 0 := by
+private theorem dw2_ne_of_inner {m : ℝ³} {N : ℝ³} (h : ⟪N, m⟫ ≠ 0) : m ≠ 0 := by
   rintro rfl; exact h (inner_zero_right _)
 
 /-- `f346(x 5) > f346(x 0)` (affine relation on the top face; `s < 1`, `t > 0`). -/
-theorem dw2_f8 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs1 : s < 1) (ht0 : 0 < t)
+private theorem dw2_f8 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs1 : s < 1) (ht0 : 0 < t)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) : F.f 8 (x 0) < F.f 8 (x 5) := by
   have e := dw_aff F hdec 8
   rw [F.zero 8 3 (by decide), F.zero 8 4 (by decide)] at e
@@ -73,7 +73,7 @@ theorem dw2_f8 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs1 : s < 1) (ht0 : 0 < t)
   nlinarith [mul_pos (sub_pos.2 hs1) (neg_pos.2 h0), mul_nonneg ht0.le (sub_nonneg.2 hc)]
 
 /-- `f235(x 4) > f235(x 0)` (mirror of `dw2_f8`; `t < 1`, `s > 0`). -/
-theorem dw2_f6 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs0 : 0 < s) (ht1 : t < 1)
+private theorem dw2_f6 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs0 : 0 < s) (ht1 : t < 1)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) : F.f 6 (x 0) < F.f 6 (x 4) := by
   have e := dw_aff F hdec 6
   rw [F.zero 6 3 (by decide), F.zero 6 5 (by decide)] at e
@@ -82,21 +82,21 @@ theorem dw2_f6 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs0 : 0 < s) (ht1 : t < 1)
   nlinarith [mul_pos (sub_pos.2 ht1) (neg_pos.2 h0), mul_nonneg hs0.le (sub_nonneg.2 hc)]
 
 /-- `f025(x 3) = s f025(x 4)`. -/
-theorem dw2_f2 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
+private theorem dw2_f2 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     F.f 2 (x 3) = s * F.f 2 (x 4) := by
   have e := dw_aff F hdec 2
   rw [F.zero 2 0 (by decide), F.zero 2 5 (by decide)] at e
   linarith
 
 /-- `f046(x 3) = t f046(x 5)`. -/
-theorem dw2_f4 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
+private theorem dw2_f4 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     F.f 4 (x 3) = t * F.f 4 (x 5) := by
   have e := dw_aff F hdec 4
   rw [F.zero 4 0 (by decide), F.zero 4 4 (by decide)] at e
   linarith
 
 /-- A 4-cycle with `z1 < z0` and `z2 < z3` (level 1) is `RobUniLex`. -/
-theorem robUniLex_four_dw (z : ZMod 4 → ℝ × ℝ × ℝ) (h10 : (z 1).1 < (z 0).1) (h23 : (z 2).1 < (z 3).1) :
+private theorem robUniLex_four_dw (z : ZMod 4 → ℝ × ℝ × ℝ) (h10 : (z 1).1 < (z 0).1) (h23 : (z 2).1 < (z 3).1) :
     RobUniLex z :=
   robUniLex_four_of_mixed ⟨(2, 3), by decide, Or.inl (by simp only; linarith)⟩
     ⟨(0, 1), by decide, Or.inl (by simp only; linarith)⟩
@@ -130,14 +130,14 @@ def DwC0146 (x : Fin 7 → ℝ³) : Prop :=
 def rimC0246 : ZMod 4 → Fin 7 := ![2, 0, 4, 6]
 def UC0246 : Finset (Fin 9) := {2, 3, 6, 7, 8}
 def DnC0246 : Finset (Fin 9) := {0, 1, 4, 5}
-theorem rimC0246_cyc : S0xCycUD s0x_S24 rimC0246 UC0246 DnC0246 := by decide
-theorem rimC0246_inj : Function.Injective rimC0246 := by decide
+private theorem rimC0246_cyc : S0xCycUD s0x_S24 rimC0246 UC0246 DnC0246 := by decide
+private theorem rimC0246_inj : Function.Injective rimC0246 := by decide
 
 def rimC0652 : ZMod 4 → Fin 7 := ![6, 0, 5, 2]
 def UC0652 : Finset (Fin 9) := {3, 4, 6, 7, 8}
 def DnC0652 : Finset (Fin 9) := {0, 1, 2, 5}
-theorem rimC0652_cyc : S0xCycUD s0x_S24 rimC0652 UC0652 DnC0652 := by decide
-theorem rimC0652_inj : Function.Injective rimC0652 := by decide
+private theorem rimC0652_cyc : S0xCycUD s0x_S24 rimC0652 UC0652 DnC0652 := by decide
+private theorem rimC0652_inj : Function.Injective rimC0652 := by decide
 
 def rimC0152 : ZMod 6 → Fin 7 := ![2, 5, 3, 4, 0, 1]
 def UC0152 : Finset (Fin 9) := {0, 2, 3}
@@ -148,8 +148,8 @@ theorem rimC0152_inj : Function.Injective rimC0152 := by decide
 def rimC0146 : ZMod 6 → Fin 7 := ![6, 4, 3, 5, 0, 1]
 def UC0146 : Finset (Fin 9) := {1, 3, 4}
 def DnC0146 : Finset (Fin 9) := {0, 2, 5, 6, 7, 8}
-theorem rimC0146_cyc : S0xCycUD s0x_S24 rimC0146 UC0146 DnC0146 := by decide
-theorem rimC0146_inj : Function.Injective rimC0146 := by decide
+private theorem rimC0146_cyc : S0xCycUD s0x_S24 rimC0146 UC0146 DnC0146 := by decide
+private theorem rimC0146_inj : Function.Injective rimC0146 := by decide
 
 /-- **Class `02 | 46` gives a lex cell** (view `(m, N3, N3)`, rim `2 0 4 6`). -/
 theorem lexAny_of_c0246 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
@@ -237,13 +237,13 @@ theorem lexAny_of_c0652 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : ob
     · show ⟪x 0, m⟫ < ⟪x 6, m⟫; linarith
     · show ⟪x 5, m⟫ < ⟪x 2, m⟫; linarith
 
-theorem dw2_x3 {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
+private theorem dw2_x3 {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     x 3 = x 0 + s • (x 4 - x 0) + t • (x 5 - x 0) := by
   rw [add_assoc, ← hdec]; abel
 
 /-- **Class `01 | 52` gives a lex cell** (view `(m, N3, N3)`, rim `2 5 3 4 0 1`; the top chain `5 3 4 0` is a V
 because `m` lies in the tangent cones of the quad at `3` and at `4`). -/
-theorem lexAny_of_c0152 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
+private theorem lexAny_of_c0152 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
     (hs0 : 0 < s) (ht0 : 0 < t) (ht1 : t < 1) (hst : 1 < s + t)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (h : DwC0152 x) : Gen.LexAny F := by
   obtain ⟨γ, δ, a, b, hγ, hδ, ha, hb, hm, j1, j2⟩ := h
@@ -305,7 +305,7 @@ theorem lexAny_of_c0152 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : ob
       · exact Or.inl (L _ _ h)
 
 /-- **Class `01 | 46` gives a lex cell** (mirror of `lexAny_of_c0152`; rim `6 4 3 5 0 1`). -/
-theorem lexAny_of_c0146 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
+private theorem lexAny_of_c0146 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
     (hs0 : 0 < s) (ht0 : 0 < t) (hs1 : s < 1) (hst : 1 < s + t)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (h : DwC0146 x) : Gen.LexAny F := by
   obtain ⟨γ, δ, a, b, hγ, hδ, ha, hb, hm, j1, j2⟩ := h
@@ -377,7 +377,7 @@ theorem dw2_eventually {p : ℝ} (q : ℝ) (hp : 0 < p) :
 
 /-- On the double wall, `⟪x 3 - x 5, ·⟫`-perturbing `e4`: **`C0652` from two letters at `e4`**
 (`⟪x 6 - x 0, e4⟫ > 0`, `⟪x 2 - x 5, e4⟫ > 0`; `m = e4 + ε (x 3 - x 5)`, `e4` inside the bottom cone). -/
-theorem dwC0652_of_e4 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
+private theorem dwC0652_of_e4 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (j1 : 0 < ⟪x 6 - x 0, x 4 - x 0⟫) (j2 : 0 < ⟪x 2 - x 5, x 4 - x 0⟫) : DwC0652 x := by
   have T := M4.type24OfFac F
@@ -400,7 +400,7 @@ theorem dwC0652_of_e4 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX
   · rw [inner_add_right, real_inner_smul_right, real_inner_smul_right]; linarith
 
 /-- Mirror: **`C0246` from two letters at `e5`** (`⟪x 2 - x 0, e5⟫ > 0`, `⟪x 6 - x 4, e5⟫ > 0`). -/
-theorem dwC0246_of_e5 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
+private theorem dwC0246_of_e5 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (j1 : 0 < ⟪x 2 - x 0, x 5 - x 0⟫) (j2 : 0 < ⟪x 6 - x 4, x 5 - x 0⟫) : DwC0246 x := by
   have T := M4.type24OfFac F
@@ -428,7 +428,7 @@ theorem dwC0246_of_e5 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX
 def DwCls (x : Fin 7 → ℝ³) : Prop := DwC0246 x ∨ DwC0652 x ∨ DwC0152 x ∨ DwC0146 x
 
 /-- **`DwCls` gives a lex cell on the double wall** (`0 < s, t < 1 < s + t`). -/
-theorem lexAny_of_dwCls (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
+private theorem lexAny_of_dwCls (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
     (hs0 : 0 < s) (ht0 : 0 < t) (hs1 : s < 1) (ht1 : t < 1) (hst : 1 < s + t)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (h : DwCls x) : Gen.LexAny F := by
   rcases h with h | h | h | h

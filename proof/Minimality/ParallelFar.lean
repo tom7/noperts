@@ -265,7 +265,7 @@ theorem ChainOKc.far_a_eq {Q : ℝ → ℝ → Prop} {z0 z0' s s' : ℝ} {m m' :
   linarith
 
 /-- If only one point of `Q` has the largest `a`, every chain ends there. -/
-theorem ChainOKc.far_z_of_unique {Q : ℝ → ℝ → Prop} {z0 z0' s s' : ℝ} {m m' : ℕ}
+private theorem ChainOKc.far_z_of_unique {Q : ℝ → ℝ → Prop} {z0 z0' s s' : ℝ} {m m' : ℕ}
     {ca cz ca' cz' : ℕ → ℝ} (h : ChainOKc Q z0 s m ca cz) (h' : ChainOKc Q z0' s' m' ca' cz')
     (hu : ∀ z, Q (ca m) z → z = cz m) : ∀ z, Q (ca' m') z → z = cz' m' := by
   have ea := h.far_a_eq h'
@@ -506,7 +506,7 @@ theorem isRupert_edge_frame_par (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q
   · exact core (-1) (Or.inr rfl) (by linarith) (hap1) (hap2) hQ1x' hQ2x L1 (by simpa using U2)
       (by linarith)
 
-theorem ChainOKc.pos {Q : ℝ → ℝ → Prop} {z0 s : ℝ} {m : ℕ} {ca cz : ℕ → ℝ}
+private theorem ChainOKc.pos {Q : ℝ → ℝ → Prop} {z0 s : ℝ} {m : ℕ} {ca cz : ℕ → ℝ}
     (h : ChainOKc Q z0 s m ca cz) : ∀ l, 1 ≤ l → l ≤ m → 0 < ca l := by
   intro l
   induction l with

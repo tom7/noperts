@@ -35,11 +35,11 @@ def c0264 : ZMod 4 → Fin 7 := ![0, 2, 6, 4]
 def U0264 : Finset (Fin 9) := {0, 1, 4, 5}
 def D0264 : Finset (Fin 9) := {2, 3, 6, 7, 8}
 
-theorem cyc12536 : S0xCycUD s0x_S24 c12536 U12536 D12536 := by decide
-theorem cyc0264 : S0xCycUD s0x_S24 c0264 U0264 D0264 := by decide
+private theorem cyc12536 : S0xCycUD s0x_S24 c12536 U12536 D12536 := by decide
+private theorem cyc0264 : S0xCycUD s0x_S24 c0264 U0264 D0264 := by decide
 
 /-- A robustly unimodal 5-cycle: `z 1 < z 2 < z 3 < z 4` (`z 0` free). -/
-theorem robUni_v5d (z : ZMod 5 → ℝ) (h12 : z 1 < z 2) (h23 : z 2 < z 3) (h34 : z 3 < z 4) :
+private theorem robUni_v5d (z : ZMod 5 → ℝ) (h12 : z 1 < z 2) (h23 : z 2 < z 3) (h34 : z 3 < z 4) :
     RobUni z := by
   have tab : ((0 : ZMod 5) + 1 = 1) ∧
       ((0 : ZMod 5) + 2 = 2) ∧
@@ -73,7 +73,7 @@ theorem robUni_v5d (z : ZMod 5 → ℝ) (h12 : z 1 < z 2) (h23 : z 2 < z 3) (h34
   linarith
 
 /-- Two vectors `a`, `b` orthogonal to `g` with `vol3 a b g ≠ 0` span every vector orthogonal to `g`. -/
-theorem span_perp {a b g v : ℝ³} (hD : vol3 a b g ≠ 0) (hg : g ≠ 0) (hv : ⟪v, g⟫ = 0)
+private theorem span_perp {a b g v : ℝ³} (hD : vol3 a b g ≠ 0) (hg : g ≠ 0) (hv : ⟪v, g⟫ = 0)
     (ha : ⟪a, g⟫ = 0) (hb : ⟪b, g⟫ = 0) : ∃ l m : ℝ, v = l • a + m • b := by
   have h := vol3_smul_cramer a b g v
   have hgg : 0 < ⟪g, g⟫ := real_inner_self_pos.2 hg
@@ -95,7 +95,7 @@ variable {x : Fin 7 → ℝ³}
 
 /-- On `R`: `N_I = a e + b N_D` with `a > 0`; on `R''` (`X 6 ≥ |e|²`) moreover `b ≥ 0`, so
 `f_I 0 - f_I 2 = -a X 2 - b f_D 2 ≥ 0`. -/
-theorem rect_fI (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
+private theorem rect_fI (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
     (hE : ⟪F.N 4, x 2 - x 3⟫ = 0) (hw : ⟪x 5 - x 0, x 2 - x 3⟫ = 0)
     (hs : ⟪x 5 - x 0, x 6 - x 0⟫ = 0) (h6 : ⟪x 4 - x 0, x 4 - x 0⟫ ≤ ⟪x 6 - x 0, x 4 - x 0⟫) :
     ∃ a b : ℝ, 0 < a ∧ 0 ≤ b ∧ (⟪x 4 - x 0, x 4 - x 0⟫ < ⟪x 6 - x 0, x 4 - x 0⟫ → 0 < b) ∧
@@ -139,7 +139,7 @@ theorem rect_fI (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
 
 /-- On `R''`: `N_C = a e + b N_D` with `a < 0 ≤ b`, hence `f_C 3 - f_C 6 ≥ 0`, strictly unless `X 2 = 0`
 and `X 6 = |e|²`. -/
-theorem rect_fC (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
+private theorem rect_fC (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
     (hE : ⟪F.N 4, x 2 - x 3⟫ = 0) (hw : ⟪x 5 - x 0, x 2 - x 3⟫ = 0)
     (hs : ⟪x 5 - x 0, x 6 - x 0⟫ = 0) (h2 : ⟪x 2 - x 0, x 4 - x 0⟫ ≤ 0)
     (h6 : ⟪x 4 - x 0, x 4 - x 0⟫ ≤ ⟪x 6 - x 0, x 4 - x 0⟫)
@@ -187,7 +187,7 @@ theorem rect_fC (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
   · linarith [mul_pos_of_neg_of_neg ha (sub_neg.2 h), mul_nonneg hb (neg_nonneg.2 hD6.le)]
 
 /-- Facts on `R`: `x 2 - x 5 ⊥ g`, `⟪x 2 - x 0, x 2 - x 3⟫ = |x 2 - x 5|² - X 2`. -/
-theorem rect_p2 (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
+private theorem rect_p2 (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
     (hE : ⟪F.N 4, x 2 - x 3⟫ = 0) (hw : ⟪x 5 - x 0, x 2 - x 3⟫ = 0)
     (hs : ⟪x 5 - x 0, x 6 - x 0⟫ = 0) :
     ⟪x 2 - x 5, x 5 - x 0⟫ = 0 ∧
@@ -203,7 +203,7 @@ theorem rect_p2 (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
 
 open Minimality.RimCell in
 /-- **`R''`, `X 2 < 0`, `T > 0`: leaf V12536 at the view along `02`.** -/
-theorem isRupert_eg_R2v (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
+private theorem isRupert_eg_R2v (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
     (hE : ⟪F.N 4, x 2 - x 3⟫ = 0) (hw : ⟪x 5 - x 0, x 2 - x 3⟫ = 0)
     (hs : ⟪x 5 - x 0, x 6 - x 0⟫ = 0) (h2 : ⟪x 2 - x 0, x 4 - x 0⟫ < 0)
     (h6 : ⟪x 4 - x 0, x 4 - x 0⟫ ≤ ⟪x 6 - x 0, x 4 - x 0⟫) (hT : 0 < ⟪x 3 - x 6, x 2 - x 0⟫) :
@@ -609,7 +609,7 @@ theorem isRupert_eg_par4 (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
 
 open Minimality.H24K.SAT in
 /-- The image of `isRupert_eg_par4` under `σ = (2 6)(4 5)`. -/
-theorem isRupert_ci_par4 (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
+private theorem isRupert_ci_par4 (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
     (hC : ⟪F.N 2, x 6 - x 3⟫ = 0)
     (hR : ¬ (⟪x 4 - x 0, x 6 - x 3⟫ = 0 ∧ ⟪x 4 - x 0, x 2 - x 0⟫ = 0 ∧ 0 ≤ ⟪x 2 - x 0, x 6 - x 3⟫ ∧
       ⟪x 6 - x 0, x 5 - x 0⟫ = 0 ∧ ⟪x 2 - x 0, x 5 - x 0⟫ = ⟪x 5 - x 0, x 5 - x 0⟫)) :
@@ -627,7 +627,7 @@ theorem isRupert_ci_par4 (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
 /-- **The stratum `D` parallelogram, `E ∥ G`**, every case except the box corner with `T ≤ 0`:
 `R₄' = R ∩ {X 2 = 0, X 6 = |e|², T ≤ 0}` (`D` a rectangle, `C ∥ I` and `E ∥ G` both perpendicular to `D`).
 On the box corner with `T > 0` the corner is `C ∥ I` (`box_ci`) outside that stratum's exclusion. -/
-theorem isRupert_eg_par (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
+private theorem isRupert_eg_par (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
     (hE : ⟪F.N 4, x 2 - x 3⟫ = 0)
     (hR : ¬ (⟪x 5 - x 0, x 2 - x 3⟫ = 0 ∧ ⟪x 5 - x 0, x 6 - x 0⟫ = 0 ∧ 0 ≤ ⟪x 6 - x 0, x 2 - x 3⟫ ∧
       ⟪x 2 - x 0, x 4 - x 0⟫ = 0 ∧ ⟪x 6 - x 0, x 4 - x 0⟫ = ⟪x 4 - x 0, x 4 - x 0⟫ ∧
@@ -657,7 +657,7 @@ theorem isRupert_parEG (F : S0xFac 9 s0x_S24 x)
 
 open Minimality.H24K.SAT in
 /-- **The stratum `D` parallelogram, `C ∥ I`** (the image of `isRupert_eg_par` under `σ = (2 6)(4 5)`). -/
-theorem isRupert_ci_par (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
+private theorem isRupert_ci_par (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
     (hC : ⟪F.N 2, x 6 - x 3⟫ = 0)
     (hR : ¬ (⟪x 4 - x 0, x 6 - x 3⟫ = 0 ∧ ⟪x 4 - x 0, x 2 - x 0⟫ = 0 ∧ 0 ≤ ⟪x 2 - x 0, x 6 - x 3⟫ ∧
       ⟪x 6 - x 0, x 5 - x 0⟫ = 0 ∧ ⟪x 2 - x 0, x 5 - x 0⟫ = ⟪x 5 - x 0, x 5 - x 0⟫ ∧

@@ -50,7 +50,7 @@ theorem hcor_of_nw {y : Fin 7 → ℝ³} (hNW : NoWall45 y) (h4 : 1 ≤ oblX0 y 
 def J0IVRest41 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop :=
   J0AsmRestIV F s t ∧ (¬ (s + t - 1 ≤ vmAl x * t) ∨ (s + t - 1) * vmAl x * vmA x = (t - 1) * vmBe x * vmB x)
 
-theorem j0IV_close (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem j0IV_close (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
     (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (hcor : 1 < oblX0 x 4 ∨ 1 < oblX0 x 5)
     (hD : vmAl x < (s + t - 1) * vmBe x) (r : J0AsmRestIV F s t) :

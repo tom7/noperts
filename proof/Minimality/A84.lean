@@ -69,11 +69,11 @@ theorem N_frame (F : S0xFac 9 s0x_S24 x) (k : Fin 9) (α β γ : ℝ) :
   simp only [inner_add_right, real_inner_smul_right, F.inner_sub]
 
 /-- `n1 = beta * f1(x2)`, `n0 = gamma * f0(x6)` on the frame. -/
-theorem n0_frame (F : S0xFac 9 s0x_S24 x) (α β γ : ℝ) :
+private theorem n0_frame (F : S0xFac 9 s0x_S24 x) (α β γ : ℝ) :
     ⟪F.N 0, α • (x 0 - x 1) + β • (x 2 - x 1) + γ • (x 6 - x 1)⟫ = γ * F.f 0 (x 6) := by
   rw [N_frame, F.zero 0 0 (by decide), F.zero 0 1 (by decide), F.zero 0 2 (by decide)]; ring
 
-theorem n1_frame (F : S0xFac 9 s0x_S24 x) (α β γ : ℝ) :
+private theorem n1_frame (F : S0xFac 9 s0x_S24 x) (α β γ : ℝ) :
     ⟪F.N 1, α • (x 0 - x 1) + β • (x 2 - x 1) + γ • (x 6 - x 1)⟫ = β * F.f 1 (x 2) := by
   rw [N_frame, F.zero 1 0 (by decide), F.zero 1 1 (by decide), F.zero 1 6 (by decide)]; ring
 
@@ -115,16 +115,16 @@ theorem W_signs (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s
   · rw [e3, F.zero 8 3 (by decide), F.zero 8 6 (by decide)]
     nlinarith [mul_pos (sub_pos.2 hl1) (neg_pos.2 (F.neg 8 2 (by decide)))]
 
-theorem Vc_inner (F : S0xFac 9 s0x_S24 x) (k : Fin 9) :
+private theorem Vc_inner (F : S0xFac 9 s0x_S24 x) (k : Fin 9) :
     ⟪F.N k, Vc x⟫ = oblX0 x 3 * ⟪F.N k, A65.Tv x⟫ + (-A65.tau x) * ⟪F.N k, A65.Wv x⟫ := by
   unfold Vc; rw [inner_add_right, real_inner_smul_right, real_inner_smul_right]
 
-theorem Vc_dep (v : Fin 7) :
+private theorem Vc_dep (v : Fin 7) :
     ⟪x v, Vc x⟫ = oblX0 x 3 * ⟪x v, A65.Tv x⟫ + (-A65.tau x) * ⟪x v, A65.Wv x⟫ := by
   unfold Vc; rw [inner_add_right, real_inner_smul_right, real_inner_smul_right]
 
 /-- Frame form of `V`: `A`-coordinate zero. -/
-theorem Vc_frame (F : S0xFac 9 s0x_S24 x) :
+private theorem Vc_frame (F : S0xFac 9 s0x_S24 x) :
     Vc x = (oblX0 x 3 * (A65.nu x * oblX2 x 4 + A65.rho x * oblX2 x 5) + (-A65.tau x) * WallEdges.mm x) •
         (x 2 - x 1) +
       (oblX0 x 3 * (A65.nu x * oblX6 x 4 + A65.rho x * oblX6 x 5) + (-A65.tau x) * WallEdges.hh x) •
@@ -133,7 +133,7 @@ theorem Vc_frame (F : S0xFac 9 s0x_S24 x) :
   rw [Tv_frame F, Wv_eq, WallEdges.Wv_rep F]; module
 
 /-- Facet signs at `V`. -/
-theorem V_signs (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem V_signs (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (hs1 : s < 1) (ht1 : t < 1)
     (hτ : A65.tau x ≤ 0) :
     ⟪F.N 0, Vc x⟫ < 0 ∧ ⟪F.N 1, Vc x⟫ < 0 ∧ ⟪F.N 2, Vc x⟫ < 0 ∧ 0 ≤ ⟪F.N 3, Vc x⟫ ∧
@@ -160,7 +160,7 @@ theorem V_signs (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s
   · nlinarith [mul_pos p0 t8, mul_nonneg ha w8.le]
 
 /-- `D = x2 - x6` is orthogonal to `V` and `W0`; `z2 = z6` at both. -/
-theorem V_tie (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem V_tie (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) :
     ⟪x 6, Vc x⟫ = ⟪x 2, Vc x⟫ ∧ ⟪x 6, A65.Wv x⟫ = ⟪x 2, A65.Wv x⟫ := by
   obtain ⟨-, -, -, hDW, -, -⟩ := frame_orth F hCR hq hr hR
@@ -169,7 +169,7 @@ theorem V_tie (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t
   refine ⟨?_, hW⟩
   rw [Vc_dep, Vc_dep, hW, ← T_z26 (x := x)]
 
-theorem V_depth45 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem V_depth45 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (hs1 : s < 1) (ht1 : t < 1)
     (hτ : A65.tau x ≤ 0) :
     ⟪x 0, Vc x⟫ < ⟪x 4, Vc x⟫ ∧ ⟪x 0, Vc x⟫ < ⟪x 5, Vc x⟫ := by
@@ -257,7 +257,7 @@ theorem V_low (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t
     mul_neg_of_pos_of_neg hu (by linarith)
   linarith
 
-theorem V_rowsU (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem V_rowsU (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (hs1 : s < 1) (ht1 : t < 1)
     (hτ : A65.tau x ≤ 0) (e : ℝ³) :
     ∀ k ∈ ({3, 6, 7, 8} : Finset (Fin 9)),
@@ -274,7 +274,7 @@ theorem V_rowsU (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s
   · exact Or.inl v7
   · exact Or.inl v8
 
-theorem V_rowsD (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem V_rowsD (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (hs1 : s < 1) (ht1 : t < 1)
     (hτ : A65.tau x ≤ 0) (e : ℝ³) :
     ∀ k ∈ ({0, 1, 2, 4, 5} : Finset (Fin 9)),

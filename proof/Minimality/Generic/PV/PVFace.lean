@@ -35,7 +35,7 @@ theorem cross2_chartS (s : ℝ) (n d e q : ℝ³) (hnd : ⟪n, d⟫ = 0) :
 
 
 /-- Reciprocal-basis identity (no hypotheses). -/
-theorem triple_basis (n d u : ℝ³) :
+private theorem triple_basis (n d u : ℝ³) :
     (⟪n, n⟫ * ⟪d, d⟫ - ⟪n, d⟫ ^ 2) • u =
       ⟪n, u⟫ • (⟪d, d⟫ • n - ⟪n, d⟫ • d) + ⟪d, u⟫ • (⟪n, n⟫ • d - ⟪n, d⟫ • n)
         + ⟪cross n d, u⟫ • cross n d := by

@@ -43,7 +43,7 @@ theorem affineIndependent_of_det3 {a b c d : ℝ³} (h : det3 (b - a) (c - a) (d
   intro i; fin_cases i <;> simp <;> linarith
 
 /-- A bicapped tetrahedron (hypothesis of `isRupert_bicappedTetrahedron`). -/
-theorem witness_bicappedTetrahedron : IsBicappedTetrahedron !₂[0, 0, 0] !₂[4, 0, 0] !₂[0, 4, 0] !₂[0, 0, 4] !₂[-3, 2, 1] !₂[2, -1, 1] := by
+private theorem witness_bicappedTetrahedron : IsBicappedTetrahedron !₂[0, 0, 0] !₂[4, 0, 0] !₂[0, 4, 0] !₂[0, 0, 4] !₂[-3, 2, 1] !₂[2, -1, 1] := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · apply List.Nodup.of_map (fun v : ℝ³ => (v 0, v 1, v 2))
     norm_num [List.nodup_cons, Matrix.cons_val]
@@ -85,7 +85,7 @@ theorem witness_bicappedTetrahedron : IsBicappedTetrahedron !₂[0, 0, 0] !₂[4
     rcases hx with rfl | rfl | rfl | rfl | rfl | rfl <;> first | exact absurd rfl ‹_› | wnum
 
 /-- A generic capped square pyramid (T5), `S₁S₄ ∦ S₂S₃`. -/
-theorem witness_cappedSquarePyramid : IsCappedSquarePyramid !₂[1, 1, 4] !₂[0, 0, 0] !₂[4, 0, 0] !₂[3, 3, 0] !₂[0, 2, 0] !₂[1, -4, 1] := by
+private theorem witness_cappedSquarePyramid : IsCappedSquarePyramid !₂[1, 1, 4] !₂[0, 0, 0] !₂[4, 0, 0] !₂[3, 3, 0] !₂[0, 2, 0] !₂[1, -4, 1] := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · apply List.Nodup.of_map (fun v : ℝ³ => (v 0, v 1, v 2))
     simp [List.nodup_cons, Matrix.cons_val] 
@@ -132,7 +132,7 @@ theorem witness_cappedSquarePyramid : IsCappedSquarePyramid !₂[1, 1, 4] !₂[0
     rcases hx with rfl | rfl | rfl | rfl | rfl | rfl <;> first | exact absurd rfl ‹_› | wnum
 
 /-- A capped square pyramid with `S₁S₄ ∥ S₂S₃` (the L6 exception, Theorem 8.2). -/
-theorem witness_cappedSquarePyramid_parallel : IsCappedSquarePyramid !₂[2, 2, 4] !₂[0, 0, 0] !₂[4, 0, 0] !₂[4, 4, 0] !₂[0, 4, 0] !₂[1, -4, 1] := by
+private theorem witness_cappedSquarePyramid_parallel : IsCappedSquarePyramid !₂[2, 2, 4] !₂[0, 0, 0] !₂[4, 0, 0] !₂[4, 4, 0] !₂[0, 4, 0] !₂[1, -4, 1] := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · apply List.Nodup.of_map (fun v : ℝ³ => (v 0, v 1, v 2))
     simp [List.nodup_cons, Matrix.cons_val] 
@@ -179,7 +179,7 @@ theorem witness_cappedSquarePyramid_parallel : IsCappedSquarePyramid !₂[2, 2, 
     rcases hx with rfl | rfl | rfl | rfl | rfl | rfl <;> first | exact absurd rfl ‹_› | wnum
 
 /-- A T4 (hypothesis of `isRupert_T4`). -/
-theorem witness_T4 : IsT4 !₂[0, 0, 0] !₂[4, 0, 0] !₂[0, 4, 0] !₂[0, 0, 4] !₂[-8, 4, 2] !₂[4, -2, 1] := by
+private theorem witness_T4 : IsT4 !₂[0, 0, 0] !₂[4, 0, 0] !₂[0, 4, 0] !₂[0, 0, 4] !₂[-8, 4, 2] !₂[4, -2, 1] := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · apply List.Nodup.of_map (fun v : ℝ³ => (v 0, v 1, v 2))
     simp [List.nodup_cons, Matrix.cons_val] 
@@ -226,7 +226,7 @@ theorem witness_T4 : IsT4 !₂[0, 0, 0] !₂[4, 0, 0] !₂[0, 4, 0] !₂[0, 0, 4
     rcases hx with rfl | rfl | rfl | rfl | rfl | rfl <;> first | exact absurd rfl ‹_› | wnum
 
 /-- A generic T3 (hypothesis of `isRupert_T3`). -/
-theorem witness_T3 : IsT3 !₂[2, 0, 0] !₂[0, 2, 0] !₂[0, 0, 0] !₂[1, 0, 4] !₂[0, 4, 2] !₂[0, 0, 2] := by
+private theorem witness_T3 : IsT3 !₂[2, 0, 0] !₂[0, 2, 0] !₂[0, 0, 0] !₂[1, 0, 4] !₂[0, 4, 2] !₂[0, 0, 2] := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · apply List.Nodup.of_map (fun v : ℝ³ => (v 0, v 1, v 2))
     simp [List.nodup_cons, Matrix.cons_val] 
@@ -278,7 +278,7 @@ theorem witness_T3 : IsT3 !₂[2, 0, 0] !₂[0, 2, 0] !₂[0, 0, 0] !₂[1, 0, 4
     rcases hx with rfl | rfl | rfl | rfl | rfl | rfl <;> first | exact absurd rfl ‹_› | wnum
 
 /-- A T3 with `BB' ∥ CC'` (the degenerate case of Theorem 8.4). -/
-theorem witness_T3_parallel : IsT3 !₂[2, 0, 0] !₂[0, 2, 0] !₂[0, 0, 0] !₂[1, 0, 4] !₂[0, 2, 2] !₂[0, 0, 2] := by
+private theorem witness_T3_parallel : IsT3 !₂[2, 0, 0] !₂[0, 2, 0] !₂[0, 0, 0] !₂[1, 0, 4] !₂[0, 2, 2] !₂[0, 0, 2] := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · apply List.Nodup.of_map (fun v : ℝ³ => (v 0, v 1, v 2))
     simp [List.nodup_cons, Matrix.cons_val] 
@@ -330,7 +330,7 @@ theorem witness_T3_parallel : IsT3 !₂[2, 0, 0] !₂[0, 2, 0] !₂[0, 0, 0] !�
     rcases hx with rfl | rfl | rfl | rfl | rfl | rfl <;> first | exact absurd rfl ‹_› | wnum
 
 /-- A nearly regular octahedron (hypothesis of `isRupert_octahedron_conditionA`). -/
-theorem witness_octahedron : IsOctahedron !₂[0, 0, 10] !₂[0, 0, -10] !₂[10, 0, 1] !₂[-10, 0, -1] !₂[0, 10, 1] !₂[0, -10, -1] := by
+private theorem witness_octahedron : IsOctahedron !₂[0, 0, 10] !₂[0, 0, -10] !₂[10, 0, 1] !₂[-10, 0, -1] !₂[0, 10, 1] !₂[0, -10, -1] := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · apply List.Nodup.of_map (fun v : ℝ³ => (v 0, v 1, v 2))
     norm_num [List.nodup_cons, Matrix.cons_val]
@@ -368,7 +368,7 @@ theorem witness_octahedron : IsOctahedron !₂[0, 0, 10] !₂[0, 0, -10] !₂[10
     rcases hx with rfl | rfl | rfl | rfl | rfl | rfl <;> first | exact absurd rfl ‹_› | wnum
 
 /-- Condition A holds for `witness_octahedron`. -/
-theorem witness_conditionA :
+private theorem witness_conditionA :
     let a : ℝ³ := !₂[0, 0, 10]; let a' : ℝ³ := !₂[0, 0, -10]
     let b : ℝ³ := !₂[10, 0, 1]; let b' : ℝ³ := !₂[-10, 0, -1]
     let c : ℝ³ := !₂[0, 10, 1]; let c' : ℝ³ := !₂[0, -10, -1]
@@ -384,7 +384,7 @@ theorem witness_conditionA :
   simp [Matrix.cons_val]
 
 /-- The witness T5 of the generic case has `S₁S₄ ∦ S₂S₃`. -/
-theorem witness_cappedSquarePyramid_not_par (k : ℝ) :
+private theorem witness_cappedSquarePyramid_not_par (k : ℝ) :
     (!₂[0, 2, 0] : ℝ³) - !₂[0, 0, 0] ≠ k • ((!₂[3, 3, 0] : ℝ³) - !₂[4, 0, 0]) := by
   intro h
   have h0 := congrArg (· 0) h; have h1 := congrArg (· 1) h

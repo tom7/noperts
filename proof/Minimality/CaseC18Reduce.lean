@@ -49,12 +49,12 @@ lemma mum_lt : S.mum < S.dm + S.am := by
   nlinarith [mul_le_mul_of_nonneg_right hc htp.le]
 
 lemma A1_pos : 0 < S.A1 := add_pos S.ap_pos S.am_pos
-lemma A2_pos : 0 < S.A2 := add_pos S.cp_pos S.cm_pos
+private lemma A2_pos : 0 < S.A2 := add_pos S.cp_pos S.cm_pos
 
 /-- **27.59 (d), the affine system** over the reals: with `α₀ = lo = A1/A2` and
 `γ(α) = ((c+ - c-) α + a- - a+)/2`, the twelve inequalities of the three crossings hold at
 `α = lo + ε` for small `ε > 0`. -/
-theorem view_aff {ap am cp cm tp tm lo mup mum : ℝ} (htp : 0 < tp) (htm : 0 < tm)
+private theorem view_aff {ap am cp cm tp tm lo mup mum : ℝ} (htp : 0 < tp) (htm : 0 < tm)
     (hap : 0 < ap) (ham : 0 < am) (hcp : 0 < cp) (hcm : 0 < cm) (hlo0 : 0 < lo)
     (hl : (cp + cm) * lo = ap + am) (hlo1 : lo * (tp + tm) ≤ 1)
     (hmup : 0 < mup) (hmum : 0 < mum)

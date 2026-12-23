@@ -32,11 +32,11 @@ noncomputable def mm (N : NF29 x) : ℝ := N.a0 * N.b2 - N.a2 * N.b0
 /-- The view direction: in the plane `125` and parallel to the facet `023`. -/
 noncomputable def ww (N : NF29 x) : ℝ³ := (-g5 N) • (x 2 - x 1) - mm N • (x 5 - x 1)
 
-theorem ww_eq2 (N : NF29 x) : ww N = N.a2 • (x 0 - x 3) + (-g5 N - N.a0) • (x 2 - x 3) := by
+private theorem ww_eq2 (N : NF29 x) : ww N = N.a2 • (x 0 - x 3) + (-g5 N - N.a0) • (x 2 - x 3) := by
   unfold ww mm g5
   rw [N.x0, N.x1, N.x2, N.x3, N.x5]; simp only [nfP]; module
 
-theorem ww_eq3 (N : NF29 x) : ww N = (-g5 N) • (x 2 - x 5) - (mm N + g5 N) • (x 5 - x 1) := by
+private theorem ww_eq3 (N : NF29 x) : ww N = (-g5 N) • (x 2 - x 5) - (mm N + g5 N) • (x 5 - x 1) := by
   unfold ww; module
 
 theorem key_third {y z b e d : ℝ³} (h : lexKey y b e d ≤ lexKey z b e d) (h0 : ⟪y, b⟫ = ⟪z, b⟫)
@@ -54,9 +54,9 @@ section Facings
 
 variable (N : NF29 x)
 
-theorem mm_pos : 0 < mm N := N.hDD
+private theorem mm_pos : 0 < mm N := N.hDD
 
-theorem mg_pos : 0 < mm N + g5 N := N.hDG5
+private theorem mg_pos : 0 < mm N + g5 N := N.hDG5
 
 theorem n0 : 0 < ⟪(s0x_fac29 N.facets).N 0, ww N⟫ := by
   have h1 := edge_zero (s0x_fac29 N.facets) 0 (i := 2) (j := 1) (by decide) (by decide)
@@ -64,7 +64,7 @@ theorem n0 : 0 < ⟪(s0x_fac29 N.facets).N 0, ww N⟫ := by
   rw [ww, inner_sub_right, real_inner_smul_right, real_inner_smul_right, h1]
   nlinarith [mm_pos N]
 
-theorem n4 : 0 < ⟪(s0x_fac29 N.facets).N 4, ww N⟫ := by
+private theorem n4 : 0 < ⟪(s0x_fac29 N.facets).N 4, ww N⟫ := by
   have h1 := edge_zero (s0x_fac29 N.facets) 4 (i := 2) (j := 1) (by decide) (by decide)
   have h2 := edge_neg (s0x_fac29 N.facets) 4 (i := 5) (j := 1) (by decide) (by decide)
   rw [ww, inner_sub_right, real_inner_smul_right, real_inner_smul_right, h1]
@@ -76,7 +76,7 @@ theorem n1 (hg : g5 N ≤ 0) : ⟪(s0x_fac29 N.facets).N 1, ww N⟫ ≤ 0 := by
   rw [ww, inner_sub_right, real_inner_smul_right, real_inner_smul_right, h2]
   nlinarith
 
-theorem n5 (hg : g5 N ≤ 0) : ⟪(s0x_fac29 N.facets).N 5, ww N⟫ ≤ 0 := by
+private theorem n5 (hg : g5 N ≤ 0) : ⟪(s0x_fac29 N.facets).N 5, ww N⟫ ≤ 0 := by
   have h1 := edge_neg (s0x_fac29 N.facets) 5 (i := 2) (j := 1) (by decide) (by decide)
   have h2 := edge_zero (s0x_fac29 N.facets) 5 (i := 5) (j := 1) (by decide) (by decide)
   rw [ww, inner_sub_right, real_inner_smul_right, real_inner_smul_right, h2]
@@ -87,7 +87,7 @@ theorem n2 : ⟪(s0x_fac29 N.facets).N 2, ww N⟫ = 0 := by
   have h2 := edge_zero (s0x_fac29 N.facets) 2 (i := 2) (j := 3) (by decide) (by decide)
   rw [ww_eq2, inner_add_right, real_inner_smul_right, real_inner_smul_right, h1, h2]; ring
 
-theorem n6 (ha2 : N.a2 < 0) : 0 < ⟪(s0x_fac29 N.facets).N 6, ww N⟫ := by
+private theorem n6 (ha2 : N.a2 < 0) : 0 < ⟪(s0x_fac29 N.facets).N 6, ww N⟫ := by
   have h1 := edge_neg (s0x_fac29 N.facets) 6 (i := 0) (j := 3) (by decide) (by decide)
   have h2 := edge_zero (s0x_fac29 N.facets) 6 (i := 2) (j := 3) (by decide) (by decide)
   rw [ww_eq2, inner_add_right, real_inner_smul_right, real_inner_smul_right, h2]
@@ -99,13 +99,13 @@ theorem n3 (hg : g5 N ≤ 0) : ⟪(s0x_fac29 N.facets).N 3, ww N⟫ < 0 := by
   rw [ww_eq2, inner_add_right, real_inner_smul_right, real_inner_smul_right, h1]
   nlinarith [N.ha0]
 
-theorem n8 (hg : g5 N ≤ 0) : ⟪(s0x_fac29 N.facets).N 8, ww N⟫ < 0 := by
+private theorem n8 (hg : g5 N ≤ 0) : ⟪(s0x_fac29 N.facets).N 8, ww N⟫ < 0 := by
   have h1 := edge_neg (s0x_fac29 N.facets) 8 (i := 2) (j := 5) (by decide) (by decide)
   have h2 := edge_pos (s0x_fac29 N.facets) 8 (i := 5) (j := 1) (by decide) (by decide)
   rw [ww_eq3, inner_sub_right, real_inner_smul_right, real_inner_smul_right]
   nlinarith [mul_pos (mg_pos N) h2]
 
-theorem ww_ne (ha2 : N.a2 < 0) : ww N ≠ 0 := by
+private theorem ww_ne (ha2 : N.a2 < 0) : ww N ≠ 0 := by
   intro h
   have := n6 N ha2
   rw [h, inner_zero_right] at this
@@ -123,7 +123,7 @@ structure Depths (N : NF29 x) : Prop where
   h6 : ⟪x 6, ww N⟫ < ⟪x 1, ww N⟫
   h5 : ⟪x 5 - x 1, ww N⟫ < 0
 
-theorem depths (N : NF29 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (h0 : 1 < N.h0) (hg : g5 N ≤ 0)
+private theorem depths (N : NF29 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (h0 : 1 < N.h0) (hg : g5 N ≤ 0)
     (h : Stratum x 0 3 2 5 1) : Depths N := by
   obtain ⟨e2, e5, c22, -, c52, -, -, -⟩ := h
   have hρ : 0 < -g5 N - N.a0 := by linarith [N.ha0]
@@ -174,7 +174,7 @@ theorem depths (N : NF29 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (h0 : 1 < N.h0) (h
   exact ⟨by linarith, by linarith, by linarith, by linarith, y5'⟩
 
 /-- If the facet `346` does not face away from `w`, then `6` is strictly below `4`. -/
-theorem depth64 (N : NF29 x) (ha2 : N.a2 < 0) (h0 : 1 < N.h0) (hg : g5 N ≤ 0) (d : Depths N)
+private theorem depth64 (N : NF29 x) (ha2 : N.a2 < 0) (h0 : 1 < N.h0) (hg : g5 N ≤ 0) (d : Depths N)
     (h7 : 0 ≤ ⟪(s0x_fac29 N.facets).N 7, ww N⟫) :
     ⟪x 6, ww N⟫ < ⟪x 4, ww N⟫ := by
   have r : x 6 - x 4 = (N.s - 1) • (x 4 - x 1) + N.t • (x 5 - x 1) := by
@@ -312,7 +312,7 @@ theorem stratum_closed (N : NF29 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (h0 : 1 < 
           | exact k10 m1 | exact k14 m1 | exact k46 m2 | exact k46 m4 | exact k03 m2
 
 /-- The second alternative of `slab_h0` also has `g5 < 0`. -/
-theorem g5_neg_of_h2 (N : NF29 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (h2 : 1 - N.a2 ≤ N.h2) : g5 N < 0 := by
+private theorem g5_neg_of_h2 (N : NF29 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (h2 : 1 - N.a2 ≤ N.h2) : g5 N < 0 := by
   unfold g5
   nlinarith [mul_nonneg (neg_pos.2 N.ha0).le (sub_nonneg.2 h2),
     mul_pos (neg_pos.2 ha2) (by linarith [N.t345_0] : 0 < 1 - N.h0 - N.a0)]

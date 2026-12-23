@@ -26,9 +26,9 @@ open scoped RealInnerProductSpace
 /-- The cyclic relabelling `1 → 2 → 3 → 1`, `4 → 5 → 6 → 4` (as a function `i ↦ ρ i`). -/
 def ρ10 : Fin 7 → Fin 7 := ![0, 2, 3, 1, 5, 6, 4]
 
-theorem ρ10_inj : Function.Injective ρ10 := by decide
+private theorem ρ10_inj : Function.Injective ρ10 := by decide
 
-theorem ρ10_surj : Finset.univ.image ρ10 = Finset.univ := by decide
+private theorem ρ10_surj : Finset.univ.image ρ10 = Finset.univ := by decide
 
 /-- The residual of type 10: a right triangular prism `123`-`456`. -/
 def RightPrism10 (x : Fin 7 → ℝ³) : Prop :=
@@ -36,7 +36,7 @@ def RightPrism10 (x : Fin 7 → ℝ³) : Prop :=
     ⟪x 2 - x 1, x 4 - x 1⟫ = 0 ∧ ⟪x 3 - x 1, x 4 - x 1⟫ = 0
 
 /-- Type 10 is closed except for the edge rectangle at `14`. -/
-theorem type10_edgeRect (x : Fin 7 → ℝ³) (hN : IsNopert (Finset.univ.image x))
+private theorem type10_edgeRect (x : Fin 7 → ℝ³) (hN : IsNopert (Finset.univ.image x))
     (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 9)) :
     EdgeRect (Finset.univ.image x) (({1, 2, 4, 5} : Finset (Fin 7)).image x)
       (({1, 3, 4, 6} : Finset (Fin 7)).image x) (x 1) (x 4) := by
@@ -59,7 +59,7 @@ theorem type10_edgeRect (x : Fin 7 → ℝ³) (hN : IsNopert (Finset.univ.image 
 
 /-- The consequences of the edge rectangle at `14`: the far edges `25`, `36` are equal vectors,
 and `2`, `3` are at the same depth along the edge `14`. -/
-theorem type10_rect_facts (x : Fin 7 → ℝ³) (hN : IsNopert (Finset.univ.image x))
+private theorem type10_rect_facts (x : Fin 7 → ℝ³) (hN : IsNopert (Finset.univ.image x))
     (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 9)) :
     x 5 - x 2 = x 6 - x 3 ∧ ⟪x 2, x 4 - x 1⟫ = ⟪x 3, x 4 - x 1⟫ := by
   classical
@@ -87,7 +87,7 @@ theorem type10_rect_facts (x : Fin 7 → ℝ³) (hN : IsNopert (Finset.univ.imag
     linarith
 
 /-- The relabelled points `x ∘ ρ10` again realize the type-10 faces. -/
-theorem realizes_comp_ρ10 {x : Fin 7 → ℝ³} (hR : RealizesFaces x (sevenTypeFaces 9)) :
+private theorem realizes_comp_ρ10 {x : Fin 7 → ℝ³} (hR : RealizesFaces x (sevenTypeFaces 9)) :
     RealizesFaces (x ∘ ρ10) (sevenTypeFaces 9) := by
   classical
   have hinv : ∀ f ∈ sevenTypeFaces 9, f.image ρ10 ∈ sevenTypeFaces 9 := by decide +kernel
@@ -102,7 +102,7 @@ theorem realizes_comp_ρ10 {x : Fin 7 → ℝ³} (hR : RealizesFaces x (sevenTyp
     · exact fun h => Finset.mem_image_of_mem _ h
   exact ⟨fun h => (hφ (ρ10 i)).1 (hiff.2 h), fun h => (hφ (ρ10 i)).2 (fun h' => h (hiff.1 h'))⟩
 
-theorem isNopert_comp_ρ10 {x : Fin 7 → ℝ³} (hN : IsNopert (Finset.univ.image x)) :
+private theorem isNopert_comp_ρ10 {x : Fin 7 → ℝ³} (hN : IsNopert (Finset.univ.image x)) :
     IsNopert (Finset.univ.image (x ∘ ρ10)) := by
   rw [← Finset.image_image, ρ10_surj]
   exact hN

@@ -37,39 +37,39 @@ open Finset Filter
 
 variable {L : ℝ³ → Prop}
 
-theorem type21_id_F2B1 {a a' b b' c c' : ℝ³} {l m : ℝ³ → ℝ}
+private theorem type21_id_F2B1 {a a' b b' c c' : ℝ³} {l m : ℝ³ → ℝ}
     (hl : IsDep a a' b b' c c' l) (hm : IsDep a a' b b' c c' m) :
     galeD l m c a' * galeD l m b' c' - galeD l m c' c * galeD l m a' b' =
       galeD l m b' c * galeD l m c' a' := by
   type21_ring hl hm
 
-theorem type21_id_F2al {a a' b b' c c' : ℝ³} {l m : ℝ³ → ℝ}
+private theorem type21_id_F2al {a a' b b' c c' : ℝ³} {l m : ℝ³ → ℝ}
     (_hl : IsDep a a' b b' c c' l) (_hm : IsDep a a' b b' c c' m) :
     galeD l m a b' * galeD l m c a' =
       galeD l m a' a * galeD l m b' c + galeD l m c a * galeD l m a' b' := by
   simp only [galeD]; ring
 
-theorem type21_id_F2h1 {a a' b b' c c' : ℝ³} {l m : ℝ³ → ℝ}
+private theorem type21_id_F2h1 {a a' b b' c c' : ℝ³} {l m : ℝ³ → ℝ}
     (hl : IsDep a a' b b' c c' l) (hm : IsDep a a' b b' c c' m) :
     (galeD l m a' b - galeD l m c a') * galeD l m b' c' +
       (galeD l m a b' - galeD l m b' c') * galeD l m c' a' +
       (galeD l m b' c' - galeD l m c' a) * galeD l m a' b' = 0 := by
   type21_ring hl hm
 
-theorem type21_id_F2P5 {a a' b b' c c' : ℝ³} {l m : ℝ³ → ℝ}
+private theorem type21_id_F2P5 {a a' b b' c c' : ℝ³} {l m : ℝ³ → ℝ}
     (hl : IsDep a a' b b' c c' l) (hm : IsDep a a' b b' c c' m) :
     galeD l m a' b' * galeD l m c' a - galeD l m a' b' * galeD l m b' c' +
       galeD l m c a' * galeD l m b' c' = galeD l m a' b' * galeD l m b c' +
       galeD l m c' a' * galeD l m b' c - galeD l m c' a' * galeD l m a' b' := by
   type21_ring hl hm
 
-theorem type21_id_F2c1 {a a' b b' c c' : ℝ³} {l m : ℝ³ → ℝ}
+private theorem type21_id_F2c1 {a a' b b' c c' : ℝ³} {l m : ℝ³ → ℝ}
     (hl : IsDep a a' b b' c c' l) (hm : IsDep a a' b b' c c' m) :
     galeD l m a' b' * galeD l m b c' - galeD l m a' b * galeD l m b' c' =
       -(galeD l m c' a' * galeD l m b b') := by
   type21_ring hl hm
 
-theorem type21_id_F2c2 {a a' b b' c c' : ℝ³} {l m : ℝ³ → ℝ}
+private theorem type21_id_F2c2 {a a' b b' c c' : ℝ³} {l m : ℝ³ → ℝ}
     (hl : IsDep a a' b b' c c' l) (hm : IsDep a a' b b' c c' m) :
     galeD l m b' c * galeD l m b c' =
       galeD l m c' c * galeD l m b b' + galeD l m b c * galeD l m b' c' := by
@@ -86,13 +86,13 @@ theorem det3_scaled_combo {X Y Z e f g : ℝ³} {k₁ k₂ k₃ x₁ y₁ z₁ x
   rw [this, h₁, h₂, h₃]
   simp only [det3_expand, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]; ring
 
-theorem pos_of_scaled {k x M D σ : ℝ} (hk : 0 < k) (h : k * x = M * D) (hM : 0 < σ * M * D) :
+private theorem pos_of_scaled {k x M D σ : ℝ} (hk : 0 < k) (h : k * x = M * D) (hM : 0 < σ * M * D) :
     0 < σ * x := by
   have e : k * (σ * x) = σ * M * D := by rw [← mul_assoc, mul_comm k σ, mul_assoc, h]; ring
   rw [← e] at hM
   exact pos_of_mul_pos_right hM hk.le
 
-theorem mul_pos_of_scaled {k₁ k₂ x₁ x₂ M₁ M₂ D : ℝ} (hk₁ : 0 < k₁) (hk₂ : 0 < k₂)
+private theorem mul_pos_of_scaled {k₁ k₂ x₁ x₂ M₁ M₂ D : ℝ} (hk₁ : 0 < k₁) (hk₂ : 0 < k₂)
     (h₁ : k₁ * x₁ = M₁ * D) (h₂ : k₂ * x₂ = M₂ * D) (hM : 0 < M₁ * M₂) (hD : D ≠ 0) :
     0 < x₁ * x₂ := by
   have e : (k₁ * k₂) * (x₁ * x₂) = (M₁ * M₂) * (D * D) := by
@@ -101,7 +101,7 @@ theorem mul_pos_of_scaled {k₁ k₂ x₁ x₂ M₁ M₂ D : ℝ} (hk₁ : 0 < k
   rw [← e] at h
   exact pos_of_mul_pos_right h (mul_pos hk₁ hk₂).le
 
-theorem mul_neg_of_scaled {k₁ k₂ x₁ x₂ M₁ M₂ D : ℝ} (hk₁ : 0 < k₁) (hk₂ : 0 < k₂)
+private theorem mul_neg_of_scaled {k₁ k₂ x₁ x₂ M₁ M₂ D : ℝ} (hk₁ : 0 < k₁) (hk₂ : 0 < k₂)
     (h₁ : k₁ * x₁ = M₁ * D) (h₂ : k₂ * x₂ = M₂ * D) (hM : M₁ * M₂ < 0) (hD : D ≠ 0) :
     x₁ * x₂ < 0 := by
   have e : (k₁ * k₂) * (x₁ * x₂) = (M₁ * M₂) * (D * D) := by
@@ -110,12 +110,12 @@ theorem mul_neg_of_scaled {k₁ k₂ x₁ x₂ M₁ M₂ D : ℝ} (hk₁ : 0 < k
   rw [← e] at h
   exact neg_of_mul_neg_right h (mul_pos hk₁ hk₂).le
 
-theorem combo_div {k p q : ℝ} {X Y Z : ℝ³} (hk : k ≠ 0) (h : k • X = p • Y + q • Z) :
+private theorem combo_div {k p q : ℝ} {X Y Z : ℝ³} (hk : k ≠ 0) (h : k • X = p • Y + q • Z) :
     X = (p / k) • Y + (q / k) • Z := by
   rw [div_eq_inv_mul, div_eq_inv_mul, mul_smul, mul_smul, ← smul_add, ← h, smul_smul,
     inv_mul_cancel₀ hk, one_smul]
 
-theorem combo_div3 {k p q s : ℝ} {X Y Z W : ℝ³} (hk : k ≠ 0)
+private theorem combo_div3 {k p q s : ℝ} {X Y Z W : ℝ³} (hk : k ≠ 0)
     (h : k • X = p • Y + q • Z + s • W) : X = (p / k) • Y + (q / k) • Z + (s / k) • W := by
   rw [div_eq_inv_mul, div_eq_inv_mul, div_eq_inv_mul, mul_smul, mul_smul, mul_smul, ← smul_add,
     ← smul_add, ← h, smul_smul, inv_mul_cancel₀ hk, one_smul]

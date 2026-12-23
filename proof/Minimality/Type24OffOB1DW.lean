@@ -43,7 +43,7 @@ open Minimality.LexCell
 /-- The horizontal direction `α e4 + β e5` of the double wall. -/
 noncomputable def dwM (x : Fin 7 → ℝ³) (α β : ℝ) : ℝ³ := α • (x 4 - x 0) + β • (x 5 - x 0)
 
-theorem dwM_inner (F : S0xFac 9 s0x_S24 x) (u : Fin 9) (α β : ℝ) :
+private theorem dwM_inner (F : S0xFac 9 s0x_S24 x) (u : Fin 9) (α β : ℝ) :
     ⟪F.N u, dwM x α β⟫ = α * (F.f u (x 4) - F.f u (x 0)) + β * (F.f u (x 5) - F.f u (x 0)) := by
   rw [dwM, inner_add_right, real_inner_smul_right, real_inner_smul_right, F.inner_sub u 4 0, F.inner_sub u 5 0]
 
@@ -56,19 +56,19 @@ theorem dw_aff (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hdec : x 3 - x 0 = s • (x
   rwa [F.inner_sub u 3 0, F.inner_sub u 4 0, F.inner_sub u 5 0] at h
 
 /-- A facet through `0` but not `4`, `5` is down at `m` (level 1). -/
-theorem dw_n_of_mem0 (F : S0xFac 9 s0x_S24 x) {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (u : Fin 9)
+private theorem dw_n_of_mem0 (F : S0xFac 9 s0x_S24 x) {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (u : Fin 9)
     (h0 : (0 : Fin 7) ∈ s0x_S24 u) (h4 : (4 : Fin 7) ∉ s0x_S24 u) (h5 : (5 : Fin 7) ∉ s0x_S24 u) :
     ⟪F.N u, dwM x α β⟫ < 0 := by
   rw [dwM_inner, F.zero u 0 h0]
   nlinarith [F.neg u 4 h4, F.neg u 5 h5]
 
 /-- `025` is down at `m` (level 1). -/
-theorem dw_n2 (F : S0xFac 9 s0x_S24 x) {α β : ℝ} (hα : 0 < α) : ⟪F.N 2, dwM x α β⟫ < 0 := by
+private theorem dw_n2 (F : S0xFac 9 s0x_S24 x) {α β : ℝ} (hα : 0 < α) : ⟪F.N 2, dwM x α β⟫ < 0 := by
   rw [dwM_inner, F.zero 2 0 (by decide), F.zero 2 5 (by decide)]
   nlinarith [F.neg 2 4 (by decide)]
 
 /-- `046` is down at `m` (level 1). -/
-theorem dw_n4 (F : S0xFac 9 s0x_S24 x) {α β : ℝ} (hβ : 0 < β) : ⟪F.N 4, dwM x α β⟫ < 0 := by
+private theorem dw_n4 (F : S0xFac 9 s0x_S24 x) {α β : ℝ} (hβ : 0 < β) : ⟪F.N 4, dwM x α β⟫ < 0 := by
   rw [dwM_inner, F.zero 4 0 (by decide), F.zero 4 4 (by decide)]
   nlinarith [F.neg 4 5 (by decide)]
 
@@ -82,7 +82,7 @@ theorem dw_n5 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 
   rw [dwM_inner, bs_f5_obl F 4, bs_f5_obl F 5, hw4, hw5]; ring
 
 /-- `235` is up at `m` (level 1; `t < 1`). -/
-theorem dw_n6 (F : S0xFac 9 s0x_S24 x) {s t α β : ℝ} (hs0 : 0 < s) (ht1 : t < 1) (hα : 0 < α) (hβ : 0 < β)
+private theorem dw_n6 (F : S0xFac 9 s0x_S24 x) {s t α β : ℝ} (hs0 : 0 < s) (ht1 : t < 1) (hα : 0 < α) (hβ : 0 < β)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) : 0 < ⟪F.N 6, dwM x α β⟫ := by
   have e := dw_aff F hdec 6
   rw [F.zero 6 3 (by decide), F.zero 6 5 (by decide)] at e
@@ -93,7 +93,7 @@ theorem dw_n6 (F : S0xFac 9 s0x_S24 x) {s t α β : ℝ} (hs0 : 0 < s) (ht1 : t 
   nlinarith [mul_pos hα hA]
 
 /-- `346` is up at `m` (level 1; `s < 1`). -/
-theorem dw_n8 (F : S0xFac 9 s0x_S24 x) {s t α β : ℝ} (hs1 : s < 1) (ht0 : 0 < t) (hα : 0 < α) (hβ : 0 < β)
+private theorem dw_n8 (F : S0xFac 9 s0x_S24 x) {s t α β : ℝ} (hs1 : s < 1) (ht0 : 0 < t) (hα : 0 < α) (hβ : 0 < β)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) : 0 < ⟪F.N 8, dwM x α β⟫ := by
   have e := dw_aff F hdec 8
   rw [F.zero 8 3 (by decide), F.zero 8 4 (by decide)] at e
@@ -105,7 +105,7 @@ theorem dw_n8 (F : S0xFac 9 s0x_S24 x) {s t α β : ℝ} (hs1 : s < 1) (ht0 : 0 
 
 /-- `236` is up at `m` (level 1): `(s + t - 1) (f7(x 4) - f7(x 0)) = (t - 1) f7(x 4) - t f7(x 5) > 0` and the mirror
 identity for `x 5`. -/
-theorem dw_n7 (F : S0xFac 9 s0x_S24 x) {s t α β : ℝ} (hs0 : 0 < s) (ht0 : 0 < t) (hs1 : s < 1) (ht1 : t < 1)
+private theorem dw_n7 (F : S0xFac 9 s0x_S24 x) {s t α β : ℝ} (hs0 : 0 < s) (ht0 : 0 < t) (hs1 : s < 1) (ht1 : t < 1)
     (hst : 1 < s + t) (hα : 0 < α) (hβ : 0 < β)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) : 0 < ⟪F.N 7, dwM x α β⟫ := by
   have e := dw_aff F hdec 7
@@ -125,14 +125,14 @@ theorem dw_n7 (F : S0xFac 9 s0x_S24 x) {s t α β : ℝ} (hs0 : 0 < s) (ht0 : 0 
   rw [dwM_inner]
   nlinarith [mul_pos hα hA, mul_pos hβ hB]
 
-theorem dwM_ne (F : S0xFac 9 s0x_S24 x) {α β : ℝ} (hα : 0 < α) : dwM x α β ≠ 0 := by
+private theorem dwM_ne (F : S0xFac 9 s0x_S24 x) {α β : ℝ} (hα : 0 < α) : dwM x α β ≠ 0 := by
   intro h
   have := dw_n2 F (β := β) hα
   rw [h, inner_zero_right] at this
   exact lt_irrefl _ this
 
 /-- `0` is below `5` or `4` at `m` (level 1): `|m|² = α ⟪e4, m⟫ + β ⟪e5, m⟫ > 0`. -/
-theorem dw_vA (F : S0xFac 9 s0x_S24 x) {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) :
+private theorem dw_vA (F : S0xFac 9 s0x_S24 x) {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) :
     ⟪x 0, dwM x α β⟫ < ⟪x 5, dwM x α β⟫ ∨ ⟪x 0, dwM x α β⟫ < ⟪x 4, dwM x α β⟫ := by
   have hE : 0 < ⟪dwM x α β, dwM x α β⟫ := real_inner_self_pos.mpr (dwM_ne F hα)
   have hsum : ⟪dwM x α β, dwM x α β⟫ = α * ⟪x 4 - x 0, dwM x α β⟫ + β * ⟪x 5 - x 0, dwM x α β⟫ := by
@@ -145,7 +145,7 @@ theorem dw_vA (F : S0xFac 9 s0x_S24 x) {α β : ℝ} (hα : 0 < α) (hβ : 0 < �
   nlinarith [mul_le_mul_of_nonneg_left (sub_nonpos.2 hc.1) hβ.le, mul_le_mul_of_nonneg_left (sub_nonpos.2 hc.2) hα.le]
 
 /-- `3` is below `5` or `4` at `-m` (level 1), for `0 < s, t < 1 < s + t`. -/
-theorem dw_vB (F : S0xFac 9 s0x_S24 x) {s t α β : ℝ} (hs0 : 0 < s) (ht0 : 0 < t) (hs1 : s < 1) (ht1 : t < 1)
+private theorem dw_vB (F : S0xFac 9 s0x_S24 x) {s t α β : ℝ} (hs0 : 0 < s) (ht0 : 0 < t) (hs1 : s < 1) (ht1 : t < 1)
     (hst : 1 < s + t) (hα : 0 < α) (hβ : 0 < β)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     ⟪x 3, -dwM x α β⟫ < ⟪x 5, -dwM x α β⟫ ∨ ⟪x 3, -dwM x α β⟫ < ⟪x 4, -dwM x α β⟫ := by
@@ -181,7 +181,7 @@ theorem dw_vB (F : S0xFac 9 s0x_S24 x) {s t α β : ℝ} (hs0 : 0 < s) (ht0 : 0 
 
 /-- `1` is above `6` or `2` at `-m` (level 1): `m = B (x 2 - x 1) + C (x 6 - x 1)` with `B, C > 0` on the double
 wall, so `|m|² = B ⟪x 2 - x 1, m⟫ + C ⟪x 6 - x 1, m⟫ > 0`. -/
-theorem dw_lamB (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {α β : ℝ}
+private theorem dw_lamB (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {α β : ℝ}
     (hα : 0 < α) (hβ : 0 < β) :
     ⟪x 6, -dwM x α β⟫ < ⟪x 1, -dwM x α β⟫ ∨ ⟪x 2, -dwM x α β⟫ < ⟪x 1, -dwM x α β⟫ := by
   have T := M4.type24OfFac F
@@ -213,7 +213,7 @@ theorem dw_lamB (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 
 
 /-- **A 5-cycle with `z1 < z0`, `z3 < z4` and `z2` below a neighbour (level 1) is `RobUniLex`** (`z4`, `z0` the
 only candidate peaks, adjacent). -/
-theorem robUniLex_five_dwA (z : ZMod 5 → ℝ × ℝ × ℝ) (h10 : (z 1).1 < (z 0).1) (h34 : (z 3).1 < (z 4).1)
+private theorem robUniLex_five_dwA (z : ZMod 5 → ℝ × ℝ × ℝ) (h10 : (z 1).1 < (z 0).1) (h34 : (z 3).1 < (z 4).1)
     (hV : (z 2).1 < (z 1).1 ∨ (z 2).1 < (z 3).1) : RobUniLex z := by
   have L : ∀ i j : ZMod 5, (z i).1 < (z j).1 → LexLt3 (z i) (z j) := fun i j h => Or.inl (by linarith)
   have l10 := L 1 0 h10
@@ -274,8 +274,8 @@ def rimHA : ZMod 5 → Fin 7 := ![2, 5, 0, 4, 6]
 def UHA : Finset (Fin 9) := {3, 6, 7, 8}
 def DnHA : Finset (Fin 9) := {0, 1, 2, 4, 5}
 
-theorem rimHA_cyc : S0xCycUD s0x_S24 rimHA UHA DnHA := by decide
-theorem rimHA_inj : Function.Injective rimHA := by decide
+private theorem rimHA_cyc : S0xCycUD s0x_S24 rimHA UHA DnHA := by decide
+private theorem rimHA_inj : Function.Injective rimHA := by decide
 
 /-- **Horizontal view A on the double wall**: for `α, β > 0` with both junctions rising
 (`⟪x 6 - x 4, m⟫ > 0`, `⟪x 2 - x 5, m⟫ > 0`, `m = α e4 + β e5`) the view `(m, N3, N3)` is a lex cell, rim
@@ -363,7 +363,7 @@ def DwHorizOK (x : Fin 7 → ℝ³) : Prop :=
       (⟪x 6 - x 4, dwM x α β⟫ < 0 ∧ ⟪x 2 - x 5, dwM x α β⟫ < 0))
 
 /-- **`DwHorizOK` gives a lex cell on the double wall** (`0 < s, t < 1 < s + t`). -/
-theorem lexAny_of_dwHoriz (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
+private theorem lexAny_of_dwHoriz (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
     (hs0 : 0 < s) (ht0 : 0 < t) (hs1 : s < 1) (ht1 : t < 1) (hst : 1 < s + t)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (h : DwHorizOK x) : Gen.LexAny F := by
   obtain ⟨α, β, hα, hβ, ⟨j6, j2⟩ | ⟨j6, j2⟩⟩ := h
@@ -384,7 +384,7 @@ def Q45ResSTO (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop :=
 def Q45ResWO (F : S0xFac 9 s0x_S24 x) : Prop :=
   ∃ s t : ℝ, 0 < s ∧ 0 < t ∧ 1 < s + t ∧ x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0) ∧ Q45ResSTO F s t
 
-theorem q45_resO_local (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs0 : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
+private theorem q45_resO_local (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs0 : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (h : Q45ResSTN F s t) :
     Gen.LexAny F ∨ Q45ResSTO F s t := by
   by_cases hA : DwHorizCut x s t

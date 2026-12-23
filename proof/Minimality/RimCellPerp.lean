@@ -82,14 +82,14 @@ theorem cycBetween_succ {m : ℕ} [NeZero m] (hm : 3 ≤ m) (i j : ZMod m) (h1 :
   omega
 
 /-- A cyclic subsequence of a strictly convex polygon is a strictly convex polygon. -/
-theorem _root_.Minimality.IsCcwPolygon.comp_cyc {k m : ℕ} [NeZero k] [NeZero m] {p : ZMod k → ℝ²}
+private theorem _root_.Minimality.IsCcwPolygon.comp_cyc {k m : ℕ} [NeZero k] [NeZero m] {p : ZMod k → ℝ²}
     (hp : IsCcwPolygon p) (hm : 3 ≤ m) (σ : ZMod m → ZMod k)
     (hσ : ∀ i j l, CycBetween i j l → CycBetween (σ i) (σ j) (σ l)) :
     IsCcwPolygon (fun i => p (σ i)) :=
   ⟨hm, fun i j hj1 hj2 => hp.cross2_pos_of_cycBetween (hσ _ _ _ (cycBetween_succ hm i j hj1 hj2))⟩
 
 /-- `c ≠ 0` for a view satisfying the orientation inequalities. -/
-theorem ne_zero_of_hcell {k : ℕ} [NeZero k] (hk : 3 ≤ k) (y : ZMod k → Fin 3 → ℝ)
+private theorem ne_zero_of_hcell {k : ℕ} [NeZero k] (hk : 3 ≤ k) (y : ZMod k → Fin 3 → ℝ)
     (hy : Function.Injective y) (Y : Finset (Fin 3 → ℝ)) (hyY : ∀ i, y i ∈ Y)
     (c : Fin 3 → ℝ)
     (hcell : ∀ i : ZMod k, ∀ v ∈ Y, v ≠ y i → v ≠ y (i + 1) →
@@ -114,7 +114,7 @@ rim `y` (`k ≥ 3`) and let `p` be Euclidean-perpendicular to `c`
 `σ` (`m ≥ 3`) of the rim the depths `((Eᵀ E) p) ⬝ᵥ y (σ i)`, if distinct, are cyclically
 unimodal.  Reason: projecting along `c`, the rim is a strictly convex polygon and the depth of `p`
 is a linear functional on its plane. -/
-theorem isCyclicUnimodal_perp_subseq {k m : ℕ} [NeZero k] [NeZero m] (hk : 3 ≤ k) (hm : 3 ≤ m)
+private theorem isCyclicUnimodal_perp_subseq {k m : ℕ} [NeZero k] [NeZero m] (hk : 3 ≤ k) (hm : 3 ≤ m)
     (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
     (y : ZMod k → Fin 3 → ℝ) (hy : Function.Injective y) (Y : Finset (Fin 3 → ℝ))
     (hyY : ∀ i, y i ∈ Y) (c : Fin 3 → ℝ)

@@ -16,9 +16,9 @@ noncomputable def EIGHTCnf : List Cl := Minimality.H08K.SAT.rowsEIGHT.flatMap fu
 noncomputable def EIGHTC0 : List Step :=
   EIGHTS0 ++ EIGHTS1 ++ EIGHTS2 ++ EIGHTS3 ++ EIGHTS4 ++ EIGHTS5 ++ EIGHTS6 ++ EIGHTS7 ++ EIGHTS8 ++ EIGHTS9 ++
   EIGHTS10 ++ EIGHTS11 ++ EIGHTS12
-theorem EIGHTok0 : chkM 15 EIGHTCnf ([]) EIGHTC0 = true := by decide +kernel
-theorem EIGHTfinal : OKsM 15 EIGHTCnf [] [EIGHTC0] :=
+private theorem EIGHTok0 : chkM 15 EIGHTCnf ([]) EIGHTC0 = true := by decide +kernel
+private theorem EIGHTfinal : OKsM 15 EIGHTCnf [] [EIGHTC0] :=
   ⟨EIGHTok0, trivial⟩
-theorem EIGHTempty : [EIGHTC0].flatten.any (fun s => s.2.1.isEmpty) = true := by decide +kernel
+private theorem EIGHTempty : [EIGHTC0].flatten.any (fun s => s.2.1.isEmpty) = true := by decide +kernel
 theorem EIGHTunsat : ∀ ρ : Nat → Bool, ¬ ∀ c ∈ EIGHTCnf, SatCl ρ c := chunksM_sound 15 EIGHTCnf _ EIGHTfinal EIGHTempty
 end Minimality.H08.SAT.Lrat

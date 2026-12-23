@@ -182,7 +182,7 @@ theorem isRupert_q5Edge21 {x : Fin 7 → ℝ³} (T : Facets21 x) {P P' R R' D C'
 
 /-- One edge `05` or `34` at the limit: no horizontal double normal there (Theorem 18.1 at the
 limit), or the codimension-2 conditions (`isRupert_q5Edge21`). -/
-theorem isRupert_q5Edge21_or {x : Fin 7 → ℝ³} (T : Facets21 x) {P P' R R' D C' Q' : Fin 7}
+private theorem isRupert_q5Edge21_or {x : Fin 7 → ℝ³} (T : Facets21 x) {P P' R R' D C' Q' : Fin 7}
     {ST SQ : Finset (Fin 7)} (FT : Face16 x ST) (FQ : Face16 x SQ) (hPC' : P ≠ C')
     (hT : P ∈ ST ∧ C' ∈ ST ∧ R ∈ ST ∧ R' ∉ ST ∧ D ∉ ST ∧ Q' ∉ ST ∧ P' ∉ ST ∧
       ∀ i ∈ ST, i = P ∨ i = C' ∨ i = R)
@@ -488,7 +488,7 @@ theorem triSlide_or {n : ℕ} (x : Fin n → ℝ³) (hx : Function.Injective x)
       (hR.robust.isCyclicUnimodal_of_order (by norm_num) (fun i j h => h) hinj0)
 
 /-- The left facts of a triangle rim, moved along the view to the other axle end. -/
-theorem triLeft_shift {V : Finset ℝ³} {v w a b u : ℝ³} {h : ℝ} (hw : w = v + h • u)
+private theorem triLeft_shift {V : Finset ℝ³} {v w a b u : ℝ³} {h : ℝ} (hw : w = v + h • u)
     (H : ∀ z ∈ V, 0 ≤ det3 (a - v) (z - v) u ∧ 0 ≤ det3 (b - a) (z - a) u ∧
       0 ≤ det3 (v - b) (z - b) u) :
     ∀ z ∈ V, 0 ≤ det3 (a - w) (z - w) u ∧ 0 ≤ det3 (b - a) (z - a) u ∧
@@ -505,7 +505,7 @@ theorem triLeft_shift {V : Finset ℝ³} {v w a b u : ℝ³} {h : ℝ} (hw : w =
     rw [e]; exact h3
 
 /-- The left facts of a triangle rim, in the reversed orientation at the opposite view. -/
-theorem triLeft_flip {V : Finset ℝ³} {v a b u : ℝ³}
+private theorem triLeft_flip {V : Finset ℝ³} {v a b u : ℝ³}
     (H : ∀ z ∈ V, 0 ≤ det3 (a - v) (z - v) u ∧ 0 ≤ det3 (b - a) (z - a) u ∧
       0 ≤ det3 (v - b) (z - b) u) :
     ∀ z ∈ V, 0 ≤ det3 (b - v) (z - v) (-u) ∧ 0 ≤ det3 (a - b) (z - b) (-u) ∧
@@ -521,7 +521,7 @@ theorem triLeft_flip {V : Finset ℝ³} {v a b u : ℝ³}
   rw [e1, e2, e3]
   exact ⟨h3, h2, h1⟩
 
-theorem HDNDir.neg_view {V : Finset ℝ³} {u ℓ : ℝ³} (h : HDNDir V (-u) ℓ) : HDNDir V u ℓ := by
+private theorem HDNDir.neg_view {V : Finset ℝ³} {u ℓ : ℝ³} (h : HDNDir V (-u) ℓ) : HDNDir V u ℓ := by
   obtain ⟨h1, h2, h3⟩ := h
   refine ⟨h1, ?_, h3⟩
   rw [inner_neg_right, neg_eq_zero] at h2; exact h2
@@ -612,7 +612,7 @@ theorem isRupert_ridgeTri {n : ℕ} (x : Fin n → ℝ³) (hx : Function.Injecti
   ext j; fin_cases j <;> simp [cross] <;> ring
 
 /-- The left facts of a triangle rim certificate pass to the limit. -/
-theorem triLeft_limit {n : ℕ} {x : Fin n → ℝ³} {K : ℕ → Fin n → ℝ³}
+private theorem triLeft_limit {n : ℕ} {x : Fin n → ℝ³} {K : ℕ → Fin n → ℝ³}
     (hK : ∀ m, Tendsto (fun k => K k m) atTop (𝓝 (x m))) {v w a b : Fin n}
     (hfreq : ∃ᶠ k in atTop,
       RimCertPts (univ.image (K k)) (K k w - K k v) (tri (K k v) (K k a) (K k b))) :
@@ -636,7 +636,7 @@ theorem triLeft_limit {n : ℕ} {x : Fin n → ℝ³} {K : ℕ → Fin n → ℝ
 /-- A side of a quadrilateral of type 21 at the ridge `26` that is an edge of the
 quadrilateral (`46` and `06` on `046`, `23` and `25` on `235`): the adjacent facet has the other
 axle end and the middle strictly beneath it. -/
-theorem ridge_adj21 {x : Fin 7 → ℝ³} (T : Facets21 x) {B p q m : Fin 7}
+private theorem ridge_adj21 {x : Fin 7 → ℝ³} (T : Facets21 x) {B p q m : Fin 7}
     (h : (B = 4 ∧ p = 6 ∧ q = 2 ∧ m = 3) ∨ (B = 3 ∧ p = 2 ∧ q = 6 ∧ m = 4) ∨
       (B = 0 ∧ p = 6 ∧ q = 2 ∧ m = 5) ∨ (B = 5 ∧ p = 2 ∧ q = 6 ∧ m = 0)) :
     ∃ NG : ℝ³, ⟪NG, x p - x B⟫ = 0 ∧ ⟪NG, x q - x B⟫ < 0 ∧ ⟪NG, x m - x B⟫ < 0 := by
@@ -656,7 +656,7 @@ def R26Gen21 (x : Fin 7 → ℝ³) (NA NB : ℝ³) : Prop :=
   det3 (x 4 - x 5) (x 1 - x 5) (x 6 - x 5) ≠ 0 ∧ det3 (x 4 - x 5) (x 1 - x 5) (x 2 - x 5) ≠ 0
 
 /-- The labels of tier R at the ridge `26`. -/
-theorem ridge21_labels {v w A B mA mB : Fin 7}
+private theorem ridge21_labels {v w A B mA mB : Fin 7}
     (hvw : (v = 6 ∧ w = 2) ∨ (v = 2 ∧ w = 6)) (hA : (A = 0 ∧ mA = 5) ∨ (A = 5 ∧ mA = 0))
     (hB : (B = 3 ∧ mB = 4) ∨ (B = 4 ∧ mB = 3)) :
     v ≠ w ∧ v ∈ ({0, 2, 5, 6} : Finset (Fin 7)) ∧ w ∈ ({0, 2, 5, 6} : Finset (Fin 7)) ∧
@@ -696,7 +696,7 @@ set_option maxRecDepth 4000 in
 An edge pair with Lemma E by §22.3–22.8 (`isRupert_ePair_limit_facts`); the triangle closings by
 Lemma 22.3 on the two face circles with the two directions of double normals
 (`isRupert_ridgeTri`). -/
-theorem isRupert_ridge21_lab {x : Fin 7 → ℝ³} (T : Facets21 x) {v w A B mA mB : Fin 7}
+private theorem isRupert_ridge21_lab {x : Fin 7 → ℝ³} (T : Facets21 x) {v w A B mA mB : Fin 7}
     (hvw : (v = 6 ∧ w = 2) ∨ (v = 2 ∧ w = 6)) (hA : (A = 0 ∧ mA = 5) ∨ (A = 5 ∧ mA = 0))
     (hB : (B = 3 ∧ mB = 4) ∨ (B = 4 ∧ mB = 3))
     (K : ℕ → Fin 7 → ℝ³) (hK : ∀ m, Tendsto (fun n => K n m) atTop (𝓝 (x m)))
@@ -825,7 +825,7 @@ theorem isRupert_ridge21 {x : Fin 7 → ℝ³} (T : Facets21 x)
 def R26GenAff21 (x : Fin 7 → ℝ³) (fA fB : ℝ³ →ᵃ[ℝ] ℝ) : Prop :=
   ∀ NA NB : ℝ³, (∀ y, fA.linear y = ⟪NA, y⟫) → (∀ y, fB.linear y = ⟪NB, y⟫) → R26Gen21 x NA NB
 
-theorem edgeX21_tri (s : Finset (Fin 7)) (h1 : s ∈ edgeSet21) (h2 : s ∉ qEdgeSet21)
+private theorem edgeX21_tri (s : Finset (Fin 7)) (h1 : s ∈ edgeSet21) (h2 : s ∉ qEdgeSet21)
     (h3 : s ∉ wEdgeSet21) : s ∈ triEdgeSet21 := by
   simp only [edgeSet21, Finset.mem_insert, Finset.mem_singleton] at h1
   rcases h1 with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>

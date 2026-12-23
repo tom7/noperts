@@ -116,7 +116,7 @@ theorem robUni5_H1 {z : ZMod 5 → ℝ} (h01 : z 0 < z 1) (h12 : z 1 < z 2) (h23
     RobUni z := by robuni5
 
 /-- H2: `z1 < z0`, `z2 < z3 < z4`, `z2 < z0`. -/
-theorem robUni5_H2 {z : ZMod 5 → ℝ} (h10 : z 1 < z 0) (h23 : z 2 < z 3) (h34 : z 3 < z 4)
+private theorem robUni5_H2 {z : ZMod 5 → ℝ} (h10 : z 1 < z 0) (h23 : z 2 < z 3) (h34 : z 3 < z 4)
     (h20 : z 2 < z 0) : RobUni z := by robuni5
 
 /-- H3: `z0 < z1 < z2`, `z4 <= z0`, `z4 < z3`. -/
@@ -141,7 +141,7 @@ theorem robUni5_H8 {z : ZMod 5 → ℝ} (h10 : z 1 < z 0) (h23 : z 2 < z 3) (h04
     RobUni z := by robuni5
 
 /-- H9: `z2 < z1`, `z3 < z0`, `z3 < z4`, and `z0` above `z1` or above `z4`. -/
-theorem robUni5_H9 {z : ZMod 5 → ℝ} (h21 : z 2 < z 1) (h30 : z 3 < z 0) (h34 : z 3 < z 4)
+private theorem robUni5_H9 {z : ZMod 5 → ℝ} (h21 : z 2 < z 1) (h30 : z 3 < z 0) (h34 : z 3 < z 4)
     (h : z 1 < z 0 ∨ z 4 < z 0) : RobUni z := by
   rcases h with h | h <;> robuni5
 
@@ -186,8 +186,8 @@ variable {x : Fin 7 → ℝ³} (F : Frame20 x)
 
 def k_pat : Fin 8 → Bool := ![true, false, true, true, false, false, true, false]
 def k_c : ZMod 5 → Fin 7 := ![1, 0, 5, 4, 6]
-theorem k_cyc : S0xCycOK h20s_S k_c k_pat := by decide
-theorem k_inj : Function.Injective k_c := by decide
+private theorem k_cyc : S0xCycOK h20s_S k_c k_pat := by decide
+private theorem k_inj : Function.Injective k_c := by decide
 
 /-- K: the view `x1 - x0` (frame vector `(1,0,-1)` after the rescale) tilted by `x5 - x6`; the depths
 `z1, z0, z5, z4, z6` are robustly unimodal as soon as `z4 < z6`, which is `Phi < 0`.  Uses neither
@@ -276,7 +276,7 @@ lemma exists_normal (hA : F.S.hm*F.S.tp - F.S.hm + F.S.hp*F.S.tm = 0) :
 
 /-- **K on an `A1 = 0` frame**: if `q = (1-tp)(1-sm) a12 - gg hp km > 0` then Rupert, with no other hypothesis
 (neither `a12 = a11` nor `p <= q`).  This closes m1'. -/
-theorem isRupert_of_q_pos (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
+private theorem isRupert_of_q_pos (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
     (hA : F.S.hm*F.S.tp - F.S.hm + F.S.hp*F.S.tm = 0)
     (hq : 0 < (1 - F.S.tp)*(1 - F.S.sm)*F.a12 - F.gg*F.S.hp*F.S.km) :
     IsRupert (Finset.univ.image x) := by
@@ -360,7 +360,7 @@ def ias_C6 : S0xSeg 7 8 5 where
   pat := ![true, true, true, false, true, true, true, false]
   c := ![4, 6, 2, 5, 3]
 
-theorem ias_S45_good : ias_S45.Good h20s_S := by decide
+private theorem ias_S45_good : ias_S45.Good h20s_S := by decide
 theorem ias_S56_good : ias_S56.Good h20s_S := by decide
 theorem ias_C6_good : ias_C6.Good h20s_S := by decide
 
@@ -453,8 +453,8 @@ variable {x : Fin 7 → ℝ³} (F : Frame20 x)
 
 def c2b_pat : Fin 8 → Bool := ![false, false, false, false, true, true, true, true]
 def c2b_c : ZMod 5 → Fin 7 := ![0, 1, 4, 5, 2]
-theorem c2b_cyc : S0xCycOK h20s_S c2b_c c2b_pat := by decide
-theorem c2b_inj : Function.Injective c2b_c := by decide
+private theorem c2b_cyc : S0xCycOK h20s_S c2b_c c2b_pat := by decide
+private theorem c2b_inj : Function.Injective c2b_c := by decide
 
 /-- S45: segment view `x4 - x5`, cycle `1346`; needs `sm < km` and `a12 < a22`. -/
 theorem ia_S45 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))

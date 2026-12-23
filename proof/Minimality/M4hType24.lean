@@ -20,7 +20,7 @@ open Minimality Minimality.LexCell Minimality.H21 Minimality.H24.SAT
 
 namespace Minimality.T24.A17
 
-theorem robUniLex_five_a2 (z : ZMod 5 → ℝ × ℝ × ℝ)
+private theorem robUniLex_five_a2 (z : ZMod 5 → ℝ × ℝ × ℝ)
     (h60 : LexLt3 (z 1) (z 0)) (h10 : (z 0).1 < (z 4).1) (h61 : (z 1).1 ≤ (z 0).1)
     (hch : (z 4).1 < (z 3).1 ∨ (z 2).1 < (z 3).1 ∨ (z 2).1 < (z 1).1) :
     RobUniLex z := by
@@ -50,7 +50,7 @@ theorem robUniLex_five_a2 (z : ZMod 5 → ℝ × ℝ × ℝ)
     | exact Or.inr (Or.inr (Or.inl (Or.inl (by linarith))))
     | exact Or.inr (Or.inr (Or.inr (Or.inl (by linarith))))
 
-theorem sgn63_pure (a3 c3 a5 c5 g0 g1 g5 : ℝ) (ha3 : 0 < a3) (hg0 : g0 < 0) (hg1 : g1 < 0)
+private theorem sgn63_pure (a3 c3 a5 c5 g0 g1 g5 : ℝ) (ha3 : 0 < a3) (hg0 : g0 < 0) (hg1 : g1 < 0)
     (hg5 : g5 < 0) (e3 : g1 + a3 * (g0 - g1) + c3 * (0 - g1) = 0)
     (e5 : g5 = g1 + a5 * (g0 - g1) + c5 * (0 - g1)) :
     0 < a3 + c3 - 1 ∧ 0 < a5 * c3 - a3 * c5 + a3 - a5 := by
@@ -63,7 +63,7 @@ theorem sgn63_pure (a3 c3 a5 c5 g0 g1 g5 : ℝ) (ha3 : 0 < a3) (hg0 : g0 < 0) (h
   · by_contra h; push Not at h
     nlinarith [mul_nonneg_of_nonpos_of_nonpos hg1.le h, mul_neg_of_pos_of_neg ha3 hg5]
 
-theorem sgn50_pure (a3 c3 a5 c5 g6 g1 g3 : ℝ) (hc5 : 0 < c5) (hg6 : g6 < 0) (hg1 : g1 < 0)
+private theorem sgn50_pure (a3 c3 a5 c5 g6 g1 g3 : ℝ) (hc5 : 0 < c5) (hg6 : g6 < 0) (hg1 : g1 < 0)
     (hg3 : g3 < 0) (e5 : g1 + a5 * (0 - g1) + c5 * (g6 - g1) = 0)
     (e3 : g3 = g1 + a3 * (0 - g1) + c3 * (g6 - g1)) :
     0 < a5 + c5 - 1 ∧ 0 < a5 * c3 - a3 * c5 + c5 - c3 := by
@@ -76,7 +76,7 @@ theorem sgn50_pure (a3 c3 a5 c5 g6 g1 g3 : ℝ) (hc5 : 0 < c5) (hg6 : g6 < 0) (h
   · by_contra h; push Not at h
     nlinarith [mul_nonneg_of_nonpos_of_nonpos hg1.le h, mul_neg_of_pos_of_neg hc5 hg3]
 
-theorem chord_a2_pure (a3 b3 c3 a5 b5 c5 gab gbc B : ℝ)
+private theorem chord_a2_pure (a3 b3 c3 a5 b5 c5 gab gbc B : ℝ)
     (S1 : 0 < a5 + c5 - 1) (S2 : 0 < a5 * c3 - a3 * c5 + a3 - a5) (S3 : 0 < a3 + c3 - 1)
     (S4 : 0 < a5 * c3 - a3 * c5 + c5 - c3)
     (hpb : 0 < (a3 + c3 - 1) * b5 - (a5 + c5 - 1) * b3) (hB : 0 < B) (hgb : gbc < gab) :
@@ -97,7 +97,7 @@ theorem chord_a2_pure (a3 b3 c3 a5 b5 c5 gab gbc B : ℝ)
   · nlinarith [mul_nonneg S2.le (sub_nonneg.mpr h), mul_nonneg S4.le (sub_nonneg.mpr k6),
       mul_nonneg S3.le (sub_nonneg.mpr k3)]
 
-theorem g63_pure (a3 b3 c3 a5 b5 c5 p7 p8 u8 q70 q80 q75 q85 : ℝ) (ha3 : 0 < a3) (hp7 : p7 < 0)
+private theorem g63_pure (a3 b3 c3 a5 b5 c5 p7 p8 u8 q70 q80 q75 q85 : ℝ) (ha3 : 0 < a3) (hp7 : p7 < 0)
     (hβ : u8 < p8) (hq70 : q70 < 0) (hq80 : q80 < 0) (hq75 : q75 < 0) (hq85 : q85 < 0)
     (hp8 : p8 < 0)
     (e73 : 0 = p7 + a3 * (q70 - p7) + b3 * (0 - p7) + c3 * (0 - p7))
@@ -115,7 +115,7 @@ theorem g63_pure (a3 b3 c3 a5 b5 c5 p7 p8 u8 q70 q80 q75 q85 : ℝ) (ha3 : 0 < a
   · linear_combination (u8 - p8) * e73 + p7 * e83
   · linear_combination (p8 - u8) * e75 + (-p7) * e85
 
-theorem g50_pure (a3 b3 c3 a5 b5 c5 p2 p3 u3 q26 q36 q23 : ℝ) (hc5 : 0 < c5) (hp2 : p2 < 0)
+private theorem g50_pure (a3 b3 c3 a5 b5 c5 p2 p3 u3 q26 q36 q23 : ℝ) (hc5 : 0 < c5) (hp2 : p2 < 0)
     (hβ : u3 < p3) (hp3 : p3 < 0) (hq26 : q26 < 0) (hq36 : q36 < 0) (hq23 : q23 < 0)
     (e25 : 0 = p2 + a5 * (0 - p2) + b5 * (0 - p2) + c5 * (q26 - p2))
     (e35 : 0 = p3 + a5 * (0 - p3) + b5 * (u3 - p3) + c5 * (q36 - p3))
@@ -132,7 +132,7 @@ theorem g50_pure (a3 b3 c3 a5 b5 c5 p2 p3 u3 q26 q36 q23 : ℝ) (hc5 : 0 < c5) (
   · linear_combination (u3 - p3) * e25 + p2 * e35
   · linear_combination (p3 - u3) * e23 + (-p2) * e33
 
-theorem pb_pure (a3 b3 c3 a5 b5 c5 p3 u3 q36 : ℝ) (hβ : u3 < p3) (hq36 : q36 < 0)
+private theorem pb_pure (a3 b3 c3 a5 b5 c5 p3 u3 q36 : ℝ) (hβ : u3 < p3) (hq36 : q36 < 0)
     (S4 : 0 < a5 * c3 - a3 * c5 + c5 - c3)
     (e35 : 0 = p3 + a5 * (0 - p3) + b5 * (u3 - p3) + c5 * (q36 - p3))
     (e33 : 0 = p3 + a3 * (0 - p3) + b3 * (u3 - p3) + c3 * (q36 - p3)) :

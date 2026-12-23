@@ -68,11 +68,11 @@ def nEnt3 (a b c : Nat) : S3 :=
     (if a < c then negS (nlOf b a c) else if b < c then nlOf b c a else negS (nlOf c b a))
 
 /-- All 56 sorted triples of facets are in the normal table. -/
-theorem nl_keys : ∀ a < 8, ∀ b < 8, ∀ c < 8, a < b → b < c → hasKey3 nlRoutes a b c = true := by
+private theorem nl_keys : ∀ a < 8, ∀ b < 8, ∀ c < 8, a < b → b < c → hasKey3 nlRoutes a b c = true := by
   decide +kernel
 
 /-- `nEnt3` tells the truth about `det3` of three normals. -/
-theorem nEnt3_sound {g : Geo} (hG : GeoOK g) {a b c : Nat} (ha : a < 8) (hb : b < 8) (hc : c < 8) :
+private theorem nEnt3_sound {g : Geo} (hG : GeoOK g) {a b c : Nat} (ha : a < 8) (hb : b < 8) (hc : c < 8) :
     Sg3 (rho g) (nEnt3 a b c) (det3 (g.N a) (g.N b) (g.N c)) := by
   have sw23 : ∀ u v w : ℝ³, det3 u v w = -det3 u w v := fun u v w => by simp only [det3_expand]; ring
   have sw12 : ∀ u v w : ℝ³, det3 u v w = -det3 v u w := fun u v w => by simp only [det3_expand]; ring
@@ -109,7 +109,7 @@ theorem nEnt3_sound {g : Geo} (hG : GeoOK g) {a b c : Nat} (ha : a < 8) (hb : b 
           exact (E.nl c b a (nl_keys c hc b hb a ha (by omega) p1')).neg
 
 /-- The inner product with a cross product is a determinant. -/
-theorem inner_cross_det3' (a b c : ℝ³) : ⟪c, cross a b⟫ = det3 a b c := by
+private theorem inner_cross_det3' (a b c : ℝ³) : ⟪c, cross a b⟫ = det3 a b c := by
   simp only [det3_expand, inn3, cross_apply_zero, cross_apply_one, cross_apply_two]; ring
 
 /-- The facing of facet `t` at view `e` (an edge difference, or a line view). -/

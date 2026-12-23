@@ -30,7 +30,7 @@ open Minimality Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT Minimality.
 
 /-! ### (1) The identity OB1-6-1 and `z6 ≤ z1` -/
 
-theorem ob1_6_1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hc3 : oblX6 x 3 = 1) :
+private theorem ob1_6_1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hc3 : oblX6 x 3 = 1) :
     ⟪x 1, x 3 - x 6⟫ - ⟪x 6, x 3 - x 6⟫ =
       -(oblX0 x 3 * ⟪x 6 - x 1, x 0 - x 1⟫) - oblX2 x 3 * ⟪x 6 - x 1, x 2 - x 1⟫ := by
   have T := type24OfFac F
@@ -56,11 +56,11 @@ theorem h16_of_ob1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hO : Minimali
 
 /-! ### (2) Scalar cone lemmas (pencil normal form, depths scaled by `a3`) -/
 
-theorem cone1 (a3 o W k : ℝ) (ho : 0 < o) (hW : 0 < W)
+private theorem cone1 (a3 o W k : ℝ) (ho : 0 < o) (hW : 0 < W)
     (h21 : 0 ≤ a3 * k) (h01 : W + a3 * (1 + o) * k ≤ a3 * k) : False := by
   nlinarith [mul_nonneg ho.le h21]
 
-theorem cone3 (a3 o a4 c4 h4 W D k : ℝ) (ha3 : 0 < a3) (ho : 0 < o) (ha4 : 0 < a4)
+private theorem cone3 (a3 o a4 c4 h4 W D k : ℝ) (ha3 : 0 < a3) (ho : 0 < o) (ha4 : 0 < a4)
     (hh4 : 0 < h4) (hh : 0 < (c4 - 1) * (o + 1) + h4) (hW : 0 < W)
     (h26 : 0 ≤ a3 * D) (h46 : a4 * W + a3 * c4 * D + a3 * h4 * k ≤ a3 * D)
     (h61 : a3 * D ≤ a3 * k) : False := by
@@ -73,7 +73,7 @@ theorem cone3 (a3 o a4 c4 h4 W D k : ℝ) (ha3 : 0 < a3) (ho : 0 < o) (ha4 : 0 <
   · nlinarith [mul_pos ha4 hW, mul_nonneg ha3.le (mul_nonneg hh4.le (le_trans hD hDk)),
       mul_nonneg ha3.le (mul_nonneg (sub_pos.2 hc).le hD)]
 
-theorem cone2 (a3 o a4 c4 h4 W D k : ℝ) (ha3 : 0 < a3) (ho : 0 < o)
+private theorem cone2 (a3 o a4 c4 h4 W D k : ℝ) (ha3 : 0 < a3) (ho : 0 < o)
     (hc4 : 0 < c4) (hh4 : 0 < h4) (hh : 0 < (c4 - 1) * (o + 1) + h4)
     (hsB : 0 < (o + 1) * (a3 * c4 - a4) + h4) (hW : 0 < W)
     (h02 : W + a3 * (1 + o) * k ≤ 0) (h32 : a3 * (D + W) ≤ 0)
@@ -102,7 +102,7 @@ theorem cone2 (a3 o a4 c4 h4 W D k : ℝ) (ha3 : 0 < a3) (ho : 0 < o)
         mul_nonneg (mul_nonneg ha3.le hc4.le) (neg_nonneg.2 h32),
         mul_nonneg (sub_pos.2 hn4).le (neg_nonneg.2 h02), mul_pos (by linarith : (0:ℝ) < o + 1) (sub_pos.2 h04)]
 
-theorem cone4 (a3 o a4 c4 h4 W D k : ℝ) (ha3 : 0 < a3) (ho : 0 < o)
+private theorem cone4 (a3 o a4 c4 h4 W D k : ℝ) (ha3 : 0 < a3) (ho : 0 < o)
     (hc4 : 0 < c4) (hh : 0 < (c4 - 1) * (o + 1) + h4)
     (hsB : 0 ≤ (o + 1) * (a3 * c4 - a4) + h4) (hW : 0 < W)
     (h01 : W + a3 * (1 + o) * k ≤ a3 * k) (h30 : a3 * (D + W) ≤ W + a3 * (1 + o) * k)
@@ -113,7 +113,7 @@ theorem cone4 (a3 o a4 c4 h4 W D k : ℝ) (ha3 : 0 < a3) (ho : 0 < o)
     mul_nonneg ho.le (sub_nonneg.2 h04)]
 
 /-- **The four weak cones are empty** at `w = x3 - x6` on `{CbarIn, c3 = 1, z6 ≤ z1}`. -/
-theorem no_cones {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
+private theorem no_cones {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
     (hc3 : oblX6 x 3 = 1) :
     ¬ ((⟪x 0, x 3 - x 6⟫ ≤ ⟪x 1, x 3 - x 6⟫ ∧ ⟪x 2, x 3 - x 6⟫ ≤ ⟪x 1, x 3 - x 6⟫) ∨
        (⟪x 0, x 3 - x 6⟫ ≤ ⟪x 2, x 3 - x 6⟫ ∧ ⟪x 0, x 3 - x 6⟫ < ⟪x 4, x 3 - x 6⟫ ∧
@@ -273,7 +273,7 @@ def vec6 (a b c d e f : Fin 6) : Fin 6 → Fin 6 := fun i =>
 def allW6 (f : Fin 6 → Bool) : Bool :=
   f 0 && f 1 && f 2 && f 3 && f 4 && f 5
 
-theorem allW6_eq_true {f : Fin 6 → Bool} (h : allW6 f = true) (i : Fin 6) : f i = true := by
+private theorem allW6_eq_true {f : Fin 6 → Bool} (h : allW6 f = true) (i : Fin 6) : f i = true := by
   dsimp only [allW6] at h
   simp only [Bool.and_eq_true] at h
   fin_cases i <;> tauto
@@ -284,22 +284,22 @@ def for1 (r0 r1 : Fin 6) : Bool :=
 def forlo (r0 : Fin 6) : Bool := for1 r0 0 && for1 r0 1 && for1 r0 2
 def forhi (r0 : Fin 6) : Bool := for1 r0 3 && for1 r0 4 && for1 r0 5
 
-theorem forlo0 : forlo 0 = true := by decide +kernel
-theorem forlo1 : forlo 1 = true := by decide +kernel
-theorem forlo2 : forlo 2 = true := by decide +kernel
-theorem forlo3 : forlo 3 = true := by decide +kernel
-theorem forlo4 : forlo 4 = true := by decide +kernel
-theorem forlo5 : forlo 5 = true := by decide +kernel
-theorem forhi0 : forhi 0 = true := by decide +kernel
-theorem forhi1 : forhi 1 = true := by decide +kernel
-theorem forhi2 : forhi 2 = true := by decide +kernel
-theorem forhi3 : forhi 3 = true := by decide +kernel
-theorem forhi4 : forhi 4 = true := by decide +kernel
-theorem forhi5 : forhi 5 = true := by decide +kernel
+private theorem forlo0 : forlo 0 = true := by decide +kernel
+private theorem forlo1 : forlo 1 = true := by decide +kernel
+private theorem forlo2 : forlo 2 = true := by decide +kernel
+private theorem forlo3 : forlo 3 = true := by decide +kernel
+private theorem forlo4 : forlo 4 = true := by decide +kernel
+private theorem forlo5 : forlo 5 = true := by decide +kernel
+private theorem forhi0 : forhi 0 = true := by decide +kernel
+private theorem forhi1 : forhi 1 = true := by decide +kernel
+private theorem forhi2 : forhi 2 = true := by decide +kernel
+private theorem forhi3 : forhi 3 = true := by decide +kernel
+private theorem forhi4 : forhi 4 = true := by decide +kernel
+private theorem forhi5 : forhi 5 = true := by decide +kernel
 
 attribute [irreducible] for1
 
-theorem for1_eq_true (r0 r1 : Fin 6) : for1 r0 r1 = true := by
+private theorem for1_eq_true (r0 r1 : Fin 6) : for1 r0 r1 = true := by
   have hlo : forlo r0 = true := by
     fin_cases r0
     · exact forlo0
@@ -327,7 +327,7 @@ theorem for1_eq_true (r0 r1 : Fin 6) : for1 r0 r1 = true := by
   · exact h4
   · exact h5
 
-theorem row12_eq_true (r : Fin 6 → Fin 6) : row12 r = true := by
+private theorem row12_eq_true (r : Fin 6 → Fin 6) : row12 r = true := by
   have h := for1_eq_true (r 0) (r 1)
   unfold for1 at h
   have h' := allW6_eq_true (allW6_eq_true (allW6_eq_true (allW6_eq_true h (r 2)) (r 3)) (r 4)) (r 5)
@@ -335,14 +335,14 @@ theorem row12_eq_true (r : Fin 6 → Fin 6) : row12 r = true := by
     funext i; fin_cases i <;> rfl
   rwa [hv] at h'
 
-theorem cells1_of (r : Fin 6 → Fin 6) (h : pre1 r) : cells1 r = true := by
+private theorem cells1_of (r : Fin 6 → Fin 6) (h : pre1 r) : cells1 r = true := by
   have := row12_eq_true r
   unfold row12 at this
   rw [decide_eq_true h, Bool.and_eq_true] at this
   simpa using this.1
 
 /-- Ranks of six reals: `r i < r j ↔ z i < z j` (ties give equal ranks). -/
-theorem rank_exists (z : Fin 6 → ℝ) :
+private theorem rank_exists (z : Fin 6 → ℝ) :
     ∃ r : Fin 6 → Fin 6, ∀ i j, (r i).1 < (r j).1 ↔ z i < z j := by
   classical
   refine ⟨fun i => ⟨(univ.filter fun j => z j < z i).card, ?_⟩, fun i j => ?_⟩
@@ -376,17 +376,17 @@ def cw_02364 : ZMod 5 → Fin 7 := ![0, 2, 3, 6, 4]
 def cw_01234 : ZMod 5 → Fin 7 := ![0, 1, 2, 3, 4]
 def cw_012634 : ZMod 6 → Fin 7 := ![0, 1, 2, 6, 3, 4]
 
-theorem cw_0264_inj : Function.Injective cw_0264 := by decide
-theorem cw_02364_inj : Function.Injective cw_02364 := by decide
-theorem cw_01234_inj : Function.Injective cw_01234 := by decide
-theorem cw_012634_inj : Function.Injective cw_012634 := by decide
+private theorem cw_0264_inj : Function.Injective cw_0264 := by decide
+private theorem cw_02364_inj : Function.Injective cw_02364 := by decide
+private theorem cw_01234_inj : Function.Injective cw_01234 := by decide
+private theorem cw_012634_inj : Function.Injective cw_012634 := by decide
 
-theorem cycw_0264 : S0xCycUD s0x_S24 cw_0264 {2, 3, 6, 7, 8} {0, 1, 4, 5} := by decide
-theorem cycw_02364 : S0xCycUD s0x_S24 cw_02364 {2, 3, 6, 8} {0, 1, 4, 5, 7} := by decide
-theorem cycw_01234 : S0xCycUD s0x_S24 cw_01234 {0, 2, 3, 6} {1, 4, 5, 7, 8} := by decide
-theorem cycw_012634 : S0xCycUD s0x_S24 cw_012634 {0, 2, 3, 6, 7} {1, 4, 5, 8} := by decide
+private theorem cycw_0264 : S0xCycUD s0x_S24 cw_0264 {2, 3, 6, 7, 8} {0, 1, 4, 5} := by decide
+private theorem cycw_02364 : S0xCycUD s0x_S24 cw_02364 {2, 3, 6, 8} {0, 1, 4, 5, 7} := by decide
+private theorem cycw_01234 : S0xCycUD s0x_S24 cw_01234 {0, 2, 3, 6} {1, 4, 5, 7, 8} := by decide
+private theorem cycw_012634 : S0xCycUD s0x_S24 cw_012634 {0, 2, 3, 6, 7} {1, 4, 5, 8} := by decide
 
-theorem tiltW_0264_signs {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
+private theorem tiltW_0264_signs {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     let d1 : ℝ³ := (-F.f 0 (x 6)) • (-(x 4 - x 6)) +
       (|F.f 0 (x 4) - F.f 0 (x 6)| + 1) • (-(x 2 - x 6))
     ⟪F.N 0, d1⟫ < 0 ∧ 0 < ⟪F.N 7, d1⟫ ∧ 0 < ⟪F.N 8, d1⟫ := by
@@ -413,7 +413,7 @@ theorem tiltW_0264_signs {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
       mul_zero, zero_add]
     exact mul_pos (by positivity) (neg_pos.mpr (F.neg 8 2 (by decide)))
 
-theorem closeW_k4 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+private theorem closeW_k4 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     {c : ZMod 4 → Fin 7} {U Dn : Finset (Fin 9)}
     (hc : Function.Injective c) (hcyc : S0xCycUD s0x_S24 c U Dn)
     (w d1 d2 : ℝ³)
@@ -425,7 +425,7 @@ theorem closeW_k4 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   Minimality.GenQuad.lexAny_of_clauses F (k := 4) (by norm_num) hc hcyc w d1 d2
     hU hD (Minimality.GenQuad.clauses_four (p := fun i => x (c i)) hA hB)
 
-theorem closeW_k5 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+private theorem closeW_k5 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     {c : ZMod 5 → Fin 7} {U Dn : Finset (Fin 9)}
     (hc : Function.Injective c) (hcyc : S0xCycUD s0x_S24 c U Dn)
     (w d1 d2 : ℝ³)
@@ -446,7 +446,7 @@ theorem closeW_k5 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     hU hD (Minimality.GenQuad.clauses_five (p := fun i => x (c i))
       hA0123 hB0123 hA0124 hB0124 hA0134 hB0134 hA0234 hB0234 hA1234 hB1234)
 
-theorem closeW_k6 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+private theorem closeW_k6 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     {c : ZMod 6 → Fin 7} {U Dn : Finset (Fin 9)}
     (hc : Function.Injective c) (hcyc : S0xCycUD s0x_S24 c U Dn)
     (w d1 d2 : ℝ³)
@@ -489,7 +489,7 @@ theorem closeW_k6 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
       hA0234 hB0234 hA0235 hB0235 hA0245 hB0245 hA0345 hB0345 hA1234 hB1234 hA1235 hB1235
       hA1245 hB1245 hA1345 hB1345 hA2345 hB2345)
 
-theorem lexClause_of_cl {x : Fin 7 → ℝ³} {w d1 d2 : ℝ³} (t : Bool) (r : Fin 6 → Fin 6)
+private theorem lexClause_of_cl {x : Fin 7 → ℝ³} {w d1 d2 : ℝ³} (t : Bool) (r : Fin 6 → Fin 6)
     (hK : ∀ i j : Fin 6, ltK t r i j = true →
       LexLt3 (⟪x (vW6 i), w⟫, ⟪x (vW6 i), d1⟫, ⟪x (vW6 i), d2⟫)
         (⟪x (vW6 j), w⟫, ⟪x (vW6 j), d1⟫, ⟪x (vW6 j), d2⟫))

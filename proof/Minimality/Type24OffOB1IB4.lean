@@ -53,7 +53,7 @@ noncomputable def zB4 (x : Fin 7 → ℝ³) (v : Fin 7) : ℝ × ℝ × ℝ :=
   (⟪x v, x 3 - x 4⟫, ⟪x v, x 6 - x 4⟫, ⟪x v, x 2 - x 6⟫)
 
 /-- `c3 = s c4 + t c5` (the `012` coordinate `oblX6` along the quad decomposition; `0 ∈ 012`). -/
-theorem ib4_c3 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
+private theorem ib4_c3 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     oblX6 x 3 = s * oblX6 x 4 + t * oblX6 x 5 := by
   have ev : ∀ v : Fin 7, F.f 0 (x v) = oblX6 x v * F.f 0 (x 6) := by
     intro v
@@ -71,7 +71,7 @@ theorem ib4_c3 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4
 
 /-- **No double wall on the B2 branch**: `b1 = a4 c3 - a3 c4 < 0` with `a3 = a4 = a5 = 1` reads `c3 < c4`, but
 `c3 = s c4 + t c5 > c4` for `s > 1`, `t > 0` (`c4, c5 > 0`). -/
-theorem ib4_not_dw (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
+private theorem ib4_not_dw (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hs : 1 < s) (ht : 0 < t) (hb1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0) :
     ¬ (oblX0 x 4 = 1 ∧ oblX0 x 5 = 1) := by
   rintro ⟨hw4, hw5⟩
@@ -157,14 +157,14 @@ theorem lexAny_of_b2cF (F : S0xFac 9 s0x_S24 x) (hB : T234BrJ F) (h4 : 1 ≤ obl
     linarith
 
 /-- The angle `2 6 4` on the tie `h2 = h6`: `⟪x2 - x6, x4 - x6⟫ = |x2 - x6|² - t234C`. -/
-theorem b2c_angle6 (h26 : ⟪x 2, x 3 - x 4⟫ = ⟪x 6, x 3 - x 4⟫) :
+private theorem b2c_angle6 (h26 : ⟪x 2, x 3 - x 4⟫ = ⟪x 6, x 3 - x 4⟫) :
     ⟪x 2 - x 6, x 4 - x 6⟫ = ⟪x 2 - x 6, x 2 - x 6⟫ - t234C x := by
   have e1 : ⟪x 2 - x 6, x 3 - x 4⟫ = 0 := by rw [inner_sub_left, h26, sub_self]
   have e2 : x 4 - x 6 = (x 2 - x 6) - (x 2 - x 3) - (x 3 - x 4) := by abel
   rw [e2, inner_sub_right, inner_sub_right, e1, t234C, real_inner_comm (x 2 - x 3)]; ring
 
 /-- **`B2CF` closes `t234C < |x 2 - x 6|²` on the branch** (clause (ii) and (i)(c) included). -/
-theorem lexAny_of_b2cC (F : S0xFac 9 s0x_S24 x) (hB : T234BrJ F) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
+private theorem lexAny_of_b2cC (F : S0xFac 9 s0x_S24 x) (hB : T234BrJ F) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
     (hC : t234C x < ⟪x 2 - x 6, x 2 - x 6⟫) : Gen.LexAny F := by
   have h26 : ⟪x 2, x 3 - x 4⟫ = ⟪x 6, x 3 - x 4⟫ := by
     obtain ⟨⟨-, -, -, -, -, -, h25, -⟩, h56, -⟩ := hB; exact h25.trans h56
@@ -172,7 +172,7 @@ theorem lexAny_of_b2cC (F : S0xFac 9 s0x_S24 x) (hB : T234BrJ F) (h4 : 1 ≤ obl
 
 /-- **The cone corner (i)(a) has a right angle at `4`**: on `T234BrJ` with `h4 = h5` the points `2 4 5 6` lie in
 the tie plane, `X6 = |x4 - x3|² ⟪x6 - x4, x2 - x4⟫`, so `X6 = 0` makes the angle `2 6 4` acute. -/
-theorem b2c_ia_angle (F : S0xFac 9 s0x_S24 x) (hB : T234BrJ F) (h45 : ⟪x 4, x 3 - x 4⟫ = ⟪x 5, x 3 - x 4⟫)
+private theorem b2c_ia_angle (F : S0xFac 9 s0x_S24 x) (hB : T234BrJ F) (h45 : ⟪x 4, x 3 - x 4⟫ = ⟪x 5, x 3 - x 4⟫)
     (hX : t234X6 x = 0) : 0 < ⟪x 2 - x 6, x 4 - x 6⟫ := by
   obtain ⟨⟨-, -, -, -, -, -, h25, -⟩, h56, -⟩ := hB
   have hee := b2c_ee_pos F
@@ -197,7 +197,7 @@ theorem b2c_ia_angle (F : S0xFac 9 s0x_S24 x) (hB : T234BrJ F) (h45 : ⟪x 4, x 
 
 /-- **`B2CLet4` lies in the lex cells** in the frame region: clause (i)(a) by `b2c_ia_angle`, (i)(c) by
 `t234C = 0 < |x 2 - x 6|²`. -/
-theorem b2cLet4_lex (F : S0xFac 9 s0x_S24 x) (hB : T234BrL F) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
+private theorem b2cLet4_lex (F : S0xFac 9 s0x_S24 x) (hB : T234BrL F) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
     (h : B2CLet4 F) : Gen.LexAny F := by
   obtain ⟨-, -, ⟨hX, h45, -, -⟩ | ⟨hC, -, -⟩⟩ := h
   · exact lexAny_of_b2cF F hB.1 h4 h5 (Or.inl (b2c_ia_angle F hB.1 h45 hX))
@@ -210,7 +210,7 @@ level 2. -/
 def B2CJRes {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   T234BrJ F → ⟪x 2 - x 6, x 4 - x 6⟫ ≤ 0 ∧ 0 ≤ ⟪x 2 - x 5, x 6 - x 4⟫
 
-theorem b2cJRes_of (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (hL : ¬ Gen.LexAny F) :
+private theorem b2cJRes_of (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (hL : ¬ Gen.LexAny F) :
     B2CJRes F := fun hB =>
   ⟨not_lt.1 fun h => hL (lexAny_of_b2cF F hB h4 h5 (Or.inl h)),
     not_lt.1 fun h => hL (lexAny_of_b2cF F hB h4 h5 (Or.inr h))⟩

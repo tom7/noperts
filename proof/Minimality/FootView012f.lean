@@ -710,7 +710,7 @@ private theorem inj_c026'' : Function.Injective c026'' := by decide
 private theorem cyc_m31'' : S0xCycUD s0x_S24 c026'' {2, 3, 4, 6, 7, 8} {0, 1, 5} := by decide
 
 /-- Proof of `m31` (`0-2-6` triangle via `LCRows F 0 0 2 1` with `N = 2`). -/
-public theorem m31TriRupert_proof {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+theorem m31TriRupert_proof {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hO : Minimality.H24K.SAT.OB1 x)
     (h3 : 0 < ⟪F.N 3, V012 x⟫) (h4 : 0 < ⟪F.N 4, V012 x⟫)
     (h6 : 0 < ⟪F.N 6, V012 x⟫) (h7 : 0 < ⟪F.N 7, V012 x⟫)

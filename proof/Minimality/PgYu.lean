@@ -112,7 +112,7 @@ theorem r2_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : A42ge.PgCtx x F s t) : 
 
 /-! ## independence of the normals of facets 3 and 6 -/
 
-theorem li36 (F : S0xFac 9 s0x_S24 x) : LinearIndependent ℝ ![F.N 3, F.N 6] := by
+private theorem li36 (F : S0xFac 9 s0x_S24 x) : LinearIndependent ℝ ![F.N 3, F.N 6] := by
   rw [LinearIndependent.pair_iff]
   intro s t h
   have h1 := congrArg (fun v => ⟪v, x 4 - x 3⟫) h
@@ -138,8 +138,8 @@ theorem li36 (F : S0xFac 9 s0x_S24 x) : LinearIndependent ℝ ![F.N 3, F.N 6] :=
 /-! ## the rim 2643 -/
 
 def r2643 : ZMod 4 → Fin 7 := ![2, 6, 4, 3]
-theorem r2643_inj : Function.Injective r2643 := by decide
-theorem r2643_cyc : S0xCycUD s0x_S24 r2643 {7, 8} {0, 1, 2, 3, 4, 5, 6} := by decide +kernel
+private theorem r2643_inj : Function.Injective r2643 := by decide
+private theorem r2643_cyc : S0xCycUD s0x_S24 r2643 {7, 8} {0, 1, 2, 3, 4, 5, 6} := by decide +kernel
 example : pairsRU 4 [(0, 3), (1, 2)] = true := by decide
 example : pairsRU 4 [(0, 3), (1, 0)] = true := by decide
 

@@ -33,7 +33,7 @@ theorem cham_omega35 (hC : CbarIn x) : 1 < omega3 x * omega5 x := by
   have := hΔ; unfold Delta24 at this; linarith [this]
 
 /-- Real algebra of the chamber shape (a v, b v, c v = oblX0/2/6 x v). -/
-theorem cham_a3_le_alg {a3 b3 c3 o3 o4 : ℝ} (hb : 0 < b3) (h34 : 1 < o3 * o4) (ho3 : 0 < o3)
+private theorem cham_a3_le_alg {a3 b3 c3 o3 o4 : ℝ} (hb : 0 < b3) (h34 : 1 < o3 * o4) (ho3 : 0 < o3)
     (e3 : b3 + c3 - o3 * a3 = 1) (l : a3 + c3 - o4 * b3 < 1) : a3 < o4 * b3 := by
   have : 0 < (1 + o3) * (o4 * b3 - a3) := by
     have : (1 + o3) * (o4 * b3 - a3) = (1 + o4 * b3 - a3 - c3) + b3 * (o3 * o4 - 1) := by

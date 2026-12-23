@@ -48,7 +48,7 @@ theorem exists_dep (P : Fin p → Fin n) (hP : Function.Injective (fun i => x (P
   · obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp he
     exact ⟨i, by simp [hi, hfe]⟩
 
-theorem facet_sum (F : S0xFac m S x) (P : Fin p → Fin n) (mu : Fin p → ℝ)
+private theorem facet_sum (F : S0xFac m S x) (P : Fin p → Fin n) (mu : Fin p → ℝ)
     (hsum : ∑ i, mu i = 0) (hdep : ∑ i, mu i • x (P i) = 0) (t : Fin m) :
     ∑ l, mu l * F.f t (x (P l)) = 0 := by
   have hf : ∀ y, F.f t y = F.f t 0 + ⟪F.N t, y⟫ := by

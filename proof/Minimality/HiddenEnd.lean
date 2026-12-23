@@ -47,11 +47,11 @@ def LexPos2 (B C : ℝ) : Prop := 0 < B ∨ (B = 0 ∧ 0 < C)
 /-- `(A, B, C)` is lexicographically positive: `A + s B + s² C > 0` for small `s > 0`. -/
 def LexPos3 (A B C : ℝ) : Prop := 0 < A ∨ (A = 0 ∧ LexPos2 B C)
 
-theorem ev_pos_of_cont {g : ℝ → ℝ} (hg : Continuous g) (h : 0 < g 0) :
+private theorem ev_pos_of_cont {g : ℝ → ℝ} (hg : Continuous g) (h : 0 < g 0) :
     ∀ᶠ s in 𝓝[>] (0:ℝ), 0 < g s :=
   Filter.Eventually.filter_mono nhdsWithin_le_nhds ((hg.tendsto 0).eventually (lt_mem_nhds h))
 
-theorem LexPos3.eventually {A B C : ℝ} (h : LexPos3 A B C) :
+private theorem LexPos3.eventually {A B C : ℝ} (h : LexPos3 A B C) :
     ∀ᶠ s in 𝓝[>] (0:ℝ), 0 < A + s * B + s ^ 2 * C := by
   rcases h with h | ⟨rfl, h | ⟨rfl, h⟩⟩
   · exact ev_pos_of_cont (g := fun s => A + s * B + s ^ 2 * C) (by fun_prop) (by simpa using h)
@@ -64,7 +64,7 @@ theorem LexPos3.eventually {A B C : ℝ} (h : LexPos3 A B C) :
     rw [this]; exact mul_pos (pow_pos hs0 2) h
 
 /-- `(0, β E, δ E)` with `E > 0` and `(β, δ)` lexicographically positive. -/
-theorem lexPos3_zero_mul {A B C β δ E : ℝ} (hE : 0 < E) (h : LexPos2 β δ) (hA : A = 0)
+private theorem lexPos3_zero_mul {A B C β δ E : ℝ} (hE : 0 < E) (h : LexPos2 β δ) (hA : A = 0)
     (hB : B = β * E) (hC : C = δ * E) : LexPos3 A B C := by
   refine Or.inr ⟨hA, ?_⟩
   rcases h with h | ⟨h0, h⟩
@@ -76,14 +76,14 @@ theorem lexPos3_zero_mul {A B C β δ E : ℝ} (hE : 0 < E) (h : LexPos2 β δ) 
 /-- The view `u₀ + s v₁ + s² v₂`. -/
 noncomputable def tiltView (u v₁ v₂ : ℝ³) (s : ℝ) : ℝ³ := u + s • v₁ + s ^ 2 • v₂
 
-theorem det3_tiltView (a b u v₁ v₂ : ℝ³) (s : ℝ) :
+private theorem det3_tiltView (a b u v₁ v₂ : ℝ³) (s : ℝ) :
     det3 a b (tiltView u v₁ v₂ s) = det3 a b u + s * det3 a b v₁ + s ^ 2 * det3 a b v₂ := by
   simp only [tiltView, det3, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]; ring
 
 /-- The determinant `det3 a b ·` is lexicographically positive along the views. -/
 def LexDet (a b u v₁ v₂ : ℝ³) : Prop := LexPos3 (det3 a b u) (det3 a b v₁) (det3 a b v₂)
 
-theorem LexDet.eventually {a b u v₁ v₂ : ℝ³} (h : LexDet a b u v₁ v₂) :
+private theorem LexDet.eventually {a b u v₁ v₂ : ℝ³} (h : LexDet a b u v₁ v₂) :
     ∀ᶠ s in 𝓝[>] (0:ℝ), 0 < det3 a b (tiltView u v₁ v₂ s) := by
   filter_upwards [LexPos3.eventually h] with s hs
   rw [det3_tiltView]; exact hs
@@ -96,7 +96,7 @@ def LexTiltCert (V : Finset ℝ³) (u v₁ v₂ ω τ x : ℝ³) : Prop :=
   (∃ a ∈ V, ∃ b ∈ V, ∃ c ∈ V, LexDet (b - a) (c - a) u v₁ v₂ ∧ LexDet (b - a) (x - a) u v₁ v₂ ∧
       LexDet (c - b) (x - b) u v₁ v₂ ∧ LexDet (a - c) (x - c) u v₁ v₂)
 
-theorem LexTiltCert.eventually {V : Finset ℝ³} {u v₁ v₂ ω τ x : ℝ³}
+private theorem LexTiltCert.eventually {V : Finset ℝ³} {u v₁ v₂ ω τ x : ℝ³}
     (h : LexTiltCert V u v₁ v₂ ω τ x) :
     ∀ᶠ s in 𝓝[>] (0:ℝ), TiltCert V (tiltView u v₁ v₂ s) ω τ x := by
   rcases h with ⟨y₀, h₀, y₁, h₁, d1, d2, d3⟩ | ⟨a, ha, b, hb, c, hc, d1, d2, d3, d4⟩
@@ -112,7 +112,7 @@ theorem TiltCert.ne_zero {V : Finset ℝ³} {w ω τ x : ℝ³} (h : TiltCert V 
 
 /-- **Lexicographic tilt lemma.**  A lexicographic `TiltCert` at every point, for one motion, gives
 free views `u₀ + s v₁ + s² v₂` for all small `s > 0`. -/
-theorem freeAt_of_lexTilt {ι : Type*} [Finite ι] (x : ι → ℝ³) (V : Finset ℝ³)
+private theorem freeAt_of_lexTilt {ι : Type*} [Finite ι] (x : ι → ℝ³) (V : Finset ℝ³)
     (hV : ∀ y ∈ V, ∃ i, x i = y) (u v₁ v₂ ω τ : ℝ³)
     (h : ∀ i, LexTiltCert V u v₁ v₂ ω τ (x i)) :
     ∀ᶠ s in 𝓝[>] (0:ℝ), FreeAt V (tiltView u v₁ v₂ s) := by
@@ -151,7 +151,7 @@ noncomputable abbrev hv₂ : ℝ³ := -(γ • (x J - x c) + δ • (x M - x c))
 noncomputable abbrev hD : ℝ := det3 (x J - x c) (x M - x c) (x K - x c)
 
 /-- **`K` is hidden** in the triangle `c J M` at every small view of the hiding family. -/
-theorem lexTilt_K (ω τ : ℝ³) (hD0 : 0 < hD x c K J M) (hαγ : LexPos2 α γ) (hβδ : LexPos2 β δ) :
+private theorem lexTilt_K (ω τ : ℝ³) (hD0 : 0 < hD x c K J M) (hαγ : LexPos2 α γ) (hβδ : LexPos2 β δ) :
     LexTiltCert (univ.image x) (hk x c K) (hv₁ x c J M α β) (hv₂ x c J M γ δ) ω τ (x K) := by
   have mem : ∀ j, x j ∈ univ.image x := fun j => mem_image_of_mem x (mem_univ j)
   refine Or.inr ⟨x c, mem c, x J, mem J, x M, mem M, Or.inl ?_, ?_, Or.inl ?_, ?_⟩

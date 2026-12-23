@@ -49,9 +49,9 @@ theorem lexLt3_iff_key (p q : ℝ × ℝ × ℝ) : LexLt3 p q ↔ lexKey3 p < le
     · exact Or.inr ⟨h1.symm, Or.inl h⟩
     · exact Or.inr ⟨h1.symm, Or.inr ⟨h2.symm, h⟩⟩
 
-theorem z5_cases : ∀ B : ZMod 5, B = 0 ∨ B = 1 ∨ B = 2 ∨ B = 3 ∨ B = 4 := by decide
+private theorem z5_cases : ∀ B : ZMod 5, B = 0 ∨ B = 1 ∨ B = 2 ∨ B = 3 ∨ B = 4 := by decide
 
-theorem z5_table :
+private theorem z5_table :
     (1 : ZMod 5) + 1 = 2 ∧ (1 : ZMod 5) + 2 = 3 ∧ (1 : ZMod 5) + 3 = 4 ∧ (1 : ZMod 5) + 4 = 0 ∧
     (2 : ZMod 5) + 1 = 3 ∧ (2 : ZMod 5) + 2 = 4 ∧ (2 : ZMod 5) + 3 = 0 ∧ (2 : ZMod 5) + 4 = 1 ∧
     (3 : ZMod 5) + 1 = 4 ∧ (3 : ZMod 5) + 2 = 0 ∧ (3 : ZMod 5) + 3 = 1 ∧ (3 : ZMod 5) + 4 = 2 ∧
@@ -59,7 +59,7 @@ theorem z5_table :
   decide
 
 /-- No alternating quadruple on a 5-cycle with `k1 < k2 < k3`, `k0 < k2`, `k0 < k1 ∨ k0 < k4`. -/
-theorem noAlt5 {α : Type*} [LinearOrder α] (k : ZMod 5 → α)
+private theorem noAlt5 {α : Type*} [LinearOrder α] (k : ZMod 5 → α)
     (h12 : k 1 < k 2) (h23 : k 2 < k 3) (h02 : k 0 < k 2) (h0 : k 0 < k 1 ∨ k 0 < k 4)
     (B : ZMod 5) (b c d : ℕ) (hb : 0 < b) (hbc : b < c) (hcd : c < d) (hd : d < 5) :
     k B < k (B + b) ∨ k (B + c) < k (B + b) ∨ k B < k (B + d) ∨ k (B + c) < k (B + d) := by

@@ -27,7 +27,7 @@ if `w = -(α • ρ₁) + β • ρ₂` with `0 < α`, `0 < β`, `w ≠ 0`,
 `w` is a nonnegative combination of `PPRow` vectors at `ρ₁`, and
 `-w` is a nonnegative combination of `PPRow` vectors at `ρ₂`,
 then `Y.image (emb E)` is Rupert for every `E` with `0 < E.det`. -/
-theorem isRupert_of_flip {ι₁ ι₂ : Type*}
+private theorem isRupert_of_flip {ι₁ ι₂ : Type*}
     (s₁ : Finset ι₁) (a : ι₁ → Fin 3 → ℝ) (lam : ι₁ → ℝ)
     (s₂ : Finset ι₂) (b : ι₂ → Fin 3 → ℝ) (mu : ι₂ → ℝ)
     (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det) (Y : Finset (Fin 3 → ℝ))

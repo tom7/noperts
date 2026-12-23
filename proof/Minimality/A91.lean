@@ -28,7 +28,7 @@ open Minimality.A83 Minimality.A89
 
 variable {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
 
-theorem key_mid (A B C D : ℝ) (hA : 0 < A) (hB : 0 < B) (hC : 0 < C) (hD : 0 < D) (hne : A * D ≠ B * C) :
+private theorem key_mid (A B C D : ℝ) (hA : 0 < A) (hB : 0 < B) (hC : 0 < C) (hD : 0 < D) (hne : A * D ≠ B * C) :
     ∃ t : ℝ, 0 < t ∧ t < 1 ∧ (A - t * (A + B)) * (C - t * (C + D)) < 0 := by
   have hAB : 0 < A + B := by linarith
   have hCD : 0 < C + D := by linarith
@@ -62,13 +62,13 @@ theorem IsAff.cont {f : ℝ × ℝ → ℝ} (h : IsAff f) : Continuous f := by
   have : f = fun p => a + b * p.1 + c * p.2 := funext hf
   rw [this]; fun_prop
 
-theorem IsAff.seg {f : ℝ × ℝ → ℝ} (h : IsAff f) (p q : ℝ × ℝ) (t : ℝ) :
+private theorem IsAff.seg {f : ℝ × ℝ → ℝ} (h : IsAff f) (p q : ℝ × ℝ) (t : ℝ) :
     f ((1 - t) • p + t • q) = (1 - t) * f p + t * f q := by
   obtain ⟨a, b, c, hf⟩ := h
   simp only [hf, Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]; ring
 
 /-- on a nbhd where both are negative, `g r f p0 = g p0 f r` (otherwise a segment to `p0` has opposite signs) -/
-theorem prop_on {Ω : Set (ℝ × ℝ)} (hC : Convex ℝ Ω) {f g : ℝ × ℝ → ℝ} (hf : IsAff f) (hg : IsAff g)
+private theorem prop_on {Ω : Set (ℝ × ℝ)} (hC : Convex ℝ Ω) {f g : ℝ × ℝ → ℝ} (hf : IsAff f) (hg : IsAff g)
     (hprod : ∀ p ∈ Ω, 0 ≤ f p * g p) {p0 r : ℝ × ℝ} (h0 : p0 ∈ Ω) (hr : r ∈ Ω)
     (hf0 : 0 < f p0) (hg0 : 0 < g p0) (hfr : f r < 0) (hgr : g r < 0) :
     g r * f p0 = g p0 * f r := by
@@ -80,7 +80,7 @@ theorem prop_on {Ω : Set (ℝ × ℝ)} (hC : Convex ℝ Ω) {f g : ℝ × ℝ �
   rw [hf.seg, hg.seg] at this
   nlinarith
 
-theorem aff_zero {f : ℝ × ℝ → ℝ} (hf : IsAff f) {r : ℝ × ℝ} {δ : ℝ} (hδ : 0 < δ)
+private theorem aff_zero {f : ℝ × ℝ → ℝ} (hf : IsAff f) {r : ℝ × ℝ} {δ : ℝ} (hδ : 0 < δ)
     (h0 : f r = 0) (h1 : f (r.1 + δ, r.2) = 0) (h2 : f (r.1, r.2 + δ) = 0) : ∀ q, f q = 0 := by
   obtain ⟨a, b, c, hf⟩ := hf
   rw [hf] at h0 h1 h2
@@ -169,7 +169,7 @@ def Hneg (f : ℝ × ℝ → ℝ) : Set (ℝ × ℝ) := {q | f q < 0}
 
 theorem Hneg_open {f : ℝ × ℝ → ℝ} (h : IsAff f) : IsOpen (Hneg f) := isOpen_lt h.cont continuous_const
 
-theorem aff_cmb {f : ℝ × ℝ → ℝ} (h : IsAff f) (a b : ℝ × ℝ) {u v : ℝ} (huv : u + v = 1) :
+private theorem aff_cmb {f : ℝ × ℝ → ℝ} (h : IsAff f) (a b : ℝ × ℝ) {u v : ℝ} (huv : u + v = 1) :
     f (u • a + v • b) = u * f a + v * f b := by
   have hv : v = 1 - u := by linarith
   subst hv
@@ -196,18 +196,18 @@ noncomputable def Omega (F : S0xFac 9 s0x_S24 x) : Set (ℝ × ℝ) :=
 
 theorem aff_neg_fst : IsAff (fun q : ℝ × ℝ => -q.1) := ⟨0, -1, 0, fun q => by ring⟩
 theorem aff_neg_snd : IsAff (fun q : ℝ × ℝ => -q.2) := ⟨0, 0, -1, fun q => by ring⟩
-theorem aff_snd_sub (l : ℝ) : IsAff (fun q : ℝ × ℝ => q.2 - l) := ⟨-l, 0, 1, fun q => by ring⟩
+private theorem aff_snd_sub (l : ℝ) : IsAff (fun q : ℝ × ℝ => q.2 - l) := ⟨-l, 0, 1, fun q => by ring⟩
 theorem aff_neg_inner (v : ℝ³) (x : Fin 7 → ℝ³) : IsAff (fun q => -⟪v, Tp x q⟫) := by
   obtain ⟨a, b, c, h⟩ := inner_Tp_aff v x
   exact ⟨-a, -b, -c, fun q => by simp only [h]; ring⟩
 
-theorem Omega_open (F : S0xFac 9 s0x_S24 x) : IsOpen (Omega F) :=
+private theorem Omega_open (F : S0xFac 9 s0x_S24 x) : IsOpen (Omega F) :=
   Hneg_open aff_neg_fst |>.inter (Hneg_open aff_neg_snd) |>.inter (Hneg_open (aff_snd_sub _))
     |>.inter (Hneg_open (inner_Tp_aff _ x)) |>.inter (Hneg_open (inner_Tp_aff _ x)) |>.inter (Hneg_open (inner_Tp_aff _ x))
     |>.inter (Hneg_open (inner_Tp_aff _ x)) |>.inter (Hneg_open (inner_Tp_aff _ x))
     |>.inter (Hneg_open (aff_neg_inner _ x))
 
-theorem Omega_convex (F : S0xFac 9 s0x_S24 x) : Convex ℝ (Omega F) :=
+private theorem Omega_convex (F : S0xFac 9 s0x_S24 x) : Convex ℝ (Omega F) :=
   Hneg_convex aff_neg_fst |>.inter (Hneg_convex aff_neg_snd) |>.inter (Hneg_convex (aff_snd_sub _))
     |>.inter (Hneg_convex (inner_Tp_aff _ x)) |>.inter (Hneg_convex (inner_Tp_aff _ x)) |>.inter (Hneg_convex (inner_Tp_aff _ x))
     |>.inter (Hneg_convex (inner_Tp_aff _ x)) |>.inter (Hneg_convex (inner_Tp_aff _ x))
@@ -225,7 +225,7 @@ instance (i j : ZMod 5) : Decidable (Kk5 i j) := by unfold Kk5; infer_instance
 
 set_option synthInstance.maxSize 4096 in
 set_option synthInstance.maxHeartbeats 400000 in
-theorem table5 : ∀ B : ZMod 5, ∀ b : ℕ, b < 5 → ∀ c : ℕ, c < 5 → ∀ d : ℕ, d < 5 → 0 < b → b < c → c < d →
+private theorem table5 : ∀ B : ZMod 5, ∀ b : ℕ, b < 5 → ∀ c : ℕ, c < 5 → ∀ d : ℕ, d < 5 → 0 < b → b < c → c < d →
     Kk5 B (B + b) ∨ Kk5 (B + c) (B + b) ∨ Kk5 B (B + d) ∨ Kk5 (B + c) (B + d) := by decide
 
 theorem robUniLex_five (d : ZMod 5 → ℝ) (h1 : d 3 < d 4) (h2 : d 4 < d 0) (h3 : d 0 < d 1) :
@@ -329,7 +329,7 @@ theorem closer_neg (c : Ctx x F s t) (q : ℝ × ℝ) (hq : q ∈ Omega F) (h6 :
       linarith
 
 
-theorem sign_prod91 (c : Ctx x F s t) (hL : ¬ Gen.LexAny F) : ∀ q ∈ Omega F, 0 ≤ n6V F q * B3p x q := by
+private theorem sign_prod91 (c : Ctx x F s t) (hL : ¬ Gen.LexAny F) : ∀ q ∈ Omega F, 0 ≤ n6V F q * B3p x q := by
   intro q hq
   by_contra h
   push Not at h
@@ -446,7 +446,7 @@ theorem z2_gram (x : Fin 7 → ℝ³) (q : ℝ × ℝ) :
   rw [tp_inner, real_inner_comm (x 0 - x 1) (x 2 - x 1)]
   rfl
 
-theorem v36_91 (F : S0xFac 9 s0x_S24 x) : x 3 - x 6 = (sdOf x).p • (x 0 - x 1) +
+private theorem v36_91 (F : S0xFac 9 s0x_S24 x) : x 3 - x 6 = (sdOf x).p • (x 0 - x 1) +
     ((sdOf x).m + (1 - (sdOf x).lam)) • (x 2 - x 1) + ((sdOf x).h - (1 - (sdOf x).lam)) • (x 6 - x 1) := by
   have h := WallEdges.Wv_rep F
   unfold WallEdges.Wv at h
@@ -456,7 +456,7 @@ theorem v36_91 (F : S0xFac 9 s0x_S24 x) : x 3 - x 6 = (sdOf x).p • (x 0 - x 1)
     (WallEdges.hh x - (1 - WallEdges.lam x)) • (x 6 - x 1)
   rw [h2, h]; module
 
-theorem B3_gram (F : S0xFac 9 s0x_S24 x) (q : ℝ × ℝ) : B3p x q =
+private theorem B3_gram (F : S0xFac 9 s0x_S24 x) (q : ℝ × ℝ) : B3p x q =
     (sdOf x).p * (-q83A x + q.1 * q83AB x + q.2 * q83AC x) +
     ((sdOf x).m + (1 - (sdOf x).lam)) * (-q83AB x + q.1 * q83B x + q.2 * q83BC x) +
     ((sdOf x).h - (1 - (sdOf x).lam)) * (-q83AC x + q.1 * q83BC x + q.2 * q83C x) := by
@@ -482,7 +482,7 @@ theorem n4A_pos (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 4, x 0 - x 1⟫ := by
 theorem n8C_pos (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 8, x 6 - x 1⟫ := by
   rw [F.inner_sub 8 6 1, F.zero 8 6 (by decide)]; linarith [F.neg 8 1 (by decide)]
 
-theorem n2C_neg (c : Ctx x F s t) : ⟪F.N 2, x 6 - x 1⟫ < 0 := by
+private theorem n2C_neg (c : Ctx x F s t) : ⟪F.N 2, x 6 - x 1⟫ < 0 := by
   obtain ⟨a1, -, -, -⟩ := scalarsG c
   have h0 := Tn2 c 1
   rw [Tv_frame F 1] at h0
@@ -510,7 +510,7 @@ theorem n8_rel (F : S0xFac 9 s0x_S24 x) :
       ((1 - WallEdges.lam x) + WallEdges.mm x) * ⟪F.N 8, x 2 - x 1⟫
   linear_combination (-1) * e1 + hW
 
-theorem n8A_pos (c : Ctx x F s t) (hs1 : 1 ≤ s) : 0 < ⟪F.N 8, x 0 - x 1⟫ := by
+private theorem n8A_pos (c : Ctx x F s t) (hs1 : 1 ≤ s) : 0 < ⟪F.N 8, x 0 - x 1⟫ := by
   obtain ⟨a1, -, -, -⟩ := scalarsG c
   have e := n8_rel F
   have hB := (A59.j8_neg_iff F).1 (J8_neg c hs1)
@@ -521,7 +521,7 @@ theorem n8A_pos (c : Ctx x F s t) (hs1 : 1 ≤ s) : 0 < ⟪F.N 8, x 0 - x 1⟫ :
   nlinarith [mul_nonneg a1.hp.le (neg_nonneg.2 hn), mul_nonneg (sub_nonneg.2 a1.hhη) hC.le,
     mul_pos (show 0 < (1 - (sdOf x).lam) + (sdOf x).m by linarith [a1.hm]) (neg_pos.2 hB)]
 
-theorem Tn6' (c : Ctx x F s t) (L : ℝ) (hL : 0 ≤ L) : 0 < ⟪F.N 6, A89.Tv x L⟫ := by
+private theorem Tn6' (c : Ctx x F s t) (L : ℝ) (hL : 0 ≤ L) : 0 < ⟪F.N 6, A89.Tv x L⟫ := by
   have W := A54.wd_of A54.psiPos c.N
   have hL5 := WallEdges.L5_pos F W.H.hhp W.H.hwall
   have hF5 := WallEdges.F5_pos F W.H.hhp
@@ -538,7 +538,7 @@ theorem Tn6' (c : Ctx x F s t) (L : ℝ) (hL : 0 ≤ L) : 0 < ⟪F.N 6, A89.Tv x
       L * ⟪F.N 6, WallEdges.Wv x⟫ + WallEdges.F5 x * ⟪F.N 6, WallEdges.Wv x⟫ / WallEdges.L5 x := by ring
   rw [this]; positivity
 
-theorem mt_pos (c : Ctx x F s t) (h15 : ¬ ((sdOf x).m * (sdOf x).θ - (sdOf x).p * (sdOf x).R0 ≤
+private theorem mt_pos (c : Ctx x F s t) (h15 : ¬ ((sdOf x).m * (sdOf x).θ - (sdOf x).p * (sdOf x).R0 ≤
       (1 - (sdOf x).lam) * ((sdOf x).h / (sdOf x).d0 - (sdOf x).θ))) :
     0 < (sdOf x).m * (sdOf x).θ - (sdOf x).p * (sdOf x).R0 := by
   push Not at h15
@@ -548,7 +548,7 @@ theorem mt_pos (c : Ctx x F s t) (h15 : ¬ ((sdOf x).m * (sdOf x).θ - (sdOf x).
   have : (sdOf x).θ ≤ (sdOf x).h / (sdOf x).d0 := by rw [le_div_iff₀ a1.hd0]; exact hθd
   nlinarith [mul_nonneg hη (sub_nonneg.2 this)]
 
-theorem nI3 (c : Ctx x F s t) : ⟪F.N 3, Tp x (1, 0)⟫ < 0 := by
+private theorem nI3 (c : Ctx x F s t) : ⟪F.N 3, Tp x (1, 0)⟫ < 0 := by
   rw [Tp_one_zero]; exact Tn3 c 0 (by simp)
 
 theorem nI4 : ⟪F.N 4, Tp x (1, 0)⟫ < 0 := by
@@ -558,10 +558,10 @@ theorem nI4 : ⟪F.N 4, Tp x (1, 0)⟫ < 0 := by
   have : A89.Tv x 0 = -(x 0 - x 2) := by simp [A89.Tv]
   rw [this, inner_neg_right]; linarith
 
-theorem nI6 (c : Ctx x F s t) : 0 < ⟪F.N 6, Tp x (1, 0)⟫ := by
+private theorem nI6 (c : Ctx x F s t) : 0 < ⟪F.N 6, Tp x (1, 0)⟫ := by
   rw [Tp_one_zero]; exact Tn6' c 0 le_rfl
 
-theorem nI8 (c : Ctx x F s t) (hs1 : 1 ≤ s) : ⟪F.N 8, Tp x (1, 0)⟫ < 0 := by
+private theorem nI8 (c : Ctx x F s t) (hs1 : 1 ≤ s) : ⟪F.N 8, Tp x (1, 0)⟫ < 0 := by
   obtain ⟨a1, -, -, -⟩ := scalarsG c
   have e := n8_rel F
   have hB := (A59.j8_neg_iff F).1 (J8_neg c hs1)
@@ -573,7 +573,7 @@ theorem nI8 (c : Ctx x F s t) (hs1 : 1 ≤ s) : ⟪F.N 8, Tp x (1, 0)⟫ < 0 := 
   nlinarith [mul_nonneg a1.hp.le hn, mul_nonneg (sub_nonneg.2 a1.hhη) hC.le,
     mul_pos (show 0 < (1 - (sdOf x).lam) + (sdOf x).m + (sdOf x).p by linarith [a1.hm, a1.hp]) (neg_pos.2 hB)]
 
-theorem z6I (c : Ctx x F s t) (h15 : ¬ ((sdOf x).m * (sdOf x).θ - (sdOf x).p * (sdOf x).R0 ≤
+private theorem z6I (c : Ctx x F s t) (h15 : ¬ ((sdOf x).m * (sdOf x).θ - (sdOf x).p * (sdOf x).R0 ≤
       (1 - (sdOf x).lam) * ((sdOf x).h / (sdOf x).d0 - (sdOf x).θ))) : ⟪x 6 - x 1, Tp x (1, 0)⟫ < 0 := by
   obtain ⟨a1, -, -, -⟩ := scalarsG c
   have hD := DD_pos F
@@ -585,7 +585,7 @@ theorem z6I (c : Ctx x F s t) (h15 : ¬ ((sdOf x).m * (sdOf x).θ - (sdOf x).p *
   push Not at hn
   nlinarith [mul_nonneg hS.le hn, mul_pos hD hmt]
 
-theorem z2I (c : Ctx x F s t) : 0 < ⟪x 2 - x 1, Tp x (1, 0)⟫ := by
+private theorem z2I (c : Ctx x F s t) : 0 < ⟪x 2 - x 1, Tp x (1, 0)⟫ := by
   obtain ⟨a1, -, -, -⟩ := scalarsG c
   have hD := DD_pos F
   have h6 := Tz6 c 0
@@ -601,7 +601,7 @@ theorem z2I (c : Ctx x F s t) : 0 < ⟪x 2 - x 1, Tp x (1, 0)⟫ := by
     rw [mul_add, h6]; ring
   exact pos_of_mul_pos_right (this ▸ hpos) hS.le
 
-theorem B3I (c : Ctx x F s t) : 0 < B3p x (1, 0) := by
+private theorem B3I (c : Ctx x F s t) : 0 < B3p x (1, 0) := by
   obtain ⟨a1, -, -, -⟩ := scalarsG c
   have hD := DD_pos F
   have hη : 0 < 1 - (sdOf x).lam := by linarith [a1.hl1]
@@ -750,7 +750,7 @@ theorem region_b (c : Ctx x F s t) (hs1 : 1 ≤ s) (hG : (sdOf x).Q ≤ (1 - (sd
     simpa using h
   exact ⟨(X, 0), mem_closure_of_tendsto htend hev, hB3P⟩
 
-theorem region_data (c : Ctx x F s t) (hs1 : 1 ≤ s) (hG : (sdOf x).Q ≤ (1 - (sdOf x).lam) * ((1 - (sdOf x).θ) - (1 - (sdOf x).lam)))
+private theorem region_data (c : Ctx x F s t) (hs1 : 1 ≤ s) (hG : (sdOf x).Q ≤ (1 - (sdOf x).lam) * ((1 - (sdOf x).θ) - (1 - (sdOf x).lam)))
     (h15 : ¬ ((sdOf x).m * (sdOf x).θ - (sdOf x).p * (sdOf x).R0 ≤
       (1 - (sdOf x).lam) * ((sdOf x).h / (sdOf x).d0 - (sdOf x).θ))) :
     (∃ p0 ∈ Omega F, 0 < n6V F p0 ∧ 0 < B3p x p0) ∧ ∃ P ∈ closure (Omega F), B3p x P < 0 :=
@@ -758,7 +758,7 @@ theorem region_data (c : Ctx x F s t) (hs1 : 1 ≤ s) (hG : (sdOf x).Q ≤ (1 - 
 
 /-- no coincidence: `B3` is not a nonzero multiple of `n6` on the plane (else `x3 - C` is proportional to the normal
 of facet 235, so `(x3-C).(x3-B) = 0`, and `(x3-A).(x3-C) = (B-A).(x3-C) = ηθ > 0`, contradicting (11) = `hg`). -/
-theorem no_coincide (hg : ¬ (0 < ⟪x 3 - x 2, x 3 - x 6⟫ ∨ A59.Guard x)) :
+private theorem no_coincide (hg : ¬ (0 < ⟪x 3 - x 2, x 3 - x 6⟫ ∨ A59.Guard x)) :
     ∀ k : ℝ, k ≠ 0 → ∃ q : ℝ × ℝ, B3p x q ≠ k * n6V F q := by
   intro k hk
   by_contra hall

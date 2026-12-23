@@ -24,10 +24,10 @@ variable {x : Fin 7 → ℝ³}
 
 def b2Rim5 : ZMod 5 → Fin 7 := ![0, 2, 6, 3, 5]
 def b2Rim6 : ZMod 6 → Fin 7 := ![0, 2, 6, 4, 3, 5]
-theorem b2Rim5_inj : Function.Injective b2Rim5 := by decide
-theorem b2Rim6_inj : Function.Injective b2Rim6 := by decide
-theorem b2Rim5_cyc : S0xCycUD s0x_S24 b2Rim5 {2, 6, 7} {0, 3, 5, 8} := by decide +kernel
-theorem b2Rim6_cyc : S0xCycUD s0x_S24 b2Rim6 {2, 6, 7, 8} {0, 3, 4, 5} := by decide +kernel
+private theorem b2Rim5_inj : Function.Injective b2Rim5 := by decide
+private theorem b2Rim6_inj : Function.Injective b2Rim6 := by decide
+private theorem b2Rim5_cyc : S0xCycUD s0x_S24 b2Rim5 {2, 6, 7} {0, 3, 5, 8} := by decide +kernel
+private theorem b2Rim6_cyc : S0xCycUD s0x_S24 b2Rim6 {2, 6, 7, 8} {0, 3, 4, 5} := by decide +kernel
 
 theorem b2Rim5_closer (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
     (f2 : FU F b d e 2) (f6 : FU F b d e 6) (f7 : FU F b d e 7)
@@ -101,7 +101,7 @@ theorem hN5 (F : S0xFac 9 s0x_S24 x) :
   rw [show x 5 - x 0 = (x 5 - x 1) - (x 0 - x 1) by abel, this]; module
 
 /-- `N . u > 0` in Gram form: `m Q > j + w k`, where `Q = w X + G01` (`= wX - i`). -/
-theorem m_core {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem m_core {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hRN : G13Corner3Proof.RN7 x F) :
     0 < o5_of x * (omega3 x * Gm x 1 1 + Gm x 0 1) + Gm x 0 2 + omega3 x * Gm x 1 2 := by
   have hs : 0 < s := hCR.2.2.2.2.1
@@ -124,7 +124,7 @@ theorem m_core {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s 
     linarith
   exact pos_of_mul_pos_right key hf.le
 
-theorem hm_pos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem hm_pos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hRN : G13Corner3Proof.RN7 x F) : 0 < o5_of x * A025 x + delta012 x := by
   have hC := ChainTails3.cbarIn_of_coreRestDomain hCR
   have hw : 0 < omega3 x := hC.1
@@ -146,14 +146,14 @@ theorem hm_pos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s 
 
 /-! ## (C) `rho17`, `P17` on the crown -/
 
-theorem z17_eq {F : S0xFac 9 s0x_S24 x} (hO : OB1 x) (hRN : G13Corner3Proof.RN7 x F) :
+private theorem z17_eq {F : S0xFac 9 s0x_S24 x} (hO : OB1 x) (hRN : G13Corner3Proof.RN7 x F) :
     Z17 x = omega3 x * Gm x 1 1 + Gm x 0 1 := by
   obtain ⟨hA, -, -, -⟩ := v012_pos_of_ob1 F hO
   have h00 := g00_eq hRN
   unfold Z17 A025
   rw [div_eq_iff hA.ne', h00]; ring
 
-theorem t17_eq {F : S0xFac 9 s0x_S24 x} (hO : OB1 x) (hRN : G13Corner3Proof.RN7 x F) :
+private theorem t17_eq {F : S0xFac 9 s0x_S24 x} (hO : OB1 x) (hRN : G13Corner3Proof.RN7 x F) :
     T17 x = omega3 x := by
   obtain ⟨hA, -, -, -⟩ := v012_pos_of_ob1 F hO
   unfold T17
@@ -182,7 +182,7 @@ theorem rho_nonneg {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x 
   have h3 : Gm x 1 2 ≤ 0 := hO.2.2
   nlinarith [neg_nonneg.2 h2, mul_nonneg hw.le (neg_nonneg.2 h3)]
 
-theorem rho_lt {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem rho_lt {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hRN : G13Corner3Proof.RN7 x F) : rho17 x < o5_of x := by
   have hO := hCR.1
   rw [b2_rho_eq hO hRN, div_lt_iff₀ (qw_pos hO hRN)]
@@ -209,7 +209,7 @@ theorem P_pos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t
   apply div_pos (mul_pos (sub_pos.2 (rho_lt hCR hRN)) (by rw [z17_eq hO hRN]; exact qw_pos hO hRN))
   rw [t17_eq hO hRN]; linarith [w_pos hCR]
 
-theorem zlin (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (v : Fin 7) :
+private theorem zlin (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (v : Fin 7) :
     ⟪x v - x 0, Wn x⟫ = (Yf x v 0 + Yf x v 1 - 1) * P17 x + Yf x v 2 * S17 x := by
   obtain ⟨hA, hB, hM, -⟩ := v012_pos_of_ob1 F hO
   have hAB : 0 < A025 x + B025 x := by unfold A025 B025; linarith
@@ -341,14 +341,14 @@ theorem e_row52 (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hr : 1 < oblX6 x 3) (hq :
     (omega3 x) (oblX0 x 5) (oblX2 x 5) (oblX6 x 5) hp hr hq hw hwp hb hk hc hD' hT hf (wd_pos F) (rd_pf_pos F)
   linarith [this]
 
-theorem sc_of (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) {t : Fin 9} (h : ⟪F.N t, -V025 x⟫ < 0) :
+private theorem sc_of (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) {t : Fin 9} (h : ⟪F.N t, -V025 x⟫ < 0) :
     ⟪F.N t, Wn x⟫ < 0 := by
   obtain ⟨hA, hB, -, -⟩ := v012_pos_of_ob1 F hO
   have hAB : 0 < A025 x + B025 x := by unfold A025 B025; linarith
   have hc0 : 0 < (Yf x 5 2 * (A025 x + B025 x))⁻¹ := inv_pos.2 (mul_pos (yf52_pos' F) hAB)
   rw [inner_Wn F t]; exact mul_neg_of_pos_of_neg hc0 h
 
-theorem sp_of (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) {t : Fin 9} (h : 0 < ⟪F.N t, -V025 x⟫) :
+private theorem sp_of (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) {t : Fin 9} (h : 0 < ⟪F.N t, -V025 x⟫) :
     0 < ⟪F.N t, Wn x⟫ := by
   obtain ⟨hA, hB, -, -⟩ := v012_pos_of_ob1 F hO
   have hAB : 0 < A025 x + B025 x := by unfold A025 B025; linarith
@@ -383,7 +383,7 @@ theorem b2_w_signs {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x 
 
 /-! ## (E) the sign of `n3` at `Wn` equals the sign of `b2` -/
 
-theorem n3W_eq (F : S0xFac 9 s0x_S24 x) :
+private theorem n3W_eq (F : S0xFac 9 s0x_S24 x) :
     ⟪F.N 3, Wn x⟫ = (Yf x 5 2 * (A025 x + B025 x))⁻¹ * (-(F.f 3 (x 2)) * ⟪x 5 - x 0, x 2 - x 0⟫) := by
   rw [inner_Wn F 3, inner_neg_right, C2Tie.n3_V025_eq F]; ring
 
@@ -428,7 +428,7 @@ theorem wsig_of {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s
   exact ⟨n0, n1, n4, n5, n6, n7, n2⟩
 
 /-- 3 down, `n2` up at the tilt `d`: chain `0 < 2 < 6 < 3` (and `6 < 4`, `4 < 3 ∨ (5 < 3 ∧ 0 < 5)`). -/
-theorem cl3d_inc (F : S0xFac 9 s0x_S24 x) (b d : ℝ³) (hb : WSig F b) (hd2 : 0 < ⟪F.N 2, d⟫)
+private theorem cl3d_inc (F : S0xFac 9 s0x_S24 x) (b d : ℝ³) (hb : WSig F b) (hd2 : 0 < ⟪F.N 2, d⟫)
     (h3 : FD F b d (x 6 - x 1) 3)
     (h02 : LL x b d (x 6 - x 1) 0 2) (h26 : LL x b d (x 6 - x 1) 2 6)
     (h63 : LL x b d (x 6 - x 1) 6 3) (h64 : LL x b d (x 6 - x 1) 6 4)
@@ -535,7 +535,7 @@ theorem cl3u_inc (F : S0xFac 9 s0x_S24 x) (b d : ℝ³) (hb : WSig F b) (hd2 : 0
     · exact h63
 
 /-- 3 up: chain `6 < 2 < 0`, and (`0 < 4` unless facet 8 is up) -- the two exits separately. -/
-theorem cl3u_dec_up (F : S0xFac 9 s0x_S24 x) (b d : ℝ³) (hb : WSig F b) (hd2 : 0 < ⟪F.N 2, d⟫)
+private theorem cl3u_dec_up (F : S0xFac 9 s0x_S24 x) (b d : ℝ³) (hb : WSig F b) (hd2 : 0 < ⟪F.N 2, d⟫)
     (h3 : FU F b d (x 6 - x 1) 3) (h8 : FU F b d (x 6 - x 1) 8)
     (h62 : LL x b d (x 6 - x 1) 6 2) (h20 : LL x b d (x 6 - x 1) 2 0) : Gen.LexAny F := by
   have f2 : FU F b d (x 6 - x 1) 2 := lp_tie hb.n2 hd2
@@ -574,7 +574,7 @@ theorem cl3u_dec_dn (F : S0xFac 9 s0x_S24 x) (b d : ℝ³) (hb : WSig F b) (hd2 
     · exact h04
 
 /-- rim `2-5-3-4-6` with the pairs `2 < 5`, `6 < 2`, and `4 < 3` or `5 < 3`. -/
-theorem mmLong2_closer (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
+private theorem mmLong2_closer (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
     (f6 : FU F b d e 6) (f7 : FU F b d e 7) (f8 : FU F b d e 8)
     (g2 : FD F b d e 2) (g3 : FD F b d e 3) (g4 : FD F b d e 4) (g5 : FD F b d e 5)
     (h25 : LL x b d e 2 5) (h62 : LL x b d e 6 2) (h5 : LL x b d e 4 3 ∨ LL x b d e 5 3) :

@@ -163,7 +163,7 @@ def I43 : EdgeInst 9 7 s0x_S24 where
 
 theorem cyc43 : S0xCycUD s0x_S24 I43.c I43.U I43.Dn := by decide +kernel
 
-theorem shape43 : InstShape I43 5 {2, 6} {3} := by
+private theorem shape43 : InstShape I43 5 {2, 6} {3} := by
   have hv : (I43.a - I43.b).val = 1 := by decide
   refine ⟨by decide, Or.inr ⟨?_, ?_⟩⟩
   · intro s h0 h1; rw [hv] at h1
@@ -174,7 +174,7 @@ theorem shape43 : InstShape I43 5 {2, 6} {3} := by
     interval_cases s
     all_goals first | omega | decide
 
-theorem pp43 {x : Fin 7 → ℝ³}
+private theorem pp43 {x : Fin 7 → ℝ³}
     (g0 : det3 (x 6 - x 3) (x 5 - x 3) (x 3 - x 4) < 0)
     (g1 : 0 < det3 (x 6 - x 3) (x 2 - x 5) (x 3 - x 4)) :
     ParPairAt (fun i => x (I43.c i)) (x 3 - x 4) I43.a I43.b := by
@@ -225,7 +225,7 @@ theorem fF5_down {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
   rw [show x 3 - x 4 = -(x 4 - x 3) by abel, inner_neg_right]; linarith
 
 /-- **`t = 1`, `s > 1`** (view `u = x3 - x4`, one instance), positive orientation. -/
-theorem core_gt {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs1 : 1 < s) (ht : t = 1)
+private theorem core_gt {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs1 : 1 < s) (ht : t = 1)
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hg : gdet x = 0) (hD : 0 < Delta x)
     (R : Rows x) (h43 : ⟪x 4, x 0 - x 6⟫ ≤ ⟪x 3, x 0 - x 6⟫)
     (hκ : ∀ B A : ℝ, Coord x B A s t → 1 - A - s * B < 0)
@@ -281,13 +281,13 @@ theorem core_gt {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs1 
 section lt
 variable {x : Fin 7 → ℝ³} {B A s t : ℝ}
 
-theorem wnorm (C : Coord x B A s t) :
+private theorem wnorm (C : Coord x B A s t) :
     ⟪x 4 - x 0, x 4 - x 0⟫ = B ^ 2 * gm x 0 0 - 2 * A * B * gm x 0 1 + A ^ 2 * gm x 1 1 := by
   rw [C.ip 4 0 4 0 (by decide) (by decide) (by decide) (by decide)]
   gsimp
   ring
 
-theorem k04 (C : Coord x B A s t) (ht : t = 1) (g13 : gm x 0 2 = 0) (g23 : gm x 1 2 = 0) :
+private theorem k04 (C : Coord x B A s t) (ht : t = 1) (g13 : gm x 0 2 = 0) (g23 : gm x 1 2 = 0) :
     ⟪x 4 - x 0, x 4 - x 3⟫ =
       (1 - s) * (B ^ 2 * gm x 0 0 - 2 * A * B * gm x 0 1 + A ^ 2 * gm x 1 1) := by
   subst ht
@@ -296,7 +296,7 @@ theorem k04 (C : Coord x B A s t) (ht : t = 1) (g13 : gm x 0 2 = 0) (g23 : gm x 
   rw [g13, g23]
   ring
 
-theorem k24 (C : Coord x B A s t) (ht : t = 1) (g13 : gm x 0 2 = 0) (g23 : gm x 1 2 = 0) :
+private theorem k24 (C : Coord x B A s t) (ht : t = 1) (g13 : gm x 0 2 = 0) (g23 : gm x 1 2 = 0) :
     ⟪x 4 - x 2, x 4 - x 3⟫ = (1 - s) * ((1 - s) * B + 1) * (B * gm x 0 0 - A * gm x 0 1) +
       (1 - s) ^ 2 * A * (A * gm x 1 1 - B * gm x 0 1) + gm x 2 2 := by
   subst ht
@@ -305,7 +305,7 @@ theorem k24 (C : Coord x B A s t) (ht : t = 1) (g13 : gm x 0 2 = 0) (g23 : gm x 
   rw [g13, g23]
   ring
 
-theorem k26 (C : Coord x B A s t) (ht : t = 1) (g13 : gm x 0 2 = 0) (g23 : gm x 1 2 = 0) :
+private theorem k26 (C : Coord x B A s t) (ht : t = 1) (g13 : gm x 0 2 = 0) (g23 : gm x 1 2 = 0) :
     ⟪x 6 - x 2, x 4 - x 3⟫ = (1 - s) * (1 - s * B) * (B * gm x 0 0 - A * gm x 0 1) +
       (1 - s) * (1 - s * A) * (A * gm x 1 1 - B * gm x 0 1) + gm x 2 2 := by
   subst ht
@@ -439,7 +439,7 @@ theorem cycJc : S0xCycUD s0x_S24 Jc.c Jc.U Jc.Dn := by decide +kernel
 theorem cycJP : S0xCycUD s0x_S24 JP.c JP.U JP.Dn := by decide +kernel
 theorem cycJQ : S0xCycUD s0x_S24 JQ.c JQ.U JQ.Dn := by decide +kernel
 
-theorem shapeJa : InstShape Ja 0 {2, 6} {4} := by
+private theorem shapeJa : InstShape Ja 0 {2, 6} {4} := by
   have hv : (Ja.a - Ja.b).val = 1 := by decide
   refine ⟨by decide, Or.inr ⟨?_, ?_⟩⟩
   · intro s h0 h1; rw [hv] at h1
@@ -450,7 +450,7 @@ theorem shapeJa : InstShape Ja 0 {2, 6} {4} := by
     interval_cases s
     all_goals first | omega | decide
 
-theorem shapeJb : InstShape Jb 0 {2} {4, 6} := by
+private theorem shapeJb : InstShape Jb 0 {2} {4, 6} := by
   have hv : (Jb.a - Jb.b).val = 2 := by decide
   refine ⟨by decide, Or.inr ⟨?_, ?_⟩⟩
   · intro s h0 h1; rw [hv] at h1
@@ -461,7 +461,7 @@ theorem shapeJb : InstShape Jb 0 {2} {4, 6} := by
     interval_cases s
     all_goals first | omega | decide
 
-theorem shapeJc : InstShape Jc 2 {0} {4, 6} := by
+private theorem shapeJc : InstShape Jc 2 {0} {4, 6} := by
   have hv : (Jc.a - Jc.b).val = 1 := by decide
   refine ⟨by decide, Or.inl ⟨?_, ?_⟩⟩
   · intro s h0 h1; rw [hv] at h1
@@ -472,7 +472,7 @@ theorem shapeJc : InstShape Jc 2 {0} {4, 6} := by
     interval_cases s
     all_goals first | omega | decide
 
-theorem shapeJP : InstShape JP 4 {0, 2} {6} := by
+private theorem shapeJP : InstShape JP 4 {0, 2} {6} := by
   have hv : (JP.a - JP.b).val = 1 := by decide
   refine ⟨by decide, Or.inr ⟨?_, ?_⟩⟩
   · intro s h0 h1; rw [hv] at h1
@@ -483,7 +483,7 @@ theorem shapeJP : InstShape JP 4 {0, 2} {6} := by
     interval_cases s
     all_goals first | omega | decide
 
-theorem shapeJQ : InstShape JQ 6 {0, 2} {4} := by
+private theorem shapeJQ : InstShape JQ 6 {0, 2} {4} := by
   have hv : (JQ.a - JQ.b).val = 2 := by decide
   refine ⟨by decide, Or.inl ⟨?_, ?_⟩⟩
   · intro s h0 h1; rw [hv] at h1
@@ -515,7 +515,7 @@ theorem ppJa {x : Fin 7 → ℝ³} (g0 : 0 < det3 (x 6 - x 4) (x 0 - x 4) (x 4 -
   · change det3 (x 6 - x 4) (x 2 - x 0) (x 4 - x 3) * det3 (x 6 - x 4) (x 0 - x 4) (x 4 - x 3) < 0
     exact mul_neg_of_neg_of_pos g1 g0
 
-theorem ppJb {x : Fin 7 → ℝ³} (g0 : 0 < det3 (x 2 - x 6) (x 0 - x 6) (x 4 - x 3))
+private theorem ppJb {x : Fin 7 → ℝ³} (g0 : 0 < det3 (x 2 - x 6) (x 0 - x 6) (x 4 - x 3))
     (g1 : det3 (x 2 - x 6) (x 4 - x 0) (x 4 - x 3) < 0) :
     ParPairAt (fun i => x (Jb.c i)) (x 4 - x 3) Jb.a Jb.b := by
   intro j hj
@@ -528,7 +528,7 @@ theorem ppJb {x : Fin 7 → ℝ³} (g0 : 0 < det3 (x 2 - x 6) (x 0 - x 6) (x 4 -
   · change det3 (x 2 - x 6) (x 2 - x 0) (x 4 - x 3) * det3 (x 2 - x 6) (x 0 - x 6) (x 4 - x 3) < 0
     rw [detB]; nlinarith
 
-theorem ppJc {x : Fin 7 → ℝ³} (g0 : 0 < det3 (x 4 - x 0) (x 2 - x 0) (x 4 - x 3))
+private theorem ppJc {x : Fin 7 → ℝ³} (g0 : 0 < det3 (x 4 - x 0) (x 2 - x 0) (x 4 - x 3))
     (g1 : det3 (x 4 - x 0) (x 6 - x 2) (x 4 - x 3) < 0) :
     ParPairAt (fun i => x (Jc.c i)) (x 4 - x 3) Jc.a Jc.b := by
   intro j hj
@@ -734,7 +734,7 @@ theorem lt_data {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs1 
       mul_nonneg (mul_nonneg (sub_pos.2 hs1).le (by nlinarith [mul_pos hs0 hA0])) hX
     linarith
 
-theorem core_lt_AgtB {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs1 : s < 1)
+private theorem core_lt_AgtB {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs1 : s < 1)
     (hs0 : 0 < s) (ht : t = 1) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hg : gdet x = 0) (hD : 0 < Delta x) (R : Rows x)
     (hκ : ∀ B A : ℝ, Coord x B A s t → 1 - A - s * B < 0)
@@ -773,7 +773,7 @@ theorem core_lt_AgtB {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} 
       · rw [litJc0 C ht]; exact mul_pos hDv hA0
       · rw [litJc1 C ht]; nlinarith [mul_pos hDv (sub_pos.2 hba)]
 
-theorem core_lt_AltB {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs1 : s < 1)
+private theorem core_lt_AltB {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs1 : s < 1)
     (hs0 : 0 < s) (ht : t = 1) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hg : gdet x = 0) (hD : 0 < Delta x) (R : Rows x)
     (hκ : ∀ B A : ℝ, Coord x B A s t → 1 - A - s * B < 0)

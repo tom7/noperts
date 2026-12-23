@@ -48,18 +48,18 @@ def k0e36_Lm : Fin 3 → Lev := ![.pair 6 3, .pair 3 0, .pair 0 1]
 def k0e36_cp : ZMod 4 → Fin 7 := ![0, 2, 6, 4]
 def k0e36_cm : ZMod 4 → Fin 7 := ![0, 2, 3, 4]
 
-theorem k0e36_okp : viewOK k0e36_Lp k0e36_cp {0, 1, 4, 5} {2, 3, 6, 7, 8}
+private theorem k0e36_okp : viewOK k0e36_Lp k0e36_cp {0, 1, 4, 5} {2, 3, 6, 7, 8}
     [(0, 0, .pos), (2, 0, .neg)] [[(0, 4, 0, .zero)], [(0, 4, 1, .pos)], [(6, 4, 0, .pos)]] []
     [[(0, 2)], [(2, 6), (6, 2)]] = true := by
   decide
 
-theorem k0e36_okm : viewOK k0e36_Lm k0e36_cm {0, 1, 4, 5, 7, 8} {2, 3, 6}
+private theorem k0e36_okm : viewOK k0e36_Lm k0e36_cm {0, 1, 4, 5, 7, 8} {2, 3, 6}
     [(0, 0, .pos), (2, 0, .neg)]
     [[(0, 4, 0, .zero)], [(0, 4, 1, .neg)], [(2, 0, 0, .neg)], [(3, 2, 0, .neg)], [(4, 3, 0, .pos)]] []
     [] = true := by
   decide
 
-theorem k0e36_lr02 (F : S0xFac 9 s0x_S24 x)
+private theorem k0e36_lr02 (F : S0xFac 9 s0x_S24 x)
     (r02 : 0 < ⟪x 2 - x 0, x 6 - x 3⟫ ∨ (⟪x 2 - x 0, x 6 - x 3⟫ = 0 ∧ 0 < ⟪x 2 - x 0, x 0 - x 3⟫)) :
     LexRimFacts F k0e36_Lp ![0, 0, 0] [[(0, 2)]] := by
   show LexPos3 (⟪x 2, x 6 - x 3⟫ - ⟪x 0, x 6 - x 3⟫) (⟪x 2, x 0 - x 3⟫ - ⟪x 0, x 0 - x 3⟫) _
@@ -68,14 +68,14 @@ theorem k0e36_lr02 (F : S0xFac 9 s0x_S24 x)
   · exact Or.inl h
   · exact Or.inr ⟨h, Or.inl h'⟩
 
-theorem k0e36_lr26 (F : S0xFac 9 s0x_S24 x) :
+private theorem k0e36_lr26 (F : S0xFac 9 s0x_S24 x) :
     LexRimFacts F k0e36_Lp ![0, 0, 0] [[(2, 6), (6, 2)]] := by
   have hne : x 2 - x 6 ≠ 0 := sub_ne_zero_of_ne F (by decide)
   have h := (k0e36_lexne3 (x 2) (x 6) (x 6 - x 3) (x 0 - x 3) (x 2 - x 6)
     (real_inner_self_pos.2 hne).ne')
   exact h
 
-theorem lexAny_of_e63p (F : S0xFac 9 s0x_S24 x) (h0 : 0 < ⟪F.N 0, x 6 - x 3⟫) (h2 : ⟪F.N 2, x 6 - x 3⟫ < 0)
+private theorem lexAny_of_e63p (F : S0xFac 9 s0x_S24 x) (h0 : 0 < ⟪F.N 0, x 6 - x 3⟫) (h2 : ⟪F.N 2, x 6 - x 3⟫ < 0)
     (h04 : ⟪x 0 - x 4, x 6 - x 3⟫ = 0) (h04' : 0 < ⟪x 0 - x 4, x 0 - x 3⟫)
     (r02 : 0 < ⟪x 2 - x 0, x 6 - x 3⟫ ∨ (⟪x 2 - x 0, x 6 - x 3⟫ = 0 ∧ 0 < ⟪x 2 - x 0, x 0 - x 3⟫))
     (r64 : 0 < ⟪x 6 - x 4, x 6 - x 3⟫) : Gen.LexAny F :=
@@ -85,7 +85,7 @@ theorem lexAny_of_e63p (F : S0xFac 9 s0x_S24 x) (h0 : 0 < ⟪F.N 0, x 6 - x 3⟫
     ⟨k0r4z_zero _ _ _ h04, k0r4z_pos _ _ _ h04', k0r4z_pos _ _ _ r64⟩
     [] trivial [[(0, 2)], [(2, 6), (6, 2)]] ⟨k0e36_lr02 F r02, k0e36_lr26 F⟩ k0e36_okp
 
-theorem lexAny_of_e63m (F : S0xFac 9 s0x_S24 x) (h0 : 0 < ⟪F.N 0, x 6 - x 3⟫) (h2 : ⟪F.N 2, x 6 - x 3⟫ < 0)
+private theorem lexAny_of_e63m (F : S0xFac 9 s0x_S24 x) (h0 : 0 < ⟪F.N 0, x 6 - x 3⟫) (h2 : ⟪F.N 2, x 6 - x 3⟫ < 0)
     (h04 : ⟪x 0 - x 4, x 6 - x 3⟫ = 0) (h04' : 0 < ⟪x 0 - x 4, x 0 - x 3⟫)
     (r02 : ⟪x 2 - x 0, x 6 - x 3⟫ < 0) (r23 : ⟪x 3 - x 2, x 6 - x 3⟫ < 0)
     (r34 : 0 < ⟪x 4 - x 3, x 6 - x 3⟫) : Gen.LexAny F := by

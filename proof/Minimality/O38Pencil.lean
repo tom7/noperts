@@ -38,7 +38,7 @@ noncomputable def gD (x : Fin 7 → ℝ³) : ℝ :=
 noncomputable def muG (x : Fin 7 → ℝ³) : ℝ :=
   (gI x * (gY x + gK x) + gJ x * (gX x + gK x)) / gS x
 
-theorem gD_eq :
+private theorem gD_eq :
     gD x = det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) ^ 2 := by
   rw [Minimality.SeamT1Neg.gram_det3]
   simp only [gD, gS, gG, gX, gY, gI, gJ, gK]
@@ -112,7 +112,7 @@ theorem gram_rows (F : S0xFac 9 s0x_S24 x) (h : ℝ) :
     rw [hS']
     ring
 
-theorem inner_Z (h : ℝ) (y : ℝ³) :
+private theorem inner_Z (h : ℝ) (y : ℝ³) :
     ⟪y, Zv x h⟫ = aZ x h * ⟪y, x 0 - x 1⟫ + bZ x h * ⟪y, x 2 - x 1⟫ + cZ x h * ⟪y, x 6 - x 1⟫ :=
   Minimality.VVFree.inner_capView_split y _ _ _
 
@@ -185,7 +185,7 @@ theorem cZ_pos (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) {h : ℝ} (hh : -muG x < h)
   linarith
 
 /-- `h - 1` as a linear form in the coordinates -/
-theorem hm1_eq (F : S0xFac 9 s0x_S24 x) (h : ℝ) :
+private theorem hm1_eq (F : S0xFac 9 s0x_S24 x) (h : ℝ) :
     h - 1 = aZ x h * (gG x + gI x) - bZ x h * (gX x + gI x) + cZ x h * (gK x - gJ x) := by
   obtain ⟨r1, r2, -⟩ := gram_rows F h
   linarith
@@ -239,7 +239,7 @@ theorem F0_neg (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) {h : ℝ} (hh : In1 x h) : 
   have := cZ_pos F hO hh.1
   nlinarith
 
-theorem F1_neg (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) {h : ℝ} (hh : In1 x h) : Fv F 1 h < 0 := by
+private theorem F1_neg (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) {h : ℝ} (hh : In1 x h) : Fv F 1 h < 0 := by
   rw [Fv_eq, F.zero 1 0 (by decide), F.zero 1 1 (by decide), F.zero 1 6 (by decide)]
   have := F.neg 1 2 (by decide)
   have := bZ_pos F hO hh.1
@@ -252,7 +252,7 @@ theorem F5_neg (F : S0xFac 9 s0x_S24 x) {h : ℝ} (hh : In1 x h) : Fv F 5 h < 0 
   nlinarith
 
 /-- `F_7 = c7 (beta + gamma - w alpha)`, `c7 = -f7(x1) > 0`. -/
-theorem F7_eq (F : S0xFac 9 s0x_S24 x) (h : ℝ) :
+private theorem F7_eq (F : S0xFac 9 s0x_S24 x) (h : ℝ) :
     Fv F 7 h = (-F.f 7 (x 1)) * (bZ x h + cZ x h - omega3 x * aZ x h) := by
   have hp := p_pos F
   have hwp := w_mul_p F
@@ -286,7 +286,7 @@ theorem hcrown_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) :
   rw [e, hb, inner_comb] at this
   linarith
 
-theorem hu_pos (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) {w : ℝ} :
+private theorem hu_pos (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) {w : ℝ} :
     0 < gG x - 2 * w * gI x + w ^ 2 * gX x := by
   have hcs := cs_strict F hO
   have hX := gX_pos F
@@ -295,7 +295,7 @@ theorem hu_pos (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) {w : ℝ} :
   exact pos_of_mul_pos_right this hX.le
 
 /-- `gate23_of_b17` on `H38Facts` (via `ca_cut`; no box row). -/
-theorem gate23_h38 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : H38Facts x F s t)
+private theorem gate23_h38 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : H38Facts x F s t)
     (hik : ⟪x 0 - x 1, x 2 - x 1⟫ < ⟪x 2 - x 1, x 6 - x 1⟫)
     (hKL : F.f 6 (x 6) ≤ F.f 6 (x 0)) : Gen.LexAny F := by
   have hCR := h38_dom hF
@@ -473,84 +473,84 @@ def rAU : Finset (Fin 9) := {6, 7}
 def rAD : Finset (Fin 9) := {0, 1, 2, 3, 4, 5, 8}
 theorem rA_cyc : S0xCycUD s0x_S24 rAc rAU rAD := by decide
 theorem rA_inj : Function.Injective rAc := by decide
-theorem rA_ok : cnfRU 4 [[(3, 0)], [(0, 1)], [(3, 2)]] = true := by decide
+private theorem rA_ok : cnfRU 4 [[(3, 0)], [(0, 1)], [(3, 2)]] = true := by decide
 
 def rBc : ZMod 5 → Fin 7 := ![6, 2, 5, 3, 4]
 def rBU : Finset (Fin 9) := {6, 7, 8}
 def rBD : Finset (Fin 9) := {0, 1, 2, 3, 4, 5}
 theorem rB_cyc : S0xCycUD s0x_S24 rBc rBU rBD := by decide
 theorem rB_inj : Function.Injective rBc := by decide
-theorem rB_ok : cnfRU 5 [[(0, 1)], [(1, 2)], [(4, 3), (2, 3)]] = true := by decide
+private theorem rB_ok : cnfRU 5 [[(0, 1)], [(1, 2)], [(4, 3), (2, 3)]] = true := by decide
 
 def rCc : ZMod 6 → Fin 7 := ![0, 6, 2, 5, 3, 4]
 def rCU : Finset (Fin 9) := {4, 6, 7, 8}
 def rCD : Finset (Fin 9) := {0, 1, 2, 3, 5}
-theorem rC_cyc : S0xCycUD s0x_S24 rCc rCU rCD := by decide
-theorem rC_inj : Function.Injective rCc := by decide
-theorem rC_ok : cnfRU 6 [[(0, 1)], [(1, 2)], [(2, 3)], [(5, 4), (3, 4)]] = true := by decide
+private theorem rC_cyc : S0xCycUD s0x_S24 rCc rCU rCD := by decide
+private theorem rC_inj : Function.Injective rCc := by decide
+private theorem rC_ok : cnfRU 6 [[(0, 1)], [(1, 2)], [(2, 3)], [(5, 4), (3, 4)]] = true := by decide
 
 def rDc : ZMod 4 → Fin 7 := ![6, 2, 3, 4]
 def rDU : Finset (Fin 9) := {7, 8}
 def rDD : Finset (Fin 9) := {0, 1, 2, 3, 4, 5, 6}
-theorem rD_cyc : S0xCycUD s0x_S24 rDc rDU rDD := by decide
-theorem rD_inj : Function.Injective rDc := by decide
-theorem rD_ok : cnfRU 4 [[(0, 1)], [(1, 2)]] = true := by decide
+private theorem rD_cyc : S0xCycUD s0x_S24 rDc rDU rDD := by decide
+private theorem rD_inj : Function.Injective rDc := by decide
+private theorem rD_ok : cnfRU 4 [[(0, 1)], [(1, 2)]] = true := by decide
 
 def rEc : ZMod 5 → Fin 7 := ![0, 6, 2, 3, 4]
 def rEU : Finset (Fin 9) := {4, 7, 8}
 def rED : Finset (Fin 9) := {0, 1, 2, 3, 5, 6}
-theorem rE_cyc : S0xCycUD s0x_S24 rEc rEU rED := by decide
-theorem rE_inj : Function.Injective rEc := by decide
-theorem rE_ok : cnfRU 5 [[(0, 1)], [(1, 2)], [(2, 3)]] = true := by decide
+private theorem rE_cyc : S0xCycUD s0x_S24 rEc rEU rED := by decide
+private theorem rE_inj : Function.Injective rEc := by decide
+private theorem rE_ok : cnfRU 5 [[(0, 1)], [(1, 2)], [(2, 3)]] = true := by decide
 
 def rFc : ZMod 4 → Fin 7 := ![0, 6, 2, 5]
 def rFU : Finset (Fin 9) := {3, 4, 6, 7, 8}
 def rFD : Finset (Fin 9) := {0, 1, 2, 5}
-theorem rF_cyc : S0xCycUD s0x_S24 rFc rFU rFD := by decide
-theorem rF_inj : Function.Injective rFc := by decide
-theorem rF_ok : cnfRU 4 [[(0, 1)], [(1, 2)], [(2, 3)]] = true := by decide
+private theorem rF_cyc : S0xCycUD s0x_S24 rFc rFU rFD := by decide
+private theorem rF_inj : Function.Injective rFc := by decide
+private theorem rF_ok : cnfRU 4 [[(0, 1)], [(1, 2)], [(2, 3)]] = true := by decide
 
 def rF7c : ZMod 4 → Fin 7 := ![0, 5, 2, 6]
 def rF7U : Finset (Fin 9) := {3, 4, 6, 7, 8}
 def rF7D : Finset (Fin 9) := {0, 1, 2, 5}
-theorem rF7_cyc : S0xCycUD s0x_S24 rF7c rF7U rF7D := by decide
-theorem rF7_inj : Function.Injective rF7c := by decide
-theorem rF7_ok : cnfRU 4 [[(0, 1)], [(1, 2)], [(2, 3)]] = true := by decide
+private theorem rF7_cyc : S0xCycUD s0x_S24 rF7c rF7U rF7D := by decide
+private theorem rF7_inj : Function.Injective rF7c := by decide
+private theorem rF7_ok : cnfRU 4 [[(0, 1)], [(1, 2)], [(2, 3)]] = true := by decide
 
 def rGc : ZMod 5 → Fin 7 := ![0, 5, 3, 2, 6]
 def rGU : Finset (Fin 9) := {3, 4, 7, 8}
 def rGD : Finset (Fin 9) := {0, 1, 2, 5, 6}
-theorem rG_cyc : S0xCycUD s0x_S24 rGc rGU rGD := by decide
-theorem rG_inj : Function.Injective rGc := by decide
-theorem rG_ok : cnfRU 5 [[(0, 1)], [(0, 4)], [(4, 3)], [(3, 2)]] = true := by decide
+private theorem rG_cyc : S0xCycUD s0x_S24 rGc rGU rGD := by decide
+private theorem rG_inj : Function.Injective rGc := by decide
+private theorem rG_ok : cnfRU 5 [[(0, 1)], [(0, 4)], [(4, 3)], [(3, 2)]] = true := by decide
 
 def rHc : ZMod 5 → Fin 7 := ![0, 5, 2, 6, 4]
 def rHU : Finset (Fin 9) := {3, 6, 7, 8}
 def rHD : Finset (Fin 9) := {0, 1, 2, 4, 5}
-theorem rH_cyc : S0xCycUD s0x_S24 rHc rHU rHD := by decide
-theorem rH_inj : Function.Injective rHc := by decide
-theorem rH_ok : cnfRU 5 [[(4, 3)], [(3, 2)], [(2, 1)]] = true := by decide
+private theorem rH_cyc : S0xCycUD s0x_S24 rHc rHU rHD := by decide
+private theorem rH_inj : Function.Injective rHc := by decide
+private theorem rH_ok : cnfRU 5 [[(4, 3)], [(3, 2)], [(2, 1)]] = true := by decide
 
 def rH7c : ZMod 5 → Fin 7 := ![0, 5, 2, 6, 4]
 def rH7U : Finset (Fin 9) := {3, 6, 7, 8}
 def rH7D : Finset (Fin 9) := {0, 1, 2, 4, 5}
-theorem rH7_cyc : S0xCycUD s0x_S24 rH7c rH7U rH7D := by decide
-theorem rH7_inj : Function.Injective rH7c := by decide
-theorem rH7_ok : cnfRU 5 [[(0, 1)], [(1, 2)], [(2, 3)]] = true := by decide
+private theorem rH7_cyc : S0xCycUD s0x_S24 rH7c rH7U rH7D := by decide
+private theorem rH7_inj : Function.Injective rH7c := by decide
+private theorem rH7_ok : cnfRU 5 [[(0, 1)], [(1, 2)], [(2, 3)]] = true := by decide
 
 def rIc : ZMod 6 → Fin 7 := ![0, 5, 3, 2, 6, 4]
 def rIU : Finset (Fin 9) := {3, 7, 8}
 def rID : Finset (Fin 9) := {0, 1, 2, 4, 5, 6}
-theorem rI_cyc : S0xCycUD s0x_S24 rIc rIU rID := by decide
-theorem rI_inj : Function.Injective rIc := by decide
-theorem rI_ok : cnfRU 6 [[(0, 1)], [(5, 4)], [(4, 3)], [(3, 2)]] = true := by decide
+private theorem rI_cyc : S0xCycUD s0x_S24 rIc rIU rID := by decide
+private theorem rI_inj : Function.Injective rIc := by decide
+private theorem rI_ok : cnfRU 6 [[(0, 1)], [(5, 4)], [(4, 3)], [(3, 2)]] = true := by decide
 
 def rJc : ZMod 6 → Fin 7 := ![0, 5, 2, 6, 3, 4]
 def rJU : Finset (Fin 9) := {3, 6, 7}
 def rJD : Finset (Fin 9) := {0, 1, 2, 4, 5, 8}
-theorem rJ_cyc : S0xCycUD s0x_S24 rJc rJU rJD := by decide
-theorem rJ_inj : Function.Injective rJc := by decide
-theorem rJ_ok : cnfRU 6 [[(0, 1)], [(1, 2)], [(2, 3)], [(3, 4)]] = true := by decide
+private theorem rJ_cyc : S0xCycUD s0x_S24 rJc rJU rJD := by decide
+private theorem rJ_inj : Function.Injective rJc := by decide
+private theorem rJ_ok : cnfRU 6 [[(0, 1)], [(1, 2)], [(2, 3)], [(3, 4)]] = true := by decide
 
 section rims
 variable (F : S0xFac 9 s0x_S24 x) (b d1 d2 : ℝ³)
@@ -578,56 +578,56 @@ theorem rC (hu4 : LP F b d1 d2 4) (hu6 : LP F b d1 d2 6) (hu7 : LP F b d1 d2 7) 
     (by simp only [rCD, Finset.mem_insert, Finset.mem_singleton, forall_eq_or_imp, forall_eq]; exact ⟨hd0, hd1, hd2, hd3, hd5⟩)
     [[(0, 1)], [(1, 2)], [(2, 3)], [(5, 4), (3, 4)]] (by simp only [CnfP, AllP, AnyP]; exact ⟨l0, l1, l2, l3⟩) rC_ok
 
-theorem rD (hu7 : LP F b d1 d2 7) (hu8 : LP F b d1 d2 8) (hd0 : LN F b d1 d2 0) (hd1 : LN F b d1 d2 1) (hd2 : LN F b d1 d2 2) (hd3 : LN F b d1 d2 3) (hd4 : LN F b d1 d2 4) (hd5 : LN F b d1 d2 5) (hd6 : LN F b d1 d2 6)
+private theorem rD (hu7 : LP F b d1 d2 7) (hu8 : LP F b d1 d2 8) (hd0 : LN F b d1 d2 0) (hd1 : LN F b d1 d2 1) (hd2 : LN F b d1 d2 2) (hd3 : LN F b d1 d2 3) (hd4 : LN F b d1 d2 4) (hd5 : LN F b d1 d2 5) (hd6 : LN F b d1 d2 6)
     (l0 : LexLt3 (Z 6) (Z 2)) (l1 : LexLt3 (Z 2) (Z 3)) : Gen.LexAny F :=
   lexAny_core (k := 4) F b d1 d2 rDc (by norm_num) rD_inj rDU rDD rD_cyc
     (by simp only [rDU, Finset.mem_insert, Finset.mem_singleton, forall_eq_or_imp, forall_eq]; exact ⟨hu7, hu8⟩)
     (by simp only [rDD, Finset.mem_insert, Finset.mem_singleton, forall_eq_or_imp, forall_eq]; exact ⟨hd0, hd1, hd2, hd3, hd4, hd5, hd6⟩)
     [[(0, 1)], [(1, 2)]] (by simp only [CnfP, AllP, AnyP]; exact ⟨l0, l1⟩) rD_ok
 
-theorem rE (hu4 : LP F b d1 d2 4) (hu7 : LP F b d1 d2 7) (hu8 : LP F b d1 d2 8) (hd0 : LN F b d1 d2 0) (hd1 : LN F b d1 d2 1) (hd2 : LN F b d1 d2 2) (hd3 : LN F b d1 d2 3) (hd5 : LN F b d1 d2 5) (hd6 : LN F b d1 d2 6)
+private theorem rE (hu4 : LP F b d1 d2 4) (hu7 : LP F b d1 d2 7) (hu8 : LP F b d1 d2 8) (hd0 : LN F b d1 d2 0) (hd1 : LN F b d1 d2 1) (hd2 : LN F b d1 d2 2) (hd3 : LN F b d1 d2 3) (hd5 : LN F b d1 d2 5) (hd6 : LN F b d1 d2 6)
     (l0 : LexLt3 (Z 0) (Z 6)) (l1 : LexLt3 (Z 6) (Z 2)) (l2 : LexLt3 (Z 2) (Z 3)) : Gen.LexAny F :=
   lexAny_core (k := 5) F b d1 d2 rEc (by norm_num) rE_inj rEU rED rE_cyc
     (by simp only [rEU, Finset.mem_insert, Finset.mem_singleton, forall_eq_or_imp, forall_eq]; exact ⟨hu4, hu7, hu8⟩)
     (by simp only [rED, Finset.mem_insert, Finset.mem_singleton, forall_eq_or_imp, forall_eq]; exact ⟨hd0, hd1, hd2, hd3, hd5, hd6⟩)
     [[(0, 1)], [(1, 2)], [(2, 3)]] (by simp only [CnfP, AllP, AnyP]; exact ⟨l0, l1, l2⟩) rE_ok
 
-theorem rF (hu3 : LP F b d1 d2 3) (hu4 : LP F b d1 d2 4) (hu6 : LP F b d1 d2 6) (hu7 : LP F b d1 d2 7) (hu8 : LP F b d1 d2 8) (hd0 : LN F b d1 d2 0) (hd1 : LN F b d1 d2 1) (hd2 : LN F b d1 d2 2) (hd5 : LN F b d1 d2 5)
+private theorem rF (hu3 : LP F b d1 d2 3) (hu4 : LP F b d1 d2 4) (hu6 : LP F b d1 d2 6) (hu7 : LP F b d1 d2 7) (hu8 : LP F b d1 d2 8) (hd0 : LN F b d1 d2 0) (hd1 : LN F b d1 d2 1) (hd2 : LN F b d1 d2 2) (hd5 : LN F b d1 d2 5)
     (l0 : LexLt3 (Z 0) (Z 6)) (l1 : LexLt3 (Z 6) (Z 2)) (l2 : LexLt3 (Z 2) (Z 5)) : Gen.LexAny F :=
   lexAny_core (k := 4) F b d1 d2 rFc (by norm_num) rF_inj rFU rFD rF_cyc
     (by simp only [rFU, Finset.mem_insert, Finset.mem_singleton, forall_eq_or_imp, forall_eq]; exact ⟨hu3, hu4, hu6, hu7, hu8⟩)
     (by simp only [rFD, Finset.mem_insert, Finset.mem_singleton, forall_eq_or_imp, forall_eq]; exact ⟨hd0, hd1, hd2, hd5⟩)
     [[(0, 1)], [(1, 2)], [(2, 3)]] (by simp only [CnfP, AllP, AnyP]; exact ⟨l0, l1, l2⟩) rF_ok
 
-theorem rF7 (hu3 : LP F b d1 d2 3) (hu4 : LP F b d1 d2 4) (hu6 : LP F b d1 d2 6) (hu7 : LP F b d1 d2 7) (hu8 : LP F b d1 d2 8) (hd0 : LN F b d1 d2 0) (hd1 : LN F b d1 d2 1) (hd2 : LN F b d1 d2 2) (hd5 : LN F b d1 d2 5)
+private theorem rF7 (hu3 : LP F b d1 d2 3) (hu4 : LP F b d1 d2 4) (hu6 : LP F b d1 d2 6) (hu7 : LP F b d1 d2 7) (hu8 : LP F b d1 d2 8) (hd0 : LN F b d1 d2 0) (hd1 : LN F b d1 d2 1) (hd2 : LN F b d1 d2 2) (hd5 : LN F b d1 d2 5)
     (l0 : LexLt3 (Z 0) (Z 5)) (l1 : LexLt3 (Z 5) (Z 2)) (l2 : LexLt3 (Z 2) (Z 6)) : Gen.LexAny F :=
   lexAny_core (k := 4) F b d1 d2 rF7c (by norm_num) rF7_inj rF7U rF7D rF7_cyc
     (by simp only [rF7U, Finset.mem_insert, Finset.mem_singleton, forall_eq_or_imp, forall_eq]; exact ⟨hu3, hu4, hu6, hu7, hu8⟩)
     (by simp only [rF7D, Finset.mem_insert, Finset.mem_singleton, forall_eq_or_imp, forall_eq]; exact ⟨hd0, hd1, hd2, hd5⟩)
     [[(0, 1)], [(1, 2)], [(2, 3)]] (by simp only [CnfP, AllP, AnyP]; exact ⟨l0, l1, l2⟩) rF7_ok
 
-theorem rG (hu3 : LP F b d1 d2 3) (hu4 : LP F b d1 d2 4) (hu7 : LP F b d1 d2 7) (hu8 : LP F b d1 d2 8) (hd0 : LN F b d1 d2 0) (hd1 : LN F b d1 d2 1) (hd2 : LN F b d1 d2 2) (hd5 : LN F b d1 d2 5) (hd6 : LN F b d1 d2 6)
+private theorem rG (hu3 : LP F b d1 d2 3) (hu4 : LP F b d1 d2 4) (hu7 : LP F b d1 d2 7) (hu8 : LP F b d1 d2 8) (hd0 : LN F b d1 d2 0) (hd1 : LN F b d1 d2 1) (hd2 : LN F b d1 d2 2) (hd5 : LN F b d1 d2 5) (hd6 : LN F b d1 d2 6)
     (l0 : LexLt3 (Z 0) (Z 5)) (l1 : LexLt3 (Z 0) (Z 6)) (l2 : LexLt3 (Z 6) (Z 2)) (l3 : LexLt3 (Z 2) (Z 3)) : Gen.LexAny F :=
   lexAny_core (k := 5) F b d1 d2 rGc (by norm_num) rG_inj rGU rGD rG_cyc
     (by simp only [rGU, Finset.mem_insert, Finset.mem_singleton, forall_eq_or_imp, forall_eq]; exact ⟨hu3, hu4, hu7, hu8⟩)
     (by simp only [rGD, Finset.mem_insert, Finset.mem_singleton, forall_eq_or_imp, forall_eq]; exact ⟨hd0, hd1, hd2, hd5, hd6⟩)
     [[(0, 1)], [(0, 4)], [(4, 3)], [(3, 2)]] (by simp only [CnfP, AllP, AnyP]; exact ⟨l0, l1, l2, l3⟩) rG_ok
 
-theorem rH (hu3 : LP F b d1 d2 3) (hu6 : LP F b d1 d2 6) (hu7 : LP F b d1 d2 7) (hu8 : LP F b d1 d2 8) (hd0 : LN F b d1 d2 0) (hd1 : LN F b d1 d2 1) (hd2 : LN F b d1 d2 2) (hd4 : LN F b d1 d2 4) (hd5 : LN F b d1 d2 5)
+private theorem rH (hu3 : LP F b d1 d2 3) (hu6 : LP F b d1 d2 6) (hu7 : LP F b d1 d2 7) (hu8 : LP F b d1 d2 8) (hd0 : LN F b d1 d2 0) (hd1 : LN F b d1 d2 1) (hd2 : LN F b d1 d2 2) (hd4 : LN F b d1 d2 4) (hd5 : LN F b d1 d2 5)
     (l0 : LexLt3 (Z 4) (Z 6)) (l1 : LexLt3 (Z 6) (Z 2)) (l2 : LexLt3 (Z 2) (Z 5)) : Gen.LexAny F :=
   lexAny_core (k := 5) F b d1 d2 rHc (by norm_num) rH_inj rHU rHD rH_cyc
     (by simp only [rHU, Finset.mem_insert, Finset.mem_singleton, forall_eq_or_imp, forall_eq]; exact ⟨hu3, hu6, hu7, hu8⟩)
     (by simp only [rHD, Finset.mem_insert, Finset.mem_singleton, forall_eq_or_imp, forall_eq]; exact ⟨hd0, hd1, hd2, hd4, hd5⟩)
     [[(4, 3)], [(3, 2)], [(2, 1)]] (by simp only [CnfP, AllP, AnyP]; exact ⟨l0, l1, l2⟩) rH_ok
 
-theorem rH7 (hu3 : LP F b d1 d2 3) (hu6 : LP F b d1 d2 6) (hu7 : LP F b d1 d2 7) (hu8 : LP F b d1 d2 8) (hd0 : LN F b d1 d2 0) (hd1 : LN F b d1 d2 1) (hd2 : LN F b d1 d2 2) (hd4 : LN F b d1 d2 4) (hd5 : LN F b d1 d2 5)
+private theorem rH7 (hu3 : LP F b d1 d2 3) (hu6 : LP F b d1 d2 6) (hu7 : LP F b d1 d2 7) (hu8 : LP F b d1 d2 8) (hd0 : LN F b d1 d2 0) (hd1 : LN F b d1 d2 1) (hd2 : LN F b d1 d2 2) (hd4 : LN F b d1 d2 4) (hd5 : LN F b d1 d2 5)
     (l0 : LexLt3 (Z 0) (Z 5)) (l1 : LexLt3 (Z 5) (Z 2)) (l2 : LexLt3 (Z 2) (Z 6)) : Gen.LexAny F :=
   lexAny_core (k := 5) F b d1 d2 rH7c (by norm_num) rH7_inj rH7U rH7D rH7_cyc
     (by simp only [rH7U, Finset.mem_insert, Finset.mem_singleton, forall_eq_or_imp, forall_eq]; exact ⟨hu3, hu6, hu7, hu8⟩)
     (by simp only [rH7D, Finset.mem_insert, Finset.mem_singleton, forall_eq_or_imp, forall_eq]; exact ⟨hd0, hd1, hd2, hd4, hd5⟩)
     [[(0, 1)], [(1, 2)], [(2, 3)]] (by simp only [CnfP, AllP, AnyP]; exact ⟨l0, l1, l2⟩) rH7_ok
 
-theorem rI (hu3 : LP F b d1 d2 3) (hu7 : LP F b d1 d2 7) (hu8 : LP F b d1 d2 8) (hd0 : LN F b d1 d2 0) (hd1 : LN F b d1 d2 1) (hd2 : LN F b d1 d2 2) (hd4 : LN F b d1 d2 4) (hd5 : LN F b d1 d2 5) (hd6 : LN F b d1 d2 6)
+private theorem rI (hu3 : LP F b d1 d2 3) (hu7 : LP F b d1 d2 7) (hu8 : LP F b d1 d2 8) (hd0 : LN F b d1 d2 0) (hd1 : LN F b d1 d2 1) (hd2 : LN F b d1 d2 2) (hd4 : LN F b d1 d2 4) (hd5 : LN F b d1 d2 5) (hd6 : LN F b d1 d2 6)
     (l0 : LexLt3 (Z 0) (Z 5)) (l1 : LexLt3 (Z 4) (Z 6)) (l2 : LexLt3 (Z 6) (Z 2)) (l3 : LexLt3 (Z 2) (Z 3)) : Gen.LexAny F :=
   lexAny_core (k := 6) F b d1 d2 rIc (by norm_num) rI_inj rIU rID rI_cyc
     (by simp only [rIU, Finset.mem_insert, Finset.mem_singleton, forall_eq_or_imp, forall_eq]; exact ⟨hu3, hu7, hu8⟩)
@@ -647,21 +647,21 @@ end rims
 
 noncomputable def Hh (x : Fin 7 → ℝ³) : ℝ := (1 - Yf x 5 1 - Yf x 5 2) / Yf x 5 0
 
-theorem Hlt_iff (F : S0xFac 9 s0x_S24 x) (h : ℝ) :
+private theorem Hlt_iff (F : S0xFac 9 s0x_S24 x) (h : ℝ) :
     Hh x < h ↔ 1 < Yf x 5 0 * h + Yf x 5 1 + Yf x 5 2 := by
   obtain ⟨hd, -, -⟩ := yf_pos' F 5 (by decide)
   unfold Hh
   rw [div_lt_iff₀ hd]
   constructor <;> intro h' <;> linarith
 
-theorem lt_Hh_iff (F : S0xFac 9 s0x_S24 x) (h : ℝ) :
+private theorem lt_Hh_iff (F : S0xFac 9 s0x_S24 x) (h : ℝ) :
     h < Hh x ↔ Yf x 5 0 * h + Yf x 5 1 + Yf x 5 2 < 1 := by
   obtain ⟨hd, -, -⟩ := yf_pos' F 5 (by decide)
   unfold Hh
   rw [lt_div_iff₀ hd]
   constructor <;> intro h' <;> linarith
 
-theorem eps_exists (a c : ℝ) (ha : 0 < a) : ∃ e : ℝ, 0 < e ∧ ∀ ε : ℝ, 0 < ε → ε ≤ e → 0 < a + ε * c := by
+private theorem eps_exists (a c : ℝ) (ha : 0 < a) : ∃ e : ℝ, 0 < e ∧ ∀ ε : ℝ, 0 < ε → ε ≤ e → 0 < a + ε * c := by
   refine ⟨a / (|c| + 1), by positivity, fun ε hε hle => ?_⟩
   have h1 : ε * (|c| + 1) ≤ a := by
     calc ε * (|c| + 1) ≤ a / (|c| + 1) * (|c| + 1) := by gcongr
@@ -682,7 +682,7 @@ theorem ln_neg {t : Fin 9} {b d1 d2 : ℝ³} (h : ⟪F.N t, b⟫ < 0) : LN F b d
 theorem ln_tie {t : Fin 9} {b d1 d2 : ℝ³} (h : ⟪F.N t, b⟫ = 0) (h' : ⟪F.N t, d1⟫ < 0) : LN F b d1 d2 t :=
   Or.inr ⟨by rw [h]; simp, Or.inl (neg_pos.2 h')⟩
 
-theorem lex3 (b d1 : ℝ³) : LP F b d1 (F.N 3) 3 ∨ LN F b d1 (F.N 3) 3 := by
+private theorem lex3 (b d1 : ℝ³) : LP F b d1 (F.N 3) 3 ∨ LN F b d1 (F.N 3) 3 := by
   rcases lt_trichotomy ⟪F.N 3, b⟫ 0 with h | h | h
   · exact Or.inr (ln_neg F h)
   · rcases lt_trichotomy ⟪F.N 3, d1⟫ 0 with h' | h' | h'
@@ -693,7 +693,7 @@ theorem lex3 (b d1 : ℝ³) : LP F b d1 (F.N 3) 3 ∨ LN F b d1 (F.N 3) 3 := by
 
 theorem tie4 : ⟪F.N 4, x 2 - x 6⟫ < 0 := by
   rw [F.inner_sub, F.zero 4 6 (by decide)]; have := F.neg 4 2 (by decide); linarith
-theorem tie6 : 0 < ⟪F.N 6, x 2 - x 6⟫ := by
+private theorem tie6 : 0 < ⟪F.N 6, x 2 - x 6⟫ := by
   rw [F.inner_sub, F.zero 6 2 (by decide)]; have := F.neg 6 6 (by decide); linarith
 theorem tie8 : ⟪F.N 8, x 2 - x 6⟫ < 0 := by
   rw [F.inner_sub, F.zero 8 6 (by decide)]; have := F.neg 8 2 (by decide); linarith
@@ -743,16 +743,16 @@ section stmts2
 variable (F : S0xFac 9 s0x_S24 x)
 include F
 
-theorem lpA {t : Fin 9} {b d1 d2 : ℝ³} (h : 0 ≤ ⟪F.N t, b⟫) (h' : 0 < ⟪F.N t, d1⟫) : LP F b d1 d2 t := by
+private theorem lpA {t : Fin 9} {b d1 d2 : ℝ³} (h : 0 ≤ ⟪F.N t, b⟫) (h' : 0 < ⟪F.N t, d1⟫) : LP F b d1 d2 t := by
   rcases h.lt_or_eq with h | h
   · exact lp_pos F h
   · exact lp_tie F h.symm h'
-theorem lnA {t : Fin 9} {b d1 d2 : ℝ³} (h : ⟪F.N t, b⟫ ≤ 0) (h' : ⟪F.N t, d1⟫ < 0) : LN F b d1 d2 t := by
+private theorem lnA {t : Fin 9} {b d1 d2 : ℝ³} (h : ⟪F.N t, b⟫ ≤ 0) (h' : ⟪F.N t, d1⟫ < 0) : LN F b d1 d2 t := by
   rcases h.lt_or_eq with h | h
   · exact ln_neg F h
   · exact ln_tie F h h'
 
-theorem d1_pos : 0 < ⟪x 2 - x 6, x 2 - x 6⟫ := by
+private theorem d1_pos : 0 < ⟪x 2 - x 6, x 2 - x 6⟫ := by
   have hx := Minimality.H24.SAT.inj_of_fac F
   exact real_inner_self_pos.2 (sub_ne_zero.mpr (hx.ne (by decide)))
 
@@ -795,7 +795,7 @@ section stmts3
 variable (F : S0xFac 9 s0x_S24 x)
 include F
 
-theorem dn3_false {s t : ℝ} (hF : H38Facts x F s t) {h : ℝ} (hh : In1 x h) (hH : Hh x < h)
+private theorem dn3_false {s t : ℝ} (hF : H38Facts x F s t) {h : ℝ} (hh : In1 x h) (hH : Hh x < h)
     (hF2 : Fv F 2 h < 0) (h3 : LN F (Zv x h) (x 2 - x 6) (F.N 3) 3) : False := by
   have hCR := h38_dom hF
   have hnl := h38_hnl hF
@@ -836,7 +836,7 @@ theorem dn3_false {s t : ℝ} (hF : H38Facts x F s t) {h : ℝ} (hh : In1 x h) (
       · exact hnl (rD F (Zv x h) (x 2 - x 6) (F.N 3) u7 (lp_pos F h8) n0 n1 n2 h3 n4 n5 n6 l62 l23)
       · exact hfc (facetCell_76 F (Zv x h) (x 2 - x 6) p7 (F5_neg F hh) (not_le.1 h6) (not_lt.1 h8) (tie8 F))
 
-theorem up3_up4_false {s t : ℝ} (hF : H38Facts x F s t) {h : ℝ} (hh : In1 x h) (hH : Hh x < h)
+private theorem up3_up4_false {s t : ℝ} (hF : H38Facts x F s t) {h : ℝ} (hh : In1 x h) (hH : Hh x < h)
     (hF2 : Fv F 2 h < 0) (u3 : LP F (Zv x h) (x 2 - x 6) (F.N 3) 3) (h4 : 0 < Fv F 4 h) : False := by
   have hCR := h38_dom hF
   have hnl := h38_hnl hF
@@ -866,7 +866,7 @@ theorem up3_up4_false {s t : ℝ} (hF : H38Facts x F s t) {h : ℝ} (hh : In1 x 
   · exact hnl (rF F (Zv x h) (x 2 - x 6) (F.N 3) u3 u4 (lpA F h6 (tie6 F)) u7 u8 n0 n1 n2 n5 l06 l62 l25)
   · exact hnl (rG F (Zv x h) (x 2 - x 6) (F.N 3) u3 u4 u7 u8 n0 n1 n2 n5 (ln_neg F (not_le.1 h6)) l05 l06 l62 l23)
 
-theorem up3_dn4_false {s t : ℝ} (hF : H38Facts x F s t) {h : ℝ} (hh : In1 x h) (hH : Hh x < h)
+private theorem up3_dn4_false {s t : ℝ} (hF : H38Facts x F s t) {h : ℝ} (hh : In1 x h) (hH : Hh x < h)
     (hF2 : Fv F 2 h < 0) (u3 : LP F (Zv x h) (x 2 - x 6) (F.N 3) 3) (h4 : Fv F 4 h ≤ 0) (h8 : 0 < Fv F 8 h)
     (hD4 : Yf x 4 0 * h + Yf x 4 1 + Yf x 4 2 < 1) : False := by
   have hCR := h38_dom hF
@@ -922,11 +922,11 @@ section stmts7
 variable (F : S0xFac 9 s0x_S24 x)
 include F
 
-theorem tie4' : 0 < ⟪F.N 4, x 6 - x 2⟫ := by
+private theorem tie4' : 0 < ⟪F.N 4, x 6 - x 2⟫ := by
   rw [F.inner_sub, F.zero 4 6 (by decide)]; have := F.neg 4 2 (by decide); linarith
-theorem tie8' : 0 < ⟪F.N 8, x 6 - x 2⟫ := by
+private theorem tie8' : 0 < ⟪F.N 8, x 6 - x 2⟫ := by
   rw [F.inner_sub, F.zero 8 6 (by decide)]; have := F.neg 8 2 (by decide); linarith
-theorem d1_pos' : 0 < ⟪x 6 - x 2, x 6 - x 2⟫ := by
+private theorem d1_pos' : 0 < ⟪x 6 - x 2, x 6 - x 2⟫ := by
   have hx := Minimality.H24.SAT.inj_of_fac F
   exact real_inner_self_pos.2 (sub_ne_zero.mpr (hx.ne (by decide)))
 
@@ -1128,11 +1128,11 @@ theorem subA_pure {g i j k X Y m α β γ h : ℝ}
   push Not at hc
   nlinarith [mul_nonneg (sub_pos.2 hh).le hc]
 
-theorem gm_eqs (x : Fin 7 → ℝ³) : Gm x 0 0 = gG x ∧ Gm x 1 1 = gX x ∧ Gm x 2 2 = gY x ∧ Gm x 0 1 = -gI x ∧
+private theorem gm_eqs (x : Fin 7 → ℝ³) : Gm x 0 0 = gG x ∧ Gm x 1 1 = gX x ∧ Gm x 2 2 = gY x ∧ Gm x 0 1 = -gI x ∧
     Gm x 0 2 = -gJ x ∧ Gm x 1 2 = -gK x := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [Gm, Minimality.CoverOB1.frameGram, gG, gX, gY, gI, gJ, gK]
 
-theorem hLU_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : B17Facts x F s t) :
+private theorem hLU_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : B17Facts x F s t) :
     ((gX x + gI x) * o5_of x + (gJ x - gK x)) * (gI x - gJ x) +
       ((gG x + gI x) * o5_of x - (gJ x - gK x)) * (-gK x - gX x) +
       ((gX x + gI x) + (gG x + gI x)) * (gY x + gK x) < 0 := by
@@ -1161,7 +1161,7 @@ theorem hLU_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : B17Facts x F s t) :
   simp only [A025, B025, delta012, g00, g11, g22, g01, g02, g12] at key2
   linarith
 
-theorem f2_expr (F : S0xFac 9 s0x_S24 x) (h : ℝ) :
+private theorem f2_expr (F : S0xFac 9 s0x_S24 x) (h : ℝ) :
     Fv F 2 h = (-F.f 2 (x 1)) * (aZ x h + bZ x h - o5_of x * cZ x h) := by
   obtain ⟨hd, he, hf⟩ := yf_pos' F 5 (by decide)
   have e := f_expand F 2 5
@@ -1173,7 +1173,7 @@ theorem f2_expr (F : S0xFac 9 s0x_S24 x) (h : ℝ) :
   rw [Fv_eq, F.zero 2 0 (by decide), F.zero 2 2 (by decide)]
   linear_combination (cZ x h) * hδ
 
-theorem gX_ge : gI x ^ 2 ≤ gG x * gX x := by
+private theorem gX_ge : gI x ^ 2 ≤ gG x * gX x := by
   have := real_inner_mul_inner_self_le (x 0 - x 1) (x 2 - x 1)
   simp only [gI, gG, gX]; nlinarith
 
@@ -1208,7 +1208,7 @@ theorem crownj_pure {g i j k X p q r w : ℝ} (hw : 0 < w)
   push Not at hn
   nlinarith [mul_lt_mul_of_pos_left hn (by linarith : (0:ℝ) < r)]
 
-theorem pure3 {g i j k X Y w : ℝ} (hw : 1 ≤ w) (hi : 0 ≤ i) (hk : 0 ≤ k)
+private theorem pure3 {g i j k X Y w : ℝ} (hw : 1 ≤ w) (hi : 0 ≤ i) (hk : 0 ≤ k)
     (hmir : g + j ≤ w * (Y + j)) (hbox : w * (X + i) ≤ g + i) (hcj : w * (j + w * k) ≤ g - w * i) :
     X ≤ w * Y ∧ j ≤ w * Y := by
   have hw0 : 0 < w := by linarith
@@ -1225,7 +1225,7 @@ theorem pure3 {g i j k X Y w : ℝ} (hw : 1 ≤ w) (hi : 0 ≤ i) (hk : 0 ≤ k)
     push Not at hc
     nlinarith [mul_lt_mul_of_pos_left hc hw0]
 
-theorem pure1 {p q r w K L α β γ : ℝ} (hp : 0 < p) (hwp : w * p = q + r - 1) (hq : q ≤ 1)
+private theorem pure1 {p q r w K L α β γ : ℝ} (hp : 0 < p) (hwp : w * p = q + r - 1) (hq : q ≤ 1)
     (hK0 : 0 ≤ K) (hK1 : K < 1) (eq1 : p * L + r * K = 1 - q) (hα : 0 < α) (hβ : 0 < β)
     (h7 : 0 < β + γ - w * α) : 0 < L * α + β + K * γ := by
   have hid : p * (L * α + β + K * γ) = K * p * (β + γ - w * α) + (1 - K) * p * β + (1 - q) * (1 - K) * α := by
@@ -1237,7 +1237,7 @@ theorem pure1 {p q r w K L α β γ : ℝ} (hp : 0 < p) (hwp : w * p = q + r - 1
   push Not at hc
   nlinarith [mul_nonpos_of_nonneg_of_nonpos hp.le hc]
 
-theorem pure2 {i j k X Y w K L α β γ : ℝ} (hw : 1 ≤ w) (hi : 0 ≤ i) (hk : 0 ≤ k) (hY : 0 < Y)
+private theorem pure2 {i j k X Y w K L α β γ : ℝ} (hw : 1 ≤ w) (hi : 0 ≤ i) (hk : 0 ≤ k) (hY : 0 < Y)
     (e2 : -i * α + X * β - k * γ = 1) (e3 : -j * α - k * β + Y * γ = 1)
     (hX : X ≤ w * Y) (hj : j ≤ w * Y) (hα : 0 < α) (hβ : 0 < β) (hK : K < 0) (hL : L = -w * K) (hL1 : L < 1) :
     0 < L * α + β + K * γ := by
@@ -1252,7 +1252,7 @@ theorem pure2 {i j k X Y w K L α β γ : ℝ} (hw : 1 ≤ w) (hi : 0 ≤ i) (hk
   rw [e]
   nlinarith [mul_pos hβ (sub_pos.2 hL1)]
 
-theorem aux_pos_div {a b : ℝ} (hb : 0 < b) (h : a / b < 0) : a < 0 := by
+private theorem aux_pos_div {a b : ℝ} (hb : 0 < b) (h : a / b < 0) : a < 0 := by
   by_contra hc; push Not at hc; exact absurd (div_nonneg hc hb.le) (not_le.2 h)
 
 section subBlem
@@ -1287,12 +1287,12 @@ theorem Kc_eqs : Yf x 3 0 * Lc F + Yf x 3 2 * Kc F = 1 - Yf x 3 1 ∧
   · field_simp; linarith
   · field_simp; linarith
 
-theorem Kc_lt : Kc F < 1 := by
+private theorem Kc_lt : Kc F < 1 := by
   unfold Kc; rw [div_lt_one (c6_pos F)]; have := F.neg 6 6 (by decide); linarith
 theorem Lc_lt : Lc F < 1 := by
   unfold Lc; rw [div_lt_one (c6_pos F)]; have := F.neg 6 0 (by decide); linarith
 
-theorem Fv6_eq (h : ℝ) : Fv F 6 h = (-F.f 6 (x 1)) * (Lc F * aZ x h + bZ x h + Kc F * cZ x h) := by
+private theorem Fv6_eq (h : ℝ) : Fv F 6 h = (-F.f 6 (x 1)) * (Lc F * aZ x h + bZ x h + Kc F * cZ x h) := by
   have h6 := c6_pos F
   have hne : F.f 6 (x 1) ≠ 0 := by intro h; rw [h] at h6; simp at h6
   rw [Fv_eq, F.zero 6 2 (by decide)]
@@ -1300,7 +1300,7 @@ theorem Fv6_eq (h : ℝ) : Fv F 6 h = (-F.f 6 (x 1)) * (Lc F * aZ x h + bZ x h +
   field_simp
   ring
 
-theorem sev5 : Yf x 5 1 + Yf x 5 2 - omega3 x * Yf x 5 0 < 1 := by
+private theorem sev5 : Yf x 5 1 + Yf x 5 2 - omega3 x * Yf x 5 0 < 1 := by
   have e75 := f_expand F 7 5
   rw [cA7_eq F, F.zero 7 2 (by decide), F.zero 7 6 (by decide)] at e75
   have n5 := F.neg 7 5 (by decide)

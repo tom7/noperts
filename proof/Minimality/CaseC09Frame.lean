@@ -304,7 +304,7 @@ theorem eval_dec (φ : ℝ³ →ᵃ[ℝ] ℝ) {v p q w e : ℝ³} {X Y Z : ℝ}
 
 /-- **The frame from the triple-tie data** (core, after the far ends are identified as
 `x 3`, `x 5` and `e` is oriented so that `x 1` is above the plane of `x 0, x 3, x 5`). -/
-theorem frame09_core (x : Fin 7 → ℝ³) (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ)
+private theorem frame09_core (x : Fin 7 → ℝ³) (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ)
     (hf1 : ∀ i : Fin 7, (i ∈ ({0, 1, 3, 4} : Finset (Fin 7)) → f1 (x i) = 0) ∧
       (i ∉ ({0, 1, 3, 4} : Finset (Fin 7)) → f1 (x i) < 0))
     (hf2 : ∀ i : Fin 7, (i ∈ ({0, 2, 5, 6} : Finset (Fin 7)) → f2 (x i) = 0) ∧
@@ -510,7 +510,7 @@ theorem frame09_core (x : Fin 7 → ℝ³) (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ)
 
 /-! ### From `TriGenPar ∧ ¬TriGenTieO` to the frame -/
 
-lemma two_sided_real {Zm Zm' c : ℝ} (h : Zm * c < 0) (h' : Zm' * c < 0)
+private lemma two_sided_real {Zm Zm' c : ℝ} (h : Zm * c < 0) (h' : Zm' * c < 0)
     (h1 : 0 ≤ Zm ∨ 0 ≤ Zm') (h2 : Zm ≤ 0 ∨ Zm' ≤ 0) : False := by
   rcases lt_trichotomy c 0 with hc | hc | hc
   · have a : 0 < Zm := by
@@ -525,7 +525,7 @@ lemma two_sided_real {Zm Zm' c : ℝ} (h : Zm * c < 0) (h' : Zm' * c < 0)
       by_contra ha; push Not at ha; nlinarith [mul_nonneg ha hc.le]
     rcases h1 with h1 | h1 <;> linarith
 
-theorem two_sided_of_not_oneSided {Q : Finset ℝ³} {v p m m' : ℝ³} {g : ℝ³ → ℝ}
+private theorem two_sided_of_not_oneSided {Q : Finset ℝ³} {v p m m' : ℝ³} {g : ℝ³ → ℝ}
     (hQ : ∀ y ∈ Q, y = v ∨ y = p ∨ y = m ∨ y = m')
     (h : ¬ OneSided Q v p g) : (g v ≤ g m ∨ g v ≤ g m') ∧ (g m ≤ g v ∨ g m' ≤ g v) := by
   constructor

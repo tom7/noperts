@@ -22,14 +22,14 @@ namespace Minimality.A38
 
 variable {x : Fin 7 → ℝ³}
 
-theorem vol3_self' (a b : ℝ³) : vol3 a b a = 0 := by
+private theorem vol3_self' (a b : ℝ³) : vol3 a b a = 0 := by
   simp only [vol3]; ring
 
 /-! ## (A) the rim `0625` closer (A38 sec. 2) -/
 
 def rimM0625 : ZMod 4 → Fin 7 := ![0, 6, 2, 5]
-theorem rimM0625_inj : Function.Injective rimM0625 := by decide
-theorem rimM0625_cyc : S0xCycUD s0x_S24 rimM0625 {3, 4, 6, 7, 8} {0, 1, 2, 5} := by decide +kernel
+private theorem rimM0625_inj : Function.Injective rimM0625 := by decide
+private theorem rimM0625_cyc : S0xCycUD s0x_S24 rimM0625 {3, 4, 6, 7, 8} {0, 1, 2, 5} := by decide +kernel
 
 /-- generic closer on `0625` (up `3,4,6,7,8`, down `0,1,2,5`). -/
 theorem rimM0625_closer (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)

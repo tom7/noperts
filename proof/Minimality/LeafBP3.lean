@@ -35,7 +35,7 @@ theorem p3_gm11 (x : Fin 7 → ℝ³) : Gm x 1 1 = ⟪x 2 - x 1, x 2 - x 1⟫ :=
 theorem p3_gm12 (x : Fin 7 → ℝ³) : Gm x 1 2 = ⟪x 2 - x 1, x 6 - x 1⟫ := by simp [Gm, frameGram]
 theorem p3_gm22 (x : Fin 7 → ℝ³) : Gm x 2 2 = ⟪x 6 - x 1, x 6 - x 1⟫ := by simp [Gm, frameGram]
 
-theorem p3_e3 (F : S0xFac 9 s0x_S24 x) : Yf x 3 0 * omega3 x = Yf x 3 1 + Yf x 3 2 - 1 := by
+private theorem p3_e3 (F : S0xFac 9 s0x_S24 x) : Yf x 3 0 * omega3 x = Yf x 3 1 + Yf x 3 2 - 1 := by
   have y := TailK1aClose.yf_obl F 3
   have h := (M4.type24OfFac F).eq3
   rw [y.1, y.2.1, y.2.2]; linarith

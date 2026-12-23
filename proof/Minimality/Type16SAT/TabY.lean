@@ -31,7 +31,7 @@ def triOfY (a b c : Nat) : S3 :=
     | some r => r.ent
     | none => ((fastFind triTreeY a b c).map fun r => r.ent).getD zeroS
 
-theorem triOfY_eq (a b c : Nat) : triOfY a b c =
+private theorem triOfY_eq (a b c : Nat) : triOfY a b c =
     match triRoutes.find? fun r => r.1 == (a, b, c) with
     | some r => r.2.ent
     | none =>
@@ -50,7 +50,7 @@ def tab3Y : Tab := ⟨triOfY, nlOf, fup3⟩
 def hasKeyY (a b c : Nat) : Bool :=
   hasKeyX a b c || (fastFind triTreeY a b c).isSome
 
-theorem hasKeyY_eq (a b c : Nat) : hasKeyY a b c =
+private theorem hasKeyY_eq (a b c : Nat) : hasKeyY a b c =
     (hasKey3 triRoutes a b c || hasKey3 triRoutesX a b c || hasKey3 triRoutesY a b c) := by
   unfold hasKeyY
   rw [hasKeyX_eq, hasKey3.eq_def triRoutesY, triTreeY_find, Option.isSome_map]

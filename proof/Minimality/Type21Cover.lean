@@ -229,14 +229,14 @@ theorem type21_id_s1 {a a' b b' c c' : ℝ³} {l m : ℝ³ → ℝ}
     galeD l m c a - galeD l m b' c - galeD l m c' c = galeD l m b c - galeD l m c a' := by
   type21_ring hl hm
 
-theorem type21_id_D135 {a a' b b' c c' : ℝ³} {l m : ℝ³ → ℝ}
+private theorem type21_id_D135 {a a' b b' c c' : ℝ³} {l m : ℝ³ → ℝ}
     (hl : IsDep a a' b b' c c' l) (hm : IsDep a a' b b' c c' m) :
     galeD l m a b * galeD l m c a - galeD l m a b * galeD l m b' c - galeD l m c a *
       galeD l m b c' = -(galeD l m c a' * galeD l m a b - galeD l m b c * galeD l m a b +
       galeD l m b c * galeD l m c' a) := by
   type21_ring hl hm
 
-theorem type21_id_kE {a a' b b' c c' : ℝ³} {l m : ℝ³ → ℝ}
+private theorem type21_id_kE {a a' b b' c c' : ℝ³} {l m : ℝ³ → ℝ}
     (hl : IsDep a a' b b' c c' l) (hm : IsDep a a' b b' c c' m) :
     (galeD l m a' b' * galeD l m c a + galeD l m b' c * (galeD l m c' a' - galeD l m a' b')) *
       galeD l m a' a + (galeD l m c' a' - galeD l m a' b') * (galeD l m a' a * (galeD l m b c -
@@ -244,7 +244,7 @@ theorem type21_id_kE {a a' b b' c c' : ℝ³} {l m : ℝ³ → ℝ}
       (galeD l m c a' - galeD l m a' b) := by
   type21_ring hl hm
 
-theorem type21_id_kA2 {a a' b b' c c' : ℝ³} {l m : ℝ³ → ℝ}
+private theorem type21_id_kA2 {a a' b b' c c' : ℝ³} {l m : ℝ³ → ℝ}
     (hl : IsDep a a' b b' c c' l) (hm : IsDep a a' b b' c c' m) :
     (galeD l m a' b' * galeD l m c a + galeD l m b' c * (galeD l m c' a' - galeD l m a' b')) *
       (galeD l m b c - galeD l m c a) + (galeD l m b' c' - galeD l m a' b') * ((galeD l m c a -
@@ -252,7 +252,7 @@ theorem type21_id_kA2 {a a' b b' c c' : ℝ³} {l m : ℝ³ → ℝ}
       galeD l m b c * galeD l m b' c * (galeD l m c' a' - galeD l m b' c') := by
   type21_ring hl hm
 
-theorem type21_id_kAS {a a' b b' c c' : ℝ³} {l m : ℝ³ → ℝ}
+private theorem type21_id_kAS {a a' b b' c c' : ℝ³} {l m : ℝ³ → ℝ}
     (hl : IsDep a a' b b' c c' l) (hm : IsDep a a' b b' c c' m) :
     (galeD l m a' b' * galeD l m c a + galeD l m b' c * (galeD l m c' a' - galeD l m a' b')) *
       (galeD l m b c - galeD l m c a) + (galeD l m c' a' - galeD l m a' b') * ((galeD l m c a -
@@ -260,7 +260,7 @@ theorem type21_id_kAS {a a' b b' c c' : ℝ³} {l m : ℝ³ → ℝ}
       galeD l m c a * galeD l m c a' * (galeD l m c' a' - galeD l m b' c') := by
   type21_ring hl hm
 
-theorem type21_id_kFS {a a' b b' c c' : ℝ³} {l m : ℝ³ → ℝ}
+private theorem type21_id_kFS {a a' b b' c c' : ℝ³} {l m : ℝ³ → ℝ}
     (hl : IsDep a a' b b' c c' l) (hm : IsDep a a' b b' c c' m) :
     (galeD l m a' b' * galeD l m c a + galeD l m b' c * (galeD l m c' a' - galeD l m a' b')) *
       (galeD l m b c' - galeD l m a' b) + (galeD l m c' a' - galeD l m a' b') * (-((galeD l m c a
@@ -269,7 +269,7 @@ theorem type21_id_kFS {a a' b b' c c' : ℝ³} {l m : ℝ³ → ℝ}
       galeD l m b' c * (galeD l m c' a' - galeD l m a' b') := by
   type21_ring hl hm
 
-theorem type21_id_kF2 {a a' b b' c c' : ℝ³} {l m : ℝ³ → ℝ}
+private theorem type21_id_kF2 {a a' b b' c c' : ℝ³} {l m : ℝ³ → ℝ}
     (hl : IsDep a a' b b' c c' l) (hm : IsDep a a' b b' c c' m) :
     (galeD l m a' b' * galeD l m c a + galeD l m b' c * (galeD l m c' a' - galeD l m a' b')) *
       (galeD l m b c' - galeD l m a' b) + (galeD l m b' c' - galeD l m a' b') * (-((galeD l m c a
@@ -277,12 +277,12 @@ theorem type21_id_kF2 {a a' b b' c c' : ℝ³} {l m : ℝ³ → ℝ}
       galeD l m b' c) + galeD l m b' c * (galeD l m b c' - galeD l m a' b)) := by
   type21_ring hl hm
 
-theorem type21_id_B {a a' b b' c c' : ℝ³} {l m : ℝ³ → ℝ}
+private theorem type21_id_B {a a' b b' c c' : ℝ³} {l m : ℝ³ → ℝ}
     (hl : IsDep a a' b b' c c' l) (hm : IsDep a a' b b' c c' m) :
     galeD l m c' a - galeD l m b c' = galeD l m b' c' - galeD l m c' a' - galeD l m c' c := by
   type21_ring hl hm
 
-theorem type21_id_A1end {a a' b b' c c' : ℝ³} {l m : ℝ³ → ℝ}
+private theorem type21_id_A1end {a a' b b' c c' : ℝ³} {l m : ℝ³ → ℝ}
     (hl : IsDep a a' b b' c c' l) (hm : IsDep a a' b b' c c' m) :
     (galeD l m a b' - galeD l m c' a) * (galeD l m c a' * galeD l m a b -
       galeD l m b c * galeD l m a b + galeD l m b c * galeD l m c' a) -
@@ -331,7 +331,7 @@ theorem type21_f014 {a a' b b' c c' d : ℝ³} (F : OctFacets a a' b b' c c')
 
 /-- The face `134` (`F.a'bc`) in brackets: `[0 5] f(5) = [6 0] f(6)`,
 `[0 5] f(0) = [5 6] f(6)`, and `f(2) = (1 − α − β) f(0) + α f(5) + β f(6)`. -/
-theorem type21_f134 {a a' b b' c c' d : ℝ³} (F : OctFacets a a' b b' c c')
+private theorem type21_f134 {a a' b b' c c' d : ℝ³} (F : OctFacets a a' b b' c c')
     (G : GaleData a a' b b' c c') {α β : ℝ} (hco : d = a + α • (b' - a) + β • (c' - a)) :
     galeD G.l G.m a b' * F.a'bc.f b' = galeD G.l G.m c' a * F.a'bc.f c' ∧
     galeD G.l G.m a b' * F.a'bc.f a = galeD G.l G.m b' c' * F.a'bc.f c' ∧
@@ -375,7 +375,7 @@ theorem type21_f015 {a a' b b' c c' d : ℝ³} (F : OctFacets a a' b b' c c')
 
 /-! ### Lemma 16.2: two dependencies of `K − 6` -/
 
-theorem type21_nodup_O2 {a a' b b' c c' d : ℝ³} {F : OctFacets a a' b b' c c'} (hd : IsCap21 F d) :
+private theorem type21_nodup_O2 {a a' b b' c c' d : ℝ³} {F : OctFacets a a' b b' c c'} (hd : IsCap21 F d) :
     [d, c, b', b, a', a].Nodup := by
   have hnd := F.nodup
   simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false,

@@ -91,7 +91,7 @@ theorem QuadHidden.swap {x y y' p p' m : ℝ³} (h : QuadHidden x y y' p p' m) :
 /-- A point beneath (or on) both facets of a far edge `Q P` of the edge view, strictly
 beneath one, is strictly on the inner side of that edge (`far_edge_pos` for a point
 that need not be a vertex). -/
-theorem far_edge_pos_pt {V : Finset ℝ³} {x x' y P Q : ℝ³} (G : FacetFn V x Q P)
+private theorem far_edge_pos_pt {V : Finset ℝ³} {x x' y P Q : ℝ³} (G : FacetFn V x Q P)
     (H : FacetFn V x' Q P) (hHx : H.f x < 0) (hGy : G.f y < 0) (hq : H.f x < H.f y)
     (href : 0 < det3 (Q - P) (y - P) (y - x)) {m : ℝ³}
     (hm : G.f m ≤ 0 ∧ H.f m ≤ 0 ∧ (G.f m < 0 ∨ H.f m < 0)) :
@@ -109,14 +109,14 @@ theorem far_edge_pos_pt {V : Finset ℝ³} {x x' y P Q : ℝ³} (G : FacetFn V x
 
 /-- A point strictly beneath a vertical facet `x y P` (containing the view `y − x`) is
 strictly on the inner side of the shadow edge `y → P`. -/
-theorem vert_edge_pos_pt {V : Finset ℝ³} {x y P : ℝ³} (G : FacetFn V x y P) {r m : ℝ³}
+private theorem vert_edge_pos_pt {V : Finset ℝ³} {x y P : ℝ³} (G : FacetFn V x y P) {r m : ℝ³}
     (hr : G.f r < 0) (href : 0 < det3 (P - y) (r - y) (y - x)) (hm : G.f m < 0) :
     0 < det3 (P - y) (m - y) (y - x) := by
   refine det3_pos_of_combo G.hN G.hN G.hQ G.hR G.hQ G.hR (α := 1) (β := 0) ?_ href
     (by linarith) (by linarith)
   rw [← G.hN, G.hQ, G.hP]; ring
 
-theorem vert_edge_pos_pt' {V : Finset ℝ³} {x y P : ℝ³} (G : FacetFn V x y P) {r m : ℝ³}
+private theorem vert_edge_pos_pt' {V : Finset ℝ³} {x y P : ℝ³} (G : FacetFn V x y P) {r m : ℝ³}
     (hr : G.f r < 0) (href : 0 < det3 (y - P) (r - P) (y - x)) (hm : G.f m < 0) :
     0 < det3 (y - P) (m - P) (y - x) := by
   refine det3_pos_of_combo G.hN G.hN G.hR G.hQ G.hR G.hQ (α := 1) (β := 0) ?_ href
@@ -124,7 +124,7 @@ theorem vert_edge_pos_pt' {V : Finset ℝ³} {x y P : ℝ³} (G : FacetFn V x y 
   rw [← G.hN, G.hQ, G.hP]; ring
 
 /-- The facet conditions for a hidden point, oriented. -/
-theorem quadHidden_tests {x x' y y' p p' m : ℝ³} (F : OctFacets x x' y y' p p')
+private theorem quadHidden_tests {x x' y y' p p' m : ℝ³} (F : OctFacets x x' y y' p p')
     (hq₁ : F.a'b'c.f x < F.a'b'c.f y) (hq₂ : F.a'b'c'.f x < F.a'b'c'.f y)
     (hor : 0 < det3 (p - y) (p' - y) (y - x))
     (h1 : F.abc.f m < 0) (h2 : F.abc'.f m < 0)

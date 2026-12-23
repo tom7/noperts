@@ -38,7 +38,7 @@ def Refines {ι : Type*} (z z' : ι → ℝ) : Prop :=
   Function.Injective z' ∧ ∀ i j, z i < z j → z' i < z' j
 
 /-- Refinement with prescribed tie-breaks (generic index type). -/
-theorem exists_refinement_tb' {ι : Type*} [Fintype ι] (ν : ι → ℕ) (hν : Function.Injective ν)
+private theorem exists_refinement_tb' {ι : Type*} [Fintype ι] (ν : ι → ℕ) (hν : Function.Injective ν)
     (z : ι → ℝ) (τ : ι → ℕ) :
     ∃ z' : ι → ℝ, Refines z z' ∧ ∀ i j, z i = z j → τ i < τ j → z' i < z' j := by
   classical
@@ -67,12 +67,12 @@ theorem exists_refinement_tb' {ι : Type*} [Fintype ι] (ν : ι → ℕ) (hν :
   · intro i j h h2
     exact mono i j (by simp only [key, Prod.Lex.toLex_lt_toLex]; right; exact ⟨h, Or.inl h2⟩)
 
-theorem exists_refinement_tb {k : ℕ} [NeZero k] (z : ZMod k → ℝ) (τ : ZMod k → ℕ) :
+private theorem exists_refinement_tb {k : ℕ} [NeZero k] (z : ZMod k → ℝ) (τ : ZMod k → ℕ) :
     ∃ z' : ZMod k → ℝ, Refines z z' ∧ ∀ i j, z i = z j → τ i < τ j → z' i < z' j :=
   exists_refinement_tb' (fun i => i.val) (ZMod.val_injective k) z τ
 
 /-- Guided refinement: four distinct positions, ranks `r` compatible with `z`. -/
-theorem exists_refinement_ranks {k : ℕ} [NeZero k] (z : ZMod k → ℝ) (ps : Fin 4 → ZMod k)
+private theorem exists_refinement_ranks {k : ℕ} [NeZero k] (z : ZMod k → ℝ) (ps : Fin 4 → ZMod k)
     (hps : Function.Injective ps) (r : Fin 4 → ℕ) (hr : ∀ i j, z (ps i) < z (ps j) → r i < r j) :
     ∃ z' : ZMod k → ℝ, Refines z z' ∧ ∀ i j, r i < r j → z' (ps i) < z' (ps j) := by
   classical
@@ -89,7 +89,7 @@ theorem exists_refinement_ranks {k : ℕ} [NeZero k] (z : ZMod k → ℝ) (ps : 
   · exact htb _ _ h (by rw [hτ, hτ]; exact hij)
   · exact absurd (hr _ _ h) (by omega)
 
-theorem zig_exists (w0 w1 w2 w3 t : ℝ) (s : Fin 4)
+private theorem zig_exists (w0 w1 w2 w3 t : ℝ) (s : Fin 4)
     (h : ∀ i : Fin 4, i ≠ s → ![w0, w1, w2, w3] i = t) :
     ∃ r : Fin 4 → ℕ, (∀ i j, ![w0, w1, w2, w3] i < ![w0, w1, w2, w3] j → r i < r j) ∧
       ((r 1 < r 0 ∧ r 1 < r 2 ∧ r 3 < r 2 ∧ r 3 < r 0) ∨
@@ -122,7 +122,7 @@ theorem zig_exists (w0 w1 w2 w3 t : ℝ) (s : Fin 4)
       intro i j hij; fin_cases i <;> fin_cases j <;> simp at hij ⊢ <;> linarith
 
 
-theorem no_zig_of_refinements {k : ℕ} [NeZero k] {z : ZMod k → ℝ}
+private theorem no_zig_of_refinements {k : ℕ} [NeZero k] {z : ZMod k → ℝ}
     (H : ∀ z' : ZMod k → ℝ, Refines z z' → IsCyclicUnimodal z')
     (B : ZMod k) {a b c d : ℕ} (hab : a < b) (hbc : b < c) (hcd : c < d) (hdk : d < k)
     (r : Fin 4 → ℕ)
@@ -153,7 +153,7 @@ theorem no_zig_of_refinements {k : ℕ} [NeZero k] {z : ZMod k → ℝ}
   · exact this (Or.inl ⟨by simpa using l _ _ h1, by simpa using l _ _ h2, by simpa using l _ _ h3, by simpa using l _ _ h4⟩)
 
 
-theorem zig_four {k : ℕ} [NeZero k] {z : ZMod k → ℝ}
+private theorem zig_four {k : ℕ} [NeZero k] {z : ZMod k → ℝ}
     (H : ∀ z' : ZMod k → ℝ, Refines z z' → IsCyclicUnimodal z')
     (B : ZMod k) {a b c d : ℕ} (hab : a < b) (hbc : b < c) (hcd : c < d) (hdk : d < k)
     (p0 p1 p2 p3 : ZMod k) (e0 : B + (a : ZMod k) = p0) (e1 : B + (b : ZMod k) = p1)
@@ -163,7 +163,7 @@ theorem zig_four {k : ℕ} [NeZero k] {z : ZMod k → ℝ}
   obtain ⟨r, hr, hz⟩ := zig_exists _ _ _ _ t s h
   exact no_zig_of_refinements H B hab hbc hcd hdk r hr hz
 
-theorem three_equal_false {k : ℕ} [NeZero k] {z : ZMod k → ℝ}
+private theorem three_equal_false {k : ℕ} [NeZero k] {z : ZMod k → ℝ}
     (H : ∀ z' : ZMod k → ℝ, Refines z z' → IsCyclicUnimodal z')
     (i j l m : ZMod k) (hij : i ≠ j) (hil : i ≠ l) (hjl : j ≠ l) (him : i ≠ m) (hjm : j ≠ m)
     (hlm : l ≠ m) (e1 : z i = z j) (e2 : z j = z l) (ho : (j - i).val < (l - i).val) : False := by
@@ -198,7 +198,7 @@ theorem three_equal_false {k : ℕ} [NeZero k] {z : ZMod k → ℝ}
 /-- **Robust unimodality = unimodality at every refinement.**  (R1)-(R3) of §18.0 are exactly what is
 needed; for `k = 3` a tied triangle has only unimodal refinements but is not robust (R2), hence
 `4 ≤ k`.  RISK: the equivalence is not in the tree; check (R3) in the proof. -/
-theorem isRobustUnimodal_iff_refinements {k : ℕ} [NeZero k] (hk : 4 ≤ k) (z : ZMod k → ℝ) :
+private theorem isRobustUnimodal_iff_refinements {k : ℕ} [NeZero k] (hk : 4 ≤ k) (z : ZMod k → ℝ) :
     IsRobustUnimodal z ↔ ∀ z' : ZMod k → ℝ, Refines z z' → IsCyclicUnimodal z' := by
   constructor
   · intro hz z' hr
@@ -245,7 +245,7 @@ theorem isRobustUnimodal_iff_refinements {k : ℕ} [NeZero k] (hk : 4 ≤ k) (z 
 
 /-- The pigeonhole of R2T: if every combination of per-view patterns has a unimodal rim at some
 view, some view is unimodal at all of its own patterns. -/
-theorem exists_good_view {A : Type*} [Fintype A] {S : A → Type*} (U : (a : A) → S a → Prop)
+private theorem exists_good_view {A : Type*} [Fintype A] {S : A → Type*} (U : (a : A) → S a → Prop)
     (hMF : ∀ σ : (a : A) → S a, ∃ a, U a (σ a)) : ∃ a, ∀ s, U a s := by
   by_contra h
   push Not at h
@@ -258,7 +258,7 @@ theorem exists_good_view {A : Type*} [Fintype A] {S : A → Type*} (U : (a : A) 
 /-- The 4-cycle `(top, f1, r, f2)` from the depths `z : Fin 5 → ℝ` indexed `(v, w, f1, r, f2)`. -/
 def edgeRim (z : Fin 5 → ℝ) (top : Fin 5) : ZMod 4 → ℝ := fun i => ![z top, z 2, z 3, z 4] i
 
-theorem nws_of_unimodal4 {z : ZMod 4 → ℝ} (h : IsCyclicUnimodal z) : NWS4 z := by
+private theorem nws_of_unimodal4 {z : ZMod 4 → ℝ} (h : IsCyclicUnimodal z) : NWS4 z := by
   have hz := h.noZig 0 (a := 0) (b := 1) (c := 2) (d := 3) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num)
   have hi := h.1
@@ -287,7 +287,7 @@ theorem nws_of_unimodal4 {z : ZMod 4 → ℝ} (h : IsCyclicUnimodal z) : NWS4 z 
 ties (≥ 3 distinct values).  If at every refinement of the weak order one of the rims `(v,f1,r,f2)`,
 `(w,f1,r,f2)` is unimodal, then one of them is robustly unimodal or `f1 ~ r ~ f2` is a far triple
 tie strictly between `z_w` and `z_v`. -/
-theorem lemma292 (z : Fin 5 → ℝ) (hvw : z 1 < z 0) (hcard : 3 ≤ (univ.image z).card)
+private theorem lemma292 (z : Fin 5 → ℝ) (hvw : z 1 < z 0) (hcard : 3 ≤ (univ.image z).card)
     (hMF : ∀ z' : Fin 5 → ℝ, Refines z z' →
       IsCyclicUnimodal (edgeRim z' 0) ∨ IsCyclicUnimodal (edgeRim z' 1)) :
     IsRobustUnimodal (edgeRim z 0) ∨ IsRobustUnimodal (edgeRim z 1) ∨
@@ -411,7 +411,7 @@ end ViewGroup
 
 
 /-- Unimodality depends only on the strict order. -/
-theorem IsCyclicUnimodal.congr_order {k : ℕ} [NeZero k] {w w' : ZMod k → ℝ}
+private theorem IsCyclicUnimodal.congr_order {k : ℕ} [NeZero k] {w w' : ZMod k → ℝ}
     (h : ∀ i j, w i < w j ↔ w' i < w' j) (hw : IsCyclicUnimodal w) : IsCyclicUnimodal w' := by
   refine ⟨?_, ?_⟩
   · intro i j e
@@ -425,7 +425,7 @@ theorem IsCyclicUnimodal.congr_order {k : ℕ} [NeZero k] {w w' : ZMod k → ℝ
     simp only [h]
 
 /-- Collapsing the ends of `m` edges leaves at least `|S| - m` classes. -/
-theorem exists_collapse {n : ℕ} (E : List (Fin n × Fin n)) :
+private theorem exists_collapse {n : ℕ} (E : List (Fin n × Fin n)) :
     ∃ ψ : Fin n → Fin n, (∀ e ∈ E, ψ e.1 = ψ e.2) ∧
       ∀ S : Finset (Fin n), S.card ≤ (S.image ψ).card + E.length := by
   classical
@@ -468,7 +468,7 @@ theorem exists_collapse {n : ℕ} (E : List (Fin n × Fin n)) :
 
 
 /-- Unimodular maps near the identity realizing small multiples of prescribed tie values. -/
-theorem exists_L_scaled {q : ℕ} (d u : Fin q → ℝ³) (h0 : ∀ t, ⟪d t, u t⟫ = 0)
+private theorem exists_L_scaled {q : ℕ} (d u : Fin q → ℝ³) (h0 : ∀ t, ⟪d t, u t⟫ = 0)
     (hind : TieIndep d u) (c0 : Fin q → ℝ) (P : (ℝ³ →L[ℝ] ℝ³) → Prop)
     (hP : ∀ᶠ L in 𝓝 (1 : ℝ³ →L[ℝ] ℝ³), P L) :
     ∃ ε > 0, ∃ L : ℝ³ →L[ℝ] ℝ³, P L ∧ LinearMap.det (L : ℝ³ →ₗ[ℝ] ℝ³) = 1 ∧
@@ -500,14 +500,14 @@ variable {n : ℕ}
 /-- Labels occurring in some test of the group. -/
 def Used (G : ViewGroup n) (ℓ : Fin n) : Prop := ∃ T ∈ G.tests, ∃ i, T.lab i = ℓ
 
-theorem view_of_mem {G : ViewGroup n} {T : LabTest n} (h : T ∈ G.tests) : T.view = G.view := by
+private theorem view_of_mem {G : ViewGroup n} {T : LabTest n} (h : T ∈ G.tests) : T.view = G.view := by
   cases G with
   | single T0 => simp [tests] at h; subst h; rfl
   | edge u v w f1 r f2 =>
     simp only [tests, List.mem_cons, List.not_mem_nil, or_false] at h
     rcases h with rfl | rfl <;> rfl
 
-theorem mem_quad_iff {α : Type*} (a b c d ℓ : α) :
+private theorem mem_quad_iff {α : Type*} (a b c d ℓ : α) :
     (∃ i : ZMod 4, ![a, b, c, d] i = ℓ) ↔ ℓ = a ∨ ℓ = b ∨ ℓ = c ∨ ℓ = d := by
   constructor
   · rintro ⟨i, rfl⟩
@@ -518,7 +518,7 @@ theorem mem_quad_iff {α : Type*} (a b c d ℓ : α) :
     · exact ⟨2, rfl⟩
     · exact ⟨3, rfl⟩
 
-theorem common_test (y : Fin n → ℝ³) (G : ViewGroup n) (hG : G.Ordered y) {ℓ ℓ' : Fin n}
+private theorem common_test (y : Fin n → ℝ³) (G : ViewGroup n) (hG : G.Ordered y) {ℓ ℓ' : Fin n}
     (hl : G.Used ℓ) (hl' : G.Used ℓ') (e : ⟪y ℓ, G.view y⟫ = ⟪y ℓ', G.view y⟫) :
     ∃ T ∈ G.tests, (∃ i, T.lab i = ℓ) ∧ ∃ j, T.lab j = ℓ' := by
   cases G with
@@ -560,7 +560,7 @@ def RefOn {n : ℕ} {A : Type*} (y : Fin n → ℝ³) (g : A → ViewGroup n) (a
   (∀ ℓ ℓ', (g a).Used ℓ → (g a).Used ℓ' → ρ ℓ = ρ ℓ' → ℓ = ℓ') ∧
   ∀ ℓ ℓ', (g a).Used ℓ → (g a).Used ℓ' → ⟪y ℓ, (g a).view y⟫ < ⟪y ℓ', (g a).view y⟫ → ρ ℓ < ρ ℓ'
 
-theorem r2t_claim {n q : ℕ} {A : Type*} [Fintype A]
+private theorem r2t_claim {n q : ℕ} {A : Type*} [Fintype A]
     (y : Fin n → ℝ³) (g : A → ViewGroup n)
     (hcov : ∀ a, CovView (g a).view)
     (hord : ∀ a, (g a).Ordered y)
@@ -651,7 +651,7 @@ theorem r2t_claim {n q : ℕ} {A : Type*} [Fintype A]
   exact key a _ _ (hUsed a T hT i) (hUsed a T hT j)
 
 
-theorem ViewGroup.used_edge {n : ℕ} (u : (Fin n → ℝ³) → ℝ³) (v w f1 r f2 x : Fin n) :
+private theorem ViewGroup.used_edge {n : ℕ} (u : (Fin n → ℝ³) → ℝ³) (v w f1 r f2 x : Fin n) :
     (ViewGroup.edge u v w f1 r f2).Used x ↔ x = v ∨ x = w ∨ x = f1 ∨ x = r ∨ x = f2 := by
   constructor
   · rintro ⟨T, hT, hi⟩
@@ -668,7 +668,7 @@ theorem ViewGroup.used_edge {n : ℕ} (u : (Fin n → ℝ³) → ℝ³) (v w f1 
     · exact ⟨LabTest.quad u v f1 r f2, List.mem_cons_self, (ViewGroup.mem_quad_iff _ _ _ _ _).2 (by simp [h])⟩
     · exact ⟨LabTest.quad u v f1 r f2, List.mem_cons_self, (ViewGroup.mem_quad_iff _ _ _ _ _).2 (by simp [h])⟩
 
-theorem exists_label_extension {ι : Type*} {n : ℕ} (lab : ι → Fin n) (hinj : Function.Injective lab)
+private theorem exists_label_extension {ι : Type*} {n : ℕ} (lab : ι → Fin n) (hinj : Function.Injective lab)
     (ζ : ι → ℝ) : ∃ ρ : Fin n → ℝ, ∀ i, ρ (lab i) = ζ i := by
   classical
   refine ⟨fun ℓ => if h : ∃ i, lab i = ℓ then ζ h.choose else 0, fun i => ?_⟩

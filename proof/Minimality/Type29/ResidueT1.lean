@@ -40,34 +40,34 @@ structure ShapeT1 (a0 b0 h0 a2 b2 h2 s : ℝ) : Prop where
   hs1 : 1 < s
   d035 : 0 < -((b0 - 1 + h0) * s)
 
-theorem alg_p (a0 b0 h0 a2 b2 h2 s : ℝ) (H : ShapeT1 a0 b0 h0 a2 b2 h2 s) : b0 + h0 < 1 := by
+private theorem alg_p (a0 b0 h0 a2 b2 h2 s : ℝ) (H : ShapeT1 a0 b0 h0 a2 b2 h2 s) : b0 + h0 < 1 := by
   have := H.d035; have := H.hs1; nlinarith
 
-theorem alg_q (a0 b0 h0 a2 b2 h2 s : ℝ) (H : ShapeT1 a0 b0 h0 a2 b2 h2 s) : b2 + h2 < 1 := by
+private theorem alg_q (a0 b0 h0 a2 b2 h2 s : ℝ) (H : ShapeT1 a0 b0 h0 a2 b2 h2 s) : b2 + h2 < 1 := by
   have hp := alg_p _ _ _ _ _ _ _ H
   have h1 := H.hE35; have h2' := H.ha0; have h3 := H.ha2
   by_contra hq
   push Not at hq
   nlinarith [mul_nonneg (neg_nonneg.2 h2'.le) (sub_nonneg.2 hq), mul_pos (neg_pos.2 h3) (sub_pos.2 hp)]
 
-theorem alg_K (a0 b0 h0 a2 b2 h2 s : ℝ) (H : ShapeT1 a0 b0 h0 a2 b2 h2 s) :
+private theorem alg_K (a0 b0 h0 a2 b2 h2 s : ℝ) (H : ShapeT1 a0 b0 h0 a2 b2 h2 s) :
     0 < a0 * (b2 + h2 - 1) - a2 * (b0 + h0 - 1) := by
   have h1 := H.hE35; nlinarith
 
-theorem alg_F (a0 b0 h0 a2 b2 h2 s : ℝ) (H : ShapeT1 a0 b0 h0 a2 b2 h2 s) :
+private theorem alg_F (a0 b0 h0 a2 b2 h2 s : ℝ) (H : ShapeT1 a0 b0 h0 a2 b2 h2 s) :
     0 < b0 * (1 - h2) - b2 * (1 - h0) := by
   have hp := alg_p _ _ _ _ _ _ _ H; have hq := alg_q _ _ _ _ _ _ _ H
   have hb := H.hb0; have he := H.hb2
   nlinarith [mul_pos hb (by linarith : 0 < 1 - h2 - b2), mul_pos (neg_pos.2 he) (by linarith : 0 < 1 - b0 - h0)]
 
-theorem alg_E1 (a0 b0 h0 a2 b2 h2 s : ℝ) (H : ShapeT1 a0 b0 h0 a2 b2 h2 s)
+private theorem alg_E1 (a0 b0 h0 a2 b2 h2 s : ℝ) (H : ShapeT1 a0 b0 h0 a2 b2 h2 s)
     (hpq : b2 + h2 ≤ b0 + h0) :
     a0 * (b0 + h0) * (1 - h2) - a0 * b2 + h0 * a2 * (b0 + h0 - 1) < 0 := by
   have hp := alg_p _ _ _ _ _ _ _ H
   have h5 := H.hF5; have ha := H.ha0
   nlinarith [mul_pos h5 (sub_pos.2 hp), mul_nonneg (neg_pos.2 ha).le (sub_nonneg.2 hpq)]
 
-theorem alg_C0 (a0 b0 h0 a2 b2 h2 s : ℝ) (H : ShapeT1 a0 b0 h0 a2 b2 h2 s)
+private theorem alg_C0 (a0 b0 h0 a2 b2 h2 s : ℝ) (H : ShapeT1 a0 b0 h0 a2 b2 h2 s)
     (hpq : b0 + h0 < b2 + h2) : a0 * (b2 + h2) - a2 * (b0 + h0) < 0 := by
   have hq := alg_q _ _ _ _ _ _ _ H; have hK := alg_K _ _ _ _ _ _ _ H
   have hc := H.ha2
@@ -138,7 +138,7 @@ facets 023 and 356. -/
 noncomputable def VLResT1 (N : NF29 x) : ℝ³ :=
   (N.s * pF N) • (x 3 - x 6) - (kK N + N.s * pF N) • (x 5 - x 6)
 
-theorem inner_VL (N : NF29 x) (t : Fin 9) :
+private theorem inner_VL (N : NF29 x) (t : Fin 9) :
     ⟪(s0x_fac29 N.facets).N t, VLResT1 N⟫ = -(N.D ^ 2) * ((N.s * pF N) * (slk N t 3 - slk N t 6) -
       (kK N + N.s * pF N) * (slk N t 5 - slk N t 6)) := by
   have h1 := (s0x_fac29 N.facets).inner_sub t 3 6
@@ -174,7 +174,7 @@ theorem VL_f7 (N : NF29 x) (ht : N.t = 1) : ⟪(s0x_fac29 N.facets).N 7, VLResT1
 
 /-! ### Depths -/
 
-theorem shapeT1_of (N : NF29 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hC : CellT1Slab N)
+private theorem shapeT1_of (N : NF29 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hC : CellT1Slab N)
     (ht : N.t = 1) : ShapeT1 N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s := by
   obtain ⟨hs1, -⟩ := hC
   have d2 := N.d035; rw [ht] at d2
@@ -202,7 +202,7 @@ theorem VL_depths (N : NF29 x) (ht : N.t = 1) (hUC : ⟪x 3 - x 6, x 5 - x 6⟫ 
   refine ⟨e3, e4, ?_⟩
   linarith
 
-theorem VL_order (N : NF29 x) (ht : N.t = 1) (hUC : ⟪x 3 - x 6, x 5 - x 6⟫ = 0)
+private theorem VL_order (N : NF29 x) (ht : N.t = 1) (hUC : ⟪x 3 - x 6, x 5 - x 6⟫ = 0)
     (hBC : ⟪x 4 - x 6, x 5 - x 6⟫ = 0) (hw : ⟪x 3 - x 6, x 4 - x 6⟫ < 0) (hS : ShapeT1 N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s) :
     ⟪x 1 - x 6, VLResT1 N⟫ < ⟪x 4 - x 6, VLResT1 N⟫ ∧ ⟪x 4 - x 6, VLResT1 N⟫ < 0 ∧ 0 < ⟪x 3 - x 6, VLResT1 N⟫ := by
   obtain ⟨e3, e4, e1⟩ := VL_depths N ht hUC hBC
@@ -222,7 +222,7 @@ theorem VL_order (N : NF29 x) (ht : N.t = 1) (hUC : ⟪x 3 - x 6, x 5 - x 6⟫ =
 
 /-! ### The line view `N023 x N356` : facings -/
 
-theorem VL_signs (N : NF29 x) (ht : N.t = 1) (S : ShapeT1 N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s)
+private theorem VL_signs (N : NF29 x) (ht : N.t = 1) (S : ShapeT1 N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s)
     (hpq : N.b2 + N.h2 ≤ N.b0 + N.h0) :
     ⟪(s0x_fac29 N.facets).N 0, VLResT1 N⟫ ≤ 0 ∧ ⟪(s0x_fac29 N.facets).N 1, VLResT1 N⟫ < 0 ∧
     ⟪(s0x_fac29 N.facets).N 3, VLResT1 N⟫ < 0 ∧ ⟪(s0x_fac29 N.facets).N 5, VLResT1 N⟫ < 0 ∧
@@ -248,12 +248,12 @@ theorem VL_signs (N : NF29 x) (ht : N.t = 1) (S : ShapeT1 N.a0 N.b0 N.h0 N.a2 N.
   · rw [VL_f6 N ht]; exact mul_pos hD (mul_pos (mul_pos hs (sub_pos.2 hq)) h6)
   · rw [VL_f7 N ht]; exact mul_pos hD (mul_pos hs (add_pos hK (mul_pos hs hF)))
 
-theorem VL_f4_pos (N : NF29 x) (ht : N.t = 1) (S : ShapeT1 N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s)
+private theorem VL_f4_pos (N : NF29 x) (ht : N.t = 1) (S : ShapeT1 N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s)
     (hq : 0 < N.b2 + N.h2) : 0 < ⟪(s0x_fac29 N.facets).N 4, VLResT1 N⟫ := by
   rw [VL_f4 N ht]
   exact mul_pos (stageG_D2pos N) (mul_pos (mul_pos N.hs hq) (alg_F _ _ _ _ _ _ _ S))
 
-theorem VL_f4_neg (N : NF29 x) (ht : N.t = 1) (S : ShapeT1 N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s)
+private theorem VL_f4_neg (N : NF29 x) (ht : N.t = 1) (S : ShapeT1 N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s)
     (hq : N.b2 + N.h2 < 0) : ⟪(s0x_fac29 N.facets).N 4, VLResT1 N⟫ < 0 := by
   rw [VL_f4 N ht]
   exact mul_neg_of_pos_of_neg (stageG_D2pos N) (mul_neg_of_neg_of_pos
@@ -275,7 +275,7 @@ theorem VL_cross_ne (N : NF29 x) :
 theorem VL_ne (N : NF29 x) (h3 : 0 < ⟪x 3 - x 6, VLResT1 N⟫) : VLResT1 N ≠ 0 := by
   intro h0; rw [h0, inner_zero_right] at h3; exact lt_irrefl _ h3
 
-theorem VL_robA (N : NF29 x) (ht : N.t = 1) (hUC : ⟪x 3 - x 6, x 5 - x 6⟫ = 0)
+private theorem VL_robA (N : NF29 x) (ht : N.t = 1) (hUC : ⟪x 3 - x 6, x 5 - x 6⟫ = 0)
     (hBC : ⟪x 4 - x 6, x 5 - x 6⟫ = 0) (hw : ⟪x 3 - x 6, x 4 - x 6⟫ < 0)
     (S : ShapeT1 N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s) :
     RobUni (fun i : ZMod 5 => ⟪x ((![1, 2, 3, 6, 4] : ZMod 5 → Fin 7) i), VLResT1 N⟫) := by
@@ -290,7 +290,7 @@ theorem VL_robA (N : NF29 x) (ht : N.t = 1) (hUC : ⟪x 3 - x 6, x 5 - x 6⟫ = 
       rw [sub_self, inner_zero_left]; exact o3
   exact CornerSnap.robUni_of_sub_eq (fun i j => by simp only [inner_sub_left]; ring) hR
 
-theorem VL_robB (N : NF29 x) (ht : N.t = 1) (hUC : ⟪x 3 - x 6, x 5 - x 6⟫ = 0)
+private theorem VL_robB (N : NF29 x) (ht : N.t = 1) (hUC : ⟪x 3 - x 6, x 5 - x 6⟫ = 0)
     (hBC : ⟪x 4 - x 6, x 5 - x 6⟫ = 0) (hw : ⟪x 3 - x 6, x 4 - x 6⟫ < 0)
     (S : ShapeT1 N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s) :
     RobUni (fun i : ZMod 4 => ⟪x ((![2, 3, 6, 4] : ZMod 4 → Fin 7) i), VLResT1 N⟫) := by
@@ -314,14 +314,14 @@ def DnAt (N : NF29 x) (w : ℝ³) (t : Fin 9) : Prop :=
   ⟪(s0x_fac29 N.facets).N t, VLResT1 N⟫ < 0 ∨
     (⟪(s0x_fac29 N.facets).N t, VLResT1 N⟫ = 0 ∧ ⟪(s0x_fac29 N.facets).N t, w⟫ < 0)
 
-theorem lexUResT1 {N : NF29 x} {w : ℝ³} {t : Fin 9} (h : UpAt N w t) :
+private theorem lexUResT1 {N : NF29 x} {w : ℝ³} {t : Fin 9} (h : UpAt N w t) :
     LexPos3 ⟪(s0x_fac29 N.facets).N t, VLResT1 N⟫ ⟪(s0x_fac29 N.facets).N t, w⟫
       ⟪(s0x_fac29 N.facets).N t, (0 : ℝ³)⟫ := by
   rcases h with h | ⟨h0, h1⟩
   · exact Or.inl h
   · exact Or.inr ⟨h0, Or.inl h1⟩
 
-theorem lexDResT1 {N : NF29 x} {w : ℝ³} {t : Fin 9} (h : DnAt N w t) :
+private theorem lexDResT1 {N : NF29 x} {w : ℝ³} {t : Fin 9} (h : DnAt N w t) :
     LexPos3 (-⟪(s0x_fac29 N.facets).N t, VLResT1 N⟫) (-⟪(s0x_fac29 N.facets).N t, w⟫)
       (-⟪(s0x_fac29 N.facets).N t, (0 : ℝ³)⟫) := by
   rcases h with h | ⟨h0, h1⟩
@@ -355,13 +355,13 @@ theorem cycB_ud : S0xCycUD s0x_S29 cycBResT1 ({6, 7} : Finset (Fin 9))
   unfold S0xCycUD; intro i; fin_cases i <;> decide
 
 /-- Facing data of the facets `0, 1, 3, 5, 6, 7` at the tilted view. -/
-theorem VL_tiltFacets (N : NF29 x) (ht : N.t = 1) (S : ShapeT1 N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s)
+private theorem VL_tiltFacets (N : NF29 x) (ht : N.t = 1) (S : ShapeT1 N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s)
     (hpq : N.b2 + N.h2 ≤ N.b0 + N.h0) (w : ℝ³) (hF0 : DnAt N w 0) :
     DnAt N w 0 ∧ DnAt N w 1 ∧ DnAt N w 3 ∧ DnAt N w 5 ∧ UpAt N w 6 ∧ UpAt N w 7 := by
   obtain ⟨-, s1, s3, s5, s6, s7⟩ := VL_signs N ht S hpq
   exact ⟨hF0, Or.inl s1, Or.inl s3, Or.inl s5, Or.inl s6, Or.inl s7⟩
 
-theorem lexLeafA (N : NF29 x) (ht : N.t = 1) (hUC : ⟪x 3 - x 6, x 5 - x 6⟫ = 0)
+private theorem lexLeafA (N : NF29 x) (ht : N.t = 1) (hUC : ⟪x 3 - x 6, x 5 - x 6⟫ = 0)
     (hBC : ⟪x 4 - x 6, x 5 - x 6⟫ = 0) (hw : ⟪x 3 - x 6, x 4 - x 6⟫ < 0)
     (S : ShapeT1 N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s) (hpq : N.b2 + N.h2 ≤ N.b0 + N.h0) (w : ℝ³)
     (hF0 : DnAt N w 0) (h4 : UpAt N w 4) (d2 : DnAt N w 2) (d8 : DnAt N w 8) :
@@ -374,7 +374,7 @@ theorem lexLeafA (N : NF29 x) (ht : N.t = 1) (hUC : ⟪x 3 - x 6, x 5 - x 6⟫ =
   · intro t h; simp only [mem_insert, mem_singleton] at h
     rcases h with rfl | rfl | rfl | rfl | rfl | rfl <;> assumption
 
-theorem lexLeafB (N : NF29 x) (ht : N.t = 1) (hUC : ⟪x 3 - x 6, x 5 - x 6⟫ = 0)
+private theorem lexLeafB (N : NF29 x) (ht : N.t = 1) (hUC : ⟪x 3 - x 6, x 5 - x 6⟫ = 0)
     (hBC : ⟪x 4 - x 6, x 5 - x 6⟫ = 0) (hw : ⟪x 3 - x 6, x 4 - x 6⟫ < 0)
     (S : ShapeT1 N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s) (hpq : N.b2 + N.h2 ≤ N.b0 + N.h0) (w : ℝ³)
     (hF0 : DnAt N w 0) (h4 : DnAt N w 4) (d2 : DnAt N w 2) (d8 : DnAt N w 8) :
@@ -395,7 +395,7 @@ theorem lagrange_cross (A B : ℝ³) : ⟪cross A B, cross A B⟫ = ⟪A, A⟫ *
   simp
   ring
 
-theorem solve2 (A B : ℝ³) (hc : cross A B ≠ 0) (X Y : ℝ) :
+private theorem solve2 (A B : ℝ³) (hc : cross A B ≠ 0) (X Y : ℝ) :
     ∃ α β : ℝ, ⟪A, α • A + β • B⟫ = X ∧ ⟪B, α • A + β • B⟫ = Y := by
   have hΔ : ⟪A, A⟫ * ⟪B, B⟫ - ⟪A, B⟫ ^ 2 ≠ 0 := by
     rw [← lagrange_cross]; exact (real_inner_self_pos.2 hc).ne'
@@ -407,7 +407,7 @@ theorem solve2 (A B : ℝ³) (hc : cross A B ≠ 0) (X Y : ℝ) :
   · simp only [inner_add_right, real_inner_smul_right, hba]
     rw [div_mul_eq_mul_div, div_mul_eq_mul_div, ← add_div, div_eq_iff hΔ]; ring
 
-theorem span2 (A B N : ℝ³) (hc : cross A B ≠ 0) (hN : ⟪N, cross A B⟫ = 0) :
+private theorem span2 (A B N : ℝ³) (hc : cross A B ≠ 0) (hN : ⟪N, cross A B⟫ = 0) :
     ∃ α β : ℝ, N = α • A + β • B := by
   obtain ⟨α, β, h1, h2⟩ := solve2 A B hc ⟪A, N⟫ ⟪B, N⟫
   have hM1 : ⟪N - (α • A + β • B), A⟫ = 0 := by
@@ -484,7 +484,7 @@ theorem seg_f4 (N : NF29 x) : (s0x_fac29 N.facets).f 4 (x 5) - (s0x_fac29 N.face
     -(N.D ^ 2 * (N.b2 + N.h2)) := by
   simp only [fdiffB, slk_124]; ev_simp3; ring
 
-theorem segC_facings (N : NF29 x) (S : ShapeT1 N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s)
+private theorem segC_facings (N : NF29 x) (S : ShapeT1 N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s)
     (hpq : N.b0 + N.h0 < N.b2 + N.h2) :
     ∀ t, (3 : Fin 7) ∉ s0x_S29 t → (5 : Fin 7) ∉ s0x_S29 t →
       (patCResT1 t = true → 0 < (s0x_fac29 N.facets).f t (x 5) - (s0x_fac29 N.facets).f t (x 3)) ∧
@@ -500,7 +500,7 @@ theorem segC_facings (N : NF29 x) (S : ShapeT1 N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s
   · exact ⟨fun h => absurd h (by decide), fun _ => by
       rw [seg_f4]; exact neg_neg_of_pos (mul_pos hD hq)⟩
 
-theorem W_order (N : NF29 x) (ht : N.t = 1) (hUC : ⟪x 3 - x 6, x 5 - x 6⟫ = 0)
+private theorem W_order (N : NF29 x) (ht : N.t = 1) (hUC : ⟪x 3 - x 6, x 5 - x 6⟫ = 0)
     (hBC : ⟪x 4 - x 6, x 5 - x 6⟫ = 0) (hw : ⟪x 3 - x 6, x 4 - x 6⟫ < 0) :
     ⟪x 3 - x 6, x 5 - x 3⟫ < 0 ∧ 0 < ⟪x 4 - x 6, x 5 - x 3⟫ ∧
       ⟪x 4 - x 6, x 5 - x 3⟫ < ⟪x 1 - x 6, x 5 - x 3⟫ := by
@@ -542,7 +542,7 @@ theorem segC_rob (N : NF29 x) (ht : N.t = 1) (hUC : ⟪x 3 - x 6, x 5 - x 6⟫ =
       exact o3
   exact CornerSnap.robUni_of_sub_eq (fun i j => by simp only [inner_sub_left]; ring) hR
 
-theorem leafCResT1 (N : NF29 x) (ht : N.t = 1) (hUC : ⟪x 3 - x 6, x 5 - x 6⟫ = 0)
+private theorem leafCResT1 (N : NF29 x) (ht : N.t = 1) (hUC : ⟪x 3 - x 6, x 5 - x 6⟫ = 0)
     (hBC : ⟪x 4 - x 6, x 5 - x 6⟫ = 0) (hw : ⟪x 3 - x 6, x 4 - x 6⟫ < 0)
     (S : ShapeT1 N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s) (hpq : N.b0 + N.h0 < N.b2 + N.h2) :
     H29GSegLeaf N.facets 3 5 patCResT1 := by
@@ -552,7 +552,7 @@ theorem leafCResT1 (N : NF29 x) (ht : N.t = 1) (hUC : ⟪x 3 - x 6, x 5 - x 6⟫
 
 /-! ### Coefficients of the edge-on facet normals -/
 
-theorem inner_x_slk (N : NF29 x) (t : Fin 9) (i j : Fin 7) :
+private theorem inner_x_slk (N : NF29 x) (t : Fin 9) (i j : Fin 7) :
     ⟪(s0x_fac29 N.facets).N t, x i - x j⟫ = -(N.D ^ 2) * (slk N t i - slk N t j) := by
   rw [(s0x_fac29 N.facets).inner_sub, stageG_fval, stageG_fval]; ring
 
@@ -581,7 +581,7 @@ theorem e4_30 (N : NF29 x) : ⟪(s0x_fac29 N.facets).N 4, x 3 - x 0⟫ =
     N.D ^ 2 * (N.b2 + N.b0 * N.h2 - N.b2 * N.h0) := by
   rw [inner_x_slk]; simp only [slk_124]; ev_simp3; ring
 
-theorem N0_coef (N : NF29 x) (ht : N.t = 1) (S : ShapeT1 N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s)
+private theorem N0_coef (N : NF29 x) (ht : N.t = 1) (S : ShapeT1 N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s)
     (a b : ℝ) (h : (s0x_fac29 N.facets).N 0 = a • (s0x_fac29 N.facets).N 2 +
       b • (s0x_fac29 N.facets).N 8) : 0 < a := by
   have h1 := congrArg (fun v => ⟪v, x 5 - x 6⟫) h
@@ -596,7 +596,7 @@ theorem N0_coef (N : NF29 x) (ht : N.t = 1) (S : ShapeT1 N.a0 N.b0 N.h0 N.a2 N.b
   push Not at hneg
   nlinarith [mul_pos hD (mul_pos hs hF4), mul_nonneg (mul_pos hD (mul_pos hs hF')).le (neg_nonneg.2 hneg)]
 
-theorem N4_coef (N : NF29 x) (ht : N.t = 1) (S : ShapeT1 N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s)
+private theorem N4_coef (N : NF29 x) (ht : N.t = 1) (S : ShapeT1 N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 N.s)
     (hq : N.b2 + N.h2 = 0) (a b : ℝ) (h : (s0x_fac29 N.facets).N 4 = a • (s0x_fac29 N.facets).N 2 +
       b • (s0x_fac29 N.facets).N 8) : a ≤ 0 ∧ b < 0 := by
   have hD := stageG_D2pos N
@@ -632,7 +632,7 @@ theorem N4_coef (N : NF29 x) (ht : N.t = 1) (S : ShapeT1 N.a0 N.b0 N.h0 N.a2 N.b
 
 /-- **The stratum `ResidueT1` is empty**, with no tie hypotheses: for `p < q` the segment leaf, for `p >= q`
 the lexicographic tilt at the line view. -/
-theorem residueT1_false (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
+private theorem residueT1_false (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (hOB : OB6 x) (hZ : ¬ Z29 x) (hC : CellT1Slab N) (hR : ResidueT1 N) : False := by
   obtain ⟨ht, -, -, -, hUC, hBC⟩ := hR
   have S := shapeT1_of N ha2 hb0 hC ht

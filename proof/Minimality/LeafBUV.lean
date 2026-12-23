@@ -35,13 +35,13 @@ noncomputable def Mg2 (x : Fin 7 → ℝ³) : ℝ := ⟪x 4 - x 0, x 4 - x 0⟫
 /-- `P = M.N = (x4 - x0).(x5 - x0)`. -/
 noncomputable def Pg (x : Fin 7 → ℝ³) : ℝ := ⟪x 4 - x 0, x 5 - x 0⟫
 
-theorem D4_pi24 (x : Fin 7 → ℝ³) : Dg4 (x ∘ Sym.pi24) = Dg5 x := by
+private theorem D4_pi24 (x : Fin 7 → ℝ³) : Dg4 (x ∘ Sym.pi24) = Dg5 x := by
   simp only [Dg4, Dg5, Function.comp_apply, Sym.pi24_4, Sym.pi24_5, Sym.pi24_6, Sym.pi24_0]
-theorem D5_pi24 (x : Fin 7 → ℝ³) : Dg5 (x ∘ Sym.pi24) = Dg4 x := by
+private theorem D5_pi24 (x : Fin 7 → ℝ³) : Dg5 (x ∘ Sym.pi24) = Dg4 x := by
   simp only [Dg4, Dg5, Function.comp_apply, Sym.pi24_4, Sym.pi24_5, Sym.pi24_2, Sym.pi24_0]
-theorem N2_pi24 (x : Fin 7 → ℝ³) : Ng2 (x ∘ Sym.pi24) = Mg2 x := by
+private theorem N2_pi24 (x : Fin 7 → ℝ³) : Ng2 (x ∘ Sym.pi24) = Mg2 x := by
   simp only [Ng2, Mg2, Function.comp_apply, Sym.pi24_5, Sym.pi24_0]
-theorem PP_pi24 (x : Fin 7 → ℝ³) : Pg (x ∘ Sym.pi24) = Pg x := by
+private theorem PP_pi24 (x : Fin 7 → ℝ³) : Pg (x ∘ Sym.pi24) = Pg x := by
   simp only [Pg, Function.comp_apply, Sym.pi24_4, Sym.pi24_5, Sym.pi24_0]
   exact real_inner_comm _ _
 
@@ -141,19 +141,19 @@ def Part11d_Single : Prop :=
 
 /-! ### assembly -/
 
-theorem gap4 (hb : Part11b_Walls) (hc : Part11c_Open) {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
+private theorem gap4 (hb : Part11b_Walls) (hc : Part11c_Open) {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (h : UVCtx x F s t) (hD : 0 < Dg4 x) : Ng2 x ≤ Pg x := by
   by_contra hN
   rcases h.2.2.2.1.lt_or_eq with hU | hU
   · exact hc x F s t h hU hD (lt_of_not_ge hN)
   · exact hb x F s t h hU.symm hD (lt_of_not_ge hN)
 
-theorem gap5 (hb : Part11b_Walls) (hc : Part11c_Open) {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
+private theorem gap5 (hb : Part11b_Walls) (hc : Part11c_Open) {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (h : UVCtx x F s t) (hD : 0 < Dg5 x) : Mg2 x ≤ Pg x := by
   have := gap4 hb hc (uvctx_mirror h) (by rw [D4_pi24]; exact hD)
   rwa [N2_pi24, PP_pi24] at this
 
-theorem ne45 (F : S0xFac 9 s0x_S24 x) : x 4 ≠ x 5 := by
+private theorem ne45 (F : S0xFac 9 s0x_S24 x) : x 4 ≠ x 5 := by
   intro e
   have h1 : F.f 4 (x 4) = 0 := F.zero 4 4 (by decide)
   have h2 : F.f 4 (x 5) < 0 := F.neg 4 5 (by decide)

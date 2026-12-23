@@ -437,7 +437,7 @@ theorem ChainOK.rise_of_far_top {Q : ℝ → ℝ → Prop} {z0 s : ℝ} {m : ℕ
 
 /-- If the apex is the face's strict top in `s z`, `s z` falls strictly along
 the whole chain. -/
-theorem ChainOK.fall_of_apex_top {Q : ℝ → ℝ → Prop} {z0 s : ℝ} {m : ℕ} {ca cz : ℕ → ℝ}
+private theorem ChainOK.fall_of_apex_top {Q : ℝ → ℝ → Prop} {z0 s : ℝ} {m : ℕ} {ca cz : ℕ → ℝ}
     (C : ChainOK Q z0 s m ca cz)
     (htop : ∀ a z, Q a z → ¬ (a = 0 ∧ z = z0) → s * z < s * z0) :
     ∀ l, l < m → s * cz (l + 1) < s * cz l := by
@@ -670,7 +670,7 @@ theorem TriGenFar.tie {V Q1 Q2 : Finset ℝ³} {v : ℝ³} (h : TriGenFar V Q1 Q
 
 /-- Three heights, the first two different: one of the first two is the strict
 top or bottom of the three. -/
-theorem three_heights {hv hp hw : ℝ} (h : hv ≠ hp) :
+private theorem three_heights {hv hp hw : ℝ} (h : hv ≠ hp) :
     ∃ s : ℝ, (s = 1 ∨ s = -1) ∧
       ((s * hv < s * hp ∧ s * hw < s * hp) ∨ (s * hp < s * hv ∧ s * hw < s * hv)) := by
   rcases lt_or_gt_of_ne h with h1 | h1
@@ -753,7 +753,7 @@ def TriGenTri (V Q1 Q2 : Finset ℝ³) (v : ℝ³) : Prop :=
         ⟪p, e⟫ ≠ ⟪q, e⟫ ∨ ⟪p, e⟫ ≠ ⟪v, e⟫
 
 /-- No parallel segment at all gives `TriGenTri`. -/
-theorem TriGenTriN.weaken {V Q1 Q2 : Finset ℝ³} {v : ℝ³} (h : TriGenTriN V Q1 Q2 v) :
+private theorem TriGenTriN.weaken {V Q1 Q2 : Finset ℝ³} {v : ℝ³} (h : TriGenTriN V Q1 Q2 v) :
     TriGenTri V Q1 Q2 v := by
   intro f1 f2 z1 n1 z2 n2 e he e1 e2
   obtain ⟨hpar, hfar⟩ := h f1 f2 z1 n1 z2 n2 e he e1 e2
@@ -854,7 +854,7 @@ theorem TriGenTriN.tie {V Q1 Q2 : Finset ℝ³} {v : ℝ³}
 set_option maxHeartbeats 4000000 in
 /-- The core of `isRupert_edge_frame_tie` in the mixed sectors, for given chains and a
 mode of `isRupert_triShadow2_gen`. -/
-theorem edge_core_gen (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
+private theorem edge_core_gen (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
     (s : ℝ) (hs : s = 1 ∨ s = -1) {z1s z2s : ℝ} (hap : s * z2s < s * z1s)
     {m n : ℕ} {ca cz cb dz : ℕ → ℝ}
     (C1 : ChainOK Q1 z1s s m ca cz) (C2 : ChainOK Q2 z2s (-s) n cb dz)
@@ -877,7 +877,7 @@ set_option maxHeartbeats 4000000 in
 start at the apex vertex `z1s` that is higher in `s z`, and the other apex vertex
 `z2s` is an ordinary point of both faces (hidden inside the cycle). Modes: `C1`
 falls strictly from the apex, or `C2` does (`isRupert_triShadow_gen`, `t = -s`). -/
-theorem edge_same_core (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
+private theorem edge_same_core (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
     (s : ℝ) (hs : s = 1 ∨ s = -1) {z1s z2s : ℝ} (hap : s * z2s < s * z1s)
     {m n : ℕ} {ca cz cb dz : ℕ → ℝ}
     (C1 : ChainOK Q1 z1s s m ca cz) (C2 : ChainOK Q2 z1s s n cb dz)
@@ -1148,7 +1148,7 @@ theorem EdgeFar.tie {V Q1 Q2 : Finset ℝ³} {v w : ℝ³} (h : EdgeFar V Q1 Q2 
 
 /-- A triangle face `{v, w, p}` through the edge `v w` settles the tie: of three
 heights with `h v ≠ h w`, `v` or `w` is the strict top or bottom. -/
-theorem tieHE_of_tri1 {Q1 Q2 : Finset ℝ³} {v w p q : ℝ³} {h : ℝ³ → ℝ} (hc : Q1.card = 3)
+private theorem tieHE_of_tri1 {Q1 Q2 : Finset ℝ³} {v w p q : ℝ³} {h : ℝ³ → ℝ} (hc : Q1.card = 3)
     (hv : v ∈ Q1) (hw : w ∈ Q1) (hp : p ∈ Q1) (hpv : p ≠ v) (hpw : p ≠ w) (hvw : h v ≠ h w) :
     TieHE Q1 Q2 v w p q h := by
   have hvw' : v ≠ w := fun e => hvw (by rw [e])
@@ -1171,7 +1171,7 @@ theorem tieHE_of_tri1 {Q1 Q2 : Finset ℝ³} {v w p q : ℝ³} {h : ℝ³ → �
     · exact hst.1
     · exact hst.2
 
-theorem tieHE_of_tri2 {Q1 Q2 : Finset ℝ³} {v w p q : ℝ³} {h : ℝ³ → ℝ} (hc : Q2.card = 3)
+private theorem tieHE_of_tri2 {Q1 Q2 : Finset ℝ³} {v w p q : ℝ³} {h : ℝ³ → ℝ} (hc : Q2.card = 3)
     (hv : v ∈ Q2) (hw : w ∈ Q2) (hq : q ∈ Q2) (hqv : q ≠ v) (hqw : q ≠ w) (hvw : h v ≠ h w) :
     TieHE Q1 Q2 v w p q h :=
   (tieHE_of_tri1 (Q2 := Q1) (p := q) (q := p) hc hv hw hq hqv hqw hvw).swap

@@ -29,7 +29,7 @@ variable {x : Fin 7 → ℝ³}
 /-- `w = 2 (x3 - x4) - (x6 - x4)`. -/
 noncomputable def k0vb_w (x : Fin 7 → ℝ³) : ℝ³ := (2 : ℝ) • (x 3 - x 4) - (x 6 - x 4)
 
-theorem vbU_split (hB : vmB x ≠ 0) (hGa : vmGa x ≠ 0) :
+private theorem vbU_split (hB : vmB x ≠ 0) (hGa : vmGa x ≠ 0) :
     vbU x = (vmC x / 2) • k0vb_w x - (vmB x * vmBe x / (2 * vmGa x)) • (x 6 - x 4) := by
   unfold vbU vbLam k0vb_w
   have h : (vmBe x / vmGa x + vmC x / vmB x) / 2 * vmB x = vmC x / 2 + vmB x * vmBe x / (2 * vmGa x) := by
@@ -37,7 +37,7 @@ theorem vbU_split (hB : vmB x ≠ 0) (hGa : vmGa x ≠ 0) :
     ring
   rw [h]; module
 
-theorem k0vb_inner_vbU (hB : vmB x ≠ 0) (hGa : vmGa x ≠ 0) (N : ℝ³) :
+private theorem k0vb_inner_vbU (hB : vmB x ≠ 0) (hGa : vmGa x ≠ 0) (N : ℝ³) :
     ⟪N, vbU x⟫ = vmC x / 2 * ⟪N, k0vb_w x⟫ - vmB x * vmBe x / (2 * vmGa x) * ⟪N, x 6 - x 4⟫ := by
   rw [vbU_split hB hGa, inner_sub_right, real_inner_smul_right, real_inner_smul_right]
 
@@ -223,7 +223,7 @@ theorem k0vb_inner_all (h3 : K0Orth3 x) (a1 b1 c1 a2 b2 g p q : ℝ)
   simp only [inner_add_left, real_inner_smul_left, h03, h06, h30, h36, h60, h63]
   refine ⟨by ring, by ring, by ring⟩
 
-theorem k0vb_cA_nn {a1 a2 p : ℝ} (h1 : 0 ≤ a1) (h2 : 0 ≤ a2) (h3 : 0 ≤ p) (i : Fin 7) :
+private theorem k0vb_cA_nn {a1 a2 p : ℝ} (h1 : 0 ≤ a1) (h2 : 0 ≤ a2) (h3 : 0 ≤ p) (i : Fin 7) :
     0 ≤ k0fc_cA a1 a2 p i := by
   fin_cases i <;> simp [k0fc_cA] <;> assumption
 
@@ -235,7 +235,7 @@ theorem k0vb_cC_nn {c1 g : ℝ} (h1 : 0 ≤ c1) (h2 : 0 ≤ g) (i : Fin 7) :
     0 ≤ k0fc_cC c1 g i := by
   fin_cases i <;> simp [k0fc_cC] <;> assumption
 
-theorem k0vb_cA_lt {a1 a2 p : ℝ} (h1 : a1 < 1) (h2 : a2 < 1) (h3 : p < 1) (i : Fin 7) (hi : i ≠ 0) :
+private theorem k0vb_cA_lt {a1 a2 p : ℝ} (h1 : a1 < 1) (h2 : a2 < 1) (h3 : p < 1) (i : Fin 7) (hi : i ≠ 0) :
     k0fc_cA a1 a2 p i < 1 := by
   fin_cases i <;> simp [k0fc_cA] at hi ⊢ <;> assumption
 
@@ -251,7 +251,7 @@ theorem k0vb_cB_pos {b1 b2 q : ℝ} (h1 : 0 < b1) (h2 : 0 < b2) (h3 : 0 < q) (i 
     (hi4 : i ≠ 4) (hi0 : i ≠ 0) (hi6 : i ≠ 6) : 0 < k0fc_cB b1 b2 q i := by
   fin_cases i <;> simp [k0fc_cB] at hi4 hi0 hi6 ⊢ <;> assumption
 
-theorem k0vb_cornA (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x) (a1 b1 c1 a2 b2 g p q : ℝ)
+private theorem k0vb_cornA (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x) (a1 b1 c1 a2 b2 g p q : ℝ)
     (hx1 : x 1 - x 4 = a1 • (x 0 - x 4) + b1 • (x 3 - x 4) + c1 • (x 6 - x 4))
     (hx2 : x 2 - x 4 = a2 • (x 0 - x 4) + b2 • (x 3 - x 4) + g • (x 6 - x 4))
     (hx5 : x 5 - x 4 = p • (x 0 - x 4) + q • (x 3 - x 4))
@@ -276,7 +276,7 @@ theorem k0vb_cornA (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x) (a1 b1 c1 a2 b2 g p
     have : k0fc_cB b1 b2 q 5 = q := by simp [k0fc_cB]
     rw [this]; nlinarith
 
-theorem k0vb_cornB (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x) (a1 b1 c1 a2 b2 g p q : ℝ)
+private theorem k0vb_cornB (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x) (a1 b1 c1 a2 b2 g p q : ℝ)
     (hx1 : x 1 - x 4 = a1 • (x 0 - x 4) + b1 • (x 3 - x 4) + c1 • (x 6 - x 4))
     (hx2 : x 2 - x 4 = a2 • (x 0 - x 4) + b2 • (x 3 - x 4) + g • (x 6 - x 4))
     (hx5 : x 5 - x 4 = p • (x 0 - x 4) + q • (x 3 - x 4))

@@ -31,7 +31,7 @@ namespace Minimality.T24.OSpec
 
 variable {x : Fin 7 → ℝ³}
 
-theorem a115_N_ne (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (i j : Fin 7) (hi : i ∈ s0x_S24 t)
+private theorem a115_N_ne (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (i j : Fin 7) (hi : i ∈ s0x_S24 t)
     (hj : j ∉ s0x_S24 t) : F.N t ≠ 0 := by
   intro h
   have h1 := F.neg t j hj
@@ -40,10 +40,10 @@ theorem a115_N_ne (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (i j : Fin 7) (hi : i ∈
   linarith
 
 /-- `⟪cross a b, y⟫ = ⟪a, cross b y⟫`. -/
-theorem a115_cross_cyc (a b y : ℝ³) : ⟪cross a b, y⟫ = ⟪a, cross b y⟫ := by
+private theorem a115_cross_cyc (a b y : ℝ³) : ⟪cross a b, y⟫ = ⟪a, cross b y⟫ := by
   simp only [cross, PiLp.inner_apply, Fin.sum_univ_three]; simp; ring
 
-theorem a115_w_self (e u : ℝ³) (he : e ≠ 0) (hu : u ≠ 0) (heu : ⟪e, u⟫ = 0) :
+private theorem a115_w_self (e u : ℝ³) (he : e ≠ 0) (hu : u ≠ 0) (heu : ⟪e, u⟫ = 0) :
     cross e u ≠ 0 ∧ ⟪e, cross e u⟫ = 0 ∧ ⟪u, cross e u⟫ = 0 := by
   refine ⟨?_, ?_, ?_⟩
   · intro h
@@ -66,14 +66,14 @@ def a115Tp : ZMod 3 → Fin 9 := ![1, 5, 0]
 def a115Sp : ZMod 3 → Fin 9 := ![0, 1, 5]
 
 set_option synthInstance.maxSize 1024 in
-theorem a115_cert : Minimality.T24.Mer.RimCert 1 a115Rim 0 a115Tn a115Tp a115Sp := by decide
+private theorem a115_cert : Minimality.T24.Mer.RimCert 1 a115Rim 0 a115Tn a115Tp a115Sp := by decide
 
-theorem a115_inner (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (μ : ℝ) :
+private theorem a115_inner (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (μ : ℝ) :
     ⟪F.N t, a115U x μ⟫ = (F.f t (x 1) - F.f t (x 0)) - μ * (F.f t (x 6) - F.f t (x 0)) := by
   unfold a115U
   rw [inner_sub_right, real_inner_smul_right, F.inner_sub, F.inner_sub]
 
-theorem a115_ev_ne {c0 c1 : ℝ} (h : c0 ≠ 0 ∨ c1 ≠ 0) :
+private theorem a115_ev_ne {c0 c1 : ℝ} (h : c0 ≠ 0 ∨ c1 ≠ 0) :
     ∀ᶠ μ in 𝓝[>] (0 : ℝ), c0 + μ * c1 ≠ 0 := by
   by_cases h0 : c0 = 0
   · have hc : c1 ≠ 0 := h.resolve_left (by simpa using h0)
@@ -84,7 +84,7 @@ theorem a115_ev_ne {c0 c1 : ℝ} (h : c0 ≠ 0 ∨ c1 ≠ 0) :
     · filter_upwards [b1tx2_ev_neg (B := c1) h] with μ hμ using hμ.ne
     · filter_upwards [b1tx2_ev_pos (B := c1) h] with μ hμ using hμ.ne'
 
-theorem a115_su3 {z : ZMod 3 → ℝ} (h : Function.Injective z) : StrictUnimodal z := by
+private theorem a115_su3 {z : ZMod 3 → ℝ} (h : Function.Injective z) : StrictUnimodal z := by
   have c3 : ∀ i : ZMod 3, i = 0 ∨ i = 1 ∨ i = 2 := by decide
   have n01 : z 0 ≠ z 1 := fun e => absurd (h e) (by decide)
   have n12 : z 1 ≠ z 2 := fun e => absurd (h e) (by decide)
@@ -134,7 +134,7 @@ theorem a115_su3 {z : ZMod 3 → ℝ} (h : Function.Injective z) : StrictUnimoda
         exact key 2 (fun i hi => by rcases c3 i with rfl | rfl | rfl <;> first | exact absurd rfl hi | tauto)
 
 /-- Step 1.3 of A115: a vector orthogonal to `x1 - x0` and `x6 - x0` is orthogonal to `N1 x (x6 - x0)`. -/
-theorem a115_perp (F : S0xFac 9 s0x_S24 x) (V : ℝ³) (hCA : ⟪V, x 1 - x 0⟫ = 0)
+private theorem a115_perp (F : S0xFac 9 s0x_S24 x) (V : ℝ³) (hCA : ⟪V, x 1 - x 0⟫ = 0)
     (hCB : ⟪V, x 6 - x 0⟫ = 0) : ⟪cross (F.N 1) (x 6 - x 0), V⟫ = 0 := by
   have n1 : F.N 1 ≠ 0 := a115_N_ne F 1 0 2 (by decide) (by decide)
   have a0 : x 1 - x 0 ≠ 0 := ViewGen.sub_ne_zero_of_ne F (by decide)
@@ -196,7 +196,7 @@ theorem a115_perp (F : S0xFac 9 s0x_S24 x) (V : ℝ³) (hCA : ⟪V, x 1 - x 0⟫
     simp only [zero_smul, add_zero, inner_smul_right]
     rw [inner_cross_left, mul_zero]
 
-theorem a115_not_both (F : S0xFac 9 s0x_S24 x) (h1 : ⟪F.N 1, cross (x 6 - x 0) (x 2 - x 0)⟫ ≠ 0) :
+private theorem a115_not_both (F : S0xFac 9 s0x_S24 x) (h1 : ⟪F.N 1, cross (x 6 - x 0) (x 2 - x 0)⟫ ≠ 0) :
     ⟪x 2 - x 0, x 1 - x 0⟫ ≠ 0 ∨ ⟪x 2 - x 0, x 6 - x 0⟫ ≠ 0 := by
   by_contra hc
   push Not at hc
@@ -204,7 +204,7 @@ theorem a115_not_both (F : S0xFac 9 s0x_S24 x) (h1 : ⟪F.N 1, cross (x 6 - x 0)
   rw [← a115_cross_cyc]
   exact a115_perp F _ hc.1 hc.2
 
-theorem a115_not_both' (F : S0xFac 9 s0x_S24 x) (h1 : ⟪F.N 1, cross (x 6 - x 0) (x 2 - x 0)⟫ ≠ 0) :
+private theorem a115_not_both' (F : S0xFac 9 s0x_S24 x) (h1 : ⟪F.N 1, cross (x 6 - x 0) (x 2 - x 0)⟫ ≠ 0) :
     ⟪x 6 - x 2, x 1 - x 0⟫ ≠ 0 ∨ ⟪x 6 - x 2, x 6 - x 0⟫ ≠ 0 := by
   by_contra hc
   push Not at hc

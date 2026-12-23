@@ -40,7 +40,7 @@ structure StageGDomain (N : NF29 x) : Prop where
   hOB : OB6 x
   hZ : ¬ Z29 x
 
-theorem not_cellV_of_genResid (N : NF29 x) (hD : StageGDomain N) (hres : H29GenResid N.facets) :
+private theorem not_cellV_of_genResid (N : NF29 x) (hD : StageGDomain N) (hres : H29GenResid N.facets) :
     ¬ CellV N := fun hC =>
   hD.hZ (W2.l1_cell' N ((W2.v29_eq N).trans_le hD.hV.le)
     ⟨sub_pos.mpr N.hst, hC.1, hC.2.1, hD.hb0, hC.2.2.1, hC.2.2.2⟩ hres hD.hOB)

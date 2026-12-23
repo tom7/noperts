@@ -42,7 +42,7 @@ namespace Minimality.H29.P3R
 variable {x : Fin 7 → ℝ³}
 
 /-- The root hypotheses give `WallA28NT` (inputs as for `WallQ68.wallNeedle2_root`, plus `WallE01N`, `WallAKNT`). -/
-theorem wallA28_rootT (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
+private theorem wallA28_rootT (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
     (ht : N.t < 1) (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) (hOS : OrdStrict.WallOrdSN N)
     (hGN : WallA185.WallGNN N) (hCR : CoreRows.CoreRowsNT N) (hM : WallM.WallMN1T N)
     (hH4U : WallH4UN N) (hUU : WallH4U.WallUUN N) (hFS : WallFarSNT N) (hK2 : WallK2SNT N)
@@ -77,7 +77,7 @@ theorem wallA28_rootT (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDo
 
 
 /-- Glue: the root walls give the explicit hypotheses of `WallK1Wrap.wallK1_ofT` (pattern of `WallQ72.wallA28_root`). -/
-theorem wallK1_rootT (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
+private theorem wallK1_rootT (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
     (ht : N.t < 1) (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) (hOS : OrdStrict.WallOrdSN N)
     (hGN : WallA185.WallGNN N) (hCR : CoreRows.CoreRowsNT N) (hM : WallM.WallMN1T N)
     (hH4U : WallH4UN N) (hUU : WallH4U.WallUUN N) (hFS : WallFarSNT N) (hK2 : WallK2SNT N)

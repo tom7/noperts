@@ -21,7 +21,7 @@ section View
 variable {x : Fin 7 → ℝ³}
 
 /-- (A1) `x2 - x5 ∥ x6 - x4` forces `kJ = 0`. -/
-theorem kOm_eq_zero_of_par {be : ℝ} (hpar : x 2 - x 5 = be • (x 6 - x 4)) : kOm x = 0 := by
+private theorem kOm_eq_zero_of_par {be : ℝ} (hpar : x 2 - x 5 = be • (x 6 - x 4)) : kOm x = 0 := by
   have e : x 2 = x 5 + be • (x 6 - x 4) := by rw [← hpar]; abel
   have : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0 := by
     rw [e]
@@ -29,7 +29,7 @@ theorem kOm_eq_zero_of_par {be : ℝ} (hpar : x 2 - x 5 = be • (x 6 - x 4)) : 
   unfold kOm; rw [this, zero_mul]
 
 /-- (A2) On the f4 tie `kOm = 0`. -/
-theorem kOm_zero_of_f4tie (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem kOm_zero_of_f4tie (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t)
     (hσ : F.f 8 (x 2) = F.f 8 (x 5)) (h4 : F.f 4 (x 5) = F.f 4 (x 2)) : kOm x = 0 := by
   obtain ⟨al, be, hd⟩ := t2_decomp F ht hdec hσ
@@ -42,7 +42,7 @@ theorem kOm_zero_of_f4tie (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
   exact kOm_eq_zero_of_par (be := be) (by rw [hd, hal, zero_smul, zero_add])
 
 /-- (B) pure lex lemma: `4 < 6 < 2 < 5` at level 1 (with `2 ~ 5` tie below), `0` comparable to `4` and `5`. -/
-theorem j52tie_pure (b d h : Fin 7 → ℝ) (hb46 : b 4 < b 6) (hb62 : b 6 < b 2)
+private theorem j52tie_pure (b d h : Fin 7 → ℝ) (hb46 : b 4 < b 6) (hb62 : b 6 < b 2)
     (e3 : b 5 = b 2) (e4 : d 5 = d 2) (hh2 : h 2 < h 5)
     (c04 : LexLt3 (b 4, d 4, h 4) (b 0, d 0, h 0) ∨ LexLt3 (b 0, d 0, h 0) (b 4, d 4, h 4))
     (c05 : LexLt3 (b 0, d 0, h 0) (b 5, d 5, h 5) ∨ LexLt3 (b 5, d 5, h 5) (b 0, d 0, h 0)) :
@@ -52,7 +52,7 @@ theorem j52tie_pure (b d h : Fin 7 → ℝ) (hb46 : b 4 < b 6) (hb62 : b 6 < b 2
     ⟨lex3_of_1 hb46, lex3_of_1 hb62, lex3_of_3 e3.symm e4.symm hh2, c04, c05⟩ (by decide)
 
 /-- (C) The `J52Tie` stratum with `al < 0`: the J0 tilt is OK. -/
-theorem j52tie_tiltOK (F : S0xFac 9 s0x_S24 x) {s t al be : ℝ}
+private theorem j52tie_tiltOK (F : S0xFac 9 s0x_S24 x) {s t al be : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t)
     (hd : x 2 - x 5 = al • (x 3 - x 4) + be • (x 6 - x 4)) (hal : al < 0) (hbe : 0 < be)
     (hJ : J52Tie x)
@@ -98,7 +98,7 @@ theorem j52tie_tiltOK (F : S0xFac 9 s0x_S24 x) {s t al be : ℝ}
 end View
 
 /-- (D) `lexAny_t2_q45` without `¬ J52Tie`. -/
-theorem lexAny_t2_q45' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem lexAny_t2_q45' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 1 < s) (ht : 0 < t)
     (hσ : sigma542 F = 0) (h4 : F.f 4 (x 5) < F.f 4 (x 2)) (h02 : ⟪x 0, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫)
     (hR : ResB2T x s ∨ (ResJ0b F s ∧ Q45S2AdjJ0 x (x 3 - x 4) (x 4 - x 0) ∧

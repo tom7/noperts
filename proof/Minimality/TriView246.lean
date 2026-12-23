@@ -61,40 +61,40 @@ def t246OK (η : Fin 7 → Bool) (σ : Fin 9 → Bool) : Bool :=
 
 /-! ## Vector algebra in coordinates -/
 
-theorem bc246 (a c u v : ℝ³) : ⟪a, u⟫ * ⟪c, v⟫ - ⟪a, v⟫ * ⟪c, u⟫ = ⟪cross a c, cross u v⟫ := by
+private theorem bc246 (a c u v : ℝ³) : ⟪a, u⟫ * ⟪c, v⟫ - ⟪a, v⟫ * ⟪c, u⟫ = ⟪cross a c, cross u v⟫ := by
   simp [cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
-theorem lagrP (u v u' v' b c : ℝ³) :
+private theorem lagrP (u v u' v' b c : ℝ³) :
     (⟪u, u'⟫ * ⟪v, v'⟫ - ⟪u, v'⟫ * ⟪v, u'⟫) * ⟪b, c⟫ - ⟪cross u v, c⟫ * ⟪cross u' v', b⟫ =
       ⟪u, b⟫ * ⟪u', c⟫ * ⟪v, v'⟫ - ⟪u, b⟫ * ⟪v', c⟫ * ⟪v, u'⟫ - ⟪v, b⟫ * ⟪u', c⟫ * ⟪u, v'⟫ +
         ⟪v, b⟫ * ⟪v', c⟫ * ⟪u, u'⟫ := by
   simp [cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
-theorem tri1 (u v b : ℝ³) : ⟪u, cross v b⟫ = ⟪cross u v, b⟫ := by
+private theorem tri1 (u v b : ℝ³) : ⟪u, cross v b⟫ = ⟪cross u v, b⟫ := by
   simp [cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
-theorem tri2 (u v b : ℝ³) : ⟪v, cross b u⟫ = ⟪cross u v, b⟫ := by
+private theorem tri2 (u v b : ℝ³) : ⟪v, cross b u⟫ = ⟪cross u v, b⟫ := by
   simp [cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
-theorem tri3' (u b : ℝ³) : ⟪u, cross b u⟫ = 0 := by
+private theorem tri3' (u b : ℝ³) : ⟪u, cross b u⟫ = 0 := by
   simp [cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
-theorem tri4 (v b : ℝ³) : ⟪v, cross v b⟫ = 0 := by
+private theorem tri4 (v b : ℝ³) : ⟪v, cross v b⟫ = 0 := by
   simp [cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
 /-- The free level 1: `⟪u, dv246⟫ = α D²`, `⟪v, dv246⟫ = β D²` with `D = ⟪u × v, b⟫`. -/
 noncomputable def dv246 (u v b : ℝ³) (α β : ℝ) : ℝ³ := ⟪cross u v, b⟫ • (α • cross v b + β • cross b u)
 
-theorem dv246_u (u v b : ℝ³) (α β : ℝ) : ⟪u, dv246 u v b α β⟫ = α * ⟪cross u v, b⟫ ^ 2 := by
+private theorem dv246_u (u v b : ℝ³) (α β : ℝ) : ⟪u, dv246 u v b α β⟫ = α * ⟪cross u v, b⟫ ^ 2 := by
   simp only [dv246, inner_smul_right, inner_add_right, tri3' u b, tri1 u v b]; ring
 
-theorem dv246_v (u v b : ℝ³) (α β : ℝ) : ⟪v, dv246 u v b α β⟫ = β * ⟪cross u v, b⟫ ^ 2 := by
+private theorem dv246_v (u v b : ℝ³) (α β : ℝ) : ⟪v, dv246 u v b α β⟫ = β * ⟪cross u v, b⟫ ^ 2 := by
   simp only [dv246, inner_smul_right, inner_add_right, tri4 v b, tri2 u v b]; ring
 
 variable {x : Fin 7 → ℝ³}
 
 /-- `x 2, x 4, x 6` are not collinear (facets `012`, `016`, `0345` each contain exactly one of them). -/
-theorem cross246_ne (F : S0xFac 9 s0x_S24 x) : cross (x 4 - x 2) (x 6 - x 2) ≠ 0 := by
+private theorem cross246_ne (F : S0xFac 9 s0x_S24 x) : cross (x 4 - x 2) (x 6 - x 2) ≠ 0 := by
   intro hc
   have k13 := bc246 (F.N 1) (F.N 3) (x 4 - x 2) (x 6 - x 2)
   have k03 := bc246 (F.N 0) (F.N 3) (x 4 - x 2) (x 6 - x 2)
@@ -121,7 +121,7 @@ theorem cross246_ne (F : S0xFac 9 s0x_S24 x) : cross (x 4 - x 2) (x 6 - x 2) ≠
     mul_lt_mul_of_pos_left (show F.f 3 (x 6) - F.f 3 (x 2) < -F.f 3 (x 2) by linarith) (neg_pos.2 hA)]
 
 /-- `D = ⟪(x 4 - x 2) × (x 6 - x 2), b⟫ ≠ 0` for every nonzero `b` orthogonal to the plane directions. -/
-theorem det246_ne (F : S0xFac 9 s0x_S24 x) {b : ℝ³} (hb4 : ⟪x 4 - x 2, b⟫ = 0) (hb6 : ⟪x 6 - x 2, b⟫ = 0)
+private theorem det246_ne (F : S0xFac 9 s0x_S24 x) {b : ℝ³} (hb4 : ⟪x 4 - x 2, b⟫ = 0) (hb6 : ⟪x 6 - x 2, b⟫ = 0)
     (hb : b ≠ 0) : ⟪cross (x 4 - x 2) (x 6 - x 2), b⟫ ≠ 0 := by
   intro hD
   have hL := lagrP (x 4 - x 2) (x 6 - x 2) (x 4 - x 2) (x 6 - x 2) b b
@@ -133,14 +133,14 @@ theorem det246_ne (F : S0xFac 9 s0x_S24 x) {b : ℝ³} (hb4 : ⟪x 4 - x 2, b⟫
 
 /-! ## Fact lists -/
 
-theorem facFacts246 (F : S0xFac 9 s0x_S24 x) (b d : ℝ³) (σ : Fin 9 → Bool)
+private theorem facFacts246 (F : S0xFac 9 s0x_S24 x) (b d : ℝ³) (σ : Fin 9 → Bool)
     (hσ : ∀ t, SgnRel (sg246 (σ t)) ⟪F.N t, b⟫) : FacFacts F L246 ![b, d, 0] (ffOf σ) := by
   apply allP_of_forall
   intro p hp
   obtain ⟨t, -, rfl⟩ := List.mem_map.1 hp
   exact hσ t
 
-theorem rimFacts246 (F : S0xFac 9 s0x_S24 x) (b d : ℝ³) (η : Fin 7 → Bool)
+private theorem rimFacts246 (F : S0xFac 9 s0x_S24 x) (b d : ℝ³) (η : Fin 7 → Bool)
     (hη : ∀ v ∈ offs, SgnRel (sg246 (η v)) ⟪x v - x 2, b⟫)
     (z24 : ⟪x 2, b⟫ = ⟪x 4, b⟫) (z26 : ⟪x 2, b⟫ = ⟪x 6, b⟫) (a c e : Fin 7)
     (hac : ⟪x a, d⟫ < ⟪x c, d⟫) (hce : ⟪x c, d⟫ < ⟪x e, d⟫) :
@@ -183,7 +183,7 @@ theorem rimFacts246 (F : S0xFac 9 s0x_S24 x) (b d : ℝ³) (η : Fin 7 → Bool)
 
 /-! ## The view lemma -/
 
-theorem lexAny_t246_of_d (F : S0xFac 9 s0x_S24 x) (b d : ℝ³) (σ : Fin 9 → Bool) (η : Fin 7 → Bool)
+private theorem lexAny_t246_of_d (F : S0xFac 9 s0x_S24 x) (b d : ℝ³) (σ : Fin 9 → Bool) (η : Fin 7 → Bool)
     (hσ : ∀ t, SgnRel (sg246 (σ t)) ⟪F.N t, b⟫) (hη : ∀ v ∈ offs, SgnRel (sg246 (η v)) ⟪x v - x 2, b⟫)
     (z24 : ⟪x 2, b⟫ = ⟪x 4, b⟫) (z26 : ⟪x 2, b⟫ = ⟪x 6, b⟫)
     (a c e : Fin 7) (hac : ⟪x a, d⟫ < ⟪x c, d⟫) (hce : ⟪x c, d⟫ < ⟪x e, d⟫)

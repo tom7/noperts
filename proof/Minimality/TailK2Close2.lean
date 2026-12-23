@@ -24,7 +24,7 @@ open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Min
 
 /-! ### Frame level -/
 
-theorem tailK2_f1'_id (p q r a b c g00 g11 g22 g01 g02 g12 g d : ℝ)
+private theorem tailK2_f1'_id (p q r a b c g00 g11 g22 g01 g02 g12 g d : ℝ)
     (hgd : g = b * (p + r) - (a + c - 1) * (q - 1))
     (hd : d = q * (a + c - 1) * r - q * g + b * (q - (1 - r) ^ 2))
     (hd0 : d ≠ 0) (hP : p + (q + r - 1) ≠ 0) :
@@ -44,7 +44,7 @@ theorem tailK2_f1'_id (p q r a b c g00 g11 g22 g01 g02 g12 g d : ℝ)
 
 /-- (F1') `z3 - z2 > 0` WITHOUT row `R1` (REPORT436 task 1): certificate on `R4Q`, `R5A01`, `OB02`,
 `OB12`, and the rank-one square `|p E0 + W E2|_G^2`. -/
-theorem tailK2_f1' (p q r a b c g00 g11 g22 g01 g02 g12 : ℝ)
+private theorem tailK2_f1' (p q r a b c g00 g11 g22 g01 g02 g12 : ℝ)
     (hp : 0 < p) (hb : 0 < b) (hr0 : 0 < r) (hW : 0 < q + r - 1) (hq : 1 < q) (hr : r < 1)
     (hk : 0 < a + c - 1)
     (hg : b * (p + r) - (a + c - 1) * (q - 1) < 0)
@@ -82,7 +82,7 @@ theorem tailK2_pa_id (a p r c : ℝ) :
     a - p = (a * (1 - r) - p * (1 - c)) + (r * a - p * c) := by ring
 
 /-- (I1) `p < a` from class C (`D > 0`) and cell K2 (`A > 0`); `D = a(1-r) - p(1-c)`, `A = r a - p c`. -/
-theorem tailK2_pa (a p r c : ℝ) (hD : 0 < a * (1 - r) - p * (1 - c)) (hA : 0 < r * a - p * c) :
+private theorem tailK2_pa (a p r c : ℝ) (hD : 0 < a * (1 - r) - p * (1 - c)) (hA : 0 < r * a - p * c) :
     p < a := by
   have := tailK2_pa_id a p r c; linarith
 
@@ -91,7 +91,7 @@ theorem tailK2_sum_id (a p r c : ℝ) :
     a * (a + c - p - r) =
       (a + c) * (a * (1 - r) - p * (1 - c)) + (a + c - 1) * (r * a - p * c) := by ring
 
-theorem tailK2_sum (a p r c : ℝ) (hD : 0 < a * (1 - r) - p * (1 - c)) (hA : 0 < r * a - p * c)
+private theorem tailK2_sum (a p r c : ℝ) (hD : 0 < a * (1 - r) - p * (1 - c)) (hA : 0 < r * a - p * c)
     (ha : 0 < a) (hc : 0 < c) (hk : 0 < a + c - 1) : p + r < a + c := by
   have h := tailK2_sum_id a p r c
   have h1 : 0 < (a + c) * (a * (1 - r) - p * (1 - c)) := mul_pos (by linarith) hD

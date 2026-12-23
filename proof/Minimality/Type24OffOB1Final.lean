@@ -36,7 +36,7 @@ variable {x : Fin 7 → ℝ³}
 
 /-- In the K0 frame at `g = 1`, `1 ≤ oblX0 x 4` forces `c1 ≤ 1` (`oblX0 x 4 - 1 = (c1 - 1) b2 / F06`-type identity,
 `k0vb_A4`).  `mu`, `kJ`, `p`, `q` are not needed beyond the coordinates (`b2 > 0`). -/
-theorem k0g1_c1_le_of_h4 (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x) (a1 b1 c1 a2 b2 g p q : ℝ)
+private theorem k0g1_c1_le_of_h4 (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x) (a1 b1 c1 a2 b2 g p q : ℝ)
     (hx1 : x 1 - x 4 = a1 • (x 0 - x 4) + b1 • (x 3 - x 4) + c1 • (x 6 - x 4))
     (hx2 : x 2 - x 4 = a2 • (x 0 - x 4) + b2 • (x 3 - x 4) + g • (x 6 - x 4))
     (hx5 : x 5 - x 4 = p • (x 0 - x 4) + q • (x 3 - x 4)) (hg : g = 1) (h4 : 1 ≤ oblX0 x 4) :
@@ -53,7 +53,7 @@ namespace Minimality.T24.OSpec
 variable {x : Fin 7 → ℝ³}
 
 /-- Level Corner Slide Lemma at the right-angle vertex `x 4` of the K0 frame, `g = 1`, `c1 < 1`. -/
-theorem k0g1_lcsl (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
+private theorem k0g1_lcsl (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hs : 0 < s) (ht : 0 < t) (ht1 : t < 1) (hs1 : s ≤ 1)
@@ -186,7 +186,7 @@ theorem k0g1_lcsl2 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
       linarith
     nlinarith
 
-theorem k0f_g1core (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
+private theorem k0f_g1core (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hs : 0 < s) (ht : 0 < t) (ht1 : t < 1) (hs1 : s ≤ 1) (hst : 1 < s + t)
@@ -211,7 +211,7 @@ theorem k0f_g1core (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
   rcases k0G1_tie F hc hRA hdec hs ht ht1 hs1 hst hkJ h4 hDK hB1 hB3 hcorner hg hS with l | l
   exacts [Or.inl l, Or.inr (Or.inl l)]
 
-theorem k0f_r4core (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
+private theorem k0f_r4core (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hs : 0 < s) (ht1 : 1 < t) (hs1 : s ≤ 1)
@@ -232,7 +232,7 @@ theorem k0f_r4core (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
         exact Or.inl (k0R4_split_b2'' F hc hRA hdec hs ht1 hs1 hkJ hB2 hB3 hb hA hB hO)
     · exact Or.inl (k0S_e52 F (k0Orth3_of_frame hc hRA hdec) (by simpa [heq] using hdec) ht1 hkJ hd)
 
-theorem k0OpenRAr_reduce_final {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.OB1 x) {s t : ℝ}
+private theorem k0OpenRAr_reduce_final {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.OB1 x) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
     (hcorner : ¬ K0CornerOK x)
     (p : K0OpenRAr F s t) : Gen.LexAny F ∨ Gen.SplitAny F ∨ Gen.AnyFaceChord F ∨ IsRupert (univ.image x) := by

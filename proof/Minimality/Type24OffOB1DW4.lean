@@ -64,12 +64,12 @@ theorem dw5_lt_snd {p q : ℝ × ℝ × ℝ} (h1 : p.1 = q.1) (h2 : p.2.1 < q.2.
   Or.inr ⟨by linarith, Or.inl (by linarith)⟩
 
 /-- A top vertex: `⟪x v - x 0, y⟫ = b_v ⟪g2, y⟫ + c_v ⟪g6, y⟫`. -/
-theorem dw5_top (F : S0xFac 9 s0x_S24 x) {v : Fin 7} (hv : oblX0 x v = 1) (y : ℝ³) :
+private theorem dw5_top (F : S0xFac 9 s0x_S24 x) {v : Fin 7} (hv : oblX0 x v = 1) (y : ℝ³) :
     ⟪x v - x 0, y⟫ = oblX2 x v * ⟪x 2 - x 1, y⟫ + oblX6 x v * ⟪x 6 - x 1, y⟫ := by
   rw [dw3_e F hv, inner_add_left, real_inner_smul_left, real_inner_smul_left]
 
 /-- On the double wall `f3` is constant on the bottom face. -/
-theorem dw5_f3 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1)
+private theorem dw5_f3 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1)
     (b3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
     (b4 : 0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5) :
     F.f 3 (x 2) = F.f 3 (x 1) ∧ F.f 3 (x 6) = F.f 3 (x 1) := by
@@ -91,7 +91,7 @@ theorem dw5_f3 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 =
   constructor <;> linarith
 
 /-- `-⟪d, e5⟫ P + ⟪d, e4⟫ Q > 0` for `P, Q > 0` on `DwSpec` (`⟪d, e4⟫ ≥ 0 ≥ ⟪d, e5⟫`, not both zero). -/
-theorem dw5_comb_pos (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1)
+private theorem dw5_comb_pos (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1)
     (b3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
     (b4 : 0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5) (hS : DwSpec x) {P Q : ℝ} (hP : 0 < P)
     (hQ : 0 < Q) : 0 < -⟪x 6 - x 2, x 5 - x 0⟫ * P + ⟪x 6 - x 2, x 4 - x 0⟫ * Q := by
@@ -103,7 +103,7 @@ theorem dw5_comb_pos (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0
     · exact (dw4_d_not_both F hw4 hw5 b3 b4 h4.symm h5).elim
 
 /-- On `τ = 0`: `⟪x 0 - x 1, x v - x 0⟫ = (b_v + c_v) σ` for a top vertex, `σ = ⟪x 0 - x 1, x 6 - x 1⟫`. -/
-theorem dw5_g0_top (F : S0xFac 9 s0x_S24 x) {v : Fin 7} (hv : oblX0 x v = 1)
+private theorem dw5_g0_top (F : S0xFac 9 s0x_S24 x) {v : Fin 7} (hv : oblX0 x v = 1)
     (hτ : ⟪x 0 - x 1, x 2 - x 6⟫ = 0) :
     ⟪x 0 - x 1, x v - x 0⟫ = (oblX2 x v + oblX6 x v) * ⟪x 0 - x 1, x 6 - x 1⟫ := by
   have e : ⟪x 0 - x 1, x 2 - x 1⟫ = ⟪x 0 - x 1, x 6 - x 1⟫ := by
@@ -113,7 +113,7 @@ theorem dw5_g0_top (F : S0xFac 9 s0x_S24 x) {v : Fin 7} (hv : oblX0 x v = 1)
   ring
 
 /-- `⟪N7, x v - x 0⟫ = -(b_v + c_v) f7(x 1)` for a top vertex. -/
-theorem dw5_n7_top (F : S0xFac 9 s0x_S24 x) {v : Fin 7} (hv : oblX0 x v = 1) :
+private theorem dw5_n7_top (F : S0xFac 9 s0x_S24 x) {v : Fin 7} (hv : oblX0 x v = 1) :
     ⟪F.N 7, x v - x 0⟫ = -(oblX2 x v + oblX6 x v) * F.f 7 (x 1) := by
   have e := M4.fac_eval F 7 v
   rw [F.zero 7 2 (by decide), F.zero 7 6 (by decide), hv] at e
@@ -124,7 +124,7 @@ theorem dw5_n7_top (F : S0xFac 9 s0x_S24 x) {v : Fin 7} (hv : oblX0 x v = 1) :
 /-- **`σ > 0` on `DwSpec ∩ {τ = 0}`: the view `(x 2 - x 6, m*, -N3)` is a lex cell** (rim `0 1 6 3 5`; `126`, `0345`
 edge-on to level 2 and decided at level 3, `236` up at level 2 by `⟪N7, m*⟫ > 0`, the tie `0 / 1` decided at level 2
 by `⟪x 0 - x 1, m*⟫ > 0`). -/
-theorem dw5_viewA (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ} (hs : 0 < s)
+private theorem dw5_viewA (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ} (hs : 0 < s)
     (ht1 : t < 1) (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (b3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
     (b4 : 0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5) (hS : DwSpec x)
@@ -238,13 +238,13 @@ theorem dw5_b3 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4
   · linarith
   · linarith
 
-theorem dw5_g6_ne (F : S0xFac 9 s0x_S24 x) : x 6 - x 1 ≠ 0 := by
+private theorem dw5_g6_ne (F : S0xFac 9 s0x_S24 x) : x 6 - x 1 ≠ 0 := by
   intro h
   have e := F.inner_sub 0 6 1
   rw [h, inner_zero_right, F.zero 0 1 (by decide)] at e
   linarith [F.neg 0 6 (by decide)]
 
-theorem dw5_g2_ne (F : S0xFac 9 s0x_S24 x) : x 2 - x 1 ≠ 0 := by
+private theorem dw5_g2_ne (F : S0xFac 9 s0x_S24 x) : x 2 - x 1 ≠ 0 := by
   intro h
   have e := F.inner_sub 1 2 1
   rw [h, inner_zero_right, F.zero 1 1 (by decide)] at e
@@ -254,7 +254,7 @@ theorem dw5_g2_ne (F : S0xFac 9 s0x_S24 x) : x 2 - x 1 ≠ 0 := by
 noncomputable def dwW (x : Fin 7 → ℝ³) : ℝ³ :=
   ⟪x 6 - x 1, x 6 - x 1⟫ • (x 2 - x 1) - ⟪x 2 - x 1, x 6 - x 1⟫ • (x 6 - x 1)
 
-theorem dwW_n (F : S0xFac 9 s0x_S24 x) (u : Fin 9) : ⟪F.N u, dwW x⟫ =
+private theorem dwW_n (F : S0xFac 9 s0x_S24 x) (u : Fin 9) : ⟪F.N u, dwW x⟫ =
     ⟪x 6 - x 1, x 6 - x 1⟫ * (F.f u (x 2) - F.f u (x 1)) - ⟪x 2 - x 1, x 6 - x 1⟫ * (F.f u (x 6) - F.f u (x 1)) := by
   rw [dwW, inner_sub_right, real_inner_smul_right, real_inner_smul_right, F.inner_sub u 2 1, F.inner_sub u 6 1]
 
@@ -263,7 +263,7 @@ set_option maxHeartbeats 1000000 in
 triangle are acute and `5` is below `2` along `x 1 - x 6` (rim `0 1 2 5 3 4` = `rimC0152`; `016` edge-on at level 1,
 down at level 2; `0345` / `126` edge-on to level 2, decided by `N3`; `3` below `5` from the facet `235` and the angle
 at `6`; `4` below `0` from the angle at `1`). -/
-theorem dw5_viewB (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ} (hs : 0 < s)
+private theorem dw5_viewB (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ} (hs : 0 < s)
     (hst : 1 < s + t) (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (b3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
     (b4 : 0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5) (hb35 : oblX2 x 3 < oblX2 x 5)
@@ -370,7 +370,7 @@ theorem dw5_viewB (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 
 
 /-- **The mirror view `(x 1 - x 2, w', N3)`** (`dw5_viewB` for `π24 x`): needs `6` below `4`... i.e.
 `⟪x 6 - x 4, x 1 - x 2⟫ > 0`. -/
-theorem dw5_viewB_sym (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
+private theorem dw5_viewB_sym (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
     (ht : 0 < t) (hst : 1 < s + t) (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (b3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
     (b4 : 0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5) (hc34 : oblX6 x 3 < oblX6 x 4)
@@ -399,7 +399,7 @@ theorem dw5_viewB_sym (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX
 
 /-- **`C0652` near the bottom ray `g6`** (`g6` lies inside the top cone `(e4, x 3 - x 5)`): from
 `⟪x 6 - x 0, g6⟫ > 0` and `⟪x 2 - x 5, g6⟫ > 0`. -/
-theorem dw5_c0652 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
+private theorem dw5_c0652 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hb35 : oblX2 x 3 < oblX2 x 5)
     (hc53 : oblX6 x 5 < oblX6 x 3)
     (j1 : 0 < ⟪x 6 - x 0, x 6 - x 1⟫) (j2 : 0 < ⟪x 2 - x 5, x 6 - x 1⟫) : DwC0652 x := by
@@ -425,7 +425,7 @@ theorem dw5_c0652 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 
   · rw [hm, inner_add_right, real_inner_smul_right, real_inner_smul_right]; nlinarith [mul_pos hD e4]
 
 /-- **Mirror: `C0246` near the bottom ray `g2`** (from `⟪x 2 - x 0, g2⟫ > 0` and `⟪x 6 - x 4, g2⟫ > 0`). -/
-theorem dw5_c0246 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
+private theorem dw5_c0246 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hb43 : oblX2 x 4 < oblX2 x 3)
     (hc34 : oblX6 x 3 < oblX6 x 4)
     (j1 : 0 < ⟪x 2 - x 0, x 2 - x 1⟫) (j2 : 0 < ⟪x 6 - x 4, x 2 - x 1⟫) : DwC0246 x := by
@@ -454,7 +454,7 @@ theorem dw5_c0246 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 
 
 /-- **The double-wall slice `τ = 0`**: on `DwSpec` with `τ = 0`, off `OB1` and without the classes, a lex cell, or
 the special position `σ ≤ 0`, `⟪x 2 - x 5, x 1 - x 6⟫ = 0 = ⟪x 6 - x 4, x 1 - x 2⟫` (no use of `¬ DwHorizOK`). -/
-theorem dw5_tau0 (F : S0xFac 9 s0x_S24 x) (hO : ¬ H24K.SAT.OB1 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1)
+private theorem dw5_tau0 (F : S0xFac 9 s0x_S24 x) (hO : ¬ H24K.SAT.OB1 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1)
     (b1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0)
     (b2 : 0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3)
     (b3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)

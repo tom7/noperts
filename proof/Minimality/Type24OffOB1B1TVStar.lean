@@ -25,19 +25,19 @@ namespace Minimality.T24.OSpec
 
 variable {x : Fin 7 → ℝ³}
 
-theorem vs_isl (x : Fin 7 → ℝ³) (a b : Fin 7) (w : ℝ³) : ⟪x a - x b, w⟫ = ⟪x a, w⟫ - ⟪x b, w⟫ :=
+private theorem vs_isl (x : Fin 7 → ℝ³) (a b : Fin 7) (w : ℝ³) : ⟪x a - x b, w⟫ = ⟪x a, w⟫ - ⟪x b, w⟫ :=
   inner_sub_left _ _ _
 
-theorem vs_tie_u (hT : Q45TieLocusB1 x) : ⟪x 5 - x 0, x 4 - x 2⟫ = 0 := by
+private theorem vs_tie_u (hT : Q45TieLocusB1 x) : ⟪x 5 - x 0, x 4 - x 2⟫ = 0 := by
   rw [real_inner_comm, inner_sub_left]
   linarith [hT.1]
 
-theorem vs_tie_v (hT : Q45TieLocusB1 x) : ⟪x 5 - x 0, x 6 - x 4⟫ = 0 := by
+private theorem vs_tie_v (hT : Q45TieLocusB1 x) : ⟪x 5 - x 0, x 6 - x 4⟫ = 0 := by
   rw [real_inner_comm, vs_isl]
   have h2 := hT.2
   linarith
 
-theorem vs_f1_eq (F : S0xFac 9 s0x_S24 x) :
+private theorem vs_f1_eq (F : S0xFac 9 s0x_S24 x) :
     ⟪F.N 1, x 4 - x 2⟫ = (oblX2 x 4 - 1) * F.f 1 (x 2) := by
   have c : ∀ a b : Fin 7, ⟪x a - x b, F.N 1⟫ = F.f 1 (x a) - F.f 1 (x b) := by
     intro a b
@@ -52,7 +52,7 @@ theorem vs_f1_eq (F : S0xFac 9 s0x_S24 x) :
   linear_combination r
 
 /-- V-STAR lemma vstar_f1 (see RISK-OFFOB1-1201 V-STAR DERIVATION). -/
-theorem vstar_f1 (F : S0xFac 9 s0x_S24 x) :
+private theorem vstar_f1 (F : S0xFac 9 s0x_S24 x) :
     (1 < oblX2 x 4 → ⟪F.N 1, x 4 - x 2⟫ < 0) ∧ (oblX2 x 4 < 1 → 0 < ⟪F.N 1, x 4 - x 2⟫) ∧
       (oblX2 x 4 = 1 → ⟪F.N 1, x 4 - x 2⟫ = 0) := by
   have n := F.neg 1 2 (by decide)
@@ -73,7 +73,7 @@ theorem vs_dec (F : S0xFac 9 s0x_S24 x) (w : Fin 7) :
   rw [h, he5]
   match_scalars <;> field_simp <;> ring
 
-theorem vs_dec_pos (F : S0xFac 9 s0x_S24 x) (w : Fin 7) (h3 : F.f 3 (x w) < 0) (h2 : F.f 2 (x w) < 0) :
+private theorem vs_dec_pos (F : S0xFac 9 s0x_S24 x) (w : Fin 7) (h3 : F.f 3 (x w) < 0) (h2 : F.f 2 (x w) < 0) :
     ∃ α β γ : ℝ, 0 < α ∧ 0 < β ∧
       x w - x 0 = α • (x 2 - x 0) + β • (x 4 - x 0) + γ • (x 5 - x 0) := by
   obtain ⟨α, β, γ, h⟩ := vs_dec F w
@@ -100,7 +100,7 @@ theorem vs_ident (hT : Q45TieLocusB1 x) (w : Fin 7) {α β γ : ℝ}
   rw [e, vs_tie_u hT]
   ring
 
-theorem vs_gam (hT : Q45TieLocusB1 x) {α β γ : ℝ}
+private theorem vs_gam (hT : Q45TieLocusB1 x) {α β γ : ℝ}
     (h : x 6 - x 0 = α • (x 2 - x 0) + β • (x 4 - x 0) + γ • (x 5 - x 0))
     (hc : 0 < ⟪x 4 - x 0, x 5 - x 0⟫) (hg : γ < 0) : 1 < α + β := by
   have e := congrArg (fun v => ⟪v, x 5 - x 0⟫) h
@@ -118,7 +118,7 @@ theorem vs_gam (hT : Q45TieLocusB1 x) {α β γ : ℝ}
   nlinarith [mul_nonneg (sub_nonneg.2 hh) hc.le, mul_pos_of_neg_of_neg hg (neg_neg_of_pos hn)]
 
 /-- V-STAR lemma vstar_cone6 (see RISK-OFFOB1-1201 V-STAR DERIVATION). -/
-theorem vstar_cone6 (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) (hc : 0 < ⟪x 4 - x 0, x 5 - x 0⟫) :
+private theorem vstar_cone6 (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) (hc : 0 < ⟪x 4 - x 0, x 5 - x 0⟫) :
     ∃ α β : ℝ, 0 < α ∧ 0 < β ∧ 1 < α + β ∧
       ⟪x 6 - x 0, x 4 - x 2⟫ = (α + β) * ⟪x 4 - x 0, x 4 - x 2⟫ - α * ⟪x 4 - x 2, x 4 - x 2⟫ := by
   obtain ⟨α, β, γ, hα, hβ, h⟩ := vs_dec_pos F 6 (F.neg 3 6 (by decide)) (F.neg 2 6 (by decide))
@@ -134,17 +134,17 @@ theorem vstar_cone6 (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) (hc : 0 < �
   exact ⟨α, β, hα, hβ, vs_gam hT h hc hg, vs_ident hT 6 h⟩
 
 /-- V-STAR lemma vstar_cone1 (see RISK-OFFOB1-1201 V-STAR DERIVATION). -/
-theorem vstar_cone1 (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) :
+private theorem vstar_cone1 (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) :
     ∃ α β : ℝ, 0 < α ∧ 0 < β ∧
       ⟪x 1 - x 0, x 4 - x 2⟫ = (α + β) * ⟪x 4 - x 0, x 4 - x 2⟫ - α * ⟪x 4 - x 2, x 4 - x 2⟫ := by
   obtain ⟨α, β, γ, hα, hβ, h⟩ := vs_dec_pos F 1 (F.neg 3 1 (by decide)) (F.neg 2 1 (by decide))
   exact ⟨α, β, hα, hβ, vs_ident hT 1 h⟩
 
-theorem vs_U_pos (F : S0xFac 9 s0x_S24 x) : 0 < ⟪x 4 - x 2, x 4 - x 2⟫ :=
+private theorem vs_U_pos (F : S0xFac 9 s0x_S24 x) : 0 < ⟪x 4 - x 2, x 4 - x 2⟫ :=
   real_inner_self_pos.mpr (ViewGen.sub_ne_zero_of_ne F (by decide))
 
 /-- V-STAR lemma vstar_dich (see RISK-OFFOB1-1201 V-STAR DERIVATION). -/
-theorem vstar_dich (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) (hc : 0 < ⟪x 4 - x 0, x 5 - x 0⟫) :
+private theorem vstar_dich (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) (hc : 0 < ⟪x 4 - x 0, x 5 - x 0⟫) :
     0 < ⟪x 4 - x 0, x 4 - x 2⟫ ∨ ⟪x 6 - x 0, x 4 - x 2⟫ < 0 := by
   obtain ⟨α, β, hα, hβ, h1, h⟩ := vstar_cone6 F hT hc
   have hU := vs_U_pos F
@@ -156,7 +156,7 @@ theorem vstar_dich (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) (hc : 0 < ⟪
     nlinarith [mul_pos hα hU, mul_nonneg (add_pos hα hβ).le (neg_nonneg.2 hp)]
 
 /-- V-STAR lemma vstar_elim (see RISK-OFFOB1-1201 V-STAR DERIVATION). -/
-theorem vstar_elim (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) (h5 : 1 ≤ oblX0 x 5)
+private theorem vstar_elim (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) (h5 : 1 ≤ oblX0 x 5)
     (hb4 : oblX2 x 4 ≤ 1) (ha4 : 0 < oblX0 x 4) (hc4 : 0 < oblX6 x 4) (hb5 : 0 < oblX2 x 5)
     (hc5 : 0 < oblX6 x 5) :
     0 < ⟪x 0 - x 1, x 4 - x 2⟫ ∨ 0 < ⟪x 6 - x 1, x 4 - x 2⟫ := by
@@ -182,19 +182,19 @@ theorem vstar_elim (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) (h5 : 1 ≤ o
     nlinarith [mul_pos hb5 hc4, mul_nonneg (sub_nonneg.2 hb4) hc5.le]
   nlinarith [mul_nonneg p1.le (neg_nonneg.2 n0), mul_nonneg p2.le (neg_nonneg.2 n6)]
 
-theorem vs_x3u (hT : Q45TieLocusB1 x) {s t : ℝ}
+private theorem vs_x3u (hT : Q45TieLocusB1 x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     ⟪x 3 - x 0, x 4 - x 2⟫ = s * ⟪x 4 - x 0, x 4 - x 2⟫ := by
   rw [hd, inner_add_left, real_inner_smul_left, real_inner_smul_left, vs_tie_u hT]; ring
 
-theorem vs_x35u (hT : Q45TieLocusB1 x) {s t : ℝ}
+private theorem vs_x35u (hT : Q45TieLocusB1 x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     ⟪x 3 - x 5, x 4 - x 2⟫ = s * ⟪x 4 - x 0, x 4 - x 2⟫ := by
   have : x 3 - x 5 = (x 3 - x 0) - (x 5 - x 0) := by abel
   rw [this, inner_sub_left, vs_x3u hT hd, vs_tie_u hT]; ring
 
 /-- V-STAR lemma vstar_kle0 (see RISK-OFFOB1-1201 V-STAR DERIVATION). -/
-theorem vstar_kle0 (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) (hc : 0 < ⟪x 4 - x 0, x 5 - x 0⟫)
+private theorem vstar_kle0 (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) (hc : 0 < ⟪x 4 - x 0, x 5 - x 0⟫)
     {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs1 : s < 1)
     (hk : ⟪x 4 - x 0, x 4 - x 2⟫ ≤ 0) :
     0 < ⟪x 3 - x 6, x 4 - x 2⟫ ∧ 0 < ⟪x 0 - x 6, x 4 - x 2⟫ ∧ 0 < ⟪x 0 - x 1, x 4 - x 2⟫ := by
@@ -216,7 +216,7 @@ abbrev vstL : Fin 3 → Lev := ![Lev.pair 4 2, Lev.pair 6 4, Lev.pair 5 0]
 def vstRim4 : ZMod 4 → Fin 7 := ![0, 6, 3, 5]
 def vstRim5 : ZMod 5 → Fin 7 := ![0, 1, 6, 3, 5]
 
-theorem vs_tie_atoms (hT : Q45TieLocusB1 x) :
+private theorem vs_tie_atoms (hT : Q45TieLocusB1 x) :
     ⟪x 5, x 4 - x 2⟫ = ⟪x 0, x 4 - x 2⟫ ∧ ⟪x 5, x 6 - x 4⟫ = ⟪x 0, x 6 - x 4⟫ := by
   have a := vs_tie_u hT
   have b := vs_tie_v hT
@@ -224,7 +224,7 @@ theorem vs_tie_atoms (hT : Q45TieLocusB1 x) :
   exact ⟨by linarith, by linarith⟩
 
 /-- V-STAR lemma vstar_rim4 (see RISK-OFFOB1-1201 V-STAR DERIVATION). -/
-theorem vstar_rim4 (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) (h1 : ⟪F.N 1, x 4 - x 2⟫ < 0)
+private theorem vstar_rim4 (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) (h1 : ⟪F.N 1, x 4 - x 2⟫ < 0)
     (hcl : ⟪x 6 - x 0, x 4 - x 2⟫ < 0 ∨ 0 < ⟪x 3 - x 5, x 4 - x 2⟫) : Gen.LexAny F := by
   obtain ⟨t1, t2⟩ := vs_tie_atoms hT
   have hff : FacFacts F vstL 0 [(1, 0, .neg)] := by
@@ -243,7 +243,7 @@ theorem vstar_rim4 (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) (h1 : ⟪F.N 
     [] (by unfold LexFacFacts AllP; trivial) [] (by unfold LexRimFacts CnfP AllP; trivial) (by decide)
 
 /-- V-STAR lemma vstar_rim5a (see RISK-OFFOB1-1201 V-STAR DERIVATION). -/
-theorem vstar_rim5a (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) (h1 : 0 ≤ ⟪F.N 1, x 4 - x 2⟫)
+private theorem vstar_rim5a (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) (h1 : 0 ≤ ⟪F.N 1, x 4 - x 2⟫)
     (hA : 0 < ⟪x 3 - x 6, x 4 - x 2⟫ ∧ 0 < ⟪x 0 - x 6, x 4 - x 2⟫ ∧ 0 < ⟪x 0 - x 1, x 4 - x 2⟫) : Gen.LexAny F := by
   obtain ⟨t1, t2⟩ := vs_tie_atoms hT
   obtain ⟨a1, a2, a3⟩ := hA
@@ -273,7 +273,7 @@ theorem vstar_rim5a (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) (h1 : 0 ≤ 
       [] (by unfold LexFacFacts AllP; trivial) [] (by unfold LexRimFacts CnfP AllP; trivial) (by decide)
 
 /-- V-STAR lemma vstar_rim5b (see RISK-OFFOB1-1201 V-STAR DERIVATION). -/
-theorem vstar_rim5b (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) (h1 : 0 ≤ ⟪F.N 1, x 4 - x 2⟫)
+private theorem vstar_rim5b (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusB1 x) (h1 : 0 ≤ ⟪F.N 1, x 4 - x 2⟫)
     (hB : 0 < ⟪x 3 - x 5, x 4 - x 2⟫)
     (hcl : 0 < ⟪x 0 - x 1, x 4 - x 2⟫ ∨ 0 < ⟪x 6 - x 1, x 4 - x 2⟫) : Gen.LexAny F := by
   obtain ⟨t1, t2⟩ := vs_tie_atoms hT

@@ -34,7 +34,7 @@ structure InjNoSeg (x : Fin 7 → ℝ³) : Prop where
 theorem Facets21.toInjNoSeg {x : Fin 7 → ℝ³} (T : Facets21 x) : InjNoSeg x := ⟨T.inj, T.noSeg⟩
 
 /-- A facet's normal is not orthogonal to the cross product of two of its edges at a vertex. -/
-theorem Face16.det3_normal_ne {x : Fin 7 → ℝ³} {S : Finset (Fin 7)} (F : Face16 x S)
+private theorem Face16.det3_normal_ne {x : Fin 7 → ℝ³} {S : Finset (Fin 7)} (F : Face16 x S)
     {i j a b : Fin 7} (hi : i ∈ S) (hj : j ∈ S) (ha : a ∈ S) (hb : b ∉ S)
     (hc : cross (x j - x i) (x a - x i) ≠ 0) :
     det3 (x j - x i) (x a - x i) F.N ≠ 0 := by
@@ -147,7 +147,7 @@ theorem isRupert_twoFaceLab21 {x : Fin 7 → ℝ³} (T : Facets21 x) {k : ℕ} [
 /-! ### `V` with the triangle rim: a sector rim (Proposition 22.2, Lemma 22.6 (b)) -/
 
 /-- Two vectors orthogonal to a nonzero `N` with nonzero cross product: `det(A, B, N) ≠ 0`. -/
-theorem det3_perp_ne {A B N : ℝ³} (hA : ⟪N, A⟫ = 0) (hB : ⟪N, B⟫ = 0) (hAB : cross A B ≠ 0)
+private theorem det3_perp_ne {A B N : ℝ³} (hA : ⟪N, A⟫ = 0) (hB : ⟪N, B⟫ = 0) (hAB : cross A B ≠ 0)
     (hN : N ≠ 0) : det3 A B N ≠ 0 := by
   intro h0
   have hpar : cross (cross A B) N = 0 := by
@@ -290,7 +290,7 @@ theorem isRupert_vSector {x : Fin 7 → ℝ³} (T : InjNoSeg x) {v a b n m m' : 
       · exact mul_self_pos.mpr hσT
 
 /-- Robust unimodality of a four-cycle with distinct values and no separated diagonals. -/
-theorem isRobustUnimodal_quad_of {z₀ z₁ z₂ z₃ : ℝ} (hd : [z₀, z₁, z₂, z₃].Nodup)
+private theorem isRobustUnimodal_quad_of {z₀ z₁ z₂ z₃ : ℝ} (hd : [z₀, z₁, z₂, z₃].Nodup)
     (h1 : ¬ (max z₁ z₃ < min z₀ z₂)) (h2 : ¬ (max z₀ z₂ < min z₁ z₃)) :
     IsRobustUnimodal (quad z₀ z₁ z₂ z₃) :=
   isRobustUnimodal_quad (QuadTie.of_nodup hd) h1 h2
@@ -610,7 +610,7 @@ theorem h4_of_sepP (E : VtxConf V u v a c b p q n Na Nb κa κb)
     by_contra hc; push Not at hc; nlinarith [mul_nonneg hδ.le hc]
   linarith
 
-theorem det3_copl_eq (a c b m : ℝ³) :
+private theorem det3_copl_eq (a c b m : ℝ³) :
     det3 (a - m) (c - m) (b - m) = -det3 (c - a) (b - a) (m - a) := by
   simp only [det3_expand, PiLp.sub_apply]; ring
 
@@ -651,7 +651,7 @@ theorem pi_sep_of_delta {v a c b w N : ℝ³} (hN : N ≠ 0) (hav : ⟪N, a - v�
   exact neg_neg_of_pos (lt_of_le_of_ne hΔ (Ne.symm this))
 
 /-- **Lagrange's identity** for two cross products with a common factor. -/
-theorem inner_cross_cross (A B C : ℝ³) :
+private theorem inner_cross_cross (A B C : ℝ³) :
     ⟪cross A B, cross A C⟫ = ⟪A, A⟫ * ⟪B, C⟫ - ⟪A, B⟫ * ⟪A, C⟫ := by
   simp only [cross, PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial]
   simp; ring
@@ -852,7 +852,7 @@ theorem VDelta.limit {ι : Type*} {l : Filter ι} {bs b's cs c's ds : ι → ℝ
     (h.mono fun t ht => le_of_lt (by unfold VDelta at ht; exact ht))
 
 /-- `VQuadCone` is invariant under a rescaling of the view. -/
-theorem VQuadCone.smul_view {b c c' d u y : ℝ³} (h : VQuadCone b c c' d u y) (r : ℝ) :
+private theorem VQuadCone.smul_view {b c c' d u y : ℝ³} (h : VQuadCone b c c' d u y) (r : ℝ) :
     VQuadCone b c c' d (r • u) y := by
   obtain ⟨h1, h2, h3, h4⟩ := h
   refine ⟨h1, h2, h3, ?_⟩
@@ -984,7 +984,7 @@ theorem isRupert_line21 {x : Fin 7 → ℝ³} (T : Facets21 x) {v a c b h w n : 
         (smul_ne_zero hs0 hW') hcone hΔ hoff
     · exact isRupert_vTriLim T.toInjNoSeg FQ FT F₁ F₂ vt vtnd hu hQu _ hus K hK ht hg.par hg.g1 hg.dist
 
-theorem LineDat21.norm {y : Fin 7 → ℝ³} {v a c b h w n : Fin 7} {W W' : ℝ³} {r : ℝ}
+private theorem LineDat21.norm {y : Fin 7 → ℝ³} {v a c b h w n : Fin 7} {W W' : ℝ³} {r : ℝ}
     (hr : r ≠ 0) (hd : LineDat21 y v a c b h w n (r • W) W') :
     ∃ ε : ℝ, (ε = 1 ∨ ε = -1) ∧ LineDat21 y v a c b h w n (ε • W) W' := by
   have := hd.smul (inv_pos.mpr (abs_pos.mpr hr))

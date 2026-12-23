@@ -34,7 +34,7 @@ variable {x : Fin 7 → ℝ³}
 /-! ### 1. `h5 > 1` from `h3 >= 1` -/
 
 /-- **`h5 > 1`** (the weak `h3 >= 1` suffices): `l2_strict` plus `h2 = 1`. -/
-theorem h5_gt_of_h3 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem h5_gt_of_h3 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (h3 : 1 ≤ h012 x 3) : 1 < h012 x 5 := by
   have hch := chamber24_of_hole hCR
   have B := base_of_ob1 F hCR.1
@@ -45,7 +45,7 @@ theorem h5_gt_of_h3 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x
 /-! ### 2. `V025` is a negative multiple of `V025v` -/
 
 /-- Vectors orthogonal to `u` and `N` (with `u ⟂ N`) lie on the line through `u x N`. -/
-theorem perp_expand8 (u N V : ℝ³) (huN : ⟪N, u⟫ = 0) (hu : ⟪V, u⟫ = 0) (hN : ⟪V, N⟫ = 0) :
+private theorem perp_expand8 (u N V : ℝ³) (huN : ⟪N, u⟫ = 0) (hu : ⟪V, u⟫ = 0) (hN : ⟪V, N⟫ = 0) :
     (⟪Minimality.cross u N, Minimality.cross u N⟫) • V =
       ⟪V, Minimality.cross u N⟫ • Minimality.cross u N := by
   have h := expand_dual u N V
@@ -59,7 +59,7 @@ theorem perp_expand8 (u N V : ℝ³) (huN : ⟪N, u⟫ = 0) (hu : ⟪V, u⟫ = 0
     rw [this, hN, huN]; ring
   rw [e1, e2] at h; simpa using h
 
-theorem smul_of_perp (u N V W : ℝ³) (huN : ⟪N, u⟫ = 0) (hVu : ⟪V, u⟫ = 0) (hVN : ⟪V, N⟫ = 0)
+private theorem smul_of_perp (u N V W : ℝ³) (huN : ⟪N, u⟫ = 0) (hVu : ⟪V, u⟫ = 0) (hVN : ⟪V, N⟫ = 0)
     (hWu : ⟪W, u⟫ = 0) (hWN : ⟪W, N⟫ = 0) (hm : Minimality.cross u N ≠ 0)
     (hW : ⟪W, Minimality.cross u N⟫ ≠ 0) : ∃ r : ℝ, V = r • W := by
   have hd : 0 < ⟪Minimality.cross u N, Minimality.cross u N⟫ := real_inner_self_pos.mpr hm
@@ -131,7 +131,7 @@ theorem v025_eq_neg_smul (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDom
 /-- **`Letter025` from `W`.**  Facet signs at `W` (`N0 < 0`, `N2 = 0`, `N5 < 0` are automatic from `h5 > 1`),
 `N1 < 0, N3 > 0, N4 < 0, N6 > 0, N7 > 0`, either `N8 > 0` or (`N8 < 0` and the alternating quad fails),
 and pairwise distinct depths of `x2..x6` at `W`.  (`V025 = r W`, `r < 0`.) -/
-theorem letter025_of_W (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem letter025_of_W (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hh5 : 1 < h012 x 5)
     (hn1 : ⟪F.N 1, V025v x F⟫ < 0) (hn3 : 0 < ⟪F.N 3, V025v x F⟫) (hn4 : ⟪F.N 4, V025v x F⟫ < 0)
     (hn6 : 0 < ⟪F.N 6, V025v x F⟫) (hn7 : 0 < ⟪F.N 7, V025v x F⟫)
@@ -177,7 +177,7 @@ theorem letter025_of_W (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomai
     · left; rw [pair]; nlinarith
     · right; exact ⟨by rw [pair]; nlinarith, hA⟩
 
-theorem letterOK_of_W (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem letterOK_of_W (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hh5 : 1 < h012 x 5)
     (hn1 : ⟪F.N 1, V025v x F⟫ < 0) (hn3 : 0 < ⟪F.N 3, V025v x F⟫) (hn4 : ⟪F.N 4, V025v x F⟫ < 0)
     (hn6 : 0 < ⟪F.N 6, V025v x F⟫) (hn7 : 0 < ⟪F.N 7, V025v x F⟫)
@@ -204,7 +204,7 @@ def MirrorW (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
     i ≠ j → ⟪(x ∘ pi24) i - (x ∘ pi24) j, V025v (x ∘ pi24) (sym24 F)⟫ ≠ 0
 
 /-- **`LC046_06` closes under `MirrorW`.** -/
-theorem letterOK_mirror_of_W (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem letterOK_mirror_of_W (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hR : ¬ IsRupert (univ.image x)) (hM : MirrorW x F) : LetterOK (x ∘ pi24) (sym24 F) := by
   obtain ⟨h3, hn1, hn3, hn4, hn6, hn7, hn8, hd⟩ := hM
   have hC := coreRest_mirror hCR hR

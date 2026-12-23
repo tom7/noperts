@@ -27,7 +27,7 @@ open Minimality.H29.ThetaTails
 
 set_option maxHeartbeats 500000 in
 /-- The A202 §1b / A203 §1a chain on ratio rows. -/
-theorem chain {k m l h τ f r T v y j ζ α : ℝ}
+private theorem chain {k m l h τ f r T v y j ζ α : ℝ}
     (hh : 0 < h) (hhk : h < k) (hk1 : k < 1) (hl : 0 < l) (hlm : l < m) (hmk : m < k)
     (hf : 0 < f) (hτ : 0 < τ) (hr0 : 0 < r) (hr1 : r < 1)
     (hb : h * f < l * (1 - h * τ))
@@ -326,22 +326,22 @@ theorem chain {k m l h τ f r T v y j ζ α : ℝ}
 section conv
 variable {k m l h y : ℝ}
 
-lemma cm (hk : 0 < k) : ThetaTails.m k (m / k) = m := by
+private lemma cm (hk : 0 < k) : ThetaTails.m k (m / k) = m := by
   unfold ThetaTails.m; field_simp
 lemma cl (hk : 0 < k) (hm : 0 < m) : ThetaTails.l k (m / k) (l / m) = l := by
   unfold ThetaTails.l; field_simp
-lemma cd (hk : 0 < k) : ThetaTails.d k (m / k) = k - m := by
+private lemma cd (hk : 0 < k) : ThetaTails.d k (m / k) = k - m := by
   unfold ThetaTails.d ThetaTails.U; field_simp
-lemma cD (hk : 0 < k) (hm : 0 < m) : ThetaTails.D k (m / k) (l / m) = k - m + l := by
+private lemma cD (hk : 0 < k) (hm : 0 < m) : ThetaTails.D k (m / k) (l / m) = k - m + l := by
   unfold ThetaTails.D ThetaTails.P ThetaTails.U; field_simp
-lemma cS (hk : 0 < k) (hm : 0 < m) : ThetaTails.S k (m / k) (l / m) = 1 + l := by
+private lemma cS (hk : 0 < k) (hm : 0 < m) : ThetaTails.S k (m / k) (l / m) = 1 + l := by
   unfold ThetaTails.S; rw [cl hk hm]
-lemma cH (hk : 0 < k) (hm : 0 < m) : ThetaTails.H k (m / k) (l / m) h = h + l := by
+private lemma cH (hk : 0 < k) (hm : 0 < m) : ThetaTails.H k (m / k) (l / m) h = h + l := by
   unfold ThetaTails.H; rw [cl hk hm]
-lemma cG (hk : 0 < k) (hm : 0 < m) :
+private lemma cG (hk : 0 < k) (hm : 0 < m) :
     ThetaTails.G k (m / k) (l / m) h = m * (1 + l) - (1 - (k - m)) * (h + l) := by
   unfold ThetaTails.G; rw [cm hk, cS hk hm, cd hk, cH hk hm]
-lemma cA0 (hk : 0 < k) : ThetaTails.A0 k (m / k) y = y * (1 - (k - m)) / (m + (1 - k) * y) := by
+private lemma cA0 (hk : 0 < k) : ThetaTails.A0 k (m / k) y = y * (1 - (k - m)) / (m + (1 - k) * y) := by
   unfold ThetaTails.A0; rw [cd hk, cm hk]; rfl
 lemma cK (hk : 0 < k) (hm : 0 < m) :
     ThetaTails.K k (m / k) (l / m) h y = (1 + l) + (h + l) * (1 / y - 1) := by
@@ -349,7 +349,7 @@ lemma cK (hk : 0 < k) (hm : 0 < m) :
 
 end conv
 
-theorem tail_of_explicit {k m l h T v y ζ r : ℝ}
+private theorem tail_of_explicit {k m l h T v y ζ r : ℝ}
     (hh : 0 < h) (hhk : h < k) (hk1 : k < 1) (hm : 0 < m) (hmk : m < k) (hl : 0 < l) (hlm : l < m)
     (hT : 0 < T) (hv : 0 < v) (hy : 0 < y) (hy1 : y < 1) (hζ1 : 1 ≤ ζ) (hζk : m * ζ < k)
     (hr0 : 0 < r) (hry : r ≤ y) (hrz : r < 1 - l / m) (hDv : k - m + l ≤ v) (hdy : k - m < y)
@@ -424,7 +424,7 @@ theorem tail_of_explicit {k m l h T v y ζ r : ℝ}
 Metric atoms (all divided by `YY`): `x = F.Y`, `w = R.Y`, `N = F.F`, `M = F.R`, `L = R.R` with
 `F = (X + fY)/l`, `R = Z - X`.  `B = 1 - hτ + f` is `B0`.  The rows are the A202 §1a metric inputs. -/
 
-theorem tail_raw {k m l h τ f r J μ x w N M L : ℝ}
+private theorem tail_raw {k m l h τ f r J μ x w N M L : ℝ}
     (hh : 0 < h) (hhk : h < k) (hk1 : k < 1) (hl : 0 < l) (hlm : l < m) (hmk : m < k)
     (hf : 0 < f) (hτ : 0 < τ) (hr0 : 0 < r) (hr1 : r < 1) (hrz : r < 1 - l / m)
     (hb : h * f < l * (1 - h * τ))
@@ -622,35 +622,35 @@ open Minimality.H29.Transport Minimality.SVC Minimality.SVCC Minimality.LexCell
 /-- `p F + q R + u Y`. -/
 def tiC (F R Y : ℝ³) (p q u : ℝ) : ℝ³ := p • F + q • R + u • Y
 
-lemma tiC_sub (F R Y : ℝ³) (p q u p' q' u' : ℝ) :
+private lemma tiC_sub (F R Y : ℝ³) (p q u p' q' u' : ℝ) :
     tiC F R Y p q u - tiC F R Y p' q' u' = tiC F R Y (p - p') (q - q') (u - u') := by
   unfold tiC; module
-lemma tiC_sub_Y (F R Y : ℝ³) (p q u : ℝ) : tiC F R Y p q u - Y = tiC F R Y p q (u - 1) := by
+private lemma tiC_sub_Y (F R Y : ℝ³) (p q u : ℝ) : tiC F R Y p q u - Y = tiC F R Y p q (u - 1) := by
   unfold tiC; module
-lemma ti_Y_sub (F R Y : ℝ³) (p q u : ℝ) : Y - tiC F R Y p q u = tiC F R Y (-p) (-q) (1 - u) := by
+private lemma ti_Y_sub (F R Y : ℝ³) (p q u : ℝ) : Y - tiC F R Y p q u = tiC F R Y (-p) (-q) (1 - u) := by
   unfold tiC; module
-lemma tiC_lin (F R Y : ℝ³) (α β p q u p' q' u' : ℝ) :
+private lemma tiC_lin (F R Y : ℝ³) (α β p q u p' q' u' : ℝ) :
     α • tiC F R Y p q u - β • tiC F R Y p' q' u' =
       tiC F R Y (α * p - β * p') (α * q - β * q') (α * u - β * u') := by
   unfold tiC; module
-lemma ti_smulY_sub (F R Y : ℝ³) (α β p q u : ℝ) :
+private lemma ti_smulY_sub (F R Y : ℝ³) (α β p q u : ℝ) :
     α • Y - β • tiC F R Y p q u = tiC F R Y (-(β * p)) (-(β * q)) (α - β * u) := by
   unfold tiC; module
-lemma tiC_add_Y (F R Y : ℝ³) (β p q u : ℝ) : tiC F R Y p q u + β • Y = tiC F R Y p q (u + β) := by
+private lemma tiC_add_Y (F R Y : ℝ³) (β p q u : ℝ) : tiC F R Y p q u + β • Y = tiC F R Y p q (u + β) := by
   unfold tiC; module
-lemma ti_inner (F R Y : ℝ³) (p q u p' q' u' : ℝ) :
+private lemma ti_inner (F R Y : ℝ³) (p q u p' q' u' : ℝ) :
     ⟪tiC F R Y p q u, tiC F R Y p' q' u'⟫ = p * p' * ⟪F, F⟫ + (p * q' + q * p') * ⟪F, R⟫ + q * q' * ⟪R, R⟫ +
       (p * u' + u * p') * ⟪F, Y⟫ + (q * u' + u * q') * ⟪R, Y⟫ + u * u' * ⟪Y, Y⟫ := by
   unfold tiC
   simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right]
   rw [real_inner_comm F R, real_inner_comm F Y, real_inner_comm R Y]; ring
-lemma ti_inner_Y (F R Y : ℝ³) (p q u : ℝ) :
+private lemma ti_inner_Y (F R Y : ℝ³) (p q u : ℝ) :
     ⟪tiC F R Y p q u, Y⟫ = p * ⟪F, Y⟫ + q * ⟪R, Y⟫ + u * ⟪Y, Y⟫ := by
   unfold tiC; simp only [inner_add_left, real_inner_smul_left]
-lemma ti_Y_inner (F R Y : ℝ³) (p q u : ℝ) :
+private lemma ti_Y_inner (F R Y : ℝ³) (p q u : ℝ) :
     ⟪Y, tiC F R Y p q u⟫ = p * ⟪F, Y⟫ + q * ⟪R, Y⟫ + u * ⟪Y, Y⟫ := by
   rw [real_inner_comm]; exact ti_inner_Y F R Y p q u
-lemma ti_norm {A B YY : ℝ} (hY : 0 < YY) (h : A * YY ≤ B * YY) : A ≤ B := le_of_mul_le_mul_right h hY
+private lemma ti_norm {A B YY : ℝ} (hY : 0 < YY) (h : A * YY ≤ B * YY) : A ≤ B := le_of_mul_le_mul_right h hY
 
 variable {x : Fin 7 → ℝ³}
 

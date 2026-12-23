@@ -67,13 +67,13 @@ theorem e2e_f8dn (F : S0xFac 9 s0x_S24 x) (h8 : ⟪F.N 8, x 2 - x 1⟫ ≤ 0) :
   · exact Or.inl (by linarith)
   · exact Or.inr ⟨by linarith, Or.inl (by linarith)⟩
 
-theorem e2eB_ok : viewOK levE2E rimEB UEB DnEB [(4, 0, .neg)]
+private theorem e2eB_ok : viewOK levE2E rimEB UEB DnEB [(4, 0, .neg)]
     [[(1, 0, 0, .neg)], [(0, 5, 0, .neg), (3, 5, 0, .neg)], [(6, 1, 0, .neg), (6, 3, 0, .neg)]]
     [(3, false), (8, false)] [] = true := by
   decide
 
 /-- Rim `0 1 6 4 3 5`: the letters are lex facts (`lr`), since their clauses contain contradictory choices. -/
-theorem e2eA_ok : viewOK levE2E rimE12A UE12A DnE12A [(4, 0, .neg), (8, 0, .pos)] [] [(3, false)]
+private theorem e2eA_ok : viewOK levE2E rimE12A UE12A DnE12A [(4, 0, .neg), (8, 0, .pos)] [] [(3, false)]
     [[(1, 0)], [(0, 5), (3, 5)], [(4, 3), (5, 3)], [(6, 1), (6, 4), (3, 4)]] = true := by
   decide
 
@@ -119,7 +119,7 @@ theorem lexAny_of_e2e (F : S0xFac 9 s0x_S24 x) (hS3 : F.f 3 (x 2) = F.f 3 (x 6))
 
 /-- **`K0F5`: `5` is not a valley along `x 2 - x 1`** on `kJ = 0 ∩ S3` (`a4 ≥ 1`, the frame bracket, `g ≥ 0`, the
 decomposition `x 3 - x 0 = s (x 4 - x 0) + t (x 5 - x 0)`, `s > 0`, `s + t > 1`).  No metric letter beyond `g ≥ 0`. -/
-theorem k0f_five (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem k0f_five (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (h4 : 1 ≤ oblX0 x 4)
     (b3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4) {s t : ℝ} (hs0 : 0 < s) (hst : 1 < s + t)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hg : 0 ≤ ⟪x 0 - x 1, x 2 - x 1⟫) :
@@ -171,7 +171,7 @@ theorem k0f_five (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x
 
 /-- **`K0F6`: `1` and `3` are not both valleys along `x 2 - x 1`** (`g > 0`, `m ≤ p`, `CbarIn`): `6` below `1`, or
 `m ≥ 0` and `ψ3 - ψ6 = a3 g + b3 (p - m) + (b3 + c3 - 1) m > 0`. -/
-theorem k0f_six (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) (hg : 0 < ⟪x 0 - x 1, x 2 - x 1⟫)
+private theorem k0f_six (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) (hg : 0 < ⟪x 0 - x 1, x 2 - x 1⟫)
     (hmp : ⟪x 6 - x 1, x 2 - x 1⟫ ≤ ⟪x 2 - x 1, x 2 - x 1⟫) :
     ⟪x 6, x 2 - x 1⟫ < ⟪x 1, x 2 - x 1⟫ ∨ ⟪x 6, x 2 - x 1⟫ < ⟪x 3, x 2 - x 1⟫ := by
   have T := M4.type24OfFac F
@@ -211,7 +211,7 @@ def K0E2Res (F : S0xFac 9 s0x_S24 x) : Prop :=
             ⟪x 4, x 2 - x 1⟫ ≤ ⟪x 3, x 2 - x 1⟫)))
 
 /-- **Off the lex cells the K0 tie leaves only `K0E2Res`** (`lexAny_of_e2e`, `k0f_five`, `k0f_six`). -/
-theorem k0E2Res_of (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) (h4 : 1 ≤ oblX0 x 4)
+private theorem k0E2Res_of (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) (h4 : 1 ≤ oblX0 x 4)
     (b3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4) {s t : ℝ} (hs0 : 0 < s) (hst : 1 < s + t)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hL : ¬ Gen.LexAny F) : K0E2Res F := by
   intro hkJ hS3

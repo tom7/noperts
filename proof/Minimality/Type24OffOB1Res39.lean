@@ -32,7 +32,7 @@ variable {x : Fin 7 → ℝ³}
 
 set_option maxHeartbeats 2000000 in
 /-- Piece fact 1. -/
-theorem j0close_tbe_w (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem j0close_tbe_w (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t)
     (hD : (s + t - 1) * vmBe x < vmAl x) (ht1 : 1 < t) (htb : 1 ≤ t * vmBe x) (hT : ¬ J0TiltOK F (x 3 - x 4) (x 4 - x 0)) :
     1 < t * vmBe x := by
@@ -84,7 +84,7 @@ theorem j0close_tbe_w (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
 
 set_option maxHeartbeats 2000000 in
 /-- Piece fact 2. -/
-theorem j0close_ga_w (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem j0close_ga_w (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
     (hD : (s + t - 1) * vmBe x < vmAl x) (ht1 : 1 < t) (htb : 1 < t * vmBe x) (hDS : ¬ J0DSOK F (x 3 - x 4) (x 4 - x 0)) :
     vmGa x ≤ 1 := by
@@ -125,7 +125,7 @@ theorem j0close_ga_w (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     rw [this]; exact div_ne_zero (by linarith) ht0.ne'
 
 /-- **J0 regime II2 chord 64, general form**: `j0close_II2` with the piece `ResJ0bF F s` replaced by the four facts used. -/
-theorem j0close_II2w (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem j0close_II2w (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
     (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (hc5 : 0 < oblX6 x 5)
     (hB1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0)
@@ -147,7 +147,7 @@ theorem j0close_II2w (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
 /-! ### The `pi24` mirror of `J0DSOK` -/
 
 /-- Reversing a 4-cycle keeps a depth-separated pair: edge `a` of the reversed cycle is edge `2 - a`, vertex `c` is `3 - c`. -/
-theorem depthSepAt_rev4 {z : ZMod 4 → ℝ³} {u : ℝ³} {a c : ZMod 4}
+private theorem depthSepAt_rev4 {z : ZMod 4 → ℝ³} {u : ℝ³} {a c : ZMod 4}
     (h : DepthSepAt (fun i => z (3 - i)) u a c) : DepthSepAt z u (2 - a) (3 - c) := by
   obtain ⟨h1, h2⟩ := h
   have hm : ((2 - a) - (3 - c)).val = 3 - (a - c).val := by
@@ -191,7 +191,7 @@ theorem depthSepAt_rev4 {z : ZMod 4 → ℝ³} {u : ℝ³} {a c : ZMod 4}
         simp only [hidx s (by omega)] at k
         exact k
 
-theorem j0DSEv_mirror (x : Fin 7 → ℝ³) (B D : ℝ³) (h : J0DSEv (x ∘ pi24) B D) : J0DSEv x B D := by
+private theorem j0DSEv_mirror (x : Fin 7 → ℝ³) (B D : ℝ³) (h : J0DSEv (x ∘ pi24) B D) : J0DSEv x B D := by
   obtain ⟨a, c, h⟩ := h
   have hq : ∀ i : ZMod 4, pi24 (quad (6 : Fin 7) 4 5 2 i) = quad (6 : Fin 7) 4 5 2 (3 - i) := by decide
   refine ⟨2 - a, 3 - c, h.mono fun ε hε => ?_⟩
@@ -201,7 +201,7 @@ theorem j0DSEv_mirror (x : Fin 7 → ℝ³) (B D : ℝ³) (h : J0DSEv (x ∘ pi2
   rw [e] at hε
   exact depthSepAt_rev4 hε
 
-theorem j0FarOff_mirror (F : S0xFac 9 s0x_S24 x) (h : J0FarOff (sym24 F)) : J0FarOff F := by
+private theorem j0FarOff_mirror (F : S0xFac 9 s0x_S24 x) (h : J0FarOff (sym24 F)) : J0FarOff F := by
   rcases h with h | ⟨h1, h2⟩ | ⟨h1, h2⟩
   · left; by_contra hn; exact pairOff_mirror F hn h
   · right; right
@@ -214,13 +214,13 @@ theorem j0FarOff_mirror (F : S0xFac 9 s0x_S24 x) (h : J0FarOff (sym24 F)) : J0Fa
     rwa [cross_tri, inner_neg_right, neg_ne_zero] at h2'
 
 /-- `¬ J0DSOK` passes to the `pi24` mirror (any test vectors). -/
-theorem dsok_mirror (F : S0xFac 9 s0x_S24 x) (B D : ℝ³) (h : ¬ J0DSOK F B D) : ¬ J0DSOK (sym24 F) B D :=
+private theorem dsok_mirror (F : S0xFac 9 s0x_S24 x) (B D : ℝ³) (h : ¬ J0DSOK F B D) : ¬ J0DSOK (sym24 F) B D :=
   fun hc => h ⟨j0DSEv_mirror x B D hc.1, j0FarOff_mirror F hc.2⟩
 
 /-! ### The mirror II2 disjunct of `J0ResD` -/
 
 /-- **J0 regime II2 on chord 52 (the `ResJ0dF` mirror), closed** by `j0close_II2w` at `sym24 F`. -/
-theorem j0close_II2_mirror {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.OB1 x) {s t : ℝ}
+private theorem j0close_II2_mirror {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.OB1 x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
     (p : ResJ0dF F t) (hRA : J64RA52 x) (r : J0AsmRestII2 (x ∘ Sym.pi24) t s) : Gen.LexAny F := by
   obtain ⟨h4, h5, -, -, b2⟩ := j0w_facts h hO

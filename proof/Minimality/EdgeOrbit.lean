@@ -28,30 +28,30 @@ variable {x : Fin 7 → ℝ³}
 theorem eo_n0 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 0, x 5 - x 0⟫ < 0 := by
   rw [← F.hN, F.zero 0 0 (by decide)]; linarith [F.neg 0 5 (by decide)]
 
-theorem eo_n1 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 1, x 5 - x 0⟫ < 0 := by
+private theorem eo_n1 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 1, x 5 - x 0⟫ < 0 := by
   rw [← F.hN, F.zero 1 0 (by decide)]; linarith [F.neg 1 5 (by decide)]
 
-theorem eo_n4 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 4, x 5 - x 0⟫ < 0 := by
+private theorem eo_n4 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 4, x 5 - x 0⟫ < 0 := by
   rw [← F.hN, F.zero 4 0 (by decide)]; linarith [F.neg 4 5 (by decide)]
 
-theorem eo_n2 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 2, x 5 - x 0⟫ = 0 := by
+private theorem eo_n2 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 2, x 5 - x 0⟫ = 0 := by
   rw [← F.hN, F.zero 2 5 (by decide), F.zero 2 0 (by decide)]; ring
 
-theorem eo_n3 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 3, x 5 - x 0⟫ = 0 := by
+private theorem eo_n3 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 3, x 5 - x 0⟫ = 0 := by
   rw [← F.hN, F.zero 3 5 (by decide), F.zero 3 0 (by decide)]; ring
 
-theorem eo_n6 (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 6, x 5 - x 0⟫ := by
+private theorem eo_n6 (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 6, x 5 - x 0⟫ := by
   rw [← F.hN, F.zero 6 5 (by decide)]; linarith [F.neg 6 0 (by decide)]
 
 /-- facet `126` is up iff `d < 1` (`d = oblX0 x 5`). -/
-theorem eo_n5 (F : S0xFac 9 s0x_S24 x) (hd : oblX0 x 5 < 1) : 0 < ⟪F.N 5, x 5 - x 0⟫ := by
+private theorem eo_n5 (F : S0xFac 9 s0x_S24 x) (hd : oblX0 x 5 < 1) : 0 < ⟪F.N 5, x 5 - x 0⟫ := by
   have e5 := Minimality.T24.M4.fac_eval F 5 5
   rw [F.zero 5 1 (by decide), F.zero 5 2 (by decide), F.zero 5 6 (by decide)] at e5
   rw [← F.hN, e5]
   nlinarith [mul_pos (sub_pos.2 hd) (neg_pos.2 (F.neg 5 0 (by decide)))]
 
 /-- facet `236` is up (`ω3 > 0`, `e, f > 0`, `d < 1`). -/
-theorem eo_n7 (F : S0xFac 9 s0x_S24 x) (hd : oblX0 x 5 < 1) (hω : 0 < omega3 x)
+private theorem eo_n7 (F : S0xFac 9 s0x_S24 x) (hd : oblX0 x 5 < 1) (hω : 0 < omega3 x)
     (he : 0 < oblX2 x 5) (hf : 0 < oblX6 x 5) : 0 < ⟪F.N 7, x 5 - x 0⟫ := by
   have T := Minimality.T24.M4.type24OfFac F
   have hp : 0 < oblX0 x 3 := T.X0_pos (v := 3) (by decide)
@@ -82,10 +82,10 @@ theorem eo_n8 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (ht : 0 < t) (hs1 : s < 1)
   rw [← F.hN]
   nlinarith [mul_pos (sub_pos.2 hs1) (neg_pos.2 h0)]
 
-theorem wo_n2 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 2, x 1 - x 0⟫ < 0 := by
+private theorem wo_n2 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 2, x 1 - x 0⟫ < 0 := by
   rw [← F.hN, F.zero 2 0 (by decide)]; linarith [F.neg 2 1 (by decide)]
 
-theorem wo_n3 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 3, x 1 - x 0⟫ < 0 := by
+private theorem wo_n3 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 3, x 1 - x 0⟫ < 0 := by
   rw [← F.hN, F.zero 3 0 (by decide)]; linarith [F.neg 3 1 (by decide)]
 
 /-- The up set `{5,6,7,8}`. -/
@@ -95,20 +95,20 @@ def DEO : Finset (Fin 9) := {0, 1, 2, 3, 4}
 /-- The rim `1-2-5-3-4-6`. -/
 def rimEO : ZMod 6 → Fin 7 := ![1, 2, 5, 3, 4, 6]
 
-theorem rimEO_inj : Function.Injective rimEO := by
+private theorem rimEO_inj : Function.Injective rimEO := by
   intro i j h
   have hZ : ∀ z : ZMod 6, z = 0 ∨ z = 1 ∨ z = 2 ∨ z = 3 ∨ z = 4 ∨ z = 5 := by decide
   rcases hZ i with rfl | rfl | rfl | rfl | rfl | rfl <;>
     rcases hZ j with rfl | rfl | rfl | rfl | rfl | rfl <;> simp_all [rimEO]
 
-theorem rimEO_cyc : S0xCycUD s0x_S24 rimEO UEO DEO := by
+private theorem rimEO_cyc : S0xCycUD s0x_S24 rimEO UEO DEO := by
   unfold UEO DEO; decide +kernel
 
-theorem rimEO_cycOK : S0xCycOK s0x_S24 rimEO (fun t => decide (t ∈ UEO)) := by
+private theorem rimEO_cycOK : S0xCycOK s0x_S24 rimEO (fun t => decide (t ∈ UEO)) := by
   unfold UEO; decide +kernel
 
 /-- All nine facings at `(N, W)`: up facets lex-positive, down facets lex-negative. -/
-theorem facing_ok (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (ht : 0 < t) (hs1 : s < 1)
+private theorem facing_ok (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (ht : 0 < t) (hs1 : s < 1)
     (hM : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hd : oblX0 x 5 < 1) (hω : 0 < omega3 x) (he : 0 < oblX2 x 5) (hf : 0 < oblX6 x 5) :
     (∀ t' ∈ UEO, LexPos3 ⟪F.N t', x 5 - x 0⟫ ⟪F.N t', x 1 - x 0⟫ ⟪F.N t', 0⟫) ∧
@@ -131,7 +131,7 @@ theorem facing_ok (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (ht : 0 < t) (hs1 : s < 1
     · exact Or.inl (neg_pos.2 (eo_n4 F))
 
 /-- the same facings in the `h21b_LP` form of `S0xFacOK`. -/
-theorem facingOK (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (ht : 0 < t) (hs1 : s < 1)
+private theorem facingOK (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (ht : 0 < t) (hs1 : s < 1)
     (hM : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hd : oblX0 x 5 < 1) (hω : 0 < omega3 x) (he : 0 < oblX2 x 5) (hf : 0 < oblX6 x 5) :
     S0xFacOK F (fun t' => decide (t' ∈ UEO)) (x 5 - x 0) (x 1 - x 0) := by
@@ -154,21 +154,21 @@ theorem facingOK (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (ht : 0 < t) (hs1 : s < 1)
 
 /-! ### Depths -/
 
-theorem z3_formula {s t : ℝ} (hM : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
+private theorem z3_formula {s t : ℝ} (hM : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     ⟪x 3, x 5 - x 0⟫ - ⟪x 4, x 5 - x 0⟫ =
       t * (⟪x 5, x 5 - x 0⟫ - ⟪x 4, x 5 - x 0⟫) + (s + t - 1) * (⟪x 4, x 5 - x 0⟫ - ⟪x 0, x 5 - x 0⟫) := by
   have e := congrArg (fun w => ⟪w, x 5 - x 0⟫) hM
   simp only [inner_add_left, real_inner_smul_left, inner_sub_left] at e
   linear_combination e
 
-theorem z3_formula' {s t : ℝ} (hM : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
+private theorem z3_formula' {s t : ℝ} (hM : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     ⟪x 3, x 5 - x 0⟫ - ⟪x 5, x 5 - x 0⟫ =
       s * (⟪x 4, x 5 - x 0⟫ - ⟪x 5, x 5 - x 0⟫) + (s + t - 1) * (⟪x 5, x 5 - x 0⟫ - ⟪x 0, x 5 - x 0⟫) := by
   have e := congrArg (fun w => ⟪w, x 5 - x 0⟫) hM
   simp only [inner_add_left, real_inner_smul_left, inner_sub_left] at e
   linear_combination e
 
-theorem z50_pos (F : S0xFac 9 s0x_S24 x) : ⟪x 0, x 5 - x 0⟫ < ⟪x 5, x 5 - x 0⟫ := by
+private theorem z50_pos (F : S0xFac 9 s0x_S24 x) : ⟪x 0, x 5 - x 0⟫ < ⟪x 5, x 5 - x 0⟫ := by
   have hx := Minimality.H24.SAT.inj_of_fac F
   have h : x 5 - x 0 ≠ 0 := sub_ne_zero.2 (hx.ne (by decide))
   have := real_inner_self_pos.2 h
@@ -176,14 +176,14 @@ theorem z50_pos (F : S0xFac 9 s0x_S24 x) : ⟪x 0, x 5 - x 0⟫ < ⟪x 5, x 5 - 
   linarith
 
 /-- the rim `RobUniLex`, max at `5, 3`: `z1<z2<z5`, `z1<z6<z4<z3`. -/
-theorem robLex_B (z : ZMod 6 → ℝ × ℝ × ℝ) (h01 : (z 0).1 < (z 1).1) (h12 : (z 1).1 < (z 2).1)
+private theorem robLex_B (z : ZMod 6 → ℝ × ℝ × ℝ) (h01 : (z 0).1 < (z 1).1) (h12 : (z 1).1 < (z 2).1)
     (h05 : (z 0).1 < (z 5).1) (h54 : (z 5).1 < (z 4).1) (h43 : (z 4).1 < (z 3).1) : RobUniLex z :=
   T24.ViewGen.robUniLex_of_cnf z [[(0, 1)], [(1, 2)], [(0, 5)], [(5, 4)], [(4, 3)]]
     ⟨Or.inl (sub_pos.2 h01), Or.inl (sub_pos.2 h12), Or.inl (sub_pos.2 h05), Or.inl (sub_pos.2 h54),
       Or.inl (sub_pos.2 h43)⟩ (by decide)
 
 /-- the rim `RobUniLex`, max at `3, 4`: `z1<z2<z5<z3`, `z1<z6<z4`. -/
-theorem robLex_A (z : ZMod 6 → ℝ × ℝ × ℝ) (h01 : (z 0).1 < (z 1).1) (h12 : (z 1).1 < (z 2).1)
+private theorem robLex_A (z : ZMod 6 → ℝ × ℝ × ℝ) (h01 : (z 0).1 < (z 1).1) (h12 : (z 1).1 < (z 2).1)
     (h23 : (z 2).1 < (z 3).1) (h05 : (z 0).1 < (z 5).1) (h54 : (z 5).1 < (z 4).1) : RobUniLex z :=
   T24.ViewGen.robUniLex_of_cnf z [[(0, 1)], [(1, 2)], [(2, 3)], [(0, 5)], [(5, 4)]]
     ⟨Or.inl (sub_pos.2 h01), Or.inl (sub_pos.2 h12), Or.inl (sub_pos.2 h23), Or.inl (sub_pos.2 h05),
@@ -213,14 +213,14 @@ theorem det3_kk (F : S0xFac 9 s0x_S24 x) (v w : Fin 7) :
   simp only [Minimality.Split.det3, PiLp.add_apply, PiLp.smul_apply, PiLp.sub_apply, smul_eq_mul]
   ring
 
-theorem kk_one : kk x 1 = 0 := by
+private theorem kk_one : kk x 1 = 0 := by
   unfold kk; simp [oblX0, oblX6, vol3]
 
-theorem kk_two (F : S0xFac 9 s0x_S24 x) : kk x 2 = 0 := by
+private theorem kk_two (F : S0xFac 9 s0x_S24 x) : kk x 2 = 0 := by
   have T := Minimality.T24.M4.type24OfFac F
   unfold kk; rw [Type24.oblX0_two (x := x), Type24.oblX6_two (x := x)]; ring
 
-theorem kk_six (F : S0xFac 9 s0x_S24 x) : kk x 6 = 1 - oblX0 x 5 := by
+private theorem kk_six (F : S0xFac 9 s0x_S24 x) : kk x 6 = 1 - oblX0 x 5 := by
   have T := Minimality.T24.M4.type24OfFac F
   unfold kk; rw [Type24.oblX0_six (x := x), T.oblX6_six]; ring
 
@@ -251,11 +251,11 @@ theorem kk_diffs (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
   · linear_combination k6
   · linear_combination k1 - k6
 
-theorem rowPosEO {δ d κ : ℝ} (hδ : δ ≠ 0) (h : 0 < d * κ) : 0 < δ * (d * (κ * δ)) := by
+private theorem rowPosEO {δ d κ : ℝ} (hδ : δ ≠ 0) (h : 0 < d * κ) : 0 < δ * (d * (κ * δ)) := by
   have : δ * (d * (κ * δ)) = δ ^ 2 * (d * κ) := by ring
   rw [this]; exact mul_pos (by positivity) h
 
-theorem rowfin (F : S0xFac 9 s0x_S24 x) (vi vi1 vj : Fin 7)
+private theorem rowfin (F : S0xFac 9 s0x_S24 x) (vi vi1 vj : Fin 7)
     (h : 0 < (⟪x vj, x 5 - x 0⟫ - ⟪x 4, x 5 - x 0⟫) * (kk x vi1 - kk x vi)) :
     0 < Minimality.Split.det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) *
       (⟪x vj - x 4, x 5 - x 0⟫ * Minimality.Split.det3 (x vi1 - x vi) (x 2 - x 1) (x 5 - x 0)) := by
@@ -301,7 +301,7 @@ theorem splitRows_edge (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht : 0
 /-! ### The two leaves -/
 
 /-- **(2) LexAny, max at `5, 3`**: `z1<z2<z5`, `z1<z6<z4<z3`. -/
-theorem lexAny_edge_B (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (ht : 0 < t) (hs1 : s < 1)
+private theorem lexAny_edge_B (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (ht : 0 < t) (hs1 : s < 1)
     (hM : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hd : oblX0 x 5 < 1) (hω : 0 < omega3 x) (he : 0 < oblX2 x 5) (hf : 0 < oblX6 x 5)
     (h12 : ⟪x 1, x 5 - x 0⟫ < ⟪x 2, x 5 - x 0⟫) (h25 : ⟪x 2, x 5 - x 0⟫ < ⟪x 5, x 5 - x 0⟫)

@@ -130,7 +130,7 @@ theorem lex_conv {p1 p2 p3 q1 q2 q3 w1 w2 w3 r1 r2 r3 nu la mu : ℝ} (hnu : 0 <
 /-! ### The rims -/
 
 /-- A 5-cycle (linear order) with `z3 < z2 < z1` and (`z1 < z0` or `z4 < z0` or `z4 < z3`) is robustly unimodal. -/
-theorem five_k0R_lin {α : Type*} [LinearOrder α] (z : ZMod 5 → α) (h21 : z 2 < z 1) (h32 : z 3 < z 2)
+private theorem five_k0R_lin {α : Type*} [LinearOrder α] (z : ZMod 5 → α) (h21 : z 2 < z 1) (h32 : z 3 < z 2)
     (h : z 1 < z 0 ∨ z 4 < z 0 ∨ z 4 < z 3) : Minimality.GenRev.RobUniO z := by
   intro B b c d hb hbc hcd hd
   have hB : B = 0 ∨ B = 1 ∨ B = 2 ∨ B = 3 ∨ B = 4 := by revert B; decide
@@ -212,7 +212,7 @@ theorem k0Aff_sym (h : K0Aff x) : K0Aff (x ∘ Sym.pi24) := by
 
 /-- **The K0 rims from the plane identity**: with `K0Aff x`, the angle `0 4 3` acute and `3` below `5` at level 1
 (`⟪x 5 - x 3, x 0 - x 4⟫ > 0`), both K0 rims are `RobUniLex` (so `K0RU F t` for every `t`). -/
-theorem k0RU_of_aff (F : S0xFac 9 s0x_S24 x) (hA : K0Aff x) (h43 : 0 < ⟪x 0 - x 4, x 3 - x 4⟫)
+private theorem k0RU_of_aff (F : S0xFac 9 s0x_S24 x) (hA : K0Aff x) (h43 : 0 < ⟪x 0 - x 4, x 3 - x 4⟫)
     (h35 : 0 < ⟪x 5 - x 3, x 0 - x 4⟫) (t : ℝ) : K0RU F t := by
   obtain ⟨nu, la, mu, hnu, hla, hmu, hs, e⟩ := hA
   set u := x 0 - x 4
@@ -297,7 +297,7 @@ def K0Res (x : Fin 7 → ℝ³) (s t : ℝ) : Prop :=
       ⟪x 0 - x 5, x 3 - x 5⟫ ≤ 0 ∨ (1 < s ∧ ⟪x 4 - x 3, x 0 - x 5⟫ ≤ 0))
 
 /-- **Off both K0 views the rim letters hold** (`k0ViewOK_of_acute`, `k0ViewOK_sym_of_acute`). -/
-theorem k0Res_of (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
+private theorem k0Res_of (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
     (b3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
     (b4 : 0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5) {s t : ℝ} (hs0 : 0 < s) (ht0 : 0 < t)
     (hst : 1 < s + t) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hK : ¬ K0ViewOK F)

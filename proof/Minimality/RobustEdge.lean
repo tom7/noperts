@@ -128,7 +128,7 @@ theorem edgePair_nws_core {v w a b c E Dv Dw : ℝ} (h1 : Dv ≤ E) (h2 : E ≤ 
 /-- **The diagonals of a strictly convex quadrilateral cross at interior points**: a crossing
 of the projections of `[p, q]` and `[r, s]` (`SegMeet`) with the four triangles nondegenerate
 has both parameters strictly between `0` and `1`. -/
-theorem segMeet_strict {p q r s u : ℝ³} (hm : SegMeet p q r s u)
+private theorem segMeet_strict {p q r s u : ℝ³} (hm : SegMeet p q r s u)
     (hr : det3 (q - p) (r - p) u ≠ 0) (hs : det3 (q - p) (s - p) u ≠ 0)
     (hp : det3 (s - r) (p - r) u ≠ 0) (hq : det3 (s - r) (q - r) u ≠ 0) :
     ∃ l t μ : ℝ, 0 < l ∧ l < 1 ∧ 0 < t ∧ t < 1 ∧
@@ -151,7 +151,7 @@ theorem segMeet_strict {p q r s u : ℝ³} (hm : SegMeet p q r s u)
   · rintro rfl; apply hr; linarith
   · rintro rfl; apply hs; linarith
 
-theorem between_of_param {x y t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) :
+private theorem between_of_param {x y t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) :
     (x < x + t * (y - x) ∧ x + t * (y - x) < y) ∨ (y < x + t * (y - x) ∧ x + t * (y - x) < x) ∨
       (x = x + t * (y - x) ∧ x + t * (y - x) = y) := by
   rcases lt_trichotomy x y with h | rfl | h
@@ -207,7 +207,7 @@ theorem edgePair_nws {v w a b c : ℝ³}
 
 /-- **A 4-corner edge-view rim with ties** (`isRupert_quad_rim_int` with Theorem 18.3): as
 there, with robustly unimodal depths in place of distinct depths and `NWS4`. -/
-theorem isRupert_quad_rim_int_robust (V M : Finset ℝ³) (u : ℝ³) (hu : u ≠ 0) {w y y' A B : ℝ³}
+private theorem isRupert_quad_rim_int_robust (V M : Finset ℝ³) (u : ℝ³) (hu : u ≠ 0) {w y y' A B : ℝ³}
     (h : ℝ) (hh : h ≠ 0) (hw : w = y - h • u) (hwV : w ∈ V) (hyV : y ∈ V) (hy'V : y' ∈ V)
     (hAV : A ∈ V) (hBV : B ∈ V) (hyM : y ∉ M) (hAM : A ∉ M) (hy'M : y' ∉ M) (hBM : B ∉ M)
     (t1 : 0 < det3 (A - y) (y' - y) u) (t2 : 0 < det3 (A - y) (B - y) u)

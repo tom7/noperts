@@ -57,7 +57,7 @@ def unliftL : LitW → Lit
   | (s, .base v) => (s, v)
   | (s, _) => (s, V.tru)
 
-theorem liftCl_unlift : ∀ {cl : List LitW}, cl.all isBaseW = true → liftCl (cl.map unliftL) = cl
+private theorem liftCl_unlift : ∀ {cl : List LitW}, cl.all isBaseW = true → liftCl (cl.map unliftL) = cl
   | [], _ => rfl
   | (s, w) :: cl, h => by
     simp only [List.all_cons, Bool.and_eq_true] at h
@@ -82,7 +82,7 @@ def wgateOK (cl : List LitW) : Bool :=
     | .wgate sa a sb b => (wgateRows sa a sb b).any fun s => coversW cl s
     | _ => false
 
-theorem wgateOK_sound (g : Geo) {cl : List LitW} (h : wgateOK cl = true) : HoldsW (rhoW g) cl := by
+private theorem wgateOK_sound (g : Geo) {cl : List LitW} (h : wgateOK cl = true) : HoldsW (rhoW g) cl := by
   unfold wgateOK at h
   obtain ⟨⟨s, w⟩, -, hl⟩ := List.any_eq_true.mp h
   cases w with

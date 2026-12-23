@@ -62,7 +62,7 @@ theorem pp_nonneg {g i j k X Y p q r w : ℝ} (hwp : w * p = q + r - 1) (hr : 0 
     rw [key]; exact add_nonneg (mul_nonneg hw.le hRP) (mul_nonneg (by linarith) hPP)
   exact (mul_nonneg_iff_of_pos_left hr).1 this
 
-theorem ra_nonneg {g i j k X Y p q r w : ℝ} (hw : 0 < w) (hp : 0 < p) (hr : 0 < r) (hq : q ≤ 1)
+private theorem ra_nonneg {g i j k X Y p q r w : ℝ} (hw : 0 < w) (hp : 0 < p) (hr : 0 < r) (hq : q ≤ 1)
     (hi : 0 ≤ i) (hk : 0 ≤ k) (hX : 0 < X) (hRP : 0 ≤ Gq g i j k X Y p (q - 1) r 1 w 0) :
     0 ≤ Gq g i j k X Y p (q - 1) r 1 0 0 := by
   have key : Gq g i j k X Y p (q - 1) r 1 0 0 =
@@ -71,7 +71,7 @@ theorem ra_nonneg {g i j k X Y p q r w : ℝ} (hw : 0 < w) (hp : 0 < p) (hr : 0 
   exact add_nonneg hRP (mul_nonneg hw.le (add_nonneg (add_nonneg (mul_nonneg hp.le hi)
     (mul_nonneg (by linarith) hX.le)) (mul_nonneg hr.le hk)))
 
-theorem sa_pos {g i j k X Y p q r w : ℝ} (hwp : w * p = q + r - 1) (hp : 0 < p) (hq : 0 < q) (hr : 1 < r)
+private theorem sa_pos {g i j k X Y p q r w : ℝ} (hwp : w * p = q + r - 1) (hp : 0 < p) (hq : 0 < q) (hr : 1 < r)
     (hi : 0 ≤ i) (hj : 0 ≤ j) (hk : 0 ≤ k) (hg : 0 < g)
     (hPP : 0 ≤ Gq g i j k X Y 1 0 w 1 w 0) : 0 < Gq g i j k X Y p q (r - 1) 1 0 0 := by
   have key : Gq g i j k X Y p q (r - 1) 1 0 0 = p * Gq g i j k X Y 1 0 w 1 w 0 + (r - 1) * i + q * j +
@@ -87,7 +87,7 @@ theorem sa_pos {g i j k X Y p q r w : ℝ} (hwp : w * p = q + r - 1) (hp : 0 < p
   subst hi' hj'
   unfold Gq; nlinarith [mul_pos hp hg]
 
-theorem sp_pos {g i j k X Y p q r w : ℝ} (hwp : w * p = q + r - 1) (hq : 0 ≤ q) (hr : 1 < r) (hw : 0 < w)
+private theorem sp_pos {g i j k X Y p q r w : ℝ} (hwp : w * p = q + r - 1) (hq : 0 ≤ q) (hr : 1 < r) (hw : 0 < w)
     (hPP' : 0 ≤ Gq g i j k X Y 1 0 w 1 w 0) (hPP : 0 < Gq g i j k X Y 1 0 w 1 0 w) :
     0 < Gq g i j k X Y p q (r - 1) 1 0 w := by
   have key : w * Gq g i j k X Y p q (r - 1) 1 0 w = q * Gq g i j k X Y 1 0 w 1 w 0 +
@@ -99,7 +99,7 @@ theorem sp_pos {g i j k X Y p q r w : ℝ} (hwp : w * p = q + r - 1) (hq : 0 ≤
     rw [key]; nlinarith [mul_nonneg hq hPP', mul_pos (by linarith : (0:ℝ) < r - 1) hPP]
   exact pos_of_mul_pos_right this hw.le
 
-theorem se_nonpos {g i j k X Y p q r w : ℝ} (hwp : w * p = q + r - 1) (hp : 0 < p) (hq0 : 0 < q) (hq : q ≤ 1) (hr : 1 < r)
+private theorem se_nonpos {g i j k X Y p q r w : ℝ} (hwp : w * p = q + r - 1) (hp : 0 < p) (hq0 : 0 < q) (hq : q ≤ 1) (hr : 1 < r)
     (hw : 0 < w) (hi : 0 ≤ i) (hk : 0 ≤ k) (hX : 0 < X)
     (hRP : 0 ≤ Gq g i j k X Y p (q - 1) r 1 w 0) (hEP : Gq g i j k X Y (-1) 1 0 1 w 0 ≤ 0) :
     Gq g i j k X Y p q (r - 1) (-1) 1 0 ≤ 0 := by
@@ -127,7 +127,7 @@ theorem se_nonpos {g i j k X Y p q r w : ℝ} (hwp : w * p = q + r - 1) (hp : 0 
   have := mul_pos (by linarith : (0:ℝ) < r) hc
   linarith
 
-theorem sy_neg {g i j k X Y p q r w m d e f : ℝ} (hw : 0 < w) (hmw : 1 < m * w) (hmf : f * m = d + e - 1)
+private theorem sy_neg {g i j k X Y p q r w m d e f : ℝ} (hw : 0 < w) (hmw : 1 < m * w) (hmf : f * m = d + e - 1)
     (hf : 0 < f) (he : e ≤ 1)
     (hSA : 0 < Gq g i j k X Y p q (r - 1) 1 0 0) (hSP : 0 < Gq g i j k X Y p q (r - 1) 1 0 w)
     (hSE : Gq g i j k X Y p q (r - 1) (-1) 1 0 ≤ 0) :
@@ -146,7 +146,7 @@ theorem sy_neg {g i j k X Y p q r w m d e f : ℝ} (hw : 0 < w) (hmw : 1 < m * w
     linarith
   exact neg_of_mul_neg_right this hw.le
 
-theorem mp_pos {g i j k X Y w a b c d e f : ℝ} (hw : 0 < w) (hi : 0 ≤ i) (hk : 0 ≤ k) (hb : 0 < b)
+private theorem mp_pos {g i j k X Y w a b c d e f : ℝ} (hw : 0 < w) (hi : 0 ≤ i) (hk : 0 ≤ k) (hb : 0 < b)
     (he : 0 < e) (hPP' : 0 ≤ Gq g i j k X Y 1 0 w 1 w 0) (hmir : g + j ≤ w * (Y + j))
     (hPP : 0 < Gq g i j k X Y 1 0 w 1 0 w) (hk2 : 0 < e * c - b * f)
     (hk12 : 0 < e * (a + c - 1) - b * (d + f - 1)) (hNP : 0 ≤ Gq g i j k X Y (d - 1) e f 1 0 w) :
@@ -173,7 +173,7 @@ theorem mp_pos {g i j k X Y w a b c d e f : ℝ} (hw : 0 < w) (hi : 0 ≤ i) (hk
   have : 0 < e * Gq g i j k X Y (a - 1) b c 1 0 w := by nlinarith [mul_nonneg hb.le hNP]
   exact pos_of_mul_pos_right this he.le
 
-theorem n8y_pure {p q r d e f m a8 b8 φ : ℝ} (hp : 0 < p) (hq : 0 < q) (hr : 1 < r) (hφ : 0 < φ)
+private theorem n8y_pure {p q r d e f m a8 b8 φ : ℝ} (hp : 0 < p) (hq : 0 < q) (hr : 1 < r) (hφ : 0 < φ)
     (e83 : p * a8 + q * b8 + r * φ = φ) (hJI : a8 ≤ b8) (hm : p + q < m * (r - 1))
     (hmf : f * m = d + e - 1) (hf : 0 < f) (he : e ≤ 1) : d * a8 + e * b8 + f * φ < b8 := by
   have hm0 : 0 < m := by
@@ -260,7 +260,7 @@ theorem ec_pure {a b c d e f χ c2 σ b3 c3 : ℝ} (hχ : 0 < χ) (hσ : 0 < σ)
   rw [s2] at this
   nlinarith [mul_pos hσ (neg_pos.2 s1)]
 
-theorem k12_pure {a b c d e f ζ b4 : ℝ} (hζ : 0 < ζ) (hb : 0 < b) (e44 : (a + c - 1) * ζ + b * b4 = 0)
+private theorem k12_pure {a b c d e f ζ b4 : ℝ} (hζ : 0 < ζ) (hb : 0 < b) (e44 : (a + c - 1) * ζ + b * b4 = 0)
     (h45 : (d + f - 1) * ζ + e * b4 < 0) : 0 < e * (a + c - 1) - b * (d + f - 1) := by
   have hid : ζ * (e * (a + c - 1) - b * (d + f - 1)) = -(b * ((d + f - 1) * ζ + e * b4)) := by
     linear_combination e * e44
@@ -312,7 +312,7 @@ theorem vSm (w : Fin 7) (a0 a1 a2 : ℝ) (hv : x w - x 1 = capView x a0 a1 a2) :
     x 2 - x w = capView x (0 - a0) (1 - a1) (0 - a2) := by
   rw [show x 2 - x w = (x 2 - x 1) - (x w - x 1) by abel, hv]; simp only [capView]; module
 
-theorem cvA : x 0 - x 1 = capView x 1 0 0 := by simp [capView]
+private theorem cvA : x 0 - x 1 = capView x 1 0 0 := by simp [capView]
 theorem cvB : x 2 - x 1 = capView x 0 1 0 := by simp [capView]
 theorem cvC : x 6 - x 1 = capView x 0 0 1 := by simp [capView]
 theorem cvP : (x 0 - x 1) + omega3 x • (x 6 - x 1) = capView x 1 0 (omega3 x) := by simp [capView]
@@ -324,10 +324,10 @@ include F
 
 theorem vR : x 3 - x 2 = capView x (Yf x 3 0) (Yf x 3 1 - 1) (Yf x 3 2) := by
   have := vS3 F 3 2 0 1 0 cvB; simpa using this
-theorem vS : x 3 - x 6 = capView x (Yf x 3 0) (Yf x 3 1) (Yf x 3 2 - 1) := by
+private theorem vS : x 3 - x 6 = capView x (Yf x 3 0) (Yf x 3 1) (Yf x 3 2 - 1) := by
   have := vS3 F 3 6 0 0 1 cvC; simpa using this
 omit F in
-theorem vE : x 2 - x 0 = capView x (-1) 1 0 := by
+private theorem vE : x 2 - x 0 = capView x (-1) 1 0 := by
   have := vSm (x := x) 0 1 0 0 cvA; simpa using this
 theorem vY : x 2 - x 5 = capView x (-Yf x 5 0) (1 - Yf x 5 1) (-Yf x 5 2) := by
   have := vSm 5 _ _ _ (hxY F 5); simpa using this
@@ -436,7 +436,7 @@ theorem gram_facts (h : Sec1Ctx x F s t) :
     exact mp_pos hw hi hk hb he hPP0 hmir' hPP hk2 hk12 hNP
 
 /-- `f8(x5) < f8(x2)` (A49 (1)). -/
-theorem n8y (h : Sec1Ctx x F s t) : F.f 8 (x 5) < F.f 8 (x 2) := by
+private theorem n8y (h : Sec1Ctx x F s t) : F.f 8 (x 5) < F.f 8 (x 2) := by
   have hF := h.1
   have hr := h38_hr hF
   obtain ⟨hp, hq, -⟩ := yf_pos' F 3 (by decide)
@@ -456,7 +456,7 @@ theorem n8y (h : Sec1Ctx x F s t) : F.f 8 (x 5) < F.f 8 (x 2) := by
   linarith
 
 /-- `f6(x6) < f6(x4)` (A49 (5), `λ > 0`) and `f6(x1) < f6(x0)` (`L > 0`). -/
-theorem lam6 (h : Sec1Ctx x F s t) : F.f 6 (x 6) < F.f 6 (x 4) ∧ F.f 6 (x 1) < F.f 6 (x 0) := by
+private theorem lam6 (h : Sec1Ctx x F s t) : F.f 6 (x 6) < F.f 6 (x 4) ∧ F.f 6 (x 1) < F.f 6 (x 0) := by
   have hF := h.1
   have hr := h38_hr hF
   obtain ⟨hp, hq, -⟩ := yf_pos' F 3 (by decide)
@@ -496,7 +496,7 @@ theorem lam6 (h : Sec1Ctx x F s t) : F.f 6 (x 6) < F.f 6 (x 4) ∧ F.f 6 (x 1) <
   exact ⟨by linarith, by linarith⟩
 
 /-- `C . u > 0` for `t ≥ 1` (A49 1d). -/
-theorem cu_pos (h : Sec1Ctx x F s t) (ht : 1 ≤ t) : 0 < ⟪x 6 - x 1, x 3 - x 5⟫ := by
+private theorem cu_pos (h : Sec1Ctx x F s t) (ht : 1 ≤ t) : 0 < ⟪x 6 - x 1, x 3 - x 5⟫ := by
   have hF := h.1
   have hCR := h38_dom hF
   have hw := w_pos hCR
@@ -521,7 +521,7 @@ end facts
 
 /-! ## the closers -/
 
-theorem cl1 (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
+private theorem cl1 (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
     (f0 : FU F b d e 0) (f2 : FU F b d e 2) (f5 : FU F b d e 5) (f6 : FU F b d e 6) (f7 : FU F b d e 7)
     (g1 : FD F b d e 1) (g3 : FD F b d e 3) (g4 : FD F b d e 4) (g8 : FD F b d e 8)
     (l01 : LL x b d e 0 1) (l36 : LL x b d e 3 6) (l53 : LL x b d e 5 3) : Gen.LexAny F := by
@@ -538,7 +538,7 @@ theorem cl1 (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
     rcases hp with rfl | rfl | rfl
     exacts [l01, l36, l53]
 
-theorem cl2 (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
+private theorem cl2 (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
     (f5 : FU F b d e 5) (f7 : FU F b d e 7) (f8 : FU F b d e 8)
     (g0 : FD F b d e 0) (g1 : FD F b d e 1) (g2 : FD F b d e 2) (g3 : FD F b d e 3) (g4 : FD F b d e 4)
     (g6 : FD F b d e 6) (l16 : LL x b d e 1 6) (l23 : LL x b d e 2 3)
@@ -591,7 +591,7 @@ theorem nW (t : Fin 9) :
     ⟪F.N t, Wv F⟫ = (F.f t (x 2) - F.f t (x 3)) + eta F * (F.f t (x 3) - F.f t (x 5)) := by
   simp only [Wv, inner_add_right, real_inner_smul_right, F.inner_sub]
 
-theorem iW (Z : ℝ³) : ⟪Z, Wv F⟫ = -⟪Z, x 3 - x 2⟫ + eta F * ⟪Z, x 3 - x 5⟫ := by
+private theorem iW (Z : ℝ³) : ⟪Z, Wv F⟫ = -⟪Z, x 3 - x 2⟫ + eta F * ⟪Z, x 3 - x 5⟫ := by
   rw [Wv, inner_add_right, real_inner_smul_right, show x 2 - x 3 = -(x 3 - x 2) by abel, inner_neg_right]
 
 theorem nZ (t : Fin 9) :
@@ -713,7 +713,7 @@ theorem uW_nonpos (h : Sec1Ctx x F s t) : ⟪x 3 - x 5, Wv F⟫ ≤ 0 := by
     rw [show x 5 - x 3 = -(x 3 - x 5) by abel, inner_neg_left]; linarith
 
 /-- `u . Z ≤ 0`, i.e. A49 (6): `(1 - μ) D.u ≥ μ v.u`, and `0 < μ < 1`. -/
-theorem uZ (h : Sec1Ctx x F s t) :
+private theorem uZ (h : Sec1Ctx x F s t) :
     0 < mu F ∧ mu F < 1 ∧ (1 - mu F) * ⟪x 4 - x 6, x 3 - x 5⟫ ≥ mu F * ⟪x 3 - x 4, x 3 - x 5⟫ := by
   have hW := uW_nonpos F h
   obtain ⟨h64, -⟩ := lam6 F h
@@ -779,7 +779,7 @@ theorem n4u (h : Sec1Ctx x F s t) : ⟪F.N 4, x 3 - x 5⟫ = (t - 1) * F.f 4 (x 
   ring
 
 /-- the facet signs at `u` shared by both resolutions -/
-theorem sgn_u (h : Sec1Ctx x F s t) :
+private theorem sgn_u (h : Sec1Ctx x F s t) :
     ⟪F.N 0, x 3 - x 5⟫ < 0 ∧ ⟪F.N 1, x 3 - x 5⟫ < 0 ∧ ⟪F.N 2, x 3 - x 5⟫ < 0 ∧ ⟪F.N 3, x 3 - x 5⟫ = 0 ∧
     ⟪F.N 6, x 3 - x 5⟫ = 0 ∧ 0 < ⟪F.N 5, x 3 - x 5⟫ ∧ 0 < ⟪F.N 7, x 3 - x 5⟫ ∧ 0 < ⟪F.N 8, x 3 - x 5⟫ := by
   have hF := h.1
@@ -811,7 +811,7 @@ theorem sgn_u (h : Sec1Ctx x F s t) :
   · rw [F.inner_sub, F.zero 7 3 (by decide)]; linarith [F.neg 7 5 (by decide)]
   · rw [F.inner_sub, F.zero 8 3 (by decide)]; linarith [F.neg 8 5 (by decide)]
 
-theorem view2 (h : Sec1Ctx x F s t) (ht : 1 ≤ t) (hCu : 0 < ⟪x 6 - x 1, x 3 - x 5⟫)
+private theorem view2 (h : Sec1Ctx x F s t) (ht : 1 ≤ t) (hCu : 0 < ⟪x 6 - x 1, x 3 - x 5⟫)
     (hRu : 0 < ⟪x 3 - x 2, x 3 - x 5⟫) :
     ⟪x 4 - x 6, x 3 - x 5⟫ ≤ 0 ∧ 0 ≤ ⟪x 3 - x 4, x 3 - x 5⟫ := by
   obtain ⟨s0, s1, s2, s3, s6, s5, s7, s8⟩ := sgn_u F h
@@ -848,7 +848,7 @@ theorem view2 (h : Sec1Ctx x F s t) (ht : 1 ≤ t) (hCu : 0 < ⟪x 6 - x 1, x 3 
   · refine ll_sub ?_
     rw [show x 2 - x 3 = -(x 3 - x 2) by abel, inner_neg_left]; linarith
 
-theorem view2' (h : Sec1Ctx x F s t) (ht : 1 < t) (hCu : 0 < ⟪x 6 - x 1, x 3 - x 5⟫)
+private theorem view2' (h : Sec1Ctx x F s t) (ht : 1 < t) (hCu : 0 < ⟪x 6 - x 1, x 3 - x 5⟫)
     (hRu : 0 < ⟪x 3 - x 2, x 3 - x 5⟫) (hvu : ⟪x 3 - x 4, x 3 - x 5⟫ = 0) : Gen.LexAny F := by
   obtain ⟨s0, s1, s2, s3, s6, s5, s7, s8⟩ := sgn_u F h
   have h4u := n4u F h
@@ -881,7 +881,7 @@ theorem view2' (h : Sec1Ctx x F s t) (ht : 1 < t) (hCu : 0 < ⟪x 6 - x 1, x 3 -
 end view2
 
 /-- **A49 sec. 1**: on `Sec1Ctx` (so on `PltLeft`), `t ≥ 1` forces `t = 1` and the double tie (8). -/
-theorem sec1 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : Sec1Ctx x F s t) (ht : 1 ≤ t) :
+private theorem sec1 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : Sec1Ctx x F s t) (ht : 1 ≤ t) :
     t = 1 ∧ DoubleTie8 x := by
   have hW := uW_nonpos F h
   obtain ⟨hη0, -⟩ := eta_bds F h

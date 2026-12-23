@@ -69,12 +69,12 @@ noncomputable def coefB (x : Fin 7 → ℝ³) : Fin 3 → ℝ := (Gm x)⁻¹ *�
 `⟪x 2 - x 1, b⟫ = ⟪x 6 - x 1, b⟫ = -d`). -/
 noncomputable def bM (x : Fin 7 → ℝ³) : ℝ³ := vec x (coefB x)
 
-theorem gm_eq_EtE (x : Fin 7 → ℝ³) : (frameE x 1 0 2 6)ᵀ * frameE x 1 0 2 6 = Gm x := by
+private theorem gm_eq_EtE (x : Fin 7 → ℝ³) : (frameE x 1 0 2 6)ᵀ * frameE x 1 0 2 6 = Gm x := by
   ext a b
   simp [Gm, frameGram, Matrix.mul_apply, Fin.sum_univ_three, frameE, PiLp.inner_apply]
   ring
 
-theorem det_gm_pos (F : S0xFac 9 s0x_S24 x) : 0 < (Gm x).det := by
+private theorem det_gm_pos (F : S0xFac 9 s0x_S24 x) : 0 < (Gm x).det := by
   have hE := Minimality.T24.TailCerts.frameE_det_ne_of_fac F
   rw [← gm_eq_EtE, Matrix.det_mul, Matrix.det_transpose]
   exact mul_self_pos.2 hE
@@ -83,7 +83,7 @@ theorem gm_coef (F : S0xFac 9 s0x_S24 x) : Gm x *ᵥ coefB x = cvec x := by
   have hu : IsUnit (Gm x).det := isUnit_iff_ne_zero.2 (det_gm_pos F).ne'
   rw [coefB, Matrix.mulVec_mulVec, Matrix.mul_nonsing_inv _ hu, Matrix.one_mulVec]
 
-theorem gm_symm' (x : Fin 7 → ℝ³) :
+private theorem gm_symm' (x : Fin 7 → ℝ³) :
     Gm x 1 0 = Gm x 0 1 ∧ Gm x 2 0 = Gm x 0 2 ∧ Gm x 2 1 = Gm x 1 2 := by
   refine ⟨?_, ?_, ?_⟩
   · simpa [Gm] using (congr_fun (congr_fun (Minimality.TailK2Close.Gm_symm x) 1) 0).symm
@@ -91,7 +91,7 @@ theorem gm_symm' (x : Fin 7 → ℝ³) :
   · simpa [Gm] using (congr_fun (congr_fun (Minimality.TailK2Close.Gm_symm x) 2) 1).symm
 
 /-- `⟪E_a, vec α⟫ = (G α)_a`. -/
-theorem inner_vec (x : Fin 7 → ℝ³) (α : Fin 3 → ℝ) :
+private theorem inner_vec (x : Fin 7 → ℝ³) (α : Fin 3 → ℝ) :
     ⟪x 0 - x 1, vec x α⟫ = Gm x 0 0 * α 0 + Gm x 0 1 * α 1 + Gm x 0 2 * α 2 ∧
     ⟪x 2 - x 1, vec x α⟫ = Gm x 1 0 * α 0 + Gm x 1 1 * α 1 + Gm x 1 2 * α 2 ∧
     ⟪x 6 - x 1, vec x α⟫ = Gm x 2 0 * α 0 + Gm x 2 1 * α 1 + Gm x 2 2 * α 2 := by
@@ -125,7 +125,7 @@ theorem height_bM (F : S0xFac 9 s0x_S24 x) (v : Fin 7) :
 
 /-! ### facet pairings -/
 
-theorem inner_vec_N (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (α : Fin 3 → ℝ) :
+private theorem inner_vec_N (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (α : Fin 3 → ℝ) :
     ⟪F.N t, vec x α⟫ = α 0 * (F.f t (x 0) - F.f t (x 1)) + α 1 * (F.f t (x 2) - F.f t (x 1)) +
       α 2 * (F.f t (x 6) - F.f t (x 1)) := by
   simp only [vec, inner_add_right, real_inner_smul_right, F.hN]
@@ -151,17 +151,17 @@ theorem pair7 (F : S0xFac 9 s0x_S24 x) (α : Fin 3 → ℝ) :
   refine ⟨?_, by linarith⟩
   rw [inner_vec_N, z2, z6, key]; ring
 
-theorem pair_zero3 (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (α : Fin 3 → ℝ)
+private theorem pair_zero3 (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (α : Fin 3 → ℝ)
     (z0 : F.f t (x 0) = 0) (z1 : F.f t (x 1) = 0) (z2 : F.f t (x 2) = 0) :
     ⟪F.N t, vec x α⟫ = α 2 * F.f t (x 6) := by
   rw [inner_vec_N, z0, z1, z2]; ring
 
-theorem pair_zero1 (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (α : Fin 3 → ℝ)
+private theorem pair_zero1 (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (α : Fin 3 → ℝ)
     (z0 : F.f t (x 0) = 0) (z1 : F.f t (x 1) = 0) (z6 : F.f t (x 6) = 0) :
     ⟪F.N t, vec x α⟫ = α 1 * F.f t (x 2) := by
   rw [inner_vec_N, z0, z1, z6]; ring
 
-theorem pair_zero0 (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (α : Fin 3 → ℝ)
+private theorem pair_zero0 (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (α : Fin 3 → ℝ)
     (z1 : F.f t (x 1) = 0) (z2 : F.f t (x 2) = 0) (z6 : F.f t (x 6) = 0) :
     ⟪F.N t, vec x α⟫ = α 0 * F.f t (x 0) := by
   rw [inner_vec_N, z6, z1, z2]; ring

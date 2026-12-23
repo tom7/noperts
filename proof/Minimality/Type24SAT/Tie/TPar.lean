@@ -43,47 +43,47 @@ noncomputable def Lf (n a D : ℝ³) : ℝ := det3 n a D
 noncomputable def Kf (n a D : ℝ³) : ℝ := ⟪n, n⟫ * ⟪D, a⟫ - ⟪n, D⟫ * ⟪n, a⟫
 
 /-- First level: `<a, n x D> = - L`. -/
-theorem inner_cross_eq_Lf (n a D : ℝ³) : ⟪a, cross n D⟫ = - Lf n a D := by
+private theorem inner_cross_eq_Lf (n a D : ℝ³) : ⟪a, cross n D⟫ = - Lf n a D := by
   simp only [Lf, det3_expand, inn3, cross_apply_zero, cross_apply_one, cross_apply_two]; ring
 
 /-- Second level: `<a, d_+> = K`. -/
-theorem inner_dpl_eq_Kf (n a D : ℝ³) : ⟪a, dpl n D⟫ = Kf n a D := by
+private theorem inner_dpl_eq_Kf (n a D : ℝ³) : ⟪a, dpl n D⟫ = Kf n a D := by
   simp only [dpl, Kf, inner_sub_right, inner_smul_right, real_inner_comm a D, real_inner_comm a n]
 
-theorem inner_n_cross (n D : ℝ³) : ⟪n, cross n D⟫ = 0 := by
+private theorem inner_n_cross (n D : ℝ³) : ⟪n, cross n D⟫ = 0 := by
   rw [real_inner_comm]; exact inner_cross_left n D
 
-theorem inner_n_dpl (n D : ℝ³) : ⟪n, dpl n D⟫ = 0 := by
+private theorem inner_n_dpl (n D : ℝ³) : ⟪n, dpl n D⟫ = 0 := by
   simp only [dpl, inner_sub_right, inner_smul_right]; ring
 
-theorem inner_cross_dpl (n D : ℝ³) : ⟪cross n D, dpl n D⟫ = 0 := by
+private theorem inner_cross_dpl (n D : ℝ³) : ⟪cross n D, dpl n D⟫ = 0 := by
   simp only [dpl, inner_sub_right, inner_smul_right, inner_cross_left, inner_cross_right, mul_zero, sub_zero]
 
 /-- Lagrange: `<d_+, D> = |n x D|^2`. -/
-theorem inner_dpl_D (n D : ℝ³) : ⟪dpl n D, D⟫ = ⟪cross n D, cross n D⟫ := by
+private theorem inner_dpl_D (n D : ℝ³) : ⟪dpl n D, D⟫ = ⟪cross n D, cross n D⟫ := by
   simp only [dpl, inner_sub_left, inner_smul_left, conj_trivial, inn3, cross_apply_zero, cross_apply_one,
     cross_apply_two]; ring
 
-theorem dpl_ne {n D : ℝ³} (hZ : cross n D ≠ 0) : dpl n D ≠ 0 := by
+private theorem dpl_ne {n D : ℝ³} (hZ : cross n D ≠ 0) : dpl n D ≠ 0 := by
   intro h
   have := inner_dpl_D n D
   rw [h, inner_zero_left] at this
   exact hZ (inner_self_eq_zero.mp this.symm)
 
-theorem ne_of_cross_ne {n D : ℝ³} (hZ : cross n D ≠ 0) : n ≠ 0 := by
+private theorem ne_of_cross_ne {n D : ℝ³} (hZ : cross n D ≠ 0) : n ≠ 0 := by
   intro h; apply hZ; subst h
   ext i; fin_cases i <;> simp [cross_apply_zero, cross_apply_one, cross_apply_two]
 
 /-- **Parallel of two zero levels** (general form): `a` and the nonzero `n` both orthogonal to the orthogonal
 nonzero vectors `w`, `d`: `a` is a multiple of `n`. -/
-theorem par_of_perp2 {n w d a : ℝ³} (hn : n ≠ 0) (hw : w ≠ 0) (hd : d ≠ 0) (hnw : ⟪n, w⟫ = 0)
+private theorem par_of_perp2 {n w d a : ℝ³} (hn : n ≠ 0) (hw : w ≠ 0) (hd : d ≠ 0) (hnw : ⟪n, w⟫ = 0)
     (hnd : ⟪n, d⟫ = 0) (hwd : ⟪w, d⟫ = 0) (haw : ⟪a, w⟫ = 0) (had : ⟪a, d⟫ = 0) : ∃ r : ℝ, a = r • n :=
   parallel_of_perp w d n a d hw hn hnw hnd haw had (by rw [real_inner_comm]; exact hwd)
     (fun h => hd (inner_self_eq_zero.mp h))
 
 /-- **parallel_of_two_level_zero**: off Z0 (`n x D != 0`), a vector with both levels of the tie view zero is a
 multiple of `n`. -/
-theorem tie_par {n D a : ℝ³} (hZ : cross n D ≠ 0) (h1 : Lf n a D = 0) (h2 : Kf n a D = 0) :
+private theorem tie_par {n D a : ℝ³} (hZ : cross n D ≠ 0) (h1 : Lf n a D = 0) (h2 : Kf n a D = 0) :
     ∃ r : ℝ, a = r • n :=
   par_of_perp2 (ne_of_cross_ne hZ) hZ (dpl_ne hZ) (inner_n_cross n D) (inner_n_dpl n D) (inner_cross_dpl n D)
     (by rw [inner_cross_eq_Lf, h1, neg_zero]) (by rw [inner_dpl_eq_Kf, h2])
@@ -93,7 +93,7 @@ theorem tie_par {n D a : ℝ³} (hZ : cross n D ≠ 0) (h1 : Lf n a D = 0) (h2 :
 variable {x : Fin 7 → ℝ³}
 
 /-- The normal of a facet of type 24 is not zero. -/
-theorem N_ne24 (F : S0xFac 9 s0x_S24 x) (t : Fin 9) : F.N t ≠ 0 := by
+private theorem N_ne24 (F : S0xFac 9 s0x_S24 x) (t : Fin 9) : F.N t ≠ 0 := by
   have key : ∀ t : Fin 9, ∃ j i : Fin 7, j ∈ s0x_S24 t ∧ i ∉ s0x_S24 t := by decide +kernel
   obtain ⟨j, i, hj, hi⟩ := key t
   intro h0
@@ -107,7 +107,7 @@ theorem N_ne24 (F : S0xFac 9 s0x_S24 x) (t : Fin 9) : F.N t ≠ 0 := by
 theorem nn24 (F : S0xFac 9 s0x_S24 x) (t : Fin 9) : 0 < ⟪F.N t, F.N t⟫ := real_inner_self_pos.2 (N_ne24 F t)
 
 /-- **antipar_neg**: two distinct facets with `N_s = r N_t` have `r < 0`. -/
-theorem antipar_neg (F : S0xFac 9 s0x_S24 x) {t s : Fin 9} {r : ℝ} (hne : t ≠ s)
+private theorem antipar_neg (F : S0xFac 9 s0x_S24 x) {t s : Fin 9} {r : ℝ} (hne : t ≠ s)
     (hN : F.N s = r • F.N t) : r < 0 := by
   obtain ⟨hS, hsub⟩ := facet_pair t s hne
   have h := neg_of_parallel F hN (nn24 F t).ne' (nn24 F s).ne' hS hsub
@@ -118,7 +118,7 @@ theorem antipar_neg (F : S0xFac 9 s0x_S24 x) {t s : Fin 9} {r : ℝ} (hne : t �
   nlinarith [mul_nonneg (not_lt.mp hc) hp.le]
 
 /-- **antipar_disjoint**: two distinct facets with proportional normals share no vertex. -/
-theorem antipar_disjoint (F : S0xFac 9 s0x_S24 x) {t s : Fin 9} {r : ℝ} (hne : t ≠ s)
+private theorem antipar_disjoint (F : S0xFac 9 s0x_S24 x) {t s : Fin 9} {r : ℝ} (hne : t ≠ s)
     (hN : F.N s = r • F.N t) (v : Fin 7) (hvt : v ∈ s0x_S24 t) (hvs : v ∈ s0x_S24 s) : False := by
   apply (facet_pair s t (Ne.symm hne)).2
   intro q hq
@@ -131,7 +131,7 @@ theorem antipar_disjoint (F : S0xFac 9 s0x_S24 x) {t s : Fin 9} {r : ℝ} (hne :
   linarith
 
 /-- **at_most_one_antipar**: a facet has at most one parallel partner. -/
-theorem at_most_one_antipar (F : S0xFac 9 s0x_S24 x) {t s s2 : Fin 9} {r r2 : ℝ} (h1 : t ≠ s) (h2 : t ≠ s2)
+private theorem at_most_one_antipar (F : S0xFac 9 s0x_S24 x) {t s s2 : Fin 9} {r r2 : ℝ} (h1 : t ≠ s) (h2 : t ≠ s2)
     (h3 : s ≠ s2) (hN1 : F.N s = r • F.N t) (hN2 : F.N s2 = r2 • F.N t) : False := by
   have hr := antipar_neg F h1 hN1
   have hr2 := antipar_neg F h2 hN2
@@ -152,7 +152,7 @@ theorem zero_facet_antipar (F : S0xFac 9 s0x_S24 x) {t s : Fin 9} {D : ℝ³} (h
 /-! ### Family 36, geometric core (off Z0) -/
 
 /-- (a): a facet `s != t` with a vertex of `t` is not edge-on at the tie view. -/
-theorem t36a_geom (F : S0xFac 9 s0x_S24 x) {t s : Fin 9} {D : ℝ³} (hZ : cross (F.N t) D ≠ 0)
+private theorem t36a_geom (F : S0xFac 9 s0x_S24 x) {t s : Fin 9} {D : ℝ³} (hZ : cross (F.N t) D ≠ 0)
     (hne : t ≠ s) (hv : ∃ v : Fin 7, v ∈ s0x_S24 t ∧ v ∈ s0x_S24 s) :
     ¬ (Lf (F.N t) (F.N s) D = 0 ∧ Kf (F.N t) (F.N s) D = 0) := by
   rintro ⟨h1, h2⟩
@@ -161,7 +161,7 @@ theorem t36a_geom (F : S0xFac 9 s0x_S24 x) {t s : Fin 9} {D : ℝ³} (hZ : cross
   exact antipar_disjoint F hne hr v hvt hvs
 
 /-- (b): two distinct facets `s, s2`, both `!= t`, are not both edge-on at the tie view. -/
-theorem t36b_geom (F : S0xFac 9 s0x_S24 x) {t s s2 : Fin 9} {D : ℝ³} (hZ : cross (F.N t) D ≠ 0)
+private theorem t36b_geom (F : S0xFac 9 s0x_S24 x) {t s s2 : Fin 9} {D : ℝ³} (hZ : cross (F.N t) D ≠ 0)
     (h1 : t ≠ s) (h2 : t ≠ s2) (h3 : s ≠ s2) :
     ¬ ((Lf (F.N t) (F.N s) D = 0 ∧ Kf (F.N t) (F.N s) D = 0) ∧
        (Lf (F.N t) (F.N s2) D = 0 ∧ Kf (F.N t) (F.N s2) D = 0)) := by
@@ -177,7 +177,7 @@ def Lex2Sg (bp bq : Bool) (a b : ℝ) : Prop :=
   (bp = true ↔ h21b_LP a b) ∧ (bq = true ↔ h21b_LP (-a) (-b))
 
 /-- A lex sign of a pair that is not `(0, 0)` has one of its two literals true. -/
-theorem lex2_nz {bp bq : Bool} {a b : ℝ} (h : Lex2Sg bp bq a b) (hnz : ¬ (a = 0 ∧ b = 0)) :
+private theorem lex2_nz {bp bq : Bool} {a b : ℝ} (h : Lex2Sg bp bq a b) (hnz : ¬ (a = 0 ∧ b = 0)) :
     bp = true ∨ bq = true := by
   rcases lt_trichotomy a 0 with ha | ha | ha
   · exact Or.inr (h.2.2 (Or.inl (by linarith)))
@@ -191,7 +191,7 @@ theorem lex2_nz {bp bq : Bool} {a b : ℝ} (h : Lex2Sg bp bq a b) (hnz : ¬ (a =
 def KAsem (n a D : ℝ³) (k : ℝ) : Prop := (cross n D = 0 → k = 1) ∧ (cross n D ≠ 0 → k = Kf n a D)
 
 /-- The pair of levels of `Fp(s)` is `(0, 0)` only off Z0 with both levels of the facing zero. -/
-theorem fp_zero {n a D : ℝ³} {σ k : ℝ} (hσ : σ = 1 ∨ σ = -1) (hk : KAsem n a D k)
+private theorem fp_zero {n a D : ℝ³} {σ k : ℝ} (hσ : σ = 1 ∨ σ = -1) (hk : KAsem n a D k)
     (h : -Lf n a D = 0 ∧ σ * k = 0) : cross n D ≠ 0 ∧ Lf n a D = 0 ∧ Kf n a D = 0 := by
   have hσ0 : σ ≠ 0 := by rcases hσ with h | h <;> rw [h] <;> norm_num
   have hk0 : k = 0 := (mul_eq_zero.mp h.2).resolve_left hσ0
@@ -200,7 +200,7 @@ theorem fp_zero {n a D : ℝ³} {σ k : ℝ} (hσ : σ = 1 ∨ σ = -1) (hk : KA
   · exact ⟨hZ, by linarith [h.1], by rw [← hk.2 hZ, hk0]⟩
 
 /-- **Schema 36 (a), real form.**  `s != t` with a vertex of `t`: one literal of `Fp(s)` is true. -/
-theorem fam36a_core (F : S0xFac 9 s0x_S24 x) {t s : Fin 9} {D : ℝ³} {σ k : ℝ} {bp bq : Bool}
+private theorem fam36a_core (F : S0xFac 9 s0x_S24 x) {t s : Fin 9} {D : ℝ³} {σ k : ℝ} {bp bq : Bool}
     (hσ : σ = 1 ∨ σ = -1) (hne : t ≠ s) (hv : ∃ v : Fin 7, v ∈ s0x_S24 t ∧ v ∈ s0x_S24 s)
     (hk : KAsem (F.N t) (F.N s) D k) (hs : Lex2Sg bp bq (-Lf (F.N t) (F.N s) D) (σ * k)) :
     bp = true ∨ bq = true := by
@@ -209,7 +209,7 @@ theorem fam36a_core (F : S0xFac 9 s0x_S24 x) {t s : Fin 9} {D : ℝ³} {σ k : �
   exact t36a_geom F hZ hne hv ⟨h1, h2⟩
 
 /-- **Schema 36 (b), real form.**  Distinct `s, s2`, both `!= t`: one of the four literals is true. -/
-theorem fam36b_core (F : S0xFac 9 s0x_S24 x) {t s s2 : Fin 9} {D : ℝ³} {σ k k2 : ℝ}
+private theorem fam36b_core (F : S0xFac 9 s0x_S24 x) {t s s2 : Fin 9} {D : ℝ³} {σ k k2 : ℝ}
     {bp bq bp2 bq2 : Bool} (hσ : σ = 1 ∨ σ = -1) (h1 : t ≠ s) (h2 : t ≠ s2) (h3 : s ≠ s2)
     (hk : KAsem (F.N t) (F.N s) D k) (hk2 : KAsem (F.N t) (F.N s2) D k2)
     (hs : Lex2Sg bp bq (-Lf (F.N t) (F.N s) D) (σ * k))
@@ -242,7 +242,7 @@ def p36OK (t kind s s2 : Nat) : Bool :=
 def cl36 (kind s s2 : Nat) (fp : Nat → Bool × Bool) : Bool :=
   (fp s).1 || (fp s).2 || (kind == 1 && ((fp s2).1 || (fp s2).2))
 
-theorem shareV_sound {t s : Nat} (ht : t < 9) (hs : s < 9) (h : shareV t s = true) :
+private theorem shareV_sound {t s : Nat} (ht : t < 9) (hs : s < 9) (h : shareV t s = true) :
     ∃ v : Fin 7, v ∈ s0x_S24 ⟨t, ht⟩ ∧ v ∈ s0x_S24 ⟨s, hs⟩ := by
   simp only [shareV, List.any_eq_true, List.mem_range, Bool.and_eq_true] at h
   obtain ⟨i, hi, h1, h2⟩ := h

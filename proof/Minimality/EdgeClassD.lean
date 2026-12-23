@@ -29,7 +29,7 @@ open scoped RealInnerProductSpace Topology
 open Finset Filter
 
 /-- The Plücker relation of the screen determinants. -/
-theorem det3_plucker (A B C X u : ℝ³) :
+private theorem det3_plucker (A B C X u : ℝ³) :
     det3 B C u * det3 A X u + det3 C A u * det3 B X u + det3 A B u * det3 C X u = 0 := by
   simp only [det3_expand]; ring
 
@@ -138,7 +138,7 @@ theorem quad_hidden {v a c b m x u : ℝ³} {s δ : ℝ} (hs0 : 0 < s) (hs1 : s 
     rw [this]; exact q3
 
 
-theorem HDNDir.neg_u {V : Finset ℝ³} {u ℓ : ℝ³} (h : HDNDir V u ℓ) : HDNDir V (-u) ℓ := by
+private theorem HDNDir.neg_u {V : Finset ℝ³} {u ℓ : ℝ³} (h : HDNDir V u ℓ) : HDNDir V (-u) ℓ := by
   obtain ⟨h1, h2, h3⟩ := h
   exact ⟨h1, by rw [inner_neg_right, h2, neg_zero], h3⟩
 

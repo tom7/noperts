@@ -23,7 +23,7 @@ open scoped RealInnerProductSpace Topology
 open Finset Filter
 
 /-- A unimodal 4-cycle has no weak saddle. -/
-theorem nws4_of_cyclic {z : ZMod 4 → ℝ} (hc : IsCyclicUnimodal z) : NWS4 z := by
+private theorem nws4_of_cyclic {z : ZMod 4 → ℝ} (hc : IsCyclicUnimodal z) : NWS4 z := by
   classical
   unfold NWS4
   have hinj := hc.1

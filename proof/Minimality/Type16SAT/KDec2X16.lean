@@ -34,7 +34,7 @@ def row4OKY (p : List Nat) (cl : List Lit) : Bool :=
   hasKeyY f1 f2 f3 && hasKeyY f0 f2 f3 && hasKeyY f0 f1 f3 && hasKeyY f0 f1 f2 && anyCov cl (row4 tab3Y e f0 f1 f2 f3)
 
 /-- The `row4` rows over the table with both extensions are true. -/
-theorem row4OKY_sound {g : Geo} (hG : GeoOK g) {p : List Nat} {cl : List Lit}
+private theorem row4OKY_sound {g : Geo} (hG : GeoOK g) {p : List Nat} {cl : List Lit}
     (h : row4OKY p cl = true) : Holds (rho g) cl := by
   unfold row4OKY at h
   simp only [Bool.and_eq_true, decide_eq_true_eq] at h
@@ -53,7 +53,7 @@ def rowSK2X (U C C2 : List LitW) (chunks : List (List W)) (n : Nat) : Bool :=
   rowSK2Xc U C C2 (Minimality.SATRow.decRow n).1 (Minimality.SATRow.decRow n).2.1 ((Minimality.SATRow.decRow n).2.2.map (litOfCW chunks))
 
 /-- A checked row holds under `rhoW` of every non-Rupert type 16 shape. -/
-theorem rowSK2Xc_holds (U C C2 : List LitW) (F : S0xFac 8 V2.fIdx x) (hx : Function.Injective x)
+private theorem rowSK2Xc_holds (U C C2 : List LitW) (F : S0xFac 8 V2.fIdx x) (hx : Function.Injective x)
     (hNR : ¬ IsRupert (univ.image x)) (hG : GeoOK (geoF F)) (hU : ∀ l ∈ U, evalW (rhoW (geoF F)) l = true)
     (hC : HoldsW (rhoW (geoF F)) C) (hC2 : HoldsW (rhoW (geoF F)) C2)
     {fam : Nat} {p : List Nat} {cl : List LitW} (h : rowSK2Xc U C C2 fam p cl = true) :

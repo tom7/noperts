@@ -26,7 +26,7 @@ variable {x : Fin 7 → ℝ³}
 
 /-! ## generic direction -/
 
-theorem generic3 (a b c : ℝ³) (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0) :
+private theorem generic3 (a b c : ℝ³) (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0) :
     ∃ V : ℝ³, ⟪a, V⟫ ≠ 0 ∧ ⟪b, V⟫ ≠ 0 ∧ ⟪c, V⟫ ≠ 0 := by
   classical
   let K : ℝ³ → Subspace ℝ ℝ³ := fun v => LinearMap.ker ((innerSL ℝ v : ℝ³ →L[ℝ] ℝ) : ℝ³ →ₗ[ℝ] ℝ)
@@ -68,7 +68,7 @@ theorem lexG (b d1 d2 : ℝ³) (t : Fin 9) (h : ⟪F.N t, d2⟫ ≠ 0) :
 
 end lex
 
-theorem eps3 {a b c : ℝ} (h : LexPos3 a b c) :
+private theorem eps3 {a b c : ℝ} (h : LexPos3 a b c) :
     ∃ e : ℝ, 0 < e ∧ ∀ ε : ℝ, 0 < ε → ε ≤ e → 0 < a + ε * b + ε ^ 2 * c := by
   rcases h with h | ⟨h0, h | ⟨h1, h2⟩⟩
   · refine ⟨min 1 (a / (|b| + |c| + 1)), lt_min one_pos (by positivity), fun ε hε hle => ?_⟩
@@ -97,7 +97,7 @@ theorem eps3 {a b c : ℝ} (h : LexPos3 a b c) :
 section lexreal
 variable (F : S0xFac 9 s0x_S24 x)
 
-theorem lp_real {b d1 d2 : ℝ³} {t : Fin 9} (h : LP F b d1 d2 t) :
+private theorem lp_real {b d1 d2 : ℝ³} {t : Fin 9} (h : LP F b d1 d2 t) :
     ∃ e : ℝ, 0 < e ∧ ∀ ε : ℝ, 0 < ε → ε ≤ e → 0 < ⟪F.N t, b + ε • d1 + ε ^ 2 • d2⟫ := by
   obtain ⟨e, he, k⟩ := eps3 h
   refine ⟨e, he, fun ε hε hle => ?_⟩
@@ -105,7 +105,7 @@ theorem lp_real {b d1 d2 : ℝ³} {t : Fin 9} (h : LP F b d1 d2 t) :
   simp only [inner_add_right, real_inner_smul_right]
   linarith
 
-theorem ln_real {b d1 d2 : ℝ³} {t : Fin 9} (h : LN F b d1 d2 t) :
+private theorem ln_real {b d1 d2 : ℝ³} {t : Fin 9} (h : LN F b d1 d2 t) :
     ∃ e : ℝ, 0 < e ∧ ∀ ε : ℝ, 0 < ε → ε ≤ e → ⟪F.N t, b + ε • d1 + ε ^ 2 • d2⟫ < 0 := by
   obtain ⟨e, he, k⟩ := eps3 h
   refine ⟨e, he, fun ε hε hle => ?_⟩
@@ -182,9 +182,9 @@ local notation "Z" => zt x b d1 d2
 def lr1c : ZMod 5 → Fin 7 := ![1, 2, 5, 3, 6]
 def lr1U : Finset (Fin 9) := {5, 6, 7}
 def lr1D : Finset (Fin 9) := {0, 1, 2, 3, 4, 8}
-theorem lr1_cyc : S0xCycUD s0x_S24 lr1c lr1U lr1D := by decide
-theorem lr1_inj : Function.Injective lr1c := by decide
-theorem lr1 (hU : ∀ t ∈ lr1U, LP F b d1 d2 t) (hD : ∀ t ∈ lr1D, LN F b d1 d2 t)
+private theorem lr1_cyc : S0xCycUD s0x_S24 lr1c lr1U lr1D := by decide
+private theorem lr1_inj : Function.Injective lr1c := by decide
+private theorem lr1 (hU : ∀ t ∈ lr1U, LP F b d1 d2 t) (hD : ∀ t ∈ lr1D, LN F b d1 d2 t)
     (l0 : LexLt3 (Z 1) (Z 2)) (l1 : LexLt3 (Z 2) (Z 5)) (l2 : LexLt3 (Z 5) (Z 3))
     (l3 : LexLt3 (Z 1) (Z 6)) (l4 : LexLt3 (Z 6) (Z 3)) : Gen.LexAny F :=
   lexAny_core (k := 5) F b d1 d2 lr1c (by norm_num) lr1_inj lr1U lr1D lr1_cyc hU hD
@@ -194,9 +194,9 @@ theorem lr1 (hU : ∀ t ∈ lr1U, LP F b d1 d2 t) (hD : ∀ t ∈ lr1D, LN F b d
 def lr2c : ZMod 6 → Fin 7 := ![1, 2, 5, 3, 4, 6]
 def lr2U : Finset (Fin 9) := {5, 6, 7, 8}
 def lr2D : Finset (Fin 9) := {0, 1, 2, 3, 4}
-theorem lr2_cyc : S0xCycUD s0x_S24 lr2c lr2U lr2D := by decide
-theorem lr2_inj : Function.Injective lr2c := by decide
-theorem lr2 (hU : ∀ t ∈ lr2U, LP F b d1 d2 t) (hD : ∀ t ∈ lr2D, LN F b d1 d2 t)
+private theorem lr2_cyc : S0xCycUD s0x_S24 lr2c lr2U lr2D := by decide
+private theorem lr2_inj : Function.Injective lr2c := by decide
+private theorem lr2 (hU : ∀ t ∈ lr2U, LP F b d1 d2 t) (hD : ∀ t ∈ lr2D, LN F b d1 d2 t)
     (l0 : LexLt3 (Z 1) (Z 2)) (l1 : LexLt3 (Z 2) (Z 5)) (l2 : LexLt3 (Z 5) (Z 3))
     (l3 : LexLt3 (Z 1) (Z 6)) (l4 : LexLt3 (Z 6) (Z 4)) : Gen.LexAny F :=
   lexAny_core (k := 6) F b d1 d2 lr2c (by norm_num) lr2_inj lr2U lr2D lr2_cyc hU hD
@@ -206,9 +206,9 @@ theorem lr2 (hU : ∀ t ∈ lr2U, LP F b d1 d2 t) (hD : ∀ t ∈ lr2D, LN F b d
 def lr3c : ZMod 4 → Fin 7 := ![1, 2, 3, 6]
 def lr3U : Finset (Fin 9) := {5, 7}
 def lr3D : Finset (Fin 9) := {0, 1, 2, 3, 4, 6, 8}
-theorem lr3_cyc : S0xCycUD s0x_S24 lr3c lr3U lr3D := by decide
-theorem lr3_inj : Function.Injective lr3c := by decide
-theorem lr3 (hU : ∀ t ∈ lr3U, LP F b d1 d2 t) (hD : ∀ t ∈ lr3D, LN F b d1 d2 t)
+private theorem lr3_cyc : S0xCycUD s0x_S24 lr3c lr3U lr3D := by decide
+private theorem lr3_inj : Function.Injective lr3c := by decide
+private theorem lr3 (hU : ∀ t ∈ lr3U, LP F b d1 d2 t) (hD : ∀ t ∈ lr3D, LN F b d1 d2 t)
     (l0 : LexLt3 (Z 1) (Z 2)) (l1 : LexLt3 (Z 2) (Z 3)) (l2 : LexLt3 (Z 1) (Z 6)) : Gen.LexAny F :=
   lexAny_core (k := 4) F b d1 d2 lr3c (by norm_num) lr3_inj lr3U lr3D lr3_cyc hU hD
     [[(0, 1)], [(1, 2)], [(0, 3)]]
@@ -217,9 +217,9 @@ theorem lr3 (hU : ∀ t ∈ lr3U, LP F b d1 d2 t) (hD : ∀ t ∈ lr3D, LN F b d
 def lr4c : ZMod 5 → Fin 7 := ![1, 2, 3, 4, 6]
 def lr4U : Finset (Fin 9) := {5, 7, 8}
 def lr4D : Finset (Fin 9) := {0, 1, 2, 3, 4, 6}
-theorem lr4_cyc : S0xCycUD s0x_S24 lr4c lr4U lr4D := by decide
-theorem lr4_inj : Function.Injective lr4c := by decide
-theorem lr4 (hU : ∀ t ∈ lr4U, LP F b d1 d2 t) (hD : ∀ t ∈ lr4D, LN F b d1 d2 t)
+private theorem lr4_cyc : S0xCycUD s0x_S24 lr4c lr4U lr4D := by decide
+private theorem lr4_inj : Function.Injective lr4c := by decide
+private theorem lr4 (hU : ∀ t ∈ lr4U, LP F b d1 d2 t) (hD : ∀ t ∈ lr4D, LN F b d1 d2 t)
     (l0 : LexLt3 (Z 1) (Z 2)) (l1 : LexLt3 (Z 2) (Z 3)) (l2 : LexLt3 (Z 1) (Z 6))
     (l3 : LexLt3 (Z 6) (Z 4)) : Gen.LexAny F :=
   lexAny_core (k := 5) F b d1 d2 lr4c (by norm_num) lr4_inj lr4U lr4D lr4_cyc hU hD
@@ -229,9 +229,9 @@ theorem lr4 (hU : ∀ t ∈ lr4U, LP F b d1 d2 t) (hD : ∀ t ∈ lr4D, LN F b d
 def lr5c : ZMod 4 → Fin 7 := ![2, 3, 4, 6]
 def lr5U : Finset (Fin 9) := {7, 8}
 def lr5D : Finset (Fin 9) := {0, 1, 2, 3, 4, 5, 6}
-theorem lr5_cyc : S0xCycUD s0x_S24 lr5c lr5U lr5D := by decide
-theorem lr5_inj : Function.Injective lr5c := by decide
-theorem lr5 (hU : ∀ t ∈ lr5U, LP F b d1 d2 t) (hD : ∀ t ∈ lr5D, LN F b d1 d2 t)
+private theorem lr5_cyc : S0xCycUD s0x_S24 lr5c lr5U lr5D := by decide
+private theorem lr5_inj : Function.Injective lr5c := by decide
+private theorem lr5 (hU : ∀ t ∈ lr5U, LP F b d1 d2 t) (hD : ∀ t ∈ lr5D, LN F b d1 d2 t)
     (l0 : LexLt3 (Z 2) (Z 3)) (l1 : LexLt3 (Z 6) (Z 4)) : Gen.LexAny F :=
   lexAny_core (k := 4) F b d1 d2 lr5c (by norm_num) lr5_inj lr5U lr5D lr5_cyc hU hD
     [[(0, 1)], [(3, 2)]]
@@ -240,9 +240,9 @@ theorem lr5 (hU : ∀ t ∈ lr5U, LP F b d1 d2 t) (hD : ∀ t ∈ lr5D, LN F b d
 def lr6c : ZMod 4 → Fin 7 := ![2, 5, 3, 6]
 def lr6U : Finset (Fin 9) := {6, 7}
 def lr6D : Finset (Fin 9) := {0, 1, 2, 3, 4, 5, 8}
-theorem lr6_cyc : S0xCycUD s0x_S24 lr6c lr6U lr6D := by decide
-theorem lr6_inj : Function.Injective lr6c := by decide
-theorem lr6 (hU : ∀ t ∈ lr6U, LP F b d1 d2 t) (hD : ∀ t ∈ lr6D, LN F b d1 d2 t)
+private theorem lr6_cyc : S0xCycUD s0x_S24 lr6c lr6U lr6D := by decide
+private theorem lr6_inj : Function.Injective lr6c := by decide
+private theorem lr6 (hU : ∀ t ∈ lr6U, LP F b d1 d2 t) (hD : ∀ t ∈ lr6D, LN F b d1 d2 t)
     (l0 : LexLt3 (Z 2) (Z 5)) (l1 : LexLt3 (Z 5) (Z 3)) (l2 : LexLt3 (Z 6) (Z 3)) : Gen.LexAny F :=
   lexAny_core (k := 4) F b d1 d2 lr6c (by norm_num) lr6_inj lr6U lr6D lr6_cyc hU hD
     [[(0, 1)], [(1, 2)], [(3, 2)]]
@@ -251,9 +251,9 @@ theorem lr6 (hU : ∀ t ∈ lr6U, LP F b d1 d2 t) (hD : ∀ t ∈ lr6D, LN F b d
 def lr7c : ZMod 5 → Fin 7 := ![2, 5, 3, 4, 6]
 def lr7U : Finset (Fin 9) := {6, 7, 8}
 def lr7D : Finset (Fin 9) := {0, 1, 2, 3, 4, 5}
-theorem lr7_cyc : S0xCycUD s0x_S24 lr7c lr7U lr7D := by decide
-theorem lr7_inj : Function.Injective lr7c := by decide
-theorem lr7 (hU : ∀ t ∈ lr7U, LP F b d1 d2 t) (hD : ∀ t ∈ lr7D, LN F b d1 d2 t)
+private theorem lr7_cyc : S0xCycUD s0x_S24 lr7c lr7U lr7D := by decide
+private theorem lr7_inj : Function.Injective lr7c := by decide
+private theorem lr7 (hU : ∀ t ∈ lr7U, LP F b d1 d2 t) (hD : ∀ t ∈ lr7D, LN F b d1 d2 t)
     (l0 : LexLt3 (Z 2) (Z 5)) (l1 : LexLt3 (Z 5) (Z 3)) (l2 : LexLt3 (Z 6) (Z 4)) : Gen.LexAny F :=
   lexAny_core (k := 5) F b d1 d2 lr7c (by norm_num) lr7_inj lr7U lr7D lr7_cyc hU hD
     [[(0, 1)], [(1, 2)], [(4, 3)]]
@@ -288,7 +288,7 @@ theorem li_N2N3 : LinearIndependent ℝ ![F.N 2, F.N 3] := by
   · exact absurd h' (N_ne_zero F 3)
 
 /-- `Z(H) = c0 M + κ N + δ E` with `c0, κ > 0`, `δ ≥ 0` (A42 1c). -/
-theorem Zdec {s t : ℝ} (hF : H38Facts x F s t) (hO : Open38 x) (h3 : Fv F 3 (Hh x) ≤ 0) :
+private theorem Zdec {s t : ℝ} (hF : H38Facts x F s t) (hO : Open38 x) (h3 : Fv F 3 (Hh x) ≤ 0) :
     ∃ c0 κ δ : ℝ, 0 < c0 ∧ 0 < κ ∧ 0 ≤ δ ∧
       Zv x (Hh x) = c0 • (x 4 - x 0) + κ • (x 5 - x 0) + δ • (x 2 - x 0) := by
   have hCR := h38_dom hF
@@ -364,7 +364,7 @@ theorem Zdec {s t : ℝ} (hF : H38Facts x F s t) (hO : Open38 x) (h3 : Fv F 3 (H
   rw [hEW] at hdW
   nlinarith [mul_nonpos_of_nonneg_of_nonpos hc0p.le hMW, mul_nonneg (neg_nonneg.2 hκ0) hNWp.le]
 
-theorem Zsigns {s t : ℝ} (hF : H38Facts x F s t) {c0 κ δ : ℝ} (hc0 : 0 < c0) (hκ : 0 < κ) (hδ : 0 ≤ δ)
+private theorem Zsigns {s t : ℝ} (hF : H38Facts x F s t) {c0 κ δ : ℝ} (hc0 : 0 < c0) (hκ : 0 < κ) (hδ : 0 ≤ δ)
     (hdec : Zv x (Hh x) = c0 • (x 4 - x 0) + κ • (x 5 - x 0) + δ • (x 2 - x 0))
     (ha : Yf x 4 0 ≤ 1) :
     Fv F 0 (Hh x) < 0 ∧ Fv F 1 (Hh x) < 0 ∧ Fv F 2 (Hh x) < 0 ∧ Fv F 4 (Hh x) < 0 ∧
@@ -421,7 +421,7 @@ theorem Zsigns {s t : ℝ} (hF : H38Facts x F s t) {c0 κ δ : ℝ} (hc0 : 0 < c
   · rw [key, n4M]; nlinarith [mul_pos hκ (neg_pos.2 n4N), mul_nonneg hδ (neg_pos.2 n4E).le]
   · rw [key]; nlinarith [mul_pos hc0 n7M, mul_pos hκ n7N, mul_nonneg hδ n7E.le]
 
-theorem Zdepths (F : S0xFac 9 s0x_S24 x) (hD : 1 < A42lt.D4H x) :
+private theorem Zdepths (F : S0xFac 9 s0x_S24 x) (hD : 1 < A42lt.D4H x) :
     ⟪x 2 - x 1, Zv x (Hh x)⟫ = 1 ∧ ⟪x 5 - x 1, Zv x (Hh x)⟫ = 1 ∧ ⟪x 6 - x 1, Zv x (Hh x)⟫ = 1 ∧
       1 < ⟪x 3 - x 1, Zv x (Hh x)⟫ ∧ 1 < ⟪x 4 - x 1, Zv x (Hh x)⟫ := by
   obtain ⟨hd, -, -⟩ := yf_pos' F 5 (by decide)

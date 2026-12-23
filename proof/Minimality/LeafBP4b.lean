@@ -35,17 +35,17 @@ theorem alg_u1 {α δ ε g X Y iAB iAC iBC : ℝ} (hα : 0 < α) (hδ : 0 ≤ δ
     nlinarith
   · rw [h]; nlinarith [mul_pos hε hY]
 
-theorem frame_rep (F : S0xFac 9 s0x_S24 x) (v : Fin 7) :
+private theorem frame_rep (F : S0xFac 9 s0x_S24 x) (v : Fin 7) :
     x v - x 1 = oblX0 x v • (x 0 - x 1) + oblX2 x v • (x 2 - x 1) + oblX6 x v • (x 6 - x 1) := by
   have hr := (T24.M4.type24OfFac F).rep v
   rw [sub_eq_iff_eq_add']; exact hr.trans (by abel)
 
-theorem T0_rep (F : S0xFac 9 s0x_S24 x) :
+private theorem T0_rep (F : S0xFac 9 s0x_S24 x) :
     x 5 - x 3 = (oblX0 x 5 - oblX0 x 3) • (x 0 - x 1) + (oblX2 x 5 - oblX2 x 3) • (x 2 - x 1) +
       (oblX6 x 5 - oblX6 x 3) • (x 6 - x 1) := by
   rw [show x 5 - x 3 = (x 5 - x 1) - (x 3 - x 1) by abel, frame_rep F 5, frame_rep F 3]; module
 
-theorem A0C6 (F : S0xFac 9 s0x_S24 x) (O : OB1 x) (hrf : oblX6 x 5 < oblX6 x 3)
+private theorem A0C6 (F : S0xFac 9 s0x_S24 x) (O : OB1 x) (hrf : oblX6 x 5 < oblX6 x 3)
     (hdp : oblX0 x 3 < oblX0 x 5) (hq : oblX2 x 5 ≤ oblX2 x 3) (hB2 : 0 < B2 x) :
     0 < ⟪x 0 - x 1, x 5 - x 3⟫ ∧ ⟪x 6 - x 1, x 5 - x 3⟫ < 0 := by
   obtain ⟨h1, h2, h3⟩ := O
@@ -70,10 +70,10 @@ theorem A0C6 (F : S0xFac 9 s0x_S24 x) (O : OB1 x) (hrf : oblX6 x 5 < oblX6 x 3)
   rw [eA, eC]; exact this
 
 /-- facet values at `T0 = x5 - x3` -/
-theorem nT0 (F : S0xFac 9 s0x_S24 x) (k : Fin 9) : ⟪F.N k, x 5 - x 3⟫ = -⟪F.N k, x 3 - x 5⟫ := by
+private theorem nT0 (F : S0xFac 9 s0x_S24 x) (k : Fin 9) : ⟪F.N k, x 5 - x 3⟫ = -⟪F.N k, x 3 - x 5⟫ := by
   rw [← inner_neg_right, neg_sub]
 
-theorem n4T (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (ht : t < 1)
+private theorem n4T (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (ht : t < 1)
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) : ⟪F.N 4, x 5 - x 3⟫ < 0 := by
   rw [nT0]
   have e : x 3 - x 5 = s • (x 4 - x 0) + (t - 1) • (x 5 - x 0) := by
@@ -85,37 +85,37 @@ theorem n4T (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (ht : t < 1)
   rw [e, inner_add_right, real_inner_smul_right, real_inner_smul_right, h40]
   nlinarith
 
-theorem n5T (F : S0xFac 9 s0x_S24 x) (hdp : oblX0 x 3 < oblX0 x 5) : ⟪F.N 5, x 5 - x 3⟫ < 0 := by
+private theorem n5T (F : S0xFac 9 s0x_S24 x) (hdp : oblX0 x 3 < oblX0 x 5) : ⟪F.N 5, x 5 - x 3⟫ < 0 := by
   rw [nT0]; have := (Edge35.n5_pos_iff F).2 hdp; linarith
 
-theorem n0T (F : S0xFac 9 s0x_S24 x) (hrf : oblX6 x 5 < oblX6 x 3) : 0 < ⟪F.N 0, x 5 - x 3⟫ := by
+private theorem n0T (F : S0xFac 9 s0x_S24 x) (hrf : oblX6 x 5 < oblX6 x 3) : 0 < ⟪F.N 0, x 5 - x 3⟫ := by
   rw [nT0]; have := Edge35.n0_neg F hrf; linarith
 
-theorem n2T (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 2, x 5 - x 3⟫ := by
+private theorem n2T (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 2, x 5 - x 3⟫ := by
   rw [nT0]; have := Edge35.n2_neg F; linarith
 
-theorem n3T (F : S0xFac 9 s0x_S24 x) : ⟪F.N 3, x 5 - x 3⟫ = 0 := by
+private theorem n3T (F : S0xFac 9 s0x_S24 x) : ⟪F.N 3, x 5 - x 3⟫ = 0 := by
   rw [nT0, Edge35.n3_zero]; ring
 
-theorem n6T (F : S0xFac 9 s0x_S24 x) : ⟪F.N 6, x 5 - x 3⟫ = 0 := by
+private theorem n6T (F : S0xFac 9 s0x_S24 x) : ⟪F.N 6, x 5 - x 3⟫ = 0 := by
   rw [nT0, Edge35.n6_zero]; ring
 
-theorem n3d (F : S0xFac 9 s0x_S24 x) : ⟪F.N 3, -((x 5 - x 0) + (x 5 - x 2))⟫ < 0 := by
+private theorem n3d (F : S0xFac 9 s0x_S24 x) : ⟪F.N 3, -((x 5 - x 0) + (x 5 - x 2))⟫ < 0 := by
   rw [inner_neg_right, inner_add_right, ← F.hN, ← F.hN, F.zero 3 5 (by decide), F.zero 3 0 (by decide)]
   linarith [F.neg 3 2 (by decide)]
 
-theorem n6d (F : S0xFac 9 s0x_S24 x) : ⟪F.N 6, -((x 5 - x 0) + (x 5 - x 2))⟫ < 0 := by
+private theorem n6d (F : S0xFac 9 s0x_S24 x) : ⟪F.N 6, -((x 5 - x 0) + (x 5 - x 2))⟫ < 0 := by
   rw [inner_neg_right, inner_add_right, ← F.hN, ← F.hN, F.zero 6 5 (by decide), F.zero 6 2 (by decide)]
   linarith [F.neg 6 0 (by decide)]
 
 theorem zl_of (b d e : ℝ³) {v w : Fin 7} (h : 0 < ⟪x w - x v, b⟫) : Zl100 x b d e v w :=
   DL.zl e (Or.inl (by rw [← inner_sub_left]; exact h))
 
-theorem zl_nonneg {b d e : ℝ³} {v w : Fin 7} (h : Zl100 x b d e v w) : 0 ≤ ⟪x w - x v, b⟫ := by
+private theorem zl_nonneg {b d e : ℝ³} {v w : Fin 7} (h : Zl100 x b d e v w) : 0 ≤ ⟪x w - x v, b⟫ := by
   have h' : 0 ≤ ⟪x w, b⟫ - ⟪x v, b⟫ := lexpos3_nonneg h
   rw [inner_sub_left]; exact h'
 
-theorem ip3P (u v w T : ℝ³) : ⟪u - w, T⟫ = ⟪u - v, T⟫ + ⟪v - w, T⟫ := by
+private theorem ip3P (u v w T : ℝ³) : ⟪u - w, T⟫ = ⟪u - v, T⟫ + ⟪v - w, T⟫ := by
   rw [← inner_add_left]; congr 1; abel
 
 theorem part4b_core (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (cr : CoreRestDomain x F s t) (ht1 : t < 1)

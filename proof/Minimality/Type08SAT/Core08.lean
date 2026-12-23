@@ -48,11 +48,11 @@ theorem vv_geoF (F : S0xFac 7 f08 x) (e : Nat) (h : e < 21) {a b : Fin 7} (ha : 
   rw [vv_lt _ h, Geo.dv, ha, hb, geoF_x, geoF_x]
 
 /-- `NotPrism` passes to the mirror image. -/
-theorem notPrism_mir (h : NotPrism x) : NotPrism fun i => mir (x i) := by
+private theorem notPrism_mir (h : NotPrism x) : NotPrism fun i => mir (x i) := by
   simpa only [NotPrism, PrismAt, ← mir_sub, mir_inner] using h
 
 /-- The three edges at the vertex 2 are independent. -/
-theorem chir_ne (F : S0xFac 7 f08 x) : det3 (x 0 - x 2) (x 5 - x 2) (x 3 - x 2) ≠ 0 := by
+private theorem chir_ne (F : S0xFac 7 f08 x) : det3 (x 0 - x 2) (x 5 - x 2) (x 3 - x 2) ≠ 0 := by
   have z : ∀ (t i : Fin 7), i ∈ f08 t → 2 ∈ f08 t → ⟪F.N t, x i - x 2⟫ = 0 := fun t i hi hj => by
     rw [← F.hN, F.zero t i hi, F.zero t 2 hj, sub_self]
   have n : ∀ (t i : Fin 7), i ∉ f08 t → 2 ∈ f08 t → ⟪F.N t, x i - x 2⟫ ≠ 0 := fun t i hi hj => by

@@ -49,18 +49,18 @@ def ResidueT1 (N : NF29 x) : Prop :=
 
 /-! ### Facings -/
 
-theorem slab_ha (N : NF29 x) (hC : CellT1Slab N) : N.a0 + N.h0 < 0 := by
+private theorem slab_ha (N : NF29 x) (hC : CellT1Slab N) : N.a0 + N.h0 < 0 := by
   obtain ⟨hs1, -, ha, -⟩ := hC
   nlinarith [N.hh0]
 
-theorem V8_ne (N : NF29 x) (hC : CellT1Slab N) : VT3 N ≠ 0 := by
+private theorem V8_ne (N : NF29 x) (hC : CellT1Slab N) : VT3 N ≠ 0 := by
   intro h0
   have := inner_V3 N 5
   rw [h0, inner_zero_right, faceT3_5] at this
   have := mul_pos (mul_pos N.hh0 (sub_pos.2 hC.1)) (stageG_D2pos N)
   nlinarith
 
-theorem V8_facings (N : NF29 x) (hb0 : 0 < N.b0) (hC : CellT1Slab N) :
+private theorem V8_facings (N : NF29 x) (hb0 : 0 < N.b0) (hC : CellT1Slab N) :
     ∀ t : Fin 9, t ≠ 1 → t ≠ 7 →
     (patT0 t = true → 0 < ⟪(s0x_fac29 N.facets).N t, VT3 N⟫) ∧
     (patT0 t = false → ⟪(s0x_fac29 N.facets).N t, VT3 N⟫ < 0) := by
@@ -98,7 +98,7 @@ theorem V8_facings (N : NF29 x) (hb0 : 0 < N.b0) (hC : CellT1Slab N) :
 /-! ### Pure algebra -/
 
 /-- `4, 5` weakly below `1, 3` is impossible: `p, q > 0`, `(p + q) s > q`, `1 <= t`; `hv`: `|V|^2 > 0`. -/
-theorem slab_first (p q s t d3 d4 d5 : ℝ) (hp : 0 < p) (hq : 0 < q) (hs : 1 < s) (ht : 1 ≤ t)
+private theorem slab_first (p q s t d3 d4 d5 : ℝ) (hp : 0 < p) (hq : 0 < q) (hs : 1 < s) (ht : 1 ≤ t)
     (hpq : q < (p + q) * s)
     (hv : 0 < p * (s * d4 + t * d5 - d3) + q * (s * d4 + t * d5 - d4)) :
     ¬ (d4 ≤ 0 ∧ d4 ≤ d3 ∧ d5 ≤ 0 ∧ d5 ≤ d3) := by
@@ -111,7 +111,7 @@ theorem slab_first (p q s t d3 d4 d5 : ℝ) (hp : 0 < p) (hq : 0 < q) (hs : 1 < 
       mul_nonneg (by nlinarith : 0 ≤ p * (t - 1) + q * t) (neg_nonneg.2 e3)]
 
 /-- `1, 3` weakly below `4, 5` forces the tie `d4 = 0`, `(t - 1) d5 = 0`. -/
-theorem slab_second (s t d4 d5 : ℝ) (hs : 1 < s) (ht : 1 ≤ t)
+private theorem slab_second (s t d4 d5 : ℝ) (hs : 1 < s) (ht : 1 ≤ t)
     (hC : 0 ≤ d5 - (s * d4 + t * d5)) (e3 : 0 ≤ d4) (e4 : 0 ≤ d5) :
     d4 = 0 ∧ (t - 1) * d5 = 0 := by
   have h1 : 0 ≤ s * d4 := mul_nonneg (by linarith) e3
@@ -125,11 +125,11 @@ theorem slab_second (s t d4 d5 : ℝ) (hs : 1 < s) (ht : 1 ≤ t)
 
 /-! ### The base view: robust unimodality unless the tie -/
 
-theorem V8_vec (N : NF29 x) :
+private theorem V8_vec (N : NF29 x) :
     VT3 N = -(((N.s - 1) * N.h0) • (x 3 - x 6) + (-N.a0 - N.s * N.h0) • (x 4 - x 6)) := rfl
 
 /-- The depth identities at `V = VT3 N`: `d_i = <x_i - x_1, V>`. -/
-theorem V8_depths (N : NF29 x) :
+private theorem V8_depths (N : NF29 x) :
     ⟪x 3 - x 6, VT3 N⟫ = ⟪x 3 - x 1, VT3 N⟫ - (N.s * ⟪x 4 - x 1, VT3 N⟫ + N.t * ⟪x 5 - x 1, VT3 N⟫) ∧
     ⟪x 4 - x 6, VT3 N⟫ = ⟪x 4 - x 1, VT3 N⟫ - (N.s * ⟪x 4 - x 1, VT3 N⟫ + N.t * ⟪x 5 - x 1, VT3 N⟫) ∧
     ⟪x 5 - x 6, VT3 N⟫ = ⟪x 5 - x 1, VT3 N⟫ - (N.s * ⟪x 4 - x 1, VT3 N⟫ + N.t * ⟪x 5 - x 1, VT3 N⟫) := by
@@ -141,13 +141,13 @@ theorem V8_depths (N : NF29 x) :
     rw [this, inner_sub_left, hx6]; simp only [inner_add_left, real_inner_smul_left]
   exact ⟨key 3, key 4, key 5⟩
 
-theorem V8_vv (N : NF29 x) :
+private theorem V8_vv (N : NF29 x) :
     ⟪VT3 N, VT3 N⟫ = -(((N.s - 1) * N.h0) * ⟪x 3 - x 6, VT3 N⟫ +
       (-N.a0 - N.s * N.h0) * ⟪x 4 - x 6, VT3 N⟫) := by
   have h := congrArg (fun y => ⟪y, VT3 N⟫) (V8_vec N)
   simpa only [inner_neg_left, inner_add_left, real_inner_smul_left] using h
 
-theorem V8_hv (N : NF29 x) (hC : CellT1Slab N) :
+private theorem V8_hv (N : NF29 x) (hC : CellT1Slab N) :
     0 < ((N.s - 1) * N.h0) * (N.s * ⟪x 4 - x 1, VT3 N⟫ + N.t * ⟪x 5 - x 1, VT3 N⟫ - ⟪x 3 - x 1, VT3 N⟫) +
       (-N.a0 - N.s * N.h0) * (N.s * ⟪x 4 - x 1, VT3 N⟫ + N.t * ⟪x 5 - x 1, VT3 N⟫ - ⟪x 4 - x 1, VT3 N⟫) := by
   have hvv : 0 < ⟪VT3 N, VT3 N⟫ := real_inner_self_pos.2 (V8_ne N hC)
@@ -156,7 +156,7 @@ theorem V8_hv (N : NF29 x) (hC : CellT1Slab N) :
   nlinarith
 
 /-- `4, 5` weakly below `1, 3` never happens at the view (no tie needed). -/
-theorem V8_first (N : NF29 x) (hC : CellT1Slab N) :
+private theorem V8_first (N : NF29 x) (hC : CellT1Slab N) :
     ¬ (⟪x 4 - x 1, VT3 N⟫ ≤ 0 ∧ ⟪x 4 - x 1, VT3 N⟫ ≤ ⟪x 3 - x 1, VT3 N⟫ ∧
       ⟪x 5 - x 1, VT3 N⟫ ≤ 0 ∧ ⟪x 5 - x 1, VT3 N⟫ ≤ ⟪x 3 - x 1, VT3 N⟫) := by
   have h := hC
@@ -165,7 +165,7 @@ theorem V8_first (N : NF29 x) (hC : CellT1Slab N) :
     (V8_hv N h)
   nlinarith [mul_pos (neg_pos.2 N.ha0) (sub_pos.2 hs1)]
 
-theorem V8_second (N : NF29 x) (hOB : OB6 x) (hC : CellT1Slab N)
+private theorem V8_second (N : NF29 x) (hOB : OB6 x) (hC : CellT1Slab N)
     (h4 : 0 ≤ ⟪x 4 - x 1, VT3 N⟫)
     (h5 : 0 ≤ ⟪x 5 - x 1, VT3 N⟫) : TieT1 N := by
   obtain ⟨hs1, ht1, ha, hE2, hE3, hE4⟩ := hC
@@ -183,7 +183,7 @@ theorem V8_second (N : NF29 x) (hOB : OB6 x) (hC : CellT1Slab N)
   rw [e5] at hCv
   exact slab_second N.s N.t _ _ hs1 ht1 hCv h4 h5
 
-theorem V8_rob (N : NF29 x) (hOB : OB6 x) (hC : CellT1Slab N) (hnt : ¬ TieT1 N) :
+private theorem V8_rob (N : NF29 x) (hOB : OB6 x) (hC : CellT1Slab N) (hnt : ¬ TieT1 N) :
     RobUni (fun a : ZMod 4 => ⟪x ((![1, 4, 3, 5] : ZMod 4 → Fin 7) a), VT3 N⟫) := by
   have e : tmZ4 ⟪x 1 - x 1, VT3 N⟫ ⟪x 4 - x 1, VT3 N⟫ ⟪x 3 - x 1, VT3 N⟫ ⟪x 5 - x 1, VT3 N⟫ =
       fun i : ZMod 4 => ⟪x ((![1, 4, 3, 5] : ZMod 4 → Fin 7) i) - x 1, VT3 N⟫ := by
@@ -197,10 +197,10 @@ theorem V8_rob (N : NF29 x) (hOB : OB6 x) (hC : CellT1Slab N) (hnt : ¬ TieT1 N)
 
 /-! ### The generic leaf -/
 
-theorem goodSlab_17 : (h29g_lin 1 7 patT0).Good s0x_S29 := by decide
-theorem goodSlab_71 : (h29g_lin 7 1 patT0).Good s0x_S29 := by decide
+private theorem goodSlab_17 : (h29g_lin 1 7 patT0).Good s0x_S29 := by decide
+private theorem goodSlab_71 : (h29g_lin 7 1 patT0).Good s0x_S29 := by decide
 
-theorem V8_leaf (N : NF29 x) (hb0 : 0 < N.b0) (hOB : OB6 x) (hC : CellT1Slab N) (hnt : ¬ TieT1 N) :
+private theorem V8_leaf (N : NF29 x) (hb0 : 0 < N.b0) (hOB : OB6 x) (hC : CellT1Slab N) (hnt : ¬ TieT1 N) :
     H29GLinLeaf N.facets 1 7 patT0 ∨ H29GLinLeaf N.facets 7 1 patT0 := by
   have hD := stageG_D2pos N
   have hs1 := hC.1
@@ -322,17 +322,17 @@ theorem tie_right_angles (N : NF29 x) (hOB : OB6 x) (hC : CellT1Slab N) (hT : Ti
 
 /-! ### The three tilts -/
 
-theorem tilt_n4 (N : NF29 x) : ⟪(s0x_fac29 N.facets).N 1, x 4 - x 1⟫ < 0 :=
+private theorem tilt_n4 (N : NF29 x) : ⟪(s0x_fac29 N.facets).N 1, x 4 - x 1⟫ < 0 :=
   seg_neg' N 1 4 1 (by decide) (by decide)
 
-theorem tilt_n5 (N : NF29 x) : ⟪(s0x_fac29 N.facets).N 1, x 5 - x 1⟫ = 0 :=
+private theorem tilt_n5 (N : NF29 x) : ⟪(s0x_fac29 N.facets).N 1, x 5 - x 1⟫ = 0 :=
   seg_zero N 1 5 1 (by decide) (by decide)
 
-theorem tilt_m4 (N : NF29 x) : 0 < ⟪(s0x_fac29 N.facets).N 7, x 4 - x 1⟫ :=
+private theorem tilt_m4 (N : NF29 x) : 0 < ⟪(s0x_fac29 N.facets).N 7, x 4 - x 1⟫ :=
   seg_neg N 7 4 1 (by decide) (by decide)
 
 /-- `t <N7, x5 - x1> = (1 - s) <N7, x4 - x1>` (vertices 4 and 6 lie on facet 346). -/
-theorem tilt_m5 (N : NF29 x) :
+private theorem tilt_m5 (N : NF29 x) :
     N.t * ⟪(s0x_fac29 N.facets).N 7, x 5 - x 1⟫ = (1 - N.s) * ⟪(s0x_fac29 N.facets).N 7, x 4 - x 1⟫ := by
   have hx6 : x 6 - x 1 = N.s • (x 4 - x 1) + N.t • (x 5 - x 1) := by nf29_vec N
   have h46 : ⟪(s0x_fac29 N.facets).N 7, x 6 - x 1⟫ = ⟪(s0x_fac29 N.facets).N 7, x 4 - x 1⟫ := by
@@ -342,7 +342,7 @@ theorem tilt_m5 (N : NF29 x) :
   simp only [inner_add_right, real_inner_smul_right] at h46
   linarith
 
-theorem tilt_K (N : NF29 x) (hC : CellT1Slab N) (K : ℝ) (hK : 0 ≤ K) :
+private theorem tilt_K (N : NF29 x) (hC : CellT1Slab N) (K : ℝ) (hK : 0 ≤ K) :
     ⟪(s0x_fac29 N.facets).N 1, (x 4 - x 1) - K • (x 5 - x 1)⟫ < 0 ∧
     0 < ⟪(s0x_fac29 N.facets).N 7, (x 4 - x 1) - K • (x 5 - x 1)⟫ := by
   have hs1 := hC.1
@@ -378,7 +378,7 @@ theorem lexAny_tie_t_gt (N : NF29 x) (hb0 : 0 < N.b0) (hC : CellT1Slab N) (ht1 :
   linarith [le_abs_self g]
 
 /-- Tie with `<x4 - x1, x5 - x1> > 0`: tilt `(x4 - x1) - K (x5 - x1)`, `x4` strictly below `x1`. -/
-theorem lexAny_tie_g45 (N : NF29 x) (hb0 : 0 < N.b0) (hC : CellT1Slab N)
+private theorem lexAny_tie_g45 (N : NF29 x) (hb0 : 0 < N.b0) (hC : CellT1Slab N)
     (h4 : ⟪x 4 - x 1, VT3 N⟫ = 0) (hg : 0 < ⟪x 4 - x 1, x 5 - x 1⟫) :
     LexAny29 (s0x_fac29 N.facets) := by
   have hv : x 4 - x 1 ≠ 0 := sub_ne_zero.2 (N.inj.ne (by decide))
@@ -393,7 +393,7 @@ theorem lexAny_tie_g45 (N : NF29 x) (hb0 : 0 < N.b0) (hC : CellT1Slab N)
   linarith
 
 /-- Tie with `<x4 - x1, x4 - x3> > 0`: tilt `(x3 - x4) + e (x4 - x1)`. -/
-theorem lexAny_tie_g43 (N : NF29 x) (hb0 : 0 < N.b0) (hC : CellT1Slab N)
+private theorem lexAny_tie_g43 (N : NF29 x) (hb0 : 0 < N.b0) (hC : CellT1Slab N)
     (h4 : ⟪x 4 - x 1, VT3 N⟫ = 0) (hg : 0 < ⟪x 4 - x 1, x 4 - x 3⟫) :
     LexAny29 (s0x_fac29 N.facets) := by
   have ha := slab_ha N hC

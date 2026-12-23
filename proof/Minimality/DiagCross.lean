@@ -16,7 +16,7 @@ noncomputable def triD (p : ZMod 4 → ℝ³) (u : ℝ³) (i : ZMod 4) : ℝ :=
 
 /-- **Lemma K (Diagonal Crossing Identity, Q45THEOREM24.md 2.4).**
 Exact algebraic relation between quad rim corner determinants and depth values along `u`. -/
-theorem diagCross_identity (p : ZMod 4 → ℝ³) (u : ℝ³) :
+private theorem diagCross_identity (p : ZMod 4 → ℝ³) (u : ℝ³) :
     triD p u 1 * ⟪p 0, u⟫ + triD p u 3 * ⟪p 2, u⟫ - triD p u 2 * ⟪p 1, u⟫ - triD p u 0 * ⟪p 3, u⟫ =
       det3 (p 2 - p 0) (p 3 - p 1) (p 0 - p 1) * ⟪u, u⟫ := by
   have e : ∀ a b : ℝ³, ⟪a, b⟫ = a 0 * b 0 + a 1 * b 1 + a 2 * b 2 := by
@@ -34,7 +34,7 @@ theorem diagCross_identity (p : ZMod 4 → ℝ³) (u : ℝ³) :
   ring
 
 /-- Weight balance between opposite corner pairs of any quad rim. -/
-theorem diagCross_weights (p : ZMod 4 → ℝ³) (u : ℝ³) :
+private theorem diagCross_weights (p : ZMod 4 → ℝ³) (u : ℝ³) :
     triD p u 1 + triD p u 3 = triD p u 0 + triD p u 2 := by
   have h0 : (0 : ZMod 4) + 1 = 1 := rfl
   have h02 : (0 : ZMod 4) + 2 = 2 := rfl

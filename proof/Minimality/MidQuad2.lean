@@ -72,7 +72,7 @@ theorem pierce_of_facts {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s
 set_option maxHeartbeats 800000 in
 /-- Cramer's rule: the 5 strict determinant signs in `Fin 3 → ℝ` yield a positive affine
 piercing relation `a0 • Y 0 + a2 • Y 2 + a3 • Y 3 = m5 • Y 5 + m6 • Y 6`. -/
-theorem pierce_affine_of_det {Y : Fin 7 → Fin 3 → ℝ}
+private theorem pierce_affine_of_det {Y : Fin 7 → Fin 3 → ℝ}
     (ho1 : 0 < (Matrix.of ![Y 2 - Y 0, Y 3 - Y 0, Y 5 - Y 0]).det)
     (ho2 : (Matrix.of ![Y 2 - Y 0, Y 3 - Y 0, Y 6 - Y 0]).det < 0)
     (ho3 : (Matrix.of ![Y 6 - Y 5, Y 0 - Y 5, Y 2 - Y 5]).det < 0)
@@ -349,7 +349,7 @@ private lemma abd_321 :
 
 set_option maxHeartbeats 1600000 in
 /-- **Unified eventual-sign / `g ≥ 0` quad theorem** covering `hs1 = 0`, `hs2 = 0`, and `g = 0`. -/
-theorem isRupert_mid_quad_ev {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0x_S24 x)
+private theorem isRupert_mid_quad_ev {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0x_S24 x)
     (hB' : ⟪F.N 1, x 3 - x 2⟫ < 0)
     (hE' : 0 < ⟪F.N 4, x 3 - x 2⟫ ∨
       (⟪F.N 4, x 3 - x 2⟫ = 0 ∧

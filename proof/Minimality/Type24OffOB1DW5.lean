@@ -46,7 +46,7 @@ open Minimality.LexCell
 
 /-- **A 5-cycle with maximum at `2`, increasing `0 → 1 → 2`, decreasing `2 → 3 → 4`** is `RobUniLex` (no
 comparison of `z4` and `z0` is needed). -/
-theorem robUniLex_five_v1A (z : ZMod 5 → ℝ × ℝ × ℝ) (h01 : LexLt3 (z 0) (z 1)) (h12 : LexLt3 (z 1) (z 2))
+private theorem robUniLex_five_v1A (z : ZMod 5 → ℝ × ℝ × ℝ) (h01 : LexLt3 (z 0) (z 1)) (h12 : LexLt3 (z 1) (z 2))
     (h32 : LexLt3 (z 3) (z 2)) (h43 : LexLt3 (z 4) (z 3)) (h02 : LexLt3 (z 0) (z 2)) (h42 : LexLt3 (z 4) (z 2)) :
     RobUniLex z := by
   intro B b c d hb hbc hcd hd
@@ -74,7 +74,7 @@ theorem robUniLex_five_v1A (z : ZMod 5 → ℝ × ℝ × ℝ) (h01 : LexLt3 (z 0
 
 /-- **A 5-cycle with maximum at `2` and minimum at `3`** (`3 < 4 < 0 < 1 < 2`; `z3 < z2` and the other
 transitive comparisons are not needed) is `RobUniLex`. -/
-theorem robUniLex_five_v1B (z : ZMod 5 → ℝ × ℝ × ℝ) (h01 : LexLt3 (z 0) (z 1)) (h12 : LexLt3 (z 1) (z 2))
+private theorem robUniLex_five_v1B (z : ZMod 5 → ℝ × ℝ × ℝ) (h01 : LexLt3 (z 0) (z 1)) (h12 : LexLt3 (z 1) (z 2))
     (h34 : LexLt3 (z 3) (z 4)) (h40 : LexLt3 (z 4) (z 0)) (h02 : LexLt3 (z 0) (z 2)) (h30 : LexLt3 (z 3) (z 0))
     (h41 : LexLt3 (z 4) (z 1)) :
     RobUniLex z := by
@@ -102,14 +102,14 @@ theorem robUniLex_five_v1B (z : ZMod 5 → ℝ × ℝ × ℝ) (h01 : LexLt3 (z 0
 def rimV1 : ZMod 5 → Fin 7 := ![0, 1, 6, 2, 5]
 def UV1 : Finset (Fin 9) := {1, 3, 4, 6, 7, 8}
 def DnV1 : Finset (Fin 9) := {0, 2, 5}
-theorem rimV1_cyc : S0xCycUD s0x_S24 rimV1 UV1 DnV1 := by decide
-theorem rimV1_inj : Function.Injective rimV1 := by decide
+private theorem rimV1_cyc : S0xCycUD s0x_S24 rimV1 UV1 DnV1 := by decide
+private theorem rimV1_inj : Function.Injective rimV1 := by decide
 
 def rimW : ZMod 4 → Fin 7 := ![6, 0, 5, 3]
 def UW : Finset (Fin 9) := {3, 4, 8}
 def DnW : Finset (Fin 9) := {0, 1, 2, 5, 6, 7}
-theorem rimW_cyc : S0xCycUD s0x_S24 rimW UW DnW := by decide
-theorem rimW_inj : Function.Injective rimW := by decide
+private theorem rimW_cyc : S0xCycUD s0x_S24 rimW UW DnW := by decide
+private theorem rimW_inj : Function.Injective rimW := by decide
 
 /-! ### View V1 `(x 3 - x 5, x 3 - x 6, x 3 - x 0)` -/
 
@@ -120,13 +120,13 @@ theorem dw6_f0 (F : S0xFac 9 s0x_S24 x) (v : Fin 7) : F.f 0 (x v) = oblX6 x v * 
   linarith
 
 /-- `f1(x v) = b_v f1(x 2)` (the facet `016`). -/
-theorem dw6_f1 (F : S0xFac 9 s0x_S24 x) (v : Fin 7) : F.f 1 (x v) = oblX2 x v * F.f 1 (x 2) := by
+private theorem dw6_f1 (F : S0xFac 9 s0x_S24 x) (v : Fin 7) : F.f 1 (x v) = oblX2 x v * F.f 1 (x 2) := by
   have e := M4.fac_eval F 1 v
   rw [F.zero 1 1 (by decide), F.zero 1 0 (by decide), F.zero 1 6 (by decide)] at e
   linarith
 
 /-- The facet `235` on the double wall: `b5 - b3 < c3 - c5` (as in `dw5_viewB`). -/
-theorem dw6_qb (F : S0xFac 9 s0x_S24 x) (hw3 : oblX0 x 3 = 1) (hw5 : oblX0 x 5 = 1)
+private theorem dw6_qb (F : S0xFac 9 s0x_S24 x) (hw3 : oblX0 x 3 = 1) (hw5 : oblX0 x 5 = 1)
     (hc53 : oblX6 x 5 < oblX6 x 3) : oblX2 x 5 - oblX2 x 3 < oblX6 x 3 - oblX6 x 5 := by
   have e3 := M4.fac_eval F 6 3
   have e5 := M4.fac_eval F 6 5
@@ -141,14 +141,14 @@ theorem dw6_qb (F : S0xFac 9 s0x_S24 x) (hw3 : oblX0 x 3 = 1) (hw5 : oblX0 x 5 =
     mul_pos (sub_pos.2 hc53) (by linarith : (0:ℝ) < -F.f 6 (x 6))]
 
 /-- `x 3 - x 5` in the bottom frame. -/
-theorem dw6_u (F : S0xFac 9 s0x_S24 x) (hw3 : oblX0 x 3 = 1) (hw5 : oblX0 x 5 = 1) :
+private theorem dw6_u (F : S0xFac 9 s0x_S24 x) (hw3 : oblX0 x 3 = 1) (hw5 : oblX0 x 5 = 1) :
     x 3 - x 5 = (oblX2 x 3 - oblX2 x 5) • (x 2 - x 1) + (oblX6 x 3 - oblX6 x 5) • (x 6 - x 1) := by
   rw [show x 3 - x 5 = (x 3 - x 0) - (x 5 - x 0) by abel, dw3_e F hw3, dw3_e F hw5]; module
 
 /-- **View V1 `(x 3 - x 5, x 3 - x 6, x 3 - x 0)` is a lex cell** (rim `0 1 6 2 5`; `0345`, `126`, `235` edge-on at
 level 1 and decided by `x 3 - x 6`; the other six facet signs are one-line facet evaluations) on `τ = 0` with
 `σ < 0`, when `5` is below `2` along `x 3 - x 5`, or tied with `2` there, above `2` at level 2 and below `0`. -/
-theorem dw6_viewV1 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
+private theorem dw6_viewV1 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
     (ht1 : t < 1) (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hb35 : oblX2 x 3 < oblX2 x 5) (hc53 : oblX6 x 5 < oblX6 x 3)
     (ha6 : 0 < ⟪x 1 - x 6, x 2 - x 6⟫) (ha2 : 0 < ⟪x 1 - x 2, x 6 - x 2⟫) (hG : 0 < ⟪x 2 - x 1, x 6 - x 1⟫)
@@ -274,7 +274,7 @@ theorem dw6_level (F : S0xFac 9 s0x_S24 x) {v : Fin 7} (hv : oblX0 x v = 1) (h46
 /-- **View W `(x 4 - x 6, x 3 - x 5, x 0 - x 3)` is a lex cell** when both bottom vertices of the rectangle are below
 the top ones (`DwV46`, `DwV52`) and the top angle at `5` is obtuse: rim `6 0 5 3`; the four walls `025 235 046 346`
 are vertical (edge-on at level 1), `235` edge-on to level 2. -/
-theorem dw6_viewW (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
+private theorem dw6_viewW (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
     (ht1 : t < 1) (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (h46 : DwV46 x) (h52 : DwV52 x)
     (hA : 0 < ⟪x 5 - x 0, x 3 - x 5⟫) : Gen.LexAny F := by
   have hE := dw6_rect F hw4 hw5 h46 h52
@@ -326,7 +326,7 @@ theorem dw6_viewW (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 
 /-! ### Mirrors (`π24 = (2 6)(4 5)`) -/
 
 /-- **Mirror of V1: the view `(x 3 - x 4, x 3 - x 2, x 3 - x 0)`** (`dw6_viewV1` for `π24 x`). -/
-theorem dw6_viewV1_sym (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
+private theorem dw6_viewV1_sym (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
     (hs1 : s < 1) (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hc34 : oblX6 x 3 < oblX6 x 4) (hb43 : oblX2 x 4 < oblX2 x 3)
     (ha6 : 0 < ⟪x 1 - x 6, x 2 - x 6⟫) (ha2 : 0 < ⟪x 1 - x 2, x 6 - x 2⟫) (hG : 0 < ⟪x 2 - x 1, x 6 - x 1⟫)
@@ -359,7 +359,7 @@ theorem dw6_viewV1_sym (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : obl
       using hV
 
 /-- **Mirror of W: the view `(x 5 - x 2, x 3 - x 4, x 0 - x 3)`**, top angle at `4` obtuse. -/
-theorem dw6_viewW_sym (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
+private theorem dw6_viewW_sym (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
     (hs1 : s < 1) (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (h46 : DwV46 x) (h52 : DwV52 x)
     (hA : 0 < ⟪x 4 - x 0, x 3 - x 4⟫) : Gen.LexAny F := by
   have o4 : oblX0 (x ∘ Sym.pi24) 4 = oblX0 x 5 := by rw [Sym.oblX0_comp_pi24]; simp
@@ -377,12 +377,12 @@ theorem dw6_viewW_sym (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX
 /-! ### `σ = 0` is impossible with a vertical pair -/
 
 /-- `⟪y, x v - x 0⟫` for a top vertex in the bottom frame. -/
-theorem dw6_inr (F : S0xFac 9 s0x_S24 x) {v : Fin 7} (hv : oblX0 x v = 1) (y : ℝ³) :
+private theorem dw6_inr (F : S0xFac 9 s0x_S24 x) {v : Fin 7} (hv : oblX0 x v = 1) (y : ℝ³) :
     ⟪y, x v - x 0⟫ = oblX2 x v * ⟪y, x 2 - x 1⟫ + oblX6 x v * ⟪y, x 6 - x 1⟫ := by
   rw [dw3_e F hv, inner_add_right, real_inner_smul_right, real_inner_smul_right]
 
 /-- **`x 4` above `x 6` and `x 0` above `x 1` contradict the facet `016`** (`x 6 - x 4 + (x 0 - x 1) = 0`). -/
-theorem dw6_sig_v46 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (h46 : DwV46 x)
+private theorem dw6_sig_v46 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (h46 : DwV46 x)
     (hτ : ⟪x 0 - x 1, x 2 - x 6⟫ = 0) (hσ : ⟪x 0 - x 1, x 6 - x 1⟫ = 0) : False := by
   have e02 : ⟪x 0 - x 1, x 2 - x 1⟫ = 0 := by
     have : x 2 - x 6 = (x 2 - x 1) - (x 6 - x 1) := by abel
@@ -397,7 +397,7 @@ theorem dw6_sig_v46 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (h46 : DwV46 
   linarith [F.neg 1 4 (by decide)]
 
 /-- **`x 5` above `x 2` and `x 0` above `x 1` contradict the facet `012`**. -/
-theorem dw6_sig_v52 (F : S0xFac 9 s0x_S24 x) (hw5 : oblX0 x 5 = 1) (h52 : DwV52 x)
+private theorem dw6_sig_v52 (F : S0xFac 9 s0x_S24 x) (hw5 : oblX0 x 5 = 1) (h52 : DwV52 x)
     (hτ : ⟪x 0 - x 1, x 2 - x 6⟫ = 0) (hσ : ⟪x 0 - x 1, x 6 - x 1⟫ = 0) : False := by
   have e02 : ⟪x 0 - x 1, x 2 - x 1⟫ = 0 := by
     have : x 2 - x 6 = (x 2 - x 1) - (x 6 - x 1) := by abel
@@ -420,7 +420,7 @@ def DwRA45 (x : Fin 7 → ℝ³) : Prop :=
 set_option maxHeartbeats 1000000 in
 /-- **The tie stratum of `dw5_tau0`**: on `DwSpec` with `τ = 0`, `σ ≤ 0`, `R3 = R3' = 0`, off `OB1` and without
 `DwHorizOK`, a lex cell (V1, W or a mirror), or both vertical with right top angles at `4` and `5`. -/
-theorem dw6_tie (F : S0xFac 9 s0x_S24 x) (hO : ¬ H24K.SAT.OB1 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1)
+private theorem dw6_tie (F : S0xFac 9 s0x_S24 x) (hO : ¬ H24K.SAT.OB1 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1)
     (b1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0)
     (b2 : 0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3)
     (b3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)

@@ -35,7 +35,7 @@ section IK0B
 open Minimality.LexCell Minimality.T24.ViewGen
 
 /-- The six clauses of `k0s3_rim` on the heights `φ v = ⟪x v, x 2 - x 6⟫` (and `φ 6 < φ 2`). -/
-theorem k0s3_clauses (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem k0s3_clauses (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (h4 : 1 ≤ oblX0 x 4)
     (b3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4) {s t : ℝ} (hs0 : 0 < s) (ht0 : 0 < t)
     (hst : 1 < s + t) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (φ : ℕ → ℝ)
@@ -76,7 +76,7 @@ theorem k0s3_clauses (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6
 
 /-- The e26 rim certificate of `k0s3_rim` for ANY two views whose level 1 is `x 2 - x 6` (main, rim `0 1 6 3 5`) and
 `x 6 - x 2` (mirror, rim `0 1 2 3 4` = `π24` of it). -/
-theorem k0s3_rimG (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem k0s3_rimG (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (h4 : 1 ≤ oblX0 x 4)
     (b3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4) {s t : ℝ} (hs0 : 0 < s) (ht0 : 0 < t)
     (hst : 1 < s + t) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
@@ -112,7 +112,7 @@ theorem k0s3_rimG (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (
 def levK0S3 : Fin 3 → Lev := ![.pair 2 6, .pair 2 3, .nrm 7 true]
 
 /-- The cell check of `K0S3View` (rim `0 1 6 3 5`, `0345` edge-on at level 1 by the S3 fact). -/
-theorem k0s3View_cell : cellOK levK0S3 rimEB UEB DnEB [(3, 0, .zero)] [] = true := by decide
+private theorem k0s3View_cell : cellOK levK0S3 rimEB UEB DnEB [(3, 0, .zero)] [] = true := by decide
 
 /-- **`K0S3View`: the K0 ∩ S3 piece closes off the 0 / 1 tie, with no facet letter** (corner `a4 ≥ 1`, frame sign
 `a4 b5 > a5 b4`, a decomposition): the view `(x 2 - x 6, x 2 - x 3, N7)` or its mirror is a lex cell. -/
@@ -155,14 +155,14 @@ def ruT (pm pw : ℕ × ℕ) (R : List (ℕ × ℕ)) : Bool :=
 
 def cnfT (pm pw : ℕ × ℕ) (cls : List (List (ℕ × ℕ))) : Bool := (choices cls).all (ruT pm pw)
 
-theorem rimMl_getD_01 : ∀ i : ℕ, i < 5 → (rimMl.getD i 0 = 1 → i = 1) ∧ (rimMl.getD i 0 = 0 → i = 0) := by
+private theorem rimMl_getD_01 : ∀ i : ℕ, i < 5 → (rimMl.getD i 0 = 1 → i = 1) ∧ (rimMl.getD i 0 = 0 → i = 0) := by
   decide
 
-theorem rimWl_getD_01 : ∀ i : ℕ, i < 5 → (rimWl.getD i 0 = 1 → i = 1) ∧ (rimWl.getD i 0 = 0 → i = 0) := by
+private theorem rimWl_getD_01 : ∀ i : ℕ, i < 5 → (rimWl.getD i 0 = 1 → i = 1) ∧ (rimWl.getD i 0 = 0 → i = 0) := by
   decide
 
 /-- The height order with one tied pair `m` broken: a strict order. -/
-theorem tieOrd (φ : ℕ → ℝ) (m : ℕ × ℕ) (hm : φ m.1 = φ m.2) (hne : m.1 ≠ m.2) :
+private theorem tieOrd (φ : ℕ → ℝ) (m : ℕ × ℕ) (hm : φ m.1 = φ m.2) (hne : m.1 ≠ m.2) :
     (∀ a b c : ℕ, (φ a < φ b ∨ (a = m.1 ∧ b = m.2)) → (φ b < φ c ∨ (b = m.1 ∧ c = m.2)) →
       (φ a < φ c ∨ (a = m.1 ∧ c = m.2))) ∧ ∀ a : ℕ, ¬ (φ a < φ a ∨ (a = m.1 ∧ a = m.2)) := by
   refine ⟨?_, ?_⟩
@@ -178,7 +178,7 @@ theorem tieOrd (φ : ℕ → ℝ) (m : ℕ × ℕ) (hm : φ m.1 = φ m.2) (hne :
 /-- **Two-rim certificate on the tie** `φ 1 = φ 0`: lex orders refining `φ` (main) and `-φ` (mirror), the main one
 breaking the tie by `pm` (`1` below `0`: `(1, 0)`), the mirror one by `pw` (`1` below `0`: `(0, 1)`, read reversed);
 clauses of strict pairs `φ a < φ b` with `cnfT pm pw = true` give one of the two `RobUniLex`. -/
-theorem rimT_of_cnf (φ : ℕ → ℝ) (h10 : φ 1 = φ 0) (zM zW : ZMod 5 → ℝ × ℝ × ℝ) (g : Bool)
+private theorem rimT_of_cnf (φ : ℕ → ℝ) (h10 : φ 1 = φ 0) (zM zW : ZMod 5 → ℝ × ℝ × ℝ) (g : Bool)
     (hM : ∀ i j : ℕ, i < 5 → j < 5 → φ (rimMl.getD i 0) < φ (rimMl.getD j 0) → LexLt3 (zM i) (zM j))
     (hW : ∀ i j : ℕ, i < 5 → j < 5 → φ (rimWl.getD j 0) < φ (rimWl.getD i 0) → LexLt3 (zW i) (zW j))
     (hM10 : cond g (LexLt3 (zM 1) (zM 0)) (LexLt3 (zM 0) (zM 1)))
@@ -242,7 +242,7 @@ theorem rimT_of_cnf (φ : ℕ → ℝ) (h10 : φ 1 = φ 0) (zM zW : ZMod 5 → �
       · rw [(rimWl_getD_01 _ h1).1 hb, (rimWl_getD_01 _ h2).2 ha]; exact_mod_cast hW10
 
 /-- The tie certificate (the six clauses with `φ 1 = φ 0`, and `φ 6 < φ 2`). -/
-theorem cnfT_k0s3 : cnfT (1, 0) (0, 1) [[(0, 3), (6, 0)], [(0, 5), (3, 5)], [(3, 0), (0, 2)], [(4, 0), (4, 3)],
+private theorem cnfT_k0s3 : cnfT (1, 0) (0, 1) [[(0, 3), (6, 0)], [(0, 5), (3, 5)], [(3, 0), (0, 2)], [(4, 0), (4, 3)],
     [(5, 0), (0, 2)], [(0, 4), (6, 0)], [(6, 2)]] = true := by decide
 
 /-- Negative control: without the clause `5` above `0` or `3` the tie certificate fails. -/
@@ -250,7 +250,7 @@ example : cnfT (1, 0) (0, 1) [[(0, 3), (6, 0)], [(3, 0), (0, 2)], [(4, 0), (4, 3
     [(6, 2)]] = false := by decide
 
 /-- The tie certificate with `0` below `1` in both views, given `0` not strictly between `6` and `2` along `d`. -/
-theorem cnfT_k0s3_602 : cnfT (0, 1) (1, 0) [[(0, 3), (6, 0)], [(0, 5), (3, 5)], [(3, 0), (0, 2)], [(4, 0), (4, 3)],
+private theorem cnfT_k0s3_602 : cnfT (0, 1) (1, 0) [[(0, 3), (6, 0)], [(0, 5), (3, 5)], [(3, 0), (0, 2)], [(4, 0), (4, 3)],
     [(5, 0), (0, 2)], [(0, 4), (6, 0)], [(6, 2)], [(0, 6), (2, 0)]] = true := by decide
 
 /-- Negative control: with `0` below `1` in both views the six clauses alone fail. -/
@@ -372,7 +372,7 @@ def K0S3Res (F : S0xFac 9 s0x_S24 x) (t : ℝ) : Prop :=
         ⟪x 0, x 2 - x 6⟫ ≤ ⟪x 2, x 2 - x 6⟫)) ∧ ¬ BsCond F t
 
 /-- **Off the lex cells the K0 ∩ S3 letters fail** (`lexAny_of_k0s3`, `lexAny_of_k0s3_tie`, `bsViewOK_of`). -/
-theorem k0S3Res_of (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4)
+private theorem k0S3Res_of (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4)
     (b3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4) {s t : ℝ} (hs0 : 0 < s) (ht0 : 0 < t)
     (hst : 1 < s + t) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hL : ¬ Gen.LexAny F) :
     K0S3Res F t := by

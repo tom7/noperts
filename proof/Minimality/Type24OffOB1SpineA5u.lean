@@ -66,7 +66,7 @@ theorem s2_mirror' (x : Fin 7 → ℝ³) (B D : ℝ³)
 /-- **J0d residue after the tilt, mirror of `spa5b_resJ0bU`.** The mirror of `ResJ0bT` carries `¬ Q45S4LocusJ0 (sym24 F)`
 (the S4 locus on the other far vertex), not implied by `ResJ0dT`; only its consequence on S3 is used, the extra
 hypothesis `hv'`: x2 directly over x5 along N3 (the mirror of `x 6 - x 4 = h N3`; `(sym24 F).N 3 = F.N 3`). -/
-theorem spa5d_resJ0dU {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hU : ResJ0dU F t)
+private theorem spa5d_resJ0dU {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hU : ResJ0dU F t)
     (hv' : ∀ h : ℝ, x 2 - x 5 ≠ h • F.N 3)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s)
     (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (hω : 0 < omega3 x)

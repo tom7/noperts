@@ -314,7 +314,7 @@ def HiddenAt (O : Finset ℝ³) (u m : ℝ³) : Prop :=
   ∀ A ∈ O, ∀ B ∈ O, (∀ z ∈ O, 0 ≤ det3 (B - A) (z - A) u) →
     (∃ z ∈ O, 0 < det3 (B - A) (z - A) u) → 0 < det3 (B - A) (m - A) u
 
-theorem det3_rev_neg (A B z u : ℝ³) : det3 (B - A) (z - A) (-u) = det3 (A - B) (z - B) u := by
+private theorem det3_rev_neg (A B z u : ℝ³) : det3 (B - A) (z - A) (-u) = det3 (A - B) (z - B) u := by
   simp only [det3_expand, PiLp.sub_apply, PiLp.neg_apply]; ring
 
 /-- Hiddenness does not depend on the orientation of the view. -/

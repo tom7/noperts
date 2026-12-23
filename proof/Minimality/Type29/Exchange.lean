@@ -43,7 +43,7 @@ theorem rim2a_cls (d : ZMod 5 → ℝ) (h01 : d 0 < d 1) (h32 : d 3 < d 2) (h43 
 theorem rim2b_cls (d : ZMod 5 → ℝ) (h01 : d 0 < d 1) (h12 : d 1 < d 2) (h43 : d 4 < d 3) : Cls d := by
   cls_tac
 
-theorem clause_of_Cl {p q r s b d1 d2 : ℝ³}
+private theorem clause_of_Cl {p q r s b d1 d2 : ℝ³}
     (h : ⟪r, b⟫ < ⟪p, b⟫ ∨ ⟪r, b⟫ < ⟪q, b⟫ ∨ ⟪s, b⟫ < ⟪p, b⟫ ∨ ⟪s, b⟫ < ⟪q, b⟫) :
     LexClause p q r s b d1 d2 := by
   refine lexClause_of_notM ?_

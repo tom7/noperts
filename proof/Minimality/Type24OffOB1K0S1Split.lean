@@ -23,7 +23,7 @@ namespace Minimality.T24.OSpec
 
 /-! Orthogonal-frame algebra (no solid). -/
 
-theorem k0s1_frame_det (eA eB eC : ℝ³) (p0 p1 p2 q0 q1 q2 r0 r1 r2 : ℝ) :
+private theorem k0s1_frame_det (eA eB eC : ℝ³) (p0 p1 p2 q0 q1 q2 r0 r1 r2 : ℝ) :
     Split.det3 (p0 • eA + p1 • eB + p2 • eC) (q0 • eA + q1 • eB + q2 • eC)
         (r0 • eA + r1 • eB + r2 • eC) =
       Split.det3 eA eB eC *
@@ -42,7 +42,7 @@ theorem k0s1_frame_inner (eA eB eC : ℝ³) (hAB : ⟪eA, eB⟫ = 0) (hAC : ⟪e
     hBC, hBA, hCA, hCB]
   ring
 
-theorem k0s1_frame_det_sq (eA eB eC : ℝ³) (hAB : ⟪eA, eB⟫ = 0) (hAC : ⟪eA, eC⟫ = 0)
+private theorem k0s1_frame_det_sq (eA eB eC : ℝ³) (hAB : ⟪eA, eB⟫ = 0) (hAC : ⟪eA, eC⟫ = 0)
     (hBC : ⟪eB, eC⟫ = 0) :
     Split.det3 eA eB eC ^ 2 = ⟪eA, eA⟫ * ⟪eB, eB⟫ * ⟪eC, eC⟫ := by
   have hBA : ⟪eB, eA⟫ = 0 := by rw [real_inner_comm]; exact hAB
@@ -82,7 +82,7 @@ theorem k0s1_rows_frame {k : ℕ} (X : ZMod k → ℝ³) (x4 eA eB eC : ℝ³) (
 section Facets
 variable {x : Fin 7 → ℝ³}
 
-theorem k0s1_Nu (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (u0 u1 u2 : ℝ) :
+private theorem k0s1_Nu (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (u0 u1 u2 : ℝ) :
     ⟪F.N t, u0 • (x 0 - x 4) + u1 • (x 3 - x 4) + u2 • (x 6 - x 4)⟫ =
       u0 * (F.f t (x 0) - F.f t (x 4)) + u1 * (F.f t (x 3) - F.f t (x 4)) +
         u2 * (F.f t (x 6) - F.f t (x 4)) := by
@@ -90,7 +90,7 @@ theorem k0s1_Nu (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (u0 u1 u2 : ℝ) :
     real_inner_smul_right, F.inner_sub, F.inner_sub, F.inner_sub]
 
 /-- The two frame relations of the stratum, as facet equations. -/
-theorem k0s1_rel (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
+private theorem k0s1_rel (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
     (hdec : x 3 - x 0 = (1 : ℝ) • (x 4 - x 0) + (1 : ℝ) • (x 5 - x 0))
     (hbe : vmBe x = 1) (hal : vmAl x = 1) (k : Fin 9) :
     F.f k (x 5) - F.f k (x 4) = (F.f k (x 3) - F.f k (x 4)) + (F.f k (x 0) - F.f k (x 4)) ∧
@@ -272,7 +272,7 @@ private theorem gtY2_2 (g : ℝ) : gtY2 g 2 = 1 := rfl
 private theorem gtY2_3 (g : ℝ) : gtY2 g 3 = g := rfl
 private theorem gtY2_4 (g : ℝ) : gtY2 g 4 = 0 := rfl
 
-theorem k0s1_gt_rows (A B C u0 u1 u2 g T τ : ℝ) (hg : 1 < g) (hτ : 0 < τ)
+private theorem k0s1_gt_rows (A B C u0 u1 u2 g T τ : ℝ) (hg : 1 < g) (hτ : 0 < τ)
     (hT : T = 2 + (1 + g) * τ) (hz0 : A * u0 = 1) (hz1 : B * u1 = -T) (hz2 : C * u2 = τ)
     (hu0 : 0 < u0) (hu2 : 0 < u2) (hr2 : 0 < (g - 1) * u0 - u2) :
     ∀ i j : ZMod 5, i ≠ 4 → (j = i ∨ j = i + 1) → j ≠ 3 →
@@ -321,7 +321,7 @@ private theorem ltY2_2 (g : ℝ) : ltY2 g 2 = 0 := rfl
 private theorem ltY2_3 (g : ℝ) : ltY2 g 3 = 0 := rfl
 private theorem ltY2_4 (g : ℝ) : ltY2 g 4 = 1 := rfl
 
-theorem k0s1_lt_rows (A B C u0 u1 u2 g T τ : ℝ) (hg : g < 1) (hg0 : 0 < g) (hτ : 0 < τ)
+private theorem k0s1_lt_rows (A B C u0 u1 u2 g T τ : ℝ) (hg : g < 1) (hg0 : 0 < g) (hτ : 0 < τ)
     (hT : T = 2 + (1 + g) * τ) (hz0 : A * u0 = 1) (hz1 : B * u1 = -T) (hz2 : C * u2 = -τ)
     (hu0 : 0 < u0) (hu2 : 0 < -u2) (hr4 : 0 < (1 - g) * u0 + u2) :
     ∀ i j : ZMod 5, i ≠ 2 → (j = i ∨ j = i + 1) → j ≠ 4 →
@@ -409,7 +409,7 @@ private theorem ltC_4 : ltC 4 = 6 := rfl
 private theorem fin9_cases : ∀ t : Fin 9, t = 0 ∨ t = 1 ∨ t = 2 ∨ t = 3 ∨ t = 4 ∨ t = 5 ∨ t = 6 ∨ t = 7 ∨ t = 8 := by decide
 
 /-- The `g > 1` letter as an open-cell split view (strict facings). -/
-theorem k0s1_gt_cell (F : S0xFac 9 s0x_S24 x)
+private theorem k0s1_gt_cell (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
     (hdec : x 3 - x 0 = (1 : ℝ) • (x 4 - x 0) + (1 : ℝ) • (x 5 - x 0))
@@ -494,7 +494,7 @@ theorem k0s1_gt_cell (F : S0xFac 9 s0x_S24 x)
     exact ⟨fun h => absurd h (by decide), fun _ => by linarith [mul_pos hc8 hu0]⟩
 
 /-- The `g < 1` letter as an open-cell split view (strict facings). -/
-theorem k0s1_lt_cell (F : S0xFac 9 s0x_S24 x)
+private theorem k0s1_lt_cell (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
     (hdec : x 3 - x 0 = (1 : ℝ) • (x 4 - x 0) + (1 : ℝ) • (x 5 - x 0))

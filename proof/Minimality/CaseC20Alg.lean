@@ -52,23 +52,23 @@ noncomputable def bm : ℝ := S.hm / (1 - S.tm)
 noncomputable def dp : ℝ := S.kp / (1 - S.sp)
 noncomputable def dm : ℝ := S.km / (1 - S.sm)
 
-lemma bp_mul : S.bp * (1 - S.tp) = S.hp := by
+private lemma bp_mul : S.bp * (1 - S.tp) = S.hp := by
   have : (1 - S.tp) ≠ 0 := by linarith [S.tp_lt]
   unfold bp; field_simp
-lemma bm_mul : S.bm * (1 - S.tm) = S.hm := by
+private lemma bm_mul : S.bm * (1 - S.tm) = S.hm := by
   have : (1 - S.tm) ≠ 0 := by linarith [S.tm_lt]
   unfold bm; field_simp
-lemma dp_mul : S.dp * (1 - S.sp) = S.kp := by
+private lemma dp_mul : S.dp * (1 - S.sp) = S.kp := by
   have : (1 - S.sp) ≠ 0 := by linarith [S.sp_lt]
   unfold dp; field_simp
-lemma dm_mul : S.dm * (1 - S.sm) = S.km := by
+private lemma dm_mul : S.dm * (1 - S.sm) = S.km := by
   have : (1 - S.sm) ≠ 0 := by linarith [S.sm_lt]
   unfold dm; field_simp
 
 /-- The upper roof (C+): `d+ < b+`. -/
-lemma dp_lt_bp : S.dp < S.bp := S.roof_p
+private lemma dp_lt_bp : S.dp < S.bp := S.roof_p
 /-- The lower roof: `b- < d-`. -/
-lemma bm_lt_dm : S.bm < S.dm := S.roof_m
+private lemma bm_lt_dm : S.bm < S.dm := S.roof_m
 
 /-- The upper roof `d+ < b+` cleared of denominators. -/
 lemma roof_p' : S.kp * (1 - S.tp) < S.hp * (1 - S.sp) := by

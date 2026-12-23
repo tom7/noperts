@@ -28,7 +28,7 @@ open Minimality.H29.SAT
 namespace Minimality.H16.SAT
 
 /-- The Gram identity behind the quad relation. -/
-theorem krel_id (a e nF nI : ℝ³) (h1 : ⟪nF, a⟫ = 0) (h2 : ⟪nF, e⟫ = 0) (h3 : ⟪nI, e⟫ = 0) :
+private theorem krel_id (a e nF nI : ℝ³) (h1 : ⟪nF, a⟫ = 0) (h2 : ⟪nF, e⟫ = 0) (h3 : ⟪nI, e⟫ = 0) :
     ⟪nI, a⟫ * (⟪nF, nF⟫ * ⟪e, e⟫) = det3 a e nF * det3 nF nI e := by
   have g : det3 a e nF * det3 nI nF e =
       ⟪a, nI⟫ * (⟪e, nF⟫ * ⟪nF, e⟫ - ⟪e, e⟫ * ⟪nF, nF⟫) -
@@ -46,7 +46,7 @@ theorem krel_id (a e nF nI : ℝ³) (h1 : ⟪nF, a⟫ = 0) (h2 : ⟪nF, e⟫ = 0
 def krelS (F x y s' : Nat) : S3 := mul3 (atomS (V.kv F x y)) (cS (-(oriv F (EA y) (EB y) s')))
 
 /-- **The facing of `I` at the edge `x` of `F` has the sign of `K(x, y)` times a constant.** -/
-theorem krel_sign {g : Geo} (hF : FacOK g) (hO : OriOK g) (F I x y s' r' : Nat)
+private theorem krel_sign {g : Geo} (hF : FacOK g) (hO : OriOK g) (F I x y s' r' : Nat)
     (hx1 : inF F (EA x) = true) (hx2 : inF F (EB x) = true)
     (hp1 : inF F (EA y) = true) (hq1 : inF F (EB y) = true)
     (hp2 : inF I (EA y) = true) (hq2 : inF I (EB y) = true)
@@ -94,13 +94,13 @@ def krelOK1 (p : List Nat) (cl : List Lit) : Bool :=
   anyCov cl (krelClauses (prm p 0) (prm p 1) (prm p 2) (prm p 3) (prm p 4))
 
 /-- An implication between literals that follows from the semantics holds as a clause. -/
-theorem holds_imp {ρ : V → Bool} {l m : Lit} (h : evalL ρ l = true → evalL ρ m = true) : Holds ρ [l.neg, m] := by
+private theorem holds_imp {ρ : V → Bool} {l m : Lit} (h : evalL ρ l = true → evalL ρ m = true) : Holds ρ [l.neg, m] := by
   by_cases hl : evalL ρ l = true
   · exact ⟨m, by simp, h hl⟩
   · exact ⟨l.neg, by simp, by rw [evalL_neg]; simp [hl]⟩
 
 /-- **A quad relation row that passes the first check is true** of the real data. -/
-theorem krelOK1_sound {g : Geo} (hG : GeoOK g) {p : List Nat} {cl : List Lit}
+private theorem krelOK1_sound {g : Geo} (hG : GeoOK g) {p : List Nat} {cl : List Lit}
     (h : krelOK1 p cl = true) : Holds (rho g) cl := by
   unfold krelOK1 at h
   simp only [Bool.and_eq_true] at h
@@ -127,7 +127,7 @@ theorem krelOK1_sound {g : Geo} (hG : GeoOK g) {p : List Nat} {cl : List Lit}
 /-- **The swapped quad relation**: the facing of `I` at the edge `X` of `F` has the sign of the atom `K(Y, X)` (entry with the
 roles of the two edges exchanged) times the constant sign of `det3 (N F) (N I) (d Y)` (here `Y` is the edge shared by `F` and `I`);
 this is `krel_sign` with `det3 (d Y) (d X) (N F) = - det3 (d X) (d Y) (N F)`. -/
-theorem krel_sign2 {g : Geo} (hF : FacOK g) (hO : OriOK g) (F I X Y s' r' : Nat)
+private theorem krel_sign2 {g : Geo} (hF : FacOK g) (hO : OriOK g) (F I X Y s' r' : Nat)
     (hx1 : inF F (EA X) = true) (hx2 : inF F (EB X) = true)
     (hp1 : inF F (EA Y) = true) (hq1 : inF F (EB Y) = true)
     (hp2 : inF I (EA Y) = true) (hq2 : inF I (EB Y) = true)
@@ -174,7 +174,7 @@ def krelOK2 (p : List Nat) (cl : List Lit) : Bool :=
   anyCov cl (krelClauses2 (prm p 0) (prm p 1) (prm p 2) (prm p 3) (prm p 4))
 
 /-- **A swapped quad relation row that passes the check is true** of the real data. -/
-theorem krelOK2_sound {g : Geo} (hG : GeoOK g) {p : List Nat} {cl : List Lit}
+private theorem krelOK2_sound {g : Geo} (hG : GeoOK g) {p : List Nat} {cl : List Lit}
     (h : krelOK2 p cl = true) : Holds (rho g) cl := by
   unfold krelOK2 at h
   simp only [Bool.and_eq_true] at h
@@ -212,7 +212,7 @@ def kkA (F x x' y : Nat) : S3 := mul3 (atomS (V.kv F x y)) (fup3 F (EA x') (EB x
 def kkB (I x x' y : Nat) : S3 := mul3 (atomS (V.kv I x' y)) (fup3 I (EA x) (EB x))
 
 /-- **The two quad routes of one bracket have opposite signs**: `kkA` and `negS kkB` are the signs of one real. -/
-theorem kk_sign {g : Geo} (hF : FacOK g) (F I x x' y : Nat)
+private theorem kk_sign {g : Geo} (hF : FacOK g) (F I x x' y : Nat)
     (hx1 : inF F (EA x) = true) (hx2 : inF F (EB x) = true)
     (hp1 : inF F (EA y) = true) (hq1 : inF F (EB y) = true)
     (hz1 : inF I (EA x') = true) (hz2 : inF I (EB x') = true)
@@ -265,7 +265,7 @@ def kkrelOK (p : List Nat) (cl : List Lit) : Bool :=
   anyCov cl (kkClauses (prm p 0) (prm p 1) (prm p 2) (prm p 3) (prm p 4))
 
 /-- **A two quad row that passes the check is true** of the real data. -/
-theorem kkrelOK_sound {g : Geo} (hG : GeoOK g) {p : List Nat} {cl : List Lit}
+private theorem kkrelOK_sound {g : Geo} (hG : GeoOK g) {p : List Nat} {cl : List Lit}
     (h : kkrelOK p cl = true) : Holds (rho g) cl := by
   unfold kkrelOK at h
   simp only [Bool.and_eq_true] at h

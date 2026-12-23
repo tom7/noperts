@@ -73,7 +73,7 @@ private theorem r02534_b_mem : ∀ i : ZMod 5,
   intro i; fin_cases i <;> decide
 
 /-- Nonzero differences are visible: `x i - x j` is not invisible along view A. -/
-theorem not_Z_diff {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hω : 0 < omega4 x)
+private theorem not_Z_diff {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hω : 0 < omega4 x)
     {i j : Fin 7} (hij : i ≠ j) : ¬ ZvA (uViewA x) (v1A x) (v2A x) (x i - x j) := by
   rintro ⟨h0, h1, h2⟩
   set w := x i - x j with hw
@@ -109,7 +109,7 @@ theorem not_Z_diff {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hω : 0 < ome
   exact (Minimality.H24.SAT.inj_of_fac F).ne hij (sub_eq_zero.mp this)
 
 /-- The normal of facet 6 is not orthogonal to all of `u, v1, v2`. -/
-theorem N6_not_Z {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hω : 0 < omega4 x) :
+private theorem N6_not_Z {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hω : 0 < omega4 x) :
     ¬ ZvA (uViewA x) (v1A x) (v2A x) (F.N 6) := by
   rintro ⟨h0, h1, h2⟩
   set w := F.N 6 with hw
@@ -135,7 +135,7 @@ theorem LPv_iff_lt (u v1 v2 a b : ℝ³) : LPv u v1 v2 (b - a) ↔ zl u v1 v2 a 
   have e : ∀ p q : ℝ, (q - p = 0) ↔ (p = q) := fun p q => by constructor <;> intro h <;> linarith
   simp only [inner_sub_left, Prod.Lex.toLex_lt_toLex, Prod.Lex.lt_iff, ofLex_toLex, sub_pos, e]
 
-theorem zl_ne {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hω : 0 < omega4 x) {i j : Fin 7}
+private theorem zl_ne {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hω : 0 < omega4 x) {i j : Fin 7}
     (hij : i ≠ j) : zl (uViewA x) (v1A x) (v2A x) (x i) ≠ zl (uViewA x) (v1A x) (v2A x) (x j) := by
   intro h
   apply not_Z_diff F hω hij
@@ -221,7 +221,7 @@ theorem LPv_not_neg {u v1 v2 w : ℝ³} (h : LPv u v1 v2 w) (h' : LPv u v1 v2 (-
   simp only [inner_neg_left] at h'
   rcases h with h0 | ⟨h0, h1 | ⟨h1, h2⟩⟩ <;> rcases h' with g0 | ⟨g0, g1 | ⟨g1, g2⟩⟩ <;> linarith
 
-theorem noAltLex_of_noAlt {x : Fin 7 → ℝ³} (hA : G13NoAlt x) (hT : G13TieNoAlt x) :
+private theorem noAltLex_of_noAlt {x : Fin 7 → ℝ³} (hA : G13NoAlt x) (hT : G13TieNoAlt x) :
     G13NoAltLex x := by
   by_cases hties : zA x 3 = zA x 2 ∨ zA x 3 = zA x 4 ∨ zA x 0 = zA x 4
   · exact hT hties
@@ -239,7 +239,7 @@ theorem noAltLex_of_noAlt {x : Fin 7 → ℝ³} (hA : G13NoAlt x) (hT : G13TieNo
 
 /-! ### 5. Unimodality -/
 
-theorem noTwoMax4 {α : Type*} [LinearOrder α] (f : ZMod 4 → α) (h01 : f 0 < f 1)
+private theorem noTwoMax4 {α : Type*} [LinearOrder α] (f : ZMod 4 → α) (h01 : f 0 < f 1)
     (hna : ¬ (f 2 < f 1 ∧ f 2 < f 3 ∧ f 0 < f 3)) :
     ∀ i j : ZMod 4, (f (i - 1) < f i ∧ f (i + 1) < f i) → (f (j - 1) < f j ∧ f (j + 1) < f j) →
       j = i ∨ j = i + 1 ∨ j = i - 1 := by
@@ -264,7 +264,7 @@ theorem noTwoMax4 {α : Type*} [LinearOrder α] (f : ZMod 4 → α) (h01 : f 0 <
 
 /-- **Target 1.** The lex heights of `![0,2,3,4]` at view A are cyclically unimodal from `z0 < z2` and the lex
 `NoAlt`. -/
-theorem g13_unimodal_noAlt {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hω : 0 < omega4 x)
+private theorem g13_unimodal_noAlt {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hω : 0 < omega4 x)
     (h02 : LPA x (x 2 - x 0)) (hNA : G13NoAltLex x) :
     ∃ p : ZMod 4, ∀ i : ZMod 4, i ≠ p →
       LPv (uViewA x) (v1A x) (v2A x)
@@ -287,7 +287,7 @@ theorem g13_unimodal_noAlt {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hω :
   · exact Or.inl ((LPv_iff_lt _ _ _ _ _).mpr h)
   · exact Or.inr ((LPv_iff_lt _ _ _ _ _).mpr h)
 
-theorem uni5_of_noTwoMax {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hω : 0 < omega4 x)
+private theorem uni5_of_noTwoMax {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hω : 0 < omega4 x)
     (h : G13NoTwoMax5 x) : G13Uni5 x := by
   set f : ZMod 5 → Lex (ℝ × Lex (ℝ × ℝ)) :=
     fun i => zl (uViewA x) (v1A x) (v2A x) (x ((![0, 2, 5, 3, 4] : ZMod 5 → Fin 7) i)) with hf
@@ -322,7 +322,7 @@ private theorem face4 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
 
 /-- **Target 2 (core).** View A on rim `0-2-3-4` with the lex `NoAlt`; `N6` lex-positive (`N6 . uA > 0`, or `= 0`
 with the lower levels positive). -/
-theorem g13_viewA_rupert_noAltLex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
+private theorem g13_viewA_rupert_noAltLex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
     (hc : 1 < Yf x 4 2) (hF2 : G13F2 x) (hNA : G13NoAltLex x)
     (hF4 : LexPos3 ⟪F.N 6, uViewA x⟫ ⟪F.N 6, v1A x⟫ ⟪F.N 6, v2A x⟫) :
     IsRupert (univ.image x) := by
@@ -361,7 +361,7 @@ theorem g13_viewA_rupert_noAltLex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
 
 /-- **Target 3.** View A on the 5-rim `0-2-5-3-4` when `N6` is lex-negative (`N6 . uA < 0`, or `= 0` with lower
 levels negative); unimodality is the named Prop `G13Uni5`.  Orientation handled by `rimAny` (reverse rim). -/
-theorem g13_viewA_rupert_5rim {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
+private theorem g13_viewA_rupert_5rim {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
     (hc : 1 < Yf x 4 2)
     (hN6 : LexPos3 (-⟪F.N 6, uViewA x⟫) (-⟪F.N 6, v1A x⟫) (-⟪F.N 6, v2A x⟫))
     (hU : G13Uni5 x) : IsRupert (univ.image x) := by
@@ -402,7 +402,7 @@ theorem g13_viewA_rupert_5rim {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC
 
 /-- **Target 4.** Dispatch on the lex sign of `N6` (`N6 = 0` along all three levels is impossible,
 `N6_not_Z`): positive gives the 4-rim with `NoAlt` (+ tie Prop), negative the 5-rim with `G13Uni5`. -/
-theorem g13_viewA_rupert_all {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
+private theorem g13_viewA_rupert_all {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
     (hc : 1 < Yf x 4 2) (hF2 : G13F2 x)
     (hA : LPA x (F.N 6) → G13NoAltLex x) (hB : LPA x (-F.N 6) → G13Uni5 x) :
     IsRupert (univ.image x) := by

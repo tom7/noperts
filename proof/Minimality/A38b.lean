@@ -29,7 +29,7 @@ theorem inner_EE (x : Fin 7 → ℝ³) : ⟪x 2 - x 0, x 2 - x 0⟫ = A025 x + B
     b2_inner_obl]
   unfold A025 B025; ring
 
-theorem b2_formula (F : S0xFac 9 s0x_S24 x) :
+private theorem b2_formula (F : S0xFac 9 s0x_S24 x) :
     ⟪x 5 - x 0, x 2 - x 0⟫ =
       -(Yf x 5 0 - 1) * B025 x + Yf x 5 1 * A025 x + Yf x 5 2 * delta012 x := by
   rw [hN5 F, show x 2 - x 0 = (-1 : ℝ) • (x 0 - x 1) + (1 : ℝ) • (x 2 - x 1) + (0 : ℝ) • (x 6 - x 1) by module,
@@ -132,7 +132,7 @@ theorem cl3d_inc' (F : S0xFac 9 s0x_S24 x) (b d : ℝ³) (hb : WSig F b) (hd2 : 
     · exact h26
     · exact h63
 
-theorem exists_h (α β w : ℝ) (hα : 0 < α) (hw : 0 < w) (h : 0 < α + w * β) :
+private theorem exists_h (α β w : ℝ) (hα : 0 < α) (hw : 0 < w) (h : 0 < α + w * β) :
     ∃ h : ℝ, 0 < h ∧ 0 < β + h * α ∧ h * w < 1 := by
   have hm : max 0 (-β / α) < 1 / w := by
     refine max_lt (by positivity) ?_
@@ -265,7 +265,7 @@ theorem b2_lt_EE_a38b {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain
 
 /-! ## B. the decisive `04` view -/
 
-theorem mu_eq_rho (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) : mu012 x = rho17 x := by
+private theorem mu_eq_rho (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) : mu012 x = rho17 x := by
   obtain ⟨hA, hB, hM, -⟩ := v012_pos_of_ob1 F hO
   rw [mu012_eq]
   unfold rho17 T17 Z17 A025 B025

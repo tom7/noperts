@@ -65,13 +65,13 @@ def clauseStrC : List LitW := clauseNotP ++ [(true, base (fv 2 3 6)), (true, bas
 def clausesOne : List (List LitW) := [clauseStrE, clauseStrC, clauseOB1]
 
 /-- A nonzero atom makes one of its two sign literals true. -/
-theorem holds_pm (g : H24.SAT.Geo) (v : V) (h : g.atom v ≠ 0) (hv : H24.SAT.rho g v = decide (0 < g.atom v)) :
+private theorem holds_pm (g : H24.SAT.Geo) (v : V) (h : g.atom v ≠ 0) (hv : H24.SAT.rho g v = decide (0 < g.atom v)) :
     evalL (H24.SAT.rho g) (true, v) = true ∨ evalL (H24.SAT.rho g) (true, V.ng v) = true := by
   rcases lt_or_gt_of_ne h with h | h
   · right; simp [evalL, H24.SAT.rho, h]
   · left; simp [evalL, hv, h]
 
-theorem atom_KD1 (F : S0xFac 9 s0x_S24 x) :
+private theorem atom_KD1 (F : S0xFac 9 s0x_S24 x) :
     (geoF F).atom (V.kv 3 3 16) = det3 (x 0 - x 4) (x 3 - x 5) (F.N 3) := by
   have e0 : (geoF F).x 0 = x 0 := geoF_x F 0
   have e3 : (geoF F).x 3 = x 3 := geoF_x F 3
@@ -80,7 +80,7 @@ theorem atom_KD1 (F : S0xFac 9 s0x_S24 x) :
   have n3 : (geoF F).N 3 = F.N 3 := geoF_N F 3
   simp [H24.SAT.Geo.atom, H24.SAT.Geo.dv, H24.SAT.EA, H24.SAT.EB, H24.SAT.edges, e0, e3, e4, e5, n3]
 
-theorem atom_KD2 (F : S0xFac 9 s0x_S24 x) :
+private theorem atom_KD2 (F : S0xFac 9 s0x_S24 x) :
     (geoF F).atom (V.kv 3 4 15) = det3 (x 0 - x 5) (x 3 - x 4) (F.N 3) := by
   have e0 : (geoF F).x 0 = x 0 := geoF_x F 0
   have e3 : (geoF F).x 3 = x 3 := geoF_x F 3
@@ -89,14 +89,14 @@ theorem atom_KD2 (F : S0xFac 9 s0x_S24 x) :
   have n3 : (geoF F).N 3 = F.N 3 := geoF_N F 3
   simp [H24.SAT.Geo.atom, H24.SAT.Geo.dv, H24.SAT.EA, H24.SAT.EB, H24.SAT.edges, e0, e3, e4, e5, n3]
 
-theorem atom_fv423 (F : S0xFac 9 s0x_S24 x) :
+private theorem atom_fv423 (F : S0xFac 9 s0x_S24 x) :
     (geoF F).atom (V.fv 4 2 3) = ⟪F.N 4, x 2 - x 3⟫ := by
   have ep : (geoF F).x 2 = x 2 := geoF_x F 2
   have eq : (geoF F).x 3 = x 3 := geoF_x F 3
   have n : (geoF F).N 4 = F.N 4 := geoF_N F 4
   simp [H24.SAT.Geo.atom, ep, eq, n]
 
-theorem atom_fv236 (F : S0xFac 9 s0x_S24 x) :
+private theorem atom_fv236 (F : S0xFac 9 s0x_S24 x) :
     (geoF F).atom (V.fv 2 3 6) = ⟪F.N 2, x 3 - x 6⟫ := by
   have ep : (geoF F).x 3 = x 3 := geoF_x F 3
   have eq : (geoF F).x 6 = x 6 := geoF_x F 6
@@ -104,7 +104,7 @@ theorem atom_fv236 (F : S0xFac 9 s0x_S24 x) :
   simp [H24.SAT.Geo.atom, ep, eq, n]
 
 /-- `clauseNotP` holds when `D` is not a parallelogram. -/
-theorem clauseNotP_true (F : S0xFac 9 s0x_S24 x) (hP : ¬ ParD x F) : HoldsW (rhoW (geoF F)) clauseNotP := by
+private theorem clauseNotP_true (F : S0xFac 9 s0x_S24 x) (hP : ¬ ParD x F) : HoldsW (rhoW (geoF F)) clauseNotP := by
   have : (geoF F).atom (V.kv 3 3 16) ≠ 0 ∨ (geoF F).atom (V.kv 3 4 15) ≠ 0 := by
     rw [atom_KD1, atom_KD2]; by_contra hc; push Not at hc; exact hP hc
   rcases this with h | h
@@ -130,7 +130,7 @@ theorem unitsOne_true (F : S0xFac 9 s0x_S24 x) (h0 : 0 ≤ det3 (x 2 - x 1) (x 3
   simp [evalL, H24.SAT.rho, H24.SAT.Geo.atom, e1, e2, e3, e4, h0']
 
 /-- `clauseNotP` with two more literals of an atom `v`. -/
-theorem holds_str (F : S0xFac 9 s0x_S24 x) (v : V)
+private theorem holds_str (F : S0xFac 9 s0x_S24 x) (v : V)
     (hv : H24.SAT.rho (geoF F) v = decide (0 < (geoF F).atom v))
     (h : ParD x F → (geoF F).atom v ≠ 0) :
     HoldsW (rhoW (geoF F)) (clauseNotP ++ [(true, W.base v), (true, W.base (V.ng v))]) := by

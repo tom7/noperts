@@ -67,7 +67,7 @@ theorem RimCertPts.toAt {n k : ℕ} {x : Fin n → ℝ³} {u : ℝ³} {y : ZMod 
   · rw [e, e]; exact h.left _ (mem_image_of_mem x (mem_univ m)) i
   · simp only [e]; exact h.robust
 
-theorem det3_comb_seg (e₀ e₁ u a b : ℝ³) (s δ : ℝ) :
+private theorem det3_comb_seg (e₀ e₁ u a b : ℝ³) (s δ : ℝ) :
     det3 e₀ (a + s • (b - a) + δ • u - e₁) u =
       (1 - s) * det3 e₀ (a - e₁) u + s * det3 e₀ (b - e₁) u := by
   simp only [det3_expand, PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]; ring

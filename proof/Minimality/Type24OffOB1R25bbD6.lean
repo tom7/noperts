@@ -31,7 +31,7 @@ variable {x : Fin 7 → ℝ³}
 /-- `a` and `b` have the same sign (hence `a = 0 ↔ b = 0`). -/
 def SameSign (a b : ℝ) : Prop := (0 < a ↔ 0 < b) ∧ (a < 0 ↔ b < 0)
 
-theorem sameSign_of_pos {a b c : ℝ} (hc : 0 < c) (h : a = c * b) : SameSign a b := by
+private theorem sameSign_of_pos {a b c : ℝ} (hc : 0 < c) (h : a = c * b) : SameSign a b := by
   subst h
   exact ⟨mul_pos_iff_of_pos_left hc, by
     constructor

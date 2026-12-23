@@ -276,7 +276,7 @@ theorem far_k_a_h_K_gt_h_al {a b h c e k : ℝ}
   nlinarith only [hmul]
 
 /-- **`A179.txt` §1 (iii-a)**: on `FarFails` with `k < 1`, `H < K` (i.e. `k * b + h * e < k * a - h * c`). -/
-theorem far_H_lt_K {a b h c e k : ℝ}
+private theorem far_H_lt_K {a b h c e k : ℝ}
     (hb : 0 < b) (hh : 0 < h) (hc : 0 < c) (he : 0 < e) (hk : 0 < k) (hk1 : k < 1)
     (hck : k ≤ c) (hha : h < a)
     (hal : 0 < h * c + a * (1 - k))
@@ -330,7 +330,7 @@ theorem far_H_lt_K {a b h c e k : ℝ}
   exact lt_of_mul_lt_mul_left hfinal h1R.le
 
 /-- **`A179.txt` §1 (iii-b)**: on `FarFails` with `k < 1` and `e * K < (g + e) * h`, `c < a`. -/
-theorem far_c_lt_a {a b h c e k : ℝ}
+private theorem far_c_lt_a {a b h c e k : ℝ}
     (hb : 0 < b) (hh : 0 < h) (hc : 0 < c) (he : 0 < e) (hk : 0 < k) (hk1 : k < 1)
     (hck : k ≤ c) (hha : h < a)
     (hq : a * (1 - k) - c * (1 - h) < 0)

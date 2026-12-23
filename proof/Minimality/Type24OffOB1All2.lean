@@ -49,7 +49,7 @@ def Q45ResWAll2 (F : S0xFac 9 s0x_S24 x) : Prop :=
 
 /-- [PROVED] On the hole, with the frame signs, every `Q45ResWAll` point lies in `Q45ResWAll2` (the inclusion
 chains `R38 → R43 → R46 → R48 → R50` and `R42 → R44 → R45 → R47 → R49`). -/
-theorem q45ResWAll2_of_all {F : S0xFac 9 s0x_S24 x} (hO : ¬ H24K.SAT.OB1 x) (h4 : 1 ≤ oblX0 x 4)
+private theorem q45ResWAll2_of_all {F : S0xFac 9 s0x_S24 x} (hO : ¬ H24K.SAT.OB1 x) (h4 : 1 ≤ oblX0 x 4)
     (b1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0)
     (b2 : 0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3)
     (b3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
@@ -65,7 +65,7 @@ theorem q45ResWAll2_of_all {F : S0xFac 9 s0x_S24 x} (hO : ¬ H24K.SAT.OB1 x) (h4
   exact ⟨hR2Z, hR33, hR34, hR24, hR50, hR49⟩
 
 /-- [PROVED] Under the frame signs, `¬ OB1 x` and `HoleFull x F`, every `Q45ResWR2U` point lies in `Q45ResWAll2`. -/
-theorem q45ResWAll2_of_R2U {F : S0xFac 9 s0x_S24 x} (hO : ¬ H24K.SAT.OB1 x)
+private theorem q45ResWAll2_of_R2U {F : S0xFac 9 s0x_S24 x} (hO : ¬ H24K.SAT.OB1 x)
     (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
     (b1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0)
     (b2 : 0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3)
@@ -92,7 +92,7 @@ theorem comb_noWall_sym (hw : NoWall45 x) : NoWall45 (x ∘ Sym.pi24) := by
 
 /-- **The `K0` tie is on the double wall**: on `kJ = 0 ∩ S3` in the corner, `K0Q0Res` (or any residue giving
 `a₄ = 1` on the tie) gives `a₄ = a₅ = 1` (`k0_a45_of_s3`). -/
-theorem comb_k0_wall {F : S0xFac 9 s0x_S24 x} (h4 : 1 ≤ oblX0 x 4)
+private theorem comb_k0_wall {F : S0xFac 9 s0x_S24 x} (h4 : 1 ≤ oblX0 x 4)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hS3 : F.f 3 (x 2) = F.f 3 (x 6))
     (hA : oblX0 x 4 = 1) : oblX0 x 4 = 1 ∧ oblX0 x 5 = 1 :=
   ⟨hA, (k0_a45_of_s3 F hkJ hS3 h4) ▸ hA⟩
@@ -108,7 +108,7 @@ theorem comb_k0_tie_empty {F : S0xFac 9 s0x_S24 x} (h4 : 1 ≤ oblX0 x 4) (hw : 
 
 /-- [PROVED] **The whole `K0` stratum `kJ = 0 ∩ S3` is empty in the conjunction**: `K0S3Res` (`R19`) gives the tie
 `⟪x 0 - x 1, x 2 - x 6⟫ = 0`, then `comb_k0_tie_empty`. -/
-theorem comb_k0S3_empty {F : S0xFac 9 s0x_S24 x} (h4 : 1 ≤ oblX0 x 4) (hw : NoWall45 x) (h19 : Q45ResWR19 F)
+private theorem comb_k0S3_empty {F : S0xFac 9 s0x_S24 x} (h4 : 1 ≤ oblX0 x 4) (hw : NoWall45 x) (h19 : Q45ResWR19 F)
     (hQ : K0Q0Res F) : NoK0S3 F := by
   rintro ⟨hkJ, hS3⟩
   obtain ⟨-, s, t, -, -, -, -, hK⟩ := h19
@@ -132,7 +132,7 @@ def J64JL3 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
          0 ≤ ⟪x 2 - x 6, x 0 - x 2⟫ ∧ ¬ J64T42Let F))
 
 /-- [PROVED] Off the double wall `J64JL` is `J64JL3`. -/
-theorem comb_j64JL3_of {y : Fin 7 → ℝ³} {G : S0xFac 9 s0x_S24 y} (hw : NoWall45 y) (h : J64JL G) : J64JL3 G := by
+private theorem comb_j64JL3_of {y : Fin 7 → ℝ³} {G : S0xFac 9 s0x_S24 y} (hw : NoWall45 y) (h : J64JL G) : J64JL3 G := by
   intro h1 h2 h3 h4 h5 b1 b2
   rcases h h1 h2 h3 h4 h5 b1 b2 with ⟨a4, a5, -⟩ | h'
   · exact (hw a4 a5).elim
@@ -163,7 +163,7 @@ def Q45ResWAll3 (F : S0xFac 9 s0x_S24 x) : Prop :=
     (Q45ResWR9 F ∧ K0S3TieRes F ∧ K0V61Res F ∧ K0E12GRes F)
 
 /-- [PROVED] **Collapse**: in the corner `a₄ ≥ 1`, `Q45ResWAll2 ⊆ Q45ResWAll3`. -/
-theorem q45ResWAll3_of_all2 {F : S0xFac 9 s0x_S24 x} (h4 : 1 ≤ oblX0 x 4) (h : Q45ResWAll2 F) :
+private theorem q45ResWAll3_of_all2 {F : S0xFac 9 s0x_S24 x} (h4 : 1 ≤ oblX0 x 4) (h : Q45ResWAll2 F) :
     Q45ResWAll3 F := by
   obtain ⟨hR2Z, hR33, hR34, hR24, hR50, hR49⟩ := h
   have hw : NoWall45 x := hR2Z.2

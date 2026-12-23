@@ -52,7 +52,7 @@ noncomputable def Om (κ s : ℝ) : ℝ³ := pt (κ * s ^ 2) (-(s ^ 2)) 1
 /-- The translation: screen velocity of `a` is `(s L / 2, -s⁴)`. -/
 noncomputable def Tau (L s : ℝ) : ℝ³ := pt (s * L / 2) 0 (-(s ^ 4))
 
-theorem U_ne (s : ℝ) : U s ≠ 0 := by
+private theorem U_ne (s : ℝ) : U s ≠ 0 := by
   intro h
   have := congrArg (fun v : ℝ³ => v 1) h
   simp [U] at this
@@ -65,7 +65,7 @@ macro_rules
 /-! ### Rows (TiltCert shape: `y₀`, `y₁` and the point) -/
 
 /-- Row of `a`: `y₀ = a'`, `y₁ = b` (quadrant cone). -/
-theorem row_a (L h κ : ℝ) (hL : 0 < L) (hh : 0 < h) :
+private theorem row_a (L h κ : ℝ) (hL : 0 < L) (hh : 0 < h) :
     ∀ᶠ s in 𝓝[>] (0:ℝ), 0 < det3 (pt L 0 0 - pt 0 0 0) (pt 0 0 (-h) - pt 0 0 0) (U s) ∧
       0 < det3 (pt L 0 0 - pt 0 0 0) (cross (Om κ s) (pt 0 0 0) + Tau L s) (U s) ∧
       0 < det3 (pt 0 0 0 - pt 0 0 (-h)) (cross (Om κ s) (pt 0 0 0) + Tau L s) (U s) :=
@@ -76,7 +76,7 @@ theorem row_a (L h κ : ℝ) (hL : 0 < L) (hh : 0 < h) :
     (fun s => by slide_simp; ring))
 
 /-- Row of `b`: `y₀ = a`, `y₁ = b'`. -/
-theorem row_b (L h κ : ℝ) (hL : 0 < L) (hh : 0 < h) :
+private theorem row_b (L h κ : ℝ) (hL : 0 < L) (hh : 0 < h) :
     ∀ᶠ s in 𝓝[>] (0:ℝ), 0 < det3 (pt L 0 (-h) - pt L 0 0) (pt 0 0 0 - pt L 0 0) (U s) ∧
       0 < det3 (pt L 0 (-h) - pt L 0 0) (cross (Om κ s) (pt L 0 0) + Tau L s) (U s) ∧
       0 < det3 (pt L 0 0 - pt 0 0 0) (cross (Om κ s) (pt L 0 0) + Tau L s) (U s) :=
@@ -87,7 +87,7 @@ theorem row_b (L h κ : ℝ) (hL : 0 < L) (hh : 0 < h) :
   (ev_pos_pow 4 L (fun _ => 0) (by fun_prop) hL (fun s => by slide_simp; ring))
 
 /-- Row of `a'`: `y₀ = q` (a deep point of `H`), `y₁ = a`. -/
-theorem row_a' (L h κ : ℝ) (q : ℝ³) (hL : 0 < L) (hh : 0 < h) (hqX : 0 < q 0) (hqY : 0 < q 1)
+private theorem row_a' (L h κ : ℝ) (q : ℝ³) (hL : 0 < L) (hh : 0 < h) (hqX : 0 < q 0) (hqY : 0 < q 1)
     (hqZ : q 2 = -h) :
     ∀ᶠ s in 𝓝[>] (0:ℝ), 0 < det3 (pt 0 0 0 - pt 0 0 (-h)) (q - pt 0 0 (-h)) (U s) ∧
       0 < det3 (pt 0 0 0 - pt 0 0 (-h)) (cross (Om κ s) (pt 0 0 (-h)) + Tau L s) (U s) ∧
@@ -100,7 +100,7 @@ theorem row_a' (L h κ : ℝ) (q : ℝ³) (hL : 0 < L) (hh : 0 < h) (hqX : 0 < q
     (by positivity) (fun s => by slide_simp; simp only [hqZ]; ring))
 
 /-- Row of `b'`: `y₀ = a'`, `y₁ = q` (a deep point of `H`). -/
-theorem row_b' (L h κ : ℝ) (q : ℝ³) (hL : 0 < L) (hh : 0 < h) (hκ : 0 < κ) (hqY : 0 < q 1)
+private theorem row_b' (L h κ : ℝ) (q : ℝ³) (hL : 0 < L) (hh : 0 < h) (hκ : 0 < κ) (hqY : 0 < q 1)
     (hqZ : q 2 = -h) :
     ∀ᶠ s in 𝓝[>] (0:ℝ), 0 < det3 (q - pt L 0 (-h)) (pt 0 0 (-h) - pt L 0 (-h)) (U s) ∧
       0 < det3 (q - pt L 0 (-h)) (cross (Om κ s) (pt L 0 (-h)) + Tau L s) (U s) ∧
@@ -114,7 +114,7 @@ theorem row_b' (L h κ : ℝ) (q : ℝ³) (hL : 0 < L) (hh : 0 < h) (hκ : 0 < �
     (fun s => by slide_simp; ring))
 
 /-- Row of a deep point of `H` (`z = -h`): `y₀ = b`, `y₁ = a'`; uses `y < κ x`. -/
-theorem row_H (L h κ : ℝ) (p : ℝ³) (hh : 0 < h) (hX : 0 < p 0) (hY : 0 < p 1)
+private theorem row_H (L h κ : ℝ) (p : ℝ³) (hh : 0 < h) (hX : 0 < p 0) (hY : 0 < p 1)
     (hZ : p 2 = -h) (hK : p 1 < κ * p 0) :
     ∀ᶠ s in 𝓝[>] (0:ℝ), 0 < det3 (pt 0 0 (-h) - p) (pt L 0 0 - p) (U s) ∧
       0 < det3 (pt 0 0 (-h) - p) (cross (Om κ s) p + Tau L s) (U s) ∧
@@ -133,7 +133,7 @@ theorem row_H (L h κ : ℝ) (p : ℝ³) (hh : 0 < h) (hX : 0 < p 0) (hY : 0 < p
     (fun s => by slide_simp; simp only [hZ]; ring))
 
 /-- Row of a deep point strictly between the walls (`-h < z < 0`): `y₀ = a`, `y₁ = a'`. -/
-theorem row_mid (L h κ : ℝ) (p : ℝ³) (hh : 0 < h) (hX : 0 < p 0) (hY : 0 < p 1)
+private theorem row_mid (L h κ : ℝ) (p : ℝ³) (hh : 0 < h) (hX : 0 < p 0) (hY : 0 < p 1)
     (hZ0 : p 2 < 0) (hZh : -h < p 2) :
     ∀ᶠ s in 𝓝[>] (0:ℝ), 0 < det3 (pt 0 0 (-h) - p) (pt 0 0 0 - p) (U s) ∧
       0 < det3 (pt 0 0 (-h) - p) (cross (Om κ s) p + Tau L s) (U s) ∧
@@ -155,7 +155,7 @@ theorem row_mid (L h κ : ℝ) (p : ℝ³) (hh : 0 < h) (hX : 0 < p 0) (hY : 0 <
 
 /-- Row of a deep point of `F` beyond `b` (`z = 0`, `x > L`): `y₀ = b`, `y₁ = a'`;
 uses `κ (x - L) < y`. -/
-theorem row_Fbeyond (L h κ : ℝ) (p : ℝ³) (hh : 0 < h) (hX : L < p 0) (hY : 0 < p 1)
+private theorem row_Fbeyond (L h κ : ℝ) (p : ℝ³) (hh : 0 < h) (hX : L < p 0) (hY : 0 < p 1)
     (hZ : p 2 = 0) (hK : κ * (p 0 - L) < p 1) :
     ∀ᶠ s in 𝓝[>] (0:ℝ), 0 < det3 (pt 0 0 (-h) - p) (pt L 0 0 - p) (U s) ∧
       0 < det3 (pt 0 0 (-h) - p) (cross (Om κ s) p + Tau L s) (U s) ∧
@@ -173,7 +173,7 @@ theorem row_Fbeyond (L h κ : ℝ) (p : ℝ³) (hh : 0 < h) (hX : L < p 0) (hY :
 
 /-- Row of a deep point of `F` over the edge (`z = 0`, `0 < x ≤ L`): inside the projected
 triangle `(a, b, a')`. -/
-theorem row_Fover (L h : ℝ) (p : ℝ³) (hL : 0 < L) (hh : 0 < h) (hX0 : 0 < p 0) (hXL : p 0 ≤ L)
+private theorem row_Fover (L h : ℝ) (p : ℝ³) (hL : 0 < L) (hh : 0 < h) (hX0 : 0 < p 0) (hXL : p 0 ≤ L)
     (hY : 0 < p 1) (hZ : p 2 = 0) :
     ∀ᶠ s in 𝓝[>] (0:ℝ), 0 < det3 (pt L 0 0 - pt 0 0 0) (pt 0 0 (-h) - pt 0 0 0) (U s) ∧
       0 < det3 (pt L 0 0 - pt 0 0 0) (p - pt 0 0 0) (U s) ∧
@@ -294,7 +294,7 @@ of `Q`.  With `X i = ⟪x i - x a, e⟫`, `Y i = ⟪x i - x a, nQ⟫`, `G i = �
 `F ∋ a, b` and `H ∋ a', b'`, both orthogonal to `g`, support); (Sl₊) deep points have `X > 0`;
 (R) a deep point lies on `H`; (K₊) some `κ` with `Y < κ X` on the deep points of `H` and
 `κ (X - ⟪e, e⟫) < Y` on the deep points of `F` beyond `b`. -/
-theorem slide_tab {n : ℕ} (x : Fin n → ℝ³) (a b a' b' : Fin n) (e g nQ : ℝ³)
+private theorem slide_tab {n : ℕ} (x : Fin n → ℝ³) (a b a' b' : Fin n) (e g nQ : ℝ³)
     (X Y G : Fin n → ℝ)
     (hX : ∀ i, ⟪x i - x a, e⟫ = X i) (hY : ∀ i, ⟪x i - x a, nQ⟫ = Y i)
     (hG : ∀ i, ⟪x i - x a, g⟫ = G i)
@@ -414,7 +414,7 @@ theorem slide_euclid {n : ℕ} (x : Fin n → ℝ³) (a b a' b' : Fin n) (e g nQ
 edge, `ℓ` the edge length squared in the units of `X`) and the depth `Y > 0`; the deep point of `H`
 is `3` at wall `B` and `0` at wall `H`, and conversely on `F`.  Then (K₊) holds at one of the two
 walls.  If it failed at both, `Y₃ (X₀ - ℓ) ≥ Y₀ X₃ > Y₀ (X₃ - ℓ) ≥ Y₃ X₀ > Y₃ (X₀ - ℓ)`. -/
-theorem kdich {ℓ X0 X3 Y0 Y3 : ℝ} (hℓ : 0 < ℓ) (hX0 : 0 < X0) (hX3 : 0 < X3) (hY0 : 0 < Y0)
+private theorem kdich {ℓ X0 X3 Y0 Y3 : ℝ} (hℓ : 0 < ℓ) (hX0 : 0 < X0) (hX3 : 0 < X3) (hY0 : 0 < Y0)
     (hY3 : 0 < Y3) :
     (∃ κ : ℝ, Y3 < κ * X3 ∧ (ℓ < X0 → κ * (X0 - ℓ) < Y0)) ∨
       (∃ κ : ℝ, Y0 < κ * X0 ∧ (ℓ < X3 → κ * (X3 - ℓ) < Y3)) := by
@@ -445,7 +445,7 @@ theorem kdich {ℓ X0 X3 Y0 Y3 : ℝ} (hℓ : 0 < ℓ) (hX0 : 0 < X0) (hX3 : 0 <
 `slide_tab` with the coordinate tables `X Y G`; each wall (`G = 0`, `G = ⟪g, g⟫`) has exactly one
 deep point (`p`, `q`).  Then Rupert: `kdich` gives (K₊) at one of the two walls, and the other wall
 is the first after the swap `g ↦ -g`, `G ↦ ⟪g, g⟫ - G`, with the corners `a' b' a b`. -/
-theorem slide_walls_pos {n : ℕ} (x : Fin n → ℝ³) (a b a' b' p q : Fin n) (e g nQ : ℝ³)
+private theorem slide_walls_pos {n : ℕ} (x : Fin n → ℝ³) (a b a' b' p q : Fin n) (e g nQ : ℝ³)
     (X Y G : Fin n → ℝ)
     (hX : ∀ i, ⟪x i - x a, e⟫ = X i) (hY : ∀ i, ⟪x i - x a, nQ⟫ = Y i)
     (hG : ∀ i, ⟪x i - x a, g⟫ = G i)

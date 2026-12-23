@@ -48,7 +48,7 @@ theorem r25bbl_ev_ne (a b u0 e : ℝ³) (h : ⟪a, u0⟫ ≠ ⟪b, u0⟫) :
 
 /-- `StrictUnimodal` of a 5-cycle `z0 .. z4` with valley `z2 < z3 < z4`, `z3 < z1`, `z3 < z0`
 and no double peak among `z0 z1 z4`. -/
-theorem r25bbl_su5 (z : ZMod 5 → ℝ) (h23 : z 2 < z 3) (h34 : z 3 < z 4) (h31 : z 3 < z 1)
+private theorem r25bbl_su5 (z : ZMod 5 → ℝ) (h23 : z 2 < z 3) (h34 : z 3 < z 4) (h31 : z 3 < z 1)
     (n01 : z 0 ≠ z 1) (n04 : z 0 ≠ z 4)
     (hno : ¬ (z 0 < z 1 ∧ z 0 < z 4)) : StrictUnimodal z := by
   have c1 : (0 : ZMod 5) - 1 = 4 := by decide
@@ -98,7 +98,7 @@ theorem r25bbl_su5 (z : ZMod 5 → ℝ) (h23 : z 2 < z 3) (h34 : z 3 < z 4) (h31
 
 set_option maxHeartbeats 800000 in
 /-- Data of R25bb with `Q > 0` used by the B5 anchor. -/
-theorem r25bbl_B5_data (F : S0xFac 9 s0x_S24 x)
+private theorem r25bbl_B5_data (F : S0xFac 9 s0x_S24 x)
     (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0) (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0)
     (hra : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hb : ⟪x 2, x 5 - x 0⟫ = ⟪x 5, x 5 - x 0⟫)
     (he : ⟪x 2 - x 5, x 4 - x 0⟫ = 0) (hr5 : ⟪x 0 - x 5, x 3 - x 5⟫ = 0)
@@ -241,7 +241,7 @@ def tpB5 : ZMod 5 → Fin 9 := ![5, 6, 6, 7, 5]
 def spB5 : ZMod 5 → Fin 9 := ![1, 0, 2, 3, 4]
 
 set_option synthInstance.maxSize 1024 in
-theorem cert_B5 : Minimality.T24.Mer.RimCert 0 rimB5 0 tnB5 tpB5 spB5 := by decide
+private theorem cert_B5 : Minimality.T24.Mer.RimCert 0 rimB5 0 tnB5 tpB5 spB5 := by decide
 
 /-- B5 letters at a view `u` (T = 012, rim 1 2 5 3 6, chord 1-2). -/
 def R25bbLetAt_B5 (F : S0xFac 9 s0x_S24 x) (u : ℝ³) : Prop :=
@@ -504,13 +504,13 @@ noncomputable def r25bbl_w7 (F : S0xFac 9 s0x_S24 x) : ℝ³ :=
 /-- The B7 view `u7 + eps (x3 - x6)`. -/
 noncomputable def r25bbl_uB7 (F : S0xFac 9 s0x_S24 x) (eps : ℝ) : ℝ³ := r25bbl_w7 F + eps • (x 3 - x 6)
 
-theorem r25bbl_w7_inner (F : S0xFac 9 s0x_S24 x) (y : ℝ³) :
+private theorem r25bbl_w7_inner (F : S0xFac 9 s0x_S24 x) (y : ℝ³) :
     ⟪y, r25bbl_w7 F⟫ = (-F.f 7 (x 4)) * ⟪y, x 2 - x 0⟫ - (-F.f 7 (x 0)) * ⟪y, x 6 - x 4⟫ := by
   simp only [r25bbl_w7, inner_sub_right, real_inner_smul_right]
 
 set_option maxHeartbeats 3200000 in
 /-- Derived signs at the B7 anchor (`Q < 0`). -/
-theorem r25bbl_B7_data (F : S0xFac 9 s0x_S24 x)
+private theorem r25bbl_B7_data (F : S0xFac 9 s0x_S24 x)
     (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0) (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0)
     (hra : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hb : ⟪x 2, x 5 - x 0⟫ = ⟪x 5, x 5 - x 0⟫)
     (he : ⟪x 2 - x 5, x 4 - x 0⟫ = 0) (hr5 : ⟪x 0 - x 5, x 3 - x 5⟫ = 0)
@@ -686,7 +686,7 @@ def tpB7 : ZMod 4 → Fin 9 := ![2, 2, 8, 3]
 def spB7 : ZMod 4 → Fin 9 := ![1, 0, 1, 8]
 
 set_option synthInstance.maxSize 1024 in
-theorem cert_B7 : Minimality.T24.Mer.RimCert 7 rimB7 1 tnB7 tpB7 spB7 := by decide
+private theorem cert_B7 : Minimality.T24.Mer.RimCert 7 rimB7 1 tnB7 tpB7 spB7 := by decide
 
 /-- B7 letters at a view `u` (T = 236, rim 0 2 6 4, chord 2-6). -/
 def R25bbLetAt_B7 (F : S0xFac 9 s0x_S24 x) (u : ℝ³) : Prop :=

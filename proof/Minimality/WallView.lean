@@ -68,13 +68,13 @@ structure WallShape {k : ℕ} (l : ZMod k → ℝ) (s r r' : ℕ) : Prop where
   ceil : ∀ t : ℕ, r ≤ t → t < r' → l t = l (t + 1)
   fall : ∀ t : ℕ, r' ≤ t → t < k → l (t + 1) < l t
 
-theorem cast_ne_of_lt {k : ℕ} {a b : ℕ} (ha : a < k) (hb : b < k) (h : a ≠ b) :
+private theorem cast_ne_of_lt {k : ℕ} {a b : ℕ} (ha : a < k) (hb : b < k) (h : a ≠ b) :
     (a : ZMod k) ≠ (b : ZMod k) := by
   intro e
   rw [ZMod.natCast_eq_natCast_iff', Nat.mod_eq_of_lt ha, Nat.mod_eq_of_lt hb] at e
   exact h e
 
-theorem natCast_sub_one_zmod {k : ℕ} {t : ℕ} (ht : 1 ≤ t) :
+private theorem natCast_sub_one_zmod {k : ℕ} {t : ℕ} (ht : 1 ≤ t) :
     ((t - 1 : ℕ) : ZMod k) = (t : ZMod k) - 1 := by
   rw [Nat.cast_sub ht, Nat.cast_one]
 
@@ -83,7 +83,7 @@ Let `z` have distinct entries and respect the order "by `l`, then by `f`".  If `
 local maximum (weak) at an interior corner of the floor run and no local minimum (weak) at an
 interior corner of the ceiling run, then `z` is cyclically unimodal.  Pairs tied in both `l` and
 `f` are left free. -/
-theorem isCyclicUnimodal_of_wallShape {k : ℕ} [NeZero k] {l f z : ZMod k → ℝ} {s r r' : ℕ}
+private theorem isCyclicUnimodal_of_wallShape {k : ℕ} [NeZero k] {l f z : ZMod k → ℝ} {s r r' : ℕ}
     (hS : WallShape l s r r')
     (hF2 : ∀ t : ℕ, 0 < t → t < s →
       ¬ (f ((t : ZMod k) - 1) ≤ f t ∧ f ((t : ZMod k) + 1) ≤ f t))
@@ -191,11 +191,11 @@ theorem isCyclicUnimodal_of_wallShape {k : ℕ} [NeZero k] {l f z : ZMod k → �
 
 /-! ### Part B: a tilt direction -/
 
-theorem inner_perp (d q : ℝ²) : ⟪!₂[-(d 1), d 0], q⟫ = cross2 d q := by
+private theorem inner_perp (d q : ℝ²) : ⟪!₂[-(d 1), d 0], q⟫ = cross2 d q := by
   simp only [PiLp.inner_apply, Fin.sum_univ_two, RCLike.inner_apply, conj_trivial, cross2]
   simp; ring
 
-theorem wall_F23 {k : ℕ} [NeZero k] {p : ZMod k → ℝ²} (hp : IsCcwPolygon p) {ν : ℝ²} (hν : ν ≠ 0)
+private theorem wall_F23 {k : ℕ} [NeZero k] {p : ZMod k → ℝ²} (hp : IsCcwPolygon p) {ν : ℝ²} (hν : ν ≠ 0)
     {s r r' : ℕ} (hsr : s < r) (hrr : r ≤ r') (hrk : r' < k)
     (hS : ∀ u b : ℕ, u ≤ s → r ≤ b → b ≤ r' → ⟪ν, p u⟫ < ⟪ν, p b⟫) :
     (∀ t : ℕ, 0 < t → t < s →
@@ -227,13 +227,13 @@ theorem wall_F23 {k : ℕ} [NeZero k] {p : ZMod k → ℝ²} (hp : IsCcwPolygon 
     rw [inner_neg_left, inner_neg_left] at this
     linarith
 
-theorem ccw3 {k : ℕ} [NeZero k] {p : ZMod k → ℝ²} (hp : IsCcwPolygon p) {a b c : ℕ} (hab : a < b)
+private theorem ccw3 {k : ℕ} [NeZero k] {p : ZMod k → ℝ²} (hp : IsCcwPolygon p) {a b c : ℕ} (hab : a < b)
     (hbc : b < c) (hck : c < k) :
     0 < cross2 (p b - p a) (p c - p a) := by
   have := hp.cross2_pos_of_cycBetween (cycBetween_of_lt (0 : ZMod k) hab hbc hck)
   simpa only [zero_add] using this
 
-theorem exists_wallTilt {k : ℕ} [NeZero k] {p : ZMod k → ℝ²} (hp : IsCcwPolygon p) {s r r' : ℕ}
+private theorem exists_wallTilt {k : ℕ} [NeZero k] {p : ZMod k → ℝ²} (hp : IsCcwPolygon p) {s r r' : ℕ}
     (hsr : s < r) (hrr : r ≤ r') (hrk : r' < k) :
     ∃ ν : ℝ²,
       (∀ t : ℕ, 0 < t → t < s →
@@ -309,7 +309,7 @@ at the view `R`. -/
 noncomputable def wDir (R : Matrix (Fin 3) (Fin 3) ℝ) (ν : ℝ²) : ℝ³ :=
   !₂[ν 0 * R 0 0 + ν 1 * R 1 0, ν 0 * R 0 1 + ν 1 * R 1 1, ν 0 * R 0 2 + ν 1 * R 1 2]
 
-theorem inner_wDir (R : Matrix (Fin 3) (Fin 3) ℝ) (ν : ℝ²) (x : ℝ³) :
+private theorem inner_wDir (R : Matrix (Fin 3) (Fin 3) ℝ) (ν : ℝ²) (x : ℝ³) :
     ⟪x, wDir R ν⟫ = ⟪ν, proj_xy (R.toEuclideanLin x)⟫ := by
   simp only [wDir, proj_xy, PiLp.inner_apply, Fin.sum_univ_two, Fin.sum_univ_three,
     RCLike.inner_apply, conj_trivial, Matrix.toLpLin_apply, Matrix.mulVec, dotProduct]

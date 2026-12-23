@@ -31,7 +31,7 @@ theorem ll3 {b d e : ℝ³} {v w : Fin 7} (h0 : ⟪x v, b⟫ = ⟪x w, b⟫) (h1
   Or.inr ⟨by simpa [sub_eq_zero] using h0.symm, Or.inr ⟨by simpa [sub_eq_zero] using h1.symm, by simpa using h2⟩⟩
 
 /-- the long rim `2,5,3,4,6` at a view with up `6,7,8`: pairs `3<5`, `4<3`, `6<2` and a 4-6 comparison -/
-theorem mmL_closer (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
+private theorem mmL_closer (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
     (f6 : FU F b d e 6) (f7 : FU F b d e 7) (f8 : FU F b d e 8)
     (g2 : FD F b d e 2) (g3 : FD F b d e 3) (g4 : FD F b d e 4) (g5 : FD F b d e 5)
     (h35 : LL x b d e 3 5) (h43 : LL x b d e 4 3) (h62 : LL x b d e 6 2)
@@ -67,7 +67,7 @@ theorem mmL_closer (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
     · simp only [c4, c0]; exact h62
 
 /-- the view `(N, -A, D)`: facet signs -/
-theorem p9_view_facets (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem p9_view_facets (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) (hs : s < 1)
     (h5 : ⟪F.N 5, x 5 - x 0⟫ < 0) (h7 : 0 < ⟪F.N 7, x 5 - x 0⟫) (e : ℝ³) :
     FU F (x 5 - x 0) (x 1 - x 0) e 6 ∧ FU F (x 5 - x 0) (x 1 - x 0) e 7 ∧ FU F (x 5 - x 0) (x 1 - x 0) e 8 ∧
@@ -79,7 +79,7 @@ theorem p9_view_facets (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
   · refine lp_tie (by rw [f5_n3 F, neg_zero]) ?_
     rw [F.inner_sub, F.zero 3 0 (by decide)]; linarith [F.neg 3 1 (by decide)]
 
-theorem inner_D_pos (F : S0xFac 9 s0x_S24 x) : 0 < ⟪x 4 - x 6, x 4 - x 6⟫ := by
+private theorem inner_D_pos (F : S0xFac 9 s0x_S24 x) : 0 < ⟪x 4 - x 6, x 4 - x 6⟫ := by
   have hx := Minimality.H24.SAT.inj_of_fac F
   exact real_inner_self_pos.2 (sub_ne_zero.mpr (hx.ne (by decide)))
 
@@ -118,7 +118,7 @@ theorem p9_open38 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) (
 
 /-! ## cm facts, b4 positivity at n = 0, R.D > 0 -/
 
-theorem cm_facts {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t) (hs : s ≤ 1) :
+private theorem cm_facts {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t) (hs : s ≤ 1) :
     1 < Yf x 4 2 ∧ Yf x 4 0 + Yf x 4 1 < o5_of x * (Yf x 4 2 - 1) := by
   have h8 : 0 ≤ ⟪F.N 8, x 5 - x 0⟫ := by
     obtain ⟨-, h2, h3⟩ := n8_F5_sign F (cf_hx3 hF) (cf_ht hF)
@@ -128,7 +128,7 @@ theorem cm_facts {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t) 
   exact c_m_of_n8E F (cf_hr hF) (m_r_gt F (cf_h2 hF)) (n8E_nonneg hF h8)
 
 /-- depth at `D` relation: b4 > 0 when `b4 = b6` (n = 0), `d <= 1` -/
-theorem b4_pos_of_n0 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t) (hd : Yf x 5 0 ≤ 1)
+private theorem b4_pos_of_n0 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t) (hd : Yf x 5 0 ≤ 1)
     (hn : ⟪x 5 - x 0, x 4 - x 6⟫ = 0) : 0 < ⟪x 4 - x 0, x 5 - x 0⟫ := by
   have hb1 := b1_nonneg hF hd
   have hb16 := b16_of_b17 hF hd
@@ -190,7 +190,7 @@ theorem w7_x4 (F : S0xFac 9 s0x_S24 x) :
   obtain ⟨a0, a1, a2⟩ := yf_obl F 4
   rw [a0, a1, a2]; exact this
 
-theorem RD_alg (A B C : ℝ³) (p q r w a b c : ℝ) (hq : q ≤ 1) (hp : 0 < p) (hr : 1 < r)
+private theorem RD_alg (A B C : ℝ³) (p q r w a b c : ℝ) (hq : q ≤ 1) (hp : 0 < p) (hr : 1 < r)
     (ha : 0 < a) (hAB : ⟪A, B⟫ ≤ 0) (hBC : ⟪B, C⟫ ≤ 0)
     (hH : 0 ≤ ⟪p • A + (q - 1) • B + r • C, A + w • B⟫) (hC : 0 < ⟪C, p • A + (q - 1) • B + r • C⟫)
     (hb : b < w * a) (hc : 1 < c) :
@@ -212,7 +212,7 @@ theorem RD_alg (A B C : ℝ³) (p q r w a b c : ℝ) (hq : q ≤ 1) (hp : 0 < p)
   nlinarith [mul_nonneg ha.le hH', mul_nonneg (sub_nonneg.2 hb.le) (neg_nonneg.2 hRB),
     mul_pos (sub_pos.2 hc) hRC]
 
-theorem RD_pos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t) (hs : s ≤ 1) :
+private theorem RD_pos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t) (hs : s ≤ 1) :
     0 < ⟪x 3 - x 2, x 4 - x 6⟫ := by
   have hCR := cf_dom hF
   have hr := cf_hr hF
@@ -240,7 +240,7 @@ example : pairsRU 5 [(0, 1), (2, 1), (3, 2), (4, 0)] = true := by decide
 example : pairsRU 4 [(1, 0), (2, 1), (3, 0)] = true := by decide
 example : pairsRU 4 [(0, 1), (2, 1), (3, 0)] = true := by decide
 
-theorem dfac (F : S0xFac 9 s0x_S24 x) (hc : 1 < Yf x 4 2)
+private theorem dfac (F : S0xFac 9 s0x_S24 x) (hc : 1 < Yf x 4 2)
     (hmc : Yf x 4 0 + Yf x 4 1 < o5_of x * (Yf x 4 2 - 1)) :
     ⟪F.N 0, x 4 - x 6⟫ < 0 ∧ ⟪F.N 1, x 4 - x 6⟫ < 0 ∧ ⟪F.N 2, x 4 - x 6⟫ < 0 ∧
     ⟪F.N 5, x 4 - x 6⟫ < 0 ∧ ⟪F.N 7, x 4 - x 6⟫ < 0 ∧ 0 < ⟪F.N 3, x 4 - x 6⟫ ∧
@@ -291,7 +291,7 @@ theorem dfac (F : S0xFac 9 s0x_S24 x) (hc : 1 < Yf x 4 2)
   exact ⟨hf0, hf1, hf2, hf5, hf7, hf3, hf4D, hf8D, hf4M⟩
 
 /-- the D-view closer: `3 < 4`, `2 < 3`, `5 < 0` and either `4 < 0` or `0 < 4` (lex, at `(D, -M, N)`). -/
-theorem dclose (F : S0xFac 9 s0x_S24 x) (hc : 1 < Yf x 4 2)
+private theorem dclose (F : S0xFac 9 s0x_S24 x) (hc : 1 < Yf x 4 2)
     (hmc : Yf x 4 0 + Yf x 4 1 < o5_of x * (Yf x 4 2 - 1))
     (l34 : LL x (x 4 - x 6) (-(x 4 - x 0)) (x 5 - x 0) 3 4)
     (l23 : LL x (x 4 - x 6) (-(x 4 - x 0)) (x 5 - x 0) 2 3)
@@ -386,9 +386,9 @@ theorem dclose (F : S0xFac 9 s0x_S24 x) (hc : 1 < Yf x 4 2)
       · simp only [d2, d1]; exact l34
       · simp only [d3, d0]; exact l50
 
-theorem ipv (v w : Fin 7) (b : ℝ³) : ⟪x v - x w, b⟫ = ⟪x v, b⟫ - ⟪x w, b⟫ := inner_sub_left _ _ _
+private theorem ipv (v w : Fin 7) (b : ℝ³) : ⟪x v - x w, b⟫ = ⟪x v, b⟫ - ⟪x w, b⟫ := inner_sub_left _ _ _
 
-theorem e34v {s t : ℝ} (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
+private theorem e34v {s t : ℝ} (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     x 3 - x 4 = (s - 1) • (x 4 - x 0) + t • (x 5 - x 0) := by
   have : x 3 - x 4 = (x 3 - x 0) - (x 4 - x 0) := by abel
   rw [this, hx3, sub_smul, one_smul]; abel
@@ -506,41 +506,41 @@ def rimU1 : ZMod 4 → Fin 7 := ![0, 6, 2, 5]
 def rimU2 : ZMod 5 → Fin 7 := ![0, 6, 1, 2, 5]
 def rimU3 : ZMod 5 → Fin 7 := ![0, 1, 6, 2, 5]
 def rimU4 : ZMod 4 → Fin 7 := ![0, 1, 2, 5]
-theorem rimU1_inj : Function.Injective rimU1 := by decide
-theorem rimU2_inj : Function.Injective rimU2 := by decide
-theorem rimU3_inj : Function.Injective rimU3 := by decide
-theorem rimU4_inj : Function.Injective rimU4 := by decide
-theorem rimU1_cyc : S0xCycUD s0x_S24 rimU1 {3, 4, 6, 7} {1, 2, 5} := by decide +kernel
-theorem rimU2_cyc : S0xCycUD s0x_S24 rimU2 {3, 4, 5, 6} {0, 1, 2} := by decide +kernel
-theorem rimU3_cyc : S0xCycUD s0x_S24 rimU3 {1, 3, 6, 7} {0, 2, 5} := by decide +kernel
-theorem rimU4_cyc : S0xCycUD s0x_S24 rimU4 {1, 3, 5, 6} {0, 2} := by decide +kernel
+private theorem rimU1_inj : Function.Injective rimU1 := by decide
+private theorem rimU2_inj : Function.Injective rimU2 := by decide
+private theorem rimU3_inj : Function.Injective rimU3 := by decide
+private theorem rimU4_inj : Function.Injective rimU4 := by decide
+private theorem rimU1_cyc : S0xCycUD s0x_S24 rimU1 {3, 4, 6, 7} {1, 2, 5} := by decide +kernel
+private theorem rimU2_cyc : S0xCycUD s0x_S24 rimU2 {3, 4, 5, 6} {0, 1, 2} := by decide +kernel
+private theorem rimU3_cyc : S0xCycUD s0x_S24 rimU3 {1, 3, 6, 7} {0, 2, 5} := by decide +kernel
+private theorem rimU4_cyc : S0xCycUD s0x_S24 rimU4 {1, 3, 5, 6} {0, 2} := by decide +kernel
 example : pairsRU 4 [(3, 0), (0, 1)] = true := by decide
 example : pairsRU 5 [(4, 0), (0, 1), (2, 1), (3, 2)] = true := by decide
 example : pairsRU 5 [(4, 0), (0, 1), (1, 2)] = true := by decide
 example : pairsRU 4 [(3, 0), (0, 1)] = true := by decide
 
-theorem pos_comb (s t b4 b5 m κ : ℝ) (hs : 0 < s) (hκ : 0 < κ) (h : κ = s * m + t * κ)
+private theorem pos_comb (s t b4 b5 m κ : ℝ) (hs : 0 < s) (hκ : 0 < κ) (h : κ = s * m + t * κ)
     (hb : s * b4 + t * b5 < b5) : 0 < b5 * m - b4 * κ := by
   have e : s * (b5 * m - b4 * κ) = κ * (b5 - (s * b4 + t * b5)) := by linear_combination (-b5) * h
   have : 0 < s * (b5 * m - b4 * κ) := by rw [e]; exact mul_pos hκ (by linarith)
   exact pos_of_mul_pos_right this hs.le
 
-theorem pos_comb7 (s t b4 b5 m κ ν : ℝ) (hs : 0 < s) (hν : 0 < ν) (hνκ : ν < κ) (hb5 : 0 < b5)
+private theorem pos_comb7 (s t b4 b5 m κ ν : ℝ) (hs : 0 < s) (hν : 0 < ν) (hνκ : ν < κ) (hb5 : 0 < b5)
     (h : κ = s * m + t * ν) (hb : s * b4 + t * b5 < b5) : 0 < b5 * m - b4 * ν := by
   have e : s * (b5 * m - b4 * ν) = b5 * κ - ν * (s * b4 + t * b5) := by linear_combination (-b5) * h
   have : 0 < s * (b5 * m - b4 * ν) := by
     rw [e]; nlinarith [mul_pos hν (sub_pos.2 hb), mul_pos hb5 (sub_pos.2 hνκ)]
   exact pos_of_mul_pos_right this hs.le
 
-theorem nTs (F : S0xFac 9 s0x_S24 x) (k : Fin 9) :
+private theorem nTs (F : S0xFac 9 s0x_S24 x) (k : Fin 9) :
     ⟪F.N k, Tstar x⟫ = ⟪x 5 - x 0, x 5 - x 0⟫ * ⟪F.N k, x 4 - x 0⟫ - ⟪x 4 - x 0, x 5 - x 0⟫ * ⟪F.N k, x 5 - x 0⟫ := by
   unfold Tstar; rw [inner_sub_right, real_inner_smul_right, real_inner_smul_right]
 
-theorem lin3 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (k : Fin 9) :
+private theorem lin3 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (k : Fin 9) :
     ⟪F.N k, x 3 - x 0⟫ = s * ⟪F.N k, x 4 - x 0⟫ + t * ⟪F.N k, x 5 - x 0⟫ := by
   rw [hx3, inner_add_right, real_inner_smul_right, real_inner_smul_right]
 
-theorem N_T (x : Fin 7 → ℝ³) : ⟪x 5 - x 0, Tstar x⟫ = 0 := by
+private theorem N_T (x : Fin 7 → ℝ³) : ⟪x 5 - x 0, Tstar x⟫ = 0 := by
   unfold Tstar
   rw [inner_sub_right, real_inner_smul_right, real_inner_smul_right, real_inner_comm (x 5 - x 0) (x 4 - x 0)]
   ring
@@ -687,7 +687,7 @@ variable {x : Fin 7 → ℝ³}
 
 /-! ## pure algebra -/
 
-theorem alg17 {s t b4 b5 h n : ℝ} (hs : 0 < s) (hs1 : s < 1) (ht : 0 < t) (ht1 : t < 1) (hst : 1 < s + t)
+private theorem alg17 {s t b4 b5 h n : ℝ} (hs : 0 < s) (hs1 : s < 1) (ht : 0 < t) (ht1 : t < 1) (hst : 1 < s + t)
     (hb4 : 0 < b4) (hb5 : 0 < b5) (hb : s * b4 + t * b5 < b5) (hh : h ≤ 0)
     (hF : 0 ≤ (s - 1) * h + t * n) : b5 * h - b4 * n ≤ 0 := by
   have h45 : b4 < b5 := by
@@ -701,7 +701,7 @@ theorem alg17 {s t b4 b5 h n : ℝ} (hs : 0 < s) (hs1 : s < 1) (ht : 0 < t) (ht1
   by_contra hc; push Not at hc
   nlinarith [mul_pos ht hc]
 
-theorem algA {a b c d e f A0 B0 C0 : ℝ} (ha : 0 < a) (hb : 0 < b) (hd : d ≤ 1) (he : 0 < e)
+private theorem algA {a b c d e f A0 B0 C0 : ℝ} (ha : 0 < a) (hb : 0 < b) (hd : d ≤ 1) (he : 0 < e)
     (hec : b * f < e * (c - 1)) (hN : (d - 1) * A0 + e * B0 + f * C0 = 0)
     (hDT : a * A0 + b * B0 + (c - 1) * C0 ≤ 0) (hMT : 0 < (a - 1) * A0 + b * B0 + c * C0) : A0 < 0 := by
   by_contra hA; push Not at hA
@@ -716,7 +716,7 @@ theorem algA {a b c d e f A0 B0 C0 : ℝ} (ha : 0 < a) (hb : 0 < b) (hd : d ≤ 
     linarith
   nlinarith [mul_nonneg he.le (neg_nonneg.2 hDT)]
 
-theorem algK {g i j k w Y : ℝ} (hg : 0 < g) (hw : 0 < w) (hi : 0 ≤ i) (hj : 0 ≤ j) (hk : 0 ≤ k)
+private theorem algK {g i j k w Y : ℝ} (hg : 0 < g) (hw : 0 < w) (hi : 0 ≤ i) (hj : 0 ≤ j) (hk : 0 ≤ k)
     (hGa : w * i + w * j + w ^ 2 * k ≤ g) (hmir : g + j ≤ w * (Y + j)) :
     w * (g * k + i * j) ≤ g * Y - j ^ 2 := by
   have hgj : 0 ≤ g - w * j := by nlinarith [mul_nonneg hw.le hi, mul_nonneg (sq_nonneg w) hk]
@@ -731,7 +731,7 @@ theorem algK {g i j k w Y : ℝ} (hg : 0 < g) (hw : 0 < w) (hi : 0 ≤ i) (hj : 
   have := nonneg_of_mul_nonneg_right this hw
   linarith
 
-theorem algGa {g ab ac bb bc w p q r : ℝ} (hr : 0 < r) (hq : q ≤ 1) (hw : 0 < w) (hwp : w * p = q + r - 1)
+private theorem algGa {g ab ac bb bc w p q r : ℝ} (hr : 0 < r) (hq : q ≤ 1) (hw : 0 < w) (hwp : w * p = q + r - 1)
     (hH : 0 ≤ p * (g + w * ab) + (q - 1) * (ab + w * bb) + r * (ac + w * bc))
     (hH2 : 0 ≤ g + 2 * w * ab + w ^ 2 * bb) :
     w * (-ab) + w * (-ac) + w ^ 2 * (-bc) ≤ g := by
@@ -745,7 +745,7 @@ theorem algGa {g ab ac bb bc w p q r : ℝ} (hr : 0 < r) (hq : q ≤ 1) (hw : 0 
   have := nonneg_of_mul_nonneg_right h1 hr
   linarith
 
-theorem algC {g i j k w Y α β γ A0 C0 : ℝ} (hg : 0 < g) (hY : 0 < Y) (hi : 0 ≤ i) (hj : 0 ≤ j)
+private theorem algC {g i j k w Y α β γ A0 C0 : ℝ} (hg : 0 < g) (hY : 0 < Y) (hi : 0 ≤ i) (hj : 0 ≤ j)
     (hk : 0 ≤ k) (hK : w * (g * k + i * j) ≤ g * Y - j ^ 2) (hγ : 0 < γ) (hβ : β < w * γ)
     (hA0 : A0 = g * α - i * β - j * γ) (hC0 : C0 = -j * α - k * β + Y * γ) (hA : A0 < 0) : 0 < C0 := by
   have e : g * C0 = (g * Y - j ^ 2) * γ - (g * k + i * j) * β - j * A0 := by
@@ -762,7 +762,7 @@ theorem algC {g i j k w Y α β γ A0 C0 : ℝ} (hg : 0 < g) (hY : 0 < Y) (hi : 
   have : 0 < g * C0 := by rw [e]; exact hmain
   exact pos_of_mul_pos_right this hg.le
 
-theorem algGam {s t b4 b5 c f r : ℝ} (hs : 0 < s) (hb5 : 0 < b5) (hf : 0 < f) (hb : s * b4 + t * b5 < b5)
+private theorem algGam {s t b4 b5 c f r : ℝ} (hs : 0 < s) (hb5 : 0 < b5) (hf : 0 < f) (hb : s * b4 + t * b5 < b5)
     (hrf : f ≤ r) (hr : r = s * c + t * f) : 0 < b5 * c - b4 * f := by
   have h1 : (1 - t) * f ≤ s * c := by linarith
   have h2 : 0 < f * ((1 - t) * b5 - s * b4) := mul_pos hf (by linarith)
@@ -770,7 +770,7 @@ theorem algGam {s t b4 b5 c f r : ℝ} (hs : 0 < s) (hb5 : 0 < b5) (hf : 0 < f) 
     nlinarith [mul_le_mul_of_nonneg_left h1 hb5.le]
   exact pos_of_mul_pos_right this hs.le
 
-theorem algBeta {w a b c e f b4 b5 : ℝ} (hw : 0 < w) (ha : a < 1) (hc : 1 < c) (he : 0 < e)
+private theorem algBeta {w a b c e f b4 b5 : ℝ} (hw : 0 < w) (ha : a < 1) (hc : 1 < c) (he : 0 < e)
     (hb4 : 0 < b4) (hec : b * f < e * (c - 1)) (hb7 : b < w * a - (c - 1)) (hγ : 0 < b5 * c - b4 * f) :
     b5 * b - b4 * e < w * (b5 * c - b4 * f) := by
   have hbw : b < w * c := by nlinarith
@@ -782,14 +782,14 @@ theorem algBeta {w a b c e f b4 b5 : ℝ} (hw : 0 < w) (ha : a < 1) (hc : 1 < c)
 
 /-! ## abstract-vector core -/
 
-theorem ipf (A B C : ℝ³) (p q r u v z : ℝ) :
+private theorem ipf (A B C : ℝ³) (p q r u v z : ℝ) :
     ⟪p • A + q • B + r • C, u • A + v • B + z • C⟫ = p * u * ⟪A, A⟫ + (p * v + q * u) * ⟪A, B⟫ +
       (p * z + r * u) * ⟪A, C⟫ + q * v * ⟪B, B⟫ + (q * z + r * v) * ⟪B, C⟫ + r * z * ⟪C, C⟫ := by
   simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right]
   rw [real_inner_comm A B, real_inner_comm A C, real_inner_comm B C]
   ring
 
-theorem core (A B C M N D T : ℝ³) {a b c d e f p q r w s t b4 b5 : ℝ}
+private theorem core (A B C M N D T : ℝ³) {a b c d e f p q r w s t b4 b5 : ℝ}
     (hM : M = (a - 1) • A + b • B + c • C) (hN : N = (d - 1) • A + e • B + f • C)
     (hD : D = a • A + b • B + (c - 1) • C) (hT : T = b5 • M - b4 • N)
     (hb4e : b4 = ⟪M, N⟫) (hb5e : b5 = ⟪N, N⟫)
@@ -879,7 +879,7 @@ theorem core (A B C M N D T : ℝ³) {a b c d e f p q r w s t b4 b5 : ℝ}
 
 /-! ## geometry -/
 
-theorem f7_support (F : S0xFac 9 s0x_S24 x) :
+private theorem f7_support (F : S0xFac 9 s0x_S24 x) :
     Yf x 4 1 < omega3 x * Yf x 4 0 - (Yf x 4 2 - 1) := by
   have hp : 0 < Yf x 3 0 := B17Bridge.p_pos F
   have hwp := B17Bridge.w_mul_p F
@@ -909,7 +909,7 @@ theorem f7_support (F : S0xFac 9 s0x_S24 x) :
 noncomputable def Tv (x : Fin 7 → ℝ³) : ℝ³ :=
   ⟪x 5 - x 0, x 5 - x 0⟫ • (x 4 - x 0) - ⟪x 4 - x 0, x 5 - x 0⟫ • (x 5 - x 0)
 
-theorem T_all {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t) (hd : Yf x 5 0 ≤ 1) (hs1 : s < 1)
+private theorem T_all {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t) (hd : Yf x 5 0 ≤ 1) (hs1 : s < 1)
     (ha1 : Yf x 4 0 < 1) (hb4 : 0 < ⟪x 4 - x 0, x 5 - x 0⟫) (ht1 : t < 1)
     (hb53 : ⟪x 3 - x 0, x 5 - x 0⟫ < ⟪x 5 - x 0, x 5 - x 0⟫)
     (hh : ⟪x 4 - x 0, x 4 - x 6⟫ ≤ 0)
@@ -1034,16 +1034,16 @@ variable {x : Fin 7 → ℝ³}
 example : pairsRU 5 [(0, 1), (1, 2), (4, 3), (0, 4)] = true := by decide
 example : pairsRU 5 [(0, 4), (4, 3), (3, 2), (2, 1)] = true := by decide
 
-theorem llz {b d e : ℝ³} {w : Fin 7} (h : 0 < ⟪x w - x 0, b⟫) : LL x b d e 0 w := by
+private theorem llz {b d e : ℝ³} {w : Fin 7} (h : 0 < ⟪x w - x 0, b⟫) : LL x b d e 0 w := by
   refine llb x ?_
   rw [sub_self, inner_zero_left]; exact h
 
-theorem ll_tie2 {b d e : ℝ³} {v w : Fin 7} (h0 : ⟪x v - x 0, b⟫ = ⟪x w - x 0, b⟫)
+private theorem ll_tie2 {b d e : ℝ³} {v w : Fin 7} (h0 : ⟪x v - x 0, b⟫ = ⟪x w - x 0, b⟫)
     (h1 : ⟪x v - x 0, d⟫ < ⟪x w - x 0, d⟫) : LL x b d e v w :=
   ll_of_eq_lt (by simp only [inner_sub_left] at h0; linarith) (by simp only [inner_sub_left] at h1; linarith)
 
 /-- `n6(M), n7(M) > 0` for `t < 1` -/
-theorem n67_M (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem n67_M (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht1 : t < 1) (ht : 0 < t) :
     0 < ⟪F.N 6, x 4 - x 0⟫ ∧ 0 < ⟪F.N 7, x 4 - x 0⟫ := by
   have e := congrArg (fun y => ⟪F.N 6, y⟫) hx3
@@ -1066,7 +1066,7 @@ theorem n67_M (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     nlinarith [mul_nonneg hs.le (neg_nonneg.2 hc), mul_pos (sub_pos.2 ht1) (neg_pos.2 h70),
       mul_pos ht (neg_pos.2 h75)]
 
-theorem n5_M (F : S0xFac 9 s0x_S24 x) :
+private theorem n5_M (F : S0xFac 9 s0x_S24 x) :
     ⟪F.N 5, x 4 - x 0⟫ = (Yf x 4 0 - 1) * F.f 5 (x 0) := by
   have e := b17_frep F 5 4
   rw [F.zero 5 1 (by decide), F.zero 5 2 (by decide), F.zero 5 6 (by decide)] at e
@@ -1075,7 +1075,7 @@ theorem n5_M (F : S0xFac 9 s0x_S24 x) :
   rw [F.inner_sub]; linear_combination e
 
 /-- facet signs of the view `(M, D, N)`, `a >= 1`, `t < 1` -/
-theorem M_view_facets (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem M_view_facets (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht : 0 < t) (ht1 : t < 1)
     (ha : 1 ≤ Yf x 4 0) :
     (∀ t' ∈ ({3, 6, 7, 8} : Finset (Fin 9)),
@@ -1120,7 +1120,7 @@ theorem M_view_facets (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
         linarith
 
 /-- (14): `<x5 - x0, M> < <x2 - x0, M>` -/
-theorem m52 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t)
+private theorem m52 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t)
     (hb4 : 0 < ⟪x 4 - x 0, x 5 - x 0⟫) :
     ⟪x 5 - x 0, x 4 - x 0⟫ < ⟪x 2 - x 0, x 4 - x 0⟫ := by
   have hCR := cf_dom hF
@@ -1184,7 +1184,7 @@ theorem m52 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t)
   have c2 := real_inner_comm (x 4 - x 0) (x 2 - x 0)
   nlinarith [mul_nonneg hκ0.le (neg_nonneg.2 hM), mul_pos (sub_pos.2 hl1) hME]
 
-theorem m62 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t) (h9 : P9 x) :
+private theorem m62 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t) (h9 : P9 x) :
     ⟪x 2 - x 0, x 4 - x 0⟫ < ⟪x 6 - x 0, x 4 - x 0⟫ := by
   obtain ⟨α, β, γ, hα, hβ, hγ, H⟩ := A31Red.p9_18 hF h9
   have e := (H (x 6 - x 2)).2.1

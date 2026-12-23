@@ -27,13 +27,13 @@ def w1_pat : Fin 8 → Bool := ![false, true, true, false, true, true, false, fa
 def w1_c : ZMod 5 → Fin 7 := ![3, 5, 2, 6, 1]
 def w2_pat : Fin 8 → Bool := ![false, false, false, false, true, true, false, false]
 def w2_c : ZMod 4 → Fin 7 := ![0, 1, 6, 2]
-theorem w1_cyc : S0xCycOK h20s_S w1_c w1_pat := by decide
-theorem w1_inj : Function.Injective w1_c := by decide
-theorem w2_cyc : S0xCycOK h20s_S w2_c w2_pat := by decide
-theorem w2_inj : Function.Injective w2_c := by decide
+private theorem w1_cyc : S0xCycOK h20s_S w1_c w1_pat := by decide
+private theorem w1_inj : Function.Injective w1_c := by decide
+private theorem w2_cyc : S0xCycOK h20s_S w2_c w2_pat := by decide
+private theorem w2_inj : Function.Injective w2_c := by decide
 
 /-- The facing values at the line view `qL = (1-sm, 0, km)`. -/
-lemma qL_nf (S : Shape20) :
+private lemma qL_nf (S : Shape20) :
     nf S ⟨1 - S.sm, 0, S.km⟩ 0 = -S.sm * (S.km*(1-S.tm) - S.hm*(1-S.sm)) ∧
     nf S ⟨1 - S.sm, 0, S.km⟩ 1 = S.sp * (S.tp*S.km - S.hp*(1-S.sm)) ∧
     nf S ⟨1 - S.sm, 0, S.km⟩ 2 = 0 ∧
@@ -53,7 +53,7 @@ lemma qL_nf (S : Shape20) :
   · simp only [nf_H]
 
 /-- Depths at `qL`: `z1, z2, z0, z3, z5, z6`. -/
-lemma qL_dep :
+private lemma qL_dep :
     F.dep ⟨1 - F.S.sm, 0, F.S.km⟩ 0 = F.a11*F.S.tp*(1-F.S.sm) + F.gg*F.S.hp*F.S.km ∧
     F.dep ⟨1 - F.S.sm, 0, F.S.km⟩ 1 = F.a11*(1-F.S.sm) ∧
     F.dep ⟨1 - F.S.sm, 0, F.S.km⟩ 2 = F.a12*F.S.sp*(1-F.S.sm) + F.gg*F.S.kp*F.S.km ∧
@@ -68,7 +68,7 @@ lemma qL_dep :
   · rw [Frame20.dep_6]; ring
 
 /-- At `qL`, `P >= 0` puts `z2` below `z6` (identity I2 and the upper roof). -/
-lemma qL_z26 (hP : 0 ≤ ((1-F.S.tp)*(1-F.S.sm)*F.a12-F.gg*F.S.hp*F.S.km)) : F.a12*F.S.sp*(1-F.S.sm) + F.gg*F.S.kp*F.S.km < F.a12*(1-F.S.sm) := by
+private lemma qL_z26 (hP : 0 ≤ ((1-F.S.tp)*(1-F.S.sm)*F.a12-F.gg*F.S.hp*F.S.km)) : F.a12*F.S.sp*(1-F.S.sm) + F.gg*F.S.kp*F.S.km < F.a12*(1-F.S.sm) := by
   have sp1 := F.S.sp1; have tp1 := F.S.tp1; have rp := F.S.rhop_pos
   have hg : 0 < F.gg := F.g_pos; have km0 := F.S.km_pos
   have e : (1-F.S.tp) * (F.a12*(1-F.S.sm) - (F.a12*F.S.sp*(1-F.S.sm) + F.gg*F.S.kp*F.S.km)) = (1-F.S.sp)*((1-F.S.tp)*(1-F.S.sm)*F.a12-F.gg*F.S.hp*F.S.km) + F.gg*F.S.km*(F.S.hp*(1-F.S.sp)-F.S.kp*(1-F.S.tp)) := by ring
@@ -78,7 +78,7 @@ lemma qL_z26 (hP : 0 ≤ ((1-F.S.tp)*(1-F.S.sm)*F.a12-F.gg*F.S.hp*F.S.km)) : F.a
   linarith
 
 /-- Shared facings at `qL` for W1, W2. -/
-lemma qL_signs (hF2 : 0 < ((F.S.kp-F.S.hp*(1-F.S.sp))*(1-F.S.sm)+F.S.tp*(1-F.S.sp)*F.S.km)) :
+private lemma qL_signs (hF2 : 0 < ((F.S.kp-F.S.hp*(1-F.S.sp))*(1-F.S.sm)+F.S.tp*(1-F.S.sp)*F.S.km)) :
     nf F.S ⟨1 - F.S.sm, 0, F.S.km⟩ 0 < 0 ∧ nf F.S ⟨1 - F.S.sm, 0, F.S.km⟩ 3 < 0 ∧ 0 < nf F.S ⟨1 - F.S.sm, 0, F.S.km⟩ 4 ∧
     0 < nf F.S ⟨1 - F.S.sm, 0, F.S.km⟩ 5 ∧ nf F.S ⟨1 - F.S.sm, 0, F.S.km⟩ 7 < 0 := by
   obtain ⟨uA, -, -, uD, uE, uF, -, uH⟩ := qL_nf F.S
@@ -93,7 +93,7 @@ lemma qL_signs (hF2 : 0 < ((F.S.kp-F.S.hp*(1-F.S.sp))*(1-F.S.sm)+F.S.tp*(1-F.S.s
   · rw [uH]; have := mul_pos kp0 sm1; linarith
 
 /-- W1: view `qL`, tilt `x5 - x6`; needs `D1 >= 0`, `P >= 0` and `hF2`. -/
-theorem iq_W1 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
+private theorem iq_W1 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
     (hF2 : 0 < ((F.S.kp-F.S.hp*(1-F.S.sp))*(1-F.S.sm)+F.S.tp*(1-F.S.sp)*F.S.km)) (hD : 0 ≤ (F.S.tp*F.S.km-F.S.hp*(1-F.S.sm))) (hP : 0 ≤ ((1-F.S.tp)*(1-F.S.sm)*F.a12-F.gg*F.S.hp*F.S.km)) : IsRupert (univ.image x) := by
   have sm0 := F.S.sm_pos; have sm1 := F.S.sm1; have kp0 := F.S.kp_pos; have km0 := F.S.km_pos
   have hp0 := F.S.hp_pos; have hm0 := F.S.hm_pos; have tm0 := F.S.tm_pos; have tp1 := F.S.tp1
@@ -131,7 +131,7 @@ theorem iq_W1 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 
       nlinarith [mul_nonneg (sub_nonneg.2 h11) (mul_pos sm1 tm1).le, mul_pos (mul_pos ha sm1) tm1]
 
 /-- W2: view `qL`, tilt `x2 - x1`; needs `D1 < 0`, `Pp > 0`, `P >= 0` and `hF2`. -/
-theorem iq_W2 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
+private theorem iq_W2 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
     (hF2 : 0 < ((F.S.kp-F.S.hp*(1-F.S.sp))*(1-F.S.sm)+F.S.tp*(1-F.S.sp)*F.S.km)) (hD : (F.S.tp*F.S.km-F.S.hp*(1-F.S.sm)) < 0) (hP : 0 ≤ ((1-F.S.tp)*(1-F.S.sm)*F.a12-F.gg*F.S.hp*F.S.km)) (hPp : 0 < (((1-F.S.tp)*(1-F.S.sm)*F.a12-F.gg*F.S.hp*F.S.km)+(1-F.S.tp)*(1-F.S.sm)*(F.a11-F.a12))) : IsRupert (univ.image x) := by
   have sm0 := F.S.sm_pos; have sm1 := F.S.sm1; have kp0 := F.S.kp_pos; have km0 := F.S.km_pos
   have sp0 := F.S.sp_pos; have sp1 := F.S.sp1
@@ -192,15 +192,15 @@ def c1_pat : Fin 8 → Bool := ![true, false, true, true, true, false, true, fal
 def c1_c : ZMod 4 → Fin 7 := ![0, 5, 4, 6]
 def c3_pat : Fin 8 → Bool := ![true, false, true, false, true, false, true, false]
 def c3_c : ZMod 5 → Fin 7 := ![5, 0, 6, 4, 3]
-theorem s1_cyc : S0xCycOK h20s_S s1_c s1_pat := by decide
-theorem s1_inj : Function.Injective s1_c := by decide
-theorem c1_cyc : S0xCycOK h20s_S c1_c c1_pat := by decide
-theorem c1_inj : Function.Injective c1_c := by decide
-theorem c3_cyc : S0xCycOK h20s_S c3_c c3_pat := by decide
-theorem c3_inj : Function.Injective c3_c := by decide
+private theorem s1_cyc : S0xCycOK h20s_S s1_c s1_pat := by decide
+private theorem s1_inj : Function.Injective s1_c := by decide
+private theorem c1_cyc : S0xCycOK h20s_S c1_c c1_pat := by decide
+private theorem c1_inj : Function.Injective c1_c := by decide
+private theorem c3_cyc : S0xCycOK h20s_S c3_c c3_pat := by decide
+private theorem c3_inj : Function.Injective c3_c := by decide
 
 /-- S1: view `x5 - x1 = (-1,0,0)`, tilt `x5 - x6`; needs `T > 0` and `hF1`. -/
-theorem iq_S1 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
+private theorem iq_S1 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
     (hF1 : F.S.kp < F.S.hp*(1-F.S.sp)) (hT : 0 < (F.a11*F.S.tp-F.a12)) : IsRupert (univ.image x) := by
   have sm0 := F.S.sm_pos; have kp0 := F.S.kp_pos; have km0 := F.S.km_pos
   have hp0 := F.S.hp_pos; have hm0 := F.S.hm_pos; have sp0 := F.S.sp_pos
@@ -243,7 +243,7 @@ theorem iq_S1 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 
       nlinarith [mul_pos this tm1]
 
 /-- Facings at `q01 = x1 - x0 = (1-tp, 0, -hp)` and the tilt `v14 = (1,-sm,km)`, depths at `q01`. -/
-lemma q01_data :
+private lemma q01_data :
     nf F.S ⟨1 - F.S.tp, 0, -F.S.hp⟩ 0 = F.S.sm*(F.S.hm*(1-F.S.tp) + F.S.hp*(1-F.S.tm)) ∧
     nf F.S ⟨1 - F.S.tp, 0, -F.S.hp⟩ 1 = -(F.S.hp*F.S.sp) ∧
     nf F.S ⟨1 - F.S.tp, 0, -F.S.hp⟩ 2 = 0 ∧
@@ -263,7 +263,7 @@ lemma q01_data :
   · simp only [nf_H]; ring
 
 /-- C1: view `x1 - x0`, tilt `x1 - x4`; needs `L < 0` (no hypothesis on `A1`). -/
-theorem iq_C1 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
+private theorem iq_C1 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
     (hA : 0 < (F.S.hp*F.S.tm-F.S.hm*(1-F.S.tp))) (hL : ((1-F.S.tp)*(F.a11*F.S.tp-F.a12)-F.gg*F.S.hp^2) < 0) : IsRupert (univ.image x) := by
   have sm0 := F.S.sm_pos; have kp0 := F.S.kp_pos; have km0 := F.S.km_pos; have sm1 := F.S.sm1
   have hp0 := F.S.hp_pos; have hm0 := F.S.hm_pos; have sp0 := F.S.sp_pos; have tp1 := F.S.tp1
@@ -302,7 +302,7 @@ theorem iq_C1 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 
 
 /-- C3: view `x1 - x0`, tilt `x1 - x4`, with `D` edge-on at `A1 = 0` (decided by the tilt);
 needs `A1 <= 0`, `L < 0`, `P < 0`. -/
-theorem iq_C3 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
+private theorem iq_C3 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
     (hA : (F.S.hp*F.S.tm-F.S.hm*(1-F.S.tp)) ≤ 0) (hL : ((1-F.S.tp)*(F.a11*F.S.tp-F.a12)-F.gg*F.S.hp^2) < 0) (hP : ((1-F.S.tp)*(1-F.S.sm)*F.a12-F.gg*F.S.hp*F.S.km) < 0) : IsRupert (univ.image x) := by
   have sm0 := F.S.sm_pos; have kp0 := F.S.kp_pos; have km0 := F.S.km_pos; have sm1 := F.S.sm1
   have hp0 := F.S.hp_pos; have hm0 := F.S.hm_pos; have sp0 := F.S.sp_pos; have tp1 := F.S.tp1
@@ -371,7 +371,7 @@ namespace Frame20
 variable {x : Fin 7 → ℝ³} (F : Frame20 x)
 
 /-- **Type 20, stronger form of item I_Q**: Rupert for every metric of the frame, given `hF1` and `hF2`. -/
-theorem isRupert_of_F (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
+private theorem isRupert_of_F (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
     (hF1 : F.S.kp < F.S.hp*(1 - F.S.sp))
     (hF2 : 0 < (F.S.kp - F.S.hp*(1-F.S.sp))*(1-F.S.sm) + F.S.tp*(1-F.S.sp)*F.S.km) :
     IsRupert (Finset.univ.image x) := by

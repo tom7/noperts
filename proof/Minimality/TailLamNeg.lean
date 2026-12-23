@@ -1238,7 +1238,7 @@ private lemma yB_sigma63 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y 
         smul_eq_mul, H.hY0, H.hY6]; ring
     rw [h]; exact mul_nonneg H.ht.le H.a6.le
 
-theorem tail_flip_rupert_weak0 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
+private theorem tail_flip_rupert_weak0 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
     (hLam : Y 3 1 * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 2 - Y 0]).det +
       (1 - Y 3 1) * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 6 - Y 0]).det < 0)
     (hF1 : Y 5 1 < Y 3 1)
@@ -1307,7 +1307,7 @@ open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24.Z0
   Minimality.TailFlipFacet
 
 /-- Weak tail flip: only `b ≤ q`, `d4 ≤ d0` needed (F1, F4 follow from `Lam < 0`). -/
-theorem tail_flip_rupert_weak {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
+private theorem tail_flip_rupert_weak {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
     (hLam : LamD Y < 0)
     (h2 : Y 4 1 ≤ Y 3 1) (h3 : dD Y 4 ≤ dD Y 0)
     (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det) :

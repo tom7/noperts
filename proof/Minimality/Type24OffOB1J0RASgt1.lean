@@ -28,7 +28,7 @@ variable {x : Fin 7 → ℝ³}
 def j0sRim4 : ZMod 4 → Fin 7 := ![0, 2, 3, 4]
 
 /-- Facet 8 is up at level 0 for the view x0 - x5 when s > 1. -/
-theorem j0s_n8 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem j0s_n8 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 1 < s) (ht : 0 < t) :
     0 < ⟪F.N 8, x 0 - x 5⟫ := by
   have hdN : ⟪F.N 8, x 3 - x 0⟫ = s * ⟪F.N 8, x 4 - x 0⟫ + t * ⟪F.N 8, x 5 - x 0⟫ := by
@@ -53,7 +53,7 @@ theorem j0s_n8 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
   nlinarith [mul_nonneg ht.le (neg_nonneg.2 hc)]
 
 /-- `0 - 5` direction in the orthogonal frame at `x4`. -/
-theorem j0s_e {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
+private theorem j0s_e {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     t • (x 0 - x 5) = (-(s - 1)) • (x 0 - x 4) - (x 3 - x 4) := by
   have h5 : t • (x 5 - x 0) = (x 3 - x 0) - s • (x 4 - x 0) := by rw [hd]; abel
   have h1 : t • (x 0 - x 5) = -(t • (x 5 - x 0)) := by
@@ -61,14 +61,14 @@ theorem j0s_e {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0
   rw [h1, h5]
   module
 
-theorem j0s_inner_e {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (y : ℝ³) :
+private theorem j0s_inner_e {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (y : ℝ³) :
     t * ⟪y, x 0 - x 5⟫ = -(s - 1) * ⟪y, x 0 - x 4⟫ - ⟪y, x 3 - x 4⟫ := by
   have := congrArg (fun w => ⟪y, w⟫) (j0s_e hd)
   simp only [real_inner_smul_right, inner_sub_right] at this ⊢
   exact this
 
 /-- Depths: `z4` exceeds `z0`, `z2`, `z3` along `x0 - x5`, and `z6 = z4`. -/
-theorem j0s_z (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hRA : J64RA64w x)
+private theorem j0s_z (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hRA : J64RA64w x)
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 1 < s) (ht : 0 < t) :
     ⟪x 0, x 0 - x 5⟫ < ⟪x 4, x 0 - x 5⟫ ∧ ⟪x 2, x 0 - x 5⟫ < ⟪x 4, x 0 - x 5⟫ ∧
     ⟪x 3, x 0 - x 5⟫ < ⟪x 4, x 0 - x 5⟫ ∧ ⟪x 6, x 0 - x 5⟫ = ⟪x 4, x 0 - x 5⟫ := by

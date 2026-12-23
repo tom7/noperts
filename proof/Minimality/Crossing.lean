@@ -160,7 +160,7 @@ theorem isRupert_of_pyramid (V : Finset ℝ³) (E : ℝ³)
 
 /-- A point of the relative interior of a polytope is a combination of all its
 points with positive weights. -/
-theorem exists_pos_weights_of_mem_intrinsicInterior (W : Finset ℝ³) {x : ℝ³}
+private theorem exists_pos_weights_of_mem_intrinsicInterior (W : Finset ℝ³) {x : ℝ³}
     (hx : x ∈ intrinsicInterior ℝ (convexHull ℝ (W : Set ℝ³))) :
     ∃ μ : ℝ³ → ℝ, (∀ w ∈ W, 0 < μ w) ∧ ∑ w ∈ W, μ w = 1 ∧ x = ∑ w ∈ W, μ w • w := by
   classical

@@ -28,7 +28,7 @@ variable {x : Fin 7 → ℝ³}
 
 /-! ### Part 2: sign lemmas -/
 
-theorem k0R4_cornA (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x) (a1 b1 c1 a2 b2 g p q : ℝ)
+private theorem k0R4_cornA (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x) (a1 b1 c1 a2 b2 g p q : ℝ)
     (hx1 : x 1 - x 4 = a1 • (x 0 - x 4) + b1 • (x 3 - x 4) + c1 • (x 6 - x 4))
     (hx2 : x 2 - x 4 = a2 • (x 0 - x 4) + b2 • (x 3 - x 4) + g • (x 6 - x 4))
     (hx5 : x 5 - x 4 = p • (x 0 - x 4) + q • (x 3 - x 4))
@@ -165,7 +165,7 @@ theorem k0R4_a4_gt1 (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x) (a1 b1 c1 a2 b2 g 
   rw [v4, one_lt_div hF06]
   nlinarith [mul_pos pb2 (sub_pos.2 hc1), mul_nonneg pb1.le (sub_nonneg.2 hg)]
 
-theorem k0r4x_G (h3 : K0Orth3 x) (a1 b1 c1 a2 b2 g : ℝ)
+private theorem k0r4x_G (h3 : K0Orth3 x) (a1 b1 c1 a2 b2 g : ℝ)
     (hx1 : x 1 - x 4 = a1 • (x 0 - x 4) + b1 • (x 3 - x 4) + c1 • (x 6 - x 4))
     (hx2 : x 2 - x 4 = a2 • (x 0 - x 4) + b2 • (x 3 - x 4) + g • (x 6 - x 4)) :
     ⟪x 0 - x 1, x 2 - x 1⟫ = vmA x * ((1 - a1) * (a2 - a1)) + vmB x * ((-b1) * (b2 - b1)) +

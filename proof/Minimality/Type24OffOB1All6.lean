@@ -62,7 +62,7 @@ def OffvL2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
 set_option maxHeartbeats 1000000 in
 /-- **`OFFV-L1`**: the letters `OffvL1` make `(x 4 - x 5, x 0 - x 3, x 2 - x 6)` a lex cell (rim `0 1 2 3 4`; the
 facets `025 046 235 346` along `d` and `0345` at levels 1, 2 are membership letters). -/
-theorem offv_lexAny_L1 (F : S0xFac 9 s0x_S24 x) (hL : OffvL1 F) : Gen.LexAny F := by
+private theorem offv_lexAny_L1 (F : S0xFac 9 s0x_S24 x) (hL : OffvL1 F) : Gen.LexAny F := by
   obtain ⟨f0, f1, f5, f7, f3, r10, r21, r23, r34, r04⟩ := hL
   exact lexAny_of_view F ![.pair 4 5, .pair 0 3, .pair 2 6] 0 rimZ1 UZ1 DnZ1
     [(0, 0, .neg), (1, 0, .pos), (5, 0, .pos), (7, 0, .pos), (3, 2, .neg)] ⟨f0, f1, f5, f7, f3⟩
@@ -71,7 +71,7 @@ theorem offv_lexAny_L1 (F : S0xFac 9 s0x_S24 x) (hL : OffvL1 F) : Gen.LexAny F :
 
 set_option maxHeartbeats 1000000 in
 /-- **`OFFV-L2`**: the letters `OffvL2` make the same view a lex cell (rim `0 1 6 3 5`). -/
-theorem offv_lexAny_L2 (F : S0xFac 9 s0x_S24 x) (hL : OffvL2 F) : Gen.LexAny F := by
+private theorem offv_lexAny_L2 (F : S0xFac 9 s0x_S24 x) (hL : OffvL2 F) : Gen.LexAny F := by
   obtain ⟨f0, f1, f5, f7, f3, r01, r16, r36, r53, r50⟩ := hL
   exact lexAny_of_view F ![.pair 4 5, .pair 0 3, .pair 2 6] 0 rimZ2 UZ2 DnZ2
     [(0, 0, .neg), (1, 0, .pos), (5, 0, .neg), (7, 0, .neg), (3, 2, .pos)] ⟨f0, f1, f5, f7, f3⟩
@@ -82,7 +82,7 @@ theorem offv_lexAny_L2 (F : S0xFac 9 s0x_S24 x) (hL : OffvL2 F) : Gen.LexAny F :
 
 /-- **Acute neighbours of a right angle**: if `σ (p' - p) = s (q - p) + t (r - p)` with `t > 0`, `s + t > σ`
 (`p'` beyond the line `q r` seen from `p`) and the angle `p q p'` is right, then the angle `p q r` is acute. -/
-theorem offv_acute {p q r p' : ℝ³} {s t σ : ℝ} (ht : 0 < t) (hst : σ < s + t) (hq : q ≠ p)
+private theorem offv_acute {p q r p' : ℝ³} {s t σ : ℝ} (ht : 0 < t) (hst : σ < s + t) (hq : q ≠ p)
     (hdec : σ • (p' - p) = s • (q - p) + t • (r - p)) (hra : ⟪p - q, p' - q⟫ = 0) : 0 < ⟪q - p, q - r⟫ := by
   have hP : 0 < ⟪q - p, q - p⟫ := real_inner_self_pos.mpr (sub_ne_zero.mpr hq)
   have e1 : σ * ⟪p - q, p' - q⟫ = -((s - σ) * ⟪q - p, q - p⟫ + t * ⟪q - p, r - p⟫) := by
@@ -99,14 +99,14 @@ theorem offv_acute {p q r p' : ℝ³} {s t σ : ℝ} (ht : 0 < t) (hst : σ < s 
     nlinarith [mul_pos hc (show 0 < s + t - σ by linarith)]
 
 /-- The quadrilateral seen from `3`: `(s + t - 1) (x 0 - x 3) = s (x 4 - x 3) + t (x 5 - x 3)`. -/
-theorem offv_dec3 {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
+private theorem offv_dec3 {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     (s + t - 1) • (x 0 - x 3) = s • (x 4 - x 3) + t • (x 5 - x 3) := by
   rw [show x 4 - x 3 = (x 4 - x 0) - (x 3 - x 0) by abel, show x 5 - x 3 = (x 5 - x 0) - (x 3 - x 0) by abel,
     show x 0 - x 3 = -(x 3 - x 0) by abel, hdec]
   module
 
 /-- **`OFFV-ANG4`**: a right angle at `4` puts `0` and `3` below `4` along `d = x 4 - x 5`. -/
-theorem offv_ang4 (F : S0xFac 9 s0x_S24 x) (hra : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) :
+private theorem offv_ang4 (F : S0xFac 9 s0x_S24 x) (hra : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) :
     ⟪x 0, x 4 - x 5⟫ < ⟪x 4, x 4 - x 5⟫ ∧ ⟪x 3, x 4 - x 5⟫ < ⟪x 4, x 4 - x 5⟫ := by
   obtain ⟨s, t, -, ht, hst, hdec⟩ := Minimality.T24.RimFromSigns.lemmaM_quad_decomp F
   have a0 := offv_acute (σ := 1) ht hst (ViewGen.sub_ne_zero_of_ne F (by decide : (4 : Fin 7) ≠ 0) |> sub_ne_zero.mp)
@@ -118,7 +118,7 @@ theorem offv_ang4 (F : S0xFac 9 s0x_S24 x) (hra : ⟪x 0 - x 4, x 3 - x 4⟫ = 0
   constructor <;> linarith
 
 /-- **`OFFV-ANG5`**: a right angle at `5` puts `0` and `3` above `5` along `d = x 4 - x 5`. -/
-theorem offv_ang5 (F : S0xFac 9 s0x_S24 x) (hr5 : ⟪x 0 - x 5, x 3 - x 5⟫ = 0) :
+private theorem offv_ang5 (F : S0xFac 9 s0x_S24 x) (hr5 : ⟪x 0 - x 5, x 3 - x 5⟫ = 0) :
     ⟪x 5, x 4 - x 5⟫ < ⟪x 0, x 4 - x 5⟫ ∧ ⟪x 5, x 4 - x 5⟫ < ⟪x 3, x 4 - x 5⟫ := by
   obtain ⟨s, t, hs, -, hst, hdec⟩ := Minimality.T24.RimFromSigns.lemmaM_quad_decomp F
   have a0 := offv_acute (σ := 1) (r := x 4) hs (by linarith : (1 : ℝ) < t + s)
@@ -134,7 +134,7 @@ theorem offv_ang5 (F : S0xFac 9 s0x_S24 x) (hr5 : ⟪x 0 - x 5, x 3 - x 5⟫ = 0
 /-! ## `R25bb`: the letters the locus gives -/
 
 /-- `2 ~ 5` along `d` on `R25bb` (`x 2 - x 5` is orthogonal to `x 4 - x 0` and `x 5 - x 0`). -/
-theorem offv_bb25 (hb : ⟪x 2, x 5 - x 0⟫ = ⟪x 5, x 5 - x 0⟫) (he : ⟪x 2 - x 5, x 4 - x 0⟫ = 0) :
+private theorem offv_bb25 (hb : ⟪x 2, x 5 - x 0⟫ = ⟪x 5, x 5 - x 0⟫) (he : ⟪x 2 - x 5, x 4 - x 0⟫ = 0) :
     ⟪x 2, x 4 - x 5⟫ = ⟪x 5, x 4 - x 5⟫ := by
   have e : ⟪x 2 - x 5, x 4 - x 5⟫ = ⟪x 2 - x 5, x 4 - x 0⟫ - ⟪x 2 - x 5, x 5 - x 0⟫ := by
     rw [← inner_sub_right]; congr 1; abel
@@ -162,7 +162,7 @@ theorem offv_bb_par (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 
 
 /-- **`OFFV-BB`**: on `R25bb`, `0345` along `x 2 - x 6` and `126`, `236` along `d` are `r` times membership values
 (`⟪N3, x 6 - x 4⟫ < 0`, `⟪N126, x 6 - x 4⟫ > 0`, `⟪N236, x 6 - x 4⟫ > 0`). -/
-theorem offv_bb_rel (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0) (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0)
+private theorem offv_bb_rel (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0) (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0)
     (hra : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hb : ⟪x 2, x 5 - x 0⟫ = ⟪x 5, x 5 - x 0⟫)
     (he : ⟪x 2 - x 5, x 4 - x 0⟫ = 0) : ∃ r : ℝ, ⟪F.N 3, x 2 - x 6⟫ = r * F.f 3 (x 6) ∧
       ⟪F.N 5, x 4 - x 5⟫ = -(r * F.f 5 (x 4)) ∧ ⟪F.N 7, x 4 - x 5⟫ = -(r * F.f 7 (x 4)) := by
@@ -178,7 +178,7 @@ theorem offv_bb_rel (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 
       F.zero 7 6 (by decide), F.zero 7 2 (by decide)]; ring
 
 /-- On `R25bb` with `0345` down along `x 2 - x 6` (`2` above `6`), `126` and `236` are up along `d`. -/
-theorem offv_bb_dn (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0) (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0)
+private theorem offv_bb_dn (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0) (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0)
     (hra : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hb : ⟪x 2, x 5 - x 0⟫ = ⟪x 5, x 5 - x 0⟫)
     (he : ⟪x 2 - x 5, x 4 - x 0⟫ = 0) (hQ : ⟪F.N 3, x 2 - x 6⟫ < 0) :
     0 < ⟪F.N 5, x 4 - x 5⟫ ∧ 0 < ⟪F.N 7, x 4 - x 5⟫ := by
@@ -188,7 +188,7 @@ theorem offv_bb_dn (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0
   constructor <;> nlinarith
 
 /-- On `R25bb` with `0345` up along `x 2 - x 6` (`2` below `6`), `126` and `236` are down along `d`. -/
-theorem offv_bb_up (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0) (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0)
+private theorem offv_bb_up (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0) (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0)
     (hra : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hb : ⟪x 2, x 5 - x 0⟫ = ⟪x 5, x 5 - x 0⟫)
     (he : ⟪x 2 - x 5, x 4 - x 0⟫ = 0) (hQ : 0 < ⟪F.N 3, x 2 - x 6⟫) :
     ⟪F.N 5, x 4 - x 5⟫ < 0 ∧ ⟪F.N 7, x 4 - x 5⟫ < 0 := by
@@ -256,7 +256,7 @@ def J64GL5 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
       ¬ OffvL1 F ∧ ¬ OffvL2 F)
 
 /-- [PROVED] **Without a lex cell, `J64GL4 ⊆ J64GL5`** (`OFFV-B1`, `OFFV-B2`, `OFFV-L1`, `OFFV-L2`). -/
-theorem offv_GL5_of {F : S0xFac 9 s0x_S24 x} (hL : ¬ Gen.LexAny F) (h : J64GL4 F) : J64GL5 F := by
+private theorem offv_GL5_of {F : S0xFac 9 s0x_S24 x} (hL : ¬ Gen.LexAny F) (h : J64GL4 F) : J64GL5 F := by
   intro h4 h5 hra ha4 ha5 hw hv2 hv3
   have n1 : ¬ OffvL1 F := fun hZ => hL (offv_lexAny_L1 F hZ)
   have n2 : ¬ OffvL2 F := fun hZ => hL (offv_lexAny_L2 F hZ)
@@ -272,7 +272,7 @@ def J64RightG5 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   J64GL5 F ∧ J64GL5 (Sym.sym24 F)
 
 /-- [PROVED] **Without a lex cell, `J64RightG4 ⊆ J64RightG5`**. -/
-theorem offv_rightG5_of {F : S0xFac 9 s0x_S24 x} (hL : ¬ Gen.LexAny F) (h : J64RightG4 F) : J64RightG5 F :=
+private theorem offv_rightG5_of {F : S0xFac 9 s0x_S24 x} (hL : ¬ Gen.LexAny F) (h : J64RightG4 F) : J64RightG5 F :=
   ⟨offv_GL5_of hL h.1, offv_GL5_of (fun h' => hL (Sym.lexAny_sym F h')) h.2⟩
 
 end OFFV
@@ -288,7 +288,7 @@ def Q45ResWAll7 (F : S0xFac 9 s0x_S24 x) : Prop :=
     (Q45ResWR9 F ∧ K0S3TieRes F ∧ K0V61Res F ∧ K0E12GRes F)
 
 /-- [PROVED] On the hole, `Q45ResWAll6 ⊆ Q45ResWAll7`. -/
-theorem q45ResWAll7_of_all6 {F : S0xFac 9 s0x_S24 x} (h : Q45ResWAll6 F) (hF : HoleFull x F) :
+private theorem q45ResWAll7_of_all6 {F : S0xFac 9 s0x_S24 x} (h : Q45ResWAll6 F) (hF : HoleFull x F) :
     Q45ResWAll7 F := by
   obtain ⟨hw, hk, hR33, hR34, hR24, ⟨hR31, hG, hJ, hJs⟩, hK⟩ := h
   exact ⟨hw, hk, hR33, hR34, hR24, ⟨hR31, offv_rightG5_of hF.1.2.2.2.1 hG, hJ, hJs⟩, hK⟩

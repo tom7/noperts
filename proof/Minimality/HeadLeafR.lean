@@ -14,7 +14,7 @@ open Finset Minimality Minimality.TailFlipFacet Minimality.T24.ResidueRows Minim
   Minimality.T24.SAT Minimality.Frame Minimality.T24.TailCerts Minimality.T24.Q45 Minimality.T24.Z0 Minimality.H21
 
 /-- Step 1 (raw reals): `(1-r) a2 + r a6 = c R + f (W (a-1) - b p)` under the frame relation. -/
-theorem lam2_id (p q r a b c d e f s t : ℝ)
+private theorem lam2_id (p q r a b c d e f s t : ℝ)
     (h1 : p - 1 = s * (a - 1) + t * (d - 1)) (h2 : q = s * b + t * e) (h3 : r = s * c + t * f) :
     (1 - r) * (c * (d + e - 1) - (a + b - 1) * f)
       + r * ((a - 1) * (e * 1 - f * 0) - b * ((d - 1) * 1 - f * (-1)) + c * ((d - 1) * 0 - e * (-1)))
@@ -24,7 +24,7 @@ theorem lam2_id (p q r a b c d e f s t : ℝ)
   ring
 
 /-- Step 2 (core). -/
-theorem core (W p e c f b a d : ℝ) (hW : 0 < W) (hp : 0 < p) (hc : 0 < c)
+private theorem core (W p e c f b a d : ℝ) (hW : 0 < W) (hp : 0 < p) (hc : 0 < c)
     (hf : 0 < f) (hb : 0 < b) (hR : p * e - (d - 1) * W ≤ 0) (ha : a ≤ 1) :
     c * (p * e - (d - 1) * W) + f * (W * (a - 1) - b * p) < 0 := by
   nlinarith [mul_nonneg hc.le (neg_nonneg.2 hR), mul_pos hf (mul_pos hb hp),

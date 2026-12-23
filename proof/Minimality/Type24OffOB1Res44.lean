@@ -55,7 +55,7 @@ theorem k0Orth3_of_frame {s t : ℝ} (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 3 - 
   rw [h4, h2, o06]; ring
 
 /-- Generic corner step. -/
-theorem k0corner_core (x : Fin 7 → ℝ³) (J M : Fin 7) (g : ℝ³) (hJ : J ≠ 4) (i0 : Fin 7) (hi0 : i0 ≠ 4 ∧ i0 ≠ J ∧ i0 ≠ M)
+private theorem k0corner_core (x : Fin 7 → ℝ³) (J M : Fin 7) (g : ℝ³) (hJ : J ≠ 4) (i0 : Fin 7) (hi0 : i0 ≠ 4 ∧ i0 ≠ J ∧ i0 ≠ M)
     (hef : ⟪x J - x 4, x M - x 4⟫ = 0) (heg : ⟪x J - x 4, g⟫ = 0) (hfg : ⟪x M - x 4, g⟫ = 0)
     (h : K0CCond x J M g) : IsRupert (univ.image x) := by
   obtain ⟨hD, hQ, hNj, q, hq⟩ := h
@@ -69,23 +69,23 @@ theorem k0corner_core (x : Fin 7 → ℝ³) (J M : Fin 7) (g : ℝ³) (hJ : J �
     have := hD i0 hi0.1 hi0.2.1 hi0.2.2
     simp [hg] at this
 
-theorem k0corner_A (h3 : K0Orth3 x) (h : K0CornA x) : IsRupert (univ.image x) :=
+private theorem k0corner_A (h3 : K0Orth3 x) (h : K0CornA x) : IsRupert (univ.image x) :=
   k0corner_core x 6 3 (x 0 - x 4) (by decide) 1 (by decide)
     ((real_inner_comm _ _).trans h3.2.2) ((real_inner_comm _ _).trans h3.2.1)
     ((real_inner_comm _ _).trans h3.1) h
 
-theorem k0corner_B (h3 : K0Orth3 x) (h : K0CornB x) : IsRupert (univ.image x) :=
+private theorem k0corner_B (h3 : K0Orth3 x) (h : K0CornB x) : IsRupert (univ.image x) :=
   k0corner_core x 0 6 (x 3 - x 4) (by decide) 1 (by decide)
     h3.2.1 h3.1 ((real_inner_comm _ _).trans h3.2.2) h
 
-theorem k0corner_C (h3 : K0Orth3 x) (h : K0CornC x) : IsRupert (univ.image x) :=
+private theorem k0corner_C (h3 : K0Orth3 x) (h : K0CornC x) : IsRupert (univ.image x) :=
   k0corner_core x 6 0 (x 3 - x 4) (by decide) 1 (by decide)
     ((real_inner_comm _ _).trans h3.2.1) ((real_inner_comm _ _).trans h3.2.2) h3.1 h
 
 /-- One orientation: frame orthogonality and one of the three role assignments. -/
 def K0CornerOne (x : Fin 7 → ℝ³) : Prop := K0Orth3 x ∧ (K0CornA x ∨ K0CornB x ∨ K0CornC x)
 
-theorem k0cornerOne_rupert (h : K0CornerOne x) : IsRupert (univ.image x) := by
+private theorem k0cornerOne_rupert (h : K0CornerOne x) : IsRupert (univ.image x) := by
   obtain ⟨h3, h | h | h⟩ := h
   · exact k0corner_A h3 h
   · exact k0corner_B h3 h

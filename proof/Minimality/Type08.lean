@@ -71,7 +71,7 @@ theorem GenPos.ne_smul {V : Finset ℝ³} (hg : GenPos V) {s t x y : ℝ³} (hs 
   exact (hg s hs t ht x hx y hy hst hxy hpair).1 r
 
 /-- A facet function with its linear part is an affine map: a facet. -/
-theorem FacetFn.isFacetTriangle {V : Finset ℝ³} {P Q R : ℝ³} (F : FacetFn V P Q R) :
+private theorem FacetFn.isFacetTriangle {V : Finset ℝ³} {P Q R : ℝ³} (F : FacetFn V P Q R) :
     IsFacetTriangle V P Q R :=
   ⟨{ toFun := F.f
      linear :=

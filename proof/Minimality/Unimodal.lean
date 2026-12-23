@@ -45,7 +45,7 @@ open Finset Filter
 
 /-- The convex hull of a compact set in a finite-dimensional normed space is
 compact (Carathéodory). -/
-theorem isCompact_convexHull_of_isCompact {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+private theorem isCompact_convexHull_of_isCompact {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {A : Set E} (hA : IsCompact A) : IsCompact (convexHull ℝ A) := by
   classical
   set n := Module.finrank ℝ E + 1
@@ -108,7 +108,7 @@ theorem inner_screenVel (ω τ v : ℝ³) (n : ℝ²) :
   simp [screenVel, proj_xy, crossMatrix, cross, liftH, Matrix.toLpLin_apply, dotProduct, Fin.sum_univ_three, PiLp.inner_apply, Fin.sum_univ_two]
   ring
 
-theorem normalConeAt_isClosed (S : Set ℝ²) (p : ℝ²) : IsClosed (normalConeAt S p) := by
+private theorem normalConeAt_isClosed (S : Set ℝ²) (p : ℝ²) : IsClosed (normalConeAt S p) := by
   have : normalConeAt S p = ⋂ q ∈ S, {n | ⟪n, q - p⟫ ≤ 0} := by ext; simp [normalConeAt]
   rw [this]
   exact isClosed_biInter fun q _ => isClosed_le (continuous_id.inner continuous_const)
@@ -271,7 +271,7 @@ theorem exists_forces_of_not_firstOrderInward (V : Finset ℝ³)
 strictly convex counterclockwise polygon, not all zero, with zero sum, zero
 depth moment and zero torque, at cyclically unimodal distinct depths, force a
 horizontal double normal. -/
-theorem hasHorizontalDoubleNormal_of_forces {k : ℕ} [NeZero k] (p : ZMod k → ℝ²)
+private theorem hasHorizontalDoubleNormal_of_forces {k : ℕ} [NeZero k] (p : ZMod k → ℝ²)
     (z : ZMod k → ℝ) (hp : IsCcwPolygon p) (hz : IsCyclicUnimodal z) (f : ZMod k → ℝ²)
     (hf : ∀ i, f i ∈ normalConeAt (convexHull ℝ (Set.range p)) (p i)) (hne : ∃ i, f i ≠ 0)
     (h1 : ∑ i, f i = 0) (h2 : ∑ i, z i • f i = 0) (h3 : ∑ i, cross2 (p i) (f i) = 0) :
@@ -458,14 +458,14 @@ theorem isRupert_of_eventually_unimodal (V : Finset ℝ³) {R₀ : Matrix (Fin 3
   obtain ⟨l, hl, hl0⟩ := exists_badDir_of_hdn V R hR x hxV hdn
   exact hRΛ l (mem_union_right _ hl) hl0
 
-theorem continuous_proj_xy : Continuous (proj_xy : ℝ³ → ℝ²) :=
+private theorem continuous_proj_xy : Continuous (proj_xy : ℝ³ → ℝ²) :=
   projL.continuous_of_finiteDimensional
 
-theorem continuous_proj_toEuclideanLin (v : ℝ³) :
+private theorem continuous_proj_toEuclideanLin (v : ℝ³) :
     Continuous fun R : Matrix (Fin 3) (Fin 3) ℝ => proj_xy (R.toEuclideanLin v) :=
   continuous_proj_xy.comp (continuous_toEuclideanLin_apply v)
 
-theorem continuous_depth_toEuclideanLin (v : ℝ³) :
+private theorem continuous_depth_toEuclideanLin (v : ℝ³) :
     Continuous fun R : Matrix (Fin 3) (Fin 3) ℝ => (R.toEuclideanLin v) 2 :=
   (PiLp.continuous_apply 2 _ 2).comp (continuous_toEuclideanLin_apply v)
 

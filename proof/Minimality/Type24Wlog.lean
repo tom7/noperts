@@ -17,32 +17,32 @@ namespace Minimality.T24.Reg
 
 /-! ### Class brackets under `x ∘ pi24` -/
 
-theorem chi24_comp_pi24 (x : Fin 7 → ℝ³) : chi24 (x ∘ pi24) = - chi24 x := by
+private theorem chi24_comp_pi24 (x : Fin 7 → ℝ³) : chi24 (x ∘ pi24) = - chi24 x := by
   unfold chi24 det3
   simp [Function.comp_apply, Minimality.cross, PiLp.inner_apply, Fin.sum_univ_succ]
   ring
 
-theorem b1234_comp_pi24 (x : Fin 7 → ℝ³) : b1234 (x ∘ pi24) = b1356 x := by
+private theorem b1234_comp_pi24 (x : Fin 7 → ℝ³) : b1234 (x ∘ pi24) = b1356 x := by
   unfold b1234 b1356 det3
   simp [Function.comp_apply, Minimality.cross, PiLp.inner_apply, Fin.sum_univ_succ]
   ring
 
-theorem b1356_comp_pi24 (x : Fin 7 → ℝ³) : b1356 (x ∘ pi24) = b1234 x := by
+private theorem b1356_comp_pi24 (x : Fin 7 → ℝ³) : b1356 (x ∘ pi24) = b1234 x := by
   unfold b1234 b1356 det3
   simp [Function.comp_apply, Minimality.cross, PiLp.inner_apply, Fin.sum_univ_succ]
   ring
 
-theorem b1245_comp_pi24 (x : Fin 7 → ℝ³) : b1245 (x ∘ pi24) = - b1456 x := by
+private theorem b1245_comp_pi24 (x : Fin 7 → ℝ³) : b1245 (x ∘ pi24) = - b1456 x := by
   unfold b1245 b1456 det3
   simp [Function.comp_apply, Minimality.cross, PiLp.inner_apply, Fin.sum_univ_succ]
   ring
 
-theorem b1456_comp_pi24 (x : Fin 7 → ℝ³) : b1456 (x ∘ pi24) = - b1245 x := by
+private theorem b1456_comp_pi24 (x : Fin 7 → ℝ³) : b1456 (x ∘ pi24) = - b1245 x := by
   unfold b1245 b1456 det3
   simp [Function.comp_apply, Minimality.cross, PiLp.inner_apply, Fin.sum_univ_succ]
   ring
 
-theorem b2456_comp_pi24 (x : Fin 7 → ℝ³) : b2456 (x ∘ pi24) = b2456 x := by
+private theorem b2456_comp_pi24 (x : Fin 7 → ℝ³) : b2456 (x ∘ pi24) = b2456 x := by
   unfold b2456 det3
   simp [Function.comp_apply, Minimality.cross, PiLp.inner_apply, Fin.sum_univ_succ]
   ring

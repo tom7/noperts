@@ -38,7 +38,7 @@ variable {x : Fin 7 → ℝ³}
 /-! ### 1. Unimodality at the increasing order `z0 < z2 < z6` -/
 
 /-- Rim `0-2-6-4` with `z0 < z2 < z6`. -/
-theorem uniQ1 {α : Type*} [LinearOrder α] (f : ZMod 4 → α) (hf : Function.Injective f)
+private theorem uniQ1 {α : Type*} [LinearOrder α] (f : ZMod 4 → α) (hf : Function.Injective f)
     (h01 : f 0 < f 1) (h12 : f 1 < f 2) : UniC f := by
   have hne : f 2 ≠ f 3 := hf.ne (by decide)
   rcases lt_or_gt_of_ne hne with h23 | h32
@@ -48,7 +48,7 @@ theorem uniQ1 {α : Type*} [LinearOrder α] (f : ZMod 4 → α) (hf : Function.I
       (fun h => (h rfl).elim) (fun _ => Or.inl h32)
 
 /-- Rim `0-2-6-3-4` with `z2 < z6`, `z0 < z4 < z3`. -/
-theorem uniQ3 {α : Type*} [LinearOrder α] (f : ZMod 5 → α) (hf : Function.Injective f)
+private theorem uniQ3 {α : Type*} [LinearOrder α] (f : ZMod 5 → α) (hf : Function.Injective f)
     (h12 : f 1 < f 2) (h04 : f 0 < f 4) (h43 : f 4 < f 3) : UniC f := by
   have hne : f 2 ≠ f 3 := hf.ne (by decide)
   rcases lt_or_gt_of_ne hne with h23 | h32
@@ -89,7 +89,7 @@ theorem boxA_view (F : S0xFac 9 s0x_S24 x) (u v1 v2 : ℝ³) (hu : u ≠ 0)
 /-- **A385 Half A.**  On RN7 with `⟨N7,-N0⟩ > 0`, `⟨N4,W⟩ < 0`, `⟨N3,W⟩ > 0`, `z2 < z6`
 (`⟨x2-x6,W⟩ < 0`, strict), `z0 < z4 < z3` at `W = V025`: the lex view `(W, v1, v2)`,
 `v1 = (x2 - x0) + N0` (so `z0 < z2`), is Rupert on the rims `0-2-6-4` / `0-2-6-3-4`. -/
-theorem rn7_closed_A (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem rn7_closed_A (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hRN : RN7 x F) (hb7 : 0 < ⟪F.N 7, -F.N 0⟫) (h4W : ⟪F.N 4, V025v x F⟫ < 0)
     (h3W : 0 < ⟪F.N 3, V025v x F⟫)
     (hz26 : ⟪x 2 - x 6, V025v x F⟫ < 0) (hz40 : 0 < ⟪x 4 - x 0, V025v x F⟫)
@@ -159,17 +159,17 @@ theorem rn7_closed_A (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain 
 
 /-! ### 4. The circle-236 view on the RH4 slice (A385 section 2) -/
 
-theorem w7g (u : ℝ³) (t : ℝ) :
+private theorem w7g (u : ℝ³) (t : ℝ) :
     ⟪u, w7 x t⟫ = ⟪u, x 0 - x 1⟫ + t * ⟪u, x 2 - x 1⟫ + (omega3 x - t) * ⟪u, x 6 - x 1⟫ := by
   simp [w7, inner_add_right, real_inner_smul_right]
 
-theorem zg0 (t : ℝ) :
+private theorem zg0 (t : ℝ) :
     ⟪x 0 - x 1, w7 x t⟫ = Gm x 0 0 + t * Gm x 0 1 + (omega3 x - t) * Gm x 0 2 := by
   rw [w7g]
   simp only [Gm, frameGram, Matrix.of_apply, Function.comp_apply, Fin.succ_zero_eq_one,
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.vecHead, Matrix.vecTail]
 
-theorem zg2 (t : ℝ) :
+private theorem zg2 (t : ℝ) :
     ⟪x 2 - x 1, w7 x t⟫ = Gm x 0 1 + t * Gm x 1 1 + (omega3 x - t) * Gm x 1 2 := by
   have hs01 : Gm x 1 0 = Gm x 0 1 := by
     simpa [Gm] using (congr_fun (congr_fun (Gm_symm x) 1) 0).symm
@@ -177,7 +177,7 @@ theorem zg2 (t : ℝ) :
   change Gm x 1 0 + t * Gm x 1 1 + (omega3 x - t) * Gm x 1 2 = _
   rw [hs01]
 
-theorem zg6 (t : ℝ) :
+private theorem zg6 (t : ℝ) :
     ⟪x 6 - x 1, w7 x t⟫ = Gm x 0 2 + t * Gm x 1 2 + (omega3 x - t) * Gm x 2 2 := by
   have hs02 : Gm x 2 0 = Gm x 0 2 := by
     simpa [Gm] using (congr_fun (congr_fun (Gm_symm x) 2) 0).symm
@@ -187,30 +187,30 @@ theorem zg6 (t : ℝ) :
   change Gm x 2 0 + t * Gm x 2 1 + (omega3 x - t) * Gm x 2 2 = _
   rw [hs02, hs12]
 
-theorem p3pos (F : S0xFac 9 s0x_S24 x) : 0 < Yf x 3 0 := by
+private theorem p3pos (F : S0xFac 9 s0x_S24 x) : 0 < Yf x 3 0 := by
   have hE := frameE_det_ne_of_fac F
   have hob := frameY_eq_obl hE 3
   rw [show Yf x 3 0 = oblX0 x 3 by simp [Yf, hob]]
   exact (Minimality.T24.M4.type24OfFac F).X0_pos (v := 3) (by decide)
 
-theorem p4pos (F : S0xFac 9 s0x_S24 x) : 0 < Yf x 4 0 := by
+private theorem p4pos (F : S0xFac 9 s0x_S24 x) : 0 < Yf x 4 0 := by
   have hE := frameE_det_ne_of_fac F
   have hob := frameY_eq_obl hE 4
   rw [show Yf x 4 0 = oblX0 x 4 by simp [Yf, hob]]
   exact (Minimality.T24.M4.type24OfFac F).X0_pos (v := 4) (by decide)
 
 /-- `z4 = a z0 + b z2 + c z6` on the circle. -/
-theorem zt4_eq (F : S0xFac 9 s0x_S24 x) (t : ℝ) :
+private theorem zt4_eq (F : S0xFac 9 s0x_S24 x) (t : ℝ) :
     zt x t 4 = Yf x 4 0 * zt x t 0 + Yf x 4 1 * zt x t 2 + Yf x 4 2 * zt x t 6 := by
   unfold zt
   rw [frame_vec F 4]
   simp only [inner_add_left, real_inner_smul_left]
 
-theorem zt1_eq (t : ℝ) : zt x t 1 = 0 := by simp [zt]
+private theorem zt1_eq (t : ℝ) : zt x t 1 = 0 := by simp [zt]
 
 /-- **The automatic inequalities (A385 section 2).**  On the `g02 = g12 = 0`, `N7 < 0` slice, for every
 `t > omega3`: `0 = z1 < z2`, `z0 < z2`, `z4 < z2` (the last with `a + b <= 1`). -/
-theorem rh4_z_facts (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hg02 : Gm x 0 2 = 0) (hg12 : Gm x 1 2 = 0)
+private theorem rh4_z_facts (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hg02 : Gm x 0 2 = 0) (hg12 : Gm x 1 2 = 0)
     (hN7 : ⟪F.N 7, V012 x⟫ < 0) (hab : Yf x 4 0 + Yf x 4 1 ≤ 1) {t : ℝ} (ht : omega3 x < t) :
     0 < zt x t 2 ∧ zt x t 0 < zt x t 2 ∧ zt x t 4 < zt x t 2 := by
   obtain ⟨hA, hB, hM, -⟩ := v012_pos_of_ob1 F hO
@@ -247,7 +247,7 @@ theorem rh4_z_facts (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hg02 : Gm x 0 2 = 0) 
   nlinarith [mul_pos ha (sub_pos.2 h20), mul_pos hc (neg_pos.2 z6neg),
     mul_nonneg (sub_nonneg.2 hab) h2pos.le]
 
-theorem trip_ne (F : S0xFac 9 s0x_S24 x) {ε : ℝ} (hε : ε ≠ 0) (t : ℝ) {i j : Fin 7} (hij : i ≠ j) :
+private theorem trip_ne (F : S0xFac 9 s0x_S24 x) {ε : ℝ} (hε : ε ≠ 0) (t : ℝ) {i j : Fin 7} (hij : i ≠ j) :
     ((⟪x i, w7 x t⟫, ⟪x i, w7v1 x ε⟫, ⟪x i, -(w7v2 x)⟫) : ℝ × ℝ × ℝ) ≠
       (⟪x j, w7 x t⟫, ⟪x j, w7v1 x ε⟫, ⟪x j, -(w7v2 x)⟫) := by
   intro h
@@ -294,17 +294,17 @@ theorem trip_ne (F : S0xFac 9 s0x_S24 x) {ε : ℝ} (hε : ε ≠ 0) (t : ℝ) {
 
 /-- Rim `0-1-2-3-4`. -/
 def c01234r : ZMod 5 → Fin 7 := ![0, 1, 2, 3, 4]
-theorem c01234r_inj : Function.Injective c01234r := by decide
-theorem cyc01234r : S0xCycUD s0x_S24 c01234r {0, 2, 3, 6} {1, 4, 5, 7, 8} := by decide
+private theorem c01234r_inj : Function.Injective c01234r := by decide
+private theorem cyc01234r : S0xCycUD s0x_S24 c01234r {0, 2, 3, 6} {1, 4, 5, 7, 8} := by decide
 
-theorem lt0_of_zt {t : ℝ} {a c : Fin 7} (h : zt x t a < zt x t c) : ⟪x a, w7 x t⟫ < ⟪x c, w7 x t⟫ := by
+private theorem lt0_of_zt {t : ℝ} {a c : Fin 7} (h : zt x t a < zt x t c) : ⟪x a, w7 x t⟫ < ⟪x c, w7 x t⟫ := by
   unfold zt at h; rw [inner_sub_left, inner_sub_left] at h; linarith
 
 /-- **A385 section 2 closer (strict form).**  On the `g02 = g12 = 0`, `N7 < 0` slice, the lex view
 `(w7 t, eps (x2 - x6), -(E1 + E2))` is Rupert on the rim `0-1-2-3-4` as soon as `t > max(o3, t8)`,
 `N3 . w7 t > 0`, `z2 <= z3`, and `0` is not a peak (`z0 < z1`, or `z0 < z4`, or `z0 = z4` broken by
 `eps`). -/
-theorem rh4_w7_close (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hC : CbarIn x)
+private theorem rh4_w7_close (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hC : CbarIn x)
     (hg02 : Gm x 0 2 = 0) (hg12 : Gm x 1 2 = 0) (hN7 : ⟪F.N 7, V012 x⟫ < 0)
     (hab : Yf x 4 0 + Yf x 4 1 ≤ 1) {t ε : ℝ} (hε : ε ≠ 0) (ht3 : omega3 x < t) (ht8 : t8 x < t)
     (hN3 : 0 < ⟪F.N 3, w7 x t⟫) (h23 : zt x t 2 ≤ zt x t 3)
@@ -378,7 +378,7 @@ def RH4Good (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
   ∃ t ε : ℝ, ε ≠ 0 ∧ omega3 x < t ∧ t8 x < t ∧ 0 < ⟪F.N 3, w7 x t⟫ ∧ zt x t 2 ≤ zt x t 3 ∧
     (zt x t 0 < 0 ∨ zt x t 0 < zt x t 4 ∨ (zt x t 0 = zt x t 4 ∧ ε * ⟪x 0 - x 4, x 2 - x 6⟫ < 0))
 
-theorem rh4_closed_of_good (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hC : CbarIn x)
+private theorem rh4_closed_of_good (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hC : CbarIn x)
     (hS : RH4Slice x F) (hG : RH4Good x F) : IsRupert (univ.image x) := by
   obtain ⟨hab, g02, g12, -, hN7, -⟩ := hS
   obtain ⟨t, ε, hε, h3, h8, hN3, h23, h0⟩ := hG

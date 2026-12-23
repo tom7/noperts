@@ -49,12 +49,12 @@ open scoped RealInnerProductSpace
 /-- Coordinates `(x, y, z)` in the orthogonal frame `A, N, E` at `v`. -/
 noncomputable def cpt (v A N E : ℝ³) (x y z : ℝ) : ℝ³ := v + x • A + y • N + z • E
 
-theorem cpt_sub (v A N E : ℝ³) (x y z x' y' z' : ℝ) :
+private theorem cpt_sub (v A N E : ℝ³) (x y z x' y' z' : ℝ) :
     cpt v A N E x y z - cpt v A N E x' y' z' =
       (x - x') • A + (y - y') • N + (z - z') • E := by
   simp only [cpt]; module
 
-theorem det3_coord (A N E : ℝ³) (a1 b1 c1 a2 b2 c2 a3 b3 c3 : ℝ) :
+private theorem det3_coord (A N E : ℝ³) (a1 b1 c1 a2 b2 c2 a3 b3 c3 : ℝ) :
     det3 (a1 • A + b1 • N + c1 • E) (a2 • A + b2 • N + c2 • E) (a3 • A + b3 • N + c3 • E) =
       det3 A N E * (a1 * (b2 * c3 - c2 * b3) - b1 * (a2 * c3 - c2 * a3) +
         c1 * (a2 * b3 - b2 * a3)) := by
@@ -107,24 +107,24 @@ namespace CObt
 
 variable (c : CObt)
 
-theorem hNA : ⟪c.N, c.A⟫ = 0 := by rw [real_inner_comm]; exact c.hAN
-theorem hEA : ⟪c.E, c.A⟫ = 0 := by rw [real_inner_comm]; exact c.hAE
-theorem hEN : ⟪c.E, c.N⟫ = 0 := by rw [real_inner_comm]; exact c.hNE
+private theorem hNA : ⟪c.N, c.A⟫ = 0 := by rw [real_inner_comm]; exact c.hAN
+private theorem hEA : ⟪c.E, c.A⟫ = 0 := by rw [real_inner_comm]; exact c.hAE
+private theorem hEN : ⟪c.E, c.N⟫ = 0 := by rw [real_inner_comm]; exact c.hNE
 
-theorem a2_pos : 0 < ⟪c.A, c.A⟫ := real_inner_self_pos.mpr c.hA
-theorem n2_pos : 0 < ⟪c.N, c.N⟫ := real_inner_self_pos.mpr c.hN
-theorem e2_pos : 0 < ⟪c.E, c.E⟫ := real_inner_self_pos.mpr c.hE
+private theorem a2_pos : 0 < ⟪c.A, c.A⟫ := real_inner_self_pos.mpr c.hA
+private theorem n2_pos : 0 < ⟪c.N, c.N⟫ := real_inner_self_pos.mpr c.hN
+private theorem e2_pos : 0 < ⟪c.E, c.E⟫ := real_inner_self_pos.mpr c.hE
 
-theorem inner_coord_A (a b d : ℝ) : ⟪a • c.A + b • c.N + d • c.E, c.A⟫ = a * ⟪c.A, c.A⟫ := by
+private theorem inner_coord_A (a b d : ℝ) : ⟪a • c.A + b • c.N + d • c.E, c.A⟫ = a * ⟪c.A, c.A⟫ := by
   simp only [inner_add_left, real_inner_smul_left, c.hNA, c.hEA]; ring
 
-theorem inner_coord_N (a b d : ℝ) : ⟪a • c.A + b • c.N + d • c.E, c.N⟫ = b * ⟪c.N, c.N⟫ := by
+private theorem inner_coord_N (a b d : ℝ) : ⟪a • c.A + b • c.N + d • c.E, c.N⟫ = b * ⟪c.N, c.N⟫ := by
   simp only [inner_add_left, real_inner_smul_left, c.hAN, c.hEN]; ring
 
-theorem inner_coord_E (a b d : ℝ) : ⟪a • c.A + b • c.N + d • c.E, c.E⟫ = d * ⟪c.E, c.E⟫ := by
+private theorem inner_coord_E (a b d : ℝ) : ⟪a • c.A + b • c.N + d • c.E, c.E⟫ = d * ⟪c.E, c.E⟫ := by
   simp only [inner_add_left, real_inner_smul_left, c.hAE, c.hNE]; ring
 
-theorem coord_eq_zero {a b d : ℝ} (h : a • c.A + b • c.N + d • c.E = 0) :
+private theorem coord_eq_zero {a b d : ℝ} (h : a • c.A + b • c.N + d • c.E = 0) :
     a = 0 ∧ b = 0 ∧ d = 0 := by
   have h1 := c.inner_coord_A a b d
   have h2 := c.inner_coord_N a b d
@@ -135,7 +135,7 @@ theorem coord_eq_zero {a b d : ℝ} (h : a • c.A + b • c.N + d • c.E = 0) 
   · exact (mul_eq_zero.mp h2.symm).resolve_right c.n2_pos.ne'
   · exact (mul_eq_zero.mp h3.symm).resolve_right c.e2_pos.ne'
 
-theorem cpt_inj {x y z x' y' z' : ℝ}
+private theorem cpt_inj {x y z x' y' z' : ℝ}
     (h : cpt c.v c.A c.N c.E x y z = cpt c.v c.A c.N c.E x' y' z') :
     x = x' ∧ y = y' ∧ z = z' := by
   have h0 : cpt c.v c.A c.N c.E x y z - cpt c.v c.A c.N c.E x' y' z' = 0 := sub_eq_zero.mpr h
@@ -146,25 +146,25 @@ theorem cpt_inj {x y z x' y' z' : ℝ}
 /-- The determinant of the frame. -/
 noncomputable def D : ℝ := det3 c.A c.N c.E
 
-theorem D_smul (w : ℝ³) :
+private theorem D_smul (w : ℝ³) :
     c.D • w = ⟪w, c.A⟫ • cross c.N c.E + ⟪w, c.N⟫ • cross c.E c.A + ⟪w, c.E⟫ • cross c.A c.N := by
   ext i
   fin_cases i <;>
   simp [D, det3, cross, PiLp.inner_apply, Fin.sum_univ_three] <;> ring
 
-theorem gram_det (A N E : ℝ³) : det3 A N E ^ 2 = ⟪A, A⟫ * ⟪N, N⟫ * ⟪E, E⟫ +
+private theorem gram_det (A N E : ℝ³) : det3 A N E ^ 2 = ⟪A, A⟫ * ⟪N, N⟫ * ⟪E, E⟫ +
     2 * ⟪A, N⟫ * ⟪N, E⟫ * ⟪E, A⟫ - ⟪A, A⟫ * ⟪N, E⟫ ^ 2 - ⟪N, N⟫ * ⟪E, A⟫ ^ 2 -
     ⟪E, E⟫ * ⟪A, N⟫ ^ 2 := by
   simp only [det3, cross, PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial]
   simp
   ring
 
-theorem D_sq : c.D ^ 2 = ⟪c.A, c.A⟫ * ⟪c.N, c.N⟫ * ⟪c.E, c.E⟫ := by
+private theorem D_sq : c.D ^ 2 = ⟪c.A, c.A⟫ * ⟪c.N, c.N⟫ * ⟪c.E, c.E⟫ := by
   have := gram_det c.A c.N c.E
   rw [c.hAN, c.hNE, c.hEA] at this
   simpa [D] using this
 
-theorem D_ne : c.D ≠ 0 := by
+private theorem D_ne : c.D ≠ 0 := by
   intro h0
   have := c.D_sq
   rw [h0] at this
@@ -172,10 +172,10 @@ theorem D_ne : c.D ≠ 0 := by
     mul_pos (mul_pos c.a2_pos c.n2_pos) c.e2_pos
   nlinarith
 
-theorem DD_pos : 0 < c.D * c.D := mul_self_pos.mpr c.D_ne
+private theorem DD_pos : 0 < c.D * c.D := mul_self_pos.mpr c.D_ne
 
 /-- Every vector is its expansion in the orthogonal frame. -/
-theorem expand (w : ℝ³) : w = (⟪w, c.A⟫ / ⟪c.A, c.A⟫) • c.A + (⟪w, c.N⟫ / ⟪c.N, c.N⟫) • c.N +
+private theorem expand (w : ℝ³) : w = (⟪w, c.A⟫ / ⟪c.A, c.A⟫) • c.A + (⟪w, c.N⟫ / ⟪c.N, c.N⟫) • c.N +
     (⟪w, c.E⟫ / ⟪c.E, c.E⟫) • c.E := by
   have hD := c.D_ne
   have hA := c.D_smul c.A
@@ -203,7 +203,7 @@ theorem expand (w : ℝ³) : w = (⟪w, c.A⟫ / ⟪c.A, c.A⟫) • c.A + (⟪w
 /-! #### The seven points -/
 
 /-- The apex `v` in frame coordinates. -/
-theorem v_eq : c.v = cpt c.v c.A c.N c.E 0 0 0 := by simp [cpt]
+private theorem v_eq : c.v = cpt c.v c.A c.N c.E 0 0 0 := by simp [cpt]
 
 /-- The far end `p = v + A` of `F1`. -/
 noncomputable def pP : ℝ³ := cpt c.v c.A c.N c.E 1 0 0
@@ -223,7 +223,7 @@ noncomputable def V : Finset ℝ³ := by
   classical
   exact {c.v, c.pP, c.M1, c.M2, c.Bq, c.N1, c.N2}
 
-theorem det3_cpt_A (x0 y0 z0 x1 y1 z1 x2 y2 z2 : ℝ) :
+private theorem det3_cpt_A (x0 y0 z0 x1 y1 z1 x2 y2 z2 : ℝ) :
     det3 (cpt c.v c.A c.N c.E x1 y1 z1 - cpt c.v c.A c.N c.E x0 y0 z0)
       (cpt c.v c.A c.N c.E x2 y2 z2 - cpt c.v c.A c.N c.E x0 y0 z0) c.A =
       c.D * ((y1 - y0) * (z2 - z0) - (z1 - z0) * (y2 - y0)) := by
@@ -232,7 +232,7 @@ theorem det3_cpt_A (x0 y0 z0 x1 y1 z1 x2 y2 z2 : ℝ) :
   simp only [one_smul, zero_smul, add_zero] at h
   rw [h]; unfold D; ring
 
-theorem det3_cpt_E (x0 y0 z0 x1 y1 z1 x2 y2 z2 : ℝ) :
+private theorem det3_cpt_E (x0 y0 z0 x1 y1 z1 x2 y2 z2 : ℝ) :
     det3 (cpt c.v c.A c.N c.E x1 y1 z1 - cpt c.v c.A c.N c.E x0 y0 z0)
       (cpt c.v c.A c.N c.E x2 y2 z2 - cpt c.v c.A c.N c.E x0 y0 z0) c.E =
       c.D * ((x1 - x0) * (y2 - y0) - (y1 - y0) * (x2 - x0)) := by
@@ -241,7 +241,7 @@ theorem det3_cpt_E (x0 y0 z0 x1 y1 z1 x2 y2 z2 : ℝ) :
   simp only [one_smul, zero_smul, add_zero, zero_add] at h
   rw [h]; unfold D; ring
 
-theorem pos_DD {q : ℝ} (h : 0 < q) : 0 < c.D * (c.D * q) := by
+private theorem pos_DD {q : ℝ} (h : 0 < q) : 0 < c.D * (c.D * q) := by
   rw [← mul_assoc]; exact mul_pos c.DD_pos h
 
 /-! #### Rim edges and the absence of persistent double normals -/
@@ -263,7 +263,7 @@ theorem Edge.rim {P Q : ℝ³} (h : c.Edge P Q) : c.IsRim P ∧ c.IsRim Q := by
   rcases h with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
   simp
 
-theorem seg_cpt {x y z x' y' z' : ℝ} {Y : ℝ³}
+private theorem seg_cpt {x y z x' y' z' : ℝ} {Y : ℝ³}
     (h : Y ∈ segment ℝ (cpt c.v c.A c.N c.E x y z) (cpt c.v c.A c.N c.E x' y' z')) :
     ∃ a b : ℝ, 0 ≤ a ∧ 0 ≤ b ∧ a + b = 1 ∧
       Y = cpt c.v c.A c.N c.E (a * x + b * x') (a * y + b * y') (a * z + b * z') := by
@@ -273,21 +273,21 @@ theorem seg_cpt {x y z x' y' z' : ℝ} {Y : ℝ³}
   simp only [cpt]; module
 
 /-- The coordinates of a difference of two points. -/
-theorem inner_cpt_sub_A (x y z x' y' z' : ℝ) :
+private theorem inner_cpt_sub_A (x y z x' y' z' : ℝ) :
     ⟪cpt c.v c.A c.N c.E x y z - cpt c.v c.A c.N c.E x' y' z', c.A⟫ = (x - x') * ⟪c.A, c.A⟫ := by
   rw [cpt_sub, c.inner_coord_A]
 
-theorem inner_cpt_sub_N (x y z x' y' z' : ℝ) :
+private theorem inner_cpt_sub_N (x y z x' y' z' : ℝ) :
     ⟪cpt c.v c.A c.N c.E x y z - cpt c.v c.A c.N c.E x' y' z', c.N⟫ = (y - y') * ⟪c.N, c.N⟫ := by
   rw [cpt_sub, c.inner_coord_N]
 
-theorem inner_cpt_sub_E (x y z x' y' z' : ℝ) :
+private theorem inner_cpt_sub_E (x y z x' y' z' : ℝ) :
     ⟪cpt c.v c.A c.N c.E x y z - cpt c.v c.A c.N c.E x' y' z', c.E⟫ = (z - z') * ⟪c.E, c.E⟫ := by
   rw [cpt_sub, c.inner_coord_E]
 
 /-- Real core for the edges `(M-, F)`: a chord point and an edge point at the same depth
 and height must be the vertex `M-`. -/
-theorem keyM2 (xF zF : ℝ) (hx : xF ≤ 0) (hz : zF ≤ 0) {a b a' b' : ℝ}
+private theorem keyM2 (xF zF : ℝ) (hx : xF ≤ 0) (hz : zF ≤ 0) {a b a' b' : ℝ}
     (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1) (ha' : 0 ≤ a') (hb' : 0 ≤ b') (hab' : a' + b' = 1)
     (e1 : a' * c.t1 + b' * c.t2 = a * c.t2 + b * xF)
     (e2 : a' * c.h1 + b' * (-c.h2) = a * (-c.h2) + b * zF) : b = 0 := by
@@ -300,7 +300,7 @@ theorem keyM2 (xF zF : ℝ) (hx : xF ≤ 0) (hz : zF ≤ 0) {a b a' b' : ℝ}
   linarith only [mul_pos (sub_pos.mpr hlt) h2, mul_nonneg ha' h1.le, mul_nonneg hbpos.le (neg_nonneg.mpr hx), e1]
 
 /-- Real core for the edges `(M+, F)`. -/
-theorem keyM1 (xF zF : ℝ) (hx : xF ≤ 0) (hz : 0 ≤ zF) {a b a' b' : ℝ}
+private theorem keyM1 (xF zF : ℝ) (hx : xF ≤ 0) (hz : 0 ≤ zF) {a b a' b' : ℝ}
     (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1) (ha' : 0 ≤ a') (hb' : 0 ≤ b') (hab' : a' + b' = 1)
     (e1 : a' * c.t1 + b' * c.t2 = a * c.t1 + b * xF)
     (e2 : a' * c.h1 + b' * (-c.h2) = a * c.h1 + b * zF) : b = 0 := by
@@ -313,7 +313,7 @@ theorem keyM1 (xF zF : ℝ) (hx : xF ≤ 0) (hz : 0 ≤ zF) {a b a' b' : ℝ}
   linarith only [mul_pos (sub_pos.mpr hlt) h1, mul_nonneg hb' h2.le, mul_nonneg hbpos.le (neg_nonneg.mpr hx), e1]
 
 /-- Real core for the edges between far corners. -/
-theorem keyFF (xP xQ : ℝ) (hP : xP ≤ 0) (hQ : xQ ≤ 0) {a b a' b' : ℝ}
+private theorem keyFF (xP xQ : ℝ) (hP : xP ≤ 0) (hQ : xQ ≤ 0) {a b a' b' : ℝ}
     (ha : 0 ≤ a) (hb : 0 ≤ b) (ha' : 0 ≤ a') (hb' : 0 ≤ b') (hab' : a' + b' = 1)
     (e1 : a' * c.t1 + b' * c.t2 = a * xP + b * xQ) : False := by
   have h1 := c.ht1; have h2 := c.ht2
@@ -326,7 +326,7 @@ theorem keyFF (xP xQ : ℝ) (hP : xP ≤ 0) (hQ : xQ ≤ 0) {a b a' b' : ℝ}
       subst this; linarith only [h2]
   linarith only [mul_nonneg ha (neg_nonneg.mpr hP), mul_nonneg hb (neg_nonneg.mpr hQ), e1, this]
 
-theorem key_gen {xP yP zP xQ yQ zQ : ℝ}
+private theorem key_gen {xP yP zP xQ yQ zQ : ℝ}
     (hreal : ∀ a b a' b' : ℝ, 0 ≤ a → 0 ≤ b → a + b = 1 → 0 ≤ a' → 0 ≤ b' → a' + b' = 1 →
       a' * c.t1 + b' * c.t2 = a * xP + b * xQ →
       a' * c.h1 + b' * (-c.h2) = a * zP + b * zQ → a' * 0 + b' * 0 = a * yP + b * yQ)
@@ -344,7 +344,7 @@ theorem key_gen {xP yP zP xQ yQ zQ : ℝ}
   have := hreal a b a' b' ha hb hab ha' hb' hab' (by linarith only [h1]) (by linarith only [h2])
   rw [this]; ring
 
-theorem key' {P Q : ℝ³} (h : c.EdgeU P Q) {Y Y' : ℝ³} (hY : Y ∈ segment ℝ P Q)
+private theorem key' {P Q : ℝ³} (h : c.EdgeU P Q) {Y Y' : ℝ³} (hY : Y ∈ segment ℝ P Q)
     (hY' : Y' ∈ segment ℝ c.M1 c.M2) (hA : ⟪Y' - Y, c.A⟫ = 0) (hE : ⟪Y' - Y, c.E⟫ = 0) :
     ⟪Y' - Y, c.N⟫ = 0 := by
   have hsb : c.s1 * c.b ≤ 0 := mul_nonpos_of_nonneg_of_nonpos c.hs1.le c.hb
@@ -368,7 +368,7 @@ theorem key' {P Q : ℝ³} (h : c.EdgeU P Q) {Y Y' : ℝ³} (hY : Y ∈ segment 
     have := c.keyM1 (c.s1 * c.b) c.k1 hsb c.hk1.le ha hb hab ha' hb' hab' e1 e2
     rw [this]; ring
 
-theorem key {P Q : ℝ³} (h : c.Edge P Q) {Y Y' : ℝ³} (hY : Y ∈ segment ℝ P Q)
+private theorem key {P Q : ℝ³} (h : c.Edge P Q) {Y Y' : ℝ³} (hY : Y ∈ segment ℝ P Q)
     (hY' : Y' ∈ segment ℝ c.M1 c.M2) (hA : ⟪Y' - Y, c.A⟫ = 0) (hE : ⟪Y' - Y, c.E⟫ = 0) :
     ⟪Y' - Y, c.N⟫ = 0 := by
   rcases h with h | h
@@ -376,7 +376,7 @@ theorem key {P Q : ℝ³} (h : c.Edge P Q) {Y Y' : ℝ³} (hY : Y ∈ segment �
   · rw [segment_symm] at hY
     exact c.key' h hY hY' hA hE
 
-theorem vd {P Q : ℝ³} (hP : c.IsRim P) (hQ : c.IsRim Q) (hA : ⟪Q - P, c.A⟫ = 0)
+private theorem vd {P Q : ℝ³} (hP : c.IsRim P) (hQ : c.IsRim Q) (hA : ⟪Q - P, c.A⟫ = 0)
     (hE : ⟪Q - P, c.E⟫ = 0) : Q = P := by
   have hsb : c.s1 * c.b ≤ 0 := mul_nonpos_of_nonneg_of_nonpos c.hs1.le c.hb
   have hsb2 : c.s2 * c.b ≤ 0 := mul_nonpos_of_nonneg_of_nonpos c.hs2.le c.hb
@@ -394,7 +394,7 @@ theorem vd {P Q : ℝ³} (hP : c.IsRim P) (hQ : c.IsRim Q) (hA : ⟪Q - P, c.A�
      have h2 := (mul_eq_zero.mp hE).resolve_right c.e2_pos.ne'
      linarith only [g1, g2, h1, h2, hsb, hsb2, k1, k2, t1, t2])
 
-theorem ec {P Q : ℝ³} (h : c.Edge P Q) (hN : ⟪Q - P, c.N⟫ = 0) :
+private theorem ec {P Q : ℝ³} (h : c.Edge P Q) (hN : ⟪Q - P, c.N⟫ = 0) :
     (P = c.M1 ∧ Q = c.M2) ∨ (P = c.M2 ∧ Q = c.M1) := by
   have s1 := c.hs1; have s1' := c.hs1'; have s2 := c.hs2; have s2' := c.hs2'
   unfold Edge EdgeU at h
@@ -409,14 +409,14 @@ theorem ec {P Q : ℝ³} (h : c.Edge P Q) (hN : ⟪Q - P, c.N⟫ = 0) :
      have h1 := (mul_eq_zero.mp hN).resolve_right c.n2_pos.ne'
      linarith only [h1, s1, s1', s2, s2'])
 
-theorem inner_perpTo_self' (w e : ℝ³) : ⟪perpTo w e, e⟫ = 0 := by
+private theorem inner_perpTo_self' (w e : ℝ³) : ⟪perpTo w e, e⟫ = 0 := by
   by_cases he : ⟪e, e⟫ = 0
   · have : e = 0 := inner_self_eq_zero.mp he
     rw [this, inner_zero_right]
   · simp only [perpTo, inner_sub_left, real_inner_smul_left]
     rw [div_mul_cancel₀ _ he, sub_self]
 
-theorem ln {l : ℝ³} (hl : l ≠ 0) (hA : ⟪l, c.A⟫ = 0) (hE : ⟪l, c.E⟫ = 0) :
+private theorem ln {l : ℝ³} (hl : l ≠ 0) (hA : ⟪l, c.A⟫ = 0) (hE : ⟪l, c.E⟫ = 0) :
     ∃ κ : ℝ, κ ≠ 0 ∧ l = κ • c.N := by
   refine ⟨⟪l, c.N⟫ / ⟪c.N, c.N⟫, ?_, ?_⟩
   · intro h0
@@ -428,7 +428,7 @@ theorem ln {l : ℝ³} (hl : l ≠ 0) (hA : ⟪l, c.A⟫ = 0) (hE : ⟪l, c.E⟫
     rw [hA, hE] at this
     simpa using this
 
-theorem noBad {k : ℕ} [NeZero k] (x : ZMod k → ℝ³) (hedge : ∀ i, c.Edge (x i) (x (i + 1))) :
+private theorem noBad {k : ℕ} [NeZero k] (x : ZMod k → ℝ³) (hedge : ∀ i, c.Edge (x i) (x (i + 1))) :
     NoBadNormalR x c.A c.E := by
   intro i j hov l hl
   by_contra hcon
@@ -510,7 +510,7 @@ theorem noBad {k : ℕ} [NeZero k] (x : ZMod k → ℝ³) (hedge : ∀ i, c.Edge
 
 /-! #### The middles lie over the chord -/
 
-theorem mid_gen (X t s δ : ℝ)
+private theorem mid_gen (X t s δ : ℝ)
     (hs : s * ((c.t2 - c.t1) * t + c.h1 + c.h2) = c.h1 + t * (X - c.t1))
     (hδ : δ = X - c.t1 - s * (c.t2 - c.t1)) :
     cpt c.v c.A c.N c.E X 0 0 = c.M1 + s • (c.M2 - c.M1) + δ • (c.A + t • c.E) := by
@@ -521,7 +521,7 @@ theorem mid_gen (X t s δ : ℝ)
     simp only [M1, M2, cpt]; module
   rw [this, hx, hz]
 
-theorem mid_v : ∀ᶠ t in 𝓝[>] (0 : ℝ), ∃ s δ : ℝ, 0 < s ∧ s < 1 ∧ δ ≠ 0 ∧
+private theorem mid_v : ∀ᶠ t in 𝓝[>] (0 : ℝ), ∃ s δ : ℝ, 0 < s ∧ s < 1 ∧ δ ≠ 0 ∧
     c.v = c.M1 + s • (c.M2 - c.M1) + δ • (c.A + t • c.E) := by
   have e1 := eventually_pos_affine (A := c.h1 + c.h2) (B := c.t2 - c.t1) (Or.inl (by linarith only [c.hh1, c.hh2]))
   have e2 := eventually_pos_affine (A := c.h1) (B := -c.t1) (Or.inl c.hh1)
@@ -540,7 +540,7 @@ theorem mid_v : ∀ᶠ t in 𝓝[>] (0 : ℝ), ∃ s δ : ℝ, 0 < s ∧ s < 1 �
   · rw [← c.mid_gen 0 t _ _ (div_mul_cancel₀ _ hden.ne') rfl]
     simp [cpt]
 
-theorem mid_p : ∀ᶠ t in 𝓝[>] (0 : ℝ), ∃ s δ : ℝ, 0 < s ∧ s < 1 ∧ δ ≠ 0 ∧
+private theorem mid_p : ∀ᶠ t in 𝓝[>] (0 : ℝ), ∃ s δ : ℝ, 0 < s ∧ s < 1 ∧ δ ≠ 0 ∧
     c.pP = c.M1 + s • (c.M2 - c.M1) + δ • (c.A + t • c.E) := by
   have e1 := eventually_pos_affine (A := c.h1 + c.h2) (B := c.t2 - c.t1) (Or.inl (by linarith only [c.hh1, c.hh2]))
   have e2 := eventually_pos_affine (A := c.h2) (B := -(1 - c.t2)) (Or.inl c.hh2)
@@ -561,13 +561,13 @@ theorem mid_p : ∀ᶠ t in 𝓝[>] (0 : ℝ), ∃ s δ : ℝ, 0 < s ∧ s < 1 �
 
 /-! #### The slide along `F1`'s circle -/
 
-theorem rim_mem_V {P : ℝ³} (h : c.IsRim P) : P ∈ c.V := by
+private theorem rim_mem_V {P : ℝ³} (h : c.IsRim P) : P ∈ c.V := by
   classical
   unfold IsRim at h
   unfold V
   rcases h with rfl | rfl | rfl | rfl | rfl <;> simp
 
-theorem rim_ne_v {P : ℝ³} (h : c.IsRim P) : P ≠ c.v := by
+private theorem rim_ne_v {P : ℝ³} (h : c.IsRim P) : P ≠ c.v := by
   intro hP
   have hv := c.v_eq
   unfold IsRim at h
@@ -578,7 +578,7 @@ theorem rim_ne_v {P : ℝ³} (h : c.IsRim P) : P ≠ c.v := by
     have := c.cpt_inj hP
     linarith only [this.1, this.2.1, this.2.2, g2, s1, s2, t1]
 
-theorem rim_ne_p {P : ℝ³} (h : c.IsRim P) : P ≠ c.pP := by
+private theorem rim_ne_p {P : ℝ³} (h : c.IsRim P) : P ≠ c.pP := by
   intro hP
   unfold IsRim at h
   have t1 := c.ht1; have g1 := c.hh1; have g2 := c.hh2
@@ -635,13 +635,13 @@ theorem slide_core {k : ℕ} [NeZero k] (hk : 3 ≤ k) (x : ZMod k → ℝ³)
 
 /-! #### The tests at the horizontal view -/
 
-theorem st_pos {x0 y0 z0 x1 y1 z1 x2 y2 z2 : ℝ}
+private theorem st_pos {x0 y0 z0 x1 y1 z1 x2 y2 z2 : ℝ}
     (h : 0 < (y1 - y0) * (z2 - z0) - (z1 - z0) * (y2 - y0)) :
     SlideTest c.D (cpt c.v c.A c.N c.E x1 y1 z1 - cpt c.v c.A c.N c.E x0 y0 z0)
       (cpt c.v c.A c.N c.E x2 y2 z2 - cpt c.v c.A c.N c.E x0 y0 z0) c.A c.E :=
   Or.inl (by rw [det3_cpt_A]; exact c.pos_DD h)
 
-theorem st_zero {x0 y0 z0 x1 y1 z1 x2 y2 z2 : ℝ}
+private theorem st_zero {x0 y0 z0 x1 y1 z1 x2 y2 z2 : ℝ}
     (h0 : (y1 - y0) * (z2 - z0) - (z1 - z0) * (y2 - y0) = 0)
     (h1 : 0 < (x1 - x0) * (y2 - y0) - (y1 - y0) * (x2 - x0)) :
     SlideTest c.D (cpt c.v c.A c.N c.E x1 y1 z1 - cpt c.v c.A c.N c.E x0 y0 z0)
@@ -649,8 +649,8 @@ theorem st_zero {x0 y0 z0 x1 y1 z1 x2 y2 z2 : ℝ}
   Or.inr ⟨by rw [det3_cpt_A, h0, mul_zero], by rw [det3_cpt_E]; exact c.pos_DD h1⟩
 
 /-- The derivative terms of the two corners that can sit on a rim edge. -/
-theorem d1_pos : 0 < c.t1 * (1 - c.s1) := mul_pos c.ht1 (sub_pos.mpr c.hs1')
-theorem d2_pos : 0 < c.t2 * (1 - c.s2) := mul_pos c.ht2 (sub_pos.mpr c.hs2')
+private theorem d1_pos : 0 < c.t1 * (1 - c.s1) := mul_pos c.ht1 (sub_pos.mpr c.hs1')
+private theorem d2_pos : 0 < c.t2 * (1 - c.s2) := mul_pos c.ht2 (sub_pos.mpr c.hs2')
 
 /-- Depth differences along the slide. -/
 theorem depth_sub (x y z x' y' z' t : ℝ) :
@@ -660,7 +660,7 @@ theorem depth_sub (x y z x' y' z' t : ℝ) :
 
 /-! #### The four regimes -/
 
-theorem rim_distinct : c.M1 ≠ c.M2 ∧ c.M1 ≠ c.N2 ∧ c.M1 ≠ c.Bq ∧ c.M1 ≠ c.N1 ∧ c.M2 ≠ c.N2 ∧
+private theorem rim_distinct : c.M1 ≠ c.M2 ∧ c.M1 ≠ c.N2 ∧ c.M1 ≠ c.Bq ∧ c.M1 ≠ c.N1 ∧ c.M2 ≠ c.N2 ∧
     c.M2 ≠ c.Bq ∧ c.M2 ≠ c.N1 ∧ c.N2 ≠ c.Bq ∧ c.N2 ≠ c.N1 ∧ c.Bq ≠ c.N1 := by
   have t1 := c.ht1; have g1 := c.hh1; have g2 := c.hh2; have k1 := c.hk1; have k2 := c.hk2
   have s1 := c.hs1; have s2 := c.hs2; have s1' := c.hs1'; have s2' := c.hs2'
@@ -669,7 +669,7 @@ theorem rim_distinct : c.M1 ≠ c.M2 ∧ c.M1 ≠ c.N2 ∧ c.M1 ≠ c.Bq ∧ c.M
     have := c.cpt_inj h
     linarith only [this.1, this.2.1, this.2.2, g1, g2, k1, k2, s1, s1', s2, s2']
 
-theorem facts0 : 0 < (c.h1 + c.h2) * c.s2 ∧ 0 < c.h1 + c.h2 ∧ 0 < (c.h1 + c.h2) * c.s1 ∧
+private theorem facts0 : 0 < (c.h1 + c.h2) * c.s2 ∧ 0 < c.h1 + c.h2 ∧ 0 < (c.h1 + c.h2) * c.s1 ∧
     0 < c.k2 + c.h1 * (1 - c.s2) ∧ 0 < c.k1 + c.h2 * (1 - c.s1) ∧
     0 < (1 - c.s2) * c.k1 + c.k2 * (1 - c.s1) := by
   have g1 := c.hh1; have g2 := c.hh2; have k1 := c.hk1; have k2 := c.hk2
@@ -679,13 +679,13 @@ theorem facts0 : 0 < (c.h1 + c.h2) * c.s2 ∧ 0 < c.h1 + c.h2 ∧ 0 < (c.h1 + c.
   · linarith only [mul_pos g2 (sub_pos.mpr s1'), k1]
   · linarith only [mul_pos (sub_pos.mpr s2') k1, mul_pos k2 (sub_pos.mpr s1')]
 
-theorem f135 (hc1 : 0 ≤ c.k1 - c.h1 * (1 - c.s1)) :
+private theorem f135 (hc1 : 0 ≤ c.k1 - c.h1 * (1 - c.s1)) :
     0 < c.s2 * (c.k1 - c.h1) + c.s1 * (c.k2 + c.h1) := by
   have g1 := c.hh1; have k2 := c.hk2
   have s1 := c.hs1; have s2 := c.hs2; have s1' := c.hs1'; have s2' := c.hs2'
   linarith only [mul_pos s1 (add_pos k2 (mul_pos g1 (sub_pos.mpr s2'))), mul_nonneg s2.le hc1]
 
-theorem f235 (hc2 : 0 ≤ c.k2 - c.h2 * (1 - c.s2)) :
+private theorem f235 (hc2 : 0 ≤ c.k2 - c.h2 * (1 - c.s2)) :
     0 < c.s1 * (c.k2 - c.h2) + c.s2 * (c.k1 + c.h2) := by
   have g2 := c.hh2; have k1 := c.hk1
   have s1 := c.hs1; have s2 := c.hs2; have s1' := c.hs1'; have s2' := c.hs2'
@@ -693,27 +693,27 @@ theorem f235 (hc2 : 0 ≤ c.k2 - c.h2 * (1 - c.s2)) :
 
 /-! #### Unimodality along the slide -/
 
-theorem V_cases {y : ℝ³} (hy : y ∈ c.V) : y = c.v ∨ y = c.pP ∨ c.IsRim y := by
+private theorem V_cases {y : ℝ³} (hy : y ∈ c.V) : y = c.v ∨ y = c.pP ∨ c.IsRim y := by
   classical
   simp only [V, Finset.mem_insert, Finset.mem_singleton] at hy
   unfold IsRim
   simp only [or_assoc, or_comm, or_left_comm] at hy ⊢; exact hy
 
-theorem dz_N2_M2 (t : ℝ)
+private theorem dz_N2_M2 (t : ℝ)
     (h : 0 < (c.t2 - c.s2 * c.b) * ⟪c.A, c.A⟫ + t * ((c.k2 - c.h2) * ⟪c.E, c.E⟫)) :
     ⟪c.N2, c.A + t • c.E⟫ < ⟪c.M2, c.A + t • c.E⟫ := by
   have := c.depth_sub (c.s2 * c.b) c.s2 (-c.k2) c.t2 0 (-c.h2) t
   simp only [N2, M2]
   linarith only [h, this]
 
-theorem dz_N1_M1 (t : ℝ)
+private theorem dz_N1_M1 (t : ℝ)
     (h : 0 < (c.t1 - c.s1 * c.b) * ⟪c.A, c.A⟫ + t * ((c.h1 - c.k1) * ⟪c.E, c.E⟫)) :
     ⟪c.N1, c.A + t • c.E⟫ < ⟪c.M1, c.A + t • c.E⟫ := by
   have := c.depth_sub (c.s1 * c.b) c.s1 c.k1 c.t1 0 c.h1 t
   simp only [N1, M1]
   linarith only [h, this]
 
-theorem dz_B_N1 (t : ℝ) (ht : 0 < t) :
+private theorem dz_B_N1 (t : ℝ) (ht : 0 < t) :
     ⟪c.Bq, c.A + t • c.E⟫ < ⟪c.N1, c.A + t • c.E⟫ := by
   have := c.depth_sub c.b 1 0 (c.s1 * c.b) c.s1 c.k1 t
   simp only [Bq, N1]
@@ -722,24 +722,24 @@ theorem dz_B_N1 (t : ℝ) (ht : 0 < t) :
       c.a2_pos.le
   linarith only [mul_pos (mul_pos ht c.hk1) c.e2_pos, h1, this]
 
-theorem dz_B_M1 (t : ℝ) (ht : 0 < t) :
+private theorem dz_B_M1 (t : ℝ) (ht : 0 < t) :
     ⟪c.Bq, c.A + t • c.E⟫ < ⟪c.M1, c.A + t • c.E⟫ := by
   have := c.depth_sub c.b 1 0 c.t1 0 c.h1 t
   simp only [Bq, M1]
   linarith only [mul_pos (mul_pos ht c.hh1) c.e2_pos, mul_pos c.ht1 c.a2_pos, mul_nonpos_of_nonpos_of_nonneg c.hb c.a2_pos.le, this]
 
-theorem ev_N2_M2 : ∀ᶠ t in 𝓝[>] (0 : ℝ),
+private theorem ev_N2_M2 : ∀ᶠ t in 𝓝[>] (0 : ℝ),
     0 < (c.t2 - c.s2 * c.b) * ⟪c.A, c.A⟫ + t * ((c.k2 - c.h2) * ⟪c.E, c.E⟫) := by
   refine eventually_pos_affine (Or.inl (mul_pos ?_ c.a2_pos))
   linarith only [mul_nonpos_of_nonneg_of_nonpos c.hs2.le c.hb, c.ht2]
 
-theorem ev_N1_M1 : ∀ᶠ t in 𝓝[>] (0 : ℝ),
+private theorem ev_N1_M1 : ∀ᶠ t in 𝓝[>] (0 : ℝ),
     0 < (c.t1 - c.s1 * c.b) * ⟪c.A, c.A⟫ + t * ((c.h1 - c.k1) * ⟪c.E, c.E⟫) := by
   refine eventually_pos_affine (Or.inl (mul_pos ?_ c.a2_pos))
   linarith only [mul_nonpos_of_nonneg_of_nonpos c.hs1.le c.hb, c.ht1]
 
 /-- Regime with both far middles corners of the rim (`N+`: `c1 ≥ 0`, `N-`: `c2 > 0`). -/
-theorem regime5 (hc1 : 0 ≤ c.k1 - c.h1 * (1 - c.s1)) (hc2 : 0 < c.k2 - c.h2 * (1 - c.s2)) :
+private theorem regime5 (hc1 : 0 ≤ c.k1 - c.h1 * (1 - c.s1)) (hc2 : 0 < c.k2 - c.h2 * (1 - c.s2)) :
     IsRupert c.V := by
   classical
   obtain ⟨f123, f124, f125, f134, f245, f345⟩ := c.facts0
@@ -799,7 +799,7 @@ theorem regime5 (hc1 : 0 ≤ c.k1 - c.h1 * (1 - c.s1)) (hc2 : 0 < c.k2 - c.h2 * 
     first | rfl | (exfalso; linarith only [hi.1, hi.2, hj.1, hj.2, z2, z3, z4])
 
 /-- Regime with `N-` a corner and `N+` inside the rim (`c1 < 0`, `c2 > 0`). -/
-theorem regime4a (hc1 : c.k1 - c.h1 * (1 - c.s1) < 0) (hc2 : 0 < c.k2 - c.h2 * (1 - c.s2)) :
+private theorem regime4a (hc1 : c.k1 - c.h1 * (1 - c.s1) < 0) (hc2 : 0 < c.k2 - c.h2 * (1 - c.s2)) :
     IsRupert c.V := by
   classical
   obtain ⟨f123, f124, f125, f134, f245, f345⟩ := c.facts0
@@ -848,7 +848,7 @@ theorem regime4a (hc1 : c.k1 - c.h1 * (1 - c.s1) < 0) (hc2 : 0 < c.k2 - c.h2 * (
     first | rfl | (exfalso; linarith only [hi.1, hi.2, hj.1, hj.2, z2, z3])
 
 /-- Regime with `N+` a corner and `N-` inside the rim (`c1 ≥ 0`, `c2 ≤ 0`). -/
-theorem regime4b (hc1 : 0 ≤ c.k1 - c.h1 * (1 - c.s1)) (hc2 : c.k2 - c.h2 * (1 - c.s2) ≤ 0) :
+private theorem regime4b (hc1 : 0 ≤ c.k1 - c.h1 * (1 - c.s1)) (hc2 : c.k2 - c.h2 * (1 - c.s2) ≤ 0) :
     IsRupert c.V := by
   classical
   obtain ⟨f123, f124, f125, f134, f245, f345⟩ := c.facts0
@@ -908,7 +908,7 @@ theorem regime4b (hc1 : 0 ≤ c.k1 - c.h1 * (1 - c.s1)) (hc2 : c.k2 - c.h2 * (1 
 
 /-- Regime with both far middles inside the rim (`c1 < 0`, `c2 ≤ 0`): the rim is the
 triangle `M+, M-, B`. -/
-theorem regime3 (hc1 : c.k1 - c.h1 * (1 - c.s1) < 0) (hc2 : c.k2 - c.h2 * (1 - c.s2) ≤ 0) :
+private theorem regime3 (hc1 : c.k1 - c.h1 * (1 - c.s1) < 0) (hc2 : c.k2 - c.h2 * (1 - c.s2) ≤ 0) :
     IsRupert c.V := by
   classical
   obtain ⟨f123, f124, f125, f134, f245, f345⟩ := c.facts0
@@ -958,7 +958,7 @@ seven points `v`, `p`, `M±`, `B`, `N±` of a case-(c) shape with `⟨a, b⟩ �
 the shadow triangle at the apex `v` at least `π/2`, `b ≤ 0`) form a Rupert polyhedron.  There is
 no exceptional set: the persistent double normals of the paper do not occur, since the far
 corners `B`, `N±` all have depth `≤ 0` along `A` and the chord `M+ M-` has depth `> 0`. -/
-theorem isRupert_model : IsRupert c.V := by
+private theorem isRupert_model : IsRupert c.V := by
   by_cases h1 : 0 ≤ c.k1 - c.h1 * (1 - c.s1)
   · by_cases h2 : 0 < c.k2 - c.h2 * (1 - c.s2)
     · exact c.regime5 h1 h2
@@ -969,7 +969,7 @@ theorem isRupert_model : IsRupert c.V := by
 
 end CObt
 
-theorem expand3 {A N E : ℝ³} (hAN : ⟪A, N⟫ = 0) (hAE : ⟪A, E⟫ = 0) (hNE : ⟪N, E⟫ = 0)
+private theorem expand3 {A N E : ℝ³} (hAN : ⟪A, N⟫ = 0) (hAE : ⟪A, E⟫ = 0) (hNE : ⟪N, E⟫ = 0)
     (hA : A ≠ 0) (hN : N ≠ 0) (hE : E ≠ 0) (w : ℝ³) :
     w = (⟪w, A⟫ / ⟪A, A⟫) • A + (⟪w, N⟫ / ⟪N, N⟫) • N + (⟪w, E⟫ / ⟪E, E⟫) • E := by
   have hNA : ⟪N, A⟫ = 0 := by rw [real_inner_comm]; exact hAN
@@ -1022,7 +1022,7 @@ theorem aff_sub (f : ℝ³ →ᵃ[ℝ] ℝ) (v x : ℝ³) : f x = f v + f.linear
   have := aff_add f v (x - v)
   rwa [add_sub_cancel] at this
 
-theorem card4_eq {a b c d : ℝ³} (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d) (hbc : b ≠ c)
+private theorem card4_eq {a b c d : ℝ³} (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d) (hbc : b ≠ c)
     (hbd : b ≠ d) (hcd : c ≠ d) : ({a, b, c, d} : Finset ℝ³).card = 4 := by
   classical
   rw [Finset.card_insert_of_notMem, Finset.card_insert_of_notMem, Finset.card_pair hcd]

@@ -27,18 +27,18 @@ def k0e43_L : Fin 3 → Lev := ![.pair 4 3, .pair 0 6, .pair 0 6]
 def k0e43_cA : ZMod 5 → Fin 7 := ![2, 5, 3, 4, 6]
 def k0e43_cB : ZMod 6 → Fin 7 := ![1, 2, 5, 3, 4, 6]
 
-theorem k0e43_okA : viewOK k0e43_L k0e43_cA {0, 1, 2, 3, 4, 5} {6, 7, 8}
+private theorem k0e43_okA : viewOK k0e43_L k0e43_cA {0, 1, 2, 3, 4, 5} {6, 7, 8}
     [(0, 0, .pos), (1, 0, .pos), (2, 0, .zero), (5, 0, .pos)]
     [[(5, 3, 0, .neg)], [(4, 6, 0, .zero)], [(4, 6, 1, .pos)], [(6, 2, 0, .pos)]] [] [[(2, 5)]] = true := by
   decide
 
-theorem k0e43_okB : viewOK k0e43_L k0e43_cB {0, 1, 2, 3, 4} {5, 6, 7, 8}
+private theorem k0e43_okB : viewOK k0e43_L k0e43_cB {0, 1, 2, 3, 4} {5, 6, 7, 8}
     [(0, 0, .pos), (1, 0, .pos), (2, 0, .zero)]
     [[(5, 3, 0, .neg)], [(4, 6, 0, .zero)], [(4, 6, 1, .pos)], [(6, 1, 0, .pos)], [(1, 2, 0, .pos)]]
     [(5, false)] [[(2, 5)]] = true := by
   decide
 
-theorem k0e43_lr25 (F : S0xFac 9 s0x_S24 x)
+private theorem k0e43_lr25 (F : S0xFac 9 s0x_S24 x)
     (r25 : 0 < ⟪x 5 - x 2, x 4 - x 3⟫ ∨ (⟪x 5 - x 2, x 4 - x 3⟫ = 0 ∧ 0 < ⟪x 5 - x 2, x 0 - x 6⟫)) :
     LexRimFacts F k0e43_L ![0, 0, 0] [[(2, 5)]] := by
   show LexPos3 (⟪x 5, x 4 - x 3⟫ - ⟪x 2, x 4 - x 3⟫) (⟪x 5, x 0 - x 6⟫ - ⟪x 2, x 0 - x 6⟫)
@@ -48,31 +48,31 @@ theorem k0e43_lr25 (F : S0xFac 9 s0x_S24 x)
   · exact Or.inl h
   · exact Or.inr ⟨h, Or.inl h'⟩
 
-theorem k0e43_rf53 (F : S0xFac 9 s0x_S24 x) (r53 : 0 < ⟪x 3 - x 5, x 4 - x 3⟫) :
+private theorem k0e43_rf53 (F : S0xFac 9 s0x_S24 x) (r53 : 0 < ⟪x 3 - x 5, x 4 - x 3⟫) :
     CmpRel .neg ⟪x 5, (k0e43_L 0).vec F ((![0, 0, 0] : Fin 3 → ℝ³) 0)⟫
       ⟪x 3, (k0e43_L 0).vec F ((![0, 0, 0] : Fin 3 → ℝ³) 0)⟫ := by
   show ⟪x 5, x 4 - x 3⟫ < ⟪x 3, x 4 - x 3⟫
   rw [inner_sub_left] at r53; linarith
 
-theorem k0e43_rf64 (F : S0xFac 9 s0x_S24 x) (r64 : ⟪x 4 - x 6, x 4 - x 3⟫ = 0) :
+private theorem k0e43_rf64 (F : S0xFac 9 s0x_S24 x) (r64 : ⟪x 4 - x 6, x 4 - x 3⟫ = 0) :
     CmpRel .zero ⟪x 4, (k0e43_L 0).vec F ((![0, 0, 0] : Fin 3 → ℝ³) 0)⟫
       ⟪x 6, (k0e43_L 0).vec F ((![0, 0, 0] : Fin 3 → ℝ³) 0)⟫ := by
   show ⟪x 4, x 4 - x 3⟫ = ⟪x 6, x 4 - x 3⟫
   rw [inner_sub_left] at r64; linarith
 
-theorem k0e43_rf64' (F : S0xFac 9 s0x_S24 x) (r64' : 0 < ⟪x 4 - x 6, x 0 - x 6⟫) :
+private theorem k0e43_rf64' (F : S0xFac 9 s0x_S24 x) (r64' : 0 < ⟪x 4 - x 6, x 0 - x 6⟫) :
     CmpRel .pos ⟪x 4, (k0e43_L 1).vec F ((![0, 0, 0] : Fin 3 → ℝ³) 1)⟫
       ⟪x 6, (k0e43_L 1).vec F ((![0, 0, 0] : Fin 3 → ℝ³) 1)⟫ := by
   show ⟪x 6, x 0 - x 6⟫ < ⟪x 4, x 0 - x 6⟫
   rw [inner_sub_left] at r64'; linarith
 
-theorem k0e43_rfp (F : S0xFac 9 s0x_S24 x) (a b : Fin 7) (r : 0 < ⟪x a - x b, x 4 - x 3⟫) :
+private theorem k0e43_rfp (F : S0xFac 9 s0x_S24 x) (a b : Fin 7) (r : 0 < ⟪x a - x b, x 4 - x 3⟫) :
     CmpRel .pos ⟪x a, (k0e43_L 0).vec F ((![0, 0, 0] : Fin 3 → ℝ³) 0)⟫
       ⟪x b, (k0e43_L 0).vec F ((![0, 0, 0] : Fin 3 → ℝ³) 0)⟫ := by
   show ⟪x b, x 4 - x 3⟫ < ⟪x a, x 4 - x 3⟫
   rw [inner_sub_left] at r; linarith
 
-theorem lexAny_of_e43A (F : S0xFac 9 s0x_S24 x) (h0 : 0 < ⟪F.N 0, x 4 - x 3⟫) (h1 : 0 < ⟪F.N 1, x 4 - x 3⟫)
+private theorem lexAny_of_e43A (F : S0xFac 9 s0x_S24 x) (h0 : 0 < ⟪F.N 0, x 4 - x 3⟫) (h1 : 0 < ⟪F.N 1, x 4 - x 3⟫)
     (h2 : ⟪F.N 2, x 4 - x 3⟫ = 0) (h5 : 0 < ⟪F.N 5, x 4 - x 3⟫)
     (r25 : 0 < ⟪x 5 - x 2, x 4 - x 3⟫ ∨ (⟪x 5 - x 2, x 4 - x 3⟫ = 0 ∧ 0 < ⟪x 5 - x 2, x 0 - x 6⟫))
     (r53 : 0 < ⟪x 3 - x 5, x 4 - x 3⟫) (r64 : ⟪x 4 - x 6, x 4 - x 3⟫ = 0) (r64' : 0 < ⟪x 4 - x 6, x 0 - x 6⟫)
@@ -83,7 +83,7 @@ theorem lexAny_of_e43A (F : S0xFac 9 s0x_S24 x) (h0 : 0 < ⟪F.N 0, x 4 - x 3⟫
     ⟨k0e43_rf53 F r53, k0e43_rf64 F r64, k0e43_rf64' F r64', k0e43_rfp F 6 2 r26⟩
     [] trivial [[(2, 5)]] (k0e43_lr25 F r25) k0e43_okA
 
-theorem k0e43_lf5 (F : S0xFac 9 s0x_S24 x) (h5 : ⟪F.N 5, x 4 - x 3⟫ ≤ 0) :
+private theorem k0e43_lf5 (F : S0xFac 9 s0x_S24 x) (h5 : ⟪F.N 5, x 4 - x 3⟫ ≤ 0) :
     LexFacFacts F k0e43_L ![0, 0, 0] [(5, false)] := by
   show LexPos3 (-⟪F.N 5, x 4 - x 3⟫) (-⟪F.N 5, x 0 - x 6⟫) (-⟪F.N 5, x 0 - x 6⟫)
   have e : ⟪F.N 5, x 0 - x 6⟫ = F.f 5 (x 0) - F.f 5 (x 6) := F.inner_sub 5 0 6
@@ -93,7 +93,7 @@ theorem k0e43_lf5 (F : S0xFac 9 s0x_S24 x) (h5 : ⟪F.N 5, x 4 - x 3⟫ ≤ 0) :
   · exact Or.inl (by linarith)
   · exact Or.inr ⟨by linarith, Or.inl (by rw [e, b]; linarith)⟩
 
-theorem lexAny_of_e43B (F : S0xFac 9 s0x_S24 x) (h0 : 0 < ⟪F.N 0, x 4 - x 3⟫) (h1 : 0 < ⟪F.N 1, x 4 - x 3⟫)
+private theorem lexAny_of_e43B (F : S0xFac 9 s0x_S24 x) (h0 : 0 < ⟪F.N 0, x 4 - x 3⟫) (h1 : 0 < ⟪F.N 1, x 4 - x 3⟫)
     (h2 : ⟪F.N 2, x 4 - x 3⟫ = 0) (h5' : ⟪F.N 5, x 4 - x 3⟫ ≤ 0)
     (r25 : 0 < ⟪x 5 - x 2, x 4 - x 3⟫ ∨ (⟪x 5 - x 2, x 4 - x 3⟫ = 0 ∧ 0 < ⟪x 5 - x 2, x 0 - x 6⟫))
     (r53 : 0 < ⟪x 3 - x 5, x 4 - x 3⟫) (r64 : ⟪x 4 - x 6, x 4 - x 3⟫ = 0) (r64' : 0 < ⟪x 4 - x 6, x 0 - x 6⟫)
@@ -152,7 +152,7 @@ theorem k0e43_ipij {x : Fin 7 → ℝ³} (h3 : K0Orth3 x) (cA cB cC : Fin 7 → 
     h60, h63]
   ring
 
-theorem k0e43_obl2 {x : Fin 7 → ℝ³} (hD : det3 (x 0 - x 4) (x 3 - x 4) (x 6 - x 4) ≠ 0)
+private theorem k0e43_obl2 {x : Fin 7 → ℝ³} (hD : det3 (x 0 - x 4) (x 3 - x 4) (x 6 - x 4) ≠ 0)
     (a1 b1 c1 a2 b2 g : ℝ)
     (hx1 : x 1 - x 4 = a1 • (x 0 - x 4) + b1 • (x 3 - x 4) + c1 • (x 6 - x 4))
     (hx2 : x 2 - x 4 = a2 • (x 0 - x 4) + b2 • (x 3 - x 4) + g • (x 6 - x 4))

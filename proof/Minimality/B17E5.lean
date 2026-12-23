@@ -68,8 +68,8 @@ theorem robUni5_down2_up {z : ZMod 5 → ℝ} (h10 : z 1 < z 0) (h21 : z 2 < z 1
   linarith
 
 def v36Rim : ZMod 5 → Fin 7 := ![0, 4, 6, 2, 5]
-theorem v36Rim_inj : Function.Injective v36Rim := by decide
-theorem v36Rim_cyc : S0xCycUD s0x_S24 v36Rim {3, 6, 7, 8} {0, 1, 2, 4, 5} := by decide +kernel
+private theorem v36Rim_inj : Function.Injective v36Rim := by decide
+private theorem v36Rim_cyc : S0xCycUD s0x_S24 v36Rim {3, 6, 7, 8} {0, 1, 2, 4, 5} := by decide +kernel
 
 theorem v36_n1 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 1, x 3 - x 6⟫ < 0 := by
   rw [F.inner_sub, F.zero 1 6 (by decide)]; linarith [F.neg 1 3 (by decide)]

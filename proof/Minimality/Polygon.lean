@@ -53,7 +53,7 @@ theorem zmod_sub_one_ne_add_one {k : ℕ} (hk : 3 ≤ k) (i : ZMod k) : i - 1 �
   rwa [zmod_natCast_pred (by omega), ← sub_eq_add_neg, Nat.cast_one] at this
 
 /-- `cross2 a b • w = cross2 a w • b - cross2 b w • a` in the plane. -/
-theorem cross2_decomp (a b w : ℝ²) : cross2 a b • w = cross2 a w • b - cross2 b w • a := by
+private theorem cross2_decomp (a b w : ℝ²) : cross2 a b • w = cross2 a w • b - cross2 b w • a := by
   ext i; fin_cases i <;> simp [cross2] <;> ring
 
 namespace IsCcwPolygon

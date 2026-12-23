@@ -241,7 +241,7 @@ theorem d4_gt_one (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (
   have := pos_of_mul_pos_right this hd.le
   linarith
 
-theorem pltA_proof (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : PltALt1 x F s t) : PltA x F s t := by
+private theorem pltA_proof (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : PltALt1 x F s t) : PltA x F s t := by
   intro hr hpd
   rcases lt_or_ge t 1 with ht | ht
   · exact h hr hpd ht

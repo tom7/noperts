@@ -20,7 +20,7 @@ variable {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ}
 
 set_option maxHeartbeats 4000000 in
 /-- Row18.rim036415 with f1, f5 lex and z36 lex. -/
-theorem rim036415L (N : NF29 x) {q q2 q3 : ℝ³}
+private theorem rim036415L (N : NF29 x) {q q2 q3 : ℝ³}
     (f0 : 0 < ⟪(s0x_fac29 N.facets).N 0, q⟫)
     (f1 : 0 < ⟪(s0x_fac29 N.facets).N 1, q⟫ ∨
       (⟪(s0x_fac29 N.facets).N 1, q⟫ = 0 ∧ 0 < ⟪(s0x_fac29 N.facets).N 1, q2⟫))

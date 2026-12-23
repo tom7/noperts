@@ -22,7 +22,7 @@ open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Mi
 namespace Minimality.T24.OSpec
 variable {x : Fin 7 → ℝ³}
 
-theorem pr_comp (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
+private theorem pr_comp (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (k : Fin 9) (y : ℝ³) :
     ⟪F.N k, y⟫ = (⟪y, x 0 - x 4⟫ / vmA x) * (F.f k (x 0) - F.f k (x 4)) +
@@ -37,14 +37,14 @@ theorem pr_pos (r u v : ℝ) (hu : u < 0) (hv : v < 0) (h : u = r * v) : 0 < r :
   nlinarith [mul_nonneg (neg_nonneg.2 hn) (neg_nonneg.2 hv.le)]
 
 /-- Component along `e_A` of a vector, sign from facet 8 (`{3,4,6}`). -/
-theorem pr_A8 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
+private theorem pr_A8 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (y : ℝ³) : ⟪F.N 8, y⟫ = (⟪y, x 0 - x 4⟫ / vmA x) * F.f 8 (x 0) := by
   have e := pr_comp F hc hRA hdec 8 y
   rw [F.zero 8 3 (by decide), F.zero 8 4 (by decide), F.zero 8 6 (by decide)] at e
   rw [e]; ring
 
-theorem pr_B4 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
+private theorem pr_B4 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (y : ℝ³) : ⟪F.N 4, y⟫ = (⟪y, x 3 - x 4⟫ / vmB x) * F.f 4 (x 3) := by
   have e := pr_comp F hc hRA hdec 4 y
@@ -56,7 +56,7 @@ theorem pr_div_pos {a b : ℝ} (hb : 0 < b) (h : 0 < a / b) : 0 < a := by
 
 /-! ### P -/
 
-theorem pr_N3 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
+private theorem pr_N3 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (k : Fin 9) (h6 : F.f k (x 6) = 0) (h4 : F.f k (x 4) < 0) : ⟪F.N k, F.N 3⟫ < 0 := by
   obtain ⟨-, -, hC⟩ := vm_ABC_pos F
@@ -68,7 +68,7 @@ theorem pr_N3 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
   rw [e2]
   exact mul_neg_of_neg_of_pos (div_neg_of_neg_of_pos f36 hC) (by linarith)
 
-theorem pr_a1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
+private theorem pr_a1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     0 < ⟪x 1 - x 4, x 0 - x 4⟫ := by
   obtain ⟨hA, -, -⟩ := vm_ABC_pos F
@@ -76,7 +76,7 @@ theorem pr_a1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
   rw [F.inner_sub, F.zero 8 4 (by decide), sub_zero] at e
   exact pr_div_pos hA (pr_pos _ _ _ (F.neg 8 1 (by decide)) (F.neg 8 0 (by decide)) e)
 
-theorem pr_b1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
+private theorem pr_b1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     0 < ⟪x 1 - x 4, x 3 - x 4⟫ := by
   obtain ⟨-, hB, -⟩ := vm_ABC_pos F
@@ -84,7 +84,7 @@ theorem pr_b1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
   rw [F.inner_sub, F.zero 4 4 (by decide), sub_zero] at e
   exact pr_div_pos hB (pr_pos _ _ _ (F.neg 4 1 (by decide)) (F.neg 4 3 (by decide)) e)
 
-theorem pr_zA (hc : K0Ch64 x) {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
+private theorem pr_zA (hc : K0Ch64 x) {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     ⟪x 0, x 1 - x 6⟫ - ⟪x 4, x 1 - x 6⟫ = ⟪x 1 - x 4, x 0 - x 4⟫ := by
   rw [← inner_sub_left]
   have h : x 1 - x 6 = (x 1 - x 4) - (x 6 - x 4) := by abel
@@ -93,7 +93,7 @@ theorem pr_zA (hc : K0Ch64 x) {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) 
   have c2 := real_inner_comm (x 1 - x 4) (x 0 - x 4)
   rw [h, inner_sub_right]; linarith
 
-theorem pr_zB (hc : K0Ch64 x) {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
+private theorem pr_zB (hc : K0Ch64 x) {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     ⟪x 3, x 1 - x 6⟫ - ⟪x 4, x 1 - x 6⟫ = ⟪x 1 - x 4, x 3 - x 4⟫ := by
   rw [← inner_sub_left]
   have h : x 1 - x 6 = (x 1 - x 4) - (x 6 - x 4) := by abel
@@ -102,14 +102,14 @@ theorem pr_zB (hc : K0Ch64 x) {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) 
   have c2 := real_inner_comm (x 1 - x 4) (x 3 - x 4)
   rw [h, inner_sub_right]; linarith
 
-theorem pr_z10 :
+private theorem pr_z10 :
     ⟪x 1, x 1 - x 6⟫ - ⟪x 0, x 1 - x 6⟫ = ⟪x 0 - x 1, x 6 - x 1⟫ := by
   rw [← inner_sub_left]
   have h1 : x 0 - x 1 = -(x 1 - x 0) := by abel
   have h2 : x 6 - x 1 = -(x 1 - x 6) := by abel
   rw [h1, h2, inner_neg_neg]
 
-theorem pr_z12 :
+private theorem pr_z12 :
     ⟪x 1, x 1 - x 6⟫ - ⟪x 2, x 1 - x 6⟫ = ⟪x 2 - x 1, x 6 - x 1⟫ := by
   rw [← inner_sub_left]
   have h1 : x 2 - x 1 = -(x 1 - x 2) := by abel
@@ -119,7 +119,7 @@ theorem pr_z12 :
 def prL : Fin 3 → Lev := ![.pair 1 6, .nrm 3 true, .nrm 0 true]
 def prRim : ZMod 5 → Fin 7 := ![0, 1, 2, 3, 4]
 
-theorem pr_P_gen (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
+private theorem pr_P_gen (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (h2 : F.f 2 (x 6) < F.f 2 (x 1)) (h3 : F.f 3 (x 6) < F.f 3 (x 1)) (h6 : F.f 6 (x 6) < F.f 6 (x 1))
     (rf : List (List RimAtom)) (hrf : RimFacts F prL (fun _ => 0) rf)

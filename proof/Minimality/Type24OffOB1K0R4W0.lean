@@ -29,7 +29,7 @@ variable {x : Fin 7 → ℝ³}
 def wRimA : ZMod 4 → Fin 7 := ![0, 6, 3, 5]
 def wRimB : ZMod 5 → Fin 7 := ![0, 6, 2, 3, 5]
 
-theorem wr4_f6 {A C m t α β γ P nA nC : ℝ} (hC : 0 < C) (hm : 0 < m) (hγ : 0 < γ)
+private theorem wr4_f6 {A C m t α β γ P nA nC : ℝ} (hC : 0 < C) (hm : 0 < m) (hγ : 0 < γ)
     (hP : 0 < P) (ht1 : 1 < t) (hbe : t * β = 1) (hα : α = m * β) (e5 : t * P = P + m * nA)
     (e2 : P = α * nA + β * P + γ * nC) : -(C * nA) - A * nC < 0 := by
   have h1 : m * nA = (t - 1) * P := by linarith
@@ -41,7 +41,7 @@ theorem wr4_f6 {A C m t α β γ P nA nC : ℝ} (hC : 0 < C) (hm : 0 < m) (hγ :
     exact (mul_pos_iff_of_pos_left hm).1 this
   rw [hnC]; nlinarith [mul_pos hC hnA]
 
-theorem wr4_f7m {A C α β γ P nA : ℝ} (hA : 0 < A) (hC : 0 < C) (hα0 : 0 < α) (hP : 0 < P)
+private theorem wr4_f7m {A C α β γ P nA : ℝ} (hA : 0 < A) (hC : 0 < C) (hα0 : 0 < α) (hP : 0 < P)
     (hreg : C * (β + γ - 1) ≤ A * α) (e2 : P = α * nA + β * P + γ * P) :
     -(C * nA) - A * P < 0 ∨ (-(C * nA) - A * P = 0 ∧ nA < 0) := by
   have hkey : α * (-(C * nA) - A * P) = P * (C * (β + γ - 1) - A * α) := by
@@ -63,15 +63,15 @@ theorem wr4_f7m {A C α β γ P nA : ℝ} (hA : 0 < A) (hC : 0 < C) (hα0 : 0 < 
     have : α * nA = P * (1 - β - γ) := by linear_combination e2.symm
     nlinarith [mul_pos hP hpos]
 
-theorem k0gap_c6 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) :
+private theorem k0gap_c6 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) :
     k0c6 x = oblX0 x 5 + k0DK x := by
   have := k0_R2 x; have hk := k0_Kaff_zero F hkJ; unfold k0c2 k0DK at *; linarith
 
-theorem k0gap_lz (F : S0xFac 9 s0x_S24 x) (v : Fin 7) :
+private theorem k0gap_lz (F : S0xFac 9 s0x_S24 x) (v : Fin 7) :
     lexZ F wL (wFr x) v = (⟪x v, wV1 x⟫, ⟪x v, x 0 - x 4⟫, ⟪x v, x 4 - x 3⟫) := rfl
 
 /-- DK = 0 identities. -/
-theorem k0gap_r4_id (F : S0xFac 9 s0x_S24 x)
+private theorem k0gap_r4_id (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hDK0 : k0DK x = 0) :
@@ -91,7 +91,7 @@ theorem k0gap_r4_id (F : S0xFac 9 s0x_S24 x)
   apply mul_right_cancel₀ ht0.ne'
   linear_combination h1 - (s + t - 1) * hb
 
-theorem k0gap_r4_f6 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
+private theorem k0gap_r4_f6 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hm : 0 < s + t - 1)
     (hga : 0 < vmGa x) (hal : vmAl x = (s + t - 1) * vmBe x) (hbe : t * vmBe x = 1) (ht1 : 1 < t) :
@@ -107,7 +107,7 @@ theorem k0gap_r4_f6 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
     (γ := vmGa x) (P := -F.f 6 (x 4)) (nA := F.f 6 (x 0) - F.f 6 (x 4)) (nC := F.f 6 (x 6) - F.f 6 (x 4))
     hC hm hga (neg_pos.2 f4) ht1 hbe hal (by linear_combination e5) (by linear_combination e2)
 
-theorem k0gap_r4_f7m (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
+private theorem k0gap_r4_f7m (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hal : 0 < vmAl x)
     (hreg : vmC x * (vmBe x + vmGa x - 1) ≤ vmA x * vmAl x) :
@@ -131,7 +131,7 @@ theorem k0gap_r4_f7m (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
     have : ⟪F.N 7, wV1 x⟫ * (vmA x * vmC x) = 0 := by rw [hp]; linarith
     exact (mul_eq_zero.1 this).resolve_right hAC.ne'
 
-theorem k0gap_r4_chain (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
+private theorem k0gap_r4_chain (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hm : 0 < s + t - 1) (ht0 : 0 < t) (hs1 : s < 1) (hal : 0 < vmAl x) (hga : 0 < vmGa x) :
     LexLt3 (lexZ F wL (wFr x) 6) (lexZ F wL (wFr x) 0) ∧ LexLt3 (lexZ F wL (wFr x) 0) (lexZ F wL (wFr x) 5) ∧

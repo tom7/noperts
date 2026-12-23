@@ -34,7 +34,7 @@ noncomputable def enT (F : S0xFac 9 s0x_S24 x) (τ : ℝ) : ℝ³ :=
 noncomputable def enH (F : S0xFac 9 s0x_S24 x) (T e : ℝ³) : ℝ :=
   ⟪e, F.N 5⟫ * ⟪T, F.N 1⟫ - ⟪e, F.N 1⟫ * ⟪T, F.N 5⟫
 
-theorem enT_inner (n : ℝ³) (τ : ℝ) : ⟪n, enT F τ⟫ =
+private theorem enT_inner (n : ℝ³) (τ : ℝ) : ⟪n, enT F τ⟫ =
     enR0 F τ * ⟪n, WallEdges.Wv x⟫ - ⟪n, x 0 - x 2⟫ + τ * ⟪n, x 6 - x 2⟫ := by
   unfold enT; rw [inner_add_right, inner_sub_right, real_inner_smul_right, real_inner_smul_right]
 
@@ -43,7 +43,7 @@ theorem en_a3 (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 3, x 0 - x 2⟫ := by
 theorem en_a3e (F : S0xFac 9 s0x_S24 x) : ⟪F.N 3, x 6 - x 2⟫ < ⟪F.N 3, x 0 - x 2⟫ := by
   rw [F.inner_sub 3 0 2, F.inner_sub 3 6 2, F.zero 3 0 (by decide)]; linarith [F.neg 3 6 (by decide)]
 
-theorem enT_n3 (W : WD x F) (τ : ℝ) : ⟪F.N 3, enT F τ⟫ = 0 := by
+private theorem enT_n3 (W : WD x F) (τ : ℝ) : ⟪F.N 3, enT F τ⟫ = 0 := by
   rw [enT_inner]; unfold enR0
   have := (nW3 F W.H.hS).ne'
   field_simp; ring
@@ -56,28 +56,28 @@ theorem enR0_pos (W : WD x F) {τ : ℝ} (h0 : 0 ≤ τ) (h1 : τ ≤ 1) : 0 < e
   nlinarith [mul_nonneg h0 (sub_pos.2 b).le, mul_nonneg (sub_nonneg.2 h1) a.le]
 
 /-- facet values along the tangent line -/
-theorem en_n1W (F : S0xFac 9 s0x_S24 x) : ⟪F.N 1, WallEdges.Wv x⟫ = mm x * F.f 1 (x 2) := by
+private theorem en_n1W (F : S0xFac 9 s0x_S24 x) : ⟪F.N 1, WallEdges.Wv x⟫ = mm x * F.f 1 (x 2) := by
   rw [Wv_rep F]
   simp only [inner_add_right, real_inner_smul_right, F.inner_sub, F.zero 1 0 (by decide),
     F.zero 1 1 (by decide), F.zero 1 6 (by decide)]
   ring
 
-theorem en_n5W (F : S0xFac 9 s0x_S24 x) : ⟪F.N 5, WallEdges.Wv x⟫ = pp x * F.f 5 (x 0) := by
+private theorem en_n5W (F : S0xFac 9 s0x_S24 x) : ⟪F.N 5, WallEdges.Wv x⟫ = pp x * F.f 5 (x 0) := by
   have := A54.f5 F 0; rw [tv0] at this; rw [this]; ring
 
-theorem enT_f1 (τ : ℝ) : ⟪F.N 1, enT F τ⟫ = -(-F.f 1 (x 2)) * (mm x * enR0 F τ + 1 - τ) := by
+private theorem enT_f1 (τ : ℝ) : ⟪F.N 1, enT F τ⟫ = -(-F.f 1 (x 2)) * (mm x * enR0 F τ + 1 - τ) := by
   rw [enT_inner, en_n1W, F.inner_sub 1 0 2, F.inner_sub 1 6 2, F.zero 1 0 (by decide),
     F.zero 1 6 (by decide)]
   ring
 
-theorem enT_f5 (τ : ℝ) : ⟪F.N 5, enT F τ⟫ = (1 - pp x * enR0 F τ) * (-F.f 5 (x 0)) := by
+private theorem enT_f5 (τ : ℝ) : ⟪F.N 5, enT F τ⟫ = (1 - pp x * enR0 F τ) * (-F.f 5 (x 0)) := by
   rw [enT_inner, en_n5W, F.inner_sub 5 0 2, nE5 F, F.zero 5 2 (by decide)]; ring
 
-theorem enT_f7 (τ : ℝ) : 0 < ⟪F.N 7, enT F τ⟫ := by
+private theorem enT_f7 (τ : ℝ) : 0 < ⟪F.N 7, enT F τ⟫ := by
   rw [enT_inner, nW7 F, Tie236.n7_E F, F.inner_sub 7 0 2, F.zero 7 2 (by decide)]
   linarith [F.neg 7 0 (by decide)]
 
-theorem enT_f2 (W : WD x F) {τ : ℝ} (h0 : 0 < τ) : ⟪F.N 2, enT F τ⟫ < 0 := by
+private theorem enT_f2 (W : WD x F) {τ : ℝ} (h0 : 0 < τ) : ⟪F.N 2, enT F τ⟫ < 0 := by
   rw [enT_inner, nW2 F W.H.h2, n2_a2 F]
   linarith only [mul_pos h0 (neg_pos.2 (Tie236.n2_E F))]
 
@@ -85,12 +85,12 @@ section facets
 variable (W : WD x F) {τ : ℝ} (h0 : 0 < τ) (h1 : τ < 1)
 include W h0 h1
 
-theorem enT_f0 : ⟪F.N 0, enT F τ⟫ < 0 := by
+private theorem enT_f0 : ⟪F.N 0, enT F τ⟫ < 0 := by
   rw [enT_inner, F.inner_sub 0 0 2, F.zero 0 0 (by decide), F.zero 0 2 (by decide)]
   have := nW0 F W.H.hS
   linarith only [mul_pos (enR0_pos W h0.le h1.le) (neg_pos.2 this), mul_pos h0 (neg_pos.2 (nE0 F))]
 
-theorem enT_f1n : ⟪F.N 1, enT F τ⟫ < 0 := by
+private theorem enT_f1n : ⟪F.N 1, enT F τ⟫ < 0 := by
   rw [enT_f1]
   have := mm_pos F W.H.hO W.H.hR
   have := F.neg 1 2 (by decide)
@@ -98,7 +98,7 @@ theorem enT_f1n : ⟪F.N 1, enT F τ⟫ < 0 := by
   have : 0 < mm x * enR0 F τ + 1 - τ := by linarith [mul_pos (mm_pos F W.H.hO W.H.hR) (enR0_pos W h0.le h1.le)]
   nlinarith
 
-theorem enT_f4 : ⟪F.N 4, enT F τ⟫ < 0 := by
+private theorem enT_f4 : ⟪F.N 4, enT F τ⟫ < 0 := by
   rw [enT_inner, F.inner_sub 4 0 2, F.inner_sub 4 6 2, F.zero 4 0 (by decide), F.zero 4 6 (by decide)]
   have := nW4_le F W.H.h4
   have := F.neg 4 2 (by decide)
@@ -108,7 +108,7 @@ theorem enT_f4 : ⟪F.N 4, enT F τ⟫ < 0 := by
 end facets
 
 /-- the A57 decomposition `T = a M + b N` (`M = x4 - x0`, `N = x5 - x0`), `a, b > 0` -/
-theorem enT_dec (W : WD x F) {τ : ℝ} (h0 : 0 < τ) (h1 : τ < 1) :
+private theorem enT_dec (W : WD x F) {τ : ℝ} (h0 : 0 < τ) (h1 : τ < 1) :
     ∃ a b : ℝ, 0 < a ∧ 0 < b ∧ enT F τ = a • (x 4 - x 0) + b • (x 5 - x 0) := by
   have hF5 := F5_pos F W.H.hhp
   have hF4 := F4_pos F W.H.hO W.H.hR W.H.hC
@@ -150,18 +150,18 @@ theorem enT_dec (W : WD x F) {τ : ℝ} (h0 : 0 < τ) (h1 : τ < 1) :
 
 def enC : ZMod 6 → Fin 7 := ![1, 6, 4, 3, 5, 2]
 def patE : Fin 9 → Bool := fun t => decide (t = 5 ∨ t = 6 ∨ t = 7 ∨ t = 8)
-theorem enC_inj : Function.Injective enC := by decide
-theorem enC_ok : S0xCycOK s0x_S24 enC patE := by unfold S0xCycOK; decide
+private theorem enC_inj : Function.Injective enC := by decide
+private theorem enC_ok : S0xCycOK s0x_S24 enC patE := by unfold S0xCycOK; decide
 
-theorem rowsE6 : ∀ i j : Fin 6, i ≠ 0 → (j = i ∨ j = i + 1) → j ≠ 4 →
+private theorem rowsE6 : ∀ i j : Fin 6, i ≠ 0 → (j = i ∨ j = i + 1) → j ≠ 4 →
     (i = 1 ∧ j = 1) ∨ (i = 1 ∧ j = 2) ∨ (i = 2 ∧ j = 2) ∨ (i = 2 ∧ j = 3) ∨ (i = 3 ∧ j = 3) ∨
       (i = 4 ∧ j = 5) ∨ (i = 5 ∧ j = 5) ∨ (i = 5 ∧ j = 0) := by decide
-theorem rowsEZ : ∀ i j : ZMod 6, i ≠ 0 → (j = i ∨ j = i + 1) → j ≠ 4 →
+private theorem rowsEZ : ∀ i j : ZMod 6, i ≠ 0 → (j = i ∨ j = i + 1) → j ≠ 4 →
     (i = 1 ∧ j = 1) ∨ (i = 1 ∧ j = 2) ∨ (i = 2 ∧ j = 2) ∨ (i = 2 ∧ j = 3) ∨ (i = 3 ∧ j = 3) ∨
       (i = 4 ∧ j = 5) ∨ (i = 5 ∧ j = 5) ∨ (i = 5 ∧ j = 0) := rowsE6
 
 /-- one split row over base `16` (Binet-Cauchy with the frame `N1, N5, x6 - x1`) -/
-theorem enRow (F : S0xFac 9 s0x_S24 x) (T e dep d1 d2 : ℝ³) (s : ℝ) (h1 : 0 < s * ⟪dep, T⟫)
+private theorem enRow (F : S0xFac 9 s0x_S24 x) (T e dep d1 d2 : ℝ³) (s : ℝ) (h1 : 0 < s * ⟪dep, T⟫)
     (h2 : 0 < s * (⟪x 6 - x 1, x 6 - x 1⟫ * enH F T e)) :
     ∃ s' : ℝ, LexPos3 (s' * ⟪dep, T⟫) (s' * ⟪dep, d1⟫) (s' * ⟪dep, d2⟫) ∧
       LexPos3 (Minimality.det3 (F.N 1) (F.N 5) (x 6 - x 1) * s' * Minimality.det3 e (x 6 - x 1) T)
@@ -180,7 +180,7 @@ theorem enRow (F : S0xFac 9 s0x_S24 x) (T e dep d1 d2 : ℝ³) (s : ℝ) (h1 : 0
     linear_combination s * k
   rw [this]; exact h2
 
-theorem fi (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (a b : Fin 7) :
+private theorem fi (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (a b : Fin 7) :
     ⟪x a - x b, F.N t⟫ = F.f t (x a) - F.f t (x b) := by
   rw [real_inner_comm]; exact F.inner_sub t a b
 
@@ -394,21 +394,21 @@ theorem en_AA (F : S0xFac 9 s0x_S24 x) : ⟪x 0 - x 2, x 0 - x 2⟫ = PP x + th 
   unfold PP Jv; rw [← h]; unfold sJ
   rw [inner_sub_right (x 0 - x 2) (x 0 - x 2) (th x • (x 6 - x 2)), real_inner_smul_right, (gram F).hAE]; ring
 
-theorem en_zW (F : S0xFac 9 s0x_S24 x) (τ : ℝ) : ⟪WallEdges.Wv x, enT F τ⟫ = enR0 F τ * QQ x + dlt x := by
+private theorem en_zW (F : S0xFac 9 s0x_S24 x) (τ : ℝ) : ⟪WallEdges.Wv x, enT F τ⟫ = enR0 F τ * QQ x + dlt x := by
   rw [enT_inner, real_inner_comm (x 0 - x 2), haW x, hWE F]; unfold QQ; ring
-theorem en_zA (F : S0xFac 9 s0x_S24 x) (τ : ℝ) :
+private theorem en_zA (F : S0xFac 9 s0x_S24 x) (τ : ℝ) :
     ⟪x 0 - x 2, enT F τ⟫ = -(enR0 F τ * dlt x) - (PP x + th x * chi x) + τ * chi x := by
   rw [enT_inner, haW x, en_AA F, (gram F).hAE]; ring
-theorem en_zE (F : S0xFac 9 s0x_S24 x) (τ : ℝ) : ⟪x 6 - x 2, enT F τ⟫ = DD x * (τ - th x) := by
+private theorem en_zE (F : S0xFac 9 s0x_S24 x) (τ : ℝ) : ⟪x 6 - x 2, enT F τ⟫ = DD x * (τ - th x) := by
   rw [enT_inner, hWE' F, haE x, ← (gram F).hθ]; unfold DD; ring
 
-theorem en_z52 (W : WD x F) (τ : ℝ) : ⟪x 5 - x 2, enT F τ⟫ = F5 x * enFF F (D5 x) τ := by
+private theorem en_z52 (W : WD x F) (τ : ℝ) : ⟪x 5 - x 2, enT F τ⟫ = F5 x * enFF F (D5 x) τ := by
   have hF := (F5_pos F W.H.hhp).ne'
   rw [id3 F W.H.hhp W.H.hwall, inner_add_left, real_inner_smul_left, real_inner_smul_left, en_zW, en_zA,
     ← (gram F).hθ]
   unfold enFF D5; field_simp; ring
 
-theorem en_z42 (W : WD x F) (τ : ℝ) :
+private theorem en_z42 (W : WD x F) (τ : ℝ) :
     ⟪x 4 - x 2, enT F τ⟫ = F4 x * (enFF F (D4 x) τ + enRR x * (DD x * (τ - th x))) := by
   have hF := (F4_pos F W.H.hO W.H.hR W.H.hC).ne'
   rw [show x 4 - x 2 = (x 4 - x 6) + (x 6 - x 2) by abel, id4 F W.H.hO W.H.hR,
@@ -454,7 +454,7 @@ theorem en_r0θ (W : WD x F) : enR0 F (th x) * ys F = 1 := by
   unfold enR0 ys s3 Jv sJ at *
   rw [inner_sub_right (F.N 3) (x 0 - x 2) (th x • (x 6 - x 2)), real_inner_smul_right] at *; field_simp
 
-theorem en_r0_anti (hV : 0 < ⟪F.N 3, x 6 - x 2⟫) (W : WD x F) {τ τ' : ℝ} (h : τ ≤ τ') :
+private theorem en_r0_anti (hV : 0 < ⟪F.N 3, x 6 - x 2⟫) (W : WD x F) {τ τ' : ℝ} (h : τ ≤ τ') :
     enR0 F τ' ≤ enR0 F τ := by
   unfold enR0
   exact div_le_div_of_nonneg_right (by nlinarith) (nW3 F W.H.hS).le
@@ -467,7 +467,7 @@ theorem en_Tθ (W : WD x F) : ys F • enT F (th x) = Tv x (ys F) := by
   module
 
 /-- `z2 > z1` on `[θ, 1)` given `z2 >= z1` at `τ = 1` (interpolation). -/
-theorem en_z12 (W : WD x F) (h1 : 0 ≤ ⟪x 2 - x 1, enT F 1⟫) {τ : ℝ} (hθ : th x ≤ τ) (hτ : τ < 1) :
+private theorem en_z12 (W : WD x F) (h1 : 0 ≤ ⟪x 2 - x 1, enT F 1⟫) {τ : ℝ} (hθ : th x ≤ τ) (hτ : τ < 1) :
     0 < ⟪x 2 - x 1, enT F τ⟫ := by
   have hys := ys_pos W
   have h0 : 0 < ⟪x 2 - x 1, enT F (th x)⟫ := by
@@ -522,13 +522,13 @@ theorem en_Ra (W : WD x F) : enRR x * (⟪F.N 3, x 0 - x 2⟫ - ⟪F.N 3, x 6 - 
   · linarith
 
 /-- coordinates of the tangent view in the basis `A = x0 - x1, B = x2 - x1, C = x6 - x1` -/
-theorem en_coord (F : S0xFac 9 s0x_S24 x) (τ : ℝ) : enT F τ =
+private theorem en_coord (F : S0xFac 9 s0x_S24 x) (τ : ℝ) : enT F τ =
     (pp x * enR0 F τ - 1) • (x 0 - x 1) + (mm x * enR0 F τ + 1 - τ) • (x 2 - x 1) +
       (hh x * enR0 F τ + τ) • (x 6 - x 1) := by
   unfold enT; rw [Wv_rep F]; unfold pp; module
 
 /-- **A57 sec. 1c-1d at one parameter**: `θ < τ < min(1, x6)` with `F(d0, τ) > 0` gives the split. -/
-theorem enEnd_at (W : WD x F) (hST : StrictTan x F) (hD5d : D5 x ≤ enD0 x) (hD4d : D4 x ≤ enD0 x)
+private theorem enEnd_at (W : WD x F) (hST : StrictTan x F) (hD5d : D5 x ≤ enD0 x) (hD4d : D4 x ≤ enD0 x)
     (hθd : th x * enD0 x ≤ hh x) (hd1 : enD0 x ≤ 1) (hcap : 1 ≤ (pp x + mm x) * enR0 F 1)
     (hz1 : 0 ≤ ⟪x 2 - x 1, enT F 1⟫) {τ : ℝ} (hτθ : th x < τ) (hτ1 : τ < 1) (hτ6 : τ < enX6 x)
     (hFd : 0 < enFF F (enD0 x) τ) : Gen.SplitAny F := by
@@ -758,13 +758,13 @@ noncomputable def enL0 (x : Fin 7 → ℝ³) : ℝ := -⟪Jv x, x 2 - x 1⟫
 /-- `W·B` -/
 noncomputable def enWB (x : Fin 7 → ℝ³) : ℝ := ⟪WallEdges.Wv x, x 2 - x 1⟫
 
-theorem en_Tp (F : S0xFac 9 s0x_S24 x) : Tv x (pp x) =
+private theorem en_Tp (F : S0xFac 9 s0x_S24 x) : Tv x (pp x) =
     (mm x + pp x * (1 - th x)) • (x 2 - x 1) + (hh x + pp x * th x) • (x 6 - x 1) := by
   unfold Tv sT sJ; rw [Wv_rep F]; unfold pp; module
 
-theorem en_TvJ (y : ℝ) : Tv x y = WallEdges.Wv x - y • Jv x := rfl
+private theorem en_TvJ (y : ℝ) : Tv x y = WallEdges.Wv x - y • Jv x := rfl
 
-theorem en_JC (F : S0xFac 9 s0x_S24 x) : ⟪Jv x, x 6 - x 1⟫ = ⟪Jv x, x 2 - x 1⟫ := by
+private theorem en_JC (F : S0xFac 9 s0x_S24 x) : ⟪Jv x, x 6 - x 1⟫ = ⟪Jv x, x 2 - x 1⟫ := by
   have h : ⟪Jv x, x 6 - x 2⟫ = 0 := (gram F).J_E
   rw [show x 6 - x 1 = (x 6 - x 2) + (x 2 - x 1) by abel, inner_add_right, h, zero_add]
 
@@ -786,7 +786,7 @@ theorem en_QP (F : S0xFac 9 s0x_S24 x) : QQ x + pp x * dlt x = (pp x + mm x + hh
   unfold enWB at *; linear_combination -h1
 
 /-- `L l0 - W·B = -A·T(p)` -/
-theorem en_LW (F : S0xFac 9 s0x_S24 x) :
+private theorem en_LW (F : S0xFac 9 s0x_S24 x) :
     (mm x + hh x) * enL0 x - enWB x = -⟪x 0 - x 1, Tv x (pp x)⟫ := by
   have a : ⟪Jv x, WallEdges.Wv x⟫ = -dlt x := (gram F).J_W
   have e2 : mm x • (x 2 - x 1) + hh x • (x 6 - x 1) = WallEdges.Wv x - pp x • (x 0 - x 1) := by
@@ -813,7 +813,7 @@ section metric
 variable {s t : ℝ} (h : N2Hyp x F s t) (hST : StrictTan x F)
 include h hST
 
-theorem en_l0_pos : 0 < enL0 x := by
+private theorem en_l0_pos : 0 < enL0 x := by
   have W := wd_of psiPos h
   have hδ := W.hδ
   have hp0 : 0 < pp x := (Minimality.T24.M4.type24OfFac F).X0_pos (v := 3) (by decide)
@@ -831,7 +831,7 @@ theorem en_l0_pos : 0 < enL0 x := by
   rw [en_dP F] at hden
   exact pos_of_mul_pos_right hden hZ.le
 
-theorem en_d0l0 : enD0 x * enL0 x = enWB x := by
+private theorem en_d0l0 : enD0 x * enL0 x = enWB x := by
   have W := wd_of psiPos h
   have hp0 : 0 < pp x := (Minimality.T24.M4.type24OfFac F).X0_pos (v := 3) (by decide)
   have hZ : 0 < pp x + mm x + hh x := by linarith [mm_pos F W.H.hO W.H.hR, W.H.hhp]
@@ -859,7 +859,7 @@ theorem en_d1 : enD0 x ≤ 1 := by
   nlinarith
 
 /-- `θ d0 <= h` (A57 (7)/(8), uses `i >= j`) -/
-theorem en_θd : th x * enD0 x ≤ hh x := by
+private theorem en_θd : th x * enD0 x ≤ hh x := by
   have W := wd_of psiPos h
   have hl := en_l0_pos h hST
   have hO := W.H.hO
@@ -1068,7 +1068,7 @@ theorem en_cap {s t : ℝ} (h : N2Hyp x F s t) (hST : StrictTan x F) :
   rw [key]; linarith
 
 /-- `G5(p), G4(p) >= 0` from Cover11 and the strict tangent residue (A47 `good_side`) -/
-theorem en_Gp {s t : ℝ} (h : N2Hyp x F s t) (hC : Cover11 (B5 x) (B4 x) (pp x) (ys F)) (hST : StrictTan x F) :
+private theorem en_Gp {s t : ℝ} (h : N2Hyp x F s t) (hC : Cover11 (B5 x) (B4 x) (pp x) (ys F)) (hST : StrictTan x F) :
     0 ≤ G5 x (pp x) ∧ 0 ≤ G4 x (pp x) := by
   have W := wd_of psiPos h
   have hp0 : 0 < pp x := (Minimality.T24.M4.type24OfFac F).X0_pos (v := 3) (by decide)
@@ -1392,7 +1392,7 @@ noncomputable def enMu' (x : Fin 7 → ℝ³) : ℝ :=
   (⟪x 0 - x 1, x 0 - x 1⟫ * ⟪x 6 - x 1, x 6 - x 1⟫ - ⟪x 0 - x 1, x 6 - x 1⟫ ^ 2)
 
 /-- (7c) at one point, from the reflected cap there -/
-theorem en7c_loc {s t : ℝ} (h : N2Hyp x F s t) (hST : StrictTan x F)
+private theorem en7c_loc {s t : ℝ} (h : N2Hyp x F s t) (hST : StrictTan x F)
     (hcap : enU x * (1 + enMu' x) ≤ pp x + hh x - mm x * enMu' x) :
     mm x * (enU x - hh x) ≤ pp x * (1 - th x) * enD0 x := by
   have W := wd_of psiPos h

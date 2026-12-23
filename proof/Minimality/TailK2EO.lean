@@ -26,7 +26,7 @@ def RowOK (a b v u w d : Fin 3 → ℝ) : Prop :=
   ((Matrix.of ![b - a, v - a, u]).det = 0 ∧ (Matrix.of ![b - a, v - a, w]).det = 0 ∧
     0 < (Matrix.of ![b - a, v - a, d]).det)
 
-theorem det3_lin (a b u w : Fin 3 → ℝ) (M : ℝ) :
+private theorem det3_lin (a b u w : Fin 3 → ℝ) (M : ℝ) :
     (Matrix.of ![a, b, M • u - w]).det =
       M * (Matrix.of ![a, b, u]).det - (Matrix.of ![a, b, w]).det := by
   simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
@@ -129,7 +129,7 @@ theorem conv_y2 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     unfold omega
     exact le_of_eq (by simp only [h3, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Pi.neg_apply, smul_eq_mul, H.hY0, H.hY1, H.hY2, H.hY6]; ring)
 
-theorem t_gt_one_Y {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
+private theorem t_gt_one_Y {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
     (hg : (Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det < 0)
     (hC1 : 0 < (Matrix.of ![Y 3 - Y 2, Y 5 - Y 2, Y 0 - Y 6]).det) : 1 < t := by
   have h3 : Y 3 = s • (Y 4 - Y 0) + t • (Y 5 - Y 0) + Y 0 := eq_add_of_sub_eq H.hx3

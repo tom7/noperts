@@ -15,7 +15,7 @@ namespace Minimality
 namespace H21
 variable {n k : ℕ} [NeZero k] {x : Fin n → ℝ³} {c : ZMod k → Fin n} {u₀ v : ℝ³}
 
-theorem h21b_cross_ne {A B u v w : ℝ³} (hu : h21b_LP ⟪A, u⟫ ⟪A, v⟫)
+private theorem h21b_cross_ne {A B u v w : ℝ³} (hu : h21b_LP ⟪A, u⟫ ⟪A, v⟫)
     (hd : h21b_LP (-⟪B, u⟫) (-⟪B, v⟫))
     (hA : ⟪A, w⟫ ≤ 0) (hB : ⟪B, w⟫ ≤ 0) (hs : ⟪A, w⟫ < 0 ∨ ⟪B, w⟫ < 0) :
     cross A B ≠ 0 := by

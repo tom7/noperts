@@ -34,15 +34,15 @@ variable {x : Fin 7 → ℝ³}
 def WallCut (x : Fin 7 → ℝ³) : Prop :=
   ∀ s t : ℝ, ¬ H24K.SAT.OB1 x → A1WBase x s t → False
 
-theorem wallCut_of_lexAny {F : S0xFac 9 s0x_S24 x} (hA : ¬ Gen.LexAny F) : WallCut x :=
+private theorem wallCut_of_lexAny {F : S0xFac 9 s0x_S24 x} (hA : ¬ Gen.LexAny F) : WallCut x :=
   fun _ _ hO L => hA (a1w_lexAny F L hO)
 
 /-- [PROVED] **On the hole, `WallCut` holds on both sides.** -/
-theorem wallCut_of_hole {F : S0xFac 9 s0x_S24 x} (hF : HoleFull x F) : WallCut x ∧ WallCut (x ∘ pi24) :=
+private theorem wallCut_of_hole {F : S0xFac 9 s0x_S24 x} (hF : HoleFull x F) : WallCut x ∧ WallCut (x ∘ pi24) :=
   ⟨wallCut_of_lexAny hF.1.2.2.2.1, wallCut_of_lexAny (F := sym24 F) fun h => hF.1.2.2.2.1 (lexAny_sym F h)⟩
 
 /-- The mirror wall `a4 = 1 < a5` is empty under `WallCut (x ∘ pi24)`. -/
-theorem wallCut_mirror (hC : WallCut (x ∘ pi24)) {s t : ℝ} (hO : ¬ H24K.SAT.OB1 x) (L : A1WBaseM x s t) :
+private theorem wallCut_mirror (hC : WallCut (x ∘ pi24)) {s t : ℝ} (hO : ¬ H24K.SAT.OB1 x) (L : A1WBaseM x s t) :
     False :=
   hC t s (fun h => hO ((ob1_comp_pi24 x).1 h)) L.toSym
 

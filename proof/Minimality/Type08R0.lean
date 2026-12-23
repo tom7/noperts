@@ -45,7 +45,7 @@ open Finset Filter
 /-! ### Orthonormal frames -/
 
 /-- The decomposition of a vector in an orthonormal frame. -/
-theorem IsFrame.decomp {S T N : ℝ³} (h : IsFrame S T N) (x : ℝ³) :
+private theorem IsFrame.decomp {S T N : ℝ³} (h : IsFrame S T N) (x : ℝ³) :
     x = ⟪x, S⟫ • S + ⟪x, T⟫ • T + ⟪x, N⟫ • N := by
   have hA : orthoFrameMat S T N ∈ Matrix.orthogonalGroup (Fin 3) ℝ :=
     (Matrix.mem_orthogonalGroup_iff (Fin 3) ℝ).mpr h.mul_transpose
@@ -78,7 +78,7 @@ theorem IsFrame.inner_eq {S T N : ℝ³} (h : IsFrame S T N) (a b : ℝ³) :
   simp only [inner_add_right, real_inner_smul_right]
   ring
 
-theorem inner_smul_self_inv_norm {x : ℝ³} (hx : x ≠ 0) : ⟪‖x‖⁻¹ • x, ‖x‖⁻¹ • x⟫ = 1 := by
+private theorem inner_smul_self_inv_norm {x : ℝ³} (hx : x ≠ 0) : ⟪‖x‖⁻¹ • x, ‖x‖⁻¹ • x⟫ = 1 := by
   rw [real_inner_smul_left, real_inner_smul_right, real_inner_self_eq_norm_sq]
   have : ‖x‖ ≠ 0 := norm_ne_zero_iff.mpr hx
   field_simp
@@ -241,7 +241,7 @@ theorem rd_depths {zv zm zf zgf zgv zw s D A B C E lam mu : ℝ}
 
 /-! ### (H2)–(H4) in coordinates -/
 
-theorem det3_pt_e1 (a b c a' b' c' : ℝ) :
+private theorem det3_pt_e1 (a b c a' b' c' : ℝ) :
     det3 (pt a b c) (pt a' b' c') (pt 0 1 0) = c * a' - a * c' := by
   simp only [det3_expand, pt_zero, pt_one, pt_two]; ring
 

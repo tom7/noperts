@@ -14,7 +14,7 @@ open scoped RealInnerProductSpace Topology
 def Qtop {k : ℕ} (t : ZMod k) (z : ZMod k → ℝ) : Prop :=
   ∀ i, i ≠ t → z i < z (i - 1) ∨ z i < z (i + 1)
 
-theorem Qtop_open {k : ℕ} [NeZero k] (t : ZMod k) : IsOpen {z : ZMod k → ℝ | Qtop t z} := by
+private theorem Qtop_open {k : ℕ} [NeZero k] (t : ZMod k) : IsOpen {z : ZMod k → ℝ | Qtop t z} := by
   have hlt : ∀ i j : ZMod k, IsOpen {z : ZMod k → ℝ | z i < z j} := fun i j =>
     isOpen_lt (continuous_apply i) (continuous_apply j)
   have : {z : ZMod k → ℝ | Qtop t z} = ⋂ i : ZMod k, {z | i ≠ t → z i < z (i - 1) ∨ z i < z (i + 1)} := by
@@ -26,7 +26,7 @@ theorem Qtop_open {k : ℕ} [NeZero k] (t : ZMod k) : IsOpen {z : ZMod k → ℝ
   · simp only [h, ne_eq, not_false_eq_true, forall_const]
     exact (hlt _ _).union (hlt _ _)
 
-theorem Qtop_eventually {k : ℕ} [NeZero k] (t : ZMod k) {z w : ZMod k → ℝ}
+private theorem Qtop_eventually {k : ℕ} [NeZero k] (t : ZMod k) {z w : ZMod k → ℝ}
     (h : ∀ i, i ≠ t → (z i < z (i - 1) ∨ (z i = z (i - 1) ∧ w i < w (i - 1))) ∨
       (z i < z (i + 1) ∨ (z i = z (i + 1) ∧ w i < w (i + 1)))) :
     ∀ᶠ s in 𝓝[>] (0 : ℝ), Qtop t fun i => z i + s * w i := by
@@ -64,7 +64,7 @@ theorem c2_2 : c2 2 = 4 := rfl
 theorem c2_3 : c2 3 = 1 := rfl
 theorem c2_4 : c2 4 = 2 := rfl
 
-theorem exc_row (tp m k l vx vz : ℝ) (hp : 0 < tp) (a1 : 0 < 1 - tp) (hm : 0 < m) (a3 : 0 < 1 - m)
+private theorem exc_row (tp m k l vx vz : ℝ) (hp : 0 < tp) (a1 : 0 < 1 - tp) (hm : 0 < m) (a3 : 0 < 1 - m)
     (hk : 0 < k) (hl : 0 < l) (hb : 0 < -(k * vx + vz)) (hc : 0 < tp * vz - k * (1 - tp) * vx) :
     0 < tp * ((tp - m) * vz - (k * (1 - tp) + l * (1 - m)) * vx) := by
   have key : k * ((tp - m) * vz - (k * (1 - tp) + l * (1 - m)) * vx) =
@@ -115,7 +115,7 @@ variable (tp tm sm k l vx vz : ℝ) (ha1 : 0 < tp) (ha3 : 0 < tm) (ha4 : 0 < sm)
 
 set_option maxHeartbeats 4000000 in
 include ha1 ha3 ha4 hk hl a1 a3 a4 hBB in
-theorem cyc_R1 (hsa : 0 < l * vx - vz) (hsb : 0 < -(k * vx + vz)) (hsc : 0 < tp * vz - k * (1 - tp) * vx) :
+private theorem cyc_R1 (hsa : 0 < l * vx - vz) (hsb : 0 < -(k * vx + vz)) (hsc : 0 < tp * vz - k * (1 - tp) * vx) :
     ∀ i j : ZMod 6, j ≠ i → j ≠ i + 1 →
       ST (-1) ⟨-1, 1, 0⟩ ⟨vx, 0, vz⟩
         ((Pt tp tp tm sm k l (c1 (i + 1))).sub (Pt tp tp tm sm k l (c1 i)))
@@ -132,7 +132,7 @@ theorem cyc_R1 (hsa : 0 < l * vx - vz) (hsb : 0 < -(k * vx + vz)) (hsc : 0 < tp 
 
 set_option maxHeartbeats 4000000 in
 include ha1 ha3 ha4 hk hl a1 a3 a4 hBB in
-theorem rest_R1 (hsa : 0 < l * vx - vz) (hsb : 0 < -(k * vx + vz)) (hsc : 0 < tp * vz - k * (1 - tp) * vx) (w : Fin 7) (hw : w = 6 ∨ w = 6) :
+private theorem rest_R1 (hsa : 0 < l * vx - vz) (hsb : 0 < -(k * vx + vz)) (hsc : 0 < tp * vz - k * (1 - tp) * vx) (w : Fin 7) (hw : w = 6 ∨ w = 6) :
     ∀ i : ZMod 6,
       ST (-1) ⟨-1, 1, 0⟩ ⟨vx, 0, vz⟩
         ((Pt tp tp tm sm k l (c1 (i + 1))).sub (Pt tp tp tm sm k l (c1 i)))
@@ -148,7 +148,7 @@ theorem rest_R1 (hsa : 0 < l * vx - vz) (hsb : 0 < -(k * vx + vz)) (hsc : 0 < tp
 
 set_option maxHeartbeats 4000000 in
 include ha1 ha3 ha4 hk hl a1 a3 a4 hBB in
-theorem cyc_R2 (hsa : 0 < l * vx - vz) (hsb : 0 < -(k * vx + vz)) :
+private theorem cyc_R2 (hsa : 0 < l * vx - vz) (hsb : 0 < -(k * vx + vz)) :
     ∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 →
       ST (-1) ⟨-1, 1, 0⟩ ⟨vx, 0, vz⟩
         ((Pt tp tp tm sm k l (c2 (i + 1))).sub (Pt tp tp tm sm k l (c2 i)))
@@ -167,7 +167,7 @@ theorem cyc_R2 (hsa : 0 < l * vx - vz) (hsb : 0 < -(k * vx + vz)) :
 
 set_option maxHeartbeats 4000000 in
 include ha1 ha3 ha4 hk hl a1 a3 a4 hBB in
-theorem rest_R2 (hsa : 0 < l * vx - vz) (hsb : 0 < -(k * vx + vz)) (hsc : 0 < -(tp * vz - k * (1 - tp) * vx)) (w : Fin 7) (hw : w = 0 ∨ w = 6) :
+private theorem rest_R2 (hsa : 0 < l * vx - vz) (hsb : 0 < -(k * vx + vz)) (hsc : 0 < -(tp * vz - k * (1 - tp) * vx)) (w : Fin 7) (hw : w = 0 ∨ w = 6) :
     ∀ i : ZMod 5,
       ST (-1) ⟨-1, 1, 0⟩ ⟨vx, 0, vz⟩
         ((Pt tp tp tm sm k l (c2 (i + 1))).sub (Pt tp tp tm sm k l (c2 i)))
@@ -184,7 +184,7 @@ theorem rest_R2 (hsa : 0 < l * vx - vz) (hsb : 0 < -(k * vx + vz)) (hsc : 0 < -(
 
 set_option maxHeartbeats 4000000 in
 include ha1 ha3 ha4 hk hl a1 a3 a4 hBB in
-theorem cyc_R3 (hsa : 0 < -(l * vx - vz)) (hsb : 0 < -(k * vx + vz)) (hsc : 0 < tp * vz - k * (1 - tp) * vx) :
+private theorem cyc_R3 (hsa : 0 < -(l * vx - vz)) (hsb : 0 < -(k * vx + vz)) (hsc : 0 < tp * vz - k * (1 - tp) * vx) :
     ∀ i j : ZMod 6, j ≠ i → j ≠ i + 1 →
       ST (-1) ⟨-1, 1, 0⟩ ⟨vx, 0, vz⟩
         ((Pt tp tp tm sm k l (c3 (i + 1))).sub (Pt tp tp tm sm k l (c3 i)))
@@ -201,7 +201,7 @@ theorem cyc_R3 (hsa : 0 < -(l * vx - vz)) (hsb : 0 < -(k * vx + vz)) (hsc : 0 < 
 
 set_option maxHeartbeats 4000000 in
 include ha1 ha3 ha4 hk hl a1 a3 a4 hBB in
-theorem rest_R3 (hsa : 0 < -(l * vx - vz)) (hsb : 0 < -(k * vx + vz)) (hsc : 0 < tp * vz - k * (1 - tp) * vx) (w : Fin 7) (hw : w = 3 ∨ w = 3) :
+private theorem rest_R3 (hsa : 0 < -(l * vx - vz)) (hsb : 0 < -(k * vx + vz)) (hsc : 0 < tp * vz - k * (1 - tp) * vx) (w : Fin 7) (hw : w = 3 ∨ w = 3) :
     ∀ i : ZMod 6,
       ST (-1) ⟨-1, 1, 0⟩ ⟨vx, 0, vz⟩
         ((Pt tp tp tm sm k l (c3 (i + 1))).sub (Pt tp tp tm sm k l (c3 i)))
@@ -218,7 +218,7 @@ theorem rest_R3 (hsa : 0 < -(l * vx - vz)) (hsb : 0 < -(k * vx + vz)) (hsc : 0 <
 end rowsB
 
 
-theorem rim_top {k : ℕ} [NeZero k] (F : Frame02 x) (hr : gA12 x = gA11 x) {P : Fin 7 → C3}
+private theorem rim_top {k : ℕ} [NeZero k] (F : Frame02 x) (hr : gA12 x = gA11 x) {P : Fin 7 → C3}
     (hP : F.toFrame7.ptC = P) (hk : 3 ≤ k) (c : ZMod k → Fin 7) (σ : ℝ)
     (vx vz : ℝ) (t : ZMod k)
     (hcyc : ∀ i j : ZMod k, j ≠ i → j ≠ i + 1 →
@@ -270,7 +270,7 @@ macro "lexclose" : tactic => `(tactic| (
       | (right; left; nlinarith [mul_pos ha1 hD, mul_pos a1 hD, mul_pos ha4 hD, mul_pos a4 hD, mul_pos ha3 hD, mul_pos a3 hD]))))
 
 set_option maxHeartbeats 4000000 in
-theorem rimR1 (F : Frame02 x) (hr : gA12 x = gA11 x)
+private theorem rimR1 (F : Frame02 x) (hr : gA12 x = gA11 x)
     (hA : F.S.tp = F.S.sp) (hB : F.S.tm < F.S.sm) (k l : ℝ) (hk : 0 < k) (hl : 0 < l)
     (h1 : F.S.hp = k * (1 - F.S.tp)) (h2 : F.S.kp = k * (1 - F.S.sp))
     (h3 : F.S.hm = l * (1 - F.S.tm)) (h4 : F.S.km = l * (1 - F.S.sm)) (vx vz : ℝ) (hsa : 0 < l * vx - vz) (hsb : 0 < -(k * vx + vz)) (hsc : 0 < F.S.tp * vz - k * (1 - F.S.tp) * vx)
@@ -302,7 +302,7 @@ theorem rimR1 (F : Frame02 x) (hr : gA12 x = gA11 x)
     all_goals lexclose
 
 set_option maxHeartbeats 4000000 in
-theorem rimR2 (F : Frame02 x) (hr : gA12 x = gA11 x)
+private theorem rimR2 (F : Frame02 x) (hr : gA12 x = gA11 x)
     (hA : F.S.tp = F.S.sp) (hB : F.S.tm < F.S.sm) (k l : ℝ) (hk : 0 < k) (hl : 0 < l)
     (h1 : F.S.hp = k * (1 - F.S.tp)) (h2 : F.S.kp = k * (1 - F.S.sp))
     (h3 : F.S.hm = l * (1 - F.S.tm)) (h4 : F.S.km = l * (1 - F.S.sm)) (vx vz : ℝ) (hsa : 0 < l * vx - vz) (hsb : 0 < -(k * vx + vz)) (hsc : 0 < -(F.S.tp * vz - k * (1 - F.S.tp) * vx))
@@ -332,7 +332,7 @@ theorem rimR2 (F : Frame02 x) (hr : gA12 x = gA11 x)
     all_goals lexclose
 
 set_option maxHeartbeats 4000000 in
-theorem rimR3 (F : Frame02 x) (hr : gA12 x = gA11 x)
+private theorem rimR3 (F : Frame02 x) (hr : gA12 x = gA11 x)
     (hA : F.S.tp = F.S.sp) (hB : F.S.tm < F.S.sm) (k l : ℝ) (hk : 0 < k) (hl : 0 < l)
     (h1 : F.S.hp = k * (1 - F.S.tp)) (h2 : F.S.kp = k * (1 - F.S.sp))
     (h3 : F.S.hm = l * (1 - F.S.tm)) (h4 : F.S.km = l * (1 - F.S.sm)) (vx vz : ℝ) (hsa : 0 < -(l * vx - vz)) (hsb : 0 < -(k * vx + vz)) (hsc : 0 < F.S.tp * vz - k * (1 - F.S.tp) * vx)
@@ -380,13 +380,13 @@ def GR3 (p q k l tp tm Gx Gz : ℝ) : Prop :=
 def GRany (p q k l tp tm : ℝ) : Prop :=
   ∃ Gx Gz, GR1 p q k l tp tm Gx Gz ∨ GR2 p q k l tp tm Gx Gz ∨ GR3 p q k l tp tm Gx Gz
 
-theorem cs_pos (g11 g22 g12 lam : ℝ) (h22 : 0 < g22) (hd : g12 ^ 2 < g11 * g22) (hg : g12 ≤ 0)
+private theorem cs_pos (g11 g22 g12 lam : ℝ) (h22 : 0 < g22) (hd : g12 ^ 2 < g11 * g22) (hg : g12 ≤ 0)
     (hl : 2 * lam * g22 ≤ -g12) : 0 < g11 + lam * g12 := by
   have h1 : 2 * lam * g22 * (-g12) ≤ (-g12) * (-g12) := mul_le_mul_of_nonneg_right hl (by linarith)
   have h2 : 0 < 2 * g22 * (g11 + lam * g12) := by nlinarith [sq_nonneg g12]
   exact pos_of_mul_pos_right h2 (by positivity)
 
-theorem pick_lam (g22 e g13 h : ℝ) (h22 : 0 < g22) (he : e < 0) (h13 : g13 < 0) :
+private theorem pick_lam (g22 e g13 h : ℝ) (h22 : 0 < g22) (he : e < 0) (h13 : g13 < 0) :
     ∃ lam : ℝ, 0 < lam ∧ 2 * lam * g22 ≤ -e ∧ g13 + lam * h ≠ 0 := by
   have h0 : 0 < -e / (2 * g22) := div_pos (by linarith) (by positivity)
   have h0e : 2 * (-e / (2 * g22)) * g22 = -e := by field_simp
@@ -395,7 +395,7 @@ theorem pick_lam (g22 e g13 h : ℝ) (h22 : 0 < g22) (he : e < 0) (h13 : g13 < 0
     intro hh; nlinarith
   · exact ⟨-e / (2 * g22), h0, h0e.le, hc⟩
 
-theorem caseII (p q k l tp tm lam : ℝ) (hp : 0 < p) (hq : 0 < q) (hk : 0 < k) (hl : 0 < l)
+private theorem caseII (p q k l tp tm lam : ℝ) (hp : 0 < p) (hq : 0 < q) (hk : 0 < k) (hl : 0 < l)
     (ha1 : 0 < tp) (a1 : 0 < 1 - tp) (ha3 : 0 < tm) (a3 : 0 < 1 - tm)
     (hlam : 0 < lam) (hl1 : 2 * lam * (k ^ 2 * p + q) ≤ -(l * k * p - q)) (hg : l * k * p - q < 0)
     (hc : (-l * k * (1 - tp) * p - tp * q) + lam * (-k ^ 2 * (1 - tp) * p + tp * q) ≠ 0) :
@@ -418,7 +418,7 @@ theorem caseII (p q k l tp tm lam : ℝ) (hp : 0 < p) (hq : 0 < q) (hk : 0 < k) 
   · right; refine ⟨hsa, hsb, ?_, hL1⟩; nlinarith
   · left; refine ⟨hsa, hsb, ?_, hL1, hL2⟩; nlinarith
 
-theorem caseIII (p q k l tp tm lam : ℝ) (hp : 0 < p) (hq : 0 < q) (hk : 0 < k) (hl : 0 < l)
+private theorem caseIII (p q k l tp tm lam : ℝ) (hp : 0 < p) (hq : 0 < q) (hk : 0 < k) (hl : 0 < l)
     (ha1 : 0 < tp) (a1 : 0 < 1 - tp) (ha3 : 0 < tm) (a3 : 0 < 1 - tm)
     (hlam : 0 < lam) (hl1 : 2 * lam * (k ^ 2 * p + q) ≤ -(-k ^ 2 * (1 - tp) * p + tp * q))
     (hg : -k ^ 2 * (1 - tp) * p + tp * q < 0)
@@ -443,7 +443,7 @@ theorem caseIII (p q k l tp tm lam : ℝ) (hp : 0 < p) (hq : 0 < q) (hk : 0 < k)
   · right; refine ⟨?_, hsb, hsc, hL2⟩; nlinarith
   · left; refine ⟨?_, hsb, hsc, hL1, hL2⟩; nlinarith
 
-theorem caseIV (p q k l tp tm : ℝ) (hp : 0 < p) (hq : 0 < q) (hk : 0 < k) (hl : 0 < l)
+private theorem caseIV (p q k l tp tm : ℝ) (hp : 0 < p) (hq : 0 < q) (hk : 0 < k) (hl : 0 < l)
     (ha1 : 0 < tp)
     (e1 : q = l * k * p) (e2 : l * tp = k * (1 - tp)) (hρ : k * tm - l * (1 - tm) ≠ 0) :
     GRany p q k l tp tm := by
@@ -505,7 +505,7 @@ theorem exists_GR (p q k l tp tm : ℝ) (hp : 0 < p) (hq : 0 < q) (hk : 0 < k) (
       have h8 := (mul_eq_zero.mp h7).resolve_right hkl
       refine ⟨by linarith, by rw [show tm = 1 - tp by linarith] at hρ ⊢; linarith, e1⟩
 
-theorem conv_L1 (A Gg p q l tm Gx Gz : ℝ) (a3 : 0 < 1 - tm) (hAp : A * p = 1) (hGq : Gg * q = 1)
+private theorem conv_L1 (A Gg p q l tm Gx Gz : ℝ) (a3 : 0 < 1 - tm) (hAp : A * p = 1) (hGq : Gg * q = 1)
     (h : FL1 l tm Gx Gz) :
     A * (Gx * p) * tm - Gg * (Gz * q) * (l * (1 - tm)) < 0 ∨
       A * (Gx * p) * tm - Gg * (Gz * q) * (l * (1 - tm)) < A * (Gx * p) := by
@@ -516,7 +516,7 @@ theorem conv_L1 (A Gg p q l tm Gx Gz : ℝ) (a3 : 0 < 1 - tm) (hAp : A * p = 1) 
   · exact Or.inl (by linarith)
   · exact Or.inr (by nlinarith [mul_pos a3 h])
 
-theorem conv_L2 (A Gg p q k l tp tm Gx Gz : ℝ) (hAp : A * p = 1) (hGq : Gg * q = 1)
+private theorem conv_L2 (A Gg p q k l tp tm Gx Gz : ℝ) (hAp : A * p = 1) (hGq : Gg * q = 1)
     (h : FL2 k l tp tm Gx Gz) :
     0 < A * (Gx * p) * tp + Gg * (Gz * q) * (k * (1 - tp)) ∨
       0 < A * (Gx * p) * tm - Gg * (Gz * q) * (l * (1 - tm)) := by

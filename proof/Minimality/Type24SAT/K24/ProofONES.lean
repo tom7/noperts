@@ -15,9 +15,9 @@ namespace Minimality.H24.SAT.Lrat
 noncomputable def ONESCnf : List Cl := Minimality.H24T.SAT.rowsONES.flatMap fun ch => ch.map fun n => (Minimality.SATRow.decRow n).2.2
 noncomputable def ONESC0 : List Step :=
   ONESS0 ++ ONESS1 ++ ONESS2 ++ ONESS3
-theorem ONESok0 : chkM 15 ONESCnf ([]) ONESC0 = true := by decide +kernel
-theorem ONESfinal : OKsM 15 ONESCnf [] [ONESC0] :=
+private theorem ONESok0 : chkM 15 ONESCnf ([]) ONESC0 = true := by decide +kernel
+private theorem ONESfinal : OKsM 15 ONESCnf [] [ONESC0] :=
   ⟨ONESok0, trivial⟩
-theorem ONESempty : [ONESC0].flatten.any (fun s => s.2.1.isEmpty) = true := by decide +kernel
+private theorem ONESempty : [ONESC0].flatten.any (fun s => s.2.1.isEmpty) = true := by decide +kernel
 theorem ONESunsat : ∀ ρ : Nat → Bool, ¬ ∀ c ∈ ONESCnf, SatCl ρ c := chunksM_sound 15 ONESCnf _ ONESfinal ONESempty
 end Minimality.H24.SAT.Lrat

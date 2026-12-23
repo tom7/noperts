@@ -60,56 +60,56 @@ def DnH4 : Finset (Fin 9) := {0, 1, 2, 5}
 
 /-! ### The rim certificates -/
 
-theorem e40U1_ok : viewOK levE40U rimH1 UH1 DnH1 [(7, 0, .pos), (3, 1, .zero)]
+private theorem e40U1_ok : viewOK levE40U rimH1 UH1 DnH1 [(7, 0, .pos), (3, 1, .zero)]
     [[(5, 0, 0, .neg)], [(2, 6, 0, .neg)]] [(5, false), (6, true)] [] = true := by
   decide
 
-theorem e40U2_ok : viewOK levE40U rimH1 UH1 DnH1 [(7, 0, .pos), (3, 1, .zero)]
+private theorem e40U2_ok : viewOK levE40U rimH1 UH1 DnH1 [(7, 0, .pos), (3, 1, .zero)]
     [[(4, 6, 0, .neg)], [(6, 2, 0, .neg)]] [(5, false), (6, true)] [] = true := by
   decide
 
-theorem e40U2t_ok : viewOK levE40U rimH1 UH1 DnH1 [(7, 0, .pos), (3, 1, .zero)]
+private theorem e40U2t_ok : viewOK levE40U rimH1 UH1 DnH1 [(7, 0, .pos), (3, 1, .zero)]
     [[(4, 6, 0, .neg)], [(6, 2, 0, .zero)]] [(5, false), (6, true)] [] = true := by
   decide
 
-theorem e40U3_ok : viewOK levE40U rimH1 UH1 DnH1 [(7, 0, .pos), (3, 1, .zero)]
+private theorem e40U3_ok : viewOK levE40U rimH1 UH1 DnH1 [(7, 0, .pos), (3, 1, .zero)]
     [[(5, 2, 0, .neg)], [(2, 6, 0, .neg)]] [(5, false), (6, true)] [] = true := by
   decide
 
-theorem e40D1_ok : viewOK levE40D rimH2 UH2 DnH2 [(7, 0, .pos), (3, 1, .zero), (5, 0, .neg)]
+private theorem e40D1_ok : viewOK levE40D rimH2 UH2 DnH2 [(7, 0, .pos), (3, 1, .zero), (5, 0, .neg)]
     [[(4, 3, 0, .neg)], [(3, 5, 0, .neg)], [(6, 2, 0, .neg)]] [(6, true)] [] = true := by
   decide
 
-theorem e40D2_ok : viewOK levE40D rimH2 UH2 DnH2 [(7, 0, .pos), (3, 1, .zero), (5, 0, .neg)]
+private theorem e40D2_ok : viewOK levE40D rimH2 UH2 DnH2 [(7, 0, .pos), (3, 1, .zero), (5, 0, .neg)]
     [[(5, 3, 0, .neg)], [(3, 4, 0, .neg)], [(2, 6, 0, .neg)]] [(6, true)] [] = true := by
   decide
 
-theorem e40D3_ok : viewOK levE40D rimH2 UH2 DnH2 [(7, 0, .pos), (3, 1, .zero), (5, 0, .neg)]
+private theorem e40D3_ok : viewOK levE40D rimH2 UH2 DnH2 [(7, 0, .pos), (3, 1, .zero), (5, 0, .neg)]
     [[(4, 3, 0, .neg)], [(5, 3, 0, .neg)], [(6, 2, 0, .neg)], [(2, 5, 0, .neg)]] [(6, true)] [] = true := by
   decide
 
-theorem e40D3t_ok : viewOK levE40D rimH2 UH2 DnH2 [(7, 0, .pos), (3, 1, .zero), (5, 0, .neg)]
+private theorem e40D3t_ok : viewOK levE40D rimH2 UH2 DnH2 [(7, 0, .pos), (3, 1, .zero), (5, 0, .neg)]
     [[(4, 3, 0, .neg)], [(5, 3, 0, .neg)], [(6, 2, 0, .zero)], [(2, 5, 0, .neg)], [(6, 4, 0, .neg)]]
     [(6, true)] [] = true := by
   decide
 
-theorem e40D4_ok : viewOK levE40D rimH2 UH2 DnH2 [(7, 0, .pos), (3, 1, .zero), (5, 0, .neg)]
+private theorem e40D4_ok : viewOK levE40D rimH2 UH2 DnH2 [(7, 0, .pos), (3, 1, .zero), (5, 0, .neg)]
     [[(4, 3, 0, .neg)], [(5, 3, 0, .neg)], [(2, 6, 0, .neg)], [(6, 4, 0, .neg)]] [(6, true)] [] = true := by
   decide
 
-theorem e40DD1_ok : viewOK levE40D rimH3 UH3 DnH3 [(7, 0, .pos), (3, 1, .zero), (5, 0, .neg), (6, 0, .neg)]
+private theorem e40DD1_ok : viewOK levE40D rimH3 UH3 DnH3 [(7, 0, .pos), (3, 1, .zero), (5, 0, .neg), (6, 0, .neg)]
     [[(2, 3, 0, .neg)], [(4, 3, 0, .neg)], [(6, 2, 0, .neg), (6, 4, 0, .neg)]] [] [] = true := by
   decide
 
-theorem e40DD2_ok : viewOK levE40D rimH3 UH3 DnH3 [(7, 0, .pos), (3, 1, .zero), (5, 0, .neg), (6, 0, .neg)]
+private theorem e40DD2_ok : viewOK levE40D rimH3 UH3 DnH3 [(7, 0, .pos), (3, 1, .zero), (5, 0, .neg), (6, 0, .neg)]
     [[(3, 4, 0, .neg)], [(2, 3, 0, .neg), (2, 6, 0, .neg), (4, 6, 0, .neg)]] [] [] = true := by
   decide
 
-theorem e40DD3_ok : viewOK levE40D rimH3 UH3 DnH3 [(7, 0, .pos), (3, 1, .zero), (5, 0, .neg), (6, 0, .neg)]
+private theorem e40DD3_ok : viewOK levE40D rimH3 UH3 DnH3 [(7, 0, .pos), (3, 1, .zero), (5, 0, .neg), (6, 0, .neg)]
     [[(3, 2, 0, .neg)], [(2, 6, 0, .neg), (4, 3, 0, .neg), (4, 6, 0, .neg)]] [] [] = true := by
   decide
 
-theorem e40V_ok : viewOK levE40V rimH4 UH4 DnH4 [(7, 0, .pos), (3, 1, .zero), (6, 0, .pos)]
+private theorem e40V_ok : viewOK levE40V rimH4 UH4 DnH4 [(7, 0, .pos), (3, 1, .zero), (6, 0, .pos)]
     [[(0, 5, 0, .neg)], [(6, 2, 0, .neg), (5, 2, 0, .neg), (6, 0, 0, .neg)]] [(5, false)] [] = true := by
   decide
 
@@ -157,7 +157,7 @@ theorem e40_mu (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4
   nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ oblX0 x 4) (by linarith : (0 : ℝ) ≤ oblX2 x 4 - oblX2 x 5)]
 
 /-- Sign transfer along a positive multiple. -/
-theorem e40_cpl {a b c d μ : ℝ} (hμ : 0 < μ) (hp : a - b = μ * (c - d)) :
+private theorem e40_cpl {a b c d μ : ℝ} (hμ : 0 < μ) (hp : a - b = μ * (c - d)) :
     (b < a → d < c) ∧ (a < b → c < d) ∧ (c = d → a = b) := by
   refine ⟨fun h => ?_, fun h => ?_, fun h => ?_⟩
   · by_contra h'; push Not at h'; nlinarith [mul_nonneg hμ.le (by linarith : (0 : ℝ) ≤ d - c)]
@@ -204,7 +204,7 @@ theorem e40_f5neg (F : S0xFac 9 s0x_S24 x) (hA : 1 < oblX0 x 4) : ⟪F.N 5, x 4 
   exact mul_neg_of_pos_of_neg (by linarith) (F.neg 5 0 (by decide))
 
 /-- `126` is lex-down along `(x 4 - x 0, x a - x b, x 0 - x 1)` for `a, b ∈ 126` when `a4 ≥ 1`. -/
-theorem e40_f5lex (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) {a b : Fin 7} (ha : a ∈ s0x_S24 5)
+private theorem e40_f5lex (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) {a b : Fin 7} (ha : a ∈ s0x_S24 5)
     (hb : b ∈ s0x_S24 5) : LexPos3 (-⟪F.N 5, x 4 - x 0⟫) (-⟪F.N 5, x a - x b⟫) (-⟪F.N 5, x 0 - x 1⟫) := by
   have n0 := F.neg 5 0 (by decide)
   rw [F.inner_sub 5 a b, F.inner_sub 5 0 1, F.zero 5 a ha, F.zero 5 b hb, F.zero 5 1 (by decide)]
@@ -214,7 +214,7 @@ theorem e40_f5lex (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) {a b : Fin 7} 
     rw [e40_f5 F, ← h]; ring
 
 /-- `235` not down along `x 4 - x 0` is lex-up along `(x 4 - x 0, x 2 - x 6, *)`. -/
-theorem e40_f6up (F : S0xFac 9 s0x_S24 x) (h6 : 0 ≤ ⟪F.N 6, x 4 - x 0⟫) (c : ℝ) :
+private theorem e40_f6up (F : S0xFac 9 s0x_S24 x) (h6 : 0 ≤ ⟪F.N 6, x 4 - x 0⟫) (c : ℝ) :
     LexPos3 ⟪F.N 6, x 4 - x 0⟫ ⟪F.N 6, x 2 - x 6⟫ c := by
   rw [F.inner_sub 6 2 6, F.zero 6 2 (by decide)]
   have n6 := F.neg 6 6 (by decide)
@@ -325,7 +325,7 @@ def K0H0Res (F : S0xFac 9 s0x_S24 x) : Prop :=
   det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0 → F.f 3 (x 2) = F.f 3 (x 6) → ¬ E40Good F
 
 /-- **Off the lex cells, `kJ = 0 ∩ S3` has no `E40Good`** (`lexAny_of_e40`). -/
-theorem k0H0Res_of (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) {s t : ℝ} (hst : 1 < s + t)
+private theorem k0H0Res_of (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) {s t : ℝ} (hst : 1 < s + t)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hbr : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4) (hL : ¬ Gen.LexAny F) : K0H0Res F :=
   fun hkJ hS3 hG => hL (lexAny_of_e40 F hkJ hS3 h4 hst hdec hbr hG)

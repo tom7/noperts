@@ -31,7 +31,7 @@ namespace Minimality.K1Switch
 variable {x : Fin 7 → ℝ³}
 
 /-- Two crowns on the rims `0-2-3-4` and `0-2-3-5` contradict the quad decomposition when `z3 ≠ z0`. -/
-theorem two_crowns_false {z0 z2 z3 z4 z5 s t : ℝ} (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
+private theorem two_crowns_false {z0 z2 z3 z4 z5 s t : ℝ} (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
     (hq : z3 - z0 = s * (z4 - z0) + t * (z5 - z0)) (hv : z3 ≠ z0)
     (h4 : (z2 ≤ z0 ∧ z2 ≤ z3 ∧ z4 ≤ z0 ∧ z4 ≤ z3) ∨ (z0 ≤ z2 ∧ z0 ≤ z4 ∧ z3 ≤ z2 ∧ z3 ≤ z4))
     (h5 : (z2 ≤ z0 ∧ z2 ≤ z3 ∧ z5 ≤ z0 ∧ z5 ≤ z3) ∨ (z0 ≤ z2 ∧ z0 ≤ z5 ∧ z3 ≤ z2 ∧ z3 ≤ z5)) :
@@ -72,10 +72,10 @@ theorem exists_cellAt_tilt (F : S0xFac 9 s0x_S24 x) (U Dn : Finset (Fin 9)) (w d
 
 /-- the 4-rim `0-2-3-5` (up facets `025, 235`) -/
 def c0235 : ZMod 4 → Fin 7 := ![0, 2, 3, 5]
-theorem cyc0235 : S0xCycUD s0x_S24 c0235 {2, 6} {0, 1, 3, 4, 5, 7, 8} := by decide
-theorem c0235_inj : Function.Injective c0235 := by decide
+private theorem cyc0235 : S0xCycUD s0x_S24 c0235 {2, 6} {0, 1, 3, 4, 5, 7, 8} := by decide
+private theorem c0235_inj : Function.Injective c0235 := by decide
 
-theorem n3_x01 (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 3, x 0 - x 1⟫ := by
+private theorem n3_x01 (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 3, x 0 - x 1⟫ := by
   rw [← F.hN, F.zero 3 0 (by decide)]; linarith [F.neg 3 1 (by decide)]
 
 /-- **Two-rim switch at a quad-plane view.**  Facet signs `025, 235 > 0`, `0345 = 0`, the other six `< 0`, and
@@ -169,7 +169,7 @@ theorem k3_eq (F : S0xFac 9 s0x_S24 x) :
     ⟪F.N 3, C2E9.bE9 x⟫ = -F.f 3 (x 1) + omega3 x * (F.f 3 (x 2) - F.f 3 (x 1)) := by
   rw [C2E9.bE9, Belt.inner_cap, F.zero 3 0 (by decide)]; ring
 
-theorem alg_K_pos {α β K D ω : ℝ} (hα : 0 < α) (hD : 0 < D) (hω : 0 < ω) (hk : α + ω * β < 0)
+private theorem alg_K_pos {α β K D ω : ℝ} (hα : 0 < α) (hD : 0 < D) (hω : 0 < ω) (hk : α + ω * β < 0)
     (key : α * K = -D * β) : 0 < K := by
   have hβ : β < 0 := by
     by_contra h; push Not at h; nlinarith [mul_nonneg hω.le h]
@@ -317,7 +317,7 @@ theorem k1_switch (F : S0xFac 9 s0x_S24 x) (hω : 0 < omega3 x) (hk : ⟪F.N 3, 
     nlinarith [mul_pos (neg_pos.2 (F.neg 6 0 (by decide))) hδ]
 
 /-- Cell-2 form (`r > 1` gives `ω3 > 0`). -/
-theorem k1_switch_r (F : S0xFac 9 s0x_S24 x) (hr : 1 < oblX6 x 3) (hk : ⟪F.N 3, C2E9.bE9 x⟫ < 0)
+private theorem k1_switch_r (F : S0xFac 9 s0x_S24 x) (hr : 1 < oblX6 x 3) (hk : ⟪F.N 3, C2E9.bE9 x⟫ < 0)
     (hfr : oblX6 x 5 ≤ oblX6 x 3) (hcr : oblX6 x 4 < oblX6 x 3) : Gen.LexAny F :=
   k1_switch F (C2E9.omega3_pos_of_r F hr) hk hfr hcr
 
@@ -329,7 +329,7 @@ theorem k1_switch_hl (F : S0xFac 9 s0x_S24 x) (h : HoleLeaf x F) (hr : 1 < oblX6
 /-! ### A7 sec. 2: crown (B) at `b'` with `z0 <= z1` and `c > r` (the K3 argument) -/
 
 /-- algebraic core: `z3 - z4 = (p - a) z0 + (q - b) z2 + (r - c) z6 > 0`. -/
-theorem core_B_z0 {p q r a b c o z0 z2 z6 : ℝ} (ho : 0 < o) (hop : o * p = q + r - 1)
+private theorem core_B_z0 {p q r a b c o z0 z2 z6 : ℝ} (ho : 0 < o) (hop : o * p = q + r - 1)
     (h236 : 0 < 1 + a * o - b - c) (hbq : b ≤ q) (hcr : r < c) (hz0 : z0 ≤ 0) (hpd : 0 < z0 + o * z2)
     (hz6 : z6 ≤ 0) (hcase : z0 < 0 ∨ b < q ∨ z6 < 0) :
     a * z0 + b * z2 + c * z6 < p * z0 + q * z2 + r * z6 := by

@@ -63,7 +63,7 @@ theorem ib3_nE (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4
 
 /-- **`126` is lex-down in the `E'` view** in the frame region: `⟪N5, x 3 - x 4⟫ = ((s - 1)(a4 - 1) + t (a5 - 1))
 f5(x 0)`; on the double wall it is edge-on and `⟪N5, x 3 - x 2⟫ = f5(x 3) < 0` decides. -/
-theorem ib3_n5 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
+private theorem ib3_n5 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hs : 1 < s) (ht : 0 < t) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) :
     LexPos3 (-⟪F.N 5, x 3 - x 4⟫) (-⟪F.N 5, x 3 - x 2⟫) (-⟪F.N 5, x 4 - x 5⟫) := by
   have h3 := congrArg (fun v => ⟪F.N 5, v⟫) hd
@@ -145,7 +145,7 @@ def B2CLet4 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
       (t234C x = 0 ∧ ¬ T234Dn F (t234b x) 5 ∧ ¬ (oblX0 x 4 = 1 ∧ oblX0 x 5 = 1)))
 
 /-- **Off every lex cell `B2CLet3 ⊆ B2CLet4` on the branch** in the frame region (`lexAny_of_b2cII`). -/
-theorem b2cLet4_of (F : S0xFac 9 s0x_S24 x) (hB : T234BrL F) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
+private theorem b2cLet4_of (F : S0xFac 9 s0x_S24 x) (hB : T234BrL F) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
     (hL : ¬ Gen.LexAny F) (h : B2CLet3 F) : B2CLet4 F := by
   rcases h.1 with hi | hii
   · exact hi

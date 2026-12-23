@@ -22,7 +22,7 @@ namespace Minimality.RimFromSigns
 /-- **V1 (algebraic identity): ridge separation identity for two adjacent facets.**
 Along a shared edge `x Q - x P` of facets `t` and `t'`, the projection
 `det3 (x Q - x P) (y - x P) u` is proportional to `⟪F.N t', u⟫ * F.f t y - ⟪F.N t, u⟫ * F.f t' y`. -/
-theorem det3_ridge_facets {N nf : ℕ} {S : Fin nf → Finset (Fin N)} {x : Fin N → ℝ³}
+private theorem det3_ridge_facets {N nf : ℕ} {S : Fin nf → Finset (Fin N)} {x : Fin N → ℝ³}
     (F : S0xFac nf S x) (t t' : Fin nf) (P Q : Fin N) (hP : P ∈ S t ∧ P ∈ S t')
     (hQ : Q ∈ S t ∧ Q ∈ S t') (u : ℝ³) (hu_cross : cross u (x Q - x P) ≠ 0)
     (hl : ⟪F.N t', u⟫ • F.N t - ⟪F.N t, u⟫ • F.N t' ≠ 0) :

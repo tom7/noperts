@@ -135,11 +135,11 @@ theorem inner_v1t (F : S0xFac 9 s0x_S24 x) (τ : ℝ) (i j : Fin 7) :
   rw [v1t, inner_add_right, real_inner_smul_right, inner_neg_right, h]
   ring
 
-theorem v1t_N0 (F : S0xFac 9 s0x_S24 x) (B : TCBase F) (τ : ℝ) :
+private theorem v1t_N0 (F : S0xFac 9 s0x_S24 x) (B : TCBase F) (τ : ℝ) :
     ⟪F.N 0, v1t F τ⟫ = -(τ * ⟪F.N 0, F.N 0⟫) := by
   rw [v1t, inner_add_right, real_inner_smul_right, inner_neg_right, B.hP0]; ring
 
-theorem v1t_P (F : S0xFac 9 s0x_S24 x) (B : TCBase F) (τ : ℝ) :
+private theorem v1t_P (F : S0xFac 9 s0x_S24 x) (B : TCBase F) (τ : ℝ) :
     ⟪x 2 - x 0, v1t F τ⟫ = ⟪x 2 - x 0, x 2 - x 0⟫ := by
   have h : ⟪x 2 - x 0, F.N 0⟫ = 0 := by rw [real_inner_comm]; exact B.hP0
   rw [v1t, inner_add_right, real_inner_smul_right, inner_neg_right, h]; ring
@@ -256,7 +256,10 @@ theorem uniC6_of {α : Type*} [LinearOrder α] (f : ZMod 6 → α) (p : ZMod 6)
 
 macro "cl" : tactic => `(tactic| first
   | (intro hp; exact absurd rfl hp)
-  | (intro _; first | assumption | (left; order) | (right; order)))
+  | (intro _; assumption)
+  | (intro _; exact Or.inl (by assumption))
+  | (intro _; exact Or.inr (by assumption))
+  | (intro _; first | (left; order) | (right; order)))
 
 /-- Rim `0-2-3-4-6` (values `f 0 = z0, f 1 = z2, f 2 = z3, f 3 = z4, f 4 = z6`). -/
 theorem uni7_pure {α : Type*} [LinearOrder α] (f : ZMod 5 → α) (h60 : f 4 < f 0) (h02 : f 0 < f 1)
@@ -389,7 +392,7 @@ theorem v012_rim6 (F : S0xFac 9 s0x_S24 x) (u v1 v2 : ℝ³) (hu : u ≠ 0)
 /-! ### 5a. `a341_g1_c_gt_one` with weak `N8.V ≤ 0` -/
 
 /-- `[A341 G1]` with `⟪N8, V012⟫ ≤ 0` (the proof of `a341_g1_c_gt_one` goes through with the weak hypothesis). -/
-theorem a341_g1_c_gt_one_w {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (ht : 0 < t)
+private theorem a341_g1_c_gt_one_w {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (ht : 0 < t)
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hbq : Yf x 4 1 ≤ Yf x 3 1) (hO : OB1 x)
     (hf4 : 0 < ⟪F.N 4, V012 x⟫) (hf8 : ⟪F.N 8, V012 x⟫ ≤ 0)
@@ -601,7 +604,7 @@ theorem case1_gen (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F
 
 /-- **Step B bridge.** With `N8` lex-negative, unimodality of the two rims `0-2-3-4-6` / `0-2-5-3-4-6`
 gives `IsRupert`. -/
-theorem stepB_rupert (F : S0xFac 9 s0x_S24 x) (B : TCBase F) (hb : G13b1 x F)
+private theorem stepB_rupert (F : S0xFac 9 s0x_S24 x) (B : TCBase F) (hb : G13b1 x F)
     (hN3 : 0 < ⟪F.N 3, V012 x⟫) {τ : ℝ} (hτ : 0 < τ)
     (hN8 : LexPos3 (-⟪F.N 8, V012 x⟫) (-⟪F.N 8, v1t F τ⟫) (-⟪F.N 8, v2t F τ⟫))
     (hu7 : UniC (fun i : ZMod 5 => zl (V012 x) (v1t F τ) (v2t F τ)
@@ -988,20 +991,20 @@ theorem uniR17 {α : Type*} [LinearOrder α] (f : ZMod 6 → α) (h50 : f 5 < f 
 
 /-! ### 10. Auxiliary facts for `BoxL1b` -/
 
-theorem exists_small_neg {a b : ℝ} (ha : a < 0) : ∃ τ : ℝ, 0 < τ ∧ a + τ * b < 0 := by
+private theorem exists_small_neg {a b : ℝ} (ha : a < 0) : ∃ τ : ℝ, 0 < τ ∧ a + τ * b < 0 := by
   have hd : 0 < 2 * (|b| + 1) := by positivity
   refine ⟨-a / (2 * (|b| + 1)), div_pos (neg_pos.2 ha) hd, ?_⟩
   have h1 : (-a / (2 * (|b| + 1))) * (2 * (|b| + 1)) = -a := by field_simp
   have hτ : 0 < -a / (2 * (|b| + 1)) := div_pos (neg_pos.2 ha) hd
   nlinarith [mul_le_mul_of_nonneg_left (le_abs_self b) hτ.le]
 
-theorem weak_hr (F : S0xFac 9 s0x_S24 x) (B : TCBase F) (hpq : 0 < Yf x 3 0 + Yf x 3 1)
+private theorem weak_hr (F : S0xFac 9 s0x_S24 x) (B : TCBase F) (hpq : 0 < Yf x 3 0 + Yf x 3 1)
     (h : h012 x 3 ≤ h012 x 6) : 1 < Yf x 3 2 := by
   rw [h012_eq F B.hMpos.ne' 3, B.hh6] at h
   by_contra hr; push Not at hr
   nlinarith [mul_nonneg B.hmu (sub_nonneg.2 hr)]
 
-theorem weak_hc (F : S0xFac 9 s0x_S24 x) (B : TCBase F) (hab : 0 < Yf x 4 0 + Yf x 4 1)
+private theorem weak_hc (F : S0xFac 9 s0x_S24 x) (B : TCBase F) (hab : 0 < Yf x 4 0 + Yf x 4 1)
     (h : h012 x 4 ≤ h012 x 6) : 1 < Yf x 4 2 := by
   rw [h012_eq F B.hMpos.ne' 4, B.hh6] at h
   by_contra hr; push Not at hr
@@ -1071,7 +1074,7 @@ theorem n7_ne_of_n4 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hch : Chamber24 x s t)
 
 /-! ### 11. Cases 2A and 2C -/
 
-theorem stepA_rupert (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem stepA_rupert (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     {τ : ℝ} (hτ : 0 < τ)
     (hN4 : LexPos3 (-⟪F.N 4, V012 x⟫) (-⟪F.N 4, v1t F τ⟫) (-⟪F.N 4, v2t F τ⟫))
     (hN7 : ⟪F.N 7, V012 x⟫ < 0) (hN3 : 0 < ⟪F.N 3, V012 x⟫) (hh4 : h012 x 4 < 1) :

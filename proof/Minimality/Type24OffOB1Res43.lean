@@ -29,11 +29,11 @@ local macro "ipzat " I:term " at " h:ident : tactic => `(tactic| simp only [JIp.
   JIp.ip2B $I, JIp.ip2C $I, JIp.ip3A $I, JIp.ip3B $I, JIp.ip3C $I, JIp.ip4A $I, JIp.ip4B $I, JIp.ip4C $I,
   JIp.ip5A $I, JIp.ip5B $I, JIp.ip5C $I, JIp.ip6A $I, JIp.ip6B $I, JIp.ip6C $I] at $h:ident)
 
-theorem j0iv_nC_id (x : Fin 7 → ℝ³) (s t : ℝ) :
+private theorem j0iv_nC_id (x : Fin 7 → ℝ³) (s t : ℝ) :
     (t - 1) * a131nC2 x s = s * (t * vmBe x - 1) + a131nC6 x s t := by
   unfold a131nC2 a131nC6; ring
 
-theorem j0iv_eps (P2 P6 c2 c6 : ℝ) (h2 : 0 < c2) (h6 : 0 < c6) :
+private theorem j0iv_eps (P2 P6 c2 c6 : ℝ) (h2 : 0 < c2) (h6 : 0 < c6) :
     ∃ e : ℝ, 0 < e ∧ e * P2 < c2 ∧ e * P6 < c6 := by
   refine ⟨min (c2 / (2 * (|P2| + 1))) (c6 / (2 * (|P6| + 1))), ?_, ?_, ?_⟩
   · exact lt_min (by positivity) (by positivity)
@@ -61,7 +61,7 @@ theorem j0iv_eps (P2 P6 c2 c6 : ℝ) (h2 : 0 < c2) (h6 : 0 < c6) :
       nlinarith [abs_nonneg P6]
     linarith
 
-theorem j0iv_cell3 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem j0iv_cell3 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hm : 0 < s + t - 1)
     (h2 : 0 < a131nC2 x s) (h6 : 0 < a131nC6 x s t) : Z0.FacetCellF F := by
   have hc : K0Ch64 x := ⟨hRA.1, hRA.2.1⟩
@@ -116,7 +116,7 @@ theorem j0iv_cell3 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
       rw [F.zero 2 0 (by decide)]
       nlinarith
 
-theorem j0iv_hbt (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem j0iv_hbt (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hst : 1 < s + t) (ht1 : 1 < t) (hD : vmAl x < (s + t - 1) * vmBe x) (hC : ¬ Z0.FacetCellF F) :
     1 < t * vmBe x := by
@@ -129,7 +129,7 @@ theorem j0iv_hbt (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     nlinarith [mul_nonneg hm.le (sub_nonneg.2 h), mul_pos (sub_pos.2 ht1) (sub_pos.2 hD)]
   exact hC (j0iv_cell3 F hRA hd hm h2 h6)
 
-theorem j0iv_n6 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem j0iv_n6 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s)
     (hst : 1 < s + t) (ht1 : 1 < t) (hD : vmAl x < (s + t - 1) * vmBe x) (hC : ¬ Z0.FacetCellF F) :
     a131nC6 x s t ≤ 0 := by
@@ -144,7 +144,7 @@ theorem j0iv_n6 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     exact (mul_pos_iff_of_pos_left (sub_pos.2 ht1)).1 this
   exact hC (j0iv_cell3 F hRA hd hm h2 h)
 
-theorem j0iv_D05_hyps (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem j0iv_D05_hyps (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t)
     (hst : 1 < s + t) (hD : vmAl x < (s + t - 1) * vmBe x) (hbt : 1 < t * vmBe x) (hs1 : s < 1)
     (hfail : vmB x * (t * vmBe x - 1) ≤ (1 - s) * vmA x * (t * vmAl x - (s + t - 1))) :
@@ -164,14 +164,14 @@ theorem j0iv_D05_hyps (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
 
 def d35L0 : Fin 3 → Lev := ![Lev.pair 3 5, Lev.pair 6 4, Lev.pair 4 0]
 
-theorem d35_lt0 (F : S0xFac 9 s0x_S24 x) (v w : Fin 7) :
+private theorem d35_lt0 (F : S0xFac 9 s0x_S24 x) (v w : Fin 7) :
     LexLt3 (lexZ F d35L0 (![0, 0, 0] : Fin 3 → ℝ³) v) (lexZ F d35L0 (![0, 0, 0] : Fin 3 → ℝ³) w) ↔
       LexPos3 (⟪x w - x 4, x 3 - x 5⟫ - ⟪x v - x 4, x 3 - x 5⟫)
         (⟪x w - x 4, x 6 - x 4⟫ - ⟪x v - x 4, x 6 - x 4⟫)
         (⟪x w - x 4, x 4 - x 0⟫ - ⟪x v - x 4, x 4 - x 0⟫) :=
   j0la_lexLt F d35L0 _ v w
 
-theorem d35_lex0 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
+private theorem d35_lex0 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (I : JIp x s t) (hB : 0 < vmB x)
     (hC : 0 < vmC x) (ht1 : 1 < t)
     (hz : (s + t - 1) * vmAl x * vmA x < (t - 1) * vmBe x * vmB x) :
@@ -208,7 +208,7 @@ theorem d35_lex0 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hd : x 3 - x 0 = s • (x
     rw [T6]
     left; linarith
 
-theorem a133_D35p_w0 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem a133_D35p_w0 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t)
     (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (hcor : 1 < oblX0 x 4 ∨ 1 < oblX0 x 5)
     (ht1 : 1 < t) (hn6 : a131nC6 x s t ≤ 0)
@@ -298,7 +298,7 @@ theorem a133_D35p_w0 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
       ⟨g0, g1, g2, g30, g31, g4, g5, g60, g61, g62, g70, g80⟩ [] trivial [] trivial
       [[(4, 6)], [(4, 3)], [(6, 2)]] ⟨l46, l43, l62⟩ (by decide)
 
-theorem j0disp_IV2 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem j0disp_IV2 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
     (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (hcor : 1 < oblX0 x 4 ∨ 1 < oblX0 x 5)
     (hD : vmAl x < (s + t - 1) * vmBe x) (hC : ¬ Z0.FacetCellF F) (hR : J0AsmRestIV F s t)
@@ -324,7 +324,7 @@ theorem j0disp_IV2 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
       obtain ⟨w, hw, h2, hf6, hp, hq⟩ := j0w_exists hA hB hal0 hbe hs hm tbe hD hP2 hP6
       exact j0disp_cell F hRA hd hs ht0 hst h4 h5 hcor hw h2 hf6 hbg hp hq
 
-theorem j0IV_close2 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem j0IV_close2 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
     (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (hcor : 1 < oblX0 x 4 ∨ 1 < oblX0 x 5)
     (hD : vmAl x < (s + t - 1) * vmBe x) (hC : ¬ Z0.FacetCellF F)

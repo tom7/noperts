@@ -29,7 +29,7 @@ open Minimality.WallEdges (chi dlt lam F4 F5 L4 L5 K4 mm hh)
 variable {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
 
 /-- the reflected cap in the normalised Gram variables (multiplied out) -/
-theorem cap_gf_114k (c : Ctx2b101b x F s t) :
+private theorem cap_gf_114k (c : Ctx2b101b x F s t) :
     let g := q83A x / DD x; let i := -q83AB x / DD x; let j := -q83AC x / DD x
     let k := -q83BC x / DD x; let Y := q83C x / DD x
     (sdOf x).u * ((g * Y - j ^ 2) + ((Y + j) * i + (g + j) * k))

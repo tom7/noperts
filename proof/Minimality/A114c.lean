@@ -69,10 +69,10 @@ theorem n3_rels_114c (F : S0xFac 9 s0x_S24 x) (hV : ⟪F.N 3, x 6 - x 1⟫ = 0) 
     rw [F.inner_sub 3 5 1, F.inner_sub 3 0 1, F.zero 3 5 (by decide), F.zero 3 0 (by decide)]
   constructor <;> linarith
 
-theorem kap3_pos_114c (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 3, x 0 - x 1⟫ := by
+private theorem kap3_pos_114c (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 3, x 0 - x 1⟫ := by
   rw [F.inner_sub 3 0 1, F.zero 3 0 (by decide)]; linarith [F.neg 3 1 (by decide)]
 
-theorem Bn_lt_kap3_114c (F : S0xFac 9 s0x_S24 x) : ⟪F.N 3, x 2 - x 1⟫ < ⟪F.N 3, x 0 - x 1⟫ := by
+private theorem Bn_lt_kap3_114c (F : S0xFac 9 s0x_S24 x) : ⟪F.N 3, x 2 - x 1⟫ < ⟪F.N 3, x 0 - x 1⟫ := by
   rw [F.inner_sub 3 2 1, F.inner_sub 3 0 1, F.zero 3 0 (by decide)]; linarith [F.neg 3 2 (by decide)]
 
 theorem Bn_pos_114c (F : S0xFac 9 s0x_S24 x) (hV : ⟪F.N 3, x 6 - x 1⟫ = 0)
@@ -82,7 +82,7 @@ theorem Bn_pos_114c (F : S0xFac 9 s0x_S24 x) (hV : ⟪F.N 3, x 6 - x 1⟫ = 0)
   linarith
 
 /-- `(d5 - p) kap3 = (q - e) Bn` -/
-theorem d5p_114c (F : S0xFac 9 s0x_S24 x) (hV : ⟪F.N 3, x 6 - x 1⟫ = 0) :
+private theorem d5p_114c (F : S0xFac 9 s0x_S24 x) (hV : ⟪F.N 3, x 6 - x 1⟫ = 0) :
     (oblX0 x 5 - oblX0 x 3) * ⟪F.N 3, x 0 - x 1⟫
       = (oblX2 x 3 - oblX2 x 5) * ⟪F.N 3, x 2 - x 1⟫ := by
   obtain ⟨r3, r5⟩ := n3_rels_114c F hV
@@ -111,7 +111,7 @@ theorem n6C_rel_114c (F : S0xFac 9 s0x_S24 x) :
   linear_combination (-oblX0 x 5) * e3 + oblX0 x 3 * e5
 
 /-- `kap3 (d5 (1-q) - p (1-e)) = (e - q)(kap3 - Bn)` -/
-theorem num21_114c (F : S0xFac 9 s0x_S24 x) (hV : ⟪F.N 3, x 6 - x 1⟫ = 0) :
+private theorem num21_114c (F : S0xFac 9 s0x_S24 x) (hV : ⟪F.N 3, x 6 - x 1⟫ = 0) :
     ⟪F.N 3, x 0 - x 1⟫ * (oblX0 x 5 * (1 - oblX2 x 3) - oblX0 x 3 * (1 - oblX2 x 5))
       = (oblX2 x 5 - oblX2 x 3) * (⟪F.N 3, x 0 - x 1⟫ - ⟪F.N 3, x 2 - x 1⟫) := by
   obtain ⟨r3, r5⟩ := n3_rels_114c F hV
@@ -173,7 +173,7 @@ theorem d5_eq_p_114c (F : S0xFac 9 s0x_S24 x) (hV : ⟪F.N 3, x 6 - x 1⟫ = 0)
 /-! ## Part 3: the T5 views at `V = 0`, `e = q` (generalizing `facs_101l ... ep3b_101l` to arbitrary `p`) -/
 
 /-- sign table of the 9 facets at `(T5, E, A)` (rim 01635, positive facets {1,3,4,8}) -/
-theorem facs_114c (F : S0xFac 9 s0x_S24 x) (hq : oblX2 x 3 ≤ 1) (hn4 : 0 < ⟪F.N 4, x 3 - x 2⟫)
+private theorem facs_114c (F : S0xFac 9 s0x_S24 x) (hq : oblX2 x 3 ≤ 1) (hn4 : 0 < ⟪F.N 4, x 3 - x 2⟫)
     (hA7 : ⟪F.N 7, x 0 - x 1⟫ < 0) :
     ∀ t : Fin 9, LexPos3 (if pat16_101l t then ⟪F.N t, x 3 - x 2⟫ else -⟪F.N t, x 3 - x 2⟫)
       (if pat16_101l t then ⟪F.N t, x 6 - x 2⟫ else -⟪F.N t, x 6 - x 2⟫)
@@ -223,7 +223,7 @@ theorem facs_114c (F : S0xFac 9 s0x_S24 x) (hq : oblX2 x 3 ≤ 1) (hn4 : 0 < ⟪
   · simpa [pat16_101l] using hD 7 (by decide)
   · simpa [pat16_101l] using hU 8 (by decide)
 
-theorem coords_114c (F : S0xFac 9 s0x_S24 x) (hd5 : oblX0 x 5 = oblX0 x 3)
+private theorem coords_114c (F : S0xFac 9 s0x_S24 x) (hd5 : oblX0 x 5 = oblX0 x 3)
     (he : oblX2 x 5 = oblX2 x 3) :
     x 3 - x 2 = oblX0 x 3 • (x 0 - x 1) + (oblX2 x 3 - 1) • (x 2 - x 1) + oblX6 x 3 • (x 6 - x 1) ∧
     x 6 - x 2 = (0 : ℝ) • (x 0 - x 1) + (-1 : ℝ) • (x 2 - x 1) + (1 : ℝ) • (x 6 - x 1) ∧
@@ -249,7 +249,7 @@ theorem coords_114c (F : S0xFac 9 s0x_S24 x) (hd5 : oblX0 x 5 = oblX0 x 3)
   · rw [show x 5 - x 3 = (x 5 - x 1) - (x 3 - x 1) by abel, c5, c3]; module
 
 /-- `e = q`, `Q <= lam eta`: base `16`, corner `3`, omitted edge `35` (A114 3a) -/
-theorem ep3a_114c (F : S0xFac 9 s0x_S24 x) (hq : oblX2 x 3 ≤ 1) (hn4 : 0 < ⟪F.N 4, x 3 - x 2⟫)
+private theorem ep3a_114c (F : S0xFac 9 s0x_S24 x) (hq : oblX2 x 3 ≤ 1) (hn4 : 0 < ⟪F.N 4, x 3 - x 2⟫)
     (hd5 : oblX0 x 5 = oblX0 x 3) (he : oblX2 x 5 = oblX2 x 3) (hpq : 1 < oblX0 x 3 + oblX2 x 3)
     (hA7 : ⟪F.N 7, x 0 - x 1⟫ < 0)
     (z0 : ⟪x 0, x 3 - x 2⟫ < ⟪x 3, x 3 - x 2⟫) (z1 : ⟪x 1, x 3 - x 2⟫ < ⟪x 3, x 3 - x 2⟫)

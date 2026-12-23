@@ -34,7 +34,7 @@ section scalar
 variable {a b h c e k s t ν v A ξ : ℝ}
 
 /-- The elimination in the base plane: `|X|² = (ν² + ξ) |Y|²`, `⟪Z, X⟫ = (ν v + A) |Y|²`. -/
-theorem planar (ha : 0 < a) (hh : 0 < h) (hc : 0 < c) (hk : 0 < k) (hg : 0 < 1 + c - k) (hK : 0 < k * a - h * c) (hal : 0 < h * c + a * (1 - k))
+private theorem planar (ha : 0 < a) (hh : 0 < h) (hc : 0 < c) (hk : 0 < k) (hg : 0 < 1 + c - k) (hK : 0 < k * a - h * c) (hal : 0 < h * c + a * (1 - k))
     (hm : 0 < (1 + c - k) * (1 - b) - e * (a - h)) (hξ : 0 < ξ)
     (E : a * (a * ξ - h * A) ≤ (1 - b - h * v + a * ν) * (b - a * ν))
     (DQ : (k * b + h * e - (k * a - h * c) * ν) * (e + c * ν + (1 - k) * v) ≤ (k * a - h * c) * (c * ξ - (k - 1) * A))
@@ -77,7 +77,7 @@ section geom
 variable {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ}
 
 /-- The rim 0143 with `x4` below `x1`, and `x1` or `x3` below `x0`. -/
-theorem rimM0143 (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) {v0 v1 : ℝ³}
+private theorem rimM0143 (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) {v0 v1 : ℝ³}
     (hU : ∀ t ∈ ({0, 2, 4, 6} : Finset (Fin 9)), 0 < ⟪(s0x_fac29 N.facets).N t, v0⟫ ∨
       ⟪(s0x_fac29 N.facets).N t, v0⟫ = 0 ∧ 0 < ⟪(s0x_fac29 N.facets).N t, v1⟫)
     (hDn : ∀ t ∈ ({1, 3, 5, 7, 8} : Finset (Fin 9)), 0 < -⟪(s0x_fac29 N.facets).N t, v0⟫ ∨
@@ -102,7 +102,7 @@ theorem rimM0143 (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) {v0 v1 : �
       rcases hz with hz | hz <;> linarith
 
 /-- The rim 01463 with `x6` below `x4` below `x1`, and `x1` or `x3` below `x0`. -/
-theorem rimM01463 (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) {v0 v1 : ℝ³}
+private theorem rimM01463 (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) {v0 v1 : ℝ³}
     (hU : ∀ t ∈ ({0, 2, 4, 6, 7} : Finset (Fin 9)), 0 < ⟪(s0x_fac29 N.facets).N t, v0⟫ ∨
       ⟪(s0x_fac29 N.facets).N t, v0⟫ = 0 ∧ 0 < ⟪(s0x_fac29 N.facets).N t, v1⟫)
     (hDn : ∀ t ∈ ({1, 3, 5, 8} : Finset (Fin 9)), 0 < -⟪(s0x_fac29 N.facets).N t, v0⟫ ∨

@@ -54,28 +54,28 @@ theorem robUni5_path {z : ZMod 5 → ℝ} (h12 : z 1 < z 2) (h23 : z 2 < z 3) (h
 theorem ne_eq' (F : S0xFac 9 s0x_S24 x) (t : Fin 9) :
     ⟪F.N t, x 2 - x 0⟫ = F.f t (x 2) - F.f t (x 0) := (F.hN t _ _).symm
 
-theorem e_n0 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 0, x 2 - x 0⟫ = 0 := by
+private theorem e_n0 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 0, x 2 - x 0⟫ = 0 := by
   rw [ne_eq', F.zero 0 2 (by decide), F.zero 0 0 (by decide)]; ring
 theorem e_n2 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 2, x 2 - x 0⟫ = 0 := by
   rw [ne_eq', F.zero 2 2 (by decide), F.zero 2 0 (by decide)]; ring
-theorem e_n1 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 1, x 2 - x 0⟫ < 0 := by
+private theorem e_n1 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 1, x 2 - x 0⟫ < 0 := by
   rw [ne_eq', F.zero 1 0 (by decide)]; linarith [F.neg 1 2 (by decide)]
 theorem e_n3 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 3, x 2 - x 0⟫ < 0 := by
   rw [ne_eq', F.zero 3 0 (by decide)]; linarith [F.neg 3 2 (by decide)]
-theorem e_n4 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 4, x 2 - x 0⟫ < 0 := by
+private theorem e_n4 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 4, x 2 - x 0⟫ < 0 := by
   rw [ne_eq', F.zero 4 0 (by decide)]; linarith [F.neg 4 2 (by decide)]
-theorem e_n5 (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 5, x 2 - x 0⟫ := by
+private theorem e_n5 (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 5, x 2 - x 0⟫ := by
   rw [ne_eq', F.zero 5 2 (by decide)]; linarith [F.neg 5 0 (by decide)]
-theorem e_n6 (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 6, x 2 - x 0⟫ := by
+private theorem e_n6 (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 6, x 2 - x 0⟫ := by
   rw [ne_eq', F.zero 6 2 (by decide)]; linarith [F.neg 6 0 (by decide)]
 theorem e_n7 (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 7, x 2 - x 0⟫ := by
   rw [ne_eq', F.zero 7 2 (by decide)]; linarith [F.neg 7 0 (by decide)]
 
 /-- Tilt `x6 - x0`: `012` DOWN. -/
-theorem t_n0 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 0, x 6 - x 0⟫ < 0 := by
+private theorem t_n0 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 0, x 6 - x 0⟫ < 0 := by
   rw [← F.hN, F.zero 0 0 (by decide)]; linarith [F.neg 0 6 (by decide)]
 /-- Tilt `x6 - x0`: `025` DOWN. -/
-theorem t_n2 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 2, x 6 - x 0⟫ < 0 := by
+private theorem t_n2 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 2, x 6 - x 0⟫ < 0 := by
   rw [← F.hN, F.zero 2 0 (by decide)]; linarith [F.neg 2 6 (by decide)]
 
 /-! ## Rims -/
@@ -87,13 +87,13 @@ def e5RimP2 : ZMod 5 → Fin 7 := ![0, 5, 3, 6, 1]
 /-- P1 rim rotated: `3-6-1-2-5`. -/
 def e5RimP1' : ZMod 5 → Fin 7 := ![3, 6, 1, 2, 5]
 
-theorem e5RimP1_inj : Function.Injective e5RimP1 := by decide
-theorem e5RimP2_inj : Function.Injective e5RimP2 := by decide
-theorem e5RimP1'_inj : Function.Injective e5RimP1' := by decide
+private theorem e5RimP1_inj : Function.Injective e5RimP1 := by decide
+private theorem e5RimP2_inj : Function.Injective e5RimP2 := by decide
+private theorem e5RimP1'_inj : Function.Injective e5RimP1' := by decide
 
-theorem e5RimP1_cyc : S0xCycUD s0x_S24 e5RimP1 {5, 6, 7} {0, 1, 2, 3, 4, 8} := by decide +kernel
-theorem e5RimP2_cyc : S0xCycUD s0x_S24 e5RimP2 {0, 2, 5, 6, 7} {1, 3, 4, 8} := by decide +kernel
-theorem e5RimP1'_cyc : S0xCycUD s0x_S24 e5RimP1' {5, 6, 7} {0, 1, 2, 3, 4, 8} := by decide +kernel
+private theorem e5RimP1_cyc : S0xCycUD s0x_S24 e5RimP1 {5, 6, 7} {0, 1, 2, 3, 4, 8} := by decide +kernel
+private theorem e5RimP2_cyc : S0xCycUD s0x_S24 e5RimP2 {0, 2, 5, 6, 7} {1, 3, 4, 8} := by decide +kernel
+private theorem e5RimP1'_cyc : S0xCycUD s0x_S24 e5RimP1' {5, 6, 7} {0, 1, 2, 3, 4, 8} := by decide +kernel
 
 /-! ## The two lex views -/
 

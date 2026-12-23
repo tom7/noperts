@@ -25,18 +25,18 @@ namespace Minimality.A43
 variable {x : Fin 7 → ℝ³}
 
 def a43C5 : ZMod 5 → Fin 7 := ![1, 2, 3, 4, 6]
-theorem a43C5_inj : Function.Injective a43C5 := by decide
-theorem a43C5_cyc : S0xCycUD s0x_S24 a43C5 {5, 7, 8} {0, 1, 2, 3, 4, 6} := by decide +kernel
-theorem a43C5_ok : pairsRU 5 [(1, 0), (0, 4), (4, 3), (1, 2)] = true := by decide
+private theorem a43C5_inj : Function.Injective a43C5 := by decide
+private theorem a43C5_cyc : S0xCycUD s0x_S24 a43C5 {5, 7, 8} {0, 1, 2, 3, 4, 6} := by decide +kernel
+private theorem a43C5_ok : pairsRU 5 [(1, 0), (0, 4), (4, 3), (1, 2)] = true := by decide
 
 def a43C4 : ZMod 4 → Fin 7 := ![2, 6, 4, 3]
-theorem a43C4_inj : Function.Injective a43C4 := by decide
-theorem a43C4_cyc : S0xCycUD s0x_S24 a43C4 {7, 8} {0, 1, 2, 3, 4, 5, 6} := by decide +kernel
-theorem a43C4_ok : pairsRU 4 [(1, 2), (0, 3)] = true := by decide
+private theorem a43C4_inj : Function.Injective a43C4 := by decide
+private theorem a43C4_cyc : S0xCycUD s0x_S24 a43C4 {7, 8} {0, 1, 2, 3, 4, 5, 6} := by decide +kernel
+private theorem a43C4_ok : pairsRU 4 [(1, 2), (0, 3)] = true := by decide
 
 /-! ## 1. linear algebra at vertex 5 -/
 
-theorem ip_u (F : S0xFac 9 s0x_S24 x) (i : Fin 9) :
+private theorem ip_u (F : S0xFac 9 s0x_S24 x) (i : Fin 9) :
     ⟪F.N i, x 3 - x 5⟫ = (Yf x 3 0 - Yf x 5 0) * (F.f i (x 0) - F.f i (x 1)) +
       (Yf x 3 1 - Yf x 5 1) * (F.f i (x 2) - F.f i (x 1)) +
       (Yf x 3 2 - Yf x 5 2) * (F.f i (x 6) - F.f i (x 1)) := by
@@ -45,7 +45,7 @@ theorem ip_u (F : S0xFac 9 s0x_S24 x) (i : Fin 9) :
     rw [show x 3 - x 5 = (x 3 - x 1) - (x 5 - x 1) by abel, hxY F 3, hxY F 5]; module
   rw [e]; simp only [inner_add_right, real_inner_smul_right, F.inner_sub]
 
-theorem ip_D (F : S0xFac 9 s0x_S24 x) (i : Fin 9) :
+private theorem ip_D (F : S0xFac 9 s0x_S24 x) (i : Fin 9) :
     ⟪F.N i, x 4 - x 6⟫ = Yf x 4 0 * (F.f i (x 0) - F.f i (x 1)) +
       Yf x 4 1 * (F.f i (x 2) - F.f i (x 1)) + (Yf x 4 2 - 1) * (F.f i (x 6) - F.f i (x 1)) := by
   have e : x 4 - x 6 = Yf x 4 0 • (x 0 - x 1) + Yf x 4 1 • (x 2 - x 1) + (Yf x 4 2 - 1) • (x 6 - x 1) := by
@@ -88,10 +88,10 @@ theorem n2_key (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (hOr
   simp only [zero_mul, zero_div, zero_add]
   rw [div_mul_cancel₀ _ huu]
 
-theorem n2u_neg (F : S0xFac 9 s0x_S24 x) : ⟪F.N 2, x 3 - x 5⟫ < 0 := by
+private theorem n2u_neg (F : S0xFac 9 s0x_S24 x) : ⟪F.N 2, x 3 - x 5⟫ < 0 := by
   rw [F.inner_sub, F.zero 2 5 (by decide)]; have := F.neg 2 3 (by decide); linarith
 
-theorem n2_sign (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (hOr : A36b.Orth235 x F)
+private theorem n2_sign (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (hOr : A36b.Orth235 x F)
     (q : ℝ³) (hq : ⟪F.N 2, q⟫ < 0) : 0 < ⟪q, x 3 - x 5⟫ := by
   have k := n2_key F hF hOr q
   obtain ⟨-, hu, -⟩ := orth_ne F
@@ -111,12 +111,12 @@ theorem k6_lt (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (hOr 
   by_contra hc; push Not at hc
   nlinarith [mul_pos h2 huu, mul_nonneg (neg_nonneg.2 hn.le) hc]
 
-theorem dep21 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (hOr : A36b.Orth235 x F) :
+private theorem dep21 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (hOr : A36b.Orth235 x F) :
     0 < ⟪x 1 - x 2, x 3 - x 5⟫ := by
   apply n2_sign F hF hOr
   rw [F.inner_sub, F.zero 2 2 (by decide)]; have := F.neg 2 1 (by decide); linarith
 
-theorem c2_neg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) :
+private theorem c2_neg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) :
     F.f 2 (x 6) - F.f 2 (x 1) < 0 := by
   have h5 : 0 < omega5 x := (Minimality.ChainTails3.cbarIn_of_coreRestDomain (h38_dom hF)).2.2.1
   obtain ⟨hd, he, hf⟩ := yf_pos' F 5 (by decide)
@@ -131,7 +131,7 @@ theorem c2_neg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) :
   by_contra hc; push Not at hc
   nlinarith [mul_nonneg hf.le hc, mul_pos (mul_pos hρ h5) hf]
 
-theorem dep16 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (hOr : A36b.Orth235 x F) :
+private theorem dep16 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (hOr : A36b.Orth235 x F) :
     0 < ⟪x 6 - x 1, x 3 - x 5⟫ := by
   apply n2_sign F hF hOr
   rw [F.inner_sub]; exact c2_neg F hF

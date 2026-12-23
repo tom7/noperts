@@ -25,7 +25,7 @@ theorem uv_le_one {U V a1 k1 a2 k2 : ℝ} (ha1 : 0 ≤ a1) (hk1 : 0 ≤ k1) (ha2
   rw [hU]; nlinarith [mul_le_mul_of_nonneg_left key.2 hk1]
 
 /-- A138 (18a): `d u <= w1 (f - β)` from the Gram data (cap5v, cap4v, (10), uX = i + k v, vY = j + k u). -/
-theorem step18a {u v X Y k i j g e f β d C5 w w1 ba c : ℝ} (hX : 0 < X) (hY : 0 < Y) (hg : 0 < g)
+private theorem step18a {u v X Y k i j g e f β d C5 w w1 ba c : ℝ} (hX : 0 < X) (hY : 0 < Y) (hg : 0 < g)
     (hk : 0 ≤ k) (hi : 0 ≤ i) (hj : 0 ≤ j) (hu : 0 ≤ u) (hv : 0 ≤ v)
     (hie : i = u * X - v * k) (hje : j = v * Y - u * k)
     (he : 0 < e) (hfb : β ≤ f) (hfe : f - β < e) (hba0 : 0 ≤ ba) (hbac : ba < c) (hc : 0 < c)
@@ -74,7 +74,7 @@ theorem step18a {u v X Y k i j g e f β d C5 w w1 ba c : ℝ} (hX : 0 < X) (hY :
   exact le_of_mul_le_mul_right h6 (by linarith)
 
 /-- A138 (17): `θ > h/(p + δ h)` with δ = 1 - p, in cleared form. -/
-theorem step17 {p a b c h m q r n θ : ℝ} (hp : 0 < p) (hp1 : p < 1) (ha0 : 0 ≤ a) (hap : a < p)
+private theorem step17 {p a b c h m q r n θ : ℝ} (hp : 0 < p) (hp1 : p < 1) (ha0 : 0 ≤ a) (hap : a < p)
     (hh0 : 0 < h) (hh1 : h < 1) (hm : 0 < m) (hr : r ≤ 1)
     (hn : n = p + (m + h)) (hq : q + r - 1 = m + h) (hn1 : h < p * (n - 1))
     (hθ : p * θ = p - p * b - a * (1 - q))
@@ -197,7 +197,7 @@ theorem T1_gt {p h n w1 : ℝ} (hp : 0 < p) (hh : 0 ≤ h) (hpw : p * w1 ≤ 1)
   linarith
 
 /-- A138 3a min-max of the two affine bounds. -/
-theorem minmax {y β T1 h p r w1 : ℝ} (hp : 0 < p) (hp1 : p < 1) (hh : 0 < h) (hh1 : h < 1)
+private theorem minmax {y β T1 h p r w1 : ℝ} (hp : 0 < p) (hp1 : p < 1) (hh : 0 < h) (hh1 : h < 1)
     (hT1 : 1 < T1) (hβ : 0 ≤ β) (hr0 : 0 < r) (hr1 : r ≤ 1) (hpw : 1 < p * (1 + w1))
     (F1 : T1 * y < p * h * (1 - (1 + w1) * β) + β * r * T1)
     (F2 : T1 * y < h * (1 - (1 + w1) * β)) :
@@ -272,7 +272,7 @@ theorem affine_bounds {p h n w1 T1 f σ d β v u r lam y : ℝ} (hp : 0 < p) (hp
     nlinarith
 
 /-- A138 3a endgame: `R5 + d β g0 / ν < θ` for `d <= 1`. -/
-theorem endgame {p h n K w1 T1 f σ d β v u r g0 ν θ : ℝ} (hp : 0 < p) (hp1 : p < 1) (hh : 0 < h) (hhp2 : h < p ^ 2)
+private theorem endgame {p h n K w1 T1 f σ d β v u r g0 ν θ : ℝ} (hp : 0 < p) (hp1 : p < 1) (hh : 0 < h) (hhp2 : h < p ^ 2)
     (hn : n = p + K) (hKw : K ≤ p * w1) (hpw1 : p * w1 ≤ 1) (hn1 : h < p * (n - 1))
     (hT1d : T1 = n - h * w1) (hd : d = 1 - β) (hβ : 0 ≤ β) (hd0 : 0 ≤ d) (hv : 0 ≤ v)
     (hσ : 0 ≤ σ) (hr0 : 0 < r) (hr1 : r ≤ 1) (hν : 0 < ν)

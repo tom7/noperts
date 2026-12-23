@@ -95,7 +95,7 @@ theorem localMax_unique_of_run {K L : ℕ} [NeZero K] (w : ZMod K → ℝ)
   · exact (key b.val a.val h hav (lmax b hb1 hb2).1 ((lmax a ha1 ha2).2 (by omega))).elim
 
 /-- `localMax_unique_of_run` for a run starting at position `c`. -/
-theorem localMax_unique_of_run_shift {K L : ℕ} [NeZero K] (c : ℕ) (w : ZMod K → ℝ)
+private theorem localMax_unique_of_run_shift {K L : ℕ} [NeZero K] (c : ℕ) (w : ZMod K → ℝ)
     (hout : ∀ l : ℕ, L < l → l < K →
       w ((c + l : ℕ) : ZMod K) < w ((c + l - 1 : ℕ) : ZMod K) ∨
         w ((c + l : ℕ) : ZMod K) < w ((c + l + 1 : ℕ) : ZMod K))

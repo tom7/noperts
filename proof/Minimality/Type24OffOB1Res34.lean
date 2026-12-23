@@ -27,7 +27,7 @@ namespace Minimality.T24.OSpec
 variable {x : Fin 7 → ℝ³}
 
 /-- `D det24 < 0` for `D = det3 (x0-x4) (x3-x4) (x6-x4)`. -/
-theorem j0w_Ddet_neg (F : S0xFac 9 s0x_S24 x) :
+private theorem j0w_Ddet_neg (F : S0xFac 9 s0x_S24 x) :
     det3 (x 0 - x 4) (x 3 - x 4) (x 6 - x 4) * det24 x < 0 := by
   have T := type24OfFac F
   have hD := T.det_ne
@@ -74,7 +74,7 @@ theorem j0w_Ddet_neg (F : S0xFac 9 s0x_S24 x) :
   nlinarith [mul_neg_of_neg_of_pos hT this]
 
 /-- `kJ` in the chord-64 frame: `kJ = (Delta_2 / t) * D`. -/
-theorem j0w_kJ (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem j0w_kJ (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) :
     det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) =
       (vmAl x - (s + t - 1) * vmBe x) / t * det3 (x 0 - x 4) (x 3 - x 4) (x 6 - x 4) := by
@@ -138,13 +138,13 @@ theorem j0w_delta_neg (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
 
 /-! ### The four regimes at one chord-64 frame -/
 
-theorem j0w_I (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem j0w_I (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
     (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (hs1 : s ≤ 1) :
     Gen.LexAny F ∨ J0AsmRestI F s t :=
   j0asm_I F hRA hd hs ht0 hst h4 h5 hs1
 
-theorem j0w_II (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem j0w_II (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
     (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (hc5 : 0 < oblX6 x 5)
     (hB1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0) (hK : kOm x < 0) (hs1 : 1 < s) :
@@ -154,13 +154,13 @@ theorem j0w_II (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   · exact Or.inl l
   · exact j0asm_restII F hRA hd hs ht0 hst h4 h5 hc5 hB1 hD hs1 r
 
-theorem j0w_III (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem j0w_III (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
     (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (hK : 0 < kOm x) (ht1 : t ≤ 1) :
     Gen.LexAny F ∨ J0AsmRestIII x s t :=
   j0asm_III F hRA hd ht0 hst h4 h5 (j0w_delta_neg F hRA hd ht0 hK) ht1
 
-theorem j0w_IV (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem j0w_IV (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
     (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (hc5 : 0 < oblX6 x 5)
     (hB1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0) (ht1 : 1 < t) :

@@ -20,7 +20,7 @@ namespace Minimality.H29K.SAT
 open Minimality.H29.SAT Minimality.H29T.SAT
 
 /-- Every row of core ONEN passes the check. -/
-theorem allOKONEN : ∀ ch ∈ rowsONEN, ∀ n ∈ ch, rowKs unitsOne clausesOne chunksONEN n = true := by
+private theorem allOKONEN : ∀ ch ∈ rowsONEN, ∀ n ∈ ch, rowKs unitsOne clausesOne chunksONEN n = true := by
   intro ch hch n hn
   simp only [rowsONEN, List.mem_cons, List.not_mem_nil, or_false] at hch
   rcases hch with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
@@ -53,7 +53,7 @@ theorem allOKONEN : ∀ ch ∈ rowsONEN, ∀ n ∈ ch, rowKs unitsOne clausesOne
   · exact List.all_eq_true.mp chkONEN26 n hn
 
 /-- **The numbered clauses of core ONEN are unsatisfiable**, from the kernel-checked LRAT certificate. -/
-theorem coreUnsatONEN : CoreUnsat rowsONEN := by
+private theorem coreUnsatONEN : CoreUnsat rowsONEN := by
   intro ρ hρ
   apply Lrat.ONENunsat ρ
   intro c hc

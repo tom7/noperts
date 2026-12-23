@@ -53,7 +53,7 @@ theorem screenVel_of_depth_eq (ω τ x : ℝ³) (g : ℝ²) (c : ℝ)
   · linear_combination (ω 1) * hx
   · linear_combination (-ω 0) * hx
 
-theorem linearMap_apply_coord (M : ℝ² →ₗ[ℝ] ℝ²) (p : ℝ²) (i : Fin 2) :
+private theorem linearMap_apply_coord (M : ℝ² →ₗ[ℝ] ℝ²) (p : ℝ²) (i : Fin 2) :
     M p i = p 0 * M (EuclideanSpace.single 0 1) i + p 1 * M (EuclideanSpace.single 1 1) i := by
   have hp : p = p 0 • EuclideanSpace.single (0 : Fin 2) (1 : ℝ) +
       p 1 • EuclideanSpace.single (1 : Fin 2) (1 : ℝ) := by

@@ -23,7 +23,7 @@ namespace Minimality.T24.Q45
 
 /-- At base direction `e5 = x 5 - x 0`, the weak 6-high inequality `max z4 z2 ≤ z6` together
 with tie-breaking contradiction `¬(z2 = z4 ∧ z4 = z6)` forces `min z4 z2 < max z6 z0`. -/
-lemma hbase_of_h6hi_htie {x : Fin 7 → ℝ³}
+private lemma hbase_of_h6hi_htie {x : Fin 7 → ℝ³}
     (h6hi : max ⟪x 4, x 5 - x 0⟫ ⟪x 2, x 5 - x 0⟫ ≤ ⟪x 6, x 5 - x 0⟫)
     (htie : ¬ (⟪x 2, x 5 - x 0⟫ = ⟪x 4, x 5 - x 0⟫ ∧ ⟪x 4, x 5 - x 0⟫ = ⟪x 6, x 5 - x 0⟫)) :
     min ⟪x 4, x 5 - x 0⟫ ⟪x 2, x 5 - x 0⟫ < max ⟪x 6, x 5 - x 0⟫ ⟪x 0, x 5 - x 0⟫ := by
@@ -46,7 +46,7 @@ lemma hbase_of_h6hi_htie {x : Fin 7 → ℝ³}
 
 /-- Negation flips inner products with `e5` to `-e5`, swapping min and max:
 `min z4 z2 < max z6 z0` at `e5` becomes `min z6 z0 < max z4 z2` at `b = -e5`. -/
-lemma hbase_mirror_of_doc {x : Fin 7 → ℝ³}
+private lemma hbase_mirror_of_doc {x : Fin 7 → ℝ³}
     (h : min ⟪x 4, x 5 - x 0⟫ ⟪x 2, x 5 - x 0⟫ < max ⟪x 6, x 5 - x 0⟫ ⟪x 0, x 5 - x 0⟫) :
     min ⟪x 6, -(x 5 - x 0)⟫ ⟪x 0, -(x 5 - x 0)⟫ < max ⟪x 4, -(x 5 - x 0)⟫ ⟪x 2, -(x 5 - x 0)⟫ := by
   set e5 := x 5 - x 0
@@ -59,7 +59,7 @@ lemma hbase_mirror_of_doc {x : Fin 7 → ℝ³}
 
 /-- For any Type 24 solid `F`, the three cap edges `![x 0 - x 1, x 2 - x 1, x 6 - x 1]`
 at the obtuse corner `x 1` are unconditionally linearly independent. -/
-theorem linearIndependent_cap_edges {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
+private theorem linearIndependent_cap_edges {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     LinearIndependent ℝ ![x 0 - x 1, x 2 - x 1, x 6 - x 1] := by
   have e0 : ![x 0 - x 1, x 2 - x 1, x 6 - x 1] 0 = x 0 - x 1 := rfl
   have e1 : ![x 0 - x 1, x 2 - x 1, x 6 - x 1] 1 = x 2 - x 1 := rfl
@@ -135,7 +135,7 @@ theorem omega_mul_det3_0246_pos_unconditional {x : Fin 7 → ℝ³} (F : S0xFac 
 
 
 /-- For any Type 24 solid, vertex 3 is strictly behind facet 5, giving positive affine coordinate `0 < y 3 0`. -/
-theorem type24_y30_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+private theorem type24_y30_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (p : ℝ³) (v : Fin 3 → ℝ³) (y : Fin 7 → Fin 3 → ℝ)
     (hxy : ∀ i, x i = p + ∑ e, y i e • v e) (hp : p = x 1)
     (hv0 : v 0 = x 0 - x 1) (hv1 : v 1 = x 2 - x 1) (hv2 : v 2 = x 6 - x 1) :
@@ -155,7 +155,7 @@ theorem type24_y30_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   linarith
 
 /-- The signed product `0 < Ω * det3(0-6, 2-6, 3-6)` holds unconditionally for any Type 24 solid. -/
-theorem omega_mul_det3_0236_pos_unconditional {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
+private theorem omega_mul_det3_0236_pos_unconditional {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     0 < det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) * det3 (x 0 - x 6) (x 2 - x 6) (x 3 - x 6) := by
   have hli := linearIndependent_cap_edges F
   set p := x 1
@@ -241,7 +241,7 @@ theorem omega_mul_det3_2346_pos_unconditional {x : Fin 7 → ℝ³} (F : S0xFac 
   exact omega_mul_det3_2346_pos F p v y hxy rfl rfl rfl rfl ha3
 
 /-- Unimodality helper for direct cornerU (`ρ * κ < 0` and `min13 < max02`). -/
-theorem unimodal_quad_direct_of_signs_and_base (p : ZMod 4 → ℝ³) (u : ℝ³) (ρ : ℝ)
+private theorem unimodal_quad_direct_of_signs_and_base (p : ZMod 4 → ℝ³) (u : ℝ³) (ρ : ℝ)
     (hinj : Function.Injective (fun i => ⟪p i, u⟫))
     (hcyc : ∀ i, 0 < ρ * triD p u i)
     (hk : ρ * det3 (p 2 - p 0) (p 3 - p 1) (p 0 - p 1) < 0)
@@ -256,7 +256,7 @@ theorem unimodal_quad_direct_of_signs_and_base (p : ZMod 4 → ℝ³) (u : ℝ³
 
 /-- Strict unimodality of a 4-cycle projected onto `u` from cyclic signs, positive kappa product,
 and the base inequality. -/
-theorem unimodal_quad_of_signs_and_base (p : ZMod 4 → ℝ³) (u : ℝ³) (ρ : ℝ)
+private theorem unimodal_quad_of_signs_and_base (p : ZMod 4 → ℝ³) (u : ℝ³) (ρ : ℝ)
     (hinj : Function.Injective (fun i => ⟪p i, u⟫))
     (hcyc : ∀ i, 0 < ρ * triD p u i)
     (hk : 0 < ρ * det3 (p 2 - p 0) (p 3 - p 1) (p 0 - p 1))
@@ -269,7 +269,7 @@ theorem unimodal_quad_of_signs_and_base (p : ZMod 4 → ℝ³) (u : ℝ³) (ρ :
   have hcyc_uni := Minimality.RimCell.isCyclicUnimodal_four (fun i => ⟪p i, u⟫) hinj hn hp
   exact Minimality.strictUnimodal_of_cyclic (by decide) hcyc_uni
 
-lemma middle_B1_x5_chord {x : Fin 7 → ℝ³} (ε : ℝ) :
+private lemma middle_B1_x5_chord {x : Fin 7 → ℝ³} (ε : ℝ) :
     x 5 = x 4 + (1 - ε) • (x 0 - x 4) + (-1 : ℝ) • u_B1 x ε := by
   have h := middle_B1_x5 x ε
   ext j
@@ -277,7 +277,7 @@ lemma middle_B1_x5_chord {x : Fin 7 → ℝ³} (ε : ℝ) :
   simp only [PiLp.sub_apply, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul] at hj ⊢
   linear_combination hj
 
-lemma middle_B1_x3_chord {x : Fin 7 → ℝ³} (s t ε : ℝ)
+private lemma middle_B1_x3_chord {x : Fin 7 → ℝ³} (s t ε : ℝ)
     (hdecomp : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     x 3 = x 4 + (1 - (s + ε * t)) • (x 0 - x 4) + (-t) • u_B1 x ε := by
   have h := middle_B1_x3 x s t ε hdecomp
@@ -286,15 +286,15 @@ lemma middle_B1_x3_chord {x : Fin 7 → ℝ³} (s t ε : ℝ)
   simp only [PiLp.sub_apply, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul] at hj ⊢
   linear_combination hj
 
-lemma middle_vertices_B1 (q : Fin 7) (hqS : q ∈ s0x_S24 3)
+private lemma middle_vertices_B1 (q : Fin 7) (hqS : q ∈ s0x_S24 3)
     (hqr : ∀ j : ZMod 4, q ≠ quad 6 4 0 2 j) : q = 3 ∨ q = 5 := by
   revert q; decide
 
-lemma exterior_vertices_B1 (q : Fin 7) (hqS : q ∉ s0x_S24 3)
+private lemma exterior_vertices_B1 (q : Fin 7) (hqS : q ∉ s0x_S24 3)
     (hqr : ∀ j : ZMod 4, q ≠ quad 6 4 0 2 j) : q = 1 := by
   revert q; decide
 
-lemma w_candidates_B1 (m : ZMod 4) (hmS : quad 6 4 0 2 m ∉ s0x_S24 3) :
+private lemma w_candidates_B1 (m : ZMod 4) (hmS : quad 6 4 0 2 m ∉ s0x_S24 3) :
     m = 0 ∨ m = 3 := by
   revert m; decide
 
@@ -545,7 +545,7 @@ theorem q45_B1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
 -- Leaf Bs1 (s = 1)
 -- =========================================================================
 
-lemma hbase_of_h6hi_htie_Bs1 {x : Fin 7 → ℝ³}
+private lemma hbase_of_h6hi_htie_Bs1 {x : Fin 7 → ℝ³}
     (h6hi : max ⟪x 4, x 5 - x 0⟫ ⟪x 2, x 5 - x 0⟫ ≤ ⟪x 6, x 5 - x 0⟫)
     (htie : ⟪x 2, x 5 - x 0⟫ ≠ ⟪x 6, x 5 - x 0⟫) :
     min ⟪x 3, x 5 - x 0⟫ ⟪x 2, x 5 - x 0⟫ < max ⟪x 6, x 5 - x 0⟫ ⟪x 0, x 5 - x 0⟫ := by
@@ -558,7 +558,7 @@ lemma hbase_of_h6hi_htie_Bs1 {x : Fin 7 → ℝ³}
   have hz2 : ⟪x 6, e5⟫ ≤ ⟪x 2, e5⟫ := hz6.trans (min_le_right _ _)
   linarith
 
-lemma hbase_mirror_Bs1 {x : Fin 7 → ℝ³}
+private lemma hbase_mirror_Bs1 {x : Fin 7 → ℝ³}
     (h : min ⟪x 3, x 5 - x 0⟫ ⟪x 2, x 5 - x 0⟫ < max ⟪x 6, x 5 - x 0⟫ ⟪x 0, x 5 - x 0⟫) :
     min ⟪x 6, -(x 5 - x 0)⟫ ⟪x 0, -(x 5 - x 0)⟫ < max ⟪x 3, -(x 5 - x 0)⟫ ⟪x 2, -(x 5 - x 0)⟫ := by
   set e5 := x 5 - x 0
@@ -569,7 +569,7 @@ lemma hbase_mirror_Bs1 {x : Fin 7 → ℝ³}
   rw [h6, h0, h3, h2, min_neg_neg, max_neg_neg]
   exact neg_lt_neg h
 
-lemma middle_Bs1_x4_chord {x : Fin 7 → ℝ³} (t ε : ℝ) (hden : 1 + ε * t ≠ 0)
+private lemma middle_Bs1_x4_chord {x : Fin 7 → ℝ³} (t ε : ℝ) (hden : 1 + ε * t ≠ 0)
     (hdecomp : x 3 - x 0 = (1 : ℝ) • (x 4 - x 0) + t • (x 5 - x 0)) :
     x 4 = x 3 + (1 - 1 / (1 + ε * t)) • (x 0 - x 3) + (t / (1 + ε * t)) • u_B1 x ε := by
   have h := middle_Bs1_x4 x t ε hden hdecomp
@@ -578,7 +578,7 @@ lemma middle_Bs1_x4_chord {x : Fin 7 → ℝ³} (t ε : ℝ) (hden : 1 + ε * t 
   simp only [u_Bs1, u_B1, PiLp.sub_apply, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul] at hj ⊢
   linear_combination hj
 
-lemma middle_Bs1_x5_chord {x : Fin 7 → ℝ³} (t ε : ℝ) (hden : 1 + ε * t ≠ 0)
+private lemma middle_Bs1_x5_chord {x : Fin 7 → ℝ³} (t ε : ℝ) (hden : 1 + ε * t ≠ 0)
     (hdecomp : x 3 - x 0 = (1 : ℝ) • (x 4 - x 0) + t • (x 5 - x 0)) :
     x 5 = x 3 + (1 - ε / (1 + ε * t)) • (x 0 - x 3) + (-1 / (1 + ε * t)) • u_B1 x ε := by
   have h := middle_Bs1_x5 x t ε hden hdecomp
@@ -587,19 +587,19 @@ lemma middle_Bs1_x5_chord {x : Fin 7 → ℝ³} (t ε : ℝ) (hden : 1 + ε * t 
   simp only [u_Bs1, u_B1, PiLp.sub_apply, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul] at hj ⊢
   linear_combination hj
 
-lemma middle_vertices_Bs1 (q : Fin 7) (hqS : q ∈ s0x_S24 3)
+private lemma middle_vertices_Bs1 (q : Fin 7) (hqS : q ∈ s0x_S24 3)
     (hqr : ∀ j : ZMod 4, q ≠ quad 6 3 0 2 j) : q = 4 ∨ q = 5 := by
   revert q; decide
 
-lemma exterior_vertices_Bs1 (q : Fin 7) (hqS : q ∉ s0x_S24 3)
+private lemma exterior_vertices_Bs1 (q : Fin 7) (hqS : q ∉ s0x_S24 3)
     (hqr : ∀ j : ZMod 4, q ≠ quad 6 3 0 2 j) : q = 1 := by
   revert q; decide
 
-lemma w_candidates_Bs1 (m : ZMod 4) (hmS : quad 6 3 0 2 m ∉ s0x_S24 3) :
+private lemma w_candidates_Bs1 (m : ZMod 4) (hmS : quad 6 3 0 2 m ∉ s0x_S24 3) :
     m = 0 ∨ m = 3 := by
   revert m; decide
 
-lemma eventually_Bs1_middle_bounds (t : ℝ) (ht : 0 < t) :
+private lemma eventually_Bs1_middle_bounds (t : ℝ) (ht : 0 < t) :
     (∀ᶠ ε in 𝓝[>] (0 : ℝ), 1 + ε * t ≠ 0) ∧
     (∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < 1 - 1 / (1 + ε * t) ∧ 1 - 1 / (1 + ε * t) < 1) ∧
     (∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < 1 - ε / (1 + ε * t) ∧ 1 - ε / (1 + ε * t) < 1) ∧
@@ -635,7 +635,7 @@ lemma eventually_Bs1_middle_bounds (t : ℝ) (ht : 0 < t) :
     hD_pos.mono fun _ hd => (div_neg_of_neg_of_pos (by norm_num) hd).ne
   exact ⟨hden, h1, h2, h3, h4⟩
 
-lemma eventually_signs_Bs1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+private lemma eventually_signs_Bs1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (ha5 : ⟪F.N 5, x 5 - x 0⟫ < 0)
     (t : ℝ) (ht : 0 < t)
     (hdecomp : x 3 - x 0 = (1 : ℝ) • (x 4 - x 0) + t • (x 5 - x 0)) :
@@ -891,7 +891,7 @@ theorem q45_Bs1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
 -- Leaf B2 (1 < s)
 -- =========================================================================
 
-lemma hbase_of_h6hi_htie_B2 {x : Fin 7 → ℝ³}
+private lemma hbase_of_h6hi_htie_B2 {x : Fin 7 → ℝ³}
     (h6hi : max ⟪x 4, x 3 - x 4⟫ ⟪x 2, x 3 - x 4⟫ ≤ min ⟪x 6, x 3 - x 4⟫ ⟪x 5, x 3 - x 4⟫)
     (htie : ¬ (⟪x 2, x 3 - x 4⟫ = ⟪x 5, x 3 - x 4⟫ ∧ ⟪x 5, x 3 - x 4⟫ = ⟪x 6, x 3 - x 4⟫)) :
     min ⟪x 3, x 3 - x 4⟫ ⟪x 2, x 3 - x 4⟫ < max ⟪x 6, x 3 - x 4⟫ ⟪x 5, x 3 - x 4⟫ := by
@@ -910,7 +910,7 @@ lemma hbase_of_h6hi_htie_B2 {x : Fin 7 → ℝ³}
   apply htie
   exact ⟨heq5, heq5.symm.trans heq6⟩
 
-lemma hbase_mirror_B2 {x : Fin 7 → ℝ³}
+private lemma hbase_mirror_B2 {x : Fin 7 → ℝ³}
     (h : min ⟪x 3, x 3 - x 4⟫ ⟪x 2, x 3 - x 4⟫ < max ⟪x 6, x 3 - x 4⟫ ⟪x 5, x 3 - x 4⟫) :
     min ⟪x 6, -(x 3 - x 4)⟫ ⟪x 5, -(x 3 - x 4)⟫ < max ⟪x 3, -(x 3 - x 4)⟫ ⟪x 2, -(x 3 - x 4)⟫ := by
   set e34 := x 3 - x 4
@@ -921,7 +921,7 @@ lemma hbase_mirror_B2 {x : Fin 7 → ℝ³}
   rw [h6, h5, h3, h2, min_neg_neg, max_neg_neg]
   exact neg_lt_neg h
 
-lemma middle_B2_x0_chord {x : Fin 7 → ℝ³} (s t ε : ℝ) (hden : s + t - 1 + s * ε ≠ 0)
+private lemma middle_B2_x0_chord {x : Fin 7 → ℝ³} (s t ε : ℝ) (hden : s + t - 1 + s * ε ≠ 0)
     (hdecomp : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     x 0 = x 3 + (1 - (s - 1) / (s + t - 1 + s * ε)) • (x 5 - x 3) +
           (s / (s + t - 1 + s * ε)) • u_B2 x s t ε := by
@@ -931,7 +931,7 @@ lemma middle_B2_x0_chord {x : Fin 7 → ℝ³} (s t ε : ℝ) (hden : s + t - 1 
   simp only [u_B2, PiLp.sub_apply, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul] at hj ⊢
   linear_combination hj
 
-lemma middle_B2_x4_chord {x : Fin 7 → ℝ³} (s t ε : ℝ) (hden : s + t - 1 + s * ε ≠ 0)
+private lemma middle_B2_x4_chord {x : Fin 7 → ℝ³} (s t ε : ℝ) (hden : s + t - 1 + s * ε ≠ 0)
     (hdecomp : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     x 4 = x 3 + (1 - (s + t - 1 + ε) / (s + t - 1 + s * ε)) • (x 5 - x 3) +
           ((s + t - 1) / (s + t - 1 + s * ε)) • u_B2 x s t ε := by
@@ -941,15 +941,15 @@ lemma middle_B2_x4_chord {x : Fin 7 → ℝ³} (s t ε : ℝ) (hden : s + t - 1 
   simp only [u_B2, PiLp.sub_apply, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul] at hj ⊢
   linear_combination hj
 
-lemma middle_vertices_B2 (q : Fin 7) (hqS : q ∈ s0x_S24 3)
+private lemma middle_vertices_B2 (q : Fin 7) (hqS : q ∈ s0x_S24 3)
     (hqr : ∀ j : ZMod 4, q ≠ quad 6 3 5 2 j) : q = 0 ∨ q = 4 := by
   revert q; decide
 
-lemma exterior_vertices_B2 (q : Fin 7) (hqS : q ∉ s0x_S24 3)
+private lemma exterior_vertices_B2 (q : Fin 7) (hqS : q ∉ s0x_S24 3)
     (hqr : ∀ j : ZMod 4, q ≠ quad 6 3 5 2 j) : q = 1 := by
   revert q; decide
 
-lemma w_candidates_B2 (m : ZMod 4) (hmS : quad 6 3 5 2 m ∉ s0x_S24 3) :
+private lemma w_candidates_B2 (m : ZMod 4) (hmS : quad 6 3 5 2 m ∉ s0x_S24 3) :
     m = 0 ∨ m = 3 := by
   revert m; decide
 
@@ -1237,7 +1237,7 @@ theorem q45_B2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
 -- Leaf C1 (t < 1)
 -- =========================================================================
 
-lemma hbase_of_h2hi_htie_C1 {x : Fin 7 → ℝ³}
+private lemma hbase_of_h2hi_htie_C1 {x : Fin 7 → ℝ³}
     (h2hi : max ⟪x 6, x 4 - x 0⟫ ⟪x 5, x 4 - x 0⟫ ≤ ⟪x 2, x 4 - x 0⟫)
     (htie : ¬ (⟪x 2, x 4 - x 0⟫ = ⟪x 5, x 4 - x 0⟫ ∧ ⟪x 5, x 4 - x 0⟫ = ⟪x 6, x 4 - x 0⟫)) :
     min ⟪x 6, x 4 - x 0⟫ ⟪x 5, x 4 - x 0⟫ < max ⟪x 0, x 4 - x 0⟫ ⟪x 2, x 4 - x 0⟫ := by
@@ -1254,7 +1254,7 @@ lemma hbase_of_h2hi_htie_C1 {x : Fin 7 → ℝ³}
   apply htie
   exact ⟨heq5, heq5.symm.trans heq6⟩
 
-lemma hbase_mirror_C1 {x : Fin 7 → ℝ³}
+private lemma hbase_mirror_C1 {x : Fin 7 → ℝ³}
     (h : min ⟪x 6, x 4 - x 0⟫ ⟪x 5, x 4 - x 0⟫ < max ⟪x 0, x 4 - x 0⟫ ⟪x 2, x 4 - x 0⟫) :
     min ⟪x 0, -(x 4 - x 0)⟫ ⟪x 2, -(x 4 - x 0)⟫ < max ⟪x 6, -(x 4 - x 0)⟫ ⟪x 5, -(x 4 - x 0)⟫ := by
   set e4 := x 4 - x 0
@@ -1265,15 +1265,15 @@ lemma hbase_mirror_C1 {x : Fin 7 → ℝ³}
   rw [h0, h2, h6, h5, min_neg_neg, max_neg_neg]
   exact neg_lt_neg h
 
-lemma middle_vertices_C1 (q : Fin 7) (hqS : q ∈ s0x_S24 3)
+private lemma middle_vertices_C1 (q : Fin 7) (hqS : q ∈ s0x_S24 3)
     (hqr : ∀ j : ZMod 4, q ≠ quad 6 0 5 2 j) : q = 4 ∨ q = 3 := by
   revert q; decide
 
-lemma exterior_vertices_C1 (q : Fin 7) (hqS : q ∉ s0x_S24 3)
+private lemma exterior_vertices_C1 (q : Fin 7) (hqS : q ∉ s0x_S24 3)
     (hqr : ∀ j : ZMod 4, q ≠ quad 6 0 5 2 j) : q = 1 := by
   revert q; decide
 
-lemma w_candidates_C1 (m : ZMod 4) (hmS : quad 6 0 5 2 m ∉ s0x_S24 3) :
+private lemma w_candidates_C1 (m : ZMod 4) (hmS : quad 6 0 5 2 m ∉ s0x_S24 3) :
     m = 0 ∨ m = 3 := by
   revert m; decide
 
@@ -1551,7 +1551,7 @@ theorem q45_C1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
 -- Leaf Ct1 (t = 1)
 -- =========================================================================
 
-lemma hbase_of_h2hi_htie_Ct1 {x : Fin 7 → ℝ³}
+private lemma hbase_of_h2hi_htie_Ct1 {x : Fin 7 → ℝ³}
     (h2hi : max ⟪x 6, x 4 - x 0⟫ ⟪x 5, x 4 - x 0⟫ ≤ ⟪x 2, x 4 - x 0⟫)
     (htie : ⟪x 2, x 4 - x 0⟫ ≠ ⟪x 6, x 4 - x 0⟫) :
     min ⟪x 6, x 4 - x 0⟫ ⟪x 3, x 4 - x 0⟫ < max ⟪x 0, x 4 - x 0⟫ ⟪x 2, x 4 - x 0⟫ := by
@@ -1562,7 +1562,7 @@ lemma hbase_of_h2hi_htie_Ct1 {x : Fin 7 → ℝ³}
   have h_max : ⟪x 2, e4⟫ ≤ max ⟪x 0, e4⟫ ⟪x 2, e4⟫ := le_max_right _ _
   exact h_min.trans_lt (h62_lt.trans_le h_max)
 
-lemma hbase_mirror_Ct1 {x : Fin 7 → ℝ³}
+private lemma hbase_mirror_Ct1 {x : Fin 7 → ℝ³}
     (h : min ⟪x 6, x 4 - x 0⟫ ⟪x 3, x 4 - x 0⟫ < max ⟪x 0, x 4 - x 0⟫ ⟪x 2, x 4 - x 0⟫) :
     min ⟪x 0, -(x 4 - x 0)⟫ ⟪x 2, -(x 4 - x 0)⟫ < max ⟪x 6, -(x 4 - x 0)⟫ ⟪x 3, -(x 4 - x 0)⟫ := by
   set e4 := x 4 - x 0
@@ -1573,19 +1573,19 @@ lemma hbase_mirror_Ct1 {x : Fin 7 → ℝ³}
   rw [h0, h2, h6, h3, min_neg_neg, max_neg_neg]
   exact neg_lt_neg h
 
-lemma middle_vertices_Ct1 (q : Fin 7) (hqS : q ∈ s0x_S24 3)
+private lemma middle_vertices_Ct1 (q : Fin 7) (hqS : q ∈ s0x_S24 3)
     (hqr : ∀ j : ZMod 4, q ≠ quad 6 0 3 2 j) : q = 5 ∨ q = 4 := by
   revert q; decide
 
-lemma exterior_vertices_Ct1 (q : Fin 7) (hqS : q ∉ s0x_S24 3)
+private lemma exterior_vertices_Ct1 (q : Fin 7) (hqS : q ∉ s0x_S24 3)
     (hqr : ∀ j : ZMod 4, q ≠ quad 6 0 3 2 j) : q = 1 := by
   revert q; decide
 
-lemma w_candidates_Ct1 (m : ZMod 4) (hmS : quad 6 0 3 2 m ∉ s0x_S24 3) :
+private lemma w_candidates_Ct1 (m : ZMod 4) (hmS : quad 6 0 3 2 m ∉ s0x_S24 3) :
     m = 0 ∨ m = 3 := by
   revert m; decide
 
-lemma eventually_Ct1_middle_bounds (s : ℝ) (hs : 0 < s) :
+private lemma eventually_Ct1_middle_bounds (s : ℝ) (hs : 0 < s) :
     (∀ᶠ ε in 𝓝[>] (0 : ℝ), 1 + ε * s ≠ 0) ∧
     (∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < 1 / (1 + ε * s) ∧ 1 / (1 + ε * s) < 1) ∧
     (∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < ε / (1 + ε * s) ∧ ε / (1 + ε * s) < 1) ∧
@@ -1619,7 +1619,7 @@ lemma eventually_Ct1_middle_bounds (s : ℝ) (hs : 0 < s) :
     hD_pos.mono fun _ hd => (div_neg_of_neg_of_pos (by norm_num) hd).ne
   exact ⟨hden, h1, h2, h3, h4⟩
 
-lemma eventually_signs_Ct1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+private lemma eventually_signs_Ct1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (ha4 : ⟪F.N 5, x 4 - x 0⟫ < 0)
     (s : ℝ) (hs : 0 < s)
     (hdecomp : x 3 - x 0 = s • (x 4 - x 0) + (1 : ℝ) • (x 5 - x 0)) :
@@ -1880,7 +1880,7 @@ theorem q45_Ct1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
 -- Leaf C2 (1 < t)
 -- =========================================================================
 
-lemma hbase_of_h2hi_htie_C2 {x : Fin 7 → ℝ³}
+private lemma hbase_of_h2hi_htie_C2 {x : Fin 7 → ℝ³}
     (h2hi : max ⟪x 6, x 3 - x 5⟫ ⟪x 5, x 3 - x 5⟫ ≤ min ⟪x 2, x 3 - x 5⟫ ⟪x 4, x 3 - x 5⟫)
     (htie : ¬ (⟪x 2, x 3 - x 5⟫ = ⟪x 4, x 3 - x 5⟫ ∧ ⟪x 4, x 3 - x 5⟫ = ⟪x 6, x 3 - x 5⟫)) :
     min ⟪x 6, x 3 - x 5⟫ ⟪x 3, x 3 - x 5⟫ < max ⟪x 4, x 3 - x 5⟫ ⟪x 2, x 3 - x 5⟫ := by
@@ -1897,7 +1897,7 @@ lemma hbase_of_h2hi_htie_C2 {x : Fin 7 → ℝ³}
   apply htie
   exact ⟨heq2.trans heq4.symm, heq4⟩
 
-lemma hbase_mirror_C2 {x : Fin 7 → ℝ³}
+private lemma hbase_mirror_C2 {x : Fin 7 → ℝ³}
     (h : min ⟪x 6, x 3 - x 5⟫ ⟪x 3, x 3 - x 5⟫ < max ⟪x 4, x 3 - x 5⟫ ⟪x 2, x 3 - x 5⟫) :
     min ⟪x 4, -(x 3 - x 5)⟫ ⟪x 2, -(x 3 - x 5)⟫ < max ⟪x 6, -(x 3 - x 5)⟫ ⟪x 3, -(x 3 - x 5)⟫ := by
   set e35 := x 3 - x 5
@@ -1908,15 +1908,15 @@ lemma hbase_mirror_C2 {x : Fin 7 → ℝ³}
   rw [h4, h2, h6, h3, min_neg_neg, max_neg_neg]
   exact neg_lt_neg h
 
-lemma middle_vertices_C2 (q : Fin 7) (hqS : q ∈ s0x_S24 3)
+private lemma middle_vertices_C2 (q : Fin 7) (hqS : q ∈ s0x_S24 3)
     (hqr : ∀ j : ZMod 4, q ≠ quad 6 4 3 2 j) : q = 0 ∨ q = 5 := by
   revert q; decide
 
-lemma exterior_vertices_C2 (q : Fin 7) (hqS : q ∉ s0x_S24 3)
+private lemma exterior_vertices_C2 (q : Fin 7) (hqS : q ∉ s0x_S24 3)
     (hqr : ∀ j : ZMod 4, q ≠ quad 6 4 3 2 j) : q = 1 := by
   revert q; decide
 
-lemma w_candidates_C2 (m : ZMod 4) (hmS : quad 6 4 3 2 m ∉ s0x_S24 3) :
+private lemma w_candidates_C2 (m : ZMod 4) (hmS : quad 6 4 3 2 m ∉ s0x_S24 3) :
     m = 0 ∨ m = 3 := by
   revert m; decide
 

@@ -52,7 +52,7 @@ noncomputable def pt7W (x : Fin 7 → ℝ³) (l : ℝ) : ℝ³ :=
 /-- Exact `dForm` depth-sign characterization on `rP = ![0, 4, 6, 2, 5]`:
 every `dForm` inequality holds iff `σ * z_j < σ * z_m` on the arc before `m` and
 `σ * z_m < σ * z_j` on the arc after `m`. -/
-lemma dForm_P_iff (a m : ZMod cellP.k) (σ : ℝ) (w : ℝ³) :
+private lemma dForm_P_iff (a m : ZMod cellP.k) (σ : ℝ) (w : ℝ³) :
     (∀ j : {j : ZMod cellP.k // j ≠ m}, 0 < ⟪dForm (fun i => x (cellP.r i)) a m σ j, w⟫) ↔
       ∀ j : ZMod cellP.k, j ≠ m →
         if (j - a - 1).val < (m - a - 1).val
@@ -75,7 +75,7 @@ lemma dForm_P_iff (a m : ZMod cellP.k) (σ : ℝ) (w : ℝ³) :
 /-- **GV2 (Crown `{0, 2}` low / `{5, 6}` high -> `(a = 4, m = 2, σ = 1)`):**
 when `z_6 > max z_0 z_4` and `z_6 < min z_2 z_5` (i.e. `{0, 4} < 6 < {2, 5}`),
 all four `dForm` components of `(a = 4, m = 2, σ = 1)` are strictly positive. -/
-lemma dForm_P_4_2_pos (w : ℝ³)
+private lemma dForm_P_4_2_pos (w : ℝ³)
     (h06 : ⟪x 0, w⟫ < ⟪x 6, w⟫) (h46 : ⟪x 4, w⟫ < ⟪x 6, w⟫)
     (h62 : ⟪x 6, w⟫ < ⟪x 2, w⟫) (h65 : ⟪x 6, w⟫ < ⟪x 5, w⟫) :
     ∀ j : {j : ZMod cellP.k // j ≠ 2},

@@ -24,7 +24,7 @@ namespace Minimality.T24.OSpec
 variable {x : Fin 7 → ℝ³}
 
 /-- Pure algebra for the Gram step of `sp4_x1_lt_x6`. -/
-theorem sp4_alg_aux (a4 a5 b4 b5 c4 c5 Z0 Z2 Z6 Gm : ℝ) (h4 : 1 ≤ a4) (h5 : 1 ≤ a5)
+private theorem sp4_alg_aux (a4 a5 b4 b5 c4 c5 Z0 Z2 Z6 Gm : ℝ) (h4 : 1 ≤ a4) (h5 : 1 ≤ a5)
     (hb5 : 0 < b5) (hc5 : 0 < c5) (hGm : 0 < Gm)
     (Ea : Gm = (a4 - 1) * Z0 + b4 * Z2 + c4 * Z6) (Eb : 0 = (a5 - 1) * Z0 + b5 * Z2 + c5 * Z6)
     (hZ62 : Z2 ≤ Z6) (hZ64 : Z0 + Gm ≤ Z6) : 0 < Z6 := by
@@ -160,7 +160,7 @@ def B1TCut4 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
     0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 →
     F.f 3 (x 6) < F.f 3 (x 2) → ¬ B1TLet4 F
 
-theorem b1tCut4_of_cut3 {F : S0xFac 9 s0x_S24 x} (h : B1TCut3 F) : B1TCut4 F :=
+private theorem b1tCut4_of_cut3 {F : S0xFac 9 s0x_S24 x} (h : B1TCut3 F) : B1TCut4 F :=
   fun s t hd hs hnH hT hK h4 h5 hB3 hB4 hX hL =>
     h s t hd hs hnH hT hK h4 hB3 hB4 hX (b1tLet3_of_let4 F hnH hT h4 h5 hB3 hB4 hX hL)
 

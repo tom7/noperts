@@ -14,12 +14,12 @@ open scoped RealInnerProductSpace Topology
 def sext {α : Type*} (p0 p1 p2 p3 p4 p5 : α) : ZMod 6 → α := ![p0, p1, p2, p3, p4, p5]
 section sext
 variable {α : Type*} (p0 p1 p2 p3 p4 p5 : α)
-theorem sext_0 : sext p0 p1 p2 p3 p4 p5 0 = p0 := rfl
-theorem sext_1 : sext p0 p1 p2 p3 p4 p5 1 = p1 := rfl
-theorem sext_2 : sext p0 p1 p2 p3 p4 p5 2 = p2 := rfl
-theorem sext_3 : sext p0 p1 p2 p3 p4 p5 3 = p3 := rfl
-theorem sext_4 : sext p0 p1 p2 p3 p4 p5 4 = p4 := rfl
-theorem sext_5 : sext p0 p1 p2 p3 p4 p5 5 = p5 := rfl
+private theorem sext_0 : sext p0 p1 p2 p3 p4 p5 0 = p0 := rfl
+private theorem sext_1 : sext p0 p1 p2 p3 p4 p5 1 = p1 := rfl
+private theorem sext_2 : sext p0 p1 p2 p3 p4 p5 2 = p2 := rfl
+private theorem sext_3 : sext p0 p1 p2 p3 p4 p5 3 = p3 := rfl
+private theorem sext_4 : sext p0 p1 p2 p3 p4 p5 4 = p4 := rfl
+private theorem sext_5 : sext p0 p1 p2 p3 p4 p5 5 = p5 := rfl
 end sext
 
 /-! ### X1: rim `(4,6,5,2,0,1)` at the edge view `02`, lexicographic depth predicate. -/
@@ -28,22 +28,22 @@ end sext
 def Q6x (z : ZMod 6 → ℝ) : Prop :=
   z 4 < z 5 ∧ z 5 < z 0 ∧ z 0 < z 1 ∧ z 1 < z 2 ∧ z 1 < z 3
 
-theorem Q6x_open : IsOpen {z : ZMod 6 → ℝ | Q6x z} := by
+private theorem Q6x_open : IsOpen {z : ZMod 6 → ℝ | Q6x z} := by
   have hlt : ∀ i j : ZMod 6, IsOpen {z : ZMod 6 → ℝ | z i < z j} := fun i j =>
     isOpen_lt (continuous_apply i) (continuous_apply j)
   simp only [Q6x, Set.ofPred_and]
   exact (hlt 4 5).inter ((hlt 5 0).inter ((hlt 0 1).inter ((hlt 1 2).inter (hlt 1 3))))
 
-theorem Q6x_smul {z : ZMod 6 → ℝ} {a : ℝ} (ha : 0 < a) (h : Q6x z) : Q6x fun i => a * z i := by
+private theorem Q6x_smul {z : ZMod 6 → ℝ} {a : ℝ} (ha : 0 < a) (h : Q6x z) : Q6x fun i => a * z i := by
   obtain ⟨h1, h2, h3, h4, h5⟩ := h
   exact ⟨mul_lt_mul_of_pos_left h1 ha, mul_lt_mul_of_pos_left h2 ha,
     mul_lt_mul_of_pos_left h3 ha, mul_lt_mul_of_pos_left h4 ha, mul_lt_mul_of_pos_left h5 ha⟩
 
-theorem Q6x_shift {z : ZMod 6 → ℝ} (a : ℝ) (h : Q6x z) : Q6x fun i => z i + a := by
+private theorem Q6x_shift {z : ZMod 6 → ℝ} (a : ℝ) (h : Q6x z) : Q6x fun i => z i + a := by
   obtain ⟨h1, h2, h3, h4, h5⟩ := h
   exact ⟨by linarith, by linarith, by linarith, by linarith, by linarith⟩
 
-theorem Q6x_unimodal {z : ZMod 6 → ℝ} (hinj : Function.Injective z) (h : Q6x z) :
+private theorem Q6x_unimodal {z : ZMod 6 → ℝ} (hinj : Function.Injective z) (h : Q6x z) :
     IsCyclicUnimodal z := by
   obtain ⟨h1, h2, h3, h4, h5⟩ := h
   have hc : ∀ i : ZMod 6, i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 ∨ i = 5 := by decide
@@ -70,7 +70,7 @@ theorem Q6x_unimodal {z : ZMod 6 → ℝ} (hinj : Function.Injective z) (h : Q6x
     · right; rw [a4]; exact h1
     · right; rw [a5]; linarith
 
-theorem Q6x_eventually {z w : ZMod 6 → ℝ}
+private theorem Q6x_eventually {z w : ZMod 6 → ℝ}
     (h1 : z 4 < z 5 ∨ (z 4 = z 5 ∧ w 4 < w 5)) (h2 : z 5 < z 0 ∨ (z 5 = z 0 ∧ w 5 < w 0))
     (h3 : z 0 < z 1 ∨ (z 0 = z 1 ∧ w 0 < w 1)) (h4 : z 1 < z 2 ∨ (z 1 = z 2 ∧ w 1 < w 2))
     (h5 : z 1 < z 3 ∨ (z 1 = z 3 ∧ w 1 < w 3)) :
@@ -96,7 +96,7 @@ macro "stx1" : tactic => `(tactic| first
 set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
 set_option maxHeartbeats 1000000 in
-theorem cyc_X1 (t k δ sm : ℝ) (ht : 0 < t) (ht1 : t < 1) (hk : 0 < k) (hδ : 0 < δ)
+private theorem cyc_X1 (t k δ sm : ℝ) (ht : 0 < t) (ht1 : t < 1) (hk : 0 < k) (hδ : 0 < δ)
     (hs : 1 - t < sm) (hs1 : sm < 1) :
     ∀ i j : ZMod 6, j ≠ i → j ≠ i + 1 →
       CaseC09.ST 1 ⟨-t, 0, -(k * t)⟩ ⟨-1, 1, k * δ⟩
@@ -120,7 +120,7 @@ theorem cyc_X1 (t k δ sm : ℝ) (ht : 0 < t) (ht1 : t < 1) (hk : 0 < k) (hδ : 
 set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
 set_option maxHeartbeats 1000000 in
-theorem rest_X1 (t k δ sm : ℝ) (ht : 0 < t) (ht1 : t < 1) (hk : 0 < k) (hδ : 0 < δ)
+private theorem rest_X1 (t k δ sm : ℝ) (ht : 0 < t) (ht1 : t < 1) (hk : 0 < k) (hδ : 0 < δ)
     (hs : 1 - t < sm) (hs1 : sm < 1) :
     ∀ i : ZMod 6,
       CaseC09.ST 1 ⟨-t, 0, -(k * t)⟩ ⟨-1, 1, k * δ⟩
@@ -140,7 +140,7 @@ theorem rest_X1 (t k δ sm : ℝ) (ht : 0 < t) (ht1 : t < 1) (hk : 0 < k) (hδ :
 namespace Frame02
 variable {x : Fin 7 → ℝ³} (F : Frame02 x)
 
-theorem inner_x0x5 : ⟪x 0 - x 2, x 5 - x 2⟫ =
+private theorem inner_x0x5 : ⟪x 0 - x 2, x 5 - x 2⟫ =
     F.S.tp * F.S.tm * gA11 x - F.S.hp * F.S.hm * ⟪F.e, F.e⟫ := by
   have hue := F.inner_u1_e
   have heu : ⟪F.e, x 3 - x 2⟫ = 0 := by rw [real_inner_comm]; exact hue
@@ -154,7 +154,7 @@ theorem inner_x0x5 : ⟪x 0 - x 2, x 5 - x 2⟫ =
     inner_smul_left, inner_smul_right, hue, heu, RCLike.conj_to_real]
   ring
 
-theorem rect_data (hRect : F1Rect x) :
+private theorem rect_data (hRect : F1Rect x) :
     F.S.tm = 1 - F.S.tp ∧ F.S.hm = F.S.hp ∧
     ⟪F.e, F.e⟫ * (F.S.hp * F.S.hm) = gA11 x * (F.S.tp * F.S.tm) := by
   obtain ⟨h1, h2⟩ := hRect
@@ -172,7 +172,7 @@ theorem rect_data (hRect : F1Rect x) :
   refine ⟨by linarith, by linarith, by linarith⟩
 
 include F in
-theorem a22_gt (hr : gA12 x = gA11 x) : gA11 x < gA22 x := by
+private theorem a22_gt (hr : gA12 x = gA11 x) : gA11 x < gA22 x := by
   have hle : gA12 x ≤ gA22 x := F.A12_le_A22
   by_contra hcon
   have heq : gA22 x = gA11 x := by linarith [not_lt.1 hcon]
@@ -198,7 +198,7 @@ end Frame02
 /-! ### X1: the depth condition and the theorem -/
 
 set_option maxHeartbeats 1000000 in
-theorem X1_Q (a a22 g t k sm δ : ℝ) (ha : 0 < a) (ht : 0 < t) (ht1 : t < 1) (hδ : 0 < δ)
+private theorem X1_Q (a a22 g t k sm δ : ℝ) (ha : 0 < a) (ht : 0 < t) (ht1 : t < 1) (hδ : 0 < δ)
     (hs : 1 - t < sm) (hs1 : sm < 1) (hmet : g * k ^ 2 * t = (1 - t) * a) (hd : 2 * a * δ = a22 - a) :
     ∀ᶠ s in 𝓝[>] (0 : ℝ), Q6x fun i => Gf a a a22 g (cX1 t k sm i) ⟨-t, 0, -(k * t)⟩ +
       s * Gf a a a22 g (cX1 t k sm i) ⟨-1, 1, k * δ⟩ := by
@@ -313,7 +313,7 @@ macro "stx2" : tactic => `(tactic| first
 set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
 set_option maxHeartbeats 1000000 in
-theorem cyc_X2 (tp tm hp hm : ℝ) (htp : 0 < tp) (htm : 0 < tm) (hhp : 0 < hp) (hhm : 0 < hm)
+private theorem cyc_X2 (tp tm hp hm : ℝ) (htp : 0 < tp) (htm : 0 < tm) (hhp : 0 < hp) (hhm : 0 < hm)
     (hs : tp + tm < 1) (hq1 : tm * hp < hm * (1 - tp)) (hq2 : tp * hm < hp * (1 - tm)) :
     ∀ i j : ZMod 4, j ≠ i → j ≠ i + 1 →
       CaseC09.ST 1 ⟨1 - tp, 0, -hp⟩ ⟨-1, 1, -1⟩
@@ -339,7 +339,7 @@ theorem cyc_X2 (tp tm hp hm : ℝ) (htp : 0 < tp) (htm : 0 < tm) (hhp : 0 < hp) 
 set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
 set_option maxHeartbeats 1000000 in
-theorem rest_X2 (tp tm hp hm : ℝ) (htp : 0 < tp) (htm : 0 < tm) (hhp : 0 < hp) (hhm : 0 < hm)
+private theorem rest_X2 (tp tm hp hm : ℝ) (htp : 0 < tp) (htm : 0 < tm) (hhp : 0 < hp) (hhm : 0 < hm)
     (hs : tp + tm < 1) (hq1 : tm * hp < hm * (1 - tp)) (hq2 : tp * hm < hp * (1 - tm))
     (j' : Fin 7) (hw : j' = 0 ∨ j' = 1 ∨ j' = 2) :
     ∀ i : ZMod 4,
@@ -358,7 +358,7 @@ theorem rest_X2 (tp tm hp hm : ℝ) (htp : 0 < tp) (htm : 0 < tm) (hhp : 0 < hp)
     norm_num
     stx2
 
-theorem X2_real (a g tp tm hp hm : ℝ) (ha : 0 < a) (hg : 0 < g) (htp : 0 < tp) (htp1 : tp < 1)
+private theorem X2_real (a g tp tm hp hm : ℝ) (ha : 0 < a) (hg : 0 < g) (htp : 0 < tp) (htp1 : tp < 1)
     (htm : 0 < tm) (htm1 : tm < 1) (hhp : 0 < hp) (hhm : 0 < hm)
     (hP : g * hp ^ 2 = a * tp * (1 - tp)) (hQ : g * hm ^ 2 = a * tm * (1 - tm))
     (hob : a * tp * tm < g * hp * hm) :
@@ -415,7 +415,7 @@ theorem X2_real (a g tp tm hp hm : ℝ) (ha : 0 < a) (hg : 0 < g) (htp : 0 < tp)
 namespace Frame02
 variable {x : Fin 7 → ℝ³} (F : Frame02 x)
 
-theorem X2_metric (hX : X2Set x) :
+private theorem X2_metric (hX : X2Set x) :
     ⟪F.e, F.e⟫ * F.S.hp ^ 2 = gA11 x * F.S.tp * (1 - F.S.tp) ∧
     ⟪F.e, F.e⟫ * F.S.hm ^ 2 = gA11 x * F.S.tm * (1 - F.S.tm) := by
   obtain ⟨hA, hB, -⟩ := hX
@@ -539,7 +539,7 @@ def wD (γ δ : ℝ) : C3 := ⟨γ, -δ, 0⟩
 set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
 set_option maxHeartbeats 1000000 in
-theorem wrow2 (ρ γ δ : ℝ) 
+private theorem wrow2 (ρ γ δ : ℝ) 
     (hγ : 0 < γ) (hδ : 0 < δ) 
     (V : C3) (hx : V.x = -γ) (hy : V.y = 2 * δ) :
     CaseC09.ST 1 wU (wD γ δ) ((wpts ρ 0).sub (wpts ρ 2)) ((wpts ρ 5).sub (wpts ρ 2)) ∧
@@ -553,7 +553,7 @@ theorem wrow2 (ρ γ δ : ℝ)
 set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
 set_option maxHeartbeats 1000000 in
-theorem wrow0 (ρ a γ δ : ℝ) (ha : 0 < a) (hρ : 0 < ρ) 
+private theorem wrow0 (ρ a γ δ : ℝ) (ha : 0 < a) (hρ : 0 < ρ) 
     (hγ : 0 < γ) (hδ : 0 < δ) 
     (V : C3) (hx : V.x = -γ) (hy : V.y = a + 2 * δ) :
     CaseC09.ST 1 wU (wD γ δ) ((wpts ρ 1).sub (wpts ρ 0)) ((wpts ρ 2).sub (wpts ρ 0)) ∧
@@ -567,7 +567,7 @@ theorem wrow0 (ρ a γ δ : ℝ) (ha : 0 < a) (hρ : 0 < ρ)
 set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
 set_option maxHeartbeats 1000000 in
-theorem wrow1 (ρ a b γ δ s : ℝ) (hρ : 0 < ρ) (hρ1 : 0 < 1 - ρ)
+private theorem wrow1 (ρ a b γ δ s : ℝ) (hρ : 0 < ρ) (hρ1 : 0 < 1 - ρ)
     (hγ : 0 < γ) (hs : 0 < s) (hsb : 0 < b * ρ - s)
     (V : C3) (hx : V.x = -γ - b * ρ) (hy : V.y = a + 2 * δ) :
     CaseC09.ST 1 wU (wD γ δ) ((wpts ρ 4).sub (wpts ρ 1)) ((wpts ρ 0).sub (wpts ρ 1)) ∧
@@ -581,7 +581,7 @@ theorem wrow1 (ρ a b γ δ s : ℝ) (hρ : 0 < ρ) (hρ1 : 0 < 1 - ρ)
 set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
 set_option maxHeartbeats 1000000 in
-theorem wrow4 (ρ γ δ s r : ℝ) (hρ1 : 0 < 1 - ρ)
+private theorem wrow4 (ρ γ δ s r : ℝ) (hρ1 : 0 < 1 - ρ)
     (hs : 0 < s) (hr : 0 < r)
     (V : C3) (hx : V.x = -s) (hy : V.y = -(ρ * s) - r) :
     CaseC09.ST 1 wU (wD γ δ) ((wpts ρ 6).sub (wpts ρ 4)) ((wpts ρ 1).sub (wpts ρ 4)) ∧
@@ -595,7 +595,7 @@ theorem wrow4 (ρ γ δ s r : ℝ) (hρ1 : 0 < 1 - ρ)
 set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
 set_option maxHeartbeats 1000000 in
-theorem wrow6 (ρ a b γ δ s r : ℝ) (ha : 0 < a) (hρ : 0 < ρ) (hρ1 : 0 < 1 - ρ)
+private theorem wrow6 (ρ a b γ δ s r : ℝ) (ha : 0 < a) (hρ : 0 < ρ) (hρ1 : 0 < 1 - ρ)
     (hs : 0 < s) (hr : 0 < r) (hsb : 0 < b * ρ - s)
     (V : C3) (hx : V.x = b * ρ - s) (hy : V.y = -a - ρ * s - r) :
     CaseC09.ST 1 wU (wD γ δ) ((wpts ρ 5).sub (wpts ρ 6)) ((wpts ρ 4).sub (wpts ρ 6)) ∧
@@ -609,7 +609,7 @@ theorem wrow6 (ρ a b γ δ s r : ℝ) (ha : 0 < a) (hρ : 0 < ρ) (hρ1 : 0 < 1
 set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
 set_option maxHeartbeats 1000000 in
-theorem wrow5 (ρ a b γ δ s r : ℝ) (hρ1 : 0 < 1 - ρ)
+private theorem wrow5 (ρ a b γ δ s r : ℝ) (hρ1 : 0 < 1 - ρ)
     (hγ : 0 < γ) (hP : 0 < b - s)
     (hf5 : 0 < δ * (b - s) + γ * (-a - ρ * s - r)) (V : C3) (hx : V.x = b - s) (hy : V.y = -a - ρ * s - r) :
     CaseC09.ST 1 wU (wD γ δ) ((wpts ρ 2).sub (wpts ρ 5)) ((wpts ρ 6).sub (wpts ρ 5)) ∧
@@ -623,7 +623,7 @@ theorem wrow5 (ρ a b γ δ s r : ℝ) (hρ1 : 0 < 1 - ρ)
 set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
 set_option maxHeartbeats 1000000 in
-theorem wtri (ρ γ δ : ℝ)
+private theorem wtri (ρ γ δ : ℝ)
     (hγ : 0 < γ) (hδ : 0 < δ) :
     CaseC09.ST 1 wU (wD γ δ) ((wpts ρ 0).sub (wpts ρ 2)) ((wpts ρ 4).sub (wpts ρ 2)) ∧
     CaseC09.ST 1 wU (wD γ δ) ((wpts ρ 0).sub (wpts ρ 2)) ((wpts ρ 3).sub (wpts ρ 2)) ∧
@@ -633,11 +633,11 @@ theorem wtri (ρ γ δ : ℝ)
   · simp only [CaseC09.ST, wU, wD, Dc, C3.sub, wpts]
     norm_num <;> stw     hγ hδ     
 
-theorem Dc_tilt' (a b W d : C3) (ε : ℝ) :
+private theorem Dc_tilt' (a b W d : C3) (ε : ℝ) :
     Dc a b (C3.tilt W d ε) = Dc a b W + ε * Dc a b d := by
   simp only [Dc, C3.tilt]; ring
 
-theorem ev_ST {a b W d : C3} (h : CaseC09.ST 1 W d a b) :
+private theorem ev_ST {a b W d : C3} (h : CaseC09.ST 1 W d a b) :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < 1 * Dc a b (C3.tilt W d ε) := by
   have h' : 0 < 1 * Dc a b W ∨ (1 * Dc a b W = 0 ∧ 0 < 1 * Dc a b d) := by
     rcases h with h | ⟨h0, h1⟩
@@ -649,7 +649,7 @@ theorem ev_ST {a b W d : C3} (h : CaseC09.ST 1 W d a b) :
 namespace Frame7
 variable {x : Fin 7 → ℝ³} (G : Frame7 x)
 
-theorem ev_corner (U D ωc m : C3) (j j0 j1 : Fin 7)
+private theorem ev_corner (U D ωc m : C3) (j j0 j1 : Fin 7)
     (c1 : CaseC09.ST 1 U D ((G.ptC j1).sub (G.ptC j)) ((G.ptC j0).sub (G.ptC j)))
     (c2 : CaseC09.ST 1 U D ((G.ptC j1).sub (G.ptC j)) (G.velC ωc m (G.ptC j)))
     (c3 : CaseC09.ST 1 U D ((G.ptC j).sub (G.ptC j0)) (G.velC ωc m (G.ptC j))) :
@@ -657,7 +657,7 @@ theorem ev_corner (U D ωc m : C3) (j j0 j1 : Fin 7)
   filter_upwards [ev_ST c1, ev_ST c2, ev_ST c3] with ε h1 h2 h3
   exact Or.inl ⟨j0, j1, h1, h2, h3⟩
 
-theorem ev_tri (U D ωc m : C3) (j a b c : Fin 7)
+private theorem ev_tri (U D ωc m : C3) (j a b c : Fin 7)
     (c0 : CaseC09.ST 1 U D ((G.ptC b).sub (G.ptC a)) ((G.ptC c).sub (G.ptC a)))
     (c1 : CaseC09.ST 1 U D ((G.ptC b).sub (G.ptC a)) ((G.ptC j).sub (G.ptC a)))
     (c2 : CaseC09.ST 1 U D ((G.ptC c).sub (G.ptC b)) ((G.ptC j).sub (G.ptC b)))
@@ -666,7 +666,7 @@ theorem ev_tri (U D ωc m : C3) (j a b c : Fin 7)
   filter_upwards [ev_ST c0, ev_ST c1, ev_ST c2, ev_ST c3] with ε h0 h1 h2 h3
   exact Or.inr ⟨a, b, c, h0, h1, h2, h3⟩
 
-theorem vel_xy (h12 : G.a12 = 0) (wx wy tx ty : ℝ) (p : C3) :
+private theorem vel_xy (h12 : G.a12 = 0) (wx wy tx ty : ℝ) (p : C3) :
     (G.velC ⟨-(G.a22 * wy) / G.kap, G.a11 * wx / G.kap, G.a11 * G.a22 / G.kap⟩ ⟨tx, ty, 0⟩ p).x =
       wx * p.z - G.a22 * p.y + tx ∧
     (G.velC ⟨-(G.a22 * wy) / G.kap, G.a11 * wx / G.kap, G.a11 * G.a22 / G.kap⟩ ⟨tx, ty, 0⟩ p).y =
@@ -763,7 +763,7 @@ theorem wedge_rupert (ρ : ℝ) (hρ : 0 < ρ) (hρ1 : ρ < 1) (h12 : G.a12 = 0)
 
 end Frame7
 
-theorem orth3 (U W E : ℝ³) (t h : ℝ) (hUE : ⟪U, E⟫ = 0) (hWE : ⟪W, E⟫ = 0)
+private theorem orth3 (U W E : ℝ³) (t h : ℝ) (hUE : ⟪U, E⟫ = 0) (hWE : ⟪W, E⟫ = 0)
     (hUW : ⟪U, W⟫ = ⟪U, U⟫) :
     ⟪t • U + h • E, W - U⟫ = 0 ∧ ⟪W - U, (1 - t) • U - h • E⟫ = 0 := by
   have hEU : ⟪E, U⟫ = 0 := by rw [real_inner_comm]; exact hUE

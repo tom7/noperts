@@ -60,7 +60,7 @@ def J0AsmRestII2 (x : Fin 7 → ℝ³) (s t : ℝ) : Prop :=
 
 
 
-theorem j0asm_restII_nC6neg {s t : ℝ} (ht1 : 1 < t) (hD : (s + t - 1) * vmBe x < vmAl x)
+private theorem j0asm_restII_nC6neg {s t : ℝ} (ht1 : 1 < t) (hD : (s + t - 1) * vmBe x < vmAl x)
     (htb : 1 ≤ t * vmBe x) (hst : 1 < s + t) : a131nC6 x s t < 0 := by
   unfold a131nC6
   have hm : 0 ≤ s + t - 1 := by linarith
@@ -71,7 +71,7 @@ theorem j0asm_restII_nC6neg {s t : ℝ} (ht1 : 1 < t) (hD : (s + t - 1) * vmBe x
 
 /-- `j0asm_restII` with the D35 letter's corner fact `hcor : 1 < oblX0 x 4 ∨ 1 < oblX0 x 5` in place of `hB1`
 (`hc5` is not needed here: it enters only through `j0asm_cor`). -/
-theorem j0asm_restII_cor (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem j0asm_restII_cor (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
     (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
     (hD : (s + t - 1) * vmBe x < vmAl x) (hs1 : 1 < s) (hR : J0AsmRestII x s t)

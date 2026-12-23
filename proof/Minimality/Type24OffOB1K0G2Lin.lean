@@ -20,7 +20,7 @@ open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Mi
 namespace Minimality.T24.K0G2R
 
 /-- Facet 1 = {0,1,6} data: E1 < 0 and the facet-1-at-x5 inequality. -/
-theorem k0g2r_g2F1 (p q r b g s t u w3 w2 w5 : ℝ) (hq : 0 < q) (ht : 0 < t) (hu : u < 0) (h2 : w2 < 0) (h5 : w5 < 0)
+private theorem k0g2r_g2F1 (p q r b g s t u w3 w2 w5 : ℝ) (hq : 0 < q) (ht : 0 < t) (hu : u < 0) (h2 : w2 < 0) (h5 : w5 < 0)
     (H1 : 0 - u = p * (0 - u) + q * (w3 - u) + r * (0 - u))
     (H2 : w2 - u = ((s + t - 1) * b) * (0 - u) + b * (w3 - u) + g * (0 - u))
     (H5 : t * (w5 - u) = (w3 - u) + (s + t - 1) * (0 - u)) :
@@ -38,7 +38,7 @@ theorem k0g2r_g2F1 (p q r b g s t u w3 w2 w5 : ℝ) (hq : 0 < q) (ht : 0 < t) (h
     nlinarith only [key, mul_nonneg (neg_nonneg.2 hu.le) (neg_nonneg.2 h), mul_pos (mul_pos hq ht) (neg_pos.2 h5)]
 
 /-- Facet 2 = {0,2,5}. -/
-theorem k0g2r_g2F2 (p q r b g s t u w3 w6 f1 : ℝ) (hg : 0 < g) (hu : u < 0) (hf : f1 < 0)
+private theorem k0g2r_g2F2 (p q r b g s t u w3 w6 f1 : ℝ) (hg : 0 < g) (hu : u < 0) (hf : f1 < 0)
     (H1 : f1 - u = p * (0 - u) + q * (w3 - u) + r * (w6 - u))
     (H2 : 0 - u = ((s + t - 1) * b) * (0 - u) + b * (w3 - u) + g * (w6 - u))
     (H5 : t * (0 - u) = (w3 - u) + (s + t - 1) * (0 - u)) :
@@ -56,7 +56,7 @@ theorem k0g2r_g2F2 (p q r b g s t u w3 w6 f1 : ℝ) (hg : 0 < g) (hu : u < 0) (h
 
 
 /-- Facet 6 = {2,3,5}: f6(x6) < f6(x1). -/
-theorem k0g2r_g2F6 (p q r b g s t u w0 w6 f1 : ℝ) (hm : 0 < s + t - 1) (hg : 0 < g) (hu : u < 0) (hp : 0 < p) (hq : 0 < q)
+private theorem k0g2r_g2F6 (p q r b g s t u w0 w6 f1 : ℝ) (hm : 0 < s + t - 1) (hg : 0 < g) (hu : u < 0) (hp : 0 < p) (hq : 0 < q)
     (hr : r < 1) (ht1 : 1 < t) (htb : 1 ≤ t * b)
     (H1 : f1 - u = p * (w0 - u) + q * (0 - u) + r * (w6 - u))
     (H2 : 0 - u = ((s + t - 1) * b) * (w0 - u) + b * (0 - u) + g * (w6 - u))
@@ -77,7 +77,7 @@ theorem k0g2r_g2F6 (p q r b g s t u w0 w6 f1 : ℝ) (hm : 0 < s + t - 1) (hg : 0
   linarith
 
 /-- The assembly: from the facet inequalities to the linear facts. -/
-theorem k0g2r_lin (p q r b g s t : ℝ) (hb : 0 < b) (hg : 0 < g) (hs1 : 1 < s) (ht1 : 1 < t) (hp : 0 < p) (hq : 0 < q)
+private theorem k0g2r_lin (p q r b g s t : ℝ) (hb : 0 < b) (hg : 0 < g) (hs1 : 1 < s) (ht1 : 1 < t) (hp : 0 < p) (hq : 0 < q)
     (htb : 1 ≤ t * b) (hmb : 1 ≤ (s + t - 1) * b)
     (E1 : q * ((s + t - 1) * b + g - 1) + b * (1 - p - r) < 0)
     (c2 : 0 < g - g * p + (s - 1) * g * q + (t * b - 1) * r)
@@ -151,7 +151,7 @@ theorem k0g2_brackets {s t : ℝ} (ht0 : 0 < t)
   · unfold b1234; rw [show x 2 - x 1 = ((s + t - 1) * b - p) • (x 0 - x 4) + (b - q) • (x 3 - x 4) + (g - r) • (x 6 - x 4) from v2, v3, v4, det3_comb]; ring
 
 
-theorem k0g2r_g2_pos (a w v : ℝ) (hw : w < 0) (hv : v < 0) (h : v = a * w) : 0 < a := by
+private theorem k0g2r_g2_pos (a w v : ℝ) (hw : w < 0) (hv : v < 0) (h : v = a * w) : 0 < a := by
   by_contra hn; push Not at hn; nlinarith only [h, hv, mul_nonneg (neg_nonneg.2 hn) (neg_nonneg.2 hw.le)]
 
 theorem k0g2_al2 (F : S0xFac 9 s0x_S24 x)
@@ -183,7 +183,7 @@ theorem k0g2_al2 (F : S0xFac 9 s0x_S24 x)
   rw [hal]
   nlinarith only [hs1, ht0, mul_le_mul_of_nonneg_left htb hm.le]
 
-theorem k0g2_pqr (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
+private theorem k0g2_pqr (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     ∃ p q r : ℝ, (p = ⟪x 1 - x 4, x 0 - x 4⟫ / vmA x ∧ q = ⟪x 1 - x 4, x 3 - x 4⟫ / vmB x ∧
         r = ⟪x 1 - x 4, x 6 - x 4⟫ / vmC x) ∧
@@ -354,7 +354,7 @@ theorem k0g2_h236 (F : S0xFac 9 s0x_S24 x)
   exact h
 
 
-theorem k0g2r_g2_h16 (A B C p q r b g M : ℝ) (hA : 0 < A) (hB : 0 < B) (hg : 0 < g) (hp : 0 < p) (hq : 0 < q) (hrg : r < g)
+private theorem k0g2r_g2_h16 (A B C p q r b g M : ℝ) (hA : 0 < A) (hB : 0 < B) (hg : 0 < g) (hp : 0 < p) (hq : 0 < q) (hrg : r < g)
     (hY : g * (p - 1) < (M - 1) * r) (hZ : q * g < b * r)
     (hG : 0 ≤ A * (M - p) * (-p) + B * (b - q) * (-q) + C * (g - r) * (1 - r)) :
     A * p * (M - 1) + B * q * b - C * g * (1 - r) < 0 := by
@@ -370,7 +370,7 @@ theorem k0g2r_g2_h16 (A B C p q r b g M : ℝ) (hA : 0 < A) (hB : 0 < B) (hg : 0
   by_contra hn; push Not at hn
   nlinarith only [h4, mul_nonneg (sub_nonneg.2 hrg.le) hn]
 
-theorem k0g2r_g2_G01 (A B C p q r b g M : ℝ) (hA : 0 < A) (hB : 0 < B) (hC : 0 < C) (hq : 0 < q) (hr : 0 < r)
+private theorem k0g2r_g2_G01 (A B C p q r b g M : ℝ) (hA : 0 < A) (hB : 0 < B) (hC : 0 < C) (hq : 0 < q) (hr : 0 < r)
     (hM : 0 < M) (hqb : q < b) (hrg : r < g) (hpM : p < M) (hW : A * M ≤ (b + g - 1) * C)
     (hψ : (1 - p) * (M - p) * (b + g - 1) - M * r * (g - r) ≤ 0) :
     A * (1 - p) * (M - p) + B * (-q) * (b - q) + C * (-r) * (g - r) ≤ 0 := by

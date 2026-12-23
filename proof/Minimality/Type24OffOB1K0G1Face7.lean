@@ -26,7 +26,7 @@ attribute [local simp] k0fc_z5m k0fc_z5a k0fc_z5b k0fc_z5c k0fc_z5d k0fc_z5e k0f
 /-! ### Identities (spec targets 1) -/
 
 /-- `F0_6 = mu * H61` at `g = 1`, `a2 = mu p`, `b2 = mu q`. -/
-theorem k0g1_H61 (a1 b1 c1 a2 b2 g p q mu : ℝ) (h2a : a2 = mu * p) (h2b : b2 = mu * q) (hg : g = 1) :
+private theorem k0g1_H61 (a1 b1 c1 a2 b2 g p q mu : ℝ) (h2a : a2 = mu * p) (h2b : b2 = mu * q) (hg : g = 1) :
     mu * (q * (a1 + c1 - 1) - b1 * p) = a1 * b2 - a2 * b1 - b1 * g + b1 + b2 * c1 - b2 := by
   subst h2a h2b hg; ring
 

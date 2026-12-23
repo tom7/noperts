@@ -29,7 +29,7 @@ open scoped RealInnerProductSpace
 
 /-- A point of `V` outside the hull of the other points is an extreme point of the hull
 (Krein–Milman: the hull is the hull of its extreme points, all of which are in `V`). -/
-theorem mem_extremePoints_convexHull_of_notMem {V : Finset ℝ³} {v : ℝ³} (hv : v ∈ V)
+private theorem mem_extremePoints_convexHull_of_notMem {V : Finset ℝ³} {v : ℝ³} (hv : v ∈ V)
     (hvh : v ∉ convexHull ℝ ((V.erase v : Finset ℝ³) : Set ℝ³)) :
     v ∈ (convexHull ℝ (V : Set ℝ³)).extremePoints ℝ := by
   classical
@@ -50,7 +50,7 @@ theorem mem_extremePoints_convexHull_of_notMem {V : Finset ℝ³} {v : ℝ³} (h
 
 /-- From a point `c` of the intrinsic interior of `B` one can move a little away from any point
 `m` of the affine span of `B` and stay in `B`. -/
-theorem exists_pos_add_smul_sub_mem {B : Set ℝ³} {c m : ℝ³} (hc : c ∈ intrinsicInterior ℝ B)
+private theorem exists_pos_add_smul_sub_mem {B : Set ℝ³} {c m : ℝ³} (hc : c ∈ intrinsicInterior ℝ B)
     (hm : m ∈ affineSpan ℝ B) : ∃ ε : ℝ, 0 < ε ∧ c + ε • (c - m) ∈ B := by
   obtain ⟨y, hy, rfl⟩ := mem_intrinsicInterior.1 hc
   have hmem : ∀ t : ℝ, (y : ℝ³) + t • ((y : ℝ³) - m) ∈ affineSpan ℝ B := by
@@ -75,7 +75,7 @@ theorem exists_pos_add_smul_sub_mem {B : Set ℝ³} {c m : ℝ³} (hc : c ∈ in
 
 /-- An extreme subset `B` of `K` contains every point of `K` on its affine span, provided its
 intrinsic interior is nonempty. -/
-theorem mem_of_isExtreme_of_mem_affineSpan {K B : Set ℝ³} (hext : IsExtreme ℝ K B) {c : ℝ³}
+private theorem mem_of_isExtreme_of_mem_affineSpan {K B : Set ℝ³} (hext : IsExtreme ℝ K B) {c : ℝ³}
     (hc : c ∈ intrinsicInterior ℝ B) {m : ℝ³} (hmK : m ∈ K) (hmP : m ∈ affineSpan ℝ B) :
     m ∈ B := by
   obtain ⟨ε, hε, hcε⟩ := exists_pos_add_smul_sub_mem hc hmP

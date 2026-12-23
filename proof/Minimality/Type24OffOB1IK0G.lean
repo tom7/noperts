@@ -49,22 +49,22 @@ def rimG4 : ZMod 4 → Fin 7 := ![1, 2, 3, 6]
 def UG4 : Finset (Fin 9) := {5, 7}
 def DnG4 : Finset (Fin 9) := {0, 1, 2, 3, 4, 6, 8}
 
-theorem e10G1_ok : viewOK levE10 rimG1 UG1 DnG1 [(7, 0, .pos)]
+private theorem e10G1_ok : viewOK levE10 rimG1 UG1 DnG1 [(7, 0, .pos)]
     [[(2, 1, 0, .neg)], [(5, 2, 0, .neg)], [(3, 5, 0, .neg)], [(3, 4, 0, .neg)], [(4, 6, 0, .neg)],
       [(6, 1, 0, .neg)]] [(6, true), (8, true)] [] = true := by
   decide
 
-theorem e10G2_ok : viewOK levE10 rimG2 UG2 DnG2 [(7, 0, .pos), (8, 0, .neg)]
+private theorem e10G2_ok : viewOK levE10 rimG2 UG2 DnG2 [(7, 0, .pos), (8, 0, .neg)]
     [[(2, 1, 0, .neg)], [(5, 2, 0, .neg)], [(3, 5, 0, .neg)], [(6, 1, 0, .neg)]]
     [(6, true)] [] = true := by
   decide
 
-theorem e10G3_ok : viewOK levE10 rimG3 UG3 DnG3 [(7, 0, .pos), (6, 0, .neg)]
+private theorem e10G3_ok : viewOK levE10 rimG3 UG3 DnG3 [(7, 0, .pos), (6, 0, .neg)]
     [[(2, 1, 0, .neg)], [(3, 2, 0, .neg)], [(3, 4, 0, .neg)], [(4, 6, 0, .neg)], [(6, 1, 0, .neg)]]
     [(8, true)] [] = true := by
   decide
 
-theorem e10G4_ok : viewOK levE10 rimG4 UG4 DnG4 [(7, 0, .pos), (6, 0, .neg), (8, 0, .neg)]
+private theorem e10G4_ok : viewOK levE10 rimG4 UG4 DnG4 [(7, 0, .pos), (6, 0, .neg), (8, 0, .neg)]
     [[(2, 1, 0, .neg)], [(3, 2, 0, .neg)], [(6, 1, 0, .neg)]] [] [] = true := by
   decide
 
@@ -80,12 +80,12 @@ example : viewOK levE10 rimG4 UG4 DnG4 [(7, 0, .pos), (6, 0, .neg), (8, 0, .neg)
   decide
 
 /-- Height differences along `x 1 - x 0` (the frame at `1`). -/
-theorem e10_sub (a b : Fin 7) : ⟪x a, x 1 - x 0⟫ - ⟪x b, x 1 - x 0⟫ =
+private theorem e10_sub (a b : Fin 7) : ⟪x a, x 1 - x 0⟫ - ⟪x b, x 1 - x 0⟫ =
     ⟪x b - x 1, x 0 - x 1⟫ - ⟪x a - x 1, x 0 - x 1⟫ := by
   simp only [inner_sub_left, inner_sub_right]; ring
 
 /-- `⟪x v - x 1, x 0 - x 1⟫ = a G00 + (b + c) g` on the tie `⟪x 0 - x 1, x 2 - x 6⟫ = 0`. -/
-theorem e10_y (F : S0xFac 9 s0x_S24 x) (h01 : ⟪x 0 - x 1, x 2 - x 6⟫ = 0) (v : Fin 7) :
+private theorem e10_y (F : S0xFac 9 s0x_S24 x) (h01 : ⟪x 0 - x 1, x 2 - x 6⟫ = 0) (v : Fin 7) :
     ⟪x v - x 1, x 0 - x 1⟫ = oblX0 x v * ⟪x 0 - x 1, x 0 - x 1⟫ +
       (oblX2 x v + oblX6 x v) * ⟪x 0 - x 1, x 2 - x 1⟫ := by
   have r := rep_inner F v (x 0 - x 1)
@@ -97,18 +97,18 @@ theorem e10_y (F : S0xFac 9 s0x_S24 x) (h01 : ⟪x 0 - x 1, x 2 - x 6⟫ = 0) (v
     linarith
   rw [r, c2, c6]; ring
 
-theorem e10_y2 : ⟪x 2 - x 1, x 0 - x 1⟫ = ⟪x 0 - x 1, x 2 - x 1⟫ := real_inner_comm _ _
+private theorem e10_y2 : ⟪x 2 - x 1, x 0 - x 1⟫ = ⟪x 0 - x 1, x 2 - x 1⟫ := real_inner_comm _ _
 
-theorem e10_y6 (h01 : ⟪x 0 - x 1, x 2 - x 6⟫ = 0) : ⟪x 6 - x 1, x 0 - x 1⟫ = ⟪x 0 - x 1, x 2 - x 1⟫ := by
+private theorem e10_y6 (h01 : ⟪x 0 - x 1, x 2 - x 6⟫ = 0) : ⟪x 6 - x 1, x 0 - x 1⟫ = ⟪x 0 - x 1, x 2 - x 1⟫ := by
   rw [real_inner_comm]
   have e : x 2 - x 6 = (x 2 - x 1) - (x 6 - x 1) := by abel
   rw [e, inner_sub_right] at h01
   linarith
 
-theorem e10_y1 : ⟪x 1 - x 1, x 0 - x 1⟫ = 0 := by rw [sub_self, inner_zero_left]
+private theorem e10_y1 : ⟪x 1 - x 1, x 0 - x 1⟫ = 0 := by rw [sub_self, inner_zero_left]
 
 /-- `236` is up along `x 1 - x 0` (`CbarIn`: `b3 + c3 > 1`). -/
-theorem e10_f7 (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) : 0 < ⟪F.N 7, x 1 - x 0⟫ := by
+private theorem e10_f7 (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) : 0 < ⟪F.N 7, x 1 - x 0⟫ := by
   have T := M4.type24OfFac F
   have ha3 : 0 < oblX0 x 3 := T.X0_pos (by decide)
   have hbc := cbar_b3c3 F hC
@@ -121,7 +121,7 @@ theorem e10_f7 (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) : 0 < ⟪F.N 7, x 1 - x 
   rw [F.inner_sub]; linarith
 
 /-- `346` not down along `x 1 - x 0` forces `b4 + c4 > 1`. -/
-theorem e10_s4 (F : S0xFac 9 s0x_S24 x) (h8 : 0 ≤ ⟪F.N 8, x 1 - x 0⟫) : 1 < oblX2 x 4 + oblX6 x 4 := by
+private theorem e10_s4 (F : S0xFac 9 s0x_S24 x) (h8 : 0 ≤ ⟪F.N 8, x 1 - x 0⟫) : 1 < oblX2 x 4 + oblX6 x 4 := by
   have T := M4.type24OfFac F
   have ha4 : 0 < oblX0 x 4 := T.X0_pos (by decide)
   have hb4 : 0 < oblX2 x 4 := T.X2_pos (by decide)
@@ -133,7 +133,7 @@ theorem e10_s4 (F : S0xFac 9 s0x_S24 x) (h8 : 0 ≤ ⟪F.N 8, x 1 - x 0⟫) : 1 
   nlinarith [mul_nonneg ha4.le h8, mul_pos hb4 (by linarith : (0 : ℝ) < -F.f 8 (x 2))]
 
 /-- `235` not down along `x 1 - x 0` forces `b5 + c5 > 1`. -/
-theorem e10_s5 (F : S0xFac 9 s0x_S24 x) (h6 : 0 ≤ ⟪F.N 6, x 1 - x 0⟫) : 1 < oblX2 x 5 + oblX6 x 5 := by
+private theorem e10_s5 (F : S0xFac 9 s0x_S24 x) (h6 : 0 ≤ ⟪F.N 6, x 1 - x 0⟫) : 1 < oblX2 x 5 + oblX6 x 5 := by
   have T := M4.type24OfFac F
   have ha5 : 0 < oblX0 x 5 := T.X0_pos (by decide)
   have hc5 : 0 < oblX6 x 5 := T.X6_pos (by decide)
@@ -147,7 +147,7 @@ theorem e10_s5 (F : S0xFac 9 s0x_S24 x) (h6 : 0 ≤ ⟪F.N 6, x 1 - x 0⟫) : 1 
     mul_nonneg (by linarith : (0 : ℝ) ≤ 1 - (oblX2 x 5 + oblX6 x 5)) (by linarith : (0 : ℝ) ≤ -F.f 6 (x 1))]
 
 /-- `235` not down along `x 1 - x 0` is lex-up in `E10View` (level 2: `3` on, `0` off). -/
-theorem e10_f6up (F : S0xFac 9 s0x_S24 x) (h6 : 0 ≤ ⟪F.N 6, x 1 - x 0⟫) :
+private theorem e10_f6up (F : S0xFac 9 s0x_S24 x) (h6 : 0 ≤ ⟪F.N 6, x 1 - x 0⟫) :
     FacLex F levE10 (fun _ => 0) 6 true := by
   have z3 : F.f 6 (x 3) = 0 := F.zero 6 3 (by decide)
   have n0 : F.f 6 (x 0) < 0 := F.neg 6 0 (by decide)
@@ -158,7 +158,7 @@ theorem e10_f6up (F : S0xFac 9 s0x_S24 x) (h6 : 0 ≤ ⟪F.N 6, x 1 - x 0⟫) :
   · exact Or.inr ⟨h.symm, Or.inl (by linarith)⟩
 
 /-- `346` not down along `x 1 - x 0` is lex-up in `E10View`. -/
-theorem e10_f8up (F : S0xFac 9 s0x_S24 x) (h8 : 0 ≤ ⟪F.N 8, x 1 - x 0⟫) :
+private theorem e10_f8up (F : S0xFac 9 s0x_S24 x) (h8 : 0 ≤ ⟪F.N 8, x 1 - x 0⟫) :
     FacLex F levE10 (fun _ => 0) 8 true := by
   have z3 : F.f 8 (x 3) = 0 := F.zero 8 3 (by decide)
   have n0 : F.f 8 (x 0) < 0 := F.neg 8 0 (by decide)
@@ -305,7 +305,7 @@ def K0G0Res (F : S0xFac 9 s0x_S24 x) : Prop :=
 
 /-- **Off the lex cells the K0 tie has `g ≤ 0`** (`lexAny_of_e10`; at `g = 0`, `k0g_l7_neg` with `K0S3Res` and
 not `OB1`). -/
-theorem k0G0Res_of (F : S0xFac 9 s0x_S24 x) (hO : ¬ H24K.SAT.OB1 x) (hC : CbarIn x) (h4 : 1 ≤ oblX0 x 4)
+private theorem k0G0Res_of (F : S0xFac 9 s0x_S24 x) (hO : ¬ H24K.SAT.OB1 x) (hC : CbarIn x) (h4 : 1 ≤ oblX0 x 4)
     {s t : ℝ} (hst : 1 < s + t) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hK : K0S3Res F t)
     (hL : ¬ Gen.LexAny F) : K0G0Res F := by
   intro hkJ hS3 h01

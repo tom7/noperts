@@ -76,7 +76,7 @@ theorem quint_mem (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) {m : ℝ³}
   rcases zmod5_cases i with rfl | rfl | rfl | rfl | rfl
   exacts [E.hv, E.hMa hm, E.ha, E.hc, E.hb]
 
-theorem quint_not_midB (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) {m : ℝ³} (hm : m ∈ Ma)
+private theorem quint_not_midB (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) {m : ℝ³} (hm : m ∈ Ma)
     (i : ZMod 5) : quint v m a c b i ∉ insert w Mb := by
   rcases zmod5_cases i with rfl | rfl | rfl | rfl | rfl <;>
     simp only [quint_0, quint_1, quint_2, quint_3, quint_4, mem_insert, not_or]
@@ -88,7 +88,7 @@ theorem quint_not_midB (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) {m : �
 
 /-- The middles of `F_b` (and `w`) lie over the open side `(b, v)` at the views `u + t e` of
 `F_b`'s circle, `e = h (v − b)`, for small `t > 0`. -/
-theorem eventually_midB (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) :
+private theorem eventually_midB (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) :
     ∀ m ∈ insert w Mb, ∀ᶠ t in 𝓝[>] (0 : ℝ), ∃ s δ : ℝ, 0 < s ∧ s < 1 ∧ δ ≠ 0 ∧
       m = b + s • (v - b) + δ • (u + t • (h • (v - b))) := by
   intro m hm

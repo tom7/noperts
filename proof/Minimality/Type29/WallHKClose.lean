@@ -49,7 +49,7 @@ private lemma key_not_rev {q q2 q3 u v : ℝ³}
 /-- **Rim `051463`** (`A185` §1, `j < 0`): outward signs `U = {0,1,2,4,6,7}`, `Dn = {3,5,8}`,
     and negated depths `z5 < z1`, `z5 < z6`, `z0 < z3 = z6`, `z3 < z6` at `q2`,
     plus either `z1 < z4` or `z6 < z4`. -/
-theorem rim051463 (N : NF29 x) {q q2 q3 : ℝ³}
+private theorem rim051463 (N : NF29 x) {q q2 q3 : ℝ³}
     (f0 : 0 < ⟪(s0x_fac29 N.facets).N 0, q⟫)
     (f1 : ⟪(s0x_fac29 N.facets).N 1, q⟫ = 0) (f1' : 0 < ⟪(s0x_fac29 N.facets).N 1, q2⟫)
     (f2 : ⟪(s0x_fac29 N.facets).N 2, q⟫ = 0) (f2' : ⟪(s0x_fac29 N.facets).N 2, q2⟫ = 0)
@@ -121,7 +121,7 @@ theorem rim051463 (N : NF29 x) {q q2 q3 : ℝ³}
 
 /-- **Rim `1235`** (`A185` §1, `j = 0`): outward signs `U = {0,1,2,3}`, `Dn = {4,5,6,7,8}`,
     and negated depths `z3 < z1 = z2 = z5`, `z5 < z1` at `q2`. -/
-theorem rim1235 (N : NF29 x) {q q2 q3 : ℝ³}
+private theorem rim1235 (N : NF29 x) {q q2 q3 : ℝ³}
     (f0 : 0 < ⟪(s0x_fac29 N.facets).N 0, q⟫)
     (f1 : 0 < ⟪(s0x_fac29 N.facets).N 1, q⟫)
     (f2 : ⟪(s0x_fac29 N.facets).N 2, q⟫ = 0) (f2' : 0 < ⟪(s0x_fac29 N.facets).N 2, q2⟫)
@@ -170,7 +170,7 @@ theorem rim1235 (N : NF29 x) {q q2 q3 : ℝ³}
     | linarith
 
 /-- **Missing `1 < s < a, U.Y = 0, U.X ≠ 0` case of `TieHK.tieHK_lex`** (`A185` §1). -/
-theorem tieHK_gt_lex (N : NF29 x) (hOB : OB6 x)
+private theorem tieHK_gt_lex (N : NF29 x) (hOB : OB6 x)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (hh1 : h = 1) (hk1 : k = 1) (ht1 : t < 1)
     (hs1 : 1 < s) (hsa : s < a)
@@ -317,7 +317,7 @@ theorem tieHK_gt_lex (N : NF29 x) (hOB : OB6 x)
       linarith
 
 /-- **Complete `h = k = 1` closure (`WallHK`)**: no `hUP` hypothesis required! -/
-theorem wallHK_lex (N : NF29 x) (hOB : OB6 x)
+private theorem wallHK_lex (N : NF29 x) (hOB : OB6 x)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (hh1 : h = 1) (hk1 : k = 1) (ht1 : t < 1)
     (hnnz : ⟪x 3 - x 6, x 4 - x 6⟫ ≠ 0 ∨ ⟪x 3 - x 6, x 5 - x 6⟫ ≠ 0 ∨ ⟪x 4 - x 6, x 5 - x 6⟫ ≠ 0) :

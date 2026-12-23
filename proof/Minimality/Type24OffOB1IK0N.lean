@@ -46,17 +46,17 @@ def rimNB : ZMod 5 → Fin 7 := ![6, 0, 5, 3, 2]
 def rimNC : ZMod 4 → Fin 7 := ![6, 0, 5, 2]
 
 /-- A: `235`, `236` up. -/
-theorem nA_ok : viewOK levN rimNA {0, 1, 2, 5, 6, 7} {3, 4, 8} [(2, 0, .pos)] [] [(6, true), (7, true)]
+private theorem nA_ok : viewOK levN rimNA {0, 1, 2, 5, 6, 7} {3, 4, 8} [(2, 0, .pos)] [] [(6, true), (7, true)]
     [[(6, 0), (6, 3), (5, 0), (5, 3)], [(0, 6), (0, 5), (3, 6), (3, 5)]] = true := by
   decide
 
 /-- B: `235` up, `236` down. -/
-theorem nB_ok : viewOK levN rimNB {0, 1, 2, 5, 6} {3, 4, 7, 8} [(2, 0, .pos)] [] [(6, true), (7, false)]
+private theorem nB_ok : viewOK levN rimNB {0, 1, 2, 5, 6} {3, 4, 7, 8} [(2, 0, .pos)] [] [(6, true), (7, false)]
     [[(2, 6)], [(5, 0), (5, 3), (6, 0)], [(6, 0), (3, 5), (3, 2)], [(0, 6), (0, 5), (3, 5), (3, 2)]] = true := by
   decide
 
 /-- C: `235`, `236` down. -/
-theorem nC_ok : viewOK levN rimNC {0, 1, 2, 5} {3, 4, 6, 7, 8} [(2, 0, .pos)] [] [(6, false), (7, false)]
+private theorem nC_ok : viewOK levN rimNC {0, 1, 2, 5} {3, 4, 6, 7, 8} [(2, 0, .pos)] [] [(6, false), (7, false)]
     [[(2, 6)], [(5, 0), (5, 2), (6, 0)]] = true := by
   decide
 
@@ -101,13 +101,13 @@ def K0V2Hyp (F : S0xFac 9 s0x_S24 x) : Prop :=
     (FacLex F levN ![0, 0, 0] 6 false → K0N5 F 2)
 
 /-- Cell A as a view lemma. -/
-theorem k0nv_A (F : S0xFac 9 s0x_S24 x) (f2 : 0 < ⟪F.N 2, x 1 - x 4⟫) (l6 : FacLex F levN ![0, 0, 0] 6 true)
+private theorem k0nv_A (F : S0xFac 9 s0x_S24 x) (f2 : 0 < ⟪F.N 2, x 1 - x 4⟫) (l6 : FacLex F levN ![0, 0, 0] 6 true)
     (l7 : FacLex F levN ![0, 0, 0] 7 true) (hA : K0NA F) : Gen.LexAny F :=
   lexAny_of_view F levN ![0, 0, 0] rimNA {0, 1, 2, 5, 6, 7} {3, 4, 8} [(2, 0, .pos)] f2 [] trivial
     [(6, true), (7, true)] ⟨l6, l7⟩ [[(6, 0), (6, 3), (5, 0), (5, 3)], [(0, 6), (0, 5), (3, 6), (3, 5)]] hA nA_ok
 
 /-- Cell B as a view lemma. -/
-theorem k0nv_B (F : S0xFac 9 s0x_S24 x) (f2 : 0 < ⟪F.N 2, x 1 - x 4⟫) (l6 : FacLex F levN ![0, 0, 0] 6 true)
+private theorem k0nv_B (F : S0xFac 9 s0x_S24 x) (f2 : 0 < ⟪F.N 2, x 1 - x 4⟫) (l6 : FacLex F levN ![0, 0, 0] 6 true)
     (l7 : FacLex F levN ![0, 0, 0] 7 false) (r26 : LexLt3 (zN F 2) (zN F 6)) (hB : K0NB F) : Gen.LexAny F :=
   lexAny_of_view F levN ![0, 0, 0] rimNB {0, 1, 2, 5, 6} {3, 4, 7, 8} [(2, 0, .pos)] f2 [] trivial
     [(6, true), (7, false)] ⟨l6, l7⟩
@@ -115,7 +115,7 @@ theorem k0nv_B (F : S0xFac 9 s0x_S24 x) (f2 : 0 < ⟪F.N 2, x 1 - x 4⟫) (l6 : 
     ⟨r26, hB⟩ nB_ok
 
 /-- Cell C as a view lemma. -/
-theorem k0nv_C (F : S0xFac 9 s0x_S24 x) (f2 : 0 < ⟪F.N 2, x 1 - x 4⟫) (l6 : FacLex F levN ![0, 0, 0] 6 false)
+private theorem k0nv_C (F : S0xFac 9 s0x_S24 x) (f2 : 0 < ⟪F.N 2, x 1 - x 4⟫) (l6 : FacLex F levN ![0, 0, 0] 6 false)
     (l7 : FacLex F levN ![0, 0, 0] 7 false) (r26 : LexLt3 (zN F 2) (zN F 6)) (r5 : K0N5 F 2) : Gen.LexAny F :=
   lexAny_of_view F levN ![0, 0, 0] rimNC {0, 1, 2, 5} {3, 4, 6, 7, 8} [(2, 0, .pos)] f2 [] trivial
     [(6, false), (7, false)] ⟨l6, l7⟩ [[(2, 6)], [(5, 0), (5, 2), (6, 0)]] ⟨r26, r5⟩ nC_ok
@@ -123,7 +123,7 @@ theorem k0nv_C (F : S0xFac 9 s0x_S24 x) (f2 : 0 < ⟪F.N 2, x 1 - x 4⟫) (l6 : 
 /-! ### Derived facts -/
 
 /-- Lex trichotomy of a triple. -/
-theorem k0n_tri (a b c : ℝ) : LexPos3 a b c ∨ LexPos3 (-a) (-b) (-c) ∨ (a = 0 ∧ b = 0 ∧ c = 0) := by
+private theorem k0n_tri (a b c : ℝ) : LexPos3 a b c ∨ LexPos3 (-a) (-b) (-c) ∨ (a = 0 ∧ b = 0 ∧ c = 0) := by
   rcases lt_trichotomy a 0 with ha | ha | ha
   · exact Or.inr (Or.inl (Or.inl (by linarith)))
   · rcases lt_trichotomy b 0 with hb | hb | hb
@@ -136,7 +136,7 @@ theorem k0n_tri (a b c : ℝ) : LexPos3 a b c ∨ LexPos3 (-a) (-b) (-c) ∨ (a 
   · exact Or.inl (Or.inl ha)
 
 /-- `235` is lex-up or lex-down in `V2` (level 2 `x 0 - x 5` is strictly down). -/
-theorem k0n_l6 (F : S0xFac 9 s0x_S24 x) :
+private theorem k0n_l6 (F : S0xFac 9 s0x_S24 x) :
     FacLex F levN ![0, 0, 0] 6 true ∨ FacLex F levN ![0, 0, 0] 6 false := by
   have h2 : ⟪F.N 6, x 0 - x 5⟫ < 0 := by
     rw [F.inner_sub, F.zero 6 5 (by decide)]; linarith [F.neg 6 0 (by decide)]
@@ -146,7 +146,7 @@ theorem k0n_l6 (F : S0xFac 9 s0x_S24 x) :
   · exact absurd h.2.1 h2.ne
 
 /-- `236` is lex-up or lex-down in `V2` (the three levels and `x 3 - x 0 ∈ span (e4, e5)`). -/
-theorem k0n_l7 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
+private theorem k0n_l7 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     FacLex F levN ![0, 0, 0] 7 true ∨ FacLex F levN ![0, 0, 0] 7 false := by
   rcases k0n_tri ⟪F.N 7, x 1 - x 4⟫ ⟪F.N 7, x 0 - x 5⟫ ⟪F.N 7, x 1 - x 0⟫ with h | h | h
   · exact Or.inl h
@@ -162,7 +162,7 @@ theorem k0n_l7 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hdec : x 3 - x 0 = s • (x
     linarith [F.neg 7 0 (by decide)]
 
 /-- **`2 < 6` in `V2`** for `zK 4 ≤ 0` on the tie: level 1 is `-zK 4`, level 2 `-zK 5 = δ |d|² - zK 4 > 0`. -/
-theorem k0n_r26 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem k0n_r26 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (h4 : 1 ≤ oblX0 x 4)
     (hbr : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4) (h01 : ⟪x 0 - x 1, x 2 - x 6⟫ = 0)
     (hz4 : zK x 4 ≤ 0) : LexLt3 (zN F 2) (zN F 6) := by
@@ -213,7 +213,7 @@ def K0N0Res (F : S0xFac 9 s0x_S24 x) : Prop :=
     zK x 5 ≤ 0 ∧ K0ITie F ∧ ((oblX0 x 4 = 1 ∧ 0 < zK x 4) ∨ (zK x 4 ≤ 0 ∧ ¬ K0V2Hyp F))
 
 /-- **Off the lex cells `K0M0Res` gives `K0N0Res`** (`lexAny_of_k0V2`). -/
-theorem k0N0Res_of (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4)
+private theorem k0N0Res_of (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4)
     (hbr : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hM : K0M0Res F) (hL : ¬ Gen.LexAny F) :
     K0N0Res F := by

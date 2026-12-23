@@ -43,16 +43,16 @@ section IK0M
 
 /-! ### Polynomials in `ε` with a positive leading coefficient -/
 
-theorem k0m_evc {q : ℝ → ℝ} (hq : Continuous q) (h : 0 < q 0) : ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < q ε :=
+private theorem k0m_evc {q : ℝ → ℝ} (hq : Continuous q) (h : 0 < q 0) : ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < q ε :=
   nhdsWithin_le_nhds ((hq.tendsto 0).eventually (lt_mem_nhds h))
 
-theorem k0m_evs {q : ℝ → ℝ} (h : ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < q ε) : ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < ε * q ε := by
+private theorem k0m_evs {q : ℝ → ℝ} (h : ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < q ε) : ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < ε * q ε := by
   filter_upwards [h, self_mem_nhdsWithin] with ε h1 h2
   exact mul_pos h2 h1
 
 /-- A quartic in `ε` whose first non-zero coefficient (among the first four) is positive is positive for all small
 `ε > 0`. -/
-theorem k0m_ev (p0 p1 p2 p3 p4 : ℝ)
+private theorem k0m_ev (p0 p1 p2 p3 p4 : ℝ)
     (h : 0 < p0 ∨ (p0 = 0 ∧ 0 < p1) ∨ (p0 = 0 ∧ p1 = 0 ∧ 0 < p2) ∨ (p0 = 0 ∧ p1 = 0 ∧ p2 = 0 ∧ 0 < p3)) :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < p0 + ε * (p1 + ε * (p2 + ε * (p3 + ε * p4))) := by
   rcases h with h | ⟨rfl, h⟩ | ⟨rfl, rfl, h⟩ | ⟨rfl, rfl, rfl, h⟩
@@ -69,15 +69,15 @@ theorem k0m_ev (p0 p1 p2 p3 p4 : ℝ)
 
 /-! ### An orthogonal frame -/
 
-theorem frv_congr (q p n : ℝ³) {A B C A' B' C' : ℝ} (h1 : A = A') (h2 : B = B') (h3 : C = C') :
+private theorem frv_congr (q p n : ℝ³) {A B C A' B' C' : ℝ} (h1 : A = A') (h2 : B = B') (h3 : C = C') :
     frv q p n A B C = frv q p n A' B' C' := by subst h1 h2 h3; rfl
 
-theorem k0m_cramer (a b c v : ℝ³) :
+private theorem k0m_cramer (a b c v : ℝ³) :
     Split.det3 a b c • v = Split.det3 v b c • a + Split.det3 a v c • b + Split.det3 a b v • c := by
   ext i; fin_cases i <;> simp [Split.det3] <;> ring
 
 /-- `det3² = |q|² |p|² |n|²` for a pairwise orthogonal triple. -/
-theorem k0m_det_sq {q p n : ℝ³} (hpq : ⟪p, q⟫ = 0) (hpn : ⟪p, n⟫ = 0) (hqn : ⟪q, n⟫ = 0) :
+private theorem k0m_det_sq {q p n : ℝ³} (hpq : ⟪p, q⟫ = 0) (hpn : ⟪p, n⟫ = 0) (hqn : ⟪q, n⟫ = 0) :
     Split.det3 q p n ^ 2 = ⟪q, q⟫ * ⟪p, p⟫ * ⟪n, n⟫ := by
   have e : Split.det3 q p n ^ 2 = ⟪q, q⟫ * ⟪p, p⟫ * ⟪n, n⟫ + 2 * ⟪q, p⟫ * ⟪p, n⟫ * ⟪n, q⟫ -
       ⟪q, q⟫ * ⟪p, n⟫ ^ 2 - ⟪p, p⟫ * ⟪n, q⟫ ^ 2 - ⟪n, n⟫ * ⟪q, p⟫ ^ 2 := by
@@ -85,7 +85,7 @@ theorem k0m_det_sq {q p n : ℝ³} (hpq : ⟪p, q⟫ = 0) (hpn : ⟪p, n⟫ = 0)
   rw [e, real_inner_comm p q, real_inner_comm q n, hpq, hpn, hqn]; ring
 
 /-- **Coordinates in an orthogonal frame**: `u = Σ ⟪u, e⟫ / |e|² e`. -/
-theorem k0m_frame {q p n : ℝ³} (hpq : ⟪p, q⟫ = 0) (hpn : ⟪p, n⟫ = 0) (hqn : ⟪q, n⟫ = 0) (hq : 0 < ⟪q, q⟫)
+private theorem k0m_frame {q p n : ℝ³} (hpq : ⟪p, q⟫ = 0) (hpn : ⟪p, n⟫ = 0) (hqn : ⟪q, n⟫ = 0) (hq : 0 < ⟪q, q⟫)
     (hp : 0 < ⟪p, p⟫) (hn : 0 < ⟪n, n⟫) (u : ℝ³) :
     u = frv q p n (⟪u, q⟫ / ⟪q, q⟫) (⟪u, p⟫ / ⟪p, p⟫) (⟪u, n⟫ / ⟪n, n⟫) := by
   have hD : Split.det3 q p n ≠ 0 := by
@@ -123,7 +123,7 @@ set_option maxHeartbeats 1000000 in
 the row of the edge `E = (EA, EB, EC)` at the end `u = (uA, uB, uC)` (frame coordinates relative to the base point) is
 `Ω²` times the quartic `p0 + ε (p1 + ε (p2 + ε (p3 + ε p4)))` below; positive for small `ε > 0` when its first
 non-zero coefficient is. -/
-theorem k0m_row (q p n : ℝ³) {Q L N Ω : ℝ} (hpq : ⟪p, q⟫ = 0) (hpn : ⟪p, n⟫ = 0) (hqn : ⟪q, n⟫ = 0)
+private theorem k0m_row (q p n : ℝ³) {Q L N Ω : ℝ} (hpq : ⟪p, q⟫ = 0) (hpn : ⟪p, n⟫ = 0) (hqn : ⟪q, n⟫ = 0)
     (hQ : ⟪q, q⟫ = Q) (hL : ⟪p, p⟫ = L) (hN : ⟪n, n⟫ = N) (hΩ : Split.det3 q p n = Ω) (hΩ0 : Ω ≠ 0) (hL0 : 0 < L)
     (uA uB uC EA EB EC θ κ : ℝ)
     (h : let z0 := uA * Q; let z1 := uB * L; let z2 := -(uC * N)
@@ -155,7 +155,7 @@ set_option maxHeartbeats 4000000 in
 `X 1, X 4` level with `X 2` along `q` and `X 0` above, `X 3 - X 2 = p` (the base edge), `X 0, X 1, X 4` at one height
 `c > 0` along `n` (`X 2, X 3` at `0`), and along `p`: `b5 < b3 ≤ b4`, `b5 < |p|²`, `0 < b4` (`b v = ⟪X v - X 2, p⟫`).
 Then for all small `ε > 0` the view `q + ε p - ε² n` carries Edge-Plane rows on base edge `2 → 3`. -/
-theorem k0m_ep (q p n : ℝ³) (X : ZMod 5 → ℝ³) (hpq : ⟪p, q⟫ = 0) (hpn : ⟪p, n⟫ = 0) (hqn : ⟪q, n⟫ = 0)
+private theorem k0m_ep (q p n : ℝ³) (X : ZMod 5 → ℝ³) (hpq : ⟪p, q⟫ = 0) (hpn : ⟪p, n⟫ = 0) (hqn : ⟪q, n⟫ = 0)
     (hq : 0 < ⟪q, q⟫) (hp : 0 < ⟪p, p⟫) (hn : 0 < ⟪n, n⟫)
     (hA1 : ⟪X 1 - X 2, q⟫ = 0) (hA4 : ⟪X 4 - X 2, q⟫ = 0) (hA0 : 0 < ⟪X 0 - X 2, q⟫) (hB3 : X 3 - X 2 = p)
     (hC0 : ⟪X 0 - X 2, n⟫ = ⟪X 1 - X 2, n⟫) (hC4 : ⟪X 4 - X 2, n⟫ = ⟪X 1 - X 2, n⟫) (hC1 : 0 < ⟪X 1 - X 2, n⟫)
@@ -316,7 +316,7 @@ def cellK0MB : Cell24 where
   inj := by unfold rimK0MB; cell24_rim_inj
   cyc := by decide
 
-theorem k0m_hid0 (F : S0xFac 9 s0x_S24 x) {w : ℝ³} (hcell : CellAt F {6, 7, 8} (univ \ {6, 7, 8}) w) :
+private theorem k0m_hid0 (F : S0xFac 9 s0x_S24 x) {w : ℝ³} (hcell : CellAt F {6, 7, 8} (univ \ {6, 7, 8}) w) :
     ∃ p ∈ univ.image x, ∃ q ∈ univ.image x, ∃ r ∈ univ.image x,
       0 < Split.det3 (q - p) (r - p) w ∧ 0 < Split.det3 (q - p) (x 0 - p) w ∧
       0 < Split.det3 (r - q) (x 0 - q) w ∧ 0 < Split.det3 (p - r) (x 0 - r) w := by
@@ -328,7 +328,7 @@ theorem k0m_hid0 (F : S0xFac 9 s0x_S24 x) {w : ℝ³} (hcell : CellAt F {6, 7, 8
     exact mem_image_of_mem x (mem_univ _)
   exact ⟨p, hsub p hp, q, hsub q hq, r, hsub r hr, d1, d2, d3, d4⟩
 
-theorem cellK0MA_hid : cellK0MA.Hid := by
+private theorem cellK0MA_hid : cellK0MA.Hid := by
   intro x F w hcell m hm
   fin_cases m
   · exact k0m_hid0 F hcell
@@ -339,7 +339,7 @@ theorem cellK0MA_hid : cellK0MA.Hid := by
   · exact absurd rfl (hm 1)
   · exact absurd rfl (hm 3)
 
-theorem cellK0MB_hid : cellK0MB.Hid := by
+private theorem cellK0MB_hid : cellK0MB.Hid := by
   intro x F w hcell m hm
   fin_cases m
   · exact k0m_hid0 F hcell
@@ -351,7 +351,7 @@ theorem cellK0MB_hid : cellK0MB.Hid := by
   · exact absurd rfl (hm 2)
 
 /-- A facet functional along `w(ε)`: lexicographic sign at `(q, p, -n)`. -/
-theorem k0m_fac (v q p n : ℝ³)
+private theorem k0m_fac (v q p n : ℝ³)
     (h : 0 < ⟪v, q⟫ ∨ (⟪v, q⟫ = 0 ∧ 0 < ⟪v, p⟫) ∨ (⟪v, q⟫ = 0 ∧ ⟪v, p⟫ = 0 ∧ 0 < -⟪v, n⟫)) :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < ⟪v, k0mW q p n ε⟫ := by
   have hev := k0m_ev ⟪v, q⟫ ⟪v, p⟫ (-⟪v, n⟫) 0 0 (by
@@ -366,7 +366,7 @@ theorem k0m_fac (v q p n : ℝ³)
 
 /-- **The cell along `w(ε)`**: `235 236 346` up, the other six down, for small `ε > 0`, from the lexicographic signs
 at `(W, d', -N 3)`. -/
-theorem k0m_cell (F : S0xFac 9 s0x_S24 x) (q p : ℝ³)
+private theorem k0m_cell (F : S0xFac 9 s0x_S24 x) (q p : ℝ³)
     (f0 : ⟪F.N 0, q⟫ < 0) (f1 : ⟪F.N 1, q⟫ < 0) (f4 : ⟪F.N 4, q⟫ < 0) (f5 : ⟪F.N 5, q⟫ < 0) (f7 : 0 < ⟪F.N 7, q⟫)
     (f3 : ⟪F.N 3, q⟫ = 0) (f3p : ⟪F.N 3, p⟫ = 0) (hn : 0 < ⟪F.N 3, F.N 3⟫)
     (f2 : ⟪F.N 2, q⟫ < 0 ∨ (⟪F.N 2, q⟫ = 0 ∧ ⟪F.N 2, p⟫ < 0))
@@ -408,7 +408,7 @@ theorem k0m_cell (F : S0xFac 9 s0x_S24 x) (q p : ℝ³)
 
 /-- On the K0 tie (with `⟪x 0 - x 1, d⟫ = 0`): `zK 2 < 0 < zK 6` from `zK 4 > 0 ≥ zK 5` (`x 4`, `x 5` in the oblique
 frame at `1`, `b, c > 0`). -/
-theorem k0m_z26 (F : S0xFac 9 s0x_S24 x) (h01 : ⟪x 0 - x 1, x 2 - x 6⟫ = 0) (hz4 : 0 < zK x 4) (hz5 : zK x 5 ≤ 0) :
+private theorem k0m_z26 (F : S0xFac 9 s0x_S24 x) (h01 : ⟪x 0 - x 1, x 2 - x 6⟫ = 0) (hz4 : 0 < zK x 4) (hz5 : zK x 5 ≤ 0) :
     zK x 2 < 0 ∧ 0 < zK x 6 := by
   have T := M4.type24OfFac F
   have hd : ⟪x 0 - x 1, x 6 - x 2⟫ = 0 := by
@@ -439,10 +439,10 @@ theorem k0m_z26 (F : S0xFac 9 s0x_S24 x) (h01 : ⟪x 0 - x 1, x 2 - x 6⟫ = 0) 
   · nlinarith only [b5, c5, h5, hL, hz5, mul_pos c5 hD]
   · nlinarith only [b4, c4, h4, hL, hz4, mul_pos b4 hD]
 
-theorem k0m_zd (v : Fin 7) : ⟪x v - x 2, x 6 - x 2⟫ = zK x v - zK x 2 := by
+private theorem k0m_zd (v : Fin 7) : ⟪x v - x 2, x 6 - x 2⟫ = zK x v - zK x 2 := by
   simp only [zK, ← inner_sub_left]; congr 1; abel
 
-theorem k0m_zd' (v : Fin 7) : ⟪x v - x 6, x 2 - x 6⟫ = zK x 6 - zK x v := by
+private theorem k0m_zd' (v : Fin 7) : ⟪x v - x 6, x 2 - x 6⟫ = zK x 6 - zK x v := by
   rw [show x 2 - x 6 = -(x 6 - x 2) by abel, inner_neg_right]
   simp only [zK, ← inner_sub_left]; rw [← neg_sub, ← inner_neg_left]; congr 1; abel
 
@@ -566,7 +566,7 @@ def K0M0Res (F : S0xFac 9 s0x_S24 x) : Prop :=
 /-- **Off the lex cells and the Edge-Plane leaves the K0 tie satisfies `K0M0Res`**: for `a4 > 1`, `zK 4 > 0` the
 dispatch `lexAny_of_k0l` or the Edge-Plane leaf `edgePlaneAny_of_k0C24` applies (on the K0I ties too); off the K0I
 ties `a4 > 1` and `zK 4 > 0` hold (`k0L0Res_of`'s argument). -/
-theorem k0M0Res_of (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
+private theorem k0M0Res_of (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
     (hst : 1 < s + t) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hbr : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4) (hI : K0I0Res F) (hK : K0K0Res F)
     (hL : ¬ Gen.LexAny F) (hE : ¬ Gen.EdgePlaneAny x) : K0M0Res F := by

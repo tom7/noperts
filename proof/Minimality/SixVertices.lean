@@ -90,7 +90,7 @@ theorem isRupert_frustum (A B C O : ℝ³) (hind : AffineIndependent ℝ ![A, B,
       (by ring) (by simp only [G]; module)
 
 /-- Weights on a four-point `Finset`. -/
-theorem exists_weights4 {A B P Q v u : ℝ³} (hAB : A ≠ B) (hAP : A ≠ P) (hAQ : A ≠ Q)
+private theorem exists_weights4 {A B P Q v u : ℝ³} (hAB : A ≠ B) (hAP : A ≠ P) (hAQ : A ≠ Q)
     (hBP : B ≠ P) (hBQ : B ≠ Q) (hPQ : P ≠ Q)
     {t α β γ δ : ℝ} (hα : 0 < α) (hβ : 0 < β) (hγ : 0 < γ) (hδ : 0 < δ)
     (h1 : α + β + γ + δ = 1) (h : v + t • u = α • A + β • B + γ • P + δ • Q) :
@@ -119,7 +119,7 @@ theorem cross_smul_right' (a : ℝ³) (k : ℝ) (w : ℝ³) : cross a (k • w) 
 
 /-- **Parallel prism, one quad face.**  The quad `A B B' A'` is admissible when
 the opposite lateral edge `CC'` is shorter than `BB'`. -/
-theorem isRupert_prism_core (A B C w : ℝ³) (hdet : ⟪cross (B - A) w, C - A⟫ ≠ 0)
+private theorem isRupert_prism_core (A B C w : ℝ³) (hdet : ⟪cross (B - A) w, C - A⟫ ≠ 0)
     (sA sB sC : ℝ) (hA : 0 < sA) (hB : 0 < sB) (hC : 0 < sC) (hlt : sC < sB) :
     IsRupert {A, B, C, A + sA • w, B + sB • w, C + sC • w} := by
   classical
@@ -244,7 +244,7 @@ theorem cross_self (a : ℝ³) : cross a a = 0 := by
 
 /-- **T5, the lateral face `E S₃ S₄`** (case `b₂ < γ₂`): project along
 `X - S₂` with `X` close to `S₃` on the face. -/
-theorem isRupert_cappedSquarePyramid_lateral (A B C T : ℝ³)
+private theorem isRupert_cappedSquarePyramid_lateral (A B C T : ℝ³)
     (hind : AffineIndependent ℝ ![A, B, C, T])
     (a₁ β₁ c₁ t₁ b₂ γ₂ t₂ : ℝ) (ha₁ : 0 < a₁) (hβ₁ : 0 < β₁) (hc₁ : 0 < c₁) (ht₁ : 0 < t₁)
     (hb₂ : 0 < b₂) (hγ₂ : 0 < γ₂) (ht₂ : 0 < t₂)
@@ -364,7 +364,7 @@ theorem isRupert_cappedSquarePyramid_lateral (A B C T : ℝ³)
 `K = (a₁, -β₁, c₁, t₁)` and `S₄ = (0, b₂, -γ₂, t₂)` in barycentrics, convexity
 at `ES₁`: `β₁ γ₂ < c₁ b₂`.  If `γ₂ ≠ b₂` (i.e. `S₁S₄ ∦ S₂S₃`), the view
 through `ES₁S₂` (`γ₂ < b₂`) or through `ES₃S₄` (`γ₂ > b₂`) is admissible. -/
-theorem isRupert_cappedSquarePyramid_normalForm (A B C T : ℝ³)
+private theorem isRupert_cappedSquarePyramid_normalForm (A B C T : ℝ³)
     (hind : AffineIndependent ℝ ![A, B, C, T])
     (a₁ β₁ c₁ t₁ b₂ γ₂ t₂ : ℝ) (ha₁ : 0 < a₁) (hβ₁ : 0 < β₁) (hc₁ : 0 < c₁) (ht₁ : 0 < t₁)
     (hb₂ : 0 < b₂) (hγ₂ : 0 < γ₂) (ht₂ : 0 < t₂)

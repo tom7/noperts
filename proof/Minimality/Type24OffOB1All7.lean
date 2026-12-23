@@ -75,7 +75,7 @@ def OffxA2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
 set_option maxHeartbeats 1000000 in
 /-- **`OFFX-A1`**: the letters `OffxA1` make `(x 3 - x 6, x 1 - x 0, x 0 - x 1)` a lex cell (rim `0 2 6 4`; the
 facets `016 046 126` down and `0345 235` up along `x 3 - x 6` are membership letters, `236 346` are edge-on). -/
-theorem offx_lexAny_A1 (F : S0xFac 9 s0x_S24 x) (hA : OffxA1 F) : Gen.LexAny F := by
+private theorem offx_lexAny_A1 (F : S0xFac 9 s0x_S24 x) (hA : OffxA1 F) : Gen.LexAny F := by
   obtain ⟨f0, f2, f7, f8, r20, r04, r64, s04⟩ := hA
   exact lexAny_of_view F ![.pair 3 6, .pair 1 0, .pair 0 1] 0 offx_rimA1 offx_UA1 offx_DnA1
     [(0, 0, .neg), (2, 0, .pos), (7, 1, .pos), (8, 1, .pos)] ⟨f0, f2, f7, f8⟩
@@ -84,7 +84,7 @@ theorem offx_lexAny_A1 (F : S0xFac 9 s0x_S24 x) (hA : OffxA1 F) : Gen.LexAny F :
 
 set_option maxHeartbeats 1000000 in
 /-- **`OFFX-A2`**: the letters `OffxA2` make the same view a lex cell (rim `0 1 2 6 4`). -/
-theorem offx_lexAny_A2 (F : S0xFac 9 s0x_S24 x) (hA : OffxA2 F) : Gen.LexAny F := by
+private theorem offx_lexAny_A2 (F : S0xFac 9 s0x_S24 x) (hA : OffxA2 F) : Gen.LexAny F := by
   obtain ⟨f0, f2, f7, f8, r10, r21, r04, r64, s04⟩ := hA
   exact lexAny_of_view F ![.pair 3 6, .pair 1 0, .pair 0 1] 0 offx_rimA2 offx_UA2 offx_DnA2
     [(0, 0, .pos), (2, 0, .pos), (7, 1, .pos), (8, 1, .pos)] ⟨f0, f2, f7, f8⟩
@@ -95,7 +95,7 @@ theorem offx_lexAny_A2 (F : S0xFac 9 s0x_S24 x) (hA : OffxA2 F) : Gen.LexAny F :
 /-! ## Letters from the `J64GL` premises -/
 
 /-- `0 ~ 4` along `x 3 - x 6` (`x 4 - x 0` is orthogonal to `x 6 - x 4` and to `x 3 - x 4`). -/
-theorem offx_04 (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0) (hra : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) :
+private theorem offx_04 (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0) (hra : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) :
     ⟪x 0, x 3 - x 6⟫ = ⟪x 4, x 3 - x 6⟫ := by
   have e : ⟪x 0 - x 4, x 3 - x 6⟫ = 0 := by
     rw [show x 3 - x 6 = (x 3 - x 4) - (x 6 - x 4) by abel, inner_sub_right, hra,
@@ -105,7 +105,7 @@ theorem offx_04 (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0) (hra : ⟪x 0 - x 4, x 3 -
   linarith
 
 /-- `x 3 - x 4` lies in `0345`, so it is orthogonal to `x 6 - x 4`. -/
-theorem offx_perp34 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
+private theorem offx_perp34 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
     (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0) : ⟪x 6 - x 4, x 3 - x 4⟫ = 0 := by
   obtain ⟨s, t, -, -, -, hdec⟩ := Minimality.T24.RimFromSigns.lemmaM_quad_decomp F
   have h34 : x 3 - x 4 = (s - 1) • (x 4 - x 0) + t • (x 5 - x 0) := by
@@ -114,7 +114,7 @@ theorem offx_perp34 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 
   ring
 
 /-- `6 < 4` along `x 3 - x 6`: `⟪x 6 - x 4, x 3 - x 6⟫ = -|x 6 - x 4|²`. -/
-theorem offx_64 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
+private theorem offx_64 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
     (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0) : ⟪x 6, x 3 - x 6⟫ < ⟪x 4, x 3 - x 6⟫ := by
   have hP : 0 < ⟪x 6 - x 4, x 6 - x 4⟫ :=
     real_inner_self_pos.mpr (ViewGen.sub_ne_zero_of_ne F (by decide))
@@ -125,7 +125,7 @@ theorem offx_64 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
 
 /-- On the `J64GL` premises `N346` is a positive multiple of `x 4 - x 0` (both are orthogonal to `x 6 - x 4` and
 `x 3 - x 4`, which are independent). -/
-theorem offx_n346 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
+private theorem offx_n346 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
     (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0) (hra : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) :
     ∃ r : ℝ, 0 < r ∧ F.N 8 = r • (x 4 - x 0) := by
   have hp := offx_perp34 F h4 h5
@@ -148,7 +148,7 @@ theorem offx_n346 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
 
 /-- **`346` along `x 1 - x 0` is the angle `1 0 4`**: on the `J64GL` premises, `0 < 4` along `x 1 - x 0` puts `346`
 up along `x 1 - x 0`. -/
-theorem offx_346 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
+private theorem offx_346 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
     (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0) (hra : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
     (h : ⟪x 0, x 1 - x 0⟫ < ⟪x 4, x 1 - x 0⟫) : 0 < ⟪F.N 8, x 1 - x 0⟫ := by
   obtain ⟨r, hr, e⟩ := offx_n346 F h4 h5 hra
@@ -213,7 +213,7 @@ def OffxB2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
 set_option maxHeartbeats 1000000 in
 /-- **`OFFX-B1`**: the letters `OffxB1` make `(x 1 - x 2, x 0 - x 1, x 3 - x 0)` a lex cell (rim `0 1 6 4`; `012`
 and `126` are edge-on at level 1 and decided by membership at levels 3 and 2). -/
-theorem offx_lexAny_B1 (F : S0xFac 9 s0x_S24 x) (hB : OffxB1 F) : Gen.LexAny F := by
+private theorem offx_lexAny_B1 (F : S0xFac 9 s0x_S24 x) (hB : OffxB1 F) : Gen.LexAny F := by
   obtain ⟨f3, f4, f8, r40, r41, r46, r1⟩ := hB
   exact lexAny_of_view F ![.pair 1 2, .pair 0 1, .pair 3 0] 0 offx_rimB1 offx_UB1 offx_DnB1
     [(3, 0, .neg), (4, 0, .pos), (8, 0, .neg)] ⟨f3, f4, f8⟩
@@ -222,7 +222,7 @@ theorem offx_lexAny_B1 (F : S0xFac 9 s0x_S24 x) (hB : OffxB1 F) : Gen.LexAny F :
 
 set_option maxHeartbeats 1000000 in
 /-- **`OFFX-B2`**: the letters `OffxB2` make the same view a lex cell (rim `0 1 6 3 5`). -/
-theorem offx_lexAny_B2 (F : S0xFac 9 s0x_S24 x) (hB : OffxB2 F) : Gen.LexAny F := by
+private theorem offx_lexAny_B2 (F : S0xFac 9 s0x_S24 x) (hB : OffxB2 F) : Gen.LexAny F := by
   obtain ⟨f3, f4, f8, r10, r61, r36, r53⟩ := hB
   exact lexAny_of_view F ![.pair 1 2, .pair 0 1, .pair 3 0] 0 offx_rimB2 offx_UB2 offx_DnB2
     [(3, 0, .pos), (4, 0, .pos), (8, 0, .pos)] ⟨f3, f4, f8⟩
@@ -275,7 +275,7 @@ def OffxC3 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
 set_option maxHeartbeats 1000000 in
 /-- **`OFFX-C1`**: the letters `OffxC1` make `(x 1 - x 6, x 0 - x 1, x 2 - x 0)` a lex cell (rim `0 1 2 5`; `016`
 and `126` are edge-on at level 1 and decided by membership). -/
-theorem offx_lexAny_C1 (F : S0xFac 9 s0x_S24 x) (hC : OffxC1 F) : Gen.LexAny F := by
+private theorem offx_lexAny_C1 (F : S0xFac 9 s0x_S24 x) (hC : OffxC1 F) : Gen.LexAny F := by
   obtain ⟨f2, f3, f6, r50, r52, r1⟩ := hC
   exact lexAny_of_view F ![.pair 1 6, .pair 0 1, .pair 2 0] 0 offx_rimC1 offx_UC1 offx_DnC1
     [(2, 0, .pos), (3, 0, .neg), (6, 0, .neg)] ⟨f2, f3, f6⟩
@@ -284,7 +284,7 @@ theorem offx_lexAny_C1 (F : S0xFac 9 s0x_S24 x) (hC : OffxC1 F) : Gen.LexAny F :
 
 set_option maxHeartbeats 1000000 in
 /-- **`OFFX-C2`**: the letters `OffxC2` make the same view a lex cell (rim `0 1 2 3 4`). -/
-theorem offx_lexAny_C2 (F : S0xFac 9 s0x_S24 x) (hC : OffxC2 F) : Gen.LexAny F := by
+private theorem offx_lexAny_C2 (F : S0xFac 9 s0x_S24 x) (hC : OffxC2 F) : Gen.LexAny F := by
   obtain ⟨f2, f3, f6, r10, r21, r32, r43⟩ := hC
   exact lexAny_of_view F ![.pair 1 6, .pair 0 1, .pair 2 0] 0 offx_rimC2 offx_UC2 offx_DnC2
     [(2, 0, .pos), (3, 0, .pos), (6, 0, .pos)] ⟨f2, f3, f6⟩
@@ -293,7 +293,7 @@ theorem offx_lexAny_C2 (F : S0xFac 9 s0x_S24 x) (hC : OffxC2 F) : Gen.LexAny F :
 
 set_option maxHeartbeats 1000000 in
 /-- **`OFFX-C3`**: the letters `OffxC3` make the same view a lex cell (rim `0 1 2 5 3 4`). -/
-theorem offx_lexAny_C3 (F : S0xFac 9 s0x_S24 x) (hC : OffxC3 F) : Gen.LexAny F := by
+private theorem offx_lexAny_C3 (F : S0xFac 9 s0x_S24 x) (hC : OffxC3 F) : Gen.LexAny F := by
   obtain ⟨f2, f3, f6, r10, r21, r52, r35, r43⟩ := hC
   exact lexAny_of_view F ![.pair 1 6, .pair 0 1, .pair 2 0] 0 offx_rimC3 offx_UC3 offx_DnC3
     [(2, 0, .pos), (3, 0, .pos), (6, 0, .neg)] ⟨f2, f3, f6⟩
@@ -313,7 +313,7 @@ def J64GL6 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
     OffxNone F)
 
 /-- [PROVED] **Without a lex cell, `J64GL5 ⊆ J64GL6`** (`OFFX-J1` .. `OFFX-C3`). -/
-theorem offx_GL6_of {F : S0xFac 9 s0x_S24 x} (hL : ¬ Gen.LexAny F) (h : J64GL5 F) : J64GL6 F :=
+private theorem offx_GL6_of {F : S0xFac 9 s0x_S24 x} (hL : ¬ Gen.LexAny F) (h : J64GL5 F) : J64GL6 F :=
   ⟨h, fun h4 h5 hra => ⟨fun hJ => hL (lexAny_of_offxJ1 F h4 h5 hra hJ),
     fun hJ => hL (lexAny_of_offxJ2 F h4 h5 hra hJ), fun hB => hL (offx_lexAny_B1 F hB),
     fun hB => hL (offx_lexAny_B2 F hB), fun hC => hL (offx_lexAny_C1 F hC), fun hC => hL (offx_lexAny_C2 F hC),
@@ -324,7 +324,7 @@ def J64RightG6 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   J64GL6 F ∧ J64GL6 (Sym.sym24 F)
 
 /-- [PROVED] **Without a lex cell, `J64RightG5 ⊆ J64RightG6`**. -/
-theorem offx_rightG6_of {F : S0xFac 9 s0x_S24 x} (hL : ¬ Gen.LexAny F) (h : J64RightG5 F) : J64RightG6 F :=
+private theorem offx_rightG6_of {F : S0xFac 9 s0x_S24 x} (hL : ¬ Gen.LexAny F) (h : J64RightG5 F) : J64RightG6 F :=
   ⟨offx_GL6_of hL h.1, offx_GL6_of (fun h' => hL (Sym.lexAny_sym F h')) h.2⟩
 
 end OFFX
@@ -339,7 +339,7 @@ def Q45ResWAll8 (F : S0xFac 9 s0x_S24 x) : Prop :=
     (Q45ResWR9 F ∧ K0S3TieRes F ∧ K0V61Res F ∧ K0E12GRes F)
 
 /-- [PROVED] On the hole, `Q45ResWAll7 ⊆ Q45ResWAll8`. -/
-theorem q45ResWAll8_of_all7 {F : S0xFac 9 s0x_S24 x} (h : Q45ResWAll7 F) (hF : HoleFull x F) :
+private theorem q45ResWAll8_of_all7 {F : S0xFac 9 s0x_S24 x} (h : Q45ResWAll7 F) (hF : HoleFull x F) :
     Q45ResWAll8 F := by
   obtain ⟨hw, hk, hR33, hR34, hR24, ⟨hR31, hG, hJ, hJs⟩, hK⟩ := h
   exact ⟨hw, hk, hR33, hR34, hR24, ⟨hR31, offx_rightG6_of hF.1.2.2.2.1 hG, hJ, hJs⟩, hK⟩

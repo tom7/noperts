@@ -78,7 +78,7 @@ def OffsA {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
 
 set_option maxHeartbeats 1000000 in
 /-- **`OFFS-1`**: the letters `OffsA` make `((x0-x5)+(x2-x6), x 0 - x 1, x 0 - x 2)` a lex cell (rim `2 3 4 6`). -/
-theorem offs_lexAny_A (F : S0xFac 9 s0x_S24 x) (h : OffsA F) : Gen.LexAny F := by
+private theorem offs_lexAny_A (F : S0xFac 9 s0x_S24 x) (h : OffsA F) : Gen.LexAny F := by
   obtain ⟨f0, f1, f2, f3, f4, f5, f6, f7, f8, r62, r23, r34, s34⟩ := h
   exact lexAny_of_view F ![.free, .pair 0 1, .pair 0 2] ![offsW1 x, 0, 0] offs_rimA offs_UA offs_DnA
     [(0, 0, .pos), (1, 0, .pos), (2, 0, .pos), (3, 0, .pos), (4, 0, .zero), (5, 0, .pos), (6, 0, .pos), (7, 0, .neg), (8, 0, .neg)] ⟨f0, f1, f2, f3, f4, f5, f6, f7, f8⟩ [] trivial [] trivial
@@ -110,7 +110,7 @@ def OffsB {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
 
 set_option maxHeartbeats 1000000 in
 /-- **`OFFS-2`**: the letters `OffsB` make `((x0-x2)+(x6-x4), x 0 - x 1, x 0 - x 2)` a lex cell (rim `2 5 3 6`). -/
-theorem offs_lexAny_B (F : S0xFac 9 s0x_S24 x) (h : OffsB F) : Gen.LexAny F := by
+private theorem offs_lexAny_B (F : S0xFac 9 s0x_S24 x) (h : OffsB F) : Gen.LexAny F := by
   obtain ⟨f0, f1, f2, f3, f4, f5, f6, f7, f8, r26, r63, r35, s35⟩ := h
   exact lexAny_of_view F ![.free, .pair 0 1, .pair 0 2] ![offsW2 x, 0, 0] offs_rimB offs_UB offs_DnB
     [(0, 0, .pos), (1, 0, .pos), (2, 0, .zero), (3, 0, .pos), (4, 0, .pos), (5, 0, .pos), (6, 0, .neg), (7, 0, .neg), (8, 0, .pos)] ⟨f0, f1, f2, f3, f4, f5, f6, f7, f8⟩ [] trivial [] trivial
@@ -141,7 +141,7 @@ def OffsC {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
 
 set_option maxHeartbeats 1000000 in
 /-- **`OFFS-3`**: the letters `OffsC` make `((x1-x3)+(x5-x6), x 0 - x 1, x 0 - x 2)` a lex cell (rim `2 3 4 6`). -/
-theorem offs_lexAny_C (F : S0xFac 9 s0x_S24 x) (h : OffsC F) : Gen.LexAny F := by
+private theorem offs_lexAny_C (F : S0xFac 9 s0x_S24 x) (h : OffsC F) : Gen.LexAny F := by
   obtain ⟨f0, f1, f2, f3, f4, f5, f6, f7, f8, r62, r23, r34⟩ := h
   exact lexAny_of_view F ![.free, .pair 0 1, .pair 0 2] ![offsW3 x, 0, 0] offs_rimC offs_UC offs_DnC
     [(0, 0, .pos), (1, 0, .pos), (2, 0, .pos), (3, 0, .pos), (4, 0, .pos), (5, 0, .pos), (6, 0, .pos), (7, 0, .neg), (8, 0, .neg)] ⟨f0, f1, f2, f3, f4, f5, f6, f7, f8⟩ [] trivial [] trivial
@@ -172,7 +172,7 @@ def OffsD {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
 
 set_option maxHeartbeats 1000000 in
 /-- **`OFFS-4`**: the letters `OffsD` make `((x1-x5)+(x2-x5), x 0 - x 1, x 0 - x 2)` a lex cell (rim `0 2 6 4`). -/
-theorem offs_lexAny_D (F : S0xFac 9 s0x_S24 x) (h : OffsD F) : Gen.LexAny F := by
+private theorem offs_lexAny_D (F : S0xFac 9 s0x_S24 x) (h : OffsD F) : Gen.LexAny F := by
   obtain ⟨f0, f1, f2, f3, f4, f5, f6, f7, f8, r40, r02, r26⟩ := h
   exact lexAny_of_view F ![.free, .pair 0 1, .pair 0 2] ![offsW4 x, 0, 0] offs_rimD offs_UD offs_DnD
     [(0, 0, .pos), (1, 0, .pos), (2, 0, .neg), (3, 0, .neg), (4, 0, .pos), (5, 0, .pos), (6, 0, .neg), (7, 0, .neg), (8, 0, .neg)] ⟨f0, f1, f2, f3, f4, f5, f6, f7, f8⟩ [] trivial [] trivial
@@ -203,7 +203,7 @@ def OffsE {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
 
 set_option maxHeartbeats 1000000 in
 /-- **`OFFS-5`**: the letters `OffsE` make `((x0-x2)+(x4-x3), x 0 - x 1, x 0 - x 2)` a lex cell (rim `2 5 3 6`). -/
-theorem offs_lexAny_E (F : S0xFac 9 s0x_S24 x) (h : OffsE F) : Gen.LexAny F := by
+private theorem offs_lexAny_E (F : S0xFac 9 s0x_S24 x) (h : OffsE F) : Gen.LexAny F := by
   obtain ⟨f0, f1, f2, f3, f4, f5, f6, f7, f8, r26, r63, r35⟩ := h
   exact lexAny_of_view F ![.free, .pair 0 1, .pair 0 2] ![offsW5 x, 0, 0] offs_rimE offs_UE offs_DnE
     [(0, 0, .pos), (1, 0, .pos), (2, 0, .pos), (3, 0, .pos), (4, 0, .pos), (5, 0, .pos), (6, 0, .neg), (7, 0, .neg), (8, 0, .pos)] ⟨f0, f1, f2, f3, f4, f5, f6, f7, f8⟩ [] trivial [] trivial
@@ -234,7 +234,7 @@ def OffsF {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
 
 set_option maxHeartbeats 1000000 in
 /-- **`OFFS-6`**: the letters `OffsF` make `((x1-x4)+(x6-x4), x 0 - x 1, x 0 - x 2)` a lex cell (rim `0 5 2 6`). -/
-theorem offs_lexAny_F (F : S0xFac 9 s0x_S24 x) (h : OffsF F) : Gen.LexAny F := by
+private theorem offs_lexAny_F (F : S0xFac 9 s0x_S24 x) (h : OffsF F) : Gen.LexAny F := by
   obtain ⟨f0, f1, f2, f3, f4, f5, f6, f7, f8, r50, r06, r62⟩ := h
   exact lexAny_of_view F ![.free, .pair 0 1, .pair 0 2] ![offsW6 x, 0, 0] offs_rimF offs_UF offs_DnF
     [(0, 0, .pos), (1, 0, .pos), (2, 0, .pos), (3, 0, .neg), (4, 0, .neg), (5, 0, .pos), (6, 0, .neg), (7, 0, .neg), (8, 0, .neg)] ⟨f0, f1, f2, f3, f4, f5, f6, f7, f8⟩ [] trivial [] trivial
@@ -252,7 +252,7 @@ def J64GL8 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   J64GL7 F ∧ OffsNone F
 
 /-- [PROVED] **Without a lex cell, `J64GL7 ⊆ J64GL8`** (`OFFS-A` .. `OFFS-D`). -/
-theorem offs_GL8_of {F : S0xFac 9 s0x_S24 x} (hL : ¬ Gen.LexAny F) (h : J64GL7 F) : J64GL8 F :=
+private theorem offs_GL8_of {F : S0xFac 9 s0x_S24 x} (hL : ¬ Gen.LexAny F) (h : J64GL7 F) : J64GL8 F :=
   ⟨h, ⟨fun hA => hL (offs_lexAny_A F hA), fun hB => hL (offs_lexAny_B F hB),
     fun hC => hL (offs_lexAny_C F hC), fun hD => hL (offs_lexAny_D F hD), fun hE => hL (offs_lexAny_E F hE),
     fun hF => hL (offs_lexAny_F F hF)⟩⟩
@@ -262,7 +262,7 @@ def J64RightG8 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   J64GL8 F ∧ J64GL8 (Sym.sym24 F)
 
 /-- [PROVED] **Without a lex cell, `J64RightG7 ⊆ J64RightG8`**. -/
-theorem offs_rightG8_of {F : S0xFac 9 s0x_S24 x} (hL : ¬ Gen.LexAny F) (h : J64RightG7 F) : J64RightG8 F :=
+private theorem offs_rightG8_of {F : S0xFac 9 s0x_S24 x} (hL : ¬ Gen.LexAny F) (h : J64RightG7 F) : J64RightG8 F :=
   ⟨offs_GL8_of hL h.1, offs_GL8_of (fun h' => hL (Sym.lexAny_sym F h')) h.2⟩
 
 end OFFS
@@ -277,7 +277,7 @@ def Q45ResWAll10 (F : S0xFac 9 s0x_S24 x) : Prop :=
     (Q45ResWR9 F ∧ K0S3TieRes F ∧ K0V61Res F ∧ K0E12GRes F)
 
 /-- [PROVED] On the hole, `Q45ResWAll9 ⊆ Q45ResWAll10`. -/
-theorem q45ResWAll10_of_all9 {F : S0xFac 9 s0x_S24 x} (h : Q45ResWAll9 F) (hF : HoleFull x F) :
+private theorem q45ResWAll10_of_all9 {F : S0xFac 9 s0x_S24 x} (h : Q45ResWAll9 F) (hF : HoleFull x F) :
     Q45ResWAll10 F := by
   obtain ⟨hw, hk, hR33, hR34, hR24, ⟨hR31, hG, hJ, hJs⟩, hK⟩ := h
   exact ⟨hw, hk, hR33, hR34, hR24, ⟨hR31, offs_rightG8_of hF.1.2.2.2.1 hG, hJ, hJs⟩, hK⟩

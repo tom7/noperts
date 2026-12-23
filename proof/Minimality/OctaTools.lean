@@ -178,7 +178,7 @@ theorem det3_sub_left_eq (e x t t' : ℝ³) :
 
 /-! ### Symmetries of `IsOctahedron` -/
 
-theorem IsFacetTriangle.perm₁₂ {V : Finset ℝ³} {P Q R : ℝ³} (h : IsFacetTriangle V P Q R) :
+private theorem IsFacetTriangle.perm₁₂ {V : Finset ℝ³} {P Q R : ℝ³} (h : IsFacetTriangle V P Q R) :
     IsFacetTriangle V Q P R := by
   obtain ⟨f, fP, fQ, fR, hf⟩ := h
   exact ⟨f, fQ, fP, fR, fun x hx h1 h2 h3 => hf x hx h2 h1 h3⟩
@@ -188,7 +188,7 @@ theorem IsFacetTriangle.perm₂₃ {V : Finset ℝ³} {P Q R : ℝ³} (h : IsFac
   obtain ⟨f, fP, fQ, fR, hf⟩ := h
   exact ⟨f, fP, fR, fQ, fun x hx h1 h2 h3 => hf x hx h1 h3 h2⟩
 
-theorem IsFacetTriangle.congr_set {V W : Finset ℝ³} {P Q R : ℝ³} (h : IsFacetTriangle V P Q R)
+private theorem IsFacetTriangle.congr_set {V W : Finset ℝ³} {P Q R : ℝ³} (h : IsFacetTriangle V P Q R)
     (hVW : V = W) : IsFacetTriangle W P Q R := hVW ▸ h
 
 theorem IsOctahedron.swap₁ {a a' b b' c c' : ℝ³} (h : IsOctahedron a a' b b' c c') :

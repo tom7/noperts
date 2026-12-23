@@ -38,7 +38,7 @@ open Minimality.H29.WindowScalar
 
 /-! ### Generic reductions -/
 
-lemma red_h4 {Y Yl w q : ℝ} (hYl : 0 < Yl) (hY : Yl ≤ Y) (hw : 0 ≤ w)
+private lemma red_h4 {Y Yl w q : ℝ} (hYl : 0 < Yl) (hY : Yl ≤ Y) (hw : 0 ≤ w)
     (h : Y * (1 - q) ≤ w) : 1 ≤ w / Yl + q := by
   by_cases hq : q ≤ 1
   · have h1 : Yl * (1 - q) ≤ w :=
@@ -49,7 +49,7 @@ lemma red_h4 {Y Yl w q : ℝ} (hYl : 0 < Yl) (hY : Yl ≤ Y) (hw : 0 ≤ w)
     have : 0 ≤ w / Yl := div_nonneg hw hYl.le
     linarith
 
-lemma red_h3 {Y Yl w K T S2 z l B V k : ℝ} (hYl : 0 < Yl) (hY : Yl ≤ Y) (hw : 0 ≤ w)
+private lemma red_h3 {Y Yl w K T S2 z l B V k : ℝ} (hYl : 0 < Yl) (hY : Yl ≤ Y) (hw : 0 ≤ w)
     (hY1 : Y < 1) (hT : T ≤ z / S2) (hS2 : 0 < S2) (hz : 0 < z) (hK : 0 ≤ K)
     (hB : 0 < B) (hl : l * B ≤ z * Y) (hl0 : 0 ≤ l)
     (hc : 45 / 100 * k ≤ Y) (hV : V = S2 - (1 - 45 / 100 * k) * z) (hVpos : 0 < V)
@@ -93,7 +93,7 @@ lemma red_h3 {Y Yl w K T S2 z l B V k : ℝ} (hYl : 0 < Yl) (hY : Yl ≤ Y) (hw 
       rw [lt_div_iff₀ hYl]; linarith
     linarith
 
-lemma Y45_aux {k θ z Y : ℝ} (hk0 : 0 < k) (hθ0 : 0 < θ) (hB : 837 / 1000 ≤ 1 - (1 - k) * z)
+private lemma Y45_aux {k θ z Y : ℝ} (hk0 : 0 < k) (hθ0 : 0 < θ) (hB : 837 / 1000 ≤ 1 - (1 - k) * z)
     (hYU : k * (1 - θ) ≤ Y) (hYB : k * (θ * (1 - (1 - k) * z)) ≤ Y) :
     45 / 100 * k ≤ Y := by
   set B := 1 - (1 - k) * z with hBdef
@@ -105,7 +105,7 @@ lemma Y45_aux {k θ z Y : ℝ} (hk0 : 0 < k) (hθ0 : 0 < θ) (hB : 837 / 1000 �
       nlinarith only [mul_nonneg (sub_nonneg.2 h) (show 0 ≤ B by linarith), hθ0, h, hc, hB]
     nlinarith only [hYB, hk0, h1]
 
-lemma n_bound484 {k z : ℝ} (h8 : Bounds8 k z) (hz0 : 1 / 10 ≤ z) (hz58 : z ≤ 58 / 100) :
+private lemma n_bound484 {k z : ℝ} (h8 : Bounds8 k z) (hz0 : 1 / 10 ≤ z) (hz58 : z ≤ 58 / 100) :
     1 - k < 484 / 1000 * z := by
   obtain ⟨b1, b2, b3, b4⟩ := h8
   have hz : 0 < z := by linarith
@@ -116,7 +116,7 @@ lemma n_bound484 {k z : ℝ} (h8 : Bounds8 k z) (hz0 : 1 / 10 ≤ z) (hz58 : z �
     · have := b3 (by linarith) (by linarith); unfold n at this; nlinarith only [hz58, this, hz0]
 
 /-- `red3a`: from (3) get the necessary inequality (16) (bound `σ` for `sig1`). -/
-lemma red3a {k θ z σ Yl : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ0 : 2 / 5 < θ) (hθ1 : θ < 13 / 20)
+private lemma red3a {k θ z σ Yl : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ0 : 2 / 5 < θ) (hθ1 : θ < 13 / 20)
     (hz0 : 1 / 10 ≤ z) (hz1 : z < 1) (hY1 : Y k θ z < 1)
     (hYl : 0 < Yl) (hYlY : Yl ≤ Y k θ z) (hY45 : 45 / 100 * k ≤ Y k θ z)
     (hYB : k * (θ * (1 - (1 - k) * z)) ≤ Y k θ z) (hB : 0 < 1 - (1 - k) * z)
@@ -154,7 +154,7 @@ lemma red3a {k θ z σ Yl : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ0 : 2 / 5 < θ)
 
 /-! ### Pure-real inequalities -/
 
-lemma sec3c_poly {θ z : ℝ} (h0 : 2 / 5 ≤ θ) (h1 : θ ≤ 13 / 20) (h2 : 4 / 5 ≤ z) (h3 : z ≤ 1) :
+private lemma sec3c_poly {θ z : ℝ} (h0 : 2 / 5 ≤ θ) (h1 : θ ≤ 13 / 20) (h2 : 4 / 5 ≤ z) (h3 : z ≤ 1) :
     θ * (1 - z) / (62 / 100 * (1 - θ))
       + (1 - θ + 2 * θ * z) ^ 2 / (4 * (θ * (1 + 62 / 100 * θ * z + z))) < 1 := by
   have hU : 0 < 1 - θ := by linarith
@@ -172,7 +172,7 @@ lemma sec3c_poly {θ z : ℝ} (h0 : 2 / 5 ≤ θ) (h1 : θ ≤ 13 / 20) (h2 : 4 
     mul_nonneg (mul_nonneg a b) (mul_nonneg c d), h1, h2, hU, a, b, c, d, h0]
 
 /-- 3c: `z ≥ .8`. -/
-lemma gl_high {k θ z : ℝ} (hk : 62 / 100 ≤ k) (hk1 : k < 1) (hθ0 : 2 / 5 ≤ θ)
+private lemma gl_high {k θ z : ℝ} (hk : 62 / 100 ≤ k) (hk1 : k < 1) (hθ0 : 2 / 5 ≤ θ)
     (hθ1 : θ ≤ 13 / 20) (hz0 : 4 / 5 ≤ z) (hz1 : z ≤ 1) : Gl k θ z < 1 := by
   have hk0 : 0 < k := by linarith
   have hU : 0 < 1 - θ := by linarith
@@ -195,7 +195,7 @@ lemma gl_high {k θ z : ℝ} (hk : 62 / 100 ≤ k) (hk1 : k < 1) (hθ0 : 2 / 5 �
   linarith [sec3c_poly hθ0 hθ1 hz0 hz1]
 
 /-- At `θ = .4`, `z ≤ .58`. -/
-lemma fl_end {k z σ : ℝ} (hk : 62 / 100 ≤ k) (hk1 : k < 1) (hz0 : 1 / 10 ≤ z) (hz1 : z ≤ 58 / 100)
+private lemma fl_end {k z σ : ℝ} (hk : 62 / 100 ≤ k) (hk1 : k < 1) (hz0 : 1 / 10 ≤ z) (hz1 : z ≤ 58 / 100)
     (hn : 1 - k < 484 / 1000 * z) (hσ0 : 0 ≤ σ) (hσ : σ ≤ 3364 / 10000) :
     Fl k (2 / 5) z σ < 1 := by
   have hk0 : 0 < k := by linarith
@@ -242,7 +242,7 @@ lemma fl_end {k z σ : ℝ} (hk : 62 / 100 ≤ k) (hk1 : k < 1) (hz0 : 1 / 10 �
   linarith
 
 /-- `q` decreases in `θ` for `θ ≥ θ₀ ≥ 1/2` (used to reduce `θ ≥ θ₀` to `θ₀`). -/
-lemma q_anti {θ₁ θ₂ z a b : ℝ} (hz0 : 1 / 2 ≤ z) (hz1 : z ≤ 1) (h1 : 0 < θ₁) (h12 : θ₁ ≤ θ₂)
+private lemma q_anti {θ₁ θ₂ z a b : ℝ} (hz0 : 1 / 2 ≤ z) (hz1 : z ≤ 1) (h1 : 0 < θ₁) (h12 : θ₁ ≤ θ₂)
     (hθ2 : θ₂ ≤ 13 / 20) (ha : 0 < a) (hb : 0 ≤ b) :
     (1 + (2 * z - 1) * θ₂) ^ 2 / (θ₂ * (a + b * θ₂))
       ≤ (1 + (2 * z - 1) * θ₁) ^ 2 / (θ₁ * (a + b * θ₁)) := by
@@ -270,7 +270,7 @@ def Np (n z : ℝ) : ℝ :=
   - 4 * (1 - z) * ((2 - n * z) * (1 + z) + (1 - n) * z)
   - (2 - n * z + 2 * z - 1) ^ 2 * (1 - n) * (1 - n * z)
 
-lemma X1 {n z : ℝ} (h0 : 0 ≤ n) (h1 : n ≤ 508 / 1000 * z) (hz0 : 64 / 100 ≤ z) (hz1 : z ≤ 8 / 10) :
+private lemma X1 {n z : ℝ} (h0 : 0 ≤ n) (h1 : n ≤ 508 / 1000 * z) (hz0 : 64 / 100 ≤ z) (hz1 : z ≤ 8 / 10) :
     0 < Np n z := by
   unfold Np
   have g := sub_nonneg.2 h1
@@ -281,7 +281,7 @@ lemma X1 {n z : ℝ} (h0 : 0 ≤ n) (h1 : n ≤ 508 / 1000 * z) (hz0 : 64 / 100 
     mul_nonneg (mul_nonneg h0 s) t, mul_nonneg (mul_nonneg g s) t, mul_nonneg (mul_nonneg h0 h0) s,
     mul_nonneg (mul_nonneg h0 h0) g, mul_nonneg (mul_nonneg g g) s, mul_nonneg (mul_nonneg g g) h0]
 
-lemma X2_58 {n z : ℝ} (h0 : 0 ≤ n) (h1 : n ≤ (18 / 25) * z + (-1711 / 12500)) (hz0 : (29 / 50) ≤ z)
+private lemma X2_58 {n z : ℝ} (h0 : 0 ≤ n) (h1 : n ≤ (18 / 25) * z + (-1711 / 12500)) (hz0 : (29 / 50) ≤ z)
     (hz1 : z ≤ (59 / 100)) : 0 < Np n z := by
   unfold Np
   have g := sub_nonneg.2 h1
@@ -292,7 +292,7 @@ lemma X2_58 {n z : ℝ} (h0 : 0 ≤ n) (h1 : n ≤ (18 / 25) * z + (-1711 / 1250
     mul_nonneg (mul_nonneg h0 s) t, mul_nonneg (mul_nonneg g s) t, mul_nonneg (mul_nonneg h0 h0) s,
     mul_nonneg (mul_nonneg h0 h0) g, mul_nonneg (mul_nonneg g g) s, mul_nonneg (mul_nonneg g g) h0]
 
-lemma X2_59 {n z : ℝ} (h0 : 0 ≤ n) (h1 : n ≤ (91 / 125) * z + (-177 / 1250)) (hz0 : (59 / 100) ≤ z)
+private lemma X2_59 {n z : ℝ} (h0 : 0 ≤ n) (h1 : n ≤ (91 / 125) * z + (-177 / 1250)) (hz0 : (59 / 100) ≤ z)
     (hz1 : z ≤ (3 / 5)) : 0 < Np n z := by
   unfold Np
   have g := sub_nonneg.2 h1
@@ -303,7 +303,7 @@ lemma X2_59 {n z : ℝ} (h0 : 0 ≤ n) (h1 : n ≤ (91 / 125) * z + (-177 / 1250
     mul_nonneg (mul_nonneg h0 s) t, mul_nonneg (mul_nonneg g s) t, mul_nonneg (mul_nonneg h0 h0) s,
     mul_nonneg (mul_nonneg h0 h0) g, mul_nonneg (mul_nonneg g g) s, mul_nonneg (mul_nonneg g g) h0]
 
-lemma X2_60 {n z : ℝ} (h0 : 0 ≤ n) (h1 : n ≤ (92 / 125) * z + (-183 / 1250)) (hz0 : (3 / 5) ≤ z)
+private lemma X2_60 {n z : ℝ} (h0 : 0 ≤ n) (h1 : n ≤ (92 / 125) * z + (-183 / 1250)) (hz0 : (3 / 5) ≤ z)
     (hz1 : z ≤ (61 / 100)) : 0 < Np n z := by
   unfold Np
   have g := sub_nonneg.2 h1
@@ -314,7 +314,7 @@ lemma X2_60 {n z : ℝ} (h0 : 0 ≤ n) (h1 : n ≤ (92 / 125) * z + (-183 / 1250
     mul_nonneg (mul_nonneg h0 s) t, mul_nonneg (mul_nonneg g s) t, mul_nonneg (mul_nonneg h0 h0) s,
     mul_nonneg (mul_nonneg h0 h0) g, mul_nonneg (mul_nonneg g g) s, mul_nonneg (mul_nonneg g g) h0]
 
-lemma X2_61 {n z : ℝ} (h0 : 0 ≤ n) (h1 : n ≤ (93 / 125) * z + (-1891 / 12500)) (hz0 : (61 / 100) ≤ z)
+private lemma X2_61 {n z : ℝ} (h0 : 0 ≤ n) (h1 : n ≤ (93 / 125) * z + (-1891 / 12500)) (hz0 : (61 / 100) ≤ z)
     (hz1 : z ≤ (31 / 50)) : 0 < Np n z := by
   unfold Np
   have g := sub_nonneg.2 h1
@@ -325,7 +325,7 @@ lemma X2_61 {n z : ℝ} (h0 : 0 ≤ n) (h1 : n ≤ (93 / 125) * z + (-1891 / 125
     mul_nonneg (mul_nonneg h0 s) t, mul_nonneg (mul_nonneg g s) t, mul_nonneg (mul_nonneg h0 h0) s,
     mul_nonneg (mul_nonneg h0 h0) g, mul_nonneg (mul_nonneg g g) s, mul_nonneg (mul_nonneg g g) h0]
 
-lemma X2_62 {n z : ℝ} (h0 : 0 ≤ n) (h1 : n ≤ (94 / 125) * z + (-1953 / 12500)) (hz0 : (31 / 50) ≤ z)
+private lemma X2_62 {n z : ℝ} (h0 : 0 ≤ n) (h1 : n ≤ (94 / 125) * z + (-1953 / 12500)) (hz0 : (31 / 50) ≤ z)
     (hz1 : z ≤ (63 / 100)) : 0 < Np n z := by
   unfold Np
   have g := sub_nonneg.2 h1
@@ -336,7 +336,7 @@ lemma X2_62 {n z : ℝ} (h0 : 0 ≤ n) (h1 : n ≤ (94 / 125) * z + (-1953 / 125
     mul_nonneg (mul_nonneg h0 s) t, mul_nonneg (mul_nonneg g s) t, mul_nonneg (mul_nonneg h0 h0) s,
     mul_nonneg (mul_nonneg h0 h0) g, mul_nonneg (mul_nonneg g g) s, mul_nonneg (mul_nonneg g g) h0]
 
-lemma X2_63 {n z : ℝ} (h0 : 0 ≤ n) (h1 : n ≤ (19 / 25) * z + (-504 / 3125)) (hz0 : (63 / 100) ≤ z)
+private lemma X2_63 {n z : ℝ} (h0 : 0 ≤ n) (h1 : n ≤ (19 / 25) * z + (-504 / 3125)) (hz0 : (63 / 100) ≤ z)
     (hz1 : z ≤ (16 / 25)) : 0 < Np n z := by
   unfold Np
   have g := sub_nonneg.2 h1
@@ -348,7 +348,7 @@ lemma X2_63 {n z : ℝ} (h0 : 0 ≤ n) (h1 : n ≤ (19 / 25) * z + (-504 / 3125)
     mul_nonneg (mul_nonneg h0 h0) g, mul_nonneg (mul_nonneg g g) s, mul_nonneg (mul_nonneg g g) h0]
 
 
-lemma np_pos {k z : ℝ} (hk1 : k < 1) (h8 : Bounds8 k z) (hz0 : 58 / 100 ≤ z)
+private lemma np_pos {k z : ℝ} (hk1 : k < 1) (h8 : Bounds8 k z) (hz0 : 58 / 100 ≤ z)
     (hz1 : z ≤ 4 / 5) : 0 < Np (1 - k) z := by
   have h0 : 0 ≤ 1 - k := by linarith
   obtain ⟨b1, b2, b3, b4⟩ := h8
@@ -376,7 +376,7 @@ lemma np_pos {k z : ℝ} (hk1 : k < 1) (h8 : Bounds8 k z) (hz0 : 58 / 100 ≤ z)
   have hza : (63 / 100) ≤ z := by linarith
   exact X2_63 h0 (by nlinarith only [mul_nonneg (sub_nonneg.2 hza) (sub_nonneg.2 h64'), h1, hza, h64']) hza h64'
 
-lemma q2_anti {k θ₁ θ₂ z : ℝ} (hk0 : 0 < k) (hz0 : 1 / 2 ≤ z) (hz1 : z ≤ 1) (h1 : 0 < θ₁)
+private lemma q2_anti {k θ₁ θ₂ z : ℝ} (hk0 : 0 < k) (hz0 : 1 / 2 ≤ z) (hz1 : z ≤ 1) (h1 : 0 < θ₁)
     (h12 : θ₁ ≤ θ₂) (hθ2 : θ₂ ≤ 13 / 20) :
     sig2 θ₂ z / (θ₂ * (S k θ₂ z + z)) ≤ sig2 θ₁ z / (θ₁ * (S k θ₁ z + z)) := by
   have hz : 0 < z := by linarith
@@ -393,7 +393,7 @@ lemma q2_anti {k θ₁ θ₂ z : ℝ} (hk0 : 0 < k) (hz0 : 1 / 2 ≤ z) (hz1 : z
   have := q_anti (a := 1 + z) (b := k * z) hz0 hz1 h1 h12 hθ2 (by linarith) (by positivity)
   linarith
 
-lemma gr_theta0 {k z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hz0 : 58 / 100 ≤ z) (hz1 : z ≤ 4 / 5)
+private lemma gr_theta0 {k z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hz0 : 58 / 100 ≤ z) (hz1 : z ≤ 4 / 5)
     (hN : 0 < Np (1 - k) z) : Gr k (1 / (2 - (1 - k) * z)) z < 1 := by
   have hz : 0 < z := by linarith
   have hC : 0 < 2 - (1 - k) * z := by nlinarith only [hk1, hz1, hk0, hz0]
@@ -413,7 +413,7 @@ lemma gr_theta0 {k z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hz0 : 58 / 100 ≤ z) (
   unfold Np at hN
   linarith only [hN]
 
-lemma gr_mid {k θ z : ℝ} (hk : 62 / 100 ≤ k) (hk1 : k < 1) (h8 : Bounds8 k z)
+private lemma gr_mid {k θ z : ℝ} (hk : 62 / 100 ≤ k) (hk1 : k < 1) (h8 : Bounds8 k z)
     (hθ1 : θ ≤ 13 / 20) (hθ : 1 ≤ θ * (2 - (1 - k) * z)) (hz0 : 58 / 100 ≤ z) (hz1 : z ≤ 4 / 5) :
     Gr k θ z < 1 := by
   have hk0 : 0 < k := by linarith
@@ -432,7 +432,7 @@ def Pp (k z θ : ℝ) : ℝ :=
   4 * k * θ * (1 - θ) * ((1 + z) + k * z * θ) - 4 * (1 - z) * θ ^ 2 * ((1 + z) + k * z * θ)
     - k * (1 - θ) * (1 + (2 * z - 1) * θ) ^ 2
 
-lemma gl_iff {k θ z : ℝ} (hk0 : 0 < k) (hθ0 : 0 < θ) (hθ1 : θ < 1) (hz : 0 < z) :
+private lemma gl_iff {k θ z : ℝ} (hk0 : 0 < k) (hθ0 : 0 < θ) (hθ1 : θ < 1) (hz : 0 < z) :
     Gl k θ z < 1 ↔ 0 < Pp k z θ := by
   have e : Gl k θ z = θ * (1 - z) / (k * (1 - θ))
       + (1 + (2 * z - 1) * θ) ^ 2 / (4 * (θ * ((1 + z) + k * z * θ))) := by
@@ -448,7 +448,7 @@ lemma gl_iff {k θ z : ℝ} (hk0 : 0 < k) (hθ0 : 0 < θ) (hθ1 : θ < 1) (hz : 
   unfold Pp
   constructor <;> intro h <;> linarith only [h]
 
-lemma Pp_chord {k z a b θ : ℝ} (hk0 : 1 / 2 ≤ k) (hk1 : k < 1) (hz0 : 1 / 2 ≤ z) (hz1 : z ≤ 1)
+private lemma Pp_chord {k z a b θ : ℝ} (hk0 : 1 / 2 ≤ k) (hk1 : k < 1) (hz0 : 1 / 2 ≤ z) (hz1 : z ≤ 1)
     (ha : 0 < a) (hab : a < b) (haθ : a ≤ θ) (hθb : θ ≤ b) :
     (b - θ) * Pp k z a + (θ - a) * Pp k z b ≤ (b - a) * Pp k z θ := by
   have hc3 : k * (-4 * z * (k + 1 - z) + (2 * z - 1) ^ 2) ≤ 0 := by
@@ -480,7 +480,7 @@ lemma Pp_chord {k z a b θ : ℝ} (hk0 : 1 / 2 ≤ k) (hk1 : k < 1) (hz0 : 1 / 2
   linarith
 
 /-- `θ = .4` endpoint of 3b. -/
-lemma gl_end {k z : ℝ} (hk : 62 / 100 ≤ k) (hz0 : 58 / 100 ≤ z) (hz1 : z ≤ 4 / 5)
+private lemma gl_end {k z : ℝ} (hk : 62 / 100 ≤ k) (hz0 : 58 / 100 ≤ z) (hz1 : z ≤ 4 / 5)
     (hn : 1 - k < 508 / 1000 * z) : Gl k (2 / 5) z < 1 := by
   have hk0 : 0 < k := by linarith
   have hz : 0 < z := by linarith
@@ -497,7 +497,7 @@ lemma gl_end {k z : ℝ} (hk : 62 / 100 ≤ k) (hz0 : 58 / 100 ≤ z) (hz1 : z �
   unfold Gl
   linarith
 
-lemma gl_mid {k θ z : ℝ} (hk : 62 / 100 ≤ k) (hk1 : k < 1) (h8 : Bounds8 k z)
+private lemma gl_mid {k θ z : ℝ} (hk : 62 / 100 ≤ k) (hk1 : k < 1) (h8 : Bounds8 k z)
     (hθ0 : 2 / 5 ≤ θ) (hθ : θ * (2 - (1 - k) * z) ≤ 1) (hz0 : 58 / 100 ≤ z) (hz1 : z ≤ 4 / 5) :
     Gl k θ z < 1 := by
   have hk0 : 0 < k := by linarith
@@ -553,7 +553,7 @@ def Hu (r z : ℝ) : Prop :=
     + ((1 - r * z) * (1 - r * z ^ 2)) * ((1 + z) * (1 / 2 + z) ^ 2 * (1 + 113 / 100 * z))
     < ((1 - r * z) * (1 - r * z ^ 2)) * (8 * (1 + 45 / 100 * z + 1 / 4 * z ^ 2))
 
-lemma hu_100_44 {z : ℝ} (hz0 : (1 / 10) ≤ z) (hz1 : z ≤ (11 / 100)) : Hu (11 / 25) z := by
+private lemma hu_100_44 {z : ℝ} (hz0 : (1 / 10) ≤ z) (hz1 : z ≤ (11 / 100)) : Hu (11 / 25) z := by
   unfold Hu
   have s := sub_nonneg.2 hz0
   have t := sub_nonneg.2 hz1
@@ -566,7 +566,7 @@ lemma hu_100_44 {z : ℝ} (hz0 : (1 / 10) ≤ z) (hz1 : z ≤ (11 / 100)) : Hu (
     mul_nonneg (pow_nonneg s 6) (pow_nonneg t 1),
     mul_nonneg (pow_nonneg s 7) (pow_nonneg t 0)]
 
-lemma hu_110_44 {z : ℝ} (hz0 : (11 / 100) ≤ z) (hz1 : z ≤ (3 / 25)) : Hu (11 / 25) z := by
+private lemma hu_110_44 {z : ℝ} (hz0 : (11 / 100) ≤ z) (hz1 : z ≤ (3 / 25)) : Hu (11 / 25) z := by
   unfold Hu
   have s := sub_nonneg.2 hz0
   have t := sub_nonneg.2 hz1
@@ -579,7 +579,7 @@ lemma hu_110_44 {z : ℝ} (hz0 : (11 / 100) ≤ z) (hz1 : z ≤ (3 / 25)) : Hu (
     mul_nonneg (pow_nonneg s 6) (pow_nonneg t 1),
     mul_nonneg (pow_nonneg s 7) (pow_nonneg t 0)]
 
-lemma hu_120_44 {z : ℝ} (hz0 : (3 / 25) ≤ z) (hz1 : z ≤ (13 / 100)) : Hu (11 / 25) z := by
+private lemma hu_120_44 {z : ℝ} (hz0 : (3 / 25) ≤ z) (hz1 : z ≤ (13 / 100)) : Hu (11 / 25) z := by
   unfold Hu
   have s := sub_nonneg.2 hz0
   have t := sub_nonneg.2 hz1
@@ -592,7 +592,7 @@ lemma hu_120_44 {z : ℝ} (hz0 : (3 / 25) ≤ z) (hz1 : z ≤ (13 / 100)) : Hu (
     mul_nonneg (pow_nonneg s 6) (pow_nonneg t 1),
     mul_nonneg (pow_nonneg s 7) (pow_nonneg t 0)]
 
-lemma hu_130_44 {z : ℝ} (hz0 : (13 / 100) ≤ z) (hz1 : z ≤ (7 / 50)) : Hu (11 / 25) z := by
+private lemma hu_130_44 {z : ℝ} (hz0 : (13 / 100) ≤ z) (hz1 : z ≤ (7 / 50)) : Hu (11 / 25) z := by
   unfold Hu
   have s := sub_nonneg.2 hz0
   have t := sub_nonneg.2 hz1
@@ -605,7 +605,7 @@ lemma hu_130_44 {z : ℝ} (hz0 : (13 / 100) ≤ z) (hz1 : z ≤ (7 / 50)) : Hu (
     mul_nonneg (pow_nonneg s 6) (pow_nonneg t 1),
     mul_nonneg (pow_nonneg s 7) (pow_nonneg t 0)]
 
-lemma hu_140_44 {z : ℝ} (hz0 : (7 / 50) ≤ z) (hz1 : z ≤ (3 / 20)) : Hu (11 / 25) z := by
+private lemma hu_140_44 {z : ℝ} (hz0 : (7 / 50) ≤ z) (hz1 : z ≤ (3 / 20)) : Hu (11 / 25) z := by
   unfold Hu
   have s := sub_nonneg.2 hz0
   have t := sub_nonneg.2 hz1
@@ -618,7 +618,7 @@ lemma hu_140_44 {z : ℝ} (hz0 : (7 / 50) ≤ z) (hz1 : z ≤ (3 / 20)) : Hu (11
     mul_nonneg (pow_nonneg s 6) (pow_nonneg t 1),
     mul_nonneg (pow_nonneg s 7) (pow_nonneg t 0)]
 
-lemma hu_150_44 {z : ℝ} (hz0 : (3 / 20) ≤ z) (hz1 : z ≤ (4 / 25)) : Hu (11 / 25) z := by
+private lemma hu_150_44 {z : ℝ} (hz0 : (3 / 20) ≤ z) (hz1 : z ≤ (4 / 25)) : Hu (11 / 25) z := by
   unfold Hu
   have s := sub_nonneg.2 hz0
   have t := sub_nonneg.2 hz1
@@ -631,7 +631,7 @@ lemma hu_150_44 {z : ℝ} (hz0 : (3 / 20) ≤ z) (hz1 : z ≤ (4 / 25)) : Hu (11
     mul_nonneg (pow_nonneg s 6) (pow_nonneg t 1),
     mul_nonneg (pow_nonneg s 7) (pow_nonneg t 0)]
 
-lemma hu_160_44 {z : ℝ} (hz0 : (4 / 25) ≤ z) (hz1 : z ≤ (17 / 100)) : Hu (11 / 25) z := by
+private lemma hu_160_44 {z : ℝ} (hz0 : (4 / 25) ≤ z) (hz1 : z ≤ (17 / 100)) : Hu (11 / 25) z := by
   unfold Hu
   have s := sub_nonneg.2 hz0
   have t := sub_nonneg.2 hz1
@@ -644,7 +644,7 @@ lemma hu_160_44 {z : ℝ} (hz0 : (4 / 25) ≤ z) (hz1 : z ≤ (17 / 100)) : Hu (
     mul_nonneg (pow_nonneg s 6) (pow_nonneg t 1),
     mul_nonneg (pow_nonneg s 7) (pow_nonneg t 0)]
 
-lemma hu_170_44 {z : ℝ} (hz0 : (17 / 100) ≤ z) (hz1 : z ≤ (9 / 50)) : Hu (11 / 25) z := by
+private lemma hu_170_44 {z : ℝ} (hz0 : (17 / 100) ≤ z) (hz1 : z ≤ (9 / 50)) : Hu (11 / 25) z := by
   unfold Hu
   have s := sub_nonneg.2 hz0
   have t := sub_nonneg.2 hz1
@@ -657,7 +657,7 @@ lemma hu_170_44 {z : ℝ} (hz0 : (17 / 100) ≤ z) (hz1 : z ≤ (9 / 50)) : Hu (
     mul_nonneg (pow_nonneg s 6) (pow_nonneg t 1),
     mul_nonneg (pow_nonneg s 7) (pow_nonneg t 0)]
 
-lemma hu_180_44 {z : ℝ} (hz0 : (9 / 50) ≤ z) (hz1 : z ≤ (19 / 100)) : Hu (11 / 25) z := by
+private lemma hu_180_44 {z : ℝ} (hz0 : (9 / 50) ≤ z) (hz1 : z ≤ (19 / 100)) : Hu (11 / 25) z := by
   unfold Hu
   have s := sub_nonneg.2 hz0
   have t := sub_nonneg.2 hz1
@@ -670,7 +670,7 @@ lemma hu_180_44 {z : ℝ} (hz0 : (9 / 50) ≤ z) (hz1 : z ≤ (19 / 100)) : Hu (
     mul_nonneg (pow_nonneg s 6) (pow_nonneg t 1),
     mul_nonneg (pow_nonneg s 7) (pow_nonneg t 0)]
 
-lemma hu_190_44 {z : ℝ} (hz0 : (19 / 100) ≤ z) (hz1 : z ≤ (1 / 5)) : Hu (11 / 25) z := by
+private lemma hu_190_44 {z : ℝ} (hz0 : (19 / 100) ≤ z) (hz1 : z ≤ (1 / 5)) : Hu (11 / 25) z := by
   unfold Hu
   have s := sub_nonneg.2 hz0
   have t := sub_nonneg.2 hz1
@@ -683,7 +683,7 @@ lemma hu_190_44 {z : ℝ} (hz0 : (19 / 100) ≤ z) (hz1 : z ≤ (1 / 5)) : Hu (1
     mul_nonneg (pow_nonneg s 6) (pow_nonneg t 1),
     mul_nonneg (pow_nonneg s 7) (pow_nonneg t 0)]
 
-lemma hu_200_46 {z : ℝ} (hz0 : (1 / 5) ≤ z) (hz1 : z ≤ (1 / 4)) : Hu (23 / 50) z := by
+private lemma hu_200_46 {z : ℝ} (hz0 : (1 / 5) ≤ z) (hz1 : z ≤ (1 / 4)) : Hu (23 / 50) z := by
   unfold Hu
   have s := sub_nonneg.2 hz0
   have t := sub_nonneg.2 hz1
@@ -696,7 +696,7 @@ lemma hu_200_46 {z : ℝ} (hz0 : (1 / 5) ≤ z) (hz1 : z ≤ (1 / 4)) : Hu (23 /
     mul_nonneg (pow_nonneg s 6) (pow_nonneg t 1),
     mul_nonneg (pow_nonneg s 7) (pow_nonneg t 0)]
 
-lemma hu_250_46 {z : ℝ} (hz0 : (1 / 4) ≤ z) (hz1 : z ≤ (3 / 10)) : Hu (23 / 50) z := by
+private lemma hu_250_46 {z : ℝ} (hz0 : (1 / 4) ≤ z) (hz1 : z ≤ (3 / 10)) : Hu (23 / 50) z := by
   unfold Hu
   have s := sub_nonneg.2 hz0
   have t := sub_nonneg.2 hz1
@@ -709,7 +709,7 @@ lemma hu_250_46 {z : ℝ} (hz0 : (1 / 4) ≤ z) (hz1 : z ≤ (3 / 10)) : Hu (23 
     mul_nonneg (pow_nonneg s 6) (pow_nonneg t 1),
     mul_nonneg (pow_nonneg s 7) (pow_nonneg t 0)]
 
-lemma hu_300_46 {z : ℝ} (hz0 : (3 / 10) ≤ z) (hz1 : z ≤ (7 / 20)) : Hu (23 / 50) z := by
+private lemma hu_300_46 {z : ℝ} (hz0 : (3 / 10) ≤ z) (hz1 : z ≤ (7 / 20)) : Hu (23 / 50) z := by
   unfold Hu
   have s := sub_nonneg.2 hz0
   have t := sub_nonneg.2 hz1
@@ -722,7 +722,7 @@ lemma hu_300_46 {z : ℝ} (hz0 : (3 / 10) ≤ z) (hz1 : z ≤ (7 / 20)) : Hu (23
     mul_nonneg (pow_nonneg s 6) (pow_nonneg t 1),
     mul_nonneg (pow_nonneg s 7) (pow_nonneg t 0)]
 
-lemma hu_350_46 {z : ℝ} (hz0 : (7 / 20) ≤ z) (hz1 : z ≤ (2 / 5)) : Hu (23 / 50) z := by
+private lemma hu_350_46 {z : ℝ} (hz0 : (7 / 20) ≤ z) (hz1 : z ≤ (2 / 5)) : Hu (23 / 50) z := by
   unfold Hu
   have s := sub_nonneg.2 hz0
   have t := sub_nonneg.2 hz1
@@ -735,7 +735,7 @@ lemma hu_350_46 {z : ℝ} (hz0 : (7 / 20) ≤ z) (hz1 : z ≤ (2 / 5)) : Hu (23 
     mul_nonneg (pow_nonneg s 6) (pow_nonneg t 1),
     mul_nonneg (pow_nonneg s 7) (pow_nonneg t 0)]
 
-lemma hu_400_46 {z : ℝ} (hz0 : (2 / 5) ≤ z) (hz1 : z ≤ (9 / 20)) : Hu (23 / 50) z := by
+private lemma hu_400_46 {z : ℝ} (hz0 : (2 / 5) ≤ z) (hz1 : z ≤ (9 / 20)) : Hu (23 / 50) z := by
   unfold Hu
   have s := sub_nonneg.2 hz0
   have t := sub_nonneg.2 hz1
@@ -748,7 +748,7 @@ lemma hu_400_46 {z : ℝ} (hz0 : (2 / 5) ≤ z) (hz1 : z ≤ (9 / 20)) : Hu (23 
     mul_nonneg (pow_nonneg s 6) (pow_nonneg t 1),
     mul_nonneg (pow_nonneg s 7) (pow_nonneg t 0)]
 
-lemma hu_450_46 {z : ℝ} (hz0 : (9 / 20) ≤ z) (hz1 : z ≤ (1 / 2)) : Hu (23 / 50) z := by
+private lemma hu_450_46 {z : ℝ} (hz0 : (9 / 20) ≤ z) (hz1 : z ≤ (1 / 2)) : Hu (23 / 50) z := by
   unfold Hu
   have s := sub_nonneg.2 hz0
   have t := sub_nonneg.2 hz1
@@ -762,7 +762,7 @@ lemma hu_450_46 {z : ℝ} (hz0 : (9 / 20) ≤ z) (hz1 : z ≤ (1 / 2)) : Hu (23 
     mul_nonneg (pow_nonneg s 7) (pow_nonneg t 0)]
 
 
-lemma hu44 {z : ℝ} (hz0 : (1 / 10) ≤ z) (hz1 : z ≤ (1 / 5)) : Hu (44 / 100) z := by
+private lemma hu44 {z : ℝ} (hz0 : (1 / 10) ≤ z) (hz1 : z ≤ (1 / 5)) : Hu (44 / 100) z := by
   by_cases c0 : z ≤ (11 / 100)
   · have h := hu_100_44 (by linarith) c0
     rwa [show (44:ℝ) / 100 = 11 / 25 by norm_num]
@@ -793,7 +793,7 @@ lemma hu44 {z : ℝ} (hz0 : (1 / 10) ≤ z) (hz1 : z ≤ (1 / 5)) : Hu (44 / 100
   have h := hu_190_44 (by linarith) hz1
   rwa [show (44:ℝ) / 100 = 11 / 25 by norm_num]
 
-lemma hu46 {z : ℝ} (hz0 : (1 / 5) ≤ z) (hz1 : z ≤ (1 / 2)) : Hu (46 / 100) z := by
+private lemma hu46 {z : ℝ} (hz0 : (1 / 5) ≤ z) (hz1 : z ≤ (1 / 2)) : Hu (46 / 100) z := by
   by_cases c0 : z ≤ (1 / 4)
   · have h := hu_200_46 (by linarith) c0
     rwa [show (46:ℝ) / 100 = 23 / 50 by norm_num]
@@ -814,7 +814,7 @@ lemma hu46 {z : ℝ} (hz0 : (1 / 5) ≤ z) (hz1 : z ≤ (1 / 2)) : Hu (46 / 100)
 
 
 set_option maxHeartbeats 1000000 in
-lemma fr_core {k θ z r : ℝ} (hk : 62 / 100 ≤ k) (hk1 : k < 1) (hn : 1 - k ≤ r * z) (hr0 : 0 ≤ r)
+private lemma fr_core {k θ z r : ℝ} (hk : 62 / 100 ≤ k) (hk1 : k < 1) (hn : 1 - k ≤ r * z) (hr0 : 0 ≤ r)
     (hr1 : r ≤ 46 / 100) (hθ5 : 1 / 2 ≤ θ) (hθ1 : θ ≤ 13 / 20) (hz0 : 1 / 10 ≤ z)
     (hz1 : z ≤ 1 / 2) (hu : Hu r z) :
     Fr k θ z ((1 - θ + 2 * θ * z) ^ 2 / 4) < 1 := by
@@ -880,7 +880,7 @@ lemma fr_core {k θ z r : ℝ} (hk : 62 / 100 ≤ k) (hk1 : k < 1) (hn : 1 - k �
     unfold Hu at hu; nlinarith only [hu]
   linarith
 
-lemma fr_low5 {k θ z : ℝ} (hk : 62 / 100 ≤ k) (hk1 : k < 1) (h8 : Bounds8 k z)
+private lemma fr_low5 {k θ z : ℝ} (hk : 62 / 100 ≤ k) (hk1 : k < 1) (h8 : Bounds8 k z)
     (hθ5 : 1 / 2 ≤ θ) (hθ1 : θ ≤ 13 / 20) (hz0 : 1 / 10 ≤ z) (hz1 : z ≤ 1 / 2) :
     Fr k θ z ((1 - θ + 2 * θ * z) ^ 2 / 4) < 1 := by
   obtain ⟨b1, b2, b3, b4⟩ := h8
@@ -891,7 +891,7 @@ lemma fr_low5 {k θ z : ℝ} (hk : 62 / 100 ≤ k) (hk1 : k < 1) (h8 : Bounds8 k
     have := b2 h.le hz1; unfold n at this
     exact fr_core hk hk1 this.le (by norm_num) (by norm_num) hθ5 hθ1 hz0 hz1 (hu46 h.le hz1)
 
-lemma fr_low {k θ z : ℝ} (hk : 62 / 100 ≤ k) (hk1 : k < 1) (h8 : Bounds8 k z)
+private lemma fr_low {k θ z : ℝ} (hk : 62 / 100 ≤ k) (hk1 : k < 1) (h8 : Bounds8 k z)
     (hθ1 : θ ≤ 13 / 20) (hθ : 1 ≤ θ * (2 - (1 - k) * z)) (hz0 : 1 / 10 ≤ z) (hz1 : z ≤ 1 / 2) :
     Fr k θ z ((1 - θ + 2 * θ * z) ^ 2 / 4) < 1 := by
   have hz : 0 < z := by linarith
@@ -912,12 +912,12 @@ noncomputable def Qf (k z B θ : ℝ) : ℝ :=
     - θ * (1 - z) * (B * ((1 + k * θ * z) ^ 2 - (1 - 45 / 100 * k) * z))
     - k * (1 - θ) * (k * (1 - θ + θ * z) * ((1 - θ + 2 * θ * z) ^ 2 / 4) * (B + z))
 
-lemma V_pos {k θ z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ0 : 0 ≤ θ) (hz : 0 < z) (hz1 : z < 1) :
+private lemma V_pos {k θ z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ0 : 0 ≤ θ) (hz : 0 < z) (hz1 : z < 1) :
     0 < (1 + k * θ * z) ^ 2 - (1 - 45 / 100 * k) * z := by
   have hx : 0 ≤ k * θ * z := by positivity
   nlinarith only [mul_nonneg hx hx, mul_pos hk0 hz, hz1, hx, hk0, hz]
 
-lemma fl_iff {k θ z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ0 : 0 ≤ θ) (hθ1 : θ < 1) (hz : 0 < z)
+private lemma fl_iff {k θ z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ0 : 0 ≤ θ) (hθ1 : θ < 1) (hz : 0 < z)
     (hz1 : z < 1) (hB : 0 < 1 - (1 - k) * z) :
     Fl k θ z ((1 - θ + 2 * θ * z) ^ 2 / 4) < 1 ↔ 0 < Qf k z (1 - (1 - k) * z) θ := by
   have hV := V_pos hk0 hk1 hθ0 hz hz1
@@ -939,7 +939,7 @@ lemma fl_iff {k θ z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ0 : 0 ≤ θ) (hθ1 
   constructor <;> intro h <;> nlinarith only [h]
 
 set_option maxHeartbeats 1000000 in
-lemma Qf_chord {k z B a b θ : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hz0 : 1 / 10 ≤ z) (hz1 : z ≤ 1 / 2)
+private lemma Qf_chord {k z B a b θ : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hz0 : 1 / 10 ≤ z) (hz1 : z ≤ 1 / 2)
     (hBp : 0 < B) (ha : 0 < a) (hab : a ≤ b) (haθ : a ≤ θ) (hθb : θ ≤ b)
     (hs : θ + a + b ≤ 3 / 2) :
     (b - θ) * Qf k z B a + (θ - a) * Qf k z B b ≤ (b - a) * Qf k z B θ := by
@@ -1012,7 +1012,7 @@ lemma Qf_chord {k z B a b θ : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hz0 : 1 / 10 �
     mul_nonneg (mul_nonneg (mul_nonneg (by linarith) (by linarith)) (by linarith)) (by linarith)
   linarith
 
-lemma fl_low {k θ z : ℝ} (hk : 62 / 100 ≤ k) (hk1 : k < 1) (h8 : Bounds8 k z)
+private lemma fl_low {k θ z : ℝ} (hk : 62 / 100 ≤ k) (hk1 : k < 1) (h8 : Bounds8 k z)
     (hθ0 : 2 / 5 ≤ θ) (hθ : θ * (2 - (1 - k) * z) ≤ 1) (hz0 : 1 / 10 ≤ z) (hz1 : z ≤ 1 / 2) :
     Fl k θ z ((1 - θ + 2 * θ * z) ^ 2 / 4) < 1 := by
   have hk0 : 0 < k := by linarith
@@ -1080,7 +1080,7 @@ def N3b (t a c d : ℝ) (i j : ℕ) : ℝ := t ^ i * a ^ (5 - i) * c ^ j * d ^ (
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
-lemma N3_pos_box {t z : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) (hz0 : 1 / 2 ≤ z) (hz1 : z ≤ 29 / 50) :
+private lemma N3_pos_box {t z : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) (hz0 : 1 / 2 ≤ z) (hz1 : z ≤ 29 / 50) :
     0 < N3 (121 / 250 * z * t) z := by
   obtain ⟨a, ha⟩ : ∃ a : ℝ, a = 1 - t := ⟨_, rfl⟩
   obtain ⟨c, hc⟩ : ∃ c : ℝ, c = z - 1 / 2 := ⟨_, rfl⟩
@@ -1161,7 +1161,7 @@ lemma N3_pos_box {t z : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) (hz0 : 1 / 2 ≤ z)
   simp only [N3b, Nat.reduceSub]
   positivity
 
-lemma N3_pos {n z : ℝ} (h0 : 0 ≤ n) (h1 : n ≤ 121 / 250 * z) (hz0 : 1 / 2 ≤ z)
+private lemma N3_pos {n z : ℝ} (h0 : 0 ≤ n) (h1 : n ≤ 121 / 250 * z) (hz0 : 1 / 2 ≤ z)
     (hz1 : z ≤ 29 / 50) : 0 < N3 n z := by
   have hz : 0 < z := by linarith
   have hd : 0 < 121 / 250 * z := by positivity
@@ -1171,7 +1171,7 @@ lemma N3_pos {n z : ℝ} (h0 : 0 ≤ n) (h1 : n ≤ 121 / 250 * z) (hz0 : 1 / 2 
   have e : 121 / 250 * z * (n / (121 / 250 * z)) = n := by field_simp
   rwa [e] at this
 
-lemma fr_theta0_aux {k z B C M : ℝ} (hk0 : 0 < k) (hz : 0 < z) (hBp : 0 < B) (hCB : C = 1 + B)
+private lemma fr_theta0_aux {k z B C M : ℝ} (hk0 : 0 < k) (hz : 0 < z) (hBp : 0 < B) (hCB : C = 1 + B)
     (hCp : 0 < C) (hMdef : M = (C + k * z) ^ 2 - (1 - 45 / 100 * k) * z * C ^ 2) (hMp : 0 < M)
     (hN : 0 < k * B * M - (1 - z) * M - k ^ 2 * z ^ 2 * (B + z) ^ 2 * C) :
     (1 - z) / (k * B) + k * (1 - 1 / C + 1 / C * z) * z ^ 2 * (1 + z / B)
@@ -1187,7 +1187,7 @@ lemma fr_theta0_aux {k z B C M : ℝ} (hk0 : 0 < k) (hz : 0 < z) (hBp : 0 < B) (
     div_lt_one (by positivity)]
   nlinarith only [hN, hBp]
 
-lemma fr_theta0_mid {k z : ℝ} (hk : 62 / 100 ≤ k) (hk1 : k < 1) (hz0 : 1 / 2 ≤ z)
+private lemma fr_theta0_mid {k z : ℝ} (hk : 62 / 100 ≤ k) (hk1 : k < 1) (hz0 : 1 / 2 ≤ z)
     (hz1 : z ≤ 58 / 100) (hn : 1 - k ≤ 121 / 250 * z) :
     Fr k (1 / (2 - (1 - k) * z)) z (z ^ 2) < 1 := by
   have hk0 : 0 < k := by linarith
@@ -1215,7 +1215,7 @@ lemma fr_theta0_mid {k z : ℝ} (hk : 62 / 100 ≤ k) (hk1 : k < 1) (hz0 : 1 / 2
   rw [← hB, ← hC]
   exact this
 
-lemma fr_mid {k θ z : ℝ} (hk : 62 / 100 ≤ k) (hk1 : k < 1) (h8 : Bounds8 k z)
+private lemma fr_mid {k θ z : ℝ} (hk : 62 / 100 ≤ k) (hk1 : k < 1) (h8 : Bounds8 k z)
     (hθ1 : θ ≤ 13 / 20) (hθ : 1 ≤ θ * (2 - (1 - k) * z)) (hz0 : 1 / 2 < z) (hz1 : z ≤ 58 / 100) :
     Fr k θ z (z ^ 2) < 1 := by
   have hk0 : 0 < k := by linarith
@@ -1258,7 +1258,7 @@ noncomputable def Qg (k z B θ : ℝ) : ℝ :=
     - θ * (1 - z) * (B * ((1 + k * θ * z) ^ 2 - (1 - 45 / 100 * k) * z))
     - k * (1 - θ) * (k * (1 - θ + θ * z) * (z ^ 2) * (B + z))
 
-lemma fl_iff2 {k θ z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ0 : 0 ≤ θ) (hθ1 : θ < 1) (hz : 0 < z)
+private lemma fl_iff2 {k θ z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ0 : 0 ≤ θ) (hθ1 : θ < 1) (hz : 0 < z)
     (hz1 : z < 1) (hB : 0 < 1 - (1 - k) * z) :
     Fl k θ z (z ^ 2) < 1 ↔ 0 < Qg k z (1 - (1 - k) * z) θ := by
   have hV := V_pos hk0 hk1 hθ0 hz hz1
@@ -1278,7 +1278,7 @@ lemma fl_iff2 {k θ z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ0 : 0 ≤ θ) (hθ1
   rw [e2, div_add_div _ _ hD1.ne' hD2.ne', div_lt_one (mul_pos hD1 hD2)]
   constructor <;> intro h <;> nlinarith only [h]
 
-lemma Qg_chord {k z B a b θ : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hz0 : 1 / 2 ≤ z) (hz1 : z ≤ 58 / 100)
+private lemma Qg_chord {k z B a b θ : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hz0 : 1 / 2 ≤ z) (hz1 : z ≤ 58 / 100)
     (hBp : 0 < B) (ha : 0 < a) (hab : a ≤ b) (haθ : a ≤ θ) (hθb : θ ≤ b) :
     (b - θ) * Qg k z B a + (θ - a) * Qg k z B b ≤ (b - a) * Qg k z B θ := by
   have hz : 0 < z := by linarith
@@ -1315,7 +1315,7 @@ lemma Qg_chord {k z B a b θ : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hz0 : 1 / 2 ≤
     mul_nonneg (mul_nonneg (mul_nonneg (by linarith) (by linarith)) (by linarith)) (by linarith)
   linarith
 
-lemma fl_mid {k θ z : ℝ} (hk : 62 / 100 ≤ k) (hk1 : k < 1) (h8 : Bounds8 k z)
+private lemma fl_mid {k θ z : ℝ} (hk : 62 / 100 ≤ k) (hk1 : k < 1) (h8 : Bounds8 k z)
     (hθ0 : 2 / 5 ≤ θ) (hθ : θ * (2 - (1 - k) * z) ≤ 1) (hz0 : 1 / 2 < z) (hz1 : z ≤ 58 / 100) :
     Fl k θ z (z ^ 2) < 1 := by
   have hk0 : 0 < k := by linarith

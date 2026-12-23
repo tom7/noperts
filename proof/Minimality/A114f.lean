@@ -23,7 +23,7 @@ open Minimality.WallEdges (chi dlt lam F4 F5 L4 L5 K4 mm hh)
 
 variable {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
 
-theorem n1W_114f (F : S0xFac 9 s0x_S24 x) :
+private theorem n1W_114f (F : S0xFac 9 s0x_S24 x) :
     ⟪F.N 1, WallEdges.Wv x⟫ = -(mm x) * ⟪F.N 1, x 6 - x 2⟫ := by
   rw [WallEdges.Wv_rep F]
   simp only [inner_add_right, real_inner_smul_right]
@@ -35,11 +35,11 @@ theorem n1W_114f (F : S0xFac 9 s0x_S24 x) :
     rw [F.inner_sub 1 2 1, F.inner_sub 1 6 2, F.zero 1 6 (by decide), F.zero 1 1 (by decide)]; ring
   rw [h0, h6, h2]; ring
 
-theorem n6W_114f (F : S0xFac 9 s0x_S24 x) :
+private theorem n6W_114f (F : S0xFac 9 s0x_S24 x) :
     ⟪F.N 6, WallEdges.Wv x⟫ = -(lam x) * ⟪F.N 6, x 6 - x 2⟫ := by
   rw [WallEdges.nW_eq, WallEdges.nU6]; ring
 
-theorem n4W_114f (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hR : LC126Red.HoleRows x) (hC : CbarIn x) :
+private theorem n4W_114f (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hR : LC126Red.HoleRows x) (hC : CbarIn x) :
     ⟪F.N 4, WallEdges.Wv x⟫ = -(enKa x) * ⟪F.N 4, x 6 - x 2⟫ := by
   have hF4 := WallEdges.F4_pos F hO hR hC
   have e := congrArg (fun v => ⟪F.N 4, v⟫) (WallEdges.id4 F hO hR)
@@ -53,14 +53,14 @@ theorem n4W_114f (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hR : LC126Red.HoleRows x
   field_simp
   linarith
 
-theorem n3W_114f (F : S0xFac 9 s0x_S24 x) :
+private theorem n3W_114f (F : S0xFac 9 s0x_S24 x) :
     ⟪F.N 3, WallEdges.Wv x⟫ = ⟪F.N 3, x 0 - x 2⟫ - lam x * ⟪F.N 3, x 6 - x 2⟫ := by
   rw [WallEdges.nW_eq]
   have : ⟪F.N 3, x 3 - x 2⟫ = ⟪F.N 3, x 0 - x 2⟫ := by
     rw [F.inner_sub 3 3 2, F.inner_sub 3 0 2, F.zero 3 3 (by decide), F.zero 3 0 (by decide)]
   rw [this]
 
-theorem z0W_114f (c : Ctx2b101b x F s t) :
+private theorem z0W_114f (c : Ctx2b101b x F s t) :
     (pp x + mm x + hh x) * ⟪x 0 - x 1, WallEdges.Wv x⟫ = ⟪WallEdges.Wv x, WallEdges.Wv x⟫ := by
   have hd := dlt_zero_2_101b c
   have t02 : ⟪x 0 - x 2, WallEdges.Wv x⟫ = 0 := by unfold dlt at hd; linarith
@@ -78,7 +78,7 @@ theorem z0W_114f (c : Ctx2b101b x F s t) :
   rw [a0, a6]
   unfold pp; ring
 
-theorem closerEy_114f (H : WallEdges.WallH x F) (y : ℝ) (hy : 0 ≤ y)
+private theorem closerEy_114f (H : WallEdges.WallH x F) (y : ℝ) (hy : 0 ≤ y)
     (h3 : ⟪F.N 3, x 6 - x 2⟫ + y * ⟪F.N 3, WallEdges.Wv x⟫ = 0)
     (hm : y * mm x < 1) (hk : y * enKa x < 1) (hl : y * lam x < 1)
     (z50 : ⟪x 5 - x 0, y • WallEdges.Wv x + (x 6 - x 2)⟫ < 0)

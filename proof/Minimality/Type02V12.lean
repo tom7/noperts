@@ -23,22 +23,22 @@ def vA : ZMod 5 → Fin 7 := ![0, 2, 6, 4, 1]
 def vB : ZMod 5 → Fin 7 := ![2, 6, 4, 3, 0]
 def vC : ZMod 6 → Fin 7 := ![2, 5, 6, 4, 1, 0]
 
-theorem vA_0 : vA 0 = 0 := rfl
-theorem vA_1 : vA 1 = 2 := rfl
-theorem vA_2 : vA 2 = 6 := rfl
-theorem vA_3 : vA 3 = 4 := rfl
-theorem vA_4 : vA 4 = 1 := rfl
-theorem vB_0 : vB 0 = 2 := rfl
-theorem vB_1 : vB 1 = 6 := rfl
-theorem vB_2 : vB 2 = 4 := rfl
-theorem vB_3 : vB 3 = 3 := rfl
-theorem vB_4 : vB 4 = 0 := rfl
-theorem vC_0 : vC 0 = 2 := rfl
-theorem vC_1 : vC 1 = 5 := rfl
-theorem vC_2 : vC 2 = 6 := rfl
-theorem vC_3 : vC 3 = 4 := rfl
-theorem vC_4 : vC 4 = 1 := rfl
-theorem vC_5 : vC 5 = 0 := rfl
+private theorem vA_0 : vA 0 = 0 := rfl
+private theorem vA_1 : vA 1 = 2 := rfl
+private theorem vA_2 : vA 2 = 6 := rfl
+private theorem vA_3 : vA 3 = 4 := rfl
+private theorem vA_4 : vA 4 = 1 := rfl
+private theorem vB_0 : vB 0 = 2 := rfl
+private theorem vB_1 : vB 1 = 6 := rfl
+private theorem vB_2 : vB 2 = 4 := rfl
+private theorem vB_3 : vB 3 = 3 := rfl
+private theorem vB_4 : vB 4 = 0 := rfl
+private theorem vC_0 : vC 0 = 2 := rfl
+private theorem vC_1 : vC 1 = 5 := rfl
+private theorem vC_2 : vC 2 = 6 := rfl
+private theorem vC_3 : vC 3 = 4 := rfl
+private theorem vC_4 : vC 4 = 1 := rfl
+private theorem vC_5 : vC 5 = 0 := rfl
 
 section rows
 variable (tp tm k l vx vz : ℝ) (ha1 : 0 < tp) (ha3 : 0 < tm) (hk : 0 < k) (hl : 0 < l)
@@ -60,7 +60,7 @@ macro "v12hints" pb:term "," pd:term : tactic => `(tactic| (
 
 set_option maxHeartbeats 4000000 in
 include ha1 ha3 hk hl a1 a3 pa pc in
-theorem v12_cycA (pb : 0 < -(k * vx + vz)) (pd : 0 < l * (1 - tm) * vx + tm * vz) :
+private theorem v12_cycA (pb : 0 < -(k * vx + vz)) (pd : 0 < l * (1 - tm) * vx + tm * vz) :
     ∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 →
       ST (-1) ⟨-1, 1, 0⟩ ⟨vx, 0, vz⟩
         ((Pt tp tp tm tm k l (vA (i + 1))).sub (Pt tp tp tm tm k l (vA i)))
@@ -81,7 +81,7 @@ theorem v12_cycA (pb : 0 < -(k * vx + vz)) (pd : 0 < l * (1 - tm) * vx + tm * vz
 
 set_option maxHeartbeats 4000000 in
 include ha1 ha3 hk hl a1 a3 pa pc in
-theorem v12_restA (pb : 0 < -(k * vx + vz)) (pd : 0 < l * (1 - tm) * vx + tm * vz)
+private theorem v12_restA (pb : 0 < -(k * vx + vz)) (pd : 0 < l * (1 - tm) * vx + tm * vz)
     (j' : Fin 7) (hj : j' = 3 ∨ j' = 5) :
     ∀ i : ZMod 5,
       ST (-1) ⟨-1, 1, 0⟩ ⟨vx, 0, vz⟩
@@ -102,7 +102,7 @@ theorem v12_restA (pb : 0 < -(k * vx + vz)) (pd : 0 < l * (1 - tm) * vx + tm * v
 
 set_option maxHeartbeats 4000000 in
 include ha1 ha3 hk hl a1 a3 pa pc in
-theorem v12_cycB (pb : 0 < k * vx + vz) (pd : 0 < l * (1 - tm) * vx + tm * vz) :
+private theorem v12_cycB (pb : 0 < k * vx + vz) (pd : 0 < l * (1 - tm) * vx + tm * vz) :
     ∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 →
       ST (-1) ⟨-1, 1, 0⟩ ⟨vx, 0, vz⟩
         ((Pt tp tp tm tm k l (vB (i + 1))).sub (Pt tp tp tm tm k l (vB i)))
@@ -123,7 +123,7 @@ theorem v12_cycB (pb : 0 < k * vx + vz) (pd : 0 < l * (1 - tm) * vx + tm * vz) :
 
 set_option maxHeartbeats 4000000 in
 include ha1 ha3 hk hl a1 a3 pa pc in
-theorem v12_restB (pb : 0 < k * vx + vz) (pd : 0 < l * (1 - tm) * vx + tm * vz) 
+private theorem v12_restB (pb : 0 < k * vx + vz) (pd : 0 < l * (1 - tm) * vx + tm * vz) 
     (j' : Fin 7) (hj : j' = 1 ∨ j' = 5) :
     ∀ i : ZMod 5,
       ST (-1) ⟨-1, 1, 0⟩ ⟨vx, 0, vz⟩
@@ -144,7 +144,7 @@ theorem v12_restB (pb : 0 < k * vx + vz) (pd : 0 < l * (1 - tm) * vx + tm * vz)
 
 set_option maxHeartbeats 4000000 in
 include ha1 ha3 hk hl a1 a3 pa pc in
-theorem v12_cycC (pb : 0 < -(k * vx + vz)) (pd : 0 < -(l * (1 - tm) * vx) - tm * vz) :
+private theorem v12_cycC (pb : 0 < -(k * vx + vz)) (pd : 0 < -(l * (1 - tm) * vx) - tm * vz) :
     ∀ i j : ZMod 6, j ≠ i → j ≠ i + 1 →
       ST (-1) ⟨-1, 1, 0⟩ ⟨vx, 0, vz⟩
         ((Pt tp tp tm tm k l (vC (i + 1))).sub (Pt tp tp tm tm k l (vC i)))
@@ -165,7 +165,7 @@ theorem v12_cycC (pb : 0 < -(k * vx + vz)) (pd : 0 < -(l * (1 - tm) * vx) - tm *
 
 set_option maxHeartbeats 4000000 in
 include ha1 ha3 hk hl a1 a3 pa pc in
-theorem v12_restC (pb : 0 < -(k * vx + vz)) (pd : 0 < -(l * (1 - tm) * vx) - tm * vz) :
+private theorem v12_restC (pb : 0 < -(k * vx + vz)) (pd : 0 < -(l * (1 - tm) * vx) - tm * vz) :
     ∀ i : ZMod 6,
       ST (-1) ⟨-1, 1, 0⟩ ⟨vx, 0, vz⟩
         ((Pt tp tp tm tm k l (vC (i + 1))).sub (Pt tp tp tm tm k l (vC i)))
@@ -187,7 +187,7 @@ end rows
 def QtV {k : ℕ} (t : ZMod k) (z : ZMod k → ℝ) : Prop :=
   ∀ i, i ≠ t → z i < z (i - 1) ∨ z i < z (i + 1)
 
-theorem QtV_open {k : ℕ} [NeZero k] (t : ZMod k) : IsOpen {z : ZMod k → ℝ | QtV t z} := by
+private theorem QtV_open {k : ℕ} [NeZero k] (t : ZMod k) : IsOpen {z : ZMod k → ℝ | QtV t z} := by
   have hlt : ∀ i j : ZMod k, IsOpen {z : ZMod k → ℝ | z i < z j} := fun i j =>
     isOpen_lt (continuous_apply i) (continuous_apply j)
   have : {z : ZMod k → ℝ | QtV t z} = ⋂ i : ZMod k, {z | i ≠ t → z i < z (i - 1) ∨ z i < z (i + 1)} := by
@@ -199,7 +199,7 @@ theorem QtV_open {k : ℕ} [NeZero k] (t : ZMod k) : IsOpen {z : ZMod k → ℝ 
   · simp only [h, ne_eq, not_false_eq_true, forall_const]
     exact (hlt _ _).union (hlt _ _)
 
-theorem QtV_eventually {k : ℕ} [NeZero k] (t : ZMod k) {z w : ZMod k → ℝ}
+private theorem QtV_eventually {k : ℕ} [NeZero k] (t : ZMod k) {z w : ZMod k → ℝ}
     (h : ∀ i, i ≠ t → (z i < z (i - 1) ∨ (z i = z (i - 1) ∧ w i < w (i - 1))) ∨
       (z i < z (i + 1) ∨ (z i = z (i + 1) ∧ w i < w (i + 1)))) :
     ∀ᶠ s in 𝓝[>] (0 : ℝ), QtV t fun i => z i + s * w i := by
@@ -214,7 +214,7 @@ theorem QtV_eventually {k : ℕ} [NeZero k] (t : ZMod k) {z w : ZMod k → ℝ}
 variable (F : Frame02 x)
 
 /-- the rim bridge with the depth predicate `QtV` (top vertex at index `t`). -/
-theorem v12_rimT {k : ℕ} [NeZero k] (hk3 : 3 ≤ k) (c : ZMod k → Fin 7) (v : C3)
+private theorem v12_rimT {k : ℕ} [NeZero k] (hk3 : 3 ≤ k) (c : ZMod k → Fin 7) (v : C3)
     (hcyc : ∀ i j : ZMod k, j ≠ i → j ≠ i + 1 →
       ST (-1) ⟨-1, 1, 0⟩ v ((F.toFrame7.ptC (c (i + 1))).sub (F.toFrame7.ptC (c i)))
         ((F.toFrame7.ptC (c j)).sub (F.toFrame7.ptC (c i))))
@@ -245,12 +245,12 @@ theorem v12_rimT {k : ℕ} [NeZero k] (hk3 : 3 ≤ k) (c : ZMod k → Fin 7) (v 
     exact isCyclicUnimodal_of_top (by have := NeZero.pos k; omega) hz t hq
 
 
-theorem v12_hjA : ∀ j' : Fin 7, (∀ jj : ZMod 5, j' ≠ vA jj) → j' = 3 ∨ j' = 5 := by decide
-theorem v12_hjB : ∀ j' : Fin 7, (∀ jj : ZMod 5, j' ≠ vB jj) → j' = 1 ∨ j' = 5 := by decide
-theorem v12_hjC : ∀ j' : Fin 7, (∀ jj : ZMod 6, j' ≠ vC jj) → j' = 3 := by decide
+private theorem v12_hjA : ∀ j' : Fin 7, (∀ jj : ZMod 5, j' ≠ vA jj) → j' = 3 ∨ j' = 5 := by decide
+private theorem v12_hjB : ∀ j' : Fin 7, (∀ jj : ZMod 5, j' ≠ vB jj) → j' = 1 ∨ j' = 5 := by decide
+private theorem v12_hjC : ∀ j' : Fin 7, (∀ jj : ZMod 6, j' ≠ vC jj) → j' = 3 := by decide
 
 /-- Rim A: `a < 0, b < 0, c > 0, d < 0`. -/
-theorem v12_mA (hr : gA12 x = gA11 x) (hA : F.S.tp = F.S.sp) (hB : F.S.tm = F.S.sm) (k l : ℝ)
+private theorem v12_mA (hr : gA12 x = gA11 x) (hA : F.S.tp = F.S.sp) (hB : F.S.tm = F.S.sm) (k l : ℝ)
     (hk : 0 < k) (hl : 0 < l)
     (h1 : F.S.hp = k * (1 - F.S.tp)) (h2 : F.S.kp = k * (1 - F.S.sp))
     (h3 : F.S.hm = l * (1 - F.S.tm)) (h4 : F.S.km = l * (1 - F.S.sm)) (vx vz : ℝ)
@@ -281,7 +281,7 @@ theorem v12_mA (hr : gA12 x = gA11 x) (hA : F.S.tp = F.S.sp) (hB : F.S.tm = F.S.
 
 
 /-- Rim B: `a < 0, b > 0, c > 0, d < 0`, and `φ(0) < φ(3) ∨ φ(0) < φ(2)` (`φ(P) = A11 vx (x+y) + g vz z`). -/
-theorem v12_mB (hr : gA12 x = gA11 x) (hA : F.S.tp = F.S.sp) (hB : F.S.tm = F.S.sm) (k l : ℝ)
+private theorem v12_mB (hr : gA12 x = gA11 x) (hA : F.S.tp = F.S.sp) (hB : F.S.tm = F.S.sm) (k l : ℝ)
     (hk : 0 < k) (hl : 0 < l)
     (h1 : F.S.hp = k * (1 - F.S.tp)) (h2 : F.S.kp = k * (1 - F.S.sp))
     (h3 : F.S.hm = l * (1 - F.S.tm)) (h4 : F.S.km = l * (1 - F.S.sm)) (vx vz : ℝ)
@@ -323,7 +323,7 @@ theorem v12_mB (hr : gA12 x = gA11 x) (hA : F.S.tp = F.S.sp) (hB : F.S.tm = F.S.
       · right; right; exact ⟨trivial, by linarith⟩
 
 /-- Rim C: `a < 0, b < 0, c > 0, d > 0`, and `φ(2) < φ(0) ∨ φ(2) < φ(5)`. -/
-theorem v12_mC (hr : gA12 x = gA11 x) (hA : F.S.tp = F.S.sp) (hB : F.S.tm = F.S.sm) (k l : ℝ)
+private theorem v12_mC (hr : gA12 x = gA11 x) (hA : F.S.tp = F.S.sp) (hB : F.S.tm = F.S.sm) (k l : ℝ)
     (hk : 0 < k) (hl : 0 < l)
     (h1 : F.S.hp = k * (1 - F.S.tp)) (h2 : F.S.kp = k * (1 - F.S.sp))
     (h3 : F.S.hm = l * (1 - F.S.tm)) (h4 : F.S.km = l * (1 - F.S.sm)) (vx vz : ℝ)
@@ -376,7 +376,7 @@ def V12Good (tp tm k l α g : ℝ) : Prop :=
         0 < α * (vx * tm) + g * (vz * -(l * (1 - tm))))))
 
 /-- reduction to the gradient `u = (ux, uz)`: `s_i = Q'(m_i, u)`, `vx = g ux`, `vz = α uz`. -/
-theorem v12_good_of_u {tp tm k l α g : ℝ} (hα : 0 < α) (hg : 0 < g) (ux uz s1 s2 s3 s4 : ℝ)
+private theorem v12_good_of_u {tp tm k l α g : ℝ} (hα : 0 < α) (hg : 0 < g) (ux uz s1 s2 s3 s4 : ℝ)
     (e1 : s1 = g * (l * ux) - α * uz) (e2 : s2 = g * (k * ux) + α * uz)
     (e3 : s3 = α * (tp * uz) - g * (k * (1 - tp) * ux))
     (e4 : s4 = -(g * (l * (1 - tm) * ux)) - α * (tm * uz))
@@ -400,7 +400,7 @@ theorem v12_good_of_u {tp tm k l α g : ℝ} (hα : 0 < α) (hg : 0 < g) (ux uz 
 
 set_option maxHeartbeats 1000000 in
 /-- Leaf 1: `G34 < 0` (angle at `x2` acute): `u = Q44 m3 + μ m4`, cells A (`μ = -G34/2`) or B (`μ = -G34/4`). -/
-theorem v12_ex1 {tp tm k l α g : ℝ} (hp : 0 < tp) (a1 : 0 < 1 - tp) (hm : 0 < tm) (a3 : 0 < 1 - tm)
+private theorem v12_ex1 {tp tm k l α g : ℝ} (hp : 0 < tp) (a1 : 0 < 1 - tp) (hm : 0 < tm) (a3 : 0 < 1 - tm)
     (hk : 0 < k) (hl : 0 < l) (hα : 0 < α) (hg : 0 < g)
     (hG : g * (k * (1 - tp)) * (l * (1 - tm)) - α * tp * tm < 0) : V12Good tp tm k l α g := by
   obtain ⟨Q44, hQ44⟩ : ∃ Q : ℝ, Q = g * (l * (1 - tm)) ^ 2 + α * tm ^ 2 := ⟨_, rfl⟩
@@ -467,7 +467,7 @@ theorem v12_ex1 {tp tm k l α g : ℝ} (hp : 0 < tp) (a1 : 0 < 1 - tp) (hm : 0 <
 
 set_option maxHeartbeats 1000000 in
 /-- Leaf 2: `G23 < 0` (angle at `x0` obtuse... exterior angle at `x0` obtuse): `u = Q22 m3 + μ m2`, cells A or C. -/
-theorem v12_ex2 {tp tm k l α g : ℝ} (hp : 0 < tp) (a1 : 0 < 1 - tp) (hm : 0 < tm) (a3 : 0 < 1 - tm)
+private theorem v12_ex2 {tp tm k l α g : ℝ} (hp : 0 < tp) (a1 : 0 < 1 - tp) (hm : 0 < tm) (a3 : 0 < 1 - tm)
     (hk : 0 < k) (hl : 0 < l) (hα : 0 < α) (hg : 0 < g)
     (hG : α * tp - g * k * (k * (1 - tp)) < 0) : V12Good tp tm k l α g := by
   obtain ⟨Q22, hQ22⟩ : ∃ Q : ℝ, Q = g * k ^ 2 + α := ⟨_, rfl⟩
@@ -529,7 +529,7 @@ theorem v12_ex2 {tp tm k l α g : ℝ} (hp : 0 < tp) (a1 : 0 < 1 - tp) (hm : 0 <
 
 set_option maxHeartbeats 1000000 in
 /-- Leaf 5: `G12 < 0 < G23`, `0 ≤ G41`: `u = Q11 m2 + μ m1`, cell B. -/
-theorem v12_ex5 {tp tm k l α g : ℝ} (hp : 0 < tp) (a1 : 0 < 1 - tp) (hm : 0 < tm) (a3 : 0 < 1 - tm)
+private theorem v12_ex5 {tp tm k l α g : ℝ} (hp : 0 < tp) (a1 : 0 < 1 - tp) (hm : 0 < tm) (a3 : 0 < 1 - tm)
     (hk : 0 < k) (hl : 0 < l) (hα : 0 < α) (hg : 0 < g)
     (h12 : g * l * k - α < 0) (h23 : 0 < α * tp - g * k * (k * (1 - tp)))
     (h41 : 0 ≤ α * tm - g * l * (l * (1 - tm))) : V12Good tp tm k l α g := by
@@ -599,7 +599,7 @@ theorem v12_comp_perm (π : Equiv.Perm (Fin 7)) (h : IsRupert (Finset.univ.image
   rwa [isRupert_image_comp_perm] at h
 
 /-- combine the three masters -/
-theorem v12_of_good (hr : gA12 x = gA11 x) (hA : F.S.tp = F.S.sp) (hB : F.S.tm = F.S.sm) (k l : ℝ)
+private theorem v12_of_good (hr : gA12 x = gA11 x) (hA : F.S.tp = F.S.sp) (hB : F.S.tm = F.S.sm) (k l : ℝ)
     (hk : 0 < k) (hl : 0 < l)
     (h1 : F.S.hp = k * (1 - F.S.tp)) (h2 : F.S.kp = k * (1 - F.S.sp))
     (h3 : F.S.hm = l * (1 - F.S.tm)) (h4 : F.S.km = l * (1 - F.S.sm))
@@ -611,7 +611,7 @@ theorem v12_of_good (hr : gA12 x = gA11 x) (hA : F.S.tp = F.S.sp) (hB : F.S.tm =
   · exact F.v12_mC hr hA hB k l hk hl h1 h2 h3 h4 vx vz pa pb pc pd hR
 
 /-- the four inner products of `F1` in terms of `A11`, `g`, `k`, `l`, `tp`, `tm` -/
-theorem v12_inner {k l : ℝ} (h1 : F.S.hp = k * (1 - F.S.tp)) (h3 : F.S.hm = l * (1 - F.S.tm)) :
+private theorem v12_inner {k l : ℝ} (h1 : F.S.hp = k * (1 - F.S.tp)) (h3 : F.S.hm = l * (1 - F.S.tm)) :
     ⟪x 2 - x 0, x 3 - x 0⟫ = -(1 - F.S.tp) * (gA11 x * F.S.tp - F.toFrame7.gg * k * (k * (1 - F.S.tp))) ∧
     ⟪x 2 - x 5, x 3 - x 5⟫ = -(1 - F.S.tm) * (gA11 x * F.S.tm - F.toFrame7.gg * l * (l * (1 - F.S.tm))) ∧
     ⟪x 0 - x 2, x 5 - x 2⟫ =
@@ -657,7 +657,7 @@ theorem v12_inner {k l : ℝ} (h1 : F.S.hp = k * (1 - F.S.tp)) (h3 : F.S.hm = l 
       inner_smul_left, inner_smul_right, hue, heu, RCLike.conj_to_real]
     rw [h1, h3]; ring
 
-theorem v12_noall {tp tm k l α g : ℝ} (hp : 0 < tp) (hk : 0 < k) (hl : 0 < l)
+private theorem v12_noall {tp tm k l α g : ℝ} (hp : 0 < tp) (hk : 0 < k) (hl : 0 < l)
     (hg : 0 < g) (a3 : 0 < 1 - tm)
     (h12 : 0 ≤ g * l * k - α) (h23 : 0 ≤ α * tp - g * k * (k * (1 - tp)))
     (h34 : 0 ≤ g * (k * (1 - tp)) * (l * (1 - tm)) - α * tp * tm)
@@ -687,7 +687,7 @@ theorem v12_noall {tp tm k l α g : ℝ} (hp : 0 < tp) (hk : 0 < k) (hl : 0 < l)
   · nlinarith
 
 /-- Leaf 1 at frame level: acute angle at `x2`. -/
-theorem v12_fl1 (hr : gA12 x = gA11 x) (hA : F.S.tp = F.S.sp) (hB : F.S.tm = F.S.sm)
+private theorem v12_fl1 (hr : gA12 x = gA11 x) (hA : F.S.tp = F.S.sp) (hB : F.S.tm = F.S.sm)
     (h : 0 < ⟪x 0 - x 2, x 5 - x 2⟫) : IsRupert (Finset.univ.image x) := by
   obtain ⟨k, l, hk, hl, h1, h2, h3, h4⟩ := exists_kl F.S
   have hI := (F.v12_inner h1 h3).2.2.1
@@ -700,7 +700,7 @@ theorem v12_fl1 (hr : gA12 x = gA11 x) (hA : F.S.tp = F.S.sp) (hB : F.S.tm = F.S
   rw [hI] at h; linarith
 
 /-- Leaf 2 at frame level: obtuse exterior... `⟪x2 - x0, x3 - x0⟫ > 0`. -/
-theorem v12_fl2 (hr : gA12 x = gA11 x) (hA : F.S.tp = F.S.sp) (hB : F.S.tm = F.S.sm)
+private theorem v12_fl2 (hr : gA12 x = gA11 x) (hA : F.S.tp = F.S.sp) (hB : F.S.tm = F.S.sm)
     (h : 0 < ⟪x 2 - x 0, x 3 - x 0⟫) : IsRupert (Finset.univ.image x) := by
   obtain ⟨k, l, hk, hl, h1, h2, h3, h4⟩ := exists_kl F.S
   have hI := (F.v12_inner h1 h3).1
@@ -716,7 +716,7 @@ theorem v12_fl2 (hr : gA12 x = gA11 x) (hA : F.S.tp = F.S.sp) (hB : F.S.tm = F.S
   linarith
 
 /-- Leaf 5 at frame level. -/
-theorem v12_fl5 (hr : gA12 x = gA11 x) (hA : F.S.tp = F.S.sp) (hB : F.S.tm = F.S.sm)
+private theorem v12_fl5 (hr : gA12 x = gA11 x) (hA : F.S.tp = F.S.sp) (hB : F.S.tm = F.S.sm)
     (h0 : ⟪x 2 - x 0, x 3 - x 0⟫ < 0) (h5 : ⟪x 2 - x 5, x 3 - x 5⟫ ≤ 0)
     (h3 : 0 < ⟪x 0 - x 3, x 5 - x 3⟫) : IsRupert (Finset.univ.image x) := by
   obtain ⟨k, l, hk, hl, h1, h2, h3', h4⟩ := exists_kl F.S

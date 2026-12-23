@@ -32,7 +32,7 @@ namespace Minimality.T24.OSpec
 variable {x : Fin 7 → ℝ³}
 
 /-- **I1**: `kJ = (α + β) · D`, `D = det3 e4 e5 (x 6 - x 0)`. -/
-theorem spa5_kJ {α β : ℝ} (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0)) :
+private theorem spa5_kJ {α β : ℝ} (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0)) :
     det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = (α + β) * det3 (x 4 - x 0) (x 5 - x 0) (x 6 - x 0) := by
   rw [hd]
   simp only [det3_expand, PiLp.sub_apply, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
@@ -100,7 +100,7 @@ theorem spa5_sum_neg (F : S0xFac 9 s0x_S24 x) {α β : ℝ}
   nlinarith [mul_nonneg h hpos.le]
 
 /-- **I4** (pure reals): `0 ≤ c ≤ q`, `α + β < 0` and `q - c ≤ α c + β q` give `α < -1` and `1 ≤ β`. -/
-theorem spa5_ab {c q α β w : ℝ} (hc : 0 ≤ c) (hcq : c ≤ q) (hq : 0 < q) (hs : α + β < 0)
+private theorem spa5_ab {c q α β w : ℝ} (hc : 0 ≤ c) (hcq : c ≤ q) (hq : 0 < q) (hs : α + β < 0)
     (hw : w = α * c + β * q) (hm : q - c ≤ w) : α < -1 ∧ 1 ≤ β := by
   have hα : α < -1 := by
     by_contra h

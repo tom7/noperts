@@ -72,7 +72,7 @@ theorem rn7_R1 (F : S0xFac 9 s0x_S24 x) (hRN : G13Corner3Proof.RN7 x F) :
   linarith
 
 /-- Abstract form of `chi >= 0` (vectors `A, B, C` spanning space, `N7`, `N0` with the stated inner products). -/
-theorem chi_abstract (A B C N7 N0 : ℝ³) (hind : ∀ v : ℝ³, ⟪A, v⟫ = 0 → ⟪B, v⟫ = 0 → ⟪C, v⟫ = 0 → v = 0)
+private theorem chi_abstract (A B C N7 N0 : ℝ³) (hind : ∀ v : ℝ³, ⟪A, v⟫ = 0 → ⟪B, v⟫ = 0 → ⟪C, v⟫ = 0 → v = 0)
     (κ ω c0 : ℝ) (hκ : 0 < κ) (hc0 : 0 < c0)
     (nA : ⟪N7, A⟫ = κ * (-ω)) (nB : ⟪N7, B⟫ = κ) (nC : ⟪N7, C⟫ = κ)
     (z0A : ⟪N0, A⟫ = 0) (z0B : ⟪N0, B⟫ = 0) (z0C : ⟪N0, C⟫ = -c0)

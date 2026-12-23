@@ -72,7 +72,7 @@ theorem inner_cap7 (F : S0xFac 9 s0x_S24 x) (ca cb cc : ℝ) :
     F.zero 7 2 (by decide), F.zero 7 6 (by decide), hd0]
   ring
 
-theorem inner_cap2 (F : S0xFac 9 s0x_S24 x) (ca cb cc : ℝ) :
+private theorem inner_cap2 (F : S0xFac 9 s0x_S24 x) (ca cb cc : ℝ) :
     ⟪F.N 2, capView x ca cb cc⟫ = (-F.f 2 (x 1)) * (ca + cb - omega5 x * cc) := by
   have T := M4.type24OfFac F
   have hc5 : 0 < oblX6 x 5 := T.X6_pos (v := 5) (by decide)
@@ -106,7 +106,7 @@ theorem inner_Tv (F : S0xFac 9 s0x_S24 x) (m P : ℝ) (t : Fin 9) :
       m * (F.f t (x 3) - F.f t (x 6)) + P * (F.f t (x 2) - F.f t (x 6)) := by
   simp only [inner_add_right, real_inner_smul_right, F.inner_sub]
 
-theorem M_T4 (x : Fin 7 → ℝ³) : ⟪x 4 - x 0, T4 x⟫ = 0 := by
+private theorem M_T4 (x : Fin 7 → ℝ³) : ⟪x 4 - x 0, T4 x⟫ = 0 := by
   simp only [T4, inner_add_right, real_inner_smul_right, mu4, P4]; ring
 
 /-- The facet signs (8) at `m (x3 - x6) + P D`, `m >= 0 < P` (no `Residue236` input). -/
@@ -163,14 +163,14 @@ theorem n7_A (F : S0xFac 9 s0x_S24 x) (hω3 : 0 < omega3 x) : ⟪F.N 7, x 0 - x 
   rw [this, inner_cap7]
   nlinarith [F.neg 7 1 (by decide)]
 
-theorem uu_expand (A B : ℝ³) :
+private theorem uu_expand (A B : ℝ³) :
     ⟪⟪B, B⟫ • A - ⟪A, B⟫ • B, ⟪B, B⟫ • A - ⟪A, B⟫ • B⟫ = ⟪B, B⟫ * (⟪A, A⟫ * ⟪B, B⟫ - ⟪A, B⟫ ^ 2) := by
   have c := real_inner_comm A B
   simp only [inner_sub_left, inner_sub_right, real_inner_smul_left, real_inner_smul_right]
   rw [c]; ring
 
 /-- Strict Gram inequality for the frame vectors `A, B`. -/
-theorem gram_AB (F : S0xFac 9 s0x_S24 x) : ⟪x 0 - x 1, x 2 - x 1⟫ ^ 2 <
+private theorem gram_AB (F : S0xFac 9 s0x_S24 x) : ⟪x 0 - x 1, x 2 - x 1⟫ ^ 2 <
     ⟪x 0 - x 1, x 0 - x 1⟫ * ⟪x 2 - x 1, x 2 - x 1⟫ := by
   have hx := Minimality.H24.SAT.inj_of_fac F
   have hX : 0 < ⟪x 2 - x 1, x 2 - x 1⟫ := real_inner_self_pos.2 (sub_ne_zero.2 (hx.ne (by decide)))
@@ -233,7 +233,7 @@ theorem k1_depthB (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hr : oblX6 x 3 ≤ 1)
   simp only [inner_add_right, real_inner_smul_right]
   nlinarith [mul_nonneg hm hy'.le, mul_pos hP hDp]
 
-theorem k1_depth34 (x : Fin 7 → ℝ³) {s t : ℝ} (hs : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
+private theorem k1_depth34 (x : Fin 7 → ℝ³) {s t : ℝ} (hs : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     ⟪x 3, T4 x⟫ - ⟪x 4, T4 x⟫ = t * Delta4 x := by
   have h := congrArg (fun y => ⟪y, T4 x⟫) hs
   simp only [inner_add_left, real_inner_smul_left, inner_sub_left, M_T4 x] at h
@@ -350,7 +350,7 @@ theorem k2_lexAny (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hω3 : 0 < omega3 x) (h
 /-! ## n7(Z) forced (identity (10)) -/
 
 /-- Pure core of the `Alt236` disjunct-B contradiction ("both apex depths below `min (P, H)`"). -/
-theorem alt_core (ω p P H s t q r : ℝ) (hp : 0 < p) (hs : 0 < s) (ht : 0 < t)
+private theorem alt_core (ω p P H s t q r : ℝ) (hp : 0 < p) (hs : 0 < s) (ht : 0 < t)
     (hq : q + r = ω * p + 1) (hpos : 0 < P + ω * H)
     (α4 β4 γ4 α5 β5 γ5 : ℝ) (a5 : 0 < α5) (b5 : 1 < α5 + β5 + γ5) (c5 : β5 + γ5 - 1 < ω * α5)
     (h4P : α4 * P + (β4 + γ4) * H < P) (h5P : α5 * P + (β5 + γ5) * H < P)
@@ -368,7 +368,7 @@ theorem alt_core (ω p P H s t q r : ℝ) (hp : 0 < p) (hs : 0 < s) (ht : 0 < t)
       mul_pos ht (show 0 < P - (α5 * P + (β5 + γ5) * H) by linarith)]
 
 /-- Facet-7 strict support at an apex `y ∉ 236`. -/
-theorem apex_c (F : S0xFac 9 s0x_S24 x) {y : Fin 7} (hy : y ∉ s0x_S24 7) :
+private theorem apex_c (F : S0xFac 9 s0x_S24 x) {y : Fin 7} (hy : y ∉ s0x_S24 7) :
     oblX2 x y + oblX6 x y - 1 < omega3 x * oblX0 x y := by
   have h := F.inner_sub 7 y 1
   rw [hrep' F y, inner_cap7] at h
@@ -387,12 +387,12 @@ theorem n7_ABC (F : S0xFac 9 s0x_S24 x) :
   rw [a, b, c, inner_cap7, inner_cap7, inner_cap7]
   refine ⟨by ring, by ring, by ring⟩
 
-theorem inner_cap_V (V : ℝ³) (ca cb cc : ℝ) :
+private theorem inner_cap_V (V : ℝ³) (ca cb cc : ℝ) :
     ⟪V, capView x ca cb cc⟫ = ca * ⟪V, x 0 - x 1⟫ + cb * ⟪V, x 2 - x 1⟫ + cc * ⟪V, x 6 - x 1⟫ :=
   VVFree.inner_capView_split V ca cb cc
 
 /-- `V236 . V236 = p (P + w H)`, `P = -A.V`, `H = -B.V`; and `C.V = B.V`. -/
-theorem foot_facts (F : S0xFac 9 s0x_S24 x) :
+private theorem foot_facts (F : S0xFac 9 s0x_S24 x) :
     ⟪x 6 - x 1, footVec (x 2) (x 6) (x 3)⟫ = ⟪x 2 - x 1, footVec (x 2) (x 6) (x 3)⟫ ∧
     ⟪footVec (x 2) (x 6) (x 3), footVec (x 2) (x 6) (x 3)⟫ =
       oblX0 x 3 * (-⟪footVec (x 2) (x 6) (x 3), x 0 - x 1⟫ +

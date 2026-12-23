@@ -72,11 +72,11 @@ theorem lexAny_of_clauses {m n : ℕ} {S : Fin m → Finset (Fin n)} {x : Fin n 
   ⟨k, inferInstance, c, U, Dn, b, d1, d2, hk, hc, hcyc, hU, hD,
     robUniLex_of_clauses (p := fun i => x (c i)) h⟩
 
-theorem lexClause_swap_left {p q r s b d1 d2 : ℝ³} :
+private theorem lexClause_swap_left {p q r s b d1 d2 : ℝ³} :
     LexClause p q r s b d1 d2 ↔ LexClause q p r s b d1 d2 := by
   unfold LexClause; tauto
 
-theorem lexClause_swap_right {p q r s b d1 d2 : ℝ³} :
+private theorem lexClause_swap_right {p q r s b d1 d2 : ℝ³} :
     LexClause p q r s b d1 d2 ↔ LexClause p q s r b d1 d2 := by
   unfold LexClause; tauto
 

@@ -32,7 +32,7 @@ namespace Minimality.T24.OSpec
 variable {x : Fin 7 → ℝ³}
 
 /-- Reflection invariance of `RobUniLex`. -/
-theorem robUniLex_reflect {k : ℕ} {z : ZMod k → ℝ × ℝ × ℝ} (c0 : ZMod k) (h : RobUniLex z) :
+private theorem robUniLex_reflect {k : ℕ} {z : ZMod k → ℝ × ℝ × ℝ} (c0 : ZMod k) (h : RobUniLex z) :
     RobUniLex (fun i => z (c0 - i)) := by
   intro B b c d hb hbc hcd hdk
   have := h (c0 - B - c) (c - b) c (k - d + c) (by omega) (by omega) (by omega) (by omega)
@@ -122,7 +122,7 @@ theorem tilt_mirror {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h : ¬ J0Til
     simp only [Function.comp_apply, hr3, n3]
     rfl
 
-theorem spa5w_letters' {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aW F s)
+private theorem spa5w_letters' {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0))
     (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) :
     (∃ α β : ℝ, x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0)) ∧
@@ -192,7 +192,7 @@ theorem spa5w_letters' {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aW F s)
 
 
 /-- `spa5w_cell` for the weakened carrier `ResJ0aW` (no `¬ S4J0`) with S3 given. -/
-theorem spa5w_cell' {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
+private theorem spa5w_cell' {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
     (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hS3 : F.f 3 (x 2) = F.f 3 (x 6))
     (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0))
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) (hst : 1 < s + t)

@@ -21,9 +21,9 @@ open scoped RealInnerProductSpace
 /-- The relabelling `Z`: `m1+ ↔ m1-` (`0 ↔ 6`), `m2+ ↔ m2-` (`1 ↔ 2`). -/
 def zperm : Fin 7 → Fin 7 := ![6, 2, 1, 3, 4, 5, 0]
 
-lemma zperm_bijective : Function.Bijective zperm := by decide
+private lemma zperm_bijective : Function.Bijective zperm := by decide
 
-lemma image_zperm (x : Fin 7 → ℝ³) :
+private lemma image_zperm (x : Fin 7 → ℝ³) :
     Finset.univ.image (x ∘ zperm) = Finset.univ.image x := by
   ext p
   simp only [Finset.mem_image, Finset.mem_univ, true_and, Function.comp]

@@ -35,7 +35,7 @@ variable {x : Fin 7 → ℝ³}
 
 /-- **`R25b` is on the `52` tie**: `2 ~ 5` along `u0 = x 0 - x 3` and along `e5`, with `x 3 - x 0 = s e4 + t e5`,
 `s > 0`, give `x 2 - x 5 ⊥ e4`. -/
-theorem ofin_52_of_b {y : Fin 7 → ℝ³} {s t : ℝ} (hs : 0 < s)
+private theorem ofin_52_of_b {y : Fin 7 → ℝ³} {s t : ℝ} (hs : 0 < s)
     (hdec : y 3 - y 0 = s • (y 4 - y 0) + t • (y 5 - y 0))
     (h25 : ⟪y 2, y 0 - y 3⟫ = ⟪y 5, y 0 - y 3⟫) (hb : ⟪y 2, y 5 - y 0⟫ = ⟪y 5, y 5 - y 0⟫) :
     ⟪y 2 - y 5, y 4 - y 0⟫ = 0 := by
@@ -47,7 +47,7 @@ theorem ofin_52_of_b {y : Fin 7 → ℝ³} {s t : ℝ} (hs : 0 < s)
   exact (mul_eq_zero.mp h3).resolve_left hs.ne'
 
 /-- `β = 0` as an inner product of `x 2 - x 5`. -/
-theorem ofin_b0 {y : Fin 7 → ℝ³} (hb : ⟪y 2, y 5 - y 0⟫ = ⟪y 5, y 5 - y 0⟫) : ⟪y 2 - y 5, y 5 - y 0⟫ = 0 := by
+private theorem ofin_b0 {y : Fin 7 → ℝ³} (hb : ⟪y 2, y 5 - y 0⟫ = ⟪y 5, y 5 - y 0⟫) : ⟪y 2 - y 5, y 5 - y 0⟫ = 0 := by
   rw [inner_sub_left]; linarith
 
 /-! ## `J64GL3`: the `R25b` corner with the right angle `0 5 3` -/
@@ -71,7 +71,7 @@ def J64GL3 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
 
 /-- [PROVED] **`J64GL2 ⊆ J64GL3` given the `52`-side right-angle clause of `J64Right`** and a decomposition
 `x 3 - x 0 = s e4 + t e5` with `s > 0` (no lex-cell hypothesis: `R25b` is on the `52` tie, `ofin_52_of_b`). -/
-theorem ofin_GL3_of {y : Fin 7 → ℝ³} {G : S0xFac 9 s0x_S24 y} {s t : ℝ} (hs : 0 < s)
+private theorem ofin_GL3_of {y : Fin 7 → ℝ³} {G : S0xFac 9 s0x_S24 y} {s t : ℝ} (hs : 0 < s)
     (hdec : y 3 - y 0 = s • (y 4 - y 0) + t • (y 5 - y 0))
     (hR : ⟪y 2 - y 5, y 5 - y 0⟫ = 0 → ⟪y 2 - y 5, y 4 - y 0⟫ = 0 → ⟪y 0 - y 5, y 3 - y 5⟫ = 0)
     (h : J64GL2 G) : J64GL3 G := by
@@ -89,7 +89,7 @@ def J64RightG3 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
 
 /-- [PROVED] **`J64RightG2 ⊆ J64RightG3` given `J64Right` and the decomposition** (`s, t > 0`; both clauses of
 `J64Right`: the `52` clause for `F`, the `64` clause for `π24 F`). -/
-theorem ofin_rightG3_of {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
+private theorem ofin_rightG3_of {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hR : J64Right F) (h : J64RightG2 F) :
     J64RightG3 F := by
   refine ⟨ofin_GL3_of hs hdec hR.2 h.1, ofin_GL3_of (s := t) (t := s) ht ?_ ?_ h.2⟩
@@ -111,7 +111,7 @@ def Q45ResWAll5 (F : S0xFac 9 s0x_S24 x) : Prop :=
 
 /-- [PROVED] `Q45ResWAll4 ⊆ Q45ResWAll5` (no hypotheses: `J64Right` is inside `Q45ResWR31`, the decomposition
 inside `Q45ResWR33`). -/
-theorem q45ResWAll5_of_all4 {F : S0xFac 9 s0x_S24 x} (h : Q45ResWAll4 F) : Q45ResWAll5 F := by
+private theorem q45ResWAll5_of_all4 {F : S0xFac 9 s0x_S24 x} (h : Q45ResWAll4 F) : Q45ResWAll5 F := by
   obtain ⟨hw, hk, hR33, hR34, hR24, ⟨hR31, hG, hJ, hJs⟩, hK⟩ := h
   obtain ⟨s, t, hs, ht, -, hd, -⟩ := hR33.2
   exact ⟨hw, hk, hR33, hR34, hR24, ⟨hR31, ofin_rightG3_of hs ht hd hR31.1.1.2 hG, hJ, hJs⟩, hK⟩

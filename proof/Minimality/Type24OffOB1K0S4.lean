@@ -23,14 +23,14 @@ open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Mi
 namespace Minimality.T24.OSpec
 variable {x : Fin 7 → ℝ³}
 
-theorem k0p6_perm (a b c : ℝ³) : det3 a b c = -det3 a c b := by
+private theorem k0p6_perm (a b c : ℝ³) : det3 a b c = -det3 a c b := by
   unfold det3
   rw [k0s3_inner, k0s3_inner]
   simp [cross]
   ring
 
 /-- Pure coordinates: the decomposition of `y` along `e` and `N`, from `N ⟂ e` and `det(e,y,N) = 0`. -/
-theorem k0p6_core (e0 e1 e2 N0 N1 N2 y0 y1 y2 : ℝ)
+private theorem k0p6_core (e0 e1 e2 N0 N1 N2 y0 y1 y2 : ℝ)
     (hen : e0*N0 + e1*N1 + e2*N2 = 0)
     (hdy : (e1*y2 - e2*y1)*N0 + (e2*y0 - e0*y2)*N1 + (e0*y1 - e1*y0)*N2 = 0)
     (hLne : e0*e0 + e1*e1 + e2*e2 ≠ 0) (hPne : N0*N0 + N1*N1 + N2*N2 ≠ 0) :
@@ -53,7 +53,7 @@ theorem k0p6_core (e0 e1 e2 N0 N1 N2 y0 y1 y2 : ℝ)
   exact ⟨a, b, c⟩
 
 /-- Pure algebra: `L G det(e,N,w) = L P det(e,y,w) - ...`, with the decomposition of `y`. -/
-theorem k0p6_w_alg (e0 e1 e2 N0 N1 N2 y0 y1 y2 w0 w1 w2 L P G yE : ℝ)
+private theorem k0p6_w_alg (e0 e1 e2 N0 N1 N2 y0 y1 y2 w0 w1 w2 L P G yE : ℝ)
     (hy0 : L*P*y0 = yE*P*e0 + L*G*N0) (hy1 : L*P*y1 = yE*P*e1 + L*G*N1)
     (hy2 : L*P*y2 = yE*P*e2 + L*G*N2)
     (hdw : (e1*y2 - e2*y1)*w0 + (e2*y0 - e0*y2)*w1 + (e0*y1 - e1*y0)*w2 = 0)
@@ -64,7 +64,7 @@ theorem k0p6_w_alg (e0 e1 e2 N0 N1 N2 y0 y1 y2 w0 w1 w2 L P G yE : ℝ)
       - (w0*e1 - w1*e0)*hy2
   exact (mul_eq_zero.1 h).resolve_left hLG
 
-theorem k0p6_coord (e0 e1 e2 N0 N1 N2 y0 y1 y2 w0 w1 w2 : ℝ)
+private theorem k0p6_coord (e0 e1 e2 N0 N1 N2 y0 y1 y2 w0 w1 w2 : ℝ)
     (hen : e0*N0 + e1*N1 + e2*N2 = 0)
     (hdy : (e1*y2 - e2*y1)*N0 + (e2*y0 - e0*y2)*N1 + (e0*y1 - e1*y0)*N2 = 0)
     (hdw : (e1*y2 - e2*y1)*w0 + (e2*y0 - e0*y2)*w1 + (e0*y1 - e1*y0)*w2 = 0)

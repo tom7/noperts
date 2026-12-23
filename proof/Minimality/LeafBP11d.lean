@@ -84,7 +84,7 @@ structure Inputs
 
 variable {g X Y i j k a b c d e f p q r w s t : ℝ}
 
-theorem Inputs.scale
+private theorem Inputs.scale
     (D : Inputs g X Y i j k a b c d e f p q r w s t)
     {z : ℝ} (hz : 0 < z) :
     Inputs (z*g) (z*X) (z*Y) (z*i) (z*j) (z*k)

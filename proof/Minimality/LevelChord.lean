@@ -43,7 +43,7 @@ open Finset Filter
 
 /-- With the merged cycle `skipAt z 0` injective, the tie `z 0 = z 1` and `x 0 ≠ x 1`, the rim
 `x` is injective. -/
-lemma injective_of_skipAt_tie {m : ℕ} [NeZero m] {x : ZMod (m + 1) → ℝ³} {u₀ : ℝ³}
+private lemma injective_of_skipAt_tie {m : ℕ} [NeZero m] {x : ZMod (m + 1) → ℝ³} {u₀ : ℝ³}
     (hU : Function.Injective (skipAt (fun i => ⟪x i, u₀⟫) 0))
     (htie : ⟪x 0, u₀⟫ = ⟪x 1, u₀⟫) (h01 : x 0 ≠ x 1) : Function.Injective x := by
   have hz : ∀ p q : ZMod (m + 1), p ≠ 0 → q ≠ 0 → ⟪x p, u₀⟫ = ⟪x q, u₀⟫ → p = q := by

@@ -29,7 +29,7 @@ variable {x : Fin 7 → ℝ³}
 /-! ## E1 -/
 
 /-- E1, pure real: with `a5 = 1`, `s = 1` the OW letter `b1` cannot hold. -/
-theorem e1_real {a3 a4 c3 c4 c5 t : ℝ} (h4 : 1 ≤ a4) (ht : 0 < t) (hc5 : 0 < c5)
+private theorem e1_real {a3 a4 c3 c4 c5 t : ℝ} (h4 : 1 ≤ a4) (ht : 0 < t) (hc5 : 0 < c5)
     (ha3 : a3 = a4) (hc3 : c3 = c4 + t * c5) : 0 < a4 * c3 - a3 * c4 := by
   rw [ha3, hc3]
   nlinarith [mul_pos (mul_pos ht (by linarith : (0:ℝ) < a4)) hc5]
@@ -55,7 +55,7 @@ theorem oblX0_comb' {v a b : Fin 7} {s t : ℝ}
 
 /-- E1, geometric.  `x 3 - x 0 = s e4 + t e5`, `a5 = 1`, `s = 1`, `t > 0`, `a4 >= 1`, `c5 > 0`
 contradict the OW letter `b1`.  (`Type24 x` is not needed: `a5 = 1` forces `det24 x ≠ 0`.) -/
-theorem e1_geom {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
+private theorem e1_geom {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (h5 : oblX0 x 5 = 1) (hs : s = 1) (ht : 0 < t) (h4 : 1 ≤ oblX0 x 4) (hc5 : 0 < oblX6 x 5)
     (b1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0) : False := by
   have hD := det24_ne_of_oblX0_eq_one h5
@@ -76,7 +76,7 @@ theorem e1_geom {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 -
 
 /-- E2, pure real core: the values of an affine functional `f` at `x0, x4, x5, x2, x6, x1` with
 `f0 = f4 = f5 = 0`, `f2 = f6`, `f1 < 0`. -/
-theorem e2_real {f1 q a4 b4 c4 b5 c5 : ℝ} (hf1 : f1 < 0) (hbc : b5 + c5 ≠ 0)
+private theorem e2_real {f1 q a4 b4 c4 b5 c5 : ℝ} (hf1 : f1 < 0) (hbc : b5 + c5 ≠ 0)
     (e4 : 0 - f1 = a4 * (0 - f1) + b4 * (q - f1) + c4 * (q - f1))
     (e5 : 0 - f1 = 1 * (0 - f1) + b5 * (q - f1) + c5 * (q - f1)) : a4 = 1 := by
   have hq : q - f1 = 0 := by

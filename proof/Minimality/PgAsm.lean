@@ -358,7 +358,7 @@ theorem pg2a_orth (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ) (h 
     · exact hD.1.2.1.le
   exact Minimality.Lem256.lem256_core F hF hO hA.le hD4 hF3
 
-theorem pg2a : A42ge.Pg2a := fun x F s t h hp1 hd1 => Or.inl (pg2a_orth x F s t h hp1 hd1)
+private theorem pg2a : A42ge.Pg2a := fun x F s t h hp1 hd1 => Or.inl (pg2a_orth x F s t h hp1 hd1)
 
 theorem h38Res4_pge_final (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : H38Res4 x F s t)
     (hpd : Yf x 5 0 ≤ Yf x 3 0) : Orth235 x F ∨ Copl2456 x ∨ Perp34_256 x := by

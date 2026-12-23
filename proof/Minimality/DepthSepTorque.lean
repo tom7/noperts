@@ -53,11 +53,11 @@ namespace PairInterior
 
 variable {k : ℕ} [NeZero k] {p : ZMod k → ℝ²} {a c : ZMod k}
 
-theorem inner_outNormal_self (x y : ℝ²) : ⟪outNormal x y, y - x⟫ = 0 := by
+private theorem inner_outNormal_self (x y : ℝ²) : ⟪outNormal x y, y - x⟫ = 0 := by
   rw [inner_outNormal, cross2_self]; simp
 
 omit [NeZero k] in
-theorem outNormal_ne_zero (hp : IsCcwPolygon p) (a : ZMod k) :
+private theorem outNormal_ne_zero (hp : IsCcwPolygon p) (a : ZMod k) :
     outNormal (p a) (p (a + 1)) ≠ 0 := by
   intro h0
   have hne := hp.injective.ne (zmod_ne_add_one (by have := hp.1; omega) a)
@@ -70,12 +70,12 @@ theorem outNormal_ne_zero (hp : IsCcwPolygon p) (a : ZMod k) :
   · simp; linarith
 
 omit [NeZero k] in
-theorem ne_a (h : PairInterior p a c) : c ≠ a := by
+private theorem ne_a (h : PairInterior p a c) : c ≠ a := by
   rintro rfl
   have := h.1; rw [inner_outNormal_self] at this; exact lt_irrefl _ this
 
 omit [NeZero k] in
-theorem ne_a_succ (h : PairInterior p a c) : c ≠ a + 1 := by
+private theorem ne_a_succ (h : PairInterior p a c) : c ≠ a + 1 := by
   rintro rfl
   have := h.2; simp only [add_sub_cancel_right] at this
   have h2 := inner_outNormal_self (p a) (p (a + 1))
@@ -83,7 +83,7 @@ theorem ne_a_succ (h : PairInterior p a c) : c ≠ a + 1 := by
 
 omit [NeZero k] in
 /-- Strictly below the maximum off the edge. -/
-theorem inner_lt (hp : IsCcwPolygon p) (a j : ZMod k) (hj : j ≠ a) (hj' : j ≠ a + 1) :
+private theorem inner_lt (hp : IsCcwPolygon p) (a j : ZMod k) (hj : j ≠ a) (hj' : j ≠ a + 1) :
     ⟪outNormal (p a) (p (a + 1)), p j⟫ < ⟪outNormal (p a) (p (a + 1)), p a⟫ := by
   have e : ⟪outNormal (p a) (p (a + 1)), p j⟫ =
       ⟪outNormal (p a) (p (a + 1)), p a⟫ - cross2 (p (a + 1) - p a) (p j - p a) := by
@@ -93,7 +93,7 @@ theorem inner_lt (hp : IsCcwPolygon p) (a j : ZMod k) (hj : j ≠ a) (hj' : j �
 
 omit [NeZero k] in
 /-- `c` is the unique minimizer of `⟪n_e, ·⟫`. -/
-theorem min_unique (hp : IsCcwPolygon p) {a c : ZMod k} (h : PairInterior p a c)
+private theorem min_unique (hp : IsCcwPolygon p) {a c : ZMod k} (h : PairInterior p a c)
     (hc : -outNormal (p a) (p (a + 1)) ∈ normalConeAt (convexHull ℝ (Set.range p)) (p c))
     (j : ZMod k) (hj : j ≠ c) :
     ⟪outNormal (p a) (p (a + 1)), p c⟫ < ⟪outNormal (p a) (p (a + 1)), p j⟫ := by
@@ -272,7 +272,7 @@ theorem forces_supported_of_depthSeparated
   refine ⟨-l c, l a, l (a + 1), by linarith, hla, hlb, by linarith, by linarith, ?_, hfl a, hfl _, hsupp⟩
   rw [hfl c, neg_smul]; simp [neg_smul]
 
-theorem sum_support {M : Type*} [AddCommMonoid M] (hint : PairInterior p a c) (g : ZMod k → M)
+private theorem sum_support {M : Type*} [AddCommMonoid M] (hint : PairInterior p a c) (g : ZMod k → M)
     (hg : ∀ i, i ≠ c → i ≠ a → i ≠ a + 1 → g i = 0) (hp : IsCcwPolygon p) :
     ∑ i, g i = g a + g (a + 1) + g c := by
   classical

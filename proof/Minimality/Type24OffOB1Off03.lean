@@ -35,7 +35,7 @@ noncomputable def off03_n (x : Fin 7 → ℝ³) : ℝ³ :=
 
 /-! ## Scalar identities -/
 
-theorem off03_ids {e4 e5 E : ℝ³} {s t : ℝ} (hE : E = (1 - s) • e4 - t • e5) (hra : ⟪e4, E⟫ = 0) :
+private theorem off03_ids {e4 e5 E : ℝ³} {s t : ℝ} (hE : E = (1 - s) • e4 - t • e5) (hra : ⟪e4, E⟫ = 0) :
     (1 - s) * ⟪e4, e4⟫ = t * ⟪e4, e5⟫ ∧
     ⟪E, E⟫ + (1 - s) * ⟪e4, e4⟫ = t * ⟪e5, s • e4 + t • e5⟫ ∧
     (1 - t) * ⟪E, E⟫ + (1 - s - t) * ⟪e4, e4⟫ = t * ⟪s • e4 + t • e5, (1 - t) • e5 - s • e4⟫ := by
@@ -49,7 +49,7 @@ theorem off03_ids {e4 e5 E : ℝ³} {s t : ℝ} (hE : E = (1 - s) • e4 - t •
   · linear_combination (2 - s - 2 * t) * R1
 
 /-- Sign transfer along a line: `N` and `v` both parallel to `L`, `⟪N, v⟫ > 0`, `⟪N, y⟫ < 0` give `⟪v, y⟫ < 0`. -/
-theorem off03_par_sign (L N v y : ℝ³) (hL : 0 < ⟪L, L⟫) (hN : ⟪L, L⟫ • N = ⟪N, L⟫ • L)
+private theorem off03_par_sign (L N v y : ℝ³) (hL : 0 < ⟪L, L⟫) (hN : ⟪L, L⟫ • N = ⟪N, L⟫ • L)
     (hv : ⟪L, L⟫ • v = ⟪v, L⟫ • L) (hv0 : v ≠ 0) (hNv : 0 < ⟪N, v⟫) (hNy : ⟪N, y⟫ < 0) : ⟪v, y⟫ < 0 := by
   have a1 : ⟪L, L⟫ * ⟪N, y⟫ = ⟪N, L⟫ * ⟪L, y⟫ := by
     have := congrArg (fun z => ⟪z, y⟫) hN
@@ -250,7 +250,7 @@ theorem off03_hoff {F : S0xFac 9 s0x_S24 x} (hC : Off03Core F) (w : Fin 7)
 def Off03F3 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   F.f 3 (x 2) ≠ F.f 3 (x 6) ∧ F.f 3 (x 1) ≠ F.f 3 (x 2) ∧ F.f 3 (x 1) ≠ F.f 3 (x 6)
 
-theorem off03_f3 {F : S0xFac 9 s0x_S24 x} (hf : Off03F3 F) (p q : Fin 7) (hpq : p ≠ q)
+private theorem off03_f3 {F : S0xFac 9 s0x_S24 x} (hf : Off03F3 F) (p q : Fin 7) (hpq : p ≠ q)
     (hp : p ∉ s0x_S24 3) (hq : q ∉ s0x_S24 3) : F.f 3 (x p) ≠ F.f 3 (x q) := by
   have h16 : ∀ p : Fin 7, p ∉ s0x_S24 3 → p = 1 ∨ p = 2 ∨ p = 6 := by decide
   rcases h16 p hp with rfl | rfl | rfl <;> rcases h16 q hq with rfl | rfl | rfl <;>
@@ -270,7 +270,7 @@ theorem off03_lt6 {F : S0xFac 9 s0x_S24 x} (hC : Off03Core F) :
   have h2 := hC.lt4 2 (by decide) (by decide)
   refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith [hC.z64, hC.z04, hC.z30]
 
-theorem off03_dist {F : S0xFac 9 s0x_S24 x} (hC : Off03Core F) (h10 : ⟪x 1, off03_n x⟫ ≠ ⟪x 0, off03_n x⟫)
+private theorem off03_dist {F : S0xFac 9 s0x_S24 x} (hC : Off03Core F) (h10 : ⟪x 1, off03_n x⟫ ≠ ⟪x 0, off03_n x⟫)
     (h20 : ⟪x 2, off03_n x⟫ ≠ ⟪x 0, off03_n x⟫) (h12 : ⟪x 1, off03_n x⟫ ≠ ⟪x 2, off03_n x⟫)
     (p q : Fin 7) (hp : p = 0 ∨ p = 1 ∨ p = 2 ∨ p = 3 ∨ p = 6) (hq : q = 0 ∨ q = 1 ∨ q = 2 ∨ q = 3 ∨ q = 6)
     (hpq : p ≠ q) (hn : ¬ ((p = 0 ∧ q = 3) ∨ (p = 3 ∧ q = 0))) : ⟪x p, off03_n x⟫ ≠ ⟪x q, off03_n x⟫ := by
@@ -283,7 +283,7 @@ theorem off03_dist {F : S0xFac 9 s0x_S24 x} (hC : Off03Core F) (h10 : ⟪x 1, of
     | exact absurd (Or.inr ⟨rfl, rfl⟩) hn
     | (intro h; first | linarith | exact h10 (by linarith) | exact h20 (by linarith) | exact h12 (by linarith))
 
-theorem off03_far {k : ℕ} [NeZero k] (F : S0xFac 9 s0x_S24 x) (r : ZMod k → Fin 7) (a : ZMod k)
+private theorem off03_far {k : ℕ} [NeZero k] (F : S0xFac 9 s0x_S24 x) (r : ZMod k → Fin 7) (a : ZMod k)
     (hinj : Function.Injective r) (hr0 : r a = 0) (hr1 : r (a + 1) = 3)
     (hex : ∃ i, r i ∉ s0x_S24 3)
     (hf : ∀ p q : Fin 7, p ≠ q → p ∉ s0x_S24 3 → q ∉ s0x_S24 3 → F.f 3 (x p) ≠ F.f 3 (x q))
@@ -307,7 +307,7 @@ theorem off03_far {k : ℕ} [NeZero k] (F : S0xFac 9 s0x_S24 x) (r : ZMod k → 
 
 /-! ## Unimodality of a cycle without two local maxima -/
 
-theorem off03_su_gen {k : ℕ} [NeZero k] (z : ZMod k → ℝ) (hadj : ∀ i, z i ≠ z (i + 1))
+private theorem off03_su_gen {k : ℕ} [NeZero k] (z : ZMod k → ℝ) (hadj : ∀ i, z i ≠ z (i + 1))
     (huniq : ∀ i j, i ≠ j → ¬ ((z (i - 1) < z i ∧ z (i + 1) < z i) ∧ (z (j - 1) < z j ∧ z (j + 1) < z j))) :
     Minimality.StrictUnimodal z := by
   refine ⟨hadj, ?_⟩
@@ -460,7 +460,7 @@ set_option synthInstance.maxSize 1024 in
 theorem off03_cert62 : Minimality.T24.Mer.RimCert 3 off03Rim62 0 off03Tn62 off03Tp62 off03Sp62 := by decide
 /-- **Rim `0 3 2 1`, slide `σ = -1`** (`126`, `236` up, `012` down, `016` up) unless `z1 < z0 < z2`
 (then two local maxima occur, and `off03_fcv_21p` slides the other way). -/
-theorem off03_fcv_21m
+private theorem off03_fcv_21m
     {F : S0xFac 9 s0x_S24 x} (hC : Off03Core F)
     (h10 : ⟪x 1, off03_n x⟫ ≠ ⟪x 0, off03_n x⟫) (h20 : ⟪x 2, off03_n x⟫ ≠ ⟪x 0, off03_n x⟫)
     (h12 : ⟪x 1, off03_n x⟫ ≠ ⟪x 2, off03_n x⟫) (hf : Off03F3 F)
@@ -497,7 +497,7 @@ theorem off03_fcv_21m
       (intro h; linarith)
 
 /-- **Rim `0 3 2 1`, slide `σ = 1`** for `z1 < z0 < z2`. -/
-theorem off03_fcv_21p
+private theorem off03_fcv_21p
     {F : S0xFac 9 s0x_S24 x} (hC : Off03Core F)
     (h10 : ⟪x 1, off03_n x⟫ ≠ ⟪x 0, off03_n x⟫) (h20 : ⟪x 2, off03_n x⟫ ≠ ⟪x 0, off03_n x⟫)
     (h12 : ⟪x 1, off03_n x⟫ ≠ ⟪x 2, off03_n x⟫) (hf : Off03F3 F)
@@ -828,7 +828,7 @@ theorem off03_faceChordView (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x
   · exact off03_fcv_62 hC h10 h20 h12 hf a0 a5 a7
 
 /-- [PROVED] **Off a face chord, `Off03Let` fails on the valley**. -/
-theorem off03_not_let (F : S0xFac 9 s0x_S24 x) (hA : ¬ Gen.AnyFaceChord F)
+private theorem off03_not_let (F : S0xFac 9 s0x_S24 x) (hA : ¬ Gen.AnyFaceChord F)
     (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0) (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0)
     (hra : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hv3 : ⟪x 5, x 5 - x 0⟫ ≤ ⟪x 3, x 5 - x 0⟫) : ¬ Off03Let F :=
   fun hL => hA ⟨3, off03_faceChordView F h4 h5 hra hv3 hL⟩

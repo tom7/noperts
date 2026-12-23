@@ -17,7 +17,7 @@ namespace Minimality.T24.K0G2R
 
 /-- Pure-real `psi <= 0` on the polygon, `b <= 1` branch: exact identity
 `psi = -(a-p) L1 - (1-b)(a-p) - r LB` (a = m b). -/
-theorem k0g2r_psi_le1 (p r b g a : ℝ) (hg : 0 < g) (ha : 1 ≤ a) (hb1 : b ≤ 1) (hr : 0 ≤ r)
+private theorem k0g2r_psi_le1 (p r b g a : ℝ) (hg : 0 < g) (ha : 1 ≤ a) (hb1 : b ≤ 1) (hr : 0 ≤ r)
     (B1 : a * r ≤ g * p) (Y : g * (p - 1) ≤ (a - 1) * r)
     (l1 : g ≤ (b + g - 1) * p + g * r) :
     (1 - p) * (a - p) * (b + g - 1) - a * r * (g - r) ≤ 0 := by
@@ -32,7 +32,7 @@ theorem k0g2r_psi_le1 (p r b g a : ℝ) (hg : 0 < g) (ha : 1 ≤ a) (hb1 : b ≤
 
 /-- `b > 1` branch: degree-2 certificate with slacks LB = g p - a r, LY = (a-1) r - g (p-1),
 L2 = u0 p + e (r - 1) (u0 = b (t-1), e = t b - 1). -/
-theorem k0g2r_psi_gt1 (p r b g s t : ℝ) (hg : 0 < g) (hs1 : 1 < s) (ht1 : 1 < t) (hb1 : 1 < b)
+private theorem k0g2r_psi_gt1 (p r b g s t : ℝ) (hg : 0 < g) (hs1 : 1 < s) (ht1 : 1 < t) (hb1 : 1 < b)
     (B1 : (s + t - 1) * b * r ≤ g * p) (Y : g * (p - 1) ≤ ((s + t - 1) * b - 1) * r)
     (l2 : 0 ≤ b * (t - 1) * p + (t * b - 1) * (r - 1)) :
     (1 - p) * ((s + t - 1) * b - p) * (b + g - 1) - (s + t - 1) * b * r * (g - r) ≤ 0 := by
@@ -90,14 +90,14 @@ theorem k0g2r_psi_gt1 (p r b g s t : ℝ) (hg : 0 < g) (hs1 : 1 < s) (ht1 : 1 < 
 
 
 
-theorem k0g2r_aux1 (a b t e g : ℝ) (hb : 0 < b) (ht : 0 < t) (ha1 : 1 ≤ a) (he : e = t * b - 1) (hg : 0 < g) (he0 : 0 ≤ e) :
+private theorem k0g2r_aux1 (a b t e g : ℝ) (hb : 0 < b) (ht : 0 < t) (ha1 : 1 ≤ a) (he : e = t * b - 1) (hg : 0 < g) (he0 : 0 ≤ e) :
     0 < a * b * t - (1 - g) * e := by
   have h1 : 0 ≤ (a - 1) * (b * t) := mul_nonneg (sub_nonneg.2 ha1) (mul_pos hb ht).le
   have h2 : 0 ≤ g * e := mul_nonneg hg.le he0
   have : a * b * t - (1 - g) * e = (a - 1) * (b * t) + 1 + g * e := by rw [he]; ring
   rw [this]; linarith
 
-theorem k0g2r_aux2 (a b c t e g u : ℝ) (hb : 0 < b) (hc : 0 < c) (hg : 0 < g) (ht1 : 1 < t) (ha1 : 1 ≤ a) (he : e = t * b - 1)
+private theorem k0g2r_aux2 (a b c t e g u : ℝ) (hb : 0 < b) (hc : 0 < c) (hg : 0 < g) (ht1 : 1 < t) (ha1 : 1 ≤ a) (he : e = t * b - 1)
     (hu : u = b * (t - 1)) (h1 : a * c * t < (t - 1) * g * (1 - g)) (hh : 0 < 1 - g) : c * e ≤ u * g := by
   have h2 : b * (a * c * t) < b * ((t - 1) * g * (1 - g)) := mul_lt_mul_of_pos_left h1 hb
   have hbc : 0 < b * c := mul_pos hb hc
@@ -113,7 +113,7 @@ theorem k0g2r_aux2 (a b c t e g u : ℝ) (hb : 0 < b) (hc : 0 < c) (hg : 0 < g) 
 
 /-- The two projected facts `l1` (b <= 1) and `l2` (b > 1) from M1, M2, B2, `r < g`, `p < a`.
 M1 = c Dd + (b-1) U, M2 = b (t-1) Dd - (b-1) U with Dd = b (p+r-1) - q (m b + g - 1), U = b (1-r) - q (1-g). -/
-theorem k0g2r_l12 (p q r b g s t : ℝ) (hb : 0 < b) (hg : 0 < g) (hs1 : 1 < s) (ht1 : 1 < t) (hq : 0 < q)
+private theorem k0g2r_l12 (p q r b g s t : ℝ) (hb : 0 < b) (hg : 0 < g) (hs1 : 1 < s) (ht1 : 1 < t) (hq : 0 < q)
     (htb : 1 ≤ t * b) (hc : 0 < b + g - 1)
     (B2 : (t - 1) * p + (s + t - 1) * q + (s + t - 1) * r - (s + t - 1) < 0)
     (hrg : r < g) (hpa : p < (s + t - 1) * b)
@@ -230,7 +230,7 @@ theorem k0g2r_l12 (p q r b g s t : ℝ) (hb : 0 < b) (hg : 0 < g) (hs1 : 1 < s) 
 
 
 /-- Metric feasibility (M1, M2) in the frame coordinates of `x 1`.  `Dd = -E1 > 0`, `a4 Dd = b p - m b q`. -/
-theorem k0g2r_M12 (p q r b g s t A C a4 : ℝ) (hA : 0 < A) (hC : 0 < C) (hb : 0 < b) (hg : 0 < g) (hs1 : 1 < s) (ht1 : 1 < t)
+private theorem k0g2r_M12 (p q r b g s t A C a4 : ℝ) (hA : 0 < A) (hC : 0 < C) (hb : 0 < b) (hg : 0 < g) (hs1 : 1 < s) (ht1 : 1 < t)
     (htb : 1 ≤ t * b)
     (hDd : 0 < b * (p + r - 1) - q * ((s + t - 1) * b + g - 1))
     (ha4 : a4 * (b * (p + r - 1) - q * ((s + t - 1) * b + g - 1)) = b * p - (s + t - 1) * b * q)

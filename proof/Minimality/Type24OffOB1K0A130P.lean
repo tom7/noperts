@@ -25,7 +25,7 @@ variable {x : Fin 7 → ℝ³}
 theorem a130p_L (a b c d e f : ℝ) (h : a < d) : LexLt3 (a, b, c) (d, e, f) := by
   unfold LexLt3 LexPos3; dsimp only; left; linarith
 
-theorem a130p_x5 {s t : ℝ} (ht : 0 < t) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
+private theorem a130p_x5 {s t : ℝ} (ht : 0 < t) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     x 5 - x 4 = (1 / t) • (x 3 - x 4) + ((s + t - 1) / t) • (x 0 - x 4) := by
   have h : t • (x 5 - x 4) = (x 3 - x 4) + (s + t - 1) • (x 0 - x 4) := by
     linear_combination (norm := module) (-1 : ℝ) • hdec
@@ -34,7 +34,7 @@ theorem a130p_x5 {s t : ℝ} (ht : 0 < t) (hdec : x 3 - x 0 = s • (x 4 - x 0) 
   have e : 1 / t * (s + t - 1) = (s + t - 1) / t := by ring
   rw [h2, h, smul_add, smul_smul, e]
 
-theorem a130p_v5 {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
+private theorem a130p_v5 {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     x 3 - x 5 = (1 - t) • (x 0 - x 5) + s • (x 4 - x 0) := by
   rw [show x 3 - x 5 = (x 3 - x 0) + (x 0 - x 5) by abel, hdec]; module
 
@@ -53,7 +53,7 @@ theorem a130p_f1 (F : S0xFac 9 s0x_S24 x) (hb3 : 1 < oblX2 x 3) : 0 < ⟪F.N 1, 
   nlinarith [mul_pos (sub_pos.2 hb3) (neg_pos.2 f12)]
 
 /-- Facet 4 at level 0: `beta2 > 1` gives `<N4, x2 - x3> < 0`. -/
-theorem a130p_f4 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
+private theorem a130p_f4 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
     {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hbe : 1 < vmBe x) :
     ⟪F.N 4, x 2 - x 3⟫ < 0 := by
   have e := w_e2 F hc hRA hdec 4
@@ -74,7 +74,7 @@ theorem a130p_gam (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, 
   nlinarith [mul_nonneg (neg_nonneg.2 h) (neg_nonneg.2 f36.le)]
 
 /-- Facet 7 at level 1 (`x4 - x0`): needs `alpha2 > 0`, `gamma2 > 0`, `beta2 > 1`. -/
-theorem a130p_f7 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
+private theorem a130p_f7 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
     {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hα : 0 < vmAl x) (hγ : 0 < vmGa x) (hbe : 1 < vmBe x) : 0 < ⟪F.N 7, x 4 - x 0⟫ := by
   have e := w_e2 F hc hRA hdec 7
@@ -114,7 +114,7 @@ theorem a130p_lf6 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht1 : t ≤
     exact Or.inr ⟨hb0', by rw [hc3]; linarith⟩
 
 /-- Level-0 comparison `z6 < z0` from `C gamma2 < A alpha2`. -/
-theorem a130p_z60 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
+private theorem a130p_z60 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
     {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hxV : vmC x * vmGa x < vmA x * vmAl x) : ⟪x 6, x 2 - x 3⟫ < ⟪x 0, x 2 - x 3⟫ := by
   obtain ⟨hCA, hCB⟩ := vm_orth hc hdec
@@ -138,7 +138,7 @@ theorem a130p_z60 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, 
   linarith [mul_comm (vmC x) (vmGa x), mul_comm (vmA x) (vmAl x)]
 
 /-- Level-0 comparison `z3 < z5` (needs `t <= 1`, `s + t > 1`, `beta2 > 1`, `alpha2 > 0`). -/
-theorem a130p_z35 (F : S0xFac 9 s0x_S24 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
+private theorem a130p_z35 (F : S0xFac 9 s0x_S24 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
     {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (ht0 : 0 < t) (ht1 : t ≤ 1) (hst : 1 < s + t) (hbe : 1 < vmBe x) (hα : 0 < vmAl x) :
     ⟪x 3, x 2 - x 3⟫ < ⟪x 5, x 2 - x 3⟫ := by

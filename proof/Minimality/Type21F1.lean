@@ -46,7 +46,7 @@ variable {L : ℝ³ → Prop}
 /-! ### The depth analysis of the pentagon `(0, 6, 2, 5, 1)` (Lemma 16.7 (d)) -/
 
 /-- Peaks `{0, 2}` (or, mirrored, `{6, 5}`) of the coplanar four contradict `α + β > 1`. -/
-theorem type21_peaks_02 {Z5 Z6 α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (hα1 : α < 1)
+private theorem type21_peaks_02 {Z5 Z6 α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (hα1 : α < 1)
     (hαβ : 1 < α + β) (h6 : Z6 < 0) (h1 : 0 < α * Z5 + (β - 1) * Z6)
     (h2 : 0 < (α - 1) * Z5 + β * Z6) : False := by
   have hZ5 : Z5 < 0 := by nlinarith
@@ -55,7 +55,7 @@ theorem type21_peaks_02 {Z5 Z6 α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (hα1 
   have := mul_lt_mul'' k1 k2 (by nlinarith) (by nlinarith)
   nlinarith [mul_pos (neg_pos.mpr hZ5) (neg_pos.mpr h6)]
 
-theorem type21_peaks_65 {Z5 Z6 α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (hα1 : α < 1)
+private theorem type21_peaks_65 {Z5 Z6 α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (hα1 : α < 1)
     (hαβ : 1 < α + β) (h6 : 0 < Z6) (h1 : α * Z5 + (β - 1) * Z6 < 0)
     (h2 : (α - 1) * Z5 + β * Z6 < 0) : False :=
   type21_peaks_02 (Z5 := -Z5) (Z6 := -Z6) hα hβ hα1 hαβ (by linarith) (by linarith)
@@ -64,7 +64,7 @@ theorem type21_peaks_65 {Z5 Z6 α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (hα1 
 /-- Peaks `{6, 1}`: `1` is beneath the plane of `0256` (`z₁ < A(P₁)`, the affine extension of
 the depth), so `1` would be a peak of `A` beyond the side `5 0`, which the convexity of the
 pentagon at `5` forbids. -/
-theorem type21_peaks_61 {Z5 Z6 Z1 α β p q : ℝ} (hα : 0 < α) (hβ : 0 < β) (hα1 : α < 1)
+private theorem type21_peaks_61 {Z5 Z6 Z1 α β p q : ℝ} (hα : 0 < α) (hβ : 0 < β) (hα1 : α < 1)
     (hαβ : 1 < α + β) (hp : 0 < p) (hq : q < 0) (hconv : (p - 1) * β + q * (1 - α) < 0)
     (hZ1 : Z1 < p * Z5 + q * Z6) (h6 : 0 < Z6) (h62 : α * Z5 + (β - 1) * Z6 < 0)
     (h15 : Z5 < Z1) (h10 : 0 < Z1) : False := by
@@ -83,7 +83,7 @@ theorem type21_peaks_61 {Z5 Z6 Z1 α β p q : ℝ} (hα : 0 < α) (hβ : 0 < β)
     nlinarith [mul_pos (neg_pos.mpr hq) (sub_pos.mpr hp1)]
 
 /-- Peaks `{2, 1}`: as for `{6, 1}`. -/
-theorem type21_peaks_21 {Z5 Z6 Z1 α β p q : ℝ} (hα : 0 < α) (hβ : 0 < β) (hα1 : α < 1)
+private theorem type21_peaks_21 {Z5 Z6 Z1 α β p q : ℝ} (hα : 0 < α) (hβ : 0 < β) (hα1 : α < 1)
     (hαβ : 1 < α + β) (hp : 0 < p) (hq : q < 0) (hconv : (p - 1) * β + q * (1 - α) < 0)
     (hZ1 : Z1 < p * Z5 + q * Z6) (h26 : 0 < α * Z5 + (β - 1) * Z6)
     (h25 : 0 < (α - 1) * Z5 + β * Z6) (h15 : Z5 < Z1) (h10 : 0 < Z1) : False := by
@@ -152,7 +152,7 @@ theorem type21_Y_unimodal {z0 z6 z2 z5 z1 α β p q A B : ℝ} (hα : 0 < α) (h
 
 /-- The perturbations of `Y`'s depths that keep `2` on the plane of `0256` (`e₂` as `z₂`)
 satisfy the hypotheses of `type21_Y_unimodal` for small `ε`. -/
-theorem type21_Y_perturb {z0 z6 z2 z5 z1 α β p q A B : ℝ} (hα : 0 < α) (hβ : 0 < β)
+private theorem type21_Y_perturb {z0 z6 z2 z5 z1 α β p q A B : ℝ} (hα : 0 < α) (hβ : 0 < β)
     (hα1 : α < 1) (hαβ : 1 < α + β) (hp : 0 < p) (hq : q < 0)
     (hconv : (p - 1) * β + q * (1 - α) < 0)
     (h2 : z2 = z0 + α * (z5 - z0) + β * (z6 - z0)) (h1 : z1 < z0 + p * (z5 - z0) + q * (z6 - z0))
@@ -206,7 +206,7 @@ theorem type21_Y_robust {z0 z6 z2 z5 z1 α β p q A B : ℝ} (hα : 0 < α) (hβ
 /-! ### A five-corner edge view -/
 
 /-- **`isRupert_quint_rim_robust` in certificate form**: a rim certificate at `σ u`. -/
-theorem rimCert_quint_rim_robust (V : Finset ℝ³) (u : ℝ³) (hu : u ≠ 0) {σ : ℝ}
+private theorem rimCert_quint_rim_robust (V : Finset ℝ³) (u : ℝ³) (hu : u ≠ 0) {σ : ℝ}
     (hσ : σ = 1 ∨ σ = -1)
     {x₀ x₁ x₂ x₃ x₄ w : ℝ³} {h : ℝ} (hh : h ≠ 0) (hw : w = x₀ - h • u) (hwV : w ∈ V)
     (hxV : ∀ i, quint x₀ x₁ x₂ x₃ x₄ i ∈ V)

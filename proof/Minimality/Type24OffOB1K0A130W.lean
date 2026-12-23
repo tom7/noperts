@@ -25,7 +25,7 @@ variable {x : Fin 7 → ℝ³}
 /-- Rim (0,5,2,6) of the 4:063 cell. -/
 def a130Rim : ZMod 4 → Fin 7 := ![0, 5, 2, 6]
 
-theorem a130v_f5p (F : S0xFac 9 s0x_S24 x) (h4 : 1 < oblX0 x 4) : 0 < ⟪F.N 5, x 0 - x 4⟫ := by
+private theorem a130v_f5p (F : S0xFac 9 s0x_S24 x) (h4 : 1 < oblX0 x 4) : 0 < ⟪F.N 5, x 0 - x 4⟫ := by
   have e4 := fac_eval F 5 4
   rw [F.zero 5 1 (by decide), F.zero 5 2 (by decide), F.zero 5 6 (by decide)] at e4
   have h0 : F.f 5 (x 0) < 0 := F.neg 5 0 (by decide)
@@ -33,14 +33,14 @@ theorem a130v_f5p (F : S0xFac 9 s0x_S24 x) (h4 : 1 < oblX0 x 4) : 0 < ⟪F.N 5, 
     rw [← F.hN 5 (x 0) (x 4), e4]; ring
   rw [e5]; exact mul_pos (sub_pos.2 h4) (neg_pos.2 h0)
 
-theorem a130v_f5z (F : S0xFac 9 s0x_S24 x) (h4 : oblX0 x 4 = 1) : ⟪F.N 5, x 0 - x 4⟫ = 0 := by
+private theorem a130v_f5z (F : S0xFac 9 s0x_S24 x) (h4 : oblX0 x 4 = 1) : ⟪F.N 5, x 0 - x 4⟫ = 0 := by
   have e4 := fac_eval F 5 4
   rw [F.zero 5 1 (by decide), F.zero 5 2 (by decide), F.zero 5 6 (by decide)] at e4
   have e5 : ⟪F.N 5, x 0 - x 4⟫ = (oblX0 x 4 - 1) * (-F.f 5 (x 0)) := by
     rw [← F.hN 5 (x 0) (x 4), e4]; ring
   rw [e5, h4]; ring
 
-theorem a130v_f6 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht1 : t < 1)
+private theorem a130v_f6 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht1 : t < 1)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) : ⟪F.N 6, x 0 - x 4⟫ < 0 := by
   have hv := v4063_vec5 (x := x) hdec
   have e3 : ⟪F.N 6, x 3 - x 5⟫ = 0 := by
@@ -64,7 +64,7 @@ theorem a130v_f6 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht1 : t < 1)
   have hG := not_lt.1 hc
   nlinarith [mul_nonneg hs.le hG]
 
-theorem a130v_f7 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
+private theorem a130v_f7 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hal : 0 < vmAl x) (hbe : 1 < vmBe x) (hga : 0 < vmGa x) : ⟪F.N 7, x 0 - x 4⟫ < 0 := by
   have f4 : F.f 7 (x 4) < 0 := F.neg 7 4 (by decide)
@@ -79,7 +79,7 @@ theorem a130v_f7 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
   have hn' := not_lt.1 hn
   nlinarith [mul_nonneg hal.le hn']
 
-theorem a130v_be {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem a130v_be {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (ht1 : t < 1)
     (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4) (hDK : k0DK x ≤ 0) : 1 < vmBe x := by
@@ -95,7 +95,7 @@ theorem a130v_be {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x
   have hn' := not_lt.1 hn
   nlinarith [mul_le_mul_of_nonneg_right hn' ht0.le]
 
-theorem a130v_lex (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem a130v_lex (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hs1 : 1 < s)
     (hga : 0 < vmGa x) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4) (hDK : k0DK x ≤ 0) :
@@ -210,7 +210,7 @@ def a130wL : Fin 3 → Lev := ![.free, .pair 4 0, .pair 4 3]
 def a130wRim4 : ZMod 4 → Fin 7 := ![0, 5, 3, 6]
 def a130wRim5 : ZMod 5 → Fin 7 := ![0, 6, 3, 2, 5]
 
-theorem a130w_base (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem a130w_base (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t)
     (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4) (hDK : k0DK x ≤ 0) :
@@ -231,14 +231,14 @@ theorem a130w_base (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) 
     nlinarith [mul_lt_mul_of_pos_left hn' hc2pos]
   exact ⟨hal, hbe, by linear_combination r2 - hc2d, r3, hc2pos⟩
 
-theorem wn_key {A C m t α β γ P nA nC : ℝ} (hα : α = m * β) (e5 : t * P = P + m * nA)
+private theorem wn_key {A C m t α β γ P nA nC : ℝ} (hα : α = m * β) (e5 : t * P = P + m * nA)
     (e2 : P = α * nA + β * P + γ * nC) :
     m * γ * (-(C * nA) - A * nC) = P * (m * (t * β - 1) * A - (t - 1) * C * γ) := by
   have h1 : m * nA = (t - 1) * P := by linarith
   have h2 : γ * nC = P * (1 - t * β) := by linear_combination (-1) * e2 - β * h1 - nA * hα
   linear_combination (-C * γ) * h1 + (-A * m) * h2
 
-theorem a130w_f6q (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
+private theorem a130w_f6q (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hal : vmAl x = (s + t - 1) * vmBe x) :
     ⟪F.N 6, wV1 x⟫ * (vmA x * vmC x * ((s + t - 1) * vmGa x)) =
       (-F.f 6 (x 4)) * ((s + t - 1) * (t * vmBe x - 1) * vmA x - (t - 1) * vmC x * vmGa x) := by
@@ -253,7 +253,7 @@ theorem a130w_f6q (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, 
   calc _ = (⟪F.N 6, wV1 x⟫ * (vmA x * vmC x)) * ((s + t - 1) * vmGa x) := by ring
     _ = _ := by rw [p]; linear_combination k
 
-theorem a130w_f6neg (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
+private theorem a130w_f6neg (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hm : 0 < s + t - 1)
     (hal : vmAl x = (s + t - 1) * vmBe x) (hga : 0 < vmGa x)
     (hQ : (s + t - 1) * (t * vmBe x - 1) * vmA x - (t - 1) * vmC x * vmGa x < 0) : ⟪F.N 6, wV1 x⟫ < 0 := by
@@ -267,7 +267,7 @@ theorem a130w_f6neg (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4
   by_contra hn
   nlinarith [mul_nonneg (not_lt.1 hn) hpos.le]
 
-theorem a130w_f6pos (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
+private theorem a130w_f6pos (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hm : 0 < s + t - 1)
     (hal : vmAl x = (s + t - 1) * vmBe x) (hga : 0 < vmGa x)
     (hQ : 0 < (s + t - 1) * (t * vmBe x - 1) * vmA x - (t - 1) * vmC x * vmGa x) : 0 < ⟪F.N 6, wV1 x⟫ := by
@@ -280,7 +280,7 @@ theorem a130w_f6pos (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4
   rw [← k] at this
   exact (mul_pos_iff_of_pos_right hpos).1 this
 
-theorem a130w_f6zero (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
+private theorem a130w_f6zero (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hm : 0 < s + t - 1)
     (hal : vmAl x = (s + t - 1) * vmBe x) (hga : 0 < vmGa x)
     (hQ : (s + t - 1) * (t * vmBe x - 1) * vmA x - (t - 1) * vmC x * vmGa x = 0) : ⟪F.N 6, wV1 x⟫ = 0 := by
@@ -290,7 +290,7 @@ theorem a130w_f6zero (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 - x 
   have hpos : 0 < vmA x * vmC x * ((s + t - 1) * vmGa x) := mul_pos (mul_pos hA hC) (mul_pos hm hga)
   exact (mul_eq_zero.1 k).resolve_right hpos.ne'
 
-theorem a130w_f6t1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem a130w_f6t1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hm : 0 < s + t - 1) (ht : t = 1) :
     ⟪F.N 6, x 4 - x 0⟫ = 0 ∧ ⟪F.N 6, x 4 - x 3⟫ < 0 := by
   have e5 := w_e5 F hdec 6
@@ -303,7 +303,7 @@ theorem a130w_f6t1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
   · rw [F.inner_sub]; linarith
   · rw [F.inner_sub, F.zero 6 3 (by decide)]; linarith
 
-theorem wn_f7 {A C α β γ P nA : ℝ} (hα0 : 0 < α) (hP : 0 < P)
+private theorem wn_f7 {A C α β γ P nA : ℝ} (hα0 : 0 < α) (hP : 0 < P)
     (hreg : C * (β + γ - 1) < A * α) (e2 : P = α * nA + β * P + γ * P) : -(C * nA) - A * P < 0 := by
   have hkey : α * (-(C * nA) - A * P) = P * (C * (β + γ - 1) - A * α) := by
     linear_combination C * e2
@@ -311,7 +311,7 @@ theorem wn_f7 {A C α β γ P nA : ℝ} (hα0 : 0 < α) (hP : 0 < P)
   by_contra hn
   nlinarith [mul_nonneg hα0.le (not_lt.1 hn)]
 
-theorem a130w_f7 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
+private theorem a130w_f7 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hal : 0 < vmAl x)
     (hreg : vmC x * (vmBe x + vmGa x - 1) < vmA x * vmAl x) : ⟪F.N 7, wV1 x⟫ < 0 := by
   have f4 : F.f 7 (x 4) < 0 := F.neg 7 4 (by decide)
@@ -324,7 +324,7 @@ theorem a130w_f7 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x
     (by linear_combination e2)
   linarith
 
-theorem a130w_lex (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
+private theorem a130w_lex (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (ht : 0 < t) (hs1 : 1 < s) (hal : vmAl x = (s + t - 1) * vmBe x) (hga : 0 < vmGa x)
     (hbe : 1 ≤ t * vmBe x) :
@@ -382,7 +382,7 @@ theorem a130w_lex (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
     exact m0
 
 /-- Common facts of W_neg: facet signs and the rim chain. -/
-theorem a130w_facts (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem a130w_facts (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t)
     (hDK : k0DK x ≤ 0) (hB3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
@@ -419,7 +419,7 @@ theorem a130w_facts (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6)
     a130w_f7 F hc hRA hdec hal0 hreg, w_f8 F, Or.inr ⟨f4, Or.inr ⟨f4a, f4b⟩⟩, ?_⟩
   exact a130w_lex F hc hRA hdec ht0 hs1 hal hga hbe1
 
-theorem a130w_f6L1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem a130w_f6L1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     s * ⟪F.N 6, x 0 - x 4⟫ = (t - 1) * (-F.f 6 (x 0)) := by
   have hv := v4063_vec5 (x := x) hdec
@@ -439,7 +439,7 @@ theorem a130w_f6L1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
   linear_combination e5
 
 /-- **W_neg with only the lower bound `x > kappa_6`** (the `xU` refinement for `t > 1` is not needed). -/
-theorem a130_Wneg_nolow_w (F : S0xFac 9 s0x_S24 x)
+private theorem a130_Wneg_nolow_w (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t)

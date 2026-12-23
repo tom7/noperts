@@ -45,7 +45,7 @@ structure BBMCore {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (T : Fin 9) (A 
   T3 : ∀ q ∈ s0x_S24 T, q = A ∨ q = B ∨ q = M
 
 /-- The core: `M` lies over the chord (`FA`, `FB` letters of one sign), `n` is level and perpendicular. -/
-theorem bbm_core (F : S0xFac 9 s0x_S24 x) {T FA FB : Fin 9} {A B M : Fin 7}
+private theorem bbm_core (F : S0xFac 9 s0x_S24 x) {T FA FB : Fin 9} {A B M : Fin 7}
     (hmem : A ∈ s0x_S24 T ∧ B ∈ s0x_S24 T ∧ M ∈ s0x_S24 T ∧ A ∈ s0x_S24 FA ∧ M ∈ s0x_S24 FA ∧
       B ∉ s0x_S24 FA ∧ B ∈ s0x_S24 FB ∧ M ∈ s0x_S24 FB ∧ A ∉ s0x_S24 FB ∧ B ≠ A ∧
       ∀ q ∈ s0x_S24 T, q = A ∨ q = B ∨ q = M)
@@ -68,12 +68,12 @@ theorem bbm_core (F : S0xFac 9 s0x_S24 x) {T FA FB : Fin 9} {A B M : Fin 7}
   · exact (chord_middle_iff_facet_signs F (bbm_n x A B M) T FA FB A B M hAT hBT hMT hAA hMA hBA' hBB hMB hAB
       perp).2 dp
 
-theorem bbm_dep {F : S0xFac 9 s0x_S24 x} {T : Fin 9} {A B M : Fin 7} (hC : BBMCore F T A B M) (t σ : ℝ) :
+private theorem bbm_dep {F : S0xFac 9 s0x_S24 x} {T : Fin 9} {A B M : Fin 7} (hC : BBMCore F T A B M) (t σ : ℝ) :
     ⟪x B, bbm_n x A B M + t • (σ • (x B - x A))⟫ - ⟪x A, bbm_n x A B M + t • (σ • (x B - x A))⟫ =
       t * σ * ⟪x B - x A, x B - x A⟫ := by
   rw [← inner_sub_left, inner_add_right, hC.D0, real_inner_smul_right, real_inner_smul_right]; ring
 
-theorem bbm_zBA {F : S0xFac 9 s0x_S24 x} {T : Fin 9} {A B M : Fin 7} (hC : BBMCore F T A B M) :
+private theorem bbm_zBA {F : S0xFac 9 s0x_S24 x} {T : Fin 9} {A B M : Fin 7} (hC : BBMCore F T A B M) :
     ⟪x B, bbm_n x A B M⟫ = ⟪x A, bbm_n x A B M⟫ := by
   have := hC.D0
   rw [inner_sub_left] at this; linarith
@@ -101,7 +101,7 @@ theorem bbm_far {k : ℕ} [NeZero k] (F : S0xFac 9 s0x_S24 x) (T : Fin 9) (r : Z
   · exact hoff _ hw
 
 /-- **The slide engine for the chord `A B` of the triangle facet `T` at the base view.** -/
-theorem bbm_slide {k : ℕ} [NeZero k] (hk : 3 ≤ k) {F : S0xFac 9 s0x_S24 x} {T : Fin 9} {A B M : Fin 7}
+private theorem bbm_slide {k : ℕ} [NeZero k] (hk : 3 ≤ k) {F : S0xFac 9 s0x_S24 x} {T : Fin 9} {A B M : Fin 7}
     (hC : BBMCore F T A B M)
     (σ : ℝ) (hσ : σ ≠ 0) (r : ZMod k → Fin 7) (tn tp sp : ZMod k → Fin 9)
     (hcert : Minimality.T24.Mer.RimCert T r 0 tn tp sp)
@@ -155,10 +155,10 @@ def bbmTp_b1 : ZMod 4 → Fin 9 := ![2, 5, 4, 4]
 def bbmSp_b1 : ZMod 4 → Fin 9 := ![3, 0, 1, 8]
 
 set_option synthInstance.maxSize 1024 in
-theorem bbm_cert_b1 : Minimality.T24.Mer.RimCert 0 bbmRim_b1 0 bbmTn_b1 bbmTp_b1 bbmSp_b1 := by decide
+private theorem bbm_cert_b1 : Minimality.T24.Mer.RimCert 0 bbmRim_b1 0 bbmTn_b1 bbmTp_b1 bbmSp_b1 := by decide
 
 /-- Branch `b1`. -/
-theorem bbm_fcv_b1 {F : S0xFac 9 s0x_S24 x}
+private theorem bbm_fcv_b1 {F : S0xFac 9 s0x_S24 x}
     (hdp : 0 < ⟪F.N 1, bbm_n x 0 2 1⟫ * ⟪F.N 5, bbm_n x 0 2 1⟫)
     (hn1 : ⟪F.N 7, bbm_n x 0 2 1⟫ < 0)
     (hp1 : 0 < ⟪F.N 5, bbm_n x 0 2 1⟫)
@@ -223,7 +223,7 @@ def BBMLet_b1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
     ⟪x 6, bbm_n x 0 2 1⟫ ≠ ⟪x 4, bbm_n x 0 2 1⟫ ∧
     F.f 0 (x 6) ≠ F.f 0 (x 4)
 
-theorem bbm_fcv_of_let_b1 (F : S0xFac 9 s0x_S24 x) (hL : BBMLet_b1 F) : FaceChordView F 0 := by
+private theorem bbm_fcv_of_let_b1 (F : S0xFac 9 s0x_S24 x) (hL : BBMLet_b1 F) : FaceChordView F 0 := by
   obtain ⟨hdp, hn1, hp1, hn2, hp2, hn3, hp3, hl0, he0, he1, hf0⟩ := hL
   exact bbm_fcv_b1 hdp hn1 hp1 hn2 hp2 hn3 hp3 hl0 he0 he1 hf0
 
@@ -238,10 +238,10 @@ def bbmTp_b2 : ZMod 4 → Fin 9 := ![4, 5, 2, 2]
 def bbmSp_b2 : ZMod 4 → Fin 9 := ![2, 4, 0, 6]
 
 set_option synthInstance.maxSize 1024 in
-theorem bbm_cert_b2 : Minimality.T24.Mer.RimCert 1 bbmRim_b2 0 bbmTn_b2 bbmTp_b2 bbmSp_b2 := by decide
+private theorem bbm_cert_b2 : Minimality.T24.Mer.RimCert 1 bbmRim_b2 0 bbmTn_b2 bbmTp_b2 bbmSp_b2 := by decide
 
 /-- Branch `b2`. -/
-theorem bbm_fcv_b2 {F : S0xFac 9 s0x_S24 x}
+private theorem bbm_fcv_b2 {F : S0xFac 9 s0x_S24 x}
     (hdp : 0 < ⟪F.N 0, bbm_n x 0 6 1⟫ * ⟪F.N 5, bbm_n x 0 6 1⟫)
     (hn1 : ⟪F.N 7, bbm_n x 0 6 1⟫ < 0)
     (hp1 : 0 < ⟪F.N 5, bbm_n x 0 6 1⟫)
@@ -306,7 +306,7 @@ def BBMLet_b2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
     ⟪x 2, bbm_n x 0 6 1⟫ ≠ ⟪x 5, bbm_n x 0 6 1⟫ ∧
     F.f 1 (x 2) ≠ F.f 1 (x 5)
 
-theorem bbm_fcv_of_let_b2 (F : S0xFac 9 s0x_S24 x) (hL : BBMLet_b2 F) : FaceChordView F 1 := by
+private theorem bbm_fcv_of_let_b2 (F : S0xFac 9 s0x_S24 x) (hL : BBMLet_b2 F) : FaceChordView F 1 := by
   obtain ⟨hdp, hn1, hp1, hn2, hp2, hn3, hp3, hl0, he0, he1, hf0⟩ := hL
   exact bbm_fcv_b2 hdp hn1 hp1 hn2 hp2 hn3 hp3 hl0 he0 he1 hf0
 
@@ -321,10 +321,10 @@ def bbmTp_b3 : ZMod 4 → Fin 9 := ![2, 7, 8, 4]
 def bbmSp_b3 : ZMod 4 → Fin 9 := ![3, 0, 6, 8]
 
 set_option synthInstance.maxSize 1024 in
-theorem bbm_cert_b3 : Minimality.T24.Mer.RimCert 0 bbmRim_b3 0 bbmTn_b3 bbmTp_b3 bbmSp_b3 := by decide
+private theorem bbm_cert_b3 : Minimality.T24.Mer.RimCert 0 bbmRim_b3 0 bbmTn_b3 bbmTp_b3 bbmSp_b3 := by decide
 
 /-- Branch `b3`. -/
-theorem bbm_fcv_b3 {F : S0xFac 9 s0x_S24 x}
+private theorem bbm_fcv_b3 {F : S0xFac 9 s0x_S24 x}
     (hdp : 0 < ⟪F.N 1, bbm_n x 0 2 1⟫ * ⟪F.N 5, bbm_n x 0 2 1⟫)
     (hn1 : ⟪F.N 6, bbm_n x 0 2 1⟫ < 0)
     (hp1 : 0 < ⟪F.N 7, bbm_n x 0 2 1⟫)
@@ -389,7 +389,7 @@ def BBMLet_b3 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
     ⟪x 3, bbm_n x 0 2 1⟫ ≠ ⟪x 4, bbm_n x 0 2 1⟫ ∧
     F.f 0 (x 3) ≠ F.f 0 (x 4)
 
-theorem bbm_fcv_of_let_b3 (F : S0xFac 9 s0x_S24 x) (hL : BBMLet_b3 F) : FaceChordView F 0 := by
+private theorem bbm_fcv_of_let_b3 (F : S0xFac 9 s0x_S24 x) (hL : BBMLet_b3 F) : FaceChordView F 0 := by
   obtain ⟨hdp, hn1, hp1, hn2, hp2, hn3, hp3, hl0, he0, he1, hf0⟩ := hL
   exact bbm_fcv_b3 hdp hn1 hp1 hn2 hp2 hn3 hp3 hl0 he0 he1 hf0
 
@@ -404,10 +404,10 @@ def bbmTp_b4 : ZMod 5 → Fin 9 := ![1, 7, 6, 2, 0]
 def bbmSp_b4 : ZMod 5 → Fin 9 := ![0, 1, 8, 6, 3]
 
 set_option synthInstance.maxSize 1024 in
-theorem bbm_cert_b4 : Minimality.T24.Mer.RimCert 5 bbmRim_b4 0 bbmTn_b4 bbmTp_b4 bbmSp_b4 := by decide
+private theorem bbm_cert_b4 : Minimality.T24.Mer.RimCert 5 bbmRim_b4 0 bbmTn_b4 bbmTp_b4 bbmSp_b4 := by decide
 
 /-- Branch `b4`. -/
-theorem bbm_fcv_b4 {F : S0xFac 9 s0x_S24 x}
+private theorem bbm_fcv_b4 {F : S0xFac 9 s0x_S24 x}
     (hdp : 0 < ⟪F.N 0, bbm_n x 1 6 2⟫ * ⟪F.N 7, bbm_n x 1 6 2⟫)
     (hn1 : ⟪F.N 8, bbm_n x 1 6 2⟫ < 0)
     (hp1 : 0 < ⟪F.N 7, bbm_n x 1 6 2⟫)
@@ -494,7 +494,7 @@ def BBMLet_b4 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
     F.f 5 (x 3) ≠ F.f 5 (x 0) ∧
     F.f 5 (x 5) ≠ F.f 5 (x 0)
 
-theorem bbm_fcv_of_let_b4 (F : S0xFac 9 s0x_S24 x) (hL : BBMLet_b4 F) : FaceChordView F 5 := by
+private theorem bbm_fcv_of_let_b4 (F : S0xFac 9 s0x_S24 x) (hL : BBMLet_b4 F) : FaceChordView F 5 := by
   obtain ⟨hdp, hn1, hp1, hn2, hp2, hn3, hp3, hn4, hp4, hc0, hc1, hc2, hf0, hf1, hf2⟩ := hL
   exact bbm_fcv_b4 hdp hn1 hp1 hn2 hp2 hn3 hp3 hn4 hp4 hc0 hc1 hc2 hf0 hf1 hf2
 
@@ -509,10 +509,10 @@ def bbmTp_b5 : ZMod 5 → Fin 9 := ![0, 7, 8, 4, 1]
 def bbmSp_b5 : ZMod 5 → Fin 9 := ![1, 0, 6, 8, 2]
 
 set_option synthInstance.maxSize 1024 in
-theorem bbm_cert_b5 : Minimality.T24.Mer.RimCert 5 bbmRim_b5 0 bbmTn_b5 bbmTp_b5 bbmSp_b5 := by decide
+private theorem bbm_cert_b5 : Minimality.T24.Mer.RimCert 5 bbmRim_b5 0 bbmTn_b5 bbmTp_b5 bbmSp_b5 := by decide
 
 /-- Branch `b5`. -/
-theorem bbm_fcv_b5 {F : S0xFac 9 s0x_S24 x}
+private theorem bbm_fcv_b5 {F : S0xFac 9 s0x_S24 x}
     (hdp : 0 < ⟪F.N 1, bbm_n x 1 2 6⟫ * ⟪F.N 7, bbm_n x 1 2 6⟫)
     (hn1 : ⟪F.N 6, bbm_n x 1 2 6⟫ < 0)
     (hp1 : 0 < ⟪F.N 7, bbm_n x 1 2 6⟫)
@@ -599,7 +599,7 @@ def BBMLet_b5 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
     F.f 5 (x 3) ≠ F.f 5 (x 0) ∧
     F.f 5 (x 4) ≠ F.f 5 (x 0)
 
-theorem bbm_fcv_of_let_b5 (F : S0xFac 9 s0x_S24 x) (hL : BBMLet_b5 F) : FaceChordView F 5 := by
+private theorem bbm_fcv_of_let_b5 (F : S0xFac 9 s0x_S24 x) (hL : BBMLet_b5 F) : FaceChordView F 5 := by
   obtain ⟨hdp, hn1, hp1, hn2, hp2, hn3, hp3, hn4, hp4, hc0, hc1, hc2, hf0, hf1, hf2⟩ := hL
   exact bbm_fcv_b5 hdp hn1 hp1 hn2 hp2 hn3 hp3 hn4 hp4 hc0 hc1 hc2 hf0 hf1 hf2
 
@@ -617,7 +617,7 @@ set_option synthInstance.maxSize 1024 in
 theorem bbm_cert_b6 : Minimality.T24.Mer.RimCert 6 bbmRim_b6 0 bbmTn_b6 bbmTp_b6 bbmSp_b6 := by decide
 
 /-- Branch `b6`. -/
-theorem bbm_fcv_b6 {F : S0xFac 9 s0x_S24 x}
+private theorem bbm_fcv_b6 {F : S0xFac 9 s0x_S24 x}
     (hdp : 0 < ⟪F.N 2, bbm_n x 2 3 5⟫ * ⟪F.N 3, bbm_n x 2 3 5⟫)
     (hn1 : ⟪F.N 8, bbm_n x 2 3 5⟫ < 0)
     (hp1 : 0 < ⟪F.N 3, bbm_n x 2 3 5⟫)
@@ -704,7 +704,7 @@ def BBMLet_b6 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
     F.f 6 (x 4) ≠ F.f 6 (x 1) ∧
     F.f 6 (x 0) ≠ F.f 6 (x 1)
 
-theorem bbm_fcv_of_let_b6 (F : S0xFac 9 s0x_S24 x) (hL : BBMLet_b6 F) : FaceChordView F 6 := by
+private theorem bbm_fcv_of_let_b6 (F : S0xFac 9 s0x_S24 x) (hL : BBMLet_b6 F) : FaceChordView F 6 := by
   obtain ⟨hdp, hn1, hp1, hn2, hp2, hn3, hp3, hn4, hp4, hc0, hc1, hc2, hf0, hf1, hf2⟩ := hL
   exact bbm_fcv_b6 hdp hn1 hp1 hn2 hp2 hn3 hp3 hn4 hp4 hc0 hc1 hc2 hf0 hf1 hf2
 

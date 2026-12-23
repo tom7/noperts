@@ -35,13 +35,13 @@ section Algebra
 variable {a b h c e k s t p q r : ℝ}
 
 /-- `5 ≤ 0` and `2 ≤ 0` along `y`. -/
-theorem key_V (hh : 0 < h) (hkh : h < k) (h50 : q ≤ -a * p + b * q + h * r)
+private theorem key_V (hh : 0 < h) (hkh : h < k) (h50 : q ≤ -a * p + b * q + h * r)
     (h20 : -c * p - e * q + k * r ≤ -a * p + b * q + h * r) :
     p * (a * k - c * h) ≤ q * (h * (1 + e) - k * (1 - b)) := by
   nlinarith [mul_nonneg (sub_pos.2 hkh).le (sub_nonneg.2 h50), mul_nonneg hh.le (sub_nonneg.2 h20)]
 
 /-- `{0, 4} ≤ {1, 2}` contradicts facet 012. -/
-theorem no_04_12 (hh : 0 < h) (hkh : h < k) (hQ : 0 < a * k - c * h) (hP : 0 < k * b + h * e) (hq : 0 < q)
+private theorem no_04_12 (hh : 0 < h) (hkh : h < k) (hQ : 0 < a * k - c * h) (hP : 0 < k * b + h * e) (hq : 0 < q)
     (h01 : -a * p + b * q + h * r ≤ 0) (h41 : p ≤ 0)
     (h02 : -a * p + b * q + h * r ≤ -c * p - e * q + k * r) : False := by
   have k1 : q * (k * b + h * e) ≤ p * (a * k - c * h) := by
@@ -49,7 +49,7 @@ theorem no_04_12 (hh : 0 < h) (hkh : h < k) (hQ : 0 < a * k - c * h) (hP : 0 < k
   nlinarith [mul_pos hq hP, mul_nonneg (neg_nonneg.2 h41) hQ.le]
 
 /-- `{2, 5} ≤ {0, 4}` contradicts `V < 0`. -/
-theorem no_25_04 (hh : 0 < h) (hkh : h < k) (hQ : 0 < a * k - c * h) (hV : h * (1 + c + e) < k * (1 + a - b))
+private theorem no_25_04 (hh : 0 < h) (hkh : h < k) (hQ : 0 < a * k - c * h) (hV : h * (1 + c + e) < k * (1 + a - b))
     (hq : 0 < q) (h54 : q ≤ p) (h50 : q ≤ -a * p + b * q + h * r)
     (h20 : -c * p - e * q + k * r ≤ -a * p + b * q + h * r) : False := by
   have k1 := key_V hh hkh h50 h20
@@ -57,7 +57,7 @@ theorem no_25_04 (hh : 0 < h) (hkh : h < k) (hQ : 0 < a * k - c * h) (hV : h * (
 
 /-- `{2, 5} ≤ {0, 6}` with `2 ≤ 4` contradicts `V < 0` if `a k ≤ h (1 + c)`, and the edge view `x 2 - x 4`
 (with facet 356 at `0`) otherwise. -/
-theorem no_25_06 (hh : 0 < h) (hkh : h < k) (ha : 0 < a) (hs : 0 < s)
+private theorem no_25_06 (hh : 0 < h) (hkh : h < k) (ha : 0 < a) (hs : 0 < s)
     (hQ : 0 < a * k - c * h) (hV : h * (1 + c + e) < k * (1 + a - b))
     (h0 : 0 < s * (1 - b - h) + a * (1 - t))
     (h24 : 0 < a * k - h * (1 + c) → (1 + c) * (b + h - 1) ≤ a * (k - e))
@@ -81,13 +81,13 @@ theorem no_25_06 (hh : 0 < h) (hkh : h < k) (ha : 0 < a) (hs : 0 < s)
     nlinarith [mul_nonneg hs.le (sub_nonneg.2 k5), mul_nonneg ha.le (sub_nonneg.2 h56), mul_pos hq h0]
 
 /-- Facet 346 at `0`, and the edge view `x 0 - x 2` is not live. -/
-theorem shape_346 (hh : 0 < h) (hkh : h < k) (h7 : (1 - s) * b < t * (1 + a - h))
+private theorem shape_346 (hh : 0 < h) (hkh : h < k) (h7 : (1 - s) * b < t * (1 + a - h))
     (h02 : (c - a) * t + (1 - s) * (b + e) + (h - k) * t ≤ 0) :
     (1 - s) * (k * b + h * e) < t * (k - h) + t * (a * k - c * h) := by
   nlinarith [mul_nonneg hh.le (neg_nonneg.2 h02), mul_pos (sub_pos.2 hkh) (sub_pos.2 h7)]
 
 /-- `{2, 6} ≤ {0, 4}` is impossible. -/
-theorem no_26_04 (hh : 0 < h) (hkh : h < k) (hs : 0 < s) (hs1 : s < 1) (hQ : 0 < a * k - c * h)
+private theorem no_26_04 (hh : 0 < h) (hkh : h < k) (hs : 0 < s) (hs1 : s < 1) (hQ : 0 < a * k - c * h)
     (h7 : (1 - s) * b < t * (1 + a - h)) (h02 : (c - a) * t + (1 - s) * (b + e) + (h - k) * t ≤ 0)
     (hq : 0 < q) (h64 : s * p + t * q ≤ p) (h60 : s * p + t * q ≤ -a * p + b * q + h * r)
     (h20 : -c * p - e * q + k * r ≤ -a * p + b * q + h * r) : False := by
@@ -99,7 +99,7 @@ theorem no_26_04 (hh : 0 < h) (hkh : h < k) (hs : 0 < s) (hs1 : s < 1) (hQ : 0 <
     mul_pos hq (sub_pos.2 g)]
 
 /-- `6` is not below both `4` and `5`. -/
-theorem no_6_45 (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t) (hp : 0 ≤ p) (hq : 0 < q)
+private theorem no_6_45 (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t) (hp : 0 ≤ p) (hq : 0 < q)
     (h64 : s * p + t * q ≤ p) (h65 : s * p + t * q ≤ q) : False := by
   rcases le_total p q with hpq | hpq
   · rcases hp.lt_or_eq with hp | hp
@@ -108,7 +108,7 @@ theorem no_6_45 (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t) (hp : 0 ≤ p) (hq :
   · nlinarith [mul_nonneg hs.le (sub_nonneg.2 hpq), mul_pos (sub_pos.2 hst) hq]
 
 /-- On the tie stratum `0, 2, 4` (equally deep along `y`), vertex 5 is strictly below vertex 1 along `x 5 - x 6`. -/
-theorem tie_five (hkh : h < k) (hst : 1 < s + t) (hQ : 0 < a * k - c * h) (hq : 0 < q)
+private theorem tie_five (hkh : h < k) (hst : 1 < s + t) (hQ : 0 < a * k - c * h) (hq : 0 < q)
     (hE : k * (s * (1 - b) + (1 - t) * a) ≤ h * (s * (1 + e) + (1 - t) * c))
     (h04 : -a * p + b * q + h * r = p) (h24 : -c * p - e * q + k * r = p) : (1 - t) * q < s * p := by
   have k1 : p * ((a * k - c * h) + (k - h)) = q * (k * b + h * e) := by
@@ -122,7 +122,7 @@ theorem tie_five (hkh : h < k) (hst : 1 < s + t) (hQ : 0 < a * k - c * h) (hq : 
   linarith [(mul_pos_iff_of_pos_right hW).1 k2]
 
 /-- Facet 023 faces the view `x 5 - x 6`. -/
-theorem facet_023 (hh : 0 < h) (hh1 : h ≤ 1) (hk : 1 < k)
+private theorem facet_023 (hh : 0 < h) (hh1 : h ≤ 1) (hk : 1 < k)
     (h0 : 0 < s * (1 - b - h) + a * (1 - t))
     (hE : k * (s * (1 - b) + (1 - t) * a) ≤ h * (s * (1 + e) + (1 - t) * c)) :
     0 < s * (b * (1 - k) + e * (1 - h)) - (1 - t) * (a * (1 - k) - c * (1 - h)) := by
@@ -150,11 +150,11 @@ theorem s_lt_one (hk : 1 ≤ N.a2 + N.h2) : N.s < 1 := by
   push Not at hc
   nlinarith [N.d234, mul_nonneg (neg_pos.2 N.hb2).le (sub_nonneg.2 hc), mul_nonneg N.ht.le (sub_nonneg.2 hk)]
 
-theorem g5_neg (ha2 : N.a2 < 0) (h0 : N.h0 ≤ 1) (hk : 1 ≤ N.a2 + N.h2) : g5 N < 0 := by
+private theorem g5_neg (ha2 : N.a2 < 0) (h0 : N.h0 ≤ 1) (hk : 1 ≤ N.a2 + N.h2) : g5 N < 0 := by
   unfold g5
   nlinarith [mul_pos (neg_pos.2 N.ha0) (by linarith : 0 < N.h2 - 1), mul_nonneg (neg_pos.2 ha2).le (sub_nonneg.2 h0)]
 
-theorem facet346_zero : (1 - N.s) * N.b0 < N.t * (1 + -N.a0 - N.h0) := by
+private theorem facet346_zero : (1 - N.s) * N.b0 < N.t * (1 + -N.a0 - N.h0) := by
   have h1 := edge_neg (s0x_fac29 N.facets) 7 (i := 0) (j := 3) (by decide) (by decide)
   rw [facing_eq, slk_346, slk_346] at h1
   simp only [Matrix.cons_val_zero, Matrix.cons_val, Fin.isValue] at h1
@@ -162,7 +162,7 @@ theorem facet346_zero : (1 - N.s) * N.b0 < N.t * (1 + -N.a0 - N.h0) := by
   push Not at hc
   nlinarith [mul_nonneg (stageG_D2pos N).le (sub_nonneg.2 hc)]
 
-theorem e02_not_live (hk : N.h0 < N.h2) (hl : ¬ LiveE02a N) :
+private theorem e02_not_live (hk : N.h0 < N.h2) (hl : ¬ LiveE02a N) :
     (-N.a2 - -N.a0) * N.t + (1 - N.s) * (N.b0 + -N.b2) + (N.h0 - N.h2) * N.t ≤ 0 := by
   by_contra hc
   push Not at hc
@@ -174,7 +174,7 @@ theorem e02_not_live (hk : N.h0 < N.h2) (hl : ¬ LiveE02a N) :
     ev_simp2
     exact mul_pos (stageG_D2pos N) (by linarith)
 
-theorem e24_not_live (hl : ¬ LiveE24 N) (hA : 0 < -N.a0 * N.h2 - N.h0 * (1 + -N.a2)) :
+private theorem e24_not_live (hl : ¬ LiveE24 N) (hA : 0 < -N.a0 * N.h2 - N.h0 * (1 + -N.a2)) :
     (1 + -N.a2) * (N.b0 + N.h0 - 1) ≤ -N.a0 * (N.h2 - -N.b2) := by
   by_contra hc
   push Not at hc
@@ -186,23 +186,23 @@ theorem e24_not_live (hl : ¬ LiveE24 N) (hA : 0 < -N.a0 * N.h2 - N.h0 * (1 + -N
     ev_simp2
     exact mul_neg_of_pos_of_neg (stageG_D2pos N) (by linarith)
 
-theorem planeSide_eq : PL29.PlaneSide x 2 5 6 0 1 = -(N.D ^ 2) * (N.s * N.h2) *
+private theorem planeSide_eq : PL29.PlaneSide x 2 5 6 0 1 = -(N.D ^ 2) * (N.s * N.h2) *
     (N.h0 * (N.s * (1 + -N.b2) + (1 - N.t) * -N.a2) - N.h2 * (N.s * (1 - N.b0) + (1 - N.t) * -N.a0)) := by
   unfold PL29.PlaneSide NF29.D
   rw [N.x0, N.x1, N.x2, N.x5, N.x6]
   simp only [nfP_sub, det3_nfV, det3c]
   ring
 
-theorem n6_y : ⟪(s0x_fac29 N.facets).N 6, x 5 - x 1⟫ = N.D ^ 2 * (N.a2 + N.h2 - 1) := by
+private theorem n6_y : ⟪(s0x_fac29 N.facets).N 6, x 5 - x 1⟫ = N.D ^ 2 * (N.a2 + N.h2 - 1) := by
   rw [facing_eq, slk_234, slk_234]; ev_simp2; ring
 
-theorem n2_y : ⟪(s0x_fac29 N.facets).N 2, x 5 - x 1⟫ = N.D ^ 2 * -g5 N := by
+private theorem n2_y : ⟪(s0x_fac29 N.facets).N 2, x 5 - x 1⟫ = N.D ^ 2 * -g5 N := by
   rw [facing_eq, ← slk15_2]; ring
 
-theorem n7_y : ⟪(s0x_fac29 N.facets).N 7, x 5 - x 1⟫ = N.D ^ 2 * (1 - N.s) := by
+private theorem n7_y : ⟪(s0x_fac29 N.facets).N 7, x 5 - x 1⟫ = N.D ^ 2 * (1 - N.s) := by
   rw [facing_eq, ← neg_sub N.s 1, ← slk15_7]; ring
 
-theorem e15a_not_live (ha2 : N.a2 < 0) (h0 : N.h0 ≤ 1) (hk : 1 < N.a2 + N.h2) (hl : ¬ LiveE15a N) :
+private theorem e15a_not_live (ha2 : N.a2 < 0) (h0 : N.h0 ≤ 1) (hk : 1 < N.a2 + N.h2) (hl : ¬ LiveE15a N) :
     N.h2 * (N.s * (1 - N.b0) + (1 - N.t) * -N.a0) ≤ N.h0 * (N.s * (1 + -N.b2) + (1 - N.t) * -N.a2) := by
   have hD := stageG_D2pos N
   by_contra hc
@@ -219,7 +219,7 @@ end Shape
 /-! ### Depths -/
 
 /-- Depths along any `v`, relative to vertex 1. -/
-theorem depth_rel (N : NF29 x) (v : ℝ³) :
+private theorem depth_rel (N : NF29 x) (v : ℝ³) :
     ⟪x 0, v⟫ = ⟪x 1, v⟫ + (- -N.a0 * ⟪x 4 - x 1, v⟫ + N.b0 * ⟪x 5 - x 1, v⟫ + N.h0 * ⟪x 3 - x 1, v⟫) ∧
     ⟪x 2, v⟫ = ⟪x 1, v⟫ + (- -N.a2 * ⟪x 4 - x 1, v⟫ - -N.b2 * ⟪x 5 - x 1, v⟫ + N.h2 * ⟪x 3 - x 1, v⟫) ∧
     ⟪x 4, v⟫ = ⟪x 1, v⟫ + ⟪x 4 - x 1, v⟫ ∧ ⟪x 5, v⟫ = ⟪x 1, v⟫ + ⟪x 5 - x 1, v⟫ ∧
@@ -243,7 +243,7 @@ theorem depth_rel (N : NF29 x) (v : ℝ³) :
     simp only [inner_add_left, real_inner_smul_left] at this
     linarith
 
-theorem lexNeg {A B C : ℝ} (h1 : A < 0) : LexPos3 (-A) (-B) (-C) := Or.inl (neg_pos.2 h1)
+private theorem lexNeg {A B C : ℝ} (h1 : A < 0) : LexPos3 (-A) (-B) (-C) := Or.inl (neg_pos.2 h1)
 
 /-! ### The view `x 5 - x 1` -/
 
@@ -391,7 +391,7 @@ theorem rims_fail (N : NF29 x) (ha2 : N.a2 < 0) (hV : N.V < 0) (h0 : N.h0 ≤ 1)
 /-! ### The tie stratum: the view `x 5 - x 6` -/
 
 /-- The tie stratum `0, 2, 4` is closed by the view `x 5 - x 6`, rim `1 2 3 5`. -/
-theorem tie_closed (N : NF29 x) (hOB : OB6 x) (h0 : N.h0 ≤ 1) (hk : 1 < N.h2) (hg : N.a2 + N.h2 < 1 - N.b2) (ht1 : N.t < 1)
+private theorem tie_closed (N : NF29 x) (hOB : OB6 x) (h0 : N.h0 ≤ 1) (hk : 1 < N.h2) (hg : N.a2 + N.h2 < 1 - N.b2) (ht1 : N.t < 1)
     (hE : N.h2 * (N.s * (1 - N.b0) + (1 - N.t) * -N.a0) ≤ N.h0 * (N.s * (1 + -N.b2) + (1 - N.t) * -N.a2))
     (h04 : ⟪x 0, x 5 - x 1⟫ = ⟪x 4, x 5 - x 1⟫) (h24 : ⟪x 2, x 5 - x 1⟫ = ⟪x 4, x 5 - x 1⟫) :
     LexAny29 (s0x_fac29 N.facets) := by
@@ -470,7 +470,7 @@ theorem tie_closed (N : NF29 x) (hOB : OB6 x) (h0 : N.h0 ≤ 1) (hk : 1 < N.h2) 
 /-! ### The slab -/
 
 /-- **The slab `1 < a2 + h2` is closed** (shapes with `t < 1`). -/
-theorem slab_ah_noLex (N : NF29 x) (hD : StageGDomain N) (ht1 : N.t < 1) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) :
+private theorem slab_ah_noLex (N : NF29 x) (hD : StageGDomain N) (ht1 : N.t < 1) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) :
     N.a2 + N.h2 ≤ 1 := by
   by_contra hk
   push Not at hk

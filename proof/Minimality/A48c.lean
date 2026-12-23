@@ -31,7 +31,7 @@ variable {x : Fin 7 → ℝ³}
 
 /-! ## pure: orthogonal frames -/
 
-theorem odet {a b c : ℝ³} (hab : ⟪a, b⟫ = 0) (hac : ⟪a, c⟫ = 0) (hbc : ⟪b, c⟫ = 0)
+private theorem odet {a b c : ℝ³} (hab : ⟪a, b⟫ = 0) (hac : ⟪a, c⟫ = 0) (hbc : ⟪b, c⟫ = 0)
     (ha : 0 < ⟪a, a⟫) (hb : 0 < ⟪b, b⟫) (hc : 0 < ⟪c, c⟫) : Minimality.det3 a b c ≠ 0 := by
   have hba : ⟪b, a⟫ = 0 := by rw [real_inner_comm]; exact hab
   have hca : ⟪c, a⟫ = 0 := by rw [real_inner_comm]; exact hac
@@ -44,7 +44,7 @@ theorem odet {a b c : ℝ³} (hab : ⟪a, b⟫ = 0) (hac : ⟪a, c⟫ = 0) (hbc 
   linarith
 
 /-- the inner product in an orthogonal frame. -/
-theorem odec {a b c : ℝ³} (hab : ⟪a, b⟫ = 0) (hac : ⟪a, c⟫ = 0) (hbc : ⟪b, c⟫ = 0)
+private theorem odec {a b c : ℝ³} (hab : ⟪a, b⟫ = 0) (hac : ⟪a, c⟫ = 0) (hbc : ⟪b, c⟫ = 0)
     (ha : 0 < ⟪a, a⟫) (hb : 0 < ⟪b, b⟫) (hc : 0 < ⟪c, c⟫) (m q : ℝ³) :
     ⟪m, q⟫ = ⟪m, a⟫ * (⟪q, a⟫ / ⟪a, a⟫) + ⟪m, b⟫ * (⟪q, b⟫ / ⟪b, b⟫) +
       ⟪m, c⟫ * (⟪q, c⟫ / ⟪c, c⟫) := by
@@ -69,7 +69,7 @@ theorem odec {a b c : ℝ³} (hab : ⟪a, b⟫ = 0) (hac : ⟪a, c⟫ = 0) (hbc 
 
 /-- generalization of `A52.n8_closer`: lex view `(Z, d1, d2)`, facets 3 and 8 resolved down by the lex
 tail, rim `5 2 6 3` unimodal. -/
-theorem closer5263 (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) {Z d1 d2 : ℝ³}
+private theorem closer5263 (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) {Z d1 d2 : ℝ³}
     (hS : SweepSigns F Z)
     (h3 : LexPos3 (-⟪F.N 3, Z⟫) (-⟪F.N 3, d1⟫) (-⟪F.N 3, d2⟫))
     (h8 : LexPos3 (-⟪F.N 8, Z⟫) (-⟪F.N 8, d1⟫) (-⟪F.N 8, d2⟫))
@@ -107,7 +107,7 @@ set_option maxHeartbeats 1000000 in
 /-- sec. 2 core (also used in sec. 3c): at a direction `Z` in the planes of facets 3 and 8 with
 `y.Z = T.Z = 0`, `D.Z <= 0`, the lex view `(Z, J_N Q3 - J_3 Np, J)` (`J = x6 - x2`, `Np` the
 projection of `N` to `Z^perp`) closes the rim `5 2 6 3`, provided `D.T > 0` or `n3(T) >= 0`. -/
-theorem n8core (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) {Z : ℝ³} (hSZ : SweepSigns F Z)
+private theorem n8core (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) {Z : ℝ³} (hSZ : SweepSigns F Z)
     (h53 : 0 < ⟪x 3 - x 5, Z⟫) (hNZ : 0 < ⟪x 5 - x 0, Z⟫) (h3Z : ⟪F.N 3, Z⟫ = 0)
     (hyZ : ⟪x 2 - x 5, Z⟫ = 0) (hTZ : ⟪x 2 - x 6, Z⟫ = 0) (hDZ : ⟪x 4 - x 6, Z⟫ ≤ 0)
     (h8Z : ⟪F.N 8, Z⟫ = 0) (h8N : ⟪F.N 8, x 5 - x 0⟫ < 0) (hyN : 0 ≤ ⟪x 2 - x 5, x 5 - x 0⟫)
@@ -220,7 +220,7 @@ theorem n8core (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) {Z : ℝ³} (hSZ 
     linarith
 
 /-- sec. 2 on the positive branch when `D.T > 0` or `n3(T) >= 0`: the endpoint is empty. -/
-theorem n8zero_close (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t)
+private theorem n8zero_close (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t)
     (hpos : 0 < ⟪x 2 - x 5, x 5 - x 0⟫) (hZ : N8Zero x F)
     (hDT : 0 < ⟪x 4 - x 6, x 2 - x 6⟫ ∨ 0 ≤ ⟪F.N 3, x 2 - x 6⟫) : False := by
   obtain ⟨h, hh, hNZ, h3Z, hyZ, hTZ, hDZ, h8Z⟩ := hZ
@@ -256,12 +256,12 @@ theorem lp3 {a b c : ℝ} (h0 : a = 0) (h1 : b = 0) (h : 0 < c) : LexPos3 a b c 
 def c0234 : ZMod 4 → Fin 7 := ![0, 2, 3, 4]
 def c05234 : ZMod 5 → Fin 7 := ![0, 5, 2, 3, 4]
 def c01234 : ZMod 5 → Fin 7 := ![0, 1, 2, 3, 4]
-theorem c0234_inj : Function.Injective c0234 := by decide
-theorem c05234_inj : Function.Injective c05234 := by decide
-theorem c01234_inj : Function.Injective c01234 := by decide
-theorem c0234_cyc : S0xCycUD s0x_S24 c0234 {2, 3, 6} {0, 1, 4, 5, 7, 8} := by decide +kernel
-theorem c05234_cyc : S0xCycUD s0x_S24 c05234 {3, 6} {0, 1, 2, 4, 5, 7, 8} := by decide +kernel
-theorem c01234_cyc : S0xCycUD s0x_S24 c01234 {0, 2, 3, 6} {1, 4, 5, 7, 8} := by decide +kernel
+private theorem c0234_inj : Function.Injective c0234 := by decide
+private theorem c05234_inj : Function.Injective c05234 := by decide
+private theorem c01234_inj : Function.Injective c01234 := by decide
+private theorem c0234_cyc : S0xCycUD s0x_S24 c0234 {2, 3, 6} {0, 1, 4, 5, 7, 8} := by decide +kernel
+private theorem c05234_cyc : S0xCycUD s0x_S24 c05234 {3, 6} {0, 1, 2, 4, 5, 7, 8} := by decide +kernel
+private theorem c01234_cyc : S0xCycUD s0x_S24 c01234 {0, 2, 3, 6} {1, 4, 5, 7, 8} := by decide +kernel
 
 theorem lex_tri {a b c : ℝ} (h : a ≠ 0 ∨ b ≠ 0 ∨ c ≠ 0) :
     LexPos3 a b c ∨ LexPos3 (-a) (-b) (-c) := by
@@ -276,7 +276,7 @@ theorem lex_tri {a b c : ℝ} (h : a ≠ 0 ∨ b ≠ 0 ∨ c ≠ 0) :
     · exact Or.inl (Or.inr ⟨ha, Or.inl hb⟩)
   · exact Or.inl (Or.inl ha)
 
-theorem lex_nn {a b c : ℝ} (h : LexPos3 a b c) : 0 ≤ a := by
+private theorem lex_nn {a b c : ℝ} (h : LexPos3 a b c) : 0 ≤ a := by
   rcases h with h | ⟨h, -⟩
   · exact h.le
   · exact h.ge
@@ -408,7 +408,7 @@ theorem pg_LK (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t) :
   rw [hKL]; nlinarith [mul_pos hw (neg_pos.2 hK)]
 
 /-- the facet values on `D0 = D + delta v` in the frame `(x0 - x1, x2 - x1, x6 - x1)`. -/
-theorem nD0 (F : S0xFac 9 s0x_S24 x) (k : Fin 9) (δ : ℝ) :
+private theorem nD0 (F : S0xFac 9 s0x_S24 x) (k : Fin 9) (δ : ℝ) :
     ⟪F.N k, (x 4 - x 6) + δ • (x 3 - x 4)⟫ =
       ((1 - δ) * Yf x 4 0 + δ * Yf x 3 0) * (F.f k (x 0) - F.f k (x 1)) +
       ((1 - δ) * Yf x 4 1 + δ * Yf x 3 1) * (F.f k (x 2) - F.f k (x 1)) +
@@ -419,7 +419,7 @@ theorem nD0 (F : S0xFac 9 s0x_S24 x) (k : Fin 9) (δ : ℝ) :
   linear_combination (1 - δ) * e4 + δ * e3
 
 /-- `n6(D) > 0` (Astra A48 sec. 2: `n6(D) = b + L [a - (c-1)/w]`, with facet 7 for `a w > c - 1`). -/
-theorem n6D_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t) :
+private theorem n6D_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t) :
     0 < ⟪F.N 6, x 4 - x 6⟫ := by
   obtain ⟨hK, hLp, hKL⟩ := pg_LK F C
   have e3 := f_expand F 7 3
@@ -489,7 +489,7 @@ theorem n2D0_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t) (δ : 
   have hβ : 0 < (1 - δ) * Yf x 4 1 + δ * 1 := by nlinarith [mul_pos (sub_pos.2 h1) b0]
   nlinarith [mul_pos hα (neg_pos.2 f21), mul_pos hβ (neg_pos.2 f21), mul_nonneg_of_nonpos_of_nonpos hg hC.le]
 
-theorem f7_d (F : S0xFac 9 s0x_S24 x) :
+private theorem f7_d (F : S0xFac 9 s0x_S24 x) :
     F.f 7 (x 0) - F.f 7 (x 1) = -(omega3 x) * (-F.f 7 (x 1)) := by
   have e3 := f_expand F 7 3
   rw [F.zero 7 3 (by decide), F.zero 7 2 (by decide), F.zero 7 6 (by decide)] at e3
@@ -607,7 +607,7 @@ set_option maxHeartbeats 2000000 in
 multiple of `v = x3 - x4`; with `D0 = D + delta v` the foot of `6` on the line `34`, `D.T = |D0|^2 - R.D0`;
 if `R.D0 > 0` the view `D0` (lex-perturbed) closes the rim `0 2 3 4`, `0 5 2 3 4` or `0 1 2 3 4`.
 The facet-6 sign is `n6D_pos`; on `n0(D0) >= 0` facet 2 is up (`n2D0_pos`) and `1 < 0` (`AD0_pos`). -/
-theorem n8zero_dt (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t)
+private theorem n8zero_dt (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t)
     (hpos : 0 < ⟪x 2 - x 5, x 5 - x 0⟫) (hZ : N8Zero x F) :
     0 < ⟪x 4 - x 6, x 2 - x 6⟫ := by
   obtain ⟨h, hh, hNZ, h3Z, hyZ, hTZ, hDZ, h8Z⟩ := hZ
@@ -830,7 +830,7 @@ def dR (e t w : ℝ × ℝ × ℝ) : ℝ :=
   e.1 * (t.2.1 * w.2.2 - t.2.2 * w.2.1) - e.2.1 * (t.1 * w.2.2 - t.2.2 * w.1) +
     e.2.2 * (t.1 * w.2.1 - t.2.1 * w.1)
 
-theorem cb_inner {y u N : ℝ³} (yu : ⟪y, u⟫ = 0) (yN : ⟪y, N⟫ = 0) (uN : ⟪u, N⟫ = 0)
+private theorem cb_inner {y u N : ℝ³} (yu : ⟪y, u⟫ = 0) (yN : ⟪y, N⟫ = 0) (uN : ⟪u, N⟫ = 0)
     (p q : ℝ × ℝ × ℝ) : ⟪cb y u N p, cb y u N q⟫ = ipw ⟪y, y⟫ ⟪u, u⟫ ⟪N, N⟫ p q := by
   have uy : ⟪u, y⟫ = 0 := by rw [real_inner_comm]; exact yu
   have Ny : ⟪N, y⟫ = 0 := by rw [real_inner_comm]; exact yN
@@ -839,15 +839,15 @@ theorem cb_inner {y u N : ℝ³} (yu : ⟪y, u⟫ = 0) (yN : ⟪y, N⟫ = 0) (uN
     yu, yN, uN, uy, Ny, Nu]
   ring
 
-theorem cb_det (y u N : ℝ³) (e t w : ℝ × ℝ × ℝ) :
+private theorem cb_det (y u N : ℝ³) (e t w : ℝ × ℝ × ℝ) :
     Minimality.det3 (cb y u N e) (cb y u N t) (cb y u N w) = dR e t w * Minimality.det3 y u N := by
   simp only [cb, dR, Minimality.det3_expand, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
   ring
 
-theorem cb_sub (y u N : ℝ³) (p q : ℝ × ℝ × ℝ) : cb y u N p - cb y u N q = cb y u N (p - q) := by
+private theorem cb_sub (y u N : ℝ³) (p q : ℝ × ℝ × ℝ) : cb y u N p - cb y u N q = cb y u N (p - q) := by
   simp only [cb, Prod.fst_sub, Prod.snd_sub, sub_smul]; abel
 
-theorem cb_decomp {y u N : ℝ³} (yu : ⟪y, u⟫ = 0) (yN : ⟪y, N⟫ = 0) (uN : ⟪u, N⟫ = 0)
+private theorem cb_decomp {y u N : ℝ³} (yu : ⟪y, u⟫ = 0) (yN : ⟪y, N⟫ = 0) (uN : ⟪u, N⟫ = 0)
     (hy : 0 < ⟪y, y⟫) (hu : 0 < ⟪u, u⟫) (hN : 0 < ⟪N, N⟫) (w : ℝ³) :
     w = cb y u N (⟪w, y⟫ / ⟪y, y⟫, ⟪w, u⟫ / ⟪u, u⟫, ⟪w, N⟫ / ⟪N, N⟫) := by
   have hdet := odet yu yN uN hy hu hN
@@ -870,7 +870,7 @@ theorem lp_scale {a b c m : ℝ} (hm : 0 < m) (h : LexPos3 a b c) : LexPos3 (m *
   · exact Or.inr ⟨by rw [h0, mul_zero], Or.inl (mul_pos hm h)⟩
   · exact Or.inr ⟨by rw [h0, mul_zero], Or.inr ⟨by rw [h1, mul_zero], mul_pos hm h⟩⟩
 
-theorem limD {a b c : ℝ} (H : ∀ h : ℝ, 0 < h → a + h * b < 0) : LexPos3 (-a) (-b) c := by
+private theorem limD {a b c : ℝ} (H : ∀ h : ℝ, 0 < h → a + h * b < 0) : LexPos3 (-a) (-b) c := by
   rcases lt_trichotomy a 0 with ha | ha | ha
   · exact Or.inl (by linarith)
   · have := H 1 one_pos
@@ -883,7 +883,7 @@ theorem limD {a b c : ℝ} (H : ∀ h : ℝ, 0 < h → a + h * b < 0) : LexPos3 
       have e : a / (-2 * b) * b = -a / 2 := by field_simp
       linarith
 
-theorem limU {a b c : ℝ} (H : ∀ h : ℝ, 0 < h → 0 < a + h * b) : LexPos3 a b c := by
+private theorem limU {a b c : ℝ} (H : ∀ h : ℝ, 0 < h → 0 < a + h * b) : LexPos3 a b c := by
   have := limD (a := -a) (b := -b) (c := c) (fun h hh => by have := H h hh; linarith)
   simpa using this
 
@@ -893,7 +893,7 @@ def RowC (Y2 U2 N2 : ℝ) (B D1 D2 : ℝ × ℝ × ℝ) (σ0 : ℝ) (dep E T : �
     LexPos3 (σ0 * s * dR E T B) (σ0 * s * dR E T D1) (σ0 * s * dR E T D2)
 
 /-- `Gen.splitAny_of_lex3` in the coordinates of an orthogonal frame. -/
-theorem splitC (F : S0xFac 9 s0x_S24 x) {y u N : ℝ³} (yu : ⟪y, u⟫ = 0) (yN : ⟪y, N⟫ = 0)
+private theorem splitC (F : S0xFac 9 s0x_S24 x) {y u N : ℝ³} (yu : ⟪y, u⟫ = 0) (yN : ⟪y, N⟫ = 0)
     (uN : ⟪u, N⟫ = 0) (hω : Minimality.det3 y u N ≠ 0) (P : Fin 7 → ℝ × ℝ × ℝ)
     (hP : ∀ i, x i - x 5 = cb y u N (P i))
     {k : ℕ} [NeZero k] (hk : 3 ≤ k) (c : ZMod k → Fin 7) (hc : Function.Injective c)
@@ -925,7 +925,7 @@ theorem splitC (F : S0xFac 9 s0x_S24 x) {y u N : ℝ³} (yu : ⟪y, u⟫ = 0) (y
         Minimality.det3 y u N * Minimality.det3 y u N * (σ0 * s * r) := fun r => by ring
     rw [e, e, e]; exact this
 
-theorem facOf (F : S0xFac 9 s0x_S24 x) (pat : Fin 9 → Bool) (b d1 d2 : ℝ³)
+private theorem facOf (F : S0xFac 9 s0x_S24 x) (pat : Fin 9 → Bool) (b d1 d2 : ℝ³)
     (hU : ∀ t, pat t = true → LexPos3 ⟪F.N t, b⟫ ⟪F.N t, d1⟫ ⟪F.N t, d2⟫)
     (hD : ∀ t, pat t = false → LexPos3 (-⟪F.N t, b⟫) (-⟪F.N t, d1⟫) (-⟪F.N t, d2⟫)) :
     ∀ t : Fin 9,
@@ -941,26 +941,26 @@ theorem facOf (F : S0xFac 9 s0x_S24 x) (pat : Fin 9 → Bool) (b d1 d2 : ℝ³)
 
 def c35 : ZMod 5 → Fin 7 := ![3, 5, 2, 6, 4]
 def pat35 : Fin 9 → Bool := fun t => decide (t = 6 ∨ t = 7 ∨ t = 8)
-theorem c35_ok : S0xCycOK s0x_S24 c35 pat35 := by unfold S0xCycOK; decide
-theorem c35_inj : Function.Injective c35 := by decide
+private theorem c35_ok : S0xCycOK s0x_S24 c35 pat35 := by unfold S0xCycOK; decide
+private theorem c35_inj : Function.Injective c35 := by decide
 
-theorem pat35_up : ∀ t : Fin 9, pat35 t = true → t = 6 ∨ t = 7 ∨ t = 8 := by decide
-theorem pat35_dn : ∀ t : Fin 9, pat35 t = false →
+private theorem pat35_up : ∀ t : Fin 9, pat35 t = true → t = 6 ∨ t = 7 ∨ t = 8 := by decide
+private theorem pat35_dn : ∀ t : Fin 9, pat35 t = false →
     t = 0 ∨ t = 1 ∨ t = 2 ∨ t = 3 ∨ t = 4 ∨ t = 5 := by decide
-theorem patA48_up : ∀ t : Fin 9, patA48 t = true → t = 3 ∨ t = 6 ∨ t = 7 ∨ t = 8 := by decide
-theorem patA48_dn : ∀ t : Fin 9, patA48 t = false → t = 0 ∨ t = 1 ∨ t = 2 ∨ t = 4 ∨ t = 5 := by
+private theorem patA48_up : ∀ t : Fin 9, patA48 t = true → t = 3 ∨ t = 6 ∨ t = 7 ∨ t = 8 := by decide
+private theorem patA48_dn : ∀ t : Fin 9, patA48 t = false → t = 0 ∨ t = 1 ∨ t = 2 ∨ t = 4 ∨ t = 5 := by
   decide
 
-theorem rows3F : ∀ i j : Fin 5, i ≠ 0 → (j = i ∨ j = i + 1) → j ≠ 3 →
+private theorem rows3F : ∀ i j : Fin 5, i ≠ 0 → (j = i ∨ j = i + 1) → j ≠ 3 →
     (i = 1 ∧ j = 1) ∨ (i = 1 ∧ j = 2) ∨ (i = 2 ∧ j = 2) ∨ (i = 3 ∧ j = 4) ∨ (i = 4 ∧ j = 4) ∨
       (i = 4 ∧ j = 0) := by decide
-theorem rows3 : ∀ i j : ZMod 5, i ≠ 0 → (j = i ∨ j = i + 1) → j ≠ 3 →
+private theorem rows3 : ∀ i j : ZMod 5, i ≠ 0 → (j = i ∨ j = i + 1) → j ≠ 3 →
     (i = 1 ∧ j = 1) ∨ (i = 1 ∧ j = 2) ∨ (i = 2 ∧ j = 2) ∨ (i = 3 ∧ j = 4) ∨ (i = 4 ∧ j = 4) ∨
       (i = 4 ∧ j = 0) := rows3F
-theorem rows4F : ∀ i j : Fin 5, i ≠ 4 → (j = i ∨ j = i + 1) → j ≠ 2 →
+private theorem rows4F : ∀ i j : Fin 5, i ≠ 4 → (j = i ∨ j = i + 1) → j ≠ 2 →
     (i = 0 ∧ j = 0) ∨ (i = 0 ∧ j = 1) ∨ (i = 1 ∧ j = 1) ∨ (i = 2 ∧ j = 3) ∨ (i = 3 ∧ j = 3) ∨
       (i = 3 ∧ j = 4) := by decide
-theorem rows4 : ∀ i j : ZMod 5, i ≠ 4 → (j = i ∨ j = i + 1) → j ≠ 2 →
+private theorem rows4 : ∀ i j : ZMod 5, i ≠ 4 → (j = i ∨ j = i + 1) → j ≠ 2 →
     (i = 0 ∧ j = 0) ∨ (i = 0 ∧ j = 1) ∨ (i = 1 ∧ j = 1) ∨ (i = 2 ∧ j = 3) ∨ (i = 3 ∧ j = 3) ∨
       (i = 3 ∧ j = 4) := rows4F
 
@@ -994,7 +994,7 @@ structure OC (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (P : Fin 7 → ℝ �
   n3 : F.N 3 = u3 • (x 5 - x 2)
   hsw : ∀ h : ℝ, 0 < h → SweepSigns F ((x 3 - x 5) + h • (x 5 - x 0))
 
-theorem pgOfOrth (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (hO : Open38 x)
+private theorem pgOfOrth (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (hO : Open38 x)
     (hOr : Orth235 x F) : PgCtx x F s t := by
   obtain ⟨hq1, hpd, hd1, -⟩ := A43.orth235_rows F hF hO hOr
   have ht1 := (A43.hdata F hF hO hOr).1
@@ -1010,7 +1010,7 @@ theorem pgOfOrth (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (h
     rw [n5_u F]; exact mul_neg_of_pos_of_neg (by linarith) hf5
   exact ⟨hF, hO, hq1, ht1, hNP, hN5, hu5.le, Or.inl hu5⟩
 
-theorem ocOf (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (hO : Open38 x)
+private theorem ocOf (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (hO : Open38 x)
     (hOr : Orth235 x F) : ∃ (P : Fin 7 → ℝ × ℝ × ℝ) (a2 a3 g1 g2 g3 u3 : ℝ),
       OC x F P a2 a3 g1 g2 g3 u3 := by
   have C := pgOfOrth F hF hO hOr
@@ -1104,11 +1104,11 @@ macro "rowt" : tactic => `(tactic| first
 section views
 variable {F : S0xFac 9 s0x_S24 x} {P : Fin 7 → ℝ × ℝ × ℝ} {a2 a3 g1 g2 g3 u3 : ℝ}
 
-theorem OC.hω (O : OC x F P a2 a3 g1 g2 g3 u3) :
+private theorem OC.hω (O : OC x F P a2 a3 g1 g2 g3 u3) :
     Minimality.det3 (x 2 - x 5) (x 3 - x 5) (x 5 - x 0) ≠ 0 :=
   odet O.yu O.yN O.uN O.hY O.hU O.hN
 
-theorem OC.ev2 (O : OC x F P a2 a3 g1 g2 g3 u3) (i j k l : Fin 7) :
+private theorem OC.ev2 (O : OC x F P a2 a3 g1 g2 g3 u3) (i j k l : Fin 7) :
     ⟪x i - x j, x k - x l⟫ = ipw ⟪x 2 - x 5, x 2 - x 5⟫ ⟪x 3 - x 5, x 3 - x 5⟫ ⟪x 5 - x 0, x 5 - x 0⟫
       (P i - P j) (P k - P l) := by
   have hd : ∀ i j : Fin 7, x i - x j = cb (x 2 - x 5) (x 3 - x 5) (x 5 - x 0) (P i - P j) := by
@@ -1116,45 +1116,45 @@ theorem OC.ev2 (O : OC x F P a2 a3 g1 g2 g3 u3) (i j k l : Fin 7) :
     rw [← cb_sub, ← O.hP i, ← O.hP j]; abel
   rw [hd i j, hd k l, cb_inner O.yu O.yN O.uN]
 
-theorem OC.evc (O : OC x F P a2 a3 g1 g2 g3 u3) (i j : Fin 7) (q : ℝ × ℝ × ℝ) :
+private theorem OC.evc (O : OC x F P a2 a3 g1 g2 g3 u3) (i j : Fin 7) (q : ℝ × ℝ × ℝ) :
     ⟪x i - x j, cb (x 2 - x 5) (x 3 - x 5) (x 5 - x 0) q⟫ =
       ipw ⟪x 2 - x 5, x 2 - x 5⟫ ⟪x 3 - x 5, x 3 - x 5⟫ ⟪x 5 - x 0, x 5 - x 0⟫ (P i - P j) q := by
   have hd : x i - x j = cb (x 2 - x 5) (x 3 - x 5) (x 5 - x 0) (P i - P j) := by
     rw [← cb_sub, ← O.hP i, ← O.hP j]; abel
   rw [hd, cb_inner O.yu O.yN O.uN]
 
-theorem OC.n3v (O : OC x F P a2 a3 g1 g2 g3 u3) (w : ℝ³) :
+private theorem OC.n3v (O : OC x F P a2 a3 g1 g2 g3 u3) (w : ℝ³) :
     ⟪F.N 3, w⟫ = -(u3 * ⟪x 2 - x 5, w⟫) := by
   rw [O.n3, real_inner_smul_left, show x 5 - x 2 = -(x 2 - x 5) by abel, inner_neg_left]; ring
 
-theorem swi (V : ℝ³) (h : ℝ) (u N : ℝ³) : ⟪V, u + h • N⟫ = ⟪V, u⟫ + h * ⟪V, N⟫ := by
+private theorem swi (V : ℝ³) (h : ℝ) (u N : ℝ³) : ⟪V, u + h • N⟫ = ⟪V, u⟫ + h * ⟪V, N⟫ := by
   rw [inner_add_right, real_inner_smul_right]
 
-theorem cbu : x 3 - x 5 = cb (x 2 - x 5) (x 3 - x 5) (x 5 - x 0) (0, 1, 0) := by simp [cb]
-theorem cbN : x 5 - x 0 = cb (x 2 - x 5) (x 3 - x 5) (x 5 - x 0) (0, 0, 1) := by simp [cb]
-theorem cbmN : x 0 - x 5 = cb (x 2 - x 5) (x 3 - x 5) (x 5 - x 0) (0, 0, -1) := by
+private theorem cbu : x 3 - x 5 = cb (x 2 - x 5) (x 3 - x 5) (x 5 - x 0) (0, 1, 0) := by simp [cb]
+private theorem cbN : x 5 - x 0 = cb (x 2 - x 5) (x 3 - x 5) (x 5 - x 0) (0, 0, 1) := by simp [cb]
+private theorem cbmN : x 0 - x 5 = cb (x 2 - x 5) (x 3 - x 5) (x 5 - x 0) (0, 0, -1) := by
   simp only [cb, zero_smul, zero_add, neg_smul, one_smul]; abel
-theorem cby : x 2 - x 5 = cb (x 2 - x 5) (x 3 - x 5) (x 5 - x 0) (1, 0, 0) := by simp [cb]
-theorem cbmy : x 5 - x 2 = cb (x 2 - x 5) (x 3 - x 5) (x 5 - x 0) (-1, 0, 0) := by
+private theorem cby : x 2 - x 5 = cb (x 2 - x 5) (x 3 - x 5) (x 5 - x 0) (1, 0, 0) := by simp [cb]
+private theorem cbmy : x 5 - x 2 = cb (x 2 - x 5) (x 3 - x 5) (x 5 - x 0) (-1, 0, 0) := by
   simp only [cb, zero_smul, add_zero, neg_smul, one_smul]; abel
-theorem cbZ (h0 : ℝ) : (x 3 - x 5) + h0 • (x 5 - x 0) = cb (x 2 - x 5) (x 3 - x 5) (x 5 - x 0) (0, 1, h0) := by
+private theorem cbZ (h0 : ℝ) : (x 3 - x 5) + h0 • (x 5 - x 0) = cb (x 2 - x 5) (x 3 - x 5) (x 5 - x 0) (0, 1, h0) := by
   simp [cb]
 
 /-- facet signs along the lex direction `(u, N, ·)` (limits of the sweep). -/
-theorem OC.swD (O : OC x F P a2 a3 g1 g2 g3 u3) (t : Fin 9)
+private theorem OC.swD (O : OC x F P a2 a3 g1 g2 g3 u3) (t : Fin 9)
     (ht : ∀ h : ℝ, 0 < h → SweepSigns F ((x 3 - x 5) + h • (x 5 - x 0)) →
       ⟪F.N t, (x 3 - x 5) + h • (x 5 - x 0)⟫ < 0) (c : ℝ) :
     LexPos3 (-⟪F.N t, x 3 - x 5⟫) (-⟪F.N t, x 5 - x 0⟫) c :=
   limD (fun h hh => by have := ht h hh (O.hsw h hh); rwa [swi] at this)
 
-theorem OC.swU (O : OC x F P a2 a3 g1 g2 g3 u3) (t : Fin 9)
+private theorem OC.swU (O : OC x F P a2 a3 g1 g2 g3 u3) (t : Fin 9)
     (ht : ∀ h : ℝ, 0 < h → SweepSigns F ((x 3 - x 5) + h • (x 5 - x 0)) →
       0 < ⟪F.N t, (x 3 - x 5) + h • (x 5 - x 0)⟫) (c : ℝ) :
     LexPos3 ⟪F.N t, x 3 - x 5⟫ ⟪F.N t, x 5 - x 0⟫ c :=
   limU (fun h hh => by have := ht h hh (O.hsw h hh); rwa [swi] at this)
 
 /-- **3a** (`F < 1`): lex view `(u, N, y)`, rim `3 5 2 6 4`, base `35`, split at 2. -/
-theorem OC.splitV1 (O : OC x F P a2 a3 g1 g2 g3 u3) (hF1 : g1 < 1) : Gen.SplitAny F := by
+private theorem OC.splitV1 (O : OC x F P a2 a3 g1 g2 g3 u3) (hF1 : g1 < 1) : Gen.SplitAny F := by
   have hn8 : 0 < ⟪F.N 8, x 3 - x 5⟫ := A52.fp F 8 3 5 (by decide) (by decide)
   have yN := O.yN; have yu := O.yu; have hY := O.hY; have hU := O.hU; have hN := O.hN
   have hu3 := O.hu3; have hg1 := O.hg1; have ha2 := O.ha2; have ha31 := O.ha31
@@ -1198,7 +1198,7 @@ theorem OC.splitV1 (O : OC x F P a2 a3 g1 g2 g3 u3) (hF1 : g1 < 1) : Gen.SplitAn
       simp only [O.P2, O.P3, O.P5, O.P4]; rowt
 
 /-- **3b** (`F > 1`, `H < K0`): lex view `(u, N, -y)`, rim `0 4 6 2 5`, base `62`, split at 4. -/
-theorem OC.splitV2 (O : OC x F P a2 a3 g1 g2 g3 u3) (hF1 : 1 < g1) (hK : a2 < g2) :
+private theorem OC.splitV2 (O : OC x F P a2 a3 g1 g2 g3 u3) (hF1 : 1 < g1) (hK : a2 < g2) :
     Gen.SplitAny F := by
   have hn8 : 0 < ⟪F.N 8, x 3 - x 5⟫ := A52.fp F 8 3 5 (by decide) (by decide)
   have yN := O.yN; have yu := O.yu; have hY := O.hY; have hU := O.hU; have hN := O.hN
@@ -1252,7 +1252,7 @@ theorem OC.splitV2 (O : OC x F P a2 a3 g1 g2 g3 u3) (hF1 : 1 < g1) (hK : a2 < g2
 
 /-- **3c**, `z4(h0) > 0` (`F >= 1`, facet 8 not down at `Z0 = u + h0 N`, `z6(h0) = 0`): lex view
 `(Z0, -N, y)`, rim `3 5 2 6 4`, base `35`, split at 6. -/
-theorem OC.splitV3 (O : OC x F P a2 a3 g1 g2 g3 u3) (hF1 : 1 ≤ g1) {h0 : ℝ} (hh0 : 0 < h0)
+private theorem OC.splitV3 (O : OC x F P a2 a3 g1 g2 g3 u3) (hF1 : 1 ≤ g1) {h0 : ℝ} (hh0 : 0 < h0)
     (hz6 : g2 * ⟪x 3 - x 5, x 3 - x 5⟫ + g3 * h0 * ⟪x 5 - x 0, x 5 - x 0⟫ = 0)
     (hz4 : 0 < a2 * ⟪x 3 - x 5, x 3 - x 5⟫ + a3 * h0 * ⟪x 5 - x 0, x 5 - x 0⟫)
     (h8 : 0 ≤ ⟪F.N 8, (x 3 - x 5) + h0 • (x 5 - x 0)⟫) : Gen.SplitAny F := by
@@ -1315,7 +1315,7 @@ theorem OC.splitV3 (O : OC x F P a2 a3 g1 g2 g3 u3) (hF1 : 1 ≤ g1) {h0 : ℝ} 
 
 /-- **3c**, `z4(h0) < 0` (`F = 1`, facet 8 up at `Z0`): lex view `(Z0, N, -y)`, rim `0 4 6 2 5`,
 base `50`, split at 6. -/
-theorem OC.splitV4 (O : OC x F P a2 a3 g1 g2 g3 u3) (hF1 : g1 = 1) {h0 : ℝ} (hh0 : 0 < h0)
+private theorem OC.splitV4 (O : OC x F P a2 a3 g1 g2 g3 u3) (hF1 : g1 = 1) {h0 : ℝ} (hh0 : 0 < h0)
     (hz6 : g2 * ⟪x 3 - x 5, x 3 - x 5⟫ + g3 * h0 * ⟪x 5 - x 0, x 5 - x 0⟫ = 0)
     (hz4 : a2 * ⟪x 3 - x 5, x 3 - x 5⟫ + a3 * h0 * ⟪x 5 - x 0, x 5 - x 0⟫ < 0)
     (h8 : 0 < ⟪F.N 8, (x 3 - x 5) + h0 • (x 5 - x 0)⟫) : Gen.SplitAny F := by
@@ -1364,7 +1364,7 @@ theorem OC.splitV4 (O : OC x F P a2 a3 g1 g2 g3 u3) (hF1 : g1 = 1) {h0 : ℝ} (h
       simp only [O.P0, O.P2, O.P5, O.P6]; rowt
 
 /-- **sec. 3** on the frame: a split, or the parallel edge (`LexAny` excluded). -/
-theorem OC.main (O : OC x F P a2 a3 g1 g2 g3 u3) (hL : ¬ Gen.LexAny F) :
+private theorem OC.main (O : OC x F P a2 a3 g1 g2 g3 u3) (hL : ¬ Gen.LexAny F) :
     Gen.SplitAny F ∨ A48.ParEdge x := by
   have yN := O.yN; have yu := O.yu; have hY := O.hY; have hU := O.hU; have hN := O.hN
   have hu3 := O.hu3; have hg1 := O.hg1; have ha2 := O.ha2; have ha31 := O.ha31; have hg3 := O.hg3

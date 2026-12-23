@@ -19,7 +19,7 @@ open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt
   Minimality.SeamT1Neg Minimality.SeamT1Wire Minimality.OpenSeven Minimality.MidG0SeamT1
 
 /-- affine sign transfer to frame coordinates (copy of a private lemma). -/
-theorem aff_frameY {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+private theorem aff_frameY {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hE : (frameE x 1 0 2 6).det ≠ 0) (t : Fin 9) (i : Fin 7) :
     F.f t (x i) = F.f t (x 1) +
       frameY x 1 0 2 6 i 0 * (F.f t (x 0) - F.f t (x 1)) +
@@ -48,7 +48,7 @@ theorem aff_frameY {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   linarith
 
 /-- small perturbations keep the strict signs of finitely many functionals. -/
-theorem ev_signs {m : ℕ} (N : Fin m → ℝ³) (K : Finset (Fin m)) (v w : ℝ³) :
+private theorem ev_signs {m : ℕ} (N : Fin m → ℝ³) (K : Finset (Fin m)) (v w : ℝ³) :
     ∀ᶠ e in 𝓝 (0 : ℝ), ∀ k ∈ K, (0 < ⟪N k, v⟫ → 0 < ⟪N k, v + e • w⟫) ∧
       (⟪N k, v⟫ < 0 → ⟪N k, v + e • w⟫ < 0) := by
   refine (Filter.eventually_all_finset K).2 fun k _ => ?_
@@ -66,7 +66,7 @@ theorem ev_signs {m : ℕ} (N : Fin m → ℝ³) (K : Finset (Fin m)) (v w : ℝ
 /-- the rim `0, 2, 6, 4`. -/
 abbrev c4 : ZMod 4 → Fin 7 := ![0, 2, 6, 4]
 
-theorem isRupert_t1_s_lt_one {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
+private theorem isRupert_t1_s_lt_one {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (ctx : T1Ctx x F s t) (hs1 : s < 1) : IsRupert (univ.image x) := by
   obtain ⟨_, _, _, _, hs, ht0, hx3, _⟩ := id ctx.hM.1
   have ht : t = 1 := t_eq_one F hs ht0 hx3 ctx.hg ctx.hγ

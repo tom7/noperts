@@ -60,7 +60,7 @@ theorem not_triGenFar_of_parallel {V Q1 Q2 : Finset ℝ³} {v p q : ℝ³} (f1 f
 noncomputable def baryMap (fa fb : ℝ³ →ᵃ[ℝ] ℝ) (ca cb : ℝ) : ℝ³ →ᵃ[ℝ] ℝ :=
   ca⁻¹ • fa + cb⁻¹ • fb - AffineMap.const ℝ ℝ³ (1 : ℝ)
 
-theorem baryMap_apply (fa fb : ℝ³ →ᵃ[ℝ] ℝ) (ca cb : ℝ) (y : ℝ³) :
+private theorem baryMap_apply (fa fb : ℝ³ →ᵃ[ℝ] ℝ) (ca cb : ℝ) (y : ℝ³) :
     baryMap fa fb ca cb y = fa y / ca + fb y / cb - 1 := by
   simp [baryMap, div_eq_inv_mul]
 
@@ -107,7 +107,7 @@ theorem facet_neg_of_index {x : Fin 7 → ℝ³} {P : Finset (Fin 7)} {f : ℝ³
   exact (h i).2 (fun hi => hpP (Finset.mem_image_of_mem x hi))
 
 /-- Three distinct labelled points are not collinear. -/
-theorem ncol_of_index {x : Fin 7 → ℝ³} (hx : Function.Injective x)
+private theorem ncol_of_index {x : Fin 7 → ℝ³} (hx : Function.Injective x)
     (hgen : NoThreeCollinear (univ.image x)) (i j k : Fin 7) (hij : i ≠ j) (hik : i ≠ k)
     (hjk : j ≠ k) : ∀ c : ℝ, x k - x i ≠ c • (x j - x i) := by
   have hxV : ∀ i, x i ∈ univ.image x := fun i => Finset.mem_image_of_mem x (Finset.mem_univ i)

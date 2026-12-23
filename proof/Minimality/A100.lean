@@ -80,7 +80,7 @@ theorem lexpos3_nonneg {a b c : ℝ} (h : LexPos3 a b c) : 0 ≤ a := by
   · exact h.le
   · exact h.ge
 
-theorem N_ne_zero100 (F : S0xFac 9 s0x_S24 x) (k : Fin 9) : F.N k ≠ 0 := by
+private theorem N_ne_zero100 (F : S0xFac 9 s0x_S24 x) (k : Fin 9) : F.N k ≠ 0 := by
   have hq : ∃ q : Fin 7, q ∉ s0x_S24 k := by revert k; decide
   have hp : ∃ p : Fin 7, p ∈ s0x_S24 k := by revert k; decide
   obtain ⟨q, hq⟩ := hq

@@ -49,14 +49,14 @@ structure Sc4 (p m h κ u v0 R lam θ d Q D4 R0 L : ℝ) : Prop where
 
 variable {p m h κ u v0 R lam θ d Q D4 R0 L : ℝ}
 
-theorem Q_pos4 (c : Sc4 p m h κ u v0 R lam θ d Q D4 R0 L) : 0 < Q := by
+private theorem Q_pos4 (c : Sc4 p m h κ u v0 R lam θ d Q D4 R0 L) : 0 < Q := by
   rw [c.eQ]; have := c.hR0; have := c.hθ0; have := c.hθ1
   have : 0 < R0 + θ * (1 - θ) := by nlinarith [mul_pos c.hθ0 (sub_pos.2 c.hθ1)]
   exact mul_pos (mul_pos c.hp c.hd) this
 
-theorem m_pos4 (c : Sc4 p m h κ u v0 R lam θ d Q D4 R0 L) : 0 < m := lt_of_le_of_lt c.hκ0 c.hκm
+private theorem m_pos4 (c : Sc4 p m h κ u v0 R lam θ d Q D4 R0 L) : 0 < m := lt_of_le_of_lt c.hκ0 c.hκm
 
-theorem m_le4 (c : Sc4 p m h κ u v0 R lam θ d Q D4 R0 L) : m ≤ lam * (1 - lam) := by
+private theorem m_le4 (c : Sc4 p m h κ u v0 R lam θ d Q D4 R0 L) : m ≤ lam * (1 - lam) := by
   have hQ := Q_pos4 c
   have h1 : m * u * θ ≤ lam * (θ - lam) := le_trans c.hQmu c.hQv
   have hm := m_pos4 c
@@ -67,12 +67,12 @@ theorem m_le4 (c : Sc4 p m h κ u v0 R lam θ d Q D4 R0 L) : m ≤ lam * (1 - la
   have := le_trans h3 h4
   exact le_of_mul_le_mul_right (by linarith) c.hθ0
 
-theorem p_lt_v04 (c : Sc4 p m h κ u v0 R lam θ d Q D4 R0 L) : p < v0 := by
+private theorem p_lt_v04 (c : Sc4 p m h κ u v0 R lam θ d Q D4 R0 L) : p < v0 := by
   have := m_pos4 c
   have h1 : p * u < v0 * u := by nlinarith [c.ep, c.hu, c.hv01]
   exact lt_of_mul_lt_mul_right h1 (by linarith [c.hu])
 
-theorem p_ge4 (c : Sc4 p m h κ u v0 R lam θ d Q D4 R0 L) : v0 - m ≤ p := by
+private theorem p_ge4 (c : Sc4 p m h κ u v0 R lam θ d Q D4 R0 L) : v0 - m ≤ p := by
   have := m_pos4 c
   nlinarith [c.ep, c.hu, c.hv0, c.hv01, mul_pos this c.hv0]
 
@@ -81,11 +81,11 @@ theorem X4_ge4
     (hG : R * (1 - θ) - D4 * R0 + L * (Q + κ * (R + D4 * θ)) ≤ 0) :
     (R * (1 - θ) + κ * θ) + L * (Q + κ * (R + D4 * θ)) ≤ D4 * R0 + κ * θ := by linarith
 
-theorem Y4_sub4 (hD : h * (1 - θ) - p * R0 < L * (Q - κ * (p * θ + h))) (hD4 : 0 < D4) :
+private theorem Y4_sub4 (hD : h * (1 - θ) - p * R0 < L * (Q - κ * (p * θ + h))) (hD4 : 0 < D4) :
     (Q + h * (D4 * (1 - θ) - κ)) - p * (D4 * R0 + κ * θ) < (1 + D4 * L) * (Q - κ * (p * θ + h)) := by
   nlinarith [mul_lt_mul_of_pos_left hD hD4]
 
-theorem Y4_lt_p1_4 (c : Sc4 p m h κ u v0 R lam θ d Q D4 R0 L)
+private theorem Y4_lt_p1_4 (c : Sc4 p m h κ u v0 R lam θ d Q D4 R0 L)
     (hD : h * (1 - θ) - p * R0 < L * (Q - κ * (p * θ + h)))
     (hG : R * (1 - θ) - D4 * R0 + L * (Q + κ * (R + D4 * θ)) ≤ 0) :
     Q + h * (D4 * (1 - θ) - κ) < (p + 1) * (D4 * R0 + κ * θ) := by
@@ -112,13 +112,13 @@ theorem Y4_lt_p1_4 (c : Sc4 p m h κ u v0 R lam θ d Q D4 R0 L)
     have h2 : (1 + D4 * L) * Q ≤ Q + L * Q := by nlinarith [mul_nonneg c.hL0.le hQ.le, mul_nonneg (sub_nonneg.2 hD4L) (mul_nonneg c.hL0.le hQ.le)]
     nlinarith [mul_nonneg c.hL0.le hQ.le]
 
-theorem K_gt_one4 (c : Sc4 p m h κ u v0 R lam θ d Q D4 R0 L) {K : ℝ}
+private theorem K_gt_one4 (c : Sc4 p m h κ u v0 R lam θ d Q D4 R0 L) {K : ℝ}
     (hK : K * v0 = (u - h) * v0 + h * u) : 1 < K := by
   have : v0 < K * v0 := by nlinarith [c.hh, c.hu, c.hv0, c.hv01]
   by_contra hc; push Not at hc
   nlinarith [c.hv0]
 
-theorem K_ge_p1_4 (c : Sc4 p m h κ u v0 R lam θ d Q D4 R0 L) {K : ℝ}
+private theorem K_ge_p1_4 (c : Sc4 p m h κ u v0 R lam θ d Q D4 R0 L) {K : ℝ}
     (hK : K * v0 = (u - h) * v0 + h * u) (hv : v0 ≤ 1 / 2) : p + 1 ≤ K := by
   have hp := p_lt_v04 c
   have h1 : u - p ≤ h := by linarith [c.hup]
@@ -127,7 +127,7 @@ theorem K_ge_p1_4 (c : Sc4 p m h κ u v0 R lam θ d Q D4 R0 L) {K : ℝ}
     nlinarith [mul_le_mul_of_nonneg_right h1 (show 0 ≤ u - v0 by linarith [c.hu, c.hv01]), c.hp, c.hu]
   exact le_of_mul_le_mul_right key c.hv0
 
-theorem final28 (c : Sc4 p m h κ u v0 R lam θ d Q D4 R0 L) {K : ℝ}
+private theorem final28 (c : Sc4 p m h κ u v0 R lam θ d Q D4 R0 L) {K : ℝ}
     (hK : K * v0 = (u - h) * v0 + h * u) (hv : 1 / 2 < v0) :
     h * ((1 - lam) * (1 - p * L) - p) < p * θ * (K - (1 - lam)) := by
   have hσ : 0 < 1 - θ := sub_pos.2 c.hθ1
@@ -155,7 +155,7 @@ theorem final28 (c : Sc4 p m h κ u v0 R lam θ d Q D4 R0 L) {K : ℝ}
   exact lt_of_mul_lt_mul_left this c.hv0.le
 
 /-- (26) -/
-theorem eq26_4 (c : Sc4 p m h κ u v0 R lam θ d Q D4 R0 L)
+private theorem eq26_4 (c : Sc4 p m h κ u v0 R lam θ d Q D4 R0 L)
     (hG : R * (1 - θ) - D4 * R0 + L * (Q + κ * (R + D4 * θ)) ≤ 0) :
     (p * (1 - θ) + p * L * κ) * (R + d * θ) ≤ (1 - p * L) * Q := by
   have hR : 0 < R := lt_of_lt_of_le c.hv0 c.hRv
@@ -179,7 +179,7 @@ theorem eq26_4 (c : Sc4 p m h κ u v0 R lam θ d Q D4 R0 L)
   rw [hq0, add_zero] at e2
   nlinarith [mul_nonpos_of_nonneg_of_nonpos c.hp.le h2]
 
-theorem YK_big4 (c : Sc4 p m h κ u v0 R lam θ d Q D4 R0 L) {K : ℝ}
+private theorem YK_big4 (c : Sc4 p m h κ u v0 R lam θ d Q D4 R0 L) {K : ℝ}
     (hK : K * v0 = (u - h) * v0 + h * u) (hv : 1 / 2 < v0)
     (hG : R * (1 - θ) - D4 * R0 + L * (Q + κ * (R + D4 * θ)) ≤ 0) :
     Q + h * (D4 * (1 - θ) - κ) < K * (D4 * R0 + κ * θ) := by
@@ -253,7 +253,7 @@ theorem YK4 (c : Sc4 p m h κ u v0 R lam θ d Q D4 R0 L) {K : ℝ}
   · exact YK_big4 c hK (not_le.1 hv) hG
 
 /-- (29): `(1+dL) T' > b0 A0` -/
-theorem eq29_4 (c : Sc4 p m h κ u v0 R lam θ d Q D4 R0 L)
+private theorem eq29_4 (c : Sc4 p m h κ u v0 R lam θ d Q D4 R0 L)
     (hD : h * (1 - θ) - p * R0 < L * (Q - κ * (p * θ + h))) :
     (d * (1 - θ) - κ) * (p * θ + h) < (1 + d * L) * (Q - κ * (p * θ + h)) := by
   have e : d * (h * (1 - θ) - p * R0) = d * (1 - θ) * (p * θ + h) - Q := by
@@ -262,7 +262,7 @@ theorem eq29_4 (c : Sc4 p m h κ u v0 R lam θ d Q D4 R0 L)
   nlinarith
 
 /-- the cap `hR <= pd(R0 + θ)` gives `Q - h B' >= θ (T' - pθ b0)` -/
-theorem cap30_4 (c : Sc4 p m h κ u v0 R lam θ d Q D4 R0 L) :
+private theorem cap30_4 (c : Sc4 p m h κ u v0 R lam θ d Q D4 R0 L) :
     θ * ((Q - κ * (p * θ + h)) - p * θ * (d * (1 - θ) - κ)) ≤ Q - h * (R * (1 - θ) + κ * θ) := by
   have hσ : 0 < 1 - θ := sub_pos.2 c.hθ1
   have := mul_le_mul_of_nonneg_left c.k4 hσ.le

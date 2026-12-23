@@ -18,7 +18,7 @@ open Finset
 open scoped RealInnerProductSpace
 
 /-- The case `(u × w)₀ ≠ 0` of `dot_zero_of_parallel`. -/
-theorem dot_zero_of_parallel₀ {p0 p1 p2 q0 q1 q2 u0 u1 u2 w0 w1 w2 d0 d1 d2 : ℝ}
+private theorem dot_zero_of_parallel₀ {p0 p1 p2 q0 q1 q2 u0 u1 u2 w0 w1 w2 d0 d1 d2 : ℝ}
     (pu : p0 * u0 + p1 * u1 + p2 * u2 = 0) (pw : p0 * w0 + p1 * w1 + p2 * w2 = 0)
     (qu : q0 * u0 + q1 * u1 + q2 * u2 = 0) (qw : q0 * w0 + q1 * w1 + q2 * w2 = 0)
     (hm : u1 * w2 - u2 * w1 ≠ 0)
@@ -56,7 +56,7 @@ theorem dot_zero_of_parallel₀ {p0 p1 p2 q0 q1 q2 u0 u1 u2 w0 w1 w2 d0 d1 d2 : 
 
 /-- Linear algebra in coordinates: if `p` and `q` are both orthogonal to `u` and
 `w` with `u × w ≠ 0`, and `q ≠ 0`, then `q · d = 0` implies `p · d = 0`. -/
-theorem dot_zero_of_parallel {p0 p1 p2 q0 q1 q2 u0 u1 u2 w0 w1 w2 d0 d1 d2 : ℝ}
+private theorem dot_zero_of_parallel {p0 p1 p2 q0 q1 q2 u0 u1 u2 w0 w1 w2 d0 d1 d2 : ℝ}
     (pu : p0 * u0 + p1 * u1 + p2 * u2 = 0) (pw : p0 * w0 + p1 * w1 + p2 * w2 = 0)
     (qu : q0 * u0 + q1 * u1 + q2 * u2 = 0) (qw : q0 * w0 + q1 * w1 + q2 * w2 = 0)
     (hm : u1 * w2 - u2 * w1 ≠ 0 ∨ u2 * w0 - u0 * w2 ≠ 0 ∨ u0 * w1 - u1 * w0 ≠ 0)
@@ -84,7 +84,7 @@ theorem dot_zero_of_parallel {p0 p1 p2 q0 q1 q2 u0 u1 u2 w0 w1 w2 d0 d1 d2 : ℝ
 
 /-- Two affine functions on `ℝ³` vanishing on three non-collinear points `a, b, c`
 (with `f2` not constant) vanish together: `f2 y = 0 → f1 y = 0`. -/
-theorem affine_zero_of_zero_three (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ) {a b c y z : ℝ³}
+private theorem affine_zero_of_zero_three (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ) {a b c y z : ℝ³}
     (hm : cross (b - a) (c - a) ≠ 0)
     (h1a : f1 a = 0) (h1b : f1 b = 0) (h1c : f1 c = 0)
     (h2a : f2 a = 0) (h2b : f2 b = 0) (h2c : f2 c = 0) (h2z : f2 z ≠ 0) (h2y : f2 y = 0) :
@@ -112,7 +112,7 @@ theorem affine_zero_of_zero_three (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ) {a b c y z : �
   linear_combination this + h1a
 
 /-- Collinear: `c - a` is a multiple of `b - a` (for `a ≠ b`). -/
-theorem exists_smul_of_cross_eq_zero {a b c : ℝ³} (hab : a ≠ b)
+private theorem exists_smul_of_cross_eq_zero {a b c : ℝ³} (hab : a ≠ b)
     (h : cross (b - a) (c - a) = 0) : ∃ t : ℝ, c - a = t • (b - a) := by
   have c0 := congrArg (fun v : ℝ³ => v 0) h
   have c1 := congrArg (fun v : ℝ³ => v 1) h
@@ -137,7 +137,7 @@ theorem exists_smul_of_cross_eq_zero {a b c : ℝ³} (hab : a ≠ b)
     · linarith only [c1]
 
 /-- Three distinct collinear points: one lies on the segment of the other two. -/
-theorem mem_segment_of_cross_eq_zero {a b c : ℝ³} (hab : a ≠ b)
+private theorem mem_segment_of_cross_eq_zero {a b c : ℝ³} (hab : a ≠ b)
     (h : cross (b - a) (c - a) = 0) :
     c ∈ segment ℝ a b ∨ b ∈ segment ℝ a c ∨ a ∈ segment ℝ c b := by
   obtain ⟨t, ht⟩ := exists_smul_of_cross_eq_zero hab h
@@ -206,7 +206,7 @@ theorem card_inter_le_two_of_facets {V F1 F2 : Finset ℝ³}
 
 /-- A point on a (nonconstant) affine function's zero plane through three
 non-collinear points is an affine combination of them. -/
-theorem exists_affine_repr (f : ℝ³ →ᵃ[ℝ] ℝ) {x0 x1 x2 x3 z : ℝ³}
+private theorem exists_affine_repr (f : ℝ³ →ᵃ[ℝ] ℝ) {x0 x1 x2 x3 z : ℝ³}
     (hm : cross (x1 - x0) (x2 - x0) ≠ 0)
     (h0 : f x0 = 0) (h1 : f x1 = 0) (h2 : f x2 = 0) (h3 : f x3 = 0) (hz : f z ≠ 0) :
     ∃ α β : ℝ, x3 = x0 + α • (x1 - x0) + β • (x2 - x0) := by
@@ -264,14 +264,14 @@ theorem exists_affine_repr (f : ℝ³ →ᵃ[ℝ] ℝ) {x0 x1 x2 x3 z : ℝ³}
   rw [hdi]; ring
 
 /-- An affine function at an affine combination. -/
-theorem affine_at_comb (g : ℝ³ →ᵃ[ℝ] ℝ) (x0 x1 x2 : ℝ³) (α β : ℝ) :
+private theorem affine_at_comb (g : ℝ³ →ᵃ[ℝ] ℝ) (x0 x1 x2 : ℝ³) (α β : ℝ) :
     g (x0 + α • (x1 - x0) + β • (x2 - x0)) = g x0 + α * (g x1 - g x0) + β * (g x2 - g x0) := by
   obtain ⟨K, a, b, c, e⟩ := affine_xyz g
   simp only [e, PiLp.add_apply, PiLp.smul_apply, PiLp.sub_apply, smul_eq_mul]; ring
 
 /-- Three points where an affine function vanishes at two and not at the third
 are not collinear. -/
-theorem cross_ne_of_affine {g : ℝ³ →ᵃ[ℝ] ℝ} {x0 x1 x2 : ℝ³} (h01 : x0 ≠ x1)
+private theorem cross_ne_of_affine {g : ℝ³ →ᵃ[ℝ] ℝ} {x0 x1 x2 : ℝ³} (h01 : x0 ≠ x1)
     (g0 : g x0 = 0) (g1 : g x1 = 0) (g2 : g x2 ≠ 0) : cross (x1 - x0) (x2 - x0) ≠ 0 := by
   intro hc
   obtain ⟨t, ht⟩ := exists_smul_of_cross_eq_zero h01 hc
@@ -284,7 +284,7 @@ theorem cross_ne_of_affine {g : ℝ³ →ᵃ[ℝ] ℝ} {x0 x1 x2 : ℝ³} (h01 :
 (an affine `f` vanishing there, nonconstant), the pairs `x0x1`, `x0x2`, `x0x3`
 cannot all be sides cut out by other facets `g1`, `g2`, `g3` (each vanishing on
 its pair and negative on the other two points). -/
-theorem not_three_sides_at_vertex {f g1 g2 g3 : ℝ³ →ᵃ[ℝ] ℝ} {x0 x1 x2 x3 z : ℝ³}
+private theorem not_three_sides_at_vertex {f g1 g2 g3 : ℝ³ →ᵃ[ℝ] ℝ} {x0 x1 x2 x3 z : ℝ³}
     (f0 : f x0 = 0) (f1 : f x1 = 0) (f2 : f x2 = 0) (f3 : f x3 = 0) (fz : f z ≠ 0)
     (a0 : g1 x0 = 0) (a1 : g1 x1 = 0) (a2 : g1 x2 < 0) (a3 : g1 x3 < 0)
     (b0 : g2 x0 = 0) (b2 : g2 x2 = 0) (b1 : g2 x1 < 0) (b3 : g2 x3 < 0)
@@ -304,7 +304,7 @@ theorem not_three_sides_at_vertex {f g1 g2 g3 : ℝ³ →ᵃ[ℝ] ℝ} {x0 x1 x2
 /-- **No triangle of sides.** If `x0x1`, `x0x2`, `x1x2` are all sides of the
 quadrilateral facet `x0 x1 x2 x3` (cut out by facets `g1`, `g2`, `g3`), then
 `x3` lies in the triangle `x0 x1 x2`. -/
-theorem mem_triangle_of_three_sides {f g1 g2 g3 : ℝ³ →ᵃ[ℝ] ℝ} {x0 x1 x2 x3 z : ℝ³}
+private theorem mem_triangle_of_three_sides {f g1 g2 g3 : ℝ³ →ᵃ[ℝ] ℝ} {x0 x1 x2 x3 z : ℝ³}
     (f0 : f x0 = 0) (f1 : f x1 = 0) (f2 : f x2 = 0) (f3 : f x3 = 0) (fz : f z ≠ 0)
     (a0 : g1 x0 = 0) (a1 : g1 x1 = 0) (a2 : g1 x2 < 0) (a3 : g1 x3 < 0)
     (b0 : g2 x0 = 0) (b2 : g2 x2 = 0) (b1 : g2 x1 < 0) (b3 : g2 x3 < 0)
@@ -480,7 +480,7 @@ theorem quad_facets_classify : ∀ B ∈ (Finset.univ : Finset (Fin 7)).powerset
 /-! ### From the geometry to `QuadSidesOK` -/
 
 /-- A two-element set containing `v` is `{v, p}` for some `p ≠ v`. -/
-theorem exists_pair_of_mem {α : Type*} [DecidableEq α] {S : Finset α} {v : α}
+private theorem exists_pair_of_mem {α : Type*} [DecidableEq α] {S : Finset α} {v : α}
     (h2 : S.card = 2) (hv : v ∈ S) : ∃ p, p ≠ v ∧ S = {v, p} := by
   obtain ⟨x, y, hxy, rfl⟩ := Finset.card_eq_two.mp h2
   rcases Finset.mem_insert.mp hv with rfl | hv
@@ -492,7 +492,7 @@ theorem exists_pair_of_mem {α : Type*} [DecidableEq α] {S : Finset α} {v : α
 subsets `S1, S2, S3` of a set have a common point, they are `{v,p}, {v,q}, {v,r}`
 with `v, p, q, r` distinct; if their union has three points, they are
 `{x,y}, {c,x}, {c,y}` with `x, y, c` distinct. -/
-theorem three_pairs_cases {α : Type*} [DecidableEq α] {S1 S2 S3 : Finset α}
+private theorem three_pairs_cases {α : Type*} [DecidableEq α] {S1 S2 S3 : Finset α}
     (h1 : S1.card = 2) (h2 : S2.card = 2) (h3 : S3.card = 2)
     (n12 : S1 ≠ S2) (n13 : S1 ≠ S3) (n23 : S2 ≠ S3)
     (h : (S1 ∩ S2 ∩ S3).Nonempty ∨ (S1 ∪ S2 ∪ S3).card = 3) :
@@ -565,7 +565,7 @@ def GenPos (V : Finset ℝ³) : Prop :=
 set_option linter.unusedSimpArgs false in
 /-- Seven points labelled by an injective `e`, with four facets whose index sets
 form the type-02 pattern, in general position, are Rupert (Theorem B). -/
-theorem isRupert_of_type02Pattern (e : Fin 7 → ℝ³) (he : Function.Injective e)
+private theorem isRupert_of_type02Pattern (e : Fin 7 → ℝ³) (he : Function.Injective e)
     (hext : ∀ i, e i ∉ convexHull ℝ ((Finset.univ.image e).erase (e i) : Set ℝ³))
     (hgen : GenPos (Finset.univ.image e))
     (P1 P2 P3 P4 : Finset (Fin 7)) (f1 f2 f3 f4 : ℝ³ →ᵃ[ℝ] ℝ)
@@ -791,7 +791,7 @@ theorem quadSidesOK_of_facets (e : Fin 7 → ℝ³) (he : Function.Injective e)
 /-! ### Four quadrilateral facets -/
 
 /-- An enumeration of seven points listing a given four of them first. -/
-theorem exists_enum_four_first (V Q : Finset ℝ³) (hV : V.card = 7) (hQV : Q ⊆ V)
+private theorem exists_enum_four_first (V Q : Finset ℝ³) (hV : V.card = 7) (hQV : Q ⊆ V)
     (hQ : Q.card = 4) : ∃ e : Fin 7 → ℝ³, Function.Injective e ∧ Finset.univ.image e = V ∧
       ∀ i : Fin 7, e i ∈ Q ↔ i.val < 4 := by
   classical

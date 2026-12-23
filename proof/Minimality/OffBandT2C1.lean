@@ -87,7 +87,7 @@ macro "mexp" : tactic => `(tactic| (
 
 set_option maxRecDepth 20000
 
-theorem mOf_C1N (x : Sh) (htie : tie x = 0) :
+private theorem mOf_C1N (x : Sh) (htie : tie x = 0) :
     mOf (t2S9 x) (t2R9 x) (lamC1N x) =
       fun k => hd5 x * lsel5 x * cfG ![1, 0, 0] ![x.p - x.a, x.q - x.b, x.r - x.c] k := by
   funext k
@@ -105,7 +105,7 @@ theorem mOf_C1N (x : Sh) (htie : tie x = 0) :
   · mexp
     linear_combination (x.b * x.f * (x.r * (x.e - 1) - x.f * (x.q - 1)) * (-x.b * x.r - x.c * (x.q - 1))) * htie
 
-theorem mOf_C1P (x : Sh) (htie : tie x = 0) :
+private theorem mOf_C1P (x : Sh) (htie : tie x = 0) :
     mOf (t2S9 x) (t2R9 x) (lamC1P x) =
       fun k => hd5 x * (x.c * Xs x) * cfG ![1, 0, 0] ![x.p - x.a, x.q - x.b, x.r - x.c] k := by
   funext k
@@ -132,11 +132,11 @@ theorem mOf_C1 (x : Sh) (htie : tie x = 0) :
 
 /-! ## (4) The certificate -/
 
-theorem cfG_e0 (u : Fin 3 → ℝ) : cfG ![1, 0, 0] u = ![u 0, 0, 0, u 1, u 2, 0] := by
+private theorem cfG_e0 (u : Fin 3 → ℝ) : cfG ![1, 0, 0] u = ![u 0, 0, 0, u 1, u 2, 0] := by
   funext k; fin_cases k <;> simp [cfG]
 
 /-- **Cell C1**: `CertOK9` from the sign facts, `p < a`, `0 < L` and the tie. -/
-theorem certOK9_C1 (x : Sh) (hx : T2F x) (hc : 0 < x.c) (hf : 0 < x.f) (hpa : x.p < x.a)
+private theorem certOK9_C1 (x : Sh) (hx : T2F x) (hc : 0 < x.c) (hf : 0 < x.f) (hpa : x.p < x.a)
     (hhd5 : 0 < hd5 x) (hB4 : 0 < B4 x) (hT1 : 0 < T1 x) (hF1 : 0 < F1c x) (hL : 0 < Lc1 x)
     (htie : tie x = 0) : CertOK9 x (lamC1 x) := by
   have hb := hx.hb

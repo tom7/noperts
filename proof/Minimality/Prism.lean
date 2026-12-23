@@ -44,13 +44,13 @@ theorem quint_inner (p₀ p₁ p₂ p₃ p₄ u : ℝ³) :
 `X → X'`, `Y → Y'` go up and `Z` is below `X` or `Y`. -/
 def PentaCond (z : ZMod 5 → ℝ) : Prop := z 0 < z 1 ∧ z 3 < z 2 ∧ (z 4 < z 0 ∨ z 4 < z 3)
 
-theorem isOpen_pentaCond : IsOpen {z : ZMod 5 → ℝ | PentaCond z} := by
+private theorem isOpen_pentaCond : IsOpen {z : ZMod 5 → ℝ | PentaCond z} := by
   have hlt : ∀ i j : ZMod 5, IsOpen {z : ZMod 5 → ℝ | z i < z j} := fun i j =>
     isOpen_lt (continuous_apply i) (continuous_apply j)
   simp only [PentaCond, Set.ofPred_and, Set.ofPred_or]
   exact (hlt 0 1).inter ((hlt 3 2).inter ((hlt 4 0).union (hlt 4 3)))
 
-theorem isCyclicUnimodal_five {z : ZMod 5 → ℝ} (hinj : Function.Injective z) (h : PentaCond z) :
+private theorem isCyclicUnimodal_five {z : ZMod 5 → ℝ} (hinj : Function.Injective z) (h : PentaCond z) :
     IsCyclicUnimodal z := by
   obtain ⟨h01, h32, h4⟩ := h
   obtain ⟨a0, a1, a2, a3, a4⟩ := zmod5_add_one
@@ -84,7 +84,7 @@ theorem isCyclicUnimodal_five {z : ZMod 5 → ℝ} (hinj : Function.Injective z)
 /-- The shadow pentagon `X, X + s, Y + s, Y, Z` of a translation prism is
 strictly convex and counterclockwise, with `Z + s` inside, when `Z` lies
 strictly between `X` and `Y` across `s` and on the far side of `XY` from `s`. -/
-theorem pentagon {X Y Z s : ℝ²} (h1 : 0 < cross2 s (Z - X)) (h2 : 0 < cross2 s (Y - Z))
+private theorem pentagon {X Y Z s : ℝ²} (h1 : 0 < cross2 s (Z - X)) (h2 : 0 < cross2 s (Y - Z))
     (h3 : 0 < cross2 (Y - X) (Z - X)) :
     IsCcwPolygon (quint X (X + s) (Y + s) Y Z) ∧
       ∀ i, 0 < cross2 (quint X (X + s) (Y + s) Y Z (i + 1) - quint X (X + s) (Y + s) Y Z i)
@@ -135,7 +135,7 @@ theorem quint_injective {α : Type*} {p₀ p₁ p₂ p₃ p₄ : α} (h01 : p₀
 
 /-! ### The tilted view -/
 
-theorem proj_rotX_mul (c s : ℝ) (R : Matrix (Fin 3) (Fin 3) ℝ) (v : ℝ³) :
+private theorem proj_rotX_mul (c s : ℝ) (R : Matrix (Fin 3) (Fin 3) ℝ) (v : ℝ³) :
     proj_xy ((rotX c s * R).toEuclideanLin v) =
       !₂[(R.toEuclideanLin v) 0, c * (R.toEuclideanLin v) 1 - s * (R.toEuclideanLin v) 2] := by
   have e : (rotX c s * R).toEuclideanLin v = (rotX c s).toEuclideanLin (R.toEuclideanLin v) := by
@@ -145,7 +145,7 @@ theorem proj_rotX_mul (c s : ℝ) (R : Matrix (Fin 3) (Fin 3) ℝ) (v : ℝ³) :
   ext i; fin_cases i <;>
     simp [proj_xy, rotX, Matrix.toLpLin_apply, dotProduct, Fin.sum_univ_three]; ring
 
-theorem depth_rotX_mul (c s : ℝ) (R : Matrix (Fin 3) (Fin 3) ℝ) (v : ℝ³) :
+private theorem depth_rotX_mul (c s : ℝ) (R : Matrix (Fin 3) (Fin 3) ℝ) (v : ℝ³) :
     ((rotX c s * R).toEuclideanLin v) 2 =
       s * (R.toEuclideanLin v) 1 + c * (R.toEuclideanLin v) 2 := by
   have e : (rotX c s * R).toEuclideanLin v = (rotX c s).toEuclideanLin (R.toEuclideanLin v) := by
@@ -158,7 +158,7 @@ theorem depth_rotX_mul (c s : ℝ) (R : Matrix (Fin 3) (Fin 3) ℝ) (v : ℝ³) 
 vertical and pointing up), `Z` is strictly between `X` and `Y` in the first
 coordinate and above the line `XY`, and for small tilts `ε > 0` towards the
 second axis `Z` is deeper than `X` or `Y`.  Then the prism is Rupert. -/
-theorem isRupert_prism_view {X Y Z w : ℝ³} {R₁ : Matrix (Fin 3) (Fin 3) ℝ} (hR₁ : R₁ ∈ SO3) {lam : ℝ} (hlam : 0 < lam)
+private theorem isRupert_prism_view {X Y Z w : ℝ³} {R₁ : Matrix (Fin 3) (Fin 3) ℝ} (hR₁ : R₁ ∈ SO3) {lam : ℝ} (hlam : 0 < lam)
     (hw : R₁.toEuclideanLin w = lam • ez)
     (h1 : (R₁.toEuclideanLin X) 0 < (R₁.toEuclideanLin Z) 0)
     (h2 : (R₁.toEuclideanLin Z) 0 < (R₁.toEuclideanLin Y) 0)
@@ -266,7 +266,7 @@ theorem isRupert_prism_view {X Y Z w : ℝ³} {R₁ : Matrix (Fin 3) (Fin 3) ℝ
         (R₀.toEuclideanLin Z) 2 < (R₀.toEuclideanLin Y) 2
       rw [hD, hD, hD]; exact h4ε
 
-theorem rotZ_mul_apply (c s : ℝ) (R : Matrix (Fin 3) (Fin 3) ℝ) (v : ℝ³) :
+private theorem rotZ_mul_apply (c s : ℝ) (R : Matrix (Fin 3) (Fin 3) ℝ) (v : ℝ³) :
     (rotZ c s * R).toEuclideanLin v = !₂[c * (R.toEuclideanLin v) 0 - s * (R.toEuclideanLin v) 1,
       s * (R.toEuclideanLin v) 0 + c * (R.toEuclideanLin v) 1, (R.toEuclideanLin v) 2] := by
   have e : (rotZ c s * R).toEuclideanLin v = (rotZ c s).toEuclideanLin (R.toEuclideanLin v) := by
@@ -280,7 +280,7 @@ theorem rotZ_mul_apply (c s : ℝ) (R : Matrix (Fin 3) (Fin 3) ℝ) (v : ℝ³) 
 projection of `Z` strictly between those of `X` and `Y`, `Z` lies left of
 `XY`, and either `Z` is strictly below `X` or `Y` in depth, or `X, Z` have equal
 depth and `Z` is behind `X` across `a`.  Then the prism is Rupert. -/
-theorem isRupert_prism_frame {X Y Z w : ℝ³} {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R ∈ SO3)
+private theorem isRupert_prism_frame {X Y Z w : ℝ³} {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R ∈ SO3)
     {lam : ℝ} (hlam : 0 < lam) (hw : R.toEuclideanLin w = lam • ez) (a : ℝ²)
     (ha1 : 0 < ⟪a, proj_xy (R.toEuclideanLin Z) - proj_xy (R.toEuclideanLin X)⟫)
     (ha2 : 0 < ⟪a, proj_xy (R.toEuclideanLin Y) - proj_xy (R.toEuclideanLin Z)⟫)
@@ -417,14 +417,14 @@ theorem exists_rotation_to_ez_pos (u : ℝ³) (hu : u ≠ 0) :
 
 /-- A direction putting `Z` strictly between `X` and `Y` (`f = Z - X`,
 `e = Y - X`, `XYZ` counterclockwise). -/
-theorem exists_dir_between {e f : ℝ²} (h : 0 < cross2 e f) :
+private theorem exists_dir_between {e f : ℝ²} (h : 0 < cross2 e f) :
     ∃ a : ℝ², 0 < ⟪a, f⟫ ∧ 0 < ⟪a, e - f⟫ := by
   refine ⟨!₂[-((1 / 2 : ℝ) * e 1 - f 1), (1 / 2 : ℝ) * e 0 - f 0], ?_, ?_⟩ <;>
     simp [cross2, PiLp.inner_apply, Fin.sum_univ_two] at h ⊢ <;> nlinarith
 
 /-- With an obtuse angle at `Z`, the direction can also put `Z` strictly behind
 `X` across it. -/
-theorem exists_dir_between_obtuse {e f : ℝ²} (h : 0 < cross2 e f) (hob : 0 < ⟪f, e - f⟫) :
+private theorem exists_dir_between_obtuse {e f : ℝ²} (h : 0 < cross2 e f) (hob : 0 < ⟪f, e - f⟫) :
     ∃ a : ℝ², 0 < ⟪a, f⟫ ∧ 0 < ⟪a, e - f⟫ ∧ cross2 a f < 0 := by
   set C := cross2 e f
   set N := ⟪f, e - f⟫
@@ -449,7 +449,7 @@ theorem exists_dir_between_obtuse {e f : ℝ²} (h : 0 < cross2 e f) (hob : 0 < 
 /-- **Translation prisms, one vertex.**  For a labelling `X, Y, Z` of the
 triangle with `w` off its plane: if `Z` is strictly below `X` or `Y` along `w`,
 or `w ⟂ T` and the angle at `Z` is obtuse, the prism is Rupert. -/
-theorem isRupert_prism_vertex {X Y Z w : ℝ³} (hD : ⟪cross (Y - X) (Z - X), w⟫ ≠ 0)
+private theorem isRupert_prism_vertex {X Y Z w : ℝ³} (hD : ⟪cross (Y - X) (Z - X), w⟫ ≠ 0)
     (hcase : (⟪w, Z⟫ < ⟪w, X⟫ ∨ ⟪w, Z⟫ < ⟪w, Y⟫) ∨
       (⟪w, Z⟫ = ⟪w, X⟫ ∧ ⟪w, Z⟫ = ⟪w, Y⟫ ∧ ⟪X - Z, Y - Z⟫ < 0)) :
     IsRupert {X, Y, Z, X + w, Y + w, Z + w} := by

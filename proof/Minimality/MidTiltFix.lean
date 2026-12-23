@@ -241,7 +241,7 @@ def Dn32' : Finset (Fin 9) := {3, 6, 7, 8}
 theorem inj_cPent32 : Function.Injective cPent32 := by
   intro i j h; fin_cases i <;> fin_cases j <;> first | rfl | exact absurd h (by decide)
 
-theorem cyc_cPent32 : S0xCycUD s0x_S24 cPent32 U32' Dn32' := by decide
+private theorem cyc_cPent32 : S0xCycUD s0x_S24 cPent32 U32' Dn32' := by decide
 
 private lemma exists_tilt_Wv_ne_two {W u v₁ v₂ : ℝ³}
     (hbasis : ⟪W, u⟫ = 0 → ⟪W, v₁⟫ = 0 → ⟪W, v₂⟫ = 0 → False)

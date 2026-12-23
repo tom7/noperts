@@ -47,7 +47,7 @@ private lemma key_not_rev {q q2 q3 u v : ℝ³}
 
 /-- **New rim `12364`**: proves `LexAny29` from outward signs `U = {4, 6, 7}`, `Dn = {0, 1, 2, 3, 5, 8}`
     and depth ordering `z2 ≤ z1 < z4 < z6 < z3` (for `(-C, U, B)`). -/
-theorem rim12364 (N : NF29 x) {q q2 q3 : ℝ³}
+private theorem rim12364 (N : NF29 x) {q q2 q3 : ℝ³}
     (f0 : ⟪(s0x_fac29 N.facets).N 0, q⟫ < 0)
     (f1 : ⟪(s0x_fac29 N.facets).N 1, q⟫ < 0)
     (f2 : ⟪(s0x_fac29 N.facets).N 2, q⟫ < 0)
@@ -290,7 +290,7 @@ variable {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ}
 
 /-- `Transport.rim02365` with the facing of facet 2 allowed to vanish at `q` if it is
     positive at `x 3 - x 1`. -/
-theorem rim02365L (N : NF29 x) {q : ℝ³} (f0 : ⟪(s0x_fac29 N.facets).N 0, q⟫ < 0) (f1 : ⟪(s0x_fac29 N.facets).N 1, q⟫ = 0)
+private theorem rim02365L (N : NF29 x) {q : ℝ³} (f0 : ⟪(s0x_fac29 N.facets).N 0, q⟫ < 0) (f1 : ⟪(s0x_fac29 N.facets).N 1, q⟫ = 0)
     (f2 : 0 < ⟪(s0x_fac29 N.facets).N 2, q⟫ ∨ (⟪(s0x_fac29 N.facets).N 2, q⟫ = 0 ∧ 0 < ⟪(s0x_fac29 N.facets).N 2, x 3 - x 1⟫)) (f3 : 0 < ⟪(s0x_fac29 N.facets).N 3, q⟫) (f4 : ⟪(s0x_fac29 N.facets).N 4, q⟫ < 0)
     (f5 : ⟪(s0x_fac29 N.facets).N 5, q⟫ = 0) (f6 : ⟪(s0x_fac29 N.facets).N 6, q⟫ < 0) (f7 : ⟪(s0x_fac29 N.facets).N 7, q⟫ < 0)
     (f8 : 0 < ⟪(s0x_fac29 N.facets).N 8, q⟫) (z65 : ⟪x 6, q⟫ < ⟪x 5, q⟫)
@@ -337,7 +337,7 @@ theorem rim02365L (N : NF29 x) {q : ℝ³} (f0 : ⟪(s0x_fac29 N.facets).N 0, q�
       linarith
 
 /-- `rowUY'` with `q ≤ 0`. -/
-theorem rowUY0 (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k s t)
+private theorem rowUY0 (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k s t)
     (hs1 : 0 < s - 1) (hg : 0 < 1 + c - k) (hq : a * (1 - k) - c * (1 - h) ≤ 0)
     (hCY : 0 < ⟪x 5 - x 6, x 5 - x 1⟫) (hDY : ⟪x 2 - x 3, x 5 - x 1⟫ < 0) :
     0 ≤ ⟪x 3 - x 6, x 5 - x 1⟫ := by

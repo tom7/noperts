@@ -106,7 +106,7 @@ theorem se_pure {g i j k X Y p q r w d e f : ℝ} (hw : 0 < w) (hp : 0 < p) (hq0
       _ = j ^ 2 := by ring
   linarith
 
-theorem SE_eq (F : S0xFac 9 s0x_S24 x) :
+private theorem SE_eq (F : S0xFac 9 s0x_S24 x) :
     ⟪x 3, x 2 - x 0⟫ - ⟪x 6, x 2 - x 0⟫ =
       -(Yf x 3 0 * (gG x + gI x - omega3 x * (gX x + gI x)) +
         (Yf x 3 2 - 1) * (gX x + gI x + gK x - gJ x)) := by
@@ -121,7 +121,7 @@ theorem SE_eq (F : S0xFac 9 s0x_S24 x) :
   simp only [gG, gI, gX, gK, gJ]
   linear_combination (-(⟪x 2 - x 1, x 2 - x 1⟫ + -⟪x 0 - x 1, x 2 - x 1⟫)) * hw
 
-theorem RN_eq (F : S0xFac 9 s0x_S24 x) :
+private theorem RN_eq (F : S0xFac 9 s0x_S24 x) :
     ⟪x 3 - x 2, x 5 - x 0⟫ =
       Yf x 3 0 * (Yf x 5 0 - 1) * gG x - Yf x 3 0 * Yf x 5 1 * gI x - Yf x 3 0 * Yf x 5 2 * gJ x
       - (Yf x 3 1 - 1) * (Yf x 5 0 - 1) * gI x + (Yf x 3 1 - 1) * Yf x 5 1 * gX x
@@ -234,7 +234,7 @@ theorem jge_of_a_lt_one_w (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x 
     mul_pos hb (show 0 < gX x + gI x by linarith), mul_nonneg hc.le hjk]
 
 -- from A36b.redD_split
-theorem redD_split_w (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (hO : Open38 x)
+private theorem redD_split_w (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (hO : Open38 x)
     (hD : RedD x F t) : RedA x ∨ RedD3 x F t := by
   by_cases h5 : R5 x < 1
   · right
@@ -253,7 +253,7 @@ theorem redD_split_w (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t
 
 
 /-- A30 (10) on `H38Facts` without the `chi` disjunct (`SubA` is replaced by `f2H_neg`). -/
-theorem open38_reduce_w (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (hO : Open38 x) :
+private theorem open38_reduce_w (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (hO : Open38 x) :
     1 ≤ R5 x ∨
       (Yf x 3 1 = 1 ∧ Yf x 5 1 < 1 ∧ omega3 x < 1 ∧ gI x ≤ gK x ∧ Fv F 6 (Hh x) ≤ 0) ∨
       (1 ≤ t ∧ Fv F 3 (Hh x) = 0 ∧ ⟪x 4 - x 0, x 2 - x 0⟫ ≤ 0) := by
@@ -300,7 +300,7 @@ theorem open38_reduce_w (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F 
   exact Or.inr (Or.inr ⟨c1, h3, c2⟩)
 
 
-theorem open38_reduce_v2_w (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (hO : Open38 x) :
+private theorem open38_reduce_v2_w (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (hO : Open38 x) :
     RedA x ∨ RedC2 x F ∨ RedD x F t := by
   rcases open38_reduce_w F hF hO with h | h | h
   · exact Or.inl h

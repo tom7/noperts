@@ -54,7 +54,7 @@ theorem ce_gt_bf_pure {a b c d e f o4 o5 : ℝ} (hb : 0 < b) (hc : 0 < c) (hf : 
 
 /-- `[ID-AQ-GT-PB]`, pure: the plane `(A, B, k)` of facet 346 (`A, B` are `f8(x0) - f8(x1)`,
 `f8(x2) - f8(x1)`, `k = -f8(x1)`), `B < k`, and the facet-236 side of `x4`. -/
-theorem aq_gt_pb_pure {a b c p q r A B k : ℝ} (hk : 0 < k) (hB : B < k)
+private theorem aq_gt_pb_pure {a b c p q r A B k : ℝ} (hk : 0 < k) (hB : B < k)
     (h3 : p * A + q * B + r * k = k) (h4 : a * A + b * B + c * k = k)
     (h7 : 0 < a * (q + r - 1) - p * (b + c - 1)) : p * b < a * q := by
   have hid : (a * q - p * b) * (k - B) = k * (a * (q + r - 1) - p * (b + c - 1)) := by
@@ -81,24 +81,24 @@ theorem idI1 {a b c d e f p q r s t W0 W2 W6 o4 : ℝ} (e4 : a + c - o4 * b = 1)
   have ha : a = 1 + o4 * b - c := by linarith
   subst hp hq hr ha; ring
 
-theorem idII {a b c p q o4 : ℝ} (e4 : a + c - o4 * b = 1) :
+private theorem idII {a b c p q o4 : ℝ} (e4 : a + c - o4 * b = 1) :
     b * (o4 * (q - b) - (p - a)) = (a * q - p * b) + (c - 1) * (q - b) := by
   linear_combination (-(q - b)) * e4
 
-theorem idIII {a b c p q r W0 W2 W6 : ℝ} :
+private theorem idIII {a b c p q r W0 W2 W6 : ℝ} :
     (c - r) * (W2 - (p * W0 + q * W2 + r * W6)) +
       r * ((a * W0 + b * W2 + c * W6) - (p * W0 + q * W2 + r * W6)) =
     -(c * (p + q - 1) - r * (a + b - 1)) * W0 - ((c - r) * (q - 1) + r * (q - b)) * (W2 - W0) := by
   ring
 
-theorem idH {a b c d e f p q r s t : ℝ}
+private theorem idH {a b c d e f p q r s t : ℝ}
     (hp : p = 1 + s * (a - 1) + t * (d - 1)) (hq : q = s * b + t * e) (hr : r = s * c + t * f) :
     c * (p + q - 1) - r * (a + b - 1) = t * (c * (d + e - 1) - f * (a + b - 1)) := by
   subst hp hq hr; ring
 
 /-- **A371 sec. 1, pure:** the three view-A inequalities `W3 ≤ W2`, `W3 ≤ W4`, `W0 ≤ W4` are
 impossible (`Wi = zA_i - zA_1`), except possibly on the sliver `r < c ∧ 0 ≤ W0 ∧ q ≤ 1`. -/
-theorem weakNoAlt_pure {a b c d e f p q r s t o4 o5 W0 W2 W6 : ℝ}
+private theorem weakNoAlt_pure {a b c d e f p q r s t o4 o5 W0 W2 W6 : ℝ}
     (hs : 0 < s) (ht : 0 < t) (hb : 0 < b) (hc0 : 0 < c) (hf : 0 < f) (ho4 : 0 < o4)
     (e4 : a + c - o4 * b = 1) (e5 : d + e - o5 * f = 1)
     (hp : p = 1 + s * (a - 1) + t * (d - 1)) (hq : q = s * b + t * e) (hr : r = s * c + t * f)
@@ -203,7 +203,7 @@ theorem wexp (F : S0xFac 9 s0x_S24 x) (i : Fin 7) :
     real_inner_smul_left]
 
 /-- `[ID-AQ-GT-PB]` in frame coordinates: `a q > p b`. -/
-theorem aq_gt_pb {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (hch : Chamber24 x s t) :
+private theorem aq_gt_pb {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (hch : Chamber24 x s t) :
     Yf x 3 0 * Yf x 4 1 < Yf x 4 0 * Yf x 3 1 := by
   have hc := hch.cham
   have h3 := fexp F 8 3

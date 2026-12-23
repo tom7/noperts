@@ -23,7 +23,7 @@ namespace Minimality.T24.K0fc
 
 variable {x : Fin 7 → ℝ³}
 
-theorem k0r4z_neg (a b d : ℝ³) (h : 0 < ⟪b - a, d⟫) : CmpRel .neg ⟪a, d⟫ ⟪b, d⟫ := by
+private theorem k0r4z_neg (a b d : ℝ³) (h : 0 < ⟪b - a, d⟫) : CmpRel .neg ⟪a, d⟫ ⟪b, d⟫ := by
   rw [inner_sub_left] at h; show ⟪a, d⟫ < ⟪b, d⟫; linarith
 
 theorem k0r4z_pos (a b d : ℝ³) (h : 0 < ⟪a - b, d⟫) : CmpRel .pos ⟪a, d⟫ ⟪b, d⟫ := by
@@ -53,12 +53,12 @@ theorem k0r4z_lexne (a b d0 d1 d2 : ℝ³) (h : ⟪a - b, d0⟫ ≠ 0 ∨ ⟪a -
 def k0r4z_L32 : Fin 3 → Lev := ![.pair 3 2, .pair 0 3, .pair 4 0]
 def k0r4z_c0536 : ZMod 4 → Fin 7 := ![0, 5, 3, 6]
 
-theorem k0r4z_ok32 : viewOK k0r4z_L32 k0r4z_c0536 {3, 4, 8} {0, 1, 2, 5, 6, 7}
+private theorem k0r4z_ok32 : viewOK k0r4z_L32 k0r4z_c0536 {3, 4, 8} {0, 1, 2, 5, 6, 7}
     [(1, 0, .neg), (4, 0, .zero)] [[(0, 5, 0, .neg)], [(5, 3, 0, .neg)], [(6, 3, 0, .neg)]] []
     [[(6, 0), (0, 6)]] = true := by
   decide
 
-theorem lexAny_of_e32 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪F.N 4, x 3 - x 2⟫ = 0) (h1 : ⟪F.N 1, x 3 - x 2⟫ < 0)
+private theorem lexAny_of_e32 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪F.N 4, x 3 - x 2⟫ = 0) (h1 : ⟪F.N 1, x 3 - x 2⟫ < 0)
     (r05 : 0 < ⟪x 5 - x 0, x 3 - x 2⟫) (r53 : 0 < ⟪x 3 - x 5, x 3 - x 2⟫) (r36 : 0 < ⟪x 3 - x 6, x 3 - x 2⟫)
     (r60 : ⟪x 6 - x 0, x 3 - x 2⟫ ≠ 0 ∨ ⟪x 6 - x 0, x 0 - x 3⟫ ≠ 0) : Gen.LexAny F :=
   lexAny_of_view F k0r4z_L32 ![0, 0, 0] k0r4z_c0536 {3, 4, 8} {0, 1, 2, 5, 6, 7}
@@ -71,13 +71,13 @@ theorem lexAny_of_e32 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪F.N 4, x 3 - x 2⟫ = 0)
 
 def k0r4z_L52 : Fin 3 → Lev := ![.pair 5 2, .pair 4 3, .pair 4 0]
 
-theorem k0r4z_ok52 : viewOK k0r4z_L52 k0r4z_c0536 {3, 4, 8} {0, 1, 2, 5, 6, 7}
+private theorem k0r4z_ok52 : viewOK k0r4z_L52 k0r4z_c0536 {3, 4, 8} {0, 1, 2, 5, 6, 7}
     [(4, 0, .zero), (8, 0, .zero), (1, 0, .neg), (2, 1, .zero)]
     [[(0, 5, 0, .zero)], [(3, 5, 0, .zero)], [(0, 6, 0, .pos)], [(3, 6, 0, .pos)], [(0, 5, 1, .pos)],
       [(5, 3, 1, .pos)]] [] [] = true := by
   decide
 
-theorem lexAny_of_e52 (F : S0xFac 9 s0x_S24 x) (h2 : ⟪F.N 2, x 4 - x 3⟫ = 0) (h4 : ⟪F.N 4, x 5 - x 2⟫ = 0)
+private theorem lexAny_of_e52 (F : S0xFac 9 s0x_S24 x) (h2 : ⟪F.N 2, x 4 - x 3⟫ = 0) (h4 : ⟪F.N 4, x 5 - x 2⟫ = 0)
     (h8 : ⟪F.N 8, x 5 - x 2⟫ = 0) (h1 : ⟪F.N 1, x 5 - x 2⟫ < 0)
     (z0 : ⟪x 0 - x 5, x 5 - x 2⟫ = 0) (z3 : ⟪x 3 - x 5, x 5 - x 2⟫ = 0)
     (r06 : 0 < ⟪x 0 - x 6, x 5 - x 2⟫) (r36 : 0 < ⟪x 3 - x 6, x 5 - x 2⟫)

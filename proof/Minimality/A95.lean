@@ -55,7 +55,7 @@ noncomputable def B5x (x : Fin 7 → ℝ³) : ℝ :=
   (1 - Yf x 5 1 - Yf x 5 2) * (Gm x 1 1 * Gm x 2 2 - Gm x 1 2 ^ 2) +
     Yf x 5 0 * ((Gm x 2 2 - Gm x 1 2) * (-Gm x 0 1) + (Gm x 1 1 - Gm x 1 2) * (-Gm x 0 2))
 
-theorem detG_pos (F : S0xFac 9 s0x_S24 x) : 0 < detG x := by
+private theorem detG_pos (F : S0xFac 9 s0x_S24 x) : 0 < detG x := by
   have hE := Minimality.T24.TailCerts.frameE_det_ne_of_fac F
   have hG : Matrix.transpose (frameE x 1 0 2 6) * frameE x 1 0 2 6 = Gm x := by
     ext a b'; simp [Gm, frameGram, Matrix.mul_apply, Fin.sum_univ_three, frameE, PiLp.inner_apply]; ring
@@ -121,7 +121,7 @@ theorem hp3 (F : S0xFac 9 s0x_S24 x) : 0 < Yf x 3 0 := by
   have := (M4.type24OfFac F).X0_pos (v := 3) (by decide)
   rw [(TailK1aClose.yf_obl F 3).1]; exact this
 
-theorem gramP (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) :
+private theorem gramP (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) :
     0 < Gm x 1 1 ∧ 0 < Gm x 2 2 ∧ Gm x 1 2 ≤ 0 ∧ 0 < Gm x 1 1 * Gm x 2 2 - Gm x 1 2 ^ 2 := by
   obtain ⟨-, g11, g22, -, -, g12, hD⟩ := Minimality.A590.gram_facts F hO
   exact ⟨g11, g22, g12, hD⟩
@@ -130,13 +130,13 @@ theorem gramP (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) :
 noncomputable def thx (x : Fin 7 → ℝ³) : ℝ :=
   ⟪x 0 - x 2, x 6 - x 2⟫ / ⟪x 6 - x 2, x 6 - x 2⟫
 
-theorem Jv_eq (x : Fin 7 → ℝ³) : Jv x = (x 0 - x 2) - thx x • (x 6 - x 2) := rfl
+private theorem Jv_eq (x : Fin 7 → ℝ³) : Jv x = (x 0 - x 2) - thx x • (x 6 - x 2) := rfl
 
-theorem Jv_frame (x : Fin 7 → ℝ³) :
+private theorem Jv_frame (x : Fin 7 → ℝ³) :
     Jv x = (1 : ℝ) • (x 0 - x 1) + (-(1 - thx x)) • (x 2 - x 1) + (-(thx x)) • (x 6 - x 1) := by
   rw [Jv_eq]; module
 
-theorem thx_range (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem thx_range (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) : 0 < thx x ∧ thx x < 1 := by
   obtain ⟨g1, g2⟩ := A46b.gram_strict F hCR hq hr
   obtain ⟨-, -, -, -, g12⟩ := A46.a46_gram F hCR.1
@@ -156,11 +156,11 @@ theorem thx_range (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F
   refine ⟨div_pos hχ hDD, (div_lt_one hDD).2 ?_⟩
   linarith
 
-theorem ipE (x : Fin 7 → ℝ³) (v : ℝ³) :
+private theorem ipE (x : Fin 7 → ℝ³) (v : ℝ³) :
     ⟪x 6 - x 2, v⟫ = ⟪x 6 - x 1, v⟫ - ⟪x 2 - x 1, v⟫ := by
   rw [← inner_sub_left]; congr 1; abel
 
-theorem ipT (x : Fin 7 → ℝ³) (b c : ℝ) :
+private theorem ipT (x : Fin 7 → ℝ³) (b c : ℝ) :
     ⟪x 2 - x 1, b • (x 2 - x 1) + c • (x 6 - x 1)⟫ = b * Gm x 1 1 + c * Gm x 1 2 ∧
     ⟪x 6 - x 1, b • (x 2 - x 1) + c • (x 6 - x 1)⟫ = b * Gm x 1 2 + c * Gm x 2 2 := by
   obtain ⟨g00, g01, g02, g11, g12, g22⟩ := gm_inner x
@@ -207,14 +207,14 @@ theorem Z_zero (F : S0xFac 9 s0x_S24 x) (hB5 : 0 < B5x x)
     rw [inner_add_left, real_inner_smul_left, real_inner_smul_left, hB, hC, hm, h2, hm]; ring
   exact inner_self_eq_zero.1 hZ
 
-theorem Wperp (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem Wperp (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) :
     ⟪x 6 - x 2, WallEdges.Wv x⟫ = 0 := by
   have h := (A65.frame_orth F hCR hq hr hR).2.2.2.1
   rw [← A84.Wv_eq]
   rw [← neg_sub, inner_neg_left, h, neg_zero]
 
-theorem Jperp (F : S0xFac 9 s0x_S24 x) : ⟪x 6 - x 2, Jv x⟫ = 0 := by
+private theorem Jperp (F : S0xFac 9 s0x_S24 x) : ⟪x 6 - x 2, Jv x⟫ = 0 := by
   have hx := H24.SAT.inj_of_fac F
   have hDD : 0 < ⟪x 6 - x 2, x 6 - x 2⟫ :=
     real_inner_self_pos.2 (sub_ne_zero.2 (hx.ne (show (6 : Fin 7) ≠ 2 by decide)))
@@ -222,7 +222,7 @@ theorem Jperp (F : S0xFac 9 s0x_S24 x) : ⟪x 6 - x 2, Jv x⟫ = 0 := by
   unfold thx
   rw [div_mul_cancel₀ _ hDD.ne', sub_self]
 
-theorem Tp_vec (F : S0xFac 9 s0x_S24 x) :
+private theorem Tp_vec (F : S0xFac 9 s0x_S24 x) :
     WallEdges.Wv x - Yf x 3 0 • Jv x =
       (WallEdges.mm x + Yf x 3 0 * (1 - thx x)) • (x 2 - x 1) +
         (WallEdges.hh x + Yf x 3 0 * thx x) • (x 6 - x 1) := by
@@ -234,7 +234,7 @@ theorem uW_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s 
   have hneg := Res236K.x5x2_neg F hC.2.2.1 hCR.2.2.2.2.1 hCR.2.2.2.2.2.1 hCR.2.2.2.2.2.2.1 hR.2.2
   rw [← A84.Wv_eq]; unfold A65.Wv; rw [inner_neg_right]; linarith
 
-theorem uTp_neg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem uTp_neg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (hB5 : 0 < B5x x) :
     ⟪x 5 - x 2, WallEdges.Wv x - Yf x 3 0 • Jv x⟫ < 0 ∧
     0 < ⟪x 5 - x 2, WallEdges.Wv x⟫ ∧ 0 < ⟪x 5 - x 2, Jv x⟫ := by

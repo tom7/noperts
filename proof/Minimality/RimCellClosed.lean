@@ -91,7 +91,7 @@ theorem silL_of_cell {k : ℕ} [NeZero k] (F : S0xFac m S x) {c : ZMod k → Fin
       · exact Or.inr ⟨by rw [h]; simp, by linarith [ha.2 _ (heb i)]⟩ }⟩
 
 /-- `RobUni` of `k ≥ 4` values forces them not all equal. -/
-theorem not_robUni_const {k : ℕ} (hk : 4 ≤ k) (r : ℝ) : ¬ RobUni (fun _ : ZMod k => r) := by
+private theorem not_robUni_const {k : ℕ} (hk : 4 ≤ k) (r : ℝ) : ¬ RobUni (fun _ : ZMod k => r) := by
   intro h
   exact h 0 1 2 3 (by norm_num) (by norm_num) (by norm_num) (by omega)
     ⟨le_rfl, le_rfl, le_rfl, le_rfl⟩
@@ -140,7 +140,7 @@ theorem robUni_four_of_mixed {z : ZMod 4 → ℝ}
       simp_all <;> linarith
 
 /-- Moving from a closed-cell point `g` toward a cell point `a` enters the open cell. -/
-theorem eventually_cellAt {F : S0xFac m S x} {U Dn : Finset (Fin m)} {a g : ℝ³}
+private theorem eventually_cellAt {F : S0xFac m S x} {U Dn : Finset (Fin m)} {a g : ℝ³}
     (ha : CellAt F U Dn a) (hg : CellLe F U Dn g) :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ), CellAt F U Dn (g + ε • (a - g)) := by
   have e : ∀ t ε, ⟪F.N t, g + ε • (a - g)⟫ = ⟪F.N t, g⟫ + ε * (⟪F.N t, a⟫ - ⟪F.N t, g⟫) := by
@@ -159,7 +159,7 @@ theorem eventually_cellAt {F : S0xFac m S x} {U Dn : Finset (Fin m)} {a g : ℝ�
     exact h.mono fun ε hε => by rw [e]; linarith
 
 /-- A closed-cell point is in the closure of the open cell (when the cell is nonempty). -/
-theorem mem_closure_cell {F : S0xFac m S x} {U Dn : Finset (Fin m)} {a g : ℝ³}
+private theorem mem_closure_cell {F : S0xFac m S x} {U Dn : Finset (Fin m)} {a g : ℝ³}
     (ha : CellAt F U Dn a) (hg : CellLe F U Dn g) :
     g ∈ closure {u | CellAt F U Dn u} := by
   have ht : Tendsto (fun ε : ℝ => g + ε • (a - g)) (𝓝[>] 0) (𝓝 g) := by
@@ -168,7 +168,7 @@ theorem mem_closure_cell {F : S0xFac m S x} {U Dn : Finset (Fin m)} {a g : ℝ³
   exact mem_closure_of_tendsto ht (eventually_cellAt ha hg)
 
 /-- At a cell view `u`, the rim triangle `c 0, c 1, c 2` is not degenerate along `u`. -/
-theorem det_ne_zero_of_cellAt {k : ℕ} [NeZero k] (hk : 3 ≤ k) (F : S0xFac m S x)
+private theorem det_ne_zero_of_cellAt {k : ℕ} [NeZero k] (hk : 3 ≤ k) (F : S0xFac m S x)
     (hx : Function.Injective x) {c : ZMod k → Fin n} (hc : Function.Injective c)
     {U Dn : Finset (Fin m)} (hcyc : S0xCycUD S c U Dn) {u : ℝ³} (hu : CellAt F U Dn u) :
     ⟪x (c 0) - x (c 1), cross (x (c 2) - x (c 1)) u⟫ ≠ 0 := by

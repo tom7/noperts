@@ -126,19 +126,19 @@ namespace Frame02
 variable {x : Fin 7 → ℝ³}
 
 theorem pA0 : permAlpha 0 = 5 := by decide
-theorem pA1 : permAlpha 1 = 6 := by decide
+private theorem pA1 : permAlpha 1 = 6 := by decide
 theorem pA2 : permAlpha 2 = 2 := by decide
 theorem pA3 : permAlpha 3 = 3 := by decide
-theorem pA4 : permAlpha 4 = 4 := by decide
+private theorem pA4 : permAlpha 4 = 4 := by decide
 theorem pA5 : permAlpha 5 = 0 := by decide
-theorem pA6 : permAlpha 6 = 1 := by decide
-theorem pB0 : permBeta 0 = 1 := by decide
-theorem pB1 : permBeta 1 = 0 := by decide
-theorem pB2 : permBeta 2 = 2 := by decide
-theorem pB3 : permBeta 3 = 4 := by decide
-theorem pB4 : permBeta 4 = 3 := by decide
-theorem pB5 : permBeta 5 = 6 := by decide
-theorem pB6 : permBeta 6 = 5 := by decide
+private theorem pA6 : permAlpha 6 = 1 := by decide
+private theorem pB0 : permBeta 0 = 1 := by decide
+private theorem pB1 : permBeta 1 = 0 := by decide
+private theorem pB2 : permBeta 2 = 2 := by decide
+private theorem pB3 : permBeta 3 = 4 := by decide
+private theorem pB4 : permBeta 4 = 3 := by decide
+private theorem pB5 : permBeta 5 = 6 := by decide
+private theorem pB6 : permBeta 6 = 5 := by decide
 
 /-- α = (0 5)(1 6): the frame of `x ∘ α`, with swapped parameters and the same Gram entries.
 Proof: `e ↦ -e`, field by field (`x0_eq` of the new frame is `x5_eq` of the old one). -/
@@ -319,7 +319,7 @@ set_option maxHeartbeats 1000000 in
 identified as `x 3`, `x 4` and `e` is oriented so that `x 0` is above the plane of `x 2, x 3, x 4`).
 Relabelling of `frame09_core`; facets `012`, `0134` (planar, gives `plane_up`), `3456` (gives
 `plane_dn`).  `z4_neg`, `z6_rel`, `z2_pos` of CaseC09 are reused verbatim. -/
-theorem frame02_core (x : Fin 7 → ℝ³) (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ)
+private theorem frame02_core (x : Fin 7 → ℝ³) (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ)
     (hf1 : ∀ i : Fin 7, (i ∈ ({0, 2, 3, 5} : Finset (Fin 7)) → f1 (x i) = 0) ∧
       (i ∉ ({0, 2, 3, 5} : Finset (Fin 7)) → f1 (x i) < 0))
     (hf2 : ∀ i : Fin 7, (i ∈ ({1, 2, 4, 6} : Finset (Fin 7)) → f2 (x i) = 0) ∧

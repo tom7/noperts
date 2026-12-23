@@ -23,7 +23,7 @@ open Minimality Minimality.LexCell Minimality.H21 Filter Topology
 namespace Minimality.GenQuad
 
 /-- A weighted lex-nonnegative triple stays lex-nonnegative (levelwise form). -/
-theorem pair_lex {w d1 d2 d3 : ℝ} (hw : 0 ≤ w) (h1 : 0 ≤ d1) (h2 : d1 = 0 → 0 ≤ d2)
+private theorem pair_lex {w d1 d2 d3 : ℝ} (hw : 0 ≤ w) (h1 : 0 ≤ d1) (h2 : d1 = 0 → 0 ≤ d2)
     (h3 : d1 = 0 → d2 = 0 → 0 ≤ d3) :
     0 ≤ w * d1 ∧ (w * d1 = 0 → 0 ≤ w * d2) ∧ (w * d1 = 0 → w * d2 = 0 → 0 ≤ w * d3) := by
   rcases hw.eq_or_lt with h | h
@@ -45,7 +45,7 @@ theorem pair_lex {w d1 d2 d3 : ℝ} (hw : 0 ≤ w) (h1 : 0 ≤ d1) (h2 : d1 = 0 
       exact mul_nonneg hw (h3 (by assumption) this)
 
 /-- Four lex-nonnegative weighted triples cannot sum to `-η v` with `v` lex positive. -/
-theorem sum4_lex {a1 a2 a3 b1 b2 b3 c1 c2 c3 e1 e2 e3 v1 v2 v3 eta : ℝ} (he : 0 < eta)
+private theorem sum4_lex {a1 a2 a3 b1 b2 b3 c1 c2 c3 e1 e2 e3 v1 v2 v3 eta : ℝ} (he : 0 < eta)
     (ha : 0 ≤ a1 ∧ (a1 = 0 → 0 ≤ a2) ∧ (a1 = 0 → a2 = 0 → 0 ≤ a3))
     (hb : 0 ≤ b1 ∧ (b1 = 0 → 0 ≤ b2) ∧ (b1 = 0 → b2 = 0 → 0 ≤ b3))
     (hc : 0 ≤ c1 ∧ (c1 = 0 → 0 ≤ c2) ∧ (c1 = 0 → c2 = 0 → 0 ≤ c3))

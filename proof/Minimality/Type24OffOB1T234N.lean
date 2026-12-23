@@ -45,52 +45,52 @@ variable {x : Fin 7 → ℝ³}
 
 /-- Rim `0 2 3 4` with only its edge facets: `025 0345 235` up, `012 046 236 346` down (no `016`, `126`). -/
 def DnTDN : Finset (Fin 9) := {0, 4, 7, 8}
-theorem rimTDN_cyc : S0xCycUD s0x_S24 rimDB UTD DnTDN := by decide
+private theorem rimTDN_cyc : S0xCycUD s0x_S24 rimDB UTD DnTDN := by decide
 
 /-- Rim `5 0 4 3 2` (`025 046 236 346` down; cone). -/
 def rimTJ : ZMod 5 → Fin 7 := ![5, 0, 4, 3, 2]
 def UTJ : Finset (Fin 9) := {3, 6}
 def DnTJ : Finset (Fin 9) := {2, 4, 7, 8}
-theorem rimTJ_cyc : S0xCycUD s0x_S24 rimTJ UTJ DnTJ := by decide
-theorem rimTJ_inj : Function.Injective rimTJ := by decide
+private theorem rimTJ_cyc : S0xCycUD s0x_S24 rimTJ UTJ DnTJ := by decide
+private theorem rimTJ_inj : Function.Injective rimTJ := by decide
 
 /-- Rim `0 4 3 6` (`016 236` up, `046 346` down; `t234C < 0`). -/
 def rimTK : ZMod 4 → Fin 7 := ![0, 4, 3, 6]
 def UTK : Finset (Fin 9) := {1, 3, 7}
 def DnTK : Finset (Fin 9) := {4, 8}
-theorem rimTK_cyc : S0xCycUD s0x_S24 rimTK UTK DnTK := by decide
-theorem rimTK_inj : Function.Injective rimTK := by decide
+private theorem rimTK_cyc : S0xCycUD s0x_S24 rimTK UTK DnTK := by decide
+private theorem rimTK_inj : Function.Injective rimTK := by decide
 
 /-- Rim `0 4 6 3 2 5` (`346` up, `025 046 236` down; `X6 < 0`). -/
 def rimTL : ZMod 6 → Fin 7 := ![0, 4, 6, 3, 2, 5]
 def UTL : Finset (Fin 9) := {3, 6, 8}
 def DnTL : Finset (Fin 9) := {2, 4, 7}
-theorem rimTL_cyc : S0xCycUD s0x_S24 rimTL UTL DnTL := by decide
-theorem rimTL_inj : Function.Injective rimTL := by decide
+private theorem rimTL_cyc : S0xCycUD s0x_S24 rimTL UTL DnTL := by decide
+private theorem rimTL_inj : Function.Injective rimTL := by decide
 
 /-- Rim `1 2 3 6` (`012 016 235 346` up, `126 236` down; `X6 < 0`). -/
 def rimTM : ZMod 4 → Fin 7 := ![1, 2, 3, 6]
 def UTM : Finset (Fin 9) := {0, 1, 6, 8}
 def DnTM : Finset (Fin 9) := {5, 7}
-theorem rimTM_cyc : S0xCycUD s0x_S24 rimTM UTM DnTM := by decide
-theorem rimTM_inj : Function.Injective rimTM := by decide
+private theorem rimTM_cyc : S0xCycUD s0x_S24 rimTM UTM DnTM := by decide
+private theorem rimTM_inj : Function.Injective rimTM := by decide
 
 /-- Rim `5 0 6 3 2` (`0345 046 235 346` up, `016 025 236` down; `X6 < 0`). -/
 def rimTN : ZMod 5 → Fin 7 := ![5, 0, 6, 3, 2]
 def UTN : Finset (Fin 9) := {3, 4, 6, 8}
 def DnTN : Finset (Fin 9) := {1, 2, 7}
-theorem rimTN_cyc : S0xCycUD s0x_S24 rimTN UTN DnTN := by decide
-theorem rimTN_inj : Function.Injective rimTN := by decide
+private theorem rimTN_cyc : S0xCycUD s0x_S24 rimTN UTN DnTN := by decide
+private theorem rimTN_inj : Function.Injective rimTN := by decide
 
 /-- Rim `0 1 6 3 2` (`016 025 235 346` up, `012 126 236` down; `X6 < 0`). -/
 def rimTO : ZMod 5 → Fin 7 := ![0, 1, 6, 3, 2]
 def UTO : Finset (Fin 9) := {1, 2, 6, 8}
 def DnTO : Finset (Fin 9) := {0, 5, 7}
-theorem rimTO_cyc : S0xCycUD s0x_S24 rimTO UTO DnTO := by decide
-theorem rimTO_inj : Function.Injective rimTO := by decide
+private theorem rimTO_cyc : S0xCycUD s0x_S24 rimTO UTO DnTO := by decide
+private theorem rimTO_inj : Function.Injective rimTO := by decide
 
 /-- A rim certificate of the T234 view at `b` is a lex cell. -/
-theorem t234_cell (F : S0xFac 9 s0x_S24 x) {b : ℝ³} {k : ℕ} [NeZero k] (c : ZMod k → Fin 7)
+private theorem t234_cell (F : S0xFac 9 s0x_S24 x) {b : ℝ³} {k : ℕ} [NeZero k] (c : ZMod k → Fin 7)
     (U Dn : Finset (Fin 9)) (hk : 4 ≤ k) (hc : Function.Injective c) (hcyc : S0xCycUD s0x_S24 c U Dn)
     (hU : ∀ t ∈ U, T234Up F b t) (hD : ∀ t ∈ Dn, T234Dn F b t) (hR : RobUniLex (t234Z x b c)) : Gen.LexAny F :=
   ⟨k, inferInstance, c, U, Dn, b, x 4 - x 3, x 5 - x 6, hk, hc, hcyc, hU, hD, hR⟩
@@ -102,7 +102,7 @@ theorem t234_cell (F : S0xFac 9 s0x_S24 x) {b : ℝ³} {k : ℕ} [NeZero k] (c :
 `X6 = |E|² ⟪w, g⟫ - ⟪E, w⟫ ⟪E, g⟫`.  For `E = x4 - x3`, `g = x2 - x3`, `w = x6 - x3` this is `n234` written as the
 combination `C |E|² (P0 - x6) + X6 (x2 - x6)` of two chords of the tie section from `x 6` (`P0` = the point of the
 edge `3 4` at the tie height). -/
-theorem t234_cone_id (N E g w : ℝ³) (htie : ⟪E, g⟫ = ⟪E, w⟫) :
+private theorem t234_cone_id (N E g w : ℝ³) (htie : ⟪E, g⟫ = ⟪E, w⟫) :
     ⟪N, cross E g⟫ * ⟪w - g, cross E g⟫ =
       -(⟪g, g - w⟫ * (⟪E, g⟫ * ⟪N, E⟫ - ⟪E, E⟫ * ⟪N, w⟫) + (⟪E, E⟫ * ⟪w, g⟫ - ⟪E, w⟫ * ⟪E, g⟫) * ⟪N, g - w⟫) := by
   simp only [t234_inner3, cross_apply_zero, cross_apply_one, cross_apply_two, PiLp.sub_apply] at htie ⊢
@@ -111,7 +111,7 @@ theorem t234_cone_id (N E g w : ℝ³) (htie : ⟪E, g⟫ = ⟪E, w⟫) :
 
 /-- The identity for a facet `t` through `x 6` at `t234b` (tie `h2 = h6`): `⟪N t, b⟫ ⟪x6 - x2, b⟫ = -(t234C (τ f(x4)
 + (|E|² - τ) f(x3)) + X6 f(x2))`. -/
-theorem t234_cone_prod (F : S0xFac 9 s0x_S24 x) (htie : ⟪x 2, x 3 - x 4⟫ = ⟪x 6, x 3 - x 4⟫) {t : Fin 9}
+private theorem t234_cone_prod (F : S0xFac 9 s0x_S24 x) (htie : ⟪x 2, x 3 - x 4⟫ = ⟪x 6, x 3 - x 4⟫) {t : Fin 9}
     (h6 : (6 : Fin 7) ∈ s0x_S24 t) :
     ⟪F.N t, t234b x⟫ * ⟪x 6 - x 2, t234b x⟫ =
       -(t234C x * (⟪x 4 - x 3, x 2 - x 3⟫ * F.f t (x 4) +
@@ -127,7 +127,7 @@ theorem t234_cone_prod (F : S0xFac 9 s0x_S24 x) (htie : ⟪x 2, x 3 - x 4⟫ = �
 
 /-- On the B2 branch the tie section is not degenerate at the cone corner: `t234C = 0` and `X6 = 0` do not both hold
 (`t234_cone_id` with `N = n234` would put `x 6` on the plane `2 3 4`). -/
-theorem t234_cone_pos (F : S0xFac 9 s0x_S24 x) (hB : T234BrJ F) (hX : 0 ≤ t234X6 x) (hc : 0 ≤ t234C x) :
+private theorem t234_cone_pos (F : S0xFac 9 s0x_S24 x) (hB : T234BrJ F) (hX : 0 ≤ t234X6 x) (hc : 0 ≤ t234C x) :
     0 < t234X6 x ∨ 0 < t234C x := by
   have htie26 : ⟪x 2, x 3 - x 4⟫ = ⟪x 6, x 3 - x 4⟫ := by
     obtain ⟨⟨-, -, -, -, -, -, htie, -⟩, h56, -⟩ := hB; exact htie.trans h56
@@ -155,7 +155,7 @@ theorem t234_cone_pos (F : S0xFac 9 s0x_S24 x) (hB : T234BrJ F) (hX : 0 ≤ t234
   · exact hq' h
 
 /-- **On the cone every facet through `x 6` with `C (τ f(x4) + (|E|² - τ) f(x3)) + X6 f(x2) < 0` is down at level 1.** -/
-theorem t234_dn_of_cone (F : S0xFac 9 s0x_S24 x) (hB : T234BrJ F) {t : Fin 9} (h6 : (6 : Fin 7) ∈ s0x_S24 t)
+private theorem t234_dn_of_cone (F : S0xFac 9 s0x_S24 x) (hB : T234BrJ F) {t : Fin 9} (h6 : (6 : Fin 7) ∈ s0x_S24 t)
     (hneg : t234C x * (⟪x 4 - x 3, x 2 - x 3⟫ * F.f t (x 4) +
           (⟪x 4 - x 3, x 4 - x 3⟫ - ⟪x 4 - x 3, x 2 - x 3⟫) * F.f t (x 3)) + t234X6 x * F.f t (x 2) < 0) :
     T234Dn F (t234b x) t := by
@@ -170,7 +170,7 @@ theorem t234_dn_of_cone (F : S0xFac 9 s0x_S24 x) (hB : T234BrJ F) {t : Fin 9} (h
   nlinarith [mul_nonpos_of_nonneg_of_nonpos h1 hq.le]
 
 /-- The tie-section facts used below: `τ > 0` and `|E|² - τ = h5 - h4 ≥ 0` on `T234BrL`. -/
-theorem t234_cone_tau (F : S0xFac 9 s0x_S24 x) (hB : T234BrL F) :
+private theorem t234_cone_tau (F : S0xFac 9 s0x_S24 x) (hB : T234BrL F) :
     0 < ⟪x 4 - x 3, x 2 - x 3⟫ ∧
       ⟪x 4 - x 3, x 4 - x 3⟫ - ⟪x 4 - x 3, x 2 - x 3⟫ = ⟪x 5, x 3 - x 4⟫ - ⟪x 4, x 3 - x 4⟫ ∧
       0 ≤ ⟪x 5, x 3 - x 4⟫ - ⟪x 4, x 3 - x 4⟫ := by
@@ -181,7 +181,7 @@ theorem t234_cone_tau (F : S0xFac 9 s0x_S24 x) (hB : T234BrL F) :
 
 /-- **`016` is down at `t234b` on the whole cone** (`t234C ≥ 0`, `X6 ≥ 0`; `T234BrL`): the tie-section chords `x6 →
 P0` and `x6 → x2` span the view and `016` misses `x 2`, `x 3`, `x 4`. -/
-theorem t234_dn1_of_cone (F : S0xFac 9 s0x_S24 x) (hB : T234BrL F) (hX : 0 ≤ t234X6 x) (hc : 0 ≤ t234C x) :
+private theorem t234_dn1_of_cone (F : S0xFac 9 s0x_S24 x) (hB : T234BrL F) (hX : 0 ≤ t234X6 x) (hc : 0 ≤ t234C x) :
     T234Dn F (t234b x) 1 := by
   obtain ⟨htau, -, hd⟩ := t234_cone_tau F hB
   obtain ⟨-, he, -⟩ := t234_cone_tau F hB
@@ -198,7 +198,7 @@ theorem t234_dn1_of_cone (F : S0xFac 9 s0x_S24 x) (hB : T234BrL F) (hX : 0 ≤ t
 
 /-- **`046` is down at `t234b` on the cone** unless `X6 = 0` and `h4 = h5` (`P0 = x 4`, both chords from `x 6` then
 lie in `046` or reach `x 4`): with `X6 > 0` by the chord to `x 2`, with `h4 < h5` by the chord to `P0`. -/
-theorem t234_dn4_of_cone (F : S0xFac 9 s0x_S24 x) (hB : T234BrL F) (hX : 0 ≤ t234X6 x) (hc : 0 ≤ t234C x)
+private theorem t234_dn4_of_cone (F : S0xFac 9 s0x_S24 x) (hB : T234BrL F) (hX : 0 ≤ t234X6 x) (hc : 0 ≤ t234C x)
     (h : 0 < t234X6 x ∨ ⟪x 4, x 3 - x 4⟫ < ⟪x 5, x 3 - x 4⟫) : T234Dn F (t234b x) 4 := by
   obtain ⟨-, he, hd⟩ := t234_cone_tau F hB
   have f4 : F.f 4 (x 4) = 0 := F.zero 4 4 (by decide)
@@ -518,7 +518,7 @@ def Q45ResSTN {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop 
 def Q45ResWN {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   ∃ s t : ℝ, 0 < s ∧ 0 < t ∧ 1 < s + t ∧ x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0) ∧ Q45ResSTN F s t
 
-theorem q45_resN_local (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : Q45ResSTG F s t) :
+private theorem q45_resN_local (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : Q45ResSTG F s t) :
     Gen.LexAny F ∨ Q45ResSTN F s t := by
   by_cases hA : T234ViewN F
   · exact Or.inl (lexAny_of_t234ViewN F hA)

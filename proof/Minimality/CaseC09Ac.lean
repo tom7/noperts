@@ -21,7 +21,7 @@ open Finset
 section Ac
 variable {tp hp tm hm sp kp sm km ds : ℝ}
 
-theorem t31II_rest1_eq (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
+private theorem t31II_rest1_eq (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1) (hhm : 0 < hm)
     (roof : hp * (1 - sp) < kp * (1 - tp)) (H31 : hp * sp = kp * tp) :
     ∀ i : ZMod 4,
@@ -54,7 +54,7 @@ theorem t31II_rest1_eq (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp 
     | (left; linarith)
     | (right; refine ⟨by linarith, by nlinarith⟩)
 
-theorem t31IB_cyc_eq (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
+private theorem t31IB_cyc_eq (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hkp : 0 < kp) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km)
     (roof : hp * (1 - sp) < kp * (1 - tp)) (H31 : hp * sp = kp * tp) :
     ∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 →
@@ -97,7 +97,7 @@ theorem t31IB_cyc_eq (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 
     | (right; refine ⟨by linarith, by linarith⟩)
     | (left; nlinarith)
 
-theorem t31IB_rest3_eq (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
+private theorem t31IB_rest3_eq (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hkp : 0 < kp) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km)
     (roof : hp * (1 - sp) < kp * (1 - tp)) (H31 : hp * sp = kp * tp) :
     ∀ i : ZMod 5,
@@ -134,7 +134,7 @@ theorem t31IB_rest3_eq (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp 
     | (left; linarith)
     | (right; refine ⟨by linarith, by linarith⟩)
 
-theorem t31IB_rest4_eq (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
+private theorem t31IB_rest4_eq (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1) (hhm : 0 < hm) (hsm : 0 < sm) 
     (hkm : 0 < km) (hst : sm < tm) (Km : km * (1 - tm) = (1 - sm) * hm)
     (roof : hp * (1 - sp) < kp * (1 - tp)) (H31 : hp * sp = kp * tp) :
@@ -176,7 +176,7 @@ theorem t31IB_rest4_eq (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp 
     | (right; refine ⟨by linarith, by linarith⟩)
     | (left; nlinarith)
 
-theorem t095_cyc5_eq (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
+private theorem t095_cyc5_eq (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1) (hhm : 0 < hm)
     (roof : hp * (1 - sp) < kp * (1 - tp)) (H : hp * sp = kp * tp) (h1 : hm * ds < tm) (h2 : 1 - sp < kp * ds) :
     ∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 →
@@ -217,7 +217,7 @@ theorem t095_cyc5_eq (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 
     | (left; nlinarith)
     | (right; refine ⟨by linarith, by nlinarith⟩)
 
-theorem t095_rest3_5_eq (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
+private theorem t095_rest3_5_eq (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1) (hhm : 0 < hm)
     (roof : hp * (1 - sp) < kp * (1 - tp)) (h1 : hm * ds < tm) (h2 : 1 - sp < kp * ds) :
     ∀ i : ZMod 5,
@@ -263,7 +263,7 @@ theorem t095_rest3_5_eq (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp
     | (left; linarith)
     | (right; refine ⟨by linarith, by linarith⟩)
 
-theorem t095_rest4_5_eq (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
+private theorem t095_rest4_5_eq (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1) (hhm : 0 < hm)
     (roof : hp * (1 - sp) < kp * (1 - tp)) (H : hp * sp = kp * tp) (h1 : hm * ds < tm) (h2 : 1 - sp < kp * ds) :
     ∀ i : ZMod 5,

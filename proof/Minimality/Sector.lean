@@ -36,16 +36,16 @@ open Finset Filter
 
 /-! ### Robust unimodality is open in the order of the entries -/
 
-theorem zmod_pos_add {k : ℕ} (B : ZMod k) (m j : ℕ) :
+private theorem zmod_pos_add {k : ℕ} (B : ZMod k) (m j : ℕ) :
     B + (m : ZMod k) + (j : ZMod k) = B + ((m + j : ℕ) : ZMod k) := by
   push_cast; ring
 
-theorem zmod_pos_wrap {k : ℕ} (B : ZMod k) (m : ℕ) :
+private theorem zmod_pos_wrap {k : ℕ} (B : ZMod k) (m : ℕ) :
     B + ((k + m : ℕ) : ZMod k) = B + (m : ZMod k) := by
   push_cast; rw [ZMod.natCast_self]; ring
 
 /-- (R3) read at natural positions `p < q < r < s < p + k` from a base. -/
-theorem IsRobustUnimodal.levelRun_nat {k : ℕ} {z : ZMod k → ℝ} (hz : IsRobustUnimodal z)
+private theorem IsRobustUnimodal.levelRun_nat {k : ℕ} {z : ZMod k → ℝ} (hz : IsRobustUnimodal z)
     (B : ZMod k) {p q r s : ℕ} (hpq : p < q) (hqr : q < r) (hrs : r < s) (hs : s < p + k)
     (h : z (B + q) = z (B + r)) :
     ¬ (z (B + p) < z (B + q) ∧ z (B + r) < z (B + s)) ∧
@@ -57,7 +57,7 @@ theorem IsRobustUnimodal.levelRun_nat {k : ℕ} {z : ZMod k → ℝ} (hz : IsRob
   rwa [Nat.cast_zero, add_zero, e q hpq.le, e r (by omega), e s (by omega)] at this
 
 /-- (R1) read at natural positions `p < q < r < s < p + k` from a base. -/
-theorem IsRobustUnimodal.peaks_nat {k : ℕ} {z : ZMod k → ℝ} (hz : IsRobustUnimodal z)
+private theorem IsRobustUnimodal.peaks_nat {k : ℕ} {z : ZMod k → ℝ} (hz : IsRobustUnimodal z)
     (B : ZMod k) {p q r s : ℕ} (hpq : p < q) (hqr : q < r) (hrs : r < s) (hs : s < p + k) :
     ¬ (z (B + q) < z (B + p) ∧ z (B + q) < z (B + r) ∧ z (B + s) < z (B + p) ∧
       z (B + s) < z (B + r)) := by
@@ -303,14 +303,14 @@ def G1Tri (V : Finset ℝ³) (u p₁ q₁ r₁ p₂ q₂ r₂ : ℝ³) : Prop :=
     (InTri p₁ q₁ r₁ a ∧ InTri p₁ q₁ r₁ b ∧ InTri p₁ q₁ r₁ y) ∨
       (InTri p₂ q₂ r₂ a ∧ InTri p₂ q₂ r₂ b ∧ InTri p₂ q₂ r₂ y)
 
-theorem inTri_third_unique {p q r a b t t' : ℝ³} (hpq : p ≠ q) (hqr : q ≠ r) (hpr : p ≠ r)
+private theorem inTri_third_unique {p q r a b t t' : ℝ³} (hpq : p ≠ q) (hqr : q ≠ r) (hpr : p ≠ r)
     (ha : InTri p q r a) (hb : InTri p q r b) (ht : InTri p q r t) (ht' : InTri p q r t')
     (hab : a ≠ b) (hta : t ≠ a) (htb : t ≠ b) (ht'a : t' ≠ a) (ht'b : t' ≠ b) : t = t' := by
   unfold InTri at *
   rcases ha with rfl | rfl | rfl <;> rcases hb with rfl | rfl | rfl <;>
     rcases ht with rfl | rfl | rfl <;> rcases ht' with rfl | rfl | rfl <;> simp_all
 
-theorem inTri_no_four {p q r a b c d : ℝ³} (ha : InTri p q r a) (hb : InTri p q r b)
+private theorem inTri_no_four {p q r a b c d : ℝ³} (ha : InTri p q r a) (hb : InTri p q r b)
     (hc : InTri p q r c) (hd : InTri p q r d) (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d)
     (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d) : False := by
   unfold InTri at *
@@ -318,7 +318,7 @@ theorem inTri_no_four {p q r a b c d : ℝ³} (ha : InTri p q r a) (hb : InTri p
     rcases hc with rfl | rfl | rfl <;> rcases hd with rfl | rfl | rfl <;> simp_all
 
 /-- The cross product of a triangle's two edges at a vertex is `± (q − p) × (r − p)`. -/
-theorem cross_inTri {p q r a b y : ℝ³} (ha : InTri p q r a) (hb : InTri p q r b)
+private theorem cross_inTri {p q r a b y : ℝ³} (ha : InTri p q r a) (hb : InTri p q r b)
     (hy : InTri p q r y) (hab : a ≠ b) (hya : y ≠ a) (hyb : y ≠ b) :
     cross (b - a) (y - a) = cross (q - p) (r - p) ∨
       cross (b - a) (y - a) = -cross (q - p) (r - p) := by
@@ -377,7 +377,7 @@ theorem cross_tri_sides {k : ℕ} [NeZero k] (hk : 3 ≤ k) {X : ZMod k → ℝ�
 
 /-- The constraints of one triangle: all side constraints of `X` on the triangle share one
 cross product `M = ± (q − p) × (r − p)`. -/
-theorem exists_tri_normal {k : ℕ} [NeZero k] (hk : 3 ≤ k) {X : ZMod k → ℝ³}
+private theorem exists_tri_normal {k : ℕ} [NeZero k] (hk : 3 ≤ k) {X : ZMod k → ℝ³}
     (hX : Function.Injective X) {p q r : ℝ³} (hpq : p ≠ q) (hqr : q ≠ r) (hpr : p ≠ r) :
     ∃ M : ℝ³, (M = cross (q - p) (r - p) ∨ M = -cross (q - p) (r - p)) ∧
       ∀ i y, InTri p q r (X i) → InTri p q r (X (i + 1)) → InTri p q r y → y ≠ X i →
@@ -391,11 +391,11 @@ theorem exists_tri_normal {k : ℕ} [NeZero k] (hk : 3 ≤ k) {X : ZMod k → �
   · push Not at h
     exact ⟨_, Or.inl rfl, fun i y b1 b2 b3 b4 b5 => absurd (h i y b1 b2 b3 b4) b5⟩
 
-theorem inner_cross_cross_self (a b : ℝ³) : ⟪a, cross b (cross a b)⟫ = ⟪cross a b, cross a b⟫ := by
+private theorem inner_cross_cross_self (a b : ℝ³) : ⟪a, cross b (cross a b)⟫ = ⟪cross a b, cross a b⟫ := by
   simp only [cross, PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial]
   simp; ring
 
-theorem inner_cross_cross_zero (a b : ℝ³) : ⟪b, cross b (cross a b)⟫ = 0 := by
+private theorem inner_cross_cross_zero (a b : ℝ³) : ⟪b, cross b (cross a b)⟫ = 0 := by
   simp only [cross, PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial]
   simp; ring
 
@@ -474,7 +474,7 @@ theorem ParOnly.smul {V : Finset ℝ³} {u e₁ e₂ : ℝ³} (h : ParOnly V u e
   rw [cross_smul_right' _ c u, smul_eq_zero] at h0
   exact h y hy y' hy' hne (h0.resolve_left hc)
 
-theorem G1Tri.neg {V : Finset ℝ³} {u p₁ q₁ r₁ p₂ q₂ r₂ : ℝ³}
+private theorem G1Tri.neg {V : Finset ℝ³} {u p₁ q₁ r₁ p₂ q₂ r₂ : ℝ³}
     (h : G1Tri V u p₁ q₁ r₁ p₂ q₂ r₂) : G1Tri V (-u) p₁ q₁ r₁ p₂ q₂ r₂ := by
   intro a ha b hb y hy hc hl h0 hya hyb
   have hc' : cross (a - b) u ≠ 0 := by

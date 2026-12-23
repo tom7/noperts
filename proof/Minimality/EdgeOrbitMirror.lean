@@ -115,7 +115,7 @@ theorem edge_orbit_orientA (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hC : CbarIn x)
   exact edge_orbit_any F hs ht hs1 (by linarith) hM hd hC.1 he hf hV hFV hE hB h64
     (z0_lt_of_rows hF hB h64) h5
 
-theorem edge_orbit_orientB (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hC : CbarIn x) {s t : ℝ}
+private theorem edge_orbit_orientB (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hC : CbarIn x) {s t : ℝ}
     (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
     (hM : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (h : OrientB x t) :
     Gen.LexAny F ∨ Gen.SplitAny F := by

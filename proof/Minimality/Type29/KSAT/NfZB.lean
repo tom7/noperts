@@ -48,7 +48,7 @@ def rowKs (U : List LitW) (Cs : List (List LitW)) (chunks : List (List W)) (n : 
 
 /-- A checked row holds under `rhoW` of every non-Rupert type 29 shape, given the class literals `U` and the class
 clauses `Cs`. -/
-theorem rowKsc_holds (U : List LitW) (Cs : List (List LitW)) (F : S0xFac 9 s0x_S29 x) (hx : Function.Injective x)
+private theorem rowKsc_holds (U : List LitW) (Cs : List (List LitW)) (F : S0xFac 9 s0x_S29 x) (hx : Function.Injective x)
     (hNR : ¬ IsRupert (univ.image x)) (hG : GeoOK (geoF F)) (hU : ∀ l ∈ U, evalW (rhoW (geoF F)) l = true)
     (hC : ∀ C ∈ Cs, HoldsW (rhoW (geoF F)) C)
     {fam : Nat} {p : List Nat} {cl : List LitW} (h : rowKsc U Cs fam p cl = true) : HoldsW (rhoW (geoF F)) cl := by

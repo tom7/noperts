@@ -128,7 +128,7 @@ theorem close36 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hx : Function.In
       · exact Or.inl (by simp)
     exact hD' t ht
 
-theorem shapeI3 : InstShape (mkJ 4 2) 2 ({0, 1} : Finset (Fin 7)) ({3, 4} : Finset (Fin 7)) := by
+private theorem shapeI3 : InstShape (mkJ 4 2) 2 ({0, 1} : Finset (Fin 7)) ({3, 4} : Finset (Fin 7)) := by
   have hv : ((mkJ 4 2).a - (mkJ 4 2).b).val = 2 := by decide
   refine ⟨by decide, Or.inr ⟨?_, ?_⟩⟩
   · intro s h0 h1; rw [hv] at h1; interval_cases s <;> decide

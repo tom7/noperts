@@ -19,7 +19,7 @@ noncomputable def reflS (s : ℝ) : ℝ² →ₗ[ℝ] ℝ² where
   map_add' x y := by ext i; fin_cases i <;> simp ; ring
   map_smul' c x := by ext i; fin_cases i <;> simp ; ring
 
-theorem convPos_chartS {s : ℝ} (hs : s = 1 ∨ s = -1) {n d : ℝ³} {F : Finset ℝ³}
+private theorem convPos_chartS {s : ℝ} (hs : s = 1 ∨ s = -1) {n d : ℝ³} {F : Finset ℝ³}
     (h : ConvPos (F.image (planeChart n d))) : ConvPos (F.image (chartS s n d)) := by
   have hs0 : s ≠ 0 := by rcases hs with rfl | rfl <;> norm_num
   have hinj : Function.Injective (reflS s) := by
@@ -44,7 +44,7 @@ variable {V F₁ F₂ H : Finset ℝ³} {n₁ n₂ : ℝ³} {h₁ h₂ : ℝ}
 /-- **Lemma PV, core.**  The tilt signs `σ₁, σ₂` select the lower/upper chain of each face; `p₁, p₂`
 are the corresponding extreme-depth vertices (the `eᵢ` of the skeleton).  If the skeleton is
 cyclically unimodal, the pair is Rupert. -/
-theorem lemmaPV_core (P : IsPrismPair V F₁ F₂ H n₁ n₂ h₁ h₂) (E : PVEnds F₁ F₂ n₁ n₂ h₁ h₂)
+private theorem lemmaPV_core (P : IsPrismPair V F₁ F₂ H n₁ n₂ h₁ h₂) (E : PVEnds F₁ F₂ n₁ n₂ h₁ h₂)
     (hinj : Set.InjOn (pvDepth n₁ n₂) V) (hH : ∀ p ∈ H, PVHidden E p)
     {σ₁ σ₂ : ℝ} (hσ₁ : σ₁ = 1 ∨ σ₁ = -1) (hσ₂ : σ₂ = 1 ∨ σ₂ = -1) {p₁ p₂ : ℝ³}
     (hp₁ : p₁ ∈ F₁) (hp₂ : p₂ ∈ F₂)

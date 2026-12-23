@@ -96,7 +96,7 @@ theorem k1v_lexAny (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hω3 : 0 < omega3 x) (
 /-- **Astra A58 (3)**: the strict depth row `4 < 3` at any `V` with `n3(V) = n7(V) = 0`, `M . V > 0` and
 `V . D > 0`, given `h4 = n7(M) > 0`, `h5 = n7(N) >= 0`, `M . D <= 0 < N . D` (`M = x4 - x0`, `N = x5 - x0`,
 `D = x2 - x6`), `t > 0`. -/
-theorem depth43 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (ht : 0 < t)
+private theorem depth43 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (ht : 0 < t)
     (hs : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (V : ℝ³)
     (hV3 : ⟪F.N 3, V⟫ = 0) (hV7 : ⟪F.N 7, V⟫ = 0) (hMV : 0 < ⟪x 4 - x 0, V⟫)
     (hVD : 0 < ⟪V, x 2 - x 6⟫) (hμ : ⟪x 4 - x 0, x 2 - x 6⟫ ≤ 0) (hν : 0 < ⟪x 5 - x 0, x 2 - x 6⟫)

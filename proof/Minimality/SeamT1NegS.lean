@@ -21,7 +21,7 @@ open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Min
   Minimality.SeamT1Neg Minimality.HeadLeafR
 
 /-- Frame coordinates of the `Coord` relation. -/
-theorem coord_frame {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {B A s t : ℝ}
+private theorem coord_frame {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {B A s t : ℝ}
     (C : Coord x B A s t) :
     frameY x 1 0 2 6 4 0 - 1 = B * frameY x 1 0 2 6 3 0 - A ∧
     frameY x 1 0 2 6 4 1 = B * (frameY x 1 0 2 6 3 1 - 1) ∧
@@ -40,7 +40,7 @@ theorem coord_frame {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {B A s t : �
       show x 0 - x 6 = (x 0 - x 1) - (x 6 - x 1) by abel]; module
   exact Minimality.Seam356.coords3_eq' hdet (l1.trans l2)
 
-theorem r_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : 0 < frameY x 1 0 2 6 3 2 := by
+private theorem r_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : 0 < frameY x 1 0 2 6 3 2 := by
   have hE := frameE_det_ne F
   have h0 : F.f 0 (x 6) < 0 := F.neg 0 6 (by decide)
   have h3 : F.f 0 (x 3) < 0 := F.neg 0 3 (by decide)

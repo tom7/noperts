@@ -160,7 +160,7 @@ theorem rect_frame (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
   · rw [show x 5 - x 0 = x 3 - x 4 by rw [hP]; abel, IS, F.zero 8 3 (by decide), F.zero 8 4 (by decide)]; ring
 
 /-- **Left end.**  On `R`, if `2` lies beyond the plane through `0` orthogonal to `04`, so do `1` and `6`. -/
-theorem rect_slide_left (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
+private theorem rect_slide_left (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
     (hE : ⟪F.N 4, x 2 - x 3⟫ = 0) (hw : ⟪x 5 - x 0, x 2 - x 3⟫ = 0)
     (hs : ⟪x 5 - x 0, x 6 - x 0⟫ = 0) (h2 : 0 < ⟪x 2 - x 0, x 4 - x 0⟫) :
     ∀ i, i ∉ s0x_S24 3 → 0 < ⟪x i - x 0, x 4 - x 0⟫ := by
@@ -202,7 +202,7 @@ theorem rect_slide_left (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
     by_contra h; push Not at h; nlinarith [mul_pos (neg_pos.2 hb) (neg_pos.2 k2), mul_nonneg_of_nonpos_of_nonpos ha.le h]
 
 /-- **Right end.**  On `R`, if `6` lies short of the plane through `4` orthogonal to `04`, so do `1` and `2`. -/
-theorem rect_slide_right (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
+private theorem rect_slide_right (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
     (hE : ⟪F.N 4, x 2 - x 3⟫ = 0) (hw : ⟪x 5 - x 0, x 2 - x 3⟫ = 0)
     (hs : ⟪x 5 - x 0, x 6 - x 0⟫ = 0) (h6 : ⟪x 6 - x 0, x 4 - x 0⟫ < ⟪x 4 - x 0, x 4 - x 0⟫) :
     ∀ i, i ∉ s0x_S24 3 → ⟪x i - x 0, x 4 - x 0⟫ < ⟪x 4 - x 0, x 4 - x 0⟫ := by

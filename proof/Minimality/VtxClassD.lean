@@ -83,7 +83,7 @@ theorem peak_half {zv zm za zc zb s : ℝ} (hs0 : 0 < s) (hs1 : s < 1)
         Or.inr ⟨by linarith [hi.1, hi.2, hj.1, hj.2], by linarith [hi.1, hi.2, hj.1, hj.2],
           by linarith [hi.1, hi.2, hj.1, hj.2]⟩⟩)
 
-theorem quint_neg (a b c d e : ℝ) :
+private theorem quint_neg (a b c d e : ℝ) :
     (fun i => -quint a b c d e i) = quint (-a) (-b) (-c) (-d) (-e) := by
   funext i; rcases zmod5_cases i with rfl | rfl | rfl | rfl | rfl <;> rfl
 

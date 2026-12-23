@@ -29,7 +29,7 @@ namespace Minimality
 open Finset
 open scoped RealInnerProductSpace
 
-theorem bad1_real {x c t A1 D1 A2 D2 σ : ℝ} (hσ : σ = 1 ∨ σ = -1) (hc : 0 < σ * c)
+private theorem bad1_real {x c t A1 D1 A2 D2 σ : ℝ} (hσ : σ = 1 ∨ σ = -1) (hc : 0 < σ * c)
     (ht : 0 ≤ σ * t) (hx : 0 < x) (h1a : A1 + c * D1 = 0) (hA1 : A1 < 0)
     (h1m : x * A1 + t * D1 < 0) (h2m : x * A2 + t * D2 = 0) (hA2 : A2 < 0)
     (h2a : A2 + c * D2 < 0) : False := by
@@ -63,7 +63,7 @@ theorem bad1_real {x c t A1 D1 A2 D2 σ : ℝ} (hσ : σ = 1 ∨ σ = -1) (hc : 
     by_contra hn; push Not at hn; nlinarith [mul_nonneg_of_nonpos_of_nonpos hA2.le hn]
   nlinarith
 
-theorem bad2_real {x c t A D φ0 σ : ℝ} (hσ : σ = 1 ∨ σ = -1) (hc : 0 < σ * c)
+private theorem bad2_real {x c t A D φ0 σ : ℝ} (hσ : σ = 1 ∨ σ = -1) (hc : 0 < σ * c)
     (ht : 0 ≤ σ * t) (hx : x ≤ 1) (hφ0 : φ0 < 0) (ha : φ0 + A = 0)
     (ha' : φ0 + A + c * D < 0) (hm : φ0 + x * A + t * D = 0) : x = 1 ∧ t = 0 := by
   have hs : 0 ≤ t * c := by
@@ -90,7 +90,7 @@ theorem bad2_real {x c t A D φ0 σ : ℝ} (hσ : σ = 1 ∨ σ = -1) (hc : 0 < 
   · linarith
   · linarith
 
-theorem vb_real {x c t A D σ : ℝ} (hσ : σ = 1 ∨ σ = -1) (hc : 0 < σ * c)
+private theorem vb_real {x c t A D σ : ℝ} (hσ : σ = 1 ∨ σ = -1) (hc : 0 < σ * c)
     (ht : 0 ≤ σ * t) (hx : 0 < x) (hA : A < 0) (hm : x * A + t * D = 0) (hb : c * D < 0) :
     False := by
   have hs : 0 ≤ t * c := by
@@ -100,14 +100,14 @@ theorem vb_real {x c t A D σ : ℝ} (hσ : σ = 1 ∨ σ = -1) (hc : 0 < σ * c
   have h2 : (t * D) * (c * D) < 0 := mul_neg_of_pos_of_neg h1 hb
   nlinarith [sq_nonneg D, mul_nonneg hs (sq_nonneg D)]
 
-theorem sig_pos {σ d ee : ℝ} (hee : 0 < ee) (hd : 0 < σ * d) :
+private theorem sig_pos {σ d ee : ℝ} (hee : 0 < ee) (hd : 0 < σ * d) :
     0 < σ * (d / ee) := by
   rw [← mul_div_assoc]; exact div_pos hd hee
 
-theorem sig_nonneg {σ d ee : ℝ} (hee : 0 < ee) (hd : 0 ≤ σ * d) : 0 ≤ σ * (d / ee) := by
+private theorem sig_nonneg {σ d ee : ℝ} (hee : 0 < ee) (hd : 0 ≤ σ * d) : 0 ≤ σ * (d / ee) := by
   rw [← mul_div_assoc]; exact div_nonneg hd hee.le
 
-theorem sig_pos_of_ne {σ d : ℝ} (hσ : σ = 1 ∨ σ = -1) (h0 : 0 ≤ σ * d) (hne : d ≠ 0) :
+private theorem sig_pos_of_ne {σ d : ℝ} (hσ : σ = 1 ∨ σ = -1) (h0 : 0 ≤ σ * d) (hne : d ≠ 0) :
     0 < σ * d := by
   rcases lt_or_eq_of_le h0 with h | h
   · exact h
@@ -119,7 +119,7 @@ theorem sig_pos_of_ne {σ d : ℝ} (hσ : σ = 1 ∨ σ = -1) (h0 : 0 ≤ σ * d
 
 /-- Coordinates of a point of the plane `f1 = 0` in the frame, for a functional vanishing at
 `v`. -/
-theorem TieFrame.on1 {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {v a b e : ℝ³} (F : TieFrame f1 f2 v a b e) {y : ℝ³}
+private theorem TieFrame.on1 {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {v a b e : ℝ³} (F : TieFrame f1 f2 v a b e) {y : ℝ³}
     (hy : f1 y = 0) (φ : ℝ³ →ᵃ[ℝ] ℝ) :
     φ y = φ v + f2 y / f2 a * (φ a - φ v) +
       (⟪y, e⟫ - ⟪v, e⟫) / ⟪e, e⟫ * (φ (v + e) - φ v) := by
@@ -127,7 +127,7 @@ theorem TieFrame.on1 {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {v a b e : ℝ³} (F : TieF
   rw [hy, zero_div, zero_mul, add_zero] at this
   exact this
 
-theorem TieFrame.on2 {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {v a b e : ℝ³} (F : TieFrame f1 f2 v a b e) {y : ℝ³}
+private theorem TieFrame.on2 {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {v a b e : ℝ³} (F : TieFrame f1 f2 v a b e) {y : ℝ³}
     (hy : f2 y = 0) (φ : ℝ³ →ᵃ[ℝ] ℝ) :
     φ y = φ v + f1 y / f1 b * (φ b - φ v) +
       (⟪y, e⟫ - ⟪v, e⟫) / ⟪e, e⟫ * (φ (v + e) - φ v) := by
@@ -135,7 +135,7 @@ theorem TieFrame.on2 {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {v a b e : ℝ³} (F : TieF
   rw [hy, zero_div, zero_mul, add_zero] at this
   exact this
 
-theorem TieFrame.shiftA {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {v a b e : ℝ³} (F : TieFrame f1 f2 v a b e)
+private theorem TieFrame.shiftA {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {v a b e : ℝ³} (F : TieFrame f1 f2 v a b e)
     {y : ℝ³} (h1 : f1 y = 0) (h2 : f2 y = f2 a) :
     y = a + ((⟪y, e⟫ - ⟪v, e⟫) / ⟪e, e⟫) • e := by
   have hd := F.decomp y
@@ -144,7 +144,7 @@ theorem TieFrame.shiftA {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {v a b e : ℝ³} (F : T
   conv_lhs => rw [hd]
   abel
 
-theorem TieFrame.shiftB {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {v a b e : ℝ³} (F : TieFrame f1 f2 v a b e)
+private theorem TieFrame.shiftB {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {v a b e : ℝ³} (F : TieFrame f1 f2 v a b e)
     {y : ℝ³} (h2 : f2 y = 0) (h1 : f1 y = f1 b) :
     y = b + ((⟪y, e⟫ - ⟪v, e⟫) / ⟪e, e⟫) • e := by
   have hd := F.decomp y
@@ -155,7 +155,7 @@ theorem TieFrame.shiftB {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {v a b e : ℝ³} (F : T
 
 /-- Frame: a facet through `v`, `b` and a point `m` of `f1 = 0` (negative at `a` and at a point
 `b'` of `f2 = 0` tied with the far depth `b`) is impossible when `m` is on the near side. -/
-theorem vb_frame {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {v a b e : ℝ³} (F : TieFrame f1 f2 v a b e)
+private theorem vb_frame {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {v a b e : ℝ³} (F : TieFrame f1 f2 v a b e)
     {m b' : ℝ³} {σ : ℝ} (hσ : σ = 1 ∨ σ = -1) (hm1 : f1 m = 0) (hmn : f2 m < 0)
     (sm : 0 ≤ σ * (⟪m, e⟫ - ⟪v, e⟫)) (hb'2 : f2 b' = 0) (hfb' : f1 b' = f1 b)
     (sb : 0 < σ * (⟪b', e⟫ - ⟪v, e⟫)) {φ : ℝ³ →ᵃ[ℝ] ℝ} (hv : φ v = 0) (hb : φ b = 0)
@@ -170,7 +170,7 @@ theorem vb_frame {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {v a b e : ℝ³} (F : TieFrame
 
 /-- Frame: parallelogram `a, a', b, b'` (both far edges vertical, tied crosswise) lies in no
 facet through three of its corners. -/
-theorem par_frame {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {v a b e : ℝ³} (F : TieFrame f1 f2 v a b e)
+private theorem par_frame {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {v a b e : ℝ³} (F : TieFrame f1 f2 v a b e)
     {a' b' : ℝ³} (ha'1 : f1 a' = 0) (hfa' : f2 a' = f2 a) (hb'2 : f2 b' = 0)
     (hfb' : f1 b' = f1 b) (htie : ⟪a', e⟫ = ⟪b', e⟫) {φ : ℝ³ →ᵃ[ℝ] ℝ} (h1 : φ a = 0)
     (h2 : φ b = 0) (h3 : φ b' = 0) (h4 : φ a' < 0) : False := by
@@ -185,7 +185,7 @@ theorem par_frame {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {v a b e : ℝ³} (F : TieFram
   rw [hd] at *
   linarith
 
-theorem bad1_frame {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {v a b e : ℝ³} (F : TieFrame f1 f2 v a b e)
+private theorem bad1_frame {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {v a b e : ℝ³} (F : TieFrame f1 f2 v a b e)
     {a' m : ℝ³} {σ : ℝ} (hσ : σ = 1 ∨ σ = -1) (ha'1 : f1 a' = 0) (hfa' : f2 a' = f2 a)
     (hm1 : f1 m = 0) (hmn : f2 m < 0) (sa : 0 < σ * (⟪a', e⟫ - ⟪v, e⟫))
     (sm : 0 ≤ σ * (⟪m, e⟫ - ⟪v, e⟫)) {φ1 φ2 : ℝ³ →ᵃ[ℝ] ℝ} (h1v : φ1 v = 0) (h1a' : φ1 a' = 0)
@@ -204,7 +204,7 @@ theorem bad1_frame {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {v a b e : ℝ³} (F : TieFra
     (div_pos_of_neg_of_neg hmn F.hp2) (by linarith) h1a (by linarith) (by linarith) h2a
     (by linarith)
 
-theorem bad2_frame {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {v a b e : ℝ³} (F : TieFrame f1 f2 v a b e)
+private theorem bad2_frame {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {v a b e : ℝ³} (F : TieFrame f1 f2 v a b e)
     {a' m : ℝ³} {σ : ℝ} (hσ : σ = 1 ∨ σ = -1) (ha'1 : f1 a' = 0) (hfa' : f2 a' = f2 a)
     (hm1 : f1 m = 0) (hmx : f2 a ≤ f2 m) (sa : 0 < σ * (⟪a', e⟫ - ⟪v, e⟫))
     (sm : 0 ≤ σ * (⟪m, e⟫ - ⟪v, e⟫)) {φ : ℝ³ →ᵃ[ℝ] ℝ} (hv : φ v < 0) (ha : φ a = 0)
@@ -224,7 +224,7 @@ theorem bad2_frame {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {v a b e : ℝ³} (F : TieFra
 /-- **The far pair of a quadrilateral contains the opposite vertex.**  `Q1 = {v, P, a1, a2}` has
 `P` opposite `v`; two minimizers `a`, `a'` of `f2` on `Q1` at different depths, `a` at the depth of
 `v`, with `Q1` one-sided, are such that `a'` is `P` (and `a` a neighbour of `v`). -/
-theorem sideF {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {v a b e : ℝ³} (F : TieFrame f1 f2 v a b e)
+private theorem sideF {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {v a b e : ℝ³} (F : TieFrame f1 f2 v a b e)
     {P a1 a2 a' : ℝ³} {σ : ℝ} (hσ : σ = 1 ∨ σ = -1)
     (hP1 : f1 P = 0) (ha11 : f1 a1 = 0) (ha21 : f1 a2 = 0)
     (hPn : f2 P < 0) (ha1n : f2 a1 < 0) (ha2n : f2 a2 < 0)
@@ -266,7 +266,7 @@ def KillP (v a a' m1 b b' m2 : ℝ³) : Prop :=
   (∃ φ : ℝ³ →ᵃ[ℝ] ℝ, φ v = 0 ∧ φ b = 0 ∧ φ m1 = 0 ∧ φ a < 0 ∧ φ b' < 0) ∨
   (∃ φ : ℝ³ →ᵃ[ℝ] ℝ, φ v = 0 ∧ φ a = 0 ∧ φ m2 = 0 ∧ φ b < 0 ∧ φ a' < 0)
 
-theorem coreF {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {v a b e : ℝ³} (F : TieFrame f1 f2 v a b e)
+private theorem coreF {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {v a b e : ℝ³} (F : TieFrame f1 f2 v a b e)
     {a' b' m1 m2 : ℝ³} {σ : ℝ} (hσ : σ = 1 ∨ σ = -1)
     (ha'1 : f1 a' = 0) (hfa' : f2 a' = f2 a) (hb'2 : f2 b' = 0) (hfb' : f1 b' = f1 b)
     (hm11 : f1 m1 = 0) (hm1n : f2 m1 < 0) (hm22 : f2 m2 = 0) (hm2n : f1 m2 < 0)
@@ -282,7 +282,7 @@ theorem coreF {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {v a b e : ℝ³} (F : TieFrame f1
   · exact vb_frame F.swap hσ hm22 hm2n sm2 ha'1 hfa' sa h1 h2 h3 h4 h5
 
 /-- Gradients of two facet functionals that are independent. -/
-theorem exists_grads (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ) {v X Y : ℝ³} (hv1 : f1 v = 0) (hv2 : f2 v = 0)
+private theorem exists_grads (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ) {v X Y : ℝ³} (hv1 : f1 v = 0) (hv2 : f2 v = 0)
     (hX2 : f2 X < 0) (hY2 : f2 Y = 0) (hY1 : f1 Y < 0) :
     ∃ n1 n2 : ℝ³, (∀ x x', f1 x' - f1 x = ⟪n1, x' - x⟫) ∧ (∀ x x', f2 x' - f2 x = ⟪n2, x' - x⟫) ∧
       cross n1 n2 ≠ 0 := by
@@ -304,7 +304,7 @@ theorem exists_grads (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ) {v X Y : ℝ³} (hv1 : f1 v
   exact hX2.ne g2X.symm
 
 /-- Three minimizers of `f2` on the plane `f1 = 0` are collinear. -/
-theorem collin_of_min {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {n1 n2 : ℝ³}
+private theorem collin_of_min {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {n1 n2 : ℝ³}
     (h1 : ∀ x x', f1 x' - f1 x = ⟪n1, x' - x⟫) (h2 : ∀ x x', f2 x' - f2 x = ⟪n2, x' - x⟫)
     (hk : cross n1 n2 ≠ 0) {x y z : ℝ³} (hxy : x ≠ y) (a1 : f1 y = f1 x) (a2 : f1 z = f1 x)
     (b1 : f2 y = f2 x) (b2 : f2 z = f2 x) : ∃ c : ℝ, z - x = c • (y - x) := by
@@ -315,7 +315,7 @@ theorem collin_of_min {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {n1 n2 : ℝ³}
   · rw [← h2, b2, sub_self]
 
 /-- Sidedness as a sign. -/
-theorem oneSided_sign {v e : ℝ³} {S : Finset ℝ³}
+private theorem oneSided_sign {v e : ℝ³} {S : Finset ℝ³}
     (h : (∀ x ∈ S, ⟪v, e⟫ ≤ ⟪x, e⟫) ∨ (∀ x ∈ S, ⟪x, e⟫ ≤ ⟪v, e⟫)) :
     ∃ σ : ℝ, (σ = 1 ∨ σ = -1) ∧ ∀ x ∈ S, 0 ≤ σ * (⟪x, e⟫ - ⟪v, e⟫) := by
   rcases h with h | h
@@ -324,7 +324,7 @@ theorem oneSided_sign {v e : ℝ³} {S : Finset ℝ³}
 
 /-- **No rectangle of two vertical far edges at the shared vertex of two quadrilaterals**
 (`QuadTripleRect`), from the facets of the faces around them. -/
-theorem quadTripleRect_false {V Q1 Q2 : Finset ℝ³} {v P a1 a2 Q b1 b2 : ℝ³}
+private theorem quadTripleRect_false {V Q1 Q2 : Finset ℝ³} {v P a1 a2 Q b1 b2 : ℝ³}
     (hgen : NoThreeCollinear V)
     (hQ1 : ∀ y, y ∈ Q1 ↔ y = v ∨ y = P ∨ y = a1 ∨ y = a2)
     (hQ2 : ∀ y, y ∈ Q2 ↔ y = v ∨ y = Q ∨ y = b1 ∨ y = b2)
@@ -458,7 +458,7 @@ instance (fs : List (Finset (Fin 7))) (v a a' m1 b b' m2 : Fin 7) :
     Decidable (KillL fs v a a' m1 b b' m2) := by
   unfold KillL; infer_instance
 
-theorem KillL.killP {x : Fin 7 → ℝ³} {fs : List (Finset (Fin 7))} (hR : RealizesFaces x fs)
+private theorem KillL.killP {x : Fin 7 → ℝ³} {fs : List (Finset (Fin 7))} (hR : RealizesFaces x fs)
     {v a a' m1 b b' m2 : Fin 7} (K : KillL fs v a a' m1 b b' m2) :
     KillP (x v) (x a) (x a') (x m1) (x b) (x b') (x m2) := by
   rcases K with ⟨F, hF, h1, h2, h3, h4⟩ | ⟨F, hF, h1, h2, h3, h4⟩ |
@@ -474,7 +474,7 @@ theorem KillL.killP {x : Fin 7 → ℝ³} {fs : List (Finset (Fin 7))} (hR : Rea
 /-- **`quadTripleRect_false` for the labelled points of a realized type**: the quadrilaterals
 `q1 = {v, P, a1, a2}`, `q2 = {v, Q, b1, b2}` (`P`, `Q` opposite `v`) and the facets used are faces
 of `fs`. -/
-theorem quadTripleRect_false_of_realizes {x : Fin 7 → ℝ³} (hx : Function.Injective x)
+private theorem quadTripleRect_false_of_realizes {x : Fin 7 → ℝ³} (hx : Function.Injective x)
     (hgen : NoThreeCollinear (Finset.univ.image x)) {fs : List (Finset (Fin 7))}
     (hR : RealizesFaces x fs) (q1 q2 : Finset (Fin 7)) (v P a1 a2 Q b1 b2 : Fin 7)
     (hq1 : q1 = {v, P, a1, a2}) (hq2 : q2 = {v, Q, b1, b2}) (hint : q1 ∩ q2 = {v})

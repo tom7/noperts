@@ -32,7 +32,7 @@ namespace Minimality.T24.Par
 open Minimality Minimality.H21 Minimality.T24.SAT
 
 /-- A robustly unimodal 5-cycle `(v0, v4, v6, v2, v5)` (the rim `0 4 6 2 5` at the edge-23 view). -/
-theorem robUni_v5 (z : ZMod 5 → ℝ) (v0 v4 v6 v2 v5 : ℝ) (e0 : z 0 = v0) (e1 : z 1 = v4)
+private theorem robUni_v5 (z : ZMod 5 → ℝ) (v0 v4 v6 v2 v5 : ℝ) (e0 : z 0 = v0) (e1 : z 1 = v4)
     (e2 : z 2 = v6) (e3 : z 3 = v2) (e4 : z 4 = v5) (hz5 : v0 < v5)
     (f1 : v0 ≤ v6 → v4 < v6) (f2 : v0 ≤ v6 → v5 < v2) (f3 : v6 < v0 → v4 < v0)
     (f4 : v6 < v0 → v6 < v2) : RobUni z := by
@@ -73,7 +73,7 @@ theorem robUni_v5 (z : ZMod 5 → ℝ) (v0 v4 v6 v2 v5 : ℝ) (e0 : z 0 = v0) (e
 
 /-- A robustly unimodal 5-cycle with one valley at `{1, 2}` and one peak at `{3, 4}`:
 `z 0 > z 1`, `z 2 < z 3`, `z 4 > z 0`. -/
-theorem robUni_v5b (z : ZMod 5 → ℝ) (h01 : z 1 < z 0) (h23 : z 2 < z 3) (h40 : z 0 < z 4) :
+private theorem robUni_v5b (z : ZMod 5 → ℝ) (h01 : z 1 < z 0) (h23 : z 2 < z 3) (h40 : z 0 < z 4) :
     RobUni z := by
   have tab : ((0 : ZMod 5) + 1 = 1) ∧
       ((0 : ZMod 5) + 2 = 2) ∧

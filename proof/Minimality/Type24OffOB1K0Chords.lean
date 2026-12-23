@@ -152,7 +152,7 @@ theorem k0p3_pos_a (F : S0xFac 9 s0x_S24 x)
   push Not at hc
   nlinarith [mul_le_mul_of_nonneg_left hc (mul_pos hL hNN).le, mul_pos (mul_pos hth6 hNN) hb]
 
-theorem k0p3_a_lt_c (F : S0xFac 9 s0x_S24 x)
+private theorem k0p3_a_lt_c (F : S0xFac 9 s0x_S24 x)
     (hdecK : (‖x 5 - x 4‖ ^ 2 * ⟪F.N 3, F.N 3⟫) • (x 6 - x 4) =
       (⟪x 6 - x 4, x 5 - x 4⟫ * ⟪F.N 3, F.N 3⟫) • (x 5 - x 4) + (‖x 5 - x 4‖ ^ 2 * F.f 3 (x 6)) • F.N 3)
     (hth6 : 0 < ⟪x 6 - x 4, x 5 - x 4⟫) (u : Fin 7) (hu : u = 0 ∨ u = 3)
@@ -167,7 +167,7 @@ theorem k0p3_a_lt_c (F : S0xFac 9 s0x_S24 x)
   nlinarith [mul_le_mul_of_nonneg_left hc (mul_pos hL hNN).le,
     mul_lt_mul_of_pos_left hb (mul_pos hth6 hNN)]
 
-theorem k0p3_c_lt_a2 (F : S0xFac 9 s0x_S24 x)
+private theorem k0p3_c_lt_a2 (F : S0xFac 9 s0x_S24 x)
     (hdecK : (‖x 5 - x 4‖ ^ 2 * ⟪F.N 3, F.N 3⟫) • (x 6 - x 4) =
       (⟪x 6 - x 4, x 5 - x 4⟫ * ⟪F.N 3, F.N 3⟫) • (x 5 - x 4) + (‖x 5 - x 4‖ ^ 2 * F.f 3 (x 6)) • F.N 3)
     (hth6 : 0 < ⟪x 6 - x 4, x 5 - x 4⟫)

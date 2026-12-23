@@ -36,14 +36,14 @@ macro "fprep" : tactic => `(tactic| (
   try simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, hY0, hY1, hY2, hY6] at hx3
   rw [e30, e31, e32] at *))
 
-theorem hr0_of {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (he : 1 < Y 5 1) :
+private theorem hr0_of {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (he : 1 < Y 5 1) :
     0 < Y 5 0 + Y 5 1 - 1 := by linarith [H.p50]
 
-theorem zc4 : ∀ i : ZMod 4, i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 := by decide
-theorem fc7 : ∀ i : Fin 7, i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 ∨ i = 5 ∨ i = 6 := by decide
+private theorem zc4 : ∀ i : ZMod 4, i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 := by decide
+private theorem fc7 : ∀ i : Fin 7, i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 ∨ i = 5 ∨ i = 6 := by decide
 
 /-- all `Y i` distinct -/
-theorem ne_all {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
+private theorem ne_all {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     ∀ i j : Fin 7, i ≠ j → Y i ≠ Y j := by
   intro i j hij h
   have h0 := congrFun h 0
@@ -62,119 +62,119 @@ theorem ne_all {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     | (have hh := H.d5; (first | rw [h] at hh | rw [← h] at hh); simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply] at hh; linarith)
     | (have hh := H.a1; rw [h] at hh; simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply] at hh; linarith)
 
-theorem t0536c_051 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
+private theorem t0536c_051 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
     0 < (Matrix.of ![Y 5 - Y 0, Y 1 - Y 0, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det := by
   fprep; linarith only [mul_pos (neg_pos.mpr c1) (sub_pos.mpr he), p52]
 
-theorem t0536c_052 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
+private theorem t0536c_052 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
     (Matrix.of ![Y 5 - Y 0, Y 2 - Y 0, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det = 0 ∧ 0 < (Matrix.of ![Y 5 - Y 0, Y 2 - Y 0, ![(-2:ℝ), 1, 0]]).det := by
   constructor <;> (fprep; linarith only [p52])
 
-theorem t0536c_053 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
+private theorem t0536c_053 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
     0 < (Matrix.of ![Y 5 - Y 0, Y 3 - Y 0, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det := by
   fprep; linarith only [c3, mul_pos (neg_pos.mpr c3) (sub_pos.mpr he)]
 
-theorem t0536c_054 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
+private theorem t0536c_054 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
     0 < (Matrix.of ![Y 5 - Y 0, Y 4 - Y 0, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det := by
   fprep; linarith only [a2, mul_pos a2 (sub_pos.mpr he)]
 
-theorem t0536c_056 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
+private theorem t0536c_056 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
     0 < (Matrix.of ![Y 5 - Y 0, Y 6 - Y 0, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det := by
   fprep; linarith only [he, mul_pos (neg_pos.mpr c6) (sub_pos.mpr he), p50, p52]
 
-theorem t0536c_530 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
+private theorem t0536c_530 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
     0 < (Matrix.of ![Y 3 - Y 5, Y 0 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det := by
   fprep; linarith only [c3, mul_pos (neg_pos.mpr c3) (sub_pos.mpr he)]
 
-theorem t0536c_531 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
+private theorem t0536c_531 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
     0 < (Matrix.of ![Y 3 - Y 5, Y 1 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det := by
   fprep
   by_contra hh; push Not at hh
   have hc6 := neg_pos.mpr c6
   linarith only [hh, mul_nonneg hc6.le (neg_nonneg.mpr hh), mul_pos p52 hx3, mul_pos (mul_pos (mul_pos hr0 hs) p51) a2]
 
-theorem t0536c_532 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
+private theorem t0536c_532 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
     0 < (Matrix.of ![Y 3 - Y 5, Y 2 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det := by
   fprep; linarith only [mul_pos (neg_pos.mpr c3) (sub_pos.mpr he)]
 
-theorem t0536c_534 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
+private theorem t0536c_534 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
     0 < (Matrix.of ![Y 3 - Y 5, Y 4 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det := by
   fprep; linarith only [f4, mul_pos (sub_pos.mpr he) f4]
 
-theorem t0536c_536 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
+private theorem t0536c_536 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
     0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det := by
   fprep; linarith only [hx3]
 
-theorem t0536c_360 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
+private theorem t0536c_360 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
     0 < (Matrix.of ![Y 6 - Y 3, Y 0 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det := by
   fprep; linarith only [mul_pos (mul_pos hs p41) (sub_pos.mpr he), mul_pos (mul_pos hs p41) p50, mul_pos (mul_pos hs p41) p52, mul_pos (mul_pos ht p51) hr0, mul_pos (mul_pos ht p51) p52]
 
-theorem t0536c_361 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
+private theorem t0536c_361 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
     0 < (Matrix.of ![Y 6 - Y 3, Y 1 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det := by
   fprep; linarith only [mul_pos (mul_pos hs p41) (sub_pos.mpr he), mul_pos (mul_pos hs p41) p50, mul_pos (mul_pos ht p51) hr0]
 
-theorem t0536c_362 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
+private theorem t0536c_362 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
     0 < (Matrix.of ![Y 6 - Y 3, Y 2 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det := by
   fprep; linarith only [d5, mul_pos (sub_pos.mpr he) d0]
 
-theorem t0536c_364 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
+private theorem t0536c_364 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
     0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det := by
   fprep; linarith only [hx0]
 
-theorem t0536c_365 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
+private theorem t0536c_365 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
     0 < (Matrix.of ![Y 6 - Y 3, Y 5 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det := by
   fprep; linarith only [hx3]
 
-theorem t0536c_601 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
+private theorem t0536c_601 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
     (Matrix.of ![Y 0 - Y 6, Y 1 - Y 6, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det = 0 ∧ 0 < (Matrix.of ![Y 0 - Y 6, Y 1 - Y 6, ![(-2:ℝ), 1, 0]]).det := by
   constructor <;> (fprep; linarith only [])
 
-theorem t0536c_602 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
+private theorem t0536c_602 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
     0 < (Matrix.of ![Y 0 - Y 6, Y 2 - Y 6, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det := by
   fprep; linarith only [he, p50, p52]
 
-theorem t0536c_603 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
+private theorem t0536c_603 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
     0 < (Matrix.of ![Y 0 - Y 6, Y 3 - Y 6, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det := by
   fprep; linarith only [mul_pos (mul_pos hs p41) (sub_pos.mpr he), mul_pos (mul_pos hs p41) p50, mul_pos (mul_pos hs p41) p52, mul_pos (mul_pos ht p51) hr0, mul_pos (mul_pos ht p51) p52]
 
-theorem t0536c_604 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
+private theorem t0536c_604 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
     0 < (Matrix.of ![Y 0 - Y 6, Y 4 - Y 6, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det := by
   fprep; linarith only [mul_pos (neg_pos.mpr b1) (neg_pos.mpr c6)]
 
-theorem t0536c_605 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
+private theorem t0536c_605 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
     0 < (Matrix.of ![Y 0 - Y 6, Y 5 - Y 6, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det := by
   fprep; linarith only [he, mul_pos (neg_pos.mpr c6) (sub_pos.mpr he), p50, p52]
 
-theorem t0536v_053 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
+private theorem t0536v_053 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
     0 ≤ (Matrix.of ![Y 5 - Y 0, Y 3 - Y 0, Y 3 - Y 5]).det := by
   fprep; linarith only []
 
-theorem t0536v_536 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
+private theorem t0536v_536 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
     0 ≤ (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, Y 3 - Y 5]).det := by
   fprep; linarith only []
 
-theorem t0536v_360 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
+private theorem t0536v_360 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
     0 ≤ (Matrix.of ![Y 6 - Y 3, Y 0 - Y 3, Y 3 - Y 5]).det := by
   fprep; linarith only [mul_pos a6 hs]
 
-theorem t0536v_605 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
+private theorem t0536v_605 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hr0 : 0 < Y 5 0 + Y 5 1 - 1) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
     0 ≤ (Matrix.of ![Y 0 - Y 6, Y 5 - Y 6, Y 3 - Y 5]).det := by
   fprep; linarith only [mul_pos a6 hs]
 def yT0536 (Y : Fin 7 → Fin 3 → ℝ) : ZMod 4 → Fin 3 → ℝ := ![Y 0, Y 5, Y 3, Y 6]
-theorem yT0536_0 (Y : Fin 7 → Fin 3 → ℝ) : yT0536 Y 0 = Y 0 := rfl
-theorem yT0536_0p (Y : Fin 7 → Fin 3 → ℝ) : yT0536 Y (0 + 1) = Y 5 := rfl
-theorem yT0536_0q (Y : Fin 7 → Fin 3 → ℝ) : yT0536 Y (0 + 2) = Y 3 := rfl
-theorem yT0536_1 (Y : Fin 7 → Fin 3 → ℝ) : yT0536 Y 1 = Y 5 := rfl
-theorem yT0536_1p (Y : Fin 7 → Fin 3 → ℝ) : yT0536 Y (1 + 1) = Y 3 := rfl
-theorem yT0536_1q (Y : Fin 7 → Fin 3 → ℝ) : yT0536 Y (1 + 2) = Y 6 := rfl
-theorem yT0536_2 (Y : Fin 7 → Fin 3 → ℝ) : yT0536 Y 2 = Y 3 := rfl
-theorem yT0536_2p (Y : Fin 7 → Fin 3 → ℝ) : yT0536 Y (2 + 1) = Y 6 := rfl
-theorem yT0536_2q (Y : Fin 7 → Fin 3 → ℝ) : yT0536 Y (2 + 2) = Y 0 := rfl
-theorem yT0536_3 (Y : Fin 7 → Fin 3 → ℝ) : yT0536 Y 3 = Y 6 := rfl
-theorem yT0536_3p (Y : Fin 7 → Fin 3 → ℝ) : yT0536 Y (3 + 1) = Y 0 := rfl
-theorem yT0536_3q (Y : Fin 7 → Fin 3 → ℝ) : yT0536 Y (3 + 2) = Y 5 := rfl
+private theorem yT0536_0 (Y : Fin 7 → Fin 3 → ℝ) : yT0536 Y 0 = Y 0 := rfl
+private theorem yT0536_0p (Y : Fin 7 → Fin 3 → ℝ) : yT0536 Y (0 + 1) = Y 5 := rfl
+private theorem yT0536_0q (Y : Fin 7 → Fin 3 → ℝ) : yT0536 Y (0 + 2) = Y 3 := rfl
+private theorem yT0536_1 (Y : Fin 7 → Fin 3 → ℝ) : yT0536 Y 1 = Y 5 := rfl
+private theorem yT0536_1p (Y : Fin 7 → Fin 3 → ℝ) : yT0536 Y (1 + 1) = Y 3 := rfl
+private theorem yT0536_1q (Y : Fin 7 → Fin 3 → ℝ) : yT0536 Y (1 + 2) = Y 6 := rfl
+private theorem yT0536_2 (Y : Fin 7 → Fin 3 → ℝ) : yT0536 Y 2 = Y 3 := rfl
+private theorem yT0536_2p (Y : Fin 7 → Fin 3 → ℝ) : yT0536 Y (2 + 1) = Y 6 := rfl
+private theorem yT0536_2q (Y : Fin 7 → Fin 3 → ℝ) : yT0536 Y (2 + 2) = Y 0 := rfl
+private theorem yT0536_3 (Y : Fin 7 → Fin 3 → ℝ) : yT0536 Y 3 = Y 6 := rfl
+private theorem yT0536_3p (Y : Fin 7 → Fin 3 → ℝ) : yT0536 Y (3 + 1) = Y 0 := rfl
+private theorem yT0536_3q (Y : Fin 7 → Fin 3 → ℝ) : yT0536 Y (3 + 2) = Y 5 := rfl
 
-theorem t0536_closure {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
+private theorem t0536_closure {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
     (∃ q₀, q₀ ∈ cellSet (Finset.univ.image Y) (yT0536 Y)) ∧
     (![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]) ∈ closure (cellSet (Finset.univ.image Y) (yT0536 Y)) := by
   have hr0 := hr0_of H he
@@ -213,7 +213,7 @@ theorem t0536_closure {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t
   · simp only [yT0536_0, yT0536_0p, yT0536_0q, yT0536_1, yT0536_1p, yT0536_1q, yT0536_2, yT0536_2p, yT0536_2q, yT0536_3, yT0536_3p, yT0536_3q]; exact Or.inl (t0536c_605 H hr0 he hq hx0 hx3)
   · simp only [yT0536_0, yT0536_0p, yT0536_0q, yT0536_1, yT0536_1p, yT0536_1q, yT0536_2, yT0536_2p, yT0536_2q, yT0536_3, yT0536_3p, yT0536_3q] at hvi; exact absurd rfl hvi
 
-theorem t0536_inj {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
+private theorem t0536_inj {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     Function.Injective (yT0536 Y) := by
   have hne := ne_all H
   intro a b hab
@@ -222,13 +222,13 @@ theorem t0536_inj {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
   rcases ha with rfl | rfl | rfl | rfl <;> rcases hb with rfl | rfl | rfl | rfl <;>
     first | rfl | (simp only [yT0536_0, yT0536_0p, yT0536_0q, yT0536_1, yT0536_1p, yT0536_1q, yT0536_2, yT0536_2p, yT0536_2q, yT0536_3, yT0536_3p, yT0536_3q] at hab; exact absurd hab (hne _ _ (by decide)))
 
-theorem t0536_mem {Y : Fin 7 → Fin 3 → ℝ} :
+private theorem t0536_mem {Y : Fin 7 → Fin 3 → ℝ} :
     ∀ i : ZMod 4, (yT0536 Y) i ∈ Finset.univ.image Y := by
   intro i
   have hi := zc4 i
   rcases hi with rfl | rfl | rfl | rfl <;> exact Finset.mem_image_of_mem Y (Finset.mem_univ _)
 
-theorem t0536_sigma {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
+private theorem t0536_sigma {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) :
     (Y 3 - Y 5) ∈ closure (convSet (yT0536 Y)) := by
   have hr0 := hr0_of H he
   obtain ⟨⟨q₀, hq₀⟩, _⟩ := t0536_closure H he hq hx0 hx3

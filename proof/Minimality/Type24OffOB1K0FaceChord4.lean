@@ -21,7 +21,7 @@ namespace Minimality.T24.K0fc
 
 attribute [local simp] k0fc_z4m k0fc_z5m k0fc_z4a k0fc_z4b k0fc_z4c k0fc_z4d k0fc_z4e k0fc_z4f k0fc_z4g k0fc_z4h k0fc_z5a k0fc_z5b k0fc_z5c k0fc_z5d k0fc_z5e k0fc_z5f k0fc_z5g k0fc_z5h k0fc_z5i k0fc_z5j
 
-theorem k0fc4_tri_pos {x : Fin 7 → ℝ³} (k0fc_cA k0fc_cB k0fc_cC : Fin 7 → ℝ)
+private theorem k0fc4_tri_pos {x : Fin 7 → ℝ³} (k0fc_cA k0fc_cB k0fc_cC : Fin 7 → ℝ)
     (hv : ∀ i, x i - x 4 = k0fc_cA i • (x 0 - x 4) + k0fc_cB i • (x 3 - x 4) + k0fc_cC i • (x 6 - x 4))
     (lam α β : ℝ) (hβ : 0 < β) (hD : det3 (x 0 - x 4) (x 3 - x 4) (x 6 - x 4) ≠ 0) (p q s : Fin 7)
     (h : β * ((k0fc_cB q - k0fc_cB p) * (k0fc_cC s - k0fc_cC p) - (k0fc_cC q - k0fc_cC p) * (k0fc_cB s - k0fc_cB p))
@@ -38,7 +38,7 @@ theorem k0fc4_tri_pos {x : Fin 7 → ℝ³} (k0fc_cA k0fc_cB k0fc_cC : Fin 7 →
   have hD2 : 0 < D * D := mul_self_pos.mpr hD
   nlinarith [mul_pos hD2 (neg_pos.mpr hE)]
 
-theorem k0fc4_depth_eq {x : Fin 7 → ℝ³} (lam : ℝ) (k0fc_cA k0fc_cB k0fc_cC : Fin 7 → ℝ)
+private theorem k0fc4_depth_eq {x : Fin 7 → ℝ³} (lam : ℝ) (k0fc_cA k0fc_cB k0fc_cC : Fin 7 → ℝ)
     (hv : ∀ i, x i - x 4 = k0fc_cA i • (x 0 - x 4) + k0fc_cB i • (x 3 - x 4) + k0fc_cC i • (x 6 - x 4))
     (h3 : K0Orth3 x) (hβ : 0 < ⟪x 3 - x 4, x 3 - x 4⟫) (q : Fin 7) :
     ⟪x q, (x 0 - x 4) + (lam * ⟪x 0 - x 4, x 0 - x 4⟫ / ⟪x 3 - x 4, x 3 - x 4⟫) • (x 3 - x 4)⟫ =
@@ -58,7 +58,7 @@ theorem k0fc4_depth_eq {x : Fin 7 → ℝ³} (lam : ℝ) (k0fc_cA k0fc_cB k0fc_c
   field_simp
   ring
 
-theorem k0fc4_mid_pair {x : Fin 7 → ℝ³} (lam : ℝ) (a1 b1 c1 a2 b2 g p q α β : ℝ)
+private theorem k0fc4_mid_pair {x : Fin 7 → ℝ³} (lam : ℝ) (a1 b1 c1 a2 b2 g p q α β : ℝ)
     (hv : ∀ i, x i - x 4 = k0fc_cA a1 a2 p i • (x 0 - x 4) + k0fc_cB b1 b2 q i • (x 3 - x 4)
       + k0fc_cC c1 g i • (x 6 - x 4)) (hβ : 0 < β) (hα : 0 < α) (hpq : 1 < p + q) (hl0 : 0 < lam)
     (W5a : β * (q - 1) < lam * α * p) (W5b : lam * α * (p - 1) < β * q) :
@@ -94,7 +94,7 @@ theorem k0fc4_mid_pair {x : Fin 7 → ℝ³} (lam : ℝ) (a1 b1 c1 a2 b2 g p q �
     · simp [k0fc_cA]; field_simp; ring
     · simp [k0fc_cB]; field_simp; ring
 
-theorem k0fc4_su4hi (z0 z1 z2 z3 : ℝ) (h03 : z0 < z3) (h01 : z0 ≠ z1) (h12 : z1 ≠ z2) (h23 : z2 ≠ z3)
+private theorem k0fc4_su4hi (z0 z1 z2 z3 : ℝ) (h03 : z0 < z3) (h01 : z0 ≠ z1) (h12 : z1 ≠ z2) (h23 : z2 ≠ z3)
     (hU : (z2 < z3 ∧ (z1 < z0 ∨ z1 < z2)) ∨ (z3 < z2 ∧ z1 < z2)) :
     StrictUnimodal (k0fc_v4 z0 z1 z2 z3) := by
   refine ⟨?_, ?_⟩
@@ -112,7 +112,7 @@ theorem k0fc4_su4hi (z0 z1 z2 z3 : ℝ) (h03 : z0 < z3) (h01 : z0 ≠ z1) (h12 :
     · refine ⟨2, ?_⟩
       ext i; rcases k0fc_zcases4 i with rfl | rfl | rfl | rfl <;> simp (config := {decide := true}) <;> first | (constructor <;> linarith) | (intros; linarith)
 
-theorem k0fcG1_R1lam_core {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x)
+private theorem k0fcG1_R1lam_core {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x)
     (lam : ℝ) (hl0 : 0 < lam) (hne : lam ≠ 1)
     (a1 b1 c1 a2 b2 g p q : ℝ)
     (hx1 : x 1 - x 4 = a1 • (x 0 - x 4) + b1 • (x 3 - x 4) + c1 • (x 6 - x 4))

@@ -70,10 +70,10 @@ def Up (N : NF29 x) (v1 v2 v3 : ℝ) (w : ℝ³) (t : Fin 9) : Prop :=
 def Dn (N : NF29 x) (v1 v2 v3 : ℝ) (w : ℝ³) (t : Fin 9) : Prop :=
   ff N v1 v2 v3 t < 0 ∨ (ff N v1 v2 v3 t = 0 ∧ ⟪(s0x_fac29 N.facets).N t, w⟫ < 0)
 
-theorem Up.nonneg {N : NF29 x} {v1 v2 v3 : ℝ} {w : ℝ³} {t : Fin 9} (h : Up N v1 v2 v3 w t) : 0 ≤ ff N v1 v2 v3 t := by
+private theorem Up.nonneg {N : NF29 x} {v1 v2 v3 : ℝ} {w : ℝ³} {t : Fin 9} (h : Up N v1 v2 v3 w t) : 0 ≤ ff N v1 v2 v3 t := by
   rcases h with h | h
   exacts [h.le, h.1.ge]
-theorem Dn.nonpos {N : NF29 x} {v1 v2 v3 : ℝ} {w : ℝ³} {t : Fin 9} (h : Dn N v1 v2 v3 w t) : ff N v1 v2 v3 t ≤ 0 := by
+private theorem Dn.nonpos {N : NF29 x} {v1 v2 v3 : ℝ} {w : ℝ³} {t : Fin 9} (h : Dn N v1 v2 v3 w t) : ff N v1 v2 v3 t ≤ 0 := by
   rcases h with h | h
   exacts [h.le, h.1.le]
 
@@ -96,7 +96,7 @@ theorem Dn.lex {N : NF29 x} {v1 v2 v3 : ℝ} {w : ℝ³} {t : Fin 9} (h : Dn N v
 
 `z_i` are the depths along `v` relative to `x1`; `Q = ⟪v, v⟫ > 0`. -/
 
-theorem cross1435 {v1 v2 v3 z3 z4 z5 : ℝ} (h1 : v1 ≤ 0) (h2 : v2 ≤ 0) (h3 : 0 < v3) (hs : v1 + v2 + v3 ≤ 0)
+private theorem cross1435 {v1 v2 v3 z3 z4 z5 : ℝ} (h1 : v1 ≤ 0) (h2 : v2 ≤ 0) (h3 : 0 < v3) (hs : v1 + v2 + v3 ≤ 0)
     (hQ : 0 < v1 * z4 + v2 * z5 + v3 * z3) : ¬ (0 ≤ z4 ∧ z3 ≤ z4 ∧ 0 ≤ z5 ∧ z3 ≤ z5) := by
   rintro ⟨a1, a2, a3, a4⟩
   rcases le_total z4 z5 with h | h
@@ -106,7 +106,7 @@ theorem cross1435 {v1 v2 v3 z3 z4 z5 : ℝ} (h1 : v1 ≤ 0) (h2 : v2 ≤ 0) (h3 
       mul_nonneg (neg_nonneg.2 hs) a3]
 
 /-- `A, B ≥ 0 ≥ C`, `A + B + C ≥ 0`: the pair with weights `A, B` cannot be the low one. -/
-theorem crossQuad {A B C z2 z3 z5 : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B) (hC : C ≤ 0) (hs : 0 ≤ A + B + C)
+private theorem crossQuad {A B C z2 z3 z5 : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B) (hC : C ≤ 0) (hs : 0 ≤ A + B + C)
     (hQ : 0 < A * z2 + B * z5 + C * z3) : ¬ (z2 ≤ 0 ∧ z2 ≤ z3 ∧ z5 ≤ 0 ∧ z5 ≤ z3) := by
   rintro ⟨a1, a2, a3, a4⟩
   rcases le_total z2 z5 with h | h
@@ -116,7 +116,7 @@ theorem crossQuad {A B C z2 z3 z5 : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B) (hC : C �
       mul_nonneg hs (neg_nonneg.2 a1)]
 
 /-- The weights of `x2, x5, x3` for the rim 1235 have the signs of `crossQuad`. -/
-theorem weights1235 {A B C e k K M J c g5 : ℝ} (hk : 0 < k) (he : 0 < e) (hK : 0 < K) (hc : 0 < c)
+private theorem weights1235 {A B C e k K M J c g5 : ℝ} (hk : 0 < k) (he : 0 < e) (hK : 0 < K) (hc : 0 < c)
     (hJ : 0 < J) (hG : 0 < M + g5) (hid : k * M - e * K = c * J)
     (f0 : K * B + M * C ≤ 0) (f4 : 0 ≤ k * B + e * C) (f2 : g5 * B ≤ M * (A + C)) :
     0 ≤ B ∧ C ≤ 0 ∧ 0 ≤ A + B + C := by
@@ -137,7 +137,7 @@ theorem weights1235 {A B C e k K M J c g5 : ℝ} (hk : 0 < k) (he : 0 < e) (hK :
   nlinarith [mul_pos hM (neg_pos.2 hn), mul_nonneg hG.le hB]
 
 /-- The weights of `x0, x4, x3` for the rim 0143. -/
-theorem weights0143 {V E F J M a n : ℝ} (hJ : 0 < J) (hM : 0 < M) (han : 0 < a + n) (hF : 0 ≤ F)
+private theorem weights0143 {V E F J M a n : ℝ} (hJ : 0 < J) (hM : 0 < M) (han : 0 < a + n) (hF : 0 ≤ F)
     (f0 : J * E + M * F ≤ 0) (f3 : 0 ≤ n * E - a * (V + F)) (ha : 0 < a) : E ≤ 0 ∧ V + E + F ≤ 0 := by
   have hE : E ≤ 0 := by
     by_contra hn
@@ -152,11 +152,11 @@ theorem weights0143 {V E F J M a n : ℝ} (hJ : 0 < J) (hM : 0 < M) (han : 0 < a
 
 def cyc1235 : ZMod 4 → Fin 7 := ![1, 2, 3, 5]
 
-theorem cyc1235_inj : Function.Injective cyc1235 := by
+private theorem cyc1235_inj : Function.Injective cyc1235 := by
   intro a b h
   fin_cases a <;> fin_cases b <;> first | rfl | (exfalso; revert h; decide)
 
-theorem cyc1235_ud : S0xCycUD s0x_S29 cyc1235 ({4, 5, 6, 7, 8} : Finset (Fin 9)) ({0, 1, 2, 3} : Finset (Fin 9)) := by
+private theorem cyc1235_ud : S0xCycUD s0x_S29 cyc1235 ({4, 5, 6, 7, 8} : Finset (Fin 9)) ({0, 1, 2, 3} : Finset (Fin 9)) := by
   unfold S0xCycUD
   intro i
   fin_cases i <;> decide
@@ -185,7 +185,7 @@ theorem lexAny_quad (N : NF29 x) {c : ZMod 4 → Fin 7} (hc : Function.Injective
   · exact lexClause_of_notM (fun ⟨a1, a2, a3, a4⟩ => h2 ⟨a2, a1, a4, a3⟩)
 
 /-- `⟪v, v⟫` through the depths along `Y = -v`. -/
-theorem Y_self (N : NF29 x) {v1 v2 v3 : ℝ} (h3 : 0 < v3) :
+private theorem Y_self (N : NF29 x) {v1 v2 v3 : ℝ} (h3 : 0 < v3) :
     0 < v1 * (⟪x 1, Y N v1 v2 v3⟫ - ⟪x 4, Y N v1 v2 v3⟫) + v2 * (⟪x 1, Y N v1 v2 v3⟫ - ⟪x 5, Y N v1 v2 v3⟫) +
       v3 * (⟪x 1, Y N v1 v2 v3⟫ - ⟪x 3, Y N v1 v2 v3⟫) := by
   have hne : Y N v1 v2 v3 ≠ 0 := by

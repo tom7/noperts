@@ -366,7 +366,7 @@ theorem subC_holds : SubC x F :=
   fun hF hOpen h5 hF2 hF6 hF3 => subC F (h38Facts_of_b17 hF) hOpen h5 hF2 hF6 hF3
 
 /-- `open38_reduce` with `SubC` discharged. -/
-theorem open38_reduce' (sA : SubA x F) (sB : SubB x F) {s t : ℝ} (hF : B17Facts x F s t)
+private theorem open38_reduce' (sA : SubA x F) (sB : SubB x F) {s t : ℝ} (hF : B17Facts x F s t)
     (hO : Open38 x) :
     1 ≤ R5 x ∨ (chi x < 0 ∧ 0 ≤ Fv F 2 (Hh x)) ∨
       (Yf x 3 1 = 1 ∧ Yf x 5 1 < 1 ∧ omega3 x < 1 ∧ gI x ≤ gK x ∧ Fv F 6 (Hh x) ≤ 0) ∨

@@ -45,8 +45,8 @@ def rimEB : ZMod 5 → Fin 7 := ![0, 1, 6, 3, 5]
 def UEB : Finset (Fin 9) := {0, 2, 5, 6, 7}
 def DnEB : Finset (Fin 9) := {1, 3, 4, 8}
 
-theorem rimEA_cyc : S0xCycUD s0x_S24 rimEA UEA DnEA := by decide
-theorem rimEA_inj : Function.Injective rimEA := by decide
+private theorem rimEA_cyc : S0xCycUD s0x_S24 rimEA UEA DnEA := by decide
+private theorem rimEA_inj : Function.Injective rimEA := by decide
 theorem rimEB_cyc : S0xCycUD s0x_S24 rimEB UEB DnEB := by decide
 theorem rimEB_inj : Function.Injective rimEB := by decide
 
@@ -72,21 +72,21 @@ def E26ViewOK {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   E26Up F 5 ∧ E26Up F 7 ∧ ((E26Up F 3 ∧ RobUniLex (e26Z F rimEA)) ∨ (E26Dn F 3 ∧ RobUniLex (e26Z F rimEB)))
 
 /-- A facet through `2` but not `6` is up (level 1). -/
-theorem e26_up_of_mem (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (h2 : (2 : Fin 7) ∈ s0x_S24 t)
+private theorem e26_up_of_mem (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (h2 : (2 : Fin 7) ∈ s0x_S24 t)
     (h6 : (6 : Fin 7) ∉ s0x_S24 t) : E26Up F t := by
   left
   rw [F.inner_sub t 2 6, F.zero t 2 h2]
   linarith [F.neg t 6 h6]
 
 /-- A facet through `6` but not `2` is down (level 1). -/
-theorem e26_dn_of_mem (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (h6 : (6 : Fin 7) ∈ s0x_S24 t)
+private theorem e26_dn_of_mem (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (h6 : (6 : Fin 7) ∈ s0x_S24 t)
     (h2 : (2 : Fin 7) ∉ s0x_S24 t) : E26Dn F t := by
   left
   rw [F.inner_sub t 2 6, F.zero t 6 h6]
   linarith [F.neg t 2 h2]
 
 /-- `0345` is up when `f3(x 6) < f3(x 2)` (level 1). -/
-theorem e26_up3 (F : S0xFac 9 s0x_S24 x) (h : F.f 3 (x 6) < F.f 3 (x 2)) : E26Up F 3 := by
+private theorem e26_up3 (F : S0xFac 9 s0x_S24 x) (h : F.f 3 (x 6) < F.f 3 (x 2)) : E26Up F 3 := by
   left
   rw [F.inner_sub 3 2 6]; linarith
 
@@ -230,7 +230,7 @@ def Q45ResWS {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   ∃ s t : ℝ, 0 < s ∧ 0 < t ∧ 1 < s + t ∧ x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0) ∧ Q45ResSTS F s t
 
 /-- **The e26 views cut the residue**: a point of `Q45ResSTD` is `LexAny` or in `Q45ResSTS`. -/
-theorem q45_resS_local (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : Q45ResSTD F s t) :
+private theorem q45_resS_local (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : Q45ResSTD F s t) :
     Gen.LexAny F ∨ Q45ResSTS F s t := by
   by_cases hA : E26ViewOK F
   · exact Or.inl (lexAny_of_e26View F hA)

@@ -77,7 +77,7 @@ theorem dw3_e (F : S0xFac 9 s0x_S24 x) {v : Fin 7} (hv : oblX0 x v = 1) :
   rw [show x v - x 0 = (x v - x 1) - (x 0 - x 1) by abel, r]; abel
 
 /-- **The bottom edge `2 6` in the top frame**: `Δ (x 6 - x 2) = (b5 + c5) e4 - (b4 + c4) e5`. -/
-theorem dw3_comb (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) :
+private theorem dw3_comb (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) :
     (oblX2 x 5 * oblX6 x 4 - oblX2 x 4 * oblX6 x 5) • (x 6 - x 2) =
       (oblX2 x 5 + oblX6 x 5) • (x 4 - x 0) - (oblX2 x 4 + oblX6 x 4) • (x 5 - x 0) := by
   rw [dw3_e F hw4, dw3_e F hw5]
@@ -104,7 +104,7 @@ theorem dw3_e4_ne (F : S0xFac 9 s0x_S24 x) : x 4 - x 0 ≠ 0 := by
   rw [h, inner_zero_right, h0] at e
   linarith
 
-theorem dw3_e5_ne (F : S0xFac 9 s0x_S24 x) : x 5 - x 0 ≠ 0 := by
+private theorem dw3_e5_ne (F : S0xFac 9 s0x_S24 x) : x 5 - x 0 ≠ 0 := by
   intro h
   have h0 := F.zero 4 0 (by decide)
   have h5 := F.neg 4 5 (by decide)
@@ -114,7 +114,7 @@ theorem dw3_e5_ne (F : S0xFac 9 s0x_S24 x) : x 5 - x 0 ≠ 0 := by
 
 /-- **The Bs view on the double wall**: rim `0 5 2 6` from `⟪e4, e5⟫ ≤ 0 < ⟪d, e4⟫` (`0` below `5`, possibly by the
 level-2 tie break, and `6` below `2`) or from `⟪d, e4⟫ < 0 < ⟪e4, e5⟫` (`5` below `0`, `2` below `6`). -/
-theorem dw3_bsCond (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {t : ℝ} (ht1 : t < 1)
+private theorem dw3_bsCond (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {t : ℝ} (ht1 : t < 1)
     (h : (⟪x 4 - x 0, x 5 - x 0⟫ ≤ 0 ∧ 0 < ⟪x 6 - x 2, x 4 - x 0⟫) ∨
       (0 < ⟪x 4 - x 0, x 5 - x 0⟫ ∧ ⟪x 6 - x 2, x 4 - x 0⟫ < 0)) : BsCond F t := by
   refine ⟨Or.inr ⟨hw4, hw5⟩, Or.inl ht1.le, fun _ => ?_, fun h1 => absurd h1 (not_le.2 ht1)⟩
@@ -140,7 +140,7 @@ theorem dw3_bsCond (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x
 
 /-- **The mirror Bs view on the double wall**: rim `0 4 6 2` of the view `(x 0 - x 5, x 4 - x 0, ·)` from
 `⟪e4, e5⟫ > 0` (`4` below `0`) and `⟪d, e5⟫ > 0` (`6` below `2`). -/
-theorem dw3_bsCondSym (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s : ℝ} (hs1 : s < 1)
+private theorem dw3_bsCondSym (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s : ℝ} (hs1 : s < 1)
     (hg : 0 < ⟪x 4 - x 0, x 5 - x 0⟫) (hd : 0 < ⟪x 6 - x 2, x 5 - x 0⟫) : BsCondSym F s := by
   refine ⟨Or.inr ⟨hw5, hw4⟩, Or.inl hs1.le, fun _ => ?_, fun h1 => absurd h1 (not_le.2 hs1)⟩
   have i40 : ⟪x 0, x 0 - x 5⟫ - ⟪x 4, x 0 - x 5⟫ = ⟪x 4 - x 0, x 5 - x 0⟫ := by
@@ -165,7 +165,7 @@ def DwSpec (x : Fin 7 → ℝ³) : Prop :=
 
 /-- **The double-wall split**: with the residue letters of `dw_letters_of_resP`, the Bs view, its mirror, or the
 special stratum `DwSpec`. -/
-theorem dw3_split (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1)
+private theorem dw3_split (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1)
     (b3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
     (b4 : 0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5) {s t : ℝ} (hs1 : s < 1) (ht1 : t < 1)
     (L4 : ⟪x 6 - x 0, x 4 - x 0⟫ ≤ 0 ∨ ⟪x 2 - x 5, x 4 - x 0⟫ ≤ 0)
@@ -245,7 +245,7 @@ theorem dwMs_inner (v : ℝ³) : ⟪v, dwMs x⟫ =
     -⟪x 6 - x 2, x 5 - x 0⟫ * ⟪v, x 4 - x 0⟫ + ⟪x 6 - x 2, x 4 - x 0⟫ * ⟪v, x 5 - x 0⟫ := by
   rw [dwMs, dwM, inner_add_right, real_inner_smul_right, real_inner_smul_right]
 
-theorem dwMs_d : ⟪x 6 - x 2, dwMs x⟫ = 0 := by rw [dwMs_inner]; ring
+private theorem dwMs_d : ⟪x 6 - x 2, dwMs x⟫ = 0 := by rw [dwMs_inner]; ring
 
 /-- On the double wall a top vertex `v` has `⟪x v - x 0, m*⟫ = (b_v + c_v) κ`, `κ = ⟪x 2 - x 1, m*⟫`. -/
 theorem dw4_ms_top (F : S0xFac 9 s0x_S24 x) {v : Fin 7} (hv : oblX0 x v = 1) :
@@ -296,7 +296,7 @@ theorem dw4_kappa_pos (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX
   exact pos_of_mul_pos_right he hl4.le
 
 /-- **`3` is extreme along `m*` in the top face** (the facet `236`: `b3 + c3 > b4 + c4`, `b5 + c5`). -/
-theorem dw4_three_ext (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
+private theorem dw4_three_ext (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (b3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
     (b4 : 0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5) (hS : DwSpec x) :
@@ -327,7 +327,7 @@ theorem dw4_three_ext (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX
 
 /-- **`⟪x 3 - x 6, m*⟫ > 0` on `DwSpec` without `DwHorizOK`**: otherwise both junctions rise at `m*` (`3` extreme),
 which is `DwHorizOK` when `m*` is inside the cone, and contradicts a `DwSpec` letter on a boundary ray. -/
-theorem dw4_x3_pos (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
+private theorem dw4_x3_pos (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (b3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
     (b4 : 0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5) (hS : DwSpec x) (hH : ¬ DwHorizOK x) :
@@ -351,15 +351,15 @@ theorem dw4_x3_pos (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x
     nlinarith
 
 /-- Coordinate identities for the dihedral sign. -/
-theorem dw4_bac (a b c d : ℝ³) : ⟪a, cross b (cross c d)⟫ = ⟪a, c⟫ * ⟪b, d⟫ - ⟪a, d⟫ * ⟪b, c⟫ := by
+private theorem dw4_bac (a b c d : ℝ³) : ⟪a, cross b (cross c d)⟫ = ⟪a, c⟫ * ⟪b, d⟫ - ⟪a, d⟫ * ⟪b, c⟫ := by
   simp only [t234_inner3, cross_apply_zero, cross_apply_one, cross_apply_two]; ring
 
-theorem dw4_cyc2 (a b c : ℝ³) : ⟪a, cross b c⟫ = ⟪b, cross c a⟫ := by
+private theorem dw4_cyc2 (a b c : ℝ³) : ⟪a, cross b c⟫ = ⟪b, cross c a⟫ := by
   simp only [t234_inner3, cross_apply_zero, cross_apply_one, cross_apply_two]; ring
 
 /-- **`236` is up in the e26 view when `⟪x 3 - x 6, m*⟫ > 0`** (two Cramer identities: `N7 ∥ (x2 - x6) × (x3 - x6)`,
 `N3 ∥ e4 × e5`, so `O1 O2 ⟪N7, N3⟫ = -⟪x3 - x6, m*⟫ f3(x1) f7(x0)`; `O1 O2 > 0` by `e26_orient`). -/
-theorem dw4_up7 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s)
+private theorem dw4_up7 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s)
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (h : 0 < ⟪x 3 - x 6, dwMs x⟫) : E26Up F 7 := by
   have o := (e26_orient F hs hd).2
   have n7d : ⟪F.N 7, x 2 - x 6⟫ = 0 := by
@@ -481,7 +481,7 @@ theorem robUniLex_five_dw4 (z : ZMod 5 → ℝ × ℝ × ℝ) (h10 : LexLt3 (z 1
 /-- **The e26 view on the special double-wall stratum** (`τ = ⟪x 0 - x 1, x 2 - x 6⟫ > 0`): `126` up (parallel
 to `0345`), `0345` down (level 2), `236` up (`dw4_up7`, `dw4_x3_pos`), and the rim `0 1 6 3 5` with `6 < 1 < 0`
 (the acute angle at `6`, `τ > 0`) and `3 < 5`, `0 ≠ 5` (`DwSpec`) is `RobUniLex`. -/
-theorem dw4_e26 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ} (hs : 0 < s)
+private theorem dw4_e26 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ} (hs : 0 < s)
     (ht1 : t < 1) (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (b3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
     (b4 : 0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5) (hS : DwSpec x) (hH : ¬ DwHorizOK x)
@@ -566,7 +566,7 @@ theorem dw4_e26 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 
     show ⟪x 3, x 2 - x 6⟫ < ⟪x 0, x 2 - x 6⟫; linarith
 
 /-- `DwSpec` is mirror symmetric (`π = (2 6)(4 5)`). -/
-theorem dwSpec_sym (hS : DwSpec x) : DwSpec (x ∘ Sym.pi24) := by
+private theorem dwSpec_sym (hS : DwSpec x) : DwSpec (x ∘ Sym.pi24) := by
   obtain ⟨hg, hd4, hd5, hq1, hp2⟩ := hS
   simp only [DwSpec, Function.comp_apply, Sym.pi24_0, Sym.pi24_2, Sym.pi24_4, Sym.pi24_5, Sym.pi24_6]
   have a4 : ⟪x 2 - x 6, x 4 - x 0⟫ = -⟪x 6 - x 2, x 4 - x 0⟫ := by rw [← neg_sub (x 6) (x 2), inner_neg_left]
@@ -574,7 +574,7 @@ theorem dwSpec_sym (hS : DwSpec x) : DwSpec (x ∘ Sym.pi24) := by
   refine ⟨by rw [real_inner_comm]; exact hg, by rw [a5]; linarith, by rw [a4]; linarith, hp2, hq1⟩
 
 /-- `DwHorizOK` is mirror symmetric. -/
-theorem not_dwHoriz_sym (hH : ¬ DwHorizOK x) : ¬ DwHorizOK (x ∘ Sym.pi24) := by
+private theorem not_dwHoriz_sym (hH : ¬ DwHorizOK x) : ¬ DwHorizOK (x ∘ Sym.pi24) := by
   rintro ⟨α, β, hα, hβ, h⟩
   have e : dwM (x ∘ Sym.pi24) α β = dwM x β α := by
     simp only [dwM, Function.comp_apply, Sym.pi24_0, Sym.pi24_4, Sym.pi24_5]; abel
@@ -582,7 +582,7 @@ theorem not_dwHoriz_sym (hH : ¬ DwHorizOK x) : ¬ DwHorizOK (x ∘ Sym.pi24) :=
   exact hH ⟨β, α, hβ, hα, h.imp (fun h => ⟨h.2, h.1⟩) (fun h => ⟨h.2, h.1⟩)⟩
 
 /-- **The mirror e26 view on the special stratum** (`τ < 0`): `dw4_e26` for `π24 x`. -/
-theorem dw4_e26_sym (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ} (ht : 0 < t)
+private theorem dw4_e26_sym (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ} (ht : 0 < t)
     (hs1 : s < 1) (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (b3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
     (b4 : 0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5) (hS : DwSpec x) (hH : ¬ DwHorizOK x)

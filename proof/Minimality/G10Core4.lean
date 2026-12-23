@@ -39,7 +39,7 @@ variable {x : Fin 7 → ℝ³}
 /-- The triple of vectors. -/
 noncomputable def utr (x : Fin 7 → ℝ³) : Fin 3 → ℝ³ := ![x 3 - x 5, x 3 - x 6, x 5 - x 0]
 
-theorem utr_pair (F : S0xFac 9 s0x_S24 x) :
+private theorem utr_pair (F : S0xFac 9 s0x_S24 x) :
     (⟪F.N 7, x 3 - x 5⟫ = -F.f 7 (x 5) ∧ ⟪F.N 7, x 3 - x 6⟫ = 0 ∧
       ⟪F.N 7, x 5 - x 0⟫ = F.f 7 (x 5) - F.f 7 (x 0)) ∧
     (⟪F.N 3, x 3 - x 5⟫ = 0 ∧ ⟪F.N 3, x 3 - x 6⟫ = -F.f 3 (x 6) ∧ ⟪F.N 3, x 5 - x 0⟫ = 0) ∧
@@ -56,7 +56,7 @@ theorem utr_pair (F : S0xFac 9 s0x_S24 x) :
   · rw [F.zero 6 3 (by decide)]; ring
   · rw [F.zero 6 5 (by decide)]; ring
 
-theorem utr_span (F : S0xFac 9 s0x_S24 x) (w : ℝ³) :
+private theorem utr_span (F : S0xFac 9 s0x_S24 x) (w : ℝ³) :
     ∃ a5 a6 a0 : ℝ, w = a5 • (x 3 - x 5) + a6 • (x 3 - x 6) + a0 • (x 5 - x 0) := by
   obtain ⟨⟨p71, p72, p73⟩, ⟨p31, p32, p33⟩, ⟨p61, p62, p63⟩⟩ := utr_pair F
   have d7 : 0 < -F.f 7 (x 5) := neg_pos.2 (F.neg 7 5 (by decide))
@@ -101,7 +101,7 @@ theorem utr_span (F : S0xFac 9 s0x_S24 x) (w : ℝ³) :
 /-! ### 2. The pairing equations and the contradiction -/
 
 /-- `N7 . (x5 - x0) = (-f7(x1)) (o3 (1 - d) + e + f)`. -/
-theorem n7_x5_sub_x0 (F : S0xFac 9 s0x_S24 x) :
+private theorem n7_x5_sub_x0 (F : S0xFac 9 s0x_S24 x) :
     ⟪F.N 7, x 5 - x 0⟫ =
       (-F.f 7 (x 1)) * (omega3 x * (1 - Yf x 5 0) + Yf x 5 1 + Yf x 5 2) := by
   have h := w7_f7 F 0

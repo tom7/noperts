@@ -233,12 +233,12 @@ theorem rowsC (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 
   exact ⟨r0, r1⟩
 
 /-- `S (x0 - x1)` in the corner frame. -/
-theorem frame0 (N : NF29 x) (L : Lt N a b h c e k s t) : (s + t - 1) • (x 0 - x 1) =
+private theorem frame0 (N : NF29 x) (L : Lt N a b h c e k s t) : (s + t - 1) • (x 0 - x 1) =
     ((s + t - 1) * h) • (x 3 - x 6) - (s * (b + h) - (1 - t) * a) • (x 4 - x 6) + (t * (a - h) + (s - 1) * b) • (x 5 - x 6) := by
   rw [L.ha, L.hb, L.hh, L.hs, L.ht, N.x0, N.x1, N.x3, N.x4, N.x5, N.x6]; simp only [nfP]; module
 
 /-- `S (x2 - x1)` in the corner frame. -/
-theorem frame2 (N : NF29 x) (L : Lt N a b h c e k s t) : (s + t - 1) • (x 2 - x 1) =
+private theorem frame2 (N : NF29 x) (L : Lt N a b h c e k s t) : (s + t - 1) • (x 2 - x 1) =
     ((s + t - 1) * k) • (x 3 - x 6) - (s * k - (1 - t) * c - s * e) • (x 4 - x 6) + (t * (c - k) - (s - 1) * e) • (x 5 - x 6) := by
   rw [L.hc, L.he, L.hk, L.hs, L.ht, N.x1, N.x2, N.x3, N.x4, N.x5, N.x6]; simp only [nfP]; module
 
@@ -356,7 +356,7 @@ theorem qT_of (N : NF29 x) (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) 
   linarith [mul_nonneg H.hk.le (neg_nonneg.2 h0), mul_nonneg H.hh.le h2]
 
 /-- The rim 12365 at a view in the plane of the facet 1456: `x6 < x5`, and `x2 < x3 < x6` or `x3 < x2 < x1`. -/
-theorem rim12365 (N : NF29 x) {q : ℝ³} (f0 : 0 < ⟪(s0x_fac29 N.facets).N 0, q⟫) (f1 : 0 < ⟪(s0x_fac29 N.facets).N 1, q⟫)
+private theorem rim12365 (N : NF29 x) {q : ℝ³} (f0 : 0 < ⟪(s0x_fac29 N.facets).N 0, q⟫) (f1 : 0 < ⟪(s0x_fac29 N.facets).N 1, q⟫)
     (f2 : 0 < ⟪(s0x_fac29 N.facets).N 2, q⟫) (f3 : 0 < ⟪(s0x_fac29 N.facets).N 3, q⟫) (f4 : ⟪(s0x_fac29 N.facets).N 4, q⟫ < 0)
     (f5 : ⟪(s0x_fac29 N.facets).N 5, q⟫ = 0) (f6 : ⟪(s0x_fac29 N.facets).N 6, q⟫ < 0) (f7 : ⟪(s0x_fac29 N.facets).N 7, q⟫ < 0)
     (f8 : 0 < ⟪(s0x_fac29 N.facets).N 8, q⟫) (z65 : ⟪x 6, q⟫ < ⟪x 5, q⟫)
@@ -401,7 +401,7 @@ theorem rim12365 (N : NF29 x) {q : ℝ³} (f0 : 0 < ⟪(s0x_fac29 N.facets).N 0,
       rcases hz with ⟨z, z'⟩ | ⟨z, z'⟩ <;> linarith
 
 /-- The rim 12364 at a view in the plane of the facet 1456: `x4 < x6`, and `x1 < x2 < x3` or `x6 < x3 < x2`. -/
-theorem rim12364 (N : NF29 x) {q : ℝ³} (f0 : 0 < ⟪(s0x_fac29 N.facets).N 0, q⟫) (f1 : 0 < ⟪(s0x_fac29 N.facets).N 1, q⟫)
+private theorem rim12364 (N : NF29 x) {q : ℝ³} (f0 : 0 < ⟪(s0x_fac29 N.facets).N 0, q⟫) (f1 : 0 < ⟪(s0x_fac29 N.facets).N 1, q⟫)
     (f2 : 0 < ⟪(s0x_fac29 N.facets).N 2, q⟫) (f3 : 0 < ⟪(s0x_fac29 N.facets).N 3, q⟫) (f4 : ⟪(s0x_fac29 N.facets).N 4, q⟫ < 0)
     (f5 : ⟪(s0x_fac29 N.facets).N 5, q⟫ = 0) (f6 : ⟪(s0x_fac29 N.facets).N 6, q⟫ < 0) (f7 : ⟪(s0x_fac29 N.facets).N 7, q⟫ < 0)
     (f8 : 0 < ⟪(s0x_fac29 N.facets).N 8, q⟫) (z46 : ⟪x 4, q⟫ < ⟪x 6, q⟫)
@@ -499,7 +499,7 @@ theorem QQ_eq (N : NF29 x) (L : Lt N a b h c e k s t) :
 /-- The view `W = C - l B` in the base plane. -/
 noncomputable def WW (x : Fin 7 → ℝ³) (l : ℝ) : ℝ³ := (x 5 - x 6) - l • (x 4 - x 6)
 
-theorem WW_eq (N : NF29 x) (L : Lt N a b h c e k s t) (l : ℝ) :
+private theorem WW_eq (N : NF29 x) (L : Lt N a b h c e k s t) (l : ℝ) :
     WW x l = (s - l * (s - 1)) • (x 1 - x 4) + (1 - t + l * t) • (x 5 - x 1) := by
   unfold WW; rw [L.hs, L.ht, N.x1, N.x4, N.x5, N.x6]; simp only [nfP]; module
 
@@ -714,6 +714,106 @@ theorem endgame (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 :
     linarith
 
 set_option linter.unusedVariables false in
+/-- The scalar end of `belowB`, over the inner products. -/
+private theorem belowB_scalar (H : Cvx a b h c e k s t) (G : GuardT a b h c e k s t) (R : GuardB a b h c e k s t)
+    {UB UC BC BB bP cP uP V Y BT CT QP QT TP W M0 M2 : ℝ}
+    (h5 : Y ≤ 0) (h34 : 0 ≤ TP) (hbp : bP < 0) (hUY : 0 ≤ V) (hd : 0 ≤ W)
+    (fQ : (s + t - 1) * QP =
+      (k * (t * (a - h) + (s - 1) * b) - h * (t * (c - k) - (s - 1) * e)) * cP -
+        (k * (s * (b + h) - (1 - t) * a) - h * (s * k - (1 - t) * c - s * e)) * bP)
+    (f1 : (s + t - 1) * V = (s - 1) * UC - s * UB)
+    (f2 : (s + t - 1) * BT = (s + t - 1) * (h * (1 + c - k)) * UB +
+      ((1 - t) * (a * (1 + c - k)) + s * (e * (a - h) - h * (1 + c - k))) * BB +
+      (a - h) * (t * (1 + c - k) - (s - 1) * e) * BC)
+    (f3 : (s + t - 1) * Y = (s - 1) * CT - s * BT)
+    (f4 : (s + t - 1) * QT =
+      (k * (t * (a - h) + (s - 1) * b) - h * (t * (c - k) - (s - 1) * e)) * CT -
+        (k * (s * (b + h) - (1 - t) * a) - h * (s * k - (1 - t) * c - s * e)) * BT)
+    (f5 : (s + t - 1) * TP = (s + t - 1) * (h * (1 + c - k)) * uP +
+      ((1 - t) * (a * (1 + c - k)) + s * (e * (a - h) - h * (1 + c - k))) * bP +
+      (a - h) * (t * (1 + c - k) - (s - 1) * e) * cP)
+    (f6 : QT = (h * c + a * (1 - k)) * QP + (a - h) * W)
+    (pB : bP = UB - BB) (pC : cP = UC - BC)
+    (ex : cP < 0 → M2 ≤ M0)
+    (h0' : (s + t - 1) * M0 = (s + t - 1) * h * uP - (s * (b + h) - (1 - t) * a) * bP +
+      (t * (a - h) + (s - 1) * b) * cP)
+    (h2' : (s + t - 1) * M2 = (s + t - 1) * k * uP - (s * k - (1 - t) * c - s * e) * bP +
+      (t * (c - k) - (s - 1) * e) * cP)
+    (o1 : UB ≤ 0) (o3 : BC ≤ 0) : False := by
+  have hsg : 0 < s + t - 1 := by linarith [H.hst]
+  have hs1 := sub_pos.2 G.hs
+  have hK := H.x0F4
+  have hah := sub_pos.2 G.hah
+  have hJ : 0 < k * b + h * e := add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he)
+  have hNn : 0 < t * (k * a - h * c) + (s - 1) * (k * b + h * e) := add_pos (mul_pos H.ht hK) (mul_pos hs1 hJ)
+  have hua := G.h8
+  have hgg := mul_pos hsg (mul_pos H.hh G.hg)
+  have hθ : 0 < (a - h) * (t * (1 + c - k) - (s - 1) * e) := mul_pos hah H.x2F7
+  have hE0 := R.hE0
+  have hER := R.hER
+  have hG : 0 < t * (1 + c - k) * (k * a - h * c) - (s - 1) * e * (k * a - h * (1 + c)) := by
+    linarith [mul_pos hK H.x2F7, mul_pos (mul_pos hs1 H.he) H.hh]
+  have hm : 0 < h * ((1 + c - k) * b + e * (a - h)) := mul_pos H.hh (add_pos (mul_pos G.hg H.hb) (mul_pos H.he hah))
+  have hg1 := G.hhk
+  have hal := G.hal
+  have hhg := mul_pos H.hh G.hg
+  set ua := (1 - t) * (a * (1 + c - k)) + s * (e * (a - h) - h * (1 + c - k)) with hua'
+  set gS := (s + t - 1) * (h * (1 + c - k)) with hgS
+  set th := (a - h) * (t * (1 + c - k) - (s - 1) * e) with hth
+  set al := h * c + a * (1 - k) with hal'
+  set Nn := t * (k * a - h * c) + (s - 1) * (k * b + h * e) with hNn'
+  set Ln := s * (k * b + h * e) - (1 - t) * (k * a - h * c) with hLn'
+  set Fs := (1 - t) * (1 + c - k) * (k * a - h * c) + s * e * (k * a - h * (1 + c)) with hFs
+  set Gs := t * (1 + c - k) * (k * a - h * c) - (s - 1) * e * (k * a - h * (1 + c)) with hGs
+  set mm := h * ((1 + c - k) * b + e * (a - h)) with hmm
+  set K := k * a - h * c with hK'
+  have q1 : (s - 1) * QT ≤ K * BT := by
+    have i1 : (s - 1) * CT ≤ s * BT := by linarith [mul_nonneg hsg.le (neg_nonneg.2 h5)]
+    have i2 : (s + t - 1) * QT = Nn * CT - Ln * BT := by rw [f4, hNn', hLn', hK']; ring
+    have i3 : s * Nn - (s - 1) * Ln = (s + t - 1) * K := by rw [hNn', hLn']; ring
+    have i4 : 0 ≤ (s + t - 1) * (K * BT - (s - 1) * QT) := by
+      have e1 : (s + t - 1) * (K * BT - (s - 1) * QT) = Nn * (s * BT - (s - 1) * CT) := by linear_combination (-(s - 1)) * i2 - BT * i3
+      rw [e1]; exact mul_nonneg hNn.le (sub_nonneg.2 i1)
+    linarith [nonneg_of_mul_nonneg_right i4 hsg]
+  have q2 : al * QP ≤ QT := by rw [f6]; linarith [mul_nonneg hah.le hd]
+  have q3 : (s + t - 1) * QP = -(Ln * bP) + Nn * cP := by rw [fQ, hNn', hLn', hK']; ring
+  have q4 : (s + t - 1) * BT ≤ -(ua * bP) + (gS + ua) * UB := by
+    rw [f2]; linarith [mul_nonneg hθ.le (neg_nonneg.2 o3), congrArg (fun z => ua * z) pB]
+  have star : (s - 1) * al * (-(Ln * bP) + Nn * cP) ≤ K * (-(ua * bP) + (gS + ua) * UB) := by
+    rw [← q3]
+    have i1 := mul_le_mul_of_nonneg_left q2 (mul_pos hsg hs1).le
+    have i2 := mul_le_mul_of_nonneg_left q1 hsg.le
+    have i3 := mul_le_mul_of_nonneg_left q4 hK.le
+    linarith
+  have hbP := neg_pos.2 hbp
+  have hguu : 0 < gS + ua := by linarith
+  rcases le_or_gt 0 cP with hc | hc
+  · linarith [mul_pos hE0 hbP, mul_nonneg (mul_pos (mul_pos hs1 hal) hNn).le hc, mul_nonneg (mul_pos hK hguu).le (neg_nonneg.2 o1)]
+  · have hy := ex hc
+    have hi : (s - 1) * -cP ≤ s * -UB := by
+      linarith [mul_nonneg hsg.le hUY, mul_nonneg hs1.le (neg_nonneg.2 o3), congrArg (fun z => (s - 1) * z) pC]
+    have bd : s * ((s - 1) * al * Ln - K * ua) * -bP + (s - 1) * (K * (gS + ua) - s * al * Nn) * -cP ≤ 0 := by
+      linarith [mul_le_mul_of_nonneg_left star H.hs.le, mul_le_mul_of_nonneg_left hi (mul_pos hK hguu).le]
+    have hR : ((s - 1) * mm + Gs) * -cP ≤ (s * mm - Fs) * -bP := by
+      have i1 := mul_nonneg hhg.le (mul_nonneg hsg.le (sub_nonneg.2 hy))
+      have i2 := mul_nonneg (sub_pos.2 hg1).le (mul_nonneg hsg.le h34)
+      rw [f5] at i2
+      have i3 : 0 ≤ (h * (1 + c - k)) * ((s + t - 1) * M0 - (s + t - 1) * M2) := by linarith
+      rw [h0', h2'] at i3
+      rw [hmm, hGs, hFs, hK']
+      rw [hgS, hua', hth] at i2
+      linarith
+    have hRd : 0 < (s - 1) * mm + Gs := add_pos (mul_pos hs1 hm) hG
+    have hcP := neg_pos.2 hc
+    have hRn : 0 < s * mm - Fs := pos_of_mul_pos_left ((mul_pos hRd hcP).trans_le hR) hbP.le
+    rcases hER with h' | h'
+    · linarith
+    · have i1 := mul_pos h' hcP
+      have i2 := mul_nonneg (mul_pos H.hs hE0).le (sub_nonneg.2 hR)
+      have i3 := mul_nonneg hRn.le (neg_nonneg.2 bd)
+      linarith
+
+set_option linter.unusedVariables false in
 /-- **Transport for `m < 1`**: the rim 1435 at `T`, the exchange, and the rim 02365 at `x5 - x1`. -/
 theorem belowB (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (G : GuardT a b h c e k s t) (R : GuardB a b h c e k s t) (hL : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c))
@@ -791,84 +891,8 @@ theorem belowB (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (L : Lt
   have h0' := congrArg (fun y => ⟪y, x 3 - x 4⟫) g0
   have h2' := congrArg (fun y => ⟪y, x 3 - x 4⟫) g2
   simp only [inner_add_left, inner_sub_left (_ • _) (_ • _), real_inner_smul_left] at h0' h2'
-  obtain ⟨o1, o2, o3⟩ := hOB
-  have hua := G.h8
-  have hgg := mul_pos hsg (mul_pos H.hh G.hg)
-  have hθ : 0 < (a - h) * (t * (1 + c - k) - (s - 1) * e) := mul_pos hah H.x2F7
-  have hE0 := R.hE0
-  have hER := R.hER
-  have hG : 0 < t * (1 + c - k) * (k * a - h * c) - (s - 1) * e * (k * a - h * (1 + c)) := by
-    linarith [mul_pos hK H.x2F7, mul_pos (mul_pos hs1 H.he) H.hh]
-  have hm : 0 < h * ((1 + c - k) * b + e * (a - h)) := mul_pos H.hh (add_pos (mul_pos G.hg H.hb) (mul_pos H.he hah))
-  have hg1 := G.hhk
-  have hal := G.hal
-  have hhg := mul_pos H.hh G.hg
-  set UB := ⟪x 3 - x 6, x 4 - x 6⟫
-  set UC := ⟪x 3 - x 6, x 5 - x 6⟫
-  set BC := ⟪x 4 - x 6, x 5 - x 6⟫
-  set BB := ⟪x 4 - x 6, x 4 - x 6⟫
-  set bP := ⟪x 4 - x 6, x 3 - x 4⟫
-  set cP := ⟪x 5 - x 6, x 3 - x 4⟫
-  set uP := ⟪x 3 - x 6, x 3 - x 4⟫
-  set BT := ⟪x 4 - x 6, TT x a h c e k⟫
-  set CT := ⟪x 5 - x 6, TT x a h c e k⟫
-  set QP := ⟪QQ x h k, x 3 - x 4⟫
-  set QT := ⟪QQ x h k, TT x a h c e k⟫
-  set ua := (1 - t) * (a * (1 + c - k)) + s * (e * (a - h) - h * (1 + c - k)) with hua'
-  set gS := (s + t - 1) * (h * (1 + c - k)) with hgS
-  set th := (a - h) * (t * (1 + c - k) - (s - 1) * e) with hth
-  set al := h * c + a * (1 - k) with hal'
-  set Nn := t * (k * a - h * c) + (s - 1) * (k * b + h * e) with hNn'
-  set Ln := s * (k * b + h * e) - (1 - t) * (k * a - h * c) with hLn'
-  set Fs := (1 - t) * (1 + c - k) * (k * a - h * c) + s * e * (k * a - h * (1 + c)) with hFs
-  set Gs := t * (1 + c - k) * (k * a - h * c) - (s - 1) * e * (k * a - h * (1 + c)) with hGs
-  set mm := h * ((1 + c - k) * b + e * (a - h)) with hmm
-  set K := k * a - h * c with hK'
-  have q1 : (s - 1) * QT ≤ K * BT := by
-    have i1 : (s - 1) * CT ≤ s * BT := by linarith [mul_nonneg hsg.le (neg_nonneg.2 h5)]
-    have i2 : (s + t - 1) * QT = Nn * CT - Ln * BT := by rw [f4, hNn', hLn', hK']; ring
-    have i3 : s * Nn - (s - 1) * Ln = (s + t - 1) * K := by rw [hNn', hLn']; ring
-    have i4 : 0 ≤ (s + t - 1) * (K * BT - (s - 1) * QT) := by
-      have e1 : (s + t - 1) * (K * BT - (s - 1) * QT) = Nn * (s * BT - (s - 1) * CT) := by linear_combination (-(s - 1)) * i2 - BT * i3
-      rw [e1]; exact mul_nonneg hNn.le (sub_nonneg.2 i1)
-    linarith [nonneg_of_mul_nonneg_right i4 hsg]
-  have q2 : al * QP ≤ QT := by rw [f6]; linarith [mul_nonneg hah.le hd]
-  have q3 : (s + t - 1) * QP = -(Ln * bP) + Nn * cP := by rw [fQ, hNn', hLn', hK']; ring
-  have q4 : (s + t - 1) * BT ≤ -(ua * bP) + (gS + ua) * UB := by
-    rw [f2]; linarith [mul_nonneg hθ.le (neg_nonneg.2 o3), congrArg (fun z => ua * z) pB]
-  have star : (s - 1) * al * (-(Ln * bP) + Nn * cP) ≤ K * (-(ua * bP) + (gS + ua) * UB) := by
-    rw [← q3]
-    have i1 := mul_le_mul_of_nonneg_left q2 (mul_pos hsg hs1).le
-    have i2 := mul_le_mul_of_nonneg_left q1 hsg.le
-    have i3 := mul_le_mul_of_nonneg_left q4 hK.le
-    linarith
-  have hbP := neg_pos.2 hbp
-  have hguu : 0 < gS + ua := by linarith
-  rcases le_or_gt 0 cP with hc | hc
-  · linarith [mul_pos hE0 hbP, mul_nonneg (mul_pos (mul_pos hs1 hal) hNn).le hc, mul_nonneg (mul_pos hK hguu).le (neg_nonneg.2 o1)]
-  · have hy := ex hc
-    have hi : (s - 1) * -cP ≤ s * -UB := by
-      linarith [mul_nonneg hsg.le hUY, mul_nonneg hs1.le (neg_nonneg.2 o3), congrArg (fun z => (s - 1) * z) pC]
-    have bd : s * ((s - 1) * al * Ln - K * ua) * -bP + (s - 1) * (K * (gS + ua) - s * al * Nn) * -cP ≤ 0 := by
-      linarith [mul_le_mul_of_nonneg_left star H.hs.le, mul_le_mul_of_nonneg_left hi (mul_pos hK hguu).le]
-    have hR : ((s - 1) * mm + Gs) * -cP ≤ (s * mm - Fs) * -bP := by
-      have i1 := mul_nonneg hhg.le (mul_nonneg hsg.le (sub_nonneg.2 hy))
-      have i2 := mul_nonneg (sub_pos.2 hg1).le (mul_nonneg hsg.le h34)
-      rw [f5] at i2
-      have i3 : 0 ≤ (h * (1 + c - k)) * ((s + t - 1) * ⟪x 0 - x 1, x 3 - x 4⟫ - (s + t - 1) * ⟪x 2 - x 1, x 3 - x 4⟫) := by linarith
-      rw [h0', h2'] at i3
-      rw [hmm, hGs, hFs, hK']
-      rw [hgS, hua', hth] at i2
-      linarith
-    have hRd : 0 < (s - 1) * mm + Gs := add_pos (mul_pos hs1 hm) hG
-    have hcP := neg_pos.2 hc
-    have hRn : 0 < s * mm - Fs := pos_of_mul_pos_left ((mul_pos hRd hcP).trans_le hR) hbP.le
-    rcases hER with h' | h'
-    · linarith
-    · have i1 := mul_pos h' hcP
-      have i2 := mul_nonneg (mul_pos H.hs hE0).le (sub_nonneg.2 hR)
-      have i3 := mul_nonneg hRn.le (neg_nonneg.2 bd)
-      linarith
+  obtain ⟨o1, -, o3⟩ := hOB
+  exact belowB_scalar H G R h5 h34 hbp hUY hd fQ f1 f2 f3 f4 f5 f6 pB pC ex h0' h2' o1 o3
 
 /-- **No Nopert in the region `RegionTr`.** -/
 theorem tr_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)

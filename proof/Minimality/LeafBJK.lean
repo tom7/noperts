@@ -24,12 +24,12 @@ theorem gram_identity {l i j k Y E B Δ μ R0 z G0 det : ℝ}
   rw [this]; subst hΔ
   ring
 
-theorem eq25 {M0 D δ L : ℝ} (hL : 1 ≤ L) (hδ1 : δ ≤ 1) (hM : M0 = D - 1 + L * δ)
+private theorem eq25 {M0 D δ L : ℝ} (hL : 1 ≤ L) (hδ1 : δ ≤ 1) (hM : M0 = D - 1 + L * δ)
     (hD : 0 ≤ D) : M0 + 1 ≤ L * (D + 1) := by
   subst hM; nlinarith [mul_nonneg (sub_nonneg.2 hL) hD, mul_nonneg (sub_nonneg.2 hδ1) (by linarith : (0:ℝ) ≤ L)]
 
 /-- A148 (24). -/
-theorem ineq24 {l E B M0 δ D A1 B1 : ℝ} (hl : 0 < l) (hB : 0 < B) (hB1 : B ≤ 1)
+private theorem ineq24 {l E B M0 δ D A1 B1 : ℝ} (hl : 0 < l) (hB : 0 < B) (hB1 : B ≤ 1)
     (hδ : δ = 1 - B) (hM0 : M0 = E - B) (hD : D = E - l * δ) (hMl : l < M0)
     (hA1 : A1 = M0 * (D + 1) / (M0 + 1)) (hB1' : B1 = E * (E + l * B) / M0) :
     (1 + l) * ((1 + l) * E - l * δ * M0) < (l ^ 2 + 2 * l) * A1 + B1 := by
@@ -87,7 +87,7 @@ theorem sq_disc {c0 Q G0 J z R0 V W : ℝ} (hc : 0 < c0) (hQ : 0 < Q) (hG : 0 < 
   exact le_of_mul_le_mul_right this hV2
 
 /-- A148 (28), second inequality. -/
-theorem key28 {a0 μ M0 : ℝ} (ha0 : 0 ≤ a0) (haμ : a0 ≤ μ) (hμM : μ < M0) :
+private theorem key28 {a0 μ M0 : ℝ} (ha0 : 0 ≤ a0) (haμ : a0 ≤ μ) (hμM : μ < M0) :
     1 + μ + (1 + a0) * (μ - a0) / M0 ≤ (1 + μ) * (M0 - a0) / (M0 - μ) := by
   have hM0 : 0 < M0 := by linarith
   have hMμ : 0 < M0 - μ := by linarith
@@ -126,7 +126,7 @@ theorem t2_bound {a0 μ M0 E S J B1 z : ℝ} (ha0 : 0 ≤ a0) (haμ : a0 ≤ μ)
 
 /-- A148 (27) after (28): the sum of the two squares and twice the cross term bound dominates
 `(l²+2l) A1 + B1 + L j (M0+δ)`; `a0 = k - j`, `j + a0 ≤ μ`. -/
-theorem core27 {l a0 j μ M0 δ A1 B1 Q J : ℝ} (hl : 0 < l) (ha0 : 0 ≤ a0) (hj : 0 ≤ j)
+private theorem core27 {l a0 j μ M0 δ A1 B1 Q J : ℝ} (hl : 0 < l) (ha0 : 0 ≤ a0) (hj : 0 ≤ j)
     (hjμ : j + a0 ≤ μ) (hQ : Q = l - a0) (hJ : J = 1 + a0) (hQ0 : 0 < Q)
     (hδ0 : 0 ≤ δ) (hδ1 : δ ≤ 1) (hM : l * (1 + μ) + (1 + l) * δ ≤ M0) (hμM : μ < M0)
     (hA : 0 < A1) (hAB : A1 ≤ B1) (hMB : M0 ≤ B1) (h25 : M0 ≤ (1 + l) * A1) :
@@ -207,7 +207,7 @@ set_option maxHeartbeats 1000000 in
 Variables are the scaled ones (`X + i = 1`): `L = 1 + l`, `a0 = k - j ≥ 0`, `Q = l - a0`,
 `J = 1 + a0`, `δ = 1 - B`, `M0 = E - B`, `D = E - l δ`, `M1 = (M0 - μ)/(1 + μ)`.
 Premises: (21) (as `h21`), `c0 ≥ D + 1`, `Δ ≥ l D/(M0+1)`, (22), (23). -/
-theorem jk_core {l i j k Y E B Δ μ R0 z G0 det c0 δ M0 D Q J : ℝ}
+private theorem jk_core {l i j k Y E B Δ μ R0 z G0 det c0 δ M0 D Q J : ℝ}
     (hl : 0 < l) (hi : 0 ≤ i) (hj : 0 ≤ j) (hjk : j ≤ k) (hB0 : 0 < B) (hB1 : B ≤ 1)
     (hk : k < l)
     (hδ : δ = 1 - B) (hM0 : M0 = E - B) (hD : D = E - l * δ)
@@ -438,7 +438,7 @@ theorem iE_le {l i k Y E δ : ℝ} (hg : 0 < l - i) (hY : 0 < Y) (hk : 0 ≤ k) 
   have : i * E * Y ≤ δ * (l - i) * Y := by linarith
   exact le_of_mul_le_mul_right this hY
 
-theorem l1cap {l i k Y E δ : ℝ} (hg : 0 < l - i) (hY : 0 < Y) (hk : 0 ≤ k) (hE : 0 < E)
+private theorem l1cap {l i k Y E δ : ℝ} (hg : 0 < l - i) (hY : 0 < Y) (hk : 0 ≤ k) (hE : 0 < E)
     (row : i * E * Y + E * (l - i) * k ≤ δ * (l - i) * Y) : i * (E + δ) ≤ l * δ := by
   have := iE_le hg hY hk hE row
   nlinarith

@@ -53,7 +53,7 @@ def eD : C3 := ⟨S.tp, -1, S.hp⟩
 /-- `T_A`'s slide direction on `016`'s circle: `xb - m1+` (hides `xa` exactly). -/
 def eT : C3 := ⟨-S.tp, 1, -S.hp⟩
 
-theorem D2n_pos (hVW : 0 < S.VWq) : 0 < S.D2n := by
+private theorem D2n_pos (hVW : 0 < S.VWq) : 0 < S.D2n := by
   have htp := S.tp_pos; have htm := S.tm_pos; have hsp := S.sp_pos; have hsm := S.sm_pos
   have htm1 : 0 < 1 - S.tm := sub_pos.2 S.tm_lt
   have hsp1 : 0 < 1 - S.sp := sub_pos.2 S.sp_lt
@@ -114,7 +114,7 @@ theorem N4D_cyc_ev_S (hV : 0 < S.Vq) (hVW : 0 < S.VWq) :
     | (right; exact ⟨by ring, by linarith [f8]⟩)
 
 /-- Splitting `xa` over the chord at `u_vN4` (copy of `Shape18.Dc_xa_split`). -/
-theorem Dc_xa_split (E Q : C3) (s δ : ℝ)
+private theorem Dc_xa_split (E Q : C3) (s δ : ℝ)
     (e1 : 1 = S.tp + s * (S.tm - S.tp) + δ * S.u_vN4.x)
     (e2 : 0 = S.hp + s * (-S.hm - S.hp) + δ * S.u_vN4.z) :
     Dc E ((⟨1, 0, 0⟩ : C3).sub Q) S.u_vN4 =
@@ -126,7 +126,7 @@ theorem Dc_xa_split (E Q : C3) (s δ : ℝ)
     (E.y * (-S.sp * S.tp + S.tp)) * e2
 
 /-- **V, rest point `xa`** (copy of `N4D_rest_ev_S`). -/
-theorem N4D_rest_ev_S (hV : 0 < S.Vq) (hVW : 0 < S.VWq) :
+private theorem N4D_rest_ev_S (hV : 0 < S.Vq) (hVW : 0 < S.VWq) :
     ∀ᶠ η in 𝓝[>] (0 : ℝ), ∀ i : ZMod 5,
       PS 1 (C3.slide S.u_vN4 S.eD η)
         ((pent (⟨S.tp, 0, S.hp⟩ : C3) ⟨0, 0, 0⟩ ⟨S.tm, 0, -S.hm⟩ ⟨0, S.sm, -S.km⟩ ⟨0, 1, 0⟩
@@ -227,7 +227,7 @@ theorem TA_cyc_ev_S (hA1 : 0 < -S.hm*S.tp + S.hm - S.hp*S.tm) :
     | (right; exact ⟨by ring, by linarith [f13]⟩)
 
 /-- **T_A, rest point `m2+`** against the pentagon sides: all five tests are strict at `eta = 0`. -/
-theorem TA_rest_ev_S (hA1 : 0 < -S.hm*S.tp + S.hm - S.hp*S.tm) :
+private theorem TA_rest_ev_S (hA1 : 0 < -S.hm*S.tp + S.hm - S.hp*S.tm) :
     ∀ᶠ η in 𝓝[>] (0 : ℝ), ∀ i : ZMod 5,
       PS 1 (C3.slide S.u_tANR S.eT η)
         ((pent (⟨S.tp, 0, S.hp⟩ : C3) ⟨0, 1, 0⟩ ⟨0, S.sm, -S.km⟩ ⟨S.tm, 0, -S.hm⟩ ⟨0, 0, 0⟩
@@ -269,11 +269,11 @@ theorem TA_rest_ev_S (hA1 : 0 < -S.hm*S.tp + S.hm - S.hp*S.tm) :
 
 end Shape20
 
-theorem four_V {d0 d3 d4 d6 : ℝ} (hA : d0 < d3 ∨ d0 < d6 ∨ d4 < d3 ∨ d4 < d6)
+private theorem four_V {d0 d3 d4 d6 : ℝ} (hA : d0 < d3 ∨ d0 < d6 ∨ d4 < d3 ∨ d4 < d6)
     (hB : d3 < d0 ∨ d6 < d0 ∨ d3 < d4 ∨ d6 < d4) (e0 : d0 = d6) (e6 : d6 = d3) : False := by
   rcases hA with h | h | h | h <;> rcases hB with h' | h' | h' | h' <;> linarith
 
-theorem four_T {d0 d3 d4 d6 : ℝ} (hA : d0 < d6 ∨ d0 < d3 ∨ d4 < d6 ∨ d4 < d3)
+private theorem four_T {d0 d3 d4 d6 : ℝ} (hA : d0 < d6 ∨ d0 < d3 ∨ d4 < d6 ∨ d4 < d3)
     (hB : d6 < d0 ∨ d3 < d0 ∨ d6 < d4 ∨ d3 < d4) (e0 : d0 = d6) (e3 : d6 = d3) : False := by
   rcases hA with h | h | h | h <;> rcases hB with h' | h' | h' | h' <;> linarith
 
@@ -288,26 +288,26 @@ variable {x : Fin 7 → ℝ³} (F : Frame20 x)
 /-- The depth along `T_A`'s view. -/
 @[reducible] noncomputable def dT (j : Fin 7) : ℝ := F.dep F.S.u_tANR j
 
-lemma dV_0 : F.dV 0 = F.a11 * (F.S.tp * (-F.S.sp * F.S.tp + F.S.tp)) +
+private lemma dV_0 : F.dV 0 = F.a11 * (F.S.tp * (-F.S.sp * F.S.tp + F.S.tp)) +
     F.gg * (F.S.hp * (-F.S.hp * F.S.sp + F.S.hp - F.S.kp)) := by
   simp only [dV, dep, ptC_0, GG_eq, Shape20.u_vN4]; ring
-lemma dV_3 : F.dV 3 = F.a11 * (F.S.tm * (-F.S.sp * F.S.tp + F.S.tp)) +
+private lemma dV_3 : F.dV 3 = F.a11 * (F.S.tm * (-F.S.sp * F.S.tp + F.S.tp)) +
     F.gg * (-F.S.hm * (-F.S.hp * F.S.sp + F.S.hp - F.S.kp)) := by
   simp only [dV, dep, ptC_3, GG_eq, Shape20.u_vN4]; ring
-lemma dV_6 : F.dV 6 = F.a12 * (-F.S.sp * F.S.tp + F.S.tp) := by
+private lemma dV_6 : F.dV 6 = F.a12 * (-F.S.sp * F.S.tp + F.S.tp) := by
   simp only [dV, dep, ptC_6, GG_eq, Shape20.u_vN4]; ring
 
-lemma dT_0 : F.dT 0 = F.a11 * (F.S.tp * (F.S.tp - 1)) + F.gg * (F.S.hp * F.S.hp) := by
+private lemma dT_0 : F.dT 0 = F.a11 * (F.S.tp * (F.S.tp - 1)) + F.gg * (F.S.hp * F.S.hp) := by
   simp only [dT, dep, ptC_0, GG_eq, Shape20.u_tANR]; ring
-lemma dT_3 : F.dT 3 = F.a11 * (F.S.tm * (F.S.tp - 1)) + F.gg * (-F.S.hm * F.S.hp) := by
+private lemma dT_3 : F.dT 3 = F.a11 * (F.S.tm * (F.S.tp - 1)) + F.gg * (-F.S.hm * F.S.hp) := by
   simp only [dT, dep, ptC_3, GG_eq, Shape20.u_tANR]; ring
-lemma dT_6 : F.dT 6 = F.a12 * (F.S.tp - 1) := by
+private lemma dT_6 : F.dT 6 = F.a12 * (F.S.tp - 1) := by
   simp only [dT, dep, ptC_6, GG_eq, Shape20.u_tANR]; ring
-lemma dT_5 : F.dT 5 = 0 := by
+private lemma dT_5 : F.dT 5 = 0 := by
   simp only [dT, dep, ptC_5, GG_eq, Shape20.u_tANR]; ring
 
 /-- `m2+` (vertex 2) is hidden exactly on `V`'s slide. -/
-theorem mid_m2p_D :
+private theorem mid_m2p_D :
     ∀ᶠ η in 𝓝[>] (0 : ℝ), ∃ s δ : ℝ, 0 < s ∧ s < 1 ∧ δ ≠ 0 ∧
       (F.toFrame7.ptC 2).x = (F.toFrame7.ptC 6).x +
         s * ((F.toFrame7.ptC 0).x - (F.toFrame7.ptC 6).x) + δ * (C3.slide F.S.u_vN4 F.S.eD η).x ∧
@@ -323,7 +323,7 @@ theorem mid_m2p_D :
     ring
 
 /-- `xa` (vertex 1) is hidden exactly on `T_A`'s slide: `xa = m1+ + eta (xb - m1+) - u_eta`. -/
-theorem mid_xa_T :
+private theorem mid_xa_T :
     ∀ᶠ η in 𝓝[>] (0 : ℝ), ∃ s δ : ℝ, 0 < s ∧ s < 1 ∧ δ ≠ 0 ∧
       (F.toFrame7.ptC 1).x = (F.toFrame7.ptC 0).x +
         s * ((F.toFrame7.ptC 6).x - (F.toFrame7.ptC 0).x) + δ * (C3.slide F.S.u_tANR F.S.eT η).x ∧
@@ -388,7 +388,7 @@ theorem classH_depth_trichotomy_V (hH : F.ClassH) :
 
 /-- **Depth order at `u_tANR` on `ClassH`.**  With `B_T = A11 (tp - 1)(tp - tm) + g hp (hp + hm) = dep 0 - dep 3`:
 `(hp + hm)(dep 0 - dep 6) = hp B_T` and `(hp + hm)(dep 6 - dep 3) = hm B_T`. -/
-theorem classH_depth_trichotomy_T (hH : F.ClassH) :
+private theorem classH_depth_trichotomy_T (hH : F.ClassH) :
     (F.dep F.S.u_tANR 3 < F.dep F.S.u_tANR 6 ∧ F.dep F.S.u_tANR 6 < F.dep F.S.u_tANR 0) ∨
       (F.dep F.S.u_tANR 0 < F.dep F.S.u_tANR 6 ∧ F.dep F.S.u_tANR 6 < F.dep F.S.u_tANR 3) ∨
       (F.dep F.S.u_tANR 0 = F.dep F.S.u_tANR 6 ∧ F.dep F.S.u_tANR 6 = F.dep F.S.u_tANR 3) := by

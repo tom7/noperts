@@ -36,11 +36,11 @@ def caseD (n : Nat) : Bool :=
   r.1 != 30 || coversF (r.2.2.map litOfA) caseLits
 
 /-- All case rows of core A are the case clause. -/
-theorem caseAll : (rowsA.all fun ch => ch.all caseD) = true := by decide +kernel
+private theorem caseAll : (rowsA.all fun ch => ch.all caseD) = true := by decide +kernel
 
 /-- **The case clause is true** when the facet `D` is not parallel to `H`, in the form
 `not (<N_D, x2 - x3> = 0 and <N_D, x2 - x5> = 0)`. -/
-theorem case_holds (F : S0xFac 8 S21 x)
+private theorem case_holds (F : S0xFac 8 S21 x)
     (hDH : ¬ (⟪F.N 3, x 2 - x 3⟫ = 0 ∧ ⟪F.N 3, x 2 - x 5⟫ = 0)) {cl : List Lit}
     (h : coversF cl caseLits = true) : Holds (rho (geoF F)) cl := by
   have eN3 : (geoF F).N 3 = F.N 3 := geoF_N F 3
@@ -78,7 +78,7 @@ theorem case_holds (F : S0xFac 8 S21 x)
 /-! ### The real data of a type 21 shape -/
 
 /-- Points of a facet list are points of the shape, and the facet is one of eight. -/
-theorem inF_lt (t i : Nat) (h : inF t i = true) : t < 8 ∧ i < 7 := by
+private theorem inF_lt (t i : Nat) (h : inF t i = true) : t < 8 ∧ i < 7 := by
   have ht : t < 8 := by
     by_contra hc
     have e : FSl.getD t [] = [] := by
@@ -90,7 +90,7 @@ theorem inF_lt (t i : Nat) (h : inF t i = true) : t < 8 ∧ i < 7 := by
   exact key t ht i (by simpa [inF] using h)
 
 /-- **`FacOK` of the real data of a type 21 shape.** -/
-theorem facOK_geoF (F : S0xFac 8 S21 x) : FacOK (geoF F) := by
+private theorem facOK_geoF (F : S0xFac 8 S21 x) : FacOK (geoF F) := by
   have key : ∀ (t i j : Nat) (ht : t < 8) (hi : i < 7) (hj : j < 7),
       ⟪(geoF F).N t, (geoF F).x i - (geoF F).x j⟫ = F.f ⟨t, ht⟩ (x ⟨i, hi⟩) - F.f ⟨t, ht⟩ (x ⟨j, hj⟩) := by
     intro t i j ht hi hj
@@ -156,7 +156,7 @@ def CoreUnsatA : Prop :=
   ∀ ρ : Nat → Bool, ¬ ∀ ch ∈ rowsA, ∀ n ∈ ch, ∃ c ∈ (decRow n).2.2, ((c % 2 == 0) == ρ (c / 2)) = true
 
 /-- Every row of core A is checked by the four kernel checks. -/
-theorem rowsA_ok : ∀ ch ∈ rowsA, ∀ n ∈ ch, rowD n = true ∧ ruleD n = true := by
+private theorem rowsA_ok : ∀ ch ∈ rowsA, ∀ n ∈ ch, rowD n = true ∧ ruleD n = true := by
   intro ch hch n hn
   simp only [rowsA, List.mem_cons, List.not_mem_nil, or_false] at hch
   rcases hch with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
@@ -177,7 +177,7 @@ theorem rowsA_ok : ∀ ch ∈ rowsA, ∀ n ∈ ch, rowD n = true ∧ ruleD n = t
 
 /-- **Every row of core A is true of the real data** of a non-Rupert type 21 shape (of the chirality of `S0`,
 off `D ∥ H`). -/
-theorem rowsA_holds (F : S0xFac 8 S21 x) (hG : GeoOK (geoF F)) (hNR : ¬ IsRupert (univ.image x))
+private theorem rowsA_holds (F : S0xFac 8 S21 x) (hG : GeoOK (geoF F)) (hNR : ¬ IsRupert (univ.image x))
     (hDH : ¬ (⟪F.N 3, x 2 - x 3⟫ = 0 ∧ ⟪F.N 3, x 2 - x 5⟫ = 0)) :
     ∀ ch ∈ rowsA, ∀ n ∈ ch, Holds (rho (geoF F)) ((decRow n).2.2.map litOfA) := by
   intro ch hch n hn
@@ -202,7 +202,7 @@ theorem rowsA_holds (F : S0xFac 8 S21 x) (hG : GeoOK (geoF F)) (hNR : ¬ IsRuper
   · exact rowOK3_sound hG h
 
 /-- A clause that holds under `rho` gives the numbered-clause condition for the assignment `i -> rho (name i)`. -/
-theorem code_of_holds (g : Geo) (n : Nat) (h : Holds (rho g) ((decRow n).2.2.map litOfA)) :
+private theorem code_of_holds (g : Geo) (n : Nat) (h : Holds (rho g) ((decRow n).2.2.map litOfA)) :
     ∃ c ∈ (decRow n).2.2, ((c % 2 == 0) == evalL (rho g) (nmA (c / 2))) = true := by
   obtain ⟨l, hl, hev⟩ := h
   obtain ⟨c, hc, rfl⟩ := List.mem_map.mp hl

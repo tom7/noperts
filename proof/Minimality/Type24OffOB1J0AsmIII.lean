@@ -60,7 +60,7 @@ def J0AsmRestIII (x : Fin 7 → ℝ³) (s t : ℝ) : Prop :=
       (0 < oblX6 x 4 * vmC x + (oblX6 x 4 - 1) * vmA x ∨ oblX2 x 4 ≤ s * oblX2 x 4 + t * oblX2 x 5)))
 
 -- from h_j0asm_III_1.lean
-theorem j0asm_III_s1 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem j0asm_III_s1 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hst : 1 < s + t)
     (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (hs1 : s = 1) (ht1 : t = 1)
     (hal : s + t - 1 ≤ vmAl x * t) :

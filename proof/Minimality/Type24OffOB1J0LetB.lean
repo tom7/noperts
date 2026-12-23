@@ -34,7 +34,7 @@ variable {x : Fin 7 → ℝ³}
 
 /-! ### W: general-metric facet lemmas -/
 
-theorem j0lb_f2key {A C P α β γ s t nB nC : ℝ}
+private theorem j0lb_f2key {A C P α β γ s t nB nC : ℝ}
     (e5 : t * P = nB + (s + t - 1) * P) (e2 : P = α * P + β * nB + γ * nC) :
     γ * (-(C * P) - A * nC) = -(P * (C * γ + A * (1 - α + (s - 1) * β))) := by
   have hB : nB = (1 - s) * P := by linarith
@@ -77,7 +77,7 @@ theorem j0lb_f2 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   push Not at hn
   nlinarith [mul_nonneg hga.le hn, key, mul_pos hP hpos']
 
-theorem j0lb_f6_neg (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem j0lb_f6_neg (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hm : 0 < s + t - 1) (ht1 : 1 < t)
     (hx6 : a131nC6 x s t < 0 → -a131nC6 x s t * vmA x < (t - 1) * vmGa x * vmC x) :
     ⟪F.N 6, wV1 x⟫ < 0 := by
@@ -105,7 +105,7 @@ theorem j0lb_f6_neg (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   push Not at hn
   nlinarith [mul_nonneg hmg.le hn, key, mul_pos hP hpos']
 
-theorem j0lb_f6_pos (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem j0lb_f6_pos (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hm : 0 < s + t - 1) (ht1 : t < 1)
     (h6 : a131nC6 x s t ≤ 0) : 0 < ⟪F.N 6, wV1 x⟫ := by
   obtain ⟨h1, h2, h3⟩ := hRA
@@ -256,9 +256,9 @@ theorem a131_W_tgt1 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
 
 /-! ### D05 -/
 
-theorem j0lb_ip_sub (a b : Fin 7) (w : ℝ³) : ⟪x a, w⟫ - ⟪x b, w⟫ = ⟪x a - x b, w⟫ := (inner_sub_left _ _ _).symm
+private theorem j0lb_ip_sub (a b : Fin 7) (w : ℝ³) : ⟪x a, w⟫ - ⟪x b, w⟫ = ⟪x a - x b, w⟫ := (inner_sub_left _ _ _).symm
 
-theorem j0lb_d05_ip {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (w : ℝ³) :
+private theorem j0lb_d05_ip {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (w : ℝ³) :
     t * ⟪w, x 0 - x 5⟫ = (1 - s) * ⟪w, x 0 - x 4⟫ - ⟪w, x 3 - x 4⟫ := by
   have h := w_t5 hd
   have h2 : t • (x 0 - x 5) = (1 - s) • (x 0 - x 4) - (x 3 - x 4) := by
@@ -267,7 +267,7 @@ theorem j0lb_d05_ip {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5
   have := congrArg (fun v => ⟪w, v⟫) h2
   simpa only [real_inner_smul_right, inner_sub_right] using this
 
-theorem j0lb_d05_facets (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem j0lb_d05_facets (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hs1 : s < 1)
     (h5 : 1 ≤ oblX0 x 5) (hn2 : a131nC2 x s < 0)
     (hn7 : (1 - s) * (1 - vmBe x - vmGa x) < vmAl x) :
@@ -342,7 +342,7 @@ def j0lbRimD : ZMod 4 → Fin 7 := ![0, 4, 6, 2]
 def j0lbL05 : Fin 3 → Lev := ![.pair 0 5, .pair 6 4, .pair 0 4]
 noncomputable def j0lbFr0 (_ : Fin 7 → ℝ³) : Fin 3 → ℝ³ := ![0, 0, 0]
 
-theorem j0lb_d05_lex (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem j0lb_d05_lex (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) (hs1 : s < 1)
     (hz : vmBe x * vmB x < (1 - s) * vmAl x * vmA x) :
     LexLt3 (lexZ F j0lbL05 (j0lbFr0 x) 4) (lexZ F j0lbL05 (j0lbFr0 x) 0) ∧
@@ -414,7 +414,7 @@ theorem a131_D05 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
 
 def j0lbL15 : Fin 3 → Lev := ![.pair 1 5, .pair 0 4, .pair 3 4]
 
-theorem j0lb_d15_facets (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem j0lb_d15_facets (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t)
     (hb : t * a131Be1 x < 1) (ha : s + t - 1 < t * a131Al1 x) :
     0 < ⟪F.N 4, x 1 - x 5⟫ ∧ ⟪F.N 8, x 1 - x 5⟫ < 0 := by
@@ -476,7 +476,7 @@ def j0lbLV : Fin 3 → Lev := ![.free, .pair 0 4, .pair 4 3]
 noncomputable def j0lbFrV (x : Fin 7 → ℝ³) : Fin 3 → ℝ³ := ![j0lbV x, 0, 0]
 def j0lbRimV : ZMod 4 → Fin 7 := ![5, 2, 6, 3]
 
-theorem j0lb_vpair (F : S0xFac 9 s0x_S24 x) (k : Fin 9) :
+private theorem j0lb_vpair (F : S0xFac 9 s0x_S24 x) (k : Fin 9) :
     ⟪F.N k, j0lbV x⟫ * (vmB x * vmC x) =
       vmC x * (F.f k (x 3) - F.f k (x 4)) + vmB x * (F.f k (x 6) - F.f k (x 4)) := by
   obtain ⟨-, hB, hC⟩ := vm_ABC_pos F
@@ -484,7 +484,7 @@ theorem j0lb_vpair (F : S0xFac 9 s0x_S24 x) (k : Fin 9) :
   rw [inner_add_right, real_inner_smul_right, real_inner_smul_right, F.inner_sub, F.inner_sub]
   field_simp
 
-theorem j0lb_vneg (F : S0xFac 9 s0x_S24 x) (k : Fin 9)
+private theorem j0lb_vneg (F : S0xFac 9 s0x_S24 x) (k : Fin 9)
     (h : vmC x * (F.f k (x 3) - F.f k (x 4)) + vmB x * (F.f k (x 6) - F.f k (x 4)) < 0) :
     ⟪F.N k, j0lbV x⟫ < 0 := by
   obtain ⟨-, hB, hC⟩ := vm_ABC_pos F
@@ -492,7 +492,7 @@ theorem j0lb_vneg (F : S0xFac 9 s0x_S24 x) (k : Fin 9)
   by_contra hn
   nlinarith [mul_nonneg (not_lt.1 hn) (mul_pos hB hC).le]
 
-theorem j0lb_vpos (F : S0xFac 9 s0x_S24 x) (k : Fin 9)
+private theorem j0lb_vpos (F : S0xFac 9 s0x_S24 x) (k : Fin 9)
     (h : 0 < vmC x * (F.f k (x 3) - F.f k (x 4)) + vmB x * (F.f k (x 6) - F.f k (x 4))) :
     0 < ⟪F.N k, j0lbV x⟫ := by
   obtain ⟨-, hB, hC⟩ := vm_ABC_pos F
@@ -500,7 +500,7 @@ theorem j0lb_vpos (F : S0xFac 9 s0x_S24 x) (k : Fin 9)
   by_contra hn
   nlinarith [mul_nonneg (neg_nonneg.2 (not_lt.1 hn)) (mul_pos hB hC).le]
 
-theorem j0lb_f6nC {P α β γ s t nA nC : ℝ}
+private theorem j0lb_f6nC {P α β γ s t nA nC : ℝ}
     (e5 : t * P = P + (s + t - 1) * nA) (e2 : P = α * nA + β * P + γ * nC) :
     (s + t - 1) * (γ * nC) = P * ((s + t - 1) * (1 - β) + (1 - t) * α) := by
   have h1 : (s + t - 1) * nA = (t - 1) * P := by linarith
@@ -645,7 +645,7 @@ theorem j0ld_vfacets (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     have : ⟪F.N 8, j0lbV x⟫ * (vmB x * vmC x) = 0 := by rw [e]; ring
     exact (mul_eq_zero.1 this).resolve_right (mul_pos hB hC).ne'
 
-theorem j0lb_vlex (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem j0lb_vlex (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht1 : 1 < t) (hbe : 1 ≤ t * vmBe x) :
     LexLt3 (lexZ F j0lbLV (j0lbFrV x) 5) (lexZ F j0lbLV (j0lbFrV x) 2) ∧
     LexLt3 (lexZ F j0lbLV (j0lbFrV x) 5) (lexZ F j0lbLV (j0lbFrV x) 3) ∧

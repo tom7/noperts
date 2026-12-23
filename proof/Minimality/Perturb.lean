@@ -146,7 +146,7 @@ section Eventually
 
 variable {X : Type*} [TopologicalSpace X] {x₀ : X}
 
-theorem continuousAt_cross2 {f g : X → ℝ²} (hf : ContinuousAt f x₀) (hg : ContinuousAt g x₀) :
+private theorem continuousAt_cross2 {f g : X → ℝ²} (hf : ContinuousAt f x₀) (hg : ContinuousAt g x₀) :
     ContinuousAt (fun x => cross2 (f x) (g x)) x₀ := by
   simp only [cross2]; fun_prop
 
@@ -180,7 +180,7 @@ theorem eventually_mem_interior {k : ℕ} [NeZero k] {p : X → ZMod k → ℝ²
   exact hx.mem_interior_of_left hl
 
 /-- A strict order between finitely many continuous values persists. -/
-theorem eventually_lt_iff {k : ℕ} [NeZero k] {z : X → ZMod k → ℝ}
+private theorem eventually_lt_iff {k : ℕ} [NeZero k] {z : X → ZMod k → ℝ}
     (hc : ∀ i, ContinuousAt (fun x => z x i) x₀) (hinj : Function.Injective (z x₀)) :
     ∀ᶠ x in 𝓝 x₀, ∀ a b, z x a < z x b ↔ z x₀ a < z x₀ b := by
   have : ∀ a b : ZMod k, ∀ᶠ x in 𝓝 x₀, z x₀ a < z x₀ b → z x a < z x b := by
@@ -216,7 +216,7 @@ end Eventually
 /-- Rotation about the y-axis with `cos = c`, `sin = s`. -/
 def rotY (c s : ℝ) : Matrix (Fin 3) (Fin 3) ℝ := !![c, 0, s; 0, 1, 0; -s, 0, c]
 
-theorem rotY_mem_SO3 {c s : ℝ} (h : c ^ 2 + s ^ 2 = 1) : rotY c s ∈ SO3 := by
+private theorem rotY_mem_SO3 {c s : ℝ} (h : c ^ 2 + s ^ 2 = 1) : rotY c s ∈ SO3 := by
   rw [Matrix.mem_specialOrthogonalGroup_iff, Matrix.mem_orthogonalGroup_iff]
   constructor
   · ext i j
@@ -234,11 +234,11 @@ theorem continuous_toEuclideanLin_apply (v : ℝ³) :
 noncomputable def tilt (t : ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
   rotX (Real.cos t) (Real.sin t) * rotY (Real.cos t) (Real.sin t)
 
-theorem tilt_mem_SO3 (t : ℝ) : tilt t ∈ SO3 :=
+private theorem tilt_mem_SO3 (t : ℝ) : tilt t ∈ SO3 :=
   mul_mem (rotX_mem_SO3 (by rw [add_comm]; exact Real.sin_sq_add_cos_sq t))
     (rotY_mem_SO3 (by rw [add_comm]; exact Real.sin_sq_add_cos_sq t))
 
-theorem continuous_tilt : Continuous tilt := by
+private theorem continuous_tilt : Continuous tilt := by
   unfold tilt
   refine Continuous.mul ?_ ?_
   · refine continuous_pi fun i => continuous_pi fun j => ?_
@@ -246,10 +246,10 @@ theorem continuous_tilt : Continuous tilt := by
   · refine continuous_pi fun i => continuous_pi fun j => ?_
     fin_cases i <;> fin_cases j <;> simp [rotY] <;> fun_prop
 
-theorem tilt_zero : tilt 0 = 1 := by
+private theorem tilt_zero : tilt 0 = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [tilt, rotX, rotY, Matrix.mul_apply, Fin.sum_univ_three]
 
-theorem tilt_apply_two (t : ℝ) (m : ℝ³) :
+private theorem tilt_apply_two (t : ℝ) (m : ℝ³) :
     ((tilt t).toEuclideanLin m) 2 =
       -(Real.cos t * Real.sin t) * m 0 + Real.sin t * m 1 + Real.cos t ^ 2 * m 2 := by
   have e0 : tilt t 2 0 = -(Real.cos t * Real.sin t) := by
@@ -261,7 +261,7 @@ theorem tilt_apply_two (t : ℝ) (m : ℝ³) :
   rw [toEuclideanLin_two, e0, e1, e2]
 
 /-- For `m ≠ 0`, the tilted depth of `m` is nonzero for small `t > 0`. -/
-theorem eventually_tilt_ne_zero {m : ℝ³} (hm : m ≠ 0) :
+private theorem eventually_tilt_ne_zero {m : ℝ³} (hm : m ≠ 0) :
     ∀ᶠ t in 𝓝[>] 0, ((tilt t).toEuclideanLin m) 2 ≠ 0 := by
   simp only [tilt_apply_two]
   have hcont : Continuous fun t : ℝ =>

@@ -29,7 +29,7 @@ theorem wsil_inn3 (a b : ℝ³) : ⟪a, b⟫ = a 0 * b 0 + a 1 * b 1 + a 2 * b 2
 
 
 /-- `det3 (μ • (A × B)) w u = μ (⟪A, w⟫ ⟪B, u⟫ - ⟪B, w⟫ ⟪A, u⟫)`. -/
-theorem wsil_det3_cross (μ : ℝ) (A B w u : ℝ³) :
+private theorem wsil_det3_cross (μ : ℝ) (A B w u : ℝ³) :
     det3 (μ • cross A B) w u = μ * (⟪A, w⟫ * ⟪B, u⟫ - ⟪B, w⟫ * ⟪A, u⟫) := by
   simp only [det3, wsil_inn3, cross, PiLp.smul_apply, smul_eq_mul]
   simp

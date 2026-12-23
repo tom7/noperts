@@ -40,7 +40,7 @@ variable {x : Fin 7 → ℝ³}
 /-! ### 1. `grand_miracle_w7` with weak `h5'` -/
 
 /-- `gm7_real` with `0 < t` and `0 <= P'`. -/
-theorem gm7_real_weak {A B A' B' o3 t T0 T1 T2 P P' : ℝ} (hB : 0 < B) (hB' : 0 < B') (ho : 0 < o3)
+private theorem gm7_real_weak {A B A' B' o3 t T0 T1 T2 P P' : ℝ} (hB : 0 < B) (hB' : 0 < B') (ho : 0 < o3)
     (hbox : B ≤ o3 * A) (hbox' : B' ≤ o3 * A') (ht0 : 0 < t) (ht1 : t ≤ o3) (hT0 : T0 ≤ 0)
     (hP : A * T0 + B * T1 = P) (hP' : A' * T0 + B' * T2 = P') (hPp : 0 < P) (hPp' : 0 ≤ P') :
     0 < T0 + t * T1 + (o3 - t) * T2 := by
@@ -66,7 +66,7 @@ theorem gm7_real_weak {A B A' B' o3 t T0 T1 T2 P P' : ℝ} (hB : 0 < B) (hB' : 0
     linarith
   exact (mul_pos_iff_of_pos_left (mul_pos hB hB')).1 hpos
 
-theorem inner_V012_nonneg {y : Fin 7 → ℝ³} (hM : 0 < M22_012 y) (hh0 : h012 y 0 = 1) {i : Fin 7}
+private theorem inner_V012_nonneg {y : Fin 7 → ℝ³} (hM : 0 < M22_012 y) (hh0 : h012 y 0 = 1) {i : Fin 7}
     (hi : 1 ≤ h012 y i) : 0 ≤ ⟪y i - y 0, V012 y⟫ := by
   have e : ⟪y i - y 0, V012 y⟫ = ⟪y i - y 1, V012 y⟫ - ⟪y 0 - y 1, V012 y⟫ := by
     rw [← inner_sub_left]; congr 1; abel
@@ -78,7 +78,7 @@ theorem inner_V012_nonneg {y : Fin 7 → ℝ³} (hM : 0 < M22_012 y) (hh0 : h012
   nlinarith
 
 /-- `grand_miracle_w7` with `h012 (x o pi24) 4 >= 1` (weak) and `t > 0` (only `t = 0` needed it strict). -/
-theorem grand_miracle_w7_weak (F : S0xFac 9 s0x_S24 x) {s τ : ℝ} (hCR : CoreRestDomain x F s τ)
+private theorem grand_miracle_w7_weak (F : S0xFac 9 s0x_S24 x) {s τ : ℝ} (hCR : CoreRestDomain x F s τ)
     (hR : ¬ IsRupert (univ.image x)) (hL1 : BoxL1 x F) (hR1 : BoxR1 x F)
     (hd : Yf x 5 0 ≤ 1) (h5 : 1 < h012 x 5) (h5' : 1 ≤ h012 (x ∘ pi24) 4)
     {t : ℝ} (ht0 : 0 < t) (ht1 : t ≤ omega3 x) : zt x t 0 < zt x t 5 := by

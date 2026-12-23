@@ -18,7 +18,7 @@ variable {x : Fin 7 → ℝ³}
 /-! ### Section 1: pure algebra -/
 
 /-- (3): `w (z3 - z6) = q (w z2 + z0) + (r - 1) (w z6 + z0)`; with `z0 = -F`, `z2 = E`, `z6 = L`. -/
-theorem z3_gt_z6_pure {p q r w z0 z2 z6 : ℝ} (hw : 0 < w) (hq : 0 < q) (hr : 1 ≤ r)
+private theorem z3_gt_z6_pure {p q r w z0 z2 z6 : ℝ} (hw : 0 < w) (hq : 0 < q) (hr : 1 ≤ r)
     (hwp : w * p = q + r - 1) (h2B : 0 < z0 + w * z2) (h2C : 0 ≤ z0 + w * z6) :
     z6 < p * z0 + q * z2 + r * z6 := by
   have key : w * (p * z0 + q * z2 + r * z6 - z6) = q * (z0 + w * z2) + (r - 1) * (z0 + w * z6) := by
@@ -34,7 +34,7 @@ example : (1 : ℝ) < (1 : ℝ) * (-1) + (1 / 2) * 2 + (3 / 2) * 1 := by
   linarith
 
 /-- `z0 < 0 < min (z2, z6)` from (2) and `F = -z0 > 0`. -/
-theorem z_signs_pure {w z0 z2 z6 : ℝ} (hw : 0 < w) (hF : z0 < 0) (h2B : 0 < z0 + w * z2)
+private theorem z_signs_pure {w z0 z2 z6 : ℝ} (hw : 0 < w) (hF : z0 < 0) (h2B : 0 < z0 + w * z2)
     (h2C : 0 ≤ z0 + w * z6) : 0 < z2 ∧ 0 < z6 := by
   constructor
   · by_contra h; push Not at h; nlinarith [mul_nonneg hw.le (neg_nonneg.2 h)]
@@ -44,7 +44,7 @@ example : (0 : ℝ) < 2 ∧ (0 : ℝ) < 1 :=
   z_signs_pure (w := 1) (z0 := -1) (z2 := 2) (z6 := 1) one_pos (by norm_num) (by norm_num) (by norm_num)
 
 /-- depth at a frame vector: linearity in the oblique coordinates. -/
-theorem z_rep16 (F : S0xFac 9 s0x_S24 x) (N : ℝ³) (v : Fin 7) :
+private theorem z_rep16 (F : S0xFac 9 s0x_S24 x) (N : ℝ³) (v : Fin 7) :
     ⟪x v - x 1, N⟫ = oblX0 x v * ⟪x 0 - x 1, N⟫ + oblX2 x v * ⟪x 2 - x 1, N⟫ +
       oblX6 x v * ⟪x 6 - x 1, N⟫ := by
   have T := Minimality.T24.M4.type24OfFac F
@@ -56,7 +56,7 @@ theorem z_rep16 (F : S0xFac 9 s0x_S24 x) (N : ℝ³) (v : Fin 7) :
   rw [h, inner_add_left, inner_add_left, real_inner_smul_left, real_inner_smul_left,
     real_inner_smul_left]
 
-theorem omega3_mul16 (F : S0xFac 9 s0x_S24 x) :
+private theorem omega3_mul16 (F : S0xFac 9 s0x_S24 x) :
     omega3 x * oblX0 x 3 = oblX2 x 3 + oblX6 x 3 - 1 := by
   have T := Minimality.T24.M4.type24OfFac F
   have hp : 0 < oblX0 x 3 := T.X0_pos (v := 3) (by decide)

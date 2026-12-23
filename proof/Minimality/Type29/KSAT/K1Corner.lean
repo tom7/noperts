@@ -36,7 +36,7 @@ def CornerZ (x : Fin 7 → ℝ³) : Prop :=
 corner neighbours, `tg` the triangular facet `6 J M`, `te` a facet through `6, M, K` missing `J` (so its normal is
 parallel to `x J - x 6`), `tf` a facet through `6, J, K` missing `M`.  If every deep vertex `i < 3` off `te`
 is strictly short of `J` along `6 → J`, and some vertex `q` is beyond `M` along `6 → M`, the shape is Rupert. -/
-theorem csl29 (F : S0xFac 9 s0x_S29 x) (J M K : Fin 7) (tg te tf : Fin 9)
+private theorem csl29 (F : S0xFac 9 s0x_S29 x) (J M K : Fin 7) (tg te tf : Fin 9)
     (hJ6 : J ≠ 6) (hM6 : M ≠ 6) (hK6 : K ≠ 6)
     (hJM : ⟪x J - x 6, x M - x 6⟫ = 0) (hJK : ⟪x J - x 6, x K - x 6⟫ = 0)
     (hMK : ⟪x M - x 6, x K - x 6⟫ = 0)
@@ -56,7 +56,7 @@ theorem csl29 (F : S0xFac 9 s0x_S29 x) (J M K : Fin 7) (tg te tf : Fin 9)
 /-- **The Level Corner Slide Lemma at the trirectangular corner `6`.**  As `csl29`, and: the wall facet `te` is
 exactly `{Wv, M, K, 6}`; the deep vertex `P < 3` (off `te` and off `tf`) is level with `J` (`⟪N te, x P - x J⟫ = 0`);
 every other deep vertex `i < 3` off `te` is strictly short of `J`; the wall vertex `Wv` is beyond `M`. -/
-theorem lcsl29 (F : S0xFac 9 s0x_S29 x) (J M K P Wv : Fin 7) (tg te tf : Fin 9)
+private theorem lcsl29 (F : S0xFac 9 s0x_S29 x) (J M K P Wv : Fin 7) (tg te tf : Fin 9)
     (hJ6 : J ≠ 6) (hM6 : M ≠ 6) (hK6 : K ≠ 6)
     (hJM : ⟪x J - x 6, x M - x 6⟫ = 0) (hJK : ⟪x J - x 6, x K - x 6⟫ = 0)
     (hMK : ⟪x M - x 6, x K - x 6⟫ = 0)
@@ -78,28 +78,28 @@ theorem lcsl29 (F : S0xFac 9 s0x_S29 x) (J M K P Wv : Fin 7) (tg te tf : Fin 9)
 /-! ### Part 2: the clause bridges -/
 
 /-- An edge `a < b` of the 21: its index, ends and difference. -/
-theorem EI_ok : ∀ a b : Fin 7, a < b → EA (EI a.val b.val) = a.val ∧ EB (EI a.val b.val) = b.val ∧
+private theorem EI_ok : ∀ a b : Fin 7, a < b → EA (EI a.val b.val) = a.val ∧ EB (EI a.val b.val) = b.val ∧
     EI a.val b.val < 21 := by decide
 
-theorem dv_EI (F : S0xFac 9 s0x_S29 x) (a b : Fin 7) (h : a < b) :
+private theorem dv_EI (F : S0xFac 9 s0x_S29 x) (a b : Fin 7) (h : a < b) :
     (geoF F).dv (EI a.val b.val) = x a - x b := by
   obtain ⟨h1, h2, -⟩ := EI_ok a b h
   simp only [Geo.dv, h1, h2, geoF_x]
 
 /-- A false `T:e.f~-` literal (`(false, tq e f)`) says `⟪d_e, d_f⟫ < 0`. -/
-theorem tq_false {g : Geo} {e f : Nat} (he : e < 21) (hf : f < 21)
+private theorem tq_false {g : Geo} {e f : Nat} (he : e < 21) (hf : f < 21)
     (h : evalW (rhoW g) (false, W.base (V.tq e f)) ≠ true) : ⟪g.dv e, g.dv f⟫ < 0 := by
   simp only [evalW, rhoW_base, rho, vv_lt g he, vv_lt g hf] at h
   simpa using h
 
 /-- A false `T:e.f~+` literal (`(false, tp e f)`) says `0 < ⟪d_e, d_f⟫`. -/
-theorem tp_false {g : Geo} {e f : Nat} (he : e < 21) (hf : f < 21)
+private theorem tp_false {g : Geo} {e f : Nat} (he : e < 21) (hf : f < 21)
     (h : evalW (rhoW g) (false, W.base (V.tp e f)) ≠ true) : 0 < ⟪g.dv e, g.dv f⟫ := by
   simp only [evalW, rhoW_base, rho, vv_lt g he, vv_lt g hf] at h
   simpa using h
 
 /-- False `F:pq+` and `F:pq-` literals say that the facing atom `⟪N t, x p - x q⟫` is zero. -/
-theorem fv_false {g : Geo} {t p q : Nat}
+private theorem fv_false {g : Geo} {t p q : Nat}
     (h1 : evalW (rhoW g) (true, W.base (V.fv t p q)) ≠ true)
     (h2 : evalW (rhoW g) (true, W.base (V.ng (V.fv t p q))) ≠ true) :
     ⟪g.N t, g.x p - g.x q⟫ = 0 := by
@@ -112,7 +112,7 @@ theorem fv_false {g : Geo} {t p q : Nat}
   · exact h2 (by simp [h])
   · exact h1 (by simp [h])
 
-theorem cornerZ_pair (hZ : CornerZ x) (a b : Fin 7) (ha : 3 ≤ a.val ∧ a.val ≤ 5)
+private theorem cornerZ_pair (hZ : CornerZ x) (a b : Fin 7) (ha : 3 ≤ a.val ∧ a.val ≤ 5)
     (hb : 3 ≤ b.val ∧ b.val ≤ 5) (hab : a ≠ b) : ⟪x a - x 6, x b - x 6⟫ = 0 := by
   obtain ⟨z1, z2, z3⟩ := hZ
   fin_cases a <;> fin_cases b <;> simp at ha hb hab ⊢ <;>
@@ -145,11 +145,11 @@ def OrdOK (J M K : Fin 7) (tg te tf : Fin 9) : Prop :=
     (J ∈ s0x_S29 tf ∧ K ∈ s0x_S29 tf ∧ (6 : Fin 7) ∈ s0x_S29 tf ∧ M ∉ s0x_S29 tf) ∧
     (∀ i : Fin 7, 3 ≤ i.val → i ∉ s0x_S29 te → i = J)
 
-theorem cslOrds_ok : ∀ o ∈ cslOrds, OrdOK o.1 o.2.1 o.2.2.1 o.2.2.2.1 o.2.2.2.2.1 o.2.2.2.2.2 := by
+private theorem cslOrds_ok : ∀ o ∈ cslOrds, OrdOK o.1 o.2.1 o.2.2.1 o.2.2.2.1 o.2.2.2.2.1 o.2.2.2.2.2 := by
   unfold OrdOK; decide
 
 /-- **CSL clause bridge.**  On `Z`, a non-Rupert type 29 shape satisfies every CSL clause. -/
-theorem cslC_true (F : S0xFac 9 s0x_S29 x) (hZ : CornerZ x) (hNR : ¬ IsRupert (univ.image x))
+private theorem cslC_true (F : S0xFac 9 s0x_S29 x) (hZ : CornerZ x) (hNR : ¬ IsRupert (univ.image x))
     (J M K : Fin 7) (tg te tf : Fin 9) (ho : (J, M, K, tg, te, tf) ∈ cslOrds) (q : Fin 7) (hq : q.val < 3) :
     HoldsW (rhoW (geoF F)) (cslC J.val M.val q.val) := by
   have hok := cslOrds_ok _ ho
@@ -192,7 +192,7 @@ def LOrdOK (J M K P R Wv : Fin 7) (tg te tf : Fin 9) : Prop :=
     P ∉ s0x_S29 tf ∧ P.val < 3 ∧ R.val < 3 ∧ Wv.val < 3 ∧
     (∀ i : Fin 7, i.val < 3 → i ∉ s0x_S29 te → i ≠ P → i = R)
 
-theorem lcslOrds_ok : ∀ o ∈ lcslOrds, LOrdOK o.1 o.2.1 o.2.2.1 o.2.2.2.1 o.2.2.2.2.1 o.2.2.2.2.2.1
+private theorem lcslOrds_ok : ∀ o ∈ lcslOrds, LOrdOK o.1 o.2.1 o.2.2.1 o.2.2.2.1 o.2.2.2.2.1 o.2.2.2.2.2.1
     o.2.2.2.2.2.2.1 o.2.2.2.2.2.2.2.1 o.2.2.2.2.2.2.2.2 := by
   intro o ho
   simp only [lcslOrds, List.mem_cons, List.not_mem_nil, or_false] at ho
@@ -201,7 +201,7 @@ theorem lcslOrds_ok : ∀ o ∈ lcslOrds, LOrdOK o.1 o.2.1 o.2.2.1 o.2.2.2.1 o.2
     (dsimp only; refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide)
 
 /-- **LCSL clause bridge.**  On `Z`, a non-Rupert type 29 shape satisfies every LCSL clause. -/
-theorem lcslC_true (F : S0xFac 9 s0x_S29 x) (hZ : CornerZ x) (hNR : ¬ IsRupert (univ.image x))
+private theorem lcslC_true (F : S0xFac 9 s0x_S29 x) (hZ : CornerZ x) (hNR : ¬ IsRupert (univ.image x))
     (J M K P R Wv : Fin 7) (tg te tf : Fin 9) (ho : (J, M, K, P, R, Wv, tg, te, tf) ∈ lcslOrds) :
     HoldsW (rhoW (geoF F)) (lcslC P.val R.val J.val M.val Wv.val) := by
   have hok := lcslOrds_ok _ ho

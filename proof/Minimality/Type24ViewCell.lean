@@ -94,7 +94,7 @@ theorem allP_of_forall {α : Type} {P : α → Prop} : ∀ {l : List α}, (∀ a
   | _ :: _ :: _, h =>
     ⟨h _ List.mem_cons_self, allP_of_forall (fun c hc => h c (List.mem_cons_of_mem _ hc))⟩
 
-theorem facFacts_flatten (F : S0xFac 9 s0x_S24 x) (L : Fin 3 → Lev) (fr : Fin 3 → ℝ³)
+private theorem facFacts_flatten (F : S0xFac 9 s0x_S24 x) (L : Fin 3 → Lev) (fr : Fin 3 → ℝ³)
     {ch : List (List FacFact)} (h : ∀ a ∈ ch, FacFacts F L fr a) : FacFacts F L fr ch.flatten :=
   allP_of_forall fun p hp => by
     obtain ⟨l, hl, hpl⟩ := List.mem_flatten.1 hp

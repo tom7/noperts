@@ -78,7 +78,7 @@ private lemma tie_depth_id (N : NF29 x) (L : Lt N a b h c e k s t)
 
 /-- **HT478a (1) (`A181.txt` §1)**: at the order tie `s * κ = (1 - t) * K` with `m1 ≠ 0`,
     `exchange2`'s case B implies weak case A via `tie_depth_id`, so `PRows.caseA_neg` closes both. -/
-theorem ordTie_off_m1_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
+private theorem ordTie_off_m1_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
     (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (hJ : a * (k - 1) < h * c) (hL : h < a) (hM : b * k + h * e < a * e + b * c)
@@ -314,7 +314,7 @@ theorem m1_eq_zero_caseA_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB 
 
 /-- **HT478a (2b) (`A181.txt` §2)**: when `m1 = 0`, the weak order inequality `s * κ ≤ (1 - t) * K`
     is impossible (both the tie and the strict inequality are ruled out). -/
-theorem m1_eq_zero_ordLe_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
+private theorem m1_eq_zero_ordLe_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
     (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (hJ : a * (k - 1) < h * c) (hL : h < a) (hM : b * k + h * e < a * e + b * c)
@@ -379,7 +379,7 @@ theorem m1_eq_zero_ordLe_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB 
 
 /-- **HT478a (`A181.txt`)**: the order tie `s * κ = (1 - t) * K` is impossible on the main side,
     with NO exception for `m1 = 0` or `s = 1`. -/
-theorem ordTie_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
+private theorem ordTie_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
     (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (hJ : a * (k - 1) < h * c) (hL : h < a) (hM : b * k + h * e < a * e + b * c)

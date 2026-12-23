@@ -44,23 +44,23 @@ def resDet (A B C : Fin 3 → ℝ) : ℝ :=
 /-- The inner product of two coordinate vectors for the diagonal metric `diag (e, h, l)`. -/
 def resIp (e h l : ℝ) (A C : Fin 3 → ℝ) : ℝ := A 0 * C 0 * e + A 1 * C 1 * h + A 2 * C 2 * l
 
-theorem res_x (N : NF16 x) (hg : N.g = 1) (hd : N.d = 1) (hq : N.q = 1) (hr : N.r = 1) (i : Fin 7) :
+private theorem res_x (N : NF16 x) (hg : N.g = 1) (hd : N.d = 1) (hq : N.q = 1) (hr : N.r = 1) (i : Fin 7) :
     x i = nfP N.o N.E₁ N.E₂ N.E₃ (resY N.a N.b N.p i 0) (resY N.a N.b N.p i 1) (resY N.a N.b N.p i 2) := by
   fin_cases i <;> simp [resY, N.x0, N.x1, N.x2, N.x3, N.x4, N.x5, N.x6, hg, hd, hq, hr]
 
-theorem res_sub (N : NF16 x) (hg : N.g = 1) (hd : N.d = 1) (hq : N.q = 1) (hr : N.r = 1) (i j : Fin 7) :
+private theorem res_sub (N : NF16 x) (hg : N.g = 1) (hd : N.d = 1) (hq : N.q = 1) (hr : N.r = 1) (i j : Fin 7) :
     x i - x j = nfV N.E₁ N.E₂ N.E₃ ((resY N.a N.b N.p i - resY N.a N.b N.p j) 0)
       ((resY N.a N.b N.p i - resY N.a N.b N.p j) 1) ((resY N.a N.b N.p i - resY N.a N.b N.p j) 2) := by
   rw [res_x N hg hd hq hr i, res_x N hg hd hq hr j, nfP_sub]; simp only [Pi.sub_apply]
 
-theorem res_det (E₁ E₂ E₃ : ℝ³) (A B l : Fin 3 → ℝ) (ς : ℝ) :
+private theorem res_det (E₁ E₂ E₃ : ℝ³) (A B l : Fin 3 → ℝ) (ς : ℝ) :
     Minimality.Split.det3 (nfV E₁ E₂ E₃ (A 0) (A 1) (A 2)) (nfV E₁ E₂ E₃ (B 0) (B 1) (B 2))
       (ς • nfV E₁ E₂ E₃ (l 0) (l 1) (l 2)) = ς * (resDet A B l * det3 E₁ E₂ E₃) := by
   have hs : ∀ (a b c : ℝ³) (s : ℝ), det3 a b (s • c) = s * det3 a b c := fun a b c s => by
     simp only [det3, real_inner_smul_right]
   rw [H16T.SAT.split_det3, hs, det3_nfV]; rfl
 
-theorem res_inner (E₁ E₂ E₃ : ℝ³) (e12 : ⟪E₁, E₂⟫ = 0) (e13 : ⟪E₁, E₃⟫ = 0) (e23 : ⟪E₂, E₃⟫ = 0)
+private theorem res_inner (E₁ E₂ E₃ : ℝ³) (e12 : ⟪E₁, E₂⟫ = 0) (e13 : ⟪E₁, E₃⟫ = 0) (e23 : ⟪E₂, E₃⟫ = 0)
     (A l : Fin 3 → ℝ) (ς : ℝ) :
     ⟪nfV E₁ E₂ E₃ (A 0) (A 1) (A 2), ς • nfV E₁ E₂ E₃ (l 0) (l 1) (l 2)⟫ =
       ς * resIp ⟪E₁, E₁⟫ ⟪E₂, E₂⟫ ⟪E₃, E₃⟫ A l := by
@@ -345,7 +345,7 @@ edge `35`, corner `0`, rim `0 3 5 1 4`: the view next to the edge view `d35 = d1
 def lF3 (a p e h L : ℝ) : Fin 3 → ℝ :=
   ![(1 - p) * (1 - a) * h, 2 * (e + L + h), -2 * (1 - a) * h]
 
-theorem rimF3 (a b p e h L : ℝ) (ha : 0 < a) (hb : 0 < b) (hb1 : 0 < 1 - b) (he : 0 < e) (hh : 0 < h)
+private theorem rimF3 (a b p e h L : ℝ) (ha : 0 < a) (hb : 0 < b) (hb1 : 0 < 1 - b) (he : 0 < e) (hh : 0 < h)
     (hL : 0 < L) (ha1 : 0 < 1 - a) (hp : 0 < p) (hp1 : 0 < 1 - p) :
     RimOK a b p [(0, 3), (3, 5), (5, 1), (1, 4), (4, 0)] (lF3 a p e h L) := by
   have c031 : 0 < resDet (resY a b p 3 - resY a b p 0) (resY a b p 1 - resY a b p 0) (lF3 a p e h L) :=
@@ -479,7 +479,7 @@ theorem rimF3 (a b p e h L : ℝ) (ha : 0 < a) (hb : 0 < b) (hb1 : 0 < 1 - b) (h
   rcases hAB with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
     fin_cases m <;> first | exact absurd rfl h0 | exact absurd rfl h1 | assumption
 
-theorem rowsF3 (a b p e h L : ℝ) (ha : 0 < a) (he : 0 < e) (hh : 0 < h) (hL : 0 < L) (ha1 : 0 < 1 - a)
+private theorem rowsF3 (a b p e h L : ℝ) (ha : 0 < a) (he : 0 < e) (hh : 0 < h) (hL : 0 < L) (ha1 : 0 < 1 - a)
     (hp : 0 < p) (hp1 : 0 < 1 - p) :
     RowsOK a b p e h L
       [(0, 3, 3), (5, 1, 5), (5, 1, 1), (1, 4, 1), (1, 4, 4), (4, 0, 4)]
@@ -535,7 +535,7 @@ edge `61`, corner `2`, rim `3 6 1 4 2 0`: the view next to the edge view `d16 = 
 def lF4 (a b p e h L : ℝ) : Fin 3 → ℝ :=
   ![-(p + 1) * (b * (1 - b) * h), 2 * (e * (p + 1) * (a + p) + L + h), -(b * (1 - b) * h)]
 
-theorem rimF4 (a b p e h L : ℝ) (ha : 0 < a) (hb : 0 < b) (hb1 : 0 < 1 - b) (he : 0 < e) (hh : 0 < h)
+private theorem rimF4 (a b p e h L : ℝ) (ha : 0 < a) (hb : 0 < b) (hb1 : 0 < 1 - b) (he : 0 < e) (hh : 0 < h)
     (hL : 0 < L) (ha1 : 0 < a - 1) (hp : 0 < p) :
     RimOK a b p [(3, 6), (6, 1), (1, 4), (4, 2), (2, 0), (0, 3)] (lF4 a b p e h L) := by
   have c360 : 0 < resDet (resY a b p 6 - resY a b p 3) (resY a b p 0 - resY a b p 3) (lF4 a b p e h L) :=
@@ -726,7 +726,7 @@ theorem rimF4 (a b p e h L : ℝ) (ha : 0 < a) (hb : 0 < b) (hb1 : 0 < 1 - b) (h
     ⟨rfl, rfl⟩ <;>
     fin_cases m <;> first | exact absurd rfl h0 | exact absurd rfl h1 | assumption
 
-theorem rowsF4 (a b p e h L : ℝ) (ha : 0 < a) (hb : 0 < b) (hb1 : 0 < 1 - b) (he : 0 < e) (hh : 0 < h)
+private theorem rowsF4 (a b p e h L : ℝ) (ha : 0 < a) (hb : 0 < b) (hb1 : 0 < 1 - b) (he : 0 < e) (hh : 0 < h)
     (hL : 0 < L) (ha1 : 0 < a - 1) (hp : 0 < p) :
     RowsOK a b p e h L
       [(3, 6, 3), (3, 6, 6), (1, 4, 1), (1, 4, 4), (4, 2, 4), (2, 0, 0), (0, 3, 0), (0, 3, 3)]
@@ -801,7 +801,7 @@ edge `16`, corner `0`, rim `0 2 5 1 6` (`p = 1`, `L < h`). -/
 def lA (e h : ℝ) : Fin 3 → ℝ :=
   ![2 * h, 2 * e + h, 2 * e]
 
-theorem rimA (a b e h : ℝ) (ha : 0 < a) (hb : 0 < b) (hb1 : 0 < 1 - b) (hab : 0 < a + b - 1)
+private theorem rimA (a b e h : ℝ) (ha : 0 < a) (hb : 0 < b) (hb1 : 0 < 1 - b) (hab : 0 < a + b - 1)
     (he : 0 < e) (hh : 0 < h) (ha1 : 0 < 1 - a) :
     RimOK a b 1 [(0, 2), (2, 5), (5, 1), (1, 6), (6, 0)] (lA e h) := by
   have c021 : 0 < resDet (resY a b 1 2 - resY a b 1 0) (resY a b 1 1 - resY a b 1 0) (lA e h) :=
@@ -934,7 +934,7 @@ theorem rimA (a b e h : ℝ) (ha : 0 < a) (hb : 0 < b) (hb1 : 0 < 1 - b) (hab : 
   rcases hAB with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
     fin_cases m <;> first | exact absurd rfl h0 | exact absurd rfl h1 | assumption
 
-theorem rowsA (a b e h L : ℝ) (ha : 0 < a) (hb : 0 < b) (hab : 0 < a + b - 1) (he : 0 < e) (hh : 0 < h)
+private theorem rowsA (a b e h L : ℝ) (ha : 0 < a) (hb : 0 < b) (hab : 0 < a + b - 1) (he : 0 < e) (hh : 0 < h)
     (hL : 0 < L) (ha1 : 0 < 1 - a) (hhL : 0 < h - L) :
     RowsOK a b 1 e h L
       [(0, 2, 2), (2, 5, 2), (2, 5, 5), (5, 1, 5), (5, 1, 1), (6, 0, 6)]
@@ -985,7 +985,7 @@ edge `60`, corner `5`, rim `0 2 5 1 6` (`p = 1`, `h ≤ L`). -/
 def lD (b e h : ℝ) : Fin 3 → ℝ :=
   ![2 * (1 - b) * h, 4 * e, 4 * e + (1 - b) * h]
 
-theorem rimD (a b e h : ℝ) (ha : 0 < a) (hb : 0 < b) (hb1 : 0 < 1 - b) (hab : 0 < a + b - 1)
+private theorem rimD (a b e h : ℝ) (ha : 0 < a) (hb : 0 < b) (hb1 : 0 < 1 - b) (hab : 0 < a + b - 1)
     (he : 0 < e) (hh : 0 < h) (ha1 : 0 < 1 - a) :
     RimOK a b 1 [(0, 2), (2, 5), (5, 1), (1, 6), (6, 0)] (lD b e h) := by
   have c021 : 0 < resDet (resY a b 1 2 - resY a b 1 0) (resY a b 1 1 - resY a b 1 0) (lD b e h) :=
@@ -1179,13 +1179,13 @@ def labAD : ZMod 5 → Fin 7 := ![0, 2, 5, 1, 6]
 -- The split rows of each leaf (by `decide`).
 set_option synthInstance.maxHeartbeats 2000000 in
 set_option synthInstance.maxSize 4096 in
-theorem rlF3 : ∀ i j : ZMod 5, i ≠ 1 → (j = i ∨ j = i + 1) → j ≠ 0 →
+private theorem rlF3 : ∀ i j : ZMod 5, i ≠ 1 → (j = i ∨ j = i + 1) → j ≠ 0 →
     (labF3 i, labF3 (i + 1), labF3 j) ∈
       ([(0, 3, 3), (5, 1, 5), (5, 1, 1), (1, 4, 1), (1, 4, 4), (4, 0, 4)]
         : List (Fin 7 × Fin 7 × Fin 7)) := by decide
 set_option synthInstance.maxHeartbeats 2000000 in
 set_option synthInstance.maxSize 4096 in
-theorem rlA : ∀ i j : ZMod 5, i ≠ 3 → (j = i ∨ j = i + 1) → j ≠ 0 →
+private theorem rlA : ∀ i j : ZMod 5, i ≠ 3 → (j = i ∨ j = i + 1) → j ≠ 0 →
     (labAD i, labAD (i + 1), labAD j) ∈
       ([(0, 2, 2), (2, 5, 2), (2, 5, 5), (5, 1, 5), (5, 1, 1), (6, 0, 6)]
         : List (Fin 7 × Fin 7 × Fin 7)) := by decide
@@ -1203,7 +1203,7 @@ theorem rlF1 : ∀ i j : ZMod 5, i ≠ 1 → (j = i ∨ j = i + 1) → j ≠ 0 �
         : List (Fin 7 × Fin 7 × Fin 7)) := by decide
 set_option synthInstance.maxHeartbeats 2000000 in
 set_option synthInstance.maxSize 4096 in
-theorem rlF4 : ∀ i j : ZMod 6, i ≠ 1 → (j = i ∨ j = i + 1) → j ≠ 4 →
+private theorem rlF4 : ∀ i j : ZMod 6, i ≠ 1 → (j = i ∨ j = i + 1) → j ≠ 4 →
     (labF4 i, labF4 (i + 1), labF4 j) ∈
       ([(3, 6, 3), (3, 6, 6), (1, 4, 1), (1, 4, 4), (4, 2, 4), (2, 0, 0), (0, 3, 0), (0, 3, 3)]
         : List (Fin 7 × Fin 7 × Fin 7)) := by decide

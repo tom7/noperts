@@ -45,7 +45,7 @@ open Minimality.LexCell Minimality.GenRev Minimality.T24.ViewGen
 
 /-- **`012` up along `x 3 - x 4` forces `025` up** (`016` down): the fan identity of `j64_phi` (`Φ ≡ 0`) evaluated
 at `x 3` and `x 4`: `c2 g2 = c0 g0 - c1 g1` with `g_t = f_t(x 3) - f_t(x 4)`, `c0, c1, c2 < 0`. -/
-theorem j64_phiS (F : S0xFac 9 s0x_S24 x) (h0 : 0 ≤ F.f 0 (x 3) - F.f 0 (x 4))
+private theorem j64_phiS (F : S0xFac 9 s0x_S24 x) (h0 : 0 ≤ F.f 0 (x 3) - F.f 0 (x 4))
     (h1 : F.f 1 (x 3) - F.f 1 (x 4) < 0) : 0 < F.f 2 (x 3) - F.f 2 (x 4) := by
   have T := M4.type24OfFac F
   have hc5 : 0 < oblX6 x 5 := T.X6_pos (v := 5) (by decide)
@@ -100,7 +100,7 @@ theorem j64_phiS (F : S0xFac 9 s0x_S24 x) (h0 : 0 ≤ F.f 0 (x 3) - F.f 0 (x 4))
   linarith
 
 /-- A triple is not lex-positive together with its negative. -/
-theorem lexPos3_not_both {a b c : ℝ} (h : LexPos3 a b c) (h' : LexPos3 (-a) (-b) (-c)) : False := by
+private theorem lexPos3_not_both {a b c : ℝ} (h : LexPos3 a b c) (h' : LexPos3 (-a) (-b) (-c)) : False := by
   rcases h with h | ⟨ha, h | ⟨hb, h⟩⟩ <;> rcases h' with h' | ⟨ha', h' | ⟨hb', h'⟩⟩ <;> linarith
 
 /-! ### The obtuse letter: view 3 `(N3, x 0 - x 4, x 3 - x 4)` -/
@@ -127,7 +127,7 @@ theorem j64_t_lt_one (F : S0xFac 9 s0x_S24 x) (hob : ⟪x 0 - x 4, x 3 - x 4⟫ 
   nlinarith [mul_nonneg (sub_nonneg.mpr hc) hn.le, mul_nonneg ht0.le (neg_nonneg.mpr h435)]
 
 /-- `235` along `x 0 - x 4`: `(s + t - 1) ⟪N6, x 0 - x 4⟫ = (1 - t) f6(x 4)`, negative for `t < 1`. -/
-theorem j64_n6_04 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hst : 1 < s + t) (ht1 : t < 1)
+private theorem j64_n6_04 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hst : 1 < s + t) (ht1 : t < 1)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) : ⟪F.N 6, x 0 - x 4⟫ < 0 := by
   have h3 := congrArg (fun v => ⟪F.N 6, v⟫) hdec
   simp only [inner_add_right, real_inner_smul_right] at h3

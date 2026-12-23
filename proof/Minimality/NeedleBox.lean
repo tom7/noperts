@@ -22,7 +22,7 @@ open Finset
 
 /-! ## Helpers -/
 
-theorem hullComb_nonempty {V : Finset ℝ³} {P : ℝ³} (hP : HullComb V P) : V.Nonempty := by
+private theorem hullComb_nonempty {V : Finset ℝ³} {P : ℝ³} (hP : HullComb V P) : V.Nonempty := by
   obtain ⟨ν, -, hs, -⟩ := hP
   by_contra h
   rw [Finset.not_nonempty_iff_eq_empty] at h
@@ -32,7 +32,7 @@ theorem hullComb_nonempty {V : Finset ℝ³} {P : ℝ³} (hP : HullComb V P) : V
 
 /-- The vertical slices of the triangle `(0,yu), (0,yl), (1,yF)` at abscissae `σ, σ' ∈ [0,σ₂]`
 overlap in length at least `h - σ₂ E`, `h = yu - yl`, when all three heights lie in `[m, m+E]`. -/
-theorem needle_slice_gap (yu yl yF m E σ σ' σ₂ : ℝ) (hσ : 0 ≤ σ) (hσ2 : σ ≤ σ₂)
+private theorem needle_slice_gap (yu yl yF m E σ σ' σ₂ : ℝ) (hσ : 0 ≤ σ) (hσ2 : σ ≤ σ₂)
     (hσ' : 0 ≤ σ') (hσ'2 : σ' ≤ σ₂)
     (hu : m ≤ yu ∧ yu ≤ m + E) (hl : m ≤ yl ∧ yl ≤ m + E) (hF : m ≤ yF ∧ yF ≤ m + E)
     (hh : yl ≤ yu) :
@@ -55,7 +55,7 @@ theorem needle_slice_gap (yu yl yF m E σ σ' σ₂ : ℝ) (hσ : 0 ≤ σ) (hσ
 
 /-- The rectangle choice: a margin `δ > 0` and a bottom `c₁` such that the four corners
 `(δ + s(μ+δ), c₁ + τ(w+δ))` lie strictly inside the triangle `(0,yu), (0,yl), (ρ,yF)`. -/
-theorem needle_rect (yu yl yF m E μ w ρ : ℝ) (hρ : 0 < ρ) (hμ : 0 ≤ μ) (hw : 0 ≤ w)
+private theorem needle_rect (yu yl yF m E μ w ρ : ℝ) (hρ : 0 < ρ) (hμ : 0 ≤ μ) (hw : 0 ≤ w)
     (hu : m ≤ yu ∧ yu ≤ m + E) (hl : m ≤ yl ∧ yl ≤ m + E) (hF : m ≤ yF ∧ yF ≤ m + E)
     (hgap : w * ρ + μ * E < (yu - yl) * ρ) :
     ∃ δ c₁ : ℝ, 0 < δ ∧ ∀ s τ : ℝ, (s = 0 ∨ s = 1) → (τ = 0 ∨ τ = 1) →

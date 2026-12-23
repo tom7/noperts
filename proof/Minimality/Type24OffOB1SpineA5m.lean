@@ -62,11 +62,11 @@ def rfDp : List (List RimAtom) :=
    [(2, 6, 0, .zero)], [(2, 6, 1, .zero)], [(4, 0, 0, .neg)], [(6, 0, 0, .neg)], [(6, 1, 0, .neg)]]
 def rfDp4 : List (List RimAtom) := rfDp ++ [[(6, 4, 0, .neg)]]
 
-theorem ffDp_facts {F : S0xFac 9 s0x_S24 x} {MD : ℝ³} (L : LettersDp F MD) :
+private theorem ffDp_facts {F : S0xFac 9 s0x_S24 x} {MD : ℝ³} (L : LettersDp F MD) :
     FacFacts F levDp ![MD, 0, 0] ffDp :=
   ⟨L.h012, L.h025, L.h0345, L.h236, L.h346⟩
 
-theorem rfDp_facts {F : S0xFac 9 s0x_S24 x} {MD : ℝ³} (L : LettersDp F MD) :
+private theorem rfDp_facts {F : S0xFac 9 s0x_S24 x} {MD : ℝ³} (L : LettersDp F MD) :
     RimFacts F levDp ![MD, 0, 0] rfDp := by
   have h52 : ⟪x 5, MD⟫ < ⟪x 2, MD⟫ ∨ ⟪x 5, MD⟫ = ⟪x 2, MD⟫ := L.d52.lt_or_eq
   have h56 : ⟪x 5, MD⟫ < ⟪x 6, MD⟫ ∨ ⟪x 5, MD⟫ = ⟪x 6, MD⟫ := by
@@ -75,7 +75,7 @@ theorem rfDp_facts {F : S0xFac 9 s0x_S24 x} {MD : ℝ³} (L : LettersDp F MD) :
   show ⟪x 2, -F.N 3⟫ = ⟪x 6, -F.N 3⟫
   rw [inner_neg_right, inner_neg_right, L.d26N]
 
-theorem rfDp4_facts {F : S0xFac 9 s0x_S24 x} {MD : ℝ³} (L : LettersDp F MD)
+private theorem rfDp4_facts {F : S0xFac 9 s0x_S24 x} {MD : ℝ³} (L : LettersDp F MD)
     (h : FacLex F levDp ![MD, 0, 0] 4 true) : RimFacts F levDp ![MD, 0, 0] rfDp4 := by
   have := rfDp_facts L
   exact ⟨this.1, this.2.1, this.2.2.1, this.2.2.2.1, this.2.2.2.2.1, this.2.2.2.2.2.1,
@@ -91,12 +91,12 @@ def rimQ4 : ZMod 4 → Fin 7 := ![0, 6, 2, 5]          -- 0625
 def rimQ5 : ZMod 6 → Fin 7 := ![0, 1, 6, 2, 3, 5]    -- 016235
 def rimQ6 : ZMod 5 → Fin 7 := ![0, 1, 6, 2, 5]       -- 01625
 
-theorem okQ1 : viewOK levDp rimQ1 {0, 1, 2, 4, 5, 6} {3, 7, 8} ffDp rfDp4 [(5, true), (1, true), (4, true), (6, true)] [] = true := by decide
-theorem okQ2 : viewOK levDp rimQ2 {0, 1, 2, 4, 5} {3, 6, 7, 8} ffDp rfDp4 [(5, true), (1, true), (4, true), (6, false)] [] = true := by decide
-theorem okQ3 : viewOK levDp rimQ3 {0, 1, 2, 5, 6} {3, 4, 7, 8} ffDp rfDp [(5, true), (1, true), (4, false), (6, true)] [] = true := by decide
-theorem okQ4 : viewOK levDp rimQ4 {0, 1, 2, 5} {3, 4, 6, 7, 8} ffDp rfDp [(5, true), (1, true), (4, false), (6, false)] [] = true := by decide
-theorem okQ5 : viewOK levDp rimQ5 {0, 2, 5, 6} {1, 3, 4, 7, 8} ffDp rfDp [(5, true), (1, false), (4, false), (6, true)] [] = true := by decide
-theorem okQ6 : viewOK levDp rimQ6 {0, 2, 5} {1, 3, 4, 6, 7, 8} ffDp rfDp [(5, true), (1, false), (4, false), (6, false)] [] = true := by decide
+private theorem okQ1 : viewOK levDp rimQ1 {0, 1, 2, 4, 5, 6} {3, 7, 8} ffDp rfDp4 [(5, true), (1, true), (4, true), (6, true)] [] = true := by decide
+private theorem okQ2 : viewOK levDp rimQ2 {0, 1, 2, 4, 5} {3, 6, 7, 8} ffDp rfDp4 [(5, true), (1, true), (4, true), (6, false)] [] = true := by decide
+private theorem okQ3 : viewOK levDp rimQ3 {0, 1, 2, 5, 6} {3, 4, 7, 8} ffDp rfDp [(5, true), (1, true), (4, false), (6, true)] [] = true := by decide
+private theorem okQ4 : viewOK levDp rimQ4 {0, 1, 2, 5} {3, 4, 6, 7, 8} ffDp rfDp [(5, true), (1, true), (4, false), (6, false)] [] = true := by decide
+private theorem okQ5 : viewOK levDp rimQ5 {0, 2, 5, 6} {1, 3, 4, 7, 8} ffDp rfDp [(5, true), (1, false), (4, false), (6, true)] [] = true := by decide
+private theorem okQ6 : viewOK levDp rimQ6 {0, 2, 5} {1, 3, 4, 6, 7, 8} ffDp rfDp [(5, true), (1, false), (4, false), (6, false)] [] = true := by decide
 
 
 /-- **D' cell**: view `(MD, -N3, -w)`; six leaves by the lex signs of 016, 046, 235. -/
@@ -154,11 +154,11 @@ def rfD : List (List RimAtom) :=
    [(6, 0, 0, .neg)], [(6, 1, 0, .neg)], [(2, 6, 0, .zero)], [(4, 6, 0, .zero)], [(2, 4, 0, .zero)],
    [(4, 6, 1, .neg)], [(2, 4, 1, .neg)]]
 
-theorem ffD_facts {F : S0xFac 9 s0x_S24 x} {MD : ℝ³} (L : LettersD F MD) :
+private theorem ffD_facts {F : S0xFac 9 s0x_S24 x} {MD : ℝ³} (L : LettersD F MD) :
     FacFacts F levD ![MD, 0, 0] ffD :=
   ⟨L.h012, L.h016, L.h025, L.h0345, L.h0345', L.h236, L.h346⟩
 
-theorem rfD_facts {F : S0xFac 9 s0x_S24 x} {MD : ℝ³} (L : LettersD F MD) :
+private theorem rfD_facts {F : S0xFac 9 s0x_S24 x} {MD : ℝ³} (L : LettersD F MD) :
     RimFacts F levD ![MD, 0, 0] rfD :=
   ⟨L.d35, L.d52, L.d34, L.d54, L.d40, L.d60, L.d61, L.e26, L.e46, L.e26.trans L.e46.symm, L.l46, L.l24⟩
 
@@ -167,10 +167,10 @@ def rimDD2 : ZMod 5 → Fin 7 := ![2, 5, 3, 4, 6]     -- 25346
 def rimDD3 : ZMod 5 → Fin 7 := ![1, 2, 3, 4, 6]     -- 12346
 def rimDD4 : ZMod 6 → Fin 7 := ![1, 2, 5, 3, 4, 6]  -- 125346
 
-theorem okR1 : viewOK levD rimDD1 {0, 1, 2, 3, 4, 5, 6} {7, 8} ffD rfD [(4, true), (5, true), (6, true)] [] = true := by decide
-theorem okR2 : viewOK levD rimDD2 {0, 1, 2, 3, 4, 5} {6, 7, 8} ffD rfD [(4, true), (5, true), (6, false)] [] = true := by decide
-theorem okR3 : viewOK levD rimDD3 {0, 1, 2, 3, 4, 6} {5, 7, 8} ffD rfD [(4, true), (5, false), (6, true)] [] = true := by decide
-theorem okR4 : viewOK levD rimDD4 {0, 1, 2, 3, 4} {5, 6, 7, 8} ffD rfD [(4, true), (5, false), (6, false)] [] = true := by decide
+private theorem okR1 : viewOK levD rimDD1 {0, 1, 2, 3, 4, 5, 6} {7, 8} ffD rfD [(4, true), (5, true), (6, true)] [] = true := by decide
+private theorem okR2 : viewOK levD rimDD2 {0, 1, 2, 3, 4, 5} {6, 7, 8} ffD rfD [(4, true), (5, true), (6, false)] [] = true := by decide
+private theorem okR3 : viewOK levD rimDD3 {0, 1, 2, 3, 4, 6} {5, 7, 8} ffD rfD [(4, true), (5, false), (6, true)] [] = true := by decide
+private theorem okR4 : viewOK levD rimDD4 {0, 1, 2, 3, 4} {5, 6, 7, 8} ffD rfD [(4, true), (5, false), (6, false)] [] = true := by decide
 
 /-- **D cell**: view `(MD, -w, N3)`; four leaves by the lex signs of 126, 235. -/
 theorem spa5r_D_of_letters {F : S0xFac 9 s0x_S24 x} {MD : ℝ³} (L : LettersD F MD) : Gen.LexAny F := by

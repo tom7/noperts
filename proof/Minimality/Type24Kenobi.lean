@@ -52,14 +52,14 @@ theorem kfacet_perp {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {f : Fin 9} {
     (hp : p ∈ s0x_S24 f) (hq : q ∈ s0x_S24 f) : ⟪F.N f, x p - x q⟫ = 0 := by
   rw [F.inner_sub, F.zero f p hp, F.zero f q hq]; simp
 
-theorem kfacet_le {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {f : Fin 9} {a : Fin 7}
+private theorem kfacet_le {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {f : Fin 9} {a : Fin 7}
     (ha : a ∈ s0x_S24 f) (q : Fin 7) : ⟪F.N f, x q⟫ ≤ ⟪F.N f, x a⟫ := by
   have := F.le f q
   have h2 := F.inner_sub f q a
   rw [F.zero f a ha] at h2
   rw [inner_sub_right] at h2; linarith
 
-theorem kkfacet_level {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {f : Fin 9} {a : Fin 7}
+private theorem kkfacet_level {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {f : Fin 9} {a : Fin 7}
     (ha : a ∈ s0x_S24 f) (q : Fin 7) (h : ⟪F.N f, x q⟫ = ⟪F.N f, x a⟫) : q ∈ s0x_S24 f := by
   by_contra hq
   have h2 := F.inner_sub f q a
@@ -80,7 +80,7 @@ def LCRows {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (f : Fin 9) (a b c : F
 
 /-- **Kenobi level-chord letter** (generic): triangle-or-larger facet `f ∋ a, b, c`, chord `a-b`, view the
 foot of `c` on `ab`. -/
-theorem isRupert_of_LCRows {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {f : Fin 9} {a b c : Fin 7}
+private theorem isRupert_of_LCRows {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {f : Fin 9} {a b c : Fin 7}
     (ha : a ∈ s0x_S24 f) (hb : b ∈ s0x_S24 f) (hc : c ∈ s0x_S24 f)
     (h : LCRows F f a b c) : IsRupert (univ.image x) := by
   obtain ⟨N, hNZ, r, σ, s, hN, hσ, hr0, hr1, hdir, hF, hR, hU⟩ := h

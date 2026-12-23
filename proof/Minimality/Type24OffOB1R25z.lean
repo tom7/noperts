@@ -215,7 +215,7 @@ theorem r25z_cross_cross_eq (a b n : ℝ³) : cross (cross a b) n = ⟪a, n⟫ �
       cross_apply_two, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul, PiLp.inner_apply,
       Fin.sum_univ_three, RCLike.inner_apply, conj_trivial] <;> ring
 
-theorem r25z_inner_cross_cross (A B C : ℝ³) :
+private theorem r25z_inner_cross_cross (A B C : ℝ³) :
     ⟪cross A B, cross A C⟫ = ⟪A, A⟫ * ⟪B, C⟫ - ⟪A, B⟫ * ⟪A, C⟫ := by
   simp only [cross, PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial]
   simp; ring
@@ -269,7 +269,7 @@ theorem r25z_ev_lt {a b u0 w : ℝ³} (h : ⟪a, u0⟫ < ⟪b, u0⟫) :
   filter_upwards [(hc.eventually (lt_mem_nhds h0)).filter_mono nhdsWithin_le_nhds] with t ht
   exact sub_pos.mp ht
 
-theorem r25z_ev_ne {a b u0 w : ℝ³} (h : ⟪a, u0⟫ ≠ ⟪b, u0⟫) :
+private theorem r25z_ev_ne {a b u0 w : ℝ³} (h : ⟪a, u0⟫ ≠ ⟪b, u0⟫) :
     ∀ᶠ t in 𝓝[>] (0 : ℝ), ⟪a, u0 + t • w⟫ ≠ ⟪b, u0 + t • w⟫ := by
   rcases lt_or_gt_of_ne h with h | h
   · exact (r25z_ev_lt h).mono fun _ h => h.ne
@@ -277,22 +277,22 @@ theorem r25z_ev_ne {a b u0 w : ℝ³} (h : ⟪a, u0⟫ ≠ ⟪b, u0⟫) :
 
 /-! ## Membership letters along `d = x 4 - x 5` -/
 
-theorem r25z_d_pos (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (h4 : 4 ∈ s0x_S24 t) (h5 : 5 ∉ s0x_S24 t) :
+private theorem r25z_d_pos (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (h4 : 4 ∈ s0x_S24 t) (h5 : 5 ∉ s0x_S24 t) :
     0 < ⟪F.N t, x 4 - x 5⟫ := by
   rw [F.inner_sub, F.zero t 4 h4]; linarith [F.neg t 5 h5]
 
-theorem r25z_d_neg (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (h4 : 4 ∉ s0x_S24 t) (h5 : 5 ∈ s0x_S24 t) :
+private theorem r25z_d_neg (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (h4 : 4 ∉ s0x_S24 t) (h5 : 5 ∈ s0x_S24 t) :
     ⟪F.N t, x 4 - x 5⟫ < 0 := by
   rw [F.inner_sub, F.zero t 5 h5]; linarith [F.neg t 4 h4]
 
-theorem r25z_N3_d (F : S0xFac 9 s0x_S24 x) : ⟪F.N 3, x 4 - x 5⟫ = 0 := by
+private theorem r25z_N3_d (F : S0xFac 9 s0x_S24 x) : ⟪F.N 3, x 4 - x 5⟫ = 0 := by
   rw [F.inner_sub, F.zero 3 4 (by decide), F.zero 3 5 (by decide), sub_self]
 
 theorem r25z_N3_e (F : S0xFac 9 s0x_S24 x) : ⟪F.N 3, x 3 - x 0⟫ = 0 := by
   rw [F.inner_sub, F.zero 3 3 (by decide), F.zero 3 0 (by decide), sub_self]
 
 /-- `4` and `5` lie over the chord `03` at the view `d` (`046 346` up, `025 235` down). -/
-theorem r25z_mid (F : S0xFac 9 s0x_S24 x) (q : Fin 7) (hq : q ∈ s0x_S24 3) (hq0 : q ≠ 0) (hq3 : q ≠ 3) :
+private theorem r25z_mid (F : S0xFac 9 s0x_S24 x) (q : Fin 7) (hq : q ∈ s0x_S24 3) (hq0 : q ≠ 0) (hq3 : q ≠ 3) :
     ∃ s δ : ℝ, 0 < s ∧ s < 1 ∧ δ ≠ 0 ∧ x q = x 0 + s • (x 3 - x 0) + δ • (x 4 - x 5) := by
   have hq' : q = 4 ∨ q = 5 := by revert q; decide
   rcases hq' with rfl | rfl
@@ -304,7 +304,7 @@ theorem r25z_mid (F : S0xFac 9 s0x_S24 x) (q : Fin 7) (hq : q ∈ s0x_S24 3) (hq
       (mul_pos_of_neg_of_neg (r25z_d_neg F 2 (by decide) (by decide)) (r25z_d_neg F 6 (by decide) (by decide)))
 
 /-- The far-vertex transversality: `⟪N3, cross (x 3 - x 0) (x w - x 0)⟫ ≠ 0` when `w` is off the depth of `0`. -/
-theorem r25z_hoff (F : S0xFac 9 s0x_S24 x) (h03 : ⟪x 0, x 4 - x 5⟫ = ⟪x 3, x 4 - x 5⟫) (w : Fin 7)
+private theorem r25z_hoff (F : S0xFac 9 s0x_S24 x) (h03 : ⟪x 0, x 4 - x 5⟫ = ⟪x 3, x 4 - x 5⟫) (w : Fin 7)
     (hw : ⟪x w, x 4 - x 5⟫ ≠ ⟪x 0, x 4 - x 5⟫) : ⟪F.N 3, cross (x 3 - x 0) (x w - x 0)⟫ ≠ 0 := by
   refine r25z_det_ne (ViewGen.N_ne_zero F 3) (ViewGen.sub_ne_zero_of_ne F (by decide))
     (ViewGen.sub_ne_zero_of_ne F (by decide)) (r25z_N3_e F) (r25z_N3_d F) ?_ ?_
@@ -331,7 +331,7 @@ theorem r25z_cert6 : Minimality.T24.Mer.RimCert 3 r25zRim6 0 r25zTn6 r25zTp6 r25
 
 /-- **Rim `0 3 2 1`** (`126`, `236` up along `d`): the chord-`03` slide with `σ = -1` (`0` above `3` along the
 slide) gives `FaceChordView F 3`. -/
-theorem r25z_fcv_X2 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
+private theorem r25z_fcv_X2 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
     (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0) (h25 : ⟪x 2, x 0 - x 3⟫ = ⟪x 5, x 0 - x 3⟫)
     (h26 : ⟪x 2, x 0 - x 3⟫ = ⟪x 6, x 0 - x 3⟫) (hv2 : ⟪x 5, x 5 - x 0⟫ ≤ ⟪x 2, x 5 - x 0⟫)
     (hN0 : ⟪F.N 0, x 4 - x 5⟫ < 0) (hN1 : 0 < ⟪F.N 1, x 4 - x 5⟫)
@@ -406,7 +406,7 @@ theorem r25z_fcv_X2 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 
       · rw [r3]; exact r25z_hoff F e03 1 h10
 
 /-- **Rim `0 3 6 1`** (`126`, `236` down along `d`): the chord-`03` slide with `σ = 1` gives `FaceChordView F 3`. -/
-theorem r25z_fcv_X6 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
+private theorem r25z_fcv_X6 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
     (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0) (h25 : ⟪x 2, x 0 - x 3⟫ = ⟪x 5, x 0 - x 3⟫)
     (h26 : ⟪x 2, x 0 - x 3⟫ = ⟪x 6, x 0 - x 3⟫)
     (hN0 : ⟪F.N 0, x 4 - x 5⟫ < 0) (hN1 : 0 < ⟪F.N 1, x 4 - x 5⟫)
@@ -528,7 +528,7 @@ theorem r25z_cert36 : Minimality.T24.Mer.RimCert 3 r25zRim36 0 r25zTn36 r25zTp36
 
 /-- **Rim `0 3 2`** (`126`, `236` up, `012` up along `d`; `1` is hidden): the chord-`03` slide gives
 `FaceChordView F 3`. -/
-theorem r25z_fcv_K32 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
+private theorem r25z_fcv_K32 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
     (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0) (h25 : ⟪x 2, x 0 - x 3⟫ = ⟪x 5, x 0 - x 3⟫)
     (h26 : ⟪x 2, x 0 - x 3⟫ = ⟪x 6, x 0 - x 3⟫) (hv2 : ⟪x 5, x 5 - x 0⟫ ≤ ⟪x 2, x 5 - x 0⟫)
     (hN0 : 0 < ⟪F.N 0, x 4 - x 5⟫) (hN7 : 0 < ⟪F.N 7, x 4 - x 5⟫) : FaceChordView F 3 := by
@@ -581,7 +581,7 @@ theorem r25z_fcv_K32 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ =
 
 /-- **Rim `0 3 6`** (`016` down, `046` up along `d`, `236` down; `1` is hidden): the chord-`03` slide gives
 `FaceChordView F 3`. -/
-theorem r25z_fcv_K36 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
+private theorem r25z_fcv_K36 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
     (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0) (h25 : ⟪x 2, x 0 - x 3⟫ = ⟪x 5, x 0 - x 3⟫)
     (h26 : ⟪x 2, x 0 - x 3⟫ = ⟪x 6, x 0 - x 3⟫)
     (hN1 : ⟪F.N 1, x 4 - x 5⟫ < 0) (hN7 : ⟪F.N 7, x 4 - x 5⟫ < 0) : FaceChordView F 3 := by
@@ -637,7 +637,7 @@ theorem r25z_fcv_K36 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ =
 /-! ## The rim letter: `126` and `236` along `d` from the height letter of `2`, `6` over `0345` -/
 
 /-- Gram decomposition along `u`, `v`, `cross u v`. -/
-theorem r25z_gram (u v y : ℝ³) :
+private theorem r25z_gram (u v y : ℝ³) :
     (⟪u, u⟫ * ⟪v, v⟫ - ⟪u, v⟫ ^ 2) • y = (⟪y, u⟫ * ⟪v, v⟫ - ⟪y, v⟫ * ⟪u, v⟫) • u +
       (⟪y, v⟫ * ⟪u, u⟫ - ⟪y, u⟫ * ⟪u, v⟫) • v + ⟪y, cross u v⟫ • cross u v := by
   ext i; fin_cases i <;>
@@ -646,7 +646,7 @@ theorem r25z_gram (u v y : ℝ³) :
       Fin.sum_univ_three, RCLike.inner_apply, conj_trivial] <;> ring
 
 /-- The sign bookkeeping of `r25z_rimLetter` (pure algebra). -/
-theorem r25z_alg {U Q LL A A' D K H P c Y f g n : ℝ} (hU : 0 < U) (hQ : 0 < Q) (hLL : 0 < LL) (hA : 0 < A)
+private theorem r25z_alg {U Q LL A A' D K H P c Y f g n : ℝ} (hU : 0 < U) (hQ : 0 < Q) (hLL : 0 < LL) (hA : 0 < A)
     (hA' : A' = A) (hf : f < 0) (hg : g = 0) (i4 : U * Q * f = A * U * D + H * P)
     (i6 : U * Q * g = A' * U * D + K * P) (hn : 0 < n) (hn' : n * LL = c * (H - K))
     (nY : Y * LL = c * K) (hY : Y ≠ 0) : 0 < Y * D := by
@@ -668,7 +668,7 @@ theorem r25z_alg {U Q LL A A' D K H P c Y f g n : ℝ} (hU : 0 < U) (hQ : 0 < Q)
 `d = x 4 - x 5` with the sign of `⟪N3, x 6 - x 2⟫` (`6` below `2` over `0345` iff `t` faces `+d`).  All of `2, 4, 5, 6`
 lie in the plane through the diagonal crossing perpendicular to `u0`; in its frame `(d, cross u0 d)` the facet trace
 through `2 6` has `4` on its inner side. -/
-theorem r25z_rimLetter (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
+private theorem r25z_rimLetter (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
     (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0) (h25 : ⟪x 2, x 0 - x 3⟫ = ⟪x 5, x 0 - x 3⟫)
     (h26 : ⟪x 2, x 0 - x 3⟫ = ⟪x 6, x 0 - x 3⟫) (hv2 : ⟪x 5, x 5 - x 0⟫ ≤ ⟪x 2, x 5 - x 0⟫)
     (t : Fin 9) (h2t : 2 ∈ s0x_S24 t) (h6t : 6 ∈ s0x_S24 t) (h4t : 4 ∉ s0x_S24 t)
@@ -743,7 +743,7 @@ theorem r25z_par {u d N : ℝ³} (hNu : ⟪N, u⟫ = 0) (hNd : ⟪N, d⟫ = 0) :
   exact (sub_eq_zero.mp this.symm)
 
 /-- The sign bookkeeping of `r25z_lt4` (pure algebra). -/
-theorem r25z_alg2 {U Q s a1 b1 a2 b2 z0 z3 m z p1 p2 : ℝ} (hU : 0 < U) (hQ : 0 < Q) (hs : 0 < s) (hs1 : s < 1)
+private theorem r25z_alg2 {U Q s a1 b1 a2 b2 z0 z3 m z p1 p2 : ℝ} (hU : 0 < U) (hQ : 0 < Q) (hs : 0 < s) (hs1 : s < 1)
     (hb1 : 0 < b1) (hb2 : 0 < b2) (hz0 : z0 < 0) (hz3 : z3 < 0)
     (E1 : U * Q * 0 = a1 * Q * (s * U) + b1 * U * z0)
     (E2 : U * Q * 0 = a2 * Q * (-((1 - s) * U)) + b2 * U * z3)
@@ -771,7 +771,7 @@ theorem r25z_alg2 {U Q s a1 b1 a2 b2 z0 z3 m z p1 p2 : ℝ} (hU : 0 < U) (hQ : 0
 
 /-- **Every vertex off `046` and `346` is below `4` along `d`** [derived] (on `R25z`: `d` is a positive combination
 of the normals of `046` and `346`, which lie in the plane of `0345` by the `64` tie). -/
-theorem r25z_lt4 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
+private theorem r25z_lt4 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
     (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0) (h25 : ⟪x 2, x 0 - x 3⟫ = ⟪x 5, x 0 - x 3⟫)
     (h26 : ⟪x 2, x 0 - x 3⟫ = ⟪x 6, x 0 - x 3⟫) (q : Fin 7) (hq4 : q ∉ s0x_S24 4) (hq8 : q ∉ s0x_S24 8) :
     ⟪x q, x 4 - x 5⟫ < ⟪x 4, x 4 - x 5⟫ := by
@@ -871,7 +871,7 @@ theorem r25z_faceChordView (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 
     exact r25z_fcv_K36 F h4 h5 h25 h26 hN1 (by nlinarith)
 
 /-- [PROVED] **Off a face chord, `R25zLet` fails on `R25z`** (the cut for a later narrowing of the `R25z` disjunct). -/
-theorem r25z_not_let (F : S0xFac 9 s0x_S24 x) (hA : ¬ Gen.AnyFaceChord F) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
+private theorem r25z_not_let (F : S0xFac 9 s0x_S24 x) (hA : ¬ Gen.AnyFaceChord F) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
     (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0) (h25 : ⟪x 2, x 0 - x 3⟫ = ⟪x 5, x 0 - x 3⟫)
     (h26 : ⟪x 2, x 0 - x 3⟫ = ⟪x 6, x 0 - x 3⟫) (hv2 : ⟪x 5, x 5 - x 0⟫ ≤ ⟪x 2, x 5 - x 0⟫) :
     ¬ R25zLet F :=

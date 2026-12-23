@@ -38,7 +38,7 @@ theorem frameE_det_ne_of_fac {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     ring
   rw [hdet]; exact T.det_ne
 
-theorem inv_mulVec_cancel' {E : Matrix (Fin 3) (Fin 3) ℝ} (hE : E.det ≠ 0) (v : Fin 3 → ℝ) :
+private theorem inv_mulVec_cancel' {E : Matrix (Fin 3) (Fin 3) ℝ} (hE : E.det ≠ 0) (v : Fin 3 → ℝ) :
     Matrix.mulVec E⁻¹ (Matrix.mulVec E v) = v := by
   rw [Matrix.mulVec_mulVec, Matrix.nonsing_inv_mul E (isUnit_iff_ne_zero.mpr hE), Matrix.one_mulVec]
 

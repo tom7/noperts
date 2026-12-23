@@ -63,11 +63,11 @@ def ivs_C9 : S0xSeg 7 8 4 where
   pat := ![true, true, true, true, false, false, true, true]
   c := ![0, 1, 6, 2]
 
-theorem ivs_C5_good : ivs_C5.Good h20s_S := by decide
+private theorem ivs_C5_good : ivs_C5.Good h20s_S := by decide
 theorem ivs_C2_good : ivs_C2.Good h20s_S := by decide
-theorem ivs_C6_good : ivs_C6.Good h20s_S := by decide
-theorem ivs_C7_good : ivs_C7.Good h20s_S := by decide
-theorem ivs_C9_good : ivs_C9.Good h20s_S := by decide
+private theorem ivs_C6_good : ivs_C6.Good h20s_S := by decide
+private theorem ivs_C7_good : ivs_C7.Good h20s_S := by decide
+private theorem ivs_C9_good : ivs_C9.Good h20s_S := by decide
 
 end Minimality.H20S
 
@@ -95,7 +95,7 @@ theorem seg_leaf (hx : Function.Injective x) {k : ℕ} [NeZero k] (s : S0xSeg 7 
 
 include FF in
 /-- The same with the depths given at the opposite view `-q` (the silhouette test is invariant). -/
-theorem seg_leaf_neg (hx : Function.Injective x) {k : ℕ} [NeZero k] (s : S0xSeg 7 8 k)
+private theorem seg_leaf_neg (hx : Function.Injective x) {k : ℕ} [NeZero k] (s : S0xSeg 7 8 k)
     (hg : s.Good h20s_S) (a b c : ℝ) (hq : x s.j - x s.i = F.toFrame7.fvC ⟨a, b, c⟩)
     (hlit : ∀ t, s.i ∉ h20s_S t → s.j ∉ h20s_S t →
       (s.pat t = true → 0 < nf F.S ⟨a, b, c⟩ t) ∧ (s.pat t = false → nf F.S ⟨a, b, c⟩ t < 0))
@@ -107,7 +107,7 @@ theorem seg_leaf_neg (hx : Function.Injective x) {k : ℕ} [NeZero k] (s : S0xSe
 
 include FF in
 /-- Tilted leaf: the same as `leaf_of_view` with the depths given at `-qu`. -/
-theorem leaf_of_view_neg {k : ℕ} [NeZero k] (hx : Function.Injective x) (hk : 3 ≤ k)
+private theorem leaf_of_view_neg {k : ℕ} [NeZero k] (hx : Function.Injective x) (hk : 3 ≤ k)
     {c : ZMod k → Fin 7} (hc : Function.Injective c) {pat : Fin 8 → Bool}
     (hcyc : S0xCycOK h20s_S c pat) (a b d : ℝ) (qv : C3) (t0 : Fin 8) (hu : nf F.S ⟨a, b, d⟩ t0 ≠ 0)
     (h : ∀ t, (pat t = true → h21b_LP (nf F.S ⟨a, b, d⟩ t) (nf F.S qv t)) ∧
@@ -142,14 +142,14 @@ lemma rhom_pos : 0 < (S.km*(1-S.tm)-S.hm*(1-S.sm)) := by linarith [S.roof_m']
 lemma W_pos : 0 < (S.hm*S.tp+S.hp*S.tm) := by have := S.hm_pos; have := S.tp_pos; have := S.hp_pos; have := S.tm_pos; positivity
 
 /-- S1: on the item, `A1 > 0` (V1 and the upper roof). -/
-lemma iv_A1_pos (hV : ((1-S.sp)*(S.hm*S.tp+S.hp*S.tm)-S.kp*S.tm) = 0) : 0 < (S.hp*S.tm-S.hm*(1-S.tp)) := by
+private lemma iv_A1_pos (hV : ((1-S.sp)*(S.hm*S.tp+S.hp*S.tm)-S.kp*S.tm) = 0) : 0 < (S.hp*S.tm-S.hm*(1-S.tp)) := by
   have e : S.tm * (S.hp*(1-S.sp)-S.kp*(1-S.tp)) = (1-S.sp) * S.tp * (S.hp*S.tm-S.hm*(1-S.tp)) := by linear_combination (1-S.tp) * hV
   have h1 : 0 < S.tm * (S.hp*(1-S.sp)-S.kp*(1-S.tp)) := mul_pos S.tm_pos (S.rhop_pos)
   have h2 : 0 < (1-S.sp) * S.tp * (S.hp*S.tm-S.hm*(1-S.tp)) := by rw [← e]; exact h1
   exact pos_of_mul_pos_right h2 (by have := S.sp1; have := S.tp_pos; positivity)
 
 /-- S2: on the item, `kp > (1-sp) hp` (V5). -/
-lemma iv_S2 (hV : ((1-S.sp)*(S.hm*S.tp+S.hp*S.tm)-S.kp*S.tm) = 0) : (1-S.sp)*S.hp < S.kp := by
+private lemma iv_S2 (hV : ((1-S.sp)*(S.hm*S.tp+S.hp*S.tm)-S.kp*S.tm) = 0) : (1-S.sp)*S.hp < S.kp := by
   have e : S.tm * (S.kp - (1-S.sp)*S.hp) = (1-S.sp) * S.tp * S.hm := by linear_combination (-1) * hV
   have h2 : 0 < (1-S.sp) * S.tp * S.hm := by
     have := S.sp1; have := S.tp_pos; have := S.hm_pos; positivity
@@ -158,7 +158,7 @@ lemma iv_S2 (hV : ((1-S.sp)*(S.hm*S.tp+S.hp*S.tm)-S.kp*S.tm) = 0) : (1-S.sp)*S.h
   linarith
 
 /-- S3: outside the quadrant `A06 > 0, D06 > 0`, `kap > 0` and `km > sm hp`. -/
-lemma iv_S3 (h : ¬ (0 < (S.hm*(1-S.sm*S.tp)-S.km*(1-S.tm)+S.hp*S.sm*(1-S.tm)) ∧ 0 < (S.sm*(S.hm*S.tp+S.hp*S.tm)-S.tm*S.km))) : 0 < (S.hm-(S.sm*(S.hm*S.tp+S.hp*S.tm)-S.tm*S.km)) ∧ S.sm * S.hp < S.km := by
+private lemma iv_S3 (h : ¬ (0 < (S.hm*(1-S.sm*S.tp)-S.km*(1-S.tm)+S.hp*S.sm*(1-S.tm)) ∧ 0 < (S.sm*(S.hm*S.tp+S.hp*S.tm)-S.tm*S.km))) : 0 < (S.hm-(S.sm*(S.hm*S.tp+S.hp*S.tm)-S.tm*S.km)) ∧ S.sm * S.hp < S.km := by
   have tm1 := S.tm1; have tp0 := S.tp_pos; have tm0 := S.tm_pos; have sm0 := S.sm_pos
   have hm0 := S.hm_pos; have hp0 := S.hp_pos; have sm1 := S.sm1
   have hsmtp : S.sm * S.tp < 1 := by nlinarith [S.sm_lt, S.tp_lt]
@@ -189,7 +189,7 @@ lemma iv_S3 (h : ¬ (0 < (S.hm*(1-S.sm*S.tp)-S.km*(1-S.tm)+S.hp*S.sm*(1-S.tm)) �
     linarith
 
 /-- S4: `A2 <= 0` gives `a25 < 0` (I4). -/
-lemma iv_S4 (h : (S.km*S.sp-S.kp*(1-S.sm)) ≤ 0) : (S.sp*(S.hm-S.km*(1-S.tm))-S.kp*S.sm*(1-S.tm)) < 0 := by
+private lemma iv_S4 (h : (S.km*S.sp-S.kp*(1-S.sm)) ≤ 0) : (S.sp*(S.hm-S.km*(1-S.tm))-S.kp*S.sm*(1-S.tm)) < 0 := by
   have e : (1-S.sm) * (S.sp*(S.hm-S.km*(1-S.tm))-S.kp*S.sm*(1-S.tm)) = -S.sp * (S.km*(1-S.tm)-S.hm*(1-S.sm)) + S.sm*(1-S.tm) * (S.km*S.sp-S.kp*(1-S.sm)) := by ring
   have h1 : (1-S.sm) * (S.sp*(S.hm-S.km*(1-S.tm))-S.kp*S.sm*(1-S.tm)) < 0 := by
     rw [e]
@@ -199,7 +199,7 @@ lemma iv_S4 (h : (S.km*S.sp-S.kp*(1-S.sm)) ≤ 0) : (S.sp*(S.hm-S.km*(1-S.tm))-S
   exact neg_of_mul_neg_right h1 S.sm1.le
 
 /-- S5: `kap > 0` and `B14 <= 0` give `sp > sm tp` (V3). -/
-lemma iv_S5 (hV : ((1-S.sp)*(S.hm*S.tp+S.hp*S.tm)-S.kp*S.tm) = 0) (hk : 0 < (S.hm-(S.sm*(S.hm*S.tp+S.hp*S.tm)-S.tm*S.km))) (hB : (S.tp*(S.kp*S.sm+S.km*S.sp)-S.sp*S.hp) ≤ 0) : S.sm * S.tp < S.sp := by
+private lemma iv_S5 (hV : ((1-S.sp)*(S.hm*S.tp+S.hp*S.tm)-S.kp*S.tm) = 0) (hk : 0 < (S.hm-(S.sm*(S.hm*S.tp+S.hp*S.tm)-S.tm*S.km))) (hB : (S.tp*(S.kp*S.sm+S.km*S.sp)-S.sp*S.hp) ≤ 0) : S.sm * S.tp < S.sp := by
   have e : S.tm * (S.tp*(S.kp*S.sm+S.km*S.sp)-S.sp*S.hp) = (S.hm*S.tp+S.hp*S.tm) * (S.tp*S.sm - S.sp) + S.tp*S.sp*(S.hm-(S.sm*(S.hm*S.tp+S.hp*S.tm)-S.tm*S.km)) := by linear_combination (-S.sm*S.tp) * hV
   have h1 : 0 ≤ -(S.tm * (S.tp*(S.kp*S.sm+S.km*S.sp)-S.sp*S.hp)) := by
     have := mul_nonpos_of_nonneg_of_nonpos S.tm_pos.le hB; linarith
@@ -209,7 +209,7 @@ lemma iv_S5 (hV : ((1-S.sp)*(S.hm*S.tp+S.hp*S.tm)-S.kp*S.tm) = 0) (hk : 0 < (S.h
   linarith
 
 /-- S6: `kap > 0`, `A06 <= 0`, `B14 <= 0` give `a25 < 0`. -/
-lemma iv_S6 (hV : ((1-S.sp)*(S.hm*S.tp+S.hp*S.tm)-S.kp*S.tm) = 0) (hk : 0 < (S.hm-(S.sm*(S.hm*S.tp+S.hp*S.tm)-S.tm*S.km))) (hA : (S.hm*(1-S.sm*S.tp)-S.km*(1-S.tm)+S.hp*S.sm*(1-S.tm)) ≤ 0) (hB : (S.tp*(S.kp*S.sm+S.km*S.sp)-S.sp*S.hp) ≤ 0) : (S.sp*(S.hm-S.km*(1-S.tm))-S.kp*S.sm*(1-S.tm)) < 0 := by
+private lemma iv_S6 (hV : ((1-S.sp)*(S.hm*S.tp+S.hp*S.tm)-S.kp*S.tm) = 0) (hk : 0 < (S.hm-(S.sm*(S.hm*S.tp+S.hp*S.tm)-S.tm*S.km))) (hA : (S.hm*(1-S.sm*S.tp)-S.km*(1-S.tm)+S.hp*S.sm*(1-S.tm)) ≤ 0) (hB : (S.tp*(S.kp*S.sm+S.km*S.sp)-S.sp*S.hp) ≤ 0) : (S.sp*(S.hm-S.km*(1-S.tm))-S.kp*S.sm*(1-S.tm)) < 0 := by
   have tm1 := S.tm1; have tp0 := S.tp_pos; have tm0 := S.tm_pos; have sm0 := S.sm_pos
   have hm0 := S.hm_pos; have hp0 := S.hp_pos; have sm1 := S.sm1; have sp0 := S.sp_pos
   have sp1 := S.sp1
@@ -246,7 +246,7 @@ lemma iv_S6 (hV : ((1-S.sp)*(S.hm*S.tp+S.hp*S.tm)-S.kp*S.tm) = 0) (hk : 0 < (S.h
   exact neg_of_mul_neg_right h5 tm0.le
 
 /-- S7: `A2 >= 0` and `km > sm hp` give `br > 0`. -/
-lemma iv_S7 (hV : ((1-S.sp)*(S.hm*S.tp+S.hp*S.tm)-S.kp*S.tm) = 0) (hA : 0 ≤ (S.km*S.sp-S.kp*(1-S.sm))) (hk : S.sm * S.hp < S.km) : 0 < (S.sp^2*S.km^2-S.sm*(1-S.sm)*S.kp*(S.hp-S.kp)) := by
+private lemma iv_S7 (hV : ((1-S.sp)*(S.hm*S.tp+S.hp*S.tm)-S.kp*S.tm) = 0) (hA : 0 ≤ (S.km*S.sp-S.kp*(1-S.sm))) (hk : S.sm * S.hp < S.km) : 0 < (S.sp^2*S.km^2-S.sm*(1-S.sm)*S.kp*(S.hp-S.kp)) := by
   have s2 := S.iv_S2 hV
   have e : (S.sp^2*S.km^2-S.sm*(1-S.sm)*S.kp*(S.hp-S.kp)) = (S.km*S.sp-S.kp*(1-S.sm))*S.sp*S.km + S.kp*(1-S.sm)*S.sp*(S.km - S.sm*S.hp) + S.sm*(1-S.sm)*S.kp*(S.kp-(1-S.sp)*S.hp) := by ring
   rw [e]
@@ -258,13 +258,13 @@ lemma iv_S7 (hV : ((1-S.sp)*(S.hm*S.tp+S.hp*S.tm)-S.kp*S.tm) = 0) (hA : 0 ≤ (S
   linarith
 
 /-- I3 on the item region: `A2 > 0` and `B14 <= 0` give `hp sp > tp kp`. -/
-lemma iv_I3 (hA : 0 < (S.km*S.sp-S.kp*(1-S.sm))) (hB : (S.tp*(S.kp*S.sm+S.km*S.sp)-S.sp*S.hp) ≤ 0) : S.tp*S.kp < S.hp*S.sp := by
+private lemma iv_I3 (hA : 0 < (S.km*S.sp-S.kp*(1-S.sm))) (hB : (S.tp*(S.kp*S.sm+S.km*S.sp)-S.sp*S.hp) ≤ 0) : S.tp*S.kp < S.hp*S.sp := by
   have e : S.hp*S.sp - S.tp*S.kp = S.tp*(S.km*S.sp-S.kp*(1-S.sm)) - (S.tp*(S.kp*S.sm+S.km*S.sp)-S.sp*S.hp) := by ring
   have := mul_pos S.tp_pos hA
   linarith
 
 /-- I2 on the item: `A1 > 0` and `D06 <= 0` give `tm km > hm sm`. -/
-lemma iv_I2 (hA : 0 < (S.hp*S.tm-S.hm*(1-S.tp))) (hD : (S.sm*(S.hm*S.tp+S.hp*S.tm)-S.tm*S.km) ≤ 0) : S.hm*S.sm < S.tm*S.km := by
+private lemma iv_I2 (hA : 0 < (S.hp*S.tm-S.hm*(1-S.tp))) (hD : (S.sm*(S.hm*S.tp+S.hp*S.tm)-S.tm*S.km) ≤ 0) : S.hm*S.sm < S.tm*S.km := by
   have e : S.tm*S.km - S.hm*S.sm = S.sm*(S.hp*S.tm-S.hm*(1-S.tp)) - (S.sm*(S.hm*S.tp+S.hp*S.tm)-S.tm*S.km) := by ring
   have := mul_pos S.sm_pos hA
   linarith
@@ -298,7 +298,7 @@ macro "iv_lits" : tactic => `(tactic| (intro t h0 h1; fin_cases t <;> first
   | exact ⟨fun h => absurd h (by decide), fun _ => by assumption⟩))
 
 /-- C1: `s01:0546`, needs `L < 0` (and `A1 > 0` from the item). -/
-theorem iv_C1 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
+private theorem iv_C1 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
     (hV : ((1-F.S.sp)*(F.S.hm*F.S.tp+F.S.hp*F.S.tm)-F.S.kp*F.S.tm) = 0) (hL : ((1-F.S.tp)*(F.a11*F.S.tp-F.a12)-F.gg*F.S.hp^2) < 0) : IsRupert (univ.image x) := by
   have A1 := F.S.iv_A1_pos hV
   have tp1 := F.S.tp1; have sm0 := F.S.sm_pos; have hp0 := F.S.hp_pos; have km0 := F.S.km_pos
@@ -329,7 +329,7 @@ theorem iv_C1 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 
     linarith
 
 /-- C5: `s06:01352`, needs `A06 > 0`, `D06 > 0`, `L >= 0` (and `A1 > 0` from the item). -/
-theorem iv_C5 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
+private theorem iv_C5 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
     (hV : ((1-F.S.sp)*(F.S.hm*F.S.tp+F.S.hp*F.S.tm)-F.S.kp*F.S.tm) = 0) (hA : 0 < (F.S.hm*(1-F.S.sm*F.S.tp)-F.S.km*(1-F.S.tm)+F.S.hp*F.S.sm*(1-F.S.tm))) (hD : 0 < (F.S.sm*(F.S.hm*F.S.tp+F.S.hp*F.S.tm)-F.S.tm*F.S.km)) (hL : 0 ≤ ((1-F.S.tp)*(F.a11*F.S.tp-F.a12)-F.gg*F.S.hp^2)) : IsRupert (univ.image x) := by
   have A1 := F.S.iv_A1_pos hV
   have tp1 := F.S.tp1; have tm1 := F.S.tm1; have hp0 := F.S.hp_pos; have hm0 := F.S.hm_pos
@@ -377,7 +377,7 @@ theorem iv_C5 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 
     linarith
 
 /-- C2: `s46:0145`, needs `A2 > 0`, `Lp < 0`. -/
-theorem iv_C2 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
+private theorem iv_C2 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
     (hA : 0 < (F.S.km*F.S.sp-F.S.kp*(1-F.S.sm))) (hL : ((1-F.S.sm)*(F.a22*F.S.sm-F.a12)-F.gg*F.S.km^2) < 0) : IsRupert (univ.image x) := by
   have sm1 := F.S.sm1; have tp0 := F.S.tp_pos; have hp0 := F.S.hp_pos; have km0 := F.S.km_pos
   have ha : 0 < F.a12 := F.A12_pos; have hg : 0 < F.gg := F.g_pos; have W0 := F.S.W_pos
@@ -426,7 +426,7 @@ open scoped RealInnerProductSpace
 namespace Minimality.H20S
 
 /-- Five-cycle shape G (a rotation of shape D): `z4 < z0 < z1` and `z3 < z2`. -/
-theorem robUni5_g {z : ZMod 5 → ℝ} (h40 : z 4 < z 0) (h01 : z 0 < z 1) (h32 : z 3 < z 2) :
+private theorem robUni5_g {z : ZMod 5 → ℝ} (h40 : z 4 < z 0) (h01 : z 0 < z 1) (h32 : z 3 < z 2) :
     RobUni z := by robuni5
 
 end Minimality.H20S
@@ -436,7 +436,7 @@ namespace IVT
 variable {x : Fin 7 → ℝ³} (F : Frame20 x)
 
 /-- C6: `s14:25346`, needs `A2 > 0`, `B14 > 0`, `kap > 0`, `Lp >= 0`. -/
-theorem iv_C6 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
+private theorem iv_C6 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
     (hV : ((1-F.S.sp)*(F.S.hm*F.S.tp+F.S.hp*F.S.tm)-F.S.kp*F.S.tm) = 0) (hA : 0 < (F.S.km*F.S.sp-F.S.kp*(1-F.S.sm))) (hB : 0 < (F.S.tp*(F.S.kp*F.S.sm+F.S.km*F.S.sp)-F.S.sp*F.S.hp)) (hK : 0 < (F.S.hm-(F.S.sm*(F.S.hm*F.S.tp+F.S.hp*F.S.tm)-F.S.tm*F.S.km))) (hL : 0 ≤ ((1-F.S.sm)*(F.a22*F.S.sm-F.a12)-F.gg*F.S.km^2)) :
     IsRupert (univ.image x) := by
   have sm1 := F.S.sm1; have sp1 := F.S.sp1; have tm1 := F.S.tm1; have tp0 := F.S.tp_pos
@@ -492,7 +492,7 @@ theorem iv_C6 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 
     linarith
 
 /-- C7: `s25:01462`, needs `A2 > 0`, `B14 <= 0`, `A06 <= 0`, `kap > 0`, `km > sm hp`, `Lp >= 0`. -/
-theorem iv_C7 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
+private theorem iv_C7 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
     (hV : ((1-F.S.sp)*(F.S.hm*F.S.tp+F.S.hp*F.S.tm)-F.S.kp*F.S.tm) = 0) (hA : 0 < (F.S.km*F.S.sp-F.S.kp*(1-F.S.sm))) (hB : (F.S.tp*(F.S.kp*F.S.sm+F.S.km*F.S.sp)-F.S.sp*F.S.hp) ≤ 0) (hA06 : (F.S.hm*(1-F.S.sm*F.S.tp)-F.S.km*(1-F.S.tm)+F.S.hp*F.S.sm*(1-F.S.tm)) ≤ 0) (hK : 0 < (F.S.hm-(F.S.sm*(F.S.hm*F.S.tp+F.S.hp*F.S.tm)-F.S.tm*F.S.km)))
     (hkm : F.S.sm * F.S.hp < F.S.km) (hL : 0 ≤ ((1-F.S.sm)*(F.a22*F.S.sm-F.a12)-F.gg*F.S.km^2)) : IsRupert (univ.image x) := by
   have sm1 := F.S.sm1; have sp1 := F.S.sp1; have tm1 := F.S.tm1; have tp0 := F.S.tp_pos
@@ -544,7 +544,7 @@ theorem iv_C7 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 
     linarith
 
 /-- C8: `s16:0145`, needs `a12 < a11`, `tp kp < hp sp`, `hm sm < tm km`. -/
-theorem iv_C8 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
+private theorem iv_C8 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
     (h11 : F.a12 < F.a11) (hB : F.S.tp*F.S.kp < F.S.hp*F.S.sp) (hD : F.S.hm*F.S.sm < F.S.tm*F.S.km) :
     IsRupert (univ.image x) := by
   have tp0 := F.S.tp_pos; have tp1 := F.S.tp1
@@ -570,7 +570,7 @@ theorem iv_C8 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 
     nlinarith [mul_pos (sub_pos.2 h11) tp1]
 
 /-- C9: `s25:0162`, needs `A2 < 0`, `a12 < a22`, `Phi >= 0`. -/
-theorem iv_C9 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
+private theorem iv_C9 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
     (hV : ((1-F.S.sp)*(F.S.hm*F.S.tp+F.S.hp*F.S.tm)-F.S.kp*F.S.tm) = 0) (hA : (F.S.km*F.S.sp-F.S.kp*(1-F.S.sm)) < 0) (h22 : F.a12 < F.a22) (hP : 0 ≤ (F.gg*F.S.hm*F.S.km-F.a12*F.S.tm*(1-F.S.sm))) : IsRupert (univ.image x) := by
   have sm1 := F.S.sm1; have sp1 := F.S.sp1; have tm1 := F.S.tm1; have tp0 := F.S.tp_pos
   have sp0 := F.S.sp_pos; have sm0 := F.S.sm_pos; have tm0 := F.S.tm_pos
@@ -656,15 +656,15 @@ def ivt_C7p_c : ZMod 5 → Fin 7 := ![0, 1, 4, 6, 2]
 def ivt_C2p_pat : Fin 8 → Bool := ![true, true, true, true, false, false, false, false]
 def ivt_C2p_c : ZMod 5 → Fin 7 := ![0, 1, 4, 5, 2]
 
-theorem ivt_K1_cyc : S0xCycOK h20s_S ivt_K1_c ivt_K1_pat := by decide
-theorem ivt_K1_inj : Function.Injective ivt_K1_c := by decide
-theorem ivt_C7p_cyc : S0xCycOK h20s_S ivt_C7p_c ivt_C7p_pat := by decide
-theorem ivt_C7p_inj : Function.Injective ivt_C7p_c := by decide
-theorem ivt_C2p_cyc : S0xCycOK h20s_S ivt_C2p_c ivt_C2p_pat := by decide
-theorem ivt_C2p_inj : Function.Injective ivt_C2p_c := by decide
+private theorem ivt_K1_cyc : S0xCycOK h20s_S ivt_K1_c ivt_K1_pat := by decide
+private theorem ivt_K1_inj : Function.Injective ivt_K1_c := by decide
+private theorem ivt_C7p_cyc : S0xCycOK h20s_S ivt_C7p_c ivt_C7p_pat := by decide
+private theorem ivt_C7p_inj : Function.Injective ivt_C7p_c := by decide
+private theorem ivt_C2p_cyc : S0xCycOK h20s_S ivt_C2p_c ivt_C2p_pat := by decide
+private theorem ivt_C2p_inj : Function.Injective ivt_C2p_c := by decide
 
 /-- K1: `s35:0546[CvDvF^]`, tilted leaf (`F` is edge-on at `x5 - x3`): needs `A1 > 0` (item), `Phi < 0`. -/
-theorem iv_K1 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
+private theorem iv_K1 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
     (hV : ((1-F.S.sp)*(F.S.hm*F.S.tp+F.S.hp*F.S.tm)-F.S.kp*F.S.tm) = 0) (hP : (F.gg*F.S.hm*F.S.km-F.a12*F.S.tm*(1-F.S.sm)) < 0) : IsRupert (univ.image x) := by
   have A1 := F.S.iv_A1_pos hV
   have sm0 := F.S.sm_pos; have tm0 := F.S.tm_pos; have hm0 := F.S.hm_pos; have sp0 := F.S.sp_pos
@@ -728,14 +728,14 @@ namespace IVT
 variable {x : Fin 7 → ℝ³} (F : Frame20 x)
 
 /-- At `A2 = 0` and `Phi >= 0`, `Psi >= 0` (I5). -/
-lemma iv_Psi_nonneg (hA : (F.S.km*F.S.sp-F.S.kp*(1-F.S.sm)) = 0) (hP : 0 ≤ (F.gg*F.S.hm*F.S.km-F.a12*F.S.tm*(1-F.S.sm))) : 0 ≤ (F.gg*F.S.hm*F.S.kp-F.a12*F.S.tm*F.S.sp) := by
+private lemma iv_Psi_nonneg (hA : (F.S.km*F.S.sp-F.S.kp*(1-F.S.sm)) = 0) (hP : 0 ≤ (F.gg*F.S.hm*F.S.km-F.a12*F.S.tm*(1-F.S.sm))) : 0 ≤ (F.gg*F.S.hm*F.S.kp-F.a12*F.S.tm*F.S.sp) := by
   have e : (1-F.S.sm) * (F.gg*F.S.hm*F.S.kp-F.a12*F.S.tm*F.S.sp) = F.S.sp * (F.gg*F.S.hm*F.S.km-F.a12*F.S.tm*(1-F.S.sm)) - F.gg*F.S.hm*(F.S.km*F.S.sp-F.S.kp*(1-F.S.sm)) := by ring
   have h1 : 0 ≤ (1-F.S.sm) * (F.gg*F.S.hm*F.S.kp-F.a12*F.S.tm*F.S.sp) := by
     rw [e, hA]; have := mul_nonneg F.S.sp_pos.le hP; linarith
   exact nonneg_of_mul_nonneg_right h1 F.S.sm1
 
 /-- The facings at `u = x5 - x2 = (0, -sp, -kp)` shared by C7' and C2'. -/
-lemma iv_tilt_u (hA : (F.S.km*F.S.sp-F.S.kp*(1-F.S.sm)) = 0) :
+private lemma iv_tilt_u (hA : (F.S.km*F.S.sp-F.S.kp*(1-F.S.sm)) = 0) :
     nf F.S ⟨0, -F.S.sp, -F.S.kp⟩ 0 = -(F.S.sp*(F.S.hm-F.S.km*(1-F.S.tm))-F.S.kp*F.S.sm*(1-F.S.tm)) ∧ nf F.S ⟨0, -F.S.sp, -F.S.kp⟩ 1 = 0 ∧
     nf F.S ⟨0, -F.S.sp, -F.S.kp⟩ 2 = F.S.sp * (F.S.hm*F.S.tp+F.S.hp*F.S.tm) ∧ nf F.S ⟨0, -F.S.sp, -F.S.kp⟩ 3 = F.S.tm*(F.S.km*F.S.sp + F.S.sm*F.S.kp) ∧
     nf F.S ⟨0, -F.S.sp, -F.S.kp⟩ 4 = -(F.S.hp*F.S.sp + (1-F.S.tp)*F.S.kp) ∧ nf F.S ⟨0, -F.S.sp, -F.S.kp⟩ 5 = -(F.S.kp*F.S.tp) ∧
@@ -752,7 +752,7 @@ lemma iv_tilt_u (hA : (F.S.km*F.S.sp-F.S.kp*(1-F.S.sm)) = 0) :
 
 set_option maxHeartbeats 1000000 in
 /-- C7': `s25:01462` with `G` edge-on (`A2 = 0`), tilt `v = x5 - x1`. -/
-theorem iv_C7p (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
+private theorem iv_C7p (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
     (hV : ((1-F.S.sp)*(F.S.hm*F.S.tp+F.S.hp*F.S.tm)-F.S.kp*F.S.tm) = 0) (hA : (F.S.km*F.S.sp-F.S.kp*(1-F.S.sm)) = 0) (hP : 0 ≤ (F.gg*F.S.hm*F.S.km-F.a12*F.S.tm*(1-F.S.sm))) (hL : 0 ≤ ((1-F.S.sm)*(F.a22*F.S.sm-F.a12)-F.gg*F.S.km^2)) (hK : 0 < (F.S.hm-(F.S.sm*(F.S.hm*F.S.tp+F.S.hp*F.S.tm)-F.S.tm*F.S.km))) :
     IsRupert (univ.image x) := by
   have A1 := F.S.iv_A1_pos hV
@@ -852,7 +852,7 @@ theorem iv_C7p (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces
 
 set_option maxHeartbeats 1000000 in
 /-- C2': `s25:01452` with `G` edge-on (`A2 = 0`), tilt `v = (tp (1-sm), 0, hp (1-sm) + tp km)`. -/
-theorem iv_C2p (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
+private theorem iv_C2p (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
     (hV : ((1-F.S.sp)*(F.S.hm*F.S.tp+F.S.hp*F.S.tm)-F.S.kp*F.S.tm) = 0) (hA : (F.S.km*F.S.sp-F.S.kp*(1-F.S.sm)) = 0) (hP : 0 ≤ (F.gg*F.S.hm*F.S.km-F.a12*F.S.tm*(1-F.S.sm))) (hL : ((1-F.S.sm)*(F.a22*F.S.sm-F.a12)-F.gg*F.S.km^2) < 0) : IsRupert (univ.image x) := by
   have A1 := F.S.iv_A1_pos hV
   have sm1 := F.S.sm1; have sp1 := F.S.sp1; have tm1 := F.S.tm1; have tp1 := F.S.tp1
@@ -980,7 +980,7 @@ theorem isRupert_IV (hx : Function.Injective x) (hR : RealizesFaces x (sevenType
 
 /-- **The `R`-image of I_V** (line 272 of `CaseC20Face.lean`): Rupert, by `isRupert_IV` for the frame
 of `x ∘ R`. -/
-theorem isRupert_IV_R (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
+private theorem isRupert_IV_R (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
     (hV : -F.S.hm*F.S.sp - F.S.km*F.S.sp*F.S.tm + F.S.km*F.S.sp - F.S.kp*F.S.sm*F.S.tm
       + F.S.kp*F.S.sm = 0) : IsRupert (Finset.univ.image x) := by
   refine rupert_of_r (F.rFrame.isRupert_IV (hx.comp rperm_bijective.1) (realizesFaces_rperm hR) ?_)

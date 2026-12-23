@@ -44,7 +44,7 @@ structure NF (V : Finset ℝ³) (D E P Q R S : ℝ³) (l m : ℝ³ → ℝ) : Pr
 
 /-! ### Relabelling -/
 
-theorem NF.swapPQ {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ → ℝ}
+private theorem NF.swapPQ {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ → ℝ}
     (h : NF V D E P Q R S l m) : NF V D E Q P R S l m := by
   obtain ⟨six, eq, nodup, hl, hm, lD, mD, lE, mE, H⟩ := h
   refine ⟨six, ?_, ?_, hl, hm, lD, mD, lE, mE, ?_⟩
@@ -55,7 +55,7 @@ theorem NF.swapPQ {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ → ℝ}
   · obtain ⟨a, b, ha, hb, h1, h2, h3, h4⟩ := H
     exact ⟨a, b, ha, hb, h2, h1, h3, h4⟩
 
-theorem NF.swapQR {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ → ℝ}
+private theorem NF.swapQR {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ → ℝ}
     (h : NF V D E P Q R S l m) : NF V D E P R Q S l m := by
   obtain ⟨six, eq, nodup, hl, hm, lD, mD, lE, mE, H⟩ := h
   refine ⟨six, ?_, ?_, hl, hm, lD, mD, lE, mE, ?_⟩
@@ -66,7 +66,7 @@ theorem NF.swapQR {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ → ℝ}
   · obtain ⟨a, b, ha, hb, h1, h2, h3, h4⟩ := H
     exact ⟨a, b, ha, hb, h1, h3, h2, h4⟩
 
-theorem NF.swapRS {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ → ℝ}
+private theorem NF.swapRS {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ → ℝ}
     (h : NF V D E P Q R S l m) : NF V D E P Q S R l m := by
   obtain ⟨six, eq, nodup, hl, hm, lD, mD, lE, mE, H⟩ := h
   refine ⟨six, ?_, ?_, hl, hm, lD, mD, lE, mE, ?_⟩
@@ -99,7 +99,7 @@ context. -/
 macro "nodup6" : tactic => `(tactic| (simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false, not_or, List.nodup_nil, and_true, not_false_eq_true]; (repeat' constructor); all_goals (intro h; subst h; contradiction)))
 
 /-- The order lemma for classes `I` and `III` (uses `(H)`). -/
-theorem g_I_III {l m : ℝ³ → ℝ} {a b : ℝ} (ha : 0 < a) (hb : 0 < b) {x z : ℝ³}
+private theorem g_I_III {l m : ℝ³ → ℝ} {a b : ℝ} (ha : 0 < a) (hb : 0 < b) {x z : ℝ³}
     (hx : 0 < a * l x + b * m x) (hz : 0 < a * l z + b * m z) (_hxl : 0 < l x) (hxm : m x < 0)
     (hzl : l z < 0) (_hzm : 0 < m z) : galeD l m z x < 0 := by
   have e1 : -(b * m x) < a * l x := by linarith
@@ -113,7 +113,7 @@ theorem g_I_III {l m : ℝ³ → ℝ} {a b : ℝ} (ha : 0 < a) (hb : 0 < b) {x z
   simp only [galeD]; linarith
 
 /-- The five classes of a point of `W`. -/
-theorem nf_class {l m : ℝ³ → ℝ} {a b : ℝ} (ha : 0 < a) (hb : 0 < b) {X : ℝ³}
+private theorem nf_class {l m : ℝ³ → ℝ} {a b : ℝ} (ha : 0 < a) (hb : 0 < b) {X : ℝ³}
     (h : 0 < a * l X + b * m X) :
     (0 < l X ∧ m X < 0) ∨ (0 < l X ∧ m X = 0) ∨ (0 < l X ∧ 0 < m X) ∨ (l X = 0 ∧ 0 < m X) ∨
       (l X < 0 ∧ 0 < m X) := by
@@ -130,7 +130,7 @@ theorem nf_class {l m : ℝ³ → ℝ} {a b : ℝ} (ha : 0 < a) (hb : 0 < b) {X 
   · exact Or.inr (Or.inr (Or.inl ⟨h1, h2⟩))
 
 /-- `(Q, R) = (I, III)`: an octahedron with opposite pairs `PQ`, `DE`, `RS`. -/
-theorem NF.case_oct {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ → ℝ}
+private theorem NF.case_oct {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ → ℝ}
     (h : NF V D E P Q R S l m) (hP : 0 < l P ∧ m P < 0) (hQ : 0 < l Q ∧ m Q < 0) (hR : l R < 0 ∧ 0 < m R) (hS : l S < 0 ∧ 0 < m S) :
     IsRupert V := by
   obtain ⟨six, eq, nodup, hl, hm, lD, mD, lE, mE, a, b, ha, hb, HP, HQ, HR, HS⟩ := h
@@ -182,7 +182,7 @@ theorem NF.case_oct {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ → �
       (sRP)⟩
 
 /-- `(Q, R) = (II, II)`: a bicapped tetrahedron with caps `E`, `D`. -/
-theorem NF.case_bicap₁ {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ → ℝ}
+private theorem NF.case_bicap₁ {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ → ℝ}
     (h : NF V D E P Q R S l m) (hP : 0 < l P ∧ m P < 0) (hQ : 0 < l Q ∧ 0 < m Q) (hR : 0 < l R ∧ 0 < m R) (hS : l S < 0 ∧ 0 < m S) :
     IsRupert V := by
   obtain ⟨six, eq, nodup, hl, hm, lD, mD, lE, mE, a, b, ha, hb, HP, HQ, HR, HS⟩ := h
@@ -236,7 +236,7 @@ theorem NF.case_bicap₁ {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ �
       (by rw [gED]; norm_num)⟩
 
 /-- `(Q, R) = (II, III)`: a bicapped tetrahedron with caps `E`, `P`. -/
-theorem NF.case_bicap₂ {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ → ℝ}
+private theorem NF.case_bicap₂ {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ → ℝ}
     (h : NF V D E P Q R S l m) (hP : 0 < l P ∧ m P < 0) (hQ : 0 < l Q ∧ 0 < m Q) (hR : l R < 0 ∧ 0 < m R) (hS : l S < 0 ∧ 0 < m S) :
     IsRupert V := by
   obtain ⟨six, eq, nodup, hl, hm, lD, mD, lE, mE, a, b, ha, hb, HP, HQ, HR, HS⟩ := h
@@ -290,7 +290,7 @@ theorem NF.case_bicap₂ {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ �
       (sRP)⟩
 
 /-- `(Q, R) = (I½, III)`: a T4. -/
-theorem NF.case_T4 {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ → ℝ}
+private theorem NF.case_T4 {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ → ℝ}
     (h : NF V D E P Q R S l m) (hP : 0 < l P ∧ m P < 0) (hQ : 0 < l Q ∧ m Q = 0) (hR : l R < 0 ∧ 0 < m R) (hS : l S < 0 ∧ 0 < m S) :
     IsRupert V := by
   obtain ⟨six, eq, nodup, hl, hm, lD, mD, lE, mE, a, b, ha, hb, HP, HQ, HR, HS⟩ := h
@@ -341,7 +341,7 @@ theorem NF.case_T4 {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ → ℝ
       (sRP)⟩
 
 /-- `(Q, R) = (I½, II)`: a T5 with apex `Q`. -/
-theorem NF.case_T5 {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ → ℝ}
+private theorem NF.case_T5 {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ → ℝ}
     (h : NF V D E P Q R S l m) (hP : 0 < l P ∧ m P < 0) (hQ : 0 < l Q ∧ m Q = 0) (hR : 0 < l R ∧ 0 < m R) (hS : l S < 0 ∧ 0 < m S) :
     IsRupert V := by
   obtain ⟨six, eq, nodup, hl, hm, lD, mD, lE, mE, a, b, ha, hb, HP, HQ, HR, HS⟩ := h
@@ -392,7 +392,7 @@ theorem NF.case_T5 {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ → ℝ
       (sSP)⟩
 
 /-- `(Q, R) = (I½, II½)`: a T3. -/
-theorem NF.case_T3 {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ → ℝ}
+private theorem NF.case_T3 {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ → ℝ}
     (h : NF V D E P Q R S l m) (hP : 0 < l P ∧ m P < 0) (hQ : 0 < l Q ∧ m Q = 0) (hR : l R = 0 ∧ 0 < m R) (hS : l S < 0 ∧ 0 < m S) :
     IsRupert V := by
   obtain ⟨six, eq, nodup, hl, hm, lD, mD, lE, mE, a, b, ha, hb, HP, HQ, HR, HS⟩ := h
@@ -440,13 +440,13 @@ theorem NF.case_T3 {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ → ℝ
 
 
 /-- Every point of the normal form is one of the six. -/
-theorem NF.mem {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ → ℝ}
+private theorem NF.mem {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ → ℝ}
     (h : NF V D E P Q R S l m) {t : ℝ³} (ht : t ∈ V) :
     t = D ∨ t = E ∨ t = P ∨ t = Q ∨ t = R ∨ t = S := by
   rw [h.eq] at ht; simpa only [Finset.mem_insert, Finset.mem_singleton] using ht
 
 /-- **Theorem 10.4**, with `P ∈ I` and `S ∈ III`: the case table. -/
-theorem NF.isRupert_core {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ → ℝ}
+private theorem NF.isRupert_core {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ → ℝ}
     (h : NF V D E P Q R S l m) (hP : m P < 0) (hS : l S < 0) : IsRupert V := by
   obtain ⟨a, b, ha, hb, HP, HQ, HR, HS⟩ := h.H
   have cP : 0 < l P ∧ m P < 0 := by
@@ -572,7 +572,7 @@ theorem NF.isRupert {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ → �
 
 /-! ### The split -/
 
-theorem sum_four {M : Type*} [AddCommMonoid M] {a b c d : ℝ³} (hnd : [a, b, c, d].Nodup)
+private theorem sum_four {M : Type*} [AddCommMonoid M] {a b c d : ℝ³} (hnd : [a, b, c, d].Nodup)
     (g : ℝ³ → M) : ∑ t ∈ ({a, b, c, d} : Finset ℝ³), g t = g a + g b + g c + g d := by
   simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false, not_or,
     List.nodup_nil, and_true] at hnd
@@ -582,7 +582,7 @@ theorem sum_four {M : Type*} [AddCommMonoid M] {a b c d : ℝ³} (hnd : [a, b, c
   simp only [add_assoc]
 
 /-- Four distinct listed points. -/
-theorem exists_four_of_card {W : Finset ℝ³} (h : W.card = 4) :
+private theorem exists_four_of_card {W : Finset ℝ³} (h : W.card = 4) :
     ∃ a b c d : ℝ³, [a, b, c, d].Nodup ∧ W = {a, b, c, d} := by
   classical
   obtain ⟨a, W₁, ha, rfl, h₁⟩ := Finset.card_eq_succ.mp h
@@ -689,7 +689,7 @@ theorem isRupert_split_coplanar {V : Finset ℝ³} (hS : Six V) {D E P Q R S : �
   · exact absurd h hvW
 
 /-- A split with independent `W` gives a normal form. -/
-theorem exists_NF_of_split {V : Finset ℝ³} (hS : Six V) {D E P Q R S : ℝ³}
+private theorem exists_NF_of_split {V : Finset ℝ³} (hS : Six V) {D E P Q R S : ℝ³}
     (hV : V = {D, E, P, Q, R, S}) (hnd : [D, E, P, Q, R, S].Nodup) {μ : ℝ³ → ℝ}
     (hμ : IsDepOn V μ) (hD : 0 < μ D) (hE : 0 < μ E) (hP : μ P < 0) (hQ : μ Q < 0)
     (hR : μ R < 0) (hS' : μ S < 0) (hind : ¬ Coplanar ℝ ({P, Q, R, S} : Set ℝ³)) :

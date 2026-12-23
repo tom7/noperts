@@ -35,14 +35,14 @@ variable {x : Fin 7 → ℝ³}
 
 /-- Pure form: `p (A (f0 - f1) + B (f2 - f1)) = A ((f3 - f1) + (r - 1)(f2 - f1) - r (f6 - f1))` when `B = o3 A`,
 `q + r - o3 p = 1` and `f3 - f1 = p (f0 - f1) + q (f2 - f1) + r (f6 - f1)`. -/
-theorem n_id_pure {p q r A B o3 f0 f1 f2 f6 f3 : ℝ} (hB : B = o3 * A) (e3 : q + r - o3 * p = 1)
+private theorem n_id_pure {p q r A B o3 f0 f1 f2 f6 f3 : ℝ} (hB : B = o3 * A) (e3 : q + r - o3 * p = 1)
     (he : f3 - f1 = p * (f0 - f1) + q * (f2 - f1) + r * (f6 - f1)) :
     p * (A * (f0 - f1) + B * (f2 - f1)) =
       A * ((f3 - f1) + (r - 1) * (f2 - f1) - r * (f6 - f1)) := by
   subst hB
   linear_combination (-A) * he + (-(A * (f2 - f1))) * e3
 
-theorem b_eq_o3a (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hch : Chamber24 x s t)
+private theorem b_eq_o3a (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hch : Chamber24 x s t)
     (h7 : ⟪F.N 7, V012 x⟫ = 0) :
     Gm x 0 0 - Gm x 0 1 = omega3 x * (Gm x 1 1 - Gm x 0 1) := by
   have hk7 : 0 < -F.f 7 (x 1) := neg_pos.mpr (F.neg 7 1 (by decide))
@@ -50,14 +50,14 @@ theorem b_eq_o3a (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hch : Chamber24 x s t)
   have := (mul_eq_zero.mp h7).resolve_left hk7.ne'
   linarith
 
-theorem nk_V (F : S0xFac 9 s0x_S24 x) (k : Fin 9) :
+private theorem nk_V (F : S0xFac 9 s0x_S24 x) (k : Fin 9) :
     ⟪F.N k, V012 x⟫ = (Gm x 1 1 - Gm x 0 1) * (F.f k (x 0) - F.f k (x 1)) +
       (Gm x 0 0 - Gm x 0 1) * (F.f k (x 2) - F.f k (x 1)) := by
   rw [V012_eq, inner_add_right, real_inner_smul_right, real_inner_smul_right, F.inner_sub k 0 1,
     F.inner_sub k 2 1]
 
 /-- Generic identity at `N7.V012 = 0` (`A = Gm11 - Gm01`). -/
-theorem n_id (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hch : Chamber24 x s t)
+private theorem n_id (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hch : Chamber24 x s t)
     (h7 : ⟪F.N 7, V012 x⟫ = 0) (k : Fin 9) :
     Yf x 3 0 * ⟪F.N k, V012 x⟫ = (Gm x 1 1 - Gm x 0 1) *
       ((F.f k (x 3) - F.f k (x 1)) + (Yf x 3 2 - 1) * (F.f k (x 2) - F.f k (x 1)) -
@@ -66,7 +66,7 @@ theorem n_id (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hch : Chamber24 x s t)
   exact n_id_pure (b_eq_o3a F hch h7) hch.cham.e3 (f_expand'' F k 3)
 
 /-- **[ID-N6-AT-N7ZERO]** `p N6.V012 = A r (-f6(x6))`. -/
-theorem n6_at_n7zero (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hch : Chamber24 x s t)
+private theorem n6_at_n7zero (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hch : Chamber24 x s t)
     (h7 : ⟪F.N 7, V012 x⟫ = 0) :
     Yf x 3 0 * ⟪F.N 6, V012 x⟫ = (Gm x 1 1 - Gm x 0 1) * (Yf x 3 2 * (-F.f 6 (x 6))) := by
   have := n_id F hch h7 6
@@ -160,7 +160,7 @@ theorem n7_neg_of_n4_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hch : Chamber24 x
 
 /-! ### 3. Lex version of Case 1 / Step B (generalizes `G13TieC` for `N4.V012 ≥ 0`) -/
 
-theorem case1_lx (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem case1_lx (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (h4n : 0 ≤ ⟪F.N 4, V012 x⟫) (h7n : ⟪F.N 7, V012 x⟫ < 0) {τ : ℝ} (hτ : 0 < τ)
     (fN4 : LexPos3 ⟪F.N 4, V012 x⟫ ⟪F.N 4, v1t F τ⟫ ⟪F.N 4, v2t F τ⟫)
     (h8 : LexPos3 ⟪F.N 8, V012 x⟫ ⟪F.N 8, v1t F τ⟫ ⟪F.N 8, v2t F τ⟫) : IsRupert (univ.image x) := by
@@ -214,7 +214,7 @@ theorem case1_lx (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F 
 
 /-- **Step B bridge.** With `N8` lex-negative, unimodality of the two rims `0-2-3-4-6` / `0-2-5-3-4-6`
 gives `IsRupert`. -/
-theorem stepB_rupert_lx (F : S0xFac 9 s0x_S24 x) (B : TCBase F) (h7n : ⟪F.N 7, V012 x⟫ < 0)
+private theorem stepB_rupert_lx (F : S0xFac 9 s0x_S24 x) (B : TCBase F) (h7n : ⟪F.N 7, V012 x⟫ < 0)
     (hN3 : 0 < ⟪F.N 3, V012 x⟫) {τ : ℝ} (hτ : 0 < τ) (fN4 : LexPos3 ⟪F.N 4, V012 x⟫ ⟪F.N 4, v1t F τ⟫ ⟪F.N 4, v2t F τ⟫)
     (hN8 : LexPos3 (-⟪F.N 8, V012 x⟫) (-⟪F.N 8, v1t F τ⟫) (-⟪F.N 8, v2t F τ⟫))
     (hu7 : UniC (fun i : ZMod 5 => zl (V012 x) (v1t F τ) (v2t F τ)
@@ -238,7 +238,7 @@ theorem stepB_rupert_lx (F : S0xFac 9 s0x_S24 x) (B : TCBase F) (h7n : ⟪F.N 7,
 
 /-- **Step B (A369).** With `N8` lex-negative at `(V012, v1t τ, v2t τ)` and the level-1 conditions
 `hc1, hc2, hc3`, either `IsRupert` or `h3 < 1 ∧ h3 < h4`. -/
-theorem stepB_claims_lx (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem stepB_claims_lx (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (h4n : 0 ≤ ⟪F.N 4, V012 x⟫) (h7n : ⟪F.N 7, V012 x⟫ < 0) {τ : ℝ} (hτ : 0 < τ)
     (fN4 : LexPos3 ⟪F.N 4, V012 x⟫ ⟪F.N 4, v1t F τ⟫ ⟪F.N 4, v2t F τ⟫)
     (hN8 : LexPos3 (-⟪F.N 8, V012 x⟫) (-⟪F.N 8, v1t F τ⟫) (-⟪F.N 8, v2t F τ⟫))
@@ -333,7 +333,7 @@ theorem stepB_claims_lx (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDoma
 
 /-! ### 4. `h3 < 1 ∧ h3 < h4` with `N4.V012 ≥ 0` lex-positive at the views (generalizes `h3h34_core`) -/
 
-theorem h3h34_core_lx (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem h3h34_core_lx (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hR : ¬ IsRupert (univ.image x)) (h4n : 0 ≤ ⟪F.N 4, V012 x⟫) (h7n : ⟪F.N 7, V012 x⟫ < 0)
     (fev : ∀ᶠ τ : ℝ in Filter.atTop,
       LexPos3 ⟪F.N 4, V012 x⟫ ⟪F.N 4, v1t F τ⟫ ⟪F.N 4, v2t F τ⟫) :
@@ -459,7 +459,7 @@ theorem h4one_facts (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x
   exact ⟨hab1, g02, g12, h5, by nlinarith [mul_pos ht (sub_pos.2 h5)]⟩
 
 /-- With `g02 = g12 = 0`: `-N0` is a positive multiple of `x6 - x1`, hence `⟨N4, -N0⟩ > 0`. -/
-theorem n4_n0_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem n4_n0_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hg02 : Gm x 0 2 = 0) (hg12 : Gm x 1 2 = 0) : 0 < ⟪F.N 4, -F.N 0⟫ := by
   obtain ⟨hO, _⟩ := hCR
   have B := base_of_ob1 F hO
@@ -499,7 +499,7 @@ theorem n4_n0_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F
   nlinarith [mul_pos hκpos hk4]
 
 /-- **The `N4.V012 = 0 ∧ h4 = 1` kill (A373 sec. 3).** -/
-theorem h4one_n4zero_closed (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem h4one_n4zero_closed (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hN4 : ⟪F.N 4, V012 x⟫ = 0) (hN7 : ⟪F.N 7, V012 x⟫ ≤ 0)
     (hg02 : Gm x 0 2 = 0) (hg12 : Gm x 1 2 = 0) (hh3 : 1 < h012 x 3) :
     IsRupert (univ.image x) := by

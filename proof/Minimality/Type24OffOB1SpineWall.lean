@@ -47,7 +47,7 @@ structure A1WBase (x : Fin 7 → ℝ³) (s t : ℝ) : Prop where
   b4 : 0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5
 
 /-- Coordinates of `x 3` from the decomposition (as `a1t_coords`, without `s ≤ 1`). -/
-theorem a1w_coords {s t : ℝ} (L : A1WBase x s t) :
+private theorem a1w_coords {s t : ℝ} (L : A1WBase x s t) :
     oblX0 x 3 = 1 + s * (oblX0 x 4 - 1) ∧ oblX2 x 3 = s * oblX2 x 4 + t * oblX2 x 5 ∧
       oblX6 x 3 = s * oblX6 x 4 + t * oblX6 x 5 := by
   have hD := det24_ne_of_oblX0_eq_one L.h5
@@ -75,12 +75,12 @@ theorem a1w_s_lt_one {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (L : A1WBase x s t) : 
     mul_nonneg (sub_nonneg.2 hh) hc4.le]
 
 /-- The wall data give `A1TBase` (the tie-locus structure), `s ≤ 1` derived. -/
-theorem A1WBase.toBase {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (L : A1WBase x s t) : A1TBase x s t :=
+private theorem A1WBase.toBase {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (L : A1WBase x s t) : A1TBase x s t :=
   { hdec := L.hdec, hs := L.hs, ht := L.ht, hst := L.hst, hs1 := (a1w_s_lt_one F L).le, h5 := L.h5,
     h4 := L.h4, b1 := L.b1, b3 := L.b3, b4 := L.b4 }
 
 /-- Facet `236`: `a3 (b4 + c4 - 1) < a4 (b3 + c3 - 1)` (`f7 x4 < 0`). -/
-theorem a1w_f7 (F : S0xFac 9 s0x_S24 x) (hs : 0 < oblX0 x 3) :
+private theorem a1w_f7 (F : S0xFac 9 s0x_S24 x) (hs : 0 < oblX0 x 3) :
     oblX0 x 3 * (oblX2 x 4 + oblX6 x 4 - 1) < oblX0 x 4 * (oblX2 x 3 + oblX6 x 3 - 1) := by
   have e3 := fac_eval F 7 3
   have e4 := fac_eval F 7 4
@@ -100,7 +100,7 @@ theorem a1w_f7 (F : S0xFac 9 s0x_S24 x) (hs : 0 < oblX0 x 3) :
   nlinarith only [h1, mul_pos hs (neg_pos.2 n4)]
 
 /-- Facet `235`: `(c3 - a3 c5) (f6 x6 - f6 x1) = (a3 (b5 - 1) - (b3 - 1)) (-f6 x1)` on `a5 = 1`. -/
-theorem a1w_f6 (F : S0xFac 9 s0x_S24 x) (h5 : oblX0 x 5 = 1) :
+private theorem a1w_f6 (F : S0xFac 9 s0x_S24 x) (h5 : oblX0 x 5 = 1) :
     (oblX6 x 3 - oblX0 x 3 * oblX6 x 5) * (F.f 6 (x 6) - F.f 6 (x 1)) =
       (oblX0 x 3 * (oblX2 x 5 - 1) - (oblX2 x 3 - 1)) * (-F.f 6 (x 1)) := by
   have e3 := fac_eval F 6 3
@@ -141,7 +141,7 @@ theorem a1w_I1 {s t a3 b3 c3 a4 b4 c4 b5 c5 G06 G26 G66 r3 r4 : ℝ}
   linarith
 
 /-- **I2**: `r2 ≤ r5 → r5 < r3` (`r2 = G26`, `r5 = G06 + b5 G26 + c5 G66`), from `Br ≥ 0` and `c3 > a3 c5`. -/
-theorem a1w_I2 {a3 b3 c3 b5 c5 G06 G26 G66 r3 r5 : ℝ}
+private theorem a1w_I2 {a3 b3 c3 b5 c5 G06 G26 G66 r3 r5 : ℝ}
     (hr3 : r3 = a3 * G06 + b3 * G26 + c3 * G66) (hr5 : r5 = G06 + b5 * G26 + c5 * G66)
     (ha3 : 1 < a3) (hBr : 0 ≤ a3 * (b5 - 1) - (b3 - 1)) (hc : 0 < c3 - a3 * c5)
     (hG26 : G26 ≤ 0) (hG66 : 0 < G66) (h : G26 ≤ r5) : r5 < r3 := by
@@ -153,7 +153,7 @@ theorem a1w_I2 {a3 b3 c3 b5 c5 G06 G26 G66 r3 r5 : ℝ}
   linarith
 
 /-- **I3**: `r5 < r0 → r3 < max (r4, r5)`: `s (r3 - r4) + (1 - s)(r3 - r5) = (s + t - 1)(r5 - r0)`. -/
-theorem a1w_I3 {s t a3 b3 c3 a4 b4 c4 b5 c5 G06 G26 G66 r3 r4 r5 : ℝ}
+private theorem a1w_I3 {s t a3 b3 c3 a4 b4 c4 b5 c5 G06 G26 G66 r3 r4 r5 : ℝ}
     (ha3 : a3 = 1 + s * (a4 - 1)) (hb3 : b3 = s * b4 + t * b5) (hc3 : c3 = s * c4 + t * c5)
     (hr3 : r3 = a3 * G06 + b3 * G26 + c3 * G66) (hr4 : r4 = a4 * G06 + b4 * G26 + c4 * G66)
     (hr5 : r5 = G06 + b5 * G26 + c5 * G66) (hs0 : 0 < s) (hs1 : s < 1) (hst : 1 < s + t)
@@ -171,7 +171,7 @@ theorem a1w_I3 {s t a3 b3 c3 a4 b4 c4 b5 c5 G06 G26 G66 r3 r4 r5 : ℝ}
 /-! ### The views -/
 
 /-- `LexPos3 a b c` gives `0 ≤ a`. -/
-theorem a1w_lexPos3_nonneg {a b c : ℝ} (h : LexPos3 a b c) : 0 ≤ a := by
+private theorem a1w_lexPos3_nonneg {a b c : ℝ} (h : LexPos3 a b c) : 0 ≤ a := by
   rcases h with h | ⟨h, -⟩
   · exact h.le
   · exact h.ge

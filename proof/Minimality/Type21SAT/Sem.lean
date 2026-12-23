@@ -125,7 +125,7 @@ def Tt (e f : Nat) : S3 :=
   else if e < f then ((true, .tp e f), (true, .tq e f)) else ((true, .tp f e), (true, .tq f e))
 
 /-- `Tt` tells the truth at nonzero views. -/
-theorem Sg3_Tt (g : Geo) (e f : Nat) (hv : e = f → e < 21 → g.vv e ≠ 0) : Sg3 (rho g) (Tt e f) ⟪g.vv e, g.vv f⟫ := by
+private theorem Sg3_Tt (g : Geo) (e f : Nat) (hv : e = f → e < 21 → g.vv e ≠ 0) : Sg3 (rho g) (Tt e f) ⟪g.vv e, g.vv f⟫ := by
   unfold Tt
   by_cases h1 : e = f
   · subst h1
@@ -155,7 +155,7 @@ theorem inn3 (a b : ℝ³) : ⟪a, b⟫ = a 0 * b 0 + a 1 * b 1 + a 2 * b 2 := b
 
 /-- Four vectors of 3-space: the Cramer relation against any `w` (circuit orthogonality of a row, and
 Cramer on four normals). -/
-theorem four_dep (a b c d w : ℝ³) :
+private theorem four_dep (a b c d w : ℝ³) :
     det3 b c d * ⟪w, a⟫ + -det3 a c d * ⟪w, b⟫ + det3 a b d * ⟪w, c⟫ + -det3 a b c * ⟪w, d⟫ = 0 := by
   simp only [det3_expand, inn3]; ring
 
@@ -183,7 +183,7 @@ theorem row4_sound {T : Tab} {g : Geo} {ut un uf : Nat → Nat → Nat → Prop}
 /-- Three valued sign of depth at `a` minus depth at `b`, at view `e` (`ordS` of the encoder). -/
 def ordS (e a b : Nat) : S3 := if a < b then Tt e (EI a b) else negS (Tt e (EI b a))
 
-theorem EI_lt21 : ∀ a < 7, ∀ b < 7, a < b → EI a b < 21 := by decide
+private theorem EI_lt21 : ∀ a < 7, ∀ b < 7, a < b → EI a b < 21 := by decide
 
 /-- `ordS` tells the truth.  The view is only required to be nonzero when it is an edge (`e < 21`). -/
 theorem Sg3_ordS (g : Geo) (e a b : Nat) (hv : e < 21 → g.vv e ≠ 0) (hab : a ≠ b) (ha : a < 7) (hb : b < 7)
@@ -231,7 +231,7 @@ theorem cramer_sound {T : Tab} {g : Geo} {ut un uf : Nat → Nat → Nat → Pro
 
 /-- The line relation, real form: for `d1, d2` in the plane of the normal `A`, with
 `D = det(d1, d2, A)`, the view `A × B` is a combination of `d1`, `d2`. -/
-theorem line_id (A B d1 d2 w : ℝ³) (h1 : ⟪A, d1⟫ = 0) (h2 : ⟪A, d2⟫ = 0) :
+private theorem line_id (A B d1 d2 w : ℝ³) (h1 : ⟪A, d1⟫ = 0) (h2 : ⟪A, d2⟫ = 0) :
     det3 d1 d2 A * ⟪w, cross A B⟫ = ⟪A, A⟫ * (⟪B, d1⟫ * ⟪w, d2⟫ - ⟪B, d2⟫ * ⟪w, d1⟫) := by
   have e := (-(⟪w, d2⟫ * ⟪A, B⟫ - ⟪w, A⟫ * ⟪d2, B⟫))
   simp only [det3_expand, inn3, cross_apply_zero, cross_apply_one, cross_apply_two] at h1 h2 ⊢

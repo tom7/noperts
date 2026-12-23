@@ -93,7 +93,7 @@ theorem splitAny_of_cellApex (F : S0xFac 9 s0x_S24 x) (c : Cell24) {w : ℝ³}
     (fun t => by by_cases ht : t ∈ c.U <;> simp [ht]) c.cyc hcell hca hca1 hext hsep
 
 /-- The spin term of an Edge-Plane row does not change under `w ↦ -w` (same rim). -/
-theorem edgePlaneSpin_neg_view {k : ℕ} (X : ZMod k → ℝ³) (w : ℝ³) (a i j : ZMod k) :
+private theorem edgePlaneSpin_neg_view {k : ℕ} (X : ZMod k → ℝ³) (w : ℝ³) (a i j : ZMod k) :
     Split.edgePlaneSpin X (-w) a i j = Split.edgePlaneSpin X w a i j := by
   unfold Split.edgePlaneSpin
   have e1 : Split.det3 (X (i + 1) - X i) (cross (-w) (X j - X a)) (-w) =
@@ -107,7 +107,7 @@ theorem edgePlaneSpin_neg_view {k : ℕ} (X : ZMod k → ℝ³) (w : ℝ³) (a i
   rw [e1, e2, inner_neg_right, inner_neg_right, neg_div_neg_eq]
 
 /-- `HiddenInTriangles` does not depend on the sign of the view. -/
-theorem hiddenInTriangles_neg_view {n k : ℕ} [NeZero k] {y : Fin n → ℝ³} {w : ℝ³} {lab : ZMod k → Fin n}
+private theorem hiddenInTriangles_neg_view {n k : ℕ} [NeZero k] {y : Fin n → ℝ³} {w : ℝ³} {lab : ZMod k → Fin n}
     (h : Split.HiddenInTriangles y w lab) : Split.HiddenInTriangles y (-w) lab := fun m hm =>
   Split.Rev.hiddenInTriangles_rev y w lab h m (fun i => by simpa using hm (-i))
 
@@ -139,7 +139,7 @@ theorem edgePlaneAny_of_cellEP (F : S0xFac 9 s0x_S24 x) (c : Cell24) {w : ℝ³}
 /-! ## Hidden vertices -/
 
 /-- A projected triangle at `-w` is a projected triangle at `w` (order `p, r, q`). -/
-theorem tri_of_neg_view {p q r y w : ℝ³}
+private theorem tri_of_neg_view {p q r y w : ℝ³}
     (h1 : 0 < Split.det3 (q - p) (r - p) (-w)) (h2 : 0 < Split.det3 (q - p) (y - p) (-w))
     (h3 : 0 < Split.det3 (r - q) (y - q) (-w)) (h4 : 0 < Split.det3 (p - r) (y - r) (-w)) :
     0 < Split.det3 (r - p) (q - p) w ∧ 0 < Split.det3 (r - p) (y - p) w ∧
@@ -161,7 +161,7 @@ theorem tri_of_neg_view {p q r y w : ℝ³}
 /-- **Degree-3 hidden vertex, either sign** (`TwoCone.hidden_of_three_facets` for both signs): if the three facets
 `t0 ∋ v, p0, p1`, `t1 ∋ v, p1, p2`, `t2 ∋ v, p2, p0` around `v` have one strict sign at `w`, then `x v` is strictly
 inside a projected triangle of `x`.  (`TwoCone.hidden_four_of_cell` is the instance `v = 4`, positive sign.) -/
-theorem hidden_of_three_facets_sign (F : S0xFac 9 s0x_S24 x) {w : ℝ³}
+private theorem hidden_of_three_facets_sign (F : S0xFac 9 s0x_S24 x) {w : ℝ³}
     (v p0 p1 p2 : Fin 7) (t0 t1 t2 : Fin 9)
     (hv0 : v ∈ s0x_S24 t0) (hp00 : p0 ∈ s0x_S24 t0) (hp10 : p1 ∈ s0x_S24 t0) (hp20 : p2 ∉ s0x_S24 t0)
     (hv1 : v ∈ s0x_S24 t1) (hp11 : p1 ∈ s0x_S24 t1) (hp21 : p2 ∈ s0x_S24 t1) (hp01 : p0 ∉ s0x_S24 t1)

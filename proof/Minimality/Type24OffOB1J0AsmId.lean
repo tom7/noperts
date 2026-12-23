@@ -75,7 +75,7 @@ theorem j0asm_E_neg (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   nlinarith
 
 -- from h_j0asm_band_2.lean
-theorem j0asm_band_E_neg (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem j0asm_band_E_neg (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t) :
     (1 - oblX6 x 4) * vmGa x + a131nC2 x s * oblX6 x 4 < 0 := by
   obtain ⟨h1, h2, h3⟩ := hRA
@@ -106,7 +106,7 @@ theorem j0asm_band_E_neg (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   nlinarith
 
 /-- The band conclusion from the sign identity `E < 0`. -/
-theorem j0asm_band_of_E (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem j0asm_band_of_E (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hE : (1 - oblX6 x 4) * vmGa x + a131nC2 x s * oblX6 x 4 < 0) :
     ¬ (a131nC2 x s < 0 ∧ 0 < oblX6 x 4 ∧ oblX6 x 4 < 1 ∧ -a131nC2 x s * vmA x ≤ vmGa x * vmC x ∧

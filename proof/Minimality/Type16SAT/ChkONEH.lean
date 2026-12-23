@@ -30,7 +30,7 @@ namespace Minimality.H16K.SAT
 open Minimality.H16T.SAT Minimality.H16.SAT Minimality.H29.SAT
 
 /-- Every row of core ONEH passes the check. -/
-theorem allOKONEH : ∀ ch ∈ rowsONEH, ∀ n ∈ ch, rowSK2X unitsONEH clauseONEH clause2ONEH chunksONEH n = true := by
+private theorem allOKONEH : ∀ ch ∈ rowsONEH, ∀ n ∈ ch, rowSK2X unitsONEH clauseONEH clause2ONEH chunksONEH n = true := by
   intro ch hch n hn
   simp only [rowsONEH, List.mem_cons, List.not_mem_nil, or_false] at hch
   rcases hch with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
@@ -54,7 +54,7 @@ theorem allOKONEH : ∀ ch ∈ rowsONEH, ∀ n ∈ ch, rowSK2X unitsONEH clauseO
 variable {x : Fin 7 → ℝ³}
 
 /-- The unit of core ONEH holds when `0 ≤ [0126]`. -/
-theorem unitsONEH_true (F : S0xFac 8 V2.fIdx x) (h : 0 ≤ br16 x 0 1 2 6) :
+private theorem unitsONEH_true (F : S0xFac 8 V2.fIdx x) (h : 0 ≤ br16 x 0 1 2 6) :
     ∀ l ∈ unitsONEH, evalW (rhoW (geoF F)) l = true := by
   intro l hl
   have e0 : (geoF F).x 0 = x 0 := geoF_x F 0
@@ -67,7 +67,7 @@ theorem unitsONEH_true (F : S0xFac 8 V2.fIdx x) (h : 0 ≤ br16 x 0 1 2 6) :
   simpa [evalL, Minimality.H16.SAT.rho, Minimality.H16.SAT.Geo.atom, br16, e0, e1, e2, e6] using h
 
 /-- The first case clause of core ONEH holds off `OnPL16`. -/
-theorem clauseONEH_true (F : S0xFac 8 V2.fIdx x) (hC : 0 < C16 x) (h : ¬ OnPL16 x F) :
+private theorem clauseONEH_true (F : S0xFac 8 V2.fIdx x) (hC : 0 < C16 x) (h : ¬ OnPL16 x F) :
     HoldsW (rhoW (geoF F)) clauseONEH := by
   have e0 : (geoF F).x 0 = x 0 := geoF_x F 0
   have e1 : (geoF F).x 1 = x 1 := geoF_x F 1
@@ -164,7 +164,7 @@ theorem clauseONEH_true (F : S0xFac 8 V2.fIdx x) (hC : 0 < C16 x) (h : ¬ OnPL16
     simpa [evalL, Minimality.H16.SAT.rho, Minimality.H16.SAT.Geo.atom, br16, e0, e1, e3, e4] using h
 
 /-- The second case clause of core ONEH holds off the `sigma16` image of `OnPL16`. -/
-theorem clause2ONEH_true (F : S0xFac 8 V2.fIdx x) (hC : 0 < C16 x) (h : ¬ OnPL16 (x ∘ sigma16) (sigFac F)) :
+private theorem clause2ONEH_true (F : S0xFac 8 V2.fIdx x) (hC : 0 < C16 x) (h : ¬ OnPL16 (x ∘ sigma16) (sigFac F)) :
     HoldsW (rhoW (geoF F)) clause2ONEH := by
   have e0 : (geoF F).x 0 = x 0 := geoF_x F 0
   have e1 : (geoF F).x 1 = x 1 := geoF_x F 1

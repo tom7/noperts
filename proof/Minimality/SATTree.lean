@@ -39,7 +39,7 @@ def look (t : KT α) (x : Nat) : Option α :=
   KT.rec (motive := fun _ => Option α) none
     (fun _ k v _ il ir => bif Nat.beq x k then some v else bif Nat.ble x k then il else ir) t
 
-theorem look_eq (x : Nat) :
+private theorem look_eq (x : Nat) :
     ∀ (t : KT α), ((toList t).map Prod.fst).Pairwise (· < ·) →
       look t x = ((toList t).find? (fun p => Nat.beq p.1 x)).map Prod.snd
   | .leaf, _ => rfl

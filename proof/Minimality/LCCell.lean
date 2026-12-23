@@ -37,35 +37,35 @@ theorem inn3 (u v : ℝ³) : ⟪u, v⟫ = u 0 * v 0 + u 1 * v 1 + u 2 * v 2 := b
   simp [PiLp.inner_apply, Fin.sum_univ_three]; ring
 
 /-- Four-vector identity, paired with `N`. -/
-theorem det3_normal_id (N e y w : ℝ³) :
+private theorem det3_normal_id (N e y w : ℝ³) :
     ⟪N, N⟫ * det3 e y w + det3 N e w * ⟪N, y⟫ = det3 N y w * ⟪N, e⟫ + det3 N e y * ⟪N, w⟫ := by
   simp only [det3_expand, inn3]; ring
 
 /-- For `N ⊥ e`, `N ⊥ w`: `|N|^2 det3 e y w = -det3 N e w ⟪N, y⟫`. -/
-theorem det3_normal (N e y w : ℝ³) (he : ⟪N, e⟫ = 0) (hw : ⟪N, w⟫ = 0) :
+private theorem det3_normal (N e y w : ℝ³) (he : ⟪N, e⟫ = 0) (hw : ⟪N, w⟫ = 0) :
     ⟪N, N⟫ * det3 e y w = -(det3 N e w * ⟪N, y⟫) := by
   have h := det3_normal_id N e y w
   rw [he, hw, mul_zero, mul_zero, add_zero] at h
   linarith
 
 /-- Triangle identity: the orientation of `A B C` read from edge `AB` or edge `BC`. -/
-theorem det3_tri (A B C w : ℝ³) : det3 (B - A) (C - A) w = det3 (C - B) (A - B) w := by
+private theorem det3_tri (A B C w : ℝ³) : det3 (B - A) (C - A) w = det3 (C - B) (A - B) w := by
   simp only [det3_expand, PiLp.sub_apply]; ring
 
 /-- The chord row at the foot view is the apex row of the facet. -/
-theorem det3_chord (N A B C : ℝ³) :
+private theorem det3_chord (N A B C : ℝ³) :
     det3 N (B - A) (footVec A B C) = -det3 (B - A) (C - A) N := by
   rw [footVec_eq]
   simp only [det3_expand, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]; ring
 
-theorem det3_crossL (A B Y u : ℝ³) :
+private theorem det3_crossL (A B Y u : ℝ³) :
     det3 (cross A B) Y u = ⟪A, Y⟫ * ⟪B, u⟫ - ⟪B, Y⟫ * ⟪A, u⟫ := by
   simp only [det3_expand, inn3, cross_apply_zero, cross_apply_one, cross_apply_two]; ring
 
-theorem det3_smulL (μ : ℝ) (A Y u : ℝ³) : det3 (μ • A) Y u = μ * det3 A Y u := by
+private theorem det3_smulL (μ : ℝ) (A Y u : ℝ³) : det3 (μ • A) Y u = μ * det3 A Y u := by
   simp only [det3_expand, PiLp.smul_apply, smul_eq_mul]; ring
 
-theorem pos_of_sign (σ a b : ℝ) (hab : 0 < a * b) (hb : 0 < σ * b) : 0 < σ * a := by
+private theorem pos_of_sign (σ a b : ℝ) (hab : 0 < a * b) (hb : 0 < σ * b) : 0 < σ * a := by
   have h := mul_pos hab hb
   have e : a * b * (σ * b) = σ * a * (b * b) := by ring
   rw [e] at h
@@ -73,7 +73,7 @@ theorem pos_of_sign (σ a b : ℝ) (hab : 0 < a * b) (hb : 0 < σ * b) : 0 < σ 
   have := mul_nonpos_of_nonpos_of_nonneg (not_lt.1 hn) (mul_self_nonneg b)
   linarith
 
-theorem natCast_ne_zero {k j : ℕ} [NeZero k] (h1 : 1 ≤ j) (h2 : j < k) : ((j : ℕ) : ZMod k) ≠ 0 := by
+private theorem natCast_ne_zero {k j : ℕ} [NeZero k] (h1 : 1 ≤ j) (h2 : j < k) : ((j : ℕ) : ZMod k) ≠ 0 := by
   intro h
   have := congrArg ZMod.val h
   rw [ZMod.val_natCast, ZMod.val_zero, Nat.mod_eq_of_lt h2] at this
@@ -84,7 +84,7 @@ theorem natCast_ne_zero {k j : ℕ} [NeZero k] (h1 : 1 ≤ j) (h2 : j < k) : ((j
 variable {n m : ℕ} {S : Fin m → Finset (Fin n)} {x : Fin n → ℝ³}
 
 /-- `Q`-positivity of a vertex off a silhouette edge at `p` (`A` up, `B` down at `u`). -/
-theorem edgeQ_pos (F : S0xFac m S x) {A B : Fin m} {p y : Fin n} {u : ℝ³}
+private theorem edgeQ_pos (F : S0xFac m S x) {A B : Fin m} {p y : Fin n} {u : ℝ³}
     (hA : 0 < ⟪F.N A, u⟫) (hB : ⟪F.N B, u⟫ < 0) (hpA : p ∈ S A) (hpB : p ∈ S B)
     (hy : y ∉ S A ∨ y ∉ S B) :
     0 < ⟪F.N A, x y - x p⟫ * ⟪F.N B, u⟫ - ⟪F.N B, x y - x p⟫ * ⟪F.N A, u⟫ := by
@@ -142,7 +142,7 @@ instance {k : ℕ} [NeZero k] (S : Fin m → Finset (Fin n)) (c : ZMod k → Fin
 def EdgeRows {k : ℕ} (x : Fin n → ℝ³) (r : ZMod k → Fin n) (σ : ℝ) (u : ℝ³) (i : ZMod k) : Prop :=
   ∀ q : Fin n, q ≠ r i → q ≠ r (i + 1) → 0 < σ * det3 (x (r (i + 1)) - x (r i)) (x q - x (r i)) u
 
-theorem path_same_sign (F : S0xFac m S x) (hx : Function.Injective x) {k : ℕ} [NeZero k]
+private theorem path_same_sign (F : S0xFac m S x) (hx : Function.Injective x) {k : ℕ} [NeZero k]
     (hk : 3 ≤ k) (r : ZMod k → Fin n) (hr : Function.Injective r) {U Dn : Finset (Fin m)}
     (hcyc : S0xPathUD S r U Dn) {u : ℝ³} (hcell : CellAt F U Dn u) {i : ZMod k} (hi : i ≠ 0)
     {y y' : Fin n} (hy1 : y ≠ r i) (hy2 : y ≠ r (i + 1)) (hy1' : y' ≠ r i) (hy2' : y' ≠ r (i + 1)) :

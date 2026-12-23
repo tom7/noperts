@@ -24,15 +24,15 @@ theorem inner_M_pos (F : S0xFac 9 s0x_S24 x) : 0 < ⟪x 4 - x 0, x 4 - x 0⟫ :=
   have hx := Minimality.H24.SAT.inj_of_fac F
   exact real_inner_self_pos.2 (sub_ne_zero.mpr (hx.ne (by decide)))
 
-theorem inner_v_pos (F : S0xFac 9 s0x_S24 x) : 0 < ⟪x 3 - x 6, x 3 - x 6⟫ := by
+private theorem inner_v_pos (F : S0xFac 9 s0x_S24 x) : 0 < ⟪x 3 - x 6, x 3 - x 6⟫ := by
   have hx := Minimality.H24.SAT.inj_of_fac F
   exact real_inner_self_pos.2 (sub_ne_zero.mpr (hx.ne (by decide)))
 
-theorem n4_M (F : S0xFac 9 s0x_S24 x) : ⟪F.N 4, x 4 - x 0⟫ = 0 := by
+private theorem n4_M (F : S0xFac 9 s0x_S24 x) : ⟪F.N 4, x 4 - x 0⟫ = 0 := by
   rw [← F.hN, F.zero 4 4 (by decide), F.zero 4 0 (by decide)]; ring
 
 /-- strict Cauchy-Schwarz when `n . M = 0 > n . N`. -/
-theorem cs_pure (M N n : ℝ³) (hM : 0 < ⟪M, M⟫) (hnM : ⟪n, M⟫ = 0) (hnN : ⟪n, N⟫ < 0) :
+private theorem cs_pure (M N n : ℝ³) (hM : 0 < ⟪M, M⟫) (hnM : ⟪n, M⟫ = 0) (hnN : ⟪n, N⟫ < 0) :
     ⟪M, N⟫ ^ 2 < ⟪M, M⟫ * ⟪N, N⟫ := by
   have hw : N - (⟪M, N⟫ / ⟪M, M⟫) • M ≠ 0 := by
     intro h
@@ -89,17 +89,17 @@ theorem exists_lam {s t b4 b5 M2 : ℝ} (hs : 1 < s) (ht : 0 < t) (hb5 : 0 < b5)
 
 def ppA : ZMod 5 → Fin 7 := ![0, 4, 3, 2, 5]
 def ppB : ZMod 6 → Fin 7 := ![0, 4, 3, 6, 2, 5]
-theorem ppA_inj : Function.Injective ppA := by decide
-theorem ppB_inj : Function.Injective ppB := by decide
-theorem ppA_cyc : S0xCycUD s0x_S24 ppA {3, 6} {0, 1, 2, 4, 5, 7, 8} := by decide +kernel
-theorem ppB_cyc : S0xCycUD s0x_S24 ppB {3, 6, 7} {0, 1, 2, 4, 5, 8} := by decide +kernel
+private theorem ppA_inj : Function.Injective ppA := by decide
+private theorem ppB_inj : Function.Injective ppB := by decide
+private theorem ppA_cyc : S0xCycUD s0x_S24 ppA {3, 6} {0, 1, 2, 4, 5, 7, 8} := by decide +kernel
+private theorem ppB_cyc : S0xCycUD s0x_S24 ppB {3, 6, 7} {0, 1, 2, 4, 5, 8} := by decide +kernel
 example : pairsRU 5 [(1, 0), (2, 1), (3, 2), (3, 4), (4, 0)] = true := by decide
 example : pairsRU 6 [(1, 0), (2, 1), (3, 2), (4, 5), (5, 0)] = true := by decide
 
-theorem lp_down {a b c : ℝ} (h : a < 0) : LexPos3 (-a) b c := Or.inl (neg_pos.2 h)
+private theorem lp_down {a b c : ℝ} (h : a < 0) : LexPos3 (-a) b c := Or.inl (neg_pos.2 h)
 
 /-- the closer on the rim `0-4-3-2-5` (7 down). -/
-theorem ppA_closer (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
+private theorem ppA_closer (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
     (f3 : FU F b d e 3) (f6 : FU F b d e 6)
     (g0 : FD F b d e 0) (g1 : FD F b d e 1) (g2 : FD F b d e 2) (g4 : FD F b d e 4) (g5 : FD F b d e 5)
     (g7 : FD F b d e 7) (g8 : FD F b d e 8)
@@ -123,7 +123,7 @@ theorem ppA_closer (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
     · exact h50
 
 /-- the closer on the rim `0-4-3-6-2-5` (7 up). -/
-theorem ppB_closer (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
+private theorem ppB_closer (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
     (f3 : FU F b d e 3) (f6 : FU F b d e 6) (f7 : FU F b d e 7)
     (g0 : FD F b d e 0) (g1 : FD F b d e 1) (g2 : FD F b d e 2) (g4 : FD F b d e 4) (g5 : FD F b d e 5)
     (g8 : FD F b d e 8)

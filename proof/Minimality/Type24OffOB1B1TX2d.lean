@@ -30,18 +30,18 @@ variable {x : Fin 7 → ℝ³}
 /-- The diagonal view `u = x4 - x5` in the plane of facet `0345`. -/
 noncomputable def b1tx2dgU (x : Fin 7 → ℝ³) : ℝ³ := x 4 - x 5
 
-theorem b1tx2dg_mid4 (x0 x3 x4 x5 : ℝ³) (s t : ℝ)
+private theorem b1tx2dg_mid4 (x0 x3 x4 x5 : ℝ³) (s t : ℝ)
     (hd : x3 - x0 = s • (x4 - x0) + t • (x5 - x0)) (hst : 0 < s + t) :
     x4 = x0 + (1 / (s + t)) • (x3 - x0) + (t / (s + t)) • (x4 - x5) := by
   rw [hd]; match_scalars <;> field_simp <;> ring
 
-theorem b1tx2dg_mid5 (x0 x3 x4 x5 : ℝ³) (s t : ℝ)
+private theorem b1tx2dg_mid5 (x0 x3 x4 x5 : ℝ³) (s t : ℝ)
     (hd : x3 - x0 = s • (x4 - x0) + t • (x5 - x0)) (hst : 0 < s + t) :
     x5 = x0 + (1 / (s + t)) • (x3 - x0) + (-s / (s + t)) • (x4 - x5) := by
   rw [hd]; match_scalars <;> field_simp <;> ring
 
 /-- `s + t > 1` (convexity of the quad `0 4 3 5`, from facet `346`). -/
-theorem b1tx2dg_st (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem b1tx2dg_st (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) : 1 < s + t := by
   have h := congrArg (fun v => ⟪F.N 8, v⟫) hd
   simp only [inner_add_right, real_inner_smul_right, F.inner_sub, F.zero 8 3 (by decide),

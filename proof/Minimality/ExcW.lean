@@ -16,22 +16,22 @@ namespace Minimality.ExcWProof
 
 variable {x : Fin 7 → ℝ³}
 
-theorem ll3_of {b d e : ℝ³} {v w : Fin 7} (h0 : ⟪x v, b⟫ = ⟪x w, b⟫) (h1 : ⟪x v, d⟫ = ⟪x w, d⟫)
+private theorem ll3_of {b d e : ℝ³} {v w : Fin 7} (h0 : ⟪x v, b⟫ = ⟪x w, b⟫) (h1 : ⟪x v, d⟫ = ⟪x w, d⟫)
     (h2 : ⟪x v, e⟫ < ⟪x w, e⟫) : LL x b d e v w :=
   Or.inr ⟨by simpa [sub_eq_zero] using h0.symm, Or.inr ⟨by simpa [sub_eq_zero] using h1.symm,
     by simpa using h2⟩⟩
 
-theorem n7_E' (F : S0xFac 9 s0x_S24 x) : ⟪F.N 7, x 2 - x 6⟫ = 0 := by
+private theorem n7_E' (F : S0xFac 9 s0x_S24 x) : ⟪F.N 7, x 2 - x 6⟫ = 0 := by
   have := n7_E F
   have e2 : x 2 - x 6 = -(x 6 - x 2) := by abel
   rw [e2, inner_neg_right, this]; simp
 
-theorem n2_E' (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 2, x 2 - x 6⟫ := by
+private theorem n2_E' (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 2, x 2 - x 6⟫ := by
   have := n2_E F
   have e2 : x 2 - x 6 = -(x 6 - x 2) := by abel
   rw [e2, inner_neg_right]; linarith
 
-theorem n7_pos' (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 7, F.N 7⟫ := by
+private theorem n7_pos' (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 7, F.N 7⟫ := by
   have := n7_pos F
   rwa [inner_neg_right, neg_neg] at this
 
@@ -103,13 +103,13 @@ theorem rimS_close (F : S0xFac 9 s0x_S24 x) (hS : U36g.Sig6 F) (h2 : 0 < ⟪F.N 
           rcases hp with rfl | rfl | rfl | rfl
           exacts [l46, h05, l52, h]) (by decide)
 
-theorem key26 (F : S0xFac 9 s0x_S24 x) : ⟪x 2, x 6 - x 2⟫ < ⟪x 6, x 6 - x 2⟫ := by
+private theorem key26 (F : S0xFac 9 s0x_S24 x) : ⟪x 2, x 6 - x 2⟫ < ⟪x 6, x 6 - x 2⟫ := by
   have hx := Minimality.H24.SAT.inj_of_fac F
   have hpos : 0 < ⟪x 6 - x 2, x 6 - x 2⟫ := real_inner_self_pos.2 (sub_ne_zero.2 (hx.ne (by decide)))
   have := inner_sub_left (𝕜 := ℝ) (x 6) (x 2) (x 6 - x 2)
   linarith
 
-theorem exR_tilt (F : S0xFac 9 s0x_S24 x) (hS : U36g.Sig6 F) (h2 : 0 < ⟪F.N 2, Vv x⟫)
+private theorem exR_tilt (F : S0xFac 9 s0x_S24 x) (hS : U36g.Sig6 F) (h2 : 0 < ⟪F.N 2, Vv x⟫)
     (h4 : 0 < ⟪F.N 4, Vv x⟫)
     (hOP : ⟪x 0, Vv x⟫ < ⟪x 2, Vv x⟫) (hSO : ⟪x 5, Vv x⟫ ≤ ⟪x 0, Vv x⟫)
     (hR : ⟪x 4, Vv x⟫ = ⟪x 0, Vv x⟫)
@@ -139,7 +139,7 @@ theorem exR_tilt (F : S0xFac 9 s0x_S24 x) (hS : U36g.Sig6 F) (h2 : 0 < ⟪F.N 2,
     have := hM (-F.N 7)
     linarith
 
-theorem exS_tilt (F : S0xFac 9 s0x_S24 x) (hS : U36g.Sig6 F) (h2 : 0 < ⟪F.N 2, Vv x⟫)
+private theorem exS_tilt (F : S0xFac 9 s0x_S24 x) (hS : U36g.Sig6 F) (h2 : 0 < ⟪F.N 2, Vv x⟫)
     (h4 : 0 < ⟪F.N 4, Vv x⟫)
     (hOP : ⟪x 0, Vv x⟫ < ⟪x 2, Vv x⟫) (hRO : ⟪x 4, Vv x⟫ ≤ ⟪x 0, Vv x⟫)
     (hS5 : ⟪x 5, Vv x⟫ = ⟪x 0, Vv x⟫)
@@ -184,7 +184,7 @@ theorem Tv_eq (x : Fin 7 → ℝ³) (τ : ℝ) :
   have hV : Vv x = (x 2 - x 3) - footLam (x 2) (x 6) (x 3) • (x 2 - x 6) := footVec_eq _ _ _
   unfold Tv; rw [hV]; module
 
-theorem Tsigns (F : S0xFac 9 s0x_S24 x) {κ : ℝ} (hκ0 : 0 < κ) (hκ1 : κ < 1) (hκr : κ < oblX6 x 3)
+private theorem Tsigns (F : S0xFac 9 s0x_S24 x) {κ : ℝ} (hκ0 : 0 < κ) (hκ1 : κ < 1) (hκr : κ < oblX6 x 3)
     (hκq : 1 - oblX2 x 3 < κ) :
     ⟪F.N 0, Tv x κ⟫ < 0 ∧ ⟪F.N 1, Tv x κ⟫ < 0 ∧ ⟪F.N 5, Tv x κ⟫ < 0 ∧ 0 < ⟪F.N 3, Tv x κ⟫ ∧
       0 < ⟪F.N 6, Tv x κ⟫ ∧ 0 < ⟪F.N 8, Tv x κ⟫ ∧ ⟪F.N 7, Tv x κ⟫ = 0 := by
@@ -219,13 +219,13 @@ theorem inner_Tv (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (τ : ℝ) :
     ⟪F.N t, Tv x (footLam (x 2) (x 6) (x 3) - τ)⟫ = -⟪F.N t, Vv x⟫ + τ * ⟪F.N t, x 6 - x 2⟫ := by
   rw [Tv_eq, inner_add_right, inner_neg_right, real_inner_smul_right]
 
-theorem inner_E_V (F : S0xFac 9 s0x_S24 x) : ⟪x 6 - x 2, Vv x⟫ = 0 := by
+private theorem inner_E_V (F : S0xFac 9 s0x_S24 x) : ⟪x 6 - x 2, Vv x⟫ = 0 := by
   have hx := Minimality.H24.SAT.inj_of_fac F
   have e26 : ⟪x 2, Vv x⟫ = ⟪x 6, Vv x⟫ := footVec_tie (hx.ne (by decide))
   rw [inner_sub_left]; linarith
 
 /-- the final step of both parallel cases, given the depth data `z6(T) - z2(T)` and `z0(T) - z6 or z2` -/
-theorem Tclose_R (F : S0xFac 9 s0x_S24 x) {T : ℝ³}
+private theorem Tclose_R (F : S0xFac 9 s0x_S24 x) {T : ℝ³}
     (hU : ∀ t ∈ ({3, 4, 6, 7, 8} : Finset (Fin 9)), LexPos3 ⟪F.N t, T⟫ ⟪F.N t, x 6 - x 2⟫ ⟪F.N t, F.N 7⟫)
     (hD : ∀ t ∈ ({0, 1, 2, 5} : Finset (Fin 9)), LexPos3 (-⟪F.N t, T⟫) (-⟪F.N t, x 6 - x 2⟫) (-⟪F.N t, F.N 7⟫))
     (h26 : ⟪x 2, T⟫ < ⟪x 6, T⟫) (h60 : ⟪x 6, T⟫ < ⟪x 0, T⟫) : Gen.LexAny F := by
@@ -235,7 +235,7 @@ theorem Tclose_R (F : S0xFac 9 s0x_S24 x) {T : ℝ³}
         rcases hp with rfl | rfl
         exacts [ll_of_lt h26, ll_of_lt h60]) (by decide)
 
-theorem Tclose_S (F : S0xFac 9 s0x_S24 x) {T : ℝ³}
+private theorem Tclose_S (F : S0xFac 9 s0x_S24 x) {T : ℝ³}
     (hU : ∀ t ∈ ({2, 3, 6, 7, 8} : Finset (Fin 9)), LexPos3 ⟪F.N t, T⟫ ⟪F.N t, x 2 - x 6⟫ ⟪F.N t, F.N 7⟫)
     (hD : ∀ t ∈ ({0, 1, 4, 5} : Finset (Fin 9)), LexPos3 (-⟪F.N t, T⟫) (-⟪F.N t, x 2 - x 6⟫) (-⟪F.N t, F.N 7⟫))
     (h62 : ⟪x 6, T⟫ < ⟪x 2, T⟫) (h20 : ⟪x 2, T⟫ < ⟪x 0, T⟫) : Gen.LexAny F := by

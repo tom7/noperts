@@ -50,7 +50,7 @@ theorem ev_pos_pow {f : ℝ → ℝ} (m : ℕ) (g0 : ℝ) (g1 : ℝ → ℝ) (hg
   rw [hfg]; exact mul_pos (pow_pos (Set.mem_Ioi.1 hs0) m) hs
 
 /-- `c₀ + s^m (g₁ + s g₂ s)` with `c₀ ≥ 0`, `g₁ > 0` is eventually positive. -/
-theorem ev_pos_add {f : ℝ → ℝ} (c0 : ℝ) (m : ℕ) (g1 : ℝ) (g2 : ℝ → ℝ) (hg : Continuous g2)
+private theorem ev_pos_add {f : ℝ → ℝ} (c0 : ℝ) (m : ℕ) (g1 : ℝ) (g2 : ℝ → ℝ) (hg : Continuous g2)
     (hc : 0 ≤ c0) (h1 : 0 < g1) (hfg : ∀ s, f s = c0 + s ^ m * (g1 + s * g2 s)) :
     ∀ᶠ s in 𝓝[>] (0:ℝ), 0 < f s := by
   filter_upwards [ev_pos_pow (f := fun s => s ^ m * (g1 + s * g2 s)) m g1 g2 hg h1 (fun _ => rfl)]
@@ -79,7 +79,7 @@ macro_rules
 /-! ### Rows (TiltCert shape: `y₀`, `y₁` and the point) -/
 
 /-- Row of `c`: `y₀ = M`, `y₁ = J` (quadrant). -/
-theorem row_c (L H κ : ℝ) (hL : 0 < L) (hH : 0 < H) :
+private theorem row_c (L H κ : ℝ) (hL : 0 < L) (hH : 0 < H) :
     ∀ᶠ s in 𝓝[>] (0:ℝ), 0 < det3 (pt 0 L 0 - pt 0 0 0) (pt 0 0 H - pt 0 0 0) (U s) ∧
       0 < det3 (pt 0 L 0 - pt 0 0 0) (cross (Om κ) (pt 0 0 0) + Tau L s) (U s) ∧
       0 < det3 (pt 0 0 0 - pt 0 0 H) (cross (Om κ) (pt 0 0 0) + Tau L s) (U s) :=
@@ -91,7 +91,7 @@ theorem row_c (L H κ : ℝ) (hL : 0 < L) (hH : 0 < H) :
     (fun s => by corner_simp; ring))
 
 /-- Row of `J`: `y₀ = c`, `y₁ = M`. -/
-theorem row_J (L H κ : ℝ) (hL : 0 < L) (hH : 0 < H) :
+private theorem row_J (L H κ : ℝ) (hL : 0 < L) (hH : 0 < H) :
     ∀ᶠ s in 𝓝[>] (0:ℝ), 0 < det3 (pt 0 0 H - pt 0 L 0) (pt 0 0 0 - pt 0 L 0) (U s) ∧
       0 < det3 (pt 0 0 H - pt 0 L 0) (cross (Om κ) (pt 0 L 0) + Tau L s) (U s) ∧
       0 < det3 (pt 0 L 0 - pt 0 0 0) (cross (Om κ) (pt 0 L 0) + Tau L s) (U s) :=
@@ -103,7 +103,7 @@ theorem row_J (L H κ : ℝ) (hL : 0 < L) (hH : 0 < H) :
     (fun s => by corner_simp; ring))
 
 /-- Row of `M`: `y₀ = q` (a point beyond `M`, uses (Om)), `y₁ = c`. -/
-theorem row_M (L H κ : ℝ) (q : ℝ³) (hL : 0 < L) (hH : 0 < H) (hκ : 0 < κ) (hq0 : 0 < q 0)
+private theorem row_M (L H κ : ℝ) (q : ℝ³) (hL : 0 < L) (hH : 0 < H) (hκ : 0 < κ) (hq0 : 0 < q 0)
     (hq1 : 0 ≤ q 1) (hq2 : H < q 2) :
     ∀ᶠ s in 𝓝[>] (0:ℝ), 0 < det3 (pt 0 0 0 - pt 0 0 H) (q - pt 0 0 H) (U s) ∧
       0 < det3 (pt 0 0 0 - pt 0 0 H) (cross (Om κ) (pt 0 0 H) + Tau L s) (U s) ∧
@@ -134,7 +134,7 @@ theorem row_A (L H : ℝ) (p : ℝ³) (hL : 0 < L) (hH : 0 < H) (h0 : 0 < p 0) (
 
 /-- The second determinant of the row of a deep point beyond the hypotenuse, `H < κ p₁`
 (the case `p₁ > 0`). -/
-theorem rowB_mid_pos (L H κ : ℝ) (p : ℝ³) (h0 : 0 < p 0) (h2 : 0 ≤ p 2)
+private theorem rowB_mid_pos (L H κ : ℝ) (p : ℝ³) (h0 : 0 < p 0) (h2 : 0 ≤ p 2)
     (hK2 : H < κ * p 1) :
     ∀ᶠ s in 𝓝[>] (0:ℝ), 0 < det3 (pt 0 0 H - p) (cross (Om κ) p + Tau L s) (U s) :=
   ev_pos_pow 0 (p 0 * (κ * p 1 + p 2 - H))
@@ -143,7 +143,7 @@ theorem rowB_mid_pos (L H κ : ℝ) (p : ℝ³) (h0 : 0 < p 0) (h2 : 0 ≤ p 2)
     (by fun_prop) (mul_pos h0 (by linarith)) (fun s => by corner_simp; ring)
 
 /-- The same, `p₁ = 0` (then `p₂ ≥ H`; the order `s⁰` term vanishes at `p₂ = H`). -/
-theorem rowB_mid_zero (L H κ : ℝ) (p : ℝ³) (hL : 0 < L) (hκ : 0 < κ) (h0 : 0 < p 0)
+private theorem rowB_mid_zero (L H κ : ℝ) (p : ℝ³) (hL : 0 < L) (hκ : 0 < κ) (h0 : 0 < p 0)
     (h1 : p 1 = 0) (h2 : H ≤ p 2) (hH : 0 < H) :
     ∀ᶠ s in 𝓝[>] (0:ℝ), 0 < det3 (pt 0 0 H - p) (cross (Om κ) p + Tau L s) (U s) := by
   have hp2 : 0 < p 2 := lt_of_lt_of_le hH h2
@@ -155,7 +155,7 @@ theorem rowB_mid_zero (L H κ : ℝ) (p : ℝ³) (hL : 0 < L) (hκ : 0 < κ) (h0
     (fun s => by corner_simp; simp only [h1]; ring)
 
 /-- Row of a deep point beyond the hypotenuse (`H p₁ + L p₂ ≥ L H`): `y₀ = J`, `y₁ = M`. -/
-theorem row_B (L H κ : ℝ) (p : ℝ³) (hL : 0 < L) (hH : 0 < H) (hκ : 0 < κ) (h0 : 0 < p 0)
+private theorem row_B (L H κ : ℝ) (p : ℝ³) (hL : 0 < L) (hH : 0 < H) (hκ : 0 < κ) (h0 : 0 < p 0)
     (h1 : 0 ≤ p 1) (h2 : 0 ≤ p 2) (hB : L * H ≤ H * p 1 + L * p 2)
     (hK1 : p 2 < κ * (L - p 1)) (hK2 : 0 < p 1 → H < κ * p 1) :
     ∀ᶠ s in 𝓝[>] (0:ℝ), 0 < det3 (pt 0 0 H - p) (pt 0 L 0 - p) (U s) ∧
@@ -176,7 +176,7 @@ theorem row_B (L H κ : ℝ) (p : ℝ³) (hL : 0 < L) (hH : 0 < H) (hκ : 0 < κ
 /-! ### Assembly -/
 
 /-- The corner lemma with the slope `κ` given. -/
-theorem corner_core_kappa {n : ℕ} (x : Fin n → ℝ³) (c J M : Fin n) (L H κ : ℝ) (hL : 0 < L)
+private theorem corner_core_kappa {n : ℕ} (x : Fin n → ℝ³) (c J M : Fin n) (L H κ : ℝ) (hL : 0 < L)
     (hH : 0 < H) (hc : x c = pt 0 0 0) (hJ : x J = pt 0 L 0) (hM : x M = pt 0 0 H)
     (hQ : ∀ i, 0 ≤ x i 1 ∧ 0 ≤ x i 2)
     (hD : ∀ i, i ≠ c → i ≠ J → i ≠ M → 0 < x i 0)
@@ -229,7 +229,7 @@ theorem corner_core_kappa {n : ℕ} (x : Fin n → ℝ³) (c J M : Fin n) (L H �
   exact hs i
 
 /-- A slope `κ` as in `corner_core_kappa` always exists (finitely many points). -/
-theorem exists_kappa {n : ℕ} (x : Fin n → ℝ³) (J : Fin n) (L H : ℝ) (hH : 0 < H)
+private theorem exists_kappa {n : ℕ} (x : Fin n → ℝ³) (J : Fin n) (L H : ℝ) (hH : 0 < H)
     (hJ1 : x J 1 = L) (hQ : ∀ i, 0 ≤ x i 1 ∧ 0 ≤ x i 2) (hNj : ∀ i, i ≠ J → x i 1 < L) :
     ∃ κ : ℝ, 0 < κ ∧ (∀ i, i ≠ J → x i 2 < κ * (L - x i 1)) ∧
       (∀ i, 0 < x i 1 → H < κ * x i 1) := by
@@ -259,7 +259,7 @@ theorem exists_kappa {n : ℕ} (x : Fin n → ℝ³) (J : Fin n) (L H : ℝ) (hH
 every point lies in the octant (`x₁, x₂ ≥ 0`); (T) every point other than `c, J, M` has `x₀ > 0`;
 (Nj) every point other than `J` has `x₁ < L`; (Om) some point has `x₂ > H`.  Then for all small
 `s > 0` the view `U s = (1, -s, -s²)` is free. -/
-theorem corner_core {n : ℕ} (x : Fin n → ℝ³) (c J M : Fin n) (L H : ℝ) (hL : 0 < L)
+private theorem corner_core {n : ℕ} (x : Fin n → ℝ³) (c J M : Fin n) (L H : ℝ) (hL : 0 < L)
     (hH : 0 < H) (hc : x c = pt 0 0 0) (hJ : x J = pt 0 L 0) (hM : x M = pt 0 0 H)
     (hQ : ∀ i, 0 ≤ x i 1 ∧ 0 ≤ x i 2)
     (hD : ∀ i, i ≠ c → i ≠ J → i ≠ M → 0 < x i 0)

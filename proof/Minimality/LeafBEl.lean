@@ -10,7 +10,7 @@ namespace Minimality.LeafB.SingleJK
 
 /-- A148 (10): `t (n - L u) ≥ s S` from row (4) multiplied by `p`.
 Variables: `y C5 = f`, `p w = q + r - 1`, `W = 1 + w`, `n = e + l β + f h`, `J = 1 - h`. -/
-theorem t_n_Lu {a b c d e f l h s t u p q r w y : ℝ}
+private theorem t_n_Lu {a b c d e f l h s t u p q r w y : ℝ}
     (hp0 : 0 < p) (hs : 1 - s = t * u)
     (hp : p = 1 - s * (1 - a) - t * (1 - d)) (hr : r = s * c + t * f)
     (hq : q = s * b + t * e) (hpw : p * w = q + r - 1)
@@ -147,7 +147,7 @@ theorem R_n_L {s t R n L : ℝ} (h1 : 1 < s + t)
   linarith [mul_le_mul_of_nonneg_right hh (by linarith : (0:ℝ) ≤ n), mul_lt_mul_of_pos_left hRn hL]
 
 /-- A148 (12) cleared. -/
-theorem S12 {n Q f u L J T0 C0 A0 S y C4 : ℝ} (hL : 0 ≤ L) (hJ : 0 ≤ J) (hLQJ : L = Q + J)
+private theorem S12 {n Q f u L J T0 C0 A0 S y C4 : ℝ} (hL : 0 ≤ L) (hJ : 0 ≤ J) (hLQJ : L = Q + J)
     (hA : A0 = T0 - L * C0) (hS : S = A0 + J * y * C4)
     (hnf : 0 < n - Q * f) (hnum : 0 < n + J * f - L * u)
     (h9 : (n - Q * f) * C0 ≤ (u - f) * T0) (hT : Q * y * C4 ≤ T0) (hyC : 0 ≤ y * C4) :
@@ -161,7 +161,7 @@ theorem S12 {n Q f u L J T0 C0 A0 S y C4 : ℝ} (hL : 0 ≤ L) (hJ : 0 ≤ J) (h
   linarith
 
 /-- A148 (13): `S ≥ L (1 - c + y C4)`. -/
-theorem S13 {Q J L T0 C0 A0 S y C4 c : ℝ} (hLQJ : L = Q + J) (hC0 : C0 = c - 1)
+private theorem S13 {Q J L T0 C0 A0 S y C4 c : ℝ} (hLQJ : L = Q + J) (hC0 : C0 = c - 1)
     (hA : A0 = T0 - L * C0) (hS : S = A0 + J * y * C4) (hT : Q * y * C4 ≤ T0) :
     L * (1 - c + y * C4) ≤ S := by
   subst hA hS hLQJ hC0
@@ -182,7 +182,7 @@ theorem theta_pos {L S s t n u y C4 c μ : ℝ} (hL : 0 < L) (hs : 0 < s) (ht : 
   nlinarith
 
 /-- A148 (16) cleared, from (10), (12), (13) and `t e < 1`. -/
-theorem elim16 {s t n u Q f L S y C4 C5 μ θ e : ℝ}
+private theorem elim16 {s t n u Q f L S y C4 C5 μ θ e : ℝ}
     (hL : 0 < L) (hs : 0 < s) (ht : 0 < t) (hsu : 1 - s = t * u) (hte : t * e < 1)
     (hy0 : 0 < y) (hyC : y * C5 = f) (hC5 : 0 < C5) (hμ : 0 ≤ μ) (hθ : 0 < θ)
     (hθd : θ = 1 - y * (1 + μ)) (hnf : 0 < n - Q * f) (hnu : 0 < n - Q * u) (hf : 0 < f)
@@ -249,7 +249,7 @@ theorem scaled_21 {M0 μ D V z Q J L l h v : ℝ} (hzD : z = D + Q) (hL : L = Q 
   exact lt_of_mul_lt_mul_left this hM0.le
 
 /-- Scaling of (16). -/
-theorem scale16 {e β u f E B v l h μ : ℝ} (hf : 0 < f) (hE : e = f * E) (hB : β = f * B)
+private theorem scale16 {e β u f E B v l h μ : ℝ} (hf : 0 < f) (hE : e = f * E) (hB : β = f * B)
     (hv : u = f * v)
     (hh16 : (1 + μ) * f * ((e + l * β + f * h) - (l + h) * u) * ((1 + l) * e - (e + l * β + f * h))
       < ((e + f - β) - f * (1 + μ)) * ((e + l * β + f * h) - (l + h) * f)
@@ -289,7 +289,7 @@ theorem gram_pos_el {l i j k Y e β f E B R Δ μ det : ℝ} (hf : 0 < f) (hE : 
   linarith only [this]
 
 /-- Scaling of (15c): `L P1 ≤ t f W`. -/
-theorem scale15 {e β u f E B v l h μ s t : ℝ} (hf : 0 < f) (hE : e = f * E) (hB : β = f * B)
+private theorem scale15 {e β u f E B v l h μ s t : ℝ} (hf : 0 < f) (hE : e = f * E) (hB : β = f * B)
     (hv : u = f * v) (hs : s = 1 - t * u)
     (hh : s * ((1 + l) * f * (((e + l * β + f * h)) - (l + h) * u) * (1 + μ))
       ≤ t * ((e + l * β + f * h) - (1 + l) * u) *

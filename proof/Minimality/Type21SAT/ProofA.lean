@@ -19,11 +19,11 @@ noncomputable def AC1 : List Step :=
   AS10 ++ AS11 ++ AS12 ++ AS13 ++ AS14 ++ AS15 ++ AS16 ++ AS17 ++ AS18 ++ AS19
 noncomputable def AC2 : List Step :=
   AS20 ++ AS21 ++ AS22 ++ AS23 ++ AS24 ++ AS25 ++ AS26 ++ AS27 ++ AS28 ++ AS29
-theorem Aok0 : chkM 15 ACnf ([]) AC0 = true := by decide +kernel
-theorem Aok1 : chkM 15 ACnf (AC0) AC1 = true := by decide +kernel
-theorem Aok2 : chkM 15 ACnf (AC0 ++ AC1) AC2 = true := by decide +kernel
-theorem Afinal : OKsM 15 ACnf [] [AC0, AC1, AC2] :=
+private theorem Aok0 : chkM 15 ACnf ([]) AC0 = true := by decide +kernel
+private theorem Aok1 : chkM 15 ACnf (AC0) AC1 = true := by decide +kernel
+private theorem Aok2 : chkM 15 ACnf (AC0 ++ AC1) AC2 = true := by decide +kernel
+private theorem Afinal : OKsM 15 ACnf [] [AC0, AC1, AC2] :=
   ⟨Aok0, Aok1, Aok2, trivial⟩
-theorem Aempty : [AC0, AC1, AC2].flatten.any (fun s => s.2.1.isEmpty) = true := by decide +kernel
+private theorem Aempty : [AC0, AC1, AC2].flatten.any (fun s => s.2.1.isEmpty) = true := by decide +kernel
 theorem Aunsat : ∀ ρ : Nat → Bool, ¬ ∀ c ∈ ACnf, SatCl ρ c := chunksM_sound 15 ACnf _ Afinal Aempty
 end Minimality.H21.SAT.Lrat

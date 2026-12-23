@@ -26,7 +26,7 @@ variable {x : Fin 7 → ℝ³}
 
 /-- **(1) rim letter on the f4 tie**, pure inner-product form: `fr = P (x4 - x0) - Q (x6 - x0)`,
 `x5 = x2 - be (x6 - x4)`, `x3 - x0 = s (x4 - x0) + t (x5 - x0)`, `0 ≤ s`, `1 ≤ t`, `0 < be`, `0 < P ≤ Q`, `fr ≠ 0`. -/
-theorem rim_f4tie {x0 x2 x3 x4 x5 x6 fr : ℝ³} {s t be P Q : ℝ}
+private theorem rim_f4tie {x0 x2 x3 x4 x5 x6 fr : ℝ³} {s t be P Q : ℝ}
     (h5 : x5 = x2 - be • (x6 - x4)) (h3 : x3 - x0 = s • (x4 - x0) + t • (x5 - x0))
     (hs : 0 ≤ s) (ht : 1 ≤ t) (hbe : 0 < be) (hP : 0 < P) (hPQ : P ≤ Q)
     (hfr0 : fr = P • (x4 - x0) - Q • (x6 - x0)) (hfr : fr ≠ 0) :
@@ -64,7 +64,7 @@ theorem rim_f4tie {x0 x2 x3 x4 x5 x6 fr : ℝ³} {s t be P Q : ℝ}
   nlinarith [mul_nonneg (sub_nonneg.2 hPQ) ha0, mul_pos htb hN, mul_nonneg htb.le (mul_nonneg (sub_nonneg.2 hPQ) ha0)]
 
 /-- **(2) B piece on the f4 tie**: `ResB2T` (`h2 = h5 = h6`, depths along `x3 - x4`) with the f4 tie closes. -/
-theorem lexAny_f4tie_B (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem lexAny_f4tie_B (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 1 < s) (ht : 0 < t)
     (hσ : F.f 8 (x 2) = F.f 8 (x 5)) (h4 : F.f 4 (x 5) = F.f 4 (x 2)) (hE : 0 < ⟪F.N 4, x 2 - x 3⟫)
     (hR : ResB2T x s) : Gen.LexAny F := by

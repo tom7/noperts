@@ -35,7 +35,7 @@ structure VtxGen (V : Finset ℝ³) (u : ℝ³) (SA SB : Finset ℝ³) (NA : ℝ
   one : OneHDNDir V u
   footA : NormalFootGen V NA SA
 
-theorem VtxGen.neg {V : Finset ℝ³} {u : ℝ³} {SA SB : Finset ℝ³} {NA : ℝ³}
+private theorem VtxGen.neg {V : Finset ℝ³} {u : ℝ³} {SA SB : Finset ℝ³} {NA : ℝ³}
     (h : VtxGen V u SA SB NA) : VtxGen V (-u) SA SB NA where
   par := fun y hy y' hy' hne => by
     rw [cross_neg_right']; exact neg_ne_zero.mpr (h.par y hy y' hy' hne)

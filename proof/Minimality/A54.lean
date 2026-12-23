@@ -157,52 +157,52 @@ theorem f8 (W : WD x F) (y : ℝ) : ⟪F.N 8, Tv x y⟫ = ⟪F.N 8, x 6 - x 2⟫
     (F4_pos F hO hR W.H.hC).ne' (L4_pos F hO hR).ne' h4 hW hE y
   unfold Tv; rw [this]; unfold C4 e4 D4; ring
 
-theorem n3p (W : WD x F) {y : ℝ} (h : y < ys F) : 0 < ⟪F.N 3, Tv x y⟫ := by
+private theorem n3p (W : WD x F) {y : ℝ} (h : y < ys F) : 0 < ⟪F.N 3, Tv x y⟫ := by
   rw [f3 W]; exact mul_pos (s3_pos W) (by linarith)
-theorem n3m (W : WD x F) {y : ℝ} (h : ys F < y) : ⟪F.N 3, Tv x y⟫ < 0 := by
+private theorem n3m (W : WD x F) {y : ℝ} (h : ys F < y) : ⟪F.N 3, Tv x y⟫ < 0 := by
   rw [f3 W]; exact mul_neg_of_pos_of_neg (s3_pos W) (by linarith)
-theorem n5m {y : ℝ} (h : y < pp x) : ⟪F.N 5, Tv x y⟫ < 0 := by
+private theorem n5m {y : ℝ} (h : y < pp x) : ⟪F.N 5, Tv x y⟫ < 0 := by
   rw [f5]; exact mul_neg_of_pos_of_neg (by linarith) (F.neg 5 0 (by decide))
-theorem n5p {y : ℝ} (h : pp x < y) : 0 < ⟪F.N 5, Tv x y⟫ := by
+private theorem n5p {y : ℝ} (h : pp x < y) : 0 < ⟪F.N 5, Tv x y⟫ := by
   rw [f5]; exact mul_pos_of_neg_of_neg (by linarith) (F.neg 5 0 (by decide))
-theorem n6p (W : WD x F) {y : ℝ} (h : 0 < C5 x y) : 0 < ⟪F.N 6, Tv x y⟫ := by
+private theorem n6p (W : WD x F) {y : ℝ} (h : 0 < C5 x y) : 0 < ⟪F.N 6, Tv x y⟫ := by
   rw [f6 W]; exact mul_pos (neg_pos.2 (nE6 F)) h
-theorem n6m (W : WD x F) {y : ℝ} (h : C5 x y < 0) : ⟪F.N 6, Tv x y⟫ < 0 := by
+private theorem n6m (W : WD x F) {y : ℝ} (h : C5 x y < 0) : ⟪F.N 6, Tv x y⟫ < 0 := by
   rw [f6 W]; exact mul_neg_of_pos_of_neg (neg_pos.2 (nE6 F)) h
-theorem n8p (W : WD x F) {y : ℝ} (h : 0 < C4 x y) : 0 < ⟪F.N 8, Tv x y⟫ := by
+private theorem n8p (W : WD x F) {y : ℝ} (h : 0 < C4 x y) : 0 < ⟪F.N 8, Tv x y⟫ := by
   rw [f8 W]; exact mul_pos (nE8 F) h
-theorem n8m (W : WD x F) {y : ℝ} (h : C4 x y < 0) : ⟪F.N 8, Tv x y⟫ < 0 := by
+private theorem n8m (W : WD x F) {y : ℝ} (h : C4 x y < 0) : ⟪F.N 8, Tv x y⟫ < 0 := by
   rw [f8 W]; exact mul_neg_of_pos_of_neg (nE8 F) h
 
 /-! ### depths along the sweep -/
 
-theorem d26 (F : S0xFac 9 s0x_S24 x) (y : ℝ) : ⟪x 2, Tv x y⟫ = ⟪x 6, Tv x y⟫ := by
+private theorem d26 (F : S0xFac 9 s0x_S24 x) (y : ℝ) : ⟪x 2, Tv x y⟫ = ⟪x 6, Tv x y⟫ := by
   have h : ⟪x 6 - x 2, Tv x y⟫ = 0 := by rw [real_inner_comm]; exact (gram F).T_E y
   rw [inner_sub_left] at h; linarith
 
-theorem d02 (F : S0xFac 9 s0x_S24 x) (y : ℝ) : ⟪x 2, Tv x y⟫ - ⟪x 0, Tv x y⟫ = dlt x + y * PP x := by
+private theorem d02 (F : S0xFac 9 s0x_S24 x) (y : ℝ) : ⟪x 2, Tv x y⟫ - ⟪x 0, Tv x y⟫ = dlt x + y * PP x := by
   have := (gram F).A_T y
   rw [inner_sub_left] at this; unfold PP Jv Tv; linarith
 
-theorem d23 (F : S0xFac 9 s0x_S24 x) (y : ℝ) : ⟪x 3, Tv x y⟫ - ⟪x 2, Tv x y⟫ = QQ x + y * dlt x := by
+private theorem d23 (F : S0xFac 9 s0x_S24 x) (y : ℝ) : ⟪x 3, Tv x y⟫ - ⟪x 2, Tv x y⟫ = QQ x + y * dlt x := by
   have h2 : ⟪x 6 - x 2, Tv x y⟫ = 0 := by rw [real_inner_comm]; exact (gram F).T_E y
   have e : x 3 - x 2 = WallEdges.Wv x + lam x • (x 6 - x 2) := by unfold WallEdges.Wv; module
   rw [← inner_sub_left, e, inner_add_left, real_inner_smul_left, h2, mul_zero, add_zero]
   exact (gram F).W_T y
 
-theorem d25 (W : WD x F) (y : ℝ) : ⟪x 5, Tv x y⟫ - ⟪x 2, Tv x y⟫ = F5 x * G5 x y := by
+private theorem d25 (W : WD x F) (y : ℝ) : ⟪x 5, Tv x y⟫ - ⟪x 2, Tv x y⟫ = F5 x * G5 x y := by
   rw [← inner_sub_left, id3 F W.H.hhp W.H.hwall]
   have := (gram F).z5 (F5_pos F W.H.hhp).ne' (L := L5 x) y
   unfold Tv; rw [this]; unfold G5 D5 PP Jv; ring
 
-theorem d64 (W : WD x F) (y : ℝ) : ⟪x 4, Tv x y⟫ - ⟪x 6, Tv x y⟫ = F4 x * G4 x y := by
+private theorem d64 (W : WD x F) (y : ℝ) : ⟪x 4, Tv x y⟫ - ⟪x 6, Tv x y⟫ = F4 x * G4 x y := by
   rw [← inner_sub_left, id4 F W.H.hO W.H.hR, show x 0 - x 6 = (x 0 - x 2) - (x 6 - x 2) by abel]
   have := (gram F).z4 (F4_pos F W.H.hO W.H.hR W.H.hC).ne' (K := K4 x) (L := L4 x) y
   unfold Tv; rw [this]; unfold G4 D4 PP Jv; ring
 
 theorem PP_nonneg : 0 ≤ PP x := real_inner_self_nonneg
 
-theorem lt05 (W : WD x F) {y : ℝ} (hy : 0 ≤ y) : ⟪x 0, Tv x y⟫ < ⟪x 5, Tv x y⟫ := by
+private theorem lt05 (W : WD x F) {y : ℝ} (hy : 0 ≤ y) : ⟪x 0, Tv x y⟫ < ⟪x 5, Tv x y⟫ := by
   have a := d25 W y
   have b := d02 F y
   have hF := F5_pos F W.H.hhp
@@ -214,30 +214,30 @@ theorem lt05 (W : WD x F) {y : ℝ} (hy : 0 ≤ y) : ⟪x 0, Tv x y⟫ < ⟪x 5,
   nlinarith [mul_pos hF hQ, mul_nonneg (mul_nonneg hy hF.le) W.hδ,
     mul_nonneg hB.le (add_nonneg W.hδ (mul_nonneg hy (PP_nonneg (x := x))))]
 
-theorem le02 (W : WD x F) {y : ℝ} (hy : 0 ≤ y) : ⟪x 0, Tv x y⟫ ≤ ⟪x 2, Tv x y⟫ := by
+private theorem le02 (W : WD x F) {y : ℝ} (hy : 0 ≤ y) : ⟪x 0, Tv x y⟫ ≤ ⟪x 2, Tv x y⟫ := by
   have := d02 F y
   nlinarith [W.hδ, mul_nonneg hy (PP_nonneg (x := x))]
 
-theorem lt23 (W : WD x F) {y : ℝ} (hy : 0 ≤ y) : ⟪x 2, Tv x y⟫ < ⟪x 3, Tv x y⟫ := by
+private theorem lt23 (W : WD x F) {y : ℝ} (hy : 0 ≤ y) : ⟪x 2, Tv x y⟫ < ⟪x 3, Tv x y⟫ := by
   have := d23 F y
   have := W.H.Qp
   unfold QQ at *
   nlinarith [mul_nonneg hy W.hδ]
 
-theorem lt63 (W : WD x F) {y : ℝ} (hy : 0 ≤ y) : ⟪x 6, Tv x y⟫ < ⟪x 3, Tv x y⟫ := by
+private theorem lt63 (W : WD x F) {y : ℝ} (hy : 0 ≤ y) : ⟪x 6, Tv x y⟫ < ⟪x 3, Tv x y⟫ := by
   rw [← d26 F]; exact lt23 W hy
 
-theorem lt52 (W : WD x F) {y : ℝ} (h : G5 x y < 0) : ⟪x 5, Tv x y⟫ < ⟪x 2, Tv x y⟫ := by
+private theorem lt52 (W : WD x F) {y : ℝ} (h : G5 x y < 0) : ⟪x 5, Tv x y⟫ < ⟪x 2, Tv x y⟫ := by
   have := d25 W y; nlinarith [mul_neg_of_pos_of_neg (F5_pos F W.H.hhp) h]
-theorem lt25 (W : WD x F) {y : ℝ} (h : 0 < G5 x y) : ⟪x 2, Tv x y⟫ < ⟪x 5, Tv x y⟫ := by
+private theorem lt25 (W : WD x F) {y : ℝ} (h : 0 < G5 x y) : ⟪x 2, Tv x y⟫ < ⟪x 5, Tv x y⟫ := by
   have := d25 W y; nlinarith [mul_pos (F5_pos F W.H.hhp) h]
-theorem lt46 (W : WD x F) {y : ℝ} (h : G4 x y < 0) : ⟪x 4, Tv x y⟫ < ⟪x 6, Tv x y⟫ := by
+private theorem lt46 (W : WD x F) {y : ℝ} (h : G4 x y < 0) : ⟪x 4, Tv x y⟫ < ⟪x 6, Tv x y⟫ := by
   have := d64 W y; nlinarith [mul_neg_of_pos_of_neg (F4_pos F W.H.hO W.H.hR W.H.hC) h]
-theorem lt64 (W : WD x F) {y : ℝ} (h : 0 < G4 x y) : ⟪x 6, Tv x y⟫ < ⟪x 4, Tv x y⟫ := by
+private theorem lt64 (W : WD x F) {y : ℝ} (h : 0 < G4 x y) : ⟪x 6, Tv x y⟫ < ⟪x 4, Tv x y⟫ := by
   have := d64 W y; nlinarith [mul_pos (F4_pos F W.H.hO W.H.hR W.H.hC) h]
 
 /-- OB1 + Cauchy-Schwarz: `D (B·A2) - χ (B·E) <= 0` (A54: `-B·J0 > 0`, here `>= 0` suffices). -/
-theorem bj_le (A B C : ℝ³) (ha : ⟪A, B⟫ ≤ 0) (hb : ⟪A, C⟫ ≤ 0) (hc : ⟪B, C⟫ ≤ 0) :
+private theorem bj_le (A B C : ℝ³) (ha : ⟪A, B⟫ ≤ 0) (hb : ⟪A, C⟫ ≤ 0) (hc : ⟪B, C⟫ ≤ 0) :
     ⟪C - B, C - B⟫ * ⟪B, A - B⟫ - ⟪C - B, A - B⟫ * ⟪B, C - B⟫ ≤ 0 := by
   have h1 : ⟪B, A⟫ = ⟪A, B⟫ := real_inner_comm _ _
   have h2 : ⟪C, A⟫ = ⟪A, C⟫ := real_inner_comm _ _
@@ -282,11 +282,11 @@ theorem lt12 (W : WD x F) {y : ℝ} (hy : 0 ≤ y) : ⟪x 1, Tv x y⟫ < ⟪x 2,
     rw [← inner_sub_left]; unfold Tv sT Jv; rw [inner_sub_right, real_inner_smul_right]
   nlinarith [mul_nonneg hy (neg_nonneg.2 hBJ)]
 
-theorem lt16 (W : WD x F) {y : ℝ} (hy : 0 ≤ y) : ⟪x 1, Tv x y⟫ < ⟪x 6, Tv x y⟫ := by
+private theorem lt16 (W : WD x F) {y : ℝ} (hy : 0 ≤ y) : ⟪x 1, Tv x y⟫ < ⟪x 6, Tv x y⟫ := by
   rw [← d26 F]; exact lt12 W hy
 
 /-- the quad identity `z3 - z0 = s (z4 - z0) + t (z5 - z0)`, `s + t > 1`: 3 is above the lower of 4, 5. -/
-theorem quad (W : WD x F) (y : ℝ) (h4 : ⟪x 0, Tv x y⟫ < ⟪x 4, Tv x y⟫) (h5 : ⟪x 0, Tv x y⟫ < ⟪x 5, Tv x y⟫) :
+private theorem quad (W : WD x F) (y : ℝ) (h4 : ⟪x 0, Tv x y⟫ < ⟪x 4, Tv x y⟫) (h5 : ⟪x 0, Tv x y⟫ < ⟪x 5, Tv x y⟫) :
     (⟪x 4, Tv x y⟫ ≤ ⟪x 5, Tv x y⟫ → ⟪x 4, Tv x y⟫ < ⟪x 3, Tv x y⟫) ∧
     (⟪x 5, Tv x y⟫ ≤ ⟪x 4, Tv x y⟫ → ⟪x 5, Tv x y⟫ < ⟪x 3, Tv x y⟫) := by
   obtain ⟨s, t, hs, ht, hx3⟩ := W.hst
@@ -301,11 +301,11 @@ theorem quad (W : WD x F) (y : ℝ) (h4 : ⟪x 0, Tv x y⟫ < ⟪x 4, Tv x y⟫)
   · intro h
     nlinarith [mul_le_mul_of_nonneg_left h hs.le, mul_pos hst (sub_pos.2 h5)]
 
-theorem ll26 (F : S0xFac 9 s0x_S24 x) (y : ℝ) (e : ℝ³) : LL x (Tv x y) (x 6 - x 2) e 2 6 := by
+private theorem ll26 (F : S0xFac 9 s0x_S24 x) (y : ℝ) (e : ℝ³) : LL x (Tv x y) (x 6 - x 2) e 2 6 := by
   refine ll_of_eq_lt (d26 F y) ?_
   have := D_pos F; rw [inner_sub_left] at this; linarith
 
-theorem ll62 (F : S0xFac 9 s0x_S24 x) (y : ℝ) (e : ℝ³) : LL x (Tv x y) (x 2 - x 6) e 6 2 := by
+private theorem ll62 (F : S0xFac 9 s0x_S24 x) (y : ℝ) (e : ℝ³) : LL x (Tv x y) (x 2 - x 6) e 6 2 := by
   refine ll_of_eq_lt (d26 F y).symm ?_
   have := D_pos F
   have h' : ⟪x 2 - x 6, x 2 - x 6⟫ = ⟪x 6 - x 2, x 6 - x 2⟫ := by
@@ -321,27 +321,27 @@ def cIII0 : ZMod 4 → Fin 7 := ![2, 1, 6, 3]
 def cIII4 : ZMod 5 → Fin 7 := ![2, 1, 6, 4, 3]
 def cIII5 : ZMod 5 → Fin 7 := ![2, 1, 6, 3, 5]
 def cIII45 : ZMod 6 → Fin 7 := ![2, 1, 6, 4, 3, 5]
-theorem cI5m_inj : Function.Injective cI5m := by decide
-theorem cI4m_inj : Function.Injective cI4m := by decide
-theorem cII4_inj : Function.Injective cII4 := by decide
-theorem cIII0_inj : Function.Injective cIII0 := by decide
-theorem cIII4_inj : Function.Injective cIII4 := by decide
-theorem cIII5_inj : Function.Injective cIII5 := by decide
-theorem cIII45_inj : Function.Injective cIII45 := by decide
-theorem cI5m_cyc : S0xCycUD s0x_S24 cI5m {3, 6, 7} {0, 1, 2, 4, 5, 8} := by decide +kernel
-theorem cI4m_cyc : S0xCycUD s0x_S24 cI4m {3, 7, 8} {0, 1, 2, 4, 5, 6} := by decide +kernel
-theorem cII4_cyc : S0xCycUD s0x_S24 cII4 {7, 8} {3, 4, 5, 6} := by decide +kernel
-theorem cIII0_cyc : S0xCycUD s0x_S24 cIII0 {5, 7} {0, 1, 6, 8} := by decide +kernel
-theorem cIII4_cyc : S0xCycUD s0x_S24 cIII4 {5, 7, 8} {0, 1, 3, 4, 6} := by decide +kernel
-theorem cIII5_cyc : S0xCycUD s0x_S24 cIII5 {5, 6, 7} {0, 1, 2, 3, 8} := by decide +kernel
-theorem cIII45_cyc : S0xCycUD s0x_S24 cIII45 {5, 6, 7, 8} {0, 1, 2, 3, 4} := by decide +kernel
+private theorem cI5m_inj : Function.Injective cI5m := by decide
+private theorem cI4m_inj : Function.Injective cI4m := by decide
+private theorem cII4_inj : Function.Injective cII4 := by decide
+private theorem cIII0_inj : Function.Injective cIII0 := by decide
+private theorem cIII4_inj : Function.Injective cIII4 := by decide
+private theorem cIII5_inj : Function.Injective cIII5 := by decide
+private theorem cIII45_inj : Function.Injective cIII45 := by decide
+private theorem cI5m_cyc : S0xCycUD s0x_S24 cI5m {3, 6, 7} {0, 1, 2, 4, 5, 8} := by decide +kernel
+private theorem cI4m_cyc : S0xCycUD s0x_S24 cI4m {3, 7, 8} {0, 1, 2, 4, 5, 6} := by decide +kernel
+private theorem cII4_cyc : S0xCycUD s0x_S24 cII4 {7, 8} {3, 4, 5, 6} := by decide +kernel
+private theorem cIII0_cyc : S0xCycUD s0x_S24 cIII0 {5, 7} {0, 1, 6, 8} := by decide +kernel
+private theorem cIII4_cyc : S0xCycUD s0x_S24 cIII4 {5, 7, 8} {0, 1, 3, 4, 6} := by decide +kernel
+private theorem cIII5_cyc : S0xCycUD s0x_S24 cIII5 {5, 6, 7} {0, 1, 2, 3, 8} := by decide +kernel
+private theorem cIII45_cyc : S0xCycUD s0x_S24 cIII45 {5, 6, 7, 8} {0, 1, 2, 3, 4} := by decide +kernel
 
 section closers
 variable (W : WD x F) {y : ℝ}
 include W
 
 /-- Regime I, side 5 bad, `C4 > 0`: rim `0-5-2-6-4`, tilt `+E`, `0 < 5 < 2 < 6`. -/
-theorem clI5p (hy : 0 < y) (hp : y < pp x) (h3 : y < ys F) (hc5 : 0 < C5 x y) (hg5 : G5 x y < 0)
+private theorem clI5p (hy : 0 < y) (hp : y < pp x) (h3 : y < ys F) (hc5 : 0 < C5 x y) (hg5 : G5 x y < 0)
     (hc4 : 0 < C4 x y) : Gen.LexAny F := by
   refine gen_closer F Tie236.c5 (by norm_num) Tie236.c5_inj _ _ hcycW (Tv x y) (x 6 - x 2) (x 6 - x 2)
     ?_ ?_ [(3, 4), (4, 0), (0, 1)] ?_ (by decide)
@@ -365,7 +365,7 @@ theorem clI5p (hy : 0 < y) (hp : y < pp x) (h3 : y < ys F) (hc5 : 0 < C5 x y) (h
     · exact ll26 F y _
 
 /-- Regime I, side 5 bad, `C4 < 0`: rim `0-5-2-6-3-4`, tilt `+E`, `0 < 5 < 2 < 6 < 3`. -/
-theorem clI5m (hy : 0 < y) (hp : y < pp x) (h3 : y < ys F) (hc5 : 0 < C5 x y) (hg5 : G5 x y < 0)
+private theorem clI5m (hy : 0 < y) (hp : y < pp x) (h3 : y < ys F) (hc5 : 0 < C5 x y) (hg5 : G5 x y < 0)
     (hc4 : C4 x y < 0) : Gen.LexAny F := by
   refine gen_closer F cI5m (by norm_num) cI5m_inj _ _ cI5m_cyc (Tv x y) (x 6 - x 2) (x 6 - x 2)
     ?_ ?_ [(0, 1), (1, 2), (2, 3), (3, 4)] ?_ (by decide)
@@ -390,7 +390,7 @@ theorem clI5m (hy : 0 < y) (hp : y < pp x) (h3 : y < ys F) (hc5 : 0 < C5 x y) (h
     · exact ll_of_lt (lt63 W hy.le)
 
 /-- Regime I, side 4 bad, `C5 > 0`: rim `0-4-6-2-5`, tilt `-E`, `4 < 6 < 2`, `0 < 5`. -/
-theorem clI4p (hy : 0 < y) (hp : y < pp x) (h3 : y < ys F) (hc4 : 0 < C4 x y) (hg4 : G4 x y < 0)
+private theorem clI4p (hy : 0 < y) (hp : y < pp x) (h3 : y < ys F) (hc4 : 0 < C4 x y) (hg4 : G4 x y < 0)
     (hc5 : 0 < C5 x y) : Gen.LexAny F := by
   refine gen_closer F Tie236.c5 (by norm_num) Tie236.c5_inj _ _ hcycW (Tv x y) (x 2 - x 6) (x 6 - x 2)
     ?_ ?_ [(2, 1), (1, 0), (3, 4)] ?_ (by decide)
@@ -414,7 +414,7 @@ theorem clI4p (hy : 0 < y) (hp : y < pp x) (h3 : y < ys F) (hc4 : 0 < C4 x y) (h
     · exact ll_of_lt (lt05 W hy.le)
 
 /-- Regime I, side 4 bad, `C5 < 0`: rim `0-4-6-2-3-5`, tilt `-E`, `4 < 6 < 2 < 3`, `0 < 5`. -/
-theorem clI4m (hy : 0 < y) (hp : y < pp x) (h3 : y < ys F) (hc4 : 0 < C4 x y) (hg4 : G4 x y < 0)
+private theorem clI4m (hy : 0 < y) (hp : y < pp x) (h3 : y < ys F) (hc4 : 0 < C4 x y) (hg4 : G4 x y < 0)
     (hc5 : C5 x y < 0) : Gen.LexAny F := by
   refine gen_closer F cI4m (by norm_num) cI4m_inj _ _ cI4m_cyc (Tv x y) (x 2 - x 6) (x 6 - x 2)
     ?_ ?_ [(1, 2), (2, 3), (3, 4), (0, 5)] ?_ (by decide)
@@ -439,7 +439,7 @@ theorem clI4m (hy : 0 < y) (hp : y < pp x) (h3 : y < ys F) (hc4 : 0 < C4 x y) (h
     · exact ll_of_lt (lt05 W hy.le)
 
 /-- Regime II, `C4 < 0`, `C5 < 0`: facet 7 is isolated (`FacetCellF`). -/
-theorem clII00 (hy : 0 < y) (hp : y < pp x) (hc5 : C5 x y < 0) (hc4 : C4 x y < 0) :
+private theorem clII00 (hy : 0 < y) (hp : y < pp x) (hc5 : C5 x y < 0) (hc4 : C4 x y < 0) :
     Minimality.T24.Z0.FacetCellF F := by
   refine ⟨7, Tv x y, f7 hy, ?_⟩
   intro s hs
@@ -451,7 +451,7 @@ theorem clII00 (hy : 0 < y) (hp : y < pp x) (hc5 : C5 x y < 0) (hc4 : C4 x y < 0
   · exact n5m hp
 
 /-- Regime II, `C4 > 0 > C5`, `G4 < 0`: rim `2-6-4-3`, tilt `-E`, `4 < 6 < 2 < 3`. -/
-theorem clII4m (hy : 0 < y) (hp : y < pp x) (h3 : ys F < y) (hc5 : C5 x y < 0) (hc4 : 0 < C4 x y)
+private theorem clII4m (hy : 0 < y) (hp : y < pp x) (h3 : ys F < y) (hc5 : C5 x y < 0) (hc4 : 0 < C4 x y)
     (hg4 : G4 x y < 0) : Gen.LexAny F := by
   refine gen_closer F cII4 (by norm_num) cII4_inj _ _ cII4_cyc (Tv x y) (x 2 - x 6) (x 6 - x 2)
     ?_ ?_ [(2, 1), (1, 0), (0, 3)] ?_ (by decide)
@@ -472,7 +472,7 @@ theorem clII4m (hy : 0 < y) (hp : y < pp x) (h3 : ys F < y) (hc5 : C5 x y < 0) (
     · exact ll_of_lt (lt23 W hy.le)
 
 /-- Regime II, `C4 > 0 > C5`, `G4 > 0`: rim `2-6-4-3`, tilt `+E`, `2 < 6 < 4`, `2 < 3`. -/
-theorem clII4p (hy : 0 < y) (hp : y < pp x) (h3 : ys F < y) (hc5 : C5 x y < 0) (hc4 : 0 < C4 x y)
+private theorem clII4p (hy : 0 < y) (hp : y < pp x) (h3 : ys F < y) (hc5 : C5 x y < 0) (hc4 : 0 < C4 x y)
     (hg4 : 0 < G4 x y) : Gen.LexAny F := by
   refine gen_closer F cII4 (by norm_num) cII4_inj _ _ cII4_cyc (Tv x y) (x 6 - x 2) (x 6 - x 2)
     ?_ ?_ [(0, 1), (1, 2), (0, 3)] ?_ (by decide)
@@ -493,7 +493,7 @@ theorem clII4p (hy : 0 < y) (hp : y < pp x) (h3 : ys F < y) (hc5 : C5 x y < 0) (
     · exact ll_of_lt (lt23 W hy.le)
 
 /-- Regime II, `C5 > 0 > C4`, `G5 < 0`: rim `2-5-3-6` (`mmShort`), tilt `+E`, `5 < 2 < 6 < 3`. -/
-theorem clII5m (hy : 0 < y) (hp : y < pp x) (h3 : ys F < y) (hc5 : 0 < C5 x y) (hc4 : C4 x y < 0)
+private theorem clII5m (hy : 0 < y) (hp : y < pp x) (h3 : ys F < y) (hc5 : 0 < C5 x y) (hc4 : C4 x y < 0)
     (hg5 : G5 x y < 0) : Gen.LexAny F := by
   refine gen_closer F mmShort (by norm_num) mmShort_inj _ _ mmShort_cyc (Tv x y) (x 6 - x 2) (x 6 - x 2)
     ?_ ?_ [(1, 0), (0, 3), (3, 2)] ?_ (by decide)
@@ -514,7 +514,7 @@ theorem clII5m (hy : 0 < y) (hp : y < pp x) (h3 : ys F < y) (hc5 : 0 < C5 x y) (
     · exact ll_of_lt (lt63 W hy.le)
 
 /-- Regime II, `C5 > 0 > C4`, `G5 > 0`: rim `2-5-3-6`, tilt `+E`, `2 < 6 < 3`, `2 < 5`. -/
-theorem clII5p (hy : 0 < y) (hp : y < pp x) (h3 : ys F < y) (hc5 : 0 < C5 x y) (hc4 : C4 x y < 0)
+private theorem clII5p (hy : 0 < y) (hp : y < pp x) (h3 : ys F < y) (hc5 : 0 < C5 x y) (hc4 : C4 x y < 0)
     (hg5 : 0 < G5 x y) : Gen.LexAny F := by
   refine gen_closer F mmShort (by norm_num) mmShort_inj _ _ mmShort_cyc (Tv x y) (x 6 - x 2) (x 6 - x 2)
     ?_ ?_ [(0, 1), (0, 3), (3, 2)] ?_ (by decide)
@@ -535,7 +535,7 @@ theorem clII5p (hy : 0 < y) (hp : y < pp x) (h3 : ys F < y) (hc5 : 0 < C5 x y) (
     · exact ll_of_lt (lt63 W hy.le)
 
 /-- Regime II, both retained, `G5 < 0 < G4`: rim `2-5-3-4-6` (`mmLong`), tilt `+E`, `5 < 2 < 6 < 4`. -/
-theorem clIIa (hy : 0 < y) (hp : y < pp x) (h3 : ys F < y) (hc5 : 0 < C5 x y) (hc4 : 0 < C4 x y)
+private theorem clIIa (hy : 0 < y) (hp : y < pp x) (h3 : ys F < y) (hc5 : 0 < C5 x y) (hc4 : 0 < C4 x y)
     (hg5 : G5 x y < 0) (hg4 : 0 < G4 x y) : Gen.LexAny F := by
   refine gen_closer F mmLong (by norm_num) mmLong_inj _ _ mmLong_cyc (Tv x y) (x 6 - x 2) (x 6 - x 2)
     ?_ ?_ [(1, 0), (0, 4), (4, 3)] ?_ (by decide)
@@ -557,7 +557,7 @@ theorem clIIa (hy : 0 < y) (hp : y < pp x) (h3 : ys F < y) (hc5 : 0 < C5 x y) (h
     · exact ll_of_lt (lt64 W hg4)
 
 /-- Regime II, both retained, `G4 < 0 < G5`: rim `mmLong`, tilt `-E`, `4 < 6 < 2 < 5`. -/
-theorem clIIb (hy : 0 < y) (hp : y < pp x) (h3 : ys F < y) (hc5 : 0 < C5 x y) (hc4 : 0 < C4 x y)
+private theorem clIIb (hy : 0 < y) (hp : y < pp x) (h3 : ys F < y) (hc5 : 0 < C5 x y) (hc4 : 0 < C4 x y)
     (hg5 : 0 < G5 x y) (hg4 : G4 x y < 0) : Gen.LexAny F := by
   refine gen_closer F mmLong (by norm_num) mmLong_inj _ _ mmLong_cyc (Tv x y) (x 2 - x 6) (x 6 - x 2)
     ?_ ?_ [(3, 4), (4, 0), (0, 1)] ?_ (by decide)
@@ -579,7 +579,7 @@ theorem clIIb (hy : 0 < y) (hp : y < pp x) (h3 : ys F < y) (hc5 : 0 < C5 x y) (h
     · exact ll_of_lt (lt25 W hg5)
 
 /-- Regime II, both retained and good: rim `mmLong`, tilt `+E`, `2 < 6 < 4`, `2 < 5`, `3 > min(4, 5)`. -/
-theorem clIIc (hy : 0 < y) (hp : y < pp x) (h3 : ys F < y) (hc5 : 0 < C5 x y) (hc4 : 0 < C4 x y)
+private theorem clIIc (hy : 0 < y) (hp : y < pp x) (h3 : ys F < y) (hc5 : 0 < C5 x y) (hc4 : 0 < C4 x y)
     (hg5 : 0 < G5 x y) (hg4 : 0 < G4 x y) : Gen.LexAny F := by
   have h04 : ⟪x 0, Tv x y⟫ < ⟪x 4, Tv x y⟫ := by
     linarith [le02 W hy.le, d26 F y, lt64 W hg4]
@@ -617,7 +617,7 @@ theorem clIIc (hy : 0 < y) (hp : y < pp x) (h3 : ys F < y) (hc5 : 0 < C5 x y) (h
     · exact ll_of_lt (q5 h54)
 
 /-- Regime III, `C4, C5 < 0`: rim `2-1-6-3`, `1 < 2 < 6 < 3`, `1 < 6`. -/
-theorem clIII00 (hy : 0 < y) (hp : pp x < y) (hc5 : C5 x y < 0) (hc4 : C4 x y < 0) :
+private theorem clIII00 (hy : 0 < y) (hp : pp x < y) (hc5 : C5 x y < 0) (hc4 : C4 x y < 0) :
     Gen.LexAny F := by
   refine gen_closer F cIII0 (by norm_num) cIII0_inj _ _ cIII0_cyc (Tv x y) (x 6 - x 2) (x 6 - x 2)
     ?_ ?_ [(1, 0), (1, 2), (0, 2), (2, 3)] ?_ (by decide)
@@ -639,7 +639,7 @@ theorem clIII00 (hy : 0 < y) (hp : pp x < y) (hc5 : C5 x y < 0) (hc4 : C4 x y < 
     · exact ll_of_lt (lt63 W hy.le)
 
 /-- Regime III, `C4 > 0 > C5` (side 4 good): rim `2-1-6-4-3`. -/
-theorem clIII4 (hy : 0 < y) (hp : pp x < y) (h3 : ys F < y) (hc5 : C5 x y < 0) (hc4 : 0 < C4 x y)
+private theorem clIII4 (hy : 0 < y) (hp : pp x < y) (h3 : ys F < y) (hc5 : C5 x y < 0) (hc4 : 0 < C4 x y)
     (hg4 : 0 < G4 x y) : Gen.LexAny F := by
   refine gen_closer F cIII4 (by norm_num) cIII4_inj _ _ cIII4_cyc (Tv x y) (x 6 - x 2) (x 6 - x 2)
     ?_ ?_ [(1, 0), (1, 2), (0, 2), (2, 3), (0, 4)] ?_ (by decide)
@@ -664,7 +664,7 @@ theorem clIII4 (hy : 0 < y) (hp : pp x < y) (h3 : ys F < y) (hc5 : C5 x y < 0) (
     · exact ll_of_lt (lt23 W hy.le)
 
 /-- Regime III, `C5 > 0 > C4` (side 5 good): rim `2-1-6-3-5`. -/
-theorem clIII5 (hy : 0 < y) (hp : pp x < y) (h3 : ys F < y) (hc5 : 0 < C5 x y) (hc4 : C4 x y < 0)
+private theorem clIII5 (hy : 0 < y) (hp : pp x < y) (h3 : ys F < y) (hc5 : 0 < C5 x y) (hc4 : C4 x y < 0)
     (hg5 : 0 < G5 x y) : Gen.LexAny F := by
   refine gen_closer F cIII5 (by norm_num) cIII5_inj _ _ cIII5_cyc (Tv x y) (x 6 - x 2) (x 6 - x 2)
     ?_ ?_ [(1, 0), (1, 2), (0, 2), (2, 3), (0, 4)] ?_ (by decide)
@@ -689,7 +689,7 @@ theorem clIII5 (hy : 0 < y) (hp : pp x < y) (h3 : ys F < y) (hc5 : 0 < C5 x y) (
     · exact ll_of_lt (lt25 W hg5)
 
 /-- Regime III, both retained and good: rim `2-1-6-4-3-5`, `3 > min(4, 5)` by the quad identity. -/
-theorem clIII45 (hy : 0 < y) (hp : pp x < y) (h3 : ys F < y) (hc5 : 0 < C5 x y) (hc4 : 0 < C4 x y)
+private theorem clIII45 (hy : 0 < y) (hp : pp x < y) (h3 : ys F < y) (hc5 : 0 < C5 x y) (hc4 : 0 < C4 x y)
     (hg5 : 0 < G5 x y) (hg4 : 0 < G4 x y) : Gen.LexAny F := by
   have h04 : ⟪x 0, Tv x y⟫ < ⟪x 4, Tv x y⟫ := by
     linarith [le02 W hy.le, d26 F y, lt64 W hg4]
@@ -744,7 +744,7 @@ def Gen6 (F : S0xFac 9 s0x_S24 x) (y : ℝ) : Prop :=
 /-- the leaves closing a sweep cell -/
 def Closes (F : S0xFac 9 s0x_S24 x) : Prop := Gen.LexAny F ∨ Minimality.T24.Z0.FacetCellF F
 
-theorem genI (W : WD x F) {y : ℝ} (hy : 0 < y) (hp : y < pp x) (h3 : y < ys F) (hg : Gen6 F y)
+private theorem genI (W : WD x F) {y : ℝ} (hy : 0 < y) (hp : y < pp x) (h3 : y < ys F) (hg : Gen6 F y)
     (hb : B5 x y ∨ B4 x y) : Closes F := by
   obtain ⟨g1, g2, -, -, -, -⟩ := hg
   rcases hb with ⟨hc5, hg5⟩ | ⟨hc4, hg4⟩
@@ -755,7 +755,7 @@ theorem genI (W : WD x F) {y : ℝ} (hy : 0 < y) (hp : y < pp x) (h3 : y < ys F)
     · exact Or.inl (clI4m W hy hp h3 hc4 hg4 h)
     · exact Or.inl (clI4p W hy hp h3 hc4 hg4 h)
 
-theorem genII (W : WD x F) {y : ℝ} (h3 : ys F < y) (hp : y < pp x) (hg : Gen6 F y)
+private theorem genII (W : WD x F) {y : ℝ} (h3 : ys F < y) (hp : y < pp x) (hg : Gen6 F y)
     (hnb : ¬ (B5 x y ∧ B4 x y)) : Closes F := by
   have hy : 0 < y := lt_trans (ys_pos W) h3
   obtain ⟨g1, g2, g3, g4, -, -⟩ := hg
@@ -773,7 +773,7 @@ theorem genII (W : WD x F) {y : ℝ} (h3 : ys F < y) (hp : y < pp x) (hg : Gen6 
     · exact Or.inl (clIIb W hy hp h3 c5 c4 h5 h4)
     · exact Or.inl (clIIc W hy hp h3 c5 c4 h5 h4)
 
-theorem genIII (W : WD x F) {y : ℝ} (hp : pp x < y) (h3 : ys F < y) (hg : Gen6 F y)
+private theorem genIII (W : WD x F) {y : ℝ} (hp : pp x < y) (h3 : ys F < y) (hg : Gen6 F y)
     (h5 : ¬ B5 x y) (h4 : ¬ B4 x y) : Closes F := by
   have hy : 0 < y := lt_trans (ys_pos W) h3
   obtain ⟨g1, g2, g3, g4, -, -⟩ := hg
@@ -787,7 +787,7 @@ theorem genIII (W : WD x F) {y : ℝ} (hp : pp x < y) (h3 : ys F < y) (hg : Gen6
     have b : 0 < G4 x y := (lt_or_gt_of_ne g4).resolve_left (fun h => h4 ⟨c4, h⟩)
     exact Or.inl (clIII45 W hy hp h3 c5 c4 a b)
 
-theorem aff_root {c e y : ℝ} (hc : c ≠ 0) (h : c - y * e = 0) : y = c / e := by
+private theorem aff_root {c e y : ℝ} (hc : c ≠ 0) (h : c - y * e = 0) : y = c / e := by
   have he : e ≠ 0 := by rintro rfl; simp at h; exact hc h
   field_simp; linarith
 
@@ -810,7 +810,7 @@ theorem q4_pos (W : WD x F) : 0 < QQ x - D4 x * dlt x := by
     rw [inner_sub_left] at h26 ⊢; rw [zW, zW] at *; linarith [W.g4]
   rw [e] at this; exact pos_of_mul_pos_right this hF.le
 
-theorem exists_gen (W : WD x F) {a b : ℝ} (hab : a < b) : ∃ y, a < y ∧ y < b ∧ Gen6 F y := by
+private theorem exists_gen (W : WD x F) {a b : ℝ} (hab : a < b) : ∃ y, a < y ∧ y < b ∧ Gen6 F y := by
   classical
   obtain ⟨y, hy, hyS⟩ := (Set.Ioo_infinite hab).exists_notMem_finset
     ({lam x / e5 x, (1 - lam x) / e4 x, (QQ x - D5 x * dlt x) / (D5 x * PP x - dlt x),
@@ -824,7 +824,7 @@ theorem exists_gen (W : WD x F) {a b : ℝ} (hab : a < b) : ∃ y, a < y ∧ y <
   · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h))))
   · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr h))))
 
-theorem near_pos {c e y : ℝ} (h : 0 < c - y * e) :
+private theorem near_pos {c e y : ℝ} (h : 0 < c - y * e) :
     ∃ r : ℝ, 0 < r ∧ ∀ y', y ≤ y' → y' < y + r → 0 < c - y' * e := by
   have ha : 0 ≤ |e| := abs_nonneg e
   refine ⟨(c - y * e) / (|e| + 1), by positivity, fun y' h1 h2 => ?_⟩
@@ -835,12 +835,12 @@ theorem near_pos {c e y : ℝ} (h : 0 < c - y * e) :
     mul_le_mul_of_nonneg_right (by linarith) ha
   nlinarith
 
-theorem near_neg {c e y : ℝ} (h : c - y * e < 0) :
+private theorem near_neg {c e y : ℝ} (h : c - y * e < 0) :
     ∃ r : ℝ, 0 < r ∧ ∀ y', y ≤ y' → y' < y + r → c - y' * e < 0 := by
   obtain ⟨r, hr, H⟩ := near_pos (c := -c) (e := -e) (y := y) (by linarith)
   exact ⟨r, hr, fun y' a b => by have := H y' a b; linarith⟩
 
-theorem bad_mid {c e q s y1 y y2 : ℝ} (h1 : Bad c e q s y1) (h2 : Bad c e q s y2) (a : y1 < y) (b : y < y2) :
+private theorem bad_mid {c e q s y1 y y2 : ℝ} (h1 : Bad c e q s y1) (h2 : Bad c e q s y2) (a : y1 < y) (b : y < y2) :
     Bad c e q s y := by
   have k1 : (c - y * e) * (y2 - y1) = (c - y1 * e) * (y2 - y) + (c - y2 * e) * (y - y1) := by ring
   have k2 : (q - y * s) * (y2 - y1) = (q - y1 * s) * (y2 - y) + (q - y2 * s) * (y - y1) := by ring
@@ -853,7 +853,7 @@ theorem bad_mid {c e q s y1 y y2 : ℝ} (h1 : Bad c e q s y1) (h2 : Bad c e q s 
       mul_neg_of_neg_of_pos h2.2 (sub_pos.2 a)]
 
 /-- **(2) Cover11 on the wall** (A54 sec. 1): unless a sweep cell closes, the three requirements hold. -/
-theorem cover11 (W : WD x F) (hcl : ¬ Closes F) : Cover11 (B5 x) (B4 x) (pp x) (ys F) where
+private theorem cover11 (W : WD x F) (hcl : ¬ Closes F) : Cover11 (B5 x) (B4 x) (pp x) (ys F) where
   avoid := by
     intro y hy hyp hys
     have key : ∀ c e q s : ℝ, Bad c e q s y → (∀ y', Bad c e q s y' → 0 < y' → y' < pp x → y' < ys F →
@@ -928,7 +928,7 @@ theorem wd_of (hψ : PsiPos) {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t
   rw [dlt_V x]; linarith [not_lt.1 nO]
 
 /-- **(4) N2**: `ψ > 0`, residue (a) and residue (b) give `WallN2Edges`. -/
-theorem wallN2Edges_of (hψ : PsiPos) (hA : ResA) (hB : ResB) : WallN2Edges := by
+private theorem wallN2Edges_of (hψ : PsiPos) (hA : ResA) (hB : ResB) : WallN2Edges := by
   intro x F s t hCR hq hr hR h2 h4 hh hc hE
   have h : N2Hyp x F s t := ⟨hCR, hq, hr, hR, h2, h4, hh, hc, hE⟩
   have W := wd_of hψ h
@@ -962,12 +962,12 @@ theorem cs_strict {A B N : ℝ³} (hNA : ⟪N, A⟫ = 0) (hNB : ⟪N, B⟫ ≠ 0
   have := pos_of_mul_pos_right hp hA.le
   linarith
 
-theorem mu_id {μ a b c d e : ℝ} (h : μ = ((b - c) * (-d) + (a - c) * (-e)) / (a * b - c ^ 2))
+private theorem mu_id {μ a b c d e : ℝ} (h : μ = ((b - c) * (-d) + (a - c) * (-e)) / (a * b - c ^ 2))
     (hM : a * b - c ^ 2 ≠ 0) : μ * (a * b - (-c) ^ 2) = (b + -c) * (-d) + (a + -c) * (-e) := by
   rw [h, neg_sq, div_mul_cancel₀ _ hM]; ring
 
 open Minimality.FootView012 in
-theorem psi_pos {s t : ℝ} (hCR : CoreRestDomain x F s t) (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) :
+private theorem psi_pos {s t : ℝ} (hCR : CoreRestDomain x F s t) (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) :
     chi x < DD x := by
   have hO : OB1 x := hCR.1
   have hHR := Wire60.holeRows_of_qr hCR hq hr
@@ -1046,7 +1046,7 @@ theorem psi_pos {s t : ℝ} (hCR : CoreRestDomain x F s t) (hq : Yf x 3 1 ≤ 1)
 theorem psiPos : PsiPos := fun _ _ _ _ h => psi_pos h.1 h.2.1 h.2.2.1
 
 /-- **(4) N2, final form**: residues (a) and (b) give `WallN2Edges`. -/
-theorem wallN2Edges_of_res (hA : ResA) (hB : ResB) : WallN2Edges := wallN2Edges_of psiPos hA hB
+private theorem wallN2Edges_of_res (hA : ResA) (hB : ResB) : WallN2Edges := wallN2Edges_of psiPos hA hB
 
 /-- **(4) N4 via the mirror** `pi24`: `WallN2Edges` implies `WallN4Edges`. -/
 theorem wallN4Edges_of_N2 (h : WallN2Edges) : WallN4Edges := by
@@ -1075,7 +1075,7 @@ theorem wallN4Edges_of_N2 (h : WallN2Edges) : WallN4Edges := by
   · rw [EdgeHyp, hV]; exact hE
 
 /-- **(4) N4, final form**. -/
-theorem wallN4Edges_of_res (hA : ResA) (hB : ResB) : WallN4Edges :=
+private theorem wallN4Edges_of_res (hA : ResA) (hB : ResB) : WallN4Edges :=
   wallN4Edges_of_N2 (wallN2Edges_of_res hA hB)
 
 /-! ## (3) residue (a): `y* < p` (A54 sec. 2), the case `α ≠ β` -/
@@ -1089,7 +1089,7 @@ structure TS (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop where
   c5 : 0 < C5 x (ys F)
   c4 : 0 < C4 x (ys F)
 
-theorem c_pos {c e ys p : ℝ} (hc : 0 < c) (hys : 0 < ys) (hlt : ys < p) (h : e ≤ 0 ∨ p ≤ c / e) :
+private theorem c_pos {c e ys p : ℝ} (hc : 0 < c) (hys : 0 < ys) (hlt : ys < p) (h : e ≤ 0 ∨ p ≤ c / e) :
     0 < c - ys * e := by
   rcases le_or_gt e 0 with he | he
   · nlinarith [mul_nonneg hys.le (neg_nonneg.2 he)]
@@ -1098,7 +1098,7 @@ theorem c_pos {c e ys p : ℝ} (hc : 0 < c) (hys : 0 < ys) (hlt : ys < p) (h : e
     · have := (le_div_iff₀ he).1 h
       nlinarith [mul_lt_mul_of_pos_right hlt he]
 
-theorem ts_of (W : WD x F) (hlt : ys F < pp x) (hC : Cover11 (B5 x) (B4 x) (pp x) (ys F)) : TS x F := by
+private theorem ts_of (W : WD x F) (hlt : ys F < pp x) (hC : Cover11 (B5 x) (B4 x) (pp x) (ys F)) : TS x F := by
   have hys := ys_pos W
   obtain ⟨a5, b5⟩ := star_lt (q5_pos W) W.H.lamp hys hlt
     (fun y hy hyl => (hC.avoid y hy (hyl.trans hlt) hyl).1) (fun y a b => (hC.mid hlt y a b).1)
@@ -1112,7 +1112,7 @@ section TSsec
 variable (T : TS x F)
 include T
 
-theorem ts_B0 : 0 < dlt x + ys F * PP x := by
+private theorem ts_B0 : 0 < dlt x + ys F * PP x := by
   have hys := ys_pos T.W
   have h0 : 0 ≤ dlt x + ys F * PP x := add_nonneg T.W.hδ (mul_nonneg hys.le PP_nonneg)
   rcases h0.lt_or_eq with h | h
@@ -1127,7 +1127,7 @@ theorem ts_B0 : 0 < dlt x + ys F * PP x := by
       linear_combination g + D5 x * hp + (D5 x - ys F) * hd
     linarith
 
-theorem ts_d0 : L4 x * F5 x = L5 x * F4 x := by
+private theorem ts_d0 : L4 x * F5 x = L5 x * F4 x := by
   have h := ts_B0 T
   have g5 := T.g5
   have g4 := T.g4
@@ -1143,13 +1143,13 @@ theorem ts_d0 : L4 x * F5 x = L5 x * F4 x := by
   field_simp at e
   linarith
 
-theorem ts_z52 : ⟪x 5, Tv x (ys F)⟫ = ⟪x 2, Tv x (ys F)⟫ := by
+private theorem ts_z52 : ⟪x 5, Tv x (ys F)⟫ = ⟪x 2, Tv x (ys F)⟫ := by
   have := d25 T.W (ys F); rw [T.g5, mul_zero] at this; linarith
-theorem ts_z46 : ⟪x 4, Tv x (ys F)⟫ = ⟪x 6, Tv x (ys F)⟫ := by
+private theorem ts_z46 : ⟪x 4, Tv x (ys F)⟫ = ⟪x 6, Tv x (ys F)⟫ := by
   have := d64 T.W (ys F); rw [T.g4, mul_zero] at this; linarith
-theorem ts_z02 : ⟪x 0, Tv x (ys F)⟫ < ⟪x 2, Tv x (ys F)⟫ := by
+private theorem ts_z02 : ⟪x 0, Tv x (ys F)⟫ < ⟪x 2, Tv x (ys F)⟫ := by
   have := d02 F (ys F); linarith [ts_B0 T]
-theorem ts_n3 : ⟪F.N 3, Tv x (ys F)⟫ = 0 := by rw [f3 T.W]; ring
+private theorem ts_n3 : ⟪F.N 3, Tv x (ys F)⟫ = 0 := by rw [f3 T.W]; ring
 
 end TSsec
 
@@ -1196,20 +1196,20 @@ theorem splitRow {dep e N T Y d2 N3 N2 : ℝ³} (s : ℝ)
 def cSP : ZMod 5 → Fin 7 := ![0, 5, 2, 6, 4]
 def cSN : ZMod 5 → Fin 7 := ![0, 4, 6, 2, 5]
 def patS : Fin 9 → Bool := fun t => decide (t = 3 ∨ t = 6 ∨ t = 7 ∨ t = 8)
-theorem cSP_inj : Function.Injective cSP := by decide
-theorem cSN_inj : Function.Injective cSN := by decide
-theorem cSP_ok : S0xCycOK s0x_S24 cSP patS := by unfold S0xCycOK; decide
-theorem cSN_ok : S0xCycOK s0x_S24 cSN patS := by unfold S0xCycOK; decide
+private theorem cSP_inj : Function.Injective cSP := by decide
+private theorem cSN_inj : Function.Injective cSN := by decide
+private theorem cSP_ok : S0xCycOK s0x_S24 cSP patS := by unfold S0xCycOK; decide
+private theorem cSN_ok : S0xCycOK s0x_S24 cSN patS := by unfold S0xCycOK; decide
 
-theorem rowsF : ∀ i j : Fin 5, i ≠ 0 → (j = i ∨ j = i + 1) → j ≠ 2 →
+private theorem rowsF : ∀ i j : Fin 5, i ≠ 0 → (j = i ∨ j = i + 1) → j ≠ 2 →
     (i = 1 ∧ j = 1) ∨ (i = 2 ∧ j = 3) ∨ (i = 3 ∧ j = 3) ∨ (i = 3 ∧ j = 4) ∨ (i = 4 ∧ j = 4) ∨
       (i = 4 ∧ j = 0) := by decide
-theorem rowsZ : ∀ i j : ZMod 5, i ≠ 0 → (j = i ∨ j = i + 1) → j ≠ 2 →
+private theorem rowsZ : ∀ i j : ZMod 5, i ≠ 0 → (j = i ∨ j = i + 1) → j ≠ 2 →
     (i = 1 ∧ j = 1) ∨ (i = 2 ∧ j = 3) ∨ (i = 3 ∧ j = 3) ∨ (i = 3 ∧ j = 4) ∨ (i = 4 ∧ j = 4) ∨
       (i = 4 ∧ j = 0) := rowsF
 
 /-- facet pattern `{3, 6, 7, 8}` up at the lex view `(T*, Y, d2)`, `n3(Y) > 0` -/
-theorem facS (T : TS x F) {Y d2 : ℝ³} (h3 : 0 < ⟪F.N 3, Y⟫) :
+private theorem facS (T : TS x F) {Y d2 : ℝ³} (h3 : 0 < ⟪F.N 3, Y⟫) :
     ∀ t : Fin 9, LexPos3 (if patS t then ⟪F.N t, Tv x (ys F)⟫ else -⟪F.N t, Tv x (ys F)⟫)
       (if patS t then ⟪F.N t, Y⟫ else -⟪F.N t, Y⟫)
       (if patS t then ⟪F.N t, d2⟫ else -⟪F.N t, d2⟫) := by
@@ -1236,7 +1236,7 @@ theorem facS (T : TS x F) {Y d2 : ℝ³} (h3 : 0 < ⟪F.N 3, Y⟫) :
   · exact Or.inl (by simp [patS]; linarith)
 
 /-- the lex view `(T*, Y, -N3)` with `n3(Y) <= 0`: rim `2-5-3-4-6` (`mmLong`), up `{6, 7, 8}`. -/
-theorem lexS (T : TS x F) {Y : ℝ³} (h3 : ⟪F.N 3, Y⟫ ≤ 0) (h33 : 0 < ⟪F.N 3, F.N 3⟫) (prs : List (ℕ × ℕ))
+private theorem lexS (T : TS x F) {Y : ℝ³} (h3 : ⟪F.N 3, Y⟫ ≤ 0) (h33 : 0 < ⟪F.N 3, F.N 3⟫) (prs : List (ℕ × ℕ))
     (h : ∀ p ∈ prs, LL x (Tv x (ys F)) Y (-F.N 3) (mmLong (p.1 : ℕ)) (mmLong (p.2 : ℕ)))
     (hok : pairsRU 5 prs = true) : Gen.LexAny F := by
   have hys := ys_pos T.W
@@ -1254,12 +1254,12 @@ theorem lexS (T : TS x F) {Y : ℝ³} (h3 : ⟪F.N 3, Y⟫ ≤ 0) (h33 : 0 < ⟪
     · exact lp_neg (f4 T.W hys)
     · exact lp_neg (n5m T.hlt)
 
-theorem ll_tieY {T Y e : ℝ³} {v w : Fin 7} (h0 : ⟪x v, T⟫ = ⟪x w, T⟫) (h1 : 0 < ⟪x w - x v, Y⟫) :
+private theorem ll_tieY {T Y e : ℝ³} {v w : Fin 7} (h0 : ⟪x v, T⟫ = ⟪x w, T⟫) (h1 : 0 < ⟪x w - x v, Y⟫) :
     LL x T Y e v w := ll_of_eq_lt h0 (by rw [inner_sub_left] at h1; linarith)
 
 set_option maxHeartbeats 1000000 in
 /-- **(3) case `α > β`** (`n3(x6 - x2) > 0`): split at base `05`, corner `2`, or a lex view. -/
-theorem resA_P (T : TS x F) (hP : 0 < ⟪F.N 3, x 6 - x 2⟫) : Gen.LexAny F ∨ Gen.SplitAny F := by
+private theorem resA_P (T : TS x F) (hP : 0 < ⟪F.N 3, x 6 - x 2⟫) : Gen.LexAny F ∨ Gen.SplitAny F := by
   have W := T.W
   have hys := ys_pos W
   have hF5 := F5_pos F W.H.hhp
@@ -1354,7 +1354,7 @@ theorem resA_P (T : TS x F) (hP : 0 < ⟪F.N 3, x 6 - x 2⟫) : Gen.LexAny F ∨
 
 set_option maxHeartbeats 1000000 in
 /-- **(3) case `β > α`** (`n3(x6 - x2) < 0`): split at base `04`, corner `6`, or a lex view. -/
-theorem resA_N (T : TS x F) (hN : ⟪F.N 3, x 6 - x 2⟫ < 0) : Gen.LexAny F ∨ Gen.SplitAny F := by
+private theorem resA_N (T : TS x F) (hN : ⟪F.N 3, x 6 - x 2⟫ < 0) : Gen.LexAny F ∨ Gen.SplitAny F := by
   have W := T.W
   have hys := ys_pos W
   have hF5 := F5_pos F W.H.hhp
@@ -1460,19 +1460,19 @@ theorem lp_ge {a b c : ℝ} (h0 : 0 ≤ a) (h1 : 0 < b) : LexPos3 a b c := by
 
 theorem tv0 (x : Fin 7 → ℝ³) : Tv x 0 = WallEdges.Wv x := by unfold Tv sT; simp
 
-theorem eqb_f32 (hz : ⟪F.N 3, x 6 - x 2⟫ = 0) : F.f 3 (x 6) = F.f 3 (x 2) := by
+private theorem eqb_f32 (hz : ⟪F.N 3, x 6 - x 2⟫ = 0) : F.f 3 (x 6) = F.f 3 (x 2) := by
   rw [F.inner_sub 3 6 2] at hz; linarith
 
-theorem eqb_n3W (hz : ⟪F.N 3, x 6 - x 2⟫ = 0) : ⟪F.N 3, WallEdges.Wv x⟫ = -F.f 3 (x 2) := by
+private theorem eqb_n3W (hz : ⟪F.N 3, x 6 - x 2⟫ = 0) : ⟪F.N 3, WallEdges.Wv x⟫ = -F.f 3 (x 2) := by
   unfold WallEdges.Wv
   rw [inner_sub_right, real_inner_smul_right, hz, F.inner_sub 3 3 2, F.zero 3 3 (by decide)]; ring
 
-theorem nW5f (F : S0xFac 9 s0x_S24 x) : ⟪F.N 5, WallEdges.Wv x⟫ = F.f 5 (x 3) := by
+private theorem nW5f (F : S0xFac 9 s0x_S24 x) : ⟪F.N 5, WallEdges.Wv x⟫ = F.f 5 (x 3) := by
   unfold WallEdges.Wv
   rw [inner_sub_right, real_inner_smul_right, nE5 F, F.inner_sub 5 3 2, F.zero 5 2 (by decide)]; ring
 
 /-- `u = 1` (A54 (9)): `F5 + L5 = 1` when `α = β` -/
-theorem eqb_FL5 (W : WD x F) (hz : ⟪F.N 3, x 6 - x 2⟫ = 0) : F5 x + L5 x = 1 := by
+private theorem eqb_FL5 (W : WD x F) (hz : ⟪F.N 3, x 6 - x 2⟫ = 0) : F5 x + L5 x = 1 := by
   have h := congrArg (fun v => ⟪F.N 3, v⟫) (id3 F W.H.hhp W.H.hwall)
   simp only [inner_add_right, real_inner_smul_right] at h
   rw [eqb_n3W hz, F.inner_sub 3 5 2, F.inner_sub 3 0 2, F.zero 3 5 (by decide), F.zero 3 0 (by decide)] at h
@@ -1483,7 +1483,7 @@ theorem eqb_FL5 (W : WD x F) (hz : ⟪F.N 3, x 6 - x 2⟫ = 0) : F5 x + L5 x = 1
   · linarith
 
 /-- `v4 = 1` (A54 (9)): `F4 + L4 = 1` when `α = β` -/
-theorem eqb_FL4 (W : WD x F) (hz : ⟪F.N 3, x 6 - x 2⟫ = 0) : F4 x + L4 x = 1 := by
+private theorem eqb_FL4 (W : WD x F) (hz : ⟪F.N 3, x 6 - x 2⟫ = 0) : F4 x + L4 x = 1 := by
   have h := congrArg (fun v => ⟪F.N 3, v⟫) (id4 F W.H.hO W.H.hR)
   simp only [inner_add_right, real_inner_smul_right] at h
   rw [eqb_n3W hz, hz, F.inner_sub 3 4 6, F.inner_sub 3 0 6, F.zero 3 4 (by decide), F.zero 3 0 (by decide),
@@ -1495,24 +1495,24 @@ theorem eqb_FL4 (W : WD x F) (hz : ⟪F.N 3, x 6 - x 2⟫ = 0) : F4 x + L4 x = 1
   · linarith
 
 /-- `y* = 1` when `α = β` -/
-theorem eqb_ys (hz : ⟪F.N 3, x 6 - x 2⟫ = 0) : ys F = 1 := by
+private theorem eqb_ys (hz : ⟪F.N 3, x 6 - x 2⟫ = 0) : ys F = 1 := by
   have a := F.neg 3 2 (by decide)
   unfold ys s3 Jv sJ
   rw [inner_sub_right, real_inner_smul_right, hz, eqb_n3W hz, F.inner_sub 3 0 2, F.zero 3 0 (by decide)]
   rw [mul_zero, sub_zero, zero_sub]; exact div_self (ne_of_gt (by linarith))
 
-theorem eqb_f53 (F : S0xFac 9 s0x_S24 x) : F.f 5 (x 3) = pp x * F.f 5 (x 0) := by
+private theorem eqb_f53 (F : S0xFac 9 s0x_S24 x) : F.f 5 (x 3) = pp x * F.f 5 (x 0) := by
   have h := f5 F 0
   rw [tv0, nW5f F] at h
   linarith
 
-theorem eqb_f55 (W : WD x F) : F.f 5 (x 5) = F5 x * F.f 5 (x 3) + L5 x * F.f 5 (x 0) := by
+private theorem eqb_f55 (W : WD x F) : F.f 5 (x 5) = F5 x * F.f 5 (x 3) + L5 x * F.f 5 (x 0) := by
   have h := congrArg (fun v => ⟪F.N 5, v⟫) (id3 F W.H.hhp W.H.hwall)
   simp only [inner_add_right, real_inner_smul_right] at h
   rw [nW5f F, F.inner_sub 5 5 2, F.inner_sub 5 0 2, F.zero 5 2 (by decide)] at h
   linarith
 
-theorem eqb_f54 (W : WD x F) : F.f 5 (x 4) = F4 x * F.f 5 (x 3) + L4 x * F.f 5 (x 0) := by
+private theorem eqb_f54 (W : WD x F) : F.f 5 (x 4) = F4 x * F.f 5 (x 3) + L4 x * F.f 5 (x 0) := by
   have h := congrArg (fun v => ⟪F.N 5, v⟫) (id4 F W.H.hO W.H.hR)
   simp only [inner_add_right, real_inner_smul_right] at h
   rw [nW5f F, nE5 F, F.inner_sub 5 4 6, F.inner_sub 5 0 6, F.zero 5 6 (by decide)] at h
@@ -1523,11 +1523,11 @@ theorem eqb_a32 (F : S0xFac 9 s0x_S24 x) : ⟪x 3 - x 2, x 6 - x 2⟫ = lam x * 
     inner_add_left, real_inner_smul_left, hWE F]
   unfold DD; ring
 
-theorem eqb_a63 (F : S0xFac 9 s0x_S24 x) : ⟪x 6 - x 3, x 6 - x 2⟫ = (1 - lam x) * DD x := by
+private theorem eqb_a63 (F : S0xFac 9 s0x_S24 x) : ⟪x 6 - x 3, x 6 - x 2⟫ = (1 - lam x) * DD x := by
   rw [show x 6 - x 3 = (x 6 - x 2) - (x 3 - x 2) by abel, inner_sub_left (x 6 - x 2) (x 3 - x 2), eqb_a32 F]
   unfold DD; ring
 
-theorem eqb_a05 (W : WD x F) (hz : ⟪F.N 3, x 6 - x 2⟫ = 0) :
+private theorem eqb_a05 (W : WD x F) (hz : ⟪F.N 3, x 6 - x 2⟫ = 0) :
     ⟪x 0 - x 5, x 6 - x 2⟫ = F5 x * chi x := by
   have FL := eqb_FL5 W hz
   have hc : ⟪x 0 - x 2, x 6 - x 2⟫ = chi x := by rw [real_inner_comm]; rfl
@@ -1536,7 +1536,7 @@ theorem eqb_a05 (W : WD x F) (hz : ⟪F.N 3, x 6 - x 2⟫ = 0) :
   rw [show x 0 - x 5 = (x 0 - x 2) - (x 5 - x 2) by abel, inner_sub_left (x 0 - x 2) (x 5 - x 2), hc, h5]
   linear_combination (-chi x) * FL
 
-theorem eqb_a40 (W : WD x F) (hz : ⟪F.N 3, x 6 - x 2⟫ = 0) :
+private theorem eqb_a40 (W : WD x F) (hz : ⟪F.N 3, x 6 - x 2⟫ = 0) :
     ⟪x 4 - x 0, x 6 - x 2⟫ = K4 x * DD x + F4 x * (DD x - chi x) := by
   have FL := eqb_FL4 W hz
   have hc : ⟪x 0 - x 2, x 6 - x 2⟫ = chi x := by rw [real_inner_comm]; rfl
@@ -1551,7 +1551,7 @@ theorem eqb_a40 (W : WD x F) (hz : ⟪F.N 3, x 6 - x 2⟫ = 0) :
     show ⟪x 6 - x 2, x 6 - x 2⟫ = DD x from rfl]
   linear_combination (chi x - DD x) * FL
 
-theorem eqb_w32 (F : S0xFac 9 s0x_S24 x) : ⟪x 3 - x 2, WallEdges.Wv x⟫ = QQ x := by
+private theorem eqb_w32 (F : S0xFac 9 s0x_S24 x) : ⟪x 3 - x 2, WallEdges.Wv x⟫ = QQ x := by
   rw [show x 3 - x 2 = WallEdges.Wv x + lam x • (x 6 - x 2) by unfold WallEdges.Wv; abel,
     inner_add_left, real_inner_smul_left, hWE' F]
   unfold QQ; ring
@@ -1578,9 +1578,9 @@ theorem splitRowN {dep e N T Y d2 N3 N2 : ℝ³} (s : ℝ)
 def patT4 : Fin 9 → Bool := fun t => decide (t = 0 ∨ t = 2 ∨ t = 3 ∨ t = 6)
 def patT5 : Fin 9 → Bool := fun t => decide (t = 1 ∨ t = 3 ∨ t = 4 ∨ t = 8)
 theorem cT4_ok : S0xCycOK s0x_S24 cT4 patT4 := by unfold S0xCycOK; decide
-theorem cT5_ok : S0xCycOK s0x_S24 cT5 patT5 := by unfold S0xCycOK; decide
+private theorem cT5_ok : S0xCycOK s0x_S24 cT5 patT5 := by unfold S0xCycOK; decide
 
-theorem rowsF1 : ∀ i j : Fin 5, i ≠ 1 → (j = i ∨ j = i + 1) → j ≠ 3 →
+private theorem rowsF1 : ∀ i j : Fin 5, i ≠ 1 → (j = i ∨ j = i + 1) → j ≠ 3 →
     (i = 0 ∧ j = 0) ∨ (i = 0 ∧ j = 1) ∨ (i = 2 ∧ j = 2) ∨ (i = 3 ∧ j = 4) ∨ (i = 4 ∧ j = 4) ∨
       (i = 4 ∧ j = 0) := by decide
 theorem rowsZ1 : ∀ i j : ZMod 5, i ≠ 1 → (j = i ∨ j = i + 1) → j ≠ 3 →
@@ -1598,7 +1598,7 @@ theorem dn_of {pat : Fin 9 → Bool} {a b c : Fin 9 → ℝ}
 
 set_option maxHeartbeats 2000000 in
 /-- **(3) case `α = β`** (A54 sec. 2b): views along `±(x6 - x2)`, tilted by `W` and `x0 - x1`. -/
-theorem resA_eq (T : TS x F) (hz : ⟪F.N 3, x 6 - x 2⟫ = 0) : Gen.LexAny F ∨ Gen.SplitAny F := by
+private theorem resA_eq (T : TS x F) (hz : ⟪F.N 3, x 6 - x 2⟫ = 0) : Gen.LexAny F ∨ Gen.SplitAny F := by
   have W := T.W
   have H := W.H
   have hS := H.hS

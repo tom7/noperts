@@ -46,7 +46,7 @@ def Sec21 (x : Fin 7 → ℝ³) : (Fin 7 × Fin 7) ⊕ Fin 8 → Prop
       G1Vtx (univ.image x) (vtxView21 x t) (x (vtx21 t).1.1) (x (vtx21 t).1.2.1)
         (x (vtx21 t).1.2.2) (x (vtx21 t).2.1) (x (vtx21 t).2.2.1) (x (vtx21 t).2.2.2)
 
-theorem triEdge21_det {x : Fin 7 → ℝ³} (T : Facets21 x) (e : Fin 6) :
+private theorem triEdge21_det {x : Fin 7 → ℝ³} (T : Facets21 x) (e : Fin 6) :
     det3 (x (triEdge21 e).2.1 - x (triEdge21 e).1) (x (triEdge21 e).2.2.1 - x (triEdge21 e).1)
       (x (triEdge21 e).2.2.2 - x (triEdge21 e).1) ≠ 0 := by
   have nc : ∀ {i j a : Fin 7}, i ≠ j → i ≠ a → j ≠ a → cross (x j - x i) (x a - x i) ≠ 0 :=
@@ -66,13 +66,13 @@ theorem triEdge21_det {x : Fin 7 → ℝ³} (T : Facets21 x) (e : Fin 6) :
   · exact T.f135.det3_ne (by decide) (by decide) (by decide) (by decide) (nc (by decide)
       (by decide) (by decide))
 
-theorem triEdge21_ne (e : Fin 6) :
+private theorem triEdge21_ne (e : Fin 6) :
     (triEdge21 e).1 ≠ (triEdge21 e).2.1 ∧ (triEdge21 e).2.1 ≠ (triEdge21 e).2.2.1 ∧
       (triEdge21 e).1 ≠ (triEdge21 e).2.2.1 ∧ (triEdge21 e).2.1 ≠ (triEdge21 e).2.2.2 ∧
       (triEdge21 e).1 ≠ (triEdge21 e).2.2.2 := by
   fin_cases e <;> decide
 
-theorem triVtx21_ne {t : Fin 8} (ht : TriVtx21 t) :
+private theorem triVtx21_ne {t : Fin 8} (ht : TriVtx21 t) :
     (vtx21 t).1.1 ≠ (vtx21 t).1.2.1 ∧ (vtx21 t).1.2.1 ≠ (vtx21 t).1.2.2 ∧
       (vtx21 t).1.1 ≠ (vtx21 t).1.2.2 ∧ (vtx21 t).2.1 ≠ (vtx21 t).2.2.1 ∧
       (vtx21 t).2.2.1 ≠ (vtx21 t).2.2.2 ∧ (vtx21 t).2.1 ≠ (vtx21 t).2.2.2 := by
@@ -130,7 +130,7 @@ theorem Sec21.tiltHides {x : Fin 7 → ℝ³} (T : Facets21 x) {v : (Fin 7 × Fi
 
 /-- **Lemma 18.2 for one labelled certificate, with Proposition 22.2**: as
 `isRupert_of_certL_seq21`, with "no horizontal double normal at the named view, or `Sec21`". -/
-theorem isRupert_of_certL_seq21_sec {x : Fin 7 → ℝ³} (T : Facets21 x)
+private theorem isRupert_of_certL_seq21_sec {x : Fin 7 → ℝ³} (T : Facets21 x)
     {P : (Fin 7 × Fin 7) ⊕ Fin 8 → Prop}
     (hnd : ∀ v, P v → view21 x v ≠ 0 → NoHDNAt (univ.image x) (view21 x v) ∨ Sec21 x v)
     (K : ℕ → Fin 7 → ℝ³) (hK : ∀ m, Tendsto (fun n => K n m) atTop (𝓝 (x m)))

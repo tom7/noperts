@@ -26,13 +26,13 @@ variable {x : Fin 7 → ℝ³}
 def v53L : Fin 3 → Lev := ![Lev.pair 5 3, Lev.pair 6 5, Lev.nrm 3 true]
 def v53Rim : ZMod 5 → Fin 7 := ![0, 5, 2, 6, 4]
 
-theorem v53_lt (F : S0xFac 9 s0x_S24 x) (v w : Fin 7) (h : ⟪x v, x 5 - x 3⟫ < ⟪x w, x 5 - x 3⟫) :
+private theorem v53_lt (F : S0xFac 9 s0x_S24 x) (v w : Fin 7) (h : ⟪x v, x 5 - x 3⟫ < ⟪x w, x 5 - x 3⟫) :
     LexLt3 (lexZ F v53L (![0, 0, 0] : Fin 3 → ℝ³) v) (lexZ F v53L (![0, 0, 0] : Fin 3 → ℝ³) w) :=
   Or.inl (sub_pos.2 h)
 
 
 /-- Facets through `x 0` (facets 0, 1, 4): `<N_k, x5 - x3> = ((t-1) (-f(x3)) + s (-f(x4))) / t > 0` (hd, metric-free). -/
-theorem v53_fac0 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem v53_fac0 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht1 : 1 < t) (k : Fin 9)
     (h0 : F.f k (x 0) = 0) (h3 : F.f k (x 3) < 0) (h4 : F.f k (x 4) ≤ 0) :
     0 < ⟪F.N k, x 5 - x 3⟫ := by
@@ -54,7 +54,7 @@ theorem v53_fac0 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
 /-- Facet 5 (`{1,2,6}`), pure real form: with `u = 1 - r`, `G = be + ga - 1`, `D0 = al - (s-1) G > 0` the identity
 `D0 * (u (m be + (t-1) al) - (1-ga)(m q + (t-1) p)) = (1-ga)(m + (t-1)(s-1)) Fa + (G m + al (t-1)) H5`
 (`Fa = G p - al (q + r - 1)` = facet 7 at x1, `H5 = (al - (s-1) be) u + (1-ga)((s-1) q - p)` = the `a5 >= 1` form). -/
-theorem v53_L5_real {p q r al be ga s t : ℝ} (hs1 : 1 < s) (ht1 : 1 < t) (hga : ga ≤ 1) (hbg : 1 < be + ga)
+private theorem v53_L5_real {p q r al be ga s t : ℝ} (hs1 : 1 < s) (ht1 : 1 < t) (hga : ga ≤ 1) (hbg : 1 < be + ga)
     (hD : (s + t - 1) * be < al)
     (hFa : 0 < (be + ga - 1) * p - al * (q + r - 1))
     (hH5 : 0 ≤ (al - (s - 1) * be) * (1 - r) + (1 - ga) * ((s - 1) * q - p)) :
@@ -79,7 +79,7 @@ theorem v53_L5_real {p q r al be ga s t : ℝ} (hs1 : 1 < s) (ht1 : 1 < t) (hga 
 
 /-- Rim of the view `(x5 - x3, x6 - x5, ...)`: `Z4 = Z6 < Z0 < Z5 < Z2` at level 1 (shape and metric only, no `x1`), `Z6 > Z4` at level 2.
 From `hS : (t-1) B < (s+t-1)(s-1) A` (the S1 valley), `hD`, `htb`, `s, t > 1`. -/
-theorem v53_rim (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem v53_rim (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs1 : 1 < s) (ht1 : 1 < t)
     (hD : (s + t - 1) * vmBe x < vmAl x) (htb : 1 < t * vmBe x)
     (hS : (t - 1) * vmB x < (s + t - 1) * (s - 1) * vmA x) :
@@ -150,7 +150,7 @@ theorem v53_rim (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   · have : 0 < vmC x := hC
     linarith
 
-theorem a135_V53 (F : S0xFac 9 s0x_S24 x)
+private theorem a135_V53 (F : S0xFac 9 s0x_S24 x)
     (hf0 : 0 < ⟪F.N 0, x 5 - x 3⟫) (hf1 : 0 < ⟪F.N 1, x 5 - x 3⟫)
     (hf4 : 0 < ⟪F.N 4, x 5 - x 3⟫) (hf5 : 0 ≤ ⟪F.N 5, x 5 - x 3⟫)
     (r40 : ⟪x 4, x 5 - x 3⟫ < ⟪x 0, x 5 - x 3⟫) (r05 : ⟪x 0, x 5 - x 3⟫ < ⟪x 5, x 5 - x 3⟫)
@@ -185,7 +185,7 @@ theorem a135_V53 (F : S0xFac 9 s0x_S24 x)
     ⟨e 4 0 r40, e 0 5 r05, e 5 2 r52, c46, e 6 2 r62⟩ (by decide)
 
 /-- The S1 valley `hV` in the frame (copied from `j0close_S1a`). -/
-theorem v53_hS (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem v53_hS (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t)
     (hV : ¬ (⟪x 5, x 5 - x 0⟫ ≤ ⟪x 3, x 5 - x 0⟫)) :
     (t - 1) * vmB x < (s + t - 1) * (s - 1) * vmA x := by
@@ -200,7 +200,7 @@ theorem v53_hS (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   · linarith
 
 /-- Facets 0, 1, 4 (all contain `x 0`): `<N_k, x5 - x3> > 0` from facet validity only (membership by `decide`). -/
-theorem v53_fac014 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem v53_fac014 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht1 : 1 < t) :
     0 < ⟪F.N 0, x 5 - x 3⟫ ∧ 0 < ⟪F.N 1, x 5 - x 3⟫ ∧ 0 < ⟪F.N 4, x 5 - x 3⟫ := by
   refine ⟨v53_fac0 F hd hs ht1 0 (F.zero 0 0 (by decide)) (F.neg 0 3 (by decide)) (F.neg 0 4 (by decide)).le,
@@ -211,7 +211,7 @@ theorem v53_fac014 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
 (`F.neg 7 1`), `h5 : 1 <= oblX0 x 5`, `ga <= 1`, `1 < be + ga`, `hD`, `s, t > 1`.  Real form: `v53_L5_real`;
 what is missing is the translation `t <N5, x5-x3> = (1-r)(m be + (t-1) al) - (1-ga)(m q + (t-1) p)` (up to the sign fixed by facet 5 at x3),
 `Fa = G p - al(q+r-1) > 0` (= -al f7(x1)) and `H5 >= 0` (= the `a5 >= 1` form) in the coordinates `x1 = (p,q,r)`. -/
-theorem v53_fac5 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+private theorem v53_fac5 (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs1 : 1 < s) (ht1 : 1 < t)
     (h5 : 1 ≤ oblX0 x 5) (hD : (s + t - 1) * vmBe x < vmAl x) (hga : vmGa x ≤ 1)
     (hbg : 1 < vmBe x + vmGa x) : 0 ≤ ⟪F.N 5, x 5 - x 3⟫ := by

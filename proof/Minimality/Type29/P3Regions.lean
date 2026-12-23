@@ -52,7 +52,7 @@ structure RegionFarT (a b h c e k s t : ℝ) : Prop extends GuardT a b h c e k s
         (s * (k * b + h * e) - (1 - t) * (k * a - h * c)) * (h * c + a * (1 - k)))
 
 /-- `RegionFarT` is the part `m1 > 0` of `RegionFar0T`. -/
-theorem RegionFarT.toF0T {a b h c e k s t : ℝ} (R : RegionFarT a b h c e k s t) : RegionFar0T a b h c e k s t :=
+private theorem RegionFarT.toF0T {a b h c e k s t : ℝ} (R : RegionFarT a b h c e k s t) : RegionFar0T a b h c e k s t :=
   { R.toGuardT with hL := R.hL, hm := R.hm.le, hq := R.hq, h1 := R.h1, hx := R.hx, hμ := R.hμ }
 
 end scalar
@@ -61,7 +61,7 @@ section geom
 variable {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ}
 
 
-theorem farT_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
+private theorem farT_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (R : RegionFarT a b h c e k s t) : False :=
   EndgameTie.endgame' N hN hOB ha2 hb0 L H (add_pos (mul_pos H.ht H.x0F4) (mul_pos (sub_pos.2 R.hs) (add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he))))
     R.ht1 R.hg R.hhk R.hL (belowFT N hN hOB ha2 hb0 L H R.toF0T) (Or.inr (hF0_of H R.h1 R.hhk R.hq))
@@ -98,7 +98,7 @@ structure RegionPlanarT (a b h c e k s t : ℝ) : Prop extends GuardT a b h c e 
       a * ((k * b + h * e - (k * a - h * c) * ν) * (e + c * ν + (1 - k) * v))
 
 /-- `RegionPlanarT` is the part `m1 > 0` of `RegionPlanar0T`. -/
-theorem RegionPlanarT.toP0T {a b h c e k s t : ℝ} (R : RegionPlanarT a b h c e k s t) : RegionPlanar0T a b h c e k s t :=
+private theorem RegionPlanarT.toP0T {a b h c e k s t : ℝ} (R : RegionPlanarT a b h c e k s t) : RegionPlanar0T a b h c e k s t :=
   { R.toGuardT with hL := R.hL, hm := R.hm.le, hq := R.hq, h1 := R.h1, hka := R.hka, pos := R.pos, neg := R.neg }
 
 end scalar
@@ -109,7 +109,7 @@ variable {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ}
 
 /-- **No Nopert in the region `RegionPlanar`.** -/
 
-theorem planarT_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
+private theorem planarT_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (R : RegionPlanarT a b h c e k s t) : False :=
   EndgameTie.endgame' N hN hOB ha2 hb0 L H (add_pos (mul_pos H.ht H.x0F4) (mul_pos (sub_pos.2 R.hs) (add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he))))
     R.ht1 R.hg R.hhk R.hL (belowPT N hN hOB ha2 hb0 L H R.toP0T) (Or.inr (hF0_of H R.h1 R.hhk R.hq.le))

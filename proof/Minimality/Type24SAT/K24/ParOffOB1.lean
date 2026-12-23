@@ -25,7 +25,7 @@ variable {x : Fin 7 → ℝ³}
 open Minimality.H24K.SAT in
 /-- The `σ`-image of the box corner (the exclusion of `isRupert_parCI`) has `E ∥ G`: `E:23 = 0`
 (`box_ci` in the `σ` frame). -/
-theorem eg_of_ciBox (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
+private theorem eg_of_ciBox (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
     (hC : ⟪F.N 2, x 3 - x 6⟫ = 0)
     (hB : ⟪x 4 - x 0, x 6 - x 3⟫ = 0 ∧ ⟪x 4 - x 0, x 2 - x 0⟫ = 0 ∧ 0 ≤ ⟪x 2 - x 0, x 6 - x 3⟫ ∧
       ⟪x 6 - x 0, x 5 - x 0⟫ = 0 ∧ ⟪x 2 - x 0, x 5 - x 0⟫ = ⟪x 5 - x 0, x 5 - x 0⟫ ∧

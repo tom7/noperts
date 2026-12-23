@@ -45,7 +45,7 @@ theorem lp3_c {p : Bool} {a b c : ℝ} (ha : a = 0) (hb : b = 0) (h : (p = true 
 /-! ### Geometry of `D ∥ H` -/
 
 /-- A vector with zero cross product with a nonzero `a` is a multiple of `a`. -/
-theorem prop_of_cross {a b : ℝ³} (ha : a ≠ 0) (h : cross a b = 0) : ∃ r : ℝ, b = r • a := by
+private theorem prop_of_cross {a b : ℝ³} (ha : a ≠ 0) (h : cross a b = 0) : ∃ r : ℝ, b = r • a := by
   have haa : ⟪a, a⟫ ≠ 0 := (real_inner_self_pos.2 ha).ne'
   have c0 : a 1 * b 2 - a 2 * b 1 = 0 := by
     have := congrArg (fun v : ℝ³ => v 0) h
@@ -68,7 +68,7 @@ theorem prop_of_cross {a b : ℝ³} (ha : a ≠ 0) (h : cross a b = 0) : ∃ r :
   rw [div_eq_inv_mul, mul_smul, ← hv, smul_smul, inv_mul_cancel₀ haa, one_smul]
 
 /-- The normal of a facet is not zero. -/
-theorem N_ne {x : Fin 7 → ℝ³} (F : S0xFac 8 S21 x) (t : Fin 8) : F.N t ≠ 0 := by
+private theorem N_ne {x : Fin 7 → ℝ³} (F : S0xFac 8 S21 x) (t : Fin 8) : F.N t ≠ 0 := by
   have key : ∀ t : Fin 8, ∃ j i : Fin 7, j ∈ S21 t ∧ i ∉ S21 t := by decide +kernel
   obtain ⟨j, i, hj, hi⟩ := key t
   intro h0
@@ -81,7 +81,7 @@ theorem N_ne {x : Fin 7 → ℝ³} (F : S0xFac 8 S21 x) (t : Fin 8) : F.N t ≠ 
 
 /-- Two facets with a common vertex and a vertex outside both, the second not inside the first, have no proportional
 normals (any constant). -/
-theorem no_par {x : Fin 7 → ℝ³} (F : S0xFac 8 S21 x) {t0 t1 : Fin 8} (r : ℝ) (hN : F.N t1 = r • F.N t0)
+private theorem no_par {x : Fin 7 → ℝ³} (F : S0xFac 8 S21 x) {t0 t1 : Fin 8} (r : ℝ) (hN : F.N t1 = r • F.N t0)
     (hsh : ∃ j : Fin 7, j ∈ S21 t0 ∧ j ∈ S21 t1) (hout : ∃ i : Fin 7, i ∉ S21 t0 ∧ i ∉ S21 t1)
     (hsub : ¬ S21 t1 ⊆ S21 t0) : False := by
   obtain ⟨j, hj0, hj1⟩ := hsh
@@ -211,7 +211,7 @@ def lexOK (p : List Nat) (cl : List Lit) : Bool :=
   dinDH d && cycChk pp L && altChk L cyc && coversF cl (lexLits e pp mask d ep zi cyc)
 
 /-- **The failure of a cycle, lex form.**  Four lexicographic weak inequalities of an alternation make `faill` true. -/
-theorem rho_failL_of (g : Geo) {e d ep : Nat} {cyc : List Nat} {t : Nat × Nat × Nat × Nat}
+private theorem rho_failL_of (g : Geo) {e d ep : Nat} {cyc : List Nat} {t : Nat × Nat × Nat × Nat}
     (ht : t ∈ alts cyc) {p1 p2 q1 q2 : Nat} (hm : Mt t p1 p2 q1 q2)
     (h11 : ¬ g.lexLt e d ep p1 q1) (h12 : ¬ g.lexLt e d ep p1 q2) (h21 : ¬ g.lexLt e d ep p2 q1)
     (h22 : ¬ g.lexLt e d ep p2 q2) : rho g (.faill e d ep cyc) = true := by

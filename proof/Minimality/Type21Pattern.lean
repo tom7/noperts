@@ -286,7 +286,7 @@ theorem type21_O2_signs {a a' b b' c c' d : ℝ³} (F : OctFacets a a' b b' c c'
   · rw [k3]; exact mul_pos (mul_pos hr s10) h
   · rw [k3]; exact mul_neg_of_pos_of_neg (mul_pos hr s10) h
 
-theorem type21_set_O21 (a a' b b' c c' d : ℝ³) :
+private theorem type21_set_O21 (a a' b b' c c' d : ℝ³) :
     insert c' ({a', a, b', b, c, d} : Finset ℝ³) = insert d {a, a', b, b', c, c'} := by
   ext z; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
 

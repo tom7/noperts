@@ -29,7 +29,7 @@ namespace Minimality.T24.SF
 variable {x : Fin 7 → ℝ³}
 
 /-- Rim determinants of a strict rim have one global sign. -/
-theorem rim_det_sign (F : S0xFac 9 s0x_S24 x) {k : ℕ} [NeZero k] (hk : 3 ≤ k)
+private theorem rim_det_sign (F : S0xFac 9 s0x_S24 x) {k : ℕ} [NeZero k] (hk : 3 ≤ k)
     (c : ZMod k → Fin 7) (hc : Function.Injective c) (pat : Fin 9 → Bool)
     (hcyc : S0xCycOK s0x_S24 c pat) (u : ℝ³)
     (hfac : ∀ t, (pat t = true → 0 < ⟪F.N t, u⟫) ∧ (pat t = false → ⟪F.N t, u⟫ < 0)) :

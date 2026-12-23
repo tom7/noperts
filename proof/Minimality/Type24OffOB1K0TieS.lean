@@ -49,7 +49,7 @@ theorem k0tie_S2 (F : S0xFac 9 s0x_S24 x)
 
 
 
-theorem k0tie_f7 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
+private theorem k0tie_f7 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
     {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hα : 0 < vmAl x) (hγ : 0 < vmGa x) (hbe : 1 ≤ vmBe x) : 0 < ⟪F.N 7, x 4 - x 0⟫ := by
   have e := w_e2 F hc hRA hdec 7
@@ -61,7 +61,7 @@ theorem k0tie_f7 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x
   nlinarith only [e, mul_nonneg hα.le (show (0:ℝ) ≤ F.f 7 (x 0) - F.f 7 (x 4) by linarith),
     mul_pos (show (0:ℝ) < vmBe x + vmGa x - 1 by linarith) (show (0:ℝ) < -F.f 7 (x 4) by linarith)]
 
-theorem k0tie_z (F : S0xFac 9 s0x_S24 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s : ℝ}
+private theorem k0tie_z (F : S0xFac 9 s0x_S24 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + (1 : ℝ) • (x 5 - x 0)) (hs1 : s < 1) (hs : 0 < s)
     (hbe : vmBe x = 1) (hα : 0 < vmAl x) :
     ⟪x 5, x 2 - x 3⟫ < ⟪x 0, x 2 - x 3⟫ ∧ ⟪x 3, x 2 - x 3⟫ < ⟪x 5, x 2 - x 3⟫ := by

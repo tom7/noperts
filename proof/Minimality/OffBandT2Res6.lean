@@ -77,7 +77,7 @@ example : 1 < (2 : ℝ) ∧ 1 < (2 : ℝ) ∧ 0 < ((2 : ℝ) - 1) * 2 - 1 * (2 -
 /-! ## (2) Frame form of `c1 < 1` -/
 
 /-- `c1 < 1` in frame coordinates: S3 (as `Y2 - Y6 ∈ span(Y4 - Y0, Y5 - Y0)`), `a < p`, `s > 1`. -/
-theorem c1_lt_Y {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hpa : Y 4 0 < Y 3 0) (hs1 : 1 < s)
+private theorem c1_lt_Y {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hpa : Y 4 0 < Y 3 0) (hs1 : 1 < s)
     {α β a' b' c1 : ℝ} (hd : Y 2 - Y 6 = α • (Y 4 - Y 0) + β • (Y 5 - Y 0))
     (hx1 : Y 1 - Y 0 = a' • (Y 4 - Y 0) + b' • (Y 5 - Y 0) + c1 • (Y 6 - Y 0)) : c1 < 1 := by
   have d0 := congrFun hd 0
@@ -118,7 +118,7 @@ theorem c1_lt_Y {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hpa
   nlinarith [mul_le_mul_of_nonneg_right hc (by linarith : (0 : ℝ) ≤ K + A)]
 
 /-- The frame coordinates are linear in the vertex differences. -/
-theorem frameY_sub (x : Fin 7 → ℝ³) (i j : Fin 7) :
+private theorem frameY_sub (x : Fin 7 → ℝ³) (i j : Fin 7) :
     frameY x 1 0 2 6 i - frameY x 1 0 2 6 j =
       Matrix.mulVec (frameE x 1 0 2 6)⁻¹ (WithLp.ofLp (x i - x j)) := by
   simp only [frameY, ← Matrix.mulVec_sub, ← WithLp.ofLp_sub]
@@ -126,7 +126,7 @@ theorem frameY_sub (x : Fin 7 → ℝ³) (i j : Fin 7) :
   abel
 
 /-- `c1 < 1` from the frame letters, in the form used by `spa5b_cell_c1`. -/
-theorem c1_lt_frame {x : Fin 7 → ℝ³} {s t : ℝ} (H : Facts (frameY x 1 0 2 6) s t)
+private theorem c1_lt_frame {x : Fin 7 → ℝ³} {s t : ℝ} (H : Facts (frameY x 1 0 2 6) s t)
     (hpa : frameY x 1 0 2 6 4 0 < frameY x 1 0 2 6 3 0) (hs1 : 1 < s) :
     ∀ α β a b c1 : ℝ, x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0) →
       x 1 - x 0 = a • (x 4 - x 0) + b • (x 5 - x 0) + c1 • (x 6 - x 0) → c1 < 1 := by
@@ -158,7 +158,7 @@ theorem spa5b_cell_c1 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hk : kOm x < 0) (hs1
 
 /-! ## (4) The J0b arm with `ha34` as a hypothesis -/
 
-theorem s2a_of_not_adj' {B D : ℝ³} (h : ¬ Q45S2AdjJ0 x B D) : ∀ i : ZMod 4,
+private theorem s2a_of_not_adj' {B D : ℝ³} (h : ¬ Q45S2AdjJ0 x B D) : ∀ i : ZMod 4,
     ⟪quad (x 6) (x 4) (x 5) (x 2) i - quad (x 6) (x 4) (x 5) (x 2) (i + 1), B⟫ ≠ 0 ∨
     ⟪quad (x 6) (x 4) (x 5) (x 2) i - quad (x 6) (x 4) (x 5) (x 2) (i + 1), D⟫ ≠ 0 := by
   intro i
@@ -166,7 +166,7 @@ theorem s2a_of_not_adj' {B D : ℝ³} (h : ¬ Q45S2AdjJ0 x B D) : ∀ i : ZMod 4
   simp only [not_or, not_not] at hc
   exact h ⟨i, hc.1, hc.2⟩
 
-theorem s2a_of_full' {B D : ℝ³} (h : ∀ i j : ZMod 4, i ≠ j →
+private theorem s2a_of_full' {B D : ℝ³} (h : ∀ i j : ZMod 4, i ≠ j →
     ⟪quad (x 6) (x 4) (x 5) (x 2) i - quad (x 6) (x 4) (x 5) (x 2) j, B⟫ ≠ 0 ∨
     ⟪quad (x 6) (x 4) (x 5) (x 2) i - quad (x 6) (x 4) (x 5) (x 2) j, D⟫ ≠ 0) : ∀ i : ZMod 4,
     ⟪quad (x 6) (x 4) (x 5) (x 2) i - quad (x 6) (x 4) (x 5) (x 2) (i + 1), B⟫ ≠ 0 ∨

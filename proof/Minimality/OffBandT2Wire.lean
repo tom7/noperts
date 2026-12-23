@@ -46,7 +46,7 @@ def gmB (Y : Fin 7 → Fin 3 → ℝ) : ℝ :=
 
 /-! ## Cramer identities for sigma, tau in frame form -/
 
-theorem cram_sig (a b c d e f s t m A0 A2 A5 : ℝ)
+private theorem cram_sig (a b c d e f s t m A0 A2 A5 : ℝ)
     (E3 : 0 - m = (1+s*(a-1)+t*(d-1))*(A0-m) + (s*b+t*e)*(A2-m) + (s*c+t*f)*(0-m))
     (E4 : 0 - m = a*(A0-m) + b*(A2-m) + c*(0-m))
     (E5 : A5 - m = d*(A0-m) + e*(A2-m) + f*(0-m)) :
@@ -55,7 +55,7 @@ theorem cram_sig (a b c d e f s t m A0 A2 A5 : ℝ)
   linear_combination (-(a*(e-1) - b*d)) * E3 + ((1+s*(a-1)+t*(d-1))*(e-1) - (s*b+t*e)*d) * E4 +
     (-((1+s*(a-1)+t*(d-1))*b - (s*b+t*e)*a)) * E5
 
-theorem cram_tau (a b c d e f s t m A0 A4 A6 : ℝ)
+private theorem cram_tau (a b c d e f s t m A0 A4 A6 : ℝ)
     (E3 : 0 - m = (1+s*(a-1)+t*(d-1))*(A0-m) + (s*b+t*e)*(0-m) + (s*c+t*f)*(A6-m))
     (E5 : 0 - m = d*(A0-m) + e*(0-m) + f*(A6-m))
     (E4 : A4 - m = a*(A0-m) + b*(0-m) + c*(A6-m)) :
@@ -85,7 +85,7 @@ theorem sigB_of_sigma {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
   · exact h
   · linarith
 
-theorem tauB_nonneg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem tauB_nonneg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (H : Facts (frameY x 1 0 2 6) s t) (hτ : 0 ≤ tau542 F) :
     0 ≤ tauB (frameY x 1 0 2 6) s t := by
   obtain ⟨e30, e31, e32⟩ := x3coordsS H
@@ -133,7 +133,7 @@ macro "exG" : tactic => `(tactic| simp only [Matrix.det_fin_three, Matrix.of_app
   e30, e31, e32])
 
 /-- **L5 row** from bare guards on `Gamma_46 < 0`. -/
-theorem l5_Y {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hq1 : 1 < Y 3 1)
+private theorem l5_Y {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hq1 : 1 < Y 3 1)
     (hA4 : 1 < Y 4 0 + Y 4 2) (hL : 0 ≤ (1 - Y 3 2) * aD Y 2 + Y 3 2 * aD Y 6)
     (hσ : sigB Y s t = 0) (hG : gam46 Y < 0)
     (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
@@ -231,7 +231,7 @@ theorem p4_Y {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hs1 : 
     (by linarith) (by linarith) E hE hnot
 
 /-- **L2 row** (`T0536`). -/
-theorem l2_Y {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hq1 : 1 < Y 3 1)
+private theorem l2_Y {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hq1 : 1 < Y 3 1)
     (hA4 : 1 < Y 4 0 + Y 4 2) (hs1 : 1 < s) (hσ : sigB Y s t = 0) (hτ : 0 ≤ tauB Y s t)
     (hN : L2N Y)
     (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)

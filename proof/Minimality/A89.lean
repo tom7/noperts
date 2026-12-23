@@ -38,7 +38,7 @@ theorem scalarsG (c : Ctx x F s t) :
   ⟨scA_of c, sc6_of c, sc8_of c, sc10_of c⟩
 
 /-- (11)-(13): `0 < D5 <= d0` from `Cover11.avoid` with `C5(p) > 0` (A83 `scD_n6`, uses `ht` only). -/
-theorem D5_le (c : Ctx x F s t) (ht : t < 1) : 0 < (sdOf x).D5 ∧ (sdOf x).D5 ≤ (sdOf x).d0 := by
+private theorem D5_le (c : Ctx x F s t) (ht : t < 1) : 0 < (sdOf x).D5 ∧ (sdOf x).D5 ≤ (sdOf x).d0 := by
   have W := A54.wd_of A54.psiPos c.N
   have hp0 : 0 < pp x := (Minimality.T24.M4.type24OfFac F).X0_pos (v := 3) (by decide)
   have hdl := dlt_zero c
@@ -324,7 +324,7 @@ theorem Tn3 (c : Ctx x F s t) (L : ℝ) (hL : L * enU x < 1) : ⟪F.N 3, Tv x L�
   rw [inner_sub_right, real_inner_smul_right, ← h1]
   nlinarith
 
-theorem Tn4 (c : Ctx x F s t) (L : ℝ) (hL : 0 < L) : ⟪F.N 4, Tv x L⟫ < 0 := by
+private theorem Tn4 (c : Ctx x F s t) (L : ℝ) (hL : 0 < L) : ⟪F.N 4, Tv x L⟫ < 0 := by
   have W := A54.wd_of A54.psiPos c.N
   have h1 := WallEdges.nW4_le F W.H.h4
   have h2 : 0 < ⟪F.N 4, x 0 - x 2⟫ := by
@@ -333,7 +333,7 @@ theorem Tn4 (c : Ctx x F s t) (L : ℝ) (hL : 0 < L) : ⟪F.N 4, Tv x L⟫ < 0 :
   rw [inner_sub_right, real_inner_smul_right]
   nlinarith [mul_nonneg hL.le (neg_nonneg.2 h1)]
 
-theorem Tn6 (c : Ctx x F s t) (L : ℝ) (hL : 0 < L) : 0 < ⟪F.N 6, Tv x L⟫ := by
+private theorem Tn6 (c : Ctx x F s t) (L : ℝ) (hL : 0 < L) : 0 < ⟪F.N 6, Tv x L⟫ := by
   have W := A54.wd_of A54.psiPos c.N
   have hL5 := WallEdges.L5_pos F W.H.hhp W.H.hwall
   have hF5 := WallEdges.F5_pos F W.H.hhp
@@ -350,7 +350,7 @@ theorem Tn6 (c : Ctx x F s t) (L : ℝ) (hL : 0 < L) : 0 < ⟪F.N 6, Tv x L⟫ :
       L * ⟪F.N 6, WallEdges.Wv x⟫ + WallEdges.F5 x * ⟪F.N 6, WallEdges.Wv x⟫ / WallEdges.L5 x := by ring
   rw [this]; positivity
 
-theorem Tn8 (F : S0xFac 9 s0x_S24 x) (L : ℝ)
+private theorem Tn8 (F : S0xFac 9 s0x_S24 x) (L : ℝ)
     (hL : oblX0 x 3 * L * (1 - WallEdges.lam x) = (1 - WallEdges.lam x) - WallEdges.hh x) :
     oblX0 x 3 * ⟪F.N 8, Tv x L⟫ =
       (oblX0 x 3 + WallEdges.mm x + WallEdges.hh x) * ⟪F.N 8, x 2 - x 1⟫ := by
@@ -391,7 +391,7 @@ theorem Tz3 (c : Ctx x F s t) (L : ℝ) :
   rw [hv, hT, gI F, dlt_zero c, hc, hQ]
   simp only [sdOf]; ring
 
-theorem Tz5 (c : Ctx x F s t) (L : ℝ) :
+private theorem Tz5 (c : Ctx x F s t) (L : ℝ) :
     ⟪x 5 - x 6, Tv x L⟫ = DD x * (WallEdges.F5 x * (L * (sdOf x).Q + (sdOf x).u * (sdOf x).θ -
       (sdOf x).D5 * (sdOf x).R0)) := by
   have W := A54.wd_of A54.psiPos c.N
@@ -451,7 +451,7 @@ theorem S53_alg (p h lam L5 F5 D5 u L : ℝ) (hL : p * L * (1 - lam) = (1 - lam)
   linear_combination ((p - (L5 + p * F5)) * h - ((h + lam) - F5 * h) * p) * hL +
     h * (p + h - (1 - lam)) * hLD - h * p * hFu
 
-theorem Tdet53 (F : S0xFac 9 s0x_S24 x) (L : ℝ) :
+private theorem Tdet53 (F : S0xFac 9 s0x_S24 x) (L : ℝ) :
     det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) * det3 (x 3 - x 5) (x 2 - x 1) (Tv x L) =
       (det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) * det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1)) *
         ((oblX0 x 3 - oblX0 x 5) * (WallEdges.hh x * L) +
@@ -463,7 +463,7 @@ theorem Tdet53 (F : S0xFac 9 s0x_S24 x) (L : ℝ) :
   rw [det3_cc E53 hB (Tv_frame F L)]
   simp only [sdOf, pp]; ring
 
-theorem Tdet36 (F : S0xFac 9 s0x_S24 x) (L : ℝ) :
+private theorem Tdet36 (F : S0xFac 9 s0x_S24 x) (L : ℝ) :
     det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) * det3 (x 6 - x 3) (x 2 - x 1) (Tv x L) =
       (det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) * det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1)) *
         ((-oblX0 x 3) * (WallEdges.hh x * L) + (1 - oblX6 x 3) * (1 - oblX0 x 3 * L)) := by
@@ -580,7 +580,7 @@ theorem T0_strict (c : Ctx x F s t) (ht : t < 1) (hs1 : 1 ≤ s)
     exact pos_of_mul_pos_right this hZ.le
 
 /-- (3): `p σ <= u` (from `p <= y*`) -/
-theorem p_sigma_le_u (c : Ctx x F s t) : (sdOf x).p * (1 - (sdOf x).θ) ≤ (sdOf x).u := by
+private theorem p_sigma_le_u (c : Ctx x F s t) : (sdOf x).p * (1 - (sdOf x).θ) ≤ (sdOf x).u := by
   have W := A54.wd_of A54.psiPos c.N
   have ha : 0 < ⟪F.N 3, x 0 - x 2⟫ := en_a3 F
   have hae : ⟪F.N 3, x 6 - x 2⟫ < ⟪F.N 3, x 0 - x 2⟫ := en_a3e F

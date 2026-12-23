@@ -29,7 +29,7 @@ def j0cU_L : Fin 3 → Lev := ![Lev.pair 0 3, Lev.pair 0 4, Lev.nrm 3 true]
 def j0cU_Rim : ZMod 5 → Fin 7 := ![2, 5, 3, 4, 6]
 
 /-- `a3 = 1 + s (a4 - 1) + t (a5 - 1) > 1` (`hd`, `h4`, `h5`, `hcor`): facet 5 is lex-up at level 1. -/
-theorem j0cU_a3 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem j0cU_a3 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t)
     (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (hcor : 1 < oblX0 x 4 ∨ 1 < oblX0 x 5) :
     1 < oblX0 x 3 := by
@@ -43,12 +43,12 @@ theorem j0cU_a3 (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
   rcases hcor with h | h <;> nlinarith [mul_pos hs (sub_pos.2 h), mul_nonneg ht0.le (sub_nonneg.2 h5),
     mul_pos ht0 (sub_pos.2 h), mul_nonneg hs.le (sub_nonneg.2 h4)]
 
-theorem j0cU_lt (F : S0xFac 9 s0x_S24 x) (v w : Fin 7)
+private theorem j0cU_lt (F : S0xFac 9 s0x_S24 x) (v w : Fin 7)
     (h : LexPos3 (⟪x w, x 0 - x 3⟫ - ⟪x v, x 0 - x 3⟫) (⟪x w, x 0 - x 4⟫ - ⟪x v, x 0 - x 4⟫)
       (⟪x w, F.N 3⟫ - ⟪x v, F.N 3⟫)) :
     LexLt3 (lexZ F j0cU_L (![0, 0, 0] : Fin 3 → ℝ³) v) (lexZ F j0cU_L (![0, 0, 0] : Fin 3 → ℝ³) w) := h
 
-theorem j0cU_d1 (v w : Fin 7) :
+private theorem j0cU_d1 (v w : Fin 7) :
     ⟪x w, x 0 - x 4⟫ - ⟪x v, x 0 - x 4⟫ = ⟪x w - x 4, x 0 - x 4⟫ - ⟪x v - x 4, x 0 - x 4⟫ := by
   simp only [inner_sub_left]; ring
 

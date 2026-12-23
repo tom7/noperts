@@ -73,12 +73,12 @@ open Minimality.H24K.SAT (OB1)
 variable {x : Fin 7 → ℝ³}
 
 /-- `f2` at `capView x 1 o 0` (copy of `Cell1Wire.f2_capv`). -/
-theorem f2_capv (F : S0xFac 9 s0x_S24 x) (o : ℝ) :
+private theorem f2_capv (F : S0xFac 9 s0x_S24 x) (o : ℝ) :
     ⟪F.N 2, capView x 1 o 0⟫ = -(1 + o) * F.f 2 (x 1) := by
   rw [T24.Belt.inner_cap, F.zero 2 0 (by decide), F.zero 2 2 (by decide)]; ring
 
 /-- `r < 1` half: copy of `Cell1Wire.e9p_fail` (Cell1Wire is not a module). -/
-theorem crown_lt (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) (h3 : 0 < omega3 x)
+private theorem crown_lt (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) (h3 : 0 < omega3 x)
     (h34 : 1 < omega3 x * omega4 x) (hr : oblX6 x 3 < 1) :
     (⟪x 2, capView x 1 (omega3 x) 0⟫ ≤ ⟪x 0, capView x 1 (omega3 x) 0⟫ ∧
       ⟪x 2, capView x 1 (omega3 x) 0⟫ ≤ ⟪x 6, capView x 1 (omega3 x) 0⟫ ∧
@@ -137,7 +137,7 @@ theorem crown_lt (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) (h3 : 0 < omega
   · simp only [le_iff]; exact hcon.2
 
 /-- At `r = 1`: `x3 - x6 = p • u`. -/
-theorem b_eq_pu (F : S0xFac 9 s0x_S24 x) (hr : oblX6 x 3 = 1) :
+private theorem b_eq_pu (F : S0xFac 9 s0x_S24 x) (hr : oblX6 x 3 = 1) :
     x 3 - x 6 = oblX0 x 3 • capView x 1 (omega3 x) 0 := by
   have T := T24.M4.type24OfFac F
   have hp : 0 < oblX0 x 3 := T.X0_pos (v := 3) (by decide)
@@ -149,7 +149,7 @@ theorem b_eq_pu (F : S0xFac 9 s0x_S24 x) (hr : oblX6 x 3 = 1) :
 
 /-- **The endpoint `r = 1`** (A8 §1): the crown at `u`, from the lex view `(x3 - x6, x3 - x2, x2 - x0)` on the
 4-rim `cV = 0-2-6-4` with up set `{2,3,6,7,8}` and down set `{0,1,4,5}`. -/
-theorem crown_eq (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) (h3 : 0 < omega3 x)
+private theorem crown_eq (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) (h3 : 0 < omega3 x)
     (hr : oblX6 x 3 = 1) :
     (⟪x 2, capView x 1 (omega3 x) 0⟫ ≤ ⟪x 0, capView x 1 (omega3 x) 0⟫ ∧
       ⟪x 2, capView x 1 (omega3 x) 0⟫ ≤ ⟪x 6, capView x 1 (omega3 x) 0⟫ ∧
@@ -355,7 +355,7 @@ theorem boxL1_of_r_le {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain
 
 /-- **A8**: `CoreRestDomain`, `r ≤ 1` ⟹ `1 ≤ h4` (strict `N7` sign: `BoxV012Proof.h4_ge_one`; tie `N7·V = 0`:
 `V = A u` and `z0 ≤ z4`). -/
-theorem h4_ge_one_of_r_le {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem h4_ge_one_of_r_le {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hr : Yf x 3 2 ≤ 1) : 1 ≤ h012 x 4 := by
   have hR := G10DUWire.notRupert_of_coreRest hCR
   rcases (n7V_nonpos hCR hr).lt_or_eq with h | h
@@ -406,7 +406,7 @@ open Minimality.FootView126 Minimality.FootView025 Minimality.G10Core5 Minimalit
   Minimality.G13Assembly2
 
 /-- Left orientation of `G10DULeafAnte` (`⟪N2, V126⟫ ≤ 0`). -/
-theorem leafAnte_left {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem leafAnte_left {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (h2 : ⟪F.N 2, V126 x⟫ ≤ 0) :
     ⟪F.N 2, V126 x⟫ ≤ 0 ∧ (LC025Fail x F ∨ LC025Tie x F) ∧
       0 < ⟪F.N 1, V025 x⟫ ∧ 0 < ⟪F.N 5, V025 x⟫ ∧
@@ -516,7 +516,7 @@ open Minimality.G13Assembly2 Minimality.FootView126 Minimality.ChainTails3 Minim
   Minimality.FootView012b
 
 /-- `G13Hyp` from `C` and its box-disjunction field. -/
-theorem g13Hyp_of {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem g13Hyp_of {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hbox : (BoxL3 x F ∧ ⟪F.N 7, V012 x⟫ < 0 ∧ ((0 ≤ S5_num x ∧ H3_num x < H4_num x ∧ H4_num x < 0) → 1 < s)) ∨
      (BoxR3 x F ∧ ⟪(sym24 F).N 7, V012 (x ∘ pi24)⟫ < 0 ∧
       ((0 ≤ S4'_num x ∧ H3_num (x ∘ pi24) < H4_num (x ∘ pi24) ∧ H4_num (x ∘ pi24) < 0) → 1 < t)) ∨
@@ -550,7 +550,7 @@ theorem g13Hyp_of {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F
     · exact h
 
 /-- **A8 §3 (G13, left)**: `C ∧ L1b` ⟹ `H4 ≤ 0`, `LC012Tie`, `B1LCorner8`, and `G13Hyp`. -/
-theorem g13_of_L1b {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t) (hL : BoxL1b x F) :
+private theorem g13_of_L1b {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t) (hL : BoxL1b x F) :
     G13Hyp x F s t ∧ H4_num x ≤ 0 ∧ LC012Tie x F ∧ G13Corner8Proof.B1LCorner8 x F := by
   have hR := G10DUWire.notRupert_of_coreRest hCR
   have h4 := G13TieCProof.h4_le_one F hCR hL.2
@@ -582,7 +582,7 @@ section Box
 open Minimality.ChainTails3
 
 /-- Lemma-M decomposition in frame coordinates (copy of the private `G13Carbon.yfLemmaM`). -/
-theorem yfLemmaM (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem yfLemmaM (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     Yf x 3 0 = s * Yf x 4 0 + t * Yf x 5 0 + (1 - s - t) ∧
     Yf x 3 1 = s * Yf x 4 1 + t * Yf x 5 1 ∧
@@ -617,7 +617,7 @@ theorem yfLemmaM (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     linarith
 
 /-- `d + e > 1` on `CbarIn` (`ω5 > 0`). -/
-theorem de_gt_one (F : S0xFac 9 s0x_S24 x) (hC : T24.CbarIn x) : 1 < Yf x 5 0 + Yf x 5 1 := by
+private theorem de_gt_one (F : S0xFac 9 s0x_S24 x) (hC : T24.CbarIn x) : 1 < Yf x 5 0 + Yf x 5 1 := by
   have hE := T24.TailCerts.frameE_det_ne_of_fac F
   have hob5 := T24.TailCerts.frameY_eq_obl hE 5
   have hf : 0 < Yf x 5 2 := G11bN3Close.n3c_f5_pos F
@@ -664,7 +664,7 @@ theorem flatR_iff_mirror (F : S0xFac 9 s0x_S24 x) : FlatL (x ∘ pi24) ↔ FlatR
   rw [y40, y41, hg02, hg12]
 
 /-- `C ∧ L1b → RN7 ∨ RH4Slice` (first projections of `B1LCorner8`). -/
-theorem rn7_or_slice {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t) (hL : BoxL1b x F) :
+private theorem rn7_or_slice {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t) (hL : BoxL1b x F) :
     G13Corner3Proof.RN7 x F ∨ G13Corner4Proof.RH4Slice x F := by
   obtain ⟨-, -, -, hB⟩ := g13_of_L1b hCR hL
   rcases hB.1.1 with h | h
@@ -714,7 +714,7 @@ end Flat
 section Cuts
 
 /-- **A8 §4**: `C ∧ q > 1 ⟹ gdet x < 0` (`Cell3.piece1`). -/
-theorem gdet_neg_of_q {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem gdet_neg_of_q {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : 1 < Yf x 3 1) : MidAssembly.gdet x < 0 := by
   by_contra h
   exact G10DUWire.notRupert_of_coreRest hCR (Cell3.piece1 hCR hq (not_lt.1 h))

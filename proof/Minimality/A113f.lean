@@ -31,7 +31,7 @@ variable {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
 /-! ## Part 1: frame algebra (pure) -/
 
 /-- Astra 2c: `Z (z4 - z6)` at the view `y A - B`, in the orthogonal frame `W, I, E` with `Z B = W - p I - h E`. -/
-theorem z46_alg (W I E : ℝ³) (Q H θ DD p h Z F4 D4 κ y : ℝ)
+private theorem z46_alg (W I E : ℝ³) (Q H θ DD p h Z F4 D4 κ y : ℝ)
     (hWW : ⟪W, W⟫ = Q * DD) (hWI : ⟪W, I⟫ = 0) (hWE : ⟪W, E⟫ = 0) (hII : ⟪I, I⟫ = H * DD)
     (hIE : ⟪I, E⟫ = θ * DD) (hEE : ⟪E, E⟫ = DD) (hZ : Z ≠ 0) :
     Z * ⟪F4 • (W + D4 • I + (κ - D4) • E),
@@ -57,27 +57,27 @@ theorem n8_alg (nW nI nE p h Z D4 κ lam y : ℝ) (hZ : Z ≠ 0) (hN6 : nW = (1 
 
 /-! ## Part 2: the geometric identities -/
 
-theorem Z_pos (c : WCtx x F s t) : 0 < pp x + mm x + hh x := by
+private theorem Z_pos (c : WCtx x F s t) : 0 < pp x + mm x + hh x := by
   have a := scA_of_c c
   have := a.hp; have := a.hm; have := a.hh
   show 0 < (sdOf x).p + (sdOf x).m + (sdOf x).h
   linarith
 
-theorem Wrep' (F : S0xFac 9 s0x_S24 x) : WallEdges.Wv x =
+private theorem Wrep' (F : S0xFac 9 s0x_S24 x) : WallEdges.Wv x =
     pp x • (x 0 - x 2) + (pp x + mm x + hh x) • (x 2 - x 1) + hh x • (x 6 - x 2) := by
   have e := WallEdges.Wv_rep F
   rw [e]; unfold pp
   rw [show x 0 - x 1 = (x 0 - x 2) + (x 2 - x 1) by abel, show x 6 - x 1 = (x 6 - x 2) + (x 2 - x 1) by abel]
   module
 
-theorem Brep (F : S0xFac 9 s0x_S24 x) (hZ : pp x + mm x + hh x ≠ 0) :
+private theorem Brep (F : S0xFac 9 s0x_S24 x) (hZ : pp x + mm x + hh x ≠ 0) :
     x 2 - x 1 = (1 / (pp x + mm x + hh x)) • (WallEdges.Wv x - pp x • (x 0 - x 2) - hh x • (x 6 - x 2)) := by
   have e' := Wrep' F
   have : WallEdges.Wv x - pp x • (x 0 - x 2) - hh x • (x 6 - x 2) = (pp x + mm x + hh x) • (x 2 - x 1) := by
     rw [e']; abel
   rw [this, smul_smul, one_div, inv_mul_cancel₀ hZ, one_smul]
 
-theorem X46 (c : WCtx x F s t) :
+private theorem X46 (c : WCtx x F s t) :
     x 4 - x 6 = F4 x • (WallEdges.Wv x + (sdOf x).D4 • (x 0 - x 2) + ((sdOf x).κ - (sdOf x).D4) • (x 6 - x 2)) := by
   have W := A54.wd_of A54.psiPos c.N
   have hF := (WallEdges.F4_pos F W.H.hO W.H.hR W.H.hC).ne'
@@ -126,7 +126,7 @@ theorem y_facts (c : WCtx x F s t) :
     linear_combination (-1 : ℝ) * h2 + h3
 
 /-- `bv F = - G3 * (y A - B)` -/
-theorem bv_eq (F : S0xFac 9 s0x_S24 x) :
+private theorem bv_eq (F : S0xFac 9 s0x_S24 x) :
     bv F = (-G3 F) • ((nB3 F / G3 F) • (x 0 - x 1) - (x 2 - x 1)) := by
   have hG := (G3_pos F).ne'
   have h : (-G3 F) * (nB3 F / G3 F) = -nB3 F := by field_simp

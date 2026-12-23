@@ -231,7 +231,7 @@ theorem cramer_sound {T : Tab} {g : Geo} {ut un uf : Nat → Nat → Nat → Pro
 
 /-- The line relation, real form: for `d1, d2` in the plane of the normal `A`, with
 `D = det(d1, d2, A)`, the view `A × B` is a combination of `d1`, `d2`. -/
-theorem line_id (A B d1 d2 w : ℝ³) (h1 : ⟪A, d1⟫ = 0) (h2 : ⟪A, d2⟫ = 0) :
+private theorem line_id (A B d1 d2 w : ℝ³) (h1 : ⟪A, d1⟫ = 0) (h2 : ⟪A, d2⟫ = 0) :
     det3 d1 d2 A * ⟪w, cross A B⟫ = ⟪A, A⟫ * (⟪B, d1⟫ * ⟪w, d2⟫ - ⟪B, d2⟫ * ⟪w, d1⟫) := by
   have e := (-(⟪w, d2⟫ * ⟪A, B⟫ - ⟪w, A⟫ * ⟪d2, B⟫))
   simp only [det3_expand, inn3, cross_apply_zero, cross_apply_one, cross_apply_two] at h1 h2 ⊢

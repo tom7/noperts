@@ -57,16 +57,16 @@ section Algebra
 
 variable (A B v X Y u d ω τ : ℝ³) (h k ε η : ℝ)
 
-theorem det3_shift_left : det3 (A - (v - h • u)) Y u = det3 (A - v) Y u := by
+private theorem det3_shift_left : det3 (A - (v - h • u)) Y u = det3 (A - v) Y u := by
   simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
-theorem det3_shift_right : det3 ((v - h • u) - B) Y u = det3 (v - B) Y u := by
+private theorem det3_shift_right : det3 ((v - h • u) - B) Y u = det3 (v - B) Y u := by
   simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
-theorem det3_shift_left' : det3 (A - (v - h • u)) u d = det3 (A - v) u d := by
+private theorem det3_shift_left' : det3 (A - (v - h • u)) u d = det3 (A - v) u d := by
   simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
-theorem det3_shift_right' : det3 ((v - h • u) - B) u d = det3 (v - B) u d := by
+private theorem det3_shift_right' : det3 ((v - h • u) - B) u d = det3 (v - B) u d := by
   simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
 /-- The velocity is affine: shifting the point along the view. -/
@@ -74,63 +74,63 @@ theorem det3_vel_shift :
     det3 X (cross ω (v - h • u) + τ) u = det3 X (cross ω v + τ) u - h * det3 X (cross ω u) u := by
   simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
-theorem det3_shift_corner : det3 (A - (v - h • u)) (B - (v - h • u)) u = det3 (A - v) (B - v) u := by
+private theorem det3_shift_corner : det3 (A - (v - h • u)) (B - (v - h • u)) u = det3 (A - v) (B - v) u := by
   simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
-theorem det3_shift_corner' : det3 ((v - h • u) - B) (A - B) u = det3 (A - v) (B - v) u := by
+private theorem det3_shift_corner' : det3 ((v - h • u) - B) (A - B) u = det3 (A - v) (B - v) u := by
   simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
-theorem det3_far_side : det3 (B - A) ((v - h • u) - A) u = det3 (A - v) (B - v) u := by
+private theorem det3_far_side : det3 (B - A) ((v - h • u) - A) u = det3 (A - v) (B - v) u := by
   simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
-theorem det3_axle_A : det3 (A - v) ((v - h • u) - v) (u + ε • d) = -(h * ε) * det3 (A - v) u d := by
+private theorem det3_axle_A : det3 (A - v) ((v - h • u) - v) (u + ε • d) = -(h * ε) * det3 (A - v) u d := by
   simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
-theorem det3_axle_B :
+private theorem det3_axle_B :
     det3 (v - B) ((v - h • u) - B) (u + ε • d) = -(h * ε) * det3 (v - B) u d := by
   simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
-theorem det3_axle_after :
+private theorem det3_axle_after :
     det3 (A - (v - h • u)) (v - (v - h • u)) (u + ε • d) = ε * (h * det3 (A - v) u d) := by
   simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
-theorem det3_axle_after_vel : det3 ((v - h • u) - v) Y (u + ε • d) = ε * -(h * det3 u Y d) := by
+private theorem det3_axle_after_vel : det3 ((v - h • u) - v) Y (u + ε • d) = ε * -(h * det3 u Y d) := by
   simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
-theorem det3_axle_before :
+private theorem det3_axle_before :
     det3 (v - (v - h • u)) (B - (v - h • u)) (u + ε • d) = ε * (h * det3 (v - B) u d) := by
   simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
-theorem det3_axle_before_vel : det3 (v - (v - h • u)) Y (u + ε • d) = ε * (h * det3 u Y d) := by
+private theorem det3_axle_before_vel : det3 (v - (v - h • u)) Y (u + ε • d) = ε * (h * det3 u Y d) := by
   simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
-theorem det3_sym_A : det3 (A - v) u (h • ((A - v) + (B - v))) = -(h * det3 (A - v) (B - v) u) := by
+private theorem det3_sym_A : det3 (A - v) u (h • ((A - v) + (B - v))) = -(h * det3 (A - v) (B - v) u) := by
   simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
-theorem det3_sym_B : det3 (v - B) u (h • ((A - v) + (B - v))) = -(h * det3 (A - v) (B - v) u) := by
+private theorem det3_sym_B : det3 (v - B) u (h • ((A - v) + (B - v))) = -(h * det3 (A - v) (B - v) u) := by
   simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
-theorem det3_mixA_A :
+private theorem det3_mixA_A :
     det3 (A - v) u (h • ((A - v) - η • (B - v))) = η * (h * det3 (A - v) (B - v) u) := by
   simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
-theorem det3_mixA_B :
+private theorem det3_mixA_B :
     det3 (v - B) u (h • ((A - v) - η • (B - v))) = -(h * det3 (A - v) (B - v) u) := by
   simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
-theorem det3_mixA_vel : det3 u Y (h • ((A - v) - η • (B - v))) =
+private theorem det3_mixA_vel : det3 u Y (h • ((A - v) - η • (B - v))) =
     h * (-det3 (A - v) Y u - η * det3 u Y (B - v)) := by
   simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
-theorem det3_mixB_B :
+private theorem det3_mixB_B :
     det3 (v - B) u (h • ((B - v) - η • (A - v))) = η * (h * det3 (A - v) (B - v) u) := by
   simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
-theorem det3_mixB_A :
+private theorem det3_mixB_A :
     det3 (A - v) u (h • ((B - v) - η • (A - v))) = -(h * det3 (A - v) (B - v) u) := by
   simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
-theorem det3_mixB_vel : det3 u Y (h • ((B - v) - η • (A - v))) =
+private theorem det3_mixB_vel : det3 u Y (h • ((B - v) - η • (A - v))) =
     h * (det3 (v - B) Y u - η * det3 u Y (A - v)) := by
   simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
@@ -257,7 +257,7 @@ section Middle
 variable {V : Finset ℝ³} {u₀ ω τ v A B d : ℝ³} {h k s δ : ℝ}
 
 /-- A middle on the face over `[p, a]`, over the chord from `c = v − k u₀` to `A`. -/
-theorem eventually_tiltCert_middleA (hc : v - k • u₀ ∈ V) (hA : A ∈ V) (hB : B ∈ V)
+private theorem eventually_tiltCert_middleA (hc : v - k • u₀ ∈ V) (hA : A ∈ V) (hB : B ∈ V)
     (hs0 : 0 < s) (hs1 : s < 1) (hδ : δ ≠ 0) (hk : k = 0 ∨ (k = h ∧ δ * h < 0))
     (hC : 0 < det3 (A - v) (B - v) u₀)
     (hvA : 0 < det3 (A - v) (cross ω v + τ) u₀) (hAA : 0 < det3 (A - v) (cross ω A + τ) u₀)
@@ -273,7 +273,7 @@ theorem eventually_tiltCert_middleA (hc : v - k • u₀ ∈ V) (hA : A ∈ V) (
     nlinarith [mul_pos (show 0 < 1 - s by linarith) h3, mul_pos hs0 hAA]
 
 /-- A middle on the face over `[b, p]`, over the chord from `B` to `c = v − k u₀`. -/
-theorem eventually_tiltCert_middleB (hc : v - k • u₀ ∈ V) (hA : A ∈ V) (hB : B ∈ V)
+private theorem eventually_tiltCert_middleB (hc : v - k • u₀ ∈ V) (hA : A ∈ V) (hB : B ∈ V)
     (hs0 : 0 < s) (hs1 : s < 1) (hδ : δ ≠ 0) (hk : k = 0 ∨ (k = h ∧ δ * h < 0))
     (hC : 0 < det3 (A - v) (B - v) u₀)
     (hvB : 0 < det3 (v - B) (cross ω v + τ) u₀) (hBB : 0 < det3 (v - B) (cross ω B + τ) u₀)

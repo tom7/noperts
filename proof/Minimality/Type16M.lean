@@ -66,7 +66,7 @@ def Oct16.sigma {x : Fin 7 → ℝ³} (O : Oct16 x) : Oct16 (x ∘ sigma16) :=
 
 /-- Coordinates of a point in a frame read off three affine functions with a
 nonsingular value matrix, and the value of a fourth affine function there. -/
-theorem affine_eval_frame {f₀ f₁ f₂ g : ℝ³ → ℝ} {N₀ N₁ N₂ M : ℝ³}
+private theorem affine_eval_frame {f₀ f₁ f₂ g : ℝ³ → ℝ} {N₀ N₁ N₂ M : ℝ³}
     (h₀ : ∀ y z, f₀ y - f₀ z = ⟪N₀, y - z⟫) (h₁ : ∀ y z, f₁ y - f₁ z = ⟪N₁, y - z⟫)
     (h₂ : ∀ y z, f₂ y - f₂ z = ⟪N₂, y - z⟫) (hg : ∀ y z, g y - g z = ⟪M, y - z⟫)
     (o e₀ e₁ e₂ w : ℝ³) (α β γ : ℝ)
@@ -145,7 +145,7 @@ theorem Oct16.five_beyond {x : Fin 7 → ℝ³} (T : Type16 x) (O : Oct16 x) :
     · have := C1.ne; rw [C0, C2, C4]; simp only [α]; field_simp; ring
 
 /-- An affine function on the line `o + λ (v − o)`. -/
-theorem affine_line {f : ℝ³ → ℝ} {N : ℝ³} (hf : ∀ y z, f y - f z = ⟪N, y - z⟫) (o v : ℝ³)
+private theorem affine_line {f : ℝ³ → ℝ} {N : ℝ³} (hf : ∀ y z, f y - f z = ⟪N, y - z⟫) (o v : ℝ³)
     (l : ℝ) : f (o + l • (v - o)) = (1 - l) * f o + l * f v := by
   have h := hf (o + l • (v - o)) o
   rw [add_sub_cancel_left, real_inner_smul_right, ← hf] at h
@@ -159,7 +159,7 @@ noncomputable def Oct16.lam {x : Fin 7 → ℝ³} (O : Oct16 x) : ℝ :=
 noncomputable def Oct16.star {x : Fin 7 → ℝ³} (O : Oct16 x) : ℝ³ :=
   x 3 + O.lam • (x 5 - x 3)
 
-theorem Oct16.lam_pos {x : Fin 7 → ℝ³} (T : Type16 x) (O : Oct16 x) :
+private theorem Oct16.lam_pos {x : Fin 7 → ℝ³} (T : Type16 x) (O : Oct16 x) :
     0 < O.lam ∧ O.lam < 1 := by
   have g3 := O.t124.neg 3 (by decide) (by decide)
   have g5 := (O.five_beyond T).2
@@ -167,12 +167,12 @@ theorem Oct16.lam_pos {x : Fin 7 → ℝ³} (T : Type16 x) (O : Oct16 x) :
   rw [Oct16.lam, div_lt_one_of_neg (by linarith only [g3, g5])]; linarith only [g5]
 
 /-- Any affine function at `5*`. -/
-theorem Oct16.star_eval {x : Fin 7 → ℝ³} (O : Oct16 x) {f : ℝ³ → ℝ} {N : ℝ³}
+private theorem Oct16.star_eval {x : Fin 7 → ℝ³} (O : Oct16 x) {f : ℝ³ → ℝ} {N : ℝ³}
     (hf : ∀ y z, f y - f z = ⟪N, y - z⟫) :
     f O.star = (1 - O.lam) * f (x 3) + O.lam * f (x 5) :=
   affine_line hf (x 3) (x 5) O.lam
 
-theorem Oct16.t124_star {x : Fin 7 → ℝ³} (T : Type16 x) (O : Oct16 x) :
+private theorem Oct16.t124_star {x : Fin 7 → ℝ³} (T : Type16 x) (O : Oct16 x) :
     O.t124.f O.star = 0 := by
   have g3 := O.t124.neg 3 (by decide) (by decide)
   have g5 := (O.five_beyond T).2
@@ -182,7 +182,7 @@ theorem Oct16.t124_star {x : Fin 7 → ℝ³} (T : Type16 x) (O : Oct16 x) :
   ring
 
 /-- A negative value at `3` and a nonpositive one at `5` give a negative value at `5*`. -/
-theorem Oct16.star_neg {x : Fin 7 → ℝ³} (T : Type16 x) (O : Oct16 x) {f : ℝ³ → ℝ} {N : ℝ³}
+private theorem Oct16.star_neg {x : Fin 7 → ℝ³} (T : Type16 x) (O : Oct16 x) {f : ℝ³ → ℝ} {N : ℝ³}
     (hf : ∀ y z, f y - f z = ⟪N, y - z⟫) (h3 : f (x 3) < 0) (h5 : f (x 5) ≤ 0) :
     f O.star < 0 := by
   obtain ⟨l0, l1⟩ := O.lam_pos T
@@ -295,7 +295,7 @@ theorem image_sigma16 (x : Fin 7 → ℝ³) : univ.image (x ∘ sigma16) = univ.
   · rintro ⟨i, rfl⟩; exact ⟨sigma16 i, congrArg x (by fin_cases i <;> rfl)⟩
 
 /-- `univ.image x` as `5` inserted into `O`. -/
-theorem image_insert5 (x : Fin 7 → ℝ³) :
+private theorem image_insert5 (x : Fin 7 → ℝ³) :
     univ.image x = insert (x 5) ({x 0, x 1, x 2, x 6, x 3, x 4} : Finset ℝ³) := by
   ext z
   simp only [mem_image, mem_univ, true_and, mem_insert, mem_singleton]
@@ -347,7 +347,7 @@ theorem isRupert_type16_N2 {x : Fin 7 → ℝ³} (T : Type16 x) (O : Oct16 x)
 /-- **The case N2 of S1 by `σ` (test `61`).**  With Gale data in J's labelling
 `(a, b, c) = (2, 3, 1)` (`κ_2, κ_3 > 0`, `[3 1] < 0`, `κ_1 ≠ 0`), if the far end of
 `1356` along `35` is `6` (`1` a middle), the test at `61` gives a passage. -/
-theorem isRupert_type16_N2σ {x : Fin 7 → ℝ³} (T : Type16 x) (O : Oct16 x)
+private theorem isRupert_type16_N2σ {x : Fin 7 → ℝ³} (T : Type16 x) (O : Oct16 x)
     (G : GaleData (x 2) (x 6) (x 3) (x 4) (x 1) (x 0))
     (hκa : 0 < galeD G.l G.m (x 2) (x 6)) (hκb : 0 < galeD G.l G.m (x 3) (x 4))
     (hκc : galeD G.l G.m (x 1) (x 0) ≠ 0) (hU : galeD G.l G.m (x 3) (x 1) < 0)
@@ -360,7 +360,7 @@ theorem isRupert_type16_N2σ {x : Fin 7 → ℝ³} (T : Type16 x) (O : Oct16 x)
 /-! ### Lemma 11.3 (a): the third quadrilateral -/
 
 /-- The far end of `0235` is unique. -/
-theorem Type16.far0235_unique {x : Fin 7 → ℝ³} (T : Type16 x) (h : MidOf (x 3) (x 5) (x 0) (x 2))
+private theorem Type16.far0235_unique {x : Fin 7 → ℝ³} (T : Type16 x) (h : MidOf (x 3) (x 5) (x 0) (x 2))
     (h' : MidOf (x 3) (x 5) (x 2) (x 0)) : False := by
   have := h.lt T.q1356.hN (T.q1356.zero 3 (by decide)) (T.q1356.zero 5 (by decide))
     (T.q1356.neg 0 (by decide))
@@ -369,7 +369,7 @@ theorem Type16.far0235_unique {x : Fin 7 → ℝ³} (T : Type16 x) (h : MidOf (x
   linarith
 
 /-- The far end of `1356` is unique. -/
-theorem Type16.far1356_unique {x : Fin 7 → ℝ³} (T : Type16 x) (h : MidOf (x 3) (x 5) (x 1) (x 6))
+private theorem Type16.far1356_unique {x : Fin 7 → ℝ³} (T : Type16 x) (h : MidOf (x 3) (x 5) (x 1) (x 6))
     (h' : MidOf (x 3) (x 5) (x 6) (x 1)) : False := by
   have := h.lt T.q0235.hN (T.q0235.zero 3 (by decide)) (T.q0235.zero 5 (by decide))
     (T.q0235.neg 1 (by decide))
@@ -378,7 +378,7 @@ theorem Type16.far1356_unique {x : Fin 7 → ℝ³} (T : Type16 x) (h : MidOf (x
   linarith
 
 /-- `z 3 < z 5*`. -/
-theorem Oct16.z_star {x : Fin 7 → ℝ³} (T : Type16 x) (O : Oct16 x) :
+private theorem Oct16.z_star {x : Fin 7 → ℝ³} (T : Type16 x) (O : Oct16 x) :
     ⟪x 3, x 5 - x 3⟫ < ⟪O.star, x 5 - x 3⟫ := by
   obtain ⟨l0, -⟩ := O.lam_pos T
   have hov : x 3 ≠ x 5 := T.inj.ne (by decide)
@@ -469,7 +469,7 @@ theorem t4_not_bad' {a a' b b' c c' d : ℝ³} (h : IsOctahedron a a' b b' c c')
 
 /-- The orientation from the axle point `o` in the plane `o P X`, seen from a point
 `d = o + l u` of the axle. -/
-theorem det3_axle_star (o P X u : ℝ³) (l : ℝ) :
+private theorem det3_axle_star (o P X u : ℝ³) (l : ℝ) :
     det3 (o - (o + l • u)) (P - (o + l • u)) (X - (o + l • u)) = -l * det3 (P - o) (X - o) u := by
   simp only [det3_expand, PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]
   ring
@@ -533,7 +533,7 @@ theorem type16_not_bad35_T4 {x : Fin 7 → ℝ³} (T : Type16 x) (O : Oct16 x)
   refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> nlinarith only [a1, a2, a3, a4, l0]
 
 /-- "35 is bad" is invariant under `σ = (0 6)(1 2)`. -/
-theorem Type16Bad35.sigma {x : Fin 7 → ℝ³} (h : Type16Bad35 x) : Type16Bad35 (x ∘ sigma16) := by
+private theorem Type16Bad35.sigma {x : Fin 7 → ℝ³} (h : Type16Bad35 x) : Type16Bad35 (x ∘ sigma16) := by
   obtain ⟨A, m, B, m', hA, hB, hmA, hmB, hc, hlt⟩ := h
   refine ⟨B, m', A, m, ?_, ?_, hmB, hmA, ?_, ?_⟩
   · rcases hB with h | h
@@ -550,7 +550,7 @@ theorem Type16Bad35.sigma {x : Fin 7 → ℝ³} (h : Type16Bad35 x) : Type16Bad3
 
 /-- **Lemma 11.3 (b) by `σ`**: far ends `2` and `6`, `κ_1 > 0`, `[3 2] < 0`
 (`[2 3] [1 0] > 0` after mirroring), `κ_3 ≠ 0`. -/
-theorem type16_not_bad35_T4σ {x : Fin 7 → ℝ³} (T : Type16 x) (O : Oct16 x)
+private theorem type16_not_bad35_T4σ {x : Fin 7 → ℝ³} (T : Type16 x) (O : Oct16 x)
     (G : GaleData (x 1) (x 0) (x 3) (x 4) (x 2) (x 6))
     (hκa : 0 < galeD G.l G.m (x 1) (x 0)) (hκb : galeD G.l G.m (x 3) (x 4) ≠ 0)
     (hU : galeD G.l G.m (x 3) (x 2) < 0)
@@ -561,7 +561,7 @@ theorem type16_not_bad35_T4σ {x : Fin 7 → ℝ³} (T : Type16 x) (O : Oct16 x)
 /-! ### Mirror-invariant forms, in the Gale data of `O` -/
 
 /-- Gale data of `O`, or its mirror, with `[1 0]`, … read with a sign `ε = ±1`. -/
-theorem exists_gale_sign {a a' b b' c c' : ℝ³} (G : GaleData a a' b b' c c') {s t : ℝ³}
+private theorem exists_gale_sign {a a' b b' c c' : ℝ³} (G : GaleData a a' b b' c c') {s t : ℝ³}
     (hst : galeD G.l G.m s t ≠ 0) :
     ∃ G' : GaleData a a' b b' c c', 0 < galeD G'.l G'.m s t ∧
       ∃ ε : ℝ, (ε = 1 ∨ ε = -1) ∧ ∀ p q, galeD G'.l G'.m p q = ε * galeD G.l G.m p q := by
@@ -596,7 +596,7 @@ theorem isRupert_type16_N2σ' {x : Fin 7 → ℝ³} (T : Type16 x) (O : Oct16 x)
 
 /-- **Lemma 11.3 (b) by `σ`, Gale form**: far ends `2`, `6`, `[2 3] [1 0] > 0`,
 `κ_3 ≠ 0`. -/
-theorem type16_not_bad35_T4σ' {x : Fin 7 → ℝ³} (T : Type16 x) (O : Oct16 x)
+private theorem type16_not_bad35_T4σ' {x : Fin 7 → ℝ³} (T : Type16 x) (O : Oct16 x)
     (G : GaleData (x 1) (x 0) (x 2) (x 6) (x 3) (x 4))
     (h : 0 < galeD G.l G.m (x 2) (x 3) * galeD G.l G.m (x 1) (x 0))
     (hκ : galeD G.l G.m (x 3) (x 4) ≠ 0)
@@ -617,7 +617,7 @@ theorem type16_not_bad35_T4σ' {x : Fin 7 → ℝ³} (T : Type16 x) (O : Oct16 x
 /-! ### Proposition 11.V: Lemma 8 (the bonus edge `2 → 4`), R1, R2 -/
 
 /-- `isRupert_quad_rim` with extra points strictly inside the rim. -/
-theorem isRupert_quad_rim_int (V M : Finset ℝ³) (u : ℝ³) (hu : u ≠ 0) {w y y' A B : ℝ³}
+private theorem isRupert_quad_rim_int (V M : Finset ℝ³) (u : ℝ³) (hu : u ≠ 0) {w y y' A B : ℝ³}
     (h : ℝ) (hh : h ≠ 0) (hw : w = y - h • u) (hwV : w ∈ V) (hyV : y ∈ V) (hy'V : y' ∈ V)
     (hAV : A ∈ V) (hBV : B ∈ V) (hyM : y ∉ M) (hAM : A ∉ M) (hy'M : y' ∉ M) (hBM : B ∉ M)
     (t1 : 0 < det3 (A - y) (y' - y) u) (t2 : 0 < det3 (A - y) (B - y) u)
@@ -720,7 +720,7 @@ theorem isRupert_quad_rim_coords (V : Finset ℝ³) {o v A y' B : ℝ³} {r3 q3 
       · rw [D B o z 0 1 0 0 0 0 rX qX τ cB co hX]; nlinarith
 
 /-- The frame `2; 0, 5` of the view along `24`: the face `0235` (`3` opposite `2`). -/
-theorem Type16.coords24 {x : Fin 7 → ℝ³} (T : Type16 x) :
+private theorem Type16.coords24 {x : Fin 7 → ℝ³} (T : Type16 x) :
     0 < T.t245.f (x 3) / T.t245.f (x 0) ∧ 0 < T.t024.f (x 3) / T.t024.f (x 5) ∧
     1 < T.t245.f (x 3) / T.t245.f (x 0) + T.t024.f (x 3) / T.t024.f (x 5) ∧
     x 3 = x 2 + (T.t245.f (x 3) / T.t245.f (x 0)) • (x 0 - x 2) +
@@ -739,7 +739,7 @@ a point `X` beneath `0235` and weakly beneath `036`, `1356` is strictly on the i
 of the silhouette edges `03` and `35` (in the screen coordinates `r = f₂₄₅ / f₂₄₅ 0`,
 `q = f₀₂₄ / f₀₂₄ 5`): the plane through `03` (resp. `35`) parallel to the view is a
 positive combination of the planes of `0235` and `036` (resp. `1356`). -/
-theorem Type16.inner24 {x : Fin 7 → ℝ³} (T : Type16 x)
+private theorem Type16.inner24 {x : Fin 7 → ℝ³} (T : Type16 x)
     (hq1 : T.q1356.f (x 2) < T.q1356.f (x 4)) (hq2 : T.t036.f (x 2) < T.t036.f (x 4))
     (X : ℝ³) (τ : ℝ)
     (hX : X = x 2 + (T.t245.f X / T.t245.f (x 0)) • (x 0 - x 2) +

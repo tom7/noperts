@@ -69,7 +69,7 @@ def OffyB {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
 set_option maxHeartbeats 1000000 in
 /-- **`OFFY-A`**: the letters `OffyA` make `(x 2 - x 3, x 0 - x 2, x 0 - x 1)` a lex cell (rim `0 4 6 2 5`; `012`,
 `025`, `126` up and `0345`, `346` down by membership at level 1, `235`, `236` down by membership at level 2). -/
-theorem offy_lexAny_A (F : S0xFac 9 s0x_S24 x) (hA : OffyA F) : Gen.LexAny F := by
+private theorem offy_lexAny_A (F : S0xFac 9 s0x_S24 x) (hA : OffyA F) : Gen.LexAny F := by
   obtain ⟨f1, f4, r40, r05, r56, r52⟩ := hA
   exact lexAny_of_view F ![.pair 2 3, .pair 0 2, .pair 0 1] 0 offy_rimA offy_UA offy_DnA
     [(1, 0, .pos), (4, 0, .pos)] ⟨f1, f4⟩
@@ -78,7 +78,7 @@ theorem offy_lexAny_A (F : S0xFac 9 s0x_S24 x) (hA : OffyA F) : Gen.LexAny F := 
 
 set_option maxHeartbeats 1000000 in
 /-- **`OFFY-B`**: the letters `OffyB` make the same view a lex cell (rim `0 5 2 6`). -/
-theorem offy_lexAny_B (F : S0xFac 9 s0x_S24 x) (hB : OffyB F) : Gen.LexAny F := by
+private theorem offy_lexAny_B (F : S0xFac 9 s0x_S24 x) (hB : OffyB F) : Gen.LexAny F := by
   obtain ⟨f1, f4, r06, r52⟩ := hB
   exact lexAny_of_view F ![.pair 2 3, .pair 0 2, .pair 0 1] 0 offy_rimB offy_UB offy_DnB
     [(1, 0, .pos), (4, 0, .neg)] ⟨f1, f4⟩
@@ -103,7 +103,7 @@ def OffyC {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
 set_option maxHeartbeats 1000000 in
 /-- **`OFFY-C`**: the letters `OffyC` make `(x 2 - x 3, x 3 - x 0, x 4 - x 1)` a lex cell (rim `0 5 3 6`; `235`,
 `236` up by membership at level 2). -/
-theorem offy_lexAny_C (F : S0xFac 9 s0x_S24 x) (hC : OffyC F) : Gen.LexAny F := by
+private theorem offy_lexAny_C (F : S0xFac 9 s0x_S24 x) (hC : OffyC F) : Gen.LexAny F := by
   obtain ⟨f1, f4, r35, r60⟩ := hC
   exact lexAny_of_view F ![.pair 2 3, .pair 3 0, .pair 4 1] 0 offy_rimC offy_UC offy_DnC
     [(1, 0, .pos), (4, 0, .neg)] ⟨f1, f4⟩
@@ -127,7 +127,7 @@ def OffyD {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
 
 set_option maxHeartbeats 1000000 in
 /-- **`OFFY-D`**: the letters `OffyD` make `(x 3 - x 6, x 0 - x 1, x 0 - x 2)` a lex cell (rim `0 2 3 4`). -/
-theorem offy_lexAny_D (F : S0xFac 9 s0x_S24 x) (hD : OffyD F) : Gen.LexAny F := by
+private theorem offy_lexAny_D (F : S0xFac 9 s0x_S24 x) (hD : OffyD F) : Gen.LexAny F := by
   obtain ⟨f0, f2, f7, f8, r02, r23⟩ := hD
   exact lexAny_of_view F ![.pair 3 6, .pair 0 1, .pair 0 2] 0 offy_rimD offy_UD offy_DnD
     [(0, 0, .neg), (2, 0, .pos), (7, 1, .neg), (8, 1, .neg)] ⟨f0, f2, f7, f8⟩
@@ -146,7 +146,7 @@ def J64GL7 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   J64GL6 F ∧ OffyNone F
 
 /-- [PROVED] **Without a lex cell, `J64GL6 ⊆ J64GL7`** (`OFFY-A` .. `OFFY-D`). -/
-theorem offy_GL7_of {F : S0xFac 9 s0x_S24 x} (hL : ¬ Gen.LexAny F) (h : J64GL6 F) : J64GL7 F :=
+private theorem offy_GL7_of {F : S0xFac 9 s0x_S24 x} (hL : ¬ Gen.LexAny F) (h : J64GL6 F) : J64GL7 F :=
   ⟨h, ⟨fun hA => hL (offy_lexAny_A F hA), fun hB => hL (offy_lexAny_B F hB),
     fun hC => hL (offy_lexAny_C F hC), fun hD => hL (offy_lexAny_D F hD)⟩⟩
 
@@ -155,7 +155,7 @@ def J64RightG7 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   J64GL7 F ∧ J64GL7 (Sym.sym24 F)
 
 /-- [PROVED] **Without a lex cell, `J64RightG6 ⊆ J64RightG7`**. -/
-theorem offy_rightG7_of {F : S0xFac 9 s0x_S24 x} (hL : ¬ Gen.LexAny F) (h : J64RightG6 F) : J64RightG7 F :=
+private theorem offy_rightG7_of {F : S0xFac 9 s0x_S24 x} (hL : ¬ Gen.LexAny F) (h : J64RightG6 F) : J64RightG7 F :=
   ⟨offy_GL7_of hL h.1, offy_GL7_of (fun h' => hL (Sym.lexAny_sym F h')) h.2⟩
 
 end OFFY
@@ -170,7 +170,7 @@ def Q45ResWAll9 (F : S0xFac 9 s0x_S24 x) : Prop :=
     (Q45ResWR9 F ∧ K0S3TieRes F ∧ K0V61Res F ∧ K0E12GRes F)
 
 /-- [PROVED] On the hole, `Q45ResWAll8 ⊆ Q45ResWAll9`. -/
-theorem q45ResWAll9_of_all8 {F : S0xFac 9 s0x_S24 x} (h : Q45ResWAll8 F) (hF : HoleFull x F) :
+private theorem q45ResWAll9_of_all8 {F : S0xFac 9 s0x_S24 x} (h : Q45ResWAll8 F) (hF : HoleFull x F) :
     Q45ResWAll9 F := by
   obtain ⟨hw, hk, hR33, hR34, hR24, ⟨hR31, hG, hJ, hJs⟩, hK⟩ := h
   exact ⟨hw, hk, hR33, hR34, hR24, ⟨hR31, offy_rightG7_of hF.1.2.2.2.1 hG, hJ, hJs⟩, hK⟩

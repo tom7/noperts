@@ -41,12 +41,12 @@ section D15
 open Minimality.LexCell
 
 /-- **Diagonal view, up side**: a facet through `a` and not through `b` faces the view `x a - x b` (level 1). -/
-theorem pairView_up {n m : ℕ} {S : Fin m → Finset (Fin n)} {y : Fin n → ℝ³} (F : S0xFac m S y) (t : Fin m)
+private theorem pairView_up {n m : ℕ} {S : Fin m → Finset (Fin n)} {y : Fin n → ℝ³} (F : S0xFac m S y) (t : Fin m)
     {a b : Fin n} (ha : a ∈ S t) (hb : b ∉ S t) : 0 < ⟪F.N t, y a - y b⟫ := by
   rw [F.inner_sub t a b, F.zero t a ha]; linarith [F.neg t b hb]
 
 /-- **Diagonal view, down side**: a facet through `b` and not through `a` faces away from `x a - x b`. -/
-theorem pairView_dn {n m : ℕ} {S : Fin m → Finset (Fin n)} {y : Fin n → ℝ³} (F : S0xFac m S y) (t : Fin m)
+private theorem pairView_dn {n m : ℕ} {S : Fin m → Finset (Fin n)} {y : Fin n → ℝ³} (F : S0xFac m S y) (t : Fin m)
     {a b : Fin n} (hb : b ∈ S t) (ha : a ∉ S t) : ⟪F.N t, y a - y b⟫ < 0 := by
   rw [F.inner_sub t a b, F.zero t b hb]; linarith [F.neg t a ha]
 
@@ -65,12 +65,12 @@ def rimDC : ZMod 5 → Fin 7 := ![0, 2, 6, 3, 4]
 def UDC : Finset (Fin 9) := {0, 1, 4, 5, 8}
 def DnDC : Finset (Fin 9) := {2, 3, 6, 7}
 
-theorem rimDA_cyc : S0xCycUD s0x_S24 rimDA UDA DnDA := by decide
-theorem rimDA_inj : Function.Injective rimDA := by decide
-theorem rimDB_cyc : S0xCycUD s0x_S24 rimDB UDB DnDB := by decide
+private theorem rimDA_cyc : S0xCycUD s0x_S24 rimDA UDA DnDA := by decide
+private theorem rimDA_inj : Function.Injective rimDA := by decide
+private theorem rimDB_cyc : S0xCycUD s0x_S24 rimDB UDB DnDB := by decide
 theorem rimDB_inj : Function.Injective rimDB := by decide
-theorem rimDC_cyc : S0xCycUD s0x_S24 rimDC UDC DnDC := by decide
-theorem rimDC_inj : Function.Injective rimDC := by decide
+private theorem rimDC_cyc : S0xCycUD s0x_S24 rimDC UDC DnDC := by decide
+private theorem rimDC_inj : Function.Injective rimDC := by decide
 
 /-- Facet `t` is up in the diagonal view `(x 1 - x 5, -N3, x 0 - x 4)`. -/
 def D15Up {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fin 9) : Prop :=
@@ -91,12 +91,12 @@ def D15ViewOK {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
     (D15Up F 7 ∧ D15Up F 8 ∧ RobUniLex (d15Z F rimDB)) ∨ (D15Dn F 7 ∧ D15Up F 8 ∧ RobUniLex (d15Z F rimDC)))
 
 /-- A facet through `1` but not `5` is up (level 1). -/
-theorem d15_up_of_mem (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (h1 : (1 : Fin 7) ∈ s0x_S24 t)
+private theorem d15_up_of_mem (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (h1 : (1 : Fin 7) ∈ s0x_S24 t)
     (h5 : (5 : Fin 7) ∉ s0x_S24 t) : D15Up F t :=
   Or.inl (pairView_up F t h1 h5)
 
 /-- A facet through `5` but not `1` is down (level 1). -/
-theorem d15_dn_of_mem (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (h5 : (5 : Fin 7) ∈ s0x_S24 t)
+private theorem d15_dn_of_mem (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (h5 : (5 : Fin 7) ∈ s0x_S24 t)
     (h1 : (1 : Fin 7) ∉ s0x_S24 t) : D15Dn F t :=
   Or.inl (by linarith [pairView_dn F t h5 h1])
 
@@ -151,8 +151,8 @@ def rimDE : ZMod 5 → Fin 7 := ![0, 1, 6, 3, 5]
 def UDE : Finset (Fin 9) := {1, 3, 4, 8}
 def DnDE : Finset (Fin 9) := {0, 2, 5, 6, 7}
 
-theorem rimDE_cyc : S0xCycUD s0x_S24 rimDE UDE DnDE := by decide
-theorem rimDE_inj : Function.Injective rimDE := by decide
+private theorem rimDE_cyc : S0xCycUD s0x_S24 rimDE UDE DnDE := by decide
+private theorem rimDE_inj : Function.Injective rimDE := by decide
 
 /-- Facet `t` is up in the edge view `(x 0 - x 2, x 6 - x 0, x 4 - x 5)`. -/
 def D02Up {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fin 9) : Prop :=
@@ -172,17 +172,17 @@ def D02ViewOK {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   D02Up F 8 ∧ RobUniLex (d02Z x rimDE)
 
 /-- A facet through `0` but not `2` is up (level 1). -/
-theorem d02_up_of_mem (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (h0 : (0 : Fin 7) ∈ s0x_S24 t)
+private theorem d02_up_of_mem (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (h0 : (0 : Fin 7) ∈ s0x_S24 t)
     (h2 : (2 : Fin 7) ∉ s0x_S24 t) : D02Up F t :=
   Or.inl (pairView_up F t h0 h2)
 
 /-- A facet through `2` but not `0` is down (level 1). -/
-theorem d02_dn_of_mem (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (h2 : (2 : Fin 7) ∈ s0x_S24 t)
+private theorem d02_dn_of_mem (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (h2 : (2 : Fin 7) ∈ s0x_S24 t)
     (h0 : (0 : Fin 7) ∉ s0x_S24 t) : D02Dn F t :=
   Or.inl (by linarith [pairView_dn F t h2 h0])
 
 /-- A facet through the edge `0 2` and not `6` is down: edge-on at level 1, `x 6 - x 0` decides at level 2. -/
-theorem d02_dn_edge (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (h0 : (0 : Fin 7) ∈ s0x_S24 t)
+private theorem d02_dn_edge (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (h0 : (0 : Fin 7) ∈ s0x_S24 t)
     (h2 : (2 : Fin 7) ∈ s0x_S24 t) (h6 : (6 : Fin 7) ∉ s0x_S24 t) : D02Dn F t := by
   right
   refine ⟨?_, Or.inl ?_⟩
@@ -190,7 +190,7 @@ theorem d02_dn_edge (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (h0 : (0 : Fin 7) ∈ s
   · linarith [pairView_dn F t h0 h6]
 
 /-- **The edge view is a lex cell.** -/
-theorem lexAny_of_d02View (F : S0xFac 9 s0x_S24 x) (h : D02ViewOK F) : Gen.LexAny F := by
+private theorem lexAny_of_d02View (F : S0xFac 9 s0x_S24 x) (h : D02ViewOK F) : Gen.LexAny F := by
   obtain ⟨h8, hR⟩ := h
   refine ⟨5, inferInstance, rimDE, UDE, DnDE, x 0 - x 2, x 6 - x 0, x 4 - x 5, by norm_num, rimDE_inj,
     rimDE_cyc, ?_, ?_, hR⟩
@@ -221,7 +221,7 @@ def Q45ResWG {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   ∃ s t : ℝ, 0 < s ∧ 0 < t ∧ 1 < s + t ∧ x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0) ∧ Q45ResSTG F s t
 
 /-- **The diagonal and edge views cut the residue**: a point of `Q45ResSTS` is `LexAny` or in `Q45ResSTG`. -/
-theorem q45_resG_local (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : Q45ResSTS F s t) :
+private theorem q45_resG_local (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : Q45ResSTS F s t) :
     Gen.LexAny F ∨ Q45ResSTG F s t := by
   by_cases hA : D15ViewOK F
   · exact Or.inl (lexAny_of_d15View F hA)

@@ -60,7 +60,7 @@ theorem s_gt_one_T2 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
 /-! ## (3) The Gamma_46 split -/
 
 /-- `Gamma_46 <= 0` forces `be < 0` (so `-be > 0`, the L5 guard `hx4`). -/
-theorem be_neg_of_gam {a b c be f1 : ℝ} (hb : 0 < b) (hf1 : 0 < f1) (hac : 0 < a + c - 1)
+private theorem be_neg_of_gam {a b c be f1 : ℝ} (hb : 0 < b) (hf1 : 0 < f1) (hac : 0 < a + c - 1)
     (hG : b * f1 + (a + c - 1) * be ≤ 0) : be < 0 := by
   by_contra h; push Not at h
   nlinarith [mul_pos hb hf1, mul_nonneg hac.le h]
@@ -98,7 +98,7 @@ def lam589 (a b c d e f s t : ℝ) : ℝ :=
   a*c*e*s + a*c*f*s + a*e*f*t + a*f^2*t - a*f - b*c*d*s + b*c*s - b*d*f*t + b*f*t - b*f - c^2*d*s +
     c^2*s - c*d*f*t + c*d - c*e*s + c*e - c*f*s + c*f*t - c - e*f*t - f^2*t + f
 
-theorem id_lam :
+private theorem id_lam :
     let p := 1 + s*(a-1) + t*(d-1); let q := s*b + t*e; let r := s*c + t*f
     let f1 := d*r - f*p; let be := r*(1-e) - f*(1-q); let g6 := p*(e-1) - d*(q-1)
     (q + r - 1) * (r - f) * ((c-1)*(d+e-1) - f*(a+b) + d + e + f - 1) =

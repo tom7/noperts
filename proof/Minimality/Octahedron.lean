@@ -40,7 +40,7 @@ def Overlap4 (z₀ z₁ z₂ z₃ : ℝ) : Prop :=
   (z₀ < z₁ ∨ z₀ < z₃ ∨ z₂ < z₁ ∨ z₂ < z₃) ∧ (z₁ < z₀ ∨ z₃ < z₀ ∨ z₁ < z₂ ∨ z₃ < z₂) ∧
     z₀ ≠ z₂ ∧ z₁ ≠ z₃
 
-theorem overlap4_of_minmax {z₀ z₁ z₂ z₃ : ℝ}
+private theorem overlap4_of_minmax {z₀ z₁ z₂ z₃ : ℝ}
     (h : max (min z₀ z₂) (min z₁ z₃) < min (max z₀ z₂) (max z₁ z₃)) : Overlap4 z₀ z₁ z₂ z₃ := by
   rw [max_lt_iff, lt_min_iff, lt_min_iff] at h
   obtain ⟨⟨h1, h2⟩, h3, h4⟩ := h
@@ -71,7 +71,7 @@ theorem Overlap4.mul {z₀ z₁ z₂ z₃ : ℝ} (h : Overlap4 z₀ z₁ z₂ z�
         exact Or.inr (Or.inr (Or.inl (key h))); exact Or.inr (Or.inr (Or.inr (key h)))],
       hne h3, hne h4⟩
 
-theorem isOpen_overlap4 : IsOpen {z : ZMod 4 → ℝ | Overlap4 (z 0) (z 1) (z 2) (z 3)} := by
+private theorem isOpen_overlap4 : IsOpen {z : ZMod 4 → ℝ | Overlap4 (z 0) (z 1) (z 2) (z 3)} := by
   have hlt : ∀ i j : ZMod 4, IsOpen {z : ZMod 4 → ℝ | z i < z j} := fun i j =>
     isOpen_lt (continuous_apply i) (continuous_apply j)
   have hne : ∀ i j : ZMod 4, IsOpen {z : ZMod 4 → ℝ | z i ≠ z j} := fun i j =>
@@ -81,7 +81,7 @@ theorem isOpen_overlap4 : IsOpen {z : ZMod 4 → ℝ | Overlap4 (z 0) (z 1) (z 2
     (((hlt 1 0).union ((hlt 3 0).union ((hlt 1 2).union (hlt 3 2)))).inter
       ((hne 0 2).inter (hne 1 3))))
 
-theorem Overlap4.not_saddle {z : ZMod 4 → ℝ} (h : Overlap4 (z 0) (z 1) (z 2) (z 3)) (i : ZMod 4)
+private theorem Overlap4.not_saddle {z : ZMod 4 → ℝ} (h : Overlap4 (z 0) (z 1) (z 2) (z 3)) (i : ZMod 4)
     (h1 : z (i + 1) < z i) (h2 : z (i + 3) < z i) (h3 : z (i + 1) < z (i + 2))
     (h4 : z (i + 3) < z (i + 2)) : False := by
   obtain ⟨hA, hB, -, -⟩ := h
@@ -144,18 +144,18 @@ theorem QuadLeft.left {q₀ q₁ q₂ q₃ o : ℝ²} (h : QuadLeft q₀ q₁ q�
   rcases hcase i with rfl | rfl | rfl | rfl
   exacts [h0, h1, h2, h3]
 
-theorem cross2_rev (u v X : ℝ²) : cross2 (u - v) (X - v) = -cross2 (v - u) (X - u) := by
+private theorem cross2_rev (u v X : ℝ²) : cross2 (u - v) (X - v) = -cross2 (v - u) (X - u) := by
   simp [cross2]; ring
 
 /-- With `⟪N, e⟫ = 0`, `⟪N, ·⟫` is a multiple of `cross2 e ·`. -/
-theorem inner_mul_eq_cross2_mul (N e X : ℝ²) (h : ⟪N, e⟫ = 0) :
+private theorem inner_mul_eq_cross2_mul (N e X : ℝ²) (h : ⟪N, e⟫ = 0) :
     (e 0 ^ 2 + e 1 ^ 2) * ⟪N, X⟫ = cross2 e X * ⟪N, rot90 e⟫ := by
   simp only [PiLp.inner_apply, Fin.sum_univ_two, RCLike.inner_apply, conj_trivial] at h ⊢
   simp only [cross2, rot90]
   simp
   linear_combination (e 0 * X 0 + e 1 * X 1) * h
 
-theorem edge_sign {N u v X : ℝ²} (h0 : ⟪N, v - u⟫ = 0) (hX : ⟪N, X - u⟫ < 0) (huv : u ≠ v) :
+private theorem edge_sign {N u v X : ℝ²} (h0 : ⟪N, v - u⟫ = 0) (hX : ⟪N, X - u⟫ < 0) (huv : u ≠ v) :
     cross2 (v - u) (X - u) * ⟪N, rot90 (v - u)⟫ < 0 := by
   have hE : 0 < (v - u) 0 ^ 2 + (v - u) 1 ^ 2 := by
     by_contra hc
@@ -168,7 +168,7 @@ theorem edge_sign {N u v X : ℝ²} (h0 : ⟪N, v - u⟫ = 0) (hX : ⟪N, X - u�
   rw [← inner_mul_eq_cross2_mul N (v - u) (X - u) h0]
   exact mul_neg_of_pos_of_neg hE hX
 
-theorem sign_aux {a b c : ℝ} (h1 : b * a < 0) (h2 : b * c < 0) : 0 < a * c := by
+private theorem sign_aux {a b c : ℝ} (h1 : b * a < 0) (h2 : b * c < 0) : 0 < a * c := by
   nlinarith [sq_nonneg b, mul_pos_of_neg_of_neg h1 h2]
 
 theorem pos_of_mul_neg_neg {a b : ℝ} (h : a * b < 0) (hb : b < 0) : 0 < a := by nlinarith
@@ -182,7 +182,7 @@ theorem pos_of_mul_pos_pos {a b : ℝ} (h : 0 < a * b) (ha : 0 < a) : 0 < b := b
 /-- Edge data for the four edges of a quadrilateral (a normal vanishing on the
 edge and negative at the other points) make it strictly convex in one of the
 two orientations, with `o` inside. -/
-theorem quad_orient {q₀ q₁ q₂ q₃ o : ℝ²}
+private theorem quad_orient {q₀ q₁ q₂ q₃ o : ℝ²}
     (E₀ : ∃ N : ℝ², ⟪N, q₁ - q₀⟫ = 0 ∧ ⟪N, q₂ - q₀⟫ < 0 ∧ ⟪N, q₃ - q₀⟫ < 0 ∧ ⟪N, o - q₀⟫ < 0)
     (E₁ : ∃ N : ℝ², ⟪N, q₂ - q₁⟫ = 0 ∧ ⟪N, q₃ - q₁⟫ < 0 ∧ ⟪N, q₀ - q₁⟫ < 0 ∧ ⟪N, o - q₁⟫ < 0)
     (E₂ : ∃ N : ℝ², ⟪N, q₃ - q₂⟫ = 0 ∧ ⟪N, q₀ - q₂⟫ < 0 ∧ ⟪N, q₁ - q₂⟫ < 0 ∧ ⟪N, o - q₂⟫ < 0)
@@ -270,7 +270,7 @@ theorem exists_normal_of_affine (f : ℝ³ →ᵃ[ℝ] ℝ) : ∃ N : ℝ³, ∀
 /-- At a view along `d = a - a'`, a front facet `auv` and a back facet `a'uv`
 combine into a normal of the projected edge `uv`, negative at the projected
 poles and at any point below both facets. -/
-theorem edge_normal_of_facets {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R ∈ SO3)
+private theorem edge_normal_of_facets {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R ∈ SO3)
     {a a' u v w₁ w₂ : ℝ³} {ρ : ℝ} (hρ : ρ ≠ 0) (hRd : R.toEuclideanLin (a - a') = ρ • ez)
     {f₁ f₂ : ℝ³ →ᵃ[ℝ] ℝ} (h1a : f₁ a = 0) (h1u : f₁ u = 0) (h1v : f₁ v = 0) (h1a' : f₁ a' < 0)
     (h1w₁ : f₁ w₁ < 0) (h1w₂ : f₁ w₂ < 0) (h2a' : f₂ a' = 0) (h2u : f₂ u = 0) (h2v : f₂ v = 0)

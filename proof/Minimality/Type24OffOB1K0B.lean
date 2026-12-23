@@ -58,10 +58,10 @@ open Minimality.LexCell
 
 /-! ### Lex helpers -/
 
-theorem not_lexPos3_zero : ¬ LexPos3 0 0 0 := by
+private theorem not_lexPos3_zero : ¬ LexPos3 0 0 0 := by
   rintro (h | ⟨_, h | ⟨_, h⟩⟩) <;> exact lt_irrefl _ h
 
-theorem lexLt3_asymm' {p q : ℝ × ℝ × ℝ} (h1 : LexLt3 p q) (h2 : LexLt3 q p) : False :=
+private theorem lexLt3_asymm' {p q : ℝ × ℝ × ℝ} (h1 : LexLt3 p q) (h2 : LexLt3 q p) : False :=
   lt_asymm ((Minimality.T24.A15.lexLt3_iff _ _).1 h1) ((Minimality.T24.A15.lexLt3_iff _ _).1 h2)
 
 /-- **A positive combination with a lex-positive term**: if `k0 P + k1 X + k2 Y + k3 W = 0` componentwise
@@ -84,7 +84,7 @@ theorem lex_comb4 {P1 P2 P3 X1 X2 X3 Y1 Y2 Y3 W1 W2 W3 k0 k1 k2 k3 : ℝ} (h0 : 
 /-! ### The plane identity with its weight relation -/
 
 /-- The plane identity with the weight relation `λ a4 + μ a5 = 0` (the proof of `k0Aff_of`). -/
-theorem k0AffW_of (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem k0AffW_of (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (h4 : 0 < oblX0 x 4) (h5 : 0 < oblX0 x 5) (b3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
     (b4 : 0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5) :
     ∃ nu la mu : ℝ, 0 < nu ∧ 0 < la ∧ mu < 0 ∧ nu + la + mu = 1 ∧ x 6 = nu • x 2 + la • x 4 + mu • x 5 ∧
@@ -118,7 +118,7 @@ def K0AffT (x : Fin 7 → ℝ³) (t : ℝ) : Prop :=
     0 < t * la + (t - 1) * mu
 
 /-- **The `236` condition of the K0 view is the weight sign**: `a4 (t - 1) < t a5` gives `K0AffT x t`. -/
-theorem k0AffT_of (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem k0AffT_of (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (h4 : 0 < oblX0 x 4) (h5 : 0 < oblX0 x 5) (b3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
     (b4 : 0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5) {t : ℝ}
     (h7 : oblX0 x 4 * (t - 1) < t * oblX0 x 5) : K0AffT x t := by
@@ -131,7 +131,7 @@ theorem k0AffT_of (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (
   exact pos_of_mul_pos_right this h4.le
 
 /-- **The mirror weight sign**: `a5 (s - 1) < s a4` gives `K0AffT (x ∘ π24) s`. -/
-theorem k0AffT_sym_of (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem k0AffT_sym_of (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (h4 : 0 < oblX0 x 4) (h5 : 0 < oblX0 x 5) (b3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
     (b4 : 0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5) {s : ℝ}
     (h7 : oblX0 x 5 * (s - 1) < s * oblX0 x 4) : K0AffT (x ∘ Sym.pi24) s := by
@@ -154,7 +154,7 @@ theorem k0AffT_sym_of (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 
 /-! ### The K0 rim for `t > 1` without the `3`-below-`5` letter -/
 
 /-- **The identity of the `t > 1` letter**: `⟪x 5 - x 3, x 0 - x 4⟫ = s |e4|² + (t - 1) ⟪e4, e5⟫`. -/
-theorem k0_z35_id {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
+private theorem k0_z35_id {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     ⟪x 5 - x 3, x 0 - x 4⟫ =
       s * ⟪x 4 - x 0, x 4 - x 0⟫ + (t - 1) * ⟪x 4 - x 0, x 5 - x 0⟫ := by
   have e1 : x 5 - x 3 = (1 - t) • (x 5 - x 0) - s • (x 4 - x 0) := by
@@ -166,7 +166,7 @@ theorem k0_z35_id {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5
 
 /-- **The K0 rim `2 3 4 6` for `t > 1`** from the plane identity with the `236` weight and the acute angle `0 4 3`
 (no condition on `3` versus `5`). -/
-theorem k0RU4_of_affT (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hA : K0AffT x t) (hs0 : 0 < s) (ht : 1 < t)
+private theorem k0RU4_of_affT (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hA : K0AffT x t) (hs0 : 0 < s) (ht : 1 < t)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (h43 : 0 < ⟪x 0 - x 4, x 3 - x 4⟫) :
     RobUniLex (k0Z F rimK4) := by
   obtain ⟨nu, la, mu, hnu, hla, hmu, hs, e, hw⟩ := hA
@@ -232,7 +232,7 @@ theorem k0RU4_of_affT (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hA : K0AffT x t) (hs
 
 /-- **The K0 view from the acute angle `0 4 3` alone** (every `t`; the `t > 1` letter of `k0ViewOK_of_acute` is
 dropped). -/
-theorem k0ViewOK_of_acute2 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem k0ViewOK_of_acute2 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (h4 : 1 < oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (b3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
     (b4 : 0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5) {s t : ℝ} (hs0 : 0 < s) (ht0 : 0 < t)
     (hst : 1 < s + t) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
@@ -243,7 +243,7 @@ theorem k0ViewOK_of_acute2 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2
       k0RU4_of_affT F (k0AffT_of F hkJ (by linarith) (by linarith) b3 b4 h7) hs0 ht hdec h43⟩
 
 /-- **The mirror**: the K0 view of `π24 x` from the acute angle `0 5 3` alone. -/
-theorem k0ViewOK_sym_of_acute2 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem k0ViewOK_sym_of_acute2 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (h5 : 1 < oblX0 x 5) (h4 : 1 ≤ oblX0 x 4) (b3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
     (b4 : 0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5) {s t : ℝ} (hs0 : 0 < s) (ht0 : 0 < t)
     (hst : 1 < s + t) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
@@ -268,7 +268,7 @@ def K0Res2 (x : Fin 7 → ℝ³) (s t : ℝ) : Prop :=
     (1 < oblX0 x 5 → oblX0 x 5 * (s - 1) < s * oblX0 x 4 → ⟪x 0 - x 5, x 3 - x 5⟫ ≤ 0)
 
 /-- **Off both K0 views the angles `0 4 3`, `0 5 3` are not acute** (where the views apply). -/
-theorem k0Res2_of (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
+private theorem k0Res2_of (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
     (b3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
     (b4 : 0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5) {s t : ℝ} (hs0 : 0 < s) (ht0 : 0 < t)
     (hst : 1 < s + t) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hK : ¬ K0ViewOK F)
@@ -297,7 +297,7 @@ theorem rep_inner (F : S0xFac 9 s0x_S24 x) (v : Fin 7) (w : ℝ³) :
 values `γ0 = ⟪N, x 0 - x 1⟫ < γ1 = ⟪N, x 2 - x 1⟫` (`γ1 > 0`), a vertex `3` of `236` (`a3 γ0 + q3 γ1 = γ1`, `a3 > 0`)
 below `x 6` along `e`, and a vertex `B` (`aB ≥ 1`) with `f236 (x B) > f236 (x 0)` and `e` pointing from `0` to
 `B`: then `m > l0`. -/
-theorem bs1_core {a3 q3 aB qB l0 m g0 g1 : ℝ} (ha3 : 0 < a3) (haB : 1 ≤ aB) (hg1 : 0 < g1) (hg01 : g0 < g1)
+private theorem bs1_core {a3 q3 aB qB l0 m g0 g1 : ℝ} (ha3 : 0 < a3) (haB : 1 ≤ aB) (hg1 : 0 < g1) (hg01 : g0 < g1)
     (h3 : a3 * g0 + q3 * g1 = g1) (hK : 0 < (aB - 1) * g0 + qB * g1)
     (h36 : a3 * l0 + q3 * m - m < 0) (hB : 0 < aB * l0 + qB * m - l0) : 0 < m - l0 := by
   by_contra hle
@@ -319,7 +319,7 @@ theorem bs1_core {a3 q3 aB qB l0 m g0 g1 : ℝ} (ha3 : 0 < a3) (haB : 1 ≤ aB) 
 
 /-- **The obtuse corner of `bsCondSym_of_s1` is empty**: on `s = 1` and `TBs1`, `6` below `3` along `e5` forces
 `2` below `0` along `e5` (for `a5 ≥ 1`; no angle condition). -/
-theorem bs1_h20_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : s = 1) (ht0 : 0 < t)
+private theorem bs1_h20_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : s = 1) (ht0 : 0 < t)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hT : Q45TieLocusBs1 x)
     (h36 : ⟪x 3 - x 6, x 5 - x 0⟫ < 0) (h5 : 1 ≤ oblX0 x 5) : 0 < ⟪x 2 - x 0, x 5 - x 0⟫ := by
   have T := M4.type24OfFac F
@@ -367,7 +367,7 @@ theorem bs1_h20_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : s = 1) (ht0 : 0 < 
 
 /-- **The mirror: the obtuse corner of `bsCond_of_t1` is empty**: on `t = 1` and `TCt1`, `2` below `3` along `e4`
 forces `6` below `0` along `e4` (for `a4 ≥ 1`). -/
-theorem bs1_h60_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs0 : 0 < s) (ht : t = 1)
+private theorem bs1_h60_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs0 : 0 < s) (ht : t = 1)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hT : Q45TieLocusCt1 x)
     (h32 : ⟪x 3 - x 2, x 4 - x 0⟫ < 0) (h4 : 1 ≤ oblX0 x 4) : 0 < ⟪x 6 - x 0, x 4 - x 0⟫ := by
   have T := M4.type24OfFac F
@@ -447,7 +447,7 @@ def UDg : Finset (Fin 9) := {0, 1, 2, 4, 5}
 def DnDg : Finset (Fin 9) := {3, 6, 7, 8}
 
 /-- `126` is up along the diagonal `x 0 - x 3` off the double wall. -/
-theorem diag_n5 (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
+private theorem diag_n5 (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
     (ha : 1 < oblX0 x 4 ∨ 1 < oblX0 x 5) {s t : ℝ} (hs0 : 0 < s) (ht0 : 0 < t)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) : 0 < ⟪F.N 5, x 0 - x 3⟫ := by
   have j : ∀ v : Fin 7, ⟪x v - x 1, F.N 5⟫ = oblX0 x v * ⟪x 0 - x 1, F.N 5⟫ := by
@@ -476,7 +476,7 @@ theorem diag_n5 (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX
   rw [k]; exact mul_pos hp (neg_pos.2 g)
 
 /-- The lex order of `4` and `5` in the diagonal views: level 1, then `|x 4 - x 5|² > 0`. -/
-theorem diag_45 (F : S0xFac 9 s0x_S24 x) (n : ℝ³) :
+private theorem diag_45 (F : S0xFac 9 s0x_S24 x) (n : ℝ³) :
     (⟪x 4 - x 5, x 0 - x 3⟫ < 0 →
       LexLt3 (⟪x 4, x 0 - x 3⟫, ⟪x 4, x 4 - x 5⟫, ⟪x 4, n⟫) (⟪x 5, x 0 - x 3⟫, ⟪x 5, x 4 - x 5⟫, ⟪x 5, n⟫)) ∧
     (0 ≤ ⟪x 4 - x 5, x 0 - x 3⟫ →
@@ -495,7 +495,7 @@ theorem diag_45 (F : S0xFac 9 s0x_S24 x) (n : ℝ³) :
         Or.inl (by show 0 < ⟪x 4, x 4 - x 5⟫ - ⟪x 5, x 4 - x 5⟫; linarith)⟩
 
 /-- The plane identity's convexity in both forms, for the depth triple of a view. -/
-theorem diag_conv (hA : K0Aff x) (u d n : ℝ³) :
+private theorem diag_conv (hA : K0Aff x) (u d n : ℝ³) :
     (LexLt3 (⟪x 4, u⟫, ⟪x 4, d⟫, ⟪x 4, n⟫) (⟪x 5, u⟫, ⟪x 5, d⟫, ⟪x 5, n⟫) →
       LexLt3 (⟪x 6, u⟫, ⟪x 6, d⟫, ⟪x 6, n⟫) (⟪x 4, u⟫, ⟪x 4, d⟫, ⟪x 4, n⟫) ∨
       LexLt3 (⟪x 6, u⟫, ⟪x 6, d⟫, ⟪x 6, n⟫) (⟪x 2, u⟫, ⟪x 2, d⟫, ⟪x 2, n⟫) ∨
@@ -518,7 +518,7 @@ theorem diag_conv (hA : K0Aff x) (u d n : ℝ³) :
     exact lex_conv hnu hla hmu hs (hv x _ _ _ 6 5 4 2 e u) (hv x _ _ _ 6 5 4 2 e d) (hv x _ _ _ 6 5 4 2 e n) h
 
 /-- Level-1 strict comparison along `x 0 - x 3` gives the lex comparison. -/
-theorem diag_lt (a b : Fin 7) (d n : ℝ³) (h : 0 < ⟪x b - x a, x 0 - x 3⟫) :
+private theorem diag_lt (a b : Fin 7) (d n : ℝ³) (h : 0 < ⟪x b - x a, x 0 - x 3⟫) :
     LexLt3 (⟪x a, x 0 - x 3⟫, ⟪x a, d⟫, ⟪x a, n⟫) (⟪x b, x 0 - x 3⟫, ⟪x b, d⟫, ⟪x b, n⟫) :=
   Or.inl (by show 0 < ⟪x b, x 0 - x 3⟫ - ⟪x a, x 0 - x 3⟫; rw [← inner_sub_left]; exact h)
 
@@ -586,7 +586,7 @@ def K0DiagRes (x : Fin 7 → ℝ³) : Prop :=
       (⟪x 4 - x 5, x 0 - x 3⟫ < 0 ∧ ⟪x 5 - x 2, x 0 - x 3⟫ ≤ 0))
 
 /-- **Off the lex cells the diagonal letters fail** (`lexAny_of_diagA`, `lexAny_of_diagB`). -/
-theorem k0DiagRes_of (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
+private theorem k0DiagRes_of (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
     (b3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
     (b4 : 0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5) {s t : ℝ} (hs0 : 0 < s) (ht0 : 0 < t)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hL : ¬ Gen.LexAny F) : K0DiagRes x := by

@@ -59,7 +59,7 @@ noncomputable def frS (x : Fin 7 → ℝ³) (s t lam A R : ℝ) : ℝ³ :=
 def levT234 : Fin 3 → Lev := ![.free, .pair 0 1, .pair 0 1]
 def levS356 : Fin 3 → Lev := ![.free, .pair 1 0, .pair 1 0]
 
-theorem frT_inner (F : S0xFac 9 s0x_S24 x) (s t A R : ℝ) (k : Fin 9) :
+private theorem frT_inner (F : S0xFac 9 s0x_S24 x) (s t A R : ℝ) (k : Fin 9) :
     ⟪F.N k, frT x s t A R⟫ = -(t * R) * (F.f k (x 4) - F.f k (x 0)) +
       (s + t - 1) * A * (F.f k (x 5) - F.f k (x 2)) := by
   unfold frT
@@ -67,7 +67,7 @@ theorem frT_inner (F : S0xFac 9 s0x_S24 x) (s t A R : ℝ) (k : Fin 9) :
     F.inner_sub, F.inner_sub, F.inner_sub]
   ring
 
-theorem frS_inner (F : S0xFac 9 s0x_S24 x) (s t lam A R : ℝ) (k : Fin 9) :
+private theorem frS_inner (F : S0xFac 9 s0x_S24 x) (s t lam A R : ℝ) (k : Fin 9) :
     ⟪F.N k, frS x s t lam A R⟫ = lam * R * t * (t - 1) * (F.f k (x 5) - F.f k (x 0)) -
       (s - 1) * (s + t - 1) * A * (F.f k (x 5) - F.f k (x 2)) := by
   unfold frS
@@ -79,7 +79,7 @@ theorem frS_inner (F : S0xFac 9 s0x_S24 x) (s t lam A R : ℝ) (k : Fin 9) :
 
 /-- **V234 view lemma**: facets `012, 016, 025, 0345, 126, 235` up, `236, 346` down, `046` edge-on (up at level 1);
 rim `2 3 4 6` with `z2 = z3 = z4 > z6` at level 0 and `2 < 3 < 4` at level 1. -/
-theorem lexAny_of_t234 (F : S0xFac 9 s0x_S24 x) (s t A R : ℝ)
+private theorem lexAny_of_t234 (F : S0xFac 9 s0x_S24 x) (s t A R : ℝ)
     (f0 : 0 < ⟪F.N 0, frT x s t A R⟫) (f1 : 0 < ⟪F.N 1, frT x s t A R⟫) (f2 : 0 < ⟪F.N 2, frT x s t A R⟫)
     (f3 : 0 < ⟪F.N 3, frT x s t A R⟫) (f4 : ⟪F.N 4, frT x s t A R⟫ = 0) (f4' : 0 < ⟪F.N 4, x 0 - x 1⟫)
     (f5 : 0 < ⟪F.N 5, frT x s t A R⟫) (f6 : 0 < ⟪F.N 6, frT x s t A R⟫) (f7 : ⟪F.N 7, frT x s t A R⟫ < 0)
@@ -101,7 +101,7 @@ theorem lexAny_of_t234 (F : S0xFac 9 s0x_S24 x) (s t A R : ℝ)
 
 /-- **V356 view lemma**: facets `235, 236` up, the rest down, `025` edge-on (down at level 1);
 rim `2 5 3 6` with `z3 = z5 = z6 < z2` at level 0 and `5 < 3 < 6` at level 1. -/
-theorem lexAny_of_t356 (F : S0xFac 9 s0x_S24 x) (s t lam A R : ℝ)
+private theorem lexAny_of_t356 (F : S0xFac 9 s0x_S24 x) (s t lam A R : ℝ)
     (f0 : ⟪F.N 0, frS x s t lam A R⟫ < 0) (f1 : ⟪F.N 1, frS x s t lam A R⟫ < 0)
     (f2 : ⟪F.N 2, frS x s t lam A R⟫ = 0) (f2' : ⟪F.N 2, x 1 - x 0⟫ < 0)
     (f3 : ⟪F.N 3, frS x s t lam A R⟫ < 0) (f4 : ⟪F.N 4, frS x s t lam A R⟫ < 0)
@@ -129,14 +129,14 @@ theorem lexAny_of_t356 (F : S0xFac 9 s0x_S24 x) (s t lam A R : ℝ)
 section Vec
 variable {s t lam d e f : ℝ}
 
-theorem cmp_eq {a b v : ℝ³} (h : ⟪a - b, v⟫ = 0) : ⟪a, v⟫ = ⟪b, v⟫ := by
+private theorem cmp_eq {a b v : ℝ³} (h : ⟪a - b, v⟫ = 0) : ⟪a, v⟫ = ⟪b, v⟫ := by
   rw [inner_sub_left] at h; linarith
 
-theorem cmp_lt {a b v : ℝ³} (h : ⟪a - b, v⟫ < 0) : ⟪a, v⟫ < ⟪b, v⟫ := by
+private theorem cmp_lt {a b v : ℝ³} (h : ⟪a - b, v⟫ < 0) : ⟪a, v⟫ < ⟪b, v⟫ := by
   rw [inner_sub_left] at h; linarith
 
 /-- `W (x0 - x1)` in the basis. -/
-theorem v01 (h1 : (d + e + f - 1) • (x 1 - x 0) =
+private theorem v01 (h1 : (d + e + f - 1) • (x 1 - x 0) =
       f • (x 4 - x 0) + (e - 1) • (x 5 - x 0) - (e + lam * f) • (x 5 - x 2)) :
     (d + e + f - 1) • (x 0 - x 1) =
       (-f) • (x 4 - x 0) + (-(e - 1)) • (x 5 - x 0) + (e + lam * f) • (x 5 - x 2) := by
@@ -150,37 +150,37 @@ theorem v10 (h1 : (d + e + f - 1) • (x 1 - x 0) =
       f • (x 4 - x 0) + (e - 1) • (x 5 - x 0) + (-(e + lam * f)) • (x 5 - x 2) := by
   rw [h1]; module
 
-theorem v23 (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
+private theorem v23 (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     x 2 - x 3 = (-s) • (x 4 - x 0) + (-(t - 1)) • (x 5 - x 0) + (-1 : ℝ) • (x 5 - x 2) := by
   have : x 2 - x 3 = (x 5 - x 0) - (x 5 - x 2) - (x 3 - x 0) := by abel
   rw [this, hx3]; module
 
-theorem v34 (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
+private theorem v34 (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     x 3 - x 4 = (s - 1) • (x 4 - x 0) + t • (x 5 - x 0) + (0 : ℝ) • (x 5 - x 2) := by
   have : x 3 - x 4 = (x 3 - x 0) - (x 4 - x 0) := by abel
   rw [this, hx3]; module
 
-theorem v62 (h6 : x 4 - x 6 = lam • (x 5 - x 2)) :
+private theorem v62 (h6 : x 4 - x 6 = lam • (x 5 - x 2)) :
     x 6 - x 2 = (1 : ℝ) • (x 4 - x 0) + (-1 : ℝ) • (x 5 - x 0) + (1 - lam) • (x 5 - x 2) := by
   have : x 6 - x 2 = (x 4 - x 0) - (x 4 - x 6) - (x 5 - x 0) + (x 5 - x 2) := by abel
   rw [this, h6]; module
 
-theorem v35 (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
+private theorem v35 (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     x 3 - x 5 = s • (x 4 - x 0) + (t - 1) • (x 5 - x 0) + (0 : ℝ) • (x 5 - x 2) := by
   have : x 3 - x 5 = (x 3 - x 0) - (x 5 - x 0) := by abel
   rw [this, hx3]; module
 
-theorem v56 (h6 : x 4 - x 6 = lam • (x 5 - x 2)) :
+private theorem v56 (h6 : x 4 - x 6 = lam • (x 5 - x 2)) :
     x 5 - x 6 = (-1 : ℝ) • (x 4 - x 0) + (1 : ℝ) • (x 5 - x 0) + lam • (x 5 - x 2) := by
   have : x 5 - x 6 = (x 5 - x 0) - (x 4 - x 0) + (x 4 - x 6) := by abel
   rw [this, h6]; module
 
-theorem v32 (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
+private theorem v32 (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     x 3 - x 2 = s • (x 4 - x 0) + (t - 1) • (x 5 - x 0) + (1 : ℝ) • (x 5 - x 2) := by
   have : x 3 - x 2 = (x 3 - x 0) - (x 5 - x 0) + (x 5 - x 2) := by abel
   rw [this, hx3]; module
 
-theorem v53 (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
+private theorem v53 (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     x 5 - x 3 = (-s) • (x 4 - x 0) + (-(t - 1)) • (x 5 - x 0) + (0 : ℝ) • (x 5 - x 2) := by
   have : x 5 - x 3 = (x 5 - x 0) - (x 3 - x 0) := by abel
   rw [this, hx3]; module
@@ -197,7 +197,7 @@ end Vec
 open Minimality.OffBandT2Res8 in
 /-- **tri234_core**: V234 closes the pinned X = 0 family when facet 126 is up
 (`d S A < t (lam d - 1) R`) and the facet-236 letter `0 < S² A + t (t - lam (t-1)) R` holds. -/
-theorem tri234_core (F : S0xFac 9 s0x_S24 x) {s t lam d e f A R : ℝ} (hs : 1 < s) (ht : 1 < t)
+private theorem tri234_core (F : S0xFac 9 s0x_S24 x) {s t lam d e f A R : ℝ} (hs : 1 < s) (ht : 1 < t)
     (hl : 0 < lam) (hd : 0 < d) (he : 1 < e) (hf : 0 < f)
     (h6 : x 4 - x 6 = lam • (x 5 - x 2))
     (h1 : (d + e + f - 1) • (x 1 - x 0) =
@@ -347,7 +347,7 @@ theorem tri234_core (F : S0xFac 9 s0x_S24 x) {s t lam d e f A R : ℝ} (hs : 1 <
 open Minimality.OffBandT2Res8 in
 /-- **tri356_core**: V356 closes the pinned X = 0 family in branch 1 (`z2 < z6` at `x6 - x3`) when facet 126 is
 down (`d (s-1) S A < lam t (d-1)(t-1) R`, which forces `d > 1`). -/
-theorem tri356_core (F : S0xFac 9 s0x_S24 x) {s t lam d e f A R : ℝ} (hs : 1 < s) (ht : 1 < t)
+private theorem tri356_core (F : S0xFac 9 s0x_S24 x) {s t lam d e f A R : ℝ} (hs : 1 < s) (ht : 1 < t)
     (hl : 0 < lam) (hd0 : 0 < d) (he : 1 < e) (hf : 0 < f)
     (h6 : x 4 - x 6 = lam • (x 5 - x 2))
     (h1 : (d + e + f - 1) • (x 1 - x 0) =
@@ -538,7 +538,7 @@ open Minimality.OffBandT2Cert Minimality.OffBandT2Res4 Minimality.OffBandT2Signs
 variable {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
 
 /-- The pinned X = 0 data on the `Residual12` hypotheses (`a = lam d`, `d > 0`; no `Q45HalfPred` needed). -/
-theorem res12_data (hdom : CoreRestDomain x F s t) (hT : Tail x) (hL : 0 ≤ Lam2 x) (hLD : 0 ≤ LamD (Yf x))
+private theorem res12_data (hdom : CoreRestDomain x F s t) (hT : Tail x) (hL : 0 ≤ Lam2 x) (hLD : 0 ≤ LamD (Yf x))
     (hg' : gdet (x ∘ pi24) < 0) (hst : sigma542 F ≤ tau542 F) (hσ : sigma542 F = 0)
     (hτ0 : OffBandT2Wire.tauB (frameY x 1 0 2 6) s t = 0)
     (hNR : ¬ IsRupert (univ.image x)) :
@@ -553,7 +553,7 @@ theorem res12_data (hdom : CoreRestDomain x F s t) (hT : Tail x) (hL : 0 ≤ Lam
 
 /-- **lexAny_of_tri234** on the `Residual12` hypotheses: `ρ t (a - 1) > d (s + t - 1)` (`ρ = |x5 - x2|² / |x4 - x0|²`)
 and the facet-236 letter `0 < d (s+t-1)² |α|² + t (d t - a (t - 1)) |u|²` give `LexAny` at V234. -/
-theorem lexAny_of_tri234 (hdom : CoreRestDomain x F s t) (hT : Tail x) (hL : 0 ≤ Lam2 x)
+private theorem lexAny_of_tri234 (hdom : CoreRestDomain x F s t) (hT : Tail x) (hL : 0 ≤ Lam2 x)
     (hLD : 0 ≤ LamD (Yf x)) (hg' : gdet (x ∘ pi24) < 0) (hst : sigma542 F ≤ tau542 F) (hσ : sigma542 F = 0)
     (hτ0 : OffBandT2Wire.tauB (frameY x 1 0 2 6) s t = 0)
     (hNR : ¬ IsRupert (univ.image x))
@@ -575,7 +575,7 @@ theorem lexAny_of_tri234 (hdom : CoreRestDomain x F s t) (hT : Tail x) (hL : 0 �
 
 /-- **lexAny_of_tri356** on the `Residual12` hypotheses with branch 1 (`z2 < z6` at `x6 - x3`):
 `ρ a t (d - 1)(t - 1) > d² (s - 1)(s + t - 1)` gives `LexAny` at V356 (no extra letter). -/
-theorem lexAny_of_tri356 (hdom : CoreRestDomain x F s t) (hT : Tail x) (hL : 0 ≤ Lam2 x)
+private theorem lexAny_of_tri356 (hdom : CoreRestDomain x F s t) (hT : Tail x) (hL : 0 ≤ Lam2 x)
     (hLD : 0 ≤ LamD (Yf x)) (hg' : gdet (x ∘ pi24) < 0) (hst : sigma542 F ≤ tau542 F) (hσ : sigma542 F = 0)
     (hτ0 : OffBandT2Wire.tauB (frameY x 1 0 2 6) s t = 0)
     (hNR : ¬ IsRupert (univ.image x)) (hbr : ⟪x 2, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫)

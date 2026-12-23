@@ -44,7 +44,7 @@ variable {g i j k X Y p m h Q : ℝ}
 theorem gf_Z (G : GF g i j k X Y p m h Q) : 0 < p + m + h := by
   linarith [G.hp, G.hm, G.hh]
 
-theorem gf_WE (G : GF g i j k X Y p m h Q) : p * (i - j) - m * (X + k) + h * (Y + k) = 0 := by
+private theorem gf_WE (G : GF g i j k X Y p m h Q) : p * (i - j) - m * (X + k) + h * (Y + k) = 0 := by
   have hZ := gf_Z G
   have : (p + m + h) * (p * (i - j) - m * (X + k) + h * (Y + k)) = 0 := by
     linear_combination G.eC - G.eB
@@ -52,7 +52,7 @@ theorem gf_WE (G : GF g i j k X Y p m h Q) : p * (i - j) - m * (X + k) + h * (Y 
   · exact absurd h0 hZ.ne'
   · exact h0
 
-theorem gf_WI (G : GF g i j k X Y p m h Q) : p * (g + i) - m * (i + X) + h * (k - j) = 0 := by
+private theorem gf_WI (G : GF g i j k X Y p m h Q) : p * (g + i) - m * (i + X) + h * (k - j) = 0 := by
   have hZ := gf_Z G
   have : (p + m + h) * (p * (g + i) - m * (i + X) + h * (k - j)) = 0 := by
     linear_combination G.eA - G.eB
@@ -255,7 +255,7 @@ theorem dneg_z3 (G : GF g i j k X Y p m h Q) {c lam u : ℝ} (hc : c * (Y + j) =
   have := pos_of_mul_pos_right this hYj.le
   linarith
 
-theorem dneg_ids {c : ℝ} (hc : c * (Y + j) = p * (g + j)) :
+private theorem dneg_ids {c : ℝ} (hc : c * (Y + j) = p * (g + j)) :
     (Y + j) * (p * g - c * j) = p * (g * Y - j ^ 2) ∧
     (Y + j) * (-p * i - c * k) = -p * ((Y + j) * i + (g + j) * k) ∧
     (Y + j) * (-p * j + c * Y) = p * (g * Y - j ^ 2) :=

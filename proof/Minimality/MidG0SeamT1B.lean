@@ -64,7 +64,7 @@ theorem sgn_dets (F : S0xFac 9 s0x_S24 x) : ∃ ε : ℝ,
     linarith
 
 /-- Cramer: `-D3 * W = D2 e4 + Q e6 + det[e4,e6,W] e5`, `W = x5 - x2`. -/
-theorem cramer_W (i : Fin 3) :
+private theorem cramer_W (i : Fin 3) :
     (-det3 (x 4 - x 0) (x 5 - x 0) (x 6 - x 0)) * (x 5 - x 2) i =
       det3 (x 2 - x 0) (x 5 - x 0) (x 6 - x 0) * (x 4 - x 0) i +
       det3 (x 4 - x 0) (x 5 - x 0) (x 2 - x 0) * (x 6 - x 0) i +
@@ -177,26 +177,26 @@ def c123406 : ZMod 6 → Fin 7 := ![1, 2, 3, 4, 0, 6]
 /-- Rim `![1,2,5,3,4,6]`. -/
 def c125346 : ZMod 6 → Fin 7 := ![1, 2, 5, 3, 4, 6]
 
-theorem inj_c123406 : Function.Injective c123406 := by
+private theorem inj_c123406 : Function.Injective c123406 := by
   intro i j h
   have hZ : ∀ z : ZMod 6, z = 0 ∨ z = 1 ∨ z = 2 ∨ z = 3 ∨ z = 4 ∨ z = 5 := by decide
   rcases hZ i with rfl | rfl | rfl | rfl | rfl | rfl <;>
     rcases hZ j with rfl | rfl | rfl | rfl | rfl | rfl <;> simp_all [c123406]
 
-theorem inj_c125346 : Function.Injective c125346 := by
+private theorem inj_c125346 : Function.Injective c125346 := by
   intro i j h
   have hZ : ∀ z : ZMod 6, z = 0 ∨ z = 1 ∨ z = 2 ∨ z = 3 ∨ z = 4 ∨ z = 5 := by decide
   rcases hZ i with rfl | rfl | rfl | rfl | rfl | rfl <;>
     rcases hZ j with rfl | rfl | rfl | rfl | rfl | rfl <;> simp_all [c125346]
 
-theorem robUniLex_123406 (z : ZMod 6 → ℝ × ℝ × ℝ)
+private theorem robUniLex_123406 (z : ZMod 6 → ℝ × ℝ × ℝ)
     (h50 : LexLt3 (z 5) (z 0)) (h01 : LexLt3 (z 0) (z 1)) (h12 : LexLt3 (z 1) (z 2))
     (h23 : LexLt3 (z 2) (z 3)) (h34 : LexLt3 (z 3) (z 4)) (h54 : LexLt3 (z 5) (z 4)) :
     RobUniLex z :=
   T24.ViewGen.robUniLex_of_cnf z [[(5, 0)], [(0, 1)], [(1, 2)], [(2, 3)], [(3, 4)], [(5, 4)]]
     ⟨h50, h01, h12, h23, h34, h54⟩ (by decide)
 
-theorem robUniLex_125346 (z : ZMod 6 → ℝ × ℝ × ℝ)
+private theorem robUniLex_125346 (z : ZMod 6 → ℝ × ℝ × ℝ)
     (h50 : LexLt3 (z 5) (z 0)) (h01 : LexLt3 (z 0) (z 1)) (h12 : LexLt3 (z 1) (z 2))
     (h32 : LexLt3 (z 3) (z 2)) (h43 : LexLt3 (z 4) (z 3)) (h54 : LexLt3 (z 5) (z 4)) :
     RobUniLex z :=
@@ -207,7 +207,7 @@ section
 variable {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
 
 /-- Case III leaf: `q46 > 0`, `s > 1`; view `(x0 - x6, x6 - x4, x2 - x0)`, rim `1 2 3 4 0 6`. -/
-theorem leafIII (hG1 : ⟪F.N 6, x 0 - x 6⟫ = 0) (hG2 : ⟪F.N 6, x 6 - x 4⟫ = 0)
+private theorem leafIII (hG1 : ⟪F.N 6, x 0 - x 6⟫ = 0) (hG2 : ⟪F.N 6, x 6 - x 4⟫ = 0)
     (h61 : ⟪x 6, x 0 - x 6⟫ < ⟪x 1, x 0 - x 6⟫) (h12 : ⟪x 1, x 0 - x 6⟫ < ⟪x 2, x 0 - x 6⟫)
     (h23 : ⟪x 2, x 0 - x 6⟫ < ⟪x 3, x 0 - x 6⟫) (h34 : ⟪x 3, x 0 - x 6⟫ < ⟪x 4, x 0 - x 6⟫)
     (h40 : ⟪x 4, x 0 - x 6⟫ < ⟪x 0, x 0 - x 6⟫) (h60 : ⟪x 6, x 0 - x 6⟫ < ⟪x 0, x 0 - x 6⟫) :
@@ -254,7 +254,7 @@ theorem leafIII (hG1 : ⟪F.N 6, x 0 - x 6⟫ = 0) (hG2 : ⟪F.N 6, x 6 - x 4⟫
     · simpa [c123406] using h60
 
 /-- Case II leaf: `q46 > 0`, `s < 1`; view `(x0 - x6, x0 - x5, 0)`, rim `1 2 5 3 4 6`. -/
-theorem leafII (hG1 : ⟪F.N 6, x 0 - x 6⟫ = 0)
+private theorem leafII (hG1 : ⟪F.N 6, x 0 - x 6⟫ = 0)
     (h61 : ⟪x 6, x 0 - x 6⟫ < ⟪x 1, x 0 - x 6⟫) (h12 : ⟪x 1, x 0 - x 6⟫ < ⟪x 2, x 0 - x 6⟫)
     (h25 : ⟪x 2, x 0 - x 6⟫ < ⟪x 5, x 0 - x 6⟫) (h35 : ⟪x 3, x 0 - x 6⟫ < ⟪x 5, x 0 - x 6⟫)
     (h43 : ⟪x 4, x 0 - x 6⟫ < ⟪x 3, x 0 - x 6⟫) (h64 : ⟪x 6, x 0 - x 6⟫ < ⟪x 4, x 0 - x 6⟫) :
@@ -310,39 +310,39 @@ def c25346 : ZMod 5 → Fin 7 := ![2, 5, 3, 4, 6]
 def c12536 : ZMod 5 → Fin 7 := ![1, 2, 5, 3, 6]
 def c2536 : ZMod 4 → Fin 7 := ![2, 5, 3, 6]
 
-theorem inj_c25346 : Function.Injective c25346 := by
+private theorem inj_c25346 : Function.Injective c25346 := by
   intro i j h
   have hZ : ∀ z : ZMod 5, z = 0 ∨ z = 1 ∨ z = 2 ∨ z = 3 ∨ z = 4 := by decide
   rcases hZ i with rfl | rfl | rfl | rfl | rfl <;> rcases hZ j with rfl | rfl | rfl | rfl | rfl <;>
     simp_all [c25346]
-theorem inj_c12536 : Function.Injective c12536 := by
+private theorem inj_c12536 : Function.Injective c12536 := by
   intro i j h
   have hZ : ∀ z : ZMod 5, z = 0 ∨ z = 1 ∨ z = 2 ∨ z = 3 ∨ z = 4 := by decide
   rcases hZ i with rfl | rfl | rfl | rfl | rfl <;> rcases hZ j with rfl | rfl | rfl | rfl | rfl <;>
     simp_all [c12536]
-theorem inj_c2536 : Function.Injective c2536 := by
+private theorem inj_c2536 : Function.Injective c2536 := by
   intro i j h
   have hZ : ∀ z : ZMod 4, z = 0 ∨ z = 1 ∨ z = 2 ∨ z = 3 := by decide
   rcases hZ i with rfl | rfl | rfl | rfl <;> rcases hZ j with rfl | rfl | rfl | rfl <;>
     simp_all [c2536]
 
-theorem robUniLex_I1 (z : ZMod 6 → ℝ × ℝ × ℝ)
+private theorem robUniLex_I1 (z : ZMod 6 → ℝ × ℝ × ℝ)
     (h50 : LexLt3 (z 5) (z 0)) (h01 : LexLt3 (z 0) (z 1)) (h12 : LexLt3 (z 1) (z 2))
     (h23 : LexLt3 (z 2) (z 3)) (h43 : LexLt3 (z 4) (z 3)) (h54 : LexLt3 (z 5) (z 4)) :
     RobUniLex z :=
   T24.ViewGen.robUniLex_of_cnf z [[(5, 0)], [(0, 1)], [(1, 2)], [(2, 3)], [(4, 3)], [(5, 4)]]
     ⟨h50, h01, h12, h23, h43, h54⟩ (by decide)
-theorem robUniLex_I2 (z : ZMod 5 → ℝ × ℝ × ℝ)
+private theorem robUniLex_I2 (z : ZMod 5 → ℝ × ℝ × ℝ)
     (h40 : LexLt3 (z 4) (z 0)) (h01 : LexLt3 (z 0) (z 1)) (h12 : LexLt3 (z 1) (z 2))
     (h32 : LexLt3 (z 3) (z 2)) (h43 : LexLt3 (z 4) (z 3)) : RobUniLex z :=
   T24.ViewGen.robUniLex_of_cnf z [[(4, 0)], [(0, 1)], [(1, 2)], [(3, 2)], [(4, 3)]]
     ⟨h40, h01, h12, h32, h43⟩ (by decide)
-theorem robUniLex_I3 (z : ZMod 5 → ℝ × ℝ × ℝ)
+private theorem robUniLex_I3 (z : ZMod 5 → ℝ × ℝ × ℝ)
     (h40 : LexLt3 (z 4) (z 0)) (h01 : LexLt3 (z 0) (z 1)) (h12 : LexLt3 (z 1) (z 2))
     (h23 : LexLt3 (z 2) (z 3)) (h43 : LexLt3 (z 4) (z 3)) : RobUniLex z :=
   T24.ViewGen.robUniLex_of_cnf z [[(4, 0)], [(0, 1)], [(1, 2)], [(2, 3)], [(4, 3)]]
     ⟨h40, h01, h12, h23, h43⟩ (by decide)
-theorem robUniLex_I4 (z : ZMod 4 → ℝ × ℝ × ℝ)
+private theorem robUniLex_I4 (z : ZMod 4 → ℝ × ℝ × ℝ)
     (h30 : LexLt3 (z 3) (z 0)) (h01 : LexLt3 (z 0) (z 1)) (h12 : LexLt3 (z 1) (z 2))
     (h32 : LexLt3 (z 3) (z 2)) : RobUniLex z :=
   T24.ViewGen.robUniLex_of_cnf z [[(3, 0)], [(0, 1)], [(1, 2)], [(3, 2)]]
@@ -351,7 +351,7 @@ theorem robUniLex_I4 (z : ZMod 4 → ℝ × ℝ × ℝ)
 noncomputable def Tr199 (x : Fin 7 → ℝ³) (i : Fin 7) : ℝ × ℝ × ℝ :=
   (⟪x i, x 5 - x 0⟫, ⟪x i, x 4 - x 0⟫, ⟪x i, x 2 - x 3⟫)
 
-theorem lexPos3_or (a b c : ℝ) (hc : 0 < c) : LexPos3 a b c ∨ LexPos3 (-a) (-b) (-c) := by
+private theorem lexPos3_or (a b c : ℝ) (hc : 0 < c) : LexPos3 a b c ∨ LexPos3 (-a) (-b) (-c) := by
   rcases lt_trichotomy a 0 with h | h | h
   · exact Or.inr (Or.inl (neg_pos.mpr h))
   · rcases lt_trichotomy b 0 with h2 | h2 | h2
@@ -360,17 +360,17 @@ theorem lexPos3_or (a b c : ℝ) (hc : 0 < c) : LexPos3 a b c ∨ LexPos3 (-a) (
     · exact Or.inl (Or.inr ⟨h, Or.inl h2⟩)
   · exact Or.inl (Or.inl h)
 
-theorem inn_comb (e4 e5 e6 w : ℝ³) (c4 c5 c6 : ℝ) :
+private theorem inn_comb (e4 e5 e6 w : ℝ³) (c4 c5 c6 : ℝ) :
     ⟪c4 • e4 + c5 • e5 + c6 • e6, w⟫ = c4 * ⟪e4, w⟫ + c5 * ⟪e5, w⟫ + c6 * ⟪e6, w⟫ := by
   simp only [inner_add_left, real_inner_smul_left]
-theorem inn_comb2 (e4 e5 w : ℝ³) (c4 c5 : ℝ) :
+private theorem inn_comb2 (e4 e5 w : ℝ³) (c4 c5 : ℝ) :
     ⟪c4 • e4 + c5 • e5, w⟫ = c4 * ⟪e4, w⟫ + c5 * ⟪e5, w⟫ := by
   simp only [inner_add_left, real_inner_smul_left]
 
 section
 variable {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
 
-theorem cne_of (F : S0xFac 9 s0x_S24 x) : cross (x 4 - x 0) (x 6 - x 0) ≠ 0 := by
+private theorem cne_of (F : S0xFac 9 s0x_S24 x) : cross (x 4 - x 0) (x 6 - x 0) ≠ 0 := by
   intro hc
   obtain ⟨ε, _, hD3, _⟩ := sgn_dets F
   have c0 := congrArg (fun v : ℝ³ => v 0) hc
@@ -382,7 +382,7 @@ theorem cne_of (F : S0xFac 9 s0x_S24 x) : cross (x 4 - x 0) (x 6 - x 0) ≠ 0 :=
     linear_combination (-(x 5 0 - x 0 0)) * c0 + (-(x 5 1 - x 0 1)) * c1 + (-(x 5 2 - x 0 2)) * c2
   rw [this, mul_zero] at hD3; exact lt_irrefl _ hD3
 
-theorem baseDn (t : Fin 9) (ht : t ∈ ({0, 1, 2, 3, 4} : Finset (Fin 9))) :
+private theorem baseDn (t : Fin 9) (ht : t ∈ ({0, 1, 2, 3, 4} : Finset (Fin 9))) :
     LexPos3 (-⟪F.N t, x 5 - x 0⟫) (-⟪F.N t, x 4 - x 0⟫) (-⟪F.N t, x 2 - x 3⟫) := by
   simp only [Finset.mem_insert, Finset.mem_singleton] at ht
   rcases ht with rfl | rfl | rfl | rfl | rfl
@@ -400,11 +400,11 @@ theorem baseDn (t : Fin 9) (ht : t ∈ ({0, 1, 2, 3, 4} : Finset (Fin 9))) :
   · refine Or.inl ?_
     rw [F.inner_sub, F.zero 4 0 (by decide), sub_zero, neg_pos]; exact F.neg 4 5 (by decide)
 
-theorem baseUp6 : LexPos3 ⟪F.N 6, x 5 - x 0⟫ ⟪F.N 6, x 4 - x 0⟫ ⟪F.N 6, x 2 - x 3⟫ := by
+private theorem baseUp6 : LexPos3 ⟪F.N 6, x 5 - x 0⟫ ⟪F.N 6, x 4 - x 0⟫ ⟪F.N 6, x 2 - x 3⟫ := by
   refine Or.inl ?_
   rw [F.inner_sub, F.zero 6 5 (by decide), zero_sub]; exact neg_pos.mpr (F.neg 6 0 (by decide))
 
-theorem leafIa (hF : LexPos3 ⟪F.N 5, x 5 - x 0⟫ ⟪F.N 5, x 4 - x 0⟫ ⟪F.N 5, x 2 - x 3⟫)
+private theorem leafIa (hF : LexPos3 ⟪F.N 5, x 5 - x 0⟫ ⟪F.N 5, x 4 - x 0⟫ ⟪F.N 5, x 2 - x 3⟫)
     (hH : LexPos3 ⟪F.N 7, x 5 - x 0⟫ ⟪F.N 7, x 4 - x 0⟫ ⟪F.N 7, x 2 - x 3⟫)
     (hI : LexPos3 ⟪F.N 8, x 5 - x 0⟫ ⟪F.N 8, x 4 - x 0⟫ ⟪F.N 8, x 2 - x 3⟫)
     (l61 : LexLt3 (Tr199 x 6) (Tr199 x 1)) (l12 : LexLt3 (Tr199 x 1) (Tr199 x 2))
@@ -429,7 +429,7 @@ theorem leafIa (hF : LexPos3 ⟪F.N 5, x 5 - x 0⟫ ⟪F.N 5, x 4 - x 0⟫ ⟪F.
       (by simpa [c125346, Tr199] using l25) (by simpa [c125346, Tr199] using l53)
       (by simpa [c125346, Tr199] using l43) (by simpa [c125346, Tr199] using l64)
 
-theorem leafIb (hF : LexPos3 (-⟪F.N 5, x 5 - x 0⟫) (-⟪F.N 5, x 4 - x 0⟫) (-⟪F.N 5, x 2 - x 3⟫))
+private theorem leafIb (hF : LexPos3 (-⟪F.N 5, x 5 - x 0⟫) (-⟪F.N 5, x 4 - x 0⟫) (-⟪F.N 5, x 2 - x 3⟫))
     (hH : LexPos3 ⟪F.N 7, x 5 - x 0⟫ ⟪F.N 7, x 4 - x 0⟫ ⟪F.N 7, x 2 - x 3⟫)
     (hI : LexPos3 ⟪F.N 8, x 5 - x 0⟫ ⟪F.N 8, x 4 - x 0⟫ ⟪F.N 8, x 2 - x 3⟫)
     (l62 : LexLt3 (Tr199 x 6) (Tr199 x 2)) (l25 : LexLt3 (Tr199 x 2) (Tr199 x 5))
@@ -460,7 +460,7 @@ theorem leafIb (hF : LexPos3 (-⟪F.N 5, x 5 - x 0⟫) (-⟪F.N 5, x 4 - x 0⟫)
       (by simpa [c25346, Tr199] using l53) (by simpa [c25346, Tr199] using l43)
       (by simpa [c25346, Tr199] using l64)
 
-theorem leafIc (hF : LexPos3 ⟪F.N 5, x 5 - x 0⟫ ⟪F.N 5, x 4 - x 0⟫ ⟪F.N 5, x 2 - x 3⟫)
+private theorem leafIc (hF : LexPos3 ⟪F.N 5, x 5 - x 0⟫ ⟪F.N 5, x 4 - x 0⟫ ⟪F.N 5, x 2 - x 3⟫)
     (hH : LexPos3 ⟪F.N 7, x 5 - x 0⟫ ⟪F.N 7, x 4 - x 0⟫ ⟪F.N 7, x 2 - x 3⟫)
     (hI : LexPos3 (-⟪F.N 8, x 5 - x 0⟫) (-⟪F.N 8, x 4 - x 0⟫) (-⟪F.N 8, x 2 - x 3⟫))
     (l61 : LexLt3 (Tr199 x 6) (Tr199 x 1)) (l12 : LexLt3 (Tr199 x 1) (Tr199 x 2))
@@ -491,7 +491,7 @@ theorem leafIc (hF : LexPos3 ⟪F.N 5, x 5 - x 0⟫ ⟪F.N 5, x 4 - x 0⟫ ⟪F.
       (by simpa [c12536, Tr199] using l25) (by simpa [c12536, Tr199] using l53)
       (by simpa [c12536, Tr199] using l63)
 
-theorem leafId (hF : LexPos3 (-⟪F.N 5, x 5 - x 0⟫) (-⟪F.N 5, x 4 - x 0⟫) (-⟪F.N 5, x 2 - x 3⟫))
+private theorem leafId (hF : LexPos3 (-⟪F.N 5, x 5 - x 0⟫) (-⟪F.N 5, x 4 - x 0⟫) (-⟪F.N 5, x 2 - x 3⟫))
     (hH : LexPos3 ⟪F.N 7, x 5 - x 0⟫ ⟪F.N 7, x 4 - x 0⟫ ⟪F.N 7, x 2 - x 3⟫)
     (hI : LexPos3 (-⟪F.N 8, x 5 - x 0⟫) (-⟪F.N 8, x 4 - x 0⟫) (-⟪F.N 8, x 2 - x 3⟫))
     (l62 : LexLt3 (Tr199 x 6) (Tr199 x 2)) (l25 : LexLt3 (Tr199 x 2) (Tr199 x 5))
@@ -527,7 +527,7 @@ variable {x : Fin 7 → ℝ³}
 
 set_option maxHeartbeats 2000000 in
 /-- **Case I** (`q46 ≤ 0`).  Residue hypothesis `hRes`: for `s > 1`, facet `H` is up at the view. -/
-theorem caseI (F : S0xFac 9 s0x_S24 x) {s : ℝ} (hs : 0 < s)
+private theorem caseI (F : S0xFac 9 s0x_S24 x) {s : ℝ} (hs : 0 < s)
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + (1:ℝ) • (x 5 - x 0))
     (hE0 : ⟪F.N 4, x 3 - x 2⟫ = 0) (h5 : ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫)
     (ha5 : ⟪x 5 - x 0, x 5 - x 2⟫ ≤ 0) (ha0 : ⟪x 5 - x 0, x 6 - x 0⟫ ≤ 0)
@@ -682,12 +682,12 @@ end
 section
 variable {x : Fin 7 → ℝ³}
 
-theorem hd_id (i j : Fin 7) :
+private theorem hd_id (i j : Fin 7) :
     ⟪x i, x 0 - x 6⟫ - ⟪x j, x 0 - x 6⟫ = -⟪x i - x j, x 6 - x 0⟫ := by
   simp only [inner_sub_left, inner_sub_right]; ring
 
 /-- Depth facts at `b = x0 - x6` shared by cases II and III. -/
-theorem depth_facts (F : S0xFac 9 s0x_S24 x) {s : ℝ} (hs : 0 < s)
+private theorem depth_facts (F : S0xFac 9 s0x_S24 x) {s : ℝ} (hs : 0 < s)
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + (1:ℝ) • (x 5 - x 0))
     (hE0 : ⟪F.N 4, x 3 - x 2⟫ = 0) (h5 : ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫)
     (ha5 : ⟪x 5 - x 0, x 5 - x 2⟫ ≤ 0) (ha0 : ⟪x 5 - x 0, x 6 - x 0⟫ ≤ 0)
@@ -723,7 +723,7 @@ theorem depth_facts (F : S0xFac 9 s0x_S24 x) {s : ℝ} (hs : 0 < s)
     rw [this, inner_sub_left]
   · rw [hd_id]
 
-theorem caseII199 (F : S0xFac 9 s0x_S24 x) {s : ℝ} (hs : 0 < s) (hs1 : s < 1)
+private theorem caseII199 (F : S0xFac 9 s0x_S24 x) {s : ℝ} (hs : 0 < s) (hs1 : s < 1)
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + (1:ℝ) • (x 5 - x 0))
     (hE0 : ⟪F.N 4, x 3 - x 2⟫ = 0) (h5 : ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫)
     (ha5 : ⟪x 5 - x 0, x 5 - x 2⟫ ≤ 0) (ha0 : ⟪x 5 - x 0, x 6 - x 0⟫ ≤ 0)
@@ -739,7 +739,7 @@ theorem caseII199 (F : S0xFac 9 s0x_S24 x) {s : ℝ} (hs : 0 < s) (hs1 : s < 1)
   exact leafII F hG1 h61 h12 (by linarith [mul_pos hs hq]) (by linarith [mul_pos hs hq])
     (by linarith [mul_pos (sub_pos.mpr hs1) hq]) (by linarith)
 
-theorem caseIII199 (F : S0xFac 9 s0x_S24 x) {s : ℝ} (hs : 0 < s) (hs1 : 1 < s)
+private theorem caseIII199 (F : S0xFac 9 s0x_S24 x) {s : ℝ} (hs : 0 < s) (hs1 : 1 < s)
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + (1:ℝ) • (x 5 - x 0))
     (hE0 : ⟪F.N 4, x 3 - x 2⟫ = 0) (h5 : ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫)
     (ha5 : ⟪x 5 - x 0, x 5 - x 2⟫ ≤ 0) (ha0 : ⟪x 5 - x 0, x 6 - x 0⟫ ≤ 0)
@@ -770,7 +770,7 @@ def MidG0SeamRT1H : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (
   ⟪x 1, x 0 - x 6⟫ < ⟪x 2, x 0 - x 6⟫ →
   ⟪x 4 - x 0, x 6 - x 0⟫ ≤ 0 → 1 < s → 0 ≤ ⟪F.N 7, x 5 - x 0⟫
 
-theorem midG0SeamRT1_of_H (oH : MidG0SeamRT1H) : MidG0SeamRT1 := by
+private theorem midG0SeamRT1_of_H (oH : MidG0SeamRT1H) : MidG0SeamRT1 := by
   intro x F s t hM hg h5 h60 ht ha5 ha0 h30 h40 h12
   have hM' := hM
   obtain ⟨⟨⟨hO02, hO06, _⟩, _, _, _, hs, ht0, hx3, _⟩, _⟩ := hM'

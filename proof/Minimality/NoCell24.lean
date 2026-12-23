@@ -39,7 +39,7 @@ def smul (κ : ℝ) (u : V3) : V3 := ⟨κ * u.c0, κ * u.c1, κ * u.c2⟩
 def sub (u v : V3) : V3 := ⟨u.c0 - v.c0, u.c1 - v.c1, u.c2 - v.c2⟩
 end V3
 
-theorem det_smul3 (k1 k2 k3 : ℝ) (u v w : V3) :
+private theorem det_smul3 (k1 k2 k3 : ℝ) (u v w : V3) :
     V3.det (V3.smul k1 u) (V3.smul k2 v) (V3.smul k3 w) = k1 * k2 * k3 * V3.det u v w := by
   simp only [V3.det, V3.smul]; ring
 
@@ -52,7 +52,7 @@ private theorem neg_one_div_mul_cancel_right {D : ℝ} (hD : D ≠ 0) (x : ℝ) 
   field_simp
 
 /-- (1) the generic division-free three-normal lemma, direction `eps * D < 0 -> cell`. -/
-theorem exists_w (N n1 n2 n3 : V3) (eps : ℝ) (heps : eps = 1 ∨ eps = -1)
+private theorem exists_w (N n1 n2 n3 : V3) (eps : ℝ) (heps : eps = 1 ∨ eps = -1)
     (h1 : 0 < eps * V3.det N n2 n3) (h2 : 0 < eps * V3.det n1 N n3)
     (h3 : 0 < eps * V3.det n1 n2 N) (hD : eps * V3.det n1 n2 n3 < 0) :
     ∃ w : V3, 0 < V3.dot N w ∧ V3.dot n1 w < 0 ∧ V3.dot n2 w < 0 ∧ V3.dot n3 w < 0 := by
@@ -100,7 +100,7 @@ def QuadMotzkin (N n1 n2 n3 n4 : V3) : Prop :=
   InCone3 N n2 n3 n4 ∨ InCone3 N n1 n3 n4 ∨ InCone3 N n1 n2 n4 ∨ InCone3 N n1 n2 n3 ∨
     ZeroInConv4 n1 n2 n3 n4
 
-theorem inCone3_smul {k0 k1 k2 k3 : ℝ} (h0 : 0 < k0) (h1 : 0 < k1) (h2 : 0 < k2) (h3 : 0 < k3)
+private theorem inCone3_smul {k0 k1 k2 k3 : ℝ} (h0 : 0 < k0) (h1 : 0 < k1) (h2 : 0 < k2) (h3 : 0 < k3)
     {N a b c : V3} (h : InCone3 (V3.smul k0 N) (V3.smul k1 a) (V3.smul k2 b) (V3.smul k3 c)) :
     InCone3 N a b c := by
   have h123 : 0 < k1 * k2 * k3 := mul_pos (mul_pos h1 h2) h3
@@ -115,7 +115,7 @@ theorem inCone3_smul {k0 k1 k2 k3 : ℝ} (h0 : 0 < k0) (h1 : 0 < k1) (h2 : 0 < k
       (mul_nonneg_iff_of_pos_left h120).1 hC⟩
   · exact Or.inr ⟨by nlinarith, by nlinarith, by nlinarith, by nlinarith⟩
 
-theorem zeroInConv4_smul {k1 k2 k3 k4 : ℝ} (h1 : 0 < k1) (h2 : 0 < k2) (h3 : 0 < k3) (h4 : 0 < k4)
+private theorem zeroInConv4_smul {k1 k2 k3 k4 : ℝ} (h1 : 0 < k1) (h2 : 0 < k2) (h3 : 0 < k3) (h4 : 0 < k4)
     {n1 n2 n3 n4 : V3}
     (h : ZeroInConv4 (V3.smul k1 n1) (V3.smul k2 n2) (V3.smul k3 n3) (V3.smul k4 n4)) :
     ZeroInConv4 n1 n2 n3 n4 := by
@@ -131,7 +131,7 @@ theorem zeroInConv4_smul {k1 k2 k3 k4 : ℝ} (h1 : 0 < k1) (h2 : 0 < k2) (h3 : 0
     · rw [← mul_neg] at hD; exact (mul_nonneg_iff_of_pos_left h123).1 hD
   · refine Or.inr ⟨by nlinarith, by nlinarith, by nlinarith, by nlinarith⟩
 
-theorem quadMotzkin_smul {k0 k1 k2 k3 k4 : ℝ}
+private theorem quadMotzkin_smul {k0 k1 k2 k3 k4 : ℝ}
     (h0 : 0 < k0) (h1 : 0 < k1) (h2 : 0 < k2) (h3 : 0 < k3) (h4 : 0 < k4) {N n1 n2 n3 n4 : V3}
     (h : QuadMotzkin (V3.smul k0 N) (V3.smul k1 n1) (V3.smul k2 n2) (V3.smul k3 n3) (V3.smul k4 n4)) :
     QuadMotzkin N n1 n2 n3 n4 := by
@@ -142,7 +142,7 @@ theorem quadMotzkin_smul {k0 k1 k2 k3 k4 : ℝ}
   · exact Or.inr (Or.inr (Or.inr (Or.inl (inCone3_smul h0 h1 h2 h3 h123))))
   · exact Or.inr (Or.inr (Or.inr (Or.inr (zeroInConv4_smul h1 h2 h3 h4 hz))))
 
-lemma inCone3_swap12 {N a b c : V3} (h : InCone3 N a b c) : InCone3 N b a c := by
+private lemma inCone3_swap12 {N a b c : V3} (h : InCone3 N a b c) : InCone3 N b a c := by
   have e0 : V3.det b a c = -V3.det a b c := by simp only [V3.det]; ring
   have e1 : V3.det N a c = -V3.det a N c := by simp only [V3.det]; ring
   have e2 : V3.det b N c = -V3.det N b c := by simp only [V3.det]; ring
@@ -151,7 +151,7 @@ lemma inCone3_swap12 {N a b c : V3} (h : InCone3 N a b c) : InCone3 N b a c := b
   · exact Or.inr ⟨by linarith, by linarith, by linarith, by linarith⟩
   · exact Or.inl ⟨by linarith, by linarith, by linarith, by linarith⟩
 
-lemma inCone3_swap23 {N a b c : V3} (h : InCone3 N a b c) : InCone3 N a c b := by
+private lemma inCone3_swap23 {N a b c : V3} (h : InCone3 N a b c) : InCone3 N a c b := by
   have e0 : V3.det a c b = -V3.det a b c := by simp only [V3.det]; ring
   have e1 : V3.det N c b = -V3.det N b c := by simp only [V3.det]; ring
   have e2 : V3.det a N b = -V3.det a b N := by simp only [V3.det]; ring
@@ -160,7 +160,7 @@ lemma inCone3_swap23 {N a b c : V3} (h : InCone3 N a b c) : InCone3 N a c b := b
   · exact Or.inr ⟨by linarith, by linarith, by linarith, by linarith⟩
   · exact Or.inl ⟨by linarith, by linarith, by linarith, by linarith⟩
 
-lemma zeroInConv4_swap34 {n1 n2 n3 n4 : V3} (h : ZeroInConv4 n1 n2 n3 n4) :
+private lemma zeroInConv4_swap34 {n1 n2 n3 n4 : V3} (h : ZeroInConv4 n1 n2 n3 n4) :
     ZeroInConv4 n1 n2 n4 n3 := by
   have e1 : V3.det n2 n4 n3 = -V3.det n2 n3 n4 := by simp only [V3.det]; ring
   have e2 : -V3.det n1 n4 n3 = V3.det n1 n3 n4 := by simp only [V3.det]; ring
@@ -170,7 +170,7 @@ lemma zeroInConv4_swap34 {n1 n2 n3 n4 : V3} (h : ZeroInConv4 n1 n2 n3 n4) :
   · exact Or.inr ⟨by linarith, by linarith, by linarith, by linarith⟩
   · exact Or.inl ⟨by linarith, by linarith, by linarith, by linarith⟩
 
-lemma exists_pos_ray_2 {a b c d : ℝ} (ha : 0 < a) (hb : 0 ≤ b) (hc : c ≤ 0) (hd : d < 0)
+private lemma exists_pos_ray_2 {a b c d : ℝ} (ha : 0 < a) (hb : 0 ≤ b) (hc : c ≤ 0) (hd : d < 0)
     (had : a * d - c * b < 0) :
     ∃ y1 y2 : ℝ, 0 < y1 ∧ 0 < y2 ∧ 0 < a * y1 + c * y2 ∧ b * y1 + d * y2 < 0 := by
   by_cases hb0 : b = 0
@@ -185,7 +185,7 @@ lemma exists_pos_ray_2 {a b c d : ℝ} (ha : 0 < a) (hb : 0 ≤ b) (hc : c ≤ 0
     · have : b * ((-c) * b + a * (-d)) + d * (2 * a * b) = b * (a * d - c * b) := by ring
       rw [this]; exact mul_neg_of_pos_of_neg hbp had
 
-lemma exists_pos_ray_3_pad {α1 α2 α3 β1 β2 β3 : ℝ}
+private lemma exists_pos_ray_3_pad {α1 α2 α3 β1 β2 β3 : ℝ}
     (ha : 0 < α1) (hb : 0 ≤ β1) (hc : α2 ≤ 0) (hd : β2 < 0) (had : α1 * β2 - α2 * β1 < 0) :
     ∃ y1 y2 y3 : ℝ, 0 < y1 ∧ 0 < y2 ∧ 0 < y3 ∧
       0 < α1 * y1 + α2 * y2 + α3 * y3 ∧ β1 * y1 + β2 * y2 + β3 * y3 < 0 := by
@@ -206,7 +206,7 @@ lemma exists_pos_ray_3_pad {α1 α2 α3 β1 β2 β3 : ℝ}
   · nlinarith [mul_nonneg hy3.le (abs_nonneg β3)]
   · nlinarith [mul_nonneg hy3.le (abs_nonneg α3)]
 
-lemma exists_pos_ray_3_diag {α1 α2 α3 β1 β2 β3 : ℝ} (ha : 0 < α1) (hb : β1 < 0) :
+private lemma exists_pos_ray_3_diag {α1 α2 α3 β1 β2 β3 : ℝ} (ha : 0 < α1) (hb : β1 < 0) :
     ∃ y1 y2 y3 : ℝ, 0 < y1 ∧ 0 < y2 ∧ 0 < y3 ∧
       0 < α1 * y1 + α2 * y2 + α3 * y3 ∧ β1 * y1 + β2 * y2 + β3 * y3 < 0 := by
   let M : ℝ := 2 * (1 + |α2| + |α3| + |β2| + |β3|)
@@ -224,7 +224,7 @@ lemma exists_pos_ray_3_diag {α1 α2 α3 β1 β2 β3 : ℝ} (ha : 0 < α1) (hb :
   · nlinarith [mul_nonneg hε.le (abs_nonneg β2), mul_nonneg hε.le (abs_nonneg β3)]
   · nlinarith [mul_nonneg hε.le (abs_nonneg α2), mul_nonneg hε.le (abs_nonneg α3)]
 
-lemma exists_pos_ray_3 {α1 α2 α3 β1 β2 β3 : ℝ}
+private lemma exists_pos_ray_3 {α1 α2 α3 β1 β2 β3 : ℝ}
     (hα : 0 < α1 ∨ 0 < α2 ∨ 0 < α3) (hβ : β1 < 0 ∨ β2 < 0 ∨ β3 < 0)
     (h1 : 0 < α1 → ¬ (0 ≤ β1 ∧ 0 ≤ α1 * β2 - α2 * β1 ∧ 0 ≤ α1 * β3 - α3 * β1))
     (h2 : 0 < α2 → ¬ (0 ≤ β2 ∧ 0 ≤ α2 * β1 - α1 * β2 ∧ 0 ≤ α2 * β3 - α3 * β2))
@@ -345,7 +345,7 @@ lemma exists_pos_ray_3 {α1 α2 α3 β1 β2 β3 : ℝ}
       exact ⟨y1, y2, y3, hy1, hy2, hy3, by linarith, by linarith⟩
   · exact absurd hα (by push Not; exact ⟨not_lt.1 p1, not_lt.1 p2, not_lt.1 p3⟩)
 
-lemma exists_w_of_det_ne_zero (N n1 n2 n3 n4 : V3) (hD : V3.det n1 n2 n3 ≠ 0)
+private lemma exists_w_of_det_ne_zero (N n1 n2 n3 n4 : V3) (hD : V3.det n1 n2 n3 ≠ 0)
     (h123 : ¬ InCone3 N n1 n2 n3) (h423 : ¬ InCone3 N n4 n2 n3)
     (h143 : ¬ InCone3 N n1 n4 n3) (h124 : ¬ InCone3 N n1 n2 n4)
     (hz : ¬ ZeroInConv4 n1 n2 n3 n4) :
@@ -497,7 +497,7 @@ lemma exists_w_of_det_ne_zero (N n1 n2 n3 n4 : V3) (hD : V3.det n1 n2 n3 ≠ 0)
       neg_one_div_mul_cancel_left hD _
     linarith
 
-lemma zeroInConv4_swap23 {n1 n2 n3 n4 : V3} (h : ZeroInConv4 n1 n2 n3 n4) :
+private lemma zeroInConv4_swap23 {n1 n2 n3 n4 : V3} (h : ZeroInConv4 n1 n2 n3 n4) :
     ZeroInConv4 n1 n3 n2 n4 := by
   have e1 : V3.det n3 n2 n4 = -V3.det n2 n3 n4 := by simp only [V3.det]; ring
   have e2 : -V3.det n1 n2 n4 = -V3.det n1 n2 n4 := rfl
@@ -507,7 +507,7 @@ lemma zeroInConv4_swap23 {n1 n2 n3 n4 : V3} (h : ZeroInConv4 n1 n2 n3 n4) :
   · exact Or.inr ⟨by linarith, by linarith, by linarith, by linarith⟩
   · exact Or.inl ⟨by linarith, by linarith, by linarith, by linarith⟩
 
-lemma zeroInConv4_swap12 {n1 n2 n3 n4 : V3} (h : ZeroInConv4 n1 n2 n3 n4) :
+private lemma zeroInConv4_swap12 {n1 n2 n3 n4 : V3} (h : ZeroInConv4 n1 n2 n3 n4) :
     ZeroInConv4 n2 n1 n3 n4 := by
   have e1 : V3.det n1 n3 n4 = V3.det n1 n3 n4 := rfl
   have e2 : -V3.det n2 n3 n4 = -V3.det n2 n3 n4 := rfl
@@ -517,7 +517,7 @@ lemma zeroInConv4_swap12 {n1 n2 n3 n4 : V3} (h : ZeroInConv4 n1 n2 n3 n4) :
   · exact Or.inr ⟨by linarith, by linarith, by linarith, by linarith⟩
   · exact Or.inl ⟨by linarith, by linarith, by linarith, by linarith⟩
 
-theorem quadMotzkin_of_no_w (N n1 n2 n3 n4 : V3)
+private theorem quadMotzkin_of_no_w (N n1 n2 n3 n4 : V3)
     (h : ¬ ∃ w : V3, 0 < V3.dot N w ∧ V3.dot n1 w < 0 ∧ V3.dot n2 w < 0 ∧ V3.dot n3 w < 0 ∧
       V3.dot n4 w < 0) :
     QuadMotzkin N n1 n2 n3 n4 := by
@@ -547,7 +547,7 @@ theorem quadMotzkin_of_no_w (N n1 n2 n3 n4 : V3)
   exact hz (Or.inl ⟨by linarith, by linarith, by linarith, by linarith⟩)
 
 /-- generic: `m` perpendicular to `e1, e2`, `N` too, both negative on `v`: `m = kappa N`, `kappa > 0`. -/
-theorem normal_of (m N e1 e2 v : V3) (hN1 : V3.dot N e1 = 0) (hN2 : V3.dot N e2 = 0)
+private theorem normal_of (m N e1 e2 v : V3) (hN1 : V3.dot N e1 = 0) (hN2 : V3.dot N e2 = 0)
     (hm1 : V3.dot m e1 = 0) (hm2 : V3.dot m e2 = 0) (hmv : V3.dot m v < 0) (hNv : V3.dot N v < 0)
     (hdet : V3.det e1 e2 v ≠ 0) : ∃ κ : ℝ, 0 < κ ∧ m = V3.smul κ N := by
   have key : ∀ y : V3, V3.dot m y * V3.dot N v = V3.dot N y * V3.dot m v := by
@@ -655,48 +655,48 @@ macro "unf" : tactic => `(tactic| simp only [NfA, NfB, NfF, NfG, NfE, NfC, NfH, 
 
 variable {C : Cfg}
 
-theorem Nf_dot_e1 (σ : ℝ) (i j k : Fin 7) (pt : Fin 7 → V3) :
+private theorem Nf_dot_e1 (σ : ℝ) (i j k : Fin 7) (pt : Fin 7 → V3) :
     V3.dot (Nf σ i j k pt) (V3.sub (pt j) (pt i)) = 0 := by
   simp only [Nf, V3.dot, V3.cross, V3.sub, V3.smul]; ring
-theorem Nf_dot_e2 (σ : ℝ) (i j k : Fin 7) (pt : Fin 7 → V3) :
+private theorem Nf_dot_e2 (σ : ℝ) (i j k : Fin 7) (pt : Fin 7 → V3) :
     V3.dot (Nf σ i j k pt) (V3.sub (pt k) (pt i)) = 0 := by
   simp only [Nf, V3.dot, V3.cross, V3.sub, V3.smul]; ring
-theorem Nf_dot (σ : ℝ) (i j k : Fin 7) (pt : Fin 7 → V3) (w : V3) :
+private theorem Nf_dot (σ : ℝ) (i j k : Fin 7) (pt : Fin 7 → V3) (w : V3) :
     V3.dot (Nf σ i j k pt) w = σ * V3.det (V3.sub (pt j) (pt i)) (V3.sub (pt k) (pt i)) w := by
   simp only [Nf, V3.dot, V3.det, V3.cross, V3.sub, V3.smul]; ring
 
 /-- the 9 gap facts: each normal is negative on a vertex off its facet. -/
-theorem gap_A : V3.dot (NfA C) (V3.sub (Pt C 6) (Pt C 0)) < 0 := by
+private theorem gap_A : V3.dot (NfA C) (V3.sub (Pt C 6) (Pt C 0)) < 0 := by
   have e : V3.dot (NfA C) (V3.sub (Pt C 6) (Pt C 0)) = -1 := by unf; ring
   rw [e]; norm_num
-theorem gap_B : V3.dot (NfB C) (V3.sub (Pt C 2) (Pt C 0)) < 0 := by
+private theorem gap_B : V3.dot (NfB C) (V3.sub (Pt C 2) (Pt C 0)) < 0 := by
   have e : V3.dot (NfB C) (V3.sub (Pt C 2) (Pt C 0)) = -1 := by unf; ring
   rw [e]; norm_num
-theorem gap_F (P : Pos C) : V3.dot (NfF C) (V3.sub (Pt C 1) (Pt C 0)) < 0 := by
+private theorem gap_F (P : Pos C) : V3.dot (NfF C) (V3.sub (Pt C 1) (Pt C 0)) < 0 := by
   have e : V3.dot (NfF C) (V3.sub (Pt C 1) (Pt C 0)) = -C.f := by unf; ring
   rw [e]; linarith [P.hf]
-theorem gap_G (P : Pos C) : V3.dot (NfG C) (V3.sub (Pt C 6) (Pt C 0)) < 0 := by
+private theorem gap_G (P : Pos C) : V3.dot (NfG C) (V3.sub (Pt C 6) (Pt C 0)) < 0 := by
   have e : V3.dot (NfG C) (V3.sub (Pt C 6) (Pt C 0)) = -gG6 C := by unf; ring
   rw [e]; linarith [P.hG6]
-theorem gap_E (P : Pos C) : V3.dot (NfE C) (V3.sub (Pt C 1) (Pt C 0)) < 0 := by
+private theorem gap_E (P : Pos C) : V3.dot (NfE C) (V3.sub (Pt C 1) (Pt C 0)) < 0 := by
   have e : V3.dot (NfE C) (V3.sub (Pt C 1) (Pt C 0)) = -C.b := by unf; ring
   rw [e]; linarith [P.hb]
-theorem gap_C : V3.dot (NfC C) (V3.sub (Pt C 0) (Pt C 1)) < 0 := by
+private theorem gap_C : V3.dot (NfC C) (V3.sub (Pt C 0) (Pt C 1)) < 0 := by
   have e : V3.dot (NfC C) (V3.sub (Pt C 0) (Pt C 1)) = -1 := by unf; ring
   rw [e]; norm_num
-theorem gap_H (P : Pos C) : V3.dot (NfH C) (V3.sub (Pt C 6) (Pt C 2)) < 0 := by
+private theorem gap_H (P : Pos C) : V3.dot (NfH C) (V3.sub (Pt C 6) (Pt C 2)) < 0 := by
   have e : V3.dot (NfH C) (V3.sub (Pt C 6) (Pt C 2)) = -gH6 C := by unf; ring
   rw [e]; linarith [P.hH6]
-theorem gap_D (P : Pos C) : V3.dot (NfD C) (V3.sub (Pt C 4) (Pt C 2)) < 0 := by
+private theorem gap_D (P : Pos C) : V3.dot (NfD C) (V3.sub (Pt C 4) (Pt C 2)) < 0 := by
   have e : V3.dot (NfD C) (V3.sub (Pt C 4) (Pt C 2)) = -gD4 C := by unf; ring
   rw [e]; linarith [P.hD4]
-theorem gap_I (P : Pos C) : V3.dot (NfI C) (V3.sub (Pt C 0) (Pt C 3)) < 0 := by
+private theorem gap_I (P : Pos C) : V3.dot (NfI C) (V3.sub (Pt C 0) (Pt C 3)) < 0 := by
   have e : V3.dot (NfI C) (V3.sub (Pt C 0) (Pt C 3)) = -(C.t * gG6 C) := by unf; ring
   rw [e]; have := mul_pos P.ht P.hG6; linarith
 
 /-! ### the eight triangle facets (abstract) -/
 
-theorem nc_A (P : Pos C) {k0 k1 k2 k3 : ℝ} (h0 : 0 < k0) (h1 : 0 < k1) (h2 : 0 < k2) (h3 : 0 < k3)
+private theorem nc_A (P : Pos C) {k0 k1 k2 k3 : ℝ} (h0 : 0 < k0) (h1 : 0 < k1) (h2 : 0 < k2) (h3 : 0 < k3)
     (h : ¬ ∃ w : V3, 0 < (V3.smul k0 (NfA C)).dot w ∧ (V3.smul k1 (NfB C)).dot w < 0 ∧
       (V3.smul k2 (NfC C)).dot w < 0 ∧ (V3.smul k3 (NfF C)).dot w < 0) : 0 ≤ 1 * (C.d+C.e-1) := by
   have hp0' := P.hp0
@@ -723,7 +723,7 @@ theorem nc_A (P : Pos C) {k0 k1 k2 k3 : ℝ} (h0 : 0 < k0) (h1 : 0 < k1) (h2 : 0
       k1 * k2 * k3 * ((1:ℝ) * V3.det (NfB C) (NfC C) (NfF C)) by ring, eD]
     exact mul_neg_of_pos_of_neg (by positivity) hc'
 
-theorem nc_B (P : Pos C) {k0 k1 k2 k3 : ℝ} (h0 : 0 < k0) (h1 : 0 < k1) (h2 : 0 < k2) (h3 : 0 < k3)
+private theorem nc_B (P : Pos C) {k0 k1 k2 k3 : ℝ} (h0 : 0 < k0) (h1 : 0 < k1) (h2 : 0 < k2) (h3 : 0 < k3)
     (h : ¬ ∃ w : V3, 0 < (V3.smul k0 (NfB C)).dot w ∧ (V3.smul k1 (NfA C)).dot w < 0 ∧
       (V3.smul k2 (NfC C)).dot w < 0 ∧ (V3.smul k3 (NfE C)).dot w < 0) : 0 ≤ 1 * (C.a+C.c-1) := by
   have hp0' := P.hp0
@@ -750,7 +750,7 @@ theorem nc_B (P : Pos C) {k0 k1 k2 k3 : ℝ} (h0 : 0 < k0) (h1 : 0 < k1) (h2 : 0
       k1 * k2 * k3 * ((-1:ℝ) * V3.det (NfA C) (NfC C) (NfE C)) by ring, eD]
     exact mul_neg_of_pos_of_neg (by positivity) hc'
 
-theorem nc_F (P : Pos C) {k0 k1 k2 k3 : ℝ} (h0 : 0 < k0) (h1 : 0 < k1) (h2 : 0 < k2) (h3 : 0 < k3)
+private theorem nc_F (P : Pos C) {k0 k1 k2 k3 : ℝ} (h0 : 0 < k0) (h1 : 0 < k1) (h2 : 0 < k2) (h3 : 0 < k3)
     (h : ¬ ∃ w : V3, 0 < (V3.smul k0 (NfF C)).dot w ∧ (V3.smul k1 (NfA C)).dot w < 0 ∧
       (V3.smul k2 (NfH C)).dot w < 0 ∧ (V3.smul k3 (NfG C)).dot w < 0) : 0 ≤ (gF4 C) * (C.r-C.f) := by
   have hp0' := P.hp0
@@ -777,7 +777,7 @@ theorem nc_F (P : Pos C) {k0 k1 k2 k3 : ℝ} (h0 : 0 < k0) (h1 : 0 < k1) (h2 : 0
       k1 * k2 * k3 * ((1:ℝ) * V3.det (NfA C) (NfH C) (NfG C)) by ring, eD]
     exact mul_neg_of_pos_of_neg (by positivity) hc'
 
-theorem nc_E (P : Pos C) {k0 k1 k2 k3 : ℝ} (h0 : 0 < k0) (h1 : 0 < k1) (h2 : 0 < k2) (h3 : 0 < k3)
+private theorem nc_E (P : Pos C) {k0 k1 k2 k3 : ℝ} (h0 : 0 < k0) (h1 : 0 < k1) (h2 : 0 < k2) (h3 : 0 < k3)
     (h : ¬ ∃ w : V3, 0 < (V3.smul k0 (NfE C)).dot w ∧ (V3.smul k1 (NfG C)).dot w < 0 ∧
       (V3.smul k2 (NfI C)).dot w < 0 ∧ (V3.smul k3 (NfB C)).dot w < 0) : 0 ≤ (gG6 C) * (C.q-C.b) := by
   have hp0' := P.hp0
@@ -804,7 +804,7 @@ theorem nc_E (P : Pos C) {k0 k1 k2 k3 : ℝ} (h0 : 0 < k0) (h1 : 0 < k1) (h2 : 0
       k1 * k2 * k3 * ((1:ℝ) * V3.det (NfG C) (NfI C) (NfB C)) by ring, eD]
     exact mul_neg_of_pos_of_neg (by positivity) hc'
 
-theorem nc_C (P : Pos C) {k0 k1 k2 k3 : ℝ} (h0 : 0 < k0) (h1 : 0 < k1) (h2 : 0 < k2) (h3 : 0 < k3)
+private theorem nc_C (P : Pos C) {k0 k1 k2 k3 : ℝ} (h0 : 0 < k0) (h1 : 0 < k1) (h2 : 0 < k2) (h3 : 0 < k3)
     (h : ¬ ∃ w : V3, 0 < (V3.smul k0 (NfC C)).dot w ∧ (V3.smul k1 (NfA C)).dot w < 0 ∧
       (V3.smul k2 (NfD C)).dot w < 0 ∧ (V3.smul k3 (NfB C)).dot w < 0) : 0 ≤ 1 * (C.q+C.r-1) := by
   have hp0' := P.hp0
@@ -831,7 +831,7 @@ theorem nc_C (P : Pos C) {k0 k1 k2 k3 : ℝ} (h0 : 0 < k0) (h1 : 0 < k1) (h2 : 0
       k1 * k2 * k3 * ((-1:ℝ) * V3.det (NfA C) (NfD C) (NfB C)) by ring, eD]
     exact mul_neg_of_pos_of_neg (by positivity) hc'
 
-theorem nc_H (P : Pos C) {k0 k1 k2 k3 : ℝ} (h0 : 0 < k0) (h1 : 0 < k1) (h2 : 0 < k2) (h3 : 0 < k3)
+private theorem nc_H (P : Pos C) {k0 k1 k2 k3 : ℝ} (h0 : 0 < k0) (h1 : 0 < k1) (h2 : 0 < k2) (h3 : 0 < k3)
     (h : ¬ ∃ w : V3, 0 < (V3.smul k0 (NfH C)).dot w ∧ (V3.smul k1 (NfD C)).dot w < 0 ∧
       (V3.smul k2 (NfG C)).dot w < 0 ∧ (V3.smul k3 (NfF C)).dot w < 0) : 0 ≤ (gF4 C) * ((L1 C)-(L2 C)) := by
   have hp0' := P.hp0
@@ -858,7 +858,7 @@ theorem nc_H (P : Pos C) {k0 k1 k2 k3 : ℝ} (h0 : 0 < k0) (h1 : 0 < k1) (h2 : 0
       k1 * k2 * k3 * ((1:ℝ) * V3.det (NfD C) (NfG C) (NfF C)) by ring, eD]
     exact mul_neg_of_pos_of_neg (by positivity) hc'
 
-theorem nc_D (P : Pos C) {k0 k1 k2 k3 : ℝ} (h0 : 0 < k0) (h1 : 0 < k1) (h2 : 0 < k2) (h3 : 0 < k3)
+private theorem nc_D (P : Pos C) {k0 k1 k2 k3 : ℝ} (h0 : 0 < k0) (h1 : 0 < k1) (h2 : 0 < k2) (h3 : 0 < k3)
     (h : ¬ ∃ w : V3, 0 < (V3.smul k0 (NfD C)).dot w ∧ (V3.smul k1 (NfH C)).dot w < 0 ∧
       (V3.smul k2 (NfI C)).dot w < 0 ∧ (V3.smul k3 (NfC C)).dot w < 0) : 0 ≤ 1 * (-(V3.det (NfH C) (NfI C) (NfC C))) := by
   have hp0' := P.hp0
@@ -885,7 +885,7 @@ theorem nc_D (P : Pos C) {k0 k1 k2 k3 : ℝ} (h0 : 0 < k0) (h1 : 0 < k1) (h2 : 0
       k1 * k2 * k3 * ((-1:ℝ) * V3.det (NfH C) (NfI C) (NfC C)) by ring, eD]
     exact mul_neg_of_pos_of_neg (by positivity) hc'
 
-theorem nc_I (P : Pos C) {k0 k1 k2 k3 : ℝ} (h0 : 0 < k0) (h1 : 0 < k1) (h2 : 0 < k2) (h3 : 0 < k3)
+private theorem nc_I (P : Pos C) {k0 k1 k2 k3 : ℝ} (h0 : 0 < k0) (h1 : 0 < k1) (h2 : 0 < k2) (h3 : 0 < k3)
     (h : ¬ ∃ w : V3, 0 < (V3.smul k0 (NfI C)).dot w ∧ (V3.smul k1 (NfG C)).dot w < 0 ∧
       (V3.smul k2 (NfE C)).dot w < 0 ∧ (V3.smul k3 (NfD C)).dot w < 0) : 0 ≤ (gG6 C) * ((L1p C)-(L2p C)) := by
   have hp0' := P.hp0
@@ -931,7 +931,7 @@ structure FrameVals (x : Fin 7 → ℝ³) : Prop where
   o62 : oblX2 x 6 = 0
   o66 : oblX6 x 6 = 1
 
-theorem frameVals_of_fac (F : S0xFac 9 s0x_S24 x) : FrameVals x := by
+private theorem frameVals_of_fac (F : S0xFac 9 s0x_S24 x) : FrameVals x := by
   have hd : det24 x ≠ 0 := (type24OfFac F).det_ne
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · simp only [oblX0]; exact div_self hd
@@ -957,7 +957,7 @@ structure Rel3 (x : Fin 7 → ℝ³) (s t : ℝ) : Prop where
   r1 : oblX2 x 3 = s * oblX2 x 4 + t * oblX2 x 5
   r2 : oblX6 x 3 = s * oblX6 x 4 + t * oblX6 x 5
 
-theorem Pt_eq (hf : FrameVals x) {s t : ℝ} (hr : Rel3 x s t) (v : Fin 7) :
+private theorem Pt_eq (hf : FrameVals x) {s t : ℝ} (hr : Rel3 x s t) (v : Fin 7) :
     Pt (cfgOf x s t) v = ⟨oblX0 x v, oblX2 x v, oblX6 x v⟩ := by
   fin_cases v
   · simp [Pt_0, hf.o00, hf.o02, hf.o06]
@@ -972,7 +972,7 @@ theorem Pt_eq (hf : FrameVals x) {s t : ℝ} (hr : Rel3 x s t) (v : Fin 7) :
 noncomputable def mvec (F : S0xFac 9 s0x_S24 x) (k : Fin 9) : V3 :=
   ⟨F.f k (x 0) - F.f k (x 1), F.f k (x 2) - F.f k (x 1), F.f k (x 6) - F.f k (x 1)⟩
 
-theorem mvec_dot (F : S0xFac 9 s0x_S24 x) (hf : FrameVals x) {s t : ℝ} (hr : Rel3 x s t) (k : Fin 9)
+private theorem mvec_dot (F : S0xFac 9 s0x_S24 x) (hf : FrameVals x) {s t : ℝ} (hr : Rel3 x s t) (k : Fin 9)
     (j i : Fin 7) :
     V3.dot (mvec F k) (V3.sub (Pt (cfgOf x s t) j) (Pt (cfgOf x s t) i)) = F.f k (x j) - F.f k (x i) := by
   rw [Pt_eq hf hr, Pt_eq hf hr]
@@ -981,7 +981,7 @@ theorem mvec_dot (F : S0xFac 9 s0x_S24 x) (hf : FrameVals x) {s t : ℝ} (hr : R
   simp only [mvec, V3.dot, V3.sub]
   linear_combination (-1 : ℝ) * h1 + h2
 
-theorem normal_k (F : S0xFac 9 s0x_S24 x) (hf : FrameVals x) {s t : ℝ} (hr : Rel3 x s t) (σ : ℝ)
+private theorem normal_k (F : S0xFac 9 s0x_S24 x) (hf : FrameVals x) {s t : ℝ} (hr : Rel3 x s t) (σ : ℝ)
     {k : Fin 9} {i j l v : Fin 7} (hi : i ∈ s0x_S24 k) (hj : j ∈ s0x_S24 k) (hl : l ∈ s0x_S24 k)
     (hv : v ∉ s0x_S24 k)
     (hgap : V3.dot (Nf σ i j l (Pt (cfgOf x s t))) (V3.sub (Pt (cfgOf x s t) v) (Pt (cfgOf x s t) i)) < 0) :
@@ -997,7 +997,7 @@ theorem normal_k (F : S0xFac 9 s0x_S24 x) (hf : FrameVals x) {s t : ℝ} (hr : R
     rw [Nf_dot, h0] at hgap
     simp at hgap
 
-theorem normals (F : S0xFac 9 s0x_S24 x) (hf : FrameVals x) {s t : ℝ} (hr : Rel3 x s t)
+private theorem normals (F : S0xFac 9 s0x_S24 x) (hf : FrameVals x) {s t : ℝ} (hr : Rel3 x s t)
     (P : Pos (cfgOf x s t)) :
     (∃ κ, 0 < κ ∧ mvec F 0 = V3.smul κ (NfA (cfgOf x s t))) ∧
     (∃ κ, 0 < κ ∧ mvec F 1 = V3.smul κ (NfB (cfgOf x s t))) ∧
@@ -1027,7 +1027,7 @@ theorem normals (F : S0xFac 9 s0x_S24 x) (hf : FrameVals x) {s t : ℝ} (hr : Re
    normal_k F hf hr (-1) (k := 8) (i := 3) (j := 4) (l := 6) (v := 0) (by decide) (by decide) (by decide)
       (by decide) (gap_I P)⟩
 
-theorem facetCell_of_w (F : S0xFac 9 s0x_S24 x) (k : Fin 9) (w : V3) (hk : 0 < V3.dot (mvec F k) w)
+private theorem facetCell_of_w (F : S0xFac 9 s0x_S24 x) (k : Fin 9) (w : V3) (hk : 0 < V3.dot (mvec F k) w)
     (hn : ∀ s ∈ nb k, V3.dot (mvec F s) w < 0) : FacetCellF F := by
   have key : ∀ j, ⟪F.N j, w.c0 • (x 0 - x 1) + w.c1 • (x 2 - x 1) + w.c2 • (x 6 - x 1)⟫ =
       V3.dot (mvec F j) w := by
@@ -1036,7 +1036,7 @@ theorem facetCell_of_w (F : S0xFac 9 s0x_S24 x) (k : Fin 9) (w : V3) (hk : 0 < V
   exact ⟨k, w.c0 • (x 0 - x 1) + w.c1 • (x 2 - x 1) + w.c2 • (x 6 - x 1), by rw [key]; exact hk,
     fun s hs => by rw [key]; exact hn s hs⟩
 
-theorem no_w (F : S0xFac 9 s0x_S24 x) {k n1 n2 n3 : Fin 9} (hnb : nb k = {n1, n2, n3})
+private theorem no_w (F : S0xFac 9 s0x_S24 x) {k n1 n2 n3 : Fin 9} (hnb : nb k = {n1, n2, n3})
     (h : ¬ FacetCellF F) :
     ¬ ∃ w : V3, 0 < V3.dot (mvec F k) w ∧ V3.dot (mvec F n1) w < 0 ∧ V3.dot (mvec F n2) w < 0 ∧
       V3.dot (mvec F n3) w < 0 := by
@@ -1053,7 +1053,7 @@ def NoCellIneqs (C : Cfg) : Prop :=
   1 ≤ C.d + C.e ∧ 1 ≤ C.a + C.c ∧ 1 ≤ C.q + C.r ∧ C.b ≤ C.q ∧ C.f ≤ C.r ∧ L2 C ≤ L1 C ∧
     L2p C ≤ L1p C ∧ V3.det (NfH C) (NfI C) (NfC C) ≤ 0
 
-theorem noCellIneqs_of_not_facetCell (F : S0xFac 9 s0x_S24 x) (hf : FrameVals x) {s t : ℝ}
+private theorem noCellIneqs_of_not_facetCell (F : S0xFac 9 s0x_S24 x) (hf : FrameVals x) {s t : ℝ}
     (hr : Rel3 x s t) (P : Pos (cfgOf x s t)) (h : ¬ FacetCellF F) :
     NoCellIneqs (cfgOf x s t) := by
   obtain ⟨⟨kA, hkA, mA⟩, ⟨kB, hkB, mB⟩, ⟨kF, hkF, mF⟩, ⟨kG, hkG, mG⟩, ⟨kE, hkE, mE⟩, ⟨kC, hkC, mC⟩,
@@ -1103,7 +1103,7 @@ theorem coords_of_facts {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s
   simp at e0 e1 e2
   exact ⟨by linarith, by linarith, by linarith⟩
 
-theorem pos_of_facts {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) : Pos (cfgY Y s t) := by
+private theorem pos_of_facts {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) : Pos (cfgY Y s t) := by
   have e0 := congrFun H.hx3 0
   have e1 := congrFun H.hx3 1
   have e2 := congrFun H.hx3 2
@@ -1149,7 +1149,7 @@ example : Pos (⟨9/4, 1, 9/4, 7/4, 2, 3/2, 7/4, 3/2⟩ : Cfg) := by
 
 /-! ### Quad facet `G = {0,3,4,5}`: Carbon A277 collapses and `QuadCond` -/
 
-theorem no_w4 (F : S0xFac 9 s0x_S24 x) {k n1 n2 n3 n4 : Fin 9} (hnb : nb k = {n1, n2, n3, n4})
+private theorem no_w4 (F : S0xFac 9 s0x_S24 x) {k n1 n2 n3 n4 : Fin 9} (hnb : nb k = {n1, n2, n3, n4})
     (h : ¬ FacetCellF F) :
     ¬ ∃ w : V3, 0 < V3.dot (mvec F k) w ∧ V3.dot (mvec F n1) w < 0 ∧ V3.dot (mvec F n2) w < 0 ∧
       V3.dot (mvec F n3) w < 0 ∧ V3.dot (mvec F n4) w < 0 := by
@@ -1165,7 +1165,7 @@ theorem no_w4 (F : S0xFac 9 s0x_S24 x) {k n1 n2 n3 n4 : Fin 9} (hnb : nb k = {n1
 def QuadCond (C : Cfg) : Prop :=
   QuadMotzkin (NfG C) (NfE C) (NfI C) (NfH C) (NfF C)
 
-theorem nc_G {kG kE kI kH kF : ℝ}
+private theorem nc_G {kG kE kI kH kF : ℝ}
     (hG : 0 < kG) (hE : 0 < kE) (hI : 0 < kI) (hH : 0 < kH) (hF : 0 < kF)
     (h : ¬ ∃ w : V3, 0 < (V3.smul kG (NfG C)).dot w ∧ (V3.smul kE (NfE C)).dot w < 0 ∧
       (V3.smul kI (NfI C)).dot w < 0 ∧ (V3.smul kH (NfH C)).dot w < 0 ∧

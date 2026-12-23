@@ -48,22 +48,22 @@ def StrictFail {k : ℕ} (z : ZMod k → ℝ) : Prop :=
   ∃ (B : ZMod k) (b c d : ℕ), 0 < b ∧ b < c ∧ c < d ∧ d < k ∧
     z (B + b) < z B ∧ z (B + b) < z (B + c) ∧ z (B + d) < z B ∧ z (B + d) < z (B + c)
 
-theorem not_robUni_of_strictFail {k : ℕ} {z : ZMod k → ℝ} (h : StrictFail z) : ¬ H21.RobUni z := by
+private theorem not_robUni_of_strictFail {k : ℕ} {z : ZMod k → ℝ} (h : StrictFail z) : ¬ H21.RobUni z := by
   obtain ⟨B, b, c, d, hb, hbc, hcd, hdk, h1, h2, h3, h4⟩ := h
   exact fun hr => hr B b c d hb hbc hcd hdk ⟨h1.le, h2.le, h3.le, h4.le⟩
 
-theorem omega_add_smul (u p x z : Fin 3 → ℝ) (ε : ℝ) :
+private theorem omega_add_smul (u p x z : Fin 3 → ℝ) (ε : ℝ) :
     omega (u + ε • p) x z = omega u x z + ε * omega p x z := by
   simpa using omega_comb 1 ε u p x z
 
-theorem omega_rot (u p q r : Fin 3 → ℝ) : omega u (q - p) (r - p) = omega u (r - q) (p - q) := by
+private theorem omega_rot (u p q r : Fin 3 → ℝ) : omega u (q - p) (r - p) = omega u (r - q) (p - q) := by
   simp only [omega, Matrix.det_fin_three]; simp; ring
 
-theorem mem_convSet_of_convAlong {k : ℕ} [NeZero k] (hk : 3 ≤ k) {y : ZMod k → Fin 3 → ℝ}
+private theorem mem_convSet_of_convAlong {k : ℕ} [NeZero k] (hk : 3 ≤ k) {y : ZMod k → Fin 3 → ℝ}
     {u : Fin 3 → ℝ} (h : ConvAlong y u) : u ∈ convSet y := fun i =>
   h i (i + 1) (i + 2) (cycBetween_succ hk i (i + 2) (two_ne hk i).1 (two_ne hk i).2)
 
-theorem weakTurn_of_mem_convSet {k : ℕ} {y : ZMod k → Fin 3 → ℝ} {u : Fin 3 → ℝ}
+private theorem weakTurn_of_mem_convSet {k : ℕ} {y : ZMod k → Fin 3 → ℝ} {u : Fin 3 → ℝ}
     (h : u ∈ convSet y) : WeakTurn y u := fun i => (h i).le
 
 /-! ## Lemma A -/
@@ -106,7 +106,7 @@ theorem convAlong_four (y : ZMod 4 → Fin 3 → ℝ) {c : Fin 3 → ℝ} (hc : 
 /-- **Quartet core.**  Four points `a, b, c, d` in strictly convex position along `w` (all four triangles
 counterclockwise), `η ⬝ᵥ w = 0`, and the weak alternating pattern `b, d ≤ a, c` of the depths `η`: then
 `η = 0`. -/
-theorem quartet_core (a b c d w η : Fin 3 → ℝ)
+private theorem quartet_core (a b c d w η : Fin 3 → ℝ)
     (habc : 0 < omega w (b - a) (c - a)) (hacd : 0 < omega w (c - a) (d - a))
     (habd : 0 < omega w (b - a) (d - a)) (hbcd : 0 < omega w (c - b) (d - b))
     (hηw : η ⬝ᵥ w = 0)
@@ -226,7 +226,7 @@ theorem turnCone_nonneg {k : ℕ} [NeZero k] (hk : 3 ≤ k) (y : ZMod k → Fin 
     refine zero_in p (w + ε • p) hpc (shift w hw ε hε0) hp0 ?_
     rw [hdot, hεp]; linarith
 
-theorem eventually_pos_sub (A B : ℝ) (hA : 0 < A) : ∀ᶠ δ in 𝓝[>] (0 : ℝ), 0 < A - δ * B := by
+private theorem eventually_pos_sub (A B : ℝ) (hA : 0 < A) : ∀ᶠ δ in 𝓝[>] (0 : ℝ), 0 < A - δ * B := by
   have hc : Continuous fun δ : ℝ => A - δ * B := by fun_prop
   have h0 : (0 : ℝ) < (fun δ : ℝ => A - δ * B) 0 := by simpa using hA
   exact nhdsWithin_le_nhds ((hc.tendsto 0).eventually (lt_mem_nhds h0))
@@ -262,7 +262,7 @@ theorem turnCone_pos {k : ℕ} [NeZero k] (hk : 3 ≤ k) (y : ZMod k → Fin 3 �
 
 /-! ## Quadrilaterals: no base view -/
 
-theorem turnCone_pos_four (y : ZMod 4 → Fin 3 → ℝ) {p v w η : Fin 3 → ℝ} (hp : p ∈ convSet y)
+private theorem turnCone_pos_four (y : ZMod 4 → Fin 3 → ℝ) {p v w η : Fin 3 → ℝ} (hp : p ∈ convSet y)
     (hv : WeakTurn y v) (hηv : 0 < η ⬝ᵥ v) (hfail : StrictFail (fun i => η ⬝ᵥ y i))
     (hw : WeakTurn y w) (hw0 : w ≠ 0) : 0 < η ⬝ᵥ w :=
   turnCone_pos (by norm_num) y (convAlong_four y hp) hv hηv hfail hw hw0
@@ -274,7 +274,7 @@ theorem det3_eq_omega (X Y Z : ℝ³) :
   have h := det3_emb 1 (WithLp.ofLp X) (WithLp.ofLp Y) (WithLp.ofLp Z)
   simpa [emb, omega] using h
 
-theorem inner_eq_dot (X Y : ℝ³) : ⟪X, Y⟫ = WithLp.ofLp X ⬝ᵥ WithLp.ofLp Y := by
+private theorem inner_eq_dot (X Y : ℝ³) : ⟪X, Y⟫ = WithLp.ofLp X ⬝ᵥ WithLp.ofLp Y := by
   simp [PiLp.inner_apply, dotProduct, Fin.sum_univ_three, mul_comm]
 
 /-- **Lemma C in `ℝ³`.**  Rim `P`, base view `p` (every cyclically ordered triple counterclockwise), `v` and `w`
@@ -295,20 +295,20 @@ def exY : ZMod 4 → Fin 3 → ℝ := ![![1, 0, 0], ![0, 1, 1], ![-1, 0, 0], ![0
 
 def exZ : Fin 3 → ℝ := ![0, 0, 1]
 
-theorem exY_eval (j : ZMod 4) : exY j = if j = 0 then ![1, 0, 0] else if j = 1 then ![0, 1, 1]
+private theorem exY_eval (j : ZMod 4) : exY j = if j = 0 then ![1, 0, 0] else if j = 1 then ![0, 1, 1]
     else if j = 2 then ![-1, 0, 0] else ![0, -1, 1] := by
   fin_cases j <;> rfl
 
-theorem exY_evalF (j : Fin 4) : exY j = if j = 0 then ![1, 0, 0] else if j = 1 then ![0, 1, 1]
+private theorem exY_evalF (j : Fin 4) : exY j = if j = 0 then ![1, 0, 0] else if j = 1 then ![0, 1, 1]
     else if j = 2 then ![-1, 0, 0] else ![0, -1, 1] := by
   fin_cases j <;> rfl
 
-theorem exZ_mem : exZ ∈ convSet exY := by
+private theorem exZ_mem : exZ ∈ convSet exY := by
   intro i
   fin_cases i <;> simp only [exY_eval] <;>
     simp (config := {decide := true}) [exY_evalF, omega, Matrix.det_fin_three, exZ]
 
-theorem exZ_strictFail : StrictFail (fun i => exZ ⬝ᵥ exY i) := by
+private theorem exZ_strictFail : StrictFail (fun i => exZ ⬝ᵥ exY i) := by
   refine ⟨1, 1, 2, 3, by norm_num, by norm_num, by norm_num, by norm_num, ?_⟩
   simp only [exY_eval]
   simp (config := {decide := true}) [exZ, dotProduct, Fin.sum_univ_three]

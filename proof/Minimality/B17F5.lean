@@ -33,8 +33,8 @@ variable {x : Fin 7 → ℝ³}
 /-- The rim `2-5-3-6`. -/
 def f5Rim : ZMod 4 → Fin 7 := ![2, 5, 3, 6]
 
-theorem f5Rim_inj : Function.Injective f5Rim := by decide
-theorem f5Rim_cyc : S0xCycUD s0x_S24 f5Rim {6, 7} {2, 3, 5, 8} := by decide +kernel
+private theorem f5Rim_inj : Function.Injective f5Rim := by decide
+private theorem f5Rim_cyc : S0xCycUD s0x_S24 f5Rim {6, 7} {2, 3, 5, 8} := by decide +kernel
 
 /-- Facet signs at `F5 = x5 - x0`, `F4 = x4 - x0`, `E = x2 - x0` that follow from membership. -/
 theorem f5_n6 (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 6, x 5 - x 0⟫ := by

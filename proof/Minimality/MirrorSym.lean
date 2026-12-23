@@ -33,10 +33,10 @@ variable {x : Fin 7 → ℝ³}
 
 /-! ### 0. Double mirror -/
 
-theorem comp_pi24_pi24' (x : Fin 7 → ℝ³) : (x ∘ pi24) ∘ pi24 = x := by
+private theorem comp_pi24_pi24' (x : Fin 7 → ℝ³) : (x ∘ pi24) ∘ pi24 = x := by
   funext i; simp [Function.comp_apply]
 
-theorem sym24_sym24_sigma (F : S0xFac 9 s0x_S24 x) :
+private theorem sym24_sym24_sigma (F : S0xFac 9 s0x_S24 x) :
     (⟨(x ∘ pi24) ∘ pi24, sym24 (sym24 F)⟩ : Σ y : Fin 7 → ℝ³, S0xFac 9 s0x_S24 y) = ⟨x, F⟩ := by
   have e : (x ∘ pi24) ∘ pi24 = x := comp_pi24_pi24' x
   have key : ∀ (y : Fin 7 → ℝ³) (hy : y = x) (G : S0xFac 9 s0x_S24 y), G.f = F.f → G.N = F.N →
@@ -63,10 +63,10 @@ theorem c1_mirror (F : S0xFac 9 s0x_S24 x) : c1_025 (x ∘ pi24) = c2_025 x :=
 
 /-! ### 2. `LC126` mirror -/
 
-theorem hs21' (x : Fin 7 → ℝ³) : Gm x 2 1 = Gm x 1 2 := by
+private theorem hs21' (x : Fin 7 → ℝ³) : Gm x 2 1 = Gm x 1 2 := by
   simpa [Gm] using (congr_fun (congr_fun (Minimality.TailK2Close.Gm_symm x) 2) 1).symm
 
-theorem V126_mirror (x : Fin 7 → ℝ³) : V126 (x ∘ pi24) = V126 x := by
+private theorem V126_mirror (x : Fin 7 → ℝ³) : V126 (x ∘ pi24) = V126 x := by
   have h1 : A126 (x ∘ pi24) = B126 x := by
     unfold A126 B126
     rw [show Gm (x ∘ pi24) 2 2 = Gm x 1 1 from rfl, show Gm (x ∘ pi24) 1 2 = Gm x 2 1 from rfl, hs21']

@@ -77,7 +77,7 @@ theorem dict_theta (c : Ctx2b101b x F s t) :
   · simp only [sdOf]; rw [hI2]; field_simp; ring
 
 /-- (7) full: `h σ - m θ <= (u-1) θ` -/
-theorem h7full (c : Ctx2b101b x F s t) :
+private theorem h7full (c : Ctx2b101b x F s t) :
     (sdOf x).h * (1 - (sdOf x).θ) - (sdOf x).m * (sdOf x).θ ≤ ((sdOf x).u - 1) * (sdOf x).θ := by
   have h7 := A114f.h7_114f c
   have a := scA_of_2_101b c
@@ -96,7 +96,7 @@ theorem h7full (c : Ctx2b101b x F s t) :
   nlinarith [mul_nonneg (sub_nonneg.2 b.hu1) (mul_pos hu0 hl0).le, q1, mul_le_mul_of_nonneg_left q1 (sub_nonneg.2 b.hu1)]
 
 /-- `Q >= m u θ` (A114 (6)) -/
-theorem Qmu (c : Ctx2b101b x F s t) : (sdOf x).m * (sdOf x).u * (sdOf x).θ ≤ (sdOf x).Q := by
+private theorem Qmu (c : Ctx2b101b x F s t) : (sdOf x).m * (sdOf x).u * (sdOf x).θ ≤ (sdOf x).Q := by
   have a := scA_of_2_101b c
   obtain ⟨-, -, k3⟩ := sc8q_2_101b c
   have h1 : (sdOf x).θ * ((sdOf x).m * (sdOf x).u) ≤ (sdOf x).θ * ((sdOf x).p * (sdOf x).d0 * ((sdOf x).R0 + (1 - (sdOf x).θ))) :=

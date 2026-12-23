@@ -185,7 +185,7 @@ private lemma cell_rim_dets_const_ray {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SA
       exact hψ_ne t ht hft
     · exact hn
 
-lemma cell_rim_dets_same_two {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0x_S24 x)
+private lemma cell_rim_dets_same_two {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0x_S24 x)
     {c : ZMod 4 → Fin 7} (hc : Function.Injective c) {U Dn : Finset (Fin 9)}
     (hcyc : S0xCycUD T24.SAT.s0x_S24 c U Dn) {u d₁ d₂ : ℝ³}
     (h1 : ∀ᶠ ε in 𝓝[>] (0 : ℝ), CellAt F U Dn (u + ε • d₁))

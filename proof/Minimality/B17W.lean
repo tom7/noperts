@@ -76,7 +76,7 @@ theorem inner_N_V025 (F : S0xFac 9 s0x_S24 x) (t : Fin 9) :
 /-! ## 1. pure algebra -/
 
 /-- `H025 > 0`: `(1+T) n7.W >= (T - w)(m - Q) > 0` (A17 sec. 3), cleared. -/
-theorem H025_alg (A B C p q r w m : ℝ) (hr : 1 < r) (hq : q ≤ 1) (hw : 0 < w)
+private theorem H025_alg (A B C p q r w m : ℝ) (hr : 1 < r) (hq : q ≤ 1) (hw : 0 < w)
     (hwp : w * p = q + r - 1) (hD : 0 < B - w * A) (hrC : r * (C - A) ≤ p * (B - w * A))
     (hwm : 1 < w * m) :
     0 < (m + 1) * B - (w * m - 1) * A - (w + 1) * C := by
@@ -103,7 +103,7 @@ example : 0 < (1 + 1 : ℝ) * 3 - (2 * 1 - 1) * 1 - (2 + 1) * 1 :=
     (by norm_num) (by norm_num) (by norm_num)
 
 /-- `n4.W < 0`: `(1+w) n4.W + (1+l) H = (A+B) K`, `K = -Delta24`. -/
-theorem n4_alg (A B C m w l : ℝ) (hAB : 0 < A + B) (hl : 0 < l) (hw : 0 < w)
+private theorem n4_alg (A B C m w l : ℝ) (hAB : 0 < A + B) (hl : 0 < l) (hw : 0 < w)
     (hH : 0 < -w * (A * m + C) + (B * m - C) + (A + B))
     (hK : 0 ≤ w * l * m - w - l - m - 2) :
     (A * m + C) - l * (B * m - C) + (A + B) < 0 := by
@@ -118,7 +118,7 @@ theorem n4_alg (A B C m w l : ℝ) (hAB : 0 < A + B) (hl : 0 < l) (hw : 0 < w)
   nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ 1 + w) hn]
 
 /-- `w1 > 0`: `(1+w) w1 = (A+B)(wm - 1) + H`. -/
-theorem w1_alg (A B C m w : ℝ) (hAB : 0 < A + B) (hw : 0 < w) (hwm : 1 < w * m)
+private theorem w1_alg (A B C m w : ℝ) (hAB : 0 < A + B) (hw : 0 < w) (hwm : 1 < w * m)
     (hH : 0 < -w * (A * m + C) + (B * m - C) + (A + B)) : 0 < B * m - C := by
   have e : (1 + w) * (B * m - C) =
       (A + B) * (w * m - 1) + (-w * (A * m + C) + (B * m - C) + (A + B)) := by ring
@@ -129,7 +129,7 @@ theorem w1_alg (A B C m w : ℝ) (hAB : 0 < A + B) (hw : 0 < w) (hwm : 1 < w * m
   nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ 1 + w) (neg_nonneg.2 hn)]
 
 /-- the crown bound `r (C - A) <= p D` (A17 (47)), pure algebra. -/
-theorem rC_alg (a b c g k p q r w : ℝ) (hp : 0 < p) (hr : 1 < r) (hq : q ≤ 1) (hw : 0 < w)
+private theorem rC_alg (a b c g k p q r w : ℝ) (hp : 0 < p) (hr : 1 < r) (hq : q ≤ 1) (hw : 0 < w)
     (hwp : w * p = q + r - 1) (hb : b ≤ 0) (hk : k ≤ 0) (hc : 0 < c)
     (hT : 0 ≤ p * (a + w * b) + (q - 1) * (b + w * c) + r * (g + w * k)) :
     r * ((k - g) - (c - b)) ≤ p * (a - b - w * (c - b)) := by
@@ -230,7 +230,7 @@ theorem H025_pos (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hC : CbarIn x) (hr : 1 <
   unfold A025 B025 delta012 at this
   linarith
 
-theorem n4_V025 (F : S0xFac 9 s0x_S24 x) :
+private theorem n4_V025 (F : S0xFac 9 s0x_S24 x) :
     ⟪F.N 4, -V025 x⟫ = Yf x 5 2 * (-F.f 4 (x 1)) *
       ((A025 x * o5_of x + delta012 x) - omega4 x * (B025 x * o5_of x - delta012 x) +
         (A025 x + B025 x)) := by
@@ -258,7 +258,7 @@ theorem n4_W_neg (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) (hH : 0 < H025 x)
   have key := n4_alg (A025 x) (B025 x) (delta012 x) (o5_of x) (omega3 x) (omega4 x) hAB hl hw hH hK
   exact mul_neg_of_pos_of_neg (mul_pos (yf52_pos' F) ha4) key
 
-theorem n1_V025 (F : S0xFac 9 s0x_S24 x) :
+private theorem n1_V025 (F : S0xFac 9 s0x_S24 x) :
     ⟪F.N 1, -V025 x⟫ = Yf x 5 2 * (B025 x * o5_of x - delta012 x) * F.f 1 (x 2) := by
   rw [inner_neg_right, inner_N_V025 F 1, F.zero 1 0 (by decide), F.zero 1 1 (by decide),
     F.zero 1 6 (by decide)]
@@ -275,7 +275,7 @@ theorem n1_W_neg (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) (hH : 0 < H025 x)
   exact mul_neg_of_pos_of_neg (mul_pos (yf52_pos' F) w1) (F.neg 1 2 (by decide))
 
 /-- `z5 - z2` at `E = x2 - x0` in frame form. -/
-theorem dl5 (F : S0xFac 9 s0x_S24 x) :
+private theorem dl5 (F : S0xFac 9 s0x_S24 x) :
     ⟪x 5, x 2 - x 0⟫ - ⟪x 2, x 2 - x 0⟫ =
       A025 x * (Yf x 5 1 - 1) - B025 x * Yf x 5 0 + Yf x 5 2 * delta012 x := by
   obtain ⟨y0, y1, y2⟩ := yf_obl F 5
@@ -299,7 +299,7 @@ theorem dl5 (F : S0xFac 9 s0x_S24 x) :
   simp only [inner_add_left, inner_sub_left, inner_sub_right, real_inner_smul_left, c02, c06, c26]
   ring
 
-theorem n6_V025 (F : S0xFac 9 s0x_S24 x) :
+private theorem n6_V025 (F : S0xFac 9 s0x_S24 x) :
     ⟪F.N 6, -V025 x⟫ =
       (A025 x * (Yf x 5 1 - 1) - B025 x * Yf x 5 0 + Yf x 5 2 * delta012 x) * F.f 6 (x 0) := by
   obtain ⟨y0, y1, y2⟩ := yf_obl F 5
@@ -370,11 +370,11 @@ noncomputable def N17 (x : Fin 7 → ℝ³) : ℝ := (Yf x 4 0 + Yf x 4 1 - 1) /
 /-- `W` normalised to last frame coordinate `1` (A17's `W`). -/
 noncomputable def Wn (x : Fin 7 → ℝ³) : ℝ³ := (Yf x 5 2 * (A025 x + B025 x))⁻¹ • -V025 x
 
-theorem gm10 (x : Fin 7 → ℝ³) : Gm x 1 0 = Gm x 0 1 := by
+private theorem gm10 (x : Fin 7 → ℝ³) : Gm x 1 0 = Gm x 0 1 := by
   simpa [Gm] using (congr_fun (congr_fun (Minimality.TailK2Close.Gm_symm x) 1) 0).symm
-theorem gm20 (x : Fin 7 → ℝ³) : Gm x 2 0 = Gm x 0 2 := by
+private theorem gm20 (x : Fin 7 → ℝ³) : Gm x 2 0 = Gm x 0 2 := by
   simpa [Gm] using (congr_fun (congr_fun (Minimality.TailK2Close.Gm_symm x) 2) 0).symm
-theorem gm21 (x : Fin 7 → ℝ³) : Gm x 2 1 = Gm x 1 2 := by
+private theorem gm21 (x : Fin 7 → ℝ³) : Gm x 2 1 = Gm x 1 2 := by
   simpa [Gm] using (congr_fun (congr_fun (Minimality.TailK2Close.Gm_symm x) 2) 1).symm
 
 theorem inner_e0_V025 (x : Fin 7 → ℝ³) :
@@ -423,7 +423,7 @@ theorem depth_z0 (hk : Yf x 5 2 ≠ 0) (hA : A025 x ≠ 0) (hAB : A025 x + B025 
   field_simp
   ring
 
-theorem depth_z2 (hk : Yf x 5 2 ≠ 0) (hA : A025 x ≠ 0) (hAB : A025 x + B025 x ≠ 0)
+private theorem depth_z2 (hk : Yf x 5 2 ≠ 0) (hA : A025 x ≠ 0) (hAB : A025 x + B025 x ≠ 0)
     (hZ : Gm x 0 0 * Gm x 1 1 - Gm x 0 1 ^ 2 ≠ 0) : ⟪x 2 - x 1, Wn x⟫ = P17 x := by
   have h := depth_z0 hk hA hAB hZ
   have e : ⟪x 2 - x 1, V025 x⟫ = ⟪x 0 - x 1, V025 x⟫ := by
@@ -431,7 +431,7 @@ theorem depth_z2 (hk : Yf x 5 2 ≠ 0) (hA : A025 x ≠ 0) (hAB : A025 x + B025 
   rw [Wn, inner_smul_right, inner_neg_right] at h ⊢
   rw [e]; exact h
 
-theorem depth_z6 (hk : Yf x 5 2 ≠ 0) (hA : A025 x ≠ 0) (hAB : A025 x + B025 x ≠ 0)
+private theorem depth_z6 (hk : Yf x 5 2 ≠ 0) (hA : A025 x ≠ 0) (hAB : A025 x + B025 x ≠ 0)
     (hZ : Gm x 0 0 * Gm x 1 1 - Gm x 0 1 ^ 2 ≠ 0) : ⟪x 6 - x 1, Wn x⟫ = S17 x := by
   obtain ⟨e00, e11, e12⟩ := gm_AB x
   rw [Wn, inner_smul_right, inner_neg_right, inner_e6_V025]
@@ -454,7 +454,7 @@ theorem depth_lin (F : S0xFac 9 s0x_S24 x) (hk : Yf x 5 2 ≠ 0) (hA : A025 x �
     real_inner_smul_left, z0, z2, z6, y0, y1, y2]
   ring
 
-theorem depth_z3 (F : S0xFac 9 s0x_S24 x) (hk : Yf x 5 2 ≠ 0) (hA : A025 x ≠ 0)
+private theorem depth_z3 (F : S0xFac 9 s0x_S24 x) (hk : Yf x 5 2 ≠ 0) (hA : A025 x ≠ 0)
     (hAB : A025 x + B025 x ≠ 0) (hZ : Gm x 0 0 * Gm x 1 1 - Gm x 0 1 ^ 2 ≠ 0) :
     ⟪x 3 - x 0, Wn x⟫ = Yf x 3 2 * (R17 x + (Q17 x - rho17 x) * P17 x) := by
   have hr : Yf x 3 2 ≠ 0 := (yf32_pos' F).ne'
@@ -472,7 +472,7 @@ theorem depth_z4 (F : S0xFac 9 s0x_S24 x) (hk : Yf x 5 2 ≠ 0) (hA : A025 x ≠
   field_simp
   ring
 
-theorem depth_z5 (F : S0xFac 9 s0x_S24 x) (hk : Yf x 5 2 ≠ 0) (hA : A025 x ≠ 0)
+private theorem depth_z5 (F : S0xFac 9 s0x_S24 x) (hk : Yf x 5 2 ≠ 0) (hA : A025 x ≠ 0)
     (hAB : A025 x + B025 x ≠ 0) (hZ : Gm x 0 0 * Gm x 1 1 - Gm x 0 1 ^ 2 ≠ 0) :
     ⟪x 5 - x 0, Wn x⟫ = Yf x 5 2 * (R17 x + (o5_of x - rho17 x) * P17 x) := by
   rw [depth_lin F hk hA hAB hZ 5]

@@ -31,7 +31,7 @@ variable {x : Fin 7 → ℝ³}
 /-! # J0BS3-C: J0b S3 cell, `c1 < 1` and the S3f letters derived. -/
 
 /-- `wB > 0` on S3f (`G > 0`). -/
-theorem jb_wB {g c q s t α β : ℝ} (hg : 0 < g) (hGm : c ^ 2 < g * q) (hs : 1 < s) (ht : 0 < t) (hα : α < 0)
+private theorem jb_wB {g c q s t α β : ℝ} (hg : 0 < g) (hGm : c ^ 2 < g * q) (hs : 1 < s) (ht : 0 < t) (hα : α < 0)
     (hβ : 0 < β) (hG : 0 < (s - 1) * (α * g + β * c) + t * (α * c + β * q)) : 0 < α * c + β * q := by
   by_contra h
   push Not at h
@@ -46,7 +46,7 @@ theorem jb_wB {g c q s t α β : ℝ} (hg : 0 < g) (hGm : c ^ 2 < g * q) (hs : 1
     linarith only [mul_nonneg (neg_nonneg.2 hα.le) hg.le, mul_nonneg hβ.le (neg_nonneg.2 hc), hw4]
   linarith only [mul_pos hq hw4, mul_nonneg hc.le (neg_nonneg.2 h), mul_pos (neg_pos.2 hα) (sub_pos.2 hGm)]
 
-theorem jb_lam {u v α β lam : ℝ} (hS : α + β < 0) (h : lam * (α + β) = 1 - u - v)
+private theorem jb_lam {u v α β lam : ℝ} (hS : α + β < 0) (h : lam * (α + β) = 1 - u - v)
     (hp : (u + v - 1) * (u + v + α + β - 1) ≤ 0) : 0 ≤ lam ∧ lam ≤ 1 := by
   have e1 : u + v - 1 = -(lam * (α + β)) := by linear_combination h
   have e2 : u + v + α + β - 1 = (α + β) * (1 - lam) := by linear_combination h
@@ -57,13 +57,13 @@ theorem jb_lam {u v α β lam : ℝ} (hS : α + β < 0) (h : lam * (α + β) = 1
     linarith only [mul_pos hS2 (neg_pos.2 hc), hp]
   constructor <;> nlinarith only [this]
 
-theorem jb_triv2 (n a : ℝ³) (h : ℝ) : ⟪n, cross a (h • n)⟫ = 0 := by
+private theorem jb_triv2 (n a : ℝ³) (h : ℝ) : ⟪n, cross a (h • n)⟫ = 0 := by
   simp only [PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial, cross,
     PiLp.smul_apply, smul_eq_mul]
   simp
   ring
 
-theorem spa5b_lit {n e4 e5 : ℝ³} {u v h α β : ℝ} :
+private theorem spa5b_lit {n e4 e5 : ℝ³} {u v h α β : ℝ} :
     ⟪n, cross (e5 - e4) ((u • e4 + v • e5 + h • n) - e4)⟫ = -(u + v - 1) * det3 e4 e5 n ∧
     ⟪n, cross (e5 - e4) ((α • e4 + β • e5) + ((u • e4 + v • e5 + h • n) - e4))⟫ =
       -(u + v + α + β - 1) * det3 e4 e5 n := by
@@ -625,7 +625,7 @@ theorem spa5b_cell' {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0bT F s)
   exact spa5b_cell_v hT.1.1 hT.1.2.1 hS3 hS2 hnP hmid (spa5b_hv_of_S4 hS3 hS4) hdec ht h4 h5 hω b1 b4
 
 /-- The J0b residue after the J0 tilt (`ResJ0bU`): adjacent S2 or `LexAny`. -/
-theorem spa5b_resJ0bU {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hU : ResJ0bU F s)
+private theorem spa5b_resJ0bU {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hU : ResJ0bU F s)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t)
     (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (hω : 0 < omega3 x)
     (b1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0)

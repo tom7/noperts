@@ -31,7 +31,7 @@ variable {x : Fin 7 → ℝ³}
 Coordinates: `x3 = (p,q,r)`, `x4 = (a,b,c)`, `x5 = (d,e,f)` in the frame `A, B, C` at `x1`; Gram `diag(g, X, Y)`. -/
 
 /-- `d < 1` from `R.N <= 0`, `RedA` (`e + f >= 1`), `X <= Y`. -/
-theorem d_lt1 {p q r d e f g X Y : ℝ} (hp : 0 < p) (hg : 0 < g) (hX : 0 < X) (hXY : X ≤ Y)
+private theorem d_lt1 {p q r d e f g X Y : ℝ} (hp : 0 < p) (hg : 0 < g) (hX : 0 < X) (hXY : X ≤ Y)
     (hq : q < 1) (he : 0 < e) (heq : e < q) (hr : 1 < r) (hef : 1 ≤ e + f)
     (hRN : p * (d - 1) * g + (q - 1) * e * X + r * f * Y ≤ 0) : d < 1 := by
   by_contra hd; push Not at hd
@@ -50,7 +50,7 @@ theorem d_lt1 {p q r d e f g X Y : ℝ} (hp : 0 < p) (hg : 0 < g) (hX : 0 < X) (
   nlinarith
 
 /-- (17): `r - 1 > 1 - q`. -/
-theorem r17 {p q r d e f m : ℝ} (hp : 0 < p) (hm : 0 < m) (hd : d < 1) (heq : e < q)
+private theorem r17 {p q r d e f m : ℝ} (hp : 0 < p) (hm : 0 < m) (hd : d < 1) (heq : e < q)
     (hq : q < 1) (hef : 1 ≤ e + f) (hmf : f * m = d + e - 1) (hmr : p + q < m * (r - 1)) : 1 - q < r - 1 := by
   by_contra h; push Not at h
   have he1 : e < 1 := by linarith
@@ -61,7 +61,7 @@ theorem r17 {p q r d e f m : ℝ} (hp : 0 < p) (hm : 0 < m) (hd : d < 1) (heq : 
   nlinarith
 
 /-- (18): from the slope `(b - 1) X + l c Y <= 0` and `X <= Y`. -/
-theorem b18 {a b c l X Y : ℝ} (hb : 0 < b) (hc : 0 < c) (hl : 0 < l) (hX : 0 < X) (hXY : X ≤ Y)
+private theorem b18 {a b c l X Y : ℝ} (hb : 0 < b) (hc : 0 < c) (hl : 0 < l) (hX : 0 < X) (hXY : X ≤ Y)
     (hlb : l * b = a + c - 1) (hsl : (b - 1) * X + l * c * Y ≤ 0) :
     b < 1 ∧ c * (a + c - 1) ≤ b * (1 - b) := by
   have hY : 0 < Y := by linarith
@@ -76,7 +76,7 @@ theorem b18 {a b c l X Y : ℝ} (hb : 0 < b) (hc : 0 < c) (hl : 0 < l) (hX : 0 <
   rw [this]; nlinarith
 
 /-- `q > b`. -/
-theorem qb {a b c q r s t e f : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (ht : 0 < t)
+private theorem qb {a b c q r s t e f : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (ht : 0 < t)
     (hqd : q = s * b + t * e) (hrd : r = s * c + t * f) (hec : b * f < e * c)
     (h17 : 1 - q < r - 1) (h18 : c * (a + c - 1) ≤ b * (1 - b)) (hb1 : b < 1) : b < q := by
   by_contra h; push Not at h
@@ -89,7 +89,7 @@ theorem qb {a b c q r s t e f : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (ht 
   nlinarith
 
 /-- (21) in multiplied form: `e a τ > e (1 - a) - b (1 - d)`, with `α = d - p`, `β = q - e`, `γ = r - f`. -/
-theorem tau21 {a b c d e f g X Y s t τ xW α β γ : ℝ} (hs : 0 < s) (ht1 : t < 1) (he : 0 < e) (hd : d < 1)
+private theorem tau21 {a b c d e f g X Y s t τ xW α β γ : ℝ} (hs : 0 < s) (ht1 : t < 1) (he : 0 < e) (hd : d < 1)
     (hg : 0 < g) (hX : 0 < X) (hY : 0 < Y) (hτ : 0 < τ) (hxW : 0 < xW) (hf : 0 < f)
     (hαe : α = s * (1 - a) - (1 - t) * (1 - d)) (hβe : β = s * b - (1 - t) * e)
     (hγe : γ = s * c - (1 - t) * f) (hβ : 0 < β)
@@ -128,7 +128,7 @@ theorem end_Jneg {a b c d e τ xW J : ℝ} (ha : 0 < a) (hb : 0 < b) (hb1 : b < 
   linarith
 
 /-- `2 c d0 <= c - b` from (18). -/
-theorem cd0 {a b c : ℝ} (ha : 0 < a) (hb : 0 < b) (hb1 : b < 1) (hc : 1 < c)
+private theorem cd0 {a b c : ℝ} (ha : 0 < a) (hb : 0 < b) (hb1 : b < 1) (hc : 1 < c)
     (h18 : c * (a + c - 1) ≤ b * (1 - b)) : 2 * c * (c - 1) ≤ c - b := by
   have h1 : c * (c - 1) ≤ b * (1 - b) := by nlinarith
   have hd0 : c - 1 < 1 - b := by nlinarith
@@ -137,7 +137,7 @@ theorem cd0 {a b c : ℝ} (ha : 0 < a) (hb : 0 < b) (hb1 : b < 1) (hc : 1 < c)
   · nlinarith [mul_le_mul_of_nonneg_right h (by linarith : (0:ℝ) ≤ c - 1)]
   · nlinarith [mul_le_mul_of_nonneg_left hd0.le (by linarith : (0:ℝ) ≤ 2 * b - 1), sq_nonneg (b - 1)]
 
-theorem jp_wJ {p q r w i8 J : ℝ} (hp : 0 < p) (hr : 1 < r) (hJ1 : J < 1)
+private theorem jp_wJ {p q r w i8 J : ℝ} (hp : 0 < p) (hr : 1 < r) (hJ1 : J < 1)
     (hwp : w * p = q + r - 1) (h83 : p * i8 + q * J + r = 1) : w * J < -i8 := by
   have e : p * (i8 + w * J) = (1 - r) * (1 - J) := by linear_combination h83 + J * hwp
   have : (1 - r) * (1 - J) < 0 := mul_neg_of_neg_of_pos (by linarith) (by linarith)
@@ -145,7 +145,7 @@ theorem jp_wJ {p q r w i8 J : ℝ} (hp : 0 < p) (hr : 1 < r) (hJ1 : J < 1)
     by_contra h; push Not at h; nlinarith [mul_nonneg hp.le h]
   linarith
 
-theorem jp_Q {a b c w i8 J Q : ℝ} (ha : 0 < a) (hb : 0 < b) (hb1 : b < 1) (hc : 1 < c) (hJ : 0 < J)
+private theorem jp_Q {a b c w i8 J Q : ℝ} (ha : 0 < a) (hb : 0 < b) (hb1 : b < 1) (hc : 1 < c) (hJ : 0 < J)
     (hQ : Q = c - 1 + b * J) (hai : -(a * i8) = Q) (hwJ : w * J < -i8) (h19w : c ≤ w * a)
     (h18 : c * (a + c - 1) ≤ b * (1 - b)) : 2 * Q < 1 := by
   have hJc : (c - b) * J < c - 1 := by
@@ -159,7 +159,7 @@ theorem jp_Q {a b c w i8 J Q : ℝ} (ha : 0 < a) (hb : 0 < b) (hb1 : b < 1) (hc 
     rw [hQ]; nlinarith [mul_lt_mul_of_pos_left hJc hb]
   nlinarith
 
-theorem jp_theta {p q r a c d f g Y w m J Q : ℝ}
+private theorem jp_theta {p q r a c d f g Y w m J Q : ℝ}
     (hp : 0 < p) (hq : 0 < q) (ha : 0 < a) (hc : 1 < c) (hf : 0 < f)
     (hg : 0 < g) (hw : 0 < w) (hr : 1 < r) (hQ0 : 0 < Q) (hJ : 0 < J)
     (hwp : w * p = q + r - 1) (hmr : p + q < m * (r - 1))
@@ -304,7 +304,7 @@ noncomputable def Zmh (x : Fin 7 → ℝ³) (α β : ℝ) : ℝ³ := α • (x 4
 /-- `Z(y) = H + y T` -/
 noncomputable def Zl (x : Fin 7 → ℝ³) (y : ℝ) : ℝ³ := (x 6 - x 0) + y • TvD x
 
-theorem posComb2 {α β u v : ℝ} (hα : 0 ≤ α) (hβ : 0 ≤ β) (hαβ : 0 < α + β) (hu : 0 < u) (hv : 0 < v) :
+private theorem posComb2 {α β u v : ℝ} (hα : 0 ≤ α) (hβ : 0 ≤ β) (hαβ : 0 < α + β) (hu : 0 < u) (hv : 0 < v) :
     0 < α * u + β * v := by
   rcases hα.lt_or_eq with h | h
   · have := mul_pos h hu; have := mul_nonneg hβ hv.le; linarith
@@ -312,12 +312,12 @@ theorem posComb2 {α β u v : ℝ} (hα : 0 ≤ α) (hβ : 0 ≤ β) (hαβ : 0 
     have : 0 < β := by linarith
     have := mul_pos this hv; linarith
 
-theorem cvTvD : TvD x = capView x 0 1 (omega4 x) := by unfold TvD capView; module
+private theorem cvTvD : TvD x = capView x 0 1 (omega4 x) := by unfold TvD capView; module
 theorem cvZl (y : ℝ) : Zl x y = capView x (-1) y (1 + omega4 x * y) := by unfold Zl TvD capView; module
-theorem cvd1 : x 1 - x 0 = capView x (-1) 0 0 := by unfold capView; module
+private theorem cvd1 : x 1 - x 0 = capView x (-1) 0 0 := by unfold capView; module
 theorem cv62 : x 6 - x 2 = capView x 0 (-1) 1 := by unfold capView; module
 
-theorem ipd (hi : gI x = 0) (hj : gJ x = 0) (hk : gK x = 0) (a0 a1 a2 b0 b1 b2 : ℝ) :
+private theorem ipd (hi : gI x = 0) (hj : gJ x = 0) (hk : gK x = 0) (a0 a1 a2 b0 b1 b2 : ℝ) :
     ⟪capView x a0 a1 a2, capView x b0 b1 b2⟫ = a0 * b0 * gG x + a1 * b1 * gX x + a2 * b2 * gY x := by
   rw [A49s1.gram_cv]; unfold A49s1.Gq; rw [hi, hj, hk]; ring
 
@@ -325,17 +325,17 @@ section geo
 variable (F : S0xFac 9 s0x_S24 x)
 include F
 
-theorem nZmh (t : Fin 9) (α β : ℝ) :
+private theorem nZmh (t : Fin 9) (α β : ℝ) :
     ⟪F.N t, Zmh x α β⟫ = α * (F.f t (x 4) - F.f t (x 0)) + β * (F.f t (x 6) - F.f t (x 0)) := by
   simp only [Zmh, inner_add_right, real_inner_smul_right, A50.nvv' F]
-theorem nTv (t : Fin 9) :
+private theorem nTv (t : Fin 9) :
     ⟪F.N t, TvD x⟫ = (F.f t (x 2) - F.f t (x 1)) + omega4 x * (F.f t (x 6) - F.f t (x 1)) := by
   simp only [TvD, inner_add_right, real_inner_smul_right, A50.nvv' F]
-theorem nZl (t : Fin 9) (y : ℝ) :
+private theorem nZl (t : Fin 9) (y : ℝ) :
     ⟪F.N t, Zl x y⟫ = (F.f t (x 6) - F.f t (x 0)) +
       y * ((F.f t (x 2) - F.f t (x 1)) + omega4 x * (F.f t (x 6) - F.f t (x 1))) := by
   rw [Zl, inner_add_right, real_inner_smul_right, nTv F, A50.nvv' F]
-theorem ncv (t : Fin 9) (w0 w1 w2 : ℝ) :
+private theorem ncv (t : Fin 9) (w0 w1 w2 : ℝ) :
     ⟪F.N t, capView x w0 w1 w2⟫ = w0 * (F.f t (x 0) - F.f t (x 1)) + w1 * (F.f t (x 2) - F.f t (x 1)) +
       w2 * (F.f t (x 6) - F.f t (x 1)) := by
   simp only [capView, inner_add_right, real_inner_smul_right, A50.nvv' F]
@@ -343,13 +343,13 @@ theorem ncv (t : Fin 9) (w0 w1 w2 : ℝ) :
 theorem cvZmh (α β : ℝ) :
     Zmh x α β = capView x (α * (Yf x 4 0 - 1) - β) (α * Yf x 4 1) (α * Yf x 4 2 + β) := by
   rw [Zmh, A49s1.vM F]; unfold capView; module
-theorem cv46 : x 6 - x 4 = capView x (-Yf x 4 0) (-Yf x 4 1) (1 - Yf x 4 2) := by
+private theorem cv46 : x 6 - x 4 = capView x (-Yf x 4 0) (-Yf x 4 1) (1 - Yf x 4 2) := by
   rw [show x 6 - x 4 = (x 6 - x 1) - (x 4 - x 1) by abel, hxY F 4]; unfold capView; module
 theorem cv42 : x 4 - x 2 = capView x (Yf x 4 0) (Yf x 4 1 - 1) (Yf x 4 2) := by
   rw [show x 4 - x 2 = (x 4 - x 1) - (x 2 - x 1) by abel, hxY F 4]; unfold capView; module
 
 omit F in
-theorem hgtc (e0 e1 e2 w0 w1 w2 : ℝ) :
+private theorem hgtc (e0 e1 e2 w0 w1 w2 : ℝ) :
     Minimality.det3 (capView x e0 e1 e2) (x 1 - x 6) (capView x w0 w1 w2) =
       (e0 * w1 - e1 * w0) * Minimality.det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) :=
   A50.hgt e0 e1 e2 w0 w1 w2
@@ -512,10 +512,10 @@ end geo
 /-! ## the rim `0 1 2 3 4` (pattern `1, 4, 5, 7, 8` up) -/
 
 def r01234 : ZMod 5 → Fin 7 := ![0, 1, 2, 3, 4]
-theorem r01234_inj : Function.Injective r01234 := by decide
-theorem r01234_cyc : S0xCycUD s0x_S24 r01234 {1, 4, 5, 7, 8} {0, 2, 3, 6} := by decide +kernel
+private theorem r01234_inj : Function.Injective r01234 := by decide
+private theorem r01234_cyc : S0xCycUD s0x_S24 r01234 {1, 4, 5, 7, 8} {0, 2, 3, 6} := by decide +kernel
 
-theorem cl01234 (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
+private theorem cl01234 (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
     (f1 : FU F b d e 1) (f4 : FU F b d e 4) (f5 : FU F b d e 5) (f7 : FU F b d e 7) (f8 : FU F b d e 8)
     (g0 : FD F b d e 0) (g2 : FD F b d e 2) (g3 : FD F b d e 3) (g6 : FD F b d e 6)
     (l04 : LL x b d e 0 4) (l43 : LL x b d e 4 3) (l32 : LL x b d e 3 2) (l21 : LL x b d e 2 1) :

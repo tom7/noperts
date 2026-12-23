@@ -21,12 +21,12 @@ namespace Minimality.T24.K0fc
 
 attribute [local simp] k0fc_z4m k0fc_z5m k0fc_z4a k0fc_z4b k0fc_z4c k0fc_z4d k0fc_z4e k0fc_z4f k0fc_z4g k0fc_z4h
 
-theorem k0r4l_detU_coord (e0 e3 e6 : ℝ³) (m A1 B1 C1 A2 B2 C2 : ℝ) :
+private theorem k0r4l_detU_coord (e0 e3 e6 : ℝ³) (m A1 B1 C1 A2 B2 C2 : ℝ) :
     det3 (A1 • e0 + B1 • e3 + C1 • e6) (A2 • e0 + B2 • e3 + C2 • e6) (e6 + m • e0) =
       det3 e0 e3 e6 * ((A1 * B2 - B1 * A2) + m * (B1 * C2 - B2 * C1)) := by
   simp only [det3_expand, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]; ring
 
-theorem k0r4l_tri_det {x : Fin 7 → ℝ³} (cA cB cC : Fin 7 → ℝ)
+private theorem k0r4l_tri_det {x : Fin 7 → ℝ³} (cA cB cC : Fin 7 → ℝ)
     (hv : ∀ i, x i - x 4 = cA i • (x 0 - x 4) + cB i • (x 3 - x 4) + cC i • (x 6 - x 4))
     (m : ℝ) (p q s : Fin 7) :
     det3 (x q - x p) (x s - x p) ((x 6 - x 4) + m • (x 0 - x 4)) =
@@ -40,7 +40,7 @@ theorem k0r4l_tri_det {x : Fin 7 → ℝ³} (cA cB cC : Fin 7 → ℝ)
     module
   rw [key q p, key s p, k0r4l_detU_coord]
 
-theorem k0r4l_tri_pos {x : Fin 7 → ℝ³} (cA cB cC : Fin 7 → ℝ)
+private theorem k0r4l_tri_pos {x : Fin 7 → ℝ³} (cA cB cC : Fin 7 → ℝ)
     (hv : ∀ i, x i - x 4 = cA i • (x 0 - x 4) + cB i • (x 3 - x 4) + cC i • (x 6 - x 4))
     (hD : det3 (x 0 - x 4) (x 3 - x 4) (x 6 - x 4) ≠ 0) (m : ℝ) (p q s : Fin 7)
     (h : 0 < ((cA q - cA p) * (cB s - cB p) - (cB q - cB p) * (cA s - cA p)) +
@@ -53,7 +53,7 @@ theorem k0r4l_tri_pos {x : Fin 7 → ℝ³} (cA cB cC : Fin 7 → ℝ)
   have := mul_pos hD2 h
   linarith
 
-theorem k0r4l_depth {x : Fin 7 → ℝ³} (cA cB cC : Fin 7 → ℝ)
+private theorem k0r4l_depth {x : Fin 7 → ℝ³} (cA cB cC : Fin 7 → ℝ)
     (hv : ∀ i, x i - x 4 = cA i • (x 0 - x 4) + cB i • (x 3 - x 4) + cC i • (x 6 - x 4))
     (h3 : K0Orth3 x) (m : ℝ) (q : Fin 7) :
     ⟪x q, (x 6 - x 4) + m • (x 0 - x 4)⟫ =
@@ -71,7 +71,7 @@ theorem k0r4l_depth {x : Fin 7 → ℝ³} (cA cB cC : Fin 7 → ℝ)
     h36, h30, h60]
   ring
 
-theorem k0r4l_hoff (N e0 e3 e6 : ℝ³) (h03 : ⟪e0, e3⟫ = 0) (h06 : ⟪e0, e6⟫ = 0) (h36 : ⟪e3, e6⟫ = 0)
+private theorem k0r4l_hoff (N e0 e3 e6 : ℝ³) (h03 : ⟪e0, e3⟫ = 0) (h06 : ⟪e0, e6⟫ = 0) (h36 : ⟪e3, e6⟫ = 0)
     (hN0 : ⟪N, e0⟫ = 0) (hN6 : ⟪N, e6⟫ = 0) (hN3 : ⟪N, e3⟫ ≠ 0)
     (hα : ⟪e0, e0⟫ ≠ 0) (hγ : ⟪e6, e6⟫ ≠ 0) :
     ⟪N, cross (e0 - e6) (e3 - e6)⟫ ≠ 0 := by
@@ -91,7 +91,7 @@ theorem k0r4l_hoff (N e0 e3 e6 : ℝ³) (h03 : ⟪e0, e3⟫ = 0) (h06 : ⟪e0, e
 
 def k0r4l_rim : ZMod 4 → Fin 7 := ![0, 5, 3, 6]
 
-theorem k0r4l_su4 (z0 z1 z2 z3 : ℝ) (h21 : z2 < z1) (h23 : z2 < z3) (h01 : z0 ≠ z1)
+private theorem k0r4l_su4 (z0 z1 z2 z3 : ℝ) (h21 : z2 < z1) (h23 : z2 < z3) (h01 : z0 ≠ z1)
     (h03 : z0 ≠ z3) (hU : z0 < z3 → z1 < z0) : StrictUnimodal (k0fc_v4 z0 z1 z2 z3) := by
   refine ⟨?_, ?_⟩
   · intro i; rcases k0fc_zcases4 i with rfl | rfl | rfl | rfl
@@ -110,10 +110,10 @@ theorem k0r4l_su4 (z0 z1 z2 z3 : ℝ) (h21 : z2 < z1) (h23 : z2 < z3) (h01 : z0 
       · refine ⟨0, ?_⟩
         ext i; rcases k0fc_zcases4 i with rfl | rfl | rfl | rfl <;> simp (config := {decide := true}) <;> first | (constructor <;> linarith) | (intros; linarith)
 
-theorem k0r4l_cases4 : ∀ q' : Fin 7, q' ∈ s0x_S24 4 → (∀ j, q' ≠ k0r4l_rim j) → q' = 4 := by
+private theorem k0r4l_cases4 : ∀ q' : Fin 7, q' ∈ s0x_S24 4 → (∀ j, q' ≠ k0r4l_rim j) → q' = 4 := by
   decide
 
-theorem k0r4l_cases : ∀ q' : Fin 7, q' ∉ s0x_S24 4 → (∀ j, q' ≠ k0r4l_rim j) → q' = 1 ∨ q' = 2 := by
+private theorem k0r4l_cases : ∀ q' : Fin 7, q' ∉ s0x_S24 4 → (∀ j, q' ≠ k0r4l_rim j) → q' = 1 ∨ q' = 2 := by
   decide
 
 set_option maxHeartbeats 1000000 in

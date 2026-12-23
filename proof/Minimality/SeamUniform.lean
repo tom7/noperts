@@ -124,7 +124,7 @@ theorem shape32d : InstShape I32d 2 {0, 5} {4, 6} := by
     interval_cases s <;> first | omega | decide
 
 /-- ParPair literals for `I32c` (edge `x6 - x4`, corner `x2`). -/
-theorem pp32c {x : Fin 7 → ℝ³}
+private theorem pp32c {x : Fin 7 → ℝ³}
     (g0 : 0 < det3 (x 6 - x 4) (x 2 - x 4) (x 2 - x 3))
     (g1 : det3 (x 6 - x 4) (x 0 - x 2) (x 2 - x 3) < 0)
     (g2 : det3 (x 6 - x 4) (x 5 - x 2) (x 2 - x 3) < 0) :
@@ -147,7 +147,7 @@ theorem pp32c {x : Fin 7 → ℝ³}
     exact mul_neg_of_neg_of_pos g2 g0
 
 /-- ParPair literals for `I32d` (edge `x4 - x0`, corner `x2`). -/
-theorem pp32d {x : Fin 7 → ℝ³}
+private theorem pp32d {x : Fin 7 → ℝ³}
     (g0 : 0 < det3 (x 4 - x 0) (x 2 - x 0) (x 2 - x 3))
     (g1 : det3 (x 4 - x 0) (x 6 - x 2) (x 2 - x 3) < 0)
     (g2 : det3 (x 4 - x 0) (x 5 - x 2) (x 2 - x 3) < 0) :
@@ -174,42 +174,42 @@ theorem pp32d {x : Fin 7 → ℝ³}
 section lits
 variable {x : Fin 7 → ℝ³} {B A s t : ℝ}
 
-theorem lit_g0c (C : Coord x B A s t) (hA1 : A < 1) (ht1 : 1 < t) (hD : 0 < Dv x) :
+private theorem lit_g0c (C : Coord x B A s t) (hA1 : A < 1) (ht1 : 1 < t) (hD : 0 < Dv x) :
     0 < det3 (x 6 - x 4) (x 2 - x 4) (x 2 - x 3) := by
   have e : det3 (x 6 - x 4) (x 2 - x 4) (x 2 - x 3) = Dv x * ((1 - A) * t) := by
     rw [det_vb C 6 4 2 4 2 3 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)]
     congr 1; simp [cfx]; ring
   rw [e]; exact mul_pos hD (mul_pos (sub_pos.2 hA1) (by linarith))
 
-theorem lit_g1c (C : Coord x B A s t) (hA1 : A < 1) (ht1 : 1 < t) (hD : 0 < Dv x) :
+private theorem lit_g1c (C : Coord x B A s t) (hA1 : A < 1) (ht1 : 1 < t) (hD : 0 < Dv x) :
     det3 (x 6 - x 4) (x 0 - x 2) (x 2 - x 3) < 0 := by
   have e : det3 (x 6 - x 4) (x 0 - x 2) (x 2 - x 3) = -(Dv x * ((1 - A) * t)) := by
     rw [det_vb C 6 4 0 2 2 3 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)]
     simp [cfx]; ring
   rw [e]; exact neg_neg_of_pos (mul_pos hD (mul_pos (sub_pos.2 hA1) (by linarith)))
 
-theorem lit_g2c (C : Coord x B A s t) (hA1 : A < 1) (ht1 : 1 < t) (hD : 0 < Dv x) :
+private theorem lit_g2c (C : Coord x B A s t) (hA1 : A < 1) (ht1 : 1 < t) (hD : 0 < Dv x) :
     det3 (x 6 - x 4) (x 5 - x 2) (x 2 - x 3) < 0 := by
   have e : det3 (x 6 - x 4) (x 5 - x 2) (x 2 - x 3) = -(Dv x * ((1 - A) * (t - 1))) := by
     rw [det_vb C 6 4 5 2 2 3 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)]
     simp [cfx]; ring_nf; simp
   rw [e]; exact neg_neg_of_pos (mul_pos hD (mul_pos (sub_pos.2 hA1) (by linarith)))
 
-theorem lit_g0d (C : Coord x B A s t) (hA0 : 0 < A) (ht1 : 1 < t) (hD : 0 < Dv x) :
+private theorem lit_g0d (C : Coord x B A s t) (hA0 : 0 < A) (ht1 : 1 < t) (hD : 0 < Dv x) :
     0 < det3 (x 4 - x 0) (x 2 - x 0) (x 2 - x 3) := by
   have e : det3 (x 4 - x 0) (x 2 - x 0) (x 2 - x 3) = Dv x * (A * t) := by
     rw [det_vb C 4 0 2 0 2 3 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)]
     congr 1; simp [cfx]
   rw [e]; exact mul_pos hD (mul_pos hA0 (by linarith))
 
-theorem lit_g1d (C : Coord x B A s t) (hA0 : 0 < A) (ht1 : 1 < t) (hD : 0 < Dv x) :
+private theorem lit_g1d (C : Coord x B A s t) (hA0 : 0 < A) (ht1 : 1 < t) (hD : 0 < Dv x) :
     det3 (x 4 - x 0) (x 6 - x 2) (x 2 - x 3) < 0 := by
   have e : det3 (x 4 - x 0) (x 6 - x 2) (x 2 - x 3) = -(Dv x * (A * t)) := by
     rw [det_vb C 4 0 6 2 2 3 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)]
     simp [cfx]
   rw [e]; exact neg_neg_of_pos (mul_pos hD (mul_pos hA0 (by linarith)))
 
-theorem lit_g2d (C : Coord x B A s t) (hA0 : 0 < A) (ht1 : 1 < t) (hD : 0 < Dv x) :
+private theorem lit_g2d (C : Coord x B A s t) (hA0 : 0 < A) (ht1 : 1 < t) (hD : 0 < Dv x) :
     det3 (x 4 - x 0) (x 5 - x 2) (x 2 - x 3) < 0 := by
   have e : det3 (x 4 - x 0) (x 5 - x 2) (x 2 - x 3) = -(Dv x * (A * (t - 1))) := by
     rw [det_vb C 4 0 5 2 2 3 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)]
@@ -253,7 +253,7 @@ theorem cover32_two {m : ℕ} {S : Fin m → Finset (Fin 7)} {x : Fin 7 → ℝ�
 /-! ### (6) The closer, frame form -/
 
 /-- **Uniform view-32 closer on the seam**: three instances, no `f62`, no `K1`, no `hQ`. -/
-theorem isRupert_seam32_two {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem isRupert_seam32_two {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hs : 0 < s) (ht1 : 1 < t) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hg : gdet x = 0) (hD : 0 < Delta x)
     (h60 : ⟪x 6, x 3 - x 2⟫ < ⟪x 0, x 3 - x 2⟫)
@@ -331,7 +331,7 @@ theorem isRupert_seam32_two {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t 
 /-! ### (7) x-level, both orientations -/
 
 /-- Positive orientation. -/
-theorem isRupert_seam_uniform_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem isRupert_seam_uniform_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hs : 0 < s) (ht1 : 1 < t) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hg : gdet x = 0) (hD : 0 < Delta x)
     (h5 : ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫)
@@ -340,7 +340,7 @@ theorem isRupert_seam_uniform_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   isRupert_seam32_two F hs ht1 hx3 hg hD h60 h5
 
 /-- Negative orientation, by `x ↦ -x`. -/
-theorem isRupert_seam_uniform_neg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem isRupert_seam_uniform_neg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hs : 0 < s) (ht1 : 1 < t) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hg : gdet x = 0) (hD : Delta x < 0)
     (h5 : ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫)

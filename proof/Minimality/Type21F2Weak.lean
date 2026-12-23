@@ -48,7 +48,7 @@ noncomputable def view21 (x : Fin 7 → ℝ³) : (Fin 7 × Fin 7) ⊕ Fin 8 → 
   | .inl ij => x ij.2 - x ij.1
   | .inr t => vtxView21 x t
 
-theorem view21_eq_namedView : view21 = namedView vtx21 := by
+private theorem view21_eq_namedView : view21 = namedView vtx21 := by
   funext x v; rcases v with _ | _ <;> rfl
 
 theorem tendsto_view21 {ι : Type*} {l : Filter ι} {K : ι → Fin 7 → ℝ³} {x : Fin 7 → ℝ³}
@@ -78,7 +78,7 @@ theorem planeLine_eq_cross (p₀ p₁ p₂ q₀ q₁ q₂ : ℝ³) :
 /-! ### Step 1: parallelism of the F2 views with the named vertex views -/
 
 /-- A vector in two planes whose normals have nonzero cross product is a multiple of that cross product. -/
-theorem eq_smul_cross_cross {A B C D u : ℝ³} (h1 : det3 A B u = 0) (h2 : det3 C D u = 0)
+private theorem eq_smul_cross_cross {A B C D u : ℝ³} (h1 : det3 A B u = 0) (h2 : det3 C D u = 0)
     (hw : cross (cross A B) (cross C D) ≠ 0) :
     ∃ lam : ℝ, u = lam • cross (cross A B) (cross C D) := by
   refine ⟨_, eq_smul_of_cross_eq_zero hw ?_⟩
@@ -87,25 +87,25 @@ theorem eq_smul_cross_cross {A B C D u : ℝ³} (h1 : det3 A B u = 0) (h2 : det3
   have e2 : ⟪cross C D, u⟫ = 0 := h2
   rw [e1, e2, zero_smul, zero_smul, sub_zero]
 
-theorem view21_one_eq_cross (y : Fin 7 → ℝ³) : view21 y (.inr 1) =
+private theorem view21_one_eq_cross (y : Fin 7 → ℝ³) : view21 y (.inr 1) =
     cross (cross (y 0 - y 4) (y 1 - y 4)) (cross (y 3 - y 4) (y 6 - y 4)) := by
   show planeLine _ _ _ _ _ _ = _
   rw [planeLine_eq_cross]; rfl
 
-theorem view21_four_eq_cross (y : Fin 7 → ℝ³) : view21 y (.inr 4) =
+private theorem view21_four_eq_cross (y : Fin 7 → ℝ³) : view21 y (.inr 4) =
     cross (cross (y 0 - y 4) (y 6 - y 4)) (cross (y 3 - y 4) (y 1 - y 4)) := by
   show planeLine _ _ _ _ _ _ = _
   rw [planeLine_eq_cross]; rfl
 
 /-- `axisView = lam * vtxView21 y 1` (nonzero `lam`), given the plane memberships and `vtxView21 ≠ 0`. -/
-theorem eq_smul_view21_one {y : Fin 7 → ℝ³} {u : ℝ³} (hu : u ≠ 0)
+private theorem eq_smul_view21_one {y : Fin 7 → ℝ³} {u : ℝ³} (hu : u ≠ 0)
     (h1 : det3 (y 0 - y 4) (y 1 - y 4) u = 0) (h2 : det3 (y 3 - y 4) (y 6 - y 4) u = 0)
     (hw : view21 y (.inr 1) ≠ 0) : ∃ lam : ℝ, lam ≠ 0 ∧ u = lam • view21 y (.inr 1) := by
   rw [view21_one_eq_cross] at hw ⊢
   obtain ⟨lam, h⟩ := eq_smul_cross_cross h1 h2 hw
   exact ⟨lam, fun e => hu (by rw [h, e, zero_smul]), h⟩
 
-theorem eq_smul_view21_four {y : Fin 7 → ℝ³} {u : ℝ³} (hu : u ≠ 0)
+private theorem eq_smul_view21_four {y : Fin 7 → ℝ³} {u : ℝ³} (hu : u ≠ 0)
     (h1 : det3 (y 0 - y 4) (y 6 - y 4) u = 0) (h2 : det3 (y 3 - y 4) (y 1 - y 4) u = 0)
     (hw : view21 y (.inr 4) ≠ 0) : ∃ lam : ℝ, lam ≠ 0 ∧ u = lam • view21 y (.inr 4) := by
   rw [view21_four_eq_cross] at hw ⊢
@@ -114,7 +114,7 @@ theorem eq_smul_view21_four {y : Fin 7 → ℝ³} {u : ℝ³} (hu : u ≠ 0)
 
 /-! ### Step 2: the weak/weak F2 certificate -/
 
-theorem image_eq_insert_21 (y : Fin 7 → ℝ³) {a a' b b' c c' d : ℝ³} (ha : y 0 = a) (ha' : y 3 = a')
+private theorem image_eq_insert_21 (y : Fin 7 → ℝ³) {a a' b b' c c' d : ℝ³} (ha : y 0 = a) (ha' : y 3 = a')
     (hb : y 4 = b) (hb' : y 5 = b') (hc : y 1 = c) (hc' : y 6 = c') (hd : y 2 = d) :
     (insert d ({a, a', b, b', c, c'} : Finset ℝ³)) = Finset.univ.image y := by
   ext x
@@ -125,7 +125,7 @@ theorem image_eq_insert_21 (y : Fin 7 → ℝ³) {a a' b b' c c' d : ℝ³} (ha 
   · rintro ⟨i, rfl⟩
     fin_cases i <;> simp [ha, ha', hb, hb', hc, hc', hd]
 
-theorem f2Group_lab_inj : ∀ a, ∀ T ∈ (f2Group a).tests, Function.Injective T.lab :=
+private theorem f2Group_lab_inj : ∀ a, ∀ T ∈ (f2Group a).tests, Function.Injective T.lab :=
   pairGroup_lab_inj _ _ (by decide) (by decide)
 
 variable {L : ℝ³ → Prop}
@@ -273,7 +273,7 @@ def F2TieW (K : Finset ℝ³) (a a' b b' c c' d u v : ℝ³) : Prop :=
     det3 (a' - b) (b' - b) (a - a') ≠ 0 ∧ IndepF K u v ∧
     Function.Injective ![a, c, d, a', b, b', c']
 
-theorem cross_cross_ne_zero {f : ℝ³ → ℝ} {N P A C A' C' : ℝ³}
+private theorem cross_cross_ne_zero {f : ℝ³ → ℝ} {N P A C A' C' : ℝ³}
     (hf : ∀ y z, f y - f z = ⟪N, y - z⟫) (fP : f P = 0) (fA : f A = 0) (fC : f C = 0)
     (fA' : f A' < 0) (n1 : cross (A - P) (C - P) ≠ 0) (n2 : cross (A' - P) (C' - P) ≠ 0) :
     cross (cross (A - P) (C - P)) (cross (A' - P) (C' - P)) ≠ 0 := by

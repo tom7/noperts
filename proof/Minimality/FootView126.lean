@@ -120,7 +120,7 @@ theorem h126_eq {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   field_simp [hM, hM']
   ring
 
-theorem h126_260 {x : Fin 7 → ℝ³} (_F : S0xFac 9 s0x_S24 x) (hM : M00_126 x ≠ 0) :
+private theorem h126_260 {x : Fin 7 → ℝ³} (_F : S0xFac 9 s0x_S24 x) (hM : M00_126 x ≠ 0) :
     h126 x 2 = 1 ∧ h126 x 6 = 1 ∧ h126 x 0 = -mu126 x := by
   have h2 : h126 x 2 = 1 := by
     rw [h126, V126, inner_add_right, real_inner_smul_right, real_inner_smul_right]
@@ -457,7 +457,7 @@ private theorem inner_m126_eq_iff {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
 
 /-- Generic `LCRows F 5 2 6 1` (`LCTriAny F`) closer from any `S0xCycUD` rim (`k ≥ 3`)
 with `c 0 = 2`, `c 1 = 6`, `∀ i, c i ≠ 1`, and `IsCyclicUnimodal (skipAt ... 0)`. -/
-theorem lcTriAny_of_v126_cyc {N : ℕ} (hN : 2 ≤ N) [NeZero N]
+private theorem lcTriAny_of_v126_cyc {N : ℕ} (hN : 2 ≤ N) [NeZero N]
     {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hM : 0 < M00_126 x)
     {c : ZMod (N + 1) → Fin 7} (hc : Function.Injective c)
     {U Dn : Finset (Fin 9)} (hcyc : S0xCycUD s0x_S24 c U Dn)

@@ -25,14 +25,14 @@ def swA : ZMod 4 → Fin 7 := ![2, 5, 3, 6]
 def swB : ZMod 5 → Fin 7 := ![2, 5, 3, 4, 6]
 def swC : ZMod 5 → Fin 7 := ![0, 4, 6, 2, 5]
 def swD : ZMod 6 → Fin 7 := ![0, 4, 3, 6, 2, 5]
-theorem swA_inj : Function.Injective swA := by decide
-theorem swB_inj : Function.Injective swB := by decide
-theorem swC_inj : Function.Injective swC := by decide
-theorem swD_inj : Function.Injective swD := by decide
-theorem swA_cyc : S0xCycUD s0x_S24 swA {6, 7} {0, 1, 2, 3, 4, 5, 8} := by decide +kernel
-theorem swB_cyc : S0xCycUD s0x_S24 swB {6, 7, 8} {0, 1, 2, 3, 4, 5} := by decide +kernel
-theorem swC_cyc : S0xCycUD s0x_S24 swC {3, 6, 7, 8} {0, 1, 2, 4, 5} := by decide +kernel
-theorem swD_cyc : S0xCycUD s0x_S24 swD {3, 6, 7} {0, 1, 2, 4, 5, 8} := by decide +kernel
+private theorem swA_inj : Function.Injective swA := by decide
+private theorem swB_inj : Function.Injective swB := by decide
+private theorem swC_inj : Function.Injective swC := by decide
+private theorem swD_inj : Function.Injective swD := by decide
+private theorem swA_cyc : S0xCycUD s0x_S24 swA {6, 7} {0, 1, 2, 3, 4, 5, 8} := by decide +kernel
+private theorem swB_cyc : S0xCycUD s0x_S24 swB {6, 7, 8} {0, 1, 2, 3, 4, 5} := by decide +kernel
+private theorem swC_cyc : S0xCycUD s0x_S24 swC {3, 6, 7, 8} {0, 1, 2, 4, 5} := by decide +kernel
+private theorem swD_cyc : S0xCycUD s0x_S24 swD {3, 6, 7} {0, 1, 2, 4, 5, 8} := by decide +kernel
 
 example : pairsRU 4 [(0, 1), (1, 2)] = true := by decide
 example : pairsRU 5 [(0, 1), (1, 2), (4, 0)] = true := by decide
@@ -60,7 +60,7 @@ theorem sweepA (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
     · exact h53
 
 /-- sweep rim (8): `y.V < 0`, 8 up, 3 down; `2 < 5 < 3` and (`6 < 2` or `6 < 4`). -/
-theorem sweepB (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
+private theorem sweepB (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
     (g0 : FD F b d e 0) (g1 : FD F b d e 1) (g2 : FD F b d e 2) (g3 : FD F b d e 3)
     (g4 : FD F b d e 4) (g5 : FD F b d e 5) (f6 : FU F b d e 6) (f7 : FU F b d e 7) (f8 : FU F b d e 8)
     (h25 : LL x b d e 2 5) (h53 : LL x b d e 5 3) (h6 : LL x b d e 6 2 ∨ LL x b d e 6 4) :
@@ -90,7 +90,7 @@ theorem sweepB (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
     · exact h6
 
 /-- sweep rim (9): `y.V > 0`, 8 up, 3 up; `0 < 5 < 2` and (`2 < 6` or `4 < 6`). -/
-theorem sweepC (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
+private theorem sweepC (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
     (g0 : FD F b d e 0) (g1 : FD F b d e 1) (g2 : FD F b d e 2) (g4 : FD F b d e 4) (g5 : FD F b d e 5)
     (f3 : FU F b d e 3) (f6 : FU F b d e 6) (f7 : FU F b d e 7) (f8 : FU F b d e 8)
     (h05 : LL x b d e 0 5) (h52 : LL x b d e 5 2) (h6 : LL x b d e 2 6 ∨ LL x b d e 4 6) :

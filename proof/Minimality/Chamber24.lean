@@ -23,7 +23,7 @@ variable {a3 b3 c3 a4 b4 c4 a5 b5 c5 s t o3 o4 o5 : ℝ}
 
 /-- `K0016`: `0 ≤ b3 * t + b5 * s - b5 * t`, certified by
 `b4 * s * t + (s + t - 1) * b5 + b5 * (t - 1) ^ 2`. -/
-theorem k0016 (h : ChamR a3 b3 c3 a4 b4 c4 a5 b5 c5 s t o3 o4 o5) (hst : 1 < s + t) :
+private theorem k0016 (h : ChamR a3 b3 c3 a4 b4 c4 a5 b5 c5 s t o3 o4 o5) (hst : 1 < s + t) :
     0 ≤ b3 * t + b5 * s - b5 * t := by
   have id : b3 * t + b5 * s - b5 * t =
       b4 * s * t + (s + t - 1) * b5 + b5 * (t - 1) ^ 2 := by
@@ -34,7 +34,7 @@ theorem k0016 (h : ChamR a3 b3 c3 a4 b4 c4 a5 b5 c5 s t o3 o4 o5) (hst : 1 < s +
 
 /-- `K0034`: `0 ≤ b5 + b3 * t - 2 * b5 * t`, certified by
 `b4 * s * t + b5 * (t - 1) ^ 2`. -/
-theorem k0034 (h : ChamR a3 b3 c3 a4 b4 c4 a5 b5 c5 s t o3 o4 o5) :
+private theorem k0034 (h : ChamR a3 b3 c3 a4 b4 c4 a5 b5 c5 s t o3 o4 o5) :
     0 ≤ b5 + b3 * t - 2 * b5 * t := by
   have id : b5 + b3 * t - 2 * b5 * t = b4 * s * t + b5 * (t - 1) ^ 2 := by
     linear_combination t * h.qb
@@ -43,7 +43,7 @@ theorem k0034 (h : ChamR a3 b3 c3 a4 b4 c4 a5 b5 c5 s t o3 o4 o5) :
 
 /-- `K0039`: `0 ≤ t + b3 * b5 - 2 * b5 * t`, certified by
 `b4 * b5 * s + t * (b5 - 1) ^ 2`. -/
-theorem k0039 (h : ChamR a3 b3 c3 a4 b4 c4 a5 b5 c5 s t o3 o4 o5) :
+private theorem k0039 (h : ChamR a3 b3 c3 a4 b4 c4 a5 b5 c5 s t o3 o4 o5) :
     0 ≤ t + b3 * b5 - 2 * b5 * t := by
   have id : t + b3 * b5 - 2 * b5 * t = b4 * b5 * s + t * (b5 - 1) ^ 2 := by
     linear_combination b5 * h.qb
@@ -52,7 +52,7 @@ theorem k0039 (h : ChamR a3 b3 c3 a4 b4 c4 a5 b5 c5 s t o3 o4 o5) :
 
 /-- `K0002`: `0 ≤ b3 * o4 - c5 * t`, certified by
 `o4 * s * b4 + t * (o4 * b5 - c5)` (using `c6 : c5 < o4 * b5`). -/
-theorem k0002 (h : ChamR a3 b3 c3 a4 b4 c4 a5 b5 c5 s t o3 o4 o5) :
+private theorem k0002 (h : ChamR a3 b3 c3 a4 b4 c4 a5 b5 c5 s t o3 o4 o5) :
     0 ≤ b3 * o4 - c5 * t := by
   have id : b3 * o4 - c5 * t = o4 * s * b4 + t * (o4 * b5 - c5) := by
     linear_combination o4 * h.qb

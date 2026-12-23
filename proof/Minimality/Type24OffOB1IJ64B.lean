@@ -159,7 +159,7 @@ theorem lexAny_of_j64E4 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0�
 
 /-- **`Δ025 = Δ235 = 0` makes `x 5 - x 2` a negative multiple of `x 6 - x 4`** (on every covector): both are
 `⊥ N2, N6` (Gram), and `N3` separates them (`x 2` below the face `0345`, `x 6` too, `x 4, x 5` on it). -/
-theorem j64_prop25 (F : S0xFac 9 s0x_S24 x) (h6 : F.f 6 (x 4) - F.f 6 (x 6) = 0)
+private theorem j64_prop25 (F : S0xFac 9 s0x_S24 x) (h6 : F.f 6 (x 4) - F.f 6 (x 6) = 0)
     (h2 : F.f 2 (x 4) - F.f 2 (x 6) = 0) :
     ∃ m : ℝ, m < 0 ∧ ∀ N : ℝ³, ⟪N, x 5 - x 2⟫ = m * ⟪N, x 6 - x 4⟫ := by
   set w := x 5 - x 2 with hwdef
@@ -203,7 +203,7 @@ theorem j64_prop25 (F : S0xFac 9 s0x_S24 x) (h6 : F.f 6 (x 4) - F.f 6 (x 6) = 0)
 /-- **The obtuse corner is off the region** (`J64C5`): with `Δ025 = Δ235 = 0`, an obtuse angle `0 4 3`, the angle
 `4 0 5` not acute and `a5 ≤ 1`, the off-wall inequality `a4 c3 - a3 c4 < 0` (`c = oblX6`) fails:
 `a4 c3 - a3 c4 = c4 (s - 1) + t (c4 - a5)`, `s > 1`, `c4 > 1` (`c5 = m (1 - c4) > 0`, `a5 = -m a4`). -/
-theorem j64_corner_out (F : S0xFac 9 s0x_S24 x) (hob : ⟪x 0 - x 4, x 3 - x 4⟫ < 0)
+private theorem j64_corner_out (F : S0xFac 9 s0x_S24 x) (hob : ⟪x 0 - x 4, x 3 - x 4⟫ < 0)
     (h6 : F.f 6 (x 4) - F.f 6 (x 6) = 0) (h2 : F.f 2 (x 4) - F.f 2 (x 6) = 0)
     (hb : ⟪x 4 - x 0, x 5 - x 0⟫ ≤ 0) (ha5 : oblX0 x 5 ≤ 1) :
     0 ≤ oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 := by

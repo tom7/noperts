@@ -68,7 +68,7 @@ theorem k0g1t_vmAl (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x) (a2 b2 g : ℝ)
     rw [hx2]; simp only [inner_add_left, real_inner_smul_left, h30, h60]; unfold vmA; ring
   unfold vmAl; rw [e]; field_simp
 
-theorem k0_kap7_pos (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x) (a1 b1 c1 a2 b2 g p q : ℝ)
+private theorem k0_kap7_pos (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x) (a1 b1 c1 a2 b2 g p q : ℝ)
     (hx1 : x 1 - x 4 = a1 • (x 0 - x 4) + b1 • (x 3 - x 4) + c1 • (x 6 - x 4))
     (hx2 : x 2 - x 4 = a2 • (x 0 - x 4) + b2 • (x 3 - x 4) + g • (x 6 - x 4))
     (hx5 : x 5 - x 4 = p • (x 0 - x 4) + q • (x 3 - x 4))
@@ -81,7 +81,7 @@ theorem k0_kap7_pos (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x) (a1 b1 c1 a2 b2 g 
   rw [hGa, hBe, hAl]
   exact div_pos (by linarith) pa2
 
-theorem k0_a2_gt1_of_c4 (F : S0xFac 9 s0x_S24 x)
+private theorem k0_a2_gt1_of_c4 (F : S0xFac 9 s0x_S24 x)
     (hD : det3 (x 0 - x 4) (x 3 - x 4) (x 6 - x 4) ≠ 0) (a1 b1 c1 a2 b2 g p q : ℝ)
     (hx1 : x 1 - x 4 = a1 • (x 0 - x 4) + b1 • (x 3 - x 4) + c1 • (x 6 - x 4))
     (hx2 : x 2 - x 4 = a2 • (x 0 - x 4) + b2 • (x 3 - x 4) + g • (x 6 - x 4))
@@ -95,7 +95,7 @@ theorem k0_a2_gt1_of_c4 (F : S0xFac 9 s0x_S24 x)
   nlinarith [mul_nonneg pb1.le (sub_nonneg.2 h), mul_nonneg pb2.le (sub_nonneg.2 ha1)]
 
 /-- Core: cone dispatch for every metric (r = 1 by TC2, else VBC5), given 1 ≤ a2 and the f0 condition. -/
-theorem k0g1t_core (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
+private theorem k0g1t_core (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hs : 0 < s) (ht : 0 < t) (ht1 : t < 1) (hs1 : s ≤ 1)

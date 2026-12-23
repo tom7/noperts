@@ -123,7 +123,7 @@ theorem RimCertPts.rimCert5 {V : Finset ℝ³} {u : ℝ³} {y : ZMod 5 → ℝ³
 /-! ### The quad lift and the uniform edge pair -/
 
 /-- **Lemma 9.3 with ties, oriented core, certificate form**. -/
-theorem rimCertPts_quad_edge_lift_core_tie {x x' y y' p p' m : ℝ³} (F : OctFacets x x' y y' p p')
+private theorem rimCertPts_quad_edge_lift_core_tie {x x' y y' p p' m : ℝ³} (F : OctFacets x x' y y' p p')
     (hq₁ : F.a'b'c.f x < F.a'b'c.f y) (hq₂ : F.a'b'c'.f x < F.a'b'c'.f y)
     (hor : 0 < det3 (p - y) (p' - y) (y - x))
     (hgood : ¬ max ⟪y, y - x⟫ ⟪y', y - x⟫ ≤ min ⟪p, y - x⟫ ⟪p', y - x⟫)
@@ -336,7 +336,7 @@ theorem rimCert_quad_edge_lift_tie {x x' y y' p p' m : ℝ³} (F : OctFacets x x
 
 /-! ### The vertex crossing of Theorem 13.7 -/
 
-theorem quad_mul_sigma (σ z₀ z₁ z₂ z₃ : ℝ) :
+private theorem quad_mul_sigma (σ z₀ z₁ z₂ z₃ : ℝ) :
     quad (σ * z₀) (σ * z₁) (σ * z₂) (σ * z₃) = fun i => σ * quad z₀ z₁ z₂ z₃ i := by
   funext i; rcases zmod4_cases i with rfl | rfl | rfl | rfl <;> rfl
 

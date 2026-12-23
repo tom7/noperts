@@ -58,11 +58,11 @@ def rfDm : List (List RimAtom) :=
    [(2, 6, 0, .zero)], [(6, 2, 1, .neg)], [(2, 6, 2, .zero)], [(6, 0, 0, .neg)], [(6, 1, 0, .neg)],
    [(5, 0, 0, .neg)], [(2, 1, 0, .neg)], [(5, 1, 0, .neg)]]
 
-theorem ffDm_facts {F : S0xFac 9 s0x_S24 x} {MD : ℝ³} (L : LettersDm F MD) :
+private theorem ffDm_facts {F : S0xFac 9 s0x_S24 x} {MD : ℝ³} (L : LettersDm F MD) :
     FacFacts F levDm ![MD, 0, 0] ffDm :=
   ⟨L.h016, L.h0345, L.h0345', L.h046, L.h126, L.h235, L.h236, L.h346⟩
 
-theorem rfDm_facts {F : S0xFac 9 s0x_S24 x} {MD : ℝ³} (L : LettersDm F MD) :
+private theorem rfDm_facts {F : S0xFac 9 s0x_S24 x} {MD : ℝ³} (L : LettersDm F MD) :
     RimFacts F levDm ![MD, 0, 0] rfDm := by
   have h52 : ⟪x 5, MD⟫ < ⟪x 2, MD⟫ ∨ ⟪x 5, MD⟫ = ⟪x 2, MD⟫ := L.d52.lt_or_eq
   have h56 : ⟪x 5, MD⟫ < ⟪x 6, MD⟫ ∨ ⟪x 5, MD⟫ = ⟪x 6, MD⟫ := by
@@ -77,9 +77,9 @@ def rimM1 : ZMod 4 → Fin 7 := ![2, 5, 3, 6]          -- 2536
 def rimM2 : ZMod 5 → Fin 7 := ![0, 2, 6, 3, 5]       -- 02635
 def rimM3 : ZMod 6 → Fin 7 := ![0, 1, 2, 6, 3, 5]    -- 012635
 
-theorem okM1 : viewOK levDm rimM1 {0, 1, 2, 3, 4, 5, 8} {6, 7} ffDm rfDm [(0, true), (2, true)] [] = true := by decide
-theorem okM2 : viewOK levDm rimM2 {0, 1, 3, 4, 5, 8} {2, 6, 7} ffDm rfDm [(0, true), (2, false)] [] = true := by decide
-theorem okM3 : viewOK levDm rimM3 {1, 3, 4, 5, 8} {0, 2, 6, 7} ffDm rfDm [(0, false), (2, false)] [] = true := by decide
+private theorem okM1 : viewOK levDm rimM1 {0, 1, 2, 3, 4, 5, 8} {6, 7} ffDm rfDm [(0, true), (2, true)] [] = true := by decide
+private theorem okM2 : viewOK levDm rimM2 {0, 1, 3, 4, 5, 8} {2, 6, 7} ffDm rfDm [(0, true), (2, false)] [] = true := by decide
+private theorem okM3 : viewOK levDm rimM3 {1, 3, 4, 5, 8} {0, 2, 6, 7} ffDm rfDm [(0, false), (2, false)] [] = true := by decide
 
 theorem spa5b_Dm_of_letters {F : S0xFac 9 s0x_S24 x} {MD : ℝ³} (L : LettersDm F MD) : Gen.LexAny F := by
   have fm := ffDm_facts L

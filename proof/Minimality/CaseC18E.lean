@@ -32,7 +32,7 @@ local macro "nlin " "[" ts:term,* "]" : tactic =>
   `(tactic| first | linarith [$ts,*] | nlinarith only [$ts,*] | nlinarith [$ts,*])
 
 set_option maxHeartbeats 1000000 in
-theorem rimH_cyc (tm hm tp hp sp kp d1 d3 : ℝ) (htm : 0 < tm) (hhm : 0 < hm) (htp : 0 < tp) (hhp : 0 < hp)
+private theorem rimH_cyc (tm hm tp hp sp kp d1 d3 : ℝ) (htm : 0 < tm) (hhm : 0 < hm) (htp : 0 < tp) (hhp : 0 < hp)
     (htp1 : tp < 1) (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm1 : tm < 1)
     (hroof : kp * (1 - tp) < hp * (1 - sp)) :
     ∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 →
@@ -57,7 +57,7 @@ theorem rimH_cyc (tm hm tp hp sp kp d1 d3 : ℝ) (htm : 0 < tm) (hhm : 0 < hm) (
     left
     (first | linarith only [mul_pos htm hhp, mul_pos hhm htp, mul_pos hhm a1, mul_pos hhp hsp, mul_pos htp hkp, mul_pos a3 hhp, hroof] | nlinarith only [mul_pos htm hhp, mul_pos hhm htp, mul_pos hhp hsp, mul_pos htp hkp, mul_pos a1 hkp, mul_pos a3 hhp] | nlinarith only [mul_pos hhm htp, mul_pos hhm a1, mul_pos hhm hsp, mul_pos a3 hhp, mul_pos a3 hkp, mul_pos a2 hhm] | nlinarith only [mul_pos htm hhm, mul_pos hhm htp, mul_pos hhm a1, mul_pos a3 hkp, mul_pos a4 htm, mul_pos a4 a3, mul_pos a2 hhm])
 set_option maxHeartbeats 1000000 in
-theorem rimH_rest (tm hm tp hp sp kp sm km d1 d3 : ℝ) (htm : 0 < tm) (hhm : 0 < hm) (htp : 0 < tp) (hhp : 0 < hp)
+private theorem rimH_rest (tm hm tp hp sp kp sm km d1 d3 : ℝ) (htm : 0 < tm) (hhm : 0 < hm) (htp : 0 < tp) (hhp : 0 < hp)
     (htp1 : tp < 1) (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm1 : tm < 1)
     (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km)
     (hroof : kp * (1 - tp) < hp * (1 - sp)) (hroofm : km * (1 - tm) < hm * (1 - sm))
@@ -97,7 +97,7 @@ theorem robust_cycH {a1 a2 a3 a4 : ℝ} (h1 : 0 < a1) (h2 : a1 < a2) (h4 : a4 < 
     <;> linarith
 
 set_option maxHeartbeats 2000000 in
-theorem rimE2a_cyc (tm hm tp hp sp kp sm km ap am d1 d3 : ℝ) (htm : 0 < tm) (htp : 0 < tp)
+private theorem rimE2a_cyc (tm hm tp hp sp kp sm km ap am d1 d3 : ℝ) (htm : 0 < tm) (htp : 0 < tp)
     (htp1 : tp < 1) (htm1 : tm < 1) (hsp : 0 < sp) (hsp1 : sp < 1) (hsm : 0 < sm) (hsm1 : sm < 1)
     (hap : 0 < ap) (ham : 0 < am)
     (hhp : hp = ap * tp) (hhm : hm = am * tm) (hkp : kp = (ap + am) * tp * (1 - sp))
@@ -134,7 +134,7 @@ theorem rimE2a_cyc (tm hm tp hp sp kp sm km ap am d1 d3 : ℝ) (htm : 0 < tm) (h
     | (left; (first | linarith [mul_pos htm ham, mul_pos htp hap, mul_pos a4 htm] | nlinarith only [mul_pos htm ham, mul_pos a1 htm, mul_pos a4 hsm, mul_pos a6 htp, mul_pos a3 htp, mul_pos a3 ham] | nlinarith only [mul_pos htp hap, mul_pos htp ham, mul_pos a1 htm, mul_pos a5 htp, mul_pos a4 htm, mul_pos a6 htp] | nlinarith only [mul_pos htp hap, mul_pos htp ham, mul_pos hsp htp, mul_pos hsm htp, mul_pos a1 htm, mul_pos a2 htp, mul_pos a3 htp] | nlinarith [mul_pos htm ham, mul_pos a2 htp, mul_pos a4 hsm, mul_pos a3 ham]))
 
 set_option maxHeartbeats 2000000 in
-theorem rimE2a_rest (tm hm tp hp sp kp sm km ap am d1 d3 : ℝ)
+private theorem rimE2a_rest (tm hm tp hp sp kp sm km ap am d1 d3 : ℝ)
     (htm : 0 < tm) (htp : 0 < tp)
     (htp1 : tp < 1) (htm1 : tm < 1) (hsp1 : sp < 1) (hsm : 0 < sm) (hsm1 : sm < 1)
     (hap : 0 < ap) (ham : 0 < am)
@@ -167,7 +167,7 @@ theorem rimE2a_rest (tm hm tp hp sp kp sm km ap am d1 d3 : ℝ)
     | (left; (first | nlinarith only [mul_pos htp hap, mul_pos htp ham, mul_pos a1 htm, mul_pos a5 htp, mul_pos a4 htm, mul_pos a6 htp] | nlinarith only [mul_pos htp hap, mul_pos htp ham, mul_pos hsm htp, mul_pos a1 htm, mul_pos a2 htp, mul_pos a5 htp, mul_pos a3 htp]))
 
 set_option maxHeartbeats 2000000 in
-theorem rimE2b_cyc (tm hm tp hp sp kp sm ap am d1 d3 : ℝ)
+private theorem rimE2b_cyc (tm hm tp hp sp kp sm ap am d1 d3 : ℝ)
     (htm : 0 < tm) (htp : 0 < tp)
     (htp1 : tp < 1) (htm1 : tm < 1) (hsp : 0 < sp) (hsp1 : sp < 1) (hsm1 : sm < 1)
     (hap : 0 < ap) (ham : 0 < am)
@@ -203,7 +203,7 @@ theorem rimE2b_cyc (tm hm tp hp sp kp sm ap am d1 d3 : ℝ)
     | (left; (first | linarith only [mul_pos htm ham, mul_pos htp hap, mul_pos a4 htm] | nlinarith [mul_pos a2 htp]))
 
 set_option maxHeartbeats 2000000 in
-theorem rimE2b_rest (tm hm tp hp sp kp sm km ap am d1 d3 : ℝ)
+private theorem rimE2b_rest (tm hm tp hp sp kp sm km ap am d1 d3 : ℝ)
     (htm : 0 < tm) (htp : 0 < tp)
     (htp1 : tp < 1) (htm1 : tm < 1) (hsp : 0 < sp) (hsp1 : sp < 1) (hsm : 0 < sm) (hsm1 : sm < 1)
     (hap : 0 < ap) (ham : 0 < am)
@@ -240,7 +240,7 @@ theorem rimE2b_rest (tm hm tp hp sp kp sm km ap am d1 d3 : ℝ)
 
 set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
-theorem robust_cycE6 {b a1 a2 a3 a4 : ℝ} (hb : b < 0) (h1 : 0 < a1) (h2 : a1 < a2) (h4 : 0 < a4)
+private theorem robust_cycE6 {b a1 a2 a3 a4 : ℝ} (hb : b < 0) (h1 : 0 < a1) (h2 : a1 < a2) (h4 : 0 < a4)
     (h5 : a4 < a3) :
     IsRobustUnimodal (k := 6) (fun i : ZMod 6 => ![0, b, a1, a2, a3, a4] i) := by
   refine Minimality.isRobustUnimodal_vec6 ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
@@ -249,7 +249,7 @@ theorem robust_cycE6 {b a1 a2 a3 a4 : ℝ} (hb : b < 0) (h1 : 0 < a1) (h2 : a1 <
 
 set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
-theorem robust_cycE5 {a1 a2 b3 b4 : ℝ} (h1 : 0 < a1) (h2 : a1 < a2) (h3 : b3 < 0) (h4 : b4 < 0) :
+private theorem robust_cycE5 {a1 a2 b3 b4 : ℝ} (h1 : 0 < a1) (h2 : a1 < a2) (h3 : b3 < 0) (h4 : b4 < 0) :
     IsRobustUnimodal (k := 5) (fun i : ZMod 5 => ![0, a1, a2, b3, b4] i) := by
   refine Minimality.isRobustUnimodal_vec5 ?_ ?_ ?_ ?_ ?_
     <;> refine ⟨fun ⟨_, _, _, _⟩ => ?_, fun ⟨_, _, _, _⟩ => ?_⟩
@@ -257,7 +257,7 @@ theorem robust_cycE5 {a1 a2 b3 b4 : ℝ} (h1 : 0 < a1) (h2 : a1 < a2) (h3 : b3 <
 
 set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
-theorem robust_cycW1 {z0 z1 z2 z3 : ℝ} (h3 : 0 < z3) (h2 : z3 < z2) (h1 : z2 < z0) (h0 : z0 ≤ z1) :
+private theorem robust_cycW1 {z0 z1 z2 z3 : ℝ} (h3 : 0 < z3) (h2 : z3 < z2) (h1 : z2 < z0) (h0 : z0 ≤ z1) :
     IsRobustUnimodal (k := 6) (fun i : ZMod 6 => ![z0, z1, z2, z3, 0, 0] i) := by
   refine Minimality.isRobustUnimodal_vec6 ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
     <;> refine ⟨fun ⟨_, _, _, _⟩ => ?_, fun ⟨_, _, _, _⟩ => ?_⟩
@@ -265,14 +265,14 @@ theorem robust_cycW1 {z0 z1 z2 z3 : ℝ} (h3 : 0 < z3) (h2 : z3 < z2) (h1 : z2 <
 
 set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
-theorem robust_cycW2 {z0 z2 z3 z4 : ℝ} (h3 : 0 < z3) (h4 : z4 < z3) (h2 : z3 < z2) (h1 : z2 < z0) :
+private theorem robust_cycW2 {z0 z2 z3 z4 : ℝ} (h3 : 0 < z3) (h4 : z4 < z3) (h2 : z3 < z2) (h1 : z2 < z0) :
     IsRobustUnimodal (k := 6) (fun i : ZMod 6 => ![z0, z0, z2, z3, z4, 0] i) := by
   refine Minimality.isRobustUnimodal_vec6 ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
     <;> refine ⟨fun ⟨_, _, _, _⟩ => ?_, fun ⟨_, _, _, _⟩ => ?_⟩
     <;> linarith
 
 set_option maxHeartbeats 4000000 in
-theorem rimW1_cyc (tm hm tp hp sp kp sm km ap am d1 d3 : ℝ) (htm : 0 < tm) (htp : 0 < tp)
+private theorem rimW1_cyc (tm hm tp hp sp kp sm km ap am d1 d3 : ℝ) (htm : 0 < tm) (htp : 0 < tp)
     (htp1 : tp < 1) (htm1 : tm < 1) (hsm : 0 < sm) (hsm1 : sm < 1)
     (hap : 0 < ap) (ham : 0 < am) (hs : sp + sm = 1)
     (hhp : hp = ap * tp) (hhm : hm = am * tm) (hkp : kp = (ap + am) * tp * (1 - sp))
@@ -308,7 +308,7 @@ theorem rimW1_cyc (tm hm tp hp sp kp sm km ap am d1 d3 : ℝ) (htm : 0 < tm) (ht
     | (left; (first | linarith [mul_pos (mul_pos hsm a3) (mul_pos hap htp), mul_pos (mul_pos hsm ham) (mul_pos htm a1)] | nlinarith only [mul_pos htm hap, mul_pos htp hap, mul_pos a4 hsm, mul_pos a3 hap] | nlinarith only [mul_pos (mul_pos hsm a3) (mul_pos hap htp), mul_pos htm hap, mul_pos htm ham, mul_pos a3 ham, mul_pos a3 hap] | nlinarith only [mul_pos (mul_pos hsm a3) (mul_pos hap htp), mul_pos (mul_pos hsm ham) (mul_pos htm a1), mul_pos htm ham, mul_pos htp hap, mul_pos htp ham, mul_pos a3 hap] | nlinarith only [mul_pos (mul_pos hsm a3) (mul_pos hap htp), mul_pos (mul_pos hsm ham) (mul_pos htm a1), mul_pos hsm htp, mul_pos a1 htm, mul_pos a5 htp, mul_pos a3 htp]))
 
 set_option maxHeartbeats 4000000 in
-theorem rimW1_rest (tm hm tp hp sp kp sm km ap am d1 d3 : ℝ) (htm : 0 < tm) (htp : 0 < tp)
+private theorem rimW1_rest (tm hm tp hp sp kp sm km ap am d1 d3 : ℝ) (htm : 0 < tm) (htp : 0 < tp)
     (htp1 : tp < 1) (htm1 : tm < 1) (hsm : 0 < sm) (hsm1 : sm < 1)
  (ham : 0 < am) (hs : sp + sm = 1)
     (hhp : hp = ap * tp) (hhm : hm = am * tm) (hkp : kp = (ap + am) * tp * (1 - sp))
@@ -339,7 +339,7 @@ theorem rimW1_rest (tm hm tp hp sp kp sm km ap am d1 d3 : ℝ) (htm : 0 < tm) (h
     | (left; (first | nlinarith only [mul_pos htm ham, mul_pos hsm htp, mul_pos a5 htp, mul_pos a4 htm] | nlinarith only [mul_pos htm ham, mul_pos htp ham, mul_pos hsm htp, mul_pos a5 htp, mul_pos a4 hsm, mul_pos a3 htp, mul_pos a3 ham]))
 
 set_option maxHeartbeats 4000000 in
-theorem rimW2_cyc (tm hm tp hp sp kp sm km ap am d1 d3 : ℝ) (htm : 0 < tm) (htp : 0 < tp)
+private theorem rimW2_cyc (tm hm tp hp sp kp sm km ap am d1 d3 : ℝ) (htm : 0 < tm) (htp : 0 < tp)
     (htp1 : tp < 1) (htm1 : tm < 1) (hsm : 0 < sm) (hsm1 : sm < 1)
     (hap : 0 < ap) (ham : 0 < am) (hs : sp + sm = 1)
     (hhp : hp = ap * tp) (hhm : hm = am * tm) (hkp : kp = (ap + am) * tp * (1 - sp))
@@ -375,7 +375,7 @@ theorem rimW2_cyc (tm hm tp hp sp kp sm km ap am d1 d3 : ℝ) (htm : 0 < tm) (ht
     | (left; (first | linarith [mul_pos (mul_pos hsm a3) (mul_pos hap htp), mul_pos (mul_pos hsm ham) (mul_pos htm a1)] | nlinarith only [mul_pos htm hap, mul_pos htp hap, mul_pos a4 hsm, mul_pos a3 hap] | nlinarith only [mul_pos (mul_pos hsm a3) (mul_pos hap htp), mul_pos htm hap, mul_pos htm ham, mul_pos a3 ham, mul_pos a3 hap] | nlinarith only [mul_pos (mul_pos hsm a3) (mul_pos hap htp), mul_pos (mul_pos hsm ham) (mul_pos htm a1), mul_pos htm ham, mul_pos htp hap, mul_pos htp ham, mul_pos a3 hap] | nlinarith only [mul_pos (mul_pos hsm a3) (mul_pos hap htp), mul_pos (mul_pos hsm ham) (mul_pos htm a1), mul_pos hsm htp, mul_pos a1 htm, mul_pos a5 htp, mul_pos a3 htp]))
 
 set_option maxHeartbeats 4000000 in
-theorem rimW2_rest (tm hm tp hp sp kp sm km ap am d1 d3 : ℝ) (htm : 0 < tm) (htp : 0 < tp)
+private theorem rimW2_rest (tm hm tp hp sp kp sm km ap am d1 d3 : ℝ) (htm : 0 < tm) (htp : 0 < tp)
     (htp1 : tp < 1) (htm1 : tm < 1) (hsm : 0 < sm) (hsm1 : sm < 1)
     (hap : 0 < ap) (ham : 0 < am) (hs : sp + sm = 1)
     (hhp : hp = ap * tp) (hhm : hm = am * tm) (hkp : kp = (ap + am) * tp * (1 - sp))
@@ -410,7 +410,7 @@ at the view `u1`, tilt `(0,0,-1)`; `hp = a tp`, `hm = a (1-tm)`, `kp = a sp` are
 
 set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
-theorem robust_cycC5 {a1 a2 a3 a4 : ℝ} (h2 : a1 < a2) (h4 : 0 < a4) (h5 : a4 < a3) :
+private theorem robust_cycC5 {a1 a2 a3 a4 : ℝ} (h2 : a1 < a2) (h4 : 0 < a4) (h5 : a4 < a3) :
     IsRobustUnimodal (k := 5) (fun i : ZMod 5 => ![0, a1, a2, a3, a4] i) := by
   refine Minimality.isRobustUnimodal_vec5 ?_ ?_ ?_ ?_ ?_
     <;> refine ⟨fun ⟨_, _, _, _⟩ => ?_, fun ⟨_, _, _, _⟩ => ?_⟩
@@ -418,14 +418,14 @@ theorem robust_cycC5 {a1 a2 a3 a4 : ℝ} (h2 : a1 < a2) (h4 : 0 < a4) (h5 : a4 <
 
 set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
-theorem robust_cycC6 {b a1 a2 a3 a4 : ℝ} (hb : b < 0) (h2 : a1 < a2) (h4 : 0 < a4)
+private theorem robust_cycC6 {b a1 a2 a3 a4 : ℝ} (hb : b < 0) (h2 : a1 < a2) (h4 : 0 < a4)
     (h5 : a4 < a3) :
     IsRobustUnimodal (k := 6) (fun i : ZMod 6 => ![0, b, a1, a2, a3, a4] i) := by
   refine Minimality.isRobustUnimodal_vec6 ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
     <;> refine ⟨fun ⟨_, _, _, _⟩ => ?_, fun ⟨_, _, _, _⟩ => ?_⟩
     <;> linarith
 
-theorem Cq_pos (a tm tp sp sm km : ℝ) (ha : 0 < a) (htm : 0 < tm) (htp : 0 < tp) (hsp : 0 < sp)
+private theorem Cq_pos (a tm tp sp sm km : ℝ) (ha : 0 < a) (htm : 0 < tm) (htp : 0 < tp) (hsp : 0 < sp)
  (hsm1 : sm < 1) (hc : sm * a * tp ≤ tm * km) (hr2 : km < a * (1 - sm)) :
     0 < a * (sp * tm + sp * tp - tp * sp * sm - sm * tp) + km * (tm - tp * sp) := by
   have hf : sm * tp < tm * (1 - sm) := by
@@ -443,7 +443,7 @@ theorem Cq_pos (a tm tp sp sm km : ℝ) (ha : 0 < a) (htm : 0 < tm) (htp : 0 < t
     exact this
 
 set_option maxHeartbeats 4000000 in
-theorem rimC6_cyc (tm hm tp hp sp kp sm km a : ℝ) (htm : 0 < tm) (htp : 0 < tp)
+private theorem rimC6_cyc (tm hm tp hp sp kp sm km a : ℝ) (htm : 0 < tm) (htp : 0 < tp)
     (htp1 : tp < 1) (htm1 : tm < 1) (hsp : 0 < sp) (hsp1 : sp < 1) (hsm : 0 < sm) (hsm1 : sm < 1)
     (ha : 0 < a) (hkm : 0 < km)
     (hhp : hp = a * tp) (hhm : hm = a * (1 - tm)) (hkp : kp = a * sp)
@@ -481,7 +481,7 @@ theorem rimC6_cyc (tm hm tp hp sp kp sm km a : ℝ) (htm : 0 < tm) (htp : 0 < tp
     | (left; (first | linarith only [mul_pos ha htp, mul_pos ha hsp, mul_pos a6 htp, mul_pos hkm htp, mul_pos (mul_pos ha htp) hsm, mul_pos (mul_pos ha htp) hsp, mul_pos (mul_pos ha hsp) a3, mul_pos (mul_pos ha a3) htp, mul_pos (mul_pos ha a3) a1, mul_pos (mul_pos ha a4) htm, mul_pos ha a4, mul_pos a3 hkm, hc] | nlinarith only [mul_pos ha htp, mul_pos a6 htp, mul_pos (mul_pos ha a3) hsm, mul_pos (mul_pos ha a3) htp, mul_pos (mul_pos ha a3) a1] | nlinarith only [mul_pos ha htp, mul_pos ha hsp, mul_pos a6 hsp, mul_pos hkm hsp, mul_pos (mul_pos ha a3) a5, mul_pos (mul_pos ha htm) a5] | nlinarith only [mul_pos ha htp, mul_pos ha hsp, mul_pos hkm hsp, mul_pos (mul_pos ha hsp) hsm, mul_pos (mul_pos ha a3) a1, mul_pos (mul_pos ha htm) a1] | nlinarith only [mul_pos ha htp, mul_pos a6 hsp, mul_pos hkm htp, mul_pos hkm a1, mul_pos (mul_pos ha a3) a1, mul_pos (mul_pos ha htm) a1]))
 
 set_option maxHeartbeats 4000000 in
-theorem rimC6_rest (tm hm tp hp sp kp sm km a : ℝ) (htp : 0 < tp)
+private theorem rimC6_rest (tm hm tp hp sp kp sm km a : ℝ) (htp : 0 < tp)
     (htp1 : tp < 1) (htm1 : tm < 1) (hsp : 0 < sp) (hsp1 : sp < 1) (hsm : 0 < sm) (hsm1 : sm < 1)
     (ha : 0 < a) (hkm : 0 < km)
     (hhp : hp = a * tp) (hhm : hm = a * (1 - tm)) (hkp : kp = a * sp)
@@ -512,14 +512,14 @@ theorem rimC6_rest (tm hm tp hp sp kp sm km a : ℝ) (htp : 0 < tp)
 
 set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
-theorem robust_cycCT {R Z2 T Z1 : ℝ} (hZ1 : Z1 < T) (hR : T < R) (hZ2 : T < Z2) :
+private theorem robust_cycCT {R Z2 T Z1 : ℝ} (hZ1 : Z1 < T) (hR : T < R) (hZ2 : T < Z2) :
     IsRobustUnimodal (k := 5) (fun i : ZMod 5 => ![R, Z2, T, Z1, T] i) := by
   refine Minimality.isRobustUnimodal_vec5 ?_ ?_ ?_ ?_ ?_
     <;> refine ⟨fun ⟨_, _, _, _⟩ => ?_, fun ⟨_, _, _, _⟩ => ?_⟩
     <;> linarith
 
 set_option maxHeartbeats 1000000 in
-theorem rimBe_rest (S : Shape18) (P q : ℝ) (hP : P < 0) (hV1 : S.sm * S.hm * q + S.tm * S.km * P < 0)
+private theorem rimBe_rest (S : Shape18) (P q : ℝ) (hP : P < 0) (hV1 : S.sm * S.hm * q + S.tm * S.km * P < 0)
     (hQ : 0 < q + P) (hE : S.hm * (1 - S.tp) = S.tm * S.hp)
     (hV : S.tm * S.kp < S.hm * (1 - S.sp)) (w : C3)
     (hw : w = ⟨0, S.sp, S.kp⟩ ∨ w = ⟨1, 0, 0⟩ ∨ w = ⟨S.tm, 0, -S.hm⟩) :
@@ -555,7 +555,7 @@ namespace Shape18
 variable (S : Shape18)
 
 /-- The upper roof `d+ < b+` cleared: `kp (1 - tp) < hp (1 - sp)`. -/
-theorem roof_p_poly : S.kp * (1 - S.tp) < S.hp * (1 - S.sp) := by
+private theorem roof_p_poly : S.kp * (1 - S.tp) < S.hp * (1 - S.sp) := by
   have h1 := S.dp_mul
   have h2 := S.bp_mul
   have h3 := S.dp_lt_bp
@@ -565,7 +565,7 @@ theorem roof_p_poly : S.kp * (1 - S.tp) < S.hp * (1 - S.sp) := by
   nlinarith only [a, b, h1, h2, this]
 
 /-- The lower roof `d- < b-` cleared: `km (1 - tm) < hm (1 - sm)`. -/
-theorem roof_m_poly : S.km * (1 - S.tm) < S.hm * (1 - S.sm) := by
+private theorem roof_m_poly : S.km * (1 - S.tm) < S.hm * (1 - S.sm) := by
   have h1 := S.dm_mul
   have h2 := S.bm_mul
   have h3 := S.dm_lt_bm
@@ -575,7 +575,7 @@ theorem roof_m_poly : S.km * (1 - S.tm) < S.hm * (1 - S.sm) := by
   nlinarith only [a, b, h1, h2, this]
 
 /-- `c- < A1 tp` cleared: `tm km < sm (tm hp + hm tp)`. -/
-theorem hc_of_lt (h : S.cm < S.A1 * S.tp) : S.tm * S.km < S.sm * (S.tm * S.hp + S.hm * S.tp) := by
+private theorem hc_of_lt (h : S.cm < S.A1 * S.tp) : S.tm * S.km < S.sm * (S.tm * S.hp + S.hm * S.tp) := by
   have h1 := S.cm_mul
   have h2 := S.H_eq
   have := mul_lt_mul_of_pos_left (mul_lt_mul_of_pos_right h S.sm_pos) S.tm_pos
@@ -587,7 +587,7 @@ theorem hc_of_lt (h : S.cm < S.A1 * S.tp) : S.tm * S.km < S.sm * (S.tm * S.hp + 
 end Shape18
 
 /-- The tilt of sector `Q_H`: `D1a = D1b' = 1`. -/
-theorem exists_tiltH (tp hp sp kp : ℝ)
+private theorem exists_tiltH (tp hp sp kp : ℝ)
     (hroof : kp * (1 - tp) < hp * (1 - sp)) :
     ∃ d1 d3 : ℝ, 0 < -hp * d1 - (1 - tp) * d3 ∧
       0 < -((kp - hp * (1 - sp)) * d1 + tp * (1 - sp) * d3) := by
@@ -615,10 +615,10 @@ def uF (ρ b : ℝ) : C3 := ⟨-(1 + ρ), 1, ρ * b⟩
 def scF (ρ b : ℝ) (p : C3) : ℝ × ℝ := (p.x + (1 + ρ) * p.y, p.z - ρ * b * p.y)
 def crF (p q : ℝ × ℝ) : ℝ := p.1 * q.2 - p.2 * q.1
 
-theorem Dc_uF (ρ b : ℝ) (a c : C3) : Dc a c (uF ρ b) = - crF (scF ρ b a) (scF ρ b c) := by
+private theorem Dc_uF (ρ b : ℝ) (a c : C3) : Dc a c (uF ρ b) = - crF (scF ρ b a) (scF ρ b c) := by
   simp only [Dc, uF, scF, crF]; ring
 
-theorem rimA_cyc (tp tm hm ρ b : ℝ) (d : C3) (htp : 0 < tp) (htp1 : tp < 1) (htm : 0 < tm)
+private theorem rimA_cyc (tp tm hm ρ b : ℝ) (d : C3) (htp : 0 < tp) (htp1 : tp < 1) (htm : 0 < tm)
     (htm1 : tm < 1) (hb : 0 < b) (hρ : 0 < ρ) (hhm : 0 < hm) (hbm : b * tm ≤ hm) :
     ∀ i j : ZMod 4, j ≠ i → j ≠ i + 1 →
       ST (-1) (uF ρ b) d
@@ -646,7 +646,7 @@ theorem rimA_cyc (tp tm hm ρ b : ℝ) (d : C3) (htp : 0 < tp) (htp1 : tp < 1) (
     left
     linarith only [f1, f2, f3, f4]
 
-theorem rimA_restW (tp tm hm sp kp ρ b : ℝ) (d : C3) (htp1 : tp < 1) (htm : 0 < tm)
+private theorem rimA_restW (tp tm hm sp kp ρ b : ℝ) (d : C3) (htp1 : tp < 1) (htm : 0 < tm)
     (htm1 : tm < 1) (hρ : 0 < ρ) (hhm : 0 < hm) (hbm : b * tm ≤ hm)
     (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (hroof : kp < b * (1 - sp))
     (HW : 0 < b * (1 - tp) * sp * (1 + ρ) - tp * kp + tp * sp * (ρ * b)) :
@@ -674,7 +674,7 @@ theorem rimA_restW (tp tm hm sp kp ρ b : ℝ) (d : C3) (htp1 : tp < 1) (htm : 0
     left
     linarith only [g1, g2, g3, HW]
 
-theorem rimA_restN (tp tm hm sm km ρ b : ℝ) (d : C3) (htp : 0 < tp) (htp1 : tp < 1)
+private theorem rimA_restN (tp tm hm sm km ρ b : ℝ) (d : C3) (htp : 0 < tp) (htp1 : tp < 1)
  (hb : 0 < b) (hρ : 0 < ρ)
     (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km)
     (HN1 : 0 < -(tm * km) - tm * sm * (ρ * b) + hm * sm * (1 + ρ))
@@ -697,7 +697,7 @@ theorem rimA_restN (tp tm hm sm km ρ b : ℝ) (d : C3) (htp : 0 < tp) (htp1 : t
     left
     linarith only [g3, g4, HN1, HN2]
 
-theorem rimA_restA (tp tm hm ρ b : ℝ) (htp1 : tp < 1)
+private theorem rimA_restA (tp tm hm ρ b : ℝ) (htp1 : tp < 1)
     (htm1 : tm < 1) (hb : 0 < b) (hρ : 0 < ρ) (hhm : 0 < hm) :
     ∀ i : ZMod 4,
       ST (-1) (uF ρ b) ⟨0, 0, -1⟩
@@ -715,7 +715,7 @@ theorem rimA_restA (tp tm hm ρ b : ℝ) (htp1 : tp < 1)
     | (right; refine ⟨by ring1, by linarith⟩)
     | (left; linarith only [mul_pos hρ hhm, mul_pos hρ (mul_pos hb a2), mul_pos hb a1, hhm])
 
-theorem robust_smul_pos {k : ℕ} {z : ZMod k → ℝ} (hz : IsRobustUnimodal z) {c : ℝ} (hc : 0 < c) :
+private theorem robust_smul_pos {k : ℕ} {z : ZMod k → ℝ} (hz : IsRobustUnimodal z) {c : ℝ} (hc : 0 < c) :
     IsRobustUnimodal (fun i => c * z i) := by
   have key : ∀ a b : ℝ, c * a < c * b ↔ a < b :=
     fun a b => ⟨fun h => lt_of_mul_lt_mul_left h hc.le, fun h => mul_lt_mul_of_pos_left h hc⟩
@@ -753,17 +753,17 @@ theorem ST_of_Lx {ρ b lam : ℝ} {P Q S : C3} (h : Lx ρ b lam P Q S) :
   · exact Or.inl h1
   · exact Or.inr ⟨by rw [← h1]; simp, h.2 h1.symm⟩
 
-theorem Lx_rot {ρ b lam : ℝ} {P Q S : C3} (h : Lx ρ b lam P Q S) : Lx ρ b lam Q S P := by
+private theorem Lx_rot {ρ b lam : ℝ} {P Q S : C3} (h : Lx ρ b lam P Q S) : Lx ρ b lam Q S P := by
   have e1 : Ot ρ b Q S P = Ot ρ b P Q S := by
     simp only [Ot, crF, scF, C3.sub]; ring
   have e2 : Tt lam Q S P = Tt lam P Q S := by
     simp only [Tt, Dc, dF, C3.sub]; ring
   unfold Lx; rw [e1, e2]; exact h
 
-theorem Lx_of_pos {ρ b lam : ℝ} {P Q S : C3} (h : 0 < Ot ρ b P Q S) : Lx ρ b lam P Q S :=
+private theorem Lx_of_pos {ρ b lam : ℝ} {P Q S : C3} (h : 0 < Ot ρ b P Q S) : Lx ρ b lam P Q S :=
   ⟨h.le, fun e => absurd e h.ne'⟩
 
-theorem Ot_swap (ρ b : ℝ) (P Q S : C3) : Ot ρ b P S Q = - Ot ρ b P Q S := by
+private theorem Ot_swap (ρ b : ℝ) (P Q S : C3) : Ot ρ b P S Q = - Ot ρ b P Q S := by
   simp only [Ot, crF, scF, C3.sub]; ring
 
 def pV : C3 := ⟨0, 0, 0⟩
@@ -811,21 +811,21 @@ macro "fpre" H:ident : tactic => `(tactic| (
 section
 variable {tp tm hm sp kp sm km ρ b lam : ℝ}
 
-theorem lx_VMB (H : FPar tp tm hm sp kp sm km ρ b lam) : Lx ρ b lam pV (pM tm hm) pB := by
+private theorem lx_VMB (H : FPar tp tm hm sp kp sm km ρ b lam) : Lx ρ b lam pV (pM tm hm) pB := by
   fpre H
   refine Lx_of_pos ?_
   have e : Ot ρ b pV (pM tm hm) pB = hm * (1 + ρ) - ρ * b * tm := by
     simp only [Ot, crF, scF, C3.sub, pV, pM, pB]; ring
   rw [e]; exact f1
 
-theorem lx_VMU (H : FPar tp tm hm sp kp sm km ρ b lam) : Lx ρ b lam pV (pM tm hm) (pU tp b) := by
+private theorem lx_VMU (H : FPar tp tm hm sp kp sm km ρ b lam) : Lx ρ b lam pV (pM tm hm) (pU tp b) := by
   fpre H
   refine Lx_of_pos ?_
   have e : Ot ρ b pV (pM tm hm) (pU tp b) = hm * tp + tm * (b * (1 - tp)) := by
     simp only [Ot, crF, scF, C3.sub, pV, pM, pU]; ring
   rw [e]; positivity
 
-theorem lx_VMW (H : FPar tp tm hm sp kp sm km ρ b lam) : Lx ρ b lam pV (pM tm hm) (pW sp kp) := by
+private theorem lx_VMW (H : FPar tp tm hm sp kp sm km ρ b lam) : Lx ρ b lam pV (pM tm hm) (pW sp kp) := by
   fpre H
   refine Lx_of_pos ?_
   have e : Ot ρ b pV (pM tm hm) (pW sp kp) = sp * (hm * (1 + ρ) - ρ * b * tm) + tm * kp := by
@@ -837,112 +837,112 @@ end
 section
 variable {tp tm hm sp kp sm km ρ b lam : ℝ}
 
-theorem lx_VMA (H : FPar tp tm hm sp kp sm km ρ b lam) : Lx ρ b lam pV (pM tm hm) pA := by
+private theorem lx_VMA (H : FPar tp tm hm sp kp sm km ρ b lam) : Lx ρ b lam pV (pM tm hm) pA := by
   fpre H
   refine Lx_of_pos ?_
   have e : Ot ρ b pV (pM tm hm) pA = hm := by
     simp only [Ot, crF, scF, C3.sub, pA, pM, pV]; ring
   rw [e]; positivity
 
-theorem lx_VBU (H : FPar tp tm hm sp kp sm km ρ b lam) : Lx ρ b lam pV pB (pU tp b) := by
+private theorem lx_VBU (H : FPar tp tm hm sp kp sm km ρ b lam) : Lx ρ b lam pV pB (pU tp b) := by
   fpre H
   refine Lx_of_pos ?_
   have e : Ot ρ b pV pB (pU tp b) = (1 + ρ) * (b * (1 - tp)) + ρ * b * tp := by
     simp only [Ot, crF, scF, C3.sub, pB, pU, pV]; ring
   rw [e]; positivity
 
-theorem lx_VBW (H : FPar tp tm hm sp kp sm km ρ b lam) : Lx ρ b lam pV pB (pW sp kp) := by
+private theorem lx_VBW (H : FPar tp tm hm sp kp sm km ρ b lam) : Lx ρ b lam pV pB (pW sp kp) := by
   fpre H
   refine Lx_of_pos ?_
   have e : Ot ρ b pV pB (pW sp kp) = (1 + ρ) * kp := by
     simp only [Ot, crF, scF, C3.sub, pB, pV, pW]; ring
   rw [e]; positivity
 
-theorem lx_VBA (H : FPar tp tm hm sp kp sm km ρ b lam) : Lx ρ b lam pV pB pA := by
+private theorem lx_VBA (H : FPar tp tm hm sp kp sm km ρ b lam) : Lx ρ b lam pV pB pA := by
   fpre H
   refine Lx_of_pos ?_
   have e : Ot ρ b pV pB pA = ρ * b := by
     simp only [Ot, crF, scF, C3.sub, pA, pB, pV]; ring
   rw [e]; positivity
 
-theorem lx_VNB (H : FPar tp tm hm sp kp sm km ρ b lam) : Lx ρ b lam pV (pN sm km) pB := by
+private theorem lx_VNB (H : FPar tp tm hm sp kp sm km ρ b lam) : Lx ρ b lam pV (pN sm km) pB := by
   fpre H
   refine Lx_of_pos ?_
   have e : Ot ρ b pV (pN sm km) pB = (1 + ρ) * km := by
     simp only [Ot, crF, scF, C3.sub, pB, pN, pV]; ring
   rw [e]; positivity
 
-theorem lx_VNA (H : FPar tp tm hm sp kp sm km ρ b lam) : Lx ρ b lam pV (pN sm km) pA := by
+private theorem lx_VNA (H : FPar tp tm hm sp kp sm km ρ b lam) : Lx ρ b lam pV (pN sm km) pA := by
   fpre H
   refine Lx_of_pos ?_
   have e : Ot ρ b pV (pN sm km) pA = km + ρ * b * sm := by
     simp only [Ot, crF, scF, C3.sub, pA, pN, pV]; ring
   rw [e]; positivity
 
-theorem lx_VNU (H : FPar tp tm hm sp kp sm km ρ b lam) : Lx ρ b lam pV (pN sm km) (pU tp b) := by
+private theorem lx_VNU (H : FPar tp tm hm sp kp sm km ρ b lam) : Lx ρ b lam pV (pN sm km) (pU tp b) := by
   fpre H
   refine Lx_of_pos ?_
   have e : Ot ρ b pV (pN sm km) (pU tp b) = (1 + ρ) * (b * (1 - tp)) * sm + tp * km + ρ * b * tp * sm := by
     simp only [Ot, crF, scF, C3.sub, pN, pU, pV]; ring
   rw [e]; positivity
 
-theorem lx_VNW (H : FPar tp tm hm sp kp sm km ρ b lam) : Lx ρ b lam pV (pN sm km) (pW sp kp) := by
+private theorem lx_VNW (H : FPar tp tm hm sp kp sm km ρ b lam) : Lx ρ b lam pV (pN sm km) (pW sp kp) := by
   fpre H
   refine Lx_of_pos ?_
   have e : Ot ρ b pV (pN sm km) (pW sp kp) = (1 + ρ) * (sp * km + kp * sm) := by
     simp only [Ot, crF, scF, C3.sub, pN, pV, pW]; ring
   rw [e]; positivity
 
-theorem lx_VAU (H : FPar tp tm hm sp kp sm km ρ b lam) : Lx ρ b lam pV pA (pU tp b) := by
+private theorem lx_VAU (H : FPar tp tm hm sp kp sm km ρ b lam) : Lx ρ b lam pV pA (pU tp b) := by
   fpre H
   refine Lx_of_pos ?_
   have e : Ot ρ b pV pA (pU tp b) = b * (1 - tp) := by
     simp only [Ot, crF, scF, C3.sub, pA, pU, pV]; ring
   rw [e]; positivity
 
-theorem lx_NBU (H : FPar tp tm hm sp kp sm km ρ b lam) : Lx ρ b lam (pN sm km) pB (pU tp b) := by
+private theorem lx_NBU (H : FPar tp tm hm sp kp sm km ρ b lam) : Lx ρ b lam (pN sm km) pB (pU tp b) := by
   fpre H
   refine Lx_of_pos ?_
   have e : Ot ρ b (pN sm km) pB (pU tp b) = km * (1 + ρ - tp) + (1 - sm) * ((1 + ρ) * (b * (1 - tp)) + ρ * b * tp) := by
     simp only [Ot, crF, scF, C3.sub, pB, pN, pU]; ring
   rw [e]; positivity
 
-theorem lx_MBU (H : FPar tp tm hm sp kp sm km ρ b lam) : Lx ρ b lam (pM tm hm) pB (pU tp b) := by
+private theorem lx_MBU (H : FPar tp tm hm sp kp sm km ρ b lam) : Lx ρ b lam (pM tm hm) pB (pU tp b) := by
   fpre H
   refine Lx_of_pos ?_
   have e : Ot ρ b (pM tm hm) pB (pU tp b) = (1 + ρ - tp) * (hm + b * (1 - tm)) := by
     simp only [Ot, crF, scF, C3.sub, pB, pM, pU]; ring
   rw [e]; positivity
 
-theorem lx_BUW (H : FPar tp tm hm sp kp sm km ρ b lam) : Lx ρ b lam pB (pU tp b) (pW sp kp) := by
+private theorem lx_BUW (H : FPar tp tm hm sp kp sm km ρ b lam) : Lx ρ b lam pB (pU tp b) (pW sp kp) := by
   fpre H
   refine Lx_of_pos ?_
   have e : Ot ρ b pB (pU tp b) (pW sp kp) = (1 + ρ - tp) * (b * (1 - sp) - kp) := by
     simp only [Ot, crF, scF, C3.sub, pB, pU, pW]; ring
   rw [e]; positivity
 
-theorem lx_NBW (H : FPar tp tm hm sp kp sm km ρ b lam) : Lx ρ b lam (pN sm km) pB (pW sp kp) := by
+private theorem lx_NBW (H : FPar tp tm hm sp kp sm km ρ b lam) : Lx ρ b lam (pN sm km) pB (pW sp kp) := by
   fpre H
   refine Lx_of_pos ?_
   have e : Ot ρ b (pN sm km) pB (pW sp kp) = (1 + ρ) * (km * (1 - sp) + kp * (1 - sm)) := by
     simp only [Ot, crF, scF, C3.sub, pB, pN, pW]; ring
   rw [e]; positivity
 
-theorem lx_NBA (H : FPar tp tm hm sp kp sm km ρ b lam) : Lx ρ b lam (pN sm km) pB pA := by
+private theorem lx_NBA (H : FPar tp tm hm sp kp sm km ρ b lam) : Lx ρ b lam (pN sm km) pB pA := by
   fpre H
   refine Lx_of_pos ?_
   have e : Ot ρ b (pN sm km) pB pA = ρ * km + ρ * b * (1 - sm) := by
     simp only [Ot, crF, scF, C3.sub, pA, pB, pN]; ring
   rw [e]; positivity
 
-theorem lx_MBW (H : FPar tp tm hm sp kp sm km ρ b lam) : Lx ρ b lam (pM tm hm) pB (pW sp kp) := by
+private theorem lx_MBW (H : FPar tp tm hm sp kp sm km ρ b lam) : Lx ρ b lam (pM tm hm) pB (pW sp kp) := by
   fpre H
   refine Lx_of_pos ?_
   have e : Ot ρ b (pM tm hm) pB (pW sp kp) = (1 - sp) * (hm * (1 + ρ) - ρ * b * tm) + kp * (1 + ρ - tm) := by
     simp only [Ot, crF, scF, C3.sub, pB, pM, pW]; ring
   rw [e]; positivity
 
-theorem lx_MBA (H : FPar tp tm hm sp kp sm km ρ b lam) : Lx ρ b lam (pM tm hm) pB pA := by
+private theorem lx_MBA (H : FPar tp tm hm sp kp sm km ρ b lam) : Lx ρ b lam (pM tm hm) pB pA := by
   fpre H
   refine Lx_of_pos ?_
   have e : Ot ρ b (pM tm hm) pB pA = ρ * hm + ρ * b * (1 - tm) := by
@@ -954,7 +954,7 @@ end
 section
 variable {tp tm hm sp kp sm km ρ b lam : ℝ}
 
-theorem lx_VMN_of (H : FPar tp tm hm sp kp sm km ρ b lam)
+private theorem lx_VMN_of (H : FPar tp tm hm sp kp sm km ρ b lam)
     (h : 0 ≤ Ot ρ b pV (pM tm hm) (pN sm km)) : Lx ρ b lam pV (pM tm hm) (pN sm km) := by
   fpre H
   refine ⟨h, fun _ => ?_⟩
@@ -962,12 +962,12 @@ theorem lx_VMN_of (H : FPar tp tm hm sp kp sm km ρ b lam)
     simp only [Tt, Dc, dF, C3.sub, pV, pM, pN]; ring
   rw [e]; positivity
 
-theorem lx_VNM_of (_H : FPar tp tm hm sp kp sm km ρ b lam)
+private theorem lx_VNM_of (_H : FPar tp tm hm sp kp sm km ρ b lam)
     (h : Ot ρ b pV (pM tm hm) (pN sm km) < 0) : Lx ρ b lam pV (pN sm km) (pM tm hm) := by
   refine Lx_of_pos ?_
   rw [Ot_swap]; linarith only [h]
 
-theorem lx_UVW_of (H : FPar tp tm hm sp kp sm km ρ b lam)
+private theorem lx_UVW_of (H : FPar tp tm hm sp kp sm km ρ b lam)
     (h : 0 ≤ Ot ρ b (pU tp b) pV (pW sp kp)) : Lx ρ b lam (pU tp b) pV (pW sp kp) := by
   fpre H
   refine ⟨h, fun _ => ?_⟩
@@ -975,7 +975,7 @@ theorem lx_UVW_of (H : FPar tp tm hm sp kp sm km ρ b lam)
     simp only [Tt, Dc, dF, C3.sub, pV, pU, pW]; ring
   rw [e]; linarith only [hlW]
 
-theorem lx_BUA (H : FPar tp tm hm sp kp sm km ρ b lam) : Lx ρ b lam pB (pU tp b) pA := by
+private theorem lx_BUA (H : FPar tp tm hm sp kp sm km ρ b lam) : Lx ρ b lam pB (pU tp b) pA := by
   fpre H
   refine ⟨le_of_eq ?_, fun _ => ?_⟩
   · simp only [Ot, crF, scF, C3.sub, pB, pU, pA]; ring
@@ -984,24 +984,24 @@ theorem lx_BUA (H : FPar tp tm hm sp kp sm km ρ b lam) : Lx ρ b lam pB (pU tp 
     rw [e]; positivity
 
 /-- The key relation between the orientation numbers `x = O(v,m1-,m2-)`, `z = O(m1-,xb,m2-)`. -/
-theorem star_rel (tm hm sm km ρ b : ℝ) :
+private theorem star_rel (tm hm sm km ρ b : ℝ) :
     km * ((1 + ρ) * sm - tm) = Ot ρ b pV (pM tm hm) (pN sm km) * (1 - sm) -
       sm * Ot ρ b (pM tm hm) pB (pN sm km) := by
   simp only [Ot, crF, scF, C3.sub, pV, pM, pB, pN]; ring
 
-theorem star_U (tp tm hm sm km ρ b : ℝ) :
+private theorem star_U (tp tm hm sm km ρ b : ℝ) :
     (1 + ρ) * Ot ρ b (pM tm hm) (pN sm km) (pU tp b) =
       (1 + ρ - tp) * (Ot ρ b pV (pM tm hm) (pN sm km) + b * ((1 + ρ) * sm - tm)) -
         tp * Ot ρ b (pM tm hm) pB (pN sm km) := by
   simp only [Ot, crF, scF, C3.sub, pV, pM, pB, pN, pU]; ring
 
-theorem star_W (tm hm sp kp sm km ρ b : ℝ) :
+private theorem star_W (tm hm sp kp sm km ρ b : ℝ) :
     Ot ρ b (pM tm hm) (pN sm km) (pW sp kp) =
       Ot ρ b pV (pM tm hm) (pN sm km) * (1 - sp) - sp * Ot ρ b (pM tm hm) pB (pN sm km) +
         kp * ((1 + ρ) * sm - tm) := by
   simp only [Ot, crF, scF, C3.sub, pV, pM, pB, pN, pW]; ring
 
-theorem star_A (tm hm sm km ρ b : ℝ) :
+private theorem star_A (tm hm sm km ρ b : ℝ) :
     (1 + ρ) * Ot ρ b (pM tm hm) (pN sm km) pA =
       ρ * Ot ρ b pV (pM tm hm) (pN sm km) - Ot ρ b (pM tm hm) pB (pN sm km) +
         ρ * b * ((1 + ρ) * sm - tm) := by
@@ -1009,10 +1009,10 @@ theorem star_A (tm hm sm km ρ b : ℝ) :
 
 end
 
-theorem Ot_swap12 (ρ b : ℝ) (P Q S : C3) : Ot ρ b Q P S = - Ot ρ b P Q S := by
+private theorem Ot_swap12 (ρ b : ℝ) (P Q S : C3) : Ot ρ b Q P S = - Ot ρ b P Q S := by
   simp only [Ot, crF, scF, C3.sub]; ring
 
-theorem star_y (tm hm sm km ρ b : ℝ) :
+private theorem star_y (tm hm sm km ρ b : ℝ) :
     Ot ρ b (pM tm hm) (pN sm km) pB =
       Ot ρ b pV (pM tm hm) (pN sm km) + (1 + ρ) * (km - hm) + ρ * b * tm := by
   simp only [Ot, crF, scF, C3.sub, pV, pM, pB, pN]; ring
@@ -1020,7 +1020,7 @@ theorem star_y (tm hm sm km ρ b : ℝ) :
 section
 variable {tp tm hm sp kp sm km ρ b lam : ℝ}
 
-theorem starD (H : FPar tp tm hm sp kp sm km ρ b lam)
+private theorem starD (H : FPar tp tm hm sp kp sm km ρ b lam)
     (hx : Ot ρ b pV (pM tm hm) (pN sm km) < 0) (hz : 0 ≤ Ot ρ b (pM tm hm) pB (pN sm km)) :
     Lx ρ b lam (pN sm km) (pM tm hm) (pU tp b) ∧ Lx ρ b lam (pN sm km) (pM tm hm) (pW sp kp) ∧
       Lx ρ b lam (pN sm km) (pM tm hm) pA := by
@@ -1041,7 +1041,7 @@ theorem starD (H : FPar tp tm hm sp kp sm km ρ b lam)
     rw [mul_zero, Ot_swap12, mul_neg, star_A]
     linarith only [mul_pos hρ (neg_pos.2 hx), mul_pos hρ (mul_pos hb (neg_pos.2 hΔ)), hz]
 
-theorem starC (H : FPar tp tm hm sp kp sm km ρ b lam)
+private theorem starC (H : FPar tp tm hm sp kp sm km ρ b lam)
     (hx : Lx ρ b lam pV (pM tm hm) (pN sm km)) (hy : Lx ρ b lam (pM tm hm) (pN sm km) pB) :
     Lx ρ b lam (pM tm hm) (pN sm km) (pU tp b) ∧ Lx ρ b lam (pM tm hm) (pN sm km) (pW sp kp) ∧
       Lx ρ b lam (pM tm hm) (pN sm km) pA := by
@@ -1121,7 +1121,7 @@ end
 section
 variable {tp tm hm sp kp sm km ρ b lam : ℝ}
 
-theorem rimFA_cyc (H : FPar tp tm hm sp kp sm km ρ b lam)
+private theorem rimFA_cyc (H : FPar tp tm hm sp kp sm km ρ b lam)
  :
     ∀ i j : ZMod 4, j ≠ i → j ≠ i + 1 →
       CaseC09.ST (-1) (uF ρ b) (dF lam) (((quad pV (pM tm hm) pB (pU tp b)) (i + 1)).sub ((quad pV (pM tm hm) pB (pU tp b)) i))
@@ -1161,7 +1161,7 @@ theorem rimFA_cyc (H : FPar tp tm hm sp kp sm km ρ b lam)
     | (apply Lx_rot; assumption)
     | (apply Lx_rot; apply Lx_rot; assumption)
 
-theorem rimFA_restW (H : FPar tp tm hm sp kp sm km ρ b lam)
+private theorem rimFA_restW (H : FPar tp tm hm sp kp sm km ρ b lam)
     (hw : Lx ρ b lam (pU tp b) pV (pW sp kp)) :
     ∀ i : ZMod 4,
       CaseC09.ST (-1) (uF ρ b) (dF lam) (((quad pV (pM tm hm) pB (pU tp b)) (i + 1)).sub ((quad pV (pM tm hm) pB (pU tp b)) i))
@@ -1195,7 +1195,7 @@ theorem rimFA_restW (H : FPar tp tm hm sp kp sm km ρ b lam)
     first
     | assumption
 
-theorem rimFA_restN (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Lx ρ b lam pV (pM tm hm) (pN sm km)) (hz : Lx ρ b lam (pM tm hm) pB (pN sm km))
+private theorem rimFA_restN (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Lx ρ b lam pV (pM tm hm) (pN sm km)) (hz : Lx ρ b lam (pM tm hm) pB (pN sm km))
  :
     ∀ i : ZMod 4,
       CaseC09.ST (-1) (uF ρ b) (dF lam) (((quad pV (pM tm hm) pB (pU tp b)) (i + 1)).sub ((quad pV (pM tm hm) pB (pU tp b)) i))
@@ -1231,7 +1231,7 @@ theorem rimFA_restN (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Lx ρ b lam p
     | (apply Lx_rot; assumption)
     | (apply Lx_rot; apply Lx_rot; assumption)
 
-theorem rimFA_restA (H : FPar tp tm hm sp kp sm km ρ b lam)
+private theorem rimFA_restA (H : FPar tp tm hm sp kp sm km ρ b lam)
  :
     ∀ i : ZMod 4,
       CaseC09.ST (-1) (uF ρ b) (dF lam) (((quad pV (pM tm hm) pB (pU tp b)) (i + 1)).sub ((quad pV (pM tm hm) pB (pU tp b)) i))
@@ -1266,7 +1266,7 @@ theorem rimFA_restA (H : FPar tp tm hm sp kp sm km ρ b lam)
     | assumption
     | (apply Lx_rot; apply Lx_rot; assumption)
 
-theorem rimFB_cyc (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Ot ρ b pV (pM tm hm) (pN sm km) < 0)
+private theorem rimFB_cyc (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Ot ρ b pV (pM tm hm) (pN sm km) < 0)
  :
     ∀ i j : ZMod 4, j ≠ i → j ≠ i + 1 →
       CaseC09.ST (-1) (uF ρ b) (dF lam) (((quad pV (pN sm km) pB (pU tp b)) (i + 1)).sub ((quad pV (pN sm km) pB (pU tp b)) i))
@@ -1307,7 +1307,7 @@ theorem rimFB_cyc (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Ot ρ b pV (pM 
     | (apply Lx_rot; assumption)
     | (apply Lx_rot; apply Lx_rot; assumption)
 
-theorem rimFB_restW (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Ot ρ b pV (pM tm hm) (pN sm km) < 0)
+private theorem rimFB_restW (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Ot ρ b pV (pM tm hm) (pN sm km) < 0)
     (hw : Lx ρ b lam (pU tp b) pV (pW sp kp)) :
     ∀ i : ZMod 4,
       CaseC09.ST (-1) (uF ρ b) (dF lam) (((quad pV (pN sm km) pB (pU tp b)) (i + 1)).sub ((quad pV (pN sm km) pB (pU tp b)) i))
@@ -1342,7 +1342,7 @@ theorem rimFB_restW (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Ot ρ b pV (p
     first
     | assumption
 
-theorem rimFB_restM (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Ot ρ b pV (pM tm hm) (pN sm km) < 0) (hz : Lx ρ b lam (pN sm km) pB (pM tm hm))
+private theorem rimFB_restM (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Ot ρ b pV (pM tm hm) (pN sm km) < 0) (hz : Lx ρ b lam (pN sm km) pB (pM tm hm))
  :
     ∀ i : ZMod 4,
       CaseC09.ST (-1) (uF ρ b) (dF lam) (((quad pV (pN sm km) pB (pU tp b)) (i + 1)).sub ((quad pV (pN sm km) pB (pU tp b)) i))
@@ -1379,7 +1379,7 @@ theorem rimFB_restM (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Ot ρ b pV (p
     | (apply Lx_rot; assumption)
     | (apply Lx_rot; apply Lx_rot; assumption)
 
-theorem rimFB_restA (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Ot ρ b pV (pM tm hm) (pN sm km) < 0)
+private theorem rimFB_restA (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Ot ρ b pV (pM tm hm) (pN sm km) < 0)
  :
     ∀ i : ZMod 4,
       CaseC09.ST (-1) (uF ρ b) (dF lam) (((quad pV (pN sm km) pB (pU tp b)) (i + 1)).sub ((quad pV (pN sm km) pB (pU tp b)) i))
@@ -1415,7 +1415,7 @@ theorem rimFB_restA (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Ot ρ b pV (p
     | assumption
     | (apply Lx_rot; apply Lx_rot; assumption)
 
-theorem rimFC_cyc (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Lx ρ b lam pV (pM tm hm) (pN sm km)) (hz : Lx ρ b lam (pM tm hm) (pN sm km) pB)
+private theorem rimFC_cyc (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Lx ρ b lam pV (pM tm hm) (pN sm km)) (hz : Lx ρ b lam (pM tm hm) (pN sm km) pB)
  :
     ∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 →
       CaseC09.ST (-1) (uF ρ b) (dF lam) (((quint pV (pM tm hm) (pN sm km) pB (pU tp b)) (i + 1)).sub ((quint pV (pM tm hm) (pN sm km) pB (pU tp b)) i))
@@ -1454,7 +1454,7 @@ theorem rimFC_cyc (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Lx ρ b lam pV 
     | (apply Lx_rot; assumption)
     | (apply Lx_rot; apply Lx_rot; assumption)
 
-theorem rimFC_restW (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Lx ρ b lam pV (pM tm hm) (pN sm km)) (hz : Lx ρ b lam (pM tm hm) (pN sm km) pB)
+private theorem rimFC_restW (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Lx ρ b lam pV (pM tm hm) (pN sm km)) (hz : Lx ρ b lam (pM tm hm) (pN sm km) pB)
     (hw : Lx ρ b lam (pU tp b) pV (pW sp kp)) :
     ∀ i : ZMod 5,
       CaseC09.ST (-1) (uF ρ b) (dF lam) (((quint pV (pM tm hm) (pN sm km) pB (pU tp b)) (i + 1)).sub ((quint pV (pM tm hm) (pN sm km) pB (pU tp b)) i))
@@ -1489,7 +1489,7 @@ theorem rimFC_restW (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Lx ρ b lam p
     first
     | assumption
 
-theorem rimFC_restA (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Lx ρ b lam pV (pM tm hm) (pN sm km)) (hz : Lx ρ b lam (pM tm hm) (pN sm km) pB)
+private theorem rimFC_restA (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Lx ρ b lam pV (pM tm hm) (pN sm km)) (hz : Lx ρ b lam (pM tm hm) (pN sm km) pB)
  :
     ∀ i : ZMod 5,
       CaseC09.ST (-1) (uF ρ b) (dF lam) (((quint pV (pM tm hm) (pN sm km) pB (pU tp b)) (i + 1)).sub ((quint pV (pM tm hm) (pN sm km) pB (pU tp b)) i))
@@ -1525,7 +1525,7 @@ theorem rimFC_restA (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Lx ρ b lam p
     | assumption
     | (apply Lx_rot; apply Lx_rot; assumption)
 
-theorem rimFD_cyc (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Ot ρ b pV (pM tm hm) (pN sm km) < 0) (hz : Lx ρ b lam (pM tm hm) pB (pN sm km))
+private theorem rimFD_cyc (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Ot ρ b pV (pM tm hm) (pN sm km) < 0) (hz : Lx ρ b lam (pM tm hm) pB (pN sm km))
  :
     ∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 →
       CaseC09.ST (-1) (uF ρ b) (dF lam) (((quint pV (pN sm km) (pM tm hm) pB (pU tp b)) (i + 1)).sub ((quint pV (pN sm km) (pM tm hm) pB (pU tp b)) i))
@@ -1567,7 +1567,7 @@ theorem rimFD_cyc (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Ot ρ b pV (pM 
     | (apply Lx_rot; assumption)
     | (apply Lx_rot; apply Lx_rot; assumption)
 
-theorem rimFD_restW (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Ot ρ b pV (pM tm hm) (pN sm km) < 0) (hz : Lx ρ b lam (pM tm hm) pB (pN sm km))
+private theorem rimFD_restW (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Ot ρ b pV (pM tm hm) (pN sm km) < 0) (hz : Lx ρ b lam (pM tm hm) pB (pN sm km))
     (hw : Lx ρ b lam (pU tp b) pV (pW sp kp)) :
     ∀ i : ZMod 5,
       CaseC09.ST (-1) (uF ρ b) (dF lam) (((quint pV (pN sm km) (pM tm hm) pB (pU tp b)) (i + 1)).sub ((quint pV (pN sm km) (pM tm hm) pB (pU tp b)) i))
@@ -1603,7 +1603,7 @@ theorem rimFD_restW (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Ot ρ b pV (p
     first
     | assumption
 
-theorem rimFD_restA (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Ot ρ b pV (pM tm hm) (pN sm km) < 0) (hz : Lx ρ b lam (pM tm hm) pB (pN sm km))
+private theorem rimFD_restA (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Ot ρ b pV (pM tm hm) (pN sm km) < 0) (hz : Lx ρ b lam (pM tm hm) pB (pN sm km))
  :
     ∀ i : ZMod 5,
       CaseC09.ST (-1) (uF ρ b) (dF lam) (((quint pV (pN sm km) (pM tm hm) pB (pU tp b)) (i + 1)).sub ((quint pV (pN sm km) (pM tm hm) pB (pU tp b)) i))
@@ -1644,27 +1644,27 @@ end
 
 set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
-theorem robust_cycF5 {a c m : ℝ} (ha : a < 0) (hc : c < m) (hm : 0 < m) :
+private theorem robust_cycF5 {a c m : ℝ} (ha : a < 0) (hc : c < m) (hm : 0 < m) :
     IsRobustUnimodal (k := 5) (fun i : ZMod 5 => ![0, a, c, m, m] i) := by
   refine Minimality.isRobustUnimodal_vec5 ?_ ?_ ?_ ?_ ?_
     <;> refine ⟨fun ⟨_, _, _, _⟩ => ?_, fun ⟨_, _, _, _⟩ => ?_⟩
     <;> linarith
 
-theorem Tt_MBN (lam tm hm sm km : ℝ) :
+private theorem Tt_MBN (lam tm hm sm km : ℝ) :
     Tt lam (pM tm hm) pB (pN sm km) = (hm * (1 - sm) - km - tm * km) + lam * tm * (1 - sm) := by
   simp only [Tt, Dc, dF, C3.sub, pM, pB, pN]; ring
 
-theorem Ot_NBM (ρ b tm hm sm km : ℝ) :
+private theorem Ot_NBM (ρ b tm hm sm km : ℝ) :
     Ot ρ b (pN sm km) pB (pM tm hm) = - Ot ρ b (pM tm hm) pB (pN sm km) := by
   simp only [Ot, crF, scF, C3.sub, pM, pB, pN]; ring
 
-theorem Tt_NBM (lam tm hm sm km : ℝ) :
+private theorem Tt_NBM (lam tm hm sm km : ℝ) :
     Tt lam (pN sm km) pB (pM tm hm) = - Tt lam (pM tm hm) pB (pN sm km) := by
   simp only [Tt, Dc, dF, C3.sub, pM, pB, pN]; ring
 
 /-- Choice of the tilt: for every valid `lam1`, either `lam1` or `lam1 / 2` makes `z = O(m1-,xb,m2-)`
 lexicographically positive or negative. -/
-theorem lam_choice {tp tm hm sp kp sm km ρ b lam1 : ℝ}
+private theorem lam_choice {tp tm hm sp kp sm km ρ b lam1 : ℝ}
     (H : FPar tp tm hm sp kp sm km ρ b lam1) :
     (Lx ρ b lam1 (pM tm hm) pB (pN sm km) ∨ Lx ρ b lam1 (pN sm km) pB (pM tm hm)) ∨
       (FPar tp tm hm sp kp sm km ρ b (lam1 / 2) ∧ Lx ρ b (lam1 / 2) (pN sm km) pB (pM tm hm)) := by
@@ -1699,7 +1699,7 @@ is the orientation of `(U, W, V)`.  New fixed-sign triples: `lx_UWV, lx_VAW, lx_
 section
 variable {tp tm hm sp kp sm km ρ b lam : ℝ}
 
-theorem sR_lt (H : FPar tp tm hm sp kp sm km ρ b lam)
+private theorem sR_lt (H : FPar tp tm hm sp kp sm km ρ b lam)
     (hW : Ot ρ b (pU tp b) pV (pW sp kp) < 0) : sp * (1 + ρ) < tp := by
   fpre H
   have e : Ot ρ b (pU tp b) pV (pW sp kp) = b * (1 - tp) * sp * (1 + ρ) - tp * kp + tp * sp * (ρ * b) := by
@@ -1709,13 +1709,13 @@ theorem sR_lt (H : FPar tp tm hm sp kp sm km ρ b lam)
   push Not at hc
   linarith only [mul_pos hb a1, mul_pos hb hsp, mul_nonneg hb.le (sub_nonneg.2 hc), mul_pos hb (mul_pos hsp hρ), mul_pos htp r3, mul_nonneg a1.le (mul_nonneg hb.le (sub_nonneg.2 hc)), hW]
 
-theorem lx_UWV (_H : FPar tp tm hm sp kp sm km ρ b lam)
+private theorem lx_UWV (_H : FPar tp tm hm sp kp sm km ρ b lam)
     (hW : Ot ρ b (pU tp b) pV (pW sp kp) < 0) : Lx ρ b lam (pU tp b) (pW sp kp) pV := by
   refine Lx_of_pos ?_
   have : Ot ρ b (pU tp b) (pW sp kp) pV = - Ot ρ b (pU tp b) pV (pW sp kp) := Ot_swap _ _ _ _ _
   rw [this]; linarith only [hW]
 
-theorem lx_VAW (H : FPar tp tm hm sp kp sm km ρ b lam)
+private theorem lx_VAW (H : FPar tp tm hm sp kp sm km ρ b lam)
     (hW : Ot ρ b (pU tp b) pV (pW sp kp) < 0) : Lx ρ b lam pV pA (pW sp kp) := by
   fpre H
   refine Lx_of_pos ?_
@@ -1728,7 +1728,7 @@ theorem lx_VAW (H : FPar tp tm hm sp kp sm km ρ b lam)
   push Not at hc
   linarith only [mul_pos hb a1, mul_pos hb hsp, mul_pos (mul_pos hb a1) hsp, mul_pos (mul_pos hb a1) (mul_pos hsp hρ), mul_nonneg htp.le (sub_nonneg.2 hc), hW]
 
-theorem lx_UWA (H : FPar tp tm hm sp kp sm km ρ b lam)
+private theorem lx_UWA (H : FPar tp tm hm sp kp sm km ρ b lam)
     (hW : Ot ρ b (pU tp b) pV (pW sp kp) < 0) : Lx ρ b lam (pU tp b) (pW sp kp) pA := by
   have hs := sR_lt H hW
   fpre H
@@ -1739,7 +1739,7 @@ theorem lx_UWA (H : FPar tp tm hm sp kp sm km ρ b lam)
   have : b * (1 - tp) * (1 - sp * (1 + ρ)) - (kp - sp * (ρ * b)) * (1 - tp) = (1 - tp) * (b * (1 - sp) - kp) := by ring
   rw [this]; positivity
 
-theorem lx_UWN (H : FPar tp tm hm sp kp sm km ρ b lam)
+private theorem lx_UWN (H : FPar tp tm hm sp kp sm km ρ b lam)
     (hW : Ot ρ b (pU tp b) pV (pW sp kp) < 0) : Lx ρ b lam (pU tp b) (pW sp kp) (pN sm km) := by
   have hs := sR_lt H hW
   fpre H
@@ -1762,7 +1762,7 @@ theorem lx_UWN (H : FPar tp tm hm sp kp sm km ρ b lam)
       linarith only [h1, h2]
     exact pos_of_mul_pos_right h3 htp.le
 
-theorem lx_MUW (H : FPar tp tm hm sp kp sm km ρ b lam)
+private theorem lx_MUW (H : FPar tp tm hm sp kp sm km ρ b lam)
     (hW : Ot ρ b (pU tp b) pV (pW sp kp) < 0) : Lx ρ b lam (pM tm hm) (pU tp b) (pW sp kp) := by
   have hs := sR_lt H hW
   fpre H
@@ -1776,7 +1776,7 @@ theorem lx_MUW (H : FPar tp tm hm sp kp sm km ρ b lam)
   have hr : tp * (b * (1 - sp) - kp) < b * (tp - sp * (1 + ρ)) := by linarith only [hW]
   have hd : 0 < tp - sp * (1 + ρ) := by linarith only [hs]
   linarith only [mul_nonneg (sub_nonneg.2 hbm) hd.le, mul_pos htm r3, hW]
-theorem rimAP_cyc (H : FPar tp tm hm sp kp sm km ρ b lam)
+private theorem rimAP_cyc (H : FPar tp tm hm sp kp sm km ρ b lam)
     (hW : Ot ρ b (pU tp b) pV (pW sp kp) < 0) :
     ∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 →
       CaseC09.ST (-1) (uF ρ b) (dF lam) (((quint pV (pM tm hm) pB (pU tp b) (pW sp kp)) (i + 1)).sub ((quint pV (pM tm hm) pB (pU tp b) (pW sp kp)) i))
@@ -1821,7 +1821,7 @@ theorem rimAP_cyc (H : FPar tp tm hm sp kp sm km ρ b lam)
     | (apply Lx_rot; assumption)
     | (apply Lx_rot; apply Lx_rot; assumption)
 
-theorem rimAP_restN (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Lx ρ b lam pV (pM tm hm) (pN sm km)) (hz : Lx ρ b lam (pM tm hm) pB (pN sm km))
+private theorem rimAP_restN (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Lx ρ b lam pV (pM tm hm) (pN sm km)) (hz : Lx ρ b lam (pM tm hm) pB (pN sm km))
     (hW : Ot ρ b (pU tp b) pV (pW sp kp) < 0) :
     ∀ i : ZMod 5,
       CaseC09.ST (-1) (uF ρ b) (dF lam) (((quint pV (pM tm hm) pB (pU tp b) (pW sp kp)) (i + 1)).sub ((quint pV (pM tm hm) pB (pU tp b) (pW sp kp)) i))
@@ -1862,7 +1862,7 @@ theorem rimAP_restN (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Lx ρ b lam p
     | (apply Lx_rot; assumption)
     | (apply Lx_rot; apply Lx_rot; assumption)
 
-theorem rimAP_restA (H : FPar tp tm hm sp kp sm km ρ b lam)
+private theorem rimAP_restA (H : FPar tp tm hm sp kp sm km ρ b lam)
     (hW : Ot ρ b (pU tp b) pV (pW sp kp) < 0) :
     ∀ i : ZMod 5,
       CaseC09.ST (-1) (uF ρ b) (dF lam) (((quint pV (pM tm hm) pB (pU tp b) (pW sp kp)) (i + 1)).sub ((quint pV (pM tm hm) pB (pU tp b) (pW sp kp)) i))
@@ -1902,7 +1902,7 @@ theorem rimAP_restA (H : FPar tp tm hm sp kp sm km ρ b lam)
     | assumption
     | (apply Lx_rot; apply Lx_rot; assumption)
 
-theorem rimBP_cyc (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Ot ρ b pV (pM tm hm) (pN sm km) < 0)
+private theorem rimBP_cyc (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Ot ρ b pV (pM tm hm) (pN sm km) < 0)
     (hW : Ot ρ b (pU tp b) pV (pW sp kp) < 0) :
     ∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 →
       CaseC09.ST (-1) (uF ρ b) (dF lam) (((quint pV (pN sm km) pB (pU tp b) (pW sp kp)) (i + 1)).sub ((quint pV (pN sm km) pB (pU tp b) (pW sp kp)) i))
@@ -1948,7 +1948,7 @@ theorem rimBP_cyc (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Ot ρ b pV (pM 
     | (apply Lx_rot; assumption)
     | (apply Lx_rot; apply Lx_rot; assumption)
 
-theorem rimBP_restM (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Ot ρ b pV (pM tm hm) (pN sm km) < 0) (hz : Lx ρ b lam (pN sm km) pB (pM tm hm))
+private theorem rimBP_restM (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Ot ρ b pV (pM tm hm) (pN sm km) < 0) (hz : Lx ρ b lam (pN sm km) pB (pM tm hm))
     (hW : Ot ρ b (pU tp b) pV (pW sp kp) < 0) :
     ∀ i : ZMod 5,
       CaseC09.ST (-1) (uF ρ b) (dF lam) (((quint pV (pN sm km) pB (pU tp b) (pW sp kp)) (i + 1)).sub ((quint pV (pN sm km) pB (pU tp b) (pW sp kp)) i))
@@ -1990,7 +1990,7 @@ theorem rimBP_restM (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Ot ρ b pV (p
     | (apply Lx_rot; assumption)
     | (apply Lx_rot; apply Lx_rot; assumption)
 
-theorem rimBP_restA (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Ot ρ b pV (pM tm hm) (pN sm km) < 0)
+private theorem rimBP_restA (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Ot ρ b pV (pM tm hm) (pN sm km) < 0)
     (hW : Ot ρ b (pU tp b) pV (pW sp kp) < 0) :
     ∀ i : ZMod 5,
       CaseC09.ST (-1) (uF ρ b) (dF lam) (((quint pV (pN sm km) pB (pU tp b) (pW sp kp)) (i + 1)).sub ((quint pV (pN sm km) pB (pU tp b) (pW sp kp)) i))
@@ -2031,7 +2031,7 @@ theorem rimBP_restA (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Ot ρ b pV (p
     | assumption
     | (apply Lx_rot; apply Lx_rot; assumption)
 
-theorem rimCP_cyc (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Lx ρ b lam pV (pM tm hm) (pN sm km)) (hz : Lx ρ b lam (pM tm hm) (pN sm km) pB)
+private theorem rimCP_cyc (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Lx ρ b lam pV (pM tm hm) (pN sm km)) (hz : Lx ρ b lam (pM tm hm) (pN sm km) pB)
     (hW : Ot ρ b (pU tp b) pV (pW sp kp) < 0) :
     ∀ i j : ZMod 6, j ≠ i → j ≠ i + 1 →
       CaseC09.ST (-1) (uF ρ b) (dF lam) (((hex6 pV (pM tm hm) (pN sm km) pB (pU tp b) (pW sp kp)) (i + 1)).sub ((hex6 pV (pM tm hm) (pN sm km) pB (pU tp b) (pW sp kp)) i))
@@ -2077,7 +2077,7 @@ theorem rimCP_cyc (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Lx ρ b lam pV 
     | (apply Lx_rot; assumption)
     | (apply Lx_rot; apply Lx_rot; assumption)
 
-theorem rimCP_restA (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Lx ρ b lam pV (pM tm hm) (pN sm km)) (hz : Lx ρ b lam (pM tm hm) (pN sm km) pB)
+private theorem rimCP_restA (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Lx ρ b lam pV (pM tm hm) (pN sm km)) (hz : Lx ρ b lam (pM tm hm) (pN sm km) pB)
     (hW : Ot ρ b (pU tp b) pV (pW sp kp) < 0) :
     ∀ i : ZMod 6,
       CaseC09.ST (-1) (uF ρ b) (dF lam) (((hex6 pV (pM tm hm) (pN sm km) pB (pU tp b) (pW sp kp)) (i + 1)).sub ((hex6 pV (pM tm hm) (pN sm km) pB (pU tp b) (pW sp kp)) i))
@@ -2118,7 +2118,7 @@ theorem rimCP_restA (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Lx ρ b lam p
     | assumption
     | (apply Lx_rot; apply Lx_rot; assumption)
 
-theorem rimDP_cyc (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Ot ρ b pV (pM tm hm) (pN sm km) < 0) (hz : Lx ρ b lam (pM tm hm) pB (pN sm km))
+private theorem rimDP_cyc (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Ot ρ b pV (pM tm hm) (pN sm km) < 0) (hz : Lx ρ b lam (pM tm hm) pB (pN sm km))
     (hW : Ot ρ b (pU tp b) pV (pW sp kp) < 0) :
     ∀ i j : ZMod 6, j ≠ i → j ≠ i + 1 →
       CaseC09.ST (-1) (uF ρ b) (dF lam) (((hex6 pV (pN sm km) (pM tm hm) pB (pU tp b) (pW sp kp)) (i + 1)).sub ((hex6 pV (pN sm km) (pM tm hm) pB (pU tp b) (pW sp kp)) i))
@@ -2165,7 +2165,7 @@ theorem rimDP_cyc (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Ot ρ b pV (pM 
     | (apply Lx_rot; assumption)
     | (apply Lx_rot; apply Lx_rot; assumption)
 
-theorem rimDP_restA (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Ot ρ b pV (pM tm hm) (pN sm km) < 0) (hz : Lx ρ b lam (pM tm hm) pB (pN sm km))
+private theorem rimDP_restA (H : FPar tp tm hm sp kp sm km ρ b lam) (hx : Ot ρ b pV (pM tm hm) (pN sm km) < 0) (hz : Lx ρ b lam (pM tm hm) pB (pN sm km))
     (hW : Ot ρ b (pU tp b) pV (pW sp kp) < 0) :
     ∀ i : ZMod 6,
       CaseC09.ST (-1) (uF ρ b) (dF lam) (((hex6 pV (pN sm km) (pM tm hm) pB (pU tp b) (pW sp kp)) (i + 1)).sub ((hex6 pV (pN sm km) (pM tm hm) pB (pU tp b) (pW sp kp)) i))
@@ -2211,7 +2211,7 @@ end
 
 set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
-theorem robust_cycP5 {a m w : ℝ} (ha : a < 0) (hw : 0 < w) (hwm : w < m) :
+private theorem robust_cycP5 {a m w : ℝ} (ha : a < 0) (hw : 0 < w) (hwm : w < m) :
     IsRobustUnimodal (k := 5) (fun i : ZMod 5 => ![0, a, m, m, w] i) := by
   refine Minimality.isRobustUnimodal_vec5 ?_ ?_ ?_ ?_ ?_
     <;> refine ⟨fun ⟨_, _, _, _⟩ => ?_, fun ⟨_, _, _, _⟩ => ?_⟩
@@ -2219,7 +2219,7 @@ theorem robust_cycP5 {a m w : ℝ} (ha : a < 0) (hw : 0 < w) (hwm : w < m) :
 
 set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
-theorem robust_cycP6 {a c m w : ℝ} (ha : a < 0) (hc : c < m) (hw : 0 < w) (hwm : w < m) :
+private theorem robust_cycP6 {a c m w : ℝ} (ha : a < 0) (hc : c < m) (hw : 0 < w) (hwm : w < m) :
     IsRobustUnimodal (k := 6) (fun i : ZMod 6 => ![0, a, c, m, m, w] i) := by
   refine Minimality.isRobustUnimodal_vec6 ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
     <;> refine ⟨fun ⟨_, _, _, _⟩ => ?_, fun ⟨_, _, _, _⟩ => ?_⟩
@@ -2245,7 +2245,7 @@ def EW : Prop := F.QW ∧ F.S.am * F.S.sm = F.S.ap * F.S.sp ∧ F.S.tp * F.S.sm 
 /-- `A12 = A11` and `A12 = A22` is impossible (it would give `u1 = u2`): proof by
 `Fintype.linearIndependent_iff` with the coefficients `![1, -1, 0]`, and
 `⟪u1 - u2, u1 - u2⟫ = a11 - 2 a12 + a22`. -/
-theorem not_a12_eq_both (h1 : F.a12 = F.a11) (h2 : F.a12 = F.a22) : False := by
+private theorem not_a12_eq_both (h1 : F.a12 = F.a11) (h2 : F.a12 = F.a22) : False := by
   have h : ⟪x 3 - x 4, x 3 - x 4⟫ = 0 := by
     have e1 : F.a11 = ⟪x 3 - x 5, x 3 - x 5⟫ := rfl
     have e2 : F.a22 = ⟪x 4 - x 5, x 4 - x 5⟫ := rfl
@@ -2265,10 +2265,10 @@ theorem not_a12_eq_both (h1 : F.a12 = F.a11) (h2 : F.a12 = F.a22) : False := by
     exact h0)
   exact one_ne_zero this.1
 
-theorem a12_lt_a11_of_eq_a22 (h : F.a12 = F.a22) : F.a12 < F.a11 :=
+private theorem a12_lt_a11_of_eq_a22 (h : F.a12 = F.a22) : F.a12 < F.a11 :=
   lt_of_le_of_ne F.A12_le_A11 fun h1 => F.not_a12_eq_both h1 h
 
-theorem a11_lt_a22_of_eq (h : F.a12 = F.a11) : F.a11 < F.a22 :=
+private theorem a11_lt_a22_of_eq (h : F.a12 = F.a11) : F.a11 < F.a22 :=
   lt_of_le_of_ne (h ▸ F.A12_le_A22) fun h2 => F.not_a12_eq_both h (h.trans h2)
 
 /-! ### Group E-A: Theorem E and Corollaries E1, E2 (edge view `m1+ - xb`; PROOFS 37.1)
@@ -2281,14 +2281,14 @@ Sector `Q_H = {D1a > 0, D1b > 0}`: rim `(v, m1-, xa, m1+, m2+) = (5, 6, 3, 0, 1)
 route (`rupert_rim_rob`), not fixed tilts. -/
 
 /-- Depths at `u1 = (tp, -1, hp)` of explicit coordinates. -/
-theorem GGc_u1 (a b c : ℝ) :
+private theorem GGc_u1 (a b c : ℝ) :
     F.toFrame7.GG ⟨a, b, c⟩ ⟨F.S.tp, -1, F.S.hp⟩ =
       F.a11 * (a * F.S.tp) + F.a12 * (a * (-1) + F.S.tp * b) + F.a22 * (b * (-1)) +
         F.gg * (c * F.S.hp) := by
   rw [F.GG_eq]
 
 /-- Rim (H) `(v, m1-, xa, m1+, m2+)` at the edge view `u1` with tilt `(d1, 0, d3)`, robust depths. -/
-theorem rimH_rupert (d1 d3 : ℝ) (hDa : 0 < -F.S.hp * d1 - (1 - F.S.tp) * d3)
+private theorem rimH_rupert (d1 d3 : ℝ) (hDa : 0 < -F.S.hp * d1 - (1 - F.S.tp) * d3)
     (hDb : 0 < -((F.S.kp - F.S.hp * (1 - F.S.sp)) * d1 + F.S.tp * (1 - F.S.sp) * d3))
     (hc : F.S.cm < F.S.A1 * F.S.tp)
     (hz : IsRobustUnimodal (k := 5) fun i : ZMod 5 =>
@@ -2361,7 +2361,7 @@ theorem thmE (hi : F.a11 * F.S.tp - F.gg * F.S.am * F.S.hp > F.a12)
   nlinarith only [mul_pos hg (mul_pos F.S.hp_pos F.S.hm_pos), F.S.tm_lt, e2]
 
 /-- `ii` of Theorem E for `L_M'` (the computation of Corollary E1; no `c- < d+` needed). -/
-theorem hii_of_LMp (hL : F.LMp) :
+private theorem hii_of_LMp (hL : F.LMp) :
     F.S.tp * (F.a11 * F.S.tp - F.a12) + F.gg * F.S.hp ^ 2 >
       -F.S.sp * (F.a22 - F.a12 * F.S.tp) + F.gg * F.S.hp * F.S.kp := by
   obtain ⟨hd, -, -, hamc, -, hi, hcm, -⟩ := hL
@@ -2404,7 +2404,7 @@ theorem thmE1 (hL : F.LMp) (hlt : F.S.cm < F.S.dp) : IsRupert (Finset.univ.image
 
 /-- The equalities of the window end `c- = d+` (`L_M'`): `h+ = a+ t+`, `h- = a- t-`,
 `k+ = A1 t+ (1 - s+)`, `k- = s- A1 t+`, and the two roofs. -/
-theorem e2_shape (hL : F.LMp) (heq : F.S.cm = F.S.dp) :
+private theorem e2_shape (hL : F.LMp) (heq : F.S.cm = F.S.dp) :
     F.S.hp = F.S.ap * F.S.tp ∧ F.S.hm = F.S.am * F.S.tm ∧
       F.S.kp = (F.S.ap + F.S.am) * F.S.tp * (1 - F.S.sp) ∧
       F.S.km = F.S.sm * ((F.S.ap + F.S.am) * F.S.tp) ∧
@@ -2426,7 +2426,7 @@ theorem e2_shape (hL : F.LMp) (heq : F.S.cm = F.S.dp) :
 
 /-- The metric facts at the window end: `A22 = g d- d+`, `beta1 := A22 - A12 t+ = g d- h+`,
 `d-(1 - s-) = d+ s-`, and `z(m2+)(1 - s-) = g h+ d+ (1 - s+ - s-)`. -/
-theorem e2_metric (hL : F.LMp) (heq : F.S.cm = F.S.dp) :
+private theorem e2_metric (hL : F.LMp) (heq : F.S.cm = F.S.dp) :
     F.a22 - F.a12 * F.S.tp = F.gg * F.S.dm * F.S.hp ∧
       (-F.S.sp * (F.a22 - F.a12 * F.S.tp) + F.gg * F.S.hp * F.S.kp) * (1 - F.S.sm) =
         F.gg * F.S.hp * F.S.dp * (1 - F.S.sp - F.S.sm) := by
@@ -2452,7 +2452,7 @@ theorem e2_metric (hL : F.LMp) (heq : F.S.cm = F.S.dp) :
   linear_combination (-F.S.sp) * e
 
 /-- Depths of `m1-` and `xa` (from `Z1 > X`): `0 < z(m1-) < z(xa)`. -/
-theorem depth_basic (hi : F.a11 * F.S.tp - F.gg * F.S.am * F.S.hp > F.a12) :
+private theorem depth_basic (hi : F.a11 * F.S.tp - F.gg * F.S.am * F.S.hp > F.a12) :
     0 < F.S.tm * (F.a11 * F.S.tp - F.a12) - F.gg * F.S.hp * F.S.hm ∧
       F.S.tm * (F.a11 * F.S.tp - F.a12) - F.gg * F.S.hp * F.S.hm < F.a11 * F.S.tp - F.a12 := by
   have hg := F.g_pos
@@ -2469,7 +2469,7 @@ theorem depth_basic (hi : F.a11 * F.S.tp - F.gg * F.S.am * F.S.hp > F.a12) :
 
 /-- Rim `(v, m2-, m1-, xa, m1+, m2+) = (5,2,6,3,0,1)` at `u1` with tilt `(d1, 0, d3)` on `Q_H`
 at the window end `c- = d+`, robust depths. -/
-theorem rimE2a_rupert (hL : F.LMp) (heq : F.S.cm = F.S.dp) (d1 d3 : ℝ)
+private theorem rimE2a_rupert (hL : F.LMp) (heq : F.S.cm = F.S.dp) (d1 d3 : ℝ)
     (hDa : 0 < -F.S.hp * d1 - (1 - F.S.tp) * d3)
     (hDb : 0 < -((F.S.kp - F.S.hp * (1 - F.S.sp)) * d1 + F.S.tp * (1 - F.S.sp) * d3))
     (hz : IsRobustUnimodal (k := 6) fun i : ZMod 6 =>
@@ -2531,7 +2531,7 @@ theorem rimE2a_rupert (hL : F.LMp) (heq : F.S.cm = F.S.dp) (d1 d3 : ℝ)
 
 /-- Rim `(v, m1-, xa, xb, m2+) = (5,6,3,4,1)` at `u1` with tilt `(d1, 0, d3)` on `Q_H'` at the
 window end `c- = d+`, robust depths. -/
-theorem rimE2b_rupert (hL : F.LMp) (heq : F.S.cm = F.S.dp) (d1 d3 : ℝ)
+private theorem rimE2b_rupert (hL : F.LMp) (heq : F.S.cm = F.S.dp) (d1 d3 : ℝ)
     (hDa : -F.S.hp * d1 - (1 - F.S.tp) * d3 < 0)
     (hDb : 0 < (F.S.kp - F.S.hp * (1 - F.S.sp)) * d1 + F.S.tp * (1 - F.S.sp) * d3)
     (hz : IsRobustUnimodal (k := 5) fun i : ZMod 5 =>
@@ -2634,14 +2634,14 @@ On `Q`: `k+ = k-`, F2 is a parallelogram.  View `W = (0, sm, -km)`, screen `(x, 
 level edges of the depth cycles (robust patterns, new 6-cycle lemmas). -/
 
 /-- Depths at the view `W = (0, sm, -km)`. -/
-theorem GGc_W (a b c : ℝ) :
+private theorem GGc_W (a b c : ℝ) :
     F.toFrame7.GG ⟨a, b, c⟩ ⟨0, F.S.sm, -F.S.km⟩ =
       F.a11 * (a * 0) + F.a12 * (a * F.S.sm + 0 * b) + F.a22 * (b * F.S.sm) +
         F.gg * (c * -F.S.km) := by
   rw [F.GG_eq]
 
 /-- On `Q`: the metric in terms of `lam = g d-`: `A12 = lam a-`, `A22 = lam A1 t+`, `g k = lam s+`. -/
-theorem w_metric (hQ : F.QW) :
+private theorem w_metric (hQ : F.QW) :
     ∃ lam : ℝ, 0 < lam ∧ F.a12 = lam * F.S.am ∧ F.a22 = lam * ((F.S.ap + F.S.am) * F.S.tp) ∧
       F.gg * F.S.km = lam * F.S.sp := by
   obtain ⟨hL, heq, hs⟩ := hQ
@@ -2660,7 +2660,7 @@ theorem w_metric (hQ : F.QW) :
     rw [hsp, ← this]; ring
 
 /-- The depth of coordinates `(a, b, c)` at `W` on `Q`. -/
-theorem w_depth (hQ : F.QW) :
+private theorem w_depth (hQ : F.QW) :
     ∃ lam : ℝ, 0 < lam ∧ ∀ a b c : ℝ, F.toFrame7.GG ⟨a, b, c⟩ ⟨0, F.S.sm, -F.S.km⟩ =
       lam * (F.S.sm * (F.S.am * a + (F.S.ap + F.S.am) * F.S.tp * b) - F.S.sp * c) := by
   obtain ⟨lam, hl, h12, h22, hk⟩ := F.w_metric hQ
@@ -2670,7 +2670,7 @@ theorem w_depth (hQ : F.QW) :
   rw [this, hk]; ring
 
 /-- The shape facts on `Q`, as in `e2_shape`, plus `W0 (c)`. -/
-theorem w_shape (hQ : F.QW) :
+private theorem w_shape (hQ : F.QW) :
     F.S.hp = F.S.ap * F.S.tp ∧ F.S.hm = F.S.am * F.S.tm ∧
       F.S.kp = (F.S.ap + F.S.am) * F.S.tp * (1 - F.S.sp) ∧
       F.S.km = F.S.sm * ((F.S.ap + F.S.am) * F.S.tp) ∧
@@ -2699,7 +2699,7 @@ theorem w_shape (hQ : F.QW) :
 
 /-- Sector `W1`: rim `(m2-, m1-, xa, m1+, m2+, v) = (2,6,3,0,1,5)` at the view `W`, tilt
 `(d1, 0, d3)`, `d1 < 0`, `a- d1 + d3 > 0`; needs `Δ ≤ M1-` and `M1+ > 0`. -/
-theorem rimW1_rupert (hQ : F.QW) (d1 d3 : ℝ) (hd1 : d1 < 0) (hd3 : 0 < F.S.am * d1 + d3)
+private theorem rimW1_rupert (hQ : F.QW) (d1 d3 : ℝ) (hd1 : d1 < 0) (hd3 : 0 < F.S.am * d1 + d3)
     (hΔ : (F.S.ap + F.S.am) * F.S.tp * F.S.sm ≤ F.S.am * F.S.tm)
     (hM : 0 < F.S.am * F.S.sm - F.S.ap * F.S.sp) :
     IsRupert (Finset.univ.image x) := by
@@ -2758,7 +2758,7 @@ theorem rimW1_rupert (hQ : F.QW) (d1 d3 : ℝ) (hd1 : d1 < 0) (hd3 : 0 < F.S.am 
 
 /-- Sector `W2`: rim `(xb, m2-, m1-, xa, m1+, m2+) = (4,2,6,3,0,1)` at the view `W`, tilt
 `(d1, 0, d3)`, `d1 > 0`, `a- d1 + d3 > 0`; needs `M1- < Δ` and `s- < t-`. -/
-theorem rimW2_rupert (hQ : F.QW) (d1 d3 : ℝ) (hd1 : 0 < d1) (hd3 : 0 < F.S.am * d1 + d3)
+private theorem rimW2_rupert (hQ : F.QW) (d1 d3 : ℝ) (hd1 : 0 < d1) (hd3 : 0 < F.S.am * d1 + d3)
     (hΔ : F.S.am * F.S.tm < (F.S.ap + F.S.am) * F.S.tp * F.S.sm)
     (hsm : F.S.sm < F.S.tm) :
     IsRupert (Finset.univ.image x) := by
@@ -2875,7 +2875,7 @@ m2+)`; `m2-` is a corner iff `c- > A1 t+`, strictly inside iff `<`, on the side 
 
 /-- The corner relations `a+ = b- = c+` (`= a`): `hp = a t+`, `hm = a (1 - t-)`, `kp = a s+`,
 the roofs `s+ < t+`, `k- < a (1 - s-)`. -/
-theorem c_rel (hab : F.S.ap = F.S.bm) (hac : F.S.ap = F.S.cp) :
+private theorem c_rel (hab : F.S.ap = F.S.bm) (hac : F.S.ap = F.S.cp) :
     F.S.hp = F.S.ap * F.S.tp ∧ F.S.hm = F.S.ap * (1 - F.S.tm) ∧ F.S.kp = F.S.ap * F.S.sp ∧
       F.S.sp < F.S.tp ∧ F.S.km < F.S.ap * (1 - F.S.sm) := by
   have hhp : F.S.hp = F.S.ap * F.S.tp := F.S.ap_mul.symm
@@ -2893,7 +2893,7 @@ theorem c_rel (hab : F.S.ap = F.S.bm) (hac : F.S.ap = F.S.cp) :
 
 /-- Rim `(v, m2-, m1-, xa, m1+, m2+) = (5,2,6,3,0,1)` at `u1` with tilt `(0, 0, -1)` for the corner
 relations, `c- ≥ A1 t+` (`m2-` a corner or on the side), robust depths. -/
-theorem rimC6_rupert (hab : F.S.ap = F.S.bm) (hac : F.S.ap = F.S.cp)
+private theorem rimC6_rupert (hab : F.S.ap = F.S.bm) (hac : F.S.ap = F.S.cp)
     (hcge : F.S.A1 * F.S.tp ≤ F.S.cm)
     (hz : IsRobustUnimodal (k := 6) fun i : ZMod 6 =>
       ![0, -F.S.sm * (F.a22 - F.a12 * F.S.tp) - F.gg * F.S.hp * F.S.km,
@@ -3015,7 +3015,7 @@ theorem thmCz (hab : F.S.am = F.S.bp) (hac : F.S.am = F.S.cm)
 
 /-- Rim (B) `(v, m2-, xb, m1+)` at `u0` with `am = bp` (`xa` is a double of `m1+`, `m2+` strictly
 inside), tilt `(q, P, 0)`. -/
-theorem rimBe_rupert (hab : F.S.am = F.S.bp) (P q : ℝ) (hP : P < 0)
+private theorem rimBe_rupert (hab : F.S.am = F.S.bp) (P q : ℝ) (hP : P < 0)
     (hV1 : F.S.sm * F.S.hm * q + F.S.tm * F.S.km * P < 0) (hQ : 0 < q + P)
     (hQe : ∀ᶠ s in 𝓝[>] (0 : ℝ), Q4 fun i => F.toFrame7.GG
         (quad (⟨0, 0, 0⟩ : C3) ⟨0, F.S.sm, -F.S.km⟩ ⟨0, 1, 0⟩ ⟨F.S.tp, 0, F.S.hp⟩ i) ⟨F.S.tm, 0, -F.S.hm⟩ +
@@ -3100,7 +3100,7 @@ noncomputable def fMu : ℝ := F.fG * F.S.hp * F.S.bp - F.S.tp
 /-- `ρ = β / D`, `β = a22/a11 - 1`, `D = μ + 1`. -/
 noncomputable def fRho : ℝ := (F.a22 / F.a11 - 1) / (F.fMu + 1)
 
-theorem fData (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
+private theorem fData (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
     (hg : F.gg * F.S.ap * F.S.dp = F.a11) :
     0 < F.a11 ∧ 0 < F.fG ∧ 0 < F.fMu ∧ 0 < F.fRho ∧ F.S.hp = F.S.bp * (1 - F.S.tp) ∧
     F.fG * F.S.ap * F.S.dp = 1 ∧
@@ -3146,7 +3146,7 @@ noncomputable def oN2 : ℝ := (1 + F.fRho - F.S.tm) * (-F.S.km - F.S.sm * (F.fR
 noncomputable def oW : ℝ := F.S.bp * (1 - F.S.tp) * F.S.sp * (1 + F.fRho) - F.S.tp * F.S.kp +
   F.S.tp * F.S.sp * (F.fRho * F.S.bp)
 
-theorem rimFA_rupert (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
+private theorem rimFA_rupert (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
     (hg : F.gg * F.S.ap * F.S.dp = F.a11) (hb : F.S.bp ≤ F.S.am)
     (HN1 : 0 < F.oN1) (HN2 : 0 < F.oN2) (HW : 0 < F.oW) :
     IsRupert (Finset.univ.image x) := by
@@ -3202,7 +3202,7 @@ theorem rimFA_rupert (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
       have := mul_pos hG (mul_pos F.S.bp_pos F.S.hm_pos)
       linarith only [F.S.tm_pos, this]
 
-theorem fPar (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
+private theorem fPar (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
     (hg : F.gg * F.S.ap * F.S.dp = F.a11) (hb : F.S.bp ≤ F.S.am) {lam : ℝ} (hl : 0 < lam)
     (hlW : lam * F.S.tp * F.S.sp < F.S.bp * (1 - F.S.tp) * F.S.sp + F.S.tp * F.S.kp) :
     FPar F.S.tp F.S.tm F.S.hm F.S.sp F.S.kp F.S.sm F.S.km F.fRho F.S.bp lam := by
@@ -3217,7 +3217,7 @@ theorem fPar (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
   exact ⟨F.S.tp_pos, F.S.tp_lt, F.S.tm_pos, F.S.tm_lt, F.S.bp_pos, hρ, F.S.hm_pos, hbm, F.S.sp_pos,
     F.S.sp_lt, F.S.kp_pos, hroof, F.S.sm_pos, F.S.sm_lt, F.S.km_pos, F.S.roof_m_poly, hl, hlW⟩
 
-theorem rimFA2_rupert (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
+private theorem rimFA2_rupert (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
     (hg : F.gg * F.S.ap * F.S.dp = F.a11) (hb : F.S.bp ≤ F.S.am) {lam : ℝ} (hl : 0 < lam)
     (hlW : lam * F.S.tp * F.S.sp < F.S.bp * (1 - F.S.tp) * F.S.sp + F.S.tp * F.S.kp)
     (hx : Lx F.fRho F.S.bp lam pV (pM F.S.tm F.S.hm) (pN F.S.sm F.S.km)) (hz : Lx F.fRho F.S.bp lam (pM F.S.tm F.S.hm) pB (pN F.S.sm F.S.km))
@@ -3263,7 +3263,7 @@ theorem rimFA2_rupert (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
       have := mul_pos hG (mul_pos F.S.bp_pos F.S.hm_pos)
       linarith only [F.S.tm_pos, this]
 
-theorem rimFB_rupert (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
+private theorem rimFB_rupert (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
     (hg : F.gg * F.S.ap * F.S.dp = F.a11) (hb : F.S.bp ≤ F.S.am) {lam : ℝ} (hl : 0 < lam)
     (hlW : lam * F.S.tp * F.S.sp < F.S.bp * (1 - F.S.tp) * F.S.sp + F.S.tp * F.S.kp)
     (hx : Ot F.fRho F.S.bp pV (pM F.S.tm F.S.hm) (pN F.S.sm F.S.km) < 0) (hz : Lx F.fRho F.S.bp lam (pN F.S.sm F.S.km) pB (pM F.S.tm F.S.hm))
@@ -3310,7 +3310,7 @@ theorem rimFB_rupert (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
     · exact Or.inr (Or.inl hmu)
     · exact Or.inr (Or.inr (Or.inl hzN1))
 
-theorem rimFC_rupert (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
+private theorem rimFC_rupert (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
     (hg : F.gg * F.S.ap * F.S.dp = F.a11) (hb : F.S.bp ≤ F.S.am) {lam : ℝ} (hl : 0 < lam)
     (hlW : lam * F.S.tp * F.S.sp < F.S.bp * (1 - F.S.tp) * F.S.sp + F.S.tp * F.S.kp)
     (hx : Lx F.fRho F.S.bp lam pV (pM F.S.tm F.S.hm) (pN F.S.sm F.S.km)) (hz : Lx F.fRho F.S.bp lam (pM F.S.tm F.S.hm) (pN F.S.sm F.S.km) pB)
@@ -3356,7 +3356,7 @@ theorem rimFC_rupert (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
     have := mul_pos hG (mul_pos F.S.bp_pos F.S.hm_pos)
     linarith only [F.S.tm_pos, this]
 
-theorem rimFD_rupert (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
+private theorem rimFD_rupert (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
     (hg : F.gg * F.S.ap * F.S.dp = F.a11) (hb : F.S.bp ≤ F.S.am) {lam : ℝ} (hl : 0 < lam)
     (hlW : lam * F.S.tp * F.S.sp < F.S.bp * (1 - F.S.tp) * F.S.sp + F.S.tp * F.S.kp)
     (hx : Ot F.fRho F.S.bp pV (pM F.S.tm F.S.hm) (pN F.S.sm F.S.km) < 0) (hz : Lx F.fRho F.S.bp lam (pM F.S.tm F.S.hm) pB (pN F.S.sm F.S.km))
@@ -3412,7 +3412,7 @@ theorem rimFD_rupert (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
     have := mul_pos hG (mul_pos F.S.bp_pos F.S.hm_pos)
     linarith only [F.S.tm_pos, hmu, this]
 
-theorem oW_eq : F.oW = Ot F.fRho F.S.bp (pU F.S.tp F.S.bp) pV (pW F.S.sp F.S.kp) := by
+private theorem oW_eq : F.oW = Ot F.fRho F.S.bp (pU F.S.tp F.S.bp) pV (pW F.S.sp F.S.kp) := by
   simp only [oW, Ot, crF, scF, C3.sub, pU, pV, pW]; ring
 
 theorem rimF_lam (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
@@ -3435,7 +3435,7 @@ theorem rimF_lam (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
     · exact F.rimFD_rupert heq h22 hg hb hl hlW hx hz hW
     · exact F.rimFB_rupert heq h22 hg hb hl hlW hx hz hW
 
-theorem fW_lt (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
+private theorem fW_lt (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
     (hg : F.gg * F.S.ap * F.S.dp = F.a11) (hc : F.a11 * F.S.cp ≤ F.a22 * F.S.ap) (hW : F.oW < 0) :
     F.fG * F.S.bp * F.S.kp < F.fMu * (1 - F.S.sp) := by
   obtain ⟨hA11, hG, hmu, hρ, hhp, hG1, hdep⟩ := F.fData heq h22 hg
@@ -3469,7 +3469,7 @@ theorem fW_lt (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
   have := mul_lt_mul_of_pos_right h4 (sub_pos.2 F.S.sp_lt)
   linarith only [this]
 
-theorem fzN0 (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
+private theorem fzN0 (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
     (hg : F.gg * F.S.ap * F.S.dp = F.a11) (hb : F.S.bp ≤ F.S.am)
     (hx : Ot F.fRho F.S.bp pV (pM F.S.tm F.S.hm) (pN F.S.sm F.S.km) < 0) :
     F.fMu * F.S.sm - F.fG * F.S.bp * F.S.km < 0 := by
@@ -3489,7 +3489,7 @@ theorem fzN0 (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
   rw [hU]
   linarith only [mul_pos hG (mul_pos F.S.bp_pos (sub_pos.2 h2)), mul_pos F.S.tp_pos F.S.sm_pos]
 
-theorem rimFAP_rupert (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
+private theorem rimFAP_rupert (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
     (hg : F.gg * F.S.ap * F.S.dp = F.a11) (hc : F.a11 * F.S.cp ≤ F.a22 * F.S.ap) (hb : F.S.bp ≤ F.S.am) {lam : ℝ} (hl : 0 < lam)
     (hlW : lam * F.S.tp * F.S.sp < F.S.bp * (1 - F.S.tp) * F.S.sp + F.S.tp * F.S.kp)
     (hW : F.oW < 0)
@@ -3540,7 +3540,7 @@ theorem rimFAP_rupert (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
     rw [e]
     refine robust_smul_pos (robust_cycP5 (by have := mul_pos hG (mul_pos F.S.bp_pos F.S.hm_pos); linarith only [F.S.tm_pos, this]) hw0 hwm) (mul_pos hA11 hρ)
 
-theorem rimFBP_rupert (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
+private theorem rimFBP_rupert (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
     (hg : F.gg * F.S.ap * F.S.dp = F.a11) (hc : F.a11 * F.S.cp ≤ F.a22 * F.S.ap) (hb : F.S.bp ≤ F.S.am) {lam : ℝ} (hl : 0 < lam)
     (hlW : lam * F.S.tp * F.S.sp < F.S.bp * (1 - F.S.tp) * F.S.sp + F.S.tp * F.S.kp)
     (hW : F.oW < 0)
@@ -3591,7 +3591,7 @@ theorem rimFBP_rupert (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
     rw [e]
     refine robust_smul_pos (robust_cycP5 (F.fzN0 heq h22 hg hb hx) hw0 hwm) (mul_pos hA11 hρ)
 
-theorem rimFCP_rupert (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
+private theorem rimFCP_rupert (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
     (hg : F.gg * F.S.ap * F.S.dp = F.a11) (hc : F.a11 * F.S.cp ≤ F.a22 * F.S.ap) (hb : F.S.bp ≤ F.S.am) {lam : ℝ} (hl : 0 < lam)
     (hlW : lam * F.S.tp * F.S.sp < F.S.bp * (1 - F.S.tp) * F.S.sp + F.S.tp * F.S.kp)
     (hW : F.oW < 0)
@@ -3641,7 +3641,7 @@ theorem rimFCP_rupert (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
     rw [e]
     refine robust_smul_pos (robust_cycP6 (by have := mul_pos hG (mul_pos F.S.bp_pos F.S.hm_pos); linarith only [F.S.tm_pos, this]) hzN1 hw0 hwm) (mul_pos hA11 hρ)
 
-theorem rimFDP_rupert (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
+private theorem rimFDP_rupert (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
     (hg : F.gg * F.S.ap * F.S.dp = F.a11) (hc : F.a11 * F.S.cp ≤ F.a22 * F.S.ap) (hb : F.S.bp ≤ F.S.am) {lam : ℝ} (hl : 0 < lam)
     (hlW : lam * F.S.tp * F.S.sp < F.S.bp * (1 - F.S.tp) * F.S.sp + F.S.tp * F.S.kp)
     (hW : F.oW < 0)
@@ -3824,7 +3824,7 @@ noncomputable def bB (tp tm γ : ℝ) : ℝ :=
   1 - tp * (tp + tm - 1) / (tp + tm) - (tp + tm - 1) / ((tp + tm) * kappa tp tm γ * tm)
 
 /-- **F1** `κ t-^2 > 1`, i.e. `γ < t+ t-`. -/
-theorem F1 {tp tm γ : ℝ} (htp : 0 < tp) (htm : 0 < tm) (hγ : 0 < γ) (hγ1 : γ < tp * tm) :
+private theorem F1 {tp tm γ : ℝ} (htp : 0 < tp) (htm : 0 < tm) (hγ : 0 < γ) (hγ1 : γ < tp * tm) :
     1 < kappa tp tm γ * tm ^ 2 := by
   unfold kappa
   have h : ((tp + tm) / (γ * tm) - 1 / (tp * tm)) * tm ^ 2 = (tp + tm) * tm / γ - tm / tp := by
@@ -3835,7 +3835,7 @@ theorem F1 {tp tm γ : ℝ} (htp : 0 < tp) (htm : 0 < tm) (hγ : 0 < γ) (hγ1 :
   linarith only [mul_pos htp htm, mul_pos (add_pos htp htm) (sub_pos.2 hγ1)]
 
 /-- **F2** `B > 2 - T > 0` (uses F1 and `T > 1`, `t± < 1`). -/
-theorem F2 {tp tm γ : ℝ} (htp : 0 < tp) (htp1 : tp < 1) (htm : 0 < tm) (htm1 : tm < 1)
+private theorem F2 {tp tm γ : ℝ} (htp : 0 < tp) (htp1 : tp < 1) (htm : 0 < tm) (htm1 : tm < 1)
     (hT : 1 < tp + tm) (hγ : 0 < γ) (hγ1 : γ < tp * tm) :
     2 - (tp + tm) < bB tp tm γ ∧ 0 < 2 - (tp + tm) := by
   refine ⟨?_, by linarith⟩
@@ -3858,7 +3858,7 @@ theorem F2 {tp tm γ : ℝ} (htp : 0 < tp) (htp1 : tp < 1) (htm : 0 < tm) (htm1 
   linarith only [h1, h2]
 
 /-- **F3** `(T - 1)/(κ t-^2) < T - 1 < 1`. -/
-theorem F3 {tp tm γ : ℝ} (htp : 0 < tp) (htp1 : tp < 1) (htm : 0 < tm) (htm1 : tm < 1)
+private theorem F3 {tp tm γ : ℝ} (htp : 0 < tp) (htp1 : tp < 1) (htm : 0 < tm) (htm1 : tm < 1)
     (hT : 1 < tp + tm) (hγ : 0 < γ) (hγ1 : γ < tp * tm) :
     (tp + tm - 1) / (kappa tp tm γ * tm ^ 2) < tp + tm - 1 ∧ tp + tm - 1 < 1 := by
   refine ⟨?_, by linarith⟩
@@ -3909,10 +3909,10 @@ noncomputable def kjW (tp tm γ : ℝ) (q : ℝ × ℝ) : ℝ × ℝ :=
 /-- 2D cross product. -/
 def cr (p q : ℝ × ℝ) : ℝ := p.1 * q.2 - p.2 * q.1
 
-theorem Dc_tilt (a b W d : C3) (ε : ℝ) : Dc a b (C3.tilt W d ε) = Dc a b W + ε * Dc a b d := by
+private theorem Dc_tilt (a b W d : C3) (ε : ℝ) : Dc a b (C3.tilt W d ε) = Dc a b W + ε * Dc a b d := by
   simp only [Dc, C3.tilt]; ring
 
-theorem Dc_W {tp tm : ℝ} (htp : 0 < tp) (htm : 0 < tm) (a b : C3) :
+private theorem Dc_W {tp tm : ℝ} (htp : 0 < tp) (htm : 0 < tm) (a b : C3) :
     Dc a b ⟨0, tm / (tp + tm), -1⟩ =
       -(tm / (tp + tm)) * cr (Frame7.screenW tp tm a) (Frame7.screenW tp tm b) := by
   have : tp + tm ≠ 0 := by positivity
@@ -3921,13 +3921,13 @@ theorem Dc_W {tp tm : ℝ} (htp : 0 < tp) (htm : 0 < tm) (a b : C3) :
 /-- A test is good at `W` with tilt `d`. -/
 def Good (W d a b : C3) : Prop := 0 < -Dc a b W ∨ (-Dc a b W = 0 ∧ 0 < -Dc a b d)
 
-theorem ev_of_good {W d a b : C3} (h : Good W d a b) :
+private theorem ev_of_good {W d a b : C3} (h : Good W d a b) :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < (-1 : ℝ) * Dc a b (C3.tilt W d ε) := by
   have := eventually_pos_affine h
   filter_upwards [this] with ε hε
   rw [Dc_tilt]; linarith only [hε]
 
-theorem good_pos {tp tm : ℝ} (htp : 0 < tp) (htm : 0 < tm) {d a b : C3}
+private theorem good_pos {tp tm : ℝ} (htp : 0 < tp) (htm : 0 < tm) {d a b : C3}
     (h : 0 < cr (Frame7.screenW tp tm a) (Frame7.screenW tp tm b)) :
     Good ⟨0, tm / (tp + tm), -1⟩ d a b := by
   left
@@ -3935,15 +3935,15 @@ theorem good_pos {tp tm : ℝ} (htp : 0 < tp) (htm : 0 < tm) {d a b : C3}
   have : 0 < tm / (tp + tm) := by positivity
   nlinarith only [h, this]
 
-theorem sc_sub (tp tm : ℝ) (a b : C3) :
+private theorem sc_sub (tp tm : ℝ) (a b : C3) :
     Frame7.screenW tp tm (a.sub b) = Frame7.screenW tp tm a - Frame7.screenW tp tm b := by
   simp only [Frame7.screenW, C3.sub]; ext <;> simp ; ring
 
-theorem sc_add (tp tm : ℝ) (a b : C3) :
+private theorem sc_add (tp tm : ℝ) (a b : C3) :
     Frame7.screenW tp tm (a.add b) = Frame7.screenW tp tm a + Frame7.screenW tp tm b := by
   simp only [Frame7.screenW, C3.add]; ext <;> simp ; ring
 
-theorem zeta_formula {tp tm γ lam : ℝ} (h : EFam F tp tm γ lam) (q : C3) :
+private theorem zeta_formula {tp tm γ lam : ℝ} (h : EFam F tp tm γ lam) (q : C3) :
     F.zetaW tp tm q = (q.x + (tp + tm) * q.y - tp * q.z) / (tp + tm) := by
   have htp := h.tp_pos
   have htm := h.tm_pos
@@ -3958,7 +3958,7 @@ theorem zeta_formula {tp tm γ lam : ℝ} (h : EFam F tp tm γ lam) (q : C3) :
   field_simp
   ring
 
-theorem Dc_Wbd {tp tm : ℝ} (htp : 0 < tp) (htm : 0 < tm) (b : C3) (η : ℝ) :
+private theorem Dc_Wbd {tp tm : ℝ} (htp : 0 < tp) (htm : 0 < tm) (b : C3) (η : ℝ) :
     Dc ⟨0, tm / (tp + tm), -1⟩ b ⟨-η, 0, 1⟩ =
       -(tm / (tp + tm)) * (η * (Frame7.screenW tp tm b).2 + (Frame7.screenW tp tm b).1) := by
   have : tp + tm ≠ 0 := by positivity
@@ -4314,7 +4314,7 @@ theorem eStar_cert {tp tm γ lam : ℝ} (h : EFam F tp tm γ lam) :
     exact Or.inl ⟨2, 3, a, b, c⟩
 
 /-- **Theorem E\*** for the normalised family (bridge `rupert_of_foCert_eventually`). -/
-theorem rupert_of_EFam {tp tm γ lam : ℝ} (h : EFam F tp tm γ lam) :
+private theorem rupert_of_EFam {tp tm γ lam : ℝ} (h : EFam F tp tm γ lam) :
     IsRupert (Finset.univ.image x) := by
   obtain ⟨ωc, m, d, hd⟩ := F.eStar_cert h
   exact F.rupert_of_foCert_eventually (-1) ⟨0, tm / (tp + tm), -1⟩ d ωc m
@@ -4331,7 +4331,7 @@ set_option maxHeartbeats 1600000 in
 `F.toFrame7.scaleE h` is an `EFam` with `tp, tm = S.tp, S.tm`, `lam = a11`,
 `γ = g h^2 / a11`; `γ < t+ t-` from `A12 < A11` (`γ < t+ t- / T`).  Algebra on `Shape18`
 (`dp_mul`, `bp_mul`, ... lemmas of `CaseC18Alg`). -/
-theorem EW_toEFam (hE : F.EW) :
+private theorem EW_toEFam (hE : F.EW) :
     ∃ (tp tm γ lam h : ℝ) (hh : 0 < h), EFam (F.toFrame7.scaleE h hh) tp tm γ lam := by
   obtain ⟨⟨⟨hdp, -, -, -, hg, h6, h7, h8⟩, hcd, hs⟩, hams, hts⟩ := hE
   have hA12 : 0 < F.a12 := F.A12_pos

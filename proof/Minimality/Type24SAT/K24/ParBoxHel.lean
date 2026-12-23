@@ -29,7 +29,7 @@ noncomputable def boxCfg (L c y2 y6 xi ze b : ℝ) : Fin 7 → ℝ³ :=
 def LP (A B : ℝ) : Prop := 0 < A ∨ (A = 0 ∧ 0 < B)
 
 /-- The view `u₀ = (-L,0,0)` and tilt `v₁ = (0,-r,-1)`: a `LexDet` is a `LP` of explicit polynomials. -/
-theorem lexDet_box (L r : ℝ) (a b : ℝ³)
+private theorem lexDet_box (L r : ℝ) (a b : ℝ³)
     (h : LP (-L * (a 1 * b 2 - a 2 * b 1)) (-r * (a 2 * b 0 - a 0 * b 2) - (a 0 * b 1 - a 1 * b 0))) :
     LexDet a b !₂[-L, 0, 0] !₂[0, -r, -1] 0 := by
   have eA : Split.det3 a b !₂[-L, 0, 0] = -L * (a 1 * b 2 - a 2 * b 1) := by

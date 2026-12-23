@@ -48,7 +48,7 @@ open Minimality.Split.Corner (U U_ne row_A)
 open Minimality (pt pt_zero pt_one pt_two cross)
 
 /-- `s^m q(s)` with `q` continuous and `q 0 = q₀ > 0` is eventually positive. -/
-theorem evp {f : ℝ → ℝ} (m : ℕ) (q : ℝ → ℝ) (q0 : ℝ) (hq : Continuous q) (hq0 : q 0 = q0)
+private theorem evp {f : ℝ → ℝ} (m : ℕ) (q : ℝ → ℝ) (q0 : ℝ) (hq : Continuous q) (hq0 : q 0 = q0)
     (h0 : 0 < q0) (hf : ∀ s, f s = s ^ m * q s) : ∀ᶠ s in 𝓝[>] (0:ℝ), 0 < f s := by
   filter_upwards [AcuteEdge.ev_pos hq (hq0 ▸ h0), self_mem_nhdsWithin] with s hs hs0
   rw [hf]; exact mul_pos (pow_pos (Set.mem_Ioi.1 hs0) m) hs
@@ -182,7 +182,7 @@ theorem row_T (L H : ℝ) (p q : ℝ³) (hL : 0 < L) (hH : 0 < H) (hp0 : 0 < p 0
 /-! ### Assembly -/
 
 /-- The Level Corner Slide Lemma with the motion parameters `e, A, t₁, Tm` given. -/
-theorem level_core_param {n : ℕ} (x : Fin n → ℝ³) (c J M P W : Fin n) (L H e A t1 Tm : ℝ)
+private theorem level_core_param {n : ℕ} (x : Fin n → ℝ³) (c J M P W : Fin n) (L H e A t1 Tm : ℝ)
     (hL : 0 < L) (hH : 0 < H) (hc : x c = pt 0 0 0) (hJ : x J = pt 0 L 0) (hM : x M = pt 0 0 H)
     (hQ : ∀ i, 0 ≤ x i 1 ∧ 0 ≤ x i 2)
     (hD : ∀ i, i ≠ c → i ≠ J → i ≠ M → 0 < x i 0)
@@ -247,7 +247,7 @@ theorem level_core_param {n : ℕ} (x : Fin n → ℝ³) (c J M P W : Fin n) (L 
   exact hs i
 
 /-- The window for the turn `e = 1 - G` and the tilt `A` is nonempty. -/
-theorem exists_window (h0 y0 h1 y1 H : ℝ) (hh0 : 0 < h0) (hy0 : 0 < y0) (hh1 : 0 < h1)
+private theorem exists_window (h0 y0 h1 y1 H : ℝ) (hh0 : 0 < h0) (hy0 : 0 < y0) (hh1 : 0 < h1)
     (hH : 0 < H) (hy1 : H < y1) :
     ∃ e A : ℝ, 0 < e ∧ 0 < -(h0 ^ 2) - y0 * (A * h0 + e * y0) ∧
       0 < h1 ^ 2 - (H - y1) * (A * h1 + e * y1) := by
@@ -288,7 +288,7 @@ theorem exists_window (h0 y0 h1 y1 H : ℝ) (hh0 : 0 < h0) (hy0 : 0 < y0) (hh1 :
 has `x₀ > 0`; (L) `P` has `x₁ = L` and `x₂ > 0`, every point other than `J, P` has `x₁ < L`;
 (W) `W` has `x₁ = 0` and `x₂ > H`, every other point with `x₁ = 0` has `x₂ ≤ H`.  Then for all
 small `s > 0` the view `U s = (1, -s, -s²)` is free. -/
-theorem level_core {n : ℕ} (x : Fin n → ℝ³) (c J M P W : Fin n) (L H : ℝ)
+private theorem level_core {n : ℕ} (x : Fin n → ℝ³) (c J M P W : Fin n) (L H : ℝ)
     (hL : 0 < L) (hH : 0 < H) (hc : x c = pt 0 0 0) (hJ : x J = pt 0 L 0) (hM : x M = pt 0 0 H)
     (hQ : ∀ i, 0 ≤ x i 1 ∧ 0 ≤ x i 2)
     (hD : ∀ i, i ≠ c → i ≠ J → i ≠ M → 0 < x i 0)

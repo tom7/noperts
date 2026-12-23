@@ -42,10 +42,10 @@ private theorem p3_pos' (F : S0xFac 9 s0x_S24 x) : 0 < Yf x 3 0 := by
   rw [show Yf x 3 0 = oblX0 x 3 by simp [Yf, hob]]
   exact (Minimality.T24.M4.type24OfFac F).X0_pos (v := 3) (by decide)
 
-theorem w7_sub (x : Fin 7 → ℝ³) (t s : ℝ) : w7 x t = w7 x s + (t - s) • (x 2 - x 6) := by
+private theorem w7_sub (x : Fin 7 → ℝ³) (t s : ℝ) : w7 x t = w7 x s + (t - s) • (x 2 - x 6) := by
   unfold w7; module
 
-theorem w7_inner_sub (x : Fin 7 → ℝ³) (k : Fin 9) (F : S0xFac 9 s0x_S24 x) (t s : ℝ) :
+private theorem w7_inner_sub (x : Fin 7 → ℝ³) (k : Fin 9) (F : S0xFac 9 s0x_S24 x) (t s : ℝ) :
     ⟪F.N k, w7 x t⟫ = ⟪F.N k, w7 x s⟫ + (t - s) * (F.f k (x 2) - F.f k (x 6)) := by
   rw [w7_sub x t s, inner_add_right, real_inner_smul_right, F.inner_sub]
 
@@ -156,7 +156,7 @@ theorem w7v2_n7 (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 7, w7v2 x⟫ := by
   have := F.neg 7 1 (by decide)
   linarith
 
-theorem lexpos_n7 (F : S0xFac 9 s0x_S24 x) (ε t : ℝ) :
+private theorem lexpos_n7 (F : S0xFac 9 s0x_S24 x) (ε t : ℝ) :
     LexPos3 ⟪F.N 7, w7 x t⟫ ⟪F.N 7, w7v1 x ε⟫ ⟪F.N 7, w7v2 x⟫ :=
   Or.inr ⟨w7_f7 F t, Or.inr ⟨w7v1_n7 F ε, w7v2_n7 F⟩⟩
 
@@ -166,7 +166,7 @@ theorem zl_lt_of_lt0 (u v1 v2 : ℝ³) {a b : ℝ³} (h : ⟪a, u⟫ < ⟪b, u�
   rw [Prod.Lex.toLex_lt_toLex]
   exact Or.inl h
 
-theorem zl_lt_of_eq0_lt1 (u v1 v2 : ℝ³) {a b : ℝ³} (h0 : ⟪a, u⟫ = ⟪b, u⟫)
+private theorem zl_lt_of_eq0_lt1 (u v1 v2 : ℝ³) {a b : ℝ³} (h0 : ⟪a, u⟫ = ⟪b, u⟫)
     (h1 : ⟪a, v1⟫ < ⟪b, v1⟫) : zl u v1 v2 a < zl u v1 v2 b := by
   unfold zl
   rw [Prod.Lex.toLex_lt_toLex]
@@ -268,12 +268,12 @@ private theorem r0462_b_mem : ∀ i : ZMod 4,
   intro i; fin_cases i <;> decide
 
 /-- Facings of the lex view at `t`: facet `7` is the edge-on one, lex-positive via levels 1, 2. -/
-theorem lex_facing_dn (F : S0xFac 9 s0x_S24 x) (ε t : ℝ) {k : Fin 9}
+private theorem lex_facing_dn (F : S0xFac 9 s0x_S24 x) (ε t : ℝ) {k : Fin 9}
     (h : ⟪F.N k, w7 x t⟫ < 0) :
     LexPos3 (-⟪F.N k, w7 x t⟫) (-⟪F.N k, w7v1 x ε⟫) (-⟪F.N k, w7v2 x⟫) :=
   Or.inl (neg_pos.mpr h)
 
-theorem lex_facing_up (F : S0xFac 9 s0x_S24 x) (ε t : ℝ) {k : Fin 9}
+private theorem lex_facing_up (F : S0xFac 9 s0x_S24 x) (ε t : ℝ) {k : Fin 9}
     (h : 0 < ⟪F.N k, w7 x t⟫) :
     LexPos3 ⟪F.N k, w7 x t⟫ ⟪F.N k, w7v1 x ε⟫ ⟪F.N k, w7v2 x⟫ :=
   Or.inl h

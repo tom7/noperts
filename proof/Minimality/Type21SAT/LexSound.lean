@@ -21,7 +21,7 @@ namespace Minimality.H21.SAT
 open Minimality.H29.SAT
 
 /-- **The core of the lex rule soundness**: all literals of the lex rule clause false (with `D ∥ H`) gives a Rupert shape. -/
-theorem lex_core {x : Fin 7 → ℝ³} (F : S0xFac 8 S21 x) (hx : Function.Injective x) (hG : GeoOK (geoF F))
+private theorem lex_core {x : Fin 7 → ℝ³} (F : S0xFac 8 S21 x) (hx : Function.Injective x) (hG : GeoOK (geoF F))
     (hpar : ∃ r : ℝ, F.N 3 = r • F.N 7)
     (e pp mask d ep zi : Nat) (cyc : List Nat) (he : e < 36) (hd : d < 21) (hmask : mask < 255)
     (hpp : pp.testBit 3 ≠ pp.testBit 7)

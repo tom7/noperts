@@ -26,7 +26,7 @@ namespace Minimality.C2A9
 variable {x : Fin 7 → ℝ³}
 
 /-- `236` slack identity: `A P5 = p k (q-b) - Lq (c-r)`. -/
-theorem idS {p q r a b c f1 f2 f6 o : ℝ}
+private theorem idS {p q r a b c f1 f2 f6 o : ℝ}
     (e3 : 0 = f1 + p * (0 - f1) + q * (f2 - f1) + r * (f6 - f1))
     (e4 : 0 = f1 + a * (0 - f1) + b * (f2 - f1) + c * (f6 - f1)) (hop : o * p = q + r - 1) :
     (-f1) * (a * (q + r - 1) + p * (1 - b - c)) =
@@ -34,13 +34,13 @@ theorem idS {p q r a b c f1 f2 f6 o : ℝ}
   linear_combination (-(q + r - 1)) * e4 + (q + c - 1) * e3 - (q - b) * (f2 - f1) * hop
 
 /-- `p (A + o C) = q(A-B) + (1-q)(A-C)`. -/
-theorem idL {p q r f1 f2 f6 o : ℝ}
+private theorem idL {p q r f1 f2 f6 o : ℝ}
     (e3 : 0 = f1 + p * (0 - f1) + q * (f2 - f1) + r * (f6 - f1)) (hop : o * p = q + r - 1) :
     p * (-f1 + o * (f6 - f1)) = q * (-f2) + (1 - q) * (-f6) := by
   linear_combination (-1 : ℝ) * e3 + (f6 - f1) * hop
 
 /-- `A D = (q-b)(A(p+q-1) + (1-q)(A-B)) + (1-q)(c-r) C`. -/
-theorem idD3 {p q r a b c f1 f2 f6 : ℝ}
+private theorem idD3 {p q r a b c f1 f2 f6 : ℝ}
     (e3 : 0 = f1 + p * (0 - f1) + q * (f2 - f1) + r * (f6 - f1))
     (e4 : 0 = f1 + a * (0 - f1) + b * (f2 - f1) + c * (f6 - f1)) :
     (-f1) * (p * (1 - b) - a * (1 - q)) =
@@ -48,7 +48,7 @@ theorem idD3 {p q r a b c f1 f2 f6 : ℝ}
   linear_combination (-(1 - q)) * e3 + (1 - q) * e4
 
 /-- `p (A + o C) D = p (q-b)(A-B) - (1-q) C P5`. -/
-theorem idD2 {p q r a b c f1 f2 f6 o : ℝ}
+private theorem idD2 {p q r a b c f1 f2 f6 o : ℝ}
     (e3 : 0 = f1 + p * (0 - f1) + q * (f2 - f1) + r * (f6 - f1))
     (e4 : 0 = f1 + a * (0 - f1) + b * (f2 - f1) + c * (f6 - f1)) (hop : o * p = q + r - 1) :
     p * (-f1 + o * (f6 - f1)) * (p * (1 - b) - a * (1 - q)) =
@@ -121,7 +121,7 @@ theorem shape_1b (F : S0xFac 9 s0x_S24 x) (hk : 0 ≤ ⟪F.N 3, C2E9.bE9 x⟫) (
       hp hq hq1 hpq hS hcr hk'⟩
 
 /-- `q <= 1` and `p + q > 1` from the context. -/
-theorem ctx_q_pq {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (C : C2Asm.C2Ctx x F s t) :
+private theorem ctx_q_pq {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (C : C2Asm.C2Ctx x F s t) :
     oblX2 x 3 ≤ 1 ∧ 1 < oblX0 x 3 + oblX2 x 3 := by
   obtain ⟨-, -, hB, -, -, -, hq, -, -, -, -⟩ := C
   obtain ⟨y30, y31, -⟩ := TailK1aClose.yf_obl F 3

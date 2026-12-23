@@ -50,7 +50,7 @@ theorem k0R4_pq (h3 : K0Orth3 x) (hα : 0 < ⟪x 0 - x 4, x 0 - x 4⟫)
     have : t * p = t * 1 := by rw [e1, h]; ring
     exact mul_left_cancel₀ ht0.ne' this
 
-theorem k0r4w_fac2 (F : S0xFac 9 s0x_S24 x) (a1 b1 c1 a2 b2 g p q : ℝ)
+private theorem k0r4w_fac2 (F : S0xFac 9 s0x_S24 x) (a1 b1 c1 a2 b2 g p q : ℝ)
     (hx1 : x 1 - x 4 = a1 • (x 0 - x 4) + b1 • (x 3 - x 4) + c1 • (x 6 - x 4))
     (hx2 : x 2 - x 4 = a2 • (x 0 - x 4) + b2 • (x 3 - x 4) + g • (x 6 - x 4))
     (hx5 : x 5 - x 4 = p • (x 0 - x 4) + q • (x 3 - x 4)) :
@@ -95,7 +95,7 @@ theorem k0R4_b1c1 {a1 b1 c1 p q : ℝ} (hB2 : a1 * (1 - q) + p * (b1 + c1 - 1) <
 
 /-! ### Oblique layer -/
 
-theorem k0r4w_obl2 {x : Fin 7 → ℝ³} (hD : det3 (x 0 - x 4) (x 3 - x 4) (x 6 - x 4) ≠ 0)
+private theorem k0r4w_obl2 {x : Fin 7 → ℝ³} (hD : det3 (x 0 - x 4) (x 3 - x 4) (x 6 - x 4) ≠ 0)
     (a1 b1 c1 a2 b2 g : ℝ)
     (hx1 : x 1 - x 4 = a1 • (x 0 - x 4) + b1 • (x 3 - x 4) + c1 • (x 6 - x 4))
     (hx2 : x 2 - x 4 = a2 • (x 0 - x 4) + b2 • (x 3 - x 4) + g • (x 6 - x 4))
@@ -140,7 +140,7 @@ theorem k0r4w_B2 {x : Fin 7 → ℝ³} (hD : det3 (x 0 - x 4) (x 3 - x 4) (x 6 -
 
 /-! ### L4 window (s < 1) -/
 
-theorem k0r4w_L4win (a1 b1 c1 a2 b2 g p q : ℝ) (ha1 : 0 < a1) (hb1 : 0 < b1) (hc1 : 0 < c1)
+private theorem k0r4w_L4win (a1 b1 c1 a2 b2 g p q : ℝ) (ha1 : 0 < a1) (hb1 : 0 < b1) (hc1 : 0 < c1)
     (ha2 : 0 < a2) (hg : 0 < g) (hq0 : 0 < q) (hq1 : q < 1)
     (hb1c1 : b1 + c1 < 1) (hqb2 : q ≤ b2) (hb2l : b2 < 1)
     (hF05 : 0 < -a1 * g * q + a2 * c1 * q + b1 * g * p - b1 * g - b2 * c1 * p + b2 * c1 - c1 * q + g * q)

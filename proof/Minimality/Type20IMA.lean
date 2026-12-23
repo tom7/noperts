@@ -45,7 +45,7 @@ lemma facet_val (t : Fin 8) (q : C3) :
   rw [F.inner_fvC_right, ← FF.hN, ← FF.hN]
 
 /-- Segment view, literal for facet A (`134`): `A+` holds when `D1 < 0`. -/
-lemma lit_A_seg (hD : F.S.tp * F.S.km < F.S.hp * (1 - F.S.sm)) :
+private lemma lit_A_seg (hD : F.S.tp * F.S.km < F.S.hp * (1 - F.S.sm)) :
     0 < FF.f 0 (x 5) - FF.f 0 (x 0) := by
   obtain ⟨c0, c3, -, -⟩ := F.facet_coords (FF.f 0) (FF.N 0) (FF.hN 0)
   have z1 : FF.f 0 (x 1) = 0 := FF.zero 0 1 (by decide)
@@ -71,7 +71,7 @@ lemma lit_A_seg (hD : F.S.tp * F.S.km < F.S.hp * (1 - F.S.sm)) :
   linarith [mul_nonneg hm.le (show 0 ≤ FF.f 0 (x 0) - FF.f 0 (x 5) by linarith)]
 
 /-- Segment view, literal for facet G (`146`): `G+` is exactly `D1 < 0`. -/
-lemma lit_G_seg (hD : F.S.tp * F.S.km < F.S.hp * (1 - F.S.sm)) :
+private lemma lit_G_seg (hD : F.S.tp * F.S.km < F.S.hp * (1 - F.S.sm)) :
     0 < FF.f 6 (x 5) - FF.f 6 (x 0) := by
   obtain ⟨c0, -, -, c4⟩ := F.facet_coords (FF.f 6) (FF.N 6) (FF.hN 6)
   have z1 : FF.f 6 (x 1) = 0 := FF.zero 6 1 (by decide)
@@ -90,13 +90,13 @@ lemma lit_G_seg (hD : F.S.tp * F.S.km < F.S.hp * (1 - F.S.sm)) :
   linarith [mul_nonneg F.S.km_pos.le (show 0 ≤ FF.f 6 (x 0) - FF.f 6 (x 5) by linarith)]
 
 /-- The coordinate form of the line view `qL = (1 - sm, 0, km)` against a facet. -/
-lemma facet_val_L (t : Fin 8) :
+private lemma facet_val_L (t : Fin 8) :
     ⟪FF.N t, F.toFrame7.fvC ⟨1 - F.S.sm, 0, F.S.km⟩⟫ =
       (1 - F.S.sm) * (FF.f t (x 1) - FF.f t (x 5)) + F.S.km * ⟪FF.N t, F.e⟫ := by
   rw [F.facet_val FF t]; dsimp only; ring
 
 /-- Line view `L_CG`, facet A is below (`⟪N_A, w⟫ < 0`), from the lower roof. -/
-lemma lcg_A : ⟪FF.N 0, F.toFrame7.fvC ⟨1 - F.S.sm, 0, F.S.km⟩⟫ < 0 := by
+private lemma lcg_A : ⟪FF.N 0, F.toFrame7.fvC ⟨1 - F.S.sm, 0, F.S.km⟩⟫ < 0 := by
   rw [F.facet_val_L FF]
   obtain ⟨-, c3, -, -⟩ := F.facet_coords (FF.f 0) (FF.N 0) (FF.hN 0)
   have z1 : FF.f 0 (x 1) = 0 := FF.zero 0 1 (by decide)
@@ -114,7 +114,7 @@ lemma lcg_A : ⟪FF.N 0, F.toFrame7.fvC ⟨1 - F.S.sm, 0, F.S.km⟩⟫ < 0 := by
   linarith [mul_nonneg F.S.hm_pos.le hc]
 
 /-- Line view `L_CG`, facet B is above exactly when `D1 > 0`. -/
-lemma lcg_B (hD : F.S.hp * (1 - F.S.sm) < F.S.tp * F.S.km) :
+private lemma lcg_B (hD : F.S.hp * (1 - F.S.sm) < F.S.tp * F.S.km) :
     0 < ⟪FF.N 1, F.toFrame7.fvC ⟨1 - F.S.sm, 0, F.S.km⟩⟫ := by
   rw [F.facet_val_L FF]
   obtain ⟨c0, -, -, -⟩ := F.facet_coords (FF.f 1) (FF.N 1) (FF.hN 1)
@@ -134,7 +134,7 @@ lemma lcg_B (hD : F.S.hp * (1 - F.S.sm) < F.S.tp * F.S.km) :
     F.S.km * ⟪FF.N 1, F.e⟫) by linarith)]
 
 /-- Line view `L_CG`, facet D is below. -/
-lemma lcg_D : ⟪FF.N 3, F.toFrame7.fvC ⟨1 - F.S.sm, 0, F.S.km⟩⟫ < 0 := by
+private lemma lcg_D : ⟪FF.N 3, F.toFrame7.fvC ⟨1 - F.S.sm, 0, F.S.km⟩⟫ < 0 := by
   rw [F.facet_val_L FF]
   obtain ⟨-, c3, -, -⟩ := F.facet_coords (FF.f 3) (FF.N 3) (FF.hN 3)
   have z3 : FF.f 3 (x 3) = 0 := FF.zero 3 3 (by decide)
@@ -154,7 +154,7 @@ lemma lcg_D : ⟪FF.N 3, F.toFrame7.fvC ⟨1 - F.S.sm, 0, F.S.km⟩⟫ < 0 := by
   linarith [mul_nonneg F.S.hm_pos.le hc]
 
 /-- Line view `L_CG`, facet E is above. -/
-lemma lcg_E : 0 < ⟪FF.N 4, F.toFrame7.fvC ⟨1 - F.S.sm, 0, F.S.km⟩⟫ := by
+private lemma lcg_E : 0 < ⟪FF.N 4, F.toFrame7.fvC ⟨1 - F.S.sm, 0, F.S.km⟩⟫ := by
   rw [F.facet_val_L FF]
   obtain ⟨c0, -, -, -⟩ := F.facet_coords (FF.f 4) (FF.N 4) (FF.hN 4)
   have z0 : FF.f 4 (x 0) = 0 := FF.zero 4 0 (by decide)
@@ -177,7 +177,7 @@ lemma lcg_E : 0 < ⟪FF.N 4, F.toFrame7.fvC ⟨1 - F.S.sm, 0, F.S.km⟩⟫ := by
     F.S.km * ⟪FF.N 4, F.e⟫) by linarith)]
 
 /-- Line view `L_CG`, facet F is above exactly under `D1 > 0` (together with the roofs). -/
-lemma lcg_F (hD : F.S.hp * (1 - F.S.sm) < F.S.tp * F.S.km) :
+private lemma lcg_F (hD : F.S.hp * (1 - F.S.sm) < F.S.tp * F.S.km) :
     0 < ⟪FF.N 5, F.toFrame7.fvC ⟨1 - F.S.sm, 0, F.S.km⟩⟫ := by
   rw [F.facet_val_L FF]
   obtain ⟨c0, -, c2, -⟩ := F.facet_coords (FF.f 5) (FF.N 5) (FF.hN 5)
@@ -207,7 +207,7 @@ lemma lcg_F (hD : F.S.hp * (1 - F.S.sm) < F.S.tp * F.S.km) :
     (FF.f 5 (x 1) - FF.f 5 (x 5)) + F.S.km * ⟪FF.N 5, F.e⟫) by linarith)]
 
 /-- Line view `L_CG`, facet H is below. -/
-lemma lcg_H : ⟪FF.N 7, F.toFrame7.fvC ⟨1 - F.S.sm, 0, F.S.km⟩⟫ < 0 := by
+private lemma lcg_H : ⟪FF.N 7, F.toFrame7.fvC ⟨1 - F.S.sm, 0, F.S.km⟩⟫ < 0 := by
   rw [F.facet_val_L FF]
   obtain ⟨-, -, c2, -⟩ := F.facet_coords (FF.f 7) (FF.N 7) (FF.hN 7)
   have z2 : FF.f 7 (x 2) = 0 := FF.zero 7 2 (by decide)
@@ -246,7 +246,7 @@ variable {x : Fin 7 → ℝ³} (F : Frame20 x) (FF : S0xFac 8 h20s_S x)
 
 /-- The line view `N_C x N_G` is a nonzero multiple `l` of the frame vector `(1-sm, 0, km)`
 (whose sign `l` is the orientation of the frame). -/
-lemma cross_CG : ∃ l : ℝ, l ≠ 0 ∧
+private lemma cross_CG : ∃ l : ℝ, l ≠ 0 ∧
     cross (FF.N 2) (FF.N 6) = F.toFrame7.fvC ⟨l * (1 - F.S.sm), 0, l * F.S.km⟩ := by
   have hs := F.S.sm_lt
   have hk := F.S.km_pos
@@ -345,7 +345,7 @@ lemma robUni_of_dep {k : ℕ} (c : ZMod k → Fin 7) (q : C3)
   exact F.inner_x_fvC q (c a)
 
 /-- On the I_MA locus, `a12 < a11` (from the second equation and the lower roof). -/
-lemma a12_lt_a11 (hL : (F.S.km*F.S.tm) * (F.a11 - F.a12) +
+private lemma a12_lt_a11 (hL : (F.S.km*F.S.tm) * (F.a11 - F.a12) +
     (-F.S.hm*F.S.sm + F.S.hm + F.S.km*F.S.tm - F.S.km) * F.a12 = 0) : F.a12 < F.a11 := by
   have h1 : (F.S.km*F.S.tm) * (F.a11 - F.a12) =
       F.a12 * (F.S.km * (1 - F.S.tm) - F.S.hm * (1 - F.S.sm)) := by linear_combination hL
@@ -357,7 +357,7 @@ lemma a12_lt_a11 (hL : (F.S.km*F.S.tm) * (F.a11 - F.a12) +
   linarith
 
 /-- The depth order at the line view `qL = (1-sm, 0, km)`: `z5 < z2 < z6 < z0 < z1`. -/
-lemma lcg_depth_order
+private lemma lcg_depth_order
     (hO : (F.S.sm*F.S.tp - F.S.sm - F.S.tp + 1) * F.a12 + (-F.S.hp*F.S.km) * F.gg = 0)
     (hL : (F.S.km*F.S.tm) * (F.a11 - F.a12) +
       (-F.S.hm*F.S.sm + F.S.hm + F.S.km*F.S.tm - F.S.km) * F.a12 = 0) :
@@ -417,13 +417,13 @@ namespace Frame20
 variable {x : Fin 7 → ℝ³} (F : Frame20 x) (FF : S0xFac 8 h20s_S x)
 
 /-- Facings along the scaled line view are the scaled facings. -/
-lemma facet_val_scale (t : Fin 8) (l : ℝ) :
+private lemma facet_val_scale (t : Fin 8) (l : ℝ) :
     ⟪FF.N t, F.toFrame7.fvC ⟨l * (1 - F.S.sm), 0, l * F.S.km⟩⟫ =
       l * ⟪FF.N t, F.toFrame7.fvC ⟨1 - F.S.sm, 0, F.S.km⟩⟫ := by
   rw [F.facet_val FF, F.facet_val FF]; dsimp only; ring
 
 /-- **I_MA, `D1 > 0`**: leaf `LCG:01625[CvGv]`, in the orientation given by the frame. -/
-theorem isRupert_IMA_pos (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
+private theorem isRupert_IMA_pos (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
     (hO : (F.S.sm*F.S.tp - F.S.sm - F.S.tp + 1) * F.a12 + (-F.S.hp*F.S.km) * F.gg = 0)
     (hL : (F.S.km*F.S.tm) * (F.a11 - F.a12) +
       (-F.S.hm*F.S.sm + F.S.hm + F.S.km*F.S.tm - F.S.km) * F.a12 = 0)
@@ -501,7 +501,7 @@ namespace Frame20
 variable {x : Fin 7 → ℝ³} (F : Frame20 x)
 
 /-- The segment view `x 5 - x 0` in frame coordinates is `fvC (-tp, 0, -hp)`. -/
-lemma x5_sub_x0 : x 5 - x 0 = F.toFrame7.fvC ⟨-F.S.tp, 0, -F.S.hp⟩ := by
+private lemma x5_sub_x0 : x 5 - x 0 = F.toFrame7.fvC ⟨-F.S.tp, 0, -F.S.hp⟩ := by
   have := F.toFrame7.x_sub 5 0
   rw [this]
   simp only [Frame7.fvC, C3.sub, toFrame7, pt]
@@ -511,7 +511,7 @@ lemma x5_sub_x0 : x 5 - x 0 = F.toFrame7.fvC ⟨-F.S.tp, 0, -F.S.hp⟩ := by
 /-- With `D1 < 0` the cell `s05` cannot have `d0` and `d6` (even `d0` alone) weakly below both
 `d1` and `d2` (the depths `d_j = x_j^T G (tp, 0, hp)`): the combination
 `(1-tp)(d2-d0) + tp(d1-d0)` is negative. -/
-lemma s05_no_low_d0
+private lemma s05_no_low_d0
     (hO : (F.S.sm*F.S.tp - F.S.sm - F.S.tp + 1) * F.a12 + (-F.S.hp*F.S.km) * F.gg = 0)
     (hD : F.S.tp * F.S.km < F.S.hp * (1 - F.S.sm))
     (P : F.a11 * (F.S.tp * F.S.tp) + F.gg * (F.S.hp * F.S.hp) ≤ F.a11 * F.S.tp)
@@ -542,7 +542,7 @@ lemma s05_no_low_d0
   linarith
 
 /-- **I_MA, `D1 < 0`**: leaf `s05:0162[B^C^]`. -/
-theorem isRupert_IMA_neg (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
+private theorem isRupert_IMA_neg (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
     (hO : (F.S.sm*F.S.tp - F.S.sm - F.S.tp + 1) * F.a12 + (-F.S.hp*F.S.km) * F.gg = 0)
     (hL : (F.S.km*F.S.tm) * (F.a11 - F.a12) +
       (-F.S.hm*F.S.sm + F.S.hm + F.S.km*F.S.tm - F.S.km) * F.a12 = 0)
@@ -588,7 +588,7 @@ variable {x : Fin 7 → ℝ³} (F : Frame20 x)
 
 /-- **Type 20, item I_MA** (away from `D1 = tp km - hp (1 - sm) = 0`): `D1 < 0` uses the segment
 leaf `s05:0162[B^C^]`, `D1 > 0` the line leaf `LCG:01625[CvGv]`. -/
-theorem isRupert_IMA (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
+private theorem isRupert_IMA (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
     (hO : (F.S.sm*F.S.tp - F.S.sm - F.S.tp + 1) * F.a12 + (-F.S.hp*F.S.km) * F.gg = 0)
     (hL : (F.S.km*F.S.tm) * (F.a11 - F.a12) +
       (-F.S.hm*F.S.sm + F.S.hm + F.S.km*F.S.tm - F.S.km) * F.a12 = 0)
@@ -620,10 +620,10 @@ def h20s_s05t_pat : Fin 8 → Bool := ![true, false, false, true, false, false, 
 def h20s_s05t_c : ZMod 5 → Fin 7 := ![1, 3, 5, 2, 6]
 
 /-- The cycle `1,3,5,2,6` is a silhouette of the pattern. -/
-theorem h20s_s05t_cyc : S0xCycOK h20s_S h20s_s05t_c h20s_s05t_pat := by decide
+private theorem h20s_s05t_cyc : S0xCycOK h20s_S h20s_s05t_c h20s_s05t_pat := by decide
 
 /-- The cycle `1,3,5,2,6` has distinct vertices. -/
-theorem h20s_s05t_inj : Function.Injective h20s_s05t_c := by decide
+private theorem h20s_s05t_inj : Function.Injective h20s_s05t_c := by decide
 
 end Minimality.H20S
 
@@ -632,7 +632,7 @@ namespace Frame20
 variable {x : Fin 7 → ℝ³} (F : Frame20 x) (FF : S0xFac 8 h20s_S x)
 
 /-- At `D1 = 0` facet `A` still faces up along the segment `x5 - x0` (the strict lower roof suffices). -/
-lemma lit_A_seg_le (hD : F.S.tp * F.S.km ≤ F.S.hp * (1 - F.S.sm)) :
+private lemma lit_A_seg_le (hD : F.S.tp * F.S.km ≤ F.S.hp * (1 - F.S.sm)) :
     0 < FF.f 0 (x 5) - FF.f 0 (x 0) := by
   obtain ⟨c0, c3, -, -⟩ := F.facet_coords (FF.f 0) (FF.N 0) (FF.hN 0)
   have z1 : FF.f 0 (x 1) = 0 := FF.zero 0 1 (by decide)
@@ -658,7 +658,7 @@ lemma lit_A_seg_le (hD : F.S.tp * F.S.km ≤ F.S.hp * (1 - F.S.sm)) :
   linarith [mul_nonneg hm.le (show 0 ≤ FF.f 0 (x 0) - FF.f 0 (x 5) by linarith)]
 
 /-- At `D1 = 0`, facet `G` is edge-on at the segment view: its values at `x0` and `x5` agree. -/
-lemma G_edge_on (hD : F.S.tp * F.S.km = F.S.hp * (1 - F.S.sm)) :
+private lemma G_edge_on (hD : F.S.tp * F.S.km = F.S.hp * (1 - F.S.sm)) :
     FF.f 6 (x 5) - FF.f 6 (x 0) = 0 := by
   obtain ⟨c0, -, -, c4⟩ := F.facet_coords (FF.f 6) (FF.N 6) (FF.hN 6)
   have z1 : FF.f 6 (x 1) = 0 := FF.zero 6 1 (by decide)
@@ -674,21 +674,21 @@ lemma G_edge_on (hD : F.S.tp * F.S.km = F.S.hp * (1 - F.S.sm)) :
   linarith
 
 /-- The tilt `v = (x1 - x5) + (x6 - x5)`: it points into `B`, `C` (negative) and out of `G` (positive). -/
-lemma tilt_B : ⟪FF.N 1, F.toFrame7.fvC ⟨1, 1, 0⟩⟫ < 0 := by
+private lemma tilt_B : ⟪FF.N 1, F.toFrame7.fvC ⟨1, 1, 0⟩⟫ < 0 := by
   rw [F.facet_val FF]
   have a1 : FF.f 1 (x 1) < 0 := FF.neg 1 1 (by decide)
   have a6 : FF.f 1 (x 6) < 0 := FF.neg 1 6 (by decide)
   have a5 : FF.f 1 (x 5) = 0 := FF.zero 1 5 (by decide)
   simp only [one_mul, zero_mul, add_zero]; linarith
 
-lemma tilt_C : ⟪FF.N 2, F.toFrame7.fvC ⟨1, 1, 0⟩⟫ < 0 := by
+private lemma tilt_C : ⟪FF.N 2, F.toFrame7.fvC ⟨1, 1, 0⟩⟫ < 0 := by
   rw [F.facet_val FF]
   have a1 : FF.f 2 (x 1) = 0 := FF.zero 2 1 (by decide)
   have a6 : FF.f 2 (x 6) < 0 := FF.neg 2 6 (by decide)
   have a5 : FF.f 2 (x 5) = 0 := FF.zero 2 5 (by decide)
   simp only [one_mul, zero_mul, add_zero]; linarith
 
-lemma tilt_G : 0 < ⟪FF.N 6, F.toFrame7.fvC ⟨1, 1, 0⟩⟫ := by
+private lemma tilt_G : 0 < ⟪FF.N 6, F.toFrame7.fvC ⟨1, 1, 0⟩⟫ := by
   rw [F.facet_val FF]
   have a1 : FF.f 6 (x 1) = 0 := FF.zero 6 1 (by decide)
   have a6 : FF.f 6 (x 6) = 0 := FF.zero 6 6 (by decide)
@@ -697,7 +697,7 @@ lemma tilt_G : 0 < ⟪FF.N 6, F.toFrame7.fvC ⟨1, 1, 0⟩⟫ := by
 
 /-- The lex facings of all eight facets at `(x5 - x0, v)` follow the pattern `A D G H` up, `B C E F` down,
 when `D1 = 0`. -/
-lemma s05t_fac (hD : F.S.tp * F.S.km = F.S.hp * (1 - F.S.sm)) :
+private lemma s05t_fac (hD : F.S.tp * F.S.km = F.S.hp * (1 - F.S.sm)) :
     S0xFacOK FF h20s_s05t_pat (x 5 - x 0) (F.toFrame7.fvC ⟨1, 1, 0⟩) := by
   intro t
   have hu : ∀ t, ⟪FF.N t, x 5 - x 0⟫ = FF.f t (x 5) - FF.f t (x 0) := fun t => FF.inner_sub t 5 0
@@ -758,7 +758,7 @@ variable {x : Fin 7 → ℝ³} (F : Frame20 x)
 
 /-- At `D1 = 0` the depths along `x5 - x0` of the cycle `1,3,5,2,6` are robustly unimodal: with
 `z_j` the depth along `x0 - x5`, `z5 = 0 < z2 < z6 < z1` and `z3 < z1`. -/
-lemma s05t_robUni
+private lemma s05t_robUni
     (hO : (F.S.sm*F.S.tp - F.S.sm - F.S.tp + 1) * F.a12 + (-F.S.hp*F.S.km) * F.gg = 0)
     (hL : (F.S.km*F.S.tm) * (F.a11 - F.a12) +
       (-F.S.hm*F.S.sm + F.S.hm + F.S.km*F.S.tm - F.S.km) * F.a12 = 0)
@@ -801,7 +801,7 @@ lemma s05t_robUni
     rw [e0, e1]; simp only [dep_1, dep_3]; linarith
 
 /-- **I_MA at the special position `D1 = 0`**: the tilted segment leaf `s05:13526[BvCvG^]`. -/
-theorem isRupert_IMA_zero (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
+private theorem isRupert_IMA_zero (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
     (hO : (F.S.sm*F.S.tp - F.S.sm - F.S.tp + 1) * F.a12 + (-F.S.hp*F.S.km) * F.gg = 0)
     (hL : (F.S.km*F.S.tm) * (F.a11 - F.a12) +
       (-F.S.hm*F.S.sm + F.S.hm + F.S.km*F.S.tm - F.S.km) * F.a12 = 0)
@@ -836,7 +836,7 @@ variable {x : Fin 7 → ℝ³} (F : Frame20 x)
 /-- **The `R`-image of I_MA**: the metric item with the same first equation and second equation
 `hp sp (a22 - a12) + (hp sp - hp - kp tp + kp) a12 = 0` is Rupert, by `isRupert_IMA_all` for the frame
 of `x ∘ R`. -/
-theorem isRupert_IMA_R (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
+private theorem isRupert_IMA_R (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
     (hO : (F.S.sm*F.S.tp - F.S.sm - F.S.tp + 1) * F.a12 + (-F.S.hp*F.S.km) * F.gg = 0)
     (hL : (F.S.hp*F.S.sp) * (F.a22 - F.a12) +
       (F.S.hp*F.S.sp - F.S.hp - F.S.kp*F.S.tp + F.S.kp) * F.a12 = 0) :

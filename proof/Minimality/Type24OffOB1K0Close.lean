@@ -47,7 +47,7 @@ def K0RemTieE {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : ℝ) : Prop :=
 /-! ### Regime I closer -/
 
 /-- Regime I closer with the landed leaves M5 (`c4le`), M6 (`tie_t1`), M7 (`tiegap`) and the landed 2a leaf. -/
-theorem k0_regI_v1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+private theorem k0_regI_v1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hI : K0RegI F) {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t) (h4 : 1 ≤ oblX0 x 4) (hD : k0DK x ≤ 0) :

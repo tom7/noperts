@@ -74,7 +74,7 @@ def E26M20Fail (F : S0xFac 9 s0x_S24 x) : Prop :=
   E26M16Fail F ∧ (0 < ⟪x 0 - x 1, x 2 - x 6⟫ → ¬ IE26CD56 F)
 
 /-- **Off every lex cell an `E26M16Fail` point is in `E26M20Fail`.** -/
-theorem e26M20Fail_of (F : S0xFac 9 s0x_S24 x) (hF : E26M16Fail F) (hL : ¬ Gen.LexAny F) : E26M20Fail F :=
+private theorem e26M20Fail_of (F : S0xFac 9 s0x_S24 x) (hF : E26M16Fail F) (hL : ¬ Gen.LexAny F) : E26M20Fail F :=
   ⟨hF, fun _ h => hL (lexAny_of_ie26cD56 F h)⟩
 
 /-- The `s = 1` side of the narrowed residue. -/
@@ -86,7 +86,7 @@ def E26M20Res (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop :=
   E26M20Res1 F s ∧ E26M20Res1 (Sym.sym24 F) t
 
 /-- **`E26M16Res` off every lex cell is in `E26M20Res`.** -/
-theorem e26M20Res_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : E26M16Res F s t) (hL : ¬ Gen.LexAny F) :
+private theorem e26M20Res_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : E26M16Res F s t) (hL : ¬ Gen.LexAny F) :
     E26M20Res F s t :=
   ⟨fun hs hT hB => e26M20Fail_of F (h.1 hs hT hB) hL,
     fun ht hT hB => e26M20Fail_of (Sym.sym24 F) (h.2 ht hT hB) (fun hc => hL (Sym.lexAny_sym F hc))⟩

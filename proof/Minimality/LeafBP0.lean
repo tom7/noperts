@@ -14,14 +14,14 @@ open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimali
 variable {x : Fin 7 → ℝ³}
 
 /-- `<N, x v - x 1>` in the frame. -/
-theorem inner_coord (F : S0xFac 9 s0x_S24 x) (n : ℝ³) (v : Fin 7) :
+private theorem inner_coord (F : S0xFac 9 s0x_S24 x) (n : ℝ³) (v : Fin 7) :
     ⟪n, x v - x 1⟫ = oblX0 x v * ⟪n, x 0 - x 1⟫ + oblX2 x v * ⟪n, x 2 - x 1⟫ +
       oblX6 x v * ⟪n, x 6 - x 1⟫ := by
   rw [A66.coord_eq F v]
   simp only [inner_add_right, real_inner_smul_right]
 
 /-- pure algebra of Part 1. -/
-theorem part1_alg {a b c d e f u0 uB uC : ℝ} (hu0 : 0 < u0)
+private theorem part1_alg {a b c d e f u0 uB uC : ℝ} (hu0 : 0 < u0)
     (h4 : (1 - a) * u0 = b * uB + c * uC) (h5 : (1 - d) * u0 = e * uB + f * uC)
     (hU : uB < u0)
     (h2 : f * (a + b - 1) + c * (1 - d - e) < 0) :
@@ -40,7 +40,7 @@ theorem part1_alg {a b c d e f u0 uB uC : ℝ} (hu0 : 0 < u0)
     rw [this]; exact mul_pos (by linarith) hu0
   exact (pos_iff_pos_of_mul_pos hk).2 (by linarith)
 
-theorem part1_facts (F : S0xFac 9 s0x_S24 x) :
+private theorem part1_facts (F : S0xFac 9 s0x_S24 x) :
     0 < ⟪F.N 3, x 0 - x 1⟫ ∧ ⟪F.N 3, x 2 - x 1⟫ < ⟪F.N 3, x 0 - x 1⟫ ∧
     (1 - oblX0 x 4) * ⟪F.N 3, x 0 - x 1⟫ =
       oblX2 x 4 * ⟪F.N 3, x 2 - x 1⟫ + oblX6 x 4 * ⟪F.N 3, x 6 - x 1⟫ ∧

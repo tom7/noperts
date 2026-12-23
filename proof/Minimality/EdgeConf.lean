@@ -95,7 +95,7 @@ theorem inner_Na_a (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) : ⟪Na, a
 theorem inner_Nb_v (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) : ⟪Nb, v⟫ = κb :=
   (E.faceB v E.hv).mp (Or.inl rfl)
 
-theorem inner_Nb_w (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) : ⟪Nb, w⟫ = κb :=
+private theorem inner_Nb_w (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) : ⟪Nb, w⟫ = κb :=
   (E.faceB w E.hwV).mp (Or.inr (Or.inl rfl))
 
 theorem inner_Nb_b (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) : ⟪Nb, b⟫ = κb :=
@@ -114,7 +114,7 @@ theorem Nb_u (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) : ⟪Nb, u⟫ = 
 theorem Na_av (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) : ⟪Na, a - v⟫ = 0 := by
   rw [inner_sub_right, E.inner_Na_a, E.inner_Na_v, sub_self]
 
-theorem Nb_bv (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) : ⟪Nb, b - v⟫ = 0 := by
+private theorem Nb_bv (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) : ⟪Nb, b - v⟫ = 0 := by
   rw [inner_sub_right, E.inner_Nb_b, E.inner_Nb_v, sub_self]
 
 /-- A point of `V` off the face `F_a` lies strictly below it. -/
@@ -140,7 +140,7 @@ theorem Nb_av (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) : ⟪Nb, a - v�
 
 /-- No other point of `V` lies over `v` or over `w`; in particular `a`, `b`, `c` and the middles
 are not over the axle. -/
-theorem cross_ne_of_par (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) {y y' : ℝ³}
+private theorem cross_ne_of_par (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) {y y' : ℝ³}
     (hy : y ∈ V) (hy' : y' ∈ V) (hne : y ≠ y') (h1 : ¬ (y = v ∧ y' = w)) (h2 : ¬ (y = w ∧ y' = v)) :
     cross (y' - y) u ≠ 0 := fun h0 => by
   rcases E.par y hy y' hy' hne h0 with h | h
@@ -150,7 +150,7 @@ theorem cross_av (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) : cross (a -
   E.cross_ne_of_par E.hv E.ha (Ne.symm E.haB.1) (fun h => E.haB.2.1 h.2)
     (fun h => E.haB.1 h.2)
 
-theorem cross_bv (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) : cross (b - v) u ≠ 0 :=
+private theorem cross_bv (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) : cross (b - v) u ≠ 0 :=
   E.cross_ne_of_par E.hv E.hb (Ne.symm E.hbA.1) (fun h => E.hbA.2.1 h.2)
     (fun h => E.hbA.1 h.2)
 
@@ -161,7 +161,7 @@ theorem det_a_rel (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) (X : ℝ³)
   rw [real_inner_comm Na u, E.Na_u, real_inner_comm Na (a - v), E.Na_av] at this
   linarith
 
-theorem det_b_rel (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) (X : ℝ³) :
+private theorem det_b_rel (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) (X : ℝ³) :
     det3 (v - b) X u * ⟪Nb, a - v⟫ = det3 (v - b) (a - v) u * ⟪Nb, X⟫ := by
   have hbv : ⟪Nb, v - b⟫ = 0 := by rw [inner_sub_right, E.inner_Nb_b, E.inner_Nb_v, sub_self]
   have := det3_mul_inner_sub (v - b) u X (a - v) Nb
@@ -208,7 +208,7 @@ theorem det_a_pos (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) {z : ℝ³}
   have := E.Na_bv
   nlinarith
 
-theorem det_a_zero (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) {z : ℝ³} (hz : z ∈ V)
+private theorem det_a_zero (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) {z : ℝ³} (hz : z ∈ V)
     (h0 : det3 (a - v) (z - v) u = 0) : z = v ∨ z = w ∨ z = a ∨ z ∈ Ma := by
   by_contra hc
   push Not at hc
@@ -226,7 +226,7 @@ theorem det_b_pos (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) {z : ℝ³}
   have := E.Nb_av
   nlinarith
 
-theorem det_b_zero (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) {z : ℝ³} (hz : z ∈ V)
+private theorem det_b_zero (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) {z : ℝ³} (hz : z ∈ V)
     (h0 : det3 (v - b) (z - b) u = 0) : z = v ∨ z = w ∨ z = b ∨ z ∈ Mb := by
   by_contra hc
   push Not at hc
@@ -302,7 +302,7 @@ theorem cyc (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) :
   · exact E.det_b_pos E.hc hcv E.hcA.2.1 hcb E.hcB.2
 
 /-- Every point of `V` is weakly left of every side of the rim. -/
-theorem left_quad (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) :
+private theorem left_quad (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) :
     ∀ z ∈ V, ∀ i : ZMod 4,
       0 ≤ det3 (quad v a c b (i + 1) - quad v a c b i) (z - quad v a c b i) u := by
   obtain ⟨a0, a1, a2, a3⟩ := zmod4_add_one
@@ -340,7 +340,7 @@ theorem exists_coords_of_perp {N A U X : ℝ³} (hA : ⟪N, A⟫ = 0) (hU : ⟪N
 theorem Na_ne (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) : Na ≠ 0 := by
   intro h0; have := E.Na_bv; rw [h0, inner_zero_left] at this; exact lt_irrefl _ this
 
-theorem Nb_ne (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) : Nb ≠ 0 := by
+private theorem Nb_ne (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) : Nb ≠ 0 := by
   intro h0; have := E.Nb_av; rw [h0, inner_zero_left] at this; exact lt_irrefl _ this
 
 /-- **A middle of `F_a`** lies over the open side `(v, a)`: `m = v + s (a − v) + δ u` with
@@ -558,7 +558,7 @@ theorem mirror (E : EdgeConf V u v w a b c h Na Nb κa κb Ma Mb) :
     · exact ⟨2, hi⟩
     · exact ⟨1, hi⟩
 
-theorem insert_swap (v w : ℝ³) (S : Finset ℝ³) :
+private theorem insert_swap (v w : ℝ³) (S : Finset ℝ³) :
     insert w (insert v S) = insert v (insert w S) := Finset.insert_comm w v S
 
 /-- **The swap**: the closing `K_w` of the same crossing (`v = w + (−h) u`). -/

@@ -77,7 +77,7 @@ def TieIndep {q : ℕ} (d u : Fin q → ℝ³) : Prop :=
 
 noncomputable def detC (K : ℝ³ →L[ℝ] ℝ³) : ℝ := LinearMap.det (K : ℝ³ →ₗ[ℝ] ℝ³)
 
-theorem contDiff_matrix_det {ι : Type*} [Fintype ι] [DecidableEq ι] :
+private theorem contDiff_matrix_det {ι : Type*} [Fintype ι] [DecidableEq ι] :
     ContDiff ℝ 1 (fun M : ι → ι → ℝ => (Matrix.of M).det) := by
   simp_rw [Matrix.det_apply']
   refine ContDiff.sum fun σ _ => ?_
@@ -86,7 +86,7 @@ theorem contDiff_matrix_det {ι : Type*} [Fintype ι] [DecidableEq ι] :
   exact (contDiff_apply ℝ (fun _ : ι => ℝ) i).comp
     (contDiff_apply ℝ (fun _ : ι => ι → ℝ) (σ i))
 
-theorem contDiff_detC : ContDiff ℝ 1 detC := by
+private theorem contDiff_detC : ContDiff ℝ 1 detC := by
   let b := Module.finBasis ℝ ℝ³
   let T : (ℝ³ →L[ℝ] ℝ³) →ₗ[ℝ] (Fin (Module.finrank ℝ ℝ³) → Fin (Module.finrank ℝ ℝ³) → ℝ) :=
     (LinearMap.toMatrix b b).toLinearMap ∘ₗ (ContinuousLinearMap.coeLM ℝ)
@@ -105,7 +105,7 @@ noncomputable def tieΦ {q : ℕ} (d u : Fin q → ℝ³) : (ℝ³ →L[ℝ] ℝ
   map_add' G H := by funext t; simp [inner_add_right]; ring
   map_smul' c G := by funext t; simp [inner_smul_right]; ring
 
-theorem tieΦ_surjective {q : ℕ} (d u : Fin q → ℝ³) (h : TieIndep d u) :
+private theorem tieΦ_surjective {q : ℕ} (d u : Fin q → ℝ³) (h : TieIndep d u) :
     Function.Surjective (tieΦ d u) := by
   rw [← LinearMap.dualMap_injective_iff]
   rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
@@ -136,22 +136,22 @@ noncomputable def lamC (K : ℝ³ →L[ℝ] ℝ³) : ℝ := (detC (1 + K)) ^ (-(
 
 noncomputable def Lm (K : ℝ³ →L[ℝ] ℝ³) : ℝ³ →L[ℝ] ℝ³ := lamC K • (1 + K)
 
-theorem detC_one : detC (1 : ℝ³ →L[ℝ] ℝ³) = 1 := by simp [detC]
+private theorem detC_one : detC (1 : ℝ³ →L[ℝ] ℝ³) = 1 := by simp [detC]
 
-theorem lamC_zero : lamC 0 = 1 := by simp [lamC, detC_one]
+private theorem lamC_zero : lamC 0 = 1 := by simp [lamC, detC_one]
 
-theorem Lm_zero : Lm 0 = 1 := by simp [Lm, lamC_zero]
+private theorem Lm_zero : Lm 0 = 1 := by simp [Lm, lamC_zero]
 
-theorem contDiffAt_lamC : ContDiffAt ℝ 1 lamC 0 := by
+private theorem contDiffAt_lamC : ContDiffAt ℝ 1 lamC 0 := by
   have h1 : ContDiffAt ℝ 1 (fun K : ℝ³ →L[ℝ] ℝ³ => detC (1 + K)) 0 :=
     (contDiff_detC.comp (contDiff_const.add contDiff_id)).contDiffAt
   exact h1.rpow_const_of_ne (by simp [detC_one])
 
-theorem contDiffAt_Lm : ContDiffAt ℝ 1 Lm 0 := by
+private theorem contDiffAt_Lm : ContDiffAt ℝ 1 Lm 0 := by
   unfold Lm
   exact contDiffAt_lamC.smul (contDiff_const.add contDiff_id).contDiffAt
 
-theorem det_Lm {K : ℝ³ →L[ℝ] ℝ³} (h : 0 < detC (1 + K)) :
+private theorem det_Lm {K : ℝ³ →L[ℝ] ℝ³} (h : 0 < detC (1 + K)) :
     LinearMap.det (Lm K : ℝ³ →ₗ[ℝ] ℝ³) = 1 := by
   have : (Lm K : ℝ³ →ₗ[ℝ] ℝ³) = lamC K • ((1 + K : ℝ³ →L[ℝ] ℝ³) : ℝ³ →ₗ[ℝ] ℝ³) := by
     ext x; simp [Lm]
@@ -165,7 +165,7 @@ theorem det_Lm {K : ℝ³ →L[ℝ] ℝ³} (h : 0 < detC (1 + K)) :
   rw [this]
   field_simp
 
-theorem hasDerivAt_lamC_line (K : ℝ³ →L[ℝ] ℝ³) :
+private theorem hasDerivAt_lamC_line (K : ℝ³ →L[ℝ] ℝ³) :
     ∃ l', HasDerivAt (fun s : ℝ => lamC (s • K)) l' 0 := by
   have hd : DifferentiableAt ℝ lamC 0 := contDiffAt_lamC.differentiableAt (by norm_num)
   have h1 : HasDerivAt (fun s : ℝ => s • K) ((1 : ℝ) • K) 0 := (hasDerivAt_id (0:ℝ)).smul_const K
@@ -175,7 +175,7 @@ theorem hasDerivAt_lamC_line (K : ℝ³ →L[ℝ] ℝ³) :
   have h3 := h2.comp_hasDerivAt (0:ℝ) h1
   exact ⟨_, h3⟩
 
-theorem hasDerivAt_tie_line (d u : ℝ³) (h0 : ⟪d, u⟫ = 0) (K : ℝ³ →L[ℝ] ℝ³) :
+private theorem hasDerivAt_tie_line (d u : ℝ³) (h0 : ⟪d, u⟫ = 0) (K : ℝ³ →L[ℝ] ℝ³) :
     HasDerivAt (fun s : ℝ => ⟪Lm (s • K) d, Lm (s • K) u⟫) (⟪K d, u⟫ + ⟪d, K u⟫) 0 := by
   obtain ⟨l', hl⟩ := hasDerivAt_lamC_line K
   have hl2 : HasDerivAt (fun s : ℝ => lamC (s • K) * lamC (s • K)) _ 0 := hl.mul hl
@@ -203,7 +203,7 @@ theorem hasDerivAt_tie_line (d u : ℝ³) (h0 : ⟪d, u⟫ = 0) (K : ℝ³ →L[
   simp [h0K, lamC_zero, h0]
 
 set_option synthInstance.maxHeartbeats 200000 in
-theorem exists_L_prescribed_ties_core {q : ℕ} (d u : Fin q → ℝ³) (h0 : ∀ t, ⟪d t, u t⟫ = 0)
+private theorem exists_L_prescribed_ties_core {q : ℕ} (d u : Fin q → ℝ³) (h0 : ∀ t, ⟪d t, u t⟫ = 0)
     (hind : TieIndep d u) :
     ∀ ν > 0, ∃ η > 0, ∀ (d' u' : Fin q → ℝ³) (c : Fin q → ℝ),
       (∀ t, ‖d' t - d t‖ < η ∧ ‖u' t - u t‖ < η ∧ |c t| < η) →

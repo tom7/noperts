@@ -18,7 +18,7 @@ set_option autoImplicit false
 namespace Minimality.A103e
 
 /-- A106 1b/2a: `f (y + j) < (1 + j) (d + e - 1)` from the orthogonal foot and the `n2` sign. -/
-theorem footb_103e {p K m h f d e i j y : ℝ} (hp : 0 < p) (hK : 0 < K)
+private theorem footb_103e {p K m h f d e i j y : ℝ} (hp : 0 < p) (hK : 0 < K)
     (hmh : m + h = K) (hi : 0 ≤ i) (hj : 0 < j) (hy : 0 < y) (hf : 0 < f) (hM : 0 < d + e - 1)
     (ort : m * (1 + j) = p * (i - j) + h * (y + j)) (h5b : (p + m) * f < h * (d + e - 1)) :
     f * (y + j) < (1 + j) * (d + e - 1) := by
@@ -88,7 +88,7 @@ theorem shape_103e {p q r a b c d e f s t m h μ ν : ℝ} (hp : 0 < p) (hr1 : r
   nlinarith [this]
 
 /-- A106 1b (5): monotonicity of `φ` against the A20 bound. -/
-theorem mono_103e {g i j p K δ μ : ℝ} (hW : 0 < g - i ^ 2) (hi : 0 ≤ i) (hj : 0 < j) (hp : 0 < p)
+private theorem mono_103e {g i j p K δ μ : ℝ} (hW : 0 < g - i ^ 2) (hi : 0 ≤ i) (hj : 0 < j) (hp : 0 < p)
     (hμ : μ * (g - i ^ 2) = j * (1 + g + 2 * i)) (hδ : 0 ≤ δ)
     (hA : p * (g + i) ≤ (1 + i) * (K - δ)) :
     0 < K - p * i ∧ j * (p + K) ≤ μ * (K - p * i) := by
@@ -126,7 +126,7 @@ def p5E (g i j y p q r d e f : ℝ) : ℝ :=
 
 set_option maxHeartbeats 1000000 in
 /-- A106 1c (6): `Z > q`. -/
-theorem Zgt_103e {g i j y p q r d e f δ K : ℝ} (hi : 0 ≤ i) (hj : 0 < j)
+private theorem Zgt_103e {g i j y p q r d e f δ K : ℝ} (hi : 0 ≤ i) (hj : 0 < j)
     (hY2 : 0 < y - j ^ 2) (hp0 : 0 < p) (hp1 : p < 1) (hq1 : q ≤ 1)
     (hr1 : r < 1) (hf0 : 0 < f) (hd0 : 0 < d) (heq : e ≤ q) (hK : K = q + r - 1)
     (hn : 1 < p + K) (hsh : r * j * (p + K) < (K - p * i) * (p + K - 1))
@@ -174,7 +174,7 @@ theorem Zgt_103e {g i j y p q r d e f δ K : ℝ} (hi : 0 ≤ i) (hj : 0 < j)
 
 set_option maxHeartbeats 1000000 in
 /-- A106 1d: `e > q`. -/
-theorem egt_103e {g i j y p q r d e f u0 v0 : ℝ} (hg : 0 < g) (hy : 0 < y) (hi : 0 ≤ i) (hj : 0 < j)
+private theorem egt_103e {g i j y p q r d e f u0 v0 : ℝ} (hg : 0 < g) (hy : 0 < y) (hi : 0 ≤ i) (hj : 0 < j)
     (hY2 : 0 < y - j ^ 2) (hΔ : 0 < g * y - j ^ 2) (hq0 : 0 < q) (hq1 : q ≤ 1)
     (he0 : 0 < e) (hu0 : u0 * (g * y - j ^ 2) = i * y + j ^ 2) (hv0 : v0 * (g * y - j ^ 2) = j * (g + i))
     (hZ : q < r * y - p * g + (1 - q) * (j - i) + (r - p) * j)
@@ -220,7 +220,7 @@ theorem egt_103e {g i j y p q r d e f u0 v0 : ℝ} (hg : 0 < g) (hy : 0 < y) (hi
     mul_le_mul_of_nonneg_right hFl hY2.le, mul_nonneg (sub_nonneg.2 hqe) hY2.le]
 
 /-- A106 2a (14): `M (1 + i - N_B) <= f (M - j f)`, `M = d + e - 1`. -/
-theorem h14_103e {i j y d e f NB : ℝ} (hj : 0 < j) (hy : 0 < y) (hM : 0 < d + e - 1) (hf : 0 < f)
+private theorem h14_103e {i j y d e f NB : ℝ} (hj : 0 < j) (hy : 0 < y) (hM : 0 < d + e - 1) (hf : 0 < f)
     (hfa : f * (y + j) < (1 + j) * (d + e - 1))
     (h13 : (y + j) * (1 + i - NB) ≤ (1 + j) * (f * y - j * (d + e - 1))) :
     (d + e - 1) * (1 + i - NB) ≤ f * ((d + e - 1) - j * f) := by
@@ -235,7 +235,7 @@ theorem h14_103e {i j y d e f NB : ℝ} (hj : 0 < j) (hy : 0 < y) (hM : 0 < d + 
   linarith
 
 /-- A106 2b (15): `d <= 1` -/
-theorem nb15_103e {i j d e f NB : ℝ} (hi : 0 ≤ i) (hj : 0 < j) (hf : 0 < f) (he : 0 < e)
+private theorem nb15_103e {i j d e f NB : ℝ} (hi : 0 ≤ i) (hj : 0 < j) (hf : 0 < f) (he : 0 < e)
     (hM : 0 < d + e - 1) (hd1 : d ≤ 1) (hNB : NB = e + (1 - d) * i - f * j)
     (h14 : (d + e - 1) * (1 + i - NB) ≤ f * ((d + e - 1) - j * f)) :
     (1 + i) * e ≤ NB * (e + f) := by
@@ -249,7 +249,7 @@ theorem nb15_103e {i j d e f NB : ℝ} (hi : 0 ≤ i) (hj : 0 < j) (hf : 0 < f) 
   nlinarith [h2, h3]
 
 /-- A106 2b (16): `d > 1`, `f < 1` -/
-theorem nb16_103e {i j d e f NB : ℝ} (hi : 0 ≤ i) (hf : 0 < f) (he : 0 < e)
+private theorem nb16_103e {i j d e f NB : ℝ} (hi : 0 ≤ i) (hf : 0 < f) (he : 0 < e)
     (hM : 0 < d + e - 1) (hd1 : 1 < d) (hf1 : f < 1) (hNB : NB = e + (1 - d) * i - f * j)
     (h14 : (d + e - 1) * (1 + i - NB) ≤ f * ((d + e - 1) - j * f)) :
     (1 + i) * e ≤ NB * (d + e + f - 1) := by
@@ -444,7 +444,7 @@ theorem fin_103f {g i j y p q r d e f U V δ : ℝ}
   rw [hNA, hNC] at this
   linarith
 
-theorem scalar_103f {g i j y p q r d e f s t a b c m h U V δ μ u0 v0 : ℝ}
+private theorem scalar_103f {g i j y p q r d e f s t a b c m h U V δ μ u0 v0 : ℝ}
     (hi : 0 ≤ i) (hj : 0 < j) (hY2 : 0 < y - j ^ 2) (hW : 0 < g - i ^ 2) (hΔ : 0 < g * y - j ^ 2)
     (hp0 : 0 < p) (hp1 : p < 1) (hq0 : 0 < q) (hq1 : q ≤ 1) (hr0 : 0 < r) (hr1 : r < 1)
     (hd0 : 0 < d) (he0 : 0 < e) (hf0 : 0 < f) (hfr : f < r) (hde : 1 < d + e)

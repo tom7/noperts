@@ -28,7 +28,7 @@ namespace Minimality.T24.OSpec
 variable {x : Fin 7 → ℝ³}
 
 /-- Crossing lemma (pure real): the segments [4,5] and [6,2] of the plane meet. -/
-theorem spa5m_cross {E2 E6 g c lam mu : ℝ} (hl : 0 ≤ lam) (hl1 : lam ≤ 1) (hm : 0 ≤ mu) (hm1 : mu ≤ 1)
+private theorem spa5m_cross {E2 E6 g c lam mu : ℝ} (hl : 0 ≤ lam) (hl1 : lam ≤ 1) (hm : 0 ≤ mu) (hm1 : mu ≤ 1)
     (hK : E6 + lam * (E2 - E6) = (1 - mu) * g + mu * c) (hM : max g c < E2) : E6 ≤ max g c := by
   have h1 : (1 - mu) * g + mu * c ≤ max g c := by
     have a : g ≤ max g c := le_max_left _ _
@@ -42,7 +42,7 @@ theorem spa5m_cross {E2 E6 g c lam mu : ℝ} (hl : 0 ≤ lam) (hl1 : lam ≤ 1) 
   nlinarith only [h1, hK, mul_nonneg hl hpos.le]
 
 /-- F235 (pure real): `n4 = ⟪N,e4⟫`, `n5 = ⟪N,e5⟫ > 0`, `s n4 + (t-1) n5 = 0`, `⟪N, x2-x6⟫ = α n4 + β n5 > 0`. -/
-theorem spa5m_F235 {s t α β n4 n5 : ℝ} (hs : 0 < s) (h5 : 0 < n5) (hr : s * n4 + (t - 1) * n5 = 0)
+private theorem spa5m_F235 {s t α β n4 n5 : ℝ} (hs : 0 < s) (h5 : 0 < n5) (hr : s * n4 + (t - 1) * n5 = 0)
     (hf : 0 < α * n4 + β * n5) : -α * (1 - t) < β * s := by
   have h1 : s * (α * n4 + β * n5) = (α * (1 - t) + β * s) * n5 := by linear_combination α * hr
   have : 0 < (α * (1 - t) + β * s) * n5 := by rw [← h1]; exact mul_pos hs hf
@@ -74,7 +74,7 @@ def spa5mNS (a b c d : ℝ) : Prop := (c < a ∨ c < b ∨ d < a ∨ d < b) ∧ 
 set_option maxHeartbeats 4000000 in
 /-- The five diagonal-separation conditions of the 5-cycle `2 5 3 4 6` (V3a, `t < 1`) in plane letters
 `E4 = g`, `E5 = c`, `E3`, `E6`, `E2`. -/
-theorem spa5m_five {g c s t A be lam mu E2 E3 E6 : ℝ} (hg : 0 < g) (ht : 0 < t)
+private theorem spa5m_five {g c s t A be lam mu E2 E3 E6 : ℝ} (hg : 0 < g) (ht : 0 < t)
     (ht1 : t < 1) (hbe : 1 ≤ be)
     (h3 : E3 = s * g + t * c) (h2 : E2 = E6 + be * c - A * g)
     (hF : A * (1 - t) < be * s) (hL : E3 < E6)
@@ -109,7 +109,7 @@ theorem spa5m_five {g c s t A be lam mu E2 E3 E6 : ℝ} (hg : 0 < g) (ht : 0 < t
 /-! ### Rim lemmas -/
 
 /-- 236 is down along `x0 - x4` (pure real). -/
-theorem spa5m_N7 {s t α β n4 n5 κ : ℝ} (hs : 0 < s) (ht : 0 < t) (hα : α < 0) (hβ : 0 < β) (hκ : 0 < κ)
+private theorem spa5m_N7 {s t α β n4 n5 κ : ℝ} (hs : 0 < s) (ht : 0 < t) (hα : α < 0) (hβ : 0 < β) (hκ : 0 < κ)
     (h1 : s * n4 + t * n5 = κ) (h2 : α * n4 + β * n5 = 0) : 0 < n4 := by
   have key : (β * s - t * α) * n4 = β * κ := by linear_combination β * h1 - t * h2
   have hp : 0 < β * s - t * α := by nlinarith only [mul_pos hβ hs, mul_pos ht (neg_pos.2 hα)]

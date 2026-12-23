@@ -38,7 +38,7 @@ theorem inner_coords (u e : ℝ³) : ⟪u, e⟫ = u 0 * e 0 + u 1 * e 1 + u 2 * 
 /-- Two vectors of the kernel of two independent functionals are parallel: if `e ≠ 0` and `u`
 both satisfy the two linear equations (normals `n1 = (α1, β1, γ1)`, `n2`), and there are test
 vectors `a`, `b` showing that the normals are independent, then `u` is a multiple of `e`. -/
-theorem ker_line (α1 β1 γ1 α2 β2 γ2 u0 u1 u2 e0 e1 e2 a0 a1 a2 b0 b1 b2 : ℝ)
+private theorem ker_line (α1 β1 γ1 α2 β2 γ2 u0 u1 u2 e0 e1 e2 a0 a1 a2 b0 b1 b2 : ℝ)
     (hu1 : α1 * u0 + β1 * u1 + γ1 * u2 = 0) (hu2 : α2 * u0 + β2 * u1 + γ2 * u2 = 0)
     (he1 : α1 * e0 + β1 * e1 + γ1 * e2 = 0) (he2 : α2 * e0 + β2 * e1 + γ2 * e2 = 0)
     (ha1 : α1 * a0 + β1 * a1 + γ1 * a2 = 0) (ha2 : α2 * a0 + β2 * a1 + γ2 * a2 ≠ 0)
@@ -103,14 +103,14 @@ theorem ker_line (α1 β1 γ1 α2 β2 γ2 u0 u1 u2 e0 e1 e2 a0 a1 a2 b0 b1 b2 : 
     linear_combination se * pu2 - su * pe2
 
 /-- Increments of an affine functional in coordinates. -/
-theorem aff_dif (f : ℝ³ →ᵃ[ℝ] ℝ) : ∃ α β γ : ℝ, ∀ p q : ℝ³,
+private theorem aff_dif (f : ℝ³ →ᵃ[ℝ] ℝ) : ∃ α β γ : ℝ, ∀ p q : ℝ³,
     f q - f p = α * (q 0 - p 0) + β * (q 1 - p 1) + γ * (q 2 - p 2) := by
   obtain ⟨K, α, β, γ, h⟩ := affine_xyz f
   exact ⟨α, β, γ, fun p q => by rw [h, h]; ring⟩
 
 /-- A functional vanishing at `v` and at `v + e` is invariant under translation by multiples of
 `e`. -/
-theorem aff_shift (f : ℝ³ →ᵃ[ℝ] ℝ) {v e : ℝ³} (h0 : f v = 0) (h1 : f (v + e) = 0) (p : ℝ³)
+private theorem aff_shift (f : ℝ³ →ᵃ[ℝ] ℝ) {v e : ℝ³} (h0 : f v = 0) (h1 : f (v + e) = 0) (p : ℝ³)
     (c : ℝ) : f (p + c • e) = f p := by
   obtain ⟨α, β, γ, d⟩ := aff_dif f
   have d1 := d v (v + e)
@@ -122,7 +122,7 @@ theorem aff_shift (f : ℝ³ →ᵃ[ℝ] ℝ) {v e : ℝ³} (h0 : f v = 0) (h1 :
 
 /-- Two functionals vanishing on a facet of at least three points of a set without three
 collinear points, and negative at a point of the set off the facet, are positive multiples. -/
-theorem aff_prop {V Q : Finset ℝ³} (hgen : NoThreeCollinear V) (hQV : Q ⊆ V) (h3 : 3 ≤ Q.card)
+private theorem aff_prop {V Q : Finset ℝ³} (hgen : NoThreeCollinear V) (hQV : Q ⊆ V) (h3 : 3 ≤ Q.card)
     (f g : ℝ³ →ᵃ[ℝ] ℝ) (zf : ∀ p ∈ Q, f p = 0) (nf : ∀ p ∈ V, p ∉ Q → f p < 0)
     (zg : ∀ p ∈ Q, g p = 0) (ng : ∀ p ∈ V, p ∉ Q → g p < 0) {w : ℝ³} (hw : w ∈ V) (hwQ : w ∉ Q) :
     ∃ κ : ℝ, 0 < κ ∧ ∀ y, g y = κ * f y := by
@@ -139,7 +139,7 @@ theorem aff_prop {V Q : Finset ℝ³} (hgen : NoThreeCollinear V) (hQV : Q ⊆ V
 
 /-- A segment of `V` parallel to the line of the planes that is not a `MidPair` joins two far
 ends of one facet. -/
-theorem par_pair {V Q1 Q2 : Finset ℝ³} {v e p q : ℝ³} {c : ℝ} (hint : Q1 ∩ Q2 = {v})
+private theorem par_pair {V Q1 Q2 : Finset ℝ³} {v e p q : ℝ³} {c : ℝ} (hint : Q1 ∩ Q2 = {v})
     (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ) (z1 : ∀ p ∈ Q1, f1 p = 0) (n1 : ∀ p ∈ V, p ∉ Q1 → f1 p < 0)
     (z2 : ∀ p ∈ Q2, f2 p = 0) (n2 : ∀ p ∈ V, p ∉ Q2 → f2 p < 0)
     (e1 : f1 (v + e) = 0) (e2 : f2 (v + e) = 0) (hp : p ∈ V) (hq : q ∈ V) (hpq : p ≠ q)
@@ -186,7 +186,7 @@ theorem par_pair {V Q1 Q2 : Finset ℝ³} {v e p q : ℝ³} {c : ℝ} (hint : Q1
 
 /-- **A failure of `FarDepthOKT` where the rectangle is allowed (`RectOK`) makes the far set of
 each face a single depth** (the far ends of each face have the same depth at that view). -/
-theorem farUniform {Q1 Q2 : Finset ℝ³} {far1 far2 : ℝ³ → Prop} {d : ℝ³ → ℝ}
+private theorem farUniform {Q1 Q2 : Finset ℝ³} {far1 far2 : ℝ³ → Prop} {d : ℝ³ → ℝ}
     (hcard : RectOK Q1 Q2 far1 far2 d) (h : ¬ FarDepthOKT Q1 Q2 far1 far2 d) :
     (∃ p0 ∈ Q1, far1 p0 ∧ ∀ p' ∈ Q1, far1 p' → d p' = d p0) ∧
       (∃ q0 ∈ Q2, far2 q0 ∧ ∀ q' ∈ Q2, far2 q' → d q' = d q0) := by
@@ -211,7 +211,7 @@ theorem farUniform {Q1 Q2 : Finset ℝ³} {far1 far2 : ℝ³ → Prop} {d : ℝ�
 rectangle is not allowed.**  Either the far ends of each face all have one depth, or both faces
 have two far ends at different depths (`p`, `p'` and `q`, `q'`), which tie crosswise
 (`d p = d q`, `d p' = d q'`) while `RectOK` fails. -/
-theorem farRect_of_not {Q1 Q2 : Finset ℝ³} {far1 far2 : ℝ³ → Prop} {d : ℝ³ → ℝ}
+private theorem farRect_of_not {Q1 Q2 : Finset ℝ³} {far1 far2 : ℝ³ → Prop} {d : ℝ³ → ℝ}
     (h : ¬ FarDepthOKT Q1 Q2 far1 far2 d) :
     ((∃ p0 ∈ Q1, far1 p0 ∧ ∀ p' ∈ Q1, far1 p' → d p' = d p0) ∧
       (∃ q0 ∈ Q2, far2 q0 ∧ ∀ q' ∈ Q2, far2 q' → d q' = d q0)) ∨
@@ -244,7 +244,7 @@ theorem farRect_of_not {Q1 Q2 : Finset ℝ³} {far1 far2 : ℝ³ → Prop} {d : 
 /-- **The core.** A vertical far edge `p q` of the facet `Q1` (both far for the functional `f2`
 of the other facet) contradicts the uniform far depth of `Q1` at another view line `e`: the two
 functionals of that view vanish on `q - p`, which is therefore parallel to `e`. -/
-theorem par_core {V Q1 Q2 : Finset ℝ³} {v : ℝ³} (hgen : NoThreeCollinear V) (h1V : Q1 ⊆ V)
+private theorem par_core {V Q1 Q2 : Finset ℝ³} {v : ℝ³} (hgen : NoThreeCollinear V) (h1V : Q1 ⊆ V)
     (h2V : Q2 ⊆ V)
     (hint : Q1 ∩ Q2 = {v}) (hc1 : 2 ≤ Q1.card) (h3 : 3 ≤ Q2.card) {w : ℝ³} (hw : w ∈ V)
     (hwQ : w ∉ Q2) (f2 : ℝ³ →ᵃ[ℝ] ℝ) (zf : ∀ p ∈ Q2, f2 p = 0) (nf : ∀ p ∈ V, p ∉ Q2 → f2 p < 0)
@@ -406,7 +406,7 @@ quadrilaterals: either every segment parallel to the line of the two planes is a
 (`TriGenPar`), or `TriGenFarP` holds, or `QuadTripleRect` holds.  (As `triGenPar_or_farP`, with the
 rectangle also allowed for two quadrilaterals unless the shared vertex has the depth of a far end
 and all vertices of both faces lie on one side of it.) -/
-theorem triGenPar_or_farP_quad {V Q1 Q2 : Finset ℝ³} {v : ℝ³} (hgen : NoThreeCollinear V)
+private theorem triGenPar_or_farP_quad {V Q1 Q2 : Finset ℝ³} {v : ℝ³} (hgen : NoThreeCollinear V)
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hint : Q1 ∩ Q2 = {v}) (hc1 : Q1.card = 4)
     (hc2 : Q2.card = 4) (hout1 : ∃ w ∈ V, w ∉ Q1) (hout2 : ∃ w ∈ V, w ∉ Q2) :
     TriGenPar V Q1 Q2 v ∨ TriGenFarP V Q1 Q2 v ∨ QuadTripleRect V Q1 Q2 v := by
@@ -521,7 +521,7 @@ theorem triGenPar_or_farP_quad_idx {x : Fin 7 → ℝ³} (hx : Function.Injectiv
 
 /-- A segment of `V` parallel to the edge `v w` of two faces that is not a `MidPair` joins two far
 ends of one facet (as `par_pair`, along an edge: both functionals vanish at `v` and `w`). -/
-theorem edge_par_pair {V Q1 Q2 : Finset ℝ³} {v w p q : ℝ³} {c : ℝ} (hint : Q1 ∩ Q2 = {v, w})
+private theorem edge_par_pair {V Q1 Q2 : Finset ℝ³} {v w p q : ℝ³} {c : ℝ} (hint : Q1 ∩ Q2 = {v, w})
     (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ) (z1 : ∀ p ∈ Q1, f1 p = 0) (n1 : ∀ p ∈ V, p ∉ Q1 → f1 p < 0)
     (z2 : ∀ p ∈ Q2, f2 p = 0) (n2 : ∀ p ∈ V, p ∉ Q2 → f2 p < 0)
     (hp : p ∈ V) (hq : q ∈ V) (hc : q - p = c • (w - v))
@@ -566,7 +566,7 @@ theorem edge_par_pair {V Q1 Q2 : Finset ℝ³} {v w p q : ℝ³} {c : ℝ} (hint
 /-- **A triangle face at an edge has a unique far end**: the points of the triangle `Qa` where
 the functional `fb` of the other face `Qb` is least form a single point (the triangle's third
 vertex lies off `Qb`, so `fb` is negative there). -/
-theorem tri_far_unique {V Qa Qb : Finset ℝ³} {v w : ℝ³} (hvw : v ≠ w)
+private theorem tri_far_unique {V Qa Qb : Finset ℝ³} {v w : ℝ³} (hvw : v ≠ w)
     (hint : Qa ∩ Qb = {v, w}) (hcard : Qa.card = 3) {b : ℝ³} (hb : b ∈ Qa) (hbQ : b ∉ Qb)
     (hbV : b ∈ V) (fb : ℝ³ →ᵃ[ℝ] ℝ) (zb : ∀ p ∈ Qb, fb p = 0)
     (nb : ∀ p ∈ V, p ∉ Qb → fb p < 0) {x y : ℝ³} (hx : x ∈ Qa) (hy : y ∈ Qa)
@@ -601,7 +601,7 @@ theorem tri_far_unique {V Qa Qb : Finset ℝ³} {v w : ℝ³} (hvw : v ≠ w)
 /-- **The core of the edge dichotomy.**  A non-`MidPair` parallel segment `p q` of the face `Qa`
 (a vertical far edge for the functional `fb`), with a triangle among the two faces, makes the far
 depths `FarDepthOK` (at any other pair of functionals `ga`, `gb`). -/
-theorem edgeDich_core {V Qa Qb : Finset ℝ³} {v w : ℝ³} (hgen : NoThreeCollinear V)
+private theorem edgeDich_core {V Qa Qb : Finset ℝ³} {v w : ℝ³} (hgen : NoThreeCollinear V)
     (haV : Qa ⊆ V) (hbV : Qb ⊆ V) (hvw : v ≠ w) (hint : Qa ∩ Qb = {v, w})
     (hnea : ∃ p ∈ Qa, p ∉ Qb) (hneb : ∃ p ∈ Qb, p ∉ Qa) (hcard : Qa.card = 3 ∨ Qb.card = 3)
     (fb ga gb : ℝ³ →ᵃ[ℝ] ℝ) (zb : ∀ p ∈ Qb, fb p = 0) (nb : ∀ p ∈ V, p ∉ Qb → fb p < 0)
@@ -649,7 +649,7 @@ theorem edgeDich_core {V Qa Qb : Finset ℝ³} {v w : ℝ³} (hgen : NoThreeColl
 `MidPair` is a vertical far edge of one facet; the triangle has a unique far end, so the far
 depths are then `FarDepthOK` (a tie has the triangle's single far end on one side and a vertical
 far edge on the other).  No residual remains. -/
-theorem edgePar_or_farP {V Q1 Q2 : Finset ℝ³} {v w : ℝ³} (hgen : NoThreeCollinear V)
+private theorem edgePar_or_farP {V Q1 Q2 : Finset ℝ³} {v w : ℝ³} (hgen : NoThreeCollinear V)
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hvw : v ≠ w) (hint : Q1 ∩ Q2 = {v, w})
     (hne1 : ∃ p ∈ Q1, p ∉ Q2) (hne2 : ∃ p ∈ Q2, p ∉ Q1) (hcard : Q1.card = 3 ∨ Q2.card = 3) :
     EdgePar V Q1 Q2 v w ∨ EdgeFarP V Q1 Q2 v w := by
@@ -713,7 +713,7 @@ theorem edgePar_or_farP_idx {x : Fin 7 → ℝ³} (hx : Function.Injective x)
 /-! ### Two quadrilaterals at an edge: the residual is the edge rectangle -/
 
 /-- A segment of `V` parallel to the edge `v w` has different depths at its ends. -/
-theorem inner_ne_of_par {v w p q : ℝ³} {c : ℝ} (hvw : v ≠ w) (hpq : p ≠ q)
+private theorem inner_ne_of_par {v w p q : ℝ³} {c : ℝ} (hvw : v ≠ w) (hpq : p ≠ q)
     (hc : q - p = c • (w - v)) : ⟪p, w - v⟫ ≠ ⟪q, w - v⟫ := by
   have hq' : q = p + c • (w - v) := by rw [← hc]; abel
   have hc0 : c ≠ 0 := by
@@ -728,7 +728,7 @@ theorem inner_ne_of_par {v w p q : ℝ³} {c : ℝ} (hvw : v ≠ w) (hpq : p ≠
   · linarith
 
 /-- A face of the pair has at least three points. -/
-theorem three_le_card_of_inter {Q1 Q2 : Finset ℝ³} {v w b : ℝ³} (hvw : v ≠ w)
+private theorem three_le_card_of_inter {Q1 Q2 : Finset ℝ³} {v w b : ℝ³} (hvw : v ≠ w)
     (hint : Q1 ∩ Q2 = {v, w}) (hb : b ∈ Q2) (hbQ : b ∉ Q1) : 3 ≤ Q2.card := by
   classical
   have hv : v ∈ Q1 ∩ Q2 := by rw [hint]; simp
@@ -768,7 +768,7 @@ theorem EdgeRect.swap {V Q1 Q2 : Finset ℝ³} {v w : ℝ³} (h : EdgeRect V Q2 
     fun e => t3 (by rw [t1, t2, e])⟩
 
 /-- **A vertical far edge on one face and a failure of `FarDepthOK` give the rectangle.** -/
-theorem rect_of_nonuniform {Q1 Q2 : Finset ℝ³} {far1 far2 : ℝ³ → Prop} {d : ℝ³ → ℝ}
+private theorem rect_of_nonuniform {Q1 Q2 : Finset ℝ³} {far1 far2 : ℝ³ → Prop} {d : ℝ³ → ℝ}
     (h : ¬ FarDepthOK Q1 Q2 far1 far2 d) {p q : ℝ³} (hp : p ∈ Q1) (hq : q ∈ Q1) (fp : far1 p)
     (fq : far1 q) (hd : d p ≠ d q) :
     ∃ p0 ∈ Q1, ∃ p' ∈ Q1, ∃ q0 ∈ Q2, ∃ q' ∈ Q2, far1 p0 ∧ far1 p' ∧ far2 q0 ∧ far2 q' ∧
@@ -791,7 +791,7 @@ theorem rect_of_nonuniform {Q1 Q2 : Finset ℝ³} {far1 far2 : ℝ³ → Prop} {
 
 /-- Two points of the faces `Q1`, `Q2` with equal values of both functionals differ by a multiple
 of the edge `w - v`. -/
-theorem edge_dir {V Q1 Q2 : Finset ℝ³} {v w : ℝ³} (hvw : v ≠ w) (hint : Q1 ∩ Q2 = {v, w})
+private theorem edge_dir {V Q1 Q2 : Finset ℝ³} {v w : ℝ³} (hvw : v ≠ w) (hint : Q1 ∩ Q2 = {v, w})
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hne1 : ∃ p ∈ Q1, p ∉ Q2) (hne2 : ∃ p ∈ Q2, p ∉ Q1)
     (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ) (z1 : ∀ p ∈ Q1, f1 p = 0) (n1 : ∀ p ∈ V, p ∉ Q1 → f1 p < 0)
     (z2 : ∀ p ∈ Q2, f2 p = 0) (n2 : ∀ p ∈ V, p ∉ Q2 → f2 p < 0) {p p' : ℝ³}
@@ -850,7 +850,7 @@ theorem edge_dir {V Q1 Q2 : Finset ℝ³} {v w : ℝ³} (hvw : v ≠ w) (hint : 
 segment parallel to the edge is a vertical far edge of one face, so that face has far ends at two
 depths; a failure of `FarDepthOK` is then a crosswise tie of two far ends of each face
 (`EdgeRect`). -/
-theorem edgePar_or_farP_rect {V Q1 Q2 : Finset ℝ³} {v w : ℝ³} (hgen : NoThreeCollinear V)
+private theorem edgePar_or_farP_rect {V Q1 Q2 : Finset ℝ³} {v w : ℝ³} (hgen : NoThreeCollinear V)
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hvw : v ≠ w) (hint : Q1 ∩ Q2 = {v, w})
     (hne1 : ∃ p ∈ Q1, p ∉ Q2) (hne2 : ∃ p ∈ Q2, p ∉ Q1) :
     EdgePar V Q1 Q2 v w ∨ EdgeFarP V Q1 Q2 v w ∨ EdgeRect V Q1 Q2 v w := by
@@ -909,7 +909,7 @@ theorem edgePar_or_farP_rect {V Q1 Q2 : Finset ℝ³} {v w : ℝ³} (hgen : NoTh
 /-- **The edge rectangle is a parallelogram.**  The four far ends of the rectangle lie off the
 other face, are distinct in pairs, and `p' - p = q' - q`: they are the vertices of a (planar)
 parallelogram whose two sides `p p'`, `q q'` are parallel to the edge. -/
-theorem EdgeRect.parallelogram {V Q1 Q2 : Finset ℝ³} {v w : ℝ³} (hvw : v ≠ w)
+private theorem EdgeRect.parallelogram {V Q1 Q2 : Finset ℝ³} {v w : ℝ³} (hvw : v ≠ w)
     (hint : Q1 ∩ Q2 = {v, w}) (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hne1 : ∃ p ∈ Q1, p ∉ Q2)
     (hne2 : ∃ p ∈ Q2, p ∉ Q1) (h : EdgeRect V Q1 Q2 v w) :
     ∃ p ∈ Q1, ∃ p' ∈ Q1, ∃ q ∈ Q2, ∃ q' ∈ Q2, p ∉ Q2 ∧ p' ∉ Q2 ∧ q ∉ Q1 ∧ q' ∉ Q1 ∧
@@ -947,7 +947,7 @@ theorem EdgeRect.parallelogram {V Q1 Q2 : Finset ℝ³} {v w : ℝ³} (hvw : v �
 
 /-- `EdgePar` gives `EdgeTieR` (the tie clause of `EdgeTieR`, `TieHER`, always holds: a tie of
 the far ends is accepted). -/
-theorem EdgePar.toTieR {V Q1 Q2 : Finset ℝ³} {v w : ℝ³} (h : EdgePar V Q1 Q2 v w) :
+private theorem EdgePar.toTieR {V Q1 Q2 : Finset ℝ³} {v w : ℝ³} (h : EdgePar V Q1 Q2 v w) :
     EdgeTieR V Q1 Q2 v w := by
   intro f1 f2 z1 n1 z2 n2
   refine ⟨fun p hp q hq hpq hne c hc => h f1 f2 z1 n1 z2 n2 p hp q hq hpq hne c hc, ?_⟩

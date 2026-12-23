@@ -31,22 +31,22 @@ open Minimality.TailR0Cells Minimality.FootView012
 def detG3 (g00 g11 g22 u01 u02 u12 : ℝ) : ℝ :=
   g00 * (g11 * g22 - u12 ^ 2) - u01 * (u01 * g22 + u02 * u12) - u02 * (u01 * u12 + u02 * g11)
 
-theorem mul_M00_M11_sub_sq (g00 g11 g22 u01 u02 u12 : ℝ) :
+private theorem mul_M00_M11_sub_sq (g00 g11 g22 u01 u02 u12 : ℝ) :
     (g11 * g22 - u12 ^ 2) * (g00 * g22 - u02 ^ 2) - (g22 * u01 + u02 * u12) ^ 2 =
       g22 * detG3 g00 g11 g22 u01 u02 u12 := by
   unfold detG3; ring
 
-theorem mul_M00_M22_sub_sq (g00 g11 g22 u01 u02 u12 : ℝ) :
+private theorem mul_M00_M22_sub_sq (g00 g11 g22 u01 u02 u12 : ℝ) :
     (g11 * g22 - u12 ^ 2) * (g00 * g11 - u01 ^ 2) - (g11 * u02 + u01 * u12) ^ 2 =
       g11 * detG3 g00 g11 g22 u01 u02 u12 := by
   unfold detG3; ring
 
-theorem mul_M11_M22_sub_sq (g00 g11 g22 u01 u02 u12 : ℝ) :
+private theorem mul_M11_M22_sub_sq (g00 g11 g22 u01 u02 u12 : ℝ) :
     (g00 * g22 - u02 ^ 2) * (g00 * g11 - u01 ^ 2) - (g00 * u12 + u01 * u02) ^ 2 =
       g00 * detG3 g00 g11 g22 u01 u02 u12 := by
   unfold detG3; ring
 
-theorem mu_reciprocal_bounds {g00 g11 g22 u01 u02 u12 : ℝ}
+private theorem mu_reciprocal_bounds {g00 g11 g22 u01 u02 u12 : ℝ}
     (hg0 : 0 < g00) (hg1 : 0 < g11) (hg2 : 0 < g22)
     (hM0 : 0 < g11 * g22 - u12 ^ 2)
     (hM1 : 0 < g00 * g22 - u02 ^ 2)
@@ -174,7 +174,7 @@ def w2G (g00 g11 u01 u02 u12 : ℝ) : ℝ :=
 /-- **A319 Theorem G12a (Left, algebraic):**
 On `cl(L1) ∪ cl(L2)` (`o4 * B ≥ A`), `B' * o4 > δ'` holds unconditionally
 for every PD + OB1 metric `G` (even without `o4 * o5 ≥ 1`). -/
-theorem G12a_L {g00 g11 u01 u02 u12 o4 : ℝ}
+private theorem G12a_L {g00 g11 u01 u02 u12 o4 : ℝ}
     (hu02 : 0 ≤ u02) (hu12 : 0 ≤ u12)
     (hA : 0 < g11 + u01) (hB : 0 < g00 + u01)
     (hM22 : 0 < g00 * g11 - u01 ^ 2)

@@ -96,7 +96,7 @@ octahedron that is neither bad nor touching, with one more point `m` over the
 chord from `y` to `p` or to `p'` (on the side away from `x`): the closing of
 Lemma 9.3 gives a unimodal `K_v` (`v = y`, or `v = x` with `m` on the chain of
 `w = y`), and Theorem 8.9 applies. -/
-theorem isRupert_quad_edge_middle_core {x x' y y' p p' m : ℝ³} (F : OctFacets x x' y y' p p')
+private theorem isRupert_quad_edge_middle_core {x x' y y' p p' m : ℝ³} (F : OctFacets x x' y y' p p')
     (hq₁ : F.a'b'c.f x < F.a'b'c.f y) (hq₂ : F.a'b'c'.f x < F.a'b'c'.f y)
     (hor : 0 < det3 (p - y) (p' - y) (y - x))
     (hgood : ¬ max ⟪y, y - x⟫ ⟪y', y - x⟫ ≤ min ⟪p, y - x⟫ ⟪p', y - x⟫)

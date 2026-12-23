@@ -28,11 +28,11 @@ def m7Cyc : ZMod 4 → Fin 7 := ![0, 5, 2, 6]
 def m7U : Finset (Fin 9) := {0, 1, 2, 5}
 def m7Dn : Finset (Fin 9) := {3, 4, 6, 7, 8}
 
-theorem m7_radon {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (w : ℝ³) :
+private theorem m7_radon {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (w : ℝ³) :
     ⟪w, x 3 - x 0⟫ = s * ⟪w, x 4 - x 0⟫ + t * ⟪w, x 5 - x 0⟫ := by
   rw [hdec, inner_add_right, real_inner_smul_right, real_inner_smul_right]
 
-theorem m7_NN (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 3, F.N 3⟫ := by
+private theorem m7_NN (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 3, F.N 3⟫ := by
   apply real_inner_self_pos.2
   intro h0
   have h := F.hN 3 (x 6) (x 4)
@@ -40,14 +40,14 @@ theorem m7_NN (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 3, F.N 3⟫ := by
   have := F.neg 3 6 (by decide)
   linarith
 
-theorem m7_fac5 (F : S0xFac 9 s0x_S24 x) (ha : 1 < oblX0 x 4) : 0 < ⟪F.N 5, x 0 - x 4⟫ := by
+private theorem m7_fac5 (F : S0xFac 9 s0x_S24 x) (ha : 1 < oblX0 x 4) : 0 < ⟪F.N 5, x 0 - x 4⟫ := by
   have e4 := fac_eval F 5 4
   rw [F.zero 5 1 (by decide), F.zero 5 2 (by decide), F.zero 5 6 (by decide)] at e4
   have h := F.hN 5 (x 0) (x 4)
   have h0 := F.neg 5 0 (by decide)
   nlinarith [mul_pos (sub_pos.2 ha) (neg_pos.2 h0)]
 
-theorem m7_fac6 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
+private theorem m7_fac6 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hs : 0 < s) (ht1 : t < 1) : ⟪F.N 6, x 0 - x 4⟫ < 0 := by
   have h3 := F.hN 6 (x 3) (x 0)
   have h5 := F.hN 6 (x 5) (x 0)
@@ -66,7 +66,7 @@ theorem m7_fac6 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hdec : x 3 - x 0 = s • (
   have hP' : 0 < ⟪F.N 6, x 4 - x 0⟫ := pos_of_mul_pos_right hpos hs.le
   rw [hneg]; linarith
 
-theorem m7_fac7 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem m7_fac7 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht : 0 < t)
     (ht1 : t ≤ 1) (h4 : 1 ≤ oblX0 x 4) : ⟪F.N 7, x 0 - x 4⟫ < 0 := by
   have T := M4.type24OfFac F
@@ -117,7 +117,7 @@ theorem m7_fac7 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 
   rw [← key] at hR
   exact neg_of_mul_neg_right hR hsp.le
 
-theorem m7_rim (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem m7_rim (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hI : K0RegI F) {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hs : 0 < s) (hst : 1 < s + t) (ht1 : t < 1)
     (hw3 : ⟪x 5, x 5 - x 4⟫ < ⟪x 3, x 5 - x 4⟫) :

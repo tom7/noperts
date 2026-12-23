@@ -33,7 +33,7 @@ namespace Minimality.VVFree
 open Minimality Minimality.H21 Minimality.LexCell Minimality.T24 Minimality.T24.SAT Minimality.T24.Cell Minimality.T24.HC
 
 /-- `RobUni` of the first components gives `RobUniLex` of the triples. -/
-theorem robUniLex_of_robUni_first {k : ℕ} {z w u : ZMod k → ℝ} (hz : RobUni z) :
+private theorem robUniLex_of_robUni_first {k : ℕ} {z w u : ZMod k → ℝ} (hz : RobUni z) :
     RobUniLex (fun i => (z i, w i, u i)) := by
   intro B b c d hb hbc hcd hd
   have h := hz B b c d hb hbc hcd hd

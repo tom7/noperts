@@ -180,7 +180,7 @@ def Q45Special' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
 
 /-- Local cell-first Q45-Half dispatcher: tries `q45_B1_cell`..`q45_C2_cell` first in the four
 interior corner branches before falling back to the face-chord leaves and `Q45Special'`. -/
-theorem q45_half_cell_local {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+private theorem q45_half_cell_local {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (s t : ℝ) (hs0 : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
     (hdecomp : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hsign : Q45HalfHyp F s t) :

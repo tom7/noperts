@@ -22,13 +22,13 @@ namespace Minimality
 open scoped RealInnerProductSpace
 open Finset
 
-theorem inner_r2 (a b : ℝ²) : ⟪a, b⟫ = a 0 * b 0 + a 1 * b 1 := by
+private theorem inner_r2 (a b : ℝ²) : ⟪a, b⟫ = a 0 * b 0 + a 1 * b 1 := by
   simp only [PiLp.inner_apply, Fin.sum_univ_two, RCLike.inner_apply, conj_trivial]
   ring
 
 /-- A vector whose inner products with the corners are `≤` those at a corner `p i` is in the
 normal cone of the hull at `p i`. -/
-theorem mem_normalConeAt_of_vertices {k : ℕ} (p : ZMod k → ℝ²) (n : ℝ²) (i : ZMod k)
+private theorem mem_normalConeAt_of_vertices {k : ℕ} (p : ZMod k → ℝ²) (n : ℝ²) (i : ZMod k)
     (h : ∀ j, ⟪n, p j - p i⟫ ≤ 0) :
     n ∈ normalConeAt (convexHull ℝ (Set.range p)) (p i) := by
   intro q hq
@@ -45,7 +45,7 @@ theorem mem_normalConeAt_of_vertices {k : ℕ} (p : ZMod k → ℝ²) (n : ℝ²
   simp only [Set.mem_ofPred_eq] at this
   linarith
 
-theorem sum_zmod3_of_distinct {M : Type*} [AddCommMonoid M] (g : ZMod 3 → M) (i j l : ZMod 3)
+private theorem sum_zmod3_of_distinct {M : Type*} [AddCommMonoid M] (g : ZMod 3 → M) (i j l : ZMod 3)
     (hij : i ≠ j) (hjl : j ≠ l) (hil : i ≠ l) : ∑ x, g x = g i + g j + g l := by
   have h3 : ∑ x, g x = g 0 + g 1 + g 2 := by
     first
@@ -59,7 +59,7 @@ theorem sum_zmod3_of_distinct {M : Type*} [AddCommMonoid M] (g : ZMod 3 → M) (
 set_option maxHeartbeats 1000000 in
 /-- The level triangle with the top corner `p i` whose altitude foot lies on the side `p j p l`
 (the angles at `p j`, `p l` are not obtuse). -/
-theorem hdn_level_triangle_core (p : ZMod 3 → ℝ²) (z : ZMod 3 → ℝ) (z0 : ℝ)
+private theorem hdn_level_triangle_core (p : ZMod 3 → ℝ²) (z : ZMod 3 → ℝ) (z0 : ℝ)
     (hz : ∀ x, z x = z0) (hp : IsCcwPolygon p) (i j l : ZMod 3) (hij : i ≠ j) (hjl : j ≠ l)
     (hil : i ≠ l) (hall : ∀ x : ZMod 3, x = i ∨ x = j ∨ x = l)
     (hcr : 0 < cross2 (p j - p i) (p l - p i))

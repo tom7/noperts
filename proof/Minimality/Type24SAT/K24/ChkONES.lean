@@ -17,7 +17,7 @@ namespace Minimality.H24K.SAT
 open Minimality.H24T.SAT
 
 /-- Every row of core ONES passes the check. -/
-theorem allOKONES : ∀ ch ∈ rowsONES, ∀ n ∈ ch, rowKs unitsOne clausesOne chunksONES n = true := by
+private theorem allOKONES : ∀ ch ∈ rowsONES, ∀ n ∈ ch, rowKs unitsOne clausesOne chunksONES n = true := by
   intro ch hch n hn
   simp only [rowsONES, List.mem_cons, List.not_mem_nil, or_false] at hch
   rcases hch with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl

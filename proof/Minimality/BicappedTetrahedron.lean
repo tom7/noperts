@@ -234,7 +234,7 @@ theorem isRupert_bicap_normalForm (A B C T : ℝ³) (hind : AffineIndependent �
     ext x; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
 
 /-- The facet conditions put a bicapped tetrahedron in normal form. -/
-theorem IsBicappedTetrahedron.exists_normalForm {A B C T K₁ K₂ : ℝ³}
+private theorem IsBicappedTetrahedron.exists_normalForm {A B C T K₁ K₂ : ℝ³}
     (h : IsBicappedTetrahedron A B C T K₁ K₂) :
     ∃ a₁ β₁ c₁ t₁ a₂ b₂ γ₂ t₂ : ℝ, 0 < a₁ ∧ 0 < β₁ ∧ 0 < c₁ ∧ 0 < t₁ ∧
       0 < a₂ ∧ 0 < b₂ ∧ 0 < γ₂ ∧ 0 < t₂ ∧

@@ -38,7 +38,7 @@ noncomputable def vsFr (x : Fin 7 → ℝ³) : Fin 3 → ℝ³ := ![vsU x, 0, 0]
 def vsRim4 : ZMod 4 → Fin 7 := ![0, 2, 3, 4]
 def vsRim5 : ZMod 5 → Fin 7 := ![0, 1, 2, 3, 4]
 
-theorem vs_fr (F : S0xFac 9 s0x_S24 x) (v w : Fin 7) :
+private theorem vs_fr (F : S0xFac 9 s0x_S24 x) (v w : Fin 7) :
     x v - x w = (oblX0 x v - oblX0 x w) • (x 0 - x 1) + (oblX2 x v - oblX2 x w) • (x 2 - x 1) +
       (oblX6 x v - oblX6 x w) • (x 6 - x 1) := by
   have T := Minimality.T24.M4.type24OfFac F
@@ -47,52 +47,52 @@ theorem vs_fr (F : S0xFac 9 s0x_S24 x) (v w : Fin 7) :
   rw [h, h']
   module
 
-theorem vs_p (F : S0xFac 9 s0x_S24 x) :
+private theorem vs_p (F : S0xFac 9 s0x_S24 x) :
     x 0 - x 4 = (1 - oblX0 x 4) • (x 0 - x 1) + (-oblX2 x 4) • (x 2 - x 1) + (-oblX6 x 4) • (x 6 - x 1) := by
   have T := Minimality.T24.M4.type24OfFac F
   have h := T.rep 4
   rw [h]
   module
 
-theorem vs_r (F : S0xFac 9 s0x_S24 x) :
+private theorem vs_r (F : S0xFac 9 s0x_S24 x) :
     x 6 - x 4 = (-oblX0 x 4) • (x 0 - x 1) + (-oblX2 x 4) • (x 2 - x 1) + (1 - oblX6 x 4) • (x 6 - x 1) := by
   have T := Minimality.T24.M4.type24OfFac F
   have h := T.rep 4
   rw [h]
   module
 
-theorem vs_v1 (F : S0xFac 9 s0x_S24 x) :
+private theorem vs_v1 (F : S0xFac 9 s0x_S24 x) :
     x 1 - x 4 = (-oblX0 x 4) • (x 0 - x 1) + (-oblX2 x 4) • (x 2 - x 1) + (-oblX6 x 4) • (x 6 - x 1) := by
   have T := Minimality.T24.M4.type24OfFac F
   have h := T.rep 4
   rw [h]
   module
 
-theorem vs_v2 (F : S0xFac 9 s0x_S24 x) :
+private theorem vs_v2 (F : S0xFac 9 s0x_S24 x) :
     x 2 - x 4 = (-oblX0 x 4) • (x 0 - x 1) + (1 - oblX2 x 4) • (x 2 - x 1) + (-oblX6 x 4) • (x 6 - x 1) := by
   have T := Minimality.T24.M4.type24OfFac F
   have h := T.rep 4
   rw [h]
   module
 
-theorem vs_vol_det (a b c : ℝ³) : vol3 a b c = det3 a b c := by
+private theorem vs_vol_det (a b c : ℝ³) : vol3 a b c = det3 a b c := by
   simp only [det3_expand, vol3]; ring
 
 /-- `vol(x0-x4, x5-x4, x6-x4) = -D4 det24`. -/
-theorem vs_V5 (F : S0xFac 9 s0x_S24 x) :
+private theorem vs_V5 (F : S0xFac 9 s0x_S24 x) :
     det3 (x 0 - x 4) (x 5 - x 4) (x 6 - x 4) =
       -(oblX2 x 4 * (1 - oblX0 x 5 - oblX6 x 5) + oblX2 x 5 * (oblX0 x 4 + oblX6 x 4 - 1)) * det24 x := by
   rw [vs_p F, vs_fr F 5 4, vs_r F, Minimality.T24.M4.det3_frame]
   ring
 
 /-- `vol(x1-x4, x2-x4, x3-x4) = -beta det24`. -/
-theorem vs_T (F : S0xFac 9 s0x_S24 x) :
+private theorem vs_T (F : S0xFac 9 s0x_S24 x) :
     det3 (x 1 - x 4) (x 2 - x 4) (x 3 - x 4) =
       -(oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4) * det24 x := by
   rw [vs_v1 F, vs_v2 F, vs_fr F 3 4, Minimality.T24.M4.det3_frame]
   ring
 
-theorem vs_D4_pos (F : S0xFac 9 s0x_S24 x) :
+private theorem vs_D4_pos (F : S0xFac 9 s0x_S24 x) :
     0 < oblX2 x 4 * (1 - oblX0 x 5 - oblX6 x 5) + oblX2 x 5 * (oblX0 x 4 + oblX6 x 4 - 1) := by
   have T := Minimality.T24.M4.type24OfFac F
   have b4 : 0 < oblX2 x 4 := T.X2_pos (v := 4) (by decide)
@@ -113,7 +113,7 @@ theorem vs_D4_pos (F : S0xFac 9 s0x_S24 x) :
     linear_combination (-oblX2 x 5) * e4'
   rw [h7]; exact h6
 
-theorem vs_idB1 (F : S0xFac 9 s0x_S24 x)
+private theorem vs_idB1 (F : S0xFac 9 s0x_S24 x)
     (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht0 : 0 < t)
@@ -154,26 +154,26 @@ theorem vs_idB1 (F : S0xFac 9 s0x_S24 x)
 
 /-! ### Basic expansions -/
 
-theorem vs_inner (y : ℝ³) :
+private theorem vs_inner (y : ℝ³) :
     ⟪y, vsU x⟫ = vmC x * ⟪y, x 0 - x 4⟫ - (vsMu x * vmA x) * ⟪y, x 6 - x 4⟫ := by
   unfold vsU
   rw [inner_sub_right, real_inner_smul_right, real_inner_smul_right]
 
-theorem vs_g3 {s t : ℝ} (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
+private theorem vs_g3 {s t : ℝ} (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) : ⟪x 3 - x 4, vsU x⟫ = 0 := by
   obtain ⟨hCA, hCB⟩ := vm_orth hc hdec
   have hBA : ⟪x 3 - x 4, x 0 - x 4⟫ = 0 := by rw [real_inner_comm]; exact hRA
   have hBC : ⟪x 3 - x 4, x 6 - x 4⟫ = 0 := by rw [real_inner_comm]; exact hCB
   rw [vs_inner, hBA, hBC]; ring
 
-theorem vs_g0 {s t : ℝ} (hc : K0Ch64 x)
+private theorem vs_g0 {s t : ℝ} (hc : K0Ch64 x)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     ⟪x 0 - x 4, vsU x⟫ = vmC x * vmA x := by
   obtain ⟨hCA, -⟩ := vm_orth hc hdec
   have hAC : ⟪x 0 - x 4, x 6 - x 4⟫ = 0 := by rw [real_inner_comm]; exact hCA
   rw [vs_inner, hAC]; unfold vmA; ring
 
-theorem vs_g1 (F : S0xFac 9 s0x_S24 x) :
+private theorem vs_g1 (F : S0xFac 9 s0x_S24 x) :
     ⟪x 1 - x 4, vsU x⟫ = vmC x * (vsAl1 x * vmA x) - (vsMu x * vmA x) * (vsGa1 x * vmC x) := by
   obtain ⟨hA, -, hC⟩ := vm_ABC_pos F
   have h1 : ⟪x 1 - x 4, x 0 - x 4⟫ = vsAl1 x * vmA x := by
@@ -182,7 +182,7 @@ theorem vs_g1 (F : S0xFac 9 s0x_S24 x) :
     unfold vsGa1; exact (div_mul_cancel₀ _ hC.ne').symm
   rw [vs_inner, h1, h2]
 
-theorem vs_g2 (F : S0xFac 9 s0x_S24 x) :
+private theorem vs_g2 (F : S0xFac 9 s0x_S24 x) :
     ⟪x 2 - x 4, vsU x⟫ = vmC x * (vmAl x * vmA x) - (vsMu x * vmA x) * (vmGa x * vmC x) := by
   obtain ⟨hA, -, hC⟩ := vm_ABC_pos F
   have h1 : ⟪x 2 - x 4, x 0 - x 4⟫ = vmAl x * vmA x := by
@@ -193,15 +193,15 @@ theorem vs_g2 (F : S0xFac 9 s0x_S24 x) :
 
 /-! ### mu_* -/
 
-theorem vs_mu_case1 (h : vmGa x ≤ vsGa1 x) :
+private theorem vs_mu_case1 (h : vmGa x ≤ vsGa1 x) :
     vsMu x = (vmC x / vmA x + vmAl x / vmGa x) / 2 := by
   unfold vsMu; rw [ite_eq_left h]
 
-theorem vs_mu_case2 (h : ¬ vmGa x ≤ vsGa1 x) :
+private theorem vs_mu_case2 (h : ¬ vmGa x ≤ vsGa1 x) :
     vsMu x = (max (vmC x / vmA x) ((vmAl x - vsAl1 x) / (vmGa x - vsGa1 x)) + vmAl x / vmGa x) / 2 := by
   unfold vsMu; rw [ite_eq_right h]
 
-theorem vs_mu_props (hid : vmAl x * vsGa1 x < vsAl1 x * vmGa x) (hreg : vmC x / vmA x < vmAl x / vmGa x)
+private theorem vs_mu_props (hid : vmAl x * vsGa1 x < vsAl1 x * vmGa x) (hreg : vmC x / vmA x < vmAl x / vmGa x)
     (hga : 0 < vmGa x) :
     vmC x / vmA x < vsMu x ∧ vsMu x * vmGa x < vmAl x ∧
       0 < vsAl1 x - vmAl x + vsMu x * (vmGa x - vsGa1 x) := by
@@ -241,12 +241,12 @@ theorem vs_mu_props (hid : vmAl x * vsGa1 x < vsAl1 x * vmGa x) (hreg : vmC x / 
 
 /-! ### Facet values of the level-1 vector -/
 
-theorem vs_f1 (F : S0xFac 9 s0x_S24 x) (hmu : vmC x < vsMu x * vmA x) : ⟪F.N 1, vsU x⟫ < 0 := by
+private theorem vs_f1 (F : S0xFac 9 s0x_S24 x) (hmu : vmC x < vsMu x * vmA x) : ⟪F.N 1, vsU x⟫ < 0 := by
   rw [vs_inner, F.inner_sub 1 0 4, F.inner_sub 1 6 4, F.zero 1 0 (by decide), F.zero 1 6 (by decide)]
   have f4 : F.f 1 (x 4) < 0 := F.neg 1 4 (by decide)
   nlinarith [mul_pos (neg_pos.2 f4) (sub_pos.2 hmu)]
 
-theorem vs_f2_g (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem vs_f2_g (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hDK : k0DK x ≤ 0) (hmu0 : 0 < vsMu x) (hA : 0 < vmA x) (hC : 0 < vmC x) :
     0 < ⟪F.N 2, vsU x⟫ := by
   have f4 : F.f 2 (x 4) < 0 := F.neg 2 4 (by decide)
@@ -259,18 +259,18 @@ theorem vs_f2_g (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 
   rw [vs_inner, F.inner_sub 2 0 4, F.inner_sub 2 6 4, F.zero 2 0 (by decide)]
   nlinarith [mul_pos hC (neg_pos.2 f4), mul_nonneg (mul_pos hmu0 hA).le (neg_nonneg.2 hcn)]
 
-theorem vs_f3 (F : S0xFac 9 s0x_S24 x) (hmu0 : 0 < vsMu x) (hA : 0 < vmA x) :
+private theorem vs_f3 (F : S0xFac 9 s0x_S24 x) (hmu0 : 0 < vsMu x) (hA : 0 < vmA x) :
     0 < ⟪F.N 3, vsU x⟫ := by
   have f6 : F.f 3 (x 6) < 0 := F.neg 3 6 (by decide)
   rw [vs_inner, F.inner_sub 3 0 4, F.inner_sub 3 6 4, F.zero 3 0 (by decide), F.zero 3 4 (by decide)]
   nlinarith [mul_pos (mul_pos hmu0 hA) (neg_pos.2 f6)]
 
-theorem vs_f4 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 4, vsU x⟫ = 0 := by
+private theorem vs_f4 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 4, vsU x⟫ = 0 := by
   rw [vs_inner, F.inner_sub 4 0 4, F.inner_sub 4 6 4, F.zero 4 0 (by decide), F.zero 4 4 (by decide),
     F.zero 4 6 (by decide)]
   ring
 
-theorem vs_f5 (F : S0xFac 9 s0x_S24 x) (hmuA : vmC x < vsMu x * vmA x) (ha4 : 0 < oblX0 x 4) (hC : 0 < vmC x) :
+private theorem vs_f5 (F : S0xFac 9 s0x_S24 x) (hmuA : vmC x < vsMu x * vmA x) (ha4 : 0 < oblX0 x 4) (hC : 0 < vmC x) :
     ⟪F.N 5, vsU x⟫ < 0 := by
   have e := fac_eval F 5 4
   rw [F.zero 5 1 (by decide), F.zero 5 2 (by decide), F.zero 5 6 (by decide)] at e
@@ -281,7 +281,7 @@ theorem vs_f5 (F : S0xFac 9 s0x_S24 x) (hmuA : vmC x < vsMu x * vmA x) (ha4 : 0 
     nlinarith [mul_pos (sub_pos.2 hmuA) ha4]
   nlinarith [mul_neg_of_neg_of_pos f0 hX]
 
-theorem vs_f6_g (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem vs_f6_g (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     {s t : ℝ} (hs : 0 < s) (ht1 : 1 ≤ t) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hDK : k0DK x ≤ 0) (hstr : 1 < t ∨ k0DK x < 0) (hmu0 : 0 < vsMu x) (hA : 0 < vmA x) (hC : 0 < vmC x) :
     0 < ⟪F.N 6, vsU x⟫ := by
@@ -320,24 +320,24 @@ theorem vs_f6_g (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 
       nlinarith [mul_nonneg (vm_a5_pos F).le (not_lt.1 hn), mul_pos (neg_pos.2 h1) (neg_pos.2 f6)]
     nlinarith [mul_nonneg hC.le hge, mul_pos (mul_pos hmu0 hA) (neg_pos.2 hcn')]
 
-theorem vs_f7 (F : S0xFac 9 s0x_S24 x) (h7 : F.f 7 (x 0) < F.f 7 (x 4)) (hmuA0 : 0 < vsMu x * vmA x)
+private theorem vs_f7 (F : S0xFac 9 s0x_S24 x) (h7 : F.f 7 (x 0) < F.f 7 (x 4)) (hmuA0 : 0 < vsMu x * vmA x)
     (hC : 0 < vmC x) : ⟪F.N 7, vsU x⟫ < 0 := by
   have f4 : F.f 7 (x 4) < 0 := F.neg 7 4 (by decide)
   rw [vs_inner, F.inner_sub 7 0 4, F.inner_sub 7 6 4, F.zero 7 6 (by decide)]
   nlinarith [mul_pos hC (sub_pos.2 h7), mul_pos hmuA0 (neg_pos.2 f4)]
 
-theorem vs_f8 (F : S0xFac 9 s0x_S24 x) (hC : 0 < vmC x) : ⟪F.N 8, vsU x⟫ < 0 := by
+private theorem vs_f8 (F : S0xFac 9 s0x_S24 x) (hC : 0 < vmC x) : ⟪F.N 8, vsU x⟫ < 0 := by
   have f0 : F.f 8 (x 0) < 0 := F.neg 8 0 (by decide)
   rw [vs_inner, F.inner_sub 8 0 4, F.inner_sub 8 6 4, F.zero 8 4 (by decide), F.zero 8 6 (by decide)]
   nlinarith [mul_pos hC (neg_pos.2 f0)]
 
-theorem vs_f0pos (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 0, x 0 - x 4⟫ := by
+private theorem vs_f0pos (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 0, x 0 - x 4⟫ := by
   rw [F.inner_sub 0 0 4, F.zero 0 0 (by decide)]
   have := F.neg 0 4 (by decide)
   linarith
 
 /-- Lex sign of a triple with positive last entry: the triple or its negation is lex-positive. -/
-theorem vs_lex_split (a b c : ℝ) (hc : 0 < c) : LexPos3 a b c ∨ LexPos3 (-a) (-b) (-c) := by
+private theorem vs_lex_split (a b c : ℝ) (hc : 0 < c) : LexPos3 a b c ∨ LexPos3 (-a) (-b) (-c) := by
   unfold LexPos3
   rcases lt_trichotomy a 0 with ha | ha | ha
   · right; left; linarith
@@ -349,7 +349,7 @@ theorem vs_lex_split (a b c : ℝ) (hc : 0 < c) : LexPos3 a b c ∨ LexPos3 (-a)
 
 /-! ### Depth chain -/
 
-theorem vs_dep43 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
+private theorem vs_dep43 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     LexLt3 (lexZ F vsL (vsFr x) 4) (lexZ F vsL (vsFr x) 3) := by
@@ -364,7 +364,7 @@ theorem vs_dep43 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
   right
   exact ⟨by linarith, Or.inl (by linarith)⟩
 
-theorem vs_dep32 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
+private theorem vs_dep32 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hmhi : vsMu x * vmGa x < vmAl x) :
     LexLt3 (lexZ F vsL (vsFr x) 3) (lexZ F vsL (vsFr x) 2) := by
@@ -384,7 +384,7 @@ theorem vs_dep32 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
   left
   linarith
 
-theorem vs_dep30 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
+private theorem vs_dep30 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     LexLt3 (lexZ F vsL (vsFr x) 3) (lexZ F vsL (vsFr x) 0) := by
@@ -401,7 +401,7 @@ theorem vs_dep30 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
   left
   linarith
 
-theorem vs_dep40 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
+private theorem vs_dep40 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     LexLt3 (lexZ F vsL (vsFr x) 4) (lexZ F vsL (vsFr x) 0) := by
   obtain ⟨hA, hB, hC⟩ := vm_ABC_pos F
@@ -415,7 +415,7 @@ theorem vs_dep40 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
   left
   linarith
 
-theorem vs_dep21 (F : S0xFac 9 s0x_S24 x)
+private theorem vs_dep21 (F : S0xFac 9 s0x_S24 x)
     (hE : 0 < vsAl1 x - vmAl x + vsMu x * (vmGa x - vsGa1 x)) :
     LexLt3 (lexZ F vsL (vsFr x) 2) (lexZ F vsL (vsFr x) 1) := by
   obtain ⟨hA, hB, hC⟩ := vm_ABC_pos F
@@ -441,7 +441,7 @@ theorem vs_dep21 (F : S0xFac 9 s0x_S24 x)
 
 /-- `V_AC-star` with the Id-B1-ag inequality as a hypothesis (`_w` variant; `hB1`, `hB3`, `ht0`, `hst` dropped:
 used only through `vs_idB1`, or not at all). -/
-theorem lexAny_of_vacstar_w_g (F : S0xFac 9 s0x_S24 x)
+private theorem lexAny_of_vacstar_w_g (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s)
@@ -496,7 +496,7 @@ theorem lexAny_of_vacstar_g (F : S0xFac 9 s0x_S24 x)
     (hreg : vmC x / vmA x < vmAl x / vmGa x) : Gen.LexAny F :=
   lexAny_of_vacstar_w_g F hkJ hc hRA hdec hs hDK ht1 hstr h7 hreg (vs_idB1 F hc hRA hdec ht0 hB1)
 
-theorem lexAny_of_vbc5_lt_g (F : S0xFac 9 s0x_S24 x)
+private theorem lexAny_of_vbc5_lt_g (F : S0xFac 9 s0x_S24 x)
     (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
@@ -516,7 +516,7 @@ theorem lexAny_of_vbc5_lt_g (F : S0xFac 9 s0x_S24 x)
   have : F.f 8 (x 0) < 0 := F.neg 8 0 (by decide)
   linarith
 
-theorem lexAny_of_vbc5_gt_g (F : S0xFac 9 s0x_S24 x)
+private theorem lexAny_of_vbc5_gt_g (F : S0xFac 9 s0x_S24 x)
     (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))

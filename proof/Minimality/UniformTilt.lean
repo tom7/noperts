@@ -46,7 +46,7 @@ section Algebra
 variable (a b X x u A B v ω τ v' : ℝ³) (h η : ℝ)
 
 /-- The exposure sign of a side under the tilt `g + η v′`. -/
-theorem det3_side_tilt :
+private theorem det3_side_tilt :
     h * det3 A u (cross ω u + η • v') = -(h * det3 A (cross ω u) u) + η * (h * det3 A u v') := by
   simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
@@ -102,7 +102,7 @@ theorem eventually_chord_choice (u₀ ω τ a b v' : ℝ³) (s δ : ℝ) (hs0 : 
     rw [hlin]; exact Or.inl hη
 
 /-- `c + η k` is eventually positive (`η → 0⁺`) when `c > 0`, or `c = 0` and `k > 0`. -/
-theorem eventually_pos_lin {c k : ℝ} (h : 0 < c ∨ (c = 0 ∧ 0 < k)) :
+private theorem eventually_pos_lin {c k : ℝ} (h : 0 < c ∨ (c = 0 ∧ 0 < k)) :
     ∀ᶠ η in 𝓝[>] (0 : ℝ), 0 < c + η * k := eventually_pos_affine h
 
 /-- **The axle under the uniform tilt.** With `d = ω × u₀ + η v′` (`v′` generic for the two

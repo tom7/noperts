@@ -49,7 +49,7 @@ open Minimality.LexCell Minimality.GenRev
 /-- **Level 1 of a face-on view on the `64` tie is a vertex difference**: `P ⟪N t, N3⟫ = Q (f_t(x 4) - f_t(x 6))`
 with `P, Q > 0` (Gram identities along `u = e4`, `v = e5`: `G ⟪N, N3⟫ = det(u,v,N3) det(u,v,N)`,
 `G ⟪N, d⟫ = det(u,v,d) det(u,v,N)`, `d = x 6 - x 4`, and `det(u,v,d) det(u,v,N3) = G f3(x 6) < 0`). -/
-theorem j64_lvl1 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0) (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0) :
+private theorem j64_lvl1 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0) (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0) :
     ∃ P Q : ℝ, 0 < P ∧ 0 < Q ∧ ∀ t : Fin 9, P * ⟪F.N t, F.N 3⟫ = Q * (F.f t (x 4) - F.f t (x 6)) := by
   set u := x 4 - x 0
   set v := x 5 - x 0
@@ -108,7 +108,7 @@ theorem j64_sign_neg (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ =
   by_contra hc; push Not at hc
   nlinarith [mul_nonneg hP.le hc, mul_neg_of_pos_of_neg hQ h]
 
-theorem j64_sign_pos (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0) (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0)
+private theorem j64_sign_pos (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0) (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0)
     {t : Fin 9} (h : 0 < F.f t (x 4) - F.f t (x 6)) : 0 < ⟪F.N t, F.N 3⟫ := by
   obtain ⟨P, Q, hP, hQ, hPQ⟩ := j64_lvl1 F h4 h5
   have e := hPQ t
@@ -122,7 +122,7 @@ theorem j64_sign_zero (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ 
   rw [h, mul_zero] at e
   exact (mul_eq_zero.mp e).resolve_left hP.ne'
 
-theorem j64_sign_nn (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0) (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0)
+private theorem j64_sign_nn (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0) (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0)
     {t : Fin 9} (h : 0 ≤ ⟪F.N t, F.N 3⟫) : 0 ≤ F.f t (x 4) - F.f t (x 6) := by
   by_contra hc; push Not at hc
   linarith [j64_sign_neg F h4 h5 hc]
@@ -195,14 +195,14 @@ theorem lexPos3_or_neg {a b c : ℝ} (hc : 0 < c) : LexPos3 a b c ∨ LexPos3 (-
     · left; right; exact ⟨h, Or.inl h'⟩
   · left; left; exact h
 
-theorem lexPos3_fst_nn {a b c : ℝ} (h : LexPos3 a b c) : 0 ≤ a := by
+private theorem lexPos3_fst_nn {a b c : ℝ} (h : LexPos3 a b c) : 0 ≤ a := by
   rcases h with h | ⟨h, -⟩ <;> linarith
 
 /-! ### Rim certificates: one peak (or two adjacent peaks), every other vertex below a neighbour -/
 
 /-- **A cycle is `RobUniLex` if every vertex outside `Mx` is strictly below a neighbour**, where no two elements of
 `Mx` are separated on both sides (`halt`: `Mx` a single vertex or two adjacent ones). -/
-theorem robUniLex_of_mx {k : ℕ} [NeZero k] (z : ZMod k → ℝ × ℝ × ℝ) (Mx : Finset (ZMod k))
+private theorem robUniLex_of_mx {k : ℕ} [NeZero k] (z : ZMod k → ℝ × ℝ × ℝ) (Mx : Finset (ZMod k))
     (halt : ∀ B : ZMod k, ∀ c : Fin k, 2 ≤ c.val → c.val + 2 ≤ k → ¬ (B ∈ Mx ∧ B + (c.val : ZMod k) ∈ Mx))
     (hMx : ∀ v ∉ Mx, LexLt3 (z v) (z (v - 1)) ∨ LexLt3 (z v) (z (v + 1))) : RobUniLex z := by
   rw [robUniLex_iff_O]
@@ -211,12 +211,12 @@ theorem robUniLex_of_mx {k : ℕ} [NeZero k] (z : ZMod k → ℝ × ℝ × ℝ) 
   rintro B b c d hb hbc hcd hd ⟨hB, -, hc, -⟩
   exact halt B ⟨c, by omega⟩ (by simp only; omega) (by simp only; omega) ⟨hB, hc⟩
 
-theorem zmod4_all (v : ZMod 4) : v = 0 ∨ v = 1 ∨ v = 2 ∨ v = 3 := by revert v; decide
-theorem zmod5_all (v : ZMod 5) : v = 0 ∨ v = 1 ∨ v = 2 ∨ v = 3 ∨ v = 4 := by revert v; decide
-theorem zmod6_all (v : ZMod 6) : v = 0 ∨ v = 1 ∨ v = 2 ∨ v = 3 ∨ v = 4 ∨ v = 5 := by revert v; decide
+private theorem zmod4_all (v : ZMod 4) : v = 0 ∨ v = 1 ∨ v = 2 ∨ v = 3 := by revert v; decide
+private theorem zmod5_all (v : ZMod 5) : v = 0 ∨ v = 1 ∨ v = 2 ∨ v = 3 ∨ v = 4 := by revert v; decide
+private theorem zmod6_all (v : ZMod 6) : v = 0 ∨ v = 1 ∨ v = 2 ∨ v = 3 ∨ v = 4 ∨ v = 5 := by revert v; decide
 
 /-- 5-cycle, peak `0`: `1 < 0`, `2 < 3`, `3 < 4`, `4 < 0`. -/
-theorem robUniLex_five_p0 (z : ZMod 5 → ℝ × ℝ × ℝ) (h1 : LexLt3 (z 1) (z 0)) (h2 : LexLt3 (z 2) (z 3))
+private theorem robUniLex_five_p0 (z : ZMod 5 → ℝ × ℝ × ℝ) (h1 : LexLt3 (z 1) (z 0)) (h2 : LexLt3 (z 2) (z 3))
     (h3 : LexLt3 (z 3) (z 4)) (h4 : LexLt3 (z 4) (z 0)) : RobUniLex z :=
   robUniLex_of_mx z {0} (by decide) (by
     intro v hv
@@ -228,7 +228,7 @@ theorem robUniLex_five_p0 (z : ZMod 5 → ℝ × ℝ × ℝ) (h1 : LexLt3 (z 1) 
     · exact Or.inr h4)
 
 /-- 4-cycle, peak `0`: `1 < 2`, `2 < 3`, `3 < 0`. -/
-theorem robUniLex_four_p0 (z : ZMod 4 → ℝ × ℝ × ℝ) (h1 : LexLt3 (z 1) (z 2)) (h2 : LexLt3 (z 2) (z 3))
+private theorem robUniLex_four_p0 (z : ZMod 4 → ℝ × ℝ × ℝ) (h1 : LexLt3 (z 1) (z 2)) (h2 : LexLt3 (z 2) (z 3))
     (h3 : LexLt3 (z 3) (z 0)) : RobUniLex z :=
   robUniLex_of_mx z {0} (by decide) (by
     intro v hv
@@ -239,7 +239,7 @@ theorem robUniLex_four_p0 (z : ZMod 4 → ℝ × ℝ × ℝ) (h1 : LexLt3 (z 1) 
     · exact Or.inr h3)
 
 /-- 5-cycle, peaks `4 0`: `1 < 0`, `2 < 1`, `3 < 2`. -/
-theorem robUniLex_five_p40 (z : ZMod 5 → ℝ × ℝ × ℝ) (h1 : LexLt3 (z 1) (z 0)) (h2 : LexLt3 (z 2) (z 1))
+private theorem robUniLex_five_p40 (z : ZMod 5 → ℝ × ℝ × ℝ) (h1 : LexLt3 (z 1) (z 0)) (h2 : LexLt3 (z 2) (z 1))
     (h3 : LexLt3 (z 3) (z 2)) : RobUniLex z :=
   robUniLex_of_mx z {4, 0} (by decide) (by
     intro v hv
@@ -251,7 +251,7 @@ theorem robUniLex_five_p40 (z : ZMod 5 → ℝ × ℝ × ℝ) (h1 : LexLt3 (z 1)
     · exact absurd (by decide) hv)
 
 /-- 5-cycle, peaks `2 3`: `0 < 1`, `1 < 2`, `4 < 3`. -/
-theorem robUniLex_five_p23 (z : ZMod 5 → ℝ × ℝ × ℝ) (h0 : LexLt3 (z 0) (z 1)) (h1 : LexLt3 (z 1) (z 2))
+private theorem robUniLex_five_p23 (z : ZMod 5 → ℝ × ℝ × ℝ) (h0 : LexLt3 (z 0) (z 1)) (h1 : LexLt3 (z 1) (z 2))
     (h4 : LexLt3 (z 4) (z 3)) : RobUniLex z :=
   robUniLex_of_mx z {2, 3} (by decide) (by
     intro v hv
@@ -263,7 +263,7 @@ theorem robUniLex_five_p23 (z : ZMod 5 → ℝ × ℝ × ℝ) (h0 : LexLt3 (z 0)
     · exact Or.inl h4)
 
 /-- 6-cycle, peaks `2 3`: `0 < 1`, `1 < 2`, `4 < 3`, `5 < 0`. -/
-theorem robUniLex_six_p23 (z : ZMod 6 → ℝ × ℝ × ℝ) (h0 : LexLt3 (z 0) (z 1)) (h1 : LexLt3 (z 1) (z 2))
+private theorem robUniLex_six_p23 (z : ZMod 6 → ℝ × ℝ × ℝ) (h0 : LexLt3 (z 0) (z 1)) (h1 : LexLt3 (z 1) (z 2))
     (h4 : LexLt3 (z 4) (z 3)) (h5 : LexLt3 (z 5) (z 0)) : RobUniLex z :=
   robUniLex_of_mx z {2, 3} (by decide) (by
     intro v hv
@@ -276,7 +276,7 @@ theorem robUniLex_six_p23 (z : ZMod 6 → ℝ × ℝ × ℝ) (h0 : LexLt3 (z 0) 
     · exact Or.inr h5)
 
 /-- 4-cycle, peaks `2 3`: `0 < 1`, `1 < 2`. -/
-theorem robUniLex_four_p23 (z : ZMod 4 → ℝ × ℝ × ℝ) (h0 : LexLt3 (z 0) (z 1)) (h1 : LexLt3 (z 1) (z 2)) :
+private theorem robUniLex_four_p23 (z : ZMod 4 → ℝ × ℝ × ℝ) (h0 : LexLt3 (z 0) (z 1)) (h1 : LexLt3 (z 1) (z 2)) :
     RobUniLex z :=
   robUniLex_of_mx z {2, 3} (by decide) (by
     intro v hv
@@ -287,7 +287,7 @@ theorem robUniLex_four_p23 (z : ZMod 4 → ℝ × ℝ × ℝ) (h0 : LexLt3 (z 0)
     · exact absurd (by decide) hv)
 
 /-- 5-cycle, peak `3`: `0 < 4`, `1 < 0`, `2 < 3`, `4 < 3`. -/
-theorem robUniLex_five_p3 (z : ZMod 5 → ℝ × ℝ × ℝ) (h0 : LexLt3 (z 0) (z 4)) (h1 : LexLt3 (z 1) (z 0))
+private theorem robUniLex_five_p3 (z : ZMod 5 → ℝ × ℝ × ℝ) (h0 : LexLt3 (z 0) (z 4)) (h1 : LexLt3 (z 1) (z 0))
     (h2 : LexLt3 (z 2) (z 3)) (h4 : LexLt3 (z 4) (z 3)) : RobUniLex z :=
   robUniLex_of_mx z {3} (by decide) (by
     intro v hv
@@ -299,7 +299,7 @@ theorem robUniLex_five_p3 (z : ZMod 5 → ℝ × ℝ × ℝ) (h0 : LexLt3 (z 0) 
     · exact Or.inl h4)
 
 /-- 4-cycle, peak `2`: `0 < 3`, `1 < 2`, `3 < 2`. -/
-theorem robUniLex_four_p2 (z : ZMod 4 → ℝ × ℝ × ℝ) (h0 : LexLt3 (z 0) (z 3)) (h1 : LexLt3 (z 1) (z 2))
+private theorem robUniLex_four_p2 (z : ZMod 4 → ℝ × ℝ × ℝ) (h0 : LexLt3 (z 0) (z 3)) (h1 : LexLt3 (z 1) (z 2))
     (h3 : LexLt3 (z 3) (z 2)) : RobUniLex z :=
   robUniLex_of_mx z {2} (by decide) (by
     intro v hv
@@ -311,28 +311,28 @@ theorem robUniLex_four_p2 (z : ZMod 4 → ℝ × ℝ × ℝ) (h0 : LexLt3 (z 0) 
 
 /-! ### Common facts of the face-on views on the obtuse `64` tie -/
 
-theorem lexLt3_l1 {p q : ℝ × ℝ × ℝ} (h : p.1 < q.1) : LexLt3 p q := Or.inl (by linarith)
-theorem lexLt3_l2 {p q : ℝ × ℝ × ℝ} (h1 : p.1 = q.1) (h2 : p.2.1 < q.2.1) : LexLt3 p q :=
+private theorem lexLt3_l1 {p q : ℝ × ℝ × ℝ} (h : p.1 < q.1) : LexLt3 p q := Or.inl (by linarith)
+private theorem lexLt3_l2 {p q : ℝ × ℝ × ℝ} (h1 : p.1 = q.1) (h2 : p.2.1 < q.2.1) : LexLt3 p q :=
   Or.inr ⟨by linarith, Or.inl (by linarith)⟩
-theorem lexLt3_l3 {p q : ℝ × ℝ × ℝ} (h1 : p.1 = q.1) (h2 : p.2.1 = q.2.1) (h3 : p.2.2 < q.2.2) : LexLt3 p q :=
+private theorem lexLt3_l3 {p q : ℝ × ℝ × ℝ} (h1 : p.1 = q.1) (h2 : p.2.1 = q.2.1) (h3 : p.2.2 < q.2.2) : LexLt3 p q :=
   Or.inr ⟨by linarith, Or.inr ⟨by linarith, by linarith⟩⟩
 
 /-- Level 1 of a face-on view: the vertices off `0345` lie below the face. -/
-theorem fo_l1 (F : S0xFac 9 s0x_S24 x) {v w : Fin 7} (hv : v ∉ s0x_S24 3) (hw : w ∈ s0x_S24 3) :
+private theorem fo_l1 (F : S0xFac 9 s0x_S24 x) {v w : Fin 7} (hv : v ∉ s0x_S24 3) (hw : w ∈ s0x_S24 3) :
     ⟪x v, F.N 3⟫ < ⟪x w, F.N 3⟫ := by
   have e := F.inner_sub 3 w v
   rw [real_inner_comm, inner_sub_left, F.zero 3 w hw] at e
   linarith [F.neg 3 v hv]
 
 /-- Level 1 of a face-on view: the face vertices are tied. -/
-theorem fo_eq (F : S0xFac 9 s0x_S24 x) {v w : Fin 7} (hv : v ∈ s0x_S24 3) (hw : w ∈ s0x_S24 3) :
+private theorem fo_eq (F : S0xFac 9 s0x_S24 x) {v w : Fin 7} (hv : v ∈ s0x_S24 3) (hw : w ∈ s0x_S24 3) :
     ⟪x v, F.N 3⟫ = ⟪x w, F.N 3⟫ := by
   have e := F.inner_sub 3 w v
   rw [real_inner_comm, inner_sub_left, F.zero 3 w hw, F.zero 3 v hv] at e
   linarith
 
 /-- A facet through `0` but not `4` is positive at level 3 `x 0 - x 4`. -/
-theorem fo_l3_pos (F : S0xFac 9 s0x_S24 x) {t : Fin 9} (h0 : (0 : Fin 7) ∈ s0x_S24 t) (h4 : (4 : Fin 7) ∉ s0x_S24 t) :
+private theorem fo_l3_pos (F : S0xFac 9 s0x_S24 x) {t : Fin 9} (h0 : (0 : Fin 7) ∈ s0x_S24 t) (h4 : (4 : Fin 7) ∉ s0x_S24 t) :
     0 < ⟪F.N t, x 0 - x 4⟫ := by
   rw [F.inner_sub t 0 4, F.zero t 0 h0]; linarith [F.neg t 4 h4]
 
@@ -342,7 +342,7 @@ theorem j64_dn_of_6 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 
   j64_sign_neg F h4 h5 (by rw [F.zero t 6 h6]; linarith [F.neg t 4 h4'])
 
 /-- `012` lex-up forces `025` up at level 1 (`j64_phi`). -/
-theorem j64_025_of_012 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
+private theorem j64_025_of_012 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
     (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0) {b c : ℝ} (h : LexPos3 ⟪F.N 0, F.N 3⟫ b c) : 0 < ⟪F.N 2, F.N 3⟫ :=
   j64_sign_pos F h4 h5 (j64_phi F (j64_sign_nn F h4 h5 (lexPos3_fst_nn h)))
 
@@ -350,7 +350,7 @@ theorem j64_025_of_012 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫
 
 /-- `235` is up at level 2 of `bB2` when it is perpendicular to the face (`Δ235 = 0`) and the face angle at `3` is
 acute: `⟪N6, bB2⟫ = -|N3|² ⟪N6, N8⟫` and `G ⟪N6, N8⟫ = -⟪x5 - x3, x4 - x3⟫ f8(x5) f6(x4)` (`sign_side`). -/
-theorem j64_n6_bB2 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0) (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0)
+private theorem j64_n6_bB2 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0) (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0)
     (h63 : ⟪F.N 6, F.N 3⟫ = 0) (hac : 0 < ⟪x 4 - x 3, x 5 - x 3⟫) : 0 < ⟪F.N 6, bB2 F⟫ := by
   obtain ⟨-, p8⟩ := j64_perp F h4 h5
   set u := x 5 - x 3
@@ -393,7 +393,7 @@ theorem j64_n6_bB2 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0
 (`Δ235 > 0`) or perpendicular to the face with the angle `4 3 5` acute.  The pattern is `A`, `B` or `C` by the
 lex signs of `012`, `025` (`012` up forces `025` up, `j64_phi`); the rims are certified by `0` as the peak
 (`4 < 0` at level 2, `3 < 4` at level 3 from the obtuse angle, `1 2` below the face at level 1). -/
-theorem j64ViewOK_of_tie (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
+private theorem j64ViewOK_of_tie (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
     (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0) (hob : ⟪x 0 - x 4, x 3 - x 4⟫ < 0)
     (h6 : 0 < F.f 6 (x 4) - F.f 6 (x 6) ∨ (F.f 6 (x 4) - F.f 6 (x 6) = 0 ∧ 0 < ⟪x 4 - x 3, x 5 - x 3⟫)) :
     J64ViewOK F := by
@@ -502,10 +502,10 @@ def rimFF : ZMod 6 → Fin 7 := ![0, 4, 3, 5, 2, 1]
 def UFF : Finset (Fin 9) := {0, 2, 3}
 def DnFF : Finset (Fin 9) := {1, 4, 5, 6, 7, 8}
 
-theorem rimFE_cyc : S0xCycUD s0x_S24 rimFE UFE DnFE := by decide
-theorem rimFE_inj : Function.Injective rimFE := by decide
-theorem rimFF_cyc : S0xCycUD s0x_S24 rimFF UFF DnFF := by decide
-theorem rimFF_inj : Function.Injective rimFF := by decide
+private theorem rimFE_cyc : S0xCycUD s0x_S24 rimFE UFE DnFE := by decide
+private theorem rimFE_inj : Function.Injective rimFE := by decide
+private theorem rimFF_cyc : S0xCycUD s0x_S24 rimFF UFF DnFF := by decide
+private theorem rimFF_inj : Function.Injective rimFF := by decide
 
 /-- The face-on lex view along the edge `4 3`, `(N3, x 3 - x 4, x 0 - x 4)`, with rim `c`. -/
 def J64V2Cell {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {k : ℕ} (c : ZMod k → Fin 7) (U Dn : Finset (Fin 9)) :
@@ -524,7 +524,7 @@ patterns `0 4 3 5 2 1` / `0 4 3 5 2` / `0 4 3 5` by the lex signs of `012`, `025
 with `025` up at level 1 (`235` up at level 2 by `-f235(x 4) > 0`; patterns `0 1 2 3 4` / `0 2 3 4`).  `046` is down
 at level 2 (`f046(x 3) < 0`), `346` at level 3 (`f346(x 0) < 0`); the face vertices are ordered `0 < 4 < 3` at level
 2 (the obtuse angle and `|x 3 - x 4|² > 0`), so every rim has the edge `4 3` rising into its peak(s). -/
-theorem lexAny_of_j64V2 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
+private theorem lexAny_of_j64V2 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0)
     (h5 : ⟪x 6 - x 4, x 5 - x 0⟫ = 0) (hob : ⟪x 0 - x 4, x 3 - x 4⟫ < 0)
     (h6 : F.f 6 (x 4) - F.f 6 (x 6) < 0 ∨
       (F.f 6 (x 4) - F.f 6 (x 6) = 0 ∧ 0 < F.f 2 (x 4) - F.f 2 (x 6))) :

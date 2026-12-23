@@ -127,11 +127,11 @@ theorem vpos_103 (c : Ctx F s t) (hp1 : Yf x 3 0 < 1) : F.f 3 (x 1) < F.f 3 (x 6
 noncomputable def V3_103 (x : Fin 7 → ℝ³) (w0 w1 w2 : ℝ) : ℝ³ :=
   w0 • (x 0 - x 1) + w1 • (x 2 - x 1) + w2 • (x 6 - x 1)
 
-theorem lexlt_of_103 {u v b d1 d2 : ℝ³} (h : LexPos3 ⟪v - u, b⟫ ⟪v - u, d1⟫ ⟪v - u, d2⟫) :
+private theorem lexlt_of_103 {u v b d1 d2 : ℝ³} (h : LexPos3 ⟪v - u, b⟫ ⟪v - u, d1⟫ ⟪v - u, d2⟫) :
     LexLt3 (⟪u, b⟫, ⟪u, d1⟫, ⟪u, d2⟫) (⟪v, b⟫, ⟪v, d1⟫, ⟪v, d2⟫) := by
   simpa only [LexLt3, inner_sub_left] using h
 
-theorem lex6_103 {γ α m : ℝ} (hγ : 0 ≤ γ) (hm : 0 < m) :
+private theorem lex6_103 {γ α m : ℝ} (hγ : 0 ≤ γ) (hm : 0 < m) :
     LexPos3 (-γ) α m ∨ LexPos3 (-(-γ)) (-α) (-m) := by
   rcases hγ.lt_or_eq with h | h
   · right; left; linarith
@@ -144,21 +144,21 @@ theorem lex6_103 {γ α m : ℝ} (hγ : 0 ≤ γ) (hm : 0 < m) :
 def rim4_103 : ZMod 4 → Fin 7 := ![0, 1, 2, 5]
 def rim5_103 : ZMod 5 → Fin 7 := ![0, 1, 2, 3, 5]
 theorem rim4_103_inj : Function.Injective rim4_103 := by decide
-theorem rim5_103_inj : Function.Injective rim5_103 := by decide
+private theorem rim5_103_inj : Function.Injective rim5_103 := by decide
 theorem rim4_103_cyc : S0xCycUD s0x_S24 rim4_103 {0, 2} {1, 3, 4, 5, 6, 7, 8} := by decide +kernel
-theorem rim5_103_cyc : S0xCycUD s0x_S24 rim5_103 {0, 2, 6} {1, 3, 4, 5, 7, 8} := by decide +kernel
+private theorem rim5_103_cyc : S0xCycUD s0x_S24 rim5_103 {0, 2, 6} {1, 3, 4, 5, 7, 8} := by decide +kernel
 
 noncomputable def Bv (x : Fin 7 → ℝ³) : ℝ³ := V3_103 x 0 0 (-1)
 noncomputable def D1v (x : Fin 7 → ℝ³) : ℝ³ := V3_103 x 1 0 0
 noncomputable def D2v (x : Fin 7 → ℝ³) : ℝ³ := V3_103 x 0 1 0
 
-theorem fb_103 (F : S0xFac 9 s0x_S24 x) (t : Fin 9) :
+private theorem fb_103 (F : S0xFac 9 s0x_S24 x) (t : Fin 9) :
     ⟪F.N t, Bv x⟫ = -(F.f t (x 6) - F.f t (x 1)) := by
   unfold Bv V3_103; rw [nW99]; ring
-theorem fd1_103 (F : S0xFac 9 s0x_S24 x) (t : Fin 9) :
+private theorem fd1_103 (F : S0xFac 9 s0x_S24 x) (t : Fin 9) :
     ⟪F.N t, D1v x⟫ = F.f t (x 0) - F.f t (x 1) := by
   unfold D1v V3_103; rw [nW99]; ring
-theorem fd2_103 (F : S0xFac 9 s0x_S24 x) (t : Fin 9) :
+private theorem fd2_103 (F : S0xFac 9 s0x_S24 x) (t : Fin 9) :
     ⟪F.N t, D2v x⟫ = F.f t (x 2) - F.f t (x 1) := by
   unfold D2v V3_103; rw [nW99]; ring
 
@@ -169,7 +169,7 @@ theorem ipV_103 (x : Fin 7 → ℝ³) (a0 a1 a2 b0 b1 b2 : ℝ) :
 
 theorem lp0_103 {a b c : ℝ} (h : 0 < a) : LexPos3 a b c := Or.inl h
 theorem lp1_103 {a b c : ℝ} (ha : a = 0) (hb : 0 < b) : LexPos3 a b c := Or.inr ⟨ha, Or.inl hb⟩
-theorem lp2_103 {a b c : ℝ} (ha : a = 0) (hb : b = 0) (hc : 0 < c) : LexPos3 a b c :=
+private theorem lp2_103 {a b c : ℝ} (ha : a = 0) (hb : b = 0) (hc : 0 < c) : LexPos3 a b c :=
   Or.inr ⟨ha, Or.inr ⟨hb, hc⟩⟩
 
 theorem i_zero_103 (c : Ctx F s t) (hp1 : Yf x 3 0 < 1) (hk : Gm x 1 2 = 0) : Gm x 0 1 = 0 := by
@@ -527,17 +527,17 @@ theorem inc_103 (F : S0xFac 9 s0x_S24 x) (v : Fin 7) (hv : v = 3 ∨ v = 5) :
   apply mul_right_cancel₀ ha.ne'
   linear_combination (-1) * E + Yf x v 1 * e1 + Yf x v 2 * e2
 
-theorem lpc_103 {a b c a' b' c' : ℝ} (h1 : a = a') (h2 : b = b') (h3 : c = c') (h : LexPos3 a b c) :
+private theorem lpc_103 {a b c a' b' c' : ℝ} (h1 : a = a') (h2 : b = b') (h3 : c = c') (h : LexPos3 a b c) :
     LexPos3 a' b' c' := by subst h1 h2 h3; exact h
 
-theorem lpU_103 (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (V d f : ℝ)
+private theorem lpU_103 (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (V d f : ℝ)
     (h : LexPos3 (V * (F.f t (x 0) - F.f t (x 1)) - (F.f t (x 6) - F.f t (x 1)))
       (-d * (F.f t (x 0) - F.f t (x 1)) - f * (F.f t (x 6) - F.f t (x 1)))
       (F.f t (x 2) - F.f t (x 1))) :
     LexPos3 ⟪F.N t, V3_103 x V 0 (-1)⟫ ⟪F.N t, V3_103 x (-d) 0 (-f)⟫ ⟪F.N t, V3_103 x 0 1 0⟫ :=
   lpc_103 (by rw [fv_103]; ring) (by rw [fv_103]; ring) (by rw [fv_103]; ring) h
 
-theorem lpD_103 (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (V d f : ℝ)
+private theorem lpD_103 (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (V d f : ℝ)
     (h : LexPos3 (-(V * (F.f t (x 0) - F.f t (x 1)) - (F.f t (x 6) - F.f t (x 1))))
       (-(-d * (F.f t (x 0) - F.f t (x 1)) - f * (F.f t (x 6) - F.f t (x 1))))
       (-(F.f t (x 2) - F.f t (x 1)))) :
@@ -677,14 +677,14 @@ theorem fD6_103 (F : S0xFac 9 s0x_S24 x) (V U d e f : ℝ) (hd : 0 < d) (hf : 0 
   refine lpD_103 F 6 V d f (lp0_103 ?_)
   linarith
 
-theorem dd10_103 (u : ℝ³) (hu : u = V3_103 x 1 0 0) (V : ℝ) (hV : 0 < V) (g00 : 0 < Gm x 0 0)
+private theorem dd10_103 (u : ℝ³) (hu : u = V3_103 x 1 0 0) (V : ℝ) (hV : 0 < V) (g00 : 0 < Gm x 0 0)
     (g02 : Gm x 0 2 = 0) (d f : ℝ) :
     LexPos3 ⟪u, V3_103 x V 0 (-1)⟫ ⟪u, V3_103 x (-d) 0 (-f)⟫ ⟪u, V3_103 x 0 1 0⟫ := by
   subst hu
   refine lp0_103 ?_
   rw [ipV_103, g02]; nlinarith [mul_pos hV g00]
 
-theorem dd21_103 (u : ℝ³) (hu : u = V3_103 x 0 1 0) (V d f : ℝ) (g11 : 0 < Gm x 1 1)
+private theorem dd21_103 (u : ℝ³) (hu : u = V3_103 x 0 1 0) (V d f : ℝ) (g11 : 0 < Gm x 1 1)
     (g02 : Gm x 0 2 = 0) (g12 : Gm x 1 2 = 0) (g01 : Gm x 0 1 = 0) :
     LexPos3 ⟪u, V3_103 x V 0 (-1)⟫ ⟪u, V3_103 x (-d) 0 (-f)⟫ ⟪u, V3_103 x 0 1 0⟫ := by
   subst hu
@@ -693,7 +693,7 @@ theorem dd21_103 (u : ℝ³) (hu : u = V3_103 x 0 1 0) (V d f : ℝ) (g11 : 0 < 
   · rw [ipV_103, g02, g12, g01]; ring
   · rw [ipV_103]; nlinarith [g11]
 
-theorem dd52_103 (u : ℝ³) (V d e f : ℝ) (hu : u = V3_103 x d (e - 1) f) (g02 : Gm x 0 2 = 0)
+private theorem dd52_103 (u : ℝ³) (V d e f : ℝ) (hu : u = V3_103 x d (e - 1) f) (g02 : Gm x 0 2 = 0)
     (g12 : Gm x 1 2 = 0) (g01 : Gm x 0 1 = 0) (hz : f * Gm x 2 2 < d * Gm x 0 0 * V) :
     LexPos3 ⟪u, V3_103 x V 0 (-1)⟫ ⟪u, V3_103 x (-d) 0 (-f)⟫ ⟪u, V3_103 x 0 1 0⟫ := by
   subst hu

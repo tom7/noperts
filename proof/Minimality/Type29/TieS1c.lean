@@ -69,7 +69,7 @@ private lemma inner_N_neg (N : NF29 x) (L : Lt N a b h c e k s t) (v0 v1 v2 : �
 /-- **T2' (`A177.txt` §3)**: on `h = 1`, `s = 1`, `a ≤ 1`, `0 < q`, `⟪U, B⟫ = ⟪U, C⟫ = 0`,
     and `⟪x 0 - x 6, x 4 - x 6⟫ = 0`, the view `(-W, Q, 0)` with `W = P - (b / a) • D`
     gives rim `1235` and proves `LexAny29 (s0x_fac29 N.facets)`. -/
-theorem tieS1c_lex (N : NF29 x) (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
+private theorem tieS1c_lex (N : NF29 x) (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (hh1 : h = 1) (hs1 : s = 1) (ha1 : a ≤ 1) (hq : 0 < a * (1 - k) - c * (1 - h))
     (hUB : ⟪x 3 - x 6, x 4 - x 6⟫ = 0) (hUC : ⟪x 3 - x 6, x 5 - x 6⟫ = 0)
     (hz0 : ⟪x 0 - x 6, x 4 - x 6⟫ = 0) :

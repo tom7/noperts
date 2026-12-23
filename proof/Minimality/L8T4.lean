@@ -29,7 +29,7 @@ structure IsT4 (A B C T K₁ K₂ : ℝ³) : Prop where
 
 /-- The facet conditions put a T4 in normal form (as for Cor. 5.7, with the
 quadrilateral facet making `A, T, K₁, K₂` coplanar: `β₁ γ₂ = c₁ b₂`). -/
-theorem IsT4.exists_normalForm {A B C T K₁ K₂ : ℝ³} (h : IsT4 A B C T K₁ K₂) :
+private theorem IsT4.exists_normalForm {A B C T K₁ K₂ : ℝ³} (h : IsT4 A B C T K₁ K₂) :
     ∃ a₁ β₁ c₁ t₁ a₂ b₂ γ₂ t₂ : ℝ, 0 < a₁ ∧ 0 < β₁ ∧ 0 < c₁ ∧ 0 < t₁ ∧
       0 < a₂ ∧ 0 < b₂ ∧ 0 < γ₂ ∧ 0 < t₂ ∧
       a₁ - β₁ + c₁ + t₁ = 1 ∧ a₂ + b₂ - γ₂ + t₂ = 1 ∧ β₁ * γ₂ = c₁ * b₂ ∧
@@ -116,7 +116,7 @@ theorem IsT4.exists_normalForm {A B C T K₁ K₂ : ℝ³} (h : IsT4 A B C T K�
 
 /-- A pure depth lemma for the two T4 cycles (`K_lo` below and `K_up` above the
 chord `AT`). -/
-theorem t4_nws {p2 p3 s γ c l₁ l₂ : ℝ} (hs : 0 < s) (hγ : 0 < γ) (hc : 0 < c)
+private theorem t4_nws {p2 p3 s γ c l₁ l₂ : ℝ} (hs : 0 < s) (hγ : 0 < γ) (hc : 0 < c)
     (hl₁ : 0 < l₁) (hl₁' : l₁ < 1) (hl₂ : 0 < l₂) (hl₂' : l₂ < 1) (hp3 : p3 ≠ 0) :
     NWS4 (quad 0 (-(γ * s) + l₂ * p3) p3 p2) ∨ NWS4 (quad 0 (c * s + l₁ * p3) p3 p2) := by
   by_contra hcon
@@ -141,7 +141,7 @@ set_option maxHeartbeats 2000000 in
 `A K₁ T K₂`).  The views are `X - B` for `X` in the face `ACT` such that `K₁`
 and `K₂` project into the open side `AT` (an open segment of such `X`), tilted
 across that side. -/
-theorem isRupert_T4_core {A B C T : ℝ³} (hΔ : det3 (B - A) (C - A) (T - A) ≠ 0)
+private theorem isRupert_T4_core {A B C T : ℝ³} (hΔ : det3 (B - A) (C - A) (T - A) ≠ 0)
     {c₁ t₁ γ₂ t₂ y : ℝ} (hc₁ : 0 < c₁) (ht₁ : 0 < t₁) (hγ₂ : 0 < γ₂) (ht₂ : 0 < t₂)
     (hy : 1 < y) (ha₁ : 0 < 1 + y * c₁ - c₁ - t₁) (ha₂ : 0 < 1 - y * γ₂ + γ₂ - t₂) :
     IsRupert {A, B, C, T, A + cmb (B - A) (C - A) (T - A) (-(y * c₁)) c₁ t₁,
@@ -298,7 +298,7 @@ theorem isRupert_T4_core {A B C T : ℝ³} (hΔ : det3 (B - A) (C - A) (T - A) �
           | exact tiltSign_pos hD (det3_cmb _ _ _ _ _ _ _ _ _ _ _ _ _)
               (by simp only [detc]; clear * - hc₁ ht₁ hγ₂ ht₂ hy hy0 hw0 hw1 hw2 hw3 L1 L1' L2 M P1 P2 P3 P4 P5 P6 P7 P8 P9 hyw ha₁ ha₂; linarith)
 
-theorem t4eq_nws {p2 p3 s γ β t₁ t₂ : ℝ} (hs : 0 < s) (hγ : 0 < γ) (hβ : 0 < β)
+private theorem t4eq_nws {p2 p3 s γ β t₁ t₂ : ℝ} (hs : 0 < s) (hγ : 0 < γ) (hβ : 0 < β)
     (ht₁ : 0 < t₁) (ht₁' : t₁ < 1) (ht₂ : 0 < t₂) (ht₂' : t₂ < 1) :
     NWS4 (quad p2 0 (-(γ * s) + t₂ * p3) p3) ∨ NWS4 (quad (p2 - s) 0 (β * s + t₁ * p3) p3) := by
   by_contra hcon
@@ -319,7 +319,7 @@ theorem t4eq_nws {p2 p3 s γ β t₁ t₂ : ℝ} (hs : 0 < s) (hγ : 0 < γ) (h�
 
 set_option maxHeartbeats 2000000 in
 /-- **T4, case `x = y = 1`**: the quad is parallel to `BC`; the view is `C - B`. -/
-theorem isRupert_T4_eq {A B C T : ℝ³} (hΔ : det3 (B - A) (C - A) (T - A) ≠ 0)
+private theorem isRupert_T4_eq {A B C T : ℝ³} (hΔ : det3 (B - A) (C - A) (T - A) ≠ 0)
     {β t₁ γ t₂ : ℝ} (hβ : 0 < β) (ht₁ : 0 < t₁) (ht₁' : t₁ < 1) (hγ : 0 < γ) (ht₂ : 0 < t₂)
     (ht₂' : t₂ < 1) :
     IsRupert {A, B, C, T, A + cmb (B - A) (C - A) (T - A) (-β) β t₁,

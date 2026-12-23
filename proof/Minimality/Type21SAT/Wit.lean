@@ -89,7 +89,7 @@ theorem tpSem_witness0 (F : S0xFac m S x) (u d : ℝ³) (M sg : Fin m → Bool) 
 
 
 /-- Reversing the tilt complements the sign vector (the encoder stores `Tp` with the lowest facet down). -/
-theorem TopeEx.compl (F : S0xFac m S x) {M sg : Fin m → Bool} (h : TopeEx F M sg) :
+private theorem TopeEx.compl (F : S0xFac m S x) {M sg : Fin m → Bool} (h : TopeEx F M sg) :
     TopeEx F M (fun t => !sg t) := by
   obtain ⟨v, hv⟩ := h
   refine ⟨-v, fun t ht => ?_⟩

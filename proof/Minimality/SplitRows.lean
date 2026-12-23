@@ -676,7 +676,7 @@ theorem det3_eq_minimality (a b c : ℝ³) : det3 a b c = Minimality.det3 a b c 
   simp only [det3, cross]
   simp
 
-theorem tiltCert_iff (V : Finset ℝ³) (w ω τ y : ℝ³) :
+private theorem tiltCert_iff (V : Finset ℝ³) (w ω τ y : ℝ³) :
     TiltCert V w ω τ y ↔ Minimality.TiltCert V w ω τ y := by
   simp only [TiltCert, Minimality.TiltCert, det3_eq_minimality]
 

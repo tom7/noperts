@@ -39,7 +39,7 @@ structure ChainFrom (S : Finset (ℝ × ℝ)) (c : ℝ × ℝ) (m : ℕ) (ca cz 
 
 /-- A finite set of points `(d q, h q)` with `d q > 0` lies strictly below some
 line of slope `σ` through the origin. -/
-theorem exists_slope_above {α : Type*} [DecidableEq α] (T : Finset α) (d h : α → ℝ)
+private theorem exists_slope_above {α : Type*} [DecidableEq α] (T : Finset α) (d h : α → ℝ)
     (hd : ∀ q ∈ T, 0 < d q) : ∃ σ : ℝ, ∀ q ∈ T, h q < σ * d q := by
   induction T using Finset.induction_on with
   | empty => exact ⟨0, by simp⟩
@@ -57,7 +57,7 @@ theorem exists_slope_above {α : Type*} [DecidableEq α] (T : Finset α) (d h : 
 
 /-- A finite set of points strictly below a line of slope `σ` through the origin,
 with `d q > 0`, lies strictly below a line of some smaller slope. -/
-theorem exists_lt_slope {α : Type*} [DecidableEq α] (T : Finset α) (d h : α → ℝ) (σ : ℝ)
+private theorem exists_lt_slope {α : Type*} [DecidableEq α] (T : Finset α) (d h : α → ℝ) (σ : ℝ)
     (hd : ∀ q ∈ T, 0 < d q ∧ h q < σ * d q) : ∃ σ' < σ, ∀ q ∈ T, h q < σ' * d q := by
   induction T using Finset.induction_on with
   | empty => exact ⟨σ - 1, by linarith, by simp⟩

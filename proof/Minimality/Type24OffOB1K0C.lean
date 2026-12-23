@@ -45,12 +45,12 @@ open Minimality.LexCell
 /-! ### Helpers -/
 
 /-- Level-1 strict comparison along `u` gives the lex comparison. -/
-theorem pk_lt (a b : Fin 7) (u d n : ℝ³) (h : 0 < ⟪x b - x a, u⟫) :
+private theorem pk_lt (a b : Fin 7) (u d n : ℝ³) (h : 0 < ⟪x b - x a, u⟫) :
     LexLt3 (⟪x a, u⟫, ⟪x a, d⟫, ⟪x a, n⟫) (⟪x b, u⟫, ⟪x b, d⟫, ⟪x b, n⟫) :=
   Or.inl (by show 0 < ⟪x b, u⟫ - ⟪x a, u⟫; rw [← inner_sub_left]; exact h)
 
 /-- A facet whose own normal is the third level is lex up or lex down. -/
-theorem facLex_tri (n u v : ℝ³) (hn : n ≠ 0) :
+private theorem facLex_tri (n u v : ℝ³) (hn : n ≠ 0) :
     LexPos3 ⟪n, u⟫ ⟪n, v⟫ ⟪n, n⟫ ∨ LexPos3 (-⟪n, u⟫) (-⟪n, v⟫) (-⟪n, n⟫) := by
   have hp := real_inner_self_pos.2 hn
   rcases lt_trichotomy ⟪n, u⟫ 0 with h | h | h
@@ -62,7 +62,7 @@ theorem facLex_tri (n u v : ℝ³) (hn : n ≠ 0) :
   · exact Or.inl (Or.inl h)
 
 /-- Two points not tied at level 1 are lex comparable. -/
-theorem pk_cmp (a b : Fin 7) (u d n : ℝ³) (h : ⟪x b - x a, u⟫ ≠ 0) :
+private theorem pk_cmp (a b : Fin 7) (u d n : ℝ³) (h : ⟪x b - x a, u⟫ ≠ 0) :
     LexLt3 (⟪x a, u⟫, ⟪x a, d⟫, ⟪x a, n⟫) (⟪x b, u⟫, ⟪x b, d⟫, ⟪x b, n⟫) ∨
       LexLt3 (⟪x b, u⟫, ⟪x b, d⟫, ⟪x b, n⟫) (⟪x a, u⟫, ⟪x a, d⟫, ⟪x a, n⟫) := by
   rcases h.lt_or_gt with h | h

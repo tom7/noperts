@@ -177,17 +177,17 @@ def cmpV : V → V → Ordering
       | o => o))
   | a, b => cmpN (vtag a) (vtag b) (cmpKey a.key b.key)
 
-theorem klen_eq (a : V) : klen a = a.key.length := by
+private theorem klen_eq (a : V) : klen a = a.key.length := by
   induction a <;> simp [klen, V.key, *] <;> omega
 
-theorem cmpKey_cons (x y : Nat) (xs ys : List Nat) : cmpKey (x :: xs) (y :: ys) = cmpN x y (cmpKey xs ys) := by
+private theorem cmpKey_cons (x y : Nat) (xs ys : List Nat) : cmpKey (x :: xs) (y :: ys) = cmpN x y (cmpKey xs ys) := by
   have e : ∀ a b : Nat, Nat.blt a b = decide (a < b) := fun a b => by
     rw [Bool.eq_iff_iff, Nat.blt_eq, decide_eq_true_iff]
   simp only [cmpKey, cmpN, e, Bool.cond_decide]
 
-theorem cmpKey_nil : cmpKey [] [] = .eq := rfl
+private theorem cmpKey_nil : cmpKey [] [] = .eq := rfl
 
-theorem cmpKey_append : ∀ (x y u v : List Nat), x.length = y.length →
+private theorem cmpKey_append : ∀ (x y u v : List Nat), x.length = y.length →
     cmpKey (x ++ u) (y ++ v) = match cmpKey x y with | .eq => cmpKey u v | o => o
   | [], [], _, _, _ => rfl
   | [], _ :: _, _, _, h => by simp at h
@@ -197,21 +197,21 @@ theorem cmpKey_append : ∀ (x y u v : List Nat), x.length = y.length →
     simp only [List.cons_append, cmpKey]
     split_ifs <;> first | rfl | exact ih
 
-theorem cmpN_self (x : Nat) (k : Ordering) : cmpN x x k = k := by
+private theorem cmpN_self (x : Nat) (k : Ordering) : cmpN x x k = k := by
   have : Nat.blt x x = false := by rw [← Bool.not_eq_true, Nat.blt_eq]; omega
   simp [cmpN, this]
 
-theorem vtag_key (a : V) : ∃ l, a.key = vtag a :: l := by
+private theorem vtag_key (a : V) : ∃ l, a.key = vtag a :: l := by
   cases a <;> exact ⟨_, rfl⟩
 
-theorem cmpN_vtag (a b : V) : cmpN (vtag a) (vtag b) (cmpKey a.key b.key) = cmpKey a.key b.key := by
+private theorem cmpN_vtag (a b : V) : cmpN (vtag a) (vtag b) (cmpKey a.key b.key) = cmpKey a.key b.key := by
   obtain ⟨l, hl⟩ := vtag_key a
   obtain ⟨m, hm⟩ := vtag_key b
   rw [hl, hm, cmpKey_cons]
   unfold cmpN
   cases Nat.blt (vtag a) (vtag b) <;> cases Nat.blt (vtag b) (vtag a) <;> rfl
 
-theorem cmpV_eq (a b : V) : cmpV a b = cmpKey a.key b.key := by
+private theorem cmpV_eq (a b : V) : cmpV a b = cmpKey a.key b.key := by
   fun_induction cmpV a b with
   | case1 => simp only [V.key, cmpKey_cons, cmpKey_nil, cmpN_self]
   | case2 => simp only [V.key, cmpKey_cons, cmpKey_nil, cmpN_self]
@@ -239,7 +239,7 @@ theorem cmpV_eq (a b : V) : cmpV a b = cmpKey a.key b.key := by
         rfl
   | case9 => exact cmpN_vtag _ _
 
-theorem cmpKey_eq_iff : ∀ x y : List Nat, cmpKey x y = .eq ↔ x = y
+private theorem cmpKey_eq_iff : ∀ x y : List Nat, cmpKey x y = .eq ↔ x = y
   | [], [] => by simp [cmpKey]
   | [], _ :: _ => by simp [cmpKey]
   | _ :: _, [] => by simp [cmpKey]
@@ -251,7 +251,7 @@ theorem cmpKey_eq_iff : ∀ x y : List Nat, cmpKey x y = .eq ↔ x = y
     · rw [cmpKey_eq_iff x y]; exact ⟨fun h => ⟨by omega, h⟩, fun h => h.2⟩
 
 /-- The keys are prefix free. -/
-theorem V.key_append_inj : ∀ (a b : V) (r s : List Nat), a.key ++ r = b.key ++ s → a = b ∧ r = s := by
+private theorem V.key_append_inj : ∀ (a b : V) (r s : List Nat), a.key ++ r = b.key ++ s → a = b ∧ r = s := by
   intro a
   induction a with
   | ng a ih =>
@@ -297,7 +297,7 @@ theorem V.key_append_inj : ∀ (a b : V) (r s : List Nat), a.key ++ r = b.key ++
     intro b r s h
     cases b <;> simp_all [V.key]
 
-theorem cmpV_eq_iff (a b : V) : cmpV a b = .eq ↔ a = b := by
+private theorem cmpV_eq_iff (a b : V) : cmpV a b = .eq ↔ a = b := by
   rw [cmpV_eq, cmpKey_eq_iff]
   constructor
   · intro h
@@ -326,10 +326,10 @@ def andL (a b : Lit) : Lit :=
     | .gt => (true, V.gate b.1 b.2 a.1 a.2)
     | .eq => bif a.1 == b.1 then a else lfalse
 
-theorem vtag_eq_zero (a : V) : vtag a = 0 ↔ a = V.tru := by
+private theorem vtag_eq_zero (a : V) : vtag a = 0 ↔ a = V.tru := by
   cases a <;> simp [vtag]
 
-theorem andL_eq (a b : Lit) : andL a b = andLSpec a b := by
+private theorem andL_eq (a b : Lit) : andL a b = andLSpec a b := by
   obtain ⟨sa, va⟩ := a
   obtain ⟨sb, vb⟩ := b
   unfold andL andLSpec
@@ -436,7 +436,7 @@ theorem evalL_andL {ρ : V → Bool} (hP : Proper ρ) (hG : GateOK ρ) (a b : Li
 def orL (a b : Lit) : Lit := (andL a.neg b.neg).neg
 
 /-- `orL` is the OR of the values. -/
-theorem evalL_orL {ρ : V → Bool} (hP : Proper ρ) (hG : GateOK ρ) (a b : Lit) :
+private theorem evalL_orL {ρ : V → Bool} (hP : Proper ρ) (hG : GateOK ρ) (a b : Lit) :
     evalL ρ (orL a b) = (evalL ρ a || evalL ρ b) := by
   unfold orL
   rw [evalL_neg, evalL_andL hP hG, evalL_neg, evalL_neg]

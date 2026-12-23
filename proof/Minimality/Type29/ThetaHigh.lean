@@ -89,7 +89,7 @@ theorem moving {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ r) 
 
 /-- A203 (8) and (9), cleared: `(1-k)·E < k z (1-θ)(1+θz)` with
 `E = U(1-z)+θz+kθzP`. -/
-theorem wall9 {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ r) :
+private theorem wall9 {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ r) :
     (1-k)*((1-θ)*(1-z)+θ*z+k*θ*z*(1-θ+θ*z)) < k*z*(1-θ)*(1+θ*z) := by
   obtain ⟨hh, hhk, hk1, hθ0, hθ1, hz0, hz1, hT, hDv, hdy, hy1, hζ1, hζθ, hr0, hry, hrz, c0, c1,
     c1b, c2a, c2, c3a, c3b, c3c, cv, c4, c5⟩ := I
@@ -215,7 +215,7 @@ theorem n_lt_z {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ r) 
   linarith only [hc, b]
 
 /-- A203 (11): `t1/z < 1/(1+z/2)` in the form `(1-k)(1+z/2) < kz`. -/
-theorem tail11 {k θ z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ : 13/20 ≤ θ) (hθ1 : θ < 1)
+private theorem tail11 {k θ z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ : 13/20 ≤ θ) (hθ1 : θ < 1)
     (hz0 : 0 < z) (hz1 : z < 1)
     (h9 : (1-k)*((1-θ)*(1-z)+θ*z+k*θ*z*(1-θ+θ*z)) < k*z*(1-θ)*(1+θ*z)) :
     (1-k)*(1+z/2) < k*z := by
@@ -258,7 +258,7 @@ theorem far {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ r) :
   linarith only [e, this]
 
 /-- case `1/10 ≤ z ≤ 1/2`: numerics after (6). -/
-theorem caseA {θ z n t y : ℝ} (hθ : 13/20 ≤ θ) (hθ1 : θ < 1) (hz : 0 < z) (hz2 : z ≤ 1/2)
+private theorem caseA {θ z n t y : ℝ} (hθ : 13/20 ≤ θ) (hθ1 : θ < 1) (hz : 0 < z) (hz2 : z ≤ 1/2)
     (hn0 : 0 < n) (ht0 : 0 < t) (hn : n*(1+3/2*z) < z) (ht : t*(1+z/2) < z)
     (hfar : θ*(θ - n*z) ≤ (θ + t*(1-θ) - n*z*θ)*y)
     (hy : y ≤ θ*(1-z) + 37/100*(72/125)*z) : False := by
@@ -304,7 +304,7 @@ theorem caseA {θ z n t y : ℝ} (hθ : 13/20 ≤ θ) (hθ1 : θ < 1) (hz : 0 < 
 
 set_option maxHeartbeats 650000 in
 /-- case `1/2 ≤ z < 1`: numerics after (7), (14). `s = S + z`. -/
-theorem caseB {θ z n q y s : ℝ} (hθ : 13/20 ≤ θ) (hθ1 : θ < 1) (hz : 1/2 ≤ z) (hz1 : z < 1)
+private theorem caseB {θ z n q y s : ℝ} (hθ : 13/20 ≤ θ) (hθ1 : θ < 1) (hz : 1/2 ≤ z) (hz1 : z < 1)
     (hn0 : 0 < n) (hq0 : 0 ≤ q) (hn : n*(1+3/2*z) < z) (hq : q*(1+z/2) < 1)
     (hfar : θ*(θ - n*z) ≤ (θ + q*z*(1-θ) - n*z*θ)*y)
     (hs : 1 + 27/20*z ≤ s) (hm7 : θ*s*(y - θ*(1-z)) ≤ z^2*y) : False := by

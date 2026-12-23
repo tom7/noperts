@@ -65,14 +65,14 @@ theorem type21_O_quad36 {a a' b b' c c' : ℝ³} (F : OctFacets a a' b b' c c')
 
 /-! ### Class (a): no crossing (Theorem 16.18) -/
 
-theorem type21_id_a1 {a a' b b' c c' : ℝ³} {l m : ℝ³ → ℝ}
+private theorem type21_id_a1 {a a' b b' c c' : ℝ³} {l m : ℝ³ → ℝ}
     (hl : IsDep a a' b b' c c' l) (hm : IsDep a a' b b' c c' m) :
     (galeD l m c a' * galeD l m b b' + galeD l m b c * (galeD l m b' c' - galeD l m b b')) *
       (galeD l m b c' - galeD l m a' b) - galeD l m b b' * (galeD l m c a - galeD l m b' c) *
       galeD l m a' b = (galeD l m a b' - galeD l m b' c) * galeD l m b c' * galeD l m b c := by
   type21_ring hl hm
 
-theorem type21_id_a2 {a a' b b' c c' : ℝ³} {l m : ℝ³ → ℝ}
+private theorem type21_id_a2 {a a' b b' c c' : ℝ³} {l m : ℝ³ → ℝ}
     (hl : IsDep a a' b b' c c' l) (hm : IsDep a a' b b' c c' m) :
     (galeD l m c a' * galeD l m b b' + galeD l m b c * (galeD l m b' c' - galeD l m b b')) *
       (galeD l m b' c' - galeD l m a' b') - galeD l m b b' * (galeD l m a' b' * galeD l m c a +
@@ -80,7 +80,7 @@ theorem type21_id_a2 {a a' b b' c c' : ℝ³} {l m : ℝ³ → ℝ}
       galeD l m b' c' * galeD l m b c := by
   type21_ring hl hm
 
-theorem type21_id_s5 {a a' b b' c c' : ℝ³} {l m : ℝ³ → ℝ}
+private theorem type21_id_s5 {a a' b b' c c' : ℝ³} {l m : ℝ³ → ℝ}
     (hl : IsDep a a' b b' c c' l) (hm : IsDep a a' b b' c c' m) :
     galeD l m b' c' - galeD l m b b' = galeD l m a b' - galeD l m b' c + galeD l m a' b' := by
   type21_ring hl hm
@@ -172,13 +172,13 @@ theorem cert_type21_classA {a a' b b' c c' d : ℝ³} (F : OctFacets a a' b b' c
 
 /-! ### Class (b): both crossed (Theorem 16.20) -/
 
-theorem type21_id_P6 {a a' b b' c c' : ℝ³} {l m : ℝ³ → ℝ}
+private theorem type21_id_P6 {a a' b b' c c' : ℝ³} {l m : ℝ³ → ℝ}
     (hl : IsDep a a' b b' c c' l) (hm : IsDep a a' b b' c c' m) :
     galeD l m c' c * galeD l m a' b = galeD l m b c' * galeD l m c a' - galeD l m c' a' *
       galeD l m b c := by
   type21_ring hl hm
 
-theorem IsDep.neg {a a' b b' c c' : ℝ³} {L : ℝ³ → ℝ} (h : IsDep a a' b b' c c' L) :
+private theorem IsDep.neg {a a' b b' c c' : ℝ³} {L : ℝ³ → ℝ} (h : IsDep a a' b b' c c' L) :
     IsDep a a' b b' c c' (fun t => -L t) :=
   ⟨by linarith [h.sum], by rw [← neg_eq_zero, ← h.vsum]; module⟩
 
@@ -198,7 +198,7 @@ theorem IsCap21.rep2 {a a' b b' c c' d : ℝ³} {F : OctFacets a a' b b' c c'} (
   linear_combination (norm := module) (-τ) • hv - ht • a + hX • b'
 
 /-- `det(5 − 6, 4 − 6, 2 − 6) ≠ 0`: `4` is off the plane of `0256`. -/
-theorem type21_ridge_T54 {a a' b b' c c' d : ℝ³} {F : OctFacets a a' b b' c c'}
+private theorem type21_ridge_T54 {a a' b b' c c' d : ℝ³} {F : OctFacets a a' b b' c c'}
     (hd : IsCap21 F d) : det3 (b' - c') (b - c') (d - c') ≠ 0 := by
   have hnd' := F.nodup
   simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false,

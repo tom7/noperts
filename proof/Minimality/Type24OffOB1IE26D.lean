@@ -75,7 +75,7 @@ theorem lexAny_of_ie26dD56u (F : S0xFac 9 s0x_S24 x) (h : IE26DD56u F) : Gen.Lex
     [[(0, 1, 0, .neg)], [(1, 2, 0, .neg)], [(2, 3, 0, .neg)]] ⟨c01, c12, c23⟩ [] trivial [] trivial (by decide)
 
 /-- **The new `D56` letters give a lex cell** (named lemma "IE26D"). -/
-theorem lexAny_of_ie26dD56 (F : S0xFac 9 s0x_S24 x) (h : IE26DD56 F) : Gen.LexAny F :=
+private theorem lexAny_of_ie26dD56 (F : S0xFac 9 s0x_S24 x) (h : IE26DD56 F) : Gen.LexAny F :=
   h.elim (lexAny_of_ie26dD56n F) (lexAny_of_ie26dD56u F)
 
 /-- Negative control: with `012` down, one diagonal clause alone does not certify the rim `0 2 3 4`. -/
@@ -93,7 +93,7 @@ def E26M23Fail (F : S0xFac 9 s0x_S24 x) : Prop :=
   E26M20Fail F ∧ (0 < ⟪x 0 - x 1, x 2 - x 6⟫ → ¬ IE26DD56 F)
 
 /-- **Off every lex cell an `E26M20Fail` point is in `E26M23Fail`.** -/
-theorem e26M23Fail_of (F : S0xFac 9 s0x_S24 x) (hF : E26M20Fail F) (hL : ¬ Gen.LexAny F) : E26M23Fail F :=
+private theorem e26M23Fail_of (F : S0xFac 9 s0x_S24 x) (hF : E26M20Fail F) (hL : ¬ Gen.LexAny F) : E26M23Fail F :=
   ⟨hF, fun _ h => hL (lexAny_of_ie26dD56 F h)⟩
 
 /-- The `s = 1` side of the narrowed residue. -/
@@ -105,7 +105,7 @@ def E26M23Res (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop :=
   E26M23Res1 F s ∧ E26M23Res1 (Sym.sym24 F) t
 
 /-- **`E26M20Res` off every lex cell is in `E26M23Res`.** -/
-theorem e26M23Res_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : E26M20Res F s t) (hL : ¬ Gen.LexAny F) :
+private theorem e26M23Res_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : E26M20Res F s t) (hL : ¬ Gen.LexAny F) :
     E26M23Res F s t :=
   ⟨fun hs hT hB => e26M23Fail_of F (h.1 hs hT hB) hL,
     fun ht hT hB => e26M23Fail_of (Sym.sym24 F) (h.2 ht hT hB) (fun hc => hL (Sym.lexAny_sym F hc))⟩

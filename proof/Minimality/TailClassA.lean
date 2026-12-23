@@ -31,7 +31,7 @@ noncomputable def wBv (Y : Fin 7 → Fin 3 → ℝ) : Fin 3 → ℝ := ![Y 3 0, 
 noncomputable def Xc (Y : Fin 7 → Fin 3 → ℝ) : ℝ :=
   Y 5 2 * (Y 3 0 + Y 3 1) + (1 - Y 3 2) * (Y 5 0 + Y 5 1 - 1)
 
-theorem z02_id {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (G : Matrix (Fin 3) (Fin 3) ℝ)
+private theorem z02_id {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (G : Matrix (Fin 3) (Fin 3) ℝ)
     (hGs : Gᵀ = G) :
     Y 3 0 * Y 3 1 * WDG Y * ((G *ᵥ (Y 2 - Y 0)) ⬝ᵥ (Y 3 - Y 6)) =
       Y 3 0 * Y 3 1 ^ 2 * ((G *ᵥ (Y 2 - Y 0)) ⬝ᵥ rhoG Y)
@@ -87,7 +87,7 @@ theorem z02_pos {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (G :
   exact pos_of_mul_pos_right h (mul_pos (mul_pos hp hq) hWDG).le
 
 /-- `z3 > z2`: `q (z3 - z2) = P36 + (q - 1) |u|^2`. -/
-theorem z23_id {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (G : Matrix (Fin 3) (Fin 3) ℝ) :
+private theorem z23_id {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (G : Matrix (Fin 3) (Fin 3) ℝ) :
     Y 3 1 * ((G *ᵥ (Y 3 - Y 6)) ⬝ᵥ (Y 3 - Y 2)) =
       (G *ᵥ (Y 3 - Y 6)) ⬝ᵥ wBv Y + (Y 3 1 - 1) * ((G *ᵥ (Y 3 - Y 6)) ⬝ᵥ (Y 3 - Y 6)) := by
   simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_three, wBv, Pi.sub_apply,
@@ -107,7 +107,7 @@ theorem z23_pos {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (G :
 
 /-! ### The cover: facts `z0 < z2`, `z1 < z2`, `z2 < z3` give `{TailK1cClose.mkJ 3 2, TailK1cClose.mkJ 4 2}` -/
 
-theorem shapeI9 : InstShape (TailK1cClose.mkJ 3 2) 2 ({0, 1, 4} : Finset (Fin 7)) ({3} : Finset (Fin 7)) := by
+private theorem shapeI9 : InstShape (TailK1cClose.mkJ 3 2) 2 ({0, 1, 4} : Finset (Fin 7)) ({3} : Finset (Fin 7)) := by
   have hv : ((TailK1cClose.mkJ 3 2).a - (TailK1cClose.mkJ 3 2).b).val = 1 := by decide
   refine ⟨by decide, Or.inr ⟨?_, ?_⟩⟩
   · intro s h0 h1; rw [hv] at h1; interval_cases s; decide
@@ -115,7 +115,7 @@ theorem shapeI9 : InstShape (TailK1cClose.mkJ 3 2) 2 ({0, 1, 4} : Finset (Fin 7)
     have h1' : s < 5 := h1
     interval_cases s <;> first | omega | decide
 
-theorem lf322 (z : Fin 7 → ℝ) (h0 : z 0 < z 2) (h1 : z 1 < z 2) (h2 : z 2 < z 3) (h3 : z 4 < z 2) :
+private theorem lf322 (z : Fin 7 → ℝ) (h0 : z 0 < z 2) (h1 : z 1 < z 2) (h2 : z 2 < z 3) (h3 : z 4 < z 2) :
     DepthSepZ (fun i => z (cI60 i)) (3 : ZMod 5) 2 :=
   depthSepZ_of_shape (TailK1cClose.mkJ 3 2) shapeI9 z
     (fun i hi => by simp at hi; rcases hi with rfl | rfl | rfl <;> linarith)

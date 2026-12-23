@@ -85,11 +85,11 @@ theorem LexQ_open {k : ℕ} [NeZero k] (z w : ZMod k → ℝ) : IsOpen {z' | Lex
     exact isOpen_lt (continuous_apply i) (continuous_apply j)
   · simp [h]
 
-theorem LexQ_scale {k : ℕ} (z w : ZMod k → ℝ) (z' : ZMod k → ℝ) (c : ℝ) (hc : 0 < c)
+private theorem LexQ_scale {k : ℕ} (z w : ZMod k → ℝ) (z' : ZMod k → ℝ) (c : ℝ) (hc : 0 < c)
     (h : LexQ z w z') : LexQ z w (fun i => c * z' i) :=
   fun i j hij => mul_lt_mul_of_pos_left (h i j hij) hc
 
-theorem LexQ_unimodal {k : ℕ} [NeZero k] (z w : ZMod k → ℝ) (hU : LexUni z w)
+private theorem LexQ_unimodal {k : ℕ} [NeZero k] (z w : ZMod k → ℝ) (hU : LexUni z w)
     (z' : ZMod k → ℝ) (hinj : Function.Injective z') (hQ : LexQ z w z') : IsCyclicUnimodal z' := by
   classical
   obtain ⟨hd, hcard⟩ := hU

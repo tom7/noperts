@@ -318,7 +318,7 @@ theorem ll_25 {b d : ℝ³} (hx : x 5 ≠ x 2) (h0 : ⟪x 2, b⟫ = ⟪x 5, b⟫
     rw [inner_sub_left] at this; linarith
 
 /-- Facet rows for the rim `rimP` (up `{3,6,7,8}`). -/
-theorem upP (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem upP (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (hs1 : s < 1) (ht1 : t < 1)
     (R e : ℝ³) (h3 : 0 < ⟪F.N 3, R⟫) :
     ∀ t ∈ ({3, 6, 7, 8} : Finset (Fin 9)), LexPos3 ⟪F.N t, Tv x⟫ ⟪F.N t, R⟫ ⟪F.N t, e⟫ := by
@@ -332,7 +332,7 @@ theorem upP (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
   · exact Or.inl s8
 
 /-- Facet rows for `rimP` (down `{0,1,2,4,5}`). -/
-theorem dnP (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem dnP (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (hs1 : s < 1) (ht1 : t < 1)
     (R e : ℝ³) (h5 : ⟪F.N 5, Tv x⟫ < 0 ∨ (⟪F.N 5, Tv x⟫ = 0 ∧ ⟪F.N 5, R⟫ < 0)) :
     ∀ t ∈ ({0, 1, 2, 4, 5} : Finset (Fin 9)),
@@ -350,7 +350,7 @@ theorem dnP (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     · exact lex_dn_tie h h'
 
 /-- Facet rows for `rimN` (up `{6,7,8}`). -/
-theorem upN (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem upN (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (hs1 : s < 1) (ht1 : t < 1)
     (R e : ℝ³) :
     ∀ t ∈ ({6, 7, 8} : Finset (Fin 9)), LexPos3 ⟪F.N t, Tv x⟫ ⟪F.N t, R⟫ ⟪F.N t, e⟫ := by
@@ -363,7 +363,7 @@ theorem upN (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
   · exact Or.inl s8
 
 /-- Facet rows for `rimN` (down `{0,..,5}`; `3` at level 2). -/
-theorem dnN (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem dnN (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (hs1 : s < 1) (ht1 : t < 1)
     (R e : ℝ³) (h3 : ⟪F.N 3, R⟫ < 0) (h5 : ⟪F.N 5, Tv x⟫ < 0) :
     ∀ t ∈ ({0, 1, 2, 3, 4, 5} : Finset (Fin 9)),
@@ -536,7 +536,7 @@ theorem close_tie5 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x 
 /-- A65 2b: `tau > 0` and not the simultaneous tie `z4 = z5 = H` give `LexAny`.
 Cases on `z4` vs `H` and `z5` vs `H`; tilts from `tilt` with `e3 = ±1`, `eD = ±1`;
 `n5(T) < 0` from `n5_T` and `F.neg 5 0`. -/
-theorem tau_pos_generic (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem tau_pos_generic (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (hs1 : s < 1) (ht1 : t < 1)
     (hτ : 0 < tau x) (hne : ¬ (⟪x 4, Tv x⟫ = ⟪x 2, Tv x⟫ ∧ ⟪x 5, Tv x⟫ = ⟪x 2, Tv x⟫)) : Gen.LexAny F := by
   have hρ : 0 < rho x := A46b.rho_pos F hCR hq hr hR (HB.hB_of_core hCR hq hr).1
@@ -565,7 +565,7 @@ theorem tau_pos_generic (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDoma
 /-! ## 2c: the simultaneous tie -/
 
 /-- `a = d > 1` contradicts `p <= max(a, d)`: `p - 1 = (s + t)(a - 1) > a - 1` (`quad_obl`, `s + t > 1`). -/
-theorem p_gt_of_ad (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem p_gt_of_ad (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (had : oblX0 x 4 = oblX0 x 5) (ha : 1 < oblX0 x 4) : max (oblX0 x 4) (oblX0 x 5) < oblX0 x 3 := by
   have hs : 0 < s := hCR.2.2.2.2.1
   have ht : 0 < t := hCR.2.2.2.2.2.1
@@ -576,7 +576,7 @@ theorem p_gt_of_ad (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x 
   nlinarith [mul_pos hst (sub_pos.2 ha)]
 
 /-- The two height equations of facet `0345` (`A61.pgt_closed` step (e)). -/
-theorem n3_E45 (F : S0xFac 9 s0x_S24 x) :
+private theorem n3_E45 (F : S0xFac 9 s0x_S24 x) :
     oblX0 x 4 * ⟪F.N 3, x 0 - x 1⟫ + oblX2 x 4 * ⟪F.N 3, x 2 - x 1⟫ +
       oblX6 x 4 * ⟪F.N 3, x 6 - x 1⟫ = ⟪F.N 3, x 0 - x 1⟫ ∧
     oblX0 x 5 * ⟪F.N 3, x 0 - x 1⟫ + oblX2 x 5 * ⟪F.N 3, x 2 - x 1⟫ +
@@ -617,13 +617,13 @@ theorem dep_obl (F : S0xFac 9 s0x_S24 x) (v : Fin 7) (R : ℝ³) :
   rw [hrep' F v]; unfold capView
   simp only [inner_add_left, real_inner_smul_left]
 
-theorem simTie_hh (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem simTie_hh (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (hs1 : s < 1) (ht1 : t < 1)
     (h4 : ⟪x 4, Tv x⟫ = ⟪x 2, Tv x⟫) : ⟪x 0 - x 1, Tv x⟫ < ⟪x 2 - x 1, Tv x⟫ := by
   have := (depth_45 F hCR hq hr hR hs1 ht1).1
   rw [inner_sub_left, inner_sub_left]; linarith
 
-theorem simTie_hH (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem simTie_hH (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (hs1 : s < 1) (ht1 : t < 1)
     (h4 : ⟪x 4, Tv x⟫ = ⟪x 2, Tv x⟫) : 0 < ⟪x 2 - x 1, Tv x⟫ := by
   have hh := simTie_hh F hCR hq hr hR hs1 ht1 h4
@@ -653,7 +653,7 @@ theorem simTie_hH (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F
     mul_nonneg (show 0 ≤ oblX0 x 3 + oblX2 x 3 + oblX6 x 3 - 1 by linarith) (neg_nonneg.2 h)]
 
 /-- The case `U = V` of A65 2c: `a = d > 1`. -/
-theorem simTie_UV (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem simTie_UV (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (hs1 : s < 1) (ht1 : t < 1)
     (hτ : 0 < tau x) (h4 : ⟪x 4, Tv x⟫ = ⟪x 2, Tv x⟫) (h5 : ⟪x 5, Tv x⟫ = ⟪x 2, Tv x⟫)
     (hUV : ⟪F.N 3, x 2 - x 1⟫ = ⟪F.N 3, x 6 - x 1⟫) :
@@ -708,7 +708,7 @@ theorem simTie_UV (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F
 
 /-! ## 2c, case `U < V`: the abstract choice of the tilt `R` -/
 
-theorem exists_dual {A B C : ℝ³} (hli : LinearIndependent ℝ ![A, B, C]) (l0 l1 l2 : ℝ) :
+private theorem exists_dual {A B C : ℝ³} (hli : LinearIndependent ℝ ![A, B, C]) (l0 l1 l2 : ℝ) :
     ∃ R : ℝ³, ⟪A, R⟫ = l0 ∧ ⟪B, R⟫ = l1 ∧ ⟪C, R⟫ = l2 := by
   have hcard : Fintype.card (Fin 3) = Module.finrank ℝ ℝ³ := by simp
   let b := basisOfLinearIndependentOfCardEqFinrank hli hcard
@@ -978,7 +978,7 @@ theorem simTie_split (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain 
   · exact Minimality.A50.row_mk3 _ _ _ _ σ (-1) dep4 det4a
   · exact Minimality.A50.row_mk3 _ _ _ _ σ (-1) dep0 det4a
 
-theorem simTie_lt (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem simTie_lt (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (hs1 : s < 1) (ht1 : t < 1)
     (hτ : 0 < tau x) (h4 : ⟪x 4, Tv x⟫ = ⟪x 2, Tv x⟫) (h5 : ⟪x 5, Tv x⟫ = ⟪x 2, Tv x⟫)
     (hUV : ⟪F.N 3, x 2 - x 1⟫ < ⟪F.N 3, x 6 - x 1⟫) : Gen.SplitAny F ∨ Gen.LexAny F := by
@@ -1036,7 +1036,7 @@ theorem simTie_lt (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F
 /-! ## 2c, case `U > V`: the mirror image (base `04`, corner `6`) -/
 
 /-- `046` support at `x5`: `e (a + c - 1) + b (1 - d - f) > 0`. -/
-theorem P3_046 (F : S0xFac 9 s0x_S24 x) (hb : 0 < oblX2 x 4) :
+private theorem P3_046 (F : S0xFac 9 s0x_S24 x) (hb : 0 < oblX2 x 4) :
     0 < oblX2 x 5 * (oblX0 x 4 + oblX6 x 4 - 1) + oblX2 x 4 * (1 - oblX0 x 5 - oblX6 x 5) := by
   have e4 := T24.M4.fac_eval F 4 4
   have e5 := T24.M4.fac_eval F 4 5
@@ -1058,13 +1058,13 @@ theorem rowsQ : ∀ i j : ZMod 5, i ≠ 4 → (j = i ∨ j = i + 1) → j ≠ 3 
       (i = 3 ∧ j = 4) := by decide
   exact h
 
-theorem det3_T_M (E : ℝ³) :
+private theorem det3_T_M (E : ℝ³) :
     det3 E (x 0 - x 4) (Tv x) = -(rho x) * det3 E (x 4 - x 0) (x 5 - x 0) := by
   unfold Tv
   simp only [det3_expand, PiLp.add_apply, PiLp.smul_apply, PiLp.sub_apply, smul_eq_mul]
   ring
 
-theorem det3_E0 (R : ℝ³) :
+private theorem det3_E0 (R : ℝ³) :
     det3 (x 5 - x 0) (x 0 - x 4) R = det3 R (x 4 - x 0) (x 5 - x 0) ∧
       det3 (x 5 - x 0) (x 4 - x 0) (x 5 - x 0) = 0 := by
   constructor <;>
@@ -1165,7 +1165,7 @@ theorem simTie_split' (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain
   · exact Minimality.A50.row_mk3 _ _ _ _ σ (-1) dep2 (Or.inl det2)
   · exact Minimality.A50.row_mk3 _ _ _ _ σ 1 dep4 (Or.inl det3')
 
-theorem simTie_gt (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem simTie_gt (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (hs1 : s < 1) (ht1 : t < 1)
     (hτ : 0 < tau x) (h4 : ⟪x 4, Tv x⟫ = ⟪x 2, Tv x⟫) (h5 : ⟪x 5, Tv x⟫ = ⟪x 2, Tv x⟫)
     (hUV : ⟪F.N 3, x 6 - x 1⟫ < ⟪F.N 3, x 2 - x 1⟫) : Gen.SplitAny F ∨ Gen.LexAny F := by
@@ -1306,10 +1306,10 @@ theorem ceBf_gt_Qs (F : S0xFac 9 s0x_S24 x) :
   rw [this]; nlinarith [mul_pos hb w5]
 
 /-- `c e - b f > 0` from `Q* > 0`. -/
-theorem ceBf_pos (F : S0xFac 9 s0x_S24 x) (hQ : 0 < AxM.Qs x) :
+private theorem ceBf_pos (F : S0xFac 9 s0x_S24 x) (hQ : 0 < AxM.Qs x) :
     0 < oblX6 x 4 * oblX2 x 5 - oblX2 x 4 * oblX6 x 5 := lt_trans hQ (ceBf_gt_Qs F)
 
-theorem U_neg_of (F : S0xFac 9 s0x_S24 x) (hΔ : 0 < oblX6 x 4 * oblX2 x 5 - oblX2 x 4 * oblX6 x 5)
+private theorem U_neg_of (F : S0xFac 9 s0x_S24 x) (hΔ : 0 < oblX6 x 4 * oblX2 x 5 - oblX2 x 4 * oblX6 x 5)
     (hWB : 0 < (oblX0 x 5 - 1) * oblX6 x 4 - (oblX0 x 4 - 1) * oblX6 x 5) : ⟪F.N 3, x 2 - x 1⟫ < 0 := by
   have hκ := n3A_pos F
   obtain ⟨E4, E5⟩ := n3_E45 F
@@ -1319,7 +1319,7 @@ theorem U_neg_of (F : S0xFac 9 s0x_S24 x) (hΔ : 0 < oblX6 x 4 * oblX2 x 5 - obl
   by_contra h; push Not at h
   linarith [mul_nonneg h hΔ.le, mul_pos hκ hWB]
 
-theorem V_neg_of (F : S0xFac 9 s0x_S24 x) (hΔ : 0 < oblX6 x 4 * oblX2 x 5 - oblX2 x 4 * oblX6 x 5)
+private theorem V_neg_of (F : S0xFac 9 s0x_S24 x) (hΔ : 0 < oblX6 x 4 * oblX2 x 5 - oblX2 x 4 * oblX6 x 5)
     (hWC : 0 < oblX2 x 5 * (oblX0 x 4 - 1) - oblX2 x 4 * (oblX0 x 5 - 1)) : ⟪F.N 3, x 6 - x 1⟫ < 0 := by
   have hκ := n3A_pos F
   obtain ⟨E4, E5⟩ := n3_E45 F
@@ -1329,7 +1329,7 @@ theorem V_neg_of (F : S0xFac 9 s0x_S24 x) (hΔ : 0 < oblX6 x 4 * oblX2 x 5 - obl
   by_contra h; push Not at h
   linarith [mul_nonneg h hΔ.le, mul_pos hκ hWC]
 
-theorem h40c_of_WB (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem h40c_of_WB (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hpa : oblX0 x 4 < oblX0 x 3)
     (hWB : 0 < (oblX0 x 5 - 1) * oblX6 x 4 - (oblX0 x 4 - 1) * oblX6 x 5) :
     0 < oblX6 x 4 - (1 - oblX0 x 4) * A61.zstar x := by
@@ -1344,7 +1344,7 @@ theorem h40c_of_WB (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x 
   by_contra h; push Not at h
   nlinarith [mul_nonneg hpa'.le (neg_nonneg.2 h), mul_pos ht hWB]
 
-theorem K_nonneg_mixed (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem K_nonneg_mixed (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F)
     (hτ : tau x ≤ 0) (hp1 : 1 ≤ oblX0 x 3) (ha : oblX0 x 4 < 1) :
     0 ≤ ⟪x 3 - x 0, x 2 - x 6⟫ := by
@@ -1365,7 +1365,7 @@ theorem K_nonneg_mixed (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomai
   have := (mul_nonneg_iff_of_pos_left (sub_pos.2 ha)).1 h3
   linarith
 
-theorem K_nonpos_mixed (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem K_nonpos_mixed (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F)
     (hτ : tau x ≤ 0) (hp1 : 1 ≤ oblX0 x 3) (ha : 1 < oblX0 x 4) :
     ⟪x 3 - x 0, x 2 - x 6⟫ ≤ 0 := by
@@ -1416,7 +1416,7 @@ theorem mixed_closed (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain 
   have hD13 := A61.depth13_of_start F hJ hpa hK (A61.Lu_pos F hCR hq hr hR hK)
   exact A61.closeA F hCR hq hr e3 hMD hP4 hJ hpa hU (h40c_of_WB F hCR hpa hWB) hD13
 
-theorem mixed_closed_mirror (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem mixed_closed_mirror (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (hP5 : P5 x ≤ 0)
     (hJ' : 0 ≤ A59.J8 (Sym.sym24 F))
     (hτ : tau x ≤ 0) (hp1 : 1 ≤ oblX0 x 3) (hd : oblX0 x 5 < 1) (ha : 1 < oblX0 x 4) : False := by
@@ -1473,7 +1473,7 @@ theorem mixed_closed_mirror (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRest
   · exact A48b.noSplit_of_dom (Sym.sym24 F) hCR' h
   · exact hLx' h
 
-theorem mixed_trichotomy (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem mixed_trichotomy (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (hτ : tau x ≤ 0) (hp1 : 1 ≤ oblX0 x 3) :
     (oblX0 x 4 < 1 ∧ 1 < oblX0 x 5) ∨ (oblX0 x 5 < 1 ∧ 1 < oblX0 x 4) ∨
       (oblX0 x 4 = 1 ∧ oblX0 x 5 = 1) := by
@@ -1663,7 +1663,7 @@ def SimTieAD1Res : Prop :=
 (`close_low4`, `close_low5`); the residual case `b0, f0 >= 0` (`0 <= u + b`, `u + e <= 1`) is the named Prop `SimTieAD1Res`.
 Here `A' = (n3(A)/|n3|^2) n3 = A - u B - v C` is the component of `A` orthogonal to `B, C`
 (`ad1_UV`: `n3 ⊥ B, C`), `x4 - x6 = A' + (u + b) D`, `x5 - x2 = A' + (u + e - 1) D`. -/
-theorem simTie_ad1 (hT : SimTieAD1Res) (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem simTie_ad1 (hT : SimTieAD1Res) (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (hJ : 0 ≤ A59.J8 F)
     (hJ' : 0 ≤ A59.J8 (Sym.sym24 F)) (hs1 : s < 1) (ht1 : t < 1)
     (ha : oblX0 x 4 = 1) (hd : oblX0 x 5 = 1)

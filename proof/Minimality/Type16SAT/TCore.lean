@@ -250,7 +250,7 @@ theorem HoldsW.of_covers {ρ : W → Bool} (hP : ProperW ρ) {cl s : List LitW}
   · exact ⟨l, by simpa using h1, he⟩
 
 /-- The three clauses of "the literal `y` is the AND of `a` and `b`". -/
-theorem and_rowsW {ρ : W → Bool} (y a b : LitW) (h : evalW ρ y = (evalW ρ a && evalW ρ b)) :
+private theorem and_rowsW {ρ : W → Bool} (y a b : LitW) (h : evalW ρ y = (evalW ρ a && evalW ρ b)) :
     HoldsW ρ [y.neg, a] ∧ HoldsW ρ [y.neg, b] ∧ HoldsW ρ [y, a.neg, b.neg] := by
   have n1 := evalW_neg ρ y
   have n2 := evalW_neg ρ a

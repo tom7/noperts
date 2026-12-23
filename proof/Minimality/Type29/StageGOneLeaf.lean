@@ -82,7 +82,7 @@ theorem h3_robUni (c k e s t d1 d2 d3 d5 : ℝ) (hc : 0 < c) (hsk : c < s * k) (
     linarith
 
 /-- `M2 > 0` in CellIV (pure). `c = -a2`, `k = h2`, `e = -b2`. -/
-theorem m2_pos_of_cellIV (c k e s t : ℝ) (hc : 0 < c) (ht0 : 0 < t) (ht : t < 1)
+private theorem m2_pos_of_cellIV (c k e s t : ℝ) (hc : 0 < c) (ht0 : 0 < t) (ht : t < 1)
     (hst : 1 < s + t) (hse : c * t < s * e) (hs1 : 0 ≤ s * (1 - k) + c) :
     0 < (1 - t) * (1 + c - k) + s * e := by
   rcases le_total k 1 with hk | hk
@@ -132,9 +132,9 @@ def CellIV (N : NF29 x) : Prop :=
 /-- hypothetical rim-1435 facing pattern. -/
 def patIII : Fin 9 → Bool := ![true, true, true, true, true, false, true, false, false]
 
-theorem goodIII56 : (h29g_lin 5 6 patIII).Good s0x_S29 := by decide
-theorem goodIII65 : (h29g_lin 6 5 patIII).Good s0x_S29 := by decide
-theorem goodIV56 : (h29g_seg 5 6 capSegment1235Pattern).Good s0x_S29 := by decide
+private theorem goodIII56 : (h29g_lin 5 6 patIII).Good s0x_S29 := by decide
+private theorem goodIII65 : (h29g_lin 6 5 patIII).Good s0x_S29 := by decide
+private theorem goodIV56 : (h29g_seg 5 6 capSegment1235Pattern).Good s0x_S29 := by decide
 
 /-! ### CellIII: closed forms of the facings at `VH` -/
 
@@ -148,41 +148,41 @@ local macro "ev_simp" : tactic =>
       StageG.g5, StageG.J4, StageG.J5, StageG.R, StageG.P0, StageG.D2, StageG.r, StageG.Bst,
       gH, M2A, D2A]))
 
-theorem faceH_0 (N : NF29 x) : faceH N 0 = S N * (N.h2 * M N + (1 - N.h2) * P N) := by
+private theorem faceH_0 (N : NF29 x) : faceH N 0 = S N * (N.h2 * M N + (1 - N.h2) * P N) := by
   unfold faceH; rw [slk_012, slk_012, slk_012]; ev_simp; ring
-theorem faceH_1 (N : NF29 x) : faceH N 1 = N.h0 * S N * gH N := by
+private theorem faceH_1 (N : NF29 x) : faceH N 1 = N.h0 * S N * gH N := by
   unfold faceH; rw [slk_015, slk_015, slk_015]; ev_simp; ring
-theorem faceH_2 (N : NF29 x) : faceH N 2 = S N * (1 - N.h2) * J4 N := by
+private theorem faceH_2 (N : NF29 x) : faceH N 2 = S N * (1 - N.h2) * J4 N := by
   unfold faceH; rw [slk_023, slk_023, slk_023]; ev_simp; ring
-theorem faceH_3 (N : NF29 x) : faceH N 3 = S N * (gH N * (1 - N.b0 - N.h0) - N.a0 * N.b2) := by
+private theorem faceH_3 (N : NF29 x) : faceH N 3 = S N * (gH N * (1 - N.b0 - N.h0) - N.a0 * N.b2) := by
   unfold faceH; rw [slk_035, slk_035, slk_035]; ev_simp; ring
-theorem faceH_4 (N : NF29 x) : faceH N 4 = -N.b2 * N.h2 * S N := by
+private theorem faceH_4 (N : NF29 x) : faceH N 4 = -N.b2 * N.h2 * S N := by
   unfold faceH; rw [slk_124, slk_124, slk_124]; ev_simp; ring
-theorem faceH_5 (N : NF29 x) : faceH N 5 = 0 := by
+private theorem faceH_5 (N : NF29 x) : faceH N 5 = 0 := by
   unfold faceH; rw [slk_1456, slk_1456, slk_1456]; ev_simp; ring
-theorem faceH_6 (N : NF29 x) : faceH N 6 = 0 := by
+private theorem faceH_6 (N : NF29 x) : faceH N 6 = 0 := by
   unfold faceH; rw [slk_234, slk_234, slk_234]; ev_simp; ring
-theorem faceH_7 (N : NF29 x) : faceH N 7 = -(S N * D2A N) := by
+private theorem faceH_7 (N : NF29 x) : faceH N 7 = -(S N * D2A N) := by
   unfold faceH; rw [slk_346, slk_346, slk_346]; ev_simp; ring
-theorem faceH_8 (N : NF29 x) : faceH N 8 = -(S N * M2A N) := by
+private theorem faceH_8 (N : NF29 x) : faceH N 8 = -(S N * M2A N) := by
   unfold faceH; rw [slk_356, slk_356, slk_356]; ev_simp; ring
 
-theorem inner_VH (N : NF29 x) (t : Fin 9) :
+private theorem inner_VH (N : NF29 x) (t : Fin 9) :
     ⟪(s0x_fac29 N.facets).N t, VH N⟫ = N.D ^ 2 * faceH N t := by
   have h1 := (s0x_fac29 N.facets).inner_sub t 4 6
   have h2 := (s0x_fac29 N.facets).inner_sub t 5 6
   simp only [VH, inner_add_right, real_inner_smul_right, h1, h2, stageG_fval, faceH]
   ring
 
-theorem D2A_eq (N : NF29 x) : D2A N = N.b2 * N.s + (1 - N.h2 - N.a2) * N.t - N.b2 := by
+private theorem D2A_eq (N : NF29 x) : D2A N = N.b2 * N.s + (1 - N.h2 - N.a2) * N.t - N.b2 := by
   unfold D2A gH; ring
 
-theorem III_pos (N : NF29 x) :
+private theorem III_pos (N : NF29 x) :
     0 < S N ∧ 0 < D2A N := by
   refine ⟨by unfold S; linarith [N.hst], ?_⟩
   rw [D2A_eq]; exact N.d234
 
-theorem VH_facings (N : NF29 x) (hC : CellIII N) : ∀ t : Fin 9, t ≠ 5 → t ≠ 6 →
+private theorem VH_facings (N : NF29 x) (hC : CellIII N) : ∀ t : Fin 9, t ≠ 5 → t ≠ 6 →
     (patIII t = true → 0 < ⟪(s0x_fac29 N.facets).N t, VH N⟫) ∧
     (patIII t = false → ⟪(s0x_fac29 N.facets).N t, VH N⟫ < 0) := by
   obtain ⟨hM2, hg, hh2, hK⟩ := hC
@@ -215,7 +215,7 @@ theorem VH_facings (N : NF29 x) (hC : CellIII N) : ∀ t : Fin 9, t ≠ 5 → t 
   · rw [inner_VH, show faceH N ⟨8, by decide⟩ = _ from faceH_8 N]
     exact ⟨fun h => absurd h (by decide), fun _ => by nlinarith [mul_pos hS hM2]⟩
 
-theorem VH_ne (N : NF29 x) (hC : CellIII N) : VH N ≠ 0 := by
+private theorem VH_ne (N : NF29 x) (hC : CellIII N) : VH N ≠ 0 := by
   obtain ⟨hM2, hg, hh2, hK⟩ := hC
   have hS : 0 < S N := by unfold S; linarith [N.hst]
   intro h0
@@ -225,7 +225,7 @@ theorem VH_ne (N : NF29 x) (hC : CellIII N) : VH N ≠ 0 := by
   nlinarith [stageG_D2pos N]
 
 /-- `cross N_5 N_6` is a nonzero multiple of `VH`. -/
-theorem cross56_eq (N : NF29 x) (hC : CellIII N) :
+private theorem cross56_eq (N : NF29 x) (hC : CellIII N) :
     ∃ κ : ℝ, κ ≠ 0 ∧ cross ((s0x_fac29 N.facets).N 5) ((s0x_fac29 N.facets).N 6) = κ • VH N := by
   set F := s0x_fac29 N.facets with hF
   obtain ⟨hS, hD2⟩ := III_pos N
@@ -357,7 +357,7 @@ theorem slk56_4 (N : NF29 x) : slk N 4 6 - slk N 4 5 = N.h2 * (N.t - 1) := by
 theorem slk56_6 (N : NF29 x) : slk N 6 6 - slk N 6 5 = -M2A N := by
   rw [slk_234, slk_234]; ev_simp; ring
 
-theorem seg56_facings (N : NF29 x) (hC : CellIV N) :
+private theorem seg56_facings (N : NF29 x) (hC : CellIV N) :
     ∀ t, (5 : Fin 7) ∉ s0x_S29 t → (6 : Fin 7) ∉ s0x_S29 t →
       (capSegment1235Pattern t = true →
         0 < (s0x_fac29 N.facets).f t (x 6) - (s0x_fac29 N.facets).f t (x 5)) ∧
@@ -391,7 +391,7 @@ theorem seg56_facings (N : NF29 x) (hC : CellIV N) :
     exact ⟨fun _ => by nlinarith [mul_pos hD hM2], fun h => absurd h (by decide)⟩
 
 /-- Vector identity for H3. -/
-theorem h3_vec (N : NF29 x) :
+private theorem h3_vec (N : NF29 x) :
     (N.s * N.h2 + N.a2) • (x 3 - x 2) =
       (N.s * (1 - N.h2) - N.a2) • (x 2 - x 1) + (N.s * (-N.b2) + N.a2 * N.t) • (x 5 - x 1)
         + (-N.a2) • (x 6 - x 3) := by

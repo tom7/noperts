@@ -46,7 +46,7 @@ theorem IsRobustUnimodal.smul {k : ℕ} {z : ZMod k → ℝ} (hz : IsRobustUnimo
 
 /-- **Theorem 18.3 at a rotated view.**  The rotated form of
 `exists_firstOrderInward_of_robustUnimodal`: the points are given before rotating. -/
-theorem exists_firstOrderInward_image_of_robustUnimodal (V : Finset ℝ³)
+private theorem exists_firstOrderInward_image_of_robustUnimodal (V : Finset ℝ³)
     (R : Matrix (Fin 3) (Fin 3) ℝ)
     {k : ℕ} [NeZero k] (x : ZMod k → ℝ³) (hxV : ∀ i, x i ∈ V)
     (hp : IsCcwPolygon (fun i => proj_xy (R.toEuclideanLin (x i))))

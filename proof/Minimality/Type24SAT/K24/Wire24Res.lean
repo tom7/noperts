@@ -32,7 +32,7 @@ def Resid24 (x : Fin 7 → ℝ³) : Prop :=
   H24K.SAT.OB1 x ∨ ZRes24 x ∨ cls24 x false true true true true ∨ cls24 x false true true true false
 
 /-- Off `OB1`, with a weakly wrong sign of `[1234]` in either orientation: Rupert. -/
-theorem isRupert_wrong1234 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hO : ¬ H24K.SAT.OB1 x)
+private theorem isRupert_wrong1234 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hO : ¬ H24K.SAT.OB1 x)
     (hs : chi24 x * b1234 x ≤ 0) : IsRupert (univ.image x) := by
   by_cases hS : H24K.SAT.ParStr x F
   · exact Par.isRupert_par F hS.1 hS.2
@@ -51,7 +51,7 @@ private theorem neg_of_not {a b : ℝ} (h : ¬ a * b ≤ 0) (ha : a < 0) : b < 0
 /-- **One core closes everything off `Resid24`**: off `OB1`, if `[1234]` or its `pi24` image `[1356]` has a weakly wrong sign
 the core applies; otherwise `exclw_R1` and `exclw_RB` fix the signs of `[1245]` and `[1456]`, and the three cases of `[2456]`
 are the three classes of `Resid24`. -/
-theorem resid24_of_fac {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
+private theorem resid24_of_fac {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     IsRupert (univ.image x) ∨ Resid24 x := by
   by_cases hO : H24K.SAT.OB1 x
   · exact Or.inr (Or.inl hO)

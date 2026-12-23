@@ -27,13 +27,13 @@ def t1Cyc : ZMod 4 → Fin 7 := ![0, 2, 3, 4]
 def t1U : Finset (Fin 9) := {0, 1, 4, 5, 7, 8}
 def t1Dn : Finset (Fin 9) := {2, 3, 6}
 
-theorem t1_a4 (F : S0xFac 9 s0x_S24 x) : 0 < oblX0 x 4 :=
+private theorem t1_a4 (F : S0xFac 9 s0x_S24 x) : 0 < oblX0 x 4 :=
   (M4.type24OfFac F).X0_pos (v := 4) (by decide)
 
-theorem t1_a5 (F : S0xFac 9 s0x_S24 x) : 0 < oblX0 x 5 :=
+private theorem t1_a5 (F : S0xFac 9 s0x_S24 x) : 0 < oblX0 x 5 :=
   (M4.type24OfFac F).X0_pos (v := 5) (by decide)
 
-theorem t1_vec (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem t1_vec (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hD : k0DK x = 0) :
     oblX0 x 5 • (x 6 - x 4) = oblX0 x 4 • (x 2 - x 5) := by
   have T := M4.type24OfFac F
@@ -56,13 +56,13 @@ theorem t1_vec (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4
     rw [V, z1, z2]; simp
   exact sub_eq_zero.1 key
 
-theorem t1_inner (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem t1_inner (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hD : k0DK x = 0) (t : Fin 9) :
     oblX0 x 5 * ⟪F.N t, x 6 - x 4⟫ = oblX0 x 4 * ⟪F.N t, x 2 - x 5⟫ := by
   have h := congrArg (fun v : ℝ³ => ⟪F.N t, v⟫) (t1_vec F hkJ hD)
   simpa only [real_inner_smul_right] using h
 
-theorem t1_xzero (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem t1_xzero (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hD : k0DK x = 0) (t : Fin 9) (h6 : F.f t (x 6) = 0) (h4 : F.f t (x 4) = 0) :
     ⟪F.N t, x 2 - x 5⟫ = 0 := by
   have hi := t1_inner F hkJ hD t
@@ -73,7 +73,7 @@ theorem t1_xzero (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x
   · exact absurd h' (t1_a4 F).ne'
   · exact h'
 
-theorem t1_f1 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem t1_f1 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hD : k0DK x = 0) : 0 < ⟪F.N 1, x 2 - x 5⟫ := by
   have hi := t1_inner F hkJ hD 1
   have h6 := F.inner_sub 1 6 4
@@ -84,15 +84,15 @@ theorem t1_f1 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 
     exact mul_pos (t1_a5 F) (by linarith)
   exact pos_of_mul_pos_right hp (t1_a4 F).le
 
-theorem t1_f8 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem t1_f8 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hD : k0DK x = 0) : ⟪F.N 8, x 2 - x 5⟫ = 0 :=
   t1_xzero F hkJ hD 8 (F.zero 8 6 (by decide)) (F.zero 8 4 (by decide))
 
-theorem t1_f4z (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem t1_f4z (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hD : k0DK x = 0) : ⟪F.N 4, x 2 - x 5⟫ = 0 :=
   t1_xzero F hkJ hD 4 (F.zero 4 6 (by decide)) (F.zero 4 4 (by decide))
 
-theorem t1_b (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem t1_b (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     ⟪F.N 4, x 3 - x 5⟫ = (1 - t) * ⟪F.N 4, x 0 - x 5⟫ := by
   have hv : x 3 - x 5 = s • (x 4 - x 0) + (1 - t) • (x 0 - x 5) := by
@@ -101,12 +101,12 @@ theorem t1_b (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     F.zero 4 4 (by decide), F.zero 4 0 (by decide)]
   ring
 
-theorem t1_c (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 4, x 0 - x 5⟫ := by
+private theorem t1_c (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 4, x 0 - x 5⟫ := by
   rw [F.inner_sub 4 0 5, F.zero 4 0 (by decide)]
   have := F.neg 4 5 (by decide)
   linarith
 
-theorem t1_lf (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem t1_lf (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hD : k0DK x = 0) {s t : ℝ} (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht1 : t ≤ 1) :
     0 < ⟪F.N 4, x 2 - x 5⟫ ∨ (⟪F.N 4, x 2 - x 5⟫ = 0 ∧
       (0 < ⟪F.N 4, x 3 - x 5⟫ ∨ (⟪F.N 4, x 3 - x 5⟫ = 0 ∧ 0 < ⟪F.N 4, x 0 - x 5⟫))) := by
@@ -119,13 +119,13 @@ theorem t1_lf (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 
   · left; rw [hb]; exact mul_pos (by linarith) hc
   · right; refine ⟨?_, hc⟩; rw [hb, h]; ring
 
-theorem t1_E (F : S0xFac 9 s0x_S24 x) (hI : K0RegI F) : 0 < ⟪x 5 - x 4, x 2 - x 5⟫ := by
+private theorem t1_E (F : S0xFac 9 s0x_S24 x) (hI : K0RegI F) : 0 < ⟪x 5 - x 4, x 2 - x 5⟫ := by
   obtain ⟨-, -, h⟩ := hI
   have e : x 2 - x 5 = (x 2 - x 4) - (x 5 - x 4) := by abel
   rw [e, inner_sub_right, real_inner_self_eq_norm_sq]
   linarith [real_inner_comm (x 2 - x 4) (x 5 - x 4)]
 
-theorem t1_rims (F : S0xFac 9 s0x_S24 x) (hI : K0RegI F) {s t : ℝ}
+private theorem t1_rims (F : S0xFac 9 s0x_S24 x) (hI : K0RegI F) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht : 0 < t)
     (hst : 1 < s + t) :
     ⟪x 4, x 2 - x 5⟫ < ⟪x 2, x 2 - x 5⟫ ∧

@@ -68,7 +68,7 @@ theorem rule_leaf {k : ℕ} [NeZero k] (F : S0xFac m S x) (hx : Function.Injecti
 
 /-- **Witness lemma, general form.**  If `(a, b)` has the lexicographic signs `sg` on the facets of `M`,
 then `a + delta b` has them strictly for small `delta > 0`: the tope exists. -/
-theorem tope_of_lex2 (F : S0xFac m S x) (M sg : Fin m → Bool) (a b : ℝ³)
+private theorem tope_of_lex2 (F : S0xFac m S x) (M sg : Fin m → Bool) (a b : ℝ³)
     (h : ∀ t, M t = true →
       (sg t = true → h21b_LP ⟪F.N t, a⟫ ⟪F.N t, b⟫) ∧
       (sg t = false → h21b_LP (-⟪F.N t, a⟫) (-⟪F.N t, b⟫))) : TopeEx F M sg := by

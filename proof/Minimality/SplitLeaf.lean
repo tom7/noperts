@@ -49,17 +49,17 @@ theorem det3_self (p w : ℝ³) : det3 p p w = 0 := by
 theorem det3_eq_inner_cross (p q w : ℝ³) : det3 p q w = ⟪cross p q, w⟫ := by
   rw [inner3]; simp only [det3, cross_0, cross_1, cross_2]
 
-theorem det3_flip (p r y w : ℝ³) : det3 (p - r) (y - r) w = -det3 (r - p) (y - p) w := by
+private theorem det3_flip (p r y w : ℝ³) : det3 (p - r) (y - r) w = -det3 (r - p) (y - p) w := by
   simp only [det3, PiLp.sub_apply]; ring
 
-theorem det3_fan (p q r y w : ℝ³) :
+private theorem det3_fan (p q r y w : ℝ³) :
     det3 (q - p) (r - p) w = det3 (q - p) (y - p) w + det3 (r - q) (y - q) w + det3 (p - r) (y - r) w := by
   simp only [det3, PiLp.sub_apply]; ring
 
 theorem det3_neg_neg (p q w : ℝ³) : det3 (-p) (-q) w = det3 p q w := by
   simp only [det3, PiLp.neg_apply]; ring
 
-theorem det3_smul_cross (μ : ℝ) (A B y w : ℝ³) :
+private theorem det3_smul_cross (μ : ℝ) (A B y w : ℝ³) :
     det3 (μ • Minimality.cross A B) y w = μ * (⟪A, y⟫ * ⟪B, w⟫ - ⟪B, y⟫ * ⟪A, w⟫) := by
   rw [inner3, inner3, inner3, inner3]
   simp only [det3, Minimality.cross, PiLp.smul_apply, smul_eq_mul]
@@ -67,7 +67,7 @@ theorem det3_smul_cross (μ : ℝ) (A B y w : ℝ³) :
   ring
 
 /-- `p × q = 0` with `p ≠ 0`: `q` is a multiple of `p`. -/
-theorem cross_eq_zero_imp {p q : ℝ³} (h : cross p q = 0) (hp : p ≠ 0) : ∃ t : ℝ, q = t • p := by
+private theorem cross_eq_zero_imp {p q : ℝ³} (h : cross p q = 0) (hp : p ≠ 0) : ∃ t : ℝ, q = t • p := by
   have h0 : cross p q 0 = 0 := by rw [h]; simp
   have h1 : cross p q 1 = 0 := by rw [h]; simp
   have h2 : cross p q 2 = 0 := by rw [h]; simp
@@ -162,7 +162,7 @@ theorem strictRim_ev {n k : ℕ} [NeZero k] {x : Fin n → ℝ³} {u : ℝ³} {l
 
 /-- At a strict rim, a hidden point is not on the line of `lab 0` and `lab j` (in space), unless it
 lies strictly between them. -/
-theorem cross_ne_of_rim {n k : ℕ} [NeZero k] (x : Fin n → ℝ³) (hx : Function.Injective x)
+private theorem cross_ne_of_rim {n k : ℕ} [NeZero k] (x : Fin n → ℝ³) (hx : Function.Injective x)
     (hseg : NoBetween x) (w : ℝ³) (lab : ZMod k → Fin n) (hinj : Function.Injective lab)
     (hrim : StrictRimN x w lab) (m : Fin n) (hm : ∀ i, m ≠ lab i) (j : ZMod k) (hj : j ≠ 0) :
     cross (x (lab j) - x (lab 0)) (x m - x (lab 0)) ≠ 0 := by
@@ -433,7 +433,7 @@ def LexRows {k : ℕ} (X : ZMod k → ℝ³) (u d : ℝ³) (a cc : ZMod k) (σ :
     h21b_LP (s * ⟪X j - X cc, u⟫) (s * ⟪X j - X cc, d⟫) ∧
       0 < σ * s * det3 (X (i + 1) - X i) (X (a + 1) - X a) u
 
-theorem lexRows_ev {k : ℕ} [NeZero k] {X : ZMod k → ℝ³} {u d : ℝ³} {a cc : ZMod k} {σ : ℝ}
+private theorem lexRows_ev {k : ℕ} [NeZero k] {X : ZMod k → ℝ³} {u d : ℝ³} {a cc : ZMod k} {σ : ℝ}
     (h : LexRows X u d a cc σ) : ∀ᶠ ε in 𝓝[>] (0 : ℝ), SplitRows X (u + ε • d) a cc σ := by
   refine eventually_all.2 fun i => eventually_all.2 fun j => ev_imp fun hi => ev_imp fun hj =>
     ev_imp fun hjc => ?_

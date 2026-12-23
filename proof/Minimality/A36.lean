@@ -81,7 +81,7 @@ theorem f2_pure {EE WW nn f zE zW zn chi TW Tn b2 b5 C0 : ℝ}
 
 /-! ## 2. the determinant cut -/
 
-theorem inner_chi (x : Fin 7 → ℝ³) : ⟪x 2 - x 6, x 2 - x 0⟫ = chi x := by
+private theorem inner_chi (x : Fin 7 → ℝ³) : ⟪x 2 - x 6, x 2 - x 0⟫ = chi x := by
   have e1 : x 2 - x 6 = (x 2 - x 1) - (x 6 - x 1) := by abel
   have e2 : x 2 - x 0 = (x 2 - x 1) - (x 0 - x 1) := by abel
   have g : ∀ a b c : ℝ³, ⟪b - c, b - a⟫ = ⟪b, b⟫ - ⟪b, a⟫ - ⟪c, b⟫ + ⟪c, a⟫ := by

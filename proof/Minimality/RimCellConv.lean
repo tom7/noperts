@@ -46,11 +46,11 @@ theorem omega_comb (a b : ℝ) (p c x z : Fin 3 → ℝ) :
     omega (a • p + b • c) x z = a * omega p x z + b * omega c x z := by
   simp only [omega, Matrix.det_fin_three]; simp; ring
 
-theorem continuous_omega (x z : Fin 3 → ℝ) : Continuous fun u => omega u x z := by
+private theorem continuous_omega (x z : Fin 3 → ℝ) : Continuous fun u => omega u x z := by
   simp only [omega, Matrix.det_fin_three]; simp; fun_prop
 
 /-- The Plücker relation for the 2-form `omega u`, in the contradiction form used below. -/
-theorem omega_key (u d a b w : Fin 3 → ℝ) (hα : 0 < omega u d a) (hβ : 0 < omega u d b)
+private theorem omega_key (u d a b w : Fin 3 → ℝ) (hα : 0 < omega u d a) (hβ : 0 < omega u d b)
     (hγ : 0 ≤ omega u a w) (hδ : 0 ≤ omega u (w - d) (b - d)) (hw : omega u d w = 0) :
     False := by
   have hP : omega u d a * omega u b w - omega u d b * omega u a w
@@ -122,7 +122,7 @@ theorem edge_pos_of_weak {k : ℕ} [NeZero k] (hk : 3 ≤ k) (y : ZMod k → Fin
     ← sub_sub_sub_cancel_right (y (i - 1)) (y (i + 1)) (y i)] at hδ
   exact omega_key u _ _ _ _ hα hβ hγ hδ hw
 
-theorem exists_rot_cross2 (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det) (u : Fin 3 → ℝ)
+private theorem exists_rot_cross2 (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det) (u : Fin 3 → ℝ)
     (hu : u ≠ 0) :
     ∃ R : Matrix (Fin 3) (Fin 3) ℝ, R ∈ SO3 ∧ ∃ r : ℝ, 0 < r ∧ ∀ a b : Fin 3 → ℝ,
       r * cross2 (proj_xy (R.toEuclideanLin (emb E a))) (proj_xy (R.toEuclideanLin (emb E b))) =
@@ -136,10 +136,10 @@ theorem exists_rot_cross2 (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det) (u :
   refine ⟨R, hR, lam, hlam, fun a b => ?_⟩
   rw [cross2_proj_rot hR hRw, det3_emb]; rfl
 
-theorem omega_zero (x z : Fin 3 → ℝ) : omega 0 x z = 0 := by
+private theorem omega_zero (x z : Fin 3 → ℝ) : omega 0 x z = 0 := by
   simp [omega, Matrix.det_fin_three]
 
-theorem ne_zero_of_edge {k : ℕ} (hk : 3 ≤ k) (y : ZMod k → Fin 3 → ℝ) (u : Fin 3 → ℝ)
+private theorem ne_zero_of_edge {k : ℕ} (hk : 3 ≤ k) (y : ZMod k → Fin 3 → ℝ) (u : Fin 3 → ℝ)
     (hedge : ∀ i j : ZMod k, j ≠ i → j ≠ i + 1 → 0 < omega u (y (i + 1) - y i) (y j - y i)) :
     u ≠ 0 := by
   rintro rfl
@@ -176,7 +176,7 @@ theorem triples_of_edge {k : ℕ} [NeZero k] (hk : 3 ≤ k) (y : ZMod k → Fin 
 def convSet {k : ℕ} (y : ZMod k → Fin 3 → ℝ) : Set (Fin 3 → ℝ) :=
   {u | ∀ i, 0 < omega u (y (i + 1) - y i) (y (i + 2) - y i)}
 
-theorem isOpen_convSet {k : ℕ} [NeZero k] (y : ZMod k → Fin 3 → ℝ) : IsOpen (convSet y) := by
+private theorem isOpen_convSet {k : ℕ} [NeZero k] (y : ZMod k → Fin 3 → ℝ) : IsOpen (convSet y) := by
   have : convSet y = ⋂ i : ZMod k, {u | 0 < omega u (y (i + 1) - y i) (y (i + 2) - y i)} := by
     ext u; simp [convSet]
   rw [this]
@@ -257,7 +257,7 @@ theorem gram_pos (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det) {x : Fin 3 �
   rw [← h1]
   exact real_inner_self_pos.mpr h2
 
-theorem edge_of_cell {k : ℕ} [NeZero k] {Y : Finset (Fin 3 → ℝ)} {y : ZMod k → Fin 3 → ℝ}
+private theorem edge_of_cell {k : ℕ} [NeZero k] {Y : Finset (Fin 3 → ℝ)} {y : ZMod k → Fin 3 → ℝ}
     (hy : Function.Injective y) (hyY : ∀ i, y i ∈ Y) {q : Fin 3 → ℝ} (hq : q ∈ cellSet Y y) :
     ∀ i j : ZMod k, j ≠ i → j ≠ i + 1 → 0 < omega q (y (i + 1) - y i) (y j - y i) :=
   fun i j h1 h2 => hq i (y j) (hyY j) (fun h => h1 (hy h)) (fun h => h2 (hy h))
@@ -332,7 +332,7 @@ theorem exists_unimodal_of_conv_pair {k : ℕ} [NeZero k] (hk : 3 ≤ k)
     (fun i => Finset.mem_image_of_mem _ (Finset.mem_univ i)) (f q) hcell' q hperp' hinj
   exact ⟨q, hqA', hz⟩
 
-theorem isOpen_cellSet {k : ℕ} [NeZero k] (Y : Finset (Fin 3 → ℝ)) (y : ZMod k → Fin 3 → ℝ) :
+private theorem isOpen_cellSet {k : ℕ} [NeZero k] (Y : Finset (Fin 3 → ℝ)) (y : ZMod k → Fin 3 → ℝ) :
     IsOpen (cellSet Y y) := by
   have : cellSet Y y = ⋂ i : ZMod k, ⋂ v : Y, ⋂ (_ : v.1 ≠ y i ∧ v.1 ≠ y (i + 1)),
       {q | 0 < omega q (y (i + 1) - y i) (v.1 - y i)} := by
@@ -355,7 +355,7 @@ theorem convSet_combo {k : ℕ} (y : ZMod k → Fin 3 → ℝ) {p c : Fin 3 → 
   · nlinarith [mul_pos h (hc i), mul_nonneg (sub_nonneg.mpr h1) (hp i).le]
 
 /-- The open-cell unimodal view of `isRupert_of_conv_pair_closure` (the checkable form). -/
-theorem exists_unimodal_of_conv_pair_closure {k : ℕ} [NeZero k] (hk : 3 ≤ k)
+private theorem exists_unimodal_of_conv_pair_closure {k : ℕ} [NeZero k] (hk : 3 ≤ k)
     (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
     (y : ZMod k → Fin 3 → ℝ) (hy : Function.Injective y) (Y : Finset (Fin 3 → ℝ))
     (hyY : ∀ i, y i ∈ Y) {ρ σ : Fin 3 → ℝ} (hρ : ρ ∈ closure (cellSet Y y))

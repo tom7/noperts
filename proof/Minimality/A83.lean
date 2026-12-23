@@ -159,7 +159,7 @@ theorem PP_pos' (c : Ctx x F s t) : 0 < PP x := by
     have : ys F = 0 := by unfold ys s3; rw [hJ]; simp
     linarith
 
-theorem kap_lt (c : Ctx x F s t) : enKa x < WallEdges.mm x := by
+private theorem kap_lt (c : Ctx x F s t) : enKa x < WallEdges.mm x := by
   have W := A54.wd_of A54.psiPos c.N
   have T := Minimality.T24.M4.type24OfFac F
   have hF4 := WallEdges.F4_pos F W.H.hO W.H.hR W.H.hC
@@ -347,7 +347,7 @@ theorem vecN2 (W : WD x F) : x 5 - x 0 = F5 x • WallEdges.Wv x + (L5 x - 1) �
   rw [show x 5 - x 0 = (x 5 - x 2) - (x 0 - x 2) by abel, this]; module
 
 /-- (8): the two edge inequalities -/
-theorem sc_q (c : Ctx x F s t) : QQ x / DD x ≤ enU x * lam x * th x ∧
+private theorem sc_q (c : Ctx x F s t) : QQ x / DD x ≤ enU x * lam x * th x ∧
     QQ x / DD x ≤ (1 - lam x) * (enV4 x * (1 - th x) + enKa x) := by
   have W := A54.wd_of A54.psiPos c.N
   have hF4 := WallEdges.F4_pos F W.H.hO W.H.hR W.H.hC
@@ -416,7 +416,7 @@ theorem sc_alg (g ab ac bc X Y p m h θ : ℝ)
 set_option maxHeartbeats 2000000 in
 open Minimality.WallEdges in
 /-- `σ d0 <= m` and `p d0 R0 <= m h` (Gram cofactor bounds) -/
-theorem sc_c13 (c : Ctx x F s t) : (1 - th x) * enD0 x ≤ mm x ∧
+private theorem sc_c13 (c : Ctx x F s t) : (1 - th x) * enD0 x ≤ mm x ∧
     pp x * enD0 x * (⟪x 0 - x 2, x 0 - x 2⟫ / DD x - th x) ≤ mm x * hh x := by
   have W := A54.wd_of A54.psiPos c.N
   have hl : 0 < enL0 x := by
@@ -534,7 +534,7 @@ theorem sc8_of (c : Ctx x F s t) : Sc8 (sdOf x) :=
   ⟨(sc_q c).1, (sc_q c).2, (sc_c13 c).1, sc_θd c, (sc_c13 c).2⟩
 
 /-- (10), first cap: `R <= p + m` (proved from `A57.en_capR`) -/
-theorem sc10_k1 (c : Ctx x F s t) : (sdOf x).R ≤ (sdOf x).p + (sdOf x).m := by
+private theorem sc10_k1 (c : Ctx x F s t) : (sdOf x).R ≤ (sdOf x).p + (sdOf x).m := by
   have W := A54.wd_of A54.psiPos c.N
   obtain ⟨hμ0, -, hcap⟩ := A57.en_capR c.N
   have b := sc6_of c
@@ -680,7 +680,7 @@ theorem gram_data (c : Ctx x F s t) :
   · rw [hQ]; rw [hWB, hcb] at hQP; unfold q83AB q83B q83BC; linarith [hQP]
   
 /-- (10) `h R <= p d0 H` and (12) `θ R <= p H` -/
-theorem sc10_k4k12 (c : Ctx x F s t) : (sdOf x).h * (sdOf x).R ≤ (sdOf x).p * (sdOf x).d0 * ((sdOf x).R0 + (sdOf x).θ) ∧
+private theorem sc10_k4k12 (c : Ctx x F s t) : (sdOf x).h * (sdOf x).R ≤ (sdOf x).p * (sdOf x).d0 * ((sdOf x).R0 + (sdOf x).θ) ∧
     (sdOf x).θ * (sdOf x).R ≤ (sdOf x).p * (sdOf x).H := by
   have W := A54.wd_of A54.psiPos c.N
   obtain ⟨hμ0, -, hcap⟩ := A57.en_capR c.N
@@ -734,7 +734,7 @@ theorem sc10_k4k12 (c : Ctx x F s t) : (sdOf x).h * (sdOf x).R ≤ (sdOf x).p * 
     linarith [mul_le_mul_of_nonneg_right hθd hR.le, hk4]
 
 /-- (10), (12) -/
-theorem sc10_k23 (c : Ctx x F s t) : (sdOf x).u ≤ (sdOf x).p + (sdOf x).h ∧
+private theorem sc10_k23 (c : Ctx x F s t) : (sdOf x).u ≤ (sdOf x).p + (sdOf x).h ∧
     (sdOf x).m * (sdOf x).u ≤ (sdOf x).p * (sdOf x).d0 * ((sdOf x).R0 + (1 - (sdOf x).θ)) := by
   have W := A54.wd_of A54.psiPos c.N
   have hRup := G10DUWire.notRupert_of_coreRest c.N.1
@@ -897,7 +897,7 @@ theorem scD_n6 (c : Ctx x F s t) (ht : t < 1) : 0 < C5 x (ys F) := by
       (-⟪F.N 6, x 6 - x 2⟫) * (ys F * (enR0 F (th x) * lam x + lam x / D5 x - th x)) := by ring
   linarith
 
-theorem scD_n8 (c : Ctx x F s t) (ht : t < 1) (hs : s < 1) : 0 < C4 x (ys F) := by
+private theorem scD_n8 (c : Ctx x F s t) (ht : t < 1) (hs : s < 1) : 0 < C4 x (ys F) := by
   have W := A54.wd_of A54.psiPos c.N
   have hp0 : 0 < pp x := (Minimality.T24.M4.type24OfFac F).X0_pos (v := 3) (by decide)
   have hy0 : 0 < ys F := lt_of_lt_of_le hp0 c.R.1
@@ -955,7 +955,7 @@ theorem scD_of (c : Ctx x F s t) (ht : t < 1) (hs : s < 1) : ScD (sdOf x) := by
 
 /-! ## pure real algebra -/
 
-theorem sc_vp {S : SD} (b : Sc6 S) : S.p < S.v := lt_of_lt_of_le b.hpv0 b.hv0v
+private theorem sc_vp {S : SD} (b : Sc6 S) : S.p < S.v := lt_of_lt_of_le b.hpv0 b.hv0v
 
 theorem sc_u0 {S : SD} (a : ScA S) (b : Sc6 S) : 0 < S.u := by
   have := b.hηu; have := a.hl1; linarith
@@ -978,7 +978,7 @@ theorem sc_B0_pos {S : SD} (a : ScA S) (b : Sc6 S) : 0 < S.B0 := by
   have := sc_vp b; have := a.hp; have := a.hθ1; have := a.hκ0
   nlinarith [mul_pos (show 0 < S.v by linarith) (show 0 < 1 - S.θ by linarith)]
 
-theorem sc_dL {S : SD} (a : ScA S) : S.p * S.d0 * S.L = S.v * S.Q - S.p * S.d0 * S.θ * S.B0 := by
+private theorem sc_dL {S : SD} (a : ScA S) : S.p * S.d0 * S.L = S.v * S.Q - S.p * S.d0 * S.θ * S.B0 := by
   rw [a.eL, a.eQ, a.eP, a.eB0]; ring
 
 theorem L_pos {S : SD} (a : ScA S) (b : Sc6 S) (k : Sc10 S) : 0 < S.L := by
@@ -990,7 +990,7 @@ theorem L_pos {S : SD} (a : ScA S) (b : Sc6 S) (k : Sc10 S) : 0 < S.L := by
   nlinarith [mul_pos (sub_pos.2 hvp) hH]
 
 /-- (16): `Q <= u θ B0` -/
-theorem q16 {S : SD} (a : ScA S) (b : Sc6 S) (g : Sc8 S) : S.Q ≤ S.u * S.θ * S.B0 := by
+private theorem q16 {S : SD} (a : ScA S) (b : Sc6 S) (g : Sc8 S) : S.Q ≤ S.u * S.θ * S.B0 := by
   have hu := sc_u0 a b
   have hs2 := sc_s2 a b
   have hB := sc_B0_pos a b
@@ -1014,7 +1014,7 @@ theorem q16 {S : SD} (a : ScA S) (b : Sc6 S) (g : Sc8 S) : S.Q ≤ S.u * S.θ * 
     linarith [g.q1]
 
 /-- the key positivity in (17) -/
-theorem key17 {S : SD} (a : ScA S) (b : Sc6 S) (k : Sc10 S) :
+private theorem key17 {S : SD} (a : ScA S) (b : Sc6 S) (k : Sc10 S) :
     0 < S.u * S.p * S.κ + S.p * S.v * (S.u - (1 - S.lam)) - S.u * (S.v - S.p) * (1 - S.lam) := by
   have hu := sc_u0 a b
   have hs2 := sc_s2 a b
@@ -1036,7 +1036,7 @@ theorem key17 {S : SD} (a : ScA S) (b : Sc6 S) (k : Sc10 S) :
     mul_le_mul_of_nonneg_left h3 hu.le]
 
 /-- (17): `Q (v + d0) <= u (Q - d0 L + R B0)` -/
-theorem gap17 {S : SD} (a : ScA S) (b : Sc6 S) (g : Sc8 S) (k : Sc10 S) :
+private theorem gap17 {S : SD} (a : ScA S) (b : Sc6 S) (g : Sc8 S) (k : Sc10 S) :
     S.Q * (S.v + S.d0) ≤ S.u * (S.Q - S.d0 * S.L + S.R * S.B0) := by
   have hu := sc_u0 a b
   have hp := a.hp
@@ -1068,7 +1068,7 @@ theorem gap17 {S : SD} (a : ScA S) (b : Sc6 S) (g : Sc8 S) (k : Sc10 S) :
 
 set_option maxHeartbeats 1600000 in
 /-- the strict chain behind (14): `(v - p) Q < p d0 θ B0` -/
-theorem key14 {S : SD} (a : ScA S) (b : Sc6 S) (g : Sc8 S) (k : Sc10 S) :
+private theorem key14 {S : SD} (a : ScA S) (b : Sc6 S) (g : Sc8 S) (k : Sc10 S) :
     (S.v - S.p) * S.Q < S.p * S.d0 * S.θ * S.B0 := by
   by_contra hcon
   push Not at hcon
@@ -1162,7 +1162,7 @@ theorem key14 {S : SD} (a : ScA S) (b : Sc6 S) (g : Sc8 S) (k : Sc10 S) :
   linarith only [this, mul_pos (mul_pos hm a.hh) hθ]
 
 /-- (14) -/
-theorem gap14 {S : SD} (a : ScA S) (b : Sc6 S) (g : Sc8 S) (k : Sc10 S) :
+private theorem gap14 {S : SD} (a : ScA S) (b : Sc6 S) (g : Sc8 S) (k : Sc10 S) :
     S.d0 * S.L < S.Q := by
   have hp := a.hp
   have hk := key14 a b g k
@@ -1171,7 +1171,7 @@ theorem gap14 {S : SD} (a : ScA S) (b : Sc6 S) (g : Sc8 S) (k : Sc10 S) :
   exact lt_of_mul_lt_mul_left this hp.le
 
 /-- (15)-(17) on the three gaps, with `F5 = 1/(u + D5)`, `F4 = 1/(v + D4)` -/
-theorem depth_gaps {S : SD} (a : ScA S) (b : Sc6 S) (g : Sc8 S) (k : Sc10 S) (d : ScD S) :
+private theorem depth_gaps {S : SD} (a : ScA S) (b : Sc6 S) (g : Sc8 S) (k : Sc10 S) (d : ScD S) :
     0 < (S.Q - S.D5 * S.L) / (S.u + S.D5) ∧ (S.Q - S.D5 * S.L) / (S.u + S.D5) < S.B0 ∧
       (S.Q - S.D5 * S.L) / (S.u + S.D5) <
         (S.Q - S.D4 * S.L + S.R * S.B0) / (S.v + S.D4) := by
@@ -1250,7 +1250,7 @@ theorem vec5 (c : Ctx x F s t) : x 5 - x 2 = WallEdges.F5 x • WallEdges.Wv x +
 theorem vec6 : x 6 - x 2 = (0:ℝ) • WallEdges.Wv x + (0:ℝ) • (x 0 - x 2) + (1:ℝ) • (x 6 - x 2) := by simp
 
 /-- `z5 - z2 = F4 * DD * F5 (Q - D5 L)` at `M`; `z6 - z2 = F4 DD B0`; `z4 - z2 = F4 DD F4 (Q - D4 L + R B0)` -/
-theorem bridge52 (c : Ctx x F s t) :
+private theorem bridge52 (c : Ctx x F s t) :
     ⟪x 5 - x 2, x 4 - x 0⟫ = WallEdges.F4 x * DD x * (WallEdges.F5 x * ((sdOf x).Q - (sdOf x).D5 * (sdOf x).L)) := by
   have W := A54.wd_of A54.psiPos c.N
   have hF4 := (WallEdges.F4_pos F W.H.hO W.H.hR W.H.hC).ne'
@@ -1262,7 +1262,7 @@ theorem bridge52 (c : Ctx x F s t) :
   field_simp
   ring
 
-theorem bridge62 (c : Ctx x F s t) :
+private theorem bridge62 (c : Ctx x F s t) :
     ⟪x 6 - x 2, x 4 - x 0⟫ = WallEdges.F4 x * DD x * (sdOf x).B0 := by
   have W := A54.wd_of A54.psiPos c.N
   have hF4 := (WallEdges.F4_pos F W.H.hO W.H.hR W.H.hC).ne'
@@ -1273,7 +1273,7 @@ theorem bridge62 (c : Ctx x F s t) :
   field_simp
   ring
 
-theorem bridge42 (c : Ctx x F s t) :
+private theorem bridge42 (c : Ctx x F s t) :
     ⟪x 4 - x 2, x 4 - x 0⟫ = WallEdges.F4 x * DD x *
       (WallEdges.F4 x * ((sdOf x).Q - (sdOf x).D4 * (sdOf x).L + (sdOf x).R * (sdOf x).B0)) := by
   have W := A54.wd_of A54.psiPos c.N
@@ -1284,7 +1284,7 @@ theorem bridge42 (c : Ctx x F s t) :
   simp only [sdOf, enV4, enKa, A54.D4, enRR, en_AA F, hc]
   field_simp
   ring
-theorem F5_eq (c : Ctx x F s t) : WallEdges.F5 x = 1 / ((sdOf x).u + (sdOf x).D5) := by
+private theorem F5_eq (c : Ctx x F s t) : WallEdges.F5 x = 1 / ((sdOf x).u + (sdOf x).D5) := by
   have W := A54.wd_of A54.psiPos c.N
   have hF := (WallEdges.F5_pos F W.H.hhp).ne'
   simp only [sdOf, enU, A54.D5]
@@ -1304,7 +1304,7 @@ theorem hrep4 (F : S0xFac 9 s0x_S24 x) : x 4 - x 0 = (oblX0 x 4 - 1) • (x 0 - 
   module
 
 /-- `z2(T) > 0`: `<x2 - x1, M> > 0` (012 cap: `m - κ >= v - p + (h + R) μ`, `μ >= k / X`) -/
-theorem z21_pos (c : Ctx x F s t) : 0 < ⟪x 2 - x 1, x 4 - x 0⟫ := by
+private theorem z21_pos (c : Ctx x F s t) : 0 < ⟪x 2 - x 1, x 4 - x 0⟫ := by
   have W := A54.wd_of A54.psiPos c.N
   have T := Minimality.T24.M4.type24OfFac F
   have hO := W.H.hO
@@ -1351,7 +1351,7 @@ theorem z21_pos (c : Ctx x F s t) : 0 < ⟪x 2 - x 1, x 4 - x 0⟫ := by
     mul_nonneg hX6.le (sub_nonneg.2 hμX'), mul_nonneg hX6.le (show 0 ≤ mu012 x * ⟪x 2 - x 1, x 2 - x 1⟫ + ⟪x 2 - x 1, x 6 - x 1⟫ by linarith),
     mul_nonneg hX6.le hμ0, mul_nonneg (mul_nonneg hX6.le hμ0) hX.le]
 /-- `z0(T) < 0`: `<x0 - x1, M> < 0` (coordinate column `(p - v, m - κ, h + R)` and the Gram signs) -/
-theorem z01_neg (c : Ctx x F s t) : ⟪x 0 - x 1, x 4 - x 0⟫ < 0 := by
+private theorem z01_neg (c : Ctx x F s t) : ⟪x 0 - x 1, x 4 - x 0⟫ < 0 := by
   have W := A54.wd_of A54.psiPos c.N
   have T := Minimality.T24.M4.type24OfFac F
   have hO := W.H.hO
@@ -1372,12 +1372,12 @@ theorem z01_neg (c : Ctx x F s t) : ⟪x 0 - x 1, x 4 - x 0⟫ < 0 := by
   rw [e]
   nlinarith [mul_pos (sub_pos.2 core.1) hg, mul_nonneg hX2.le i0, mul_nonneg hX6.le j0]
 /-- `s + t > 1` -/
-theorem st_gt (c : Ctx x F s t) : 1 < s + t := by
+private theorem st_gt (c : Ctx x F s t) : 1 < s + t := by
   have := Minimality.T24.TailHinge.s_add_t_gt_one F c.N.1.2.2.2.2.2.2.1
   linarith
 
 /-- the three depth gaps in raw form -/
-theorem raw_gaps (c : Ctx x F s t) (ht : t < 1) (hs : s < 1) :
+private theorem raw_gaps (c : Ctx x F s t) (ht : t < 1) (hs : s < 1) :
     0 < ⟪x 5 - x 2, x 4 - x 0⟫ ∧ ⟪x 5 - x 2, x 4 - x 0⟫ < ⟪x 6 - x 2, x 4 - x 0⟫ ∧
       ⟪x 5 - x 2, x 4 - x 0⟫ < ⟪x 4 - x 2, x 4 - x 0⟫ := by
   have a := scA_of c

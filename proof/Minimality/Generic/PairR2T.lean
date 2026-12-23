@@ -40,7 +40,7 @@ noncomputable def detMap (M : ℝ³ →L[ℝ] ℝ³) : ℝ :=
   det3 (M (EuclideanSpace.single 0 1)) (M (EuclideanSpace.single 1 1))
     (M (EuclideanSpace.single 2 1))
 
-theorem map_coord (M : ℝ³ →L[ℝ] ℝ³) (a : ℝ³) (j : Fin 3) :
+private theorem map_coord (M : ℝ³ →L[ℝ] ℝ³) (a : ℝ³) (j : Fin 3) :
     (M a) j = a 0 * (M (EuclideanSpace.single 0 1)) j + a 1 * (M (EuclideanSpace.single 1 1)) j +
       a 2 * (M (EuclideanSpace.single 2 1)) j := by
   have ha : a = a 0 • EuclideanSpace.single (0 : Fin 3) (1 : ℝ) +
@@ -50,7 +50,7 @@ theorem map_coord (M : ℝ³ →L[ℝ] ℝ³) (a : ℝ³) (j : Fin 3) :
   conv_lhs => rw [ha]
   simp only [map_add, map_smul, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
 
-theorem det3_map (M : ℝ³ →L[ℝ] ℝ³) (a b c : ℝ³) :
+private theorem det3_map (M : ℝ³ →L[ℝ] ℝ³) (a b c : ℝ³) :
     det3 (M a) (M b) (M c) = detMap M * det3 a b c := by
   simp only [detMap, det3_expand, map_coord M a, map_coord M b, map_coord M c]
   ring
@@ -83,7 +83,7 @@ theorem det3_map_det (L : ℝ³ →L[ℝ] ℝ³) (u v w : ℝ³) :
 
 /-! ### Gale data and axis views are equivariant (transport by precomposition with `L⁻¹`) -/
 
-theorem segMeet_map {d₀ d₁ e₀ e₁ u : ℝ³} (L : ℝ³ →L[ℝ] ℝ³) (h : SegMeet d₀ d₁ e₀ e₁ u) :
+private theorem segMeet_map {d₀ d₁ e₀ e₁ u : ℝ³} (L : ℝ³ →L[ℝ] ℝ³) (h : SegMeet d₀ d₁ e₀ e₁ u) :
     SegMeet (L d₀) (L d₁) (L e₀) (L e₁) (L u) := by
   obtain ⟨s, t, μ, hs, hs1, ht, ht1, e⟩ := h
   refine ⟨s, t, μ, hs, hs1, ht, ht1, ?_⟩
@@ -101,7 +101,7 @@ theorem quad_smul (l a b c d : ℝ) :
     quad (l * a) (l * b) (l * c) (l * d) = fun i => l * quad a b c d i := by
   funext i; fin_cases i <;> rfl
 
-theorem nodup_of_injective_quad {x y z w : ℝ} (h : Function.Injective (quad x y z w)) :
+private theorem nodup_of_injective_quad {x y z w : ℝ} (h : Function.Injective (quad x y z w)) :
     [x, y, z, w].Nodup := by
   have e := fun i j (hij : (i : ZMod 4) ≠ j) (hxy : quad x y z w i = quad x y z w j) => hij (h hxy)
   simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false, not_or, List.nodup_nil,
@@ -113,7 +113,7 @@ theorem nodup_of_injective_quad {x y z w : ℝ} (h : Function.Injective (quad x 
 /-! ### The core for two quads with non-shared diagonals -/
 
 /-- `not_both_depthSep_map` for 8 points (`not_both_depthSep_gen`). -/
-theorem not_both_depthSep_map {d₀ d₁ e₀ e₁ f₀ f₁ g₀ g₁ u v : ℝ³} (L : ℝ³ →L[ℝ] ℝ³)
+private theorem not_both_depthSep_map {d₀ d₁ e₀ e₁ f₀ f₁ g₀ g₁ u v : ℝ³} (L : ℝ³ →L[ℝ] ℝ³)
     (hL : LinearMap.det (L : ℝ³ →ₗ[ℝ] ℝ³) = 1)
     (hdet : det3 u (d₁ - d₀) (e₁ - e₀) * det3 v (d₁ - d₀) (e₁ - e₀) *
       (det3 u (f₁ - f₀) (g₁ - g₀) * det3 v (f₁ - f₀) (g₁ - g₀)) < 0)
@@ -144,7 +144,7 @@ theorem mf_of_not_both_depthSep {d₀ d₁ e₀ e₁ f₀ f₁ g₀ g₁ u v : �
     by_contra hc; exact hn.2 (quad_unimodal hc (nodup_of_injective_quad i2))
   exact not_both_depthSep_map L hL hdet m1u m1v m2v m2u ⟨s1, s2⟩
 
-theorem depth_quad_map {n : ℕ} {f : (Fin n → ℝ³) → ℝ³} (hf : CovView f) (L : ℝ³ →L[ℝ] ℝ³) (y : Fin n → ℝ³)
+private theorem depth_quad_map {n : ℕ} {f : (Fin n → ℝ³) → ℝ³} (hf : CovView f) (L : ℝ³ →L[ℝ] ℝ³) (y : Fin n → ℝ³)
     (hL : LinearMap.det (L : ℝ³ →ₗ[ℝ] ℝ³) = 1) (p q r s : Fin n) :
     (LabTest.quad f p q r s).depth (mapShape L y) =
       quad ⟪L (y p), L (f y)⟫ ⟪L (y q), L (f y)⟫ ⟪L (y r), L (f y)⟫ ⟪L (y s), L (f y)⟫ := by
@@ -152,7 +152,7 @@ theorem depth_quad_map {n : ℕ} {f : (Fin n → ℝ³) → ℝ³} (hf : CovView
   funext i
   fin_cases i <;> rfl
 
-theorem depth_quad {n : ℕ} (f : (Fin n → ℝ³) → ℝ³) (y : Fin n → ℝ³) (p q r s : Fin n) :
+private theorem depth_quad {n : ℕ} (f : (Fin n → ℝ³) → ℝ³) (y : Fin n → ℝ³) (p q r s : Fin n) :
     (LabTest.quad f p q r s).depth y = quad ⟪y p, f y⟫ ⟪y q, f y⟫ ⟪y r, f y⟫ ⟪y s, f y⟫ := by
   funext i; fin_cases i <;> rfl
 
@@ -221,7 +221,7 @@ theorem tieIndep_smul {q : ℕ} {d u : Fin q → ℝ³} (h : TieIndep d u) {c : 
   have := congrFun h0 t
   exact (mul_eq_zero.mp this).resolve_right (hc t)
 
-theorem tieIndep_ne_zero {q : ℕ} {d u : Fin q → ℝ³} (h : TieIndep d u) (t : Fin q) : d t ≠ 0 := by
+private theorem tieIndep_ne_zero {q : ℕ} {d u : Fin q → ℝ³} (h : TieIndep d u) (t : Fin q) : d t ≠ 0 := by
   intro h0
   have := h (Pi.single t 1) (fun G => by
     rw [Finset.sum_eq_single t]
@@ -292,7 +292,7 @@ theorem hcover_of_oneTieAt (g : Bool → ViewGroup 7)
     refine Relation.EqvGen.symm _ _ (Relation.EqvGen.rel _ _ ⟨t, ht, ?_⟩)
     ext <;> simp [*]
 
-theorem lab_inj_quad4 {a b c d : Fin 7} (n : [a, b, c, d].Nodup) :
+private theorem lab_inj_quad4 {a b c d : Fin 7} (n : [a, b, c, d].Nodup) :
     Function.Injective (fun i : ZMod 4 => ![a, b, c, d] i) := by
   simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false, not_or, List.nodup_nil,
     and_true] at n

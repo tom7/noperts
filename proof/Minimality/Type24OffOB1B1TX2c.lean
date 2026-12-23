@@ -33,7 +33,7 @@ variable {x : Fin 7 → ℝ³}
 /-- The view `u_lam = (x6 - x2) + lam (x1 - x6)` in the plane of facet `126`. -/
 noncomputable def b1tx2fc5U (x : Fin 7 → ℝ³) (lam : ℝ) : ℝ³ := (x 6 - x 2) + lam • (x 1 - x 6)
 
-theorem b1tx2fc5_inner (x : Fin 7 → ℝ³) (lam : ℝ) (w : ℝ³) :
+private theorem b1tx2fc5_inner (x : Fin 7 → ℝ³) (lam : ℝ) (w : ℝ³) :
     ⟪w, b1tx2fc5U x lam⟫ = ⟪w, x 6 - x 2⟫ + lam * ⟪w, x 1 - x 6⟫ := by
   unfold b1tx2fc5U; rw [inner_add_right, real_inner_smul_right]
 
@@ -42,7 +42,7 @@ theorem b1tx2fc5_inner' (x : Fin 7 → ℝ³) (σ μ : ℝ) (w : ℝ³) :
   rw [b1tx2fc5_inner]; ring
 
 /-- `N5` is perpendicular to `x6 - x2` and `x1 - x6` (facet `126`). -/
-theorem b1tx2fc5_N5 (F : S0xFac 9 s0x_S24 x) :
+private theorem b1tx2fc5_N5 (F : S0xFac 9 s0x_S24 x) :
     ⟪F.N 5, x 6 - x 2⟫ = 0 ∧ ⟪F.N 5, x 1 - x 6⟫ = 0 := by
   have a := F.zero 5 6 (by decide)
   have b := F.zero 5 2 (by decide)
@@ -58,7 +58,7 @@ theorem b1tx2fc5_N7 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 7, x 1 - x 6⟫ < 0 := by
   linarith
 
 /-- Coefficients of `x1 - x0` in the basis `e2, e6, e4`: `a > 0`, `d < 0`, `w0 = 1 - a - b - d > 0`. -/
-theorem b1tx2fc5_coef (F : S0xFac 9 s0x_S24 x) :
+private theorem b1tx2fc5_coef (F : S0xFac 9 s0x_S24 x) :
     ∃ a b d : ℝ, x 1 - x 0 = a • (x 2 - x 0) + b • (x 6 - x 0) + d • (x 4 - x 0) ∧
       0 < a ∧ d < 0 ∧ 0 < 1 - a - b - d := by
   obtain ⟨a, b, d, h1⟩ := b1tx2_span F (x 1 - x 0)

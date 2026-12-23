@@ -30,11 +30,11 @@ def GermNeg (v u0 e : ℝ³) (σ : ℝ) : Prop := ⟪v, u0⟫ < 0 ∨ (⟪v, u0�
 /-- germ sign: positive -/
 def GermPos (v u0 e : ℝ³) (σ : ℝ) : Prop := 0 < ⟪v, u0⟫ ∨ (⟪v, u0⟫ = 0 ∧ 0 < σ * ⟪v, e⟫)
 
-theorem tieb_inner_slide (v u0 e : ℝ³) (σ t : ℝ) :
+private theorem tieb_inner_slide (v u0 e : ℝ³) (σ t : ℝ) :
     ⟪v, u0 + t • (σ • e)⟫ = ⟪v, u0⟫ + t * (σ * ⟪v, e⟫) := by
   rw [inner_add_right, real_inner_smul_right, real_inner_smul_right]
 
-theorem tieb_germNeg {v u0 e : ℝ³} {σ : ℝ} (h : GermNeg v u0 e σ) :
+private theorem tieb_germNeg {v u0 e : ℝ³} {σ : ℝ} (h : GermNeg v u0 e σ) :
     ∀ᶠ t in 𝓝[>] (0 : ℝ), ⟪v, u0 + t • (σ • e)⟫ < 0 := by
   rcases h with h | ⟨h0, h1⟩
   · have hcont : ContinuousAt (fun t : ℝ => ⟪v, u0⟫ + t * (σ * ⟪v, e⟫)) 0 :=
@@ -46,7 +46,7 @@ theorem tieb_germNeg {v u0 e : ℝ³} {σ : ℝ} (h : GermNeg v u0 e σ) :
     rw [tieb_inner_slide, h0, zero_add]
     exact mul_neg_of_pos_of_neg ht h1
 
-theorem tieb_germPos {v u0 e : ℝ³} {σ : ℝ} (h : GermPos v u0 e σ) :
+private theorem tieb_germPos {v u0 e : ℝ³} {σ : ℝ} (h : GermPos v u0 e σ) :
     ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < ⟪v, u0 + t • (σ • e)⟫ := by
   rcases h with h | ⟨h0, h1⟩
   · have hcont : ContinuousAt (fun t : ℝ => ⟪v, u0⟫ + t * (σ * ⟪v, e⟫)) 0 :=
@@ -70,7 +70,7 @@ theorem tieb_germNe {v u0 e : ℝ³} {σ : ℝ} (hσ : σ ≠ 0) (h : ⟪v, u0�
     · exact (tieb_germPos (v := v) (u0 := u0) (e := e) (σ := σ) (Or.inl hg)).mono fun _ h => h.ne'
 
 /-- the midpoint parameter stays in `(0,1)` along the slide (`s' = s - t δ σ`), also at the ends. -/
-theorem tieb_mid_ev {s δ σ : ℝ}
+private theorem tieb_mid_ev {s δ σ : ℝ}
     (h : (0 < s ∧ s < 1) ∨ (s = 1 ∧ 0 < σ * δ) ∨ (s = 0 ∧ σ * δ < 0)) :
     ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < s - t * δ * σ ∧ s - t * δ * σ < 1 := by
   rcases h with ⟨hs, hs1⟩ | ⟨rfl, hp⟩ | ⟨rfl, hn⟩
@@ -91,17 +91,17 @@ theorem tieb_mid_ev {s δ σ : ℝ}
     have h2 : 0 < t * (-(σ * δ)) := mul_pos ht hn'
     constructor <;> nlinarith
 
-theorem tieb_mid_x (xa e u0 xq : ℝ³) (σ δ s t : ℝ) (hx : xq = xa + s • e + δ • u0) :
+private theorem tieb_mid_x (xa e u0 xq : ℝ³) (σ δ s t : ℝ) (hx : xq = xa + s • e + δ • u0) :
     xq = xa + (s - t * δ * σ) • e + δ • (u0 + t • (σ • e)) := by
   rw [hx]; ext j; simp; ring
 
-theorem tieb_chord_ne {e u0 : ℝ³} {σ : ℝ} (hσ : σ ≠ 0) (he : e ≠ 0) :
+private theorem tieb_chord_ne {e u0 : ℝ³} {σ : ℝ} (hσ : σ ≠ 0) (he : e ≠ 0) :
     ∀ᶠ t in 𝓝[>] (0 : ℝ), ⟪e, u0 + t • (σ • e)⟫ ≠ 0 := by
   have hee_pos : 0 < ⟪e, e⟫ := real_inner_self_pos.mpr he
   exact tieb_germNe hσ (Or.inr hee_pos.ne')
 
 /-- distinct depths along the slide, from the germ letters on every non-chord pair -/
-theorem tieb_inj_ev {k : ℕ} [NeZero k] {x : Fin 7 → ℝ³} (r : ZMod k → Fin 7) (a : ZMod k) (u0 : ℝ³)
+private theorem tieb_inj_ev {k : ℕ} [NeZero k] {x : Fin 7 → ℝ³} (r : ZMod k → Fin 7) (a : ZMod k) (u0 : ℝ³)
     (σ : ℝ) (hσ : σ ≠ 0) (he : x (r (a + 1)) - x (r a) ≠ 0)
     (hinj : ∀ i j : ZMod k, i ≠ j → ({i, j} : Finset (ZMod k)) ≠ {a, a + 1} →
       ⟪x (r i) - x (r j), u0⟫ ≠ 0 ∨ ⟪x (r i) - x (r j), x (r (a + 1)) - x (r a)⟫ ≠ 0) :
@@ -135,7 +135,7 @@ theorem tieb_inj_ev {k : ℕ} [NeZero k] {x : Fin 7 → ℝ³} (r : ZMod k → F
   dsimp at hij
   rw [inner_sub_left, hij, sub_self]
 
-theorem tieb_sg_ev {k : ℕ} [NeZero k] {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (a : ZMod k)
+private theorem tieb_sg_ev {k : ℕ} [NeZero k] {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (a : ZMod k)
     (tn tp : ZMod k → Fin 9) (u0 e : ℝ³) (σ : ℝ)
     (hsg : ∀ i, i ≠ a → GermNeg (F.N (tn i)) u0 e σ ∧ GermPos (F.N (tp i)) u0 e σ) :
     ∀ᶠ t in 𝓝[>] (0 : ℝ), ∀ i : ZMod k, i ≠ a →
@@ -146,7 +146,7 @@ theorem tieb_sg_ev {k : ℕ} [NeZero k] {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_
   · exact Eventually.of_forall fun _ hi => absurd hia hi
   · exact ((tieb_germNeg (hsg i hia).1).and (tieb_germPos (hsg i hia).2)).mono fun _ h _ => h
 
-theorem tieb_mid_all {k : ℕ} [NeZero k] {x : Fin 7 → ℝ³} (T : Fin 9) (r : ZMod k → Fin 7) (a : ZMod k)
+private theorem tieb_mid_all {k : ℕ} [NeZero k] {x : Fin 7 → ℝ³} (T : Fin 9) (r : ZMod k → Fin 7) (a : ZMod k)
     (u0 : ℝ³) (σ : ℝ)
     (hmid : ∀ q ∈ s0x_S24 T, (∀ j, q ≠ r j) → ∃ s δ : ℝ, δ ≠ 0 ∧
       ((0 < s ∧ s < 1) ∨ (s = 1 ∧ 0 < σ * δ) ∨ (s = 0 ∧ σ * δ < 0)) ∧
@@ -165,7 +165,7 @@ theorem tieb_mid_all {k : ℕ} [NeZero k] {x : Fin 7 → ℝ³} (T : Fin 9) (r :
     · exact Eventually.of_forall fun _ _ h => absurd h hqr
   · exact Eventually.of_forall fun _ h => absurd h hqT
 
-theorem tieb_he_ne {k : ℕ} [NeZero k] {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (T : Fin 9)
+private theorem tieb_he_ne {k : ℕ} [NeZero k] {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (T : Fin 9)
     (r : ZMod k → Fin 7) (a : ZMod k) (tn tp sp : ZMod k → Fin 9) (hcert : RimCert T r a tn tp sp) :
     x (r (a + 1)) - x (r a) ≠ 0 ∧ ⟪F.N T, x (r (a + 1)) - x (r a)⟫ = 0 := by
   constructor

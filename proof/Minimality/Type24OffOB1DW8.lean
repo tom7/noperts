@@ -46,7 +46,7 @@ variable {x : Fin 7 → ℝ³}
 noncomputable def baseDet {k : ℕ} (X : ZMod k → ℝ³) (a j : ZMod k) (w : ℝ³) : ℝ :=
   Split.det3 (X j - X a) (X (a + 1) - X a) w
 
-theorem abs_lt_abs_of_rho {ρ X Y : ℝ} (h1 : 0 < ρ * (Y - X)) (h2 : 0 < ρ * (Y + X)) : |X| < |Y| := by
+private theorem abs_lt_abs_of_rho {ρ X Y : ℝ} (h1 : 0 < ρ * (Y - X)) (h2 : 0 < ρ * (Y + X)) : |X| < |Y| := by
   rcases lt_trichotomy ρ 0 with hρ | hρ | hρ
   · have a1 : Y - X < 0 := by nlinarith only [h1, hρ]
     have a2 : Y + X < 0 := by nlinarith only [a1, h1, h2]
@@ -178,7 +178,7 @@ variable {x : Fin 7 → ℝ³}
 noncomputable def dwY (x : Fin 7 → ℝ³) : ℝ³ :=
   ⟪x 2 - x 6, x 2 - x 6⟫ • (x 2 - x 1) - ⟪x 2 - x 1, x 2 - x 6⟫ • (x 2 - x 6)
 
-theorem dw9_nY (F : S0xFac 9 s0x_S24 x) (t : Fin 9) :
+private theorem dw9_nY (F : S0xFac 9 s0x_S24 x) (t : Fin 9) :
     ⟪F.N t, dwY x⟫ = ⟪x 2 - x 6, x 2 - x 6⟫ * (F.f t (x 2) - F.f t (x 1)) -
       ⟪x 2 - x 1, x 2 - x 6⟫ * (F.f t (x 2) - F.f t (x 6)) := by
   rw [dwY, inner_sub_right, real_inner_smul_right, real_inner_smul_right, F.inner_sub t 2 1, F.inner_sub t 2 6]
@@ -190,7 +190,7 @@ theorem det3_obl (g0 g2 g6 : ℝ³) (a0 a2 a6 b0 b2 b6 c0 c2 c6 : ℝ) :
   simp only [Split.det3, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]; ring
 
 /-- **`σ ≠ 0` on the double wall with `τ = 0`**: otherwise `x 0 - x 1 = x 4 - x 6` and `x 4` lies on `016`. -/
-theorem dw9_sigma_ne (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (h46 : DwV46 x)
+private theorem dw9_sigma_ne (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (h46 : DwV46 x)
     (hτ : ⟪x 0 - x 1, x 2 - x 6⟫ = 0) : ⟪x 0 - x 1, x 6 - x 1⟫ ≠ 0 := by
   intro hσ
   have e := dw3_e F hw4
@@ -216,7 +216,7 @@ set_option maxHeartbeats 2000000 in
 `cellEOS` (rim `0 1 6 2 3 5`), base edge `6 → 2`, apex `0`.  Needs only the double wall with `x 5 - x 2 = x 4 - x 6`
 (`DwV46`, `DwV52`), `τ = 0`, `σ < 0`, the base angles at `2` and `6` and the cone decomposition of `x 3`; the right
 angles at `4`, `5` and `s, t < 1` are not used. -/
-theorem dw9_split (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
+private theorem dw9_split (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
     (hs : 0 < s) (ht : 0 < t) (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (h46 : DwV46 x)
     (h52 : DwV52 x) (hτ : ⟪x 0 - x 1, x 2 - x 6⟫ = 0) (ha6 : 0 < ⟪x 1 - x 6, x 2 - x 6⟫)
     (ha2 : 0 < ⟪x 1 - x 2, x 6 - x 2⟫) (hσ : ⟪x 0 - x 1, x 6 - x 1⟫ < 0) (hk : 0 < ⟪x 3 - x 0, x 2 - x 6⟫) :
@@ -389,7 +389,7 @@ theorem dw9_split (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 
 set_option maxHeartbeats 2000000 in
 /-- **Mirror of the end-on Split view** (`⟪x 3 - x 0, x 2 - x 6⟫ < 0`): levels `(x 2 - x 6, dwY x, x 4 - x 6)`, cell
 `cellEOSs` (rim `0 1 2 6 3 4`), base edge `2 → 6`, apex `0`. -/
-theorem dw9_split_sym (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
+private theorem dw9_split_sym (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
     (hs : 0 < s) (ht : 0 < t) (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (h46 : DwV46 x)
     (h52 : DwV52 x) (hτ : ⟪x 0 - x 1, x 2 - x 6⟫ = 0) (ha6 : 0 < ⟪x 1 - x 6, x 2 - x 6⟫)
     (ha2 : 0 < ⟪x 1 - x 2, x 6 - x 2⟫) (hσ : ⟪x 0 - x 1, x 6 - x 1⟫ < 0) (hk : ⟪x 3 - x 0, x 2 - x 6⟫ < 0) :
@@ -562,7 +562,7 @@ theorem dw9_split_sym (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX
 
 /-- **`DwRA45` off the mirror stratum is Split**: on the double-wall corner `DwRA45` (with `τ = 0`, `σ ≤ 0` and the
 frame signs) either `Gen.SplitAny F` or `⟪x 3 - x 0, x 2 - x 6⟫ = 0`. -/
-theorem dw9_ra45 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
+private theorem dw9_ra45 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
     (hs : 0 < s) (ht : 0 < t) (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hS : DwSpec x)
     (hτ : ⟪x 0 - x 1, x 2 - x 6⟫ = 0) (hσ : ⟪x 0 - x 1, x 6 - x 1⟫ ≤ 0) (hR : DwRA45 x) :
     Gen.SplitAny F ∨ ⟪x 3 - x 0, x 2 - x 6⟫ = 0 := by
@@ -579,7 +579,7 @@ Edge-Plane only). -/
 def DwRA45M (F : S0xFac 9 s0x_S24 x) : Prop := DwRA45G F ∧ ⟪x 3 - x 0, x 2 - x 6⟫ = 0
 
 /-- **`DwRA45G` splits**: Split, or the mirror stratum `DwRA45M`. -/
-theorem dw9_ra45G (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
+private theorem dw9_ra45G (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) {s t : ℝ}
     (hs : 0 < s) (ht : 0 < t) (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hS : DwSpec x)
     (hτ : ⟪x 0 - x 1, x 2 - x 6⟫ = 0) (hσ : ⟪x 0 - x 1, x 6 - x 1⟫ ≤ 0) (hR : DwRA45G F) :
     Gen.SplitAny F ∨ DwRA45M F :=

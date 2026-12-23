@@ -31,7 +31,7 @@ namespace Frame09
 variable {x : Fin 7 → ℝ³} (F : Frame09 x)
 
 /-- `A12 = A22` forces `A12 < A11` (otherwise the Gram matrix `A` is singular). -/
-theorem a12_lt_a11_of_eq (hA : F.a12 = F.a22) : F.a12 < F.a11 := by
+private theorem a12_lt_a11_of_eq (hA : F.a12 = F.a22) : F.a12 < F.a11 := by
   have h0 : 0 < F.a12 := F.A12_pos
   have h1 : F.a12 ≤ F.a11 := F.A12_le_A11
   have h2 := F.A_det_pos
@@ -61,7 +61,7 @@ namespace Shape09
 variable (S : Shape09)
 
 /-- `c- = a-` exactly when `t- = s-`; used to exclude the K1 corner. -/
-theorem cm_eq_am_of_eq (hts : S.tm = S.sm) : S.cm = S.am := by
+private theorem cm_eq_am_of_eq (hts : S.tm = S.sm) : S.cm = S.am := by
   have htm := S.tm_pos
   have h1 := S.am_mul; have h2 := S.cm_mul'; have h3 := S.bm_mul
   have key : (S.am - S.cm) * (S.tm * S.sm) = S.bm * (S.sm - S.tm) := by
@@ -76,7 +76,7 @@ theorem cm_eq_am_of_eq (hts : S.tm = S.sm) : S.cm = S.am := by
   linarith only [this]
 
 /-- On `K2` (`a- = b+ ∧ b+ = s+A2`): `c- < d+` (the roof). -/
-theorem cm_lt_dp_of_K2 (H2 : S.bp = S.sp * S.A2) : S.cm < S.dp := by
+private theorem cm_lt_dp_of_K2 (H2 : S.bp = S.sp * S.A2) : S.cm < S.dp := by
   have h3 : S.bp = S.kp + S.sp * S.cm := by rw [H2, S.sp_A2]
   have hr := S.bp_lt_dp
   have hd := S.dp_mul
@@ -85,7 +85,7 @@ theorem cm_lt_dp_of_K2 (H2 : S.bp = S.sp * S.A2) : S.cm < S.dp := by
   exact lt_of_mul_lt_mul_left this hsp.le
 
 /-- On `K2`: `c- < a-`, hence `t- < s-` (the roof is `t- < s-`, Lemma K2.0). -/
-theorem tm_lt_sm_of_K2 (H1 : S.am = S.bp) (H2 : S.bp = S.sp * S.A2) : S.tm < S.sm := by
+private theorem tm_lt_sm_of_K2 (H1 : S.am = S.bp) (H2 : S.bp = S.sp * S.A2) : S.tm < S.sm := by
   have hcd := S.cm_lt_dp_of_K2 H2
   have h3 : S.bp = S.kp + S.sp * S.cm := by rw [H2, S.sp_A2]
   have hd := S.dp_mul
@@ -124,7 +124,7 @@ variable {tp hp tm hm sp kp sm km : ℝ}
 
 /-! #### Group 1a: ST tables of `rimW` and `rimT2p` -/
 
-theorem rimW_cyc (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1)
+private theorem rimW_cyc (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1)
     (hhm : 0 < hm) :
     ∀ i j : ZMod 4, j ≠ i → j ≠ i + 1 →
       ST 1 ⟨0, 1 - sp, -kp⟩ ⟨-1, 2, 0⟩
@@ -155,7 +155,7 @@ theorem rimW_cyc (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm : 0 < tm) (h
     left; linarith only [a1, a2, a3, a5, a8]
 
 
-theorem rimW_rest5 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1)
+private theorem rimW_rest5 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1)
     (hhm : 0 < hm)  :
     ∀ i : ZMod 4,
       ST 1 ⟨0, 1 - sp, -kp⟩ ⟨-1, 2, 0⟩
@@ -182,7 +182,7 @@ theorem rimW_rest5 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm : 0 < tm) 
     | (left; linarith only [a2, a3, a8])
     | (right; refine ⟨by linarith only [], by linarith⟩)
 
-theorem rimW_rest6 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1)
+private theorem rimW_rest6 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1)
     (hhm : 0 < hm) (hsm1 : sm < 1) (hkm : 0 < km) (H : km * (1 - sp) < kp * sm) :
     ∀ i : ZMod 4,
       ST 1 ⟨0, 1 - sp, -kp⟩ ⟨-1, 2, 0⟩
@@ -214,7 +214,7 @@ theorem rimW_rest6 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm : 0 < tm) 
     | (right; refine ⟨by linarith only [], by linarith⟩)
     | (left; nlinarith only [H, a3, hkm, hkp, hsm1, hsp, hsp1, htm1])
 
-theorem rimW_rest1 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1)
+private theorem rimW_rest1 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1)
     (hhm : 0 < hm) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp) (R : hp * (1 - sp) < kp * (1 - tp)) :
     ∀ i : ZMod 4,
       ST 1 ⟨0, 1 - sp, -kp⟩ ⟨-1, 2, 0⟩
@@ -254,7 +254,7 @@ theorem rimW_rest1 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm : 0 < tm) 
     | (left; nlinarith only [a3, d3, d4, hsp, hsp1, htp])
 
 
-theorem rimT2p_cyc (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km) (htm : 0 < tm) (htm1 : tm < 1)
+private theorem rimT2p_cyc (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km) (htm : 0 < tm) (htm1 : tm < 1)
     (hhm : 0 < hm) :
     ∀ i j : ZMod 4, j ≠ i → j ≠ i + 1 →
       ST 1 ⟨0, sm, -km⟩ ⟨1, 0, 0⟩
@@ -283,7 +283,7 @@ theorem rimT2p_cyc (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km) (htm : 0 < tm) 
     simp only [ST, Dc, C3.sub, b0, b1, b2, b3, quad_0, quad_1, quad_2, quad_3]
     left; linarith only [a2, a4, a5]
 
-theorem rimT2p_rest0 (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km) (htm : 0 < tm) (htm1 : tm < 1)
+private theorem rimT2p_rest0 (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km) (htm : 0 < tm) (htm1 : tm < 1)
     (hhm : 0 < hm)  :
     ∀ i : ZMod 4,
       ST 1 ⟨0, sm, -km⟩ ⟨1, 0, 0⟩
@@ -309,7 +309,7 @@ theorem rimT2p_rest0 (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km) (htm : 0 < tm
     | (left; linarith only [a2, a4, a5])
     | (right; refine ⟨by linarith only [], by linarith⟩)
 
-theorem rimT2p_rest2 (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km) (htm : 0 < tm) (htm1 : tm < 1)
+private theorem rimT2p_rest2 (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km) (htm : 0 < tm) (htm1 : tm < 1)
     (hhm : 0 < hm) (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (H : kp * sm < km * (1 - sp)) :
     ∀ i : ZMod 4,
       ST 1 ⟨0, sm, -km⟩ ⟨1, 0, 0⟩
@@ -345,7 +345,7 @@ theorem rimT2p_rest2 (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km) (htm : 0 < tm
     | (right; refine ⟨by linarith only [], by linarith⟩)
     | (left; nlinarith only [c6, c7, htm, htm1])
 
-theorem rimT2p_rest1 (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km) (htm : 0 < tm) (htm1 : tm < 1)
+private theorem rimT2p_rest1 (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km) (htm : 0 < tm) (htm1 : tm < 1)
     (hhm : 0 < hm) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp) (hsp1 : sp < 1) (H : kp * sm < km * (1 - sp)) (R : hp * (1 - sp) < kp * (1 - tp)) :
     ∀ i : ZMod 4,
       ST 1 ⟨0, sm, -km⟩ ⟨1, 0, 0⟩
@@ -395,7 +395,7 @@ variable {tp hp tm hm sp kp sm km D : ℝ}
 set_option maxHeartbeats 4000000 in
 
 set_option maxHeartbeats 4000000 in
-theorem rimWpp_cyc (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1)
+private theorem rimWpp_cyc (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1)
     (hhm : 0 < hm) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km)
     (hkc : kp * sm = km * (1 - sp)) (hD1 : kp < (1 - sp) * D) (hD2 : hm < tm * D) :
     ∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 →
@@ -440,7 +440,7 @@ theorem rimWpp_cyc (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm : 0 < tm) 
     | (right; refine ⟨by nlinarith, by nlinarith⟩)
 
 set_option maxHeartbeats 4000000 in
-theorem rimWpp_rest5 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1)
+private theorem rimWpp_rest5 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1)
     (hhm : 0 < hm) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km)
     (hkc : kp * sm = km * (1 - sp)) (hD1 : kp < (1 - sp) * D) (hD2 : hm < tm * D) :
     ∀ i : ZMod 5,
@@ -477,7 +477,7 @@ theorem rimWpp_rest5 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm : 0 < tm
     | (left; nlinarith only [hhm, hkc, hkp, hsp1, htm, htm1])
 
 set_option maxHeartbeats 4000000 in
-theorem rimWpp_rest1 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1)
+private theorem rimWpp_rest1 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1)
     (hhm : 0 < hm) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km)
     (hkc : kp * sm = km * (1 - sp)) (hD1 : kp < (1 - sp) * D) (hD2 : hm < tm * D) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (R : hp * (1 - sp) < kp * (1 - tp)) :
@@ -674,7 +674,7 @@ theorem rimT2p (hA : F.a12 = F.a22) (hdc : F.S.dp < F.S.cm) :
 
 /-- Shared core of `rimWpp` and `rimK1d`: the 5-rim `(v, m2+, xa, m1-, m2-)`, view `u_W`, tilt
 `(-1, 0, D)`, `d+ < D`, `A12 (1-s+) D < A11 k+`. -/
-theorem rimWpp_core (hA : F.a12 = F.a22) (hdc : F.S.dp = F.S.cm) (hamd : F.S.am ≤ F.S.dp)
+private theorem rimWpp_core (hA : F.a12 = F.a22) (hdc : F.S.dp = F.S.cm) (hamd : F.S.am ≤ F.S.dp)
     (hcase : F.S.sm < F.S.tm ∨ F.K1Delta = 0) (D : ℝ) (hD : F.S.dp < D)
     (hD3 : F.a12 * (1 - F.S.sp) * D < F.a11 * F.S.kp) :
     IsRupert (Finset.univ.image x) := by
@@ -784,7 +784,7 @@ theorem rimWpp_core (hA : F.a12 = F.a22) (hdc : F.S.dp = F.S.cm) (hamd : F.S.am 
 
 /-- The tilt parameter of `rimWpp`/`rimK1d`: `d+ < D` and `A12 (1-s+) D < A11 k+`
 (`D < d+ A11/A12`; nonempty as `A12 < A11`). -/
-theorem exists_tilt_D (hA : F.a12 = F.a22) :
+private theorem exists_tilt_D (hA : F.a12 = F.a22) :
     ∃ D, F.S.dp < D ∧ F.a12 * (1 - F.S.sp) * D < F.a11 * F.S.kp := by
   have hlt := F.a12_lt_a11_of_eq hA
   have hA0 : 0 < F.a12 := F.A12_pos
@@ -828,7 +828,7 @@ section G2
 variable {t h sp kp tp hp : ℝ}
 
 set_option maxHeartbeats 4000000 in
-theorem rimK1a_cyc (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) (ht1 : t < 1)
+private theorem rimK1a_cyc (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) (ht1 : t < 1)
     (hh : 0 < h) (hkc : kp * t = h * (1 - sp)) :
     ∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 →
       ST 1 ⟨0, 1 - sp, -kp⟩ ⟨1, 0, 0⟩
@@ -862,7 +862,7 @@ theorem rimK1a_cyc (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) (h
     | (left; nlinarith only [a3, hkc, ht])
 
 set_option maxHeartbeats 4000000 in
-theorem rimK1a_rest0 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) (ht1 : t < 1)
+private theorem rimK1a_rest0 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) (ht1 : t < 1)
     (hh : 0 < h) (hkc : kp * t = h * (1 - sp)) :
     ∀ i : ZMod 5,
       ST 1 ⟨0, 1 - sp, -kp⟩ ⟨1, 0, 0⟩
@@ -889,7 +889,7 @@ theorem rimK1a_rest0 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) 
     | (right; refine ⟨by nlinarith only [hkc, hsp, hsp1, ht], by linarith⟩)
 
 set_option maxHeartbeats 4000000 in
-theorem rimK1a_rest1 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) (ht1 : t < 1)
+private theorem rimK1a_rest1 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) (ht1 : t < 1)
     (hh : 0 < h) (hkc : kp * t = h * (1 - sp)) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (R : hp * (1 - sp) < kp * (1 - tp)) :
     ∀ i : ZMod 5,
@@ -927,7 +927,7 @@ theorem rimK1a_rest1 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) 
 
 
 set_option maxHeartbeats 4000000 in
-theorem rimK1b_cyc (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) (ht1 : t < 1)
+private theorem rimK1b_cyc (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) (ht1 : t < 1)
     (hh : 0 < h) (hkc : kp * t = h * (1 - sp)) :
     ∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 →
       ST 1 ⟨0, 1 - sp, -kp⟩ ⟨-1, 0, 0⟩
@@ -960,7 +960,7 @@ theorem rimK1b_cyc (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) (h
     | (right; refine ⟨by linarith only [], by linarith⟩)
 
 set_option maxHeartbeats 4000000 in
-theorem rimK1b_rest6 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) (ht1 : t < 1)
+private theorem rimK1b_rest6 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) (ht1 : t < 1)
     (hh : 0 < h) (hkc : kp * t = h * (1 - sp)) :
     ∀ i : ZMod 5,
       ST 1 ⟨0, 1 - sp, -kp⟩ ⟨-1, 0, 0⟩
@@ -989,7 +989,7 @@ theorem rimK1b_rest6 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) 
     | (right; refine ⟨by nlinarith, by nlinarith⟩)
 
 set_option maxHeartbeats 4000000 in
-theorem rimK1b_rest1 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) (ht1 : t < 1)
+private theorem rimK1b_rest1 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) (ht1 : t < 1)
     (hh : 0 < h) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (R : hp * (1 - sp) < kp * (1 - tp)) :
     ∀ i : ZMod 5,
@@ -1035,7 +1035,7 @@ namespace Frame09
 variable {x : Fin 7 → ℝ³} (F : Frame09 x)
 
 /-- Shape facts on K1 used by `rimK1a`/`rimK1b`: `k- = h-` and `k+ t- = h-(1-s+)`, roof. -/
-theorem k1_facts (hts : F.S.tm = F.S.sm) (hdp : F.S.am = F.S.dp) :
+private theorem k1_facts (hts : F.S.tm = F.S.sm) (hdp : F.S.am = F.S.dp) :
     F.S.km = F.S.hm ∧ F.S.kp * F.S.tm = F.S.hm * (1 - F.S.sp) ∧
       F.S.hp * (1 - F.S.sp) < F.S.kp * (1 - F.S.tp) := by
   have htm1 := F.S.tm_lt
@@ -1225,7 +1225,7 @@ macro "k1c_pre" : tactic => `(tactic| (
   have c6 := mul_pos (mul_pos hl' ht') hkp))
 
 set_option maxHeartbeats 4000000 in
-theorem rimK1c_lt_cyc (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) (ht1 : t < 1)
+private theorem rimK1c_lt_cyc (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) (ht1 : t < 1)
     (hh : 0 < h) (hkc : kp * t = h * (1 - sp)) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hab : hp * (1 - t) < tp * h) (hl : 1 < l) :
     ∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 →
@@ -1272,7 +1272,7 @@ theorem rimK1c_lt_cyc (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t)
     | (left; nlinarith only [a6, c1, c2, hab, hh, hsp, hsp1])
 
 set_option maxHeartbeats 4000000 in
-theorem rimK1c_lt_rest4 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) (ht1 : t < 1)
+private theorem rimK1c_lt_rest4 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) (ht1 : t < 1)
     (hh : 0 < h) (hkc : kp * t = h * (1 - sp)) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hab : hp * (1 - t) < tp * h) (hl : 1 < l) :
     ∀ i : ZMod 5,
@@ -1292,7 +1292,7 @@ theorem rimK1c_lt_rest4 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < 
     | (left; nlinarith only [hh, hsp])
 
 set_option maxHeartbeats 4000000 in
-theorem rimK1c_lt_rest6 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) (ht1 : t < 1)
+private theorem rimK1c_lt_rest6 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) (ht1 : t < 1)
     (hh : 0 < h) (hkc : kp * t = h * (1 - sp)) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hab : hp * (1 - t) < tp * h) (hl : 1 < l) :
     ∀ i : ZMod 5,
@@ -1311,7 +1311,7 @@ theorem rimK1c_lt_rest6 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < 
     | (left; nlinarith only [a6, a7, c1, c2, hab, hkc, hsp, hsp1, ht])
 
 set_option maxHeartbeats 4000000 in
-theorem rimK1c_gt_cyc (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) (ht1 : t < 1)
+private theorem rimK1c_gt_cyc (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) (ht1 : t < 1)
     (hh : 0 < h) (hkc : kp * t = h * (1 - sp)) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hab : tp * h < hp * (1 - t)) (R : hp * (1 - sp) < kp * (1 - tp)) (hl : 1 < l) :
     ∀ i j : ZMod 4, j ≠ i → j ≠ i + 1 →
@@ -1338,7 +1338,7 @@ theorem rimK1c_gt_cyc (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t)
     | (left; nlinarith only [hkc, hkp, hsp, hsp1, htp, r2])
 
 set_option maxHeartbeats 4000000 in
-theorem rimK1c_gt_rest (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) (ht1 : t < 1)
+private theorem rimK1c_gt_rest (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) (ht1 : t < 1)
     (hh : 0 < h) (hkc : kp * t = h * (1 - sp)) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hab : tp * h < hp * (1 - t)) (R : hp * (1 - sp) < kp * (1 - tp)) (hl : 1 < l) (q : C3)
     (hq : q = ⟨0, 0, 0⟩ ∨ q = ⟨t, 0, -h⟩ ∨ q = ⟨0, t, -h⟩) :
@@ -1361,7 +1361,7 @@ theorem rimK1c_gt_rest (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t
     | (right; refine ⟨by linarith only [], by linarith⟩)
     | (left; nlinarith only [a3, a4, a6, a9, d2, hab, hh, hkc, hkp, hsp, ht, r2])
 set_option maxHeartbeats 4000000 in
-theorem rimK1c_eq5_cyc (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) (ht1 : t < 1)
+private theorem rimK1c_eq5_cyc (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) (ht1 : t < 1)
     (hh : 0 < h) (hkc : kp * t = h * (1 - sp)) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hab : hp * (1 - t) = tp * h) (hpos : 0 < l * h * sp - (1 - t) * kp) (hl : 1 < l) :
     ∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 →
@@ -1409,7 +1409,7 @@ theorem rimK1c_eq5_cyc (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t
     | (right; refine ⟨by nlinarith, by nlinarith⟩)
 
 set_option maxHeartbeats 4000000 in
-theorem rimK1c_eq5_rest4 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) (ht1 : t < 1)
+private theorem rimK1c_eq5_rest4 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) (ht1 : t < 1)
     (hh : 0 < h) (hkc : kp * t = h * (1 - sp)) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hab : hp * (1 - t) = tp * h) (hpos : 0 < l * h * sp - (1 - t) * kp) (hl : 1 < l) :
     ∀ i : ZMod 5,
@@ -1429,7 +1429,7 @@ theorem rimK1c_eq5_rest4 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 <
     | (left; nlinarith only [hh, hsp])
 
 set_option maxHeartbeats 4000000 in
-theorem rimK1c_eq5_rest6 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) (ht1 : t < 1)
+private theorem rimK1c_eq5_rest6 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) (ht1 : t < 1)
     (hh : 0 < h) (hkc : kp * t = h * (1 - sp)) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hab : hp * (1 - t) = tp * h) (hpos : 0 < l * h * sp - (1 - t) * kp) (hl : 1 < l) :
     ∀ i : ZMod 5,
@@ -1449,7 +1449,7 @@ theorem rimK1c_eq5_rest6 (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 <
     | (right; refine ⟨by nlinarith, by nlinarith⟩)
 
 set_option maxHeartbeats 4000000 in
-theorem rimK1c_eq4_cyc (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) (ht1 : t < 1)
+private theorem rimK1c_eq4_cyc (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) (ht1 : t < 1)
     (hh : 0 < h) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hab : hp * (1 - t) = tp * h) (hneg : l * h * sp - (1 - t) * kp < 0) (R : hp * (1 - sp) < kp * (1 - tp)) (hl : 1 < l) :
     ∀ i j : ZMod 4, j ≠ i → j ≠ i + 1 →
@@ -1474,7 +1474,7 @@ theorem rimK1c_eq4_cyc (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t
     | (left; linarith only [c1, c2, c4, d2, d7, hab, hneg])
 
 set_option maxHeartbeats 4000000 in
-theorem rimK1c_eq4_rest (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) (ht1 : t < 1)
+private theorem rimK1c_eq4_rest (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) (ht1 : t < 1)
     (hh : 0 < h) (hkc : kp * t = h * (1 - sp)) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hab : hp * (1 - t) = tp * h) (hneg : l * h * sp - (1 - t) * kp < 0) (R : hp * (1 - sp) < kp * (1 - tp)) (hl : 1 < l) (q : C3)
     (hq : q = ⟨0, 0, 0⟩ ∨ q = ⟨t, 0, -h⟩ ∨ q = ⟨0, t, -h⟩) :
@@ -1527,7 +1527,7 @@ def K1c4ST (t h sp kp tp hp l : ℝ) : Prop :=
         (q.sub (quad (⟨tp, 0, hp⟩ : C3) ⟨1, 0, 0⟩ ⟨0, 1, 0⟩ ⟨0, sp, kp⟩ i)))
 
 
-theorem k1c_lt_ST (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) (ht1 : t < 1)
+private theorem k1c_lt_ST (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) (ht1 : t < 1)
     (hh : 0 < h) (hkc : kp * t = h * (1 - sp)) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hab : hp * (1 - t) < tp * h) (hl : 1 < l) : K1c5ST t h sp kp tp hp l :=
   ⟨rimK1c_lt_cyc hsp hsp1 hkp ht ht1 hh hkc htp htp1 hhp hab hl,
@@ -1536,7 +1536,7 @@ theorem k1c_lt_ST (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) (ht
      · exact rimK1c_lt_rest4 hsp hsp1 hkp ht ht1 hh hkc htp htp1 hhp hab hl
      · exact rimK1c_lt_rest6 hsp hsp1 hkp ht ht1 hh hkc htp htp1 hhp hab hl⟩
 
-theorem k1c_eq5_ST (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) (ht1 : t < 1)
+private theorem k1c_eq5_ST (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) (ht1 : t < 1)
     (hh : 0 < h) (hkc : kp * t = h * (1 - sp)) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hab : hp * (1 - t) = tp * h) (hpos : 0 < l * h * sp - (1 - t) * kp) (hl : 1 < l) : K1c5ST t h sp kp tp hp l :=
   ⟨rimK1c_eq5_cyc hsp hsp1 hkp ht ht1 hh hkc htp htp1 hhp hab hpos hl,
@@ -1545,13 +1545,13 @@ theorem k1c_eq5_ST (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) (h
      · exact rimK1c_eq5_rest4 hsp hsp1 hkp ht ht1 hh hkc htp htp1 hhp hab hpos hl
      · exact rimK1c_eq5_rest6 hsp hsp1 hkp ht ht1 hh hkc htp htp1 hhp hab hpos hl⟩
 
-theorem k1c_gt_ST (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) (ht1 : t < 1)
+private theorem k1c_gt_ST (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) (ht1 : t < 1)
     (hh : 0 < h) (hkc : kp * t = h * (1 - sp)) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hab : tp * h < hp * (1 - t)) (R : hp * (1 - sp) < kp * (1 - tp)) (hl : 1 < l) : K1c4ST t h sp kp tp hp l :=
   ⟨rimK1c_gt_cyc hsp hsp1 hkp ht ht1 hh hkc htp htp1 hhp hab R hl,
    fun q hq => rimK1c_gt_rest hsp hsp1 hkp ht ht1 hh hkc htp htp1 hhp hab R hl q hq⟩
 
-theorem k1c_eq4_ST (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) (ht1 : t < 1)
+private theorem k1c_eq4_ST (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (ht : 0 < t) (ht1 : t < 1)
     (hh : 0 < h) (hkc : kp * t = h * (1 - sp)) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hab : hp * (1 - t) = tp * h) (hneg : l * h * sp - (1 - t) * kp < 0) (R : hp * (1 - sp) < kp * (1 - tp)) (hl : 1 < l) : K1c4ST t h sp kp tp hp l :=
   ⟨rimK1c_eq4_cyc hsp hsp1 hkp ht ht1 hh htp htp1 hhp hab hneg R hl,
@@ -1570,7 +1570,7 @@ variable {x : Fin 7 → ℝ³} (F : Frame09 x)
 
 /-- Core of the five-corner rim of K1 (c): given the ST tables, the depths work for any tilt
 `1 < l < A22/A12` (`z(m2+) = z(xb)` is a tie broken by `w`). -/
-theorem k1c_core5 (hts : F.S.tm = F.S.sm) (hdp : F.S.am = F.S.dp) (hΔ : F.K1Delta = 0)
+private theorem k1c_core5 (hts : F.S.tm = F.S.sm) (hdp : F.S.am = F.S.dp) (hΔ : F.K1Delta = 0)
     (l : ℝ) (hl2 : l * F.a12 < F.a22)
     (hST : K1c5ST F.S.tm F.S.hm F.S.sp F.S.kp F.S.tp F.S.hp l) :
     IsRupert (Finset.univ.image x) := by
@@ -1633,7 +1633,7 @@ theorem k1c_core5 (hts : F.S.tm = F.S.sm) (hdp : F.S.am = F.S.dp) (hΔ : F.K1Del
       (Or.inr (Or.inr (Or.inl (Or.inl z04)))) (Or.inl (Or.inr ⟨z43, w43⟩))
 
 /-- Core of the four-corner rim of K1 (c). -/
-theorem k1c_core4 (hts : F.S.tm = F.S.sm) (hdp : F.S.am = F.S.dp) (hΔ : F.K1Delta = 0)
+private theorem k1c_core4 (hts : F.S.tm = F.S.sm) (hdp : F.S.am = F.S.dp) (hΔ : F.K1Delta = 0)
     (l : ℝ) (hl2 : l * F.a12 < F.a22)
     (hST : K1c4ST F.S.tm F.S.hm F.S.sp F.S.kp F.S.tp F.S.hp l) :
     IsRupert (Finset.univ.image x) := by
@@ -1693,14 +1693,14 @@ theorem k1c_core4 (hts : F.S.tm = F.S.sm) (hdp : F.S.am = F.S.dp) (hΔ : F.K1Del
       (Or.inr (Or.inr (Or.inr (Or.inr ⟨z32, w32⟩))))
 
 /-- Choice of the tilt `1 < l < A22/A12` avoiding one value. -/
-theorem k1c_tilt (hA : F.a12 < F.a22) (b : ℝ) :
+private theorem k1c_tilt (hA : F.a12 < F.a22) (b : ℝ) :
     ∃ l : ℝ, 1 < l ∧ l * F.a12 < F.a22 ∧ l ≠ b := by
   have hA0 : 0 < F.a12 := F.A12_pos
   have : (1 : ℝ) < F.a22 / F.a12 := by rw [lt_div_iff₀ hA0]; linarith only [hA]
   obtain ⟨l, h1, h2, h3, -⟩ := exists_Ioo_avoid this b b
   exact ⟨l, h1, by rwa [lt_div_iff₀ hA0] at h2, h3⟩
 
-theorem k1c_hab_lt (h : F.S.ap < F.S.bm) : F.S.hp * (1 - F.S.tm) < F.S.tp * F.S.hm := by
+private theorem k1c_hab_lt (h : F.S.ap < F.S.bm) : F.S.hp * (1 - F.S.tm) < F.S.tp * F.S.hm := by
   have h1 := mul_lt_mul_of_pos_right h (mul_pos F.S.tp_pos (sub_pos.2 F.S.tm_lt))
   have e1 := F.S.ap_mul; have e2 := F.S.bm_mul
   have q1 : F.S.hp * (1 - F.S.tm) = F.S.ap * (F.S.tp * (1 - F.S.tm)) := by
@@ -1709,7 +1709,7 @@ theorem k1c_hab_lt (h : F.S.ap < F.S.bm) : F.S.hp * (1 - F.S.tm) < F.S.tp * F.S.
     linear_combination (-F.S.tp) * e2
   rw [q1, q2]; exact h1
 
-theorem k1c_hab_gt (h : F.S.bm < F.S.ap) : F.S.tp * F.S.hm < F.S.hp * (1 - F.S.tm) := by
+private theorem k1c_hab_gt (h : F.S.bm < F.S.ap) : F.S.tp * F.S.hm < F.S.hp * (1 - F.S.tm) := by
   have h1 := mul_lt_mul_of_pos_right h (mul_pos F.S.tp_pos (sub_pos.2 F.S.tm_lt))
   have e1 := F.S.ap_mul; have e2 := F.S.bm_mul
   have q1 : F.S.hp * (1 - F.S.tm) = F.S.ap * (F.S.tp * (1 - F.S.tm)) := by
@@ -1718,7 +1718,7 @@ theorem k1c_hab_gt (h : F.S.bm < F.S.ap) : F.S.tp * F.S.hm < F.S.hp * (1 - F.S.t
     linear_combination (-F.S.tp) * e2
   rw [q1, q2]; exact h1
 
-theorem k1c_hab_eq (h : F.S.ap = F.S.bm) : F.S.hp * (1 - F.S.tm) = F.S.tp * F.S.hm := by
+private theorem k1c_hab_eq (h : F.S.ap = F.S.bm) : F.S.hp * (1 - F.S.tm) = F.S.tp * F.S.hm := by
   have e1 := F.S.ap_mul; have e2 := F.S.bm_mul
   rw [h] at e1
   linear_combination (-(1 - F.S.tm)) * e1 + F.S.tp * e2
@@ -1738,7 +1738,7 @@ theorem rimK1c_lt (hts : F.S.tm = F.S.sm) (hdp : F.S.am = F.S.dp) (hA : F.a12 < 
 
 /-- **K1 (c), `a+ > b-`**: rim `(m1+, xa, xb, m2+) = (1, 3, 5, 2)`, rest `{v, m1-, m2-}`; `rupert_rim4`,
 `Q4_eventually`. -/
-theorem rimK1c_gt (hts : F.S.tm = F.S.sm) (hdp : F.S.am = F.S.dp) (hA : F.a12 < F.a22)
+private theorem rimK1c_gt (hts : F.S.tm = F.S.sm) (hdp : F.S.am = F.S.dp) (hA : F.a12 < F.a22)
     (hΔ : F.K1Delta = 0) (hab : F.S.bm < F.S.ap) : IsRupert (Finset.univ.image x) := by
   obtain ⟨hkm, hkc, R⟩ := F.k1_facts hts hdp
   have hsp := F.S.sp_pos; have hsp1 := F.S.sp_lt; have hkp := F.S.kp_pos
@@ -1752,7 +1752,7 @@ theorem rimK1c_gt (hts : F.S.tm = F.S.sm) (hdp : F.S.am = F.S.dp) (hA : F.a12 < 
 (`λ` chosen off the root) the rim is `(v, m1+, xa, xb, m2+)` if `p > 0` and `(m1+, xa, xb, m2+)` if
 `p < 0`.  Proof: choose `λ`, split on the sign of `λ h s+ - (1-t) k+`, reuse the generic rim
 lemmas of the two other cases (state them over reals with `ap`, `bm` as parameters if needed). -/
-theorem rimK1c_eq (hts : F.S.tm = F.S.sm) (hdp : F.S.am = F.S.dp) (hA : F.a12 < F.a22)
+private theorem rimK1c_eq (hts : F.S.tm = F.S.sm) (hdp : F.S.am = F.S.dp) (hA : F.a12 < F.a22)
     (hΔ : F.K1Delta = 0) (hab : F.S.ap = F.S.bm) : IsRupert (Finset.univ.image x) := by
   obtain ⟨hkm, hkc, R⟩ := F.k1_facts hts hdp
   have hsp := F.S.sp_pos; have hsp1 := F.S.sp_lt; have hkp := F.S.kp_pos
@@ -1779,7 +1779,7 @@ set_option linter.unusedTactic false in
 set_option linter.unusedVariables false in
 set_option maxHeartbeats 4000000 in
 /-- ST table (cycle) of `T1'` (bare reals; tilt `e_y`, `σ = -1`, rim `(m1-, xa, m1+, m2+, xb, m2-)`). -/
-theorem t1pST_cyc {tm hm tp hp sp kp sm km : ℝ} (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp)
+private theorem t1pST_cyc {tm hm tp hp sp kp sm km : ℝ} (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp)
     (htm : 0 < tm) (htm1 : tm < 1) (hhm : 0 < hm) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km)
     (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hH : hp * tm = (1 - tp) * hm) (hE : tm * kp < hm) (hD : hm * (1 - sp) < tm * kp) (hts : tm < sm)
@@ -1833,7 +1833,7 @@ theorem t1pST_cyc {tm hm tp hp sp kp sm km : ℝ} (hsp : 0 < sp) (hsp1 : sp < 1)
     | (left; nlinarith only [a12, a13, a16, a18, a2, a3, a9, hD, hE, hH, hhm, hsm, hsm1, hsp, hsp1, htm, hts])
 
 set_option linter.unusedTactic false in
-theorem t1pST_rest {tm hm tp hp sp kp sm km : ℝ} (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp)
+private theorem t1pST_rest {tm hm tp hp sp kp sm km : ℝ} (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp)
     (htm : 0 < tm) (hhm : 0 < hm) (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km)
     (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hH : hp * tm = (1 - tp) * hm) (hE : tm * kp < hm) (hD : hm * (1 - sp) < tm * kp)

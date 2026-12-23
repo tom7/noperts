@@ -29,7 +29,7 @@ variable {x : Fin 7 → ℝ³}
 
 /-! ### pure scalar inequality: `z3 < z2` -/
 
-theorem z3lt {p q r g X Y i j k V : ℝ} (hp : 0 < p) (hq : q ≤ 1) (hr : 0 ≤ r) (hX : 0 < X) (hi : 0 ≤ i)
+private theorem z3lt {p q r g X Y i j k V : ℝ} (hp : 0 < p) (hq : q ≤ 1) (hr : 0 ≤ r) (hX : 0 < X) (hi : 0 ≤ i)
     (hj : 0 ≤ j) (hk : 0 ≤ k) (hV1 : V < 1) (hM : 0 < g * X - i ^ 2)
     (hcap : r * ((X + i) * j + (g + i) * k) < (p + q - 1) * (g * X - i ^ 2))
     (hγ : p * (g + j) ≤ (q + r - 1) * (Y + j)) (hiY : i < Y + j) :
@@ -86,14 +86,14 @@ theorem dsub (v w : Fin 7) (T : ℝ³) : ⟪x w - x v, T⟫ = ⟪x w - x 1, T⟫
 /-! ### rims -/
 
 def rmR : ZMod 5 → Fin 7 := ![0, 1, 2, 3, 4]
-theorem rmR_inj : Function.Injective rmR := by decide
-theorem rmR_cyc : S0xCycUD s0x_S24 rmR ({0, 2, 3, 6} : Finset (Fin 9)) {1, 4, 5, 7, 8} := by decide +kernel
-theorem rmR_ok : cnfRU 5 [[(1,0)], [(2,1)], [(3,2)], [(4,0)], [(4,1), (1,4)], [(4,2), (2,4)], [(4,3), (3,4)]] = true := by
+private theorem rmR_inj : Function.Injective rmR := by decide
+private theorem rmR_cyc : S0xCycUD s0x_S24 rmR ({0, 2, 3, 6} : Finset (Fin 9)) {1, 4, 5, 7, 8} := by decide +kernel
+private theorem rmR_ok : cnfRU 5 [[(1,0)], [(2,1)], [(3,2)], [(4,0)], [(4,1), (1,4)], [(4,2), (2,4)], [(4,3), (3,4)]] = true := by
   decide +kernel
-theorem rmS_ok : cnfRU 4 [[(1,0)], [(2,1)], [(3,0), (0,3)], [(3,1), (1,3)], [(3,2), (2,3)]] = true := by
+private theorem rmS_ok : cnfRU 4 [[(1,0)], [(2,1)], [(3,0), (0,3)], [(3,1), (1,3)], [(3,2), (2,3)]] = true := by
   decide +kernel
 
-theorem htri (b d e : ℝ³) (he : ∀ v w : Fin 7, v ≠ w → ⟪x w - x v, e⟫ ≠ 0) (v w : Fin 7) (hvw : v ≠ w) :
+private theorem htri (b d e : ℝ³) (he : ∀ v w : Fin 7, v ≠ w → ⟪x w - x v, e⟫ ≠ 0) (v w : Fin 7) (hvw : v ≠ w) :
     Zl100 x b d e v w ∨ Zl100 x b d e w v := by
   have h := lexpos3_dich (a := ⟪x w, b⟫ - ⟪x v, b⟫) (b := ⟪x w, d⟫ - ⟪x v, d⟫)
     (c := ⟪x w, e⟫ - ⟪x v, e⟫) (by rw [← inner_sub_left]; exact he v w hvw)
@@ -180,7 +180,7 @@ theorem Uq_eq (F : S0xFac 9 s0x_S24 x) : Uq F * fa F 3 = fb F 3 := by
   have := fa3_pos F; unfold fa at this
   field_simp
 
-theorem Uq_lt_one (F : S0xFac 9 s0x_S24 x) : Uq F < 1 := by
+private theorem Uq_lt_one (F : S0xFac 9 s0x_S24 x) : Uq F < 1 := by
   have h := Uq_eq F; have hp := fa3_pos F
   have : fb F 3 < fa F 3 := by
     unfold fb fa; rw [F.zero 3 0 (by decide)]; linarith [F.neg 3 2 (by decide)]
@@ -193,7 +193,7 @@ theorem Vq_lt_one (F : S0xFac 9 s0x_S24 x) : Vq F < 1 := by
   by_contra hc; have hc := not_lt.1 hc; nlinarith
 
 /-- vertex `v` on facet 3: `Yf v 0 + Yf v 1 U + Yf v 2 V = 1` -/
-theorem relv (F : S0xFac 9 s0x_S24 x) (v : Fin 7) (hv : F.f 3 (x v) = 0) :
+private theorem relv (F : S0xFac 9 s0x_S24 x) (v : Fin 7) (hv : F.f 3 (x v) = 0) :
     Yf x v 0 + Yf x v 1 * Uq F + Yf x v 2 * Vq F = 1 := by
   have h := coordf F 3 v
   have hp := fa3_pos F
@@ -208,21 +208,21 @@ theorem relv (F : S0xFac 9 s0x_S24 x) (v : Fin 7) (hv : F.f 3 (x v) = 0) :
   · exact absurd h1 hp.ne'
   · linarith
 
-theorem rel5 (F : S0xFac 9 s0x_S24 x) : Yf x 5 0 + Yf x 5 1 * Uq F + Yf x 5 2 * Vq F = 1 :=
+private theorem rel5 (F : S0xFac 9 s0x_S24 x) : Yf x 5 0 + Yf x 5 1 * Uq F + Yf x 5 2 * Vq F = 1 :=
   relv F 5 (F.zero 3 5 (by decide))
-theorem rel4 (F : S0xFac 9 s0x_S24 x) : Yf x 4 0 + Yf x 4 1 * Uq F + Yf x 4 2 * Vq F = 1 :=
+private theorem rel4 (F : S0xFac 9 s0x_S24 x) : Yf x 4 0 + Yf x 4 1 * Uq F + Yf x 4 2 * Vq F = 1 :=
   relv F 4 (F.zero 3 4 (by decide))
 
 /-! ### facet values at `T = V A - C` -/
 
-theorem nT0 (F : S0xFac 9 s0x_S24 x) (V : ℝ) : 0 < ⟪F.N 0, dirv x V 0 (-1)⟫ := by
+private theorem nT0 (F : S0xFac 9 s0x_S24 x) (V : ℝ) : 0 < ⟪F.N 0, dirv x V 0 (-1)⟫ := by
   rw [fdir, F.zero 0 0 (by decide), F.zero 0 1 (by decide)]
   nlinarith [F.neg 0 6 (by decide)]
 
-theorem nT1 (F : S0xFac 9 s0x_S24 x) (V : ℝ) : ⟪F.N 1, dirv x V 0 (-1)⟫ = 0 := by
+private theorem nT1 (F : S0xFac 9 s0x_S24 x) (V : ℝ) : ⟪F.N 1, dirv x V 0 (-1)⟫ = 0 := by
   rw [fdir, F.zero 1 0 (by decide), F.zero 1 1 (by decide), F.zero 1 6 (by decide)]; ring
 
-theorem nT3 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 3, dirv x (Vq F) 0 (-1)⟫ = 0 := by
+private theorem nT3 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 3, dirv x (Vq F) 0 (-1)⟫ = 0 := by
   have h := Vq_eq F
   rw [fdir]; unfold fa fc at h
   linear_combination h
@@ -231,24 +231,24 @@ theorem nT4 (F : S0xFac 9 s0x_S24 x) (V : ℝ) (hV1 : V < 1) : ⟪F.N 4, dirv x 
   rw [fdir, F.zero 4 0 (by decide), F.zero 4 6 (by decide)]
   nlinarith [mul_pos (sub_pos.2 hV1) (neg_pos.2 (F.neg 4 1 (by decide)))]
 
-theorem nT5 (F : S0xFac 9 s0x_S24 x) (V : ℝ) (hV : 0 < V) : ⟪F.N 5, dirv x V 0 (-1)⟫ < 0 := by
+private theorem nT5 (F : S0xFac 9 s0x_S24 x) (V : ℝ) (hV : 0 < V) : ⟪F.N 5, dirv x V 0 (-1)⟫ < 0 := by
   rw [fdir, F.zero 5 1 (by decide), F.zero 5 6 (by decide)]
   nlinarith [mul_pos hV (neg_pos.2 (F.neg 5 0 (by decide)))]
 
-theorem nT7 (F : S0xFac 9 s0x_S24 x) (V : ℝ) (hV : 0 ≤ V) (hw : 0 < omega3 x) :
+private theorem nT7 (F : S0xFac 9 s0x_S24 x) (V : ℝ) (hV : 0 ≤ V) (hw : 0 < omega3 x) :
     ⟪F.N 7, dirv x V 0 (-1)⟫ < 0 := by
   have h7 := p3_fac7 F
   have hn := F.neg 7 1 (by decide)
   rw [fdir, F.zero 7 6 (by decide), h7]
   nlinarith [mul_nonneg (mul_nonneg hV hw.le) (neg_nonneg.2 hn.le)]
 
-theorem nT8 (F : S0xFac 9 s0x_S24 x) (V : ℝ) (hV : 0 < V) (hV1 : V < 1) :
+private theorem nT8 (F : S0xFac 9 s0x_S24 x) (V : ℝ) (hV : 0 < V) (hV1 : V < 1) :
     ⟪F.N 8, dirv x V 0 (-1)⟫ < 0 := by
   rw [fdir, F.zero 8 6 (by decide)]
   nlinarith [mul_neg_of_pos_of_neg hV (F.neg 8 0 (by decide)),
     mul_neg_of_pos_of_neg (sub_pos.2 hV1) (F.neg 8 1 (by decide))]
 
-theorem nT2 (F : S0xFac 9 s0x_S24 x) (he : 0 < Yf x 5 1) (hf : 0 < Yf x 5 2) :
+private theorem nT2 (F : S0xFac 9 s0x_S24 x) (he : 0 < Yf x 5 1) (hf : 0 < Yf x 5 2) :
     0 < ⟪F.N 2, dirv x (Vq F) 0 (-1)⟫ := by
   have h := coordf F 2 5
   have h5 := rel5 F
@@ -277,10 +277,10 @@ theorem dep10 (T : ℝ³) (a b : Fin 7) : ⟪x a - x 1, T⟫ - ⟪x b - x 1, T�
 
 /-! ### mirror Gram -/
 
-theorem mgm00 (x : Fin 7 → ℝ³) : Gm (x ∘ Sym.pi24) 0 0 = Gm x 0 0 := by simp [Gm, frameGram, Sym.pi24]
-theorem mgm11 (x : Fin 7 → ℝ³) : Gm (x ∘ Sym.pi24) 1 1 = Gm x 2 2 := by simp [Gm, frameGram, Sym.pi24]
-theorem mgm01 (x : Fin 7 → ℝ³) : Gm (x ∘ Sym.pi24) 0 1 = Gm x 0 2 := by simp [Gm, frameGram, Sym.pi24]
-theorem mgm12 (x : Fin 7 → ℝ³) : Gm (x ∘ Sym.pi24) 1 2 = Gm x 1 2 := by
+private theorem mgm00 (x : Fin 7 → ℝ³) : Gm (x ∘ Sym.pi24) 0 0 = Gm x 0 0 := by simp [Gm, frameGram, Sym.pi24]
+private theorem mgm11 (x : Fin 7 → ℝ³) : Gm (x ∘ Sym.pi24) 1 1 = Gm x 2 2 := by simp [Gm, frameGram, Sym.pi24]
+private theorem mgm01 (x : Fin 7 → ℝ³) : Gm (x ∘ Sym.pi24) 0 1 = Gm x 0 2 := by simp [Gm, frameGram, Sym.pi24]
+private theorem mgm12 (x : Fin 7 → ℝ³) : Gm (x ∘ Sym.pi24) 1 2 = Gm x 1 2 := by
   simp [Gm, frameGram, Sym.pi24]; exact real_inner_comm _ _
 
 /-- the pointwise scalar inputs of `LH` -/
@@ -297,7 +297,7 @@ theorem cap3 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : LH x F s t) :
   rw [← mul_div_assoc, div_lt_iff₀ hM] at h1
   nlinarith [h1]
 
-theorem Ypos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : LH x F s t) : 0 < Gm x 2 2 := by
+private theorem Ypos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : LH x F s t) : 0 < Gm x 2 2 := by
   have := (A81.ingredients (Sym.sym24 F) (lh_mirror h).cr (lh_mirror h).q1 (lh_mirror h).r1).2.2.1
   rwa [mgm11] at this
 

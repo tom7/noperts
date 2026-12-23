@@ -327,7 +327,7 @@ theorem isRupert_edge_coords_chord (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V
 
 set_option maxHeartbeats 4000000 in
 /-- **Lemma T′ over an edge, the edge vertical**, with `v` below `w`. -/
-theorem isRupert_facets_edge_vertical_lt_chord (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) (hvw : v 2 < w 2)
+private theorem isRupert_facets_edge_vertical_lt_chord (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) (hvw : v 2 < w 2)
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hint : Q1 ∩ Q2 = {v, w}) (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ)
     (z1 : ∀ p ∈ Q1, f1 p = 0) (n1 : ∀ p ∈ V, p ∉ Q1 → f1 p < 0)
     (z2 : ∀ p ∈ Q2, f2 p = 0) (n2 : ∀ p ∈ V, p ∉ Q2 → f2 p < 0)

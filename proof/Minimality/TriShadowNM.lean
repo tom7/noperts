@@ -34,7 +34,7 @@ chain (apex at `0`, the far end `P` at `m`), positions `m + 1`, `m + 2` the midd
 `M1`, `M2`, position `m + 3` the far end `Q` of the second chain, whose reversed chain occupies
 `m + 3, …, m + n + 2` (then the apex again).  No position is a local minimum except `m + 1`,
 `m + 2`, and these cannot both be. -/
-theorem nm_localMin_unique {m n : ℕ} (hm : 1 ≤ m) (hn : 1 ≤ n)
+private theorem nm_localMin_unique {m n : ℕ} (hm : 1 ≤ m) (hn : 1 ≤ n)
     (w : ZMod (m + n + 3) → ℝ)
     (hchain1 : ∀ l : ℕ, 1 ≤ l → l < m →
       w ((l - 1 : ℕ) : ZMod (m + n + 3)) < w (l : ZMod (m + n + 3)) ∨
@@ -105,7 +105,7 @@ theorem nm_localMin_unique {m n : ℕ} (hm : 1 ≤ m) (hn : 1 ≤ n)
 
 /-- A concave chain has no weak interior local minimum: the three points `x0 < x1 < x2` with
 the middle one on the `s`-side of the chord. -/
-theorem chain_notmin {s x0 x1 x2 y0 y1 y2 : ℝ} (h01 : x0 < x1) (h12 : x1 < x2)
+private theorem chain_notmin {s x0 x1 x2 y0 y1 y2 : ℝ} (h01 : x0 < x1) (h12 : x1 < x2)
     (hside : s * ((x1 - x0) * (y2 - y0) - (y1 - y0) * (x2 - x0)) < 0) :
     s * y0 < s * y1 ∨ s * y2 < s * y1 := by
   by_contra hcon
@@ -126,7 +126,7 @@ def NmSeq (m n : ℕ) (s : ℝ) (z : ZMod (m + n + 3) → ℝ) : Prop :=
     (s * z (1 : ZMod (m + n + 3)) < s * z (0 : ZMod (m + n + 3)) ∨
       s * z ((m + n + 2 : ℕ) : ZMod (m + n + 3)) < s * z (0 : ZMod (m + n + 3)))
 
-theorem isOpen_nmSeq (m n : ℕ) (s : ℝ) : IsOpen {z | NmSeq m n s z} := by
+private theorem isOpen_nmSeq (m n : ℕ) (s : ℝ) : IsOpen {z | NmSeq m n s z} := by
   have c : ∀ a : ZMod (m + n + 3), Continuous fun z : ZMod (m + n + 3) → ℝ => s * z a :=
     fun a => continuous_const.mul (continuous_apply a)
   have e : {z | NmSeq m n s z} =
@@ -150,7 +150,7 @@ theorem isOpen_nmSeq (m n : ℕ) (s : ℝ) : IsOpen {z | NmSeq m n s z} := by
   · exact (isOpen_lt (c _) (c _)).union (isOpen_lt (c _) (c _))
   · exact (isOpen_lt (c _) (c _)).union (isOpen_lt (c _) (c _))
 
-theorem nmSeq_smul {m n : ℕ} {s : ℝ} {z : ZMod (m + n + 3) → ℝ} {c : ℝ} (hc : 0 < c)
+private theorem nmSeq_smul {m n : ℕ} {s : ℝ} {z : ZMod (m + n + 3) → ℝ} {c : ℝ} (hc : 0 < c)
     (h : NmSeq m n s z) : NmSeq m n s (fun i => c * z i) := by
   have k : ∀ a b : ZMod (m + n + 3), s * z a < s * z b → s * (c * z a) < s * (c * z b) := by
     intro a b hab
@@ -160,7 +160,7 @@ theorem nmSeq_smul {m n : ℕ} {s : ℝ} {z : ZMod (m + n + 3) → ℝ} {c : ℝ
   exact ⟨fun l hl => (h1 l hl).imp (k _ _) (k _ _), k _ _ h2, k _ _ h3,
     fun l hl => (h4 l hl).imp (k _ _) (k _ _), h5.imp (k _ _) (k _ _)⟩
 
-theorem nmSeq_localMin {m n : ℕ} (hm : 1 ≤ m) (hn : 1 ≤ n) {s : ℝ}
+private theorem nmSeq_localMin {m n : ℕ} (hm : 1 ≤ m) (hn : 1 ≤ n) {s : ℝ}
     {z : ZMod (m + n + 3) → ℝ} (h : NmSeq m n s z) :
     ∀ a b : ZMod (m + n + 3), (-s) * z (a - 1) < (-s) * z a → (-s) * z (a + 1) < (-s) * z a →
       (-s) * z (b - 1) < (-s) * z b → (-s) * z (b + 1) < (-s) * z b → a = b := by

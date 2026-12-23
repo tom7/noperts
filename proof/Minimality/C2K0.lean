@@ -36,7 +36,7 @@ variable {x : Fin 7 → ℝ³}
 
 /-! ### Generic tilt closer -/
 
-theorem ev_inner_pos {v w d : ℝ³} (h : 0 < ⟪v, w⟫ ∨ (⟪v, w⟫ = 0 ∧ 0 < ⟪v, d⟫)) :
+private theorem ev_inner_pos {v w d : ℝ³} (h : 0 < ⟪v, w⟫ ∨ (⟪v, w⟫ = 0 ∧ 0 < ⟪v, d⟫)) :
     ∀ᶠ ε : ℝ in 𝓝[>] 0, 0 < ⟪v, w + ε • d⟫ := by
   have e : ∀ ε : ℝ, ⟪v, w + ε • d⟫ = ⟪v, w⟫ + ⟪v, d⟫ * ε := fun ε => by
     rw [inner_add_right, real_inner_smul_right]; ring
@@ -44,7 +44,7 @@ theorem ev_inner_pos {v w d : ℝ³} (h : 0 < ⟪v, w⟫ ∨ (⟪v, w⟫ = 0 ∧
   · exact (Belt.ev_pos _ _ h).mono fun ε hε => by rw [e]; exact hε
   · exact Belt.ev_gt0.mono fun ε hε => by rw [e, h0, zero_add]; exact mul_pos h hε
 
-theorem ev_depth_lt {a b w d : ℝ³} (h : ⟪a, w⟫ < ⟪b, w⟫ ∨ (⟪a, w⟫ = ⟪b, w⟫ ∧ ⟪a, d⟫ < ⟪b, d⟫)) :
+private theorem ev_depth_lt {a b w d : ℝ³} (h : ⟪a, w⟫ < ⟪b, w⟫ ∨ (⟪a, w⟫ = ⟪b, w⟫ ∧ ⟪a, d⟫ < ⟪b, d⟫)) :
     ∀ᶠ ε : ℝ in 𝓝[>] 0, ⟪a, w + ε • d⟫ < ⟪b, w + ε • d⟫ := by
   have h' : 0 < ⟪b - a, w⟫ ∨ (⟪b - a, w⟫ = 0 ∧ 0 < ⟪b - a, d⟫) := by
     simp only [inner_sub_left]
@@ -74,18 +74,18 @@ theorem lexAny_of_tilt {k : ℕ} [NeZero k] (hk : 4 ≤ k) (F : S0xFac 9 s0x_S24
 
 /-! ### Facet `0345` at `k = 0` -/
 
-theorem k_eq (F : S0xFac 9 s0x_S24 x) (hk : ⟪F.N 3, C2E9.bE9 x⟫ = 0) :
+private theorem k_eq (F : S0xFac 9 s0x_S24 x) (hk : ⟪F.N 3, C2E9.bE9 x⟫ = 0) :
     -F.f 3 (x 1) + omega3 x * (F.f 3 (x 2) - F.f 3 (x 1)) = 0 := by
   rw [← K1Switch.k3_eq F]; exact hk
 
-theorem e3_eq (F : S0xFac 9 s0x_S24 x) :
+private theorem e3_eq (F : S0xFac 9 s0x_S24 x) :
     0 = F.f 3 (x 1) + oblX0 x 3 * (0 - F.f 3 (x 1)) + oblX2 x 3 * (F.f 3 (x 2) - F.f 3 (x 1)) +
       oblX6 x 3 * (F.f 3 (x 6) - F.f 3 (x 1)) := by
   have e3 := T24.M4.fac_eval F 3 3
   rw [F.zero 3 3 (by decide), F.zero 3 0 (by decide)] at e3
   exact e3
 
-theorem e5_eq (F : S0xFac 9 s0x_S24 x) :
+private theorem e5_eq (F : S0xFac 9 s0x_S24 x) :
     0 = F.f 3 (x 1) + oblX0 x 5 * (0 - F.f 3 (x 1)) + oblX2 x 5 * (F.f 3 (x 2) - F.f 3 (x 1)) +
       oblX6 x 5 * (F.f 3 (x 6) - F.f 3 (x 1)) := by
   have e5 := T24.M4.fac_eval F 3 5
@@ -93,7 +93,7 @@ theorem e5_eq (F : S0xFac 9 s0x_S24 x) :
   exact e5
 
 /-- `r (α + o γ) = α (1 + o)` at `k = 0` (`1 + oZ = (1 + o)/r`). -/
-theorem gam_id (F : S0xFac 9 s0x_S24 x) (hk : ⟪F.N 3, C2E9.bE9 x⟫ = 0) :
+private theorem gam_id (F : S0xFac 9 s0x_S24 x) (hk : ⟪F.N 3, C2E9.bE9 x⟫ = 0) :
     oblX6 x 3 * (-F.f 3 (x 1) + omega3 x * (F.f 3 (x 6) - F.f 3 (x 1))) =
       (-F.f 3 (x 1)) * (1 + omega3 x) := by
   have e3 := e3_eq F
@@ -101,7 +101,7 @@ theorem gam_id (F : S0xFac 9 s0x_S24 x) (hk : ⟪F.N 3, C2E9.bE9 x⟫ = 0) :
   have hop := C2E36.omega3_mul_X0 F
   linear_combination (-omega3 x) * e3 + (-oblX2 x 3) * hk' + F.f 3 (x 1) * hop
 
-theorem A1_pos (F : S0xFac 9 s0x_S24 x) (hr : 1 < oblX6 x 3) (hk : ⟪F.N 3, C2E9.bE9 x⟫ = 0) :
+private theorem A1_pos (F : S0xFac 9 s0x_S24 x) (hr : 1 < oblX6 x 3) (hk : ⟪F.N 3, C2E9.bE9 x⟫ = 0) :
     0 < -F.f 3 (x 1) + omega3 x * (F.f 3 (x 6) - F.f 3 (x 1)) := by
   have e := gam_id F hk
   have ho := C2E9.omega3_pos_of_r F hr
@@ -111,7 +111,7 @@ theorem A1_pos (F : S0xFac 9 s0x_S24 x) (hr : 1 < oblX6 x 3) (hk : ⟪F.N 3, C2E
   exact pos_of_mul_pos_right this (by linarith)
 
 /-- `0345` up along `vT` at `k = 0`. -/
-theorem n3_vT (F : S0xFac 9 s0x_S24 x) (hr : 1 < oblX6 x 3) (hk : ⟪F.N 3, C2E9.bE9 x⟫ = 0) :
+private theorem n3_vT (F : S0xFac 9 s0x_S24 x) (hr : 1 < oblX6 x 3) (hk : ⟪F.N 3, C2E9.bE9 x⟫ = 0) :
     0 < ⟪F.N 3, C2E9.vT x⟫ := by
   have hA := A1_pos F hr hk
   have hk' := k_eq F hk
@@ -123,7 +123,7 @@ theorem n3_vT (F : S0xFac 9 s0x_S24 x) (hr : 1 < oblX6 x 3) (hk : ⟪F.N 3, C2E9
   exact pos_of_mul_pos_right this ho.le
 
 /-- `0345` down along `x2 - x6` at `k = 0`. -/
-theorem n3_26 (F : S0xFac 9 s0x_S24 x) (hr : 1 < oblX6 x 3) (hk : ⟪F.N 3, C2E9.bE9 x⟫ = 0) :
+private theorem n3_26 (F : S0xFac 9 s0x_S24 x) (hr : 1 < oblX6 x 3) (hk : ⟪F.N 3, C2E9.bE9 x⟫ = 0) :
     ⟪F.N 3, x 2 - x 6⟫ < 0 := by
   have hA := A1_pos F hr hk
   have hk' := k_eq F hk
@@ -194,7 +194,7 @@ theorem crownB_k0_false {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (C : C2Asm.C2Ctx x 
 
 /-! ### Quad decomposition of depths -/
 
-theorem quad_depth (F : S0xFac 9 s0x_S24 x) :
+private theorem quad_depth (F : S0xFac 9 s0x_S24 x) :
     ∃ s t : ℝ, 0 < s ∧ 0 < t ∧ ∀ w : ℝ³,
       ⟪x 3, w⟫ - ⟪x 0, w⟫ = s * (⟪x 4, w⟫ - ⟪x 0, w⟫) + t * (⟪x 5, w⟫ - ⟪x 0, w⟫) := by
   obtain ⟨s, t, hs, ht, -, hdec⟩ := Minimality.T24.RimFromSigns.lemmaM_quad_decomp F
@@ -206,8 +206,8 @@ theorem quad_depth (F : S0xFac 9 s0x_S24 x) :
 
 /-- rim `0-1-2-3-5` (up `012, 025, 235`) -/
 def rimD : ZMod 5 → Fin 7 := ![0, 1, 2, 3, 5]
-theorem rimD_inj : Function.Injective rimD := by decide
-theorem rimD_cyc : S0xCycUD s0x_S24 rimD {0, 2, 6} {1, 3, 4, 5, 7, 8} := by decide +kernel
+private theorem rimD_inj : Function.Injective rimD := by decide
+private theorem rimD_cyc : S0xCycUD s0x_S24 rimD {0, 2, 6} {1, 3, 4, 5, 7, 8} := by decide +kernel
 
 theorem d_close (F : S0xFac 9 s0x_S24 x) (hr : 1 < oblX6 x 3) (hk : ⟪F.N 3, C2E9.bE9 x⟫ = 0)
     (htie : ⟪x 0, C2E9.bE9 x⟫ = ⟪x 2, C2E9.bE9 x⟫) (hz0 : 0 < ⟪x 0, C2E9.bE9 x⟫ - ⟪x 1, C2E9.bE9 x⟫)
@@ -246,7 +246,7 @@ theorem d_close (F : S0xFac 9 s0x_S24 x) (hr : 1 < oblX6 x 3) (hk : ⟪F.N 3, C2
 
 /-! ### The key identity at `k = 0` -/
 
-theorem s5_id (F : S0xFac 9 s0x_S24 x) (hk : ⟪F.N 3, C2E9.bE9 x⟫ = 0) :
+private theorem s5_id (F : S0xFac 9 s0x_S24 x) (hk : ⟪F.N 3, C2E9.bE9 x⟫ = 0) :
     omega3 x * (oblX6 x 3 * (oblX0 x 5 - 1) - oblX6 x 5 * (oblX0 x 3 - 1)) =
       oblX6 x 3 * oblX2 x 5 - oblX6 x 5 * oblX2 x 3 := by
   have e3 := e3_eq F
@@ -281,7 +281,7 @@ theorem key_k0 (F : S0xFac 9 s0x_S24 x) (hk : ⟪F.N 3, C2E9.bE9 x⟫ = 0) (v : 
   linear_combination (omega3 x * oblX6 x 3) * e50 - (omega3 x * oblX6 x 5) * e30 +
     (omega3 x * oblX6 x 3) * h5 - (omega3 x * oblX6 x 5) * h3 + ⟪x 0 - x 1, v⟫ * hs
 
-theorem ref_pos (F : S0xFac 9 s0x_S24 x) (hr : 1 < oblX6 x 3) (hk : ⟪F.N 3, C2E9.bE9 x⟫ = 0) :
+private theorem ref_pos (F : S0xFac 9 s0x_S24 x) (hr : 1 < oblX6 x 3) (hk : ⟪F.N 3, C2E9.bE9 x⟫ = 0) :
     0 < oblX6 x 3 * oblX2 x 5 - oblX6 x 5 * oblX2 x 3 := by
   have T := T24.M4.type24OfFac F
   have hf : 0 < oblX6 x 5 := T.X6_pos (v := 5) (by decide)
@@ -317,7 +317,7 @@ theorem f_lt_r (F : S0xFac 9 s0x_S24 x) (hr : 1 < oblX6 x 3) (hk : ⟪F.N 3, C2E
 /-! ### `u = <x3 - x0, E>` -/
 
 /-- `α u = r (o γ A0 + α ε6)` on the tie (`A0 = <x2 - x1, E>`, `ε6 = <x6 - x1, E>`). -/
-theorem u_id (F : S0xFac 9 s0x_S24 x) (hk : ⟪F.N 3, C2E9.bE9 x⟫ = 0)
+private theorem u_id (F : S0xFac 9 s0x_S24 x) (hk : ⟪F.N 3, C2E9.bE9 x⟫ = 0)
     (htie : ⟪x 0, C2E9.bE9 x⟫ = ⟪x 2, C2E9.bE9 x⟫) :
     (-F.f 3 (x 1)) * ⟪x 3 - x 0, x 2 - x 0⟫ =
       oblX6 x 3 * (omega3 x * (F.f 3 (x 6) - F.f 3 (x 1)) * ⟪x 2 - x 1, x 2 - x 0⟫ +
@@ -335,8 +335,8 @@ theorem u_id (F : S0xFac 9 s0x_S24 x) (hk : ⟪F.N 3, C2E9.bE9 x⟫ = 0)
 
 /-- rim `0-2-6-3-5` (up `025, 235, 236`) -/
 def rimA : ZMod 5 → Fin 7 := ![2, 6, 3, 5, 0]
-theorem rimA_inj : Function.Injective rimA := by decide
-theorem rimA_cyc : S0xCycUD s0x_S24 rimA {2, 6, 7} {0, 1, 3, 4, 5, 8} := by decide +kernel
+private theorem rimA_inj : Function.Injective rimA := by decide
+private theorem rimA_cyc : S0xCycUD s0x_S24 rimA {2, 6, 7} {0, 1, 3, 4, 5, 8} := by decide +kernel
 
 theorem a_close (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hr : 1 < oblX6 x 3)
     (hk : ⟪F.N 3, C2E9.bE9 x⟫ = 0)
@@ -420,7 +420,7 @@ theorem a_close (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hr : 1 < oblX6 x 3)
 
 /-! ### (b): `u > 0`, `346` down at `E`, `z3 < z6` at `E` -/
 
-theorem z5_lt_z3_E (F : S0xFac 9 s0x_S24 x) (hr : 1 < oblX6 x 3) (hk : ⟪F.N 3, C2E9.bE9 x⟫ = 0)
+private theorem z5_lt_z3_E (F : S0xFac 9 s0x_S24 x) (hr : 1 < oblX6 x 3) (hk : ⟪F.N 3, C2E9.bE9 x⟫ = 0)
     (htie : ⟪x 0, C2E9.bE9 x⟫ = ⟪x 2, C2E9.bE9 x⟫) (hu : 0 < ⟪x 3 - x 0, x 2 - x 0⟫) :
     ⟪x 5, x 2 - x 0⟫ < ⟪x 3, x 2 - x 0⟫ := by
   have ho := C2E9.omega3_pos_of_r F hr
@@ -452,8 +452,8 @@ theorem b_close (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (h346 : ⟪F.N 8, x 2 - x 
 
 /-- rim `0-5-3-6-1` rotated to `3-6-1-0-5` (up `012, 025, 126, 235, 236`) -/
 def rimE : ZMod 5 → Fin 7 := ![3, 6, 1, 0, 5]
-theorem rimE_inj : Function.Injective rimE := by decide
-theorem rimE_cyc : S0xCycUD s0x_S24 rimE {0, 2, 5, 6, 7} {1, 3, 4, 8} := by decide +kernel
+private theorem rimE_inj : Function.Injective rimE := by decide
+private theorem rimE_cyc : S0xCycUD s0x_S24 rimE {0, 2, 5, 6, 7} {1, 3, 4, 8} := by decide +kernel
 
 theorem e_close (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hr : 1 < oblX6 x 3)
     (hk : ⟪F.N 3, C2E9.bE9 x⟫ = 0) (h62 : ⟪x 6, C2E9.bE9 x⟫ < ⟪x 2, C2E9.bE9 x⟫)
@@ -526,14 +526,14 @@ theorem e_close (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hr : 1 < oblX6 x 3)
 
 /-! ### (c): `u = 0`, edge view `w = x5 - x0` (A7 sec. 3, last part) -/
 
-theorem e4_eq (F : S0xFac 9 s0x_S24 x) :
+private theorem e4_eq (F : S0xFac 9 s0x_S24 x) :
     0 = F.f 3 (x 1) + oblX0 x 4 * (0 - F.f 3 (x 1)) + oblX2 x 4 * (F.f 3 (x 2) - F.f 3 (x 1)) +
       oblX6 x 4 * (F.f 3 (x 6) - F.f 3 (x 1)) := by
   have e4 := T24.M4.fac_eval F 3 4
   rw [F.zero 3 4 (by decide), F.zero 3 0 (by decide)] at e4
   exact e4
 
-theorem s4_id (F : S0xFac 9 s0x_S24 x) (hk : ⟪F.N 3, C2E9.bE9 x⟫ = 0) :
+private theorem s4_id (F : S0xFac 9 s0x_S24 x) (hk : ⟪F.N 3, C2E9.bE9 x⟫ = 0) :
     omega3 x * (oblX6 x 3 * (oblX0 x 4 - 1) - oblX6 x 4 * (oblX0 x 3 - 1)) =
       oblX6 x 3 * oblX2 x 4 - oblX6 x 4 * oblX2 x 3 := by
   have e3 := e3_eq F
@@ -548,7 +548,7 @@ theorem s4_id (F : S0xFac 9 s0x_S24 x) (hk : ⟪F.N 3, C2E9.bE9 x⟫ = 0) :
   · linarith
 
 /-- Key identity for `x4` (`k = 0`). -/
-theorem key4 (F : S0xFac 9 s0x_S24 x) (hk : ⟪F.N 3, C2E9.bE9 x⟫ = 0) (v : ℝ³) :
+private theorem key4 (F : S0xFac 9 s0x_S24 x) (hk : ⟪F.N 3, C2E9.bE9 x⟫ = 0) (v : ℝ³) :
     omega3 x * (oblX6 x 3 * ⟪x 4 - x 0, v⟫ - oblX6 x 4 * ⟪x 3 - x 0, v⟫) =
       (oblX6 x 3 * oblX2 x 4 - oblX6 x 4 * oblX2 x 3) * ⟪C2E9.bE9 x, v⟫ := by
   have hs := s4_id F hk
@@ -565,7 +565,7 @@ theorem key4 (F : S0xFac 9 s0x_S24 x) (hk : ⟪F.N 3, C2E9.bE9 x⟫ = 0) (v : �
     (omega3 x * oblX6 x 3) * h4 - (omega3 x * oblX6 x 4) * h3 + ⟪x 0 - x 1, v⟫ * hs
 
 /-- `r (x6 - x0) = D + (r - 1) E - p H` (no `k = 0` needed). -/
-theorem x6_id (F : S0xFac 9 s0x_S24 x) (v : ℝ³) :
+private theorem x6_id (F : S0xFac 9 s0x_S24 x) (v : ℝ³) :
     oblX6 x 3 * ⟪x 6 - x 0, v⟫ =
       ⟪x 3 - x 0, v⟫ + (oblX6 x 3 - 1) * ⟪x 2 - x 0, v⟫ - oblX0 x 3 * ⟪C2E9.bE9 x, v⟫ := by
   have hop := C2E36.omega3_mul_X0 F
@@ -581,7 +581,7 @@ theorem x6_id (F : S0xFac 9 s0x_S24 x) (v : ℝ³) :
   linear_combination oblX6 x 3 * e60 - e30 - (oblX6 x 3 - 1) * e20 + oblX0 x 3 * eH - h3 +
     ⟪x 2 - x 1, v⟫ * hop
 
-theorem c_lt_r_k0 (F : S0xFac 9 s0x_S24 x) (hr : 1 < oblX6 x 3) (hk : ⟪F.N 3, C2E9.bE9 x⟫ = 0) :
+private theorem c_lt_r_k0 (F : S0xFac 9 s0x_S24 x) (hr : 1 < oblX6 x 3) (hk : ⟪F.N 3, C2E9.bE9 x⟫ = 0) :
     oblX6 x 4 < oblX6 x 3 := by
   have ho := C2E9.omega3_pos_of_r F hr
   have ht := Minimality.VV03.t_pos F
@@ -597,7 +597,7 @@ theorem c_lt_r_k0 (F : S0xFac 9 s0x_S24 x) (hr : 1 < oblX6 x 3) (hk : ⟪F.N 3, 
   by_contra hc; push Not at hc
   nlinarith [mul_pos ht (neg_pos.2 n8), mul_nonneg ho.le (mul_nonneg (sub_nonneg.2 hc) (neg_pos.2 f80).le)]
 
-theorem d_gt_one (F : S0xFac 9 s0x_S24 x) (hr : 1 < oblX6 x 3) (hk : ⟪F.N 3, C2E9.bE9 x⟫ = 0)
+private theorem d_gt_one (F : S0xFac 9 s0x_S24 x) (hr : 1 < oblX6 x 3) (hk : ⟪F.N 3, C2E9.bE9 x⟫ = 0)
     (ha : 1 < oblX0 x 4) : 1 < oblX0 x 5 := by
   have e4 := e4_eq F
   have e5 := e5_eq F
@@ -624,7 +624,7 @@ theorem d_gt_one (F : S0xFac 9 s0x_S24 x) (hr : 1 < oblX6 x 3) (hk : ⟪F.N 3, C
   nlinarith [mul_pos hf (sub_pos.2 ha), mul_nonneg hc.le (sub_nonneg.2 hd)]
 
 /-- `236` up at `w = x5 - x0` (value `f (1 + oZ) > 0`). -/
-theorem n7_w (F : S0xFac 9 s0x_S24 x) (hr : 1 < oblX6 x 3) (hk : ⟪F.N 3, C2E9.bE9 x⟫ = 0) :
+private theorem n7_w (F : S0xFac 9 s0x_S24 x) (hr : 1 < oblX6 x 3) (hk : ⟪F.N 3, C2E9.bE9 x⟫ = 0) :
     0 < ⟪F.N 7, x 5 - x 0⟫ := by
   have ev7 := T24.M4.fac_eval F 7 5
   rw [F.zero 7 2 (by decide), F.zero 7 6 (by decide)] at ev7
@@ -644,7 +644,7 @@ theorem n7_w (F : S0xFac 9 s0x_S24 x) (hr : 1 < oblX6 x 3) (hk : ⟪F.N 3, C2E9.
     rw [h]; nlinarith [mul_pos (mul_pos hf (neg_pos.2 (F.neg 7 1 (by decide)))) hA]
   exact pos_of_mul_pos_right this hα.le
 
-theorem lexPos3_neg {a b c : ℝ} (hc : 0 < c) (h : ¬ LexPos3 a b c) : LexPos3 (-a) (-b) (-c) := by
+private theorem lexPos3_neg {a b c : ℝ} (hc : 0 < c) (h : ¬ LexPos3 a b c) : LexPos3 (-a) (-b) (-c) := by
   unfold LexPos3 at *
   rcases lt_trichotomy a 0 with ha | ha | ha
   · exact Or.inl (by linarith)
@@ -656,22 +656,22 @@ theorem lexPos3_neg {a b c : ℝ} (hc : 0 < c) (h : ¬ LexPos3 a b c) : LexPos3 
 
 /-- up rims (`025`, quad up): `0-2-6-4` (`346` up), `0-2-6-3-4` (`346` down) -/
 def rimCu4 : ZMod 4 → Fin 7 := ![0, 2, 6, 4]
-theorem rimCu4_inj : Function.Injective rimCu4 := by decide
-theorem rimCu4_cyc : S0xCycUD s0x_S24 rimCu4 {2, 3, 6, 7, 8} {0, 1, 4, 5} := by decide +kernel
+private theorem rimCu4_inj : Function.Injective rimCu4 := by decide
+private theorem rimCu4_cyc : S0xCycUD s0x_S24 rimCu4 {2, 3, 6, 7, 8} {0, 1, 4, 5} := by decide +kernel
 def rimCu5 : ZMod 5 → Fin 7 := ![6, 2, 0, 4, 3]
-theorem rimCu5_inj : Function.Injective rimCu5 := by decide
-theorem rimCu5_cyc : S0xCycUD s0x_S24 rimCu5 {2, 3, 6, 7} {0, 1, 4, 5, 8} := by decide +kernel
+private theorem rimCu5_inj : Function.Injective rimCu5 := by decide
+private theorem rimCu5_cyc : S0xCycUD s0x_S24 rimCu5 {2, 3, 6, 7} {0, 1, 4, 5, 8} := by decide +kernel
 /-- down rims (`025`, quad down): `2-5-3-6` (`346` down), `2-5-3-4-6` (`346` up) -/
 def rimCd4 : ZMod 4 → Fin 7 := ![2, 5, 3, 6]
-theorem rimCd4_inj : Function.Injective rimCd4 := by decide
-theorem rimCd4_cyc : S0xCycUD s0x_S24 rimCd4 {6, 7} {0, 1, 2, 3, 4, 5, 8} := by decide +kernel
+private theorem rimCd4_inj : Function.Injective rimCd4 := by decide
+private theorem rimCd4_cyc : S0xCycUD s0x_S24 rimCd4 {6, 7} {0, 1, 2, 3, 4, 5, 8} := by decide +kernel
 def rimCd5 : ZMod 5 → Fin 7 := ![4, 6, 2, 5, 3]
-theorem rimCd5_inj : Function.Injective rimCd5 := by decide
-theorem rimCd5_cyc : S0xCycUD s0x_S24 rimCd5 {6, 7, 8} {0, 1, 2, 3, 4, 5} := by decide +kernel
+private theorem rimCd5_inj : Function.Injective rimCd5 := by decide
+private theorem rimCd5_cyc : S0xCycUD s0x_S24 rimCd5 {6, 7, 8} {0, 1, 2, 3, 4, 5} := by decide +kernel
 
 set_option maxHeartbeats 1000000 in
 /-- The depth facts at `w = x5 - x0` on `u = 0` (A7: `u2 = 0 < u4 < u3`, `u6 < u3`, `u4 <= 0 -> u6 < u4`). -/
-theorem c_depths (F : S0xFac 9 s0x_S24 x) (hr : 1 < oblX6 x 3) (hq : oblX2 x 3 ≤ 1)
+private theorem c_depths (F : S0xFac 9 s0x_S24 x) (hr : 1 < oblX6 x 3) (hq : oblX2 x 3 ≤ 1)
     (hk : ⟪F.N 3, C2E9.bE9 x⟫ = 0)
     (htie : ⟪x 0, C2E9.bE9 x⟫ = ⟪x 2, C2E9.bE9 x⟫) (h30 : ⟪x 3, C2E9.bE9 x⟫ = ⟪x 0, C2E9.bE9 x⟫)
     (hu : ⟪x 3 - x 0, x 2 - x 0⟫ = 0) :
@@ -820,7 +820,7 @@ theorem c_depths (F : S0xFac 9 s0x_S24 x) (hr : 1 < oblX6 x 3) (hq : oblX2 x 3 �
   rw [inner_sub_left, inner_sub_left] at this
   linarith
 
-theorem w_signs (F : S0xFac 9 s0x_S24 x) (hr : 1 < oblX6 x 3) (hk : ⟪F.N 3, C2E9.bE9 x⟫ = 0)
+private theorem w_signs (F : S0xFac 9 s0x_S24 x) (hr : 1 < oblX6 x 3) (hk : ⟪F.N 3, C2E9.bE9 x⟫ = 0)
     (ha : 1 < oblX0 x 4) :
     ⟪F.N 0, x 5 - x 0⟫ < 0 ∧ ⟪F.N 1, x 5 - x 0⟫ < 0 ∧ ⟪F.N 2, x 5 - x 0⟫ = 0 ∧ ⟪F.N 3, x 5 - x 0⟫ = 0 ∧
       ⟪F.N 4, x 5 - x 0⟫ < 0 ∧ ⟪F.N 5, x 5 - x 0⟫ < 0 ∧ 0 < ⟪F.N 6, x 5 - x 0⟫ ∧
@@ -1001,7 +1001,7 @@ theorem c_up (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hr : 1 < oblX6 x 3) (hk : �
 
 /-- Pure algebra: on the triple tie at `q = 1` (`w p = r`), `z2 <= z6` at `E` forces `h01 = h12 = 0`, `h02 = -G22`,
 hence `z1 < z0` and `z3 < z0` at `x2 - x6` (strict Cauchy-Schwarz for `e0, e6`). -/
-theorem q1_alg (e0 e2 e6 : ℝ³) (p r w : ℝ) (hr : 1 < r) (hp : 0 < p) (hw0 : 0 < w) (hw : w * p = r)
+private theorem q1_alg (e0 e2 e6 : ℝ³) (p r w : ℝ) (hr : 1 < r) (hp : 0 < p) (hw0 : 0 < w) (hw : w * p = r)
     (h01 : ⟪e0, e2⟫ ≤ 0) (h12 : ⟪e2, e6⟫ ≤ 0) (hc : 0 < ⟪e2, e2⟫)
     (hind : 0 < ⟪e0, e0⟫ * ⟪e6, e6⟫ - ⟪e0, e6⟫ ^ 2)
     (htie : ⟪e2 - e0, e0 + w • e2⟫ = 0) (h30 : ⟪(p - 1) • e0 + e2 + r • e6, e0 + w • e2⟫ = 0)
@@ -1063,7 +1063,7 @@ theorem cs06 (F : S0xFac 9 s0x_S24 x) :
   rcases mul_eq_zero.1 e' with h | h <;> linarith
 
 /-- **`q = 1`, `z6 <= z3` at `E`: the (e) condition holds.** -/
-theorem q1_e (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hr : 1 < oblX6 x 3) (hq1 : oblX2 x 3 = 1)
+private theorem q1_e (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hr : 1 < oblX6 x 3) (hq1 : oblX2 x 3 = 1)
     (htie : ⟪x 0, C2E9.bE9 x⟫ = ⟪x 2, C2E9.bE9 x⟫) (h30 : ⟪x 3, C2E9.bE9 x⟫ = ⟪x 0, C2E9.bE9 x⟫)
     (h63 : ⟪x 6, x 2 - x 0⟫ ≤ ⟪x 3, x 2 - x 0⟫) :
     ⟪x 1, x 2 - x 6⟫ < ⟪x 0, x 2 - x 6⟫ ∧ ⟪x 3, x 2 - x 6⟫ ≤ ⟪x 0, x 2 - x 6⟫ := by
@@ -1101,7 +1101,7 @@ theorem q1_e (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hr : 1 < oblX6 x 3) (hq1 : o
   exact ⟨by linarith, by linarith⟩
 
 /-- `z3 < z6` at `E` for `q < 1` (so (b) needs only `346` down at `E` there). -/
-theorem z3_lt_z6_E_of_q (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hr : 1 < oblX6 x 3) (hq : oblX2 x 3 < 1)
+private theorem z3_lt_z6_E_of_q (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hr : 1 < oblX6 x 3) (hq : oblX2 x 3 < 1)
     (hpq : 1 < oblX0 x 3 + oblX2 x 3) (htie : ⟪x 0, C2E9.bE9 x⟫ = ⟪x 2, C2E9.bE9 x⟫)
     (h03 : ⟪x 0, C2E9.bE9 x⟫ ≤ ⟪x 3, C2E9.bE9 x⟫) : ⟪x 3, x 2 - x 0⟫ < ⟪x 6, x 2 - x 0⟫ :=
   C2Up025.z3_lt_z6_e F hO hr hq hpq htie h03

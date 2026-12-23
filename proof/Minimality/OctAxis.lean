@@ -327,7 +327,7 @@ theorem not_both_depthSep {a a' b b' c c' u v : ℝ³} (h1 : DepthSep a' a b b' 
 
 /-! ### The vertex crossing at `a'`: Lemma 13.5 and the rim -/
 
-theorem ratio_mem_Ioo {x y : ℝ} (hxy : x * y < 0) (habs : |x| < |y|) :
+private theorem ratio_mem_Ioo {x y : ℝ} (hxy : x * y < 0) (habs : |x| < |y|) :
     0 < -x / y ∧ -x / y < 1 := by
   rcases lt_or_gt_of_ne (show y ≠ 0 by rintro rfl; simp at hxy) with hy | hy
   · have hx : 0 < x := by nlinarith

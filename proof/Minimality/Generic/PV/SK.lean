@@ -30,7 +30,7 @@ lemma phi_inj (i : ZMod (m + 1)) : Function.Injective (phi i) := by
   rw [ZMod.val_cast_of_lt (by omega), ZMod.val_cast_of_lt (by omega)] at this
   exact ZMod.val_injective m this
 
-lemma phi_succ (i : ZMod (m + 1)) (j : ZMod m) (hj : j ≠ -1) :
+private lemma phi_succ (i : ZMod (m + 1)) (j : ZMod m) (hj : j ≠ -1) :
     phi i (j + 1) = phi i j + 1 := by
   have h1 : j.val + 1 ≠ m := by
     intro h
@@ -46,7 +46,7 @@ lemma phi_succ (i : ZMod (m + 1)) (j : ZMod m) (hj : j ≠ -1) :
   have hv : (j + 1).val = j.val + 1 := by rw [← e, ZMod.val_cast_of_lt h2]
   simp only [phi, hv]; push_cast; ring
 
-lemma phi_pred (i : ZMod (m + 1)) (j : ZMod m) (hj : j ≠ 0) :
+private lemma phi_pred (i : ZMod (m + 1)) (j : ZMod m) (hj : j ≠ 0) :
     phi i (j - 1) = phi i j - 1 := by
   have hp : 0 < j.val := by
     rcases Nat.eq_zero_or_pos j.val with h | h
@@ -62,7 +62,7 @@ lemma phi_pred (i : ZMod (m + 1)) (j : ZMod m) (hj : j ≠ 0) :
   rw [this]; ring
 
 omit [NeZero m] in
-lemma phi_zero (i : ZMod (m + 1)) : phi i 0 = i + 1 := by simp [phi]
+private lemma phi_zero (i : ZMod (m + 1)) : phi i 0 = i + 1 := by simp [phi]
 
 lemma phi_neg_one (i : ZMod (m + 1)) : phi i (-1) = i - 1 := by
   obtain ⟨n, rfl⟩ : ∃ n, m = n + 1 := ⟨m - 1, by have := NeZero.pos m; omega⟩
@@ -90,7 +90,7 @@ lemma phi_surj (i a : ZMod (m + 1)) (ha : a ≠ i) : ∃ j, phi i j = a := by
   simp only [phi, hv, ZMod.natCast_zmod_val]; ring
 
 /-- local maxima of the shortened cycle correspond to those of the original. -/
-lemma lm_iff (hm : 2 ≤ m) (z : ZMod (m + 1) → ℝ) (i : ZMod (m + 1))
+private lemma lm_iff (hm : 2 ≤ m) (z : ZMod (m + 1) → ℝ) (i : ZMod (m + 1))
     (hb : (z (i - 1) < z i ∧ z i < z (i + 1)) ∨ (z (i + 1) < z i ∧ z i < z (i - 1)))
     (j : ZMod m) :
     (z (phi i (j - 1)) < z (phi i j) ∧ z (phi i (j + 1)) < z (phi i j)) ↔
@@ -158,7 +158,7 @@ def CUn (k : ℕ) (f : ℕ → ℝ) : Prop :=
 /-- Cyclic unimodality of a list read as a cycle. -/
 def CU (l : List ℝ) : Prop := CUn l.length (fun i => l.getD i 0)
 
-lemma isCyclicUnimodal_shift {k : ℕ} [NeZero k] (z : ZMod k → ℝ) (s : ZMod k) :
+private lemma isCyclicUnimodal_shift {k : ℕ} [NeZero k] (z : ZMod k → ℝ) (s : ZMod k) :
     IsCyclicUnimodal z ↔ IsCyclicUnimodal (fun i => z (i + s)) := by
   unfold IsCyclicUnimodal
   have hi : Function.Injective z ↔ Function.Injective (fun i => z (i + s)) := by
@@ -185,7 +185,7 @@ lemma isCyclicUnimodal_shift {k : ℕ} [NeZero k] (z : ZMod k → ℝ) (s : ZMod
     simp only [e1, e2]
   rw [hi, hc, ← hc2]
 
-lemma CUn_rot (k : ℕ) (f : ℕ → ℝ) : CUn k f ↔ CUn k (fun i => f ((i + 1) % k)) := by
+private lemma CUn_rot (k : ℕ) (f : ℕ → ℝ) : CUn k f ↔ CUn k (fun i => f ((i + 1) % k)) := by
   unfold CUn
   by_cases hk : k = 0
   · simp [hk]
@@ -199,7 +199,7 @@ lemma CUn_rot (k : ℕ) (f : ℕ → ℝ) : CUn k f ↔ CUn k (fun i => f ((i + 
       rw [ZMod.val_add, ZMod.val_one_eq_one_mod, Nat.add_mod_mod]
     rw [h]
 
-lemma CUn_congr {k : ℕ} {f g : ℕ → ℝ} (h : ∀ i < k, f i = g i) : CUn k f ↔ CUn k g := by
+private lemma CUn_congr {k : ℕ} {f g : ℕ → ℝ} (h : ∀ i < k, f i = g i) : CUn k f ↔ CUn k g := by
   unfold CUn
   by_cases hk : k = 0
   · simp [hk]
@@ -208,7 +208,7 @@ lemma CUn_congr {k : ℕ} {f g : ℕ → ℝ} (h : ∀ i < k, f i = g i) : CUn k
       funext i; exact h _ i.val_lt
     simp only [ne_eq, hk, not_false_eq_true, exists_true_left, this]
 
-lemma CU_rotate_one (x : ℝ) (l : List ℝ) : CU (x :: l) ↔ CU (l ++ [x]) := by
+private lemma CU_rotate_one (x : ℝ) (l : List ℝ) : CU (x :: l) ↔ CU (l ++ [x]) := by
   unfold CU
   have hl : (l ++ [x]).length = l.length + 1 := by simp
   rw [hl]
@@ -230,7 +230,7 @@ lemma CU_rot (l₁ l₂ : List ℝ) : CU (l₁ ++ l₂) ↔ CU (l₂ ++ l₁) :=
     rw [CU_rotate_one, List.append_assoc]
     simpa using this
 
-lemma CU_cons_iff (b : ℝ) (q : List ℝ) (hq : 2 ≤ q.length) (hnd : (b :: q).Nodup)
+private lemma CU_cons_iff (b : ℝ) (q : List ℝ) (hq : 2 ≤ q.length) (hnd : (b :: q).Nodup)
     (hb : (q.getD (q.length - 1) 0 < b ∧ b < q.getD 0 0) ∨
       (q.getD 0 0 < b ∧ b < q.getD (q.length - 1) 0)) :
     CU (b :: q) ↔ CU q := by

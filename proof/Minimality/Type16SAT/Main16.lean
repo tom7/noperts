@@ -42,7 +42,7 @@ theorem isRupert_PL_le {x : Fin 7 → ℝ³} (T : Type16 x) (F : S0xFac 8 Minima
   · exact N.isRupert_PL_slide_le hg hd hq hA.1 hA.2 hr.le (Or.inr hc)
 
 /-- Type 16 with `0 ≤ C * [0126]`. -/
-theorem isRupert_type16_half {x : Fin 7 → ℝ³} (T : Type16 x)
+private theorem isRupert_type16_half {x : Fin 7 → ℝ³} (T : Type16 x)
     (h0 : 0 ≤ C16 x * br16 x 0 1 2 6) : IsRupert (univ.image x) := by
   have F := Minimality.H16A.h16g_fac T
   by_cases hz : OnPL16 x F

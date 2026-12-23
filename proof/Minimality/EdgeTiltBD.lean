@@ -179,7 +179,7 @@ theorem evTilt_back₂ (F : S0xFac m S x) {t : Fin m} {p v₂ : Fin n} (hp : p �
   nlinarith
 
 /-- `⟪a × b, c × d⟫ = ⟪a, c⟫ ⟪b, d⟫ - ⟪a, d⟫ ⟪b, c⟫` (Binet-Cauchy). -/
-theorem inner_cross_cross (a b c d : ℝ³) :
+private theorem inner_cross_cross (a b c d : ℝ³) :
     ⟪cross a b, cross c d⟫ = ⟪a, c⟫ * ⟪b, d⟫ - ⟪a, d⟫ * ⟪b, c⟫ := by
   simp only [cross, PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial]
   simp
@@ -212,7 +212,7 @@ theorem eq_zero_of_perp_frame {W u b₁ b₂ n₁ n₂ : ℝ³} (hu : u ≠ 0)
   exact (smul_eq_zero.1 e).resolve_left hD
 
 /-- At a parallel pair the edge and the corner are not collinear (`k ≥ 2`). -/
-theorem det_ne_zero_of_parPairAt {k : ℕ} [NeZero k] (hk : 2 ≤ k) {p : ZMod k → ℝ³} {u : ℝ³}
+private theorem det_ne_zero_of_parPairAt {k : ℕ} [NeZero k] (hk : 2 ≤ k) {p : ZMod k → ℝ³} {u : ℝ³}
     {a b : ZMod k} (h : ParPairAt p u a b) : det3 (p (a + 1) - p a) (p b - p a) u ≠ 0 := by
   intro h0
   have hb : b + 1 ≠ b := by
@@ -226,7 +226,7 @@ theorem det_ne_zero_of_parPairAt {k : ℕ} [NeZero k] (hk : 2 ≤ k) {p : ZMod k
   exact lt_irrefl _ this
 
 /-- The torque vector of a non-collinear pair is nonzero. -/
-theorem Wv_ne_zero {E V u : ℝ³} (h : det3 E V u ≠ 0) : Wv E V ≠ 0 := by
+private theorem Wv_ne_zero {E V u : ℝ³} (h : det3 E V u ≠ 0) : Wv E V ≠ 0 := by
   intro hW
   have hE : E ≠ 0 := by rintro rfl; simp [det3_expand] at h
   have hEE : 0 < ⟪E, E⟫ := real_inner_self_pos.2 hE

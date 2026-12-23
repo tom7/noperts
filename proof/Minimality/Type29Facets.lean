@@ -23,7 +23,7 @@ open Finset
 
 /-- **A face parallel to the view.**  An affine `f` vanishing at `P`, `Q` with `⟪N, u⟫ = 0`:
 the triple tests `det3 (Q − P) (y − P) u` are proportional to the facet values `f y`. -/
-theorem det3_facet_prop {f : ℝ³ → ℝ} {N : ℝ³} (hf : ∀ y z, f y - f z = ⟪N, y - z⟫)
+private theorem det3_facet_prop {f : ℝ³ → ℝ} {N : ℝ³} (hf : ∀ y z, f y - f z = ⟪N, y - z⟫)
     {P Q u : ℝ³} (hP : f P = 0) (hQ : f Q = 0) (hu : ⟪N, u⟫ = 0) (y y' : ℝ³) :
     det3 (Q - P) (y - P) u * f y' = det3 (Q - P) (y' - P) u * f y := by
   have h1 : ⟪N, Q - P⟫ = 0 := by rw [← hf, hP, hQ, sub_self]
@@ -35,22 +35,22 @@ theorem facet_ratio {V : Finset ℝ³} {P Q R : ℝ³} (FF : FacetFn V P Q R) (y
     det3 (Q - P) (y - P) (R - P) * FF.f y' = det3 (Q - P) (y' - P) (R - P) * FF.f y :=
   det3_facet_prop FF.hN FF.hP FF.hQ (by rw [← FF.hN, FF.hR, FF.hP, sub_self]) y y'
 
-theorem same_sign_pos {P Q f g : ℝ} (r : P * g = Q * f) (hf : f < 0) (hg : g < 0) (hQ : 0 < Q) :
+private theorem same_sign_pos {P Q f g : ℝ} (r : P * g = Q * f) (hf : f < 0) (hg : g < 0) (hQ : 0 < Q) :
     0 < P := by
   by_contra h; push Not at h
   nlinarith [mul_nonneg_of_nonpos_of_nonpos h hg.le, mul_neg_of_pos_of_neg hQ hf]
 
-theorem same_sign_neg {P Q f g : ℝ} (r : P * g = Q * f) (hf : f < 0) (hg : g < 0) (hQ : Q < 0) :
+private theorem same_sign_neg {P Q f g : ℝ} (r : P * g = Q * f) (hf : f < 0) (hg : g < 0) (hQ : Q < 0) :
     P < 0 := by
   by_contra h; push Not at h
   nlinarith [mul_nonpos_of_nonneg_of_nonpos h hg.le, mul_pos_of_neg_of_neg hQ hf]
 
-theorem opp_sign {P Q f g : ℝ} (r : P * g = Q * f) (hf : 0 < f) (hg : g < 0) (hQ : 0 < Q) :
+private theorem opp_sign {P Q f g : ℝ} (r : P * g = Q * f) (hf : 0 < f) (hg : g < 0) (hQ : 0 < Q) :
     P < 0 := by
   by_contra h; push Not at h
   nlinarith [mul_nonpos_of_nonneg_of_nonpos h hg.le, mul_pos hQ hf]
 
-theorem ratio_sign {P Q D f g : ℝ} (hD : D ≠ 0) (e : P * D * g = Q * D * f) : P * g = Q * f := by
+private theorem ratio_sign {P Q D f g : ℝ} (hD : D ≠ 0) (e : P * D * g = Q * D * f) : P * g = Q * f := by
   have h : (P * g - Q * f) * D = 0 := by linear_combination e
   rcases mul_eq_zero.mp h with h | h
   · linarith

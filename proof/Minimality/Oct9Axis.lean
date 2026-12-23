@@ -65,7 +65,7 @@ theorem axis_tests {t t' x x' y y' : ℝ³} (h : IsOctahedron t t' x x' y y')
 
 /-- **Axis views with a tilt.**  If the depth condition `NWS4` on the equator
 holds at all small tilts `t' - t + εv`, the octahedron is Rupert. -/
-theorem isRupert_axis_tilted {t t' x x' y y' : ℝ³} (h : IsOctahedron t t' x x' y y') (v : ℝ³)
+private theorem isRupert_axis_tilted {t t' x x' y y' : ℝ³} (h : IsOctahedron t t' x x' y y') (v : ℝ³)
     (hor : 0 < det3 (y - x) (x' - x) (t' - t))
     (hQ : ∀ᶠ ε in 𝓝[>] (0 : ℝ), NWS4 fun i => ⟪quad x y x' y' i, (t' - t) + ε • v⟫) :
     IsRupert {t, t', x, x', y, y'} := by
@@ -144,7 +144,7 @@ theorem axis_orient_ne {t t' x x' y y' : ℝ³} (h : IsOctahedron t t' x x' y y'
   linarith
 
 /-- **Axis views with a tilt, either orientation.** -/
-theorem isRupert_axis {t t' x x' y y' : ℝ³} (h : IsOctahedron t t' x x' y y') (v : ℝ³)
+private theorem isRupert_axis {t t' x x' y y' : ℝ³} (h : IsOctahedron t t' x x' y y') (v : ℝ³)
     (hQ : ∀ᶠ ε in 𝓝[>] (0 : ℝ), NWS4 fun i => ⟪quad x y x' y' i, (t' - t) + ε • v⟫) :
     IsRupert {t, t', x, x', y, y'} := by
   rcases lt_or_gt_of_ne (axis_orient_ne h) with hneg | hpos
@@ -173,7 +173,7 @@ theorem isRupert_axis {t t' x x' y y' : ℝ³} (h : IsOctahedron t t' x x' y y')
 /-- **Corollary 7.8, via the axis view.**  If the depth intervals of
 the equator's diagonals along the axis are not weakly separated, the
 octahedron is Rupert. -/
-theorem isRupert_axis_NWS {t t' x x' y y' : ℝ³} (h : IsOctahedron t t' x x' y y')
+private theorem isRupert_axis_NWS {t t' x x' y y' : ℝ³} (h : IsOctahedron t t' x x' y y')
     (hN : NWS4 (quad ⟪x, t' - t⟫ ⟪y, t' - t⟫ ⟪x', t' - t⟫ ⟪y', t' - t⟫)) :
     IsRupert {t, t', x, x', y, y'} := by
   refine isRupert_axis h 0 ?_
@@ -183,7 +183,7 @@ theorem isRupert_axis_NWS {t t' x x' y y' : ℝ³} (h : IsOctahedron t t' x x' y
   rcases zmod4_cases i with rfl | rfl | rfl | rfl <;> rfl
 
 /-- Two diagonals crossing at a common point give non-separated intervals. -/
-theorem NWS4_of_crossing {z₀ z₁ z₂ z₃ a b c d : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 ≤ c)
+private theorem NWS4_of_crossing {z₀ z₁ z₂ z₃ a b c d : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 ≤ c)
     (hd : 0 ≤ d) (hab : a + b = c + d) (hz : a * z₀ + b * z₂ = c * z₁ + d * z₃)
     (hne : z₀ ≠ z₂) : NWS4 (quad z₀ z₁ z₂ z₃) := by
   simp only [NWS4, quad_0, quad_1, quad_2, quad_3]
@@ -207,7 +207,7 @@ theorem NWS4_of_crossing {z₀ z₁ z₂ z₃ a b c d : ℝ} (ha : 0 < a) (hb : 
       nlinarith [mul_le_mul_of_nonneg_left h1 hc, mul_le_mul_of_nonneg_left h2 hd, mul_lt_mul_of_pos_left h hb, mul_lt_mul_of_pos_left h ha,
         (by rw [hab] : (a + b) * z₀ = (c + d) * z₀), (by rw [hab] : (a + b) * z₂ = (c + d) * z₂)]
 
-theorem det3_L_identity (x y x' y' w : ℝ³) :
+private theorem det3_L_identity (x y x' y' w : ℝ³) :
     det3 (y - x) (x' - x) (det3 (x' - y) (y' - y) w • x - det3 (x' - x) (y' - x) w • y +
       det3 (y - x) (y' - x) w • x' - det3 (y - x) (x' - x) w • y') =
       -(det3 (y - x) (x' - x) w * det3 (y - x) (x' - x) (y' - x)) := by

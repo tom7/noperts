@@ -30,7 +30,7 @@ namespace Minimality
 
 /-- The vertical cycle edge `M → Q` over the second ray (sector `A β < B α`): every point of
 the shadow triangle off that vertical passes the test. -/
-theorem tiltOK_vertB {s α β A B zM zQ a b z : ℝ} (hα : 0 < α) (hβ : 0 < β) (hA : 0 < A)
+private theorem tiltOK_vertB {s α β A B zM zQ a b z : ℝ} (hα : 0 < α) (hβ : 0 < β) (hA : 0 < A)
     (hr : A * β < B * α) (hz : s * (zQ - zM) < 0)
     (hy : a * B + b * A ≤ A * B) (hne : 0 < a ∨ b < B) :
     TiltOK 0 B zM 0 B zQ a b z (-s * α) (s * β) := by
@@ -48,7 +48,7 @@ theorem tiltOK_vertB {s α β A B zM zQ a b z : ℝ} (hα : 0 < α) (hβ : 0 < �
 
 /-- The second face's far end tested against the edge `P → M` (sector `A β < B α`, `M` on the
 vertical of `Q`). -/
-theorem tiltOK_farQ {s A B zp zq zy α β : ℝ} (hc : 0 < s * (zq - zy)) (hr : A * β < B * α) :
+private theorem tiltOK_farQ {s A B zp zq zy α β : ℝ} (hc : 0 < s * (zq - zy)) (hr : A * β < B * α) :
     TiltOK A 0 zp 0 B zq 0 B zy (-s * α) (s * β) := by
   right
   refine ⟨by ring, ?_⟩
@@ -60,7 +60,7 @@ theorem tiltOK_farQ {s A B zp zq zy α β : ℝ} (hc : 0 < s * (zq - zy)) (hr : 
 
 /-- The vertical cycle edge `P → M` over the first ray (sector `B α < A β`): every point of the
 shadow triangle off that vertical passes the test. -/
-theorem tiltOK_vertA {s α β A B zP zM a b z : ℝ} (hα : 0 < α)
+private theorem tiltOK_vertA {s α β A B zP zM a b z : ℝ} (hα : 0 < α)
     (hr : B * α < A * β) (hz : s * (zM - zP) < 0) (ha : 0 ≤ a)
     (hy : a * B + b * A ≤ A * B) (hne : a < A) :
     TiltOK A 0 zP A 0 zM a b z (-s * α) (s * β) := by
@@ -76,7 +76,7 @@ theorem tiltOK_vertA {s α β A B zP zM a b z : ℝ} (hα : 0 < α)
 
 /-- The first face's far end tested against the edge `M → Q` (sector `B α < A β`, `M` on the
 vertical of `P`). -/
-theorem tiltOK_farComp1' {s A B zp zq zy α β : ℝ} (hc : 0 < s * (zy - zp)) (hr : B * α < A * β) :
+private theorem tiltOK_farComp1' {s A B zp zq zy α β : ℝ} (hc : 0 < s * (zy - zp)) (hr : B * α < A * β) :
     TiltOK A 0 zp 0 B zq A 0 zy (-s * α) (s * β) := by
   right
   refine ⟨by ring, ?_⟩
@@ -91,7 +91,7 @@ set_option maxHeartbeats 4000000 in
 `vertex_core_par`, for the cycle `C1, M, C2 reversed` of `isRupert_triShadow_mid`: the tests of
 the points of each face and of the interior points against the two edges `P → M`, `M → Q` are
 the hypotheses `f1`, `f2`, `f3`. -/
-theorem vertex_core_mid (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
+private theorem vertex_core_mid (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
     {z0 : ℝ} (s : ℝ) (hs : s = 1 ∨ s = -1) {m n : ℕ} {ca cz cb dz : ℕ → ℝ}
     (C1 : ChainOKc Q1 z0 s m ca cz) (C2 : ChainOKc Q2 z0 (-s) n cb dz)
     {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (aM bM zM : ℝ)
@@ -184,7 +184,7 @@ other end `T` of the second face's vertical far edge, above the far end `Q` of t
 rectangle) with `P` above its chain predecessor (`hP`, second form: the last vertex of the chain
 of a triangle; Proposition 24.12).  The first face's vertical companion of `P` is strictly inside
 the shadow (`tiltOK_farComp1`). -/
-theorem vertex_core_tail2 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
+private theorem vertex_core_tail2 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
     {z0 : ℝ} (s : ℝ) (hs : s = 1 ∨ s = -1) {m n : ℕ} {ca cz cb dz : ℕ → ℝ}
     (C1 : ChainOKc Q1 z0 s m ca cz) (C2 : ChainOKc Q2 z0 (-s) n cb dz)
     {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (hr : ca m * β < cb n * α) {zT : ℝ}
@@ -245,7 +245,7 @@ far end `Q` of the second chain (`s z_Q < s z_T`), or else not above `Q` (a tie,
 rectangle) with `Q` below its chain predecessor (the last vertex of the chain of a triangle;
 Proposition 24.12).  The second face's vertical companion of `Q` is strictly inside the shadow
 (`tiltOK_farComp2`). -/
-theorem vertex_core_tail1 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
+private theorem vertex_core_tail1 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
     {z0 : ℝ} (s : ℝ) (hs : s = 1 ∨ s = -1) {m n : ℕ} {ca cz cb dz : ℕ → ℝ}
     (C1 : ChainOKc Q1 z0 s m ca cz) (C2 : ChainOKc Q2 z0 (-s) n cb dz)
     {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (hr : cb n * α < ca m * β) {zT : ℝ}
@@ -302,7 +302,7 @@ theorem vertex_core_tail1 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : �
 set_option maxHeartbeats 4000000 in
 /-- **Lemma T over an edge, cycle with a middle vertex, from the tests** (as `vertex_core_mid`
 for `edge_core_par` and `isRupert_triShadow2_mid`). -/
-theorem edge_core_mid (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
+private theorem edge_core_mid (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
     (s : ℝ) (hs : s = 1 ∨ s = -1) {z1s z2s : ℝ} (hap : s * z2s < s * z1s) {m n : ℕ}
     {ca cz cb dz : ℕ → ℝ}
     (C1 : ChainOKc Q1 z1s s m ca cz) (C2 : ChainOKc Q2 z2s (-s) n cb dz)
@@ -392,7 +392,7 @@ set_option maxHeartbeats 4000000 in
 other end `T` of the second face's vertical far edge, above the far end `Q` of the chain
 (`s z_Q < s z_T`) and below `P` (`s z_T < s z_P`).  The first face's vertical companion of `P`
 is strictly inside the shadow (`tiltOK_farComp1`). -/
-theorem edge_core_tail2 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
+private theorem edge_core_tail2 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
     (s : ℝ) (hs : s = 1 ∨ s = -1) {z1s z2s : ℝ} (hap : s * z2s < s * z1s) {m n : ℕ}
     {ca cz cb dz : ℕ → ℝ}
     (C1 : ChainOKc Q1 z1s s m ca cz) (C2 : ChainOKc Q2 z2s (-s) n cb dz)
@@ -454,7 +454,7 @@ set_option maxHeartbeats 4000000 in
 other end `T` of the first face's vertical far edge, below `P` (`s z_T < s z_P`) and above the
 far end `Q` of the second chain (`s z_Q < s z_T`).  The second face's vertical companion of
 `Q` is strictly inside the shadow (`tiltOK_farComp2`). -/
-theorem edge_core_tail1 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
+private theorem edge_core_tail1 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
     (s : ℝ) (hs : s = 1 ∨ s = -1) {z1s z2s : ℝ} (hap : s * z2s < s * z1s) {m n : ℕ}
     {ca cz cb dz : ℕ → ℝ}
     (C1 : ChainOKc Q1 z1s s m ca cz) (C2 : ChainOKc Q2 z2s (-s) n cb dz)
@@ -511,7 +511,7 @@ theorem edge_core_tail1 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ 
       Or.inl (far_tiltOK hin)⟩
 
 /-- An upper chain ends above a lower one. -/
-theorem ChainOKc.low_le_up {Q : ℝ → ℝ → Prop} {z0 z0' : ℝ} {m m' : ℕ} {ca cz ca' cz' : ℕ → ℝ}
+private theorem ChainOKc.low_le_up {Q : ℝ → ℝ → Prop} {z0 z0' : ℝ} {m m' : ℕ} {ca cz ca' cz' : ℕ → ℝ}
     (U : ChainOKc Q z0 1 m ca cz) (L : ChainOKc Q z0' (-1) m' ca' cz') : cz' m' ≤ cz m := by
   have ea := U.far_a_eq L
   by_cases e : ca' m' = ca m ∧ cz' m' = cz m
@@ -523,7 +523,7 @@ theorem ChainOKc.low_le_up {Q : ℝ → ℝ → Prop} {z0 z0' : ℝ} {m m' : ℕ
 /-- **A face with a vertical far edge has two far ends.**  If the vertical over the far end of
 the upper chain carries a second point `c` and at most two points lie on a vertical, then the
 lower chain ends at `c`, below the upper chain's end, and the vertical carries nothing else. -/
-theorem ChainOKc.two_ends {Q : ℝ → ℝ → Prop} {z0 z0' : ℝ} {m m' : ℕ} {ca cz ca' cz' : ℕ → ℝ}
+private theorem ChainOKc.two_ends {Q : ℝ → ℝ → Prop} {z0 z0' : ℝ} {m m' : ℕ} {ca cz ca' cz' : ℕ → ℝ}
     (U : ChainOKc Q z0 1 m ca cz) (L : ChainOKc Q z0' (-1) m' ca' cz')
     (hcard : ∀ a z1 z2 z3, Q a z1 → Q a z2 → Q a z3 → z1 = z2 ∨ z1 = z3 ∨ z2 = z3) {c : ℝ}
     (hc : Q (ca m) c) (hcne : c ≠ cz m) :
@@ -555,7 +555,7 @@ top-bottom comparisons; exactly one face with a vertical far edge (its two ends 
 other face's far end then free to tie with either of them (FEWER-FACES-PROOFS.md Proposition
 23.19 (1)); or both faces with a vertical far edge and not the rectangle (tops or bottoms
 differ; Proposition 23.19, last bullet). -/
-theorem hfar_of_sep {cz cz' dz dz' : ℝ} {R : Prop} (t1 : cz' ≤ cz) (t2 : dz' ≤ dz)
+private theorem hfar_of_sep {cz cz' dz dz' : ℝ} {R : Prop} (t1 : cz' ≤ cz) (t2 : dz' ≤ dz)
     (h : (cz ≠ dz ∧ cz ≠ dz') ∨ (cz' < cz ∧ dz' = dz) ∨ (cz' = cz ∧ dz' < dz) ∨
       (cz' < cz ∧ dz' < dz ∧ R)) :
     dz' < cz ∨ cz' < dz := by
@@ -625,7 +625,7 @@ theorem AtMost4.of_card_le {S : Finset (ℝ × ℝ)} (h : S.card ≤ 4) :
 a second point and the face has at most three points, the chain is the single segment from the
 apex to the far end (FEWER-FACES-PROOFS.md Proposition 24.12: the chains of a triangle face have
 no middles). -/
-theorem ChainOKc.m_eq_one {Q : ℝ → ℝ → Prop} {z0 s : ℝ} {m : ℕ} {ca cz : ℕ → ℝ}
+private theorem ChainOKc.m_eq_one {Q : ℝ → ℝ → Prop} {z0 s : ℝ} {m : ℕ} {ca cz : ℕ → ℝ}
     (C : ChainOKc Q z0 s m ca cz) (h3 : AtMost3 Q) {c : ℝ} (hc : Q (ca m) c) (hne : c ≠ cz m) :
     m = 1 := by
   by_contra hm
@@ -644,7 +644,7 @@ theorem ChainOKc.m_eq_one {Q : ℝ → ℝ → Prop} {z0 s : ℝ} {m : ℕ} {ca 
 
 /-- A chain that is a single segment from the apex to a far end at the apex's depth keeps the
 whole face on its side of that depth. -/
-theorem ChainOKc.le_of_one {Q : ℝ → ℝ → Prop} {z0 s : ℝ} {m : ℕ} {ca cz : ℕ → ℝ}
+private theorem ChainOKc.le_of_one {Q : ℝ → ℝ → Prop} {z0 s : ℝ} {m : ℕ} {ca cz : ℕ → ℝ}
     (C : ChainOKc Q z0 s m ca cz) (hm : m = 1) (h : cz m = z0) :
     ∀ a z, Q a z → s * z ≤ s * z0 := by
   subst hm
@@ -669,7 +669,7 @@ chain `U` (ending at the top `P` of the far vertical) and the lower chain `L` of
 second point `c` below `P` on the far vertical: if both had a middle, the apex, the first
 vertices of both chains, `P` and `c` would be five distinct points (if the first vertices
 agreed, `P` below and `c` above the line from the apex through them would contradict `c < P`). -/
-theorem ChainOKc.one_of_atMost4 {Q : ℝ → ℝ → Prop} {z0 : ℝ} {m m' : ℕ} {ca cz ca' cz' : ℕ → ℝ}
+private theorem ChainOKc.one_of_atMost4 {Q : ℝ → ℝ → Prop} {z0 : ℝ} {m m' : ℕ} {ca cz ca' cz' : ℕ → ℝ}
     (U : ChainOKc Q z0 1 m ca cz) (L : ChainOKc Q z0 (-1) m' ca' cz') (h4 : AtMost4 Q) {c : ℝ}
     (hc : Q (ca m) c) (hlt : c < cz m) : m = 1 ∨ m' = 1 := by
   by_contra hcon

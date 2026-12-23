@@ -66,7 +66,7 @@ theorem rimCertPts_suppIn {k : ℕ} [NeZero k] {V : Finset ℝ³} {u : ℝ³} {y
   simpa only [innerₛₗ_apply_apply] using hle
 
 /-- No weak saddle passes to a limit with distinct entries. -/
-theorem nws4_of_tendsto {ι : Type*} {l : Filter ι} {zs : ι → ZMod 4 → ℝ} {z : ZMod 4 → ℝ}
+private theorem nws4_of_tendsto {ι : Type*} {l : Filter ι} {zs : ι → ZMod 4 → ℝ} {z : ZMod 4 → ℝ}
     (hlim : ∀ i, Tendsto (fun t => zs t i) l (𝓝 (z i))) (hinj : Function.Injective z)
     (h : ∃ᶠ t in l, NWS4 (zs t)) : NWS4 z := by
   by_contra hc
@@ -121,11 +121,11 @@ theorem footA_of_gen {V S : Finset ℝ³} {N p a c b : ℝ³} (hg : NormalFootGe
       exact hg q hq F hb F hb hbS hbS rfl F (left_mem_segment ℝ F F) r hr
   exact ⟨key p hp, key a ha⟩
 
-theorem det3_lemmaE_mirror (a b c X : ℝ³) :
+private theorem det3_lemmaE_mirror (a b c X : ℝ³) :
     det3 (c - b) (a - b) (X - b) = det3 (b - a) (c - a) (X - a) := by
   simp only [det3_expand, PiLp.sub_apply]; ring
 
-theorem det3_lemmaE_swap (a b c X : ℝ³) :
+private theorem det3_lemmaE_swap (a b c X : ℝ³) :
     det3 (c - a) (b - a) (X - a) = -det3 (b - a) (c - a) (X - a) := by
   simp only [det3_expand, PiLp.sub_apply]; ring
 

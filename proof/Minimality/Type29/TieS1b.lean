@@ -287,7 +287,7 @@ theorem t2_B (N : NF29 x) (hb0 : 0 < N.b0) (hs : N.s = 1) (h1 : N.h0 ≤ 1) (hg 
 
 /-- **T2 case C (`z0 = 0`)**: view `(x 6 - x 4, x 6 - x 3, x 6 - x 5)` on rim `03415`.
     Uses `⟪x 0 - x 3, x 6 - x 3⟫ = (1 - h) ⟪U, U⟫ - (1 + a - h) ⟪U, C⟫ > 0`. -/
-theorem t2_C (N : NF29 x) (hs : N.s = 1) (h1 : N.h0 ≤ 1) (hg : 0 < g5 N)
+private theorem t2_C (N : NF29 x) (hs : N.s = 1) (h1 : N.h0 ≤ 1) (hg : 0 < g5 N)
     (hL : -N.a0 ≤ N.h0) (hOB : OB6 x)
     (hUB : ⟪x 3 - x 6, x 4 - x 6⟫ = 0)
     (hz0 : ⟪x 0 - x 6, x 6 - x 4⟫ = 0)

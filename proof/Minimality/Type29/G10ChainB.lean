@@ -8,13 +8,13 @@ set_option autoImplicit false
 
 namespace G10.P_S7b
 
-theorem sq_le_of (a b : ℝ) (hb : 0 ≤ b) (h : a ^ 2 ≤ b ^ 2) : a ≤ b := by
+private theorem sq_le_of (a b : ℝ) (hb : 0 ≤ b) (h : a ^ 2 ≤ b ^ 2) : a ≤ b := by
   by_contra hlt
   push Not at hlt
   nlinarith
 
 /-- case (a): upper support t0, lower support t0 nu. -/
-theorem R_a (y l σ Bt : ℝ) (hy1 : 469 / 1000 < y) (hy2 : y < 1) (hl : 0 < l) (hly : l ≤ 101 / 1000 * y)
+private theorem R_a (y l σ Bt : ℝ) (hy1 : 469 / 1000 < y) (hy2 : y < 1) (hl : 0 < l) (hly : l ≤ 101 / 1000 * y)
     (hσ0 : 0 ≤ σ) (hσ : σ ^ 2 * (1 + l) ^ 2 * y ≤ 1065 / 10000) (hBt0 : 0 ≤ Bt)
     (hBt : Bt ≤ 513 / 1000 * (1 + l)) : 10093 / 10000 * σ * Bt ≤ 543 / 1000 * y := by
   have hy0 : 0 < y := by linarith
@@ -31,7 +31,7 @@ theorem R_a (y l σ Bt : ℝ) (hy1 : 469 / 1000 < y) (hy2 : y < 1) (hl : 0 < l) 
   exact le_of_mul_le_mul_left key hy0
 
 /-- case (b): upper support Yp+l+t0 Z.Y, lower t0 nu. `b` stands for `t0 w = Bt T`. -/
-theorem R_b (y l σ b : ℝ) (hy1 : 469 / 1000 < y) (hy2 : y < 1) (hl : 0 < l) (hly : l ≤ 101 / 1000 * y)
+private theorem R_b (y l σ b : ℝ) (hy1 : 469 / 1000 < y) (hy2 : y < 1) (hl : 0 < l) (hly : l ≤ 101 / 1000 * y)
     (hσ0 : 0 ≤ σ) (hσ : σ ^ 2 * (1 + l) ^ 2 * y ≤ 1065 / 10000) (hb0 : 0 ≤ b)
     (hb : b ≤ 29 / 1000 * (1 + l)) : 1016 / 1000 * σ * (y + l + b) ≤ 543 / 1000 * y := by
   have hy0 : 0 < y := by linarith
@@ -67,7 +67,7 @@ theorem R_b (y l σ b : ℝ) (hy1 : 469 / 1000 < y) (hy2 : y < 1) (hl : 0 < l) (
   exact le_of_mul_le_mul_left key hy0
 
 /-- case (c): upper t0, lower the O value; `t1 <= .063` is replaced by the constant. -/
-theorem R_c (y Yp h σ : ℝ) (hy1 : 469 / 1000 < y) (hy2 : y < 1) (hYp : y - Yp ≤ 88 / 10000)
+private theorem R_c (y Yp h σ : ℝ) (hy1 : 469 / 1000 < y) (hy2 : y < 1) (hYp : y - Yp ≤ 88 / 10000)
     (hYp1 : Yp ≤ y) (hσ0 : 0 ≤ σ) (hσ : σ ≤ 4766 / 10000) (hh0 : 0 ≤ h) (hhσ : h * σ ≤ 36 / 100) :
     1016 / 1000 * σ * (h * (1 - Yp) + 63 / 1000) ≤ 543 / 1000 * y := by
   have h1 : σ * (h * (1 - Yp)) ≤ 36 / 100 * (1 - Yp) := by
@@ -96,7 +96,7 @@ theorem R_d (y l Yp h σ : ℝ) (hy1 : 469 / 1000 < y) (hy2 : y < 1) (hl : 0 < l
   nlinarith [mul_le_mul_of_nonneg_left (show (10473 / 10000 : ℝ) ≤ 1 + 101 / 1000 * y by linarith) hσB]
 
 
-theorem L_sig (r y l k : ℝ) (hr0 : 0 ≤ r) (hy : 469 / 1000 < y) (hl : 0 < l) (hly : l ≤ 101 / 1000 * y)
+private theorem L_sig (r y l k : ℝ) (hr0 : 0 ≤ r) (hy : 469 / 1000 < y) (hl : 0 < l) (hly : l ≤ 101 / 1000 * y)
     (hk : 949 / 1000 < k) (hr : r ≤ l / (k * (1 + l) ^ 2 * y)) : r * (1 + l) ^ 2 ≤ 1065 / 10000 := by
   have hy0 : 0 < y := by linarith
   have hk0 : 0 < k := by linarith
@@ -108,7 +108,7 @@ theorem L_sig (r y l k : ℝ) (hr0 : 0 ≤ r) (hy : 469 / 1000 < y) (hl : 0 < l)
   have h3 : (r * (1 + l) ^ 2) * k * y ≤ l := by nlinarith
   nlinarith [mul_lt_mul_of_pos_right h2 hy0]
 
-theorem L_h (r y l h : ℝ) (hr0 : 0 ≤ r) (hy : 469 / 1000 < y) (hy1 : y < 1) (hl : 0 < l)
+private theorem L_h (r y l h : ℝ) (hr0 : 0 ≤ r) (hy : 469 / 1000 < y) (hy1 : y < 1) (hl : 0 < l)
     (hly : l ≤ 101 / 1000 * y) (hr : r * (1 + l) ^ 2 ≤ 1065 / 10000) (h0 : 0 ≤ h) (h1 : h < 1)
     (hh : 1 / 2 ≤ h → h ^ 2 * r * (3 * (1 + l)) ≤ 4 * l) : h ^ 2 * (r / y) ≤ 1296 / 10000 := by
   have hy0 : 0 < y := by linarith
@@ -126,7 +126,7 @@ theorem L_h (r y l h : ℝ) (hr0 : 0 ≤ r) (hy : 469 / 1000 < y) (hy1 : y < 1) 
     have hh2 : h ^ 2 ≤ 1 / 4 := by nlinarith
     nlinarith [mul_le_mul hh2 hr1 hr0 (by norm_num : (0:ℝ) ≤ 1 / 4)]
 
-theorem L_Bt (B0 δ f x w T ζ q k l z y t0 : ℝ) (hB0 : 0 < B0) (hδ : 0 < δ) (hBdef : B0 = 1 - δ + f)
+private theorem L_Bt (B0 δ f x w T ζ q k l z y t0 : ℝ) (hB0 : 0 < B0) (hδ : 0 < δ) (hBdef : B0 = 1 - δ + f)
     (hw : w = T * B0) (hx : x = ζ * w) (hζ1 : 1 ≤ ζ) (hζy : y * ζ ≤ 1) (hy : 469 / 1000 < y)
     (hf : f < k * w - q * x) (hq : 324 / 1000 < q) (hk : k < 1) (hT0 : 0 ≤ T) (hTz : T ≤ 564 / 1000 * z)
     (hz0 : 0 < z) (hz : z ≤ 1 / 10) (hlz : 36 / 100 * z ≤ l)
@@ -163,7 +163,7 @@ theorem L_Bt (B0 δ f x w T ζ q k l z y t0 : ℝ) (hB0 : 0 < B0) (hδ : 0 < δ)
   · rw [div_le_iff₀ hpos]
     nlinarith [mul_nonneg hT0 hB0.le]
 
-theorem L_delta (δ h τ B0 α l B1 y η p ζ : ℝ) (hτ : τ = δ / h) (h0 : 0 < h) (h1 : h < 1) (hδ : 0 < δ)
+private theorem L_delta (δ h τ B0 α l B1 y η p ζ : ℝ) (hτ : τ = δ / h) (h0 : 0 < h) (h1 : h < 1) (hδ : 0 < δ)
     (hB0 : 0 < B0) (hα : (1 + l) * τ / B0 ≤ α) (hup : α ≤ l * B1 - η * p * (1 + l * ζ)) (hη : 0 ≤ η)
     (hp : 0 ≤ p) (hlζ : 0 ≤ l * ζ) (hB1 : B1 * y = 1 - y) (hy : 469 / 1000 < y) (hy1 : y < 1) (hl : 0 < l)
     (hly : l ≤ 101 / 1000 * y) : δ ≤ 54 / 1000 * B0 := by
@@ -180,7 +180,7 @@ theorem L_delta (δ h τ B0 α l B1 y η p ζ : ℝ) (hτ : τ = δ / h) (h0 : 0
   have h4 : l * B1 ≤ 101 / 1000 * (1 - y) := by nlinarith
   nlinarith [mul_le_mul_of_nonneg_left h4 hB0.le]
 
-theorem L_OY (B0 δ f x w T ζ h l t0 : ℝ) (hB0 : 0 < B0) (hδ : 0 < δ) (hf : 0 < f) (hBdef : B0 = 1 - δ + f)
+private theorem L_OY (B0 δ f x w T ζ h l t0 : ℝ) (hB0 : 0 < B0) (hδ : 0 < δ) (hf : 0 < f) (hBdef : B0 = 1 - δ + f)
     (hw : w = T * B0) (hx : x = ζ * w) (hT0 : 0 ≤ T) (hT : T ≤ 564 / 10000) (h0 : 0 < h) (h1 : h < 1)
     (hζ1 : 1 ≤ ζ) (hη : ζ - 1 ≤ 1133 / 1000) (hlζ : l * ζ ≤ 101 / 1000) (hlζ0 : 0 ≤ l * ζ)
     (hδB : δ ≤ 54 / 1000 * B0) (ht0 : 49 / 100 ≤ t0) (hBt : B0 * t0 ≤ 531 / 1000) :
@@ -209,7 +209,7 @@ theorem L_OY (B0 δ f x w T ζ h l t0 : ℝ) (hB0 : 0 < B0) (hδ : 0 < δ) (hf :
     nlinarith
 
 
-theorem L_rYp (N M x w l r f J : ℝ) (hx : 0 < x) (hw : 0 < w) (hl : 0 < l) (hr : 0 < r) (hJ : 0 < J)
+private theorem L_rYp (N M x w l r f J : ℝ) (hx : 0 < x) (hw : 0 < w) (hl : 0 < l) (hr : 0 < r) (hJ : 0 < J)
     (hNp : 0 < N - x ^ 2)
     (hXQ : r * (l + r) * N + (-r * (1 + f - J) + (l + r) * J) * x - J * (1 + f - J) ≤ 0)
     (hYQP : -(l + r) * M + (1 + f - J) * w ≤ 0) (hQZ : r * x + J ≤ w) : r * (N - x ^ 2) ≤ M - x * w := by
@@ -225,7 +225,7 @@ theorem L_rYp (N M x w l r f J : ℝ) (hx : 0 < x) (hw : 0 < w) (hl : 0 < l) (hr
   have h4 : (l + r) * (r * (N - x ^ 2)) ≤ (l + r) * (M - x * w) := by nlinarith
   exact le_of_mul_le_mul_left h4 (by positivity)
 
-theorem L_B0 (B0 δ f x w T ζ l : ℝ) (hB0 : 0 < B0) (hδ : 0 < δ) (hBdef : B0 = 1 - δ + f)
+private theorem L_B0 (B0 δ f x w T ζ l : ℝ) (hB0 : 0 < B0) (hδ : 0 < δ) (hBdef : B0 = 1 - δ + f)
     (hw : w = T * B0) (hx : x = ζ * w) (hlζ : l * ζ ≤ 101 / 1000) (hlζ0 : 0 ≤ l * ζ) (hT0 : 0 ≤ T)
     (hT : T ≤ 564 / 10000) : B0 ≤ 10058 / 10000 * (1 - (l * x - f)) := by
   have h1 : l * ζ * T ≤ 57 / 10000 := by nlinarith
@@ -234,14 +234,14 @@ theorem L_B0 (B0 δ f x w T ζ l : ℝ) (hB0 : 0 < B0) (hδ : 0 < δ) (hBdef : B
   rw [e]
   nlinarith [mul_le_mul_of_nonneg_right h1 hB0.le]
 
-theorem L_Np (N Np p y w x : ℝ) (hNp : Np = N - x ^ 2) (hw2 : w ^ 2 = p * y * N) (hw : 0 < w) (hwx : w ≤ x)
+private theorem L_Np (N Np p y w x : ℝ) (hNp : Np = N - x ^ 2) (hw2 : w ^ 2 = p * y * N) (hw : 0 < w) (hwx : w ≤ x)
     (hp : p < 325 / 10000) (hp0 : 0 < p) (hy : 469 / 1000 < y) (hN : 0 < N) :
     Np ≤ (10093 / 10000) ^ 2 * (1 - p) * N := by
   have h1 : w ^ 2 ≤ x ^ 2 := pow_le_pow_left₀ hw.le hwx 2
   have h2 : (1 - p * y) ≤ (10093 / 10000) ^ 2 * (1 - p) := by nlinarith
   nlinarith [mul_le_mul_of_nonneg_right h2 hN.le]
 
-theorem L_fin (B0 n1 σ Bnd y : ℝ) (hn1 : 0 < n1) (hσ0 : 0 ≤ σ) (hBnd : 0 ≤ Bnd)
+private theorem L_fin (B0 n1 σ Bnd y : ℝ) (hn1 : 0 < n1) (hσ0 : 0 ≤ σ) (hBnd : 0 ≤ Bnd)
     (hB : B0 ≤ 10058 / 10000 * n1) (hR : 1016 / 1000 * σ * Bnd ≤ 543 / 1000 * y) :
     10093 / 10000 * B0 * σ * Bnd ≤ 543 / 1000 * y * n1 := by
   have h0 : 0 ≤ σ * Bnd := mul_nonneg hσ0 hBnd
@@ -249,21 +249,21 @@ theorem L_fin (B0 n1 σ Bnd y : ℝ) (hn1 : 0 < n1) (hσ0 : 0 ≤ σ) (hBnd : 0 
   nlinarith [mul_le_mul_of_nonneg_right hR hn1.le]
 
 
-theorem L_m (k th m : ℝ) (hm : m = k * th) (hk : 949 / 1000 < k) (hth : 38 / 100 < th) : 36 / 100 < m := by
+private theorem L_m (k th m : ℝ) (hm : m = k * th) (hk : 949 / 1000 < k) (hth : 38 / 100 < th) : 36 / 100 < m := by
   rw [hm]; nlinarith [mul_lt_mul'' hk hth (by norm_num) (by norm_num)]
 
-theorem L_q (m z q : ℝ) (hq : q = m * (1 - z)) (hm : 36 / 100 < m) (hz : z ≤ 1 / 10) : 324 / 1000 < q := by
+private theorem L_q (m z q : ℝ) (hq : q = m * (1 - z)) (hm : 36 / 100 < m) (hz : z ≤ 1 / 10) : 324 / 1000 < q := by
   rw [hq]; nlinarith
 
-theorem L_Mx (M N x w : ℝ) (hx : 0 < x) (h1 : (M - x * w) * N ≤ M * (N - x ^ 2)) : M * x ≤ w * N := by
+private theorem L_Mx (M N x w : ℝ) (hx : 0 < x) (h1 : (M - x * w) * N ≤ M * (N - x ^ 2)) : M * x ≤ w * N := by
   by_contra hc
   push Not at hc
   nlinarith [mul_lt_mul_of_pos_left hc hx]
 
-theorem L_lz (l y ζ : ℝ) (hy : 0 < y) (hζ0 : 0 ≤ ζ) (hly : l ≤ 101 / 1000 * y) (hyζ : y * ζ ≤ 1) :
+private theorem L_lz (l y ζ : ℝ) (hy : 0 < y) (hζ0 : 0 ≤ ζ) (hly : l ≤ 101 / 1000 * y) (hyζ : y * ζ ≤ 1) :
     l * ζ ≤ 101 / 1000 := by nlinarith [mul_le_mul_of_nonneg_right hly hζ0]
 
-theorem L_sS (σ s y : ℝ) (hy : 469 / 1000 < y) (hX : σ ^ 2 * s ^ 2 * y ≤ 1065 / 10000) :
+private theorem L_sS (σ s y : ℝ) (hy : 469 / 1000 < y) (hX : σ ^ 2 * s ^ 2 * y ≤ 1065 / 10000) :
     σ * s ≤ 4766 / 10000 := by
   apply sq_le_of _ _ (by norm_num)
   by_contra hc
@@ -274,12 +274,12 @@ theorem L_sS (σ s y : ℝ) (hy : 469 / 1000 < y) (hX : σ ^ 2 * s ^ 2 * y ≤ 1
 open Par
 variable {P : Par}
 
-theorem L_B1 (B1 y : ℝ) (h : B1 * y = 1 - y) (hy : 469 / 1000 < y) (hy1 : y < 1) : B1 ≤ 1133 / 1000 := by
+private theorem L_B1 (B1 y : ℝ) (h : B1 * y = 1 - y) (hy : 469 / 1000 < y) (hy1 : y < 1) : B1 ≤ 1133 / 1000 := by
   by_contra hc
   push Not at hc
   nlinarith [mul_lt_mul_of_pos_right hc (show 0 < y by linarith)]
 
-theorem Ivec_le (hl0 : 0 < P.l) (ht0p : 0 < P.t0) (hYp0 : 0 < P.Yp) (hYp1 : P.Yp < 1) (hh0 : 0 < P.h)
+private theorem Ivec_le (hl0 : 0 < P.l) (ht0p : 0 < P.t0) (hYp0 : 0 < P.Yp) (hYp1 : P.Yp < 1) (hh0 : 0 < P.h)
     (hδ0 : 0 < P.δ) (hwx : P.w ≤ P.x) (hk1 : P.k < 1) (hq0 : 0 < P.q)
     (hAZ : P.k * P.w - P.q * P.x - P.f < P.w + P.nu) (hrYp : P.r ≤ P.Yp)
     (hQZ : P.r * P.x + P.J ≤ P.w) (hnudef : P.nu = P.l * P.x - P.f) (hw : 0 < P.w) (hnu : P.nu < 0)
@@ -306,7 +306,7 @@ theorem Ivec_le (hl0 : 0 < P.l) (ht0p : 0 < P.t0) (hYp0 : 0 < P.Yp) (hYp1 : P.Yp
   fin_cases i
   exacts [u0, u1, u2, u3, u4, u5, u6]
 
-theorem Ivec_ge (hl0 : 0 < P.l) (ht0p : 0 < P.t0) (hYp0 : 0 < P.Yp) (hr0 : 0 < P.r) (hJ : 0 < P.J)
+private theorem Ivec_ge (hl0 : 0 < P.l) (ht0p : 0 < P.t0) (hYp0 : 0 < P.Yp) (hr0 : 0 < P.r) (hJ : 0 < P.J)
     (hx : 0 < P.x) (hnu : P.nu < 0) (hnudef : P.nu = P.l * P.x - P.f) (h26 : P.q < P.k * P.Yp)
     (hAY : 0 < P.k * P.w - P.q * P.x - P.f) (hAZ : P.k * P.w - P.q * P.x - P.f < P.w + P.nu) :
     ∀ i, min (P.t0 * P.nu) (P.h * (P.Yp - 1) + P.t0 * (1 - P.δ + P.h * (P.w - P.x))) ≤ P.Ivec i := by
@@ -338,7 +338,7 @@ theorem Ivec_ge (hl0 : 0 < P.l) (ht0p : 0 < P.t0) (hYp0 : 0 < P.Yp) (hr0 : 0 < P
   exacts [d0, d1, d2, d3, d4, d5, d6]
 
 
-theorem rYp (H : Hyp P) : P.r ≤ P.Yp := by
+private theorem rYp (H : Hyp P) : P.r ≤ P.Yp := by
   have hx := Stub.x_pos H
   have hw := Stub.w_pos H
   have hJ := Stub.J_pos H
@@ -353,7 +353,7 @@ theorem rYp (H : Hyp P) : P.r ≤ P.Yp := by
   rw [le_div_iff₀ hNp]
   exact key
 
-theorem needle_inner (H : Hyp P) (hz : P.z ≤ 1 / 10) :
+private theorem needle_inner (H : Hyp P) (hz : P.z ≤ 1 / 10) :
     Real.sqrt (P.Np / (1 + P.t0 ^ 2 * P.Np)) *
       (Finset.univ.sup' Finset.univ_nonempty P.Ivec - Finset.univ.inf' Finset.univ_nonempty P.Ivec)
       ≤ (543 / 1000) * P.y * P.rhoLo := by

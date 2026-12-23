@@ -42,11 +42,11 @@ theorem n3c_f5_pos (F : S0xFac 9 s0x_S24 x) : 0 < Yf x 5 2 := by
 
 /-! ### (3) `V025 = (A025 + B025) footVec(x0, x2, x5)` and the kill of P9, P14 when `Yf x 5 0 <= 1` -/
 
-theorem n3c_aux1 (u0 u2 : ℝ³) :
+private theorem n3c_aux1 (u0 u2 : ℝ³) :
     ⟪u0 - u2, u0 - u2⟫ = ⟪u0, u0⟫ - 2 * ⟪u0, u2⟫ + ⟪u2, u2⟫ := by
   rw [inner_sub_left, inner_sub_right, inner_sub_right, real_inner_comm u0 u2]; ring
 
-theorem n3c_aux2 (u0 u2 u6 : ℝ³) (d e f : ℝ) :
+private theorem n3c_aux2 (u0 u2 u6 : ℝ³) (d e f : ℝ) :
     ⟪(1 - d) • u0 - e • u2 - f • u6, u0 - u2⟫ =
       (1 - d) * (⟪u0, u0⟫ - ⟪u0, u2⟫) + e * (⟪u2, u2⟫ - ⟪u0, u2⟫) +
         f * (⟪u2, u6⟫ - ⟪u0, u6⟫) := by
@@ -64,14 +64,14 @@ theorem n3c_AB (x : Fin 7 → ℝ³) : A025 x + B025 x = ⟪x 0 - x 2, x 0 - x 2
   rw [h00, h01, h11]
   ring
 
-theorem n3c_AB_pos (F : S0xFac 9 s0x_S24 x) : 0 < A025 x + B025 x := by
+private theorem n3c_AB_pos (F : S0xFac 9 s0x_S24 x) : 0 < A025 x + B025 x := by
   rw [n3c_AB x]
   refine real_inner_self_pos.mpr (sub_ne_zero.mpr ?_)
   intro h
   have := (Minimality.H24.SAT.inj_of_fac F) h
   exact absurd this (by decide)
 
-theorem n3c_lam (F : S0xFac 9 s0x_S24 x) :
+private theorem n3c_lam (F : S0xFac 9 s0x_S24 x) :
     footLam (x 0) (x 2) (x 5) * (A025 x + B025 x) =
       (1 - Yf x 5 0) * B025 x + Yf x 5 1 * A025 x + Yf x 5 2 * delta012 x := by
   have hAB := n3c_AB_pos F
@@ -97,7 +97,7 @@ theorem n3c_lam (F : S0xFac 9 s0x_S24 x) :
   rw [hn, ← hd]
   exact div_mul_cancel₀ _ hAB.ne'
 
-theorem n3c_e05 (F : S0xFac 9 s0x_S24 x) :
+private theorem n3c_e05 (F : S0xFac 9 s0x_S24 x) :
     x 0 - x 5 = (1 - Yf x 5 0) • (x 0 - x 1) - Yf x 5 1 • (x 2 - x 1) -
       Yf x 5 2 • (x 6 - x 1) := by
   have h5 := frame_vec F 5
@@ -105,7 +105,7 @@ theorem n3c_e05 (F : S0xFac 9 s0x_S24 x) :
   rw [this, h5]; module
 
 /-- Exact frame identity: `V025 = (A025 + B025) footVec(x0, x2, x5)`. -/
-theorem n3c_v025_eq (F : S0xFac 9 s0x_S24 x) :
+private theorem n3c_v025_eq (F : S0xFac 9 s0x_S24 x) :
     V025 x = (A025 x + B025 x) • footVec (x 0) (x 2) (x 5) := by
   have hAB := n3c_AB_pos F
   have hf := (n3c_f5_pos F).ne'
@@ -122,13 +122,13 @@ theorem n3c_v025_eq (F : S0xFac 9 s0x_S24 x) :
   field_simp
   ring
 
-theorem n3c_n3 (F : S0xFac 9 s0x_S24 x) :
+private theorem n3c_n3 (F : S0xFac 9 s0x_S24 x) :
     ⟪F.N 3, V025 x⟫ = (A025 x + B025 x) * footLam (x 0) (x 2) (x 5) * F.f 3 (x 2) := by
   rw [n3c_v025_eq F, footVec_eq, real_inner_smul_right, inner_sub_right, real_inner_smul_right,
     F.inner_sub, F.inner_sub, F.zero 3 0 (by decide), F.zero 3 5 (by decide)]
   ring
 
-theorem n3c_n5 (F : S0xFac 9 s0x_S24 x) :
+private theorem n3c_n5 (F : S0xFac 9 s0x_S24 x) :
     ⟪F.N 5, V025 x⟫ = (A025 x + B025 x) * F.f 5 (x 0) *
       (1 - footLam (x 0) (x 2) (x 5) - Yf x 5 0) := by
   have h5 := frame_vec F 5
@@ -140,7 +140,7 @@ theorem n3c_n5 (F : S0xFac 9 s0x_S24 x) :
   linear_combination (-(A025 x + B025 x)) * h
 
 /-- `N5 . V025 > 0` and `Yf x 5 0 <= 1` force `N3 . V025 < 0`. -/
-theorem n3c_n3_neg (F : S0xFac 9 s0x_S24 x) (h5 : 0 < ⟪F.N 5, V025 x⟫) (hd : Yf x 5 0 ≤ 1) :
+private theorem n3c_n3_neg (F : S0xFac 9 s0x_S24 x) (h5 : 0 < ⟪F.N 5, V025 x⟫) (hd : Yf x 5 0 ≤ 1) :
     ⟪F.N 3, V025 x⟫ < 0 := by
   have hAB := n3c_AB_pos F
   have hf0 := F.neg 5 0 (by decide)

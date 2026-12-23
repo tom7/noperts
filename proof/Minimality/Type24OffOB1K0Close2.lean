@@ -30,7 +30,7 @@ theorem k0RemC4_false {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SA
   linarith [hK.2.2.2.2]
 
 /-- The mirror remainder C4 is empty in the hole. -/
-theorem k0RemC4_sym_false {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.OB1 x) :
+private theorem k0RemC4_sym_false {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.OB1 x) :
     ¬ K0RemC4 (Sym.sym24 F) := by
   intro hK
   have hR : Resid24 (x ∘ Sym.pi24) := resid24_comp_pi24 h.2.1

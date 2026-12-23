@@ -69,7 +69,7 @@ theorem obl5_114e (c : Ctx2b101b x F s t) :
   exact ⟨by linear_combination hd + hu, he5, hf5⟩
 
 /-- `n3` of a vertex of the face `0345`, in oblique coordinates -/
-theorem n3_obl_114e (F : S0xFac 9 s0x_S24 x) (v : Fin 7) (hv : v = 3 ∨ v = 4 ∨ v = 5) :
+private theorem n3_obl_114e (F : S0xFac 9 s0x_S24 x) (v : Fin 7) (hv : v = 3 ∨ v = 4 ∨ v = 5) :
     (oblX0 x v - 1) * ⟪F.N 3, x 0 - x 1⟫ + oblX2 x v * ⟪F.N 3, x 2 - x 1⟫ +
       oblX6 x v * Minimality.A101.V3 x F = 0 := by
   have T := Minimality.T24.M4.type24OfFac F
@@ -86,7 +86,7 @@ theorem n3_obl_114e (F : S0xFac 9 s0x_S24 x) (v : Fin 7) (hv : v = 3 ∨ v = 4 �
   simp only [inner_add_right, real_inner_smul_right] at h0
   unfold Minimality.A101.V3; linarith
 
-theorem bridge_UV_114e (c : W3 x F s t) :
+private theorem bridge_UV_114e (c : W3 x F s t) :
     ∃ U V : ℝ, V = Minimality.A101.V3 x F / ⟪F.N 3, x 0 - x 1⟫ ∧
       (1 - U) * enU x = (1 - V) * (WallEdges.lam x * enU x / (enU x - (1 - WallEdges.lam x))) ∧
       enV4 x - pp x = U * (WallEdges.mm x - enKa x) + V * (WallEdges.hh x + enRR x) := by

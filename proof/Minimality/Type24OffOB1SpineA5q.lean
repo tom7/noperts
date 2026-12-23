@@ -34,7 +34,7 @@ section Lin
 variable {α : Type*} [LinearOrder α]
 
 /-- A 5-cycle: positions 0, 4 strictly below 1, 2, 3, and 2 not a valley. -/
-theorem five_valleyA_lin (z : ZMod 5 → α) (h01 : z 0 < z 1) (h02 : z 0 < z 2) (h41 : z 4 < z 1) (h42 : z 4 < z 2) (h43 : z 4 < z 3) (h : z 1 < z 2 ∨ z 3 < z 2) :
+private theorem five_valleyA_lin (z : ZMod 5 → α) (h01 : z 0 < z 1) (h02 : z 0 < z 2) (h41 : z 4 < z 1) (h42 : z 4 < z 2) (h43 : z 4 < z 3) (h : z 1 < z 2 ∨ z 3 < z 2) :
     Minimality.GenRev.RobUniO z := by
   intro B b c d hb hbc hcd hd
   have hB : B = 0 ∨ B = 1 ∨ B = 2 ∨ B = 3 ∨ B = 4 := by revert B; decide
@@ -55,7 +55,7 @@ theorem five_valleyA_lin (z : ZMod 5 → α) (h01 : z 0 < z 1) (h02 : z 0 < z 2)
       show (4 : ZMod 5) + 3 = 2 from rfl, show (4 : ZMod 5) + 4 = 3 from rfl] <;>
     (rintro ⟨q1, q2, q3, q4⟩; rcases h with h | h <;> order)
 
-theorem five_mono_lin (z : ZMod 5 → α) (h23 : z 2 < z 3) (h34 : z 3 < z 4) (h40 : z 4 < z 0) (h01 : z 0 < z 1) :
+private theorem five_mono_lin (z : ZMod 5 → α) (h23 : z 2 < z 3) (h34 : z 3 < z 4) (h40 : z 4 < z 0) (h01 : z 0 < z 1) :
     Minimality.GenRev.RobUniO z := by
   intro B b c d hb hbc hcd hd
   have hB : B = 0 ∨ B = 1 ∨ B = 2 ∨ B = 3 ∨ B = 4 := by revert B; decide
@@ -76,7 +76,7 @@ theorem five_mono_lin (z : ZMod 5 → α) (h23 : z 2 < z 3) (h34 : z 3 < z 4) (h
       show (4 : ZMod 5) + 3 = 2 from rfl, show (4 : ZMod 5) + 4 = 3 from rfl] <;>
     (rintro ⟨q1, q2, q3, q4⟩; order)
 
-theorem five_B3_lin (z : ZMod 5 → α) (h34 : z 3 < z 4) (h40 : z 4 < z 0) (h01 : z 0 < z 1) :
+private theorem five_B3_lin (z : ZMod 5 → α) (h34 : z 3 < z 4) (h40 : z 4 < z 0) (h01 : z 0 < z 1) :
     Minimality.GenRev.RobUniO z := by
   intro B b c d hb hbc hcd hd
   have hB : B = 0 ∨ B = 1 ∨ B = 2 ∨ B = 3 ∨ B = 4 := by revert B; decide
@@ -97,7 +97,7 @@ theorem five_B3_lin (z : ZMod 5 → α) (h34 : z 3 < z 4) (h40 : z 4 < z 0) (h01
       show (4 : ZMod 5) + 3 = 2 from rfl, show (4 : ZMod 5) + 4 = 3 from rfl] <;>
     (rintro ⟨q1, q2, q3, q4⟩; order)
 
-theorem five_c0_lin (z : ZMod 5 → α) (h01 : z 0 < z 1) (h12 : z 1 < z 2) (h23 : z 2 < z 3) (h14 : z 1 < z 4) :
+private theorem five_c0_lin (z : ZMod 5 → α) (h01 : z 0 < z 1) (h12 : z 1 < z 2) (h23 : z 2 < z 3) (h14 : z 1 < z 4) :
     Minimality.GenRev.RobUniO z := by
   intro B b c d hb hbc hcd hd
   have hB : B = 0 ∨ B = 1 ∨ B = 2 ∨ B = 3 ∨ B = 4 := by revert B; decide
@@ -118,7 +118,7 @@ theorem five_c0_lin (z : ZMod 5 → α) (h01 : z 0 < z 1) (h12 : z 1 < z 2) (h23
       show (4 : ZMod 5) + 3 = 2 from rfl, show (4 : ZMod 5) + 4 = 3 from rfl] <;>
     (rintro ⟨q1, q2, q3, q4⟩; order)
 
-theorem five_c3_lin (z : ZMod 5 → α) (h10 : z 1 < z 0) (h04 : z 0 < z 4) (h : z 2 < z 3 ∨ z 4 < z 3) :
+private theorem five_c3_lin (z : ZMod 5 → α) (h10 : z 1 < z 0) (h04 : z 0 < z 4) (h : z 2 < z 3 ∨ z 4 < z 3) :
     Minimality.GenRev.RobUniO z := by
   intro B b c d hb hbc hcd hd
   have hB : B = 0 ∨ B = 1 ∨ B = 2 ∨ B = 3 ∨ B = 4 := by revert B; decide
@@ -152,25 +152,25 @@ theorem lex3_of_2 {a b c a' b' c' : ℝ} (h1 : a = a') (h : b < b') : LexLt3 (a,
 theorem lex3_of_3 {a b c a' b' c' : ℝ} (h1 : a = a') (h2 : b = b') (h : c < c') : LexLt3 (a, b, c) (a', b', c') :=
   Or.inr ⟨by linarith, Or.inr ⟨by linarith, by linarith⟩⟩
 
-theorem robUniLex_five_valleyA (z : ZMod 5 → ℝ × ℝ × ℝ) (h01 : LexLt3 (z 0) (z 1)) (h02 : LexLt3 (z 0) (z 2))
+private theorem robUniLex_five_valleyA (z : ZMod 5 → ℝ × ℝ × ℝ) (h01 : LexLt3 (z 0) (z 1)) (h02 : LexLt3 (z 0) (z 2))
     (h41 : LexLt3 (z 4) (z 1)) (h42 : LexLt3 (z 4) (z 2)) (h43 : LexLt3 (z 4) (z 3))
     (h : LexLt3 (z 1) (z 2) ∨ LexLt3 (z 3) (z 2)) : RobUniLex z := by
   rw [robUniLex_iff_O]
   exact five_valleyA_lin _ (lexLt3_toLex' h01) (lexLt3_toLex' h02) (lexLt3_toLex' h41) (lexLt3_toLex' h42)
     (lexLt3_toLex' h43) (h.imp lexLt3_toLex' lexLt3_toLex')
-theorem robUniLex_five_mono (z : ZMod 5 → ℝ × ℝ × ℝ) (h23 : LexLt3 (z 2) (z 3)) (h34 : LexLt3 (z 3) (z 4))
+private theorem robUniLex_five_mono (z : ZMod 5 → ℝ × ℝ × ℝ) (h23 : LexLt3 (z 2) (z 3)) (h34 : LexLt3 (z 3) (z 4))
     (h40 : LexLt3 (z 4) (z 0)) (h01 : LexLt3 (z 0) (z 1)) : RobUniLex z := by
   rw [robUniLex_iff_O]
   exact five_mono_lin _ (lexLt3_toLex' h23) (lexLt3_toLex' h34) (lexLt3_toLex' h40) (lexLt3_toLex' h01)
-theorem robUniLex_five_B3 (z : ZMod 5 → ℝ × ℝ × ℝ) (h34 : LexLt3 (z 3) (z 4)) (h40 : LexLt3 (z 4) (z 0))
+private theorem robUniLex_five_B3 (z : ZMod 5 → ℝ × ℝ × ℝ) (h34 : LexLt3 (z 3) (z 4)) (h40 : LexLt3 (z 4) (z 0))
     (h01 : LexLt3 (z 0) (z 1)) : RobUniLex z := by
   rw [robUniLex_iff_O]
   exact five_B3_lin _ (lexLt3_toLex' h34) (lexLt3_toLex' h40) (lexLt3_toLex' h01)
-theorem robUniLex_five_c0 (z : ZMod 5 → ℝ × ℝ × ℝ) (h01 : LexLt3 (z 0) (z 1))
+private theorem robUniLex_five_c0 (z : ZMod 5 → ℝ × ℝ × ℝ) (h01 : LexLt3 (z 0) (z 1))
     (h12 : LexLt3 (z 1) (z 2)) (h23 : LexLt3 (z 2) (z 3)) (h14 : LexLt3 (z 1) (z 4)) : RobUniLex z := by
   rw [robUniLex_iff_O]
   exact five_c0_lin _ (lexLt3_toLex' h01) (lexLt3_toLex' h12) (lexLt3_toLex' h23) (lexLt3_toLex' h14)
-theorem robUniLex_five_c3 (z : ZMod 5 → ℝ × ℝ × ℝ) (h10 : LexLt3 (z 1) (z 0)) (h04 : LexLt3 (z 0) (z 4))
+private theorem robUniLex_five_c3 (z : ZMod 5 → ℝ × ℝ × ℝ) (h10 : LexLt3 (z 1) (z 0)) (h04 : LexLt3 (z 0) (z 4))
     (h : LexLt3 (z 2) (z 3) ∨ LexLt3 (z 4) (z 3)) : RobUniLex z := by
   rw [robUniLex_iff_O]
   exact five_c3_lin _ (lexLt3_toLex' h10) (lexLt3_toLex' h04) (h.imp lexLt3_toLex' lexLt3_toLex')
@@ -221,7 +221,7 @@ section Pure
 variable (b d h : Fin 7 → ℝ)
 
 /-- **The adjacent pair `26`** (`2`, `6` tie at levels 1, 2): the popped rim `rimP0` or `rimP3` is `RobUniLex`. -/
-theorem adj26_pure (hb6 : b 2 = b 6) (hd6 : d 2 = d 6) (hh : h 2 ≠ h 6) (hP4 : b 6 < b 4) (hq : b 0 < b 5)
+private theorem adj26_pure (hb6 : b 2 = b 6) (hd6 : d 2 = d 6) (hh : h 2 ≠ h 6) (hP4 : b 6 < b 4) (hq : b 0 < b 5)
     (hiii : b 4 < b 3 ∨ b 5 < b 3) (hP5 : ¬ (b 5 = b 6 ∧ d 5 = d 6)) :
     RobUniLex (fun i => (b (rimP0 i), d (rimP0 i), h (rimP0 i))) ∨
       RobUniLex (fun i => (b (rimP3 i), d (rimP3 i), -h (rimP3 i))) := by
@@ -271,7 +271,7 @@ theorem adj26_pure (hb6 : b 2 = b 6) (hd6 : d 2 = d 6) (hh : h 2 ≠ h 6) (hP4 :
       · exact lex3_of_1 (show b 6 < b 4 from hP4)
 
 /-- **The adjacent pair `64`, `4` below `0`**: `rimP0` closes. -/
-theorem adj64_c0 (e1 : b 6 = b 4) (e2 : d 6 = d 4) (hh : h 6 < h 4) (hP2 : b 6 < b 2) (hc : b 4 < b 0)
+private theorem adj64_c0 (e1 : b 6 = b 4) (e2 : d 6 = d 4) (hh : h 6 < h 4) (hP2 : b 6 < b 2) (hc : b 4 < b 0)
     (hq : b 0 < b 5) : RobUniLex (fun i => (b (rimP0 i), d (rimP0 i), h (rimP0 i))) := by
   refine robUniLex_five_c0 _ ?_ ?_ ?_ ?_
   · exact lex3_of_3 e1 e2 (show h 6 < h 4 from hh)
@@ -280,7 +280,7 @@ theorem adj64_c0 (e1 : b 6 = b 4) (e2 : d 6 = d 4) (hh : h 6 < h 4) (hP2 : b 6 <
   · exact lex3_of_1 (show b 4 < b 2 by linarith)
 
 /-- **The adjacent pair `64`, `5` not a valley**: `rimP3` closes. -/
-theorem adj64_c3 (e1 : b 6 = b 4) (e2 : d 6 = d 4) (hh : h 6 < h 4) (hP2 : b 6 < b 2)
+private theorem adj64_c3 (e1 : b 6 = b 4) (e2 : d 6 = d 4) (hh : h 6 < h 4) (hP2 : b 6 < b 2)
     (hv : b 3 < b 5 ∨ b 2 < b 5) : RobUniLex (fun i => (b (rimP3 i), d (rimP3 i), -h (rimP3 i))) := by
   refine robUniLex_five_c3 _ ?_ ?_ ?_
   · exact lex3_of_3 e1.symm e2.symm (show -h 4 < -h 6 by linarith)
@@ -461,7 +461,7 @@ theorem J64RA52_iff (x : Fin 7 → ℝ³) : J64RA52 x ↔ J64RA64w (x ∘ Sym.pi
 
 /-- **The `64` / `52` / `26` adjacent pair of the J0a residue** (`Q45S2AdjJ0 x e5 e4` at a point of `ResJ0aU`):
 `LexAny`, or the right-angle `64` tie with the shrink (`c ≥ 0`, `5`-valley along `e5`), or the right-angle `52` tie. -/
-theorem s2adj_resJ0aU {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hU : ResJ0aU F s)
+private theorem s2adj_resJ0aU {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hU : ResJ0aU F s)
     (hA : Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0))
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hst : 1 < s + t)
     (h4a : 1 ≤ oblX0 x 4) (h5a : 1 ≤ oblX0 x 5)
@@ -489,7 +489,7 @@ theorem s2adj_resJ0aU {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hU : ResJ0aU F s)
 
 /-- The same for `ResJ0aF` (with `spa5w_resJ0aF` discharging the S3 sliver): the J0a residue is `LexAny`, the shrunk
 `64` right angle or the `52` right angle. -/
-theorem s2adj_resJ0aF {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : ResJ0aF F s)
+private theorem s2adj_resJ0aF {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : ResJ0aF F s)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) (hst : 1 < s + t)
     (h4a : 1 ≤ oblX0 x 4) (h5a : 1 ≤ oblX0 x 5) (hω : 0 < omega3 x)
     (b1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0)
@@ -503,7 +503,7 @@ theorem s2adj_resJ0aF {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : ResJ0aF F s)
 
 /-- **The J0c version** (mirror): `LexAny`, the right-angle `64` tie, or the shrunk `52` right angle
 (`J64RA64 (x ∘ π24)`, the mirror of the J0a shrink). -/
-theorem s2adj_resJ0cU {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hU : ResJ0cU F t)
+private theorem s2adj_resJ0cU {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hU : ResJ0cU F t)
     (hA : Q45S2AdjJ0 x (x 4 - x 0) (x 5 - x 0))
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hst : 1 < s + t)
     (h4a : 1 ≤ oblX0 x 4) (h5a : 1 ≤ oblX0 x 5)
@@ -548,7 +548,7 @@ theorem s2adj_resJ0cU {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hU : ResJ0cU F t)
       (by simpa only [Function.comp_apply, Sym.pi24_0, Sym.pi24_4, Sym.pi24_5, Sym.pi24_6, Sym.pi24_2] using neg_inner_zero h2)
 
 /-- The same for `ResJ0cF` (with `spa5w_resJ0cF`). -/
-theorem s2adj_resJ0cF {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : ResJ0cF F t)
+private theorem s2adj_resJ0cF {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : ResJ0cF F t)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (hst : 1 < s + t)
     (h4a : 1 ≤ oblX0 x 4) (h5a : 1 ≤ oblX0 x 5) (hω : 0 < omega3 x)
     (b1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0)

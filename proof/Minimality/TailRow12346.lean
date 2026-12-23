@@ -30,7 +30,7 @@ open Finset Filter Minimality Minimality.RimCell Minimality.T24.ResidueRows
 def y12346 (Y : Fin 7 → Fin 3 → ℝ) : ZMod 5 → Fin 3 → ℝ :=
   ![Y 1, Y 2, Y 3, Y 4, Y 6]
 
-lemma y12346_inj {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
+private lemma y12346_inj {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     Function.Injective (y12346 Y) := by
   have hne := ne_all H
   intro i j hij
@@ -40,7 +40,7 @@ lemma y12346_inj {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
   rcases hj with rfl | rfl | rfl | rfl | rfl <;>
     first | rfl | (dsimp [y12346] at hij; exact absurd hij (hne _ _ (by decide)))
 
-lemma y12346_mem {Y : Fin 7 → Fin 3 → ℝ} :
+private lemma y12346_mem {Y : Fin 7 → Fin 3 → ℝ} :
     ∀ i : ZMod 5, y12346 Y i ∈ (Finset.univ.image Y : Finset (Fin 3 → ℝ)) := by
   intro i
   have hi := zc5 i
@@ -48,7 +48,7 @@ lemma y12346_mem {Y : Fin 7 → Fin 3 → ℝ} :
 
 set_option maxHeartbeats 400000 in
 /-- Cell-cone closure membership for `ρ = Y 0 - Y 6` on `y = ![Y 1, Y 2, Y 3, Y 4, Y 6]`. -/
-theorem rho_mem_closure_cellSet {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
+private theorem rho_mem_closure_cellSet {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
     (hg : (Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det < 0)
     (hA4 : 0 < Y 4 0 + Y 4 2 - 1)
     (hC1 : 0 < (Matrix.of ![Y 3 - Y 2, Y 5 - Y 2, Y 0 - Y 6]).det) :
@@ -276,7 +276,7 @@ theorem rho_mem_closure_cellSet {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : F
 
 /-- `convSet` closure membership for `σ = ![0, a - p - (a * q - b * p), c * p - a * r]`
 on `y = ![Y 1, Y 2, Y 3, Y 4, Y 6]`. -/
-theorem sigma_mem_closure_convSet {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
+private theorem sigma_mem_closure_convSet {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
     (hq₀ : ∃ q₀, q₀ ∈ cellSet (Finset.univ.image Y) (y12346 Y))
     (hS1 : Y 3 0 ≤ Y 4 0)
     (hS2 : Y 4 2 * Y 3 0 ≤ Y 4 0 * Y 3 2)

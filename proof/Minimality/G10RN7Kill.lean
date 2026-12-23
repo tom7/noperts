@@ -37,7 +37,7 @@ open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimal
 
 variable {x : Fin 7 → ℝ³}
 
-theorem hh5_of_rn7 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem hh5_of_rn7 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hRN : RN7 x F) : 1 < h012 x 5 := by
   have hch := chamber24_of_hole hCR
   have B := base_of_ob1 F hCR.1
@@ -47,18 +47,18 @@ theorem hh5_of_rn7 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x 
   · linarith
 
 /-- `V025 = r W`, `r < 0`, `W = V025v`, on `RN7`. -/
-theorem v025_r (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem v025_r (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hRN : RN7 x F) : ∃ r : ℝ, r < 0 ∧ V025 x = r • V025v x F :=
   v025_eq_neg_smul F hCR (hh5_of_rn7 F hCR hRN)
 
-theorem den025_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t) :
+private theorem den025_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t) :
     0 < Den025 x := by
   have H : Minimality.T24.ResidueRows.Facts (Yf x) s t :=
     Minimality.T24.ResidueRows.facts_of_fac F hCR.2.2.2.2.1 hCR.2.2.2.2.2.1 hCR.2.2.2.2.2.2.1
   exact (v025_fixed_02 F hCR.1 H).2.2
 
 /-- `h025 i < h025 j` iff `0 < <x i - x j, W>`. -/
-theorem h025_lt_iff (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem h025_lt_iff (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hRN : RN7 x F) (i j : Fin 7) (h : h025 x i < h025 x j) : 0 < ⟪x i - x j, V025v x F⟫ := by
   obtain ⟨r, hr, hV⟩ := v025_r F hCR hRN
   have hD := den025_pos F hCR
@@ -74,7 +74,7 @@ theorem h025_lt_iff (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x
   by_contra hw; push Not at hw
   nlinarith
 
-theorem n7_V025_nonpos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem n7_V025_nonpos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hRN : RN7 x F) : ⟪F.N 7, V025 x⟫ ≤ 0 := by
   obtain ⟨r, hr, hV⟩ := v025_r F hCR hRN
   have hch := chamber24_of_hole hCR
@@ -89,7 +89,7 @@ theorem n5_V025_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x
   have hW := n5_W F (chamber24_of_hole hCR) hCR.1 (hh5_of_rn7 F hCR hRN)
   rw [hV, real_inner_smul_right]; nlinarith
 
-theorem n1_V025_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem n1_V025_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hR : BoxR1a x F) : 0 < ⟪F.N 1, V025 x⟫ := by
   have hO := hCR.1
   have hO' : OB1 (x ∘ pi24) := (Minimality.T24.A19.ob1_comp_pi24 x).2 hO
@@ -98,7 +98,7 @@ theorem n1_V025_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x
   exact g9_016_up F hO hO' H.p52 hR.1.1
 
 /-- `<x4 - x3, W> < 0` when `c <= w3`. -/
-theorem w43_neg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem w43_neg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hRN : RN7 x F) (hc : Yf x 4 2 ≤ Yf x 3 2) : ⟪x 4 - x 3, V025v x F⟫ < 0 := by
   have hO := hCR.1
   have B := base_of_ob1 F hO

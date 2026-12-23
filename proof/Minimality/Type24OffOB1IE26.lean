@@ -83,7 +83,7 @@ theorem ie26_par (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusBs1 x) (hD0 : ⟪x 2 
   exact pos_of_mul_pos_right hpos (by positivity)
 
 /-- **`236` against `dVE`**: `a3 (f7(x 4) - f7(x 0)) = -f7(x 1) dVE` (`f7(x 2) = f7(x 6) = f7(x 3) = 0`). -/
-theorem ie26_f7 (F : S0xFac 9 s0x_S24 x) :
+private theorem ie26_f7 (F : S0xFac 9 s0x_S24 x) :
     oblX0 x 3 * (F.f 7 (x 4) - F.f 7 (x 0)) = -F.f 7 (x 1) *
       (oblX0 x 3 * (oblX2 x 4 + oblX6 x 4) - (oblX2 x 3 + oblX6 x 3 - 1) * (oblX0 x 4 - 1)) := by
   have e3 := M4.fac_eval F 7 3
@@ -98,7 +98,7 @@ noncomputable def ie26K (x : Fin 7 → ℝ³) : ℝ :=
 
 /-- **Identity `E` with its `D` term** (no tie on `w`):
 `dVU ⟪e4, w⟫ = dVE ⟪x 6 - x 4, w⟫ + (a4 - 1 + σ4) ⟪x 3 - x 6, w⟫ + (b4 (a3 + σ3 - 1) - (a4 - 1 + σ4) b3) ⟪x 2 - x 6, w⟫`. -/
-theorem ie26_idE (F : S0xFac 9 s0x_S24 x) (w : ℝ³) :
+private theorem ie26_idE (F : S0xFac 9 s0x_S24 x) (w : ℝ³) :
     (oblX0 x 3 * (1 - oblX2 x 4 - oblX6 x 4) + oblX0 x 4 * (oblX2 x 3 + oblX6 x 3 - 1)) * ⟪x 4 - x 0, w⟫ =
       (oblX0 x 3 * (oblX2 x 4 + oblX6 x 4) - (oblX2 x 3 + oblX6 x 3 - 1) * (oblX0 x 4 - 1)) * ⟪x 6 - x 4, w⟫ +
         (oblX0 x 4 - 1 + oblX2 x 4 + oblX6 x 4) * ⟪x 3 - x 6, w⟫ +
@@ -109,7 +109,7 @@ theorem ie26_idE (F : S0xFac 9 s0x_S24 x) (w : ℝ³) :
 
 /-- **`6` below `4` in the K0 view** on `s = 1` (named lemma "IE26P"):
 `t Z P = dVU |e4|² - (a4 - 1 + σ4) t ⟪e4, e5⟫ - t K D` with `P = ⟪x 6 - x 4, e4⟫`. -/
-theorem ie26_P (F : S0xFac 9 s0x_S24 x) {t : ℝ}
+private theorem ie26_P (F : S0xFac 9 s0x_S24 x) {t : ℝ}
     (hdec : x 3 - x 0 = (1 : ℝ) • (x 4 - x 0) + t • (x 5 - x 0)) :
     t * e26LZ x * ⟪x 6 - x 4, x 4 - x 0⟫ =
       (oblX0 x 3 * (1 - oblX2 x 4 - oblX6 x 4) + oblX0 x 4 * (oblX2 x 3 + oblX6 x 3 - 1)) *
@@ -132,7 +132,7 @@ theorem ie26_P (F : S0xFac 9 s0x_S24 x) {t : ℝ}
   linear_combination -id
 
 /-- **`126` is up in the K0 view** for `a4 ≥ 1 < a5` (level 1 off the wall, level 2 on `a4 = 1`). -/
-theorem ie26_up5 (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 < oblX0 x 5) : K0Up F 5 := by
+private theorem ie26_up5 (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 < oblX0 x 5) : K0Up F 5 := by
   have f0 : F.f 5 (x 0) < 0 := F.neg 5 0 (by decide)
   have e4 := bs_f5_obl F 4
   have e5 := bs_f5_obl F 5
@@ -231,7 +231,7 @@ theorem lexAny_of_ie26K0 (F : S0xFac 9 s0x_S24 x) {t : ℝ} (h4 : 1 ≤ oblX0 x 
 /-- **The mirror Bs view on `D = 0`** (named lemma "IE26c"): as `bsCondSym_of_s1D` (rim `0 4 3 6 2` of the view
 `(x 0 - x 5, x 4 - x 0, -N3)`), with the pair `6 / 2` tied at levels 1 and 2 and decided at level 3 by
 `⟪x 2 - x 6, N3⟫ < 0` (`ie26_par` with `τ < 0`). -/
-theorem bsCondSym_of_s1D0 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : s = 1) (ht0 : 0 < t)
+private theorem bsCondSym_of_s1D0 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : s = 1) (ht0 : 0 < t)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hT : Q45TieLocusBs1 x)
     (hB : 0 < ⟪x 3 - x 6, x 5 - x 0⟫) (hD : ⟪x 2 - x 6, x 4 - x 0⟫ = 0)
     (hq : ⟪x 2 - x 6, F.N 3⟫ < 0) (hE : 0 < ⟪x 4 - x 0, x 5 - x 0⟫)
@@ -330,7 +330,7 @@ def E26M12Fail (x : Fin 7 → ℝ³) : Prop :=
     0 < ie26K x * ⟪x 2 - x 6, x 4 - x 0⟫)
 
 /-- **Off every lex cell the `E26M` point is in `E26M12Fail`** (`τ ≠ 0` from `τ Z < 0`). -/
-theorem e26M12Fail_of (F : S0xFac 9 s0x_S24 x) {t : ℝ} (h4 : 1 ≤ oblX0 x 4)
+private theorem e26M12Fail_of (F : S0xFac 9 s0x_S24 x) {t : ℝ} (h4 : 1 ≤ oblX0 x 4)
     (hb1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0) (ht0 : 0 < t)
     (hdec : x 3 - x 0 = (1 : ℝ) • (x 4 - x 0) + t • (x 5 - x 0)) (hT : Q45TieLocusBs1 x)
     (hB : 0 < ⟪x 3 - x 6, x 5 - x 0⟫) (hF : E26MFail x) (hL : ¬ Gen.LexAny F) : E26M12Fail x := by
@@ -353,7 +353,7 @@ def E26M12Res (x : Fin 7 → ℝ³) (s t : ℝ) : Prop :=
   E26M12Res1 x s ∧ E26M12Res1 (x ∘ Sym.pi24) t
 
 /-- **`E26MRes` off every lex cell is in `E26M12Res`** (`e26M12Fail_of` for `F` and `Sym.sym24 F`). -/
-theorem e26M12Res_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
+private theorem e26M12Res_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
     (hs0 : 0 < s) (ht0 : 0 < t)
     (b1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0)
     (b2 : 0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3)

@@ -131,13 +131,13 @@ theorem Ctx.hde (c : Ctx F s t) : 1 < Yf x 5 0 + Yf x 5 1 := by
   nlinarith [mul_nonneg hf.le hmu]
 
 /-- `S . u > 0` with `S = x2 - x0`, `u = x3 - x6` -/
-theorem Ctx.su (c : Ctx F s t) : 0 < ⟪x 3 - x 6, x 2 - x 0⟫ := by
+private theorem Ctx.su (c : Ctx F s t) : 0 < ⟪x 3 - x 6, x 2 - x 0⟫ := by
   have hu := h02_of F c.hCR c.hq c.hr c.e3
   have e : ⟪x 3 - x 6, x 2 - x 0⟫ = ⟪x 2, x 3 - x 6⟫ - ⟪x 0, x 3 - x 6⟫ := by
     rw [← inner_sub_left, real_inner_comm]
   linarith
 
-theorem Ctx.su_gm (c : Ctx F s t) :
+private theorem Ctx.su_gm (c : Ctx F s t) :
     0 < Yf x 3 1 * Gm x 1 1 - Yf x 3 0 * Gm x 0 0 + (Yf x 3 0 - Yf x 3 1) * Gm x 0 1 +
       (1 - Yf x 3 2) * Gm x 0 2 + (Yf x 3 2 - 1) * Gm x 1 2 := by
   have h := c.su
@@ -170,7 +170,7 @@ theorem alg_kgj {p q d e T U : ℝ} (hp : 0 < p) (hd : 0 < d) (hT : 0 ≤ T)
   nlinarith [mul_le_mul_of_nonneg_right h hTp.le, mul_le_mul_of_nonneg_left h5 hd.le,
     mul_lt_mul_of_pos_left h6 hp]
 
-theorem alg_dgtp {p q d e r f a6 γ : ℝ} (ha : 0 < a6) (hγ0 : 0 ≤ γ) (hγ1 : γ < a6)
+private theorem alg_dgtp {p q d e r f a6 γ : ℝ} (ha : 0 < a6) (hγ0 : 0 ≤ γ) (hγ1 : γ < a6)
     (hid : a6 * (d - d * q - p + p * e) = γ * (d * r - p * f))
     (hs : d * (1 - q - r) < p * (1 - e - f)) (hpe : p * e < d * q) : p < d := by
   have hQ : 0 < d * r - p * f := by
@@ -179,7 +179,7 @@ theorem alg_dgtp {p q d e r f a6 γ : ℝ} (ha : 0 < a6) (hγ0 : 0 ≤ γ) (hγ1
       mul_nonneg (sub_nonneg.2 hγ1.le) (neg_nonneg.2 h)]
   nlinarith [mul_nonneg hγ0 hQ.le, mul_pos ha (sub_pos.2 hpe)]
 
-theorem alg_flr {p q r d e f m u v : ℝ} (hp : 0 < p) (hq : 0 < q) (hf : 0 < f) (hr1 : r < 1)
+private theorem alg_flr {p q r d e f m u v : ℝ} (hp : 0 < p) (hq : 0 < q) (hf : 0 < f) (hr1 : r < 1)
     (hm : 0 < m) (hu : 0 < u) (hmf : m * f = d + e - 1) (hP : u * q + v * r = p + q + r - 1)
     (hD : u * e + v * f = d + e + f - 1) (hv : 0 < v) (hΛ : 0 < 1 - p - q + m * r)
     (hA : p * (e + f - 1) < d * (q + r - 1)) : f < r := by
@@ -204,7 +204,7 @@ theorem alg_flr {p q r d e f m u v : ℝ} (hp : 0 < p) (hq : 0 < q) (hf : 0 < f)
 /-! ### the three geometric inputs -/
 
 /-- facet 7 strict support at 5 -/
-theorem facet7_support (F : S0xFac 9 s0x_S24 x) :
+private theorem facet7_support (F : S0xFac 9 s0x_S24 x) :
     Yf x 3 0 * (Yf x 5 1 + Yf x 5 2 - 1) < Yf x 5 0 * (Yf x 3 1 + Yf x 3 2 - 1) := by
   have hp := A95.hp3 F
   have a7 : 0 < -F.f 7 (x 1) := neg_pos.2 (F.neg 7 1 (by decide))
@@ -379,55 +379,55 @@ noncomputable def Omega5 (F : S0xFac 9 s0x_S24 x) : Set (ℝ × ℝ) :=
   A91.Hneg (fun q => ⟪F.N 8, A91.Tp x q⟫) ∩
   A91.Hneg (fun q => ⟪x 6 - x 1, A91.Tp x q⟫) ∩ A91.Hneg (fun q => -⟪x 2 - x 1, A91.Tp x q⟫)
 
-theorem Omega5_open (F : S0xFac 9 s0x_S24 x) : IsOpen (Omega5 F) :=
+private theorem Omega5_open (F : S0xFac 9 s0x_S24 x) : IsOpen (Omega5 F) :=
   A91.Hneg_open A91.aff_neg_fst |>.inter (A91.Hneg_open A91.aff_neg_snd)
     |>.inter (A91.Hneg_open (A91.inner_Tp_aff _ x)) |>.inter (A91.Hneg_open (A91.inner_Tp_aff _ x))
     |>.inter (A91.Hneg_open (A91.inner_Tp_aff _ x)) |>.inter (A91.Hneg_open (A91.inner_Tp_aff _ x))
     |>.inter (A91.Hneg_open (A91.inner_Tp_aff _ x)) |>.inter (A91.Hneg_open (A91.aff_neg_inner _ x))
 
-theorem Omega5_convex (F : S0xFac 9 s0x_S24 x) : Convex ℝ (Omega5 F) :=
+private theorem Omega5_convex (F : S0xFac 9 s0x_S24 x) : Convex ℝ (Omega5 F) :=
   A91.Hneg_convex A91.aff_neg_fst |>.inter (A91.Hneg_convex A91.aff_neg_snd)
     |>.inter (A91.Hneg_convex (A91.inner_Tp_aff _ x)) |>.inter (A91.Hneg_convex (A91.inner_Tp_aff _ x))
     |>.inter (A91.Hneg_convex (A91.inner_Tp_aff _ x)) |>.inter (A91.Hneg_convex (A91.inner_Tp_aff _ x))
     |>.inter (A91.Hneg_convex (A91.inner_Tp_aff _ x)) |>.inter (A91.Hneg_convex (A91.aff_neg_inner _ x))
 
-theorem mem5 (F : S0xFac 9 s0x_S24 x) (q : ℝ × ℝ) (hX : 0 < q.1) (hY : 0 < q.2)
+private theorem mem5 (F : S0xFac 9 s0x_S24 x) (q : ℝ × ℝ) (hX : 0 < q.1) (hY : 0 < q.2)
     (n2 : ⟪F.N 2, A91.Tp x q⟫ < 0) (n3 : ⟪F.N 3, A91.Tp x q⟫ < 0) (n4 : ⟪F.N 4, A91.Tp x q⟫ < 0)
     (n8 : ⟪F.N 8, A91.Tp x q⟫ < 0) (z6 : ⟪x 6 - x 1, A91.Tp x q⟫ < 0)
     (z2 : 0 < ⟪x 2 - x 1, A91.Tp x q⟫) : q ∈ Omega5 F :=
   ⟨⟨⟨⟨⟨⟨⟨(show -q.1 < 0 by linarith), (show -q.2 < 0 by linarith)⟩, n2⟩, n3⟩, n4⟩, n8⟩, z6⟩,
     (show -⟪x 2 - x 1, A91.Tp x q⟫ < 0 by linarith)⟩
 
-theorem tpv5 (q : ℝ × ℝ) :
+private theorem tpv5 (q : ℝ × ℝ) :
     A91.Tp x q = (-1 : ℝ) • (x 0 - x 1) + q.1 • (x 2 - x 1) + q.2 • (x 6 - x 1) := by
   unfold A91.Tp; module
 
-theorem facv5 (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (q : ℝ × ℝ) :
+private theorem facv5 (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (q : ℝ × ℝ) :
     ⟪F.N t, A91.Tp x q⟫ = -(F.f t (x 0) - F.f t (x 1)) + q.1 * (F.f t (x 2) - F.f t (x 1)) +
       q.2 * (F.f t (x 6) - F.f t (x 1)) := by
   rw [tpv5, nW99]; ring
 
-theorem ipT5 (a0 a1 a2 : ℝ) (q : ℝ × ℝ) :
+private theorem ipT5 (a0 a1 a2 : ℝ) (q : ℝ × ℝ) :
     ⟪a0 • (x 0 - x 1) + a1 • (x 2 - x 1) + a2 • (x 6 - x 1), A91.Tp x q⟫ =
       a0 * (-1) * Gm x 0 0 + (a0 * q.1 + a1 * (-1)) * Gm x 0 1 + (a0 * q.2 + a2 * (-1)) * Gm x 0 2 +
       a1 * q.1 * Gm x 1 1 + (a1 * q.2 + a2 * q.1) * Gm x 1 2 + a2 * q.2 * Gm x 2 2 := by
   rw [tpv5, ipc]
 
-theorem z6g5 (q : ℝ × ℝ) :
+private theorem z6g5 (q : ℝ × ℝ) :
     ⟪x 6 - x 1, A91.Tp x q⟫ = -Gm x 0 2 + q.1 * Gm x 1 2 + q.2 * Gm x 2 2 := by
   have h := ipT5 (x := x) 0 0 1 q
   have e0 : (0 : ℝ) • (x 0 - x 1) + (0 : ℝ) • (x 2 - x 1) + (1 : ℝ) • (x 6 - x 1) = x 6 - x 1 := by
     module
   rw [e0] at h; rw [h]; ring
 
-theorem z2g5 (q : ℝ × ℝ) :
+private theorem z2g5 (q : ℝ × ℝ) :
     ⟪x 2 - x 1, A91.Tp x q⟫ = -Gm x 0 1 + q.1 * Gm x 1 1 + q.2 * Gm x 1 2 := by
   have h := ipT5 (x := x) 0 1 0 q
   have e0 : (0 : ℝ) • (x 0 - x 1) + (1 : ℝ) • (x 2 - x 1) + (0 : ℝ) • (x 6 - x 1) = x 2 - x 1 := by
     module
   rw [e0] at h; rw [h]; ring
 
-theorem uTg5 (F : S0xFac 9 s0x_S24 x) (q : ℝ × ℝ) :
+private theorem uTg5 (F : S0xFac 9 s0x_S24 x) (q : ℝ × ℝ) :
     ⟪x 3 - x 6, A91.Tp x q⟫ =
       -(Yf x 3 0 * Gm x 0 0 + Yf x 3 1 * Gm x 0 1 + (Yf x 3 2 - 1) * Gm x 0 2) +
       q.1 * (Yf x 3 0 * Gm x 0 1 + Yf x 3 1 * Gm x 1 1 + (Yf x 3 2 - 1) * Gm x 1 2) +
@@ -435,7 +435,7 @@ theorem uTg5 (F : S0xFac 9 s0x_S24 x) (q : ℝ × ℝ) :
   rw [u_eq F, ipT5]; ring
 
 /-- `N8 . A > 0` and `N8 . B < 0` -/
-theorem n8AB5 (F : S0xFac 9 s0x_S24 x) (hq : 0 < Yf x 3 1) (hr : Yf x 3 2 ≤ 1)
+private theorem n8AB5 (F : S0xFac 9 s0x_S24 x) (hq : 0 < Yf x 3 1) (hr : Yf x 3 2 ≤ 1)
     (hJ : J8 F < 0) (hp : 0 < Yf x 3 0) :
     0 < F.f 8 (x 0) - F.f 8 (x 1) ∧ F.f 8 (x 2) - F.f 8 (x 1) < 0 := by
   have c8 : 0 < -F.f 8 (x 1) := neg_pos.2 (F.neg 8 1 (by decide))
@@ -516,7 +516,7 @@ theorem closer5_neg (c : Ctx F s t) (q : ℝ × ℝ) (hq : q ∈ Omega5 F) (h6 :
       show ⟪x 6, A91.Tp x q⟫ < ⟪x 3, A91.Tp x q⟫
       linarith
 
-theorem sign5 (c : Ctx F s t) : ∀ q ∈ Omega5 F,
+private theorem sign5 (c : Ctx F s t) : ∀ q ∈ Omega5 F,
     0 ≤ ⟪F.N 6, A91.Tp x q⟫ * ⟪x 3 - x 6, A91.Tp x q⟫ := by
   have hL : ¬ Gen.LexAny F := c.hCR.2.1.1.2.2.2.1
   intro q hq
@@ -528,7 +528,7 @@ theorem sign5 (c : Ctx F s t) : ∀ q ∈ Omega5 F,
   · exact hL (closer5_pos c q hq h1 (by by_contra h2; push Not at h2; nlinarith))
 
 /-- no coincidence: `u . T` is not a nonzero multiple of `n6` (A91 `no_coincide`) -/
-theorem no_coincide5 (c : Ctx F s t) :
+private theorem no_coincide5 (c : Ctx F s t) :
     ∀ k : ℝ, k ≠ 0 → ∃ q : ℝ × ℝ, ⟪x 3 - x 6, A91.Tp x q⟫ ≠ k * ⟪F.N 6, A91.Tp x q⟫ := by
   have hg : ¬ (0 < ⟪x 3 - x 2, x 3 - x 6⟫ ∨ Guard x) := fun h => h.elim (fun h => by linarith [c.huv]) c.hG
   intro k hk
@@ -577,7 +577,7 @@ theorem no_coincide5 (c : Ctx F s t) :
   · rw [c3, c1]; nlinarith [mul_pos hk0 (neg_pos.2 f1)]
 
 set_option maxHeartbeats 4000000 in
-theorem P0_5 (c : Ctx F s t) (hk : Gm x 1 2 < Gm x 0 2) :
+private theorem P0_5 (c : Ctx F s t) (hk : Gm x 1 2 < Gm x 0 2) :
     ∃ p0 ∈ Omega5 F, 0 < ⟪F.N 6, A91.Tp x p0⟫ ∧ 0 < ⟪x 3 - x 6, A91.Tp x p0⟫ := by
   obtain ⟨g11, g00, g01, g02, g12⟩ := a46_gram F c.hCR.1
   have g22 := Gm22_pos (x := x) F
@@ -781,7 +781,7 @@ theorem n6T0_6 (c : Ctx F s t) (hk : Gm x 1 2 < Gm x 0 2) :
   have := hnn q hq
   linarith
 
-theorem small_one6 (a b c : ℝ) (h : 0 < a ∨ (a = 0 ∧ 0 < b) ∨ (a = 0 ∧ b = 0 ∧ 0 < c)) :
+private theorem small_one6 (a b c : ℝ) (h : 0 < a ∨ (a = 0 ∧ 0 < b) ∨ (a = 0 ∧ b = 0 ∧ 0 < c)) :
     ∃ z0 : ℝ, 0 < z0 ∧ ∀ z : ℝ, 0 < z → z ≤ z0 → 0 < a + b * z + c * z ^ 2 := by
   rcases h with ha | ⟨rfl, hb⟩ | ⟨rfl, rfl, hc⟩
   · refine ⟨min 1 (a / (|b| + |c| + 1)), lt_min one_pos (div_pos ha (by positivity)), ?_⟩
@@ -800,7 +800,7 @@ theorem small_one6 (a b c : ℝ) (h : 0 < a ∨ (a = 0 ∧ 0 < b) ∨ (a = 0 ∧
     nlinarith [mul_pos hz h4]
   · exact ⟨1, one_pos, fun z hz _ => by nlinarith [mul_pos hc (pow_pos hz 2)]⟩
 
-theorem small_many6 (l : List (ℝ × ℝ × ℝ))
+private theorem small_many6 (l : List (ℝ × ℝ × ℝ))
     (h : ∀ t ∈ l, 0 < t.1 ∨ (t.1 = 0 ∧ 0 < t.2.1) ∨ (t.1 = 0 ∧ t.2.1 = 0 ∧ 0 < t.2.2)) :
     ∃ z0 : ℝ, 0 < z0 ∧ ∀ z : ℝ, 0 < z → z ≤ z0 → ∀ t ∈ l, 0 < t.1 + t.2.1 * z + t.2.2 * z ^ 2 := by
   induction l with
@@ -814,14 +814,14 @@ theorem small_many6 (l : List (ℝ × ℝ × ℝ))
     · exact hone z hz (hle.trans (min_le_right _ _))
     · exact hall z hz (hle.trans (min_le_left _ _)) t ht
 
-theorem gram_det6 (a b c : ℝ³) : det3 a b c ^ 2 = ⟪a, a⟫ * ⟪b, b⟫ * ⟪c, c⟫ +
+private theorem gram_det6 (a b c : ℝ³) : det3 a b c ^ 2 = ⟪a, a⟫ * ⟪b, b⟫ * ⟪c, c⟫ +
     2 * ⟪a, b⟫ * ⟪b, c⟫ * ⟪c, a⟫ - ⟪a, a⟫ * ⟪b, c⟫ ^ 2 - ⟪b, b⟫ * ⟪c, a⟫ ^ 2 -
     ⟪c, c⟫ * ⟪a, b⟫ ^ 2 := by
   simp only [det3_expand, PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial]
   ring
 
 /-- Gram determinant of the frame `A, B, C` is positive. -/
-theorem gram_pos6 (F : S0xFac 9 s0x_S24 x) :
+private theorem gram_pos6 (F : S0xFac 9 s0x_S24 x) :
     0 < Gm x 0 0 * Gm x 1 1 * Gm x 2 2 + 2 * Gm x 0 1 * Gm x 1 2 * Gm x 0 2 -
       Gm x 0 0 * Gm x 1 2 ^ 2 - Gm x 1 1 * Gm x 0 2 ^ 2 - Gm x 2 2 * Gm x 0 1 ^ 2 := by
   obtain ⟨g00, g01, g02, g11, g12, g22⟩ := gm_inner x
@@ -834,7 +834,7 @@ theorem gram_pos6 (F : S0xFac 9 s0x_S24 x) :
   rw [h] at this
   linarith
 
-theorem alg6 {g X Y i j k p q d e : ℝ} (g00 : 0 < g) (g11 : 0 < X) (g22 : 0 < Y) (hi0 : 0 ≤ i)
+private theorem alg6 {g X Y i j k p q d e : ℝ} (g00 : 0 < g) (g11 : 0 < X) (g22 : 0 < Y) (hi0 : 0 ≤ i)
     (hj0 : 0 ≤ j) (hk0 : 0 < k)
     (hdet : 0 < g * X * Y + 2 * (-i) * (-k) * (-j) - g * (-k) ^ 2 - X * (-j) ^ 2 - Y * (-i) ^ 2)
     (hp : 0 < p) (hd : 0 < d) (h5 : p * (g * k + i * j) ≤ q * (i * k + j * X))
@@ -867,7 +867,7 @@ theorem alg6 {g X Y i j k p q d e : ℝ} (g00 : 0 < g) (g11 : 0 < X) (g22 : 0 < 
 
 set_option maxHeartbeats 4000000 in
 /-- k > j: strict inequality (6) given (5) and `n6 (T0) >= 0` (zero-depth line split, A93 1c). -/
-theorem ineq6' (c : Ctx F s t) (hk : Gm x 1 2 < Gm x 0 2)
+private theorem ineq6' (c : Ctx F s t) (hk : Gm x 1 2 < Gm x 0 2)
     (h5 : Yf x 3 0 * (Gm x 0 1 * Gm x 0 2 - Gm x 0 0 * Gm x 1 2) ≤
       Yf x 3 1 * (Gm x 0 1 * Gm x 1 2 - Gm x 0 2 * Gm x 1 1))
     (hn6 : 0 ≤ Gm x 1 2 * (F.f 6 (x 0) - F.f 6 (x 1)) + Gm x 0 2 * F.f 6 (x 1)) :
@@ -1024,7 +1024,7 @@ theorem ineq6' (c : Ctx F s t) (hk : Gm x 1 2 < Gm x 0 2)
   exact A48b.noSplit_of_dom F c.hCR key
 
 /-- k > j: strict inequality (6), `e (i k + j X) < d (g k + i j)` (zero-depth line split). -/
-theorem ineq6 (c : Ctx F s t) (hk : Gm x 1 2 < Gm x 0 2) :
+private theorem ineq6 (c : Ctx F s t) (hk : Gm x 1 2 < Gm x 0 2) :
     Yf x 5 1 * (Gm x 0 1 * Gm x 1 2 - Gm x 0 2 * Gm x 1 1) <
       Yf x 5 0 * (Gm x 0 1 * Gm x 0 2 - Gm x 0 0 * Gm x 1 2) :=
   ineq6' c hk (ineq5 c hk) (n6T0_6 c hk)

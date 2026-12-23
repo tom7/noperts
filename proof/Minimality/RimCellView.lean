@@ -29,7 +29,7 @@ namespace Minimality.RimCell
 open Finset Matrix
 open scoped RealInnerProductSpace
 
-theorem isCyclicUnimodal_smul {μ : ℝ} (hμ : 0 < μ) {z : ZMod 4 → ℝ}
+private theorem isCyclicUnimodal_smul {μ : ℝ} (hμ : 0 < μ) {z : ZMod 4 → ℝ}
     (h : Minimality.IsCyclicUnimodal z) : Minimality.IsCyclicUnimodal (fun i => μ * z i) := by
   refine ⟨fun a b hab => h.1 (mul_left_cancel₀ hμ.ne' hab), ?_⟩
   have := h.2
@@ -40,7 +40,7 @@ theorem isCyclicUnimodal_smul {μ : ℝ} (hμ : 0 < μ) {z : ZMod 4 → ℝ}
   simp only [mul_lt_mul_iff_right₀ hμ]
 
 /-- `isRupert_of_rimCell` with corner depths a positive multiple of `(Γ c) ⬝ᵥ y i`. -/
-theorem isRupert_of_rimCell_scaled (V : Finset ℝ³) (x : ZMod 4 → ℝ³) (hxV : ∀ i, x i ∈ V)
+private theorem isRupert_of_rimCell_scaled (V : Finset ℝ³) (x : ZMod 4 → ℝ³) (hxV : ∀ i, x i ∈ V)
     {n : ℕ} (Γ : Matrix (Fin n) (Fin n) ℝ) (hΓ : Γ.det ≠ 0)
     (y : ZMod 4 → Fin n → ℝ) (hy : Function.Injective y)
     (hspan : ∀ w : Fin n → ℝ, (∀ p ∈ diagPairs, w ⬝ᵥ (y p.1 - y p.2) = 0) → w = 0)

@@ -61,7 +61,7 @@ macro "tie5 " d:term ", " m:term ", " mu:term ", " hmu:term ", " hd:term : tacti
   refine Or.inr ⟨by chk6, ?_⟩
   exact det_pos_of_cr _ _ $d $m $mu $hmu (by chk6) (by chk6) (by chk6) $hd))
 
-lemma tie_dir (m1 m2 : Fin 3 → ℝ) (h : 0 < dotp (cr3 m1 m2) (cr3 m1 m2)) :
+private lemma tie_dir (m1 m2 : Fin 3 → ℝ) (h : 0 < dotp (cr3 m1 m2) (cr3 m1 m2)) :
     ∃ d : Fin 3 → ℝ, 0 < dotp m1 d ∧ 0 < dotp m2 d :=
   RowDirs.tie_dir m1 m2 h
 
@@ -84,7 +84,7 @@ variable {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ}
 /-! ## Row (5A): C01234, rho = x3 - x6 -/
 
 set_option maxHeartbeats 8000000 in
-theorem rho5A_mem (H : Facts Y s t) (hr : Y 3 2 < 1)
+private theorem rho5A_mem (H : Facts Y s t) (hr : Y 3 2 < 1)
     (hd : 0 < dD Y 0 - dD Y 4 + eD Y 0) :
     (∃ q₀, q₀ ∈ cellSet (Finset.univ.image Y) (y01234 Y)) ∧
       (Y 3 - Y 6) ∈ closure (cellSet (Finset.univ.image Y) (y01234 Y)) := by

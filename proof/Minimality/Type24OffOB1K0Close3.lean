@@ -39,34 +39,34 @@ and the chord-64 cell of the mirror `sym24 F` (parameter `s`) removed. -/
 def K0OpenRAr {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop :=
   K0OpenRAn x ∧ ¬ K0Cell64 F t ∧ ¬ K0Cell64 (Sym.sym24 F) s
 
-theorem a3_cell64 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem a3_cell64 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
     (hc : K0Cell64 F t) : Gen.LexAny F := by
   obtain ⟨-, hK, hRA, h4, ht1, h7⟩ := hc
   exact lexAny_of_v4063_ra F hK hRA hdec hs ht hst h4 ht1 h7
 
-theorem a3_cell64_sym {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem a3_cell64_sym {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
     (hc : K0Cell64 (Sym.sym24 F) s) : Gen.LexAny F := by
   have hd := (k0_sym_data hkJ hdec).2
   exact Sym.lexAny_sym F (a3_cell64 (Sym.sym24 F) hd ht hs (by linarith) hc)
 
-theorem a3_tieW {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem a3_tieW {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
     (h : K0RemTieW F t) : Gen.LexAny F := by
   obtain ⟨hI, hD, ht1, -⟩ := h
   exact lexAny_of_w1_tie F hkJ hI hdec hs ht hst hD ht1.le
 
-theorem a3_tieE {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem a3_tieE {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
     (h : K0RemTieE F t) : Gen.LexAny F := by
   obtain ⟨hI, hD, ht1, -, -⟩ := h
   exact lexAny_of_w1_tie F hkJ hI hdec hs ht hst hD ht1.le
 
-theorem a3_tieW_sym {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem a3_tieW_sym {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
     (h : K0RemTieW (Sym.sym24 F) s) : Gen.LexAny F := by
@@ -74,7 +74,7 @@ theorem a3_tieW_sym {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
   obtain ⟨hkJ', hdec'⟩ := k0_sym_data hkJ hdec
   exact Sym.lexAny_sym F (lexAny_of_w1_tie (Sym.sym24 F) hkJ' hI hdec' ht hs (by linarith) hD hs1.le)
 
-theorem a3_tieE_sym {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem a3_tieE_sym {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
     (h : K0RemTieE (Sym.sym24 F) s) : Gen.LexAny F := by

@@ -184,7 +184,7 @@ theorem j0la_beta_pos (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
   by_contra hn
   nlinarith only [e, f2, mul_nonneg (neg_nonneg.2 (not_lt.1 hn)) (neg_nonneg.2 f3.le)]
 
-theorem j0la_f5pos (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) :
+private theorem j0la_f5pos (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) :
     0 ≤ ⟪F.N 5, x 0 - x 4⟫ := by
   rw [F.inner_sub, j0la_f5v F 4]
   nlinarith only [F.neg 5 0 (by decide), mul_nonneg (sub_nonneg.2 h4) (neg_nonneg.2 (F.neg 5 0 (by decide)).le)]
@@ -192,7 +192,7 @@ theorem j0la_f5pos (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) :
 theorem j0la_fC5 (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 5, x 6 - x 4⟫ := by
   rw [F.inner_sub, F.zero 5 6 (by decide)]; linarith [F.neg 5 4 (by decide)]
 
-theorem j0la_fC7 (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 7, x 6 - x 4⟫ := by
+private theorem j0la_fC7 (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 7, x 6 - x 4⟫ := by
   rw [F.inner_sub, F.zero 7 6 (by decide)]; linarith [F.neg 7 4 (by decide)]
 
 /-! ### E_A -/
@@ -224,7 +224,7 @@ theorem ea_lex (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (I : JIp x s t) (hA : 0 < vm
   · rw [ea_lt]; ips I; left; nlinarith only [mul_pos hal hA]
   · rw [ea_lt]; ips I; left; nlinarith only [mul_pos hmt hA]
 
-theorem ea_clause (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (I : JIp x s t) (hA : 0 < vmA x) (hB : 0 < vmB x)
+private theorem ea_clause (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (I : JIp x s t) (hA : 0 < vmA x) (hB : 0 < vmB x)
     (ht0 : 0 < t)
     (hcl : 1 ≤ s ∨ vmAl x * t < s + t - 1) :
     LexLt3 (lexZ F eaL (![0, 0, 0] : Fin 3 → ℝ³) 0) (lexZ F eaL (![0, 0, 0] : Fin 3 → ℝ³) 5) ∨
@@ -248,7 +248,7 @@ theorem ea_clause (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (I : JIp x s t) (hA : 0 <
     nlinarith only [hA, this]
 
 /-- facet 6 at level A -/
-theorem ea_f6neg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
+private theorem ea_f6neg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hm : 0 < s + t - 1) (ht1 : t < 1) : ⟪F.N 6, x 0 - x 4⟫ < 0 := by
   have e := j0la_n6 F hd
   have f4 : F.f 6 (x 4) < 0 := F.neg 6 4 (by decide)
@@ -256,7 +256,7 @@ theorem ea_f6neg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hd : x 3 - x 0 = s • (x
   by_contra hn
   nlinarith only [e, mul_nonneg hm.le (not_lt.1 hn), mul_pos (sub_pos.2 ht1) (neg_pos.2 f4)]
 
-theorem ea_f6pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
+private theorem ea_f6pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hm : 0 < s + t - 1) (ht1 : 1 < t) : 0 < ⟪F.N 6, x 0 - x 4⟫ := by
   have e := j0la_n6 F hd
   have f4 : F.f 6 (x 4) < 0 := F.neg 6 4 (by decide)
@@ -330,14 +330,14 @@ theorem a131_EA (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
 def ebL : Fin 3 → Lev := ![Lev.pair 3 4, Lev.pair 0 4, Lev.pair 6 4]
 def ebRim : ZMod 4 → Fin 7 := ![5, 2, 6, 3]
 
-theorem eb_lt (F : S0xFac 9 s0x_S24 x) (v w : Fin 7) :
+private theorem eb_lt (F : S0xFac 9 s0x_S24 x) (v w : Fin 7) :
     LexLt3 (lexZ F ebL (![0, 0, 0] : Fin 3 → ℝ³) v) (lexZ F ebL (![0, 0, 0] : Fin 3 → ℝ³) w) ↔
       LexPos3 (⟪x w - x 4, x 3 - x 4⟫ - ⟪x v - x 4, x 3 - x 4⟫)
         (⟪x w - x 4, x 0 - x 4⟫ - ⟪x v - x 4, x 0 - x 4⟫)
         (⟪x w - x 4, x 6 - x 4⟫ - ⟪x v - x 4, x 6 - x 4⟫) :=
   j0la_lexLt F ebL _ v w
 
-theorem eb_lex (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (I : JIp x s t) (hA : 0 < vmA x) (hB : 0 < vmB x)
+private theorem eb_lex (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (I : JIp x s t) (hA : 0 < vmA x) (hB : 0 < vmB x)
     (hbe : 0 < vmBe x) (ht0 : 0 < t) (hm : 0 < s + t - 1)
     (hr : t ≤ 1 ∨ t * vmBe x < 1) :
     LexLt3 (lexZ F ebL (![0, 0, 0] : Fin 3 → ℝ³) 6) (lexZ F ebL (![0, 0, 0] : Fin 3 → ℝ³) 2) ∧
@@ -365,14 +365,14 @@ theorem eb_lex (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (I : JIp x s t) (hA : 0 < vm
       have : vmBe x < 1 / t := by rw [lt_div_iff₀ ht0]; linarith
       nlinarith only [hB, this]
 
-theorem eb_neg0 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
+private theorem eb_neg0 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (ht0 : 0 < t) (hs1 : 1 < s) (k : Fin 9) (h0 : F.f k (x 0) = 0) (h4 : F.f k (x 4) < 0)
     (h5 : F.f k (x 5) ≤ 0) : ⟪F.N k, x 3 - x 4⟫ < 0 := by
   have e := j0la_R5 F hd k
   rw [F.inner_sub, e, h0]
   nlinarith only [mul_pos (sub_pos.2 hs1) (neg_pos.2 h4), mul_nonneg ht0.le (neg_nonneg.2 h5)]
 
-theorem eb_f5neg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
+private theorem eb_f5neg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (ht0 : 0 < t) (hs1 : 1 < s) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5)
     (hcor : 1 < oblX0 x 4 ∨ 1 < oblX0 x 5) : ⟪F.N 5, x 3 - x 4⟫ < 0 := by
   have e := j0la_R5 F hd 5
@@ -444,14 +444,14 @@ theorem lac_z {s t : ℝ} (I : JIp x s t) (hA : 0 < vmA x) (hC : 0 < vmC x) (ht0
 
 theorem lac_z2 : ⟪x 2 - x 4, lacU x⟫ = vmAl x + vmGa x := lac_ipu 2
 
-theorem lac_pair (F : S0xFac 9 s0x_S24 x) (N : ℝ³) :
+private theorem lac_pair (F : S0xFac 9 s0x_S24 x) (N : ℝ³) :
     ⟪N, lacU x⟫ * (vmA x * vmC x) = vmC x * ⟪N, x 0 - x 4⟫ + vmA x * ⟪N, x 6 - x 4⟫ := by
   obtain ⟨hA, -, hC⟩ := vm_ABC_pos F
   unfold lacU
   rw [inner_add_right, real_inner_smul_right, real_inner_smul_right]
   field_simp
 
-theorem lac_pos (F : S0xFac 9 s0x_S24 x) {N : ℝ³} (h : 0 < vmC x * ⟪N, x 0 - x 4⟫ + vmA x * ⟪N, x 6 - x 4⟫) :
+private theorem lac_pos (F : S0xFac 9 s0x_S24 x) {N : ℝ³} (h : 0 < vmC x * ⟪N, x 0 - x 4⟫ + vmA x * ⟪N, x 6 - x 4⟫) :
     0 < ⟪N, lacU x⟫ := by
   obtain ⟨hA, -, hC⟩ := vm_ABC_pos F
   have e := lac_pair F N
@@ -488,14 +488,14 @@ theorem lac_c4pos (F : S0xFac 9 s0x_S24 x) : 0 < oblX6 x 4 := by
   nlinarith only [e, g4, mul_nonneg (neg_nonneg.2 (not_lt.1 hn)) (neg_nonneg.2 g6.le)]
 
 /-- `n_{B,k}` for a facet through `x0`, with `x4, x5` off it, `s >= 1`. -/
-theorem lac_nB (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
+private theorem lac_nB (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (ht0 : 0 < t) (hs1 : 1 ≤ s) (k : Fin 9) (h0 : F.f k (x 0) = 0) (h4 : F.f k (x 4) < 0)
     (h5 : F.f k (x 5) < 0) : F.f k (x 3) - F.f k (x 4) < 0 := by
   have e := j0la_R5 F hd k
   rw [h0] at e
   nlinarith only [e, mul_nonneg (sub_nonneg.2 hs1) (neg_pos.2 h4).le, mul_pos ht0 (neg_pos.2 h5)]
 
-theorem lac_nC2neg (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
+private theorem lac_nC2neg (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (ht0 : 0 < t) (hc4 : oblX6 x 4 < 1) : a131nC2 x s < 0 := by
   have e : F.f 0 (x 2) - F.f 0 (x 4) = vmAl x * (F.f 0 (x 0) - F.f 0 (x 4)) +
@@ -518,7 +518,7 @@ theorem lac_nC2neg (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
     mul_pos hga (neg_pos.2 n0C)]
 
 /-- `V0 <= 0` forces `V2 < 0`. -/
-theorem lac_K1 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
+private theorem lac_K1 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (ht0 : 0 < t)
     (hband : ¬ (a131nC2 x s < 0 ∧ 0 < oblX6 x 4 ∧ oblX6 x 4 < 1 ∧ -a131nC2 x s * vmA x ≤ vmGa x * vmC x ∧
@@ -538,7 +538,7 @@ theorem lac_phi0 (F : S0xFac 9 s0x_S24 x) :
   rw [F.inner_sub, F.inner_sub, F.zero 0 0 (by decide), lac_g0 F]
   ring
 
-theorem lac_phi2 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
+private theorem lac_phi2 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     vmGa x * (vmC x * ⟪F.N 2, x 0 - x 4⟫ + vmA x * ⟪F.N 2, x 6 - x 4⟫) =
       (-F.f 2 (x 4)) * (vmGa x * vmC x + vmA x * a131nC2 x s) := by
@@ -551,7 +551,7 @@ theorem lac_phi2 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
   unfold a131nC2
   linear_combination (-vmA x) * e + (-(vmA x * vmBe x)) * r5
 
-theorem lac_phi6 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
+private theorem lac_phi6 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     (s + t - 1) * vmGa x * (vmC x * ⟪F.N 6, x 0 - x 4⟫ + vmA x * ⟪F.N 6, x 6 - x 4⟫) =
       (-F.f 6 (x 4)) * ((t - 1) * vmGa x * vmC x + vmA x * a131nC6 x s t) := by
@@ -563,21 +563,21 @@ theorem lac_phi6 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
   unfold a131nC6
   linear_combination (-(s + t - 1) * vmA x) * e + (vmGa x * vmC x - vmA x * vmAl x) * n6
 
-theorem lac_nA2 (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 2, x 0 - x 4⟫ := by
+private theorem lac_nA2 (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 2, x 0 - x 4⟫ := by
   rw [F.inner_sub, F.zero 2 0 (by decide)]; linarith [F.neg 2 4 (by decide)]
 
-theorem lac_nB2 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
+private theorem lac_nB2 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     ⟪F.N 2, x 3 - x 4⟫ = (s - 1) * F.f 2 (x 4) := by
   have r5 := j0la_R5 F hd 2
   rw [F.zero 2 0 (by decide), F.zero 2 5 (by decide)] at r5
   rw [F.inner_sub, r5]; ring
 
-theorem lac_nB6 (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 6, x 3 - x 4⟫ := by
+private theorem lac_nB6 (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 6, x 3 - x 4⟫ := by
   rw [F.inner_sub, F.zero 6 3 (by decide)]; linarith [F.neg 6 4 (by decide)]
 
 /-! #### facet lex letters -/
 
-theorem lac_lf0D (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
+private theorem lac_lf0D (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (ht0 : 0 < t) (hs1 : 1 ≤ s) (h : oblX6 x 4 * (vmA x + vmC x) - vmA x ≤ 0) :
     LexPos3 (-⟪F.N 0, lacU x⟫) (-⟪F.N 0, x 3 - x 4⟫) (-⟪F.N 0, x 0 - x 4⟫) := by
   obtain ⟨hA, hB, hC⟩ := vm_ABC_pos F
@@ -599,7 +599,7 @@ theorem lac_lf0U (F : S0xFac 9 s0x_S24 x) (h : 0 < oblX6 x 4 * (vmA x + vmC x) -
   left
   exact lac_pos F (by rw [lac_phi0 F]; nlinarith only [g6, h])
 
-theorem lac_lf2U (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
+private theorem lac_lf2U (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hs1 : 1 ≤ s)
     (h : 0 < vmGa x * vmC x + vmA x * a131nC2 x s ∨ (vmGa x * vmC x + vmA x * a131nC2 x s = 0 ∧ s = 1)) :
@@ -739,7 +739,7 @@ theorem lac_b1pos (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
   by_contra hn
   nlinarith only [e, f1, mul_nonneg (neg_nonneg.2 (not_lt.1 hn)) (neg_nonneg.2 f3.le)]
 
-theorem lac_z1 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
+private theorem lac_z1 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (ht0 : 0 < t) (hs1 : 1 ≤ s) : 1 < ⟪x 1 - x 4, lacU x⟫ := by
   rw [lac_ipu]
@@ -755,7 +755,7 @@ theorem lac_z1 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
     nlinarith only [e, mul_pos hb (neg_pos.2 nB), mul_nonneg (neg_pos.2 g4).le (sub_nonneg.2 (not_lt.1 hn))]
   exact this
 
-theorem lac_b21 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
+private theorem lac_b21 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (h4 : 1 ≤ oblX0 x 4) : a131Be1 x < vmBe x := by
   have ex : ∀ v : Fin 7, F.f 4 (x v) = (⟪x v - x 4, x 3 - x 4⟫ / vmB x) * F.f 4 (x 3) := by
@@ -788,7 +788,7 @@ theorem lac_b21 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
   by_contra hn
   nlinarith only [hlt, mul_nonneg (neg_nonneg.2 f3.le) (sub_nonneg.2 (not_lt.1 hn))]
 
-theorem lac_z21 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
+private theorem lac_z21 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (ht0 : 0 < t) (hs1 : 1 ≤ s) (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) :
     ⟪x 1 - x 4, lacU x⟫ < vmAl x + vmGa x := by
@@ -858,7 +858,7 @@ theorem lac_z21 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
 
 /-! #### rim lex facts -/
 
-theorem lac_lex (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (I : JIp x s t) (hA : 0 < vmA x) (hB : 0 < vmB x)
+private theorem lac_lex (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (I : JIp x s t) (hA : 0 < vmA x) (hB : 0 < vmB x)
     (hC : 0 < vmC x) (hal : 0 < vmAl x) (hga : 0 < vmGa x) (ht0 : 0 < t) (hm : 0 < s + t - 1)
     (hs1 : 1 ≤ s) :
     LexLt3 (lexZ F lacL (lacFr x) 6) (lexZ F lacL (lacFr x) 0) ∧
@@ -884,23 +884,23 @@ theorem lac_lex (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (I : JIp x s t) (hA : 0 < v
       have : 1 < (s + t - 1) / t := by rw [lt_div_iff₀ ht0]; linarith
       linarith
 
-theorem lac_lex01 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (I : JIp x s t) (hA : 0 < vmA x) (hC : 0 < vmC x)
+private theorem lac_lex01 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (I : JIp x s t) (hA : 0 < vmA x) (hC : 0 < vmC x)
     (ht0 : 0 < t) (h : 1 < ⟪x 1 - x 4, lacU x⟫) :
     LexLt3 (lexZ F lacL (lacFr x) 0) (lexZ F lacL (lacFr x) 1) := by
   obtain ⟨z0, -⟩ := lac_z I hA hC ht0
   rw [lac_lt, z0]; left; linarith
 
-theorem lac_lex12 (F : S0xFac 9 s0x_S24 x) (h : ⟪x 1 - x 4, lacU x⟫ < vmAl x + vmGa x) :
+private theorem lac_lex12 (F : S0xFac 9 s0x_S24 x) (h : ⟪x 1 - x 4, lacU x⟫ < vmAl x + vmGa x) :
     LexLt3 (lexZ F lacL (lacFr x) 1) (lexZ F lacL (lacFr x) 2) := by
   rw [lac_lt, lac_z2]; left; linarith
 
-theorem lac_lex02 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (I : JIp x s t) (hA : 0 < vmA x) (hC : 0 < vmC x)
+private theorem lac_lex02 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (I : JIp x s t) (hA : 0 < vmA x) (hC : 0 < vmC x)
     (ht0 : 0 < t) (h : 1 < vmAl x + vmGa x) :
     LexLt3 (lexZ F lacL (lacFr x) 0) (lexZ F lacL (lacFr x) 2) := by
   obtain ⟨z0, -⟩ := lac_z I hA hC ht0
   rw [lac_lt, z0, lac_z2]; left; linarith
 
-theorem lac_alpha1 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
+private theorem lac_alpha1 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s t : ℝ} (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hs1 : 1 ≤ s) (hS2 : vmGa x * vmC x + vmA x * a131nC2 x s ≤ 0) : 1 < vmAl x + vmGa x := by
   obtain ⟨hA, hB, hC⟩ := vm_ABC_pos F

@@ -29,7 +29,7 @@ variable {x : Fin 7 → ℝ³}
 
 /-! ## generic pieces -/
 
-theorem lex_nn (a b c : ℝ) (h0 : 0 ≤ a) (h1 : 0 ≤ b) (h2 : 0 < c) : LexPos3 a b c := by
+private theorem lex_nn (a b c : ℝ) (h0 : 0 ≤ a) (h1 : 0 ≤ b) (h2 : 0 < c) : LexPos3 a b c := by
   rcases h0.lt_or_eq with h | h
   · exact Or.inl h
   · rcases h1.lt_or_eq with h' | h'
@@ -87,7 +87,7 @@ theorem det_pos (D d n G s : ℝ) (hG : 0 < G) (h : D * d = n * G) (hs : 0 < s *
   have : (-D) * s * d = s * (-n) * G := by linear_combination (-s) * h
   rw [this]; exact mul_pos hs hG
 
-theorem row_mk (b d1 d2 u : ℝ³) (σ s : ℝ) {dep E : ℝ³}
+private theorem row_mk (b d1 d2 u : ℝ³) (σ s : ℝ) {dep E : ℝ³}
     (h1 : LexPos3 (s * ⟪dep, b⟫) (s * ⟪dep, d1⟫) (s * ⟪dep, d2⟫))
     (h2 : 0 < σ * s * Minimality.det3 E u b) :
     ∃ s' : ℝ, LexPos3 (s' * ⟪dep, b⟫) (s' * ⟪dep, d1⟫) (s' * ⟪dep, d2⟫) ∧
@@ -98,10 +98,10 @@ theorem row_mk (b d1 d2 u : ℝ³) (σ s : ℝ) {dep E : ℝ³}
 
 def pat01635 : Fin 9 → Bool := fun t => decide (t = 0 ∨ t = 2 ∨ t = 5 ∨ t = 6 ∨ t = 7)
 
-theorem cyc01635_ok : S0xCycOK s0x_S24 c01635 pat01635 := by
+private theorem cyc01635_ok : S0xCycOK s0x_S24 c01635 pat01635 := by
   unfold S0xCycOK; decide
 
-theorem rows01635 : ∀ i j : ZMod 5, i ≠ 3 → (j = i ∨ j = i + 1) → j ≠ 2 →
+private theorem rows01635 : ∀ i j : ZMod 5, i ≠ 3 → (j = i ∨ j = i + 1) → j ≠ 2 →
     (i = 0 ∧ j = 0) ∨ (i = 0 ∧ j = 1) ∨ (i = 1 ∧ j = 1) ∨ (i = 2 ∧ j = 3) ∨ (i = 4 ∧ j = 4) ∨
       (i = 4 ∧ j = 0) := by
   have h : ∀ i j : Fin 5, i ≠ 3 → (j = i ∨ j = i + 1) → j ≠ 2 →
@@ -117,7 +117,7 @@ theorem nvv' (t : Fin 9) (a b : Fin 7) : ⟪F.N t, x a - x b⟫ = F.f t (x a) - 
   (F.hN t _ _).symm
 
 /-- facet lex signs at the view `(x2 - x3, x2 - x1, x1 - x6)` when `q = 1`. -/
-theorem facets01635 (hq : Yf x 3 1 = 1) (hp : 0 < Yf x 3 0) (hr : 0 < Yf x 3 2) :
+private theorem facets01635 (hq : Yf x 3 1 = 1) (hp : 0 < Yf x 3 0) (hr : 0 < Yf x 3 2) :
     ∀ t : Fin 9, LexPos3 (if pat01635 t then ⟪F.N t, x 2 - x 3⟫ else -⟪F.N t, x 2 - x 3⟫)
       (if pat01635 t then ⟪F.N t, x 2 - x 1⟫ else -⟪F.N t, x 2 - x 1⟫)
       (if pat01635 t then ⟪F.N t, x 1 - x 6⟫ else -⟪F.N t, x 1 - x 6⟫) := by
@@ -347,7 +347,7 @@ theorem hgt (e0 e1 e2 w0 w1 w2 : ℝ) :
   simp only [Minimality.det3_expand, vol3]
   ring
 
-theorem det3_sub_l (a b c d : ℝ³) : Minimality.det3 (a - b) c d = Minimality.det3 a c d - Minimality.det3 b c d := by
+private theorem det3_sub_l (a b c d : ℝ³) : Minimality.det3 (a - b) c d = Minimality.det3 a c d - Minimality.det3 b c d := by
   simp only [Minimality.det3_expand, PiLp.sub_apply]; ring
 
 theorem row_mk3 (b d1 d2 u : ℝ³) (σ s : ℝ) {dep E : ℝ³}

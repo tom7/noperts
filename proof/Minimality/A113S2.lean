@@ -56,22 +56,22 @@ theorem Q_mu (c : Sc p m h κ u v0 R lam θ d Q D4 R0) : m * u * θ ≤ Q := by
   have h3 := mul_le_mul_of_nonneg_left h2 (mul_pos c.hp c.hd).le
   rw [c.eQ]; nlinarith
 
-theorem Q_hR (c : Sc p m h κ u v0 R lam θ d Q D4 R0) : h * R * (1 - θ) ≤ Q := by
+private theorem Q_hR (c : Sc p m h κ u v0 R lam θ d Q D4 R0) : h * R * (1 - θ) ≤ Q := by
   have hσ : 0 ≤ 1 - θ := by linarith [c.hθ1]
   have h1 := mul_le_mul_of_nonneg_right c.k4 hσ
   have h2 : (1 - θ) * (R0 + θ) ≤ R0 + θ * (1 - θ) := by nlinarith [c.hR0, c.hθ0, c.hθ1]
   have h3 := mul_le_mul_of_nonneg_left h2 (mul_pos c.hp c.hd).le
   rw [c.eQ]; nlinarith
 
-theorem hm_pos (c : Sc p m h κ u v0 R lam θ d Q D4 R0) : 0 < m := lt_of_le_of_lt c.hκ0 c.hκm
+private theorem hm_pos (c : Sc p m h κ u v0 R lam θ d Q D4 R0) : 0 < m := lt_of_le_of_lt c.hκ0 c.hκm
 
 /-- (4) `θ > λ` -/
-theorem lam_lt_θ (c : Sc p m h κ u v0 R lam θ d Q D4 R0) : lam < θ := by
+private theorem lam_lt_θ (c : Sc p m h κ u v0 R lam θ d Q D4 R0) : lam < θ := by
   have := Q_pos c; have := c.hQv
   by_contra hh; push Not at hh
   nlinarith [c.hl0]
 
-theorem u_sub_η_pos (c : Sc p m h κ u v0 R lam θ d Q D4 R0) : 0 < u - (1 - lam) := by linarith [c.hu, c.hl0]
+private theorem u_sub_η_pos (c : Sc p m h κ u v0 R lam θ d Q D4 R0) : 0 < u - (1 - lam) := by linarith [c.hu, c.hl0]
 
 /-- (4) `p >= u - η`, `p R >= λ u` -/
 theorem pR_ge (c : Sc p m h κ u v0 R lam θ d Q D4 R0) : lam * u ≤ p * R := by
@@ -84,7 +84,7 @@ theorem pR_ge (c : Sc p m h κ u v0 R lam θ d Q D4 R0) : lam * u ≤ p * R := b
   nlinarith
 
 /-- (4) `m u <= λ η` -/
-theorem mu_le (c : Sc p m h κ u v0 R lam θ d Q D4 R0) : m * u ≤ lam * (1 - lam) := by
+private theorem mu_le (c : Sc p m h κ u v0 R lam θ d Q D4 R0) : m * u ≤ lam * (1 - lam) := by
   have h1 := Q_mu c; have h2 := c.hQv
   have hθ := lam_lt_θ c
   have : m * u * θ ≤ lam * (θ - lam) := le_trans h1 h2
@@ -93,7 +93,7 @@ theorem mu_le (c : Sc p m h κ u v0 R lam θ d Q D4 R0) : m * u ≤ lam * (1 - l
   exact le_of_mul_le_mul_right this c.hθ0
 
 /-- `m/λ <= η/u` i.e. `m <= λ (1 - λ/v0)`, in the form `m v0 <= ... ` : `m ≤ λ - λ²/v0`... use `(1-lam)/u = 1 - lam/v0` -/
-theorem m_le_v0 (c : Sc p m h κ u v0 R lam θ d Q D4 R0) : m * v0 ≤ lam * (v0 - lam) := by
+private theorem m_le_v0 (c : Sc p m h κ u v0 R lam θ d Q D4 R0) : m * v0 ≤ lam * (v0 - lam) := by
   have h := mu_le c
   have hu : 0 < u := by linarith [c.hu]
   -- m u v0 <= lam (1-lam) v0 = lam * (u v0 - lam u)  [e1: (1-lam) v0 = u v0 - lam u]
@@ -101,7 +101,7 @@ theorem m_le_v0 (c : Sc p m h κ u v0 R lam θ d Q D4 R0) : m * v0 ≤ lam * (v0
   have : m * v0 * u ≤ lam * (v0 - lam) * u := by nlinarith [mul_le_mul_of_nonneg_right h c.hv0.le]
   exact le_of_mul_le_mul_right this hu
 
-theorem lam_lt_v0 (c : Sc p m h κ u v0 R lam θ d Q D4 R0) : lam < v0 := by
+private theorem lam_lt_v0 (c : Sc p m h κ u v0 R lam θ d Q D4 R0) : lam < v0 := by
   have := m_le_v0 c; have := hm_pos c
   by_contra hh; push Not at hh
   nlinarith [mul_pos (hm_pos c) c.hv0, mul_nonneg c.hl0.le (sub_nonneg.2 hh)]
@@ -161,7 +161,7 @@ theorem pL_pos (c : Sc p m h κ u v0 R lam θ d Q D4 R0) {L : ℝ} (hL : L * p *
 theorem hR_pos (c : Sc p m h κ u v0 R lam θ d Q D4 R0) : 0 < R := lt_of_lt_of_le c.hv0 c.hRv
 
 /-- 2a: `p R σ < p d R0 <= m h` -/
-theorem pRσ_lt (c : Sc p m h κ u v0 R lam θ d Q D4 R0) {L : ℝ} (hL : L * p * (lam - κ) = lam - m)
+private theorem pRσ_lt (c : Sc p m h κ u v0 R lam θ d Q D4 R0) {L : ℝ} (hL : L * p * (lam - κ) = lam - m)
     (hG : R * (1 - θ) - D4 * R0 + L * (Q + κ * (R + D4 * θ)) ≤ 0) : p * R * (1 - θ) < p * d * R0 := by
   have h9 := eq9 c hL hG
   have hpL := pL_pos c hL; have hQp := Q_pos c
@@ -173,11 +173,11 @@ theorem pRσ_lt (c : Sc p m h κ u v0 R lam θ d Q D4 R0) {L : ℝ} (hL : L * p 
   have hQe : p * d * R0 = Q - p * d * θ * (1 - θ) := by rw [c.eQ]; ring
   nlinarith
 
-theorem pRσ_lt_mh (c : Sc p m h κ u v0 R lam θ d Q D4 R0) {L : ℝ} (hL : L * p * (lam - κ) = lam - m)
+private theorem pRσ_lt_mh (c : Sc p m h κ u v0 R lam θ d Q D4 R0) {L : ℝ} (hL : L * p * (lam - κ) = lam - m)
     (hG : R * (1 - θ) - D4 * R0 + L * (Q + κ * (R + D4 * θ)) ≤ 0) : p * R * (1 - θ) < m * h :=
   lt_of_lt_of_le (pRσ_lt c hL hG) c.hpd
 
-theorem pRθ_lt (c : Sc p m h κ u v0 R lam θ d Q D4 R0) {L : ℝ} (hL : L * p * (lam - κ) = lam - m)
+private theorem pRθ_lt (c : Sc p m h κ u v0 R lam θ d Q D4 R0) {L : ℝ} (hL : L * p * (lam - κ) = lam - m)
     (hG : R * (1 - θ) - D4 * R0 + L * (Q + κ * (R + D4 * θ)) ≤ 0) : p * R * θ < h ^ 2 := by
   have h1 := pRσ_lt_mh c hL hG
   have hσ : 0 < 1 - θ := by linarith [c.hθ1]
@@ -186,12 +186,12 @@ theorem pRθ_lt (c : Sc p m h κ u v0 R lam θ d Q D4 R0) {L : ℝ} (hL : L * p 
   have : p * R * θ * (1 - θ) < h ^ 2 * (1 - θ) := by nlinarith
   exact lt_of_mul_lt_mul_right this hσ.le
 
-theorem pR_lt (c : Sc p m h κ u v0 R lam θ d Q D4 R0) {L : ℝ} (hL : L * p * (lam - κ) = lam - m)
+private theorem pR_lt (c : Sc p m h κ u v0 R lam θ d Q D4 R0) {L : ℝ} (hL : L * p * (lam - κ) = lam - m)
     (hG : R * (1 - θ) - D4 * R0 + L * (Q + κ * (R + D4 * θ)) ≤ 0) : p * R < h * (h + m) := by
   have := pRσ_lt_mh c hL hG; have := pRθ_lt c hL hG; nlinarith
 
 /-- (11) `h > R - m >= v0 - m` -/
-theorem h_gt_R (c : Sc p m h κ u v0 R lam θ d Q D4 R0) {L : ℝ} (hL : L * p * (lam - κ) = lam - m)
+private theorem h_gt_R (c : Sc p m h κ u v0 R lam θ d Q D4 R0) {L : ℝ} (hL : L * p * (lam - κ) = lam - m)
     (hG : R * (1 - θ) - D4 * R0 + L * (Q + κ * (R + D4 * θ)) ≤ 0) : R - m < h := by
   have h1 := pR_lt c hL hG
   by_contra hh; push Not at hh
@@ -200,17 +200,17 @@ theorem h_gt_R (c : Sc p m h κ u v0 R lam θ d Q D4 R0) {L : ℝ} (hL : L * p *
   have h3 : (R - m) * R ≤ p * R := mul_le_mul_of_nonneg_right (by linarith [c.hRp]) (hR_pos c).le
   linarith
 
-theorem h_gt_v0 (c : Sc p m h κ u v0 R lam θ d Q D4 R0) {L : ℝ} (hL : L * p * (lam - κ) = lam - m)
+private theorem h_gt_v0 (c : Sc p m h κ u v0 R lam θ d Q D4 R0) {L : ℝ} (hL : L * p * (lam - κ) = lam - m)
     (hG : R * (1 - θ) - D4 * R0 + L * (Q + κ * (R + D4 * θ)) ≤ 0) : v0 - m < h := by
   have := h_gt_R c hL hG; linarith [c.hRv]
 
-theorem pθ_le (c : Sc p m h κ u v0 R lam θ d Q D4 R0) : p * θ ≤ v0 := by
+private theorem pθ_le (c : Sc p m h κ u v0 R lam θ d Q D4 R0) : p * θ ≤ v0 := by
   have hu : 0 < u := by linarith [c.hu]
   have h1 : p * θ * u ≤ u * v0 := by nlinarith [c.tang, mul_nonneg c.hp.le (mul_nonneg (sub_nonneg.2 c.hθ1.le) c.hv0.le)]
   nlinarith
 
 /-- (11) `h > p - v0` -/
-theorem h_gt_p (c : Sc p m h κ u v0 R lam θ d Q D4 R0) {L : ℝ} (hL : L * p * (lam - κ) = lam - m)
+private theorem h_gt_p (c : Sc p m h κ u v0 R lam θ d Q D4 R0) {L : ℝ} (hL : L * p * (lam - κ) = lam - m)
     (hG : R * (1 - θ) - D4 * R0 + L * (Q + κ * (R + D4 * θ)) ≤ 0) : p - v0 < h := by
   have h1 := pRσ_lt_mh c hL hG
   have hm : m < R := by linarith [lam_lt_v0 c, c.hmL, c.hRv]
@@ -220,7 +220,7 @@ theorem h_gt_p (c : Sc p m h κ u v0 R lam θ d Q D4 R0) {L : ℝ} (hL : L * p *
     exact lt_of_mul_lt_mul_right this (hR_pos c).le
   linarith [pθ_le c]
 
-theorem D4_le_one (c : Sc p m h κ u v0 R lam θ d Q D4 R0) : D4 ≤ 1 := by
+private theorem D4_le_one (c : Sc p m h κ u v0 R lam θ d Q D4 R0) : D4 ≤ 1 := by
   have : d ≤ 1 := by nlinarith [c.hsd, c.htd, c.hmL, c.hhη]
   linarith [c.hD4d]
 
@@ -250,7 +250,7 @@ theorem Y4_lt (c : Sc p m h κ u v0 R lam θ d Q D4 R0) {L : ℝ} (hL : L * p * 
     have h3 : L * (Q - κ * (p * θ + h)) ≤ L * Q := by nlinarith [mul_nonneg hLp.le hA0]
     linarith
 
-theorem m_le_lamη (c : Sc p m h κ u v0 R lam θ d Q D4 R0) : m ≤ lam * (1 - lam) := by
+private theorem m_le_lamη (c : Sc p m h κ u v0 R lam θ d Q D4 R0) : m ≤ lam * (1 - lam) := by
   have := mu_le c; nlinarith [hm_pos c, c.hu, c.hl0, c.hl1]
 
 /-- 2a, case `p <= 1 - v0`: `(p+1) v0 <= (u-h) v0 + h u` (`K - p >= 1`, multiplied by `v0`) -/
@@ -266,7 +266,7 @@ theorem K_ge (c : Sc p m h κ u v0 R lam θ d Q D4 R0) {L : ℝ} (hL : L * p * (
   nlinarith
 
 /-- (14a) -/
-theorem eq14a (c : Sc p m h κ u v0 R lam θ d Q D4 R0) {L : ℝ} (hL : L * p * (lam - κ) = lam - m)
+private theorem eq14a (c : Sc p m h κ u v0 R lam θ d Q D4 R0) {L : ℝ} (hL : L * p * (lam - κ) = lam - m)
     (hG : R * (1 - θ) - D4 * R0 + L * (Q + κ * (R + D4 * θ)) ≤ 0) (hp : 1 - v0 < p) :
     h * p * (1 - θ) * (1 - v0) < p * θ * lam + h * (p - (1 - lam) * v0 * (1 - p * L)) := by
   have hpL := pL_ge c hL

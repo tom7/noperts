@@ -38,7 +38,7 @@ section E26M
 
 /-- **`236` is up at level 3 of the P view** (`⟪N236, -N3⟫ > 0`) on `TBs1` from `D` and `B` (`e26_dihedral`,
 `e26_orient`; as in `e26Cond_of_I`, without `A`, `C`, `E`). -/
-theorem e26M_n7 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s)
+private theorem e26M_n7 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s)
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hT : Q45TieLocusBs1 x)
     (hB : 0 < ⟪x 3 - x 6, x 5 - x 0⟫) (hD : ⟪x 2 - x 6, x 4 - x 0⟫ < 0) : 0 < ⟪F.N 7, -F.N 3⟫ := by
   have hde5 : ⟪x 2 - x 6, x 5 - x 0⟫ = 0 := by
@@ -147,7 +147,7 @@ def E26MFail (x : Fin 7 → ℝ³) : Prop :=
 
 /-- **Off the P view and the mirror Bs view, on `s = 1` / `TBs1` / the e26 side, the `D` letter fails explicitly**
 (no `h6hi` needed). -/
-theorem e26M_letters (F : S0xFac 9 s0x_S24 x) {t : ℝ}
+private theorem e26M_letters (F : S0xFac 9 s0x_S24 x) {t : ℝ}
     (hb1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0)
     (hbc : 0 < oblX2 x 5 * oblX6 x 4 - oblX2 x 4 * oblX6 x 5) (ht0 : 0 < t)
     (hdec : x 3 - x 0 = (1 : ℝ) • (x 4 - x 0) + t • (x 5 - x 0)) (hT : Q45TieLocusBs1 x)
@@ -175,7 +175,7 @@ def E26MRes (x : Fin 7 → ℝ³) (s t : ℝ) : Prop :=
 
 /-- **Off every lex cell, on the `Q45ResSTS` branch, only the `D` failures are left** (`e26M_letters` for `F` and
 `Sym.sym24 F`; the mirror Bs views exclude the acute `D` failure as in `e26LRes_of`). -/
-theorem e26MRes_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs0 : 0 < s) (ht0 : 0 < t)
+private theorem e26MRes_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs0 : 0 < s) (ht0 : 0 < t)
     (b1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0)
     (b2 : 0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3)
     (b3 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)

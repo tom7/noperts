@@ -16,7 +16,7 @@ open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt
   Minimality.MidG0Seam Minimality.MidG0SeamR Minimality.T24 Minimality.T24.TailHinge Minimality.Frame Minimality.T24.M4
 
 /-- S1 (pure algebra on Gram entries). -/
-theorem s1_false (G00 G01 G02 G12 G22 d e f : ℝ) (h0 : 0 < G00) (h2 : 0 < G22) (o : G02 ≤ 0)
+private theorem s1_false (G00 G01 G02 G12 G22 d e f : ℝ) (h0 : 0 < G00) (h2 : 0 < G22) (o : G02 ≤ 0)
     (he : 0 < e) (hf : 0 < f) (hd : d ≤ 1)
     (ha56 : (d - 1) * (G02 - G00) + e * (G12 - G01) + f * (G22 - G02) ≤ 0)
     (h21 : G01 - G12 ≤ 0) : False := by
@@ -26,7 +26,7 @@ theorem s1_false (G00 G01 G02 G12 G22 d e f : ℝ) (h0 : 0 < G00) (h2 : 0 < G22)
   nlinarith
 
 /-- S2 (pure algebra on Gram entries). -/
-theorem s2_false (G00 G01 G02 G12 G22 a b c p q r : ℝ) (h0 : 0 < G00) (h2 : 0 < G22)
+private theorem s2_false (G00 G01 G02 G12 G22 a b c p q r : ℝ) (h0 : 0 < G00) (h2 : 0 < G22)
     (o : G02 ≤ 0) (hp : p ≤ a) (hq : b ≤ q) (hr : c ≤ r)
     (hs : p < a ∨ c < r)
     (h43 : (a - p) * (G00 - G02) + (b - q) * (G01 - G12) + (c - r) * (G02 - G22) ≤ 0)
@@ -61,7 +61,7 @@ theorem frameE_det_ne {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : (frameE x
   rw [hdet]; exact T.det_ne
 
 /-- Inner product of two frame combinations. -/
-theorem inner_comb (w0 w1 w2 : ℝ³) (a b c a' b' c' : ℝ) :
+private theorem inner_comb (w0 w1 w2 : ℝ³) (a b c a' b' c' : ℝ) :
     ⟪a • w0 + b • w1 + c • w2, a' • w0 + b' • w1 + c' • w2⟫ =
       a * a' * ⟪w0, w0⟫ + (a * b' + b * a') * ⟪w0, w1⟫ + (a * c' + c * a') * ⟪w0, w2⟫
       + b * b' * ⟪w1, w1⟫ + (b * c' + c * b') * ⟪w1, w2⟫ + c * c' * ⟪w2, w2⟫ := by
@@ -86,7 +86,7 @@ def MidG0SeamR6' : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s
   IsRupert (univ.image x)
 
 /-- Shared setup: the Gram entries and the h-expansions. -/
-theorem setup {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hO : Minimality.H24K.SAT.OB1 x) :
+private theorem setup {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hO : Minimality.H24K.SAT.OB1 x) :
     let Y := frameY x 1 0 2 6
     let G00 := ⟪x 0 - x 1, x 0 - x 1⟫
     let G01 := ⟪x 0 - x 1, x 2 - x 1⟫

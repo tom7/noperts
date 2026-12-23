@@ -47,7 +47,7 @@ theorem det4_eq (a b c d : ℝ³) : det4 a b c d =
 noncomputable def D (y : Fin 7 → ℝ³) (a b c d : Fin 7) : ℝ := det4 (y a) (y b) (y c) (y d)
 
 /-- `D` is alternating: permuting the arguments multiplies it by the sign. -/
-theorem D_perm (y : Fin 7 → ℝ³) (p : (Fin 4 × Fin 4 × Fin 4 × Fin 4) × SignType)
+private theorem D_perm (y : Fin 7 → ℝ³) (p : (Fin 4 × Fin 4 × Fin 4 × Fin 4) × SignType)
     (hp : p ∈ permTable) (t : Fin 7 × Fin 7 × Fin 7 × Fin 7) :
     D y (tget t p.1.1) (tget t p.1.2.1) (tget t p.1.2.2.1) (tget t p.1.2.2.2) =
       (p.2 : ℝ) * D y t.1 t.2.1 t.2.2.1 t.2.2.2 := by
@@ -57,7 +57,7 @@ theorem D_perm (y : Fin 7 → ℝ³) (p : (Fin 4 × Fin 4 × Fin 4 × Fin 4) × 
   first | (simp [tget, D, det4_eq]; done) | (simp [tget, D, det4_eq]; ring)
 
 /-- The determinant of a tuple is `±` that of its sorted 4-set, `0` at a repeated point. -/
-theorem D_lookup (y : Fin 7 → ℝ³) (a b c d : Fin 7) :
+private theorem D_lookup (y : Fin 7 → ℝ³) (a b c d : Fin 7) :
     D y a b c d = ((lookup a b c d).2 : ℝ) *
       D y (quad (lookup a b c d).1).1 (quad (lookup a b c d).1).2.1
         (quad (lookup a b c d).1).2.2.1 (quad (lookup a b c d).1).2.2.2 := by
@@ -79,21 +79,21 @@ noncomputable def nu (y : Fin 7 → ℝ³) : SignType := SignType.sign (D y 0 1 
 noncomputable def sig (y : Fin 7 → ℝ³) (i : Fin 35) : SignType :=
   nu y * SignType.sign (D y (quad i).1 (quad i).2.1 (quad i).2.2.1 (quad i).2.2.2)
 
-theorem sign_coe_signType (e : SignType) : SignType.sign (e : ℝ) = e := by
+private theorem sign_coe_signType (e : SignType) : SignType.sign (e : ℝ) = e := by
   cases e <;> simp
 
 /-- The sign of any 4-tuple under `sig y` is `ν` times the sign of its determinant. -/
-theorem fsg_sig (y : Fin 7 → ℝ³) (a b c d : Fin 7) :
+private theorem fsg_sig (y : Fin 7 → ℝ³) (a b c d : Fin 7) :
     fsg (sig y) a b c d = nu y * SignType.sign (D y a b c d) := by
   rw [fsg, sig, D_lookup y a b c d, sign_mul, sign_coe_signType, mul_left_comm]
 
-theorem mul_self_of_ne_zero {n : SignType} (hn : n ≠ 0) : n * n = 1 := by
+private theorem mul_self_of_ne_zero {n : SignType} (hn : n ≠ 0) : n * n = 1 := by
   cases n <;> first | decide | exact (hn rfl).elim
 
-theorem mul_mul_cancel {n : SignType} (hn : n ≠ 0) (a b : SignType) : n * a * (n * b) = a * b := by
+private theorem mul_mul_cancel {n : SignType} (hn : n ≠ 0) (a b : SignType) : n * a * (n * b) = a * b := by
   cases n <;> cases a <;> cases b <;> first | decide | exact (hn rfl).elim
 
-theorem mul_cancel_left' {n : SignType} (hn : n ≠ 0) {a b : SignType} (h : n * a = n * b) :
+private theorem mul_cancel_left' {n : SignType} (hn : n ≠ 0) {a b : SignType} (h : n * a = n * b) :
     a = b := by
   have := congrArg (n * ·) h
   simp only [← mul_assoc, mul_self_of_ne_zero hn, one_mul] at this
@@ -139,7 +139,7 @@ theorem lagrange (l u v w : ℝ³) :
 
 /-! ### Sign lemmas -/
 
-theorem sign_trich (u : ℝ) : (u < 0 ∧ SignType.sign u = -1) ∨ (u = 0 ∧ SignType.sign u = 0) ∨
+private theorem sign_trich (u : ℝ) : (u < 0 ∧ SignType.sign u = -1) ∨ (u = 0 ∧ SignType.sign u = 0) ∨
     (0 < u ∧ SignType.sign u = 1) := by
   rcases lt_trichotomy u 0 with h | h | h
   · exact Or.inl ⟨h, sign_neg h⟩
@@ -147,14 +147,14 @@ theorem sign_trich (u : ℝ) : (u < 0 ∧ SignType.sign u = -1) ∨ (u = 0 ∧ S
   · exact Or.inr (Or.inr ⟨h, sign_pos h⟩)
 
 /-- The signs of three reals with sum `0`. -/
-theorem viol3_sum {u v w : ℝ} (h : u + v + w = 0) :
+private theorem viol3_sum {u v w : ℝ} (h : u + v + w = 0) :
     viol3 (SignType.sign u) (SignType.sign v) (SignType.sign w) = false := by
   rcases sign_trich u with ⟨hu, su⟩ | ⟨hu, su⟩ | ⟨hu, su⟩ <;>
   rcases sign_trich v with ⟨hv, sv⟩ | ⟨hv, sv⟩ | ⟨hv, sv⟩ <;>
   rcases sign_trich w with ⟨hw, sw⟩ | ⟨hw, sw⟩ | ⟨hw, sw⟩ <;>
   rw [su, sv, sw] <;> first | decide | (exfalso; linarith)
 
-theorem div_nonneg_of_sign {u w : ℝ} (hw : w ≠ 0)
+private theorem div_nonneg_of_sign {u w : ℝ} (hw : w ≠ 0)
     (h : SignType.sign u = 0 ∨ SignType.sign u = SignType.sign w) : 0 ≤ u / w := by
   rcases sign_trich w with ⟨hw', sw⟩ | ⟨hw', sw⟩ | ⟨hw', sw⟩
   · rcases sign_trich u with ⟨hu, su⟩ | ⟨hu, su⟩ | ⟨hu, su⟩
@@ -192,7 +192,7 @@ theorem Geo.comp {y : Fin 7 → ℝ³} (hG : Geo y) {h : Fin 7 → Fin 7} (hh : 
 
 /-- The facet `{0,1,2,3}` in signs: for a triple `abc` of it, `det4 (a,b,c,·)` vanishes on the
 facet and has one nonzero sign at the other points. -/
-theorem facet_det4 {y : Fin 7 → ℝ³} (hG : Geo y) {a b c : Fin 7} (ha : a.val < 4)
+private theorem facet_det4 {y : Fin 7 → ℝ³} (hG : Geo y) {a b c : Fin 7} (ha : a.val < 4)
     (hb : b.val < 4) (hc : c.val < 4) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) :
     ∃ s : SignType, s ≠ 0 ∧ (∀ l : Fin 7, 4 ≤ l.val → SignType.sign (D y a b c l) = s) ∧
       ∀ d : Fin 7, d.val < 4 → D y a b c d = 0 := by
@@ -231,7 +231,7 @@ theorem facet_det4 {y : Fin 7 → ℝ³} (hG : Geo y) {a b c : Fin 7} (ha : a.va
     rw [(hφ d).1 hd, zero_mul] at hk
     exact (mul_eq_zero.mp hk.symm).resolve_left hLn
 
-theorem nu_ne_zero {y : Fin 7 → ℝ³} (hG : Geo y) : nu y ≠ 0 := by
+private theorem nu_ne_zero {y : Fin 7 → ℝ³} (hG : Geo y) : nu y ≠ 0 := by
   obtain ⟨s, hs, hl, -⟩ := facet_det4 hG (a := 0) (b := 1) (c := 2) (by decide) (by decide)
     (by decide) (by decide) (by decide) (by decide)
   rw [nu, hl 4 (by decide)]
@@ -240,13 +240,13 @@ theorem nu_ne_zero {y : Fin 7 → ℝ³} (hG : Geo y) : nu y ≠ 0 := by
 /-! ### The sign conditions of a labelling -/
 
 /-- The Grassmann–Plücker relations in sign form. -/
-theorem gp_of_geo (y : Fin 7 → ℝ³) (hn : nu y ≠ 0) (x z a b c d : Fin 7) :
+private theorem gp_of_geo (y : Fin 7 → ℝ³) (hn : nu y ≠ 0) (x z a b c d : Fin 7) :
     gpV (sig y) x z a b c d = false := by
   simp only [gpV, fsg_sig, mul_mul_cancel hn, ← sign_mul, ← Left.sign_neg]
   exact viol3_sum (det4_gp y x z a b c d)
 
 /-- Convex position in sign form: no point in a tetrahedron of four others (Cramer). -/
-theorem tet_of_geo {y : Fin 7 → ℝ³} (hG : Geo y) (v a b c d : Fin 7) (hva : v ≠ a) (hvb : v ≠ b)
+private theorem tet_of_geo {y : Fin 7 → ℝ³} (hG : Geo y) (v a b c d : Fin 7) (hva : v ≠ a) (hvb : v ≠ b)
     (hvc : v ≠ c) (hvd : v ≠ d) :
     tetV (fsg (sig y) a b c d) (fsg (sig y) v b c d) (fsg (sig y) a v c d) (fsg (sig y) a b v d)
       (fsg (sig y) a b c v) = false := by
@@ -295,7 +295,7 @@ theorem tet_of_geo {y : Fin 7 → ℝ³} (hG : Geo y) (v a b c d : Fin 7) (hva :
     fin_cases i <;> simp
 
 /-- The facet `{0,1,2,3}` in sign form. -/
-theorem q1_of_geo {y : Fin 7 → ℝ³} (hG : Geo y) (a b c l m : Fin 7) (ha : a.val < 4)
+private theorem q1_of_geo {y : Fin 7 → ℝ³} (hG : Geo y) (a b c l m : Fin 7) (ha : a.val < 4)
     (hb : b.val < 4) (hc : c.val < 4) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) (hl : 4 ≤ l.val)
     (hm : 4 ≤ m.val) :
     fsg (sig y) a b c l ≠ .zero ∧ fsg (sig y) a b c l = fsg (sig y) a b c m := by
@@ -309,7 +309,7 @@ theorem q1_of_geo {y : Fin 7 → ℝ³} (hG : Geo y) (a b c l m : Fin 7) (ha : a
 /-! ### Relabelling -/
 
 /-- The sign vector of a relabelling `y ∘ h` is `act (sig y) h`. -/
-theorem sig_comp {y : Fin 7 → ℝ³} (hn : nu y ≠ 0) (h : Fin 7 → Fin 7) :
+private theorem sig_comp {y : Fin 7 → ℝ³} (hn : nu y ≠ 0) (h : Fin 7 → Fin 7) :
     sig (y ∘ h) = act (sig y) h := by
   funext i
   rw [act, fsg_sig, fsg_sig, mul_mul_cancel hn]
@@ -321,7 +321,7 @@ def fixQ : Finset (Equiv.Perm (Fin 7)) :=
 
 /-- Some relabelling fixing `{0,1,2,3}` has lexicographically least signs: its sign vector
 satisfies all of `Hyps`. -/
-theorem exists_canonical {x : Fin 7 → ℝ³} (hG : Geo x) :
+private theorem exists_canonical {x : Fin 7 → ℝ³} (hG : Geo x) :
     ∃ g ∈ fixQ, Geo (x ∘ g) ∧ Hyps (sig (x ∘ g)) := by
   obtain ⟨g, hg, hmin⟩ := fixQ.exists_min_image (fun g => lexOrd.map (sig (x ∘ g)))
     ⟨1, by simp [fixQ]⟩
@@ -359,10 +359,10 @@ noncomputable def affOf (c : ℝ) (N p : ℝ³) : ℝ³ →ᵃ[ℝ] ℝ where
     rw [add_sub_assoc, inner_add_right]
     ring
 
-theorem affOf_apply (c : ℝ) (N p z : ℝ³) : affOf c N p z = c * ⟪N, z - p⟫ := rfl
+private theorem affOf_apply (c : ℝ) (N p z : ℝ³) : affOf c N p z = c * ⟪N, z - p⟫ := rfl
 
 /-- A face of the sign vector is a facet of the relabelled points. -/
-theorem realizes_of_good {y : Fin 7 → ℝ³} (hn : nu y ≠ 0) {k : Fin 29} {π : Fin 7 → Fin 7}
+private theorem realizes_of_good {y : Fin 7 → ℝ³} (hn : nu y ≠ 0) {k : Fin 29} {π : Fin 7 → Fin 7}
     (hπ : Function.Injective π) (hf : ∀ l ∈ typeL k, FaceF (sig y) (l.map π)) :
     RealizesFaces (y ∘ π) (sevenTypeFaces k) := by
   intro f hfk
@@ -407,11 +407,11 @@ theorem realizes_of_good {y : Fin 7 → ℝ³} (hn : nu y ≠ 0) {k : Fin 29} {�
 
 /-- **The finite part** (kernel-checked certificate): every sign vector satisfying `Hyps` has
 the faces of a relabelled type. -/
-theorem allGood (σ : Fin 35 → SignType) (h : Hyps σ) : Good σ :=
+private theorem allGood (σ : Fin 35 → SignType) (h : Hyps σ) : Good σ :=
   check_sound cert _ cert_ok σ (fun _ _ h => by simp at h) h
 
 /-- Label the points so that the facet `F` gets the labels `0, 1, 2, 3`. -/
-theorem exists_labelling (V F : Finset ℝ³) (hV : V.card = 7) (hFV : F ⊆ V) (hF : F.card = 4) :
+private theorem exists_labelling (V F : Finset ℝ³) (hV : V.card = 7) (hFV : F ⊆ V) (hF : F.card = 4) :
     ∃ x : Fin 7 → ℝ³, Function.Injective x ∧ Finset.univ.image x = V ∧
       ∀ i, (x i ∈ F ↔ i.val < 4) := by
   classical

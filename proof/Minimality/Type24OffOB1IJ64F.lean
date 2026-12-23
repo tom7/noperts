@@ -37,7 +37,7 @@ theorem j64f_n5e (F : S0xFac 9 s0x_S24 x) {v : Fin 7} (hv : oblX0 x v = 1) : ⟪
 
 /-- **Plane decomposition on the double wall**: a vector `w ⊥ N126` is a combination of `e4, e5`; in Gram form
 `G ⟪N, w⟫ = A ⟪N, e4⟫ + B ⟪N, e5⟫` for every `N`, `G = |e4|² |e5|² - c²` (`gram_decomp`). -/
-theorem j64f_dec (F : S0xFac 9 s0x_S24 x) (ha4 : oblX0 x 4 = 1) (ha5 : oblX0 x 5 = 1) {w : ℝ³}
+private theorem j64f_dec (F : S0xFac 9 s0x_S24 x) (ha4 : oblX0 x 4 = 1) (ha5 : oblX0 x 5 = 1) {w : ℝ³}
     (hw : ⟪F.N 5, w⟫ = 0) : ∃ A B : ℝ, ∀ N : ℝ³,
     (⟪x 4 - x 0, x 4 - x 0⟫ * ⟪x 5 - x 0, x 5 - x 0⟫ - ⟪x 4 - x 0, x 5 - x 0⟫ ^ 2) * ⟪N, w⟫ =
       A * ⟪N, x 4 - x 0⟫ + B * ⟪N, x 5 - x 0⟫ := by
@@ -54,7 +54,7 @@ theorem j64f_dec (F : S0xFac 9 s0x_S24 x) (ha4 : oblX0 x 4 = 1) (ha5 : oblX0 x 5
 
 /-- The sign bookkeeping of `j64f_12` (`d1 = (A1, B1)`, `d2 = (A2, B2)` in the basis `e4, e5`; `(a0, b0)`,
 `(a1, b1)` the values of `N012`, `N016` on `e4, e5`; `c`, `E` those of the height `⟪·, e5⟫`). -/
-theorem j64f_alg {c E A1 B1 A2 B2 a0 b0 a1 b1 : ℝ} (hc : 0 < c) (ha0 : a0 < 0) (ha1 : a1 < 0)
+private theorem j64f_alg {c E A1 B1 A2 B2 a0 b0 a1 b1 : ℝ} (hc : 0 < c) (ha0 : a0 < 0) (ha1 : a1 < 0)
     (hB1 : 0 < B1) (k1 : A1 * a1 + B1 * b1 = 0) (k2 : A2 * a1 + B2 * b1 < 0)
     (k0 : (A2 - A1) * a0 + (B2 - B1) * b0 = 0) (k0' : 0 < A1 * a0 + B1 * b0) (hH : 0 < A1 * c + B1 * E) :
     0 < (A2 - A1) * c + (B2 - B1) * E := by
@@ -84,7 +84,7 @@ theorem j64f_alg {c E A1 B1 A2 B2 a0 b0 a1 b1 : ℝ} (hc : 0 < c) (ha0 : a0 < 0)
 `d2 = x 2 - x 6` in the plane `span (e4, e5)` (`j64f_dec`), `046` gives `B1 > 0`, `016` (through `1 6`) and `012`
 (through `1 2`) order the directions `d1`, `d2 - d1`, and the height `⟪·, e5⟫` is positive on `d1`, hence on
 `d2 - d1` (`j64f_alg`). -/
-theorem j64f_12 (F : S0xFac 9 s0x_S24 x) (ha4 : oblX0 x 4 = 1) (ha5 : oblX0 x 5 = 1)
+private theorem j64f_12 (F : S0xFac 9 s0x_S24 x) (ha4 : oblX0 x 4 = 1) (ha5 : oblX0 x 5 = 1)
     (hc : 0 < ⟪x 4 - x 0, x 5 - x 0⟫) (h61 : ⟪x 6, x 5 - x 0⟫ < ⟪x 1, x 5 - x 0⟫) :
     ⟪x 1, x 5 - x 0⟫ < ⟪x 2, x 5 - x 0⟫ := by
   have w1 : ⟪F.N 5, x 1 - x 6⟫ = 0 := by
@@ -215,7 +215,7 @@ def J64RightF {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   J64E5DL F ∧ J64E5DL (Sym.sym24 F)
 
 /-- **Without a lex cell, `J64RightF F`** (`j64E5DL_of` for `F` and `π24 F`). -/
-theorem j64RightF_of (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) : J64RightF F :=
+private theorem j64RightF_of (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) : J64RightF F :=
   ⟨j64E5DL_of F hL, j64E5DL_of (Sym.sym24 F) (fun h => hL (Sym.lexAny_sym F h))⟩
 
 /-- `Q45ResWR31` with the double wall of the right-angle ties narrowed (`J64RightF`). -/

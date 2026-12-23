@@ -61,27 +61,27 @@ theorem AtomsW.atoms {a b c d E f w : ℝ} (W : AtomsW a b c d E f w) (hZ0 : Z0 
   ⟨W.hw, W.hb, W.hc, W.hf, W.he, W.hP, W.hX, W.hgp, W.hhg, W.homt, W.hbep, W.hF1, W.hgcy, W.hr,
     W.hq, W.hp, W.hW, W.hac, W.habc, W.hEch, hZ0, W.hgam⟩
 
-theorem Z1_posW {a b c d E f w : ℝ} (H : AtomsW a b c d E f w) : 0 < Z1 a b c d E f := by
+private theorem Z1_posW {a b c d E f w : ℝ} (H : AtomsW a b c d E f w) : 0 < Z1 a b c d E f := by
   have := H.hP; have := H.hX; have := H.hb; have := H.he
   simp only [Z1]; positivity
 
-theorem Z2_posW {a b c d E f w : ℝ} (H : AtomsW a b c d E f w) : 0 < Z2 a b c d E f := by
+private theorem Z2_posW {a b c d E f w : ℝ} (H : AtomsW a b c d E f w) : 0 < Z2 a b c d E f := by
   have := H.hP; have := H.hX; have := H.hc; have := H.hf
   simp only [Z2]; positivity
 
-theorem K_posW {a b c d E f w : ℝ} (H : AtomsW a b c d E f w) : 0 < Kk a b c d E f := by
+private theorem K_posW {a b c d E f w : ℝ} (H : AtomsW a b c d E f w) : 0 < Kk a b c d E f := by
   have := H.hP; have := H.hX; have := H.he
   simp only [Kk]; positivity
 
-theorem Br_posW {a b c d E f w : ℝ} (H : AtomsW a b c d E f w) : 0 < Br a b c d E f := by
+private theorem Br_posW {a b c d E f w : ℝ} (H : AtomsW a b c d E f w) : 0 < Br a b c d E f := by
   have := H.hP; have := H.hgp; have := Z1_posW H; have := H.hEch
   simp only [Br]; positivity
 
-theorem lL5_posW {a b c d E f w : ℝ} (H : AtomsW a b c d E f w) : 0 < lL5 a b c d E f w :=
+private theorem lL5_posW {a b c d E f w : ℝ} (H : AtomsW a b c d E f w) : 0 < lL5 a b c d E f w :=
   posL5 _ _ _ _ _ _ _ _ _ _ _ (K_posW H) (Z2_posW H) H.hhg H.homt H.hw H.hX H.hF1
     H.hEch H.hf H.hbep H.habc
 
-theorem lam627_nonnegW {a b c d E f w : ℝ} (H : AtomsW a b c d E f w) (i : Fin 9) :
+private theorem lam627_nonnegW {a b c d E f w : ℝ} (H : AtomsW a b c d E f w) (i : Fin 9) :
     0 ≤ lam627 a b c d E f w i := by
   have hD := posD4 _ _ _ _ _ _ _ _ _ _ _ _ H.hX H.hbep H.hw H.hf (Br_posW H) H.hc H.hP H.hhg
     H.hEch H.hq (K_posW H) H.habc
@@ -97,13 +97,13 @@ theorem lam627_nonnegW {a b c d E f w : ℝ} (H : AtomsW a b c d E f w) (i : Fin
   have hw := H.hw
   fin_cases i <;> simp [lam627] <;> positivity
 
-theorem kap_posW {a b c d E f w : ℝ} (H : AtomsW a b c d E f w) : 0 < kap a b c d E f w := by
+private theorem kap_posW {a b c d E f w : ℝ} (H : AtomsW a b c d E f w) : 0 < kap a b c d E f w := by
   have := H.hP; have := H.hgcy; have := H.hr; have := K_posW H; have := H.hhg
   simp only [kap]; positivity
 
 /-! ## (2) The `p = a` stratum of C625 (`t < 1`): lift of `lam627` -/
 
-theorem certOK9_pa_C625 {a b c d E f w : ℝ} (W : AtomsW a b c d E f w)
+private theorem certOK9_pa_C625 {a b c d E f w : ℝ} (W : AtomsW a b c d E f w)
     (hZ0 : Z0 a b c d E f = 0) : ∃ lam, CertOK9 (shp a b c d E f w) lam := by
   have hZ1 := mul_pos W.hw (Z1_posW W)
   have hZ2 := mul_pos W.hw (Z2_posW W)
@@ -136,7 +136,7 @@ theorem certOK9_pa_C625 {a b c d E f w : ℝ} (W : AtomsW a b c d E f w)
 
 /-! ## (3) The atoms from the T2 facts (pure core) -/
 
-theorem atomsW_core {a b c d e f s t p q r w : ℝ}
+private theorem atomsW_core {a b c d e f s t p q r w : ℝ}
     (hp3 : p = 1 + s * (a - 1) + t * (d - 1)) (hq3 : q = s * b + t * e) (hr3 : r = s * c + t * f)
     (htie : tieF a b c d e f s t = 0) (hX : 0 < Xf a b c d e f) (hwX : w * Xf a b c d e f = t)
     (hs1 : 1 < s) (ht : 0 < t) (ht1 : t < 1)
@@ -249,7 +249,7 @@ section Y
 
 variable {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ}
 
-theorem atomsW_Y (H : Facts Y s t) (hs1 : 1 < s) (hq1 : 1 < Y 3 1) (hA4 : 1 < Y 4 0 + Y 4 2)
+private theorem atomsW_Y (H : Facts Y s t) (hs1 : 1 < s) (hq1 : 1 < Y 3 1) (hA4 : 1 < Y 4 0 + Y 4 2)
     (hg : (Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det < 0)
     (hσ : OffBandT2Wire.sigB Y s t = 0) (ht1 : t < 1) :
     ∃ w, shY Y = shp (Y 4 0) (Y 4 1) (Y 4 2) (Y 5 0) (Y 5 1 - 1) (Y 5 2) w ∧
@@ -289,7 +289,7 @@ theorem certC625_Y (H : Facts Y s t) (hs1 : 1 < s) (hq1 : 1 < Y 3 1) (hA4 : 1 < 
     exact certOK9_pa_C625 W hZ0
 
 /-- `tau > 0` from `X > 0` on the tie (J2). -/
-theorem tau_pos_of_X (H : Facts Y s t) (hσ : OffBandT2Wire.sigB Y s t = 0)
+private theorem tau_pos_of_X (H : Facts Y s t) (hσ : OffBandT2Wire.sigB Y s t = 0)
     (hX : 0 < Xf (Y 4 0) (Y 4 1) (Y 4 2) (Y 5 0) (Y 5 1) (Y 5 2)) :
     0 < OffBandT2Wire.tauB Y s t := by
   rw [tau_coord]; rw [sig_coord] at hσ
@@ -300,7 +300,7 @@ theorem tau_pos_of_X (H : Facts Y s t) (hσ : OffBandT2Wire.sigB Y s t = 0)
   exact (pos_iff_pos_of_mul_pos this).1 H.ht
 
 /-- `Lc1 > 0` on `t > 1` (I3 when `gam ≤ 0`; `c X > 0` when `gam > 0`). -/
-theorem lc1_pos_of_t_gt (H : Facts Y s t) (ht1 : 1 < t)
+private theorem lc1_pos_of_t_gt (H : Facts Y s t) (ht1 : 1 < t)
     (hX : 0 < Xf (Y 4 0) (Y 4 1) (Y 4 2) (Y 5 0) (Y 5 1) (Y 5 2)) : 0 < Lc1 (shY Y) := by
   by_cases hgm : gam (shY Y) ≤ 0
   · refine lc1_pos_of_le _ hgm (lt_of_not_ge fun h => ?_)
@@ -323,7 +323,7 @@ theorem t2_cert_Y (H : Facts Y s t) (hs1 : 1 < s) (hq1 : 1 < Y 3 1) (hA4 : 1 < Y
     · exact certOK9_C1_pa_Y H hs1 hq1 hA4 hg hσ hτ h hL
 
 /-- The decomposition `x3 - x0 = s (x4 - x0) + t (x5 - x0)` is unique (`a1 ≠ 0`). -/
-theorem x3_decomp_unique {s' t' : ℝ} (H : Facts Y s t) (H' : Facts Y s' t') : s' = s ∧ t' = t := by
+private theorem x3_decomp_unique {s' t' : ℝ} (H : Facts Y s t) (H' : Facts Y s' t') : s' = s ∧ t' = t := by
   obtain ⟨-, e31, e32⟩ := x3coordsS H
   obtain ⟨-, f31, f32⟩ := x3coordsS H'
   have ha1 := H.a1
@@ -372,7 +372,7 @@ theorem notHyp_of_notPred {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : 
 
 /-- On T2 with `tau > 0`, `Q45HalfHyp F s t` forces `a < p` (the converse direction of
 `pa_le_of_notQ45hyp`). -/
-theorem ap_lt_of_Q45hyp {x : Fin 7 → ℝ³} {s t : ℝ} (F : S0xFac 9 s0x_S24 x)
+private theorem ap_lt_of_Q45hyp {x : Fin 7 → ℝ³} {s t : ℝ} (F : S0xFac 9 s0x_S24 x)
     (hE : (frameE x 1 0 2 6).det ≠ 0) (H : Facts (frameY x 1 0 2 6) s t) (hs1 : 1 < s)
     (hσ : OffBandT2Wire.sigB (frameY x 1 0 2 6) s t = 0)
     (hτ : 0 < OffBandT2Wire.tauB (frameY x 1 0 2 6) s t) (hQ : T24.Q45.Q45HalfHyp F s t) :

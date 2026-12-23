@@ -56,7 +56,7 @@ theorem det3_xy_zero' (p' x y : ℝ³) : det3 (y - p') (x - p') (y - x) = 0 := b
 
 /-- A far edge `PQ` of the edge view along `y - x`, between a lower facet
 `x Q P` and an upper facet `x' Q P`. -/
-theorem far_edge_pos {V : Finset ℝ³} {x x' y P Q : ℝ³} (G : FacetFn V x Q P)
+private theorem far_edge_pos {V : Finset ℝ³} {x x' y P Q : ℝ³} (G : FacetFn V x Q P)
     (H : FacetFn V x' Q P) (hx : x ∈ V) (hx' : x' ∈ V) (hxx' : x ≠ x') (hxP : x ≠ P)
     (hxQ : x ≠ Q) (hx'P : x' ≠ P) (hx'Q : x' ≠ Q) (hGy : G.f y < 0) (hq : H.f x < H.f y)
     {r w : ℝ³} (hr : r ∈ V) (hrP : r ≠ P) (hrQ : r ≠ Q) (hw : w ∈ V) (hwP : w ≠ P)
@@ -78,7 +78,7 @@ theorem far_edge_pos {V : Finset ℝ³} {x x' y P Q : ℝ³} (G : FacetFn V x Q 
 
 /-- A vertical facet `x y P` (containing the view `y - x`) gives an edge `y → P`
 of the shadow. -/
-theorem vert_edge_pos {V : Finset ℝ³} {x y P : ℝ³} (G : FacetFn V x y P) {r w : ℝ³}
+private theorem vert_edge_pos {V : Finset ℝ³} {x y P : ℝ³} (G : FacetFn V x y P) {r w : ℝ³}
     (hr : r ∈ V) (hrx : r ≠ x) (hry : r ≠ y) (hrP : r ≠ P) (hw : w ∈ V) (hwx : w ≠ x)
     (hwy : w ≠ y) (hwP : w ≠ P) (href : 0 < det3 (P - y) (r - y) (y - x)) :
     0 < det3 (P - y) (w - y) (y - x) := by
@@ -86,7 +86,7 @@ theorem vert_edge_pos {V : Finset ℝ³} {x y P : ℝ³} (G : FacetFn V x y P) {
     (by have := G.neg r hr hrx hry hrP; linarith) (by have := G.neg w hw hwx hwy hwP; linarith)
   rw [← G.hN, G.hQ, G.hP]; ring
 
-theorem vert_edge_pos' {V : Finset ℝ³} {x y P : ℝ³} (G : FacetFn V x y P) {r w : ℝ³}
+private theorem vert_edge_pos' {V : Finset ℝ³} {x y P : ℝ³} (G : FacetFn V x y P) {r w : ℝ³}
     (hr : r ∈ V) (hrx : r ≠ x) (hry : r ≠ y) (hrP : r ≠ P) (hw : w ∈ V) (hwx : w ≠ x)
     (hwy : w ≠ y) (hwP : w ≠ P) (href : 0 < det3 (y - P) (r - P) (y - x)) :
     0 < det3 (y - P) (w - P) (y - x) := by
@@ -187,7 +187,7 @@ theorem quad_edge_lower {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
   linarith
 
 /-- **Lemma 9.3, oriented.** -/
-theorem isRupert_quad_edge_core {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
+private theorem isRupert_quad_edge_core {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
     (hq₁ : F.a'b'c.f x < F.a'b'c.f y) (hq₂ : F.a'b'c'.f x < F.a'b'c'.f y)
     (hor : 0 < det3 (p - y) (p' - y) (y - x))
     (hgood : ¬ max ⟪y, y - x⟫ ⟪y', y - x⟫ ≤ min ⟪p, y - x⟫ ⟪p', y - x⟫)
@@ -336,7 +336,7 @@ theorem isRupert_quad_edge_core {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y
     · convert hN' using 1; funext i
       rcases zmod4_cases i with rfl | rfl | rfl | rfl <;> rfl
 
-theorem det3_plane_xy (p x x' y : ℝ³) :
+private theorem det3_plane_xy (p x x' y : ℝ³) :
     det3 (p - y) (x' - y) (y - x) = det3 (y - x) (p - x) (x' - x) := by
   simp only [det3_expand, PiLp.sub_apply]; ring
 

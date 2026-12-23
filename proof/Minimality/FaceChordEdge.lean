@@ -96,7 +96,7 @@ open Minimality.H21
 /-- **The on-face-circle chord-middle leaf with a far pair.**  `isRupert_faceChord` with the strict farthest rim
 vertex replaced by two rim vertices `c w`, `c w'` (every other rim vertex strictly nearer to the face than their
 `min`; a tie is allowed) whose segment is off the chord in the sense of `noPersistHDN_of_farPair_offChord`. -/
-theorem isRupert_faceChord_pair {V M : Finset ℝ³} {k : ℕ} [NeZero k] (hk : 3 ≤ k) (c : ZMod k → ℝ³)
+private theorem isRupert_faceChord_pair {V M : Finset ℝ³} {k : ℕ} [NeZero k] (hk : 3 ≤ k) (c : ZMod k → ℝ³)
     (hcV : ∀ i, c i ∈ V) {n : ℝ³} {κ : ℝ} (hle : ∀ z ∈ V, ⟪n, z⟫ ≤ κ) {a : ZMod k}
     (hA : ⟪n, c a⟫ = κ) (hB : ⟪n, c (a + 1)⟫ = κ) {u : ℝ³} (hnu : ⟪n, u⟫ = 0) {ρ : ℝ}
     (hρ : ρ ≠ 0)

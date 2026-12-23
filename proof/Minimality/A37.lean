@@ -49,7 +49,7 @@ def HighQ1 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (t : ℝ) : Prop :=
 
 /-! ## common inputs -/
 
-theorem vol3_self (a b : ℝ³) : vol3 a b a = 0 := by
+private theorem vol3_self (a b : ℝ³) : vol3 a b a = 0 := by
   simp only [vol3]; ring
 
 section common
@@ -93,7 +93,7 @@ theorem hR_q1 (hq1 : Yf x 3 1 = 1) :
   have hr_eq : Yf x 3 2 = omega3 x * Yf x 3 0 := by linarith
   rw [show x 3 - x 2 = (x 3 - x 1) - (x 2 - x 1) by abel, hxY F 3, hq1, hr_eq]; module
 
-theorem hN_eq : x 5 - x 0 = (Yf x 5 0 - 1) • (x 0 - x 1) + Yf x 5 1 • (x 2 - x 1) +
+private theorem hN_eq : x 5 - x 0 = (Yf x 5 0 - 1) • (x 0 - x 1) + Yf x 5 1 • (x 2 - x 1) +
     Yf x 5 2 • (x 6 - x 1) := by
   rw [show x 5 - x 0 = (x 5 - x 1) - (x 0 - x 1) by abel, hxY F 5]; module
 

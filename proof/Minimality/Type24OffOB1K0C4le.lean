@@ -25,7 +25,7 @@ namespace Minimality.T24.OSpec
 variable {x : Fin 7 → ℝ³}
 
 /-- Real core of C1' (Id-C1'): with `W_v = <x_v - x_1, e>`, `L6 = <e,e>`, `e = x6 - x4`. -/
-theorem m5_c1_real (W0 W2 W4 a4 b4 c4 L6 : ℝ)
+private theorem m5_c1_real (W0 W2 W4 a4 b4 c4 L6 : ℝ)
     (R : a4 * W0 + b4 * W2 - (1 - c4) * W4 + c4 * L6 = 0)
     (h4 : 1 ≤ a4) (hb : 0 < b4) (hc : 0 < c4) (hc1 : c4 ≤ 1) (hL : 0 < L6) :
     W0 < 0 ∨ W0 < W4 ∨ W2 < 0 := by
@@ -39,7 +39,7 @@ theorem m5_c1_real (W0 W2 W4 a4 b4 c4 L6 : ℝ)
       mul_pos hc hL, mul_nonneg hb.le hW2]
 
 /-- Letter C1' on the view 4:603 (rim 01234), `e = x6 - x4`. -/
-theorem m5_C1 (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (hc4 : oblX6 x 4 ≤ 1) :
+private theorem m5_C1 (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (hc4 : oblX6 x 4 ≤ 1) :
     LexLt3 (lexZ F k0V4L ![0, 0, 0] 0) (lexZ F k0V4L ![0, 0, 0] 1) ∨
       LexLt3 (lexZ F k0V4L ![0, 0, 0] 0) (lexZ F k0V4L ![0, 0, 0] 4) ∨
       LexLt3 (lexZ F k0V4L ![0, 0, 0] 2) (lexZ F k0V4L ![0, 0, 0] 1) := by
@@ -62,7 +62,7 @@ theorem m5_C1 (F : S0xFac 9 s0x_S24 x) (h4 : 1 ≤ oblX0 x 4) (hc4 : oblX6 x 4 �
       rw [show x 1 - x 2 = -(x 2 - x 1) by abel, inner_neg_left]; linarith)))
 
 /-- Letter C-min: `Z0 < Z2` or `Z3 < Z2`. -/
-theorem m5_Cmin (F : S0xFac 9 s0x_S24 x)
+private theorem m5_Cmin (F : S0xFac 9 s0x_S24 x)
     (hdecK : (‖x 5 - x 4‖ ^ 2 * ⟪F.N 3, F.N 3⟫) • (x 6 - x 4) =
       (⟪x 6 - x 4, x 5 - x 4⟫ * ⟪F.N 3, F.N 3⟫) • (x 5 - x 4) + (‖x 5 - x 4‖ ^ 2 * F.f 3 (x 6)) • F.N 3)
     {s t : ℝ} (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
@@ -77,7 +77,7 @@ theorem m5_Cmin (F : S0xFac 9 s0x_S24 x)
       rw [show x 2 - x 3 = -(x 3 - x 2) by abel, inner_neg_left]; linarith))
 
 /-- Letter B: `Z4 < Z0` or `Z4 < Z3`. -/
-theorem m5_B (F : S0xFac 9 s0x_S24 x)
+private theorem m5_B (F : S0xFac 9 s0x_S24 x)
     (hdecK : (‖x 5 - x 4‖ ^ 2 * ⟪F.N 3, F.N 3⟫) • (x 6 - x 4) =
       (⟪x 6 - x 4, x 5 - x 4⟫ * ⟪F.N 3, F.N 3⟫) • (x 5 - x 4) + (‖x 5 - x 4‖ ^ 2 * F.f 3 (x 6)) • F.N 3)
     {s t : ℝ} (ht : 0 < t) (hst : 1 < s + t)
@@ -90,7 +90,7 @@ theorem m5_B (F : S0xFac 9 s0x_S24 x)
   · exact Or.inr (k0p4_z4_lt_z3 F hdecK s t ht hst hdec hth6 h)
 
 /-- Real core of C2 (Carbon Id-C2, exact form).  `c2 = c6 + a4 - a5` replaces the `b5` bookkeeping. -/
-theorem m5_c2_real (a4 b4 c4 a5 c5 s t L NN T6 T2 W0 W1 W3 g1 g2 g6 P2 P3 c2 c6 : ℝ)
+private theorem m5_c2_real (a4 b4 c4 a5 c5 s t L NN T6 T2 W0 W1 W3 g1 g2 g6 P2 P3 c2 c6 : ℝ)
     (hc6 : c6 = a5 * c4 - a4 * c5) (hc2 : c2 = c6 + a4 - a5)
     (K4 : c6 * T6 + a4 * L = c2 * T2) (K3 : c6 * g6 = c2 * g2)
     (S1 : (a4 + b4 + c4 - 1) * W1 = a4 * W0 + b4 * T2 + c4 * T6)
@@ -150,7 +150,7 @@ theorem m5_c2_real (a4 b4 c4 a5 c5 s t L NN T6 T2 W0 W1 W3 g1 g2 g6 P2 P3 c2 c6 
   exact (mul_pos_iff_of_pos_left (mul_pos (mul_pos (mul_pos hc2p hc6p) hL) hNN)).1 hR
 
 /-- Frame coordinates `a_v`, `c_v` are affine along `hdec`: used to read `B1` off `b1`. -/
-theorem m5_obl_comb (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem m5_obl_comb (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
     oblX0 x 3 = (1 - s - t) + s * oblX0 x 4 + t * oblX0 x 5 ∧
       oblX6 x 3 = s * oblX6 x 4 + t * oblX6 x 5 := by
@@ -189,7 +189,7 @@ theorem m5_obl_comb (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     linear_combination (-1 : ℝ) * c3 + f0 + s * c4 + t * c5
 
 /-- `b3 = [c2 > 0]` and `b4 = [c6 > 0]` from facets 025 and 046 (and `kJ = 0`, `1 <= a4`). -/
-theorem m5_b34 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem m5_b34 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (h4 : 1 ≤ oblX0 x 4) : 0 < k0c2 x ∧ 0 < k0c6 x := by
   have T := M4.type24OfFac F
   have ha5 : 0 < oblX0 x 5 := T.X0_pos (v := 5) (by decide)
@@ -260,7 +260,7 @@ theorem m5_b34 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4
     exact (mul_pos_iff_of_pos_right hS4).1 h2
 
 /-- Letter C2 (Carbon Id-C2) with the three frame signs `b3`, `b4`, `B1` as hypotheses. -/
-theorem m5_C2 (F : S0xFac 9 s0x_S24 x)
+private theorem m5_C2 (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hdecK : (‖x 5 - x 4‖ ^ 2 * ⟪F.N 3, F.N 3⟫) • (x 6 - x 4) =
       (⟪x 6 - x 4, x 5 - x 4⟫ * ⟪F.N 3, F.N 3⟫) • (x 5 - x 4) + (‖x 5 - x 4‖ ^ 2 * F.f 3 (x 6)) • F.N 3)
@@ -346,7 +346,7 @@ theorem m5_C2 (F : S0xFac 9 s0x_S24 x)
     linarith
 
 /-- Facets 2 and 6 (down), no `c4` hypothesis. -/
-theorem m5_f26 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem m5_f26 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hD : k0DK x < 0) :
     ⟪F.N 2, x 6 - x 4⟫ < 0 ∧ ⟪F.N 6, x 6 - x 4⟫ < 0 := by
   have h5 : 0 < oblX0 x 5 := (M4.type24OfFac F).X0_pos (v := 5) (by decide)
@@ -361,7 +361,7 @@ theorem m5_f26 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4
     exact neg_of_mul_neg_right h' h5.le
 
 /-- Facet 0 at `c4 = 1`: edge-on at level 0, down at level 1 (`<N0, x4 - x0> = f0 x4 < 0`). -/
-theorem m5_f0_eq (F : S0xFac 9 s0x_S24 x) (hc4 : oblX6 x 4 = 1) :
+private theorem m5_f0_eq (F : S0xFac 9 s0x_S24 x) (hc4 : oblX6 x 4 = 1) :
     ⟪F.N 0, x 6 - x 4⟫ = 0 ∧ ⟪F.N 0, x 4 - x 0⟫ < 0 := by
   refine ⟨?_, ?_⟩
   · rw [k0_v4_f0, hc4]; ring
@@ -369,7 +369,7 @@ theorem m5_f0_eq (F : S0xFac 9 s0x_S24 x) (hc4 : oblX6 x 4 = 1) :
     exact F.neg 0 4 (by decide)
 
 /-- The rim letters of the view, in CNF. -/
-theorem m5_rim (F : S0xFac 9 s0x_S24 x)
+private theorem m5_rim (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hdecK : (‖x 5 - x 4‖ ^ 2 * ⟪F.N 3, F.N 3⟫) • (x 6 - x 4) =
       (⟪x 6 - x 4, x 5 - x 4⟫ * ⟪F.N 3, F.N 3⟫) • (x 5 - x 4) + (‖x 5 - x 4‖ ^ 2 * F.f 3 (x 6)) • F.N 3)

@@ -21,19 +21,19 @@ namespace Minimality.T24.A19.Tilt
 /-- The tilt direction `d1 = -ea - ec`. -/
 noncomputable def dd (x : Fin 7 → ℝ³) : ℝ³ := -(x 0 - x 1) - (x 6 - x 1)
 
-theorem xs_ne (x : Fin 7 → ℝ³) (d : ℝ³) (ε : ℝ) {i : Fin 7} (h : i ≠ 2) : xs x d ε i = x i := by
+private theorem xs_ne (x : Fin 7 → ℝ³) (d : ℝ³) (ε : ℝ) {i : Fin 7} (h : i ≠ 2) : xs x d ε i = x i := by
   simp [xs, Function.update_of_ne h]
 
-theorem xs_two (x : Fin 7 → ℝ³) (d : ℝ³) (ε : ℝ) : xs x d ε 2 = x 2 + ε • d := by
+private theorem xs_two (x : Fin 7 → ℝ³) (d : ℝ³) (ε : ℝ) : xs x d ε 2 = x 2 + ε • d := by
   simp [xs]
 
-theorem det24_xs (x : Fin 7 → ℝ³) (ε : ℝ) : det24 (xs x (dd x) ε) = det24 x := by
+private theorem det24_xs (x : Fin 7 → ℝ³) (ε : ℝ) : det24 (xs x (dd x) ε) = det24 x := by
   simp only [det24, xs_ne _ _ _ (show (0 : Fin 7) ≠ 2 by decide), xs_ne _ _ _ (show (1 : Fin 7) ≠ 2 by decide),
     xs_ne _ _ _ (show (6 : Fin 7) ≠ 2 by decide), xs_two, dd, vol3]
   simp only [PiLp.sub_apply, PiLp.add_apply, PiLp.smul_apply, PiLp.neg_apply, smul_eq_mul]
   ring
 
-theorem tilt_obl {x : Fin 7 → ℝ³} (ε : ℝ) {p : Fin 7} (hp : p ≠ 2) :
+private theorem tilt_obl {x : Fin 7 → ℝ³} (ε : ℝ) {p : Fin 7} (hp : p ≠ 2) :
     oblX0 (xs x (dd x) ε) p = oblX0 x p + ε * oblX2 x p ∧
     oblX2 (xs x (dd x) ε) p = oblX2 x p ∧
     oblX6 (xs x (dd x) ε) p = oblX6 x p + ε * oblX2 x p := by
@@ -45,12 +45,12 @@ theorem tilt_obl {x : Fin 7 → ℝ³} (ε : ℝ) {p : Fin 7} (hp : p ≠ 2) :
     simp only [dd, vol3, PiLp.sub_apply, PiLp.add_apply, PiLp.smul_apply,
       PiLp.neg_apply, smul_eq_mul] <;> ring
 
-theorem tiltFac_f_unmoved {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (d : ℝ³) (ε : ℝ) {hden hneg} {t : Fin 9}
+private theorem tiltFac_f_unmoved {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (d : ℝ³) (ε : ℝ) {hden hneg} {t : Fin 9}
     (ht : (2 : Fin 7) ∉ s0x_S24 t) (y : ℝ³) : (tiltFac F d ε hden hneg).f t y = F.f t y := by
   simp [tiltFac, muT, ht]
 
 /-- The lex clauses of the 14 fronts of the 6-rim at the tilted view, from the strict fronts of the tilted solid. -/
-theorem tilt_neg6 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hω4 : 0 < omega4 x)
+private theorem tilt_neg6 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hω4 : 0 < omega4 x)
     (hnb0 : F.f 3 (x 2) = F.f 3 (x 1)) (hnc : F.f 3 (x 1) < F.f 3 (x 6))
     (h346 : F.f 8 (x 1) < F.f 8 (x 2))
     (h1356 : 0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3)

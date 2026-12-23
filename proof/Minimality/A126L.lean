@@ -14,7 +14,7 @@ def ipn (g i j k y a0 a1 a2 b0 b1 b2 : ℝ) : ℝ :=
     - (a1 * b2 + a2 * b1) * k + a2 * b2 * y
 
 /-- the identity behind A117 (6) -/
-theorem idZ (g i j k y p q r δ : ℝ) :
+private theorem idZ (g i j k y p q r δ : ℝ) :
     (1 - r) * ((r * y - p * g + (1 - q) * (k - i) + (r - p) * j) - q)
       + ipn g i j k y (p - 1) q r p q (r - 1)
     = (1 - p + (1 - r)) * ((1 + i) * ((q + r - 1) - δ) - p * (g + i) - (k - j) * δ)
@@ -25,7 +25,7 @@ theorem idZ (g i j k y p q r δ : ℝ) :
 
 set_option maxHeartbeats 1000000 in
 /-- A117 (7): `Z > q` when `e <= q` -/
-theorem Z117 {g i j k y p q r d e f δ μ : ℝ} (hi : 0 ≤ i) (hj : 0 ≤ j) (hjk : j < k)
+private theorem Z117 {g i j k y p q r d e f δ μ : ℝ} (hi : 0 ≤ i) (hj : 0 ≤ j) (hjk : j < k)
     (hW : 0 < g - i ^ 2) (hY : 0 < y - k ^ 2) (hp0 : 0 < p) (hp1 : p < 1) (hq1 : q ≤ 1)
     (hr0 : 0 < r) (hr1 : r < 1) (hf0 : 0 < f) (hd0 : 0 < d) (heq : e ≤ q)
     (hn : 1 < p + (q + r - 1))
@@ -131,7 +131,7 @@ theorem E10_117 {g i j k y p q r d e f u0 v0 : ℝ} (hg : 0 < g) (hi : 0 ≤ i) 
   linarith [mul_le_mul_of_nonneg_right h1 hY.le]
 
 /-- A117 (15): first rim cut (12), the expanded failed guard, (1) and (5) bound `1 - j0` above. -/
-theorem A117L_bound15 {g i j0 k y p q r : ℝ} (hk : 0 < k) (hj1 : j0 ≤ 1)
+private theorem A117L_bound15 {g i j0 k y p q r : ℝ} (hk : 0 < k) (hj1 : j0 ≤ 1)
     (hp : 0 < p) (hr1 : r < 1) (hq : 0 < q) (hb : 0 < q - p * i)
     (h1 : p * (g * k + i * (j0 * k)) ≤ q * (i * k + j0 * k))
     (guard : q ^ 2 - p * (1 - p) * g + (1 - 2 * p) * q * i
@@ -156,7 +156,7 @@ theorem A117L_bound15 {g i j0 k y p q r : ℝ} (hk : 0 < k) (hj1 : j0 ≤ 1)
 
 set_option maxHeartbeats 1000000 in
 /-- A117 (16): the cap-derived bounds (10), (13) and A108 bound `1 - j0` below. -/
-theorem A117L_bound16 {g i j0 k y p q r d e u0 v0 lam gam P : ℝ} (hk : 0 < k) (hi : 0 ≤ i)
+private theorem A117L_bound16 {g i j0 k y p q r d e u0 v0 lam gam P : ℝ} (hk : 0 < k) (hi : 0 ≤ i)
     (hj0 : 0 ≤ j0) (hg : 0 < g) (hp : 0 < p) (hr : 0 < r) (hb : 0 < q - p * i)
     (hy : k ^ 2 < y) (he : 0 < e) (hu0 : 0 ≤ u0)
     (hgam : gam * (1 + i) = g + i) (hgi : i < gam) (hA108 : e < d * gam)
@@ -256,7 +256,7 @@ theorem cuts_scalar {i k A0 C0 I8 : ℝ} (hi : 0 ≤ i) (hk : 0 < k) (hI0 : 0 < 
 
 
 /-- A117 sec. 2b: (15) and (16) contradict each other since `r < p + q`. -/
-theorem A117L_contra {j0 p q r i b0 : ℝ} (hr : 0 < r) (hpq : r < p + q) (hb : 0 < b0) (hi : 0 ≤ i) (hp : 0 < p)
+private theorem A117L_contra {j0 p q r i b0 : ℝ} (hr : 0 < r) (hpq : r < p + q) (hb : 0 < b0) (hi : 0 ≤ i) (hp : 0 < p)
     (hq : 0 < q) (h15 : (1 - j0) * ((p + q) * b0) < p * q * (1 + i))
     (h16 : (1 - j0) * (r * b0) > p * q * (1 + i)) : False := by
   have hX : 0 < p * q * (1 + i) := by positivity
@@ -268,7 +268,7 @@ theorem A117L_contra {j0 p q r i b0 : ℝ} (hr : 0 < r) (hpq : r < p + q) (hb : 
 
 
 /-- (4): `b0 μ >= (p+q) k` from A99.ineq5 -/
-theorem b0mu_117 {g i j k p q μ : ℝ} (hi : 0 ≤ i) (hW : 0 < g - i ^ 2)
+private theorem b0mu_117 {g i j k p q μ : ℝ} (hi : 0 ≤ i) (hW : 0 < g - i ^ 2)
     (hμ : μ * (g - i ^ 2) = (1 + i) * j + (g + i) * k)
     (h1 : p * (g * k + i * j) ≤ q * (i * k + j)) :
     (p + q) * k ≤ (q - p * i) * μ := by
@@ -281,7 +281,7 @@ theorem b0mu_117 {g i j k p q μ : ℝ} (hi : 0 ≤ i) (hW : 0 < g - i ^ 2)
   linarith
 
 /-- (5) -/
-theorem h5_117 {g i j k p q r μ : ℝ} (hi : 0 ≤ i) (hW : 0 < g - i ^ 2) (hr0 : 0 < r)
+private theorem h5_117 {g i j k p q r μ : ℝ} (hi : 0 ≤ i) (hW : 0 < g - i ^ 2) (hr0 : 0 < r)
     (hb : 0 < q - p * i)
     (hμ : μ * (g - i ^ 2) = (1 + i) * j + (g + i) * k)
     (h1 : p * (g * k + i * j) ≤ q * (i * k + j))
@@ -293,7 +293,7 @@ theorem h5_117 {g i j k p q r μ : ℝ} (hi : 0 ≤ i) (hW : 0 < g - i ^ 2) (hr0
   linarith only [a1, a2]
 
 /-- `b0 > 0` from the A20 slack -/
-theorem hb_117 {g i j k p q r δ : ℝ} (hi : 0 ≤ i) (hjk : j < k) (hW : 0 < g - i ^ 2) (hp0 : 0 < p)
+private theorem hb_117 {g i j k p q r δ : ℝ} (hi : 0 ≤ i) (hjk : j < k) (hW : 0 < g - i ^ 2) (hp0 : 0 < p)
     (hr1 : r < 1) (hδ0 : 0 < δ)
     (hA : p * (g + i) ≤ (1 + i) * ((q + r - 1) - δ) - (k - j) * δ) : 0 < q - p * i := by
   have hkj : 0 < k - j := by linarith
@@ -305,7 +305,7 @@ theorem hb_117 {g i j k p q r δ : ℝ} (hi : 0 ≤ i) (hjk : j < k) (hW : 0 < g
 
 set_option maxHeartbeats 16000000 in
 /-- the scalar closer of `k > j`, `e <= q` once the three reflected-strip cuts are given. -/
-theorem final117 {g i j k y p q r d e f δ μ u0 v0 I8 : ℝ}
+private theorem final117 {g i j k y p q r d e f δ μ u0 v0 I8 : ℝ}
     (hg : 0 < g) (hi : 0 ≤ i) (hj : 0 ≤ j) (hjk : j < k)
     (hW : 0 < g - i ^ 2) (hY : 0 < y - k ^ 2) (hΔ : 0 < g * y - j ^ 2)
     (hp0 : 0 < p) (hp1 : p < 1) (hq0 : 0 < q) (hq1 : q ≤ 1)
@@ -395,7 +395,7 @@ theorem final117 {g i j k y p q r d e f δ μ u0 v0 I8 : ℝ}
 
 set_option maxHeartbeats 4000000 in
 /-- Astra A126 secs. 1-2: at `q = e = 1`, the scalar rows give `i < k` and the depth comparison `z5 > z2`. -/
-theorem scal126 {g i j k y p q r d e f δ μ u0 v0 V U : ℝ}
+private theorem scal126 {g i j k y p q r d e f δ μ u0 v0 V U : ℝ}
     (hg : 0 < g) (hi : 0 ≤ i) (hj : 0 ≤ j) (hjk : j < k)
     (hW : 0 < g - i ^ 2) (hY : 0 < y - k ^ 2) (hΔ : 0 < g * y - j ^ 2)
     (hp0 : 0 < p) (hp1 : p < 1) (hq0 : 0 < q) (hq1 : q ≤ 1)
@@ -490,13 +490,13 @@ variable {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
 
 def c1236 : ZMod 4 → Fin 7 := ![1, 2, 3, 6]
 def c16432 : ZMod 5 → Fin 7 := ![1, 6, 4, 3, 2]
-theorem c1236_inj : Function.Injective c1236 := by decide
-theorem c16432_inj : Function.Injective c16432 := by decide
-theorem c1236_cyc : S0xCycUD s0x_S24 c1236 {5, 7} {0, 1, 2, 3, 4, 6, 8} := by decide +kernel
-theorem c16432_cyc : S0xCycUD s0x_S24 c16432 {5, 7, 8} {0, 1, 2, 3, 4, 6} := by decide +kernel
+private theorem c1236_inj : Function.Injective c1236 := by decide
+private theorem c16432_inj : Function.Injective c16432 := by decide
+private theorem c1236_cyc : S0xCycUD s0x_S24 c1236 {5, 7} {0, 1, 2, 3, 4, 6, 8} := by decide +kernel
+private theorem c16432_cyc : S0xCycUD s0x_S24 c16432 {5, 7, 8} {0, 1, 2, 3, 4, 6} := by decide +kernel
 
 /-- facet signs of the primary view `-A + x0 C` -/
-theorem sgn117 (c : Ctx F s t) (hK : 1 < Yf x 3 1 + Yf x 3 2) (hV0 : 0 < Vq103 F) (I8 x0 : ℝ)
+private theorem sgn117 (c : Ctx F s t) (hK : 1 < Yf x 3 1 + Yf x 3 2) (hV0 : 0 < Vq103 F) (I8 x0 : ℝ)
     (hI8e : I8 * (-F.f 8 (x 1)) = F.f 8 (x 0) - F.f 8 (x 1)) (hx0 : 0 < x0) (hx1 : x0 < 1)
     (h6 : x0 * (F.f 6 (x 6) - F.f 6 (x 1)) < F.f 6 (x 0) - F.f 6 (x 1)) :
     ⟪F.N 0, V3_103 x (-1) 0 x0⟫ < 0 ∧ ⟪F.N 1, V3_103 x (-1) 0 x0⟫ = 0 ∧
@@ -685,7 +685,7 @@ theorem i8_117 (c : Ctx F s t) :
   exact lt_of_mul_lt_mul_right this C8.le
 
 /-- the three view implications of A117 sec. 2a in raw Gram form -/
-theorem views117 (c : Ctx F s t) (hp1 : Yf x 3 0 < 1) (hK : 1 < Yf x 3 1 + Yf x 3 2)
+private theorem views117 (c : Ctx F s t) (hp1 : Yf x 3 0 < 1) (hK : 1 < Yf x 3 1 + Yf x 3 2)
     (hqe : Yf x 5 1 ≤ Yf x 3 1) (he1 : Yf x 5 1 < 1) :
     ∃ I8 : ℝ, 1 - Yf x 3 2 < Yf x 3 0 * I8 ∧ 0 < I8 ∧ I8 < 1 ∧
       (∀ x0 : ℝ, 0 < x0 → x0 < I8 → Gm x 1 2 * x0 < Gm x 0 1 → False) ∧
@@ -747,12 +747,12 @@ theorem views117 (c : Ctx F s t) (hp1 : Yf x 3 0 < 1) (hK : 1 < Yf x 3 1 + Yf x 
 /-! ### the e = q = 1 stratum -/
 
 def c25061 : ZMod 5 → Fin 7 := ![2, 5, 0, 6, 1]
-theorem c25061_inj : Function.Injective c25061 := by decide
+private theorem c25061_inj : Function.Injective c25061 := by decide
 theorem c25061_cyc : S0xCycUD s0x_S24 c25061 {0, 1, 2} {3, 4, 5, 6, 7, 8} := by decide +kernel
 
 set_option maxHeartbeats 2000000 in
 /-- facet signs of the lex view `(V A - C, -x5)` at `q = e = 1` -/
-theorem sgn126 (c : Ctx F s t) (hK : 1 < Yf x 3 1 + Yf x 3 2) (hV0 : 0 < Vq103 F)
+private theorem sgn126 (c : Ctx F s t) (hK : 1 < Yf x 3 1 + Yf x 3 2) (hV0 : 0 < Vq103 F)
     (hq1 : Yf x 3 1 = 1) (he1 : Yf x 5 1 = 1) :
     0 < ⟪F.N 0, V3_103 x (Vq103 F) 0 (-1)⟫ ∧
     (⟪F.N 1, V3_103 x (Vq103 F) 0 (-1)⟫ = 0 ∧
@@ -828,7 +828,7 @@ theorem sgn126 (c : Ctx F s t) (hK : 1 < Yf x 3 1 + Yf x 3 2) (hV0 : 0 < Vq103 F
   · rw [fv_103, F.zero 8 6 (by decide)]
     linarith only [mul_pos hV0 (neg_pos.2 (F.neg 8 0 (by decide))), mul_pos (sub_pos.2 hV1) (neg_pos.2 (F.neg 8 1 (by decide)))]
 
-theorem lex126 (c : Ctx F s t) (hK : 1 < Yf x 3 1 + Yf x 3 2) (hV0 : 0 < Vq103 F)
+private theorem lex126 (c : Ctx F s t) (hK : 1 < Yf x 3 1 + Yf x 3 2) (hV0 : 0 < Vq103 F)
     (hq1 : Yf x 3 1 = 1) (he1 : Yf x 5 1 = 1)
     (h61 : ⟪x 6, V3_103 x (Vq103 F) 0 (-1)⟫ < ⟪x 1, V3_103 x (Vq103 F) 0 (-1)⟫)
     (h12 : ⟪x 1, V3_103 x (Vq103 F) 0 (-1)⟫ < ⟪x 2, V3_103 x (Vq103 F) 0 (-1)⟫)

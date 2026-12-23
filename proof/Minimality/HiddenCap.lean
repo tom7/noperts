@@ -50,7 +50,7 @@ theorem inner_neg_of_normals (n : Fin 3 → ℝ³) (e : Fin 3 → ℝ³) (α : F
 
 /-- Core algebra of (ii): `G c = w` with `w > 0`, `G` symmetric with non-positive off-diagonal
 entries and positive definite (as the quadratic form `Q`), then `c > 0`. -/
-theorem pos_of_gram_solve (g11 g12 g13 g22 g23 g33 c1 c2 c3 w1 w2 w3 : ℝ)
+private theorem pos_of_gram_solve (g11 g12 g13 g22 g23 g33 c1 c2 c3 w1 w2 w3 : ℝ)
     (h12 : g12 ≤ 0) (h13 : g13 ≤ 0) (h23 : g23 ≤ 0)
     (hQ : ∀ x y z : ℝ, (x ≠ 0 ∨ y ≠ 0 ∨ z ≠ 0) →
       0 < g11 * x ^ 2 + g22 * y ^ 2 + g33 * z ^ 2 + 2 * (g12 * x * y + g13 * x * z + g23 * y * z))
@@ -119,7 +119,7 @@ theorem pos_of_gram_solve (g11 g12 g13 g22 g23 g33 c1 c2 c3 w1 w2 w3 : ℝ)
     rw [a3]; linarith
 
 /-- Three independent vectors of `ℝ³` span it. -/
-theorem span_of_indep3 {ea eb ec : ℝ³} (hli : LinearIndependent ℝ ![ea, eb, ec]) (y : ℝ³) :
+private theorem span_of_indep3 {ea eb ec : ℝ³} (hli : LinearIndependent ℝ ![ea, eb, ec]) (y : ℝ³) :
     ∃ x₁ x₂ x₃ : ℝ, y = x₁ • ea + x₂ • eb + x₃ • ec := by
   have hs := hli.span_eq_top_of_card_eq_finrank (by simp)
   have hy : y ∈ Submodule.span ℝ (Set.range ![ea, eb, ec]) := by
@@ -130,7 +130,7 @@ theorem span_of_indep3 {ea eb ec : ℝ³} (hli : LinearIndependent ℝ ![ea, eb,
 
 /-- (ii): if the edges `ea, eb, ec` are independent and pairwise non-acute and `⟪u, e_k⟫ < 0`
 for all `k`, then `-u` is a positive combination of the three edges. -/
-theorem exists_pos_comb_of_inner_neg {ea eb ec u : ℝ³}
+private theorem exists_pos_comb_of_inner_neg {ea eb ec u : ℝ³}
     (hli : LinearIndependent ℝ ![ea, eb, ec])
     (hab : ⟪ea, eb⟫ ≤ 0) (hac : ⟪ea, ec⟫ ≤ 0) (hbc : ⟪eb, ec⟫ ≤ 0)
     (ha : ⟪u, ea⟫ < 0) (hb : ⟪u, eb⟫ < 0) (hc : ⟪u, ec⟫ < 0) :
@@ -171,7 +171,7 @@ theorem exists_pos_comb_of_inner_neg {ea eb ec u : ℝ³}
 /-! ### (iii) -/
 
 /-- Linearity of `det3` in the middle slot over three vectors. -/
-theorem det3_comb_mid (P : ℝ³) (x y z : ℝ) (a b c u : ℝ³) :
+private theorem det3_comb_mid (P : ℝ³) (x y z : ℝ) (a b c u : ℝ³) :
     det3 P (x • a + y • b + z • c) u = x * det3 P a u + y * det3 P b u + z * det3 P c u := by
   simp only [det3_expand, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]; ring
 
@@ -217,7 +217,7 @@ theorem hiddenAt_of_cone (O : Finset ℝ³) (v a b c : ℝ³) (ha : a ∈ O) (hb
   linarith
 
 /-- (iii) for the opposite orientation of the view. -/
-theorem hiddenAt_of_cone_neg (O : Finset ℝ³) (v a b c : ℝ³) (ha : a ∈ O) (hb : b ∈ O)
+private theorem hiddenAt_of_cone_neg (O : Finset ℝ³) (v a b c : ℝ³) (ha : a ∈ O) (hb : b ∈ O)
     (hc : c ∈ O) (hli : LinearIndependent ℝ ![a - v, b - v, c - v]) (ca cb cc : ℝ)
     (hca : 0 < ca) (hcb : 0 < cb) (hcc : 0 < cc) :
     HiddenAt O (-(ca • (a - v) + cb • (b - v) + cc • (c - v))) v :=

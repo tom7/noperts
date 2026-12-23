@@ -128,19 +128,19 @@ def Holds (ρ : Nat → Bool) : MT → Prop
   | .cl P N => SatM ρ P N
   | .br a b => Holds ρ a ∧ Holds ρ b
 
-theorem testBit_shl (v w : Nat) :
+private theorem testBit_shl (v w : Nat) :
     Nat.testBit (Nat.shiftLeft 1 v) w = true ↔ v = w := by
   rw [show Nat.shiftLeft 1 v = 2 ^ v from Nat.one_shiftLeft v,
     Nat.testBit_two_pow]
   simp
 
-theorem lit_sat (ρ : Nat → Bool) (l : Nat) : Sat ρ l ↔
+private theorem lit_sat (ρ : Nat → Bool) (l : Nat) : Sat ρ l ↔
     (l % 2 = 0 ∧ ρ (l / 2) = true) ∨ (l % 2 = 1 ∧ ρ (l / 2) = false) := by
   unfold Sat
   rcases Nat.mod_two_eq_zero_or_one l with e | e <;> rw [e] <;>
     cases ρ (l / 2) <;> simp
 
-theorem withMasks_spec (ρ : Nat → Bool) {α : Type} (k : Nat → Nat → α)
+private theorem withMasks_spec (ρ : Nat → Bool) {α : Type} (k : Nat → Nat → α)
     (c : Cl) : ∀ P N, ∃ P' N', withMasks c k P N = k P' N' ∧
       (SatM ρ P' N' ↔ SatM ρ P N ∨ SatCl ρ c) := by
   induction c with
@@ -202,16 +202,16 @@ theorem withMasks_spec (ρ : Nat → Bool) {α : Type} (k : Nat → Nat → α)
           · exact ⟨_, Or.inr ⟨(key N _).2 (Or.inr rfl), r⟩⟩
       rw [h2, this, hc, or_assoc]
 
-theorem satM_zero (ρ : Nat → Bool) : ¬ SatM ρ 0 0 := by
+private theorem satM_zero (ρ : Nat → Bool) : ¬ SatM ρ 0 0 := by
   simp [SatM]
 
-theorem mcl_holds (ρ : Nat → Bool) (c : Cl) (h : SatCl ρ c) :
+private theorem mcl_holds (ρ : Nat → Bool) (c : Cl) (h : SatCl ρ c) :
     Holds ρ (mcl c) := by
   obtain ⟨P, N, e, i⟩ := withMasks_spec ρ MT.cl c 0 0
   rw [mcl, e]
   exact i.2 (Or.inr h)
 
-theorem insM_holds (ρ : Nat → Bool) (D : Nat) : ∀ (t : MT) (k : Nat) (x : MT),
+private theorem insM_holds (ρ : Nat → Bool) (D : Nat) : ∀ (t : MT) (k : Nat) (x : MT),
     Holds ρ t → Holds ρ x → Holds ρ (insM D t k x) := by
   induction D with
   | zero => intro t k x _ hx; exact hx
@@ -244,7 +244,7 @@ theorem insM_holds (ρ : Nat → Bool) (D : Nat) : ∀ (t : MT) (k : Nat) (x : M
       · exact ⟨ht.1, ih _ _ _ ht.2 hx⟩
       · exact ⟨ih _ _ _ ht.1 hx, ht.2⟩
 
-theorem getM_holds (ρ : Nat → Bool) (D : Nat) : ∀ (t : MT) (k : Nat),
+private theorem getM_holds (ρ : Nat → Bool) (D : Nat) : ∀ (t : MT) (k : Nat),
     Holds ρ t → Holds ρ (getM D t k) := by
   induction D with
   | zero => intro t k h; exact h
@@ -262,7 +262,7 @@ theorem getM_holds (ρ : Nat → Bool) (D : Nat) : ∀ (t : MT) (k : Nat),
       · exact ih _ _ h.1
 
 /-- A number with `x &&& (x - 1) = 0` has at most one bit. -/
-theorem one_bit (v : Nat) : ∀ (w x : Nat), x &&& (x - 1) = 0 →
+private theorem one_bit (v : Nat) : ∀ (w x : Nat), x &&& (x - 1) = 0 →
     x.testBit v = true → x.testBit w = true → v = w := by
   have no : ∀ x i : Nat, x &&& (x - 1) = 0 → x.testBit i = true →
       (x - 1).testBit i = true → False := by
@@ -304,13 +304,13 @@ def AsgM (ρ : Nat → Bool) (T F : Nat) : Prop :=
   (∀ v, Nat.testBit T v = true → ρ v = true) ∧
     (∀ v, Nat.testBit F v = true → ρ v = false)
 
-theorem testBit_diff (P F v : Nat) :
+private theorem testBit_diff (P F v : Nat) :
     (Nat.xor P (Nat.land P F)).testBit v = (P.testBit v && !F.testBit v) := by
   change (P ^^^ (P &&& F)).testBit v = _
   rw [Nat.testBit_xor, Nat.testBit_and]
   cases P.testBit v <;> cases F.testBit v <;> rfl
 
-theorem goM_sound (ρ : Nat → Bool) (D : Nat) (db : MT) (hdb : Holds ρ db)
+private theorem goM_sound (ρ : Nat → Bool) (D : Nat) (db : MT) (hdb : Holds ρ db)
     (hs : List Nat) : ∀ T F, AsgM ρ T F → goM D db hs T F = true → False := by
   induction hs with
   | nil => intro T F _ h; exact Bool.false_ne_true h
@@ -403,7 +403,7 @@ theorem goM_sound (ρ : Nat → Bool) (D : Nat) (db : MT) (hdb : Holds ρ db)
             · exact hA.2 w b
             · rw [← single N' v hs1 a w b]; exact r
 
-theorem stepM_sound (ρ : Nat → Bool) (D : Nat) (db : MT) (hdb : Holds ρ db)
+private theorem stepM_sound (ρ : Nat → Bool) (D : Nat) (db : MT) (hdb : Holds ρ db)
     (c : Cl) (hs : List Nat)
     (h : withMasks c (fun P N => goM D db hs N P) 0 0 = true) : SatCl ρ c := by
   refine Classical.byContradiction fun hc => ?_
@@ -420,7 +420,7 @@ theorem stepM_sound (ρ : Nat → Bool) (D : Nat) (db : MT) (hdb : Holds ρ db)
     · rfl
     · exact absurd ⟨v, Or.inl ⟨a, r⟩⟩ hu
 
-theorem allM_sound (ρ : Nat → Bool) (D : Nat) (steps : List Step) :
+private theorem allM_sound (ρ : Nat → Bool) (D : Nat) (steps : List Step) :
     ∀ db, Holds ρ db → allM D steps db = true → ∀ s ∈ steps, SatCl ρ s.2.1 := by
   induction steps with
   | nil => intro db _ _ s hs; simp at hs
@@ -434,7 +434,7 @@ theorem allM_sound (ρ : Nat → Bool) (D : Nat) (steps : List Step) :
     · exact hsat
     · exact ih _ (insM_holds ρ D _ _ _ hdb (mcl_holds ρ _ hsat)) h.2 t ht
 
-theorem insAllM_holds (ρ : Nat → Bool) (D : Nat) (steps : List Step) :
+private theorem insAllM_holds (ρ : Nat → Bool) (D : Nat) (steps : List Step) :
     ∀ db, Holds ρ db → (∀ s ∈ steps, SatCl ρ s.2.1) →
       Holds ρ (insAllM D steps db) := by
   induction steps with
@@ -444,7 +444,7 @@ theorem insAllM_holds (ρ : Nat → Bool) (D : Nat) (steps : List Step) :
     exact ih _ (insM_holds ρ D _ _ _ h (mcl_holds ρ _ (hs s List.mem_cons_self)))
       (fun t ht => hs t (List.mem_cons_of_mem _ ht))
 
-theorem loadM_holds (ρ : Nat → Bool) (D : Nat) (cs : List Cl) :
+private theorem loadM_holds (ρ : Nat → Bool) (D : Nat) (cs : List Cl) :
     ∀ db k, Holds ρ db → (∀ c ∈ cs, SatCl ρ c) →
       Holds ρ (loadM D cs db k) := by
   induction cs with
@@ -459,7 +459,7 @@ def OKsM (D : Nat) (cnf : List Cl) : List Step → List (List Step) → Prop
   | _, [] => True
   | pre, c :: cs => chkM D cnf pre c = true ∧ OKsM D cnf (pre ++ c) cs
 
-theorem OKsM_sound (ρ : Nat → Bool) (D : Nat) (cnf : List Cl)
+private theorem OKsM_sound (ρ : Nat → Bool) (D : Nat) (cnf : List Cl)
     (hρ : ∀ c ∈ cnf, SatCl ρ c) :
     ∀ (cs : List (List Step)) (pre : List Step),
     (∀ s ∈ pre, SatCl ρ s.2.1) → OKsM D cnf pre cs →

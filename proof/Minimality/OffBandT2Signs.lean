@@ -52,17 +52,17 @@ def gamF (a b c d e f p q r : ℝ) : ℝ :=
   b * (d * r - f * p) + (a + c - 1) * (r * (1 - e) - f * (1 - q))
 def F1f (b c e f : ℝ) : ℝ := c * (e - 1) - b * f
 
-theorem I3 (a b c d e f s t : ℝ) :
+private theorem I3 (a b c d e f s t : ℝ) :
     F1f b c e f * gamF a b c d e f (p3 a d s t) (q3 b e s t) (r3 c f s t) +
       c * bepF e f (q3 b e s t) (r3 c f s t) * Xf a b c d e f = b * f * (t - 1) * a2f a b c d e f := by
   simp only [gamF, F1f, bepF, p3, q3, r3, Xf, a2f]; ring
 
-theorem I4 (a b c d e f s t : ℝ) :
+private theorem I4 (a b c d e f s t : ℝ) :
     t * Xf a b c d e f = (1 - t) * abc1f a b c -
       gdetG a b c (p3 a d s t) (q3 b e s t) (r3 c f s t) := by
   simp only [gdetG, p3, q3, r3, abc1f, Xf]; ring
 
-theorem I6 (a b c d e f s t : ℝ) :
+private theorem I6 (a b c d e f s t : ℝ) :
     B4F a b c d e f s t * hgNf a b c d e f s t =
       t * a6f a b c d e f * hd5F a b c d e f s t -
         (s * abc1f a b c + t * Echf d e f) * tieF a b c d e f s t := by
@@ -80,7 +80,7 @@ theorem J4 (a b c d e f s t : ℝ) :
 
 /-! ## (2) Sign lemmas (pure) -/
 
-theorem x_pos_of_tau {a b c d e f s t : ℝ} (ht : 0 < t) (hst : 0 < s + t - 1)
+private theorem x_pos_of_tau {a b c d e f s t : ℝ} (ht : 0 < t) (hst : 0 < s + t - 1)
     (hσ : tieF a b c d e f s t = 0) (hτ : 0 < tauF a b c d e f s t) :
     0 < Xf a b c d e f := by
   have h := J2 a b c d e f s t
@@ -94,7 +94,7 @@ theorem P_pos_of_tie {a b c d e f s t : ℝ} (hs1 : 1 < s) (ht : 0 < t)
   have : 0 < t * Pf a b c d e f := by nlinarith [mul_pos (sub_pos.2 hs1) hX]
   exact (pos_iff_pos_of_mul_pos this).1 ht
 
-theorem hgN_pos {a b c d e f s t : ℝ} (ht : 0 < t) (hB4 : 0 < B4F a b c d e f s t)
+private theorem hgN_pos {a b c d e f s t : ℝ} (ht : 0 < t) (hB4 : 0 < B4F a b c d e f s t)
     (hhd5 : 0 < hd5F a b c d e f s t) (ha6 : 0 < a6f a b c d e f)
     (hσ : tieF a b c d e f s t = 0) : 0 < hgNf a b c d e f s t := by
   have h := I6 a b c d e f s t
@@ -103,7 +103,7 @@ theorem hgN_pos {a b c d e f s t : ℝ} (ht : 0 < t) (hB4 : 0 < B4F a b c d e f 
     rw [h]; exact mul_pos (mul_pos ht ha6) hhd5
   by_contra hc; push Not at hc; nlinarith [mul_nonneg hB4.le (neg_nonneg.2 hc)]
 
-theorem kJY_neg_of {a b c d e f s t : ℝ} (hX : 0 < Xf a b c d e f)
+private theorem kJY_neg_of {a b c d e f s t : ℝ} (hX : 0 < Xf a b c d e f)
     (hhd5 : 0 < hd5F a b c d e f s t) (hg : 0 < hgNf a b c d e f s t)
     (hσ : tieF a b c d e f s t = 0) : kJYf a b c d e f < 0 := by
   have h := J4 a b c d e f s t
@@ -111,7 +111,7 @@ theorem kJY_neg_of {a b c d e f s t : ℝ} (hX : 0 < Xf a b c d e f)
   by_contra hc; push Not at hc
   nlinarith [mul_pos hX hhd5, mul_nonneg hc hg.le]
 
-theorem x_pos_of_t_le_one {a b c d e f s t : ℝ} (ht : 0 < t) (ht1 : t ≤ 1)
+private theorem x_pos_of_t_le_one {a b c d e f s t : ℝ} (ht : 0 < t) (ht1 : t ≤ 1)
     (hg : gdetG a b c (p3 a d s t) (q3 b e s t) (r3 c f s t) < 0) (habc : 0 < abc1f a b c) :
     0 < Xf a b c d e f := by
   have h := I4 a b c d e f s t
@@ -119,7 +119,7 @@ theorem x_pos_of_t_le_one {a b c d e f s t : ℝ} (ht : 0 < t) (ht1 : t ≤ 1)
     rw [h]; nlinarith [mul_nonneg (sub_nonneg.2 ht1) habc.le]
   exact (pos_iff_pos_of_mul_pos this).1 ht
 
-theorem t_le_one_iff_lsel5 {a b c d e f s t : ℝ} (hb : 0 < b) (hf : 0 < f)
+private theorem t_le_one_iff_lsel5 {a b c d e f s t : ℝ} (hb : 0 < b) (hf : 0 < f)
     (ha2 : 0 < a2f a b c d e f) :
     t ≤ 1 ↔ F1f b c e f * gamF a b c d e f (p3 a d s t) (q3 b e s t) (r3 c f s t) +
       c * bepF e f (q3 b e s t) (r3 c f s t) * Xf a b c d e f ≤ 0 := by
@@ -150,7 +150,7 @@ theorem a2_coord (H : Facts Y s t) :
     simp; ring
   rwa [ea2] at h
 
-theorem a6_coord (H : Facts Y s t) :
+private theorem a6_coord (H : Facts Y s t) :
     0 < a6f (Y 4 0) (Y 4 1) (Y 4 2) (Y 5 0) (Y 5 1) (Y 5 2) := by
   have h := H.a6
   have ea6 : (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 6 - Y 0]).det =
@@ -160,14 +160,14 @@ theorem a6_coord (H : Facts Y s t) :
     simp; ring
   rwa [ea6] at h
 
-theorem gdet_coord (H : Facts Y s t) :
+private theorem gdet_coord (H : Facts Y s t) :
     (Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det =
       gdetG (Y 4 0) (Y 4 1) (Y 4 2) (Y 3 0) (Y 3 1) (Y 3 2) := by
   simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val, Pi.sub_apply, H.hY0, H.hY2, H.hY6, gdetG]
   simp; ring
 
-theorem kJY_coord (H : Facts Y s t) :
+private theorem kJY_coord (H : Facts Y s t) :
     (Matrix.of ![Y 5 - Y 6, Y 2 - Y 6, Y 4 - Y 6]).det =
       kJYf (Y 4 0) (Y 4 1) (Y 4 2) (Y 5 0) (Y 5 1) (Y 5 2) := by
   simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
@@ -182,7 +182,7 @@ theorem tau_coord (Y : Fin 7 → Fin 3 → ℝ) (s t : ℝ) :
     OffBandT2Wire.tauB Y s t = tauF (Y 4 0) (Y 4 1) (Y 4 2) (Y 5 0) (Y 5 1) (Y 5 2) s t := by
   simp only [OffBandT2Wire.tauB, tauF, Xf, Pf]; ring
 
-theorem hd5_B4_coord (H : Facts Y s t) :
+private theorem hd5_B4_coord (H : Facts Y s t) :
     0 < hd5F (Y 4 0) (Y 4 1) (Y 4 2) (Y 5 0) (Y 5 1) (Y 5 2) s t ∧
     0 < B4F (Y 4 0) (Y 4 1) (Y 4 2) (Y 5 0) (Y 5 1) (Y 5 2) s t := by
   obtain ⟨h5, h4, -, -⟩ := c1_facts H
@@ -265,7 +265,7 @@ theorem kJ_Omega_neg {s t : ℝ} (hE : (frameE x 1 0 2 6).det ≠ 0)
   have : 0 < (frameE x 1 0 2 6).det ^ 2 := by positivity
   nlinarith [mul_neg_of_pos_of_neg this hk]
 
-theorem det3_kJ_ne (hE : (frameE x 1 0 2 6).det ≠ 0)
+private theorem det3_kJ_ne (hE : (frameE x 1 0 2 6).det ≠ 0)
     (hk : (Matrix.of ![frameY x 1 0 2 6 5 - frameY x 1 0 2 6 6, frameY x 1 0 2 6 2 - frameY x 1 0 2 6 6,
       frameY x 1 0 2 6 4 - frameY x 1 0 2 6 6]).det < 0) :
     det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) ≠ 0 := by

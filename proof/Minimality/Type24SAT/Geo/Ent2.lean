@@ -22,7 +22,7 @@ namespace Minimality.H24.SAT
 /-- Cyclic rotation of the three arguments of `det3`. -/
 theorem det3_cyc (a b c : ℝ³) : det3 a b c = det3 b c a := by simp only [det3_expand]; ring
 /-- Swapping the last two arguments of `det3` negates it. -/
-theorem det3_swap2 (a b c : ℝ³) : det3 a b c = - det3 a c b := by simp only [det3_expand]; ring
+private theorem det3_swap2 (a b c : ℝ³) : det3 a b c = - det3 a c b := by simp only [det3_expand]; ring
 
 /-- The position of the key `(T, p, q, r)` (`p, q, r < 7`) in the two bit masks. -/
 def oriCode (T p q r : Nat) : Nat := ((T * 7 + p) * 7 + q) * 7 + r
@@ -39,7 +39,7 @@ def oriv (T p q r : Nat) : Int :=
     else bif Nat.testBit oriNeg (oriCode T p q r) then -1 else 0
   else 0
 
-theorem testBit_orBits : ∀ (L : List Nat) (m i : Nat),
+private theorem testBit_orBits : ∀ (L : List Nat) (m i : Nat),
     (L.foldl (fun m c => m ||| (1 <<< c)) m).testBit i = true → m.testBit i = true ∨ i ∈ L
   | [], _, _, h => Or.inl h
   | c :: L, m, i, h => by
@@ -52,7 +52,7 @@ theorem testBit_orBits : ∀ (L : List Nat) (m i : Nat),
         exact Or.inr (e ▸ List.mem_cons_self ..)
     · exact Or.inr (List.mem_cons_of_mem _ h)
 
-theorem oriv_eq (T p q r : Nat) :
+private theorem oriv_eq (T p q r : Nat) :
     oriv T p q r = (((oriTab.flatMap perms6).find? (·.1 == (T, p, q, r))).map (·.2)).getD 0 := by
   have hval : ∀ k ∈ oriTab.flatMap perms6, oriv k.1.1 k.1.2.1 k.1.2.2.1 k.1.2.2.2 = k.2 := by decide +kernel
   have hbits : oriPos ||| oriNeg = ((oriTab.flatMap perms6).map fun k =>
@@ -107,7 +107,7 @@ theorem oriv_sound {g : Geo} (hO : OriOK g) (T p q r : Nat) (h : oriv T p q r �
     simpa [hf] using this
 
 /-- Zero reals have the sign `zeroS`. -/
-theorem Sg3_zero_of {ρ : V → Bool} (hP : Proper ρ) {r : ℝ} (h : r = 0) : Sg3 ρ zeroS r := by
+private theorem Sg3_zero_of {ρ : V → Bool} (hP : Proper ρ) {r : ℝ} (h : r = 0) : Sg3 ρ zeroS r := by
   rw [h]; exact Sg3_zero hP
 
 /-- A nonzero integer `n` with `0 < n * r` gives the constant `cS n` as the three valued sign of `r`. -/
@@ -188,7 +188,7 @@ def facS (T x y o : Nat) : S3 :=
   mul3 (if oppSides T x y then atomS (V.kv T x y) else cS (Aconst T x y)) (fup3 T (EA o) (EB o))
 
 /-- The A term at a shared vertex. -/
-theorem A_shared {g : Geo} (hO : OriOK g) (T x y v ox oy : Nat) (sx sy : Int)
+private theorem A_shared {g : Geo} (hO : OriOK g) (T x y v ox oy : Nat) (sx sy : Int)
     (hsx : sx = 1 ∨ sx = -1) (hsy : sy = 1 ∨ sy = -1)
     (hx : g.dv x = (sx : ℝ) • (g.x ox - g.x v)) (hy : g.dv y = (sy : ℝ) • (g.x oy - g.x v))
     (h : oriv T v ox oy ≠ 0) :
@@ -204,7 +204,7 @@ theorem A_shared {g : Geo} (hO : OriOK g) (T x y v ox oy : Nat) (sx sy : Int)
         ((oriv T v ox oy : ℝ) * Ar g T v ox oy) * s2
 
 /-- The A term of two edges that are not simply adjacent: a sum of two oriented triples. -/
-theorem A_diag {g : Geo} (hO : OriOK g) (T x y : Nat) (h : AconstD T x y ≠ 0) :
+private theorem A_diag {g : Geo} (hO : OriOK g) (T x y : Nat) (h : AconstD T x y ≠ 0) :
     0 < (AconstD T x y : ℝ) * det3 (g.dv x) (g.dv y) (g.N T) := by
   have e : det3 (g.dv x) (g.dv y) (g.N T) = Ar g T (EB x) (EB y) (EA y) + Ar g T (EB y) (EA x) (EA y) := by
     simp only [Geo.dv, Ar, det3_expand, PiLp.sub_apply]; ring
@@ -220,7 +220,7 @@ theorem A_diag {g : Geo} (hO : OriOK g) (T x y : Nat) (h : AconstD T x y ≠ 0) 
   · simp [hc] at h
 
 /-- The difference of an edge at a shared vertex `v`, as a signed difference from `v`. -/
-theorem dv_shared (g : Geo) (x v : Nat) (hv : v = EA x ∨ v = EB x) :
+private theorem dv_shared (g : Geo) (x v : Nat) (hv : v = EA x ∨ v = EB x) :
     g.dv x = (((if EA x == v then (-1 : Int) else 1 : Int) : ℝ)) •
       (g.x (if EA x == v then EB x else EA x) - g.x v) := by
   by_cases hA : EA x = v
@@ -250,7 +250,7 @@ theorem Aconst_sound {g : Geo} (hO : OriOK g) (T x y : Nat) (h : Aconst T x y �
   · simp only [hv] at h ⊢; exact A_diag hO T x y h
 
 /-- **Soundness of the facet route**: two edges `x, y` of facet `T` and a third edge `o`. -/
-theorem facS_sound {g : Geo} (hF : FacOK g) (hO : OriOK g) (T x y o : Nat) (hT : T < 9)
+private theorem facS_sound {g : Geo} (hF : FacOK g) (hO : OriOK g) (T x y o : Nat) (hT : T < 9)
     (hx : inFe T x = true) (hy : inFe T y = true) (hp : EA o < 7) (hq : EB o < 7)
     (hA0 : oppSides T x y = false → Aconst T x y ≠ 0) :
     Sg3 (rho g) (facS T x y o) (det3 (g.dv x) (g.dv y) (g.dv o)) := by

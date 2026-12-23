@@ -50,7 +50,7 @@ theorem FacOK.nn {g : Geo} (hF : FacOK g) (t : Nat) (ht : t < 9) : 0 < ⟪g.N t,
   simp at this
 
 /-- A triple of a facet and a point off it: `Ar * ⟪N, x p - x s⟫ = - |N|² * Bq`. -/
-theorem brk_id {g : Geo} (hF : FacOK g) (T p q r s : Nat) (hp : inF T p = true) (hq : inF T q = true)
+private theorem brk_id {g : Geo} (hF : FacOK g) (T p q r s : Nat) (hp : inF T p = true) (hq : inF T q = true)
     (hr : inF T r = true) :
     Ar g T p q r * ⟪g.N T, g.x p - g.x s⟫ = - ⟪g.N T, g.N T⟫ * Bq g p q r s := by
   have hu : ⟪g.N T, g.x q - g.x p⟫ = 0 := by
@@ -87,7 +87,7 @@ theorem brk_fwd {g : Geo} (hF : FacOK g) (T p q r s : Nat) (hp : inF T p = true)
   linarith
 
 /-- Reverse: a bracket sign with a point off the facet gives the orientation of the facet triple. -/
-theorem brk_rev {g : Geo} (hF : FacOK g) (T p q r s : Nat) (hp : inF T p = true) (hq : inF T q = true)
+private theorem brk_rev {g : Geo} (hF : FacOK g) (T p q r s : Nat) (hp : inF T p = true) (hq : inF T q = true)
     (hr : inF T r = true) (hs : s < 7) (hns : inF T s = false) (ε : ℝ) (h : 0 < ε * Bq g p q r s) :
     0 < -ε * Ar g T p q r := by
   have hT : T < 9 := by
@@ -126,7 +126,7 @@ def OriOK (g : Geo) : Prop :=
   ∀ e ∈ oriTab, ∀ k ∈ perms6 e, 0 < (k.2 : ℝ) * Ar g k.1.1 k.1.2.1 k.1.2.2.1 k.1.2.2.2
 
 /-- Permuting a triple keeps its orientation up to the sign of the permutation. -/
-theorem perms6_sound (g : Geo) (T p q r : Nat) (s : Int) (h : 0 < (s : ℝ) * Ar g T p q r) :
+private theorem perms6_sound (g : Geo) (T p q r : Nat) (s : Int) (h : 0 < (s : ℝ) * Ar g T p q r) :
     ∀ k ∈ perms6 ((T, p, q, r), s), 0 < (k.2 : ℝ) * Ar g k.1.1 k.1.2.1 k.1.2.2.1 k.1.2.2.2 := by
   have e1 : Ar g T q r p = Ar g T p q r := by bq_eq
   have e2 : Ar g T r p q = Ar g T p q r := by bq_eq

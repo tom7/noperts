@@ -43,14 +43,14 @@ def rim3 : Fin 9 → ZMod 3 → Fin 7 :=
 /-- The rim of the quadrilateral facet `G = 0345`. -/
 def rimG : ZMod 4 → Fin 7 := ![0, 4, 3, 5]
 
-theorem rim3_inj : ∀ t : Fin 9, t ≠ 3 → Function.Injective (rim3 t) := by decide
+private theorem rim3_inj : ∀ t : Fin 9, t ≠ 3 → Function.Injective (rim3 t) := by decide
 
-theorem rim3_cyc : ∀ t : Fin 9, t ≠ 3 → S0xCycUD s0x_S24 (rim3 t) {t} (nb t) := by decide
+private theorem rim3_cyc : ∀ t : Fin 9, t ≠ 3 → S0xCycUD s0x_S24 (rim3 t) {t} (nb t) := by decide
 
-theorem rimG_cyc : S0xCycUD s0x_S24 rimG {3} (nb 3) := by decide
+private theorem rimG_cyc : S0xCycUD s0x_S24 rimG {3} (nb 3) := by decide
 
 /-- A triangular facet cell: Rupert. -/
-theorem rupert_of_tri (F : S0xFac 9 s0x_S24 x) {t : Fin 9} (ht : t ≠ 3) {a : ℝ³}
+private theorem rupert_of_tri (F : S0xFac 9 s0x_S24 x) {t : Fin 9} (ht : t ≠ 3) {a : ℝ³}
     (ha : CellAt F {t} (nb t) a) : IsRupert (univ.image x) := by
   obtain ⟨D⟩ := silL_of_cell F (rim3_cyc t ht) ha.cellLe ha
   have hu0 : a ≠ 0 := by
@@ -78,7 +78,7 @@ theorem quad_not_low {z0 z1 z2 z3 al be : ℝ} (hal : 0 < al) (hbe : 0 < be) (ha
   nlinarith [mul_pos hbe (sub_pos.2 hlt'), mul_nonneg hal.le (sub_nonneg.2 h3)]
 
 /-- Planar quadrilateral: the depths are robustly unimodal as soon as `z1 ≠ z0`. -/
-theorem robUni_quad {z : ZMod 4 → ℝ} {al be : ℝ} (hal : 0 < al) (hbe : 0 < be) (hab : 1 < al + be)
+private theorem robUni_quad {z : ZMod 4 → ℝ} {al be : ℝ} (hal : 0 < al) (hbe : 0 < be) (hab : 1 < al + be)
     (hr : z 2 - z 0 = al * (z 3 - z 0) + be * (z 1 - z 0)) (hne : z 1 ≠ z 0) : RobUni z := by
   intro B b c d hb hbc hcd hd
   have hb1 : b = 1 := by omega
@@ -105,7 +105,7 @@ theorem robUni_quad {z : ZMod 4 → ℝ} {al be : ℝ} (hal : 0 < al) (hbe : 0 <
           (by linarith)
 
 /-- The quadrilateral facet `G`: a cell point gives a cell point with distinct depths on `x 0, x 4`. -/
-theorem exists_cell_nonconst (F : S0xFac 9 s0x_S24 x) {a : ℝ³} (ha : CellAt F {3} (nb 3) a) :
+private theorem exists_cell_nonconst (F : S0xFac 9 s0x_S24 x) {a : ℝ³} (ha : CellAt F {3} (nb 3) a) :
     ∃ a', CellAt F {3} (nb 3) a' ∧ ⟪x 4 - x 0, a'⟫ ≠ 0 := by
   by_cases h0 : ⟪x 4 - x 0, a⟫ = 0
   · have hx := Minimality.H24.SAT.inj_of_fac F
@@ -127,7 +127,7 @@ theorem exists_cell_nonconst (F : S0xFac 9 s0x_S24 x) {a : ℝ³} (ha : CellAt F
   · exact ⟨a, ha, h0⟩
 
 /-- The quadrilateral facet cell: Rupert. -/
-theorem rupert_of_quadG (F : S0xFac 9 s0x_S24 x) {a : ℝ³} (ha : CellAt F {3} (nb 3) a) :
+private theorem rupert_of_quadG (F : S0xFac 9 s0x_S24 x) {a : ℝ³} (ha : CellAt F {3} (nb 3) a) :
     IsRupert (univ.image x) := by
   have hx := Minimality.H24.SAT.inj_of_fac F
   obtain ⟨a', ha', hne⟩ := exists_cell_nonconst F ha
@@ -153,7 +153,7 @@ def FacetCellF (F : S0xFac 9 s0x_S24 x) : Prop :=
   ∃ t : Fin 9, ∃ u : ℝ³, 0 < ⟪F.N t, u⟫ ∧ ∀ s ∈ nb t, ⟪F.N s, u⟫ < 0
 
 /-- **A facet cell closes the case** (Lemma Z0 at the solid's own apex). -/
-theorem isRupert_of_facetCell24 (fs : Fin 9 → ℝ³ →ᵃ[ℝ] ℝ)
+private theorem isRupert_of_facetCell24 (fs : Fin 9 → ℝ³ →ᵃ[ℝ] ℝ)
     (h : ∀ t i, (i ∈ s0x_S24 t → fs t (x i) = 0) ∧ (i ∉ s0x_S24 t → fs t (x i) < 0))
     (hz : FacetCell24 fs) : IsRupert (univ.image x) := by
   obtain ⟨t, u, hu, hn⟩ := hz

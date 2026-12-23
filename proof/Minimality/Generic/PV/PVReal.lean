@@ -88,7 +88,7 @@ theorem skel1_mid {a e b : ℝ} (h1 : e ≠ a) (h2 : e ≠ b) : skel1 a e b = [a
 macro "cu_any" : tactic => `(tactic| first | cu_at 0 | cu_at 1 | cu_at 2 | cu_at 3 | cu_at 4 | cu_at 5)
 
 /-- shape of a V-piece -/
-theorem shapeV {a e b : ℝ} (hab : a ≠ b) (h : e ≤ a ∧ e ≤ b) :
+private theorem shapeV {a e b : ℝ} (hab : a ≠ b) (h : e ≤ a ∧ e ≤ b) :
     (e = a ∧ a < b) ∨ (e = b ∧ b < a) ∨ (e < a ∧ e < b) := by
   rcases h.1.eq_or_lt with h1 | h1
   · left; exact ⟨h1, lt_of_le_of_ne (h1 ▸ h.2) hab⟩
@@ -97,7 +97,7 @@ theorem shapeV {a e b : ℝ} (hab : a ≠ b) (h : e ≤ a ∧ e ≤ b) :
     · right; right; exact ⟨h1, h2⟩
 
 /-- shape of a Λ-piece -/
-theorem shapeL {a e b : ℝ} (hab : a ≠ b) (h : a ≤ e ∧ b ≤ e) :
+private theorem shapeL {a e b : ℝ} (hab : a ≠ b) (h : a ≤ e ∧ b ≤ e) :
     (e = a ∧ b < a) ∨ (e = b ∧ a < b) ∨ (a < e ∧ b < e) := by
   rcases h.1.eq_or_lt with h1 | h1
   · left; exact ⟨h1.symm, lt_of_le_of_ne (h1 ▸ h.2) hab.symm⟩
@@ -105,7 +105,7 @@ theorem shapeL {a e b : ℝ} (hab : a ≠ b) (h : a ≤ e ∧ b ≤ e) :
     · right; left; exact ⟨h2.symm, lt_of_le_of_ne (h2 ▸ h.1) hab⟩
     · right; right; exact ⟨h1, h2⟩
 
-theorem skel_VL_up (a1 e1 b1 b2 e2 a2 : ℝ)
+private theorem skel_VL_up (a1 e1 b1 b2 e2 a2 : ℝ)
     (hs1 : (e1 = a1 ∧ a1 < b1) ∨ (e1 = b1 ∧ b1 < a1) ∨ (e1 < a1 ∧ e1 < b1))
     (hs2 : (e2 = a2 ∧ b2 < a2) ∨ (e2 = b2 ∧ a2 < b2) ∨ (a2 < e2 ∧ b2 < e2))
     (hab1 : a1 ≠ b1) (hab2 : a2 ≠ b2) (hx : ∀ x ∈ [a1, e1, b1], ∀ y ∈ [a2, e2, b2], x ≠ y)
@@ -119,7 +119,7 @@ theorem skel_VL_up (a1 e1 b1 b2 e2 a2 : ℝ)
   all_goals (first | (intro h; linarith) | cu_any)
 
 
-theorem skel_LV_dn (a1 e1 b1 b2 e2 a2 : ℝ)
+private theorem skel_LV_dn (a1 e1 b1 b2 e2 a2 : ℝ)
     (hs1 : (e1 = a1 ∧ b1 < a1) ∨ (e1 = b1 ∧ a1 < b1) ∨ (a1 < e1 ∧ b1 < e1))
     (hs2 : (e2 = a2 ∧ a2 < b2) ∨ (e2 = b2 ∧ b2 < a2) ∨ (e2 < a2 ∧ e2 < b2))
     (hab1 : a1 ≠ b1) (hab2 : a2 ≠ b2) (hx : ∀ x ∈ [a1, e1, b1], ∀ y ∈ [a2, e2, b2], x ≠ y)
@@ -132,7 +132,7 @@ theorem skel_LV_dn (a1 e1 b1 b2 e2 a2 : ℝ)
   all_goals (try simp only [List.cons_append, List.nil_append])
   all_goals (first | (intro h; linarith) | cu_any)
 
-theorem skel_VV_minus (a1 e1 b1 b2 e2 a2 : ℝ)
+private theorem skel_VV_minus (a1 e1 b1 b2 e2 a2 : ℝ)
     (hs1 : (e1 = a1 ∧ a1 < b1) ∨ (e1 = b1 ∧ b1 < a1) ∨ (e1 < a1 ∧ e1 < b1))
     (hs2 : (e2 = a2 ∧ a2 < b2) ∨ (e2 = b2 ∧ b2 < a2) ∨ (e2 < a2 ∧ e2 < b2))
     (hab1 : a1 ≠ b1) (hab2 : a2 ≠ b2) (hx : ∀ x ∈ [a1, e1, b1], ∀ y ∈ [a2, e2, b2], x ≠ y)
@@ -147,7 +147,7 @@ theorem skel_VV_minus (a1 e1 b1 b2 e2 a2 : ℝ)
   all_goals (try simp only [List.cons_append, List.nil_append])
   all_goals (first | (intro h; linarith) | (exfalso; linarith) | cu_any)
 
-theorem skel_LL_minus (a1 e1 b1 b2 e2 a2 : ℝ)
+private theorem skel_LL_minus (a1 e1 b1 b2 e2 a2 : ℝ)
     (hs1 : (e1 = a1 ∧ b1 < a1) ∨ (e1 = b1 ∧ a1 < b1) ∨ (a1 < e1 ∧ b1 < e1))
     (hs2 : (e2 = a2 ∧ b2 < a2) ∨ (e2 = b2 ∧ a2 < b2) ∨ (a2 < e2 ∧ b2 < e2))
     (hab1 : a1 ≠ b1) (hab2 : a2 ≠ b2) (hx : ∀ x ∈ [a1, e1, b1], ∀ y ∈ [a2, e2, b2], x ≠ y)
@@ -162,7 +162,7 @@ theorem skel_LL_minus (a1 e1 b1 b2 e2 a2 : ℝ)
   all_goals (try simp only [List.cons_append, List.nil_append])
   all_goals (first | (intro h; linarith) | (exfalso; linarith) | cu_any)
 
-theorem skel_LL_plus (a1 e1 b1 b2 e2 a2 : ℝ)
+private theorem skel_LL_plus (a1 e1 b1 b2 e2 a2 : ℝ)
     (hs1 : (e1 = a1 ∧ b1 < a1) ∨ (e1 = b1 ∧ a1 < b1) ∨ (a1 < e1 ∧ b1 < e1))
     (hs2 : (e2 = a2 ∧ b2 < a2) ∨ (e2 = b2 ∧ a2 < b2) ∨ (a2 < e2 ∧ b2 < e2))
     (hab1 : a1 ≠ b1) (hab2 : a2 ≠ b2) (hx : ∀ x ∈ [a1, e1, b1], ∀ y ∈ [a2, e2, b2], x ≠ y)
@@ -177,7 +177,7 @@ theorem skel_LL_plus (a1 e1 b1 b2 e2 a2 : ℝ)
   all_goals (try simp only [List.cons_append, List.nil_append])
   all_goals (first | (intro h; linarith) | (exfalso; linarith) | cu_any)
 
-theorem skel_VV_plus (a1 e1 b1 b2 e2 a2 : ℝ)
+private theorem skel_VV_plus (a1 e1 b1 b2 e2 a2 : ℝ)
     (hs1 : (e1 = a1 ∧ a1 < b1) ∨ (e1 = b1 ∧ b1 < a1) ∨ (e1 < a1 ∧ e1 < b1))
     (hs2 : (e2 = a2 ∧ a2 < b2) ∨ (e2 = b2 ∧ b2 < a2) ∨ (e2 < a2 ∧ e2 < b2))
     (hab1 : a1 ≠ b1) (hab2 : a2 ≠ b2) (hx : ∀ x ∈ [a1, e1, b1], ∀ y ∈ [a2, e2, b2], x ≠ y)

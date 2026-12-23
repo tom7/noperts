@@ -38,7 +38,7 @@ normals at one view are two conditions on the shape. -/
 def OneHDNDir (V : Finset ℝ³) (u : ℝ³) : Prop :=
   ∀ ℓ ℓ', HDNDir V u ℓ → HDNDir V u ℓ' → cross ℓ ℓ' = 0
 
-theorem segment_subset_hull {V : Finset ℝ³} {p q : ℝ³} (hp : p ∈ V) (hq : q ∈ V) :
+private theorem segment_subset_hull {V : Finset ℝ³} {p q : ℝ³} (hp : p ∈ V) (hq : q ∈ V) :
     segment ℝ p q ⊆ convexHull ℝ (V : Set ℝ³) :=
   segment_subset_convexHull (s := (V : Set ℝ³)) (by exact_mod_cast hp) (by exact_mod_cast hq)
 
@@ -64,7 +64,7 @@ theorem hdnDir_of_rim {V : Finset ℝ³} {u : ℝ³} {k : ℕ} (R : ZMod k → �
 
 /-- A point of a segment maximal for a linear functional is an end, or both ends attain the
 maximum. -/
-theorem segment_ext {p q Y N : ℝ³} (hY : Y ∈ segment ℝ p q) (hp : ⟪N, p⟫ ≤ ⟪N, Y⟫)
+private theorem segment_ext {p q Y N : ℝ³} (hY : Y ∈ segment ℝ p q) (hp : ⟪N, p⟫ ≤ ⟪N, Y⟫)
     (hq : ⟪N, q⟫ ≤ ⟪N, Y⟫) : Y = p ∨ Y = q ∨ (⟪N, p⟫ = ⟪N, Y⟫ ∧ ⟪N, q⟫ = ⟪N, Y⟫) := by
   obtain ⟨α, β, hα, hβ, hαβ, rfl⟩ := hY
   rcases hα.eq_or_lt with hα0 | hα0
@@ -82,7 +82,7 @@ theorem segment_ext {p q Y N : ℝ³} (hY : Y ∈ segment ℝ p q) (hp : ⟪N, p
   rw [← h5]; constructor <;> ring
 
 /-- The end of a rim double normal maximal for the face functional lies on the side `[v, a]`. -/
-theorem face_end {V : Finset ℝ³} {k : ℕ} (hk : 2 ≤ k) (R : ZMod k → ℝ³)
+private theorem face_end {V : Finset ℝ³} {k : ℕ} (hk : 2 ≤ k) (R : ZMod k → ℝ³)
     (hRinj : Function.Injective R) (hRV : ∀ i, R i ∈ V) {N : ℝ³} {κ : ℝ} {v a : ℝ³}
     (hle : ∀ z ∈ V, ⟪N, z⟫ ≤ κ) (hv : ⟪N, v⟫ = κ) (hvR : ∃ i, R i = v)
     (htop : ∀ m, ⟪N, R m⟫ = κ → R m = v ∨ R m = a) {i₀ : ZMod k} {P : ℝ³}
@@ -117,7 +117,7 @@ theorem face_end {V : Finset ℝ³} {k : ℕ} (hk : 2 ≤ k) (R : ZMod k → ℝ
 
 /-- The end of a rim double normal minimal for the face functional lies on `[c, b]`, at the
 minimum of the functional over `c`, `b`. -/
-theorem far_end {k : ℕ} (hk : 2 ≤ k) (R : ZMod k → ℝ³) (hRinj : Function.Injective R)
+private theorem far_end {k : ℕ} (hk : 2 ≤ k) (R : ZMod k → ℝ³) (hRinj : Function.Injective R)
     {N : ℝ³} {c b : ℝ³} (hcR : ∃ i, R i = c) (hbR : ∃ i, R i = b)
     (hlow : ∀ m, R m ≠ c → R m ≠ b → min ⟪N, c⟫ ⟪N, b⟫ < ⟪N, R m⟫) {i₀ : ZMod k} {P : ℝ³}
     (hP : P ∈ segment ℝ (R i₀) (R (i₀ + 1))) (hmin : ∀ m, ⟪N, P⟫ ≤ ⟪N, R m⟫) :

@@ -20,33 +20,33 @@ open Minimality.T24.Q45 Minimality.RimCell Minimality.EdgeViewLink Minimality.Ed
 
 namespace Minimality.T24.Q45
 
-lemma N3_ne {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : F.N 3 ≠ 0 := by
+private lemma N3_ne {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : F.N 3 ≠ 0 := by
   intro h0
   have := F.inner_sub 3 1 0
   rw [h0, inner_zero_left, F.zero 3 0 (by decide)] at this
   have h1 := F.neg 3 1 (by decide)
   linarith
 
-lemma N3_self {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 3, F.N 3⟫ :=
+private lemma N3_self {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 3, F.N 3⟫ :=
   real_inner_self_pos.2 (N3_ne F)
 
-lemma ev_lex_pos (v b d : ℝ³) (h : 0 < ⟪v, b⟫ ∨ (⟪v, b⟫ = 0 ∧ 0 < ⟪v, d⟫)) :
+private lemma ev_lex_pos (v b d : ℝ³) (h : 0 < ⟪v, b⟫ ∨ (⟪v, b⟫ = 0 ∧ 0 < ⟪v, d⟫)) :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < ⟪v, b + ε • d⟫ := by
   have := Minimality.eventually_pos_affine (A := ⟪v, b⟫) (B := ⟪v, d⟫) h
   filter_upwards [this] with ε hε
   rw [inner_add_right, inner_smul_right]; exact hε
 
-lemma diag_neg_of {p : ZMod 4 → ℝ³} {u : ℝ³} {l k : ZMod 4}
+private lemma diag_neg_of {p : ZMod 4 → ℝ³} {u : ℝ³} {l k : ZMod 4}
     (hl : l ∈ ({0, 2} : Finset (ZMod 4))) (hk : k ∈ ({1, 3} : Finset (ZMod 4)))
     (h : ⟪p l, u⟫ < ⟪p k, u⟫) : ∃ pr ∈ diagPairs, ⟪p pr.1 - p pr.2, u⟫ < 0 :=
   ⟨(l, k), Finset.mem_product.2 ⟨hl, hk⟩, by rw [inner_sub_left]; linarith⟩
 
-lemma diag_pos_of {p : ZMod 4 → ℝ³} {u : ℝ³} {l k : ZMod 4}
+private lemma diag_pos_of {p : ZMod 4 → ℝ³} {u : ℝ³} {l k : ZMod 4}
     (hl : l ∈ ({0, 2} : Finset (ZMod 4))) (hk : k ∈ ({1, 3} : Finset (ZMod 4)))
     (h : ⟪p k, u⟫ < ⟪p l, u⟫) : ∃ pr ∈ diagPairs, 0 < ⟪p pr.1 - p pr.2, u⟫ :=
   ⟨(l, k), Finset.mem_product.2 ⟨hl, hk⟩, by rw [inner_sub_left]; linarith⟩
 
-lemma diag_pos_of_not_low (p : ZMod 4 → ℝ³) (u : ℝ³) {ρ : ℝ}
+private lemma diag_pos_of_not_low (p : ZMod 4 → ℝ³) (u : ℝ³) {ρ : ℝ}
     (hcyc : ∀ i, 0 < ρ * triD p u i) (hk : 0 < ρ * det3 (p 2 - p 0) (p 3 - p 1) (p 0 - p 1)) :
     ∃ pr ∈ diagPairs, 0 < ⟪p pr.1 - p pr.2, u⟫ := by
   have h := hp_of_min_lt_max (z := fun i => ⟪p i, u⟫)
@@ -57,7 +57,7 @@ lemma diag_pos_of_not_low (p : ZMod 4 → ℝ³) (u : ℝ³) {ρ : ℝ}
   · exact diag_pos_of (l := 2) (k := 1) (by decide) (by decide) h
   · exact diag_pos_of (l := 2) (k := 3) (by decide) (by decide) h
 
-lemma diag_neg_of_not_high (p : ZMod 4 → ℝ³) (u : ℝ³) {ρ : ℝ}
+private lemma diag_neg_of_not_high (p : ZMod 4 → ℝ³) (u : ℝ³) {ρ : ℝ}
     (hcyc : ∀ i, 0 < ρ * triD p u i) (hk : ρ * det3 (p 2 - p 0) (p 3 - p 1) (p 0 - p 1) < 0) :
     ∃ pr ∈ diagPairs, ⟪p pr.1 - p pr.2, u⟫ < 0 := by
   have h := hn_of_min_lt_max (z := fun i => ⟪p i, u⟫)
@@ -68,7 +68,7 @@ lemma diag_neg_of_not_high (p : ZMod 4 → ℝ³) (u : ℝ³) {ρ : ℝ}
   · exact diag_neg_of (l := 2) (k := 1) (by decide) (by decide) h
   · exact diag_neg_of (l := 2) (k := 3) (by decide) (by decide) h
 
-lemma triD_of_cyc (p : ZMod 4 → ℝ³) (u : ℝ³) (ρ : ℝ)
+private lemma triD_of_cyc (p : ZMod 4 → ℝ³) (u : ℝ³) (ρ : ℝ)
     (hcyc : ∀ i j : ZMod 4, j ≠ i → j ≠ i + 1 →
       0 < ρ * det3 (p (i + 1) - p i) (p j - p i) u) (i : ZMod 4) : 0 < ρ * triD p u i := by
   have hneq1 : (i + 2 : ZMod 4) ≠ i := by
@@ -87,20 +87,20 @@ lemma triD_of_cyc (p : ZMod 4 → ℝ³) (u : ℝ³) (ρ : ℝ)
     revert this; decide
   exact hcyc i (i + 2) hneq1 hneq2
 
-lemma rho_om_neg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {u : ℝ³} {ρ : ℝ}
+private lemma rho_om_neg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {u : ℝ³} {ρ : ℝ}
     (hin3 : 0 < ρ * det3 (x 6 - x 2) (x 1 - x 2) u) (hN5 : 0 < ⟪F.N 5, u⟫) :
     ρ * det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) < 0 := by
   have h := rimOrient F u ρ hin3
   set Ω := det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1)
   nlinarith [h, hN5]
 
-lemma rk_pos {ρ Ω κ : ℝ} (h1 : ρ * Ω < 0) (h2 : Ω * κ < 0) : 0 < ρ * κ := by
+private lemma rk_pos {ρ Ω κ : ℝ} (h1 : ρ * Ω < 0) (h2 : Ω * κ < 0) : 0 < ρ * κ := by
   have hprod : 0 < (ρ * Ω) * (Ω * κ) := mul_pos_of_neg_of_neg h1 h2
   have : (ρ * Ω) * (Ω * κ) = Ω ^ 2 * (ρ * κ) := by ring
   rw [this] at hprod
   exact pos_of_mul_pos_right hprod (sq_nonneg Ω)
 
-lemma rk_neg {ρ Ω κ : ℝ} (h1 : ρ * Ω < 0) (h2 : 0 < Ω * κ) : ρ * κ < 0 := by
+private lemma rk_neg {ρ Ω κ : ℝ} (h1 : ρ * Ω < 0) (h2 : 0 < Ω * κ) : ρ * κ < 0 := by
   have hprod : (ρ * Ω) * (Ω * κ) < 0 := mul_neg_of_neg_of_pos h1 h2
   have : (ρ * Ω) * (Ω * κ) = Ω ^ 2 * (ρ * κ) := by ring
   rw [this] at hprod
@@ -114,7 +114,7 @@ private lemma inj_quad {a b c d : Fin 7} (h : a ≠ b ∧ a ≠ c ∧ a ≠ d �
 /-- Cells of the four corner leaves (Lean orientation). -/
 def UB1 : Finset (Fin 9) := {0, 4, 5}
 def DB1 : Finset (Fin 9) := {2, 3, 7, 8}
-theorem cycB1 : S0xCycUD s0x_S24 (quad 6 4 0 2) UB1 DB1 := by decide
+private theorem cycB1 : S0xCycUD s0x_S24 (quad 6 4 0 2) UB1 DB1 := by decide
 
 /-- The corner cell `B1` as a lex cell (`lexAny_of_closedCell_q4`); `q45_B1_cell` is its Rupert corollary. -/
 theorem q45_B1_cell_lex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
@@ -211,13 +211,13 @@ theorem q45_B1_cell {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
 
 def UB2 : Finset (Fin 9) := {2, 3, 5, 8}
 def DB2 : Finset (Fin 9) := {6, 7}
-theorem cycB2 : S0xCycUD s0x_S24 (quad 6 3 5 2) UB2 DB2 := by decide
+private theorem cycB2 : S0xCycUD s0x_S24 (quad 6 3 5 2) UB2 DB2 := by decide
 def UC1 : Finset (Fin 9) := {1, 2, 5}
 def DC1 : Finset (Fin 9) := {3, 4, 6, 7}
-theorem cycC1 : S0xCycUD s0x_S24 (quad 6 0 5 2) UC1 DC1 := by decide
+private theorem cycC1 : S0xCycUD s0x_S24 (quad 6 0 5 2) UC1 DC1 := by decide
 def UC2 : Finset (Fin 9) := {3, 4, 5, 6}
 def DC2 : Finset (Fin 9) := {7, 8}
-theorem cycC2 : S0xCycUD s0x_S24 (quad 6 4 3 2) UC2 DC2 := by decide
+private theorem cycC2 : S0xCycUD s0x_S24 (quad 6 4 3 2) UC2 DC2 := by decide
 
 /-- The corner cell `B2` as a lex cell (`lexAny_of_closedCell_q4`); `q45_B2_cell` is its Rupert corollary. -/
 theorem q45_B2_cell_lex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)

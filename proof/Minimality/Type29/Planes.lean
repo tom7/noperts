@@ -28,7 +28,7 @@ namespace Minimality.H29.Planes
 open Minimality.H29.Edge34 Minimality.H29.Edge36
 
 /-- `F8_aux` with `q = 0` allowed, for `h < k`. -/
-theorem F8_aux' {a b h c e k s t : ℝ} (H : Cvx a b h c e k s t) (ht1 : t < 1) (h1 : h ≤ 1) (hq : a * (1 - k) - c * (1 - h) ≤ 0) (hhk : h < k) :
+private theorem F8_aux' {a b h c e k s t : ℝ} (H : Cvx a b h c e k s t) (ht1 : t < 1) (h1 : h ≤ 1) (hq : a * (1 - k) - c * (1 - h) ≤ 0) (hhk : h < k) :
     0 < (1 - t) * (-(a * (1 - k) - c * (1 - h))) + s * (b * (1 - k) + e * (1 - h)) := by
   rcases lt_or_ge 0 (b * (1 - k) + e * (1 - h)) with hp | hp
   · exact add_pos_of_nonneg_of_pos (mul_nonneg (sub_pos.2 ht1).le (neg_nonneg.2 hq)) (mul_pos H.hs hp)
@@ -39,7 +39,7 @@ theorem F8_aux' {a b h c e k s t : ℝ} (H : Cvx a b h c e k s t) (ht1 : t < 1) 
     linarith [mul_pos (sub_pos.2 hk1) H.x0F8, mul_nonneg (sub_nonneg.2 h1) H.x2F8.le]
 
 /-- The interval of views in the plane of 1456: two of its points. -/
-theorem seg1456 {a b h c e k s t : ℝ} (H : Cvx a b h c e k s t) (ht1 : t < 1) (h1 : h ≤ 1) (hq : a * (1 - k) - c * (1 - h) ≤ 0) (hhk : h < k) :
+private theorem seg1456 {a b h c e k s t : ℝ} (H : Cvx a b h c e k s t) (ht1 : t < 1) (h1 : h ≤ 1) (hq : a * (1 - k) - c * (1 - h) ≤ 0) (hhk : h < k) :
     ∃ y1 y2 : ℝ, y2 < y1 ∧ ∀ y, y = y1 ∨ y = y2 → 0 < y ∧ 0 < (k * b + h * e) - (k * a - h * c) * y ∧ 0 < (1 - b - h) + a * y ∧
       0 < (b * (1 - k) + e * (1 - h)) - (a * (1 - k) - c * (1 - h)) * y ∧ 0 < (1 - t) - s * y ∧ 0 < t + (s - 1) * y := by
   have ha := H.ha

@@ -103,7 +103,7 @@ theorem exists_mixed_sign_of_closure {E ι : Type*} [AddCommGroup E] [Module ℝ
 
 /-- An open nonempty set contains a point where finitely many nonzero continuous linear forms
 are all nonzero. -/
-theorem exists_mem_forall_ne_zero {E ι : Type*} [AddCommGroup E] [Module ℝ E]
+private theorem exists_mem_forall_ne_zero {E ι : Type*} [AddCommGroup E] [Module ℝ E]
     [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul ℝ E]
     (g : ι → E →ₗ[ℝ] ℝ) (s : Finset ι) (hg : ∀ j ∈ s, g j ≠ 0) :
     ∀ U : Set E, IsOpen U → U.Nonempty → ∃ c ∈ U, ∀ j ∈ s, g j c ≠ 0 := by
@@ -210,17 +210,17 @@ noncomputable def depthDiff (Γ : Matrix (Fin n) (Fin n) ℝ) (a b : Fin n → �
   map_add' c d := by simp [Matrix.mulVec_add, add_dotProduct]; ring
   map_smul' r c := by simp [Matrix.mulVec_smul, smul_dotProduct]; ring
 
-theorem depthDiff_apply (Γ : Matrix (Fin n) (Fin n) ℝ) (a b c : Fin n → ℝ) :
+private theorem depthDiff_apply (Γ : Matrix (Fin n) (Fin n) ℝ) (a b c : Fin n → ℝ) :
     depthDiff Γ a b c = (Γ *ᵥ c) ⬝ᵥ a - (Γ *ᵥ c) ⬝ᵥ b := by
   simp [depthDiff, dotProduct_sub]
 
-theorem continuous_depthDiff (Γ : Matrix (Fin n) (Fin n) ℝ) (a b : Fin n → ℝ) :
+private theorem continuous_depthDiff (Γ : Matrix (Fin n) (Fin n) ℝ) (a b : Fin n → ℝ) :
     Continuous (depthDiff Γ a b) := by
   have : (depthDiff Γ a b : (Fin n → ℝ) → ℝ) = fun c => (Γ *ᵥ c) ⬝ᵥ (a - b) := rfl
   rw [this]
   exact (continuous_const.matrix_mulVec continuous_id).dotProduct continuous_const
 
-theorem depthDiff_ne_zero {Γ : Matrix (Fin n) (Fin n) ℝ} (hΓ : Γ.det ≠ 0) {a b : Fin n → ℝ}
+private theorem depthDiff_ne_zero {Γ : Matrix (Fin n) (Fin n) ℝ} (hΓ : Γ.det ≠ 0) {a b : Fin n → ℝ}
     (hab : a ≠ b) : depthDiff Γ a b ≠ 0 := by
   intro h
   have hu : IsUnit Γ.det := isUnit_iff_ne_zero.2 hΓ

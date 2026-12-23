@@ -38,11 +38,11 @@ def Bs1S2Cut (x : Fin 7 → ℝ³) : Prop :=
     max ⟪x 4, x 5 - x 0⟫ ⟪x 2, x 5 - x 0⟫ ≤ ⟪x 6, x 5 - x 0⟫ →
     ⟪x 2, x 5 - x 0⟫ < ⟪x 6, x 5 - x 0⟫ → False
 
-theorem bs1S2Cut_of_lexAny {F : S0xFac 9 s0x_S24 x} (hA : ¬ Gen.LexAny F) : Bs1S2Cut x :=
+private theorem bs1S2Cut_of_lexAny {F : S0xFac 9 s0x_S24 x} (hA : ¬ Gen.LexAny F) : Bs1S2Cut x :=
   fun _ ht hd hk b1 h6 hlt => hA (bs1_306 F ht hd hk b1 h6 hlt)
 
 /-- [PROVED] **On the hole, `Bs1S2Cut` holds on both sides.** -/
-theorem bs1S2Cut_of_hole {F : S0xFac 9 s0x_S24 x} (hF : HoleFull x F) :
+private theorem bs1S2Cut_of_hole {F : S0xFac 9 s0x_S24 x} (hF : HoleFull x F) :
     Bs1S2Cut x ∧ Bs1S2Cut (x ∘ pi24) :=
   ⟨bs1S2Cut_of_lexAny hF.1.2.2.2.1, bs1S2Cut_of_lexAny (F := sym24 F) fun h => hF.1.2.2.2.1 (lexAny_sym F h)⟩
 

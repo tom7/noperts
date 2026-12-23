@@ -29,7 +29,7 @@ theorem robUni_three (z : ZMod 3 → ℝ) : H21.RobUni z := by
   intro B b c d hb hbc hcd hd3
   omega
 
-theorem wallEG_par_aux (a b e P R : ℝ³) (hPa : ⟪P, a⟫ = 0) (hPb : ⟪P, b⟫ = 0) (hRa : ⟪R, a⟫ = 0)
+private theorem wallEG_par_aux (a b e P R : ℝ³) (hPa : ⟪P, a⟫ = 0) (hPb : ⟪P, b⟫ = 0) (hRa : ⟪R, a⟫ = 0)
     (hRb : ⟪R, b⟫ = 0) (hQ : cross a b ≠ 0) (hPe : 0 < ⟪P, e⟫) : ⟪P, e⟫ • R = ⟪R, e⟫ • P := by
   have key : ∀ T : ℝ³, ⟪T, a⟫ = 0 → ⟪T, b⟫ = 0 → ⟪T, e⟫ • cross a b = ⟪cross a b, e⟫ • T := by
     intro T hTa hTb
@@ -56,7 +56,7 @@ theorem wallEG_par_aux (a b e P R : ℝ³) (hPa : ⟪P, a⟫ = 0) (hPb : ⟪P, b
     _ = ⟪R, e⟫ • (d • P) := by rw [h1]
     _ = d • (⟪R, e⟫ • P) := by rw [smul_comm]
 
-theorem wallEG_cross_zero (a b w : ℝ³) (hQ : cross a b = 0) : ⟪a, w⟫ • b = ⟪b, w⟫ • a := by
+private theorem wallEG_cross_zero (a b w : ℝ³) (hQ : cross a b = 0) : ⟪a, w⟫ • b = ⟪b, w⟫ • a := by
   have h0 : a 1 * b 2 - a 2 * b 1 = 0 := by simpa [cross] using congrArg (fun v : ℝ³ => v 0) hQ
   have h1 : a 2 * b 0 - a 0 * b 2 = 0 := by simpa [cross] using congrArg (fun v : ℝ³ => v 1) hQ
   have h2 : a 0 * b 1 - a 1 * b 0 = 0 := by simpa [cross] using congrArg (fun v : ℝ³ => v 2) hQ
@@ -70,7 +70,7 @@ theorem wallEG_cross_zero (a b w : ℝ³) (hQ : cross a b = 0) : ⟪a, w⟫ • 
 
 /-- **Parallel normals**: if the facet `E` (`046`) is parallel to the segments `23`, `25` (so to the plane of `G`),
 then `N_G` and `N_E` point in opposite directions, and vertex `1` lies strictly between the two planes. -/
-theorem eg_par {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+private theorem eg_par {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hEG0 : ⟪F.N 4, x 2 - x 3⟫ = 0 ∧ ⟪F.N 4, x 2 - x 5⟫ = 0) :
     ⟪F.N 6, F.N 4⟫ < 0 ∧ 0 < ⟪F.N 4, x 1 - x 2⟫ := by
   have hPa : ⟪F.N 4, x 3 - x 2⟫ = 0 := by
@@ -114,7 +114,7 @@ theorem eg_par {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
 def lvCl : Fin 7 → ℕ := ![0, 1, 2, 2, 0, 2, 0]
 
 /-- The levels of the vertices along the view `-N_E`, in the order floor < vertex 1 < ceiling. -/
-theorem eg_lev {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+private theorem eg_lev {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hEG0 : ⟪F.N 4, x 2 - x 3⟫ = 0 ∧ ⟪F.N 4, x 2 - x 5⟫ = 0) (p q : Fin 7) :
     (lvCl p < lvCl q → ⟪x p, -F.N 4⟫ < ⟪x q, -F.N 4⟫) ∧ (lvCl p = lvCl q → ⟪x p, -F.N 4⟫ = ⟪x q, -F.N 4⟫) := by
   have m : ∀ p : Fin 7, ⟪x p, -F.N 4⟫ = - ⟪F.N 4, x p⟫ := fun p => by
@@ -133,7 +133,7 @@ theorem eg_lev {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
 /-- A cyclic list as a function on `ZMod k` (position `i.val`). -/
 def cycL {α : Type} (d : α) {k : ℕ} (L : List α) : ZMod k → α := fun i => L.getD i.val d
 
-theorem cycL_natCast {α : Type} (d : α) {k : ℕ} [NeZero k] (L : List α) (a : ℕ) :
+private theorem cycL_natCast {α : Type} (d : α) {k : ℕ} [NeZero k] (L : List α) (a : ℕ) :
     cycL d L (a : ZMod k) = L.getD (a % k) d := by
   simp [cycL, ZMod.val_natCast]
 
@@ -148,7 +148,7 @@ def wsN (g : ℕ → ℕ) (k s r r' : ℕ) : Prop :=
 instance (g : ℕ → ℕ) (k s r r' : ℕ) : Decidable (wsN g k s r r') := by
   unfold wsN; infer_instance
 
-theorem wallShape_of_wsN {k : ℕ} [NeZero k] {l : ZMod k → ℝ} {g : ℕ → ℕ} {s r r' : ℕ}
+private theorem wallShape_of_wsN {k : ℕ} [NeZero k] {l : ZMod k → ℝ} {g : ℕ → ℕ} {s r r' : ℕ}
     (hlt : ∀ a b : ℕ, g a < g b → l a < l b) (heq : ∀ a b : ℕ, g a = g b → l a = l b)
     (h : wsN g k s r r') : WallShape l s r r' := by
   obtain ⟨h1, h2, h3, h4⟩ := h
@@ -177,7 +177,7 @@ instance {k : ℕ} [NeZero k] (c : ZMod k → Fin 7) (U Dn : Finset (Fin 9)) : D
   unfold CycOK24; infer_instance
 
 /-- Silhouette data at the view `-N_E` from a cycle with up facets `U` (`⟪N, N_E⟫ < 0`) and down facets `Dn`. -/
-theorem silL24 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {k : ℕ} [NeZero k] {c : ZMod k → Fin 7}
+private theorem silL24 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {k : ℕ} [NeZero k] {c : ZMod k → Fin 7}
     {U Dn : Finset (Fin 9)} (hcyc : CycOK24 c U Dn) (hU : ∀ t ∈ U, ⟪F.N t, F.N 4⟫ < 0)
     (hD : ∀ t ∈ Dn, 0 < ⟪F.N t, F.N 4⟫) : Nonempty (h21b_SilDataL k x c (-F.N 4) 0) := by
   choose ea hea eb heb h0a h0b h1a h1b hs using hcyc

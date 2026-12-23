@@ -108,7 +108,7 @@ local macro "center625" a:ident b:ident c:ident d:ident E:ident f:ident " with "
      unfold Xx
      ring))
 
-theorem RA1 (a b c d E f w : ℝ) :
+private theorem RA1 (a b c d E f w : ℝ) :
     Kk a b c d E f * (L5p a b c d E f w - gg a b c d E f * WW a b c d E f w)
       = Xx a b c d E f * rr a b c d E f w *
           (E * Pq a b c d E f w + (E + 1) * m5 a b c d E f w) := by
@@ -116,7 +116,7 @@ theorem RA1 (a b c d E f w : ℝ) :
   simp only [hP, hX, Kk, L5p, gg, WW, rr, Pq, m5, Sg, Z0, Z1, Z2, pp, qq, hg, omt, F1, Ech, bep, abc1, ac1]
   ring
 
-theorem RA0 (a b c d E f w : ℝ) :
+private theorem RA0 (a b c d E f w : ℝ) :
     Pp a b c d E f * gcy a b c d E f w * rr a b c d E f w * hg a b c d E f w
         - L5p a b c d E f w * f1 a b c d E f w
       = bep a b c d E f w *
@@ -126,14 +126,14 @@ theorem RA0 (a b c d E f w : ℝ) :
     abc1]
   ring
 
-theorem RB2 (a b c d E f w : ℝ) :
+private theorem RB2 (a b c d E f w : ℝ) :
     Dp a b c d E f w + (w * Xx a b c d E f - 1) * Pp a b c d E f * f * Sg a b c d E f
       = Xx a b c d E f * f * Pq a b c d E f w - Pp a b c d E f * c * m5 a b c d E f w := by
   center625 a b c d E f with hP hX
   simp only [hP, hX, Dp, Sg, Pq, m5, Br, Kk, gg, WW, rr, Z0, Z1, Z2, pp, qq, hg, Ech, abc1, ac1]
   ring
 
-theorem RB1 (a b c d E f w : ℝ) :
+private theorem RB1 (a b c d E f w : ℝ) :
     -(Dp a b c d E f w * (1 - qq a b c d E f w))
       = -(Kk a b c d E f * L5p a b c d E f w)
         + Xx a b c d E f * rr a b c d E f w * Pq a b c d E f w * E
@@ -143,7 +143,7 @@ theorem RB1 (a b c d E f w : ℝ) :
     bep, abc1, ac1]
   ring
 
-theorem RB0 (a b c d E f w : ℝ) :
+private theorem RB0 (a b c d E f w : ℝ) :
     Kk a b c d E f * (L5p a b c d E f w - gg a b c d E f * (WW a b c d E f w + pp a b c d E f w))
       = Dp a b c d E f w * pp a b c d E f w
         + (w * Xx a b c d E f - 1) * Pp a b c d E f * rr a b c d E f w * Sg a b c d E f * (d + E)
@@ -159,15 +159,15 @@ theorem RB0 (a b c d E f w : ℝ) :
 def mu632 (a b c d E f w : ℝ) : ℝ :=
   Pp a b c d E f * Xx a b c d E f * bep a b c d E f w * rr a b c d E f w * m5 a b c d E f w
 
-theorem lD4_eq (a b c d E f w : ℝ) :
+private theorem lD4_eq (a b c d E f w : ℝ) :
     lD4 a b c d E f w = Xx a b c d E f * bep a b c d E f w * Dp a b c d E f w := rfl
-theorem lL2_eq (a b c d E f w : ℝ) : lL2 a b c d E f w =
+private theorem lL2_eq (a b c d E f w : ℝ) : lL2 a b c d E f w =
     Pp a b c d E f * Xx a b c d E f * bep a b c d E f w * rr a b c d E f w * Sg a b c d E f := rfl
-theorem lL5_eq (a b c d E f w : ℝ) : lL5 a b c d E f w = Kk a b c d E f * L5p a b c d E f w := rfl
-theorem lP4_eq (a b c d E f w : ℝ) : lP4 a b c d E f w =
+private theorem lL5_eq (a b c d E f w : ℝ) : lL5 a b c d E f w = Kk a b c d E f * L5p a b c d E f w := rfl
+private theorem lP4_eq (a b c d E f w : ℝ) : lP4 a b c d E f w =
     Xx a b c d E f * bep a b c d E f w * rr a b c d E f w * Pq a b c d E f w := rfl
 
-theorem sA0 (a b c d E f w : ℝ) :
+private theorem sA0 (a b c d E f w : ℝ) :
     -lM4 a b c d E f w * pp a b c d E f w
         + (1 + w * Pp a b c d E f) * lL2 a b c d E f w * (d + E)
       = Pp a b c d E f * (kap a b c d E f w - lL5 a b c d E f w * f1 a b c d E f w
@@ -179,7 +179,7 @@ theorem sA0 (a b c d E f w : ℝ) :
   linear_combination (-(Pp a b c d E f * bep a b c d E f w)) * h1
     + (-(Pp a b c d E f * Kk a b c d E f)) * h0
 
-theorem sA1 (a b c d E f w : ℝ) :
+private theorem sA1 (a b c d E f w : ℝ) :
     -lM4 a b c d E f w * WW a b c d E f w + (1 + w * Pp a b c d E f) * lL2 a b c d E f w * 0
       = Pp a b c d E f * (-(lL5 a b c d E f w * bep a b c d E f w) + lP4 a b c d E f w * E)
         + mu632 a b c d E f w * (E + 1) := by
@@ -188,14 +188,14 @@ theorem sA1 (a b c d E f w : ℝ) :
   simp only [lM4, mu632, m5] at h1 ⊢
   linear_combination (Pp a b c d E f * bep a b c d E f w) * h1
 
-theorem sA2 (a b c d E f w : ℝ) :
+private theorem sA2 (a b c d E f w : ℝ) :
     -lM4 a b c d E f w * 0 + (1 + w * Pp a b c d E f) * lL2 a b c d E f w * f
       = Pp a b c d E f * (lP4 a b c d E f w * f) + mu632 a b c d E f w * f := by
   rw [lL2_eq, lP4_eq]
   simp only [mu632, m5]
   ring
 
-theorem sB0 (a b c d E f w : ℝ) :
+private theorem sB0 (a b c d E f w : ℝ) :
     -lD4 a b c d E f w * (-pp a b c d E f w)
         + (w * Xx a b c d E f - 1) * lL2 a b c d E f w * (d + E)
       = Xx a b c d E f * (kap a b c d E f w - lL5 a b c d E f w * f1 a b c d E f w
@@ -207,7 +207,7 @@ theorem sB0 (a b c d E f w : ℝ) :
   linear_combination (-(Xx a b c d E f * bep a b c d E f w)) * h2
     + (-(Xx a b c d E f * Kk a b c d E f)) * h0
 
-theorem sB1 (a b c d E f w : ℝ) :
+private theorem sB1 (a b c d E f w : ℝ) :
     -lD4 a b c d E f w * (1 - qq a b c d E f w) + (w * Xx a b c d E f - 1) * lL2 a b c d E f w * 0
       = Xx a b c d E f * (-(lL5 a b c d E f w * bep a b c d E f w) + lP4 a b c d E f w * E)
         - mu632 a b c d E f w * b := by
@@ -216,7 +216,7 @@ theorem sB1 (a b c d E f w : ℝ) :
   simp only [mu632] at h ⊢
   linear_combination (Xx a b c d E f * bep a b c d E f w) * h
 
-theorem sB2 (a b c d E f w : ℝ) :
+private theorem sB2 (a b c d E f w : ℝ) :
     -lD4 a b c d E f w * (-rr a b c d E f w) + (w * Xx a b c d E f - 1) * lL2 a b c d E f w * f
       = Xx a b c d E f * (lP4 a b c d E f w * f) - mu632 a b c d E f w * c := by
   have h := RB2 a b c d E f w
@@ -226,7 +226,7 @@ theorem sB2 (a b c d E f w : ℝ) :
 
 /-! ### Generic split lemma (bilinearity of cfG over span(A, B)) -/
 
-theorem cf_split (A B sD sM sL tD tM tL Z V : Fin 3 → ℝ) (lD lM lL s t P X mu : ℝ)
+private theorem cf_split (A B sD sM sL tD tM tL Z V : Fin 3 → ℝ) (lD lM lL s t P X mu : ℝ)
     (hD : ∀ i, sD i = -B i) (hM : ∀ i, sM i = -A i) (hL : ∀ i, sL i = s * A i + (t - 1) * B i)
     (hZ : ∀ i, Z i = P * A i + X * B i)
     (hA : ∀ i, -lM * tM i + s * lL * tL i = P * V i + mu * B i)
@@ -252,7 +252,7 @@ def V632 (a b c d E f w : ℝ) : Fin 3 → ℝ :=
     -(lL5 a b c d E f w * bep a b c d E f w) + lP4 a b c d E f w * E, lP4 a b c d E f w * f]
 
 /-- The parametric identity (rows as in fin625.cc), proved through `cf_split`. -/
-theorem id627 (a b c d E f w : ℝ) (j : Fin 6) :
+private theorem id627 (a b c d E f w : ℝ) (j : Fin 6) :
     lD4 a b c d E f w * cfG ![1 - d, -(E + 1), -f]
         ![-(pp a b c d E f w), 1 - qq a b c d E f w, -(rr a b c d E f w)] j
     + lM4 a b c d E f w * cfG ![1 - a, -b, -c]
@@ -297,7 +297,7 @@ def lam627 (a b c d E f w : ℝ) : Fin 9 → ℝ :=
   ![0, 0, w * lD4 a b c d E f w, w * lM4 a b c d E f w, w * lL2 a b c d E f w,
     lL5 a b c d E f w, 0, lP4 a b c d E f w, 0]
 
-theorem cfG_e0' (u : Fin 3 → ℝ) : cfG ![1, 0, 0] u = ![u 0, 0, 0, u 1, u 2, 0] := by
+private theorem cfG_e0' (u : Fin 3 → ℝ) : cfG ![1, 0, 0] u = ![u 0, 0, 0, u 1, u 2, 0] := by
   funext k; fin_cases k <;> simp [cfG]
 
 theorem mOf627 (a b c d E f w : ℝ) :
@@ -358,23 +358,23 @@ structure Atoms (a b c d E f w : ℝ) : Prop where
   hZ0 : Z0 a b c d E f < 0
   hgam : gam (shp a b c d E f w) ≤ 0
 
-theorem Z1_pos {a b c d E f w : ℝ} (H : Atoms a b c d E f w) : 0 < Z1 a b c d E f := by
+private theorem Z1_pos {a b c d E f w : ℝ} (H : Atoms a b c d E f w) : 0 < Z1 a b c d E f := by
   have := H.hP; have := H.hX; have := H.hb; have := H.he
   simp only [Z1]; positivity
 
-theorem Z2_pos {a b c d E f w : ℝ} (H : Atoms a b c d E f w) : 0 < Z2 a b c d E f := by
+private theorem Z2_pos {a b c d E f w : ℝ} (H : Atoms a b c d E f w) : 0 < Z2 a b c d E f := by
   have := H.hP; have := H.hX; have := H.hc; have := H.hf
   simp only [Z2]; positivity
 
-theorem K_pos {a b c d E f w : ℝ} (H : Atoms a b c d E f w) : 0 < Kk a b c d E f := by
+private theorem K_pos {a b c d E f w : ℝ} (H : Atoms a b c d E f w) : 0 < Kk a b c d E f := by
   have := H.hP; have := H.hX; have := H.he
   simp only [Kk]; positivity
 
-theorem Br_pos {a b c d E f w : ℝ} (H : Atoms a b c d E f w) : 0 < Br a b c d E f := by
+private theorem Br_pos {a b c d E f w : ℝ} (H : Atoms a b c d E f w) : 0 < Br a b c d E f := by
   have := H.hP; have := H.hgp; have := Z1_pos H; have := H.hEch
   simp only [Br]; positivity
 
-theorem lam627_nonneg {a b c d E f w : ℝ} (H : Atoms a b c d E f w) (i : Fin 9) :
+private theorem lam627_nonneg {a b c d E f w : ℝ} (H : Atoms a b c d E f w) (i : Fin 9) :
     0 ≤ lam627 a b c d E f w i := by
   have hD := posD4 _ _ _ _ _ _ _ _ _ _ _ _ H.hX H.hbep H.hw H.hf (Br_pos H) H.hc H.hP H.hhg
     H.hEch H.hq (K_pos H) H.habc

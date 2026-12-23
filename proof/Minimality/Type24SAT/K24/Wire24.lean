@@ -52,7 +52,7 @@ def cls24 (x : Fin 7 → ℝ³) (s0 s1 s2 s3 s4 : Bool) : Prop :=
 /-! ### Forced brackets, chirality and two sign relations -/
 
 /-- A forced bracket: a facet's reference triple and a vertex off the facet, in the orientation `[0126] < 0`. -/
-theorem forced24 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hc : chi24 x < 0) (t : Fin 9) (v i j k : Fin 7) (s : ℝ)
+private theorem forced24 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hc : chi24 x < 0) (t : Fin 9) (v i j k : Fin 7) (s : ℝ)
     (hv : v ∉ s0x_S24 t) (hi : fA t = i) (hj : fB t = j) (hk : fC t = k) (hs : ((sig t.val : Int) : ℝ) = s) :
     0 < -s * det3 (x j - x i) (x k - x i) (x v - x i) := by
   subst hi hj hk hs; rw [← cv_ext]; exact cv_pos24 F hc t v hv

@@ -67,16 +67,16 @@ theorem facN (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : PW x F s t) :
   · rw [F.inner_sub, F.zero 3 0 (by decide), F.zero 3 4 (by decide)]; ring
   · rw [F.inner_sub, F.zero 4 0 (by decide)]; linarith [F.neg 4 5 (by decide)]
 
-theorem n5N (F : S0xFac 9 s0x_S24 x) :
+private theorem n5N (F : S0xFac 9 s0x_S24 x) :
     ⟪F.N 5, x 5 - x 0⟫ = (oblX0 x 5 - 1) * F.f 5 (x 0) := by
   rw [F.inner_sub, f5_obl F 5]; ring
 
-theorem n5M (F : S0xFac 9 s0x_S24 x) :
+private theorem n5M (F : S0xFac 9 s0x_S24 x) :
     ⟪F.N 5, x 4 - x 0⟫ = (oblX0 x 4 - 1) * F.f 5 (x 0) := by
   rw [F.inner_sub, f5_obl F 4]; ring
 
 /-- generic third level with `n3 (e) > 0` -/
-theorem exists_e (F : S0xFac 9 s0x_S24 x) :
+private theorem exists_e (F : S0xFac 9 s0x_S24 x) :
     ∃ e : ℝ³, 0 < ⟪F.N 3, e⟫ ∧ ∀ v w : Fin 7, v ≠ w → ⟪x w - x v, e⟫ ≠ 0 := by
   obtain ⟨e, he1, he2⟩ := A100.generic_e F
   rcases lt_or_gt_of_ne (he1 3) with h | h
@@ -130,7 +130,7 @@ theorem facRowsQ (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : PW x F s t) (hd : obl
        · exact Or.inr ⟨h5, Or.inl h5'⟩)
 
 
-theorem lexc_e05 {a b c a' b' c' : ℝ} (h : LexPos3 a b c) (ha : a = a') (hb : b = b') (hc : c = c') :
+private theorem lexc_e05 {a b c a' b' c' : ℝ} (h : LexPos3 a b c) (ha : a = a') (hb : b = b') (hc : c = c') :
     LexPos3 a' b' c' := by subst ha hb hc; exact h
 
 set_option synthInstance.maxSize 4096 in
@@ -138,19 +138,19 @@ set_option synthInstance.maxHeartbeats 400000 in
 theorem rimP_ok : S0xCycOK s0x_S24 rimP patPP := by
   unfold S0xCycOK; decide +kernel
 
-theorem cv_A_0 : rimP 0 = 0 := by decide
-theorem cw_A_0 : rimP (0 + 1) = 5 := by decide
-theorem cv_A_1 : rimP 1 = 5 := by decide
-theorem cw_A_1 : rimP (1 + 1) = 2 := by decide
-theorem cv_A_2 : rimP 2 = 2 := by decide
-theorem cw_A_2 : rimP (2 + 1) = 6 := by decide
-theorem cv_A_3 : rimP 3 = 6 := by decide
-theorem cw_A_3 : rimP (3 + 1) = 4 := by decide
-theorem cv_A_4 : rimP 4 = 4 := by decide
-theorem cw_A_4 : rimP (4 + 1) = 0 := by decide
+private theorem cv_A_0 : rimP 0 = 0 := by decide
+private theorem cw_A_0 : rimP (0 + 1) = 5 := by decide
+private theorem cv_A_1 : rimP 1 = 5 := by decide
+private theorem cw_A_1 : rimP (1 + 1) = 2 := by decide
+private theorem cv_A_2 : rimP 2 = 2 := by decide
+private theorem cw_A_2 : rimP (2 + 1) = 6 := by decide
+private theorem cv_A_3 : rimP 3 = 6 := by decide
+private theorem cw_A_3 : rimP (3 + 1) = 4 := by decide
+private theorem cv_A_4 : rimP 4 = 4 := by decide
+private theorem cw_A_4 : rimP (4 + 1) = 0 := by decide
 set_option synthInstance.maxSize 4096 in
 set_option synthInstance.maxHeartbeats 400000 in
-theorem rows_A : ∀ i j : ZMod 5, i ≠ 2 → (j = i ∨ j = i + 1) → j ≠ 1 →
+private theorem rows_A : ∀ i j : ZMod 5, i ≠ 2 → (j = i ∨ j = i + 1) → j ≠ 1 →
     (i = 0 ∧ j = 0) ∨ (i = 1 ∧ j = 2) ∨ (i = 3 ∧ j = 3) ∨ (i = 3 ∧ j = 4) ∨ (i = 4 ∧ j = 4) ∨ (i = 4 ∧ j = 0) := by decide
 
 theorem split_A (F : S0xFac 9 s0x_S24 x) (b d1 d2 : ℝ³) (sg : ℝ)
@@ -195,24 +195,24 @@ theorem split_A (F : S0xFac 9 s0x_S24 x) (b d1 d2 : ℝ³) (sg : ℝ)
 
   · refine ⟨-1, lexc_e05 z0 ?_ ?_ ?_, lexc_e05 g4 ?_ ?_ ?_⟩ <;>
       simp only [cv_A_0, cv_A_1, cv_A_2, cw_A_2, cv_A_4, cw_A_4, inner_sub_left] <;> ring
-theorem cv_B_0 : rim125046 0 = 1 := by decide
-theorem cw_B_0 : rim125046 (0 + 1) = 2 := by decide
-theorem cv_B_1 : rim125046 1 = 2 := by decide
-theorem cw_B_1 : rim125046 (1 + 1) = 5 := by decide
-theorem cv_B_2 : rim125046 2 = 5 := by decide
-theorem cw_B_2 : rim125046 (2 + 1) = 0 := by decide
-theorem cv_B_3 : rim125046 3 = 0 := by decide
-theorem cw_B_3 : rim125046 (3 + 1) = 4 := by decide
-theorem cv_B_4 : rim125046 4 = 4 := by decide
-theorem cw_B_4 : rim125046 (4 + 1) = 6 := by decide
-theorem cv_B_5 : rim125046 5 = 6 := by decide
-theorem cw_B_5 : rim125046 (5 + 1) = 1 := by decide
+private theorem cv_B_0 : rim125046 0 = 1 := by decide
+private theorem cw_B_0 : rim125046 (0 + 1) = 2 := by decide
+private theorem cv_B_1 : rim125046 1 = 2 := by decide
+private theorem cw_B_1 : rim125046 (1 + 1) = 5 := by decide
+private theorem cv_B_2 : rim125046 2 = 5 := by decide
+private theorem cw_B_2 : rim125046 (2 + 1) = 0 := by decide
+private theorem cv_B_3 : rim125046 3 = 0 := by decide
+private theorem cw_B_3 : rim125046 (3 + 1) = 4 := by decide
+private theorem cv_B_4 : rim125046 4 = 4 := by decide
+private theorem cw_B_4 : rim125046 (4 + 1) = 6 := by decide
+private theorem cv_B_5 : rim125046 5 = 6 := by decide
+private theorem cw_B_5 : rim125046 (5 + 1) = 1 := by decide
 set_option synthInstance.maxSize 4096 in
 set_option synthInstance.maxHeartbeats 400000 in
-theorem rows_B : ∀ i j : ZMod 6, i ≠ 0 → (j = i ∨ j = i + 1) → j ≠ 2 →
+private theorem rows_B : ∀ i j : ZMod 6, i ≠ 0 → (j = i ∨ j = i + 1) → j ≠ 2 →
     (i = 1 ∧ j = 1) ∨ (i = 2 ∧ j = 3) ∨ (i = 3 ∧ j = 3) ∨ (i = 3 ∧ j = 4) ∨ (i = 4 ∧ j = 4) ∨ (i = 4 ∧ j = 5) ∨ (i = 5 ∧ j = 5) ∨ (i = 5 ∧ j = 0) := by decide
 
-theorem split_B (F : S0xFac 9 s0x_S24 x) (b d1 d2 : ℝ³) (sg : ℝ)
+private theorem split_B (F : S0xFac 9 s0x_S24 x) (b d1 d2 : ℝ³) (sg : ℝ)
     (hfac : ∀ t : Fin 9,
       LexPos3 (if pat125046 t then ⟪F.N t, b⟫ else -⟪F.N t, b⟫)
               (if pat125046 t then ⟪F.N t, d1⟫ else -⟪F.N t, d1⟫)
@@ -264,22 +264,22 @@ theorem split_B (F : S0xFac 9 s0x_S24 x) (b d1 d2 : ℝ³) (sg : ℝ)
 
   · refine ⟨-1, lexc_e05 z1 ?_ ?_ ?_, lexc_e05 g5 ?_ ?_ ?_⟩ <;>
       simp only [cv_B_0, cw_B_0, cv_B_2, cv_B_5, cw_B_5, inner_sub_left] <;> ring
-theorem cv_C_0 : rimP 0 = 0 := by decide
-theorem cw_C_0 : rimP (0 + 1) = 5 := by decide
-theorem cv_C_1 : rimP 1 = 5 := by decide
-theorem cw_C_1 : rimP (1 + 1) = 2 := by decide
-theorem cv_C_2 : rimP 2 = 2 := by decide
-theorem cw_C_2 : rimP (2 + 1) = 6 := by decide
-theorem cv_C_3 : rimP 3 = 6 := by decide
-theorem cw_C_3 : rimP (3 + 1) = 4 := by decide
-theorem cv_C_4 : rimP 4 = 4 := by decide
-theorem cw_C_4 : rimP (4 + 1) = 0 := by decide
+private theorem cv_C_0 : rimP 0 = 0 := by decide
+private theorem cw_C_0 : rimP (0 + 1) = 5 := by decide
+private theorem cv_C_1 : rimP 1 = 5 := by decide
+private theorem cw_C_1 : rimP (1 + 1) = 2 := by decide
+private theorem cv_C_2 : rimP 2 = 2 := by decide
+private theorem cw_C_2 : rimP (2 + 1) = 6 := by decide
+private theorem cv_C_3 : rimP 3 = 6 := by decide
+private theorem cw_C_3 : rimP (3 + 1) = 4 := by decide
+private theorem cv_C_4 : rimP 4 = 4 := by decide
+private theorem cw_C_4 : rimP (4 + 1) = 0 := by decide
 set_option synthInstance.maxSize 4096 in
 set_option synthInstance.maxHeartbeats 400000 in
-theorem rows_C : ∀ i j : ZMod 5, i ≠ 0 → (j = i ∨ j = i + 1) → j ≠ 2 →
+private theorem rows_C : ∀ i j : ZMod 5, i ≠ 0 → (j = i ∨ j = i + 1) → j ≠ 2 →
     (i = 1 ∧ j = 1) ∨ (i = 2 ∧ j = 3) ∨ (i = 3 ∧ j = 3) ∨ (i = 3 ∧ j = 4) ∨ (i = 4 ∧ j = 4) ∨ (i = 4 ∧ j = 0) := by decide
 
-theorem split_C (F : S0xFac 9 s0x_S24 x) (b d1 d2 : ℝ³) (sg : ℝ)
+private theorem split_C (F : S0xFac 9 s0x_S24 x) (b d1 d2 : ℝ³) (sg : ℝ)
     (hfac : ∀ t : Fin 9,
       LexPos3 (if patPP t then ⟪F.N t, b⟫ else -⟪F.N t, b⟫)
               (if patPP t then ⟪F.N t, d1⟫ else -⟪F.N t, d1⟫)
@@ -321,24 +321,24 @@ theorem split_C (F : S0xFac 9 s0x_S24 x) (b d1 d2 : ℝ³) (sg : ℝ)
 
   · refine ⟨-1, lexc_e05 z0 ?_ ?_ ?_, lexc_e05 g4 ?_ ?_ ?_⟩ <;>
       simp only [cv_C_0, cw_C_0, cv_C_2, cv_C_4, cw_C_4, inner_sub_left] <;> ring
-theorem cv_D_0 : rim125046 0 = 1 := by decide
-theorem cw_D_0 : rim125046 (0 + 1) = 2 := by decide
-theorem cv_D_1 : rim125046 1 = 2 := by decide
-theorem cw_D_1 : rim125046 (1 + 1) = 5 := by decide
-theorem cv_D_2 : rim125046 2 = 5 := by decide
-theorem cw_D_2 : rim125046 (2 + 1) = 0 := by decide
-theorem cv_D_3 : rim125046 3 = 0 := by decide
-theorem cw_D_3 : rim125046 (3 + 1) = 4 := by decide
-theorem cv_D_4 : rim125046 4 = 4 := by decide
-theorem cw_D_4 : rim125046 (4 + 1) = 6 := by decide
-theorem cv_D_5 : rim125046 5 = 6 := by decide
-theorem cw_D_5 : rim125046 (5 + 1) = 1 := by decide
+private theorem cv_D_0 : rim125046 0 = 1 := by decide
+private theorem cw_D_0 : rim125046 (0 + 1) = 2 := by decide
+private theorem cv_D_1 : rim125046 1 = 2 := by decide
+private theorem cw_D_1 : rim125046 (1 + 1) = 5 := by decide
+private theorem cv_D_2 : rim125046 2 = 5 := by decide
+private theorem cw_D_2 : rim125046 (2 + 1) = 0 := by decide
+private theorem cv_D_3 : rim125046 3 = 0 := by decide
+private theorem cw_D_3 : rim125046 (3 + 1) = 4 := by decide
+private theorem cv_D_4 : rim125046 4 = 4 := by decide
+private theorem cw_D_4 : rim125046 (4 + 1) = 6 := by decide
+private theorem cv_D_5 : rim125046 5 = 6 := by decide
+private theorem cw_D_5 : rim125046 (5 + 1) = 1 := by decide
 set_option synthInstance.maxSize 4096 in
 set_option synthInstance.maxHeartbeats 400000 in
-theorem rows_D : ∀ i j : ZMod 6, i ≠ 2 → (j = i ∨ j = i + 1) → j ≠ 1 →
+private theorem rows_D : ∀ i j : ZMod 6, i ≠ 2 → (j = i ∨ j = i + 1) → j ≠ 1 →
     (i = 0 ∧ j = 0) ∨ (i = 1 ∧ j = 2) ∨ (i = 3 ∧ j = 3) ∨ (i = 3 ∧ j = 4) ∨ (i = 4 ∧ j = 4) ∨ (i = 4 ∧ j = 5) ∨ (i = 5 ∧ j = 5) ∨ (i = 5 ∧ j = 0) := by decide
 
-theorem split_D (F : S0xFac 9 s0x_S24 x) (b d1 d2 : ℝ³) (sg : ℝ)
+private theorem split_D (F : S0xFac 9 s0x_S24 x) (b d1 d2 : ℝ³) (sg : ℝ)
     (hfac : ∀ t : Fin 9,
       LexPos3 (if pat125046 t then ⟪F.N t, b⟫ else -⟪F.N t, b⟫)
               (if pat125046 t then ⟪F.N t, d1⟫ else -⟪F.N t, d1⟫)
@@ -403,15 +403,15 @@ theorem obl_vals05 (F : S0xFac 9 s0x_S24 x) :
     simp only [oblX0, oblX2, oblX6, det24] <;> rw [div_eq_iff hD] <;>
     simp only [vol3, sub_self, PiLp.zero_apply] <;> ring
 
-theorem lex2 {a b c : ℝ} (h : 0 < a ∨ (a = 0 ∧ 0 < b)) : LexPos3 a b c := by
+private theorem lex2 {a b c : ℝ} (h : 0 < a ∨ (a = 0 ∧ 0 < b)) : LexPos3 a b c := by
   rcases h with h | ⟨h0, h1⟩
   · exact Or.inl h
   · exact Or.inr ⟨h0, Or.inl h1⟩
 
-theorem rowpos {k P Q : ℝ} (hk : 0 < k) (hP : 0 < P) (h : Q = k * P) : 0 < Q := by
+private theorem rowpos {k P Q : ℝ} (hk : 0 < k) (hP : 0 < P) (h : Q = k * P) : 0 < Q := by
   rw [h]; exact mul_pos hk hP
 
-theorem comb3 (F : S0xFac 9 s0x_S24 x) (i j : Fin 7) :
+private theorem comb3 (F : S0xFac 9 s0x_S24 x) (i j : Fin 7) :
     x i - x j = (oblX0 x i - oblX0 x j) • (x 0 - x 1) + (oblX2 x i - oblX2 x j) • (x 2 - x 1) +
       (oblX6 x i - oblX6 x j) • (x 6 - x 1) := by
   have hi := Res236K.hrep' F i
@@ -419,7 +419,7 @@ theorem comb3 (F : S0xFac 9 s0x_S24 x) (i j : Fin 7) :
   have : x i - x j = (x i - x 1) - (x j - x 1) := by abel
   rw [this, hi, hj]; simp only [T24.HC.capView]; module
 
-theorem D3 (F : S0xFac 9 s0x_S24 x) (i j k l m n : Fin 7) :
+private theorem D3 (F : S0xFac 9 s0x_S24 x) (i j k l m n : Fin 7) :
     det3 (x i - x j) (x k - x l) (x m - x n) =
       ((oblX0 x i - oblX0 x j) * ((oblX2 x k - oblX2 x l) * (oblX6 x m - oblX6 x n) - (oblX6 x k - oblX6 x l) * (oblX2 x m - oblX2 x n))
        - (oblX2 x i - oblX2 x j) * ((oblX0 x k - oblX0 x l) * (oblX6 x m - oblX6 x n) - (oblX6 x k - oblX6 x l) * (oblX0 x m - oblX0 x n))
@@ -439,22 +439,22 @@ theorem c_gt_alpha {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : PW x F s t) : 1 - o
   by_contra hcon; push Not at hcon
   nlinarith [mul_pos hnm hb, mul_nonneg hm.le (sub_nonneg.2 hcon)]
 
-theorem sw13 (Y N M : ℝ³) : det3 Y N M = -det3 M N Y := by
+private theorem sw13 (Y N M : ℝ³) : det3 Y N M = -det3 M N Y := by
   simp only [det3_expand]; ring
 
-theorem negM (a b c : ℝ³) : det3 a (-b) c = -det3 a b c := by
+private theorem negM (a b c : ℝ³) : det3 a (-b) c = -det3 a b c := by
   simp only [det3_expand, PiLp.neg_apply]; ring
 
-theorem negL (a b c : ℝ³) : det3 (-a) b c = -det3 a b c := by
+private theorem negL (a b c : ℝ³) : det3 (-a) b c = -det3 a b c := by
   simp only [det3_expand, PiLp.neg_apply]; ring
 
-theorem d3z (a b : ℝ³) : det3 a b b = 0 := by
+private theorem d3z (a b : ℝ³) : det3 a b b = 0 := by
   simp only [det3_expand]; ring
 
-theorem d3zD (a b : ℝ³) : det3 a (-b) b = 0 := by
+private theorem d3zD (a b : ℝ³) : det3 a (-b) b = 0 := by
   simp only [det3_expand, PiLp.neg_apply]; ring
 
-theorem delta_pos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : PW x F s t) : 0 < oblX6 x 4 * oblX2 x 5 - oblX2 x 4 * oblX6 x 5 := by
+private theorem delta_pos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : PW x F s t) : 0 < oblX6 x 4 * oblX2 x 5 - oblX2 x 4 * oblX6 x 5 := by
   have DW := P4c.DW_pos F
   have hκ : 0 < ⟪F.N 3, x 0 - x 1⟫ := by
     rw [F.inner_sub, F.zero 3 0 (by decide)]; linarith [F.neg 3 1 (by decide)]
@@ -469,7 +469,7 @@ theorem delta_pos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : PW x F s t) : 0 < ob
   by_contra hc; push Not at hc
   nlinarith [mul_nonneg_of_nonpos_of_nonpos (P4c.nB_neg h).le hc, mul_pos hκ hW]
 
-theorem Kval (F : S0xFac 9 s0x_S24 x) :
+private theorem Kval (F : S0xFac 9 s0x_S24 x) :
     det3 (x 4 - x 0) (x 5 - x 0) (x 0 - x 1) =
       -(oblX6 x 4 * oblX2 x 5 - oblX2 x 4 * oblX6 x 5) * det24 x := by
   obtain ⟨v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12⟩ := obl_vals05 F
@@ -486,7 +486,7 @@ theorem phi_sign (F : S0xFac 9 s0x_S24 x) (hM : ⟪F.N 3, x 4 - x 0⟫ = 0) (hN 
   exact h2
 
 /-- sign table of `det3 M N u * det24` against `⟪N3, u⟫` (`M = x4 - x0`, `N = x5 - x0`). -/
-theorem phi3 {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (h : PW x F s t) (hM : ⟪F.N 3, x 4 - x 0⟫ = 0)
+private theorem phi3 {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (h : PW x F s t) (hM : ⟪F.N 3, x 4 - x 0⟫ = 0)
     (hN : ⟪F.N 3, x 5 - x 0⟫ = 0) (u : ℝ³) :
     (⟪F.N 3, u⟫ < 0 → 0 < det3 (x 4 - x 0) (x 5 - x 0) u * det24 x) ∧
     (0 < ⟪F.N 3, u⟫ → det3 (x 4 - x 0) (x 5 - x 0) u * det24 x < 0) ∧
@@ -513,7 +513,7 @@ theorem phi3 {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (h : PW x F s t) (hM : ⟪F.N 
     · exact (mul_eq_zero.1 h1).resolve_right hD
     · exact absurd h1 hA.ne'
 
-theorem psi_vals {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (h : PW x F s t) :
+private theorem psi_vals {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (h : PW x F s t) :
     ⟪F.N 3, x 2 - x 5⟫ < 0 ∧ 0 < ⟪F.N 3, x 6 - x 2⟫ ∧ 0 < ⟪F.N 3, x 4 - x 6⟫ ∧
     ⟪F.N 3, x 0 - x 4⟫ = 0 ∧ ⟪F.N 3, x 2 - x 1⟫ < 0 ∧ 0 < ⟪F.N 3, x 5 - x 2⟫ ∧
     ⟪F.N 3, x 4 - x 0⟫ = 0 ∧ ⟪F.N 3, x 6 - x 4⟫ < 0 ∧ ⟪F.N 3, x 1 - x 6⟫ < 0 := by
@@ -564,7 +564,7 @@ theorem det_A (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : PW x F s t)
   · -- g4
     exact lex2 (Or.inl (rowpos hD2 (show (0:ℝ) < (1-(oblX0 x 4))*((oblX2 x 5)+(oblX6 x 5)) + ((oblX0 x 5)-1)*((oblX2 x 4)+(oblX6 x 4)) from by nlinarith [mul_pos (add_pos hb hc) hd1, mul_pos hα' (add_pos he hf)]) (by rw [D3 F 0 4 6 2 5 0]; simp only [v1, v2, v3, v7, v8, v9, v10, v11, v12]; ring)))
 
-theorem det_B (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : PW x F s t)
+private theorem det_B (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : PW x F s t)
     (hd : oblX0 x 5 ≤ 1) (e : ℝ³) :
     ∃ sg : ℝ, (LexPos3 (sg * det3 (x 5 - x 2) (x 2 - x 1) (x 5 - x 0)) (sg * det3 (x 5 - x 2) (x 2 - x 1) (x 4 - x 0)) (sg * det3 (x 5 - x 2) (x 2 - x 1) e)) ∧ (LexPos3 (-(sg * det3 (x 0 - x 5) (x 2 - x 1) (x 5 - x 0))) (-(sg * det3 (x 0 - x 5) (x 2 - x 1) (x 4 - x 0))) (-(sg * det3 (x 0 - x 5) (x 2 - x 1) e))) ∧ (LexPos3 (-(sg * det3 (x 4 - x 0) (x 2 - x 1) (x 5 - x 0))) (-(sg * det3 (x 4 - x 0) (x 2 - x 1) (x 4 - x 0))) (-(sg * det3 (x 4 - x 0) (x 2 - x 1) e))) ∧ (LexPos3 (-(sg * det3 (x 6 - x 4) (x 2 - x 1) (x 5 - x 0))) (-(sg * det3 (x 6 - x 4) (x 2 - x 1) (x 4 - x 0))) (-(sg * det3 (x 6 - x 4) (x 2 - x 1) e))) ∧ (LexPos3 (-(sg * det3 (x 1 - x 6) (x 2 - x 1) (x 5 - x 0))) (-(sg * det3 (x 1 - x 6) (x 2 - x 1) (x 4 - x 0))) (-(sg * det3 (x 1 - x 6) (x 2 - x 1) e))) := by
   have Tt := M4.type24OfFac F
@@ -599,7 +599,7 @@ theorem det_B (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : PW x F s t)
     · exact Or.inl (by rw [e1]; exact mul_pos hD2 h1)
     · refine Or.inr ⟨by rw [e1, ← h1, mul_zero], Or.inl (rowpos hD2 (show (0:ℝ) < 1-(oblX0 x 4) from hα') (by rw [D3 F 1 6 2 1 4 0]; simp only [v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12]; ring))⟩
 
-theorem det_C (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : PW x F s t)
+private theorem det_C (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : PW x F s t)
     (e : ℝ³) (he : 0 < ⟪F.N 3, e⟫) :
     ∃ sg : ℝ, (LexPos3 (sg * det3 (x 2 - x 5) (x 5 - x 0) (x 5 - x 0)) (sg * det3 (x 2 - x 5) (x 5 - x 0) (x 4 - x 0)) (sg * det3 (x 2 - x 5) (x 5 - x 0) e)) ∧ (LexPos3 (-(sg * det3 (x 6 - x 2) (x 5 - x 0) (x 5 - x 0))) (-(sg * det3 (x 6 - x 2) (x 5 - x 0) (x 4 - x 0))) (-(sg * det3 (x 6 - x 2) (x 5 - x 0) e))) ∧ (LexPos3 (-(sg * det3 (x 4 - x 6) (x 5 - x 0) (x 5 - x 0))) (-(sg * det3 (x 4 - x 6) (x 5 - x 0) (x 4 - x 0))) (-(sg * det3 (x 4 - x 6) (x 5 - x 0) e))) ∧ (LexPos3 (-(sg * det3 (x 0 - x 4) (x 5 - x 0) (x 5 - x 0))) (-(sg * det3 (x 0 - x 4) (x 5 - x 0) (x 4 - x 0))) (-(sg * det3 (x 0 - x 4) (x 5 - x 0) e))) := by
   obtain ⟨-, -, -, -, n3, m3, -, -, -, -⟩ := facN F h
@@ -617,7 +617,7 @@ theorem det_C (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : PW x F s t)
     · rw [sw13, (ph (x 0 - x 4)).2.2 p4]; ring
     · rw [hneg, negL]; have := (ph e).2.1 he; nlinarith
 
-theorem det_D (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : PW x F s t)
+private theorem det_D (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : PW x F s t)
     (e : ℝ³) (he : 0 < ⟪F.N 3, e⟫) :
     ∃ sg : ℝ, (LexPos3 (-(sg * det3 (x 2 - x 1) (x 0 - x 5) (x 5 - x 0))) (-(sg * det3 (x 2 - x 1) (x 0 - x 5) (x 4 - x 0))) (-(sg * det3 (x 2 - x 1) (x 0 - x 5) e))) ∧ (LexPos3 (sg * det3 (x 5 - x 2) (x 0 - x 5) (x 5 - x 0)) (sg * det3 (x 5 - x 2) (x 0 - x 5) (x 4 - x 0)) (sg * det3 (x 5 - x 2) (x 0 - x 5) e)) ∧ (LexPos3 (-(sg * det3 (x 4 - x 0) (x 0 - x 5) (x 5 - x 0))) (-(sg * det3 (x 4 - x 0) (x 0 - x 5) (x 4 - x 0))) (-(sg * det3 (x 4 - x 0) (x 0 - x 5) e))) ∧ (LexPos3 (-(sg * det3 (x 6 - x 4) (x 0 - x 5) (x 5 - x 0))) (-(sg * det3 (x 6 - x 4) (x 0 - x 5) (x 4 - x 0))) (-(sg * det3 (x 6 - x 4) (x 0 - x 5) e))) ∧ (LexPos3 (-(sg * det3 (x 1 - x 6) (x 0 - x 5) (x 5 - x 0))) (-(sg * det3 (x 1 - x 6) (x 0 - x 5) (x 4 - x 0))) (-(sg * det3 (x 1 - x 6) (x 0 - x 5) e))) := by
   obtain ⟨-, -, -, -, n3, m3, -, -, -, -⟩ := facN F h
@@ -641,7 +641,7 @@ theorem det_D (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : PW x F s t)
 
 end Dets
 
-theorem inner_sub_dec (a b c N : ℝ³) : ⟪a - c, N⟫ = ⟪a - b, N⟫ + ⟪b - c, N⟫ := by
+private theorem inner_sub_dec (a b c N : ℝ³) : ⟪a - c, N⟫ = ⟪a - b, N⟫ + ⟪b - c, N⟫ := by
   rw [← inner_add_left]; congr 1; abel
 
 /-- A138 secs. 1b-1f.  Modulo the four determinant lemmas `det_A .. det_D` (OPEN). -/

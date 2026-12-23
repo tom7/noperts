@@ -55,7 +55,7 @@ def QuadRectMotion (a b : ℝ²) (lam : ℝ) (dv : ℝ²) (ω τ : ℝ³) : Prop
   0 < cross2 (0 - b) (vel b 0) ∧ 0 < -(lam * cross2 (vel b 0) dv)
 
 /-- Coordinate form of the limit LP, once `dv` is fixed. -/
-theorem quadRectMotion_coords (a0 a1 b0 b1 d0 d1 lam : ℝ) (hlam : 0 < lam)
+private theorem quadRectMotion_coords (a0 a1 b0 b1 d0 d1 lam : ℝ) (hlam : 0 < lam)
     (h1 : a0 * d1 - a1 * d0 < 0) (h2 : 0 < b0 * d1 - b1 * d0)
     (h3 : 0 < (b0 - a0) * d1 - (b1 - a1) * d0)
     (hk : (b0 - a0) * d0 + (b1 - a1) * d1 ≠ 0) :
@@ -146,7 +146,7 @@ theorem exists_quadRectMotion (a b : ℝ²) (lam : ℝ) (hab : 0 < cross2 a b) (
 /-- **C2a**: the roof point `α a` at height `z1` is hidden at `ez + ε dv`: it lies on the edge `0a`
 of the bottom triangle in projection, and `cross2 a dv < 0` pushes it strictly inside (first-order
 branch of `tt`).  Variant of `cert_hidden_bottom` with `e1` replaced by its first-order test. -/
-theorem cert_hidden_bottom_edge (V : Finset ℝ³) (ω τ : ℝ³) (a b dv : ℝ²) (α z1 : ℝ)
+private theorem cert_hidden_bottom_edge (V : Finset ℝ³) (ω τ : ℝ³) (a b dv : ℝ²) (α z1 : ℝ)
     (h0 : liftPt 0 0 ∈ V) (ha : liftPt a 0 ∈ V) (hb : liftPt b 0 ∈ V)
     (hab : 0 < cross2 a b) (hα0 : 0 < α) (hα1 : α < 1) (hz1 : 0 < z1) (hd : cross2 a dv < 0) :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ), TiltCert V (ez + ε • liftPt dv 0) ω τ (liftPt (α • a) z1) := by
@@ -169,7 +169,7 @@ theorem cert_hidden_bottom_edge (V : Finset ℝ³) (ω τ : ℝ³) (a b dv : ℝ
   · rw [liftPt_sub_liftPt, sub_self]; exact t3
 
 /-- **C2b**: the same for `β b` at height `z2` on the edge `b0` (`0 < cross2 b dv`). -/
-theorem cert_hidden_bottom_edge' (V : Finset ℝ³) (ω τ : ℝ³) (a b dv : ℝ²) (β z2 : ℝ)
+private theorem cert_hidden_bottom_edge' (V : Finset ℝ³) (ω τ : ℝ³) (a b dv : ℝ²) (β z2 : ℝ)
     (h0 : liftPt 0 0 ∈ V) (ha : liftPt a 0 ∈ V) (hb : liftPt b 0 ∈ V)
     (hab : 0 < cross2 a b) (hβ0 : 0 < β) (hβ1 : β < 1) (hz2 : 0 < z2) (hd : 0 < cross2 b dv) :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ), TiltCert V (ez + ε • liftPt dv 0) ω τ (liftPt (β • b) z2) := by
@@ -195,7 +195,7 @@ theorem cert_hidden_bottom_edge' (V : Finset ℝ³) (ω τ : ℝ³) (a b dv : �
 certificates (`cert_flat` at `0`; `cert_up`/`cert_down` at the four lateral corners;
 `cert_hidden_bottom_edge`, `…'` at the roof points), `filter_upwards` and `isRupert_of_tiltCert`
 at `w = ez + ε liftPt dv 0` (`w ≠ 0` from the third coordinate). -/
-theorem isRupert_quadRectStd_of_motion (a b : ℝ²) (lam α β z1 z2 : ℝ) (hab : 0 < cross2 a b)
+private theorem isRupert_quadRectStd_of_motion (a b : ℝ²) (lam α β z1 z2 : ℝ) (hab : 0 < cross2 a b)
     (hlam : 0 < lam) (hα0 : 0 < α) (hα1 : α < 1) (hβ0 : 0 < β) (hβ1 : β < 1) (hz1 : 0 < z1)
     (hz2 : 0 < z2) {dv : ℝ²} {ω τ : ℝ³} (hM : QuadRectMotion a b lam dv ω τ) :
     IsRupert (quadRectStd a b lam α β z1 z2) := by
@@ -257,13 +257,13 @@ noncomputable def prismShape (v A B e : ℝ³) (l α β z1 z2 : ℝ) : Finset �
   classical
   exact {v, v + A, v + A + l • e, v + α • A + z1 • e, v + B, v + B + l • e, v + β • B + z2 • e}
 
-theorem prismShape_swap (v A B e : ℝ³) (l α β z1 z2 : ℝ) :
+private theorem prismShape_swap (v A B e : ℝ³) (l α β z1 z2 : ℝ) :
     prismShape v A B e l α β z1 z2 = prismShape v B A e l β α z2 z1 := by
   classical
   unfold prismShape
   ext x; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
 
-theorem isRupert_prismShape_pos (v A B e : ℝ³) (l α β z1 z2 : ℝ) (he : e ≠ 0)
+private theorem isRupert_prismShape_pos (v A B e : ℝ³) (l α β z1 z2 : ℝ) (he : e ≠ 0)
     (hA : ⟪e, A⟫ = 0) (hB : ⟪e, B⟫ = 0) (hdet : 0 < det3 A B e)
     (hl : 0 < l) (hα0 : 0 < α) (hα1 : α < 1) (hβ0 : 0 < β) (hβ1 : β < 1) (hz1 : 0 < z1)
     (hz2 : 0 < z2) : IsRupert (prismShape v A B e l α β z1 z2) := by
@@ -325,7 +325,7 @@ theorem isRupert_prismShape (v A B e : ℝ³) (l α β z1 z2 : ℝ) (he : e ≠ 
 
 /-! ### Group A: `QuadTripleRect` forces a prism shape -/
 
-theorem ker_eq_span_pair (L : ℝ³ →ₗ[ℝ] ℝ) (t : ℝ³) (ht : L t ≠ 0) (u e w : ℝ³)
+private theorem ker_eq_span_pair (L : ℝ³ →ₗ[ℝ] ℝ) (t : ℝ³) (ht : L t ≠ 0) (u e w : ℝ³)
     (hu : L u = 0) (he : L e = 0) (hw : L w = 0)
     (hind : ∀ s r : ℝ, s • u + r • e = 0 → s = 0 ∧ r = 0) :
     ∃ α ζ : ℝ, w = α • u + ζ • e := by
@@ -352,7 +352,7 @@ theorem ker_eq_span_pair (L : ℝ³ →ₗ[ℝ] ℝ) (t : ℝ³) (ht : L t ≠ 0
   obtain ⟨a, b, hab⟩ := Submodule.mem_span_pair.mp this
   exact ⟨a, b, hab.symm⟩
 
-theorem aff_lin (f : ℝ³ →ᵃ[ℝ] ℝ) (a b : ℝ³) : f.linear (a - b) = f a - f b := by
+private theorem aff_lin (f : ℝ³ →ᵃ[ℝ] ℝ) (a b : ℝ³) : f.linear (a - b) = f a - f b := by
   have := f.linear_apply_vsub a b
   simpa using this
 
@@ -497,7 +497,7 @@ theorem quadFace_coords {V Q1 : Finset ℝ³} {v p p' e : ℝ³} (f1 f2 : ℝ³ 
     rw [hr1eq, h]; simp
   exact ⟨l, α, ζ, hpl, hα0, lt_of_le_of_ne hα1 hα1', hζ, by rw [hQ1, hr1eq]⟩
 
-theorem face_ne_v {Q : Finset ℝ³} {v a : ℝ³} (fb : ℝ³ →ᵃ[ℝ] ℝ) (hc : Q.card = 4) 
+private theorem face_ne_v {Q : Finset ℝ³} {v a : ℝ³} (fb : ℝ³ →ᵃ[ℝ] ℝ) (hc : Q.card = 4) 
     (hfbv : fb v = 0) (hfar : ∀ x ∈ Q, x ≠ v → fb x < 0) (ham : ∀ x ∈ Q, fb a ≤ fb x) :
     (∃ x ∈ Q, x ≠ v) ∧ a ≠ v := by
   have hx : ∃ x ∈ Q, x ≠ v := by
@@ -510,7 +510,7 @@ theorem face_ne_v {Q : Finset ℝ³} {v a : ℝ³} (fb : ℝ³ →ᵃ[ℝ] ℝ) 
   refine ⟨⟨x0, hx0, hx0v⟩, ?_⟩
   intro h; have := ham x0 hx0; rw [h, hfbv] at this; linarith only [hfar x0 hx0 hx0v, this]
 
-theorem minimizer_dir {V Q : Finset ℝ³} {v e a b : ℝ³} (fa fb : ℝ³ →ᵃ[ℝ] ℝ)
+private theorem minimizer_dir {V Q : Finset ℝ³} {v e a b : ℝ³} (fa fb : ℝ³ →ᵃ[ℝ] ℝ)
     (hc : Q.card = 4) (hvQ : v ∈ Q) (hfa : ∀ x ∈ Q, fa x = 0) (hfbv : fb v = 0)
     (hfar : ∀ x ∈ Q, x ≠ v → fb x < 0) (he : e ≠ 0) (hea : fa (v + e) = 0) (heb : fb (v + e) = 0)
     (hz : ∃ z ∈ V, fa z < 0) (ha : a ∈ Q) (hb : b ∈ Q) (ham : ∀ x ∈ Q, fb a ≤ fb x)
@@ -522,7 +522,7 @@ theorem minimizer_dir {V Q : Finset ℝ³} {v e a b : ℝ³} (fa fb : ℝ³ →�
     (by rw [aff_lin, le_antisymm (hbm a ha) (ham b hb)]; simp)
     (hfa a ha) (hfar a ha hav) hz
 
-theorem minimizer_mem {V Q : Finset ℝ³} {v e a b w : ℝ³} (fa fb : ℝ³ →ᵃ[ℝ] ℝ)
+private theorem minimizer_mem {V Q : Finset ℝ³} {v e a b w : ℝ³} (fa fb : ℝ³ →ᵃ[ℝ] ℝ)
     (hgen : NoThreeCollinear V) (hQV : Q ⊆ V)
     (hc : Q.card = 4) (hvQ : v ∈ Q) (hfa : ∀ x ∈ Q, fa x = 0) (hfbv : fb v = 0)
     (hfar : ∀ x ∈ Q, x ≠ v → fb x < 0) (he : e ≠ 0) (hea : fa (v + e) = 0) (heb : fb (v + e) = 0)
@@ -537,7 +537,7 @@ theorem minimizer_mem {V Q : Finset ℝ³} {v e a b w : ℝ³} (fa fb : ℝ³ �
   refine hgen a (hQV ha) b (hQV hb) w (hQV hw) hab (Ne.symm h.1) (Ne.symm h.2) (c1 / c2) ?_
   rw [h1, h2, smul_smul, div_mul_cancel₀ _ hc2]
 
-theorem det3_ne_planes (L1 L2 : ℝ³ →ₗ[ℝ] ℝ) (A B e : ℝ³) (he : e ≠ 0) (hA1 : L1 A = 0)
+private theorem det3_ne_planes (L1 L2 : ℝ³ →ₗ[ℝ] ℝ) (A B e : ℝ³) (he : e ≠ 0) (hA1 : L1 A = 0)
     (hB1 : L1 B ≠ 0) (he1 : L1 e = 0) (he2 : L2 e = 0) (hA2 : L2 A ≠ 0) : det3 A B e ≠ 0 := by
   intro h0
   have hc := congrArg L1 (det3_cramer A B e (cross e A))
@@ -552,7 +552,7 @@ theorem det3_ne_planes (L1 L2 : ℝ³ →ₗ[ℝ] ℝ) (A B e : ℝ³) (he : e �
   apply hA2
   rw [h7, map_smul, he2, smul_zero]
 
-theorem prism_assemble {V Q1 Q2 : Finset ℝ³} {v a c e : ℝ³} {l α β z1 z2 : ℝ}
+private theorem prism_assemble {V Q1 Q2 : Finset ℝ³} {v a c e : ℝ³} {l α β z1 z2 : ℝ}
     (hU : Q1 ∪ Q2 = V) (hQ1 : Q1 = {v, a, a + l • e, v + α • (a - v) + z1 • e})
     (hQ2 : Q2 = {v, c, c + l • e, v + β • (c - v) + z2 • e}) :
     V = prismShape v (a - v) (c - v) e l α β z1 z2 := by

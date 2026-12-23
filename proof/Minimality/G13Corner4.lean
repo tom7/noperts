@@ -33,7 +33,7 @@ variable {x : Fin 7 → ℝ³}
 
 /-! ### 1. `-N0` on the `g02 = g12 = 0` slice -/
 
-theorem neg_n0_eq_smul (F : S0xFac 9 s0x_S24 x) (hO : OB1 x)
+private theorem neg_n0_eq_smul (F : S0xFac 9 s0x_S24 x) (hO : OB1 x)
     (hg02 : Gm x 0 2 = 0) (hg12 : Gm x 1 2 = 0) :
     ∃ κ : ℝ, 0 < κ ∧ -F.N 0 = κ • (x 6 - x 1) := by
   have B := base_of_ob1 F hO
@@ -70,7 +70,7 @@ theorem neg_n0_eq_smul (F : S0xFac 9 s0x_S24 x) (hO : OB1 x)
   exact ⟨κ, hκpos, sub_eq_zero.mp hw⟩
 
 /-- **A380 (2a), first line.**  With `g02 = g12 = 0`: `⟨N7, -N0⟩ > 0` strictly. -/
-theorem n7_n0_pos (F : S0xFac 9 s0x_S24 x) (hO : OB1 x)
+private theorem n7_n0_pos (F : S0xFac 9 s0x_S24 x) (hO : OB1 x)
     (hg02 : Gm x 0 2 = 0) (hg12 : Gm x 1 2 = 0) : 0 < ⟪F.N 7, -F.N 0⟫ := by
   obtain ⟨κ, hκ, hN⟩ := neg_n0_eq_smul F hO hg02 hg12
   rw [hN, real_inner_smul_right, F.inner_sub 7 6 1, F.zero 7 6 (by decide)]
@@ -79,7 +79,7 @@ theorem n7_n0_pos (F : S0xFac 9 s0x_S24 x) (hO : OB1 x)
 
 /-! ### 2. The `BoxL2` four-pattern analysis with a lex-positive `N7` -/
 
-theorem boxL2g_pp (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem boxL2g_pp (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     {τ : ℝ} (hτ : 0 < τ)
     (hN4 : ⟪F.N 4, V012 x⟫ < 0)
     (hN7 : LexPos3 ⟪F.N 7, V012 x⟫ ⟪F.N 7, v1p F τ⟫ ⟪F.N 7, v2p F τ⟫)
@@ -98,7 +98,7 @@ theorem boxL2g_pp (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F
   exact uniP1 (fun i : ZMod 4 => zz ((![0, 2, 6, 4] : ZMod 4 → Fin 7) i))
     (inj_rim (by decide : Function.Injective (![0, 2, 6, 4] : ZMod 4 → Fin 7)) zz hzinj) o20 o62
 
-theorem boxL2g_nn (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem boxL2g_nn (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     {τ : ℝ} (hτ : 0 < τ)
     (hN6 : 0 < ⟪F.N 6, V012 x⟫)
     (hN7 : LexPos3 ⟪F.N 7, V012 x⟫ ⟪F.N 7, v1p F τ⟫ ⟪F.N 7, v2p F τ⟫)
@@ -126,7 +126,7 @@ theorem boxL2g_nn (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F
   exact uniP2 (fun i : ZMod 5 => zz ((![0, 2, 6, 3, 5] : ZMod 5 → Fin 7) i))
     (inj_rim (by decide : Function.Injective (![0, 2, 6, 3, 5] : ZMod 5 → Fin 7)) zz hzinj) o20 o62 hL
 
-theorem boxL2g_pn (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem boxL2g_pn (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hR : ¬ IsRupert (univ.image x)) {τ : ℝ} (hτ : 0 < τ)
     (hN4 : ⟪F.N 4, V012 x⟫ < 0)
     (hN7 : LexPos3 ⟪F.N 7, V012 x⟫ ⟪F.N 7, v1p F τ⟫ ⟪F.N 7, v2p F τ⟫)
@@ -155,7 +155,7 @@ theorem boxL2g_pn (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F
   have := zl_lt_of_tie B.hMpos (v1p F τ) (v2p F τ) (i := 0) (j := 4) (by rw [B.hh0, e]) hτ0
   exact lt_asymm this hk.1
 
-theorem boxL2g_np (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem boxL2g_np (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hR : ¬ IsRupert (univ.image x)) {τ : ℝ} (hτ : 0 < τ)
     (hN4 : ⟪F.N 4, V012 x⟫ < 0) (hN6 : 0 < ⟪F.N 6, V012 x⟫)
     (hN7 : LexPos3 ⟪F.N 7, V012 x⟫ ⟪F.N 7, v1p F τ⟫ ⟪F.N 7, v2p F τ⟫)
@@ -211,7 +211,7 @@ theorem boxL2g_np (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F
   exact ⟨h31, h34s, h4lt, h64, hcr⟩
 /-- `BoxL2` analysis for an arbitrary lex-positive `N7` at the flipped view, giving `h4 < 1` for
 large `τ` (A380 (2a): the kill of `N7.V012 = 0` on RH4). -/
-theorem boxL2g_h4lt (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem boxL2g_h4lt (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hR : ¬ IsRupert (univ.image x)) (hN4 : ⟪F.N 4, V012 x⟫ < 0) (hN6 : 0 < ⟪F.N 6, V012 x⟫)
     (h7 : ∀ᶠ τ : ℝ in atTop,
       LexPos3 ⟪F.N 7, V012 x⟫ ⟪F.N 7, v1p F τ⟫ ⟪F.N 7, v2p F τ⟫) : h012 x 4 < 1 := by
@@ -240,7 +240,7 @@ theorem boxL2g_h4lt (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x
 
 /-- **A380 (2a): kill of `N7.V012 = 0` on RH4.**  `⟨N7,-N0⟩ > 0` makes `N7` lex-positive at `v1p τ`
 for large `τ`, and the `BoxL2` rims force `h4 < 1`. -/
-theorem rh4_n7_ne_zero (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem rh4_n7_ne_zero (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hR : ¬ IsRupert (univ.image x)) (hg02 : Gm x 0 2 = 0) (hg12 : Gm x 1 2 = 0)
     (hN4 : ⟪F.N 4, V012 x⟫ < 0) (h4 : h012 x 4 = 1) (h7 : ⟪F.N 7, V012 x⟫ = 0) : False := by
   have hch := chamber24_of_hole hCR
@@ -257,7 +257,7 @@ theorem rh4_n7_ne_zero (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomai
 
 /-- **A380 (2a): kill of `N3.V012 ≤ 0` on RH4** (with `N7 < 0`, `h3 > 1`): rim `0-2-3-5` at `v1t`
 (`z0 < z2 < z3`; for `N3 = 0` a small `τ`). -/
-theorem rh4_n3_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem rh4_n3_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hR : ¬ IsRupert (univ.image x)) (hN7 : ⟪F.N 7, V012 x⟫ < 0) (hh3 : 1 < h012 x 3) :
     0 < ⟪F.N 3, V012 x⟫ := by
   by_contra h; push Not at h
@@ -276,12 +276,12 @@ theorem rh4_n3_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x 
       (Or.inr ⟨by rw [h3]; simp, Or.inl (by rw [inner_v1t_gen]; linarith)⟩) (o23 τ)
 
 /-- Rim `0-2-3-4` (`f = z0, z2, z3, z4`): `z0 < z2 < z4 < z3`. -/
-theorem uni034 {α : Type*} [LinearOrder α] (f : ZMod 4 → α) (h01 : f 0 < f 1) (h13 : f 1 < f 3)
+private theorem uni034 {α : Type*} [LinearOrder α] (f : ZMod 4 → α) (h01 : f 0 < f 1) (h13 : f 1 < f 3)
     (h32 : f 3 < f 2) : UniC f :=
   uniC4_of f 2 (by cl) (by cl) (by cl) (by cl)
 
 /-- Rim `0-2-5-3-4` (`f = z0, z2, z5, z3, z4`): `z0 < z2 < z4 < z5, z3`, `z5 ≠ z3`. -/
-theorem uni0534 {α : Type*} [LinearOrder α] (f : ZMod 5 → α) (h01 : f 0 < f 1) (h14 : f 1 < f 4)
+private theorem uni0534 {α : Type*} [LinearOrder α] (f : ZMod 5 → α) (h01 : f 0 < f 1) (h14 : f 1 < f 4)
     (h42 : f 4 < f 2) (h43 : f 4 < f 3) (n23 : f 2 ≠ f 3) : UniC f := by
   rcases lt_or_gt_of_ne n23 with h | h
   · exact uniC5_of f 3 (by cl) (by cl) (by cl) (by cl) (by cl)
@@ -289,7 +289,7 @@ theorem uni0534 {α : Type*} [LinearOrder α] (f : ZMod 5 → α) (h01 : f 0 < f
 
 /-- **A380 (2a): kill of `N8.V012 < 0` on RH4** (with `N4, N7 < 0`, `N3 > 0`, `h4 = 1 < h3, h5`):
 rims `0-2-3-4` / `0-2-5-3-4` at `v1t τ` for large `τ` (`z0 < z2 < z4 < min(z3, z5)`). -/
-theorem rh4_n8_nonneg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem rh4_n8_nonneg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hR : ¬ IsRupert (univ.image x)) (hN4 : ⟪F.N 4, V012 x⟫ < 0) (hN7 : ⟪F.N 7, V012 x⟫ < 0)
     (hN3 : 0 < ⟪F.N 3, V012 x⟫) (h4 : h012 x 4 = 1) (hh3 : 1 < h012 x 3) (hh5 : 1 < h012 x 5) :
     0 ≤ ⟪F.N 8, V012 x⟫ := by
@@ -337,7 +337,7 @@ def RH4Slice (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
     ⟪F.N 7, V012 x⟫ < 0 ∧ 0 < ⟪F.N 3, V012 x⟫ ∧ 0 ≤ ⟪F.N 8, V012 x⟫
 
 /-- **Target (1).**  `RH4 → RH4Slice` for a non-Rupert core-rest point. -/
-theorem rh4_slice_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem rh4_slice_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hR : ¬ IsRupert (univ.image x)) (h : RH4 x F) : RH4Slice x F := by
   obtain ⟨hab, g02, g12, hN4, hN7le⟩ := h
   have hO : OB1 x := hCR.1
@@ -354,7 +354,7 @@ theorem rh4_slice_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain 
 
 /-! ### 4. `⟨N0, N5⟩ ≥ 0` on an obtuse corner (private in `Type24QuadNormal`, reproved) -/
 
-theorem ob1_normal_inner_nonneg' {u v w N₀ N₁ : ℝ³}
+private theorem ob1_normal_inner_nonneg' {u v w N₀ N₁ : ℝ³}
     (h0u : ⟪N₀, u⟫ = 0) (h0v : ⟪N₀, v⟫ = 0) (h0w : ⟪N₀, w⟫ < 0)
     (h1u : ⟪N₁, u⟫ = 0) (h1w : ⟪N₁, w⟫ = 0) (h1v : ⟪N₁, v⟫ < 0)
     (huv : ⟪u, v⟫ ≤ 0) (huw : ⟪u, w⟫ ≤ 0) (hvw : ⟪v, w⟫ ≤ 0)
@@ -394,7 +394,7 @@ theorem ob1_normal_inner_nonneg' {u v w N₀ N₁ : ℝ³}
     exact mul_nonneg_of_nonpos_of_nonpos hcoef.le hlag_le
   exact nonneg_of_mul_nonneg_right hrhs hdet2
 
-theorem det_e026 (F : S0xFac 9 s0x_S24 x) : det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) ≠ 0 := by
+private theorem det_e026 (F : S0xFac 9 s0x_S24 x) : det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) ≠ 0 := by
   have hdet := frameE_det_ne_of_fac F
   intro h; apply hdet
   rw [← h]
@@ -403,7 +403,7 @@ theorem det_e026 (F : S0xFac 9 s0x_S24 x) : det3 (x 0 - x 1) (x 2 - x 1) (x 6 - 
   ring
 
 /-- `⟨N5, N0⟩ ≥ 0` for an obtuse (`OB1`) corner at `x1`. -/
-theorem n0_n5_nonneg (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) : 0 ≤ ⟪F.N 0, F.N 5⟫ := by
+private theorem n0_n5_nonneg (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) : 0 ≤ ⟪F.N 0, F.N 5⟫ := by
   have hdet206 : det3 (x 2 - x 1) (x 0 - x 1) (x 6 - x 1) ≠ 0 := by
     have : det3 (x 2 - x 1) (x 0 - x 1) (x 6 - x 1) = -det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) := by
       simp only [det3_expand]; ring
@@ -422,7 +422,7 @@ theorem n0_n5_nonneg (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) : 0 ≤ ⟪F.N 0, F.N
 /-! ### 5. `[ID-N2-NEG-N0]`: `N2 ∈ span(V012, -N0)` and `⟨N2, -N0⟩ < 0` when `h5 > 1` -/
 
 /-- Inner products of `V012` with the frame edges. -/
-theorem inner_V_edge (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (i : Fin 7) :
+private theorem inner_V_edge (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (i : Fin 7) :
     ⟪x i - x 1, V012 x⟫ = M22_012 x * h012 x i := by
   have B := base_of_ob1 F hO
   rw [h012_eq_def]; field_simp [B.hMpos.ne']
@@ -473,7 +473,7 @@ theorem n2_decomp (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hch : Chamber24 x s t) (
   exact sub_eq_zero.mp hw
 
 /-- `mu012 < omega5` when `h5 > 1`. -/
-theorem mu_lt_o5 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hch : Chamber24 x s t) (hO : OB1 x)
+private theorem mu_lt_o5 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hch : Chamber24 x s t) (hO : OB1 x)
     (h5 : 1 < h012 x 5) : mu012 x < omega5 x := by
   have B := base_of_ob1 F hO
   have hf5 := x6_pos' F 5 (by simp)
@@ -555,7 +555,7 @@ theorem diff_W (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (i j : Fin 7) :
 /-- **`BoxL2` at an arbitrary lex view.**  With `N0` lex-negative, `N2`, `N7` lex-positive, `N5`, `N4`
 lex-negative and `z2 < z0`, `z6 < z2`, `z0 < z5 ∨ z3 < z5`: either `IsRupert` or one of the two
 rims `0-2-6-3-4`, `0-2-6-4-3-5` is not unimodal, i.e. the displayed residue. -/
-theorem boxL2_view (F : S0xFac 9 s0x_S24 x) (hFC : ¬ FacetCellF F) (u v1 v2 : ℝ³) (hu : u ≠ 0)
+private theorem boxL2_view (F : S0xFac 9 s0x_S24 x) (hFC : ¬ FacetCellF F) (u v1 v2 : ℝ³) (hu : u ≠ 0)
     (hd : Minimality.det3 u v1 v2 ≠ 0)
     (fN0 : LexPos3 (-⟪F.N 0, u⟫) (-⟪F.N 0, v1⟫) (-⟪F.N 0, v2⟫))
     (fN2 : LexPos3 ⟪F.N 2, u⟫ ⟪F.N 2, v1⟫ ⟪F.N 2, v2⟫)
@@ -638,7 +638,7 @@ theorem boxL2_view (F : S0xFac 9 s0x_S24 x) (hFC : ¬ FacetCellF F) (u v1 v2 : �
 /-- **A380 (1a), corrected.**  On RN7 with `⟨N7,-N0⟩ > 0`: at the lex view `(V025, v1, v2)`,
 `v1 = (x0 - x2) + N0`, the `BoxL2` rims close unless `⟨N4, V025⟩ ≥ 0`, or `z6 ≥ z2` (**not** automatic:
 A380 omits this), or the `m13` / `m28` rims survive (`z4 < z0`, resp. `z4 > z3`, at `V025`). -/
-theorem rn7_closed_W (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
+private theorem rn7_closed_W (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hRN : RN7 x F) (hb7 : 0 < ⟪F.N 7, -F.N 0⟫) (h4W : ⟪F.N 4, V025v x F⟫ < 0)
     (hz62 : 0 < ⟪x 2 - x 6, V025v x F⟫) (hz40 : 0 < ⟪x 4 - x 0, V025v x F⟫)
     (hz43 : ⟪x 4 - x 3, V025v x F⟫ < 0) : IsRupert (univ.image x) := by

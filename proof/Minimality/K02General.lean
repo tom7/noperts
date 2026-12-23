@@ -33,7 +33,7 @@ noncomputable def rhoG (Y : Fin 7 → Fin 3 → ℝ) : Fin 3 → ℝ :=
   (Matrix.of ![Y 2 - Y 0, Y 5 - Y 0, Y 3 - Y 2]).det • (Y 6 - Y 2)
     - (Matrix.of ![Y 2 - Y 0, Y 5 - Y 0, Y 6 - Y 2]).det • (Y 3 - Y 2)
 
-theorem cell_valG (Y : Fin 7 → Fin 3 → ℝ) (x y v : Fin 7) :
+private theorem cell_valG (Y : Fin 7 → Fin 3 → ℝ) (x y v : Fin 7) :
     (Matrix.of ![Y y - Y x, Y v - Y x, rhoG Y]).det =
       (dD Y y - dD Y x) * (cK Y v - cK Y x) - (cK Y y - cK Y x) * (dD Y v - dD Y x) := by
   simp only [rhoG, cK, dD, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
@@ -51,45 +51,45 @@ macro "chkY" : tactic => `(tactic| (
 section G
 variable {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ}
 
-theorem cK0 : cK Y 0 = 0 := by simp only [cK, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring
-theorem cK2 : cK Y 2 = 0 := by simp only [cK, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring
-theorem cK5 : cK Y 5 = 0 := by simp only [cK, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring
-theorem dD2 : dD Y 2 = 0 := by simp only [dD, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring
-theorem dD3 : dD Y 3 = 0 := by simp only [dD, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring
-theorem dD6 : dD Y 6 = 0 := by simp only [dD, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring
+private theorem cK0 : cK Y 0 = 0 := by simp only [cK, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring
+private theorem cK2 : cK Y 2 = 0 := by simp only [cK, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring
+private theorem cK5 : cK Y 5 = 0 := by simp only [cK, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring
+private theorem dD2 : dD Y 2 = 0 := by simp only [dD, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring
+private theorem dD3 : dD Y 3 = 0 := by simp only [dD, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring
+private theorem dD6 : dD Y 6 = 0 := by simp only [dD, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring
 
-theorem I64v1 (H : Facts Y s t) :
+private theorem I64v1 (H : Facts Y s t) :
     dD Y 0 * (dD Y 4 * (cK Y 1 - cK Y 6) - (cK Y 4 - cK Y 6) * dD Y 1) =
       Y 3 0 * DelG Y + dD Y 4 * WDG Y := by chkY
-theorem I64v5 (H : Facts Y s t) :
+private theorem I64v5 (H : Facts Y s t) :
     dD Y 0 * (dD Y 4 * (0 - cK Y 6) - (cK Y 4 - cK Y 6) * dD Y 5) =
       dD Y 5 * DelG Y + dD Y 4 * (-cK Y 6) * (dD Y 0 - dD Y 5) := by chkY
-theorem I40v1 (H : Facts Y s t) :
+private theorem I40v1 (H : Facts Y s t) :
     dD Y 0 * ((dD Y 0 - dD Y 4) * (cK Y 1 - cK Y 4) - (0 - cK Y 4) * (dD Y 1 - dD Y 4)) =
       (Y 3 1 + Y 3 2 - 1) * DelG Y + (dD Y 0 - dD Y 4) * WDG Y := by chkY
-theorem I40v3 (H : Facts Y s t) :
+private theorem I40v3 (H : Facts Y s t) :
     (dD Y 0 - dD Y 4) * (cK Y 3 - cK Y 4) - (0 - cK Y 4) * (0 - dD Y 4) =
       t * (-cK Y 4) * (dD Y 0 - dD Y 5) := by chkY
-theorem I64v0 (H : Facts Y s t) :
+private theorem I64v0 (H : Facts Y s t) :
     dD Y 4 * (0 - cK Y 6) - (cK Y 4 - cK Y 6) * dD Y 0 = DelG Y := by chkY
-theorem I40v6 (H : Facts Y s t) :
+private theorem I40v6 (H : Facts Y s t) :
     (dD Y 0 - dD Y 4) * (cK Y 6 - cK Y 4) - (0 - cK Y 4) * (0 - dD Y 4) = DelG Y := by chkY
 
-theorem dirA (Y : Fin 7 → Fin 3 → ℝ) :
+private theorem dirA (Y : Fin 7 → Fin 3 → ℝ) :
     (Matrix.of ![Y 2 - Y 0, Y 5 - Y 0, Y 2 - Y 1]).det = -cK Y 1 := by
   simp only [cK, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val, Pi.sub_apply]; ring
-theorem dirB (Y : Fin 7 → Fin 3 → ℝ) :
+private theorem dirB (Y : Fin 7 → Fin 3 → ℝ) :
     (Matrix.of ![Y 6 - Y 2, Y 3 - Y 2, Y 2 - Y 1]).det = dD Y 1 := by
   simp only [dD, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val, Pi.sub_apply]; ring
 
-theorem e64v1 (H : Facts Y s t) (hDel : 0 < DelG Y) (hWD : 0 < WDG Y) :
+private theorem e64v1 (H : Facts Y s t) (hDel : 0 < DelG Y) (hWD : 0 < WDG Y) :
     0 < dD Y 4 * (cK Y 1 - cK Y 6) - (cK Y 4 - cK Y 6) * dD Y 1 := by
   have hp : 0 < dD Y 0 * (dD Y 4 * (cK Y 1 - cK Y 6) - (cK Y 4 - cK Y 6) * dD Y 1) := by
     rw [I64v1 H]; exact add_pos (mul_pos H.p30 hDel) (mul_pos H.d4 hWD)
   exact (mul_pos_iff_of_pos_left H.d0).mp hp
-theorem e64v5 (H : Facts Y s t) (hDel : 0 < DelG Y) (h5 : dD Y 5 < dD Y 0) :
+private theorem e64v5 (H : Facts Y s t) (hDel : 0 < DelG Y) (h5 : dD Y 5 < dD Y 0) :
     0 < dD Y 4 * (0 - cK Y 6) - (cK Y 4 - cK Y 6) * dD Y 5 := by
   have hp : 0 < dD Y 0 * (dD Y 4 * (0 - cK Y 6) - (cK Y 4 - cK Y 6) * dD Y 5) := by
     rw [I64v5 H]
@@ -100,7 +100,7 @@ theorem e64v5 (H : Facts Y s t) (hDel : 0 < DelG Y) (h5 : dD Y 5 < dD Y 0) :
     have := mul_pos hd5 hDel
     linarith
   exact (mul_pos_iff_of_pos_left H.d0).mp hp
-theorem e40v1 (H : Facts Y s t) (hDel : 0 < DelG Y) (hWD : 0 < WDG Y) (hW : 0 < Y 3 1 + Y 3 2 - 1)
+private theorem e40v1 (H : Facts Y s t) (hDel : 0 < DelG Y) (hWD : 0 < WDG Y) (hW : 0 < Y 3 1 + Y 3 2 - 1)
     (h4 : dD Y 4 ≤ dD Y 0) :
     0 < (dD Y 0 - dD Y 4) * (cK Y 1 - cK Y 4) - (0 - cK Y 4) * (dD Y 1 - dD Y 4) := by
   have hp : 0 < dD Y 0 * ((dD Y 0 - dD Y 4) * (cK Y 1 - cK Y 4) - (0 - cK Y 4) * (dD Y 1 - dD Y 4)) := by
@@ -111,7 +111,7 @@ theorem e40v1 (H : Facts Y s t) (hDel : 0 < DelG Y) (hWD : 0 < WDG Y) (hW : 0 < 
 
 end G
 
-theorem k02G_closure {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hDel : 0 < DelG Y)
+private theorem k02G_closure {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hDel : 0 < DelG Y)
     (hWD : 0 < WDG Y) (hW : 0 < Y 3 1 + Y 3 2 - 1) (h4 : dD Y 4 ≤ dD Y 0) (h5 : dD Y 5 < dD Y 0)
     (hc : cK Y 6 < cK Y 3) :
     (∃ q₀, q₀ ∈ cellSet (Finset.univ.image Y) (yK02 Y)) ∧
@@ -174,7 +174,7 @@ theorem k02G_closure {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
   · refine Or.inl ?_; simp only [cell_valG, cK0, cK2, cK5, dD2, dD3, dD6]; linarith
   · refine Or.inl ?_; simp only [cell_valG, cK0, cK2, cK5, dD2, dD3, dD6]; linarith
 
-theorem k02G_sigma {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hDel : 0 < DelG Y)
+private theorem k02G_sigma {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hDel : 0 < DelG Y)
     (hWD : 0 < WDG Y) (hW : 0 < Y 3 1 + Y 3 2 - 1) (h4 : dD Y 4 ≤ dD Y 0) (h5 : dD Y 5 < dD Y 0)
     (hc : cK Y 6 < cK Y 3) :
     (Y 2 - Y 0) ∈ closure (convSet (yK02 Y)) := by

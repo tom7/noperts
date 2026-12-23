@@ -62,17 +62,17 @@ theorem facsM (F : S0xFac 9 s0x_S24 x) (R : ℝ³)
 theorem det3_z (e u : ℝ³) : det3 e u 0 = 0 := by simp only [det3_expand, PiLp.zero_apply]; ring
 
 theorem a80s0 : rim6 (0 + 1) = 2 := by decide
-theorem a80s1 : rim6 (1 + 1) = 5 := by decide
-theorem a80s2 : rim6 (2 + 1) = 3 := by decide
+private theorem a80s1 : rim6 (1 + 1) = 5 := by decide
+private theorem a80s2 : rim6 (2 + 1) = 3 := by decide
 theorem a80s3 : rim6 (3 + 1) = 4 := by decide
-theorem a80s4 : rim6 (4 + 1) = 6 := by decide
-theorem a80s5 : rim6 (5 + 1) = 1 := by decide
+private theorem a80s4 : rim6 (4 + 1) = 6 := by decide
+private theorem a80s5 : rim6 (5 + 1) = 1 := by decide
 theorem a80r0 : rim6 0 = 1 := by decide
-theorem a80r1 : rim6 1 = 2 := by decide
-theorem a80r2 : rim6 2 = 5 := by decide
+private theorem a80r1 : rim6 1 = 2 := by decide
+private theorem a80r2 : rim6 2 = 5 := by decide
 theorem a80r3 : rim6 3 = 3 := by decide
-theorem a80r4 : rim6 4 = 4 := by decide
-theorem a80r5 : rim6 5 = 6 := by decide
+private theorem a80r4 : rim6 4 = 4 := by decide
+private theorem a80r5 : rim6 5 = 6 := by decide
 
 /-- The rim row argument for a split with tilt direction `-(x 0 - x 1)` and base direction `R`. -/
 theorem splitMA_of_lex (F : S0xFac 9 s0x_S24 x) (R : ℝ³)

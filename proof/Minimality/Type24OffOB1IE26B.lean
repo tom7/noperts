@@ -52,7 +52,7 @@ def D06Lt (x : Fin 7 → ℝ³) (v w : Fin 7) : Prop := ⟪x v, x 0 - x 6⟫ < �
 
 /-- **`2` below `6` in the `D15` view iff `τ > 0`** on `TBs1` (named lemma "IE26B26"):
 `⟪x 2 - x 6, x 1 - x 5⟫ = -⟪x 0 - x 1, x 2 - x 6⟫ - ⟪x 2 - x 6, x 5 - x 0⟫` and the last term is the tie. -/
-theorem ie26b_lt26 (hT : Q45TieLocusBs1 x) (htau : 0 < ⟪x 0 - x 1, x 2 - x 6⟫) : D15Lt x 2 6 := by
+private theorem ie26b_lt26 (hT : Q45TieLocusBs1 x) (htau : 0 < ⟪x 0 - x 1, x 2 - x 6⟫) : D15Lt x 2 6 := by
   unfold D15Lt
   unfold Q45TieLocusBs1 at hT
   have e : ⟪x 2, x 1 - x 5⟫ - ⟪x 6, x 1 - x 5⟫ =
@@ -115,12 +115,12 @@ theorem lexAny_of_ie26bD02c (F : S0xFac 9 s0x_S24 x) (h : IE26BD02c F) : Gen.Lex
     ⟨c21, c10, c04, c23, c34⟩ [(6, true)] h6 [] trivial (by decide)
 
 /-- The mirror `D02` alternative is a lex cell. -/
-theorem lexAny_of_ie26bD02m (F : S0xFac 9 s0x_S24 x) (h : IE26BD02m F) : Gen.LexAny F :=
+private theorem lexAny_of_ie26bD02m (F : S0xFac 9 s0x_S24 x) (h : IE26BD02m F) : Gen.LexAny F :=
   h.elim (lexAny_of_ie26bD02c F) (lexAny_of_d02View_sym F)
 
 /-- **The `τ > 0` half of `E26M` with its view letters is a lex cell** (named lemma "IE26B"): `D15` (needs `TBs1`,
 `τ > 0` for `2 < 6`) or the mirror `D02` view. -/
-theorem lexAny_of_e26M12_pos (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusBs1 x)
+private theorem lexAny_of_e26M12_pos (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusBs1 x)
     (htau : 0 < ⟪x 0 - x 1, x 2 - x 6⟫) (h : IE26BD15 F ∨ IE26BD02m F) : Gen.LexAny F :=
   h.elim (lexAny_of_ie26bD15 F hT htau) (lexAny_of_ie26bD02m F)
 
@@ -131,7 +131,7 @@ def E26M16Fail (F : S0xFac 9 s0x_S24 x) : Prop :=
   E26M12Fail x ∧ (0 < ⟪x 0 - x 1, x 2 - x 6⟫ → ¬ IE26BD15 F ∧ ¬ IE26BD02m F)
 
 /-- **Off every lex cell an `E26M12Fail` point on `TBs1` is in `E26M16Fail`.** -/
-theorem e26M16Fail_of (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusBs1 x) (hF : E26M12Fail x)
+private theorem e26M16Fail_of (F : S0xFac 9 s0x_S24 x) (hT : Q45TieLocusBs1 x) (hF : E26M12Fail x)
     (hL : ¬ Gen.LexAny F) : E26M16Fail F :=
   ⟨hF, fun htau => ⟨fun h => hL (lexAny_of_e26M12_pos F hT htau (Or.inl h)),
     fun h => hL (lexAny_of_e26M12_pos F hT htau (Or.inr h))⟩⟩
@@ -145,7 +145,7 @@ def E26M16Res (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop :=
   E26M16Res1 F s ∧ E26M16Res1 (Sym.sym24 F) t
 
 /-- **`E26M12Res` off every lex cell is in `E26M16Res`.** -/
-theorem e26M16Res_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : E26M12Res x s t) (hL : ¬ Gen.LexAny F) :
+private theorem e26M16Res_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : E26M12Res x s t) (hL : ¬ Gen.LexAny F) :
     E26M16Res F s t :=
   ⟨fun hs hT hB => e26M16Fail_of F hT (h.1 hs hT hB) hL,
     fun ht hT hB => e26M16Fail_of (Sym.sym24 F) hT (h.2 ht hT hB) (fun hc => hL (Sym.lexAny_sym F hc))⟩

@@ -55,7 +55,7 @@ open scoped RealInnerProductSpace
 namespace Minimality.H29
 
 /-- **Type 29, flat assembly of the stage-G walls**: class K1a on `OB6` off `Z` contains no nopert.  One `have` per hypothesis of `Final.stageG_false`. -/
-theorem type29_domain_false {x : Fin 7 → ℝ³} {N : NF29 x} (hN : IsNopert (univ.image x)) (hD : StageGDomain N) :
+private theorem type29_domain_false {x : Fin 7 → ℝ³} {N : NF29 x} (hN : IsNopert (univ.image x)) (hD : StageGDomain N) :
     False := by
   have hC := not_stageGCells_of_genResid N hN hD (by_contra fun h => hN.2 (h29g_rule_isRupert N.facets h))
   have hT := edgeTieResid N hN hD

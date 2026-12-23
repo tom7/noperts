@@ -39,7 +39,7 @@ theorem s24_off : ∀ t : Fin 9, ∃ j i : Fin 7, j ∈ s0x_S24 t ∧ i ∉ s0x_
 def fA (t : Fin 9) : Fin 7 := (Fin.ofNat 7 (fa t.val))
 def fB (t : Fin 9) : Fin 7 := (Fin.ofNat 7 (fb t.val))
 def fC (t : Fin 9) : Fin 7 := (Fin.ofNat 7 (fc' t.val))
-theorem fABC_mem : ∀ t : Fin 9, fA t ∈ s0x_S24 t ∧ fB t ∈ s0x_S24 t ∧ fC t ∈ s0x_S24 t := by decide
+private theorem fABC_mem : ∀ t : Fin 9, fA t ∈ s0x_S24 t ∧ fB t ∈ s0x_S24 t ∧ fC t ∈ s0x_S24 t := by decide
 
 section
 variable {y : Fin 7 → ℝ³}
@@ -136,7 +136,7 @@ theorem step24 (F : S0xFac 9 s0x_S24 y) (T S : Fin 9) (p q r r' a b c a' b' c' :
 
 
 /-- The chirality bracket `[0126] < 0` gives the orientation of the cap facet `012`. -/
-theorem ori0 (F : S0xFac 9 s0x_S24 y) (h : det3 (y 1 - y 0) (y 2 - y 0) (y 6 - y 0) < 0) :
+private theorem ori0 (F : S0xFac 9 s0x_S24 y) (h : det3 (y 1 - y 0) (y 2 - y 0) (y 6 - y 0) < 0) :
     0 < (1 : ℝ) * Ar F 0 0 1 2 := by
   have i := brk_id24 F 0 0 1 2 6 (by decide) (by decide) (by decide)
   have f := off24 F 0 0 6 (by decide) (by decide)
@@ -177,23 +177,23 @@ theorem ori24_aux (F : S0xFac 9 s0x_S24 y) (h : det3 (y 1 - y 0) (y 2 - y 0) (y 
   exact ⟨c0, c1, c2, c3, c4, c5, c6, c7, c8⟩
 
 
-theorem fABC_vals : ∀ t : Fin 9, fA t = ![0, 0, 0, 0, 0, 1, 2, 2, 3] t ∧ fB t = ![1, 1, 2, 3, 4, 2, 3, 3, 4] t ∧
+private theorem fABC_vals : ∀ t : Fin 9, fA t = ![0, 0, 0, 0, 0, 1, 2, 2, 3] t ∧ fB t = ![1, 1, 2, 3, 4, 2, 3, 3, 4] t ∧
     fC t = ![2, 6, 5, 4, 6, 6, 5, 6, 6] t := by decide
-theorem sig_vals : ∀ t : Fin 9, ((sig t.val : Int) : ℝ) = ![1, -1, 1, 1, 1, -1, 1, -1, -1] t := by
+private theorem sig_vals : ∀ t : Fin 9, ((sig t.val : Int) : ℝ) = ![1, -1, 1, 1, 1, -1, 1, -1, -1] t := by
   intro t; fin_cases t <;> norm_num [sig, sigs]
 
 /-- **The orientation chain**: all nine orientations, from the chirality bracket. -/
-theorem ori24 (F : S0xFac 9 s0x_S24 y) (h : det3 (y 1 - y 0) (y 2 - y 0) (y 6 - y 0) < 0) (t : Fin 9) :
+private theorem ori24 (F : S0xFac 9 s0x_S24 y) (h : det3 (y 1 - y 0) (y 2 - y 0) (y 6 - y 0) < 0) (t : Fin 9) :
     0 < ((sig t.val : Int) : ℝ) * Ar F t (fA t) (fB t) (fC t) := by
   obtain ⟨c0, c1, c2, c3, c4, c5, c6, c7, c8⟩ := ori24_aux F h
   rw [sig_vals t, (fABC_vals t).1, (fABC_vals t).2.1, (fABC_vals t).2.2]
   fin_cases t
   exacts [c0, c1, c2, c3, c4, c5, c6, c7, c8]
 
-theorem ext_ofNat (y : Fin 7 → ℝ³) (v : Fin 7) : ext y v.val = y v := by
+private theorem ext_ofNat (y : Fin 7 → ℝ³) (v : Fin 7) : ext y v.val = y v := by
   unfold ext; congr 1; exact Fin.ext (by simp [Fin.ofNat])
 
-theorem inner_cross_det3 (a b c : ℝ³) : ⟪cross a b, c⟫ = det3 a b c := by
+private theorem inner_cross_det3 (a b c : ℝ³) : ⟪cross a b, c⟫ = det3 a b c := by
   rw [inner_eq_dot, toV3_cross, det3_eq_det]; rfl
 
 theorem cv_ext (y : Fin 7 → ℝ³) (t : Fin 9) (v : Fin 7) :

@@ -48,10 +48,10 @@ def rimP1' : ZMod 5 → Fin 7 := ![0, 1, 6, 2, 5]
 def ffP1 : List FacFact := [(2, 0, .pos), (6, 0, .neg), (3, 0, .zero), (5, 1, .zero), (1, 1, .neg)]
 
 /-- `V1`: up `012 025 0345`. -/
-theorem k0p_cell1 : cellOK levP1 rimP1 {0, 2, 3} {1, 4, 5, 6, 7, 8} ffP1 [] = true := by decide
+private theorem k0p_cell1 : cellOK levP1 rimP1 {0, 2, 3} {1, 4, 5, 6, 7, 8} ffP1 [] = true := by decide
 
 /-- `V1'`: up `012 025 126`. -/
-theorem k0p_cell1' : cellOK levP1' rimP1' {0, 2, 5} {1, 3, 4, 6, 7, 8} ffP1 [] = true := by decide
+private theorem k0p_cell1' : cellOK levP1' rimP1' {0, 2, 5} {1, 3, 4, 6, 7, 8} ffP1 [] = true := by decide
 
 /-- Negative control: `V1` without the `235` sign fails. -/
 example : cellOK levP1 rimP1 {0, 2, 3} {1, 4, 5, 6, 7, 8}
@@ -64,7 +64,7 @@ example : cellOK levP1' rimP1' {0, 2, 5} {1, 3, 4, 6, 7, 8}
 /-! ### The facet signs -/
 
 /-- **The five facet signs** of `V1` / `V1'` on `T` with `a4 = 1` and the bracket `a3 b5 > a5 b3`. -/
-theorem k0p_sgn (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem k0p_sgn (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (hA : oblX0 x 4 = 1)
     (hbr : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
     (hb2 : 0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3) {s t : ℝ}
@@ -126,7 +126,7 @@ theorem k0p_sgn (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 
     nlinarith [mul_pos hb53 (neg_pos.2 h2)]
 
 /-- The facet facts of `V1` (as `FacFacts`). -/
-theorem k0p_ff (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
+private theorem k0p_ff (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0)
     (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (hA : oblX0 x 4 = 1)
     (hbr : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
     (hb2 : 0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3) {s t : ℝ}
@@ -160,7 +160,7 @@ def K0P0Res (F : S0xFac 9 s0x_S24 x) : Prop :=
     zK x 5 ≤ 0 ∧ K0ITie F ∧ ((oblX0 x 4 = 1 ∧ 0 < zK x 4 ∧ ¬ K0V1Rim F) ∨ (zK x 4 ≤ 0 ∧ ¬ K0V2Rim2 F))
 
 /-- **Off the lex cells `K0O0Res` gives `K0P0Res`** (`lexAny_of_k0V1`). -/
-theorem k0P0Res_of (F : S0xFac 9 s0x_S24 x) (hbr : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
+private theorem k0P0Res_of (F : S0xFac 9 s0x_S24 x) (hbr : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
     (hb2 : 0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3) {s t : ℝ}
     (hst : 1 < s + t) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hO : K0O0Res F)
     (hL : ¬ Gen.LexAny F) : K0P0Res F := by

@@ -38,7 +38,7 @@ section IJ64I
 open Minimality.LexCell Minimality.GenRev Minimality.T24.ViewGen
 
 /-- On the double wall `a3 = 1` (`0345 ∥ 126`). -/
-theorem j64i_a3 (F : S0xFac 9 s0x_S24 x) (ha4 : oblX0 x 4 = 1) (ha5 : oblX0 x 5 = 1) : oblX0 x 3 = 1 := by
+private theorem j64i_a3 (F : S0xFac 9 s0x_S24 x) (ha4 : oblX0 x 4 = 1) (ha5 : oblX0 x 5 = 1) : oblX0 x 3 = 1 := by
   obtain ⟨hi, hj⟩ := j64h_n5ij F ha4 ha5
   have e : ⟪F.N 5, x 3 - x 0⟫ = 0 := by
     rw [show x 3 - x 0 = (x 3 - x 4) - (x 0 - x 4) by abel, inner_sub_right, hi, hj, sub_zero]
@@ -50,7 +50,7 @@ theorem j64i_a3 (F : S0xFac 9 s0x_S24 x) (ha4 : oblX0 x 4 = 1) (ha5 : oblX0 x 5 
   · linarith
 
 /-- `oblX0` of an affine combination (as `Type24.oblX6_comb`). -/
-theorem j64i_x0comb {v a b : Fin 7} {s t : ℝ} (h : x v = x 0 + s • (x a - x 0) + t • (x b - x 0)) :
+private theorem j64i_x0comb {v a b : Fin 7} {s t : ℝ} (h : x v = x 0 + s • (x a - x 0) + t • (x b - x 0)) :
     oblX0 x v = (1 - s - t) * oblX0 x 0 + s * oblX0 x a + t * oblX0 x b := by
   simp only [oblX0, h]
   have e : vol3 (x 0 + s • (x a - x 0) + t • (x b - x 0) - x 1) (x 2 - x 1) (x 6 - x 1) =
@@ -62,7 +62,7 @@ theorem j64i_x0comb {v a b : Fin 7} {s t : ℝ} (h : x v = x 0 + s • (x a - x 
 
 /-- **`a5 = 1` with `c ≤ 0` is empty** (the double wall with `c ≤ 0` among it): with the right angle `0 4 3`,
 `a4 ≥ 1`, `a5 = 1` and `⟪e4, e5⟫ ≤ 0`, `a4 c3 - a3 c4 = (s - 1) c4 + t a4 c5 > 0` (`s ≥ 1` from the right angle). -/
-theorem j64i_a51 (F : S0xFac 9 s0x_S24 x) (hra : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (ha4 : 1 ≤ oblX0 x 4)
+private theorem j64i_a51 (F : S0xFac 9 s0x_S24 x) (hra : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (ha4 : 1 ≤ oblX0 x 4)
     (ha5 : oblX0 x 5 = 1) (hc : ⟪x 4 - x 0, x 5 - x 0⟫ ≤ 0)
     (hw : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0) : False := by
   obtain ⟨s, t, _hs0, ht0, _hst, hdec⟩ := Minimality.T24.RimFromSigns.lemmaM_quad_decomp F
@@ -87,7 +87,7 @@ theorem j64i_a51 (F : S0xFac 9 s0x_S24 x) (hra : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
 `⟪·, j⟫`: `(a1, b1)` of `u = x 1 - x 6`, `(aw, bw)` of `w = x 5 - x 3`, `(ae, be)` of `e5`, `(n, m)` of `N016`):
 `N016 ⊥ u` and `⟪N016, w⟫ < 0` give `aw b1 < a1 bw`; with `⟪u, e5⟫ > 0` the combination
 `A be (a1 bw - aw b1) + aw (B ae a1 + A be b1) = a1 (B ae aw + A be bw)` is positive, against `⟪w, e5⟫ ≤ 0`. -/
-theorem j64i_alg {A B a1 b1 aw bw ae be n m : ℝ} (hA : 0 < A) (hB : 0 < B) (ha1 : 0 < a1) (hb1 : 0 < b1)
+private theorem j64i_alg {A B a1 b1 aw bw ae be n m : ℝ} (hA : 0 < A) (hB : 0 < B) (ha1 : 0 < a1) (hb1 : 0 < b1)
     (hn : 0 < n) (haw : 0 < aw) (hbe : 0 < be) (H0 : B * a1 * n + A * b1 * m = 0)
     (H3 : B * aw * n + A * bw * m < 0) (H1 : 0 < B * ae * a1 + A * be * b1)
     (Hv : B * ae * aw + A * be * bw ≤ 0) : False := by
@@ -109,7 +109,7 @@ theorem j64i_alg {A B a1 b1 aw bw ae be n m : ℝ} (hA : 0 < A) (hB : 0 < B) (ha
 
 /-- **On the double wall `6` below `1` along `e5` excludes the `5`-valley** (given `b5 > b3`): with the right angle
 `0 4 3`, `⟪x 6, e5⟫ < ⟪x 1, e5⟫` and `0 < a3 b5 - a5 b3`, the vertex `5` is strictly above `3` along `e5`. -/
-theorem j64i_hlc (F : S0xFac 9 s0x_S24 x) (ha4 : oblX0 x 4 = 1) (ha5 : oblX0 x 5 = 1)
+private theorem j64i_hlc (F : S0xFac 9 s0x_S24 x) (ha4 : oblX0 x 4 = 1) (ha5 : oblX0 x 5 = 1)
     (hra : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (h61 : ⟪x 6, x 5 - x 0⟫ < ⟪x 1, x 5 - x 0⟫)
     (hv3 : ⟪x 5, x 5 - x 0⟫ ≤ ⟪x 3, x 5 - x 0⟫) (hw : 0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3) :
     False := by
@@ -212,7 +212,7 @@ def DnSMb : Finset (Fin 9) := {0, 1, 2, 4, 5, 7, 8}
 
 /-- The `e5` facet signs for `c < 0` off `a5 = 1` with `236` down along `e5`: `126`, `236`, `346` down
 (`346` by `t ⟪N8, e5⟫ = (s - 1) f346(x 0)` and `s > 1`). -/
-theorem j64i_smf (F : S0xFac 9 s0x_S24 x) (hra : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
+private theorem j64i_smf (F : S0xFac 9 s0x_S24 x) (hra : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
     (hc : ⟪x 4 - x 0, x 5 - x 0⟫ < 0) (ha5 : 1 < oblX0 x 5) (h7 : ⟪F.N 7, x 5 - x 0⟫ < 0) :
     ⟪F.N 5, x 5 - x 0⟫ < 0 ∧ ⟪F.N 7, x 5 - x 0⟫ < 0 ∧ ⟪F.N 8, x 5 - x 0⟫ < 0 := by
   obtain ⟨s, t, _hs0, ht0, _hst, hdec⟩ := Minimality.T24.RimFromSigns.lemmaM_quad_decomp F
@@ -242,7 +242,7 @@ set_option maxHeartbeats 2000000 in
 /-- **`J64SMb`**: on the right-angle `64` tie with `c < 0`, `a5 > 1`, `236` down along `e5` and `3` below `2`
 along `e5`, the view `(e5, x 4 - x 2, -N3)` is a lex cell (up `0345 235`, rim `0 4 3 2 5` with `4 < 0` (`c < 0`),
 `4 < 3`, `3 < 2`, `0 < 5`). -/
-theorem lexAny_of_j64SMb (F : S0xFac 9 s0x_S24 x) (hra : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
+private theorem lexAny_of_j64SMb (F : S0xFac 9 s0x_S24 x) (hra : ⟪x 0 - x 4, x 3 - x 4⟫ = 0)
     (hc : ⟪x 4 - x 0, x 5 - x 0⟫ < 0) (ha5 : 1 < oblX0 x 5) (h7 : ⟪F.N 7, x 5 - x 0⟫ < 0)
     (h32 : ⟪x 3, x 5 - x 0⟫ < ⟪x 2, x 5 - x 0⟫) : Gen.LexAny F := by
   obtain ⟨f5, f7, f8⟩ := j64i_smf F hra hc ha5 h7
@@ -349,7 +349,7 @@ def J64RightI {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   J64IL F ∧ J64IL (Sym.sym24 F)
 
 /-- **Without a lex cell, `J64RightI F`** (`j64IL_of` for `F` and `π24 F`). -/
-theorem j64RightI_of (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) : J64RightI F :=
+private theorem j64RightI_of (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) : J64RightI F :=
   ⟨j64IL_of F hL, j64IL_of (Sym.sym24 F) (fun h => hL (Sym.lexAny_sym F h))⟩
 
 /-- `Q45ResWR46` with the right-angle residue stated in one piece (`J64RightI`). -/

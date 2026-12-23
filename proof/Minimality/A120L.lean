@@ -10,7 +10,7 @@ set_option autoImplicit false
 namespace Minimality.A120L
 
 /-- A120 (11): the expansion identity of `q(r-δ) - P(r-qF)(1+uz)` -/
-theorem expand_11 {q r δ c0 F u z n : ℝ} (hδ : δ = n * u) (hα : F * (1 - u * (1 - z)) = u) :
+private theorem expand_11 {q r δ c0 F u z n : ℝ} (hδ : δ = n * u) (hα : F * (1 - u * (1 - z)) = u) :
     q * (r - δ) - (q - (1 - c0) * ((1 - r) + δ)) * (r - q * F) * (1 + u * z) =
       (1 - c0) * (1 - r) * (r - δ) + u * ((q - (1 - c0) * ((1 - r) + δ)) * (q * (1 + F) - r * z)
         + n * ((1 - q) - c0)) := by
@@ -18,14 +18,14 @@ theorem expand_11 {q r δ c0 F u z n : ℝ} (hδ : δ = n * u) (hα : F * (1 - u
   linear_combination ((q - (1 - c0) * ((1 - r) + n * u)) * q) * hα
 
 /-- elementary quadratic inequality -/
-theorem quad_aux {a b L z : ℝ} (ha : 0 < a) (hab : 1 ≤ 4 * a * b) : L * z ≤ a * L ^ 2 + b * z ^ 2 := by
+private theorem quad_aux {a b L z : ℝ} (ha : 0 < a) (hab : 1 ≤ 4 * a * b) : L * z ≤ a * L ^ 2 + b * z ^ 2 := by
   have h : 0 ≤ 4 * a * (a * L ^ 2 + b * z ^ 2 - L * z) := by
     nlinarith [sq_nonneg (2 * a * L - z), mul_nonneg (sq_nonneg z) (sub_nonneg.2 hab)]
   have := nonneg_of_mul_nonneg_right h (by linarith)
   linarith
 
 /-- A120 (21)+(23): the p-free part -/
-theorem part23 {K q α z L : ℝ} (hK : 1 / 2 < K) (hK1 : K < 1) (hz0 : 0 < z) (hz1 : z < 1)
+private theorem part23 {K q α z L : ℝ} (hK : 1 / 2 < K) (hK1 : K < 1) (hz0 : 0 < z) (hz1 : z < 1)
     (hq : 1 - z / 2 < q) (hα : 1 - z / 2 < α) (B : ℝ) (hB : K * z * (K + z) < B * (1 + K)) :
     K * L * z ≤ K * α * L ^ 2 + q * B * z := by
   have h4 : 1 ≤ 4 * α * (q * (K + z) / (1 + K)) := by
@@ -48,7 +48,7 @@ theorem part23 {K q α z L : ℝ} (hK : 1 / 2 < K) (hK1 : K < 1) (hz0 : 0 < z) (
 
 set_option maxHeartbeats 4000000 in
 /-- A120 (17) (contradiction form) -/
-theorem ineq17 {p q r δ c0 F u z n : ℝ}
+private theorem ineq17 {p q r δ c0 F u z n : ℝ}
     (hn : n = p + q + r - 1) (hp0 : 0 < p) (hpK : p < q + r - 1) (hq1 : q ≤ 1) (hr1 : r < 1)
     (hz0 : 0 < z) (hz1 : z < 1) (hF : 0 < F) (hu0 : 0 < u) (hδ : δ = n * u)
     (hα : F * (1 - u * (1 - z)) = u) (hn1 : 1 < n)
@@ -156,7 +156,7 @@ theorem ineq17 {p q r δ c0 F u z n : ℝ}
 
 set_option maxHeartbeats 2000000 in
 /-- A120 2b: braces positive when `Q ≥ 0` -/
-theorem brace_nonneg {p q r δ c0 F u z n : ℝ}
+private theorem brace_nonneg {p q r δ c0 F u z n : ℝ}
     (hn : n = p + q + r - 1) (hp0 : 0 < p) (hq1 : q ≤ 1) (hr1 : r < 1)
     (hz0 : 0 < z) (hu0 : 0 < u) (hF : 0 < F)
     (hα : F * (1 - u * (1 - z)) = u)

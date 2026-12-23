@@ -37,23 +37,23 @@ two bottom corners `c1`, `c2` may be in either order (a level bottom edge is all
 `z1 < z0`, `z2 < z3`, `z3 < z4`, `z0 < z4`.  Weaker than `Q5c` (which also asks `z2 < z1`). -/
 def Q5v (z : ZMod 5 → ℝ) : Prop := z 1 < z 0 ∧ z 2 < z 3 ∧ z 3 < z 4 ∧ z 0 < z 4
 
-theorem Q5v_open : IsOpen {z : ZMod 5 → ℝ | Q5v z} := by
+private theorem Q5v_open : IsOpen {z : ZMod 5 → ℝ | Q5v z} := by
   have hlt : ∀ i j : ZMod 5, IsOpen {z : ZMod 5 → ℝ | z i < z j} := fun i j =>
     isOpen_lt (continuous_apply i) (continuous_apply j)
   simp only [Q5v, Set.ofPred_and]
   exact (hlt 1 0).inter ((hlt 2 3).inter ((hlt 3 4).inter (hlt 0 4)))
 
-theorem Q5v_smul {z : ZMod 5 → ℝ} {a : ℝ} (ha : 0 < a) (h : Q5v z) : Q5v fun i => a * z i := by
+private theorem Q5v_smul {z : ZMod 5 → ℝ} {a : ℝ} (ha : 0 < a) (h : Q5v z) : Q5v fun i => a * z i := by
   obtain ⟨h1, h2, h3, h4⟩ := h
   exact ⟨mul_lt_mul_of_pos_left h1 ha, mul_lt_mul_of_pos_left h2 ha,
     mul_lt_mul_of_pos_left h3 ha, mul_lt_mul_of_pos_left h4 ha⟩
 
-theorem Q5v_shift {z : ZMod 5 → ℝ} (a : ℝ) (h : Q5v z) : Q5v fun i => z i + a := by
+private theorem Q5v_shift {z : ZMod 5 → ℝ} (a : ℝ) (h : Q5v z) : Q5v fun i => z i + a := by
   obtain ⟨h1, h2, h3, h4⟩ := h
   exact ⟨by linarith, by linarith, by linarith, by linarith⟩
 
 /-- Injective + `Q5v` is cyclic unimodal (`isCyclicUnimodal_of_top` with the top `4`). -/
-theorem Q5v_unimodal {z : ZMod 5 → ℝ} (hinj : Function.Injective z) (h : Q5v z) :
+private theorem Q5v_unimodal {z : ZMod 5 → ℝ} (hinj : Function.Injective z) (h : Q5v z) :
     IsCyclicUnimodal z := by
   obtain ⟨h1, h2, h3, h4⟩ := h
   obtain ⟨a0, a1, a2, a3, a4⟩ := zmod5_add_one
@@ -67,7 +67,7 @@ theorem Q5v_unimodal {z : ZMod 5 → ℝ} (hinj : Function.Injective z) (h : Q5v
   · right; rw [a3]; exact h3
   · exact absurd rfl hi
 
-theorem Q5v_eventually {z w : ZMod 5 → ℝ}
+private theorem Q5v_eventually {z w : ZMod 5 → ℝ}
     (h1 : z 1 < z 0 ∨ (z 1 = z 0 ∧ w 1 < w 0)) (h3 : z 2 < z 3 ∨ (z 2 = z 3 ∧ w 2 < w 3))
     (h4 : z 3 < z 4 ∨ (z 3 = z 4 ∧ w 3 < w 4)) (h5 : z 0 < z 4 ∨ (z 0 = z 4 ∧ w 0 < w 4)) :
     ∀ᶠ s in 𝓝[>] (0 : ℝ), Q5v fun i => z i + s * w i := by
@@ -168,7 +168,7 @@ theorem t31c_le (hα : F.a12 < F.a11) (Hp : F.S.hm * F.S.sm < F.S.km * F.S.tm)
 
 /-! ### Group 1 helper lemmas: the ST tests of C4 (`a+ = c+`) -/
 
-theorem C4_cyc (S : Shape18) (Hpe : S.hp * S.sp = S.kp * S.tp) (Hm : S.km * S.tm < S.hm * S.sm) (hts : S.sp < S.tp) :
+private theorem C4_cyc (S : Shape18) (Hpe : S.hp * S.sp = S.kp * S.tp) (Hm : S.km * S.tm < S.hm * S.sm) (hts : S.sp < S.tp) :
     ∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 →
       ST (-1) ⟨1, -1, 0⟩ ⟨-1, 0, S.hp / 2⟩
         ((quint (⟨S.tm, 0, -S.hm⟩ : C3) ⟨0, 0, 0⟩ ⟨0, S.sp, S.kp⟩ ⟨S.tp, 0, S.hp⟩ ⟨1, 0, 0⟩ (i + 1)).sub
@@ -235,7 +235,7 @@ theorem C4_cyc (S : Shape18) (Hpe : S.hp * S.sp = S.kp * S.tp) (Hm : S.km * S.tm
     | (left; linarith [a1, a2, a3, a4, a5, a7, a8, a9, a11, a12, a13, a14, a15, a16, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11, d12, d13, d14, d15, d16, Hpe])
     | (right; refine ⟨by linarith [a1, a2, a3, a4, a5, a7, a8, a9, a11, a12, a13, a14, a15, a16, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11, d12, d13, d14, d15, d16, Hpe], by linarith [a1, a2, a3, a4, a5, a7, a8, a9, a11, a12, a13, a14, a15, a16, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11, d12, d13, d14, d15, d16, Hpe]⟩)
 
-theorem C4_rest2 (S : Shape18) (Hpe : S.hp * S.sp = S.kp * S.tp) (Hm : S.km * S.tm < S.hm * S.sm) (hts : S.sp < S.tp) :
+private theorem C4_rest2 (S : Shape18) (Hpe : S.hp * S.sp = S.kp * S.tp) (Hm : S.km * S.tm < S.hm * S.sm) (hts : S.sp < S.tp) :
     ∀ i : ZMod 5,
       ST (-1) ⟨1, -1, 0⟩ ⟨-1, 0, S.hp / 2⟩
         ((quint (⟨S.tm, 0, -S.hm⟩ : C3) ⟨0, 0, 0⟩ ⟨0, S.sp, S.kp⟩ ⟨S.tp, 0, S.hp⟩ ⟨1, 0, 0⟩ (i + 1)).sub
@@ -298,7 +298,7 @@ theorem C4_rest2 (S : Shape18) (Hpe : S.hp * S.sp = S.kp * S.tp) (Hm : S.km * S.
     first
     | (left; linarith [a1, a2, a3, a4, a5, a7, a8, a9, a11, a12, a13, a14, a15, a16, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11, d12, d13, d14, d15, d16, Hpe])
 
-theorem C4_rest4 (S : Shape18) (Hpe : S.hp * S.sp = S.kp * S.tp) (Hm : S.km * S.tm < S.hm * S.sm) (hts : S.sp < S.tp) :
+private theorem C4_rest4 (S : Shape18) (Hpe : S.hp * S.sp = S.kp * S.tp) (Hm : S.km * S.tm < S.hm * S.sm) (hts : S.sp < S.tp) :
     ∀ i : ZMod 5,
       ST (-1) ⟨1, -1, 0⟩ ⟨-1, 0, S.hp / 2⟩
         ((quint (⟨S.tm, 0, -S.hm⟩ : C3) ⟨0, 0, 0⟩ ⟨0, S.sp, S.kp⟩ ⟨S.tp, 0, S.hp⟩ ⟨1, 0, 0⟩ (i + 1)).sub
@@ -419,13 +419,13 @@ theorem t31_C4 (hα : F.a12 < F.a11) (hp : F.S.ap = F.S.cp) (hm : F.S.cm < F.S.a
     exact Q5v_eventually (z := zz) (w := ww) (Or.inl e1) (Or.inl e3) (Or.inl e4) (Or.inl e5)
 
 /-- **C4^Z** (`a- = c-`, `c+ < a+`). -/
-theorem t31_C4z (hα : F.a12 < F.a11) (hm : F.S.am = F.S.cm) (hp : F.S.cp < F.S.ap) :
+private theorem t31_C4z (hα : F.a12 < F.a11) (hm : F.S.am = F.S.cm) (hp : F.S.cp < F.S.ap) :
     IsRupert (Finset.univ.image x) :=
   rupert_of_z (F.zFrame.t31_C4 hα hm hp)
 
 /-! ### Group 2 helper lemmas: ST tests of C6 / C5^Z (explicit tilt, ratio variables `r = a+`, `q = a-`) -/
 
-theorem G2_C6_cyc (tp tm sp sm hp hm kp km r q : ℝ)
+private theorem G2_C6_cyc (tp tm sp sm hp hm kp km r q : ℝ)
     (htp : 0 < tp) (htp1 : tp < 1) (htm : 0 < tm) (htm1 : tm < 1) (hsp : 0 < sp) (hsp1 : sp < 1)
  (hsm1 : sm < 1) (hr : 0 < r) (hq : 0 < q)
     (ehp : hp = r * tp) (ehm : hm = q * tm) (ekp : kp = r * sp) (ekm : km = q * sm)
@@ -463,7 +463,7 @@ theorem G2_C6_cyc (tp tm sp sm hp hm kp km r q : ℝ)
     | (left; linarith [(mul_pos (mul_pos hr htm) hsp), (mul_pos (mul_pos hq htm) hsp), (mul_pos (mul_pos hr htp) htm), (mul_pos (mul_pos hq htp) htm), (mul_pos hq htm), (mul_pos hr hsp), (mul_pos (mul_pos hq htm) hT), (mul_pos htm hR), hR, (mul_pos (mul_pos hr htp) him), (mul_pos (mul_pos hq htm) hip), (mul_pos hr htp), (mul_pos (mul_pos hr htp) hism), (mul_pos (mul_pos hr hsp) him), (mul_pos (mul_pos hq htm) his), (mul_pos hq hM), (mul_pos (mul_pos (mul_pos (mul_pos hr hr) htp) htp) hsp), (mul_pos (mul_pos (mul_pos (mul_pos hr hq) htp) htp) hsp), (mul_pos (mul_pos (mul_pos hr hq) htp) hsp), (mul_pos (mul_pos hr htp) hB), (mul_pos (mul_pos (mul_pos hr hq) htp) him), (mul_pos (mul_pos hr hq) htp), (mul_pos (mul_pos (mul_pos hq hq) htm) hip)])
     | (right; refine ⟨by ring, by linarith [(mul_pos (mul_pos hr htm) hsp), (mul_pos (mul_pos hq htm) hsp), (mul_pos (mul_pos hr htp) htm), (mul_pos (mul_pos hq htp) htm), (mul_pos hq htm), (mul_pos hr hsp), (mul_pos (mul_pos hq htm) hT), (mul_pos htm hR), hR, (mul_pos (mul_pos hr htp) him), (mul_pos (mul_pos hq htm) hip), (mul_pos hr htp), (mul_pos (mul_pos hr htp) hism), (mul_pos (mul_pos hr hsp) him), (mul_pos (mul_pos hq htm) his), (mul_pos hq hM), (mul_pos (mul_pos (mul_pos (mul_pos hr hr) htp) htp) hsp), (mul_pos (mul_pos (mul_pos (mul_pos hr hq) htp) htp) hsp), (mul_pos (mul_pos (mul_pos hr hq) htp) hsp), (mul_pos (mul_pos hr htp) hB), (mul_pos (mul_pos (mul_pos hr hq) htp) him), (mul_pos (mul_pos hr hq) htp), (mul_pos (mul_pos (mul_pos hq hq) htm) hip)]⟩)
 
-theorem G2_C6_rest2 (tp tm sp sm hp hm kp km r q : ℝ)
+private theorem G2_C6_rest2 (tp tm sp sm hp hm kp km r q : ℝ)
     (htp : 0 < tp) (htp1 : tp < 1) (htm : 0 < tm) (htm1 : tm < 1) (hsp : 0 < sp) (hsp1 : sp < 1)
     (hsm : 0 < sm) (hsm1 : sm < 1) (hr : 0 < r) (hq : 0 < q)
     (ehp : hp = r * tp) (ehm : hm = q * tm) (ekp : kp = r * sp) (ekm : km = q * sm)
@@ -498,7 +498,7 @@ theorem G2_C6_rest2 (tp tm sp sm hp hm kp km r q : ℝ)
     | (left; linarith [(mul_pos (mul_pos hr htm) hsp), (mul_pos (mul_pos hq htm) hsp), (mul_pos (mul_pos hr htp) htm), (mul_pos (mul_pos hq htp) htm), (mul_pos hq htm), (mul_pos hr hsp), (mul_pos (mul_pos hr hsp) hsm), (mul_pos (mul_pos hq hsp) hsm), (mul_pos (mul_pos hq htm) hT), (mul_pos htm hR), hR, (mul_pos (mul_pos hq hsm) hT), (mul_pos hsm hR), (mul_pos (mul_pos hr htp) him), (mul_pos (mul_pos hq htm) hip), (mul_pos hr htp), (mul_pos (mul_pos hr htp) hism), (mul_pos (mul_pos hq hsm) hip), (mul_pos (mul_pos hr hsp) him), (mul_pos (mul_pos hq htm) his), (mul_pos hq hM), (mul_pos (mul_pos (mul_pos (mul_pos hr hr) htp) htp) hsp), (mul_pos (mul_pos (mul_pos (mul_pos hr hq) htp) htp) hsp), (mul_pos (mul_pos (mul_pos hr hq) htp) hsp), (mul_pos (mul_pos (mul_pos hq htm) hsm) hB), (mul_pos (mul_pos hr htp) hB), (mul_pos (mul_pos (mul_pos hr hq) htp) him), (mul_pos (mul_pos hr hq) htp), (mul_pos (mul_pos (mul_pos hq hq) htm) hip)])
     | (right; refine ⟨by ring, by linarith [(mul_pos (mul_pos hr htm) hsp), (mul_pos (mul_pos hq htm) hsp), (mul_pos (mul_pos hr htp) htm), (mul_pos (mul_pos hq htp) htm), (mul_pos hq htm), (mul_pos hr hsp), (mul_pos (mul_pos hr hsp) hsm), (mul_pos (mul_pos hq hsp) hsm), (mul_pos (mul_pos hq htm) hT), (mul_pos htm hR), hR, (mul_pos (mul_pos hq hsm) hT), (mul_pos hsm hR), (mul_pos (mul_pos hr htp) him), (mul_pos (mul_pos hq htm) hip), (mul_pos hr htp), (mul_pos (mul_pos hr htp) hism), (mul_pos (mul_pos hq hsm) hip), (mul_pos (mul_pos hr hsp) him), (mul_pos (mul_pos hq htm) his), (mul_pos hq hM), (mul_pos (mul_pos (mul_pos (mul_pos hr hr) htp) htp) hsp), (mul_pos (mul_pos (mul_pos (mul_pos hr hq) htp) htp) hsp), (mul_pos (mul_pos (mul_pos hr hq) htp) hsp), (mul_pos (mul_pos (mul_pos hq htm) hsm) hB), (mul_pos (mul_pos hr htp) hB), (mul_pos (mul_pos (mul_pos hr hq) htp) him), (mul_pos (mul_pos hr hq) htp), (mul_pos (mul_pos (mul_pos hq hq) htm) hip)]⟩)
 
-theorem G2_C6_rest4 (tp tm sp sm hp hm kp km r q : ℝ)
+private theorem G2_C6_rest4 (tp tm sp sm hp hm kp km r q : ℝ)
     (htp : 0 < tp) (htp1 : tp < 1) (htm : 0 < tm) (htm1 : tm < 1) (hsp : 0 < sp) (hsp1 : sp < 1)
  (hsm1 : sm < 1) (hr : 0 < r) (hq : 0 < q)
     (ehp : hp = r * tp) (ehm : hm = q * tm) (ekp : kp = r * sp) (ekm : km = q * sm)
@@ -533,7 +533,7 @@ theorem G2_C6_rest4 (tp tm sp sm hp hm kp km r q : ℝ)
     | (left; linarith [(mul_pos (mul_pos hr htm) hsp), (mul_pos (mul_pos hq htm) hsp), (mul_pos (mul_pos hr htp) htm), (mul_pos (mul_pos hq htp) htm), (mul_pos hq htm), (mul_pos hr hsp), (mul_pos (mul_pos hq htm) hT), (mul_pos htm hR), hR, (mul_pos (mul_pos hr htp) him), (mul_pos (mul_pos hq htm) hip), (mul_pos hr htp), (mul_pos (mul_pos hr htp) hism), (mul_pos (mul_pos hr hsp) him), (mul_pos (mul_pos hq htm) his), (mul_pos hq hM), (mul_pos (mul_pos (mul_pos (mul_pos hr hr) htp) htp) hsp), (mul_pos (mul_pos (mul_pos (mul_pos hr hq) htp) htp) hsp), (mul_pos (mul_pos (mul_pos hr hq) htp) hsp), (mul_pos (mul_pos hr htp) hB), (mul_pos (mul_pos (mul_pos hr hq) htp) him), (mul_pos (mul_pos hr hq) htp), (mul_pos (mul_pos (mul_pos hq hq) htm) hip)])
     | (right; refine ⟨by ring, by linarith [(mul_pos (mul_pos hr htm) hsp), (mul_pos (mul_pos hq htm) hsp), (mul_pos (mul_pos hr htp) htm), (mul_pos (mul_pos hq htp) htm), (mul_pos hq htm), (mul_pos hr hsp), (mul_pos (mul_pos hq htm) hT), (mul_pos htm hR), hR, (mul_pos (mul_pos hr htp) him), (mul_pos (mul_pos hq htm) hip), (mul_pos hr htp), (mul_pos (mul_pos hr htp) hism), (mul_pos (mul_pos hr hsp) him), (mul_pos (mul_pos hq htm) his), (mul_pos hq hM), (mul_pos (mul_pos (mul_pos (mul_pos hr hr) htp) htp) hsp), (mul_pos (mul_pos (mul_pos (mul_pos hr hq) htp) htp) hsp), (mul_pos (mul_pos (mul_pos hr hq) htp) hsp), (mul_pos (mul_pos hr htp) hB), (mul_pos (mul_pos (mul_pos hr hq) htp) him), (mul_pos (mul_pos hr hq) htp), (mul_pos (mul_pos (mul_pos hq hq) htm) hip)]⟩)
 
-theorem G2_C5z_cyc (tp tm sp sm hp hm kp km r q e : ℝ)
+private theorem G2_C5z_cyc (tp tm sp sm hp hm kp km r q e : ℝ)
     (htp : 0 < tp) (htp1 : tp < 1) (htm : 0 < tm) (htm1 : tm < 1) (hsp : 0 < sp) (hsp1 : sp < 1)
  (hsm1 : sm < 1) (hr : 0 < r) (hq : 0 < q) (he : 0 < e)
     (ehp : hp = r * tp) (ehm : hm = q * tm) (ekp : kp = (r + e) * sp) (ekm : km = q * sm)
@@ -570,7 +570,7 @@ theorem G2_C5z_cyc (tp tm sp sm hp hm kp km r q e : ℝ)
     first
     | (left; linarith [(mul_pos (mul_pos hr htm) hsp), (mul_pos (mul_pos he htm) hsp), (mul_pos (mul_pos hq htm) hsp), (mul_pos (mul_pos hr htp) htm), (mul_pos (mul_pos hq htp) htm), (mul_pos hq htm), (mul_pos hr hsp), (mul_pos he hsp), (mul_pos (mul_pos hq htm) hT), (mul_pos htm hR), (mul_pos (mul_pos (mul_pos he hsp) htp) him), hR, (mul_pos (mul_pos (mul_pos he hsp) htp) hism), (mul_pos (mul_pos hr htp) him), (mul_pos (mul_pos hq htm) hip), (mul_pos hr htp), (mul_pos (mul_pos hr htp) hism), (mul_pos (mul_pos hr hsp) him), (mul_pos (mul_pos he hsp) him), (mul_pos (mul_pos hq htm) his), (mul_pos hq hM), (mul_pos (mul_pos he htp) hsp), (mul_pos (mul_pos (mul_pos (mul_pos hr hr) htp) htp) hsp), (mul_pos (mul_pos (mul_pos (mul_pos hr hq) htp) htp) hsp), (mul_pos (mul_pos (mul_pos hr hq) htp) hsp), (mul_pos (mul_pos hr htp) hB), (mul_pos (mul_pos (mul_pos hr hq) htp) him), (mul_pos (mul_pos hr hq) htp), (mul_pos (mul_pos (mul_pos hq hq) htm) hip)])
 
-theorem G2_C5z_rest2 (tp tm sp sm hp hm kp km r q e : ℝ)
+private theorem G2_C5z_rest2 (tp tm sp sm hp hm kp km r q e : ℝ)
     (htp : 0 < tp) (htp1 : tp < 1) (htm : 0 < tm) (htm1 : tm < 1) (hsp : 0 < sp) (hsp1 : sp < 1)
     (hsm : 0 < sm) (hsm1 : sm < 1) (hr : 0 < r) (hq : 0 < q) (he : 0 < e)
     (ehp : hp = r * tp) (ehm : hm = q * tm) (ekp : kp = (r + e) * sp) (ekm : km = q * sm)
@@ -605,7 +605,7 @@ theorem G2_C5z_rest2 (tp tm sp sm hp hm kp km r q e : ℝ)
     | (left; linarith [(mul_pos (mul_pos hr htm) hsp), (mul_pos (mul_pos he htm) hsp), (mul_pos (mul_pos hq htm) hsp), (mul_pos (mul_pos hr htp) htm), (mul_pos (mul_pos hq htp) htm), (mul_pos hq htm), (mul_pos hr hsp), (mul_pos he hsp), (mul_pos (mul_pos hr hsp) hsm), (mul_pos (mul_pos he hsp) hsm), (mul_pos (mul_pos hq hsp) hsm), (mul_pos (mul_pos hq htm) hT), (mul_pos htm hR), (mul_pos (mul_pos (mul_pos he hsp) htp) him), hR, (mul_pos (mul_pos hq hsm) hT), (mul_pos hsm hR), (mul_pos (mul_pos (mul_pos he hsp) htp) hism), (mul_pos (mul_pos hr htp) him), (mul_pos (mul_pos hq htm) hip), (mul_pos hr htp), (mul_pos (mul_pos hr htp) hism), (mul_pos (mul_pos hq hsm) hip), (mul_pos (mul_pos hr hsp) him), (mul_pos (mul_pos he hsp) him), (mul_pos (mul_pos hq htm) his), (mul_pos hq hM), (mul_pos (mul_pos he htp) hsp), (mul_pos (mul_pos (mul_pos (mul_pos hr hr) htp) htp) hsp), (mul_pos (mul_pos (mul_pos (mul_pos hr hq) htp) htp) hsp), (mul_pos (mul_pos (mul_pos hr hq) htp) hsp), (mul_pos (mul_pos (mul_pos hq htm) hsm) hB), (mul_pos (mul_pos hr htp) hB), (mul_pos (mul_pos (mul_pos hr hq) htp) him), (mul_pos (mul_pos hr hq) htp), (mul_pos (mul_pos (mul_pos hq hq) htm) hip)])
     | (right; refine ⟨by ring, by linarith [(mul_pos (mul_pos hr htm) hsp), (mul_pos (mul_pos he htm) hsp), (mul_pos (mul_pos hq htm) hsp), (mul_pos (mul_pos hr htp) htm), (mul_pos (mul_pos hq htp) htm), (mul_pos hq htm), (mul_pos hr hsp), (mul_pos he hsp), (mul_pos (mul_pos hr hsp) hsm), (mul_pos (mul_pos he hsp) hsm), (mul_pos (mul_pos hq hsp) hsm), (mul_pos (mul_pos hq htm) hT), (mul_pos htm hR), (mul_pos (mul_pos (mul_pos he hsp) htp) him), hR, (mul_pos (mul_pos hq hsm) hT), (mul_pos hsm hR), (mul_pos (mul_pos (mul_pos he hsp) htp) hism), (mul_pos (mul_pos hr htp) him), (mul_pos (mul_pos hq htm) hip), (mul_pos hr htp), (mul_pos (mul_pos hr htp) hism), (mul_pos (mul_pos hq hsm) hip), (mul_pos (mul_pos hr hsp) him), (mul_pos (mul_pos he hsp) him), (mul_pos (mul_pos hq htm) his), (mul_pos hq hM), (mul_pos (mul_pos he htp) hsp), (mul_pos (mul_pos (mul_pos (mul_pos hr hr) htp) htp) hsp), (mul_pos (mul_pos (mul_pos (mul_pos hr hq) htp) htp) hsp), (mul_pos (mul_pos (mul_pos hr hq) htp) hsp), (mul_pos (mul_pos (mul_pos hq htm) hsm) hB), (mul_pos (mul_pos hr htp) hB), (mul_pos (mul_pos (mul_pos hr hq) htp) him), (mul_pos (mul_pos hr hq) htp), (mul_pos (mul_pos (mul_pos hq hq) htm) hip)]⟩)
 
-theorem G2_C5z_rest4 (tp tm sp sm hp hm kp km r q e : ℝ)
+private theorem G2_C5z_rest4 (tp tm sp sm hp hm kp km r q e : ℝ)
     (htp : 0 < tp) (htp1 : tp < 1) (htm : 0 < tm) (htm1 : tm < 1) (hsp : 0 < sp) (hsp1 : sp < 1)
  (hsm1 : sm < 1) (hr : 0 < r) (hq : 0 < q) (he : 0 < e)
     (ehp : hp = r * tp) (ehm : hm = q * tm) (ekp : kp = (r + e) * sp) (ekm : km = q * sm)
@@ -691,7 +691,7 @@ theorem t31_C5z (hα : F.a12 < F.a11) (hm : F.S.am = F.S.cm) (hp : F.S.ap < F.S.
     exact Q5v_eventually (z := zz) (w := ww) (Or.inl e1) (Or.inl e3) (Or.inl e4) (Or.inl e5)
 
 /-- **C5** (`a+ = c+`, `a- < c-`, `a+ < b-`). -/
-theorem t31_C5 (hα : F.a12 < F.a11) (hp : F.S.ap = F.S.cp) (hm : F.S.am < F.S.cm)
+private theorem t31_C5 (hα : F.a12 < F.a11) (hp : F.S.ap = F.S.cp) (hm : F.S.am < F.S.cm)
     (hb : F.S.ap < F.S.bm) : IsRupert (Finset.univ.image x) :=
   rupert_of_z (F.zFrame.t31_C5z hα hp hm hb)
 
@@ -745,7 +745,7 @@ theorem t31_C6 (hα : F.a12 < F.a11) (hp : F.S.ap = F.S.cp) (hm : F.S.am = F.S.c
 
 /-- Statement helper for `tB_merged`: the points of the rim and the tilt, in raw reals
 (`hp = r tp`, `hm = r (1 - tm)`, `kp = (r + e) sp`). -/
-theorem G3_cyc (tp tm sp sm hp hm kp km r e : ℝ)
+private theorem G3_cyc (tp tm sp sm hp hm kp km r e : ℝ)
     (htp : 0 < tp) (htp1 : tp < 1) (htm1 : tm < 1) (hsp : 0 < sp) (hsp1 : sp < 1)
  (hsm1 : sm < 1) (hr : 0 < r) (he : 0 < e)
     (ehp : hp = r * tp) (ehm : hm = r * (1 - tm)) (ekp : kp = (r + e) * sp)
@@ -774,7 +774,7 @@ theorem G3_cyc (tp tm sp sm hp hm kp km r e : ℝ)
     first
     | (left; linarith [(mul_pos htp hr), (mul_pos (mul_pos htp hsp) hr), (mul_pos (mul_pos htp hsp) he), (mul_pos htp hK), (mul_pos (mul_pos (mul_pos htp hsp) hr) hism), (mul_pos (mul_pos (mul_pos htp hsp) he) hism), (mul_pos (mul_pos htp hr) hr), (mul_pos (mul_pos hr hr) him), (mul_pos (mul_pos hr he) him), (mul_pos (mul_pos (mul_pos htp hsp) hr) he), (mul_pos (mul_pos htp hr) he), (mul_pos htp (mul_pos hr hr)), (mul_pos (mul_pos htp hr) hr), (mul_pos hr hr)])
 
-theorem G3_rest2 (tp tm sp sm hp hm kp km r e : ℝ)
+private theorem G3_rest2 (tp tm sp sm hp hm kp km r e : ℝ)
     (htp : 0 < tp) (htp1 : tp < 1) (htm1 : tm < 1) (hsp : 0 < sp) (hsp1 : sp < 1)
     (hsm : 0 < sm) (hsm1 : sm < 1) (hkm : 0 < km) (hr : 0 < r) (he : 0 < e)
     (ehp : hp = r * tp) (ehm : hm = r * (1 - tm)) (ekp : kp = (r + e) * sp)
@@ -800,7 +800,7 @@ theorem G3_rest2 (tp tm sp sm hp hm kp km r e : ℝ)
     first
     | (left; linarith [(mul_pos htp hr), (mul_pos (mul_pos htp hsp) hr), (mul_pos (mul_pos htp hsp) he), (mul_pos (mul_pos htp hsm) hr), (mul_pos htp hK), (mul_pos (mul_pos (mul_pos htp hsp) hr) hism), (mul_pos (mul_pos (mul_pos htp hsp) he) hism), (mul_pos (mul_pos htp hkm) his), (mul_pos (mul_pos (mul_pos htp hsp) hsm) hr), (mul_pos (mul_pos (mul_pos htp hsp) hsm) he), (mul_pos (mul_pos htp hsp) hkm), (mul_pos (mul_pos htp hr) hr), (mul_pos (mul_pos hr hr) him), (mul_pos (mul_pos hr he) him), (mul_pos (mul_pos (mul_pos htp hsp) hr) he), (mul_pos (mul_pos htp hsm) (mul_pos hr hr)), (mul_pos (mul_pos htp hsm) (mul_pos hr he)), (mul_pos (mul_pos htp hr) hkm), (mul_pos hr hkm), (mul_pos (mul_pos htp hr) he), (mul_pos htp (mul_pos hr hr)), (mul_pos (mul_pos htp hr) hr), (mul_pos hr hr)])
 
-theorem G3_rest5 (tp tm sp sm hp hm kp km r e : ℝ)
+private theorem G3_rest5 (tp tm sp sm hp hm kp km r e : ℝ)
     (htp : 0 < tp) (htp1 : tp < 1) (htm1 : tm < 1) (hsp : 0 < sp) (hsp1 : sp < 1)
  (hsm1 : sm < 1) (hr : 0 < r) (he : 0 < e)
     (ehp : hp = r * tp) (ehm : hm = r * (1 - tm)) (ekp : kp = (r + e) * sp)
@@ -827,7 +827,7 @@ theorem G3_rest5 (tp tm sp sm hp hm kp km r e : ℝ)
     | (left; linarith [(mul_pos htp hr), (mul_pos (mul_pos htp hsp) hr), (mul_pos (mul_pos htp hsp) he), (mul_pos htp hK), (mul_pos (mul_pos (mul_pos htp hsp) hr) hism), (mul_pos (mul_pos (mul_pos htp hsp) he) hism), (mul_pos (mul_pos htp hr) hr), (mul_pos (mul_pos hr hr) him), (mul_pos (mul_pos hr he) him), (mul_pos (mul_pos (mul_pos htp hsp) hr) he), (mul_pos (mul_pos htp hr) he), (mul_pos htp (mul_pos hr hr)), (mul_pos (mul_pos htp hr) hr), (mul_pos hr hr)])
     | (right; refine ⟨by ring, by linarith [(mul_pos htp hr), (mul_pos (mul_pos htp hsp) hr), (mul_pos (mul_pos htp hsp) he), (mul_pos htp hK), (mul_pos (mul_pos (mul_pos htp hsp) hr) hism), (mul_pos (mul_pos (mul_pos htp hsp) he) hism), (mul_pos (mul_pos htp hr) hr), (mul_pos (mul_pos hr hr) him), (mul_pos (mul_pos hr he) him), (mul_pos (mul_pos (mul_pos htp hsp) hr) he), (mul_pos (mul_pos htp hr) he), (mul_pos htp (mul_pos hr hr)), (mul_pos (mul_pos htp hr) hr), (mul_pos hr hr)]⟩)
 
-theorem G3_rest6 (tp tm sp sm hp hm kp km r e : ℝ)
+private theorem G3_rest6 (tp tm sp sm hp hm kp km r e : ℝ)
     (htp : 0 < tp) (htp1 : tp < 1) (htm1 : tm < 1) (hsp : 0 < sp) (hsp1 : sp < 1)
  (hsm1 : sm < 1) (hr : 0 < r) (he : 0 < e)
     (ehp : hp = r * tp) (ehm : hm = r * (1 - tm)) (ekp : kp = (r + e) * sp)
@@ -906,7 +906,7 @@ theorem tBz_merged (hα : F.a12 < F.a11) (hab : F.S.am = F.S.bp) (hc : F.S.am < 
 /-! ### Group 4: Theorem 4 (`A12 = A11`) -/
 
 /-- At `A12 = A11`, `g12 = A11 (1 - t+)^2 + g h+^2 > 0`. -/
-theorem g12_pos_of_eq (heq : F.a12 = F.a11) : 0 < F.g12 := by
+private theorem g12_pos_of_eq (heq : F.a12 = F.a11) : 0 < F.g12 := by
   have hA11 : 0 < F.a11 := lt_of_lt_of_le F.A12_pos F.A12_le_A11
   have hgg : 0 < F.gg := F.g_pos
   have h1 := F.S.tp_lt; have h2 := F.S.hp_pos
@@ -915,7 +915,7 @@ theorem g12_pos_of_eq (heq : F.a12 = F.a11) : 0 < F.g12 := by
   nlinarith [mul_pos hA11 (mul_pos (sub_pos.2 h1) (sub_pos.2 h1)), mul_pos hgg (mul_pos h2 h2)]
 
 /-- `g12` of the `Z`-image at `A12 = A11`. -/
-theorem zFrame_g12_pos_of_eq (heq : F.a12 = F.a11) : 0 < F.zFrame.g12 :=
+private theorem zFrame_g12_pos_of_eq (heq : F.a12 = F.a11) : 0 < F.zFrame.g12 :=
   F.zFrame.g12_pos_of_eq heq
 
 /-- `tA1` at `A12 = A11`, `a- < b+`. -/

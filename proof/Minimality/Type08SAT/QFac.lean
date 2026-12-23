@@ -39,7 +39,7 @@ def chk45 (kind key e1 e2 A : Nat) (cl : List LitW) : Bool :=
   anyCovW cl (rows45 kind key e1 e2 A)
 
 /-- `kapS` tells the truth. -/
-theorem kapS_sound {g : Geo} (hO : OriOK g) {A e1 e2 : Nat} (h : oppSides A e1 e2 = true ∨ Aconst A e1 e2 ≠ 0) :
+private theorem kapS_sound {g : Geo} (hO : OriOK g) {A e1 e2 : Nat} (h : oppSides A e1 e2 = true ∨ Aconst A e1 e2 ≠ 0) :
     Sg3 (rho g) (kapS A e1 e2) (det3 (g.dv e1) (g.dv e2) (g.N A)) := by
   unfold kapS
   by_cases ho : oppSides A e1 e2 = true
@@ -50,7 +50,7 @@ theorem kapS_sound {g : Geo} (hO : OriOK g) {A e1 e2 : Nat} (h : oppSides A e1 e
     exact Sg3_of_mulpos (rho_proper g) (Aconst_sound hO A e1 e2 (h.resolve_left ho))
 
 /-- `facU` tells the truth. -/
-theorem facU_sound {g : Geo} (hG : GeoOK g) {kind key A : Nat} (hA : A < 7)
+private theorem facU_sound {g : Geo} (hG : GeoOK g) {kind key A : Nat} (hA : A < 7)
     (h : (kind = 0 ∧ key < 30) ∨ (kind = 1 ∧ key / 32 < 7 ∧ key % 32 < 21)) :
     Sg3 (rho g) (facU kind key A) ⟪g.N A, qvVec g kind key⟫ := by
   rcases h with ⟨rfl, hk⟩ | ⟨rfl, ht, hf⟩

@@ -17,7 +17,7 @@ open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt
 section
 variable {x : Fin 7 → ℝ³}
 
-theorem span3_aux (e4 e5 e6 : ℝ³) (hD : det3 e4 e5 e6 ≠ 0) (w : ℝ³) :
+private theorem span3_aux (e4 e5 e6 : ℝ³) (hD : det3 e4 e5 e6 ≠ 0) (w : ℝ³) :
     ∃ a b c : ℝ, w = a • e4 + b • e5 + c • e6 := by
   refine ⟨det3 w e5 e6 / det3 e4 e5 e6, det3 e4 w e6 / det3 e4 e5 e6,
     det3 e4 e5 w / det3 e4 e5 e6, ?_⟩
@@ -26,11 +26,11 @@ theorem span3_aux (e4 e5 e6 : ℝ³) (hD : det3 e4 e5 e6 ≠ 0) (w : ℝ³) :
   field_simp
   fin_cases i <;> simp only [det3_expand, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk] <;> ring
 
-theorem inner_comb3 (N e4 e5 e6 u : ℝ³) (a b c : ℝ) (h : u = a • e4 + b • e5 + c • e6) :
+private theorem inner_comb3 (N e4 e5 e6 u : ℝ³) (a b c : ℝ) (h : u = a • e4 + b • e5 + c • e6) :
     ⟪N, u⟫ = a * ⟪N, e4⟫ + b * ⟪N, e5⟫ + c * ⟪N, e6⟫ := by
   rw [h]; simp only [inner_add_right, inner_smul_right]
 
-theorem facetG_b (F : S0xFac 9 s0x_S24 x) (a b c : ℝ)
+private theorem facetG_b (F : S0xFac 9 s0x_S24 x) (a b c : ℝ)
     (h1 : x 1 - x 0 = a • (x 4 - x 0) + b • (x 5 - x 0) + c • (x 6 - x 0))
     (hG4 : ⟪F.N 6, x 4 - x 0⟫ = 0) (hG6 : ⟪F.N 6, x 6 - x 0⟫ = 0) : b < 1 := by
   have z0 := F.zero 6 5 (by decide)
@@ -43,7 +43,7 @@ theorem facetG_b (F : S0xFac 9 s0x_S24 x) (a b c : ℝ)
   rw [z0] at i5
   nlinarith
 
-theorem facetC_i (F : S0xFac 9 s0x_S24 x) (a b c p r : ℝ) (hr0 : 0 < r)
+private theorem facetC_i (F : S0xFac 9 s0x_S24 x) (a b c p r : ℝ) (hr0 : 0 < r)
     (h1 : x 1 - x 0 = a • (x 4 - x 0) + b • (x 5 - x 0) + c • (x 6 - x 0))
     (h2 : x 2 - x 0 = p • (x 4 - x 0) + (1:ℝ) • (x 5 - x 0) + r • (x 6 - x 0)) :
     0 < r * a - c * p := by
@@ -73,7 +73,7 @@ theorem facetC_i (F : S0xFac 9 s0x_S24 x) (a b c p r : ℝ) (hr0 : 0 < r)
   by_contra hh; push Not at hh
   nlinarith
 
-theorem facetH (F : S0xFac 9 s0x_S24 x) (s a b c p r al : ℝ) (hal : 0 < al) (hp : p = s - al)
+private theorem facetH (F : S0xFac 9 s0x_S24 x) (s a b c p r al : ℝ) (hal : 0 < al) (hp : p = s - al)
     (h1 : x 1 - x 0 = a • (x 4 - x 0) + b • (x 5 - x 0) + c • (x 6 - x 0))
     (h2 : x 2 - x 0 = p • (x 4 - x 0) + (1:ℝ) • (x 5 - x 0) + r • (x 6 - x 0))
     (h3 : x 3 - x 0 = s • (x 4 - x 0) + (1:ℝ) • (x 5 - x 0) + (0:ℝ) • (x 6 - x 0)) :
@@ -115,7 +115,7 @@ theorem facetH (F : S0xFac 9 s0x_S24 x) (s a b c p r al : ℝ) (hal : 0 < al) (h
   rw [hl2] at this
   nlinarith
 
-theorem real_final (a b c p r al s q46 q66 : ℝ) (hs : 0 < s) (hp : p = s - al)
+private theorem real_final (a b c p r al s q46 q66 : ℝ) (hs : 0 < s) (hp : p = s - al)
     (hsal : s < al) (hr0 : 0 < r) (hq : q46 ≤ 0) (q66p : 0 < q66)
     (hb1 : b < 1) (hi : 0 < r * a - c * p)
     (hii : a * r + b * (al - s * r) + c * al - al < 0)
@@ -134,7 +134,7 @@ theorem real_final (a b c p r al s q46 q66 : ℝ) (hs : 0 < s) (hp : p = s - al)
   by_contra hh; push Not at hh
   nlinarith
 
-theorem sign_core (F : S0xFac 9 s0x_S24 x) {s : ℝ} (hs : 0 < s)
+private theorem sign_core (F : S0xFac 9 s0x_S24 x) {s : ℝ} (hs : 0 < s)
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + (1:ℝ) • (x 5 - x 0))
     (hE0 : ⟪F.N 4, x 3 - x 2⟫ = 0)
     (h5 : ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫)
@@ -179,7 +179,7 @@ theorem sign_core (F : S0xFac 9 s0x_S24 x) {s : ℝ} (hs : 0 < s)
   have : 0 < al * ⟪F.N 7, x 5 - x 0⟫ := by rw [hn5]; exact mul_pos hm hk
   exact pos_of_mul_pos_right this hal.le
 
-theorem midG0SeamRT1H_proof : MidG0SeamRT1H := by
+private theorem midG0SeamRT1H_proof : MidG0SeamRT1H := by
   intro x F s t hM hg h5 h60 ht ha5 ha0 h30 h40 h12 hq h1s
   obtain ⟨⟨⟨hO02, hO06, _⟩, _, _, _, hs, ht0, hx3, _⟩, _⟩ := hM
   have hE0 := mid_hE0 F hg

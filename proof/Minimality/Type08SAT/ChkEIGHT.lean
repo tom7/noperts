@@ -26,7 +26,7 @@ namespace Minimality.H08K.SAT
 open Minimality.H08T.SAT Minimality.H16T.SAT Minimality.H08.SAT Minimality.H29.SAT
 
 /-- Every row of the core passes the check. -/
-theorem allOKEIGHT : ∀ ch ∈ rowsEIGHT, ∀ n ∈ ch, rowSK [] clausesEIGHT chunksEIGHT n = true := by
+private theorem allOKEIGHT : ∀ ch ∈ rowsEIGHT, ∀ n ∈ ch, rowSK [] clausesEIGHT chunksEIGHT n = true := by
   intro ch hch n hn
   simp only [rowsEIGHT, List.mem_cons, List.not_mem_nil, or_false] at hch
   rcases hch with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
@@ -55,7 +55,7 @@ theorem allOKEIGHT : ∀ ch ∈ rowsEIGHT, ∀ n ∈ ch, rowSK [] clausesEIGHT c
 variable {x : Fin 7 → ℝ³}
 
 /-- The three class clauses hold for a solid that is not a right prism. -/
-theorem clausesEIGHT_true (F : S0xFac 7 f08 x) (h : NotPrism x) :
+private theorem clausesEIGHT_true (F : S0xFac 7 f08 x) (h : NotPrism x) :
     ∀ C ∈ clausesEIGHT, HoldsW (rhoW (geoF F)) C := by
   obtain ⟨h1, h2, h3⟩ := h
   have v0 : (geoF F).vv 0 = x 0 - x 1 := vv_geoF F 0 (by decide) rfl rfl

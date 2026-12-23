@@ -77,7 +77,7 @@ theorem dne {g : Geo} (hF : FacOK g) (p q f : Nat) (hq : q < 7) (hp : inF f p = 
 def nlS (a p q s' c : Nat) : S3 := mul3 (cS (-(oriv a p q s'))) (fup3 c p q)
 
 /-- **The product of a constant and a facing along a shared edge**, three valued. -/
-theorem nl_core3 {g : Geo} (hF : FacOK g) (hO : OriOK g) (a b c p q r' s' : Nat)
+private theorem nl_core3 {g : Geo} (hF : FacOK g) (hO : OriOK g) (a b c p q r' s' : Nat)
     (hpa : inF a p = true) (hqa : inF a q = true) (hpb : inF b p = true) (hqb : inF b q = true)
     (hrb : inF b r' = true) (hra : inF a r' = false) (hsa : inF a s' = true) (hsb : inF b s' = false)
     (hr7 : r' < 7) (hs7 : s' < 7) (hp7 : p < 7) (hq7 : q < 7)
@@ -106,7 +106,7 @@ def nlChk (a b c p q r' s' : Nat) (ent : S3) : Bool :=
   decide (ent = nlS a p q s' c)
 
 /-- **A checked normal-table key is true** (for the rotation `a b c` of the key). -/
-theorem nl_chk3 {g : Geo} (hF : FacOK g) (hO : OriOK g) (a b c p q r' s' : Nat) (ent : S3)
+private theorem nl_chk3 {g : Geo} (hF : FacOK g) (hO : OriOK g) (a b c p q r' s' : Nat) (ent : S3)
     (h : nlChk a b c p q r' s' ent = true) :
     Sg3 (rho g) ent (det3 (g.N a) (g.N b) (g.N c)) := by
   simp only [nlChk, Bool.and_eq_true, Bool.not_eq_true', decide_eq_true_eq, List.any_eq_true,

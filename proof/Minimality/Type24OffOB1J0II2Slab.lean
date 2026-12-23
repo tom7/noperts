@@ -31,12 +31,12 @@ variable {x : Fin 7 → ℝ³}
 /-! ### Helper lemmas (j0close3) -/
 
 open Filter Topology in
-theorem jc_ev_lt {f : ℝ → ℝ} (hf : Continuous f) (h : f 0 < 0) : ∀ᶠ ε in 𝓝[>] (0 : ℝ), f ε < 0 :=
+private theorem jc_ev_lt {f : ℝ → ℝ} (hf : Continuous f) (h : f 0 < 0) : ∀ᶠ ε in 𝓝[>] (0 : ℝ), f ε < 0 :=
   Filter.Eventually.filter_mono nhdsWithin_le_nhds
     (hf.continuousAt.eventually_lt continuousAt_const h)
 
 open Filter Topology in
-theorem jc_ev_inner (p q a b : ℝ³) (h : ⟪p, b⟫ < ⟪q, b⟫) :
+private theorem jc_ev_inner (p q a b : ℝ³) (h : ⟪p, b⟫ < ⟪q, b⟫) :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ), ⟪p, b + ε • (-a)⟫ < ⟪q, b + ε • (-a)⟫ := by
   have hcu : Continuous (fun ε : ℝ => b + ε • (-a)) := by fun_prop
   have h1 : Continuous (fun ε : ℝ => ⟪p, b + ε • (-a)⟫) := continuous_const.inner hcu
@@ -44,14 +44,14 @@ theorem jc_ev_inner (p q a b : ℝ³) (h : ⟪p, b⟫ < ⟪q, b⟫) :
   exact Filter.Eventually.filter_mono nhdsWithin_le_nhds
     (h1.continuousAt.eventually_lt h2.continuousAt (by simpa using h))
 
-theorem jc_det3_comb (ea eb ec : ℝ³) (a0 a1 a2 b0 b1 b2 c0 c1 c2 : ℝ) :
+private theorem jc_det3_comb (ea eb ec : ℝ³) (a0 a1 a2 b0 b1 b2 c0 c1 c2 : ℝ) :
     det3 (a0 • ea + a1 • eb + a2 • ec) (b0 • ea + b1 • eb + b2 • ec)
         (c0 • ea + c1 • eb + c2 • ec) =
       (a0 * (b1 * c2 - b2 * c1) - a1 * (b0 * c2 - b2 * c0) + a2 * (b0 * c1 - b1 * c0)) *
         det3 ea eb ec := by
   simp only [det3_expand, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]; ring
 
-theorem jc_delta {a b c : ℝ³} (hab : ⟪a, b⟫ = 0) (hac : ⟪a, c⟫ = 0) (hbc : ⟪b, c⟫ = 0)
+private theorem jc_delta {a b c : ℝ³} (hab : ⟪a, b⟫ = 0) (hac : ⟪a, c⟫ = 0) (hbc : ⟪b, c⟫ = 0)
     (ha : 0 < ⟪a, a⟫) (hb : 0 < ⟪b, b⟫) (hc : 0 < ⟪c, c⟫) : det3 a b c ≠ 0 := by
   have g := Minimality.T24.Q45.gram_decomp a b c c
   have hca : ⟪c, a⟫ = 0 := by rw [real_inner_comm]; exact hac

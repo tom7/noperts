@@ -273,12 +273,12 @@ theorem tie_core_right {ι : Type*} (J : Finset ι) (l ζ M P X1 X2 T : ι → �
   have hμ' : μ = 0 := le_antisymm (hμ.trans (by rw [hν]; simp)) hμ0
   refine ⟨fun j hj => (sum_eq_zero_iff_of_nonneg hl).mp hμ' j hj, ?_, ?_, ?_, ?_⟩ <;> linarith
 
-theorem inner_cross_swap (b F w : ℝ³) : ⟪cross b F, w⟫ = ⟪F, cross w b⟫ := by
+private theorem inner_cross_swap (b F w : ℝ³) : ⟪cross b F, w⟫ = ⟪F, cross w b⟫ := by
   simp only [cross, PiLp.inner_apply, Fin.sum_univ_three]; simp; ring
 
 /-- The torque about `b` of the edge generator `(b - a) × w` placed at `a` is
 `|(b - a) × w|² ≥ 0`. -/
-theorem torque_edge_nonneg (a b w : ℝ³) : 0 ≤ ⟪cross (a - b) (cross (b - a) w), w⟫ := by
+private theorem torque_edge_nonneg (a b w : ℝ³) : 0 ≤ ⟪cross (a - b) (cross (b - a) w), w⟫ := by
   have e : ⟪cross (a - b) (cross (b - a) w), w⟫ = ⟪cross (b - a) w, cross (b - a) w⟫ := by
     simp only [cross, PiLp.inner_apply, Fin.sum_univ_three]; simp; ring
   rw [e]; exact real_inner_self_nonneg
@@ -436,7 +436,7 @@ theorem tie_no_forces_at_right (V X : Finset ℝ³) (w a b a0 b1 m p : ℝ³) (n
 
 /-- At a right angle at `a` (`⟪a - b, a0 - a⟫ = 0`) the torque about `b` of
 `a`'s side generator is `⟪a0 - a, w⟫ ⟪b - a, w⟫`. -/
-theorem torque_side_right (a b a0 w : ℝ³) (h : ⟪a - b, a0 - a⟫ = 0) :
+private theorem torque_side_right (a b a0 w : ℝ³) (h : ⟪a - b, a0 - a⟫ = 0) :
     ⟪cross (a - b) (cross w (a0 - a)), w⟫ = ⟪a0 - a, w⟫ * ⟪b - a, w⟫ := by
   have e : ⟪cross (a - b) (cross w (a0 - a)), w⟫ =
       ⟪a - b, a0 - a⟫ * ⟪w, w⟫ - ⟪a0 - a, w⟫ * ⟪a - b, w⟫ := by
@@ -444,12 +444,12 @@ theorem torque_side_right (a b a0 w : ℝ³) (h : ⟪a - b, a0 - a⟫ = 0) :
   rw [e, h, zero_mul, zero_sub, show a - b = -(b - a) by abel, inner_neg_left]
   ring
 
-theorem continuous_tgen_torque_at (nb0 nb1 : ℝ³ → ℝ³) (v b : ℝ³) (j : ℝ³ × Bool) :
+private theorem continuous_tgen_torque_at (nb0 nb1 : ℝ³ → ℝ³) (v b : ℝ³) (j : ℝ³ × Bool) :
     Continuous fun ε : ℝ => ⟪cross (j.1 - b) (tgen nb0 nb1 (tw v ε) j), tw v ε⟫ := by
   unfold tgen; split_ifs <;> (simp only [cross, tw, PiLp.inner_apply, Fin.sum_univ_three]; fun_prop)
 
 /-- Eventual bounds for the corner generators' torques about `b`. -/
-theorem ev_gen_torque_bounds (J : Finset (ℝ³ × Bool)) (nb0 nb1 : ℝ³ → ℝ³) (v b : ℝ³) :
+private theorem ev_gen_torque_bounds (J : Finset (ℝ³ × Bool)) (nb0 nb1 : ℝ³ → ℝ³) (v b : ℝ³) :
     ∃ K0 : ℝ, 0 ≤ K0 ∧ ∀ᶠ ε in 𝓝[>] (0 : ℝ), ∀ j ∈ J,
       |⟪cross (j.1 - b) (tgen nb0 nb1 (tw v ε) j), tw v ε⟫| ≤ K0 := by
   classical
@@ -460,7 +460,7 @@ theorem ev_gen_torque_bounds (J : Finset (ℝ³ × Bool)) (nb0 nb1 : ℝ³ → �
   exact single_le_sum (f := fun j => |⟪cross (j.1 - b) (tgen nb0 nb1 (tw v 0) j), tw v 0⟫| + 1)
     (fun _ _ => by positivity) hj
 
-theorem continuous_det2 (v a b b1 : ℝ³) :
+private theorem continuous_det2 (v a b b1 : ℝ³) :
     Continuous fun ε : ℝ => cross (b - a) (tw v ε) 0 * cross (b1 - b) (tw v ε) 1 -
       cross (b - a) (tw v ε) 1 * cross (b1 - b) (tw v ε) 0 := by
   simp only [cross, tw]; simp; fun_prop

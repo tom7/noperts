@@ -37,13 +37,13 @@ noncomputable def frF4 (F : S0xFac 9 s0x_S24 x) : ℝ³ :=
 /-- The f4-tie view `(fr0, x3 - x0, x3 - x0)`. -/
 def levF4 : Fin 3 → Lev := ![.free, .pair 3 0, .pair 3 0]
 
-theorem frF4_inner (F : S0xFac 9 s0x_S24 x) (k : Fin 9) :
+private theorem frF4_inner (F : S0xFac 9 s0x_S24 x) (k : Fin 9) :
     ⟪F.N k, frF4 F⟫ = -F.f 0 (x 6) * (F.f k (x 4) - F.f k (x 0)) +
       F.f 0 (x 4) * (F.f k (x 6) - F.f k (x 0)) := by
   unfold frF4
   rw [inner_add_right, real_inner_smul_right, real_inner_smul_right, F.inner_sub, F.inner_sub]
 
-theorem par_app (F : S0xFac 9 s0x_S24 x) {be : ℝ} (hpar : x 2 - x 5 = be • (x 6 - x 4)) (k : Fin 9) :
+private theorem par_app (F : S0xFac 9 s0x_S24 x) {be : ℝ} (hpar : x 2 - x 5 = be • (x 6 - x 4)) (k : Fin 9) :
     F.f k (x 2) - F.f k (x 5) = be * (F.f k (x 6) - F.f k (x 4)) := by
   have := congrArg (fun w => ⟪F.N k, w⟫) hpar
   simpa only [real_inner_smul_right, F.inner_sub] using this
@@ -55,7 +55,7 @@ theorem x3_app (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hx3 : x 3 - x 0 = s • (x 
   simpa only [inner_add_right, real_inner_smul_right, F.inner_sub] using this
 
 /-- `be > 0` (facet 3 = `0345`). -/
-theorem par_be_pos (F : S0xFac 9 s0x_S24 x) {be : ℝ} (hpar : x 2 - x 5 = be • (x 6 - x 4)) : 0 < be := by
+private theorem par_be_pos (F : S0xFac 9 s0x_S24 x) {be : ℝ} (hpar : x 2 - x 5 = be • (x 6 - x 4)) : 0 < be := by
   have a := par_app F hpar 3
   rw [F.zero 3 5 (by decide), F.zero 3 4 (by decide)] at a
   have n2 := F.neg 3 2 (by decide)
@@ -83,7 +83,7 @@ theorem par_perp {be : ℝ} (hpar : x 2 - x 5 = be • (x 6 - x 4)) (hbe : 0 < b
 
 /-! ### Facet signs of level 0 -/
 
-theorem f4v0 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 0, frF4 F⟫ = 0 := by
+private theorem f4v0 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 0, frF4 F⟫ = 0 := by
   rw [frF4_inner, F.zero 0 0 (by decide)]; ring
 
 theorem f4v1 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 1, frF4 F⟫ < 0 := by
@@ -92,7 +92,7 @@ theorem f4v1 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 1, frF4 F⟫ < 0 := by
   have a6 := F.neg 0 6 (by decide)
   nlinarith [mul_pos (neg_pos.2 a6) (neg_pos.2 n4)]
 
-theorem f4v2 (F : S0xFac 9 s0x_S24 x) {be : ℝ} (hpar : x 2 - x 5 = be • (x 6 - x 4)) :
+private theorem f4v2 (F : S0xFac 9 s0x_S24 x) {be : ℝ} (hpar : x 2 - x 5 = be • (x 6 - x 4)) :
     0 < ⟪F.N 2, frF4 F⟫ := by
   have hbe := par_be_pos F hpar
   have hA := par_A F hpar
@@ -107,16 +107,16 @@ theorem f4v2 (F : S0xFac 9 s0x_S24 x) {be : ℝ} (hpar : x 2 - x 5 = be • (x 6
   have n := F.neg 2 4 (by decide)
   nlinarith [mul_pos_of_neg_of_neg n (sub_neg.2 hA)]
 
-theorem f4v3 (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 3, frF4 F⟫ := by
+private theorem f4v3 (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 3, frF4 F⟫ := by
   rw [frF4_inner, F.zero 3 0 (by decide), F.zero 3 4 (by decide)]
   have n6 := F.neg 3 6 (by decide)
   have a4 := F.neg 0 4 (by decide)
   nlinarith [mul_pos_of_neg_of_neg a4 n6]
 
-theorem f4v4 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 4, frF4 F⟫ = 0 := by
+private theorem f4v4 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 4, frF4 F⟫ = 0 := by
   rw [frF4_inner, F.zero 4 0 (by decide), F.zero 4 4 (by decide), F.zero 4 6 (by decide)]; ring
 
-theorem f4v5 (F : S0xFac 9 s0x_S24 x) {be : ℝ} (hpar : x 2 - x 5 = be • (x 6 - x 4)) :
+private theorem f4v5 (F : S0xFac 9 s0x_S24 x) {be : ℝ} (hpar : x 2 - x 5 = be • (x 6 - x 4)) :
     ⟪F.N 5, frF4 F⟫ < 0 := by
   have hA := par_A F hpar
   rw [frF4_inner, F.zero 5 6 (by decide)]
@@ -125,7 +125,7 @@ theorem f4v5 (F : S0xFac 9 s0x_S24 x) {be : ℝ} (hpar : x 2 - x 5 = be • (x 6
   have a6 := F.neg 0 6 (by decide)
   nlinarith [mul_pos (neg_pos.2 a6) (neg_pos.2 n4), mul_pos (sub_pos.2 hA) (neg_pos.2 n0)]
 
-theorem f4v6 (F : S0xFac 9 s0x_S24 x) {be s t : ℝ} (hpar : x 2 - x 5 = be • (x 6 - x 4))
+private theorem f4v6 (F : S0xFac 9 s0x_S24 x) {be s t : ℝ} (hpar : x 2 - x 5 = be • (x 6 - x 4))
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hst : 1 < s + t) (ht : 1 < t) :
     0 < ⟪F.N 6, frF4 F⟫ := by
   have hbe := par_be_pos F hpar
@@ -148,7 +148,7 @@ theorem f4v6 (F : S0xFac 9 s0x_S24 x) {be s t : ℝ} (hpar : x 2 - x 5 = be • 
   rw [frF4_inner, e]
   nlinarith [mul_pos_of_neg_of_neg hneg (sub_neg.2 hA)]
 
-theorem f4v7 (F : S0xFac 9 s0x_S24 x) {be : ℝ} (hpar : x 2 - x 5 = be • (x 6 - x 4)) :
+private theorem f4v7 (F : S0xFac 9 s0x_S24 x) {be : ℝ} (hpar : x 2 - x 5 = be • (x 6 - x 4)) :
     ⟪F.N 7, frF4 F⟫ < 0 := by
   have hA := par_A F hpar
   rw [frF4_inner, F.zero 7 6 (by decide)]
@@ -157,7 +157,7 @@ theorem f4v7 (F : S0xFac 9 s0x_S24 x) {be : ℝ} (hpar : x 2 - x 5 = be • (x 6
   have a6 := F.neg 0 6 (by decide)
   nlinarith [mul_pos (neg_pos.2 a6) (neg_pos.2 n4), mul_pos (sub_pos.2 hA) (neg_pos.2 n0)]
 
-theorem f4v8 (F : S0xFac 9 s0x_S24 x) {be : ℝ} (hpar : x 2 - x 5 = be • (x 6 - x 4)) :
+private theorem f4v8 (F : S0xFac 9 s0x_S24 x) {be : ℝ} (hpar : x 2 - x 5 = be • (x 6 - x 4)) :
     ⟪F.N 8, frF4 F⟫ < 0 := by
   have hA := par_A F hpar
   rw [frF4_inner, F.zero 8 4 (by decide), F.zero 8 6 (by decide)]
@@ -168,7 +168,7 @@ theorem f4v8 (F : S0xFac 9 s0x_S24 x) {be : ℝ} (hpar : x 2 - x 5 = be • (x 6
 
 /-- **Core**: on the parallel stratum `x2 - x5 = be (x6 - x4)` with `s + t > 1`, `t > 1`, the f4-tie view closes
 as soon as `z3 < z4` and the rim `0 2 3 4` is not two-peaked (`z2 < z0 ∨ z2 < z3 ∨ z4 < z0`). -/
-theorem lexAny_of_f4tie_core (F : S0xFac 9 s0x_S24 x) {be s t : ℝ} (hpar : x 2 - x 5 = be • (x 6 - x 4))
+private theorem lexAny_of_f4tie_core (F : S0xFac 9 s0x_S24 x) {be s t : ℝ} (hpar : x 2 - x 5 = be • (x 6 - x 4))
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hst : 1 < s + t) (ht : 1 < t)
     (hz34 : ⟪x 3, frF4 F⟫ < ⟪x 4, frF4 F⟫)
     (hrim : ⟪x 2, frF4 F⟫ < ⟪x 0, frF4 F⟫ ∨ ⟪x 2, frF4 F⟫ < ⟪x 3, frF4 F⟫ ∨
@@ -182,7 +182,7 @@ theorem lexAny_of_f4tie_core (F : S0xFac 9 s0x_S24 x) {be s t : ℝ} (hpar : x 2
     [] trivial [] trivial (by decide)
 
 /-- `z3 < z4` from `h0 < h4` (depths along `x3 - x4`) on the `52` tie `⟪x5 - x2, x3 - x4⟫ = 0`. -/
-theorem z34_of (F : S0xFac 9 s0x_S24 x) {be : ℝ} (hpar : x 2 - x 5 = be • (x 6 - x 4))
+private theorem z34_of (F : S0xFac 9 s0x_S24 x) {be : ℝ} (hpar : x 2 - x 5 = be • (x 6 - x 4))
     (h52 : ⟪x 5 - x 2, x 3 - x 4⟫ = 0) (hh : ⟪x 0, x 3 - x 4⟫ < ⟪x 4, x 3 - x 4⟫) :
     ⟪x 3, frF4 F⟫ < ⟪x 4, frF4 F⟫ := by
   have hbe := par_be_pos F hpar
@@ -198,7 +198,7 @@ theorem z34_of (F : S0xFac 9 s0x_S24 x) {be : ℝ} (hpar : x 2 - x 5 = be • (x
   nlinarith [mul_pos (sub_pos.2 hA) hP]
 
 /-- `z4 < z0` on the `52` pins (`x5 - x2 ⟂ x4 - x0`): `⟪x4 - x0, fr0⟫ = (f0 x4 - f0 x6) |x4 - x0|²`. -/
-theorem z40_of (F : S0xFac 9 s0x_S24 x) {be : ℝ} (hpar : x 2 - x 5 = be • (x 6 - x 4))
+private theorem z40_of (F : S0xFac 9 s0x_S24 x) {be : ℝ} (hpar : x 2 - x 5 = be • (x 6 - x 4))
     (hD : ⟪x 5 - x 2, x 4 - x 0⟫ = 0) : ⟪x 4, frF4 F⟫ < ⟪x 0, frF4 F⟫ := by
   have hbe := par_be_pos F hpar
   have hA := par_A F hpar
@@ -224,7 +224,7 @@ theorem lexAny_of_f4tie (F : S0xFac 9 s0x_S24 x) {be s t : ℝ} (hpar : x 2 - x 
   lexAny_of_f4tie_core F hpar hx3 hst ht (z34_of F hpar h52 hh) hrim
 
 /-- **(2) J52 form**: with the second pin `⟪x5 - x2, x4 - x0⟫ = 0` the rim letter holds (`z4 < z0`). -/
-theorem lexAny_of_f4tie_J52 (F : S0xFac 9 s0x_S24 x) {be s t : ℝ} (hpar : x 2 - x 5 = be • (x 6 - x 4))
+private theorem lexAny_of_f4tie_J52 (F : S0xFac 9 s0x_S24 x) {be s t : ℝ} (hpar : x 2 - x 5 = be • (x 6 - x 4))
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hst : 1 < s + t) (ht : 1 < t)
     (hh : ⟪x 0, x 3 - x 4⟫ < ⟪x 4, x 3 - x 4⟫) (h52 : ⟪x 5 - x 2, x 3 - x 4⟫ = 0)
     (hD : ⟪x 5 - x 2, x 4 - x 0⟫ = 0) : Gen.LexAny F :=
@@ -233,7 +233,7 @@ theorem lexAny_of_f4tie_J52 (F : S0xFac 9 s0x_S24 x) {be s t : ℝ} (hpar : x 2 
 /-! ### (3) The J piece on the f4 tie -/
 
 /-- Rim `rimP0 = 6 4 0 5 2` on the `64 / 52` pins: `4 < 0 < 5` at level 1 makes it robustly unimodal. -/
-theorem j0_pure0 (b d h : Fin 7 → ℝ) (e1 : b 6 = b 4) (e2 : d 6 = d 4) (hh6 : h 6 < h 4)
+private theorem j0_pure0 (b d h : Fin 7 → ℝ) (e1 : b 6 = b 4) (e2 : d 6 = d 4) (hh6 : h 6 < h 4)
     (h40 : b 4 < b 0) (h05 : b 0 < b 5) (e3 : b 5 = b 2) (e4 : d 5 = d 2) (hh2 : h 2 < h 5)
     (c62 : LexLt3 (b 6, d 6, h 6) (b 2, d 2, h 2) ∨ LexLt3 (b 2, d 2, h 2) (b 6, d 6, h 6)) :
     RobUniLex (fun i => (b (rimP0 i), d (rimP0 i), h (rimP0 i))) :=
@@ -243,7 +243,7 @@ theorem j0_pure0 (b d h : Fin 7 → ℝ) (e1 : b 6 = b 4) (e2 : d 6 = d 4) (hh6 
 
 /-- **(3) J piece on the f4 tie**: `ResJ0b`'s adjacent pair with `¬ J0TiltOK`, the f4 tie, Tail (`hE`), off the
 boundary `h0 = h4`. -/
-theorem lexAny_f4tie_J (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem lexAny_f4tie_J (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 1 < s) (ht : 0 < t)
     (hσ : F.f 8 (x 2) = F.f 8 (x 5)) (h4 : F.f 4 (x 5) = F.f 4 (x 2)) (hE : 0 < ⟪F.N 4, x 2 - x 3⟫)
     (hA : Q45S2AdjJ0 x (x 3 - x 4) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 3 - x 4) (x 4 - x 0))

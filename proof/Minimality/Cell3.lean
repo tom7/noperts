@@ -77,7 +77,7 @@ theorem n0_neg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hr : 1 < Yf x 3 2
   exact mul_neg_of_pos_of_neg (sub_pos.mpr hr) (F.neg 0 6 (by decide))
 
 /-- Piece III: double tail `gdet x < 0`, `gdet (x ∘ pi24) < 0`. -/
-theorem piece3 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
+private theorem piece3 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (hCR : CoreRestDomain x F s t) (hr : 1 < Yf x 3 2)
     (hT : gdet x < 0) (hT' : gdet (x ∘ pi24) < 0) : IsRupert (univ.image x) := by
   have C := tailCtx_of hCR hT

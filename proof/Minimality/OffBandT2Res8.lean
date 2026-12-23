@@ -38,7 +38,7 @@ variable {x : Fin 7 → ℝ³}
 
 /-- Tie variant with the flipped level-1 entry `(5, 3, 1, .pos)`: `z5 = z3` at level 0 and
 `⟪x3, x0 - x3⟫ < ⟪x5, x0 - x3⟫` at level 1 (rim max at 5). -/
-theorem lexAny_of_e02_tie' (F : S0xFac 9 s0x_S24 x) (hf : F.f 8 (x 2) < F.f 8 (x 0))
+private theorem lexAny_of_e02_tie' (F : S0xFac 9 s0x_S24 x) (hf : F.f 8 (x 2) < F.f 8 (x 0))
     (h21 : ⟪x 2, x 0 - x 2⟫ < ⟪x 1, x 0 - x 2⟫) (h16 : ⟪x 1, x 0 - x 2⟫ < ⟪x 6, x 0 - x 2⟫)
     (h63 : ⟪x 6, x 0 - x 2⟫ < ⟪x 3, x 0 - x 2⟫) (h25 : ⟪x 2, x 0 - x 2⟫ < ⟪x 5, x 0 - x 2⟫)
     (h53 : ⟪x 5, x 0 - x 2⟫ = ⟪x 3, x 0 - x 2⟫) (h53' : ⟪x 3, x 0 - x 3⟫ < ⟪x 5, x 0 - x 3⟫) :
@@ -70,7 +70,7 @@ variable {α β u : ℝ³}
 
 /-- (a) identity, abstract: `α = x4 - x0`, `β = x5 - x0`, `u = x5 - x2`; the left vector is
 `W (x6 - x1)`, the right one `x0 - x2`. -/
-theorem a_ident_abs {s t lam d e : ℝ} (P1 : ⟪u, α⟫ = 0) (P2 : ⟪u, β⟫ = 0)
+private theorem a_ident_abs {s t lam d e : ℝ} (P1 : ⟪u, α⟫ = 0) (P2 : ⟪u, β⟫ = 0)
     (P3 : (s - 1) * ⟪α, α⟫ + t * ⟪α, β⟫ = 0) (P4 : s * ⟪α, β⟫ + (t - 1) * ⟪β, β⟫ = 0) :
     t * (t - 1) * ⟪(d + e - 1) • α - (e - 1) • β + (e - lam * (d + e - 1)) • u, u - β⟫ =
       (s - 1) * ⟪α, α⟫ * ((s + t - 1) * (e - 1) + (t - 1) * d) +
@@ -83,7 +83,7 @@ theorem a_ident_abs {s t lam d e : ℝ} (P1 : ⟪u, α⟫ = 0) (P2 : ⟪u, β⟫
     - ((s + t - 1) * (e - 1) + (t - 1) * d) * P3 + t * (e - 1) * P4
 
 /-- (L4) abstract: left vector `x2 - x6 = β - α + (lam - 1) u`, right `x6 - x3 = (1-s) α - t β - lam u`. -/
-theorem z26_ident_abs {s t lam : ℝ} (P1 : ⟪u, α⟫ = 0) (P2 : ⟪u, β⟫ = 0)
+private theorem z26_ident_abs {s t lam : ℝ} (P1 : ⟪u, α⟫ = 0) (P2 : ⟪u, β⟫ = 0)
     (P3 : (s - 1) * ⟪α, α⟫ + t * ⟪α, β⟫ = 0) (P4 : s * ⟪α, β⟫ + (t - 1) * ⟪β, β⟫ = 0) :
     t * (t - 1) * ⟪β - α + (lam - 1) • u, (1 - s) • α - t • β - lam • u⟫ =
       t * (t - 1) * lam * (1 - lam) * ⟪u, u⟫ - (s - 1) * (s + t - 1) * ⟪α, α⟫ := by
@@ -126,7 +126,7 @@ theorem pins_abs {s t : ℝ} (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 -
   linarith
 
 /-- (L1) the (a) identity at point level. -/
-theorem a_ident {s t lam d e f : ℝ} (h6 : x 4 - x 6 = lam • (x 5 - x 2))
+private theorem a_ident {s t lam d e f : ℝ} (h6 : x 4 - x 6 = lam • (x 5 - x 2))
     (h1 : (d + e + f - 1) • (x 1 - x 0) =
       f • (x 4 - x 0) + (e - 1) • (x 5 - x 0) - (e + lam * f) • (x 5 - x 2))
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hP : X0Pins x) :
@@ -233,7 +233,7 @@ theorem f8_letter (F : S0xFac 9 s0x_S24 x) {s t lam d e f : ℝ} (hs : 1 < s) (h
   linarith
 
 /-- **V1 on the pinned X = 0 family**: every letter of `lexAny_of_e02_tie'`, given `N_z >= 0`. -/
-theorem v1_close (F : S0xFac 9 s0x_S24 x) {s t lam d e f : ℝ} (hs : 1 < s) (ht : 1 < t)
+private theorem v1_close (F : S0xFac 9 s0x_S24 x) {s t lam d e f : ℝ} (hs : 1 < s) (ht : 1 < t)
     (hl : 0 < lam) (hd : 0 < d) (he : 1 < e) (hf : 0 < f) (hNz : 0 ≤ e - lam * (d + e - 1))
     (h6 : x 4 - x 6 = lam • (x 5 - x 2))
     (h1 : (d + e + f - 1) • (x 1 - x 0) =
@@ -330,12 +330,12 @@ variable {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
 noncomputable def NzY (Y : Fin 7 → Fin 3 → ℝ) : ℝ :=
   Y 5 1 - Y 4 1 / (Y 5 1 - 1) * (Y 5 0 + Y 5 1 - 1)
 
-theorem emb_lin (M : Matrix (Fin 3) (Fin 3) ℝ) (a b c : ℝ) (u v w : Fin 3 → ℝ) :
+private theorem emb_lin (M : Matrix (Fin 3) (Fin 3) ℝ) (a b c : ℝ) (u v w : Fin 3 → ℝ) :
     emb M (a • u + b • v - c • w) = a • emb M u + b • emb M v - c • emb M w := by
   simp only [emb, Matrix.mulVec_add, Matrix.mulVec_sub, Matrix.mulVec_smul, WithLp.toLp_add,
     WithLp.toLp_sub, WithLp.toLp_smul]
 
-theorem emb_smul' (M : Matrix (Fin 3) (Fin 3) ℝ) (a : ℝ) (u : Fin 3 → ℝ) :
+private theorem emb_smul' (M : Matrix (Fin 3) (Fin 3) ℝ) (a : ℝ) (u : Fin 3 → ℝ) :
     emb M (a • u) = a • emb M u := by
   simp only [emb, Matrix.mulVec_smul, WithLp.toLp_smul]
 
@@ -461,7 +461,7 @@ theorem ad_le_of_notPred (hdom : CoreRestDomain x F s t) {lam : ℝ}
   · rw [hk, zero_mul] at h; exact absurd h (lt_irrefl 0)
 
 /-- **V1 closes the X = 0 edge** wherever `N_z >= 0` (pins as a hypothesis). -/
-theorem x0_lexAny (hdom : CoreRestDomain x F s t) (hT : Tail x) (hg' : gdet (x ∘ pi24) < 0)
+private theorem x0_lexAny (hdom : CoreRestDomain x F s t) (hT : Tail x) (hg' : gdet (x ∘ pi24) < 0)
     (hσ : sigma542 F = 0) (h02 : ⟪x 0, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫)
     (hτ0 : OffBandT2Wire.tauB (frameY x 1 0 2 6) s t = 0) (hP : X0Pins x)
     (hNz : 0 ≤ NzY (frameY x 1 0 2 6)) : Gen.LexAny F := by
@@ -470,7 +470,7 @@ theorem x0_lexAny (hdom : CoreRestDomain x F s t) (hT : Tail x) (hg' : gdet (x �
   exact v1_close F hs1 ht1 hl hd he hf hNz hv h1 hdom.2.2.2.2.2.2.1 hP hOB h02
 
 /-- `N_z > 0` off branch 1 when `¬ Q45HalfPred` (L3 + L4 + L2). -/
-theorem nz_pos_of (hdom : CoreRestDomain x F s t) (hT : Tail x) (hg' : gdet (x ∘ pi24) < 0)
+private theorem nz_pos_of (hdom : CoreRestDomain x F s t) (hT : Tail x) (hg' : gdet (x ∘ pi24) < 0)
     (hσ : sigma542 F = 0) (hτ0 : OffBandT2Wire.tauB (frameY x 1 0 2 6) s t = 0) (hP : X0Pins x)
     (hn : ¬ T24.Q45HalfPred F) (hbr : ⟪x 6, x 6 - x 3⟫ ≤ ⟪x 2, x 6 - x 3⟫) :
     0 < NzY (frameY x 1 0 2 6) := by
@@ -495,7 +495,7 @@ theorem x0_close (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ)
   hNR (T24.EM.isRupert_of_lexAny F (x0_lexAny hdom hT hg' hσ h02 hτ0 hP (not_lt.1 hNz)))
 
 /-- **x0_close'**: with `¬ Q45HalfPred`, only branch 1 with `N_z < 0` is left. -/
-theorem x0_close' (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ)
+private theorem x0_close' (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ)
     (hdom : CoreRestDomain x F s t) (hT : Tail x) (hg' : gdet (x ∘ pi24) < 0)
     (hσ : sigma542 F = 0) (h02 : ⟪x 0, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫)
     (hpat : (⟪x 4, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫ ∧ ⟪x 2, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫) ∨
@@ -646,7 +646,7 @@ theorem x0Pins_of_rows (hdom : CoreRestDomain x F s t) (hT : Tail x) (hL : 0 ≤
 
 /-- **x0_close with the pins from the rows**: Residual6 hypotheses, `tauB = 0`, the guards `P4N`, `L2N`,
 `¬ Q45HalfPred`, and not (branch 1 with `N_z < 0`): contradiction. -/
-theorem x0_close_rows (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ)
+private theorem x0_close_rows (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ)
     (hdom : CoreRestDomain x F s t) (hT : Tail x) (hL : 0 ≤ Lam2 x) (hLD : 0 ≤ LamD (Yf x))
     (hg' : gdet (x ∘ pi24) < 0) (hst : sigma542 F ≤ tau542 F) (hσ : sigma542 F = 0)
     (h02 : ⟪x 0, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫)

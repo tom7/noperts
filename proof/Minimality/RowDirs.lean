@@ -28,14 +28,14 @@ def dirv (n1 n2 : Fin 3 → ℝ) : Fin 3 → ℝ :=
   cr3 n2 (cr3 n1 n2) + cr3 (cr3 n1 n2) n1
 
 /-- `d = n2 × r + r × n1` (`r = n1 × n2`) satisfies `n1 · d = n2 · d = ‖r‖²`. -/
-lemma dirlem (n1 n2 r : Fin 3 → ℝ) (h : r = cr3 n1 n2) :
+private lemma dirlem (n1 n2 r : Fin 3 → ℝ) (h : r = cr3 n1 n2) :
     dotp n1 (cr3 n2 r + cr3 r n1) = dotp r r ∧
     dotp n2 (cr3 n2 r + cr3 r n1) = dotp r r := by
   subst h
   simp only [dotp, cr3, Pi.add_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
   constructor <;> ring
 
-lemma dir_pos (n1 n2 : Fin 3 → ℝ) (h : 0 < dotp (cr3 n1 n2) (cr3 n1 n2)) :
+private lemma dir_pos (n1 n2 : Fin 3 → ℝ) (h : 0 < dotp (cr3 n1 n2) (cr3 n1 n2)) :
     0 < dotp n1 (dirv n1 n2) ∧ 0 < dotp n2 (dirv n1 n2) := by
   unfold dirv
   rw [(dirlem n1 n2 _ rfl).1, (dirlem n1 n2 _ rfl).2]

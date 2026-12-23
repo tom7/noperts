@@ -84,7 +84,7 @@ variable {tp hp tm hm sp kp ds : ℝ}
 Template: `t31IB_cyc`, `t31IB_rest3`, `t31IB_rest4` (same points with `m2- = (0, tm, -hm)`; the cyclic
 tests there should already be strict, `left`, hence independent of the tilt). -/
 
-theorem t095_cyc5 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
+private theorem t095_cyc5 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1) (hhm : 0 < hm)
     (roof : hp * (1 - sp) < kp * (1 - tp)) (H : kp * tp < hp * sp) :
     ∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 →
@@ -121,7 +121,7 @@ theorem t095_cyc5 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) 
     simp only [ST, Dc, C3.sub, b0, b1, b2, b3, b4, quint_0, quint_1, quint_2, quint_3, quint_4]
     left; nlinarith
 
-theorem t095_rest3_5 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
+private theorem t095_rest3_5 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1) (hhm : 0 < hm)
     (roof : hp * (1 - sp) < kp * (1 - tp)) (H : kp * tp < hp * sp) (h1 : hm * ds < tm) (h2 : 1 - sp < kp * ds) :
     ∀ i : ZMod 5,
@@ -168,7 +168,7 @@ theorem t095_rest3_5 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 
     | (left; linarith)
     | (right; refine ⟨by ring, by linarith⟩)
 
-theorem t095_rest4_5 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
+private theorem t095_rest4_5 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1) (hhm : 0 < hm)
     (roof : hp * (1 - sp) < kp * (1 - tp)) (H : kp * tp < hp * sp) (h1 : hm * ds < tm) (h2 : 1 - sp < kp * ds) :
     ∀ i : ZMod 5,
@@ -216,7 +216,7 @@ theorem t095_rest4_5 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 
     | (left; nlinarith)
     | (right; refine ⟨by ring, by nlinarith⟩)
 
-theorem t095_cyc4 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
+private theorem t095_cyc4 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1) (hhm : 0 < hm)
     (roof : hp * (1 - sp) < kp * (1 - tp)) (H : hp * sp < kp * tp) (h1 : hm * ds < tm) (h2 : 1 - sp < kp * ds) :
     ∀ i j : ZMod 4, j ≠ i → j ≠ i + 1 →
@@ -264,7 +264,7 @@ theorem t095_cyc4 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) 
     simp only [ST, Dc, C3.sub, b0, b1, b2, b3, quad_0, quad_1, quad_2, quad_3]
     left; linarith
 
-theorem t095_rest1_4 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
+private theorem t095_rest1_4 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1) (hhm : 0 < hm)
     (roof : hp * (1 - sp) < kp * (1 - tp)) (H : hp * sp < kp * tp) (h1 : hm * ds < tm) (h2 : 1 - sp < kp * ds) :
     ∀ i : ZMod 4,
@@ -309,7 +309,7 @@ theorem t095_rest1_4 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 
   · simp only [ST, Dc, C3.sub, b0, b1, b2, b3, quad_0, quad_1, quad_2, quad_3]
     left; linarith
 
-theorem t095_rest3_4 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
+private theorem t095_rest3_4 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1) (hhm : 0 < hm)
     (roof : hp * (1 - sp) < kp * (1 - tp)) (H : hp * sp < kp * tp) (h1 : hm * ds < tm) (h2 : 1 - sp < kp * ds) :
     ∀ i : ZMod 4,
@@ -356,7 +356,7 @@ theorem t095_rest3_4 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 
     | (left; linarith)
     | (right; refine ⟨by ring, by linarith⟩)
 
-theorem t095_rest4_4 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
+private theorem t095_rest4_4 (hsp : 0 < sp) (hsp1 : sp < 1) (htp : 0 < tp) (htp1 : tp < 1) (hhp : 0 < hp)
     (hkp : 0 < kp) (htm : 0 < tm) (htm1 : tm < 1) (hhm : 0 < hm)
     (roof : hp * (1 - sp) < kp * (1 - tp)) (H : hp * sp < kp * tp) (h1 : hm * ds < tm) (h2 : 1 - sp < kp * ds) :
     ∀ i : ZMod 4,

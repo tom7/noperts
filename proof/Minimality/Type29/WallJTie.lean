@@ -51,7 +51,7 @@ section scalar
 variable {a b h c e k s t m : ℝ}
 
 /-- **`RegionW3c` on the tie** `c = s m`, `e = t m`, for `1 ≤ s`, `0 < J`, `0 < L`, `F0 ≥ 0` (E02a) and `F1 ≥ 0` (E24). -/
-theorem w3c_of_tie (H : Cvx a b h c e k s t) (ht1 : t < 1) (hs1 : 1 ≤ s) (hc : c = s * m) (he : e = t * m) (hah : h < a)
+private theorem w3c_of_tie (H : Cvx a b h c e k s t) (ht1 : t < 1) (hs1 : 1 ≤ s) (hc : c = s * m) (he : e = t * m) (hah : h < a)
     (hJ : h * c < a * (k - 1)) (hu1 : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c))
     (hF0 : t * (1 + c - k) - (s - 1) * e ≤ t * a + (s - 1) * b - t * h + t)
     (hE24 : 0 ≤ (1 + c) * (1 - b - h) + a * (k - e)) : RegionW3c a b h c e k s t := by
@@ -124,7 +124,7 @@ theorem w3c_of_tie (H : Cvx a b h c e k s t) (ht1 : t < 1) (hs1 : 1 ≤ s) (hc :
     exact mul_pos ht (by linarith)
 
 /-- **`Edge23.WallJ23` at `J = 0` on the tie.** -/
-theorem j23_of_tie (H : Cvx a b h c e k s t) (hc : c = s * m) (he : e = t * m) (hah : h < a)
+private theorem j23_of_tie (H : Cvx a b h c e k s t) (hc : c = s * m) (he : e = t * m) (hah : h < a)
     (hMH : k * b + h * e < a * e + b * c) (hJ : a * (k - 1) = h * c) : Edge23.WallJ23 a b h c e k s t := by
   have ha := H.ha
   have hb := H.hb
@@ -167,7 +167,7 @@ section geom
 variable {x : Fin 7 → ℝ³}
 
 /-- The row 1, 4 of the rim 0143 at the line of the facets 023 and 346. -/
-theorem row_Drc (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
+private theorem row_Drc (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (hD : D3 a b h c e k s t < 0)
     (hr2 : (s - 1) * (b * (1 - k) + e * (1 - h)) + t * (a * (1 - k) - c * (1 - h)) < 0)
     (T6 : 0 < s * (b * (1 - k) + e * (1 - h)) + t * (a * (1 - k) - c * (1 - h)) + (a * e + b * c))
@@ -202,7 +202,7 @@ theorem row_Drc (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb
          · simp [rimSgn, ffp]; linarith)
 
 /-- **`0 ≤ (1 - t) ⟪B, B⟫ + t ⟪B, C⟫`**, i.e. `0 ≤ ⟪x1 - x4, x4 - x6⟫`: the row 1, 4 of the rim 0143 at the line of the facets 023 and 346. -/
-theorem row_Dc (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
+private theorem row_Dc (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (ht1 : t < 1) (hD : D3 a b h c e k s t < 0)
     (hr2 : (s - 1) * (b * (1 - k) + e * (1 - h)) + t * (a * (1 - k) - c * (1 - h)) < 0)
     (T6 : 0 < s * (b * (1 - k) + e * (1 - h)) + t * (a * (1 - k) - c * (1 - h)) + (a * e + b * c))

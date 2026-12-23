@@ -39,7 +39,7 @@ theorem ChainOKc.mono {Q : ℝ → ℝ → Prop} {z0 s : ℝ} {m : ℕ} {ca cz :
 
 /-- The vertical cycle edge `P → M1` over the first far end `A`: every point of the shadow
 triangle off that vertical passes the test, whatever the tilt ratio. -/
-theorem tiltOK_nm_vert1 {s α β A zP zM a b z : ℝ} (hα : 0 < α) (hβ : 0 < β)
+private theorem tiltOK_nm_vert1 {s α β A zP zM a b z : ℝ} (hα : 0 < α) (hβ : 0 < β)
     (hPM : s * zM < s * zP) (ha : a ≤ A) (hb : 0 ≤ b) (hne : a < A ∨ 0 < b) :
     TiltOK A 0 zP A 0 zM a b z (s * α) (s * β) := by
   right
@@ -52,7 +52,7 @@ theorem tiltOK_nm_vert1 {s α β A zP zM a b z : ℝ} (hα : 0 < α) (hβ : 0 < 
   nlinarith [h]
 
 /-- The vertical cycle edge `M2 → Q` over the second far end `B`. -/
-theorem tiltOK_nm_vert2 {s α β B zM zQ a b z : ℝ} (hα : 0 < α) (hβ : 0 < β)
+private theorem tiltOK_nm_vert2 {s α β B zM zQ a b z : ℝ} (hα : 0 < α) (hβ : 0 < β)
     (hMQ : s * zM < s * zQ) (ha : 0 ≤ a) (hb : b ≤ B) (hne : 0 < a ∨ b < B) :
     TiltOK 0 B zM 0 B zQ a b z (s * α) (s * β) := by
   right
@@ -65,7 +65,7 @@ theorem tiltOK_nm_vert2 {s α β B zM zQ a b z : ℝ} (hα : 0 < α) (hβ : 0 < 
   nlinarith [h]
 
 /-- The chord `M1 → M2` (the level edge) against the first far end `P` over `A`. -/
-theorem tiltOK_nm_chordP {s α β A B zM1 zM2 zP : ℝ} (hα : 0 < α) (hβ : 0 < β) (hA : 0 < A)
+private theorem tiltOK_nm_chordP {s α β A B zM1 zM2 zP : ℝ} (hα : 0 < α) (hβ : 0 < β) (hA : 0 < A)
     (hB : 0 < B) (hPM : s * zM1 < s * zP) :
     TiltOK A 0 zM1 0 B zM2 A 0 zP (s * α) (s * β) := by
   right
@@ -75,7 +75,7 @@ theorem tiltOK_nm_chordP {s α β A B zM1 zM2 zP : ℝ} (hα : 0 < α) (hβ : 0 
   nlinarith [h]
 
 /-- The chord `M1 → M2` against the second far end `Q` over `B`. -/
-theorem tiltOK_nm_chordQ {s α β A B zM1 zM2 zQ : ℝ} (hα : 0 < α) (hβ : 0 < β) (hA : 0 < A)
+private theorem tiltOK_nm_chordQ {s α β A B zM1 zM2 zQ : ℝ} (hα : 0 < α) (hβ : 0 < β) (hA : 0 < A)
     (hB : 0 < B) (hQM : s * zM2 < s * zQ) :
     TiltOK A 0 zM1 0 B zM2 0 B zQ (s * α) (s * β) := by
   right

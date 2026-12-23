@@ -109,7 +109,7 @@ theorem tau_pi24 (x : Fin 7 → ℝ³) : A65.tau (x ∘ Sym.pi24) = A65.tau x :=
   rw [h1, h2, Sym.oblX0_comp_pi24, Sym.oblX0_comp_pi24, Sym.pi24_4, Sym.pi24_5]
   ring
 
-theorem VVm_pi24 (x : Fin 7 → ℝ³) : EdgeOrbitMirror.VVm (x ∘ Sym.pi24) = EdgeOrbit.VV x := by
+private theorem VVm_pi24 (x : Fin 7 → ℝ³) : EdgeOrbitMirror.VVm (x ∘ Sym.pi24) = EdgeOrbit.VV x := by
   unfold EdgeOrbitMirror.VVm EdgeOrbit.VV
   simp only [Sym.oblX0_comp_pi24, Sym.oblX2_comp_pi24, Sym.pi24_4, Sym.pi24_5]
 

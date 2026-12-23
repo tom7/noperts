@@ -25,7 +25,7 @@ open Minimality.A49s1 (Gq)
 /-! ## pure algebra -/
 
 /-- A53 (1): `aq > bp`, `D = c - 1 > 0`, `eta (a+b) < D`. -/
-theorem st1 {p q r a b c w I J eta : ℝ} (hp : 0 < p) (hq : 0 < q) (hr : 1 < r) (ha : 0 < a) (hb : 0 < b)
+private theorem st1 {p q r a b c w I J eta : ℝ} (hp : 0 < p) (hq : 0 < q) (hr : 1 < r) (ha : 0 < a) (hb : 0 < b)
     (hwp : w * p = q + r - 1) (e8a : I * p + J * q = 1 - r) (e8b : I * a + J * b = 1 - c)
     (hJ1 : J < 1) (hJI : I ≤ J) (h7 : b + c - 1 < w * a) (heta : eta * (p + q) < r - 1) :
     b * p < a * q ∧ 0 < c - 1 ∧ eta * (a + b) < c - 1 := by
@@ -48,13 +48,13 @@ theorem st1 {p q r a b c w I J eta : ℝ} (hp : 0 < p) (hq : 0 < q) (hr : 1 < r)
   exact lt_of_mul_lt_mul_right this (add_pos hp hq).le
 
 /-- the orthogonal projection perpendicular to `B` (A53 sec. 2). -/
-theorem gq_proj (g i j k X Y lam nu a0 a1 a2 b0 b1 b2 : ℝ) (hl : lam * X = i) (hn : nu * X = k) :
+private theorem gq_proj (g i j k X Y lam nu a0 a1 a2 b0 b1 b2 : ℝ) (hl : lam * X = i) (hn : nu * X = k) :
     Gq g i j k X Y a0 a1 a2 b0 b1 b2 = (g - lam * i) * a0 * b0 - (j + lam * k) * (a0 * b2 + a2 * b0) +
       (Y - nu * k) * a2 * b2 + X * (a1 - lam * a0 - nu * a2) * (b1 - lam * b0 - nu * b2) := by
   subst hl hn; unfold Gq; ring
 
 /-- `mu = lam + (1 + nu) rho` (A53 sec. 2). -/
-theorem mu_eq53 {i j k X Y lam nu rho Yp jp mu : ℝ} (hl : lam * X = i) (hn : nu * X = k)
+private theorem mu_eq53 {i j k X Y lam nu rho Yp jp mu : ℝ} (hl : lam * X = i) (hn : nu * X = k)
     (hYp : Yp = Y - nu * k) (hjp : jp = j + lam * k) (hrho : jp = rho * Yp) (hX : 0 < X) (hYp0 : 0 < Yp)
     (hmu : mu * (X * Y - k ^ 2) = i * (Y + k) + j * (X + k)) : mu = lam + (1 + nu) * rho := by
   subst hl hn hYp hjp
@@ -66,7 +66,7 @@ theorem mu_eq53 {i j k X Y lam nu rho Yp jp mu : ℝ} (hl : lam * X = i) (hn : n
   exact mul_right_cancel₀ hp.ne' (e2.trans e.symm)
 
 /-- A53 (6) from A50 (16) in projected form `c (rho + z) <= a (G0 + z rho)`, `z >= 1`. -/
-theorem proj6 {a c G0 rho z : ℝ} (ha : 0 < a) (hz : 1 ≤ z) (hrho : 0 ≤ rho) (hG : rho ^ 2 < G0)
+private theorem proj6 {a c G0 rho z : ℝ} (ha : 0 < a) (hz : 1 ≤ z) (hrho : 0 ≤ rho) (hG : rho ^ 2 < G0)
     (h4 : c * (rho + z) ≤ a * (G0 + z * rho)) : c + (c - a) * rho ≤ a * G0 := by
   have hpos : 0 < rho + z := by linarith
   have e : (G0 + z * rho) * (rho + 1) ≤ (G0 + rho) * (rho + z) := by
@@ -77,13 +77,13 @@ theorem proj6 {a c G0 rho z : ℝ} (ha : 0 < a) (hz : 1 ≤ z) (hrho : 0 ≤ rho
   nlinarith
 
 /-- A53 (5): `w >= c / a` from (16) and `P . Z(xB) >= 0`. -/
-theorem w_ge {a c w G0 rho z : ℝ} (hpz : 0 < rho + z) (h4 : c * (rho + z) ≤ a * (G0 + z * rho))
+private theorem w_ge {a c w G0 rho z : ℝ} (hpz : 0 < rho + z) (h4 : c * (rho + z) ≤ a * (G0 + z * rho))
     (hPZ : G0 + z * rho ≤ w * (rho + z)) (ha : 0 < a) : c ≤ a * w := by
   have : c * (rho + z) ≤ a * w * (rho + z) := by nlinarith [mul_le_mul_of_nonneg_left hPZ ha.le]
   exact le_of_mul_le_mul_right this hpz
 
 /-- A53 (7): `L + lam + rho <= F < eta`. -/
-theorem f_bds {d e f L K lam nu rho mu Fd eta : ℝ} (hd : 0 < d) (hf : 0 < f) (hK : 0 ≤ K) (hnu : 0 ≤ nu)
+private theorem f_bds {d e f L K lam nu rho mu Fd eta : ℝ} (hd : 0 < d) (hf : 0 < f) (hK : 0 ≤ K) (hnu : 0 ≤ nu)
     (hrho : 0 ≤ rho) (hRA : 1 ≤ e + f - d * mu) (hmu : mu = lam + (1 + nu) * rho) (E5 : L * d + K * f = 1 - e)
     (hFd : Fd * d = f) (heta : eta * (d + e - 1) = f) (he1 : e < 1) (hde : 0 < d + e - 1) :
     L + lam + rho ≤ Fd ∧ Fd < eta := by
@@ -99,7 +99,7 @@ theorem f_bds {d e f L K lam nu rho mu Fd eta : ℝ} (hd : 0 < d) (hf : 0 < f) (
     exact lt_of_mul_lt_mul_right this hd.le
 
 /-- A53 (8), first part: `c nu <= a (eta - rho)^2` (from the facet-235 endpoint (9)). -/
-theorem nu_bd {a b c L K lam nu rho G0 Fd eta : ℝ} (ha : 0 < a) (ha1 : a < 1) (hb : 0 < b)
+private theorem nu_bd {a b c L K lam nu rho G0 Fd eta : ℝ} (ha : 0 < a) (ha1 : a < 1) (hb : 0 < b)
     (hK : 0 ≤ K) (hnu : 0 ≤ nu) (hrho : 0 ≤ rho) (hLl : 0 < L + lam)
     (h6 : c + (c - a) * rho ≤ a * G0) (hF : L + lam + rho ≤ Fd) (hFe : Fd < eta) (hE : eta * (a + b) < c - 1)
     (h9 : (K + nu) * (G0 - Fd * rho) ≤ (L + lam) * (Fd - rho)) :
@@ -121,7 +121,7 @@ theorem nu_bd {a b c L K lam nu rho G0 Fd eta : ℝ} (ha : 0 < a) (ha1 : a < 1) 
   nlinarith [mul_le_mul_of_nonneg_left hC ha.le, mul_nonneg (by linarith : (0:ℝ) ≤ c) hK]
 
 /-- A53 (8), second part: `k / Y <= (a/c) min(1, eta^2)`, and `X <= Y + j`, `j <= rho Y`. -/
-theorem kY_bd {a c g i j k X Y w lam nu rho eta Yp jp : ℝ} (ha : 0 < a) (hw : c ≤ a * w) (hac : a < c)
+private theorem kY_bd {a c g i j k X Y w lam nu rho eta Yp jp : ℝ} (ha : 0 < a) (hw : c ≤ a * w) (hac : a < c)
     (hi : 0 ≤ i) (hj : 0 ≤ j) (hk : 0 ≤ k)
     (hm1 : w * (X + i) ≤ g + i) (hm2 : g + j ≤ w * (Y + j)) (hPP : 0 ≤ g - w * i - w * j - w ^ 2 * k)
     (hn : nu * X = k) (hYp : Yp = Y - nu * k) (hjp : jp = j + lam * k) (hrho : jp = rho * Yp)
@@ -158,7 +158,7 @@ theorem kY_bd {a c g i j k X Y w lam nu rho eta Yp jp : ℝ} (ha : 0 < a) (hw : 
     linarith
 
 /-- the slope cut (A50 (11)) multiplied by `b`: A53 before (11). -/
-theorem slope_est {a b c i j k X Y l rho eta : ℝ} (ha : 0 < a) (hb : 0 < b) (hb1 : b < 1) (hc1 : 1 < c)
+private theorem slope_est {a b c i j k X Y l rho eta : ℝ} (ha : 0 < a) (hb : 0 < b) (hb1 : b < 1) (hc1 : 1 < c)
     (hY : 0 < Y) (hk : 0 ≤ k) (hik : i ≤ k) (hlb : l * b = a + c - 1)
     (hslope : l * (c * Y - a * j) ≤ a * i + c * k + (1 - b) * (X - l * k))
     (hXY : X ≤ Y + j) (hjY : j ≤ rho * Y) (hre : rho < eta) :
@@ -178,7 +178,7 @@ theorem slope_est {a b c i j k X Y l rho eta : ℝ} (ha : 0 < a) (hb : 0 < b) (h
     (mul_pos hb (by linarith : (0:ℝ) < 1 - b)).le, mul_le_mul_of_nonneg_left hik (mul_pos hb ha).le]
 
 /-- A53 (12) case analysis: pure. -/
-theorem shape10_core {a b D E0 : ℝ} (ha : 0 < a) (ha1 : a < 1) (hb : 0 < b) (hb1 : b < 1) (hD : 0 < D)
+private theorem shape10_core {a b D E0 : ℝ} (ha : 0 < a) (ha1 : a < 1) (hb : 0 < b) (hb1 : b < 1) (hD : 0 < D)
     (hE : E0 * (a + b) = D)
     (H1 : (a + D) * (1 + b * E0) < b * (1 - b) * (1 + E0) + 2 * a * b * E0)
     (H2 : (a + D) * (1 + b * E0) < b * (1 - b) * (1 + E0) + 2 * a * b * E0 ^ 2) :
@@ -204,7 +204,7 @@ theorem shape10_core {a b D E0 : ℝ} (ha : 0 < a) (ha1 : a < 1) (hb : 0 < b) (h
       nlinarith [mul_pos ha hD]
 
 /-- `X - l k > 0` from `B . u > 0` (A50 2b). -/
-theorem xlk_pos {i k X l al be ga : ℝ} (hal : 0 < al) (hbe : 0 < be) (hk : 0 ≤ k) (hik : i ≤ k)
+private theorem xlk_pos {i k X l al be ga : ℝ} (hal : 0 < al) (hbe : 0 < be) (hk : 0 ≤ k) (hik : i ≤ k)
     (hBu : 0 < al * i + be * X - ga * k) (h4u : al + l * be < ga) : 0 < X - l * k := by
   have : al * i + be * X - ga * k ≤ be * (X - l * k) := by
     nlinarith [mul_le_mul_of_nonneg_left hik hal.le, mul_le_mul_of_nonneg_right h4u.le hk]
@@ -212,7 +212,7 @@ theorem xlk_pos {i k X l al be ga : ℝ} (hal : 0 < al) (hbe : 0 < be) (hk : 0 �
   by_contra hc; push Not at hc; nlinarith [mul_nonneg hbe.le (neg_nonneg.2 (sub_nonpos.2 hc))]
 
 /-- A53 (3): `xB < x6` (`B . Z(x6) >= B . u / alpha > 0`). -/
-theorem xb_lt {i k X l al be ga L K x6 xB : ℝ} (hal : 0 < al) (hk : 0 ≤ k) (hK : 0 ≤ K) (hl : 0 < l)
+private theorem xb_lt {i k X l al be ga L K x6 xB : ℝ} (hal : 0 < al) (hk : 0 ≤ k) (hK : 0 ≤ K) (hl : 0 < l)
     (hBu : 0 < al * i + be * X - ga * k) (h6u : be = L * al - K * ga) (h4u : al + l * be < ga)
     (hx6 : x6 * (1 + l * K) = L - K) (hXl : 0 < X - l * k) (hxB : xB * (X - l * k) = k - i) : xB < x6 := by
   have hlK : 0 < 1 + l * K := by nlinarith [mul_nonneg hl.le hK]
@@ -233,7 +233,7 @@ theorem xb_lt {i k X l al be ga L K x6 xB : ℝ} (hal : 0 < al) (hk : 0 ≤ k) (
   exact lt_of_mul_lt_mul_right this hXl.le
 
 /-- `P . Z(xB) >= 0` by interpolation between `P . H >= 0` and `P . Z(x6) > 0`, `Z(x6) ∥ M + h4 H`. -/
-theorem pz_pure {g i j k X Y w a b c l L K x6 xB : ℝ} (hb : 0 < b) (hlK : 0 < 1 + l * K)
+private theorem pz_pure {g i j k X Y w a b c l L K x6 xB : ℝ} (hb : 0 < b) (hlK : 0 < 1 + l * K)
     (hlb : l * b = a + c - 1) (hx6 : x6 * (1 + l * K) = L - K) (hn6M : L ≤ L * a + b + K * c)
     (hxB0 : 0 ≤ xB) (hxB : xB ≤ x6)
     (hPH : 0 ≤ Gq g i j k X Y 1 0 w (-1) 0 1) (hPM : 0 < Gq g i j k X Y 1 0 w (a - 1) b c) :
@@ -262,7 +262,7 @@ theorem pz_pure {g i j k X Y w a b c l L K x6 xB : ℝ} (hb : 0 < b) (hlK : 0 < 
     subst this; simpa using hPH
 
 /-- A53 (14): `a tau > c alpha / gamma`, from `W . u <= 0` in projected form. -/
-theorem s14 {a c al ga tau xW lam nu Bu Au Cu gp jp G0 rho Yp : ℝ} (ha : 0 < a) (hc : 0 < c) (hal : 0 < al)
+private theorem s14 {a c al ga tau xW lam nu Bu Au Cu gp jp G0 rho Yp : ℝ} (ha : 0 < a) (hc : 0 < c) (hal : 0 < al)
     (hag : al < ga) (hYp : 0 < Yp) (hrho : 0 ≤ rho) (hlam : 0 ≤ lam) (hnu : 0 ≤ nu) (hBu : 0 < Bu)
     (htau : 0 < tau) (hxW : 0 < xW) (h6 : c + (c - a) * rho ≤ a * G0)
     (hgp : gp = G0 * Yp) (hjp : jp = rho * Yp)
@@ -282,7 +282,7 @@ theorem s14 {a c al ga tau xW lam nu Bu Au Cu gp jp G0 rho Yp : ℝ} (ha : 0 < a
   exact lt_of_mul_lt_mul_right this hpos.le
 
 /-- A53 (15): `1 < a + a tau + b theta`. -/
-theorem s15 {a b c d e f p q r s t tau θ : ℝ} (ha : 0 < a) (hc : 0 < c) (hf : 0 < f)
+private theorem s15 {a b c d e f p q r s t tau θ : ℝ} (ha : 0 < a) (hc : 0 < c) (hf : 0 < f)
     (hs : 0 < s) (ht1 : t < 1) (htau : 0 < tau)
     (hx0 : p - 1 = s * (a - 1) + t * (d - 1)) (hx1 : q = s * b + t * e) (hx2 : r = s * c + t * f)
     (hbe : e < q) (hθ0 : 0 ≤ θ) (hθ : 1 - d ≤ θ * e) (h14 : c * (d - p) < a * tau * (r - f)) :
@@ -300,7 +300,7 @@ theorem s15 {a b c d e f p q r s t tau θ : ℝ} (ha : 0 < a) (hc : 0 < c) (hf :
   linarith
 
 /-- A53 sec. 3, `J <= 0`. -/
-theorem fin_le {a b c tau xW J θ : ℝ} (ha : 0 < a) (hb : 0 < b) (hM0 : a + c - 1 < 1 - b) (hxW : 0 < xW)
+private theorem fin_le {a b c tau xW J θ : ℝ} (ha : 0 < a) (hb : 0 < b) (hM0 : a + c - 1 < 1 - b) (hxW : 0 < xW)
     (hJ : J ≤ 0) (h13 : a * tau = (c - 1) + (b + a * xW) * J) (hθ1 : θ < 1)
     (h15 : 1 < a + a * tau + b * θ) : False := by
   have : (b + a * xW) * J ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (by positivity) hJ
@@ -308,7 +308,7 @@ theorem fin_le {a b c tau xW J θ : ℝ} (ha : 0 < a) (hb : 0 < b) (hM0 : a + c 
 
 set_option maxHeartbeats 1600000 in
 /-- A53 (16), the `J > 0` shape bounds. -/
-theorem jpos16 {p q r a b c w I J eta Y k : ℝ} (hp : 0 < p) (hq : 0 < q) (ha : 0 < a) (hb : 0 < b)
+private theorem jpos16 {p q r a b c w I J eta Y k : ℝ} (hp : 0 < p) (hq : 0 < q) (ha : 0 < a) (hb : 0 < b)
     (hc1 : 1 < c) (hwp : w * p = q + r - 1) (e8a : I * p + J * q = 1 - r) (e8b : I * a + J * b = 1 - c)
     (hJ0 : 0 < J) (hJ1 : J < 1) (hw : c ≤ a * w) (hbp : b * p < a * q) (hr : 1 < r)
     (heta0 : 0 < eta) (heta : eta * (p + q) < r - 1) (hM0 : a + c - 1 < 1 - b) (hY : 0 < Y)
@@ -385,7 +385,7 @@ theorem jpos16 {p q r a b c w I J eta Y k : ℝ} (hp : 0 < p) (hq : 0 < q) (ha :
   exact ⟨j4, j1, j8, j9, j10⟩
 
 /-- `Y' > 15 Y / 16` (A53 before (17)). -/
-theorem yp_bd {a c k nu eta Y Yp : ℝ} (ha : 0 < a) (hac : a < c) (hnu : 0 ≤ nu) (hY : 0 < Y)
+private theorem yp_bd {a c k nu eta Y Yp : ℝ} (ha : 0 < a) (hac : a < c) (hnu : 0 ≤ nu) (hY : 0 < Y)
     (heta0 : 0 ≤ eta) (heta : eta < 1 / 4) (hYp : Yp = Y - nu * k) (hnb : c * nu ≤ a * eta ^ 2)
     (hkY : c * k ≤ a * eta ^ 2 * Y) : 15 * Y < 16 * Yp := by
   have hc : 0 < c := by linarith
@@ -399,7 +399,7 @@ theorem yp_bd {a c k nu eta Y Yp : ℝ} (ha : 0 < a) (hac : a < c) (hnu : 0 ≤ 
   rw [hYp]; nlinarith [mul_le_mul_of_nonneg_left h2.le hnu, mul_lt_mul_of_pos_right h1 hY]
 
 /-- A53 (17): `theta <= 16 D / 15` (`d < 1`). -/
-theorem theta17 {a c d e f g i j k w eta Y Yp gp D : ℝ} (ha : 0 < a) (hc : 0 < c) (hd1 : d < 1) (he : 0 < e)
+private theorem theta17 {a c d e f g i j k w eta Y Yp gp D : ℝ} (ha : 0 < a) (hc : 0 < c) (hd1 : d < 1) (he : 0 < e)
     (hi : 0 ≤ i) (hj : 0 ≤ j) (hk : 0 ≤ k) (hw0 : 0 < w) (hY : 0 < Y)
     (hNP : 0 ≤ (d - 1) * (g - w * j) - e * (i + w * k) + f * (w * Y - j))
     (heta : eta * (d + e - 1) = f) (hf : 0 < f) (hjY : j ≤ eta * Y)
@@ -420,7 +420,7 @@ theorem theta17 {a c d e f g i j k w eta Y Yp gp D : ℝ} (ha : 0 < a) (hc : 0 <
   exact lt_of_mul_lt_mul_left this (mul_pos hc hY).le
 
 /-- A53 sec. 3, `J > 0`: the final contradiction (13)-(18). -/
-theorem fin_gt {a b c tau xW L K J θ : ℝ} (ha : 0 < a) (hb : 0 < b) (htau : 0 < tau)
+private theorem fin_gt {a b c tau xW L K J θ : ℝ} (ha : 0 < a) (hb : 0 < b) (htau : 0 < tau)
     (hxW : xW = L + K * tau) (hLD : L < c - 1) (hK : 0 ≤ K) (hKL : K < L)
     (h13 : a * tau = (c - 1) + (b + a * xW) * J) (hJ0 : 0 < J) (hJb : J * (c - b) < c - 1)
     (hDb : c - 1 < b * (1 - b)) (hM0 : a + c - 1 < 1 / 3) (hθ0 : 0 ≤ θ) (hθ : 15 * θ ≤ 16 * (c - 1))
@@ -445,7 +445,7 @@ theorem fin_gt {a b c tau xW L K J θ : ℝ} (ha : 0 < a) (hb : 0 < b) (htau : 0
   nlinarith
 
 /-- (11) -> (12) input: `M0 (1 + b E0) < b B0 (1 + E0) + 2 a b Φ` from the slope estimate and `c k <= a Φ Y`. -/
-theorem h12_slope {a b c k Y eta E0 Φ : ℝ} (ha : 0 < a) (hb : 0 < b) (hb1 : b < 1) (hc1 : 1 < c) (hac : a < c)
+private theorem h12_slope {a b c k Y eta E0 Φ : ℝ} (ha : 0 < a) (hb : 0 < b) (hb1 : b < 1) (hc1 : 1 < c) (hac : a < c)
     (hY : 0 < Y) (hk : 0 ≤ k) (hE : E0 * (a + b) = c - 1) (hη : eta ≤ E0)
     (hsl : ((a + c - 1) * (c - a * eta) - b * (1 - b) * (1 + eta)) * Y < b * (a + c) * k)
     (hkΦ : c * k ≤ a * Φ * Y) :
@@ -462,19 +462,19 @@ theorem h12_slope {a b c k Y eta E0 Φ : ℝ} (ha : 0 < a) (hb : 0 < b) (hb1 : b
   have := lt_of_mul_lt_mul_right h3 hY.le
   rw [e1] at this; linarith
 
-theorem eq0_of_mul' {X φ : ℝ} (hφ : 0 < φ) (h : X * φ = 0) : X = 0 := by
+private theorem eq0_of_mul' {X φ : ℝ} (hφ : 0 < φ) (h : X * φ = 0) : X = 0 := by
   rcases mul_eq_zero.1 h with h | h
   · exact h
   · exact absurd h hφ.ne'
 
-theorem le0_of_mul {X φ : ℝ} (hφ : 0 < φ) (h : X * φ ≤ 0) : X ≤ 0 := by
+private theorem le0_of_mul {X φ : ℝ} (hφ : 0 < φ) (h : X * φ ≤ 0) : X ≤ 0 := by
   by_contra hc; push Not at hc; linarith [mul_pos hc hφ]
 
-theorem nn_of_mul {X φ : ℝ} (hφ : 0 < φ) (h : 0 ≤ X * φ) : 0 ≤ X := by
+private theorem nn_of_mul {X φ : ℝ} (hφ : 0 < φ) (h : 0 ≤ X * φ) : 0 ≤ X := by
   by_contra hc; push Not at hc; linarith [mul_neg_of_neg_of_pos hc hφ]
 
 /-- the projected Gram facts (A53 sec. 2 setup). -/
-theorem proj_setup {g i j k X Y lam nu gp Yp jp : ℝ} (hX : 0 < X) (hS : 0 < X * Y - k ^ 2)
+private theorem proj_setup {g i j k X Y lam nu gp Yp jp : ℝ} (hX : 0 < X) (hS : 0 < X * Y - k ^ 2)
     (hD : 0 < g * (X * Y - k ^ 2) - Y * i ^ 2 - 2 * i * j * k - X * j ^ 2)
     (hlam : lam * X = i) (hnu : nu * X = k) (hgp : gp = g - lam * i) (hYp : Yp = Y - nu * k)
     (hjp : jp = j + lam * k) : 0 < Yp ∧ jp ^ 2 < gp * Yp := by
@@ -490,7 +490,7 @@ theorem proj_setup {g i j k X Y lam nu gp Yp jp : ℝ} (hX : 0 < X) (hS : 0 < X 
   have := (pos_iff_pos_of_mul_pos h2).1 (pow_pos hX 2)
   exact ⟨hYp0, by linarith⟩
 
-theorem div_eq {u v : ℝ} (hv : 0 < v) : ∃ w : ℝ, w = u / v ∧ w * v = u :=
+private theorem div_eq {u v : ℝ} (hv : 0 < v) : ∃ w : ℝ, w = u / v ∧ w * v = u :=
   ⟨u / v, rfl, div_mul_cancel₀ u hv.ne'⟩
 
 set_option maxHeartbeats 4000000 in
@@ -741,7 +741,7 @@ variable {x : Fin 7 → ℝ³}
 /-! ## the A50 sec. 2 cuts in general metric (`12346` split at `Z(z)`, `01234` view at `Z(y)`) -/
 
 /-- a point just right of `a` where a linear function positive at `a` stays positive -/
-theorem pick {V0 V1 a b : ℝ} (hab : a < b) (hV : 0 < V0 + V1 * a) :
+private theorem pick {V0 V1 a b : ℝ} (hab : a < b) (hV : 0 < V0 + V1 * a) :
     ∃ z, a < z ∧ z < b ∧ 0 < V0 + V1 * z := by
   rcases le_or_gt 0 V1 with h | h
   · exact ⟨(a + b) / 2, by linarith, by linarith, by linarith [mul_nonneg h (sub_pos.2 hab).le]⟩
@@ -756,7 +756,7 @@ theorem pick {V0 V1 a b : ℝ} (hab : a < b) (hV : 0 < V0 + V1 * a) :
     linarith
 
 /-- The conditions of the `12346` split at `Z(z)`, `xB < z`, `z (1 + l K) <= L - K` (A50 2a/2c, A53 (3)). -/
-theorem zconds {p q r a b c s t d e f l L K I J g i j k X Y z : ℝ}
+private theorem zconds {p q r a b c s t d e f l L K I J g i j k X Y z : ℝ}
     (hp : 0 < p) (hq0 : 0 < q) (hq1 : q < 1) (hr : 1 < r) (ha : 0 < a) (ha1 : a < 1) (hb : 0 < b)
     (hs : 0 < s) (ht1 : t < 1)
     (hx0 : p - 1 = s * (a - 1) + t * (d - 1)) (hx1 : q = s * b + t * e) (hx2 : r = s * c + t * f)
@@ -815,7 +815,7 @@ theorem zconds {p q r a b c s t d e f l L K I J g i j k X Y z : ℝ}
 
 /-- The `R` and `C - B` depth rows at `Z(z)`, `0 < z`, `z (1 - a) <= b`: `Z(z)` is a nonnegative combination of
 `M` and `H`, and `w R = r P - (1 - q) P'`, `w (C - B) = P - P'`. -/
-theorem zrows {g i j k X Y p q r a b c w l z : ℝ} (hw : 0 < w) (hq1 : q < 1) (hr : 0 < r) (hb : 0 < b)
+private theorem zrows {g i j k X Y p q r a b c w l z : ℝ} (hw : 0 < w) (hq1 : q < 1) (hr : 0 < r) (hb : 0 < b)
     (hz : 0 < z) (hzb : z * (1 - a) ≤ b) (hwp : w * p = q + r - 1) (hlb : l * b = a + c - 1)
     (hPM : 0 < Gq g i j k X Y 1 0 w (a - 1) b c) (hMP' : Gq g i j k X Y 1 w 0 (a - 1) b c ≤ 0)
     (hPH : 0 ≤ Gq g i j k X Y 1 0 w (-1) 0 1) (hP'H : Gq g i j k X Y 1 w 0 (-1) 0 1 < 0) :
@@ -855,7 +855,7 @@ theorem zrows {g i j k X Y p q r a b c w l z : ℝ} (hw : 0 < w) (hq1 : q < 1) (
       rw [eZ]; linarith [mul_pos hz hCM, mul_nonneg hβ hCH.le]
     exact (pos_iff_pos_of_mul_pos this).1 hb
 
-theorem gq_scaleZ {g i j k X Y a b c l z u0 u1 u2 : ℝ} (hlb : l * b = a + c - 1) :
+private theorem gq_scaleZ {g i j k X Y a b c l z u0 u1 u2 : ℝ} (hlb : l * b = a + c - 1) :
     Gq g i j k X Y u0 u1 u2 (z * (a - 1) - (b - z * (1 - a))) (z * b) (z * c + (b - z * (1 - a))) =
       b * Gq g i j k X Y u0 u1 u2 (-1) z (1 + l * z) := by
   have hc' : c = l * b - a + 1 := by linarith
@@ -905,7 +905,7 @@ theorem pickL {V0 V1 a b : ℝ} (hab : a < b) (hV : 0 < V0 + V1 * b) :
   exact ⟨-z, by linarith, by linarith, by linarith⟩
 
 /-- the pencil endpoints (A53 (3), first part): `X - l k > 0` and `xB < x6`. -/
-theorem pencil {p q r d e f l L K g i j k X Y : ℝ} (hal : p < d) (hbe : e < q) (hk : 0 ≤ k) (hik : i ≤ k)
+private theorem pencil {p q r d e f l L K g i j k X Y : ℝ} (hal : p < d) (hbe : e < q) (hk : 0 ≤ k) (hik : i ≤ k)
     (hK : 0 ≤ K) (hl : 0 < l) (hBu : 0 < Gq g i j k X Y 0 1 0 (p - d) (q - e) (r - f))
     (h4u : (d - p) + l * (q - e) < r - f) (E3 : L * p + K * r = 1 - q) (E5 : L * d + K * f = 1 - e) :
     0 < X - l * k ∧ ∃ x6, x6 * (1 + l * K) = L - K ∧ (k - i) / (X - l * k) < x6 := by
@@ -1138,10 +1138,10 @@ def CutQ : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ
   Yf x 3 1 < 1 → 0 < gK x →
     ⟪x 2 - x 5, capView x (-(gX x * Kc F + gK x)) (Lc F * gK x - gI x * Kc F) (gX x * Lc F + gI x)⟫ ≤ 0
 
-theorem lt0_of_mul {X φ : ℝ} (hφ : 0 < φ) (h : X * φ < 0) : X < 0 := by
+private theorem lt0_of_mul {X φ : ℝ} (hφ : 0 < φ) (h : X * φ < 0) : X < 0 := by
   by_contra hc; push Not at hc; nlinarith [mul_nonneg hc hφ.le]
 
-theorem eq0_of_mul {X φ : ℝ} (hφ : 0 < φ) (h : X * φ = 0) : X = 0 := by
+private theorem eq0_of_mul {X φ : ℝ} (hφ : 0 < φ) (h : X * φ = 0) : X = 0 := by
   rcases mul_eq_zero.1 h with h | h
   · exact h
   · exact absurd h hφ.ne'
@@ -1149,10 +1149,10 @@ theorem eq0_of_mul {X φ : ℝ} (hφ : 0 < φ) (h : X * φ = 0) : X = 0 := by
 /-! ## the facet-235 endpoint cut (A53 (9)): view `(Q, R, N)`, rim `06125` -/
 
 def c06125q : ZMod 5 → Fin 7 := ![0, 6, 1, 2, 5]
-theorem c06125q_inj : Function.Injective c06125q := by decide
-theorem c06125q_cyc : S0xCycUD s0x_S24 c06125q {3, 4, 5, 6, 7, 8} {0, 1, 2} := by decide +kernel
+private theorem c06125q_inj : Function.Injective c06125q := by decide
+private theorem c06125q_cyc : S0xCycUD s0x_S24 c06125q {3, 4, 5, 6, 7, 8} {0, 1, 2} := by decide +kernel
 
-theorem cl06125 (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
+private theorem cl06125 (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
     (f3 : FU F b d e 3) (f4 : FU F b d e 4) (f5 : FU F b d e 5) (f6 : FU F b d e 6) (f7 : FU F b d e 7)
     (f8 : FU F b d e 8) (g0 : FD F b d e 0) (g1 : FD F b d e 1) (g2 : FD F b d e 2)
     (l52 : LL x b d e 5 2) (l21 : LL x b d e 2 1) (l16 : LL x b d e 1 6) : Gen.LexAny F := by
@@ -1170,7 +1170,7 @@ theorem cl06125 (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
     exacts [l52, l21, l16]
 
 /-- proportional columns give proportional Gram values. -/
-theorem gq_prop (g i j k X Y a0 a1 a2 v0 v1 v2 Q0 Q1 σ : ℝ) (h0 : σ * v0 = v2 * Q0) (h1 : σ * v1 = v2 * Q1) :
+private theorem gq_prop (g i j k X Y a0 a1 a2 v0 v1 v2 Q0 Q1 σ : ℝ) (h0 : σ * v0 = v2 * Q0) (h1 : σ * v1 = v2 * Q1) :
     σ * Gq g i j k X Y a0 a1 a2 v0 v1 v2 = v2 * Gq g i j k X Y a0 a1 a2 Q0 Q1 σ := by
   unfold Gq; linear_combination (a0 * g - a1 * i - a2 * j) * h0 + (-(a0 * i) + a1 * X - a2 * k) * h1
 
