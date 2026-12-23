@@ -2,9 +2,19 @@ module
 
 public import Minimality.Type29WallQ72
 public import Minimality.Type29WallTheta
-public import Minimality.Type29P3WallK1Wrap
-public import Minimality.Type29P3WallGBig
-public import Minimality.Type29P3WallG10
+public import Minimality.Type29WallK1Boot
+public import Minimality.Type29WallA28
+public import Minimality.Type29WallAK
+public import Minimality.Type29CoreRows
+public import Minimality.Type29P3PerpV
+public import Minimality.Type29BranchK1
+public import Minimality.Type29WallQuadRow
+public import Minimality.Type29P3Consolidate
+public import Minimality.Type29WallK1Wrap
+public import Minimality.Type29WallGBig
+public import Minimality.Type29TailInputsOf
+public import Minimality.Type29WallTau
+public import Minimality.Type29WallG10
 
 /-!
 # Type 29: piece P3 (the tie `t c = s e` on the main side) by the guard-free replay (Astra A206 section 3)

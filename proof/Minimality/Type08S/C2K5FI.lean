@@ -1,6 +1,6 @@
 module
 
-public import Minimality.Type08S.C2K5FH
+public import Minimality.Type08S.C2K5FG
 
 @[expose] public section
 

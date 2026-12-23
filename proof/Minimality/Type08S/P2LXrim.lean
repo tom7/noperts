@@ -1,7 +1,8 @@
 module
 
 public import Minimality.Type08S.P2LXbridge
-public import Minimality.Type08S.P2LXbase
+public import Minimality.Type08S.P2TpBase
+public import Minimality.Type08S.P2TpEv
 
 @[expose] public section
 

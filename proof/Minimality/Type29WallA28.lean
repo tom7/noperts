@@ -3,7 +3,9 @@ module
 public import Minimality.Type29WallA64
 public import Minimality.Type29WallNeedle
 public import Minimality.Type29WallAK
-public import Minimality.Type29P3WallAK
+public import Minimality.Type29CoreRows
+public import Minimality.Type29P3PerpV
+public import Minimality.Type29BranchK1
 
 /-!
 # Type 29: Finite cutoff `a < 28` (`WallA28N`, Astra `A194` §1, `HT498a RETARGET`)

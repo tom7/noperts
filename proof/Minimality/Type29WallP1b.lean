@@ -3,7 +3,7 @@ module
 public import Minimality.Type29EndgameTie
 public import Minimality.Type29P1Alg
 public import Minimality.Type29P1Ord0
-public import Minimality.Type29P1GN0
+public import Minimality.Type29WallGN
 public import Minimality.Type29P1Row12
 public import Minimality.Type29P1PerpV0
 public import Minimality.Type29Far

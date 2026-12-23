@@ -4,7 +4,7 @@ public import Minimality.Type29WallK1
 public import Minimality.Type29WallQuadRow
 public import Minimality.Type29WallK1Boot
 public import Minimality.Type29WallA28
-public import Minimality.Type29P3WallQuadRow
+public import Minimality.Type29P3Consolidate
 
 /-!
 # Type 29: Root-wiring wrapper `wallK1_of` (`HT505b`, Astra `A198` §2)
