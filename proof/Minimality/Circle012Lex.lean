@@ -41,13 +41,6 @@ private theorem emb_frameE_eq (x : Fin 7 → ℝ³) (v : Fin 3 → ℝ) :
   simp [emb, frameE, Matrix.mulVec, dotProduct, Fin.sum_univ_three]
   ring
 
-private theorem inner_N_emb {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (v : Fin 3 → ℝ) :
-    ⟪F.N t, emb (frameE x 1 0 2 6) v⟫ =
-      v 0 * (F.f t (x 0) - F.f t (x 1)) + v 1 * (F.f t (x 2) - F.f t (x 1)) +
-      v 2 * (F.f t (x 6) - F.f t (x 1)) := by
-  rw [emb_frameE_eq, inner_add_right, inner_add_right, inner_smul_right, inner_smul_right,
-    inner_smul_right, F.inner_sub t 0 1, F.inner_sub t 2 1, F.inner_sub t 6 1]
-
 private theorem fac_zero {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (i : Fin 7)
     (hi : i ∈ s0x_S24 t) : F.f t (x i) = 0 :=
   F.zero t i hi
@@ -55,28 +48,6 @@ private theorem fac_zero {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fin
 private theorem fac_neg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (i : Fin 7)
     (hi : i ∉ s0x_S24 t) : F.f t (x i) < 0 :=
   F.neg t i hi
-
-private theorem f_expand_frameY {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (i : Fin 7) :
-    F.f t (x i) - F.f t (x 1) =
-      frameY x 1 0 2 6 i 0 * (F.f t (x 0) - F.f t (x 1)) +
-      frameY x 1 0 2 6 i 1 * (F.f t (x 2) - F.f t (x 1)) +
-      frameY x 1 0 2 6 i 2 * (F.f t (x 6) - F.f t (x 1)) := by
-  have hE := frameE_det_ne_of_fac F
-  have hx : x i - x 1 =
-      frameY x 1 0 2 6 i 0 • (x 0 - x 1) + frameY x 1 0 2 6 i 1 • (x 2 - x 1) +
-      frameY x 1 0 2 6 i 2 • (x 6 - x 1) := by
-    have hx_emb : emb (frameE x 1 0 2 6) (frameY x 1 0 2 6 i) = x i - x 1 := by
-      ext k
-      simp only [emb, frameY, Matrix.mulVec_mulVec, Matrix.mul_nonsing_inv _ (Ne.isUnit hE),
-        Matrix.one_mulVec, PiLp.sub_apply]
-    rw [emb_frameE_eq] at hx_emb
-    exact hx_emb.symm
-  have hL : F.f t (x i) - F.f t (x 1) = ⟪F.N t, x i - x 1⟫ := F.inner_sub t i 1 |>.symm
-  rw [hL, hx, inner_add_right, inner_add_right, inner_smul_right, inner_smul_right,
-    inner_smul_right, F.inner_sub t 0 1, F.inner_sub t 2 1, F.inner_sub t 6 1]
-
-/-- Circle-012 family in `frameY x 1 0 2 6`: `w012 lam eps = ![lam, 1, eps]`. -/
-def w012 (lam eps : ℝ) : Fin 3 → ℝ := ![lam, 1, eps]
 
 /-! ### 1b. Mirror `016` circle `w016 lam eps = ![lam, eps, 1]` -/
 

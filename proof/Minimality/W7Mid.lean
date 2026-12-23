@@ -43,12 +43,6 @@ private theorem p3_pos' (F : S0xFac 9 s0x_S24 x) : 0 < Yf x 3 0 := by
   rw [show Yf x 3 0 = oblX0 x 3 by simp [Yf, hob]]
   exact (Minimality.T24.M4.type24OfFac F).X0_pos (v := 3) (by decide)
 
-private theorem c4_pos' (F : S0xFac 9 s0x_S24 x) : 0 < Yf x 4 2 := by
-  have hE := frameE_det_ne_of_fac F
-  have hob := frameY_eq_obl hE 4
-  rw [show Yf x 4 2 = oblX6 x 4 by simp [Yf, hob]]
-  exact (Minimality.T24.M4.type24OfFac F).X6_pos (v := 4) (by decide)
-
 theorem w7_sub (x : Fin 7 → ℝ³) (t s : ℝ) : w7 x t = w7 x s + (t - s) • (x 2 - x 6) := by
   unfold w7; module
 
@@ -459,14 +453,6 @@ private theorem z0_g (t : ℝ) :
   rw [w7_inner_g]
   simp only [Gm, frameGram, Matrix.of_apply, Function.comp_apply, Fin.succ_zero_eq_one,
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.vecHead, Matrix.vecTail]
-
-private theorem z2_g (t : ℝ) :
-    ⟪x 2 - x 1, w7 x t⟫ = Gm x 0 1 + t * Gm x 1 1 + (omega3 x - t) * Gm x 1 2 := by
-  have hs01 : Gm x 1 0 = Gm x 0 1 := by
-    simpa [Gm] using (congr_fun (congr_fun (Gm_symm x) 1) 0).symm
-  rw [w7_inner_g]
-  change Gm x 1 0 + t * Gm x 1 1 + (omega3 x - t) * Gm x 1 2 = _
-  rw [hs01]
 
 private theorem z6_g (t : ℝ) :
     ⟪x 6 - x 1, w7 x t⟫ = Gm x 0 2 + t * Gm x 1 2 + (omega3 x - t) * Gm x 2 2 := by

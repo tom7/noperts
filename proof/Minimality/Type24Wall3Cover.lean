@@ -52,13 +52,6 @@ theorem comb_pos {l A B : ℝ} (hl0 : 0 < l) (hl1 : l < 1) (hA : 0 ≤ A) (hB : 
   · nlinarith [mul_pos (sub_pos.2 hl1) h, mul_nonneg hl0.le hB]
   · nlinarith [mul_pos hl0 h, mul_nonneg (sub_pos.2 hl1).le hA]
 
-/-- A convex combination of two nonpositive numbers, one of them negative, is negative. -/
-theorem comb_neg {l A B : ℝ} (hl0 : 0 < l) (hl1 : l < 1) (hA : A ≤ 0) (hB : B ≤ 0) (h : A < 0 ∨ B < 0) :
-    (1 - l) * A + l * B < 0 := by
-  rcases h with h | h
-  · nlinarith [mul_pos (sub_pos.2 hl1) (neg_pos.2 h), mul_nonneg hl0.le (neg_nonneg.2 hB)]
-  · nlinarith [mul_pos hl0 (neg_pos.2 h), mul_nonneg (sub_pos.2 hl1).le (neg_nonneg.2 hA)]
-
 /-! ## The rim scalars -/
 
 /-- `det(x₅ - x₀, x₂ - x₀, x₆ - x₀)`: the rim orientation scalar of `C'` and `C`. -/

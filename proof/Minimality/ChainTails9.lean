@@ -30,59 +30,6 @@ open Minimality.ChainAssembly Minimality.ChainTails Minimality.ChainTails2
 open Minimality.ChainTails3 Minimality.ChainTails4 Minimality.ChainTails5
 open Minimality.ChainTails6 Minimality.ChainTails7 Minimality.ChainTails8
 
-private theorem yf_p41''' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (hC : Minimality.T24.CbarIn x) : 0 < Yf x 4 1 := by
-  have hE := Minimality.T24.TailCerts.frameE_det_ne_of_fac F
-  have hob := Minimality.T24.TailCerts.frameY_eq_obl hE 4
-  have h0 : Yf x 4 0 = oblX0 x 4 := by simp [Yf, hob]
-  have h1 : Yf x 4 1 = oblX2 x 4 := by simp [Yf, hob]
-  have h2 : Yf x 4 2 = oblX6 x 4 := by simp [Yf, hob]
-  have ho4 : 0 < (Yf x 4 0 + Yf x 4 2 - 1) / Yf x 4 1 := by rw [h0, h1, h2]; exact hC.2.1
-  rcases div_pos_iff.mp ho4 with ⟨_, h⟩ | ⟨_, h⟩
-  · exact h
-  · exfalso; linarith [(Minimality.T24.M4.type24OfFac F).X2_pos (v := 4) (by decide)]
-
-private theorem yf_p52''' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (hC : Minimality.T24.CbarIn x) : 0 < Yf x 5 2 := by
-  have hE := Minimality.T24.TailCerts.frameE_det_ne_of_fac F
-  have hob := Minimality.T24.TailCerts.frameY_eq_obl hE 5
-  have h0 : Yf x 5 0 = oblX0 x 5 := by simp [Yf, hob]
-  have h1 : Yf x 5 1 = oblX2 x 5 := by simp [Yf, hob]
-  have h2 : Yf x 5 2 = oblX6 x 5 := by simp [Yf, hob]
-  have ho5 : 0 < (Yf x 5 0 + Yf x 5 1 - 1) / Yf x 5 2 := by rw [h0, h1, h2]; exact hC.2.2.1
-  rcases div_pos_iff.mp ho5 with ⟨_, h⟩ | ⟨_, h⟩
-  · exact h
-  · exfalso; linarith [(Minimality.T24.M4.type24OfFac F).X6_pos (v := 5) (by decide)]
-
-private theorem yf_pi24_5_4''' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    Yf (x ∘ pi24) 5 0 = Yf x 4 0 ∧
-    Yf (x ∘ pi24) 5 1 = Yf x 4 2 ∧
-    Yf (x ∘ pi24) 5 2 = Yf x 4 1 := by
-  have hE := Minimality.T24.TailCerts.frameE_det_ne_of_fac F
-  have hE' := Minimality.T24.TailCerts.frameE_det_ne_of_fac (sym24 F)
-  have hu' := Minimality.Frame.frame_eq (x ∘ pi24) 1 0 2 6 hE' 5
-  have hv := Minimality.Frame.frame_eq x 1 0 2 6 hE 4
-  have hemb : Minimality.RimCell.emb (frameE (x ∘ pi24) 1 0 2 6) (Yf (x ∘ pi24) 5) =
-      Minimality.RimCell.emb (frameE x 1 0 2 6) (Yf x 4) := by
-    have h1x : (x ∘ pi24) 1 = x 1 := rfl
-    have h5x : (x ∘ pi24) 5 = x 4 := rfl
-    rw [h5x, h1x] at hu'
-    exact add_left_cancel (hu'.symm.trans hv)
-  have hmul : Matrix.mulVec (frameE (x ∘ pi24) 1 0 2 6) (Yf (x ∘ pi24) 5) =
-      Matrix.mulVec (frameE x 1 0 2 6) (Yf x 4) := congrArg WithLp.ofLp hemb
-  let z : Fin 3 → ℝ := ![Yf (x ∘ pi24) 5 0, Yf (x ∘ pi24) 5 2, Yf (x ∘ pi24) 5 1]
-  have hz : Matrix.mulVec (frameE x 1 0 2 6) z =
-      Matrix.mulVec (frameE (x ∘ pi24) 1 0 2 6) (Yf (x ∘ pi24) 5) := by
-    ext i
-    simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_three, frameE, Matrix.of_apply,
-      Function.comp_apply, pi24, z, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two]
-    fin_cases i <;> simp [Matrix.vecHead, Matrix.vecTail] <;> ring
-  have hu : IsUnit (frameE x 1 0 2 6).det := isUnit_iff_ne_zero.2 hE
-  have hzu : z = Yf x 4 := by
-    have hinv := congrArg (Matrix.mulVec (frameE x 1 0 2 6)⁻¹) (hz.trans hmul)
-    simpa [Matrix.mulVec_mulVec, Matrix.nonsing_inv_mul _ hu, Matrix.one_mulVec] using hinv
-  exact ⟨congrFun hzu 0, congrFun hzu 2, congrFun hzu 1⟩
-
 /-- Derives `(LC012Fail x F ∨ LC012Tie x F)` and its `pi24` mirror from `CoreRestDomain`
 and `¬ FacetCellF (sym24 F)`. -/
 public theorem g0a_of_coreRest {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
@@ -127,33 +74,6 @@ public theorem g0a_boxL1_facings {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x}
     · exact False.elim (not_lt.mpr hL1.1 h.2.1)
     · exact False.elim (not_lt.mpr hL1.2 h.2.2.2.1)
   · exact Or.inl hTie
-
-private theorem a329_h4_x5_x2_alg
-    (g00 g11 g22 u01 u02 u12 a b c d e f : ℝ) (hb : b ≠ 0) :
-    let Ap := g22 + u02
-    let Bp := g00 + u02
-    let D02 := Ap + Bp
-    let M11 := g00 * g22 - u02 ^ 2
-    let deltap := u01 - u12
-    let O4 := a + c - 1
-    let o4 := O4 / b
-    let detG := detG3 g00 g11 g22 u01 u02 u12
-    let w1 := w1G g00 g22 u01 u02 u12
-    let S4p := M11 * O4 - b * (Ap * u01 + Bp * u12)
-    let Hp5 := M11 * (d + f - 1) - e * (Ap * u01 + Bp * u12)
-    let v25_0 := -d
-    let v25_1 := 1 - e
-    let v25_2 := -f
-    let v4_0 := -(b * (Ap * o4 + deltap))
-    let v4_1 := -(b * (Ap + Bp))
-    let v4_2 := -(b * (Bp * o4 - deltap))
-    let gdot :=
-      v25_0 * (g00 * v4_0 - u01 * v4_1 - u02 * v4_2) +
-      v25_1 * (-u01 * v4_0 + g11 * v4_1 - u12 * v4_2) +
-      v25_2 * (-u02 * v4_0 - u12 * v4_1 + g22 * v4_2)
-    M11 * gdot = (e - 1) * b * D02 * detG + S4p * (w1 + Hp5) := by
-  dsimp only [detG3, w1G]
-  field_simp [hb]; ring
 
 /-- Narrowed `ChainTailG11b_rem4`: adds `(LC012Fail x F ∨ LC012Tie x F)` and its `pi24` mirror
 via `g0a_of_coreRest`. -/

@@ -32,14 +32,6 @@ private theorem z0_g (x : Fin 7 → ℝ³) (t : ℝ) :
   simp only [Gm, frameGram, Matrix.of_apply, Function.comp_apply, Fin.succ_zero_eq_one,
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.vecHead, Matrix.vecTail]
 
-private theorem z2_g (x : Fin 7 → ℝ³) (t : ℝ) :
-    ⟪x 2 - x 1, w7 x t⟫ = Gm x 0 1 + t * Gm x 1 1 + (omega3 x - t) * Gm x 1 2 := by
-  have hs01 : Gm x 1 0 = Gm x 0 1 := by
-    simpa [Gm] using (congr_fun (congr_fun (Gm_symm x) 1) 0).symm
-  rw [w7_inner_g]
-  change Gm x 1 0 + t * Gm x 1 1 + (omega3 x - t) * Gm x 1 2 = _
-  rw [hs01]
-
 private theorem z6_g (x : Fin 7 → ℝ³) (t : ℝ) :
     ⟪x 6 - x 1, w7 x t⟫ = Gm x 0 2 + t * Gm x 1 2 + (omega3 x - t) * Gm x 2 2 := by
   have hs02 : Gm x 2 0 = Gm x 0 2 := by
@@ -86,31 +78,5 @@ theorem w7_z06_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
 /-! ### 4. The sweep dichotomy -/
 
 /-! ### 5. Facet signs on circle 012 -/
-
-private theorem emb_eq' (x : Fin 7 → ℝ³) (v : Fin 3 → ℝ) :
-    emb (frameE x 1 0 2 6) v = v 0 • (x 0 - x 1) + v 1 • (x 2 - x 1) + v 2 • (x 6 - x 1) := by
-  ext k
-  simp [emb, frameE, Matrix.mulVec, dotProduct, Fin.sum_univ_three]
-  ring
-
-private theorem N_emb_w (F : S0xFac 9 s0x_S24 x) (k : Fin 9) (lam : ℝ) :
-    ⟪F.N k, emb (frameE x 1 0 2 6) (w012 lam 0)⟫ =
-      lam * (F.f k (x 0) - F.f k (x 1)) + (F.f k (x 2) - F.f k (x 1)) := by
-  rw [emb_eq']
-  simp [w012, inner_add_right, real_inner_smul_right, F.inner_sub]
-
-private theorem f_exp (F : S0xFac 9 s0x_S24 x) (k : Fin 9) (i : Fin 7) :
-    F.f k (x i) - F.f k (x 1) =
-      Yf x i 0 * (F.f k (x 0) - F.f k (x 1)) + Yf x i 1 * (F.f k (x 2) - F.f k (x 1)) +
-        Yf x i 2 * (F.f k (x 6) - F.f k (x 1)) := by
-  rw [← F.inner_sub k i 1, frame_vec F i, inner_add_right, inner_add_right,
-    real_inner_smul_right, real_inner_smul_right, real_inner_smul_right,
-    F.inner_sub k 0 1, F.inner_sub k 2 1, F.inner_sub k 6 1]
-
-private theorem c4_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : 0 < Yf x 4 2 := by
-  have hE := frameE_det_ne_of_fac F
-  have hob := frameY_eq_obl hE 4
-  rw [show Yf x 4 2 = oblX6 x 4 by simp [Yf, hob]]
-  exact (Minimality.T24.M4.type24OfFac F).X6_pos (v := 4) (by decide)
 
 end Minimality.SweepIds

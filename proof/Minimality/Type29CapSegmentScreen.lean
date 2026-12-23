@@ -25,9 +25,6 @@ def capSegment1235Pattern : Fin 9 → Bool :=
 private theorem capSegment02Good :
     (h29g_seg 0 2 capSegment1235Pattern).Good s0x_S29 := by decide
 
-private theorem capSegment03Good :
-    (h29g_seg 0 3 capSegment1235Pattern).Good s0x_S29 := by decide
-
 /-- Only the facets 1456, 346 and 356 are free for the segment 02
 pattern with rim 1235. The signs at other facets are forced or tied. -/
 theorem capSegment02_1235 {x : Fin 7 → ℝ³} (N : NF29 x)
@@ -164,38 +161,6 @@ theorem Chamber29Remaining.segment02_1235_low25 {x : Fin 7 → ℝ³} {N : NF29 
     have h1 := mul_nonneg (neg_nonneg.mpr hE.le) (sub_nonneg.mpr h15)
     have hsum5 := congrArg (fun a : ℝ => a*z 5) hsum
     nlinarith only [hp,heq,h2,h3,h1,hsum5]
-
-/-- Two points in the ball with diameter `ab` satisfy a chord-length
-bound with an additional term for the displacement of their midpoint. -/
-private theorem diameterChord_bound (a b p q : ℝ³)
-    (hp : 0 ≤ ⟪b - p, p - a⟫) (hq : 0 ≤ ⟪b - q, q - a⟫) :
-    ⟪p - q, p - q⟫ + ⟪p + q - (a + b), p + q - (a + b)⟫ ≤ ⟪b - a, b - a⟫ := by
-  have he : ⟪b - a, b - a⟫ -
-      (⟪p - q, p - q⟫ + ⟪p + q - (a + b), p + q - (a + b)⟫) =
-      2 * (⟪b - p, p - a⟫ + ⟪b - q, q - a⟫) := by
-    simp only [Minimality.Split.inner3, PiLp.sub_apply, PiLp.add_apply]
-    ring
-  linarith only [he, hp, hq]
-
-private theorem segment02_05_chord25_of_depth {x : Fin 7 → ℝ³} {N : NF29 x}
-    (h : Chamber29Remaining N) (hh : N.h2 < N.h0)
-    (h346 : 0 < N.t*((N.a2+N.h2)-(N.a0+N.h0))+(1-N.s)*(N.b2-N.b0))
-    (h356 : 0 < (1-N.t)*(N.a2-N.a0)+N.s*((N.b2+N.h2)-(N.b0+N.h0)))
-    (h51 : ⟪x 5, x 5 - x 0⟫ ≤ ⟪x 1, x 5 - x 0⟫)
-    (h53 : ⟪x 5, x 5 - x 0⟫ ≤ ⟪x 3, x 5 - x 0⟫)
-    {j : Fin 7} (hj : j = 1 ∨ j = 3) :
-    let d := x 2 + x 5 - (x 0 + x j)
-    ⟪x 2 - x 5, x 2 - x 5⟫ + ⟪d,d⟫ ≤ ⟪x j - x 0, x j - x 0⟫ := by
-  obtain ⟨h21, _, h23, _⟩ := h.segment02_1235_low25 hh h346 h356
-  apply diameterChord_bound
-  · rw [inner_sub_left, sub_nonneg]
-    rcases hj with rfl | rfl
-    · exact h21
-    · exact h23
-  · rw [inner_sub_left, sub_nonneg]
-    rcases hj with rfl | rfl
-    · exact h51
-    · exact h53
 
 /-- The 0143 pattern on the interior of the 023 facet circle. -/
 def facet023Rim0143Pattern : Fin 9 → Bool :=
@@ -822,62 +787,6 @@ theorem facet023Cross346_depth46_of_weighted_length {x : Fin 7 → ℝ³} (N : N
   have hpos : 0 < N.D^2*⟪v,q⟫ := mul_pos (sq_pos_of_ne_zero N.hD) hqv
   rw [← hrep v] at hpos
   exact lt_of_not_ge fun hn => hpos.not_ge (mul_nonpos_of_nonneg_of_nonpos N.ht.le hn)
-
-/-- The weak 41 order bounds the 30 depth gap through the affine
-relations for vertices 1 and 0. -/
-theorem facet023_depth30_bound_of_depth41 {x : Fin 7 → ℝ³} (N : NF29 x)
-    (hb : 0 < N.b0) (w : ℝ³)
-    (h41 : ⟪x 4,w⟫ ≤ ⟪x 1,w⟫) :
-    let z := fun i : Fin 7 => ⟪x i-x 6,w⟫
-    N.t*(N.h0-1)*(z 3-z 4) - N.b0*z 4 ≤ N.t*(z 0-z 3) := by
-  let z := fun i : Fin 7 => ⟪x i-x 6,w⟫
-  have h41' : z 4 ≤ z 1 := by
-    dsimp only [z]
-    simp only [inner_sub_left]
-    linarith only [h41]
-  have h45 : -z 4 ≤ N.t*(z 5-z 4) := by
-    have hvec : (N.s+N.t-1) • (x 1-x 4) =
-        (1-N.t) • (x 4-x 6)+N.t • (x 5-x 6) := by nf29_vec N
-    have hr := congrArg (fun y : ℝ³ => ⟪y,w⟫) hvec
-    simp only [real_inner_smul_left,inner_add_left,inner_sub_left (x 1) (x 4) w] at hr
-    have hdiff : 0 ≤ ⟪x 1,w⟫-⟪x 4,w⟫ := sub_nonneg.mpr h41
-    have hpos := mul_nonneg (sub_nonneg.mpr N.hst.le) hdiff
-    change (N.s+N.t-1)*(⟪x 1,w⟫-⟪x 4,w⟫) = (1-N.t)*z 4+N.t*z 5 at hr
-    linarith only [hr,hpos]
-  let δ := 1-N.a0-N.b0-N.h0
-  have hδ : 0 < δ := by dsimp only [δ]; linarith only [N.t345_0]
-  have hvec : x 0-x 6 = N.a0 • (x 4-x 6)+N.b0 • (x 5-x 6)+
-      N.h0 • (x 3-x 6)+δ • (x 1-x 6) := by
-    dsimp only [δ]
-    nf29_vec N
-  have hr := congrArg (fun y : ℝ³ => ⟪y,w⟫) hvec
-  simp only [real_inner_smul_left,inner_add_left] at hr
-  change z 0 = N.a0*z 4+N.b0*z 5+N.h0*z 3+δ*z 1 at hr
-  have hq := mul_le_mul_of_nonneg_left h45 hb.le
-  have hq' := mul_nonneg (mul_nonneg N.ht.le hδ.le) (sub_nonneg.mpr h41')
-  have he : δ+N.a0+N.b0+N.h0 = 1 := by dsimp only [δ]; ring
-  have he' := congrArg (fun r : ℝ => N.t*z 4*r) he
-  have hr' := congrArg (fun r : ℝ => N.t*r) hr
-  change N.t*(N.h0-1)*(z 3-z 4)-N.b0*z 4 ≤ N.t*(z 0-z 3)
-  nlinarith only [hq,hq',he',hr']
-
-/-- With the third edge at positive depth and the fourth at
-nonpositive depth, the weak 41 order forces 0 above 3. -/
-private theorem facet023_depth30_of_corner_signs {x : Fin 7 → ℝ³} (N : NF29 x)
-    (hh : 1 < N.h0) (hb : 0 < N.b0) (w : ℝ³)
-    (h41 : ⟪x 4,w⟫ ≤ ⟪x 1,w⟫)
-    (h3 : 0 < ⟪x 3-x 6,w⟫) (h4 : ⟪x 4-x 6,w⟫ ≤ 0) :
-    ⟪x 3,w⟫ < ⟪x 0,w⟫ := by
-  let z := fun i : Fin 7 => ⟪x i-x 6,w⟫
-  have hr := facet023_depth30_bound_of_depth41 N hb w h41
-  change N.t*(N.h0-1)*(z 3-z 4)-N.b0*z 4 ≤ N.t*(z 0-z 3) at hr
-  have hp := mul_pos (mul_pos N.ht (sub_pos.mpr hh)) (sub_pos.mpr (h4.trans_lt h3))
-  have hq := mul_nonpos_of_nonneg_of_nonpos hb.le h4
-  have ht : 0 < N.t*(z 0-z 3) := by linarith only [hr,hp,hq]
-  have hz := sub_pos.mp ((mul_pos_iff_of_pos_left N.ht).mp ht)
-  dsimp only [z] at hz
-  simp only [inner_sub_left] at hz
-  linarith only [hz]
 
 /-- The 02 low diagonal places segment 32 strictly on the successful
 side of the 30 row. Otherwise both angles at 2 and 3 of triangle 023

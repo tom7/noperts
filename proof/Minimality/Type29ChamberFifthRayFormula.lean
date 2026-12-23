@@ -14,66 +14,6 @@ namespace Minimality.H29
 
 variable {x : Fin 7 → ℝ³}
 
-private theorem quadratic_sublevel_interval {c l C : ℝ} (hc : 0 < c)
-    (hd : 0 ≤ l^2 - 4*c*C) (s : ℝ) :
-    let d := Real.sqrt (l^2 - 4*c*C)
-    let a := (-l - d) / (2*c)
-    let b := (-l + d) / (2*c)
-    C + s*l + s^2*c ≤ 0 ↔ a ≤ s ∧ s ≤ b := by
-  let d := Real.sqrt (l^2 - 4*c*C)
-  let a := (-l - d) / (2*c)
-  let b := (-l + d) / (2*c)
-  have hd' : d^2 = l^2 - 4*c*C := Real.sq_sqrt hd
-  have hden : 0 < 2*c := mul_pos (by norm_num) hc
-  have hab : a ≤ b := div_le_div_of_nonneg_right (by linarith [Real.sqrt_nonneg (l^2 - 4*c*C)]) hden.le
-  have he : C + s*l + s^2*c = c * ((s-a)*(s-b)) := by
-    dsimp [a, b]
-    field_simp [hc.ne']
-    linear_combination hd'
-  change C + s*l + s^2*c ≤ 0 ↔ a ≤ s ∧ s ≤ b
-  have hnorm : c * ((s-a)*(s-b)) ≤ 0 ↔ (s-a)*(s-b) ≤ 0 :=
-    ⟨fun hh => nonpos_of_mul_nonpos_right hh hc, mul_nonpos_of_nonneg_of_nonpos hc.le⟩
-  rw [he, hnorm, mul_nonpos_iff]
-  constructor
-  · rintro (⟨h₁, h₂⟩ | ⟨h₁, h₂⟩)
-    · exact ⟨sub_nonneg.mp h₁, sub_nonpos.mp h₂⟩
-    · exact ⟨by linarith, by linarith⟩
-  · rintro ⟨h₁, h₂⟩
-    exact Or.inl ⟨sub_nonneg.mpr h₁, sub_nonpos.mpr h₂⟩
-
-private theorem clipped_interval_endpoints {a b L : ℝ}
-    (hne : {s : ℝ | (a ≤ s ∧ s ≤ b) ∧ 0 < s ∧ s < L}.Nonempty) :
-    sInf {s : ℝ | (a ≤ s ∧ s ≤ b) ∧ 0 < s ∧ s < L} = max 0 a ∧
-      sSup {s : ℝ | (a ≤ s ∧ s ≤ b) ∧ 0 < s ∧ s < L} = min b L := by
-  have ⟨t, ht⟩ := hne
-  have hlo : max 0 a ≤ t := max_le ht.2.1.le ht.1.1
-  have hhi : t ≤ min b L := le_min ht.1.2 ht.2.2.le
-  constructor
-  · apply csInf_eq_of_forall_ge_of_forall_gt_exists_lt hne
-    · exact fun s hs => max_le hs.2.1.le hs.1.1
-    · intro z hz
-      refine ⟨(max 0 a + min t z) / 2, ?_, ?_⟩
-      · change (_ ∧ _) ∧ _ ∧ _
-        have h₁ := le_max_right (0 : ℝ) a
-        have h₂ := le_max_left (0 : ℝ) a
-        have h₃ := le_min hlo hz.le
-        have h₄ := min_le_left t z
-        have h₅ : 0 < min t z := lt_min ht.2.1 (h₂.trans_lt hz)
-        exact ⟨⟨by linarith, by linarith [ht.1.2]⟩, by linarith, by linarith [ht.2.2]⟩
-      · linarith [min_le_right t z]
-  · apply csSup_eq_of_forall_le_of_forall_lt_exists_gt hne
-    · exact fun s hs => le_min hs.1.2 hs.2.2.le
-    · intro z hz
-      refine ⟨(max t z + min b L) / 2, ?_, ?_⟩
-      · change (_ ∧ _) ∧ _ ∧ _
-        have h₁ := le_max_left t z
-        have h₂ := max_le hhi hz.le
-        have h₃ := min_le_left b L
-        have h₄ := min_le_right b L
-        have h₅ : max t z < L := max_lt ht.2.2 (hz.trans_le h₄)
-        exact ⟨⟨by linarith [ht.1.1], by linarith⟩, by linarith [ht.2.1], by linarith⟩
-      · linarith [le_max_right t z]
-
 /-- The ray from 5 reaches the 234 facet before the 023 facet:
 the hypothetical 234 contact is strictly on the inside of 023. -/
 theorem fifthEdge_234_before_023 (N : NF29 x) (ht : N.t < 1) :

@@ -276,32 +276,11 @@ def CollarOpenI2Low' (x : Fin 7 → ℝ³) : Prop :=
           pairG (frameGram x 1 0 2 6) (rowsV2_lex x 1 0 2 6 o l)) →
     IsRupert (univ.image x)
 
-private theorem level0_nonpos' {r : Fin 2 → ℝ} (h : ¬ LexPosL r) : r 0 ≤ 0 := by
-  by_contra hlt
-  push Not at hlt
-  exact h ⟨0, fun l' hl' => absurd hl' (by simp), hlt⟩
-
 private theorem level0_nonneg' {r : Fin 2 → ℝ} (h : LexPosL r) : 0 ≤ r 0 := by
   obtain ⟨l, hl0, hlpos⟩ := h
   fin_cases l
   · exact hlpos.le
   · exact (hl0 0 (by decide)).ge
-
-private theorem ff4 {P : Fin 4 → Prop} (h : ∃ i : Fin 4, ¬ P i) :
-    ∃ i : Fin 4, (∀ o : Fin 4, o < i → P o) ∧ ¬ P i := by
-  by_cases h0 : P 0
-  · by_cases h1 : P 1
-    · by_cases h2 : P 2
-      · by_cases h3 : P 3
-        · obtain ⟨i, hi⟩ := h
-          fin_cases i <;> contradiction
-        · refine ⟨3, fun o ho => ?_, h3⟩
-          fin_cases o <;> first | exact h0 | exact h1 | exact h2 | exact absurd ho (by decide)
-      · refine ⟨2, fun o ho => ?_, h2⟩
-        fin_cases o <;> first | exact h0 | exact h1 | exact absurd ho (by decide)
-    · refine ⟨1, fun o ho => ?_, h1⟩
-      fin_cases o <;> first | exact h0 | exact absurd ho (by decide)
-  · exact ⟨0, fun o ho => absurd ho (by simp), h0⟩
 
 /-! ### The wiring theorem -/
 

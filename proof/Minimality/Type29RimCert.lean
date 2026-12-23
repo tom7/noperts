@@ -1,6 +1,6 @@
 module
 
-public import Minimality.Type29Extent
+public import Minimality.Type29SlideRegion
 
 /-!
 # Type 29: one certificate from the three 4-rims 0143, 1235, 1435
@@ -87,36 +87,6 @@ theorem coord (N : NF29 x) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) (j
   · simp [rimCpt]
   · have key : x 6 - x 1 = N.s • (x 4 - x 1) + N.t • (x 5 - x 1) := by nf29_vec N
     simpa [rimCpt] using key
-
-theorem row_lin (N : NF29 x) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) {i j : Fin 7} {v : Fin 3 → ℝ}
-    (hz : ⟪x i, Y N (v 0) (v 1) (v 2)⟫ ≤ ⟪x j, Y N (v 0) (v 1) (v 2)⟫) :
-    lin6 (rimRowC a b h c e k s t (i, j) v) ⟪x 3 - x 6, x 3 - x 6⟫ ⟪x 4 - x 6, x 4 - x 6⟫ ⟪x 5 - x 6, x 5 - x 6⟫
-      ⟪x 3 - x 6, x 4 - x 6⟫ ⟪x 3 - x 6, x 5 - x 6⟫ ⟪x 4 - x 6, x 5 - x 6⟫ ≤ 0 := by
-  have ci := coord N L i
-  have cj := coord N L j
-  have h6 : x 6 - x 1 = s • (x 4 - x 1) + t • (x 5 - x 1) := by
-    rw [L.hs, L.ht]; nf29_vec N
-  have hU : x 3 - x 6 = (x 3 - x 1) - (s • (x 4 - x 1) + t • (x 5 - x 1)) := by rw [← h6]; abel
-  have hB : x 4 - x 6 = (x 4 - x 1) - (s • (x 4 - x 1) + t • (x 5 - x 1)) := by rw [← h6]; abel
-  have hC : x 5 - x 6 = (x 5 - x 1) - (s • (x 4 - x 1) + t • (x 5 - x 1)) := by rw [← h6]; abel
-  have hS : 0 < N.s + N.t - 1 := by linarith [N.hst]
-  have := row_frame N (m := s + t - 1) (i := i) (j := j) (v1 := v 0) (v2 := v 1) (v3 := v 2)
-    (α := fU s t (diffv a b h c e k s t (i, j))) (β := fB s t (diffv a b h c e k s t (i, j)))
-    (γ := fC s t (diffv a b h c e k s t (i, j))) (u := fU s t v) (q := fB s t v) (r := fC s t v)
-    (by rw [L.hs, L.ht]; exact hS) hz
-    (by
-      have e0 : x j - x i = (x j - x 1) - (x i - x 1) := by abel
-      rw [← L.hs, ← L.ht, e0, ci, cj, hU, hB, hC]
-      simp only [diffv, fU, fB, fC]
-      module)
-    (by
-      unfold Y
-      rw [hU, hB, hC]
-      simp only [fU, fB, fC]
-      module)
-  unfold lin6 rimRowC lfc
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
-  linarith
 
 lemma sgnNeg {σ f : ℝ} (h : σ = -1) (hv : 0 < σ * f) : f < 0 := by subst h; linarith
 lemma sgnPos {σ f : ℝ} (h : σ = 1) (hv : 0 < σ * f) : 0 < f := by subst h; linarith

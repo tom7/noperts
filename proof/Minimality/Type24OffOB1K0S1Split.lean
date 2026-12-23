@@ -15,7 +15,6 @@ K0 tie stratum s = 1 (t = 1, k0DK = 0, s = 1) off vmGa x = 1: two Split letters 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
-
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt
   Minimality.T24.Q45 Minimality.T24.Reg Minimality.T24.A19 Minimality.T24.M4 Minimality.T24.Sym
@@ -78,7 +77,6 @@ theorem k0s1_rows_frame {k : ℕ} (X : ZMod k → ℝ³) (x4 eA eB eC : ℝ³) (
   have := hrows i j hia hj hjc
   convert mul_pos hD this using 1
   ring
-
 
 /-! Facet values on the frame (stratum t = 1, s = 1, DK = 0: be = al = 1). -/
 
@@ -247,7 +245,6 @@ theorem k0s1_f8 (F : S0xFac 9 s0x_S24 x) :
 
 end Facets
 
-
 /-! Row lemma for the g > 1 letter (pure reals). -/
 
 /-- Frame coordinates of the cycle `(0, 4, 6, 2, 5)` (columns: eA, eB, eC). -/
@@ -255,9 +252,7 @@ def gtY0 : ZMod 5 → ℝ := ![1, 0, 0, 1, 1]
 def gtY1 : ZMod 5 → ℝ := ![0, 0, 0, 1, 1]
 def gtY2 (g : ℝ) : ZMod 5 → ℝ := ![0, 0, 1, g, 0]
 
-
 private theorem zm5_cases : ∀ i : ZMod 5, i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 := by decide
-private theorem zm5_s0 : (0 : ZMod 5) + 1 = 1 := rfl
 private theorem zm5_s1 : (1 : ZMod 5) + 1 = 2 := rfl
 private theorem zm5_s2 : (2 : ZMod 5) + 1 = 3 := rfl
 private theorem zm5_s3 : (3 : ZMod 5) + 1 = 4 := rfl
@@ -307,7 +302,6 @@ theorem k0s1_gt_rows (A B C u0 u1 u2 g T τ : ℝ) (hg : 1 < g) (hτ : 0 < τ)
         gtY1_2, gtY1_3, gtY1_4, gtY2_0, gtY2_1, gtY2_2, gtY2_3, gtY2_4]
        nlinarith [mul_pos d1 hu2, mul_pos d1 hu0, mul_pos d1 hr2, mul_pos d1 hgu0, mul_pos d2 hu2, mul_pos d2 hu0, mul_pos d2 hr2, mul_pos d2 hgu0, mul_pos d3 hu2, mul_pos d3 hu0, mul_pos d3 hr2, mul_pos d3 hgu0, mul_pos dg hu2, mul_pos dg hu0, mul_pos dg hr2, mul_pos dg hgu0])
 
-
 /-- Frame coordinates of the cycle `(2, 5, 3, 4, 6)`. -/
 def ltY0 : ZMod 5 → ℝ := ![1, 1, 0, 0, 0]
 def ltY1 : ZMod 5 → ℝ := ![1, 1, 1, 0, 0]
@@ -355,7 +349,6 @@ theorem k0s1_lt_rows (A B C u0 u1 u2 g T τ : ℝ) (hg : g < 1) (hg0 : 0 < g) (h
     | (simp [zm5_s1, zm5_s2, zm5_s3, zm5_s4, ltY0_0, ltY0_1, ltY0_2, ltY0_3, ltY0_4, ltY1_0, ltY1_1, ltY1_2, ltY1_3, ltY1_4, ltY2_0, ltY2_1, ltY2_2, ltY2_3, ltY2_4]
        nlinarith [mul_pos e1 hgu0, mul_pos e1 hu2, mul_pos e1 hu0, mul_pos e1 hr4, mul_pos e2 hgu0, mul_pos e2 hu2, mul_pos e2 hu0, mul_pos e2 hr4, mul_pos e3 hgu0, mul_pos e3 hu2, mul_pos e3 hu0, mul_pos e3 hr4, mul_pos e4 hgu0, mul_pos e4 hu2, mul_pos e4 hu0, mul_pos e4 hr4])
 
-
 /-! The stratum: normal form of the frame (D1). -/
 
 section Pre
@@ -396,7 +389,6 @@ theorem k0s1_pre (F : S0xFac 9 s0x_S24 x)
     linear_combination (norm := module) e
 
 end Pre
-
 
 section Cells
 variable {x : Fin 7 → ℝ³}
@@ -588,7 +580,6 @@ theorem k0s1_lt_cell (F : S0xFac 9 s0x_S24 x)
     exact ⟨fun h => absurd h (by decide), fun _ => mul_neg_of_pos_of_neg hP7 (by linarith [mul_pos hg0 hu0, hu1, hu2])⟩
   · rw [f8]
     exact ⟨fun h => absurd h (by decide), fun _ => by linarith [mul_pos hc8 hu0]⟩
-
 
 /-- The cover of the stratum `t = 1 ∧ k0DK x = 0 ∧ s = 1` of `K0AsmRest2` off `vmGa x = 1` (all `x = C / A`, no `xW` split):
 a Split letter for `vmGa x < 1` and one for `1 < vmGa x` (RISK-OFFOB1-1201 K0 TIE s = 1 SPLIT SPEC).  `vmGa x = 1` is open. -/

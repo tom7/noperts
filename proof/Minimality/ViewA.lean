@@ -155,11 +155,4 @@ theorem N8_u0 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
 
 /-! ### Target 3: heights at `V012` (A = g11 - g01, B = g00 - g01, Delta = M22_012 = g00 g11 - g01^2) -/
 
-private theorem Gm_inner (x : Fin 7 → ℝ³) (i j : Fin 3) :
-    Gm x i j = ⟪x (![0, 2, 6] i) - x 1, x (![0, 2, 6] j) - x 1⟫ := by
-  simp [Gm, frameGram]
-
-private theorem Gm_comm (x : Fin 7 → ℝ³) (i j : Fin 3) : Gm x i j = Gm x j i := by
-  simpa [Gm] using (congr_fun (congr_fun (Minimality.TailK2Close.Gm_symm x) j) i)
-
 end Minimality.ViewA

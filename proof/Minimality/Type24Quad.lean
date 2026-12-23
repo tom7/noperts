@@ -129,16 +129,4 @@ theorem bT25_N2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : ⟪F.N 2, bT25 
 theorem bT25_N6 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : ⟪F.N 6, bT25 x⟫ = 0 := by
   rw [bT25, F.inner_sub, F.zero 6 5 (by decide), F.zero 6 2 (by decide)]; ring
 
-private def c25a : ZMod 4 → Fin 7 := ![0, 5, 3, 6]
-private theorem c25a_inj : Function.Injective c25a := by decide
-private theorem c25a_cyc : S0xCycUD s0x_S24 c25a {3, 4, 8} {1, 2, 6, 7} := by decide
-
-private def c25b : ZMod 5 → Fin 7 := ![0, 1, 6, 3, 5]
-private theorem c25b_inj : Function.Injective c25b := by decide
-private theorem c25b_cyc : S0xCycUD s0x_S24 c25b {1, 3, 8} {0, 2, 5, 6, 7} := by decide
-
-private def c25c : ZMod 5 → Fin 7 := ![0, 5, 3, 4, 6]
-private theorem c25c_inj : Function.Injective c25c := by decide
-private theorem c25c_cyc : S0xCycUD s0x_S24 c25c {3, 4} {1, 2, 6, 8} := by decide
-
 end Minimality.T24.Q24

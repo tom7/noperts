@@ -5,7 +5,6 @@ public import Minimality.SlideDS
 public import Minimality.Type24SAT.Facets24
 public import Minimality.Sym24Transport
 
-
 /-!
 # Monotone corners give `RobUni` (Carbon A58 Lemma 1.1(a), generalised)
 
@@ -25,9 +24,6 @@ namespace Minimality.GenPlus
 open Minimality Minimality.H21
 
 /-! ### Helper lemmas on finite paths -/
-
-private def isMono {k : ℕ} (z : ZMod k → ℝ) (v : ZMod k) : Prop :=
-  0 < (z v - z (v - 1)) * (z (v + 1) - z v)
 
 private theorem mono_step_inc {a b c : ℝ} (hab : a < b) (hm : 0 < (b - a) * (c - b)) : b < c := by
   have h1 : 0 < b - a := sub_pos.mpr hab

@@ -43,22 +43,6 @@ variable {x : Fin 7 → ℝ³}
 
 /-! ### 2. The ring identity -/
 
-private theorem omega5_mul_f' (F : S0xFac 9 s0x_S24 x) :
-    omega5 x * Yf x 5 2 = Yf x 5 0 + Yf x 5 1 - 1 := by
-  have hE := frameE_det_ne_of_fac F
-  have hob := frameY_eq_obl hE 5
-  have hf : Yf x 5 2 ≠ 0 := by
-    rw [show Yf x 5 2 = oblX6 x 5 by simp [Yf, hob]]
-    exact ((Minimality.T24.M4.type24OfFac F).X6_pos (v := 5) (by decide)).ne'
-  have ho5 : omega5 x = (Yf x 5 0 + Yf x 5 1 - 1) / Yf x 5 2 := by simp [omega5, Yf, hob]
-  rw [ho5]; field_simp
-
-private theorem f5_pos' (F : S0xFac 9 s0x_S24 x) : 0 < Yf x 5 2 := by
-  have hE := frameE_det_ne_of_fac F
-  have hob := frameY_eq_obl hE 5
-  rw [show Yf x 5 2 = oblX6 x 5 by simp [Yf, hob]]
-  exact (Minimality.T24.M4.type24OfFac F).X6_pos (v := 5) (by decide)
-
 /-- `a0`. -/
 noncomputable def ca0 (x : Fin 7 → ℝ³) : ℝ :=
   (omega3 x * Yf x 5 0 - Yf x 5 1 - Yf x 5 2 + 1) / (Yf x 5 2 * (omega5 x + 1))
@@ -78,11 +62,7 @@ macro "edgeTacH " E:term : tactic => `(tactic|
   | (rw [det3_revH]; linarith [$E])
   | (rw [det3_revH, det3_perm23]; linarith [$E]))
 
-private theorem r0526_inj : Function.Injective (![0, 5, 2, 6] : ZMod 4 → Fin 7) := by decide
-
 /-! ### 5. Cells of the not-S1 residue -/
-
-private theorem r0536_inj3 : Function.Injective (![0, 5, 3, 6] : ZMod 4 → Fin 7) := by decide
 
 /-! ### 6. The isolated residues (named Props) -/
 

@@ -67,7 +67,6 @@ macro "cases9" : tactic => `(tactic| (
 
 def uA (x : Fin 7 → ℝ³) : ℝ³ := (x 2 - x 3) + (x 6 - x 3)
 def cA : ZMod 5 → Fin 7 := ![0, 4, 6, 2, 5]
-theorem cycA : S0xCycUD s0x_S24 cA {0, 1, 2, 4, 5} {3, 6, 7, 8} := by decide +kernel
 
 /-! ### E0-B: quad `0345`, `u0 = 2 x0 - x3 - x5`, rim `0 4 6 2 5` -/
 
@@ -77,7 +76,6 @@ def uB (x : Fin 7 → ℝ³) : ℝ³ := (x 0 - x 3) + (x 0 - x 5)
 
 def uC (x : Fin 7 → ℝ³) : ℝ³ := (x 0 - x 1) + (x 2 - x 1)
 def cC : ZMod 4 → Fin 7 := ![0, 2, 6, 4]
-theorem cycC : S0xCycUD s0x_S24 cC {2, 3, 6, 7, 8} {0, 1, 4, 5} := by decide +kernel
 
 /-! ### E1: quad `0345`, `u0 = (x0 - x3) - (x4 - x5)`, rim `1 2 3 4 6` -/
 

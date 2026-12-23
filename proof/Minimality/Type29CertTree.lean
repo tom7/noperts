@@ -25,7 +25,7 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM Minimality.LexCell Minimality.GenQuad
 open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
-open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.H29.RimCerts12 Minimality.H29.RimCertsX Minimality.H29.Extent
+open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.H29.RimCerts12 Minimality.H29.RimCertsX
 
 namespace Minimality.H29.CertTree
 
@@ -84,75 +84,5 @@ theorem rim_mode (N : NF29 x) (hN : IsNopert (univ.image x)) {a b h c e k s t : 
     simp only [modeRows, List.mem_cons, List.not_mem_nil, or_false] at hr
     rcases hr with rfl | rfl | rfl | rfl
     exacts [h1, h2, h3, h4]
-
-/-- **Soundness.**  The rows of a closed list cannot all hold for a Nopert of type 29 under `OB6`. -/
-theorem cert_sound (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hOB : OB6 x)
-    {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) {E : List Row} (C : Cert a b h c e k s t E) :
-    (∀ r ∈ E, Holds N r) → False := by
-  induction C with
-  | leaf R => exact fun hE => rim_certE_false N hN ha2 hb0 hOB L (fun r => hE _ (List.get_mem _ r)) R
-  | @exch E ha hM _ _ iA iB =>
-    intro hE
-    obtain ⟨E1, E2, E3⟩ := Exchange.exchange N hN hOB (by rw [← L.hh, ← L.ha]; exact ha)
-      (by rw [show N.h2 * N.b0 - N.h0 * N.b2 = b * k + h * e by rw [L.hb, L.hk, L.hh, L.he]; ring,
-        show N.a0 * N.b2 - N.a2 * N.b0 = a * e + b * c by rw [L.ha, L.he, L.hc, L.hb]; ring]; exact hM)
-    rw [inner_sub_left] at E1 E2 E3
-    have cA : ⟪x 6, x 3 - x 4⟫ ≤ ⟪x 5, x 3 - x 4⟫ → ⟪x 0, x 3 - x 4⟫ ≤ ⟪x 5, x 3 - x 4⟫ → False := fun h1 h2 => by
-      refine iA fun r hr => ?_
-      rcases List.mem_cons.1 hr with rfl | hr
-      · simpa only [Holds, inner_Y34, neg_le_neg_iff] using h1
-      rcases List.mem_cons.1 hr with rfl | hr
-      · simpa only [Holds, inner_Y34, neg_le_neg_iff] using h2
-      · exact hE r hr
-    have cB : ⟪x 5, x 3 - x 4⟫ ≤ ⟪x 6, x 3 - x 4⟫ → ⟪x 2, x 3 - x 4⟫ ≤ ⟪x 0, x 3 - x 4⟫ → False := fun h1 h2 => by
-      refine iB fun r hr => ?_
-      rcases List.mem_cons.1 hr with rfl | hr
-      · simpa only [Holds, inner_Y34, neg_le_neg_iff] using h1
-      rcases List.mem_cons.1 hr with rfl | hr
-      · simpa only [Holds, inner_Y34, neg_le_neg_iff] using h2
-      · exact hE r hr
-    rcases lt_trichotomy (⟪x 5, x 3 - x 4⟫ - ⟪x 6, x 3 - x 4⟫) 0 with h | h | h
-    · exact cB (by linarith) (E2 h)
-    · by_cases h0 : ⟪x 0, x 3 - x 4⟫ ≤ ⟪x 5, x 3 - x 4⟫
-      · exact cA (by linarith) h0
-      · exact cB (by linarith) (by by_contra h2; exact E3 h ⟨not_le.1 h0, not_le.1 h2⟩)
-    · exact cA (by linarith) (E1 h)
-  | rim hm cyc hc U D hcyc v I hU hD _ ih =>
-    intro hE
-    obtain ⟨B, b', c', d', h1, h2, h3, h4, hr⟩ := rim_mode N hN L hm hc hcyc hU hD
-    refine ih B b' c' d' h1 h2 h3 h4 fun r hr' => ?_
-    rcases List.mem_append.1 hr' with h | h
-    exacts [hr r h, hE r h]
-
-/-- The shape of the solid has a certificate tree. -/
-def CertN (N : NF29 x) : Prop :=
-  Cert (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t []
-
-theorem certN_false (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hOB : OB6 x)
-    (C : CertN N) : False :=
-  cert_sound N hN ha2 hb0 hOB ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩ C (by simp)
-
-/-- The open statement `StageGOpen29P` with the extra hypothesis that the shape has no certificate tree, in place of `¬ RimCert12 N`
-(which it implies, `certN_of_rimCert12`), outside the explicit region of the exchange lemma, and outside `Edge34.Region34N` and `Edge34.Region34BN`. -/
-def StageGOpen29Q : Prop :=
-  ∀ {x : Fin 7 → ℝ³} {N : NF29 x}, IsNopert (univ.image x) → CapSandwichHole29 N →
-    ForwardArcResidual29 N → WallAdjacentResidual29 N → ¬ StageGCells N → EdgeTieResid N → N.t < 1 →
-      N.a2 + N.h2 ≤ 1 → ¬ RegionSlidePerp N → ¬ RegionExtent N → ¬ CertN N → ¬ Exchange.RegionExchN N → ¬ Edge34.Region34N N →
-        ¬ Edge34.Region34BN N → False
-
-theorem stageGOpen29P_of_Q (hQ : StageGOpen29Q) : StageGOpen29P := by
-  intro x N hI hS hA hW hC hT ht ha hR hE _
-  have hD := hS.1.1.stageGDomain
-  by_cases hY : CertN N
-  · exact certN_false N hI hD.ha2 hD.hb0 hD.hOB hY
-  by_cases hZ : Exchange.RegionExchN N
-  · obtain ⟨w, hw⟩ := hZ
-    have E := Exchange.exchange N hI hD.hOB (by linarith [hw.ha]) (by linarith [hw.hM])
-    exact Exchange.region_false N hI hD.hOB hD.hb0 ⟨E.1, E.2.1, E.2.2⟩ ⟨w, hw⟩
-  by_cases h34 : Edge34.Region34N N
-  · exact Edge34.region34_false N hI hD.ha2 hD.hb0 hD.hOB ht (Minimality.SlabH0.h0_le_one N hI hD) h34
-  by_cases h34B : Edge34.Region34BN N
-  · exact Edge34.region34B_false N hI hD.ha2 hD.hb0 hD.hOB h34B
-  · exact hQ hI hS hA hW hC hT ht ha hR hE hY hZ h34 h34B
 
 end Minimality.H29.CertTree

@@ -342,20 +342,6 @@ theorem chamberFifth1235Tilt_at_t_one (N : NF29 x) (ht : N.t = 1)
       rw [← F.hN, F.zero 8 5 (by decide), F.zero 8 6 (by decide), sub_self, neg_zero]
 
 set_option maxHeartbeats 1000000 in
-private theorem fifthEdge_tangent_normals (N : NF29 x) (ht : N.t = 1) :
-    let F := s0x_fac29 N.facets
-    N.s • F.N 4 + N.h2 • F.N 8 + (N.s * (N.b2 + N.h2)) • F.N 5 = 0 := by
-  change N.s • N.f124.N + N.h2 • N.f356.N +
-    (N.s * (N.b2 + N.h2)) • N.f1456.N = 0
-  dsimp only [f124, f356, f1456, Face16.ofPoly]
-  nf29_simp N
-  rw [ht]
-  ext i
-  fin_cases i <;>
-    simp [cross, nfV, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul] <;>
-    ring
-
-set_option maxHeartbeats 1000000 in
 /-- The opposite tilt of the same wall ray exposes the companion
 2364 quadrilateral, giving access to the 02465 comparison. -/
 theorem chamberCapFiveTilt_at_t_one (N : NF29 x) (ht : N.t = 1)

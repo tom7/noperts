@@ -197,25 +197,6 @@ theorem cross35_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
 
 /-! ### L2: Nine facet signs at `w02 = x 2 - x 0` -/
 
-theorem w02_facings {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (h346 : F.f 8 (x 2) < F.f 8 (x 0)) :
-    ⟪F.N 0, x 2 - x 0⟫ = 0 ∧ ⟪F.N 1, x 2 - x 0⟫ < 0 ∧ ⟪F.N 2, x 2 - x 0⟫ = 0 ∧
-    ⟪F.N 3, x 2 - x 0⟫ < 0 ∧ ⟪F.N 4, x 2 - x 0⟫ < 0 ∧ 0 < ⟪F.N 5, x 2 - x 0⟫ ∧
-    0 < ⟪F.N 6, x 2 - x 0⟫ ∧ 0 < ⟪F.N 7, x 2 - x 0⟫ ∧ ⟪F.N 8, x 2 - x 0⟫ < 0 := by
-  have hf : ∀ t : Fin 9, ⟪F.N t, x 2 - x 0⟫ = F.f t (x 2) - F.f t (x 0) :=
-    fun t => (F.hN t (x 2) (x 0)).symm
-  simp only [hf]
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · rw [F.zero 0 2 (by decide), F.zero 0 0 (by decide), sub_self]
-  · rw [F.zero 1 0 (by decide), sub_zero]; exact F.neg 1 2 (by decide)
-  · rw [F.zero 2 2 (by decide), F.zero 2 0 (by decide), sub_self]
-  · rw [F.zero 3 0 (by decide), sub_zero]; exact F.neg 3 2 (by decide)
-  · rw [F.zero 4 0 (by decide), sub_zero]; exact F.neg 4 2 (by decide)
-  · rw [F.zero 5 2 (by decide), zero_sub, neg_pos]; exact F.neg 5 0 (by decide)
-  · rw [F.zero 6 2 (by decide), zero_sub, neg_pos]; exact F.neg 6 0 (by decide)
-  · rw [F.zero 7 2 (by decide), zero_sub, neg_pos]; exact F.neg 7 0 (by decide)
-  · linarith
-
 /-! ### L3: Convexity / pencil inequalities at `w02` (gap G3 fix) -/
 
 /-! ### L4: Eight `det3` row formulas on `![1, 2, 5, 3, 6]` at `w02 = x 2 - x 0` -/
@@ -223,41 +204,6 @@ theorem w02_facings {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
 /-! ### L5: Generic lex-triple `SplitAny24` packing lemma -/
 
 /-! ### L6: Leaf packers at `w02` -/
-
-private theorem hfac_R1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (h346 : F.f 8 (x 2) < F.f 8 (x 0)) (d2 : ℝ³) :
-    let pat : Fin 9 → Bool := fun t => decide (t = 5 ∨ t = 6 ∨ t = 7)
-    let dm : ℝ³ := x 5 + x 1 - 2 • x 2
-    ∀ t : Fin 9,
-      LexPos3 (if pat t then ⟪F.N t, x 2 - x 0⟫ else -⟪F.N t, x 2 - x 0⟫)
-              (if pat t then ⟪F.N t, dm⟫ else -⟪F.N t, dm⟫)
-              (if pat t then ⟪F.N t, d2⟫ else -⟪F.N t, d2⟫) := by
-  have hw := w02_facings F h346
-  intro pat dm t
-  fin_cases t <;> simp [pat]
-  · refine Or.inr ⟨by linarith [hw.1], Or.inl ?_⟩
-    dsimp [dm]
-    have e : -⟪F.N 0, x 5 + x 1 - 2 • x 2⟫ =
-        -(⟪F.N 0, x 5 - x 2⟫ + ⟪F.N 0, x 1 - x 2⟫) := by
-      simp only [inner_sub_right, inner_add_right, two_smul]; ring
-    rw [e, ← F.hN 0 (x 5) (x 2), ← F.hN 0 (x 1) (x 2),
-      F.zero 0 2 (by decide), F.zero 0 1 (by decide), sub_zero, sub_self, add_zero]
-    linarith [F.neg 0 5 (by decide)]
-  · exact Or.inl (by linarith [hw.2.1])
-  · refine Or.inr ⟨by linarith [hw.2.2.1], Or.inl ?_⟩
-    dsimp [dm]
-    have e : -⟪F.N 2, x 5 + x 1 - 2 • x 2⟫ =
-        -(⟪F.N 2, x 5 - x 2⟫ + ⟪F.N 2, x 1 - x 2⟫) := by
-      simp only [inner_sub_right, inner_add_right, two_smul]; ring
-    rw [e, ← F.hN 2 (x 5) (x 2), ← F.hN 2 (x 1) (x 2),
-      F.zero 2 2 (by decide), F.zero 2 5 (by decide), sub_self, sub_zero, zero_add]
-    linarith [F.neg 2 1 (by decide)]
-  · exact Or.inl (by linarith [hw.2.2.2.1])
-  · exact Or.inl (by linarith [hw.2.2.2.2.1])
-  · exact Or.inl hw.2.2.2.2.2.1
-  · exact Or.inl hw.2.2.2.2.2.2.1
-  · exact Or.inl hw.2.2.2.2.2.2.2.1
-  · exact Or.inl (by linarith [hw.2.2.2.2.2.2.2.2])
 
 /-! ### L7: ZMod 5 `RobUniLex` lemmas (including gap G1 fix) -/
 

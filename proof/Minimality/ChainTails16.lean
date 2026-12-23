@@ -256,17 +256,4 @@ public def Rim0234Orient34 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop
   orientSign x * Minimality.det3 (x 4 - x 3) (F.N 8) (F.N 3) < 0 ∧
   orientSign x * Minimality.det3 (x 0 - x 4) (F.N 4) (F.N 3) < 0
 
-private theorem r0432_inj : Function.Injective (![0, 4, 3, 2] : ZMod 4 → Fin 7) := by
-  decide
-
-private theorem r0432_a_mem : ∀ i : ZMod 4,
-    (![0, 4, 3, 2] : ZMod 4 → Fin 7) i ∈ s0x_S24 ((![4, 8, 7, 0] : ZMod 4 → Fin 9) i) ∧
-    (![0, 4, 3, 2] : ZMod 4 → Fin 7) (i + 1 : ZMod 4) ∈ s0x_S24 ((![4, 8, 7, 0] : ZMod 4 → Fin 9) i) := by
-  intro i; fin_cases i <;> decide
-
-private theorem r0432_b_mem : ∀ i : ZMod 4,
-    (![0, 4, 3, 2] : ZMod 4 → Fin 7) i ∈ s0x_S24 ((![3, 3, 6, 2] : ZMod 4 → Fin 9) i) ∧
-    (![0, 4, 3, 2] : ZMod 4 → Fin 7) (i + 1 : ZMod 4) ∈ s0x_S24 ((![3, 3, 6, 2] : ZMod 4 → Fin 9) i) := by
-  intro i; fin_cases i <;> decide
-
 end Minimality.ChainTails16

@@ -1,6 +1,5 @@
 module
 public import Minimality.FootView012c
-public import Minimality.FootView012d
 
 /-!
 # FootView012f: closing `HeadSelfOpen2` to `hR5` and `h3`
@@ -24,9 +23,8 @@ open scoped RealInnerProductSpace Matrix
 open Finset Minimality Minimality.H21 Minimality.T24 Minimality.T24.SAT Minimality.T24.Corner
 open Minimality.T24.Sym Minimality.TailK2Close Minimality.MidAssembly
 open Minimality.FootView012 Minimality.FootView012b Minimality.FootView012c
-open Minimality.FootView012d
 open Minimality.T24.Z0 Minimality.T24.Kenobi Minimality.LexCell Minimality.GenQuad
-open Minimality.T24.TailCerts Minimality.T24.ResidueRows Minimality.HeadCE1Proof
+open Minimality.T24.TailCerts Minimality.T24.ResidueRows
 open Minimality.Frame Minimality.HeadDiagW Minimality.H24K.SAT Minimality.RimCell Minimality.TailR0Cells
 
 /-! ### 1. Five unrealizable masks `{18, 22, 24, 26, 30}` and `m29` (`0-2-6-4`) -/
@@ -1158,142 +1156,5 @@ public theorem v012PatternBridgeCore'
   · exact absurd (not_facetCell_of_v012' F hFC 8 (-V012 x) (by rw [inner_neg_right]; exact neg_pos.mpr hf8)
       (by intro q hq; fin_cases q <;> dsimp only at hq ⊢ <;> first | exact absurd hq (by decide) | rwa [inner_neg_right, neg_lt_zero])) id -- m15
   · exact absurd (m31TriRupert_proof F hO hf3 hf4 hf6 hf7 hf8) hLT -- m31
-
-private theorem yf_pi24_42' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    Yf (x ∘ pi24) 4 2 = Yf x 5 1 := by
-  have hE := frameE_det_ne_of_fac F
-  have hE' := frameE_det_ne_of_fac (sym24 F)
-  have h4 := frame_eq (x ∘ pi24) 1 0 2 6 hE' 4
-  have h5 := frame_eq x 1 0 2 6 hE 5
-  have hemb : emb (frameE (x ∘ pi24) 1 0 2 6) (Yf (x ∘ pi24) 4) =
-      emb (frameE x 1 0 2 6) (Yf x 5) := by
-    have h4x : (x ∘ pi24) 4 = x 5 := rfl
-    have h1x : (x ∘ pi24) 1 = x 1 := rfl
-    rw [h4x, h1x] at h4
-    have : x 1 + emb (frameE (x ∘ pi24) 1 0 2 6) (Yf (x ∘ pi24) 4) =
-        x 1 + emb (frameE x 1 0 2 6) (Yf x 5) := h4.symm.trans h5
-    exact add_left_cancel this
-  have hmul : (frameE (x ∘ pi24) 1 0 2 6) *ᵥ Yf (x ∘ pi24) 4 =
-      (frameE x 1 0 2 6) *ᵥ Yf x 5 := congrArg WithLp.ofLp hemb
-  let z : Fin 3 → ℝ := ![Yf (x ∘ pi24) 4 0, Yf (x ∘ pi24) 4 2, Yf (x ∘ pi24) 4 1]
-  have hz : (frameE x 1 0 2 6) *ᵥ z = (frameE (x ∘ pi24) 1 0 2 6) *ᵥ Yf (x ∘ pi24) 4 := by
-    ext i
-    simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_three, frameE, Matrix.of_apply,
-      Function.comp_apply, pi24, z, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two]
-    fin_cases i <;> simp [Matrix.vecHead, Matrix.vecTail] <;> ring
-  have hEz : (frameE x 1 0 2 6) *ᵥ z = (frameE x 1 0 2 6) *ᵥ Yf x 5 := hz.trans hmul
-  have hzy : z = Yf x 5 := by
-    have hu : IsUnit (frameE x 1 0 2 6).det := isUnit_iff_ne_zero.2 hE
-    have hinv := congrArg ((frameE x 1 0 2 6)⁻¹ *ᵥ ·) hEz
-    simpa [Matrix.mulVec_mulVec, Matrix.nonsing_inv_mul _ hu, Matrix.one_mulVec] using hinv
-  exact congrFun hzy 1
-
-private theorem yf_pi24_51' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    Yf (x ∘ pi24) 5 1 = Yf x 4 2 := by
-  have hcc : (x ∘ pi24) ∘ pi24 = x := by
-    funext i; simp [Function.comp_apply, pi24_pi24]
-  have h := yf_pi24_42' (sym24 F)
-  rw [hcc] at h
-  exact h.symm
-
-private theorem head_lc012Fail_imp_exc2_no_hts' (hV : V012EqProp)
-    {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
-    (hO : OB1 x) (hs : 0 < s) (ht : 0 < t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hb : b3 x ≤ 1) (hb24 : b3 (x ∘ pi24) ≤ 1)
-    (hc : 1 ≤ Yf x 4 2) (he : 1 ≤ Yf x 5 1)
-    (hFail : LC012Fail x F) : HeadCE1Exc2 x F := by
-  have H : Minimality.T24.ResidueRows.Facts (Yf x) s t :=
-    Minimality.T24.ResidueRows.facts_of_fac F hs ht hx3
-  have hst : 1 < s + t := sub_pos.mp H.hst
-  have hq1 : Yf x 3 1 ≤ 1 := by simpa [b3_eq_yf31] using hb
-  have hr1 : Yf x 3 2 ≤ 1 := by rwa [← b3_pi24_eq_yf32 F]
-  obtain ⟨hs1, ht1, _hb1, hf1, _hDcls, _hn62⟩ := head_ce_bounds H hs ht hst hq1 hr1 hc he
-  obtain ⟨_hA, _hB, hM22, hmu_nn⟩ := v012_pos_of_ob1 F hO
-  have hMne : M22_012 x ≠ 0 := by rw [M22_012_eq]; exact hM22.ne'
-  have hmu : 0 ≤ mu012 x := by rw [mu012_eq]; exact hmu_nn
-  obtain ⟨_h0eq, h2eq, h6eq⟩ := h012_026 F hMne
-  have hL : h012 x 3 - h012 x 2 = s * (h012 x 4 - h012 x 2) + t * (h012 x 5 - h012 x 2) :=
-    h012_L F hMne hx3
-  have hr_eq : Yf x 3 2 = s * Yf x 4 2 + t * Yf x 5 2 := by
-    have h := congr_fun H.hx3 2
-    simp only [Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul, H.hY0,
-      Matrix.cons_val] at h
-    linarith
-  have hrf : Yf x 5 2 < Yf x 3 2 := by
-    have hsc : s ≤ s * Yf x 4 2 := le_mul_of_one_le_right hs.le hc
-    have htf : Yf x 5 2 * (1 - t) < 1 - t := mul_lt_of_lt_one_left (by linarith) hf1
-    linarith
-  have hcf : Yf x 5 2 < Yf x 4 2 := lt_of_lt_of_le hrf (le_trans hr1 hc)
-  have hrc : Yf x 3 2 ≤ Yf x 4 2 := le_trans hr1 hc
-  have hde_pos : 0 < Yf x 5 0 + Yf x 5 1 := add_pos H.p50 H.p51
-  have hpq_pos : 0 < Yf x 3 0 + Yf x 3 1 := add_pos H.p30 H.p31
-  obtain ⟨h65', h63'⟩ := lemma2_H1 hf1 hr1 hmu hde_pos hpq_pos
-  have h62 : h012 x 6 < h012 x 2 := by rw [h6eq, h2eq]; linarith
-  have h63 : h012 x 6 < h012 x 3 := by rw [h6eq, h012_eq F hMne 3]; exact h63'
-  have h65 : h012 x 6 < h012 x 5 := by rw [h6eq, h012_eq F hMne 5]; exact h65'
-  let o5 := (Yf x 5 0 + Yf x 5 1 - 1) / Yf x 5 2
-  have ho5 : Yf x 5 0 + Yf x 5 1 - 1 = o5 * Yf x 5 2 := by
-    dsimp [o5]; field_simp [H.p52.ne']
-  have hfg : F.f 2 (x 6) - F.f 2 (x 1) = -(o5 * (-F.f 2 (x 1))) := by
-    have ev5 := fac_eval_Yf F 2 5
-    have z20 := F.zero 2 0 (by decide)
-    have z22 := F.zero 2 2 (by decide)
-    have z25 := F.zero 2 5 (by decide)
-    rw [z25, z20, z22] at ev5
-    apply mul_left_cancel₀ H.p52.ne'
-    linear_combination -ev5 - (-F.f 2 (x 1)) * ho5
-  have hl025_3 : Yf x 3 0 + Yf x 3 1 - 1 < o5 * Yf x 3 2 := by
-    have ev3 := fac_eval_Yf F 2 3
-    have z20 := F.zero 2 0 (by decide)
-    have z22 := F.zero 2 2 (by decide)
-    have n21 : F.f 2 (x 1) < 0 := F.neg 2 1 (by decide)
-    have n23 : F.f 2 (x 3) < 0 := F.neg 2 3 (by decide)
-    rw [z20, z22, hfg] at ev3
-    have heq : (-F.f 2 (x 1)) * (Yf x 3 0 + Yf x 3 1 - 1) - (-F.f 2 (x 1)) * (o5 * Yf x 3 2) =
-        F.f 2 (x 3) := by
-      linear_combination -ev3
-    have hmul : (-F.f 2 (x 1)) * (Yf x 3 0 + Yf x 3 1 - 1) < (-F.f 2 (x 1)) * (o5 * Yf x 3 2) := by
-      linarith
-    exact lt_of_mul_lt_mul_left hmul (by linarith)
-  have hl025_4 : Yf x 4 0 + Yf x 4 1 - 1 < o5 * Yf x 4 2 := by
-    have ev4 := fac_eval_Yf F 2 4
-    have z20 := F.zero 2 0 (by decide)
-    have z22 := F.zero 2 2 (by decide)
-    have n21 : F.f 2 (x 1) < 0 := F.neg 2 1 (by decide)
-    have n24 : F.f 2 (x 4) < 0 := F.neg 2 4 (by decide)
-    rw [z20, z22, hfg] at ev4
-    have heq : (-F.f 2 (x 1)) * (Yf x 4 0 + Yf x 4 1 - 1) - (-F.f 2 (x 1)) * (o5 * Yf x 4 2) =
-        F.f 2 (x 4) := by
-      linear_combination -ev4
-    have hmul : (-F.f 2 (x 1)) * (Yf x 4 0 + Yf x 4 1 - 1) < (-F.f 2 (x 1)) * (o5 * Yf x 4 2) := by
-      linarith
-    exact lt_of_mul_lt_mul_left hmul (by linarith)
-  have hLo5 : (Yf x 3 0 + Yf x 3 1 - Yf x 3 2 * o5) - 1 =
-      s * (Yf x 4 0 + Yf x 4 1 - Yf x 4 2 * o5 - 1) := by
-    have hx0 : Yf x 3 0 = 1 + s * (Yf x 4 0 - 1) + t * (Yf x 5 0 - 1) := by
-      have h := congr_fun H.hx3 0
-      simp only [Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul, H.hY0,
-        Matrix.cons_val_zero] at h
-      linarith
-    have hx1 : Yf x 3 1 = s * Yf x 4 1 + t * Yf x 5 1 := by
-      have h := congr_fun H.hx3 1
-      simp only [Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul, H.hY0,
-        Matrix.cons_val_one, Matrix.cons_val_zero] at h
-      linarith
-    rw [hx0, hx1, hr_eq]
-    have : Yf x 5 0 + Yf x 5 1 - Yf x 5 2 * o5 - 1 = 0 := by linarith
-    linear_combination t * this
-  have hH2 : h012 x 5 ≤ h012 x 2 →
-      h012 x 4 < h012 x 3 ∧ h012 x 3 < h012 x 5 ∧ h012 x 5 ≤ 1 := by
-    intro h52
-    rw [h2eq, h012_eq F hMne 5] at h52
-    rw [h012_eq F hMne 4, h012_eq F hMne 3, h012_eq F hMne 5]
-    exact lemma2_H2 h52 ho5 H.p52 hl025_3 hl025_4 hrf hcf hrc hs1 hLo5
-  have hL1 : 0 < ⟪F.N 7, V012 x⟫ → 0 ≤ ⟪F.N 8, V012 x⟫ :=
-    v012Lemma1Facing_no_hts hV hO hs ht hx3 hb hb24 hc he
-  exact headCE1_exc2_of_fail hs hs1 ht hst hL h62 h63 h65
-    (fun h => (hH2 h).2.1) (fun h => lt_trans (hH2 h).1 (hH2 h).2.1) (fun h => (hH2 h).1)
-    hL1 hFail
 
 end Minimality.FootView012f

@@ -358,8 +358,4 @@ theorem tieCover_016435 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {d1 d2 : 
 
 /-! ### 4. Rim `01635` with flipped `(6, 5; 1, 3)` front (`H_adv_s7206_r246`, Task CO) -/
 
-private def c25b_flip : ZMod 5 → Fin 7 := ![0, 1, 6, 3, 5]
-private theorem c25b_flip_inj : Function.Injective c25b_flip := by decide
-private theorem c25b_flip_cyc : S0xCycUD s0x_S24 c25b_flip {1, 3, 8} {0, 2, 5, 6, 7} := by decide
-
 end Minimality.T24.Q24

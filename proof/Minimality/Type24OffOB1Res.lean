@@ -590,16 +590,6 @@ private theorem s2a_of_full {B D : ℝ³} (h : ∀ i j : ZMod 4, i ≠ j →
     ⟪quad (x 6) (x 4) (x 5) (x 2) i - quad (x 6) (x 4) (x 5) (x 2) (i + 1), D⟫ ≠ 0 :=
   fun i => h i (i + 1) (zmod4_ne_succ i)
 
-/-- An adjacent S2 pair is an S2 pair. -/
-private theorem s2_of_adj {B D : ℝ³} (h : Q45S2AdjJ0 x B D) : ¬ ∀ i j : ZMod 4, i ≠ j →
-    ⟪quad (x 6) (x 4) (x 5) (x 2) i - quad (x 6) (x 4) (x 5) (x 2) j, B⟫ ≠ 0 ∨
-    ⟪quad (x 6) (x 4) (x 5) (x 2) i - quad (x 6) (x 4) (x 5) (x 2) j, D⟫ ≠ 0 := by
-  obtain ⟨i, h1, h2⟩ := h
-  intro hall
-  rcases hall i (i + 1) (zmod4_ne_succ i) with h | h
-  · exact h h1
-  · exact h h2
-
 private theorem swapS2 {B D : ℝ³} : (¬ ∀ i j : ZMod 4, i ≠ j →
     ⟪quad (x 6) (x 4) (x 5) (x 2) i - quad (x 6) (x 4) (x 5) (x 2) j, B⟫ ≠ 0 ∨
     ⟪quad (x 6) (x 4) (x 5) (x 2) i - quad (x 6) (x 4) (x 5) (x 2) j, D⟫ ≠ 0) ↔ (¬ ∀ i j : ZMod 4, i ≠ j →

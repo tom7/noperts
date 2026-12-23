@@ -4,7 +4,6 @@ public import Mathlib
 public import Minimality.Tilt
 public import Minimality.RimCellConv
 public import Minimality.CornerEQCert
-public import Minimality.PivotOB1
 
 /-!
 # Lemma PIV-DC + Spin-DC: pivot triples plus linear-motion tilt items, uniform over the OB1 cone
@@ -26,37 +25,6 @@ namespace Minimality.CornerEQ
 
 open Finset Matrix
 open Minimality.RimCell
-
-/-- cross product on coordinate vectors -/
-def crossF (a b : Fin 3 → ℝ) : Fin 3 → ℝ :=
-  ![a 1 * b 2 - a 2 * b 1, a 2 * b 0 - a 0 * b 2, a 0 * b 1 - a 1 * b 0]
-
-/-- coordinate determinant of three vectors -/
-noncomputable def fdet (a b c : Fin 3 → ℝ) : ℝ := (Matrix.of ![a, b, c]).det
-
-/-- the row matrix `M` with `tr(G M) = det(p, u(y), v)` for symmetric `G` -/
-noncomputable def spinM (σ : Fin 3 → ℝ) (A : Fin 3 → Fin 6 → ℝ) (v p y : Fin 3 → ℝ) : Fin 3 → Fin 3 → ℝ :=
-  fun a b =>
-    (crossF (crossF v p) σ a * y b + crossF (crossF v p) σ b * y a) / 2 +
-    (let w : Fin 6 → ℝ := fun k => ∑ c, crossF v p c * A c k
-     ![![w 0, w 3 / 2, w 4 / 2], ![w 3 / 2, w 1, w 5 / 2], ![w 4 / 2, w 5 / 2, w 2]] a b)
-
-/-- the combined dual-cone matrix -/
-noncomputable def spinS {ι κ : Type*} [Fintype ι] [Fintype κ] (α : ι → ℝ) (ρ σ : ι → Fin 3 → ℝ)
-    (μ : κ → ℝ) (M : κ → Fin 3 → Fin 3 → ℝ) (a b : Fin 3) : ℝ :=
-  pivM α ρ σ a b + ∑ i, μ i * M i a b
-
-/-- row direction: `y1 - y` (true) or `y - y0` (false) -/
-def rowP (y0 y1 y : Fin 3 → ℝ) (b : Bool) : Fin 3 → ℝ := if b then y1 - y else y - y0
-
-/-- metric-free triangle data at view `v` -/
-def SpinTri (Y : Finset (Fin 3 → ℝ)) (v y : Fin 3 → ℝ) : Prop :=
-  ∃ a ∈ Y, ∃ b ∈ Y, ∃ c ∈ Y, 0 < fdet (b - a) (c - a) v ∧ 0 < fdet (b - a) (y - a) v ∧
-    0 < fdet (c - b) (y - b) v ∧ 0 < fdet (a - c) (y - c) v
-
-/-- metric-free corner wedge data at view `v` -/
-def SpinCorner (Y : Finset (Fin 3 → ℝ)) (v y0 y1 y : Fin 3 → ℝ) : Prop :=
-  y0 ∈ Y ∧ y1 ∈ Y ∧ 0 < fdet (y1 - y) (y0 - y) v
 
 theorem trace_pos_sqrt {n : ℕ} (G S : Fin n → Fin n → ℝ)
     (hquad : ∀ r : Fin n → ℝ, r ≠ 0 → 0 < ∑ a, ∑ b, r a * G a b * r b)

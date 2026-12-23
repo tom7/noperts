@@ -128,10 +128,6 @@ theorem line04_36 {x : Fin 7 → ℝ³} {b25 : ℝ³} {p4 q4 : ℝ}
 
 /-! ### Rim 0536: the tie cover with the two leaves -/
 
-private def c25a' : ZMod 4 → Fin 7 := ![0, 5, 3, 6]
-private theorem c25a'_inj : Function.Injective c25a' := by decide
-private theorem c25a'_cyc : S0xCycUD s0x_S24 c25a' {3, 4, 8} {1, 2, 6, 7} := by decide
-
 theorem notLexPos3 {A B C : ℝ} (h : ¬ LexPos3 A B C) : A ≤ 0 ∧ (A = 0 → B ≤ 0) := by
   unfold LexPos3 at h
   push Not at h
@@ -309,10 +305,6 @@ theorem z45_q4 {x : Fin 7 → ℝ³} {b25 : ℝ³} {p4 q4 : ℝ} (hb25 : b25 = x
   simp only [inner_neg_right, c12]; simp
 
 /-! ### Tilted leaves -/
-
-private def c25b' : ZMod 5 → Fin 7 := ![0, 1, 6, 3, 5]
-private theorem c25b'_inj : Function.Injective c25b' := by decide
-private theorem c25b'_cyc : S0xCycUD s0x_S24 c25b' {1, 3, 8} {0, 2, 5, 6, 7} := by decide
 
 private def c25c' : ZMod 5 → Fin 7 := ![0, 5, 3, 4, 6]
 private theorem c25c'_inj : Function.Injective c25c' := by decide

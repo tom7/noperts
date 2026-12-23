@@ -4,7 +4,8 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Tactic
 public import Minimality.Farkas3D
-public import Minimality.PlaneNormalSpin
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 @[expose] public section
 
@@ -32,7 +33,6 @@ namespace Minimality.Farkas3DConverse
 
 open Matrix
 open Minimality.Farkas3D
-open Minimality.PlaneNormalSpin
 
 /-! ### 1. Strict separating half-plane (non-spanning case) -/
 

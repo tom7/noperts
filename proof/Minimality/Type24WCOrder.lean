@@ -1,6 +1,10 @@
 module
 
-public import Minimality.Type24TwoCone
+public import Minimality.Type24BeltCell
+public import Minimality.EdgePlaneLevel
+public import Minimality.EdgePlaneHidden
+public import Minimality.Type24SplitFamily
+public import Minimality.Type24LexEP
 
 /-!
 # The `r_60` Lex transition and unimodality on rim `0.5.2.3.6` (`FN1`–`FN2`)
@@ -24,7 +28,7 @@ open scoped RealInnerProductSpace
 open Finset Filter
 open scoped Topology
 open Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24.M4
-open Minimality.T24.HC Minimality.T24.TwoCone
+open Minimality.T24.HC
 
 namespace Minimality.T24.WC
 

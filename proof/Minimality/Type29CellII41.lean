@@ -56,21 +56,6 @@ section L41Vec
 
 variable {x : Fin 7 → ℝ³}
 
-theorem l41_v12_f023 (N : NF29 x) : N.f023.f (x 2) - N.f023.f (x 1) = N.D02 * N.D ^ 2 := by
-  dsimp only [f023, Face16.ofPoly]; nf29_simp N; simp only [det3c, NF29.D, NF29.D02]; ring
-theorem l41_v12_f035 (N : NF29 x) :
-    N.f035.f (x 2) - N.f035.f (x 1) = (-N.a0 - N.DG5) * N.D ^ 2 := by
-  dsimp only [f035, Face16.ofPoly]; nf29_simp N
-  simp only [det3c, NF29.D, NF29.DG5, NF29.D02, NF29.dG]; ring
-theorem l41_v12_f234 (N : NF29 x) : N.f234.f (x 2) - N.f234.f (x 1) = (-N.b2) * N.D ^ 2 := by
-  dsimp only [f234, Face16.ofPoly]; nf29_simp N; simp only [det3c, NF29.D]; ring
-theorem l41_v12_f346 (N : NF29 x) :
-    N.f346.f (x 2) - N.f346.f (x 1) = (N.t - D234_sp N.a2 N.b2 N.h2 N.s N.t) * N.D ^ 2 := by
-  dsimp only [f346, Face16.ofPoly, D234_sp]; nf29_simp N; simp only [det3c, NF29.D]; ring
-theorem l41_v12_f356 (N : NF29 x) :
-    N.f356.f (x 2) - N.f356.f (x 1) = (N.s - P2_sp N.a2 N.b2 N.h2 N.s N.t) * N.D ^ 2 := by
-  dsimp only [f356, Face16.ofPoly, P2_sp]; nf29_simp N; simp only [det3c, NF29.D]; ring
-
 end L41Vec
 
 /-! ## L41-1 leaf: `v12_closes` -/

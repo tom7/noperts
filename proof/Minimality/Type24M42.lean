@@ -47,36 +47,6 @@ private lemma fac_eval (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (v : Fin 7) :
   simp only [inner_add_right, real_inner_smul_right, F.inner_sub] at hi
   linarith
 
-private lemma n4_edge_b (F : S0xFac 9 s0x_S24 x) :
-    F.f 4 (x 2) - F.f 4 (x 1) = omega4 x * F.f 4 (x 1) := by
-  have T := Minimality.T24.M4.type24OfFac F
-  have hb4 : 0 < oblX2 x 4 := T.X2_pos (v := 4) (by decide)
-  have hf4 := fac_eval F 4 4
-  rw [F.zero 4 4 (by decide), F.zero 4 0 (by decide), F.zero 4 6 (by decide)] at hf4
-  have e4 : oblX0 x 4 + oblX6 x 4 - 1 = omega4 x * oblX2 x 4 := by
-    dsimp [omega4]; field_simp [hb4.ne']
-  apply mul_left_cancel₀ hb4.ne'; linear_combination -hf4 + F.f 4 (x 1) * e4
-
-private lemma n2_edge_c (F : S0xFac 9 s0x_S24 x) :
-    F.f 2 (x 6) - F.f 2 (x 1) = omega5 x * F.f 2 (x 1) := by
-  have T := Minimality.T24.M4.type24OfFac F
-  have hc5 : 0 < oblX6 x 5 := T.X6_pos (v := 5) (by decide)
-  have hf5 := fac_eval F 2 5
-  rw [F.zero 2 5 (by decide), F.zero 2 0 (by decide), F.zero 2 2 (by decide)] at hf5
-  have e5 : oblX0 x 5 + oblX2 x 5 - 1 = omega5 x * oblX6 x 5 := by
-    dsimp [omega5]; field_simp [hc5.ne']
-  apply mul_left_cancel₀ hc5.ne'; linear_combination -hf5 + F.f 2 (x 1) * e5
-
-private lemma n7_edge_a (F : S0xFac 9 s0x_S24 x) :
-    F.f 7 (x 0) - F.f 7 (x 1) = omega3 x * F.f 7 (x 1) := by
-  have T := Minimality.T24.M4.type24OfFac F
-  have ha3 : 0 < oblX0 x 3 := T.X0_pos (v := 3) (by decide)
-  have hf3 := fac_eval F 7 3
-  rw [F.zero 7 3 (by decide), F.zero 7 2 (by decide), F.zero 7 6 (by decide)] at hf3
-  have e3 : oblX2 x 3 + oblX6 x 3 - 1 = omega3 x * oblX0 x 3 := by
-    dsimp [omega3]; field_simp [ha3.ne']
-  apply mul_left_cancel₀ ha3.ne'; linear_combination -hf3 + F.f 7 (x 1) * e3
-
 /-! ## (ii) Closed-cell points and cell points -/
 
 /-! ## (iii) The leaves (proved from (i), (ii) and `isRupert_of_closedCell_q4`) -/

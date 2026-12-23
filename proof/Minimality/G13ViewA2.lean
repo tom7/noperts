@@ -237,12 +237,6 @@ theorem noAltLex_of_noAlt {x : Fin 7 → ℝ³} (hA : G13NoAlt x) (hT : G13TieNo
     refine ⟨lt_of_le_of_ne (by linarith) n1, lt_of_le_of_ne (by linarith) n2,
       lt_of_le_of_ne (by linarith) n3⟩
 
-private theorem e34_eq (x : Fin 7 → ℝ³) {s t : ℝ}
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
-    x 3 - x 4 = (s + t - 1) • (x 4 - x 0) + t • (x 5 - x 4) := by
-  have h3 := sub_eq_iff_eq_add'.mp hx3
-  rw [h3]; module
-
 /-! ### 5. Unimodality -/
 
 theorem noTwoMax4 {α : Type*} [LinearOrder α] (f : ZMod 4 → α) (h01 : f 0 < f 1)

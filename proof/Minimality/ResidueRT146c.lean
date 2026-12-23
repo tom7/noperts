@@ -27,7 +27,7 @@ namespace Minimality.ResidueRT146c
 open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimality.TailK2Close
   Minimality.TailK2Wire Minimality.TailSplit Minimality.ResidueRWindow Minimality.T24.ResidueRows
   Minimality.RimCell Minimality.Frame Minimality.TriView246 Minimality.ResidueRT146b
-  Minimality.TailLam2Split Minimality.T24.Cell Minimality.TailR0Wedge Minimality.TailResidueU47Lex
+  Minimality.TailLam2Split Minimality.T24.Cell Minimality.TailResidueU47Lex
   Minimality.T24.Corner Minimality.TailFlipFacet Minimality.TailR0Cells Minimality.TailR0Rows
   Minimality.TailCornerAP
 

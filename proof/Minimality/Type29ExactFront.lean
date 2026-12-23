@@ -34,9 +34,6 @@ noncomputable def mV (N : NF29 x) : ℝ := N.h2 * N.del0 - N.h0 * N.del2
 
 theorem D023_pos (N : NF29 x) : 0 < N.D023 := by unfold D023 D02 dG dG4; linarith [N.d023]
 
-private theorem mV_pos (N : NF29 x) (hq : N.h0 * N.del2 < N.h2 * N.del0) : 0 < N.mV := by
-  unfold mV; linarith
-
 /-! ## Chi29 forms -/
 
 end Minimality.NF29

@@ -27,12 +27,6 @@ namespace Minimality.T24.EPQ
 
 theorem four_cases (j : ZMod 4) : j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 3 := by revert j; decide
 
-theorem det3_sub_left (A B C w : ℝ³) : Split.det3 (A - B) C w = Split.det3 A C w - Split.det3 B C w := by
-  simp only [Split.det3, PiLp.sub_apply]; ring
-
-theorem det3_sub_right (A B C w : ℝ³) : Split.det3 A (B - C) w = Split.det3 A B w - Split.det3 A C w := by
-  simp only [Split.det3, PiLp.sub_apply]; ring
-
 theorem det3_swap (A B w : ℝ³) : Split.det3 A B w = - Split.det3 B A w := by
   simp only [Split.det3]; ring
 
@@ -78,8 +72,5 @@ variable {x : Fin 7 → ℝ³}
 theorem cross_swap' (a b : ℝ³) : cross a b = -cross b a := by
   ext i
   fin_cases i <;> simp [cross] <;> ring
-
-private theorem s24_sep' :
-    ∀ i j : Fin 7, j ≠ i → ∃ t : Fin 9, i ∈ s0x_S24 t ∧ j ∉ s0x_S24 t := by decide
 
 end Minimality.T24.EPQ

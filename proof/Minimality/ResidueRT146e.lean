@@ -31,7 +31,7 @@ open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimali
   Minimality.TailK2Wire Minimality.TailSplit Minimality.ResidueRWindow Minimality.T24.ResidueRows
   Minimality.RimCell Minimality.Frame Minimality.TriView246 Minimality.ResidueRT146b
   Minimality.ResidueRT146c Minimality.TailLam2Split Minimality.T24.Cell Minimality.TailResidueU47Lex
-  Minimality.T24.Corner Minimality.TailFlipFacet Minimality.TailR0Wedge Minimality.TailR0Cells
+  Minimality.T24.Corner Minimality.TailFlipFacet Minimality.TailR0Cells
   Minimality.TailR0Rows Minimality.TailCornerAP
 
 variable {x : Fin 7 → ℝ³}

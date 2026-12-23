@@ -357,21 +357,6 @@ theorem inner3 (U B C : ℝ³) (a b c u q r : ℝ) : ⟪a • U + b • B + c �
   simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right]
   rw [real_inner_comm U B, real_inner_comm U C, real_inner_comm B C]; ring
 
-/-- A row `x i ≤ x j` at `Y`, in the corner frame: `S (x i - x j) = α U + β B + γ C` and `m v = u U + q B + r C`. -/
-theorem row_frame (N : NF29 x) {i j : Fin 7} {v1 v2 v3 m α β γ u q r : ℝ} (hm : 0 < m)
-    (h : ⟪x i, Y N v1 v2 v3⟫ ≤ ⟪x j, Y N v1 v2 v3⟫)
-    (e1 : (N.s + N.t - 1) • (x j - x i) = α • (x 3 - x 6) + β • (x 4 - x 6) + γ • (x 5 - x 6))
-    (e2 : m • Y N v1 v2 v3 = -(u • (x 3 - x 6) + q • (x 4 - x 6) + r • (x 5 - x 6))) :
-    α * u * ⟪x 3 - x 6, x 3 - x 6⟫ + β * q * ⟪x 4 - x 6, x 4 - x 6⟫ + γ * r * ⟪x 5 - x 6, x 5 - x 6⟫ +
-      (α * q + β * u) * ⟪x 3 - x 6, x 4 - x 6⟫ + (α * r + γ * u) * ⟪x 3 - x 6, x 5 - x 6⟫ +
-      (β * r + γ * q) * ⟪x 4 - x 6, x 5 - x 6⟫ ≤ 0 := by
-  rw [← inner3, ← e1]
-  have e3 : u • (x 3 - x 6) + q • (x 4 - x 6) + r • (x 5 - x 6) = -(m • Y N v1 v2 v3) := by rw [e2, neg_neg]
-  rw [e3, inner_neg_right, real_inner_smul_left, real_inner_smul_right, inner_sub_left]
-  have hS : 0 < N.s + N.t - 1 := by linarith [N.hst]
-  have := mul_nonneg hS.le (mul_nonneg hm.le (sub_nonneg.2 h))
-  linarith
-
 theorem facet_lt {N : NF29 x} {t : Fin 9} {i j : Fin 7} (hi : i ∉ s0x_S29 t) (hj : j ∈ s0x_S29 t) :
     ⟪(s0x_fac29 N.facets).N t, x i - x j⟫ < 0 := by
   rw [(s0x_fac29 N.facets).inner_sub, (s0x_fac29 N.facets).zero t j hj]

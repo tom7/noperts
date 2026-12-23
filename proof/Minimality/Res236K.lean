@@ -520,20 +520,6 @@ theorem lagrange (M N W D : ℝ³) :
     ⟪crs M N, crs W D⟫ = ⟪M, W⟫ * ⟪N, D⟫ - ⟪M, D⟫ * ⟪N, W⟫ := by
   simp [crs, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
-/-- Pure sign core: `ce - bf > 0` from the facet-2 and facet-3 incidences of `M = x4 - x0`, `N = x5 - x0`. -/
-theorem ce_bf_pos (a' b c d' e f n u0 u1 u2 κ : ℝ) (hκ : 0 < κ) (hu0 : 0 < u0) (hu1 : u1 < u0)
-    (hf : 0 < f) (h1 : a' * u0 + b * u1 + c * u2 = 0) (h2 : d' * u0 + e * u1 + f * u2 = 0)
-    (h3 : κ * (a' + b - c * n) < 0) (h4 : κ * (d' + e - f * n) = 0) : b * f < c * e := by
-  have h3' : a' + b - c * n < 0 := neg_of_mul_neg_right h3 hκ.le
-  have h4' : d' + e - f * n = 0 := (mul_eq_zero.1 h4).resolve_left hκ.ne'
-  have i3 : b * (u0 - u1) - c * (n * u0 + u2) < 0 := by nlinarith [mul_neg_of_pos_of_neg hu0 h3']
-  have i4 : e * (u0 - u1) - f * (n * u0 + u2) = 0 := by linear_combination u0 * h4' - h2
-  have key : (u0 - u1) * (c * e - b * f) = f * (c * (n * u0 + u2) - b * (u0 - u1)) := by
-    linear_combination c * i4
-  have : 0 < (u0 - u1) * (c * e - b * f) := by rw [key]; exact mul_pos hf (by linarith)
-  have := pos_of_mul_pos_right this (by linarith : 0 ≤ u0 - u1)
-  linarith
-
 theorem delta4_eq (x : Fin 7 → ℝ³) :
     Delta4 x = ⟪x 4 - x 0, -footVec (x 2) (x 6) (x 3)⟫ * ⟪x 5 - x 0, x 2 - x 6⟫ -
       ⟪x 4 - x 0, x 2 - x 6⟫ * ⟪x 5 - x 0, -footVec (x 2) (x 6) (x 3)⟫ := by

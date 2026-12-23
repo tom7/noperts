@@ -1,7 +1,7 @@
 module
 
 public import Minimality.M4Type24
-public import Minimality.Type24CorePieces2
+public import Minimality.Type24Wall3Cover
 
 /-!
 # Type24A236Regions: sign-only region lemmas for the wall `A2.t7_32_62` (A2T7LEAN)
@@ -49,10 +49,6 @@ variable {x : Fin 7 → ℝ³}
 
 /-- The wall parameter of the `016` corner: `(b₃ - 1) / b₃`. -/
 noncomputable def lU (x : Fin 7 → ℝ³) : ℝ := (oblX2 x 3 - 1) / oblX2 x 3
-
-private theorem rep_sub (F : S0xFac 9 s0x_S24 x) (v : Fin 7) :
-    x v - x 1 = oblX0 x v • (x 0 - x 1) + oblX2 x v • (x 2 - x 1) + oblX6 x v • (x 6 - x 1) := by
-  rw [(M4.type24OfFac F).rep v]; abel
 
 /-! ## The `0345` corner `v₃` -/
 

@@ -128,18 +128,6 @@ def StrictGramSigns (r : Fin 6 → ℝ) : Prop :=
   (∃ j ∈ ({0, 1, 2} : Finset (Fin 6)), r j < 0) ∧
   0 ≤ r 3 ∧ 0 ≤ r 4 ∧ 0 ≤ r 5
 
-/-- The signed coordinate columns used in Gram certificates. -/
-def gramSlackColumn (i j : Fin 6) : ℝ :=
-  if i = j then (if i.val < 3 then 1 else -1) else 0
-
-private theorem gramSlackColumn_sum (s : Fin 6 → ℝ) :
-    (∑ i, (if i.val < 3 then s i else -s i) • gramSlackColumn i) = s := by
-  classical
-  ext j
-  simp only [gramSlackColumn, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, mul_ite, mul_zero,
-    Finset.sum_ite_eq', Finset.mem_univ, ite_true]
-  by_cases h : j.val < 3 <;> simp [h]
-
 private theorem rowEval_neg (N : NF29 x) (hOB : OB6 x) (r : Fin 6 → ℝ)
     (h : StrictGramSigns r) : rowEval x r < 0 := by
   have hp (j : Fin 6) (hj : j ∈ ({0, 1, 2} : Finset (Fin 6))) : 0 < gram x j := by

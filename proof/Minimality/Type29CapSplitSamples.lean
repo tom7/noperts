@@ -41,10 +41,6 @@ theorem CapKeepsSign.mul_pos {a b c d r : ℝ} (h : CapKeepsSign a b)
       (fun hbd => mul_neg_of_pos_of_neg (h.1 hbd.1) (h'.2 hbd.2))
       (fun hbd => mul_neg_of_neg_of_pos (h.2 hbd.1) (h'.1 hbd.2)))
 
-private theorem capSplitScreen (a b w : ℝ³) :
-    ⟪cross a b,w⟫ = Split.det3 a b w := by
-  simp only [Split.inner3, Split.det3, Split.cross_0, Split.cross_1, Split.cross_2]
-
 /-- All directed segments between the six base vertices. -/
 noncomputable def capSplitEdges (x : Fin 6 → ℝ³) : Finset ℝ³ := by
   classical
@@ -68,45 +64,6 @@ def CapStrictSplit (x : Fin 6 → ℝ³) (w : ℝ³) {k : ℕ} [NeZero k]
   let C := X c-X a
   Split.StrictRimN x w lab ∧ Split.HiddenInTriangles x w lab ∧ Split.SplitRows X w a c σ ∧
     ⟪E,w⟫ ≠ 0 ∧ ⟪E,E⟫*⟪C,w⟫-⟪C,E⟫*⟪E,w⟫ ≠ 0
-
-private theorem capHidden_transport {x : Fin 6 → ℝ³} {s t : ℝ³} {k : ℕ}
-    {lab : ZMod k → Fin 6} (hh : Split.HiddenInTriangles x t lab)
-    (hc : ∀ i j k l : Fin 6, CapKeepsSign
-      (Split.det3 (x j-x i) (x l-x k) s) (Split.det3 (x j-x i) (x l-x k) t)) :
-    Split.HiddenInTriangles x s lab := by
-  intro m hm
-  obtain ⟨p, hp, q, hq, r, hr, h1, h2, h3, h4⟩ := hh m hm
-  obtain ⟨i, _, rfl⟩ := mem_image.mp hp
-  obtain ⟨j, _, rfl⟩ := mem_image.mp hq
-  obtain ⟨l, _, rfl⟩ := mem_image.mp hr
-  exact ⟨x i, hp, x j, hq, x l, hr, (hc i j i l).1 h1,
-    (hc i j i m).1 h2, (hc j l j m).1 h3,
-    (hc l i l m).1 h4⟩
-
-private theorem capSplitEdge_mem (x : Fin 6 → ℝ³) (i j : Fin 6) :
-    x j-x i ∈ capSplitEdges x := by
-  classical
-  unfold capSplitEdges
-  exact mem_image.mpr ⟨(i,j),mem_univ _,rfl⟩
-
-private theorem capSplitNormal_mem_edge {x : Fin 6 → ℝ³} {e : ℝ³}
-    (he : e ∈ capSplitEdges x) : e ∈ capSplitNormals x := by
-  classical
-  simp only [capSplitNormals, mem_union]
-  exact Or.inl (Or.inl he)
-
-private theorem capSplitNormal_mem_cross {x : Fin 6 → ℝ³} {e f : ℝ³}
-    (he : e ∈ capSplitEdges x) (hf : f ∈ capSplitEdges x) : cross e f ∈ capSplitNormals x := by
-  classical
-  simp only [capSplitNormals, mem_union, mem_image, mem_product]
-  exact Or.inl (Or.inr ⟨(e, f), ⟨he, hf⟩, rfl⟩)
-
-private theorem capSplitNormal_mem_gap {x : Fin 6 → ℝ³} {e f : ℝ³}
-    (he : e ∈ capSplitEdges x) (hf : f ∈ capSplitEdges x) :
-    ⟪e,e⟫ • f-⟪f,e⟫ • e ∈ capSplitNormals x := by
-  classical
-  simp only [capSplitNormals, mem_union, mem_image, mem_product]
-  exact Or.inr ⟨(e, f), ⟨he, hf⟩, rfl⟩
 
 attribute [local irreducible] capSplitEdges capSplitNormals
 

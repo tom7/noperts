@@ -67,18 +67,6 @@ private theorem yf_p52 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     have hpos := (Minimality.T24.M4.type24OfFac F).X6_pos (v := 5) (by decide)
     linarith
 
-private theorem yf_p42 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : 0 < Yf x 4 2 := by
-  have hE := Minimality.T24.TailCerts.frameE_det_ne_of_fac F
-  have hob := Minimality.T24.TailCerts.frameY_eq_obl hE 4
-  rw [show Yf x 4 2 = oblX6 x 4 by simp [Yf, hob]]
-  exact (Minimality.T24.M4.type24OfFac F).X6_pos (v := 4) (by decide)
-
-private theorem yf_p32 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : 0 < Yf x 3 2 := by
-  have hE := Minimality.T24.TailCerts.frameE_det_ne_of_fac F
-  have hob := Minimality.T24.TailCerts.frameY_eq_obl hE 3
-  rw [show Yf x 3 2 = oblX6 x 3 by simp [Yf, hob]]
-  exact (Minimality.T24.M4.type24OfFac F).X6_pos (v := 3) (by decide)
-
 private theorem omega_eq_yf {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     omega3 x = (Yf x 3 1 + Yf x 3 2 - 1) / Yf x 3 0 ∧
     omega4 x = (Yf x 4 0 + Yf x 4 2 - 1) / Yf x 4 1 ∧
@@ -256,57 +244,6 @@ public theorem lc126_uu_empty {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   nlinarith [mul_pos hApp hBpp, mul_pos hO4 hApp, mul_pos hO5 hBpp]
 
 /-! ### 3. Narrowed tail remainders (`ChainTailG10DU_rem`, `ChainTailG11b_rem`, `ChainTailG13_rem`) -/
-
-private theorem h3_sub_h4_eq {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
-    H3_num x - H4_num x = (s - 1) * H4_num x + t * S5_num x := by
-  have hE := Minimality.T24.TailCerts.frameE_det_ne_of_fac F
-  have hu : IsUnit (frameE x 1 0 2 6).det := isUnit_iff_ne_zero.2 hE
-  have h3 := Minimality.Frame.frame_eq x 1 0 2 6 hE 3
-  have h4 := Minimality.Frame.frame_eq x 1 0 2 6 hE 4
-  have h5 := Minimality.Frame.frame_eq x 1 0 2 6 hE 5
-  have e0 : Matrix.mulVec (frameE x 1 0 2 6) ![1, 0, 0] = (x 0 - x 1).ofLp := by
-    ext i
-    simp [Matrix.mulVec, dotProduct, Fin.sum_univ_three, frameE, Matrix.of_apply]
-  have e3 : Matrix.mulVec (frameE x 1 0 2 6) (Yf x 3) = (x 3 - x 1).ofLp := by
-    simpa [Yf, Minimality.RimCell.emb] using
-      congrArg WithLp.ofLp (sub_eq_iff_eq_add'.mpr h3).symm
-  have e4 : Matrix.mulVec (frameE x 1 0 2 6) (Yf x 4) = (x 4 - x 1).ofLp := by
-    simpa [Yf, Minimality.RimCell.emb] using
-      congrArg WithLp.ofLp (sub_eq_iff_eq_add'.mpr h4).symm
-  have e5 : Matrix.mulVec (frameE x 1 0 2 6) (Yf x 5) = (x 5 - x 1).ofLp := by
-    simpa [Yf, Minimality.RimCell.emb] using
-      congrArg WithLp.ofLp (sub_eq_iff_eq_add'.mpr h5).symm
-  have hcomb : x 3 - x 1 = (1 - s - t) • (x 0 - x 1) + s • (x 4 - x 1) + t • (x 5 - x 1) := by
-    have h1 : x 3 - x 1 = (x 0 - x 1) + (x 3 - x 0) := by abel
-    rw [h1, hx3]; module
-  have hmul : Matrix.mulVec (frameE x 1 0 2 6) (Yf x 3) =
-      Matrix.mulVec (frameE x 1 0 2 6) ((1 - s - t) • ![1, 0, 0] + s • Yf x 4 + t • Yf x 5) := by
-    simp only [Matrix.mulVec_add, Matrix.mulVec_smul, e0, e3, e4, e5]
-    exact congrArg WithLp.ofLp hcomb
-  have hinv := congrArg (Matrix.mulVec (frameE x 1 0 2 6)⁻¹) hmul
-  have hvec : Yf x 3 = (1 - s - t) • ![1, 0, 0] + s • Yf x 4 + t • Yf x 5 := by
-    simpa [Matrix.mulVec_mulVec, Matrix.nonsing_inv_mul _ hu, Matrix.one_mulVec] using hinv
-  have hp : Yf x 3 0 = (1 - s - t) + s * Yf x 4 0 + t * Yf x 5 0 := by
-    have h := congrFun hvec 0
-    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul] at h
-    change Yf x 3 0 = (1 - s - t) * 1 + s * Yf x 4 0 + t * Yf x 5 0 at h
-    linarith
-  have hq : Yf x 3 1 = s * Yf x 4 1 + t * Yf x 5 1 := by
-    have h := congrFun hvec 1
-    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul] at h
-    change Yf x 3 1 = (1 - s - t) * 0 + s * Yf x 4 1 + t * Yf x 5 1 at h
-    linarith
-  have hr : Yf x 3 2 = s * Yf x 4 2 + t * Yf x 5 2 := by
-    have h := congrFun hvec 2
-    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul] at h
-    change Yf x 3 2 = (1 - s - t) * 0 + s * Yf x 4 2 + t * Yf x 5 2 at h
-    linarith
-  have hM22 : M22_012 x = Gm x 0 0 * Gm x 1 1 - (-Gm x 0 1) ^ 2 := by
-    rw [M22_012_eq]; ring
-  dsimp only [H3_num, H4_num, S5_num]
-  rw [hp, hq, hr, hM22]
-  ring
 
 private theorem yf_pi24_swap'' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (u v : Fin 7)
     (huv : (x ∘ pi24) u = x v) :

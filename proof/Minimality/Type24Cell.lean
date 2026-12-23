@@ -88,12 +88,6 @@ def ApexCert {k : ℕ} (X : ZMod k → ℝ³) (w : ℝ³) : Prop :=
 def EPCert {k : ℕ} (X : ZMod k → ℝ³) (w : ℝ³) : Prop :=
   ∃ (a : ZMod k) (s α μ : ℝ), ⟪X (a + 1) - X a, w⟫ ≠ 0 ∧ Split.EV.EPRows X w a s α μ
 
-/-- **Cell certificate**: `w` lies in the open cell `c` and carries a strict leaf certificate on the rim. -/
-def CellCert {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (c : Cell24) (w : ℝ³) : Prop :=
-  CellAt F c.U (univ \ c.U) w ∧
-    (RobUni (fun i => ⟪x (c.r i), w⟫) ∨ ApexCert (fun i => x (c.r i)) w ∨
-      (Split.HiddenInTriangles x w c.r ∧ EPCert (fun i => x (c.r i)) w))
-
 /-- Every vertex off the rim is hidden in a projected triangle at every view of the open cell. -/
 def Cell24.Hid (c : Cell24) : Prop :=
   ∀ {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {w : ℝ³},
@@ -237,96 +231,6 @@ macro "link_dec" : tactic => `(tactic| (intro i; fin_cases i <;> decide))
 /-- Rim injectivity of a concrete rim, by cases. -/
 macro "cell24_rim_inj" : tactic =>
   `(tactic| (intro i j h; fin_cases i <;> fin_cases j <;> first | rfl | exact absurd h (by decide)))
-
-/-- `C` = cell of `w_C` (rim `0.5.2.3.6`, vertices `1, 4` hidden). -/
-def cellC : Cell24 where
-  k := 5
-  hk := by norm_num
-  r := TwoCone.wcRim
-  U := {3, 4, 6, 8}
-  inj := TwoCone.wcRim_inj
-  cyc := by decide
-
-/-- `D` = cell of `w_D` (rim `0.1.2.3.6`, vertices `4, 5` hidden). -/
-def cellD : Cell24 where
-  k := 5
-  hk := by norm_num
-  r := TwoCone.rD
-  U := TwoCone.U_D
-  inj := TwoCone.rD_inj
-  cyc := by decide
-
-/-- `D6` = cell of `w_D6` (rim `0.1.2.3.4.6`, vertex `5` hidden). -/
-def cellD6 : Cell24 where
-  k := 6
-  hk := by norm_num
-  r := TwoCone.rD6
-  U := TwoCone.U_D6
-  inj := TwoCone.rD6_inj
-  cyc := by decide
-
-/-- `A2` = `T_2` cell `cA2` (rim `0.5.3.6.1`, vertices `2, 4` hidden). -/
-def cellA2 : Cell24 where
-  k := 5
-  hk := by norm_num
-  r := TwoCone.cA2
-  U := TwoCone.U_A2
-  inj := TwoCone.cA2_inj
-  cyc := by decide
-
-/-- `B2` = `T_2` cell `cB2` (rim `0.5.3.4.6.1`, vertex `2` hidden). -/
-def cellB2 : Cell24 where
-  k := 6
-  hk := by norm_num
-  r := TwoCone.cB2
-  U := TwoCone.U_B2
-  inj := TwoCone.cB2_inj
-  cyc := by decide
-
-/-- `A0` = interior `T_0` cell `cA0` (rim `1.2.5.3.6`, vertices `0, 4` hidden). -/
-def cellA0 : Cell24 where
-  k := 5
-  hk := by norm_num
-  r := SF.cA
-  U := TwoCone.U_A0
-  inj := SF.cA_inj
-  cyc := by decide
-
-/-- `B0` = interior `T_0` cell `cB0` (rim `1.2.5.3.4.6`, vertex `0` hidden). -/
-def cellB0 : Cell24 where
-  k := 6
-  hk := by norm_num
-  r := SF.cB
-  U := TwoCone.U_B0
-  inj := SF.cB_inj
-  cyc := by decide
-
-/-- `C'` = wall cell `0.5.2.6` (vertices `1, 3, 4` hidden), beyond the facet-`7` wall of `C`; closes sBa_298. -/
-def cellC' : Cell24 where
-  k := 4
-  hk := le_rfl
-  r := WallFoot.c0526
-  U := WallFoot.U0526
-  inj := WallFoot.c0526_inj
-  cyc := by decide
-
-/-- Wall cell `0.2.3.6` (vertices `1, 4, 5` hidden). -/
-def cell0236 : Cell24 where
-  k := 4
-  hk := le_rfl
-  r := WallFoot.c0236
-  U := WallFoot.U0236
-  inj := WallFoot.c0236_inj
-  cyc := by decide
-
-/-- Wall cell `0.5.3.6` (rim `0.6.3.5`, vertices `1, 2, 4` hidden). -/
-def cell0536 : Cell24 where
-  k := 4
-  hk := le_rfl
-  r := Cell0234.c0536
-  U := Cell0234.U0536
-  inj := by cell24_rim_inj
-  cyc := by decide
 
 /-- Rim `0.4.6.2.5` of the pentagon cell. -/
 def rP : ZMod 5 → Fin 7 := ![0, 4, 6, 2, 5]

@@ -38,12 +38,6 @@ theorem orientSign_ne_zero (x : Fin 7 → ℝ³) : orientSign x ≠ 0 := by
 
 /-! ### 2. Exact facing identities of View P in frame coordinates -/
 
-/-- Frame-coordinate base direction of View P (`c236:flip_f4-e+`):
-`(1 + ω₄) E₀ + (1 + ω₃) E₁ + (ω₃ ω₄ - 1) E₂`. -/
-noncomputable def uViewP (x : Fin 7 → ℝ³) : ℝ³ :=
-  (1 + omega4 x) • (x 0 - x 1) + (1 + omega3 x) • (x 2 - x 1) +
-    (omega3 x * omega4 x - 1) • (x 6 - x 1)
-
 private theorem f_expand {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (i : Fin 7) :
     F.f t (x i) - F.f t (x 1) =
       Yf x i 0 * (F.f t (x 0) - F.f t (x 1)) +
@@ -62,13 +56,6 @@ private theorem f_expand {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fin
   rw [← F.inner_sub t i 1, hx, inner_add_right, inner_add_right,
     real_inner_smul_right, real_inner_smul_right, real_inner_smul_right,
     F.inner_sub t 0 1, F.inner_sub t 2 1, F.inner_sub t 6 1]
-
-private theorem uP_inner {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fin 9) :
-    ⟪F.N t, uViewP x⟫ =
-      (1 + omega4 x) * (F.f t (x 0) - F.f t (x 1)) +
-      (1 + omega3 x) * (F.f t (x 2) - F.f t (x 1)) +
-      (omega3 x * omega4 x - 1) * (F.f t (x 6) - F.f t (x 1)) := by
-  simp [uViewP, inner_add_right, real_inner_smul_right, F.inner_sub]
 
 private theorem p3_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : 0 < Yf x 3 0 := by
   have hE := frameE_det_ne_of_fac F

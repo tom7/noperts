@@ -186,21 +186,5 @@ noncomputable def uB (x : Fin 7 → ℝ³) (x0 : ℝ) : ℝ³ := capView x (-x0)
 
 def cA : ZMod 5 → Fin 7 := ![1, 2, 5, 3, 6]
 def cB : ZMod 6 → Fin 7 := ![1, 2, 5, 3, 4, 6]
-/-- Up facets `5, 6, 7, 8`. -/
-def patB : Fin 9 → Bool := fun t => decide (t = 5 ∨ t = 6 ∨ t = 7 ∨ t = 8)
-
-theorem cA_inj : Function.Injective cA := by decide
-theorem cB_inj : Function.Injective cB := by decide
-theorem cB_cyc : S0xCycOK s0x_S24 cB patB := by unfold S0xCycOK; decide
-
-/-- System `S4+`: 6-rim `1.2.5.3.4.6`, edge `[1,2]`, apex `4`. -/
-def S4p (F : S0xFac 9 s0x_S24 x) (x0 : ℝ) : Prop :=
-  0 < ⟪F.N 6, uB x x0⟫ ∧ 0 < ⟪F.N 8, uB x x0⟫ ∧
-  x0 < Hh x x0 ((1 - x0) / omega5 x) 4 ∧ Hh x x0 ((1 - x0) / omega5 x) 3 <
-    Hh x x0 ((1 - x0) / omega5 x) 4 ∧
-  Hh x x0 ((1 - x0) / omega5 x) 5 < Hh x x0 ((1 - x0) / omega5 x) 4 ∧
-  0 < zz x (uB x x0) 4 ∧ zz x (uB x x0) 6 < zz x (uB x x0) 4 ∧
-  zz x (uB x x0) 4 < zz x (uB x x0) 2 ∧ zz x (uB x x0) 4 < zz x (uB x x0) 5 ∧
-  zz x (uB x x0) 4 < zz x (uB x x0) 3
 
 end Minimality.T24.SF

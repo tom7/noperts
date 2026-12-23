@@ -22,9 +22,6 @@ variable {x : Fin 7 → ℝ³}
 
 /-! ### the view `T = l A - B + y C` -/
 
-/-- `T l y = l (x0 - x1) - (x2 - x1) + y (x6 - x1)`. -/
-noncomputable def P3Tv (x : Fin 7 → ℝ³) (l y : ℝ) : ℝ³ := l • (x 0 - x 1) - (x 2 - x 1) + y • (x 6 - x 1)
-
 theorem coordf (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (v : Fin 7) :
     F.f t (x v) - F.f t (x 1) = Yf x v 0 * (F.f t (x 0) - F.f t (x 1)) +
       Yf x v 1 * (F.f t (x 2) - F.f t (x 1)) + Yf x v 2 * (F.f t (x 6) - F.f t (x 1)) := by
@@ -37,11 +34,6 @@ theorem p3_gm02 (x : Fin 7 → ℝ³) : Gm x 0 2 = ⟪x 0 - x 1, x 6 - x 1⟫ :=
 theorem p3_gm11 (x : Fin 7 → ℝ³) : Gm x 1 1 = ⟪x 2 - x 1, x 2 - x 1⟫ := by simp [Gm, frameGram]
 theorem p3_gm12 (x : Fin 7 → ℝ³) : Gm x 1 2 = ⟪x 2 - x 1, x 6 - x 1⟫ := by simp [Gm, frameGram]
 theorem p3_gm22 (x : Fin 7 → ℝ³) : Gm x 2 2 = ⟪x 6 - x 1, x 6 - x 1⟫ := by simp [Gm, frameGram]
-
-theorem z0T (x : Fin 7 → ℝ³) (l y : ℝ) :
-    ⟪x 0 - x 1, P3Tv x l y⟫ = l * Gm x 0 0 + y * Gm x 0 2 - Gm x 0 1 := by
-  unfold P3Tv; rw [p3_gm00, p3_gm01, p3_gm02]
-  simp only [inner_add_right, inner_sub_right, real_inner_smul_right]; ring
 
 theorem p3_e3 (F : S0xFac 9 s0x_S24 x) : Yf x 3 0 * omega3 x = Yf x 3 1 + Yf x 3 2 - 1 := by
   have y := TailK1aClose.yf_obl F 3

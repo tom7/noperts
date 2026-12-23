@@ -20,7 +20,7 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM Minimality.LexCell
 open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
-open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.H29.Extent Minimality.ArcView
+open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.ArcView
 
 namespace Minimality.H29.Triangle
 open Minimality.H29.Edge34
@@ -153,38 +153,6 @@ theorem wallK (N : NF29 x) (hN : IsNopert (univ.image x)) {a b h c e k s t : ℝ
   · left; simp [ffp]; linarith
   · left; simp [ffp]; linarith
 
-/-- The wall `wallK` in the letters of the normal form. -/
-def WallKN (N : NF29 x) : Prop :=
-  N.h0 * -N.a2 < -N.a0 * (N.h2 - 1) →
-    0 ≤ N.h2 * (N.h0 * (-N.a0 * -N.b2 + N.b0 * -N.a2) + -N.a0 * (N.b0 * (1 - N.h2) + -N.b2 * (1 - N.h0))) +
-      -N.b2 * (N.h0 * (-N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0)))
-
-/-- No view sees exactly one triangular facet. -/
-def NoTriangle (N : NF29 x) : Prop :=
-  ∀ f : Fin 9, f ≠ 5 → ∀ q : ℝ³, ¬ CellAt (s0x_fac29 N.facets) {f} (univ.erase f) q
-
-theorem wallKN_of (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (h1 : N.h0 ≤ 1)
-    (hg : N.a2 + N.h2 ≤ 1) : WallKN N := by
-  intro hJ
-  have H := cvx_of N ha2 hb0
-  have hL : N.h0 < -N.a0 := by
-    have p := mul_le_mul_of_nonneg_left (by linarith : N.h2 - 1 ≤ -N.a2) H.ha.le
-    exact lt_of_mul_lt_mul_right (lt_of_lt_of_le hJ p) H.hc.le
-  exact wallK N hN ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩ H hL h1 (by linarith [N.t345_0]) hJ
-
 end geom
-
-/-- The open statement `Edge34.StageGOpen29Q2` with two more hypotheses: no view sees exactly one triangular facet, and the wall `WallKN`. -/
-def StageGOpen29Q3 : Prop :=
-  ∀ {x : Fin 7 → ℝ³} {N : NF29 x}, IsNopert (univ.image x) → CapSandwichHole29 N →
-    ForwardArcResidual29 N → WallAdjacentResidual29 N → ¬ StageGCells N → EdgeTieResid N → N.t < 1 →
-      N.a2 + N.h2 ≤ 1 → ¬ RegionSlidePerp N → ¬ RegionExtent N → ¬ CertTree.CertN N → ¬ Exchange.RegionExchN N → ¬ Region34N N →
-        ¬ Region34BN N → ¬ Region34CN N → NoTriangle N → WallKN N → False
-
-theorem stageGOpen29Q2_of_Q3 (hQ : StageGOpen29Q3) : StageGOpen29Q2 := by
-  intro x N hI hS hA hW hC hT ht ha hR hE hY hZ h34 h34B h34C
-  have hD := hS.1.1.stageGDomain
-  exact hQ hI hS hA hW hC hT ht ha hR hE hY hZ h34 h34B h34C (fun f hf q h => triangle_false N hI f hf q h)
-    (wallKN_of N hI hD.ha2 hD.hb0 (Minimality.SlabH0.h0_le_one N hI hD) ha)
 
 end Minimality.H29.Triangle

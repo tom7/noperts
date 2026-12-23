@@ -51,19 +51,6 @@ private theorem fac3_lin {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   · linear_combination oblX2 x 5 * ev4 - oblX2 x 4 * ev5
   · linear_combination oblX6 x 4 * ev5 - oblX6 x 5 * ev4
 
-private theorem hrep0 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (v : Fin 7) :
-    x v - x 0 = (oblX0 x v - 1) • (x 0 - x 1) + oblX2 x v • (x 2 - x 1) + oblX6 x v • (x 6 - x 1) := by
-  have T := type24OfFac F
-  calc x v - x 0 = (x v - x 1) - (x 0 - x 1) := by abel
-    _ = (oblX0 x v • (x 0 - x 1) + oblX2 x v • (x 2 - x 1) + oblX6 x v • (x 6 - x 1)) -
-        (x 0 - x 1) := by rw [T.rep v]; abel
-    _ = _ := by module
-
-private theorem hrep1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (v : Fin 7) :
-    x v - x 1 = oblX0 x v • (x 0 - x 1) + oblX2 x v • (x 2 - x 1) + oblX6 x v • (x 6 - x 1) := by
-  have T := type24OfFac F
-  rw [T.rep v]; abel
-
 /-! ### Facings at `u37` -/
 
 /-! ### The 5-cycle lemma -/

@@ -8,7 +8,6 @@ public import Minimality.RimCellClosed
 public import Minimality.TailLam2Split
 public import Minimality.TailClassALits
 public import Minimality.TailK1cTies
-public import Minimality.TailR0Wedge
 
 @[expose] public section
 
@@ -21,7 +20,7 @@ open scoped RealInnerProductSpace Matrix
 open Finset Matrix Minimality Minimality.H21 Minimality.RimCell
   Minimality.T24.SAT Minimality.T24 Minimality.Frame Minimality.T24.ResidueRows
   Minimality.TailK2Close Minimality.TailSplit Minimality.TailWire Minimality.T24.TailCerts
-  Minimality.TailK2Wire Minimality.TailR0Wedge Minimality.T24.Corner
+  Minimality.TailK2Wire Minimality.T24.Corner
 
 /-! ### 1. Shared frame & injectivity helpers -/
 

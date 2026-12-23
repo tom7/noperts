@@ -119,11 +119,6 @@ end Glue
 section Cells
 open Minimality.T24.SAT Minimality.T24.Cell0234
 
-private theorem injc0234 : Function.Injective c0234 := by
-  intro i j h; fin_cases i <;> fin_cases j <;> first | rfl | exact absurd h (by decide)
-private theorem injc0536 : Function.Injective c0536 := by
-  intro i j h; fin_cases i <;> fin_cases j <;> first | rfl | exact absurd h (by decide)
-
 end Cells
 
 end Minimality.T24.FrontDiag

@@ -104,14 +104,4 @@ def Z53Cert (p q r d e f o3 : ℝ) : Prop :=
     0 ≤ -((p - d) * r + (r - f) * p + (q - e) * r + (r - f) * (q - 1)) + l1 * (1 - o3) +
       l4 * ((d - 1) * o3 + f + e * o3)
 
-private theorem hv7_of (h7 : Cell2LC.Vv x < Cell2LC.Uu x * omega3 x) :
-    ⟪x 0 - x 1, x 0 - x 1⟫ - ⟪x 0 - x 1, x 6 - x 1⟫ <
-      omega3 x * (⟪x 6 - x 1, x 6 - x 1⟫ - ⟪x 0 - x 1, x 6 - x 1⟫) := by
-  have hV : Cell2LC.Vv x = ⟪x 0 - x 1, x 0 - x 1⟫ - ⟪x 0 - x 1, x 6 - x 1⟫ := by
-    rw [Cell2LC.Vv, show x 0 - x 6 = (x 0 - x 1) - (x 6 - x 1) by abel, inner_sub_right]
-  have hU : Cell2LC.Uu x = ⟪x 6 - x 1, x 6 - x 1⟫ - ⟪x 0 - x 1, x 6 - x 1⟫ := by
-    rw [Cell2LC.Uu, show x 6 - x 0 = (x 6 - x 1) - (x 0 - x 1) by abel, inner_sub_right,
-      real_inner_comm (x 0 - x 1) (x 6 - x 1)]
-  rw [hV, hU] at h7; linarith
-
 end Minimality.U36b

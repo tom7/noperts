@@ -520,8 +520,6 @@ import Minimality.Type29CellII41
 import Minimality.Type29CellII45
 import Minimality.Type29CellII46
 import Minimality.Type24SVCCells
-import Minimality.CornerEQCertOB1
-import Minimality.Type24MerC1
 import Minimality.Type24Pieces236
 import Minimality.Type24Sectors236
 import Minimality.Type24J54
@@ -536,26 +534,18 @@ import Minimality.EdgePlaneRim4Level
 import Minimality.Type24EPQuad
 import Minimality.Type24NoCoplanar
 import Minimality.Type24DeepC
-import Minimality.Type24TwoCone
 import Minimality.Type24WCOrder
 import Minimality.Type24T2Cone
 import Minimality.Type24T0Interior
 import Minimality.Type24WallFoot
 import Minimality.EdgePlaneLevel
-import Minimality.UnimodalSplit
 import Minimality.Type24RayCT
-import Minimality.Type24W2OC
 import Minimality.Type24FootLex
-import Minimality.Type24GapLemmas2
 import Minimality.Type24A236Cover
 import Minimality.Type24P126Cover
 import Minimality.Type24Wall3Cover
-import Minimality.Type24CellWallGen
-import Minimality.Type24WallsAll
 import Minimality.SupportStep
-import Minimality.Type24CorePieces2
 import Minimality.Type24A236Regions
-import Minimality.Type24CorePieces6
 import Minimality.Type24CorePieces7
 import Minimality.Type24CorePieces12
 import Minimality.Type24Fibre236
@@ -1442,7 +1432,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.NF29.u23Q_cones_of_not_lexAny29
 #assert_standard_axioms Minimality.NF29.fb_of_not_lexAny29
 #assert_standard_axioms Minimality.T24.A20.w63_syzygy
-#assert_standard_axioms Minimality.T24.A20.w63_facings
 #assert_standard_axioms Minimality.T24.type24_rupert_or_hole
 #assert_standard_axioms Minimality.T24.A20.pencil236_decomp
 #assert_standard_axioms Minimality.T24.A20.w63_eq_smul_u07
@@ -1494,11 +1483,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.H29.type29_rupert_or_hole'''''
 
 -- Task DO: Type 29 K1a ∩ G* ∩ Cell II refereed pieces
-#assert_standard_axioms Minimality.NF29.l41_v12_f023
-#assert_standard_axioms Minimality.NF29.l41_v12_f035
-#assert_standard_axioms Minimality.NF29.l41_v12_f234
-#assert_standard_axioms Minimality.NF29.l41_v12_f346
-#assert_standard_axioms Minimality.NF29.l41_v12_f356
 
 -- TRI29L: triple closures (Type29Tri*), Hole29R6
 #assert_standard_axioms Minimality.PL29.gram_ne_of_cross
@@ -1583,9 +1567,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.H29.type29_rupert_or_hole'''''''
 #print axioms Minimality.isRupert_of_plate_triangle
 #print axioms Minimality.isRupert_of_boxApplies
-#assert_standard_axioms Minimality.CornerEQ.splitRows_emb_iff
-#assert_standard_axioms Minimality.CornerEQ.splitRow_eq_pairing
-#assert_standard_axioms Minimality.CornerEQ.isRupert_of_splitRowsG_shape
 #assert_standard_axioms Minimality.hullComb_of_mem
 #assert_standard_axioms Minimality.posComb_of_bary_hull
 #assert_standard_axioms Minimality.T24.Mer.faceChordView_of_rimCert
@@ -1602,23 +1583,15 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.GenRev.robUni_of_noAlt
 #assert_standard_axioms Minimality.GenRev.robUniLex_iff_O
 #assert_standard_axioms Minimality.T24.EG.n7_pos
-#assert_standard_axioms Minimality.T24.EI.cycA
-#assert_standard_axioms Minimality.T24.EI.cycB
 #assert_standard_axioms Minimality.T24.EI.injB
 #assert_standard_axioms Minimality.T24.EI.n7_neg
-#assert_standard_axioms Minimality.T24.EJ.regionJ_left
-#assert_standard_axioms Minimality.T24.EJ.regionJ_right
-#assert_standard_axioms Minimality.T24.EJ.regionJ_mid
 #assert_standard_axioms Minimality.T24.EJ.n3_pos
-#assert_standard_axioms Minimality.T24.EL.cycC
 #assert_standard_axioms Minimality.T24.EM.isRupert_of_lexAny
 #assert_standard_axioms Minimality.T24.Z0.facetCellF_iff_facetCell24
 #assert_standard_axioms Minimality.T24.Atlas.closedCell_lexAny
 #assert_standard_axioms Minimality.Gen.edgePlaneAny_isRupert
 #assert_standard_axioms Minimality.Split.freeAt_of_edgePlane
 #assert_standard_axioms Minimality.Split.freeAt_of_edgePlane_vertex
-#assert_standard_axioms Minimality.T24.EH.rim_det_all
-#assert_standard_axioms Minimality.T24.EH.strictRimN_of_facets
 #assert_standard_axioms Minimality.T24.Stmt.main_of_open24Rupert
 #assert_standard_axioms Minimality.T24.Stmt.holeFull_of_hole24
 #assert_standard_axioms Minimality.T24.Stmt.splitAny_of_openCellSplit
@@ -1632,12 +1605,8 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.Split.Rev.strictRimN_rev
 #assert_standard_axioms Minimality.Split.Rev.hiddenInTriangles_rev
 #assert_standard_axioms Minimality.T24.LexEP.strictRimN_of_openCell
-#assert_standard_axioms Minimality.T24.LexEP.epRows_of_spinCancel_gen
 #assert_standard_axioms Minimality.T24.WC.lexAny_of_cellAt_robUni
 #assert_standard_axioms Minimality.T24.DeepC.hidden_zero_of_T0
-#assert_standard_axioms Minimality.T24.TwoCone.t0_d6_pos
-#assert_standard_axioms Minimality.T24.TwoCone.t0_d8_pos
-#assert_standard_axioms Minimality.T24.TwoCone.t0_Delta_bc_pos
 #assert_standard_axioms Minimality.T24.SF.oc_splitAny_of_cell
 #assert_standard_axioms Minimality.T24.OSpec.rOff_lexAny
 #assert_standard_axioms Minimality.T24.OSpec.offWall_of_brackets
@@ -1909,7 +1878,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 
 -- Type24A236S2 (S2 of the A2.236 wall, 11-27)
 -- Type24A236Cover (A236LEAN, 11-27): L1 / L2 on the A2.236 wall, a236_cert_or_E (LexAny / SplitAny or the letters E)
-#assert_standard_axioms Minimality.T24.Cell.segLet_iff
 -- OSPEC18: the T234 view with every facet pattern (13 rims); 016 / 046 derived on the tie-section cone; OpenSpecialN
 #assert_standard_axioms Minimality.T24.OSpec.rimTDN_cyc
 #assert_standard_axioms Minimality.T24.OSpec.rimTJ_cyc
@@ -1992,7 +1960,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 -- Type24P126Cover (P126, 11-27): the 126 wall of P carries a certificate or P126E; CellCoverEmptyEP (A236E and P126E)
 -- Type24Wall3Cover (WALL3, 11-27): walls C'.236, 0536.046, C.016 carry a certificate or their letter condition; CellCoverEmptyE4
 #assert_standard_axioms Minimality.T24.Cell.comb_pos
-#assert_standard_axioms Minimality.T24.Cell.comb_neg
 -- Type24Wall5Cover (WALL5, 11-27): walls 0164.0345, 0164.346, A2.025, A2.346, B2.025, B2.346 carry a certificate or their letter condition; CellCoverEmptyE10
 -- Type24CellWallGen (GA, 11-27): generic cellWallOf constructor and four re-derived wall certificates
 -- Type24WallsAll (GB, 11-27): all 140 feasible shared-vertex walls across cells28

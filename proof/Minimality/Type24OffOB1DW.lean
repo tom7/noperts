@@ -4,7 +4,7 @@ public import Minimality.Type24OffOB1Res
 public import Minimality.Type24OffOB1T234N
 public import Minimality.DepthSeparated
 public import Minimality.MonoCorner
-public import Minimality.Type24GapLemmas2
+public import Minimality.Type24RayCT
 
 @[expose] public section
 

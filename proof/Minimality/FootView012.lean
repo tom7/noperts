@@ -6,7 +6,6 @@ public import Minimality.HeadMirrorMid
 public import Minimality.Type24Kenobi
 public import Minimality.TailK2Close
 public import Minimality.L8T3
-public import Minimality.HeadCE1Proof
 
 namespace Minimality.FootView012
 
@@ -14,7 +13,7 @@ open scoped RealInnerProductSpace
 open Finset Matrix Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24.Stmt
 open Minimality.T24.Corner Minimality.T24.Kenobi Minimality.T24.Sym
 open Minimality.TailK2Close Minimality.MidAssembly
-open Minimality.HeadCE1Proof Minimality.GenQuad
+open Minimality.GenQuad
 open Minimality.RimCell Minimality.CoverOB1 Minimality.TailR0Cells Minimality.Frame
 
 /-! ### 1. A307 normalized `V012`, `λ_012`, `μ_012`, and heights `h012` -/
@@ -86,7 +85,6 @@ public def c025    : ZMod 3 → Fin 7 := ![0, 2, 5]
 public def c026    : ZMod 3 → Fin 7 := ![0, 2, 6]
 public def c0234   : ZMod 4 → Fin 7 := ![0, 2, 3, 4]
 public def c0235   : ZMod 4 → Fin 7 := ![0, 2, 3, 5]
-public def c0236   : ZMod 4 → Fin 7 := ![0, 2, 3, 6]
 public def c0264   : ZMod 4 → Fin 7 := ![0, 2, 6, 4]
 
 public theorem inj_c0234   : Function.Injective c0234   := by decide
@@ -136,51 +134,6 @@ public def LC012Fail (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
      ((h 2 < h 5 ∧ h 4 < h 5 ∧ h 4 < h 6 ∧ h 2 < h 6) ∨ (h 5 < h 2 ∧ h 5 < h 4 ∧ h 6 < h 4 ∧ h 6 < h 2)) ∨
      ((h 2 < h 3 ∧ h 4 < h 3 ∧ h 4 < h 6 ∧ h 2 < h 6) ∨ (h 3 < h 2 ∧ h 3 < h 4 ∧ h 6 < h 4 ∧ h 6 < h 2)) ∨
      ((h 5 < h 3 ∧ h 4 < h 3 ∧ h 4 < h 6 ∧ h 5 < h 6) ∨ (h 3 < h 5 ∧ h 3 < h 4 ∧ h 6 < h 4 ∧ h 6 < h 5))))
-
-/-- The two remaining `c, e ≥ 1` exception disjuncts (`0-2-3-6-4` and `0-2-5-3-6-4`) with
-explicit pattern and height inequalities. -/
-public def HeadCE1Exc2 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
-  let h := h012 x
-  let V := V012 x
-  (0 < ⟪F.N 3, V⟫ ∧ ⟪F.N 4, V⟫ < 0 ∧ 0 < ⟪F.N 6, V⟫ ∧ ⟪F.N 7, V⟫ < 0 ∧ 0 < ⟪F.N 8, V⟫ ∧
-    ((h 2 < h 3 ∧ h 6 < h 3 ∧ h 6 < h 4 ∧ h 2 < h 4) ∨ (h 3 < h 2 ∧ h 3 < h 6 ∧ h 4 < h 6 ∧ h 4 < h 2))) ∨
-  (0 < ⟪F.N 3, V⟫ ∧ ⟪F.N 4, V⟫ < 0 ∧ ⟪F.N 6, V⟫ < 0 ∧ ⟪F.N 7, V⟫ < 0 ∧ 0 < ⟪F.N 8, V⟫ ∧
-    (((h 5 < h 3 ∧ h 6 < h 3 ∧ h 6 < h 4 ∧ h 5 < h 4) ∨ (h 3 < h 5 ∧ h 3 < h 6 ∧ h 4 < h 6 ∧ h 4 < h 5)) ∨
-     ((h 2 < h 5 ∧ h 3 < h 5 ∧ h 3 < h 6 ∧ h 2 < h 6) ∨ (h 5 < h 2 ∧ h 5 < h 3 ∧ h 6 < h 3 ∧ h 6 < h 2)) ∨
-     ((h 2 < h 3 ∧ h 6 < h 3 ∧ h 6 < h 4 ∧ h 2 < h 4) ∨ (h 3 < h 2 ∧ h 3 < h 6 ∧ h 4 < h 6 ∧ h 4 < h 2))))
-
-/-- On `c, e ≥ 1` heads satisfying A307's Lemma 1 + Lemma 2 conditions, `LC012Fail` narrows
-to `HeadCE1Exc2` (dropping all 6 other patterns via `HeadCE1Proof`). -/
-public theorem headCE1_exc2_of_fail {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
-    (hs : 0 < s) (hs1 : s < 1) (ht : 0 < t) (hst : 1 < s + t)
-    (hL : h012 x 3 - h012 x 2 = s * (h012 x 4 - h012 x 2) + t * (h012 x 5 - h012 x 2))
-    (h62 : h012 x 6 < h012 x 2) (h63 : h012 x 6 < h012 x 3) (h65 : h012 x 6 < h012 x 5)
-    (hH2_35 : h012 x 5 ≤ h012 x 2 → h012 x 3 < h012 x 5)
-    (hH2_45 : h012 x 5 ≤ h012 x 2 → h012 x 4 < h012 x 5)
-    (hH2_43 : h012 x 5 ≤ h012 x 2 → h012 x 4 < h012 x 3)
-    (hL1 : 0 < ⟪F.N 7, V012 x⟫ → 0 ≤ ⟪F.N 8, V012 x⟫)
-    (hFail : LC012Fail x F) : HeadCE1Exc2 x F := by
-  rcases hFail with hm7 | hm12 | hm13 | hm19 | hm21 | hm17 | hm3 | hm28
-  · exfalso; exact thm1_quad4 h62 hs hs1 ht hL hH2_43 hm7.2.2.2.2.2
-  · exfalso; exact absurd (hL1 hm12.2.2.2.1) (not_le_of_gt hm12.2.2.2.2.1)
-  · exfalso; exact absurd (hL1 hm13.2.2.2.1) (not_le_of_gt hm13.2.2.2.2.1)
-  · exfalso; exact thm1_quad2 h63 hH2_35 hm19.2.2.2.2.2
-  · exact Or.inl hm21
-  · exact Or.inr hm17
-  · exfalso
-    rcases hm3.2.2.2.2.2 with q1 | q2 | q3 | q4 | q5
-    · exact thm1_quad1 hs ht hst hL q1
-    · exact thm1_quad2 h63 hH2_35 q2
-    · exact thm1_quad3 h62 hH2_45 q3
-    · exact thm1_quad4 h62 hs hs1 ht hL hH2_43 q4
-    · exact thm1_quad5 h65 hs hs1 ht hst hL hH2_43 q5
-  · exfalso
-    rcases hm28.2.2.2.2.2 with q1 | q2 | q3 | q4 | q5
-    · exact thm1_quad1 hs ht hst hL q1
-    · exact thm1_quad2 h63 hH2_35 q2
-    · exact thm1_quad3 h62 hH2_45 q3
-    · exact thm1_quad4 h62 hs hs1 ht hL hH2_43 q4
-    · exact thm1_quad5 h65 hs hs1 ht hst hL hH2_43 q5
 
 /-- Unfolding `LC012Fail` (the def is not exposed). -/
 public theorem lc012Fail_iff (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) :

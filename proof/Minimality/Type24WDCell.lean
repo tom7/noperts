@@ -7,7 +7,7 @@ public import Minimality.SplitEdgePlane
 public import Minimality.EdgePlaneHidden
 public import Minimality.Type24SplitFamily
 public import Minimality.Type24LexEP
-public import Minimality.Type24TwoCone
+public import Minimality.EdgePlaneLevel
 
 /-!
 # `w_D` cell (`rD = ![0, 1, 2, 3, 6]`, vertices `4, 5` hidden, Carbon A84 Section 1)
@@ -39,9 +39,6 @@ def rD : ZMod 5 → Fin 7 := ![0, 1, 2, 3, 6]
 
 theorem rD_inj : Function.Injective rD := by
   intro i j h; fin_cases i <;> fin_cases j <;> first | rfl | exact absurd h (by decide)
-
-/-- Up facets `{1, 5, 7}` (`016, 126, 236 > 0`) of the `w_D` cell. -/
-def U_D : Finset (Fin 9) := {1, 5, 7}
 
 /-- View `w_D(x, β, γ) := capView x (-1) (-β) γ`. -/
 noncomputable def wD (x : Fin 7 → ℝ³) (beta gamma : ℝ) : ℝ³ :=
@@ -264,14 +261,5 @@ theorem hidden_of_three_facets {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {w
 /-! ## FR3: Rim determinants on `rD = ![0, 1, 2, 3, 6]`, edge `6 → 0` -/
 
 /-! ## FS1: `w_D6` cell (`rD6 = ![0, 1, 2, 3, 4, 6]`, vertex `5` hidden) -/
-
-/-- Rim `rD6 = ![0, 1, 2, 3, 4, 6]` (reverse of `0.6.4.3.2.1`). -/
-def rD6 : ZMod 6 → Fin 7 := ![0, 1, 2, 3, 4, 6]
-
-theorem rD6_inj : Function.Injective rD6 := by
-  intro i j h; fin_cases i <;> fin_cases j <;> first | rfl | exact absurd h (by decide)
-
-/-- Up facets `{1, 5, 7, 8}` (`016, 126, 236, 346 > 0`) of the `w_D6` cell. -/
-def U_D6 : Finset (Fin 9) := {1, 5, 7, 8}
 
 end Minimality.T24.TwoCone

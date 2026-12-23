@@ -66,12 +66,6 @@ lemma dirlem (n1 n2 r : Fin 3 → ℝ) (h : r = cr3 n1 n2) :
   simp only [dotp, cr3, Pi.add_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
   constructor <;> ring
 
-lemma rho_eq {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
-    rho3 Y = cr3 (nE Y) (nG Y) := by
-  obtain ⟨e30, e31, e32⟩ := x3coords H
-  funext i
-  fin_cases i <;> chk2
-
 lemma zc5 : ∀ i : ZMod 5, i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 := by decide
 
 def yC3 (Y : Fin 7 → Fin 3 → ℝ) : ZMod 4 → Fin 3 → ℝ := ![Y 0, Y 5, Y 2, Y 6]

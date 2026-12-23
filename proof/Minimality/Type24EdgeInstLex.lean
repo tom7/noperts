@@ -83,8 +83,4 @@ theorem edgeInst_splitAny_lex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
 
 /-! ### Exact satisfiability at a tie point on an in-locus shape -/
 
-private theorem ip3_lit (a b : ℝ³) : ⟪a, b⟫ = a 0 * b 0 + a 1 * b 1 + a 2 * b 2 := by
-  simp only [PiLp.inner_apply, RCLike.inner_apply, conj_trivial, Fin.sum_univ_three]
-  ring
-
 end Minimality.T24.TieFighterLex

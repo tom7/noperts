@@ -1,6 +1,6 @@
 module
 
-public import Minimality.Type24GapLemmas2
+public import Minimality.Type24RayCT
 public import Minimality.Type24FootLex
 public import Minimality.SegmentHelly
 
@@ -73,21 +73,6 @@ theorem ev_inner_pos {n r v : ℝ³} (h : 0 < ⟪n, r⟫) : ∀ᶠ η : ℝ in �
 /-! ## The wall -/
 
 /-! ## The letter condition `A236E` (1-D Helly on the face) -/
-
-/-- **1-D Helly letters** of finitely many forms `⟪n i, ·⟫` on the segment `[E0, E1]` (`exists_on_segment_iff`):
-each form is positive at an end, and every rising form `i` and falling form `j` cross in the right order. -/
-def SegLet {ι : Type*} [Fintype ι] (n : ι → ℝ³) (E0 E1 : ℝ³) : Prop :=
-  (∀ i, 0 < ⟪n i, E0⟫ ∨ 0 < ⟪n i, E1⟫) ∧
-    ∀ i j, ⟪n i, E0⟫ ≤ 0 → ⟪n j, E1⟫ ≤ 0 → 0 < ⟪n i, E1⟫ → 0 < ⟪n j, E0⟫ →
-      ⟪n i, E0⟫ * ⟪n j, E1⟫ - ⟪n i, E1⟫ * ⟪n j, E0⟫ < 0
-
-/-- `SegLet` is exactly "all forms are positive at a common interior point of the segment". -/
-theorem segLet_iff {ι : Type*} [Fintype ι] (n : ι → ℝ³) (E0 E1 : ℝ³) :
-    SegLet n E0 E1 ↔ ∃ l : ℝ, 0 < l ∧ l < 1 ∧ ∀ i, 0 < ⟪n i, (1 - l) • E0 + l • E1⟫ := by
-  have e : ∀ (l : ℝ) i, ⟪n i, (1 - l) • E0 + l • E1⟫ = (1 - l) * ⟪n i, E0⟫ + l * ⟪n i, E1⟫ := fun l i => by
-    rw [inner_add_right, real_inner_smul_right, real_inner_smul_right]
-  simp only [e]
-  exact (exists_on_segment_iff (fun i => ⟪n i, E0⟫) (fun i => ⟪n i, E1⟫)).symm
 
 /-- The shape form `det24 x · det(x₅ - x₃, x₁ - x₆, ·)` as a vector. -/
 noncomputable def a236Q (x : Fin 7 → ℝ³) : ℝ³ := det24 x • cross (x 5 - x 3) (x 1 - x 6)

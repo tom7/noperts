@@ -137,14 +137,6 @@ theorem lexAny_w02_pmm {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
 
 /-! ### 3a. `w02+-+` on 6-rim `![0, 1, 6, 3, 5, 2]` -/
 
-private def cW02_pmp : ZMod 6 → Fin 7 := ![0, 1, 6, 3, 5, 2]
-private theorem cW02_pmp_inj : Function.Injective cW02_pmp := by decide
-private theorem cW02_pmp_cyc : S0xCycUD s0x_S24 cW02_pmp {1, 2, 3, 4, 8} {0, 5, 6, 7} := by decide
-
 /-! ### 3b. `w02++-` on 6-rim `![0, 2, 1, 6, 3, 5]` -/
-
-private def cW02_ppm : ZMod 6 → Fin 7 := ![0, 2, 1, 6, 3, 5]
-private theorem cW02_ppm_inj : Function.Injective cW02_ppm := by decide
-private theorem cW02_ppm_cyc : S0xCycUD s0x_S24 cW02_ppm {0, 1, 3, 4, 8} {2, 5, 6, 7} := by decide
 
 end Minimality.T24.Q24

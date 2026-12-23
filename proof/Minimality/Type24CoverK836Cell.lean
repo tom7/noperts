@@ -113,12 +113,6 @@ def circuitBeta {m : ℕ} (R : Fin (m + 1) → Fin 3 → Fin 3 → ℝ)
     (Pi : Fin m → Fin 6) (s : ℝ) (c : Fin 6) : ℝ :=
   ∑ i : Fin (m + 1), circuitAlpha R Pi s i * symCoords (R i) c
 
-private theorem symCoords_linear_comb {m : ℕ} (α : Fin (m + 1) → ℝ)
-    (R : Fin (m + 1) → Fin 3 → Fin 3 → ℝ) (c : Fin 6) :
-    symCoords (fun a b => ∑ i : Fin (m + 1), α i * R i a b) c =
-      ∑ i : Fin (m + 1), α i * symCoords (R i) c := by
-  fin_cases c <;> simp [symCoords, Finset.sum_neg_distrib]
-
 end L2
 
 /-! ### Frame helpers for general `Y` -/
@@ -245,193 +239,16 @@ def K836Cell (Y : Fin 7 → Fin 3 → ℝ) : Prop :=
 
 /-! ### Symmetry helpers for `pivC` and `symOuter` -/
 
-private theorem pivC_symm (ρ σ : Fin 3 → ℝ) (a b : Fin 3) : pivC ρ σ a b = pivC ρ σ b a := by
-  simp only [pivC]; ring
-
-private theorem symOuter_symm (u v : Fin 3 → ℝ) (a b : Fin 3) :
-    symOuter u v a b = symOuter u v b a := by
-  simp only [symOuter]; ring
-
 /-! ### Main cell theorem -/
 
 /-! ### Satisfiability at the centre `Yd` -/
 
 section Sat
 
-private theorem pivValid_Yd_0 : PivValid Yd cA (rhoT Yd 0) (sigT Yd 0) qA qA := by
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · intro i w h1 h2
-    rcases zc5 i with rfl | rfl | rfl | rfl | rfl <;> fin_cases w <;>
-      first | exact absurd rfl h1 | exact absurd rfl h2 |
-        norm_num [Matrix.det_fin_three, Yd, rhoT, sigT, cA, qA]
-  · intro i w h1 h2
-    rcases zc5 i with rfl | rfl | rfl | rfl | rfl <;> fin_cases w <;>
-      first | exact absurd rfl h1 | exact absurd rfl h2 |
-        norm_num [Matrix.det_fin_three, Yd, rhoT, sigT, cA, qA]
-  · intro i
-    rcases zc5 i with rfl | rfl | rfl | rfl | rfl <;>
-      norm_num [omega, Matrix.det_fin_three, Yd, rhoT, sigT, cA, qA]
-  · intro i
-    rcases zc5 i with rfl | rfl | rfl | rfl | rfl <;>
-      norm_num [omega, Matrix.det_fin_three, Yd, rhoT, sigT, cA, qA]
-
-private theorem pivValid_Yd_1 : PivValid Yd cB (rhoT Yd 1) (sigT Yd 1) qB qB := by
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · intro i w h1 h2
-    rcases zc4 i with rfl | rfl | rfl | rfl <;> fin_cases w <;>
-      first | exact absurd rfl h1 | exact absurd rfl h2 |
-        norm_num [Matrix.det_fin_three, Yd, rhoT, sigT, n26_3, cross3, cB, qB]
-  · intro i w h1 h2
-    rcases zc4 i with rfl | rfl | rfl | rfl <;> fin_cases w <;>
-      first | exact absurd rfl h1 | exact absurd rfl h2 |
-        norm_num [Matrix.det_fin_three, Yd, rhoT, sigT, n26_3, cross3, cB, qB]
-  · intro i
-    rcases zc4 i with rfl | rfl | rfl | rfl <;>
-      norm_num [omega, Matrix.det_fin_three, Yd, rhoT, sigT, n26_3, cross3, cB, qB]
-  · intro i
-    rcases zc4 i with rfl | rfl | rfl | rfl <;>
-      norm_num [omega, Matrix.det_fin_three, Yd, rhoT, sigT, n26_3, cross3, cB, qB]
-
-private theorem pivValid_Yd_2 : PivValid Yd cB (rhoT Yd 2) (sigT Yd 2) qB qB := by
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · intro i w h1 h2
-    rcases zc4 i with rfl | rfl | rfl | rfl <;> fin_cases w <;>
-      first | exact absurd rfl h1 | exact absurd rfl h2 |
-        norm_num [Matrix.det_fin_three, Yd, rhoT, sigT, n26_3, n02_5, cross3, cB, qB]
-  · intro i w h1 h2
-    rcases zc4 i with rfl | rfl | rfl | rfl <;> fin_cases w <;>
-      first | exact absurd rfl h1 | exact absurd rfl h2 |
-        norm_num [Matrix.det_fin_three, Yd, rhoT, sigT, n26_3, n02_5, cross3, cB, qB]
-  · intro i
-    rcases zc4 i with rfl | rfl | rfl | rfl <;>
-      norm_num [omega, Matrix.det_fin_three, Yd, rhoT, sigT, n26_3, n02_5, cross3, cB, qB]
-  · intro i
-    rcases zc4 i with rfl | rfl | rfl | rfl <;>
-      norm_num [omega, Matrix.det_fin_three, Yd, rhoT, sigT, n26_3, n02_5, cross3, cB, qB]
-
-private theorem pivValid_Yd_3 : PivValid Yd cC (rhoT Yd 3) (sigT Yd 3) qC qC := by
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · intro i w h1 h2
-    rcases zc4 i with rfl | rfl | rfl | rfl <;> fin_cases w <;>
-      first | exact absurd rfl h1 | exact absurd rfl h2 |
-        norm_num [Matrix.det_fin_three, Yd, rhoT, sigT, n26_3, n60_4, cross3, cC, qC]
-  · intro i w h1 h2
-    rcases zc4 i with rfl | rfl | rfl | rfl <;> fin_cases w <;>
-      first | exact absurd rfl h1 | exact absurd rfl h2 |
-        norm_num [Matrix.det_fin_three, Yd, rhoT, sigT, n26_3, n60_4, cross3, cC, qC]
-  · intro i
-    rcases zc4 i with rfl | rfl | rfl | rfl <;>
-      norm_num [omega, Matrix.det_fin_three, Yd, rhoT, sigT, n26_3, n60_4, cross3, cC, qC]
-  · intro i
-    rcases zc4 i with rfl | rfl | rfl | rfl <;>
-      norm_num [omega, Matrix.det_fin_three, Yd, rhoT, sigT, n26_3, n60_4, cross3, cC, qC]
-
-private theorem pivValid_Yd_4 : PivValid Yd cD (rhoT Yd 4) (sigT Yd 4) qD qD := by
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · intro i w h1 h2
-    rcases zc6 i with rfl | rfl | rfl | rfl | rfl | rfl <;> fin_cases w <;>
-      first | exact absurd rfl h1 | exact absurd rfl h2 |
-        norm_num [Matrix.det_fin_three, Yd, rhoT, sigT, cD, qD]
-  · intro i w h1 h2
-    rcases zc6 i with rfl | rfl | rfl | rfl | rfl | rfl <;> fin_cases w <;>
-      first | exact absurd rfl h1 | exact absurd rfl h2 |
-        norm_num [Matrix.det_fin_three, Yd, rhoT, sigT, cD, qD]
-  · intro i
-    rcases zc6 i with rfl | rfl | rfl | rfl | rfl | rfl <;>
-      norm_num [omega, Matrix.det_fin_three, Yd, rhoT, sigT, cD, qD]
-  · intro i
-    rcases zc6 i with rfl | rfl | rfl | rfl | rfl | rfl <;>
-      norm_num [omega, Matrix.det_fin_three, Yd, rhoT, sigT, cD, qD]
-
 /-- A second point `Y1 ≠ Yd` inside the `h* = 7.249e-4` box (`dY3[2] = 1/2000`, `0345` coplanar). -/
 noncomputable def Y1 : Fin 7 → Fin 3 → ℝ := ![![1, 0, 0], ![0, 0, 0], ![0, 1, 0],
   ![969/1000, 119/125, 1943/2000], ![951/1000, 13/250, 983/1000],
   ![31759/31250, 123067/125000, 54309/1000000], ![0, 0, 1]]
-
-private theorem pivValid_Y1_0 : PivValid Y1 cA (rhoT Y1 0) (sigT Y1 0) qA qA := by
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · intro i w h1 h2
-    rcases zc5 i with rfl | rfl | rfl | rfl | rfl <;> fin_cases w <;>
-      first | exact absurd rfl h1 | exact absurd rfl h2 |
-        norm_num [Matrix.det_fin_three, Y1, rhoT, sigT, cA, qA]
-  · intro i w h1 h2
-    rcases zc5 i with rfl | rfl | rfl | rfl | rfl <;> fin_cases w <;>
-      first | exact absurd rfl h1 | exact absurd rfl h2 |
-        norm_num [Matrix.det_fin_three, Y1, rhoT, sigT, cA, qA]
-  · intro i
-    rcases zc5 i with rfl | rfl | rfl | rfl | rfl <;>
-      norm_num [omega, Matrix.det_fin_three, Y1, rhoT, sigT, cA, qA]
-  · intro i
-    rcases zc5 i with rfl | rfl | rfl | rfl | rfl <;>
-      norm_num [omega, Matrix.det_fin_three, Y1, rhoT, sigT, cA, qA]
-
-private theorem pivValid_Y1_1 : PivValid Y1 cB (rhoT Y1 1) (sigT Y1 1) qB qB := by
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · intro i w h1 h2
-    rcases zc4 i with rfl | rfl | rfl | rfl <;> fin_cases w <;>
-      first | exact absurd rfl h1 | exact absurd rfl h2 |
-        norm_num [Matrix.det_fin_three, Y1, rhoT, sigT, n26_3, cross3, cB, qB]
-  · intro i w h1 h2
-    rcases zc4 i with rfl | rfl | rfl | rfl <;> fin_cases w <;>
-      first | exact absurd rfl h1 | exact absurd rfl h2 |
-        norm_num [Matrix.det_fin_three, Y1, rhoT, sigT, n26_3, cross3, cB, qB]
-  · intro i
-    rcases zc4 i with rfl | rfl | rfl | rfl <;>
-      norm_num [omega, Matrix.det_fin_three, Y1, rhoT, sigT, n26_3, cross3, cB, qB]
-  · intro i
-    rcases zc4 i with rfl | rfl | rfl | rfl <;>
-      norm_num [omega, Matrix.det_fin_three, Y1, rhoT, sigT, n26_3, cross3, cB, qB]
-
-private theorem pivValid_Y1_2 : PivValid Y1 cB (rhoT Y1 2) (sigT Y1 2) qB qB := by
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · intro i w h1 h2
-    rcases zc4 i with rfl | rfl | rfl | rfl <;> fin_cases w <;>
-      first | exact absurd rfl h1 | exact absurd rfl h2 |
-        norm_num [Matrix.det_fin_three, Y1, rhoT, sigT, n26_3, n02_5, cross3, cB, qB]
-  · intro i w h1 h2
-    rcases zc4 i with rfl | rfl | rfl | rfl <;> fin_cases w <;>
-      first | exact absurd rfl h1 | exact absurd rfl h2 |
-        norm_num [Matrix.det_fin_three, Y1, rhoT, sigT, n26_3, n02_5, cross3, cB, qB]
-  · intro i
-    rcases zc4 i with rfl | rfl | rfl | rfl <;>
-      norm_num [omega, Matrix.det_fin_three, Y1, rhoT, sigT, n26_3, n02_5, cross3, cB, qB]
-  · intro i
-    rcases zc4 i with rfl | rfl | rfl | rfl <;>
-      norm_num [omega, Matrix.det_fin_three, Y1, rhoT, sigT, n26_3, n02_5, cross3, cB, qB]
-
-private theorem pivValid_Y1_3 : PivValid Y1 cC (rhoT Y1 3) (sigT Y1 3) qC qC := by
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · intro i w h1 h2
-    rcases zc4 i with rfl | rfl | rfl | rfl <;> fin_cases w <;>
-      first | exact absurd rfl h1 | exact absurd rfl h2 |
-        norm_num [Matrix.det_fin_three, Y1, rhoT, sigT, n26_3, n60_4, cross3, cC, qC]
-  · intro i w h1 h2
-    rcases zc4 i with rfl | rfl | rfl | rfl <;> fin_cases w <;>
-      first | exact absurd rfl h1 | exact absurd rfl h2 |
-        norm_num [Matrix.det_fin_three, Y1, rhoT, sigT, n26_3, n60_4, cross3, cC, qC]
-  · intro i
-    rcases zc4 i with rfl | rfl | rfl | rfl <;>
-      norm_num [omega, Matrix.det_fin_three, Y1, rhoT, sigT, n26_3, n60_4, cross3, cC, qC]
-  · intro i
-    rcases zc4 i with rfl | rfl | rfl | rfl <;>
-      norm_num [omega, Matrix.det_fin_three, Y1, rhoT, sigT, n26_3, n60_4, cross3, cC, qC]
-
-private theorem pivValid_Y1_4 : PivValid Y1 cD (rhoT Y1 4) (sigT Y1 4) qD qD := by
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · intro i w h1 h2
-    rcases zc6 i with rfl | rfl | rfl | rfl | rfl | rfl <;> fin_cases w <;>
-      first | exact absurd rfl h1 | exact absurd rfl h2 |
-        norm_num [Matrix.det_fin_three, Y1, rhoT, sigT, cD, qD]
-  · intro i w h1 h2
-    rcases zc6 i with rfl | rfl | rfl | rfl | rfl | rfl <;> fin_cases w <;>
-      first | exact absurd rfl h1 | exact absurd rfl h2 |
-        norm_num [Matrix.det_fin_three, Y1, rhoT, sigT, cD, qD]
-  · intro i
-    rcases zc6 i with rfl | rfl | rfl | rfl | rfl | rfl <;>
-      norm_num [omega, Matrix.det_fin_three, Y1, rhoT, sigT, cD, qD]
-  · intro i
-    rcases zc6 i with rfl | rfl | rfl | rfl | rfl | rfl <;>
-      norm_num [omega, Matrix.det_fin_three, Y1, rhoT, sigT, cD, qD]
 
 end Sat
 

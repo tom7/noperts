@@ -63,10 +63,6 @@ open Minimality.CoverOB1 Minimality.FootView012b Minimality.FootView012f Minimal
 
 /-! ### 1. Pure branch elimination -/
 
-/-- Residue of `#14` (facets `U,D,D,U,U`): `h4 < 1`. -/
-def R14 (n2 n3 n4 n6 n8 h4 : ℝ) : Prop :=
-  0 < n2 ∧ n3 < 0 ∧ n4 < 0 ∧ 0 < n6 ∧ 0 < n8 ∧ h4 < 1
-
 /-! ### 2. `#7` facet triple is impossible for `a, d ≤ 1` -/
 
 /-- Division-free (Id I) + (Id II) combination. -/

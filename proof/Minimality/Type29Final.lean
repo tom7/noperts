@@ -1,6 +1,5 @@
 module
 
-public import Minimality.Type29WallQ75
 public import Minimality.Type29WallK1Wrap
 public import Minimality.Type29WallM1Low
 public import Minimality.Type29WallGBig
@@ -32,9 +31,9 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
 open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
-open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.H29.Extent Minimality.ArcView
-open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.TieKC Minimality.H29.WallOrd Minimality.H29.WallM Minimality.H29.WallH4 Minimality.H29.WallU Minimality.H29.WallFar Minimality.H29.WallCK Minimality.H29.TieHK Minimality.H29.Coverage2 Minimality.H29.PlanarEC Minimality.H29.SlideReduce Minimality.H29.PlanarS
-open Minimality.H29.WallE01 Minimality.H29.TieD1 Minimality.H29.OrdStrict Minimality.H29.Tie356 Minimality.H29.SlideReduce Minimality.H29.PlanarS Minimality.H29.Consolidate Minimality.H29.WallH4U Minimality.H29.MoveTie Minimality.H29.PlanarRegion Minimality.H29.WallM1 Minimality.H29.Consolidate Minimality.H29.Transport Minimality.H29.PlanarS Minimality.H29.WallM1K Minimality.H29.WallQ58 Minimality.H29.WallQ59 Minimality.H29.WallQ60 Minimality.H29.WallQ61 Minimality.H29.WallQ62 Minimality.H29.WallQ63 Minimality.H29.WallQ64 Minimality.H29.WallQ65 Minimality.H29.WallQ67 Minimality.H29.WallQ68 Minimality.H29.WallQ69 Minimality.H29.WallQ70 Minimality.H29.WallQ71 Minimality.H29.WallQ72 Minimality.H29.WallQ73
+open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.ArcView
+open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.TieKC Minimality.H29.WallOrd Minimality.H29.WallM Minimality.H29.WallH4 Minimality.H29.WallU Minimality.H29.WallFar Minimality.H29.WallCK Minimality.H29.TieHK Minimality.H29.Coverage2 Minimality.H29.PlanarS
+open Minimality.H29.WallE01 Minimality.H29.TieD1 Minimality.H29.OrdStrict Minimality.H29.Tie356 Minimality.H29.PlanarS Minimality.H29.Consolidate Minimality.H29.WallH4U Minimality.H29.PlanarRegion Minimality.H29.WallM1 Minimality.H29.Consolidate Minimality.H29.Transport Minimality.H29.PlanarS Minimality.H29.WallM1K Minimality.H29.WallQ59 Minimality.H29.WallQ72
 
 namespace Minimality.H29.Final
 
@@ -133,10 +132,5 @@ theorem stageG_false {x : Fin 7 → ℝ³} {N : NF29 x} (hI : IsNopert (univ.ima
     linarith only [hbig, hsmall]
   · exact hk (wallK1_root N hI hD ht hWM hWA hWOS hGN hCR hWMm hH4U hUU hCF hCK2 hCSZ hPV hBK1 hAK hA28
       hs hq hJ htie hm1)
-
-theorem stageGOpen29Q75_proof : WallQ75.StageGOpen29Q75 := by
-  intro x N hI hS hA hW hC hT ht ha hR hE hY hZ h34 h34B h34C hT3 hK hW1 hW2 hW3 hW4 hW5 hW6 hW7 hW8 hA34 hW9 hE36 hE56 hW10 hP1 hP2 hW11 hW12 hW13 hW14 hW15 hJ23 hWs hWM hWA hWS hWG hTr hWB hWJ hWT hFR hMR hPl hKC hOr hQ1 hWMm hWH4 hWU hWF hWC hWHK hWK2 hWEC hWSP hWSZ hWE01 hWD1 hWOS hWH4S hCU hCF hCK2 hCEC hCSP hCSZ hH4U hUU hMT hPM1 hM1K hGN hHKC h14 h18 hPV hBK1 h17 h16 hCR hUYT hEC hPVE hXL hWBx hWNd hWN2 hF1 hF2 hAK hA64 hA28 hTh hWN2f hF1b hTh2 hTau
-  exact stageG_false hI hS.1.1.stageGDomain hC hT.h0 ht hP2 hWs hWM hWA hWG hWJ hQ1 hWMm hWC hWE01 hWOS hCF hCK2 hCSZ
-    hH4U hUU hM1K hGN hHKC h14 hPV hBK1 hCR hAK hA28 hTau
 
 end Minimality.H29.Final

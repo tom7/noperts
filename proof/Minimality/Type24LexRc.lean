@@ -85,15 +85,6 @@ private lemma zmod5_cases (v : ZMod 5) : v = 0 ∨ v = 1 ∨ v = 2 ∨ v = 3 ∨
   · exact Or.inr (Or.inr (Or.inr (Or.inl rfl)))
   · exact Or.inr (Or.inr (Or.inr (Or.inr rfl)))
 
-private noncomputable def toLex3 (p : ℝ × ℝ × ℝ) := toLex (p.1, toLex (p.2.1, p.2.2))
-
-private lemma toLex3_lt_first {p q : ℝ × ℝ × ℝ} (h : p.1 < q.1) : toLex3 p < toLex3 q :=
-  Prod.Lex.lt_iff.2 (Or.inl h)
-
-private lemma toLex3_lt_second {p q : ℝ × ℝ × ℝ} (h1 : p.1 = q.1) (h2 : p.2.1 < q.2.1) :
-    toLex3 p < toLex3 q :=
-  Prod.Lex.lt_iff.2 (Or.inr ⟨h1, Prod.Lex.lt_iff.2 (Or.inl h2)⟩)
-
 /-! ## (ii) The leaves -/
 
 /-- Every leaf above yields `IsRupert` (`lexAny_isRupert`). -/

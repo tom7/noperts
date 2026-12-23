@@ -45,8 +45,4 @@ def cr (m m' : ℝ × ℝ) : ℝ :=
 
 /-! ## GD3: Cyclic chain theorem (Theorem M) -/
 
-private theorem zmod_sum_shift {N : ℕ} [NeZero N] (f : ZMod N → ℝ) :
-    ∑ k : ZMod N, f (k + 1) = ∑ k : ZMod N, f k :=
-  Equiv.sum_comp (Equiv.addRight (1 : ZMod N)) f
-
 end Minimality.SupportStep

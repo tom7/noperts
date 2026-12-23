@@ -69,12 +69,6 @@ private theorem pairG_pivC_pos_of_align {G : Fin 3 → Fin 3 → ℝ} (ρ σ : F
   have hneg : c * (pairG G r1 - pairG G r0) < 0 := mul_neg_of_pos_of_neg hc (by linarith)
   linarith
 
-private theorem not_lexPosL_of_neg {r : Fin 2 → ℝ} (h : r 0 < 0) : ¬ LexPosL r := by
-  intro ⟨l, hl0, hlpos⟩
-  fin_cases l
-  · exact absurd hlpos h.not_gt
-  · exact absurd (hl0 0 (by decide)) h.ne
-
 /-! ### Step 2: Strict pure certificates (`tailA0, tailA1, tailA3, tailB0, tailB1`) -/
 
 /-! ### Step 3: Tie => same certificate (`tie_240`, `tie_418`) -/

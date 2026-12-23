@@ -40,12 +40,6 @@ variable {x : Fin 7 → ℝ³}
 
 /-! ## The wall line -/
 
-private theorem ev_wall {A B : ℝ} (h : 0 < A) : ∀ᶠ η : ℝ in 𝓝[>] 0, 0 < A + η * B := by
-  have hc : Continuous (fun η : ℝ => A + η * B) := by fun_prop
-  have ht : Tendsto (fun η : ℝ => A + η * B) (𝓝 0) (𝓝 A) := by
-    simpa using hc.tendsto 0
-  exact nhdsWithin_le_nhds (ht.eventually (lt_mem_nhds h))
-
 /-! ## Facet values at `w0` -/
 
 theorem omega35_gt_one (hC : CbarIn x) : 1 < omega3 x * omega5 x := by
@@ -55,23 +49,6 @@ theorem omega35_gt_one (hC : CbarIn x) : 1 < omega3 x * omega5 x := by
   linarith [show omega3 x * omega5 x * omega4 x = omega3 x * omega4 x * omega5 x by ring]
 
 /-! ## The three 4-rim cells on the wall line -/
-
-/-- Rim `0.5.2.6` (vertices `1, 3, 4` hidden). -/
-def c0526 : ZMod 4 → Fin 7 := ![0, 5, 2, 6]
-def U0526 : Finset (Fin 9) := {3, 4, 6, 7, 8}
-
-theorem c0526_inj : Function.Injective c0526 := by
-  intro i j h; fin_cases i <;> fin_cases j <;> first | rfl | exact absurd h (by decide)
-
-/-- Rim `0.2.3.6` (vertices `1, 4, 5` hidden). -/
-def c0236 : ZMod 4 → Fin 7 := ![0, 2, 3, 6]
-def U0236 : Finset (Fin 9) := {2, 3, 4, 6, 8}
-
-theorem c0236_inj : Function.Injective c0236 := by
-  intro i j h; fin_cases i <;> fin_cases j <;> first | rfl | exact absurd h (by decide)
-
-private theorem c0536_inj' : Function.Injective Cell0234.c0536 := by
-  intro i j h; fin_cases i <;> fin_cases j <;> first | rfl | exact absurd h (by decide)
 
 /-! ## Open-cell certificates (any view of the open cell, not only the wall line)
 

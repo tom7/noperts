@@ -52,12 +52,6 @@ private theorem r0625_b_mem : ∀ i : ZMod 4,
 
 variable {x : Fin 7 → ℝ³}
 
-private theorem w6_p3_pos (F : S0xFac 9 s0x_S24 x) : 0 < Yf x 3 0 := by
-  have hE := frameE_det_ne_of_fac F
-  have hob := frameY_eq_obl hE 3
-  rw [show Yf x 3 0 = oblX0 x 3 by simp [Yf, hob]]
-  exact (Minimality.T24.M4.type24OfFac F).X0_pos (v := 3) (by decide)
-
 /-! ### 1. The line `w6(u)` and the facing identities -/
 
 /-- The 235-circle line: `w6(u) = (x3 - x2) - u (x5 - x2)`. -/
@@ -71,16 +65,6 @@ theorem w6_fexp (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (i : Fin 7) :
   have h := congrArg (fun v => ⟪F.N t, v⟫) (frame_vec F i)
   simp only [F.inner_sub, inner_add_right, real_inner_smul_right] at h
   linarith
-
-private theorem w6_f4_21 (F : S0xFac 9 s0x_S24 x) :
-    F.f 4 (x 2) - F.f 4 (x 1) = -omega4 x * (-F.f 4 (x 1)) := by
-  have h4 := w6_fexp F 4 4
-  rw [F.zero 4 4 (by decide), F.zero 4 0 (by decide), F.zero 4 6 (by decide)] at h4
-  have hb := (ViewA.b4_pos F).ne'
-  have ho4 := ViewA.omega4_mul_b F
-  change omega4 x * Yf x 4 1 = Yf x 4 0 + Yf x 4 2 - 1 at ho4
-  apply mul_left_cancel₀ hb
-  linear_combination -h4 + (-F.f 4 (x 1)) * ho4
 
 /-! ### 2. `[ID-W6-25]`: `z5 - z2 = <b,b> (alpha - u)` -/
 

@@ -9,7 +9,6 @@ public import Minimality.Type29P1PerpV0
 public import Minimality.Type29Far
 public import Minimality.Type29WallH4U
 public import Minimality.Type29WallOrd
-public import Minimality.Type29WallQ75
 public import Minimality.Type29WallP1
 
 /-!
@@ -29,7 +28,7 @@ open Finset
 open scoped RealInnerProductSpace
 open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
 open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
-open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.H29.Extent Minimality.ArcView
+open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.ArcView
 open Minimality.H29.Edge34 Minimality.H29.Transport
 
 namespace Minimality.H29.P1A205

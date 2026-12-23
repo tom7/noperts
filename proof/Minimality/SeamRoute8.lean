@@ -98,48 +98,11 @@ end vec3
 
 /-! ### Point reflection (copies of the private lemmas of `SeamRoute5`) -/
 
-private theorem frameY_neg_eq' {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 0) :
-    frameY (fun i => -x i) 1 0 2 6 = frameY x 1 0 2 6 := by
-  have hE' : frameE (fun i => -x i) 1 0 2 6 = -frameE x 1 0 2 6 := by
-    ext i c; simp [frameE]; ring
-  have hinv : (-frameE x 1 0 2 6)⁻¹ = -(frameE x 1 0 2 6)⁻¹ :=
-    Matrix.inv_eq_left_inv (by
-      rw [Matrix.neg_mul, Matrix.mul_neg, neg_neg]
-      exact Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.mpr hE))
-  ext i j
-  dsimp [frameY]
-  have hx_eq : -(x i).ofLp - -(x 1).ofLp = -((x i).ofLp - (x 1).ofLp) := by abel
-  rw [hE', hinv, hx_eq, Matrix.neg_mulVec, Matrix.mulVec_neg, neg_neg]
-
-private theorem Delta_neg (x : Fin 7 → ℝ³) : Delta (fun i => -x i) = -Delta x := by
-  simp [Delta, det3, cross, PiLp.inner_apply, Fin.sum_univ_succ]; ring
-
-private theorem Delta_ne {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Delta x ≠ 0 := by
-  have T := type24OfFac F
-  have h : Delta x = det24 x := by
-    simp [Delta, det24, vol3, det3, cross, PiLp.inner_apply, Fin.sum_univ_succ]; ring
-  rw [h]; exact T.det_ne
-
 private theorem i1 (a b c : ℝ³) : ⟪-a, -b - -c⟫ = ⟪a, b - c⟫ := by
   simp only [inner_sub_right, inner_neg_left, inner_neg_right]; ring
 
 private theorem i2 (a b c d : ℝ³) : ⟪-a - -b, -c - -d⟫ = ⟪a - b, c - d⟫ := by
   simp only [inner_sub_right, inner_sub_left, inner_neg_left, inner_neg_right]; ring
-
-private theorem q45_neg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (s t : ℝ)
-    (h : Minimality.T24.Q45.Q45HalfHyp (facNeg F) s t) : Minimality.T24.Q45.Q45HalfHyp F s t := by
-  have hd1 : det3 (-x 5 - -x 6) (-x 2 - -x 6) (-x 4 - -x 6) =
-      -det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) := by
-    simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_succ]; ring
-  have hd2 : det3 (-x 0 - -x 1) (-x 2 - -x 1) (-x 6 - -x 1) =
-      -det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) := by
-    simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_succ]; ring
-  have hi : ∀ u v : ℝ³, ⟪-F.N 5, -u - -v⟫ = ⟪F.N 5, u - v⟫ := fun u v => i1 _ _ _
-  unfold Minimality.T24.Q45.Q45HalfHyp at h ⊢
-  dsimp [facNeg] at h
-  rw [hd1, hd2] at h
-  simp only [hi, neg_mul_neg, neg_eq_zero] at h
-  exact h
 
 /-- Satisfiability: shape s208seamR6P103_009051. -/
 example :

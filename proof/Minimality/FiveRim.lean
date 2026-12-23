@@ -36,11 +36,6 @@ This module formalizes:
 
 /-! ### Definitions for 5-Cycles and Sub-Quads -/
 
-/-- Strict convexity of a 5-cycle along view `u` with orientation `ρ`
-(non-adjacent vertex determinant test). -/
-def StrictConvex5 (p : ZMod 5 → ℝ³) (u : ℝ³) (ρ : ℝ) : Prop :=
-  ∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 → 0 < ρ * det3 (p (i + 1) - p i) (p j - p i) u
-
 /-! ### Sub-quad Convexity Inheritance Lemma -/
 
 theorem det3_cycle_triangle (a b c u : ℝ³) :

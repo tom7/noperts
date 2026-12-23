@@ -2,7 +2,6 @@ module
 
 public import Minimality.Type24A236Cover
 public import Minimality.Type24OffOB1DW
-public import Minimality.Type24GapLemmas2
 public import Minimality.Type24RayCT
 public import Minimality.MonoCorner
 
@@ -52,36 +51,9 @@ variable {x : Fin 7 → ℝ³}
 noncomputable def rForm {k : ℕ} (X : ZMod k → ℝ³) (i0 : ZMod k) (L : ℕ) (j : ZMod k) : ℝ³ :=
   if (j - i0).val < L then X (j + 1) - X j else X j - X (j + 1)
 
-/-- The height forms of the apex system `(a, m)`: `s • (X_j - X_m) × (X_{a+1} - X_a)` for `j ≠ a, a + 1, m`. -/
-noncomputable def hForm {k : ℕ} (X : ZMod k → ℝ³) (s : ℝ) (a m : ZMod k)
-    (j : {j : ZMod k // j ≠ a ∧ j ≠ a + 1 ∧ j ≠ m}) : ℝ³ :=
-  s • cross (X j.1 - X m) (X (a + 1) - X a)
-
 /-- The depth forms of the apex system `(a, m, σ)`: `σ (z_m - z_j)` on the arc before `m`, `σ (z_j - z_m)` after. -/
 noncomputable def dForm {k : ℕ} (X : ZMod k → ℝ³) (a m : ZMod k) (σ : ℝ) (j : {j : ZMod k // j ≠ m}) : ℝ³ :=
   if (j.1 - a - 1).val < (m - a - 1).val then σ • (X m - X j.1) else σ • (X j.1 - X m)
-
-/-- **A wall of a cell** `c`: a segment `[E0, E1]`, facet forms `fac` and a push direction `v` such that every point
-of the open segment where the facet forms are positive is a closed-face view of `c` with push `v`. -/
-structure CellWall (F : S0xFac 9 s0x_S24 x) (c : Cell24) where
-  n : ℕ
-  E0 : ℝ³
-  E1 : ℝ³
-  v : ℝ³
-  fac : Fin n → ℝ³
-  face : ∀ l : ℝ, 0 < l → l < 1 → (∀ i, 0 < ⟪fac i, (1 - l) • E0 + l • E1⟫) →
-    (∀ t ∈ c.U, 0 < ⟪F.N t, (1 - l) • E0 + l • E1⟫ ∨
-      (⟪F.N t, (1 - l) • E0 + l • E1⟫ = 0 ∧ 0 < ⟪F.N t, v⟫)) ∧
-    (∀ t ∉ c.U, ⟪F.N t, (1 - l) • E0 + l • E1⟫ < 0 ∨
-      (⟪F.N t, (1 - l) • E0 + l • E1⟫ = 0 ∧ ⟪F.N t, v⟫ < 0))
-
-/-- **The wall letter condition**: no `RobUni` sign system and no apex system (height forms weighted by `s`) holds
-strictly anywhere on the open wall (the 1-D Helly letters `SegLet` of each system plus the facet forms fail). -/
-def WallE (F : S0xFac 9 s0x_S24 x) (c : Cell24) (W : CellWall F c) (s : ℝ) : Prop :=
-  (∀ (i0 : ZMod c.k) (L : ℕ), ¬ SegLet (Sum.elim W.fac (rForm (fun i => x (c.r i)) i0 L)) W.E0 W.E1) ∧
-  ∀ (a m : ZMod c.k) (σ : ℝ), m ≠ a → m ≠ a + 1 → (σ = 1 ∨ σ = -1) →
-    ¬ SegLet (Sum.elim W.fac (Sum.elim (hForm (fun i => x (c.r i)) s a m) (dForm (fun i => x (c.r i)) a m σ)))
-      W.E0 W.E1
 
 /-! ## The `126` wall of the pentagon `P` -/
 

@@ -19,7 +19,7 @@ open scoped RealInnerProductSpace Matrix
 open Finset Matrix Minimality Minimality.H21 Minimality.RimCell
   Minimality.T24.SAT Minimality.T24 Minimality.Frame Minimality.T24.ResidueRows
   Minimality.TailK2Close Minimality.TailSplit Minimality.TailWire Minimality.T24.TailCerts
-  Minimality.TailK2Wire Minimality.TailFlipFacet Minimality.TailLam2Split Minimality.TailR0Wedge
+  Minimality.TailK2Wire Minimality.TailFlipFacet Minimality.TailLam2Split
   Minimality.TailR0Cells Minimality.T24.Corner Minimality.TailCornerAP
 
 /-! ### 1. Basic `a = p`, `c = r`, `b < q`, `0 < p + r - 1`, `0 < hAW`, `s < 1` facts -/

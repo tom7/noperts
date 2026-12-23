@@ -48,10 +48,6 @@ structure RegionExch (a b h c e k s t w : ℝ) : Prop where
   g1 : 0 < (1 - t) * (k * a - c * h) + s * h * ((k - h) * w - e - b)
   g2 : 0 ≤ t * (k * a - c * h) - (s - 1) * h * ((k - h) * w - e - b)
 
-/-- The region theorem hypothesis on a normal form. -/
-def RegionExchN (N : NF29 x) : Prop :=
-  ∃ w, RegionExch (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t w
-
 /-! ### Pure real lemmas -/
 
 theorem l13a {a b h t s w xv yv zv vv : ℝ} (hh : 0 < h) (hb : 0 < b) (ht : 0 < t)
@@ -164,7 +160,6 @@ theorem scal_main {a b h c e k s t w uu ub uc bb xv yv zv vv uV bV vP xP yP bP c
   · have := e1 hc
     have := h15 hc.le
     linarith
-
 
 /-! ### The vector part -/
 

@@ -4,7 +4,6 @@ public import Minimality.Sym24Transport
 public import Minimality.SlideDS
 public import Minimality.RimFromSigns
 public import Minimality.Q45Signs
-public import Minimality.Type24MerC1
 
 @[expose] public section
 
@@ -18,11 +17,6 @@ open Minimality.RimFromSigns Minimality.T24.Q45
 namespace Minimality.T24.Mer
 
 /-! ### Small facts about `mer` -/
-
-private theorem mer_eq_cross_cross' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (S T : Fin 9) :
-    mer F S T = cross (cross (F.N T) (F.N S)) (F.N T) := by
-  ext j
-  fin_cases j <;> (simp only [mer, cross, PiLp.inner_apply, Fin.sum_univ_three]; simp; ring)
 
 /-! ### Generic rim engine -/
 
@@ -144,48 +138,6 @@ theorem faceChordView_of_rimCert {k : ℕ} [NeZero k] (hk : 3 ≤ k) {x : Fin 7 
 /-! ### Chord middles -/
 
 /-! ### 4-rim level-chord engine -/
-
-private theorem strictUnimodal_of_zmod4 {z : ZMod 4 → ℝ} (hinj : Function.Injective z)
-    (hp : ∃ p : ZMod 4, z (p - 1) < z p ∧ z (p + 1) < z p ∧
-      (z (p + 2) < z (p + 1) ∨ z (p + 2) < z (p + 3))) :
-    StrictUnimodal z := by
-  refine ⟨fun i => fun heq => ?_, ?_⟩
-  · have := hinj heq
-    have h1 : (1 : ZMod 4) ≠ 0 := by decide
-    exact h1 (by linear_combination -this)
-  · obtain ⟨p, hp1, hp2, hp3⟩ := hp
-    have hfilt : (univ.filter fun i : ZMod 4 => z (i - 1) < z i ∧ z (i + 1) < z i) = {p} := by
-      ext i
-      simp only [mem_filter, mem_univ, true_and, mem_singleton]
-      constructor
-      · rintro ⟨hi1, hi2⟩
-        have hdiff : i - p = 0 ∨ i - p = 1 ∨ i - p = 2 ∨ i - p = 3 := by
-          generalize i - p = d
-          fin_cases d
-          · exact Or.inl rfl
-          · exact Or.inr (Or.inl rfl)
-          · exact Or.inr (Or.inr (Or.inl rfl))
-          · exact Or.inr (Or.inr (Or.inr rfl))
-        rcases hdiff with hd | hd | hd | hd
-        · exact sub_eq_zero.mp hd
-        · exfalso
-          have hip : i = p + 1 := eq_add_of_sub_eq' hd
-          rw [hip, add_sub_cancel_right] at hi1
-          linarith
-        · exfalso
-          have hip : i = p + 2 := eq_add_of_sub_eq' hd
-          rw [hip] at hi1 hi2
-          rw [add_sub_assoc, show (2 - 1 : ZMod 4) = 1 by decide] at hi1
-          rw [add_assoc, show (2 + 1 : ZMod 4) = 3 by decide] at hi2
-          rcases hp3 with hlt | hlt <;> linarith
-        · exfalso
-          have hip : i = p + 3 := eq_add_of_sub_eq' hd
-          rw [hip, add_assoc, show (3 + 1 : ZMod 4) = 0 by decide, add_zero] at hi2
-          rw [sub_eq_add_neg, show (-1 : ZMod 4) = 3 by decide] at hp1
-          linarith
-      · rintro rfl
-        exact ⟨hp1, hp2⟩
-    rw [hfilt, card_singleton]
 
 /-! ### Rim and edge tables for C1-C5 -/
 

@@ -49,10 +49,6 @@ private theorem f_expand' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fi
     real_inner_smul_right, real_inner_smul_right, real_inner_smul_right,
     F.inner_sub t 0 1, F.inner_sub t 2 1, F.inner_sub t 6 1]
 
-noncomputable def uViewP (x : Fin 7 → ℝ³) : ℝ³ :=
-  (1 + omega4 x) • (x 0 - x 1) + (1 + omega3 x) • (x 2 - x 1) +
-    (omega3 x * omega4 x - 1) • (x 6 - x 1)
-
 private theorem p3_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : 0 < Yf x 3 0 := by
   have hE := frameE_det_ne_of_fac F
   have hob := frameY_eq_obl hE 3
@@ -129,27 +125,6 @@ private theorem boxL2_lt_omega3 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   have hk7 : 0 < -F.f 7 (x 1) := neg_pos.mpr (F.neg 7 1 (by decide))
   have hpos : 0 < ⟪F.N 7, V012 x⟫ := hL2.2
   rw [n7_v012_eq F] at hpos
-  linarith [pos_of_mul_pos_right hpos hk7.le]
-
-private theorem boxR2_lt_omega3 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (hR2 : BoxR2 x F) :
-    omega3 x * (Gm x 2 2 - Gm x 0 2) < Gm x 0 0 - Gm x 0 2 := by
-  have hE := frameE_det_ne_of_fac F
-  have hE' := frameE_det_ne_of_fac (sym24 F)
-  have h3 := yf_pi24_swap F 3 3 rfl
-  have ho3 : omega3 (x ∘ pi24) = omega3 x := by
-    have hp := frameY_eq_obl hE 3
-    have hp' := frameY_eq_obl hE' 3
-    have e0 : oblX0 (x ∘ pi24) 3 = oblX0 x 3 := by have := h3.1; simp only [Yf, hp, hp'] at this; exact this
-    have e1 : oblX2 (x ∘ pi24) 3 = oblX6 x 3 := by have := h3.2.1; simp only [Yf, hp, hp'] at this; exact this
-    have e2 : oblX6 (x ∘ pi24) 3 = oblX2 x 3 := by have := h3.2.2; simp only [Yf, hp, hp'] at this; exact this
-    simp only [omega3, e0, e1, e2]; ring
-  have hk7 : 0 < -(sym24 F).f 7 ((x ∘ pi24) 1) := neg_pos.mpr ((sym24 F).neg 7 1 (by decide))
-  have hpos : 0 < ⟪(sym24 F).N 7, V012 (x ∘ pi24)⟫ := hR2.2
-  rw [n7_v012_eq (sym24 F), ho3,
-    show Gm (x ∘ pi24) 0 0 = Gm x 0 0 from rfl,
-    show Gm (x ∘ pi24) 1 1 = Gm x 2 2 from rfl,
-    show Gm (x ∘ pi24) 0 1 = Gm x 0 2 from rfl] at hpos
   linarith [pos_of_mul_pos_right hpos hk7.le]
 
 /-! ### 1. A341 (`[ID-H34]` and `c > 1`, `e > 1`) -/
@@ -368,38 +343,6 @@ theorem a342_box_pd_L {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     lt_trans (mul_lt_mul_of_pos_left h2 ho3) h1
   have hpos : 0 < Gm x 0 0 - Gm x 0 1 := by linarith
   nlinarith
-
-private theorem z0_eq {x : Fin 7 → ℝ³} :
-    ⟪x 0 - x 1, uViewP x⟫ =
-      (1 + omega4 x) * Gm x 0 0 + (1 + omega3 x) * Gm x 0 1 +
-        (omega3 x * omega4 x - 1) * Gm x 0 2 := by
-  simp only [uViewP, inner_add_right, real_inner_smul_right, Gm, frameGram, Matrix.of_apply,
-    Function.comp_apply, Fin.succ_zero_eq_one, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-    Matrix.vecHead, Matrix.vecTail]
-
-private theorem z2_eq {x : Fin 7 → ℝ³} :
-    ⟪x 2 - x 1, uViewP x⟫ =
-      (1 + omega4 x) * Gm x 0 1 + (1 + omega3 x) * Gm x 1 1 +
-        (omega3 x * omega4 x - 1) * Gm x 1 2 := by
-  have hs01 : Gm x 1 0 = Gm x 0 1 := by
-    simpa [Gm] using (congr_fun (congr_fun (Gm_symm x) 1) 0).symm
-  simp only [uViewP, inner_add_right, real_inner_smul_right]
-  change (1 + omega4 x) * Gm x 1 0 + (1 + omega3 x) * Gm x 1 1 +
-    (omega3 x * omega4 x - 1) * Gm x 1 2 = _
-  rw [hs01]
-
-private theorem z6_eq {x : Fin 7 → ℝ³} :
-    ⟪x 6 - x 1, uViewP x⟫ =
-      (1 + omega4 x) * Gm x 0 2 + (1 + omega3 x) * Gm x 1 2 +
-        (omega3 x * omega4 x - 1) * Gm x 2 2 := by
-  have hs02 : Gm x 2 0 = Gm x 0 2 := by
-    simpa [Gm] using (congr_fun (congr_fun (Gm_symm x) 2) 0).symm
-  have hs12 : Gm x 2 1 = Gm x 1 2 := by
-    simpa [Gm] using (congr_fun (congr_fun (Gm_symm x) 2) 1).symm
-  simp only [uViewP, inner_add_right, real_inner_smul_right]
-  change (1 + omega4 x) * Gm x 2 0 + (1 + omega3 x) * Gm x 2 1 +
-    (omega3 x * omega4 x - 1) * Gm x 2 2 = _
-  rw [hs02, hs12]
 
 private theorem omega34_gt_one {x : Fin 7 → ℝ³} (hC : CbarIn x) : 1 < omega3 x * omega4 x := by
   have ho3 := hC.1; have ho4 := hC.2.1; have ho5 := hC.2.2.1; have hD := hC.2.2.2

@@ -60,27 +60,6 @@ noncomputable def lexB (x : Fin 7 → ℝ³) (l : ℝ) (i j : Fin 5) : Prop :=
   zz x i < zz x j ∨ (zz x i = zz x j ∧
     (l + 1) * zz x i - ff x l i < (l + 1) * zz x j - ff x l j)
 
-private lemma not_pierce_sep_band' {x : Fin 7 → ℝ³} {u : ℝ³}
-    (hpierce : ∃ a0 a3 a6 m2 m4 : ℝ, 0 < a0 ∧ 0 < a3 ∧ 0 < a6 ∧ 0 < m2 ∧ 0 < m4 ∧
-      a0 + a3 + a6 = 1 ∧ m2 + m4 = 1 ∧
-      a0 • x 0 + a3 • x 3 + a6 • x 6 = m2 • x 2 + m4 • x 4) :
-    ¬ ((⟪x 0, u⟫ < ⟪x 2, u⟫ ∧ ⟪x 3, u⟫ < ⟪x 2, u⟫ ∧ ⟪x 6, u⟫ < ⟪x 2, u⟫ ∧
-        ⟪x 0, u⟫ < ⟪x 4, u⟫ ∧ ⟪x 3, u⟫ < ⟪x 4, u⟫ ∧ ⟪x 6, u⟫ < ⟪x 4, u⟫) ∨
-       (⟪x 2, u⟫ < ⟪x 0, u⟫ ∧ ⟪x 2, u⟫ < ⟪x 3, u⟫ ∧ ⟪x 2, u⟫ < ⟪x 6, u⟫ ∧
-        ⟪x 4, u⟫ < ⟪x 0, u⟫ ∧ ⟪x 4, u⟫ < ⟪x 3, u⟫ ∧ ⟪x 4, u⟫ < ⟪x 6, u⟫)) := by
-  let x' : Fin 7 → ℝ³ := fun i =>
-    if i = 0 then x 0
-    else if i = 2 then x 3
-    else if i = 3 then x 6
-    else if i = 5 then x 2
-    else if i = 6 then x 4
-    else 0
-  have hp' : ∃ a0 a2 a3 m5 m6 : ℝ, 0 < a0 ∧ 0 < a2 ∧ 0 < a3 ∧ 0 < m5 ∧ 0 < m6 ∧
-      a0 + a2 + a3 = 1 ∧ m5 + m6 = 1 ∧
-      a0 • x' 0 + a2 • x' 2 + a3 • x' 3 = m5 • x' 5 + m6 • x' 6 := by
-    simpa [x'] using hpierce
-  simpa [x'] using not_pierce_sep (u := u) hp'
-
 /-! ### Choice of the tilt parameter `l` -/
 
 /-! ### Closers at a concrete tilt -/

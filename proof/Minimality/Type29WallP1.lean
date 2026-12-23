@@ -1,6 +1,8 @@
 module
 
-public import Minimality.Type29WallQ75
+public import Minimality.Type29WallQ72
+public import Minimality.Type29WallTheta
+public import Minimality.Type29WallTau
 
 /-!
 # Type 29, piece P1: the tie `q = 0` (`a (1 - k) = c (1 - h)`)
@@ -22,7 +24,7 @@ open Finset
 open scoped RealInnerProductSpace
 open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
 open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
-open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.H29.Extent Minimality.ArcView
+open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.ArcView
 open Minimality.H29.Edge34 Minimality.H29.RimCerts12 Minimality.H29.Rim0235
 
 namespace Minimality.H29.WallP1

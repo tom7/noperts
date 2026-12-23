@@ -49,43 +49,6 @@ def cross3 (a b : Fin 3 → ℝ) : Fin 3 → ℝ :=
 private theorem z3 (c : Fin 3) : c = 0 ∨ c = 1 ∨ c = 2 := by
   fin_cases c <;> simp
 
-/-- Cofactor/adjugate identity for `cross3` under any `3 × 3` matrix `M`:
-`(M *ᵥ u) ×₃ (M *ᵥ v) = M.adjugateᵀ *ᵥ (u ×₃ v)`. -/
-theorem cross3_mulVec (M : Matrix (Fin 3) (Fin 3) ℝ) (u v : Fin 3 → ℝ) :
-    cross3 (M *ᵥ u) (M *ᵥ v) = M.adjugateᵀ *ᵥ cross3 u v := by
-  ext c
-  rcases z3 c with rfl | rfl | rfl <;>
-    simp only [cross3, mulVec, dotProduct, Fin.sum_univ_three, Matrix.transpose_apply,
-      Matrix.adjugate_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.cons_val] <;>
-    ring
-
-/-- For an invertible `3 × 3` matrix `E`, `(E⁻¹).adjugate = E.det⁻¹ • E`. -/
-theorem adjugate_inv_eq_smul {E : Matrix (Fin 3) (Fin 3) ℝ} (hE : E.det ≠ 0) :
-    E⁻¹.adjugate = E.det⁻¹ • E := by
-  have hu : IsUnit E.det := isUnit_iff_ne_zero.2 hE
-  have huinv : IsUnit E⁻¹.det := by
-    rw [Matrix.det_nonsing_inv]; exact hu.ringInverse
-  have h1 : E⁻¹ * E⁻¹.adjugate = E.det⁻¹ • (1 : Matrix (Fin 3) (Fin 3) ℝ) := by
-    rw [Matrix.mul_adjugate, Matrix.det_nonsing_inv, Ring.inverse_eq_inv']
-  have h2 := congrArg (fun A => E * A) h1
-  rw [← Matrix.mul_assoc, Matrix.mul_nonsing_inv _ hu, Matrix.one_mul,
-    Matrix.mul_smul, Matrix.mul_one] at h2
-  exact h2
-
-/-- **Invertible-`E` cross-product identity (Carbon A177 A1):**
-`(E⁻¹ᵀ *ᵥ σ) ×₃ (E *ᵥ y) = E.det⁻¹ • (E *ᵥ (σ ×₃ ((Eᵀ * E) *ᵥ y)))`. -/
-theorem cross3_invTranspose_mulVec {E : Matrix (Fin 3) (Fin 3) ℝ} (hE : E.det ≠ 0)
-    (σ y : Fin 3 → ℝ) :
-    cross3 (E⁻¹ᵀ *ᵥ σ) (E *ᵥ y) = E.det⁻¹ • (E *ᵥ cross3 σ ((Eᵀ * E) *ᵥ y)) := by
-  have hu : IsUnit E.det := isUnit_iff_ne_zero.2 hE
-  have hEy : E *ᵥ y = E⁻¹ᵀ *ᵥ ((Eᵀ * E) *ᵥ y) := by
-    rw [Matrix.mulVec_mulVec, ← Matrix.mul_assoc, ← Matrix.transpose_mul,
-      Matrix.mul_nonsing_inv _ hu, Matrix.transpose_one, Matrix.one_mul]
-  conv_lhs => rw [hEy]
-  rw [cross3_mulVec, Matrix.adjugate_transpose, Matrix.transpose_transpose,
-    adjugate_inv_eq_smul hE, Matrix.smul_mulVec]
-
 /-! ### 2. Frame-coordinate rim rows and determinant identity -/
 
 /-- Frame-coordinate rim row `R_r(G) = ⟨y, σ ×₃ n⟩_G - n ⬝ᵥ τ`, linear in `G`. -/
@@ -100,59 +63,6 @@ theorem det3_emb (E : Matrix (Fin 3) (Fin 3) ℝ) (a b c : Fin 3 → ℝ) :
   simp only [Minimality.Split.det3, emb, Matrix.det_fin_three,
     Matrix.mulVec, dotProduct, Fin.sum_univ_three]
   ring
-
-/-- Frame-coordinate velocity identity: for `ω = WithLp.toLp 2 (E⁻¹ᵀ *ᵥ σ)` and
-`τ' = E.det⁻¹ • WithLp.toLp 2 (E *ᵥ τ) - cross ω xv`, we have
-`cross ω (xv + emb E y) + τ' = E.det⁻¹ • emb E (cross3 σ ((Eᵀ * E) *ᵥ y) + τ)`. -/
-theorem frame_velocity_eq {E : Matrix (Fin 3) (Fin 3) ℝ} (hE : E.det ≠ 0)
-    (xv : ℝ³) (σ τ y : Fin 3 → ℝ) :
-    let ω : ℝ³ := WithLp.toLp 2 (E⁻¹ᵀ *ᵥ σ)
-    let τ' : ℝ³ := E.det⁻¹ • WithLp.toLp 2 (E *ᵥ τ) - cross ω xv
-    cross ω (xv + emb E y) + τ' =
-      E.det⁻¹ • emb E (cross3 σ ((Eᵀ * E) *ᵥ y) + τ) := by
-  intro ω τ'
-  have hcross : cross ω (emb E y) = WithLp.toLp 2 (cross3 (E⁻¹ᵀ *ᵥ σ) (E *ᵥ y)) := by
-    ext c
-    rcases z3 c with rfl | rfl | rfl <;>
-      simp [ω, emb, Minimality.cross, cross3]
-  have hadd : cross ω (xv + emb E y) + τ' = cross ω (emb E y) + E.det⁻¹ • WithLp.toLp 2 (E *ᵥ τ) := by
-    ext c
-    rcases z3 c with rfl | rfl | rfl <;>
-      simp only [τ', PiLp.add_apply, PiLp.sub_apply, Minimality.cross,
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] <;>
-      ring
-  rw [hadd, hcross, cross3_invTranspose_mulVec hE]
-  ext c
-  simp [emb, Matrix.mulVec_add, smul_eq_mul]
-
-/-- **Rim-row identity:** `det3 (emb E d) (cross ω (xv + emb E y) + τ') (emb E w)`
-equals `rimRow (fun a b => (Eᵀ * E) a b) σ τ y (cross3 d w)`. -/
-theorem det3_frame_velocity_eq {E : Matrix (Fin 3) (Fin 3) ℝ} (hE : E.det ≠ 0)
-    (xv : ℝ³) (σ τ y d w : Fin 3 → ℝ) :
-    let ω : ℝ³ := WithLp.toLp 2 (E⁻¹ᵀ *ᵥ σ)
-    let τ' : ℝ³ := E.det⁻¹ • WithLp.toLp 2 (E *ᵥ τ) - cross ω xv
-    Minimality.Split.det3 (emb E d) (cross ω (xv + emb E y) + τ') (emb E w) =
-      rimRow (fun a b => (Eᵀ * E) a b) σ τ y (cross3 d w) := by
-  intro ω τ'
-  rw [frame_velocity_eq hE xv σ τ y]
-  have hsmul : ∀ (c : ℝ) (u v z : ℝ³),
-      Minimality.Split.det3 u (c • v) z = c * Minimality.Split.det3 u v z := by
-    intro c u v z
-    simp only [Minimality.Split.det3, PiLp.smul_apply, smul_eq_mul]; ring
-  rw [hsmul, det3_emb]
-  have hdet : E.det⁻¹ * E.det = 1 := inv_mul_cancel₀ hE
-  have hpoly : ((d 1 * (cross3 σ ((Eᵀ * E) *ᵥ y) + τ) 2 -
-        d 2 * (cross3 σ ((Eᵀ * E) *ᵥ y) + τ) 1) * w 0 +
-      (d 2 * (cross3 σ ((Eᵀ * E) *ᵥ y) + τ) 0 -
-        d 0 * (cross3 σ ((Eᵀ * E) *ᵥ y) + τ) 2) * w 1 +
-      (d 0 * (cross3 σ ((Eᵀ * E) *ᵥ y) + τ) 1 -
-        d 1 * (cross3 σ ((Eᵀ * E) *ᵥ y) + τ) 0) * w 2) =
-      rimRow (fun a b => (Eᵀ * E) a b) σ τ y (cross3 d w) := by
-    simp only [rimRow, cross3, dotProduct, Matrix.mul_apply, Matrix.transpose_apply,
-      Matrix.mulVec, Fin.sum_univ_three, Pi.add_apply,
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
-    ring
-  rw [hpoly, ← mul_assoc, hdet, one_mul]
 
 /-! ### 3. Frame-coordinate `LexTiltCert` and bridge to `isRupert_of_lexTilt` -/
 
@@ -182,68 +92,6 @@ def FrameLexTiltCert {n : ℕ} (Y : Fin n → Fin 3 → ℝ) (G : Fin 3 → Fin 
     FrameLexDet (Y b - Y a) (y - Y a) u v₁ v₂ ∧
     FrameLexDet (Y c - Y b) (y - Y b) u v₁ v₂ ∧
     FrameLexDet (Y a - Y c) (y - Y c) u v₁ v₂)
-
-private theorem lexPos3_mul_pos {c : ℝ} (hc : 0 < c) {A B C : ℝ} (h : LexPos3 A B C) :
-    LexPos3 (c * A) (c * B) (c * C) := by
-  rcases h with h | ⟨rfl, h | ⟨rfl, h⟩⟩
-  · exact Or.inl (mul_pos hc h)
-  · exact Or.inr ⟨by ring, Or.inl (mul_pos hc h)⟩
-  · exact Or.inr ⟨by ring, Or.inr ⟨by ring, mul_pos hc h⟩⟩
-
-private theorem lexDet_emb_of_frame {E : Matrix (Fin 3) (Fin 3) ℝ} (hEpos : 0 < E.det)
-    {a b u v₁ v₂ : Fin 3 → ℝ} (h : FrameLexDet a b u v₁ v₂) :
-    LexDet (emb E a) (emb E b) (emb E u) (emb E v₁) (emb E v₂) := by
-  dsimp only [LexDet]
-  rw [det3_emb, det3_emb, det3_emb]
-  exact lexPos3_mul_pos hEpos h
-
-private theorem isRupert_of_frameLexTilt_pos {n : ℕ} [NeZero n] (x : Fin n → ℝ³)
-    (v p q r : Fin n) (hEpos : 0 < (frameE x v p q r).det)
-    (u v₁ v₂ σ τ : Fin 3 → ℝ)
-    (h : ∀ i : Fin n, FrameLexTiltCert (frameY x v p q r) (frameGram x v p q r) u v₁ v₂ σ τ
-      (frameY x v p q r i)) :
-    IsRupert (univ.image x) := by
-  set E := frameE x v p q r
-  have hE : E.det ≠ 0 := hEpos.ne'
-  set ω : ℝ³ := WithLp.toLp 2 (E⁻¹ᵀ *ᵥ σ)
-  set τ' : ℝ³ := E.det⁻¹ • WithLp.toLp 2 (E *ᵥ τ) - cross ω (x v)
-  refine isRupert_of_lexTilt x (0 : Fin n) (emb E u) (emb E v₁) (emb E v₂) ω τ' fun i => ?_
-  have hmem : ∀ j : Fin n, x j ∈ univ.image x := fun j => mem_image_of_mem x (mem_univ j)
-  have hxi : ∀ j : Fin n, x j = x v + emb E (frameY x v p q r j) :=
-    fun j => frame_eq x v p q r hE j
-  have hsub : ∀ a b : Fin n,
-      x a - x b = emb E (frameY x v p q r a - frameY x v p q r b) := by
-    intro a b
-    rw [hxi a, hxi b]
-    have : x v + emb E (frameY x v p q r a) - (x v + emb E (frameY x v p q r b)) =
-        emb E (frameY x v p q r a) - emb E (frameY x v p q r b) := by abel
-    rw [this]
-    ext c; simp [emb, Matrix.mulVec_sub]
-  have hG : (fun a b => (Eᵀ * E) a b) = frameGram x v p q r := by
-    ext a b; exact (frameGram_eq x v p q r a b).symm
-  rcases h i with ⟨j₀, j₁, hd, hr1, hr2⟩ | ⟨a, b, c, h1, h2, h3, h4⟩
-  · refine Or.inl ⟨x j₀, hmem j₀, x j₁, hmem j₁, ?_, ?_, ?_⟩
-    · rw [hsub j₁ i, hsub j₀ i]
-      exact lexDet_emb_of_frame hEpos hd
-    · dsimp only [LexDet]
-      rw [hsub j₁ i, hxi i]
-      dsimp only [ω, τ']
-      rw [det3_frame_velocity_eq hE (x v) σ τ (frameY x v p q r i) _ u,
-        det3_frame_velocity_eq hE (x v) σ τ (frameY x v p q r i) _ v₁,
-        det3_frame_velocity_eq hE (x v) σ τ (frameY x v p q r i) _ v₂, hG]
-      exact hr1
-    · dsimp only [LexDet]
-      rw [hsub i j₀, hxi i]
-      dsimp only [ω, τ']
-      rw [det3_frame_velocity_eq hE (x v) σ τ (frameY x v p q r i) _ u,
-        det3_frame_velocity_eq hE (x v) σ τ (frameY x v p q r i) _ v₁,
-        det3_frame_velocity_eq hE (x v) σ τ (frameY x v p q r i) _ v₂, hG]
-      exact hr2
-  · refine Or.inr ⟨x a, hmem a, x b, hmem b, x c, hmem c, ?_, ?_, ?_, ?_⟩
-    · rw [hsub b a, hsub c a]; exact lexDet_emb_of_frame hEpos h1
-    · rw [hsub b a, hsub i a]; exact lexDet_emb_of_frame hEpos h2
-    · rw [hsub c b, hsub i b]; exact lexDet_emb_of_frame hEpos h3
-    · rw [hsub a c, hsub i c]; exact lexDet_emb_of_frame hEpos h4
 
 /-! ### 4. Concrete satisfiability check -/
 

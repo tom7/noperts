@@ -19,7 +19,7 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
 open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
-open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.H29.Extent Minimality.ArcView
+open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.ArcView
 open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.RimH Minimality.EdgeTie
 open Minimality.H29.Transport Minimality.SVC Minimality.SVCC Minimality.LexCell
 
@@ -262,9 +262,6 @@ theorem sc (N : NF29 x) : (parOf N).c = -N.a2 := by
 theorem se (N : NF29 x) (hck : N.h2 < -N.a2) : (parOf N).e = -N.b2 := by
   have h1 := (pos_g N hck).ne'
   simp only [Par.e, pg, pf]; field_simp
-
-theorem sq' (N : NF29 x) : (parOf N).q = ((parOf N).g - 1) * (parOf N).l := by
-  simp only [Par.q, Par.m]; ring
 
 /-- The frame vector `F`. -/
 noncomputable def Fv (N : NF29 x) : ℝ³ := (1 / (parOf N).l) • ((x 4 - x 1) + (parOf N).f • (x 5 - x 1))

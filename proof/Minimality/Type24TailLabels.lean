@@ -101,15 +101,6 @@ private theorem det3_add_mid (a b c d : ℝ³) : det3 a (b + c) d = det3 a b d +
 private theorem det3_add_right (a b c d : ℝ³) : det3 a b (c + d) = det3 a b c + det3 a b d := by
   simp only [det3_expand, PiLp.add_apply]; ring
 
-private theorem det3_sub_left (a b c d : ℝ³) : det3 (a - b) c d = det3 a c d - det3 b c d := by
-  simp only [det3_expand, PiLp.sub_apply]; ring
-
-private theorem det3_sub_mid (a b c d : ℝ³) : det3 a (b - c) d = det3 a b d - det3 a c d := by
-  simp only [det3_expand, PiLp.sub_apply]; ring
-
-private theorem det3_sub_right (a b c d : ℝ³) : det3 a b (c - d) = det3 a b c - det3 a b d := by
-  simp only [det3_expand, PiLp.sub_apply]; ring
-
 private theorem det3_smul_left (s : ℝ) (a b c : ℝ³) : det3 (s • a) b c = s * det3 a b c := by
   simp only [det3_expand, PiLp.smul_apply, smul_eq_mul]; ring
 
@@ -819,10 +810,6 @@ end Labels
 /-! ### 4. Satisfiability: explicit rational tail witness (`M = 22/5`, `s = t = 4`) -/
 
 section Sat
-
-noncomputable def tailWitX : Fin 7 → ℝ³ :=
-  ![!₂[1, 0, 0], !₂[0, 0, 0], !₂[0, 1, 0], !₂[9/5, 18/5, 22/5],
-    !₂[11/10, 1/10, 1], !₂[11/10, 4/5, 1/10], !₂[0, 0, 1]]
 
 end Sat
 

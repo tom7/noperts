@@ -281,36 +281,4 @@ theorem rows_P5 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     rw [M4.det3_frame x (1 - oblX0 x 5) (-oblX2 x 5) (-oblX6 x 5) 0 1 (-1) 0 0 1]
     ring
 
-private theorem det3_P5_tie_row (x : Fin 7 → ℝ³) (ε : ℝ) :
-    det3 (x 0 - x 5) (x 2 - x 6) ((x 5 - x 0) + ε • (x 6 - x 1)) =
-      ε * det3 (x 0 - x 5) (x 2 - x 6) (x 6 - x 1) := by
-  simp only [det3_expand, PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]
-  ring
-
-private theorem hev_neg_aux (x : Fin 7 → ℝ³) (w05 d1 u a b : ℝ³)
-    (hu : ⟪u, w05⟫ < 0) (hdet0 : det24 x * det3 a b w05 < 0) :
-    ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < det24 x * (⟪u, w05 + ε • d1⟫ * det3 a b (w05 + ε • d1)) := by
-  have hc1 : Continuous fun ε : ℝ => ⟪u, w05 + ε • d1⟫ := by fun_prop
-  have hc2 : Continuous fun ε : ℝ => det24 x * det3 a b (w05 + ε • d1) := by
-    simp only [det3_expand, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]; fun_prop
-  have h1 : ∀ᶠ ε in 𝓝[>] (0 : ℝ), ⟪u, w05 + ε • d1⟫ < 0 :=
-    (hc1.continuousAt.eventually (gt_mem_nhds (by simpa only [zero_smul, add_zero] using hu))).filter_mono nhdsWithin_le_nhds
-  have h2 : ∀ᶠ ε in 𝓝[>] (0 : ℝ), det24 x * det3 a b (w05 + ε • d1) < 0 :=
-    (hc2.continuousAt.eventually (gt_mem_nhds (by simpa only [zero_smul, add_zero] using hdet0))).filter_mono nhdsWithin_le_nhds
-  filter_upwards [h1, h2] with ε hε1 hε2
-  have := mul_pos_of_neg_of_neg hε1 hε2; linarith
-
-private theorem hev_pos_aux (x : Fin 7 → ℝ³) (w05 d1 u a b : ℝ³)
-    (hu : 0 < ⟪u, w05⟫) (hdet0 : 0 < det24 x * det3 a b w05) :
-    ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < det24 x * (⟪u, w05 + ε • d1⟫ * det3 a b (w05 + ε • d1)) := by
-  have hc1 : Continuous fun ε : ℝ => ⟪u, w05 + ε • d1⟫ := by fun_prop
-  have hc2 : Continuous fun ε : ℝ => det24 x * det3 a b (w05 + ε • d1) := by
-    simp only [det3_expand, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]; fun_prop
-  have h1 : ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < ⟪u, w05 + ε • d1⟫ :=
-    (hc1.continuousAt.eventually (lt_mem_nhds (by simpa only [zero_smul, add_zero] using hu))).filter_mono nhdsWithin_le_nhds
-  have h2 : ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < det24 x * det3 a b (w05 + ε • d1) :=
-    (hc2.continuousAt.eventually (lt_mem_nhds (by simpa only [zero_smul, add_zero] using hdet0))).filter_mono nhdsWithin_le_nhds
-  filter_upwards [h1, h2] with ε hε1 hε2
-  have := mul_pos hε1 hε2; linarith
-
 end Minimality.T24.A7

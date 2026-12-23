@@ -53,10 +53,6 @@ theorem li_of_det3 (a b c : ℝ³) (h : det3 a b c ≠ 0) : LinearIndependent �
   ext i : 1
   fin_cases i <;> rfl
 
-theorem li24 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    LinearIndependent ℝ ![x 0 - x 1, x 2 - x 1, x 6 - x 1] :=
-  li_of_det3 _ _ _ (det3_e026_ne F)
-
 theorem inner_cross_right (b c d : ℝ³) : ⟪d, cross b c⟫ = det3 b c d := by
   rw [real_inner_comm]; rfl
 
@@ -83,25 +79,5 @@ theorem gram_pos (a b c : ℝ³) (h : LinearIndependent ℝ ![a, b, c]) (x y z :
     rw [real_inner_comm a b, real_inner_comm a c, real_inner_comm b c]
     ring
   linarith
-
-/-- The inner products of the three facets through vertex `1` with the frame edges
-(`012` contains `a, b`; `016` contains `a, c`; `126` contains `b, c`). -/
-theorem facet_back_vals {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    (⟪F.N 0, x 0 - x 1⟫ = 0 ∧ ⟪F.N 0, x 2 - x 1⟫ = 0 ∧ ⟪F.N 0, x 6 - x 1⟫ < 0) ∧
-    (⟪F.N 1, x 0 - x 1⟫ = 0 ∧ ⟪F.N 1, x 6 - x 1⟫ = 0 ∧ ⟪F.N 1, x 2 - x 1⟫ < 0) ∧
-    (⟪F.N 5, x 2 - x 1⟫ = 0 ∧ ⟪F.N 5, x 6 - x 1⟫ = 0 ∧ ⟪F.N 5, x 0 - x 1⟫ < 0) := by
-  have z : ∀ (t : Fin 9) (i : Fin 7), i ∈ s0x_S24 t → F.f t (x i) = 0 := fun t i h => F.zero t i h
-  have n : ∀ (t : Fin 9) (i : Fin 7), i ∉ s0x_S24 t → F.f t (x i) < 0 := fun t i h => F.neg t i h
-  simp only [F.inner_sub]
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩
-  · rw [z 0 0 (by decide), z 0 1 (by decide)]; simp
-  · rw [z 0 2 (by decide), z 0 1 (by decide)]; simp
-  · rw [z 0 1 (by decide)]; simpa using n 0 6 (by decide)
-  · rw [z 1 0 (by decide), z 1 1 (by decide)]; simp
-  · rw [z 1 6 (by decide), z 1 1 (by decide)]; simp
-  · rw [z 1 1 (by decide)]; simpa using n 1 2 (by decide)
-  · rw [z 5 2 (by decide), z 5 1 (by decide)]; simp
-  · rw [z 5 6 (by decide), z 5 1 (by decide)]; simp
-  · rw [z 5 1 (by decide)]; simpa using n 5 0 (by decide)
 
 end Minimality.T24.HC

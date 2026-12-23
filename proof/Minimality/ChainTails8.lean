@@ -121,16 +121,6 @@ private theorem yf_p52'' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   · exact h
   · exfalso; linarith [(Minimality.T24.M4.type24OfFac F).X6_pos (v := 5) (by decide)]
 
-private theorem o3_pos' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (hC : Minimality.T24.CbarIn x) : 0 < Yf x 3 1 + Yf x 3 2 - 1 := by
-  have hE := Minimality.T24.TailCerts.frameE_det_ne_of_fac F
-  have hob := Minimality.T24.TailCerts.frameY_eq_obl hE 3
-  have h0 : Yf x 3 0 = oblX0 x 3 := by simp [Yf, hob]
-  have h1 : Yf x 3 1 = oblX2 x 3 := by simp [Yf, hob]
-  have h2 : Yf x 3 2 = oblX6 x 3 := by simp [Yf, hob]
-  have ho3 : 0 < (Yf x 3 1 + Yf x 3 2 - 1) / Yf x 3 0 := by rw [h0, h1, h2]; exact hC.1
-  exact (div_pos_iff.mp ho3).elim (fun ⟨h, _⟩ => h) (fun ⟨_, h⟩ => absurd (yf_p30' F) (not_lt.mpr h.le))
-
 private theorem o4_pos' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hC : Minimality.T24.CbarIn x) : 0 < Yf x 4 0 + Yf x 4 2 - 1 := by
   have hE := Minimality.T24.TailCerts.frameE_det_ne_of_fac F

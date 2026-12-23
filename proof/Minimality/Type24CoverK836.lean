@@ -32,22 +32,17 @@ noncomputable def Yd : Fin 7 → Fin 3 → ℝ := ![![1, 0, 0], ![0, 0, 0], ![0,
 
 theorem zc4 (i : ZMod 4) : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 := by revert i; decide
 theorem zc5 (i : ZMod 5) : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 := by revert i; decide
-theorem zc6 (i : ZMod 6) : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 ∨ i = 5 := by revert i; decide
 
 def cA : ZMod 5 → Fin 7 := ![0, 1, 6, 3, 5]
-theorem cA_inj : Function.Injective cA := by decide
 def qA : Fin 3 → ℝ := ![-23439602276906, 24373880067218, -23806075741843]
 def cB : ZMod 4 → Fin 7 := ![0, 2, 6, 4]
-theorem cB_inj : Function.Injective cB := by decide
 def qB : Fin 3 → ℝ := ![50567513796, 89211551462, 3755993363]
 def cC : ZMod 4 → Fin 7 := ![0, 5, 2, 6]
 def qC : Fin 3 → ℝ := ![320739, 25064, 611449]
 def cD : ZMod 6 → Fin 7 := ![1, 2, 5, 3, 4, 6]
 def qD : Fin 3 → ℝ := ![61483359907, -72643549692, -62101758645]
 
-def Rho : Fin 10 → Fin 3 → ℝ := ![![-969, 48, -971], ![-969, 48, -971], ![969, 923, 0], ![255473943, 217915809, 25430372], ![255473943, 217915809, 25430372], ![255473943, 217915809, 25430372], ![4072, 246134, 13441], ![477717, 49192, 405847], ![49, -52, -983], ![1, 0, -1]]
 def Sig : Fin 10 → Fin 3 → ℝ := ![![4072, 246134, 13441], ![0, 246134, 13441], ![-49, 52, 983], ![0, 1, -1], ![-1, 2, -1], ![-1, 1, 0], ![951, 52, -17], ![-1, 0, 1], ![470287272, -2536721966, 24879291], ![0, -1, 0]]
-noncomputable def Cm (t : Fin 10) : Fin 3 → Fin 3 → ℝ := pivC (Rho t) (Sig t)
 
 section frame
 variable {x : Fin 7 → ℝ³}

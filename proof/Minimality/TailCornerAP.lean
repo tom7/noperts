@@ -18,7 +18,7 @@ open scoped RealInnerProductSpace Matrix
 open Finset Matrix Minimality Minimality.H21 Minimality.RimCell
   Minimality.T24.SAT Minimality.T24 Minimality.Frame Minimality.T24.ResidueRows
   Minimality.TailK2Close Minimality.TailSplit Minimality.TailWire Minimality.T24.TailCerts
-  Minimality.TailK2Wire Minimality.TailFlipFacet Minimality.TailLam2Split Minimality.TailR0Wedge
+  Minimality.TailK2Wire Minimality.TailFlipFacet Minimality.TailLam2Split
   Minimality.TailR0Cells Minimality.T24.Corner
 
 /-! ### 1. Carbon A290 Miracle 2 (`0 < f < r < 1`) & `wBv` coordinates (valid for all `p ≤ a`) -/
@@ -34,8 +34,6 @@ noncomputable def wBv (x : Fin 7 → ℝ³) : ℝ³ :=
 /-! ### 3. Carbon A290 Miracle 3 (`Q4Conic.pos_of_conic` at `wBv`) -/
 
 /-! ### 4. `c0264`, `c0236`, `c0125` instances on `Dcls = 0` (`p ≤ a` / `a = p`) -/
-
-def c0236 : ZMod 4 → Fin 7 := ![0, 2, 3, 6]
 
 def c0125 : ZMod 4 → Fin 7 := ![0, 1, 2, 5]
 

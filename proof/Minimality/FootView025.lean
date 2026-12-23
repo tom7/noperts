@@ -298,31 +298,6 @@ private theorem det3_perp_identity (e nU nD v1 v2 : ℝ³)
      (e.ofLp 0 * v1.ofLp 0 + e.ofLp 1 * v1.ofLp 1 + e.ofLp 2 * v1.ofLp 2) *
       (nD.ofLp 0 * v2.ofLp 0 + nD.ofLp 1 * v2.ofLp 1 + nD.ofLp 2 * v2.ofLp 2)) * hU
 
-private theorem edge_det3_opp_sign_of_U_D {e nU nD q1 q2 u : ℝ³}
-    (hU : ⟪nU, e⟫ = 0) (hD : ⟪nD, e⟫ = 0)
-    (he : e ≠ 0)
-    (hUq1 : ⟪nU, q1⟫ < 0) (hDq2 : ⟪nD, q2⟫ < 0)
-    (hUu : 0 < ⟪nU, u⟫) (hDu : ⟪nD, u⟫ < 0)
-    (hDq1 : ⟪nD, q1⟫ ≤ 0) (hUq2 : ⟪nU, q2⟫ ≤ 0) :
-    0 < det3 e q1 u * det3 e q2 u := by
-  have hee : 0 < ⟪e, e⟫ := real_inner_self_pos.mpr he
-  have h1 : ⟪e, e⟫ * (⟪nU, q1⟫ * ⟪nD, u⟫ - ⟪nD, q1⟫ * ⟪nU, u⟫) =
-      det3 e nU nD * det3 e q1 u := det3_perp_identity e nU nD q1 u hU hD
-  have h2 : ⟪e, e⟫ * (⟪nU, q2⟫ * ⟪nD, u⟫ - ⟪nD, q2⟫ * ⟪nU, u⟫) =
-      det3 e nU nD * det3 e q2 u := det3_perp_identity e nU nD q2 u hU hD
-  have hlhs1 : 0 < ⟪e, e⟫ * (⟪nU, q1⟫ * ⟪nD, u⟫ - ⟪nD, q1⟫ * ⟪nU, u⟫) :=
-    mul_pos hee (by nlinarith)
-  have hlhs2 : 0 < ⟪e, e⟫ * (⟪nU, q2⟫ * ⟪nD, u⟫ - ⟪nD, q2⟫ * ⟪nU, u⟫) :=
-    mul_pos hee (by nlinarith)
-  have hprod : 0 < (det3 e nU nD) ^ 2 * (det3 e q1 u * det3 e q2 u) := by
-    have : (det3 e nU nD * det3 e q1 u) * (det3 e nU nD * det3 e q2 u) =
-        (det3 e nU nD) ^ 2 * (det3 e q1 u * det3 e q2 u) := by ring
-    rw [← this]; exact mul_pos (by rw [← h1]; exact hlhs1) (by rw [← h2]; exact hlhs2)
-  by_contra hle; push Not at hle
-  have hle' : (det3 e nU nD) ^ 2 * (det3 e q1 u * det3 e q2 u) ≤ 0 :=
-    mul_nonpos_of_nonneg_of_nonpos (sq_nonneg _) hle
-  linarith
-
 private theorem isCyclicUnimodal_pos_aff {m : ℕ} [NeZero m]
     (f : ZMod m → ℝ) (α β : ℝ) (hα : 0 < α)
     (hf : IsCyclicUnimodal f) :
@@ -673,7 +648,6 @@ private def r025346  : ZMod 6 → Fin 7 := ![0, 2, 5, 3, 4, 6]
 private def r026435  : ZMod 6 → Fin 7 := ![0, 2, 6, 4, 3, 5]
 private def r025364  : ZMod 6 → Fin 7 := ![0, 2, 5, 3, 6, 4]
 
-private theorem inj_r025     : Function.Injective r025     := by decide
 private theorem inj_r026     : Function.Injective r026     := by decide
 private theorem inj_r0234    : Function.Injective r0234    := by decide
 private theorem inj_r0235    : Function.Injective r0235    := by decide
@@ -1476,47 +1450,6 @@ def LC025Fail (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
   (⟪F.N 3, V⟫ < 0 ∧ 0 < ⟪F.N 4, V⟫ ∧ 0 < ⟪F.N 6, V⟫ ∧ 0 < ⟪F.N 7, V⟫ ∧ 0 < ⟪F.N 8, V⟫ ∧
     AltQuad025 (h 2) (h 5) (h 3) (h 4))
 
-private theorem skipAt3_inj_025 {x : Fin 7 → ℝ³}
-    {c : ZMod 4 → Fin 7} (h12 : h025 x (c 1) ≠ h025 x (c 2))
-    (h13 : h025 x (c 1) ≠ h025 x (c 3)) (h23 : h025 x (c 2) ≠ h025 x (c 3)) :
-    Function.Injective (skipAt (fun i => h025 x (c i)) 0) := by
-  intro i j hij
-  fin_cases i <;> fin_cases j <;> try rfl
-  all_goals
-    exfalso
-    simp [skipAt] at hij
-    first | exact h12 hij | exact h12 hij.symm | exact h13 hij | exact h13 hij.symm
-          | exact h23 hij | exact h23 hij.symm
-
-private theorem skipAt4_inj_025 {x : Fin 7 → ℝ³}
-    {c : ZMod 5 → Fin 7}
-    (h12 : h025 x (c 1) ≠ h025 x (c 2)) (h13 : h025 x (c 1) ≠ h025 x (c 3))
-    (h14 : h025 x (c 1) ≠ h025 x (c 4)) (h23 : h025 x (c 2) ≠ h025 x (c 3))
-    (h24 : h025 x (c 2) ≠ h025 x (c 4)) (h34 : h025 x (c 3) ≠ h025 x (c 4)) :
-    Function.Injective (skipAt (fun i => h025 x (c i)) 0) := by
-  intro i j hij
-  fin_cases i <;> fin_cases j <;> try rfl
-  all_goals
-    exfalso
-    simp [skipAt] at hij
-    first | exact h12 hij | exact h12 hij.symm | exact h13 hij | exact h13 hij.symm
-          | exact h14 hij | exact h14 hij.symm | exact h23 hij | exact h23 hij.symm
-          | exact h24 hij | exact h24 hij.symm | exact h34 hij | exact h34 hij.symm
-
-private theorem skipAt5_inj_025 {x : Fin 7 → ℝ³}
-    {c : ZMod 6 → Fin 7}
-    (hne : ∀ a ∈ ({2, 3, 4, 5, 6} : Finset (Fin 7)),
-      ∀ b ∈ ({2, 3, 4, 5, 6} : Finset (Fin 7)), a ≠ b → h025 x a ≠ h025 x b)
-    (hc : Function.Injective c)
-    (hmem : ∀ i : ZMod 6, i ≠ 0 → c i ∈ ({2, 3, 4, 5, 6} : Finset (Fin 7))) :
-    Function.Injective (skipAt (fun i => h025 x (c i)) 0) := by
-  intro i j hij
-  fin_cases i <;> fin_cases j <;> try rfl
-  all_goals
-    exfalso
-    simp [skipAt] at hij
-    exact hne _ (hmem _ (by decide)) _ (hmem _ (by decide)) (fun h => absurd (hc h) (by decide)) hij
-
 private theorem run3_025 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hD : 0 < Den025 x) (hN0 : 0 < ⟪F.N 0, V025 x⟫) (hN2 : ⟪F.N 2, V025 x⟫ = 0)
     (hLT : ¬ LCTriAny F)
@@ -1591,21 +1524,6 @@ private theorem run4_025 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     · exact Or.inr (Or.inr (Or.inr (by simpa [hc0, hc1] using lexLt3_2_0 F)))
     · refine lexClause_of_v025_strict F hD _ ?_
       rintro ⟨h1, h2, h3, h4⟩; simp only [hc0, hc1, h502.2.1, h502.2.2] at h1 h2 h3 h4; linarith
-
-private theorem altQuad025_rot {a b c d : ℝ} (h : AltQuad025 a b c d) : AltQuad025 b c d a := by
-  rcases h with ⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩
-  · exact Or.inr ⟨h2, h3, h4, h1⟩
-  · exact Or.inl ⟨h2, h3, h4, h1⟩
-
-private theorem lexClause_of_quad025_ne {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (hD : 0 < Den025 x) {p q r s : Fin 7} (d2 : ℝ³)
-    (hpr : h025 x p ≠ h025 x r) (hps : h025 x p ≠ h025 x s)
-    (hqr : h025 x q ≠ h025 x r) (hqs : h025 x q ≠ h025 x s)
-    (hno : ¬ AltQuad025 (h025 x r) (h025 x p) (h025 x s) (h025 x q)) :
-    Minimality.GenQuad.LexClause (x p) (x q) (x r) (x s) (V025 x) (-F.N 2) d2 := by
-  refine lexClause_of_v025_strict F hD d2 ?_
-  rintro ⟨h1, h2, h3, h4⟩
-  exact hno (Or.inr ⟨lt_of_le_of_ne h1 hpr, lt_of_le_of_ne h2 hps, lt_of_le_of_ne h4 hqs, lt_of_le_of_ne h3 hqr⟩)
 
 private theorem run5_025 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hD : 0 < Den025 x) (hN2 : ⟪F.N 2, V025 x⟫ = 0)
@@ -2070,8 +1988,4 @@ theorem G0c_lc046_or_fail
   exact G0c_lc025_or_fail hO ht hs hx3' hFC hf1 hf5
 
 end Minimality.FootView025
-
-
-
-
 

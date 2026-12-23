@@ -222,8 +222,6 @@ theorem rowsP (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) {a b 
     rw [inner_sub_left] at a1 a2 this ⊢
     rw [inner_sub_left]; linarith
 
-
-
 /-- Row at Q (rim 1435): `z5 <= 0`. -/
 theorem rowsQ (N : NF29 x) (hN : IsNopert (univ.image x)) {a b h c e k s t A J : ℝ}
     (L : Lt N a b h c e k s t) (hh : 0 < h) (hL : 0 < 1 + c - k)
@@ -302,8 +300,6 @@ theorem rowsC (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) {a b 
   rw [← sub_nonpos, ← inner_sub_left, hY, inner_neg_right] at h21
   linarith
 
-
-
 lemma ffp_affine (a b h c e k s t A E J w : ℝ) :
     (J - E) * ffp a b h c e k s t (-A) (-w) 1 0 = (J - w) * ffp a b h c e k s t (-A) (-E) 1 0
       + (w - E) * ffp a b h c e k s t (-A) (-J) 1 0 ∧
@@ -356,8 +352,6 @@ def PerpClaim (N : NF29 x) (a b h c e k s t : ℝ) : Prop :=
     0 ≤ ffp a b h c e k s t (-A) (-w) 1 6 → 0 < ffp a b h c e k s t (-A) (-w) 1 7 →
     0 < ffp a b h c e k s t (-A) (-w) 1 8 →
     ⟪x 5 - x 1, Y N (-A) (-w) 1⟫ = 0 → 0 ≤ ⟪x 3 - x 1, Y N (-A) (-w) 1⟫
-
-
 
 theorem perpClaim (N : NF29 x) (hN : IsNopert (univ.image x)) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) :
     PerpClaim N a b h c e k s t :=
@@ -473,8 +467,6 @@ theorem region_core (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0)
   exact slide_link (x 4 - x 1) (x 5 - x 1) (x 3 - x 1) s t c k e g A R w0 hs ht1 hg0 hkpos hkc hcpos
     heg hg hAk hAR hwE hwJ huP o1 o2 o3 hW5 hW3 (WW_of N A w0) hT hC h3
 
-
-
 /-- `RegionSlidePerpL` plus the perpendicular claim gives `False` on a Nopert normal form. -/
 theorem region_false (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hOB : OB6 x)
     {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) (ht1 : t < 1)
@@ -502,20 +494,10 @@ end geom
 def RegionSlidePerp {x : Fin 7 → ℝ³} (N : NF29 x) : Prop :=
   RegionSlidePerpL (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t
 
-/-- `StageGOpen29L` with the extra hypothesis that the shape is outside the region. -/
-def StageGOpen29M : Prop :=
-  ∀ {x : Fin 7 → ℝ³} {N : NF29 x}, IsNopert (univ.image x) → CapSandwichHole29 N →
-    ForwardArcResidual29 N → WallAdjacentResidual29 N → ¬ StageGCells N → EdgeTieResid N → N.t < 1 →
-      N.a2 + N.h2 ≤ 1 → ¬ RegionSlidePerp N → False
-
 theorem not_regionSlidePerp_of {x : Fin 7 → ℝ³} {N : NF29 x} (hN : IsNopert (univ.image x))
     (hD : StageGDomain N) (ht : N.t < 1) : ¬ RegionSlidePerp N := fun hR =>
   region_false N hN hD.ha2 hD.hOB (a := -N.a0) (b := N.b0) (h := N.h0) (c := -N.a2)
     (e := -N.b2) (k := N.h2) (s := N.s) (t := N.t) ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩ ht hR
-
-theorem stageGOpen29L_of_M (hM : StageGOpen29M) : StageGOpen29L := by
-  intro x N hN hS hA hW hC hT ht ha
-  exact hM hN hS hA hW hC hT ht ha (not_regionSlidePerp_of hN hS.1.1.stageGDomain ht)
 
 /-- Satisfiability: the region holds at `(a,b,h,c,e,k,s,t) = (3,2/5,1/2,3,1/2,1,3,1/2)`. -/
 example : RegionSlidePerpL 3 (2/5) (1/2) 3 (1/2) 1 3 (1/2) := by

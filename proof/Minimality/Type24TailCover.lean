@@ -295,26 +295,6 @@ theorem tailCert_418 {x : Fin 7 → ℝ³} (hinj : Function.Injective x) (j : Fi
 
 /-! ### 3. Satisfiability at `tailWitX` (`M = 22/5`, `s = t = 4`) -/
 
-private noncomputable def tailWitY : Fin 7 → Fin 3 → ℝ :=
-  ![![1, 0, 0], ![0, 0, 0], ![0, 1, 0], ![9/5, 18/5, 22/5],
-    ![11/10, 1/10, 1], ![11/10, 4/5, 1/10], ![0, 0, 1]]
-
-private theorem tailWit_frameE_det : (frameE tailWitX 1 0 2 6).det = 1 := by
-  simp only [frameE, tailWitX, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.cons_val, PiLp.sub_apply]
-  norm_num
-
-private theorem tailWit_frameY (i : Fin 7) : frameY tailWitX 1 0 2 6 i = tailWitY i := by
-  have hE1 : frameE tailWitX 1 0 2 6 = 1 := by
-    ext a b
-    fin_cases a <;> fin_cases b <;> simp [frameE, tailWitX]
-  ext c
-  simp only [frameY, hE1, inv_one, Matrix.one_mulVec]
-  fin_cases i <;> fin_cases c <;> simp [tailWitX, tailWitY]
-
-private theorem tailWit_frameY_fun : frameY tailWitX 1 0 2 6 = tailWitY :=
-  funext tailWit_frameY
-
 private theorem zmod5_add1 :
     ((0 : ZMod 5) + 1 = 1) ∧ ((1 : ZMod 5) + 1 = 2) ∧ ((2 : ZMod 5) + 1 = 3) ∧
       ((3 : ZMod 5) + 1 = 4) ∧ ((4 : ZMod 5) + 1 = 0) := by decide
@@ -322,24 +302,6 @@ private theorem zmod5_add1 :
 private theorem zmod5_add2 :
     ((0 : ZMod 5) + 2 = 2) ∧ ((1 : ZMod 5) + 2 = 3) ∧ ((2 : ZMod 5) + 2 = 4) ∧
       ((3 : ZMod 5) + 2 = 0) ∧ ((4 : ZMod 5) + 2 = 1) := by decide
-
-private theorem tailWit_rho240_val :
-    rho240 tailWitY = ![-135360/10000, -270720/10000, -255680/10000] := by
-  ext c; fin_cases c <;> (norm_num [rho240, cross3, tailWitY])
-
-private theorem tailWit_sig240_val :
-    sig240 tailWitY = ![-860/10000, -860/10000, -8600/10000] := by
-  ext c; fin_cases c <;>
-    (norm_num [sig240, nu04625, c04625, zmod5_add1, zmod5_add2, cross3, tailWitY])
-
-private theorem tailWit_rho418_val :
-    rho418 tailWitY = ![-141840/10000, -204880/10000, -346720/10000] := by
-  ext c; fin_cases c <;> (norm_num [rho418, cross3, tailWitY])
-
-private theorem tailWit_sig418_val :
-    sig418 tailWitY = ![-880/10000, -7040/10000, -880/10000] := by
-  ext c; fin_cases c <;>
-    (norm_num [sig418, nu04625, c04625, zmod5_add1, zmod5_add2, cross3, tailWitY])
 
 private theorem zc5 (i : ZMod 5) : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 := by
   fin_cases i <;>

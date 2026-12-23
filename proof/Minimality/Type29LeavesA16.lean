@@ -41,13 +41,6 @@ local macro "u023_fac_val " N:term:max : tactic =>
     simp only [det3c, NF29.D]
     ring))
 
-private def u023_c : ZMod 5 → Fin 7 := ![0, 2, 4, 6, 5]
-private def u023_U : Finset (Fin 9) := {2, 3, 6, 7, 8}
-private def u023_Dn : Finset (Fin 9) := {0, 1, 4, 5}
-
-private theorem u023_c_inj : Function.Injective u023_c := by decide
-private theorem u023_cyc : S0xCycUD s0x_S29 u023_c u023_U u023_Dn := by decide
-
 /-! ## U3524 -/
 local macro "u35_fac_val " N:term:max : tactic =>
   `(tactic| (
@@ -56,13 +49,6 @@ local macro "u35_fac_val " N:term:max : tactic =>
     nf29_simp $N
     simp only [det3c, NF29.D]
     ring))
-
-private def u35_c : ZMod 4 → Fin 7 := ![0, 1, 4, 3]
-private def u35_U : Finset (Fin 9) := {0, 2, 4, 6}
-private def u35_Dn : Finset (Fin 9) := {1, 3, 5, 7, 8}
-
-private theorem u35_c_inj : Function.Injective u35_c := by decide
-private theorem u35_cyc : S0xCycUD s0x_S29 u35_c u35_U u35_Dn := by decide
 
 /-! ## U2346 -/
 noncomputable def p0346 (N : NF29 x) : ℝ := N.b0 * (N.s - 1) + (1 - N.a0 - N.h0) * N.t
@@ -227,40 +213,5 @@ local macro "w14t1_fac_val " N:term:max : tactic =>
     nf29_simp $N
     simp only [det3c, NF29.D]
     ring))
-
-private def w14t1_c : ZMod 5 → Fin 7 := ![1, 2, 3, 6, 5]
-private def w14t1_U : Finset (Fin 9) := {0, 1, 2, 3, 8}
-private def w14t1_Dn : Finset (Fin 9) := {4, 5, 6, 7}
-
-private theorem w14t1_c_inj : Function.Injective w14t1_c := by decide
-private theorem w14t1_cyc : S0xCycUD s0x_S29 w14t1_c w14t1_U w14t1_Dn := by decide
-
-/-- Five reals around the cycle `1 2 3 6 5`: `z2 < z1`, `z3 < z6 < z5` give `RobUniLex`
-already at the first level. -/
-private theorem w14t1_rob (z d1 : ZMod 5 → ℝ)
-    (h01 : z 1 < z 0) (h23 : z 2 < z 3) (h34 : z 3 < z 4) :
-    RobUniLex (fun i => (z i, d1 i, (0 : ℝ))) := by
-  intro B b c d hb hbc hcd hd
-  have hB : B = 0 ∨ B = 1 ∨ B = 2 ∨ B = 3 ∨ B = 4 := by revert B; decide
-  have hbcd : (b = 1 ∧ c = 2 ∧ d = 3) ∨ (b = 1 ∧ c = 2 ∧ d = 4) ∨
-      (b = 1 ∧ c = 3 ∧ d = 4) ∨ (b = 2 ∧ c = 3 ∧ d = 4) := by omega
-  rcases hB with rfl | rfl | rfl | rfl | rfl <;>
-    rcases hbcd with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ <;>
-    simp only [Nat.cast_one, Nat.cast_ofNat,
-      show (0 : ZMod 5) + 1 = 1 from rfl, show (0 : ZMod 5) + 2 = 2 from rfl,
-      show (0 : ZMod 5) + 3 = 3 from rfl, show (0 : ZMod 5) + 4 = 4 from rfl,
-      show (1 : ZMod 5) + 1 = 2 from rfl, show (1 : ZMod 5) + 2 = 3 from rfl,
-      show (1 : ZMod 5) + 3 = 4 from rfl, show (1 : ZMod 5) + 4 = 0 from rfl,
-      show (2 : ZMod 5) + 1 = 3 from rfl, show (2 : ZMod 5) + 2 = 4 from rfl,
-      show (2 : ZMod 5) + 3 = 0 from rfl, show (2 : ZMod 5) + 4 = 1 from rfl,
-      show (3 : ZMod 5) + 1 = 4 from rfl, show (3 : ZMod 5) + 2 = 0 from rfl,
-      show (3 : ZMod 5) + 3 = 1 from rfl, show (3 : ZMod 5) + 4 = 2 from rfl,
-      show (4 : ZMod 5) + 1 = 0 from rfl, show (4 : ZMod 5) + 2 = 1 from rfl,
-      show (4 : ZMod 5) + 3 = 2 from rfl, show (4 : ZMod 5) + 4 = 3 from rfl] <;>
-  first
-    | exact Or.inl (Or.inl (by linarith))
-    | exact Or.inr (Or.inl (Or.inl (by linarith)))
-    | exact Or.inr (Or.inr (Or.inl (Or.inl (by linarith))))
-    | exact Or.inr (Or.inr (Or.inr (Or.inl (by linarith))))
 
 end Minimality.NF29

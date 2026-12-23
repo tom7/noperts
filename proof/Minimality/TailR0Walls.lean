@@ -27,21 +27,13 @@ open scoped RealInnerProductSpace Topology Matrix
 open Finset Matrix Minimality Minimality.H21 Minimality.RimCell
   Minimality.T24.SAT Minimality.T24 Minimality.Frame Minimality.T24.ResidueRows
   Minimality.TailK2Close Minimality.TailSplit Minimality.TailWire Minimality.T24.TailCerts
-  Minimality.TailK2Wire Minimality.TailR0Wedge Minimality.T24.Corner Minimality.TailR0Cells
+  Minimality.TailK2Wire Minimality.T24.Corner Minimality.TailR0Cells
   Minimality.TailCornerAP Minimality.TailFlipFacet Minimality.TailLam2Split Minimality.TailClassA
   Minimality.TailClassALits Minimality.TailRowsC Minimality.TailR0Rows
 
 variable {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
 
 /-! ### 0. Generic -/
-
-/-- Facet value at a frame point. -/
-theorem inner_N_emb (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (v : Fin 3 → ℝ) :
-    ⟪F.N t, emb (frameE x 1 0 2 6) v⟫ =
-      v 0 * (F.f t (x 0) - F.f t (x 1)) + v 1 * (F.f t (x 2) - F.f t (x 1)) +
-      v 2 * (F.f t (x 6) - F.f t (x 1)) := by
-  rw [emb_frameE_eq, inner_add_right, inner_add_right, inner_smul_right, inner_smul_right,
-    inner_smul_right, F.inner_sub, F.inner_sub, F.inner_sub]
 
 /-! ### 1. Facet-8 wall of `c02164` (`I3`) -/
 

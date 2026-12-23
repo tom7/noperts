@@ -34,26 +34,8 @@ open Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimality.Tail
 
 variable {x : Fin 7 → ℝ³} {s t o3 o4 o5 : ℝ}
 
-def F1a (x : Fin 7 → ℝ³) (o3 : ℝ) : Prop :=
-  ⟪x 0, wN x o3⟫ ≤ ⟪x 5, wN x o3⟫ ∧ ⟪x 0, wN x o3⟫ ≤ ⟪x 6, wN x o3⟫ ∧
-    ⟪x 3, wN x o3⟫ ≤ ⟪x 5, wN x o3⟫ ∧ ⟪x 3, wN x o3⟫ ≤ ⟪x 6, wN x o3⟫
-
 def F2 (x : Fin 7 → ℝ³) (o3 : ℝ) : Prop :=
   ⟪x 0, wN x o3⟫ ≤ ⟪x 4, wN x o3⟫ ∧ ⟪x 0, wN x o3⟫ ≤ ⟪x 6, wN x o3⟫ ∧
     ⟪x 3, wN x o3⟫ ≤ ⟪x 4, wN x o3⟫ ∧ ⟪x 3, wN x o3⟫ ≤ ⟪x 6, wN x o3⟫
-
-private theorem lexClause_of_not_le4 {a b c d : ℝ³} {w d1 d2 : ℝ³}
-    (hnot : ¬ (⟪a, w⟫ ≤ ⟪c, w⟫ ∧ ⟪a, w⟫ ≤ ⟪d, w⟫ ∧ ⟪b, w⟫ ≤ ⟪c, w⟫ ∧ ⟪b, w⟫ ≤ ⟪d, w⟫)) :
-    Minimality.GenQuad.LexClause a b c d w d1 d2 := by
-  by_cases hac : ⟪c, w⟫ < ⟪a, w⟫
-  · exact Or.inl (Or.inl (sub_pos.2 hac))
-  by_cases had : ⟪d, w⟫ < ⟪a, w⟫
-  · exact Or.inr (Or.inl (Or.inl (sub_pos.2 had)))
-  by_cases hbc : ⟪c, w⟫ < ⟪b, w⟫
-  · exact Or.inr (Or.inr (Or.inl (Or.inl (sub_pos.2 hbc))))
-  by_cases hbd : ⟪d, w⟫ < ⟪b, w⟫
-  · exact Or.inr (Or.inr (Or.inr (Or.inl (sub_pos.2 hbd))))
-  exfalso
-  exact hnot ⟨not_lt.1 hac, not_lt.1 had, not_lt.1 hbc, not_lt.1 hbd⟩
 
 end Minimality.TailFacetTieN17b

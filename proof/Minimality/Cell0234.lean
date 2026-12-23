@@ -30,9 +30,4 @@ def c0536 : ZMod 4 → Fin 7 := ![0, 6, 3, 5]
 theorem cyc0234 : S0xCycUD s0x_S24 c0234 U0234 Dn0234 := by decide
 theorem cyc0536 : S0xCycUD s0x_S24 c0536 U0536 Dn0536 := by decide
 
-private theorem inj0234 : Function.Injective c0234 := by
-  intro i j h; fin_cases i <;> fin_cases j <;> first | rfl | exact absurd h (by decide)
-private theorem inj0536 : Function.Injective c0536 := by
-  intro i j h; fin_cases i <;> fin_cases j <;> first | rfl | exact absurd h (by decide)
-
 end Minimality.T24.Cell0234

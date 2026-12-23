@@ -46,12 +46,6 @@ theorem mul_M11_M22_sub_sq (g00 g11 g22 u01 u02 u12 : ℝ) :
       g00 * detG3 g00 g11 g22 u01 u02 u12 := by
   unfold detG3; ring
 
-private theorem sum_lt_sqrt_mul {x y s : ℝ} (hx : 0 ≤ x)
-    (hsq : s ^ 2 < x * y) : s < Real.sqrt x * Real.sqrt y := by
-  have hxy : Real.sqrt (x * y) = Real.sqrt x * Real.sqrt y := Real.sqrt_mul hx y
-  rw [← hxy]
-  exact Real.lt_sqrt_of_sq_lt hsq
-
 theorem mu_reciprocal_bounds {g00 g11 g22 u01 u02 u12 : ℝ}
     (hg0 : 0 < g00) (hg1 : 0 < g11) (hg2 : 0 < g22)
     (hM0 : 0 < g11 * g22 - u12 ^ 2)

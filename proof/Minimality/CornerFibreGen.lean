@@ -32,17 +32,6 @@ open Finset Matrix
 /-- The linear functional `G ↦ ∑ S_ij G_ij`. -/
 def pair (S G : Matrix (Fin 3) (Fin 3) ℝ) : ℝ := ∑ i, ∑ j, S i j * G i j
 
-private theorem nonneg_of_forall {d q : ℝ} (h : ∀ l : ℝ, 0 ≤ l → 0 < d + l * q) : 0 ≤ q := by
-  by_contra hq
-  rw [not_le] at hq
-  have hnq : 0 < -q := by linarith
-  have := h ((|d| + 1) / (-q)) (by positivity)
-  have hq0 : q ≠ 0 := hq.ne
-  have e : (|d| + 1) / (-q) * q = -(|d| + 1) := by
-    field_simp
-  have := neg_abs_le d
-  linarith [le_abs_self d]
-
 end
 
 end Minimality.CornerEQ

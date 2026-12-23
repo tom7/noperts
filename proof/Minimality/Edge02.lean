@@ -41,7 +41,6 @@ macro "prsT" : tactic => `(tactic| (intro p hp; simp only [List.mem_cons, List.m
 
 /-! ## rims -/
 
-def eR2 : ZMod 5 → Fin 7 := ![0, 1, 6, 3, 5]
 def rf : ZMod 5 → Fin 7 := ![2, 5, 3, 4, 6]
 
 /-! ## general-form closers (facet lex signs and strict lex depth pairs as hypotheses) -/

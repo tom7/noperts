@@ -23,7 +23,6 @@ open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimal
   Minimality.RimCell Minimality.ChainAssembly Minimality.Circle012Lex Minimality.ViewP
   Minimality.RimBridge Minimality.RimBridge24 Minimality.ChainTails16 Minimality.EdgeOrient24 Minimality.ViewA
 
-
 /-! ### 2. Lexicographic algebra -/
 
 theorem lex_add {a0 a1 a2 b0 b1 b2 : ℝ} (ha : LexPos3 a0 a1 a2) (hb : LexPos3 b0 b1 b2) :
@@ -141,40 +140,6 @@ private theorem f_expand' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fi
   have hL : F.f t (x i) - F.f t (x 1) = ⟪F.N t, x i - x 1⟫ := F.inner_sub t i 1 |>.symm
   rw [hL, hx, inner_add_right, inner_add_right, inner_smul_right, inner_smul_right,
     inner_smul_right, F.inner_sub t 0 1, F.inner_sub t 2 1, F.inner_sub t 6 1]
-
-private theorem yf_st_eq' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
-    Yf x 3 0 = s * Yf x 4 0 + t * Yf x 5 0 + (1 - s - t) ∧
-    Yf x 3 1 = s * Yf x 4 1 + t * Yf x 5 1 ∧
-    Yf x 3 2 = s * Yf x 4 2 + t * Yf x 5 2 := by
-  have hE := frameE_det_ne_of_fac F
-  have hY0 : Yf x 0 = ![1, 0, 0] := frameY_0 hE
-  have hy3 : Yf x 3 = s • (Yf x 4 - Yf x 0) + t • (Yf x 5 - Yf x 0) + Yf x 0 := by
-    have hsub : x 3 - x 1 = s • ((x 4 - x 1) - (x 0 - x 1)) + t • ((x 5 - x 1) - (x 0 - x 1)) + (x 0 - x 1) := by
-      rw [sub_sub_sub_cancel_right, sub_sub_sub_cancel_right]
-      have := congrArg (· + (x 0 - x 1)) hx3
-      simpa [sub_add_sub_cancel'] using this
-    ext k
-    have hlin : (frameE x 1 0 2 6)⁻¹.mulVec (WithLp.ofLp (x 3 - x 1)) k =
-        ((frameE x 1 0 2 6)⁻¹.mulVec (WithLp.ofLp (s • ((x 4 - x 1) - (x 0 - x 1)) +
-          t • ((x 5 - x 1) - (x 0 - x 1)) + (x 0 - x 1)))) k := by
-      rw [hsub]
-    simp only [Yf, frameY, WithLp.ofLp_add, WithLp.ofLp_smul, WithLp.ofLp_sub,
-      Matrix.mulVec_add, Matrix.mulVec_smul, Matrix.mulVec_sub, smul_eq_mul,
-      Pi.add_apply, Pi.smul_apply, Pi.sub_apply] at hlin ⊢
-    exact hlin
-  refine ⟨?_, ?_, ?_⟩
-  · have := congrFun hy3 0
-    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Pi.sub_apply, hY0, Matrix.cons_val_zero] at this
-    linarith
-  · have := congrFun hy3 1
-    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Pi.sub_apply, hY0, Matrix.cons_val_one,
-      Matrix.cons_val_zero, Matrix.head_cons] at this
-    linarith
-  · have := congrFun hy3 2
-    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Pi.sub_apply, hY0, Matrix.cons_val_two,
-      Matrix.cons_val_one, Matrix.tail_cons, Matrix.head_cons] at this
-    linarith
 
 /-! ### 4. Named Props and the assembly -/
 

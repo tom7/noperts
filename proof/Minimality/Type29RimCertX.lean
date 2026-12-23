@@ -42,50 +42,9 @@ def RimCertE (a b h c e k s t : ℝ) {n : ℕ} (E : Fin n → Row) : Prop :=
 
 variable {x : Fin 7 → ℝ³}
 
-/-- No Nopert of type 29 under `OB6` has a certificate whose extra rows hold for it. -/
-theorem rim_certE_false (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
-    (hOB : OB6 x) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) {n : ℕ} {E : Fin n → Row}
-    (hE : ∀ r, ⟪x (E r).1.1, Y N ((E r).2 0) ((E r).2 1) ((E r).2 2)⟫ ≤ ⟪x (E r).1.2, Y N ((E r).2 0) ((E r).2 1) ((E r).2 2)⟫)
-    (R : RimCertE a b h c e k s t E) : False := by
-  obtain ⟨V, I, μ, hVc, hI, hμ, d0, d1, d2, hd, o3, o4, o5⟩ := R
-  have hrow : ∀ m i, lin6 (rimRowC a b h c e k s t (rimPair12 m i) (V m i)) ⟪x 3 - x 6, x 3 - x 6⟫
-      ⟪x 4 - x 6, x 4 - x 6⟫ ⟪x 5 - x 6, x 5 - x 6⟫ ⟪x 3 - x 6, x 4 - x 6⟫ ⟪x 3 - x 6, x 5 - x 6⟫
-      ⟪x 4 - x 6, x 5 - x 6⟫ ≤ 0 := by
-    intro m i
-    have hz : ⟪x (rimPair12 m i).1, Y N (V m i 0) (V m i 1) (V m i 2)⟫ ≤
-        ⟪x (rimPair12 m i).2, Y N (V m i 0) (V m i 1) (V m i 2)⟫ := by
-      rcases hI m with hs | h0
-      · exact weak_rows12 N hN ha2 hb0 L m hs (hVc m i) i
-      · have : V m i = 0 := h0 i
-        rw [this]
-        simp [Y]
-    exact row_lin N L hz
-  have inj : ∀ p : Fin 7, p ≠ 6 → 0 < ⟪x p - x 6, x p - x 6⟫ := fun p hp =>
-    real_inner_self_pos.2 (sub_ne_zero.2 (fun h => hp (N.inj h)))
-  obtain ⟨o1, o2, o3'⟩ := hOB
-  refine cert_general_le (univ : Finset ((Fin 12 × Fin 4) ⊕ Fin n))
-    (Sum.elim (fun z => rimRowC a b h c e k s t (rimPair12 z.1 z.2) (V z.1 z.2)) (fun r => rimRowC a b h c e k s t (E r).1 (E r).2))
-    (Sum.elim (fun _ => 1) μ) (fun z _ => ?_) (fun z _ => ?_) (inj 3 (by decide)) (inj 4 (by decide))
-    (inj 5 (by decide)) o1 o2 o3' ?_ ?_ ?_ ?_ ?_ ?_ ?_
-  · rcases z with z | r
-    · exact zero_le_one
-    · exact hμ r
-  · rcases z with z | r
-    · exact hrow z.1 z.2
-    · exact row_lin N L (hE r)
-  all_goals
-    simp only [Fintype.sum_sum_type, Sum.elim_inl, Sum.elim_inr, one_mul, Fintype.sum_prod_type]
-    assumption
-
 /-! ### The two cases of the exchange lemma -/
 
 /-- The view along the edge 34. -/
 def v34 : Fin 3 → ℝ := ![-1, 0, 1]
-
-theorem inner_Y34 (N : NF29 x) (p : Fin 7) : ⟪x p, Y N (v34 0) (v34 1) (v34 2)⟫ = -⟪x p, x 3 - x 4⟫ := by
-  have : Y N (v34 0) (v34 1) (v34 2) = -(x 3 - x 4) := by
-    simp only [Y, v34, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
-    module
-  rw [this, inner_neg_right]
 
 end Minimality.H29.RimCertsX

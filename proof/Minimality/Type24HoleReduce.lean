@@ -339,38 +339,6 @@ theorem hole24R_reduce {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} (hR : Hole
         exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl
           (close_wallA5_a4lt (Sym.sym24 F) hR' hO' hw.1 hw.2.1))))))))))))
 
-private theorem mkFac24_linear_eq {x : Fin 7 → ℝ³} (fs : Fin 9 → ℝ³ →ᵃ[ℝ] ℝ)
-    (hh : ∀ t i, (i ∈ s0x_S24 t → fs t (x i) = 0) ∧ (i ∉ s0x_S24 t → fs t (x i) < 0))
-    (s : Fin 9) (u : ℝ³) :
-    ⟪(mkFac24 fs hh).N s, u⟫ = (fs s).linear u := by
-  have h1 := (mkFac24 fs hh).hN s u 0
-  have h2 : (fs s).linear u = fs s u - fs s 0 := by simpa using (fs s).linear_apply_vsub u 0
-  have h3 : (mkFac24 fs hh).f s = fs s := rfl
-  rw [h2, ← h3, ← sub_zero u, ← h1]
-  simp [sub_zero]
-
-private theorem facetCell24_of_n346 {x : Fin 7 → ℝ³} (fs : Fin 9 → ℝ³ →ᵃ[ℝ] ℝ)
-    (hh : ∀ t i, (i ∈ s0x_S24 t → fs t (x i) = 0) ∧ (i ∉ s0x_S24 t → fs t (x i) < 0))
-    (hu : ∃ u : ℝ³, 0 < ⟪(mkFac24 fs hh).N 8, u⟫ ∧ ⟪(mkFac24 fs hh).N 3, u⟫ < 0 ∧
-      ⟪(mkFac24 fs hh).N 4, u⟫ < 0 ∧ ⟪(mkFac24 fs hh).N 7, u⟫ < 0) :
-    FacetCell24 fs := by
-  obtain ⟨u, h8, h3, h4, h7⟩ := hu
-  refine ⟨8, u, by rwa [← mkFac24_linear_eq fs hh 8 u], ?_⟩
-  intro s hs
-  rw [← mkFac24_linear_eq fs hh s u]
-  fin_cases s <;> first | exact absurd hs (by decide) | exact h3 | exact h4 | exact h7
-
-private theorem facetCell24_of_n235 {x : Fin 7 → ℝ³} (fs : Fin 9 → ℝ³ →ᵃ[ℝ] ℝ)
-    (hh : ∀ t i, (i ∈ s0x_S24 t → fs t (x i) = 0) ∧ (i ∉ s0x_S24 t → fs t (x i) < 0))
-    (hu : ∃ u : ℝ³, 0 < ⟪(mkFac24 fs hh).N 6, u⟫ ∧ ⟪(mkFac24 fs hh).N 3, u⟫ < 0 ∧
-      ⟪(mkFac24 fs hh).N 2, u⟫ < 0 ∧ ⟪(mkFac24 fs hh).N 7, u⟫ < 0) :
-    FacetCell24 fs := by
-  obtain ⟨u, h6, h3, h2, h7⟩ := hu
-  refine ⟨6, u, by rwa [← mkFac24_linear_eq fs hh 6 u], ?_⟩
-  intro s hs
-  rw [← mkFac24_linear_eq fs hh s u]
-  fin_cases s <;> first | exact absurd hs (by decide) | exact h2 | exact h3 | exact h7
-
 /-- The old form of the hole, with the facet functionals `fs` (kept for the reduction proofs; `Hole24` below is
 the same set of points, `hole24_iff_core`).  The flags (`Hole24Flags`, including `¬ FacetCell24`), the `Q45` special
 locus or the shrunken residual `Hole24R1`, and the box-lemma exclusion `¬ BoxApplies (univ.image x)`. -/

@@ -34,7 +34,6 @@ public import Minimality.Type29WallQ59
 public import Minimality.Type29Row18
 public import Minimality.Type29PerpV
 public import Minimality.Type29BranchK1
-public import Minimality.Type29Wall17
 public import Minimality.Type29CoreRows
 public import Minimality.Type29WallAK
 public import Minimality.Type29WallQ72

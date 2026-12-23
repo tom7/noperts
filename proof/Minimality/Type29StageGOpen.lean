@@ -65,15 +65,4 @@ theorem Chamber29Remaining.stageGDomain {N : NF29 x} (h : Chamber29Remaining N) 
     have h23 : Hole29R23 x N := h.2.1.1.1.1.1.1
     exact (hole29_of_hole29R7 h23.1.1.1.1.1.1.1.1.1.1.1.1.1).2.1
 
-/-- **The root's open obligation** for type 29: the old residue minus the cells. -/
-def StageGOpen29R : Prop :=
-  ∀ {x : Fin 7 → ℝ³} {N : NF29 x}, IsNopert (univ.image x) → CapSandwichHole29 N →
-    ForwardArcResidual29 N → WallAdjacentResidual29 N → ¬ StageGCells N → False
-
-/-- The root's `type29_remaining_false` from `StageGOpen29R`. -/
-theorem type29_remaining_false_of_stageGR (hG : StageGOpen29R) {N : NF29 x}
-    (hN : IsNopert (univ.image x)) (h : CapSandwichHole29 N) (hArc : ForwardArcResidual29 N)
-    (hWall : WallAdjacentResidual29 N) : False :=
-  hG hN h hArc hWall (not_stageGCells_of_genResid N hN h.1.1.stageGDomain h.1.1.genResid)
-
 end Minimality.H29

@@ -1,6 +1,5 @@
 module
 public import Minimality.Cell2E36
-public import Minimality.Cell2E36Free
 
 @[expose] public section
 

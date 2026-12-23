@@ -29,18 +29,6 @@ open Minimality.RimBridge24
 
 variable {x : Fin 7 → ℝ³}
 
-private theorem yf3_0_pos (F : S0xFac 9 s0x_S24 x) : 0 < Yf x 3 0 := by
-  have hE := frameE_det_ne_of_fac F
-  have hob := frameY_eq_obl hE 3
-  rw [show Yf x 3 0 = oblX0 x 3 by simp [Yf, hob]]
-  exact (Minimality.T24.M4.type24OfFac F).X0_pos (v := 3) (by decide)
-
-private theorem yf3_2_pos (F : S0xFac 9 s0x_S24 x) : 0 < Yf x 3 2 := by
-  have hE := frameE_det_ne_of_fac F
-  have hob := frameY_eq_obl hE 3
-  rw [show Yf x 3 2 = oblX6 x 3 by simp [Yf, hob]]
-  exact (Minimality.T24.M4.type24OfFac F).X6_pos (v := 3) (by decide)
-
 private theorem det3_rev (p q : ℝ³) (u v : ℝ³) :
     Minimality.det3 (p - q) u v = -Minimality.det3 (q - p) u v := by
   rw [← neg_sub q p, det3_neg_left]
@@ -80,21 +68,5 @@ theorem noTwoMaxC4 {α : Type*} [LinearOrder α] (f : ZMod 4 → α)
     first
     | decide
     | (exfalso; apply h; obtain ⟨a1, a2⟩ := hi; obtain ⟨b1, b2⟩ := hj; tauto)
-
-private theorem isRupert_F7_rimA_inj : Function.Injective (![0, 5, 3, 6] : ZMod 4 → Fin 7) := by decide
-
-private theorem isRupert_F7_rimB_inj : Function.Injective (![0, 5, 3, 6, 1] : ZMod 5 → Fin 7) := by decide
-
-private theorem isRupert_F7_rimC_inj : Function.Injective (![0, 4, 6, 3, 5] : ZMod 5 → Fin 7) := by decide
-
-private theorem isRupert_F3_rimD_inj : Function.Injective (![1, 6, 4, 3, 2] : ZMod 5 → Fin 7) := by decide
-
-private theorem isRupert_F3_rimE_inj : Function.Injective (![2, 6, 4, 3] : ZMod 4 → Fin 7) := by decide
-
-private theorem isRupert_F8_rimG1_inj : Function.Injective (![1, 6, 3, 2] : ZMod 4 → Fin 7) := by decide
-
-private theorem isRupert_F8_rimG2_inj : Function.Injective (![0, 6, 3, 2] : ZMod 4 → Fin 7) := by decide
-
-private theorem isRupert_F8_rimG3_inj : Function.Injective (![0, 1, 6, 3, 2] : ZMod 5 → Fin 7) := by decide
 
 end Minimality.W6Views

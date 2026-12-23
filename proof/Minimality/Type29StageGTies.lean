@@ -62,12 +62,4 @@ theorem edgeTieResid (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDom
       ah1 := Minimality.SlabAH.slab_ah_boundary N hD hn
       e15a3 := fun h => e15a3_closed N hD.hOB hn hD.hb0 h.1 h.2.1 h.2.2 }
 
-/-- **The root's open obligation** for type 29: the old residue minus the cells, with the edge-view facts. -/
-def StageGOpen29T : Prop :=
-  ∀ {x : Fin 7 → ℝ³} {N : NF29 x}, IsNopert (univ.image x) → CapSandwichHole29 N →
-    ForwardArcResidual29 N → WallAdjacentResidual29 N → ¬ StageGCells N → EdgeTieResid N → False
-
-theorem stageGOpen29R_of_ties (h : StageGOpen29T) : StageGOpen29R :=
-  fun {_ N} hN hS hA hW hC => h hN hS hA hW hC (edgeTieResid N hN hS.1.1.stageGDomain)
-
 end Minimality.H29

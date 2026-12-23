@@ -33,18 +33,6 @@ private theorem p3_pos2 (F : S0xFac 9 s0x_S24 x) : 0 < Yf x 3 0 := by
   rw [show Yf x 3 0 = oblX0 x 3 by simp [Yf, hob]]
   exact (Minimality.T24.M4.type24OfFac F).X0_pos (v := 3) (by decide)
 
-private theorem b3_pos2 (F : S0xFac 9 s0x_S24 x) : 0 < Yf x 3 1 := by
-  have hE := frameE_det_ne_of_fac F
-  have hob := frameY_eq_obl hE 3
-  rw [show Yf x 3 1 = oblX2 x 3 by simp [Yf, hob]]
-  exact (Minimality.T24.M4.type24OfFac F).X2_pos (v := 3) (by decide)
-
-private theorem c3_pos2 (F : S0xFac 9 s0x_S24 x) : 0 < Yf x 3 2 := by
-  have hE := frameE_det_ne_of_fac F
-  have hob := frameY_eq_obl hE 3
-  rw [show Yf x 3 2 = oblX6 x 3 by simp [Yf, hob]]
-  exact (Minimality.T24.M4.type24OfFac F).X6_pos (v := 3) (by decide)
-
 theorem t6_lt_t8 (F : S0xFac 9 s0x_S24 x) : t6 x < t8 x := by
   have h := t8_sub_t6 F
   have : 0 < 1 / Yf x 3 0 := one_div_pos.mpr (p3_pos2 F)
@@ -58,42 +46,6 @@ theorem w7_f6_neg (F : S0xFac 9 s0x_S24 x) {t : ℝ} (ht : t < t6 x) :
   exact mul_neg_of_pos_of_neg (neg_pos.mpr (F.neg 6 6 (by decide))) (by linarith)
 
 /-! ### B. `[ID-W7-2-POS]`, `[ID-W7-6-POS]` -/
-
-private theorem w7_inner_g2 (u : ℝ³) (t : ℝ) :
-    ⟪u, w7 x t⟫ = ⟪u, x 0 - x 1⟫ + t * ⟪u, x 2 - x 1⟫ + (omega3 x - t) * ⟪u, x 6 - x 1⟫ := by
-  simp [w7, inner_add_right, real_inner_smul_right]
-
-private theorem z0_gm (t : ℝ) :
-    ⟪x 0 - x 1, w7 x t⟫ = Gm x 0 0 + t * Gm x 0 1 + (omega3 x - t) * Gm x 0 2 := by
-  rw [w7_inner_g2]
-  simp only [Gm, frameGram, Matrix.of_apply, Function.comp_apply, Fin.succ_zero_eq_one,
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.vecHead, Matrix.vecTail]
-
-private theorem z2_gm (t : ℝ) :
-    ⟪x 2 - x 1, w7 x t⟫ = Gm x 0 1 + t * Gm x 1 1 + (omega3 x - t) * Gm x 1 2 := by
-  have hs01 : Gm x 1 0 = Gm x 0 1 := by
-    simpa [Gm] using (congr_fun (congr_fun (Gm_symm x) 1) 0).symm
-  rw [w7_inner_g2]
-  change Gm x 1 0 + t * Gm x 1 1 + (omega3 x - t) * Gm x 1 2 = _
-  rw [hs01]
-
-private theorem z6_gm (t : ℝ) :
-    ⟪x 6 - x 1, w7 x t⟫ = Gm x 0 2 + t * Gm x 1 2 + (omega3 x - t) * Gm x 2 2 := by
-  have hs02 : Gm x 2 0 = Gm x 0 2 := by
-    simpa [Gm] using (congr_fun (congr_fun (Gm_symm x) 2) 0).symm
-  have hs12 : Gm x 2 1 = Gm x 1 2 := by
-    simpa [Gm] using (congr_fun (congr_fun (Gm_symm x) 2) 1).symm
-  rw [w7_inner_g2]
-  change Gm x 2 0 + t * Gm x 2 1 + (omega3 x - t) * Gm x 2 2 = _
-  rw [hs02, hs12]
-
-private theorem gm11_pos (F : S0xFac 9 s0x_S24 x) : 0 < Gm x 1 1 := by
-  have h21 : x 2 - x 1 ≠ 0 := sub_ne_zero.mpr ((Minimality.H24.SAT.inj_of_fac F).ne (by decide))
-  simpa [Gm, frameGram] using real_inner_self_pos.mpr h21
-
-private theorem gm22_pos (F : S0xFac 9 s0x_S24 x) : 0 < Gm x 2 2 := by
-  have h61 : x 6 - x 1 ≠ 0 := sub_ne_zero.mpr ((Minimality.H24.SAT.inj_of_fac F).ne (by decide))
-  simpa [Gm, frameGram] using real_inner_self_pos.mpr h61
 
 /-! ### C. Lex helpers, `-N7` tilt heights, cyclic order lemmas -/
 
@@ -158,44 +110,6 @@ private theorem r0462_b_mem : ∀ i : ZMod 4,
     (![0, 4, 6, 2] : ZMod 4 → Fin 7) i ∈ s0x_S24 ((![3, 8, 7, 2] : ZMod 4 → Fin 9) i) ∧
     (![0, 4, 6, 2] : ZMod 4 → Fin 7) (i + 1 : ZMod 4) ∈
       s0x_S24 ((![3, 8, 7, 2] : ZMod 4 → Fin 9) i) := by
-  intro i; fin_cases i <;> decide
-
-private theorem rR3_inj : Function.Injective (![0, 4, 3, 2] : ZMod 4 → Fin 7) := by decide
-private theorem rR3_a_mem : ∀ i : ZMod 4,
-    (![0, 4, 3, 2] : ZMod 4 → Fin 7) i ∈ s0x_S24 ((![4, 8, 7, 0] : ZMod 4 → Fin 9) i) ∧
-    (![0, 4, 3, 2] : ZMod 4 → Fin 7) (i + 1 : ZMod 4) ∈
-      s0x_S24 ((![4, 8, 7, 0] : ZMod 4 → Fin 9) i) := by
-  intro i; fin_cases i <;> decide
-private theorem rR3_b_mem : ∀ i : ZMod 4,
-    (![0, 4, 3, 2] : ZMod 4 → Fin 7) i ∈ s0x_S24 ((![3, 3, 6, 2] : ZMod 4 → Fin 9) i) ∧
-    (![0, 4, 3, 2] : ZMod 4 → Fin 7) (i + 1 : ZMod 4) ∈
-      s0x_S24 ((![3, 3, 6, 2] : ZMod 4 → Fin 9) i) := by
-  intro i; fin_cases i <;> decide
-
-private theorem rR1_inj : Function.Injective (![0, 4, 3, 2, 1] : ZMod 5 → Fin 7) := by decide
-private theorem rR1_a_mem : ∀ i : ZMod 5,
-    (![0, 4, 3, 2, 1] : ZMod 5 → Fin 7) i ∈ s0x_S24 ((![4, 8, 7, 5, 1] : ZMod 5 → Fin 9) i) ∧
-    (![0, 4, 3, 2, 1] : ZMod 5 → Fin 7) (i + 1 : ZMod 5) ∈
-      s0x_S24 ((![4, 8, 7, 5, 1] : ZMod 5 → Fin 9) i) := by
-  intro i; fin_cases i <;> decide
-private theorem rR1_b_mem : ∀ i : ZMod 5,
-    (![0, 4, 3, 2, 1] : ZMod 5 → Fin 7) i ∈ s0x_S24 ((![3, 3, 6, 0, 0] : ZMod 5 → Fin 9) i) ∧
-    (![0, 4, 3, 2, 1] : ZMod 5 → Fin 7) (i + 1 : ZMod 5) ∈
-      s0x_S24 ((![3, 3, 6, 0, 0] : ZMod 5 → Fin 9) i) := by
-  intro i; fin_cases i <;> decide
-
-private theorem rR2_inj : Function.Injective (![0, 4, 6, 3, 2, 1] : ZMod 6 → Fin 7) := by decide
-private theorem rR2_a_mem : ∀ i : ZMod 6,
-    (![0, 4, 6, 3, 2, 1] : ZMod 6 → Fin 7) i ∈
-      s0x_S24 ((![4, 4, 7, 7, 5, 1] : ZMod 6 → Fin 9) i) ∧
-    (![0, 4, 6, 3, 2, 1] : ZMod 6 → Fin 7) (i + 1 : ZMod 6) ∈
-      s0x_S24 ((![4, 4, 7, 7, 5, 1] : ZMod 6 → Fin 9) i) := by
-  intro i; fin_cases i <;> decide
-private theorem rR2_b_mem : ∀ i : ZMod 6,
-    (![0, 4, 6, 3, 2, 1] : ZMod 6 → Fin 7) i ∈
-      s0x_S24 ((![3, 8, 8, 6, 0, 0] : ZMod 6 → Fin 9) i) ∧
-    (![0, 4, 6, 3, 2, 1] : ZMod 6 → Fin 7) (i + 1 : ZMod 6) ∈
-      s0x_S24 ((![3, 8, 8, 6, 0, 0] : ZMod 6 → Fin 9) i) := by
   intro i; fin_cases i <;> decide
 
 /-! ### E. Outer regimes (A357 1(c)) -/

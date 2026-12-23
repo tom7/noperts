@@ -32,10 +32,5 @@ open Minimality.H21
 
 variable {n m : ℕ} {S : Fin m → Finset (Fin n)} {x : Fin n → ℝ³}
 
-/-- The four rows `z p − z q ≥ 0` of a `RobUni` failure pattern `(B; b₁ < b₂ < b₃)`
-(`z (B+b₁), z (B+b₃) ≤ z B, z (B+b₂)`), as pairs of cycle positions. -/
-def patternPairs {k : ℕ} (B : ZMod k) (b₁ b₂ b₃ : ℕ) : Fin 4 → ZMod k × ZMod k :=
-  ![(B, B + b₁), (B + b₂, B + b₁), (B, B + b₃), (B + b₂, B + b₃)]
-
 end CornerSnap
 end Minimality

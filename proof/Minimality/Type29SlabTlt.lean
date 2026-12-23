@@ -994,19 +994,8 @@ theorem t_lt_one (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain 
       by_contra hn; push Not at hn
       nlinarith [mul_nonneg (neg_nonneg.2 hn) hq'.le, mul_nonneg hR.le hσ]
 
-/-- **The root's open obligation** with `t < 1` as a further hypothesis. -/
-def StageGOpen29L : Prop :=
-  ∀ {x : Fin 7 → ℝ³} {N : NF29 x}, IsNopert (univ.image x) → CapSandwichHole29 N →
-    ForwardArcResidual29 N → WallAdjacentResidual29 N → ¬ StageGCells N → EdgeTieResid N → N.t < 1 →
-      N.a2 + N.h2 ≤ 1 → False
-
 theorem a2_add_h2_le_one_of {x : Fin 7 → ℝ³} {N : NF29 x} (hT : EdgeTieResid N) (ht : N.t < 1) :
     N.a2 + N.h2 ≤ 1 := hT.ah ht
-
-theorem stageGOpen29T_of_t_lt_one (h : StageGOpen29L) : StageGOpen29T :=
-  fun {_ N} hN hS hA hW hC hT =>
-    have ht := t_lt_one N hN hS.1.1.stageGDomain
-    h hN hS hA hW hC hT ht (a2_add_h2_le_one_of hT ht)
 
 /-! ### Satisfiability
 

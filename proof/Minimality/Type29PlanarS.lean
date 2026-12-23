@@ -1,6 +1,6 @@
 module
 
-public import Minimality.Type29SlideReduce
+public import Minimality.Type29WallK2
 
 /-!
 # Type 29: `k ≥ 1 → s > Z = K / h` via `RegionPlanar` (`HT473b`, `A180.txt` §1)
@@ -159,7 +159,6 @@ private lemma delta_lt_rho_p {a b h c e k s t : ℝ}
       linarith only [hmul]
     exact lt_of_lt_of_le h1 h2
   exact ⟨hA, hZ, hL, hR, h1R, hj, hlam, hp, hδ_lt⟩
-
 
 private lemma pos_div_ge' {A Z L R B d m N c k z w p : ℝ}
     (hc : 0 < c) (hk1 : 1 ≤ k) (hck : k ≤ c) (hR : 0 < R) (hA : 0 < A) (hL : 0 < L)
@@ -587,60 +586,9 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
 open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
-open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.H29.Extent Minimality.ArcView
-open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.TieKC Minimality.H29.WallOrd Minimality.H29.WallM Minimality.H29.WallH4 Minimality.H29.WallU Minimality.H29.WallFar Minimality.H29.WallCK Minimality.H29.TieHK Minimality.H29.Coverage2 Minimality.H29.PlanarEC Minimality.H29.SlideReduce
+open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.ArcView
+open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.TieKC Minimality.H29.WallOrd Minimality.H29.WallM Minimality.H29.WallH4 Minimality.H29.WallU Minimality.H29.WallFar Minimality.H29.WallCK Minimality.H29.TieHK Minimality.H29.Coverage2
 variable {x : Fin 7 → ℝ³}
-
-/-- **Wall SZ** (A180 section 1; Lean by Hydrogen, HT473b): for `k ≥ 1`, `K < h s` on the main side off the ties; on `h s ≤ K`
-the region Planar holds. -/
-def WallSZN (N : NF29 x) : Prop :=
-  1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 → N.t * -N.a2 ≠ N.s * -N.b2 →
-    (1 - N.t) * (1 + -N.a2) + N.s * -N.b2 ≠ N.s * N.h2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
-      (1 - N.t) * (N.h2 * -N.a0 - N.h0 * -N.a2) ≠ N.s * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0)) →
-        1 ≤ N.h2 → N.h2 * -N.a0 - N.h0 * -N.a2 < N.h0 * N.s
-
-theorem wallSZ_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1)
-    (hPl : ¬ PlanarRegion.RegionPlanarN N) (hMH : ChamberMH.WallMHN N)
-    (hA : ChamberHA.WallHAN N) (hO : WallOrdN N) (hM : WallMN N) (h4 : WallH4N N) (hU : WallUN N) (hCK : WallCKN N) (hK2 : WallK2N N) :
-    WallSZN N := by
-  intro hs hq hJ htie hne hm1 hot hk1
-  by_contra hsz
-  push Not at hsz
-  have H := cvx_of N hD.ha2 hD.hb0
-  have h1 := Minimality.SlabH0.h0_le_one N hN hD
-  have hhk : N.h0 < N.h2 := _root_.Minimality.H29.Edge34.hk_of H h1 hq
-  have hha := hA.ha (by linarith) hhk
-  have o := hO hs.le hq hJ hm1
-  have o' := lt_of_le_of_ne o hot
-  have hp := ord_pos H ht hhk o
-  have hck := hCK hs hq
-  have h4' := h4 hs hq hJ htie hne
-  have hu := hU hs hq hJ htie hne
-  have hm := hM hs hq hJ hm1 hck h4' hu htie
-  have hHM := hMH hs.le (by linarith) hhk
-  have hm' : 0 < (1 + -N.a2 - N.h2) * (1 - N.b0) - -N.b2 * (-N.a0 - N.h0) := by linarith
-  have hal : 0 < N.h0 * -N.a2 + -N.a0 * (1 - N.h2) := by linarith
-  have hu' : 0 ≤ (1 - N.t) * -N.a0 * (1 + -N.a2 - N.h2) + N.s * (-N.b2 * (-N.a0 - N.h0) - N.h0 * (1 + -N.a2 - N.h2)) := by linarith
-  have htg : (N.s - 1) * -N.b2 < N.t * (1 + -N.a2 - N.h2) := by linarith [H.x2F7]
-  have hZ1 := (hK2 hs hq hJ htie hne hm1 hot).1
-  have hsZ : N.h0 * N.s ≤ N.h2 * -N.a0 - N.h0 * -N.a2 := hsz
-  refine hPl ⟨⟨hs, ht, by linarith, hhk, hha, by linarith [hHM, mul_comm N.b0 N.h2], hck, h4', hal, hu⟩, hp.2, hm', hq, h1, htie, hp.1,
-    pos_of_kge1_sleZ H.hh H.hc H.he hk1 hck hha hs hal o' hu' htg hZ1 hsZ,
-    neg_of_kge1_sleZ H.hb H.hh H.hc H.he hk1 hck hha hs hal o' hu' htg hZ1 hsZ⟩
-
-/-- The open statement `SlideReduce.StageGOpen29Q47` with one more hypothesis, the wall `WallSZN`. -/
-def StageGOpen29Q48 : Prop :=
-  ∀ {x : Fin 7 → ℝ³} {N : NF29 x}, IsNopert (univ.image x) → CapSandwichHole29 N →
-    ForwardArcResidual29 N → WallAdjacentResidual29 N → ¬ StageGCells N → EdgeTieResid N → N.t < 1 →
-      N.a2 + N.h2 ≤ 1 → ¬ RegionSlidePerp N → ¬ RegionExtent N → ¬ CertTree.CertN N → ¬ Exchange.RegionExchN N → ¬ Region34N N →
-        ¬ Region34BN N → ¬ Region34CN N → Triangle.NoTriangle N → Triangle.WallKN N → ¬ RimW.RegionW1N N → ¬ RimW.RegionW2N N →
-          ¬ RimV.RegionW3N N → ¬ RimX.RegionW4N N → ¬ PRows.RegionW5N N → ¬ RimE.RegionW6N N → ¬ RimF.RegionW7N N → ¬ RimG.RegionW8N N → Angle34.Angle34N x N → ¬ RimH.RegionW9N N → Edge36.Edge36N N → Edge56.Edge56N N → ¬ Plane356.RegionW10N N → Planes.P1456N N → Planes.P356N N → ¬ Rim0235.RegionW11N N → ¬ Rim0143.RegionW12N N → ¬ Two356.RegionW13N N → ¬ Rim03415.RegionW14N N → ¬ Rim03415B.RegionW15N N → ¬ Edge23.WallJ23N N → Chamber.WallsN N → ChamberMH.WallMHN N → ChamberHA.WallHAN N → TieS1.WallS1N x N → ChamberGA.WallGAN N → ¬ Transport.RegionTrN N → ChamberB.WallBN N → ChamberJ.WallJN N → TieS1b.WallS1bN x N → ¬ FarRegion.RegionFarN N → ¬ MoveRegion.RegionMoveN N → ¬ PlanarRegion.RegionPlanarN N → WallKCN N → WallOrdN N → TieS1c.WallQ1N N → WallM.WallMN N → WallH4.WallH4N N → WallU.WallUN N → WallFar.WallFarN N → WallCK.WallCKN N → WallHKN x N → Coverage2.WallK2N N → PlanarEC.WallECN N → SlideReduce.WallSPN N → WallSZN N → False
-
-theorem stageGOpen29Q47_of_Q48 (hQ : StageGOpen29Q48) : SlideReduce.StageGOpen29Q47 := by
-  intro x N hI hS hA hW hC hT ht ha hR hE hY hZ h34 h34B h34C hT3 hK hW1 hW2 hW3 hW4 hW5 hW6 hW7 hW8 hA34 hW9 hE36 hE56 hW10 hP1 hP2 hW11 hW12 hW13 hW14 hW15 hJ23 hWs hWM hWA hWS hWG hTr hWB hWJ hWT hFR hMR hPl hKC hOr hQ1 hWMm hWH4 hWU hWF hWC hWHK hWK2 hWEC hWSP
-  have hD := hS.1.1.stageGDomain
-  exact hQ hI hS hA hW hC hT ht ha hR hE hY hZ h34 h34B h34C hT3 hK hW1 hW2 hW3 hW4 hW5 hW6 hW7 hW8 hA34 hW9 hE36 hE56 hW10 hP1 hP2 hW11 hW12 hW13 hW14 hW15 hJ23 hWs hWM hWA hWS hWG hTr hWB hWJ hWT hFR hMR hPl hKC hOr hQ1 hWMm hWH4 hWU hWF hWC hWHK hWK2 hWEC hWSP
-    (wallSZ_of N hI hD ht hPl hWM hWA hOr hWMm hWH4 hWU hWC hWK2)
 
 end wall
 

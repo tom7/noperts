@@ -1,6 +1,6 @@
 module
 
-public import Minimality.Type29Angle34
+public import Minimality.Type29RimE
 
 /-!
 # Type 29: the rim 01465 along the edge 12, the joint failure
@@ -18,7 +18,7 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
 open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
-open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.H29.Extent Minimality.ArcView
+open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.ArcView
 
 namespace Minimality.H29.RimH
 open Minimality.H29.Edge34 Minimality.H29.RimE
@@ -338,19 +338,5 @@ theorem regionW9_false (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 <
   w9_false N hN hOB ha2 hb0 ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩ (cvx_of N ha2 hb0) ht1 h1 (by linarith) R
 
 end geom
-
-/-- The open statement `Angle34.StageGOpen29Q12` with one more hypothesis, the negation of `RegionW9N`. -/
-def StageGOpen29Q13 : Prop :=
-  ∀ {x : Fin 7 → ℝ³} {N : NF29 x}, IsNopert (univ.image x) → CapSandwichHole29 N →
-    ForwardArcResidual29 N → WallAdjacentResidual29 N → ¬ StageGCells N → EdgeTieResid N → N.t < 1 →
-      N.a2 + N.h2 ≤ 1 → ¬ RegionSlidePerp N → ¬ RegionExtent N → ¬ CertTree.CertN N → ¬ Exchange.RegionExchN N → ¬ Region34N N →
-        ¬ Region34BN N → ¬ Region34CN N → Triangle.NoTriangle N → Triangle.WallKN N → ¬ RimW.RegionW1N N → ¬ RimW.RegionW2N N →
-          ¬ RimV.RegionW3N N → ¬ RimX.RegionW4N N → ¬ PRows.RegionW5N N → ¬ RimE.RegionW6N N → ¬ RimF.RegionW7N N → ¬ RimG.RegionW8N N → Angle34.Angle34N x N → ¬ RegionW9N N → False
-
-theorem stageGOpen29Q12_of_Q13 (hQ : StageGOpen29Q13) : Angle34.StageGOpen29Q12 := by
-  intro x N hI hS hA hW hC hT ht ha hR hE hY hZ h34 h34B h34C hT3 hK hW1 hW2 hW3 hW4 hW5 hW6 hW7 hW8 hA34
-  have hD := hS.1.1.stageGDomain
-  exact hQ hI hS hA hW hC hT ht ha hR hE hY hZ h34 h34B h34C hT3 hK hW1 hW2 hW3 hW4 hW5 hW6 hW7 hW8 hA34
-    (fun R => regionW9_false N hI hD.ha2 hD.hb0 hD.hOB ht (Minimality.SlabH0.h0_le_one N hI hD) ha R)
 
 end Minimality.H29.RimH

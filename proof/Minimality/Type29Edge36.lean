@@ -18,7 +18,7 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
 open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
-open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.H29.Extent Minimality.ArcView
+open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.ArcView
 
 namespace Minimality.H29.Edge36
 open Minimality.H29.Edge34
@@ -138,19 +138,5 @@ theorem edge36N_of (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) 
   exact edge36_false N hN hOB ha2 hb0 L (cvx_of N ha2 hb0) ht1 (by linarith) hs1 hsa (not_le.1 hcon)
 
 end geom
-
-/-- The open statement `RimH.StageGOpen29Q13` with one more hypothesis, the wall `Edge36N`. -/
-def StageGOpen29Q14 : Prop :=
-  ∀ {x : Fin 7 → ℝ³} {N : NF29 x}, IsNopert (univ.image x) → CapSandwichHole29 N →
-    ForwardArcResidual29 N → WallAdjacentResidual29 N → ¬ StageGCells N → EdgeTieResid N → N.t < 1 →
-      N.a2 + N.h2 ≤ 1 → ¬ RegionSlidePerp N → ¬ RegionExtent N → ¬ CertTree.CertN N → ¬ Exchange.RegionExchN N → ¬ Region34N N →
-        ¬ Region34BN N → ¬ Region34CN N → Triangle.NoTriangle N → Triangle.WallKN N → ¬ RimW.RegionW1N N → ¬ RimW.RegionW2N N →
-          ¬ RimV.RegionW3N N → ¬ RimX.RegionW4N N → ¬ PRows.RegionW5N N → ¬ RimE.RegionW6N N → ¬ RimF.RegionW7N N → ¬ RimG.RegionW8N N → Angle34.Angle34N x N → ¬ RimH.RegionW9N N → Edge36N N → False
-
-theorem stageGOpen29Q13_of_Q14 (hQ : StageGOpen29Q14) : RimH.StageGOpen29Q13 := by
-  intro x N hI hS hA hW hC hT ht ha hR hE hY hZ h34 h34B h34C hT3 hK hW1 hW2 hW3 hW4 hW5 hW6 hW7 hW8 hA34 hW9
-  have hD := hS.1.1.stageGDomain
-  exact hQ hI hS hA hW hC hT ht ha hR hE hY hZ h34 h34B h34C hT3 hK hW1 hW2 hW3 hW4 hW5 hW6 hW7 hW8 hA34 hW9
-    (edge36N_of N hI hD.ha2 hD.hb0 hD.hOB ht)
 
 end Minimality.H29.Edge36

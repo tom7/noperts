@@ -26,7 +26,7 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
 open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
-open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.H29.Extent Minimality.ArcView
+open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.ArcView
 
 namespace Minimality.H29.RimW
 open Minimality.H29.Edge34 Minimality.H29.RimCerts12
@@ -304,60 +304,6 @@ theorem row_vp (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0
   rw [e1, inner_add_left, real_inner_smul_left, real_inner_smul_left, inner_sub_left, inner_sub_left]
   exact add_nonneg (mul_nonneg (sub_nonneg.2 hhk.le) (sub_nonneg.2 r1)) (mul_nonneg H.hh.le (sub_nonneg.2 r2))
 
-/-- **`z2 < z1` at `u1 B + u2 C`, `u1 > 0 ≥ u2`, when `t (k - c) > (1 - s) e`**: a product of two rows, no linear combination. -/
-theorem z12' (N : NF29 x) (hOB : OB6 x) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
-    (hC : ⟪x 1 - x 2, x 5 - x 6⟫ ≤ 0) (hga : (1 - s) * e < t * (k - c)) {w0 w1 : ℝ}
-    (h8 : 0 < ffp a b h c e k s t w0 w1 0 8) (h7 : ffp a b h c e k s t w0 w1 0 7 ≤ 0) : ⟪x 1, Y N w0 w1 0⟫ < ⟪x 2, Y N w0 w1 0⟫ := by
-  have hsg : 0 < s + t - 1 := by linarith [H.hst]
-  have hY := frame_Y N L w0 w1 0
-  rw [mul_zero, zero_smul, zero_add] at hY
-  obtain ⟨be, hbe⟩ : ∃ be, be = s * k - (1 - t) * c - s * e := ⟨_, rfl⟩
-  obtain ⟨ga, hgad⟩ : ∃ ga, ga = t * (k - c) - (1 - s) * e := ⟨_, rfl⟩
-  have hga0 : 0 < ga := by linarith
-  have h12 : (s + t - 1) • (x 1 - x 2) = -(((s + t - 1) * k) • (x 3 - x 6)) + (be • (x 4 - x 6) + ga • (x 5 - x 6)) := by
-    have h6 : x 6 - x 1 = s • (x 4 - x 1) + t • (x 5 - x 1) := by rw [L.hs, L.ht]; nf29_vec N
-    have h2 : x 2 - x 1 = (-c) • (x 4 - x 1) + (-e) • (x 5 - x 1) + k • (x 3 - x 1) := by simpa [rimCpt] using coord N L 2
-    rw [hbe, hgad, show x 1 - x 2 = -(x 2 - x 1) by abel, h2, show x 3 - x 6 = (x 3 - x 1) - (x 6 - x 1) by abel,
-      show x 4 - x 6 = (x 4 - x 1) - (x 6 - x 1) by abel, show x 5 - x 6 = (x 5 - x 1) - (x 6 - x 1) by abel, h6]
-    module
-  by_contra hcon
-  push Not at hcon
-  have p0 : 0 ≤ ⟪x 1 - x 2, Y N w0 w1 0⟫ := by rw [inner_sub_left]; linarith
-  have e1 : (s + t - 1) * ⟪x 1 - x 2, Y N w0 w1 0⟫ =
-      -(ffp a b h c e k s t w0 w1 0 8 * ⟪x 1 - x 2, x 4 - x 6⟫ + ffp a b h c e k s t w0 w1 0 7 * ⟪x 1 - x 2, x 5 - x 6⟫) := by
-    rw [← real_inner_smul_right, hY, inner_neg_right, inner_add_right, real_inner_smul_right, real_inner_smul_right]
-  have hB : ⟪x 1 - x 2, x 4 - x 6⟫ ≤ 0 := by
-    by_contra hB
-    push Not at hB
-    linarith [mul_pos h8 hB, mul_nonneg_of_nonpos_of_nonpos h7 hC, mul_nonneg hsg.le p0]
-  have g : ∀ z : ℝ³, (s + t - 1) * ⟪x 1 - x 2, z⟫ = -((s + t - 1) * k * ⟪x 3 - x 6, z⟫) + ⟪be • (x 4 - x 6) + ga • (x 5 - x 6), z⟫ := by
-    intro z; rw [← real_inner_smul_left, h12, inner_add_left, inner_neg_left, real_inner_smul_left]
-  have hkU := mul_pos hsg H.hk
-  have qB : ⟪be • (x 4 - x 6) + ga • (x 5 - x 6), x 4 - x 6⟫ ≤ 0 := by
-    have := g (x 4 - x 6)
-    linarith [mul_nonneg hsg.le (neg_nonneg.2 hB), mul_nonneg hkU.le (neg_nonneg.2 hOB.1)]
-  have qC : ⟪be • (x 4 - x 6) + ga • (x 5 - x 6), x 5 - x 6⟫ ≤ 0 := by
-    have := g (x 5 - x 6)
-    linarith [mul_nonneg hsg.le (neg_nonneg.2 hC), mul_nonneg hkU.le (neg_nonneg.2 hOB.2.1)]
-  rcases le_or_gt be 0 with hb | hb
-  · have hCC : 0 < ⟪x 5 - x 6, x 5 - x 6⟫ := real_inner_self_pos.2 (sub_ne_zero.2 (N.inj.ne (by decide)))
-    rw [inner_add_left, real_inner_smul_left, real_inner_smul_left] at qC
-    linarith [mul_pos hga0 hCC, mul_nonneg_of_nonpos_of_nonpos hb hOB.2.2]
-  · have hw : ⟪be • (x 4 - x 6) + ga • (x 5 - x 6), be • (x 4 - x 6) + ga • (x 5 - x 6)⟫ ≤ 0 := by
-      have e2 : ⟪be • (x 4 - x 6) + ga • (x 5 - x 6), be • (x 4 - x 6) + ga • (x 5 - x 6)⟫ =
-          be * ⟪be • (x 4 - x 6) + ga • (x 5 - x 6), x 4 - x 6⟫ + ga * ⟪be • (x 4 - x 6) + ga • (x 5 - x 6), x 5 - x 6⟫ := by
-        rw [inner_add_right, real_inner_smul_right, real_inner_smul_right]
-      rw [e2]
-      linarith [mul_nonneg hb.le (neg_nonneg.2 qB), mul_nonneg hga0.le (neg_nonneg.2 qC)]
-    have hw0 := (inner_self_eq_zero (𝕜 := ℝ)).1 (le_antisymm hw real_inner_self_nonneg)
-    let F := s0x_fac29 N.facets
-    have n1 : ⟪F.N 7, be • (x 4 - x 6) + ga • (x 5 - x 6)⟫ = 0 := by rw [hw0, inner_zero_right]
-    have f4 : ⟪F.N 7, x 4 - x 6⟫ = 0 := by rw [F.inner_sub, F.zero 7 4 (by decide), F.zero 7 6 (by decide), sub_zero]
-    have f5 : ⟪F.N 7, x 5 - x 6⟫ < 0 := by
-      rw [F.inner_sub, F.zero 7 6 (by decide), sub_zero]; exact F.neg 7 5 (by decide)
-    rw [inner_add_right, real_inner_smul_right, real_inner_smul_right, f4, mul_zero, zero_add] at n1
-    exact absurd n1 (mul_neg_of_pos_of_neg hga0 f5).ne
-
 /-- **The rim 12364 at `vW`, given `z2 < z1` there** and `K3`: the remaining statements follow from `row_vp`. -/
 theorem core_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (h1 : h ≤ 1) (hg : k ≤ 1 + c) (hb : b - 1 < a - h)
@@ -544,108 +490,6 @@ theorem core_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha
   · linarith [hm.1]
   · exact G hm
 
-/-- **Region W1**: `h c < a (k - 1)`, the view `vW` is in the closed cone of the rim 12364 (`u1 > 0 ≥ u2`), and `x1 - x2` has the signs `+`, `-` on `B`, `C`. -/
-structure RegionW1 (a b h c e k s t : ℝ) : Prop where
-  hJ : h * c < a * (k - 1)
-  hu1 : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c)
-  hu2 : (1 - s) * (k * b + h * e) - t * (k * a - h * c) ≤ 0
-  hbe : 0 < s * k - (1 - t) * c - s * e
-  hga : t * (k - c) ≤ (1 - s) * e
-
-theorem w1_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
-    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (ht1 : t < 1) (h1 : h ≤ 1) (hg : k ≤ 1 + c) (hb : b - 1 < a - h)
-    (T6 : 0 < s * (b * (1 - k) + e * (1 - h)) + t * (a * (1 - k) - c * (1 - h)) + (a * e + b * c))
-    (R : RegionW1 a b h c e k s t) : False := by
-  obtain ⟨hJ, hu1, hu2, hbe, hga⟩ := R
-  have hq : a * (1 - k) - c * (1 - h) < 0 := by linarith [mul_nonneg H.hc.le (sub_nonneg.2 h1), mul_pos H.hh H.hc]
-  have hC := row12_C N hN ha2 hb0 L H ht1 h1 hg hq hu1.le
-  have e8 : ffp a b h c e k s t (k * a - h * c) (-(k * b + h * e)) 0 8 = s * (k * b + h * e) - (1 - t) * (k * a - h * c) := by
-    simp [ffp]; ring
-  have e7 : ffp a b h c e k s t (k * a - h * c) (-(k * b + h * e)) 0 7 = (1 - s) * (k * b + h * e) - t * (k * a - h * c) := by
-    simp [ffp]; ring
-  refine core_false N hN hOB ha2 hb0 L H h1 hg hb T6 hJ hu1 hu2 (z12 N hOB L H hC hbe hga (by rw [e8]; exact hu1) (by rw [e7]; exact hu2)) ?_
-  have hL : h < a := by
-    have p := mul_le_mul_of_nonneg_left (by linarith : k - 1 ≤ c) H.ha.le
-    exact lt_of_mul_lt_mul_right (lt_of_lt_of_le hJ p) H.hc.le
-  have hsg : 0 < s + t - 1 := by linarith [H.hst]
-  have hD := Triangle.D3_neg H hL h1 hb hJ.le
-  obtain ⟨p1, hp1⟩ : ∃ p1, p1 = (1 - t) * (-(a * (a * (1 - k) - c * (1 - h)))) + s * (h * (a * e + b * c) + a * (b * (1 - k) + e * (1 - h))) +
-      s * (h * (a * (1 - k) - c * (1 - h))) := ⟨_, rfl⟩
-  obtain ⟨p2, hp2⟩ : ∃ p2, p2 = -D3 a b h c e k s t := ⟨_, rfl⟩
-  have hp2p : 0 < p2 := by linarith
-  have hp1p : 0 < p1 := by
-    refine (mul_pos_iff_of_pos_left (mul_pos H.ha H.hh)).1 ?_
-    have e8 : a * h * p1 = s * h * (a * (a * e + a * (1 - k) - c * (1 - b - h))) +
-        a * ((1 - t) * a - s * b - s * h + s) * (h * -(a * (1 - k) - c * (1 - h))) := by rw [hp1]; ring
-    rw [e8]
-    exact add_pos (mul_pos (mul_pos H.hs H.hh) (mul_pos H.ha H.x2F3)) (mul_pos (mul_pos H.ha H.x0F8) (mul_pos H.hh (neg_pos.2 hq)))
-  have K1 : ((1 - t) * c + s * e - s * k + s) * p2 - (t * (1 + c - k) - (s - 1) * e) * p1 = (s + t - 1) *
-      ((s * (b * (1 - k) + e * (1 - h)) + t * (a * (1 - k) - c * (1 - h)) + (a * e + b * c)) * (a * (k - 1) - h * c)) := by
-    rw [hp1, hp2]; unfold D3; ring
-  have K1' := mul_pos hsg (mul_pos T6 (sub_pos.2 hJ))
-  have K3 : s * p2 - t * p1 = (s + t - 1) * -(s * (h * (a * e + b * c) + a * (b * (1 - k) + e * (1 - h))) + t * (a * (a * (1 - k) - c * (1 - h)))) := by
-    rw [hp1, hp2]; unfold D3; ring
-  have q1 := mul_pos hbe hp2p
-  have q2 := mul_nonneg (sub_nonneg.2 hga) hp1p.le
-  have q3 : 0 < (s + t - 1) * -(s * (h * (a * e + b * c) + a * (b * (1 - k) + e * (1 - h))) + t * (a * (a * (1 - k) - c * (1 - h)))) := by
-    rw [← K3]; linarith
-  exact neg_pos.1 ((mul_pos_iff_of_pos_left hsg).1 q3)
-
-/-- **Region W2**: as `RegionW1`, with `t (k - c) > (1 - s) e` and the inequality `K3`. -/
-structure RegionW2 (a b h c e k s t : ℝ) : Prop where
-  hJ : h * c < a * (k - 1)
-  hu1 : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c)
-  hu2 : (1 - s) * (k * b + h * e) - t * (k * a - h * c) ≤ 0
-  hga : (1 - s) * e < t * (k - c)
-  hK3 : s * (h * (a * e + b * c) + a * (b * (1 - k) + e * (1 - h))) + t * (a * (a * (1 - k) - c * (1 - h))) < 0
-
-theorem w2_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
-    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (ht1 : t < 1) (h1 : h ≤ 1) (hg : k ≤ 1 + c) (hb : b - 1 < a - h)
-    (T6 : 0 < s * (b * (1 - k) + e * (1 - h)) + t * (a * (1 - k) - c * (1 - h)) + (a * e + b * c))
-    (R : RegionW2 a b h c e k s t) : False := by
-  obtain ⟨hJ, hu1, hu2, hga, hK3⟩ := R
-  have hq : a * (1 - k) - c * (1 - h) < 0 := by linarith [mul_nonneg H.hc.le (sub_nonneg.2 h1), mul_pos H.hh H.hc]
-  have hC := row12_C N hN ha2 hb0 L H ht1 h1 hg hq hu1.le
-  have e8 : ffp a b h c e k s t (k * a - h * c) (-(k * b + h * e)) 0 8 = s * (k * b + h * e) - (1 - t) * (k * a - h * c) := by
-    simp [ffp]; ring
-  have e7 : ffp a b h c e k s t (k * a - h * c) (-(k * b + h * e)) 0 7 = (1 - s) * (k * b + h * e) - t * (k * a - h * c) := by
-    simp [ffp]; ring
-  exact core_false N hN hOB ha2 hb0 L H h1 hg hb T6 hJ hu1 hu2 (z12' N hOB L H hC hga (by rw [e8]; exact hu1) (by rw [e7]; exact hu2)) hK3
-
-/-- `RegionW1` in the letters of the normal form. -/
-def RegionW1N (N : NF29 x) : Prop := RegionW1 (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t
-
-theorem regionW1_false (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hOB : OB6 x)
-    (ht1 : N.t < 1) (h1 : N.h0 ≤ 1) (hg : N.a2 + N.h2 ≤ 1) (R : RegionW1N N) : False := by
-  have L : Lt N (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
-  have i1 := inside N L (i := 2) (j := 3) (p := 6) (by decide) (by decide)
-  simp [ffp, rimCpt] at i1
-  exact w1_false N hN hOB ha2 hb0 L (cvx_of N ha2 hb0) ht1 h1 (by linarith) (by linarith [N.t345_0]) (by linarith) R
-
-/-- `RegionW2` in the letters of the normal form. -/
-def RegionW2N (N : NF29 x) : Prop := RegionW2 (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t
-
-theorem regionW2_false (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hOB : OB6 x)
-    (ht1 : N.t < 1) (h1 : N.h0 ≤ 1) (hg : N.a2 + N.h2 ≤ 1) (R : RegionW2N N) : False := by
-  have L : Lt N (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
-  have i1 := inside N L (i := 2) (j := 3) (p := 6) (by decide) (by decide)
-  simp [ffp, rimCpt] at i1
-  exact w2_false N hN hOB ha2 hb0 L (cvx_of N ha2 hb0) ht1 h1 (by linarith) (by linarith [N.t345_0]) (by linarith) R
-
 end geom
-
-/-- The open statement `Triangle.StageGOpen29Q3` with two more hypotheses, the negations of `RegionW1N` and `RegionW2N`. -/
-def StageGOpen29Q5 : Prop :=
-  ∀ {x : Fin 7 → ℝ³} {N : NF29 x}, IsNopert (univ.image x) → CapSandwichHole29 N →
-    ForwardArcResidual29 N → WallAdjacentResidual29 N → ¬ StageGCells N → EdgeTieResid N → N.t < 1 →
-      N.a2 + N.h2 ≤ 1 → ¬ RegionSlidePerp N → ¬ RegionExtent N → ¬ CertTree.CertN N → ¬ Exchange.RegionExchN N → ¬ Region34N N →
-        ¬ Region34BN N → ¬ Region34CN N → Triangle.NoTriangle N → Triangle.WallKN N → ¬ RegionW1N N → ¬ RegionW2N N → False
-
-theorem stageGOpen29Q3_of_Q5 (hQ : StageGOpen29Q5) : Triangle.StageGOpen29Q3 := by
-  intro x N hI hS hA hW hC hT ht ha hR hE hY hZ h34 h34B h34C hT3 hK
-  have hD := hS.1.1.stageGDomain
-  exact hQ hI hS hA hW hC hT ht ha hR hE hY hZ h34 h34B h34C hT3 hK
-    (fun R => regionW1_false N hI hD.ha2 hD.hb0 hD.hOB ht (Minimality.SlabH0.h0_le_one N hI hD) ha R)
-    (fun R => regionW2_false N hI hD.ha2 hD.hb0 hD.hOB ht (Minimality.SlabH0.h0_le_one N hI hD) ha R)
 
 end Minimality.H29.RimW

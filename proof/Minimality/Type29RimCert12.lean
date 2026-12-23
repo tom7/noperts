@@ -368,15 +368,6 @@ theorem strict_rows12 {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.im
 def rimSum12 (a b h c e k s t : ℝ) (V : Fin 12 → Fin 4 → Fin 3 → ℝ) (j : Fin 6) : ℝ :=
   ∑ m : Fin 12, ∑ i : Fin 4, rimRowC a b h c e k s t (rimPair12 m i) (V m i) j
 
-/-- **The certificate with all twelve rims.** -/
-def RimCertL12 (a b h c e k s t : ℝ) : Prop :=
-  ∃ (V : Fin 12 → Fin 4 → Fin 3 → ℝ) (I : Fin 12 → Fin 3 → ℝ),
-    (∀ m i, ConeW (rimSgn12 m) a b h c e k s t (V m i)) ∧
-    (∀ m, ConeS (rimSgn12 m) a b h c e k s t (I m) ∨ ∀ i, V m i = 0) ∧
-    0 ≤ rimSum12 a b h c e k s t V 0 ∧ 0 ≤ rimSum12 a b h c e k s t V 1 ∧ 0 ≤ rimSum12 a b h c e k s t V 2 ∧
-    (0 < rimSum12 a b h c e k s t V 0 ∨ 0 < rimSum12 a b h c e k s t V 1 ∨ 0 < rimSum12 a b h c e k s t V 2) ∧
-    rimSum12 a b h c e k s t V 3 ≤ 0 ∧ rimSum12 a b h c e k s t V 4 ≤ 0 ∧ rimSum12 a b h c e k s t V 5 ≤ 0
-
 section geom12
 variable {x : Fin 7 → ℝ³}
 
@@ -401,55 +392,10 @@ theorem weak_rows12 (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0)
   have := le_of_pert _ _ key
   linarith
 
-/-- **rim_cert12_false**: a Nopert with OB6 has no sign certificate from the twelve quadrilateral rims. -/
-theorem rim_cert12_false (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
-    (hOB : OB6 x) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) (R : RimCertL12 a b h c e k s t) : False := by
-  obtain ⟨V, I, hVc, hI, d0, d1, d2, hd, o3, o4, o5⟩ := R
-  have hrow : ∀ m i, lin6 (rimRowC a b h c e k s t (rimPair12 m i) (V m i)) ⟪x 3 - x 6, x 3 - x 6⟫
-      ⟪x 4 - x 6, x 4 - x 6⟫ ⟪x 5 - x 6, x 5 - x 6⟫ ⟪x 3 - x 6, x 4 - x 6⟫ ⟪x 3 - x 6, x 5 - x 6⟫
-      ⟪x 4 - x 6, x 5 - x 6⟫ ≤ 0 := by
-    intro m i
-    have hz : ⟪x (rimPair12 m i).1, Y N (V m i 0) (V m i 1) (V m i 2)⟫ ≤
-        ⟪x (rimPair12 m i).2, Y N (V m i 0) (V m i 1) (V m i 2)⟫ := by
-      rcases hI m with hs | h0
-      · exact weak_rows12 N hN ha2 hb0 L m hs (hVc m i) i
-      · have : V m i = 0 := h0 i
-        rw [this]
-        simp [Y]
-    exact row_lin N L hz
-  have inj : ∀ p : Fin 7, p ≠ 6 → 0 < ⟪x p - x 6, x p - x 6⟫ := fun p hp =>
-    real_inner_self_pos.2 (sub_ne_zero.2 (fun h => hp (N.inj h)))
-  obtain ⟨o1, o2, o3'⟩ := hOB
-  refine cert_general_le (univ : Finset (Fin 12 × Fin 4))
-    (fun z => rimRowC a b h c e k s t (rimPair12 z.1 z.2) (V z.1 z.2)) (fun _ => 1)
-    (fun _ _ => zero_le_one) (fun z _ => hrow z.1 z.2) (inj 3 (by decide)) (inj 4 (by decide))
-    (inj 5 (by decide)) o1 o2 o3' ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;>
-  simp only [one_mul, Fintype.sum_prod_type] <;> assumption
-
 end geom12
 
 /-! ### The old certificate is a special case -/
 
 /-! ### Step 4: wiring -/
-
-/-- The certificate of `RimCertL12` for a solid. -/
-def RimCert12 {x : Fin 7 → ℝ³} (N : NF29 x) : Prop :=
-  RimCertL12 (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t
-
-open Minimality.H29.Extent in
-/-- The open statement `StageGOpen29N` with the extra hypothesis `¬ RimCert12 N` (it replaces `¬ RimCert N`). -/
-def StageGOpen29P : Prop :=
-  ∀ {x : Fin 7 → ℝ³} {N : NF29 x}, IsNopert (univ.image x) → CapSandwichHole29 N →
-    ForwardArcResidual29 N → WallAdjacentResidual29 N → ¬ StageGCells N → EdgeTieResid N → N.t < 1 →
-      N.a2 + N.h2 ≤ 1 → ¬ RegionSlidePerp N → ¬ RegionExtent N → ¬ RimCert12 N → False
-
-open Minimality.H29.Extent in
-theorem stageGOpen29N_of_P (hP : StageGOpen29P) : StageGOpen29N := by
-  intro x N hI hS hA hW hC hT ht ha hR hE
-  by_cases hX : RimCert12 N
-  · have hD := hS.1.1.stageGDomain
-    exact rim_cert12_false N hI hD.ha2 hD.hb0 hD.hOB (a := -N.a0) (b := N.b0) (h := N.h0) (c := -N.a2)
-      (e := -N.b2) (k := N.h2) (s := N.s) (t := N.t) ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩ hX
-  · exact hP hI hS hA hW hC hT ht ha hR hE hX
 
 end Minimality.H29.RimCerts12

@@ -8,7 +8,7 @@ open scoped RealInnerProductSpace
 open Finset Matrix Minimality Minimality.H21 Minimality.H24K.SAT Minimality.T24.SAT Minimality.T24.Stmt
 open Minimality.T24.Corner Minimality.T24.Kenobi Minimality.T24.Sym
 open Minimality.TailK2Close Minimality.MidAssembly
-open Minimality.HeadCE1Proof Minimality.GenQuad
+open Minimality.GenQuad
 open Minimality.RimCell Minimality.CoverOB1 Minimality.TailR0Cells Minimality.Frame
 open Minimality.FootView012
 

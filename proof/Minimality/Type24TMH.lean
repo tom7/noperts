@@ -68,34 +68,6 @@ theorem cR3_inj : Function.Injective cR3 := by
   intro a b hab
   fin_cases a <;> fin_cases b <;> first | rfl | simp_all [cR3]
 
-/-- `R1` normal vector `ρ₁ = -(n012 × n0345)` where `n0345 = n(0, 3, 4)`. -/
-def rhoR1 (Y : Fin 7 → Fin 3 → ℝ) : Fin 3 → ℝ :=
-  -cross3 (nrm Y 0 1 2) (nrm Y 0 3 4)
-
-/-- `R1` support direction `σ₁ = -(n016 × n023)`. -/
-def sigR1 (Y : Fin 7 → Fin 3 → ℝ) : Fin 3 → ℝ :=
-  -cross3 (nrm Y 0 1 6) (nrm Y 0 2 3)
-
-/-- `R2` normal vector `ρ₂ = -(n025 × n0345)`. -/
-def rhoR2 (Y : Fin 7 → Fin 3 → ℝ) : Fin 3 → ℝ :=
-  -cross3 (nrm Y 0 2 5) (nrm Y 0 3 4)
-
-/-- `R2` support direction `σ₂ = +(n016 × n023) = -σ₁`. -/
-def sigR2 (Y : Fin 7 → Fin 3 → ℝ) : Fin 3 → ℝ :=
-  cross3 (nrm Y 0 1 6) (nrm Y 0 2 3)
-
-/-- `R3` normal vector `ρ₃ = -(n016 × n235)`. -/
-def rhoR3 (Y : Fin 7 → Fin 3 → ℝ) : Fin 3 → ℝ :=
-  -cross3 (nrm Y 0 1 6) (nrm Y 2 3 5)
-
-/-- `R3'` normal vector `ρ₃' = -(n016 × n025)`. -/
-def rhoR3p (Y : Fin 7 → Fin 3 → ℝ) : Fin 3 → ℝ :=
-  -cross3 (nrm Y 0 1 6) (nrm Y 0 2 5)
-
-/-- `R3` and `R3'` support direction `σ₃ = -(n016 × n0345)`. -/
-def sigR3 (Y : Fin 7 → Fin 3 → ℝ) : Fin 3 → ℝ :=
-  -cross3 (nrm Y 0 1 6) (nrm Y 0 3 4)
-
 /-! ### 1. Step 1: Pure cofactor identity `tmh_planar` -/
 
 /-! ### 2. Step 2: `DualOK` from two signs and `ob1_frame_cover` (`tmhCert_A_of_signs`) -/
@@ -103,64 +75,5 @@ def sigR3 (Y : Fin 7 → Fin 3 → ℝ) : Fin 3 → ℝ :=
 /-! ### 3. Step 3: Depth consequences of `Φ_A < 0` / `Φ_B < 0` and `R1`'s `r23v6 ↔ Φ_A ≤ 0` -/
 
 /-! ### 4. Step 4: Signs and certificates on cell `A+` (`A1 = {R1, R2, R3}` and `A2 = {R1, R2, R3'}`) -/
-
-private theorem tmh_in_plane_016 {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 0) :
-    let Y := frameY x 1 0 2 6
-    sigR1 Y 1 = 0 ∧ sigR3 Y 1 = 0 ∧ rhoR3 Y 1 = 0 ∧ rhoR3p Y 1 = 0 ∧ sigR2 Y = (-1 : ℝ) • sigR1 Y := by
-  intro Y
-  have Y0 := frameY_0 hE
-  have Y1 : frameY x 1 0 2 6 1 = ![0, 0, 0] := frameY_1
-  have Y6 := frameY_6 hE
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩
-  · dsimp only [Y, sigR1, nrm, cross3]
-    rw [Y0, Y1, Y6]
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val,
-      Pi.neg_apply, Pi.sub_apply]; ring
-  · dsimp only [Y, sigR3, nrm, cross3]
-    rw [Y0, Y1, Y6]
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val,
-      Pi.neg_apply, Pi.sub_apply]; ring
-  · dsimp only [Y, rhoR3, nrm, cross3]
-    rw [Y0, Y1, Y6]
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val,
-      Pi.neg_apply, Pi.sub_apply]; ring
-  · dsimp only [Y, rhoR3p, nrm, cross3]
-    rw [Y0, Y1, Y6]
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val,
-      Pi.neg_apply, Pi.sub_apply]; ring
-  · ext i
-    dsimp only [Y, sigR1, sigR2, nrm, cross3]
-    simp only [Pi.smul_apply, Pi.neg_apply]
-    ring
-
-private theorem fin3_cases (i : Fin 3) : i = 0 ∨ i = 1 ∨ i = 2 := by
-  fin_cases i <;> [exact Or.inl rfl; exact Or.inr (Or.inl rfl); exact Or.inr (Or.inr rfl)]
-
-private theorem tmh_vecs {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 0) :
-    let Y := frameY x 1 0 2 6
-    rhoR1 Y = ![-Y 3 2 * (Y 4 0 - 1) + Y 4 2 * (Y 3 0 - 1), Y 3 1 * Y 4 2 - Y 4 1 * Y 3 2, 0] ∧
-    sigR1 Y = ![Y 3 0 + Y 3 1 - 1, 0, Y 3 2] ∧
-    rhoR2 Y =
-      ![Y 5 2 * (Y 3 1 * (Y 4 0 - 1) - Y 4 1 * (Y 3 0 - 1)) -
-          (Y 3 2 * (Y 4 0 - 1) - Y 4 2 * (Y 3 0 - 1)) * (Y 5 0 + Y 5 1 - 1),
-        -Y 5 2 * (Y 3 1 * (Y 4 0 - 1) - Y 4 1 * (Y 3 0 - 1)) +
-          (Y 3 1 * Y 4 2 - Y 4 1 * Y 3 2) * (Y 5 0 + Y 5 1 - 1),
-        Y 5 2 * (Y 3 1 * Y 4 2 - Y 4 1 * Y 3 2 - Y 3 2 * (Y 4 0 - 1) + Y 4 2 * (Y 3 0 - 1))] ∧
-    rhoR3 Y = ![-Y 3 0 * (Y 5 1 - 1) + Y 5 0 * (Y 3 1 - 1), 0,
-      -Y 3 2 * (Y 5 1 - 1) + Y 5 2 * (Y 3 1 - 1)] ∧
-    rhoR3p Y = ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2] ∧
-    sigR3 Y = ![Y 3 1 * (Y 4 0 - 1) - Y 4 1 * (Y 3 0 - 1), 0, Y 3 1 * Y 4 2 - Y 4 1 * Y 3 2] := by
-  intro Y
-  have Y0 := frameY_0 hE
-  have Y1 : frameY x 1 0 2 6 1 = ![0, 0, 0] := frameY_1
-  have Y2 := frameY_2 hE
-  have Y6 := frameY_6 hE
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-  · ext i
-    rcases fin3_cases i with rfl | rfl | rfl <;>
-    · dsimp only [Y, rhoR1, sigR1, rhoR2, rhoR3, rhoR3p, sigR3, nrm, cross3]
-      simp only [Pi.neg_apply, Pi.sub_apply, Y0, Y1, Y2, Y6,
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
-      ring
 
 end Minimality.T24.TMH

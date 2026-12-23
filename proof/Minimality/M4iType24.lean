@@ -283,29 +283,4 @@ theorem e12_sym {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
 
 open Minimality.T24.A15
 
-private theorem fac3_lin' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    (-F.f 3 (x 1)) * nC x = (F.f 3 (x 6) - F.f 3 (x 1)) * D45 x := by
-  have f3_0 : F.f 3 (x 0) = 0 := F.zero 3 0 (by decide)
-  have f3_4 : F.f 3 (x 4) = 0 := F.zero 3 4 (by decide)
-  have f3_5 : F.f 3 (x 5) = 0 := F.zero 3 5 (by decide)
-  have ev4 := fac_eval F 3 4
-  have ev5 := fac_eval F 3 5
-  rw [f3_4, f3_0] at ev4
-  rw [f3_5, f3_0] at ev5
-  dsimp [nC, D45]
-  linear_combination oblX2 x 5 * ev4 - oblX2 x 4 * ev5
-
-private theorem hrep0' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (v : Fin 7) :
-    x v - x 0 = (oblX0 x v - 1) • (x 0 - x 1) + oblX2 x v • (x 2 - x 1) + oblX6 x v • (x 6 - x 1) := by
-  have T := type24OfFac F
-  calc x v - x 0 = (x v - x 1) - (x 0 - x 1) := by abel
-    _ = (oblX0 x v • (x 0 - x 1) + oblX2 x v • (x 2 - x 1) + oblX6 x v • (x 6 - x 1)) -
-        (x 0 - x 1) := by rw [T.rep v]; abel
-    _ = _ := by module
-
-private theorem hrep1' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (v : Fin 7) :
-    x v - x 1 = oblX0 x v • (x 0 - x 1) + oblX2 x v • (x 2 - x 1) + oblX6 x v • (x 6 - x 1) := by
-  have T := type24OfFac F
-  rw [T.rep v]; abel
-
 end Minimality.T24.A19

@@ -19,7 +19,7 @@ open scoped RealInnerProductSpace Topology
 open Finset Filter
 open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
 open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
-open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.H29.Extent Minimality.ArcView
+open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.ArcView
 
 namespace Minimality.H29.EndgameTie
 open Minimality.H29.Edge34 Minimality.H29.Transport
@@ -58,10 +58,6 @@ private lemma ev_pos3 {A B C D : ℝ}
     rw [e0]; exact mul_pos (pow_pos hε 3) h
 
 /-! ### Helper: orthonormal frame cross product and triple product -/
-
-private lemma inner_eq_coords (u v : ℝ³) :
-    ⟪u, v⟫ = u 0 * v 0 + u 1 * v 1 + u 2 * v 2 := by
-  simp [PiLp.inner_apply, Fin.sum_univ_three]; ring
 
 private lemma cross_basis (e1 e2 : ℝ³) (h11 : ⟪e1, e1⟫ = 1) (h22 : ⟪e2, e2⟫ = 1) (h12 : ⟪e1, e2⟫ = 0) :
     let e3 := cross e1 e2

@@ -18,7 +18,7 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
 open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
-open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.H29.Extent Minimality.ArcView
+open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.ArcView
 
 namespace Minimality.H29.Edge34
 
@@ -120,66 +120,9 @@ theorem row_B (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 
     · nlinarith
   · left; simp [sg34, ffp]; nlinarith
 
-theorem caseA_falseB (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hOB : OB6 x)
-    {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (R : Region34B a b h c e k s t)
-    (hC : 0 ≤ ⟪x 5 - x 6, x 3 - x 4⟫) (h05 : ⟪x 0 - x 5, x 3 - x 4⟫ ≤ 0) : False := by
-  have r := row_B N hN ha2 hb0 L H R
-  have hs1 : 0 < s - 1 := sub_pos.2 R.hs
-  have d1 := diff_Y N L 0 5
-  simp [rimCpt] at d1
-  rw [← neg_sub (x 0) (x 5)] at d1
-  have hD : 0 < (a - h) * t - (1 - b) * (s - 1) := by linarith [R.hD4]
-  have e1 : Y N 0 ((a - h) * t - (1 - b) * (s - 1)) 0 =
-      (s - 1) • Y N (-a) (b - 1) h + Y N (a * (s - 1)) (t * (a - h)) (-(h * (s - 1))) := by unfold Y; module
-  have k1 : 0 ≤ ⟪x 3 - x 4, Y N 0 ((a - h) * t - (1 - b) * (s - 1)) 0⟫ := by
-    rw [e1, d1, inner_add_right, real_inner_smul_right, inner_neg_right, real_inner_comm (x 0 - x 5) (x 3 - x 4)]
-    exact add_nonneg (mul_nonneg hs1.le (by linarith)) r
-  have f8 : ffp a b h c e k s t 0 ((a - h) * t - (1 - b) * (s - 1)) 0 8 = -(s * ((a - h) * t - (1 - b) * (s - 1))) := by
-    simp [ffp]; ring
-  have f7 : ffp a b h c e k s t 0 ((a - h) * t - (1 - b) * (s - 1)) 0 7 = (s - 1) * ((a - h) * t - (1 - b) * (s - 1)) := by
-    simp [ffp]; ring
-  have p8 := mul_pos H.hs hD
-  refine absurd k1 (not_le.2 (sep N hOB L H le_rfl (by rw [f8]; linarith) (Or.inr (by rw [f8]; linarith)) ?_))
-  rw [f7]; exact mul_nonneg (mul_pos hs1 hD).le hC
-
-theorem caseB_falseB (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hOB : OB6 x)
-    {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (R : Region34B a b h c e k s t)
-    (hC : ⟪x 5 - x 6, x 3 - x 4⟫ ≤ 0) (h20 : ⟪x 2 - x 0, x 3 - x 4⟫ ≤ 0) : False := by
-  have r := row_B N hN ha2 hb0 L H R
-  have hs1 : 0 < s - 1 := sub_pos.2 R.hs
-  have d1 := diff_Y N L 2 0
-  simp [rimCpt] at d1
-  rw [← neg_sub (x 2) (x 0)] at d1
-  have hβ : 0 < h * (s - 1) := mul_pos H.hh hs1
-  have e1 : Y N ((k * a - h * c) * (s - 1)) ((k - h) * (t * (a - h)) - h * (s - 1) * (e + b)) 0 =
-      (h * (s - 1)) • Y N (-c + a) (-e - b) (k - h) + (k - h) • Y N (a * (s - 1)) (t * (a - h)) (-(h * (s - 1))) := by
-    unfold Y; module
-  have k1 : 0 ≤ ⟪x 3 - x 4, Y N ((k * a - h * c) * (s - 1)) ((k - h) * (t * (a - h)) - h * (s - 1) * (e + b)) 0⟫ := by
-    rw [e1, d1, inner_add_right, real_inner_smul_right, real_inner_smul_right, inner_neg_right,
-      real_inner_comm (x 2 - x 0) (x 3 - x 4)]
-    exact add_nonneg (mul_nonneg hβ.le (by linarith)) (mul_nonneg (sub_nonneg.2 R.hk) r)
-  have f8 : ffp a b h c e k s t ((k * a - h * c) * (s - 1)) ((k - h) * (t * (a - h)) - h * (s - 1) * (e + b)) 0 8 =
-      -((1 - t) * ((k * a - h * c) * (s - 1)) + s * ((k - h) * (t * (a - h)) - h * (s - 1) * (e + b))) := by simp [ffp]; ring
-  have f7 : ffp a b h c e k s t ((k * a - h * c) * (s - 1)) ((k - h) * (t * (a - h)) - h * (s - 1) * (e + b)) 0 7 =
-      (h * (s - 1)) * ((t * (1 + c - k) - (s - 1) * e) - (t * a + (s - 1) * b - t * h + t)) := by simp [ffp]; ring
-  have hG := R.hG
-  refine absurd k1 (not_le.2 (sep N hOB L H le_rfl (by rw [f8]; linarith) (Or.inr (by rw [f8]; linarith)) ?_))
-  refine mul_nonneg_of_nonpos_of_nonpos ?_ hC
-  rw [f7]; exact mul_nonpos_of_nonneg_of_nonpos hβ.le (by linarith [R.hN])
-
 /-- The region is not empty (an open shape of the sample, rounded). -/
 example : Region34B (209/2) (1/2) (1/4) (455/4) (1/2) (1) (307/2) (3/4) := by
   constructor <;> norm_num [D3]
-
-def Region34BN (N : NF29 x) : Prop := Region34B (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t
-
-theorem region34B_false (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hOB : OB6 x)
-    (R : Region34BN N) : False := by
-  have L : Lt N (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
-  have H := cvx_of N ha2 hb0
-  rcases cases34 N hN hOB R.hL (by nlinarith [R.hM]) with ⟨hC, h05⟩ | ⟨hC, h20⟩
-  · exact caseA_falseB N hN ha2 hb0 hOB L H R hC h05
-  · exact caseB_falseB N hN ha2 hb0 hOB L H R hC h20
 
 end geom
 end Minimality.H29.Edge34

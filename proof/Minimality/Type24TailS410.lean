@@ -52,10 +52,6 @@ def nu410 (Y : Fin 7 → Fin 3 → ℝ) (j : ZMod 4) : Fin 3 → ℝ :=
 def rho410 (Y : Fin 7 → Fin 3 → ℝ) : Fin 3 → ℝ :=
   cross3 (cross3 (Y 2 - Y 0) (Y 1 - Y 0)) (cross3 (Y 3 - Y 2) (Y 6 - Y 2))
 
-/-- Symbolic `σ` for `T89` (`0234|02v1x23v6+|+n0x(+n0x-n2)`, Support 410). -/
-def sig410 (Y : Fin 7 → Fin 3 → ℝ) : Fin 3 → ℝ :=
-  cross3 (nu410 Y 0) (cross3 (nu410 Y 0) (-(nu410 Y 2)))
-
 private theorem rho410_eq (Y : Fin 7 → Fin 3 → ℝ)
     (h0 : Y 0 = ![1, 0, 0]) (h1 : Y 1 = ![0, 0, 0])
     (h2 : Y 2 = ![0, 1, 0]) (h6 : Y 6 = ![0, 0, 1]) :
@@ -97,41 +93,6 @@ private theorem zc4 (i : ZMod 4) : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 := by
     | exact Or.inr (Or.inl rfl)
     | exact Or.inr (Or.inr (Or.inl rfl))
     | exact Or.inr (Or.inr (Or.inr rfl))
-
-private theorem c410_eval :
-    (c410 0 = 0) ∧ (c410 1 = 2) ∧ (c410 2 = 3) ∧ (c410 3 = 4) := by decide
-
-private theorem pairG_pivC_pos_of_circuit410 {x : Fin 7 → ℝ³} (ρ σ : Fin 3 → ℝ)
-    (Ra3 Rb0 Rha0 Rha1 : Fin 3 → Fin 3 → ℝ)
-    (d ca3 cb0 cha0 cha1 : ℝ) (hd : 0 < d) (hca3 : 0 ≤ ca3) (hcb0 : 0 < cb0)
-    (hcha0 : 0 ≤ cha0) (hcha1 : 0 ≤ cha1)
-    (hid : ∀ a b : Fin 3, d * pivC ρ σ a b + ca3 * Ra3 a b + (d * cb0) * Rb0 a b -
-      cha0 * Rha0 a b - cha1 * Rha1 a b = 0)
-    (ha3 : pairG (frameGram x 1 0 2 6) Ra3 ≤ 0)
-    (hb0 : pairG (frameGram x 1 0 2 6) Rb0 < 0)
-    (hha0 : 0 ≤ pairG (frameGram x 1 0 2 6) Rha0)
-    (hha1 : 0 ≤ pairG (frameGram x 1 0 2 6) Rha1) :
-    0 < pairG (frameGram x 1 0 2 6) (pivC ρ σ) := by
-  have hsum : d * pairG (frameGram x 1 0 2 6) (pivC ρ σ) +
-      ca3 * pairG (frameGram x 1 0 2 6) Ra3 +
-      (d * cb0) * pairG (frameGram x 1 0 2 6) Rb0 -
-      cha0 * pairG (frameGram x 1 0 2 6) Rha0 -
-      cha1 * pairG (frameGram x 1 0 2 6) Rha1 = 0 := by
-    simp only [pairG, Fin.sum_univ_three]
-    have e00 := hid 0 0; have e01 := hid 0 1; have e02 := hid 0 2
-    have e10 := hid 1 0; have e11 := hid 1 1; have e12 := hid 1 2
-    have e20 := hid 2 0; have e21 := hid 2 1; have e22 := hid 2 2
-    linear_combination frameGram x 1 0 2 6 0 0 * e00 + frameGram x 1 0 2 6 0 1 * e01 +
-      frameGram x 1 0 2 6 0 2 * e02 + frameGram x 1 0 2 6 1 0 * e10 +
-      frameGram x 1 0 2 6 1 1 * e11 + frameGram x 1 0 2 6 1 2 * e12 +
-      frameGram x 1 0 2 6 2 0 * e20 + frameGram x 1 0 2 6 2 1 * e21 +
-      frameGram x 1 0 2 6 2 2 * e22
-  have hneg : (d * cb0) * pairG (frameGram x 1 0 2 6) Rb0 < 0 :=
-    mul_neg_of_pos_of_neg (mul_pos hd hcb0) hb0
-  have h1 : ca3 * pairG (frameGram x 1 0 2 6) Ra3 ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hca3 ha3
-  have h2 : 0 ≤ cha0 * pairG (frameGram x 1 0 2 6) Rha0 := mul_nonneg hcha0 hha0
-  have h3 : 0 ≤ cha1 * pairG (frameGram x 1 0 2 6) Rha1 := mul_nonneg hcha1 hha1
-  nlinarith
 
 /-! ### 2. `CUT A` from `0 ≤ PhiA Y` and `S410Open` -/
 

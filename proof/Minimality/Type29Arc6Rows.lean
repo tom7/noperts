@@ -62,38 +62,9 @@ theorem BG_tilt (N : NF29 x) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) 
 
 /-! ### The certificate lemma (pure algebra) -/
 
-/-- A linear form in `UU, BB, CC, UB, UC, BC` with the given coefficients. -/
-def lin6 (c : Fin 6 → ℝ) (UU BB CC UB UC BC : ℝ) : ℝ :=
-  c 0 * UU + c 1 * BB + c 2 * CC + c 3 * UB + c 4 * UC + c 5 * BC
-
 /-- The coefficients of `lfrm α β γ u q r`. -/
 def lfc (α β γ u q r : ℝ) : Fin 6 → ℝ :=
   ![α * u, β * q, γ * r, α * q + β * u, α * r + γ * u, β * r + γ * q]
-
-/-- **Certificate, forms `≤ 0`** (the convention of `lfrm`, `row_frame`): the same with all signs reversed. -/
-theorem cert_general_le {ι : Type*} (s : Finset ι) (c : ι → Fin 6 → ℝ) (μ : ι → ℝ) {UU BB CC UB UC BC : ℝ}
-    (hμ : ∀ i ∈ s, 0 ≤ μ i) (hF : ∀ i ∈ s, lin6 (c i) UU BB CC UB UC BC ≤ 0)
-    (hUU : 0 < UU) (hBB : 0 < BB) (hCC : 0 < CC) (hUB : UB ≤ 0) (hUC : UC ≤ 0) (hBC : BC ≤ 0)
-    (d0 : 0 ≤ ∑ i ∈ s, μ i * c i 0) (d1 : 0 ≤ ∑ i ∈ s, μ i * c i 1) (d2 : 0 ≤ ∑ i ∈ s, μ i * c i 2)
-    (hd : 0 < ∑ i ∈ s, μ i * c i 0 ∨ 0 < ∑ i ∈ s, μ i * c i 1 ∨ 0 < ∑ i ∈ s, μ i * c i 2)
-    (o3 : ∑ i ∈ s, μ i * c i 3 ≤ 0) (o4 : ∑ i ∈ s, μ i * c i 4 ≤ 0) (o5 : ∑ i ∈ s, μ i * c i 5 ≤ 0) : False := by
-  have key : ∑ i ∈ s, μ i * lin6 (c i) UU BB CC UB UC BC =
-      (∑ i ∈ s, μ i * c i 0) * UU + (∑ i ∈ s, μ i * c i 1) * BB + (∑ i ∈ s, μ i * c i 2) * CC +
-        (∑ i ∈ s, μ i * c i 3) * UB + (∑ i ∈ s, μ i * c i 4) * UC + (∑ i ∈ s, μ i * c i 5) * BC := by
-    simp only [lin6, mul_add, Finset.sum_add_distrib, Finset.sum_mul, mul_assoc]
-  have h0 : ∑ i ∈ s, μ i * lin6 (c i) UU BB CC UB UC BC ≤ 0 :=
-    Finset.sum_nonpos (fun i hi => mul_nonpos_of_nonneg_of_nonpos (hμ i hi) (hF i hi))
-  rw [key] at h0
-  have p0 := mul_nonneg d0 hUU.le
-  have p1 := mul_nonneg d1 hBB.le
-  have p2 := mul_nonneg d2 hCC.le
-  have p3 := mul_nonneg_of_nonpos_of_nonpos o3 hUB
-  have p4 := mul_nonneg_of_nonpos_of_nonpos o4 hUC
-  have p5 := mul_nonneg_of_nonpos_of_nonpos o5 hBC
-  rcases hd with h | h | h
-  · linarith [mul_pos h hUU]
-  · linarith [mul_pos h hBB]
-  · linarith [mul_pos h hCC]
 
 /-! ### The instance: `z3 ≤ z1` at the arc end `Q` -/
 

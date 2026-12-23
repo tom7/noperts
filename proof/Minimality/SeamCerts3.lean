@@ -37,119 +37,13 @@ noncomputable def c4N (D : P1Data) (T : TS) : ℝ :=
 noncomputable def c4Dn (D : P1Data) : ℝ :=
   2 * D.t * ((D.s - 1) * D.α) * c4c1 D + D.t * c4m1 D + D.c3 * c4h1 D - c4w D * D.q1
 noncomputable def c4n (D : P1Data) (T : TS) : ℝ := c4N D T / c4Dn D
-noncomputable def c4mC (D : P1Data) (T : TS) : ℝ := c4c0 D T + c4c1 D * c4n D T
 noncomputable def c4mha (D : P1Data) (T : TS) : ℝ := c4h0 D T + c4h1 D * c4n D T
 noncomputable def c4m43 (D : P1Data) (T : TS) : ℝ := c4m0 D T + c4m1 D * c4n D T
-noncomputable def c4mG (D : P1Data) (T : TS) : ℝ := c4k D * c4n D T
 
 /-- Sign literals of the T4 pattern `{h5, ha5, h43, OB02, G00, C}` (case C'). -/
 def C4Lits (D : P1Data) (T : TS) : Prop :=
   0 < D.dl ∧ D.dl < D.d0 ∧ 0 < sKe D ∧ (D.s - 1) * D.β < 1 ∧ 0 < c4Dn D ∧ 0 < c4N D T ∧
     0 ≤ c4m43 D T ∧ 0 ≤ c4mha D T
-
-theorem c4_atoms (D : P1Data) (T : TS) (hs : D.s - 1 ≠ 0) (hα : D.α ≠ 0)
-    (hC : cpC11 D ≠ 0) (ha1 : sa1 D ≠ 0) (hd : D.d0 - D.dl ≠ 0) :
-    cpC11 D * c4c0 D T = T.T11 ∧ cpC11 D * c4c1 D = c4rr D * D.e ^ 2 ∧
-    (D.d0 - D.dl) * c4h0 D T = T.T33 + D.t ^ 2 * c4c0 D T ∧
-    (D.d0 - D.dl) * c4h1 D = D.t ^ 2 * c4c1 D + c4rr D * D.q1 ^ 2 ∧
-    ((D.s - 1) * D.α) * c4m0 D T = -((D.s - 1) * D.α) ^ 2 * c4c0 D T - T.T22 ∧
-    ((D.s - 1) * D.α) * c4m1 D = -((D.s - 1) * D.α) ^ 2 * c4c1 D + c4u D ∧
-    c4rr D + c4k D = 1 ∧ c4u D = D.L0 ^ 2 * c4k D - D.L0 * D.L2 ∧
-    c4w D = 2 * D.L0 * c4k D - (D.L0 + D.L2) ∧ c4k D * sa1 D = sKe D := by
-  have hg : (D.s - 1) * D.α ≠ 0 := mul_ne_zero hs hα
-  have hL0 : D.L0 = D.L2 + D.dl := rfl
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · unfold c4c0; field_simp
-  · unfold c4c1; field_simp
-  · unfold c4h0; field_simp
-  · unfold c4h1; field_simp
-  · unfold c4m0; field_simp
-  · unfold c4m1; field_simp
-  · unfold c4rr c4k; field_simp; simp only [sa1, sKe, hL0]; ring
-  · unfold c4u c4k; field_simp; simp only [sa1, sKe, hL0]; ring
-  · unfold c4w c4k; field_simp; simp only [sa1, sKe, hL0]; ring
-  · unfold c4k; field_simp
-
-theorem c4_slots (D : P1Data) (T : TS) (hs : D.s - 1 ≠ 0) (hα : D.α ≠ 0) (hβ : D.β ≠ 0)
-    (hC : cpC11 D ≠ 0) (ha1 : sa1 D ≠ 0) (hd : D.d0 - D.dl ≠ 0) (hDn : c4Dn D ≠ 0)
-    (hT : D.α ^ 2 * T.T11 + D.α * D.β * T.T12 + D.β ^ 2 * T.T22 = 0) :
-    T.T11 = cpC11 D * c4mC D T + (-(D.e ^ 2)) * c4n D T + D.e ^ 2 * c4mG D T ∧
-    T.T22 = (-(D.s - 1) ^ 2 * D.α ^ 2) * c4mC D T + (-((D.s - 1) * D.α)) * c4m43 D T
-      + (-(D.L0 * D.L2)) * c4n D T + D.L0 ^ 2 * c4mG D T ∧
-    T.T33 = (-D.t ^ 2) * c4mC D T + (D.d0 - D.dl) * c4mha D T + (-(D.q1 ^ 2)) * c4n D T
-      + D.q1 ^ 2 * c4mG D T ∧
-    T.T12 = (D.s - 1) * D.α * (2 * (D.s - 1) * D.β - 1) * c4mC D T
-      + (D.s - 1) * D.β * c4m43 D T + (-((D.L0 + D.L2) * D.e)) * c4n D T
-      + 2 * D.e * D.L0 * c4mG D T ∧
-    T.T23 = 2 * D.t * ((D.s - 1) * D.α) * c4mC D T + D.c3 * c4mha D T + D.t * c4m43 D T
-      + ((D.L0 + D.L2) * D.q1) * c4n D T + (-(2 * D.L0 * D.q1)) * c4mG D T := by
-  obtain ⟨E1, E2, E3, E4, E5, E6, E8, E9, E10, E11⟩ := c4_atoms D T hs hα hC ha1 hd
-  have E7 : c4Dn D * c4n D T = c4N D T := by unfold c4n; field_simp
-  have s11 : T.T11 = cpC11 D * c4mC D T + (-(D.e ^ 2)) * c4n D T + D.e ^ 2 * c4mG D T := by
-    unfold c4mC c4mG
-    linear_combination (-1) * E1 - c4n D T * E2 - D.e ^ 2 * c4n D T * E8
-  have s22 : T.T22 = (-(D.s - 1) ^ 2 * D.α ^ 2) * c4mC D T + (-((D.s - 1) * D.α)) * c4m43 D T
-      + (-(D.L0 * D.L2)) * c4n D T + D.L0 ^ 2 * c4mG D T := by
-    unfold c4mC c4mG c4m43
-    linear_combination E5 + c4n D T * E6 + c4n D T * E9
-  have s33 : T.T33 = (-D.t ^ 2) * c4mC D T + (D.d0 - D.dl) * c4mha D T + (-(D.q1 ^ 2)) * c4n D T
-      + D.q1 ^ 2 * c4mG D T := by
-    unfold c4mC c4mG c4mha
-    linear_combination (-1) * E3 - c4n D T * E4 - D.q1 ^ 2 * c4n D T * E8
-  have s23 : T.T23 = 2 * D.t * ((D.s - 1) * D.α) * c4mC D T + D.c3 * c4mha D T + D.t * c4m43 D T
-      + ((D.L0 + D.L2) * D.q1) * c4n D T + (-(2 * D.L0 * D.q1)) * c4mG D T := by
-    unfold c4mC c4mG c4mha c4m43
-    unfold c4Dn c4N at E7
-    linear_combination (-1) * E7 - c4n D T * D.q1 * E10
-  refine ⟨s11, s22, s33, ?_, s23⟩
-  apply mul_left_cancel₀ (mul_ne_zero hα hβ)
-  unfold c4mG at s11 s22 ⊢
-  simp only [sa1, sKe, P1Data.L0, cpC11] at E11 s11 s22 ⊢
-  linear_combination hT - D.α ^ 2 * s11 - D.β ^ 2 * s22 - (D.α * D.e + D.β * (D.L2 + D.dl)) * c4n D T * E11
-
-theorem c4_pos (D : P1Data) (T : TS) (hs : 1 < D.s) (hβ : 0 < D.β) (hα : 0 < D.α)
-    (hT11 : 0 ≤ T.T11) (hL : C4Lits D T)
-    (hT : D.α ^ 2 * T.T11 + D.α * D.β * T.T12 + D.β ^ 2 * T.T22 = 0)
-    (H11 H22 H33 H12 H23 : ℝ)
-    (rC : 0 ≤ cpC11 D * H11 + (-(D.s - 1) ^ 2 * D.α ^ 2) * H22 + (-D.t ^ 2) * H33
-      + (D.s - 1) * D.α * (2 * (D.s - 1) * D.β - 1) * H12 + 2 * D.t * (D.s - 1) * D.α * H23)
-    (rha : 0 ≤ D.c3 * H23 + (D.d0 - D.dl) * H33)
-    (r43 : 0 ≤ (D.s - 1) * D.β * H12 - (D.s - 1) * D.α * H22 + D.t * H23)
-    (rOB : 0 ≤ -(D.e ^ 2 * H11 + D.q1 ^ 2 * H33 + (D.L0 + D.L2) * D.e * H12
-          + D.L0 * D.L2 * H22 - (D.L0 + D.L2) * D.q1 * H23))
-    (rG : 0 < D.e ^ 2 * H11 + 2 * D.e * D.L0 * H12 + D.L0 ^ 2 * H22 + D.q1 ^ 2 * H33
-          - 2 * D.L0 * D.q1 * H23) :
-    0 < TfS T H11 H22 H33 H12 H23 := by
-  obtain ⟨hdl, hdd, hKe, hsb, hDn, hN, h43', hha⟩ := hL
-  have hs' : D.s - 1 ≠ 0 := (sub_pos.2 hs).ne'
-  have h1 : 0 < 1 - (D.s - 1) * D.β := sub_pos.2 hsb
-  have hC11 : 0 < cpC11 D := mul_pos (mul_pos (sub_pos.2 hs) hβ) h1
-  have ha1 : 0 < sa1 D := by
-    have : sa1 D = sKe D + D.β * D.dl := by simp only [sa1, sKe, P1Data.L0]; ring
-    rw [this]; exact add_pos hKe (mul_pos hβ hdl)
-  obtain ⟨s1, s2, s3, s4, s5⟩ := c4_slots D T hs' hα.ne' hβ.ne' hC11.ne' ha1.ne'
-    (sub_pos.2 hdd).ne' hDn.ne' hT
-  have hn : 0 < c4n D T := div_pos hN hDn
-  have hrr : 0 ≤ c4rr D := div_nonneg (mul_nonneg hβ.le hdl.le) ha1.le
-  have hc0 : 0 ≤ c4c0 D T := div_nonneg hT11 hC11.le
-  have hc1 : 0 ≤ c4c1 D := div_nonneg (mul_nonneg hrr (sq_nonneg _)) hC11.le
-  have hmC : 0 ≤ c4mC D T := add_nonneg hc0 (mul_nonneg hc1 hn.le)
-  have hk : 0 < c4k D := div_pos hKe ha1
-  have hG : 0 < c4mG D T := mul_pos hk hn
-  have key : TfS T H11 H22 H33 H12 H23 =
-      c4mC D T * (cpC11 D * H11 + (-(D.s - 1) ^ 2 * D.α ^ 2) * H22 + (-D.t ^ 2) * H33
-        + (D.s - 1) * D.α * (2 * (D.s - 1) * D.β - 1) * H12 + 2 * D.t * (D.s - 1) * D.α * H23)
-      + c4mha D T * (D.c3 * H23 + (D.d0 - D.dl) * H33)
-      + c4m43 D T * ((D.s - 1) * D.β * H12 - (D.s - 1) * D.α * H22 + D.t * H23)
-      + c4n D T * (-(D.e ^ 2 * H11 + D.q1 ^ 2 * H33 + (D.L0 + D.L2) * D.e * H12
-          + D.L0 * D.L2 * H22 - (D.L0 + D.L2) * D.q1 * H23))
-      + c4mG D T * (D.e ^ 2 * H11 + 2 * D.e * D.L0 * H12 + D.L0 ^ 2 * H22 + D.q1 ^ 2 * H33
-          - 2 * D.L0 * D.q1 * H23) := by
-    unfold TfS
-    linear_combination H11 * s1 + H22 * s2 + H33 * s3 + H12 * s4 + H23 * s5
-  rw [key]
-  linarith [mul_nonneg hmC rC, mul_nonneg hha rha, mul_nonneg h43' r43, mul_nonneg hn.le rOB,
-    mul_pos hG rG]
 
 /-! ### Vector layer for G00 -/
 

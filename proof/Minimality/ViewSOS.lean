@@ -22,30 +22,6 @@ open Finset Matrix
 open scoped RealInnerProductSpace
 open Minimality Minimality.RimCell Minimality.T24.ResidueRows Minimality.TailRowsE
 
-private def trG (G M : Matrix (Fin 3) (Fin 3) ℝ) : ℝ :=
-  ∑ p : Fin 3, ∑ q : Fin 3, G p q * M p q
-
-private lemma trG_add (G M N : Matrix (Fin 3) (Fin 3) ℝ) :
-    trG G (M + N) = trG G M + trG G N := by
-  simp only [trG, Matrix.add_apply, mul_add, Finset.sum_add_distrib]
-
-private lemma trG_smul (G : Matrix (Fin 3) (Fin 3) ℝ) (c : ℝ) (M : Matrix (Fin 3) (Fin 3) ℝ) :
-    trG G (c • M) = c * trG G M := by
-  simp only [trG, Matrix.smul_apply, smul_eq_mul, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun p _ => Finset.sum_congr rfl fun q _ => by ring
-
-private lemma trG_sum {ι : Type*} (G : Matrix (Fin 3) (Fin 3) ℝ) (s : Finset ι)
-    (f : ι → Matrix (Fin 3) (Fin 3) ℝ) :
-    trG G (∑ i ∈ s, f i) = ∑ i ∈ s, trG G (f i) := by
-  induction s using Finset.cons_induction with
-  | empty => simp [trG]
-  | cons a s ha ih => rw [Finset.sum_cons, Finset.sum_cons, trG_add, ih]
-
-private lemma trG_vecMulVec (G : Matrix (Fin 3) (Fin 3) ℝ) (u v : Fin 3 → ℝ) :
-    trG G (Matrix.vecMulVec u v) = (G *ᵥ v) ⬝ᵥ u := by
-  simp only [trG, Matrix.vecMulVec_apply, dotProduct, Matrix.mulVec, Finset.sum_mul]
-  refine Finset.sum_congr rfl fun p _ => Finset.sum_congr rfl fun q _ => by ring
-
 /-- **Rank-1 two-view flip** (`fable213_REPORT213.md`, §3–4):
 if `w = -(α • ρ₁) + β • ρ₂` with `0 < α`, `0 < β`, `w ≠ 0`,
 `w` is a nonnegative combination of `PPRow` vectors at `ρ₁`, and
