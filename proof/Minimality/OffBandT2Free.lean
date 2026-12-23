@@ -54,7 +54,7 @@ theorem t2_core {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hs1
   have hY0 := H.hY0; have hY1 := H.hY1; have hY2 := H.hY2; have hY6 := H.hY6
   have a2 := H.a2
   exH at a2
-  refine ⟨by nlinarith, he, hX⟩
+  refine ⟨by linarith, he, hX⟩
 
 /-- `L2N` holds on the whole T2 domain (ring identity `e * gm + q (d+e+f-1)`). -/
 theorem l2n_of {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hs1 : 1 < s)
@@ -101,10 +101,10 @@ theorem p4ii_of {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hs1
   rcases hX.lt_or_eq with hXp | hX0
   · have hYneg : Yy < 0 := by
       by_contra hn; push Not at hn
-      nlinarith [mul_pos hs1p hXp, mul_nonneg ht.le hn]
+      linarith [mul_pos hs1p hXp, mul_nonneg ht.le hn]
     have hLpos : 0 < a*(e-1) - b*d := by
       have h1 : 0 < (d+e+f-1) * (a*(e-1) - b*d) := by
-        rw [hL]; nlinarith [mul_pos hde hXp, mul_pos (sub_pos.2 he) (neg_pos.2 hYneg)]
+        rw [hL]; linarith only [mul_pos hde hXp, mul_pos (sub_pos.2 he) (neg_pos.2 hYneg)]
       exact pos_of_mul_pos_right h1 hd.le
     have hgm' : 0 < (s*c+t*f - 1)*(d+e-1) - f*((1+s*(a-1)+t*(d-1)) + (s*b+t*e)) := by
       have : 0 < (s * c + t * f - 1) * (d + e - 1) - f * (1 + s * (a - 1) + t * (d - 1) + (s * b + t * e)) := hgm
@@ -126,7 +126,7 @@ theorem p4ii_of {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hs1
       · exact absurd h hd.ne'
       · exact h
     rw [hP0, hL0]
-    nlinarith [H.hst, mul_pos ht H.p50, mul_pos H.hst (sub_pos.2 he)]
+    linarith only [H.hst, mul_pos ht H.p50, mul_pos H.hst (sub_pos.2 he)]
 
 /-- `P4N(iii)`, no hypothesis on `p` versus `a`. -/
 theorem p4iii_of {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hs1 : 1 < s) :
@@ -145,7 +145,7 @@ theorem p4iii_of {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hs
     rw [key]
     have := mul_pos (sub_pos.2 hs1) H.f1
     have := mul_pos H.hst H.p52
-    nlinarith
+    linarith
   exact pos_of_mul_pos_right h1 hs0.le
 
 theorem p4iv_of {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hs1 : 1 < s) (hpa : Y 3 0 ≤ Y 4 0) :
@@ -160,7 +160,7 @@ theorem p4iv_of {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hs1
   rw [key]
   have h1 : 0 < Y 3 2 - Y 4 2 := by
     rw [e32]; nlinarith [mul_pos (sub_pos.2 hs1) H.p42, H.p52, H.ht]
-  nlinarith [mul_pos H.p40 h1, mul_nonneg H.p42.le (sub_nonneg.2 hpa)]
+  linarith only [mul_pos H.p40 h1, mul_nonneg H.p42.le (sub_nonneg.2 hpa)]
 
 theorem p4v_of {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hs1 : 1 < s) (hpa : Y 3 0 ≤ Y 4 0) :
     0 < -(Matrix.of ![Y 5 - Y 1, Y 6 - Y 1, Y 3 - Y 4]).det := by
@@ -173,8 +173,8 @@ theorem p4v_of {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hs1 
     ring
   rw [key]
   have h1 : 0 < Y 3 1 - Y 4 1 := by
-    rw [e31]; nlinarith [mul_pos (sub_pos.2 hs1) H.p41, H.p51, H.ht, mul_pos H.ht H.p51]
-  nlinarith [mul_pos H.p50 h1, mul_nonneg H.p51.le (sub_nonneg.2 hpa)]
+    rw [e31]; linarith only [mul_pos (sub_pos.2 hs1) H.p41, H.p51, H.ht, mul_pos H.ht H.p51]
+  linarith only [mul_pos H.p50 h1, mul_nonneg H.p51.le (sub_nonneg.2 hpa)]
 
 theorem p4N_of {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hs1 : 1 < s)
     (hσ : sigB Y s t = 0) (hτ : 0 ≤ tauB Y s t) (hA4 : 1 < Y 4 0 + Y 4 2)
@@ -187,9 +187,9 @@ theorem exists_M598 {A F b g : ℝ} (hA : 0 < A) (hF : 0 < F) (hb : 0 < b) :
     ∃ M : ℝ, 0 < M * A - b ∧ 0 < M * F + g := by
   refine ⟨(b + |g| + 1) / A + (|g| + 1) / F, ?_, ?_⟩
   · rw [add_mul, div_mul_cancel₀ _ hA.ne']
-    nlinarith [abs_nonneg g, mul_pos (div_pos (by linarith [abs_nonneg g] : 0 < |g| + 1) hF) hA]
+    linarith only [abs_nonneg g, mul_pos (div_pos (by linarith [abs_nonneg g] : 0 < |g| + 1) hF) hA]
   · rw [add_mul, div_mul_cancel₀ _ hF.ne']
-    nlinarith [abs_nonneg g, neg_abs_le g, mul_pos (div_pos (by linarith [abs_nonneg g] : 0 < b + |g| + 1) hA) hF]
+    linarith only [abs_nonneg g, neg_abs_le g, mul_pos (div_pos (by linarith [abs_nonneg g] : 0 < b + |g| + 1) hA) hF]
 
 open Minimality.HeadRowsC0234 in
 set_option maxHeartbeats 4000000 in
@@ -309,7 +309,7 @@ theorem l8_Y' {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hA4 :
     by_contra hn
     push Not at hn
     unfold gmB at hgm
-    nlinarith [mul_nonneg (sub_nonneg.2 hn) (show 0 ≤ Y 5 0 + Y 5 1 - 1 by linarith),
+    linarith [mul_nonneg (sub_nonneg.2 hn) (show 0 ≤ Y 5 0 + Y 5 1 - 1 by linarith),
       mul_pos H.p52 (add_pos H.p30 H.p31)]
   have hA4' : 0 < Y 4 0 + Y 4 2 - 1 := by linarith
   have hdgY : dg Y < 0 := hdg
@@ -337,11 +337,11 @@ theorem l8_Y' {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hA4 :
   have hAW : Y 4 1 * Y 3 0 < (Y 4 0 + Y 4 2 - 1) * (Y 3 1 + Y 3 2 - 1) := by
     rw [e30, e31, e32]
     rw [e32] at hr0
-    nlinarith [mul_pos hA4' hr0, mul_pos H.p41 hr0]
+    linarith [mul_pos hA4' hr0, mul_pos H.p41 hr0]
   have h42 : Y 4 2 * dg Y < Y 3 2 * (-dB2 Y) := by
     have h1 := mul_pos H.p42 (neg_pos.2 hdgY)
     have h2 := mul_pos H.p32 (neg_pos.2 hdB2)
-    nlinarith
+    linarith
   have h52 : Y 5 2 * dg Y ≤ Y 3 2 * ((-dB2 Y) - (-dB5 Y)) := by
     unfold dg dB2 dB5
     exG
@@ -522,7 +522,7 @@ theorem p4_pgt_Y {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hs
   rw [e30] at hpa'
   exF at d5 g2
   have hx4 : 0 < (Y 4 0)*s - (Y 4 0) + (Y 4 1)*s - (Y 4 1) + (Y 4 2)*s - (Y 4 2) + (Y 5 0)*t + (Y 5 1)*t + (Y 5 2)*t - s - t + 1 := by
-    nlinarith [mul_pos (sub_pos.2 hs1) (show 0 < Y 4 0 + Y 4 1 + Y 4 2 - 1 by linarith [H.p41]), mul_pos H.ht hdef]
+    linarith only [mul_pos (sub_pos.2 hs1) (show 0 < Y 4 0 + Y 4 1 + Y 4 2 - 1 by linarith [H.p41]), mul_pos H.ht hdef]
   exact label7_of_not_rupert H (sub_pos.2 hs1) (by linarith) (by linarith [hX', hYn, d5]) hx4
     (by linarith) E hE hnot
 
@@ -560,7 +560,7 @@ theorem l5_of_T2_le (hdom : CoreRestDomain x F s t) (hT : Tail x) (hL : 0 ≤ La
   have hvec : (Y 4 0 + Y 4 2 - 1) • rayS5 Y = (Y 5 0 * Y 3 2 - Y 5 2 * Y 3 0) •
       ![Y 4 0 + Y 4 2 - 1, Y 4 1, 0] := by
     unfold gam46 at h
-    funext k; fin_cases k <;> simp [rayS5] <;> nlinarith [h]
+    funext k; fin_cases k <;> simp [rayS5] <;> linarith only [h]
   have hpr : (Y 4 0 + Y 4 2 - 1) * pr (Gm x) (sigS5 Y) (rayS5 Y) =
       (Y 5 0 * Y 3 2 - Y 5 2 * Y 3 0) * pr (Gm x) (Y 3 - Y 4) ![Y 4 0 + Y 4 2 - 1, Y 4 1, 0] := by
     unfold pr

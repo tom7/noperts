@@ -144,7 +144,7 @@ theorem e64v5 (H : Facts Y s t) (hDel : 0 < DelG Y) (h5 : dD Y 5 < dD Y 0) :
     have hq6 : 0 < -cK Y 6 := neg_pos.mpr H.c6
     have := mul_pos (mul_pos hd4 hq6) (sub_pos.mpr h5)
     have := mul_pos hd5 hDel
-    nlinarith
+    linarith
   exact (mul_pos_iff_of_pos_left H.d0).mp hp
 theorem e40v1 (H : Facts Y s t) (hDel : 0 < DelG Y) (hWD : 0 < WDG Y) (hW : 0 < Y 3 1 + Y 3 2 - 1)
     (h4 : dD Y 4 ≤ dD Y 0) :
@@ -152,7 +152,7 @@ theorem e40v1 (H : Facts Y s t) (hDel : 0 < DelG Y) (hWD : 0 < WDG Y) (hW : 0 < 
   have hp : 0 < dD Y 0 * ((dD Y 0 - dD Y 4) * (cK Y 1 - cK Y 4) - (0 - cK Y 4) * (dD Y 1 - dD Y 4)) := by
     rw [I40v1 H]
     have := mul_nonneg (sub_nonneg.mpr h4) hWD.le
-    nlinarith [mul_pos hW hDel]
+    linarith [mul_pos hW hDel]
   exact (mul_pos_iff_of_pos_left H.d0).mp hp
 
 end G
@@ -192,33 +192,33 @@ theorem k02G_closure {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
     simp only [yK02_0, yK02_0p, yK02_0q, yK02_1, yK02_1p, yK02_1q, yK02_2, yK02_2p, yK02_2q,
       yK02_3, yK02_3p, yK02_3q]
   -- edge 02
-  · refine Or.inl ?_; simp only [cell_valG, cK0, cK2, cK5, dD2, dD3, dD6]; nlinarith [mul_pos hd0 nq1]
-  · refine Or.inl ?_; simp only [cell_valG, cK0, cK2, cK5, dD2, dD3, dD6]; nlinarith [mul_pos hd0 nq3]
-  · refine Or.inl ?_; simp only [cell_valG, cK0, cK2, cK5, dD2, dD3, dD6]; nlinarith [mul_pos hd0 nq4]
+  · refine Or.inl ?_; simp only [cell_valG, cK0, cK2, cK5, dD2, dD3, dD6]; linarith only [mul_pos hd0 nq1]
+  · refine Or.inl ?_; simp only [cell_valG, cK0, cK2, cK5, dD2, dD3, dD6]; linarith only [mul_pos hd0 nq3]
+  · refine Or.inl ?_; simp only [cell_valG, cK0, cK2, cK5, dD2, dD3, dD6]; linarith only [mul_pos hd0 nq4]
   · refine Or.inr ⟨?_, ?_⟩
     · simp only [cell_valG, cK0, cK2, cK5, dD2, dD3, dD6]; ring
     · rw [dirA]; exact nq1
-  · refine Or.inl ?_; simp only [cell_valG, cK0, cK2, cK5, dD2, dD3, dD6]; nlinarith [mul_pos hd0 nq6]
+  · refine Or.inl ?_; simp only [cell_valG, cK0, cK2, cK5, dD2, dD3, dD6]; linarith only [mul_pos hd0 nq6]
   -- edge 26
-  · refine Or.inl ?_; simp only [cell_valG, cK0, cK2, cK5, dD2, dD3, dD6]; nlinarith [mul_pos hd0 nq6]
-  · refine Or.inl ?_; simp only [cell_valG, cK0, cK2, cK5, dD2, dD3, dD6]; nlinarith [mul_pos hd1 nq6]
+  · refine Or.inl ?_; simp only [cell_valG, cK0, cK2, cK5, dD2, dD3, dD6]; linarith only [mul_pos hd0 nq6]
+  · refine Or.inl ?_; simp only [cell_valG, cK0, cK2, cK5, dD2, dD3, dD6]; linarith only [mul_pos hd1 nq6]
   · refine Or.inr ⟨?_, ?_⟩
     · simp only [cell_valG, cK0, cK2, cK5, dD2, dD3, dD6]; ring
     · rw [dirB]; exact hd1
-  · refine Or.inl ?_; simp only [cell_valG, cK0, cK2, cK5, dD2, dD3, dD6]; nlinarith [mul_pos hd4 nq6]
-  · refine Or.inl ?_; simp only [cell_valG, cK0, cK2, cK5, dD2, dD3, dD6]; nlinarith [mul_pos hd5 nq6]
+  · refine Or.inl ?_; simp only [cell_valG, cK0, cK2, cK5, dD2, dD3, dD6]; linarith only [mul_pos hd4 nq6]
+  · refine Or.inl ?_; simp only [cell_valG, cK0, cK2, cK5, dD2, dD3, dD6]; linarith only [mul_pos hd5 nq6]
   -- edge 64
   · refine Or.inl ?_; simp only [cell_valG, cK0, cK2, cK5, dD2, dD3, dD6]; linarith
   · refine Or.inl ?_; simp only [cell_valG, cK0, cK2, cK5, dD2, dD3, dD6]; linarith
-  · refine Or.inl ?_; simp only [cell_valG, cK0, cK2, cK5, dD2, dD3, dD6]; nlinarith [mul_pos hd4 nq6]
-  · refine Or.inl ?_; simp only [cell_valG, cK0, cK2, cK5, dD2, dD3, dD6]; nlinarith [mul_pos hd4 (sub_pos.mpr hc)]
+  · refine Or.inl ?_; simp only [cell_valG, cK0, cK2, cK5, dD2, dD3, dD6]; linarith only [mul_pos hd4 nq6]
+  · refine Or.inl ?_; simp only [cell_valG, cK0, cK2, cK5, dD2, dD3, dD6]; linarith only [mul_pos hd4 (sub_pos.mpr hc)]
   · refine Or.inl ?_; simp only [cell_valG, cK0, cK2, cK5, dD2, dD3, dD6]; linarith
   -- edge 40
   · refine Or.inl ?_; simp only [cell_valG, cK0, cK2, cK5, dD2, dD3, dD6]; linarith
-  · refine Or.inl ?_; simp only [cell_valG, cK0, cK2, cK5, dD2, dD3, dD6]; nlinarith [mul_pos hd0 nq4]
-  · refine Or.inl ?_; simp only [cell_valG, cK0, cK2, cK5, dD2, dD3, dD6]; nlinarith
-  · refine Or.inl ?_; simp only [cell_valG, cK0, cK2, cK5, dD2, dD3, dD6]; nlinarith
-  · refine Or.inl ?_; simp only [cell_valG, cK0, cK2, cK5, dD2, dD3, dD6]; nlinarith
+  · refine Or.inl ?_; simp only [cell_valG, cK0, cK2, cK5, dD2, dD3, dD6]; linarith only [mul_pos hd0 nq4]
+  · refine Or.inl ?_; simp only [cell_valG, cK0, cK2, cK5, dD2, dD3, dD6]; linarith
+  · refine Or.inl ?_; simp only [cell_valG, cK0, cK2, cK5, dD2, dD3, dD6]; linarith
+  · refine Or.inl ?_; simp only [cell_valG, cK0, cK2, cK5, dD2, dD3, dD6]; linarith
 
 theorem k02G_sigma {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hDel : 0 < DelG Y)
     (hWD : 0 < WDG Y) (hW : 0 < Y 3 1 + Y 3 2 - 1) (h4 : dD Y 4 ≤ dD Y 0) (h5 : dD Y 5 < dD Y 0)
@@ -235,10 +235,10 @@ theorem k02G_sigma {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (
     exact le_of_eq (by ring)
   · simp only [omega, yK02_0, yK02_0p, yK02_0q, yK02_1, yK02_1p, yK02_1q, yK02_2, yK02_2p, yK02_2q, yK02_3, yK02_3p, yK02_3q]
     simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply] at hb2 ⊢
-    nlinarith
+    linarith
   · simp only [omega, yK02_0, yK02_0p, yK02_0q, yK02_1, yK02_1p, yK02_1q, yK02_2, yK02_2p, yK02_2q, yK02_3, yK02_3p, yK02_3q]
     simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply] at hb2 ⊢
-    nlinarith
+    linarith
   · simp only [omega, yK02_0, yK02_0p, yK02_0q, yK02_1, yK02_1p, yK02_1q, yK02_2, yK02_2p, yK02_2q, yK02_3, yK02_3p, yK02_3q]
     simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]
     exact le_of_eq (by ring)

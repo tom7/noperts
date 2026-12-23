@@ -127,9 +127,9 @@ theorem persist_core {k : ℕ} [NeZero k] (c : ZMod k → Fin 7)
     push Not at hh
     nlinarith [mul_pos hν hh]
   have hq1 : α' * (1 - F.yv (c j)) = 0 := by
-    nlinarith [mul_nonneg hα' (sub_nonneg.2 a1), mul_nonneg hβ' (sub_nonneg.2 b1)]
+    linarith [mul_nonneg hα' (sub_nonneg.2 a1), mul_nonneg hβ' (sub_nonneg.2 b1)]
   have hq2 : β' * (1 - F.yv (c (j + 1))) = 0 := by
-    nlinarith [mul_nonneg hα' (sub_nonneg.2 a1), mul_nonneg hβ' (sub_nonneg.2 b1)]
+    linarith [mul_nonneg hα' (sub_nonneg.2 a1), mul_nonneg hβ' (sub_nonneg.2 b1)]
   have hY'4 : Y' = x 6 := by
     rw [← hY'eq]
     have e1 : α' • x (c j) = α' • x 6 := by
@@ -153,11 +153,11 @@ theorem persist_core {k : ℕ} [NeZero k] (c : ZMod k → Fin 7)
   obtain ⟨c0, c1, c2, c3⟩ := F.yv_facts (c i) (hcr i)
   obtain ⟨d0, d1, d2, d3⟩ := F.yv_facts (c (i + 1)) (hcr (i + 1))
   have hsum : ν * (α * F.yv (c i) + β * F.yv (c (i + 1))) ≤ 0 := by
-    nlinarith [hext0, hT]
+    linarith only [hext0, hT]
   have hsum' : α * F.yv (c i) + β * F.yv (c (i + 1)) ≤ 0 := by
     by_contra hh
     push Not at hh
-    nlinarith [mul_pos hν hh]
+    linarith [mul_pos hν hh]
   have hz1 : α * F.yv (c i) = 0 := by
     linarith [mul_nonneg hα c0, mul_nonneg hβ d0]
   have hz2 : β * F.yv (c (i + 1)) = 0 := by
@@ -303,8 +303,8 @@ theorem m2p_pos (a P : C3) (h1 : 0 ≤ Dc a ((⟨0, 1, 0⟩ : C3).sub P) S.u_vN4
   rw [Dc_m2p]
   have hsp := S.sp_pos; have hsp1 : 0 < 1 - S.sp := sub_pos.2 S.sp_lt
   rcases h with h | h
-  · nlinarith [mul_pos hsp h, mul_nonneg hsp1.le h2]
-  · nlinarith [mul_pos hsp1 h, mul_nonneg hsp.le h1]
+  · linarith only [mul_pos hsp h, mul_nonneg hsp1.le h2]
+  · linarith only [mul_pos hsp1 h, mul_nonneg hsp.le h1]
 
 /-- The tangent test of `m2+` along the slide: it is exactly `η (Vp + k+ t+)`. -/
 theorem tang_slide (η : ℝ) :
@@ -397,7 +397,7 @@ theorem vN4_slide (hx : Function.Injective x)
     (hH : ¬ F.ClassH) :
     IsRupert (Finset.univ.image x) := by
   have htp := F.S.tp_pos; have hsp1 := F.S.sp_lt
-  have ux : 0 < -F.S.sp * F.S.tp + F.S.tp := by nlinarith [mul_pos htp (sub_pos.2 hsp1)]
+  have ux : 0 < -F.S.sp * F.S.tp + F.S.tp := by linarith only [mul_pos htp (sub_pos.2 hsp1)]
   have hnp := (F.noPersistHDN_or_classH_vN4 hV).resolve_right hH
   have hnd := F.toFrame7.eventually_noHDNRim_slide (quad 0 3 4 6) F.S.u_vN4 F.S.eF1 hnp
   have hcyc := (vN4_pcyc F.S hVW).ev F.S.eF1

@@ -100,7 +100,7 @@ theorem hdn_level_triangle_core (p : ZMod 3 → ℝ²) (z : ZMod 3 → ℝ) (z0 
     rw [hK]
     have hne : (p i 0 - p j 0) * (p l 1 - p j 1) - (p i 1 - p j 1) * (p l 0 - p j 0) ≠ 0 := by
       intro h0
-      nlinarith [hcr']
+      linarith [hcr']
     exact lt_of_le_of_ne (sq_nonneg _) (Ne.symm (pow_ne_zero 2 hne))
   have hEC : ⟪E, p l⟫ = ⟪E, p j⟫ := by
     have : ⟪E, p l⟫ - ⟪E, p j⟫ = 0 := by
@@ -112,11 +112,11 @@ theorem hdn_level_triangle_core (p : ZMod 3 → ℝ²) (z : ZMod 3 → ℝ) (z0 
   have hWpos : 0 < W := by
     by_contra hneg
     have hW0 : W = 0 := le_antisymm (not_lt.mp hneg) (by
-      rw [hW]; nlinarith [mul_self_nonneg (p l 0 - p j 0), mul_self_nonneg (p l 1 - p j 1)])
+      rw [hW]; linarith only [mul_self_nonneg (p l 0 - p j 0), mul_self_nonneg (p l 1 - p j 1)])
     have h1 : (p l 0 - p j 0) * (p l 0 - p j 0) = 0 := by
-      nlinarith [mul_self_nonneg (p l 0 - p j 0), mul_self_nonneg (p l 1 - p j 1)]
+      linarith [mul_self_nonneg (p l 0 - p j 0), mul_self_nonneg (p l 1 - p j 1)]
     have h2 : (p l 1 - p j 1) * (p l 1 - p j 1) = 0 := by
-      nlinarith [mul_self_nonneg (p l 0 - p j 0), mul_self_nonneg (p l 1 - p j 1)]
+      linarith [mul_self_nonneg (p l 0 - p j 0), mul_self_nonneg (p l 1 - p j 1)]
     have e0 := mul_self_eq_zero.mp h1
     have e1 := mul_self_eq_zero.mp h2
     rw [hK] at hKpos
@@ -138,7 +138,7 @@ theorem hdn_level_triangle_core (p : ZMod 3 → ℝ²) (z : ZMod 3 → ℝ) (z0 
     have hA : ⟪E, p i⟫ = ⟪E, p j⟫ + K := by rw [hKdef]; ring
     rcases hall x with hx | hx | hx <;> rcases hall y with hy | hy | hy <;>
       rw [hx, hy] <;> simp only [hci, hcj, hcl, hA, hEC] <;>
-      nlinarith [mul_pos hWpos hKp, mul_nonneg hWs hKp.le, mul_nonneg hs0 hKp.le]
+      linarith only [mul_pos hWpos hKp, mul_nonneg hWs hKp.le, mul_nonneg hs0 hKp.le]
   have h1 : ∑ x, c x • E = 0 := by
     have hs : ∑ x, c x • E = c i • E + c j • E + c l • E :=
       sum_zmod3_of_distinct (fun x => c x • E) i j l hij hjl hil
@@ -173,13 +173,13 @@ theorem hasHorizontalDoubleNormal_of_level_triangle (p : ZMod 3 → ℝ²) (z : 
   -- the angle products at the three corners
   have hs01 : 0 ≤ ((p 1 0 - p 0 0) * (p 2 0 - p 0 0) + (p 1 1 - p 0 1) * (p 2 1 - p 0 1)) +
       ((p 2 0 - p 1 0) * (p 0 0 - p 1 0) + (p 2 1 - p 1 1) * (p 0 1 - p 1 1)) := by
-    nlinarith [sq_nonneg (p 1 0 - p 0 0), sq_nonneg (p 1 1 - p 0 1)]
+    linarith only [sq_nonneg (p 1 0 - p 0 0), sq_nonneg (p 1 1 - p 0 1)]
   have hs12 : 0 ≤ ((p 2 0 - p 1 0) * (p 0 0 - p 1 0) + (p 2 1 - p 1 1) * (p 0 1 - p 1 1)) +
       ((p 0 0 - p 2 0) * (p 1 0 - p 2 0) + (p 0 1 - p 2 1) * (p 1 1 - p 2 1)) := by
-    nlinarith [sq_nonneg (p 2 0 - p 1 0), sq_nonneg (p 2 1 - p 1 1)]
+    linarith only [sq_nonneg (p 2 0 - p 1 0), sq_nonneg (p 2 1 - p 1 1)]
   have hs20 : 0 ≤ ((p 0 0 - p 2 0) * (p 1 0 - p 2 0) + (p 0 1 - p 2 1) * (p 1 1 - p 2 1)) +
       ((p 1 0 - p 0 0) * (p 2 0 - p 0 0) + (p 1 1 - p 0 1) * (p 2 1 - p 0 1)) := by
-    nlinarith [sq_nonneg (p 0 0 - p 2 0), sq_nonneg (p 0 1 - p 2 1)]
+    linarith only [sq_nonneg (p 0 0 - p 2 0), sq_nonneg (p 0 1 - p 2 1)]
   obtain ⟨d0, hd0⟩ : ∃ d, d = (p 1 0 - p 0 0) * (p 2 0 - p 0 0) +
       (p 1 1 - p 0 1) * (p 2 1 - p 0 1) := ⟨_, rfl⟩
   obtain ⟨d1, hd1⟩ : ∃ d, d = (p 2 0 - p 1 0) * (p 0 0 - p 1 0) +
@@ -206,22 +206,22 @@ theorem hasHorizontalDoubleNormal_of_level_triangle (p : ZMod 3 → ℝ²) (z : 
   rcases lt_or_ge d0 0 with h0 | h0
   · refine hdn_level_triangle_core p z (z 0) hz0 hp 0 1 2 (by decide) (by decide) (by decide)
       hall c0 ?_ ?_
-    · rw [inner_r2]; simp only [PiLp.sub_apply]; nlinarith [hd1, hs01]
-    · rw [inner_r2]; simp only [PiLp.sub_apply]; nlinarith [hd2, hs20]
+    · rw [inner_r2]; simp only [PiLp.sub_apply]; linarith [hd1, hs01]
+    · rw [inner_r2]; simp only [PiLp.sub_apply]; linarith [hd2, hs20]
   rcases lt_or_ge d1 0 with h1 | h1
   · refine hdn_level_triangle_core p z (z 0) hz0 hp 1 2 0 (by decide) (by decide) (by decide)
       hall1 c1 ?_ ?_
-    · rw [inner_r2]; simp only [PiLp.sub_apply]; nlinarith [hd2, hs12]
-    · rw [inner_r2]; simp only [PiLp.sub_apply]; nlinarith [hd0]
+    · rw [inner_r2]; simp only [PiLp.sub_apply]; linarith [hd2, hs12]
+    · rw [inner_r2]; simp only [PiLp.sub_apply]; linarith [hd0]
   rcases lt_or_ge d2 0 with h2 | h2
   · refine hdn_level_triangle_core p z (z 0) hz0 hp 2 0 1 (by decide) (by decide) (by decide)
       hall2 c2 ?_ ?_
-    · rw [inner_r2]; simp only [PiLp.sub_apply]; nlinarith [hd0]
-    · rw [inner_r2]; simp only [PiLp.sub_apply]; nlinarith [hd1]
+    · rw [inner_r2]; simp only [PiLp.sub_apply]; linarith [hd0]
+    · rw [inner_r2]; simp only [PiLp.sub_apply]; linarith [hd1]
   · refine hdn_level_triangle_core p z (z 0) hz0 hp 0 1 2 (by decide) (by decide) (by decide)
       hall c0 ?_ ?_
-    · rw [inner_r2]; simp only [PiLp.sub_apply]; nlinarith [hd1]
-    · rw [inner_r2]; simp only [PiLp.sub_apply]; nlinarith [hd2]
+    · rw [inner_r2]; simp only [PiLp.sub_apply]; linarith [hd1]
+    · rw [inner_r2]; simp only [PiLp.sub_apply]; linarith [hd2]
 
 /-- **The rim cycle `x` has no horizontal double normal at the view `u`.** -/
 def NoHDNRim {k : ℕ} (x : ZMod k → ℝ³) (u : ℝ³) : Prop :=

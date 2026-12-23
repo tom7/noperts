@@ -185,7 +185,7 @@ theorem isRupert_touchN2 (F : OctFacets a a' b b' c c') (hd : IsCap F d)
     rw [hm3, h1, inner_add_left, inner_add_left, real_inner_smul_left, real_inner_smul_left, h2, hzv, hU]
     ring
   have hm3pos : 0 < m3 := by
-    rw [hm3eq]; nlinarith [mul_pos hδ0 hUpos, mul_pos (show 0 < 1 - s by linarith) hzvpos]
+    rw [hm3eq]; linarith only [mul_pos hδ0 hUpos, mul_pos (show 0 < 1 - s by linarith) hzvpos]
   have hb2pos : 0 < b2 := by
     rw [hb2]; have := F.a'b'c.neg b (by simp) (Ne.symm ha'b) hbb' hbc; linarith
   have hr2pos : 0 < r2 := by
@@ -346,7 +346,7 @@ theorem isRupert_touchN2 (F : OctFacets a a' b b' c c') (hd : IsCap F d)
           simp only [crossXY]; ring
         rw [e] at h2
         exact neg_of_mul_pos_right h2 hρneg
-      have hmlt : (1 - s) * zv < m3 := by rw [hm3eq]; nlinarith [mul_pos hδ0 hUpos]
+      have hmlt : (1 - s) * zv < m3 := by rw [hm3eq]; linarith only [mul_pos hδ0 hUpos]
       exact HFrame.sector5_n2 Fr (V := insert d ({a, a', b, b', c, c'} : Finset ℝ³))
         (cP := c) (mP := d) (fP := b) (rP := c') (gP := b') (wP := a') (aP := a)
         (by

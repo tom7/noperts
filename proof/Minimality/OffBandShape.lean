@@ -85,7 +85,7 @@ theorem delta_ne : Minimality.det3 (x 4 - x 0) (x 5 - x 0) (x 6 - x 0) ≠ 0 := 
   rw [z2, z5, z30, z34, z35, z40, z44, z46] at key
   have : F.f 2 (x 4) * F.f 3 (x 6) * F.f 4 (x 5) < 0 :=
     mul_neg_of_pos_of_neg (mul_pos_of_neg_of_neg n24 n36) n45
-  nlinarith
+  linarith
 
 theorem exists_abg (hΔ : Minimality.det3 (x 4 - x 0) (x 5 - x 0) (x 6 - x 0) ≠ 0) :
     ∃ a b g : ℝ, x 2 - x 0 = a • (x 4 - x 0) + b • (x 5 - x 0) + g • (x 6 - x 0) := by
@@ -154,7 +154,7 @@ theorem rel_of {s t : ℝ} (ht : 0 < t)
   have n42 := F.neg 4 2 (by decide)
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · have : (s + t - 1) * F.f 8 (x 0) = t * F.f 8 (x 5) := by
-      rw [z8_3, z8_4, z8_6] at *; nlinarith
+      rw [z8_3, z8_4, z8_6] at *; linarith
     nlinarith
   · rw [z3_0, z3_4, z3_5] at v32
     nlinarith
@@ -195,7 +195,7 @@ theorem d4_neg (R : Rel F s t a b g) (hσ : sigma542 F < 0) :
   by_contra hn
   push Not at hn
   have : 0 ≤ -(F.f 8 (x 5)) * ((1 - b) * (s - 1) + t * (a + g)) := mul_nonneg (by linarith) hn
-  nlinarith [mul_neg_of_pos_of_neg hk hσ]
+  linarith [mul_neg_of_pos_of_neg hk hσ]
 
 theorem d4_pos (R : Rel F s t a b g) (hσ : 0 < sigma542 F) :
     0 < (1 - b) * (s - 1) + t * (a + g) := by
@@ -206,7 +206,7 @@ theorem d4_pos (R : Rel F s t a b g) (hσ : 0 < sigma542 F) :
   push Not at hn
   have : -(F.f 8 (x 5)) * ((1 - b) * (s - 1) + t * (a + g)) ≤ 0 :=
     mul_nonpos_of_nonneg_of_nonpos (by linarith) hn
-  nlinarith [mul_pos hk hσ]
+  linarith [mul_pos hk hσ]
 
 theorem d2c_pos (R : Rel F s t a b g) : 0 < a * (1 - t) - s + b * s + g * s := by
   have h := alg_d2c F R
@@ -218,7 +218,7 @@ theorem d2c_pos (R : Rel F s t a b g) : 0 < a * (1 - t) - s + b * s + g * s := b
   push Not at hn
   have : F.f 6 (x 4) * (a * (1 - t) - s + b * s + g * s) ≥ 0 :=
     mul_nonneg_of_nonpos_of_nonpos n64.le hn
-  nlinarith [mul_pos hk hg, mul_neg_of_pos_of_neg (mul_pos hk hg) n66]
+  linarith [mul_pos hk hg, mul_neg_of_pos_of_neg (mul_pos hk hg) n66]
 
 theorem apgs_nonneg (R : Rel F s t a b g) (hC : 0 ≤ ⟪F.N 2, x 6 - x 3⟫) : 0 ≤ a + g * s := by
   rw [F.inner_sub] at hC
@@ -314,12 +314,12 @@ theorem parPair13_of {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
   have hD2pos : 0 < D2 := by
     by_contra hn; push Not at hn
     have : F.f 8 (x 5) * D2 ≥ 0 := mul_nonneg_of_nonpos_of_nonpos n85.le hn
-    nlinarith [mul_neg_of_pos_of_neg hk n82]
+    linarith [mul_neg_of_pos_of_neg hk n82]
   have hD2k : s + t - 1 < D2 := by
     by_contra hn; push Not at hn
     have : (D2 - (s + t - 1)) * F.f 8 (x 5) ≥ 0 := mul_nonneg_of_nonpos_of_nonpos (by linarith) n85.le
     unfold sigma542 at hσ
-    nlinarith [mul_neg_of_pos_of_neg hk hσ]
+    linarith [mul_neg_of_pos_of_neg hk hσ]
   have d2 : Minimality.det3 (x 6 - x 4) (x 2 - x 4) (x 6 - x 3) = D2 * Minimality.det3 (x 4 - x 0) (x 5 - x 0) (x 6 - x 0) := by
     rw [det3_pts hx2 hx3 6 4 2 4 6 3 (by decide)]
     congr 1
@@ -496,10 +496,10 @@ theorem cell3_of_EF {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
   have u4 : ⟪F.N 4, U⟫ < 0 := by
     rw [iU, z4_0, z4_4, z4_6]
     have : 0 < t * τ := mul_pos ht hτpos
-    nlinarith [mul_neg_of_pos_of_neg this n45]
+    linarith only [mul_neg_of_pos_of_neg this n45]
   have u3 : 0 < ⟪F.N 3, U⟫ := by
     rw [iU, z3_0, z3_4, z3_5]
-    nlinarith [mul_pos hQ0 (neg_pos.2 n36)]
+    linarith only [mul_pos hQ0 (neg_pos.2 n36)]
   have u2 : ⟪F.N 2, U⟫ < 0 := by
     rw [iU, z2_0, z2_5]
     have key : ((s + t - 1) * g) * (((s - 1) * τ + Q) * (F.f 2 (x 4) - 0) + (t * τ) * (0 - 0)
@@ -530,15 +530,15 @@ theorem cell3_of_EF {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
   obtain ⟨ε, hε, h4, h2⟩ := exists_eps ⟪F.N 4, U⟫ ⟪F.N 2, U⟫ ⟪F.N 4, r⟫ ⟪F.N 2, r⟫ u4 u2
   refine ⟨3, U + ε • r, ?_, ?_⟩
   · rw [inner_add_right, real_inner_smul_right]
-    nlinarith [mul_pos hε r3]
+    linarith [mul_pos hε r3]
   · intro s' hs'
     have hnb : Z0.nb 3 = {4, 8, 6, 2} := by decide
     rw [hnb] at hs'
     simp only [Finset.mem_insert, Finset.mem_singleton] at hs'
     rcases hs' with rfl | rfl | rfl | rfl
     · rw [inner_add_right, real_inner_smul_right]; exact h4
-    · rw [inner_add_right, real_inner_smul_right, u8]; nlinarith [mul_pos hε (neg_pos.2 r8)]
-    · rw [inner_add_right, real_inner_smul_right, u6]; nlinarith [mul_pos hε (neg_pos.2 r6)]
+    · rw [inner_add_right, real_inner_smul_right, u8]; linarith only [mul_pos hε (neg_pos.2 r8)]
+    · rw [inner_add_right, real_inner_smul_right, u6]; linarith only [mul_pos hε (neg_pos.2 r6)]
     · rw [inner_add_right, real_inner_smul_right]; exact h2
 
 

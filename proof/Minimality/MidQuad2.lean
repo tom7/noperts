@@ -397,6 +397,15 @@ theorem isRupert_mid_quad_ev {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0x_S24
     intro i hi j hj hij h23 h32 heq
     apply hdist i hi j hj hij h23 h32
     rw [inner_sub_left]; exact sub_eq_zero.mpr heq
+  have h05 := hne 0 (by decide) 5 (by decide) (by decide) (by decide) (by decide)
+  have h06 := hne 0 (by decide) 6 (by decide) (by decide) (by decide) (by decide)
+  have h02 := hne 0 (by decide) 2 (by decide) (by decide) (by decide) (by decide)
+  have h03 := hne 0 (by decide) 3 (by decide) (by decide) (by decide) (by decide)
+  have h56 := hne 5 (by decide) 6 (by decide) (by decide) (by decide) (by decide)
+  have h52 := hne 5 (by decide) 2 (by decide) (by decide) (by decide) (by decide)
+  have h53 := hne 5 (by decide) 3 (by decide) (by decide) (by decide) (by decide)
+  have h62 := hne 6 (by decide) 2 (by decide) (by decide) (by decide) (by decide)
+  have h63 := hne 6 (by decide) 3 (by decide) (by decide) (by decide) (by decide)
   have hz23 : z 2 < z 3 := by
     have h0 : 0 < ⟪x 3 - x 2, x 3 - x 2⟫ := by
       rw [real_inner_self_eq_norm_sq]
@@ -635,15 +644,6 @@ theorem isRupert_mid_quad_ev {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0x_S24
       · exact ⟨1, 0, by decide, by decide, h0⟩
   have hsign23 := same_two inj_cQuad23 cyc_cQuad23 (hcell23 1 (Or.inl rfl)) (hcell23 2 (Or.inr rfl)) hnon23
   have hsign32 := same_two inj_cQuad32 cyc_cQuad32 (hcell32 1 (Or.inl rfl)) (hcell32 2 (Or.inr rfl)) hnon32
-  have h05 := hne 0 (by decide) 5 (by decide) (by decide) (by decide) (by decide)
-  have h06 := hne 0 (by decide) 6 (by decide) (by decide) (by decide) (by decide)
-  have h02 := hne 0 (by decide) 2 (by decide) (by decide) (by decide) (by decide)
-  have h03 := hne 0 (by decide) 3 (by decide) (by decide) (by decide) (by decide)
-  have h56 := hne 5 (by decide) 6 (by decide) (by decide) (by decide) (by decide)
-  have h52 := hne 5 (by decide) 2 (by decide) (by decide) (by decide) (by decide)
-  have h53 := hne 5 (by decide) 3 (by decide) (by decide) (by decide) (by decide)
-  have h62 := hne 6 (by decide) 2 (by decide) (by decide) (by decide) (by decide)
-  have h63 := hne 6 (by decide) 3 (by decide) (by decide) (by decide) (by decide)
   have hnp : ¬ ((z 0 < z 5 ∧ z 2 < z 5 ∧ z 3 < z 5 ∧ z 0 < z 6 ∧ z 2 < z 6 ∧ z 3 < z 6) ∨
                 (z 5 < z 0 ∧ z 5 < z 2 ∧ z 5 < z 3 ∧ z 6 < z 0 ∧ z 6 < z 2 ∧ z 6 < z 3)) :=
     not_pierce_sep hpierce
@@ -682,15 +682,17 @@ theorem isRupert_mid_quad_ev {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0x_S24
     have hcb1 : cQuad23 b ≠ cQuad23 (a + 1) := fun h => hba1 (inj_cQuad23 h)
     rcases hok with ⟨hneg, hr1, hr2⟩ | ⟨hpos, hr1, hr2⟩
     · refine mid_tilt_Rupert_g0 F inj_cQuad23 cyc_cQuad23 (p := 2) (J := 3) (v₁ := 6) (v₂ := 5)
-        (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+        ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
         hU23 hD23 hba hba1 hda hda1 hdb ?_ ?_ hz'
+      iterate 8 (· decide)
       · exact (hr1.and hneg).mono fun ε ⟨h1, h2, _⟩ =>
           Or.inl ⟨h1 a (cQuad23 b) hcb hcb1, h2⟩
       · exact (hr2.and hneg).mono fun ε ⟨h1, _, h2⟩ =>
           Or.inl ⟨h1 a (cQuad23 b) hcb hcb1, h2⟩
     · refine mid_tilt_Rupert_g0 F inj_cQuad23 cyc_cQuad23 (p := 2) (J := 3) (v₁ := 6) (v₂ := 5)
-        (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+        ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
         hU23 hD23 hba hba1 hda hda1 hdb ?_ ?_ hz'
+      iterate 8 (· decide)
       · exact (hr1.and hpos).mono fun ε ⟨h1, h2, _⟩ =>
           Or.inr ⟨h1 a (cQuad23 b) hcb hcb1, h2⟩
       · exact (hr2.and hpos).mono fun ε ⟨h1, _, h2⟩ =>
@@ -732,15 +734,17 @@ theorem isRupert_mid_quad_ev {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0x_S24
     have hcb1 : cQuad32 b ≠ cQuad32 (a + 1) := fun h => hba1 (inj_cQuad32 h)
     rcases hok with ⟨hneg, hr1, hr2⟩ | ⟨hpos, hr1, hr2⟩
     · refine mid_tilt_Rupert_g0 F inj_cQuad32 cyc_cQuad32 (p := 3) (J := 2) (v₁ := 6) (v₂ := 5)
-        (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+        ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
         hU32 hD32 hba hba1 hda hda1 hdb ?_ ?_ hz'
+      iterate 8 (· decide)
       · exact (hr1.and hneg).mono fun ε ⟨h1, h2, _⟩ =>
           Or.inl ⟨h1 a (cQuad32 b) hcb hcb1, h2⟩
       · exact (hr2.and hneg).mono fun ε ⟨h1, _, h2⟩ =>
           Or.inl ⟨h1 a (cQuad32 b) hcb hcb1, h2⟩
     · refine mid_tilt_Rupert_g0 F inj_cQuad32 cyc_cQuad32 (p := 3) (J := 2) (v₁ := 6) (v₂ := 5)
-        (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+        ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
         hU32 hD32 hba hba1 hda hda1 hdb ?_ ?_ hz'
+      iterate 8 (· decide)
       · exact (hr1.and hpos).mono fun ε ⟨h1, h2, _⟩ =>
           Or.inr ⟨h1 a (cQuad32 b) hcb hcb1, h2⟩
       · exact (hr2.and hpos).mono fun ε ⟨h1, _, h2⟩ =>
@@ -828,158 +832,286 @@ theorem isRupert_mid_quad_ev {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0x_S24
     · -- P4 = (0,2), (1,3), (2,1), (3,2)
       rcases quad_cover_P4 hz23 h05 h06 h02 h03 h56 h52 h53 h62 h63 hnp with
         h | h | h | h | h | h | h | h
-      · exact go23 (a := 0) (b := 2) (d := 3) abd_023 h
-          (Or.inl ⟨by simp only [c23_0, c23_1, c23_2, c23_3, z01]; exact hs1_23_neg, hr23_1, hr23_2⟩)
-      · exact go23 (a := 1) (b := 3) (d := 0) abd_130 h
-          (Or.inl ⟨by simp only [c23_0, c23_1, c23_2, c23_3, z11]; exact hs2_23_neg, hr23_1, hr23_2⟩)
-      · exact go23 (a := 2) (b := 1) (d := 0) abd_210 h
-          (Or.inl ⟨by simp only [c23_0, c23_1, c23_2, c23_3, z21, hd_23_21]; exact hs1_23_neg, hr23_1, hr23_2⟩)
-      · exact go23 (a := 3) (b := 2) (d := 1) abd_321 h
-          (Or.inl ⟨by simp only [c23_0, c23_1, c23_2, c23_3, z31, hd_23_32]; exact hs2_23_neg, hr23_1, hr23_2⟩)
-      · exact go32 (a := 0) (b := 2) (d := 3) abd_023 h
-          (Or.inr ⟨by simp only [c32_0, c32_1, c32_2, c32_3, z01, hd_32_02]; exact hs1_32_neg.mono fun _ h => ⟨neg_pos.mpr h.1, neg_pos.mpr h.2⟩, hr32_1, hr32_2⟩)
-      · exact go32 (a := 1) (b := 3) (d := 0) abd_130 h
-          (Or.inr ⟨by simp only [c32_0, c32_1, c32_2, c32_3, z11]; exact hs2_32_pos, hr32_1, hr32_2⟩)
-      · exact go32 (a := 2) (b := 1) (d := 0) abd_210 h
-          (Or.inr ⟨by simp only [c32_0, c32_1, c32_2, c32_3, z21, hd_32_21]; exact hs1_32_neg.mono fun _ h => ⟨neg_pos.mpr h.1, neg_pos.mpr h.2⟩, hr32_1, hr32_2⟩)
-      · exact go32 (a := 3) (b := 2) (d := 1) abd_321 h
-          (Or.inr ⟨by simp only [c32_0, c32_1, c32_2, c32_3, z31, hd_32_32]; exact hs2_32_pos, hr32_1, hr32_2⟩)
+      · refine go23 (a := 0) (b := 2) (d := 3) abd_023 h (Or.inl ?_)
+        refine ⟨?_, hr23_1, hr23_2⟩
+        simp only [c23_0, c23_1, c23_2, c23_3, z01]
+        exact hs1_23_neg
+      · refine go23 (a := 1) (b := 3) (d := 0) abd_130 h (Or.inl ?_)
+        refine ⟨?_, hr23_1, hr23_2⟩
+        simp only [c23_0, c23_1, c23_2, c23_3, z11]
+        exact hs2_23_neg
+      · refine go23 (a := 2) (b := 1) (d := 0) abd_210 h (Or.inl ?_)
+        refine ⟨?_, hr23_1, hr23_2⟩
+        simp only [c23_0, c23_1, c23_2, c23_3, z21, hd_23_21]
+        exact hs1_23_neg
+      · refine go23 (a := 3) (b := 2) (d := 1) abd_321 h (Or.inl ?_)
+        refine ⟨?_, hr23_1, hr23_2⟩
+        simp only [c23_0, c23_1, c23_2, c23_3, z31, hd_23_32]
+        exact hs2_23_neg
+      · refine go32 (a := 0) (b := 2) (d := 3) abd_023 h (Or.inr ?_)
+        refine ⟨?_, hr32_1, hr32_2⟩
+        simp only [c32_0, c32_1, c32_2, c32_3, z01, hd_32_02]
+        exact hs1_32_neg.mono fun _ h => ⟨neg_pos.mpr h.1, neg_pos.mpr h.2⟩
+      · refine go32 (a := 1) (b := 3) (d := 0) abd_130 h (Or.inr ?_)
+        refine ⟨?_, hr32_1, hr32_2⟩
+        simp only [c32_0, c32_1, c32_2, c32_3, z11]
+        exact hs2_32_pos
+      · refine go32 (a := 2) (b := 1) (d := 0) abd_210 h (Or.inr ?_)
+        refine ⟨?_, hr32_1, hr32_2⟩
+        simp only [c32_0, c32_1, c32_2, c32_3, z21, hd_32_21]
+        exact hs1_32_neg.mono fun _ h => ⟨neg_pos.mpr h.1, neg_pos.mpr h.2⟩
+      · refine go32 (a := 3) (b := 2) (d := 1) abd_321 h (Or.inr ?_)
+        refine ⟨?_, hr32_1, hr32_2⟩
+        simp only [c32_0, c32_1, c32_2, c32_3, z31, hd_32_32]
+        exact hs2_32_pos
     · -- P3 = (0,2), (1,0), (2,1), (3,1)
       rcases quad_cover_P3 hz23 h05 h06 h02 h03 h56 h52 h53 h62 h63 hnp with
         h | h | h | h | h | h | h | h
-      · exact go23 (a := 0) (b := 2) (d := 3) abd_023 h
-          (Or.inl ⟨by simp only [c23_0, c23_1, c23_2, c23_3, z01]; exact hs1_23_neg, hr23_1, hr23_2⟩)
-      · exact go23 (a := 1) (b := 0) (d := 3) abd_103 h
-          (Or.inl ⟨by simp only [c23_0, c23_1, c23_2, c23_3, z11, hd_23_10]; exact hs2_23_pos.mono fun _ h => ⟨neg_lt_zero.mpr h.1, neg_lt_zero.mpr h.2⟩, hr23_1, hr23_2⟩)
-      · exact go23 (a := 2) (b := 1) (d := 0) abd_210 h
-          (Or.inl ⟨by simp only [c23_0, c23_1, c23_2, c23_3, z21, hd_23_21]; exact hs1_23_neg, hr23_1, hr23_2⟩)
-      · exact go23 (a := 3) (b := 1) (d := 2) abd_312 h
-          (Or.inl ⟨by simp only [c23_0, c23_1, c23_2, c23_3, z31, hd_23_31]; exact hs2_23_pos.mono fun _ h => ⟨neg_lt_zero.mpr h.1, neg_lt_zero.mpr h.2⟩, hr23_1, hr23_2⟩)
-      · exact go32 (a := 0) (b := 2) (d := 3) abd_023 h
-          (Or.inr ⟨by simp only [c32_0, c32_1, c32_2, c32_3, z01, hd_32_02]; exact hs1_32_neg.mono fun _ h => ⟨neg_pos.mpr h.1, neg_pos.mpr h.2⟩, hr32_1, hr32_2⟩)
-      · exact go32 (a := 1) (b := 0) (d := 3) abd_103 h
-          (Or.inr ⟨by simp only [c32_0, c32_1, c32_2, c32_3, z11, hd_32_10]; exact hs2_32_neg.mono fun _ h => ⟨neg_pos.mpr h.1, neg_pos.mpr h.2⟩, hr32_1, hr32_2⟩)
-      · exact go32 (a := 2) (b := 1) (d := 0) abd_210 h
-          (Or.inr ⟨by simp only [c32_0, c32_1, c32_2, c32_3, z21, hd_32_21]; exact hs1_32_neg.mono fun _ h => ⟨neg_pos.mpr h.1, neg_pos.mpr h.2⟩, hr32_1, hr32_2⟩)
-      · exact go32 (a := 3) (b := 1) (d := 2) abd_312 h
-          (Or.inr ⟨by simp only [c32_0, c32_1, c32_2, c32_3, z31, hd_32_31]; exact hs2_32_neg.mono fun _ h => ⟨neg_pos.mpr h.1, neg_pos.mpr h.2⟩, hr32_1, hr32_2⟩)
+      · refine go23 (a := 0) (b := 2) (d := 3) abd_023 h (Or.inl ?_)
+        refine ⟨?_, hr23_1, hr23_2⟩
+        simp only [c23_0, c23_1, c23_2, c23_3, z01]
+        exact hs1_23_neg
+      · refine go23 (a := 1) (b := 0) (d := 3) abd_103 h (Or.inl ?_)
+        refine ⟨?_, hr23_1, hr23_2⟩
+        simp only [c23_0, c23_1, c23_2, c23_3, z11, hd_23_10]
+        exact hs2_23_pos.mono fun _ h => ⟨neg_lt_zero.mpr h.1, neg_lt_zero.mpr h.2⟩
+      · refine go23 (a := 2) (b := 1) (d := 0) abd_210 h (Or.inl ?_)
+        refine ⟨?_, hr23_1, hr23_2⟩
+        simp only [c23_0, c23_1, c23_2, c23_3, z21, hd_23_21]
+        exact hs1_23_neg
+      · refine go23 (a := 3) (b := 1) (d := 2) abd_312 h (Or.inl ?_)
+        refine ⟨?_, hr23_1, hr23_2⟩
+        simp only [c23_0, c23_1, c23_2, c23_3, z31, hd_23_31]
+        exact hs2_23_pos.mono fun _ h => ⟨neg_lt_zero.mpr h.1, neg_lt_zero.mpr h.2⟩
+      · refine go32 (a := 0) (b := 2) (d := 3) abd_023 h (Or.inr ?_)
+        refine ⟨?_, hr32_1, hr32_2⟩
+        simp only [c32_0, c32_1, c32_2, c32_3, z01, hd_32_02]
+        exact hs1_32_neg.mono fun _ h => ⟨neg_pos.mpr h.1, neg_pos.mpr h.2⟩
+      · refine go32 (a := 1) (b := 0) (d := 3) abd_103 h (Or.inr ?_)
+        refine ⟨?_, hr32_1, hr32_2⟩
+        simp only [c32_0, c32_1, c32_2, c32_3, z11, hd_32_10]
+        exact hs2_32_neg.mono fun _ h => ⟨neg_pos.mpr h.1, neg_pos.mpr h.2⟩
+      · refine go32 (a := 2) (b := 1) (d := 0) abd_210 h (Or.inr ?_)
+        refine ⟨?_, hr32_1, hr32_2⟩
+        simp only [c32_0, c32_1, c32_2, c32_3, z21, hd_32_21]
+        exact hs1_32_neg.mono fun _ h => ⟨neg_pos.mpr h.1, neg_pos.mpr h.2⟩
+      · refine go32 (a := 3) (b := 1) (d := 2) abd_312 h (Or.inr ?_)
+        refine ⟨?_, hr32_1, hr32_2⟩
+        simp only [c32_0, c32_1, c32_2, c32_3, z31, hd_32_31]
+        exact hs2_32_neg.mono fun _ h => ⟨neg_pos.mpr h.1, neg_pos.mpr h.2⟩
     · -- P1 = (0,3), (1,3), (2,0), (3,2)
       rcases quad_cover_P1 hz23 h05 h06 h02 h03 h56 h52 h53 h62 h63 hnp with
         h | h | h | h | h | h | h | h
-      · exact go23 (a := 0) (b := 3) (d := 2) abd_032 h
-          (Or.inl ⟨by simp only [c23_0, c23_1, c23_2, c23_3, z01, hd_23_02]; exact hs1_23_pos.mono fun _ h => ⟨neg_lt_zero.mpr h.1, neg_lt_zero.mpr h.2⟩, hr23_1, hr23_2⟩)
-      · exact go23 (a := 1) (b := 3) (d := 0) abd_130 h
-          (Or.inl ⟨by simp only [c23_0, c23_1, c23_2, c23_3, z11]; exact hs2_23_neg, hr23_1, hr23_2⟩)
-      · exact go23 (a := 2) (b := 0) (d := 1) abd_201 h
-          (Or.inl ⟨by simp only [c23_0, c23_1, c23_2, c23_3, z21, hd_23_20]; exact hs1_23_pos.mono fun _ h => ⟨neg_lt_zero.mpr h.1, neg_lt_zero.mpr h.2⟩, hr23_1, hr23_2⟩)
-      · exact go23 (a := 3) (b := 2) (d := 1) abd_321 h
-          (Or.inl ⟨by simp only [c23_0, c23_1, c23_2, c23_3, z31, hd_23_32]; exact hs2_23_neg, hr23_1, hr23_2⟩)
-      · exact go32 (a := 0) (b := 3) (d := 2) abd_032 h
-          (Or.inr ⟨by simp only [c32_0, c32_1, c32_2, c32_3, z01]; exact hs1_32_pos, hr32_1, hr32_2⟩)
-      · exact go32 (a := 1) (b := 3) (d := 0) abd_130 h
-          (Or.inr ⟨by simp only [c32_0, c32_1, c32_2, c32_3, z11]; exact hs2_32_pos, hr32_1, hr32_2⟩)
-      · exact go32 (a := 2) (b := 0) (d := 1) abd_201 h
-          (Or.inr ⟨by simp only [c32_0, c32_1, c32_2, c32_3, z21, hd_32_20]; exact hs1_32_pos, hr32_1, hr32_2⟩)
-      · exact go32 (a := 3) (b := 2) (d := 1) abd_321 h
-          (Or.inr ⟨by simp only [c32_0, c32_1, c32_2, c32_3, z31, hd_32_32]; exact hs2_32_pos, hr32_1, hr32_2⟩)
+      · refine go23 (a := 0) (b := 3) (d := 2) abd_032 h (Or.inl ?_)
+        refine ⟨?_, hr23_1, hr23_2⟩
+        simp only [c23_0, c23_1, c23_2, c23_3, z01, hd_23_02]
+        exact hs1_23_pos.mono fun _ h => ⟨neg_lt_zero.mpr h.1, neg_lt_zero.mpr h.2⟩
+      · refine go23 (a := 1) (b := 3) (d := 0) abd_130 h (Or.inl ?_)
+        refine ⟨?_, hr23_1, hr23_2⟩
+        simp only [c23_0, c23_1, c23_2, c23_3, z11]
+        exact hs2_23_neg
+      · refine go23 (a := 2) (b := 0) (d := 1) abd_201 h (Or.inl ?_)
+        refine ⟨?_, hr23_1, hr23_2⟩
+        simp only [c23_0, c23_1, c23_2, c23_3, z21, hd_23_20]
+        exact hs1_23_pos.mono fun _ h => ⟨neg_lt_zero.mpr h.1, neg_lt_zero.mpr h.2⟩
+      · refine go23 (a := 3) (b := 2) (d := 1) abd_321 h (Or.inl ?_)
+        refine ⟨?_, hr23_1, hr23_2⟩
+        simp only [c23_0, c23_1, c23_2, c23_3, z31, hd_23_32]
+        exact hs2_23_neg
+      · refine go32 (a := 0) (b := 3) (d := 2) abd_032 h (Or.inr ?_)
+        refine ⟨?_, hr32_1, hr32_2⟩
+        simp only [c32_0, c32_1, c32_2, c32_3, z01]
+        exact hs1_32_pos
+      · refine go32 (a := 1) (b := 3) (d := 0) abd_130 h (Or.inr ?_)
+        refine ⟨?_, hr32_1, hr32_2⟩
+        simp only [c32_0, c32_1, c32_2, c32_3, z11]
+        exact hs2_32_pos
+      · refine go32 (a := 2) (b := 0) (d := 1) abd_201 h (Or.inr ?_)
+        refine ⟨?_, hr32_1, hr32_2⟩
+        simp only [c32_0, c32_1, c32_2, c32_3, z21, hd_32_20]
+        exact hs1_32_pos
+      · refine go32 (a := 3) (b := 2) (d := 1) abd_321 h (Or.inr ?_)
+        refine ⟨?_, hr32_1, hr32_2⟩
+        simp only [c32_0, c32_1, c32_2, c32_3, z31, hd_32_32]
+        exact hs2_32_pos
     · -- P2 = (0,3), (1,0), (2,0), (3,1)
       rcases quad_cover_P2 hz23 h05 h06 h02 h03 h56 h52 h53 h62 h63 hnp with
         h | h | h | h | h | h | h | h
-      · exact go23 (a := 0) (b := 3) (d := 2) abd_032 h
-          (Or.inl ⟨by simp only [c23_0, c23_1, c23_2, c23_3, z01, hd_23_02]; exact hs1_23_pos.mono fun _ h => ⟨neg_lt_zero.mpr h.1, neg_lt_zero.mpr h.2⟩, hr23_1, hr23_2⟩)
-      · exact go23 (a := 1) (b := 0) (d := 3) abd_103 h
-          (Or.inl ⟨by simp only [c23_0, c23_1, c23_2, c23_3, z11, hd_23_10]; exact hs2_23_pos.mono fun _ h => ⟨neg_lt_zero.mpr h.1, neg_lt_zero.mpr h.2⟩, hr23_1, hr23_2⟩)
-      · exact go23 (a := 2) (b := 0) (d := 1) abd_201 h
-          (Or.inl ⟨by simp only [c23_0, c23_1, c23_2, c23_3, z21, hd_23_20]; exact hs1_23_pos.mono fun _ h => ⟨neg_lt_zero.mpr h.1, neg_lt_zero.mpr h.2⟩, hr23_1, hr23_2⟩)
-      · exact go23 (a := 3) (b := 1) (d := 2) abd_312 h
-          (Or.inl ⟨by simp only [c23_0, c23_1, c23_2, c23_3, z31, hd_23_31]; exact hs2_23_pos.mono fun _ h => ⟨neg_lt_zero.mpr h.1, neg_lt_zero.mpr h.2⟩, hr23_1, hr23_2⟩)
-      · exact go32 (a := 0) (b := 3) (d := 2) abd_032 h
-          (Or.inr ⟨by simp only [c32_0, c32_1, c32_2, c32_3, z01]; exact hs1_32_pos, hr32_1, hr32_2⟩)
-      · exact go32 (a := 1) (b := 0) (d := 3) abd_103 h
-          (Or.inr ⟨by simp only [c32_0, c32_1, c32_2, c32_3, z11, hd_32_10]; exact hs2_32_neg.mono fun _ h => ⟨neg_pos.mpr h.1, neg_pos.mpr h.2⟩, hr32_1, hr32_2⟩)
-      · exact go32 (a := 2) (b := 0) (d := 1) abd_201 h
-          (Or.inr ⟨by simp only [c32_0, c32_1, c32_2, c32_3, z21, hd_32_20]; exact hs1_32_pos, hr32_1, hr32_2⟩)
-      · exact go32 (a := 3) (b := 1) (d := 2) abd_312 h
-          (Or.inr ⟨by simp only [c32_0, c32_1, c32_2, c32_3, z31, hd_32_31]; exact hs2_32_neg.mono fun _ h => ⟨neg_pos.mpr h.1, neg_pos.mpr h.2⟩, hr32_1, hr32_2⟩)
+      · refine go23 (a := 0) (b := 3) (d := 2) abd_032 h (Or.inl ?_)
+        refine ⟨?_, hr23_1, hr23_2⟩
+        simp only [c23_0, c23_1, c23_2, c23_3, z01, hd_23_02]
+        exact hs1_23_pos.mono fun _ h => ⟨neg_lt_zero.mpr h.1, neg_lt_zero.mpr h.2⟩
+      · refine go23 (a := 1) (b := 0) (d := 3) abd_103 h (Or.inl ?_)
+        refine ⟨?_, hr23_1, hr23_2⟩
+        simp only [c23_0, c23_1, c23_2, c23_3, z11, hd_23_10]
+        exact hs2_23_pos.mono fun _ h => ⟨neg_lt_zero.mpr h.1, neg_lt_zero.mpr h.2⟩
+      · refine go23 (a := 2) (b := 0) (d := 1) abd_201 h (Or.inl ?_)
+        refine ⟨?_, hr23_1, hr23_2⟩
+        simp only [c23_0, c23_1, c23_2, c23_3, z21, hd_23_20]
+        exact hs1_23_pos.mono fun _ h => ⟨neg_lt_zero.mpr h.1, neg_lt_zero.mpr h.2⟩
+      · refine go23 (a := 3) (b := 1) (d := 2) abd_312 h (Or.inl ?_)
+        refine ⟨?_, hr23_1, hr23_2⟩
+        simp only [c23_0, c23_1, c23_2, c23_3, z31, hd_23_31]
+        exact hs2_23_pos.mono fun _ h => ⟨neg_lt_zero.mpr h.1, neg_lt_zero.mpr h.2⟩
+      · refine go32 (a := 0) (b := 3) (d := 2) abd_032 h (Or.inr ?_)
+        refine ⟨?_, hr32_1, hr32_2⟩
+        simp only [c32_0, c32_1, c32_2, c32_3, z01]
+        exact hs1_32_pos
+      · refine go32 (a := 1) (b := 0) (d := 3) abd_103 h (Or.inr ?_)
+        refine ⟨?_, hr32_1, hr32_2⟩
+        simp only [c32_0, c32_1, c32_2, c32_3, z11, hd_32_10]
+        exact hs2_32_neg.mono fun _ h => ⟨neg_pos.mpr h.1, neg_pos.mpr h.2⟩
+      · refine go32 (a := 2) (b := 0) (d := 1) abd_201 h (Or.inr ?_)
+        refine ⟨?_, hr32_1, hr32_2⟩
+        simp only [c32_0, c32_1, c32_2, c32_3, z21, hd_32_20]
+        exact hs1_32_pos
+      · refine go32 (a := 3) (b := 1) (d := 2) abd_312 h (Or.inr ?_)
+        refine ⟨?_, hr32_1, hr32_2⟩
+        simp only [c32_0, c32_1, c32_2, c32_3, z31, hd_32_31]
+        exact hs2_32_neg.mono fun _ h => ⟨neg_pos.mpr h.1, neg_pos.mpr h.2⟩
   · -- `hsign23 < 0`, `hsign32 > 0` (reflected orientation)
     rcases hs1_ev with ⟨hs1_23_neg, hs1_32_neg⟩ | ⟨hs1_23_pos, hs1_32_pos⟩ <;>
       rcases hs2_ev with ⟨hs2_23_neg, hs2_32_pos⟩ | ⟨hs2_23_pos, hs2_32_neg⟩
     · -- P2
       rcases quad_cover_P2 hz23 h05 h06 h02 h03 h56 h52 h53 h62 h63 hnp with
         h | h | h | h | h | h | h | h
-      · exact go23 (a := 0) (b := 3) (d := 2) abd_032 h
-          (Or.inr ⟨by simp only [c23_0, c23_1, c23_2, c23_3, z01, hd_23_02]; exact hs1_23_neg.mono fun _ h => ⟨neg_pos.mpr h.1, neg_pos.mpr h.2⟩, hr23_1, hr23_2⟩)
-      · exact go23 (a := 1) (b := 0) (d := 3) abd_103 h
-          (Or.inr ⟨by simp only [c23_0, c23_1, c23_2, c23_3, z11, hd_23_10]; exact hs2_23_neg.mono fun _ h => ⟨neg_pos.mpr h.1, neg_pos.mpr h.2⟩, hr23_1, hr23_2⟩)
-      · exact go23 (a := 2) (b := 0) (d := 1) abd_201 h
-          (Or.inr ⟨by simp only [c23_0, c23_1, c23_2, c23_3, z21, hd_23_20]; exact hs1_23_neg.mono fun _ h => ⟨neg_pos.mpr h.1, neg_pos.mpr h.2⟩, hr23_1, hr23_2⟩)
-      · exact go23 (a := 3) (b := 1) (d := 2) abd_312 h
-          (Or.inr ⟨by simp only [c23_0, c23_1, c23_2, c23_3, z31, hd_23_31]; exact hs2_23_neg.mono fun _ h => ⟨neg_pos.mpr h.1, neg_pos.mpr h.2⟩, hr23_1, hr23_2⟩)
-      · exact go32 (a := 0) (b := 3) (d := 2) abd_032 h
-          (Or.inl ⟨by simp only [c32_0, c32_1, c32_2, c32_3, z01]; exact hs1_32_neg, hr32_1, hr32_2⟩)
-      · exact go32 (a := 1) (b := 0) (d := 3) abd_103 h
-          (Or.inl ⟨by simp only [c32_0, c32_1, c32_2, c32_3, z11, hd_32_10]; exact hs2_32_pos.mono fun _ h => ⟨neg_lt_zero.mpr h.1, neg_lt_zero.mpr h.2⟩, hr32_1, hr32_2⟩)
-      · exact go32 (a := 2) (b := 0) (d := 1) abd_201 h
-          (Or.inl ⟨by simp only [c32_0, c32_1, c32_2, c32_3, z21, hd_32_20]; exact hs1_32_neg, hr32_1, hr32_2⟩)
-      · exact go32 (a := 3) (b := 1) (d := 2) abd_312 h
-          (Or.inl ⟨by simp only [c32_0, c32_1, c32_2, c32_3, z31, hd_32_31]; exact hs2_32_pos.mono fun _ h => ⟨neg_lt_zero.mpr h.1, neg_lt_zero.mpr h.2⟩, hr32_1, hr32_2⟩)
+      · refine go23 (a := 0) (b := 3) (d := 2) abd_032 h (Or.inr ?_)
+        refine ⟨?_, hr23_1, hr23_2⟩
+        simp only [c23_0, c23_1, c23_2, c23_3, z01, hd_23_02]
+        exact hs1_23_neg.mono fun _ h => ⟨neg_pos.mpr h.1, neg_pos.mpr h.2⟩
+      · refine go23 (a := 1) (b := 0) (d := 3) abd_103 h (Or.inr ?_)
+        refine ⟨?_, hr23_1, hr23_2⟩
+        simp only [c23_0, c23_1, c23_2, c23_3, z11, hd_23_10]
+        exact hs2_23_neg.mono fun _ h => ⟨neg_pos.mpr h.1, neg_pos.mpr h.2⟩
+      · refine go23 (a := 2) (b := 0) (d := 1) abd_201 h (Or.inr ?_)
+        refine ⟨?_, hr23_1, hr23_2⟩
+        simp only [c23_0, c23_1, c23_2, c23_3, z21, hd_23_20]
+        exact hs1_23_neg.mono fun _ h => ⟨neg_pos.mpr h.1, neg_pos.mpr h.2⟩
+      · refine go23 (a := 3) (b := 1) (d := 2) abd_312 h (Or.inr ?_)
+        refine ⟨?_, hr23_1, hr23_2⟩
+        simp only [c23_0, c23_1, c23_2, c23_3, z31, hd_23_31]
+        exact hs2_23_neg.mono fun _ h => ⟨neg_pos.mpr h.1, neg_pos.mpr h.2⟩
+      · refine go32 (a := 0) (b := 3) (d := 2) abd_032 h (Or.inl ?_)
+        refine ⟨?_, hr32_1, hr32_2⟩
+        simp only [c32_0, c32_1, c32_2, c32_3, z01]
+        exact hs1_32_neg
+      · refine go32 (a := 1) (b := 0) (d := 3) abd_103 h (Or.inl ?_)
+        refine ⟨?_, hr32_1, hr32_2⟩
+        simp only [c32_0, c32_1, c32_2, c32_3, z11, hd_32_10]
+        exact hs2_32_pos.mono fun _ h => ⟨neg_lt_zero.mpr h.1, neg_lt_zero.mpr h.2⟩
+      · refine go32 (a := 2) (b := 0) (d := 1) abd_201 h (Or.inl ?_)
+        refine ⟨?_, hr32_1, hr32_2⟩
+        simp only [c32_0, c32_1, c32_2, c32_3, z21, hd_32_20]
+        exact hs1_32_neg
+      · refine go32 (a := 3) (b := 1) (d := 2) abd_312 h (Or.inl ?_)
+        refine ⟨?_, hr32_1, hr32_2⟩
+        simp only [c32_0, c32_1, c32_2, c32_3, z31, hd_32_31]
+        exact hs2_32_pos.mono fun _ h => ⟨neg_lt_zero.mpr h.1, neg_lt_zero.mpr h.2⟩
     · -- P1
       rcases quad_cover_P1 hz23 h05 h06 h02 h03 h56 h52 h53 h62 h63 hnp with
         h | h | h | h | h | h | h | h
-      · exact go23 (a := 0) (b := 3) (d := 2) abd_032 h
-          (Or.inr ⟨by simp only [c23_0, c23_1, c23_2, c23_3, z01, hd_23_02]; exact hs1_23_neg.mono fun _ h => ⟨neg_pos.mpr h.1, neg_pos.mpr h.2⟩, hr23_1, hr23_2⟩)
-      · exact go23 (a := 1) (b := 3) (d := 0) abd_130 h
-          (Or.inr ⟨by simp only [c23_0, c23_1, c23_2, c23_3, z11]; exact hs2_23_pos, hr23_1, hr23_2⟩)
-      · exact go23 (a := 2) (b := 0) (d := 1) abd_201 h
-          (Or.inr ⟨by simp only [c23_0, c23_1, c23_2, c23_3, z21, hd_23_20]; exact hs1_23_neg.mono fun _ h => ⟨neg_pos.mpr h.1, neg_pos.mpr h.2⟩, hr23_1, hr23_2⟩)
-      · exact go23 (a := 3) (b := 2) (d := 1) abd_321 h
-          (Or.inr ⟨by simp only [c23_0, c23_1, c23_2, c23_3, z31, hd_23_32]; exact hs2_23_pos, hr23_1, hr23_2⟩)
-      · exact go32 (a := 0) (b := 3) (d := 2) abd_032 h
-          (Or.inl ⟨by simp only [c32_0, c32_1, c32_2, c32_3, z01]; exact hs1_32_neg, hr32_1, hr32_2⟩)
-      · exact go32 (a := 1) (b := 3) (d := 0) abd_130 h
-          (Or.inl ⟨by simp only [c32_0, c32_1, c32_2, c32_3, z11]; exact hs2_32_neg, hr32_1, hr32_2⟩)
-      · exact go32 (a := 2) (b := 0) (d := 1) abd_201 h
-          (Or.inl ⟨by simp only [c32_0, c32_1, c32_2, c32_3, z21, hd_32_20]; exact hs1_32_neg, hr32_1, hr32_2⟩)
-      · exact go32 (a := 3) (b := 2) (d := 1) abd_321 h
-          (Or.inl ⟨by simp only [c32_0, c32_1, c32_2, c32_3, z31, hd_32_32]; exact hs2_32_neg, hr32_1, hr32_2⟩)
+      · refine go23 (a := 0) (b := 3) (d := 2) abd_032 h (Or.inr ?_)
+        refine ⟨?_, hr23_1, hr23_2⟩
+        simp only [c23_0, c23_1, c23_2, c23_3, z01, hd_23_02]
+        exact hs1_23_neg.mono fun _ h => ⟨neg_pos.mpr h.1, neg_pos.mpr h.2⟩
+      · refine go23 (a := 1) (b := 3) (d := 0) abd_130 h (Or.inr ?_)
+        refine ⟨?_, hr23_1, hr23_2⟩
+        simp only [c23_0, c23_1, c23_2, c23_3, z11]
+        exact hs2_23_pos
+      · refine go23 (a := 2) (b := 0) (d := 1) abd_201 h (Or.inr ?_)
+        refine ⟨?_, hr23_1, hr23_2⟩
+        simp only [c23_0, c23_1, c23_2, c23_3, z21, hd_23_20]
+        exact hs1_23_neg.mono fun _ h => ⟨neg_pos.mpr h.1, neg_pos.mpr h.2⟩
+      · refine go23 (a := 3) (b := 2) (d := 1) abd_321 h (Or.inr ?_)
+        refine ⟨?_, hr23_1, hr23_2⟩
+        simp only [c23_0, c23_1, c23_2, c23_3, z31, hd_23_32]
+        exact hs2_23_pos
+      · refine go32 (a := 0) (b := 3) (d := 2) abd_032 h (Or.inl ?_)
+        refine ⟨?_, hr32_1, hr32_2⟩
+        simp only [c32_0, c32_1, c32_2, c32_3, z01]
+        exact hs1_32_neg
+      · refine go32 (a := 1) (b := 3) (d := 0) abd_130 h (Or.inl ?_)
+        refine ⟨?_, hr32_1, hr32_2⟩
+        simp only [c32_0, c32_1, c32_2, c32_3, z11]
+        exact hs2_32_neg
+      · refine go32 (a := 2) (b := 0) (d := 1) abd_201 h (Or.inl ?_)
+        refine ⟨?_, hr32_1, hr32_2⟩
+        simp only [c32_0, c32_1, c32_2, c32_3, z21, hd_32_20]
+        exact hs1_32_neg
+      · refine go32 (a := 3) (b := 2) (d := 1) abd_321 h (Or.inl ?_)
+        refine ⟨?_, hr32_1, hr32_2⟩
+        simp only [c32_0, c32_1, c32_2, c32_3, z31, hd_32_32]
+        exact hs2_32_neg
     · -- P3
       rcases quad_cover_P3 hz23 h05 h06 h02 h03 h56 h52 h53 h62 h63 hnp with
         h | h | h | h | h | h | h | h
-      · exact go23 (a := 0) (b := 2) (d := 3) abd_023 h
-          (Or.inr ⟨by simp only [c23_0, c23_1, c23_2, c23_3, z01]; exact hs1_23_pos, hr23_1, hr23_2⟩)
-      · exact go23 (a := 1) (b := 0) (d := 3) abd_103 h
-          (Or.inr ⟨by simp only [c23_0, c23_1, c23_2, c23_3, z11, hd_23_10]; exact hs2_23_neg.mono fun _ h => ⟨neg_pos.mpr h.1, neg_pos.mpr h.2⟩, hr23_1, hr23_2⟩)
-      · exact go23 (a := 2) (b := 1) (d := 0) abd_210 h
-          (Or.inr ⟨by simp only [c23_0, c23_1, c23_2, c23_3, z21, hd_23_21]; exact hs1_23_pos, hr23_1, hr23_2⟩)
-      · exact go23 (a := 3) (b := 1) (d := 2) abd_312 h
-          (Or.inr ⟨by simp only [c23_0, c23_1, c23_2, c23_3, z31, hd_23_31]; exact hs2_23_neg.mono fun _ h => ⟨neg_pos.mpr h.1, neg_pos.mpr h.2⟩, hr23_1, hr23_2⟩)
-      · exact go32 (a := 0) (b := 2) (d := 3) abd_023 h
-          (Or.inl ⟨by simp only [c32_0, c32_1, c32_2, c32_3, z01, hd_32_02]; exact hs1_32_pos.mono fun _ h => ⟨neg_lt_zero.mpr h.1, neg_lt_zero.mpr h.2⟩, hr32_1, hr32_2⟩)
-      · exact go32 (a := 1) (b := 0) (d := 3) abd_103 h
-          (Or.inl ⟨by simp only [c32_0, c32_1, c32_2, c32_3, z11, hd_32_10]; exact hs2_32_pos.mono fun _ h => ⟨neg_lt_zero.mpr h.1, neg_lt_zero.mpr h.2⟩, hr32_1, hr32_2⟩)
-      · exact go32 (a := 2) (b := 1) (d := 0) abd_210 h
-          (Or.inl ⟨by simp only [c32_0, c32_1, c32_2, c32_3, z21, hd_32_21]; exact hs1_32_pos.mono fun _ h => ⟨neg_lt_zero.mpr h.1, neg_lt_zero.mpr h.2⟩, hr32_1, hr32_2⟩)
-      · exact go32 (a := 3) (b := 1) (d := 2) abd_312 h
-          (Or.inl ⟨by simp only [c32_0, c32_1, c32_2, c32_3, z31, hd_32_31]; exact hs2_32_pos.mono fun _ h => ⟨neg_lt_zero.mpr h.1, neg_lt_zero.mpr h.2⟩, hr32_1, hr32_2⟩)
+      · refine go23 (a := 0) (b := 2) (d := 3) abd_023 h (Or.inr ?_)
+        refine ⟨?_, hr23_1, hr23_2⟩
+        simp only [c23_0, c23_1, c23_2, c23_3, z01]
+        exact hs1_23_pos
+      · refine go23 (a := 1) (b := 0) (d := 3) abd_103 h (Or.inr ?_)
+        refine ⟨?_, hr23_1, hr23_2⟩
+        simp only [c23_0, c23_1, c23_2, c23_3, z11, hd_23_10]
+        exact hs2_23_neg.mono fun _ h => ⟨neg_pos.mpr h.1, neg_pos.mpr h.2⟩
+      · refine go23 (a := 2) (b := 1) (d := 0) abd_210 h (Or.inr ?_)
+        refine ⟨?_, hr23_1, hr23_2⟩
+        simp only [c23_0, c23_1, c23_2, c23_3, z21, hd_23_21]
+        exact hs1_23_pos
+      · refine go23 (a := 3) (b := 1) (d := 2) abd_312 h (Or.inr ?_)
+        refine ⟨?_, hr23_1, hr23_2⟩
+        simp only [c23_0, c23_1, c23_2, c23_3, z31, hd_23_31]
+        exact hs2_23_neg.mono fun _ h => ⟨neg_pos.mpr h.1, neg_pos.mpr h.2⟩
+      · refine go32 (a := 0) (b := 2) (d := 3) abd_023 h (Or.inl ?_)
+        refine ⟨?_, hr32_1, hr32_2⟩
+        simp only [c32_0, c32_1, c32_2, c32_3, z01, hd_32_02]
+        exact hs1_32_pos.mono fun _ h => ⟨neg_lt_zero.mpr h.1, neg_lt_zero.mpr h.2⟩
+      · refine go32 (a := 1) (b := 0) (d := 3) abd_103 h (Or.inl ?_)
+        refine ⟨?_, hr32_1, hr32_2⟩
+        simp only [c32_0, c32_1, c32_2, c32_3, z11, hd_32_10]
+        exact hs2_32_pos.mono fun _ h => ⟨neg_lt_zero.mpr h.1, neg_lt_zero.mpr h.2⟩
+      · refine go32 (a := 2) (b := 1) (d := 0) abd_210 h (Or.inl ?_)
+        refine ⟨?_, hr32_1, hr32_2⟩
+        simp only [c32_0, c32_1, c32_2, c32_3, z21, hd_32_21]
+        exact hs1_32_pos.mono fun _ h => ⟨neg_lt_zero.mpr h.1, neg_lt_zero.mpr h.2⟩
+      · refine go32 (a := 3) (b := 1) (d := 2) abd_312 h (Or.inl ?_)
+        refine ⟨?_, hr32_1, hr32_2⟩
+        simp only [c32_0, c32_1, c32_2, c32_3, z31, hd_32_31]
+        exact hs2_32_pos.mono fun _ h => ⟨neg_lt_zero.mpr h.1, neg_lt_zero.mpr h.2⟩
     · -- P4
       rcases quad_cover_P4 hz23 h05 h06 h02 h03 h56 h52 h53 h62 h63 hnp with
         h | h | h | h | h | h | h | h
-      · exact go23 (a := 0) (b := 2) (d := 3) abd_023 h
-          (Or.inr ⟨by simp only [c23_0, c23_1, c23_2, c23_3, z01]; exact hs1_23_pos, hr23_1, hr23_2⟩)
-      · exact go23 (a := 1) (b := 3) (d := 0) abd_130 h
-          (Or.inr ⟨by simp only [c23_0, c23_1, c23_2, c23_3, z11]; exact hs2_23_pos, hr23_1, hr23_2⟩)
-      · exact go23 (a := 2) (b := 1) (d := 0) abd_210 h
-          (Or.inr ⟨by simp only [c23_0, c23_1, c23_2, c23_3, z21, hd_23_21]; exact hs1_23_pos, hr23_1, hr23_2⟩)
-      · exact go23 (a := 3) (b := 2) (d := 1) abd_321 h
-          (Or.inr ⟨by simp only [c23_0, c23_1, c23_2, c23_3, z31, hd_23_32]; exact hs2_23_pos, hr23_1, hr23_2⟩)
-      · exact go32 (a := 0) (b := 2) (d := 3) abd_023 h
-          (Or.inl ⟨by simp only [c32_0, c32_1, c32_2, c32_3, z01, hd_32_02]; exact hs1_32_pos.mono fun _ h => ⟨neg_lt_zero.mpr h.1, neg_lt_zero.mpr h.2⟩, hr32_1, hr32_2⟩)
-      · exact go32 (a := 1) (b := 3) (d := 0) abd_130 h
-          (Or.inl ⟨by simp only [c32_0, c32_1, c32_2, c32_3, z11]; exact hs2_32_neg, hr32_1, hr32_2⟩)
-      · exact go32 (a := 2) (b := 1) (d := 0) abd_210 h
-          (Or.inl ⟨by simp only [c32_0, c32_1, c32_2, c32_3, z21, hd_32_21]; exact hs1_32_pos.mono fun _ h => ⟨neg_lt_zero.mpr h.1, neg_lt_zero.mpr h.2⟩, hr32_1, hr32_2⟩)
-      · exact go32 (a := 3) (b := 2) (d := 1) abd_321 h
-          (Or.inl ⟨by simp only [c32_0, c32_1, c32_2, c32_3, z31, hd_32_32]; exact hs2_32_neg, hr32_1, hr32_2⟩)
+      · refine go23 (a := 0) (b := 2) (d := 3) abd_023 h (Or.inr ?_)
+        refine ⟨?_, hr23_1, hr23_2⟩
+        simp only [c23_0, c23_1, c23_2, c23_3, z01]
+        exact hs1_23_pos
+      · refine go23 (a := 1) (b := 3) (d := 0) abd_130 h (Or.inr ?_)
+        refine ⟨?_, hr23_1, hr23_2⟩
+        simp only [c23_0, c23_1, c23_2, c23_3, z11]
+        exact hs2_23_pos
+      · refine go23 (a := 2) (b := 1) (d := 0) abd_210 h (Or.inr ?_)
+        refine ⟨?_, hr23_1, hr23_2⟩
+        simp only [c23_0, c23_1, c23_2, c23_3, z21, hd_23_21]
+        exact hs1_23_pos
+      · refine go23 (a := 3) (b := 2) (d := 1) abd_321 h (Or.inr ?_)
+        refine ⟨?_, hr23_1, hr23_2⟩
+        simp only [c23_0, c23_1, c23_2, c23_3, z31, hd_23_32]
+        exact hs2_23_pos
+      · refine go32 (a := 0) (b := 2) (d := 3) abd_023 h (Or.inl ?_)
+        refine ⟨?_, hr32_1, hr32_2⟩
+        simp only [c32_0, c32_1, c32_2, c32_3, z01, hd_32_02]
+        exact hs1_32_pos.mono fun _ h => ⟨neg_lt_zero.mpr h.1, neg_lt_zero.mpr h.2⟩
+      · refine go32 (a := 1) (b := 3) (d := 0) abd_130 h (Or.inl ?_)
+        refine ⟨?_, hr32_1, hr32_2⟩
+        simp only [c32_0, c32_1, c32_2, c32_3, z11]
+        exact hs2_32_neg
+      · refine go32 (a := 2) (b := 1) (d := 0) abd_210 h (Or.inl ?_)
+        refine ⟨?_, hr32_1, hr32_2⟩
+        simp only [c32_0, c32_1, c32_2, c32_3, z21, hd_32_21]
+        exact hs1_32_pos.mono fun _ h => ⟨neg_lt_zero.mpr h.1, neg_lt_zero.mpr h.2⟩
+      · refine go32 (a := 3) (b := 2) (d := 1) abd_321 h (Or.inl ?_)
+        refine ⟨?_, hr32_1, hr32_2⟩
+        simp only [c32_0, c32_1, c32_2, c32_3, z31, hd_32_32]
+        exact hs2_32_neg
   · exfalso
     rcases hs12_nz with hs1 | hs2
     · have h23_3 := htend_le0 (hr23_1.mono fun _ h => h 0 3 (by decide) (by decide))

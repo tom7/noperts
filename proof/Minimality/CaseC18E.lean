@@ -1,5 +1,6 @@
 module
 
+public import Minimality.RobustCycVec
 public import Minimality.CaseC18M
 public import Minimality.CaseC18Fo
 
@@ -91,14 +92,9 @@ set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
 theorem robust_cycH {a1 a2 a3 a4 : ℝ} (h1 : 0 < a1) (h2 : a1 < a2) (h4 : a4 < a3) :
     IsRobustUnimodal (k := 5) (fun i : ZMod 5 => ![0, a1, a2, a3, a4] i) := by
-  have hB : ∀ B : ZMod 5, B = 0 ∨ B = 1 ∨ B = 2 ∨ B = 3 ∨ B = 4 := by decide
-  refine ⟨?_, ?_, ?_⟩
-  · intro B a b c d hab hbc hcd hdk
-    interval_cases d <;> interval_cases c <;> (try omega) <;> interval_cases b <;> (try omega) <;> interval_cases a <;> (try omega) <;> rcases hB B with rfl | rfl | rfl | rfl | rfl <;> norm_num <;> intros <;> skip <;> linarith
-  · intro i j l hij hjl hil e1 e2
-    rcases hB i with rfl | rfl | rfl | rfl | rfl <;> rcases hB j with rfl | rfl | rfl | rfl | rfl <;> rcases hB l with rfl | rfl | rfl | rfl | rfl <;> simp at hij hjl hil <;> norm_num at e1 e2 <;> skip <;> linarith
-  · intro B a b c d hab hbc hcd hdk e
-    interval_cases d <;> interval_cases c <;> (try omega) <;> interval_cases b <;> (try omega) <;> interval_cases a <;> (try omega) <;> rcases hB B with rfl | rfl | rfl | rfl | rfl <;> norm_num at e ⊢ <;> intros <;> skip <;> constructor <;> intro hh <;> linarith
+  refine Minimality.isRobustUnimodal_vec5 ?_ ?_ ?_ ?_ ?_
+    <;> refine ⟨fun ⟨_, _, _, _⟩ => ?_, fun ⟨_, _, _, _⟩ => ?_⟩
+    <;> linarith
 
 set_option maxHeartbeats 2000000 in
 theorem rimE2a_cyc (tm hm tp hp sp kp sm km ap am d1 d3 : ℝ) (htm : 0 < tm) (htp : 0 < tp)
@@ -246,53 +242,33 @@ set_option linter.unusedSimpArgs false in
 theorem robust_cycE6 {b a1 a2 a3 a4 : ℝ} (hb : b < 0) (h1 : 0 < a1) (h2 : a1 < a2) (h4 : 0 < a4)
     (h5 : a4 < a3) :
     IsRobustUnimodal (k := 6) (fun i : ZMod 6 => ![0, b, a1, a2, a3, a4] i) := by
-  have hB : ∀ B : ZMod 6, B = 0 ∨ B = 1 ∨ B = 2 ∨ B = 3 ∨ B = 4 ∨ B = 5 := by decide
-  refine ⟨?_, ?_, ?_⟩
-  · intro B a b c d hab hbc hcd hdk
-    interval_cases d <;> interval_cases c <;> (try omega) <;> interval_cases b <;> (try omega) <;> interval_cases a <;> (try omega) <;> rcases hB B with rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num <;> intros <;> skip <;> linarith
-  · intro i j l hij hjl hil e1 e2
-    rcases hB i with rfl | rfl | rfl | rfl | rfl | rfl <;> rcases hB j with rfl | rfl | rfl | rfl | rfl | rfl <;> rcases hB l with rfl | rfl | rfl | rfl | rfl | rfl <;> simp at hij hjl hil <;> norm_num at e1 e2 <;> skip <;> linarith
-  · intro B a b c d hab hbc hcd hdk e
-    interval_cases d <;> interval_cases c <;> (try omega) <;> interval_cases b <;> (try omega) <;> interval_cases a <;> (try omega) <;> rcases hB B with rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num at e ⊢ <;> intros <;> skip <;> constructor <;> intro hh <;> linarith
+  refine Minimality.isRobustUnimodal_vec6 ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+    <;> refine ⟨fun ⟨_, _, _, _⟩ => ?_, fun ⟨_, _, _, _⟩ => ?_⟩
+    <;> linarith
 
 set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
 theorem robust_cycE5 {a1 a2 b3 b4 : ℝ} (h1 : 0 < a1) (h2 : a1 < a2) (h3 : b3 < 0) (h4 : b4 < 0) :
     IsRobustUnimodal (k := 5) (fun i : ZMod 5 => ![0, a1, a2, b3, b4] i) := by
-  have hB : ∀ B : ZMod 5, B = 0 ∨ B = 1 ∨ B = 2 ∨ B = 3 ∨ B = 4 := by decide
-  refine ⟨?_, ?_, ?_⟩
-  · intro B a b c d hab hbc hcd hdk
-    interval_cases d <;> interval_cases c <;> (try omega) <;> interval_cases b <;> (try omega) <;> interval_cases a <;> (try omega) <;> rcases hB B with rfl | rfl | rfl | rfl | rfl <;> norm_num <;> intros <;> skip <;> linarith
-  · intro i j l hij hjl hil e1 e2
-    rcases hB i with rfl | rfl | rfl | rfl | rfl <;> rcases hB j with rfl | rfl | rfl | rfl | rfl <;> rcases hB l with rfl | rfl | rfl | rfl | rfl <;> simp at hij hjl hil <;> norm_num at e1 e2 <;> skip <;> linarith
-  · intro B a b c d hab hbc hcd hdk e
-    interval_cases d <;> interval_cases c <;> (try omega) <;> interval_cases b <;> (try omega) <;> interval_cases a <;> (try omega) <;> rcases hB B with rfl | rfl | rfl | rfl | rfl <;> norm_num at e ⊢ <;> intros <;> skip <;> constructor <;> intro hh <;> linarith
+  refine Minimality.isRobustUnimodal_vec5 ?_ ?_ ?_ ?_ ?_
+    <;> refine ⟨fun ⟨_, _, _, _⟩ => ?_, fun ⟨_, _, _, _⟩ => ?_⟩
+    <;> linarith
 
 set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
 theorem robust_cycW1 {z0 z1 z2 z3 : ℝ} (h3 : 0 < z3) (h2 : z3 < z2) (h1 : z2 < z0) (h0 : z0 ≤ z1) :
     IsRobustUnimodal (k := 6) (fun i : ZMod 6 => ![z0, z1, z2, z3, 0, 0] i) := by
-  have hB : ∀ B : ZMod 6, B = 0 ∨ B = 1 ∨ B = 2 ∨ B = 3 ∨ B = 4 ∨ B = 5 := by decide
-  refine ⟨?_, ?_, ?_⟩
-  · intro B a b c d hab hbc hcd hdk
-    interval_cases d <;> interval_cases c <;> (try omega) <;> interval_cases b <;> (try omega) <;> interval_cases a <;> (try omega) <;> rcases hB B with rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num <;> intros <;> skip <;> linarith
-  · intro i j l hij hjl hil e1 e2
-    rcases hB i with rfl | rfl | rfl | rfl | rfl | rfl <;> rcases hB j with rfl | rfl | rfl | rfl | rfl | rfl <;> rcases hB l with rfl | rfl | rfl | rfl | rfl | rfl <;> simp at hij hjl hil <;> norm_num at e1 e2 <;> skip <;> linarith
-  · intro B a b c d hab hbc hcd hdk e
-    interval_cases d <;> interval_cases c <;> (try omega) <;> interval_cases b <;> (try omega) <;> interval_cases a <;> (try omega) <;> rcases hB B with rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num at e ⊢ <;> intros <;> skip <;> constructor <;> intro hh <;> linarith
+  refine Minimality.isRobustUnimodal_vec6 ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+    <;> refine ⟨fun ⟨_, _, _, _⟩ => ?_, fun ⟨_, _, _, _⟩ => ?_⟩
+    <;> linarith
 
 set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
 theorem robust_cycW2 {z0 z2 z3 z4 : ℝ} (h3 : 0 < z3) (h4 : z4 < z3) (h2 : z3 < z2) (h1 : z2 < z0) :
     IsRobustUnimodal (k := 6) (fun i : ZMod 6 => ![z0, z0, z2, z3, z4, 0] i) := by
-  have hB : ∀ B : ZMod 6, B = 0 ∨ B = 1 ∨ B = 2 ∨ B = 3 ∨ B = 4 ∨ B = 5 := by decide
-  refine ⟨?_, ?_, ?_⟩
-  · intro B a b c d hab hbc hcd hdk
-    interval_cases d <;> interval_cases c <;> (try omega) <;> interval_cases b <;> (try omega) <;> interval_cases a <;> (try omega) <;> rcases hB B with rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num <;> intros <;> skip <;> linarith
-  · intro i j l hij hjl hil e1 e2
-    rcases hB i with rfl | rfl | rfl | rfl | rfl | rfl <;> rcases hB j with rfl | rfl | rfl | rfl | rfl | rfl <;> rcases hB l with rfl | rfl | rfl | rfl | rfl | rfl <;> simp at hij hjl hil <;> norm_num at e1 e2 <;> skip <;> linarith
-  · intro B a b c d hab hbc hcd hdk e
-    interval_cases d <;> interval_cases c <;> (try omega) <;> interval_cases b <;> (try omega) <;> interval_cases a <;> (try omega) <;> rcases hB B with rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num at e ⊢ <;> intros <;> skip <;> constructor <;> intro hh <;> linarith
+  refine Minimality.isRobustUnimodal_vec6 ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+    <;> refine ⟨fun ⟨_, _, _, _⟩ => ?_, fun ⟨_, _, _, _⟩ => ?_⟩
+    <;> linarith
 
 set_option maxHeartbeats 4000000 in
 theorem rimW1_cyc (tm hm tp hp sp kp sm km ap am d1 d3 : ℝ) (htm : 0 < tm) (htp : 0 < tp)
@@ -435,28 +411,18 @@ set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
 theorem robust_cycC5 {a1 a2 a3 a4 : ℝ} (h2 : a1 < a2) (h4 : 0 < a4) (h5 : a4 < a3) :
     IsRobustUnimodal (k := 5) (fun i : ZMod 5 => ![0, a1, a2, a3, a4] i) := by
-  have hB : ∀ B : ZMod 5, B = 0 ∨ B = 1 ∨ B = 2 ∨ B = 3 ∨ B = 4 := by decide
-  refine ⟨?_, ?_, ?_⟩
-  · intro B a b c d hab hbc hcd hdk
-    interval_cases d <;> interval_cases c <;> (try omega) <;> interval_cases b <;> (try omega) <;> interval_cases a <;> (try omega) <;> rcases hB B with rfl | rfl | rfl | rfl | rfl <;> norm_num <;> intros <;> skip <;> linarith
-  · intro i j l hij hjl hil e1 e2
-    rcases hB i with rfl | rfl | rfl | rfl | rfl <;> rcases hB j with rfl | rfl | rfl | rfl | rfl <;> rcases hB l with rfl | rfl | rfl | rfl | rfl <;> simp at hij hjl hil <;> norm_num at e1 e2 <;> skip <;> linarith
-  · intro B a b c d hab hbc hcd hdk e
-    interval_cases d <;> interval_cases c <;> (try omega) <;> interval_cases b <;> (try omega) <;> interval_cases a <;> (try omega) <;> rcases hB B with rfl | rfl | rfl | rfl | rfl <;> norm_num at e ⊢ <;> intros <;> skip <;> constructor <;> intro hh <;> linarith
+  refine Minimality.isRobustUnimodal_vec5 ?_ ?_ ?_ ?_ ?_
+    <;> refine ⟨fun ⟨_, _, _, _⟩ => ?_, fun ⟨_, _, _, _⟩ => ?_⟩
+    <;> linarith
 
 set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
 theorem robust_cycC6 {b a1 a2 a3 a4 : ℝ} (hb : b < 0) (h2 : a1 < a2) (h4 : 0 < a4)
     (h5 : a4 < a3) :
     IsRobustUnimodal (k := 6) (fun i : ZMod 6 => ![0, b, a1, a2, a3, a4] i) := by
-  have hB : ∀ B : ZMod 6, B = 0 ∨ B = 1 ∨ B = 2 ∨ B = 3 ∨ B = 4 ∨ B = 5 := by decide
-  refine ⟨?_, ?_, ?_⟩
-  · intro B a b c d hab hbc hcd hdk
-    interval_cases d <;> interval_cases c <;> (try omega) <;> interval_cases b <;> (try omega) <;> interval_cases a <;> (try omega) <;> rcases hB B with rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num <;> intros <;> skip <;> linarith
-  · intro i j l hij hjl hil e1 e2
-    rcases hB i with rfl | rfl | rfl | rfl | rfl | rfl <;> rcases hB j with rfl | rfl | rfl | rfl | rfl | rfl <;> rcases hB l with rfl | rfl | rfl | rfl | rfl | rfl <;> simp at hij hjl hil <;> norm_num at e1 e2 <;> skip <;> linarith
-  · intro B a b c d hab hbc hcd hdk e
-    interval_cases d <;> interval_cases c <;> (try omega) <;> interval_cases b <;> (try omega) <;> interval_cases a <;> (try omega) <;> rcases hB B with rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num at e ⊢ <;> intros <;> skip <;> constructor <;> intro hh <;> linarith
+  refine Minimality.isRobustUnimodal_vec6 ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+    <;> refine ⟨fun ⟨_, _, _, _⟩ => ?_, fun ⟨_, _, _, _⟩ => ?_⟩
+    <;> linarith
 
 theorem Cq_pos (a tm tp sp sm km : ℝ) (ha : 0 < a) (htm : 0 < tm) (htp : 0 < tp) (hsp : 0 < sp)
  (hsm1 : sm < 1) (hc : sm * a * tp ≤ tm * km) (hr2 : km < a * (1 - sm)) :
@@ -507,10 +473,10 @@ theorem rimC6_cyc (tm hm tp hp sp kp sm km a : ℝ) (htm : 0 < tm) (htp : 0 < tp
   all_goals
     simp only [CaseC09.ST, Dc, C3.sub, b0, b1, b2, b3, b4, b5, hex6_0, hex6_1, hex6_2, hex6_3, hex6_4, hex6_5]
     first
-    | (left; linarith [hQ])
     | (right; constructor
-       · nlin [hc]
+       · first | ring1 | linear_combination hc | linear_combination (-1 : ℝ) * hc
        · nlin [mul_pos ha htp, mul_pos ha hsp, mul_pos ha hsm, mul_pos ha htm, mul_pos ha a1, mul_pos ha a2, mul_pos ha a3, mul_pos ha a5, mul_pos ha hkm, mul_pos hsm htm])
+    | (left; linarith [hQ])
     | (left; nlin [mul_pos ha htp, mul_pos ha hsp, mul_pos htp hsp, mul_pos a6 htp, mul_pos a6 hsp, mul_pos (mul_pos ha htp) a5, mul_pos hkm htp, mul_pos hkm hsp, mul_pos hkm a1, mul_pos (mul_pos ha htp) hsm, mul_pos (mul_pos ha htp) hsp, mul_pos (mul_pos ha hsp) hsm, mul_pos (mul_pos ha hsp) a3, mul_pos (mul_pos ha a3) hsm, mul_pos (mul_pos ha a3) htp, mul_pos (mul_pos ha a3) a1, mul_pos (mul_pos ha a3) a5, mul_pos (mul_pos ha htm) a1, mul_pos (mul_pos ha htm) a5, mul_pos (mul_pos ha htm) hsm, mul_pos (mul_pos ha a4) htm, mul_pos (mul_pos ha a4) hsm, mul_pos ha a4, mul_pos hkm htm, mul_pos hkm hsm, mul_pos (mul_pos hkm htm) a1, mul_pos hkm a5, mul_pos (mul_pos hkm htp) a5, mul_pos (mul_pos hkm hsm) htp, mul_pos a3 hkm])
 
 set_option maxHeartbeats 4000000 in
@@ -538,23 +504,18 @@ theorem rimC6_rest (tm hm tp hp sp kp sm km a : ℝ) (htp : 0 < tp)
   rcases zmod6_cases i with rfl | rfl | rfl | rfl | rfl | rfl <;>
   · simp only [CaseC09.ST, Dc, C3.sub, b0, b1, b2, b3, b4, b5, hex6_0, hex6_1, hex6_2, hex6_3, hex6_4, hex6_5]
     first
-    | (left; linarith [mul_pos ha htp, mul_pos ha hsp, mul_pos htp hsp, mul_pos a6 htp, mul_pos a6 hsp, mul_pos (mul_pos ha htp) a5, mul_pos hkm htp, mul_pos hkm hsp, mul_pos hkm a1, mul_pos (mul_pos ha htp) hsm, mul_pos (mul_pos ha htp) hsp, mul_pos (mul_pos ha hsp) hsm, mul_pos (mul_pos ha hsp) a3, mul_pos (mul_pos ha a3) hsm, mul_pos (mul_pos ha a3) htp, mul_pos (mul_pos ha a3) a1, mul_pos (mul_pos ha a3) a5, mul_pos (mul_pos ha a4) hsm, mul_pos ha a4, mul_pos hkm hsm, mul_pos hkm a5, mul_pos (mul_pos hkm htp) a5, mul_pos (mul_pos hkm hsm) htp, mul_pos (mul_pos ha htp) a2, mul_pos (mul_pos ha hsp) a2, mul_pos (mul_pos ha hsp) htp])
     | (right; constructor
        · ring1
        · linarith [mul_pos a1 a2, mul_pos htp a2, a1, a2, htp, mul_pos htp a1, mul_pos ha a1, mul_pos ha a2, mul_pos ha htp, mul_pos ha hsp, mul_pos hsp a1, mul_pos hsp a2])
+    | (left; linarith [mul_pos ha htp, mul_pos ha hsp, mul_pos htp hsp, mul_pos a6 htp, mul_pos a6 hsp, mul_pos (mul_pos ha htp) a5, mul_pos hkm htp, mul_pos hkm hsp, mul_pos hkm a1, mul_pos (mul_pos ha htp) hsm, mul_pos (mul_pos ha htp) hsp, mul_pos (mul_pos ha hsp) hsm, mul_pos (mul_pos ha hsp) a3, mul_pos (mul_pos ha a3) hsm, mul_pos (mul_pos ha a3) htp, mul_pos (mul_pos ha a3) a1, mul_pos (mul_pos ha a3) a5, mul_pos (mul_pos ha a4) hsm, mul_pos ha a4, mul_pos hkm hsm, mul_pos hkm a5, mul_pos (mul_pos hkm htp) a5, mul_pos (mul_pos hkm hsm) htp, mul_pos (mul_pos ha htp) a2, mul_pos (mul_pos ha hsp) a2, mul_pos (mul_pos ha hsp) htp])
 
 set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
 theorem robust_cycCT {R Z2 T Z1 : ℝ} (hZ1 : Z1 < T) (hR : T < R) (hZ2 : T < Z2) :
     IsRobustUnimodal (k := 5) (fun i : ZMod 5 => ![R, Z2, T, Z1, T] i) := by
-  have hB : ∀ B : ZMod 5, B = 0 ∨ B = 1 ∨ B = 2 ∨ B = 3 ∨ B = 4 := by decide
-  refine ⟨?_, ?_, ?_⟩
-  · intro B a b c d hab hbc hcd hdk
-    interval_cases d <;> interval_cases c <;> (try omega) <;> interval_cases b <;> (try omega) <;> interval_cases a <;> (try omega) <;> rcases hB B with rfl | rfl | rfl | rfl | rfl <;> norm_num <;> intros <;> skip <;> linarith
-  · intro i j l hij hjl hil e1 e2
-    rcases hB i with rfl | rfl | rfl | rfl | rfl <;> rcases hB j with rfl | rfl | rfl | rfl | rfl <;> rcases hB l with rfl | rfl | rfl | rfl | rfl <;> simp at hij hjl hil <;> norm_num at e1 e2 <;> skip <;> linarith
-  · intro B a b c d hab hbc hcd hdk e
-    interval_cases d <;> interval_cases c <;> (try omega) <;> interval_cases b <;> (try omega) <;> interval_cases a <;> (try omega) <;> rcases hB B with rfl | rfl | rfl | rfl | rfl <;> norm_num at e ⊢ <;> intros <;> skip <;> constructor <;> intro hh <;> linarith
+  refine Minimality.isRobustUnimodal_vec5 ?_ ?_ ?_ ?_ ?_
+    <;> refine ⟨fun ⟨_, _, _, _⟩ => ?_, fun ⟨_, _, _, _⟩ => ?_⟩
+    <;> linarith
 
 set_option maxHeartbeats 1000000 in
 theorem rimBe_rest (S : Shape18) (P q : ℝ) (hP : P < 0) (hV1 : S.sm * S.hm * q + S.tm * S.km * P < 0)
@@ -750,8 +711,8 @@ theorem rimA_restA (tp tm hm ρ b : ℝ) (htp1 : tp < 1)
   rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
   · simp only [CaseC09.ST, Dc, C3.sub, uF, b0, b1, b2, b3, quad_0, quad_1, quad_2, quad_3]
     first
+    | (right; refine ⟨by ring1, by linarith⟩)
     | (left; linarith [mul_pos hρ hhm, mul_pos hρ (mul_pos hb a2), mul_pos hb a1, hhm])
-    | (right; refine ⟨by ring, by linarith⟩)
 
 theorem robust_smul_pos {k : ℕ} {z : ZMod k → ℝ} (hz : IsRobustUnimodal z) {c : ℝ} (hc : 0 < c) :
     IsRobustUnimodal (fun i => c * z i) := by
@@ -1684,14 +1645,9 @@ set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
 theorem robust_cycF5 {a c m : ℝ} (ha : a < 0) (hc : c < m) (hm : 0 < m) :
     IsRobustUnimodal (k := 5) (fun i : ZMod 5 => ![0, a, c, m, m] i) := by
-  have hB : ∀ B : ZMod 5, B = 0 ∨ B = 1 ∨ B = 2 ∨ B = 3 ∨ B = 4 := by decide
-  refine ⟨?_, ?_, ?_⟩
-  · intro B a b c d hab hbc hcd hdk
-    interval_cases d <;> interval_cases c <;> (try omega) <;> interval_cases b <;> (try omega) <;> interval_cases a <;> (try omega) <;> rcases hB B with rfl | rfl | rfl | rfl | rfl <;> norm_num <;> intros <;> skip <;> linarith
-  · intro i j l hij hjl hil e1 e2
-    rcases hB i with rfl | rfl | rfl | rfl | rfl <;> rcases hB j with rfl | rfl | rfl | rfl | rfl <;> rcases hB l with rfl | rfl | rfl | rfl | rfl <;> simp at hij hjl hil <;> norm_num at e1 e2 <;> skip <;> linarith
-  · intro B a b c d hab hbc hcd hdk e
-    interval_cases d <;> interval_cases c <;> (try omega) <;> interval_cases b <;> (try omega) <;> interval_cases a <;> (try omega) <;> rcases hB B with rfl | rfl | rfl | rfl | rfl <;> norm_num at e ⊢ <;> intros <;> skip <;> constructor <;> intro hh <;> linarith
+  refine Minimality.isRobustUnimodal_vec5 ?_ ?_ ?_ ?_ ?_
+    <;> refine ⟨fun ⟨_, _, _, _⟩ => ?_, fun ⟨_, _, _, _⟩ => ?_⟩
+    <;> linarith
 
 theorem Tt_MBN (lam tm hm sm km : ℝ) :
     Tt lam (pM tm hm) pB (pN sm km) = (hm * (1 - sm) - km - tm * km) + lam * tm * (1 - sm) := by
@@ -2256,27 +2212,17 @@ set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
 theorem robust_cycP5 {a m w : ℝ} (ha : a < 0) (hw : 0 < w) (hwm : w < m) :
     IsRobustUnimodal (k := 5) (fun i : ZMod 5 => ![0, a, m, m, w] i) := by
-  have hB : ∀ B : ZMod 5, B = 0 ∨ B = 1 ∨ B = 2 ∨ B = 3 ∨ B = 4 := by decide
-  refine ⟨?_, ?_, ?_⟩
-  · intro B a b c d hab hbc hcd hdk
-    interval_cases d <;> interval_cases c <;> (try omega) <;> interval_cases b <;> (try omega) <;> interval_cases a <;> (try omega) <;> rcases hB B with rfl | rfl | rfl | rfl | rfl <;> norm_num <;> intros <;> skip <;> linarith
-  · intro i j l hij hjl hil e1 e2
-    rcases hB i with rfl | rfl | rfl | rfl | rfl <;> rcases hB j with rfl | rfl | rfl | rfl | rfl <;> rcases hB l with rfl | rfl | rfl | rfl | rfl <;> simp at hij hjl hil <;> norm_num at e1 e2 <;> skip <;> linarith
-  · intro B a b c d hab hbc hcd hdk e
-    interval_cases d <;> interval_cases c <;> (try omega) <;> interval_cases b <;> (try omega) <;> interval_cases a <;> (try omega) <;> rcases hB B with rfl | rfl | rfl | rfl | rfl <;> norm_num at e ⊢ <;> intros <;> skip <;> constructor <;> intro hh <;> linarith
+  refine Minimality.isRobustUnimodal_vec5 ?_ ?_ ?_ ?_ ?_
+    <;> refine ⟨fun ⟨_, _, _, _⟩ => ?_, fun ⟨_, _, _, _⟩ => ?_⟩
+    <;> linarith
 
 set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
 theorem robust_cycP6 {a c m w : ℝ} (ha : a < 0) (hc : c < m) (hw : 0 < w) (hwm : w < m) :
     IsRobustUnimodal (k := 6) (fun i : ZMod 6 => ![0, a, c, m, m, w] i) := by
-  have hB : ∀ B : ZMod 6, B = 0 ∨ B = 1 ∨ B = 2 ∨ B = 3 ∨ B = 4 ∨ B = 5 := by decide
-  refine ⟨?_, ?_, ?_⟩
-  · intro B a b c d hab hbc hcd hdk
-    interval_cases d <;> interval_cases c <;> (try omega) <;> interval_cases b <;> (try omega) <;> interval_cases a <;> (try omega) <;> rcases hB B with rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num <;> intros <;> skip <;> linarith
-  · intro i j l hij hjl hil e1 e2
-    rcases hB i with rfl | rfl | rfl | rfl | rfl | rfl <;> rcases hB j with rfl | rfl | rfl | rfl | rfl | rfl <;> rcases hB l with rfl | rfl | rfl | rfl | rfl | rfl <;> simp at hij hjl hil <;> norm_num at e1 e2 <;> skip <;> linarith
-  · intro B a b c d hab hbc hcd hdk e
-    interval_cases d <;> interval_cases c <;> (try omega) <;> interval_cases b <;> (try omega) <;> interval_cases a <;> (try omega) <;> rcases hB B with rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num at e ⊢ <;> intros <;> skip <;> constructor <;> intro hh <;> linarith
+  refine Minimality.isRobustUnimodal_vec6 ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+    <;> refine ⟨fun ⟨_, _, _, _⟩ => ?_, fun ⟨_, _, _, _⟩ => ?_⟩
+    <;> linarith
 
 namespace Frame18
 variable {x : Fin 7 → ℝ³} (F : Frame18 x)

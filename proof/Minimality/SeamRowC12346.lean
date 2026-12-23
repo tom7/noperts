@@ -133,7 +133,7 @@ theorem rho_mem_closure_cellSet {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : F
         t * ((Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 1 - Y 0]).det * Fk Y 0 +
           (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 2 - Y 0]).det * (Fk Y 1 - Fk Y 0)) := by cell_id
     rw [h]
-    exact mul_pos H.ht (by nlinarith [mul_pos H.a1 hF0, mul_pos H.a2 (sub_pos.mpr S1)])
+    exact mul_pos H.ht (by linarith only [mul_pos H.a1 hF0, mul_pos H.a2 (sub_pos.mpr S1)])
   · left; rw [hy2, hy21]
     have h : (Matrix.of ![Y 4 - Y 3, Y 1 - Y 3, rho12346 Y]).det =
         (Y 4 2 - Y 3 2) * Fk Y 1 + Y 3 2 * Fk Y 4 := by cell_id
@@ -153,11 +153,11 @@ theorem rho_mem_closure_cellSet {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : F
     left; rw [hy3, hy31]
     have h : (Matrix.of ![Y 6 - Y 4, Y 0 - Y 4, rho12346 Y]).det =
         Y 4 1 * Fk Y 1 + (Y 4 0 + Y 4 2 - 1) * (Fk Y 1 - Fk Y 0) := by cell_id
-    rw [h]; nlinarith [mul_pos hb hF1, mul_pos hA4 (sub_pos.mpr S1)]
+    rw [h]; linarith only [mul_pos hb hF1, mul_pos hA4 (sub_pos.mpr S1)]
   · left; rw [hy3, hy31]
     have h : (Matrix.of ![Y 6 - Y 4, Y 1 - Y 4, rho12346 Y]).det =
         Y 4 1 * Fk Y 1 + Y 4 0 * (Fk Y 1 - Fk Y 0) := by cell_id
-    rw [h]; nlinarith [mul_pos hb hF1, mul_pos H.p40 (sub_pos.mpr S1)]
+    rw [h]; linarith only [mul_pos hb hF1, mul_pos H.p40 (sub_pos.mpr S1)]
   · left; rw [hy3, hy31]
     have h : (Matrix.of ![Y 6 - Y 4, Y 2 - Y 4, rho12346 Y]).det =
         Y 4 2 * Fk Y 6 - Fk Y 4 := by cell_id
@@ -171,7 +171,7 @@ theorem rho_mem_closure_cellSet {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : F
         (Y 3 2 - Y 5 2) * (Y 4 2 * Fk Y 6 - Fk Y 4) +
           Y 5 2 * ((Y 4 2 - Y 3 2) * Fk Y 6 + Fk Y 4 * (Y 3 2 - 1)) := by cell_id
     by_contra hn; push Not at hn
-    nlinarith [mul_nonneg hr.le (neg_nonneg.mpr hn), mul_pos (sub_pos.mpr S2) (sub_pos.mpr S3),
+    linarith [mul_nonneg hr.le (neg_nonneg.mpr hn), mul_pos (sub_pos.mpr S2) (sub_pos.mpr S3),
       mul_pos hf S4]
   · -- E61 v0
     left; rw [hy4, hy41]
@@ -183,15 +183,15 @@ theorem rho_mem_closure_cellSet {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : F
   · left; rw [hy4, hy41]
     have h : (Matrix.of ![Y 1 - Y 6, Y 3 - Y 6, rho12346 Y]).det =
         Y 3 1 * Fk Y 1 + Y 3 0 * (Fk Y 1 - Fk Y 0) := by cell_id
-    rw [h]; nlinarith [mul_pos hq hF1, mul_pos hp (sub_pos.mpr S1)]
+    rw [h]; linarith only [mul_pos hq hF1, mul_pos hp (sub_pos.mpr S1)]
   · left; rw [hy4, hy41]
     have h : (Matrix.of ![Y 1 - Y 6, Y 4 - Y 6, rho12346 Y]).det =
         Y 4 1 * Fk Y 1 + Y 4 0 * (Fk Y 1 - Fk Y 0) := by cell_id
-    rw [h]; nlinarith [mul_pos hb hF1, mul_pos H.p40 (sub_pos.mpr S1)]
+    rw [h]; linarith only [mul_pos hb hF1, mul_pos H.p40 (sub_pos.mpr S1)]
   · left; rw [hy4, hy41]
     have h : (Matrix.of ![Y 1 - Y 6, Y 5 - Y 6, rho12346 Y]).det =
         Y 5 1 * Fk Y 1 + Y 5 0 * (Fk Y 1 - Fk Y 0) := by cell_id
-    rw [h]; nlinarith [mul_pos he hF1, mul_pos hd (sub_pos.mpr S1)]
+    rw [h]; linarith only [mul_pos he hF1, mul_pos hd (sub_pos.mpr S1)]
 
 theorem sigma_mem_closure_convSet {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
     (hq₀ : ∃ q₀, q₀ ∈ cellSet (Finset.univ.image Y) (y12346 Y))
