@@ -36,14 +36,7 @@ def StageGOpen29Q61 : Prop :=
 theorem stageGOpen29Q60_of_Q61 (hQ : StageGOpen29Q61) : WallQ60.StageGOpen29Q60 := by
   intro x N hI hS hA hW hC hT ht ha hR hE hY hZ h34 h34B h34C hT3 hK hW1 hW2 hW3 hW4 hW5 hW6 hW7 hW8 hA34 hW9 hE36 hE56 hW10 hP1 hP2 hW11 hW12 hW13 hW14 hW15 hJ23 hWs hWM hWA hWS hWG hTr hWB hWJ hWT hFR hMR hPl hKC hOr hQ1 hWMm hWH4 hWU hWF hWC hWHK hWK2 hWEC hWSP hWSZ hWE01 hWD1 hWOS hWH4S hCU hCF hCK2 hCEC hCSP hCSZ hH4U hUU hMT hPM1 hM1K hGN hHKC h14 h18 hPV hBK1 h17 h16
   have hD := hS.1.1.stageGDomain
-  have hMB : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      N.t * -N.a2 ≠ N.s * -N.b2 → (-N.a0 - N.h0) * -N.b2 ≤ (1 - N.b0) * (1 + -N.a2 - N.h2) := by
-    intro hs hq hJ htie
-    have H := cvx_of N hD.ha2 hD.hb0
-    have h1 := Minimality.SlabH0.h0_le_one N hI hD
-    have hhk : N.h0 < N.h2 := _root_.Minimality.H29.Edge34.hk_of H h1 hq
-    have hb := (hWB hs (by linarith) hhk hJ htie).2 (hH4U hs hq hJ) (hUU hs hq hJ)
-    linarith
+  have hMB := WallQ59.wallMB_of hI hD hWB hH4U hUU
   exact hQ hI hS hA hW hC hT ht ha hR hE hY hZ h34 h34B h34C hT3 hK hW1 hW2 hW3 hW4 hW5 hW6 hW7 hW8 hA34 hW9 hE36 hE56 hW10 hP1 hP2 hW11 hW12 hW13 hW14 hW15 hJ23 hWs hWM hWA hWS hWG hTr hWB hWJ hWT hFR hMR hPl hKC hOr hQ1 hWMm hWH4 hWU hWF hWC hWHK hWK2 hWEC hWSP hWSZ hWE01 hWD1 hWOS hWH4S hCU hCF hCK2 hCEC hCSP hCSZ hH4U hUU hMT hPM1 hM1K hGN hHKC h14 h18 hPV hBK1 h17 h16
     (CoreRows.coreRows_of N hI hD ht hWM hWA hWG hWOS hWC hH4U hUU hMB hCK2)
 

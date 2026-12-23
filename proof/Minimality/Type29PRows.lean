@@ -445,10 +445,13 @@ def StageGOpen29Q8 : Prop :=
         ¬ Region34BN N → ¬ Region34CN N → Triangle.NoTriangle N → Triangle.WallKN N → ¬ RimW.RegionW1N N → ¬ RimW.RegionW2N N →
           ¬ RimV.RegionW3N N → ¬ RimX.RegionW4N N → ¬ RegionW5N N → False
 
+theorem not_regionW5N_of {x : Fin 7 → ℝ³} {N : NF29 x} (hI : IsNopert (univ.image x))
+    (hD : StageGDomain N) : ¬ RegionW5N N := fun R =>
+  w5_false N hI hD.hOB hD.ha2 hD.hb0 (Minimality.SlabH0.h0_le_one N hI hD) R
+
 theorem stageGOpen29Q7_of_Q8 (hQ : StageGOpen29Q8) : RimX.StageGOpen29Q7 := by
   intro x N hI hS hA hW hC hT ht ha hR hE hY hZ h34 h34B h34C hT3 hK hW1 hW2 hW3 hW4
-  have hD := hS.1.1.stageGDomain
   exact hQ hI hS hA hW hC hT ht ha hR hE hY hZ h34 h34B h34C hT3 hK hW1 hW2 hW3 hW4
-    (fun R => w5_false N hI hD.hOB hD.ha2 hD.hb0 (Minimality.SlabH0.h0_le_one N hI hD) R)
+    (not_regionW5N_of hI hS.1.1.stageGDomain)
 
 end Minimality.H29.PRows

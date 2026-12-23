@@ -74,11 +74,20 @@ theorem wallK1_root (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDoma
       rw [div_lt_iff₀ hg]; linarith only [hm]
     linarith only [e1, e2]
 
-theorem stageGOpen29Q75_proof : WallQ75.StageGOpen29Q75 := by
-  intro x N hI hS hA hW hC hT ht ha hR hE hY hZ h34 h34B h34C hT3 hK hW1 hW2 hW3 hW4 hW5 hW6 hW7 hW8 hA34 hW9 hE36 hE56 hW10 hP1 hP2 hW11 hW12 hW13 hW14 hW15 hJ23 hWs hWM hWA hWS hWG hTr hWB hWJ hWT hFR hMR hPl hKC hOr hQ1 hWMm hWH4 hWU hWF hWC hWHK hWK2 hWEC hWSP hWSZ hWE01 hWD1 hWOS hWH4S hCU hCF hCK2 hCEC hCSP hCSZ hH4U hUU hMT hPM1 hM1K hGN hHKC h14 h18 hPV hBK1 h17 h16 hCR hUYT hEC hPVE hXL hWBx hWNd hWN2 hF1 hF2 hAK hA64 hA28 hTh hWN2f hF1b hTh2 hTau
-  have hD := hS.1.1.stageGDomain
+/-- **The type-29 contradiction**: the root walls (and the closed regions packaged in `hC`) are inconsistent.
+Weakest form of `stageGOpen29Q75_proof`: only the hypotheses actually used. -/
+theorem stageG_false {x : Fin 7 → ℝ³} {N : NF29 x} (hI : IsNopert (univ.image x)) (hD : StageGDomain N)
+    (hC : ¬ StageGCells N) (h1 : N.h0 ≤ 1) (ht : N.t < 1) (hP2 : Planes.P356N N)
+    (hWs : Chamber.WallsN N) (hWM : ChamberMH.WallMHN N) (hWA : ChamberHA.WallHAN N)
+    (hWG : ChamberGA.WallGAN N) (hWJ : ChamberJ.WallJN N) (hQ1 : TieS1c.WallQ1N N)
+    (hWMm : WallM.WallMN N) (hWC : WallCK.WallCKN N) (hWE01 : WallE01.WallE01N N)
+    (hWOS : OrdStrict.WallOrdSN N) (hCF : WallFarSN N) (hCK2 : WallK2SN N)
+    (hCSZ : Consolidate.WallSZSN N) (hH4U : WallH4UN N) (hUU : WallH4U.WallUUN N)
+    (hM1K : WallM1K.WallM1KN N) (hGN : WallA185.WallGNN N) (hHKC : WallA185.WallHKCN N)
+    (h14 : WallA185.Wall14NN N) (hPV : PerpV.WallPerpVN N) (hBK1 : BranchK1.WallBranchK1N N)
+    (hCR : CoreRows.CoreRowsN N) (hAK : WallAK.WallAKN N) (hA28 : WallA28.WallA28N N)
+    (hTau : WallTau.WallTauN N) : False := by
   have H := cvx_of N hD.ha2 hD.hb0
-  have h1 : N.h0 ≤ 1 := hT.h0
   -- q <= 0 everywhere
   have hqle : -N.a0 * (1 - N.h2) ≤ -N.a2 * (1 - N.h0) := by
     by_cases hs1 : N.s = 1
@@ -124,5 +133,10 @@ theorem stageGOpen29Q75_proof : WallQ75.StageGOpen29Q75 := by
     linarith only [hbig, hsmall]
   · exact hk (wallK1_root N hI hD ht hWM hWA hWOS hGN hCR hWMm hH4U hUU hCF hCK2 hCSZ hPV hBK1 hAK hA28
       hs hq hJ htie hm1)
+
+theorem stageGOpen29Q75_proof : WallQ75.StageGOpen29Q75 := by
+  intro x N hI hS hA hW hC hT ht ha hR hE hY hZ h34 h34B h34C hT3 hK hW1 hW2 hW3 hW4 hW5 hW6 hW7 hW8 hA34 hW9 hE36 hE56 hW10 hP1 hP2 hW11 hW12 hW13 hW14 hW15 hJ23 hWs hWM hWA hWS hWG hTr hWB hWJ hWT hFR hMR hPl hKC hOr hQ1 hWMm hWH4 hWU hWF hWC hWHK hWK2 hWEC hWSP hWSZ hWE01 hWD1 hWOS hWH4S hCU hCF hCK2 hCEC hCSP hCSZ hH4U hUU hMT hPM1 hM1K hGN hHKC h14 h18 hPV hBK1 h17 h16 hCR hUYT hEC hPVE hXL hWBx hWNd hWN2 hF1 hF2 hAK hA64 hA28 hTh hWN2f hF1b hTh2 hTau
+  exact stageG_false hI hS.1.1.stageGDomain hC hT.h0 ht hP2 hWs hWM hWA hWG hWJ hQ1 hWMm hWC hWE01 hWOS hCF hCK2 hCSZ
+    hH4U hUU hM1K hGN hHKC h14 hPV hBK1 hCR hAK hA28 hTau
 
 end Minimality.H29.Final

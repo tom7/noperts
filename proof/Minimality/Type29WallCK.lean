@@ -131,11 +131,17 @@ def StageGOpen29Q43 : Prop :=
         ¬ Region34BN N → ¬ Region34CN N → Triangle.NoTriangle N → Triangle.WallKN N → ¬ RimW.RegionW1N N → ¬ RimW.RegionW2N N →
           ¬ RimV.RegionW3N N → ¬ RimX.RegionW4N N → ¬ PRows.RegionW5N N → ¬ RimE.RegionW6N N → ¬ RimF.RegionW7N N → ¬ RimG.RegionW8N N → Angle34.Angle34N x N → ¬ RimH.RegionW9N N → Edge36.Edge36N N → Edge56.Edge56N N → ¬ Plane356.RegionW10N N → Planes.P1456N N → Planes.P356N N → ¬ Rim0235.RegionW11N N → ¬ Rim0143.RegionW12N N → ¬ Two356.RegionW13N N → ¬ Rim03415.RegionW14N N → ¬ Rim03415B.RegionW15N N → ¬ Edge23.WallJ23N N → Chamber.WallsN N → ChamberMH.WallMHN N → ChamberHA.WallHAN N → TieS1.WallS1N x N → ChamberGA.WallGAN N → ¬ Transport.RegionTrN N → ChamberB.WallBN N → ChamberJ.WallJN N → TieS1b.WallS1bN x N → ¬ FarRegion.RegionFarN N → ¬ MoveRegion.RegionMoveN N → ¬ PlanarRegion.RegionPlanarN N → WallKCN N → WallOrdN N → TieS1c.WallQ1N N → WallM.WallMN N → WallH4.WallH4N N → WallU.WallUN N → WallFar.WallFarN N → WallCKN N → False
 
+/-- `WallCKN` from the domain, `t < 1`, `a2 + h2 ≤ 1`, no cell, and `P1456N` (W9 is excluded by `regionW9_false`). -/
+theorem wallCKN_of {N : NF29 x} (hN : IsNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1)
+    (ha : N.a2 + N.h2 ≤ 1) (hC : ¬ StageGCells N) (hP : P1456N N) : WallCKN N :=
+  wallCK_of N hN hD ht hC hP
+    (fun R => regionW9_false N hN hD.ha2 hD.hb0 hD.hOB ht (Minimality.SlabH0.h0_le_one N hN hD) ha R)
+
 theorem stageGOpen29Q42_of_Q43 (hQ : StageGOpen29Q43) : WallFar.StageGOpen29Q42 := by
   intro x N hI hS hA hW hC hT ht ha hR hE hY hZ h34 h34B h34C hT3 hK hW1 hW2 hW3 hW4 hW5 hW6 hW7 hW8 hA34 hW9 hE36 hE56 hW10 hP1 hP2 hW11 hW12 hW13 hW14 hW15 hJ23 hWs hWM hWA hWS hWG hTr hWB hWJ hWT hFR hMR hPl hKC hOr hQ1 hWMm hWH4 hWU hWF
   have hD := hS.1.1.stageGDomain
   exact hQ hI hS hA hW hC hT ht ha hR hE hY hZ h34 h34B h34C hT3 hK hW1 hW2 hW3 hW4 hW5 hW6 hW7 hW8 hA34 hW9 hE36 hE56 hW10 hP1 hP2 hW11 hW12 hW13 hW14 hW15 hJ23 hWs hWM hWA hWS hWG hTr hWB hWJ hWT hFR hMR hPl hKC hOr hQ1 hWMm hWH4 hWU hWF
-    (wallCK_of N hI hD ht hC hP1 (fun R => regionW9_false N hI hD.ha2 hD.hb0 hD.hOB ht (Minimality.SlabH0.h0_le_one N hI hD) ha R))
+    (wallCKN_of hI hD ht ha hC hP1)
 
 end wall
 

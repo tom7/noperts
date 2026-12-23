@@ -508,13 +508,14 @@ def StageGOpen29M : Prop :=
     ForwardArcResidual29 N → WallAdjacentResidual29 N → ¬ StageGCells N → EdgeTieResid N → N.t < 1 →
       N.a2 + N.h2 ≤ 1 → ¬ RegionSlidePerp N → False
 
+theorem not_regionSlidePerp_of {x : Fin 7 → ℝ³} {N : NF29 x} (hN : IsNopert (univ.image x))
+    (hD : StageGDomain N) (ht : N.t < 1) : ¬ RegionSlidePerp N := fun hR =>
+  region_false N hN hD.ha2 hD.hOB (a := -N.a0) (b := N.b0) (h := N.h0) (c := -N.a2)
+    (e := -N.b2) (k := N.h2) (s := N.s) (t := N.t) ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩ ht hR
+
 theorem stageGOpen29L_of_M (hM : StageGOpen29M) : StageGOpen29L := by
   intro x N hN hS hA hW hC hT ht ha
-  by_cases hR : RegionSlidePerp N
-  · have hD := hS.1.1.stageGDomain
-    exact region_false N hN hD.ha2 hD.hOB (a := -N.a0) (b := N.b0) (h := N.h0) (c := -N.a2)
-      (e := -N.b2) (k := N.h2) (s := N.s) (t := N.t) ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩ ht hR
-  · exact hM hN hS hA hW hC hT ht ha hR
+  exact hM hN hS hA hW hC hT ht ha (not_regionSlidePerp_of hN hS.1.1.stageGDomain ht)
 
 /-- Satisfiability: the region holds at `(a,b,h,c,e,k,s,t) = (3,2/5,1/2,3,1/2,1,3,1/2)`. -/
 example : RegionSlidePerpL 3 (2/5) (1/2) 3 (1/2) 1 3 (1/2) := by
