@@ -82,6 +82,9 @@ theorem k6m_hc1_tsc {κ σ α1 β1 β6 γ6 v1 v2 : ℝ} (hκ : κ < 0) (hσ : σ
   have h27 := mul_pos (sub_pos.2 hcone) hbc
   have h28 := mul_pos (sub_pos.2 hcone) hcc
   have h29 := mul_pos (sub_pos.2 hcone) haa
+  have k1 := mul_pos nk (by linarith : (0:ℝ) < α1 + β1 - 1)
+  have k2 := mul_pos nk (mul_pos (by linarith : (0:ℝ) < α1) (by linarith : (0:ℝ) < β6))
+  have k3 := mul_pos hβ1 hγ6
   constructor
   · intro i j h1 h2
     rcases z5_cases i with rfl | rfl | rfl | rfl | rfl <;>
@@ -91,14 +94,14 @@ theorem k6m_hc1_tsc {κ σ α1 β1 β6 γ6 v1 v2 : ℝ} (hκ : κ < 0) (hσ : σ
       | exact (h2 (by decide)).elim
       | (simp only [TSc, d3, k6mHCyc1_0, k6mHCyc1_1, k6mHCyc1_2, k6mHCyc1_3, k6mHCyc1_4, f0, f1, f2, f3, f4,
           Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
-         first | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
+         first | (left; linarith) | (right; refine ⟨by ring, by linarith⟩))
   · intro t ht i
     simp only [List.mem_cons, List.not_mem_nil, or_false] at ht
     rcases ht with rfl | rfl <;>
       rcases z5_cases i with rfl | rfl | rfl | rfl | rfl <;>
       (simp only [TSc, d3, k6mHCyc1_0, k6mHCyc1_1, k6mHCyc1_2, k6mHCyc1_3, k6mHCyc1_4, f0, f1, f2, f3, f4,
           Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
-       first | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
+       first | (left; linarith) | (right; refine ⟨by ring, by linarith⟩))
 
 set_option maxHeartbeats 3200000 in
 theorem k6m_hc2_tsc {κ σ α1 β1 β6 γ6 v1 v2 : ℝ} (hκ : κ < 0) (hσ : σ < 0) (hα1 : 1 < α1) (hβ1 : 0 < β1)
@@ -151,6 +154,9 @@ theorem k6m_hc2_tsc {κ σ α1 β1 β6 γ6 v1 v2 : ℝ} (hκ : κ < 0) (hσ : σ
   have h40 := mul_pos (sub_pos.2 hcone) hbc
   have h41 := mul_pos (sub_pos.2 hcone) hcc
   have h42 := mul_pos (sub_pos.2 hcone) haa
+  have k1 := mul_pos nk (by linarith : (0:ℝ) < α1 + β1 - 1)
+  have k2 := mul_pos nk (mul_pos (by linarith : (0:ℝ) < α1) (by linarith : (0:ℝ) < β6))
+  have k3 := mul_pos hβ1 hγ6
   constructor
   · intro i j h1 h2
     rcases z4_cases i with rfl | rfl | rfl | rfl <;>
@@ -167,7 +173,7 @@ theorem k6m_hc2_tsc {κ σ α1 β1 β6 γ6 v1 v2 : ℝ} (hκ : κ < 0) (hσ : σ
       rcases z4_cases i with rfl | rfl | rfl | rfl <;>
       (simp only [TSc, d3, k6mHCyc2_0, k6mHCyc2_1, k6mHCyc2_2, k6mHCyc2_3, s0, s1, s2, s3,
           Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
-       first | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
+       first | (left; linarith) | (right; refine ⟨by ring, by linarith⟩))
 
 
 end C2

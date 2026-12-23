@@ -66,14 +66,14 @@ theorem k17ga_s12a_tsc {κ σ α1 β1 β6 v1 v2 : ℝ} (hκ : κ < 0) (hσ : σ 
       | exact (h2 (by decide)).elim
       | (simp only [TSc, d3, k17gaA, f0, f1, f2, f3, f4, pc5_0, pc5_1, pc5_2, pc5_3, pc5_4,
           Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
-         first | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
+         first | (left; linarith) | (right; refine ⟨by ring, by linarith⟩) | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
   · intro t ht i
     simp only [List.mem_cons, List.not_mem_nil, or_false] at ht
     rcases ht with rfl | rfl <;>
       rcases z5_cases i with rfl | rfl | rfl | rfl | rfl <;>
       (simp only [TSc, d3, k17gaA, f0, f1, f2, f3, f4, pc5_0, pc5_1, pc5_2, pc5_3, pc5_4,
           Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
-       first | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
+       first | (left; linarith) | (right; refine ⟨by ring, by linarith⟩) | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
 
 set_option maxHeartbeats 3200000 in
 /-- Cycle `0..4 = (c', a', c, b', a)`: `c' = a` (z-tie, top), `a' = c`, `a'` below the top, `b'` below `a`,

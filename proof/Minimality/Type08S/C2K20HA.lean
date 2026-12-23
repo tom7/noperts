@@ -88,6 +88,12 @@ theorem k20R3_tsc {α β β6 w κ v1 v2 : ℝ} (hα : 1 < α) (hβ : 1 < β) (hb
   have hn3 := mul_pos hκ hn
   have hn4 := mul_pos hα0 hn
   have hn5 := mul_pos k2 hn
+  have x1 := mul_pos hβ0 (add_pos a1 (mul_pos (mul_pos hα0 hβ0) hκ))
+  have x2 : 0 < 1 + κ * (β - 1) := by linarith [mul_pos hκ b1]
+  have x3 := mul_pos (mul_pos hα0 bb) x2
+  have x4 := mul_pos (mul_pos hα0 hβ0) x2
+  have x5 := mul_pos hb6 (add_pos (mul_pos (mul_pos hα0 hβ0) hκ) a1)
+  have x6 := mul_pos hv3 (by linarith : (0:ℝ) < α + β - 1)
   constructor
   · intro i j h1 h2
     rcases z5_cases i with rfl | rfl | rfl | rfl | rfl <;>
@@ -97,14 +103,14 @@ theorem k20R3_tsc {α β β6 w κ v1 v2 : ℝ} (hα : 1 < α) (hβ : 1 < β) (hb
       | exact (h2 (by decide)).elim
       | (simp only [TSc, d3, k20R3Cyc_0, k20R3Cyc_1, k20R3Cyc_2, k20R3Cyc_3, k20R3Cyc_4, f0, f1, f2, f3, f4,
           Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
-         first | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
+         first | (left; linarith) | (right; refine ⟨by ring, by linarith⟩) | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
   · intro t ht i
     simp only [List.mem_cons, List.not_mem_nil, or_false] at ht
     rcases ht with rfl | rfl <;>
       rcases z5_cases i with rfl | rfl | rfl | rfl | rfl <;>
       (simp only [TSc, d3, k20R3Cyc_0, k20R3Cyc_1, k20R3Cyc_2, k20R3Cyc_3, k20R3Cyc_4, f0, f1, f2, f3, f4,
           Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
-       first | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
+       first | (left; linarith) | (right; refine ⟨by ring, by linarith⟩) | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
 
 end C2
 end Type08Sp

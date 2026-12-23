@@ -151,10 +151,10 @@ theorem isRupert_type23 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
       rw [e5, e1, e2] at cE; rw [h5, h1, h6] at cH; rw [d1, d4] at cD; rw [a5, a4] at cA
       have hγ : 0 < γ := by
         have : fE (x 6) = γ * fE (x 4) := by linear_combination cE
-        nlinarith
+        nlinarith only [this, e6, e4]
       have hβ : β < 0 := by
         have : β * fH (x 2) = -(γ * fH (x 4)) := by linear_combination -cH
-        nlinarith
+        nlinarith only [this, h2, h4, hγ]
       have hD6 : 0 < (1 - (α + β + γ)) + β * (fD (x 2) / fD (x 5)) := by
         have k : (1 - (α + β + γ)) + β * (fD (x 2) / fD (x 5)) = fD (x 6) / fD (x 5) := by
           field_simp; linear_combination -cD
@@ -194,7 +194,10 @@ theorem isRupert_type23 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
       rw [k]
       have : β * (fA (x 2) / fA (x 1) - 1) ≤ β * (-(fD (x 2) / fD (x 5))) := by
         apply mul_le_mul_of_nonpos_left _ hβ.le; linarith
-      nlinarith
+      have hs : 0 < fD (x 6) / fD (x 5) := div_pos_of_neg_of_neg d6 d5
+      have hk : fD (x 6) / fD (x 5) = 1 - (α + β + γ) + β * (fD (x 2) / fD (x 5)) := by
+        field_simp; linear_combination cD
+      linarith
   · -- `P` fails at `6`: the view `Q1` along the planes of `014` and `156`
     have hΔ : vol3 (x 4 - x 1) (x 5 - x 1) (x 6 - x 1) ≠ 0 := by
       intro h0
@@ -219,23 +222,23 @@ theorem isRupert_type23 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
     rw [a4, a5] at cA2; rw [a3, a4, a5] at cA3; rw [k4, k5, k6] at cK3
     have hα2 : 0 < α2 := by
       have : fH (x 2) = α2 * fH (x 4) := by linear_combination cH2
-      nlinarith
+      nlinarith only [this, h2, h4]
     have hγ2 : γ2 < 0 := by
       have : γ2 * fE (x 6) = -(α2 * fE (x 4)) := by linear_combination -cE2
-      nlinarith
+      nlinarith only [this, e6, e4, hα2]
     have hA2 : 0 < (1 - (α2 + β2 + γ2)) + γ2 * (fA (x 6) / fA (x 1)) := by
       have k : (1 - (α2 + β2 + γ2)) + γ2 * (fA (x 6) / fA (x 1)) = fA (x 2) / fA (x 1) := by
         field_simp; linear_combination -cA2
       rw [k]; exact div_pos_of_neg_of_neg a2 a1
     have hσ3 : 0 < 1 - (α3 + β3 + γ3) := by
       have : fK (x 3) = (1 - (α3 + β3 + γ3)) * fK (x 1) := by linear_combination cK3
-      nlinarith
+      nlinarith only [this, k3, k1]
     have hA3 : (1 - (α3 + β3 + γ3)) + γ3 * (fA (x 6) / fA (x 1)) = 0 := by
       field_simp; linear_combination -cA3
     have hγ3 : γ3 < 0 := by
       have : γ3 * (fA (x 6) / fA (x 1)) < 0 := by linarith
       have : 0 < fA (x 6) / fA (x 1) := div_pos_of_neg_of_neg a6 a1
-      nlinarith
+      exact neg_of_mul_neg_left ‹γ3 * (fA (x 6) / fA (x 1)) < 0› this.le
     have hiv : QD ∩ QH = {x 1} := by
       rw [inter, show ({0, 1, 4} ∩ {1, 5, 6} : Finset (Fin 7)) = {1} by decide]
       simp
@@ -274,7 +277,7 @@ theorem isRupert_type23 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
         rw [k]
         have : -γ2 * (1 - fD (x 6) / fD (x 5)) ≤ -γ2 * (fA (x 6) / fA (x 1)) := by
           apply mul_le_mul_of_nonneg_left _ (by linarith); linarith
-        nlinarith
+        nlinarith only [this, hA2]
       · rw [e2' 3, e1' 3]
         have k : fH (x 3) / fH (x 4) + fD (x 3) / fD (x 5) =
             (α3 + β3 + γ3) - γ3 * (1 - fD (x 6) / fD (x 5)) := by
@@ -282,7 +285,7 @@ theorem isRupert_type23 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
         rw [k]
         have : -γ3 * (1 - fD (x 6) / fD (x 5)) < -γ3 * (fA (x 6) / fA (x 1)) := by
           apply mul_lt_mul_of_pos_left _ (by linarith); linarith
-        nlinarith
+        nlinarith only [this, hA3]
     -- `P_6 = 1`: the view `P` along the edge `04` has `x6` on its far side and `x2`
     -- strictly inside; Lemma T′ over the edge
     refine isRupert_of_facets_edge_chord V hgen QD QA (sub _) (sub _) (isFacet_of_index x _ fD hD)

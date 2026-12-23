@@ -128,19 +128,19 @@ theorem isRupert_type05_facets (x : Fin 7 → ℝ³) (hx : Function.Injective x)
       fG (x 0) * fB (x 2) * cA3
   have hσ5 : 0 < 1 - (α5 + β5 + γ5) := by
     have : fG (x 5) = fG (x 0) * (1 - (α5 + β5 + γ5)) := by linear_combination cG5
-    nlinarith
+    nlinarith only [this, g5, g0]
   have hα5 : α5 < 0 := by
     have : α5 * fK (x 2) = -(fK (x 0) * (1 - (α5 + β5 + γ5))) := by linear_combination -cK5
-    nlinarith
+    nlinarith only [this, k0, k2, hσ5]
   have hγ5 : 0 < γ5 := by
     have : γ5 * fB (x 6) = -(α5 * fB (x 2)) := by linear_combination -cB5
-    nlinarith
+    nlinarith only [this, b2, b6, hα5]
   have hσ3 : 0 < 1 - (α3 + β3 + γ3) := by
     have : fG (x 3) = fG (x 0) * (1 - (α3 + β3 + γ3)) := by linear_combination cG3
-    nlinarith
+    nlinarith only [this, g3, g0]
   have hγ3 : γ3 < 0 := by
     have : γ3 * fH (x 6) = -(fH (x 0) * (1 - (α3 + β3 + γ3))) := by linear_combination -cH3
-    nlinarith
+    nlinarith only [this, h0, h6, hσ3]
   have hiP : QA ∩ QG = {x 2} := by
     rw [inter, show ({0, 1, 2, 3} ∩ {2, 4, 6} : Finset (Fin 7)) = {2} by decide]
     simp
@@ -174,7 +174,7 @@ theorem isRupert_type05_facets (x : Fin 7 → ℝ³) (hx : Function.Injective x)
           ((hA 2).1 (by decide)) _ _ (n1' _ (hxV 4) (by rw [memQ]; decide)).ne
           ((hA 4).2 (by decide)).ne
       rw [e1', e2', hP]
-      nlinarith
+      nlinarith only [hγ5, hlt]
     · -- `c = 0`: the view along the edge `01` has `x6` on its far side; Lemma T′ over the edge
       refine isRupert_of_facets_edge_chord V hgen QA QB (sub _) (sub _) (isFacet_of_index x _ fA hA)
         (isFacet_of_index x _ fB hB) (x 0) (x 1) (fun h => by have := hx h; omega) ?_

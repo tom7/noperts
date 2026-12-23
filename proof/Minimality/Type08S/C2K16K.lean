@@ -87,6 +87,18 @@ theorem k16R2_tsc {α1 β1 β6 γ6 g v1 v2 : ℝ} (hα1 : 1 < α1) (hβ1 : 1 < �
   have P4 := mul_pos h3 hc1'
   have hgv : g * γ6 * (β1 * v1) = β1 * v1 := by rw [hg]; ring
   have hgv2 : g * γ6 * v1 = v1 := by rw [hg]; ring
+  have hs1 : 0 < β6 + γ6 - 1 := by linarith
+  have k1 : 0 < α1 * β1 * g * (β6 + γ6 - 1) :=
+    mul_pos (mul_pos (mul_pos (by linarith) (by linarith)) hgp) hs1
+  have k2 : 0 < α1 * g * (β6 + γ6 - 1) := mul_pos (mul_pos (by linarith) hgp) hs1
+  have k3 : 0 < β1 * ((α1 - 1) * (1 + g * β6) + β1 * g) :=
+    mul_pos (by linarith) (add_pos (mul_pos a1 (by linarith [mul_pos hgp hb6])) (mul_pos (by linarith) hgp))
+  have k4 : 0 < α1 * β1 := mul_pos (by linarith) (by linarith)
+  have k5 : 0 < α1 * β1 * g * β6 := mul_pos (mul_pos k4 hgp) hb6
+  have k1' : 0 < α1 * β1 - α1 * β1 * g + α1 * β1 * g * β6 := by
+    linear_combination k1 + (α1 * β1) * hg
+  have k2' : 0 < α1 - α1 * g + α1 * β6 * g := by
+    linear_combination k2 + α1 * hg
   constructor
   · intro i j h1 h2
     rcases z5_cases i with rfl | rfl | rfl | rfl | rfl <;>
@@ -96,14 +108,14 @@ theorem k16R2_tsc {α1 β1 β6 γ6 g v1 v2 : ℝ} (hα1 : 1 < α1) (hβ1 : 1 < �
       | exact (h2 (by decide)).elim
       | (simp only [TSc, d3, k16R2Cyc_0, k16R2Cyc_1, k16R2Cyc_2, k16R2Cyc_3, k16R2Cyc_4, f0, f1, f2, f3, f4,
           Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
-         first | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
+         first | (left; linarith) | (right; refine ⟨by ring, by linarith⟩))
   · intro t ht i
     simp only [List.mem_cons, List.not_mem_nil, or_false] at ht
     rcases ht with rfl | rfl <;>
       rcases z5_cases i with rfl | rfl | rfl | rfl | rfl <;>
       (simp only [TSc, d3, k16R2Cyc_0, k16R2Cyc_1, k16R2Cyc_2, k16R2Cyc_3, k16R2Cyc_4, f0, f1, f2, f3, f4,
           Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
-       first | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
+       first | (left; linarith) | (right; refine ⟨by ring, by linarith⟩))
 
 end C2
 end Type08Sp

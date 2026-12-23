@@ -144,7 +144,8 @@ theorem k41dz_V3a {a a' b b' c c' d : ℝ³} {α1 β1 β6 γ6 : ℝ}
     rw [e, e2] at m2
     simp only [inner_add_left, inner_smul_left, RCLike.conj_to_real, inner_sub_right] at m2
     have h0 : α1 * (⟪p, q⟫ - ⟪p, r⟫) = 0 := by rw [hm1]; ring
-    nlinarith [m2, h0, hqp, hrp]
+    exact sub_pos.1 (pos_of_mul_pos_right (show 0 < β1 * (⟪q, q⟫ - ⟪q, r⟫) by
+      linear_combination m2 + h0) hβ1'.le)
   have hRT : ⟪q, r⟫ < ⟪r, r⟫ := by
     have e : b' - d = α1 • p + β1 • r := by rw [hb', hp, hr]; module
     have e2 : b - c = q - r := by rw [hq, hr]; abel
@@ -152,7 +153,9 @@ theorem k41dz_V3a {a a' b b' c c' d : ℝ³} {α1 β1 β6 γ6 : ℝ}
     simp only [inner_add_left, inner_smul_left, RCLike.conj_to_real, inner_sub_right] at m3
     have h0 : α1 * (⟪p, q⟫ - ⟪p, r⟫) = 0 := by rw [hm1]; ring
     by_contra hh; push Not at hh
-    nlinarith [mul_nonneg hβ1'.le (sub_nonneg.2 hh), m3, h0, hrq]
+    have hh' := mul_nonneg hβ1'.le (sub_nonneg.2 hh)
+    rw [hrq] at m3
+    linarith only [hh', m3, h0]
   have hs : ⟪p, q⟫ < 0 := by
     have hW : 0 < ⟪q, q⟫ + ⟪r, r⟫ - 2 * ⟪q, r⟫ := by linarith
     have h1' : 0 < (β1 - 1) * (⟪q, q⟫ * ⟪r, r⟫ - ⟪q, r⟫ ^ 2) := mul_pos (by linarith) hr2
@@ -385,15 +388,15 @@ theorem k41dz_V3a {a a' b b' c c' d : ℝ³} {α1 β1 β6 γ6 : ℝ}
     intro ea ee hea hee h
     clear * - hea hee h
     have ht : 0 ≤ ee ^ 2 - 1 - ea := by linarith
-    have hee1 : 1 < ee := by nlinarith
+    have hee1 : 1 < ee := by nlinarith only [h, hea, hee]
     have h1 : 0 < ee - 1 := by linarith
-    nlinarith [mul_nonneg ht hea.le, mul_nonneg ht hee.le, mul_nonneg (mul_nonneg ht hea.le) hee.le, mul_nonneg (mul_nonneg ht hea.le) hea.le, mul_nonneg (mul_nonneg ht hee.le) hee.le, mul_pos hea hee, mul_pos (mul_pos hea hee) hee, mul_pos (mul_pos hea hee) hea, mul_pos (mul_pos hea hea) hea, mul_pos hea h1, mul_pos hee h1, mul_pos (mul_pos hea hee) h1, mul_pos (mul_pos hea hea) h1, mul_nonneg (mul_nonneg ht hee.le) hee.le, mul_nonneg (mul_nonneg (mul_nonneg ht hee.le) hee.le) hee.le, mul_nonneg (mul_nonneg (mul_nonneg ht hee.le) hee.le) hea.le]
+    nlinarith only [mul_nonneg ht hea.le, mul_nonneg ht hee.le, mul_nonneg (mul_nonneg ht hea.le) hee.le, mul_nonneg (mul_nonneg ht hea.le) hea.le, mul_nonneg (mul_nonneg ht hee.le) hee.le, mul_pos hea hee, mul_pos (mul_pos hea hee) hee, mul_pos (mul_pos hea hee) hea, mul_pos (mul_pos hea hea) hea, mul_pos hea h1, mul_pos hee h1, mul_pos (mul_pos hea hee) h1, mul_pos (mul_pos hea hea) h1, mul_nonneg (mul_nonneg ht hee.le) hee.le, mul_nonneg (mul_nonneg (mul_nonneg ht hee.le) hee.le) hee.le, mul_nonneg (mul_nonneg (mul_nonneg ht hee.le) hee.le) hea.le]
   have hee1 : 1 < ee := by
     have hL2 : 1 + ea ≤ ee ^ 2 := by
       have := mul_le_mul_of_nonneg_right hL0 hSpos.le
       linarith [hβ6e]
     by_contra hh; push Not at hh
-    nlinarith
+    nlinarith only [hh, hL2, hea, hee]
   have hf : 0 < rho * ((1 + ea) * (ee ^ 2 - 1) * (1 + ea + ee)) - ea * ee * (1 + ee) * (kap + rho) := by
     have hL2 : 1 + ea ≤ ee ^ 2 := by
       have := mul_le_mul_of_nonneg_right hL0 hSpos.le

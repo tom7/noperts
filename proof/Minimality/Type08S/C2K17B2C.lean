@@ -106,6 +106,9 @@ theorem k17b2_p4_tsc {α β β6 γ6 v1 v2 : ℝ} (hα : 1 < α) (hβ : 1 < β) (
   have p28 := mul_pos (mul_pos b0 hv2) c0
   have p29 := mul_pos (mul_pos b0 hv2) g0
   have p30 := mul_pos (mul_pos a0 hv2) g0
+  have x1 := mul_pos a0 (by linarith : (0:ℝ) < γ6 + β6 - 1)
+  have x2 := mul_pos a0 (add_pos (mul_pos g0 b1) (mul_pos b0 c1))
+  have x3 := mul_pos a0 c0
   constructor
   · intro i j h1 h2
     rcases z5_cases i with rfl | rfl | rfl | rfl | rfl <;>
@@ -115,14 +118,14 @@ theorem k17b2_p4_tsc {α β β6 γ6 v1 v2 : ℝ} (hα : 1 < α) (hβ : 1 < β) (
       | exact (h2 (by decide)).elim
       | (simp only [TSc, d3, k17b2Cy4_0, k17b2Cy4_1, k17b2Cy4_2, k17b2Cy4_3, k17b2Cy4_4, f0, f1, f2, f3, f4,
           Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
-         first | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
+         first | (left; linarith) | (right; refine ⟨by ring, by linarith⟩) | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
   · intro p hp i
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
     rcases hp with rfl | rfl <;>
       rcases z5_cases i with rfl | rfl | rfl | rfl | rfl <;>
       (simp only [TSc, d3, k17b2Cy4_0, k17b2Cy4_1, k17b2Cy4_2, k17b2Cy4_3, k17b2Cy4_4, f0, f1, f2, f3, f4,
           Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
-       first | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
+       first | (left; linarith) | (right; refine ⟨by ring, by linarith⟩) | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
 
 
 /-- Pentagon with peak at index 3 and valley at index 1: arcs `1 < 2 < 3` and `1 < 0 < 4 < 3`. -/
@@ -195,6 +198,10 @@ theorem k17b2_p5_tsc {α β β6 γ6 v1 v2 : ℝ} (hα : 1 < α) (hβ : 1 < β) (
   have p28 := mul_pos (mul_pos b0 nv) c0
   have p29 := mul_pos (mul_pos b0 nv) g0
   have p30 := mul_pos (mul_pos a0 nv) g0
+  have x1 := mul_pos a0 (by linarith : (0:ℝ) < γ6 + β6 - 1)
+  have x2 := mul_pos a0 (add_pos (mul_pos g0 b1) (mul_pos b0 c1))
+  have x3 := mul_pos a0 c0
+  have x4 := mul_pos (mul_pos nv b0) (by linarith : (0:ℝ) < α + β - 1)
   constructor
   · intro i j h1 h2
     rcases z5_cases i with rfl | rfl | rfl | rfl | rfl <;>
@@ -204,14 +211,14 @@ theorem k17b2_p5_tsc {α β β6 γ6 v1 v2 : ℝ} (hα : 1 < α) (hβ : 1 < β) (
       | exact (h2 (by decide)).elim
       | (simp only [TSc, d3, k17b2Cy5_0, k17b2Cy5_1, k17b2Cy5_2, k17b2Cy5_3, k17b2Cy5_4, f0, f1, f2, f3, f4,
           Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
-         first | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
+         first | (left; linarith) | (right; refine ⟨by ring, by linarith⟩) | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
   · intro p hp i
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
     rcases hp with rfl | rfl <;>
       rcases z5_cases i with rfl | rfl | rfl | rfl | rfl <;>
       (simp only [TSc, d3, k17b2Cy5_0, k17b2Cy5_1, k17b2Cy5_2, k17b2Cy5_3, k17b2Cy5_4, f0, f1, f2, f3, f4,
           Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
-       first | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
+       first | (left; linarith) | (right; refine ⟨by ring, by linarith⟩) | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
 
 end C2
 end Type08Sp

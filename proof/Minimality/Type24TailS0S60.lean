@@ -1184,7 +1184,7 @@ theorem s0Open_of_TH {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn
       simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
         Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring
     rw [hid]
-    nlinarith [mul_pos (by linarith : 0 < Y 3 2) ha4c4, mul_pos hb4 (by linarith : 0 < Y 3 2)]
+    linarith [mul_pos (by linarith : 0 < Y 3 2) ha4c4, mul_pos hb4 (by linarith : 0 < Y 3 2)]
   -- 3. T3 om3: t * d0345(1) + (s - 1)*Y 4 2 + t*Y 5 2 > 0
   have hom3 : 0 ≤ RimCell.omega (sig3 Y) (Y 3 - Y 2) (Y 4 - Y 2) := by
     have hs3 : sig3 Y = ![1, 0, 0] := by
@@ -1197,7 +1197,7 @@ theorem s0Open_of_TH {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn
       simp only [RimCell.omega, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
         Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, h3c, Y0]; ring
     rw [hid]
-    nlinarith [mul_pos ht hd0345_1, mul_nonneg (by linarith : 0 ≤ s - 1) hc4.le, mul_pos ht hc5]
+    linarith only [mul_pos ht hd0345_1, mul_nonneg (by linarith : 0 ≤ s - 1) hc4.le, mul_pos ht hc5]
   -- 6. T412 r05v2: ((Y 3 2 - 1)*(Y 5 0 + Y 5 1 - 1) - Y 5 2*(Y 3 0 + Y 3 1)) + Y 3 1*(Y 5 0 + Y 5 1 - 1) + Y 5 2*Y 3 1 > 0
   have hr05v2 : 0 ≤ (Matrix.of ![Y 5 - Y 0, Y 2 - Y 0, rho412 Y]).det := by
     have hg5' : 0 ≤ (Y 3 2 - 1) * (Y 5 0 + Y 5 1 - 1) - Y 5 2 * (Y 3 0 + Y 3 1) := by
@@ -1216,7 +1216,7 @@ theorem s0Open_of_TH {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn
       simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
         Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring
     rw [hid]
-    nlinarith [mul_pos (by linarith : 0 < Y 3 1) ha5b5, mul_pos hc5 (by linarith : 0 < Y 3 1)]
+    linarith [mul_pos (by linarith : 0 < Y 3 1) ha5b5, mul_pos hc5 (by linarith : 0 < Y 3 1)]
   -- 7. T412 r53v1: s * PhiB + (Y 3 1 + Y 3 2 - 1) * (s * Y 4 1 + (t - 1) * Y 5 1) > 0
   have hr53v1 : 0 ≤ (Matrix.of ![Y 3 - Y 5, Y 1 - Y 5, rho412 Y]).det := by
     have hid : (Matrix.of ![Y 3 - Y 5, Y 1 - Y 5, rho412 Y]).det =
@@ -1268,10 +1268,10 @@ theorem s0Open_of_TH {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn
             Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring_nf; nlinarith
         · exfalso; apply ne_of_gt _ hz; rw [rho3_eq Y Y0 Y1 Y2 Y6, Y0, Y1]
           simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-            Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring_nf; nlinarith [mul_pos (by linarith : 0 < Y 3 1 + Y 3 2 - 1) hc4]
+            Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring_nf; linarith only [mul_pos (by linarith : 0 < Y 3 1 + Y 3 2 - 1) hc4]
         · exfalso; apply ne_of_gt _ hz; rw [rho3_eq Y Y0 Y1 Y2 Y6, Y0, Y1]
           simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-            Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring_nf; nlinarith [mul_pos (by linarith : 0 < Y 3 1 + Y 3 2 - 1) hc5]
+            Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring_nf; linarith only [mul_pos (by linarith : 0 < Y 3 1 + Y 3 2 - 1) hc5]
         · exfalso; apply ne_of_gt _ hz; rw [rho3_eq Y Y0 Y1 Y2 Y6, Y0, Y1, Y6]
           simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
             Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; linarith
@@ -1284,10 +1284,10 @@ theorem s0Open_of_TH {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn
             Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring_nf; nlinarith
         · exfalso; apply ne_of_gt _ hz; rw [rho3_eq Y Y0 Y1 Y2 Y6, Y1, Y2]
           simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-            Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring_nf; nlinarith [mul_pos ha3 hc4]
+            Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring_nf; linarith only [mul_pos ha3 hc4]
         · exfalso; apply ne_of_gt _ hz; rw [rho3_eq Y Y0 Y1 Y2 Y6, Y1, Y2]
           simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-            Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring_nf; nlinarith [mul_pos ha3 hc5]
+            Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring_nf; linarith only [mul_pos ha3 hc5]
         · exfalso; apply ne_of_gt _ hz; rw [rho3_eq Y Y0 Y1 Y2 Y6, Y1, Y2, Y6]
           simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
             Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring_nf; exact ha3
@@ -1336,7 +1336,7 @@ theorem s0Open_of_TH {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn
           rw [hid]
           have : 0 < (Y 3 1 + Y 3 2 - 1) * ((s - 1) * Y 4 2 + t * Y 5 2) :=
             mul_pos (by linarith) (by nlinarith [mul_nonneg (by linarith) hc4.le, mul_pos ht hc5])
-          nlinarith [mul_nonneg ht.le hPhiA]
+          linarith [mul_nonneg ht.le hPhiA]
         · exfalso; apply ne_of_gt _ hz; rw [rho3_eq Y Y0 Y1 Y2 Y6, Y2]
           have hid : (Matrix.of ![Y 4 - Y 3, ![0, 1, 0] - Y 3, ![Y 3 0, Y 3 1 + Y 3 2 - 1, 0]]).det =
               Y 3 2 * (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 4 - Y 2]).det := by
@@ -1385,7 +1385,7 @@ theorem s0Open_of_TH {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn
           rw [rho3_eq Y Y0 Y1 Y2 Y6, Y0, Y6]
           simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
             Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring_nf
-          nlinarith [mul_pos (by linarith : 0 < Y 3 2) ha4c4, mul_pos hb4 (by linarith : 0 < Y 3 2)])
+          linarith [mul_pos (by linarith : 0 < Y 3 2) ha4c4, mul_pos hb4 (by linarith : 0 < Y 3 2)])
       (i, w) hmem
   have hs0_3 : ∀ i : ZMod 5, 0 < RimCell.omega (s0_3_TH Y) (Y (c3 (i + 1)) - Y (c3 i))
       (Y (c3 (i + 2)) - Y (c3 i)) := by
@@ -1413,7 +1413,7 @@ theorem s0Open_of_TH {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn
             simp only [RimCell.omega, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
               Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, h3c, Y0]; ring
           rw [hid]
-          nlinarith [mul_pos ht hd0345_1, mul_nonneg (by linarith : 0 ≤ s - 1) hc4.le, mul_pos ht hc5]
+          linarith only [mul_pos ht hd0345_1, mul_nonneg (by linarith : 0 ≤ s - 1) hc4.le, mul_pos ht hc5]
         · exfalso; apply ne_of_gt _ hz
           have hid : RimCell.omega (sig3 Y) (Y 4 - Y 3) (Y 0 - Y 3) =
               t * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 1 - Y 0]).det := by
@@ -1466,7 +1466,7 @@ theorem s0Open_of_TH {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn
           rw [rho412_eq Y Y0 Y1 Y2 Y6, Y0, Y2]
           simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
             Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring_nf
-          nlinarith [mul_pos (by linarith : 0 < Y 3 1) ha5b5, mul_pos hc5 (by linarith : 0 < Y 3 1)]
+          linarith [mul_pos (by linarith : 0 < Y 3 1) ha5b5, mul_pos hc5 (by linarith : 0 < Y 3 1)]
         · have hid : (Matrix.of ![Y 5 - Y 0, Y 3 - Y 0, vq_412 Y]).det =
               s * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, -(vq_412 Y)]).det := by
             simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
@@ -1481,7 +1481,7 @@ theorem s0Open_of_TH {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn
         · exfalso; apply ne_of_gt _ hz; rw [rho412_eq Y Y0 Y1 Y2 Y6, Y0, Y6]
           simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
             Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]
-          nlinarith [mul_pos hb5 (by linarith : 0 < Y 3 0 + Y 3 1 + Y 3 2 - 1)]
+          linarith only [mul_pos hb5 (by linarith : 0 < Y 3 0 + Y 3 1 + Y 3 2 - 1)]
         · have hid : (Matrix.of ![Y 3 - Y 5, Y 0 - Y 5, vq_412 Y]).det =
               s * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, -(vq_412 Y)]).det := by
             simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
@@ -1732,7 +1732,7 @@ theorem s60Open_of_TH {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarI
           Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, h3c, Y0]; ring
       rw [hid]; exact mul_nonneg (mul_nonneg hs.le hd0345_1.le) (by linarith)
     · rw [Y0, Y1]; simp only [RimCell.omega, Matrix.det_fin_three, Matrix.of_apply,
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; nlinarith
+        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; linarith
   have hr34v1 : 0 ≤ (Matrix.of ![Y 4 - Y 3, Y 1 - Y 3, rho92 Y]).det := by
     rw [hrho92_eq]; exact hr34v1_3
   have hr40v6 : 0 ≤ (Matrix.of ![Y 0 - Y 4, Y 6 - Y 4, rho92 Y]).det := by
@@ -1911,7 +1911,7 @@ theorem s60Open_of_TH {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarI
           rw [rho70_eq Y Y0 Y1 Y2 Y6, Y0, Y2]
           simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
             Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring_nf
-          nlinarith [mul_pos (by linarith : 0 < Y 3 1) ha5b5, mul_pos hc5 (by linarith : 0 < Y 3 1)]
+          linarith [mul_pos (by linarith : 0 < Y 3 1) ha5b5, mul_pos hc5 (by linarith : 0 < Y 3 1)]
         · have hid : (Matrix.of ![Y 0 - Y 5, Y 3 - Y 5, vq_70 Y]).det =
               s * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, vq_70 Y]).det := by
             simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
@@ -1926,7 +1926,7 @@ theorem s60Open_of_TH {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarI
         · exfalso; apply ne_of_gt _ hz; rw [rho70_eq Y Y0 Y1 Y2 Y6, Y0, Y6]
           simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
             Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring_nf
-          nlinarith [mul_pos hb5 (by linarith : 0 < Y 3 0 + Y 3 1 + Y 3 2 - 1)])
+          linarith only [mul_pos hb5 (by linarith : 0 < Y 3 0 + Y 3 1 + Y 3 2 - 1)])
       (i, w) hmem
   have hs0_70 : ∀ i : ZMod 5, 0 < RimCell.omega (s0_70_TH Y) (Y (c70 (i + 1)) - Y (c70 i))
       (Y (c70 (i + 2)) - Y (c70 i)) := by

@@ -188,20 +188,20 @@ def entS (a b c : Nat) : S3 :=
 
 /-- The sorted triple of `entS` is a key of the triple table (or there is a repeat). -/
 def entK (a b c : Nat) : Bool :=
-  if a < b ∧ b < c then hasKey3 triRoutes a b c
-  else if a < c ∧ c < b then hasKey3 triRoutes a c b
-  else if b < a ∧ a < c then hasKey3 triRoutes b a c
-  else if b < c ∧ c < a then hasKey3 triRoutes b c a
-  else if c < a ∧ a < b then hasKey3 triRoutes c a b
-  else if c < b ∧ b < a then hasKey3 triRoutes c b a
+  if a < b ∧ b < c then hasTri a b c
+  else if a < c ∧ c < b then hasTri a c b
+  else if b < a ∧ a < c then hasTri b a c
+  else if b < c ∧ c < a then hasTri b c a
+  else if c < a ∧ a < b then hasTri c a b
+  else if c < b ∧ b < a then hasTri c b a
   else true
 
 /-- **`entS` tells the truth** on a key. -/
 theorem entS_sound {g : Geo} (hG : GeoOK g) {a b c : Nat} (hk : entK a b c = true) :
     Sg3 (rho g) (entS a b c) (det3 (g.dv a) (g.dv b) (g.dv c)) := by
   have E := entOK_tab3 hG.hF hG.hO
-  have T : ∀ x y z, hasKey3 triRoutes x y z = true →
-      Sg3 (rho g) (triOf x y z) (det3 (g.dv x) (g.dv y) (g.dv z)) := fun x y z h => E.ent x y z h
+  have T : ∀ x y z, hasTri x y z = true →
+      Sg3 (rho g) (triOf x y z) (det3 (g.dv x) (g.dv y) (g.dv z)) := fun x y z h => E.ent x y z (by rwa [hasTri_eq] at h)
   unfold entS entK at *
   split_ifs at hk ⊢ with h1 h2 h3 h4 h5 h6
   · exact T _ _ _ hk

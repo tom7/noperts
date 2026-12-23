@@ -23,7 +23,7 @@ namespace Minimality.H16.SAT
 theorem altFacts {k : ℕ} [NeZero k] {L cyc : List Nat} (hk : L.length = k) (h7 : ∀ v ∈ L, v < 7)
     (h : altChk L cyc = true) : AltCover2 (cOf (k := k) L) cyc := by
   intro B b hb e he d hd h0 h1 h2
-  unfold altChk at h
+  rw [altChk_eq] at h
   simp only [List.all_eq_true, List.mem_range, hk] at h
   have := h B.val (ZMod.val_lt B) b hb e he d hd
   simp only [Bool.or_eq_true, Bool.not_eq_true', decide_eq_false_iff_not] at this

@@ -73,6 +73,11 @@ theorem k28b4c_tsc {D α1 β1 γ6 μ v1 v2 : ℝ} (hD : 0 < D) (hα1 : 1 < α1) 
   have k18 := mul_pos (mul_pos hD hb0) L2
   have k19 := mul_pos (mul_pos hD hγ6) hLp
   have k20 := mul_pos (mul_pos hD hγ6) L2
+  have x1 := mul_pos k13 hb0
+  have x2 := mul_pos hD ha0
+  have x3 := mul_pos x2 hv2
+  have x4 := mul_pos k4 (by linarith : (0:ℝ) < α1 + β1 - 1)
+  have x5 := mul_pos k13 b1
   refine ⟨?_, ?_⟩
   · intro i j h1 h2'
     rcases z5_cases i with rfl | rfl | rfl | rfl | rfl <;>
@@ -83,6 +88,8 @@ theorem k28b4c_tsc {D α1 β1 γ6 μ v1 v2 : ℝ} (hD : 0 < D) (hα1 : 1 < α1) 
       | (simp only [TSc, d3, e0, e1, e2, e3, e4, f0, f1, f2, f3, f4, k28b4cY_0, k28b4cY_1, k28b4cY_2, k28b4cY_3, k28b4cY_4,
             Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
          first
+         | (left; linarith)
+         | (right; refine ⟨by ring, by linarith⟩)
          | (left; nlinarith)
          | (right; refine ⟨by ring, by nlinarith⟩))
   · intro t ht i
@@ -92,6 +99,8 @@ theorem k28b4c_tsc {D α1 β1 γ6 μ v1 v2 : ℝ} (hD : 0 < D) (hα1 : 1 < α1) 
       (simp only [TSc, d3, e0, e1, e2, e3, e4, f0, f1, f2, f3, f4, k28b4cY_0, k28b4cY_1, k28b4cY_2, k28b4cY_3, k28b4cY_4,
             Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
        first
+       | (left; linarith)
+       | (right; refine ⟨by ring, by linarith⟩)
        | (left; nlinarith)
        | (right; refine ⟨by ring, by nlinarith⟩))
 

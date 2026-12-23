@@ -158,13 +158,13 @@ theorem r25bbl_B5_data (F : S0xFac 9 s0x_S24 x)
     linear_combination (-s) * E1 + (-t) * E2
   have hC : ⟪g8, g6⟫ < 0 := by
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg hc (show (0:ℝ) ≤ s + t - 1 by linarith)]
+    linarith [mul_nonneg hc (show (0:ℝ) ≤ s + t - 1 by linarith)]
   have hs1 : 1 < s := by
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg (sub_nonneg.mpr hc) hA.le, mul_pos ht (neg_pos.mpr hC)]
+    linarith [mul_nonneg (sub_nonneg.mpr hc) hA.le, mul_pos ht (neg_pos.mpr hC)]
   have ht1 : 1 < t := by
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg (sub_nonneg.mpr hc) hB.le, mul_pos hs (neg_pos.mpr hC)]
+    linarith [mul_nonneg (sub_nonneg.mpr hc) hB.le, mul_pos hs (neg_pos.mpr hC)]
   -- 1 + r > 0 from facet 3
   have hρ : 0 < 1 + r := by
     have a1 : ⟪F.N 3, x 2 - x 5⟫ = F.f 3 (x 2) := by
@@ -208,7 +208,7 @@ theorem r25bbl_B5_data (F : S0xFac 9 s0x_S24 x)
       rw [hdec, inner_add_right, real_inner_smul_right, real_inner_smul_right, ← F.hN 0 (x 4) (x 0),
         ← F.hN 0 (x 5) (x 0), z0] at h
       linarith
-    nlinarith [mul_pos (sub_pos.mpr hs1) (neg_pos.mpr n4), mul_pos (sub_pos.mpr ht1) (neg_pos.mpr n5)]
+    linarith [mul_pos (sub_pos.mpr hs1) (neg_pos.mpr n4), mul_pos (sub_pos.mpr ht1) (neg_pos.mpr n5)]
   · have z0 : F.f 0 (x 0) = 0 := F.zero 0 0 (by decide)
     have z2 : F.f 0 (x 2) = 0 := F.zero 0 2 (by decide)
     have n4 := F.neg 0 4 (by decide)
@@ -225,8 +225,8 @@ theorem r25bbl_B5_data (F : S0xFac 9 s0x_S24 x)
     have w2 : F.f 0 (x 6) - F.f 0 (x 4) = ⟪F.N 0, x 6 - x 4⟫ := (F.hN 0 _ _)
     have w3 : 0 < ⟪F.N 0, x 6 - x 4⟫ := by
       by_contra hc; push Not at hc
-      nlinarith [mul_nonneg hρ.le (neg_nonneg.mpr hc)]
-    nlinarith [mul_pos (sub_pos.mpr hs1) (neg_pos.mpr n4), mul_pos ht (neg_pos.mpr n5)]
+      linarith [mul_nonneg hρ.le (neg_nonneg.mpr hc)]
+    linarith [mul_pos (sub_pos.mpr hs1) (neg_pos.mpr n4), mul_pos ht (neg_pos.mpr n5)]
 
 /-- The B5 anchor view `u(eps) = (x2 - x0) + eps (x1 - x0)`. -/
 noncomputable def r25bbl_uB5 (x : Fin 7 → ℝ³) (eps : ℝ) : ℝ³ := (x 2 - x 0) + eps • (x 1 - x 0)
@@ -374,7 +374,7 @@ theorem r25bbl_B5_anchor (F : S0xFac 9 s0x_S24 x)
       rw [hl, F.zero 0 2 (by decide), F.zero 0 0 (by decide), F.zero 0 1 (by decide)]; ring
     have hN1 : ⟪F.N 1, r25bbl_uB5 x ε⟫ < 0 := by
       have := F.neg 1 2 (by decide)
-      rw [hl, F.zero 1 0 (by decide), F.zero 1 1 (by decide)]; nlinarith
+      rw [hl, F.zero 1 0 (by decide), F.zero 1 1 (by decide)]; linarith
     have hN2 : ⟪F.N 2, r25bbl_uB5 x ε⟫ < 0 := by
       have := F.neg 2 1 (by decide)
       rw [hl, F.zero 2 0 (by decide), F.zero 2 2 (by decide)]; nlinarith
@@ -391,7 +391,7 @@ theorem r25bbl_B5_anchor (F : S0xFac 9 s0x_S24 x)
       rw [h2] at h
       have h' : ⟪x 5 - x 3, r25bbl_uB5 x ε⟫ < 0 := by
         by_contra hc; push Not at hc
-        nlinarith [mul_nonneg hc2.le hc]
+        linarith [mul_nonneg hc2.le hc]
       rw [inner_sub_left] at h'; linarith
     refine ⟨hε, hN0, hN1, hN2, hN3, hN5, e6', e7', e8', hz53, e31', e32', e36', ?_, ?_, hf5, hf6, hoff⟩
     · exact r25bbl_inj5 (fun i : ZMod 5 => ⟪x (rimB5 i), r25bbl_uB5 x ε⟫) hz53 e36' e32' e31' n12' n16' n26'
@@ -525,13 +525,13 @@ theorem r25bbl_B7_data (F : S0xFac 9 s0x_S24 x)
   -- signs of C, s, t
   have hC : 0 < ⟪x 4 - x 0, x 5 - x 0⟫ := by
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg (neg_nonneg.mpr hc) (show (0:ℝ) ≤ s + t - 1 by linarith)]
+    linarith [mul_nonneg (neg_nonneg.mpr hc) (show (0:ℝ) ≤ s + t - 1 by linarith)]
   have hs1 : s < 1 := by
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg (sub_nonneg.mpr hc) hA.le, mul_pos ht hC]
+    linarith [mul_nonneg (sub_nonneg.mpr hc) hA.le, mul_pos ht hC]
   have ht1 : t < 1 := by
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg (sub_nonneg.mpr hc) hB.le, mul_pos hs hC]
+    linarith [mul_nonneg (sub_nonneg.mpr hc) hB.le, mul_pos hs hC]
   obtain ⟨F0, hF0d⟩ : ∃ F0 : ℝ, F0 = -F.f 7 (x 0) := ⟨_, rfl⟩
   obtain ⟨F4, hF4d⟩ : ∃ F4 : ℝ, F4 = -F.f 7 (x 4) := ⟨_, rfl⟩
   have hF0 : 0 < F0 := by have := F.neg 7 0 (by decide); rw [hF0d]; linarith
@@ -593,7 +593,7 @@ theorem r25bbl_B7_data (F : S0xFac 9 s0x_S24 x)
     by_contra hc; push Not at hc
     have := mul_nonpos_of_nonneg_of_nonpos hσ.le (show F0 - F4 ≤ 0 by linarith)
     have h2 : 0 < F4 * (t * (1 + r) + (1 - t)) := by
-      have : 0 < t * (1 + r) + (1 - t) := by nlinarith [mul_pos ht hρ]
+      have : 0 < t * (1 + r) + (1 - t) := by linarith [mul_pos ht hρ]
       positivity
     linarith
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
@@ -605,16 +605,16 @@ theorem r25bbl_B7_data (F : S0xFac 9 s0x_S24 x)
     rw [e25, real_inner_smul_right, z2] at h
     have w3 : 0 < ⟪F.N 0, x 6 - x 4⟫ := by
       by_contra hc; push Not at hc
-      nlinarith [mul_nonneg hρ.le (neg_nonneg.mpr hc)]
+      linarith [mul_nonneg hρ.le (neg_nonneg.mpr hc)]
     rw [hw', F.inner_sub 0 2 0, z0, z2]
-    nlinarith [mul_pos hF0 w3]
+    linarith only [mul_pos hF0 w3]
   · -- N1
     have z0 : F.f 1 (x 0) = 0 := F.zero 1 0 (by decide)
     have z6 : F.f 1 (x 6) = 0 := F.zero 1 6 (by decide)
     have n2 := F.neg 1 2 (by decide)
     have n4 := F.neg 1 4 (by decide)
     rw [hw', F.inner_sub 1 2 0, F.inner_sub 1 6 4, z0, z6]
-    nlinarith [mul_pos hF4 (neg_pos.mpr n2), mul_pos hF0 (neg_pos.mpr n4)]
+    linarith only [mul_pos hF4 (neg_pos.mpr n2), mul_pos hF0 (neg_pos.mpr n4)]
   · -- N2 = 0
     rw [hw', q2, q2, i20_53, v53]; ring
   · -- N2 on x3 - x6
@@ -634,7 +634,7 @@ theorem r25bbl_B7_data (F : S0xFac 9 s0x_S24 x)
     have z6 : F.f 4 (x 6) = 0 := F.zero 4 6 (by decide)
     have n2 := F.neg 4 2 (by decide)
     rw [hw', F.inner_sub 4 2 0, F.inner_sub 4 6 4, z0, z4, z6]
-    nlinarith [mul_pos hF4 (neg_pos.mpr n2)]
+    linarith only [mul_pos hF4 (neg_pos.mpr n2)]
   · -- N5
     have z2 : F.f 5 (x 2) = 0 := F.zero 5 2 (by decide)
     have z6 : F.f 5 (x 6) = 0 := F.zero 5 6 (by decide)
@@ -658,10 +658,10 @@ theorem r25bbl_B7_data (F : S0xFac 9 s0x_S24 x)
     linarith
   · -- N6
     rw [hw', q6, q6, iv5, i6]
-    nlinarith [mul_pos (mul_pos hc6 hF4) hB]
+    linarith only [mul_pos (mul_pos hc6 hF4) hB]
   · -- N8
     rw [hw', q8, q8, iv8, i8]
-    nlinarith [mul_pos (mul_pos hc8 hF4) hC]
+    linarith only [mul_pos (mul_pos hc8 hF4) hC]
   · -- N7 = 0
     rw [hw', F.inner_sub 7 2 0, F.inner_sub 7 6 4, z7_2, z7_6]
     rw [hF0d, hF4d]; ring
@@ -669,10 +669,10 @@ theorem r25bbl_B7_data (F : S0xFac 9 s0x_S24 x)
     rw [F.inner_sub 7 3 6, z7_3, z7_6]; ring
   · -- 0 < 4
     rw [← sub_pos, ← inner_sub_left, hw', i8c, iv8c]
-    nlinarith [mul_pos hF4 hC]
+    linarith only [mul_pos hF4 hC]
   · -- v . w < 0
     rw [hw', ivc]
-    nlinarith [mul_pos ha (sub_pos.mpr hF50)]
+    linarith only [mul_pos ha (sub_pos.mpr hF50)]
   · rw [i36_v]; linarith
   · linarith
 

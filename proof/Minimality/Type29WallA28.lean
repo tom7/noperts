@@ -1593,6 +1593,137 @@ private theorem a28_needle_close {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNope
             linarith only [h1', h2', h3']
           exact finish (by positivity) le_rfl (hQ_hi hl28.le) hE_1 hgap'
 
+private lemma of_lam18_lb {a b c e h k ε g u r E δ lam : ℝ} (hk1 : k < 1) (hε_pos : 0 < ε)
+    (hg_pos : 0 < g) (hg : g = 1 + c - k) (hu : u = g * ε) (hr : r = (a - h) * ε)
+    (hE : E = e / u) (hE_pos : 0 < E) (hden_pos : 0 < c * (1 - h) - a * (1 - k))
+    (hlam : lam = (b * (1 - k) + e * (1 - h)) / (c * (1 - h) - a * (1 - k)))
+    (hδ : δ = 1 - b - r * E) :
+    (1 - k) * (1 - δ) ≤ ε * (c * (1 - h) - a * (1 - k)) * (lam / ε - E) := by
+  have h1' : lam / ε - E = (1 - k) * (b + (a + 1 - h) * ε * E) / (ε * (c * (1 - h) - a * (1 - k))) := by
+    have hE' : e / (g * ε) = e / g / ε := by field_simp [hε_pos.ne', hg_pos.ne']
+    have heqE : ε * E = e / g := by rw [hE, hu]; field_simp [hε_pos.ne', hg_pos.ne']
+    rw [mul_assoc, heqE, hlam, hE, hu, hE']
+    calc (b * (1 - k) + e * (1 - h)) / (c * (1 - h) - a * (1 - k)) / ε - e / g / ε
+        = ((b * (1 - k) + e * (1 - h)) / (c * (1 - h) - a * (1 - k)) - e / g) / ε := by ring
+      _ = (g * (b * (1 - k) + e * (1 - h)) - e * (c * (1 - h) - a * (1 - k))) / (ε * g * (c * (1 - h) - a * (1 - k))) := by
+          field_simp [hden_pos.ne', hg_pos.ne', hε_pos.ne']
+          rw [sub_div, mul_div_cancel_right₀ _ (by linarith only [hden_pos])]
+      _ = (1 - k) * (b + (a + 1 - h) * (e / g)) / (ε * (c * (1 - h) - a * (1 - k))) := by
+          have hnum : g * (b * (1 - k) + e * (1 - h)) - e * (c * (1 - h) - a * (1 - k)) =
+              (1 - k) * (g * b + (a + 1 - h) * e) := by rw [hg]; ring
+          rw [hnum]; field_simp [hden_pos.ne', hg_pos.ne', hε_pos.ne']
+  rw [h1', mul_div_cancel₀ _ (mul_pos hε_pos hden_pos).ne']
+  have h2' : r * E ≤ (a + 1 - h) * ε * E := by
+    rw [hr]
+    exact mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right (by linarith only []) hε_pos.le) hE_pos.le
+  rw [hδ]; exact mul_le_mul_of_nonneg_left (by linarith only [h2']) (by linarith only [hk1])
+
+private lemma of_W18_base {a c h k ε r δ x_ w zv L Nn Dn : ℝ}
+    (hden_pos : 0 < c * (1 - h) - a * (1 - k)) (h1 : h ≤ 1) (hk1 : k < 1) (ha : 0 < a)
+    (hca : c < a) (hzv_nn : 0 ≤ zv) (hzv_ge_aw : (a - 1 - ε) * w ≤ zv)
+    (hW18_full : (x_ + L) * zv ≤ (r + ε) * Nn + (1 - h) * Dn) (hx_pos : 0 < x_)
+    (hlam18_lb : (1 - k) * (1 - δ) ≤ ε * (c * (1 - h) - a * (1 - k)) * L)
+    (hε_pos : 0 < ε) (hδ1 : 0 ≤ 1 - δ) (hr_pos : 0 < r) (hNn : 0 ≤ Nn) (hDn : 0 ≤ Dn) :
+    (1 - k) * (1 - δ) * (a - 1 - ε) * w ≤ a * ε * (k - h) * ((r + ε) * Nn + (1 - h) * Dn) := by
+  have hden_ub : c * (1 - h) - a * (1 - k) < a * (k - h) := by
+    have hB0_pos : 0 < 1 - h := by
+      by_contra hc; push Not at hc
+      have : h = 1 := le_antisymm h1 (by linarith only [hc])
+      rw [this] at hden_pos; nlinarith only [ha, hk1, hden_pos]
+    have := mul_lt_mul_of_pos_right hca hB0_pos; linarith only [this]
+  have hdrop : L * zv ≤ (r + ε) * Nn + (1 - h) * Dn :=
+    by linarith only [hW18_full, mul_nonneg hx_pos.le hzv_nn]
+  have h1' : (1 - k) * (1 - δ) * zv ≤
+      ε * (c * (1 - h) - a * (1 - k)) * ((r + ε) * Nn + (1 - h) * Dn) := by
+    calc (1 - k) * (1 - δ) * zv
+        ≤ ε * (c * (1 - h) - a * (1 - k)) * L * zv := mul_le_mul_of_nonneg_right hlam18_lb hzv_nn
+      _ = ε * (c * (1 - h) - a * (1 - k)) * (L * zv) := by ring
+      _ ≤ ε * (c * (1 - h) - a * (1 - k)) * ((r + ε) * Nn + (1 - h) * Dn) :=
+          mul_le_mul_of_nonneg_left hdrop (mul_pos hε_pos hden_pos).le
+  have h2' : (1 - k) * (1 - δ) * (a - 1 - ε) * w ≤ (1 - k) * (1 - δ) * zv := by
+    have hcoeff : 0 ≤ (1 - k) * (1 - δ) := mul_nonneg (by linarith only [hk1]) hδ1
+    have := mul_le_mul_of_nonneg_left hzv_ge_aw hcoeff; linarith only [this]
+  have h3' : 0 ≤ (r + ε) * Nn + (1 - h) * Dn :=
+    add_nonneg (mul_nonneg (by linarith only [hr_pos, hε_pos]) hNn) (mul_nonneg (by linarith only [h1]) hDn)
+  have h4' : ε * (c * (1 - h) - a * (1 - k)) * ((r + ε) * Nn + (1 - h) * Dn) ≤
+      a * ε * (k - h) * ((r + ε) * Nn + (1 - h) * Dn) :=
+    mul_le_mul_of_nonneg_right (by nlinarith only [hden_ub, hε_pos]) h3'
+  linarith only [h1', h2', h4']
+
+private lemma of_OA_bd {a c h k s ε g u r R C v δ x_ w E Dn Ln : ℝ}
+    (hhk : h < k) (hw_pos : 0 < w) (hCr : C < r) (hx_pos : 0 < x_) (hε_pos : 0 < ε)
+    (hE_lt1 : E < 1) (hδ_nn : 0 ≤ δ)
+    (hRD_le_L : R * Dn ≤ Ln)
+    (hOA_sc : (k * R - C) * Dn + (k - h) * (Ln - R * Dn) ≤
+      ((1 - δ - r * x_ + h * w) - (k * w - C * x_ - ε * E)) * w)
+    (hh : 0 < h) (hg_pos : 0 < g) (hg : g = 1 + c - k) (hu : u = g * ε) (hr : r = (a - h) * ε)
+    (hR : R = r / h) (hC : C = u - ε) (hs : ε = 1 / (s - 1)) (hK : h < k * a - h * c)
+    (hD_lb_ex : (1 - v) * w / (1 + 1 / (s - 1)) ≤ Dn) :
+    (k * R - C) * ((1 - v) / (1 + ε)) ≤ 1 + ε := by
+  rw [← hs] at hD_lb_ex
+  have hzA_ub : (1 - δ - r * x_ + h * w) - (k * w - C * x_ - ε * E) ≤ 1 + ε := by
+    have hkw := mul_nonneg (sub_nonneg.mpr hhk.le) hw_pos.le
+    have hrx := mul_nonneg (sub_nonneg.mpr hCr.le) hx_pos.le
+    have hεE := mul_le_of_le_one_right hε_pos.le hE_lt1.le
+    linarith only [hδ_nn, hkw, hrx, hεE]
+  have hstep : (k * R - C) * Dn ≤ (1 + ε) * w := by
+    have h1' : 0 ≤ (k - h) * (Ln - R * Dn) := mul_nonneg (by linarith only [hhk]) (by linarith only [hRD_le_L])
+    have h2' := mul_le_mul_of_nonneg_right hzA_ub hw_pos.le
+    linarith only [hOA_sc, h1', h2']
+  have hkR_C : 0 ≤ k * R - C := by
+    have hu_pos : 0 < u := by rw [hu]; exact mul_pos hg_pos hε_pos
+    have hK_eq : k * a - h * c = h * (1 + g * (k * R / u - 1)) := by
+      have hc : c = g + k - 1 := by linarith only [hg]
+      rw [hR, hr, hu, hc]; field_simp [hh.ne', hε_pos.ne', hg_pos.ne']; ring
+    have hu_lt_kR : u < k * R := by
+      have hp1 : 0 < h * (g * (k * R / u - 1)) := by linarith only [hK, hK_eq]
+      have hp2 : 0 < k * R / u - 1 := pos_of_mul_pos_right (pos_of_mul_pos_right hp1 hh.le) hg_pos.le
+      exact (one_lt_div hu_pos).mp (by linarith only [hp2])
+    rw [hC]; linarith only [hu_lt_kR, hε_pos]
+  have hD_mul := mul_le_mul_of_nonneg_left hD_lb_ex hkR_C
+  have heq : (k * R - C) * ((1 - v) * w / (1 + ε)) = (k * R - C) * ((1 - v) / (1 + ε)) * w := by ring
+  exact le_of_mul_le_mul_right (by linarith only [hD_mul, hstep, heq]) hw_pos
+
+private lemma of_W18_x {a c h k ε g u r δ x_ w zv L Nn Dn : ℝ}
+    (hk1 : k < 1) (h1 : h ≤ 1) (ha : 0 < a) (hg : g = 1 + c - k) (hu : u = g * ε)
+    (hε_pos : 0 < ε) (hzv_gt : (83 : ℝ) / 100 < zv)
+    (hW18_full : (x_ + L) * zv ≤ (r + ε) * Nn + (1 - h) * Dn) (hx_pos : 0 < x_)
+    (hδ1 : 0 ≤ 1 - δ) (hden_pos : 0 < c * (1 - h) - a * (1 - k))
+    (hlam18_lb : (1 - k) * (1 - δ) ≤ ε * (c * (1 - h) - a * (1 - k)) * L)
+    (hzv_ge_aw : (a - 1 - ε) * w ≤ zv) :
+    (1 - k) * (1 - δ) * (a - 1 - ε) * w ≤
+      u * (1 - h) * ((r + ε) * Nn + (1 - h) * Dn - x_ * (83 : ℝ) / 100) := by
+  have hden_ub : ε * (c * (1 - h) - a * (1 - k)) ≤ u * (1 - h) := by
+    have h1k : 0 ≤ 1 - k := by linarith only [hk1]
+    have h1h : 0 ≤ 1 - h := by linarith only [h1]
+    have : c * (1 - h) - a * (1 - k) ≤ g * (1 - h) := by
+      rw [hg]; nlinarith only [ha, h1k, h1h]
+    have := mul_le_mul_of_nonneg_left this hε_pos.le
+    rw [hu]; linarith only [this]
+  have hzv_nn : 0 ≤ zv := by linarith only [hzv_gt]
+  have hdrop : L * zv ≤ (r + ε) * Nn + (1 - h) * Dn - x_ * (83 : ℝ) / 100 := by
+    have hxz : x_ * (83 : ℝ) / 100 ≤ x_ * zv := by
+      nlinarith only [hzv_gt, hx_pos]
+    linarith only [hW18_full, hxz]
+  have hdrop_nn : 0 ≤ (r + ε) * Nn + (1 - h) * Dn - x_ * (83 : ℝ) / 100 :=
+    le_trans (mul_nonneg (by
+      have hlam_nn : 0 ≤ L := by
+        have := mul_nonneg (by linarith only [hk1] : 0 ≤ 1 - k) hδ1
+        exact nonneg_of_mul_nonneg_right (le_trans this hlam18_lb) (mul_pos hε_pos hden_pos)
+      exact hlam_nn) hzv_nn) hdrop
+  have h1' : (1 - k) * (1 - δ) * zv ≤
+      ε * (c * (1 - h) - a * (1 - k)) * ((r + ε) * Nn + (1 - h) * Dn - x_ * (83 : ℝ) / 100) := by
+    calc (1 - k) * (1 - δ) * zv
+        ≤ ε * (c * (1 - h) - a * (1 - k)) * L * zv := mul_le_mul_of_nonneg_right hlam18_lb hzv_nn
+      _ = ε * (c * (1 - h) - a * (1 - k)) * (L * zv) := by ring
+      _ ≤ ε * (c * (1 - h) - a * (1 - k)) * ((r + ε) * Nn + (1 - h) * Dn - x_ * (83 : ℝ) / 100) :=
+          mul_le_mul_of_nonneg_left hdrop (mul_pos hε_pos hden_pos).le
+  have h2' : (1 - k) * (1 - δ) * (a - 1 - ε) * w ≤ (1 - k) * (1 - δ) * zv := by
+    have hcoeff : 0 ≤ (1 - k) * (1 - δ) := mul_nonneg (by linarith only [hk1]) hδ1
+    have := mul_le_mul_of_nonneg_left hzv_ge_aw hcoeff; linarith only [this]
+  exact le_trans (le_trans h2' h1') (mul_le_mul_of_nonneg_right hden_ub hdrop_nn)
+
 set_option maxHeartbeats 1200000 in
 /-- **`wallA28_of`** (`HT498a RETARGET`, `A194` §1): on the main side, off ties, `-N.a0 < 28`
     on BOTH sides of `k = 1`, using `WallA64.a64_basic`, `a28_scale`, `a28_rate_lt`/`ge`,
@@ -2102,108 +2233,27 @@ theorem wallA28_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
       rw [hdot] at hW18'
       by_contra hc; push Not at hc
       linarith only [hW18', mul_pos (mul_pos hε_pos (sub_pos.2 hc)) hYY_pos]
-    have hlam18_lb : (1 - k) * (1 - δ) ≤ ε * (c * (1 - h) - a * (1 - k)) * (lam18 / ε - E) := by
-      have h1' : lam18 / ε - E = (1 - k) * (b + (a + 1 - h) * ε * E) / (ε * (c * (1 - h) - a * (1 - k))) := by
-        have hE' : e / (g * ε) = e / g / ε := by field_simp [hε_pos.ne', hg_pos.ne']
-        have heqE : ε * E = e / g := by dsimp only [E, u]; field_simp [hε_pos.ne', hg_pos.ne']
-        rw [mul_assoc, heqE]; dsimp only [lam18, E, u]; rw [hE']
-        calc (b * (1 - k) + e * (1 - h)) / (c * (1 - h) - a * (1 - k)) / ε - e / g / ε
-            = ((b * (1 - k) + e * (1 - h)) / (c * (1 - h) - a * (1 - k)) - e / g) / ε := by ring
-          _ = (g * (b * (1 - k) + e * (1 - h)) - e * (c * (1 - h) - a * (1 - k))) / (ε * g * (c * (1 - h) - a * (1 - k))) := by
-              field_simp [hden_pos.ne', hg_pos.ne', hε_pos.ne']
-              rw [sub_div, mul_div_cancel_right₀ _ (by linarith only [hden_pos])]
-          _ = (1 - k) * (b + (a + 1 - h) * (e / g)) / (ε * (c * (1 - h) - a * (1 - k))) := by
-              have hnum : g * (b * (1 - k) + e * (1 - h)) - e * (c * (1 - h) - a * (1 - k)) =
-                  (1 - k) * (g * b + (a + 1 - h) * e) := by dsimp only [g]; ring
-              rw [hnum]; field_simp [hden_pos.ne', hg_pos.ne', hε_pos.ne']
-      rw [h1', mul_div_cancel₀ _ (mul_pos hε_pos hden_pos).ne']
-      have h2' : r * E ≤ (a + 1 - h) * ε * E :=
-        mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (by linarith) hε_pos.le) hE_pos.le
-      dsimp only [δ]; exact mul_le_mul_of_nonneg_left (by linarith only [h2']) (by linarith only [hk1])
-    have hW18_base : (1 - k) * (1 - δ) * (a - 1 - ε) * w ≤ a * ε * (k - h) * ((r + ε) * Nn + (1 - h) * Dn) := by
-      have hden_ub : c * (1 - h) - a * (1 - k) < a * (k - h) := by
-        have hB0_pos : 0 < 1 - h := by
-          by_contra hc; push Not at hc
-          have : h = 1 := le_antisymm h1 (by linarith)
-          rw [this] at hden_pos; nlinarith only [H.ha, hk1, hden_pos]
-        have := mul_lt_mul_of_pos_right hca hB0_pos; linarith only [this]
-      have hzv_nn : 0 ≤ 1 - δ - r * x_ + h * w - v := by linarith only [hzv_gt]
-      have hdrop : (lam18 / ε - E) * (1 - δ - r * x_ + h * w - v) ≤ (r + ε) * Nn + (1 - h) * Dn :=
-        by linarith only [hW18_full, mul_nonneg hx_pos.le hzv_nn]
-      have h1' : (1 - k) * (1 - δ) * (1 - δ - r * x_ + h * w - v) ≤
-          ε * (c * (1 - h) - a * (1 - k)) * ((r + ε) * Nn + (1 - h) * Dn) := by
-        calc (1 - k) * (1 - δ) * (1 - δ - r * x_ + h * w - v)
-            ≤ ε * (c * (1 - h) - a * (1 - k)) * (lam18 / ε - E) * (1 - δ - r * x_ + h * w - v) :=
-              mul_le_mul_of_nonneg_right hlam18_lb hzv_nn
-          _ = ε * (c * (1 - h) - a * (1 - k)) * ((lam18 / ε - E) * (1 - δ - r * x_ + h * w - v)) := by ring
-          _ ≤ ε * (c * (1 - h) - a * (1 - k)) * ((r + ε) * Nn + (1 - h) * Dn) :=
-              mul_le_mul_of_nonneg_left hdrop (mul_pos hε_pos hden_pos).le
-      have h2' : (1 - k) * (1 - δ) * (a - 1 - ε) * w ≤ (1 - k) * (1 - δ) * (1 - δ - r * x_ + h * w - v) := by
-        have hcoeff : 0 ≤ (1 - k) * (1 - δ) := mul_nonneg (by linarith only [hk1]) (by linarith only [hδ_lt])
-        have := mul_le_mul_of_nonneg_left hzv_ge_aw hcoeff; linarith only [this]
-      have h3' : 0 ≤ (r + ε) * Nn + (1 - h) * Dn :=
-        add_nonneg (mul_nonneg (by linarith only [hr_pos, hε_pos]) hNn_pos.le) (mul_nonneg (by linarith only [h1]) hDn_pos.le)
-      have h4' : ε * (c * (1 - h) - a * (1 - k)) * ((r + ε) * Nn + (1 - h) * Dn) ≤
-          a * ε * (k - h) * ((r + ε) * Nn + (1 - h) * Dn) :=
-        mul_le_mul_of_nonneg_right (by nlinarith only [hden_ub, hε_pos]) h3'
-      linarith only [h1', h2', h4']
-    have hOA_bd : (k * R - C) * ((1 - v) / (1 + ε)) ≤ 1 + ε := by
-      have hzA_ub : (1 - δ - r * x_ + h * w) - (k * w - C * x_ - ε * E) ≤ 1 + ε := by
-        have hkw := mul_nonneg (sub_nonneg.mpr hhk.le) hw_pos.le
-        have hrx := mul_nonneg (sub_nonneg.mpr hCr.le) hx_pos.le
-        have hεE := mul_le_of_le_one_right hε_pos.le hE_lt1.le
-        linarith only [hδ_nn, hkw, hrx, hεE]
-      have hstep : (k * R - C) * Dn ≤ (1 + ε) * w := by
-        have h1' : 0 ≤ (k - h) * (Ln - R * Dn) := mul_nonneg (by linarith only [hhk]) (by linarith only [hRD_le_L])
-        have h2' := mul_le_mul_of_nonneg_right hzA_ub hw_pos.le
-        linarith only [hOA_sc, h1', h2']
-      have hkR_C : 0 ≤ k * R - C := by
-        have hK_eq : k * a - h * c = h * (1 + g * (k * R / u - 1)) := by
-          dsimp only [R, r, u, g, ε]; field_simp [H.hh.ne', hs1_ne, hne_g]; ring
-        have hu_lt_kR : u < k * R := by
-          have hp1 : 0 < h * (g * (k * R / u - 1)) := by linarith only [(hK2S hs hq hJ htcse hm1ne).1, hK_eq]
-          have hp2 : 0 < k * R / u - 1 := pos_of_mul_pos_right (pos_of_mul_pos_right hp1 H.hh.le) hg_pos.le
-          exact (one_lt_div hu_pos).mp (by linarith only [hp2])
-        rw [hC_eq]; linarith only [hu_lt_kR, hε_pos]
-      have hD_mul := mul_le_mul_of_nonneg_left hD_lb_ex hkR_C
-      have heq : (k * R - C) * ((1 - v) * w / (1 + ε)) = (k * R - C) * ((1 - v) / (1 + ε)) * w := by ring
-      exact le_of_mul_le_mul_right (by linarith only [hD_mul, hstep, heq]) hw_pos
+    have hlam18_lb : (1 - k) * (1 - δ) ≤ ε * (c * (1 - h) - a * (1 - k)) * (lam18 / ε - E) :=
+      of_lam18_lb (e := e) (b := b) (g := g) (u := u) (r := r) hk1 hε_pos hg_pos rfl rfl rfl rfl hE_pos hden_pos rfl rfl
+    have hW18_base : (1 - k) * (1 - δ) * (a - 1 - ε) * w ≤ a * ε * (k - h) * ((r + ε) * Nn + (1 - h) * Dn) :=
+      of_W18_base (c := c) (x_ := x_) (zv := 1 - δ - r * x_ + h * w - v) (L := lam18 / ε - E) hden_pos h1 hk1 H.ha hca
+        (by linarith only [hzv_gt]) hzv_ge_aw (by
+          have e1 : x_ + lam18 / ε - E = x_ + (lam18 / ε - E) := by ring
+          rw [← e1]; exact hW18_full) hx_pos hlam18_lb hε_pos (by linarith only [hδ_lt]) hr_pos hNn_pos.le hDn_pos.le
+    have hOA_bd : (k * R - C) * ((1 - v) / (1 + ε)) ≤ 1 + ε :=
+      of_OA_bd (a := a) (c := c) (s := s) (g := g) (u := u) (r := r) (δ := δ) (x_ := x_) (w := w) (E := E) (Dn := Dn) (Ln := Ln)
+        hhk hw_pos hCr hx_pos hε_pos hE_lt1 hδ_nn hRD_le_L hOA_sc H.hh hg_pos rfl rfl rfl rfl hC_eq rfl
+        (hK2S hs hq hJ htcse hm1ne).1 hD_lb_ex
     have hv_28 : v ≤ (1 : ℝ) / 28 := le_trans hv_ub_a (one_div_le_one_div_of_le (by norm_num) hge)
     obtain ⟨hkR_C, hR_lt, hk_gt⟩ := a28_rate_lt hge H.hh h1 H.hk hk1 hR1
       (by dsimp only [R]; field_simp [H.hh.ne']) (by dsimp only [r, ε]) hCr
       hε_pos hε_lt hv_28 hrh_lt hdenom hw_pos hNn_pos.le hN_le_w hDn_pos.le hD_le_RN hD_Ckw hOA_bd hW18_base
     have hW18_x : (1 - k) * (1 - δ) * (a - 1 - ε) * w ≤
-        u * (1 - h) * ((r + ε) * Nn + (1 - h) * Dn - x_ * (83 : ℝ) / 100) := by
-      have hden_ub : ε * (c * (1 - h) - a * (1 - k)) ≤ u * (1 - h) := by
-        have h1k : 0 ≤ 1 - k := by linarith only [hk1]
-        have h1h : 0 ≤ 1 - h := by linarith only [h1]
-        have : c * (1 - h) - a * (1 - k) ≤ g * (1 - h) := by
-          dsimp only [g]; nlinarith only [H.ha, h1k, h1h]
-        have := mul_le_mul_of_nonneg_left this hε_pos.le
-        dsimp only [u]; linarith only [this]
-      have hzv_nn : 0 ≤ 1 - δ - r * x_ + h * w - v := by linarith only [hzv_gt]
-      have hdrop : (lam18 / ε - E) * (1 - δ - r * x_ + h * w - v) ≤ (r + ε) * Nn + (1 - h) * Dn - x_ * (83 : ℝ) / 100 := by
-        have hxz : x_ * (83 : ℝ) / 100 ≤ x_ * (1 - δ - r * x_ + h * w - v) := by
-          nlinarith only [hzv_gt, hx_pos]
-        linarith only [hW18_full, hxz]
-      have hdrop_nn : 0 ≤ (r + ε) * Nn + (1 - h) * Dn - x_ * (83 : ℝ) / 100 :=
-        le_trans (mul_nonneg (by
-          have hlam_nn : 0 ≤ lam18 / ε - E := by
-            have := mul_nonneg (by linarith only [hk1] : 0 ≤ 1 - k) (by linarith only [hδ_lt] : 0 ≤ 1 - δ)
-            exact nonneg_of_mul_nonneg_right (le_trans this hlam18_lb) (mul_pos hε_pos hden_pos)
-          exact hlam_nn) hzv_nn) hdrop
-      have h1' : (1 - k) * (1 - δ) * (1 - δ - r * x_ + h * w - v) ≤
-          ε * (c * (1 - h) - a * (1 - k)) * ((r + ε) * Nn + (1 - h) * Dn - x_ * (83 : ℝ) / 100) := by
-        calc (1 - k) * (1 - δ) * (1 - δ - r * x_ + h * w - v)
-            ≤ ε * (c * (1 - h) - a * (1 - k)) * (lam18 / ε - E) * (1 - δ - r * x_ + h * w - v) :=
-              mul_le_mul_of_nonneg_right hlam18_lb hzv_nn
-          _ = ε * (c * (1 - h) - a * (1 - k)) * ((lam18 / ε - E) * (1 - δ - r * x_ + h * w - v)) := by ring
-          _ ≤ ε * (c * (1 - h) - a * (1 - k)) * ((r + ε) * Nn + (1 - h) * Dn - x_ * (83 : ℝ) / 100) :=
-              mul_le_mul_of_nonneg_left hdrop (mul_pos hε_pos hden_pos).le
-      have h2' : (1 - k) * (1 - δ) * (a - 1 - ε) * w ≤ (1 - k) * (1 - δ) * (1 - δ - r * x_ + h * w - v) := by
-        have hcoeff : 0 ≤ (1 - k) * (1 - δ) := mul_nonneg (by linarith only [hk1]) (by linarith only [hδ_lt])
-        have := mul_le_mul_of_nonneg_left hzv_ge_aw hcoeff; linarith only [this]
-      exact le_trans (le_trans h2' h1') (mul_le_mul_of_nonneg_right hden_ub hdrop_nn)
+        u * (1 - h) * ((r + ε) * Nn + (1 - h) * Dn - x_ * (83 : ℝ) / 100) :=
+      of_W18_x (a := a) (c := c) (g := g) (zv := 1 - δ - r * x_ + h * w - v) (L := lam18 / ε - E) hk1 h1 H.ha rfl rfl hε_pos
+        hzv_gt (by
+          have e1 : x_ + lam18 / ε - E = x_ + (lam18 / ε - E) := by ring
+          rw [← e1]; exact hW18_full) hx_pos (by linarith only [hδ_lt]) hden_pos hlam18_lb hzv_ge_aw
     have hfar_lt_sc : u ^ 2 * Nn ≤ (2 * k - 1) * u * Dn + k * (1 - k) * Ln + w ^ 2 / 4 := by
       have eAX : x 2 - x 4 = k • H_v + (-u / u) • B_old + (k * w - u * x_) • Y_v := by
         have eA0 : x 2 - x 1 = (-c) • X + (-e) • Y_v + k • Z := by

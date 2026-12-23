@@ -81,14 +81,14 @@ theorem k14H5_tsc {α1 β1 β6 γ6 v1 v2 : ℝ} (hα1 : 1 < α1) (hβ1 : 1 < β1
       | exact (h2 (by decide)).elim
       | (simp only [TSc, d3, k14H5Cyc_0, k14H5Cyc_1, k14H5Cyc_2, k14H5Cyc_3, s0, s1, s2, s3,
           Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
-         first | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
+         first | (left; linarith) | (right; refine ⟨by ring, ?_⟩; linarith) | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
   · intro t ht i
     simp only [List.mem_cons, List.not_mem_nil, or_false] at ht
     rcases ht with rfl | rfl | rfl <;>
       rcases z4_cases i with rfl | rfl | rfl | rfl <;>
       (simp only [TSc, d3, k14H5Cyc_0, k14H5Cyc_1, k14H5Cyc_2, k14H5Cyc_3, s0, s1, s2, s3,
           Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
-       first | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
+       first | (left; linarith) | (right; refine ⟨by ring, ?_⟩; linarith) | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
 
 end C2
 end Type08Sp

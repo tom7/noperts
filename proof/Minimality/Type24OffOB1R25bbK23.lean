@@ -52,13 +52,13 @@ theorem r25bbl_K23_anchor (F : S0xFac 9 s0x_S24 x)
   have ne := fun {a b : Fin 7} (h : a ≠ b) => ViewGen.sub_ne_zero_of_ne F h
   have hC : 0 < ⟪x 4 - x 0, x 5 - x 0⟫ := by
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg (neg_nonneg.mpr hc) (show (0:ℝ) ≤ s + t - 1 by linarith)]
+    linarith [mul_nonneg (neg_nonneg.mpr hc) (show (0:ℝ) ≤ s + t - 1 by linarith)]
   have hs1 : s < 1 := by
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg (sub_nonneg.mpr hc) hA.le, mul_pos ht hC]
+    linarith [mul_nonneg (sub_nonneg.mpr hc) hA.le, mul_pos ht hC]
   have ht1 : t < 1 := by
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg (sub_nonneg.mpr hc) hB.le, mul_pos hs hC]
+    linarith [mul_nonneg (sub_nonneg.mpr hc) hB.le, mul_pos hs hC]
   -- orthogonality atoms
   have v53 : ⟪x 6 - x 4, x 5 - x 3⟫ = 0 := by
     rw [show x 5 - x 3 = -(x 3 - x 5) by abel, inner_neg_right, real_inner_comm, v2, neg_zero]
@@ -94,7 +94,7 @@ theorem r25bbl_K23_anchor (F : S0xFac 9 s0x_S24 x)
     linarith
   have hBC : 0 < ⟪x 5 - x 0, x 5 - x 0⟫ - ⟪x 4 - x 0, x 5 - x 0⟫ := by
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg hs.le (neg_nonneg.mpr hc), mul_pos (show (0:ℝ) < s + t - 1 by linarith) hB]
+    linarith [mul_nonneg hs.le (neg_nonneg.mpr hc), mul_pos (show (0:ℝ) < s + t - 1 by linarith) hB]
   have hbb : 0 < ⟪x 2 - x 5, x 2 - x 5⟫ := real_inner_self_pos.mpr (ne (by decide : (2 : Fin 7) ≠ 5))
   have hpp : 0 < ⟪x 5 - x 3, x 5 - x 3⟫ := real_inner_self_pos.mpr (ne (by decide : (5 : Fin 7) ≠ 3))
   -- facet function values
@@ -124,7 +124,7 @@ theorem r25bbl_K23_anchor (F : S0xFac 9 s0x_S24 x)
     rw [fz 7 3 (by decide), r7] at f7_3
     have e : (s + t - 1) * ((1 + r) * F.f 7 (x 4) - F.f 7 (x 0)) = -F.f 7 (x 4) * (s + (1 - s) * (1 + r)) := by
       linear_combination (-1 : ℝ) * f7_3
-    have hp : 0 < s + (1 - s) * (1 + r) := by nlinarith [mul_pos (sub_pos.mpr hs1) hρ]
+    have hp : 0 < s + (1 - s) * (1 + r) := by linarith [mul_pos (sub_pos.mpr hs1) hρ]
     have h2 : 0 < -F.f 7 (x 4) * (s + (1 - s) * (1 + r)) := mul_pos (by linarith) hp
     by_contra hc; push Not at hc
     have := mul_nonpos_of_nonneg_of_nonpos (show (0:ℝ) ≤ s + t - 1 by linarith)
@@ -139,7 +139,7 @@ theorem r25bbl_K23_anchor (F : S0xFac 9 s0x_S24 x)
     intro a b h; rw [inner_sub_left] at h; linarith
   have E4 := ev (F.N 4) 0 (by
     rw [inner_zero_left, F.inner_sub, f4_25, f4_3]
-    nlinarith [fn 4 5 (by decide), mul_pos (sub_pos.mpr ht1) (neg_pos.mpr (fn 4 5 (by decide)))])
+    linarith only [fn 4 5 (by decide), mul_pos (sub_pos.mpr ht1) (neg_pos.mpr (fn 4 5 (by decide)))])
   have E3 := ev (F.N 3) 0 (by
     rw [inner_zero_left, F.inner_sub, fz 3 3 (by decide)]; linarith [fn 3 2 (by decide)])
   have E8 := ev (F.N 8) 0 (by
@@ -170,17 +170,17 @@ theorem r25bbl_K23_anchor (F : S0xFac 9 s0x_S24 x)
       rw [inner_zero_left] at e5; exact ne_of_gt e5
     have e6' : ⟪F.N 6, r25bbl_uK23 x ε⟫ < 0 := by
       rw [lin, F.inner_sub 6 2 3, F.inner_sub 6 6 3, fz 6 2 (by decide), fz 6 3 (by decide)]
-      nlinarith [mul_neg_of_pos_of_neg hε (fn 6 6 (by decide))]
+      linarith only [mul_neg_of_pos_of_neg hε (fn 6 6 (by decide))]
     have e1' : 0 < ⟪F.N 1, r25bbl_uK23 x ε⟫ := by
       have h1 : 0 < ⟪F.N 1, x 6 - x 3⟫ := by
         rw [F.inner_sub 1 6 3, fz 1 6 (by decide)]; linarith [fn 1 3 (by decide)]
-      rw [lin]; nlinarith [mul_pos hε h1]
+      rw [lin]; linarith [mul_pos hε h1]
     have hN7 : ⟪F.N 7, r25bbl_uK23 x ε⟫ = 0 := by
       rw [lin, F.inner_sub 7 2 3, F.inner_sub 7 6 3, fz 7 2 (by decide), fz 7 3 (by decide),
         fz 7 6 (by decide)]; ring
     have d50 : ⟪x 5, r25bbl_uK23 x ε⟫ < ⟪x 0, r25bbl_uK23 x ε⟫ := by
       rw [← sub_pos, ← inner_sub_left, lin, R0, R1]
-      nlinarith [mul_pos hε hBC]
+      linarith only [mul_pos hε hBC]
     have d02' : ⟪x 0, r25bbl_uK23 x ε⟫ < ⟪x 2, r25bbl_uK23 x ε⟫ := d02
     have d06' : ⟪x 0, r25bbl_uK23 x ε⟫ < ⟪x 6, r25bbl_uK23 x ε⟫ := d06
     have n26' : ⟪x 2, r25bbl_uK23 x ε⟫ ≠ ⟪x 6, r25bbl_uK23 x ε⟫ := n26

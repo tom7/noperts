@@ -105,12 +105,12 @@ theorem k86_facts {a a' b b' c c' d : ℝ³} {α1 β1 β6 γ6 lam : ℝ}
     exact (mul_pos_iff_of_pos_right (by linarith : (0:ℝ) < β1)).1 h0
   have hA : 0 < α1 * pp - (β6 + γ6 - β1) * pq := by nlinarith [mul_pos hσ' (neg_pos.2 hpqn)]
   have hBv : 0 < -α1 * pq + β6 * qq + (γ6 - β1) * qr := by
-    nlinarith [mul_pos (by linarith : (0:ℝ) < α1) (neg_pos.2 hpqn), mul_pos (by linarith : (0:ℝ) < β6) (sub_pos.2 hqq), mul_pos hσ' hqrp]
+    linarith only [mul_pos (by linarith : (0:ℝ) < α1) (neg_pos.2 hpqn), mul_pos (by linarith : (0:ℝ) < β6) (sub_pos.2 hqq), mul_pos hσ' hqrp]
   have hl : lam * (α1 * pp - (β6 + γ6 - β1) * pq) = -α1 * pq + β6 * qq + (γ6 - β1) * qr := by
     linear_combination (-1) * hlamdef
   have hlampos : 0 < lam := by
     by_contra h; push Not at h
-    nlinarith [mul_nonneg (neg_nonneg.2 h) hA.le]
+    linarith [mul_nonneg (neg_nonneg.2 h) hA.le]
   have kzA : (α1 * pp - (β6 + γ6 - β1) * pq) * (lam * pp + pq) = pp * β6 * (qq - qr) := by
     linear_combination pp * hl + (β6 + γ6 - β1) * hD
   have kzB : (α1 * pp - (β6 + γ6 - β1) * pq) * (lam * pq + qq) = (qq - qr) * (pp - γ6 * pq) := by
@@ -118,16 +118,16 @@ theorem k86_facts {a a' b b' c c' d : ℝ³} {α1 β1 β6 γ6 lam : ℝ}
   have kac : (α1 * pp - (β6 + γ6 - β1) * pq) * (β1 * lam - α1 + 1) = β1 * β6 * (qq - qr) := by
     linear_combination β1 * hl - α1 * hU1 + (β6 + γ6 - β1) * hU2
   have pos_of : ∀ x y : ℝ, 0 < x → x * y = x * y → 0 < x * y → 0 < y := fun x y hx _ h => by
-    by_contra h'; push Not at h'; nlinarith [mul_nonneg hx.le (neg_nonneg.2 h')]
+    by_contra h'; push Not at h'; linarith [mul_nonneg hx.le (neg_nonneg.2 h')]
   refine ⟨by linarith [hA], hlampos, ?_, hpqn, hU1, hU2, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · have := pos_of _ _ hA rfl (by rw [kac]; exact mul_pos (mul_pos (by linarith) (by linarith)) (sub_pos.2 hqq))
     linarith
   · have := pos_of _ _ hA rfl (by rw [kzA]; exact mul_pos (mul_pos hpp (by linarith)) (sub_pos.2 hqq))
     linarith
-  · have := pos_of _ _ hA rfl (by rw [kzB]; exact mul_pos (sub_pos.2 hqq) (by nlinarith [mul_pos (by linarith : (0:ℝ) < γ6) (neg_pos.2 hpqn)]))
+  · have := pos_of _ _ hA rfl (by rw [kzB]; exact mul_pos (sub_pos.2 hqq) (by linarith [mul_pos (by linarith : (0:ℝ) < γ6) (neg_pos.2 hpqn)]))
     linarith
   · linear_combination lam * hU1 + hU2
-  · nlinarith [sub_pos.2 hqq, mul_pos (by linarith : (0:ℝ) < β1) (sub_pos.2 hqq)]
-  · nlinarith [mul_pos (by linarith : (0:ℝ) < β6 + γ6) (neg_pos.2 hpqn)]
+  · linarith only [sub_pos.2 hqq, mul_pos (by linarith : (0:ℝ) < β1) (sub_pos.2 hqq)]
+  · linarith [mul_pos (by linarith : (0:ℝ) < β6 + γ6) (neg_pos.2 hpqn)]
   · linarith
 end Minimality.Type08Sp.C2

@@ -89,6 +89,8 @@ theorem k4_cyc {D β1 β6 γ6 α4 v1 v2 v3 : ℝ} (hD : 0 < D) (hβ1 : 0 < β1) 
     | (simp only [TSc, d3, k4Cyc, s0, s1, s2, s3, s4, s5, pc6_0, pc6_1, pc6_2, pc6_3, pc6_4, pc6_5,
         Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
        first
+       | (left; linarith)
+       | (right; refine ⟨by ring, ?_⟩; linarith)
        | (left; nlinarith)
        | (right; refine ⟨by ring, by nlinarith⟩))
 

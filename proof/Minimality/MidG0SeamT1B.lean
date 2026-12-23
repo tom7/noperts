@@ -122,18 +122,18 @@ theorem t1_core (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht : t = 1)
   have h1 : 0 ≤ a := by
     have : s * a = -⟪x 5 - x 0, x 5 - x 2⟫ := by linarith
     by_contra hneg; push Not at hneg
-    nlinarith [mul_pos hs (neg_pos.mpr hneg)]
+    linarith [mul_pos hs (neg_pos.mpr hneg)]
   have h2 : a ≤ 0 := by
     by_contra hneg; push Not at hneg
     have : ⟪x 5 - x 0, x 5 - x 2⟫ * P ≤ 0 := mul_nonpos_of_nonpos_of_nonneg ha5 hPpos.le
-    nlinarith [mul_pos hα0 hneg, mul_nonneg_of_nonpos_of_nonpos hβ0.le ha0]
+    linarith [mul_pos hα0 hneg, mul_nonneg_of_nonpos_of_nonpos hβ0.le ha0]
   have ha_ : a = 0 := le_antisymm h2 h1
   have hb_ : b = 0 := by
     have : β * b = 0 := by
       have := ea; rw [ha_] at this
       have h3 : ⟪x 5 - x 0, x 5 - x 2⟫ * P ≤ 0 := mul_nonpos_of_nonpos_of_nonneg ha5 hPpos.le
       have h4 : 0 ≤ β * b := mul_nonneg_of_nonpos_of_nonpos hβ0.le ha0
-      nlinarith
+      linarith
     exact (mul_eq_zero.mp this).resolve_left hβ0.ne
   -- coefficients
   have hvec : x 3 - x 2 = (s + α / P) • (x 4 - x 0) + (β / P) • (x 6 - x 0) := by
@@ -163,7 +163,7 @@ theorem t1_core (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht : t = 1)
     simp only [inner_add_right, inner_smul_right] at c
     rw [e4, e6, e32] at c
     have hm : 0 < -F.f 8 (x 0) := by linarith
-    have : 0 < (s + α / P + β / P) * (-F.f 8 (x 0)) := by nlinarith
+    have : 0 < (s + α / P + β / P) * (-F.f 8 (x 0)) := by linarith
     exact pos_of_mul_pos_left this hm.le |> fun h => by linarith
   · have c := congrArg (fun v : ℝ³ => ⟪F.N 6, v⟫) hW
     simp only [inner_add_right, inner_smul_right] at c
@@ -575,7 +575,7 @@ theorem caseI (F : S0xFac 9 s0x_S24 x) {s : ℝ} (hs : 0 < s)
   have f41 := F.neg 4 1 (by decide)
   have hZ1 : 0 < ⟪x 1 - x 0, x 5 - x 0⟫ := by
     by_contra hneg; push Not at hneg
-    nlinarith [mul_nonneg_of_nonpos_of_nonpos hneg f45.le, mul_pos n5pos (neg_pos.mpr f41)]
+    linarith [mul_nonneg_of_nonpos_of_nonpos hneg f45.le, mul_pos n5pos (neg_pos.mpr f41)]
   have hN6a : ⟪F.N 6, x 6 - x 0⟫ = 0 := hG6
   have pid2 := CSLCorner.par_id cne ha hb hG4 hG6 (x 2 - x 1)
   have e5N6 : ⟪x 5 - x 0, F.N 6⟫ = -F.f 6 (x 0) := by
@@ -587,7 +587,7 @@ theorem caseI (F : S0xFac 9 s0x_S24 x) {s : ℝ} (hs : 0 < s)
   have f61 := F.neg 6 1 (by decide)
   have hZ2 : 0 < ⟪x 2 - x 1, x 5 - x 0⟫ := by
     by_contra hneg; push Not at hneg
-    nlinarith [mul_nonneg (neg_nonneg.mpr hneg) (neg_nonneg.mpr f60.le), mul_pos n5pos (neg_pos.mpr f61)]
+    linarith [mul_nonneg (neg_nonneg.mpr hneg) (neg_nonneg.mpr f60.le), mul_pos n5pos (neg_pos.mpr f61)]
   have d12' : ⟪x 2 - x 1, x 5 - x 0⟫ = ⟪x 2 - x 0, x 5 - x 0⟫ - ⟪x 1 - x 0, x 5 - x 0⟫ := by
     simp only [inner_sub_left]; ring
   have l61 : LexLt3 (Tr199 x 6) (Tr199 x 1) :=
@@ -597,18 +597,18 @@ theorem caseI (F : S0xFac 9 s0x_S24 x) {s : ℝ} (hs : 0 < s)
   have l25 : LexLt3 (Tr199 x 2) (Tr199 x 5) :=
     lexEqLt_s181 (by show ⟪x 2, x 5 - x 0⟫ = ⟪x 5, x 5 - x 0⟫; linarith [trd 2 5 (x 5 - x 0)])
       (by show ⟪x 2, x 4 - x 0⟫ < ⟪x 5, x 4 - x 0⟫
-          nlinarith [trd 5 2 (x 4 - x 0), mul_pos (sub_pos.mpr hsal) n4pos,
+          linarith [trd 5 2 (x 4 - x 0), mul_pos (sub_pos.mpr hsal) n4pos,
             mul_nonneg_of_nonpos_of_nonpos hbe.le hq])
   have l53 : LexLt3 (Tr199 x 5) (Tr199 x 3) :=
     lexEqLt_s181 (by show ⟪x 5, x 5 - x 0⟫ = ⟪x 3, x 5 - x 0⟫; linarith [trd 5 3 (x 5 - x 0)])
       (by show ⟪x 5, x 4 - x 0⟫ < ⟪x 3, x 4 - x 0⟫
-          nlinarith [trd 3 5 (x 4 - x 0), mul_pos hs n4pos])
+          linarith [trd 3 5 (x 4 - x 0), mul_pos hs n4pos])
   have l43 : LexLt3 (Tr199 x 4) (Tr199 x 3) :=
     lexLt_s181 (by show ⟪x 4, x 5 - x 0⟫ < ⟪x 3, x 5 - x 0⟫; linarith [trd 3 4 (x 5 - x 0)])
   have l64 : LexLt3 (Tr199 x 6) (Tr199 x 4) :=
     lexEqLt_s181 (by show ⟪x 6, x 5 - x 0⟫ = ⟪x 4, x 5 - x 0⟫; linarith [trd 6 4 (x 5 - x 0)])
       (by show ⟪x 6, x 4 - x 0⟫ < ⟪x 4, x 4 - x 0⟫
-          nlinarith [trd 4 6 (x 4 - x 0)])
+          linarith [trd 4 6 (x 4 - x 0)])
   have l63 : LexLt3 (Tr199 x 6) (Tr199 x 3) :=
     lexLt_s181 (by show ⟪x 6, x 5 - x 0⟫ < ⟪x 3, x 5 - x 0⟫; linarith [trd 3 6 (x 5 - x 0)])
   have l62 : LexLt3 (Tr199 x 6) (Tr199 x 2) :=
@@ -633,14 +633,14 @@ theorem caseI (F : S0xFac 9 s0x_S24 x) {s : ℝ} (hs : 0 < s)
     have := c2; rw [h7_3] at this; exact this
   have hn4' : 0 < ⟪F.N 7, x 4 - x 0⟫ := by
     have h1 : 0 < al * ⟪F.N 7, x 4 - x 0⟫ := by
-      have := mul_pos (neg_pos.mpr hbe) hm7; nlinarith
+      have := mul_pos (neg_pos.mpr hbe) hm7; linarith
     exact (pos_iff_pos_of_mul_pos h1).mp hal
   have hn5H : 0 ≤ ⟪F.N 7, x 5 - x 0⟫ := by
     by_cases hs1 : s ≤ 1
     · have e : al * ⟪F.N 7, x 5 - x 0⟫ = (-F.f 7 (x 0)) * (al + s * be) := by
         linear_combination (-al) * E2 - s * E1
       have h2 : 0 < (-F.f 7 (x 0)) * (al + s * be) := by
-        have : 0 < al + s * be := by nlinarith [mul_nonneg (sub_nonneg.2 hs1) (neg_nonneg.2 hbe.le)]
+        have : 0 < al + s * be := by linarith [mul_nonneg (sub_nonneg.2 hs1) (neg_nonneg.2 hbe.le)]
         exact mul_pos hm7 this
       have h3 : 0 < al * ⟪F.N 7, x 5 - x 0⟫ := by rw [e]; exact h2
       exact ((pos_iff_pos_of_mul_pos h3).mp hal).le
@@ -665,7 +665,7 @@ theorem caseI (F : S0xFac 9 s0x_S24 x) {s : ℝ} (hs : 0 < s)
         · exact Or.inr ⟨by rw [hn8, h]; ring, Or.inl (by rw [h8_4]; exact hm8)⟩
       exact leafIa F hFu hH hI l61 l12 l25 l53 l43 l64
     · have hI : LexPos3 (-⟪F.N 8, x 5 - x 0⟫) (-⟪F.N 8, x 4 - x 0⟫) (-⟪F.N 8, x 2 - x 3⟫) :=
-        Or.inl (by rw [hn8]; nlinarith [mul_pos (sub_pos.mpr (not_le.mp hs1)) hm8])
+        Or.inl (by rw [hn8]; linarith only [mul_pos (sub_pos.mpr (not_le.mp hs1)) hm8])
       exact leafIc F hFu hH hI l61 l12 l25 l53 l63
   · by_cases hs1 : s ≤ 1
     · have hI : LexPos3 ⟪F.N 8, x 5 - x 0⟫ ⟪F.N 8, x 4 - x 0⟫ ⟪F.N 8, x 2 - x 3⟫ := by
@@ -674,7 +674,7 @@ theorem caseI (F : S0xFac 9 s0x_S24 x) {s : ℝ} (hs : 0 < s)
         · exact Or.inr ⟨by rw [hn8, h]; ring, Or.inl (by rw [h8_4]; exact hm8)⟩
       exact leafIb F hFd hH hI l62 l25 l53 l43 l64
     · have hI : LexPos3 (-⟪F.N 8, x 5 - x 0⟫) (-⟪F.N 8, x 4 - x 0⟫) (-⟪F.N 8, x 2 - x 3⟫) :=
-        Or.inl (by rw [hn8]; nlinarith [mul_pos (sub_pos.mpr (not_le.mp hs1)) hm8])
+        Or.inl (by rw [hn8]; linarith only [mul_pos (sub_pos.mpr (not_le.mp hs1)) hm8])
       exact leafId F hFd hH hI l62 l25 l53 l63
 end
 
@@ -706,7 +706,7 @@ theorem depth_facts (F : S0xFac 9 s0x_S24 x) {s : ℝ} (hs : 0 < s)
   rw [hu, inner_add_right, real_inner_smul_right, real_inner_smul_right, hq'] at hz
   have h66 : ⟪x 4 - x 0, x 6 - x 0⟫ < ⟪x 6 - x 0, x 6 - x 0⟫ := by
     by_contra hc; push Not at hc
-    nlinarith [mul_pos hsum hq, mul_nonneg (neg_nonneg.mpr hbe.le) (sub_nonneg.mpr hc)]
+    linarith [mul_pos hsum hq, mul_nonneg (neg_nonneg.mpr hbe.le) (sub_nonneg.mpr hc)]
   have h35 := x35_of_t1 hx3 rfl
   have h34 : x 3 - x 4 = (s - 1) • (x 4 - x 0) + (1:ℝ) • (x 5 - x 0) := by
     ext i
@@ -736,8 +736,8 @@ theorem caseII199 (F : S0xFac 9 s0x_S24 x) {s : ℝ} (hs : 0 < s) (hs1 : s < 1)
   have hG1 : ⟪F.N 6, x 0 - x 6⟫ = 0 := by
     have e : x 0 - x 6 = -(x 6 - x 0) := by abel
     rw [e, inner_neg_right, hG6, neg_zero]
-  exact leafII F hG1 h61 h12 (by nlinarith [mul_pos hs hq]) (by nlinarith [mul_pos hs hq])
-    (by nlinarith [mul_pos (sub_pos.mpr hs1) hq]) (by nlinarith)
+  exact leafII F hG1 h61 h12 (by linarith [mul_pos hs hq]) (by linarith [mul_pos hs hq])
+    (by linarith [mul_pos (sub_pos.mpr hs1) hq]) (by linarith)
 
 theorem caseIII199 (F : S0xFac 9 s0x_S24 x) {s : ℝ} (hs : 0 < s) (hs1 : 1 < s)
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + (1:ℝ) • (x 5 - x 0))
@@ -757,8 +757,8 @@ theorem caseIII199 (F : S0xFac 9 s0x_S24 x) {s : ℝ} (hs : 0 < s) (hs1 : 1 < s)
   have hG2 : ⟪F.N 6, x 6 - x 4⟫ = 0 := by
     have e : x 6 - x 4 = (x 6 - x 0) - (x 4 - x 0) := by abel
     rw [e, inner_sub_right, hG6, hG4, sub_zero]
-  exact leafIII F hG1 hG2 h61 h12 h23 (by nlinarith [mul_pos (sub_pos.mpr hs1) hq])
-    (by nlinarith) (by nlinarith)
+  exact leafIII F hG1 hG2 h61 h12 h23 (by linarith [mul_pos (sub_pos.mpr hs1) hq])
+    (by linarith) (by linarith)
 
 /-- Residue: facet `H` is up (or tied) at the view `(e5, e4, x2 - x3)` when `s > 1`, `q46 ≤ 0`. -/
 def MidG0SeamRT1H : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),

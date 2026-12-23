@@ -143,15 +143,15 @@ theorem isRupert_type25 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
   -- signs
   have hα : ∀ (fy α β γ : ℝ), fy < 0 → fy - 0 = α * (fF (x 0) - 0) + β * (0 - 0) + γ * (0 - 0) →
       0 < α := by
-    intro fy α β γ hy h; nlinarith
+    intro fy α β γ hy h; nlinarith only [h, hy, f0]
   have hα2 := hα _ _ _ _ f2 cF2; have hα4 := hα _ _ _ _ f4 cF4; have hα5 := hα _ _ _ _ f5 cF5
-  have hγ5 : 0 < γ5 := by nlinarith
-  have hγ4 : 0 < γ4 := by nlinarith
-  have hβ2 : β2 < 0 := by nlinarith
-  have hβ4 : β4 < 0 := by nlinarith
-  have hσ2 : 0 < 1 - (α2 + β2 + γ2) := by nlinarith
-  have hσ4 : 0 < 1 - (α4 + β4 + γ4) := by nlinarith
-  have hσ5 : 1 - (α5 + β5 + γ5) < 0 := by nlinarith
+  have hγ5 : 0 < γ5 := by nlinarith only [cD5, d5, d6]
+  have hγ4 : 0 < γ4 := by nlinarith only [cD4, d4, d6]
+  have hβ2 : β2 < 0 := by nlinarith only [cI2, hα2, i0, i3]
+  have hβ4 : β4 < 0 := by nlinarith only [cE4, hγ4, e3, e6]
+  have hσ2 : 0 < 1 - (α2 + β2 + γ2) := by nlinarith only [cA2, hβ2, a1, a3]
+  have hσ4 : 0 < 1 - (α4 + β4 + γ4) := by nlinarith only [cA4, hβ4, a1, a3]
+  have hσ5 : 1 - (α5 + β5 + γ5) < 0 := by nlinarith only [cH5, hγ5, h1, h6]
   rcases lt_or_ge (fF (x 5) / fF (x 0) + fD (x 5) / fD (x 6)) 1 with h5lt | h5gt
   · by_cases h24 : fF (x 2) / fF (x 0) + fD (x 2) / fD (x 6) < 1 ∧
         fF (x 4) / fF (x 0) + fD (x 4) / fD (x 6) < 1

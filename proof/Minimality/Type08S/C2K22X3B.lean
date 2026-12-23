@@ -63,13 +63,13 @@ theorem k22x3_cell {a a' b b' c c' d : ℝ³} (W : Norm08w a a' b b' c c' d) (h 
   have hPQ : ⟪Q, P⟫ = ⟪P, Q⟫ := real_inner_comm _ _
   simp only [inner_smul_right, inner_sub_right, inner_add_right, inner_neg_right, inner_smul_left,
     inner_sub_left, inner_add_left, inner_neg_left, conj_trivial, hRP, hRQ, hPQ] at hlit hc2 hb2 hca
-  have hx : ⟪P, R⟫ < 0 := by nlinarith
-  have hy : ⟪Q, R⟫ < 0 := by nlinarith
-  have hz0 : 0 < ⟪P, Q⟫ := by nlinarith
+  have hx : ⟪P, R⟫ < 0 := by nlinarith only [hlit, hβ1]
+  have hy : ⟪Q, R⟫ < 0 := by nlinarith only [hca, hx, hγ61]
+  have hz0 : 0 < ⟪P, Q⟫ := by nlinarith only [hc2, hQQ, hγ61]
   have hγ4 : 1 < γ4 := by
     by_contra hn
     push Not at hn
-    nlinarith
+    nlinarith only [hb2, hx, hz0, hn]
   refine ⟨R, hR0, ?_⟩
   refine k18_cone_cell (V8 a a' b b' c c' d) P Q R d hΔ (k := 5) (by norm_num) (k22x3Y β1 γ4 γ6)
     (k22x3Y_inj hβ1 hβ11 hγ6 hγ4) ?_ [(1, 0), (0, 1)] (by simp) ?_ ?_ ?_
@@ -112,7 +112,7 @@ theorem k22x3_cell {a a' b b' c c' d : ℝ³} (W : Norm08w a a' b b' c c' d) (h 
   · intro v1 v2 hC hw
     obtain ⟨e0, e1, e2, e3, e4, f0, f1, f2, f3, f4⟩ := k19_z5
     refine k19_lexUni_nb _ _ hw 0 ?_ ?_ ?_
-    · rw [e0]; left; simp only [k22x3Y_4, k22x3Y_0, hz]; nlinarith
+    · rw [e0]; left; simp only [k22x3Y_4, k22x3Y_0, hz]; nlinarith only [hy, hγ4]
     · rw [f0]; left; simp only [k22x3Y_0, k22x3Y_1, hz]; linarith
     · intro i hi
       rcases z5_cases i with rfl | rfl | rfl | rfl | rfl
@@ -120,7 +120,7 @@ theorem k22x3_cell {a a' b b' c c' d : ℝ³} (W : Norm08w a a' b b' c c' d) (h 
       · left; rw [e1]; left; simp only [k22x3Y_0, k22x3Y_1, hz]; linarith
       · left; rw [e2]; left; simp only [k22x3Y_1, k22x3Y_2, hz]; nlinarith
       · left; rw [e3]; left; simp only [k22x3Y_2, k22x3Y_3, hz]; nlinarith
-      · right; rw [f4]; left; simp only [k22x3Y_4, k22x3Y_0, hz]; nlinarith
+      · right; rw [f4]; left; simp only [k22x3Y_4, k22x3Y_0, hz]; nlinarith only [hy, hγ4]
   · intro l hl
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hl
     rcases hl with rfl | rfl <;> (left; norm_num)

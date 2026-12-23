@@ -77,7 +77,7 @@ theorem k17cS36b_tsc {α1 β6 γ6 v1 v2 : ℝ} (hα1 : 1 < α1) (hb6 : 0 < β6) 
         | exact (h2' (by decide)).elim
         | (simp only [TSc, d3, k17cS36bCyc, s0, s1, s2, s3, s4, pc5_0, pc5_1, pc5_2, pc5_3, pc5_4,
             Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
-           first | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
+           first | (left; linarith) | (right; refine ⟨?_, ?_⟩; (ring1); (linarith)) | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
     · intro t ht i
       simp only [List.mem_cons, List.not_mem_nil, or_false] at ht
       rcases ht with rfl | rfl <;>
@@ -145,14 +145,14 @@ theorem k17cS34_tsc {α1 β6 γ6 v1 v2 : ℝ} (hα1 : 1 < α1) (hb6 : 0 < β6) (
       | exact (h2' (by decide)).elim
       | (simp only [TSc, d3, k17cS34Cyc_0, k17cS34Cyc_1, k17cS34Cyc_2, k17cS34Cyc_3, s0, s1, s2, s3,
           Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
-         first | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
+         first | (left; linarith) | (right; refine ⟨?_, ?_⟩; (ring1); (linarith)) | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
   · intro t ht i
     simp only [List.mem_cons, List.not_mem_nil, or_false] at ht
     rcases ht with rfl | rfl | rfl <;>
       rcases z4_cases i with rfl | rfl | rfl | rfl <;>
       (simp only [TSc, d3, k17cS34Cyc_0, k17cS34Cyc_1, k17cS34Cyc_2, k17cS34Cyc_3, s0, s1, s2, s3,
           Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
-       first | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
+       first | (left; linarith) | (right; refine ⟨?_, ?_⟩; (ring1); (linarith)) | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
 
 end C2
 end Type08Sp

@@ -280,6 +280,9 @@ theorem k17gc_q4b_tsc {κ β1 β6 γ6 v1 v2 : ℝ} (hκ : 0 < κ) (hβ1 : 1 < β
       | (simp only [TSc, d3, s0, s1, s2, s3, k17gcQ4b_0, k17gcQ4b_1, k17gcQ4b_2, k17gcQ4b_3,
           Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
          first
+         | (left; linarith)
+         | (right; refine ⟨by ring, ?_⟩; linarith)
+         | (right; refine ⟨by linear_combination (exp := 1) 0, ?_⟩; linarith)
          | (left; nlinarith)
          | (right; refine ⟨by ring, by nlinarith⟩)
          | (right; refine ⟨by linear_combination (exp := 1) 0, by nlinarith⟩))
@@ -290,6 +293,10 @@ theorem k17gc_q4b_tsc {κ β1 β6 γ6 v1 v2 : ℝ} (hκ : 0 < κ) (hβ1 : 1 < β
       (simp only [TSc, d3, s0, s1, s2, s3, k17gcQ4b_0, k17gcQ4b_1, k17gcQ4b_2, k17gcQ4b_3,
           Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
        first
+       | (left; linarith)
+       | (right; refine ⟨by ring, ?_⟩; linarith)
+       | (right; refine ⟨by linear_combination (-(1:ℝ)) * hκβ, ?_⟩; linarith)
+       | (right; refine ⟨by linear_combination hκβ, ?_⟩; linarith)
        | (left; nlinarith)
        | (right; refine ⟨by ring, by nlinarith⟩)
        | (right; refine ⟨by linear_combination (-(1:ℝ)) * hκβ, by nlinarith⟩)

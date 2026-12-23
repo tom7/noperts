@@ -115,17 +115,17 @@ theorem type26_core (x : Fin 7 → ℝ³) (hx : Function.Injective x)
     rw [a0, a2, a6] at cA; rw [t0, t3] at cT
     have hl0 : 0 < l0 := by
       have : fH (x 2) = l0 * fH (x 0) := by linear_combination cH
-      nlinarith
+      nlinarith only [this, h2, h0]
     have hl6 : 0 < l6 := by
       have : fU (x 2) = l6 * fU (x 6) := by linear_combination cU
-      nlinarith
+      nlinarith only [this, u2, u6]
     have hl3 : 0 < l3 := by
       have : fW (x 2) = l3 * fW (x 3) := by linear_combination cW
-      nlinarith
+      nlinarith only [this, w2, w3]
     have hΛ : 0 < l0 + l3 + l6 - 1 := by
       have k : fA (x 1) * (l0 + l3 + l6 - 1) = l3 * fA (x 3) := by linear_combination cA
       have := mul_neg_of_pos_of_neg hl3 a3
-      nlinarith
+      nlinarith only [k, this, a1]
     have hk : (1 - (fT (x 1) / fT (x 2) + fA (x 1) / fA (x 3))) * (l0 + l3 + l6 - 1) =
         l0 + l6 * (1 - fT (x 6) / fT (x 2)) := by
       field_simp; linear_combination (-fA (x 3)) * cT - fT (x 2) * cA
@@ -190,19 +190,19 @@ theorem type26_core (x : Fin 7 → ℝ³) (hx : Function.Injective x)
     rw [g2, g3, g5] at cG5; rw [u0, u1, u3] at cU1; rw [y2, y4, y5] at cY5
     have hγ5 : 0 < γ5 := by
       have : fA (x 5) = γ5 * fA (x 3) := by linear_combination cA5
-      nlinarith
+      nlinarith only [this, a5, a3]
     have hσ5 : 1 - (α5 + β5 + γ5) < 0 := by
       have : fY (x 0) * (1 - (α5 + β5 + γ5)) = -(γ5 * fY (x 3)) := by linear_combination -cY5
-      nlinarith
+      nlinarith only [this, y0, y3, hγ5]
     have hβ1 : 0 < β1 := by
       have : fT (x 1) = β1 * fT (x 2) := by linear_combination cT1
-      nlinarith
+      nlinarith only [this, t1, t2]
     have hα1 : α1 < 0 := by
       have : α1 * fU (x 4) = -(β1 * fU (x 2)) := by linear_combination -cU1
-      nlinarith
+      nlinarith only [this, u4, u2, hβ1]
     have hσ1 : 0 < 1 - (α1 + β1 + γ1) := by
       have : fG (x 1) = fG (x 0) * (1 - (α1 + β1 + γ1)) + α1 * fG (x 4) := by linear_combination cG1
-      nlinarith
+      nlinarith only [this, g1, g0, g4, hα1]
     have P5 : fT (x 5) / fT (x 2) + fA (x 5) / fA (x 3) = β5 + γ5 := by
       field_simp; linear_combination fA (x 3) * cT5 + fT (x 2) * cA5
     rw [P5] at h5gt

@@ -93,6 +93,11 @@ theorem k17b2_p12_tsc {α β β6 γ6 v1 v2 : ℝ} (hα : 1 < α) (hβ : 1 < β) 
   have q14 := mul_pos (mul_pos m0 nv) c0
   have q15 := mul_pos (mul_pos m0 nv) m0
   have q16 := mul_pos (mul_pos m0 a1) nv
+  have k1 := mul_pos a0 (by linarith : (0:ℝ) < γ6 + β6 - 1)
+  have k2 := mul_pos p1 (by linarith : (0:ℝ) < γ6 + β6 - 1)
+  have k3 := mul_pos p1 (by linarith : (0:ℝ) < γ6 + β6 - 1 / 2)
+  have k4 := mul_pos a0 (add_pos (mul_pos m0 c1) (mul_pos g0 b1))
+  have k5 := mul_pos m0 nv
   constructor
   · intro i j h1 h2
     rcases z5_cases i with rfl | rfl | rfl | rfl | rfl <;>
@@ -102,14 +107,14 @@ theorem k17b2_p12_tsc {α β β6 γ6 v1 v2 : ℝ} (hα : 1 < α) (hβ : 1 < β) 
       | exact (h2 (by decide)).elim
       | (simp only [TSc, d3, k17b2Cy12_0, k17b2Cy12_1, k17b2Cy12_2, k17b2Cy12_3, k17b2Cy12_4, f0, f1, f2, f3, f4,
           Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
-         first | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
+         first | (left; linarith) | (right; refine ⟨by ring, by linarith⟩))
   · intro p hp i
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
     rcases hp with rfl | rfl <;>
       rcases z5_cases i with rfl | rfl | rfl | rfl | rfl <;>
       (simp only [TSc, d3, k17b2Cy12_0, k17b2Cy12_1, k17b2Cy12_2, k17b2Cy12_3, k17b2Cy12_4, f0, f1, f2, f3, f4,
           Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
-       first | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
+       first | (left; linarith) | (right; refine ⟨by ring, by linarith⟩))
 
 
 set_option maxHeartbeats 3200000 in

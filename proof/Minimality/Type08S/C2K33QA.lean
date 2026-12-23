@@ -101,6 +101,21 @@ theorem k28bq_tsc5 {α1 β1 β6 t v1 v2 : ℝ} (hα : 1 < α1) (hβ1 : 1 < β1) 
   have p8 := mul_pos hb6 hg6
   have p9 := mul_pos p2 e1
   have p10 := mul_pos p2 e2
+  have m0 : 0 < 1 - t := by linarith
+  have s0 : 0 < α1 + β1 - 1 := by linarith
+  have m1 := mul_pos (mul_pos b0 s0) m0
+  have m2 := mul_pos (mul_pos (mul_pos b0 b0) a0) m0
+  have m3 := mul_pos (mul_pos e2 e1) m0
+  have m3' := mul_pos b0 m3
+  have m4 := mul_pos (mul_pos hg6 e2) m0
+  have m5 := mul_pos (mul_pos hb6 e2) m0
+  have m6 := mul_pos (mul_pos b0 b0) m0
+  have m7 := mul_pos p3 s0
+  have m8 := mul_pos p3 a0
+  have m9 := mul_pos (mul_pos b0 b0) hv2
+  have m10 := mul_pos b0 s0
+  have m11 := mul_pos p2 m0
+  have m12 := mul_pos p3 p1
   constructor
   · intro i j h1 h2
     rcases k28bq_z5 i with rfl | rfl | rfl | rfl | rfl <;>
@@ -110,14 +125,14 @@ theorem k28bq_tsc5 {α1 β1 β6 t v1 v2 : ℝ} (hα : 1 < α1) (hβ1 : 1 < β1) 
       | exact (h2 (by decide)).elim
       | (simp only [TSc, d3, k28bqCyc5_0, k28bqCyc5_1, k28bqCyc5_2, k28bqCyc5_3, k28bqCyc5_4, f0, f1, f2, f3, f4,
           Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
-         first | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
+         first | (left; linarith) | (right; refine ⟨?_, ?_⟩; (ring1); (linarith)) | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
   · intro x hx i
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
     rcases hx with rfl | rfl <;>
       rcases k28bq_z5 i with rfl | rfl | rfl | rfl | rfl <;>
       (simp only [TSc, d3, k28bqCyc5_0, k28bqCyc5_1, k28bqCyc5_2, k28bqCyc5_3, k28bqCyc5_4, f0, f1, f2, f3, f4,
           Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
-       first | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
+       first | (left; linarith) | (right; refine ⟨?_, ?_⟩; (ring1); (linarith)) | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
 
 set_option maxHeartbeats 3200000 in
 theorem k28bq_tsc4 {α1 β1 β6 t v1 v2 : ℝ} (hα : 1 < α1) (hβ1 : 1 < β1) (hb6 : 0 < β6)
@@ -146,6 +161,21 @@ theorem k28bq_tsc4 {α1 β1 β6 t v1 v2 : ℝ} (hα : 1 < α1) (hβ1 : 1 < β1) 
   have p8 := mul_pos hb6 hg6
   have p9 := mul_pos p2 e1
   have p10 := mul_pos p2 e2
+  have m0 : 0 < 1 - t := by linarith
+  have s0 : 0 < α1 + β1 - 1 := by linarith
+  have m1 := mul_pos (mul_pos b0 s0) m0
+  have m2 := mul_pos (mul_pos (mul_pos b0 b0) a0) m0
+  have m3 := mul_pos (mul_pos e2 e1) m0
+  have m3' := mul_pos b0 m3
+  have m4 := mul_pos (mul_pos hg6 e2) m0
+  have m5 := mul_pos (mul_pos hb6 e2) m0
+  have m6 := mul_pos (mul_pos b0 b0) m0
+  have m7 := mul_pos p3 s0
+  have m8 := mul_pos p3 a0
+  have m9 := mul_pos (mul_pos b0 b0) hv2
+  have m10 := mul_pos b0 s0
+  have m11 := mul_pos p2 m0
+  have m12 := mul_pos p3 p1
   constructor
   · intro i j h1 h2
     rcases z4_cases i with rfl | rfl | rfl | rfl <;>
@@ -155,14 +185,14 @@ theorem k28bq_tsc4 {α1 β1 β6 t v1 v2 : ℝ} (hα : 1 < α1) (hβ1 : 1 < β1) 
       | exact (h2 (by decide)).elim
       | (simp only [TSc, d3, k28bqCyc4_0, k28bqCyc4_1, k28bqCyc4_2, k28bqCyc4_3, f0, f1, f2, f3,
           Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
-         first | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
+         first | (left; linarith) | (right; refine ⟨?_, ?_⟩; (ring1); (linarith)) | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
   · intro x hx i
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
     rcases hx with rfl | rfl | rfl <;>
       rcases z4_cases i with rfl | rfl | rfl | rfl <;>
       (simp only [TSc, d3, k28bqCyc4_0, k28bqCyc4_1, k28bqCyc4_2, k28bqCyc4_3, f0, f1, f2, f3,
           Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
-       first | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
+       first | (left; linarith) | (right; refine ⟨?_, ?_⟩; (ring1); (linarith)) | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
 
 end C2
 end Type08Sp

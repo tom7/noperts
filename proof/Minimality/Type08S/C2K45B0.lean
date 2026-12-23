@@ -76,7 +76,8 @@ theorem k43b0_setup {a a' b b' c c' d : ℝ³} {α1 β1 β6 γ6 : ℝ}
     rw [e, e2] at m2
     simp only [inner_add_left, inner_smul_left, RCLike.conj_to_real, inner_sub_right] at m2
     have h0 : α1 * (⟪p, q⟫ - ⟪p, r⟫) = 0 := by rw [hm1]; ring
-    nlinarith [m2, h0, hqp, hrp]
+    exact sub_pos.1 (pos_of_mul_pos_right (show 0 < β1 * (⟪q, q⟫ - ⟪q, r⟫) by
+      linear_combination m2 + h0) hβ1'.le)
   have hRT : ⟪q, r⟫ < ⟪r, r⟫ := by
     have e : b' - d = α1 • (p) + β1 • (r) := by rw [hb', hp, hr]; module
     have e2 : b - c = q - r := by rw [hq, hr]; abel
@@ -85,7 +86,9 @@ theorem k43b0_setup {a a' b b' c c' d : ℝ³} {α1 β1 β6 γ6 : ℝ}
     have h0 : α1 * (⟪p, q⟫ - ⟪p, r⟫) = 0 := by rw [hm1]; ring
     have hrq : ⟪r, q⟫ = ⟪q, r⟫ := real_inner_comm _ _
     by_contra hh; push Not at hh
-    nlinarith [mul_nonneg hβ1'.le (sub_nonneg.2 hh), m3, h0, hrq]
+    have hh' := mul_nonneg hβ1'.le (sub_nonneg.2 hh)
+    rw [hrq] at m3
+    linarith only [hh', m3, h0]
   have hs : ⟪p, q⟫ < 0 := by
     have hW : 0 < ⟪q, q⟫ + ⟪r, r⟫ - 2 * ⟪q, r⟫ := by linarith
     have h1 : 0 < (β1 - 1) * (⟪q, q⟫ * ⟪r, r⟫ - ⟪q, r⟫ ^ 2) :=
@@ -222,6 +225,23 @@ theorem k43r2_tsc5z {α1 β1 β6 t v1 v2 : ℝ} (hα : 1 < α1) (hβ1 : 1 < β1)
   have p8 := mul_pos hb6 hg6
   have p9 := mul_pos p2 e1
   have p10 := mul_pos p2 e2
+  have m0 : 0 < 1 - t := by linarith
+  have s0 : 0 < α1 + β1 - 1 := by linarith
+  have m1 := mul_pos (mul_pos b0 s0) m0
+  have m2 := mul_pos (mul_pos (mul_pos b0 b0) a0) m0
+  have m3 := mul_pos (mul_pos e2 e1) m0
+  have m3' := mul_pos b0 m3
+  have m4 := mul_pos (mul_pos hg6 e2) m0
+  have m5 := mul_pos (mul_pos hb6 e2) m0
+  have m6 := mul_pos (mul_pos b0 b0) m0
+  have m7 := mul_pos p3 s0
+  have m8 := mul_pos p3 a0
+  have m9 := mul_pos (mul_pos b0 b0) hv2
+  have m10 := mul_pos b0 s0
+  have m11 := mul_pos p2 m0
+  have m12 := mul_pos p3 p1
+  have ob : β1 * (t * (α1 * β1 * (β1 - 1) - (α1 + β1 - 1) * (β1 - β6)) + (α1 + β1 - 1) * (β1 - β6)) = 0 := by
+    rw [o1, mul_zero]
   constructor
   · intro i j h1 h2
     rcases k28bq_z5 i with rfl | rfl | rfl | rfl | rfl <;>
@@ -231,14 +251,14 @@ theorem k43r2_tsc5z {α1 β1 β6 t v1 v2 : ℝ} (hα : 1 < α1) (hβ1 : 1 < β1)
       | exact (h2 (by decide)).elim
       | (simp only [TSc, d3, k28bqCyc5_0, k28bqCyc5_1, k28bqCyc5_2, k28bqCyc5_3, k28bqCyc5_4, f0, f1, f2, f3, f4,
           Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
-         first | (left; nlinarith) | (right; refine ⟨by linear_combination o1, by nlinarith [hZ', mul_pos hb6 hZ', mul_pos hg6 hZ', mul_pos nt hZ', mul_pos e1 hZ']⟩) | (right; refine ⟨by ring1, by nlinarith [mul_pos hb6 hZ]⟩) | (rcases o2.lt_or_eq with h | h; (left; nlinarith); (right; refine ⟨by linarith, by nlinarith [mul_pos hb6 hZ]⟩)))
+         first | (left; linarith) | (right; refine ⟨?_, ?_⟩; (linear_combination o1); (linarith [hZ', mul_pos hb6 hZ', mul_pos hg6 hZ', mul_pos nt hZ', mul_pos e1 hZ'])) | (right; refine ⟨?_, ?_⟩; (ring1); (linarith [mul_pos hb6 hZ])) | (rcases o2.lt_or_eq with h | h; (left; linarith); (right; refine ⟨?_, ?_⟩; (linarith); (linarith [mul_pos hb6 hZ]))) | (left; nlinarith) | (right; refine ⟨by linear_combination o1, by nlinarith [hZ', mul_pos hb6 hZ', mul_pos hg6 hZ', mul_pos nt hZ', mul_pos e1 hZ']⟩) | (right; refine ⟨by ring1, by nlinarith [mul_pos hb6 hZ]⟩) | (rcases o2.lt_or_eq with h | h; (left; nlinarith); (right; refine ⟨by linarith, by nlinarith [mul_pos hb6 hZ]⟩)))
   · intro x hx i
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
     rcases hx with rfl | rfl <;>
       rcases k28bq_z5 i with rfl | rfl | rfl | rfl | rfl <;>
       (simp only [TSc, d3, k28bqCyc5_0, k28bqCyc5_1, k28bqCyc5_2, k28bqCyc5_3, k28bqCyc5_4, f0, f1, f2, f3, f4,
           Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
-       first | (left; nlinarith) | (right; refine ⟨by linear_combination o1, by nlinarith [hZ', mul_pos hb6 hZ', mul_pos hg6 hZ', mul_pos nt hZ', mul_pos e1 hZ']⟩) | (right; refine ⟨by ring1, by nlinarith [mul_pos hb6 hZ]⟩) | (rcases o2.lt_or_eq with h | h; (left; nlinarith); (right; refine ⟨by linarith, by nlinarith [mul_pos hb6 hZ]⟩)))
+       first | (left; linarith) | (right; refine ⟨?_, ?_⟩; (linear_combination o1); (linarith [hZ', mul_pos hb6 hZ', mul_pos hg6 hZ', mul_pos nt hZ', mul_pos e1 hZ'])) | (right; refine ⟨?_, ?_⟩; (ring1); (linarith [mul_pos hb6 hZ])) | (rcases o2.lt_or_eq with h | h; (left; linarith); (right; refine ⟨?_, ?_⟩; (linarith); (linarith [mul_pos hb6 hZ]))) | (left; nlinarith) | (right; refine ⟨by linear_combination o1, by nlinarith [hZ', mul_pos hb6 hZ', mul_pos hg6 hZ', mul_pos nt hZ', mul_pos e1 hZ']⟩) | (right; refine ⟨by ring1, by nlinarith [mul_pos hb6 hZ]⟩) | (rcases o2.lt_or_eq with h | h; (left; nlinarith); (right; refine ⟨by linarith, by nlinarith [mul_pos hb6 hZ]⟩)))
 
 
 

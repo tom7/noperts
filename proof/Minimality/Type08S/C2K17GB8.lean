@@ -61,6 +61,10 @@ theorem k17gb_s19_tsc {D m κ μ lq β6 v1 v2 : ℝ} (hD : 0 < D) (hm : 0 < m) (
   have kk1bm := mul_pos (mul_pos (mul_pos hD (sub_pos.2 hκ1)) hb6) hm
   have kk1bmu := mul_pos (mul_pos (mul_pos hD (sub_pos.2 hκ1)) hb6) hμ
   have hr1 : D * (μ * lq) = D * (m * κ) := by rw [hrel]
+  have y1 := mul_pos kb (sub_pos.2 hlq)
+  have y2 := mul_pos kbl hμ
+  have y3 := mul_pos knv2 hb6
+  have y4 : D * β6 * (μ * lq) = D * β6 * (m * κ) := by rw [hrel]
   constructor
   · intro i j h1 h2'
     rcases z5_cases i with rfl | rfl | rfl | rfl | rfl <;>
@@ -71,6 +75,8 @@ theorem k17gb_s19_tsc {D m κ μ lq β6 v1 v2 : ℝ} (hD : 0 < D) (hm : 0 < m) (
       | (simp only [TSc, d3, k17gbY9, s0, s1, s2, s3, s4, pc5_0, pc5_1, pc5_2, pc5_3, pc5_4,
           Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
          first
+         | (left; linarith)
+         | (right; refine ⟨by linarith, by linarith⟩)
          | (left; nlinarith)
          | (right; refine ⟨by nlinarith, by nlinarith⟩))
   · intro t ht i
@@ -80,6 +86,8 @@ theorem k17gb_s19_tsc {D m κ μ lq β6 v1 v2 : ℝ} (hD : 0 < D) (hm : 0 < m) (
       (simp only [TSc, d3, k17gbY9, s0, s1, s2, s3, s4, pc5_0, pc5_1, pc5_2, pc5_3, pc5_4,
           Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
        first
+       | (left; linarith)
+       | (right; refine ⟨by linarith, by linarith⟩)
        | (left; nlinarith)
        | (right; refine ⟨by nlinarith, by nlinarith⟩))
 

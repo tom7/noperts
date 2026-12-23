@@ -73,7 +73,8 @@ theorem k28bq_setup {a a' b b' c c' d : ℝ³} {α1 β1 β6 γ6 : ℝ}
     rw [e, e2] at m2
     simp only [inner_add_left, inner_smul_left, RCLike.conj_to_real, inner_sub_right] at m2
     have h0 : α1 * (⟪p, q⟫ - ⟪p, r⟫) = 0 := by rw [hm1]; ring
-    nlinarith [m2, h0, hqp, hrp]
+    exact sub_pos.1 (pos_of_mul_pos_right (show 0 < β1 * (⟪q, q⟫ - ⟪q, r⟫) by
+      linear_combination m2 + h0) hβ1'.le)
   have hRT : ⟪q, r⟫ < ⟪r, r⟫ := by
     have e : b' - d = α1 • (p) + β1 • (r) := by rw [hb', hp, hr]; module
     have e2 : b - c = q - r := by rw [hq, hr]; abel
@@ -82,7 +83,9 @@ theorem k28bq_setup {a a' b b' c c' d : ℝ³} {α1 β1 β6 γ6 : ℝ}
     have h0 : α1 * (⟪p, q⟫ - ⟪p, r⟫) = 0 := by rw [hm1]; ring
     have hrq : ⟪r, q⟫ = ⟪q, r⟫ := real_inner_comm _ _
     by_contra hh; push Not at hh
-    nlinarith [mul_nonneg hβ1'.le (sub_nonneg.2 hh), m3, h0, hrq]
+    have hh' := mul_nonneg hβ1'.le (sub_nonneg.2 hh)
+    rw [hrq] at m3
+    linarith only [hh', m3, h0]
   have hs : ⟪p, q⟫ < 0 := by
     have hW : 0 < ⟪q, q⟫ + ⟪r, r⟫ - 2 * ⟪q, r⟫ := by linarith
     have h1 : 0 < (β1 - 1) * (⟪q, q⟫ * ⟪r, r⟫ - ⟪q, r⟫ ^ 2) :=

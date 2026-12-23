@@ -59,6 +59,14 @@ theorem k17ga_r2_tsc {D α1 β1 α4 γ4 β6 v1 v2 : ℝ} (hD : 0 < D) (hα1 : 1 
   have kn2a := mul_pos kn2 a1
   have kn2g := mul_pos kn2 hγ4
   have kn1g := mul_pos kn1 hγ4
+  have x0 : 0 < α4 + γ4 - 1 := by nlinarith
+  have x1 := mul_pos hD x0
+  have x2 := mul_pos kn1 (by linarith : (0:ℝ) < β6)
+  have x3 := mul_pos (mul_pos kn2 (by linarith : (0:ℝ) < α1)) (by linarith : (0:ℝ) < β6)
+  have x4 := mul_pos kn2 (by linarith : (0:ℝ) < β6)
+  have x5 := mul_pos (mul_pos hD (by linarith : (0:ℝ) < α1)) hγ4
+  have x6 := mul_pos ka1 hγ4
+  have x7 := mul_pos kc (by linarith : (0:ℝ) < β6)
   constructor
   · intro i j h1 h2
     rcases z5_cases i with rfl | rfl | rfl | rfl | rfl <;>
@@ -68,14 +76,14 @@ theorem k17ga_r2_tsc {D α1 β1 α4 γ4 β6 v1 v2 : ℝ} (hD : 0 < D) (hα1 : 1 
       | exact (h2 (by decide)).elim
       | (simp only [TSc, d3, k17gaR2, s0, s1, s2, s3, s4, pc5_0, pc5_1, pc5_2, pc5_3, pc5_4,
           Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
-         first | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
+         first | (left; linarith) | (right; refine ⟨by ring, by linarith⟩) | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
   · intro t ht i
     simp only [List.mem_cons, List.not_mem_nil, or_false] at ht
     rcases ht with rfl | rfl <;>
       rcases z5_cases i with rfl | rfl | rfl | rfl | rfl <;>
       (simp only [TSc, d3, k17gaR2, s0, s1, s2, s3, s4, pc5_0, pc5_1, pc5_2, pc5_3, pc5_4,
           Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
-       first | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
+       first | (left; linarith) | (right; refine ⟨by ring, by linarith⟩) | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
 
 theorem k17ga_lexUni5_R2 (z w : ZMod 5 → ℝ) (hinj : ∀ i j, z i = z j → w i = w j → i = j)
     (h32 : LexLt (z 3, w 3) (z 2, w 2)) (h34 : LexLt (z 3, w 3) (z 4, w 4))

@@ -144,7 +144,7 @@ theorem GeoOK.eok {g : Geo} (h : GeoOK g) : EOK g := entOK_tab3 h.hF h.hO
 def cramerOK (p : List Nat) (cl : List Lit) : Bool :=
   let a := prm p 0; let b := prm p 1; let c := prm p 2; let d := prm p 3; let q1 := prm p 4; let q2 := prm p 5
   decide (a < b ∧ b < c ∧ c < d ∧ d < 8 ∧ q1 < 7 ∧ q2 < 7) &&
-  hasKey3 nlRoutes b c d && hasKey3 nlRoutes a c d && hasKey3 nlRoutes a b d && hasKey3 nlRoutes a b c &&
+  hasNl b c d && hasNl a c d && hasNl a b d && hasNl a b c &&
   anyCov cl (cramer tab3 a b c d q1 q2)
 
 /-- The `row3` row. -/
@@ -157,8 +157,8 @@ def row3OK (p : List Nat) (cl : List Lit) : Bool :=
 def row4OK (p : List Nat) (cl : List Lit) : Bool :=
   let e := prm p 0; let f0 := prm p 1; let f1 := prm p 2; let f2 := prm p 3; let f3 := prm p 4
   decide (e < 36 ∧ f0 < 21 ∧ f1 < 21 ∧ f2 < 21 ∧ f3 < 21) &&
-  hasKey3 triRoutes f1 f2 f3 && hasKey3 triRoutes f0 f2 f3 && hasKey3 triRoutes f0 f1 f3 &&
-  hasKey3 triRoutes f0 f1 f2 && anyCov cl (row4 tab3 e f0 f1 f2 f3)
+  hasTri f1 f2 f3 && hasTri f0 f2 f3 && hasTri f0 f1 f3 &&
+  hasTri f0 f1 f2 && anyCov cl (row4 tab3 e f0 f1 f2 f3)
 
 /-- Line view `L` by its two facets. -/
 def lineOf (L : Nat) : Nat × Nat := lines.getD (L - 21) (0, 0)

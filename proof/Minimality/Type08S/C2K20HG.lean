@@ -92,6 +92,10 @@ theorem k20R8_tsc {α β β6 γ6 μ ν v1 v2 : ℝ} (hα : 1 < α) (hβ : 1 < β
   have p22 := mul_pos (mul_pos a1 hμ) hnv
   have p23 := mul_pos hγ6 hnv
   have p24 := mul_pos hc2 hγ6
+  have k1 := mul_pos (mul_pos a1 hμ) hb6
+  have k2 := mul_pos (mul_pos a1 hμ) (by linarith : (0:ℝ) < β)
+  have k3 := mul_pos (by linarith : (0:ℝ) < α) hb6
+  have k4 := mul_pos (mul_pos a1 hμ) (by linarith : (0:ℝ) < γ6 + β6 - 1)
   constructor
   · intro i j h1 h2
     rcases z5_cases i with rfl | rfl | rfl | rfl | rfl <;>
@@ -101,14 +105,14 @@ theorem k20R8_tsc {α β β6 γ6 μ ν v1 v2 : ℝ} (hα : 1 < α) (hβ : 1 < β
       | exact (h2 (by decide)).elim
       | (simp only [TSc, d3, k20R8Cyc_0, k20R8Cyc_1, k20R8Cyc_2, k20R8Cyc_3, k20R8Cyc_4, f0, f1, f2, f3, f4,
           Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
-         first | (left; nlinarith) | (right; refine ⟨by ring1, by nlinarith⟩))
+         first | (left; linarith) | (right; refine ⟨by ring1, by linarith⟩))
   · intro t ht i
     simp only [List.mem_cons, List.not_mem_nil, or_false] at ht
     rcases ht with rfl | rfl <;>
       rcases z5_cases i with rfl | rfl | rfl | rfl | rfl <;>
       (simp only [TSc, d3, k20R8Cyc_0, k20R8Cyc_1, k20R8Cyc_2, k20R8Cyc_3, k20R8Cyc_4, f0, f1, f2, f3, f4,
           Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
-       first | (left; nlinarith) | (right; refine ⟨by ring1, by nlinarith⟩))
+       first | (left; linarith) | (right; refine ⟨by ring1, by linarith⟩))
 
 end C2
 end Type08Sp

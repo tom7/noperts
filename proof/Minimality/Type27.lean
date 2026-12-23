@@ -144,23 +144,23 @@ theorem isRupert_type27 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
   -- signs of the coordinates of `x1`
   have hγ1 : 0 < γ1 := by
     have : fD (x 1) = γ1 * fD (x 6) := by linear_combination cD1
-    nlinarith
+    nlinarith only [this, d1, d6]
   have hβ1 : β1 < 0 := by
     have : β1 * fI (x 5) = -(γ1 * fI (x 6)) := by linear_combination -cI1
-    nlinarith
+    nlinarith only [this, i5, i6, hγ1]
   have hα1 : 0 < α1 := by
     have : α1 * fE (x 2) = -(β1 * fE (x 5)) := by linear_combination -cE1
-    nlinarith
+    nlinarith only [this, e2, e5, hβ1]
   have hσ1 : α1 + β1 + γ1 < 1 := by
     have : fB (x 1) = (1 - (α1 + β1 + γ1)) * fB (x 0) := by linear_combination cB1
-    nlinarith
+    nlinarith only [this, b1, b0, hα1, hβ1, hγ1]
   -- signs of the coordinates of `x4`
   have hγ4 : 0 < γ4 := by
     have : fD (x 4) = γ4 * fD (x 6) := by linear_combination cD4
-    nlinarith
+    nlinarith only [this, d4, d6]
   have hα4 : α4 < 0 := by
     have : α4 * fH (x 2) = -(γ4 * fH (x 6)) := by linear_combination -cH4
-    nlinarith
+    nlinarith only [this, h2, h6, hγ4]
   have nb0 := b0.ne; have nd6 := d6.ne; have ne5 := e5.ne; have ng5 := g5.ne; have nj2 := j2.ne
   have P1 : fB (x 1) / fB (x 0) + fD (x 1) / fD (x 6) = 1 - (α1 + β1) := by
     field_simp; linear_combination fD (x 6) * cB1 + fB (x 0) * cD1
@@ -202,7 +202,7 @@ theorem isRupert_type27 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
       have hr : 1 ≤ fE (x 2) / fE (x 5) := by
         rw [P1] at h1lt
         have : α1 * fE (x 2) = -(β1 * fE (x 5)) := by linear_combination -cE1
-        rw [le_div_iff_of_neg e5]; nlinarith
+        rw [le_div_iff_of_neg e5]; nlinarith only [this, h1lt, hα1, e5]
       have hivhT1 : QE ∩ QB = {x 6} := by
         rw [inter, show ({0, 1, 6} ∩ {2, 3, 5, 6} : Finset (Fin 7)) = {6} by decide]
         simp
@@ -235,12 +235,12 @@ theorem isRupert_type27 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
       have k : fB (x 4) / fB (x 0) + fE (x 4) / fE (x 5) =
           1 - γ4 - α4 * (1 - fE (x 2) / fE (x 5)) := by
         field_simp; linear_combination fE (x 5) * cB4 + fB (x 0) * cE4
-      rw [k]; nlinarith
+      rw [k]; nlinarith only [hγ4, hα4, hr]
   · -- `P` fails at `4`: the view `Q2` along the planes of `025` and `046`
     have hq : fG (x 2) / fG (x 5) ≤ 1 := by
       rw [P4] at h4gt
       have : β4 * fG (x 5) = -(α4 * fG (x 2)) := by linear_combination -cG4
-      rw [div_le_one_of_neg g5]; nlinarith
+      rw [div_le_one_of_neg g5]; nlinarith only [this, h4gt, hα4, g5]
     have hq0 : 0 < fG (x 2) / fG (x 5) := div_pos_of_neg_of_neg g2 g5
     have hiv : QD ∩ QG = {x 0} := by
       rw [inter, show ({0, 2, 5} ∩ {0, 4, 6} : Finset (Fin 7)) = {0} by decide]
@@ -250,7 +250,7 @@ theorem isRupert_type27 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
       have := (mul_eq_zero.mp this).resolve_right nb0; linarith
     have hα3 : 0 < α3 := by
       have : fJ (x 3) = α3 * fJ (x 2) := by linear_combination cJ3 - fJ (x 0) * hσ3
-      nlinarith
+      nlinarith only [this, j3, j2]
     rcases hq.lt_or_eq with hqlt | hqeq
     · -- `fG x2 < fG x5` in ratio: `x3` strictly inside, the view `Q2` by Lemma T (the tie allowed)
       refine isRupert_of_facets_vertex_tieS_or V hgen QD QG (sub _) (sub _)
@@ -283,7 +283,7 @@ theorem isRupert_type27 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
         have k : fG (x 1) / fG (x 5) + fD (x 1) / fD (x 6) =
             α1 * (fG (x 2) / fG (x 5)) + β1 + γ1 := by
           field_simp; linear_combination fD (x 6) * cG1 + fG (x 5) * cD1
-        rw [k]; nlinarith
+        rw [k]; nlinarith only [hα1, hqlt, hσ1]
       · rw [e2' 3, e1' 3]
         have k : fG (x 3) / fG (x 5) + fD (x 3) / fD (x 6) =
             α3 * (fG (x 2) / fG (x 5)) + β3 + γ3 := by
@@ -327,7 +327,7 @@ theorem isRupert_type27 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
     rw [e1, e2, P1]
     have g1 := (hG 1).2 (by decide)
     have : fG (x 1) = (α1 + β1) * fG (x 5) := by linear_combination cG1 + α1 * hq2
-    nlinarith
+    nlinarith only [this, g1, g5]
 
 end Minimality
 

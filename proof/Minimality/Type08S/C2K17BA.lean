@@ -393,6 +393,8 @@ theorem k17b2_tsc {x w α1 β1 β6 γ6 v1 v2 : ℝ} (hx : x < 0) (hw : 0 < w) (h
   have q24 := mul_pos (mul_pos nx (by linarith : (0:ℝ) < α1)) b6
   have q25 := mul_pos sg nx
   have q26 := mul_pos (mul_pos (by linarith : (0:ℝ) < β1) b6) g1
+  have x1 := mul_pos (mul_pos (by linarith : (0:ℝ) < α1) nx) g1
+  have x2 := mul_pos (by linarith : (0:ℝ) < β6) b1
   constructor
   · intro i j h1 h2
     rcases z5_cases i with rfl | rfl | rfl | rfl | rfl <;>
@@ -409,7 +411,7 @@ theorem k17b2_tsc {x w α1 β1 β6 γ6 v1 v2 : ℝ} (hx : x < 0) (hw : 0 < w) (h
       rcases z5_cases i with rfl | rfl | rfl | rfl | rfl <;>
       (simp only [TSc, d3, k17bCyc2_0, k17bCyc2_1, k17bCyc2_2, k17bCyc2_3, k17bCyc2_4, f0, f1, f2, f3, f4,
           Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
-       first | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
+       first | (left; linarith) | (right; refine ⟨by ring, by linarith⟩) | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
 
 
 set_option maxHeartbeats 3200000 in

@@ -92,6 +92,12 @@ theorem k24mta_tsc {D α1 β1 β6 γ6 v1 v2 : ℝ} (hD : 0 < D) (hα1 : 1 < α1)
   have k17 := mul_pos (mul_pos hD (by linarith : (0:ℝ) < β1)) n1
   have k18 := mul_pos (mul_pos hD (by linarith : (0:ℝ) < α1)) (mul_pos (by linarith : (0:ℝ) < β1) hγ6)
   have k19 := mul_pos (mul_pos hD (by linarith : (0:ℝ) < α1)) (mul_pos (by linarith : (0:ℝ) < β1) B1)
+  have s0 : 0 < β6 + γ6 - 1 := by linarith
+  have x1 := mul_pos hD s0
+  have x2 := mul_pos (mul_pos (mul_pos hD (by linarith : (0:ℝ) < β1)) a1) s0
+  have x3 := mul_pos (mul_pos k12 hγ6) (by linarith : (0:ℝ) < 1)
+  have x4 := mul_pos k12 (by linarith : (0:ℝ) < β6)
+  have x5 := mul_pos k12 s0
   refine ⟨?_, ?_⟩
   · intro i j h1 h2'
     rcases k19_z4_cases i with rfl | rfl | rfl | rfl <;>
@@ -110,6 +116,8 @@ theorem k24mta_tsc {D α1 β1 β6 γ6 v1 v2 : ℝ} (hD : 0 < D) (hα1 : 1 < α1)
       (simp only [TSc, d3, e0, e1, e2, e3, f0, f1, f2, f3, k24mtaY_0, k24mtaY_1, k24mtaY_2, k24mtaY_3,
             Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
        first
+       | (left; linarith)
+       | (right; refine ⟨by ring, ?_⟩; linarith)
        | (left; nlinarith)
        | (right; refine ⟨by ring, by nlinarith⟩))
 

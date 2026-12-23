@@ -137,13 +137,13 @@ theorem isRupert_type28 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
   -- `γ3 > 0`
   have hβ3 : 0 < β3 := by
     have : fA (x 3) = β3 * fA (x 6) := by linear_combination cA3
-    nlinarith
+    nlinarith only [this, a3, a6]
   have hα3 : α3 < 0 := by
     have : α3 * fH (x 4) = -(β3 * fH (x 6)) := by linear_combination -cH3
-    nlinarith
+    nlinarith only [this, h4, h6, hβ3]
   have hγ3 : 0 < γ3 := by
     have : γ3 * fD (x 2) = -(α3 * fD (x 4)) := by linear_combination -cD3
-    nlinarith
+    nlinarith only [this, d2, d4, hα3]
   -- `γ1 < 0`
   have hβ5 : β5 = 0 := by
     have : β5 * fA (x 6) = 0 := by linear_combination -cA5
@@ -151,24 +151,24 @@ theorem isRupert_type28 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
   have hα5 : 0 < α5 := by
     have : fH (x 5) = α5 * fH (x 4) + β5 * fH (x 6) := by linear_combination cH5
     rw [hβ5, zero_mul, add_zero] at this
-    nlinarith
+    nlinarith only [this, h5, h4, h6, hβ5]
   have hγ5 : γ5 < 0 := by
     have : γ5 * fF (x 2) = -(α5 * fF (x 4) + β5 * fF (x 6)) := by linear_combination -cF5
     rw [hβ5, zero_mul, add_zero] at this
-    nlinarith
+    nlinarith only [this, f2, f4, hα5, hβ5]
   have hW : 0 < fM (x 2) * fG (x 0) - fG (x 2) * fM (x 0) := by
     have k : fG (x 5) * fM (x 0) = γ5 * (fG (x 2) * fM (x 0) - fM (x 2) * fG (x 0)) := by
       rw [hβ5] at cG5 cM5; linear_combination fM (x 0) * cG5 - fG (x 0) * cM5
     have : 0 < fG (x 5) * fM (x 0) := mul_pos_of_neg_of_neg g5 m0
-    nlinarith
+    nlinarith only [this, k, hγ5]
   have hβ1 : 0 < β1 := by
     have : fA (x 1) = β1 * fA (x 6) := by linear_combination cA1
-    nlinarith
+    nlinarith only [this, a1, a6]
   have hγ1 : γ1 < 0 := by
     have k : γ1 * (fM (x 2) * fG (x 0) - fG (x 2) * fM (x 0)) = -(fG (x 0) * β1 * fM (x 6)) := by
       linear_combination -fG (x 0) * cM1 + fM (x 0) * cG1
     have : 0 < fG (x 0) * fM (x 6) := mul_pos_of_neg_of_neg g0 m6
-    nlinarith
+    nlinarith only [this, k, hβ1, hW]
   have hiP : QA ∩ QG = {x 4} := by
     rw [inter, show ({0, 2, 4, 5} ∩ {1, 4, 6} : Finset (Fin 7)) = {4} by decide]
     simp
@@ -202,7 +202,7 @@ theorem isRupert_type28 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
           ((hA 4).1 (by decide)) _ _ (n1' _ (hxV 6) (by rw [memQ]; decide)).ne
           ((hA 6).2 (by decide)).ne
       rw [e1', e2', hP]
-      nlinarith
+      nlinarith only [hγ3, hlt]
     · -- `c = 0`: Lemma T′ (`x3` on the far side)
       refine isRupert_of_facets_vertex_chord V hgen QA QG (sub _) (sub _)
         (isFacet_of_index x _ fA hA) (isFacet_of_index x _ fG hG) (x 4) hiP
@@ -230,7 +230,7 @@ theorem isRupert_type28 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
           ((hA 4).1 (by decide)) _ _ (n1' _ (hxV 6) (by rw [memQ]; decide)).ne
           ((hA 6).2 (by decide)).ne
       rw [e1', e2', hP]
-      nlinarith
+      nlinarith only [hγ3, heq]
   · -- the view `Q` along the planes of `0245` and `036`
     have hivhT2 : QA ∩ QD = {x 0} := by
       rw [inter, show ({0, 2, 4, 5} ∩ {0, 3, 6} : Finset (Fin 7)) = {0} by decide]

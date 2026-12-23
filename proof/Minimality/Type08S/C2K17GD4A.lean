@@ -99,6 +99,8 @@ theorem k17gdC1b_rest {α1 β1 β6 α4 γ4 v1 v2 : ℝ} (hα1 : 1 < α1) (hβ1 :
     (simp only [TSc, d3, k17gdC1, s0, s1, s2, s3, s4, pc5_0, pc5_1, pc5_2, pc5_3, pc5_4,
         Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
      first
+     | (left; linarith)
+     | (right; refine ⟨?_, ?_⟩; (ring1); (linarith))
      | (left; nlinarith)
      | (right; refine ⟨by ring, by nlinarith⟩))
 
@@ -145,6 +147,8 @@ theorem k17gdD_tsc {α1 β1 α4 γ4 v1 v2 : ℝ} (hα1 : 1 < α1) (hβ1 : 0 < β
     | (simp only [TSc, d3, k17gdD, s0, s1, s2, s3, s4, pc5_0, pc5_1, pc5_2, pc5_3, pc5_4,
         Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
        first
+       | (left; linarith)
+       | (right; refine ⟨?_, ?_⟩; (ring1); (linarith))
        | (left; nlinarith)
        | (right; refine ⟨by ring, by nlinarith⟩))
 
@@ -189,6 +193,8 @@ theorem k17gdD_rest {α1 β1 α4 γ4 β6 v1 v2 : ℝ} (hα1 : 1 < α1) (hβ1 : 0
     (simp only [TSc, d3, k17gdD, s0, s1, s2, s3, s4, pc5_0, pc5_1, pc5_2, pc5_3, pc5_4,
         Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
      first
+     | (left; linarith)
+     | (right; refine ⟨?_, ?_⟩; (ring1); (linarith))
      | (left; nlinarith)
      | (right; refine ⟨by ring, by nlinarith⟩))
 

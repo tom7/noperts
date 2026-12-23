@@ -76,6 +76,14 @@ theorem k28b4t_tsc {D α1 β1 γ6 μ v1 v2 : ℝ} (hD : 0 < D) (hα1 : 1 < α1) 
   have k18 := mul_pos (mul_pos hD hb0) L2
   have k19 := mul_pos (mul_pos hD hγ6) hLp
   have k20 := mul_pos (mul_pos hD hγ6) L2
+  have x1 := mul_pos (mul_pos (mul_pos hD hγ6) n1) hb0
+  have y2 := mul_pos (mul_pos (mul_pos hD hγ6) n1) b1
+  have y5 := mul_pos (mul_pos hD n1) n2
+  have y6 := mul_pos (mul_pos (mul_pos hD n1) n2) hb0
+  have y7 := mul_pos (mul_pos (mul_pos (mul_pos hD n1) n2) hb0) hb0
+  have y8 := mul_pos (mul_pos hD n2) hb0
+  have y9 := mul_pos hD n2
+  have y10 := mul_pos (mul_pos hD n1) hb0
   refine ⟨?_, ?_⟩
   · intro i j h1 h2'
     rcases k19_z4_cases i with rfl | rfl | rfl | rfl <;>
@@ -94,6 +102,8 @@ theorem k28b4t_tsc {D α1 β1 γ6 μ v1 v2 : ℝ} (hD : 0 < D) (hα1 : 1 < α1) 
       (simp only [TSc, d3, e0, e1, e2, e3, f0, f1, f2, f3, k28b4tY_0, k28b4tY_1, k28b4tY_2, k28b4tY_3,
             Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
        first
+       | (left; linarith)
+       | (right; refine ⟨?_, ?_⟩; (ring1); (linarith))
        | (left; nlinarith)
        | (right; refine ⟨by ring, by nlinarith⟩))
 

@@ -135,13 +135,13 @@ theorem isRupert_type12 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
   -- signs
   have hβ6 : 0 < β6 := by
     have : fD (x 6) = β6 * fD (x 3) := by linear_combination cD6
-    nlinarith
+    nlinarith only [this, d3, d6]
   have hα6 : α6 < 0 := by
     have : α6 * fJ (x 0) = -(β6 * fJ (x 3)) := by linear_combination -cJ6
-    nlinarith
+    nlinarith only [this, j0, j3, hβ6]
   have hγ6 : 0 < γ6 := by
     have : γ6 * fG (x 4) = -(α6 * fG (x 0)) := by linear_combination -cG6
-    nlinarith
+    nlinarith only [this, g4, g0, hα6]
   have hγy : ∀ (by' α β γ : ℝ), by' < 0 →
       by' - fB (x 2) = α * (0 - fB (x 2)) + β * (0 - fB (x 2)) + γ * (0 - fB (x 2)) →
       0 - fA (x 2) = α * (0 - fA (x 2)) + β * (0 - fA (x 2)) + γ * (fA (x 4) - fA (x 2)) →
@@ -149,9 +149,9 @@ theorem isRupert_type12 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
     intro by' α β γ hb h1' h2'
     have hσ : 0 < 1 - (α + β + γ) := by
       have : by' = fB (x 2) * (1 - (α + β + γ)) := by linear_combination h1'
-      nlinarith
+      nlinarith only [this, hb, b2]
     have : γ * fA (x 4) = fA (x 2) * ((α + β + γ) - 1) := by linear_combination -h2'
-    nlinarith
+    nlinarith only [this, hσ, a4, a2]
   have hγ1 := hγy _ _ _ _ b1 cB1 cA1
   have hγ5 := hγy _ _ _ _ b5 cB5 cA5
   have hiP : QA ∩ QD = {x 0} := by
@@ -187,7 +187,7 @@ theorem isRupert_type12 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
           ((hA 3).1 (by decide)) _ _ (n1 _ (hxV 2) (by rw [memQ]; decide)).ne
           ((hA 2).2 (by decide)).ne
       rw [e1', e2', hP]
-      nlinarith
+      nlinarith only [hγ6, hlt]
     · -- `c = 0`: the view `P` by Lemma T′ (`x6` on the far side)
       refine isRupert_of_facets_vertex_chord V hgen QA QD (sub _) (sub _)
         (isFacet_of_index x _ fA hA) (isFacet_of_index x _ fD hD) (x 0) hiP
@@ -216,7 +216,7 @@ theorem isRupert_type12 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
           ((hA 3).1 (by decide)) _ _ (n1 _ (hxV 2) (by rw [memQ]; decide)).ne
           ((hA 2).2 (by decide)).ne
       rw [e1', e2', hP]
-      nlinarith
+      nlinarith only [hγ6, heq]
   · -- the view `Q` along the planes of `024` and `236`
     have hivhT2 : QD ∩ QG = {x 2} := by
       rw [inter, show ({0, 2, 4} ∩ {2, 3, 6} : Finset (Fin 7)) = {2} by decide]

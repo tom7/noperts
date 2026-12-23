@@ -98,7 +98,7 @@ theorem k22c1b_tscF2 {β1 γ4 γ6 v1 : ℝ} (hβ1 : 0 < β1) (hβ11 : β1 ≤ 1)
         rcases z5_cases i with rfl | rfl | rfl | rfl | rfl <;>
         (simp only [TSc, d3, k22c1bF2_0, k22c1bF2_1, k22c1bF2_2, k22c1bF2_3, k22c1bF2_4, f0, f1, f2, f3, f4,
             Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
-         first | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
+         first | (left; linarith) | (right; refine ⟨?_, ?_⟩; (ring1); (linarith)) | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
 
 end C2
 end Type08Sp

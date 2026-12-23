@@ -1002,6 +1002,78 @@ def WallK1N {x : Fin 7 → ℝ³} (N : NF29 x) : Prop :=
   (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
     N.h2 < 1
 
+private lemma of_mu_from_ck (I : Fin 7 → ℝ) {a l w y ε lam1 lam_WN u_g c_k N_ D_ N_WN D_WN : ℝ}
+    (hIub : ∀ i, I i ≤ (1 / u_g) * (c_k * y + ε + lam1 / a))
+    (hIlb : ∀ i, (1 / u_g) * (-(ε ^ 2)) ≤ I i)
+    (hε_pos : 0 < ε) (hε_ub : ε < (42 : ℝ) / 1000) (ha_lb : (224 : ℝ) / 10 < a)
+    (hlam1 : lam1 = 1 + ε) (hlam : lam_WN = lam1 / u_g) (hu_g_pos : 0 < u_g)
+    (hN_pos : 0 < N_) (hD_pos : 0 < D_) (hN_WN_eq : N_WN = u_g ^ 2 * N_) (hD_WN_eq : D_WN = u_g * D_)
+    (hl : l = y * √(N_ / w)) (hy_ge1 : 1 ≤ y) (hw_pos : 0 < w) (hw_ub' : w ≤ 1 / a)
+    (hl_le_y : l ≤ y) (hck1 : 1 ≤ c_k) :
+    √(D_WN / (D_WN / N_WN + lam_WN ^ 2 * D_WN)) * (univ.sup' univ_nonempty I - univ.inf' univ_nonempty I) ≤
+      (c_k * l + (91 : ℝ) / 1000) / √((224 : ℝ) / 10) := by
+    have ha_pos : 0 < a := by linarith only [ha_lb]
+    have hΔ_le : univ.sup' univ_nonempty I - univ.inf' univ_nonempty I ≤
+        (1 / u_g) * (c_k * y + (91 : ℝ) / 1000) := by
+      have hsup : univ.sup' univ_nonempty I ≤ (1 / u_g) * (c_k * y + ε + lam1 / a) :=
+        Finset.sup'_le _ _ fun i _ => hIub i
+      have hinf : (1 / u_g) * (-(ε ^ 2)) ≤ univ.inf' univ_nonempty I :=
+        Finset.le_inf' _ _ fun i _ => hIlb i
+      have hgap091 : ε + ε ^ 2 + lam1 / a ≤ (91 : ℝ) / 1000 := by
+        have hlam_a : lam1 / a ≤ ((1042 : ℝ) / 1000) / ((224 : ℝ) / 10) := by
+          rw [div_le_div_iff₀ ha_pos (by norm_num)]
+          rw [hlam1]; nlinarith only [hε_ub, ha_lb]
+        nlinarith only [hε_ub, hε_pos, hlam_a]
+      have hdiff : (1 / u_g) * (c_k * y + ε + lam1 / a) - (1 / u_g) * (-(ε ^ 2)) ≤
+          (1 / u_g) * (c_k * y + (91 : ℝ) / 1000) := by
+        have : (1 / u_g) * (c_k * y + ε + lam1 / a) - (1 / u_g) * (-(ε ^ 2)) =
+            (1 / u_g) * (c_k * y + (ε + ε ^ 2 + lam1 / a)) := by ring
+        rw [this]; exact mul_le_mul_of_nonneg_left (by linarith only [hgap091]) (by positivity)
+      linarith only [hsup, hinf, hdiff]
+    have hsqrt_le : √(D_WN / (D_WN / N_WN + lam_WN ^ 2 * D_WN)) * (1 / u_g) ≤
+        l / (y * √((224 : ℝ) / 10)) := by
+      have h1 : D_WN / (D_WN / N_WN + lam_WN ^ 2 * D_WN) = u_g ^ 2 * (N_ / (1 + lam1 ^ 2 * N_)) := by
+        rw [hD_WN_eq, hN_WN_eq, hlam]
+        have h1' : u_g * D_ / (u_g * D_ / (u_g ^ 2 * N_) + (lam1 / u_g) ^ 2 * (u_g * D_)) =
+            u_g ^ 2 * (N_ / (1 + lam1 ^ 2 * N_)) := by
+          have hdL : 0 < u_g * D_ / (u_g ^ 2 * N_) + (lam1 / u_g) ^ 2 * (u_g * D_) := by positivity
+          have hdR : 0 < 1 + lam1 ^ 2 * N_ := by positivity
+          have hRHS : u_g ^ 2 * (N_ / (1 + lam1 ^ 2 * N_)) = (u_g ^ 2 * N_) / (1 + lam1 ^ 2 * N_) := by ring
+          rw [hRHS, div_eq_div_iff hdL.ne' hdR.ne']
+          field_simp [hu_g_pos.ne', hN_pos.ne', hD_pos.ne']
+        exact h1'
+      rw [h1, Real.sqrt_mul (sq_nonneg u_g), Real.sqrt_sq hu_g_pos.le]
+      have hcancel : u_g * √(N_ / (1 + lam1 ^ 2 * N_)) * (1 / u_g) = √(N_ / (1 + lam1 ^ 2 * N_)) := by
+        field_simp [hu_g_pos.ne']
+      rw [hcancel]
+      have h2 : √(N_ / (1 + lam1 ^ 2 * N_)) ≤ √N_ :=
+        Real.sqrt_le_sqrt (div_le_self hN_pos.le (by nlinarith only [sq_nonneg lam1, hN_pos]))
+      have h3 : √N_ ≤ (l / y) / √((224 : ℝ) / 10) := by
+        have hly : l / y = √(N_ / w) := by rw [hl]; field_simp [(show y ≠ 0 by linarith only [hy_ge1])]
+        rw [hly, Real.sqrt_div hN_pos.le, div_div, le_div_iff₀ (by positivity)]
+        have : √w * √((224 : ℝ) / 10) ≤ 1 := by
+          rw [← Real.sqrt_mul hw_pos.le]
+          refine Real.sqrt_le_iff.mpr ⟨by norm_num, ?_⟩
+          have hwa : w * a ≤ 1 := (le_div_iff₀ ha_pos).mp hw_ub'
+          nlinarith only [hwa, ha_lb, hw_pos]
+        exact (mul_le_mul_of_nonneg_left this (Real.sqrt_nonneg N_)).trans_eq (mul_one _)
+      exact h2.trans (h3.trans_eq (by ring))
+    have h2 : l / (y * √((224 : ℝ) / 10)) * (c_k * y + (91 : ℝ) / 1000) ≤
+        (c_k * l + (91 : ℝ) / 1000) / √((224 : ℝ) / 10) := by
+      have : l / y ≤ 1 := (div_le_one (by linarith only [hy_ge1])).mpr hl_le_y
+      have hL : l / (y * √((224 : ℝ) / 10)) * (c_k * y + (91 : ℝ) / 1000) =
+          (c_k * l + (91 : ℝ) / 1000 * (l / y)) / √((224 : ℝ) / 10) := by
+        field_simp [(show y ≠ 0 by linarith only [hy_ge1]), (by positivity : √((224 : ℝ) / 10) ≠ 0)]
+      rw [hL]; exact div_le_div_of_nonneg_right (by linarith only [this]) (by positivity)
+    calc √(D_WN / (D_WN / N_WN + lam_WN ^ 2 * D_WN)) *
+            (univ.sup' univ_nonempty I - univ.inf' univ_nonempty I)
+        ≤ √(D_WN / (D_WN / N_WN + lam_WN ^ 2 * D_WN)) * ((1 / u_g) * (c_k * y + (91 : ℝ) / 1000)) :=
+          mul_le_mul_of_nonneg_left hΔ_le (Real.sqrt_nonneg _)
+      _ = (√(D_WN / (D_WN / N_WN + lam_WN ^ 2 * D_WN)) * (1 / u_g)) * (c_k * y + (91 : ℝ) / 1000) := by ring
+      _ ≤ (l / (y * √((224 : ℝ) / 10))) * (c_k * y + (91 : ℝ) / 1000) :=
+          mul_le_mul_of_nonneg_right hsqrt_le (by nlinarith only [hck1, hy_ge1])
+      _ ≤ (c_k * l + (91 : ℝ) / 1000) / √((224 : ℝ) / 10) := h2
+
 set_option maxHeartbeats 800000 in
 /-- Direct needle passage on the bootstrap band `(30)` (`A198` §2c):
     `boxApplies_of_needle_gram` with `lam = (1 + ε) / u`, `ρ_lo = 0.975`, and `k1_gap` / `k1_smallR_gap`. -/
@@ -1617,76 +1689,11 @@ theorem k1_needle_close {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.
         WallNeedle.Δ_of a b h c e k s t lam_WN (g * ν + e) w (D_WN / N_WN) ≤
       (c_k * l + (91 : ℝ) / 1000) / √((224 : ℝ) / 10) := by
     intro c_k hck1 hkyC
-    have hΔ_le : WallNeedle.Δ_of a b h c e k s t lam_WN (g * ν + e) w (D_WN / N_WN) ≤
-        (1 / u_g) * (c_k * y + (91 : ℝ) / 1000) := by
-      unfold WallNeedle.Δ_of
-      have hsup : univ.sup' univ_nonempty (WallNeedle.Ival a b h c e k s t lam_WN (g * ν + e) w (D_WN / N_WN)) ≤
-          (1 / u_g) * (c_k * y + ε + lam1 / a) := by
-        refine Finset.sup'_le _ _ fun i _ => ?_
-        rw [hIval_scale i]
-        exact mul_le_mul_of_nonneg_left (hI0_ub_aux hck1 hkyC i) (by positivity)
-      have hinf : (1 / u_g) * (-(ε ^ 2)) ≤
-          univ.inf' univ_nonempty (WallNeedle.Ival a b h c e k s t lam_WN (g * ν + e) w (D_WN / N_WN)) := by
-        refine Finset.le_inf' _ _ fun i _ => ?_
-        rw [hIval_scale i]
-        exact mul_le_mul_of_nonneg_left (hI0_lb i) (by positivity)
-      have hgap091 : ε + ε ^ 2 + lam1 / a ≤ (91 : ℝ) / 1000 := by
-        have hlam_a : lam1 / a ≤ ((1042 : ℝ) / 1000) / ((224 : ℝ) / 10) := by
-          rw [div_le_div_iff₀ ha_pos (by norm_num)]
-          dsimp only [lam1]; nlinarith only [hε_ub, ha_lb]
-        nlinarith only [hε_ub, hε_pos, hlam_a]
-      have hdiff : (1 / u_g) * (c_k * y + ε + lam1 / a) - (1 / u_g) * (-(ε ^ 2)) ≤
-          (1 / u_g) * (c_k * y + (91 : ℝ) / 1000) := by
-        have : (1 / u_g) * (c_k * y + ε + lam1 / a) - (1 / u_g) * (-(ε ^ 2)) =
-            (1 / u_g) * (c_k * y + (ε + ε ^ 2 + lam1 / a)) := by ring
-        rw [this]; exact mul_le_mul_of_nonneg_left (by linarith only [hgap091]) (by positivity)
-      linarith only [hsup, hinf, hdiff]
-    have hsqrt_le : √(D_WN / (D_WN / N_WN + lam_WN ^ 2 * D_WN)) * (1 / u_g) ≤
-        l / (y * √((224 : ℝ) / 10)) := by
-      have h1 : D_WN / (D_WN / N_WN + lam_WN ^ 2 * D_WN) = u_g ^ 2 * (N_ / (1 + lam1 ^ 2 * N_)) := by
-        rw [hD_WN_eq, hN_WN_eq]; dsimp only [lam_WN]
-        have h1' : u_g * D_ / (u_g * D_ / (u_g ^ 2 * N_) + (lam1 / u_g) ^ 2 * (u_g * D_)) =
-            u_g ^ 2 * (N_ / (1 + lam1 ^ 2 * N_)) := by
-          have hdL : 0 < u_g * D_ / (u_g ^ 2 * N_) + (lam1 / u_g) ^ 2 * (u_g * D_) := by positivity
-          have hdR : 0 < 1 + lam1 ^ 2 * N_ := by positivity
-          have hRHS : u_g ^ 2 * (N_ / (1 + lam1 ^ 2 * N_)) = (u_g ^ 2 * N_) / (1 + lam1 ^ 2 * N_) := by ring
-          rw [hRHS, div_eq_div_iff hdL.ne' hdR.ne']
-          field_simp [hu_g_pos.ne', hN_pos.ne', hD_pos.ne']
-          exact (calc D_ * N_ * (1 / N_ + lam1 ^ 2)
-              = D_ * (N_ * (1 / N_)) + D_ * (lam1 ^ 2 * N_) := by ring
-            _ = D_ * (1 + lam1 ^ 2 * N_) := by rw [mul_one_div_cancel hN_pos.ne']; ring).symm
-        exact h1'
-      rw [h1, Real.sqrt_mul (sq_nonneg u_g), Real.sqrt_sq hu_g_pos.le]
-      have hcancel : u_g * √(N_ / (1 + lam1 ^ 2 * N_)) * (1 / u_g) = √(N_ / (1 + lam1 ^ 2 * N_)) := by
-        field_simp [hu_g_pos.ne']
-      rw [hcancel]
-      have h2 : √(N_ / (1 + lam1 ^ 2 * N_)) ≤ √N_ :=
-        Real.sqrt_le_sqrt (div_le_self hN_pos.le (by nlinarith only [sq_nonneg lam1, hN_pos]))
-      have h3 : √N_ ≤ (l / y) / √((224 : ℝ) / 10) := by
-        have hly : l / y = √(N_ / w) := by dsimp only [l]; field_simp [(show y ≠ 0 by linarith only [hy_ge1])]
-        rw [hly, Real.sqrt_div hN_pos.le, div_div, le_div_iff₀ (by positivity)]
-        have : √w * √((224 : ℝ) / 10) ≤ 1 := by
-          rw [← Real.sqrt_mul hw_pos.le]
-          refine Real.sqrt_le_iff.mpr ⟨by norm_num, ?_⟩
-          have hwa : w * a ≤ 1 := (le_div_iff₀ ha_pos).mp hw_ub'
-          nlinarith only [hwa, ha_lb, hw_pos]
-        exact (mul_le_mul_of_nonneg_left this (Real.sqrt_nonneg N_)).trans_eq (mul_one _)
-      exact h2.trans (h3.trans_eq (by ring))
-    have h2 : l / (y * √((224 : ℝ) / 10)) * (c_k * y + (91 : ℝ) / 1000) ≤
-        (c_k * l + (91 : ℝ) / 1000) / √((224 : ℝ) / 10) := by
-      have : l / y ≤ 1 := (div_le_one (by linarith only [hy_ge1])).mpr hl_le_y
-      have hL : l / (y * √((224 : ℝ) / 10)) * (c_k * y + (91 : ℝ) / 1000) =
-          (c_k * l + (91 : ℝ) / 1000 * (l / y)) / √((224 : ℝ) / 10) := by
-        field_simp [(show y ≠ 0 by linarith only [hy_ge1]), (by positivity : √((224 : ℝ) / 10) ≠ 0)]
-      rw [hL]; exact div_le_div_of_nonneg_right (by linarith only [this]) (by positivity)
-    calc √(D_WN / (D_WN / N_WN + lam_WN ^ 2 * D_WN)) *
-            WallNeedle.Δ_of a b h c e k s t lam_WN (g * ν + e) w (D_WN / N_WN)
-        ≤ √(D_WN / (D_WN / N_WN + lam_WN ^ 2 * D_WN)) * ((1 / u_g) * (c_k * y + (91 : ℝ) / 1000)) :=
-          mul_le_mul_of_nonneg_left hΔ_le (Real.sqrt_nonneg _)
-      _ = (√(D_WN / (D_WN / N_WN + lam_WN ^ 2 * D_WN)) * (1 / u_g)) * (c_k * y + (91 : ℝ) / 1000) := by ring
-      _ ≤ (l / (y * √((224 : ℝ) / 10))) * (c_k * y + (91 : ℝ) / 1000) :=
-          mul_le_mul_of_nonneg_right hsqrt_le (by nlinarith only [hck1, hy_ge1])
-      _ ≤ (c_k * l + (91 : ℝ) / 1000) / √((224 : ℝ) / 10) := h2
+    unfold WallNeedle.Δ_of
+    exact of_mu_from_ck (WallNeedle.Ival a b h c e k s t lam_WN (g * ν + e) w (D_WN / N_WN))
+      (fun i => by rw [hIval_scale i]; exact mul_le_mul_of_nonneg_left (hI0_ub_aux hck1 hkyC i) (by positivity))
+      (fun i => by rw [hIval_scale i]; exact mul_le_mul_of_nonneg_left (hI0_lb i) (by positivity))
+      hε_pos hε_ub ha_lb rfl rfl hu_g_pos hN_pos hD_pos hN_WN_eq hD_WN_eq rfl hy_ge1 hw_pos hw_ub' hl_le_y hck1
   -- Split at R = 1.1:
   rcases le_or_gt ((11 : ℝ) / 10) R with hR_hi | hR_lo
   · -- Case R ≥ 1.1: E_fac = 1, w_fac = 1.031 * √(1.042 / (1.042 + 1.031 * l^2)), μ_fac = (l + 0.091) / √22.4

@@ -46,15 +46,15 @@ theorem jb_L6 {g c q s t α β : ℝ} (hGm : c ^ 2 < g * q) (hq : 0 < q) (hs : 1
   by_cases hB : 0 ≤ α * c + β * q
   · by_contra h
     push Not at h
-    nlinarith [mul_nonneg (sub_nonneg.2 hs.le) h, mul_nonneg ht.le hB]
+    linarith [mul_nonneg (sub_nonneg.2 hs.le) h, mul_nonneg ht.le hB]
   · push Not at hB
     have hc : 0 < c := by
       by_contra h; push Not at h
-      nlinarith [mul_nonneg (neg_nonneg.2 hα.le) (neg_nonneg.2 h), mul_pos hβ hq]
+      linarith [mul_nonneg (neg_nonneg.2 hα.le) (neg_nonneg.2 h), mul_pos hβ hq]
     have : q * (α * g + β * c) < 0 := by
-      nlinarith [mul_pos hc (neg_pos.2 hB), mul_pos (neg_pos.2 hα) (sub_pos.2 hGm)]
+      linarith only [mul_pos hc (neg_pos.2 hB), mul_pos (neg_pos.2 hα) (sub_pos.2 hGm)]
     by_contra h; push Not at h
-    nlinarith [mul_nonneg hq.le h]
+    linarith [mul_nonneg hq.le h]
 
 /-- L8 (`235 -` on S3r): 2D Lagrange identity. -/
 theorem jb_L8 {g c q s t α β : ℝ} (hGm : c ^ 2 < g * q) (hq : 0 < q) (hs : 1 < s) (ht : 0 < t) (hα : α < 0)
@@ -63,7 +63,7 @@ theorem jb_L8 {g c q s t α β : ℝ} (hGm : c ^ 2 < g * q) (hq : 0 < q) (hs : 1
     s * (α * g + β * c) + (t - 1) * (α * c + β * q) < 0 := by
   have hB2 : 0 < (s - 1) ^ 2 * g + 2 * (s - 1) * t * c + t ^ 2 * q := by
     have : 0 < q * ((s - 1) ^ 2 * g + 2 * (s - 1) * t * c + t ^ 2 * q) := by
-      nlinarith [sq_nonneg ((s - 1) * c + t * q), mul_pos (pow_pos (sub_pos.2 hs) 2) (sub_pos.2 hGm)]
+      linarith only [sq_nonneg ((s - 1) * c + t * q), mul_pos (pow_pos (sub_pos.2 hs) 2) (sub_pos.2 hGm)]
     exact pos_of_mul_pos_right this hq.le
   have key : ((s - 1) ^ 2 * g + 2 * (s - 1) * t * c + t ^ 2 * q) *
       (s * (α * g + β * c) + (t - 1) * (α * c + β * q)) =
@@ -74,12 +74,12 @@ theorem jb_L8 {g c q s t α β : ℝ} (hGm : c ^ 2 < g * q) (hq : 0 < q) (hs : 1
   have h2 : 0 < (g * q - c ^ 2) * (s + t - 1) * ((s - 1) * β - t * α) :=
     mul_pos (mul_pos (sub_pos.2 hGm) (by linarith)) (by nlinarith)
   by_contra h; push Not at h
-  nlinarith [mul_nonneg hB2.le h]
+  linarith [mul_nonneg hB2.le h]
 
 /-- L9 (`016 +` on S3r). -/
 theorem jb_L9 {a b w4 wB α β : ℝ} (hb : 0 < b) (hβ : 0 < β) (hw : 0 < α * w4 + β * wB) (hAB : a * β - b * α < 0)
     (h4 : w4 < 0) : 0 < a * w4 + b * wB := by
-  have : 0 < β * (a * w4 + b * wB) := by nlinarith [mul_pos hb hw, mul_pos_of_neg_of_neg hAB h4]
+  have : 0 < β * (a * w4 + b * wB) := by linarith only [mul_pos hb hw, mul_pos_of_neg_of_neg hAB h4]
   exact pos_of_mul_pos_right this hβ.le
 
 theorem jb_gram (e4 e5 : ℝ³) (u1 u2 v1 v2 : ℝ) :
@@ -158,7 +158,7 @@ theorem spa5b_N1_eq {F : S0xFac 9 s0x_S24 x} {s t : ℝ} {α β : ℝ}
     rw [w4, wB]
     have : 0 < ⟪x 5 - x 0, x 5 - x 0⟫ * (α * (α * ⟪x 4 - x 0, x 4 - x 0⟫ + β * ⟪x 4 - x 0, x 5 - x 0⟫) +
         β * (α * ⟪x 4 - x 0, x 5 - x 0⟫ + β * ⟪x 5 - x 0, x 5 - x 0⟫)) := by
-      nlinarith [mul_pos (show 0 < α ^ 2 by nlinarith) (sub_pos.2 hG), sq_nonneg (α * ⟪x 4 - x 0, x 5 - x 0⟫ + β * ⟪x 5 - x 0, x 5 - x 0⟫)]
+      linarith only [mul_pos (show 0 < α ^ 2 by nlinarith) (sub_pos.2 hG), sq_nonneg (α * ⟪x 4 - x 0, x 5 - x 0⟫ + β * ⟪x 5 - x 0, x 5 - x 0⟫)]
     exact pos_of_mul_pos_right this hq.le
   unfold spa5r_MD
   have id := spa5r_facet_id (e4 := x 4 - x 0) (e5 := x 5 - x 0) (e6 := x 6 - x 0) (N := F.N 1)
@@ -191,7 +191,7 @@ theorem spa5b_N4_eq {F : S0xFac 9 s0x_S24 x} {s t : ℝ} {α β : ℝ}
     rw [w4, wB]
     have : 0 < ⟪x 5 - x 0, x 5 - x 0⟫ * (α * (α * ⟪x 4 - x 0, x 4 - x 0⟫ + β * ⟪x 4 - x 0, x 5 - x 0⟫) +
         β * (α * ⟪x 4 - x 0, x 5 - x 0⟫ + β * ⟪x 5 - x 0, x 5 - x 0⟫)) := by
-      nlinarith [mul_pos (show 0 < α ^ 2 by nlinarith) (sub_pos.2 hG), sq_nonneg (α * ⟪x 4 - x 0, x 5 - x 0⟫ + β * ⟪x 5 - x 0, x 5 - x 0⟫)]
+      linarith only [mul_pos (show 0 < α ^ 2 by nlinarith) (sub_pos.2 hG), sq_nonneg (α * ⟪x 4 - x 0, x 5 - x 0⟫ + β * ⟪x 5 - x 0, x 5 - x 0⟫)]
     exact pos_of_mul_pos_right this hq.le
   unfold spa5r_MD
   have id := spa5r_facet_id (e4 := x 4 - x 0) (e5 := x 5 - x 0) (e6 := x 6 - x 0) (N := F.N 4)
@@ -203,7 +203,7 @@ theorem spa5b_N4_eq {F : S0xFac 9 s0x_S24 x} {s t : ℝ} {α β : ℝ}
   generalize ⟪F.N 4, det3 (x 4 - x 0) (x 5 - x 0) (x 6 - x 0) • cross (x 2 - x 6) (F.N 3)⟫ = X at id ⊢
   have key : X * 1 = (⟪F.N 4, x 5 - x 0⟫ * ⟪F.N 3, x 6 - x 0⟫) * (-⟪x 4 - x 0, x 2 - x 6⟫) := by
     linear_combination (-1 : ℝ) * id
-  exact spa5r_scale (by nlinarith [mul_pos_of_neg_of_neg hY hN]) key
+  exact spa5r_scale (by linarith only [mul_pos_of_neg_of_neg hY hN]) key
 
 theorem spa5b_N6_eq {F : S0xFac 9 s0x_S24 x} {s t : ℝ} {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
@@ -223,7 +223,7 @@ theorem spa5b_N6_eq {F : S0xFac 9 s0x_S24 x} {s t : ℝ} {α β : ℝ}
     rw [w4, wB]
     have : 0 < ⟪x 5 - x 0, x 5 - x 0⟫ * (α * (α * ⟪x 4 - x 0, x 4 - x 0⟫ + β * ⟪x 4 - x 0, x 5 - x 0⟫) +
         β * (α * ⟪x 4 - x 0, x 5 - x 0⟫ + β * ⟪x 5 - x 0, x 5 - x 0⟫)) := by
-      nlinarith [mul_pos (show 0 < α ^ 2 by nlinarith) (sub_pos.2 hG), sq_nonneg (α * ⟪x 4 - x 0, x 5 - x 0⟫ + β * ⟪x 5 - x 0, x 5 - x 0⟫)]
+      linarith only [mul_pos (show 0 < α ^ 2 by nlinarith) (sub_pos.2 hG), sq_nonneg (α * ⟪x 4 - x 0, x 5 - x 0⟫ + β * ⟪x 5 - x 0, x 5 - x 0⟫)]
     exact pos_of_mul_pos_right this hq.le
   unfold spa5r_MD
   have hz : ⟪x 3 - x 5, x 2 - x 6⟫ = s * ⟪x 4 - x 0, x 2 - x 6⟫ + (t - 1) * ⟪x 5 - x 0, x 2 - x 6⟫ := by
@@ -267,7 +267,7 @@ theorem spa5b_N7_neg {F : S0xFac 9 s0x_S24 x} {s t : ℝ} {α β : ℝ}
     rw [w4, wB]
     have : 0 < ⟪x 5 - x 0, x 5 - x 0⟫ * (α * (α * ⟪x 4 - x 0, x 4 - x 0⟫ + β * ⟪x 4 - x 0, x 5 - x 0⟫) +
         β * (α * ⟪x 4 - x 0, x 5 - x 0⟫ + β * ⟪x 5 - x 0, x 5 - x 0⟫)) := by
-      nlinarith [mul_pos (show 0 < α ^ 2 by nlinarith) (sub_pos.2 hG), sq_nonneg (α * ⟪x 4 - x 0, x 5 - x 0⟫ + β * ⟪x 5 - x 0, x 5 - x 0⟫)]
+      linarith only [mul_pos (show 0 < α ^ 2 by nlinarith) (sub_pos.2 hG), sq_nonneg (α * ⟪x 4 - x 0, x 5 - x 0⟫ + β * ⟪x 5 - x 0, x 5 - x 0⟫)]
     exact pos_of_mul_pos_right this hq.le
   unfold spa5r_MD
   have id := spa5r_facet_id (e4 := x 4 - x 0) (e5 := x 5 - x 0) (e6 := x 6 - x 0) (N := F.N 7)
@@ -305,7 +305,7 @@ theorem spa5b_N5_iff {F : S0xFac 9 s0x_S24 x} {s t : ℝ} {α β : ℝ}
     rw [w4, wB]
     have : 0 < ⟪x 5 - x 0, x 5 - x 0⟫ * (α * (α * ⟪x 4 - x 0, x 4 - x 0⟫ + β * ⟪x 4 - x 0, x 5 - x 0⟫) +
         β * (α * ⟪x 4 - x 0, x 5 - x 0⟫ + β * ⟪x 5 - x 0, x 5 - x 0⟫)) := by
-      nlinarith [mul_pos (show 0 < α ^ 2 by nlinarith) (sub_pos.2 hG), sq_nonneg (α * ⟪x 4 - x 0, x 5 - x 0⟫ + β * ⟪x 5 - x 0, x 5 - x 0⟫)]
+      linarith only [mul_pos (show 0 < α ^ 2 by nlinarith) (sub_pos.2 hG), sq_nonneg (α * ⟪x 4 - x 0, x 5 - x 0⟫ + β * ⟪x 5 - x 0, x 5 - x 0⟫)]
     exact pos_of_mul_pos_right this hq.le
   unfold spa5r_MD
   have id := spa5r_facet_id (e4 := x 4 - x 0) (e5 := x 5 - x 0) (e6 := x 6 - x 0) (N := F.N 5)
@@ -323,7 +323,7 @@ theorem spa5b_N5_iff {F : S0xFac 9 s0x_S24 x} {s t : ℝ} {α β : ℝ}
   have key : X * (b * α - a * β) = (⟪F.N 5, x 0 - x 1⟫ * ⟪F.N 3, x 6 - x 0⟫ *
       (α * ⟪x 4 - x 0, x 2 - x 6⟫ + β * ⟪x 5 - x 0, x 2 - x 6⟫)) * (1 - c1) := by
     linear_combination id
-  exact spa5r_N5_sign (by nlinarith) (mul_pos (mul_pos_of_neg_of_neg hY hN) hww) hc1 key
+  exact spa5r_N5_sign (by linarith) (mul_pos (mul_pos_of_neg_of_neg hY hN) hww) hc1 key
 
 theorem spa5b_N2_eq {F : S0xFac 9 s0x_S24 x} {s t : ℝ} {α β : ℝ}
     (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
@@ -343,7 +343,7 @@ theorem spa5b_N2_eq {F : S0xFac 9 s0x_S24 x} {s t : ℝ} {α β : ℝ}
     rw [w4, wB]
     have : 0 < ⟪x 5 - x 0, x 5 - x 0⟫ * (α * (α * ⟪x 4 - x 0, x 4 - x 0⟫ + β * ⟪x 4 - x 0, x 5 - x 0⟫) +
         β * (α * ⟪x 4 - x 0, x 5 - x 0⟫ + β * ⟪x 5 - x 0, x 5 - x 0⟫)) := by
-      nlinarith [mul_pos (show 0 < α ^ 2 by nlinarith) (sub_pos.2 hG), sq_nonneg (α * ⟪x 4 - x 0, x 5 - x 0⟫ + β * ⟪x 5 - x 0, x 5 - x 0⟫)]
+      linarith only [mul_pos (show 0 < α ^ 2 by nlinarith) (sub_pos.2 hG), sq_nonneg (α * ⟪x 4 - x 0, x 5 - x 0⟫ + β * ⟪x 5 - x 0, x 5 - x 0⟫)]
     exact pos_of_mul_pos_right this hq.le
   unfold spa5r_MD
   have id := spa5r_facet_id (e4 := x 4 - x 0) (e5 := x 5 - x 0) (e6 := x 6 - x 0) (N := F.N 2)
@@ -406,7 +406,7 @@ theorem spa5b_N8 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} {α β : ℝ}
     rw [w4, wB]
     have : 0 < ⟪x 5 - x 0, x 5 - x 0⟫ * (α * (α * ⟪x 4 - x 0, x 4 - x 0⟫ + β * ⟪x 4 - x 0, x 5 - x 0⟫) +
         β * (α * ⟪x 4 - x 0, x 5 - x 0⟫ + β * ⟪x 5 - x 0, x 5 - x 0⟫)) := by
-      nlinarith [mul_pos (show 0 < α ^ 2 by nlinarith) (sub_pos.2 hG), sq_nonneg (α * ⟪x 4 - x 0, x 5 - x 0⟫ + β * ⟪x 5 - x 0, x 5 - x 0⟫)]
+      linarith only [mul_pos (show 0 < α ^ 2 by nlinarith) (sub_pos.2 hG), sq_nonneg (α * ⟪x 4 - x 0, x 5 - x 0⟫ + β * ⟪x 5 - x 0, x 5 - x 0⟫)]
     exact pos_of_mul_pos_right this hq.le
   unfold spa5r_MD
   have hz2 : ⟪x 4 - x 3, x 2 - x 6⟫ = (1 - s) * ⟪x 4 - x 0, x 2 - x 6⟫ - t * ⟪x 5 - x 0, x 2 - x 6⟫ := by
@@ -582,7 +582,7 @@ theorem spa5b_S3r {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hk : kOm x < 0) (hs1 : 1
     have h1 : ⟪x 3 - x 4, x 3 - x 5⟫ = ⟪x 3 - x 4, x 3 - x 4⟫ + ⟪x 3 - x 4, x 4 - x 5⟫ := by
       rw [← inner_add_right]; congr 1; abel
     rw [← e, h1]
-    nlinarith [real_inner_self_nonneg (x := x 3 - x 4), real_inner_comm (x 3 - x 4) (x 4 - x 5), chain]
+    linarith only [real_inner_self_nonneg (x := x 3 - x 4), real_inner_comm (x 3 - x 4) (x 4 - x 5), chain]
   have L6 : ⟪x 4 - x 0, x 2 - x 6⟫ < 0 := by
     rw [w4]; exact jb_L6 hG hq hs1 ht hα hβ hG'
   have L8 : s * ⟪x 4 - x 0, x 2 - x 6⟫ + (t - 1) * ⟪x 5 - x 0, x 2 - x 6⟫ < 0 := by
@@ -635,12 +635,12 @@ theorem spa5b_S3r {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hk : kOm x < 0) (hs1 : 1
     have hwB0 : 0 ≤ ⟪x 5 - x 0, x 2 - x 6⟫ := by
       rw [e2] at hX2
       by_contra hc; push Not at hc
-      nlinarith [mul_pos hk2 (neg_pos.2 hc)]
+      linarith [mul_pos hk2 (neg_pos.2 hc)]
     have e0 := spa5b_N0_eq hd hdec hx1 C
     have hY0 := spa5r_negg F 0 4 0 (by decide) (by decide)
     have hYH : 0 < ⟪F.N 0, x 4 - x 0⟫ * ⟪F.N 3, x 6 - x 0⟫ := mul_pos_of_neg_of_neg hY0 hN
     have Qneg : (a - α * c1) * ⟪x 4 - x 0, x 2 - x 6⟫ + (b - β * c1) * ⟪x 5 - x 0, x 2 - x 6⟫ < 0 := by
-      nlinarith [mul_pos (sub_pos.2 hP) (neg_pos.2 L6), mul_nonneg (show 0 ≤ β * c1 - b by linarith) hwB0]
+      linarith only [mul_pos (sub_pos.2 hP) (neg_pos.2 L6), mul_nonneg (show 0 ≤ β * c1 - b by linarith) hwB0]
     have hpr : 0 < (⟪F.N 0, x 4 - x 0⟫ * ⟪F.N 3, x 6 - x 0⟫) *
         (-((a - α * c1) * ⟪x 4 - x 0, x 2 - x 6⟫ + (b - β * c1) * ⟪x 5 - x 0, x 2 - x 6⟫)) :=
       mul_pos hYH (neg_pos.2 Qneg)
@@ -653,10 +653,10 @@ theorem spa5b_S3r {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hk : kOm x < 0) (hs1 : 1
     have := spa5r_cmp hK (show (0 * β - 1 * α + -1 * T) < (s * β - t * α + -1 * T) by linarith)
     linarith
   have d60 : ⟪x 6, MD⟫ < ⟪x 0, MD⟫ := by
-    rw [v0]; nlinarith [mul_neg_of_neg_of_pos hK hTpos]
+    rw [v0]; linarith only [mul_neg_of_neg_of_pos hK hTpos]
   have d61 : ⟪x 6, MD⟫ < ⟪x 1, MD⟫ := by
     rw [v1]
-    have : a * β - b * α + (c1 - 1) * T < 0 := by nlinarith [mul_pos (sub_pos.2 hc1lt) hTpos]
+    have : a * β - b * α + (c1 - 1) * T < 0 := by linarith [mul_pos (sub_pos.2 hc1lt) hTpos]
     have := mul_pos_of_neg_of_neg hK this
     linarith
   have d52 : ⟪x 5, MD⟫ ≤ ⟪x 2, MD⟫ := by

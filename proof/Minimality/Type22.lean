@@ -139,20 +139,20 @@ theorem isRupert_type22 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
     intro ny α β γ hn h1' h2'
     have hβ : 0 < β := by
       have : ny = β * fN (x 2) := by linear_combination h1'
-      nlinarith
+      nlinarith only [this, hn, n2]
     have : γ * fA (x 6) = -(β * fA (x 2)) := by linear_combination -h2'
-    nlinarith
+    nlinarith only [this, hβ, a2, a6]
   have hγ0 := hγy _ _ _ _ n0 cN0 cA0
   have hγ3 := hγy _ _ _ _ n3 cN3 cA3
   have hα5 : 0 < α5 := by
     have : fG (x 5) = α5 * fG (x 1) := by linear_combination cG5
-    nlinarith
+    nlinarith only [this, g5, g1]
   have hσ5 : 1 - (α5 + β5 + γ5) < 0 := by
     have : fI (x 4) * (1 - (α5 + β5 + γ5)) = -(α5 * fI (x 1)) := by linear_combination -cI5
-    nlinarith
+    nlinarith only [this, i4, i1, hα5]
   have hγ5 : 0 < γ5 := by
     have : γ5 * fD (x 6) = fD (x 4) * ((α5 + β5 + γ5) - 1) := by linear_combination -cD5
-    nlinarith
+    nlinarith only [this, d6, d4, hσ5]
   have hiP : QA ∩ QG = {x 4} := by
     rw [inter, show ({0, 1, 3, 4} ∩ {2, 4, 6} : Finset (Fin 7)) = {4} by decide]
     simp
@@ -186,7 +186,7 @@ theorem isRupert_type22 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
           ((hA 3).1 (by decide)) _ _ (n1' _ (hxV 2) (by rw [memQ]; decide)).ne
           ((hA 2).2 (by decide)).ne
       rw [e1', e2', hQ]
-      nlinarith
+      nlinarith only [hγ5, hlt]
     · -- `c = 0`: Lemma T′ (`x5` on the far side)
       refine isRupert_of_facets_vertex_chord V hgen QA QG (sub _) (sub _)
         (isFacet_of_index x _ fA hA) (isFacet_of_index x _ fG hG) (x 4) hiP
@@ -214,7 +214,7 @@ theorem isRupert_type22 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
           ((hA 3).1 (by decide)) _ _ (n1' _ (hxV 2) (by rw [memQ]; decide)).ne
           ((hA 2).2 (by decide)).ne
       rw [e1', e2', hQ]
-      nlinarith
+      nlinarith only [hγ5, heq]
   · -- the view `P` along the planes of `125` and `246`
     have hivhT1 : QD ∩ QG = {x 2} := by
       rw [inter, show ({1, 2, 5} ∩ {2, 4, 6} : Finset (Fin 7)) = {2} by decide]
