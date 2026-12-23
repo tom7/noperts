@@ -130,7 +130,7 @@ theorem coord_pos_0 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (w : Fin 7)
     simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val, Pi.sub_apply, sub_zero]; ring
   rw [h6] at hcr
-  change 0 < Y w 2; rw [← hdet]; nlinarith
+  change 0 < Y w 2; rw [← hdet]; nlinarith only [hcr, hf6, hfw]
 
 theorem coord_pos_1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (w : Fin 7)
     (hw : w = 3 ∨ w = 4 ∨ w = 5) :
@@ -154,7 +154,7 @@ theorem coord_pos_1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (w : Fin 7)
   rw [h2] at hcr
   change 0 < Y w 1
   have : Y w 1 = -(Matrix.of ![Y 0 - Y 1, Y 6 - Y 1, Y w - Y 1]).det := by linarith
-  rw [this]; nlinarith
+  rw [this]; nlinarith only [hcr, hf2, hfw]
 
 theorem coord_pos_2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (w : Fin 7)
     (hw : w = 3 ∨ w = 4 ∨ w = 5) :
@@ -176,7 +176,7 @@ theorem coord_pos_2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (w : Fin 7)
     simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val, Pi.sub_apply, sub_zero]; ring
   rw [h0] at hcr
-  change 0 < Y w 0; rw [← hdet]; nlinarith
+  change 0 < Y w 0; rw [← hdet]; nlinarith only [hcr, hf0, hfw]
 
 theorem d0345_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (w : Fin 7)
     (hw : w = 1 ∨ w = 2 ∨ w = 6) :
@@ -206,13 +206,13 @@ theorem d0345_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (w : Fin 7)
           -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 5 - Y 0]).det := by
         simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
           Matrix.cons_val, Pi.sub_apply]; ring
-      rw [heq6]; rw [h46_1] at hcr4; nlinarith
+      rw [heq6]; rw [h46_1] at hcr4; nlinarith only [hb4, hcr4, hf41, hf45]
     have hcr3 := facet_inner_det_eq F hE Y (fun _ => rfl) 3 0 4 5 6 1 0
       (by decide) (by decide) (by decide)
     rw [F.inner_sub, F.zero 3 0 (by decide), sub_zero] at hcr3
     have hf36 : F.f 3 (x 6) < 0 := F.neg 3 6 (by decide)
-    nlinarith
-  nlinarith
+    nlinarith only [hcr3, hd6, hf1, hf36]
+  nlinarith only [h1, hcr, hf1, hfw]
 
 theorem d046_neg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (w : Fin 7)
     (hw : w = 1 ∨ w = 2 ∨ w = 3 ∨ w = 5) :
@@ -231,7 +231,7 @@ theorem d046_neg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (w : Fin 7)
   have hf1 : F.f 4 (x 1) < 0 := F.neg 4 1 (by decide)
   have hfw : F.f 4 (x w) < 0 := by
     rcases hw with rfl | rfl | rfl | rfl <;> exact F.neg 4 _ (by decide)
-  rw [h1] at hcr; nlinarith
+  rw [h1] at hcr; nlinarith only [hb4, hcr, hf1, hfw]
 
 theorem d025_neg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (w : Fin 7)
     (hw : w = 1 ∨ w = 3 ∨ w = 4 ∨ w = 6) :
@@ -261,7 +261,7 @@ theorem d025_neg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (w : Fin 7)
   have hf1 : F.f 2 (x 1) < 0 := F.neg 2 1 (by decide)
   have hfw : F.f 2 (x w) < 0 := by
     rcases hw with rfl | rfl | rfl | rfl <;> exact F.neg 2 _ (by decide)
-  rw [h1] at hcr'; nlinarith
+  rw [h1] at hcr'; nlinarith only [hc5, hcr', hf1, hfw]
 
 theorem d236_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (w : Fin 7)
     (hw : w = 0 ∨ w = 1 ∨ w = 4 ∨ w = 5) :
@@ -280,7 +280,7 @@ theorem d236_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (w : Fin 7)
   have hf1 : F.f 7 (x 1) < 0 := F.neg 7 1 (by decide)
   have hfw : F.f 7 (x w) < 0 := by
     rcases hw with rfl | rfl | rfl | rfl <;> exact F.neg 7 _ (by decide)
-  rw [h1] at hcr; nlinarith
+  rw [h1] at hcr; nlinarith only [ha3, hcr, hf1, hfw]
 
 theorem d346_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (w : Fin 7)
     (hw : w = 0 ∨ w = 1 ∨ w = 2 ∨ w = 5) :
@@ -313,7 +313,7 @@ theorem d346_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (w : Fin 7)
       (Matrix.of ![Y 4 - Y 3, Y 6 - Y 3, Y w - Y 3]).det := by
     simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val, Pi.sub_apply]; ring
-  rw [heq]; nlinarith
+  rw [heq]; nlinarith only [hcr, hd0, hf0, hfw]
 
 theorem d235_pos_of_r418 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (w : Fin 7)
     (hw : w = 0 ∨ w = 1 ∨ w = 4 ∨ w = 6) :
@@ -356,7 +356,7 @@ theorem s_add_t_gt_one {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ
       Matrix.cons_val, Pi.sub_apply, h3c]; ring
   dsimp only at hd4 hd2
   rw [hid] at hd4
-  nlinarith
+  nlinarith only [hd2, hd4]
 
 theorem g5_det_nonneg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hg5 : F.f 2 (x 3) ≤ F.f 2 (x 6)) :
@@ -384,7 +384,7 @@ theorem g5_det_nonneg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     rw [e1, e2] at hcr; linarith
   have hf1 : F.f 2 (x 1) < 0 := F.neg 2 1 (by decide)
   have h63 : 0 ≤ ⟪F.N 2, x 6 - x 3⟫ := by rw [F.inner_sub]; linarith
-  rw [h1] at hcr'; nlinarith
+  rw [h1] at hcr'; nlinarith only [h63, hc5, hcr', hf1]
 
 theorem g1_det_nonneg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hg1 : F.f 4 (x 3) ≤ F.f 4 (x 2)) :
@@ -401,7 +401,7 @@ theorem g1_det_nonneg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (by decide) (by decide) (by decide)
   have hf1 : F.f 4 (x 1) < 0 := F.neg 4 1 (by decide)
   have h32 : ⟪F.N 4, x 3 - x 2⟫ ≤ 0 := by rw [F.inner_sub]; linarith
-  rw [h1] at hcr; nlinarith
+  rw [h1] at hcr; nlinarith only [h32, hb4, hcr, hf1]
 
 /-! ### 3. Discharging the 9 `SAMP` `ρ`-literals and `CUT E` of `S240Open` -/
 
@@ -636,7 +636,7 @@ theorem s418_samp_and_cutF {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
         -(Matrix.of ![Y 4 - Y 0, Y 1 - Y 0, Y 2 - Y 3]).det := by
       simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
         Matrix.cons_val, Pi.sub_apply]; ring
-    rw [heq]; nlinarith
+    rw [heq]; nlinarith only [hdr, hpos]
   · -- r04v2: t * d0345(2) > 0
     rw [rho418_eq_smul Y, hdet_smul]
     have id2 : (Matrix.of ![Y 4 - Y 0, Y 2 - Y 0, Y 3 - Y 2]).det =
@@ -865,12 +865,12 @@ theorem q0_TH_strict {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn
     all_goals try exact absurd rfl hwi
     all_goals try exact absurd rfl hwi1
     all_goals try contradiction
-    all_goals try exact add_pos hr01_2 hr01_4
-    all_goals try exact add_pos hr02_2 hr02_4
-    all_goals try exact add_pos hr05_2 hr05_4
-    all_goals try exact add_pos hr51_2 hr51_4
-    all_goals try exact add_pos hr54_2 hr54_4
-    all_goals try exact add_pos hr56_2 hr56_4
+    all_goals try with_reducible exact add_pos hr01_2 hr01_4
+    all_goals try with_reducible exact add_pos hr02_2 hr02_4
+    all_goals try with_reducible exact add_pos hr05_2 hr05_4
+    all_goals try with_reducible exact add_pos hr51_2 hr51_4
+    all_goals try with_reducible exact add_pos hr54_2 hr54_4
+    all_goals try with_reducible exact add_pos hr56_2 hr56_4
     · -- i=0, w=3 (r04v3): rho240 > 0, rho418 > 0
       have hd3 := d046_neg F 3 (Or.inr (Or.inr (Or.inl rfl)))
       have heq2 : (Matrix.of ![Y 4 - Y 0, Y 3 - Y 0, rho240 Y]).det =

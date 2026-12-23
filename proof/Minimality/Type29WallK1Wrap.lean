@@ -4,6 +4,7 @@ public import Minimality.Type29WallK1
 public import Minimality.Type29WallQuadRow
 public import Minimality.Type29WallK1Boot
 public import Minimality.Type29WallA28
+public import Minimality.Type29P3WallQuadRow
 
 /-!
 # Type 29: Root-wiring wrapper `wallK1_of` (`HT505b`, Astra `A198` §2)
@@ -27,666 +28,80 @@ open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.ArcView
 open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.RimH Minimality.EdgeTie
 open Minimality.H29.Transport Minimality.SVC Minimality.SVCC Minimality.LexCell
 
+namespace Minimality.H29.WallK1
+
+/-- **`WallK1NT`** (`HT505a`, `A198` §2): on the main side, off the two ties, `N.h2 < 1`. -/
+def WallK1NT {x : Fin 7 → ℝ³} (N : NF29 x) : Prop :=
+  1 < N.s →
+  -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 →
+  -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+  (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
+    N.h2 < 1
+
+end Minimality.H29.WallK1
+
 namespace Minimality.H29.WallK1Wrap
 
 open Minimality.H29.WallK1
 open Minimality.H29.WallQuadRow
 
-set_option maxHeartbeats 3000000 in
-/-- **`wallK1_of`** (`HT505b`, `A198` §2): proves `WallK1.WallK1N N` (i.e. `N.h2 < 1`
-    on the main side, off the two ties) from root-level hypotheses ONLY. -/
-theorem wallK1_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x))
-    (hD : StageGDomain N) (ht : N.t < 1)
-    (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N)
-    (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      (1 - N.t) * (N.h2 * -N.a0 - N.h0 * -N.a2) < N.s * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0)))
-    (hGN : WallA185.WallGNN N)
-    (hUU : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      0 ≤ (1 - N.t) * (-N.a0 * (1 + -N.a2 - N.h2)) +
-        N.s * (-N.b2 * (-N.a0 - N.h0) - N.h0 * (1 + -N.a2 - N.h2)))
-    (hK2S : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      N.t * -N.a2 ≠ N.s * -N.b2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
-        N.h0 < N.h2 * -N.a0 - N.h0 * -N.a2 ∧
-          (N.h2 < 1 → N.h2 * N.b0 + N.h0 * -N.b2 < N.h2 * -N.a0 - N.h0 * -N.a2 ∧ -N.a2 < -N.a0))
-    (hSZS : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      N.t * -N.a2 ≠ N.s * -N.b2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
-        1 ≤ N.h2 → N.h2 * -N.a0 - N.h0 * -N.a2 < N.h0 * N.s)
-    (hFar : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      N.t * -N.a2 ≠ N.s * -N.b2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
-        1 ≤ N.h2 → ((1 + -N.a2 - N.h2) * (N.h2 * N.b0 + N.h0 * -N.b2) + -N.b2 * (N.h2 * -N.a0 - N.h0 * -N.a2)) *
-            (N.h0 * -N.a2 + -N.a0 * (1 - N.h2)) ≤
-          (-N.a0 - N.h0) * ((1 + -N.a2 - N.h2) * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0)) +
-            -N.b2 * (N.h2 * -N.a0 - N.h0 * -N.a2)))
-    (hδ_of : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      N.t * -N.a2 ≠ N.s * -N.b2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
-        0 < 1 - N.b0 - (-N.a0 - N.h0) / (1 + -N.a2 - N.h2) * -N.b2)
-    (hCR : CoreRows.CoreRowsN N)
-    (hPV : PerpV.WallPerpVN N)
-    (hBK1 : BranchK1.WallBranchK1N N)
-    (hAK : WallAK.WallAKN N)
-    (hA28 : WallA28.WallA28N N) :
-    WallK1N N := by
-  intro hs1 hq hJ htcse hm1ne
-  by_contra hk_ge; push Not at hk_ge
-  set a := -N.a0; set b := N.b0; set h := N.h0
-  set c := -N.a2; set e := -N.b2; set k := N.h2
-  set s := N.s; set t := N.t
-  have H : Cvx a b h c e k s t := cvx_of N hD.ha2 hD.hb0
-  have LtN : Lt N a b h c e k s t := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
-  have hh1 : h ≤ 1 := Minimality.SlabH0.h0_le_one N hN hD
-  have hhk : h < k := Edge34.hk_of H hh1 hq
-  have hha : h < a := hA.ha (by linarith only [hq]) hhk
-  have ha_lt28 : a < 28 := hA28 hs1 hq hJ htcse hm1ne
-  have hHM : k * b + h * e < a * e + b * c := by
-    have := hMH hs1.le (by linarith) hhk; linarith [mul_comm b k]
-  have hordS : (1 - t) * (k * a - h * c) < s * (k * b + h * e - k + h) := by
-    have := hOS hs1.le hq hJ; linarith
-  have hCP_raw := WallGN.CP_nonpos N hN hD.hOB LtN H hs1 hhk hha hHM hordS
-  obtain ⟨hgn1, hgn2⟩ := hGN hs1 hq hJ
-  have hK_gt_h : h < k * a - h * c := (hK2S hs1 hq hJ htcse hm1ne).1
-  have hSZ : k * a - h * c < h * s := hSZS hs1 hq hJ htcse hm1ne hk_ge
-  have hFar' := hFar hs1 hq hJ htcse hm1ne hk_ge
-  have hOS' : (1 - t) * (k * a - h * c) < s * (h * (1 + e) - k * (1 - b)) :=
-    hOS hs1.le hq hJ
-  have hAK_pair := hAK hs1 hq hJ htcse hm1ne hk_ge
-  have hAK' : a * (k - 1) < k * (1 - h) := hAK_pair.2
-  have hh_lt1 : h < 1 := by
-    have h1 : 0 ≤ a * (k - 1) := mul_nonneg H.ha.le (by linarith only [hk_ge])
-    nlinarith only [hAK', h1, H.hk]
-  -- Scaled A198 letters
-  set g := g_of c k
-  set ε := eps_of s
-  set u := u_of c k s
-  set C := u - ε
-  set r := r_of a h s
-  set R := R_of a h s
-  set E := E_of c e k s
-  set f := f_of c e k
-  set δ := del_of a b h c e k
-  set τ := tau_of a b h c e k
-  set Δ := k * R - u
-  set M := k * R - C
-  set n := 1 - k
-  set T := R - Δ
-  set Hsc := 1 - δ + h * f
-  set Hk := k * (1 - δ) + h * f
-  set B0 := 1 - δ + f
-  set S := (R + ε) / (1 + f - τ)
-  set p0 := (1 + f - (t - E)) / (1 + ε)
-  set lam1 := 1 + ε
-  have hs1_pos : 0 < s - 1 := by linarith only [hs1]
-  have hs1_ne : s - 1 ≠ 0 := hs1_pos.ne'
-  have hε_pos : 0 < ε := by dsimp only [ε, eps_of]; positivity
-  have hck : k < c := by
-    have h1 : 0 < (s - 1) * e := mul_pos hs1_pos H.he
-    have h2 : 0 < t * (c - k) := by linarith only [hgn1, h1]
-    linarith only [pos_of_mul_pos_right h2 H.ht.le]
-  have hg_pos : 0 < g := by dsimp only [g, g_of]; linarith only [hck]
-  have h1ck_ne : 1 + c - k ≠ 0 := by linarith only [hck]
-  have hu_pos : 0 < u := mul_pos hg_pos hε_pos
-  have hC_pos : 0 < C := by
-    dsimp only [C, u, ε, u_of, g_of, eps_of]
-    have : (1 + c - k) * (1 / (s - 1)) - 1 / (s - 1) = (c - k) * (1 / (s - 1)) := by ring
-    rw [this]; exact mul_pos (by linarith only [hck]) (by positivity)
-  have hE_pos : 0 < E := div_pos H.he hu_pos
-  have hf_pos : 0 < f := div_pos H.he hg_pos
-  have hf_eq : f = ε * E := by
-    dsimp only [f, E, ε, f_of, E_of, u_of, g_of, eps_of]; field_simp [h1ck_ne, hs1_ne]
-  have hR_lb : 1 < R := by
-    dsimp only [R, r, ε, R_of, r_of, eps_of]
-    rw [one_lt_div H.hh, show (a - h) * (1 / (s - 1)) = (a - h) / (s - 1) by ring, lt_div_iff₀ hs1_pos]
-    linarith only [hgn2]
-  have hR_pos : 0 < R := by linarith only [hR_lb]
-  have hR_eq : a * ε = h * (R + ε) := by
-    dsimp only [R, r, ε, R_of, r_of, eps_of]; field_simp [H.hh.ne', hs1_ne]; ring
-  have hJ_pos : 0 < t - E := by
-    dsimp only [E, u, g, ε, E_of, u_of, g_of, eps_of]
-    have hu' : 0 < (1 + c - k) * (1 / (s - 1)) := mul_pos hg_pos hε_pos
-    rw [sub_pos, div_lt_iff₀ hu']
-    have : t * ((1 + c - k) * (1 / (s - 1))) = (t * (c - k) + t) / (s - 1) := by
-      field_simp [hs1_ne]; ring
-    rw [this, lt_div_iff₀ hs1_pos]; linarith only [hgn1, H.ht]
-  have hδ_pos : 0 < δ := by
-    have := hδ_of hs1 hq hJ htcse hm1ne
-    dsimp only [δ, del_of, g_of]
-    have hmul : (a - h) * e / (1 + c - k) = (a - h) / (1 + c - k) * e := by ring
-    linarith only [this, hmul]
-  have hτ_pos : 0 < τ := div_pos hδ_pos H.hh
-  have hΔ_pos : 0 < Δ := by
-    have hK_eq : k * a - h * c = h * (1 + g * (k * R / u - 1)) := by
-      dsimp only [R, r, u, g, ε, R_of, r_of, u_of, g_of, eps_of]
-      field_simp [H.hh.ne', hs1_ne, h1ck_ne]; ring
-    have hp1 : 0 < h * (g * (k * R / u - 1)) := by linarith only [hK_gt_h, hK_eq]
-    have hp2 : 0 < k * R / u - 1 := pos_of_mul_pos_right (pos_of_mul_pos_right hp1 H.hh.le) hg_pos.le
-    have hu_lt : u < k * R := (one_lt_div hu_pos).mp (by linarith only [hp2])
-    dsimp only [Δ]; linarith only [hu_lt]
-  have hΔ_lt1 : Δ < 1 := by
-    have hSZ_eq : h * s - (k * a - h * c) = h * (s - 1) * (1 - Δ) := by
-      dsimp only [Δ, R, r, u, g, ε, R_of, r_of, u_of, g_of, eps_of]
-      field_simp [H.hh.ne', hs1_ne, h1ck_ne]; ring
-    have hpos : 0 < h * (s - 1) * (1 - Δ) := by linarith only [hSZ, hSZ_eq]
-    have : 0 < 1 - Δ := pos_of_mul_pos_right hpos (mul_pos H.hh hs1_pos).le
-    linarith only [this]
-  have hT_pos : 0 < T := by dsimp only [T]; linarith only [hR_lb, hΔ_lt1]
-  have hM_pos : 0 < M := by dsimp only [M, C]; linarith only [hΔ_pos, hε_pos]
-  have hOS_scaled : 0 < 1 - Δ * E - k * τ := by
-    have h1 : 0 < h * (1 + e) - k * (1 - b) :=
-      pos_of_mul_pos_right (lt_of_le_of_lt (mul_nonneg (by linarith only [ht]) (by linarith only [hK_gt_h, H.hh])) hOS') H.hs.le
-    have h2 : h * (1 + e) - k * (1 - b) = h * (1 - Δ * E - k * τ) := by
-      dsimp only [Δ, R, r, u, g, ε, E, τ, δ, R_of, r_of, u_of, g_of, eps_of, E_of, tau_of, del_of]
-      field_simp [H.hh.ne', hs1_ne, h1ck_ne]; ring
-    exact pos_of_mul_pos_right (by linarith only [h1, h2]) H.hh.le
-  have hτ_lt : τ < 1 + f := by
-    have h4 : k * τ < 1 := by linarith only [hOS_scaled, mul_pos hΔ_pos hE_pos]
-    have h5 : τ < 1 := by nlinarith only [h4, hk_ge, hτ_pos]
-    linarith only [h5, hf_pos]
-  have hS_pos : 0 < S := div_pos (by linarith only [hR_pos, hε_pos]) (by linarith only [hτ_lt])
-  have hp0_pos : 0 < p0 := by
-    dsimp only [p0]; apply div_pos _ (by linarith only [hε_pos])
-    have hE_lt1 : E < 1 := by linarith only [hJ_pos, ht]
-    linarith only [ht, hf_pos, hE_pos]
-  have hH_pos : 0 < Hsc := by
-    have h1δ : 0 < 1 - δ := by
-      dsimp only [δ, del_of, g_of]
-      have : 0 < (a - h) * e / (1 + c - k) := div_pos (mul_pos (by linarith only [hha]) H.he) hg_pos
-      linarith only [H.hb, this]
-    dsimp only [Hsc]; linarith only [h1δ, mul_pos H.hh hf_pos]
-  have hHk_ge_H : Hsc ≤ Hk := by
-    have h1δ : 0 < 1 - δ := by
-      dsimp only [δ, del_of, g_of]
-      have : 0 < (a - h) * e / (1 + c - k) := div_pos (mul_pos (by linarith only [hha]) H.he) hg_pos
-      linarith only [H.hb, this]
-    dsimp only [Hsc, Hk]; nlinarith only [hk_ge, h1δ]
-  have hHk_pos : 0 < Hk := lt_of_lt_of_le hH_pos hHk_ge_H
-  have hH_lb : h * R * f / ε + h * f ≤ Hsc := by
-    have h1 : h * R * f / ε = (a - h) * e / (1 + c - k) := by
-      dsimp only [R, r, ε, f, R_of, r_of, eps_of, f_of, g_of]
-      field_simp [H.hh.ne', hs1_ne, h1ck_ne]
-    dsimp only [Hsc, δ, del_of, g_of]
-    rw [h1]; linarith only [H.hb]
-  -- Extract WallQuadRow: R* * ⟪F, P⟫ ≤ ⟪P, P⟫
-  have hQR := wallQuadRow_of N hN hD ht hA hGN hUU hK2S
-    (fun hs' hq' hJ' htc' hm1' => by
-      have := hδ_of hs' hq' hJ' htc' hm1'
-      dsimp only [del_of, g_of]
-      linarith only [this, show (-N.a0 - N.h0) * -N.b2 / (1 + -N.a2 - N.h2) =
-        (-N.a0 - N.h0) / (1 + -N.a2 - N.h2) * -N.b2 by ring])
-    (fun _ _ _ _ _ => hh_lt1) hs1 hq hJ htcse hm1ne hτ_lt
-  -- Geometry setup
-  set YY := ⟪x 5 - x 1, x 5 - x 1⟫
-  have hYY_pos : 0 < YY := real_inner_self_pos.2 (sub_ne_zero.2 (N.inj.ne (by decide)))
-  have hYY_ne : YY ≠ 0 := hYY_pos.ne'
-  set X := x 4 - x 1; set Y_v := x 5 - x 1; set Z := x 3 - x 1; set P := x 3 - x 4
-  set ν := ⟪X, Y_v⟫ / YY; set v := ⟪Z, Y_v⟫ / YY; set w := v - ν
-  set x_ := (s - 1) * ν + E
-  set F := (s - 1) • X + E • Y_v
-  set B := F - x_ • Y_v
-  set H_ := P - w • Y_v
-  set N0 := ⟪F, F⟫ / YY; set D0 := ⟪F, P⟫ / YY; set L0 := ⟪P, P⟫ / YY
-  set N_ := ⟪B, B⟫ / YY; set D_ := ⟪B, H_⟫ / YY; set L_ := ⟪H_, H_⟫ / YY
-  set σ := R * x_ - w
-  set z_val := 1 - δ - h * σ
-  have hnu_neg : ν < 0 := div_neg_of_neg_of_pos (hBK1 hs1 hq hJ htcse hm1ne hk_ge) hYY_pos
-  have hXY : ⟪X, Y_v⟫ = ν * YY := (div_mul_cancel₀ _ hYY_ne).symm
-  have hZY : ⟪Z, Y_v⟫ = v * YY := (div_mul_cancel₀ _ hYY_ne).symm
-  have hYZ : ⟪Y_v, Z⟫ = v * YY := by rw [real_inner_comm]; exact hZY
-  have hYX : ⟪Y_v, X⟫ = ν * YY := by rw [real_inner_comm]; exact hXY
-  have hP_eq : Z - X = P := by dsimp only [P, Z, X]; module
-  have hPY : ⟪P, Y_v⟫ = w * YY := by rw [← hP_eq, inner_sub_left, hZY, hXY]; dsimp only [w]; ring
-  have hYP : ⟪Y_v, P⟫ = w * YY := by rw [real_inner_comm]; exact hPY
-  have hFY : ⟪F, Y_v⟫ = x_ * YY := by
-    dsimp only [F]; rw [inner_add_left, real_inner_smul_left, real_inner_smul_left, hXY,
-      show ⟪Y_v, Y_v⟫ = YY from rfl]; dsimp only [x_]; ring
-  have hBY : ⟪B, Y_v⟫ = 0 := by
-    dsimp only [B]; rw [inner_sub_left, real_inner_smul_left, hFY, show ⟪Y_v, Y_v⟫ = YY from rfl]; ring
-  have hYH : ⟪Y_v, H_⟫ = 0 := by
-    dsimp only [H_]; rw [inner_sub_right, real_inner_smul_right, hYP, show ⟪Y_v, Y_v⟫ = YY from rfl]; ring
-  have hHY : ⟪H_, Y_v⟫ = 0 := by rw [real_inner_comm]; exact hYH
-  have hF_eq : F = B + x_ • Y_v := by dsimp only [B]; module
-  have hP_H : P = H_ + w • Y_v := by dsimp only [H_]; module
-  have hN0_eq : N0 = N_ + x_ ^ 2 := by
-    dsimp only [N0, N_]
-    have hYB : ⟪Y_v, B⟫ = 0 := by rw [real_inner_comm]; exact hBY
-    have : ⟪F, F⟫ = ⟪B, B⟫ + x_ ^ 2 * YY := by
-      conv_lhs => rw [hF_eq]
-      rw [inner_add_left, inner_add_right, inner_add_right, real_inner_smul_left,
-          real_inner_smul_right, real_inner_smul_left, real_inner_smul_right, hBY, hYB]; ring
-    rw [this]; field_simp [hYY_ne]
-  have hD0_eq : D0 = D_ + x_ * w := by
-    dsimp only [D0, D_]
-    have : ⟪F, P⟫ = ⟪B, H_⟫ + x_ * w * YY := by
-      conv_lhs => rw [hF_eq, hP_H]
-      rw [inner_add_left, inner_add_right, inner_add_right, real_inner_smul_left,
-          real_inner_smul_right, real_inner_smul_left, real_inner_smul_right, hBY, hYH]; ring
-    rw [this]; field_simp [hYY_ne]
-  have hL0_eq : L0 = L_ + w ^ 2 := by
-    dsimp only [L0, L_]
-    have : ⟪P, P⟫ = ⟪H_, H_⟫ + w ^ 2 * YY := by
-      conv_lhs => rw [hP_H]
-      rw [inner_add_left, inner_add_right, inner_add_right, real_inner_smul_left,
-          real_inner_smul_right, real_inner_smul_left, real_inner_smul_right, hHY, hYH]; ring
-    rw [this]; field_simp [hYY_ne]
-  -- Vector expressions for X, Z, A, O, Q in frame (F, P, Y_v)
-  have hX_eq : X = ε • F - f • Y_v := by
-    dsimp only [F]; rw [smul_add, smul_smul, smul_smul, hf_eq]
-    have h1 : ε * (s - 1) = 1 := by dsimp only [ε, eps_of]; exact one_div_mul_cancel hs1_ne
-    rw [h1, one_smul]; module
-  have hZ_eq : Z = P + ε • F - f • Y_v := by
-    have : Z = P + X := by dsimp only [P, Z, X]; module
-    rw [this, hX_eq]; module
-  have hA_eq : x 2 - x 1 = k • P - C • F - f • Y_v := by
-    have hA0 : x 2 - x 1 = (-c) • X + (-e) • Y_v + k • Z := by
-      dsimp only [X, Y_v, Z]; rw [N.x2, N.x1, N.x3, N.x4, N.x5]; simp only [nfP]; module
-    rw [hA0, hX_eq, hZ_eq]
-    have hcF : (-c + k) * ε = -C := by
-      dsimp only [C, u, ε, u_of, g_of, eps_of]; ring
-    have hcY : c * f - e - k * f = -f := by
-      dsimp only [f, f_of, g_of]; field_simp [h1ck_ne]; ring
-    calc (-c) • (ε • F - f • Y_v) + (-e) • Y_v + k • (P + ε • F - f • Y_v)
-        = k • P + ((-c + k) * ε) • F + (c * f - e - k * f) • Y_v := by module
-      _ = k • P - C • F - f • Y_v := by rw [hcF, hcY]; module
-  have hO_eq : x 0 - x 1 = h • P - r • F + (1 - δ) • Y_v := by
-    have hO0 : x 0 - x 1 = (-a) • X + b • Y_v + h • Z := by
-      dsimp only [X, Y_v, Z]; rw [N.x0, N.x1, N.x3, N.x4, N.x5]; simp only [nfP]; module
-    rw [hO0, hX_eq, hZ_eq]
-    have hrF : (-a + h) * ε = -r := by dsimp only [r, ε, r_of, eps_of]; ring
-    have hδY : a * f + b - h * f = 1 - δ := by
-      dsimp only [δ, f, del_of, f_of, g_of]; field_simp [h1ck_ne]; ring
-    calc (-a) • (ε • F - f • Y_v) + b • Y_v + h • (P + ε • F - f • Y_v)
-        = h • P + ((-a + h) * ε) • F + (a * f + b - h * f) • Y_v := by module
-      _ = h • P - r • F + (1 - δ) • Y_v := by rw [hrF, hδY]; module
-  have hQ_eq : x 6 - x 1 = lam1 • F + (t - E - f) • Y_v := by
-    have hQ0 : x 6 - x 1 = s • X + t • Y_v := by
-      dsimp only [X, Y_v]; rw [N.x6, N.x1, N.x4, N.x5]; simp only [nfP]; module
-    rw [hQ0, hX_eq]
-    have hsF : s * ε = lam1 := by dsimp only [lam1, ε, eps_of]; field_simp [hs1_ne]; ring
-    have hsY : -s * f + t = t - E - f := by
-      rw [hf_eq]; dsimp only [ε, eps_of]; field_simp [hs1_ne]; ring
-    calc s • (ε • F - f • Y_v) + t • Y_v
-        = (s * ε) • F + (-s * f + t) • Y_v := by module
-      _ = lam1 • F + (t - E - f) • Y_v := by rw [hsF, hsY]
-  have hz_eq : ⟪x 0 - x 1, Y_v⟫ / YY = z_val := by
-    rw [hO_eq, inner_add_left, inner_sub_left, real_inner_smul_left, real_inner_smul_left,
-        real_inner_smul_left, hPY, hFY, show ⟪Y_v, Y_v⟫ = YY from rfl]
-    dsimp only [z_val, σ, R, r, R_of, r_of]; field_simp [hYY_ne, H.hh.ne']; ring
-  have hV_eq : (1 / h) • ((x 0 - x 1) - (⟪x 0 - x 1, Y_v⟫ / YY) • Y_v) = P - R • F + σ • Y_v := by
-    rw [hz_eq, hO_eq]
-    have h1 : r / h = R := rfl
-    ext i; simp only [PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul, z_val]
-    dsimp only [R, r, R_of, r_of]; field_simp [H.hh.ne']; ring
-  -- Unpack CoreRowsN, PerpV, OB6, CP_nonpos
-  have hC_raw := hCR hs1 hq hJ htcse hm1ne
-  dsimp only at hC_raw
-  obtain ⟨hYT_raw, hUY_raw, hEP_raw, hOAP_raw, hAXn_raw, -, -, -, hDQ_raw, -, hZV_raw, hv_raw, -, hfar_raw⟩ := hC_raw
-  have hPV_raw := hPV hs1 hq hJ htcse hm1ne
-  dsimp only at hPV_raw
-  obtain ⟨hXV_raw, hperp_raw, -⟩ := hPV_raw
-  have hBC_raw : ⟪x 4 - x 6, x 5 - x 6⟫ ≤ 0 := hD.hOB.2.2
-  -- Axial inequalities: x_ + J ≤ w ≤ R * x_, v ≤ b/a < 1/a, 0 < x_ < w ≤ Hsc / a
-  have hax_ub : w ≤ R * x_ := by
-    have hev : ⟪Y_v, TT x a h c e k⟫ = (h * g * w - (a - h) * (g * ν + e)) * YY := by
-      unfold TT
-      rw [inner_sub_right, inner_sub_right, real_inner_smul_right, real_inner_smul_right,
-          real_inner_smul_right, hYZ, hYX, show ⟪Y_v, Y_v⟫ = YY from rfl]; dsimp only [w, g, g_of]; ring
-    rw [hev] at hYT_raw
-    have hle : h * g * w ≤ (a - h) * (g * ν + e) := by
-      by_contra hc; push Not at hc; linarith only [hYT_raw, mul_pos (sub_pos.2 hc) hYY_pos]
-    have hx_m : g * ν + e = u * x_ := by
-      dsimp only [x_, u, g, E, ε, u_of, g_of, E_of, eps_of]; field_simp [hs1_ne, h1ck_ne]
-    rw [hx_m] at hle
-    have : h * (R * x_) = (a - h) * u * x_ / g := by
-      dsimp only [R, r, u, g, ε, R_of, r_of, u_of, g_of, eps_of]; field_simp [H.hh.ne', hs1_ne, h1ck_ne]
-    have hmul : h * w ≤ h * (R * x_) := by
-      rw [this, le_div_iff₀ hg_pos]; linarith only [hle]
-    exact le_of_mul_le_mul_left hmul H.hh
-  have hax_lb : x_ + (t - E) ≤ w := by
-    have eU : x 3 - x 6 = Z + (-s) • X + (-t) • Y_v := by
-      dsimp only [Z, X, Y_v]; rw [N.x1, N.x3, N.x4, N.x5, N.x6]; simp only [nfP]; module
-    have hev : ⟪x 3 - x 6, Y_v⟫ = (v - s * ν - t) * YY := by
-      rw [eU, inner_add_left, inner_add_left, real_inner_smul_left, real_inner_smul_left,
-          hZY, hXY, show ⟪Y_v, Y_v⟫ = YY from rfl]; ring
-    rw [hev] at hUY_raw
-    have hle : s * ν + t ≤ v := by
-      by_contra hc; push Not at hc
-      linarith only [hUY_raw, mul_neg_of_neg_of_pos (by linarith only [hc] : v - s * ν - t < 0) hYY_pos]
-    have : x_ + (t - E) = w + (s * ν + t - v) := by dsimp only [x_, w]; ring
-    linarith only [this, hle]
-  have hx_pos : 0 < x_ := by
-    have : t - E ≤ (R - 1) * x_ := by linarith only [hax_lb, hax_ub]
-    exact pos_of_mul_pos_right (lt_of_lt_of_le hJ_pos this) (by linarith only [hR_lb])
-  have hw_pos : 0 < w := by linarith only [hax_lb, hJ_pos, hx_pos]
-  have hx_lt_w : x_ < w := by linarith only [hax_lb, hJ_pos]
-  have hx_lb : w / R ≤ x_ := (div_le_iff₀ hR_pos).mpr (by linarith only [hax_ub])
-  have hav_le : a * v ≤ b := by
-    have : a * (v * YY) ≤ b * YY := by rwa [← hZY]
-    exact le_of_mul_le_mul_right (by linarith only [this]) hYY_pos
-  have hv_le : v ≤ 1 / a := by
-    have h1 : b < 1 := by
-      dsimp only [δ, del_of, g_of] at hδ_pos
-      have : 0 < (a - h) * e / (1 + c - k) := div_pos (mul_pos (by linarith only [hha]) H.he) hg_pos
-      linarith only [hδ_pos, this]
-    rw [le_div_iff₀ H.ha]; linarith only [hav_le, h1]
-  have hσ_nn : 0 ≤ σ := by dsimp only [σ]; linarith only [hax_ub]
-  have hz_eq_val : z_val = 1 - δ - h * σ := rfl
-  have hz_le1 : z_val ≤ 1 := by dsimp only [z_val]; nlinarith only [hδ_pos, H.hh, hσ_nn]
-  have hw_ub : w ≤ 1 / a := by
-    have h1 : z_val = b - (a - h) * v + a * w := by
-      dsimp only [z_val, σ, R, r, δ, x_, w, ε, E, R_of, r_of, del_of, g_of, eps_of, E_of, u_of]
-      field_simp [H.hh.ne', hs1_ne, h1ck_ne]; ring
-    have h2 : 0 ≤ b - (a - h) * v := by
-      rcases le_or_gt 0 v with hv_nn | hv_neg
-      · nlinarith only [hav_le, H.hh, hv_nn]
-      · nlinarith only [H.hb, hha, hv_neg]
-    rw [le_div_iff₀ H.ha]; linarith only [h1, h2, hz_le1]
-  -- Core Gram inequalities
-  have hF_Y_raw : D0 ≥ p0 * w := by
-    have hYQ : Y_v - (x 6 - x 1) = lam1 • (p0 • Y_v - F) := by
-      rw [hQ_eq]
-      have : 1 - (t - E - f) = lam1 * p0 := by
-        dsimp only [p0, lam1]; field_simp [(by linarith only [hε_pos] : 1 + ε ≠ 0)]; ring
-      calc Y_v - (lam1 • F + (t - E - f) • Y_v)
-          = (1 - (t - E - f)) • Y_v - lam1 • F := by module
-        _ = (lam1 * p0) • Y_v - lam1 • F := by rw [this]
-        _ = lam1 • (p0 • Y_v - F) := by module
-    have hCP' : ⟪Y_v - (x 6 - x 1), P⟫ ≤ 0 := by
-      rw [show Y_v - (x 6 - x 1) = x 5 - x 6 by dsimp only [Y_v]; module]; exact hCP_raw
-    rw [hYQ, real_inner_smul_left, inner_sub_left, real_inner_smul_left, hYP] at hCP'
-    have hle : p0 * w * YY - ⟪F, P⟫ ≤ 0 := by
-      by_contra hc; push Not at hc
-      linarith only [hCP', mul_pos (show 0 < lam1 by dsimp only [lam1]; linarith only [hε_pos]) hc]
-    have hdiv := div_le_div_of_nonneg_right (show p0 * w * YY ≤ ⟪F, P⟫ by linarith only [hle]) hYY_pos.le
-    rw [mul_div_cancel_right₀ _ hYY_ne] at hdiv; exact hdiv
-  have hN0_le : N0 ≤ p0 * w := by
-    have hXQ : x 4 - x 6 = -F - (t - E) • Y_v := by
-      have : x 4 - x 6 = X - (x 6 - x 1) := by dsimp only [X]; module
-      rw [this, hX_eq, hQ_eq]
-      have h1 : ε - lam1 = -1 := by dsimp only [lam1]; ring
-      have h2 : -f - (t - E - f) = -(t - E) := by ring
-      calc ε • F - f • Y_v - (lam1 • F + (t - E - f) • Y_v)
-          = (ε - lam1) • F + (-f - (t - E - f)) • Y_v := by module
-        _ = -F - (t - E) • Y_v := by rw [h1, h2]; module
-    have hYQ : x 5 - x 6 = lam1 • (p0 • Y_v - F) := by
-      rw [show x 5 - x 6 = Y_v - (x 6 - x 1) by dsimp only [Y_v]; module, hQ_eq]
-      have : 1 - (t - E - f) = lam1 * p0 := by
-        dsimp only [p0, lam1]; field_simp [(by linarith only [hε_pos] : 1 + ε ≠ 0)]; ring
-      calc Y_v - (lam1 • F + (t - E - f) • Y_v)
-          = (1 - (t - E - f)) • Y_v - lam1 • F := by module
-        _ = (lam1 * p0) • Y_v - lam1 • F := by rw [this]
-        _ = lam1 • (p0 • Y_v - F) := by module
-    have hYF : ⟪Y_v, F⟫ = x_ * YY := by rw [real_inner_comm]; exact hFY
-    have h_ex : ⟪-F - (t - E) • Y_v, lam1 • (p0 • Y_v - F)⟫ =
-        lam1 * (⟪F, F⟫ - ((p0 - (t - E)) * x_ + p0 * (t - E)) * YY) := by
-      calc ⟪-F - (t - E) • Y_v, lam1 • (p0 • Y_v - F)⟫
-          = lam1 * (⟪-F - (t - E) • Y_v, p0 • Y_v⟫ - ⟪-F - (t - E) • Y_v, F⟫) := by
-            rw [real_inner_smul_right, inner_sub_right]
-        _ = lam1 * (p0 * (-⟪F, Y_v⟫ - (t - E) * YY) - (-⟪F, F⟫ - (t - E) * ⟪Y_v, F⟫)) := by
-            rw [real_inner_smul_right,
-                show ⟪-F - (t - E) • Y_v, Y_v⟫ = -⟪F, Y_v⟫ - (t - E) * YY by
-                  rw [inner_sub_left, inner_neg_left, real_inner_smul_left],
-                show ⟪-F - (t - E) • Y_v, F⟫ = -⟪F, F⟫ - (t - E) * ⟪Y_v, F⟫ by
-                  rw [inner_sub_left, inner_neg_left, real_inner_smul_left]]
-        _ = lam1 * (⟪F, F⟫ - ((p0 - (t - E)) * x_ + p0 * (t - E)) * YY) := by
-            rw [hFY, hYF]; change lam1 * (p0 * (-(x_ * YY) - (t - E) * YY) - (-⟪F, F⟫ - (t - E) * (x_ * YY))) = _; ring
-    rw [hXQ, hYQ, h_ex] at hBC_raw
-    have hle : ⟪F, F⟫ ≤ ((p0 - (t - E)) * x_ + p0 * (t - E)) * YY := by
-      have h1 : lam1 * (⟪F, F⟫ - ((p0 - (t - E)) * x_ + p0 * (t - E)) * YY) ≤ 0 := by linarith only [hBC_raw]
-      have : ⟪F, F⟫ - ((p0 - (t - E)) * x_ + p0 * (t - E)) * YY ≤ 0 := by
-        by_contra hc; push Not at hc
-        linarith only [h1, mul_pos (show 0 < lam1 by dsimp only [lam1]; linarith only [hε_pos]) hc]
-      linarith only [this]
-    have hdiv := div_le_div_of_nonneg_right hle hYY_pos.le
-    rw [mul_div_cancel_right₀ _ hYY_ne] at hdiv
-    have hstep : (p0 - (t - E)) * x_ + p0 * (t - E) ≤ p0 * w := by
-      have hJ_le_w : t - E ≤ w := by linarith only [hax_lb, hx_pos]
-      rcases le_or_gt 0 (p0 - (t - E)) with hpos_p | hneg_p
-      · have h1 : (p0 - (t - E)) * x_ ≤ (p0 - (t - E)) * (w - (t - E)) :=
-          mul_le_mul_of_nonneg_left (by linarith only [hax_lb]) hpos_p
-        nlinarith only [h1, hJ_pos, hJ_le_w]
-      · have h1 : (p0 - (t - E)) * x_ < 0 := mul_neg_of_neg_of_pos hneg_p hx_pos
-        nlinarith only [h1, hp0_pos, hJ_le_w]
-    dsimp only [N0]; exact hdiv.trans hstep
-  have hB_ne : B ≠ 0 := by
-    intro hB0
-    have hX_par : X = ν • Y_v := by
-      have h1 : F = x_ • Y_v := sub_eq_zero.mp hB0
-      rw [hX_eq, h1, smul_smul, ← sub_smul]
-      congr 1; rw [hf_eq]; dsimp only [x_, ε, eps_of]; field_simp [hs1_ne]; ring
-    have hdet0 : det3 N.E₁ N.E₂ N.E₃ = 0 := by
-      have hXE : X = N.E₁ := by dsimp only [X]; rw [N.x4, N.x1]; simp only [nfP]; module
-      have hYE : Y_v = N.E₂ := by dsimp only [Y_v]; rw [N.x5, N.x1]; simp only [nfP]; module
-      rw [← hXE, ← hYE, hX_par]
-      simp only [det3, cross, EuclideanSpace.inner_eq_star_dotProduct, dotProduct, Fin.sum_univ_three,
-        star_trivial, PiLp.smul_apply, smul_eq_mul, Matrix.cons_val_zero, Matrix.cons_val_one,
-        Matrix.cons_val]; ring
-    exact N.hD hdet0
-  have hN_pos : 0 < N_ := div_pos (real_inner_self_pos.2 hB_ne) hYY_pos
-  have hD0_pos : 0 < D0 := lt_of_lt_of_le (mul_pos hp0_pos hw_pos) hF_Y_raw
-  have hN0_pos : 0 < N0 := by rw [hN0_eq]; exact add_pos_of_pos_of_nonneg hN_pos (sq_nonneg x_)
-  have hN0_le_D0 : N0 ≤ D0 := hN0_le.trans hF_Y_raw
-  have hD0_le_p0 : D0 ≥ p0 * w := hF_Y_raw
-  have hF_lin : ∀ α β γ : ℝ, ⟪F, α • P + β • F + γ • Y_v⟫ = α * ⟪F, P⟫ + β * ⟪F, F⟫ + γ * x_ * YY := by
-    intro α β γ
-    rw [inner_add_right, inner_add_right, real_inner_smul_right, real_inner_smul_right,
-        real_inner_smul_right, hFY]; ring
-  have hY_lin : ∀ α β γ : ℝ, ⟪Y_v, α • P + β • F + γ • Y_v⟫ = (α * w + β * x_ + γ) * YY := by
-    intro α β γ
-    have hYF : ⟪Y_v, F⟫ = x_ * YY := by rw [real_inner_comm]; exact hFY
-    rw [inner_add_right, inner_add_right, real_inner_smul_right, real_inner_smul_right,
-        real_inner_smul_right, hYP, hYF, show ⟪Y_v, Y_v⟫ = YY from rfl]; ring
-  -- Z.V ≤ 0 and (O - Y).P ≥ 0 give L bounds (5)
-  have hL_ub : L_ ≤ R * D_ + ε * (R * N_ - D_) := by
-    have hP_lin : ∀ α β γ : ℝ, ⟪P, α • P + β • F + γ • Y_v⟫ = α * ⟪P, P⟫ + β * ⟪F, P⟫ + γ * w * YY := by
-      intro α β γ
-      rw [inner_add_right, inner_add_right, real_inner_smul_right, real_inner_smul_right,
-          real_inner_smul_right, real_inner_comm P F, hPY]; ring
-    have h1 : ⟪Z, (1 : ℝ) • P + (-R) • F + σ • Y_v⟫ ≤ 0 := by
-      have : (1 : ℝ) • P + (-R) • F + σ • Y_v = P - R • F + σ • Y_v := by module
-      rw [this, ← hV_eq]; exact hZV_raw
-    have hexp : ⟪Z, (1 : ℝ) • P + (-R) • F + σ • Y_v⟫ =
-        ⟪P, P⟫ - R * ⟪F, P⟫ + ε * (⟪F, P⟫ - R * ⟪F, F⟫) + σ * (w + ε * x_) * YY := by
-      rw [hZ_eq, inner_sub_left, inner_add_left, real_inner_smul_left, real_inner_smul_left,
-          hP_lin, hF_lin, hY_lin]
-      dsimp only [σ]; ring
-    rw [hexp] at h1
-    have hdiv := div_le_div_of_nonneg_right h1 hYY_pos.le
-    rw [zero_div] at hdiv
-    have h2 : L0 - R * D0 + ε * (D0 - R * N0) + σ * (w + ε * x_) ≤ 0 := by
-      have h3 : (⟪P, P⟫ - R * ⟪F, P⟫ + ε * (⟪F, P⟫ - R * ⟪F, F⟫) + σ * (w + ε * x_) * YY) / YY =
-          L0 - R * D0 + ε * (D0 - R * N0) + σ * (w + ε * x_) := by
-        dsimp only [L0, D0, N0]; field_simp [hYY_ne]
-      linarith only [hdiv, h3]
-    rw [hL0_eq, hD0_eq, hN0_eq] at h2
-    have h3 : w ^ 2 - R * (x_ * w) + ε * (x_ * w - R * x_ ^ 2) + σ * (w + ε * x_) = 0 := by
-      dsimp only [σ]; ring
-    linarith only [h2, h3]
-  have hL_lb : R * D_ + (σ + τ) * w ≤ L_ := by
-    have h1 : 0 ≤ ⟪(x 0 - x 1) - Y_v, P⟫ := by
-      rw [show (x 0 - x 1) - Y_v = x 0 - x 5 by dsimp only [Y_v]; module]; exact hEP_raw
-    rw [hO_eq, inner_sub_left, inner_add_left, inner_sub_left, real_inner_smul_left,
-        real_inner_smul_left, real_inner_smul_left, hYP] at h1
-    have hdiv := div_le_div_of_nonneg_right h1 hYY_pos.le
-    rw [zero_div] at hdiv
-    have h2 : 0 ≤ h * L0 - r * D0 - δ * w := by
-      dsimp only [L0, D0]
-      have h3 : (h * ⟪P, P⟫ - r * ⟪F, P⟫ + (1 - δ) * (w * YY) - w * YY) / YY =
-          h * (⟪P, P⟫ / YY) - r * (⟪F, P⟫ / YY) - δ * w := by
-        field_simp [hYY_ne]; ring
-      linarith only [hdiv, h3]
-    have h3 : R * D0 + τ * w ≤ L0 := by
-      have hmul : h * (R * D0 + τ * w) ≤ h * L0 := by
-        have : h * (R * D0 + τ * w) = r * D0 + δ * w := by
-          dsimp only [R, r, τ, δ, R_of, r_of, tau_of, del_of]; field_simp [H.hh.ne']
-        linarith only [h2, this]
-      exact le_of_mul_le_mul_left hmul H.hh
-    rw [hL0_eq, hD0_eq] at h3
-    have h4 : R * (x_ * w) - w ^ 2 = σ * w := by dsimp only [σ]; ring
-    linarith only [h3, h4]
-  have hD_le_RN : D_ ≤ R * N_ := by
-    have : 0 ≤ ε * (R * N_ - D_) := by linarith only [hL_lb, hL_ub, mul_nonneg (by linarith only [hσ_nn, hτ_pos] : 0 ≤ σ + τ) hw_pos.le]
-    have : 0 ≤ R * N_ - D_ := nonneg_of_mul_nonneg_right this hε_pos
-    linarith only [this]
-  have hXQ' : x 4 - x 6 = -B + (-(x_ + (t - E))) • Y_v := by
-    have : x 4 - x 6 = X - (x 6 - x 1) := by dsimp only [X]; module
-    rw [this, hX_eq, hQ_eq, hF_eq]
-    have h1' : ε - lam1 = -1 := by dsimp only [lam1]; ring
-    have h2' : -f - (t - E - f) = -(t - E) := by ring
-    calc ε • (B + x_ • Y_v) - f • Y_v - (lam1 • (B + x_ • Y_v) + (t - E - f) • Y_v)
-        = (ε - lam1) • B + ((ε - lam1) * x_ + (-f - (t - E - f))) • Y_v := by module
-      _ = -B + (-(x_ + (t - E))) • Y_v := by rw [h1', h2']; module
-  have hRN0_D0_pos : 0 < R * N0 - D0 := by
-    have h1 : ⟪X, (1 : ℝ) • P + (-R) • F + σ • Y_v⟫ < 0 := by
-      have : (1 : ℝ) • P + (-R) • F + σ • Y_v = P - R • F + σ • Y_v := by module
-      rw [this, ← hV_eq]; exact hXV_raw
-    have hexp : ⟪X, (1 : ℝ) • P + (-R) • F + σ • Y_v⟫ =
-        ε * (⟪F, P⟫ - R * ⟪F, F⟫ + σ * x_ * YY) := by
-      rw [hX_eq, inner_sub_left, real_inner_smul_left, real_inner_smul_left, hF_lin, hY_lin]
-      dsimp only [σ]; ring
-    rw [hexp] at h1
-    have hdiv := div_lt_div_of_pos_right h1 hYY_pos
-    rw [zero_div] at hdiv
-    have h2 : ε * (D0 - R * N0) < 0 := by
-      have h3 : ε * (⟪F, P⟫ - R * ⟪F, F⟫ + σ * x_ * YY) / YY =
-          ε * (D0 - R * N0 + σ * x_) := by
-        dsimp only [D0, N0]; field_simp [hYY_ne]
-      have h4 : ε * (D0 - R * N0 + σ * x_) < 0 := by linarith only [hdiv, h3]
-      have : 0 ≤ ε * (σ * x_) := mul_nonneg hε_pos.le (mul_nonneg hσ_nn hx_pos.le)
-      linarith only [h4, this]
-    have : D0 - R * N0 < 0 := by
-      by_contra hc; push Not at hc; linarith only [h2, mul_nonneg hε_pos.le hc]
-    linarith only [this]
-  have hN_le_w : N_ ≤ w := by
-    have h1 : ⟪Y_v - (x 6 - x 1), P⟫ ≤ 0 := by
-      rw [show Y_v - (x 6 - x 1) = x 5 - x 6 by dsimp only [Y_v]; module]; exact hCP_raw
-    have hCY : 1 - (⟪x 6 - x 1, Y_v⟫ / YY) < lam1 := by
-      have hQY : ⟪x 6 - x 1, Y_v⟫ / YY = s * ν + t := by
-        have hQ0 : x 6 - x 1 = s • X + t • Y_v := by
-          dsimp only [X, Y_v]; rw [N.x6, N.x1, N.x4, N.x5]; simp only [nfP]; module
-        rw [hQ0, inner_add_left, real_inner_smul_left, real_inner_smul_left, hXY,
-            show ⟪Y_v, Y_v⟫ = YY from rfl]; field_simp [hYY_ne]
-      have hν_lb : -ε ≤ ν := by
-        have h1' : -E ≤ (s - 1) * ν := by dsimp only [x_] at hx_pos; linarith only [hx_pos]
-        have hE_lt1 : E < 1 := by linarith only [hJ_pos, ht]
-        have hmul := mul_le_mul_of_nonneg_left h1' (show 0 ≤ ε by exact hε_pos.le)
-        have hs' : ε * ((s - 1) * ν) = ν := by dsimp only [ε, eps_of]; field_simp [hs1_ne]
-        have : -ε * E ≤ ν := by linarith only [hmul, hs', hf_eq]
-        nlinarith only [this, hE_lt1, hε_pos]
-      rw [hQY]; dsimp only [lam1]
-      have : s * ν + t = (t - E) + x_ + ν := by dsimp only [x_]; ring
-      linarith only [this, hJ_pos, hx_pos, hν_lb]
-    have h2 : lam1 * N_ ≤ w * (1 - ⟪x 6 - x 1, Y_v⟫ / YY) := by
-      have hBC := hBC_raw
-      have hYB : ⟪Y_v, B⟫ = 0 := by rw [real_inner_comm]; exact hBY
-      have hQY_eq : ⟪x 6 - x 1, Y_v⟫ / YY = lam1 * x_ + (t - E - f) := by
-        rw [hQ_eq, hF_eq, inner_add_left, real_inner_smul_left, real_inner_smul_left,
-            inner_add_left, real_inner_smul_left, hBY, show ⟪Y_v, Y_v⟫ = YY from rfl]
-        field_simp [hYY_ne]; ring
-      have hYQ' : x 5 - x 6 = (-lam1) • B + (1 - ⟪x 6 - x 1, Y_v⟫ / YY) • Y_v := by
-        have : x 5 - x 6 = Y_v - (x 6 - x 1) := by dsimp only [Y_v]; module
-        rw [this, hQY_eq, hQ_eq, hF_eq]; module
-      have hexp : ⟪-B + (-(x_ + (t - E))) • Y_v, (-lam1) • B + (1 - ⟪x 6 - x 1, Y_v⟫ / YY) • Y_v⟫ =
-          lam1 * ⟪B, B⟫ - (x_ + (t - E)) * (1 - ⟪x 6 - x 1, Y_v⟫ / YY) * YY := by
-        rw [inner_add_left, inner_add_right, inner_add_right, inner_neg_left,
-            real_inner_smul_left, real_inner_smul_right, real_inner_smul_right,
-            real_inner_smul_left, real_inner_smul_right, real_inner_smul_right, inner_neg_left,
-            hBY, hYB, show ⟪Y_v, Y_v⟫ = YY from rfl]; ring
-      rw [hXQ', hYQ', hexp] at hBC
-      have hdiv := div_le_div_of_nonneg_right hBC hYY_pos.le
-      rw [zero_div] at hdiv
-      have h3 : lam1 * N_ ≤ (x_ + (t - E)) * (1 - ⟪x 6 - x 1, Y_v⟫ / YY) := by
-        dsimp only [N_]
-        have : (lam1 * ⟪B, B⟫ - (x_ + (t - E)) * (1 - ⟪x 6 - x 1, Y_v⟫ / YY) * YY) / YY =
-            lam1 * (⟪B, B⟫ / YY) - (x_ + (t - E)) * (1 - ⟪x 6 - x 1, Y_v⟫ / YY) := by
-          field_simp [hYY_ne]
-        linarith only [hdiv, this]
-      have h1Q_nn : 0 ≤ 1 - ⟪x 6 - x 1, Y_v⟫ / YY := by
-        have hQY_eq2 : ⟪x 6 - x 1, Y_v⟫ / YY = s * ν + t := by
-          have hQ0 : x 6 - x 1 = s • X + t • Y_v := by
-            dsimp only [X, Y_v]; rw [N.x6, N.x1, N.x4, N.x5]; simp only [nfP]; module
-          rw [hQ0, inner_add_left, real_inner_smul_left, real_inner_smul_left, hXY,
-              show ⟪Y_v, Y_v⟫ = YY from rfl]; field_simp [hYY_ne]
-        rw [hQY_eq2]; nlinarith only [H.hs, hnu_neg, ht]
-      exact h3.trans (mul_le_mul_of_nonneg_right hax_lb h1Q_nn)
-    have hlam_p : 0 < lam1 := by dsimp only [lam1]; linarith only [hε_pos]
-    have : lam1 * N_ ≤ lam1 * w := h2.trans (by linarith only [mul_le_mul_of_nonneg_left hCY.le hw_pos.le])
-    exact le_of_mul_le_mul_left this hlam_p
-  -- DQ row (9), (O-A).P (10), moving row (12), far row (2)
-  have hDQ : Hk * (u * x_ + n * w) ≤ h * M * (u * N0 + n * D0) := by
-    have hAZ : x 2 - x 3 = (-u) • F - n • P := by
-      rw [show x 2 - x 3 = (x 2 - x 1) - Z by dsimp only [Z]; module, hA_eq, hZ_eq]
-      have h1 : k - 1 = -n := by dsimp only [n]; ring
-      have h2 : -C - ε = -u := by dsimp only [C]; ring
-      calc k • P - C • F - f • Y_v - (P + ε • F - f • Y_v)
-          = (-C - ε) • F + (k - 1) • P := by module
-        _ = (-u) • F - n • P := by rw [h1, h2]; module
-    have hQ_vec : QQ x h k = (-h * M) • F + Hk • Y_v := by
-      unfold QQ
-      rw [show x 0 - x 1 = h • P - r • F + (1 - δ) • Y_v from hO_eq,
-          show x 2 - x 1 = k • P - C • F - f • Y_v from hA_eq]
-      have h1 : k * (-r) - h * (-C) = -h * M := by
-        dsimp only [M, R, r, R_of, r_of]; field_simp [H.hh.ne']; ring
-      have h2 : k * (1 - δ) - h * (-f) = Hk := by dsimp only [Hk]; ring
-      calc k • (h • P - r • F + (1 - δ) • Y_v) - h • (k • P - C • F - f • Y_v)
-          = (k * (-r) - h * (-C)) • F + (k * (1 - δ) - h * (-f)) • Y_v := by module
-        _ = (-h * M) • F + Hk • Y_v := by rw [h1, h2]
-    have hF_lin : ∀ β γ : ℝ, ⟪F, β • F + γ • Y_v⟫ = β * ⟪F, F⟫ + γ * x_ * YY := by
-      intro β γ; rw [inner_add_right, real_inner_smul_right, real_inner_smul_right, hFY]; ring
-    have hP_lin : ∀ β γ : ℝ, ⟪P, β • F + γ • Y_v⟫ = β * ⟪F, P⟫ + γ * w * YY := by
-      intro β γ; rw [inner_add_right, real_inner_smul_right, real_inner_smul_right, real_inner_comm P F, hPY]; ring
-    rw [hAZ, hQ_vec, inner_sub_left, real_inner_smul_left, real_inner_smul_left, hF_lin, hP_lin] at hDQ_raw
-    have hdiv := div_le_div_of_nonneg_right hDQ_raw hYY_pos.le
-    rw [zero_div] at hdiv
-    have h3 : ((-u) * (-h * M * ⟪F, F⟫ + Hk * x_ * YY) - n * (-h * M * ⟪F, P⟫ + Hk * w * YY)) / YY =
-        h * M * (u * N0 + n * D0) - Hk * (u * x_ + n * w) := by
-      dsimp only [N0, D0]; field_simp [hYY_ne]; ring
-    linarith only [hdiv, h3]
-  have hOAP_proj : (r - C) * D_ + (k - h) * L_ ≤ (z_val - (k * w - C * x_ - f)) * w := by
-    rw [show x 0 - x 2 = (x 0 - x 1) - (x 2 - x 1) by module, hO_eq, hA_eq] at hOAP_raw
-    rw [show (h • P - r • F + (1 - δ) • Y_v) - (k • P - C • F - f • Y_v) =
-        (-(k - h)) • P + (-(r - C)) • F + (1 - δ + f) • Y_v by module,
-        inner_add_left, inner_add_left, real_inner_smul_left, real_inner_smul_left,
-        real_inner_smul_left, hYP] at hOAP_raw
-    have hdiv := div_le_div_of_nonneg_right hOAP_raw hYY_pos.le
-    rw [zero_div] at hdiv
-    have h2 : (r - C) * D0 + (k - h) * L0 ≤ B0 * w := by
-      dsimp only [D0, L0, B0]
-      have h3 : (-(k - h) * ⟪P, P⟫ + -(r - C) * ⟪F, P⟫ + (1 - δ + f) * (w * YY)) / YY =
-          B0 * w - ((r - C) * (⟪F, P⟫ / YY) + (k - h) * (⟪P, P⟫ / YY)) := by
-        dsimp only [B0]; field_simp [hYY_ne]; ring
-      linarith only [hdiv, h3]
-    rw [hD0_eq, hL0_eq] at h2
-    have hid : B0 * w - ((r - C) * (x_ * w) + (k - h) * w ^ 2) = (z_val - (k * w - C * x_ - f)) * w := by
-      dsimp only [B0, z_val, σ, R, r, R_of, r_of]; field_simp [H.hh.ne']; ring
-    linarith only [h2, hid]
-  have hMp : M * (D0 / w) ≤ B0 := by
-    rw [show x 0 - x 2 = (x 0 - x 1) - (x 2 - x 1) by module, hO_eq, hA_eq] at hOAP_raw
-    rw [show (h • P - r • F + (1 - δ) • Y_v) - (k • P - C • F - f • Y_v) =
-        (-(k - h)) • P + (-(r - C)) • F + (1 - δ + f) • Y_v by module,
-        inner_add_left, inner_add_left, real_inner_smul_left, real_inner_smul_left,
-        real_inner_smul_left, hYP] at hOAP_raw
-    have hdiv := div_le_div_of_nonneg_right hOAP_raw hYY_pos.le
-    rw [zero_div] at hdiv
-    have h2 : (r - C) * D0 + (k - h) * L0 ≤ B0 * w := by
-      dsimp only [D0, L0, B0]
-      have h3 : (-(k - h) * ⟪P, P⟫ + -(r - C) * ⟪F, P⟫ + (1 - δ + f) * (w * YY)) / YY =
-          B0 * w - ((r - C) * (⟪F, P⟫ / YY) + (k - h) * (⟪P, P⟫ / YY)) := by
-        dsimp only [B0]; field_simp [hYY_ne]; ring
-      linarith only [hdiv, h3]
-    have h3 : R * D0 ≤ L0 := by
-      have : R * D0 ≤ R * D0 + τ * w := le_add_of_nonneg_right (mul_nonneg hτ_pos.le hw_pos.le)
-      have h1 : R * D0 + τ * w ≤ L0 := by
-        rw [hL0_eq, hD0_eq]
-        have h4 : R * (x_ * w) - w ^ 2 = σ * w := by dsimp only [σ]; ring
-        linarith only [hL_lb, h4]
-      exact this.trans h1
-    have h4 : M * D0 ≤ B0 * w := by
-      have h5 : (r - C) * D0 + (k - h) * (R * D0) ≤ (r - C) * D0 + (k - h) * L0 := by
-        have := mul_le_mul_of_nonneg_left h3 (show 0 ≤ k - h by linarith only [hhk])
-        linarith only [this]
-      have h6 : (r - C) * D0 + (k - h) * (R * D0) = M * D0 := by
-        dsimp only [M, R, r, R_of, r_of]; field_simp [H.hh.ne']; ring
-      linarith only [h2, h5, h6]
-    have : M * (D0 / w) = M * D0 / w := by ring
-    rw [this]; exact (div_le_iff₀ hw_pos).mpr h4
+set_option maxHeartbeats 1000000 in
+/-- `x / w ≤ N0 / D0` (a block of `wallK1_ofT`). -/
+private lemma k1w_zeta_le :
+    ∀ (x : Fin 7 → Euc(3)),
+    ∀ (N : NF29 x),
+    let a : ℝ := -N.a0
+    let b : ℝ := N.b0
+    let h : ℝ := N.h0
+    let c : ℝ := -N.a2
+    let e : ℝ := -N.b2
+    let k : ℝ := N.h2
+    (1 ≤ k) →
+    let s : ℝ := N.s
+    let t : ℝ := N.t
+    (Cvx a b h c e k s t) →
+    (h < a) →
+    (h < 1) →
+    let g : ℝ := g_of c k
+    let ε : ℝ := eps_of s
+    let u : ℝ := u_of c k s
+    let C : ℝ := u - ε
+    let R : ℝ := R_of a h s
+    let E : ℝ := E_of c e k s
+    let f : ℝ := f_of c e k
+    let δ : ℝ := del_of a b h c e k
+    let Δ : ℝ := k * R - u
+    let M : ℝ := k * R - C
+    let n : ℝ := 1 - k
+    let T : ℝ := R - Δ
+    let Hk : ℝ := k * (1 - δ) + h * f
+    let B0 : ℝ := 1 - δ + f
+    (0 < g) →
+    (0 < u) →
+    (0 < f) →
+    (0 < R) →
+    (0 < T) →
+    (0 < M) →
+    (0 < Hk) →
+    let YY : ℝ := ⟪x 5 - x 1, x 5 - x 1⟫
+    let X : Euc(3) := x 4 - x 1
+    let Y_v : Euc(3) := x 5 - x 1
+    let Z : Euc(3) := x 3 - x 1
+    let P : Euc(3) := x 3 - x 4
+    let ν : ℝ := ⟪X, Y_v⟫ / YY
+    let v : ℝ := ⟪Z, Y_v⟫ / YY
+    let w : ℝ := v - ν
+    let x_ : ℝ := (s - 1) * ν + E
+    let F : Euc(3) := (s - 1) • X + E • Y_v
+    let N0 : ℝ := ⟪F, F⟫ / YY
+    let D0 : ℝ := ⟪F, P⟫ / YY
+    (0 < w) →
+    (w / R ≤ x_) →
+    (0 < D0) →
+    (Hk * (u * x_ + n * w) ≤ h * M * (u * N0 + n * D0)) →
+    (M * (D0 / w) ≤ B0) →
+    (x_ / w ≤ N0 / D0) := by
+  intro x N a b h c e k hk_ge s t H hha hh_lt1 g ε u C R E f δ Δ M n T Hk B0 hg_pos hu_pos hf_pos hR_pos hT_pos hM_pos hHk_pos YY X Y_v Z P ν v w x_ F N0 D0 hw_pos hx_lb hD0_pos hDQ hMp
   have hζ_le_j : x_ / w ≤ N0 / D0 := by
     have hB0_lt : h * B0 < Hk := by
       dsimp only [B0, Hk]
@@ -732,56 +147,95 @@ theorem wallK1_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image 
       exact mul_lt_mul_of_pos_right hB0_lt hpos
     have : Hk * (u * j + n) < Hk * (u * ζ + n) := mul_lt_mul_of_pos_left (by nlinarith only [hc, hu_pos]) hHk_pos
     linarith only [h2, h3, this]
-  have hfar : u * N0 ≤ k * D0 := by
-    have hF_cr : g • X + e • Y_v = u • F := by
-      dsimp only [F, u, g, E, ε, u_of, g_of, E_of, eps_of]
-      ext i; simp only [PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
-      field_simp [hs1_ne, h1ck_ne]
-    have hf1 := hfar_raw hk_ge
-    change ⟪g • X + e • Y_v, g • X + e • Y_v⟫ ≤ k * ⟪g • X + e • Y_v, P⟫ at hf1
-    rw [hF_cr, real_inner_smul_left, real_inner_smul_right, real_inner_smul_left] at hf1
-    have hdiv := div_le_div_of_nonneg_right hf1 hYY_pos.le
-    have hL : u * (u * ⟪F, F⟫) / YY = u ^ 2 * N0 := by dsimp only [N0]; ring
-    have hRr : k * (u * ⟪F, P⟫) / YY = u * (k * D0) := by dsimp only [D0]; ring
-    have hmul : u * (u * N0) ≤ u * (k * D0) := by linarith only [hdiv, hL, hRr]
-    exact le_of_mul_le_mul_left hmul hu_pos
-  have hfar_proj : u * N_ ≤ k * D_ + x_ * (k * w - u * x_) := by
-    rw [hN0_eq, hD0_eq] at hfar; linarith only [hfar]
-  have hmov_raw : ⟪x 2 - x 1, X⟫ ≤ 0 := by
-    apply hAXn_raw
-    have hXY_eq : ⟪X, Y_v⟫ = ν * YY := hXY
-    rw [hXY_eq]; exact mul_nonpos_of_nonpos_of_nonneg hnu_neg.le hYY_pos.le
-  have hAX_exp : ⟪x 2 - x 1, X⟫ = (ε * (k * D0 - C * N0) - f * (k * w - (u - 2 * ε) * x_ - f)) * YY := by
-    have hF_lin : ⟪F, ε • F - f • Y_v⟫ = ε * ⟪F, F⟫ - f * x_ * YY := by
-      rw [inner_sub_right, real_inner_smul_right, real_inner_smul_right, hFY]; ring
-    have hP_lin : ⟪P, ε • F - f • Y_v⟫ = ε * ⟪F, P⟫ - f * w * YY := by
-      rw [inner_sub_right, real_inner_smul_right, real_inner_smul_right, real_inner_comm P F, hPY]; ring
-    have hY_lin : ⟪Y_v, ε • F - f • Y_v⟫ = (ε * x_ - f) * YY := by
-      rw [inner_sub_right, real_inner_smul_right, real_inner_smul_right,
-          show ⟪Y_v, F⟫ = x_ * YY by rw [real_inner_comm]; exact hFY,
-          show ⟪Y_v, Y_v⟫ = YY from rfl]; ring
-    have hA_exp : ⟪k • P - C • F - f • Y_v, ε • F - f • Y_v⟫ =
-        ε * (k * ⟪F, P⟫ - C * ⟪F, F⟫) - f * (k * w - (u - 2 * ε) * x_ - f) * YY := by
-      rw [inner_sub_left, inner_sub_left, real_inner_smul_left,
-          real_inner_smul_left, real_inner_smul_left, hP_lin, hF_lin, hY_lin]
-      dsimp only [C]; ring
-    rw [hA_eq, hX_eq, hA_exp]; dsimp only [D0, N0]; field_simp [hYY_ne]
-  have hmov_1 : ε * (k * D0 - C * N0) ≤ f * (k * w - (u - 2 * ε) * x_ - f) := by
-    rw [hAX_exp] at hmov_raw
-    by_contra hc; push Not at hc
-    linarith only [hmov_raw, mul_pos (sub_pos.mpr hc) hYY_pos]
-  have hmov_proj : k * D_ - C * N_ ≤ (E - x_) * (k * w - C * x_ - f) := by
-    have h1 := hmov_1
-    rw [hD0_eq, hN0_eq] at h1
-    have hmul : ε * (k * D_ - C * N_) ≤ ε * ((E - x_) * (k * w - C * x_ - f)) := by
-      have hid : ε * ((E - x_) * (k * w - C * x_ - f)) -
-          (f * (k * w - (u - 2 * ε) * x_ - f) - ε * (k * (x_ * w) - C * x_ ^ 2)) = 0 := by
-        rw [hf_eq]; dsimp only [C]; ring
-      linarith only [h1, hid]
-    exact le_of_mul_le_mul_left hmul hε_pos
-  -- (12): moving row upper bound on I = ε * (D0 / w) / w
-  set j0 := min (1 : ℝ) (k / u)
-  set b1 := max (k - u) 0
+  exact hζ_le_j
+
+set_option maxHeartbeats 1000000 in
+/-- The bounds `(18)`-`(21)` and `ε < 1/10` (a block of `wallK1_ofT`). -/
+private lemma k1w_eps_lt :
+    ∀ (x : Fin 7 → Euc(3)),
+    ∀ (N : NF29 x),
+    let a : ℝ := -N.a0
+    let b : ℝ := N.b0
+    let h : ℝ := N.h0
+    let c : ℝ := -N.a2
+    let e : ℝ := -N.b2
+    let k : ℝ := N.h2
+    (1 ≤ k) →
+    let s : ℝ := N.s
+    let t : ℝ := N.t
+    (Cvx a b h c e k s t) →
+    (0 < N.t * (-N.a2 - N.h2) - (N.s - 1) * -N.b2) →
+    (a * (k - 1) < k * (1 - h)) →
+    let g : ℝ := g_of c k
+    let ε : ℝ := eps_of s
+    let u : ℝ := u_of c k s
+    let C : ℝ := u - ε
+    let r : ℝ := r_of a h s
+    let R : ℝ := R_of a h s
+    let E : ℝ := E_of c e k s
+    let f : ℝ := f_of c e k
+    let δ : ℝ := del_of a b h c e k
+    let τ : ℝ := tau_of a b h c e k
+    let Δ : ℝ := k * R - u
+    let M : ℝ := k * R - C
+    let n : ℝ := 1 - k
+    (((1 + c - k) * (k * b + h * e) + e * (k * a - h * c)) * (h * c + a * n) ≤ (a - h) * ((1 + c - k) * (h * (1 + e) - k * (1 - b)) + e * (k * a - h * c))) →
+    let T : ℝ := R - Δ
+    let Hsc : ℝ := 1 - δ + h * f
+    let Hk : ℝ := k * (1 - δ) + h * f
+    (0 < s - 1) →
+    (s - 1 ≠ 0) →
+    (0 < ε) →
+    (0 < g) →
+    (1 + c - k ≠ 0) →
+    (0 < u) →
+    (0 < C) →
+    (0 < E) →
+    (0 < f) →
+    (f = ε * E) →
+    (1 < R) →
+    (0 < R) →
+    (a * ε = h * (R + ε)) →
+    (0 < δ) →
+    (0 < τ) →
+    (0 < Δ) →
+    (Δ < 1) →
+    (0 < T) →
+    (0 < M) →
+    (0 < 1 - Δ * E - k * τ) →
+    (0 < Hsc) →
+    (Hsc ≤ Hk) →
+    (0 < Hk) →
+    (h * R * f / ε + h * f ≤ Hsc) →
+    let YY : ℝ := ⟪x 5 - x 1, x 5 - x 1⟫
+    let X : Euc(3) := x 4 - x 1
+    let Y_v : Euc(3) := x 5 - x 1
+    let Z : Euc(3) := x 3 - x 1
+    let P : Euc(3) := x 3 - x 4
+    let ν : ℝ := ⟪X, Y_v⟫ / YY
+    let v : ℝ := ⟪Z, Y_v⟫ / YY
+    let w : ℝ := v - ν
+    let x_ : ℝ := (s - 1) * ν + E
+    let F : Euc(3) := (s - 1) • X + E • Y_v
+    let N0 : ℝ := ⟪F, F⟫ / YY
+    let D0 : ℝ := ⟪F, P⟫ / YY
+    (ν < 0) →
+    (w ≤ R * x_) →
+    (x_ + (t - E) ≤ w) →
+    (0 < w) →
+    (w / R ≤ x_) →
+    (a * v ≤ b) →
+    (0 < D0) →
+    (0 < N0) →
+    (N0 ≤ D0) →
+    (Hk * (u * x_ + n * w) ≤ h * M * (u * N0 + n * D0)) →
+    (x_ / w ≤ N0 / D0) →
+    (u * N0 ≤ k * D0) →
+    (ε * (k * D0 - C * N0) ≤ f * (k * w - (u - 2 * ε) * x_ - f)) →
+    let j0 : ℝ := min 1 (k / u)
+    let b1 : ℝ := max (k - u) 0
+    (j0 ≤ 1) ∧ (u * j0 ≤ k) ∧ (N0 / D0 ≤ j0) ∧ (k - C * j0 = j0 * (ε + b1)) ∧ (0 < k - C * j0) ∧ (ε * (D0 / w) / w ≤ max 0 (k - (u - 2 * ε) * (x_ / w)) ^ 2 / (4 * (k - C * (N0 / D0)))) ∧ (R / (R + ε) ≤ (k * (1 - δ + h * f - h * f) + h * f) / (k * Hsc) ∧ (k * (1 - δ + h * f - h * f) + h * f) / (k * Hsc) ≤ (k * (1 - δ + h * f - h * f) + h * f) * (R - (k * R - u)) * min 1 (k / u) / (Hsc * (u * min 1 (k / u) + (1 - k)))) ∧ (4 * R * (R + ε) * (ε + b1) ≤ (Δ + ε) * (Δ + 2 * ε) ^ 2) ∧ (ε < (k - Δ / R) * (R - 1)) ∧ (h * f ≤ ε / R) ∧ (ε < 1 / 10) := by
+  intro x N a b h c e k hk_ge s t H hgn1 hAK' g ε u C r R E f δ τ Δ M n hFar' T Hsc Hk hs1_pos hs1_ne hε_pos hg_pos h1ck_ne hu_pos hC_pos hE_pos hf_pos hf_eq hR_lb hR_pos hR_eq hδ_pos hτ_pos hΔ_pos hΔ_lt1 hT_pos hM_pos hOS_scaled hH_pos hHk_ge_H hHk_pos hH_lb YY X Y_v Z P ν v w x_ F N0 D0 hnu_neg hax_ub hax_lb hw_pos hx_lb hav_le hD0_pos hN0_pos hN0_le_D0 hDQ hζ_le_j hfar hmov_1 j0 b1
   have hj0_le1 : j0 ≤ 1 := min_le_left _ _
   have huj0_le_k : u * j0 ≤ k := by
     have : j0 ≤ k / u := min_le_right _ _
@@ -965,37 +419,123 @@ theorem wallK1_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image 
   have hε_lt01 : ε < (1 : ℝ) / 10 :=
     k1_eps_lt_01 H.hh hf_pos hR_lb hε_pos hk_ge hu_pos rfl hΔ_pos hΔ_lt1 rfl hT_pos rfl
       h19 h20a h20b h21 h18
-  -- Step 2: (8) + (14) + (27) + (28) → k1_bootstrap → (30)!
-  have hscale8 : ∀ {p : ℝ}, p = D0 / w →
-      ε * (R * (N0 / D0) - 1) * p ≥ S * τ * p + w * (R * (x_ / w) - 1) * (1 + ε * (x_ / w)) := by
-    intro p hp
-    have hRstar_eq : Rstar_of a b h c e k s = R + S * τ := by
-      unfold Rstar_of
-      change (R * (1 + f) + ε * τ) / (1 + f - τ) = R + (R + ε) / (1 + f - τ) * τ
-      have hd : 1 + f - τ ≠ 0 := by linarith only [hτ_lt]
-      field_simp [hd]; ring
-    have hQR' : (R + S * τ) * D0 ≤ L0 := by
-      have hdiv := div_le_div_of_nonneg_right hQR hYY_pos.le
-      rw [hRstar_eq] at hdiv
-      have hL : (R + S * τ) * ⟪F, P⟫ / YY = (R + S * τ) * D0 := by dsimp only [D0]; ring
-      rwa [hL] at hdiv
-    have hZV_raw' : L0 - R * D0 + σ * (w + ε * x_) ≤ ε * (R * N0 - D0) := by
-      rw [hL0_eq, hD0_eq, hN0_eq]
-      have h3 : w ^ 2 - R * (x_ * w) + ε * (x_ * w - R * x_ ^ 2) + σ * (w + ε * x_) = 0 := by
-        dsimp only [σ]; ring
-      linarith only [hL_ub, h3]
-    have hcomb : S * τ * D0 + σ * (w + ε * x_) ≤ ε * (R * N0 - D0) := by linarith only [hQR', hZV_raw']
-    have hdiv := div_le_div_of_nonneg_right hcomb hw_pos.le
-    rw [hp]
-    have hL : (S * τ * D0 + σ * (w + ε * x_)) / w = S * τ * (D0 / w) + w * (R * (x_ / w) - 1) * (1 + ε * (x_ / w)) := by
-      dsimp only [σ]; field_simp [hw_pos.ne']
-    have hRr : ε * (R * N0 - D0) / w = ε * (R * (N0 / D0) - 1) * (D0 / w) := by
-      field_simp [hw_pos.ne', hD0_pos.ne']
-    linarith only [hdiv, hL, hRr]
-  obtain ⟨hτ_ub, hδ_lt_ε⟩ :=
-    k1_delta_lt (S := S) (δ := δ) H.hh hh1 hε_pos hR_pos hR_lb hw_pos
-      hD0_pos hax_ub hN0_le_D0 rfl hτ_lt hf_pos
-      (by dsimp only [τ, tau_of, δ, del_of]; field_simp [H.hh.ne']) hhf_le (hscale8 rfl)
+  exact ⟨hj0_le1, huj0_le_k, hj_le_j0, hkCj0_eq, hkCj0, hAX, hlam17, h18, h19, hhf_le, hε_lt01⟩
+
+set_option maxHeartbeats 1000000 in
+/-- The bootstrap: ranges of `ε`, `a`, `R`, `k` (a block of `wallK1_ofT`). -/
+private lemma k1w_boot_bounds :
+    ∀ (x : Fin 7 → Euc(3)),
+    ∀ (N : NF29 x),
+    let a : ℝ := -N.a0
+    let b : ℝ := N.b0
+    let h : ℝ := N.h0
+    let c : ℝ := -N.a2
+    let e : ℝ := -N.b2
+    let k : ℝ := N.h2
+    (1 ≤ k) →
+    let s : ℝ := N.s
+    let t : ℝ := N.t
+    (t < 1) →
+    (Cvx a b h c e k s t) →
+    (h < a) →
+    (a < 28) →
+    (a * (k - 1) < k * (1 - h)) →
+    let g : ℝ := g_of c k
+    let ε : ℝ := eps_of s
+    let u : ℝ := u_of c k s
+    let C : ℝ := u - ε
+    let R : ℝ := R_of a h s
+    let E : ℝ := E_of c e k s
+    let f : ℝ := f_of c e k
+    let δ : ℝ := del_of a b h c e k
+    let τ : ℝ := tau_of a b h c e k
+    let Δ : ℝ := k * R - u
+    let M : ℝ := k * R - C
+    let n : ℝ := 1 - k
+    let T : ℝ := R - Δ
+    let Hsc : ℝ := 1 - δ + h * f
+    let Hk : ℝ := k * (1 - δ) + h * f
+    let S : ℝ := (R + ε) / (1 + f - τ)
+    let p0 : ℝ := (1 + f - (t - E)) / (1 + ε)
+    let lam1 : ℝ := 1 + ε
+    (s - 1 ≠ 0) →
+    (0 < ε) →
+    (0 < g) →
+    (1 + c - k ≠ 0) →
+    (0 < u) →
+    (0 < C) →
+    (0 < E) →
+    (0 < f) →
+    (f = ε * E) →
+    (1 < R) →
+    (0 < R) →
+    (a * ε = h * (R + ε)) →
+    (0 < t - E) →
+    (0 < τ) →
+    (0 < Δ) →
+    (Δ < 1) →
+    (0 < T) →
+    (0 < M) →
+    (τ < 1 + f) →
+    (0 < S) →
+    (0 < p0) →
+    (0 < Hsc) →
+    (Hsc ≤ Hk) →
+    (0 < Hk) →
+    (h * R * f / ε + h * f ≤ Hsc) →
+    let YY : ℝ := ⟪x 5 - x 1, x 5 - x 1⟫
+    (0 < YY) →
+    (YY ≠ 0) →
+    let X : Euc(3) := x 4 - x 1
+    let Y_v : Euc(3) := x 5 - x 1
+    let Z : Euc(3) := x 3 - x 1
+    let P : Euc(3) := x 3 - x 4
+    let ν : ℝ := ⟪X, Y_v⟫ / YY
+    let v : ℝ := ⟪Z, Y_v⟫ / YY
+    let w : ℝ := v - ν
+    let x_ : ℝ := (s - 1) * ν + E
+    let F : Euc(3) := (s - 1) • X + E • Y_v
+    let N0 : ℝ := ⟪F, F⟫ / YY
+    let D0 : ℝ := ⟪F, P⟫ / YY
+    let σ : ℝ := R * x_ - w
+    let z_val : ℝ := 1 - δ - h * σ
+    (⟪X, Y_v⟫ = ν * YY) →
+    (X = ε • F - f • Y_v) →
+    (⟪x 0 - x 1, Y_v⟫ / YY = z_val) →
+    ((1 / h) • (x 0 - x 1 - (⟪x 0 - x 1, Y_v⟫ / YY) • Y_v) = P - R • F + σ • Y_v) →
+    (-N.a0 * N.h0 * -⟪x 4 - x 1, (1 / N.h0) • (x 0 - x 1 - (⟪x 0 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫) • (x 5 - x 1))⟫ ≤ (1 - ⟪x 0 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫) * (N.b0 * ⟪x 5 - x 1, x 5 - x 1⟫ - -N.a0 * ⟪x 4 - x 1, x 5 - x 1⟫)) →
+    (w ≤ R * x_) →
+    (x_ + (t - E) ≤ w) →
+    (0 < x_) →
+    (0 < w) →
+    (w / R ≤ x_) →
+    (w ≤ 1 / a) →
+    (D0 ≥ p0 * w) →
+    (N0 ≤ p0 * w) →
+    (0 < D0) →
+    (0 < N0) →
+    (∀ (α β γ : ℝ), ⟪F, α • P + β • F + γ • Y_v⟫ = α * ⟪F, P⟫ + β * ⟪F, F⟫ + γ * x_ * YY) →
+    (∀ (α β γ : ℝ), ⟪Y_v, α • P + β • F + γ • Y_v⟫ = (α * w + β * x_ + γ) * YY) →
+    (0 < R * N0 - D0) →
+    (Hk * (u * x_ + n * w) ≤ h * M * (u * N0 + n * D0)) →
+    (x_ / w ≤ N0 / D0) →
+    let j0 : ℝ := min 1 (k / u)
+    let b1 : ℝ := max (k - u) 0
+    (j0 ≤ 1) →
+    (u * j0 ≤ k) →
+    (N0 / D0 ≤ j0) →
+    (k - C * j0 = j0 * (ε + b1)) →
+    (0 < k - C * j0) →
+    (ε * (D0 / w) / w ≤ max 0 (k - (u - 2 * ε) * (x_ / w)) ^ 2 / (4 * (k - C * (N0 / D0)))) →
+    (R / (R + ε) ≤ (k * (1 - δ + h * f - h * f) + h * f) / (k * Hsc) ∧ (k * (1 - δ + h * f - h * f) + h * f) / (k * Hsc) ≤ (k * (1 - δ + h * f - h * f) + h * f) * (R - (k * R - u)) * min 1 (k / u) / (Hsc * (u * min 1 (k / u) + (1 - k)))) →
+    (4 * R * (R + ε) * (ε + b1) ≤ (Δ + ε) * (Δ + 2 * ε) ^ 2) →
+    (ε < (k - Δ / R) * (R - 1)) →
+    (ε < 1 / 10) →
+    (∀ {p : ℝ}, p = D0 / w → ε * (R * (N0 / D0) - 1) * p ≥ S * τ * p + w * (R * (x_ / w) - 1) * (1 + ε * (x_ / w))) →
+    (τ ≤ ε * (R - 1) * (1 + f) / (R * (1 + ε))) →
+    (δ < ε) →
+    (326 / 10000 < ε) ∧ (ε < 42 / 1000) ∧ (224 / 10 < a) ∧ (R < 22 / 10) ∧ (k < 1031 / 1000) := by
+  intro x N a b h c e k hk_ge s t ht H hha ha_lt28 hAK' g ε u C R E f δ τ Δ M n T Hsc Hk S p0 lam1 hs1_ne hε_pos hg_pos h1ck_ne hu_pos hC_pos hE_pos hf_pos hf_eq hR_lb hR_pos hR_eq hJ_pos hτ_pos hΔ_pos hΔ_lt1 hT_pos hM_pos hτ_lt hS_pos hp0_pos hH_pos hHk_ge_H hHk_pos hH_lb YY hYY_pos hYY_ne X Y_v Z P ν v w x_ F N0 D0 σ z_val hXY hX_eq hz_eq hV_eq hperp_raw hax_ub hax_lb hx_pos hw_pos hx_lb hw_ub hF_Y_raw hN0_le hD0_pos hN0_pos hF_lin hY_lin hRN0_D0_pos hDQ hζ_le_j j0 b1 hj0_le1 huj0_le_k hj_le_j0 hkCj0_eq hkCj0 hAX hlam17 h18 h19 hε_lt01 hscale8 hτ_ub hδ_lt_ε
   have hj0_p : 0 < j0 := lt_min one_pos (div_pos H.hk hu_pos)
   have huj0n_p : 0 < u * j0 + n := by
     rcases le_or_gt u k with huk | hku
@@ -1134,6 +674,614 @@ theorem wallK1_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image 
     k1_boot_band H.ha ha_lt28 H.hh hε_pos hε_lt01 hR_lb hk_ge hΔ_pos hΔ_lt1
       hb1_nn hb1_le_Δ hR_ge_db hf_pos hf_le_ε_b hJ_pos (by linarith only [hax_lb, hx_pos, hw_ub])
       hJ_R_b hR_eq hAK' h27 hδ_le_b h1δ_ae_b h28_raw
+  exact ⟨hε_lb_b, hε_ub_b, ha_lb_b, hR_ub_b, hk_ub_b⟩
+
+set_option maxHeartbeats 1000000 in
+/-- Basic Gram inequalities of `F`, `P`, `Y` (a block of `wallK1_ofT`). -/
+private lemma k1w_gram_basic :
+    ∀ (x : Fin 7 → Euc(3)),
+    ∀ (N : NF29 x),
+    (StageGDomain N) →
+    let c : ℝ := -N.a2
+    let e : ℝ := -N.b2
+    let k : ℝ := N.h2
+    let s : ℝ := N.s
+    let t : ℝ := N.t
+    let ε : ℝ := eps_of s
+    let E : ℝ := E_of c e k s
+    let f : ℝ := f_of c e k
+    let p0 : ℝ := (1 + f - (t - E)) / (1 + ε)
+    let lam1 : ℝ := 1 + ε
+    (s - 1 ≠ 0) →
+    (0 < ε) →
+    (f = ε * E) →
+    (0 < t - E) →
+    (0 < p0) →
+    let YY : ℝ := ⟪x 5 - x 1, x 5 - x 1⟫
+    (0 < YY) →
+    (YY ≠ 0) →
+    let X : Euc(3) := x 4 - x 1
+    let Y_v : Euc(3) := x 5 - x 1
+    let Z : Euc(3) := x 3 - x 1
+    let P : Euc(3) := x 3 - x 4
+    (⟪x 5 - x 6, P⟫ ≤ 0) →
+    let ν : ℝ := ⟪X, Y_v⟫ / YY
+    let v : ℝ := ⟪Z, Y_v⟫ / YY
+    let w : ℝ := v - ν
+    let x_ : ℝ := (s - 1) * ν + E
+    let F : Euc(3) := (s - 1) • X + E • Y_v
+    let B : Euc(3) := F - x_ • Y_v
+    let N0 : ℝ := ⟪F, F⟫ / YY
+    let D0 : ℝ := ⟪F, P⟫ / YY
+    let N_ : ℝ := ⟪B, B⟫ / YY
+    (⟪Y_v, P⟫ = w * YY) →
+    (⟪F, Y_v⟫ = x_ * YY) →
+    (N0 = N_ + x_ ^ 2) →
+    (X = ε • F - f • Y_v) →
+    (x 6 - x 1 = lam1 • F + (t - E - f) • Y_v) →
+    (⟪x 4 - x 6, x 5 - x 6⟫ ≤ 0) →
+    (x_ + (t - E) ≤ w) →
+    (0 < x_) →
+    (0 < w) →
+    (D0 ≥ p0 * w) ∧ (N0 ≤ p0 * w) ∧ (0 < N_) ∧ (0 < D0) ∧ (0 < N0) ∧ (N0 ≤ D0) ∧ (∀ (α β γ : ℝ), ⟪F, α • P + β • F + γ • Y_v⟫ = α * ⟪F, P⟫ + β * ⟪F, F⟫ + γ * x_ * YY) ∧ (∀ (α β γ : ℝ), ⟪Y_v, α • P + β • F + γ • Y_v⟫ = (α * w + β * x_ + γ) * YY) := by
+  intro x N hD c e k s t ε E f p0 lam1 hs1_ne hε_pos hf_eq hJ_pos hp0_pos YY hYY_pos hYY_ne X Y_v Z P hCP_raw ν v w x_ F B N0 D0 N_ hYP hFY hN0_eq hX_eq hQ_eq hBC_raw hax_lb hx_pos hw_pos
+  -- Core Gram inequalities
+  have hF_Y_raw : D0 ≥ p0 * w := by
+    have hYQ : Y_v - (x 6 - x 1) = lam1 • (p0 • Y_v - F) := by
+      rw [hQ_eq]
+      have : 1 - (t - E - f) = lam1 * p0 := by
+        dsimp only [p0, lam1]; field_simp [(by linarith only [hε_pos] : 1 + ε ≠ 0)]; ring
+      calc Y_v - (lam1 • F + (t - E - f) • Y_v)
+          = (1 - (t - E - f)) • Y_v - lam1 • F := by module
+        _ = (lam1 * p0) • Y_v - lam1 • F := by rw [this]
+        _ = lam1 • (p0 • Y_v - F) := by module
+    have hCP' : ⟪Y_v - (x 6 - x 1), P⟫ ≤ 0 := by
+      rw [show Y_v - (x 6 - x 1) = x 5 - x 6 by dsimp only [Y_v]; module]; exact hCP_raw
+    rw [hYQ, real_inner_smul_left, inner_sub_left, real_inner_smul_left, hYP] at hCP'
+    have hle : p0 * w * YY - ⟪F, P⟫ ≤ 0 := by
+      by_contra hc; push Not at hc
+      linarith only [hCP', mul_pos (show 0 < lam1 by dsimp only [lam1]; linarith only [hε_pos]) hc]
+    have hdiv := div_le_div_of_nonneg_right (show p0 * w * YY ≤ ⟪F, P⟫ by linarith only [hle]) hYY_pos.le
+    rw [mul_div_cancel_right₀ _ hYY_ne] at hdiv; exact hdiv
+  have hN0_le : N0 ≤ p0 * w := by
+    have hXQ : x 4 - x 6 = -F - (t - E) • Y_v := by
+      have : x 4 - x 6 = X - (x 6 - x 1) := by dsimp only [X]; module
+      rw [this, hX_eq, hQ_eq]
+      have h1 : ε - lam1 = -1 := by dsimp only [lam1]; ring
+      have h2 : -f - (t - E - f) = -(t - E) := by ring
+      calc ε • F - f • Y_v - (lam1 • F + (t - E - f) • Y_v)
+          = (ε - lam1) • F + (-f - (t - E - f)) • Y_v := by module
+        _ = -F - (t - E) • Y_v := by rw [h1, h2]; module
+    have hYQ : x 5 - x 6 = lam1 • (p0 • Y_v - F) := by
+      rw [show x 5 - x 6 = Y_v - (x 6 - x 1) by dsimp only [Y_v]; module, hQ_eq]
+      have : 1 - (t - E - f) = lam1 * p0 := by
+        dsimp only [p0, lam1]; field_simp [(by linarith only [hε_pos] : 1 + ε ≠ 0)]; ring
+      calc Y_v - (lam1 • F + (t - E - f) • Y_v)
+          = (1 - (t - E - f)) • Y_v - lam1 • F := by module
+        _ = (lam1 * p0) • Y_v - lam1 • F := by rw [this]
+        _ = lam1 • (p0 • Y_v - F) := by module
+    have hYF : ⟪Y_v, F⟫ = x_ * YY := by rw [real_inner_comm]; exact hFY
+    have h_ex : ⟪-F - (t - E) • Y_v, lam1 • (p0 • Y_v - F)⟫ =
+        lam1 * (⟪F, F⟫ - ((p0 - (t - E)) * x_ + p0 * (t - E)) * YY) := by
+      calc ⟪-F - (t - E) • Y_v, lam1 • (p0 • Y_v - F)⟫
+          = lam1 * (⟪-F - (t - E) • Y_v, p0 • Y_v⟫ - ⟪-F - (t - E) • Y_v, F⟫) := by
+            rw [real_inner_smul_right, inner_sub_right]
+        _ = lam1 * (p0 * (-⟪F, Y_v⟫ - (t - E) * YY) - (-⟪F, F⟫ - (t - E) * ⟪Y_v, F⟫)) := by
+            rw [real_inner_smul_right,
+                show ⟪-F - (t - E) • Y_v, Y_v⟫ = -⟪F, Y_v⟫ - (t - E) * YY by
+                  rw [inner_sub_left, inner_neg_left, real_inner_smul_left],
+                show ⟪-F - (t - E) • Y_v, F⟫ = -⟪F, F⟫ - (t - E) * ⟪Y_v, F⟫ by
+                  rw [inner_sub_left, inner_neg_left, real_inner_smul_left]]
+        _ = lam1 * (⟪F, F⟫ - ((p0 - (t - E)) * x_ + p0 * (t - E)) * YY) := by
+            rw [hFY, hYF]; change lam1 * (p0 * (-(x_ * YY) - (t - E) * YY) - (-⟪F, F⟫ - (t - E) * (x_ * YY))) = _; ring
+    rw [hXQ, hYQ, h_ex] at hBC_raw
+    have hle : ⟪F, F⟫ ≤ ((p0 - (t - E)) * x_ + p0 * (t - E)) * YY := by
+      have h1 : lam1 * (⟪F, F⟫ - ((p0 - (t - E)) * x_ + p0 * (t - E)) * YY) ≤ 0 := by linarith only [hBC_raw]
+      have : ⟪F, F⟫ - ((p0 - (t - E)) * x_ + p0 * (t - E)) * YY ≤ 0 := by
+        by_contra hc; push Not at hc
+        linarith only [h1, mul_pos (show 0 < lam1 by dsimp only [lam1]; linarith only [hε_pos]) hc]
+      linarith only [this]
+    have hdiv := div_le_div_of_nonneg_right hle hYY_pos.le
+    rw [mul_div_cancel_right₀ _ hYY_ne] at hdiv
+    have hstep : (p0 - (t - E)) * x_ + p0 * (t - E) ≤ p0 * w := by
+      have hJ_le_w : t - E ≤ w := by linarith only [hax_lb, hx_pos]
+      rcases le_or_gt 0 (p0 - (t - E)) with hpos_p | hneg_p
+      · have h1 : (p0 - (t - E)) * x_ ≤ (p0 - (t - E)) * (w - (t - E)) :=
+          mul_le_mul_of_nonneg_left (by linarith only [hax_lb]) hpos_p
+        nlinarith only [h1, hJ_pos, hJ_le_w]
+      · have h1 : (p0 - (t - E)) * x_ < 0 := mul_neg_of_neg_of_pos hneg_p hx_pos
+        nlinarith only [h1, hp0_pos, hJ_le_w]
+    dsimp only [N0]; exact hdiv.trans hstep
+  have hB_ne : B ≠ 0 := by
+    intro hB0
+    have hX_par : X = ν • Y_v := by
+      have h1 : F = x_ • Y_v := sub_eq_zero.mp hB0
+      rw [hX_eq, h1, smul_smul, ← sub_smul]
+      congr 1; rw [hf_eq]; dsimp only [x_, ε, eps_of]; field_simp [hs1_ne]; ring
+    have hdet0 : det3 N.E₁ N.E₂ N.E₃ = 0 := by
+      have hXE : X = N.E₁ := by dsimp only [X]; rw [N.x4, N.x1]; simp only [nfP]; module
+      have hYE : Y_v = N.E₂ := by dsimp only [Y_v]; rw [N.x5, N.x1]; simp only [nfP]; module
+      rw [← hXE, ← hYE, hX_par]
+      simp only [det3, cross, EuclideanSpace.inner_eq_star_dotProduct, dotProduct, Fin.sum_univ_three,
+        star_trivial, PiLp.smul_apply, smul_eq_mul, Matrix.cons_val_zero, Matrix.cons_val_one,
+        Matrix.cons_val]; ring
+    exact N.hD hdet0
+  have hN_pos : 0 < N_ := div_pos (real_inner_self_pos.2 hB_ne) hYY_pos
+  have hD0_pos : 0 < D0 := lt_of_lt_of_le (mul_pos hp0_pos hw_pos) hF_Y_raw
+  have hN0_pos : 0 < N0 := by rw [hN0_eq]; exact add_pos_of_pos_of_nonneg hN_pos (sq_nonneg x_)
+  have hN0_le_D0 : N0 ≤ D0 := hN0_le.trans hF_Y_raw
+  have hD0_le_p0 : D0 ≥ p0 * w := hF_Y_raw
+  have hF_lin : ∀ α β γ : ℝ, ⟪F, α • P + β • F + γ • Y_v⟫ = α * ⟪F, P⟫ + β * ⟪F, F⟫ + γ * x_ * YY := by
+    intro α β γ
+    rw [inner_add_right, inner_add_right, real_inner_smul_right, real_inner_smul_right,
+        real_inner_smul_right, hFY]; ring
+  have hY_lin : ∀ α β γ : ℝ, ⟪Y_v, α • P + β • F + γ • Y_v⟫ = (α * w + β * x_ + γ) * YY := by
+    intro α β γ
+    have hYF : ⟪Y_v, F⟫ = x_ * YY := by rw [real_inner_comm]; exact hFY
+    rw [inner_add_right, inner_add_right, real_inner_smul_right, real_inner_smul_right,
+        real_inner_smul_right, hYP, hYF, show ⟪Y_v, Y_v⟫ = YY from rfl]; ring
+  -- Z.V ≤ 0 and (O - Y).P ≥ 0 give L bounds (5)
+  exact ⟨hF_Y_raw, hN0_le, hN_pos, hD0_pos, hN0_pos, hN0_le_D0, hF_lin, hY_lin⟩
+
+set_option maxHeartbeats 1000000 in
+/-- Gram bounds on `L` and `N ≤ w` (a block of `wallK1_ofT`). -/
+private lemma k1w_gram_L :
+    ∀ (x : Fin 7 → Euc(3)),
+    ∀ (N : NF29 x),
+    let a : ℝ := -N.a0
+    let b : ℝ := N.b0
+    let h : ℝ := N.h0
+    let c : ℝ := -N.a2
+    let e : ℝ := -N.b2
+    let k : ℝ := N.h2
+    let s : ℝ := N.s
+    let t : ℝ := N.t
+    (t < 1) →
+    (Cvx a b h c e k s t) →
+    let ε : ℝ := eps_of s
+    let r : ℝ := r_of a h s
+    let R : ℝ := R_of a h s
+    let E : ℝ := E_of c e k s
+    let f : ℝ := f_of c e k
+    let δ : ℝ := del_of a b h c e k
+    let τ : ℝ := tau_of a b h c e k
+    let lam1 : ℝ := 1 + ε
+    (s - 1 ≠ 0) →
+    (0 < ε) →
+    (f = ε * E) →
+    (0 < t - E) →
+    (0 < τ) →
+    let YY : ℝ := ⟪x 5 - x 1, x 5 - x 1⟫
+    (0 < YY) →
+    (YY ≠ 0) →
+    let X : Euc(3) := x 4 - x 1
+    let Y_v : Euc(3) := x 5 - x 1
+    let Z : Euc(3) := x 3 - x 1
+    let P : Euc(3) := x 3 - x 4
+    (⟪x 5 - x 6, P⟫ ≤ 0) →
+    let ν : ℝ := ⟪X, Y_v⟫ / YY
+    let v : ℝ := ⟪Z, Y_v⟫ / YY
+    let w : ℝ := v - ν
+    let x_ : ℝ := (s - 1) * ν + E
+    let F : Euc(3) := (s - 1) • X + E • Y_v
+    let B : Euc(3) := F - x_ • Y_v
+    let H_ : Euc(3) := P - w • Y_v
+    let N0 : ℝ := ⟪F, F⟫ / YY
+    let D0 : ℝ := ⟪F, P⟫ / YY
+    let L0 : ℝ := ⟪P, P⟫ / YY
+    let N_ : ℝ := ⟪B, B⟫ / YY
+    let D_ : ℝ := ⟪B, H_⟫ / YY
+    let L_ : ℝ := ⟪H_, H_⟫ / YY
+    let σ : ℝ := R * x_ - w
+    (ν < 0) →
+    (⟪X, Y_v⟫ = ν * YY) →
+    (⟪P, Y_v⟫ = w * YY) →
+    (⟪Y_v, P⟫ = w * YY) →
+    (⟪B, Y_v⟫ = 0) →
+    (F = B + x_ • Y_v) →
+    (N0 = N_ + x_ ^ 2) →
+    (D0 = D_ + x_ * w) →
+    (L0 = L_ + w ^ 2) →
+    (X = ε • F - f • Y_v) →
+    (Z = P + ε • F - f • Y_v) →
+    (x 0 - x 1 = h • P - r • F + (1 - δ) • Y_v) →
+    (x 6 - x 1 = lam1 • F + (t - E - f) • Y_v) →
+    ((1 / h) • (x 0 - x 1 - (⟪x 0 - x 1, Y_v⟫ / YY) • Y_v) = P - R • F + σ • Y_v) →
+    (0 ≤ ⟪x 0 - x 5, x 3 - x 4⟫) →
+    (⟪x 3 - x 1, (1 / N.h0) • (x 0 - x 1 - (⟪x 0 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫) • (x 5 - x 1))⟫ ≤ 0) →
+    (⟪x 4 - x 1, (1 / N.h0) • (x 0 - x 1 - (⟪x 0 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫) • (x 5 - x 1))⟫ < 0) →
+    (⟪x 4 - x 6, x 5 - x 6⟫ ≤ 0) →
+    (x_ + (t - E) ≤ w) →
+    (0 < x_) →
+    (0 < w) →
+    (0 ≤ σ) →
+    (∀ (α β γ : ℝ), ⟪F, α • P + β • F + γ • Y_v⟫ = α * ⟪F, P⟫ + β * ⟪F, F⟫ + γ * x_ * YY) →
+    (∀ (α β γ : ℝ), ⟪Y_v, α • P + β • F + γ • Y_v⟫ = (α * w + β * x_ + γ) * YY) →
+    (L_ ≤ R * D_ + ε * (R * N_ - D_)) ∧ (R * D_ + (σ + τ) * w ≤ L_) ∧ (D_ ≤ R * N_) ∧ (x 4 - x 6 = -B + -(x_ + (t - E)) • Y_v) ∧ (0 < R * N0 - D0) ∧ (N_ ≤ w) := by
+  intro x N a b h c e k s t ht H ε r R E f δ τ lam1 hs1_ne hε_pos hf_eq hJ_pos hτ_pos YY hYY_pos hYY_ne X Y_v Z P hCP_raw ν v w x_ F B H_ N0 D0 L0 N_ D_ L_ σ hnu_neg hXY hPY hYP hBY hF_eq hN0_eq hD0_eq hL0_eq hX_eq hZ_eq hO_eq hQ_eq hV_eq hEP_raw hZV_raw hXV_raw hBC_raw hax_lb hx_pos hw_pos hσ_nn hF_lin hY_lin
+  have hL_ub : L_ ≤ R * D_ + ε * (R * N_ - D_) := by
+    have hP_lin : ∀ α β γ : ℝ, ⟪P, α • P + β • F + γ • Y_v⟫ = α * ⟪P, P⟫ + β * ⟪F, P⟫ + γ * w * YY := by
+      intro α β γ
+      rw [inner_add_right, inner_add_right, real_inner_smul_right, real_inner_smul_right,
+          real_inner_smul_right, real_inner_comm P F, hPY]; ring
+    have h1 : ⟪Z, (1 : ℝ) • P + (-R) • F + σ • Y_v⟫ ≤ 0 := by
+      have : (1 : ℝ) • P + (-R) • F + σ • Y_v = P - R • F + σ • Y_v := by module
+      rw [this, ← hV_eq]; exact hZV_raw
+    have hexp : ⟪Z, (1 : ℝ) • P + (-R) • F + σ • Y_v⟫ =
+        ⟪P, P⟫ - R * ⟪F, P⟫ + ε * (⟪F, P⟫ - R * ⟪F, F⟫) + σ * (w + ε * x_) * YY := by
+      rw [hZ_eq, inner_sub_left, inner_add_left, real_inner_smul_left, real_inner_smul_left,
+          hP_lin, hF_lin, hY_lin]
+      dsimp only [σ]; ring
+    rw [hexp] at h1
+    have hdiv := div_le_div_of_nonneg_right h1 hYY_pos.le
+    rw [zero_div] at hdiv
+    have h2 : L0 - R * D0 + ε * (D0 - R * N0) + σ * (w + ε * x_) ≤ 0 := by
+      have h3 : (⟪P, P⟫ - R * ⟪F, P⟫ + ε * (⟪F, P⟫ - R * ⟪F, F⟫) + σ * (w + ε * x_) * YY) / YY =
+          L0 - R * D0 + ε * (D0 - R * N0) + σ * (w + ε * x_) := by
+        dsimp only [L0, D0, N0]; field_simp [hYY_ne]
+      linarith only [hdiv, h3]
+    rw [hL0_eq, hD0_eq, hN0_eq] at h2
+    have h3 : w ^ 2 - R * (x_ * w) + ε * (x_ * w - R * x_ ^ 2) + σ * (w + ε * x_) = 0 := by
+      dsimp only [σ]; ring
+    linarith only [h2, h3]
+  have hL_lb : R * D_ + (σ + τ) * w ≤ L_ := by
+    have h1 : 0 ≤ ⟪(x 0 - x 1) - Y_v, P⟫ := by
+      rw [show (x 0 - x 1) - Y_v = x 0 - x 5 by dsimp only [Y_v]; module]; exact hEP_raw
+    rw [hO_eq, inner_sub_left, inner_add_left, inner_sub_left, real_inner_smul_left,
+        real_inner_smul_left, real_inner_smul_left, hYP] at h1
+    have hdiv := div_le_div_of_nonneg_right h1 hYY_pos.le
+    rw [zero_div] at hdiv
+    have h2 : 0 ≤ h * L0 - r * D0 - δ * w := by
+      dsimp only [L0, D0]
+      have h3 : (h * ⟪P, P⟫ - r * ⟪F, P⟫ + (1 - δ) * (w * YY) - w * YY) / YY =
+          h * (⟪P, P⟫ / YY) - r * (⟪F, P⟫ / YY) - δ * w := by
+        field_simp [hYY_ne]; ring
+      linarith only [hdiv, h3]
+    have h3 : R * D0 + τ * w ≤ L0 := by
+      have hmul : h * (R * D0 + τ * w) ≤ h * L0 := by
+        have : h * (R * D0 + τ * w) = r * D0 + δ * w := by
+          dsimp only [R, r, τ, δ, R_of, r_of, tau_of, del_of]; field_simp [H.hh.ne']
+        linarith only [h2, this]
+      exact le_of_mul_le_mul_left hmul H.hh
+    rw [hL0_eq, hD0_eq] at h3
+    have h4 : R * (x_ * w) - w ^ 2 = σ * w := by dsimp only [σ]; ring
+    linarith only [h3, h4]
+  have hD_le_RN : D_ ≤ R * N_ := by
+    have : 0 ≤ ε * (R * N_ - D_) := by linarith only [hL_lb, hL_ub, mul_nonneg (by linarith only [hσ_nn, hτ_pos] : 0 ≤ σ + τ) hw_pos.le]
+    have : 0 ≤ R * N_ - D_ := nonneg_of_mul_nonneg_right this hε_pos
+    linarith only [this]
+  have hXQ' : x 4 - x 6 = -B + (-(x_ + (t - E))) • Y_v := by
+    have : x 4 - x 6 = X - (x 6 - x 1) := by dsimp only [X]; module
+    rw [this, hX_eq, hQ_eq, hF_eq]
+    have h1' : ε - lam1 = -1 := by dsimp only [lam1]; ring
+    have h2' : -f - (t - E - f) = -(t - E) := by ring
+    calc ε • (B + x_ • Y_v) - f • Y_v - (lam1 • (B + x_ • Y_v) + (t - E - f) • Y_v)
+        = (ε - lam1) • B + ((ε - lam1) * x_ + (-f - (t - E - f))) • Y_v := by module
+      _ = -B + (-(x_ + (t - E))) • Y_v := by rw [h1', h2']; module
+  have hRN0_D0_pos : 0 < R * N0 - D0 := by
+    have h1 : ⟪X, (1 : ℝ) • P + (-R) • F + σ • Y_v⟫ < 0 := by
+      have : (1 : ℝ) • P + (-R) • F + σ • Y_v = P - R • F + σ • Y_v := by module
+      rw [this, ← hV_eq]; exact hXV_raw
+    have hexp : ⟪X, (1 : ℝ) • P + (-R) • F + σ • Y_v⟫ =
+        ε * (⟪F, P⟫ - R * ⟪F, F⟫ + σ * x_ * YY) := by
+      rw [hX_eq, inner_sub_left, real_inner_smul_left, real_inner_smul_left, hF_lin, hY_lin]
+      dsimp only [σ]; ring
+    rw [hexp] at h1
+    have hdiv := div_lt_div_of_pos_right h1 hYY_pos
+    rw [zero_div] at hdiv
+    have h2 : ε * (D0 - R * N0) < 0 := by
+      have h3 : ε * (⟪F, P⟫ - R * ⟪F, F⟫ + σ * x_ * YY) / YY =
+          ε * (D0 - R * N0 + σ * x_) := by
+        dsimp only [D0, N0]; field_simp [hYY_ne]
+      have h4 : ε * (D0 - R * N0 + σ * x_) < 0 := by linarith only [hdiv, h3]
+      have : 0 ≤ ε * (σ * x_) := mul_nonneg hε_pos.le (mul_nonneg hσ_nn hx_pos.le)
+      linarith only [h4, this]
+    have : D0 - R * N0 < 0 := by
+      by_contra hc; push Not at hc; linarith only [h2, mul_nonneg hε_pos.le hc]
+    linarith only [this]
+  have hN_le_w : N_ ≤ w := by
+    have h1 : ⟪Y_v - (x 6 - x 1), P⟫ ≤ 0 := by
+      rw [show Y_v - (x 6 - x 1) = x 5 - x 6 by dsimp only [Y_v]; module]; exact hCP_raw
+    have hCY : 1 - (⟪x 6 - x 1, Y_v⟫ / YY) < lam1 := by
+      have hQY : ⟪x 6 - x 1, Y_v⟫ / YY = s * ν + t := by
+        have hQ0 : x 6 - x 1 = s • X + t • Y_v := by
+          dsimp only [X, Y_v]; rw [N.x6, N.x1, N.x4, N.x5]; simp only [nfP]; module
+        rw [hQ0, inner_add_left, real_inner_smul_left, real_inner_smul_left, hXY,
+            show ⟪Y_v, Y_v⟫ = YY from rfl]; field_simp [hYY_ne]
+      have hν_lb : -ε ≤ ν := by
+        have h1' : -E ≤ (s - 1) * ν := by dsimp only [x_] at hx_pos; linarith only [hx_pos]
+        have hE_lt1 : E < 1 := by linarith only [hJ_pos, ht]
+        have hmul := mul_le_mul_of_nonneg_left h1' (show 0 ≤ ε by exact hε_pos.le)
+        have hs' : ε * ((s - 1) * ν) = ν := by dsimp only [ε, eps_of]; field_simp [hs1_ne]
+        have : -ε * E ≤ ν := by linarith only [hmul, hs', hf_eq]
+        nlinarith only [this, hE_lt1, hε_pos]
+      rw [hQY]; dsimp only [lam1]
+      have : s * ν + t = (t - E) + x_ + ν := by dsimp only [x_]; ring
+      linarith only [this, hJ_pos, hx_pos, hν_lb]
+    have h2 : lam1 * N_ ≤ w * (1 - ⟪x 6 - x 1, Y_v⟫ / YY) := by
+      have hBC := hBC_raw
+      have hYB : ⟪Y_v, B⟫ = 0 := by rw [real_inner_comm]; exact hBY
+      have hQY_eq : ⟪x 6 - x 1, Y_v⟫ / YY = lam1 * x_ + (t - E - f) := by
+        rw [hQ_eq, hF_eq, inner_add_left, real_inner_smul_left, real_inner_smul_left,
+            inner_add_left, real_inner_smul_left, hBY, show ⟪Y_v, Y_v⟫ = YY from rfl]
+        field_simp [hYY_ne]; ring
+      have hYQ' : x 5 - x 6 = (-lam1) • B + (1 - ⟪x 6 - x 1, Y_v⟫ / YY) • Y_v := by
+        have : x 5 - x 6 = Y_v - (x 6 - x 1) := by dsimp only [Y_v]; module
+        rw [this, hQY_eq, hQ_eq, hF_eq]; module
+      have hexp : ⟪-B + (-(x_ + (t - E))) • Y_v, (-lam1) • B + (1 - ⟪x 6 - x 1, Y_v⟫ / YY) • Y_v⟫ =
+          lam1 * ⟪B, B⟫ - (x_ + (t - E)) * (1 - ⟪x 6 - x 1, Y_v⟫ / YY) * YY := by
+        rw [inner_add_left, inner_add_right, inner_add_right, inner_neg_left,
+            real_inner_smul_left, real_inner_smul_right, real_inner_smul_right,
+            real_inner_smul_left, real_inner_smul_right, real_inner_smul_right, inner_neg_left,
+            hBY, hYB, show ⟪Y_v, Y_v⟫ = YY from rfl]; ring
+      rw [hXQ', hYQ', hexp] at hBC
+      have hdiv := div_le_div_of_nonneg_right hBC hYY_pos.le
+      rw [zero_div] at hdiv
+      have h3 : lam1 * N_ ≤ (x_ + (t - E)) * (1 - ⟪x 6 - x 1, Y_v⟫ / YY) := by
+        dsimp only [N_]
+        have : (lam1 * ⟪B, B⟫ - (x_ + (t - E)) * (1 - ⟪x 6 - x 1, Y_v⟫ / YY) * YY) / YY =
+            lam1 * (⟪B, B⟫ / YY) - (x_ + (t - E)) * (1 - ⟪x 6 - x 1, Y_v⟫ / YY) := by
+          field_simp [hYY_ne]
+        linarith only [hdiv, this]
+      have h1Q_nn : 0 ≤ 1 - ⟪x 6 - x 1, Y_v⟫ / YY := by
+        have hQY_eq2 : ⟪x 6 - x 1, Y_v⟫ / YY = s * ν + t := by
+          have hQ0 : x 6 - x 1 = s • X + t • Y_v := by
+            dsimp only [X, Y_v]; rw [N.x6, N.x1, N.x4, N.x5]; simp only [nfP]; module
+          rw [hQ0, inner_add_left, real_inner_smul_left, real_inner_smul_left, hXY,
+              show ⟪Y_v, Y_v⟫ = YY from rfl]; field_simp [hYY_ne]
+        rw [hQY_eq2]; nlinarith only [H.hs, hnu_neg, ht]
+      exact h3.trans (mul_le_mul_of_nonneg_right hax_lb h1Q_nn)
+    have hlam_p : 0 < lam1 := by dsimp only [lam1]; linarith only [hε_pos]
+    have : lam1 * N_ ≤ lam1 * w := h2.trans (by linarith only [mul_le_mul_of_nonneg_left hCY.le hw_pos.le])
+    exact le_of_mul_le_mul_left this hlam_p
+  exact ⟨hL_ub, hL_lb, hD_le_RN, hXQ', hRN0_D0_pos, hN_le_w⟩
+
+set_option maxHeartbeats 1000000 in
+/-- The `(DQ)`, `(O-A).P` and `M p ≤ B0` rows (a block of `wallK1_ofT`). -/
+private lemma k1w_rows :
+    ∀ (x : Fin 7 → Euc(3)),
+    ∀ (N : NF29 x),
+    let a : ℝ := -N.a0
+    let b : ℝ := N.b0
+    let h : ℝ := N.h0
+    let c : ℝ := -N.a2
+    let e : ℝ := -N.b2
+    let k : ℝ := N.h2
+    let s : ℝ := N.s
+    let t : ℝ := N.t
+    (Cvx a b h c e k s t) →
+    (h < k) →
+    let ε : ℝ := eps_of s
+    let u : ℝ := u_of c k s
+    let C : ℝ := u - ε
+    let r : ℝ := r_of a h s
+    let R : ℝ := R_of a h s
+    let E : ℝ := E_of c e k s
+    let f : ℝ := f_of c e k
+    let δ : ℝ := del_of a b h c e k
+    let τ : ℝ := tau_of a b h c e k
+    let M : ℝ := k * R - C
+    let n : ℝ := 1 - k
+    let Hk : ℝ := k * (1 - δ) + h * f
+    let B0 : ℝ := 1 - δ + f
+    (0 < τ) →
+    let YY : ℝ := ⟪x 5 - x 1, x 5 - x 1⟫
+    (0 < YY) →
+    (YY ≠ 0) →
+    let X : Euc(3) := x 4 - x 1
+    let Y_v : Euc(3) := x 5 - x 1
+    let Z : Euc(3) := x 3 - x 1
+    let P : Euc(3) := x 3 - x 4
+    let ν : ℝ := ⟪X, Y_v⟫ / YY
+    let v : ℝ := ⟪Z, Y_v⟫ / YY
+    let w : ℝ := v - ν
+    let x_ : ℝ := (s - 1) * ν + E
+    let F : Euc(3) := (s - 1) • X + E • Y_v
+    let B : Euc(3) := F - x_ • Y_v
+    let H_ : Euc(3) := P - w • Y_v
+    let N0 : ℝ := ⟪F, F⟫ / YY
+    let D0 : ℝ := ⟪F, P⟫ / YY
+    let L0 : ℝ := ⟪P, P⟫ / YY
+    let D_ : ℝ := ⟪B, H_⟫ / YY
+    let L_ : ℝ := ⟪H_, H_⟫ / YY
+    let σ : ℝ := R * x_ - w
+    let z_val : ℝ := 1 - δ - h * σ
+    (⟪P, Y_v⟫ = w * YY) →
+    (⟪Y_v, P⟫ = w * YY) →
+    (⟪F, Y_v⟫ = x_ * YY) →
+    (D0 = D_ + x_ * w) →
+    (L0 = L_ + w ^ 2) →
+    (Z = P + ε • F - f • Y_v) →
+    (x 2 - x 1 = k • P - C • F - f • Y_v) →
+    (x 0 - x 1 = h • P - r • F + (1 - δ) • Y_v) →
+    (0 ≤ ⟪x 0 - x 2, x 3 - x 4⟫) →
+    (0 ≤ ⟪x 2 - x 3, QQ x N.h0 N.h2⟫) →
+    (0 < w) →
+    (∀ (α β γ : ℝ), ⟪F, α • P + β • F + γ • Y_v⟫ = α * ⟪F, P⟫ + β * ⟪F, F⟫ + γ * x_ * YY) →
+    (R * D_ + (σ + τ) * w ≤ L_) →
+    (Hk * (u * x_ + n * w) ≤ h * M * (u * N0 + n * D0)) ∧ ((r - C) * D_ + (k - h) * L_ ≤ (z_val - (k * w - C * x_ - f)) * w) ∧ (M * (D0 / w) ≤ B0) := by
+  intro x N a b h c e k s t H hhk ε u C r R E f δ τ M n Hk B0 hτ_pos YY hYY_pos hYY_ne X Y_v Z P ν v w x_ F B H_ N0 D0 L0 D_ L_ σ z_val hPY hYP hFY hD0_eq hL0_eq hZ_eq hA_eq hO_eq hOAP_raw hDQ_raw hw_pos hF_lin hL_lb
+  -- DQ row (9), (O-A).P (10), moving row (12), far row (2)
+  have hDQ : Hk * (u * x_ + n * w) ≤ h * M * (u * N0 + n * D0) := by
+    have hAZ : x 2 - x 3 = (-u) • F - n • P := by
+      rw [show x 2 - x 3 = (x 2 - x 1) - Z by dsimp only [Z]; module, hA_eq, hZ_eq]
+      have h1 : k - 1 = -n := by dsimp only [n]; ring
+      have h2 : -C - ε = -u := by dsimp only [C]; ring
+      calc k • P - C • F - f • Y_v - (P + ε • F - f • Y_v)
+          = (-C - ε) • F + (k - 1) • P := by module
+        _ = (-u) • F - n • P := by rw [h1, h2]; module
+    have hQ_vec : QQ x h k = (-h * M) • F + Hk • Y_v := by
+      unfold QQ
+      rw [show x 0 - x 1 = h • P - r • F + (1 - δ) • Y_v from hO_eq,
+          show x 2 - x 1 = k • P - C • F - f • Y_v from hA_eq]
+      have h1 : k * (-r) - h * (-C) = -h * M := by
+        dsimp only [M, R, r, R_of, r_of]; field_simp [H.hh.ne']; ring
+      have h2 : k * (1 - δ) - h * (-f) = Hk := by dsimp only [Hk]; ring
+      calc k • (h • P - r • F + (1 - δ) • Y_v) - h • (k • P - C • F - f • Y_v)
+          = (k * (-r) - h * (-C)) • F + (k * (1 - δ) - h * (-f)) • Y_v := by module
+        _ = (-h * M) • F + Hk • Y_v := by rw [h1, h2]
+    have hF_lin : ∀ β γ : ℝ, ⟪F, β • F + γ • Y_v⟫ = β * ⟪F, F⟫ + γ * x_ * YY := by
+      intro β γ; rw [inner_add_right, real_inner_smul_right, real_inner_smul_right, hFY]; ring
+    have hP_lin : ∀ β γ : ℝ, ⟪P, β • F + γ • Y_v⟫ = β * ⟪F, P⟫ + γ * w * YY := by
+      intro β γ; rw [inner_add_right, real_inner_smul_right, real_inner_smul_right, real_inner_comm P F, hPY]; ring
+    rw [hAZ, hQ_vec, inner_sub_left, real_inner_smul_left, real_inner_smul_left, hF_lin, hP_lin] at hDQ_raw
+    have hdiv := div_le_div_of_nonneg_right hDQ_raw hYY_pos.le
+    rw [zero_div] at hdiv
+    have h3 : ((-u) * (-h * M * ⟪F, F⟫ + Hk * x_ * YY) - n * (-h * M * ⟪F, P⟫ + Hk * w * YY)) / YY =
+        h * M * (u * N0 + n * D0) - Hk * (u * x_ + n * w) := by
+      dsimp only [N0, D0]; field_simp [hYY_ne]; ring
+    linarith only [hdiv, h3]
+  have hOAP_proj : (r - C) * D_ + (k - h) * L_ ≤ (z_val - (k * w - C * x_ - f)) * w := by
+    rw [show x 0 - x 2 = (x 0 - x 1) - (x 2 - x 1) by module, hO_eq, hA_eq] at hOAP_raw
+    rw [show (h • P - r • F + (1 - δ) • Y_v) - (k • P - C • F - f • Y_v) =
+        (-(k - h)) • P + (-(r - C)) • F + (1 - δ + f) • Y_v by module,
+        inner_add_left, inner_add_left, real_inner_smul_left, real_inner_smul_left,
+        real_inner_smul_left, hYP] at hOAP_raw
+    have hdiv := div_le_div_of_nonneg_right hOAP_raw hYY_pos.le
+    rw [zero_div] at hdiv
+    have h2 : (r - C) * D0 + (k - h) * L0 ≤ B0 * w := by
+      dsimp only [D0, L0, B0]
+      have h3 : (-(k - h) * ⟪P, P⟫ + -(r - C) * ⟪F, P⟫ + (1 - δ + f) * (w * YY)) / YY =
+          B0 * w - ((r - C) * (⟪F, P⟫ / YY) + (k - h) * (⟪P, P⟫ / YY)) := by
+        dsimp only [B0]; field_simp [hYY_ne]; ring
+      linarith only [hdiv, h3]
+    rw [hD0_eq, hL0_eq] at h2
+    have hid : B0 * w - ((r - C) * (x_ * w) + (k - h) * w ^ 2) = (z_val - (k * w - C * x_ - f)) * w := by
+      dsimp only [B0, z_val, σ, R, r, R_of, r_of]; field_simp [H.hh.ne']; ring
+    linarith only [h2, hid]
+  have hMp : M * (D0 / w) ≤ B0 := by
+    rw [show x 0 - x 2 = (x 0 - x 1) - (x 2 - x 1) by module, hO_eq, hA_eq] at hOAP_raw
+    rw [show (h • P - r • F + (1 - δ) • Y_v) - (k • P - C • F - f • Y_v) =
+        (-(k - h)) • P + (-(r - C)) • F + (1 - δ + f) • Y_v by module,
+        inner_add_left, inner_add_left, real_inner_smul_left, real_inner_smul_left,
+        real_inner_smul_left, hYP] at hOAP_raw
+    have hdiv := div_le_div_of_nonneg_right hOAP_raw hYY_pos.le
+    rw [zero_div] at hdiv
+    have h2 : (r - C) * D0 + (k - h) * L0 ≤ B0 * w := by
+      dsimp only [D0, L0, B0]
+      have h3 : (-(k - h) * ⟪P, P⟫ + -(r - C) * ⟪F, P⟫ + (1 - δ + f) * (w * YY)) / YY =
+          B0 * w - ((r - C) * (⟪F, P⟫ / YY) + (k - h) * (⟪P, P⟫ / YY)) := by
+        dsimp only [B0]; field_simp [hYY_ne]; ring
+      linarith only [hdiv, h3]
+    have h3 : R * D0 ≤ L0 := by
+      have : R * D0 ≤ R * D0 + τ * w := le_add_of_nonneg_right (mul_nonneg hτ_pos.le hw_pos.le)
+      have h1 : R * D0 + τ * w ≤ L0 := by
+        rw [hL0_eq, hD0_eq]
+        have h4 : R * (x_ * w) - w ^ 2 = σ * w := by dsimp only [σ]; ring
+        linarith only [hL_lb, h4]
+      exact this.trans h1
+    have h4 : M * D0 ≤ B0 * w := by
+      have h5 : (r - C) * D0 + (k - h) * (R * D0) ≤ (r - C) * D0 + (k - h) * L0 := by
+        have := mul_le_mul_of_nonneg_left h3 (show 0 ≤ k - h by linarith only [hhk])
+        linarith only [this]
+      have h6 : (r - C) * D0 + (k - h) * (R * D0) = M * D0 := by
+        dsimp only [M, R, r, R_of, r_of]; field_simp [H.hh.ne']; ring
+      linarith only [h2, h5, h6]
+    have : M * (D0 / w) = M * D0 / w := by ring
+    rw [this]; exact (div_le_iff₀ hw_pos).mpr h4
+  exact ⟨hDQ, hOAP_proj, hMp⟩
+
+set_option maxHeartbeats 1000000 in
+/-- Final hypotheses of `k1_needle_close` (a block of `wallK1_ofT`). -/
+private lemma k1w_close :
+    ∀ (x : Fin 7 → Euc(3)),
+    ∀ (N : NF29 x),
+    (IsNopert (image x univ)) →
+    let a : ℝ := -N.a0
+    let b : ℝ := N.b0
+    let h : ℝ := N.h0
+    let c : ℝ := -N.a2
+    let e : ℝ := -N.b2
+    let k : ℝ := N.h2
+    (1 ≤ k) →
+    let s : ℝ := N.s
+    (1 < s) →
+    let t : ℝ := N.t
+    (t < 1) →
+    (Cvx a b h c e k s t) →
+    (Lt N a b h c e k s t) →
+    (h ≤ 1) →
+    (a < 28) →
+    let ε : ℝ := eps_of s
+    let u : ℝ := u_of c k s
+    let C : ℝ := u - ε
+    let r : ℝ := r_of a h s
+    let R : ℝ := R_of a h s
+    let E : ℝ := E_of c e k s
+    let f : ℝ := f_of c e k
+    let δ : ℝ := del_of a b h c e k
+    let τ : ℝ := tau_of a b h c e k
+    let Δ : ℝ := k * R - u
+    let T : ℝ := R - Δ
+    let lam1 : ℝ := 1 + ε
+    (0 < s - 1) →
+    (s - 1 ≠ 0) →
+    (0 < ε) →
+    (k < c) →
+    (f = ε * E) →
+    (1 < R) →
+    (0 < R) →
+    (a * ε = h * (R + ε)) →
+    (0 < t - E) →
+    (0 < δ) →
+    (0 < τ) →
+    (Δ < 1) →
+    (0 < T) →
+    let YY : ℝ := ⟪x 5 - x 1, x 5 - x 1⟫
+    (0 < YY) →
+    (YY ≠ 0) →
+    let X : Euc(3) := x 4 - x 1
+    let Y_v : Euc(3) := x 5 - x 1
+    let Z : Euc(3) := x 3 - x 1
+    let P : Euc(3) := x 3 - x 4
+    (⟪x 5 - x 6, P⟫ ≤ 0) →
+    let ν : ℝ := ⟪X, Y_v⟫ / YY
+    let v : ℝ := ⟪Z, Y_v⟫ / YY
+    let w : ℝ := v - ν
+    let x_ : ℝ := (s - 1) * ν + E
+    let F : Euc(3) := (s - 1) • X + E • Y_v
+    let B : Euc(3) := F - x_ • Y_v
+    let H_ : Euc(3) := P - w • Y_v
+    let D0 : ℝ := ⟪F, P⟫ / YY
+    let N_ : ℝ := ⟪B, B⟫ / YY
+    let D_ : ℝ := ⟪B, H_⟫ / YY
+    let L_ : ℝ := ⟪H_, H_⟫ / YY
+    let σ : ℝ := R * x_ - w
+    let z_val : ℝ := 1 - δ - h * σ
+    (ν < 0) →
+    (⟪X, Y_v⟫ = ν * YY) →
+    (⟪Y_v, P⟫ = w * YY) →
+    (⟪B, Y_v⟫ = 0) →
+    (F = B + x_ • Y_v) →
+    (P = H_ + w • Y_v) →
+    (D0 = D_ + x_ * w) →
+    (X = ε • F - f • Y_v) →
+    (x 6 - x 1 = lam1 • F + (t - E - f) • Y_v) →
+    (0 ≤ ⟪x 3 - x 6, x 5 - x 1⟫) →
+    (⟪x 4 - x 6, x 5 - x 6⟫ ≤ 0) →
+    (w ≤ R * x_) →
+    (x_ + (t - E) ≤ w) →
+    (0 < w) →
+    (v ≤ 1 / a) →
+    (0 ≤ σ) →
+    (z_val ≤ 1) →
+    (w ≤ 1 / a) →
+    (0 < N_) →
+    (L_ ≤ R * D_ + ε * (R * N_ - D_)) →
+    (R * D_ + (σ + τ) * w ≤ L_) →
+    (D_ ≤ R * N_) →
+    (x 4 - x 6 = -B + -(x_ + (t - E)) • Y_v) →
+    (N_ ≤ w) →
+    ((r - C) * D_ + (k - h) * L_ ≤ (z_val - (k * w - C * x_ - f)) * w) →
+    (u * N_ ≤ k * D_ + x_ * (k * w - u * x_)) →
+    (k * D_ - C * N_ ≤ (E - x_) * (k * w - C * x_ - f)) →
+    (326 / 10000 < ε) →
+    (ε < 42 / 1000) →
+    (224 / 10 < a) →
+    (R < 22 / 10) →
+    (k < 1031 / 1000) →
+    False := by
+  intro x N hN a b h c e k hk_ge s hs1 t ht H LtN hh1 ha_lt28 ε u C r R E f δ τ Δ T lam1 hs1_pos hs1_ne hε_pos hck hf_eq hR_lb hR_pos hR_eq hJ_pos hδ_pos hτ_pos hΔ_lt1 hT_pos YY hYY_pos hYY_ne X Y_v Z P hCP_raw ν v w x_ F B H_ D0 N_ D_ L_ σ z_val hnu_neg hXY hYP hBY hF_eq hP_H hD0_eq hX_eq hQ_eq hUY_raw hBC_raw hax_ub hax_lb hw_pos hv_le hσ_nn hz_le1 hw_ub hN_pos hL_ub hL_lb hD_le_RN hXQ' hN_le_w hOAP_proj hfar_proj hmov_proj hε_lb_b hε_ub_b ha_lb_b hR_ub_b hk_ub_b
   -- (31)-(33) bounds for k1_needle_close via (Y - Q).P ≤ 0 and (X - Q).(Y - Q) ≤ 0
   have hQY_eq2 : ⟪x 6 - x 1, Y_v⟫ / YY = s * ν + t := by
     have hQ0 : x 6 - x 1 = s • X + t • Y_v := by
@@ -1231,5 +1379,487 @@ theorem wallK1_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image 
     hDw_lb_b
     hN_le_w ⟨hN_pos, hD_pos_b, hN_le_D_b, hD_le_RN, hRD_le_L_b, hL_ub⟩
     hfar_proj hmov_proj hOAP_proj hXP_b hΔ_lt1 hT_pos hz_lb_b hv_le
+
+set_option maxHeartbeats 3000000 in
+/-- **`wallK1_ofT`** (`HT505b`, `A198` §2): proves `WallK1.WallK1NT N` (i.e. `N.h2 < 1`
+    on the main side, off the two ties) from root-level hypotheses ONLY, without the tie guard
+    `t c ≠ s e`. -/
+theorem wallK1_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x))
+    (hD : StageGDomain N) (ht : N.t < 1)
+    (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N)
+    (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+      (1 - N.t) * (N.h2 * -N.a0 - N.h0 * -N.a2) < N.s * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0)))
+    (hGN : WallA185.WallGNN N)
+    (hUU : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+      0 ≤ (1 - N.t) * (-N.a0 * (1 + -N.a2 - N.h2)) +
+        N.s * (-N.b2 * (-N.a0 - N.h0) - N.h0 * (1 + -N.a2 - N.h2)))
+    (hK2S : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+      (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
+        N.h0 < N.h2 * -N.a0 - N.h0 * -N.a2 ∧
+          (N.h2 < 1 → N.h2 * N.b0 + N.h0 * -N.b2 < N.h2 * -N.a0 - N.h0 * -N.a2 ∧ -N.a2 < -N.a0))
+    (hSZS : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+      (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
+        1 ≤ N.h2 → N.h2 * -N.a0 - N.h0 * -N.a2 < N.h0 * N.s)
+    (hFar : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+      (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
+        1 ≤ N.h2 → ((1 + -N.a2 - N.h2) * (N.h2 * N.b0 + N.h0 * -N.b2) + -N.b2 * (N.h2 * -N.a0 - N.h0 * -N.a2)) *
+            (N.h0 * -N.a2 + -N.a0 * (1 - N.h2)) ≤
+          (-N.a0 - N.h0) * ((1 + -N.a2 - N.h2) * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0)) +
+            -N.b2 * (N.h2 * -N.a0 - N.h0 * -N.a2)))
+    (hδ_of : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+      (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
+        0 < 1 - N.b0 - (-N.a0 - N.h0) / (1 + -N.a2 - N.h2) * -N.b2)
+    (hCR : CoreRows.CoreRowsNT N)
+    (hPV : PerpV.WallPerpVNT N)
+    (hBK1 : BranchK1.WallBranchK1NT N)
+    (hAK : WallAK.WallAKNT N)
+    (hA28 : WallA28.WallA28NT N) :
+    WallK1NT N := by
+  intro hs1 hq hJ hm1ne
+  by_contra hk_ge; push Not at hk_ge
+  set a := -N.a0; set b := N.b0; set h := N.h0
+  set c := -N.a2; set e := -N.b2; set k := N.h2
+  set s := N.s; set t := N.t
+  have H : Cvx a b h c e k s t := cvx_of N hD.ha2 hD.hb0
+  have LtN : Lt N a b h c e k s t := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+  have hh1 : h ≤ 1 := Minimality.SlabH0.h0_le_one N hN hD
+  have hhk : h < k := Edge34.hk_of H hh1 hq
+  have hha : h < a := hA.ha (by linarith only [hq]) hhk
+  have ha_lt28 : a < 28 := hA28 hs1 hq hJ hm1ne
+  have hHM : k * b + h * e < a * e + b * c := by
+    have := hMH hs1.le (by linarith) hhk; linarith [mul_comm b k]
+  have hordS : (1 - t) * (k * a - h * c) < s * (k * b + h * e - k + h) := by
+    have := hOS hs1.le hq hJ; linarith
+  have hCP_raw := WallGN.CP_nonpos N hN hD.hOB LtN H hs1 hhk hha hHM hordS
+  obtain ⟨hgn1, hgn2⟩ := hGN hs1 hq hJ
+  have hK_gt_h : h < k * a - h * c := (hK2S hs1 hq hJ hm1ne).1
+  have hSZ : k * a - h * c < h * s := hSZS hs1 hq hJ hm1ne hk_ge
+  have hFar' := hFar hs1 hq hJ hm1ne hk_ge
+  have hOS' : (1 - t) * (k * a - h * c) < s * (h * (1 + e) - k * (1 - b)) :=
+    hOS hs1.le hq hJ
+  have hAK_pair := hAK hs1 hq hJ hm1ne hk_ge
+  have hAK' : a * (k - 1) < k * (1 - h) := hAK_pair.2
+  have hh_lt1 : h < 1 := by
+    have h1 : 0 ≤ a * (k - 1) := mul_nonneg H.ha.le (by linarith only [hk_ge])
+    nlinarith only [hAK', h1, H.hk]
+  -- Scaled A198 letters
+  set g := g_of c k
+  set ε := eps_of s
+  set u := u_of c k s
+  set C := u - ε
+  set r := r_of a h s
+  set R := R_of a h s
+  set E := E_of c e k s
+  set f := f_of c e k
+  set δ := del_of a b h c e k
+  set τ := tau_of a b h c e k
+  set Δ := k * R - u
+  set M := k * R - C
+  set n := 1 - k
+  set T := R - Δ
+  set Hsc := 1 - δ + h * f
+  set Hk := k * (1 - δ) + h * f
+  set B0 := 1 - δ + f
+  set S := (R + ε) / (1 + f - τ)
+  set p0 := (1 + f - (t - E)) / (1 + ε)
+  set lam1 := 1 + ε
+  have hs1_pos : 0 < s - 1 := by linarith only [hs1]
+  have hs1_ne : s - 1 ≠ 0 := hs1_pos.ne'
+  have hε_pos : 0 < ε := by dsimp only [ε, eps_of]; positivity
+  have hck : k < c := by
+    have h1 : 0 < (s - 1) * e := mul_pos hs1_pos H.he
+    have h2 : 0 < t * (c - k) := by linarith only [hgn1, h1]
+    linarith only [pos_of_mul_pos_right h2 H.ht.le]
+  have hg_pos : 0 < g := by dsimp only [g, g_of]; linarith only [hck]
+  have h1ck_ne : 1 + c - k ≠ 0 := by linarith only [hck]
+  have hu_pos : 0 < u := mul_pos hg_pos hε_pos
+  have hC_pos : 0 < C := by
+    dsimp only [C, u, ε, u_of, g_of, eps_of]
+    have : (1 + c - k) * (1 / (s - 1)) - 1 / (s - 1) = (c - k) * (1 / (s - 1)) := by ring
+    rw [this]; exact mul_pos (by linarith only [hck]) (by positivity)
+  have hE_pos : 0 < E := div_pos H.he hu_pos
+  have hf_pos : 0 < f := div_pos H.he hg_pos
+  have hf_eq : f = ε * E := by
+    dsimp only [f, E, ε, f_of, E_of, u_of, g_of, eps_of]; field_simp [h1ck_ne, hs1_ne]
+  have hR_lb : 1 < R := by
+    dsimp only [R, r, ε, R_of, r_of, eps_of]
+    rw [one_lt_div H.hh, show (a - h) * (1 / (s - 1)) = (a - h) / (s - 1) by ring, lt_div_iff₀ hs1_pos]
+    linarith only [hgn2]
+  have hR_pos : 0 < R := by linarith only [hR_lb]
+  have hR_eq : a * ε = h * (R + ε) := by
+    dsimp only [R, r, ε, R_of, r_of, eps_of]; field_simp [H.hh.ne', hs1_ne]; ring
+  have hJ_pos : 0 < t - E := by
+    dsimp only [E, u, g, ε, E_of, u_of, g_of, eps_of]
+    have hu' : 0 < (1 + c - k) * (1 / (s - 1)) := mul_pos hg_pos hε_pos
+    rw [sub_pos, div_lt_iff₀ hu']
+    have : t * ((1 + c - k) * (1 / (s - 1))) = (t * (c - k) + t) / (s - 1) := by
+      field_simp [hs1_ne]; ring
+    rw [this, lt_div_iff₀ hs1_pos]; linarith only [hgn1, H.ht]
+  have hδ_pos : 0 < δ := by
+    have := hδ_of hs1 hq hJ hm1ne
+    dsimp only [δ, del_of, g_of]
+    have hmul : (a - h) * e / (1 + c - k) = (a - h) / (1 + c - k) * e := by ring
+    linarith only [this, hmul]
+  have hτ_pos : 0 < τ := div_pos hδ_pos H.hh
+  have hΔ_pos : 0 < Δ := by
+    have hK_eq : k * a - h * c = h * (1 + g * (k * R / u - 1)) := by
+      dsimp only [R, r, u, g, ε, R_of, r_of, u_of, g_of, eps_of]
+      field_simp [H.hh.ne', hs1_ne, h1ck_ne]; ring
+    have hp1 : 0 < h * (g * (k * R / u - 1)) := by linarith only [hK_gt_h, hK_eq]
+    have hp2 : 0 < k * R / u - 1 := pos_of_mul_pos_right (pos_of_mul_pos_right hp1 H.hh.le) hg_pos.le
+    have hu_lt : u < k * R := (one_lt_div hu_pos).mp (by linarith only [hp2])
+    dsimp only [Δ]; linarith only [hu_lt]
+  have hΔ_lt1 : Δ < 1 := by
+    have hSZ_eq : h * s - (k * a - h * c) = h * (s - 1) * (1 - Δ) := by
+      dsimp only [Δ, R, r, u, g, ε, R_of, r_of, u_of, g_of, eps_of]
+      field_simp [H.hh.ne', hs1_ne, h1ck_ne]; ring
+    have hpos : 0 < h * (s - 1) * (1 - Δ) := by linarith only [hSZ, hSZ_eq]
+    have : 0 < 1 - Δ := pos_of_mul_pos_right hpos (mul_pos H.hh hs1_pos).le
+    linarith only [this]
+  have hT_pos : 0 < T := by dsimp only [T]; linarith only [hR_lb, hΔ_lt1]
+  have hM_pos : 0 < M := by dsimp only [M, C]; linarith only [hΔ_pos, hε_pos]
+  have hOS_scaled : 0 < 1 - Δ * E - k * τ := by
+    have h1 : 0 < h * (1 + e) - k * (1 - b) :=
+      pos_of_mul_pos_right (lt_of_le_of_lt (mul_nonneg (by linarith only [ht]) (by linarith only [hK_gt_h, H.hh])) hOS') H.hs.le
+    have h2 : h * (1 + e) - k * (1 - b) = h * (1 - Δ * E - k * τ) := by
+      dsimp only [Δ, R, r, u, g, ε, E, τ, δ, R_of, r_of, u_of, g_of, eps_of, E_of, tau_of, del_of]
+      field_simp [H.hh.ne', hs1_ne, h1ck_ne]; ring
+    exact pos_of_mul_pos_right (by linarith only [h1, h2]) H.hh.le
+  have hτ_lt : τ < 1 + f := by
+    have h4 : k * τ < 1 := by linarith only [hOS_scaled, mul_pos hΔ_pos hE_pos]
+    have h5 : τ < 1 := by nlinarith only [h4, hk_ge, hτ_pos]
+    linarith only [h5, hf_pos]
+  have hS_pos : 0 < S := div_pos (by linarith only [hR_pos, hε_pos]) (by linarith only [hτ_lt])
+  have hp0_pos : 0 < p0 := by
+    dsimp only [p0]; apply div_pos _ (by linarith only [hε_pos])
+    have hE_lt1 : E < 1 := by linarith only [hJ_pos, ht]
+    linarith only [ht, hf_pos, hE_pos]
+  have hH_pos : 0 < Hsc := by
+    have h1δ : 0 < 1 - δ := by
+      dsimp only [δ, del_of, g_of]
+      have : 0 < (a - h) * e / (1 + c - k) := div_pos (mul_pos (by linarith only [hha]) H.he) hg_pos
+      linarith only [H.hb, this]
+    dsimp only [Hsc]; linarith only [h1δ, mul_pos H.hh hf_pos]
+  have hHk_ge_H : Hsc ≤ Hk := by
+    have h1δ : 0 < 1 - δ := by
+      dsimp only [δ, del_of, g_of]
+      have : 0 < (a - h) * e / (1 + c - k) := div_pos (mul_pos (by linarith only [hha]) H.he) hg_pos
+      linarith only [H.hb, this]
+    dsimp only [Hsc, Hk]; nlinarith only [hk_ge, h1δ]
+  have hHk_pos : 0 < Hk := lt_of_lt_of_le hH_pos hHk_ge_H
+  have hH_lb : h * R * f / ε + h * f ≤ Hsc := by
+    have h1 : h * R * f / ε = (a - h) * e / (1 + c - k) := by
+      dsimp only [R, r, ε, f, R_of, r_of, eps_of, f_of, g_of]
+      field_simp [H.hh.ne', hs1_ne, h1ck_ne]
+    dsimp only [Hsc, δ, del_of, g_of]
+    rw [h1]; linarith only [H.hb]
+  -- Extract WallQuadRow: R* * ⟪F, P⟫ ≤ ⟪P, P⟫
+  have hQR := wallQuadRow_ofT N hN hD ht hA hGN hUU hK2S
+    (fun hs' hq' hJ' hm1' => by
+      have := hδ_of hs' hq' hJ' hm1'
+      dsimp only [del_of, g_of]
+      linarith only [this, show (-N.a0 - N.h0) * -N.b2 / (1 + -N.a2 - N.h2) =
+        (-N.a0 - N.h0) / (1 + -N.a2 - N.h2) * -N.b2 by ring])
+    (fun _ _ _ _ => hh_lt1) hs1 hq hJ hm1ne hτ_lt
+  -- Geometry setup
+  set YY := ⟪x 5 - x 1, x 5 - x 1⟫
+  have hYY_pos : 0 < YY := real_inner_self_pos.2 (sub_ne_zero.2 (N.inj.ne (by decide)))
+  have hYY_ne : YY ≠ 0 := hYY_pos.ne'
+  set X := x 4 - x 1; set Y_v := x 5 - x 1; set Z := x 3 - x 1; set P := x 3 - x 4
+  set ν := ⟪X, Y_v⟫ / YY; set v := ⟪Z, Y_v⟫ / YY; set w := v - ν
+  set x_ := (s - 1) * ν + E
+  set F := (s - 1) • X + E • Y_v
+  set B := F - x_ • Y_v
+  set H_ := P - w • Y_v
+  set N0 := ⟪F, F⟫ / YY; set D0 := ⟪F, P⟫ / YY; set L0 := ⟪P, P⟫ / YY
+  set N_ := ⟪B, B⟫ / YY; set D_ := ⟪B, H_⟫ / YY; set L_ := ⟪H_, H_⟫ / YY
+  set σ := R * x_ - w
+  set z_val := 1 - δ - h * σ
+  have hnu_neg : ν < 0 := div_neg_of_neg_of_pos (hBK1 hs1 hq hJ hm1ne hk_ge) hYY_pos
+  have hXY : ⟪X, Y_v⟫ = ν * YY := (div_mul_cancel₀ _ hYY_ne).symm
+  have hZY : ⟪Z, Y_v⟫ = v * YY := (div_mul_cancel₀ _ hYY_ne).symm
+  have hYZ : ⟪Y_v, Z⟫ = v * YY := by rw [real_inner_comm]; exact hZY
+  have hYX : ⟪Y_v, X⟫ = ν * YY := by rw [real_inner_comm]; exact hXY
+  have hP_eq : Z - X = P := by dsimp only [P, Z, X]; module
+  have hPY : ⟪P, Y_v⟫ = w * YY := by rw [← hP_eq, inner_sub_left, hZY, hXY]; dsimp only [w]; ring
+  have hYP : ⟪Y_v, P⟫ = w * YY := by rw [real_inner_comm]; exact hPY
+  have hFY : ⟪F, Y_v⟫ = x_ * YY := by
+    dsimp only [F]; rw [inner_add_left, real_inner_smul_left, real_inner_smul_left, hXY,
+      show ⟪Y_v, Y_v⟫ = YY from rfl]; dsimp only [x_]; ring
+  have hBY : ⟪B, Y_v⟫ = 0 := by
+    dsimp only [B]; rw [inner_sub_left, real_inner_smul_left, hFY, show ⟪Y_v, Y_v⟫ = YY from rfl]; ring
+  have hYH : ⟪Y_v, H_⟫ = 0 := by
+    dsimp only [H_]; rw [inner_sub_right, real_inner_smul_right, hYP, show ⟪Y_v, Y_v⟫ = YY from rfl]; ring
+  have hHY : ⟪H_, Y_v⟫ = 0 := by rw [real_inner_comm]; exact hYH
+  have hF_eq : F = B + x_ • Y_v := by dsimp only [B]; module
+  have hP_H : P = H_ + w • Y_v := by dsimp only [H_]; module
+  have hN0_eq : N0 = N_ + x_ ^ 2 := by
+    dsimp only [N0, N_]
+    have hYB : ⟪Y_v, B⟫ = 0 := by rw [real_inner_comm]; exact hBY
+    have : ⟪F, F⟫ = ⟪B, B⟫ + x_ ^ 2 * YY := by
+      conv_lhs => rw [hF_eq]
+      rw [inner_add_left, inner_add_right, inner_add_right, real_inner_smul_left,
+          real_inner_smul_right, real_inner_smul_left, real_inner_smul_right, hBY, hYB]; ring
+    rw [this]; field_simp [hYY_ne]
+  have hD0_eq : D0 = D_ + x_ * w := by
+    dsimp only [D0, D_]
+    have : ⟪F, P⟫ = ⟪B, H_⟫ + x_ * w * YY := by
+      conv_lhs => rw [hF_eq, hP_H]
+      rw [inner_add_left, inner_add_right, inner_add_right, real_inner_smul_left,
+          real_inner_smul_right, real_inner_smul_left, real_inner_smul_right, hBY, hYH]; ring
+    rw [this]; field_simp [hYY_ne]
+  have hL0_eq : L0 = L_ + w ^ 2 := by
+    dsimp only [L0, L_]
+    have : ⟪P, P⟫ = ⟪H_, H_⟫ + w ^ 2 * YY := by
+      conv_lhs => rw [hP_H]
+      rw [inner_add_left, inner_add_right, inner_add_right, real_inner_smul_left,
+          real_inner_smul_right, real_inner_smul_left, real_inner_smul_right, hHY, hYH]; ring
+    rw [this]; field_simp [hYY_ne]
+  -- Vector expressions for X, Z, A, O, Q in frame (F, P, Y_v)
+  have hX_eq : X = ε • F - f • Y_v := by
+    dsimp only [F]; rw [smul_add, smul_smul, smul_smul, hf_eq]
+    have h1 : ε * (s - 1) = 1 := by dsimp only [ε, eps_of]; exact one_div_mul_cancel hs1_ne
+    rw [h1, one_smul]; module
+  have hZ_eq : Z = P + ε • F - f • Y_v := by
+    have : Z = P + X := by dsimp only [P, Z, X]; module
+    rw [this, hX_eq]; module
+  have hA_eq : x 2 - x 1 = k • P - C • F - f • Y_v := by
+    have hA0 : x 2 - x 1 = (-c) • X + (-e) • Y_v + k • Z := by
+      dsimp only [X, Y_v, Z]; rw [N.x2, N.x1, N.x3, N.x4, N.x5]; simp only [nfP]; module
+    rw [hA0, hX_eq, hZ_eq]
+    have hcF : (-c + k) * ε = -C := by
+      dsimp only [C, u, ε, u_of, g_of, eps_of]; ring
+    have hcY : c * f - e - k * f = -f := by
+      dsimp only [f, f_of, g_of]; field_simp [h1ck_ne]; ring
+    calc (-c) • (ε • F - f • Y_v) + (-e) • Y_v + k • (P + ε • F - f • Y_v)
+        = k • P + ((-c + k) * ε) • F + (c * f - e - k * f) • Y_v := by module
+      _ = k • P - C • F - f • Y_v := by rw [hcF, hcY]; module
+  have hO_eq : x 0 - x 1 = h • P - r • F + (1 - δ) • Y_v := by
+    have hO0 : x 0 - x 1 = (-a) • X + b • Y_v + h • Z := by
+      dsimp only [X, Y_v, Z]; rw [N.x0, N.x1, N.x3, N.x4, N.x5]; simp only [nfP]; module
+    rw [hO0, hX_eq, hZ_eq]
+    have hrF : (-a + h) * ε = -r := by dsimp only [r, ε, r_of, eps_of]; ring
+    have hδY : a * f + b - h * f = 1 - δ := by
+      dsimp only [δ, f, del_of, f_of, g_of]; field_simp [h1ck_ne]; ring
+    calc (-a) • (ε • F - f • Y_v) + b • Y_v + h • (P + ε • F - f • Y_v)
+        = h • P + ((-a + h) * ε) • F + (a * f + b - h * f) • Y_v := by module
+      _ = h • P - r • F + (1 - δ) • Y_v := by rw [hrF, hδY]; module
+  have hQ_eq : x 6 - x 1 = lam1 • F + (t - E - f) • Y_v := by
+    have hQ0 : x 6 - x 1 = s • X + t • Y_v := by
+      dsimp only [X, Y_v]; rw [N.x6, N.x1, N.x4, N.x5]; simp only [nfP]; module
+    rw [hQ0, hX_eq]
+    have hsF : s * ε = lam1 := by dsimp only [lam1, ε, eps_of]; field_simp [hs1_ne]; ring
+    have hsY : -s * f + t = t - E - f := by
+      rw [hf_eq]; dsimp only [ε, eps_of]; field_simp [hs1_ne]; ring
+    calc s • (ε • F - f • Y_v) + t • Y_v
+        = (s * ε) • F + (-s * f + t) • Y_v := by module
+      _ = lam1 • F + (t - E - f) • Y_v := by rw [hsF, hsY]
+  have hz_eq : ⟪x 0 - x 1, Y_v⟫ / YY = z_val := by
+    rw [hO_eq, inner_add_left, inner_sub_left, real_inner_smul_left, real_inner_smul_left,
+        real_inner_smul_left, hPY, hFY, show ⟪Y_v, Y_v⟫ = YY from rfl]
+    dsimp only [z_val, σ, R, r, R_of, r_of]; field_simp [hYY_ne, H.hh.ne']; ring
+  have hV_eq : (1 / h) • ((x 0 - x 1) - (⟪x 0 - x 1, Y_v⟫ / YY) • Y_v) = P - R • F + σ • Y_v := by
+    rw [hz_eq, hO_eq]
+    have h1 : r / h = R := rfl
+    ext i; simp only [PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul, z_val]
+    dsimp only [R, r, R_of, r_of]; field_simp [H.hh.ne']; ring
+  -- Unpack CoreRowsN, PerpV, OB6, CP_nonpos
+  have hC_raw := hCR hs1 hq hJ hm1ne
+  dsimp only at hC_raw
+  obtain ⟨hYT_raw, hUY_raw, hEP_raw, hOAP_raw, hAXn_raw, -, -, -, hDQ_raw, -, hZV_raw, hv_raw, -, hfar_raw⟩ := hC_raw
+  have hPV_raw := hPV hs1 hq hJ hm1ne
+  dsimp only at hPV_raw
+  obtain ⟨hXV_raw, hperp_raw, -⟩ := hPV_raw
+  have hBC_raw : ⟪x 4 - x 6, x 5 - x 6⟫ ≤ 0 := hD.hOB.2.2
+  -- Axial inequalities: x_ + J ≤ w ≤ R * x_, v ≤ b/a < 1/a, 0 < x_ < w ≤ Hsc / a
+  have hax_ub : w ≤ R * x_ := by
+    have hev : ⟪Y_v, TT x a h c e k⟫ = (h * g * w - (a - h) * (g * ν + e)) * YY := by
+      unfold TT
+      rw [inner_sub_right, inner_sub_right, real_inner_smul_right, real_inner_smul_right,
+          real_inner_smul_right, hYZ, hYX, show ⟪Y_v, Y_v⟫ = YY from rfl]; dsimp only [w, g, g_of]; ring
+    rw [hev] at hYT_raw
+    have hle : h * g * w ≤ (a - h) * (g * ν + e) := by
+      by_contra hc; push Not at hc; linarith only [hYT_raw, mul_pos (sub_pos.2 hc) hYY_pos]
+    have hx_m : g * ν + e = u * x_ := by
+      dsimp only [x_, u, g, E, ε, u_of, g_of, E_of, eps_of]; field_simp [hs1_ne, h1ck_ne]
+    rw [hx_m] at hle
+    have : h * (R * x_) = (a - h) * u * x_ / g := by
+      dsimp only [R, r, u, g, ε, R_of, r_of, u_of, g_of, eps_of]; field_simp [H.hh.ne', hs1_ne, h1ck_ne]
+    have hmul : h * w ≤ h * (R * x_) := by
+      rw [this, le_div_iff₀ hg_pos]; linarith only [hle]
+    exact le_of_mul_le_mul_left hmul H.hh
+  have hax_lb : x_ + (t - E) ≤ w := by
+    have eU : x 3 - x 6 = Z + (-s) • X + (-t) • Y_v := by
+      dsimp only [Z, X, Y_v]; rw [N.x1, N.x3, N.x4, N.x5, N.x6]; simp only [nfP]; module
+    have hev : ⟪x 3 - x 6, Y_v⟫ = (v - s * ν - t) * YY := by
+      rw [eU, inner_add_left, inner_add_left, real_inner_smul_left, real_inner_smul_left,
+          hZY, hXY, show ⟪Y_v, Y_v⟫ = YY from rfl]; ring
+    rw [hev] at hUY_raw
+    have hle : s * ν + t ≤ v := by
+      by_contra hc; push Not at hc
+      linarith only [hUY_raw, mul_neg_of_neg_of_pos (by linarith only [hc] : v - s * ν - t < 0) hYY_pos]
+    have : x_ + (t - E) = w + (s * ν + t - v) := by dsimp only [x_, w]; ring
+    linarith only [this, hle]
+  have hx_pos : 0 < x_ := by
+    have : t - E ≤ (R - 1) * x_ := by linarith only [hax_lb, hax_ub]
+    exact pos_of_mul_pos_right (lt_of_lt_of_le hJ_pos this) (by linarith only [hR_lb])
+  have hw_pos : 0 < w := by linarith only [hax_lb, hJ_pos, hx_pos]
+  have hx_lt_w : x_ < w := by linarith only [hax_lb, hJ_pos]
+  have hx_lb : w / R ≤ x_ := (div_le_iff₀ hR_pos).mpr (by linarith only [hax_ub])
+  have hav_le : a * v ≤ b := by
+    have : a * (v * YY) ≤ b * YY := by rwa [← hZY]
+    exact le_of_mul_le_mul_right (by linarith only [this]) hYY_pos
+  have hv_le : v ≤ 1 / a := by
+    have h1 : b < 1 := by
+      dsimp only [δ, del_of, g_of] at hδ_pos
+      have : 0 < (a - h) * e / (1 + c - k) := div_pos (mul_pos (by linarith only [hha]) H.he) hg_pos
+      linarith only [hδ_pos, this]
+    rw [le_div_iff₀ H.ha]; linarith only [hav_le, h1]
+  have hσ_nn : 0 ≤ σ := by dsimp only [σ]; linarith only [hax_ub]
+  have hz_eq_val : z_val = 1 - δ - h * σ := rfl
+  have hz_le1 : z_val ≤ 1 := by dsimp only [z_val]; nlinarith only [hδ_pos, H.hh, hσ_nn]
+  have hw_ub : w ≤ 1 / a := by
+    have h1 : z_val = b - (a - h) * v + a * w := by
+      dsimp only [z_val, σ, R, r, δ, x_, w, ε, E, R_of, r_of, del_of, g_of, eps_of, E_of, u_of]
+      field_simp [H.hh.ne', hs1_ne, h1ck_ne]; ring
+    have h2 : 0 ≤ b - (a - h) * v := by
+      rcases le_or_gt 0 v with hv_nn | hv_neg
+      · nlinarith only [hav_le, H.hh, hv_nn]
+      · nlinarith only [H.hb, hha, hv_neg]
+    rw [le_div_iff₀ H.ha]; linarith only [h1, h2, hz_le1]
+  obtain ⟨hF_Y_raw, hN0_le, hN_pos, hD0_pos, hN0_pos, hN0_le_D0, hF_lin, hY_lin⟩ : (D0 ≥ p0 * w) ∧ (N0 ≤ p0 * w) ∧ (0 < N_) ∧ (0 < D0) ∧ (0 < N0) ∧ (N0 ≤ D0) ∧ (∀ (α β γ : ℝ), ⟪F, α • P + β • F + γ • Y_v⟫ = α * ⟪F, P⟫ + β * ⟪F, F⟫ + γ * x_ * YY) ∧ (∀ (α β γ : ℝ), ⟪Y_v, α • P + β • F + γ • Y_v⟫ = (α * w + β * x_ + γ) * YY) :=
+    k1w_gram_basic x N hD hs1_ne hε_pos hf_eq hJ_pos hp0_pos hYY_pos hYY_ne hCP_raw hYP hFY hN0_eq hX_eq hQ_eq hBC_raw hax_lb hx_pos hw_pos
+  obtain ⟨hL_ub, hL_lb, hD_le_RN, hXQ', hRN0_D0_pos, hN_le_w⟩ : (L_ ≤ R * D_ + ε * (R * N_ - D_)) ∧ (R * D_ + (σ + τ) * w ≤ L_) ∧ (D_ ≤ R * N_) ∧ (x 4 - x 6 = -B + -(x_ + (t - E)) • Y_v) ∧ (0 < R * N0 - D0) ∧ (N_ ≤ w) :=
+    k1w_gram_L x N ht H hs1_ne hε_pos hf_eq hJ_pos hτ_pos hYY_pos hYY_ne hCP_raw hnu_neg hXY hPY hYP hBY hF_eq hN0_eq hD0_eq hL0_eq hX_eq hZ_eq hO_eq hQ_eq hV_eq hEP_raw hZV_raw hXV_raw hBC_raw hax_lb hx_pos hw_pos hσ_nn hF_lin hY_lin
+  -- DQ row (9), (O-A).P (10), moving row (12), far row (2)
+  obtain ⟨hDQ, hOAP_proj, hMp⟩ : (Hk * (u * x_ + n * w) ≤ h * M * (u * N0 + n * D0)) ∧ ((r - C) * D_ + (k - h) * L_ ≤ (z_val - (k * w - C * x_ - f)) * w) ∧ (M * (D0 / w) ≤ B0) :=
+    k1w_rows x N H hhk hτ_pos hYY_pos hYY_ne hPY hYP hFY hD0_eq hL0_eq hZ_eq hA_eq hO_eq hOAP_raw hDQ_raw hw_pos hF_lin hL_lb
+  have hζ_le_j : x_ / w ≤ N0 / D0 :=
+    k1w_zeta_le x N hk_ge H hha hh_lt1 hg_pos hu_pos hf_pos hR_pos hT_pos hM_pos hHk_pos hw_pos hx_lb hD0_pos hDQ hMp
+  have hfar : u * N0 ≤ k * D0 := by
+    have hF_cr : g • X + e • Y_v = u • F := by
+      dsimp only [F, u, g, E, ε, u_of, g_of, E_of, eps_of]
+      ext i; simp only [PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
+      field_simp [hs1_ne, h1ck_ne]
+    have hf1 := hfar_raw hk_ge
+    change ⟪g • X + e • Y_v, g • X + e • Y_v⟫ ≤ k * ⟪g • X + e • Y_v, P⟫ at hf1
+    rw [hF_cr, real_inner_smul_left, real_inner_smul_right, real_inner_smul_left] at hf1
+    have hdiv := div_le_div_of_nonneg_right hf1 hYY_pos.le
+    have hL : u * (u * ⟪F, F⟫) / YY = u ^ 2 * N0 := by dsimp only [N0]; ring
+    have hRr : k * (u * ⟪F, P⟫) / YY = u * (k * D0) := by dsimp only [D0]; ring
+    have hmul : u * (u * N0) ≤ u * (k * D0) := by linarith only [hdiv, hL, hRr]
+    exact le_of_mul_le_mul_left hmul hu_pos
+  have hfar_proj : u * N_ ≤ k * D_ + x_ * (k * w - u * x_) := by
+    rw [hN0_eq, hD0_eq] at hfar; linarith only [hfar]
+  have hmov_raw : ⟪x 2 - x 1, X⟫ ≤ 0 := by
+    apply hAXn_raw
+    have hXY_eq : ⟪X, Y_v⟫ = ν * YY := hXY
+    rw [hXY_eq]; exact mul_nonpos_of_nonpos_of_nonneg hnu_neg.le hYY_pos.le
+  have hAX_exp : ⟪x 2 - x 1, X⟫ = (ε * (k * D0 - C * N0) - f * (k * w - (u - 2 * ε) * x_ - f)) * YY := by
+    have hF_lin : ⟪F, ε • F - f • Y_v⟫ = ε * ⟪F, F⟫ - f * x_ * YY := by
+      rw [inner_sub_right, real_inner_smul_right, real_inner_smul_right, hFY]; ring
+    have hP_lin : ⟪P, ε • F - f • Y_v⟫ = ε * ⟪F, P⟫ - f * w * YY := by
+      rw [inner_sub_right, real_inner_smul_right, real_inner_smul_right, real_inner_comm P F, hPY]; ring
+    have hY_lin : ⟪Y_v, ε • F - f • Y_v⟫ = (ε * x_ - f) * YY := by
+      rw [inner_sub_right, real_inner_smul_right, real_inner_smul_right,
+          show ⟪Y_v, F⟫ = x_ * YY by rw [real_inner_comm]; exact hFY,
+          show ⟪Y_v, Y_v⟫ = YY from rfl]; ring
+    have hA_exp : ⟪k • P - C • F - f • Y_v, ε • F - f • Y_v⟫ =
+        ε * (k * ⟪F, P⟫ - C * ⟪F, F⟫) - f * (k * w - (u - 2 * ε) * x_ - f) * YY := by
+      rw [inner_sub_left, inner_sub_left, real_inner_smul_left,
+          real_inner_smul_left, real_inner_smul_left, hP_lin, hF_lin, hY_lin]
+      dsimp only [C]; ring
+    rw [hA_eq, hX_eq, hA_exp]; dsimp only [D0, N0]; field_simp [hYY_ne]
+  have hmov_1 : ε * (k * D0 - C * N0) ≤ f * (k * w - (u - 2 * ε) * x_ - f) := by
+    rw [hAX_exp] at hmov_raw
+    by_contra hc; push Not at hc
+    linarith only [hmov_raw, mul_pos (sub_pos.mpr hc) hYY_pos]
+  have hmov_proj : k * D_ - C * N_ ≤ (E - x_) * (k * w - C * x_ - f) := by
+    have h1 := hmov_1
+    rw [hD0_eq, hN0_eq] at h1
+    have hmul : ε * (k * D_ - C * N_) ≤ ε * ((E - x_) * (k * w - C * x_ - f)) := by
+      have hid : ε * ((E - x_) * (k * w - C * x_ - f)) -
+          (f * (k * w - (u - 2 * ε) * x_ - f) - ε * (k * (x_ * w) - C * x_ ^ 2)) = 0 := by
+        rw [hf_eq]; dsimp only [C]; ring
+      linarith only [h1, hid]
+    exact le_of_mul_le_mul_left hmul hε_pos
+  -- (12): moving row upper bound on I = ε * (D0 / w) / w
+  set j0 := min (1 : ℝ) (k / u)
+  set b1 := max (k - u) 0
+  obtain ⟨hj0_le1, huj0_le_k, hj_le_j0, hkCj0_eq, hkCj0, hAX, hlam17, h18, h19, hhf_le, hε_lt01⟩ : (j0 ≤ 1) ∧ (u * j0 ≤ k) ∧ (N0 / D0 ≤ j0) ∧ (k - C * j0 = j0 * (ε + b1)) ∧ (0 < k - C * j0) ∧ (ε * (D0 / w) / w ≤ max 0 (k - (u - 2 * ε) * (x_ / w)) ^ 2 / (4 * (k - C * (N0 / D0)))) ∧ (R / (R + ε) ≤ (k * (1 - δ + h * f - h * f) + h * f) / (k * Hsc) ∧ (k * (1 - δ + h * f - h * f) + h * f) / (k * Hsc) ≤ (k * (1 - δ + h * f - h * f) + h * f) * (R - (k * R - u)) * min 1 (k / u) / (Hsc * (u * min 1 (k / u) + (1 - k)))) ∧ (4 * R * (R + ε) * (ε + b1) ≤ (Δ + ε) * (Δ + 2 * ε) ^ 2) ∧ (ε < (k - Δ / R) * (R - 1)) ∧ (h * f ≤ ε / R) ∧ (ε < 1 / 10) :=
+    k1w_eps_lt x N hk_ge H hgn1 hAK' hFar' hs1_pos hs1_ne hε_pos hg_pos h1ck_ne hu_pos hC_pos hE_pos hf_pos hf_eq hR_lb hR_pos hR_eq hδ_pos hτ_pos hΔ_pos hΔ_lt1 hT_pos hM_pos hOS_scaled hH_pos hHk_ge_H hHk_pos hH_lb hnu_neg hax_ub hax_lb hw_pos hx_lb hav_le hD0_pos hN0_pos hN0_le_D0 hDQ hζ_le_j hfar hmov_1
+  -- Step 2: (8) + (14) + (27) + (28) → k1_bootstrap → (30)!
+  have hscale8 : ∀ {p : ℝ}, p = D0 / w →
+      ε * (R * (N0 / D0) - 1) * p ≥ S * τ * p + w * (R * (x_ / w) - 1) * (1 + ε * (x_ / w)) := by
+    intro p hp
+    have hRstar_eq : Rstar_of a b h c e k s = R + S * τ := by
+      unfold Rstar_of
+      change (R * (1 + f) + ε * τ) / (1 + f - τ) = R + (R + ε) / (1 + f - τ) * τ
+      have hd : 1 + f - τ ≠ 0 := by linarith only [hτ_lt]
+      field_simp [hd]; ring
+    have hQR' : (R + S * τ) * D0 ≤ L0 := by
+      have hdiv := div_le_div_of_nonneg_right hQR hYY_pos.le
+      rw [hRstar_eq] at hdiv
+      have hL : (R + S * τ) * ⟪F, P⟫ / YY = (R + S * τ) * D0 := by dsimp only [D0]; ring
+      rwa [hL] at hdiv
+    have hZV_raw' : L0 - R * D0 + σ * (w + ε * x_) ≤ ε * (R * N0 - D0) := by
+      rw [hL0_eq, hD0_eq, hN0_eq]
+      have h3 : w ^ 2 - R * (x_ * w) + ε * (x_ * w - R * x_ ^ 2) + σ * (w + ε * x_) = 0 := by
+        dsimp only [σ]; ring
+      linarith only [hL_ub, h3]
+    have hcomb : S * τ * D0 + σ * (w + ε * x_) ≤ ε * (R * N0 - D0) := by linarith only [hQR', hZV_raw']
+    have hdiv := div_le_div_of_nonneg_right hcomb hw_pos.le
+    rw [hp]
+    have hL : (S * τ * D0 + σ * (w + ε * x_)) / w = S * τ * (D0 / w) + w * (R * (x_ / w) - 1) * (1 + ε * (x_ / w)) := by
+      dsimp only [σ]; field_simp [hw_pos.ne']
+    have hRr : ε * (R * N0 - D0) / w = ε * (R * (N0 / D0) - 1) * (D0 / w) := by
+      field_simp [hw_pos.ne', hD0_pos.ne']
+    linarith only [hdiv, hL, hRr]
+  obtain ⟨hτ_ub, hδ_lt_ε⟩ :=
+    k1_delta_lt (S := S) (δ := δ) H.hh hh1 hε_pos hR_pos hR_lb hw_pos
+      hD0_pos hax_ub hN0_le_D0 rfl hτ_lt hf_pos
+      (by dsimp only [τ, tau_of, δ, del_of]; field_simp [H.hh.ne']) hhf_le (hscale8 rfl)
+  obtain ⟨hε_lb_b, hε_ub_b, ha_lb_b, hR_ub_b, hk_ub_b⟩ : (326 / 10000 < ε) ∧ (ε < 42 / 1000) ∧ (224 / 10 < a) ∧ (R < 22 / 10) ∧ (k < 1031 / 1000) :=
+    k1w_boot_bounds x N hk_ge ht H hha ha_lt28 hAK' hs1_ne hε_pos hg_pos h1ck_ne hu_pos hC_pos hE_pos hf_pos hf_eq hR_lb hR_pos hR_eq hJ_pos hτ_pos hΔ_pos hΔ_lt1 hT_pos hM_pos hτ_lt hS_pos hp0_pos hH_pos hHk_ge_H hHk_pos hH_lb hYY_pos hYY_ne hXY hX_eq hz_eq hV_eq hperp_raw hax_ub hax_lb hx_pos hw_pos hx_lb hw_ub hF_Y_raw hN0_le hD0_pos hN0_pos hF_lin hY_lin hRN0_D0_pos hDQ hζ_le_j hj0_le1 huj0_le_k hj_le_j0 hkCj0_eq hkCj0 hAX hlam17 h18 h19 hε_lt01 hscale8 hτ_ub hδ_lt_ε
+  exact k1w_close x N hN hk_ge hs1 ht H LtN hh1 ha_lt28 hs1_pos hs1_ne hε_pos hck hf_eq hR_lb hR_pos hR_eq hJ_pos hδ_pos hτ_pos hΔ_lt1 hT_pos hYY_pos hYY_ne hCP_raw hnu_neg hXY hYP hBY hF_eq hP_H hD0_eq hX_eq hQ_eq hUY_raw hBC_raw hax_ub hax_lb hw_pos hv_le hσ_nn hz_le1 hw_ub hN_pos hL_ub hL_lb hD_le_RN hXQ' hN_le_w hOAP_proj hfar_proj hmov_proj hε_lb_b hε_ub_b ha_lb_b hR_ub_b hk_ub_b
+
+/-- **`wallK1_of`**: the guarded form of `wallK1_ofT`. -/
+theorem wallK1_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x))
+    (hD : StageGDomain N) (ht : N.t < 1)
+    (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N)
+    (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+      (1 - N.t) * (N.h2 * -N.a0 - N.h0 * -N.a2) < N.s * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0)))
+    (hGN : WallA185.WallGNN N)
+    (hUU : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+      0 ≤ (1 - N.t) * (-N.a0 * (1 + -N.a2 - N.h2)) +
+        N.s * (-N.b2 * (-N.a0 - N.h0) - N.h0 * (1 + -N.a2 - N.h2)))
+    (hK2S : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+      N.t * -N.a2 ≠ N.s * -N.b2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
+        N.h0 < N.h2 * -N.a0 - N.h0 * -N.a2 ∧
+          (N.h2 < 1 → N.h2 * N.b0 + N.h0 * -N.b2 < N.h2 * -N.a0 - N.h0 * -N.a2 ∧ -N.a2 < -N.a0))
+    (hSZS : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+      N.t * -N.a2 ≠ N.s * -N.b2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
+        1 ≤ N.h2 → N.h2 * -N.a0 - N.h0 * -N.a2 < N.h0 * N.s)
+    (hFar : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+      N.t * -N.a2 ≠ N.s * -N.b2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
+        1 ≤ N.h2 → ((1 + -N.a2 - N.h2) * (N.h2 * N.b0 + N.h0 * -N.b2) + -N.b2 * (N.h2 * -N.a0 - N.h0 * -N.a2)) *
+            (N.h0 * -N.a2 + -N.a0 * (1 - N.h2)) ≤
+          (-N.a0 - N.h0) * ((1 + -N.a2 - N.h2) * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0)) +
+            -N.b2 * (N.h2 * -N.a0 - N.h0 * -N.a2)))
+    (hδ_of : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+      N.t * -N.a2 ≠ N.s * -N.b2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
+        0 < 1 - N.b0 - (-N.a0 - N.h0) / (1 + -N.a2 - N.h2) * -N.b2)
+    (hCR : CoreRows.CoreRowsN N)
+    (hPV : PerpV.WallPerpVN N)
+    (hBK1 : BranchK1.WallBranchK1N N)
+    (hAK : WallAK.WallAKN N)
+    (hA28 : WallA28.WallA28N N) :
+    WallK1N N := by
+  intro hs1 hq hJ htcse hm1ne
+  exact wallK1_ofT N hN hD ht hMH hA hOS hGN hUU (fun p q r s => hK2S p q r htcse s)
+    (fun p q r s => hSZS p q r htcse s) (fun p q r s => hFar p q r htcse s)
+    (fun p q r s => hδ_of p q r htcse s) (fun p q r s => hCR p q r htcse s)
+    (fun p q r s => hPV p q r htcse s) (fun p q r s => hBK1 p q r htcse s)
+    (fun p q r s => hAK p q r htcse s) (fun p q r s => hA28 p q r htcse s) hs1 hq hJ hm1ne
 
 end Minimality.H29.WallK1Wrap

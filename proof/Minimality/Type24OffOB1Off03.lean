@@ -72,8 +72,8 @@ theorem off03_par_sign (L N v y : ℝ³) (hL : 0 < ⟪L, L⟫) (hN : ⟪L, L⟫ 
   have hneg : ⟪L, L⟫ * (⟪v, y⟫ * ⟪N, v⟫) < 0 := by
     rw [key2]; exact mul_neg_of_pos_of_neg hq2 hNy
   have h3 : ⟪v, y⟫ * ⟪N, v⟫ < 0 := by
-    by_contra h; push Not at h; nlinarith [mul_nonneg hL.le h]
-  by_contra h; push Not at h; nlinarith [mul_nonneg h hNv.le]
+    by_contra h; push Not at h; linarith only [mul_nonneg hL.le h, hneg]
+  by_contra h; push Not at h; linarith only [mul_nonneg h hNv.le, h3]
 
 /-! ## The derived facts at the base view -/
 
@@ -159,9 +159,9 @@ theorem off03_core (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0
   -- the signs along n03
   have hperp3 : ⟪F.N 3, off03_n x⟫ = 0 := by rw [hNn, n3e, n3E]; ring
   have hd4 : 0 < ⟪F.N 4, off03_n x⟫ := by
-    rw [hNn, n4e]; nlinarith [mul_pos hA n4E]
+    rw [hNn, n4e]; linarith only [mul_pos hA n4E]
   have hd8 : 0 < ⟪F.N 8, off03_n x⟫ := by
-    rw [hNn, n8E]; nlinarith [mul_pos hEE n8e]
+    rw [hNn, n8E]; linarith only [mul_pos hEE n8e]
   have hd2 : ⟪F.N 2, off03_n x⟫ < 0 := by
     rw [hNn (F.N 2), hNE (F.N 2), n2e5]
     have : ⟪x 4 - x 3, x 4 - x 3⟫ * ⟪F.N 2, x 4 - x 0⟫ +
@@ -182,14 +182,14 @@ theorem off03_core (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 0
         ⟪F.N 6, x 5 - x 0⟫ * P
     have hneg : s * ⟪F.N 6, off03_n x⟫ < 0 := by
       rw [key]; exact mul_neg_of_pos_of_neg n6g (mul_neg_of_pos_of_neg ht hPneg)
-    by_contra h; push Not at h; nlinarith [mul_nonneg hs.le h]
+    by_contra h; push Not at h; linarith only [mul_nonneg hs.le h, hneg]
   have hn_ne : off03_n x ≠ 0 := by
     intro h; rw [h, inner_zero_right] at hd4; exact lt_irrefl _ hd4
   have hD0 : ⟪x 3 - x 0, off03_n x⟫ = 0 := by
     have : x 3 - x 0 = (x 4 - x 0) - (x 4 - x 3) := by abel
     rw [this, inner_sub_left, hNn (x 4 - x 0), hNn (x 4 - x 3), hraE, hcomm]; ring
   have hz04' : 0 < ⟪x 4 - x 0, off03_n x⟫ := by
-    rw [hNn (x 4 - x 0), hraE]; nlinarith [mul_pos hEE hA]
+    rw [hNn (x 4 - x 0), hraE]; linarith only [mul_pos hEE hA]
   have hz04 : ⟪x 0, off03_n x⟫ < ⟪x 4, off03_n x⟫ := by
     rw [inner_sub_left] at hz04'; linarith
   have hz30 : ⟪x 3, off03_n x⟫ = ⟪x 0, off03_n x⟫ := by
@@ -344,7 +344,10 @@ theorem off03_su4 (z : ZMod 4 → ℝ) (d01 : z 0 ≠ z 1) (d12 : z 1 ≠ z 2) (
     rcases zmod4_cases i with rfl | rfl | rfl | rfl <;> rcases zmod4_cases j with rfl | rfl | rfl | rfl <;>
       try exact absurd rfl hij
     all_goals simp only [p0, p1, p2, p3, m0, m1, m2, m3]
-    all_goals first | (rintro ⟨⟨h1, h2⟩, ⟨h3, h4⟩⟩; linarith) | tauto
+    all_goals first
+      | exact n02 | exact fun h => n02 h.symm
+      | exact n13 | exact fun h => n13 h.symm
+      | (rintro ⟨⟨h1, h2⟩, ⟨h3, h4⟩⟩; linarith)
 
 set_option maxHeartbeats 3200000 in
 theorem off03_su5 (z : ZMod 5 → ℝ) (d01 : z 0 ≠ z 1) (d12 : z 1 ≠ z 2) (d23 : z 2 ≠ z 3) (d34 : z 3 ≠ z 4)
@@ -369,7 +372,13 @@ theorem off03_su5 (z : ZMod 5 → ℝ) (d01 : z 0 ≠ z 1) (d12 : z 1 ≠ z 2) (
     rcases zmod5_cases i with rfl | rfl | rfl | rfl | rfl <;>
       rcases zmod5_cases j with rfl | rfl | rfl | rfl | rfl <;> try exact absurd rfl hij
     all_goals simp only [p0, p1, p2, p3, p4, m0, m1, m2, m3, m4]
-    all_goals first | (rintro ⟨⟨h1, h2⟩, ⟨h3, h4⟩⟩; linarith) | tauto
+    all_goals first
+      | exact n02 | exact fun h => n02 h.symm
+      | exact n03 | exact fun h => n03 h.symm
+      | exact n13 | exact fun h => n13 h.symm
+      | exact n14 | exact fun h => n14 h.symm
+      | exact n24 | exact fun h => n24 h.symm
+      | (rintro ⟨⟨h1, h2⟩, ⟨h3, h4⟩⟩; linarith)
 
 theorem off03_ev_cmp (n w a b : ℝ³) (h : ⟪a, n⟫ ≠ ⟪b, n⟫) :
     ∀ᶠ t in 𝓝[>] (0 : ℝ), (⟪a, n⟫ < ⟪b, n⟫ ∧ ⟪a, n + t • w⟫ < ⟪b, n + t • w⟫) ∨

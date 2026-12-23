@@ -2,6 +2,7 @@ module
 
 public import Minimality.Type29Single
 public import Minimality.SVCLex
+public import Minimality.Type29OrderSets
 
 @[expose] public section
 
@@ -44,8 +45,9 @@ private theorem hR_two_lex {m n p : ℕ} {S : Fin m → Finset (Fin n)} {x : Fin
 
 def e01_T : List (Fin 5 × Fin 5) := [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4), (2, 3), (2, 4)]
 
-theorem e01_checkW : checkW s0x_S29 PA A_sw [(0, 1)] A_D A_R e01_T = true := by
-  decide +kernel
+theorem e01_checkW : checkW s0x_S29 PA A_sw [(0, 1)] A_D A_R e01_T = true :=
+  checkW_of_sets atomOK5 _ _ _ _ _ _ _ (by decide +kernel) checkBij5
+    (by decide +kernel)
 
 theorem lexAny_e01_lex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
     (h234 : ⟪F.N 6, x 0 - x 1⟫ < 0) (h356 : ⟪F.N 8, x 0 - x 1⟫ < 0) (hS : Sep123_05 x)
@@ -93,8 +95,9 @@ theorem lexAny29_K1a_e01_lex {x : Fin 7 → ℝ³} (N : NF29 x) (ha2 : N.a2 < 0)
 
 def e24_T : List (Fin 5 × Fin 5) := [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 4), (2, 3), (2, 4), (3, 4)]
 
-theorem e24_checkW : checkW s0x_S29 PB B_sw [(2, 4)] B_D B_R e24_T = true := by
-  decide +kernel
+theorem e24_checkW : checkW s0x_S29 PB B_sw [(2, 4)] B_D B_R e24_T = true :=
+  checkW_of_sets atomOK5 _ _ _ _ _ _ _ (by decide +kernel) checkBij5
+    (by decide +kernel)
 
 theorem lexAny_e24_lex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
     (h015 : ⟪F.N 1, x 2 - x 4⟫ < 0) (h035 : ⟪F.N 3, x 2 - x 4⟫ < 0) (hS : Sep013_24 x)
@@ -142,8 +145,9 @@ theorem lexAny29_K1a_e24_lex {x : Fin 7 → ℝ³} (N : NF29 x) (hb0 : 0 < N.b0)
 
 def e05b_T : List (Fin 5 × Fin 5) := [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (2, 4)]
 
-theorem e05b_checkW : checkW s0x_S29 e05b_P e05b_sw [] e05b_D e05b_R e05b_T = true := by
-  decide +kernel
+theorem e05b_checkW : checkW s0x_S29 e05b_P e05b_sw [] e05b_D e05b_R e05b_T = true :=
+  checkW_of_sets atomOK5 _ _ _ _ _ _ _ (by decide +kernel) checkBij5
+    (by decide +kernel)
 
 theorem lexAny_e05b_lex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
     (h124 : ⟪F.N 4, x 0 - x 5⟫ < 0)
@@ -190,8 +194,9 @@ theorem lexAny29_K1b_e05_lex {x : Fin 7 → ℝ³} (N : NF29 x)
 
 def e12b_T : List (Fin 5 × Fin 5) := [(0, 1), (0, 2), (0, 3), (0, 4), (1, 3), (1, 4), (2, 3), (2, 4)]
 
-theorem e12b_checkW : checkW s0x_S29 e12b_P e12b_sw [] e12b_D e12b_R e12b_T = true := by
-  decide +kernel
+theorem e12b_checkW : checkW s0x_S29 e12b_P e12b_sw [] e12b_D e12b_R e12b_T = true :=
+  checkW_of_sets atomOK5 _ _ _ _ _ _ _ (by decide +kernel) checkBij5
+    (by decide +kernel)
 
 theorem lexAny_e12b_lex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
     (h035 : 0 < ⟪F.N 3, x 1 - x 2⟫)
@@ -238,8 +243,9 @@ theorem lexAny29_K1b_e12_lex {x : Fin 7 → ℝ³} (N : NF29 x)
 
 def e02a_T : List (Fin 5 × Fin 5) := [(0, 1), (0, 2), (0, 3), (0, 4), (1, 3), (1, 4), (2, 4)]
 
-theorem e02a_checkW : checkW s0x_S29 e02a_P e02a_sw [] e02a_D e02a_R e02a_T = true := by
-  decide +kernel
+theorem e02a_checkW : checkW s0x_S29 e02a_P e02a_sw [] e02a_D e02a_R e02a_T = true :=
+  checkW_of_sets atomOK5 _ _ _ _ _ _ _ (by decide +kernel) checkBij5
+    (by decide +kernel)
 
 theorem lexAny_e02a_lex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
     (h1456 : 0 < ⟪F.N 5, x 0 - x 2⟫)
@@ -286,8 +292,9 @@ theorem lexAny29_K1a_e02_lex {x : Fin 7 → ℝ³} (N : NF29 x)
 
 def e15a_T : List (Fin 6 × Fin 6) := [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (1, 2), (1, 3), (1, 5), (2, 4), (2, 5), (3, 4), (4, 5)]
 
-theorem e15a_checkW : checkW s0x_S29 e15a_P e15a_sw [] e15a_D e15a_R e15a_T = true := by
-  decide +kernel
+theorem e15a_checkW : checkW s0x_S29 e15a_P e15a_sw [] e15a_D e15a_R e15a_T = true :=
+  checkW_of_sets atomOK6 _ _ _ _ _ _ _ (by decide +kernel) checkBij6
+    (by decide +kernel)
 
 theorem lexAny_e15a_lex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
     (h023 : ⟪F.N 2, x 1 - x 5⟫ < 0)
@@ -343,8 +350,9 @@ theorem lexAny29_K1a_e15_lex {x : Fin 7 → ℝ³} (N : NF29 x)
 
 def e15a2_T : List (Fin 6 × Fin 6) := [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (1, 2), (1, 3), (1, 5), (2, 3), (2, 4), (3, 4), (3, 5)]
 
-theorem e15a2_checkW : checkW s0x_S29 e15a2_P e15a2_sw [] e15a2_D e15a2_R e15a2_T = true := by
-  decide +kernel
+theorem e15a2_checkW : checkW s0x_S29 e15a2_P e15a2_sw [] e15a2_D e15a2_R e15a2_T = true :=
+  checkW_of_sets atomOK6 _ _ _ _ _ _ _ (by decide +kernel) checkBij6
+    (by decide +kernel)
 
 theorem lexAny_e15a2_lex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
     (h023 : 0 < ⟪F.N 2, x 1 - x 5⟫)
@@ -395,8 +403,9 @@ theorem lexAny29_K1a_e15_2_lex {x : Fin 7 → ℝ³} (N : NF29 x)
 
 def e02b_T : List (Fin 5 × Fin 5) := [(0, 1), (0, 2), (0, 3), (0, 4), (1, 3), (1, 4), (2, 4)]
 
-theorem e02b_checkW : checkW s0x_S29 e02b_P e02b_sw [] e02b_D e02b_R e02b_T = true := by
-  decide +kernel
+theorem e02b_checkW : checkW s0x_S29 e02b_P e02b_sw [] e02b_D e02b_R e02b_T = true :=
+  checkW_of_sets atomOK5 _ _ _ _ _ _ _ (by decide +kernel) checkBij5
+    (by decide +kernel)
 
 theorem lexAny_e02b_lex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
     (h1456 : ⟪F.N 5, x 0 - x 2⟫ < 0)
@@ -443,8 +452,9 @@ theorem lexAny29_K1b_e02_lex {x : Fin 7 → ℝ³} (N : NF29 x)
 
 def e14b_T : List (Fin 6 × Fin 6) := [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (1, 2), (1, 3), (1, 4), (1, 5), (2, 5), (3, 4), (3, 5)]
 
-theorem e14b_checkW : checkW s0x_S29 e14b_P e14b_sw [] e14b_D e14b_R e14b_T = true := by
-  decide +kernel
+theorem e14b_checkW : checkW s0x_S29 e14b_P e14b_sw [] e14b_D e14b_R e14b_T = true :=
+  checkW_of_sets atomOK6 _ _ _ _ _ _ _ (by decide +kernel) checkBij6
+    (by decide +kernel)
 
 theorem lexAny_e14b_lex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
     (h023 : ⟪F.N 2, x 1 - x 4⟫ < 0)
@@ -500,8 +510,9 @@ theorem lexAny29_K1b_e14_lex {x : Fin 7 → ℝ³} (N : NF29 x)
 
 def e14b2_T : List (Fin 6 × Fin 6) := [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (1, 2), (1, 4), (1, 5), (2, 3), (2, 4), (3, 4), (3, 5)]
 
-theorem e14b2_checkW : checkW s0x_S29 e14b2_P e14b2_sw [] e14b2_D e14b2_R e14b2_T = true := by
-  decide +kernel
+theorem e14b2_checkW : checkW s0x_S29 e14b2_P e14b2_sw [] e14b2_D e14b2_R e14b2_T = true :=
+  checkW_of_sets atomOK6 _ _ _ _ _ _ _ (by decide +kernel) checkBij6
+    (by decide +kernel)
 
 theorem lexAny_e14b2_lex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
     (h023 : 0 < ⟪F.N 2, x 1 - x 4⟫)
@@ -552,8 +563,9 @@ theorem lexAny29_K1b_e14_2_lex {x : Fin 7 → ℝ³} (N : NF29 x)
 
 def e15a3_T : List (Fin 6 × Fin 6) := [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (1, 2), (1, 3), (1, 5), (2, 4), (2, 5), (3, 4), (4, 5)]
 
-theorem e15a3_checkW : checkW s0x_S29 e15a3_P e15a3_sw [] e15a3_D e15a3_R e15a3_T = true := by
-  decide +kernel
+theorem e15a3_checkW : checkW s0x_S29 e15a3_P e15a3_sw [] e15a3_D e15a3_R e15a3_T = true :=
+  checkW_of_sets atomOK6 _ _ _ _ _ _ _ (by decide +kernel) checkBij6
+    (by decide +kernel)
 
 theorem lexAny_e15a3_lex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
     (h023 : 0 < ⟪F.N 2, x 1 - x 5⟫)
@@ -607,8 +619,9 @@ theorem lexAny29_K1a_e15_3_lex {x : Fin 7 → ℝ³} (N : NF29 x)
 
 def e14b3_T : List (Fin 6 × Fin 6) := [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5), (1, 2), (1, 4), (1, 5), (2, 3), (2, 5), (3, 4), (3, 5)]
 
-theorem e14b3_checkW : checkW s0x_S29 e14b3_P e14b3_sw [] e14b3_D e14b3_R e14b3_T = true := by
-  decide +kernel
+theorem e14b3_checkW : checkW s0x_S29 e14b3_P e14b3_sw [] e14b3_D e14b3_R e14b3_T = true :=
+  checkW_of_sets atomOK6 _ _ _ _ _ _ _ (by decide +kernel) checkBij6
+    (by decide +kernel)
 
 theorem lexAny_e14b3_lex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
     (h023 : 0 < ⟪F.N 2, x 1 - x 4⟫)
@@ -662,8 +675,9 @@ theorem lexAny29_K1b_e14_3_lex {x : Fin 7 → ℝ³} (N : NF29 x)
 
 def e24a2_T : List (Fin 5 × Fin 5) := [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 4), (2, 3), (3, 4)]
 
-theorem e24a2_checkW : checkW s0x_S29 e24a2_P e24a2_sw [] e24a2_D e24a2_R e24a2_T = true := by
-  decide +kernel
+theorem e24a2_checkW : checkW s0x_S29 e24a2_P e24a2_sw [] e24a2_D e24a2_R e24a2_T = true :=
+  checkW_of_sets atomOK5 _ _ _ _ _ _ _ (by decide +kernel) checkBij5
+    (by decide +kernel)
 
 theorem lexAny_e24a2_lex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
     (h015 : 0 < ⟪F.N 1, x 2 - x 4⟫)
@@ -713,8 +727,9 @@ theorem lexAny29_K1a_e24_2_lex {x : Fin 7 → ℝ³} (N : NF29 x)
 
 def e05b2_T : List (Fin 5 × Fin 5) := [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (3, 4)]
 
-theorem e05b2_checkW : checkW s0x_S29 e05b2_P e05b2_sw [] e05b2_D e05b2_R e05b2_T = true := by
-  decide +kernel
+theorem e05b2_checkW : checkW s0x_S29 e05b2_P e05b2_sw [] e05b2_D e05b2_R e05b2_T = true :=
+  checkW_of_sets atomOK5 _ _ _ _ _ _ _ (by decide +kernel) checkBij5
+    (by decide +kernel)
 
 theorem lexAny_e05b2_lex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
     (h124 : 0 < ⟪F.N 4, x 0 - x 5⟫)
@@ -764,8 +779,9 @@ theorem lexAny29_K1b_e05_2_lex {x : Fin 7 → ℝ³} (N : NF29 x)
 
 def e03a_T : List (Fin 5 × Fin 5) := [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4)]
 
-theorem e03a_checkW : checkW s0x_S29 e03a_P e03a_sw [] e03a_D e03a_R e03a_T = true := by
-  decide +kernel
+theorem e03a_checkW : checkW s0x_S29 e03a_P e03a_sw [] e03a_D e03a_R e03a_T = true :=
+  checkW_of_sets atomOK5 _ _ _ _ _ _ _ (by decide +kernel) checkBij5
+    (by decide +kernel)
 
 theorem lexAny_e03a_lex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
     (h124 : ⟪F.N 4, x 0 - x 3⟫ < 0)
@@ -812,8 +828,9 @@ theorem lexAny29_K1a_e03_lex {x : Fin 7 → ℝ³} (N : NF29 x)
 
 def e23b_T : List (Fin 5 × Fin 5) := [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (2, 4), (3, 4)]
 
-theorem e23b_checkW : checkW s0x_S29 e23b_P e23b_sw [] e23b_D e23b_R e23b_T = true := by
-  decide +kernel
+theorem e23b_checkW : checkW s0x_S29 e23b_P e23b_sw [] e23b_D e23b_R e23b_T = true :=
+  checkW_of_sets atomOK5 _ _ _ _ _ _ _ (by decide +kernel) checkBij5
+    (by decide +kernel)
 
 theorem lexAny_e23b_lex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
     (h015 : ⟪F.N 1, x 2 - x 3⟫ < 0)
@@ -860,8 +877,9 @@ theorem lexAny29_K1b_e23_lex {x : Fin 7 → ℝ³} (N : NF29 x)
 
 def l1456x234_T : List (Fin 5 × Fin 5) := [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4)]
 
-theorem l1456x234_checkW : checkW s0x_S29 l1456x234_P l1456x234_sw [] l1456x234_D l1456x234_R l1456x234_T = true := by
-  decide +kernel
+theorem l1456x234_checkW : checkW s0x_S29 l1456x234_P l1456x234_sw [] l1456x234_D l1456x234_R l1456x234_T = true :=
+  checkW_of_sets atomOK5 _ _ _ _ _ _ _ (by decide +kernel) checkBij5
+    (by decide +kernel)
 
 theorem lexAny_l1456x234_lex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
     (w : ℝ³) (h1456 : ⟪F.N 5, w⟫ = 0) (h234 : ⟪F.N 6, w⟫ = 0)
@@ -914,8 +932,9 @@ theorem lexAny29_l1456x234_lex {x : Fin 7 → ℝ³} (N : NF29 x)
 
 def l035x1456_T : List (Fin 5 × Fin 5) := [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4)]
 
-theorem l035x1456_checkW : checkW s0x_S29 l035x1456_P l035x1456_sw [] l035x1456_D l035x1456_R l035x1456_T = true := by
-  decide +kernel
+theorem l035x1456_checkW : checkW s0x_S29 l035x1456_P l035x1456_sw [] l035x1456_D l035x1456_R l035x1456_T = true :=
+  checkW_of_sets atomOK5 _ _ _ _ _ _ _ (by decide +kernel) checkBij5
+    (by decide +kernel)
 
 theorem lexAny_l035x1456_lex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
     (w : ℝ³) (h035 : ⟪F.N 3, w⟫ = 0) (h1456 : ⟪F.N 5, w⟫ = 0)

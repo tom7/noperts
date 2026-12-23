@@ -106,9 +106,199 @@ def cmpB : Bool → Bool → Ordering
   | true, false => .gt
   | true, true => .eq
 
+/-! ### Fast operand comparison
+
+`andL` is defined with a comparison that walks the two variables directly (the kernel no longer builds the key lists and
+evaluates the derived equality tests); `andL_eq` says it is the function `andLSpec` of the encoder. -/
+
+/-- The first number of the key of a variable. -/
+def vtag : V → Nat
+  | .tru => 0
+  | .br .. => 1
+  | .lv .. => 2
+  | .mv .. => 3
+  | .fv .. => 4
+  | .nv .. => 5
+  | .kv .. => 6
+  | .ng _ => 7
+  | .gate .. => 8
+  | .tp .. => 9
+  | .tq .. => 10
+  | .tpv .. => 11
+  | .yv .. => 12
+  | .fail .. => 13
+  | .ltl .. => 14
+  | .yl .. => 15
+  | .faill .. => 16
+
+/-- The length of the key of a variable, without building the key. -/
+def klen : V → Nat
+  | .tru => 1
+  | .br .. => 5
+  | .lv .. => 6
+  | .mv .. => 4
+  | .fv .. => 4
+  | .nv .. => 4
+  | .kv .. => 4
+  | .ng a => Nat.succ (klen a)
+  | .gate _ a _ b => Nat.add 4 (Nat.add (klen a) (klen b))
+  | .tp .. => 3
+  | .tq .. => 3
+  | .tpv .. => 4
+  | .yv .. => 6
+  | .fail _ c => Nat.add 3 c.length
+  | .ltl .. => 6
+  | .yl _ _ _ c _ _ _ _ => Nat.add 9 c.length
+  | .faill _ _ _ c => Nat.add 5 c.length
+
+/-- Compare two numbers, and go on with `k` if they are equal. -/
+def cmpN (x y : Nat) (k : Ordering) : Ordering := bif Nat.blt x y then .lt else bif Nat.blt y x then .gt else k
+
+/-- `cmpKey a.key b.key` (`cmpV_eq`), walking the variables. -/
+def cmpV : V → V → Ordering
+  | .br a b c d, .br a' b' c' d' => cmpN a a' (cmpN b b' (cmpN c c' (cmpN d d' .eq)))
+  | .lv a b c p q, .lv a' b' c' p' q' => cmpN a a' (cmpN b b' (cmpN c c' (cmpN p p' (cmpN q q' .eq))))
+  | .mv e f g, .mv e' f' g' => cmpN e e' (cmpN f f' (cmpN g g' .eq))
+  | .fv t p q, .fv t' p' q' => cmpN t t' (cmpN p p' (cmpN q q' .eq))
+  | .nv r s t, .nv r' s' t' => cmpN r r' (cmpN s s' (cmpN t t' .eq))
+  | .kv t e f, .kv t' e' f' => cmpN t t' (cmpN e e' (cmpN f f' .eq))
+  | .ng a, .ng a' => cmpV a a'
+  | .gate sa a sb b, .gate sa' a' sb' b' =>
+    cmpN sa.toNat sa'.toNat (cmpN (klen a) (klen a') (match cmpV a a' with
+      | .eq => cmpN sb.toNat sb'.toNat (cmpV b b')
+      | o => o))
+  | a, b => cmpN (vtag a) (vtag b) (cmpKey a.key b.key)
+
+theorem klen_eq (a : V) : klen a = a.key.length := by
+  induction a <;> simp [klen, V.key, *] <;> omega
+
+theorem cmpKey_cons (x y : Nat) (xs ys : List Nat) : cmpKey (x :: xs) (y :: ys) = cmpN x y (cmpKey xs ys) := by
+  have e : ∀ a b : Nat, Nat.blt a b = decide (a < b) := fun a b => by
+    rw [Bool.eq_iff_iff, Nat.blt_eq, decide_eq_true_iff]
+  simp only [cmpKey, cmpN, e, Bool.cond_decide]
+
+theorem cmpKey_nil : cmpKey [] [] = .eq := rfl
+
+theorem cmpKey_append : ∀ (x y u v : List Nat), x.length = y.length →
+    cmpKey (x ++ u) (y ++ v) = match cmpKey x y with | .eq => cmpKey u v | o => o
+  | [], [], _, _, _ => rfl
+  | [], _ :: _, _, _, h => by simp at h
+  | _ :: _, [], _, _, h => by simp at h
+  | a :: x, b :: y, u, v, h => by
+    have ih := cmpKey_append x y u v (by simpa using h)
+    simp only [List.cons_append, cmpKey]
+    split_ifs <;> first | rfl | exact ih
+
+theorem cmpN_self (x : Nat) (k : Ordering) : cmpN x x k = k := by
+  have : Nat.blt x x = false := by rw [← Bool.not_eq_true, Nat.blt_eq]; omega
+  simp [cmpN, this]
+
+theorem vtag_key (a : V) : ∃ l, a.key = vtag a :: l := by
+  cases a <;> exact ⟨_, rfl⟩
+
+theorem cmpN_vtag (a b : V) : cmpN (vtag a) (vtag b) (cmpKey a.key b.key) = cmpKey a.key b.key := by
+  obtain ⟨l, hl⟩ := vtag_key a
+  obtain ⟨m, hm⟩ := vtag_key b
+  rw [hl, hm, cmpKey_cons]
+  unfold cmpN
+  cases Nat.blt (vtag a) (vtag b) <;> cases Nat.blt (vtag b) (vtag a) <;> rfl
+
+theorem cmpV_eq (a b : V) : cmpV a b = cmpKey a.key b.key := by
+  fun_induction cmpV a b with
+  | case1 => simp only [V.key, cmpKey_cons, cmpKey_nil, cmpN_self]
+  | case2 => simp only [V.key, cmpKey_cons, cmpKey_nil, cmpN_self]
+  | case3 => simp only [V.key, cmpKey_cons, cmpKey_nil, cmpN_self]
+  | case4 => simp only [V.key, cmpKey_cons, cmpKey_nil, cmpN_self]
+  | case5 => simp only [V.key, cmpKey_cons, cmpKey_nil, cmpN_self]
+  | case6 => simp only [V.key, cmpKey_cons, cmpKey_nil, cmpN_self]
+  | case7 a a' ih => simp only [V.key, cmpKey_cons, cmpN_self, ih]
+  | case8 sa a sb b sa' a' sb' b' iha ihb =>
+    simp only [V.key, List.cons_append, List.nil_append, List.append_assoc, cmpKey_cons, cmpN_self, klen_eq]
+    congr 1
+    unfold cmpN
+    cases h1 : Nat.blt a.key.length a'.key.length with
+    | true => rfl
+    | false =>
+      cases h2 : Nat.blt a'.key.length a.key.length with
+      | true => rfl
+      | false =>
+        have e1 : ¬ a.key.length < a'.key.length := by rw [← Nat.blt_eq, h1]; simp
+        have e2 : ¬ a'.key.length < a.key.length := by rw [← Nat.blt_eq, h2]; simp
+        have e : a.key.length = a'.key.length := by omega
+        rw [cmpKey_append _ _ _ _ e, ← iha]
+        cases cmpV a a' <;> simp only [Bool.cond_false]
+        rw [cmpKey_cons, ← ihb]
+        rfl
+  | case9 => exact cmpN_vtag _ _
+
+theorem cmpKey_eq_iff : ∀ x y : List Nat, cmpKey x y = .eq ↔ x = y
+  | [], [] => by simp [cmpKey]
+  | [], _ :: _ => by simp [cmpKey]
+  | _ :: _, [] => by simp [cmpKey]
+  | a :: x, b :: y => by
+    simp only [cmpKey, List.cons.injEq]
+    split_ifs with h1 h2
+    · simp only [false_iff]; omega
+    · simp only [false_iff]; omega
+    · rw [cmpKey_eq_iff x y]; exact ⟨fun h => ⟨by omega, h⟩, fun h => h.2⟩
+
+/-- The keys are prefix free. -/
+theorem V.key_append_inj : ∀ (a b : V) (r s : List Nat), a.key ++ r = b.key ++ s → a = b ∧ r = s := by
+  intro a
+  induction a with
+  | ng a ih =>
+    intro b r s h
+    cases b <;> simp only [V.key, List.cons_append, List.cons.injEq, reduceCtorEq, false_and, OfNat.ofNat_ne_one,
+      Nat.reduceEqDiff, true_and] at h
+    obtain ⟨h1, h2⟩ := ih _ _ _ h
+    exact ⟨by rw [h1], h2⟩
+  | gate sa a sb b iha ihb =>
+    intro c r s h
+    cases c <;> simp only [V.key, List.cons_append, List.nil_append, List.append_assoc, List.cons.injEq, reduceCtorEq,
+      false_and, Nat.reduceEqDiff, true_and] at h
+    obtain ⟨h1, -, h3⟩ := h
+    obtain ⟨h4, h5⟩ := iha _ _ _ h3
+    rw [List.cons.injEq] at h5
+    obtain ⟨h6, h7⟩ := ihb _ _ _ h5.2
+    have bn : ∀ p q : Bool, p.toNat = q.toNat → p = q := by decide
+    exact ⟨by rw [bn _ _ h1, h4, bn _ _ h5.1, h6], h7⟩
+  | fail e c =>
+    intro b r s h
+    cases b <;> simp only [V.key, List.cons_append, List.nil_append, List.cons.injEq, reduceCtorEq, false_and,
+      Nat.reduceEqDiff, true_and] at h
+    obtain ⟨h1, h2, h3⟩ := h
+    obtain ⟨h4, h5⟩ := List.append_inj h3 h2
+    exact ⟨by rw [h1, h4], h5⟩
+  | yl e d ep c p1 p2 q1 q2 =>
+    intro b r s h
+    cases b <;> simp only [V.key, List.cons_append, List.nil_append, List.append_assoc, List.cons.injEq, reduceCtorEq,
+      false_and, Nat.reduceEqDiff, true_and] at h
+    obtain ⟨h1, h2, h3, h4, h5⟩ := h
+    obtain ⟨h6, h7⟩ := List.append_inj h5 h4
+    simp only [List.cons.injEq] at h7
+    obtain ⟨h8, h9, h10, h11, h12⟩ := h7
+    exact ⟨by rw [h1, h2, h3, h6, h8, h9, h10, h11], h12⟩
+  | faill e d ep c =>
+    intro b r s h
+    cases b <;> simp only [V.key, List.cons_append, List.nil_append, List.cons.injEq, reduceCtorEq, false_and,
+      Nat.reduceEqDiff, true_and] at h
+    obtain ⟨h1, h2, h3, h4, h5⟩ := h
+    obtain ⟨h6, h7⟩ := List.append_inj h5 h4
+    exact ⟨by rw [h1, h2, h3, h6], h7⟩
+  | _ =>
+    intro b r s h
+    cases b <;> simp_all [V.key]
+
+theorem cmpV_eq_iff (a b : V) : cmpV a b = .eq ↔ a = b := by
+  rw [cmpV_eq, cmpKey_eq_iff]
+  constructor
+  · intro h
+    exact (V.key_append_inj a b [] [] (by rw [h])).1
+  · rintro rfl; rfl
+
 /-- AND of two literals, as the encoder forms it (constants fold; `a` and `not a` give false;
 the gate operands are put in a fixed order). -/
-def andL (a b : Lit) : Lit :=
+def andLSpec (a b : Lit) : Lit :=
   if a = lfalse ∨ b = lfalse then lfalse
   else if a = ltrue then b
   else if b = ltrue then a
@@ -117,13 +307,99 @@ def andL (a b : Lit) : Lit :=
   else if (cmpKey a.2.key b.2.key).then (cmpB a.1 b.1) = Ordering.gt then (true, V.gate b.1 b.2 a.1 a.2)
   else (true, V.gate a.1 a.2 b.1 b.2)
 
+/-- `andLSpec`, evaluated with one comparison of the two variables (`andL_eq`). -/
+def andL (a b : Lit) : Lit :=
+  bif Nat.beq (vtag a.2) 0 then (bif a.1 then b else lfalse)
+  else bif Nat.beq (vtag b.2) 0 then (bif b.1 then a else lfalse)
+  else bif Nat.blt (vtag a.2) (vtag b.2) then (true, V.gate a.1 a.2 b.1 b.2)
+  else bif Nat.blt (vtag b.2) (vtag a.2) then (true, V.gate b.1 b.2 a.1 a.2)
+  else match cmpV a.2 b.2 with
+    | .lt => (true, V.gate a.1 a.2 b.1 b.2)
+    | .gt => (true, V.gate b.1 b.2 a.1 a.2)
+    | .eq => bif a.1 == b.1 then a else lfalse
+
+theorem vtag_eq_zero (a : V) : vtag a = 0 ↔ a = V.tru := by
+  cases a <;> simp [vtag]
+
+theorem andL_eq (a b : Lit) : andL a b = andLSpec a b := by
+  obtain ⟨sa, va⟩ := a
+  obtain ⟨sb, vb⟩ := b
+  unfold andL andLSpec
+  dsimp only
+  by_cases ha : va = V.tru
+  · subst ha
+    have : Nat.beq (vtag V.tru) 0 = true := rfl
+    simp only [this, Bool.cond_true]
+    cases sa
+    · simp [lfalse]
+    · by_cases hb : (sb, vb) = lfalse
+      · simp [hb]
+      · simp [ltrue, lfalse]
+  have ha0 : Nat.beq (vtag va) 0 = false := by
+    rw [← Bool.not_eq_true, Nat.beq_eq, vtag_eq_zero]; exact ha
+  have f1 : (sa, va) ≠ lfalse := by simp [lfalse, ha]
+  have f2 : (sa, va) ≠ ltrue := by simp [ltrue, ha]
+  simp only [ha0, Bool.cond_false, f1, f2, false_or, ite_false]
+  by_cases hb : vb = V.tru
+  · subst hb
+    have : Nat.beq (vtag V.tru) 0 = true := rfl
+    simp only [this, Bool.cond_true]
+    cases sb
+    · simp [lfalse]
+    · simp [ltrue, lfalse]
+  have hb0 : Nat.beq (vtag vb) 0 = false := by
+    rw [← Bool.not_eq_true, Nat.beq_eq, vtag_eq_zero]; exact hb
+  have g1 : (sb, vb) ≠ lfalse := by simp [lfalse, hb]
+  have g2 : (sb, vb) ≠ ltrue := by simp [ltrue, hb]
+  simp only [hb0, Bool.cond_false, g1, g2, ite_false]
+  have key : cmpKey va.key vb.key = cmpV va vb := (cmpV_eq va vb).symm
+  rw [key]
+  have ne : ∀ o : Ordering, cmpV va vb = o → o ≠ .eq →
+      (sa, va) ≠ (sb, vb) ∧ (sa, va) ≠ Lit.neg (sb, vb) := by
+    intro o ho hne
+    have : va ≠ vb := fun h => hne (by rw [← ho, (cmpV_eq_iff va vb).2 h])
+    simp [Lit.neg, this]
+  have tag : ∀ x y : V, Nat.blt (vtag x) (vtag y) = true → cmpV x y = .lt ∧ cmpV y x = .gt := by
+    intro x y h
+    have h' : vtag x < vtag y := Nat.blt_eq.mp h
+    obtain ⟨l, hl⟩ := vtag_key x
+    obtain ⟨m, hm⟩ := vtag_key y
+    have n : ¬ vtag y < vtag x := by omega
+    rw [cmpV_eq, cmpV_eq, hl, hm]
+    simp [cmpKey, h', n]
+  cases h1 : Nat.blt (vtag va) (vtag vb) with
+  | true =>
+    have c := (tag va vb h1).1
+    obtain ⟨n1, n2⟩ := ne _ c (by decide)
+    simp [c, n1, n2, Ordering.then]
+  | false =>
+    cases h2 : Nat.blt (vtag vb) (vtag va) with
+    | true =>
+      have c := (tag vb va h2).2
+      obtain ⟨n1, n2⟩ := ne _ c (by decide)
+      simp [c, n1, n2, Ordering.then]
+    | false =>
+      simp only [Bool.cond_false]
+      cases c : cmpV va vb with
+      | lt =>
+        obtain ⟨n1, n2⟩ := ne _ c (by decide)
+        simp [n1, n2, Ordering.then]
+      | gt =>
+        obtain ⟨n1, n2⟩ := ne _ c (by decide)
+        simp [n1, n2, Ordering.then]
+      | eq =>
+        have e := (cmpV_eq_iff va vb).1 c
+        subst e
+        cases sa <;> cases sb <;> simp [Lit.neg]
+
 /-- `andL` is the AND of the values. -/
 theorem evalL_andL {ρ : V → Bool} (hP : Proper ρ) (hG : GateOK ρ) (a b : Lit) :
     evalL ρ (andL a b) = (evalL ρ a && evalL ρ b) := by
   have e : ρ V.tru = true := hP
   have hf : evalL ρ lfalse = false := by simp [lfalse, evalL, e]
   have ht : evalL ρ ltrue = true := by simp [ltrue, evalL, e]
-  unfold andL
+  rw [andL_eq]
+  unfold andLSpec
   by_cases h1 : a = lfalse ∨ b = lfalse
   · rw [ite_eq_left h1]
     rcases h1 with rfl | rfl <;> simp [hf]

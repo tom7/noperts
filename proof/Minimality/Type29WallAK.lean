@@ -33,6 +33,17 @@ namespace Minimality.H29.WallAK
 
 variable {x : Fin 7 → ℝ³}
 
+/-- **Wall `WallAKNT`** (`A192` §1a `(10)`): on the main side, off ties, `1 ≤ k` implies
+    `0 < b(1 - k) + e(1 - h)` and `a(k - 1) < k(1 - h)`. -/
+def WallAKNT (N : NF29 x) : Prop :=
+  1 < N.s →
+  -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 →
+  -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+  (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
+  1 ≤ N.h2 →
+    0 < N.b0 * (1 - N.h2) + -N.b2 * (1 - N.h0) ∧
+    -N.a0 * (N.h2 - 1) < N.h2 * (1 - N.h0)
+
 /-- **Wall `WallAKN`** (`A192` §1a `(10)`): on the main side, off ties, `1 ≤ k` implies
     `0 < b(1 - k) + e(1 - h)` and `a(k - 1) < k(1 - h)`. -/
 def WallAKN (N : NF29 x) : Prop :=
@@ -195,18 +206,18 @@ private theorem rim05142 (N : NF29 x) {q q2 q3 : ℝ³}
       | exact absurd k54 (not_lt.2 m3)
 
 set_option maxHeartbeats 400000 in
-/-- **`wallAK_of`** (`A192` §1a `(5)–(10)`): proves `WallAKN` on `1 ≤ k` using
-    `CoreRows.CoreRowsN`, `PerpV.WallPerpVN` (for `X.V < 0`), `WallA185.WallGNN`
+/-- **`wallAK_ofT`** (`A192` §1a `(5)–(10)`): proves `WallAKNT` on `1 ≤ k` using
+    `CoreRows.CoreRowsNT`, `PerpV.WallPerpVNT` (for `X.V < 0`), `WallA185.WallGNN`
     (for `a > h * s` and `c > k`), and `OrdStrict` (for `κ > 0`). -/
-theorem wallAK_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
+theorem wallAK_ofT (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
     (ht : N.t < 1)
     (hA : ChamberHA.WallHAN N)
     (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
       (1 - N.t) * (N.h2 * -N.a0 - N.h0 * -N.a2) < N.s * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0)))
-    (hGN : WallA185.WallGNN N) (hCR : CoreRows.CoreRowsN N) (hPV : PerpV.WallPerpVN N)
-    (hBK1 : BranchK1.WallBranchK1N N) :
-    WallAKN N := by
-  intro hs hq hJ htcse hm1ne hk1
+    (hGN : WallA185.WallGNN N) (hCR : CoreRows.CoreRowsNT N) (hPV : PerpV.WallPerpVNT N)
+    (hBK1 : BranchK1.WallBranchK1NT N) :
+    WallAKNT N := by
+  intro hs hq hJ hm1ne hk1
   set a := -N.a0; set b := N.b0; set h := N.h0
   set c := -N.a2; set e := -N.b2; set k := N.h2
   set s := N.s; set t := N.t
@@ -237,13 +248,13 @@ theorem wallAK_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain
     real_inner_self_pos.2 (sub_ne_zero.2 (N.inj.ne (by decide)))
   set YY := ⟪x 5 - x 1, x 5 - x 1⟫
   have hYY_ne : YY ≠ 0 := hYY_pos.ne'
-  have hXY0 := hBK1 hs hq hJ htcse hm1ne hk1
+  have hXY0 := hBK1 hs hq hJ hm1ne hk1
   set X := x 4 - x 1; set Y_v := x 5 - x 1; set Z := x 3 - x 1; set P := x 3 - x 4
   set nu := ⟪X, Y_v⟫ / YY; set v := ⟪Z, Y_v⟫ / YY; set w := v - nu; set x_ := g * nu + e
-  have hC := hCR hs hq hJ htcse hm1ne
+  have hC := hCR hs hq hJ hm1ne
   dsimp only at hC
   obtain ⟨hYT_raw, hUY_raw, -, -, hAXb_raw, -, -, -, -, -, -, hv_raw, -, hfge_raw⟩ := hC
-  have hP_raw := hPV hs hq hJ htcse hm1ne
+  have hP_raw := hPV hs hq hJ hm1ne
   dsimp only at hP_raw
   obtain ⟨hXV_raw, -, -, -⟩ := hP_raw
   -- Scalar core bounds (3): w ≤ M x_, t + (s-1) nu ≤ w, a v ≤ b
@@ -552,5 +563,20 @@ theorem wallAK_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain
     have h7' : (a * (k - 1)) * w < (k * (1 - h)) * w := by linarith only [h5', h6']
     exact lt_of_mul_lt_mul_right h7' hw_pos.le
   exact ⟨hp0_pos, h10⟩
+
+/-- **`wallAK_of`** (`A192` §1a `(5)–(10)`): proves `WallAKN` on `1 ≤ k` using
+    `CoreRows.CoreRowsN`, `PerpV.WallPerpVN` (for `X.V < 0`), `WallA185.WallGNN`
+    (for `a > h * s` and `c > k`), and `OrdStrict` (for `κ > 0`). -/
+theorem wallAK_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
+    (ht : N.t < 1)
+    (hA : ChamberHA.WallHAN N)
+    (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+      (1 - N.t) * (N.h2 * -N.a0 - N.h0 * -N.a2) < N.s * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0)))
+    (hGN : WallA185.WallGNN N) (hCR : CoreRows.CoreRowsN N) (hPV : PerpV.WallPerpVN N)
+    (hBK1 : BranchK1.WallBranchK1N N) :
+    WallAKN N := by
+  intro hs hq hJ htcse hm1ne hk1
+  exact wallAK_ofT N hN hD ht hA hOS hGN (fun h1 h2 h3 => hCR h1 h2 h3 htcse) (fun h1 h2 h3 => hPV h1 h2 h3 htcse)
+    (fun h1 h2 h3 => hBK1 h1 h2 h3 htcse) hs hq hJ hm1ne hk1
 
 end Minimality.H29.WallAK

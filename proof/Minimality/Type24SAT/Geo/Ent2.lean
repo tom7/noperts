@@ -26,14 +26,77 @@ theorem det3_swap (a b c : ℝ³) : det3 a b c = - det3 b a c := by simp only [d
 /-- Swapping the last two arguments of `det3` negates it. -/
 theorem det3_swap2 (a b c : ℝ³) : det3 a b c = - det3 a c b := by simp only [det3_expand]; ring
 
-/-- Lookup of an orientation constant: the sign of `Ar g T p q r`, `0` if not tabulated. -/
+/-- The position of the key `(T, p, q, r)` (`p, q, r < 7`) in the two bit masks. -/
+def oriCode (T p q r : Nat) : Nat := ((T * 7 + p) * 7 + q) * 7 + r
+/-- The keys with orientation `1`, as bits. -/
+def oriPos : Nat := 726200749421244757857437816663215014181145434133786430670455364969117501367941548903313443956269364415965059822740337052366148250674040497375181021862770532605594454030729484261497600754125682442111651430964380469311490126516835591469248510333724318465311253733145015565584417412403637194780967772485444613792085765971685514357853088753653281232463094444035139422592771122192531899776772469663926278341899511632399673251501819775179690528347612928684334461909077510170395718897715110614876508678684358082780516722835500330347702977719803531982751996133010054549561273199469743596657823683145206330712266637340447686969796426786313564453222967937986905749577955641423797178136627412809184889576689083826263506182522683544979530660654362557680547500986821766089156018998151807035701265548376862597006552067577427837812501344929497566045400774448571328778027414883189543463251766898130821817925775196236127959582934997598732800
+/-- The keys with orientation `-1`, as bits. -/
+def oriNeg : Nat := 11346886709706949341522503429059293238560315243595480541376768445157031334623615600049936606237222500872976311512890184478795438710081086811472393737020229136709537546129956276115497993759445629200627044286837974376188381807297943949678927608175058990273378929001120743844130046321039691175222085087310220224654637999372764770216712684838809998094607407994368429284603611707806708576267425924388382567004349740536707978242242797491547069782231819561694544277647148337117085824385541094484682944040506077104733349665905820657516106930375940010003481603399824302197594338157625563270285848345008108519914633500620309798126219684512501758979520060176535990504332668651411528667990202285913863769624326434864975646580263038110019299023622305312622553756936342517887396213452736518876376417926073134855741826153678029225311663743729249485900498608024050607357483524948694144366128901070883701274353544980806159168752291017687040
+
+/-- Lookup of an orientation constant: the sign of `Ar g T p q r`, `0` if not tabulated.  Two bit tests, for the
+kernel; `oriv_eq` gives the lookup in the list. -/
 def oriv (T p q r : Nat) : Int :=
-  (((oriTab.flatMap perms6).find? (·.1 == (T, p, q, r))).map (·.2)).getD 0
+  bif Nat.blt p 7 && Nat.blt q 7 && Nat.blt r 7 then
+    bif Nat.testBit oriPos (oriCode T p q r) then 1
+    else bif Nat.testBit oriNeg (oriCode T p q r) then -1 else 0
+  else 0
+
+theorem testBit_orBits : ∀ (L : List Nat) (m i : Nat),
+    (L.foldl (fun m c => m ||| (1 <<< c)) m).testBit i = true → m.testBit i = true ∨ i ∈ L
+  | [], _, _, h => Or.inl h
+  | c :: L, m, i, h => by
+    rcases testBit_orBits L _ i h with h | h
+    · rw [Nat.testBit_or, Bool.or_eq_true] at h
+      rcases h with h | h
+      · exact Or.inl h
+      · rw [Nat.one_shiftLeft, Nat.testBit_two_pow] at h
+        have e : c = i := by simpa using h
+        exact Or.inr (e ▸ List.mem_cons_self ..)
+    · exact Or.inr (List.mem_cons_of_mem _ h)
+
+theorem oriv_eq (T p q r : Nat) :
+    oriv T p q r = (((oriTab.flatMap perms6).find? (·.1 == (T, p, q, r))).map (·.2)).getD 0 := by
+  have hval : ∀ k ∈ oriTab.flatMap perms6, oriv k.1.1 k.1.2.1 k.1.2.2.1 k.1.2.2.2 = k.2 := by decide +kernel
+  have hbits : oriPos ||| oriNeg = ((oriTab.flatMap perms6).map fun k =>
+      oriCode k.1.1 k.1.2.1 k.1.2.2.1 k.1.2.2.2).foldl (fun m c => m ||| (1 <<< c)) 0 := by decide +kernel
+  have hlt : ∀ k ∈ oriTab.flatMap perms6, k.1.2.1 < 7 ∧ k.1.2.2.1 < 7 ∧ k.1.2.2.2 < 7 := by decide +kernel
+  cases hf : (oriTab.flatMap perms6).find? (·.1 == (T, p, q, r)) with
+  | some k =>
+    have hm := List.mem_of_find?_eq_some hf
+    have hk := List.find?_some hf
+    simp only [beq_iff_eq] at hk
+    have := hval k hm
+    rw [hk] at this
+    simpa using this
+  | none =>
+    show oriv T p q r = 0
+    unfold oriv
+    cases hr : (Nat.blt p 7 && Nat.blt q 7 && Nat.blt r 7) with
+    | false => rfl
+    | true =>
+      simp only [Bool.and_eq_true, Nat.blt_eq] at hr
+      obtain ⟨⟨hp, hq⟩, hr⟩ := hr
+      have no : (oriPos ||| oriNeg).testBit (oriCode T p q r) = false := by
+        rw [← Bool.not_eq_true, hbits]
+        intro h
+        rcases testBit_orBits _ _ _ h with h | h
+        · simp at h
+        obtain ⟨k, hk, e⟩ := List.mem_map.mp h
+        obtain ⟨h1, h2, h3⟩ := hlt k hk
+        have : k.1 = (T, p, q, r) := by
+          obtain ⟨⟨a, b, c, d⟩, s⟩ := k
+          simp only [oriCode] at e h1 h2 h3 ⊢
+          simp only [Prod.mk.injEq]
+          omega
+        have := List.find?_eq_none.mp hf k hk
+        simp [*] at this
+      rw [Nat.testBit_or, Bool.or_eq_false_iff] at no
+      simp [no.1, no.2]
 
 /-- A nonzero tabulated orientation constant is the sign of `Ar`. -/
 theorem oriv_sound {g : Geo} (hO : OriOK g) (T p q r : Nat) (h : oriv T p q r ≠ 0) :
     0 < (oriv T p q r : ℝ) * Ar g T p q r := by
-  unfold oriv at h ⊢
+  rw [oriv_eq] at h ⊢
   cases hf : (oriTab.flatMap perms6).find? (·.1 == (T, p, q, r)) with
   | none => simp [hf] at h
   | some k =>

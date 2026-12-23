@@ -1,6 +1,7 @@
 module
 
 public import Minimality.Type29Pair5
+public import Minimality.Type29OrderSets
 
 @[expose] public section
 
@@ -22,36 +23,11 @@ def pair5_m21 : Nat := 0xffffffffeff8ffffff03f300ff8fc0fffffffffffffffffffffffff
 theorem pair5_hr1 : (List.finRange 7).permutations'.all (fun L =>
     (List.finRange pair5_RA.length).all (fun i =>
       !Nat.testBit (pair5_rMs1.getD i.val 0) (SVC.lehmerAux L) ||
-        (exclOK [] pair5_D pair5_EA L || SVC.rimOK (pair5_RA[i]) L))) = true := by
-  refine perms7_split _ (fun a => ?_)
-  fin_cases a <;> decide +kernel
-
-private theorem pair5_hm21_0 : (((List.finRange 7).erase 0).permutations'.all fun L =>
-    !Nat.testBit pair5_m21 (SVC.lehmerAux (0 :: L)) || (exclOK [] pair5_D pair5_EA (0 :: L) || pair5_B2.all (gramBad pair5_EA pair5_EB (0 :: L)))) = true := by
-  decide +kernel
-private theorem pair5_hm21_1 : (((List.finRange 7).erase 1).permutations'.all fun L =>
-    !Nat.testBit pair5_m21 (SVC.lehmerAux (1 :: L)) || (exclOK [] pair5_D pair5_EA (1 :: L) || pair5_B2.all (gramBad pair5_EA pair5_EB (1 :: L)))) = true := by
-  decide +kernel
-private theorem pair5_hm21_2 : (((List.finRange 7).erase 2).permutations'.all fun L =>
-    !Nat.testBit pair5_m21 (SVC.lehmerAux (2 :: L)) || (exclOK [] pair5_D pair5_EA (2 :: L) || pair5_B2.all (gramBad pair5_EA pair5_EB (2 :: L)))) = true := by
-  decide +kernel
-private theorem pair5_hm21_3 : (((List.finRange 7).erase 3).permutations'.all fun L =>
-    !Nat.testBit pair5_m21 (SVC.lehmerAux (3 :: L)) || (exclOK [] pair5_D pair5_EA (3 :: L) || pair5_B2.all (gramBad pair5_EA pair5_EB (3 :: L)))) = true := by
-  decide +kernel
-private theorem pair5_hm21_4 : (((List.finRange 7).erase 4).permutations'.all fun L =>
-    !Nat.testBit pair5_m21 (SVC.lehmerAux (4 :: L)) || (exclOK [] pair5_D pair5_EA (4 :: L) || pair5_B2.all (gramBad pair5_EA pair5_EB (4 :: L)))) = true := by
-  decide +kernel
-private theorem pair5_hm21_5 : (((List.finRange 7).erase 5).permutations'.all fun L =>
-    !Nat.testBit pair5_m21 (SVC.lehmerAux (5 :: L)) || (exclOK [] pair5_D pair5_EA (5 :: L) || pair5_B2.all (gramBad pair5_EA pair5_EB (5 :: L)))) = true := by
-  decide +kernel
-private theorem pair5_hm21_6 : (((List.finRange 7).erase 6).permutations'.all fun L =>
-    !Nat.testBit pair5_m21 (SVC.lehmerAux (6 :: L)) || (exclOK [] pair5_D pair5_EA (6 :: L) || pair5_B2.all (gramBad pair5_EA pair5_EB (6 :: L)))) = true := by
-  decide +kernel
+        (exclOK [] pair5_D pair5_EA L || SVC.rimOK (pair5_RA[i]) L))) = true :=
+  rims_of_sets atomOK7 _ _ _ _ (by decide +kernel)
 
 theorem pair5_hm21 : (List.finRange 7).permutations'.all (fun L =>
-    !Nat.testBit pair5_m21 (SVC.lehmerAux L) || (exclOK [] pair5_D pair5_EA L || pair5_B2.all (gramBad pair5_EA pair5_EB L))) = true := by
-  refine perms7_split _ (fun a => ?_)
-  fin_cases a
-  exacts [pair5_hm21_0, pair5_hm21_1, pair5_hm21_2, pair5_hm21_3, pair5_hm21_4, pair5_hm21_5, pair5_hm21_6]
+    !Nat.testBit pair5_m21 (SVC.lehmerAux L) || (exclOK [] pair5_D pair5_EA L || pair5_B2.all (gramBad pair5_EA pair5_EB L))) = true :=
+  gram_of_sets atomOK7 _ _ _ _ _ (by decide +kernel)
 
 end Minimality.PL29

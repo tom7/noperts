@@ -40,6 +40,15 @@ def WallBranchK1N (N : NF29 x) : Prop :=
   1 ≤ N.h2 →
     ⟪x 4 - x 1, x 5 - x 1⟫ < 0
 
+/-- **`WallBranchK1NT`**: on the main side off both ties, `k ≥ 1 → ⟪X, Y⟫ < 0`. -/
+def WallBranchK1NT (N : NF29 x) : Prop :=
+  1 < N.s →
+  -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 →
+  -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+  (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
+  1 ≤ N.h2 →
+    ⟪x 4 - x 1, x 5 - x 1⟫ < 0
+
 /-- Pure scalar contradiction of Astra `A186` §2, equations `(13)–(15)`. -/
 private theorem scalar_kge1_contra
     (ha : 0 < a) (hb : 0 < b) (hh : 0 < h) (he : 0 < e) (hk1 : 1 ≤ k)
@@ -216,8 +225,8 @@ private theorem scalar_kge1_contra
       _ < A0 * A0 := mul_lt_mul_of_pos_left hZ0_lt_A0 hA0_pos
   linarith
 
-/-- **`wallBranchK1_of`**: proves `WallBranchK1N` from `Q58` antecedents. -/
-theorem wallBranchK1_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
+/-- **`wallBranchK1_ofT`**: proves `WallBranchK1NT` from `Q58` antecedents. -/
+theorem wallBranchK1_ofT (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
     (ht : N.t < 1)
     (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) (hGA : ChamberGA.WallGAN N)
     (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
@@ -228,18 +237,17 @@ theorem wallBranchK1_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageG
     (hU : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
       0 ≤ (1 - N.t) * (-N.a0 * (1 + -N.a2 - N.h2)) + N.s * (-N.b2 * (-N.a0 - N.h0) - N.h0 * (1 + -N.a2 - N.h2)))
     (hM : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      N.t * -N.a2 ≠ N.s * -N.b2 →
       (-N.a0 - N.h0) * -N.b2 ≤ (1 - N.b0) * (1 + -N.a2 - N.h2))
     (hK2S : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      N.t * -N.a2 ≠ N.s * -N.b2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
+      (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
       N.h0 < N.h2 * -N.a0 - N.h0 * -N.a2 ∧
         (N.h2 < 1 → N.h2 * N.b0 + N.h0 * -N.b2 < N.h2 * -N.a0 - N.h0 * -N.a2 ∧ -N.a2 < -N.a0 ∧
           N.h0 * (N.h0 * -N.a2 + -N.a0 * (1 - N.h2)) < N.h2 * (-N.a0 - N.h0) * (N.h2 * -N.a0 - N.h0 * -N.a2)))
     (hSZS : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      N.t * -N.a2 ≠ N.s * -N.b2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
+      (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
       1 ≤ N.h2 → N.h2 * -N.a0 - N.h0 * -N.a2 < N.h0 * N.s) :
-    WallBranchK1N N := by
-  intro hs hq hJ htcse hm1ne hk1
+    WallBranchK1NT N := by
+  intro hs hq hJ hm1ne hk1
   by_contra hnu_ge
   push Not at hnu_ge
   set a := -N.a0; set b := N.b0; set h := N.h0
@@ -277,13 +285,13 @@ theorem wallBranchK1_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageG
   have hhs : h * s ≤ a := (hGA hs.le (by linarith) hhk).has
   obtain ⟨hYP, hCY, hDY, hUY, hUB, -⟩ :=
     WallGN.wallGN_signs N hN hD.hOB hD.ha2 hD.hb0 L H hG hLpos hq hJ' hUC hhs
-  have hm1_le := hM hs hq hJ htcse
+  have hm1_le := hM hs hq hJ
   have hm1_pos : 0 < m1 := by
     rcases lt_or_eq_of_le hm1_le with hlt | heq
     · linarith
     · exfalso; exact hm1ne (by linarith)
-  have hKh : h < K := (hK2S hs hq hJ htcse hm1ne).1
-  have hKhs : K < h * s := hSZS hs hq hJ htcse hm1ne hk1
+  have hKh : h < K := (hK2S hs hq hJ hm1ne).1
+  have hKhs : K < h * s := hSZS hs hq hJ hm1ne hk1
   have hPT : 0 ≤ ⟪x 3 - x 4, TT x a h c e k⟫ := by
     have hm : g * (b - 1) + e * (a - h) < 0 := by linarith
     exact (Transport.rowsT' N hN hD.ha2 hD.hb0 L H hG hm).2.2
@@ -296,10 +304,10 @@ theorem wallBranchK1_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageG
     by_contra hlt; push Not at hlt
     have hNn : 0 < t * K + (s - 1) * H' :=
       add_pos (mul_pos H.ht H.x0F4) (mul_pos (sub_pos.2 hs) (add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he)))
-    exact Transport.endgame N hN hD.hOB (by linarith [L.hc, H.hc]) (by linarith [L.hb, H.hb])
-      L H hNn ht hg hhk hLpos hlt (Or.inr ⟨htcse, hF8⟩)
+    exact EndgameTie.endgame' N hN hD.hOB (by linarith [L.hc, H.hc]) (by linarith [L.hb, H.hb])
+      L H hNn ht hg hhk hLpos hlt (Or.inr hF8)
   -- PerpV gives v ≤ b/a:
-  have hPerp := PerpV.wallPerpV_of N hN hD ht hMH hA hGA hOS hCK hH4 hU hM hK2S hs hq hJ htcse hm1ne
+  have hPerp := PerpV.wallPerpV_ofT N hN hD ht hMH hA hGA hOS hCK hH4 hU hM hK2S hs hq hJ hm1ne
   set YY := ⟪x 5 - x 1, x 5 - x 1⟫
   set nu := ⟪x 4 - x 1, x 5 - x 1⟫
   set vY := ⟪x 3 - x 1, x 5 - x 1⟫
@@ -625,5 +633,32 @@ theorem wallBranchK1_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageG
   exact scalar_kge1_contra H.ha H.hb H.hh H.he hk1 hha hg hKh hKhs hcks
     (add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he))
     hr_ge hx_pos hr_eq h8 h13a h13b rfl rfl
+
+/-- **`wallBranchK1_of`**: proves `WallBranchK1N` from `Q58` antecedents. -/
+theorem wallBranchK1_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
+    (ht : N.t < 1)
+    (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) (hGA : ChamberGA.WallGAN N)
+    (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+      (1 - N.t) * (N.h2 * -N.a0 - N.h0 * -N.a2) < N.s * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0)))
+    (hCK : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → N.h2 ≤ -N.a2)
+    (hH4 : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+      N.h0 * (1 + -N.a2) ≤ N.h2 * -N.a0)
+    (hU : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+      0 ≤ (1 - N.t) * (-N.a0 * (1 + -N.a2 - N.h2)) + N.s * (-N.b2 * (-N.a0 - N.h0) - N.h0 * (1 + -N.a2 - N.h2)))
+    (hM : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+      N.t * -N.a2 ≠ N.s * -N.b2 →
+      (-N.a0 - N.h0) * -N.b2 ≤ (1 - N.b0) * (1 + -N.a2 - N.h2))
+    (hK2S : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+      N.t * -N.a2 ≠ N.s * -N.b2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
+      N.h0 < N.h2 * -N.a0 - N.h0 * -N.a2 ∧
+        (N.h2 < 1 → N.h2 * N.b0 + N.h0 * -N.b2 < N.h2 * -N.a0 - N.h0 * -N.a2 ∧ -N.a2 < -N.a0 ∧
+          N.h0 * (N.h0 * -N.a2 + -N.a0 * (1 - N.h2)) < N.h2 * (-N.a0 - N.h0) * (N.h2 * -N.a0 - N.h0 * -N.a2)))
+    (hSZS : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+      N.t * -N.a2 ≠ N.s * -N.b2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
+      1 ≤ N.h2 → N.h2 * -N.a0 - N.h0 * -N.a2 < N.h0 * N.s) :
+    WallBranchK1N N := by
+  intro hs hq hJ htcse hm1ne hk1
+  exact wallBranchK1_ofT N hN hD ht hMH hA hGA hOS hCK hH4 hU (fun h1 h2 h3 => hM h1 h2 h3 htcse)
+    (fun h1 h2 h3 => hK2S h1 h2 h3 htcse) (fun h1 h2 h3 => hSZS h1 h2 h3 htcse) hs hq hJ hm1ne hk1
 
 end Minimality.H29.BranchK1

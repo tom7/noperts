@@ -32,13 +32,13 @@ theorem spa5m_cross {E2 E6 g c lam mu : ℝ} (hl : 0 ≤ lam) (hl1 : lam ≤ 1) 
   have h1 : (1 - mu) * g + mu * c ≤ max g c := by
     have a : g ≤ max g c := le_max_left _ _
     have b : c ≤ max g c := le_max_right _ _
-    nlinarith [mul_nonneg (sub_nonneg.2 hm1) (sub_nonneg.2 a), mul_nonneg hm (sub_nonneg.2 b)]
+    nlinarith only [mul_nonneg (sub_nonneg.2 hm1) (sub_nonneg.2 a), mul_nonneg hm (sub_nonneg.2 b)]
   have hpos : 0 < E2 - E6 := by
     by_contra h
     push Not at h
     have : lam * (E2 - E6) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hl h
     nlinarith
-  nlinarith [mul_nonneg hl hpos.le]
+  nlinarith only [h1, hK, mul_nonneg hl hpos.le]
 
 /-- F235 (pure real): `n4 = ⟪N,e4⟫`, `n5 = ⟪N,e5⟫ > 0`, `s n4 + (t-1) n5 = 0`, `⟪N, x2-x6⟫ = α n4 + β n5 > 0`. -/
 theorem spa5m_F235 {s t α β n4 n5 : ℝ} (hs : 0 < s) (h5 : 0 < n5) (hr : s * n4 + (t - 1) * n5 = 0)
@@ -83,7 +83,7 @@ theorem spa5m_five {g c s t A be lam mu E2 E3 E6 : ℝ} (hg : 0 < g) (ht : 0 < t
     spa5mNS E2 E3 c g ∧ spa5mNS E2 E3 c E6 ∧ spa5mNS E2 g c E6 ∧ spa5mNS E2 g E3 E6 ∧ spa5mNS c g E3 E6 := by
   have hX := spa5m_cross hl hl1 hm hm1 hK
   have hFc : 0 < (1 - t) * (E2 - E6) + be * (E3 - c) := by
-    rw [h2, h3]; nlinarith [mul_pos hg (sub_pos.2 hF)]
+    rw [h2, h3]; nlinarith only [mul_pos hg (sub_pos.2 hF)]
   have hX2 : E2 ≤ g ∨ E2 ≤ c ∨ E6 ≤ g ∨ E6 ≤ c := by
     by_cases h : max g c < E2
     · have := hX h
@@ -96,10 +96,11 @@ theorem spa5m_five {g c s t A be lam mu E2 E3 E6 : ℝ} (hg : 0 < g) (ht : 0 < t
   have hF' : E6 < E2 ∨ c < E3 := by
     by_contra h
     push Not at h
-    nlinarith [h.1, h.2]
+    nlinarith only [h2, h3, hF, hbe, hg, ht1, h.1, h.2]
   unfold spa5mNS at *
   obtain ⟨hS1, hS2⟩ := hS
-  refine ⟨?_, ?_, ?_, ⟨by tauto, by tauto⟩, ?_⟩ <;> refine ⟨?_, ?_⟩ <;> by_contra hh <;>
+  refine ⟨?_, ?_, ?_, ⟨by rcases hS2 with n | n | n | n <;> simp only [n, true_or, or_true], by
+    rcases hS1 with m | m | m | m <;> simp only [m, true_or, or_true]⟩, ?_⟩ <;> refine ⟨?_, ?_⟩ <;> by_contra hh <;>
     simp only [not_or, not_lt] at hh <;> obtain ⟨hh1, hh2, hh3, hh4⟩ := hh <;> exfalso <;>
     rcases hF' with h | h <;> rcases hX2 with k | k | k | k <;> rcases hS1 with m | m | m | m <;>
     rcases hS2 with n | n | n | n <;> linarith
@@ -110,10 +111,10 @@ theorem spa5m_five {g c s t A be lam mu E2 E3 E6 : ℝ} (hg : 0 < g) (ht : 0 < t
 theorem spa5m_N7 {s t α β n4 n5 κ : ℝ} (hs : 0 < s) (ht : 0 < t) (hα : α < 0) (hβ : 0 < β) (hκ : 0 < κ)
     (h1 : s * n4 + t * n5 = κ) (h2 : α * n4 + β * n5 = 0) : 0 < n4 := by
   have key : (β * s - t * α) * n4 = β * κ := by linear_combination β * h1 - t * h2
-  have hp : 0 < β * s - t * α := by nlinarith [mul_pos hβ hs, mul_pos ht (neg_pos.2 hα)]
+  have hp : 0 < β * s - t * α := by nlinarith only [mul_pos hβ hs, mul_pos ht (neg_pos.2 hα)]
   by_contra h
   push Not at h
-  nlinarith [mul_nonpos_of_nonneg_of_nonpos hp.le h, mul_pos hβ hκ]
+  nlinarith only [key, mul_nonpos_of_nonneg_of_nonpos hp.le h, mul_pos hβ hκ]
 
 /-! ### The V3a cell on the not-L, not-sepA part -/
 

@@ -2,6 +2,7 @@ module
 
 public import Minimality.Type29WallGN
 public import Minimality.Type29Transport
+public import Minimality.Type29EndgameTie
 
 /-!
 # Type 29: Perpendicular rows `(4)`, `(5)`, `(7)` from Astra `A186` §1 (`HT486a` (b))
@@ -36,6 +37,21 @@ open Minimality.H29.Transport Minimality.SVC Minimality.SVCC Minimality.LexCell
 namespace Minimality.H29.PerpV
 
 variable {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ}
+
+/-- **`WallPerpVNT`**: equations `(4)`, `(5)`, `(7)` of Astra `A186` §1. -/
+def WallPerpVNT (N : NF29 x) : Prop :=
+  1 < N.s →
+  -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 →
+  -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+  (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
+    let YY := ⟪x 5 - x 1, x 5 - x 1⟫
+    let z := ⟪x 0 - x 1, x 5 - x 1⟫ / YY
+    let V := (1 / N.h0) • ((x 0 - x 1) - z • (x 5 - x 1))
+    ⟪x 4 - x 1, V⟫ < 0 ∧
+    -N.a0 * N.h0 * (-⟪x 4 - x 1, V⟫) ≤ (1 - z) * (N.b0 * YY - -N.a0 * ⟪x 4 - x 1, x 5 - x 1⟫) ∧
+    ⟪x 3 - x 1, V⟫ ≤ 0 ∧
+    -N.a0 * ⟪x 3 - x 1, x 5 - x 1⟫ ≤ N.b0 * YY
+
 
 /-- **`WallPerpVN`**: equations `(4)`, `(5)`, `(7)` of Astra `A186` §1. -/
 def WallPerpVN (N : NF29 x) : Prop :=
@@ -298,18 +314,17 @@ theorem rowE_local (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c
           | exact Or.inr ⟨by rw [neg_eq_zero]; exact edge_zero _ _ (by decide) (by decide),
               neg_pos.2 (edge_neg _ _ (by decide) (by decide))⟩) z41 z64 hz
 
-set_option maxHeartbeats 600000 in
-/-- Core proof of equations `(4)`, `(5)`, `(7)` of Astra `A186` §1. -/
-theorem perpV (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
+set_option maxHeartbeats 1600000 in
+/-- Core proof of equations `(4)`, `(5)`, `(7)` of Astra `A186` §1, with `DQ ≥ 0` and `h e < k (1 - b)`
+    as hypotheses; used by `perpV`, `perpVT` and `PerpV0.perpV0`. -/
+theorem perpV_core (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
-    (hs : 1 < s) (ht : t < 1) (hh1 : h ≤ 1) (hhk : h < k) (hha : h < a)
+    (hs : 1 < s) (hh1 : h ≤ 1) (hhk : h < k) (hha : h < a)
     (hg : 0 < 1 + c - k) (hHM : k * b + h * e < a * e + b * c)
     (hordS : (1 - t) * (k * a - h * c) < s * (k * b + h * e - k + h))
-    (hLpos : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c))
-    (hF8 : 0 < s * (b * (1 - k) + e * (1 - h)) - (1 - t) * (a * (1 - k) - c * (1 - h)))
-    (htcse : t * c ≠ s * e)
+    (hDQ : 0 ≤ ⟪x 2 - x 3, QQ x h k⟫)
     (hm1 : 0 < (1 + c - k) * (1 - b) - e * (a - h))
-    (hKh : h < k * a - h * c)
+    (hg4 : h * e < k * (1 - b))
     (hGpos : 0 < t * (c - k) - (s - 1) * e)
     (hJ : a * (k - 1) - h * c < 0)
     (hahs : h * s < a)
@@ -340,13 +355,6 @@ theorem perpV (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
   have hYY : 0 < YY := real_inner_self_pos.2 (sub_ne_zero.2 (N.inj.ne (by decide)))
   have hz_mul : z * YY = ⟪x 0 - x 1, x 5 - x 1⟫ := div_mul_cancel₀ _ hYY.ne'
   -- Step 1: DQ ≥ 0 (equation (1))
-  have hDQ : 0 ≤ ⟪x 2 - x 3, QQ x h k⟫ := by
-    by_contra hlt
-    push Not at hlt
-    have hNn : 0 < t * K + (s - 1) * H' :=
-      add_pos (mul_pos H.ht hK_pos) (mul_pos (sub_pos.2 hs) hH_pos)
-    exact Transport.endgame N hN hOB (by linarith [L.hc, H.hc]) (by linarith [L.hb, H.hb])
-      L H hNn ht hg hhk hLpos hlt (Or.inr ⟨htcse, hF8⟩)
   -- Step 2: shorthands in unnormalized inner products
   set nu := ⟪x 4 - x 1, x 5 - x 1⟫ with hnu_def
   set vY := ⟪x 3 - x 1, x 5 - x 1⟫ with hvY_def
@@ -550,12 +558,6 @@ theorem perpV (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
                 real_inner_smul_right (r := 1 - z), real_inner_comm V (x 5 - x 1)]
         _ = -(1 - z) * YY := by rw [hVY]; ring
     rw [hYE]; have := mul_pos h1mz_pos hYY; linarith
-  have hg4 : h * e < k * (1 - b) := by
-    have : g * (k * (1 - b) - h * e) = k * m1 + e * (K - h) := by
-      dsimp only [m1, K, g]; ring
-    have hpos : 0 < g * (k * (1 - b) - h * e) := by
-      rw [this]; linarith [mul_pos H.hk hm1, mul_pos H.he (sub_pos.2 hKh)]
-    linarith [pos_of_mul_pos_right hpos hg.le]
   have hrowE : 0 ≤ a * ⟪x 4 - x 1, x 0 - x 5⟫ - b * ⟪x 5 - x 1, x 0 - x 5⟫ := by
     rcases rowE_local N hN L (by linarith) H.ht hg4 hm1 hYE_neg with hXE | ⟨hOE, hZE⟩
     · have h1' := mul_nonneg H.ha.le hXE
@@ -764,10 +766,10 @@ theorem perpV (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
     have h1 : N.h0 < -N.a0 := by linarith [L.ha, L.hh]
     have h2 : N.h2 * N.b0 - N.h0 * N.b2 < N.a0 * N.b2 - N.a2 * N.b0 := by
       have : N.h2 * N.b0 - N.h0 * N.b2 - (N.a0 * N.b2 - N.a2 * N.b0) = H' - M := by
-        rw [show N.a0 = -a by linarith only [L.ha], show N.b0 = b by exact L.hb.symm,
-            show N.h0 = h by exact L.hh.symm, show N.a2 = -c by linarith only [L.hc],
-            show N.b2 = -e by linarith only [L.he], show N.h2 = k by exact L.hk.symm]
-        dsimp only [H', M]; ring
+        have ea : N.a0 = -a := by linarith only [L.ha]
+        have ec : N.a2 = -c := by linarith only [L.hc]
+        have ee : N.b2 = -e := by linarith only [L.he]
+        rw [ea, ← L.hb, ← L.hh, ec, ee, ← L.hk, hH_def, hM_def]; ring
       linarith
     rcases PRows.exchange2 N hN hOB h1 h2 with ⟨hcp, h05, h02⟩ | ⟨-, -, h50⟩
     · exfalso
@@ -829,8 +831,94 @@ theorem perpV (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
     dsimp only [wY] at h3'; linarith
   exact ⟨hXV_neg, heq7, hZV, hvl⟩
 
-/-- **`wallPerpV_of`**: proves `WallPerpVN` from `Q58` antecedents. -/
-theorem wallPerpV_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
+
+/-- Core proof of equations `(4)`, `(5)`, `(7)` of Astra `A186` §1. -/
+theorem perpV (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
+    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
+    (hs : 1 < s) (ht : t < 1) (hh1 : h ≤ 1) (hhk : h < k) (hha : h < a)
+    (hg : 0 < 1 + c - k) (hHM : k * b + h * e < a * e + b * c)
+    (hordS : (1 - t) * (k * a - h * c) < s * (k * b + h * e - k + h))
+    (hLpos : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c))
+    (hF8 : 0 < s * (b * (1 - k) + e * (1 - h)) - (1 - t) * (a * (1 - k) - c * (1 - h)))
+    (htcse : t * c ≠ s * e)
+    (hm1 : 0 < (1 + c - k) * (1 - b) - e * (a - h))
+    (hKh : h < k * a - h * c)
+    (hGpos : 0 < t * (c - k) - (s - 1) * e)
+    (hJ : a * (k - 1) - h * c < 0)
+    (hahs : h * s < a)
+    (hCP : ⟪x 5 - x 6, x 3 - x 4⟫ ≤ 0)
+    (hYP : 0 < ⟪x 5 - x 1, x 3 - x 4⟫)
+    (hCY : 0 < ⟪x 5 - x 6, x 5 - x 1⟫)
+    (hUY : 0 ≤ ⟪x 3 - x 6, x 5 - x 1⟫)
+    (hYT : ⟪x 5 - x 1, TT x a h c e k⟫ ≤ 0)
+    (hQP : 0 < ⟪QQ x h k, x 3 - x 4⟫) :
+    let YY := ⟪x 5 - x 1, x 5 - x 1⟫
+    let z := ⟪x 0 - x 1, x 5 - x 1⟫ / YY
+    let V := (1 / h) • ((x 0 - x 1) - z • (x 5 - x 1))
+    ⟪x 4 - x 1, V⟫ < 0 ∧
+    a * h * (-⟪x 4 - x 1, V⟫) ≤ (1 - z) * (b * YY - a * ⟪x 4 - x 1, x 5 - x 1⟫) ∧
+    ⟪x 3 - x 1, V⟫ ≤ 0 ∧
+    a * ⟪x 3 - x 1, x 5 - x 1⟫ ≤ b * YY := by
+  have hDQ : 0 ≤ ⟪x 2 - x 3, QQ x h k⟫ := by
+    by_contra hlt
+    push Not at hlt
+    have hNn : 0 < t * (k * a - h * c) + (s - 1) * (k * b + h * e) :=
+      add_pos (mul_pos H.ht H.x0F4)
+        (mul_pos (sub_pos.2 hs) (add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he)))
+    exact Transport.endgame N hN hOB (by linarith [L.hc, H.hc]) (by linarith [L.hb, H.hb])
+      L H hNn ht hg hhk hLpos hlt (Or.inr ⟨htcse, hF8⟩)
+  have hg4 : h * e < k * (1 - b) := by
+    have : (1 + c - k) * (k * (1 - b) - h * e) =
+        k * ((1 + c - k) * (1 - b) - e * (a - h)) + e * (k * a - h * c - h) := by ring
+    have hpos : 0 < (1 + c - k) * (k * (1 - b) - h * e) := by
+      rw [this]; linarith [mul_pos H.hk hm1, mul_pos H.he (sub_pos.2 hKh)]
+    linarith [pos_of_mul_pos_right hpos hg.le]
+  exact perpV_core N hN hOB L H hs hh1 hhk hha hg hHM hordS hDQ hm1 hg4 hGpos hJ hahs hCP hYP hCY hUY hYT hQP
+
+/-- Core proof of equations `(4)`, `(5)`, `(7)` of Astra `A186` §1. -/
+theorem perpVT (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
+    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
+    (hs : 1 < s) (ht : t < 1) (hh1 : h ≤ 1) (hhk : h < k) (hha : h < a)
+    (hg : 0 < 1 + c - k) (hHM : k * b + h * e < a * e + b * c)
+    (hordS : (1 - t) * (k * a - h * c) < s * (k * b + h * e - k + h))
+    (hLpos : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c))
+    (hF8 : 0 < s * (b * (1 - k) + e * (1 - h)) - (1 - t) * (a * (1 - k) - c * (1 - h)))
+    (hm1 : 0 < (1 + c - k) * (1 - b) - e * (a - h))
+    (hKh : h < k * a - h * c)
+    (hGpos : 0 < t * (c - k) - (s - 1) * e)
+    (hJ : a * (k - 1) - h * c < 0)
+    (hahs : h * s < a)
+    (hCP : ⟪x 5 - x 6, x 3 - x 4⟫ ≤ 0)
+    (hYP : 0 < ⟪x 5 - x 1, x 3 - x 4⟫)
+    (hCY : 0 < ⟪x 5 - x 6, x 5 - x 1⟫)
+    (hUY : 0 ≤ ⟪x 3 - x 6, x 5 - x 1⟫)
+    (hYT : ⟪x 5 - x 1, TT x a h c e k⟫ ≤ 0)
+    (hQP : 0 < ⟪QQ x h k, x 3 - x 4⟫) :
+    let YY := ⟪x 5 - x 1, x 5 - x 1⟫
+    let z := ⟪x 0 - x 1, x 5 - x 1⟫ / YY
+    let V := (1 / h) • ((x 0 - x 1) - z • (x 5 - x 1))
+    ⟪x 4 - x 1, V⟫ < 0 ∧
+    a * h * (-⟪x 4 - x 1, V⟫) ≤ (1 - z) * (b * YY - a * ⟪x 4 - x 1, x 5 - x 1⟫) ∧
+    ⟪x 3 - x 1, V⟫ ≤ 0 ∧
+    a * ⟪x 3 - x 1, x 5 - x 1⟫ ≤ b * YY := by
+  have hDQ : 0 ≤ ⟪x 2 - x 3, QQ x h k⟫ := by
+    by_contra hlt
+    push Not at hlt
+    have hNn : 0 < t * (k * a - h * c) + (s - 1) * (k * b + h * e) :=
+      add_pos (mul_pos H.ht H.x0F4)
+        (mul_pos (sub_pos.2 hs) (add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he)))
+    exact EndgameTie.endgame' N hN hOB (by linarith [L.hc, H.hc]) (by linarith [L.hb, H.hb])
+      L H hNn ht hg hhk hLpos hlt (Or.inr hF8)
+  have hg4 : h * e < k * (1 - b) := by
+    have : (1 + c - k) * (k * (1 - b) - h * e) =
+        k * ((1 + c - k) * (1 - b) - e * (a - h)) + e * (k * a - h * c - h) := by ring
+    have hpos : 0 < (1 + c - k) * (k * (1 - b) - h * e) := by
+      rw [this]; linarith [mul_pos H.hk hm1, mul_pos H.he (sub_pos.2 hKh)]
+    linarith [pos_of_mul_pos_right hpos hg.le]
+  exact perpV_core N hN hOB L H hs hh1 hhk hha hg hHM hordS hDQ hm1 hg4 hGpos hJ hahs hCP hYP hCY hUY hYT hQP
+
+/-- **`wallPerpV_ofT`**: proves `WallPerpVNT` from `Q58` antecedents. -/
+theorem wallPerpV_ofT (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
     (ht : N.t < 1)
     (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) (hGA : ChamberGA.WallGAN N)
     (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
@@ -841,15 +929,14 @@ theorem wallPerpV_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDom
     (hU : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
       0 ≤ (1 - N.t) * (-N.a0 * (1 + -N.a2 - N.h2)) + N.s * (-N.b2 * (-N.a0 - N.h0) - N.h0 * (1 + -N.a2 - N.h2)))
     (hM : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      N.t * -N.a2 ≠ N.s * -N.b2 →
       (-N.a0 - N.h0) * -N.b2 ≤ (1 - N.b0) * (1 + -N.a2 - N.h2))
     (hK2S : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      N.t * -N.a2 ≠ N.s * -N.b2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
+      (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
       N.h0 < N.h2 * -N.a0 - N.h0 * -N.a2 ∧
         (N.h2 < 1 → N.h2 * N.b0 + N.h0 * -N.b2 < N.h2 * -N.a0 - N.h0 * -N.a2 ∧ -N.a2 < -N.a0 ∧
           N.h0 * (N.h0 * -N.a2 + -N.a0 * (1 - N.h2)) < N.h2 * (-N.a0 - N.h0) * (N.h2 * -N.a0 - N.h0 * -N.a2))) :
-    WallPerpVN N := by
-  intro hs hq hJ htcse hm1ne
+    WallPerpVNT N := by
+  intro hs hq hJ hm1ne
   set a := -N.a0; set b := N.b0; set h := N.h0
   set c := -N.a2; set e := -N.b2; set k := N.h2
   set s := N.s; set t := N.t
@@ -883,12 +970,12 @@ theorem wallPerpV_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDom
   have hhs : h * s ≤ a := (hGA hs.le (by linarith) hhk).has
   obtain ⟨hYP, hCY, -, hUY, -, -⟩ :=
     WallGN.wallGN_signs N hN hD.hOB hD.ha2 hD.hb0 L H hG hLpos hq hJ' hUC hhs
-  have hm1_le := hM hs hq hJ htcse
+  have hm1_le := hM hs hq hJ
   have hm1 : 0 < (1 + c - k) * (1 - b) - e * (a - h) := by
     rcases lt_or_eq_of_le hm1_le with hlt | heq
     · linarith
     · exfalso; exact hm1ne (by linarith)
-  have hKh : h < k * a - h * c := (hK2S hs hq hJ htcse hm1ne).1
+  have hKh : h < k * a - h * c := (hK2S hs hq hJ hm1ne).1
   have hYT : ⟪x 5 - x 1, TT x a h c e k⟫ ≤ 0 := by
     rcases le_or_gt 0 ((1 + c - k) * (b - 1) + e * (a - h)) with hm | hm
     · exfalso; linarith
@@ -902,6 +989,30 @@ theorem wallPerpV_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDom
     obtain ⟨-, -, -, -, -, hahs'⟩ :=
       WallGN.wallGN_signs N hN hD.hOB hD.ha2 hD.hb0 L H hG hLpos hq hJ' hUC hhs
     exact hahs'
-  exact perpV N hN hD.hOB L H hs ht h1 hhk hha hg hHM hordS hLpos hF8 htcse hm1 hKh hGpos hJ' hahs hCP hYP hCY hUY hYT hQP
+  exact perpVT N hN hD.hOB L H hs ht h1 hhk hha hg hHM hordS hLpos hF8 hm1 hKh hGpos hJ' hahs hCP hYP hCY hUY hYT hQP
+
+/-- **`wallPerpV_of`**: proves `WallPerpVN` from `Q58` antecedents. -/
+theorem wallPerpV_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
+    (ht : N.t < 1)
+    (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) (hGA : ChamberGA.WallGAN N)
+    (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+      (1 - N.t) * (N.h2 * -N.a0 - N.h0 * -N.a2) < N.s * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0)))
+    (hCK : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → N.h2 ≤ -N.a2)
+    (hH4 : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+      N.h0 * (1 + -N.a2) ≤ N.h2 * -N.a0)
+    (hU : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+      0 ≤ (1 - N.t) * (-N.a0 * (1 + -N.a2 - N.h2)) + N.s * (-N.b2 * (-N.a0 - N.h0) - N.h0 * (1 + -N.a2 - N.h2)))
+    (hM : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+      N.t * -N.a2 ≠ N.s * -N.b2 →
+      (-N.a0 - N.h0) * -N.b2 ≤ (1 - N.b0) * (1 + -N.a2 - N.h2))
+    (hK2S : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+      N.t * -N.a2 ≠ N.s * -N.b2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
+      N.h0 < N.h2 * -N.a0 - N.h0 * -N.a2 ∧
+        (N.h2 < 1 → N.h2 * N.b0 + N.h0 * -N.b2 < N.h2 * -N.a0 - N.h0 * -N.a2 ∧ -N.a2 < -N.a0 ∧
+          N.h0 * (N.h0 * -N.a2 + -N.a0 * (1 - N.h2)) < N.h2 * (-N.a0 - N.h0) * (N.h2 * -N.a0 - N.h0 * -N.a2))) :
+    WallPerpVN N := by
+  intro hs hq hJ htcse hm1ne
+  exact wallPerpV_ofT N hN hD ht hMH hA hGA hOS hCK hH4 hU (fun h1 h2 h3 => hM h1 h2 h3 htcse)
+    (fun h1 h2 h3 => hK2S h1 h2 h3 htcse) hs hq hJ hm1ne
 
 end Minimality.H29.PerpV

@@ -1,6 +1,7 @@
 module
 
 public import Minimality.Type29Pair
+public import Minimality.Type29OrderSets
 
 @[expose] public section
 
@@ -18,12 +19,14 @@ namespace Minimality.PL29
 def pair4_T : List (Fin 5 × Fin 5) := allPairs 5
 
 theorem pair4_check2W :
-    check2W s0x_S29 pair4_P pair4_swA [] pair4_D pair4_EA pair4_RA pair4_T pair4_B2 = true := by
-  decide +kernel
+    check2W s0x_S29 pair4_P pair4_swA [] pair4_D pair4_EA pair4_RA pair4_T pair4_B2 = true :=
+  check2W_of_sets atomOK5 _ _ _ _ _ _ _ _ _ (by decide +kernel) (by decide +kernel)
+    (by decide +kernel)
 
 theorem pair4_check1W :
-    check1W s0x_S29 pair4_P pair4_swA [] pair4_D pair4_EA pair4_EA pair4_RA pair4_T pair4_B2 = true := by
-  decide +kernel
+    check1W s0x_S29 pair4_P pair4_swA [] pair4_D pair4_EA pair4_EA pair4_RA pair4_T pair4_B2 = true :=
+  check1W_of_sets atomOK5 _ _ _ _ _ _ _ _ _ _ (by decide +kernel)
+    (by decide +kernel)
 
 theorem lexAny_pair4_lex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
     (hA015 : 0 < ⟪F.N 1, x 3 - x 6⟫)
@@ -57,12 +60,14 @@ def pair6_T2 : List (Fin 5 × Fin 5) :=
   [(0,1), (0,2), (0,3), (0,4), (1,3), (1,4), (2,3), (2,4), (3,4)]
 
 theorem pair6_check2W :
-    check2W s0x_S29 pair6_P pair6_swA [] pair6_D pair6_EA pair6_RA pair6_T2 pair6_B2 = true := by
-  decide +kernel
+    check2W s0x_S29 pair6_P pair6_swA [] pair6_D pair6_EA pair6_RA pair6_T2 pair6_B2 = true :=
+  check2W_of_sets atomOK5 _ _ _ _ _ _ _ _ _ (by decide +kernel) (by decide +kernel)
+    (by decide +kernel)
 
 theorem pair6_check1W :
-    check1W s0x_S29 pair6_P pair6_swA [] pair6_D pair6_EA pair6_EA pair6_RA pair6_T1 pair6_B2 = true := by
-  decide +kernel
+    check1W s0x_S29 pair6_P pair6_swA [] pair6_D pair6_EA pair6_EA pair6_RA pair6_T1 pair6_B2 = true :=
+  check1W_of_sets atomOK5 _ _ _ _ _ _ _ _ _ _ (by decide +kernel)
+    (by decide +kernel)
 
 theorem lexAny_pair6_lex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
     (w1 : ℝ³) (hw1X : ⟪F.N 1, w1⟫ = 0) (hw1Y : ⟪F.N 2, w1⟫ = 0)

@@ -226,37 +226,37 @@ theorem k0m_ep (q p n : ℝ³) (X : ZMod 5 → ℝ³) (hpq : ⟪p, q⟫ = 0) (hp
         refine ⟨by ring, by ring, ?_⟩
         have e : -(c * N) * (c - c) + h3 * Q * (0 - h3) - κ * L * (h3 * Q) * (b5 - b3) =
             h3 * Q * (κ * L * (b3 - b5) - h3) := by ring
-        rw [e, hκL]; nlinarith [mul_pos (mul_pos hh3p hq) hh3p])
+        rw [e, hκL]; nlinarith only [mul_pos (mul_pos hh3p hq) hh3p])
   have r01 := R 0 1 (0 - h3) (b5 - b3) (c - c) 0 b5 c
     (by show X 1 - X 0 = _; rw [hdf 1 0, hf1, hf0, frv_sub]) hf1
     (by dsimp only; right; right; right
         refine ⟨by ring, by ring, by ring, ?_⟩
-        nlinarith [mul_pos (mul_pos hp hh3p) (sub_pos.2 hθ5)])
+        nlinarith only [mul_pos (mul_pos hp hh3p) (sub_pos.2 hθ5)])
   have r11 := R 1 1 (0 - 0) (0 - b5) (0 - c) 0 b5 c
     (by show X 2 - X 1 = _; rw [hdf 2 1, hf2, hf1, frv_sub]) hf1
     (by dsimp only; right; left
         refine ⟨by ring, ?_⟩
-        nlinarith [mul_pos (mul_pos hp (sub_pos.2 hθ5)) hcp])
+        nlinarith only [mul_pos (mul_pos hp (sub_pos.2 hθ5)) hcp])
   have r12 := R 1 2 (0 - 0) (0 - b5) (0 - c) 0 0 0
     (by show X 2 - X 1 = _; rw [hdf 2 1, hf2, hf1, frv_sub]) hf2
     (by dsimp only; right; left
         refine ⟨by ring, ?_⟩
-        nlinarith [mul_pos (mul_pos hp hθ0) hcp])
+        nlinarith only [mul_pos (mul_pos hp hθ0) hcp])
   have r33 := R 3 3 (0 - 0) (b4 - 1) (c - 0) 0 1 0
     (by show X 4 - X 3 = _; rw [hdf 4 3, hf4, hf3, frv_sub]) hf3
     (by dsimp only; right; left
         refine ⟨by ring, ?_⟩
-        nlinarith [mul_pos (mul_pos hp (sub_pos.2 hθ1)) hcp])
+        nlinarith only [mul_pos (mul_pos hp (sub_pos.2 hθ1)) hcp])
   have r34 := R 3 4 (0 - 0) (b4 - 1) (c - 0) 0 b4 c
     (by show X 4 - X 3 = _; rw [hdf 4 3, hf4, hf3, frv_sub]) hf4
     (by dsimp only; right; left
         refine ⟨by ring, ?_⟩
-        nlinarith [mul_pos (mul_pos hp (sub_pos.2 hθ4)) hcp])
+        nlinarith only [mul_pos (mul_pos hp (sub_pos.2 hθ4)) hcp])
   have r44 := R 4 4 (h3 - 0) (b3 - b4) (c - c) 0 b4 c
     (by show X 0 - X 4 = _; rw [hdf 0 4, hf0, hf4, frv_sub]) hf4
     (by dsimp only; right; right; right
         refine ⟨by ring, by ring, by ring, ?_⟩
-        nlinarith [mul_pos (mul_pos hp hh3p) (sub_pos.2 hθ4)])
+        nlinarith only [mul_pos (mul_pos hp hh3p) (sub_pos.2 hθ4)])
   have r40 := R 4 0 (h3 - 0) (b3 - b4) (c - c) h3 b3 c
     (by show X 0 - X 4 = _; rw [hdf 0 4, hf0, hf4, frv_sub]) hf0
     (by dsimp only; right; right; left
@@ -265,7 +265,7 @@ theorem k0m_ep (q p n : ℝ³) (X : ZMod 5 → ℝ³) (hpq : ⟪p, q⟫ = 0) (hp
             h3 * Q * (h3 + κ * L * (b4 - b3)) := by ring
         rw [e]
         have : 0 ≤ κ * L * (b4 - b3) := mul_nonneg (mul_nonneg hκ0 hp.le) (by linarith)
-        nlinarith [mul_pos (mul_pos hh3p hq) hh3p, mul_nonneg (mul_pos hh3p hq).le this])
+        nlinarith only [mul_pos (mul_pos hh3p hq) hh3p, mul_nonneg (mul_pos hh3p hq).le this])
   filter_upwards [r00, r01, r11, r12, r33, r34, r44, r40, self_mem_nhdsWithin] with ε h00 h01 h11 h12 h33 h34' h44
     h40' hε
   have hε' : (0 : ℝ) < ε := hε
@@ -273,7 +273,7 @@ theorem k0m_ep (q p n : ℝ³) (X : ZMod 5 → ℝ³) (hpq : ⟪p, q⟫ = 0) (hp
     Ω * (ε * (L * θ)), -Ω, ?_, ?_⟩
   · show ⟪X 3 - X 2, k0mW q p n ε⟫ ≠ 0
     rw [hf3, k0mW, inner_frv hpq hpn hqn]
-    have : (0 : ℝ) < 0 * 1 * Q + 1 * ε * L + 0 * -ε ^ 2 * N := by nlinarith
+    have : (0 : ℝ) < 0 * 1 * Q + 1 * ε * L + 0 * -ε ^ 2 * N := by nlinarith only [hp, hε']
     exact this.ne'
   · intro i j hi hj
     fin_cases i
@@ -436,8 +436,8 @@ theorem k0m_z26 (F : S0xFac 9 s0x_S24 x) (h01 : ⟪x 0 - x 1, x 2 - x 6⟫ = 0) 
   have b5 : 0 < oblX2 x 5 := T.X2_pos (v := 5) (by decide)
   have c5 : 0 < oblX6 x 5 := T.X6_pos (v := 5) (by decide)
   constructor
-  · nlinarith [mul_pos c5 hD]
-  · nlinarith [mul_pos b4 hD]
+  · nlinarith only [b5, c5, h5, hL, hz5, mul_pos c5 hD]
+  · nlinarith only [b4, c4, h4, hL, hz4, mul_pos b4 hD]
 
 theorem k0m_zd (v : Fin 7) : ⟪x v - x 2, x 6 - x 2⟫ = zK x v - zK x 2 := by
   simp only [zK, ← inner_sub_left]; congr 1; abel
@@ -505,7 +505,7 @@ theorem edgePlaneAny_of_k0C24 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (
       (show 0 < ⟪x 4 - x 2, x 6 - x 2⟫ by rw [k0m_zd]; linarith)
     have f2 : ⟪F.N 2, wK x⟫ < 0 ∨ (⟪F.N 2, wK x⟫ = 0 ∧ ⟪F.N 2, x 6 - x 2⟫ < 0) := by
       rcases hz5.lt_or_eq with h | h
-      · left; rw [k0l_f2]; nlinarith [F.neg 2 4 (by decide)]
+      · left; rw [k0l_f2]; nlinarith only [h, F.neg 2 4 (by decide)]
       · right; refine ⟨by rw [k0l_f2, h]; ring, ?_⟩
         rw [F.inner_sub, F.zero 2 2 (by decide), sub_zero]; exact F.neg 2 6 (by decide)
     have f6 : 0 < ⟪F.N 6, wK x⟫ ∨ (⟪F.N 6, wK x⟫ = 0 ∧ 0 < ⟪F.N 6, x 6 - x 2⟫) :=
@@ -524,7 +524,7 @@ theorem edgePlaneAny_of_k0C24 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (
     have hz5' : zK x 5 < 0 := by
       rcases hz5.lt_or_eq with h | h
       · exact h
-      · rw [h] at hB' hz3; nlinarith [mul_pos hs hz4]
+      · rw [h] at hB' hz3; nlinarith only [hB', hz3, mul_pos hs hz4]
     have odW' : ⟪x 2 - x 6, wK x⟫ = 0 := by
       rw [show x 2 - x 6 = -(x 6 - x 2) by abel, inner_neg_left, odW, neg_zero]
     have odn' : ⟪x 2 - x 6, F.N 3⟫ = 0 := by
@@ -543,7 +543,7 @@ theorem edgePlaneAny_of_k0C24 (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (
       (show ⟪x 4 - x 6, x 2 - x 6⟫ < ⟪x 2 - x 6, x 2 - x 6⟫ by rw [k0m_zd', k0m_zd']; linarith)
       (show 0 < ⟪x 5 - x 6, x 2 - x 6⟫ by rw [k0m_zd']; linarith)
     have f2 : ⟪F.N 2, wK x⟫ < 0 ∨ (⟪F.N 2, wK x⟫ = 0 ∧ ⟪F.N 2, x 2 - x 6⟫ < 0) := by
-      left; rw [k0l_f2]; nlinarith [F.neg 2 4 (by decide)]
+      left; rw [k0l_f2]; nlinarith only [hz5', F.neg 2 4 (by decide)]
     have f6 : 0 < ⟪F.N 6, wK x⟫ ∨ (⟪F.N 6, wK x⟫ = 0 ∧ 0 < ⟪F.N 6, x 2 - x 6⟫) := by
       right; refine ⟨?_, ?_⟩
       · have : s * ⟪F.N 6, wK x⟫ = 0 := by rw [sp6, hB', sub_self, mul_zero]

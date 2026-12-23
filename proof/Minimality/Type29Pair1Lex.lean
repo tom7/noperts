@@ -1,6 +1,7 @@
 module
 
 public import Minimality.Type29Pair
+public import Minimality.Type29OrderSets
 
 @[expose] public section
 
@@ -20,18 +21,17 @@ def pair1_T2 : List (Fin 6 × Fin 6) :=
   [(0,2), (0,3), (0,5), (1,3), (1,4), (1,5), (2,3), (3,4), (4,5)]
 
 theorem pair1_check2W :
-    check2W s0x_S29 pair1_P pair1_swB [] pair1_D pair1_EB pair1_RB pair1_T2 pair1_B2 = true := by
-  decide +kernel
+    check2W s0x_S29 pair1_P pair1_swB [] pair1_D pair1_EB pair1_RB pair1_T2 pair1_B2 = true :=
+  check2W_of_sets atomOK6 _ _ _ _ _ _ _ _ _ (by decide +kernel) (by decide +kernel)
+    (by decide +kernel)
 
 def pair1_rMs1 : List Nat := []
 def pair1_m21 : Nat := 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
 
 theorem pair1_check1W :
-    check1W s0x_S29 pair1_P pair1_swA [] pair1_D pair1_EA pair1_EB pair1_RA pair1_T1 pair1_B2 = true := by
-  refine check1W_of_masks _ _ _ _ _ _ _ _ _ _ pair1_rMs1 pair1_m21
-    (by decide +kernel) rfl (by decide +kernel) (by decide +kernel) ?_
-  rw [SVC.weakOrders, SVC.allWeakOrdersF_eq]
-  decide +kernel
+    check1W s0x_S29 pair1_P pair1_swA [] pair1_D pair1_EA pair1_EB pair1_RA pair1_T1 pair1_B2 = true :=
+  check1W_of_sets atomOK6 _ _ _ _ _ _ _ _ _ _ (by decide +kernel)
+    (by decide +kernel)
 
 theorem lexAny_pair1_lex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
     (w1 : ℝ³) (hw1X : ⟪F.N 4, w1⟫ = 0) (hw1Y : ⟪F.N 7, w1⟫ = 0)

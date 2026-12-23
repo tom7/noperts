@@ -1,6 +1,7 @@
 module
 
 public import Minimality.Type29Pair2
+public import Minimality.Type29OrderSets
 
 @[expose] public section
 
@@ -25,13 +26,11 @@ def pair2_m22 : Nat := 0x3f00c00dfc7ffffffffffff307fff03f00c000ffffc003003f00cff
 theorem pair2_hr2 : (List.finRange 7).permutations'.all (fun L =>
     (List.finRange pair2_RB.length).all (fun i =>
       !Nat.testBit (pair2_rMs2.getD i.val 0) (SVC.lehmerAux L) ||
-        (exclOK [] pair2_D pair2_EB L || SVC.rimOK (pair2_RB[i]) L))) = true := by
-  refine perms7_split _ (fun a => ?_)
-  fin_cases a <;> decide +kernel
+        (exclOK [] pair2_D pair2_EB L || SVC.rimOK (pair2_RB[i]) L))) = true :=
+  rims_of_sets atomOK7 _ _ _ _ (by decide +kernel)
 
 theorem pair2_hm22 : (List.finRange 7).permutations'.all (fun L =>
-    !Nat.testBit pair2_m22 (SVC.lehmerAux L) || (exclOK [] pair2_D pair2_EB L || pair2_B2.contains L)) = true := by
-  refine perms7_split _ (fun a => ?_)
-  fin_cases a <;> decide +kernel
+    !Nat.testBit pair2_m22 (SVC.lehmerAux L) || (exclOK [] pair2_D pair2_EB L || pair2_B2.contains L)) = true :=
+  contains_of_sets atomOK7 _ _ _ _ (by decide +kernel) (by decide +kernel)
 
 end Minimality.PL29

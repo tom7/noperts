@@ -559,15 +559,15 @@ theorem pivValid_240_of_T {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : C
       simp only [zmod5_add1', c04625_eval] at hwi hwi1 ⊢
     all_goals try exact absurd rfl hwi
     all_goals try exact absurd rfl hwi1
-    all_goals try exact hr01
-    all_goals try exact hr02
-    all_goals try exact hr05
-    all_goals try exact hr21
-    all_goals try exact hr24
-    all_goals try exact hr51
-    all_goals try exact hr53
-    all_goals try exact hr54
-    all_goals try exact hr56
+    all_goals try with_reducible exact hr01
+    all_goals try with_reducible exact hr02
+    all_goals try with_reducible exact hr05
+    all_goals try with_reducible exact hr21
+    all_goals try with_reducible exact hr24
+    all_goals try with_reducible exact hr51
+    all_goals try with_reducible exact hr53
+    all_goals try with_reducible exact hr54
+    all_goals try with_reducible exact hr56
     · -- i=0, w=3 (r04v3)
       rw [rho240_eq_smul Y, hdet_smul]
       have h0 : (Matrix.of ![Y 4 - Y 0, Y 3 - Y 0, Y 6 - Y 3]).det =
@@ -762,15 +762,15 @@ theorem pivValid_418_of_T {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : C
       simp only [zmod5_add1', c04625_eval] at hwi hwi1 ⊢
     all_goals try exact absurd rfl hwi
     all_goals try exact absurd rfl hwi1
-    all_goals try exact hr01
-    all_goals try exact hr02
-    all_goals try exact hr03
-    all_goals try exact hr05
-    all_goals try exact hr11
-    all_goals try exact hr15
-    all_goals try exact hr51
-    all_goals try exact hr54
-    all_goals try exact hr56
+    all_goals try with_reducible exact hr01
+    all_goals try with_reducible exact hr02
+    all_goals try with_reducible exact hr03
+    all_goals try with_reducible exact hr05
+    all_goals try with_reducible exact hr11
+    all_goals try with_reducible exact hr15
+    all_goals try with_reducible exact hr51
+    all_goals try with_reducible exact hr54
+    all_goals try with_reducible exact hr56
     · -- i=0, w=6 (r04v6, T from hg1)
       rw [rho418_eq_smul Y, hdet_smul]
       have h0 : (Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det =

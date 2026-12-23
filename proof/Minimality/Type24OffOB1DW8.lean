@@ -48,13 +48,13 @@ noncomputable def baseDet {k : ℕ} (X : ZMod k → ℝ³) (a j : ZMod k) (w : �
 
 theorem abs_lt_abs_of_rho {ρ X Y : ℝ} (h1 : 0 < ρ * (Y - X)) (h2 : 0 < ρ * (Y + X)) : |X| < |Y| := by
   rcases lt_trichotomy ρ 0 with hρ | hρ | hρ
-  · have a1 : Y - X < 0 := by nlinarith
-    have a2 : Y + X < 0 := by nlinarith
+  · have a1 : Y - X < 0 := by nlinarith only [h1, hρ]
+    have a2 : Y + X < 0 := by nlinarith only [a1, h1, h2]
     rw [abs_of_neg (by linarith : Y < 0)]
     exact abs_lt.2 ⟨by linarith, by linarith⟩
   · subst hρ; simp at h1
-  · have a1 : 0 < Y - X := by nlinarith
-    have a2 : 0 < Y + X := by nlinarith
+  · have a1 : 0 < Y - X := by nlinarith only [h1, hρ]
+    have a2 : 0 < Y + X := by nlinarith only [a1, h1, h2]
     rw [abs_of_pos (by linarith : 0 < Y)]
     exact abs_lt.2 ⟨by linarith, by linarith⟩
 
@@ -112,8 +112,8 @@ theorem splitAny_of_endOnLex (F : S0xFac 9 s0x_S24 x) (c : Cell24) {a cc : ZMod 
       have e : ∀ A B : ℝ, (0 : ℝ) + η * A + η ^ 2 * B = η * (A + η * B) := fun A B => by ring
       rw [e, e, abs_mul, abs_mul, abs_of_pos hη]
       refine mul_lt_mul_of_pos_left (abs_lt_abs_of_rho (ρ := ρ) ?_ ?_) hη
-      · nlinarith
-      · nlinarith
+      · nlinarith only [k1]
+      · nlinarith only [k2]
     · exact Filter.Eventually.of_forall fun η e1 e2 e3 => absurd ⟨e1, e2, e3⟩ hj
   have hl : ∀ᶠ η in 𝓝[>] (0 : ℝ), ∀ j : ZMod c.k, (j - a - 1).val < (cc - a - 1).val →
       σ * (⟪x (c.r j), W η⟫ - ⟪x (c.r cc), W η⟫) < 0 := by
@@ -284,7 +284,7 @@ theorem dw9_split (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 
   have u7 : LexCell.LexPos3 ⟪F.N 7, x 6 - x 2⟫ ⟪F.N 7, dwY x⟫ ⟪F.N 7, x 4 - x 6⟫ :=
     Or.inr ⟨by rw [nr, F.zero 7 6 (by decide), F.zero 7 2 (by decide)]; ring, Or.inl (by
       rw [dw9_nY, F.zero 7 6 (by decide), F.zero 7 2 (by decide)]
-      nlinarith [F.neg 7 1 (by decide)])⟩
+      nlinarith only [hQ, F.neg 7 1 (by decide)])⟩
   have u8 : LexCell.LexPos3 ⟪F.N 8, x 6 - x 2⟫ ⟪F.N 8, dwY x⟫ ⟪F.N 8, x 4 - x 6⟫ := Or.inl (by
     rw [nr, F.zero 8 6 (by decide)]; linarith [F.neg 8 2 (by decide)])
   have d0 : LexCell.LexPos3 (-⟪F.N 0, x 6 - x 2⟫) (-⟪F.N 0, dwY x⟫) (-⟪F.N 0, x 4 - x 6⟫) := Or.inl (by
@@ -317,7 +317,7 @@ theorem dw9_split (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 
       rw [show x 2 - x 1 = (x 2 - x 6) + (x 6 - x 1) by abel, inner_add_right, hτ, zero_add]
     rw [dwY, inner_sub_right, real_inner_smul_right, real_inner_smul_right,
       show x 1 - x 0 = -(x 0 - x 1) by abel, inner_neg_left, inner_neg_left, g, hτ, ← hQd]
-    nlinarith
+    nlinarith only [hQ, hσ]
   refine splitAny_of_endOnLex F cellEOS (a := 2) (cc := 0) (by decide) (by decide) (r := x 6 - x 2)
     (u := dwY x) (v := x 4 - x 6) (-1) ?_ ?_ ?_ Δ ?_ (σ := 1) (Or.inl rfl) ?_ ?_
   · show x 6 - x 2 = (-1 : ℝ) • (x 2 - x 6)
@@ -336,7 +336,7 @@ theorem dw9_split (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 
           Split.det3 (x 1 - x 6) (x 2 - x 6) (dwY x)))
         (Δ * (Split.det3 (x 0 - x 6) (x 2 - x 6) (x 4 - x 6) + Split.det3 (x 1 - x 6) (x 2 - x 6) (x 4 - x 6))) 0
       rw [du _ _ _ _ R0, du _ _ _ _ R1]
-      exact ⟨Or.inl (by nlinarith), Or.inl (by nlinarith)⟩
+      exact ⟨Or.inl (by nlinarith only [hQ, hΔ2]), Or.inl (by nlinarith only [hQ, hΔ2])⟩
     · exact absurd rfl h1
     · exact absurd rfl h2
     · show LexCell.LexPos3 (Δ * (Split.det3 (x 0 - x 6) (x 2 - x 6) (dwY x) -
@@ -346,7 +346,7 @@ theorem dw9_split (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 
           Split.det3 (x 3 - x 6) (x 2 - x 6) (dwY x)))
         (Δ * (Split.det3 (x 0 - x 6) (x 2 - x 6) (x 4 - x 6) + Split.det3 (x 3 - x 6) (x 2 - x 6) (x 4 - x 6))) 0
       rw [du _ _ _ _ R0, du _ _ _ _ R3, dv _ _ _ _ R0, dv _ _ _ _ R3]
-      refine ⟨Or.inr ⟨by ring, Or.inl ?_⟩, Or.inl (by nlinarith)⟩
+      refine ⟨Or.inr ⟨by ring, Or.inl ?_⟩, Or.inl (by nlinarith only [hQ, hΔ2])⟩
       have e : Δ * ((1 * (oblX2 x 4 + oblX6 x 4 - 1) - 0 - -1) * Δ -
           (1 * (oblX2 x 4 + oblX6 x 4 - 1) - (s * oblX2 x 4 + t * oblX2 x 5) - (s * oblX6 x 4 + t * oblX6 x 5 - 1)) * Δ) =
           (s * (oblX2 x 4 + oblX6 x 4) + t * (oblX2 x 5 + oblX6 x 5)) * (Δ * Δ) := by ring
@@ -358,7 +358,7 @@ theorem dw9_split (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 
           Split.det3 (x 5 - x 6) (x 2 - x 6) (dwY x)))
         (Δ * (Split.det3 (x 0 - x 6) (x 2 - x 6) (x 4 - x 6) + Split.det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6))) 0
       rw [du _ _ _ _ R0, du _ _ _ _ R5, dv _ _ _ _ R0, dv _ _ _ _ R5]
-      refine ⟨Or.inr ⟨by ring, Or.inl ?_⟩, Or.inl (by nlinarith)⟩
+      refine ⟨Or.inr ⟨by ring, Or.inl ?_⟩, Or.inl (by nlinarith only [hQ, hΔ2])⟩
       have e : Δ * ((1 * (oblX2 x 4 + oblX6 x 4 - 1) - 0 - -1) * Δ -
           (1 * (oblX2 x 4 + oblX6 x 4 - 1) - oblX2 x 5 - (oblX6 x 5 - 1)) * Δ) =
           (oblX2 x 5 + oblX6 x 5) * (Δ * Δ) := by ring
@@ -459,7 +459,7 @@ theorem dw9_split_sym (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX
   have u7 : LexCell.LexPos3 ⟪F.N 7, x 2 - x 6⟫ ⟪F.N 7, dwY x⟫ ⟪F.N 7, x 4 - x 6⟫ :=
     Or.inr ⟨by rw [nr, F.zero 7 6 (by decide), F.zero 7 2 (by decide)]; ring, Or.inl (by
       rw [dw9_nY, F.zero 7 6 (by decide), F.zero 7 2 (by decide)]
-      nlinarith [F.neg 7 1 (by decide)])⟩
+      nlinarith only [hQ, F.neg 7 1 (by decide)])⟩
   have d1 : LexCell.LexPos3 (-⟪F.N 1, x 2 - x 6⟫) (-⟪F.N 1, dwY x⟫) (-⟪F.N 1, x 4 - x 6⟫) := Or.inl (by
     rw [nr, F.zero 1 6 (by decide)]; linarith [F.neg 1 2 (by decide)])
   have d4 : LexCell.LexPos3 (-⟪F.N 4, x 2 - x 6⟫) (-⟪F.N 4, dwY x⟫) (-⟪F.N 4, x 4 - x 6⟫) := Or.inl (by
@@ -490,7 +490,7 @@ theorem dw9_split_sym (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX
       rw [show x 2 - x 1 = (x 2 - x 6) + (x 6 - x 1) by abel, inner_add_right, hτ, zero_add]
     rw [dwY, inner_sub_right, real_inner_smul_right, real_inner_smul_right,
       show x 1 - x 0 = -(x 0 - x 1) by abel, inner_neg_left, inner_neg_left, g, hτ, ← hQd]
-    nlinarith
+    nlinarith only [hQ, hσ]
   refine splitAny_of_endOnLex F cellEOSs (a := 2) (cc := 0) (by decide) (by decide) (r := x 2 - x 6)
     (u := dwY x) (v := x 4 - x 6) (-1) ?_ ?_ ?_ (-Δ) ?_ (σ := 1) (Or.inl rfl) ?_ ?_
   · show x 2 - x 6 = (-1 : ℝ) • (x 6 - x 2)
@@ -509,7 +509,7 @@ theorem dw9_split_sym (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX
           Split.det3 (x 1 - x 2) (x 6 - x 2) (dwY x)))
         (-Δ * (Split.det3 (x 0 - x 2) (x 6 - x 2) (x 4 - x 6) + Split.det3 (x 1 - x 2) (x 6 - x 2) (x 4 - x 6))) 0
       rw [du _ _ _ _ R0, du _ _ _ _ R1]
-      exact ⟨Or.inl (by nlinarith), Or.inl (by nlinarith)⟩
+      exact ⟨Or.inl (by nlinarith only [hQ, hΔ2]), Or.inl (by nlinarith only [hQ, hΔ2])⟩
     · exact absurd rfl h1
     · exact absurd rfl h2
     · show LexCell.LexPos3 (-Δ * (Split.det3 (x 0 - x 2) (x 6 - x 2) (dwY x) -
@@ -519,7 +519,7 @@ theorem dw9_split_sym (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX
           Split.det3 (x 3 - x 2) (x 6 - x 2) (dwY x)))
         (-Δ * (Split.det3 (x 0 - x 2) (x 6 - x 2) (x 4 - x 6) + Split.det3 (x 3 - x 2) (x 6 - x 2) (x 4 - x 6))) 0
       rw [du _ _ _ _ R0, du _ _ _ _ R3, dv _ _ _ _ R0, dv _ _ _ _ R3]
-      refine ⟨Or.inr ⟨by ring, Or.inl ?_⟩, Or.inl (by nlinarith)⟩
+      refine ⟨Or.inr ⟨by ring, Or.inl ?_⟩, Or.inl (by nlinarith only [hQ, hΔ2])⟩
       have e : -Δ * ((-(1 * (oblX2 x 4 + oblX6 x 4 - 1)) + -1 + 0) * Δ -
           (-(1 * (oblX2 x 4 + oblX6 x 4 - 1)) + (s * oblX2 x 4 + t * oblX2 x 5 - 1) + (s * oblX6 x 4 + t * oblX6 x 5)) * Δ) =
           (s * (oblX2 x 4 + oblX6 x 4) + t * (oblX2 x 5 + oblX6 x 5)) * (Δ * Δ) := by ring
@@ -531,7 +531,7 @@ theorem dw9_split_sym (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX
           Split.det3 (x 4 - x 2) (x 6 - x 2) (dwY x)))
         (-Δ * (Split.det3 (x 0 - x 2) (x 6 - x 2) (x 4 - x 6) + Split.det3 (x 4 - x 2) (x 6 - x 2) (x 4 - x 6))) 0
       rw [du _ _ _ _ R0, du _ _ _ _ R4, dv _ _ _ _ R0, dv _ _ _ _ R4]
-      refine ⟨Or.inr ⟨by ring, Or.inl ?_⟩, Or.inl (by nlinarith)⟩
+      refine ⟨Or.inr ⟨by ring, Or.inl ?_⟩, Or.inl (by nlinarith only [hQ, hΔ2])⟩
       have e : -Δ * ((-(1 * (oblX2 x 4 + oblX6 x 4 - 1)) + -1 + 0) * Δ -
           (-(1 * (oblX2 x 4 + oblX6 x 4 - 1)) + (oblX2 x 4 - 1) + oblX6 x 4) * Δ) =
           (oblX2 x 4 + oblX6 x 4) * (Δ * Δ) := by ring

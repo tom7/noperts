@@ -1,6 +1,7 @@
 module
 
 public import Minimality.Type29Pair5Lex1Masks
+public import Minimality.Type29PairFast
 
 @[expose] public section
 
@@ -16,6 +17,6 @@ theorem pair5_w1_h1_2 :
           pair5_rMs1.any (fun rM => exts.all fun L => Nat.testBit rM (SVC.lehmerAux L)) ||
             exts.all fun L => Nat.testBit pair5_m21 (SVC.lehmerAux L))
       else true) = true := by
-  decide +kernel
+  exact of_fast1 pair5_T1 pair5_rMs1 pair5_m21 2 (by decide +kernel)
 
 end Minimality.PL29

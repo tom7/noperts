@@ -292,7 +292,7 @@ private theorem T92_rho_sig_nonneg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x
       0 ≤ (Matrix.of ![Y 2 - Y 0, Y w - Y 0, rho92 Y]).det := fun w hw => by
     rw [hrho92_eq, Y0, Y2]
     simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; nlinarith
+      Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; nlinarith only [ha3, hbc3, hw]
   have hr23 : ∀ w : Fin 7, 0 ≤ (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y w - Y 2]).det →
       0 ≤ (Matrix.of ![Y 3 - Y 2, Y w - Y 2, rho92 Y]).det := fun w hw => by
     rw [hrho92_eq]
@@ -340,9 +340,9 @@ private theorem T92_rho_sig_nonneg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x
       rw [hid]; exact mul_nonneg (by linarith) hd236_4.le
     · exact absurd rfl hw1
     · rw [hrho92_eq, Y0, Y1]; simp only [Matrix.det_fin_three, Matrix.of_apply,
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; nlinarith
+        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; nlinarith only [hbc3, hc4]
     · rw [hrho92_eq, Y0, Y2]; simp only [Matrix.det_fin_three, Matrix.of_apply,
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; nlinarith
+        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; nlinarith only [ha3, hbc3, hc4]
     · exact hcA.2.2.1
     · exact absurd rfl hw0
     · exact hcA.2.2.2
@@ -417,12 +417,12 @@ private theorem T70_rho_nonneg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h
       0 ≤ (Matrix.of ![Y 1 - Y 0, Y w - Y 0, rho70 Y]).det := fun w hw => by
     rw [rho70_eq Y Y0 Y1 Y2 Y6, Y0, Y1]
     simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; nlinarith
+      Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; nlinarith only [hbc3, hw]
   have hr16 : ∀ w : Fin 7, 0 ≤ Y w 1 →
       0 ≤ (Matrix.of ![Y 6 - Y 1, Y w - Y 1, rho70 Y]).det := fun w hw => by
     rw [rho70_eq Y Y0 Y1 Y2 Y6, Y1, Y6]
     simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; nlinarith
+      Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; nlinarith only [ha3, hw]
   have hr63 : ∀ w : Fin 7, 0 ≤ (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y w - Y 2]).det →
       0 ≤ (Matrix.of ![Y 3 - Y 6, Y w - Y 6, rho70 Y]).det := fun w hw => by
     rw [rho70_eq Y Y0 Y1 Y2 Y6]
@@ -487,7 +487,7 @@ private theorem T70_rho_nonneg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h
   · exact absurd rfl hw1
   · rw [rho70_eq Y Y0 Y1 Y2 Y6, Y0, Y1]
     simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; nlinarith
+      Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; nlinarith only [hb5, hbc3]
   · exact hr50v2
   · rw [hrho_eq, hneg_det]
     have hdet : (Matrix.of ![Y 3 - Y 5, Y 0 - Y 5, rho412 Y]).det =
@@ -504,7 +504,7 @@ private theorem T70_rho_nonneg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h
   · exact absurd rfl hw0
   · rw [rho70_eq Y Y0 Y1 Y2 Y6, Y0, Y6]
     simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; nlinarith
+      Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; nlinarith only [ha3, hb5, hbc3]
 
 private theorem N20_core (Y : Fin 7 → Fin 3 → ℝ) {s t : ℝ} (hs : 0 < s)
     (Y0 : Y 0 = ![1, 0, 0]) (Y1 : Y 1 = ![0, 0, 0]) (Y6 : Y 6 = ![0, 0, 1])
@@ -577,9 +577,9 @@ private theorem N20_core (Y : Fin 7 → Fin 3 → ℝ) {s t : ℝ} (hs : 0 < s)
     add_nonneg (mul_nonneg hs.le hb4.le) (mul_nonneg (by linarith) hb5.le)
   rcases zc5 j with rfl | rfl | rfl | rfl | rfl
   · rw [v0] at hz; exact absurd hz hb5.ne'
-  · rw [v1] at hz; exfalso; nlinarith [mul_pos ha3 hb5]
+  · rw [v1] at hz; exfalso; nlinarith only [hb3, hz, mul_pos ha3 hb5]
   · rw [v2] at hz; exfalso
-    nlinarith [mul_pos hs hd6, mul_nonneg ha5.le (add_nonneg hcore (mul_pos hs hd1).le)]
+    nlinarith only [hz, mul_pos hs hd6, mul_nonneg ha5.le (add_nonneg hcore (mul_pos hs hd1).le)]
   · rw [v3] at hz; exfalso
     exact (mul_pos (mul_pos hs ha5) hd1).ne' hz
   · rw [w4]; exact hc5
@@ -671,7 +671,7 @@ theorem s60Open_of_TH' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : Cbar
     · rw [Y0, Y1, Y6]; simp only [RimCell.omega, Matrix.det_fin_three, Matrix.of_apply,
         Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring_nf; exact le_rfl
     · rw [Y1, Y6]; simp only [RimCell.omega, Matrix.det_fin_three, Matrix.of_apply,
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; nlinarith
+        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; nlinarith only [hb3]
     · rw [Y6]
       have hid : RimCell.omega ![-Y 3 1, 0, 0] (Y 3 - ![0, 0, 1]) (Y 5 - ![0, 0, 1]) =
           Y 3 1 * (s * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 1 - Y 0]).det +
@@ -687,7 +687,7 @@ theorem s60Open_of_TH' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : Cbar
           Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, h3c, Y0]; ring
       rw [hid]; exact mul_nonneg (mul_nonneg hs.le hd0345_1.le) (by linarith)
     · rw [Y0, Y1]; simp only [RimCell.omega, Matrix.det_fin_three, Matrix.of_apply,
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; nlinarith
+        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; nlinarith only []
   have hr34v1 : 0 ≤ (Matrix.of ![Y 4 - Y 3, Y 1 - Y 3, rho92 Y]).det := by
     rw [hrho92_eq]; exact hr34v1_3
   have hr40v6 : 0 ≤ (Matrix.of ![Y 0 - Y 4, Y 6 - Y 4, rho92 Y]).det := by
@@ -733,11 +733,11 @@ theorem s60Open_of_TH' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : Cbar
             Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring_nf; linarith
         · exfalso; apply ne_of_gt _ hz; rw [rho70_eq Y Y0 Y1 Y2 Y6, Y0, Y1]
           simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-            Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring_nf; nlinarith
+            Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring_nf; nlinarith only [hb3, hc3]
         · exfalso; apply ne_of_gt _ hz; rw [rho70_eq Y Y0 Y1 Y2 Y6, Y0, Y1]
           simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
             Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring_nf
-          nlinarith [mul_pos hb4 (by linarith : 0 < Y 3 0 + Y 3 1 + Y 3 2 - 1)]
+          nlinarith only [hb3, hb4, hc3, mul_pos hb4 (by linarith : 0 < Y 3 0 + Y 3 1 + Y 3 2 - 1)]
         · exfalso; apply ne_of_gt _ hz
           have hid : (Matrix.of ![Y 1 - Y 0, Y 5 - Y 0, rho70 Y]).det =
               Y 5 1 * (Y 3 1 + Y 3 2 - 1) := by
@@ -855,18 +855,18 @@ theorem s60Open_of_TH' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : Cbar
         · exact absurd rfl h2
         · exfalso; apply ne_of_gt _ hz; rw [rho70_eq Y Y0 Y1 Y2 Y6, Y0, Y1]
           simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-            Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring_nf; nlinarith
+            Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring_nf; nlinarith only [hb3, hb5, hc3]
         · exfalso; apply ne_of_gt _ hz
           have hg5' : 0 ≤ (Y 3 2 - 1) * (Y 5 0 + Y 5 1 - 1) - Y 5 2 * (Y 3 0 + Y 3 1) := by
             have hg5d' : 0 ≤ (Matrix.of ![Y 2 - Y 0, Y 5 - Y 0, Y 6 - Y 3]).det := hg5d
             rw [Y0, Y2, Y6] at hg5d'
             simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
               Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply] at hg5d'; linarith
-          have ha5b5 : 0 < Y 5 0 + Y 5 1 - 1 := by nlinarith [mul_pos hc5 (by linarith : 0 < Y 3 0 + Y 3 1)]
+          have ha5b5 : 0 < Y 5 0 + Y 5 1 - 1 := by nlinarith only [hc3, hg5', mul_pos hc5 (by linarith : 0 < Y 3 0 + Y 3 1)]
           rw [rho70_eq Y Y0 Y1 Y2 Y6, Y0, Y2]
           simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
             Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring_nf
-          nlinarith [mul_pos (by linarith : 0 < Y 3 1) ha5b5, mul_pos hc5 (by linarith : 0 < Y 3 1)]
+          nlinarith only [hg5', mul_pos (by linarith : 0 < Y 3 1) ha5b5, mul_pos hc5 (by linarith : 0 < Y 3 1)]
         · have hid : (Matrix.of ![Y 0 - Y 5, Y 3 - Y 5, vq_70 Y]).det =
               s * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, vq_70 Y]).det := by
             simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,

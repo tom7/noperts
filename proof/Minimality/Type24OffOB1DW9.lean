@@ -170,11 +170,9 @@ def cellEPM : Cell24 where
   cyc := by decide
 
 /-- Positivity of a sum of products of positive factors (backtracking over the local hypotheses). -/
-macro "epos" : tactic => `(tactic| first
-  | solve_by_elim (maxDepth := 40) [mul_pos, add_pos, div_pos, two_pos, four_pos, three_pos, one_half_pos, zero_lt_one]
-  | (refine add_pos ?_ ?_ <;>
-      solve_by_elim (maxDepth := 40) [mul_pos, add_pos, div_pos, two_pos, four_pos, three_pos, one_half_pos,
-        zero_lt_one]))
+macro "epos" : tactic => `(tactic| repeat' (first
+  | with_reducible assumption | exact Nat.ofNat_pos | exact one_half_pos | exact one_pos
+  | with_reducible apply div_pos | with_reducible apply add_pos | with_reducible apply mul_pos))
 
 set_option maxHeartbeats 4000000 in
 /-- **Lemma EPM (model form)**: seven points with frame coordinates `epq`, `epp c d`, `epn` relative to `y 1` in an
@@ -192,7 +190,7 @@ theorem epm_rows (q p n : ℝ³) (y : Fin 7 → ℝ³) {c d P Q N Δ : ℝ} (hpq
     rw [show y i - y j = (y i - y 1) - (y j - y 1) by abel, hfr, hfr, frv_sub]
   have hP0 : 0 < P := by linarith
   have hPQ' : 0 < P - Q := by linarith
-  have hL : 0 < (4 * c + 1) * P - Q := by nlinarith
+  have hL : 0 < (4 * c + 1) * P - Q := by linarith only [mul_pos hc hP0, hPQ]
   have hdh : 0 < d - 1 / 2 := by
     by_contra h; push Not at h
     have : (2 * c + 1) * (2 * d - 1) * P ≤ 0 :=
@@ -215,7 +213,7 @@ theorem epm_rows (q p n : ℝ³) (y : Fin 7 → ℝ³) {c d P Q N Δ : ℝ} (hpq
     rw [hdf, hn0, inner_frv hpq hpn hqn]; simp [epq, epp, epn]
   have hDw : ⟪y 1 - y 2, w0⟫ = -(P * (P - Q) / 2) := by
     rw [hdf, hw0, inner_frv hpq hpn hqn, hPd, hQd]; simp [epq, epp, epn]; ring
-  have hD0 : ⟪y 1 - y 2, w0⟫ ≠ 0 := by rw [hDw]; nlinarith
+  have hD0 : ⟪y 1 - y 2, w0⟫ ≠ 0 := by rw [hDw]; exact neg_ne_zero.2 (div_ne_zero (mul_ne_zero hP0.ne' hPQ'.ne') two_ne_zero)
   -- the ten rows
   have r00 := epm_row_ev (y 4 - y 0) (y 0 - y 2) (y 1 - y 2) w0 n0 α μ K hDn hD0 (Or.inl ⟨by
       simp only [hdf, hw0, det3_frv, hΔd, epq, epp, epn, Matrix.cons_val]
@@ -281,10 +279,13 @@ theorem epm_rows (q p n : ℝ³) (y : Fin 7 → ℝ³) {c d P Q N Δ : ℝ} (hpq
       rcases lt_or_gt_of_ne hΔ with hn | hp
       · refine ⟨y 1, mem_image_of_mem _ (mem_univ _), y 2, mem_image_of_mem _ (mem_univ _), y 5,
           mem_image_of_mem _ (mem_univ _), ?_, ?_, ?_, ?_⟩ <;>
-        simp only [hdf, epW_eq, det3_frv, hΔd, epq, epp, epn, Matrix.cons_val] <;> nlinarith
+        simp only [hdf, epW_eq, det3_frv, hΔd, epq, epp, epn, Matrix.cons_val] <;>
+        linarith only [mul_neg_of_neg_of_pos hn hP0, mul_neg_of_neg_of_pos hn hQ0, mul_neg_of_neg_of_pos hn h1',
+          mul_neg_of_neg_of_pos hn (sub_pos.2 h2)]
       · refine ⟨y 2, mem_image_of_mem _ (mem_univ _), y 1, mem_image_of_mem _ (mem_univ _), y 5,
           mem_image_of_mem _ (mem_univ _), ?_, ?_, ?_, ?_⟩ <;>
-        simp only [hdf, epW_eq, det3_frv, hΔd, epq, epp, epn, Matrix.cons_val] <;> nlinarith
+        simp only [hdf, epW_eq, det3_frv, hΔd, epq, epp, epn, Matrix.cons_val] <;>
+        linarith only [mul_pos hp hP0, mul_pos hp hQ0, mul_pos hp h1', mul_pos hp (sub_pos.2 h2)]
     · exact absurd hi (hm i)
   filter_upwards [hid, r00, r04, r14, r13, r23, r25, r35, r32, r51, r50] with ε hH h00 h04 h14 h13 h23 h25 h35 h32
     h51 h50
@@ -449,7 +450,7 @@ theorem epm_cell (F : S0xFac 9 s0x_S24 x) {c d P Q : ℝ}
       mul_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonneg_of_nonpos (by linarith) h) hP0.le
     linarith
   have h34 : 0 < (3 - 4 * d) * P + Q := by nlinarith
-  have hL : 0 < (4 * c + 1) * P - Q := by nlinarith
+  have hL : 0 < (4 * c + 1) * P - Q := by linarith only [mul_pos hc hP0, hPQ]
   have hV : ∀ (t : Fin 9) (ε : ℝ), ⟪F.N t, epW (x 2 - x 6) ((x 2 - x 1) + (x 6 - x 1)) (x 4 - x 6) P Q ε⟫ =
       epV0 F P Q t + ε * (F.f t (x 6) - F.f t (x 4)) := by
     intro t ε
@@ -477,7 +478,7 @@ theorem epm_cell (F : S0xFac 9 s0x_S24 x) {c d P Q : ℝ}
     · -- 016
       refine up 1 (Or.inl ?_)
       simp only [epV0]; rw [F.zero 1 1 (by decide), F.zero 1 6 (by decide)]
-      nlinarith [mul_pos (sub_pos.2 hPQ) (neg_pos.2 (F.neg 1 2 (by decide)))]
+      linarith only [mul_pos (sub_pos.2 hPQ) (neg_pos.2 (F.neg 1 2 (by decide)))]
     · -- 046
       refine up 4 (Or.inl ?_)
       have hR0 := R0 4
@@ -486,7 +487,7 @@ theorem epm_cell (F : S0xFac 9 s0x_S24 x) {c d P Q : ℝ}
       have k : (1 + 2 * c) * (-(2 * P) * (F.f 4 (x 2) - 0) + (P + Q) * ((F.f 4 (x 2) - F.f 4 (x 1)) +
           (0 - F.f 4 (x 1)))) = (-F.f 4 (x 2)) * ((4 * c + 1) * P - Q) := by
         linear_combination (2 * (P + Q)) * hR0
-      nlinarith [mul_pos (neg_pos.2 (F.neg 4 2 (by decide))) hL]
+      nlinarith only [hc, k, mul_pos (neg_pos.2 (F.neg 4 2 (by decide))) hL]
     · -- 126
       refine up 5 (Or.inr ⟨?_, ?_⟩)
       · simp only [epV0]; rw [F.zero 5 1 (by decide), F.zero 5 2 (by decide), F.zero 5 6 (by decide)]; ring
@@ -501,11 +502,11 @@ theorem epm_cell (F : S0xFac 9 s0x_S24 x) {c d P Q : ℝ}
       have k : (2 * d - 1) * (-(2 * P) * (0 - F.f 6 (x 6)) + (P + Q) * ((0 - F.f 6 (x 1)) +
           (F.f 6 (x 6) - F.f 6 (x 1)))) = (-F.f 6 (x 6)) * ((3 - 4 * d) * P + Q) := by
         linear_combination (-2 * (P + Q)) * hR3 + (2 * (P + Q)) * hR5
-      nlinarith [mul_pos (neg_pos.2 (F.neg 6 6 (by decide))) h34]
+      nlinarith only [hdh, k, mul_pos (neg_pos.2 (F.neg 6 6 (by decide))) h34]
     · -- 236
       refine up 7 (Or.inl ?_)
       simp only [epV0]; rw [F.zero 7 2 (by decide), F.zero 7 6 (by decide)]
-      nlinarith [mul_pos (add_pos hP0 hQ0) (neg_pos.2 (F.neg 7 1 (by decide)))]
+      linarith only [mul_pos (add_pos hP0 hQ0) (neg_pos.2 (F.neg 7 1 (by decide)))]
     · -- 346
       refine up 8 (Or.inl ?_)
       have hR3 := R3 8
@@ -514,12 +515,12 @@ theorem epm_cell (F : S0xFac 9 s0x_S24 x) {c d P Q : ℝ}
       have k : (2 * d - 1) * (-(2 * P) * (F.f 8 (x 2) - 0) + (P + Q) * ((F.f 8 (x 2) - F.f 8 (x 1)) +
           (0 - F.f 8 (x 1)))) = (-F.f 8 (x 2)) * ((4 * d - 1) * P + Q) := by
         linear_combination (-2 * (P + Q)) * hR3
-      nlinarith [mul_pos (neg_pos.2 (F.neg 8 2 (by decide))) (show 0 < (4 * d - 1) * P + Q by nlinarith)]
+      nlinarith only [hdh, k, mul_pos (neg_pos.2 (F.neg 8 2 (by decide))) (show 0 < (4 * d - 1) * P + Q by linarith only [mul_pos hdh hP0, hQ0, hP0])]
   · rcases (by decide : ∀ t : Fin 9, t ∈ univ \ cellEPM.U → t = 0 ∨ t = 2 ∨ t = 3) t ht with rfl | rfl | rfl
     · -- 012
       refine dn 0 (Or.inl ?_)
       simp only [epV0]; rw [F.zero 0 1 (by decide), F.zero 0 2 (by decide)]
-      nlinarith [mul_pos (show 0 < 3 * P + Q by linarith) (neg_pos.2 (F.neg 0 6 (by decide)))]
+      linarith only [mul_pos (show 0 < 3 * P + Q by linarith) (neg_pos.2 (F.neg 0 6 (by decide)))]
     · -- 025
       refine dn 2 (Or.inl ?_)
       have hR0 := R0 2
@@ -530,7 +531,7 @@ theorem epm_cell (F : S0xFac 9 s0x_S24 x) {c d P Q : ℝ}
       have k : (1 + 2 * c) * -(-(2 * P) * (0 - F.f 2 (x 6)) + (P + Q) * ((0 - F.f 2 (x 1)) +
           (F.f 2 (x 6) - F.f 2 (x 1)))) = (-F.f 2 (x 6)) * (3 * P + Q + 4 * c * P) := by
         linear_combination (-2 * (P + Q)) * hR0 + (2 * (P + Q)) * hR5
-      nlinarith [mul_pos (neg_pos.2 (F.neg 2 6 (by decide))) (show 0 < 3 * P + Q + 4 * c * P by positivity)]
+      nlinarith only [hc, k, mul_pos (neg_pos.2 (F.neg 2 6 (by decide))) (show 0 < 3 * P + Q + 4 * c * P by positivity)]
     · -- 0345
       refine dn 3 (Or.inr ⟨?_, ?_⟩)
       · have hR0 := R0 3

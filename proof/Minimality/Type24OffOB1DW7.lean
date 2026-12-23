@@ -173,12 +173,12 @@ theorem dw8_viewB (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 
     linarith
   have hP0 : 0 < ⟪x 4 - x 0, x 5 - x 0⟫ := by
     by_contra hc; push Not at hc
-    nlinarith [mul_pos (sub_pos.2 hs1) hQ4, mul_nonneg ht.le (neg_nonneg.2 hc)]
+    nlinarith only [hP4, mul_pos (sub_pos.2 hs1) hQ4, mul_nonneg ht.le (neg_nonneg.2 hc)]
   have hPQ : ⟪x 4 - x 0, x 5 - x 0⟫ < ⟪x 5 - x 0, x 5 - x 0⟫ := by
     by_contra hc; push Not at hc
-    nlinarith [mul_pos (by linarith : (0:ℝ) < s + t - 1) hQ5, mul_le_mul_of_nonneg_left hc hs.le]
+    nlinarith only [hP5, mul_pos (by linarith : (0:ℝ) < s + t - 1) hQ5, mul_le_mul_of_nonneg_left hc hs.le]
   have hSG0 : 0 < (oblX2 x 4 + oblX6 x 4) * ⟪x 1 - x 2, x 0 - x 2⟫ := by
-    rw [hSG]; nlinarith [mul_pos (by linarith : (0:ℝ) < oblX6 x 4) (sub_pos.2 hPQ)]
+    rw [hSG]; nlinarith only [hP0, mul_pos (by linarith : (0:ℝ) < oblX6 x 4) (sub_pos.2 hPQ)]
   have hG0 : 0 < ⟪x 1 - x 2, x 0 - x 2⟫ := pos_of_mul_pos_right hSG0 hS0.le
   have hE0 : 0 < ⟪x 0 - x 2, x 0 - x 2⟫ := by rw [hEq]; linarith
   -- facet signs at level 1
@@ -189,12 +189,12 @@ theorem dw8_viewB (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 
     have f2 := F.neg 1 2 (by decide)
     have k : 0 < (oblX2 x 4 + oblX6 x 4) * (⟪x 0 - x 2, x 0 - x 2⟫ - ⟪x 1 - x 2, x 0 - x 2⟫) := by
       rw [mul_sub, hSG, hEq]
-      nlinarith [mul_pos hS0 hH0, mul_pos hb4 hQ5, mul_pos (sub_pos.2 hc4) hP0]
+      nlinarith only [mul_pos hS0 hH0, mul_pos hb4 hQ5, mul_pos (sub_pos.2 hc4) hP0]
     have k' : 0 < ⟪x 0 - x 2, x 0 - x 2⟫ - ⟪x 1 - x 2, x 0 - x 2⟫ := pos_of_mul_pos_right k hS0.le
-    nlinarith [mul_pos k' (neg_pos.2 f2)]
+    nlinarith only [mul_pos k' (neg_pos.2 f2)]
   have n2 : ⟪F.N 2, dwVB x⟫ < 0 := by
     rw [dw8_nB, F.zero 2 0 (by decide), F.zero 2 2 (by decide)]
-    nlinarith [mul_pos hE0 (neg_pos.2 (F.neg 2 1 (by decide)))]
+    nlinarith only [mul_pos hE0 (neg_pos.2 (F.neg 2 1 (by decide)))]
   have n3 : ⟪F.N 3, dwVB x⟫ < 0 := by
     have k := dw8_snB F hw4 hE 3
     rw [F.zero 3 4 (by decide), F.zero 3 0 (by decide), F.zero 3 5 (by decide)] at k
@@ -202,7 +202,7 @@ theorem dw8_viewB (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 
     have k2 : (oblX2 x 4 + oblX6 x 4) * ⟪F.N 3, dwVB x⟫ = (oblX2 x 4 + oblX6 x 4) * ⟪x 1 - x 2, x 0 - x 2⟫ * F.f 3 (x 6) := by rw [k]; ring
     have k3 : (oblX2 x 4 + oblX6 x 4) * ⟪x 1 - x 2, x 0 - x 2⟫ * F.f 3 (x 6) < 0 := mul_neg_of_pos_of_neg hSG0 f6
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg hS0.le hc]
+    nlinarith only [k2, k3, mul_nonneg hS0.le hc]
   have n4 : 0 < ⟪F.N 4, dwVB x⟫ := by
     have k := dw8_snB F hw4 hE 4
     rw [F.zero 4 4 (by decide), F.zero 4 0 (by decide), F.zero 4 6 (by decide)] at k
@@ -210,12 +210,12 @@ theorem dw8_viewB (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 
     have k2 : (oblX2 x 4 + oblX6 x 4) * ⟪F.N 4, dwVB x⟫ = -F.f 4 (x 5) * (oblX6 x 4 * ⟪x 4 - x 6, x 4 - x 6⟫ + (oblX6 x 4 - 1) * ⟪x 4 - x 0, x 5 - x 0⟫) := by
       rw [k]; linear_combination F.f 4 (x 5) * hSG - oblX6 x 4 * F.f 4 (x 5) * hEq
     have k3 : 0 < -F.f 4 (x 5) * (oblX6 x 4 * ⟪x 4 - x 6, x 4 - x 6⟫ + (oblX6 x 4 - 1) * ⟪x 4 - x 0, x 5 - x 0⟫) :=
-      mul_pos (neg_pos.2 f5) (by nlinarith [mul_pos (by linarith : (0:ℝ) < oblX6 x 4) hH0, mul_pos (sub_pos.2 hc4) hP0])
+      mul_pos (neg_pos.2 f5) (by nlinarith only [mul_pos (by linarith : (0:ℝ) < oblX6 x 4) hH0, mul_pos (sub_pos.2 hc4) hP0])
     rw [← k2] at k3
     exact pos_of_mul_pos_right k3 hS0.le
   have n5 : 0 < ⟪F.N 5, dwVB x⟫ := by
     rw [dw8_nB, F.zero 5 1 (by decide), F.zero 5 2 (by decide)]
-    nlinarith [mul_pos hG0 (neg_pos.2 (F.neg 5 0 (by decide)))]
+    nlinarith only [mul_pos hG0 (neg_pos.2 (F.neg 5 0 (by decide)))]
   have n6 : ⟪F.N 6, dwVB x⟫ < 0 := by
     have k := dw8_snB F hw4 hE 6
     have z : F.f 6 (x 4) = F.f 6 (x 6) := by
@@ -239,7 +239,7 @@ theorem dw8_viewB (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 
     have k3 : -⟪x 4 - x 6, x 4 - x 6⟫ * ((oblX2 x 4 + oblX6 x 4) * ⟪x 1 - x 2, x 0 - x 2⟫) * (-F.f 6 (x 0)) < 0 := by
       have := mul_pos (mul_pos hH0 hSG0) (neg_pos.2 f0); linarith
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg hQ5.le (mul_nonneg hS0.le hc)]
+    nlinarith only [k2, k3, mul_nonneg hQ5.le (mul_nonneg hS0.le hc)]
   -- rim: `0` and `2` tied at level 1; `0 < 4` from `DwB8`
   have r02 : ⟪x 0, dwVB x⟫ = ⟪x 2, dwVB x⟫ := by
     have h := dw8_rB (x := x) (x 0 - x 2)

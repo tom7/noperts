@@ -1451,7 +1451,7 @@ theorem mG1_det_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (by decide) (by decide) (by decide)
   have hf1 : F.f 4 (x 1) < 0 := F.neg 4 1 (by decide)
   have h32 : 0 < ⟪F.N 4, x 3 - x 2⟫ := by rw [F.inner_sub]; linarith
-  rw [h1] at hcr; nlinarith
+  rw [h1] at hcr; nlinarith only [hcr, hb4, hf1, h32]
 
 theorem mG5_det_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hg5 : F.f 2 (x 6) < F.f 2 (x 3)) :
@@ -1479,7 +1479,7 @@ theorem mG5_det_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     rw [e1, e2] at hcr; linarith
   have hf1 : F.f 2 (x 1) < 0 := F.neg 2 1 (by decide)
   have h63 : 0 < ⟪F.N 2, x 3 - x 6⟫ := by rw [F.inner_sub]; linarith
-  rw [h1] at hcr'; nlinarith
+  rw [h1] at hcr'; nlinarith only [hcr', hc5, hf1, h63]
 
 /-! ### frame coordinates and the atoms -/
 
@@ -1641,9 +1641,9 @@ theorem final_arith (G : Fin 3 → Fin 3 → ℝ) (hsym : ∀ a b, G a b = G b a
   · have hpos : 0 < b4 * c5 * (a3 + (b3 + c3 - 1)) ^ 2 * (2 * a3 * G 0 0 +
         (a3 - (b3 + c3 - 1)) * (-G 0 1 - G 0 2) - 2 * (b3 + c3 - 1) * G 1 2) := by
       apply mul_pos (mul_pos (mul_pos hb4 hc5) (pow_pos hQ 2))
-      have := mul_nonneg (sub_nonneg.2 hc) (by linarith : 0 ≤ -G 0 1 - G 0 2)
-      have := mul_nonneg hS.le (neg_nonneg.2 h12)
-      nlinarith [mul_pos ha3 hG00]
+      have m1 := mul_nonneg (sub_nonneg.2 hc) (by linarith : 0 ≤ -G 0 1 - G 0 2)
+      have m2 := mul_nonneg hS.le (neg_nonneg.2 h12)
+      linarith only [mul_pos ha3 hG00, m1, m2]
     have t1 := mul_nonpos_of_nonneg_of_nonpos hS.le p1
     have t2 := mul_nonpos_of_nonneg_of_nonpos hm1.le p6r
     have t3 := mul_nonpos_of_nonneg_of_nonpos hS.le p2
@@ -1669,7 +1669,7 @@ theorem final_arith (G : Fin 3 → Fin 3 → ℝ) (hsym : ∀ a b, G a b = G b a
     have hpos : 0 < b4 * c5 * (a3 + (b3 + c3 - 1)) ^ 2 *
         (2 * a3 ^ 2 * G 0 0 - 2 * (b3 + c3 - 1) ^ 2 * G 1 2) := by
       apply mul_pos (mul_pos (mul_pos hb4 hc5) (pow_pos hQ 2))
-      nlinarith [mul_pos ha3 ha3, mul_pos (mul_pos ha3 ha3) hG00, mul_nonneg (sq_nonneg (b3 + c3 - 1)) (neg_nonneg.2 h12)]
+      linarith only [mul_pos (mul_pos ha3 ha3) hG00, mul_nonneg (sq_nonneg (b3 + c3 - 1)) (neg_nonneg.2 h12)]
     have q3 := p3 hc
     have q3r := p3r hc
     have t1 := mul_nonpos_of_nonneg_of_nonpos hS.le p1

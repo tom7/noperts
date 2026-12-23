@@ -26,10 +26,62 @@ def decRow (n : Nat) : Nat × List Nat × List Nat :=
   let k := d.getD 1 0
   (d.headD 1 - 1, ((d.drop 2).take k ++ List.replicate 8 0).take 8, d.drop (2 + k))
 
-/-- List lookup (structural, for the kernel). -/
-def lget {α : Type} : List α → Nat → α → α
-  | [], _, d => d
-  | a :: as, n, d => match n with | 0 => a | m + 1 => lget as m d
+/-! ### List lookup, for the kernel
+
+The kernel walks the names eight at a time, with the recursors directly (a structural definition is compiled through
+`brecOn`, which costs much more per step); `lget_eq` says it is `List.getD`. -/
+
+/-- Drop eight elements. -/
+def drop8 {α : Type} : List α → List α
+  | _ :: _ :: _ :: _ :: _ :: _ :: _ :: _ :: r => r
+  | _ => []
+
+/-- `drop8`, `q` times. -/
+def skip8 {α : Type} (q : Nat) : List α → List α :=
+  Nat.rec (motive := fun _ => List α → List α) (fun l => l) (fun _ ih l => ih (drop8 l)) q
+
+/-- Lookup, one element at a time. -/
+def lget1 {α : Type} (l : List α) : Nat → α → α :=
+  List.rec (motive := fun _ => Nat → α → α) (fun _ d => d)
+    (fun a _ ih n d => bif Nat.beq n 0 then a else ih (Nat.sub n 1) d) l
+
+/-- The compiled form of `lget`. -/
+def lgetImpl {α : Type} (l : List α) (n : Nat) (d : α) : α := l.getD n d
+
+/-- List lookup. -/
+@[implemented_by lgetImpl] def lget {α : Type} (l : List α) (n : Nat) (d : α) : α :=
+  lget1 (skip8 (Nat.div n 8) l) (Nat.mod n 8) d
+
+theorem lget1_eq {α : Type} (l : List α) : ∀ (n : Nat) (d : α), lget1 l n d = l.getD n d := by
+  induction l with
+  | nil => intro n d; rfl
+  | cons a l ih =>
+    intro n d
+    cases n with
+    | zero => rfl
+    | succ m => exact ih m d
+
+theorem drop8_eq {α : Type} (l : List α) : drop8 l = l.drop 8 := by
+  unfold drop8
+  split
+  · rfl
+  · rename_i h
+    rcases l with _ | ⟨a, _ | ⟨b, _ | ⟨c, _ | ⟨d, _ | ⟨e, _ | ⟨f, _ | ⟨g, _ | ⟨i, r⟩⟩⟩⟩⟩⟩⟩⟩ <;> first
+      | rfl
+      | exact (h _ _ _ _ _ _ _ _ _ rfl).elim
+
+theorem skip8_eq {α : Type} (q : Nat) : ∀ l : List α, skip8 q l = l.drop (8 * q) := by
+  induction q with
+  | zero => intro l; rfl
+  | succ q ih =>
+    intro l
+    show skip8 q (drop8 l) = _
+    rw [ih, drop8_eq, List.drop_drop, Nat.mul_succ, Nat.add_comm]
+
+theorem lget_eq {α : Type} (l : List α) (n : Nat) (d : α) : lget l n d = l.getD n d := by
+  show lget1 (skip8 (n / 8) l) (n % 8) d = _
+  rw [lget1_eq, skip8_eq]
+  simp only [List.getD_eq_getElem?_getD, List.getElem?_drop, Nat.div_add_mod]
 
 
 
