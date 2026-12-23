@@ -10,6 +10,13 @@ public import Minimality.TriShadowChord
 
 `isRupert_triShadow2` with the tilt `-s α r1 + s β r2` (`α, β > 0`) and the
 far-side test given as `TiltOK` (see `TriShadowChord.lean`).
+
+`isRupert_triShadow2_gen_tilt` allows the far ends to tie, with three modes in place of
+`s z_B < s z_A`; `isRupert_triShadow2_tilt` (here) and `isRupert_triShadow2_gen`
+(`TriTie.lean`) are its special cases. It rests on one sequence fact
+(`localMax_unique_of_run`): if every position of a cyclic sequence outside a run has a
+strictly larger neighbour, and the run has no interior local minimum, the local maximum
+is unique.
 -/
 
 namespace Minimality
@@ -28,9 +35,136 @@ theorem vert_tiltOK_tilt {s zp zq ay by' zy α β : ℝ} (hα : 0 < α) (hβ : 0
     · subst ha; nlinarith [mul_pos hα (show 0 < by' by linarith)]
   nlinarith [mul_pos h this]
 
+/-- **One concave run.** Positions `0, …, L` of a cyclic sequence form a run
+with no interior local minimum, and every other position has a strictly larger
+neighbour. Then the sequence has at most one strict local maximum. -/
+theorem localMax_unique_of_run {K L : ℕ} [NeZero K] (w : ZMod K → ℝ)
+    (hout : ∀ l : ℕ, L < l → l < K →
+      w (l : ZMod K) < w ((l - 1 : ℕ) : ZMod K) ∨ w (l : ZMod K) < w ((l + 1 : ℕ) : ZMod K))
+    (hconc : ∀ l : ℕ, 1 ≤ l → l < L →
+      min (w ((l - 1 : ℕ) : ZMod K)) (w ((l + 1 : ℕ) : ZMod K)) < w (l : ZMod K)) :
+    ∀ a b : ZMod K, w (a - 1) < w a → w (a + 1) < w a →
+      w (b - 1) < w b → w (b + 1) < w b → a = b := by
+  have hcast : ∀ a : ZMod K, ((a.val : ℕ) : ZMod K) = a := ZMod.natCast_zmod_val
+  have hsub : ∀ l : ℕ, 1 ≤ l → ((l : ZMod K) - 1) = ((l - 1 : ℕ) : ZMod K) := by
+    intro l hl; rw [Nat.cast_sub hl]; simp
+  have hadd : ∀ l : ℕ, ((l : ZMod K) + 1) = ((l + 1 : ℕ) : ZMod K) := by intro l; simp
+  -- a local maximum lies in the run
+  have inrun' : ∀ l : ℕ, l < K → w ((l : ZMod K) - 1) < w (l : ZMod K) →
+      w ((l : ZMod K) + 1) < w (l : ZMod K) → l ≤ L := by
+    intro l hlK h1 h2
+    by_contra hv; push Not at hv
+    rw [hsub l (by omega)] at h1
+    rw [hadd] at h2
+    rcases hout l hv hlK with h | h <;> linarith
+  have inrun : ∀ a : ZMod K, w (a - 1) < w a → w (a + 1) < w a → a.val ≤ L := by
+    intro a h1 h2
+    have ha := hcast a
+    rw [← ha] at h1 h2
+    exact inrun' a.val (ZMod.val_lt a) h1 h2
+  -- two local maxima in the run would enclose an interior local minimum
+  have key : ∀ p q : ℕ, p < q → q ≤ L →
+      w ((p + 1 : ℕ) : ZMod K) < w (p : ZMod K) → w ((q - 1 : ℕ) : ZMod K) < w (q : ZMod K) → False := by
+    intro p q hpq hqL hp hq
+    obtain ⟨c, hc, hcmin⟩ := (Finset.Icc p q).exists_min_image (fun l : ℕ => w (l : ZMod K))
+      ⟨p, Finset.mem_Icc.mpr ⟨le_rfl, hpq.le⟩⟩
+    obtain ⟨hc1, hc2⟩ := Finset.mem_Icc.mp hc
+    have cp : c ≠ p := by
+      rintro rfl
+      exact absurd (hcmin (c + 1) (Finset.mem_Icc.mpr ⟨by omega, by omega⟩)) (not_le.mpr hp)
+    have cq : c ≠ q := by
+      rintro rfl
+      exact absurd (hcmin (c - 1) (Finset.mem_Icc.mpr ⟨by omega, by omega⟩)) (not_le.mpr hq)
+    have := hconc c (by omega) (by omega)
+    have e1 := hcmin (c - 1) (Finset.mem_Icc.mpr ⟨by omega, by omega⟩)
+    have e2 := hcmin (c + 1) (Finset.mem_Icc.mpr ⟨by omega, by omega⟩)
+    rw [min_lt_iff] at this
+    rcases this with h | h <;> linarith
+  intro a b ha1 ha2 hb1 hb2
+  have hav := inrun a ha1 ha2
+  have hbv := inrun b hb1 hb2
+  have ea := hcast a; have eb := hcast b
+  have lmax : ∀ x : ZMod K, w (x - 1) < w x → w (x + 1) < w x →
+      w ((x.val + 1 : ℕ) : ZMod K) < w (x.val : ZMod K) ∧
+        (1 ≤ x.val → w ((x.val - 1 : ℕ) : ZMod K) < w (x.val : ZMod K)) := by
+    intro x h1 h2
+    have ex := hcast x
+    refine ⟨by rw [← hadd, ex]; exact h2, fun h => by rw [← hsub _ h, ex]; exact h1⟩
+  rcases lt_trichotomy a.val b.val with h | h | h
+  · exact (key a.val b.val h hbv (lmax a ha1 ha2).1 ((lmax b hb1 hb2).2 (by omega))).elim
+  · exact ZMod.val_injective K h
+  · exact (key b.val a.val h hav (lmax b hb1 hb2).1 ((lmax a ha1 ha2).2 (by omega))).elim
+
+/-- `localMax_unique_of_run` for a run starting at position `c`. -/
+theorem localMax_unique_of_run_shift {K L : ℕ} [NeZero K] (c : ℕ) (w : ZMod K → ℝ)
+    (hout : ∀ l : ℕ, L < l → l < K →
+      w ((c + l : ℕ) : ZMod K) < w ((c + l - 1 : ℕ) : ZMod K) ∨
+        w ((c + l : ℕ) : ZMod K) < w ((c + l + 1 : ℕ) : ZMod K))
+    (hconc : ∀ l : ℕ, 1 ≤ l → l < L →
+      min (w ((c + l - 1 : ℕ) : ZMod K)) (w ((c + l + 1 : ℕ) : ZMod K)) < w ((c + l : ℕ) : ZMod K)) :
+    ∀ a b : ZMod K, w (a - 1) < w a → w (a + 1) < w a →
+      w (b - 1) < w b → w (b + 1) < w b → a = b := by
+  set w' : ZMod K → ℝ := fun i => w (i + (c : ZMod K)) with hw'
+  have shift : ∀ l : ℕ, w' (l : ZMod K) = w ((c + l : ℕ) : ZMod K) := by
+    intro l; simp only [hw']; push_cast; ring_nf
+  have shiftm : ∀ l : ℕ, 1 ≤ l → w' ((l - 1 : ℕ) : ZMod K) = w ((c + l - 1 : ℕ) : ZMod K) := by
+    intro l hl; rw [shift]; congr 2; omega
+  have shiftp : ∀ l : ℕ, w' ((l + 1 : ℕ) : ZMod K) = w ((c + l + 1 : ℕ) : ZMod K) := by
+    intro l; rw [shift]; congr 2
+  have h := localMax_unique_of_run w'
+    (fun l h1 h2 => by rw [shiftm l (by omega), shiftp, shift]; exact hout l h1 h2)
+    (fun l h1 h2 => by rw [shiftm l h1, shiftp, shift]; exact hconc l h1 h2)
+  intro a b ha1 ha2 hb1 hb2
+  have e : ∀ x : ZMod K, w' (x - (c : ZMod K)) = w x := fun x => by simp [hw']
+  have := h (a - c) (b - c)
+    (by rw [show a - (c : ZMod K) - 1 = (a - 1) - c by ring, e, e]; exact ha1)
+    (by rw [show a - (c : ZMod K) + 1 = (a + 1) - c by ring, e, e]; exact ha2)
+    (by rw [show b - (c : ZMod K) - 1 = (b - 1) - c by ring, e, e]; exact hb1)
+    (by rw [show b - (c : ZMod K) + 1 = (b + 1) - c by ring, e, e]; exact hb2)
+  exact sub_left_injective this
+
+/-- The hypotheses of `localMax_unique_of_run_shift` for `s z` (run of length
+`L` from position `c`), as an open, scale-invariant condition on `z`. -/
+def RunSeq (K L c : ℕ) (s : ℝ) (z : ZMod K → ℝ) : Prop :=
+  (∀ l ∈ Finset.Ioo L K, s * z ((c + l : ℕ) : ZMod K) < s * z ((c + l - 1 : ℕ) : ZMod K) ∨
+      s * z ((c + l : ℕ) : ZMod K) < s * z ((c + l + 1 : ℕ) : ZMod K)) ∧
+    (∀ l ∈ Finset.Ioo 0 L, s * z ((c + l - 1 : ℕ) : ZMod K) < s * z ((c + l : ℕ) : ZMod K) ∨
+      s * z ((c + l + 1 : ℕ) : ZMod K) < s * z ((c + l : ℕ) : ZMod K))
+
+theorem isOpen_runSeq (K L c : ℕ) (s : ℝ) : IsOpen {z | RunSeq K L c s z} := by
+  have cc : ∀ a : ZMod K, Continuous fun z : ZMod K → ℝ => s * z a :=
+    fun a => continuous_const.mul (continuous_apply a)
+  have e : {z | RunSeq K L c s z} =
+      (⋂ l ∈ Finset.Ioo L K, ({z : ZMod K → ℝ | s * z ((c + l : ℕ) : ZMod K) <
+        s * z ((c + l - 1 : ℕ) : ZMod K)} ∪ {z | s * z ((c + l : ℕ) : ZMod K) <
+        s * z ((c + l + 1 : ℕ) : ZMod K)})) ∩
+      (⋂ l ∈ Finset.Ioo 0 L, ({z : ZMod K → ℝ | s * z ((c + l - 1 : ℕ) : ZMod K) <
+        s * z ((c + l : ℕ) : ZMod K)} ∪ {z | s * z ((c + l + 1 : ℕ) : ZMod K) <
+        s * z ((c + l : ℕ) : ZMod K)})) := by
+    ext z; simp only [RunSeq, Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_iInter, Set.mem_union]
+  rw [e]
+  refine (isOpen_biInter_finset fun l _ => ?_).inter (isOpen_biInter_finset fun l _ => ?_)
+  · exact (isOpen_lt (cc _) (cc _)).union (isOpen_lt (cc _) (cc _))
+  · exact (isOpen_lt (cc _) (cc _)).union (isOpen_lt (cc _) (cc _))
+
+theorem runSeq_smul {K L c : ℕ} {s : ℝ} {z : ZMod K → ℝ} {k : ℝ} (hk : 0 < k)
+    (h : RunSeq K L c s z) : RunSeq K L c s (fun i => k * z i) := by
+  have m : ∀ a b : ZMod K, s * z a < s * z b → s * (k * z a) < s * (k * z b) := by
+    intro a b hab
+    rw [show s * (k * z a) = k * (s * z a) by ring, show s * (k * z b) = k * (s * z b) by ring]
+    exact mul_lt_mul_of_pos_left hab hk
+  exact ⟨fun l hl => (h.1 l hl).imp (m _ _) (m _ _), fun l hl => (h.2 l hl).imp (m _ _) (m _ _)⟩
+
+theorem runSeq_localMax {K L c : ℕ} [NeZero K] {s : ℝ} {z : ZMod K → ℝ}
+    (h : RunSeq K L c s z) : ∀ a b : ZMod K, s * z (a - 1) < s * z a →
+      s * z (a + 1) < s * z a → s * z (b - 1) < s * z b → s * z (b + 1) < s * z b → a = b :=
+  localMax_unique_of_run_shift c (fun i => s * z i)
+    (fun l h1 h2 => h.1 l (Finset.mem_Ioo.mpr ⟨h1, h2⟩))
+    (fun l h1 h2 => min_lt_iff.mpr ((h.2 l (Finset.mem_Ioo.mpr ⟨by omega, h2⟩)).imp id id))
+
 set_option maxHeartbeats 4000000 in
-/-- **Lemma T over an edge, general mixed tilt.** -/
-theorem isRupert_triShadow2_tilt (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n : ℕ}
+/-- **Lemma T over an edge, general mixed tilt, the tie allowed.** As `isRupert_triShadow2_tilt` with the modes of `isRupert_triShadow2_gen` in place of `s z_B < s z_A`. -/
+theorem isRupert_triShadow2_gen_tilt (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n : ℕ}
     (hm : 1 ≤ m) (hn : 1 ≤ n) (s : ℝ) (hs : s = 1 ∨ s = -1) {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (ca cz cb dz : ℕ → ℝ)
     (hca0 : ca 0 = 0) (hcb0 : cb 0 = 0) (hap : s * dz 0 < s * cz 0)
     (hca : ∀ l, l < m → ca l < ca (l + 1)) (hcb : ∀ l, l < n → cb l < cb (l + 1))
@@ -47,7 +181,8 @@ theorem isRupert_triShadow2_tilt (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n
       (a = 0 → ∀ l, l < n → y ≠ oblPt O r1 r2 0 (cb (l + 1)) (dz (l + 1)) →
         y ≠ oblPt O r1 r2 0 (cb l) (dz l) →
         s * ((cb l - cb (l + 1)) * (z - dz (l + 1)) - (dz l - dz (l + 1)) * (b - cb (l + 1))) < 0))
-    (hAB : s * dz n < s * cz m) : IsRupert V := by
+    (hmode : s * dz n < s * cz m ∨ (∀ l, l < m → s * cz l < s * cz (l + 1)) ∨
+      (∀ j, j < n → s * dz (j + 1) < s * dz j)) : IsRupert V := by
   have hNZ : NeZero (m + n + 2) := ⟨by omega⟩
   have hval : ∀ v : ℕ, v < m + n + 2 → ((v : ZMod (m + n + 2))).val = v := fun v hv => by
     rw [ZMod.val_natCast, Nat.mod_eq_of_lt hv]
@@ -272,21 +407,80 @@ theorem isRupert_triShadow2_tilt (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n
       have e : ((m + n + 1 + 1 : ℕ) : ZMod (m + n + 2)) = ((m + n + 2 : ℕ) : ZMod (m + n + 2)) := rfl
       rw [hZ2 (m + n + 1) (by omega) le_rfl, show m + n + 1 - (m + n + 1) = 0 by omega, e, hZk]
       exact lt_max_of_lt_right hap
-  have hABZ : s * Z ((m + 1 : ℕ) : ZMod (m + n + 2)) < s * Z (m : ZMod (m + n + 2)) := by
-    rw [hZ2 (m + 1) (by omega) (by omega), hZ1 m le_rfl, show m + n + 1 - (m + 1) = n by omega]
-    exact hAB
-  have hT : TriSeq m (n + 1) s Z := by
-    refine ⟨fun l hl => ?_, fun l hl => ?_, hABZ⟩
-    · obtain ⟨h1, h2⟩ := Finset.mem_Ioo.mp hl
-      exact min_lt_iff.mp (hconcZ l (by omega) h2)
-    · obtain ⟨h1, h2⟩ := Finset.mem_Icc.mp hl
-      exact lt_max_iff.mp (hconvZ l h1 h2)
+  have hw : ∀ v : ℕ, ((m + n + 2 + v : ℕ) : ZMod (m + n + 2)) = (v : ZMod (m + n + 2)) := by
+    intro v; rw [Nat.cast_add, ZMod.natCast_self, zero_add]
   have hez : (ez : ℝ³) ≠ 0 := by
     intro h; have := congrArg (fun x : ℝ³ => x 2) h; simp [ez] at this
+  have hrun : ∃ L c : ℕ, L < m + n + 2 ∧ RunSeq (m + n + 2) L c s Z := by
+    rcases hmode with hAB | hinc | hFB
+    · refine ⟨m, 0, by omega, fun l hl => ?_, fun l hl => ?_⟩
+      · obtain ⟨h1, h2⟩ := Finset.mem_Ioo.mp hl
+        simp only [zero_add]
+        rcases Nat.lt_or_ge l (m + 2) with h3 | h3
+        · left
+          obtain rfl : l = m + 1 := by omega
+          rw [hZ2 (m + 1) (by omega) (by omega), show m + 1 - 1 = m by omega, hZ1 m le_rfl,
+            show m + n + 1 - (m + 1) = n by omega]
+          exact hAB
+        · exact lt_max_iff.mp (hconvZ l h3 (by omega))
+      · obtain ⟨h1, h2⟩ := Finset.mem_Ioo.mp hl
+        simp only [zero_add]
+        exact min_lt_iff.mp (hconcZ l (by omega) h2)
+    · refine ⟨1, m, by omega, fun l hl => ?_, fun l hl => ?_⟩
+      · obtain ⟨h1, h2⟩ := Finset.mem_Ioo.mp hl
+        rcases Nat.lt_or_ge (m + l) (m + n + 2) with h3 | h3
+        · exact lt_max_iff.mp (hconvZ (m + l) (by omega) (by omega))
+        · right
+          rw [show m + l = m + n + 2 + (m + l - (m + n + 2)) by omega,
+            show m + n + 2 + (m + l - (m + n + 2)) + 1 = m + n + 2 + (m + l - (m + n + 2) + 1) by omega,
+            hw, hw, hZ1 _ (by omega), hZ1 _ (by omega)]
+          exact hinc _ (by omega)
+      · obtain ⟨h1, h2⟩ := Finset.mem_Ioo.mp hl; omega
+    · refine ⟨m, 0, by omega, fun l hl => ?_, fun l hl => ?_⟩
+      · obtain ⟨h1, h2⟩ := Finset.mem_Ioo.mp hl
+        simp only [zero_add]
+        right
+        rw [hZ2 l (by omega) (by omega)]
+        rcases Nat.lt_or_ge l (m + n + 1) with h | h
+        · rw [hZ2 (l + 1) (by omega) (by omega)]
+          have := hFB (m + n - l) (by omega)
+          rw [show m + n + 1 - (l + 1) = m + n - l by omega, show m + n + 1 - l = m + n - l + 1 by omega]
+          exact this
+        · obtain rfl : l = m + n + 1 := by omega
+          have e : ((m + n + 1 + 1 : ℕ) : ZMod (m + n + 2)) = ((m + n + 2 : ℕ) : ZMod (m + n + 2)) := rfl
+          rw [e, hZk, show m + n + 1 - (m + n + 1) = 0 by omega]
+          exact hap
+      · obtain ⟨h1, h2⟩ := Finset.mem_Ioo.mp hl
+        simp only [zero_add]
+        exact min_lt_iff.mp (hconcZ l (by omega) h2)
+  obtain ⟨L, c, -, hR⟩ := hrun
   exact isRupert_of_tilted_localMax V ez v hez (k := m + n + 2) (by omega) x hxV hcyc hrest s hs
-    (TriSeq m (n + 1) s) (isOpen_triSeq m (n + 1) s) (fun z c hc hz => triSeq_smul hc hz)
-    (by rw [show (fun i => ⟪x i, ez⟫) = Z from funext hdepth]; exact hT)
-    (fun z hz => triSeq_localMax hm (by omega) hz)
+    (RunSeq (m + n + 2) L c s) (isOpen_runSeq _ _ _ s) (fun z k hk hz => runSeq_smul hk hz)
+    (by rw [show (fun i => ⟪x i, ez⟫) = Z from funext hdepth]; exact hR)
+    (fun z hz => runSeq_localMax hz)
+
+set_option maxHeartbeats 4000000 in
+/-- **Lemma T over an edge, general mixed tilt.** -/
+theorem isRupert_triShadow2_tilt (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n : ℕ}
+    (hm : 1 ≤ m) (hn : 1 ≤ n) (s : ℝ) (hs : s = 1 ∨ s = -1) {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (ca cz cb dz : ℕ → ℝ)
+    (hca0 : ca 0 = 0) (hcb0 : cb 0 = 0) (hap : s * dz 0 < s * cz 0)
+    (hca : ∀ l, l < m → ca l < ca (l + 1)) (hcb : ∀ l, l < n → cb l < cb (l + 1))
+    (V : Finset ℝ³)
+    (hC1V : ∀ l, l ≤ m → oblPt O r1 r2 (ca l) 0 (cz l) ∈ V)
+    (hC2V : ∀ l, l ≤ n → oblPt O r1 r2 0 (cb l) (dz l) ∈ V)
+    (hVc : ∀ y ∈ V, ∃ a b z, y = oblPt O r1 r2 a b z ∧ 0 ≤ a ∧ 0 ≤ b ∧
+      (TiltOK (ca m) 0 (cz m) 0 (cb n) (dz n) a b z (-s * α) (s * β) ∨
+        y = oblPt O r1 r2 (ca m) 0 (cz m) ∨ y = oblPt O r1 r2 0 (cb n) (dz n)) ∧
+      (a = 0 → b = 0 → y = oblPt O r1 r2 (ca 0) 0 (cz 0) ∨ y = oblPt O r1 r2 0 (cb 0) (dz 0)) ∧
+      (b = 0 → ∀ l, l < m → y ≠ oblPt O r1 r2 (ca l) 0 (cz l) →
+        y ≠ oblPt O r1 r2 (ca (l + 1)) 0 (cz (l + 1)) →
+        s * ((ca (l + 1) - ca l) * (z - cz l) - (cz (l + 1) - cz l) * (a - ca l)) < 0) ∧
+      (a = 0 → ∀ l, l < n → y ≠ oblPt O r1 r2 0 (cb (l + 1)) (dz (l + 1)) →
+        y ≠ oblPt O r1 r2 0 (cb l) (dz l) →
+        s * ((cb l - cb (l + 1)) * (z - dz (l + 1)) - (dz l - dz (l + 1)) * (b - cb (l + 1))) < 0))
+    (hAB : s * dz n < s * cz m) : IsRupert V := by
+  exact isRupert_triShadow2_gen_tilt O r1 r2 hρ hm hn s hs hα hβ ca cz cb dz hca0 hcb0 hap hca hcb V
+    hC1V hC2V hVc (Or.inl hAB)
 
 end Minimality
 

@@ -1407,38 +1407,7 @@ theorem TriGenPar.tieS {V Q1 Q2 : Finset ℝ³} {v : ℝ³} (hgen : NoThreeColli
   -- the far ends tied, `v` off their depth: the triangle's strict top or bottom
   have hpv : ⟪p, e⟫ ≠ ⟪v, e⟫ := fun h' => hvp h'.symm
   left; right
-  rcases hcard with hc | hc
-  · -- `Q1` is a triangle: `p` or `v` is its strict top or bottom
-    have hpv' : v ≠ p := fun e' => hpv (by rw [e'])
-    obtain ⟨w, hw⟩ := exists_third_of_card_three hc hv1 hp hpv'
-    obtain ⟨s, hs, hst | hst⟩ := three_heights (hv := ⟪v, e⟫) (hp := ⟪p, e⟫) (hw := ⟪w, e⟫)
-      (fun e' => hpv e'.symm)
-    · refine ⟨s, hs, Or.inl fun x hx hxp => ?_⟩
-      rcases hw x hx with rfl | rfl | rfl
-      · exact hst.1
-      · exact absurd rfl hxp
-      · exact hst.2
-    · refine ⟨s, hs, Or.inr (Or.inr (Or.inl fun x hx hxv => ?_))⟩
-      rcases hw x hx with rfl | rfl | rfl
-      · exact absurd rfl hxv
-      · exact hst.1
-      · exact hst.2
-  · -- `Q2` is a triangle: `q` or `v` is its strict top or bottom
-    have hqv : ⟪q, e⟫ ≠ ⟪v, e⟫ := by rw [← ht]; exact hpv
-    have hvq : v ≠ q := fun e' => hqv (by rw [e'])
-    obtain ⟨w, hw⟩ := exists_third_of_card_three hc hv2 hq hvq
-    obtain ⟨s, hs, hst | hst⟩ := three_heights (hv := ⟪v, e⟫) (hp := ⟪q, e⟫) (hw := ⟪w, e⟫)
-      (fun e' => hqv e'.symm)
-    · refine ⟨-s, by rcases hs with rfl | rfl <;> norm_num, Or.inr (Or.inl fun x hx hxq => ?_)⟩
-      rcases hw x hx with rfl | rfl | rfl
-      · linarith [hst.1]
-      · exact absurd rfl hxq
-      · linarith [hst.2]
-    · refine ⟨s, hs, Or.inr (Or.inr (Or.inr fun x hx hxv => ?_))⟩
-      rcases hw x hx with rfl | rfl | rfl
-      · exact absurd rfl hxv
-      · exact hst.1
-      · exact hst.2
+  exact exists_strict_top_of_tri hcard hv1 hv2 hp hq ht hpv
 
 /-- **Lemma T over a vertex with a triangle face, either general position** (as
 `isRupert_of_facets_vertex_tie_or`, with `TriGenPar.tieS`): `TriGenTieW False` (from

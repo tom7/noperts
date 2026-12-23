@@ -37,14 +37,12 @@ noncomputable def triZM (m n : ℕ) (cz dz : ℕ → ℝ) (zM : ℝ) (v : ℕ) :
   if v ≤ m then cz v else if v = m + 1 then zM else dz (m + n + 2 - v)
 
 set_option maxHeartbeats 4000000 in
-/-- **Lemma T in the oblique frame, general mixed tilt, with a middle vertex.**  The cycle is
-`C1 0, …, C1 m, M, C2 n, …, C2 1` (then back to the apex).  The segments `C1 m → M` and
-`M → C2 n` replace the far edge: their tests are the hypotheses `TiltOK` of `hVc`.  The
-depths satisfy `s z_M < s z_P` and either `s z_Q < s z_M`, or `s z_Q` below its chain predecessor
-`s dz (n - 1)` (then `M` and `Q` may tie in depth, as in the rectangle of
-FEWER-FACES-PROOFS.md Proposition 24.12: the unimodality criterion only needs `Q` not to be a
-local maximum). -/
-theorem isRupert_triShadow_mid (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n : ℕ}
+/-- The shared part of `isRupert_triShadow_mid` and `isRupert_triShadow_midP`: the cycle
+`C1 0, …, C1 m, M, C2 n, …, C2 1` passes all the tilted tests.  There is a depth sequence `Z`,
+concave along `C1` below its far end and convex along `C2` below its far end, such that `V` is
+Rupert as soon as `Z` satisfies some open, scale-invariant condition `P` forcing a unique local
+maximum.  (`K = m + n + 2` is a variable, so that callers may write it in another form.) -/
+theorem triShadow_mid_core (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n K : ℕ} (hK : K = m + n + 2)
     (hm : 1 ≤ m) (hn : 1 ≤ n) (s : ℝ) (hs : s = 1 ∨ s = -1) {α β : ℝ} (hα : 0 < α)
     (hβ : 0 < β) (ca cz cb dz : ℕ → ℝ)
     (hca0 : ca 0 = 0) (hcb0 : cb 0 = 0) (hdz0 : dz 0 = cz 0)
@@ -65,8 +63,20 @@ theorem isRupert_triShadow_mid (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n :
       (a = 0 → ∀ l, l < n → y ≠ oblPt O r1 r2 0 (cb (l + 1)) (dz (l + 1)) →
         y ≠ oblPt O r1 r2 0 (cb l) (dz l) →
         s * ((cb l - cb (l + 1)) * (z - dz (l + 1)) - (dz l - dz (l + 1)) * (b - cb (l + 1))) < 0))
-    (hPM : s * zM < s * cz m)
-    (hMQ : s * dz n < s * zM ∨ s * dz n < s * dz (n - 1)) : IsRupert V := by
+    : ∃ Z : ZMod K → ℝ, (∀ l, l ≤ m → Z (l : ZMod K) = cz l) ∧
+      Z ((m + 1 : ℕ) : ZMod K) = zM ∧
+      (∀ l, m + 2 ≤ l → l ≤ m + n + 1 → Z (l : ZMod K) = dz (m + n + 2 - l)) ∧
+      Z ((m + n + 2 : ℕ) : ZMod K) = dz 0 ∧
+      (∀ l : ℕ, 1 ≤ l → l < m → min (s * Z ((l - 1 : ℕ) : ZMod K))
+        (s * Z ((l + 1 : ℕ) : ZMod K)) < s * Z (l : ZMod K)) ∧
+      (∀ l : ℕ, m + 3 ≤ l → l ≤ m + (n + 1) → s * Z (l : ZMod K) <
+        max (s * Z ((l - 1 : ℕ) : ZMod K)) (s * Z ((l + 1 : ℕ) : ZMod K))) ∧
+      ∀ P : (ZMod K → ℝ) → Prop, IsOpen {z | P z} →
+        (∀ (z : ZMod K → ℝ) (c : ℝ), 0 < c → P z → P fun i => c * z i) →
+        (∀ z : ZMod K → ℝ, P z → ∀ a b : ZMod K, s * z (a - 1) < s * z a →
+          s * z (a + 1) < s * z a → s * z (b - 1) < s * z b → s * z (b + 1) < s * z b → a = b) →
+        P Z → IsRupert V := by
+  subst hK
   have hNZ : NeZero (m + n + 2) := ⟨by omega⟩
   have hval : ∀ v : ℕ, v < m + n + 2 → ((v : ZMod (m + n + 2))).val = v := fun v hv => by
     rw [ZMod.val_natCast, Nat.mod_eq_of_lt hv]
@@ -299,56 +309,92 @@ theorem isRupert_triShadow_mid (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n :
     rw [le_min_iff] at hcon
     nlinarith [mul_nonneg (sub_nonneg.mpr d1.le) (sub_nonneg.mpr (hcon.2)),
       mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.mpr hcon.1) (sub_nonpos.mpr d2.le)]
-  have hconvZ : ∀ l : ℕ, m + 2 ≤ l → l ≤ m + (n + 1) → s * Z (l : ZMod (m + n + 2)) <
+  have hconvZ : ∀ l : ℕ, m + 3 ≤ l → l ≤ m + (n + 1) → s * Z (l : ZMod (m + n + 2)) <
       max (s * Z ((l - 1 : ℕ) : ZMod (m + n + 2))) (s * Z ((l + 1 : ℕ) : ZMod (m + n + 2))) := by
     intro l h1 h2
-    rcases Nat.eq_or_lt_of_le h1 with hl | hl
-    · -- the far end `Q` of the second chain: below the middle vertex
-      subst hl
-      rw [hZ2 (m + 2) le_rfl (by omega), show m + n + 2 - (m + 2) = n by omega,
-        show m + 2 - 1 = m + 1 by omega, hZM]
-      rcases hMQ with hMQ | hMQ
-      · exact lt_max_of_lt_left hMQ
-      · refine lt_max_of_lt_right ?_
-        have hnext : Z ((m + 2 + 1 : ℕ) : ZMod (m + n + 2)) = dz (n - 1) := by
-          rcases Nat.lt_or_ge 1 n with hn1 | hn1
-          · rw [hZ2 (m + 2 + 1) (by omega) (by omega),
-              show m + n + 2 - (m + 2 + 1) = n - 1 by omega]
-          · rw [show m + 2 + 1 = m + n + 2 by omega, hZk, show n - 1 = 0 by omega]
-        rw [hnext]; exact hMQ
-    · set j := m + n + 2 - l with hj
-      have hj1 : 1 ≤ j := by omega
-      have hjn : j < n := by omega
-      rw [hZ2 l (by omega) h2, hZ2 (l - 1) (by omega) (by omega),
-        show m + n + 2 - (l - 1) = j + 1 by omega]
-      have hnext : Z ((l + 1 : ℕ) : ZMod (m + n + 2)) = dz (j - 1) := by
-        rcases Nat.lt_or_ge l (m + n + 1) with hl' | hl'
-        · rw [hZ2 (l + 1) (by omega) (by omega), show m + n + 2 - (l + 1) = j - 1 by omega]
-        · rw [show l + 1 = m + n + 2 by omega, hZk, show j - 1 = 0 by omega]
-      rw [hnext]
-      have hc := coords2 (j - 1) (by omega) j hjn
-        (ne2 _ _ (by omega) (by omega) (by omega)) (ne2 _ _ (by omega) (by omega) (by omega))
-      have e1 := hcbm j (j + 1) (by omega) (by omega)
-      have e2 := hcbm (j - 1) j (by omega) (by omega)
-      by_contra hcon
-      push Not at hcon
-      rw [max_le_iff] at hcon
-      nlinarith [mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.mpr e1.le) (sub_nonpos.mpr hcon.2),
-        mul_nonneg (sub_nonneg.mpr hcon.1) (sub_nonneg.mpr e2.le)]
-  have hABZ : s * Z ((m + 1 : ℕ) : ZMod (m + n + 2)) < s * Z (m : ZMod (m + n + 2)) := by
-    rw [hZM, hZ1 m le_rfl]; exact hPM
+    set j := m + n + 2 - l with hj
+    have hj1 : 1 ≤ j := by omega
+    have hjn : j < n := by omega
+    rw [hZ2 l (by omega) h2, hZ2 (l - 1) (by omega) (by omega),
+      show m + n + 2 - (l - 1) = j + 1 by omega]
+    have hnext : Z ((l + 1 : ℕ) : ZMod (m + n + 2)) = dz (j - 1) := by
+      rcases Nat.lt_or_ge l (m + n + 1) with hl' | hl'
+      · rw [hZ2 (l + 1) (by omega) (by omega), show m + n + 2 - (l + 1) = j - 1 by omega]
+      · rw [show l + 1 = m + n + 2 by omega, hZk, show j - 1 = 0 by omega]
+    rw [hnext]
+    have hc := coords2 (j - 1) (by omega) j hjn
+      (ne2 _ _ (by omega) (by omega) (by omega)) (ne2 _ _ (by omega) (by omega) (by omega))
+    have e1 := hcbm j (j + 1) (by omega) (by omega)
+    have e2 := hcbm (j - 1) j (by omega) (by omega)
+    by_contra hcon
+    push Not at hcon
+    rw [max_le_iff] at hcon
+    nlinarith [mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.mpr e1.le) (sub_nonpos.mpr hcon.2),
+      mul_nonneg (sub_nonneg.mpr hcon.1) (sub_nonneg.mpr e2.le)]
+  have hez : (ez : ℝ³) ≠ 0 := by
+    intro h; have := congrArg (fun x : ℝ³ => x 2) h; simp [ez] at this
+  refine ⟨Z, hZ1, hZM, hZ2, hZk, hconcZ, hconvZ, fun P hP hsmul hloc hZP => ?_⟩
+  exact isRupert_of_tilted_localMax V ez v hez (k := m + n + 2) (by omega) x hxV hcyc hrest s hs
+    P hP (fun z c hc hz => hsmul z c hc hz)
+    (by rw [show (fun i => ⟪x i, ez⟫) = Z from funext hdepth]; exact hZP) hloc
+
+set_option maxHeartbeats 4000000 in
+/-- **Lemma T in the oblique frame, general mixed tilt, with a middle vertex.**  The cycle is
+`C1 0, …, C1 m, M, C2 n, …, C2 1` (then back to the apex).  The segments `C1 m → M` and
+`M → C2 n` replace the far edge: their tests are the hypotheses `TiltOK` of `hVc`.  The
+depths satisfy `s z_M < s z_P` and either `s z_Q < s z_M`, or `s z_Q` below its chain predecessor
+`s dz (n - 1)` (then `M` and `Q` may tie in depth, as in the rectangle of
+FEWER-FACES-PROOFS.md Proposition 24.12: the unimodality criterion only needs `Q` not to be a
+local maximum). -/
+theorem isRupert_triShadow_mid (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n : ℕ}
+    (hm : 1 ≤ m) (hn : 1 ≤ n) (s : ℝ) (hs : s = 1 ∨ s = -1) {α β : ℝ} (hα : 0 < α)
+    (hβ : 0 < β) (ca cz cb dz : ℕ → ℝ)
+    (hca0 : ca 0 = 0) (hcb0 : cb 0 = 0) (hdz0 : dz 0 = cz 0)
+    (hca : ∀ l, l < m → ca l < ca (l + 1)) (hcb : ∀ l, l < n → cb l < cb (l + 1))
+    (V : Finset ℝ³) (aM bM zM : ℝ) (hMV : oblPt O r1 r2 aM bM zM ∈ V)
+    (hM1 : ∀ l, l ≤ m → oblPt O r1 r2 aM bM zM ≠ oblPt O r1 r2 (ca l) 0 (cz l))
+    (hM2 : ∀ l, l ≤ n → oblPt O r1 r2 aM bM zM ≠ oblPt O r1 r2 0 (cb l) (dz l))
+    (hC1V : ∀ l, l ≤ m → oblPt O r1 r2 (ca l) 0 (cz l) ∈ V)
+    (hC2V : ∀ l, l ≤ n → oblPt O r1 r2 0 (cb l) (dz l) ∈ V)
+    (hVc : ∀ y ∈ V, ∃ a b z, y = oblPt O r1 r2 a b z ∧ 0 ≤ a ∧ 0 ≤ b ∧
+      (TiltOK (ca m) 0 (cz m) aM bM zM a b z (-s * α) (s * β) ∨
+        y = oblPt O r1 r2 (ca m) 0 (cz m) ∨ y = oblPt O r1 r2 aM bM zM) ∧
+      (TiltOK aM bM zM 0 (cb n) (dz n) a b z (-s * α) (s * β) ∨
+        y = oblPt O r1 r2 aM bM zM ∨ y = oblPt O r1 r2 0 (cb n) (dz n)) ∧
+      (b = 0 → ∀ l, l < m → y ≠ oblPt O r1 r2 (ca l) 0 (cz l) →
+        y ≠ oblPt O r1 r2 (ca (l + 1)) 0 (cz (l + 1)) →
+        s * ((ca (l + 1) - ca l) * (z - cz l) - (cz (l + 1) - cz l) * (a - ca l)) < 0) ∧
+      (a = 0 → ∀ l, l < n → y ≠ oblPt O r1 r2 0 (cb (l + 1)) (dz (l + 1)) →
+        y ≠ oblPt O r1 r2 0 (cb l) (dz l) →
+        s * ((cb l - cb (l + 1)) * (z - dz (l + 1)) - (dz l - dz (l + 1)) * (b - cb (l + 1))) < 0))
+    (hPM : s * zM < s * cz m)
+    (hMQ : s * dz n < s * zM ∨ s * dz n < s * dz (n - 1)) : IsRupert V := by
+  obtain ⟨Z, hZ1, hZM, hZ2, hZk, hconcZ, hconvZ, fin⟩ := triShadow_mid_core O r1 r2 hρ
+    (K := m + n + 2) rfl hm hn s hs hα hβ ca cz cb dz hca0 hcb0 hdz0 hca hcb V aM bM zM hMV hM1 hM2
+    hC1V hC2V hVc
+  -- the far end `Q` of the second chain: below the middle vertex, or below its predecessor
+  have hQ : s * Z ((m + 2 : ℕ) : ZMod (m + n + 2)) <
+      max (s * Z ((m + 1 : ℕ) : ZMod (m + n + 2))) (s * Z ((m + 3 : ℕ) : ZMod (m + n + 2))) := by
+    rw [hZ2 (m + 2) le_rfl (by omega), show m + n + 2 - (m + 2) = n by omega, hZM]
+    rcases hMQ with hMQ | hMQ
+    · exact lt_max_of_lt_left hMQ
+    · refine lt_max_of_lt_right ?_
+      have hnext : Z ((m + 3 : ℕ) : ZMod (m + n + 2)) = dz (n - 1) := by
+        rcases Nat.lt_or_ge 1 n with hn1 | hn1
+        · rw [hZ2 (m + 3) (by omega) (by omega), show m + n + 2 - (m + 3) = n - 1 by omega]
+        · rw [show m + 3 = m + n + 2 by omega, hZk, show n - 1 = 0 by omega]
+      rw [hnext]; exact hMQ
   have hT : TriSeq m (n + 1) s Z := by
-    refine ⟨fun l hl => ?_, fun l hl => ?_, hABZ⟩
+    refine ⟨fun l hl => ?_, fun l hl => ?_, ?_⟩
     · obtain ⟨h1, h2⟩ := Finset.mem_Ioo.mp hl
       exact min_lt_iff.mp (hconcZ l (by omega) h2)
     · obtain ⟨h1, h2⟩ := Finset.mem_Icc.mp hl
-      exact lt_max_iff.mp (hconvZ l h1 h2)
-  have hez : (ez : ℝ³) ≠ 0 := by
-    intro h; have := congrArg (fun x : ℝ³ => x 2) h; simp [ez] at this
-  exact isRupert_of_tilted_localMax V ez v hez (k := m + n + 2) (by omega) x hxV hcyc hrest s hs
-    (TriSeq m (n + 1) s) (isOpen_triSeq m (n + 1) s) (fun z c hc hz => triSeq_smul hc hz)
-    (by rw [show (fun i => ⟪x i, ez⟫) = Z from funext hdepth]; exact hT)
-    (fun z hz => triSeq_localMax hm (by omega) hz)
+      rcases Nat.eq_or_lt_of_le h1 with rfl | h1
+      · exact lt_max_iff.mp hQ
+      · exact lt_max_iff.mp (hconvZ l h1 h2)
+    · rw [hZM, hZ1 m le_rfl]; exact hPM
+  exact fin (TriSeq m (n + 1) s) (isOpen_triSeq m (n + 1) s) (fun z c hc hz => triSeq_smul hc hz)
+    (fun z hz => triSeq_localMax hm (by omega) hz) hT
 
 end Minimality
 
