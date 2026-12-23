@@ -65,7 +65,9 @@ theorem extreme : (convexHull ℝ (vertices : Set E4)).extremePoints ℝ = verti
     (convex_closedBall (0 : E4) 2)
   refine Set.Subset.antisymm extremePoints_convexHull_subset ?_
   intro x hx
-  have e := StrictConvexSpace.sphere_subset_extremePoints_closedBall _ _ (sphere hx)
+  have hs := sphere hx
+  rw [← frontier_closedBall (0 : E4) two_ne_zero, frontier, Metric.closure_closedBall] at hs
+  have e := (strictConvex_closedBall ℝ (0 : E4) 2).sdiff_interior_subset_extremePoints hs
   exact ⟨subset_convexHull ℝ _ hx,fun _ hy _ hz => e.2 (sub hy) (sub hz)⟩
 
 theorem six_point_counterexample :
