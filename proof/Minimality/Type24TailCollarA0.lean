@@ -468,141 +468,31 @@ private theorem T412_rho_sig_nonneg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 
 
 /-! ### 1. `g6`-free `s0Open_of_TH'` -/
 
-/-- **`g6`-free `s0Open_of_TH'`:** replaces `hg6` (and internal `hs1 : 1 ≤ s`) with
-`hK` (`0 < c3 - c4 + t * Delta`) and `hLa` (`0 < t * PhiA + S * (c3 - c4)`). -/
-theorem s0Open_of_TH' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
-    {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hg1 : F.f 4 (x 3) ≤ F.f 4 (x 2)) (hg3 : F.f 6 (x 6) ≤ F.f 6 (x 4))
-    (hg5 : F.f 2 (x 3) ≤ F.f 2 (x 6))
-    (hPhiA : 0 ≤ PhiA (frameY x 1 0 2 6)) (hPhiB : 0 ≤ PhiB (frameY x 1 0 2 6))
-    (hK : let Y := frameY x 1 0 2 6
-      0 < (Y 3 2 - Y 4 2) + t * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 1 - Y 0]).det)
-    (hLa : let Y := frameY x 1 0 2 6
-      0 < t * PhiA Y + (Y 3 1 + Y 3 2 - 1) * (Y 3 2 - Y 4 2)) :
-    let Y := frameY x 1 0 2 6
-    S0Open Y (q0_3_TH Y) (s0_3_TH Y) (q0_412_TH Y) (s0_412_TH Y s) := by
-  intro Y
-  have hE := frameE_det_ne_of_fac F
-  have Y0 : Y 0 = ![1, 0, 0] := frameY_0 hE
-  have Y1 : Y 1 = ![0, 0, 0] := frameY_1
-  have Y2 : Y 2 = ![0, 1, 0] := frameY_2 hE
-  have Y6 : Y 6 = ![0, 0, 1] := frameY_6 hE
-  have hy3 := frameY_hx3 hx3
-  have h3c : ∀ k : Fin 3, Y 3 k = Y 0 k + s * (Y 4 k - Y 0 k) + t * (Y 5 k - Y 0 k) := by
-    intro k; have hk := congrArg (fun v => v k) hy3
-    simp only [Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul] at hk; linarith
-  have hc34_eq : Y 3 2 - Y 4 2 = (s - 1) * Y 4 2 + t * Y 5 2 := by
-    have h := h3c 2
-    rw [Y0] at h
-    simp only [Matrix.cons_val] at h
-    linarith
-  have ht1 : 1 ≤ t := t_ge_one F hC hs ht hx3 hg1 hg3
-  have hb3 : 1 < Y 3 1 := by
-    have := b3_gt_one F hC hg1
-    have heq := frameY_eq_obl hE 3
-    have hc := congrArg (fun v => v 1) heq
-    simpa [Y] using hc.symm ▸ this
-  have hc3 : 1 < Y 3 2 := by
-    have := c3_gt_one F hC hg5
-    have heq := frameY_eq_obl hE 3
-    have hc := congrArg (fun v => v 2) heq
-    simpa [Y] using hc.symm ▸ this
-  have ha3 : 0 < Y 3 0 := coord_pos_2 F 3 (Or.inl rfl)
-  have hb4 : 0 < Y 4 1 := coord_pos_1 F 4 (Or.inr (Or.inl rfl))
-  have hc4 : 0 < Y 4 2 := coord_pos_0 F 4 (Or.inr (Or.inl rfl))
-  have hb5 : 0 < Y 5 1 := coord_pos_1 F 5 (Or.inr (Or.inr rfl))
-  have hc5 : 0 < Y 5 2 := coord_pos_0 F 5 (Or.inr (Or.inr rfl))
-  have hd0345_1 : 0 < (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 1 - Y 0]).det := d0345_pos F 1 (Or.inl rfl)
-  have hd236_1 : 0 < (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 1 - Y 2]).det := d236_pos F 1 (Or.inr (Or.inl rfl))
-  have hg1d := g1_det_nonneg F hg1
-  have hg5d := g5_det_nonneg F hg5
-  -- 1. T3 r34v1: t * PhiA + (Y 3 1 + Y 3 2 - 1) * (Y 3 2 - Y 4 2) > 0
-  have hr34v1 : 0 ≤ (Matrix.of ![Y 4 - Y 3, Y 1 - Y 3, rho3 Y]).det := by
-    have hid : (Matrix.of ![Y 4 - Y 3, Y 1 - Y 3, rho3 Y]).det =
-        t * PhiA Y + (Y 3 1 + Y 3 2 - 1) * ((s - 1) * Y 4 2 + t * Y 5 2) := by
-      rw [rho3_eq Y Y0 Y1 Y2 Y6]
-      dsimp only [PhiA]; rw [Y0, Y1, Y2, Y6]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-        Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, h3c, Y0]
-      ring
-    rw [hid, ← hc34_eq]
-    exact hLa.le
-  -- 2. T3 r40v6
-  have hr40v6 : 0 ≤ (Matrix.of ![Y 0 - Y 4, Y 6 - Y 4, rho3 Y]).det := by
-    have hg1' : 0 ≤ (Y 3 1 - 1) * (Y 4 0 + Y 4 2 - 1) - Y 4 1 * (Y 3 0 + Y 3 2) := by
-      have hg1d' : 0 ≤ -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det := hg1d
-      rw [Y0, Y2, Y6] at hg1d'
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-        Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply] at hg1d'
-      linarith
-    have ha4c4 : 0 < Y 4 0 + Y 4 2 - 1 := by
-      have hpos : 0 < Y 4 1 * (Y 3 0 + Y 3 2) := mul_pos hb4 (by linarith)
-      nlinarith
-    have hid : (Matrix.of ![Y 0 - Y 4, Y 6 - Y 4, rho3 Y]).det =
-        ((Y 3 1 - 1) * (Y 4 0 + Y 4 2 - 1) - Y 4 1 * (Y 3 0 + Y 3 2)) +
-        Y 3 2 * (Y 4 0 + Y 4 2 - 1) + Y 4 1 * Y 3 2 := by
-      rw [rho3_eq Y Y0 Y1 Y2 Y6, Y0, Y6]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-        Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring
-    rw [hid]
-    nlinarith [mul_pos (by linarith : 0 < Y 3 2) ha4c4, mul_pos hb4 (by linarith : 0 < Y 3 2)]
-  -- 3. T3 om3: (Y 3 2 - Y 4 2) + t * d0345(1) > 0
-  have hom3 : 0 ≤ RimCell.omega (sig3 Y) (Y 3 - Y 2) (Y 4 - Y 2) := by
-    have hs3 : sig3 Y = ![1, 0, 0] := by
-      ext c; rcases z3 c with rfl | rfl | rfl <;>
-        (simp only [sig3, nu3, zmod5_add1, zmod5_add2, c3_eval, Y0, Y1, Y2, cross3,
-          Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring)
-    have hid : RimCell.omega (sig3 Y) (Y 3 - Y 2) (Y 4 - Y 2) =
-        t * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 1 - Y 0]).det + (s - 1) * Y 4 2 + t * Y 5 2 := by
-      rw [hs3, Y0, Y1, Y2]
-      simp only [RimCell.omega, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-        Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, h3c, Y0]; ring
-    rw [hid]
-    linarith [hK]
-  -- 6. T412 r05v2
-  have hr05v2 : 0 ≤ (Matrix.of ![Y 5 - Y 0, Y 2 - Y 0, rho412 Y]).det := by
-    have hg5' : 0 ≤ (Y 3 2 - 1) * (Y 5 0 + Y 5 1 - 1) - Y 5 2 * (Y 3 0 + Y 3 1) := by
-      have hg5d' : 0 ≤ (Matrix.of ![Y 2 - Y 0, Y 5 - Y 0, Y 6 - Y 3]).det := hg5d
-      rw [Y0, Y2, Y6] at hg5d'
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-        Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply] at hg5d'
-      linarith
-    have ha5b5 : 0 < Y 5 0 + Y 5 1 - 1 := by
-      have hpos : 0 < Y 5 2 * (Y 3 0 + Y 3 1) := mul_pos hc5 (by linarith)
-      nlinarith
-    have hid : (Matrix.of ![Y 5 - Y 0, Y 2 - Y 0, rho412 Y]).det =
-        ((Y 3 2 - 1) * (Y 5 0 + Y 5 1 - 1) - Y 5 2 * (Y 3 0 + Y 3 1)) +
-        Y 3 1 * (Y 5 0 + Y 5 1 - 1) + Y 5 2 * Y 3 1 := by
-      rw [rho412_eq Y Y0 Y1 Y2 Y6, Y0, Y2]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-        Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring
-    rw [hid]
-    nlinarith [mul_pos (by linarith : 0 < Y 3 1) ha5b5, mul_pos hc5 (by linarith : 0 < Y 3 1)]
-  -- 7. T412 r53v1
-  have hr53v1 : 0 ≤ (Matrix.of ![Y 3 - Y 5, Y 1 - Y 5, rho412 Y]).det := by
-    have hid : (Matrix.of ![Y 3 - Y 5, Y 1 - Y 5, rho412 Y]).det =
-        s * PhiB Y + (Y 3 1 + Y 3 2 - 1) * (s * Y 4 1 + (t - 1) * Y 5 1) := by
-      rw [rho412_eq Y Y0 Y1 Y2 Y6]
-      dsimp only [PhiB]; rw [Y0, Y1, Y2, Y6]
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-        Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, h3c, Y0]
-      ring
-    rw [hid]
-    have h1 : 0 ≤ s * PhiB Y := mul_nonneg hs.le hPhiB
-    have h2 : 0 ≤ (Y 3 1 + Y 3 2 - 1) * (s * Y 4 1 + (t - 1) * Y 5 1) :=
-      mul_nonneg (by linarith) (add_nonneg (mul_nonneg hs.le hb4.le) (mul_nonneg (by linarith) hb5.le))
-    linarith
-  -- Strict witnesses via strictPerturb_pos
-  have hT3 := T3_rho_sig_nonneg F hC ht hx3 hg5 hPhiA hr34v1 hr40v6 hom3
-  have hT412 := T412_rho_sig_nonneg F hC hs hx3 hg1 hPhiB hr05v2 hr53v1
-  have hst1 : 0 < s + t - 1 := s_add_t_gt_one F hx3
-  have hd0345_2 : 0 < (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 2 - Y 0]).det := d0345_pos F 2 (Or.inr (Or.inl rfl))
-  have hd0345_6 : 0 < (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 6 - Y 0]).det := d0345_pos F 6 (Or.inr (Or.inr rfl))
-  have hd236_0 : 0 < (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 0 - Y 2]).det := d236_pos F 0 (Or.inl rfl)
-  have hd236_4 : 0 < (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 4 - Y 2]).det := d236_pos F 4 (Or.inr (Or.inr (Or.inl rfl)))
-  have hd236_5 : 0 < (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 5 - Y 2]).det := d236_pos F 5 (Or.inr (Or.inr (Or.inr rfl)))
-  have hds412 : 0 < ds412 Y := ds412_pos' F hs hx3
+set_option linter.unusedVariables false in
+/-- The perturbed `T3` rows are strictly positive for the direction `q0_3_TH`. -/
+private lemma a0_q0_3 {x : Fin 7 → ℝ³} {s t : ℝ} (hs : 0 < s) (ht : 0 < t) (ht1 : 1 ≤ t)
+    (hT3 : (∀ (i : ZMod 5) (w : Fin 7), w ≠ c3 i → w ≠ c3 (i + 1) → 0 ≤ (Matrix.of ![frameY x 1 0 2
+      6 (c3 (i + 1)) - frameY x 1 0 2 6 (c3 i), frameY x 1 0 2 6 w - frameY x 1 0 2 6 (c3 i), rho3
+      (frameY x 1 0 2 6)]).det) ∧ ∀ (i : ZMod 5), 0 ≤ omega (sig3 (frameY x 1 0 2 6)) (frameY x 1 0
+      2 6 (c3 (i + 1)) - frameY x 1 0 2 6 (c3 i)) (frameY x 1 0 2 6 (c3 (i + 2)) - frameY x 1 0 2 6
+      (c3 i))) :
+    let Y : Fin 7 → Fin 3 → ℝ := frameY x 1 0 2 6
+    ∀ (hLa : let Y := frameY x 1 0 2 6; 0 < t * PhiA Y + (Y 3 1 + Y 3 2 - 1) * (Y 3 2 - Y 4 2))
+      (Y0 : Y 0 = ![1, 0, 0]) (Y1 : Y 1 = ![0, 0, 0]) (Y2 : Y 2 = ![0, 1, 0])
+      (Y6 : Y 6 = ![0, 0, 1])
+      (h3c : ∀ (k : Fin 3), Y 3 k = Y 0 k + s * (Y 4 k - Y 0 k) + t * (Y 5 k - Y 0 k))
+      (hc34_eq : Y 3 2 - Y 4 2 = (s - 1) * Y 4 2 + t * Y 5 2) (hb3 : 1 < Y 3 1) (hc3 : 1 < Y 3 2)
+      (ha3 : 0 < Y 3 0) (hb4 : 0 < Y 4 1) (hc4 : 0 < Y 4 2) (hc5 : 0 < Y 5 2)
+      (hd236_1 : 0 < (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 1 - Y 2]).det)
+      (hg1d : have Y := frameY x 1 0 2 6; 0 ≤ -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det)
+      (hd0345_6 : 0 < (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 6 - Y 0]).det)
+      (hd236_0 : 0 < (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 0 - Y 2]).det)
+      (hd236_4 : 0 < (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 4 - Y 2]).det)
+      (hd236_5 : 0 < (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 5 - Y 2]).det),
+    ∀ (i : ZMod 5) (w : Fin 7), w ≠ c3 i → w ≠ c3 (i + 1) → 0 < (Matrix.of ![Y (c3 (i + 1)) - Y (c3
+      i), Y w - Y (c3 i), q0_3_TH Y]).det := by
+  intro Y hLa Y0 Y1 Y2 Y6 h3c hc34_eq hb3 hc3 ha3 hb4 hc4 hc5 hd236_1 hg1d hd0345_6 hd236_0 hd236_4
+    hd236_5
   have hq0_3 : ∀ i : ZMod 5, ∀ w : Fin 7, w ≠ c3 i → w ≠ c3 (i + 1) →
       0 < (Matrix.of ![Y (c3 (i + 1)) - Y (c3 i), Y w - Y (c3 i), q0_3_TH Y]).det := by
     intro i w hw0 hw1
@@ -747,6 +637,26 @@ theorem s0Open_of_TH' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarI
             Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring_nf
           nlinarith [mul_pos (by linarith : 0 < Y 3 2) ha4c4, mul_pos hb4 (by linarith : 0 < Y 3 2)])
       (i, w) hmem
+  exact hq0_3
+
+set_option linter.unusedVariables false in
+/-- The perturbed `T3` turning signs are strictly positive for the direction `s0_3_TH`. -/
+private lemma a0_s0_3 {x : Fin 7 → ℝ³} (s : ℝ) {t : ℝ} (ht : 0 < t)
+    (hT3 : (∀ (i : ZMod 5) (w : Fin 7), w ≠ c3 i → w ≠ c3 (i + 1) → 0 ≤ (Matrix.of ![frameY x 1 0 2
+      6 (c3 (i + 1)) - frameY x 1 0 2 6 (c3 i), frameY x 1 0 2 6 w - frameY x 1 0 2 6 (c3 i), rho3
+      (frameY x 1 0 2 6)]).det) ∧ ∀ (i : ZMod 5), 0 ≤ omega (sig3 (frameY x 1 0 2 6)) (frameY x 1 0
+      2 6 (c3 (i + 1)) - frameY x 1 0 2 6 (c3 i)) (frameY x 1 0 2 6 (c3 (i + 2)) - frameY x 1 0 2 6
+      (c3 i))) :
+    let Y : Fin 7 → Fin 3 → ℝ := frameY x 1 0 2 6
+    ∀ (hK : let Y := frameY x 1 0 2 6; 0 < Y 3 2 - Y 4 2 + t * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y
+        1 - Y 0]).det) (Y0 : Y 0 = ![1, 0, 0]) (Y1 : Y 1 = ![0, 0, 0]) (Y2 : Y 2 = ![0, 1, 0])
+      (Y6 : Y 6 = ![0, 0, 1])
+      (h3c : ∀ (k : Fin 3), Y 3 k = Y 0 k + s * (Y 4 k - Y 0 k) + t * (Y 5 k - Y 0 k))
+      (hc34_eq : Y 3 2 - Y 4 2 = (s - 1) * Y 4 2 + t * Y 5 2) (hc3 : 1 < Y 3 2) (hb4 : 0 < Y 4 1)
+      (hd0345_1 : 0 < (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 1 - Y 0]).det),
+    ∀ (i : ZMod 5), 0 < omega (s0_3_TH Y) (Y (c3 (i + 1)) - Y (c3 i)) (Y (c3 (i + 2)) - Y (c3 i)) :=
+      by
+  intro Y hK Y0 Y1 Y2 Y6 h3c hc34_eq hc3 hb4 hd0345_1
   have hs0_3 : ∀ i : ZMod 5, 0 < RimCell.omega (s0_3_TH Y) (Y (c3 (i + 1)) - Y (c3 i))
       (Y (c3 (i + 2)) - Y (c3 i)) := by
     intro i
@@ -784,6 +694,34 @@ theorem s0Open_of_TH' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarI
         · rw [Y0, Y1, Y6]; simp only [RimCell.omega, Matrix.det_fin_three, Matrix.of_apply,
             Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring_nf; exact hb4)
       i (Finset.mem_univ _)
+  exact hs0_3
+
+set_option linter.unusedVariables false in
+/-- The perturbed `T412` rows are strictly positive for the direction `q0_412_TH`. -/
+private lemma a0_q0_412 {x : Fin 7 → ℝ³} {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (hs : 0 < s)
+    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hPhiB : 0 ≤ PhiB (frameY x 1 0 2 6))
+    (ht1 : 1 ≤ t)
+    (hT412 : (∀ (i : ZMod 4) (w : Fin 7), w ≠ c412 i → w ≠ c412 (i + 1) → 0 ≤ (Matrix.of ![frameY x
+      1 0 2 6 (c412 (i + 1)) - frameY x 1 0 2 6 (c412 i), frameY x 1 0 2 6 w - frameY x 1 0 2 6
+      (c412 i), rho412 (frameY x 1 0 2 6)]).det) ∧ ∀ (i : ZMod 4), 0 ≤ omega (sig412 (frameY x 1 0 2
+      6)) (frameY x 1 0 2 6 (c412 (i + 1)) - frameY x 1 0 2 6 (c412 i)) (frameY x 1 0 2 6 (c412 (i +
+      2)) - frameY x 1 0 2 6 (c412 i))) :
+    let Y : Fin 7 → Fin 3 → ℝ := frameY x 1 0 2 6
+    ∀ (Y0 : Y 0 = ![1, 0, 0]) (Y1 : Y 1 = ![0, 0, 0]) (Y2 : Y 2 = ![0, 1, 0])
+      (Y6 : Y 6 = ![0, 0, 1])
+      (h3c : ∀ (k : Fin 3), Y 3 k = Y 0 k + s * (Y 4 k - Y 0 k) + t * (Y 5 k - Y 0 k))
+      (hb3 : 1 < Y 3 1) (hc3 : 1 < Y 3 2) (ha3 : 0 < Y 3 0) (hb4 : 0 < Y 4 1) (hb5 : 0 < Y 5 1)
+      (hc5 : 0 < Y 5 2) (hd0345_1 : 0 < (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 1 - Y 0]).det)
+      (hd236_1 : 0 < (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 1 - Y 2]).det)
+      (hg5d : have Y := frameY x 1 0 2 6; 0 ≤ (Matrix.of ![Y 2 - Y 0, Y 5 - Y 0, Y 6 - Y 3]).det)
+      (hd0345_2 : 0 < (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 2 - Y 0]).det)
+      (hd236_0 : 0 < (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 0 - Y 2]).det)
+      (hd236_4 : 0 < (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 4 - Y 2]).det)
+      (hd236_5 : 0 < (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 5 - Y 2]).det),
+    ∀ (i : ZMod 4) (w : Fin 7), w ≠ c412 i → w ≠ c412 (i + 1) → 0 < (Matrix.of ![Y (c412 (i + 1)) -
+      Y (c412 i), Y w - Y (c412 i), q0_412_TH Y]).det := by
+  intro Y Y0 Y1 Y2 Y6 h3c hb3 hc3 ha3 hb4 hb5 hc5 hd0345_1 hd236_1 hg5d hd0345_2 hd236_0 hd236_4
+    hd236_5
   have hq0_412 : ∀ i : ZMod 4, ∀ w : Fin 7, w ≠ c412 i → w ≠ c412 (i + 1) →
       0 < (Matrix.of ![Y (c412 (i + 1)) - Y (c412 i), Y w - Y (c412 i), q0_412_TH Y]).det := by
     intro i w hw0 hw1
@@ -955,6 +893,22 @@ theorem s0Open_of_TH' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarI
           rw [hid]; exact mul_pos hb5 (by linarith only [ha3, hb3, hc3])
         · exact absurd rfl h1)
       (i, w) hmem
+  exact hq0_412
+
+set_option linter.unusedVariables false in
+/-- The perturbed `T412` turning signs are strictly positive for the direction `s0_412_TH`. -/
+private lemma a0_s0_412 {x : Fin 7 → ℝ³} {s t : ℝ} (hs : 0 < s) (ht : 0 < t) (ht1 : 1 ≤ t)
+    (hT412 : (∀ (i : ZMod 4) (w : Fin 7), w ≠ c412 i → w ≠ c412 (i + 1) → 0 ≤ (Matrix.of ![frameY x
+      1 0 2 6 (c412 (i + 1)) - frameY x 1 0 2 6 (c412 i), frameY x 1 0 2 6 w - frameY x 1 0 2 6
+      (c412 i), rho412 (frameY x 1 0 2 6)]).det) ∧ ∀ (i : ZMod 4), 0 ≤ omega (sig412 (frameY x 1 0 2
+      6)) (frameY x 1 0 2 6 (c412 (i + 1)) - frameY x 1 0 2 6 (c412 i)) (frameY x 1 0 2 6 (c412 (i +
+      2)) - frameY x 1 0 2 6 (c412 i))) :
+    let Y : Fin 7 → Fin 3 → ℝ := frameY x 1 0 2 6
+    ∀ (h3c : ∀ (k : Fin 3), Y 3 k = Y 0 k + s * (Y 4 k - Y 0 k) + t * (Y 5 k - Y 0 k))
+      (hd0345_6 : 0 < (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 6 - Y 0]).det) (hds412 : 0 < ds412 Y),
+    ∀ (i : ZMod 4), 0 < omega (s0_412_TH Y s) (Y (c412 (i + 1)) - Y (c412 i)) (Y (c412 (i + 2)) - Y
+      (c412 i)) := by
+  intro Y h3c hd0345_6 hds412
   have hs0_412 : ∀ i : ZMod 4, 0 < RimCell.omega (s0_412_TH Y s) (Y (c412 (i + 1)) - Y (c412 i))
       (Y (c412 (i + 2)) - Y (c412 i)) := by
     intro i
@@ -992,6 +946,153 @@ theorem s0Open_of_TH' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarI
               Pi.smul_apply, smul_eq_mul, Pi.sub_apply, h3c]; ring
           rw [hid]; exact hd0345_6)
       i (Finset.mem_univ _)
+  exact hs0_412
+
+/-- **`g6`-free `s0Open_of_TH'`:** replaces `hg6` (and internal `hs1 : 1 ≤ s`) with
+`hK` (`0 < c3 - c4 + t * Delta`) and `hLa` (`0 < t * PhiA + S * (c3 - c4)`). -/
+theorem s0Open_of_TH' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
+    {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
+    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
+    (hg1 : F.f 4 (x 3) ≤ F.f 4 (x 2)) (hg3 : F.f 6 (x 6) ≤ F.f 6 (x 4))
+    (hg5 : F.f 2 (x 3) ≤ F.f 2 (x 6))
+    (hPhiA : 0 ≤ PhiA (frameY x 1 0 2 6)) (hPhiB : 0 ≤ PhiB (frameY x 1 0 2 6))
+    (hK : let Y := frameY x 1 0 2 6
+      0 < (Y 3 2 - Y 4 2) + t * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 1 - Y 0]).det)
+    (hLa : let Y := frameY x 1 0 2 6
+      0 < t * PhiA Y + (Y 3 1 + Y 3 2 - 1) * (Y 3 2 - Y 4 2)) :
+    let Y := frameY x 1 0 2 6
+    S0Open Y (q0_3_TH Y) (s0_3_TH Y) (q0_412_TH Y) (s0_412_TH Y s) := by
+  intro Y
+  have hE := frameE_det_ne_of_fac F
+  have Y0 : Y 0 = ![1, 0, 0] := frameY_0 hE
+  have Y1 : Y 1 = ![0, 0, 0] := frameY_1
+  have Y2 : Y 2 = ![0, 1, 0] := frameY_2 hE
+  have Y6 : Y 6 = ![0, 0, 1] := frameY_6 hE
+  have hy3 := frameY_hx3 hx3
+  have h3c : ∀ k : Fin 3, Y 3 k = Y 0 k + s * (Y 4 k - Y 0 k) + t * (Y 5 k - Y 0 k) := by
+    intro k; have hk := congrArg (fun v => v k) hy3
+    simp only [Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul] at hk; linarith
+  have hc34_eq : Y 3 2 - Y 4 2 = (s - 1) * Y 4 2 + t * Y 5 2 := by
+    have h := h3c 2
+    rw [Y0] at h
+    simp only [Matrix.cons_val] at h
+    linarith
+  have ht1 : 1 ≤ t := t_ge_one F hC hs ht hx3 hg1 hg3
+  have hb3 : 1 < Y 3 1 := by
+    have := b3_gt_one F hC hg1
+    have heq := frameY_eq_obl hE 3
+    have hc := congrArg (fun v => v 1) heq
+    simpa [Y] using hc.symm ▸ this
+  have hc3 : 1 < Y 3 2 := by
+    have := c3_gt_one F hC hg5
+    have heq := frameY_eq_obl hE 3
+    have hc := congrArg (fun v => v 2) heq
+    simpa [Y] using hc.symm ▸ this
+  have ha3 : 0 < Y 3 0 := coord_pos_2 F 3 (Or.inl rfl)
+  have hb4 : 0 < Y 4 1 := coord_pos_1 F 4 (Or.inr (Or.inl rfl))
+  have hc4 : 0 < Y 4 2 := coord_pos_0 F 4 (Or.inr (Or.inl rfl))
+  have hb5 : 0 < Y 5 1 := coord_pos_1 F 5 (Or.inr (Or.inr rfl))
+  have hc5 : 0 < Y 5 2 := coord_pos_0 F 5 (Or.inr (Or.inr rfl))
+  have hd0345_1 : 0 < (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 1 - Y 0]).det := d0345_pos F 1 (Or.inl rfl)
+  have hd236_1 : 0 < (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 1 - Y 2]).det := d236_pos F 1 (Or.inr (Or.inl rfl))
+  have hg1d := g1_det_nonneg F hg1
+  have hg5d := g5_det_nonneg F hg5
+  -- 1. T3 r34v1: t * PhiA + (Y 3 1 + Y 3 2 - 1) * (Y 3 2 - Y 4 2) > 0
+  have hr34v1 : 0 ≤ (Matrix.of ![Y 4 - Y 3, Y 1 - Y 3, rho3 Y]).det := by
+    have hid : (Matrix.of ![Y 4 - Y 3, Y 1 - Y 3, rho3 Y]).det =
+        t * PhiA Y + (Y 3 1 + Y 3 2 - 1) * ((s - 1) * Y 4 2 + t * Y 5 2) := by
+      rw [rho3_eq Y Y0 Y1 Y2 Y6]
+      dsimp only [PhiA]; rw [Y0, Y1, Y2, Y6]
+      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
+        Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, h3c, Y0]
+      ring
+    rw [hid, ← hc34_eq]
+    exact hLa.le
+  -- 2. T3 r40v6
+  have hr40v6 : 0 ≤ (Matrix.of ![Y 0 - Y 4, Y 6 - Y 4, rho3 Y]).det := by
+    have hg1' : 0 ≤ (Y 3 1 - 1) * (Y 4 0 + Y 4 2 - 1) - Y 4 1 * (Y 3 0 + Y 3 2) := by
+      have hg1d' : 0 ≤ -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det := hg1d
+      rw [Y0, Y2, Y6] at hg1d'
+      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
+        Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply] at hg1d'
+      linarith
+    have ha4c4 : 0 < Y 4 0 + Y 4 2 - 1 := by
+      have hpos : 0 < Y 4 1 * (Y 3 0 + Y 3 2) := mul_pos hb4 (by linarith)
+      nlinarith
+    have hid : (Matrix.of ![Y 0 - Y 4, Y 6 - Y 4, rho3 Y]).det =
+        ((Y 3 1 - 1) * (Y 4 0 + Y 4 2 - 1) - Y 4 1 * (Y 3 0 + Y 3 2)) +
+        Y 3 2 * (Y 4 0 + Y 4 2 - 1) + Y 4 1 * Y 3 2 := by
+      rw [rho3_eq Y Y0 Y1 Y2 Y6, Y0, Y6]
+      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
+        Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring
+    rw [hid]
+    nlinarith [mul_pos (by linarith : 0 < Y 3 2) ha4c4, mul_pos hb4 (by linarith : 0 < Y 3 2)]
+  -- 3. T3 om3: (Y 3 2 - Y 4 2) + t * d0345(1) > 0
+  have hom3 : 0 ≤ RimCell.omega (sig3 Y) (Y 3 - Y 2) (Y 4 - Y 2) := by
+    have hs3 : sig3 Y = ![1, 0, 0] := by
+      ext c; rcases z3 c with rfl | rfl | rfl <;>
+        (simp only [sig3, nu3, zmod5_add1, zmod5_add2, c3_eval, Y0, Y1, Y2, cross3,
+          Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring)
+    have hid : RimCell.omega (sig3 Y) (Y 3 - Y 2) (Y 4 - Y 2) =
+        t * (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 1 - Y 0]).det + (s - 1) * Y 4 2 + t * Y 5 2 := by
+      rw [hs3, Y0, Y1, Y2]
+      simp only [RimCell.omega, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
+        Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, h3c, Y0]; ring
+    rw [hid]
+    linarith [hK]
+  -- 6. T412 r05v2
+  have hr05v2 : 0 ≤ (Matrix.of ![Y 5 - Y 0, Y 2 - Y 0, rho412 Y]).det := by
+    have hg5' : 0 ≤ (Y 3 2 - 1) * (Y 5 0 + Y 5 1 - 1) - Y 5 2 * (Y 3 0 + Y 3 1) := by
+      have hg5d' : 0 ≤ (Matrix.of ![Y 2 - Y 0, Y 5 - Y 0, Y 6 - Y 3]).det := hg5d
+      rw [Y0, Y2, Y6] at hg5d'
+      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
+        Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply] at hg5d'
+      linarith
+    have ha5b5 : 0 < Y 5 0 + Y 5 1 - 1 := by
+      have hpos : 0 < Y 5 2 * (Y 3 0 + Y 3 1) := mul_pos hc5 (by linarith)
+      nlinarith
+    have hid : (Matrix.of ![Y 5 - Y 0, Y 2 - Y 0, rho412 Y]).det =
+        ((Y 3 2 - 1) * (Y 5 0 + Y 5 1 - 1) - Y 5 2 * (Y 3 0 + Y 3 1)) +
+        Y 3 1 * (Y 5 0 + Y 5 1 - 1) + Y 5 2 * Y 3 1 := by
+      rw [rho412_eq Y Y0 Y1 Y2 Y6, Y0, Y2]
+      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
+        Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring
+    rw [hid]
+    nlinarith [mul_pos (by linarith : 0 < Y 3 1) ha5b5, mul_pos hc5 (by linarith : 0 < Y 3 1)]
+  -- 7. T412 r53v1
+  have hr53v1 : 0 ≤ (Matrix.of ![Y 3 - Y 5, Y 1 - Y 5, rho412 Y]).det := by
+    have hid : (Matrix.of ![Y 3 - Y 5, Y 1 - Y 5, rho412 Y]).det =
+        s * PhiB Y + (Y 3 1 + Y 3 2 - 1) * (s * Y 4 1 + (t - 1) * Y 5 1) := by
+      rw [rho412_eq Y Y0 Y1 Y2 Y6]
+      dsimp only [PhiB]; rw [Y0, Y1, Y2, Y6]
+      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
+        Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, h3c, Y0]
+      ring
+    rw [hid]
+    have h1 : 0 ≤ s * PhiB Y := mul_nonneg hs.le hPhiB
+    have h2 : 0 ≤ (Y 3 1 + Y 3 2 - 1) * (s * Y 4 1 + (t - 1) * Y 5 1) :=
+      mul_nonneg (by linarith) (add_nonneg (mul_nonneg hs.le hb4.le) (mul_nonneg (by linarith) hb5.le))
+    linarith
+  -- Strict witnesses via strictPerturb_pos
+  have hT3 := T3_rho_sig_nonneg F hC ht hx3 hg5 hPhiA hr34v1 hr40v6 hom3
+  have hT412 := T412_rho_sig_nonneg F hC hs hx3 hg1 hPhiB hr05v2 hr53v1
+  have hst1 : 0 < s + t - 1 := s_add_t_gt_one F hx3
+  have hd0345_2 : 0 < (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 2 - Y 0]).det := d0345_pos F 2 (Or.inr (Or.inl rfl))
+  have hd0345_6 : 0 < (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 6 - Y 0]).det := d0345_pos F 6 (Or.inr (Or.inr rfl))
+  have hd236_0 : 0 < (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 0 - Y 2]).det := d236_pos F 0 (Or.inl rfl)
+  have hd236_4 : 0 < (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 4 - Y 2]).det := d236_pos F 4 (Or.inr (Or.inr (Or.inl rfl)))
+  have hd236_5 : 0 < (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 5 - Y 2]).det := d236_pos F 5 (Or.inr (Or.inr (Or.inr rfl)))
+  have hds412 : 0 < ds412 Y := ds412_pos' F hs hx3
+  have hq0_3 : ∀ (i : ZMod 5) (w : Fin 7), w ≠ c3 i → w ≠ c3 (i + 1) → 0 < (Matrix.of ![Y (c3 (i + 1)) - Y (c3 i), Y w - Y (c3 i), q0_3_TH Y]).det :=
+    a0_q0_3 hs ht ht1 hT3 hLa Y0 Y1 Y2 Y6 h3c hc34_eq hb3 hc3 ha3 hb4 hc4 hc5 hd236_1 hg1d hd0345_6
+      hd236_0 hd236_4 hd236_5
+  have hs0_3 : ∀ (i : ZMod 5), 0 < omega (s0_3_TH Y) (Y (c3 (i + 1)) - Y (c3 i)) (Y (c3 (i + 2)) - Y (c3 i)) :=
+    a0_s0_3 s ht hT3 hK Y0 Y1 Y2 Y6 h3c hc34_eq hc3 hb4 hd0345_1
+  have hq0_412 : ∀ (i : ZMod 4) (w : Fin 7), w ≠ c412 i → w ≠ c412 (i + 1) → 0 < (Matrix.of ![Y (c412 (i + 1)) - Y (c412 i), Y w - Y (c412 i), q0_412_TH Y]).det :=
+    a0_q0_412 F hs hx3 hPhiB ht1 hT412 Y0 Y1 Y2 Y6 h3c hb3 hc3 ha3 hb4 hb5 hc5 hd0345_1 hd236_1 hg5d
+      hd0345_2 hd236_0 hd236_4 hd236_5
+  have hs0_412 : ∀ (i : ZMod 4), 0 < omega (s0_412_TH Y s) (Y (c412 (i + 1)) - Y (c412 i)) (Y (c412 (i + 2)) - Y (c412 i)) :=
+    a0_s0_412 hs ht ht1 hT412 h3c hd0345_6 hds412
   exact ⟨hr34v1, hr40v6, hom3, hq0_3, hs0_3, hr05v2, hr53v1, hq0_412, hs0_412⟩
 
 /-! ### 2. `g6`-free `A0_core'`, `pivValid_A0_of_TH'`, and `tailA0_core'` -/

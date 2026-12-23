@@ -1080,7 +1080,7 @@ private lemma of_mu_from_ck (I : Fin 7 → ℝ) {a l w y ε lam1 lam_WN u_g c_k 
 private lemma k1_mid {a h ε R k u E f s ν w N_ D_ L_ r δ : ℝ} (hu_pos : 0 < u)
     (hε_pos : 0 < ε) (hε_lb : (326 : ℝ) / 10000 < ε) (hε_ub : ε < (42 : ℝ) / 1000)
     (ha_pos : 0 < a) (ha_lb : (224 : ℝ) / 10 < a)
-    (hk_lb : 1 ≤ k) (hk_ub : k < (1031 : ℝ) / 1000) (hh1 : h ≤ 1) (hh_pos : 0 < h) (hr : r = h * R)
+    (hk_lb : 1 ≤ k) (hk_ub : k < (1031 : ℝ) / 1000) (hh1 : h ≤ 1) (hr : r = h * R)
     (hR_ub : R < (22 : ℝ) / 10) (hs1_pos : 0 < s - 1) (hnu_neg : ν < 0)
     (hN_pos : 0 < N_) (hD_pos : 0 < D_) (hN_le_D : N_ ≤ D_) (hD_le_RN : D_ ≤ R * N_)
     (hRD_le_L : R * D_ ≤ L_) (hL_ub : L_ ≤ R * D_ + ε * (R * N_ - D_))
@@ -1390,7 +1390,7 @@ private def k1I0 (lam1 h y R z k C w x_ f ε v ν s t : ℝ) (i : Fin 7) : ℝ :
 /-- `u_g · Ival i = I0 i`: scaling between `WallQuadRow` and `WallNeedle`. -/
 private lemma k1_Ival_scale {a b h c e k s t ν w v x_ N_ D_ N_WN D_WN : ℝ}
     (hh_ne : h ≠ 0) (hck : k < c) (hs1_pos : 0 < s - 1)
-    (hu_pos : 0 < WallQuadRow.u_of c k s) (hg_pos : 0 < WallQuadRow.g_of c k)
+    (hu_pos : 0 < WallQuadRow.u_of c k s)
     (hx_def : x_ = (s - 1) * ν + WallQuadRow.E_of c e k s) (hw_def : w = v - ν)
     (hN_pos : 0 < N_)
     (hN_WN_eq : N_WN = WallQuadRow.u_of c k s ^ 2 * N_) (hD_WN_eq : D_WN = WallQuadRow.u_of c k s * D_)
@@ -1483,6 +1483,7 @@ private lemma k1_Ival_scale {a b h c e k s t ν w v x_ N_ D_ N_WN D_WN : ℝ}
   · rw [show lam1 / u_g * (g * ν + e) + t - lam1 / u_g * e = s * ν + t by rw [← hSWN]; exact hS_lam]
     field_simp [hu_g_pos.ne']; rw [hlam_mul]; ring
 
+set_option linter.unusedVariables false in
 /-- Lower bound `I0 i ≥ -ε²`. -/
 private lemma k1_I0_lb {a h c e k s t ν v w x_ y z k' : ℝ}
     (hh_pos : 0 < h) (hs1_pos : 0 < s - 1) (hs1 : 1 < s) (ht1 : t < 1)
@@ -1493,7 +1494,7 @@ private lemma k1_I0_lb {a h c e k s t ν v w x_ y z k' : ℝ}
     (hy_ge1 : 1 ≤ y) (ha_pos : 0 < a) (ha_ub : a < 28)
     (hε_pos : 0 < WallQuadRow.eps_of s) (hε_ub : WallQuadRow.eps_of s < (42 : ℝ) / 1000)
     (hz_lb1 : (969 : ℝ) / 1000 < z) (hC_le_ky : k' ≤ k * y)
-    (hAY_nn : 0 ≤ k * w - k' * x_ - WallQuadRow.f_of c e k) (hnu_neg : ν < 0) (i : Fin 7) :
+    (hAY_nn : 0 ≤ k * w - k' * x_ - WallQuadRow.f_of c e k) (i : Fin 7) :
     -(WallQuadRow.eps_of s ^ 2) ≤
       k1I0 (1 + WallQuadRow.eps_of s) h y (WallQuadRow.R_of a h s) z k k' w x_
         (WallQuadRow.f_of c e k) (WallQuadRow.eps_of s) v ν s t i := by
@@ -1648,7 +1649,7 @@ private lemma k1_I0_ub {a h c e k s t ν v w x_ y z c_k : ℝ}
     linarith only [this, hlam_le_cy]
 
 /-- Case `R ≥ 1.1`: the scalar hypotheses of the needle box. -/
-private lemma k1_hi {a k ε u R w y l D_ L_ p_ q_ : ℝ}
+private lemma k1_hi {k ε u R w y l D_ L_ p_ q_ : ℝ}
     (hk_lb : 1 ≤ k) (hk_ub : k < (1031 : ℝ) / 1000) (hΔ_lt1 : k * R - u < 1)
     (hε_ub : ε < (42 : ℝ) / 1000) (hR_hi : (11 : ℝ) / 10 ≤ R) (hR_pos : 0 < R)
     (hy_le_R : y ≤ R) (hq_lt_w : q_ < w) (hp_eq : p_ = L_ + w ^ 2)
@@ -1830,7 +1831,7 @@ private lemma k1_lo {c k s R w y l D_ L_ N_ p_ q_ : ℝ}
   exact ⟨hkyC, hE_bd, hQ_bd, hμ_mono, hgap_n⟩
 
 /-- Cauchy-Schwarz: `L - D² / N ≥ 0` for the normalized Gram entries. -/
-private lemma k1_cs {B H : ℝ³} {Y : ℝ} (hY : 0 < Y) (hN : 0 < ⟪B, B⟫ / Y) :
+private lemma k1_cs {B H : ℝ³} {Y : ℝ} (hN : 0 < ⟪B, B⟫ / Y) :
     0 ≤ ⟪H, H⟫ / Y - (⟪B, H⟫ / Y) ^ 2 / (⟪B, B⟫ / Y) := by
   have hcs := real_inner_mul_inner_self_le B H
   have h1 : (⟪B, H⟫ / Y) ^ 2 ≤ ⟪B, B⟫ / Y * (⟪H, H⟫ / Y) := by
@@ -1983,7 +1984,7 @@ theorem k1_needle_close {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.
   obtain ⟨hy_ge1, hy_le_R, hl_lb, hl_le_y, hl_ub, hl_sq, hC_le_ky, hAY_nn, hLyD⟩ :=
     k1_mid (a := a) (h := h) (ε := ε) (R := R) (k := k) (u := u) (E := E) (f := f) (s := s) (ν := ν)
       (w := w) (N_ := N_) (D_ := D_) (L_ := L_) (r := r) (δ := δ) hu_pos hε_pos hε_lb hε_ub ha_pos ha_lb
-      hk_lb hk_ub hh1 H.hh (by dsimp only [r, R, WallQuadRow.r_of, WallQuadRow.R_of]; field_simp [H.hh.ne'])
+      hk_lb hk_ub hh1 (by dsimp only [r, R, WallQuadRow.r_of, WallQuadRow.R_of]; field_simp [H.hh.ne'])
       hR_ub hs1_pos hnu_neg hN_pos hD_pos hN_le_D hD_le_RN hRD_le_L hL_ub hw_pos hw_ub' hN_le_w
       hDw_lb hfar_proj hmov_proj hOAP hz_lb.2
   have hy_lt : y < (22 : ℝ) / 10 := hy_le_R.trans_lt hR_ub
@@ -2015,12 +2016,12 @@ theorem k1_needle_close {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.
       WallNeedle.Ival a b h c e k s t lam_WN (g * ν + e) w (D_WN / N_WN) i =
       (1 / u_g) * k1I0 lam1 h y R z_val k C w x_ f ε v ν s t i :=
     fun i => k1_Ival_scale (ν := ν) (w := w) (v := v) (x_ := x_) (N_ := N_) (D_ := D_) H.hh.ne' hck
-      hs1_pos hu_pos hg_pos rfl rfl hN_pos hN_WN_eq hD_WN_eq i
+      hs1_pos hu_pos rfl rfl hN_pos hN_WN_eq hD_WN_eq i
   have hI0_lb : ∀ i : Fin 7, -(ε ^ 2) ≤ k1I0 lam1 h y R z_val k C w x_ f ε v ν s t i :=
     fun i => k1_I0_lb (a := a) (h := h) (c := c) (e := e) (k := k) (s := s) (t := t) (ν := ν)
       (v := v) (w := w) (x_ := x_) (y := y) (z := z_val) (k' := C) H.hh hs1_pos hs1 ht1 rfl rfl
       hw_pos hR_lb hR_ub hJ_pos hax1 hy_ge1 ha_pos ha_ub hε_pos hε_ub hz_lb.1 hC_le_ky hAY_nn
-      hnu_neg i
+      i
   have hμ_from_ck : ∀ {c_k : ℝ}, 1 ≤ c_k → k * y - C ≤ c_k * y →
       √(D_WN / (D_WN / N_WN + lam_WN ^ 2 * D_WN)) *
         WallNeedle.Δ_of a b h c e k s t lam_WN (g * ν + e) w (D_WN / N_WN) ≤
@@ -2040,9 +2041,9 @@ theorem k1_needle_close {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.
   rcases le_or_gt ((11 : ℝ) / 10) R with hR_hi | hR_lo
   · -- Case R ≥ 1.1: E_fac = 1, w_fac = 1.031 * √(1.042 / (1.042 + 1.031 * l^2)), μ_fac = (l + 0.091) / √22.4
     have ht_nn : 0 ≤ L_ - y * D_ := by
-      rw [← hQ_WN_eq]; exact k1_cs (B := B_WN) (H := H_) hYY_pos hN_WN_pos
+      rw [← hQ_WN_eq]; exact k1_cs (B := B_WN) (H := H_) hN_WN_pos
     obtain ⟨hkyC, hE_bd, hQ_bd', hgap_n⟩ :=
-      k1_hi (a := a) (k := k) (ε := ε) (u := u) (R := R) (w := w) (y := y) (l := l) (D_ := D_)
+      k1_hi (k := k) (ε := ε) (u := u) (R := R) (w := w) (y := y) (l := l) (D_ := D_)
         (L_ := L_) (p_ := p_) (q_ := q_) hk_lb hk_ub hΔ_lt1 hε_ub hR_hi hR_pos hy_le_R
         (by linarith only [hq_eq_wXP, hXP.1]) hp_eq hDw_lb hw_pos hRD_le_L hQ_pos hqp_pos ht_nn
         hl_sq hLyD hl_lb hl_ub

@@ -787,99 +787,38 @@ def WallA28N {x : Fin 7 → ℝ³} (N : NF29 x) : Prop :=
   (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
     -N.a0 < 28
 
+set_option linter.unusedVariables false in
 set_option maxHeartbeats 1000000 in
-/-- Inner width bound `μ_fac` (a block of `a28_needle_close`). -/
-private lemma a28n_mu :
-    ∀ (x : Fin 7 → Euc(3)),
-    ∀ (a : ℝ),
-    ∀ (b : ℝ),
-    ∀ (h : ℝ),
-    ∀ (c : ℝ),
-    ∀ (e : ℝ),
-    ∀ (k : ℝ),
-    ∀ (s : ℝ),
-    ∀ (t : ℝ),
-    ∀ (nu : ℝ),
-    ∀ (v : ℝ),
-    ∀ (w : ℝ),
-    ∀ (x_ : ℝ),
-    ∀ (Nn : ℝ),
-    ∀ (Dn : ℝ),
-    (28 ≤ a) →
-    (0 < h) →
-    (1 < s) →
-    (w = v - nu) →
-    (0 < Nn) →
-    (0 < Dn) →
-    (Nn ≤ w) →
-    (0 < w) →
-    (w ≤ 1 / a) →
-    (v ≤ 1 / a) →
-    (0 < x_) →
-    (s * nu + t ≤ v) →
-    ∀ (K : ℝ),
-    ∀ (d : ℝ),
-    ∀ (c0 : ℝ),
-    (K = max 1 k) →
-    (k < 1 ∧ K = 1 ∧ d = 79 / 1000 ∧ c0 = 201 / 1000 ∨ 1 ≤ k ∧ K ≤ 1038 / 1000 ∧ d = 11 / 1000 ∧ c0 = 160 / 1000) →
-    let YY : ℝ := ⟪x 5 - x 1, x 5 - x 1⟫
-    let X : Euc(3) := x 4 - x 1
-    let Y_v : Euc(3) := x 5 - x 1
-    let Z : Euc(3) := x 3 - x 1
-    let P : Euc(3) := x 3 - x 4
-    let g : ℝ := 1 + c - k
-    let ε : ℝ := 1 / (s - 1)
-    (ε < 79 / 1000) →
-    let u : ℝ := g * ε
-    let C : ℝ := (c - k) * ε
-    let r : ℝ := (a - h) * ε
-    let R : ℝ := r / h
-    (1 < R) →
-    (w ≤ R * x_) →
-    (1 ≤ k → k * R < u + 1) →
-    let E : ℝ := e / u
-    (x_ = (s - 1) * nu + E) →
-    (E < 1) →
-    let δ : ℝ := 1 - b - r * E
-    (0 ≤ δ) →
-    let J : ℝ := t - E
-    (0 < J) →
-    let z : ℝ := 1 - δ - r * x_ + h * w
-    (z ≤ 1 - δ) →
-    let Ay : ℝ := k * w - C * x_ - ε * E
-    let y : ℝ := Dn / Nn
-    (C - k * y < d) →
-    let lam0 : ℝ := 1 + ε
-    (r - h ≤ lam0 * z / (1 - v)) →
-    let lam : ℝ := lam0 / u
-    let l : ℝ := y * √(Nn / w)
-    let x_old : ℝ := g * nu + e
-    let B_old : Euc(3) := g • X + e • Y_v - x_old • Y_v
-    let H_old : Euc(3) := P - w • Y_v
-    let Nn_old : ℝ := ⟪B_old, B_old⟫ / YY
-    let Dn_old : ℝ := ⟪B_old, H_old⟫ / YY
-    (0 < a) →
-    (0 < ε) →
-    (0 < g) →
-    (0 < u) →
-    (0 < C) →
-    (0 < lam0) →
-    (0 < 1 - v) →
-    (1 ≤ y) →
-    (y ≤ R) →
-    (0 < y) →
-    (1 ≤ K) →
-    (y ≤ K * y) →
-    (1 ≤ K * y) →
-    (0 ≤ d) →
-    (-d * w ≤ Ay) →
-    (0 < l) →
-    (Dn_old = u * Dn) →
-    (Dn_old / Nn_old = y / u) →
-    (x_old = u * x_) →
-    let μ_fac : ℝ := (K * l + c0) / √a
-    (√(Dn_old / (Dn_old / Nn_old + lam ^ 2 * Dn_old)) * WallNeedle.Δ_of a b h c e k s t lam x_old w (Dn_old / Nn_old) ≤ μ_fac) := by
-  intro x a b h c e k s t nu v w x_ Nn Dn ha28 hh_pos hs1 hw_def hNn_pos hDn_pos hN_le_w hw_pos hw_ub hv_ub hx_pos hUY_raw K d c0 hK_def hcase YY X Y_v Z P g ε hε_lt u C r R hR1 hYT hkR_lt_u1 E hx_def hE_lt1 δ hδ_nn J hJ_pos z hz_le_1d Ay y hexc lam0 hr_h lam l x_old B_old H_old Nn_old Dn_old ha_pos hε_pos hg_pos hu_pos hC_pos hlam0_pos h1mv_pos hy_ge1 hy_le_R hy_pos hK_lo hy_le_Ky hKy_ge hd_nn hAy_lb hl_pos hDn_old hy_old hx_old μ_fac
+/-- The inner width bound: `√(D' / (D' / N' + λ² D'))` times the needle width `Δ` is at most
+`μ_fac = (K l + c0) / √a` (a block of `a28_needle_close`). -/
+private lemma a28n_mu (x : Fin 7 → ℝ³) {a : ℝ} (b : ℝ) {h : ℝ} (c e : ℝ)
+    {k s t nu v w x_ Nn Dn K d c0 : ℝ} (ha28 : 28 ≤ a) (hh_pos : 0 < h) (hs1 : 1 < s)
+    (hw_def : w = v - nu) (hNn_pos : 0 < Nn) (hDn_pos : 0 < Dn) (hN_le_w : Nn ≤ w) (hw_pos : 0 < w)
+    (hw_ub : w ≤ 1 / a) (hv_ub : v ≤ 1 / a) (hx_pos : 0 < x_) (hUY_raw : s * nu + t ≤ v)
+    (hK_def : K = max 1 k)
+    (hcase : k < 1 ∧ K = 1 ∧ d = 79 / 1000 ∧ c0 = 201 / 1000 ∨ 1 ≤ k ∧ K ≤ 1038 / 1000 ∧ d = 11 /
+      1000 ∧ c0 = 160 / 1000) (ha_pos : 0 < a) (h1mv_pos : 0 < 1 - v) (hK_lo : 1 ≤ K)
+    (hd_nn : 0 ≤ d) :
+    let YY := ⟪x 5 - x 1, x 5 - x 1⟫; let X := x 4 - x 1; let Y_v := x 5 - x 1; let Z := x 3 - x 1
+    let P := x 3 - x 4; let g := 1 + c - k; let ε := 1 / (s - 1); let u := g * ε
+    let C := (c - k) * ε; let r := (a - h) * ε; let R := r / h; let E := e / u
+    let δ := 1 - b - r * E; let J := t - E; let z := 1 - δ - r * x_ + h * w
+    let Ay := k * w - C * x_ - ε * E; let y := Dn / Nn; let lam0 := 1 + ε; let lam := lam0 / u
+    let l := y * √(Nn / w); let x_old := g * nu + e; let B_old := g • X + e • Y_v - x_old • Y_v
+    let H_old := P - w • Y_v; let Nn_old := ⟪B_old, B_old⟫ / YY; let Dn_old := ⟪B_old, H_old⟫ / YY
+    let μ_fac := (K * l + c0) / √a
+    ∀ (hε_lt : ε < 79 / 1000) (hR1 : 1 < R) (hYT : w ≤ R * x_) (hkR_lt_u1 : 1 ≤ k → k * R < u + 1)
+      (hx_def : x_ = (s - 1) * nu + E) (hE_lt1 : E < 1) (hδ_nn : 0 ≤ δ) (hJ_pos : 0 < J)
+      (hz_le_1d : z ≤ 1 - δ) (hexc : C - k * y < d) (hr_h : r - h ≤ lam0 * z / (1 - v))
+      (hε_pos : 0 < ε) (hg_pos : 0 < g) (hu_pos : 0 < u) (hC_pos : 0 < C) (hlam0_pos : 0 < lam0)
+      (hy_ge1 : 1 ≤ y) (hy_le_R : y ≤ R) (hy_pos : 0 < y) (hy_le_Ky : y ≤ K * y)
+      (hKy_ge : 1 ≤ K * y) (hAy_lb : -d * w ≤ Ay) (hl_pos : 0 < l) (hDn_old : Dn_old = u * Dn)
+      (hy_old : Dn_old / Nn_old = y / u) (hx_old : x_old = u * x_),
+    (√(Dn_old / (Dn_old / Nn_old + lam ^ 2 * Dn_old)) * WallNeedle.Δ_of a b h c e k s t lam x_old w
+      (Dn_old / Nn_old) ≤ μ_fac) := by
+  intro YY X Y_v Z P g ε u C r R E δ J z Ay y lam0 lam l x_old B_old H_old Nn_old Dn_old μ_fac hε_lt
+    hR1 hYT hkR_lt_u1 hx_def hE_lt1 hδ_nn hJ_pos hz_le_1d hexc hr_h hε_pos hg_pos hu_pos hC_pos
+    hlam0_pos hy_ge1 hy_le_R hy_pos hy_le_Ky hKy_ge hAy_lb hl_pos hDn_old hy_old hx_old
   have hμ_bd : √(Dn_old / (Dn_old / Nn_old + lam ^ 2 * Dn_old)) *
       WallNeedle.Δ_of a b h c e k s t lam x_old w (Dn_old / Nn_old) ≤ μ_fac := by
     have hpre : √(Dn_old / (Dn_old / Nn_old + lam ^ 2 * Dn_old)) * (1 / u) ≤ √Nn := by
@@ -1125,53 +1064,23 @@ private lemma a28n_mu :
     exact le_trans (mul_le_mul hpre hΔ_bd hΔ_nn (Real.sqrt_nonneg Nn)) hsqrt_le
   exact hμ_bd
 
+set_option linter.unusedVariables false in
 set_option maxHeartbeats 1000000 in
-/-- Outer `ρ` lower bound (a block of `a28_needle_close`). -/
-private lemma a28n_rho :
-    ∀ (x : Fin 7 → Euc(3)),
-    ∀ (a : ℝ),
-    ∀ (c : ℝ),
-    ∀ (e : ℝ),
-    ∀ (k : ℝ),
-    ∀ (s : ℝ),
-    ∀ (nu : ℝ),
-    ∀ (w : ℝ),
-    ∀ (x_ : ℝ),
-    ∀ (Dn : ℝ),
-    ∀ (Ln : ℝ),
-    ∀ (pn : ℝ),
-    (28 ≤ a) →
-    (1 < s) →
-    (0 < pn) →
-    (8931 / 10000 * w < Dn) →
-    (0 < w) →
-    (w ≤ 1 / a) →
-    (x_ ≤ w) →
-    let YY : ℝ := ⟪x 5 - x 1, x 5 - x 1⟫
-    (0 < YY) →
-    let X : Euc(3) := x 4 - x 1
-    let Y_v : Euc(3) := x 5 - x 1
-    let P : Euc(3) := x 3 - x 4
-    (pn = ⟪P, P⟫ / YY) →
-    (0 < ⟪X, P⟫ / YY) →
-    let g : ℝ := 1 + c - k
-    let ε : ℝ := 1 / (s - 1)
-    (ε < 79 / 1000) →
-    let u : ℝ := g * ε
-    let E : ℝ := e / u
-    (x_ = (s - 1) * nu + E) →
-    (0 < a) →
-    (0 < ε) →
-    (0 < E) →
-    (⟪X, Y_v⟫ = nu * YY) →
-    (⟪P, Y_v⟫ = w * YY) →
-    (⟪Y_v, P⟫ = w * YY) →
-    (Ln + w ^ 2 = pn) →
-    (0 < Ln) →
-    (Dn ≤ Ln) →
-    let ρ_lo : ℝ := 1 / (194 / 1000 * √a)
-    (ρ_lo ≤ √(⟪Y_v - X - (⟪Y_v - X, P⟫ / ⟪P, P⟫) • P, Y_v - X - (⟪Y_v - X, P⟫ / ⟪P, P⟫) • P⟫ / YY)) := by
-  intro x a c e k s nu w x_ Dn Ln pn ha28 hs1 hpn_pos hD_lb hw_pos hw_ub hx_le_w YY hYY_pos X Y_v P hpn_eq hXP_pos g ε hε_lt u E hx_def ha_pos hε_pos hE_pos hXY hPY hYP hLn_eq_p hLn_pos hD_le_L ρ_lo
+/-- The outer `ρ` bound: `ρ_lo` is at most the normalized distance from `Y - X` to the line of
+`P` (a block of `a28_needle_close`). -/
+private lemma a28n_rho (x : Fin 7 → ℝ³) {a : ℝ} (c e k : ℝ) {s : ℝ} (nu : ℝ) {w x_ Dn Ln pn : ℝ}
+    (ha28 : 28 ≤ a) (hs1 : 1 < s) (hpn_pos : 0 < pn) (hD_lb : 8931 / 10000 * w < Dn)
+    (hw_pos : 0 < w) (hw_ub : w ≤ 1 / a) (hx_le_w : x_ ≤ w) (ha_pos : 0 < a)
+    (hLn_eq_p : Ln + w ^ 2 = pn) (hLn_pos : 0 < Ln) (hD_le_L : Dn ≤ Ln) :
+    let YY := ⟪x 5 - x 1, x 5 - x 1⟫; let X := x 4 - x 1; let Y_v := x 5 - x 1; let P := x 3 - x 4
+    let g := 1 + c - k; let ε := 1 / (s - 1); let u := g * ε; let E := e / u
+    let ρ_lo := 1 / (194 / 1000 * √a)
+    ∀ (hYY_pos : 0 < YY) (hpn_eq : pn = ⟪P, P⟫ / YY) (hXP_pos : 0 < ⟪X, P⟫ / YY)
+      (hε_lt : ε < 79 / 1000) (hx_def : x_ = (s - 1) * nu + E) (hε_pos : 0 < ε) (hE_pos : 0 < E)
+      (hXY : ⟪X, Y_v⟫ = nu * YY) (hPY : ⟪P, Y_v⟫ = w * YY) (hYP : ⟪Y_v, P⟫ = w * YY),
+    (ρ_lo ≤ √(⟪Y_v - X - (⟪Y_v - X, P⟫ / ⟪P, P⟫) • P, Y_v - X - (⟪Y_v - X, P⟫ / ⟪P, P⟫) • P⟫ / YY))
+      := by
+  intro YY X Y_v P g ε u E ρ_lo hYY_pos hpn_eq hXP_pos hε_lt hx_def hε_pos hE_pos hXY hPY hYP
   have hρ_bd : ρ_lo ≤
       √(⟪(Y_v - X) - (⟪Y_v - X, P⟫ / ⟪P, P⟫) • P, (Y_v - X) - (⟪Y_v - X, P⟫ / ⟪P, P⟫) • P⟫ / YY) := by
     have hPP : ⟪P, P⟫ = pn * YY := by rw [hpn_eq]; exact (div_mul_cancel₀ _ hYY_pos.ne').symm
@@ -1275,68 +1184,27 @@ private lemma a28n_rho :
     exact Real.le_sqrt_of_sq_le hsq_lb
   exact hρ_bd
 
+set_option linter.unusedVariables false in
 set_option maxHeartbeats 1000000 in
-/-- Outer projection `q / p` (a block of `a28_needle_close`). -/
-private lemma a28n_qp :
-    ∀ (x : Fin 7 → Euc(3)),
-    ∀ (a : ℝ),
-    ∀ (h : ℝ),
-    ∀ (c : ℝ),
-    ∀ (e : ℝ),
-    ∀ (k : ℝ),
-    ∀ (s : ℝ),
-    ∀ (nu : ℝ),
-    ∀ (v : ℝ),
-    ∀ (w : ℝ),
-    ∀ (x_ : ℝ),
-    ∀ (Nn : ℝ),
-    ∀ (Dn : ℝ),
-    ∀ (Ln : ℝ),
-    ∀ (pn : ℝ),
-    ∀ (qn : ℝ),
-    (1 < s) →
-    (0 < pn) →
-    (Nn ≤ w) →
-    (0 < w) →
-    (x_ ≤ w) →
-    let YY : ℝ := ⟪x 5 - x 1, x 5 - x 1⟫
-    (0 < YY) →
-    let X : Euc(3) := x 4 - x 1
-    let Y_v : Euc(3) := x 5 - x 1
-    let P : Euc(3) := x 3 - x 4
-    (0 < ⟪X, P⟫ / YY) →
-    (qn = ⟪Y_v - X, P⟫ / YY) →
-    let g : ℝ := 1 + c - k
-    let ε : ℝ := 1 / (s - 1)
-    (ε < 79 / 1000) →
-    let u : ℝ := g * ε
-    let r : ℝ := (a - h) * ε
-    let R : ℝ := r / h
-    (1 < R) →
-    (R < 326 / 100) →
-    (Dn ≤ R * Nn) →
-    (R * Dn ≤ Ln) →
-    let E : ℝ := e / u
-    (x_ = (s - 1) * nu + E) →
-    let lam0 : ℝ := 1 + ε
-    ((1 - v) * w / lam0 ≤ Dn) →
-    let x_old : ℝ := g * nu + e
-    let B_old : Euc(3) := g • X + e • Y_v - x_old • Y_v
-    let H_old : Euc(3) := P - w • Y_v
-    let Dn_old : ℝ := ⟪B_old, H_old⟫ / YY
-    (0 < ε) →
-    (0 < g) →
-    (0 < E) →
-    (0 < 1 + ε) →
-    (v ≤ 1 / 28) →
-    (w ≤ 1 / 28) →
-    (0 < 1 - v) →
-    (⟪X, Y_v⟫ = nu * YY) →
-    (⟪Y_v, P⟫ = w * YY) →
-    (Ln ≤ pn) →
-    (Dn_old = u * Dn) →
+/-- The outer projection ratio satisfies `0 < q / p < 1.12 / R` (a block of
+`a28_needle_close`). -/
+private lemma a28n_qp (x : Fin 7 → ℝ³) (a h c e k : ℝ) {s : ℝ} (nu : ℝ) {v w x_ Nn : ℝ} (Dn : ℝ)
+    {Ln pn : ℝ} (qn : ℝ) (hs1 : 1 < s) (hpn_pos : 0 < pn) (hN_le_w : Nn ≤ w) (hw_pos : 0 < w)
+    (hx_le_w : x_ ≤ w) (hv_28 : v ≤ 1 / 28) (hw_28 : w ≤ 1 / 28) (h1mv_pos : 0 < 1 - v)
+    (hL_le_p : Ln ≤ pn) :
+    let YY := ⟪x 5 - x 1, x 5 - x 1⟫; let X := x 4 - x 1; let Y_v := x 5 - x 1; let P := x 3 - x 4
+    let g := 1 + c - k; let ε := 1 / (s - 1); let u := g * ε; let r := (a - h) * ε; let R := r / h
+    let E := e / u; let lam0 := 1 + ε; let x_old := g * nu + e
+    let B_old := g • X + e • Y_v - x_old • Y_v; let H_old := P - w • Y_v
+    let Dn_old := ⟪B_old, H_old⟫ / YY
+    ∀ (hYY_pos : 0 < YY) (hXP_pos : 0 < ⟪X, P⟫ / YY) (hqn_eq : qn = ⟪Y_v - X, P⟫ / YY)
+      (hε_lt : ε < 79 / 1000) (hR1 : 1 < R) (hR_lt : R < 326 / 100) (hD_le_RN : Dn ≤ R * Nn)
+      (hRD_le_L : R * Dn ≤ Ln) (hx_def : x_ = (s - 1) * nu + E) (hD_lb_ex : (1 - v) * w / lam0 ≤ Dn)
+      (hε_pos : 0 < ε) (hg_pos : 0 < g) (hE_pos : 0 < E) (h1ε_pos : 0 < 1 + ε)
+      (hXY : ⟪X, Y_v⟫ = nu * YY) (hYP : ⟪Y_v, P⟫ = w * YY) (hDn_old : Dn_old = u * Dn),
     (0 < qn / pn) ∧ (qn / pn < 112 / 100 / R) := by
-  intro x a h c e k s nu v w x_ Nn Dn Ln pn qn hs1 hpn_pos hN_le_w hw_pos hx_le_w YY hYY_pos X Y_v P hXP_pos hqn_eq g ε hε_lt u r R hR1 hR_lt hD_le_RN hRD_le_L E hx_def lam0 hD_lb_ex x_old B_old H_old Dn_old hε_pos hg_pos hE_pos h1ε_pos hv_28 hw_28 h1mv_pos hXY hYP hL_le_p hDn_old
+  intro YY X Y_v P g ε u r R E lam0 x_old B_old H_old Dn_old hYY_pos hXP_pos hqn_eq hε_lt hR1 hR_lt
+    hD_le_RN hRD_le_L hx_def hD_lb_ex hε_pos hg_pos hE_pos h1ε_pos hXY hYP hDn_old
   have hXP_eq : ⟪X, P⟫ / YY = ε * (Dn + (x_ - E) * w) := by
     have hXB : X = (1 / g) • B_old + nu • Y_v := by
       dsimp only [B_old, x_old]
@@ -1393,81 +1261,32 @@ private lemma a28n_qp :
     nlinarith only [h1, h4, hR1]
   exact ⟨hqp_pos, hqp_ub⟩
 
+set_option linter.unusedVariables false in
 set_option maxHeartbeats 1000000 in
-/-- The `Q` bounds (a block of `a28_needle_close`). -/
-private lemma a28n_Q :
-    ∀ (x : Fin 7 → Euc(3)),
-    ∀ (a : ℝ),
-    ∀ (b : ℝ),
-    ∀ (h : ℝ),
-    ∀ (c : ℝ),
-    ∀ (e : ℝ),
-    ∀ (k : ℝ),
-    ∀ (s : ℝ),
-    ∀ (nu : ℝ),
-    ∀ (w : ℝ),
-    ∀ (x_ : ℝ),
-    ∀ (Nn : ℝ),
-    ∀ (Dn : ℝ),
-    ∀ (Ln : ℝ),
-    ∀ (pn : ℝ),
-    (0 < k) →
-    (h < k) →
-    (0 < Nn) →
-    (0 < Dn) →
-    (Nn ≤ Dn) →
-    (0 < w) →
-    (w ≤ 1 / a) →
-    ∀ (K : ℝ),
-    ∀ (d : ℝ),
-    (K = max 1 k) →
-    let YY : ℝ := ⟪x 5 - x 1, x 5 - x 1⟫
-    let X : Euc(3) := x 4 - x 1
-    let Y_v : Euc(3) := x 5 - x 1
-    let P : Euc(3) := x 3 - x 4
-    let g : ℝ := 1 + c - k
-    let ε : ℝ := 1 / (s - 1)
-    (ε < 79 / 1000) →
-    let u : ℝ := g * ε
-    let C : ℝ := (c - k) * ε
-    let r : ℝ := (a - h) * ε
-    let R : ℝ := r / h
-    (1 < R) →
-    (R < 326 / 100) →
-    (R * Dn ≤ Ln) →
-    (Ln ≤ R * Dn + ε * (R * Nn - Dn)) →
-    let E : ℝ := e / u
-    let δ : ℝ := 1 - b - r * E
-    (0 ≤ δ) →
-    let z : ℝ := 1 - δ - r * x_ + h * w
-    (z ≤ 1 - δ) →
-    let Ay : ℝ := k * w - C * x_ - ε * E
-    ((k * R - C) * Dn + (k - h) * (Ln - R * Dn) ≤ (z - Ay) * w) →
-    let y : ℝ := Dn / Nn
-    (C - k * y < d) →
-    let l : ℝ := y * √(Nn / w)
-    let x_old : ℝ := g * nu + e
-    let B_old : Euc(3) := g • X + e • Y_v - x_old • Y_v
-    let H_old : Euc(3) := P - w • Y_v
-    let Nn_old : ℝ := ⟪B_old, B_old⟫ / YY
-    let Dn_old : ℝ := ⟪B_old, H_old⟫ / YY
-    (0 < ε) →
-    (0 < u) →
-    (0 < 1 + ε) →
-    (y ≤ R) →
-    (0 < y) →
-    (0 ≤ d) →
-    (-d * w ≤ Ay) →
-    (l ^ 2 = y * Dn / w) →
-    (0 < l) →
-    (l ≤ y) →
-    (l < 326 / 100) →
-    (0 < Ln) →
-    (Ln ≤ pn) →
-    (Nn_old = u ^ 2 * Nn) →
-    (Dn_old = u * Dn) →
-    (28 / 10 ≤ l → max 1 k ^ 2 * (Ln - Dn_old ^ 2 / Nn_old) ≤ (K * √(1 - l / (3274 / 1000))) ^ 2 * pn) ∧ (∀ {b_const : ℝ}, 0 < b_const → (1 + ε) * (1 + d / a + d * l) / k ≤ b_const → max 1 k ^ 2 * (Ln - Dn_old ^ 2 / Nn_old) ≤ (K * √(b_const / (l ^ 2 + b_const))) ^ 2 * pn) := by
-  intro x a b h c e k s nu w x_ Nn Dn Ln pn hk_pos hhk hNn_pos hDn_pos hN_le_D hw_pos hw_ub K d hK_def YY X Y_v P g ε hε_lt u C r R hR1 hR_lt hRD_le_L hL_le_Rstar E δ hδ_nn z hz_le_1d Ay hOA_sc y hexc l x_old B_old H_old Nn_old Dn_old hε_pos hu_pos h1ε_pos hy_le_R hy_pos hd_nn hAy_lb hl_sq hl_pos hl_le_y hl_lt hLn_pos hL_le_p hNn_old hDn_old
+/-- Bounds `max 1 k ^ 2 * (L - D'² / N') ≤ w_fac² p`, with `w_fac` for `2.8 ≤ l` and for any
+`b_const` above the rate (a block of `a28_needle_close`). -/
+private lemma a28n_Q (x : Fin 7 → ℝ³) {a : ℝ} (b : ℝ) {h : ℝ} (c e : ℝ) {k : ℝ} (s nu : ℝ) {w : ℝ}
+    (x_ : ℝ) {Nn Dn Ln pn K d : ℝ} (hk_pos : 0 < k) (hhk : h < k) (hNn_pos : 0 < Nn)
+    (hDn_pos : 0 < Dn) (hN_le_D : Nn ≤ Dn) (hw_pos : 0 < w) (hw_ub : w ≤ 1 / a)
+    (hK_def : K = max 1 k) (hd_nn : 0 ≤ d) (hLn_pos : 0 < Ln) (hL_le_p : Ln ≤ pn) :
+    let YY := ⟪x 5 - x 1, x 5 - x 1⟫; let X := x 4 - x 1; let Y_v := x 5 - x 1; let P := x 3 - x 4
+    let g := 1 + c - k; let ε := 1 / (s - 1); let u := g * ε; let C := (c - k) * ε
+    let r := (a - h) * ε; let R := r / h; let E := e / u; let δ := 1 - b - r * E
+    let z := 1 - δ - r * x_ + h * w; let Ay := k * w - C * x_ - ε * E; let y := Dn / Nn
+    let l := y * √(Nn / w); let x_old := g * nu + e; let B_old := g • X + e • Y_v - x_old • Y_v
+    let H_old := P - w • Y_v; let Nn_old := ⟪B_old, B_old⟫ / YY; let Dn_old := ⟪B_old, H_old⟫ / YY
+    ∀ (hε_lt : ε < 79 / 1000) (hR1 : 1 < R) (hR_lt : R < 326 / 100) (hRD_le_L : R * Dn ≤ Ln)
+      (hL_le_Rstar : Ln ≤ R * Dn + ε * (R * Nn - Dn)) (hδ_nn : 0 ≤ δ) (hz_le_1d : z ≤ 1 - δ)
+      (hOA_sc : (k * R - C) * Dn + (k - h) * (Ln - R * Dn) ≤ (z - Ay) * w) (hexc : C - k * y < d)
+      (hε_pos : 0 < ε) (hu_pos : 0 < u) (h1ε_pos : 0 < 1 + ε) (hy_le_R : y ≤ R) (hy_pos : 0 < y)
+      (hAy_lb : -d * w ≤ Ay) (hl_sq : l ^ 2 = y * Dn / w) (hl_pos : 0 < l) (hl_le_y : l ≤ y)
+      (hl_lt : l < 326 / 100) (hNn_old : Nn_old = u ^ 2 * Nn) (hDn_old : Dn_old = u * Dn),
+    (28 / 10 ≤ l → max 1 k ^ 2 * (Ln - Dn_old ^ 2 / Nn_old) ≤ (K * √(1 - l / (3274 / 1000))) ^ 2 *
+      pn) ∧ (∀ {b_const : ℝ}, 0 < b_const → (1 + ε) * (1 + d / a + d * l) / k ≤ b_const → max 1 k ^
+      2 * (Ln - Dn_old ^ 2 / Nn_old) ≤ (K * √(b_const / (l ^ 2 + b_const))) ^ 2 * pn) := by
+  intro YY X Y_v P g ε u C r R E δ z Ay y l x_old B_old H_old Nn_old Dn_old hε_lt hR1 hR_lt hRD_le_L
+    hL_le_Rstar hδ_nn hz_le_1d hOA_sc hexc hε_pos hu_pos h1ε_pos hy_le_R hy_pos hAy_lb hl_sq hl_pos
+    hl_le_y hl_lt hNn_old hDn_old
   have hQ_hi : ∀ (hy28 : (28 : ℝ) / 10 ≤ l),
       (max (1 : ℝ) k) ^ 2 * (Ln - Dn_old ^ 2 / Nn_old) ≤
         (K * √(1 - l / ((3274 : ℝ) / 1000))) ^ 2 * pn := by
@@ -1565,67 +1384,29 @@ private lemma a28n_Q :
     exact mul_le_mul_of_nonneg_left hsub (sq_nonneg K)
   exact ⟨hQ_hi, hQ_bl⟩
 
+set_option linter.unusedVariables false in
 set_option maxHeartbeats 1000000 in
-/-- Branch `R < 1.12` (a block of `a28_needle_close`). -/
-private lemma a28n_smallR :
-    ∀ (x : Fin 7 → Euc(3)),
-    ∀ (a : ℝ),
-    ∀ (h : ℝ),
-    ∀ (c : ℝ),
-    ∀ (e : ℝ),
-    ∀ (k : ℝ),
-    ∀ (s : ℝ),
-    ∀ (nu : ℝ),
-    ∀ (w : ℝ),
-    ∀ (Nn : ℝ),
-    ∀ (Dn : ℝ),
-    ∀ (Ln : ℝ),
-    ∀ (pn : ℝ),
-    ∀ (qn : ℝ),
-    (0 < Nn) →
-    (0 < Dn) →
-    (0 < pn) →
-    (Nn ≤ Dn) →
-    ∀ (K : ℝ),
-    ∀ (d : ℝ),
-    ∀ (c0 : ℝ),
-    (K = max 1 k) →
-    (k < 1 ∧ K = 1 ∧ d = 79 / 1000 ∧ c0 = 201 / 1000 ∨ 1 ≤ k ∧ K ≤ 1038 / 1000 ∧ d = 11 / 1000 ∧ c0 = 160 / 1000) →
-    let YY : ℝ := ⟪x 5 - x 1, x 5 - x 1⟫
-    let X : Euc(3) := x 4 - x 1
-    let Y_v : Euc(3) := x 5 - x 1
-    let P : Euc(3) := x 3 - x 4
-    let g : ℝ := 1 + c - k
-    let ε : ℝ := 1 / (s - 1)
-    (ε < 79 / 1000) →
-    let u : ℝ := g * ε
-    let r : ℝ := (a - h) * ε
-    let R : ℝ := r / h
-    (1 < R) →
-    (Ln ≤ R * Dn + ε * (R * Nn - Dn)) →
-    let y : ℝ := Dn / Nn
-    let l : ℝ := y * √(Nn / w)
-    let x_old : ℝ := g * nu + e
-    let B_old : Euc(3) := g • X + e • Y_v - x_old • Y_v
-    let H_old : Euc(3) := P - w • Y_v
-    let Nn_old : ℝ := ⟪B_old, B_old⟫ / YY
-    let Dn_old : ℝ := ⟪B_old, H_old⟫ / YY
-    (0 < ε) →
-    (0 < u) →
-    (1 ≤ y) →
-    (y ≤ R) →
-    (1 ≤ K) →
-    (0 < l) →
-    (l ≤ y) →
-    (Ln ≤ pn) →
-    (Nn_old = u ^ 2 * Nn) →
-    (Dn_old = u * Dn) →
-    (0 < qn / pn) →
-    (qn / pn < 112 / 100 / R) →
-    (∀ {w_fac E_fac : ℝ}, 0 ≤ w_fac → 1 ≤ E_fac → max 1 k ^ 2 * (Ln - Dn_old ^ 2 / Nn_old) ≤ w_fac ^ 2 * pn → max 1 (qn / pn) - min 0 (qn / pn) ≤ E_fac → w_fac + 194 / 1000 * E_fac * (K * l + c0) < 1 → False) →
-    (R < 112 / 100) →
+/-- The case `R < 1.12` is impossible (a block of `a28_needle_close`). -/
+private lemma a28n_smallR (x : Fin 7 → ℝ³) (a h c e : ℝ) {k : ℝ} (s nu w : ℝ)
+    {Nn Dn Ln pn qn K d c0 : ℝ} (hNn_pos : 0 < Nn) (hDn_pos : 0 < Dn) (hpn_pos : 0 < pn)
+    (hN_le_D : Nn ≤ Dn) (hK_def : K = max 1 k)
+    (hcase : k < 1 ∧ K = 1 ∧ d = 79 / 1000 ∧ c0 = 201 / 1000 ∨ 1 ≤ k ∧ K ≤ 1038 / 1000 ∧ d = 11 /
+      1000 ∧ c0 = 160 / 1000) (hK_lo : 1 ≤ K) (hL_le_p : Ln ≤ pn) (hqp_pos : 0 < qn / pn) :
+    let YY := ⟪x 5 - x 1, x 5 - x 1⟫; let X := x 4 - x 1; let Y_v := x 5 - x 1; let P := x 3 - x 4
+    let g := 1 + c - k; let ε := 1 / (s - 1); let u := g * ε; let r := (a - h) * ε; let R := r / h
+    let y := Dn / Nn; let l := y * √(Nn / w); let x_old := g * nu + e
+    let B_old := g • X + e • Y_v - x_old • Y_v; let H_old := P - w • Y_v
+    let Nn_old := ⟪B_old, B_old⟫ / YY; let Dn_old := ⟪B_old, H_old⟫ / YY
+    ∀ (hε_lt : ε < 79 / 1000) (hR1 : 1 < R) (hL_le_Rstar : Ln ≤ R * Dn + ε * (R * Nn - Dn))
+      (hε_pos : 0 < ε) (hu_pos : 0 < u) (hy_ge1 : 1 ≤ y) (hy_le_R : y ≤ R) (hl_pos : 0 < l)
+      (hl_le_y : l ≤ y) (hNn_old : Nn_old = u ^ 2 * Nn) (hDn_old : Dn_old = u * Dn)
+      (hqp_ub : qn / pn < 112 / 100 / R)
+      (finish : ∀ {w_fac E_fac : ℝ}, 0 ≤ w_fac → 1 ≤ E_fac → max 1 k ^ 2 * (Ln - Dn_old ^ 2 /
+        Nn_old) ≤ w_fac ^ 2 * pn → max 1 (qn / pn) - min 0 (qn / pn) ≤ E_fac → w_fac + 194 / 1000 *
+        E_fac * (K * l + c0) < 1 → False) (hR112 : R < 112 / 100),
     False := by
-  intro x a h c e k s nu w Nn Dn Ln pn qn hNn_pos hDn_pos hpn_pos hN_le_D K d c0 hK_def hcase YY X Y_v P g ε hε_lt u r R hR1 hL_le_Rstar y l x_old B_old H_old Nn_old Dn_old hε_pos hu_pos hy_ge1 hy_le_R hK_lo hl_pos hl_le_y hL_le_p hNn_old hDn_old hqp_pos hqp_ub finish hR112
+  intro YY X Y_v P g ε u r R y l x_old B_old H_old Nn_old Dn_old hε_lt hR1 hL_le_Rstar hε_pos hu_pos
+    hy_ge1 hy_le_R hl_pos hl_le_y hNn_old hDn_old hqp_ub finish hR112
   · have hE_small : max 1 (qn / pn) - min 0 (qn / pn) ≤ (112 : ℝ) / 100 := by
       have hqp_112 : qn / pn ≤ (112 : ℝ) / 100 := by
         have h1 : (112 : ℝ) / 100 / R ≤ (112 : ℝ) / 100 :=
@@ -1663,61 +1444,30 @@ private lemma a28n_smallR :
     exact finish (by positivity) (by norm_num) hQ_small hE_small (by
       nlinarith only [hgap, hK_le, hc0_le, hl_pos])
 
+set_option linter.unusedVariables false in
 set_option maxHeartbeats 1000000 in
-/-- Branch `R ≥ 1.12` (a block of `a28_needle_close`). -/
-private lemma a28n_bigR :
-    ∀ (x : Fin 7 → Euc(3)),
-    ∀ (a : ℝ),
-    ∀ (h : ℝ),
-    ∀ (c : ℝ),
-    ∀ (e : ℝ),
-    ∀ (k : ℝ),
-    ∀ (s : ℝ),
-    ∀ (nu : ℝ),
-    ∀ (w : ℝ),
-    ∀ (Nn : ℝ),
-    ∀ (Dn : ℝ),
-    ∀ (Ln : ℝ),
-    ∀ (pn : ℝ),
-    ∀ (qn : ℝ),
-    (28 ≤ a) →
-    (0 < k) →
-    ∀ (K : ℝ),
-    (1 ≤ K) →
-    ∀ (d : ℝ),
-    ∀ (c0 : ℝ),
-    (884 / 1000 < k) →
-    (k < 1 ∧ K = 1 ∧ d = 79 / 1000 ∧ c0 = 201 / 1000 ∨ 1 ≤ k ∧ K ≤ 1038 / 1000 ∧ d = 11 / 1000 ∧ c0 = 160 / 1000) →
-    let YY : ℝ := ⟪x 5 - x 1, x 5 - x 1⟫
-    let X : Euc(3) := x 4 - x 1
-    let Y_v : Euc(3) := x 5 - x 1
-    let P : Euc(3) := x 3 - x 4
-    let g : ℝ := 1 + c - k
-    let ε : ℝ := 1 / (s - 1)
-    (ε < 79 / 1000) →
-    let r : ℝ := (a - h) * ε
-    let R : ℝ := r / h
-    (1 < R) →
-    let y : ℝ := Dn / Nn
-    let l : ℝ := y * √(Nn / w)
-    let x_old : ℝ := g * nu + e
-    let B_old : Euc(3) := g • X + e • Y_v - x_old • Y_v
-    let H_old : Euc(3) := P - w • Y_v
-    let Nn_old : ℝ := ⟪B_old, B_old⟫ / YY
-    let Dn_old : ℝ := ⟪B_old, H_old⟫ / YY
-    (0 < a) →
-    (0 < ε) →
-    (0 < l) →
-    (945 / 1000 < l) →
-    (l < 326 / 100) →
-    (0 < qn / pn) →
-    (qn / pn < 112 / 100 / R) →
-    (∀ {w_fac E_fac : ℝ}, 0 ≤ w_fac → 1 ≤ E_fac → max 1 k ^ 2 * (Ln - Dn_old ^ 2 / Nn_old) ≤ w_fac ^ 2 * pn → max 1 (qn / pn) - min 0 (qn / pn) ≤ E_fac → w_fac + 194 / 1000 * E_fac * (K * l + c0) < 1 → False) →
-    (28 / 10 ≤ l → max 1 k ^ 2 * (Ln - Dn_old ^ 2 / Nn_old) ≤ (K * √(1 - l / (3274 / 1000))) ^ 2 * pn) →
-    (∀ {b_const : ℝ}, 0 < b_const → (1 + ε) * (1 + d / a + d * l) / k ≤ b_const → max 1 k ^ 2 * (Ln - Dn_old ^ 2 / Nn_old) ≤ (K * √(b_const / (l ^ 2 + b_const))) ^ 2 * pn) →
-    (¬R < 112 / 100) →
+/-- The case `R ≥ 1.12` is impossible (a block of `a28_needle_close`). -/
+private lemma a28n_bigR (x : Fin 7 → ℝ³) {a : ℝ} (h c e : ℝ) {k : ℝ} (s nu w Nn Dn Ln : ℝ)
+    {pn qn K d c0 : ℝ} (ha28 : 28 ≤ a) (hk_pos : 0 < k) (hK_lo : 1 ≤ K) (hk_gt : 884 / 1000 < k)
+    (hcase : k < 1 ∧ K = 1 ∧ d = 79 / 1000 ∧ c0 = 201 / 1000 ∨ 1 ≤ k ∧ K ≤ 1038 / 1000 ∧ d = 11 /
+      1000 ∧ c0 = 160 / 1000) (ha_pos : 0 < a) (hqp_pos : 0 < qn / pn) :
+    let YY := ⟪x 5 - x 1, x 5 - x 1⟫; let X := x 4 - x 1; let Y_v := x 5 - x 1; let P := x 3 - x 4
+    let g := 1 + c - k; let ε := 1 / (s - 1); let r := (a - h) * ε; let R := r / h; let y := Dn / Nn
+    let l := y * √(Nn / w); let x_old := g * nu + e; let B_old := g • X + e • Y_v - x_old • Y_v
+    let H_old := P - w • Y_v; let Nn_old := ⟪B_old, B_old⟫ / YY; let Dn_old := ⟪B_old, H_old⟫ / YY
+    ∀ (hε_lt : ε < 79 / 1000) (hR1 : 1 < R) (hε_pos : 0 < ε) (hl_pos : 0 < l)
+      (hl_gt : 945 / 1000 < l) (hl_lt : l < 326 / 100) (hqp_ub : qn / pn < 112 / 100 / R)
+      (finish : ∀ {w_fac E_fac : ℝ}, 0 ≤ w_fac → 1 ≤ E_fac → max 1 k ^ 2 * (Ln - Dn_old ^ 2 /
+        Nn_old) ≤ w_fac ^ 2 * pn → max 1 (qn / pn) - min 0 (qn / pn) ≤ E_fac → w_fac + 194 / 1000 *
+        E_fac * (K * l + c0) < 1 → False)
+      (hQ_hi : 28 / 10 ≤ l → max 1 k ^ 2 * (Ln - Dn_old ^ 2 / Nn_old) ≤ (K * √(1 - l / (3274 /
+        1000))) ^ 2 * pn)
+      (hQ_bl : ∀ {b_const : ℝ}, 0 < b_const → (1 + ε) * (1 + d / a + d * l) / k ≤ b_const → max 1 k
+        ^ 2 * (Ln - Dn_old ^ 2 / Nn_old) ≤ (K * √(b_const / (l ^ 2 + b_const))) ^ 2 * pn)
+      (hR112 : ¬R < 112 / 100),
     False := by
-  intro x a h c e k s nu w Nn Dn Ln pn qn ha28 hk_pos K hK_lo d c0 hk_gt hcase YY X Y_v P g ε hε_lt r R hR1 y l x_old B_old H_old Nn_old Dn_old ha_pos hε_pos hl_pos hl_gt hl_lt hqp_pos hqp_ub finish hQ_hi hQ_bl hR112
+  intro YY X Y_v P g ε r R y l x_old B_old H_old Nn_old Dn_old hε_lt hR1 hε_pos hl_pos hl_gt hl_lt
+    hqp_ub finish hQ_hi hQ_bl hR112
   · -- Main branch: R ≥ 1.12 ⇒ q/p < 1 ⇒ E_fac = 1!
     push Not at hR112
     have hE_1 : max 1 (qn / pn) - min 0 (qn / pn) ≤ 1 := by
@@ -1962,15 +1712,21 @@ private theorem a28_needle_close {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNope
   -- Inner width bound μ_fac = (K * l + c0) / √a (A194 (25))
   set μ_fac := (K * l + c0) / √a
   have hμ_bd : √(Dn_old / (Dn_old / Nn_old + lam ^ 2 * Dn_old)) * WallNeedle.Δ_of a b h c e k s t lam x_old w (Dn_old / Nn_old) ≤ μ_fac :=
-    a28n_mu x a b h c e k s t nu v w x_ Nn Dn ha28 hh_pos hs1 hw_def hNn_pos hDn_pos hN_le_w hw_pos hw_ub hv_ub hx_pos hUY_raw K d c0 hK_def hcase hε_lt hR1 hYT hkR_lt_u1 hx_def hE_lt1 hδ_nn hJ_pos hz_le_1d hexc hr_h ha_pos hε_pos hg_pos hu_pos hC_pos hlam0_pos h1mv_pos hy_ge1 hy_le_R hy_pos hK_lo hy_le_Ky hKy_ge hd_nn hAy_lb hl_pos hDn_old hy_old hx_old
+    a28n_mu x b c e ha28 hh_pos hs1 hw_def hNn_pos hDn_pos hN_le_w hw_pos hw_ub hv_ub hx_pos hUY_raw
+      hK_def hcase ha_pos h1mv_pos hK_lo hd_nn hε_lt hR1 hYT hkR_lt_u1 hx_def hE_lt1 hδ_nn hJ_pos
+      hz_le_1d hexc hr_h hε_pos hg_pos hu_pos hC_pos hlam0_pos hy_ge1 hy_le_R hy_pos hy_le_Ky hKy_ge
+      hAy_lb hl_pos hDn_old hy_old hx_old
   -- Outer ρ lower bound: ρ_lo = 1 / (0.194 * √a) (A194 (29))
   set ρ_lo := 1 / ((194 : ℝ) / 1000 * √a)
   have hρlo_pos : 0 < ρ_lo := by positivity
   have hρ_bd : ρ_lo ≤ √(⟪Y_v - X - (⟪Y_v - X, P⟫ / ⟪P, P⟫) • P, Y_v - X - (⟪Y_v - X, P⟫ / ⟪P, P⟫) • P⟫ / YY) :=
-    a28n_rho x a c e k s nu w x_ Dn Ln pn ha28 hs1 hpn_pos hD_lb hw_pos hw_ub hx_le_w hYY_pos hpn_eq hXP_pos hε_lt hx_def ha_pos hε_pos hE_pos hXY hPY hYP hLn_eq_p hLn_pos hD_le_L
+    a28n_rho x c e k nu ha28 hs1 hpn_pos hD_lb hw_pos hw_ub hx_le_w ha_pos hLn_eq_p hLn_pos hD_le_L
+      hYY_pos hpn_eq hXP_pos hε_lt hx_def hε_pos hE_pos hXY hPY hYP
   -- Outer projection q/p ∈ (0, 1.12 / R)
   obtain ⟨hqp_pos, hqp_ub⟩ : (0 < qn / pn) ∧ (qn / pn < 112 / 100 / R) :=
-    a28n_qp x a h c e k s nu v w x_ Nn Dn Ln pn qn hs1 hpn_pos hN_le_w hw_pos hx_le_w hYY_pos hXP_pos hqn_eq hε_lt hR1 hR_lt hD_le_RN hRD_le_L hx_def hD_lb_ex hε_pos hg_pos hE_pos h1ε_pos hv_28 hw_28 h1mv_pos hXY hYP hL_le_p hDn_old
+    a28n_qp x a h c e k nu Dn qn hs1 hpn_pos hN_le_w hw_pos hx_le_w hv_28 hw_28 h1mv_pos hL_le_p
+      hYY_pos hXP_pos hqn_eq hε_lt hR1 hR_lt hD_le_RN hRD_le_L hx_def hD_lb_ex hε_pos hg_pos hE_pos
+      h1ε_pos hXY hYP hDn_old
   -- Helper to close from any (w_fac, E_fac) with w_fac * ρ_lo + μ_fac * E_fac < ρ_lo
   have finish : ∀ {w_fac E_fac : ℝ}, 0 ≤ w_fac → 1 ≤ E_fac →
       (max (1 : ℝ) k) ^ 2 * (Ln - Dn_old ^ 2 / Nn_old) ≤ w_fac ^ 2 * pn →
@@ -2001,11 +1757,16 @@ private theorem a28_needle_close {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNope
       ((not_coplanar_iff_interior_convexHull_nonempty _).mp hN.1) hbox)
   -- Helper: R_high bound (28) for L - y D ≤ (1 - y / 3.274) * p
   obtain ⟨hQ_hi, hQ_bl⟩ : (28 / 10 ≤ l → max 1 k ^ 2 * (Ln - Dn_old ^ 2 / Nn_old) ≤ (K * √(1 - l / (3274 / 1000))) ^ 2 * pn) ∧ (∀ {b_const : ℝ}, 0 < b_const → (1 + ε) * (1 + d / a + d * l) / k ≤ b_const → max 1 k ^ 2 * (Ln - Dn_old ^ 2 / Nn_old) ≤ (K * √(b_const / (l ^ 2 + b_const))) ^ 2 * pn) :=
-    a28n_Q x a b h c e k s nu w x_ Nn Dn Ln pn hk_pos hhk hNn_pos hDn_pos hN_le_D hw_pos hw_ub K d hK_def hε_lt hR1 hR_lt hRD_le_L hL_le_Rstar hδ_nn hz_le_1d hOA_sc hexc hε_pos hu_pos h1ε_pos hy_le_R hy_pos hd_nn hAy_lb hl_sq hl_pos hl_le_y hl_lt hLn_pos hL_le_p hNn_old hDn_old
+    a28n_Q x b c e s nu x_ hk_pos hhk hNn_pos hDn_pos hN_le_D hw_pos hw_ub hK_def hd_nn hLn_pos
+      hL_le_p hε_lt hR1 hR_lt hRD_le_L hL_le_Rstar hδ_nn hz_le_1d hOA_sc hexc hε_pos hu_pos h1ε_pos
+      hy_le_R hy_pos hAy_lb hl_sq hl_pos hl_le_y hl_lt hNn_old hDn_old
   -- Branch on R < 1.12 vs R ≥ 1.12 (A194 §1e)
   by_cases hR112 : R < (112 : ℝ) / 100
-  exact a28n_smallR x a h c e k s nu w Nn Dn Ln pn qn hNn_pos hDn_pos hpn_pos hN_le_D K d c0 hK_def hcase hε_lt hR1 hL_le_Rstar hε_pos hu_pos hy_ge1 hy_le_R hK_lo hl_pos hl_le_y hL_le_p hNn_old hDn_old hqp_pos hqp_ub finish hR112
-  exact a28n_bigR x a h c e k s nu w Nn Dn Ln pn qn ha28 hk_pos K hK_lo d c0 hk_gt hcase hε_lt hR1 ha_pos hε_pos hl_pos hl_gt hl_lt hqp_pos hqp_ub finish hQ_hi hQ_bl hR112
+  exact a28n_smallR x a h c e s nu w hNn_pos hDn_pos hpn_pos hN_le_D hK_def hcase hK_lo hL_le_p
+    hqp_pos hε_lt hR1 hL_le_Rstar hε_pos hu_pos hy_ge1 hy_le_R hl_pos hl_le_y hNn_old hDn_old hqp_ub
+    finish hR112
+  exact a28n_bigR x h c e s nu w Nn Dn Ln ha28 hk_pos hK_lo hk_gt hcase ha_pos hqp_pos hε_lt hR1
+    hε_pos hl_pos hl_gt hl_lt hqp_ub finish hQ_hi hQ_bl hR112
 
 private lemma of_lam18_lb {a b c e h k ε g u r E δ lam : ℝ} (hk1 : k < 1) (hε_pos : 0 < ε)
     (hg_pos : 0 < g) (hg : g = 1 + c - k) (hu : u = g * ε) (hr : r = (a - h) * ε)
@@ -2146,84 +1907,54 @@ def WallA28NT {x : Fin 7 → ℝ³} (N : NF29 x) : Prop :=
   (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
     -N.a0 < 28
 
+set_option linter.unusedVariables false in
 set_option maxHeartbeats 1000000 in
-/-- Core scalar inequalities (a block of `wallA28_ofT`). -/
-private lemma a28w_scalar :
-    ∀ (x : Fin 7 → Euc(3)),
-    ∀ (N : NF29 x),
-    let a : ℝ := -N.a0
-    (28 ≤ a) →
-    let b : ℝ := N.b0
-    let h : ℝ := N.h0
-    let c : ℝ := -N.a2
-    let e : ℝ := -N.b2
-    let k : ℝ := N.h2
-    let s : ℝ := N.s
-    let t : ℝ := N.t
-    (Cvx a b h c e k s t) →
-    let ε : ℝ := 1 / (s - 1)
-    let g : ℝ := 1 + c - k
-    let u : ℝ := g * ε
-    let C : ℝ := (c - k) * ε
-    let r : ℝ := (a - h) * ε
-    let R : ℝ := r / h
-    let E : ℝ := e / u
-    let δ : ℝ := 1 - b - r * E
-    let J : ℝ := t - E
-    (s - 1 ≠ 0) →
-    (0 < ε) →
-    (0 < g) →
-    (1 + c - k ≠ 0) →
-    (0 < u) →
-    (e / (g / (s - 1)) = E) →
-    let YY : ℝ := ⟪x 5 - x 1, x 5 - x 1⟫
-    (0 < YY) →
-    (YY ≠ 0) →
-    let X : Euc(3) := x 4 - x 1
-    let Y_v : Euc(3) := x 5 - x 1
-    let Z : Euc(3) := x 3 - x 1
-    let P : Euc(3) := x 3 - x 4
-    (⟪x 5 - x 6, P⟫ ≤ 0) →
-    let nu : ℝ := ⟪X, Y_v⟫ / YY
-    let v : ℝ := ⟪Z, Y_v⟫ / YY
-    let w : ℝ := v - nu
-    let x_ : ℝ := (s - 1) * nu + E
-    let F : Euc(3) := g • X + e • Y_v
-    let B_old : Euc(3) := F - (g * nu + e) • Y_v
-    let H_v : Euc(3) := P - w • Y_v
-    let Nn : ℝ := ⟪B_old, B_old⟫ / YY / u ^ 2
-    let Dn : ℝ := ⟪B_old, H_v⟫ / YY / u
-    let Ln : ℝ := ⟪H_v, H_v⟫ / YY
-    (⟪Z, Y_v⟫ = v * YY) →
-    (⟪X, Y_v⟫ = nu * YY) →
-    (⟪Y_v, Z⟫ = v * YY) →
-    (⟪Y_v, X⟫ = nu * YY) →
-    (⟪B_old, Y_v⟫ = 0) →
-    (⟪Y_v, B_old⟫ = 0) →
-    (⟪H_v, Y_v⟫ = 0) →
-    (⟪Y_v, H_v⟫ = 0) →
-    (⟪B_old, B_old⟫ = u ^ 2 * Nn * YY) →
-    (⟪B_old, H_v⟫ = u * Dn * YY) →
-    (⟪H_v, B_old⟫ = u * Dn * YY) →
-    (⟪H_v, H_v⟫ = Ln * YY) →
-    (X = (1 / g) • B_old + nu • Y_v) →
-    (Z = H_v + (1 / g) • B_old + v • Y_v) →
-    (X = (ε / u) • B_old + (ε * (x_ - E)) • Y_v) →
-    (P = H_v + w • Y_v) →
-    (nu = ε * (x_ - E)) →
-    (⟪x 5 - x 1, TT x (-N.a0) N.h0 (-N.a2) (-N.b2) N.h2⟫ ≤ 0) →
-    (0 ≤ ⟪x 3 - x 6, x 5 - x 1⟫) →
-    (0 ≤ ⟪x 0 - x 5, x 3 - x 4⟫) →
-    (⟪x 4 - x 1, x 5 - x 1⟫ ≤ 0 → ⟪x 2 - x 1, x 4 - x 1⟫ ≤ 0) →
-    (0 ≤ ⟪x 4 - x 1, x 5 - x 1⟫ → 0 ≤ ⟪x 2 - x 1, ⟪x 4 - x 1, x 5 - x 1⟫ • (x 5 - x 1) - ⟪x 5 - x 1, x 5 - x 1⟫ • (x 4 - x 1)⟫) →
-    (0 ≤ ⟪x 2 - x 1, x 5 - x 6⟫) →
-    (⟪x 3 - x 1, (1 / N.h0) • (x 0 - x 1 - (⟪x 0 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫) • (x 5 - x 1))⟫ ≤ 0) →
-    (-N.a0 * ⟪x 3 - x 1, x 5 - x 1⟫ ≤ N.b0 * ⟪x 5 - x 1, x 5 - x 1⟫) →
-    (⟪x 4 - x 6, x 5 - x 6⟫ ≤ 0) →
-    (x 2 - x 1 = k • H_v + (-C / u) • B_old + (k * w - C * x_ - ε * E) • Y_v) →
-    (x 5 - x 6 = (-(1 + ε) / u) • B_old + (1 - ((1 + ε) * x_ + J - ε * E)) • Y_v) →
-    (w ≤ (a - h) / (s - 1) / h * x_) ∧ (s * nu + t ≤ v) ∧ (t - e / (g / (s - 1)) + x_ ≤ w) ∧ (a * v ≤ b) ∧ ((1 + ε) * Nn ≤ (t + (s - 1) * nu) * (1 - ((1 + ε) * x_ + (t - e / (g / (s - 1))) - ε * (e / (g / (s - 1)))))) ∧ (w * (1 - ((1 + ε) * x_ + (t - e / (g / (s - 1))) - ε * (e / (g / (s - 1))))) ≤ (1 + ε) * Dn) ∧ ((1 - ((1 + ε) * x_ + J - ε * E)) * (k * w - C * x_ - ε * E) ≥ (1 + ε) * (k * Dn - C * Nn)) ∧ ((a - h) / (s - 1) / h * Dn + ((a - h) / (s - 1) / h * x_ - w + (1 - b - (a - h) / (s - 1) * (e / (g / (s - 1)))) / h) * w ≤ Ln) ∧ (Ln ≤ ((a - h) / (s - 1) / h - ε) * Dn + (a - h) / (s - 1) / h * ε * Nn) ∧ (nu ≤ 0 → k * Dn - (c - k) / (s - 1) * Nn + (x_ - e / (g / (s - 1))) * (k * w - (c - k) / (s - 1) * x_ - ε * (e / (g / (s - 1)))) ≤ 0) ∧ (0 ≤ nu → k * Dn - (c - k) / (s - 1) * Nn ≤ 0) := by
-  intro x N a hge b h c e k s t H ε g u C r R E δ J hs1_ne hε_pos hg_pos hne_g hu_pos hE_eq_u YY hYY_pos hYY_ne X Y_v Z P hCP_raw nu v w x_ F B_old H_v Nn Dn Ln hZY hXY hYZ hYX hBY hYB hHY hYH hBB hBH hHB hHH hX_BH hZ_BH hX_BH' hP_BH hnu_eq hYT_raw hUY_raw hEP_raw hAXn_raw hAXp_raw hAC_raw hZV_raw hv_raw hBC_raw eA eC
+/-- The scalar inequalities of the `wall 28` configuration: ranges of `w`, `v`, `t`, the Gram
+rows for `N`, `D`, `L`, and the sign conditions in `nu` (a block of `wallA28_ofT`). -/
+private lemma a28w_scalar {x : Fin 7 → ℝ³} {N : NF29 x}
+    (hYT_raw : ⟪x 5 - x 1, TT x (-N.a0) N.h0 (-N.a2) (-N.b2) N.h2⟫ ≤ 0)
+    (hUY_raw : 0 ≤ ⟪x 3 - x 6, x 5 - x 1⟫) (hEP_raw : 0 ≤ ⟪x 0 - x 5, x 3 - x 4⟫)
+    (hAXn_raw : ⟪x 4 - x 1, x 5 - x 1⟫ ≤ 0 → ⟪x 2 - x 1, x 4 - x 1⟫ ≤ 0)
+    (hAXp_raw : 0 ≤ ⟪x 4 - x 1, x 5 - x 1⟫ → 0 ≤ ⟪x 2 - x 1, ⟪x 4 - x 1, x 5 - x 1⟫ • (x 5 - x 1) -
+      ⟪x 5 - x 1, x 5 - x 1⟫ • (x 4 - x 1)⟫) (hAC_raw : 0 ≤ ⟪x 2 - x 1, x 5 - x 6⟫)
+    (hZV_raw : ⟪x 3 - x 1, (1 / N.h0) • (x 0 - x 1 - (⟪x 0 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x
+      1⟫) • (x 5 - x 1))⟫ ≤ 0)
+    (hv_raw : -N.a0 * ⟪x 3 - x 1, x 5 - x 1⟫ ≤ N.b0 * ⟪x 5 - x 1, x 5 - x 1⟫)
+    (hBC_raw : ⟪x 4 - x 6, x 5 - x 6⟫ ≤ 0) :
+    let a := -N.a0; let b := N.b0; let h := N.h0; let c := -N.a2; let e := -N.b2; let k := N.h2
+    let s := N.s; let t := N.t; let ε := 1 / (s - 1); let g := 1 + c - k; let u := g * ε
+    let C := (c - k) * ε; let r := (a - h) * ε; let R := r / h; let E := e / u
+    let δ := 1 - b - r * E; let J := t - E; let YY := ⟪x 5 - x 1, x 5 - x 1⟫; let X := x 4 - x 1
+    let Y_v := x 5 - x 1; let Z := x 3 - x 1; let P := x 3 - x 4; let nu := ⟪X, Y_v⟫ / YY
+    let v := ⟪Z, Y_v⟫ / YY; let w := v - nu; let x_ := (s - 1) * nu + E; let F := g • X + e • Y_v
+    let B_old := F - (g * nu + e) • Y_v; let H_v := P - w • Y_v
+    let Nn := ⟪B_old, B_old⟫ / YY / u ^ 2; let Dn := ⟪B_old, H_v⟫ / YY / u
+    let Ln := ⟪H_v, H_v⟫ / YY
+    ∀ (hge : 28 ≤ a) (H : Cvx a b h c e k s t) (hs1_ne : s - 1 ≠ 0) (hε_pos : 0 < ε)
+      (hg_pos : 0 < g) (hne_g : 1 + c - k ≠ 0) (hu_pos : 0 < u) (hE_eq_u : e / (g / (s - 1)) = E)
+      (hYY_pos : 0 < YY) (hYY_ne : YY ≠ 0) (hCP_raw : ⟪x 5 - x 6, P⟫ ≤ 0) (hZY : ⟪Z, Y_v⟫ = v * YY)
+      (hXY : ⟪X, Y_v⟫ = nu * YY) (hYZ : ⟪Y_v, Z⟫ = v * YY) (hYX : ⟪Y_v, X⟫ = nu * YY)
+      (hBY : ⟪B_old, Y_v⟫ = 0) (hYB : ⟪Y_v, B_old⟫ = 0) (hHY : ⟪H_v, Y_v⟫ = 0)
+      (hYH : ⟪Y_v, H_v⟫ = 0) (hBB : ⟪B_old, B_old⟫ = u ^ 2 * Nn * YY)
+      (hBH : ⟪B_old, H_v⟫ = u * Dn * YY) (hHB : ⟪H_v, B_old⟫ = u * Dn * YY)
+      (hHH : ⟪H_v, H_v⟫ = Ln * YY) (hX_BH : X = (1 / g) • B_old + nu • Y_v)
+      (hZ_BH : Z = H_v + (1 / g) • B_old + v • Y_v)
+      (hX_BH' : X = (ε / u) • B_old + (ε * (x_ - E)) • Y_v) (hP_BH : P = H_v + w • Y_v)
+      (hnu_eq : nu = ε * (x_ - E))
+      (eA : x 2 - x 1 = k • H_v + (-C / u) • B_old + (k * w - C * x_ - ε * E) • Y_v)
+      (eC : x 5 - x 6 = (-(1 + ε) / u) • B_old + (1 - ((1 + ε) * x_ + J - ε * E)) • Y_v),
+    (w ≤ (a - h) / (s - 1) / h * x_) ∧ (s * nu + t ≤ v) ∧ (t - e / (g / (s - 1)) + x_ ≤ w) ∧ (a * v
+      ≤ b) ∧ ((1 + ε) * Nn ≤ (t + (s - 1) * nu) * (1 - ((1 + ε) * x_ + (t - e / (g / (s - 1))) - ε *
+      (e / (g / (s - 1)))))) ∧ (w * (1 - ((1 + ε) * x_ + (t - e / (g / (s - 1))) - ε * (e / (g / (s
+      - 1))))) ≤ (1 + ε) * Dn) ∧ ((1 - ((1 + ε) * x_ + J - ε * E)) * (k * w - C * x_ - ε * E) ≥ (1 +
+      ε) * (k * Dn - C * Nn)) ∧ ((a - h) / (s - 1) / h * Dn + ((a - h) / (s - 1) / h * x_ - w + (1 -
+      b - (a - h) / (s - 1) * (e / (g / (s - 1)))) / h) * w ≤ Ln) ∧ (Ln ≤ ((a - h) / (s - 1) / h -
+      ε) * Dn + (a - h) / (s - 1) / h * ε * Nn) ∧ (nu ≤ 0 → k * Dn - (c - k) / (s - 1) * Nn + (x_ -
+      e / (g / (s - 1))) * (k * w - (c - k) / (s - 1) * x_ - ε * (e / (g / (s - 1)))) ≤ 0) ∧ (0 ≤ nu
+      → k * Dn - (c - k) / (s - 1) * Nn ≤ 0) := by
+  intro a b h c e k s t ε g u C r R E δ J YY X Y_v Z P nu v w x_ F B_old H_v Nn Dn Ln hge H hs1_ne
+    hε_pos hg_pos hne_g hu_pos hE_eq_u hYY_pos hYY_ne hCP_raw hZY hXY hYZ hYX hBY hYB hHY hYH hBB
+    hBH hHB hHH hX_BH hZ_BH hX_BH' hP_BH hnu_eq eA eC
   -- Core scalar inequalities
   have hYT_sc : w ≤ (a - h) / (s - 1) / h * x_ := by
     have hev : ⟪Y_v, TT x a h c e k⟫ = (h * g * w - (a - h) * (g * nu + e)) * YY := by
@@ -2383,56 +2114,32 @@ private lemma a28w_scalar :
     rw [show (c - k) / (s - 1) = C by dsimp only [C, ε]; ring]; linarith only [hge']
   exact ⟨hYT_sc, hUY_raw_sc, hUY_sc, hv_le, hOB_sc, hCP_sc, hAC_sc, hEP_sc, hZV_sc, hAX_neg_sc, hAX_pos_sc⟩
 
+set_option linter.unusedVariables false in
 set_option maxHeartbeats 1000000 in
-/-- `δ` bounds (a block of `wallA28_ofT`). -/
-private lemma a28w_delta :
-    ∀ (x : Fin 7 → Euc(3)),
-    ∀ (N : NF29 x),
-    let a : ℝ := -N.a0
-    let b : ℝ := N.b0
-    let h : ℝ := N.h0
-    let c : ℝ := -N.a2
-    let e : ℝ := -N.b2
-    let k : ℝ := N.h2
-    let s : ℝ := N.s
-    let t : ℝ := N.t
-    (Cvx a b h c e k s t) →
-    let ε : ℝ := 1 / (s - 1)
-    let g : ℝ := 1 + c - k
-    let u : ℝ := g * ε
-    let r : ℝ := (a - h) * ε
-    let R : ℝ := r / h
-    let E : ℝ := e / u
-    let δ : ℝ := 1 - b - r * E
-    (s - 1 ≠ 0) →
-    (0 < ε) →
-    (0 < g) →
-    (1 < R) →
-    (e / (g / (s - 1)) = E) →
-    let YY : ℝ := ⟪x 5 - x 1, x 5 - x 1⟫
-    let X : Euc(3) := x 4 - x 1
-    let Y_v : Euc(3) := x 5 - x 1
-    let Z : Euc(3) := x 3 - x 1
-    let P : Euc(3) := x 3 - x 4
-    let nu : ℝ := ⟪X, Y_v⟫ / YY
-    let v : ℝ := ⟪Z, Y_v⟫ / YY
-    let w : ℝ := v - nu
-    let x_ : ℝ := (s - 1) * nu + E
-    let F : Euc(3) := g • X + e • Y_v
-    let B_old : Euc(3) := F - (g * nu + e) • Y_v
-    let H_v : Euc(3) := P - w • Y_v
-    let Nn : ℝ := ⟪B_old, B_old⟫ / YY / u ^ 2
-    let Dn : ℝ := ⟪B_old, H_v⟫ / YY / u
-    let Ln : ℝ := ⟪H_v, H_v⟫ / YY
-    (w ≤ (a - h) / (s - 1) / h * x_) →
-    ((a - h) / (s - 1) / h * Dn + ((a - h) / (s - 1) / h * x_ - w + (1 - b - (a - h) / (s - 1) * (e / (g / (s - 1)))) / h) * w ≤ Ln) →
-    (Ln ≤ ((a - h) / (s - 1) / h - ε) * Dn + (a - h) / (s - 1) / h * ε * Nn) →
-    (1 - (1 - b - (a - h) * (1 / (s - 1)) * (e / ((1 + c - k) * (1 / (s - 1))))) - (a - h) * (1 / (s - 1)) * x_ + h * (v - nu) ≤ 1) →
-    (Nn ≤ v - nu) →
-    (Nn ≤ Dn) →
-    (0 < w) →
-    ((a - h) / (s - 1) / h = R) ∧ (Ln ≤ R * Dn + ε * (R * Nn - Dn)) ∧ (1 - b - (a - h) / (s - 1) * (e / (g / (s - 1))) ≤ 1 / (s - 1) * ((a - h) / (s - 1) - h)) ∧ (1 - (1 - b - (a - h) / (s - 1) * (e / (g / (s - 1)))) - (a - h) / (s - 1) * x_ + h * w ≤ 1) := by
-  intro x N a b h c e k s t H ε g u r R E δ hs1_ne hε_pos hg_pos hR1 hE_eq_u YY X Y_v Z P nu v w x_ F B_old H_v Nn Dn Ln hYT_sc hEP_sc hZV_sc hz_le1 hN_le_w hN_le_D hw_pos
+/-- `(a - h) / (s - 1) / h = R`, `L ≤ R D + ε (R N - D)`, and the upper bounds on `δ` and the
+height (a block of `wallA28_ofT`). -/
+private lemma a28w_delta (x : Fin 7 → ℝ³) {a b h c e k s t : ℝ} (H : Cvx a b h c e k s t)
+    (hs1_ne : s - 1 ≠ 0) :
+    let ε := 1 / (s - 1); let g := 1 + c - k; let u := g * ε; let r := (a - h) * ε; let R := r / h
+    let E := e / u; let δ := 1 - b - r * E; let YY := ⟪x 5 - x 1, x 5 - x 1⟫; let X := x 4 - x 1
+    let Y_v := x 5 - x 1; let Z := x 3 - x 1; let P := x 3 - x 4; let nu := ⟪X, Y_v⟫ / YY
+    let v := ⟪Z, Y_v⟫ / YY; let w := v - nu; let x_ := (s - 1) * nu + E; let F := g • X + e • Y_v
+    let B_old := F - (g * nu + e) • Y_v; let H_v := P - w • Y_v
+    let Nn := ⟪B_old, B_old⟫ / YY / u ^ 2; let Dn := ⟪B_old, H_v⟫ / YY / u
+    let Ln := ⟪H_v, H_v⟫ / YY
+    ∀ (hε_pos : 0 < ε) (hg_pos : 0 < g) (hR1 : 1 < R) (hE_eq_u : e / (g / (s - 1)) = E)
+      (hYT_sc : w ≤ (a - h) / (s - 1) / h * x_)
+      (hEP_sc : (a - h) / (s - 1) / h * Dn + ((a - h) / (s - 1) / h * x_ - w + (1 - b - (a - h) / (s
+        - 1) * (e / (g / (s - 1)))) / h) * w ≤ Ln)
+      (hZV_sc : Ln ≤ ((a - h) / (s - 1) / h - ε) * Dn + (a - h) / (s - 1) / h * ε * Nn)
+      (hz_le1 : 1 - (1 - b - (a - h) * (1 / (s - 1)) * (e / ((1 + c - k) * (1 / (s - 1))))) - (a -
+        h) * (1 / (s - 1)) * x_ + h * (v - nu) ≤ 1) (hN_le_w : Nn ≤ v - nu) (hN_le_D : Nn ≤ Dn)
+      (hw_pos : 0 < w),
+    ((a - h) / (s - 1) / h = R) ∧ (Ln ≤ R * Dn + ε * (R * Nn - Dn)) ∧ (1 - b - (a - h) / (s - 1) *
+      (e / (g / (s - 1))) ≤ 1 / (s - 1) * ((a - h) / (s - 1) - h)) ∧ (1 - (1 - b - (a - h) / (s - 1)
+      * (e / (g / (s - 1)))) - (a - h) / (s - 1) * x_ + h * w ≤ 1) := by
+  intro ε g u r R E δ YY X Y_v Z P nu v w x_ F B_old H_v Nn Dn Ln hε_pos hg_pos hR1 hE_eq_u hYT_sc
+    hEP_sc hZV_sc hz_le1 hN_le_w hN_le_D hw_pos
   have hR_eq_sc : (a - h) / (s - 1) / h = R := by dsimp only [R, r, ε]; ring
   have hL_le_Rstar : Ln ≤ R * Dn + ε * (R * Nn - Dn) := by rw [hR_eq_sc] at hZV_sc; linarith only [hZV_sc]
   have hδ_imp : δ ≤ ε * (r - h) :=
@@ -2456,82 +2163,45 @@ private lemma a28w_delta :
     rw [h1', show (a - h) / (s - 1) = r by dsimp only [r, ε]; ring]; exact hz_le1
   exact ⟨hR_eq_sc, hL_le_Rstar, hδ_imp', hz_le1'⟩
 
+set_option linter.unusedVariables false in
 set_option maxHeartbeats 1000000 in
-/-- `D > 0.8931 w` and the rows after it (a block of `wallA28_ofT`). -/
-private lemma a28w_D_lb :
-    ∀ (x : Fin 7 → Euc(3)),
-    ∀ (N : NF29 x),
-    let a : ℝ := -N.a0
-    (28 ≤ a) →
-    let b : ℝ := N.b0
-    let h : ℝ := N.h0
-    let c : ℝ := -N.a2
-    let e : ℝ := -N.b2
-    let k : ℝ := N.h2
-    (a * (1 - k) - c * (1 - h) < 0) →
-    (a * (k - 1) < h * c) →
-    let s : ℝ := N.s
-    (1 < s) →
-    let t : ℝ := N.t
-    (t < 1) →
-    (Cvx a b h c e k s t) →
-    (h ≤ 1) →
-    let ε : ℝ := 1 / (s - 1)
-    let g : ℝ := 1 + c - k
-    ((1 - b) * g ≠ (a - h) * e) →
-    (1 < s → a * (1 - k) - c * (1 - h) < 0 → a * (k - 1) < h * c → (1 - b) * g ≠ (a - h) * e → (1 - t) * a ≤ s * (b + h)) →
-    let u : ℝ := g * ε
-    let C : ℝ := (c - k) * ε
-    let r : ℝ := (a - h) * ε
-    let R : ℝ := r / h
-    let E : ℝ := e / u
-    let δ : ℝ := 1 - b - r * E
-    let J : ℝ := t - E
-    (0 < s - 1) →
-    (s - 1 ≠ 0) →
-    (0 < ε) →
-    (0 < g) →
-    (1 + c - k ≠ 0) →
-    (0 < u) →
-    (0 ≤ δ) →
-    (e / (g / (s - 1)) = E) →
-    let YY : ℝ := ⟪x 5 - x 1, x 5 - x 1⟫
-    (0 < YY) →
-    let X : Euc(3) := x 4 - x 1
-    let Y_v : Euc(3) := x 5 - x 1
-    let Z : Euc(3) := x 3 - x 1
-    let P : Euc(3) := x 3 - x 4
-    (⟪x 5 - x 6, P⟫ ≤ 0) →
-    let nu : ℝ := ⟪X, Y_v⟫ / YY
-    let v : ℝ := ⟪Z, Y_v⟫ / YY
-    let w : ℝ := v - nu
-    let x_ : ℝ := (s - 1) * nu + E
-    let F : Euc(3) := g • X + e • Y_v
-    let B_old : Euc(3) := F - (g * nu + e) • Y_v
-    let H_v : Euc(3) := P - w • Y_v
-    let Nn : ℝ := ⟪B_old, B_old⟫ / YY / u ^ 2
-    let Dn : ℝ := ⟪B_old, H_v⟫ / YY / u
-    let Ln : ℝ := ⟪H_v, H_v⟫ / YY
-    (⟪Y_v, P⟫ = w * YY) →
-    (⟪B_old, Y_v⟫ = 0) →
-    (⟪H_v, Y_v⟫ = 0) →
-    (⟪Y_v, H_v⟫ = 0) →
-    (⟪B_old, H_v⟫ = u * Dn * YY) →
-    (⟪H_v, H_v⟫ = Ln * YY) →
-    (Z = H_v + (1 / g) • B_old + v • Y_v) →
-    (X = (ε / u) • B_old + (ε * (x_ - E)) • Y_v) →
-    (P = H_v + w • Y_v) →
-    (nu = ε * (x_ - E)) →
-    ((c - k) * ε * E - e = -ε * E) →
-    (0 ≤ ⟪x 0 - x 2, x 3 - x 4⟫) →
-    (s * nu + t ≤ v) →
-    ((1 + ε) * Nn ≤ (t + (s - 1) * nu) * (1 - ((1 + ε) * x_ + (t - e / (g / (s - 1))) - ε * (e / (g / (s - 1)))))) →
-    ((1 - v) * (v - nu) / (1 + 1 / (s - 1)) ≤ Dn) →
-    (0 < w) →
-    (v ≤ 1 / a) →
-    (1 - (1 - b - (a - h) * (1 / (s - 1)) * (e / ((1 + c - k) * (1 / (s - 1))))) - (a - h) * (1 / (s - 1)) * x_ + h * (v - nu) ≤ 1 - (1 - b - (a - h) * (1 / (s - 1)) * (e / ((1 + c - k) * (1 / (s - 1)))))) →
-    (8931 / 10000 * w < Dn) ∧ ((k * R - C) * Dn + (k - h) * (Ln - R * Dn) ≤ (1 - δ - r * x_ + h * w - (k * w - C * x_ - ε * E)) * w) ∧ (0 < ⟪X, P⟫ / YY) ∧ ((1 + ε) * Nn ≤ (1 - ((1 + ε) * x_ + J - ε * E)) * w) := by
-  intro x N a hge b h c e k hq hJ s hs t ht H h1 ε g hm1ne hE01 u C r R E δ J hs1_pos hs1_ne hε_pos hg_pos hne_g hu_pos hδ_nn hE_eq_u YY hYY_pos X Y_v Z P hCP_raw nu v w x_ F B_old H_v Nn Dn Ln hYP hBY hHY hYH hBH hHH hZ_BH hX_BH' hP_BH hnu_eq hεE hOAP_raw hUY_raw_sc hOB_sc hD_lb_ex hw_pos hv_ub_a hz_le_1d
+/-- `0.8931 w < D`, the row bounding `L - R D`, `0 < ⟪X, P⟫` and `(1 + ε) N ≤ (1 - ..) w`
+(a block of `wallA28_ofT`). -/
+private lemma a28w_D_lb {x : Fin 7 → ℝ³} (N : NF29 x) (hOAP_raw : 0 ≤ ⟪x 0 - x 2, x 3 - x 4⟫) :
+    let a := -N.a0; let b := N.b0; let h := N.h0; let c := -N.a2; let e := -N.b2; let k := N.h2
+    let s := N.s; let t := N.t; let ε := 1 / (s - 1); let g := 1 + c - k; let u := g * ε
+    let C := (c - k) * ε; let r := (a - h) * ε; let R := r / h; let E := e / u
+    let δ := 1 - b - r * E; let J := t - E; let YY := ⟪x 5 - x 1, x 5 - x 1⟫; let X := x 4 - x 1
+    let Y_v := x 5 - x 1; let Z := x 3 - x 1; let P := x 3 - x 4; let nu := ⟪X, Y_v⟫ / YY
+    let v := ⟪Z, Y_v⟫ / YY; let w := v - nu; let x_ := (s - 1) * nu + E; let F := g • X + e • Y_v
+    let B_old := F - (g * nu + e) • Y_v; let H_v := P - w • Y_v
+    let Nn := ⟪B_old, B_old⟫ / YY / u ^ 2; let Dn := ⟪B_old, H_v⟫ / YY / u
+    let Ln := ⟪H_v, H_v⟫ / YY
+    ∀ (hge : 28 ≤ a) (hq : a * (1 - k) - c * (1 - h) < 0) (hJ : a * (k - 1) < h * c) (hs : 1 < s)
+      (ht : t < 1) (H : Cvx a b h c e k s t) (h1 : h ≤ 1) (hm1ne : (1 - b) * g ≠ (a - h) * e)
+      (hE01 : 1 < s → a * (1 - k) - c * (1 - h) < 0 → a * (k - 1) < h * c → (1 - b) * g ≠ (a - h) *
+        e → (1 - t) * a ≤ s * (b + h)) (hs1_pos : 0 < s - 1) (hs1_ne : s - 1 ≠ 0) (hε_pos : 0 < ε)
+      (hg_pos : 0 < g) (hne_g : 1 + c - k ≠ 0) (hu_pos : 0 < u) (hδ_nn : 0 ≤ δ)
+      (hE_eq_u : e / (g / (s - 1)) = E) (hYY_pos : 0 < YY) (hCP_raw : ⟪x 5 - x 6, P⟫ ≤ 0)
+      (hYP : ⟪Y_v, P⟫ = w * YY) (hBY : ⟪B_old, Y_v⟫ = 0) (hHY : ⟪H_v, Y_v⟫ = 0)
+      (hYH : ⟪Y_v, H_v⟫ = 0) (hBH : ⟪B_old, H_v⟫ = u * Dn * YY) (hHH : ⟪H_v, H_v⟫ = Ln * YY)
+      (hZ_BH : Z = H_v + (1 / g) • B_old + v • Y_v)
+      (hX_BH' : X = (ε / u) • B_old + (ε * (x_ - E)) • Y_v) (hP_BH : P = H_v + w • Y_v)
+      (hnu_eq : nu = ε * (x_ - E)) (hεE : (c - k) * ε * E - e = -ε * E)
+      (hUY_raw_sc : s * nu + t ≤ v)
+      (hOB_sc : (1 + ε) * Nn ≤ (t + (s - 1) * nu) * (1 - ((1 + ε) * x_ + (t - e / (g / (s - 1))) - ε
+        * (e / (g / (s - 1)))))) (hD_lb_ex : (1 - v) * (v - nu) / (1 + 1 / (s - 1)) ≤ Dn)
+      (hw_pos : 0 < w) (hv_ub_a : v ≤ 1 / a)
+      (hz_le_1d : 1 - (1 - b - (a - h) * (1 / (s - 1)) * (e / ((1 + c - k) * (1 / (s - 1))))) - (a -
+        h) * (1 / (s - 1)) * x_ + h * (v - nu) ≤ 1 - (1 - b - (a - h) * (1 / (s - 1)) * (e / ((1 + c
+        - k) * (1 / (s - 1)))))),
+    (8931 / 10000 * w < Dn) ∧ ((k * R - C) * Dn + (k - h) * (Ln - R * Dn) ≤ (1 - δ - r * x_ + h * w
+      - (k * w - C * x_ - ε * E)) * w) ∧ (0 < ⟪X, P⟫ / YY) ∧ ((1 + ε) * Nn ≤ (1 - ((1 + ε) * x_ + J
+      - ε * E)) * w) := by
+  intro a b h c e k s t ε g u C r R E δ J YY X Y_v Z P nu v w x_ F B_old H_v Nn Dn Ln hge hq hJ hs
+    ht H h1 hm1ne hE01 hs1_pos hs1_ne hε_pos hg_pos hne_g hu_pos hδ_nn hE_eq_u hYY_pos hCP_raw hYP
+    hBY hHY hYH hBH hHH hZ_BH hX_BH' hP_BH hnu_eq hεE hUY_raw_sc hOB_sc hD_lb_ex hw_pos hv_ub_a
+    hz_le_1d
   have hD_lb_945 : (8931 : ℝ) / 10000 * w < Dn := by
     have h1' : s ≥ (756 : ℝ) / 55 := by
       have h1mv_pos : 0 < 1 - v := by have : v ≤ 1 / 28 := le_trans hv_ub_a (one_div_le_one_div_of_le (by norm_num) hge); linarith
@@ -2618,104 +2288,70 @@ private lemma a28w_D_lb :
       linarith only [this])
   exact ⟨hD_lb_945, hOA_sc, hXP_pos, hN_cy_le_w⟩
 
+set_option linter.unusedVariables false in
 set_option maxHeartbeats 1000000 in
-/-- Branch `k < 1` (a block of `wallA28_ofT`). -/
-private lemma a28w_k_lt_one :
-    ∀ (x : Fin 7 → Euc(3)),
-    ∀ (N : NF29 x),
-    let a : ℝ := -N.a0
-    (28 ≤ a) →
-    let b : ℝ := N.b0
-    let h : ℝ := N.h0
-    let c : ℝ := -N.a2
-    let e : ℝ := -N.b2
-    let k : ℝ := N.h2
-    (a * (1 - k) - c * (1 - h) < 0) →
-    (a * (k - 1) < h * c) →
-    let s : ℝ := N.s
-    (1 < s) →
-    let t : ℝ := N.t
-    (Cvx a b h c e k s t) →
-    (h ≤ 1) →
-    (h < k) →
-    let ε : ℝ := 1 / (s - 1)
-    let g : ℝ := 1 + c - k
-    ((1 - b) * g ≠ (a - h) * e) →
-    (1 < s → a * (1 - k) - c * (1 - h) < 0 → a * (k - 1) < h * c → (1 - b) * g ≠ (a - h) * e → h < k * a - h * c ∧ (k < 1 → k * b + h * e < k * a - h * c ∧ c < a)) →
-    let u : ℝ := g * ε
-    let C : ℝ := (c - k) * ε
-    let r : ℝ := (a - h) * ε
-    let R : ℝ := r / h
-    let E : ℝ := e / u
-    let δ : ℝ := 1 - b - r * E
-    (s - 1 ≠ 0) →
-    (0 < ε) →
-    (0 < g) →
-    (1 + c - k ≠ 0) →
-    (0 < u) →
-    (0 < E) →
-    (1 < R) →
-    (0 < r) →
-    (E < 1) →
-    (0 ≤ δ) →
-    let YY : ℝ := ⟪x 5 - x 1, x 5 - x 1⟫
-    (0 < YY) →
-    let X : Euc(3) := x 4 - x 1
-    let Y_v : Euc(3) := x 5 - x 1
-    let Z : Euc(3) := x 3 - x 1
-    let P : Euc(3) := x 3 - x 4
-    let nu : ℝ := ⟪X, Y_v⟫ / YY
-    let v : ℝ := ⟪Z, Y_v⟫ / YY
-    let w : ℝ := v - nu
-    let x_ : ℝ := (s - 1) * nu + E
-    let F : Euc(3) := g • X + e • Y_v
-    let B_old : Euc(3) := F - (g * nu + e) • Y_v
-    let H_v : Euc(3) := P - w • Y_v
-    let Nn : ℝ := ⟪B_old, B_old⟫ / YY / u ^ 2
-    let Dn : ℝ := ⟪B_old, H_v⟫ / YY / u
-    let Ln : ℝ := ⟪H_v, H_v⟫ / YY
-    (⟪B_old, Y_v⟫ = 0) →
-    (⟪Y_v, B_old⟫ = 0) →
-    (⟪H_v, Y_v⟫ = 0) →
-    (⟪Y_v, H_v⟫ = 0) →
-    (⟪B_old, B_old⟫ = u ^ 2 * Nn * YY) →
-    (⟪B_old, H_v⟫ = u * Dn * YY) →
-    (⟪H_v, B_old⟫ = u * Dn * YY) →
-    (⟪H_v, H_v⟫ = Ln * YY) →
-    (Z = H_v + (1 / g) • B_old + v • Y_v) →
-    (X = (ε / u) • B_old + (ε * (x_ - E)) • Y_v) →
-    (P = H_v + w • Y_v) →
-    (nu = ε * (x_ - E)) →
-    (0 < Nn) →
-    (N.h2 < 1 → ⟪x 0 - x 3, x 4 - x 1 + ((N.b0 * (1 - N.h2) + -N.b2 * (1 - N.h0)) / -(-N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0))) • (x 5 - x 1)⟫ ≤ 0) →
-    (N.h2 < 1 → ⟪x 2 - x 4, x 2 - x 3⟫ ≤ 0) →
-    (w ≤ (a - h) / (s - 1) / h * x_) →
-    (0 < x_) →
-    (v - nu ≤ 1 / a) →
-    (Nn ≤ v - nu) →
-    (Nn ≤ Dn) →
-    ((1 - v) * (v - nu) / (1 + 1 / (s - 1)) ≤ Dn) →
-    (Dn ≤ (a - h) * (1 / (s - 1)) / h * Nn) →
-    ((a - h) * (1 / (s - 1)) / h * Dn ≤ Ln) →
-    (Dn ≤ ((c - k) * (1 / (s - 1)) / k + 1) * (v - nu)) →
-    (0 < w) →
-    (0 < Dn) →
-    ((a - h) / (s - 1) / h = R) →
-    (Ln ≤ R * Dn + ε * (R * Nn - Dn)) →
-    (1 / (s - 1) < 79 / 1000) →
-    ((a - h) * (1 / (s - 1)) - h < 112 / 100) →
-    ((a - h) * (1 / (s - 1)) < 212 / 100) →
-    (1 - b - (a - h) * (1 / (s - 1)) * (e / ((1 + c - k) * (1 / (s - 1)))) < 89 / 1000) →
-    (893 / 1000 * (v - nu) < Dn) →
-    (83 / 100 < 1 - (1 - b - (a - h) * (1 / (s - 1)) * (e / ((1 + c - k) * (1 / (s - 1))))) - (a - h) * (1 / (s - 1)) * x_ + h * (v - nu) - v) →
-    ((a - 1 - 1 / (s - 1)) * (v - nu) ≤ 1 - (1 - b - (a - h) * (1 / (s - 1)) * (e / ((1 + c - k) * (1 / (s - 1))))) - (a - h) * (1 / (s - 1)) * x_ + h * (v - nu) - v) →
-    (245 / 280 * a ≤ (a - 1 - 1 / (s - 1)) * (1 - (1 - b - (a - h) * (1 / (s - 1)) * (e / ((1 + c - k) * (1 / (s - 1))))))) →
-    (v ≤ 1 / a) →
-    ((k * R - C) * Dn + (k - h) * (Ln - R * Dn) ≤ (1 - δ - r * x_ + h * w - (k * w - C * x_ - ε * E)) * w) →
-    (R < 326 / 100 → (1 ≤ k → k * R < u + 1) → ∀ (K d c0 : ℝ), K = max 1 k → 884 / 1000 < k → 0 ≤ 1 - b - (a - h) * (1 / (s - 1)) * (e / ((1 + c - k) * (1 / (s - 1)))) → (c - k) * (1 / (s - 1)) - k * (⟪(1 + c - k) • (x 4 - x 1) + e • (x 5 - x 1) - ((1 + c - k) * (⟪x 4 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫) + e) • (x 5 - x 1), x 3 - x 4 - (⟪x 3 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫ - ⟪x 4 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫) • (x 5 - x 1)⟫ / ⟪x 5 - x 1, x 5 - x 1⟫ / ((1 + c - k) * (1 / (s - 1))) / (⟪(1 + c - k) • (x 4 - x 1) + e • (x 5 - x 1) - ((1 + c - k) * (⟪x 4 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫) + e) • (x 5 - x 1), (1 + c - k) • (x 4 - x 1) + e • (x 5 - x 1) - ((1 + c - k) * (⟪x 4 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫) + e) • (x 5 - x 1)⟫ / ⟪x 5 - x 1, x 5 - x 1⟫ / ((1 + c - k) * (1 / (s - 1))) ^ 2)) < d → k < 1 ∧ K = 1 ∧ d = 79 / 1000 ∧ c0 = 201 / 1000 ∨ 1 ≤ k ∧ K ≤ 1038 / 1000 ∧ d = 11 / 1000 ∧ c0 = 160 / 1000 → False) →
-    (k < 1) →
+/-- The branch `k < 1` is impossible (a block of `wallA28_ofT`). -/
+private lemma a28w_k_lt_one {x : Fin 7 → ℝ³} {N : NF29 x}
+    (hW18_raw : N.h2 < 1 → ⟪x 0 - x 3, x 4 - x 1 + ((N.b0 * (1 - N.h2) + -N.b2 * (1 - N.h0)) /
+      -(-N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0))) • (x 5 - x 1)⟫ ≤ 0)
+    (hflt_raw : N.h2 < 1 → ⟪x 2 - x 4, x 2 - x 3⟫ ≤ 0) :
+    let a := -N.a0; let b := N.b0; let h := N.h0; let c := -N.a2; let e := -N.b2; let k := N.h2
+    let s := N.s; let t := N.t; let ε := 1 / (s - 1); let g := 1 + c - k; let u := g * ε
+    let C := (c - k) * ε; let r := (a - h) * ε; let R := r / h; let E := e / u
+    let δ := 1 - b - r * E; let YY := ⟪x 5 - x 1, x 5 - x 1⟫; let X := x 4 - x 1
+    let Y_v := x 5 - x 1; let Z := x 3 - x 1; let P := x 3 - x 4; let nu := ⟪X, Y_v⟫ / YY
+    let v := ⟪Z, Y_v⟫ / YY; let w := v - nu; let x_ := (s - 1) * nu + E; let F := g • X + e • Y_v
+    let B_old := F - (g * nu + e) • Y_v; let H_v := P - w • Y_v
+    let Nn := ⟪B_old, B_old⟫ / YY / u ^ 2; let Dn := ⟪B_old, H_v⟫ / YY / u
+    let Ln := ⟪H_v, H_v⟫ / YY
+    ∀ (hge : 28 ≤ a) (hq : a * (1 - k) - c * (1 - h) < 0) (hJ : a * (k - 1) < h * c) (hs : 1 < s)
+      (H : Cvx a b h c e k s t) (h1 : h ≤ 1) (hhk : h < k) (hm1ne : (1 - b) * g ≠ (a - h) * e)
+      (hK2S : 1 < s → a * (1 - k) - c * (1 - h) < 0 → a * (k - 1) < h * c → (1 - b) * g ≠ (a - h) *
+        e → h < k * a - h * c ∧ (k < 1 → k * b + h * e < k * a - h * c ∧ c < a))
+      (hs1_ne : s - 1 ≠ 0) (hε_pos : 0 < ε) (hg_pos : 0 < g) (hne_g : 1 + c - k ≠ 0)
+      (hu_pos : 0 < u) (hE_pos : 0 < E) (hR1 : 1 < R) (hr_pos : 0 < r) (hE_lt1 : E < 1)
+      (hδ_nn : 0 ≤ δ) (hYY_pos : 0 < YY) (hBY : ⟪B_old, Y_v⟫ = 0) (hYB : ⟪Y_v, B_old⟫ = 0)
+      (hHY : ⟪H_v, Y_v⟫ = 0) (hYH : ⟪Y_v, H_v⟫ = 0) (hBB : ⟪B_old, B_old⟫ = u ^ 2 * Nn * YY)
+      (hBH : ⟪B_old, H_v⟫ = u * Dn * YY) (hHB : ⟪H_v, B_old⟫ = u * Dn * YY)
+      (hHH : ⟪H_v, H_v⟫ = Ln * YY) (hZ_BH : Z = H_v + (1 / g) • B_old + v • Y_v)
+      (hX_BH' : X = (ε / u) • B_old + (ε * (x_ - E)) • Y_v) (hP_BH : P = H_v + w • Y_v)
+      (hnu_eq : nu = ε * (x_ - E)) (hNn_pos : 0 < Nn) (hYT_sc : w ≤ (a - h) / (s - 1) / h * x_)
+      (hx_pos : 0 < x_) (hw_ub : v - nu ≤ 1 / a) (hN_le_w : Nn ≤ v - nu) (hN_le_D : Nn ≤ Dn)
+      (hD_lb_ex : (1 - v) * (v - nu) / (1 + 1 / (s - 1)) ≤ Dn)
+      (hD_le_RN : Dn ≤ (a - h) * (1 / (s - 1)) / h * Nn)
+      (hRD_le_L : (a - h) * (1 / (s - 1)) / h * Dn ≤ Ln)
+      (hD_Ckw : Dn ≤ ((c - k) * (1 / (s - 1)) / k + 1) * (v - nu)) (hw_pos : 0 < w)
+      (hDn_pos : 0 < Dn) (hR_eq_sc : (a - h) / (s - 1) / h = R)
+      (hL_le_Rstar : Ln ≤ R * Dn + ε * (R * Nn - Dn)) (hε_lt : 1 / (s - 1) < 79 / 1000)
+      (hrh_lt : (a - h) * (1 / (s - 1)) - h < 112 / 100)
+      (hr_lt : (a - h) * (1 / (s - 1)) < 212 / 100)
+      (hδ_lt : 1 - b - (a - h) * (1 / (s - 1)) * (e / ((1 + c - k) * (1 / (s - 1)))) < 89 / 1000)
+      (hD_lb : 893 / 1000 * (v - nu) < Dn)
+      (hzv_gt : 83 / 100 < 1 - (1 - b - (a - h) * (1 / (s - 1)) * (e / ((1 + c - k) * (1 / (s -
+        1))))) - (a - h) * (1 / (s - 1)) * x_ + h * (v - nu) - v)
+      (hzv_ge_aw : (a - 1 - 1 / (s - 1)) * (v - nu) ≤ 1 - (1 - b - (a - h) * (1 / (s - 1)) * (e /
+        ((1 + c - k) * (1 / (s - 1))))) - (a - h) * (1 / (s - 1)) * x_ + h * (v - nu) - v)
+      (hdenom : 245 / 280 * a ≤ (a - 1 - 1 / (s - 1)) * (1 - (1 - b - (a - h) * (1 / (s - 1)) * (e /
+        ((1 + c - k) * (1 / (s - 1))))))) (hv_ub_a : v ≤ 1 / a)
+      (hOA_sc : (k * R - C) * Dn + (k - h) * (Ln - R * Dn) ≤ (1 - δ - r * x_ + h * w - (k * w - C *
+        x_ - ε * E)) * w)
+      (close : R < 326 / 100 → (1 ≤ k → k * R < u + 1) → ∀ (K d c0 : ℝ), K = max 1 k → 884 / 1000 <
+        k → 0 ≤ 1 - b - (a - h) * (1 / (s - 1)) * (e / ((1 + c - k) * (1 / (s - 1)))) → (c - k) * (1
+        / (s - 1)) - k * (⟪(1 + c - k) • (x 4 - x 1) + e • (x 5 - x 1) - ((1 + c - k) * (⟪x 4 - x 1,
+        x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫) + e) • (x 5 - x 1), x 3 - x 4 - (⟪x 3 - x 1, x 5 - x 1⟫
+        / ⟪x 5 - x 1, x 5 - x 1⟫ - ⟪x 4 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫) • (x 5 - x 1)⟫ /
+        ⟪x 5 - x 1, x 5 - x 1⟫ / ((1 + c - k) * (1 / (s - 1))) / (⟪(1 + c - k) • (x 4 - x 1) + e •
+        (x 5 - x 1) - ((1 + c - k) * (⟪x 4 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫) + e) • (x 5 -
+        x 1), (1 + c - k) • (x 4 - x 1) + e • (x 5 - x 1) - ((1 + c - k) * (⟪x 4 - x 1, x 5 - x 1⟫ /
+        ⟪x 5 - x 1, x 5 - x 1⟫) + e) • (x 5 - x 1)⟫ / ⟪x 5 - x 1, x 5 - x 1⟫ / ((1 + c - k) * (1 /
+        (s - 1))) ^ 2)) < d → k < 1 ∧ K = 1 ∧ d = 79 / 1000 ∧ c0 = 201 / 1000 ∨ 1 ≤ k ∧ K ≤ 1038 /
+        1000 ∧ d = 11 / 1000 ∧ c0 = 160 / 1000 → False) (hk1 : k < 1),
     False := by
-  intro x N a hge b h c e k hq hJ s hs t H h1 hhk ε g hm1ne hK2S u C r R E δ hs1_ne hε_pos hg_pos hne_g hu_pos hE_pos hR1 hr_pos hE_lt1 hδ_nn YY hYY_pos X Y_v Z P nu v w x_ F B_old H_v Nn Dn Ln hBY hYB hHY hYH hBB hBH hHB hHH hZ_BH hX_BH' hP_BH hnu_eq hNn_pos hW18_raw hflt_raw hYT_sc hx_pos hw_ub hN_le_w hN_le_D hD_lb_ex hD_le_RN hRD_le_L hD_Ckw hw_pos hDn_pos hR_eq_sc hL_le_Rstar hε_lt hrh_lt hr_lt hδ_lt hD_lb hzv_gt hzv_ge_aw hdenom hv_ub_a hOA_sc close hk1
+  intro a b h c e k s t ε g u C r R E δ YY X Y_v Z P nu v w x_ F B_old H_v Nn Dn Ln hge hq hJ hs H
+    h1 hhk hm1ne hK2S hs1_ne hε_pos hg_pos hne_g hu_pos hE_pos hR1 hr_pos hE_lt1 hδ_nn hYY_pos hBY
+    hYB hHY hYH hBB hBH hHB hHH hZ_BH hX_BH' hP_BH hnu_eq hNn_pos hYT_sc hx_pos hw_ub hN_le_w
+    hN_le_D hD_lb_ex hD_le_RN hRD_le_L hD_Ckw hw_pos hDn_pos hR_eq_sc hL_le_Rstar hε_lt hrh_lt hr_lt
+    hδ_lt hD_lb hzv_gt hzv_ge_aw hdenom hv_ub_a hOA_sc close hk1
   · -- Branch 1: k < 1
     obtain ⟨-, hca⟩ := (hK2S hs hq hJ hm1ne).2 hk1
     have hCr : C < r := by dsimp only [C, r]; nlinarith only [hca, hhk, hε_pos]
@@ -2810,78 +2446,51 @@ private lemma a28w_k_lt_one :
       1 ((79 : ℝ) / 1000) ((201 : ℝ) / 1000) (max_eq_left hk1.le).symm hk_gt hδ_nn hexc
       (Or.inl ⟨hk1, rfl, rfl, rfl⟩)
 
+set_option linter.unusedVariables false in
 set_option maxHeartbeats 1000000 in
-/-- Branch `1 ≤ k` (a block of `wallA28_ofT`). -/
-private lemma a28w_one_le_k :
-    ∀ (x : Fin 7 → Euc(3)),
-    ∀ (N : NF29 x),
-    (WallAK.WallAKNT N) →
-    let a : ℝ := -N.a0
-    (28 ≤ a) →
-    let b : ℝ := N.b0
-    let h : ℝ := N.h0
-    let c : ℝ := -N.a2
-    let e : ℝ := -N.b2
-    let k : ℝ := N.h2
-    (a * (1 - k) - c * (1 - h) < 0) →
-    (a * (k - 1) < h * c) →
-    let s : ℝ := N.s
-    (1 < s) →
-    let t : ℝ := N.t
-    (Cvx a b h c e k s t) →
-    let ε : ℝ := 1 / (s - 1)
-    let g : ℝ := 1 + c - k
-    ((1 - b) * g ≠ (a - h) * e) →
-    (1 < s → a * (1 - k) - c * (1 - h) < 0 → a * (k - 1) < h * c → (1 - b) * g ≠ (a - h) * e → h < k * a - h * c ∧ (k < 1 → k * b + h * e < k * a - h * c ∧ c < a)) →
-    (1 < s → a * (1 - k) - c * (1 - h) < 0 → a * (k - 1) < h * c → (1 - b) * g ≠ (a - h) * e → 1 ≤ k → k * a - h * c < h * s) →
-    (1 < s → a * (1 - k) - c * (1 - h) < 0 → a * (k - 1) < h * c → (1 - b) * g ≠ (a - h) * e → 1 ≤ k → (g * (k * b + h * e) + e * (k * a - h * c)) * (h * c + a * (1 - k)) ≤ (a - h) * (g * (h * (1 + e) - k * (1 - b)) + e * (k * a - h * c))) →
-    let u : ℝ := g * ε
-    let C : ℝ := (c - k) * ε
-    let r : ℝ := (a - h) * ε
-    let R : ℝ := r / h
-    let E : ℝ := e / u
-    let δ : ℝ := 1 - b - r * E
-    (s - 1 ≠ 0) →
-    (0 < ε) →
-    (0 < g) →
-    (1 + c - k ≠ 0) →
-    (0 < u) →
-    (0 < E) →
-    (1 < R) →
-    (E < 1) →
-    (0 ≤ δ) →
-    let YY : ℝ := ⟪x 5 - x 1, x 5 - x 1⟫
-    (0 < YY) →
-    let X : Euc(3) := x 4 - x 1
-    let Y_v : Euc(3) := x 5 - x 1
-    let Z : Euc(3) := x 3 - x 1
-    let P : Euc(3) := x 3 - x 4
-    let nu : ℝ := ⟪X, Y_v⟫ / YY
-    let v : ℝ := ⟪Z, Y_v⟫ / YY
-    let w : ℝ := v - nu
-    let x_ : ℝ := (s - 1) * nu + E
-    let F : Euc(3) := g • X + e • Y_v
-    let B_old : Euc(3) := F - (g * nu + e) • Y_v
-    let H_v : Euc(3) := P - w • Y_v
-    let Nn : ℝ := ⟪B_old, B_old⟫ / YY / u ^ 2
-    let Dn : ℝ := ⟪B_old, H_v⟫ / YY / u
-    (⟪B_old, Y_v⟫ = 0) →
-    (⟪Y_v, B_old⟫ = 0) →
-    (⟪Y_v, H_v⟫ = 0) →
-    (⟪B_old, B_old⟫ = u ^ 2 * Nn * YY) →
-    (⟪B_old, H_v⟫ = u * Dn * YY) →
-    (P = H_v + w • Y_v) →
-    (0 < Nn) →
-    (1 ≤ N.h2 → ⟪(1 + -N.a2 - N.h2) • (x 4 - x 1) + -N.b2 • (x 5 - x 1), (1 + -N.a2 - N.h2) • (x 4 - x 1) + -N.b2 • (x 5 - x 1)⟫ ≤ N.h2 * ⟪(1 + -N.a2 - N.h2) • (x 4 - x 1) + -N.b2 • (x 5 - x 1), x 3 - x 4⟫) →
-    (v - nu ≤ 1 / a) →
-    (0 < w) →
-    (1 / (s - 1) < 79 / 1000) →
-    ((a - h) * (1 / (s - 1)) - h < 112 / 100) →
-    (893 / 1000 * (v - nu) < Dn) →
-    (R < 326 / 100 → (1 ≤ k → k * R < u + 1) → ∀ (K d c0 : ℝ), K = max 1 k → 884 / 1000 < k → 0 ≤ 1 - b - (a - h) * (1 / (s - 1)) * (e / ((1 + c - k) * (1 / (s - 1)))) → (c - k) * (1 / (s - 1)) - k * (⟪(1 + c - k) • (x 4 - x 1) + e • (x 5 - x 1) - ((1 + c - k) * (⟪x 4 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫) + e) • (x 5 - x 1), x 3 - x 4 - (⟪x 3 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫ - ⟪x 4 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫) • (x 5 - x 1)⟫ / ⟪x 5 - x 1, x 5 - x 1⟫ / ((1 + c - k) * (1 / (s - 1))) / (⟪(1 + c - k) • (x 4 - x 1) + e • (x 5 - x 1) - ((1 + c - k) * (⟪x 4 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫) + e) • (x 5 - x 1), (1 + c - k) • (x 4 - x 1) + e • (x 5 - x 1) - ((1 + c - k) * (⟪x 4 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫) + e) • (x 5 - x 1)⟫ / ⟪x 5 - x 1, x 5 - x 1⟫ / ((1 + c - k) * (1 / (s - 1))) ^ 2)) < d → k < 1 ∧ K = 1 ∧ d = 79 / 1000 ∧ c0 = 201 / 1000 ∨ 1 ≤ k ∧ K ≤ 1038 / 1000 ∧ d = 11 / 1000 ∧ c0 = 160 / 1000 → False) →
-    (1 ≤ k) →
+/-- The branch `1 ≤ k` is impossible (a block of `wallA28_ofT`). -/
+private lemma a28w_one_le_k {x : Fin 7 → ℝ³} {N : NF29 x} (hAK : WallAK.WallAKNT N)
+    (hfge_raw : 1 ≤ N.h2 → ⟪(1 + -N.a2 - N.h2) • (x 4 - x 1) + -N.b2 • (x 5 - x 1), (1 + -N.a2 -
+      N.h2) • (x 4 - x 1) + -N.b2 • (x 5 - x 1)⟫ ≤ N.h2 * ⟪(1 + -N.a2 - N.h2) • (x 4 - x 1) + -N.b2
+      • (x 5 - x 1), x 3 - x 4⟫) :
+    let a := -N.a0; let b := N.b0; let h := N.h0; let c := -N.a2; let e := -N.b2; let k := N.h2
+    let s := N.s; let t := N.t; let ε := 1 / (s - 1); let g := 1 + c - k; let u := g * ε
+    let C := (c - k) * ε; let r := (a - h) * ε; let R := r / h; let E := e / u
+    let δ := 1 - b - r * E; let YY := ⟪x 5 - x 1, x 5 - x 1⟫; let X := x 4 - x 1
+    let Y_v := x 5 - x 1; let Z := x 3 - x 1; let P := x 3 - x 4; let nu := ⟪X, Y_v⟫ / YY
+    let v := ⟪Z, Y_v⟫ / YY; let w := v - nu; let x_ := (s - 1) * nu + E; let F := g • X + e • Y_v
+    let B_old := F - (g * nu + e) • Y_v; let H_v := P - w • Y_v
+    let Nn := ⟪B_old, B_old⟫ / YY / u ^ 2; let Dn := ⟪B_old, H_v⟫ / YY / u
+    ∀ (hge : 28 ≤ a) (hq : a * (1 - k) - c * (1 - h) < 0) (hJ : a * (k - 1) < h * c) (hs : 1 < s)
+      (H : Cvx a b h c e k s t) (hm1ne : (1 - b) * g ≠ (a - h) * e)
+      (hK2S : 1 < s → a * (1 - k) - c * (1 - h) < 0 → a * (k - 1) < h * c → (1 - b) * g ≠ (a - h) *
+        e → h < k * a - h * c ∧ (k < 1 → k * b + h * e < k * a - h * c ∧ c < a))
+      (hSZS : 1 < s → a * (1 - k) - c * (1 - h) < 0 → a * (k - 1) < h * c → (1 - b) * g ≠ (a - h) *
+        e → 1 ≤ k → k * a - h * c < h * s)
+      (hFar : 1 < s → a * (1 - k) - c * (1 - h) < 0 → a * (k - 1) < h * c → (1 - b) * g ≠ (a - h) *
+        e → 1 ≤ k → (g * (k * b + h * e) + e * (k * a - h * c)) * (h * c + a * (1 - k)) ≤ (a - h) *
+        (g * (h * (1 + e) - k * (1 - b)) + e * (k * a - h * c))) (hs1_ne : s - 1 ≠ 0)
+      (hε_pos : 0 < ε) (hg_pos : 0 < g) (hne_g : 1 + c - k ≠ 0) (hu_pos : 0 < u) (hE_pos : 0 < E)
+      (hR1 : 1 < R) (hE_lt1 : E < 1) (hδ_nn : 0 ≤ δ) (hYY_pos : 0 < YY) (hBY : ⟪B_old, Y_v⟫ = 0)
+      (hYB : ⟪Y_v, B_old⟫ = 0) (hYH : ⟪Y_v, H_v⟫ = 0) (hBB : ⟪B_old, B_old⟫ = u ^ 2 * Nn * YY)
+      (hBH : ⟪B_old, H_v⟫ = u * Dn * YY) (hP_BH : P = H_v + w • Y_v) (hNn_pos : 0 < Nn)
+      (hw_ub : v - nu ≤ 1 / a) (hw_pos : 0 < w) (hε_lt : 1 / (s - 1) < 79 / 1000)
+      (hrh_lt : (a - h) * (1 / (s - 1)) - h < 112 / 100) (hD_lb : 893 / 1000 * (v - nu) < Dn)
+      (close : R < 326 / 100 → (1 ≤ k → k * R < u + 1) → ∀ (K d c0 : ℝ), K = max 1 k → 884 / 1000 <
+        k → 0 ≤ 1 - b - (a - h) * (1 / (s - 1)) * (e / ((1 + c - k) * (1 / (s - 1)))) → (c - k) * (1
+        / (s - 1)) - k * (⟪(1 + c - k) • (x 4 - x 1) + e • (x 5 - x 1) - ((1 + c - k) * (⟪x 4 - x 1,
+        x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫) + e) • (x 5 - x 1), x 3 - x 4 - (⟪x 3 - x 1, x 5 - x 1⟫
+        / ⟪x 5 - x 1, x 5 - x 1⟫ - ⟪x 4 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫) • (x 5 - x 1)⟫ /
+        ⟪x 5 - x 1, x 5 - x 1⟫ / ((1 + c - k) * (1 / (s - 1))) / (⟪(1 + c - k) • (x 4 - x 1) + e •
+        (x 5 - x 1) - ((1 + c - k) * (⟪x 4 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫) + e) • (x 5 -
+        x 1), (1 + c - k) • (x 4 - x 1) + e • (x 5 - x 1) - ((1 + c - k) * (⟪x 4 - x 1, x 5 - x 1⟫ /
+        ⟪x 5 - x 1, x 5 - x 1⟫) + e) • (x 5 - x 1)⟫ / ⟪x 5 - x 1, x 5 - x 1⟫ / ((1 + c - k) * (1 /
+        (s - 1))) ^ 2)) < d → k < 1 ∧ K = 1 ∧ d = 79 / 1000 ∧ c0 = 201 / 1000 ∨ 1 ≤ k ∧ K ≤ 1038 /
+        1000 ∧ d = 11 / 1000 ∧ c0 = 160 / 1000 → False) (hk1 : 1 ≤ k),
     False := by
-  intro x N hAK a hge b h c e k hq hJ s hs t H ε g hm1ne hK2S hSZS hFar u C r R E δ hs1_ne hε_pos hg_pos hne_g hu_pos hE_pos hR1 hE_lt1 hδ_nn YY hYY_pos X Y_v Z P nu v w x_ F B_old H_v Nn Dn hBY hYB hYH hBB hBH hP_BH hNn_pos hfge_raw hw_ub hw_pos hε_lt hrh_lt hD_lb close hk1
+  intro a b h c e k s t ε g u C r R E δ YY X Y_v Z P nu v w x_ F B_old H_v Nn Dn hge hq hJ hs H
+    hm1ne hK2S hSZS hFar hs1_ne hε_pos hg_pos hne_g hu_pos hE_pos hR1 hE_lt1 hδ_nn hYY_pos hBY hYB
+    hYH hBB hBH hP_BH hNn_pos hw_ub hw_pos hε_lt hrh_lt hD_lb close hk1
   · -- Branch 2: 1 ≤ k
     have hkR_gt_u : u < k * R := by
       have hK_eq : k * a - h * c = h * (1 + g * (k * R / u - 1)) := by
@@ -3124,7 +2733,9 @@ theorem wallA28_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.imag
       dsimp only [J, x_, ε]; field_simp [hs1_ne]; ring
     rw [smul_add, smul_smul, smul_smul, hcoef1, add_assoc, ← add_smul, hcoef2]
   obtain ⟨hYT_sc, hUY_raw_sc, hUY_sc, hv_le, hOB_sc, hCP_sc, hAC_sc, hEP_sc, hZV_sc, hAX_neg_sc, hAX_pos_sc⟩ : (w ≤ (a - h) / (s - 1) / h * x_) ∧ (s * nu + t ≤ v) ∧ (t - e / (g / (s - 1)) + x_ ≤ w) ∧ (a * v ≤ b) ∧ ((1 + ε) * Nn ≤ (t + (s - 1) * nu) * (1 - ((1 + ε) * x_ + (t - e / (g / (s - 1))) - ε * (e / (g / (s - 1)))))) ∧ (w * (1 - ((1 + ε) * x_ + (t - e / (g / (s - 1))) - ε * (e / (g / (s - 1))))) ≤ (1 + ε) * Dn) ∧ ((1 - ((1 + ε) * x_ + J - ε * E)) * (k * w - C * x_ - ε * E) ≥ (1 + ε) * (k * Dn - C * Nn)) ∧ ((a - h) / (s - 1) / h * Dn + ((a - h) / (s - 1) / h * x_ - w + (1 - b - (a - h) / (s - 1) * (e / (g / (s - 1)))) / h) * w ≤ Ln) ∧ (Ln ≤ ((a - h) / (s - 1) / h - ε) * Dn + (a - h) / (s - 1) / h * ε * Nn) ∧ (nu ≤ 0 → k * Dn - (c - k) / (s - 1) * Nn + (x_ - e / (g / (s - 1))) * (k * w - (c - k) / (s - 1) * x_ - ε * (e / (g / (s - 1)))) ≤ 0) ∧ (0 ≤ nu → k * Dn - (c - k) / (s - 1) * Nn ≤ 0) :=
-    a28w_scalar x N hge H hs1_ne hε_pos hg_pos hne_g hu_pos hE_eq_u hYY_pos hYY_ne hCP_raw hZY hXY hYZ hYX hBY hYB hHY hYH hBB hBH hHB hHH hX_BH hZ_BH hX_BH' hP_BH hnu_eq hYT_raw hUY_raw hEP_raw hAXn_raw hAXp_raw hAC_raw hZV_raw hv_raw hBC_raw eA eC
+    a28w_scalar hYT_raw hUY_raw hEP_raw hAXn_raw hAXp_raw hAC_raw hZV_raw hv_raw hBC_raw hge H
+      hs1_ne hε_pos hg_pos hne_g hu_pos hE_eq_u hYY_pos hYY_ne hCP_raw hZY hXY hYZ hYX hBY hYB hHY
+      hYH hBB hBH hHB hHH hX_BH hZ_BH hX_BH' hP_BH hnu_eq eA eC
   -- Apply WallA64.a64_basic (6)–(9)
   obtain ⟨hx_pos, hx_le_w, hw_ub, hv_ub, hz_pos, hz_le1,
           hN_le_w, hN_le_D, hD_lb_ex, hD_le_RN, -, hRD_le_L, hL_le_Rstar_old,
@@ -3134,14 +2745,17 @@ theorem wallA28_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.imag
   have hw_pos : 0 < w := lt_of_lt_of_le hx_pos hx_le_w
   have hDn_pos : 0 < Dn := lt_of_lt_of_le hNn_pos hN_le_D
   obtain ⟨hR_eq_sc, hL_le_Rstar, hδ_imp', hz_le1'⟩ : ((a - h) / (s - 1) / h = R) ∧ (Ln ≤ R * Dn + ε * (R * Nn - Dn)) ∧ (1 - b - (a - h) / (s - 1) * (e / (g / (s - 1))) ≤ 1 / (s - 1) * ((a - h) / (s - 1) - h)) ∧ (1 - (1 - b - (a - h) / (s - 1) * (e / (g / (s - 1)))) - (a - h) / (s - 1) * x_ + h * w ≤ 1) :=
-    a28w_delta x N H hs1_ne hε_pos hg_pos hR1 hE_eq_u hYT_sc hEP_sc hZV_sc hz_le1 hN_le_w hN_le_D hw_pos
+    a28w_delta x H hs1_ne hε_pos hg_pos hR1 hE_eq_u hYT_sc hEP_sc hZV_sc hz_le1 hN_le_w hN_le_D
+      hw_pos
   -- Apply a28_scale (11)–(13)
   obtain ⟨hr_h, hε_lt, hrh_lt, hr_lt, hδ_lt, hD_lb, hzv_gt, hzv_ge_aw, hdenom, hv_ub_a, _, _, hz_le_1d⟩ :=
     a28_scale hge H.hb H.hh h1 hs hδ_nn' hE_pos' hE_lt1' rfl (by rw [hE_eq_u])
       hUY_raw_sc (hE01 hs hq hJ hm1ne) hw_pos hw_ub hv_ub hx_le_w hD_lb_ex hYT_sc hδ_imp' hz_le1' hR1'
   -- Stronger D > 0.8931 w (from 27/28 / 1.0785 = 0.8941 > 0.8931)
   obtain ⟨hD_lb_945, hOA_sc, hXP_pos, hN_cy_le_w⟩ : (8931 / 10000 * w < Dn) ∧ ((k * R - C) * Dn + (k - h) * (Ln - R * Dn) ≤ (1 - δ - r * x_ + h * w - (k * w - C * x_ - ε * E)) * w) ∧ (0 < ⟪X, P⟫ / YY) ∧ ((1 + ε) * Nn ≤ (1 - ((1 + ε) * x_ + J - ε * E)) * w) :=
-    a28w_D_lb x N hge hq hJ hs ht H h1 hm1ne hE01 hs1_pos hs1_ne hε_pos hg_pos hne_g hu_pos hδ_nn hE_eq_u hYY_pos hCP_raw hYP hBY hHY hYH hBH hHH hZ_BH hX_BH' hP_BH hnu_eq hεE hOAP_raw hUY_raw_sc hOB_sc hD_lb_ex hw_pos hv_ub_a hz_le_1d
+    a28w_D_lb N hOAP_raw hge hq hJ hs ht H h1 hm1ne hE01 hs1_pos hs1_ne hε_pos hg_pos hne_g hu_pos
+      hδ_nn hE_eq_u hYY_pos hCP_raw hYP hBY hHY hYH hBH hHH hZ_BH hX_BH' hP_BH hnu_eq hεE hUY_raw_sc
+      hOB_sc hD_lb_ex hw_pos hv_ub_a hz_le_1d
   -- Case split: k < 1 vs 1 ≤ k
   have hYT_norm : w ≤ R * x_ := by rwa [hR_eq_sc] at hYT_sc
   have close (hR_lt : R < (326 : ℝ) / 100) (hkR_lt_u1 : 1 ≤ k → k * R < u + 1) :=
@@ -3156,8 +2770,14 @@ theorem wallA28_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.imag
                       show (c - k) * (1 / (s - 1)) = C by rfl,
                       show e / ((1 + c - k) * (1 / (s - 1))) = E by rfl] using hOA_sc)
   rcases lt_or_ge k 1 with hk1 | hk1
-  exact a28w_k_lt_one x N hge hq hJ hs H h1 hhk hm1ne hK2S hs1_ne hε_pos hg_pos hne_g hu_pos hE_pos hR1 hr_pos hE_lt1 hδ_nn hYY_pos hBY hYB hHY hYH hBB hBH hHB hHH hZ_BH hX_BH' hP_BH hnu_eq hNn_pos hW18_raw hflt_raw hYT_sc hx_pos hw_ub hN_le_w hN_le_D hD_lb_ex hD_le_RN hRD_le_L hD_Ckw hw_pos hDn_pos hR_eq_sc hL_le_Rstar hε_lt hrh_lt hr_lt hδ_lt hD_lb hzv_gt hzv_ge_aw hdenom hv_ub_a hOA_sc close hk1
-  exact a28w_one_le_k x N hAK hge hq hJ hs H hm1ne hK2S hSZS hFar hs1_ne hε_pos hg_pos hne_g hu_pos hE_pos hR1 hE_lt1 hδ_nn hYY_pos hBY hYB hYH hBB hBH hP_BH hNn_pos hfge_raw hw_ub hw_pos hε_lt hrh_lt hD_lb close hk1
+  exact a28w_k_lt_one hW18_raw hflt_raw hge hq hJ hs H h1 hhk hm1ne hK2S hs1_ne hε_pos hg_pos hne_g
+    hu_pos hE_pos hR1 hr_pos hE_lt1 hδ_nn hYY_pos hBY hYB hHY hYH hBB hBH hHB hHH hZ_BH hX_BH' hP_BH
+    hnu_eq hNn_pos hYT_sc hx_pos hw_ub hN_le_w hN_le_D hD_lb_ex hD_le_RN hRD_le_L hD_Ckw hw_pos
+    hDn_pos hR_eq_sc hL_le_Rstar hε_lt hrh_lt hr_lt hδ_lt hD_lb hzv_gt hzv_ge_aw hdenom hv_ub_a
+    hOA_sc close hk1
+  exact a28w_one_le_k hAK hfge_raw hge hq hJ hs H hm1ne hK2S hSZS hFar hs1_ne hε_pos hg_pos hne_g
+    hu_pos hE_pos hR1 hE_lt1 hδ_nn hYY_pos hBY hYB hYH hBB hBH hP_BH hNn_pos hw_ub hw_pos hε_lt
+    hrh_lt hD_lb close hk1
 
 /-- **`wallA28_of`**: the guarded form of `wallA28_ofT`. -/
 theorem wallA28_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)

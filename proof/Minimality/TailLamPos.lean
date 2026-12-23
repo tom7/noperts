@@ -82,48 +82,25 @@ lemma sigma05_mem_closure_convSet {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H :
         Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring
     rw [heq]
 
+set_option linter.unusedVariables false in
 set_option maxHeartbeats 400000 in
-/-- Shared `cellSet` closure membership for `ρ₄` on `y = ![Y 0, Y 5, Y 3, Y 6]`, needing only
-`0 < Q` in place of `0 < Lam`. -/
-theorem rho4_mem_closure_cellSet {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
-    (hw : 0 < Y 3 1 + Y 3 2 - 1)
-    (hg : (Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det < 0)
-    (hQ : 0 < (Y 4 0 + Y 4 1 + Y 4 2 - 1) -
-      t * ((Y 4 0 - 1) * (Y 5 1 + Y 5 2) - (Y 5 0 - 1) * (Y 4 1 + Y 4 2))) :
-    Function.Injective (y0536 Y) ∧
-    (∃ q₀, q₀ ∈ cellSet (Finset.univ.image Y) (y0536 Y)) ∧
-    ![Y 3 0 * (Y 4 0 + Y 4 1 + Y 4 2 - 1),
-      Y 4 1 * (Y 3 0 + (Y 3 1 + Y 3 2 - 1)),
-      (Y 3 1 + Y 3 2 - 1) * (Y 4 0 + Y 4 2 - 1) - Y 3 0 * Y 4 1] ∈
-      closure (cellSet (Finset.univ.image Y) (y0536 Y)) := by
-  let p := Y 3 0
-  let q := Y 3 1
-  let r := Y 3 2
-  let W := q + r - 1
-  let a := Y 4 0
-  let b := Y 4 1
-  let c := Y 4 2
-  let d := Y 5 0
-  let e := Y 5 1
-  let f := Y 5 2
-  let ρ₄ : Fin 3 → ℝ := ![p * (a + b + c - 1), b * (p + W), W * (a + c - 1) - p * b]
-  let y := y0536 Y
-  have hy0 : y 0 = Y 0 := rfl
-  have hy1 : y 1 = Y 5 := rfl
-  have hy2 : y 2 = Y 3 := rfl
-  have hy3 : y 3 = Y 6 := rfl
-  have hy01 : y (0 + 1) = Y 5 := rfl
-  have hy11 : y (1 + 1) = Y 3 := rfl
-  have hy21 : y (2 + 1) = Y 6 := rfl
-  have hy31 : y (3 + 1) = Y 0 := rfl
-  let B' : ℝ := (a - 1) * (e + f) - (d - 1) * (b + c)
-  let Q : ℝ := (a + b + c - 1) - t * B'
-  change 0 < Q at hQ
-  have hmg : 0 < -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det := neg_pos.mpr hg
-  have hmb2 : 0 < -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 2 - Y 0]).det := neg_pos.mpr H.b2
-  have hmc6 : 0 < -(Matrix.of ![Y 2 - Y 0, Y 5 - Y 0, Y 6 - Y 0]).det := neg_pos.mpr H.c6
-  have hmf1 : 0 < -(Matrix.of ![Y 3 - Y 2, Y 5 - Y 2, Y 1 - Y 2]).det := by
-    have h := H.f1; linarith
+/-- Every vertex off the edge `(y i, y (i + 1))` is strictly on its positive side for `rho4`. -/
+private lemma lamPos_det_pos {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
+    (hmg : 0 < -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det)
+    (hmb2 : 0 < -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 2 - Y 0]).det)
+    (hmc6 : 0 < -(Matrix.of ![Y 2 - Y 0, Y 5 - Y 0, Y 6 - Y 0]).det)
+    (hmf1 : 0 < -(Matrix.of ![Y 3 - Y 2, Y 5 - Y 2, Y 1 - Y 2]).det) :
+    let p := Y 3 0; let q := Y 3 1; let r := Y 3 2; let W := q + r - 1; let a := Y 4 0
+    let b := Y 4 1; let c := Y 4 2; let d := Y 5 0; let e := Y 5 1; let f := Y 5 2
+    let ρ₄ : Fin 3 → ℝ := ![p * (a + b + c - 1), b * (p + W), W * (a + c - 1) - p * b]
+    let y : ZMod 4 → Fin 3 → ℝ := y0536 Y; let B' := (a - 1) * (e + f) - (d - 1) * (b + c)
+    let Q := a + b + c - 1 - t * B'
+    ∀ (hy0 : y 0 = Y 0) (hy1 : y 1 = Y 5) (hy2 : y 2 = Y 3) (hy3 : y 3 = Y 6)
+      (hy01 : y (0 + 1) = Y 5) (hy11 : y (1 + 1) = Y 3) (hy21 : y (2 + 1) = Y 6)
+      (hy31 : y (3 + 1) = Y 0) (hQ : 0 < Q),
+    ∀ (i : ZMod 4) (v : Fin 7), Y v ≠ y i → Y v ≠ y (i + 1) → ¬(i = 2 ∧ v = 2 ∨ i = 3 ∧ v = 4) → 0 <
+      (Matrix.of ![y (i + 1) - y i, Y v - y i, ρ₄]).det := by
+  intro p q r W a b c d e f ρ₄ y B' Q hy0 hy1 hy2 hy3 hy01 hy11 hy21 hy31 hQ
   have hdet_pos : ∀ (i : ZMod 4) (v : Fin 7), Y v ≠ y i → Y v ≠ y (i + 1) →
       ¬ ((i = 2 ∧ v = 2) ∨ (i = 3 ∧ v = 4)) →
       0 < (Matrix.of ![y (i + 1) - y i, Y v - y i, ρ₄]).det := by
@@ -348,6 +325,52 @@ theorem rho4_mem_closure_cellSet {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : 
         simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
           Matrix.cons_val, Pi.sub_apply, H.hY0, H.hY2, H.hY6]; ring
       rw [h]; exact mul_pos H.a6 H.d0
+  exact hdet_pos
+
+set_option maxHeartbeats 400000 in
+/-- Shared `cellSet` closure membership for `ρ₄` on `y = ![Y 0, Y 5, Y 3, Y 6]`, needing only
+`0 < Q` in place of `0 < Lam`. -/
+theorem rho4_mem_closure_cellSet {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
+    (hw : 0 < Y 3 1 + Y 3 2 - 1)
+    (hg : (Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det < 0)
+    (hQ : 0 < (Y 4 0 + Y 4 1 + Y 4 2 - 1) -
+      t * ((Y 4 0 - 1) * (Y 5 1 + Y 5 2) - (Y 5 0 - 1) * (Y 4 1 + Y 4 2))) :
+    Function.Injective (y0536 Y) ∧
+    (∃ q₀, q₀ ∈ cellSet (Finset.univ.image Y) (y0536 Y)) ∧
+    ![Y 3 0 * (Y 4 0 + Y 4 1 + Y 4 2 - 1),
+      Y 4 1 * (Y 3 0 + (Y 3 1 + Y 3 2 - 1)),
+      (Y 3 1 + Y 3 2 - 1) * (Y 4 0 + Y 4 2 - 1) - Y 3 0 * Y 4 1] ∈
+      closure (cellSet (Finset.univ.image Y) (y0536 Y)) := by
+  let p := Y 3 0
+  let q := Y 3 1
+  let r := Y 3 2
+  let W := q + r - 1
+  let a := Y 4 0
+  let b := Y 4 1
+  let c := Y 4 2
+  let d := Y 5 0
+  let e := Y 5 1
+  let f := Y 5 2
+  let ρ₄ : Fin 3 → ℝ := ![p * (a + b + c - 1), b * (p + W), W * (a + c - 1) - p * b]
+  let y := y0536 Y
+  have hy0 : y 0 = Y 0 := rfl
+  have hy1 : y 1 = Y 5 := rfl
+  have hy2 : y 2 = Y 3 := rfl
+  have hy3 : y 3 = Y 6 := rfl
+  have hy01 : y (0 + 1) = Y 5 := rfl
+  have hy11 : y (1 + 1) = Y 3 := rfl
+  have hy21 : y (2 + 1) = Y 6 := rfl
+  have hy31 : y (3 + 1) = Y 0 := rfl
+  let B' : ℝ := (a - 1) * (e + f) - (d - 1) * (b + c)
+  let Q : ℝ := (a + b + c - 1) - t * B'
+  change 0 < Q at hQ
+  have hmg : 0 < -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det := neg_pos.mpr hg
+  have hmb2 : 0 < -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 2 - Y 0]).det := neg_pos.mpr H.b2
+  have hmc6 : 0 < -(Matrix.of ![Y 2 - Y 0, Y 5 - Y 0, Y 6 - Y 0]).det := neg_pos.mpr H.c6
+  have hmf1 : 0 < -(Matrix.of ![Y 3 - Y 2, Y 5 - Y 2, Y 1 - Y 2]).det := by
+    have h := H.f1; linarith
+  have hdet_pos : ∀ (i : ZMod 4) (v : Fin 7), Y v ≠ y i → Y v ≠ y (i + 1) → ¬(i = 2 ∧ v = 2 ∨ i = 3 ∧ v = 4) → 0 < (Matrix.of ![y (i + 1) - y i, Y v - y i, ρ₄]).det :=
+    lamPos_det_pos H hmg hmb2 hmc6 hmf1 hy0 hy1 hy2 hy3 hy01 hy11 hy21 hy31 hQ
   have hdet_nonneg : ∀ (i : ZMod 4) (v : Fin 7), Y v ≠ y i → Y v ≠ y (i + 1) →
       0 ≤ (Matrix.of ![y (i + 1) - y i, Y v - y i, ρ₄]).det := by
     intro i v hvi hvi1

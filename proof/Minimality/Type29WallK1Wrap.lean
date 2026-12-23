@@ -45,63 +45,24 @@ namespace Minimality.H29.WallK1Wrap
 open Minimality.H29.WallK1
 open Minimality.H29.WallQuadRow
 
+set_option linter.unusedVariables false in
 set_option maxHeartbeats 1000000 in
 /-- `x / w ≤ N0 / D0` (a block of `wallK1_ofT`). -/
-private lemma k1w_zeta_le :
-    ∀ (x : Fin 7 → Euc(3)),
-    ∀ (N : NF29 x),
-    let a : ℝ := -N.a0
-    let b : ℝ := N.b0
-    let h : ℝ := N.h0
-    let c : ℝ := -N.a2
-    let e : ℝ := -N.b2
-    let k : ℝ := N.h2
-    (1 ≤ k) →
-    let s : ℝ := N.s
-    let t : ℝ := N.t
-    (Cvx a b h c e k s t) →
-    (h < a) →
-    (h < 1) →
-    let g : ℝ := g_of c k
-    let ε : ℝ := eps_of s
-    let u : ℝ := u_of c k s
-    let C : ℝ := u - ε
-    let R : ℝ := R_of a h s
-    let E : ℝ := E_of c e k s
-    let f : ℝ := f_of c e k
-    let δ : ℝ := del_of a b h c e k
-    let Δ : ℝ := k * R - u
-    let M : ℝ := k * R - C
-    let n : ℝ := 1 - k
-    let T : ℝ := R - Δ
-    let Hk : ℝ := k * (1 - δ) + h * f
-    let B0 : ℝ := 1 - δ + f
-    (0 < g) →
-    (0 < u) →
-    (0 < f) →
-    (0 < R) →
-    (0 < T) →
-    (0 < M) →
-    (0 < Hk) →
-    let YY : ℝ := ⟪x 5 - x 1, x 5 - x 1⟫
-    let X : Euc(3) := x 4 - x 1
-    let Y_v : Euc(3) := x 5 - x 1
-    let Z : Euc(3) := x 3 - x 1
-    let P : Euc(3) := x 3 - x 4
-    let ν : ℝ := ⟪X, Y_v⟫ / YY
-    let v : ℝ := ⟪Z, Y_v⟫ / YY
-    let w : ℝ := v - ν
-    let x_ : ℝ := (s - 1) * ν + E
-    let F : Euc(3) := (s - 1) • X + E • Y_v
-    let N0 : ℝ := ⟪F, F⟫ / YY
-    let D0 : ℝ := ⟪F, P⟫ / YY
-    (0 < w) →
-    (w / R ≤ x_) →
-    (0 < D0) →
-    (Hk * (u * x_ + n * w) ≤ h * M * (u * N0 + n * D0)) →
-    (M * (D0 / w) ≤ B0) →
+private lemma k1w_zeta_le (x : Fin 7 → ℝ³) {a b h c e k s t : ℝ} (hk_ge : 1 ≤ k)
+    (H : Cvx a b h c e k s t) (hha : h < a) (hh_lt1 : h < 1) :
+    let g := g_of c k; let ε := eps_of s; let u := u_of c k s; let C := u - ε; let R := R_of a h s
+    let E := E_of c e k s; let f := f_of c e k; let δ := del_of a b h c e k; let Δ := k * R - u
+    let M := k * R - C; let n := 1 - k; let T := R - Δ; let Hk := k * (1 - δ) + h * f
+    let B0 := 1 - δ + f; let YY := ⟪x 5 - x 1, x 5 - x 1⟫; let X := x 4 - x 1; let Y_v := x 5 - x 1
+    let Z := x 3 - x 1; let P := x 3 - x 4; let ν := ⟪X, Y_v⟫ / YY; let v := ⟪Z, Y_v⟫ / YY
+    let w := v - ν; let x_ := (s - 1) * ν + E; let F := (s - 1) • X + E • Y_v; let N0 := ⟪F, F⟫ / YY
+    let D0 := ⟪F, P⟫ / YY
+    ∀ (hg_pos : 0 < g) (hu_pos : 0 < u) (hf_pos : 0 < f) (hR_pos : 0 < R) (hT_pos : 0 < T)
+      (hM_pos : 0 < M) (hHk_pos : 0 < Hk) (hw_pos : 0 < w) (hx_lb : w / R ≤ x_) (hD0_pos : 0 < D0)
+      (hDQ : Hk * (u * x_ + n * w) ≤ h * M * (u * N0 + n * D0)) (hMp : M * (D0 / w) ≤ B0),
     (x_ / w ≤ N0 / D0) := by
-  intro x N a b h c e k hk_ge s t H hha hh_lt1 g ε u C R E f δ Δ M n T Hk B0 hg_pos hu_pos hf_pos hR_pos hT_pos hM_pos hHk_pos YY X Y_v Z P ν v w x_ F N0 D0 hw_pos hx_lb hD0_pos hDQ hMp
+  intro g ε u C R E f δ Δ M n T Hk B0 YY X Y_v Z P ν v w x_ F N0 D0 hg_pos hu_pos hf_pos hR_pos
+    hT_pos hM_pos hHk_pos hw_pos hx_lb hD0_pos hDQ hMp
   have hζ_le_j : x_ / w ≤ N0 / D0 := by
     have hB0_lt : h * B0 < Hk := by
       dsimp only [B0, Hk]
@@ -149,93 +110,44 @@ private lemma k1w_zeta_le :
     linarith only [h2, h3, this]
   exact hζ_le_j
 
+set_option linter.unusedVariables false in
 set_option maxHeartbeats 1000000 in
-/-- The bounds `(18)`-`(21)` and `ε < 1/10` (a block of `wallK1_ofT`). -/
-private lemma k1w_eps_lt :
-    ∀ (x : Fin 7 → Euc(3)),
-    ∀ (N : NF29 x),
-    let a : ℝ := -N.a0
-    let b : ℝ := N.b0
-    let h : ℝ := N.h0
-    let c : ℝ := -N.a2
-    let e : ℝ := -N.b2
-    let k : ℝ := N.h2
-    (1 ≤ k) →
-    let s : ℝ := N.s
-    let t : ℝ := N.t
-    (Cvx a b h c e k s t) →
-    (0 < N.t * (-N.a2 - N.h2) - (N.s - 1) * -N.b2) →
-    (a * (k - 1) < k * (1 - h)) →
-    let g : ℝ := g_of c k
-    let ε : ℝ := eps_of s
-    let u : ℝ := u_of c k s
-    let C : ℝ := u - ε
-    let r : ℝ := r_of a h s
-    let R : ℝ := R_of a h s
-    let E : ℝ := E_of c e k s
-    let f : ℝ := f_of c e k
-    let δ : ℝ := del_of a b h c e k
-    let τ : ℝ := tau_of a b h c e k
-    let Δ : ℝ := k * R - u
-    let M : ℝ := k * R - C
-    let n : ℝ := 1 - k
-    (((1 + c - k) * (k * b + h * e) + e * (k * a - h * c)) * (h * c + a * n) ≤ (a - h) * ((1 + c - k) * (h * (1 + e) - k * (1 - b)) + e * (k * a - h * c))) →
-    let T : ℝ := R - Δ
-    let Hsc : ℝ := 1 - δ + h * f
-    let Hk : ℝ := k * (1 - δ) + h * f
-    (0 < s - 1) →
-    (s - 1 ≠ 0) →
-    (0 < ε) →
-    (0 < g) →
-    (1 + c - k ≠ 0) →
-    (0 < u) →
-    (0 < C) →
-    (0 < E) →
-    (0 < f) →
-    (f = ε * E) →
-    (1 < R) →
-    (0 < R) →
-    (a * ε = h * (R + ε)) →
-    (0 < δ) →
-    (0 < τ) →
-    (0 < Δ) →
-    (Δ < 1) →
-    (0 < T) →
-    (0 < M) →
-    (0 < 1 - Δ * E - k * τ) →
-    (0 < Hsc) →
-    (Hsc ≤ Hk) →
-    (0 < Hk) →
-    (h * R * f / ε + h * f ≤ Hsc) →
-    let YY : ℝ := ⟪x 5 - x 1, x 5 - x 1⟫
-    let X : Euc(3) := x 4 - x 1
-    let Y_v : Euc(3) := x 5 - x 1
-    let Z : Euc(3) := x 3 - x 1
-    let P : Euc(3) := x 3 - x 4
-    let ν : ℝ := ⟪X, Y_v⟫ / YY
-    let v : ℝ := ⟪Z, Y_v⟫ / YY
-    let w : ℝ := v - ν
-    let x_ : ℝ := (s - 1) * ν + E
-    let F : Euc(3) := (s - 1) • X + E • Y_v
-    let N0 : ℝ := ⟪F, F⟫ / YY
-    let D0 : ℝ := ⟪F, P⟫ / YY
-    (ν < 0) →
-    (w ≤ R * x_) →
-    (x_ + (t - E) ≤ w) →
-    (0 < w) →
-    (w / R ≤ x_) →
-    (a * v ≤ b) →
-    (0 < D0) →
-    (0 < N0) →
-    (N0 ≤ D0) →
-    (Hk * (u * x_ + n * w) ≤ h * M * (u * N0 + n * D0)) →
-    (x_ / w ≤ N0 / D0) →
-    (u * N0 ≤ k * D0) →
-    (ε * (k * D0 - C * N0) ≤ f * (k * w - (u - 2 * ε) * x_ - f)) →
-    let j0 : ℝ := min 1 (k / u)
-    let b1 : ℝ := max (k - u) 0
-    (j0 ≤ 1) ∧ (u * j0 ≤ k) ∧ (N0 / D0 ≤ j0) ∧ (k - C * j0 = j0 * (ε + b1)) ∧ (0 < k - C * j0) ∧ (ε * (D0 / w) / w ≤ max 0 (k - (u - 2 * ε) * (x_ / w)) ^ 2 / (4 * (k - C * (N0 / D0)))) ∧ (R / (R + ε) ≤ (k * (1 - δ + h * f - h * f) + h * f) / (k * Hsc) ∧ (k * (1 - δ + h * f - h * f) + h * f) / (k * Hsc) ≤ (k * (1 - δ + h * f - h * f) + h * f) * (R - (k * R - u)) * min 1 (k / u) / (Hsc * (u * min 1 (k / u) + (1 - k)))) ∧ (4 * R * (R + ε) * (ε + b1) ≤ (Δ + ε) * (Δ + 2 * ε) ^ 2) ∧ (ε < (k - Δ / R) * (R - 1)) ∧ (h * f ≤ ε / R) ∧ (ε < 1 / 10) := by
-  intro x N a b h c e k hk_ge s t H hgn1 hAK' g ε u C r R E f δ τ Δ M n hFar' T Hsc Hk hs1_pos hs1_ne hε_pos hg_pos h1ck_ne hu_pos hC_pos hE_pos hf_pos hf_eq hR_lb hR_pos hR_eq hδ_pos hτ_pos hΔ_pos hΔ_lt1 hT_pos hM_pos hOS_scaled hH_pos hHk_ge_H hHk_pos hH_lb YY X Y_v Z P ν v w x_ F N0 D0 hnu_neg hax_ub hax_lb hw_pos hx_lb hav_le hD0_pos hN0_pos hN0_le_D0 hDQ hζ_le_j hfar hmov_1 j0 b1
+/-- The bounds `(18)`-`(21)` on `R`, `Δ`, `ε`, `h` and the conclusion `ε < 1/10` (a block of
+`wallK1_ofT`). -/
+private lemma k1w_eps_lt (x : Fin 7 → ℝ³) {a b h c e k s t : ℝ} (hk_ge : 1 ≤ k)
+    (H : Cvx a b h c e k s t) (hgn1 : 0 < t * (c - k) - (s - 1) * e)
+    (hAK' : a * (k - 1) < k * (1 - h)) (hs1_pos : 0 < s - 1) (hs1_ne : s - 1 ≠ 0)
+    (h1ck_ne : 1 + c - k ≠ 0) :
+    let g := g_of c k; let ε := eps_of s; let u := u_of c k s; let C := u - ε; let r := r_of a h s
+    let R := R_of a h s; let E := E_of c e k s; let f := f_of c e k; let δ := del_of a b h c e k
+    let τ := tau_of a b h c e k; let Δ := k * R - u; let M := k * R - C; let n := 1 - k
+    let T := R - Δ; let Hsc := 1 - δ + h * f; let Hk := k * (1 - δ) + h * f
+    let YY := ⟪x 5 - x 1, x 5 - x 1⟫; let X := x 4 - x 1; let Y_v := x 5 - x 1; let Z := x 3 - x 1
+    let P := x 3 - x 4; let ν := ⟪X, Y_v⟫ / YY; let v := ⟪Z, Y_v⟫ / YY; let w := v - ν
+    let x_ := (s - 1) * ν + E; let F := (s - 1) • X + E • Y_v; let N0 := ⟪F, F⟫ / YY
+    let D0 := ⟪F, P⟫ / YY; let j0 := min 1 (k / u); let b1 := max (k - u) 0
+    ∀ (hFar' : ((1 + c - k) * (k * b + h * e) + e * (k * a - h * c)) * (h * c + a * n) ≤ (a - h) *
+        ((1 + c - k) * (h * (1 + e) - k * (1 - b)) + e * (k * a - h * c))) (hε_pos : 0 < ε)
+      (hg_pos : 0 < g) (hu_pos : 0 < u) (hC_pos : 0 < C) (hE_pos : 0 < E) (hf_pos : 0 < f)
+      (hf_eq : f = ε * E) (hR_lb : 1 < R) (hR_pos : 0 < R) (hR_eq : a * ε = h * (R + ε))
+      (hδ_pos : 0 < δ) (hτ_pos : 0 < τ) (hΔ_pos : 0 < Δ) (hΔ_lt1 : Δ < 1) (hT_pos : 0 < T)
+      (hM_pos : 0 < M) (hOS_scaled : 0 < 1 - Δ * E - k * τ) (hH_pos : 0 < Hsc) (hHk_ge_H : Hsc ≤ Hk)
+      (hHk_pos : 0 < Hk) (hH_lb : h * R * f / ε + h * f ≤ Hsc) (hnu_neg : ν < 0)
+      (hax_ub : w ≤ R * x_) (hax_lb : x_ + (t - E) ≤ w) (hw_pos : 0 < w) (hx_lb : w / R ≤ x_)
+      (hav_le : a * v ≤ b) (hD0_pos : 0 < D0) (hN0_pos : 0 < N0) (hN0_le_D0 : N0 ≤ D0)
+      (hDQ : Hk * (u * x_ + n * w) ≤ h * M * (u * N0 + n * D0)) (hζ_le_j : x_ / w ≤ N0 / D0)
+      (hfar : u * N0 ≤ k * D0)
+      (hmov_1 : ε * (k * D0 - C * N0) ≤ f * (k * w - (u - 2 * ε) * x_ - f)),
+    (j0 ≤ 1) ∧ (u * j0 ≤ k) ∧ (N0 / D0 ≤ j0) ∧ (k - C * j0 = j0 * (ε + b1)) ∧ (0 < k - C * j0) ∧ (ε
+      * (D0 / w) / w ≤ max 0 (k - (u - 2 * ε) * (x_ / w)) ^ 2 / (4 * (k - C * (N0 / D0)))) ∧ (R / (R
+      + ε) ≤ (k * (1 - δ + h * f - h * f) + h * f) / (k * Hsc) ∧ (k * (1 - δ + h * f - h * f) + h *
+      f) / (k * Hsc) ≤ (k * (1 - δ + h * f - h * f) + h * f) * (R - (k * R - u)) * min 1 (k / u) /
+      (Hsc * (u * min 1 (k / u) + (1 - k)))) ∧ (4 * R * (R + ε) * (ε + b1) ≤ (Δ + ε) * (Δ + 2 * ε) ^
+      2) ∧ (ε < (k - Δ / R) * (R - 1)) ∧ (h * f ≤ ε / R) ∧ (ε < 1 / 10) := by
+  intro g ε u C r R E f δ τ Δ M n T Hsc Hk YY X Y_v Z P ν v w x_ F N0 D0 j0 b1 hFar' hε_pos hg_pos
+    hu_pos hC_pos hE_pos hf_pos hf_eq hR_lb hR_pos hR_eq hδ_pos hτ_pos hΔ_pos hΔ_lt1 hT_pos hM_pos
+    hOS_scaled hH_pos hHk_ge_H hHk_pos hH_lb hnu_neg hax_ub hax_lb hw_pos hx_lb hav_le hD0_pos
+    hN0_pos hN0_le_D0 hDQ hζ_le_j hfar hmov_1
   have hj0_le1 : j0 ≤ 1 := min_le_left _ _
   have huj0_le_k : u * j0 ≤ k := by
     have : j0 ≤ k / u := min_le_right _ _
@@ -421,121 +333,59 @@ private lemma k1w_eps_lt :
       h19 h20a h20b h21 h18
   exact ⟨hj0_le1, huj0_le_k, hj_le_j0, hkCj0_eq, hkCj0, hAX, hlam17, h18, h19, hhf_le, hε_lt01⟩
 
+set_option linter.unusedVariables false in
 set_option maxHeartbeats 1000000 in
-/-- The bootstrap: ranges of `ε`, `a`, `R`, `k` (a block of `wallK1_ofT`). -/
-private lemma k1w_boot_bounds :
-    ∀ (x : Fin 7 → Euc(3)),
-    ∀ (N : NF29 x),
-    let a : ℝ := -N.a0
-    let b : ℝ := N.b0
-    let h : ℝ := N.h0
-    let c : ℝ := -N.a2
-    let e : ℝ := -N.b2
-    let k : ℝ := N.h2
-    (1 ≤ k) →
-    let s : ℝ := N.s
-    let t : ℝ := N.t
-    (t < 1) →
-    (Cvx a b h c e k s t) →
-    (h < a) →
-    (a < 28) →
-    (a * (k - 1) < k * (1 - h)) →
-    let g : ℝ := g_of c k
-    let ε : ℝ := eps_of s
-    let u : ℝ := u_of c k s
-    let C : ℝ := u - ε
-    let R : ℝ := R_of a h s
-    let E : ℝ := E_of c e k s
-    let f : ℝ := f_of c e k
-    let δ : ℝ := del_of a b h c e k
-    let τ : ℝ := tau_of a b h c e k
-    let Δ : ℝ := k * R - u
-    let M : ℝ := k * R - C
-    let n : ℝ := 1 - k
-    let T : ℝ := R - Δ
-    let Hsc : ℝ := 1 - δ + h * f
-    let Hk : ℝ := k * (1 - δ) + h * f
-    let S : ℝ := (R + ε) / (1 + f - τ)
-    let p0 : ℝ := (1 + f - (t - E)) / (1 + ε)
-    let lam1 : ℝ := 1 + ε
-    (s - 1 ≠ 0) →
-    (0 < ε) →
-    (0 < g) →
-    (1 + c - k ≠ 0) →
-    (0 < u) →
-    (0 < C) →
-    (0 < E) →
-    (0 < f) →
-    (f = ε * E) →
-    (1 < R) →
-    (0 < R) →
-    (a * ε = h * (R + ε)) →
-    (0 < t - E) →
-    (0 < τ) →
-    (0 < Δ) →
-    (Δ < 1) →
-    (0 < T) →
-    (0 < M) →
-    (τ < 1 + f) →
-    (0 < S) →
-    (0 < p0) →
-    (0 < Hsc) →
-    (Hsc ≤ Hk) →
-    (0 < Hk) →
-    (h * R * f / ε + h * f ≤ Hsc) →
-    let YY : ℝ := ⟪x 5 - x 1, x 5 - x 1⟫
-    (0 < YY) →
-    (YY ≠ 0) →
-    let X : Euc(3) := x 4 - x 1
-    let Y_v : Euc(3) := x 5 - x 1
-    let Z : Euc(3) := x 3 - x 1
-    let P : Euc(3) := x 3 - x 4
-    let ν : ℝ := ⟪X, Y_v⟫ / YY
-    let v : ℝ := ⟪Z, Y_v⟫ / YY
-    let w : ℝ := v - ν
-    let x_ : ℝ := (s - 1) * ν + E
-    let F : Euc(3) := (s - 1) • X + E • Y_v
-    let N0 : ℝ := ⟪F, F⟫ / YY
-    let D0 : ℝ := ⟪F, P⟫ / YY
-    let σ : ℝ := R * x_ - w
-    let z_val : ℝ := 1 - δ - h * σ
-    (⟪X, Y_v⟫ = ν * YY) →
-    (X = ε • F - f • Y_v) →
-    (⟪x 0 - x 1, Y_v⟫ / YY = z_val) →
-    ((1 / h) • (x 0 - x 1 - (⟪x 0 - x 1, Y_v⟫ / YY) • Y_v) = P - R • F + σ • Y_v) →
-    (-N.a0 * N.h0 * -⟪x 4 - x 1, (1 / N.h0) • (x 0 - x 1 - (⟪x 0 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫) • (x 5 - x 1))⟫ ≤ (1 - ⟪x 0 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫) * (N.b0 * ⟪x 5 - x 1, x 5 - x 1⟫ - -N.a0 * ⟪x 4 - x 1, x 5 - x 1⟫)) →
-    (w ≤ R * x_) →
-    (x_ + (t - E) ≤ w) →
-    (0 < x_) →
-    (0 < w) →
-    (w / R ≤ x_) →
-    (w ≤ 1 / a) →
-    (D0 ≥ p0 * w) →
-    (N0 ≤ p0 * w) →
-    (0 < D0) →
-    (0 < N0) →
-    (∀ (α β γ : ℝ), ⟪F, α • P + β • F + γ • Y_v⟫ = α * ⟪F, P⟫ + β * ⟪F, F⟫ + γ * x_ * YY) →
-    (∀ (α β γ : ℝ), ⟪Y_v, α • P + β • F + γ • Y_v⟫ = (α * w + β * x_ + γ) * YY) →
-    (0 < R * N0 - D0) →
-    (Hk * (u * x_ + n * w) ≤ h * M * (u * N0 + n * D0)) →
-    (x_ / w ≤ N0 / D0) →
-    let j0 : ℝ := min 1 (k / u)
-    let b1 : ℝ := max (k - u) 0
-    (j0 ≤ 1) →
-    (u * j0 ≤ k) →
-    (N0 / D0 ≤ j0) →
-    (k - C * j0 = j0 * (ε + b1)) →
-    (0 < k - C * j0) →
-    (ε * (D0 / w) / w ≤ max 0 (k - (u - 2 * ε) * (x_ / w)) ^ 2 / (4 * (k - C * (N0 / D0)))) →
-    (R / (R + ε) ≤ (k * (1 - δ + h * f - h * f) + h * f) / (k * Hsc) ∧ (k * (1 - δ + h * f - h * f) + h * f) / (k * Hsc) ≤ (k * (1 - δ + h * f - h * f) + h * f) * (R - (k * R - u)) * min 1 (k / u) / (Hsc * (u * min 1 (k / u) + (1 - k)))) →
-    (4 * R * (R + ε) * (ε + b1) ≤ (Δ + ε) * (Δ + 2 * ε) ^ 2) →
-    (ε < (k - Δ / R) * (R - 1)) →
-    (ε < 1 / 10) →
-    (∀ {p : ℝ}, p = D0 / w → ε * (R * (N0 / D0) - 1) * p ≥ S * τ * p + w * (R * (x_ / w) - 1) * (1 + ε * (x_ / w))) →
-    (τ ≤ ε * (R - 1) * (1 + f) / (R * (1 + ε))) →
-    (δ < ε) →
+/-- The bootstrap: `0.0326 < ε < 0.042`, `22.4 < a`, `R < 2.2` and `k < 1.031` (a block of
+`wallK1_ofT`). -/
+private lemma k1w_boot_bounds {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ} (hk_ge : 1 ≤ k) (ht : t < 1)
+    (H : Cvx a b h c e k s t) (hha : h < a) (ha_lt28 : a < 28) (hAK' : a * (k - 1) < k * (1 - h))
+    (hs1_ne : s - 1 ≠ 0) (h1ck_ne : 1 + c - k ≠ 0)
+    (hperp_raw : a * h * -⟪x 4 - x 1, (1 / h) • (x 0 - x 1 - (⟪x 0 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x
+      5 - x 1⟫) • (x 5 - x 1))⟫ ≤ (1 - ⟪x 0 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫) * (b * ⟪x 5
+      - x 1, x 5 - x 1⟫ - a * ⟪x 4 - x 1, x 5 - x 1⟫)) :
+    let g := g_of c k; let ε := eps_of s; let u := u_of c k s; let C := u - ε; let R := R_of a h s
+    let E := E_of c e k s; let f := f_of c e k; let δ := del_of a b h c e k
+    let τ := tau_of a b h c e k; let Δ := k * R - u; let M := k * R - C; let n := 1 - k
+    let T := R - Δ; let Hsc := 1 - δ + h * f; let Hk := k * (1 - δ) + h * f
+    let S := (R + ε) / (1 + f - τ); let p0 := (1 + f - (t - E)) / (1 + ε); let lam1 := 1 + ε
+    let YY := ⟪x 5 - x 1, x 5 - x 1⟫; let X := x 4 - x 1; let Y_v := x 5 - x 1; let Z := x 3 - x 1
+    let P := x 3 - x 4; let ν := ⟪X, Y_v⟫ / YY; let v := ⟪Z, Y_v⟫ / YY; let w := v - ν
+    let x_ := (s - 1) * ν + E; let F := (s - 1) • X + E • Y_v; let N0 := ⟪F, F⟫ / YY
+    let D0 := ⟪F, P⟫ / YY; let σ := R * x_ - w; let z_val := 1 - δ - h * σ; let j0 := min 1 (k / u)
+    let b1 := max (k - u) 0
+    ∀ (hε_pos : 0 < ε) (hg_pos : 0 < g) (hu_pos : 0 < u) (hC_pos : 0 < C) (hE_pos : 0 < E)
+      (hf_pos : 0 < f) (hf_eq : f = ε * E) (hR_lb : 1 < R) (hR_pos : 0 < R)
+      (hR_eq : a * ε = h * (R + ε)) (hJ_pos : 0 < t - E) (hτ_pos : 0 < τ) (hΔ_pos : 0 < Δ)
+      (hΔ_lt1 : Δ < 1) (hT_pos : 0 < T) (hM_pos : 0 < M) (hτ_lt : τ < 1 + f) (hS_pos : 0 < S)
+      (hp0_pos : 0 < p0) (hH_pos : 0 < Hsc) (hHk_ge_H : Hsc ≤ Hk) (hHk_pos : 0 < Hk)
+      (hH_lb : h * R * f / ε + h * f ≤ Hsc) (hYY_pos : 0 < YY) (hYY_ne : YY ≠ 0)
+      (hXY : ⟪X, Y_v⟫ = ν * YY) (hX_eq : X = ε • F - f • Y_v)
+      (hz_eq : ⟪x 0 - x 1, Y_v⟫ / YY = z_val)
+      (hV_eq : (1 / h) • (x 0 - x 1 - (⟪x 0 - x 1, Y_v⟫ / YY) • Y_v) = P - R • F + σ • Y_v)
+      (hax_ub : w ≤ R * x_) (hax_lb : x_ + (t - E) ≤ w) (hx_pos : 0 < x_) (hw_pos : 0 < w)
+      (hx_lb : w / R ≤ x_) (hw_ub : w ≤ 1 / a) (hF_Y_raw : D0 ≥ p0 * w) (hN0_le : N0 ≤ p0 * w)
+      (hD0_pos : 0 < D0) (hN0_pos : 0 < N0)
+      (hF_lin : ∀ (α β γ : ℝ), ⟪F, α • P + β • F + γ • Y_v⟫ = α * ⟪F, P⟫ + β * ⟪F, F⟫ + γ * x_ * YY)
+      (hY_lin : ∀ (α β γ : ℝ), ⟪Y_v, α • P + β • F + γ • Y_v⟫ = (α * w + β * x_ + γ) * YY)
+      (hRN0_D0_pos : 0 < R * N0 - D0) (hDQ : Hk * (u * x_ + n * w) ≤ h * M * (u * N0 + n * D0))
+      (hζ_le_j : x_ / w ≤ N0 / D0) (hj0_le1 : j0 ≤ 1) (huj0_le_k : u * j0 ≤ k)
+      (hj_le_j0 : N0 / D0 ≤ j0) (hkCj0_eq : k - C * j0 = j0 * (ε + b1)) (hkCj0 : 0 < k - C * j0)
+      (hAX : ε * (D0 / w) / w ≤ max 0 (k - (u - 2 * ε) * (x_ / w)) ^ 2 / (4 * (k - C * (N0 / D0))))
+      (hlam17 : R / (R + ε) ≤ (k * (1 - δ + h * f - h * f) + h * f) / (k * Hsc) ∧ (k * (1 - δ + h *
+        f - h * f) + h * f) / (k * Hsc) ≤ (k * (1 - δ + h * f - h * f) + h * f) * (R - (k * R - u))
+        * min 1 (k / u) / (Hsc * (u * min 1 (k / u) + (1 - k))))
+      (h18 : 4 * R * (R + ε) * (ε + b1) ≤ (Δ + ε) * (Δ + 2 * ε) ^ 2)
+      (h19 : ε < (k - Δ / R) * (R - 1)) (hε_lt01 : ε < 1 / 10)
+      (hscale8 : ∀ {p : ℝ}, p = D0 / w → ε * (R * (N0 / D0) - 1) * p ≥ S * τ * p + w * (R * (x_ / w)
+        - 1) * (1 + ε * (x_ / w))) (hτ_ub : τ ≤ ε * (R - 1) * (1 + f) / (R * (1 + ε)))
+      (hδ_lt_ε : δ < ε),
     (326 / 10000 < ε) ∧ (ε < 42 / 1000) ∧ (224 / 10 < a) ∧ (R < 22 / 10) ∧ (k < 1031 / 1000) := by
-  intro x N a b h c e k hk_ge s t ht H hha ha_lt28 hAK' g ε u C R E f δ τ Δ M n T Hsc Hk S p0 lam1 hs1_ne hε_pos hg_pos h1ck_ne hu_pos hC_pos hE_pos hf_pos hf_eq hR_lb hR_pos hR_eq hJ_pos hτ_pos hΔ_pos hΔ_lt1 hT_pos hM_pos hτ_lt hS_pos hp0_pos hH_pos hHk_ge_H hHk_pos hH_lb YY hYY_pos hYY_ne X Y_v Z P ν v w x_ F N0 D0 σ z_val hXY hX_eq hz_eq hV_eq hperp_raw hax_ub hax_lb hx_pos hw_pos hx_lb hw_ub hF_Y_raw hN0_le hD0_pos hN0_pos hF_lin hY_lin hRN0_D0_pos hDQ hζ_le_j j0 b1 hj0_le1 huj0_le_k hj_le_j0 hkCj0_eq hkCj0 hAX hlam17 h18 h19 hε_lt01 hscale8 hτ_ub hδ_lt_ε
+  intro g ε u C R E f δ τ Δ M n T Hsc Hk S p0 lam1 YY X Y_v Z P ν v w x_ F N0 D0 σ z_val j0 b1
+    hε_pos hg_pos hu_pos hC_pos hE_pos hf_pos hf_eq hR_lb hR_pos hR_eq hJ_pos hτ_pos hΔ_pos hΔ_lt1
+    hT_pos hM_pos hτ_lt hS_pos hp0_pos hH_pos hHk_ge_H hHk_pos hH_lb hYY_pos hYY_ne hXY hX_eq hz_eq
+    hV_eq hax_ub hax_lb hx_pos hw_pos hx_lb hw_ub hF_Y_raw hN0_le hD0_pos hN0_pos hF_lin hY_lin
+    hRN0_D0_pos hDQ hζ_le_j hj0_le1 huj0_le_k hj_le_j0 hkCj0_eq hkCj0 hAX hlam17 h18 h19 hε_lt01
+    hscale8 hτ_ub hδ_lt_ε
   have hj0_p : 0 < j0 := lt_min one_pos (div_pos H.hk hu_pos)
   have huj0n_p : 0 < u * j0 + n := by
     rcases le_or_gt u k with huk | hku
@@ -676,55 +526,27 @@ private lemma k1w_boot_bounds :
       hJ_R_b hR_eq hAK' h27 hδ_le_b h1δ_ae_b h28_raw
   exact ⟨hε_lb_b, hε_ub_b, ha_lb_b, hR_ub_b, hk_ub_b⟩
 
+set_option linter.unusedVariables false in
 set_option maxHeartbeats 1000000 in
-/-- Basic Gram inequalities of `F`, `P`, `Y` (a block of `wallK1_ofT`). -/
-private lemma k1w_gram_basic :
-    ∀ (x : Fin 7 → Euc(3)),
-    ∀ (N : NF29 x),
-    (StageGDomain N) →
-    let c : ℝ := -N.a2
-    let e : ℝ := -N.b2
-    let k : ℝ := N.h2
-    let s : ℝ := N.s
-    let t : ℝ := N.t
-    let ε : ℝ := eps_of s
-    let E : ℝ := E_of c e k s
-    let f : ℝ := f_of c e k
-    let p0 : ℝ := (1 + f - (t - E)) / (1 + ε)
-    let lam1 : ℝ := 1 + ε
-    (s - 1 ≠ 0) →
-    (0 < ε) →
-    (f = ε * E) →
-    (0 < t - E) →
-    (0 < p0) →
-    let YY : ℝ := ⟪x 5 - x 1, x 5 - x 1⟫
-    (0 < YY) →
-    (YY ≠ 0) →
-    let X : Euc(3) := x 4 - x 1
-    let Y_v : Euc(3) := x 5 - x 1
-    let Z : Euc(3) := x 3 - x 1
-    let P : Euc(3) := x 3 - x 4
-    (⟪x 5 - x 6, P⟫ ≤ 0) →
-    let ν : ℝ := ⟪X, Y_v⟫ / YY
-    let v : ℝ := ⟪Z, Y_v⟫ / YY
-    let w : ℝ := v - ν
-    let x_ : ℝ := (s - 1) * ν + E
-    let F : Euc(3) := (s - 1) • X + E • Y_v
-    let B : Euc(3) := F - x_ • Y_v
-    let N0 : ℝ := ⟪F, F⟫ / YY
-    let D0 : ℝ := ⟪F, P⟫ / YY
-    let N_ : ℝ := ⟪B, B⟫ / YY
-    (⟪Y_v, P⟫ = w * YY) →
-    (⟪F, Y_v⟫ = x_ * YY) →
-    (N0 = N_ + x_ ^ 2) →
-    (X = ε • F - f • Y_v) →
-    (x 6 - x 1 = lam1 • F + (t - E - f) • Y_v) →
-    (⟪x 4 - x 6, x 5 - x 6⟫ ≤ 0) →
-    (x_ + (t - E) ≤ w) →
-    (0 < x_) →
-    (0 < w) →
-    (D0 ≥ p0 * w) ∧ (N0 ≤ p0 * w) ∧ (0 < N_) ∧ (0 < D0) ∧ (0 < N0) ∧ (N0 ≤ D0) ∧ (∀ (α β γ : ℝ), ⟪F, α • P + β • F + γ • Y_v⟫ = α * ⟪F, P⟫ + β * ⟪F, F⟫ + γ * x_ * YY) ∧ (∀ (α β γ : ℝ), ⟪Y_v, α • P + β • F + γ • Y_v⟫ = (α * w + β * x_ + γ) * YY) := by
-  intro x N hD c e k s t ε E f p0 lam1 hs1_ne hε_pos hf_eq hJ_pos hp0_pos YY hYY_pos hYY_ne X Y_v Z P hCP_raw ν v w x_ F B N0 D0 N_ hYP hFY hN0_eq hX_eq hQ_eq hBC_raw hax_lb hx_pos hw_pos
+/-- Basic Gram facts: `p0 w ≤ D0`, `N0 ≤ p0 w`, `0 < N0 ≤ D0`, `0 < N`, and the inner products
+of `F` and `Y` with any combination of `P`, `F`, `Y` (a block of `wallK1_ofT`). -/
+private lemma k1w_gram_basic {x : Fin 7 → ℝ³} (N : NF29 x) (hBC_raw : ⟪x 4 - x 6, x 5 - x 6⟫ ≤ 0) :
+    let c := -N.a2; let e := -N.b2; let k := N.h2; let s := N.s; let t := N.t; let ε := eps_of s
+    let E := E_of c e k s; let f := f_of c e k; let p0 := (1 + f - (t - E)) / (1 + ε)
+    let lam1 := 1 + ε; let YY := ⟪x 5 - x 1, x 5 - x 1⟫; let X := x 4 - x 1; let Y_v := x 5 - x 1
+    let Z := x 3 - x 1; let P := x 3 - x 4; let ν := ⟪X, Y_v⟫ / YY; let v := ⟪Z, Y_v⟫ / YY
+    let w := v - ν; let x_ := (s - 1) * ν + E; let F := (s - 1) • X + E • Y_v; let B := F - x_ • Y_v
+    let N0 := ⟪F, F⟫ / YY; let D0 := ⟪F, P⟫ / YY; let N_ := ⟪B, B⟫ / YY
+    ∀ (hs1_ne : s - 1 ≠ 0) (hε_pos : 0 < ε) (hf_eq : f = ε * E) (hJ_pos : 0 < t - E)
+      (hp0_pos : 0 < p0) (hYY_pos : 0 < YY) (hYY_ne : YY ≠ 0) (hCP_raw : ⟪x 5 - x 6, P⟫ ≤ 0)
+      (hYP : ⟪Y_v, P⟫ = w * YY) (hFY : ⟪F, Y_v⟫ = x_ * YY) (hN0_eq : N0 = N_ + x_ ^ 2)
+      (hX_eq : X = ε • F - f • Y_v) (hQ_eq : x 6 - x 1 = lam1 • F + (t - E - f) • Y_v)
+      (hax_lb : x_ + (t - E) ≤ w) (hx_pos : 0 < x_) (hw_pos : 0 < w),
+    (D0 ≥ p0 * w) ∧ (N0 ≤ p0 * w) ∧ (0 < N_) ∧ (0 < D0) ∧ (0 < N0) ∧ (N0 ≤ D0) ∧ (∀ (α β γ : ℝ), ⟪F,
+      α • P + β • F + γ • Y_v⟫ = α * ⟪F, P⟫ + β * ⟪F, F⟫ + γ * x_ * YY) ∧ (∀ (α β γ : ℝ), ⟪Y_v, α •
+      P + β • F + γ • Y_v⟫ = (α * w + β * x_ + γ) * YY) := by
+  intro c e k s t ε E f p0 lam1 YY X Y_v Z P ν v w x_ F B N0 D0 N_ hs1_ne hε_pos hf_eq hJ_pos
+    hp0_pos hYY_pos hYY_ne hCP_raw hYP hFY hN0_eq hX_eq hQ_eq hax_lb hx_pos hw_pos
   -- Core Gram inequalities
   have hF_Y_raw : D0 ≥ p0 * w := by
     have hYQ : Y_v - (x 6 - x 1) = lam1 • (p0 • Y_v - F) := by
@@ -823,82 +645,41 @@ private lemma k1w_gram_basic :
   -- Z.V ≤ 0 and (O - Y).P ≥ 0 give L bounds (5)
   exact ⟨hF_Y_raw, hN0_le, hN_pos, hD0_pos, hN0_pos, hN0_le_D0, hF_lin, hY_lin⟩
 
+set_option linter.unusedVariables false in
 set_option maxHeartbeats 1000000 in
-/-- Gram bounds on `L` and `N ≤ w` (a block of `wallK1_ofT`). -/
-private lemma k1w_gram_L :
-    ∀ (x : Fin 7 → Euc(3)),
-    ∀ (N : NF29 x),
-    let a : ℝ := -N.a0
-    let b : ℝ := N.b0
-    let h : ℝ := N.h0
-    let c : ℝ := -N.a2
-    let e : ℝ := -N.b2
-    let k : ℝ := N.h2
-    let s : ℝ := N.s
-    let t : ℝ := N.t
-    (t < 1) →
-    (Cvx a b h c e k s t) →
-    let ε : ℝ := eps_of s
-    let r : ℝ := r_of a h s
-    let R : ℝ := R_of a h s
-    let E : ℝ := E_of c e k s
-    let f : ℝ := f_of c e k
-    let δ : ℝ := del_of a b h c e k
-    let τ : ℝ := tau_of a b h c e k
-    let lam1 : ℝ := 1 + ε
-    (s - 1 ≠ 0) →
-    (0 < ε) →
-    (f = ε * E) →
-    (0 < t - E) →
-    (0 < τ) →
-    let YY : ℝ := ⟪x 5 - x 1, x 5 - x 1⟫
-    (0 < YY) →
-    (YY ≠ 0) →
-    let X : Euc(3) := x 4 - x 1
-    let Y_v : Euc(3) := x 5 - x 1
-    let Z : Euc(3) := x 3 - x 1
-    let P : Euc(3) := x 3 - x 4
-    (⟪x 5 - x 6, P⟫ ≤ 0) →
-    let ν : ℝ := ⟪X, Y_v⟫ / YY
-    let v : ℝ := ⟪Z, Y_v⟫ / YY
-    let w : ℝ := v - ν
-    let x_ : ℝ := (s - 1) * ν + E
-    let F : Euc(3) := (s - 1) • X + E • Y_v
-    let B : Euc(3) := F - x_ • Y_v
-    let H_ : Euc(3) := P - w • Y_v
-    let N0 : ℝ := ⟪F, F⟫ / YY
-    let D0 : ℝ := ⟪F, P⟫ / YY
-    let L0 : ℝ := ⟪P, P⟫ / YY
-    let N_ : ℝ := ⟪B, B⟫ / YY
-    let D_ : ℝ := ⟪B, H_⟫ / YY
-    let L_ : ℝ := ⟪H_, H_⟫ / YY
-    let σ : ℝ := R * x_ - w
-    (ν < 0) →
-    (⟪X, Y_v⟫ = ν * YY) →
-    (⟪P, Y_v⟫ = w * YY) →
-    (⟪Y_v, P⟫ = w * YY) →
-    (⟪B, Y_v⟫ = 0) →
-    (F = B + x_ • Y_v) →
-    (N0 = N_ + x_ ^ 2) →
-    (D0 = D_ + x_ * w) →
-    (L0 = L_ + w ^ 2) →
-    (X = ε • F - f • Y_v) →
-    (Z = P + ε • F - f • Y_v) →
-    (x 0 - x 1 = h • P - r • F + (1 - δ) • Y_v) →
-    (x 6 - x 1 = lam1 • F + (t - E - f) • Y_v) →
-    ((1 / h) • (x 0 - x 1 - (⟪x 0 - x 1, Y_v⟫ / YY) • Y_v) = P - R • F + σ • Y_v) →
-    (0 ≤ ⟪x 0 - x 5, x 3 - x 4⟫) →
-    (⟪x 3 - x 1, (1 / N.h0) • (x 0 - x 1 - (⟪x 0 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫) • (x 5 - x 1))⟫ ≤ 0) →
-    (⟪x 4 - x 1, (1 / N.h0) • (x 0 - x 1 - (⟪x 0 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫) • (x 5 - x 1))⟫ < 0) →
-    (⟪x 4 - x 6, x 5 - x 6⟫ ≤ 0) →
-    (x_ + (t - E) ≤ w) →
-    (0 < x_) →
-    (0 < w) →
-    (0 ≤ σ) →
-    (∀ (α β γ : ℝ), ⟪F, α • P + β • F + γ • Y_v⟫ = α * ⟪F, P⟫ + β * ⟪F, F⟫ + γ * x_ * YY) →
-    (∀ (α β γ : ℝ), ⟪Y_v, α • P + β • F + γ • Y_v⟫ = (α * w + β * x_ + γ) * YY) →
-    (L_ ≤ R * D_ + ε * (R * N_ - D_)) ∧ (R * D_ + (σ + τ) * w ≤ L_) ∧ (D_ ≤ R * N_) ∧ (x 4 - x 6 = -B + -(x_ + (t - E)) • Y_v) ∧ (0 < R * N0 - D0) ∧ (N_ ≤ w) := by
-  intro x N a b h c e k s t ht H ε r R E f δ τ lam1 hs1_ne hε_pos hf_eq hJ_pos hτ_pos YY hYY_pos hYY_ne X Y_v Z P hCP_raw ν v w x_ F B H_ N0 D0 L0 N_ D_ L_ σ hnu_neg hXY hPY hYP hBY hF_eq hN0_eq hD0_eq hL0_eq hX_eq hZ_eq hO_eq hQ_eq hV_eq hEP_raw hZV_raw hXV_raw hBC_raw hax_lb hx_pos hw_pos hσ_nn hF_lin hY_lin
+/-- Bounds on `L` from above and below, `D ≤ R N`, `0 < R N0 - D0` and `N ≤ w` (a block of
+`wallK1_ofT`). -/
+private lemma k1w_gram_L {x : Fin 7 → ℝ³} {N : NF29 x} (hEP_raw : 0 ≤ ⟪x 0 - x 5, x 3 - x 4⟫)
+    (hZV_raw : ⟪x 3 - x 1, (1 / N.h0) • (x 0 - x 1 - (⟪x 0 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x
+      1⟫) • (x 5 - x 1))⟫ ≤ 0)
+    (hXV_raw : ⟪x 4 - x 1, (1 / N.h0) • (x 0 - x 1 - (⟪x 0 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x
+      1⟫) • (x 5 - x 1))⟫ < 0) (hBC_raw : ⟪x 4 - x 6, x 5 - x 6⟫ ≤ 0) :
+    let a := -N.a0; let b := N.b0; let h := N.h0; let c := -N.a2; let e := -N.b2; let k := N.h2
+    let s := N.s; let t := N.t; let ε := eps_of s; let r := r_of a h s; let R := R_of a h s
+    let E := E_of c e k s; let f := f_of c e k; let δ := del_of a b h c e k
+    let τ := tau_of a b h c e k; let lam1 := 1 + ε; let YY := ⟪x 5 - x 1, x 5 - x 1⟫
+    let X := x 4 - x 1; let Y_v := x 5 - x 1; let Z := x 3 - x 1; let P := x 3 - x 4
+    let ν := ⟪X, Y_v⟫ / YY; let v := ⟪Z, Y_v⟫ / YY; let w := v - ν; let x_ := (s - 1) * ν + E
+    let F := (s - 1) • X + E • Y_v; let B := F - x_ • Y_v; let H_ := P - w • Y_v
+    let N0 := ⟪F, F⟫ / YY; let D0 := ⟪F, P⟫ / YY; let L0 := ⟪P, P⟫ / YY; let N_ := ⟪B, B⟫ / YY
+    let D_ := ⟪B, H_⟫ / YY; let L_ := ⟪H_, H_⟫ / YY; let σ := R * x_ - w
+    ∀ (ht : t < 1) (H : Cvx a b h c e k s t) (hs1_ne : s - 1 ≠ 0) (hε_pos : 0 < ε)
+      (hf_eq : f = ε * E) (hJ_pos : 0 < t - E) (hτ_pos : 0 < τ) (hYY_pos : 0 < YY) (hYY_ne : YY ≠ 0)
+      (hCP_raw : ⟪x 5 - x 6, P⟫ ≤ 0) (hnu_neg : ν < 0) (hXY : ⟪X, Y_v⟫ = ν * YY)
+      (hPY : ⟪P, Y_v⟫ = w * YY) (hYP : ⟪Y_v, P⟫ = w * YY) (hBY : ⟪B, Y_v⟫ = 0)
+      (hF_eq : F = B + x_ • Y_v) (hN0_eq : N0 = N_ + x_ ^ 2) (hD0_eq : D0 = D_ + x_ * w)
+      (hL0_eq : L0 = L_ + w ^ 2) (hX_eq : X = ε • F - f • Y_v) (hZ_eq : Z = P + ε • F - f • Y_v)
+      (hO_eq : x 0 - x 1 = h • P - r • F + (1 - δ) • Y_v)
+      (hQ_eq : x 6 - x 1 = lam1 • F + (t - E - f) • Y_v)
+      (hV_eq : (1 / h) • (x 0 - x 1 - (⟪x 0 - x 1, Y_v⟫ / YY) • Y_v) = P - R • F + σ • Y_v)
+      (hax_lb : x_ + (t - E) ≤ w) (hx_pos : 0 < x_) (hw_pos : 0 < w) (hσ_nn : 0 ≤ σ)
+      (hF_lin : ∀ (α β γ : ℝ), ⟪F, α • P + β • F + γ • Y_v⟫ = α * ⟪F, P⟫ + β * ⟪F, F⟫ + γ * x_ * YY)
+      (hY_lin : ∀ (α β γ : ℝ), ⟪Y_v, α • P + β • F + γ • Y_v⟫ = (α * w + β * x_ + γ) * YY),
+    (L_ ≤ R * D_ + ε * (R * N_ - D_)) ∧ (R * D_ + (σ + τ) * w ≤ L_) ∧ (D_ ≤ R * N_) ∧ (x 4 - x 6 =
+      -B + -(x_ + (t - E)) • Y_v) ∧ (0 < R * N0 - D0) ∧ (N_ ≤ w) := by
+  intro a b h c e k s t ε r R E f δ τ lam1 YY X Y_v Z P ν v w x_ F B H_ N0 D0 L0 N_ D_ L_ σ ht H
+    hs1_ne hε_pos hf_eq hJ_pos hτ_pos hYY_pos hYY_ne hCP_raw hnu_neg hXY hPY hYP hBY hF_eq hN0_eq
+    hD0_eq hL0_eq hX_eq hZ_eq hO_eq hQ_eq hV_eq hax_lb hx_pos hw_pos hσ_nn hF_lin hY_lin
   have hL_ub : L_ ≤ R * D_ + ε * (R * N_ - D_) := by
     have hP_lin : ∀ α β γ : ℝ, ⟪P, α • P + β • F + γ • Y_v⟫ = α * ⟪P, P⟫ + β * ⟪F, P⟫ + γ * w * YY := by
       intro α β γ
@@ -1036,71 +817,30 @@ private lemma k1w_gram_L :
     exact le_of_mul_le_mul_left this hlam_p
   exact ⟨hL_ub, hL_lb, hD_le_RN, hXQ', hRN0_D0_pos, hN_le_w⟩
 
+set_option linter.unusedVariables false in
 set_option maxHeartbeats 1000000 in
-/-- The `(DQ)`, `(O-A).P` and `M p ≤ B0` rows (a block of `wallK1_ofT`). -/
-private lemma k1w_rows :
-    ∀ (x : Fin 7 → Euc(3)),
-    ∀ (N : NF29 x),
-    let a : ℝ := -N.a0
-    let b : ℝ := N.b0
-    let h : ℝ := N.h0
-    let c : ℝ := -N.a2
-    let e : ℝ := -N.b2
-    let k : ℝ := N.h2
-    let s : ℝ := N.s
-    let t : ℝ := N.t
-    (Cvx a b h c e k s t) →
-    (h < k) →
-    let ε : ℝ := eps_of s
-    let u : ℝ := u_of c k s
-    let C : ℝ := u - ε
-    let r : ℝ := r_of a h s
-    let R : ℝ := R_of a h s
-    let E : ℝ := E_of c e k s
-    let f : ℝ := f_of c e k
-    let δ : ℝ := del_of a b h c e k
-    let τ : ℝ := tau_of a b h c e k
-    let M : ℝ := k * R - C
-    let n : ℝ := 1 - k
-    let Hk : ℝ := k * (1 - δ) + h * f
-    let B0 : ℝ := 1 - δ + f
-    (0 < τ) →
-    let YY : ℝ := ⟪x 5 - x 1, x 5 - x 1⟫
-    (0 < YY) →
-    (YY ≠ 0) →
-    let X : Euc(3) := x 4 - x 1
-    let Y_v : Euc(3) := x 5 - x 1
-    let Z : Euc(3) := x 3 - x 1
-    let P : Euc(3) := x 3 - x 4
-    let ν : ℝ := ⟪X, Y_v⟫ / YY
-    let v : ℝ := ⟪Z, Y_v⟫ / YY
-    let w : ℝ := v - ν
-    let x_ : ℝ := (s - 1) * ν + E
-    let F : Euc(3) := (s - 1) • X + E • Y_v
-    let B : Euc(3) := F - x_ • Y_v
-    let H_ : Euc(3) := P - w • Y_v
-    let N0 : ℝ := ⟪F, F⟫ / YY
-    let D0 : ℝ := ⟪F, P⟫ / YY
-    let L0 : ℝ := ⟪P, P⟫ / YY
-    let D_ : ℝ := ⟪B, H_⟫ / YY
-    let L_ : ℝ := ⟪H_, H_⟫ / YY
-    let σ : ℝ := R * x_ - w
-    let z_val : ℝ := 1 - δ - h * σ
-    (⟪P, Y_v⟫ = w * YY) →
-    (⟪Y_v, P⟫ = w * YY) →
-    (⟪F, Y_v⟫ = x_ * YY) →
-    (D0 = D_ + x_ * w) →
-    (L0 = L_ + w ^ 2) →
-    (Z = P + ε • F - f • Y_v) →
-    (x 2 - x 1 = k • P - C • F - f • Y_v) →
-    (x 0 - x 1 = h • P - r • F + (1 - δ) • Y_v) →
-    (0 ≤ ⟪x 0 - x 2, x 3 - x 4⟫) →
-    (0 ≤ ⟪x 2 - x 3, QQ x N.h0 N.h2⟫) →
-    (0 < w) →
-    (∀ (α β γ : ℝ), ⟪F, α • P + β • F + γ • Y_v⟫ = α * ⟪F, P⟫ + β * ⟪F, F⟫ + γ * x_ * YY) →
-    (R * D_ + (σ + τ) * w ≤ L_) →
-    (Hk * (u * x_ + n * w) ≤ h * M * (u * N0 + n * D0)) ∧ ((r - C) * D_ + (k - h) * L_ ≤ (z_val - (k * w - C * x_ - f)) * w) ∧ (M * (D0 / w) ≤ B0) := by
-  intro x N a b h c e k s t H hhk ε u C r R E f δ τ M n Hk B0 hτ_pos YY hYY_pos hYY_ne X Y_v Z P ν v w x_ F B H_ N0 D0 L0 D_ L_ σ z_val hPY hYP hFY hD0_eq hL0_eq hZ_eq hA_eq hO_eq hOAP_raw hDQ_raw hw_pos hF_lin hL_lb
+/-- The `(DQ)` row, the `(O-A).P` row and `M p ≤ B0` (a block of `wallK1_ofT`). -/
+private lemma k1w_rows {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ} (H : Cvx a b h c e k s t)
+    (hhk : h < k) (hOAP_raw : 0 ≤ ⟪x 0 - x 2, x 3 - x 4⟫) (hDQ_raw : 0 ≤ ⟪x 2 - x 3, QQ x h k⟫) :
+    let ε := eps_of s; let u := u_of c k s; let C := u - ε; let r := r_of a h s; let R := R_of a h s
+    let E := E_of c e k s; let f := f_of c e k; let δ := del_of a b h c e k
+    let τ := tau_of a b h c e k; let M := k * R - C; let n := 1 - k; let Hk := k * (1 - δ) + h * f
+    let B0 := 1 - δ + f; let YY := ⟪x 5 - x 1, x 5 - x 1⟫; let X := x 4 - x 1; let Y_v := x 5 - x 1
+    let Z := x 3 - x 1; let P := x 3 - x 4; let ν := ⟪X, Y_v⟫ / YY; let v := ⟪Z, Y_v⟫ / YY
+    let w := v - ν; let x_ := (s - 1) * ν + E; let F := (s - 1) • X + E • Y_v; let B := F - x_ • Y_v
+    let H_ := P - w • Y_v; let N0 := ⟪F, F⟫ / YY; let D0 := ⟪F, P⟫ / YY; let L0 := ⟪P, P⟫ / YY
+    let D_ := ⟪B, H_⟫ / YY; let L_ := ⟪H_, H_⟫ / YY; let σ := R * x_ - w; let z_val := 1 - δ - h * σ
+    ∀ (hτ_pos : 0 < τ) (hYY_pos : 0 < YY) (hYY_ne : YY ≠ 0) (hPY : ⟪P, Y_v⟫ = w * YY)
+      (hYP : ⟪Y_v, P⟫ = w * YY) (hFY : ⟪F, Y_v⟫ = x_ * YY) (hD0_eq : D0 = D_ + x_ * w)
+      (hL0_eq : L0 = L_ + w ^ 2) (hZ_eq : Z = P + ε • F - f • Y_v)
+      (hA_eq : x 2 - x 1 = k • P - C • F - f • Y_v)
+      (hO_eq : x 0 - x 1 = h • P - r • F + (1 - δ) • Y_v) (hw_pos : 0 < w)
+      (hF_lin : ∀ (α β γ : ℝ), ⟪F, α • P + β • F + γ • Y_v⟫ = α * ⟪F, P⟫ + β * ⟪F, F⟫ + γ * x_ * YY)
+      (hL_lb : R * D_ + (σ + τ) * w ≤ L_),
+    (Hk * (u * x_ + n * w) ≤ h * M * (u * N0 + n * D0)) ∧ ((r - C) * D_ + (k - h) * L_ ≤ (z_val - (k
+      * w - C * x_ - f)) * w) ∧ (M * (D0 / w) ≤ B0) := by
+  intro ε u C r R E f δ τ M n Hk B0 YY X Y_v Z P ν v w x_ F B H_ N0 D0 L0 D_ L_ σ z_val hτ_pos
+    hYY_pos hYY_ne hPY hYP hFY hD0_eq hL0_eq hZ_eq hA_eq hO_eq hw_pos hF_lin hL_lb
   -- DQ row (9), (O-A).P (10), moving row (12), far row (2)
   have hDQ : Hk * (u * x_ + n * w) ≤ h * M * (u * N0 + n * D0) := by
     have hAZ : x 2 - x 3 = (-u) • F - n • P := by
@@ -1181,107 +921,45 @@ private lemma k1w_rows :
     rw [this]; exact (div_le_iff₀ hw_pos).mpr h4
   exact ⟨hDQ, hOAP_proj, hMp⟩
 
+set_option linter.unusedVariables false in
 set_option maxHeartbeats 1000000 in
-/-- Final hypotheses of `k1_needle_close` (a block of `wallK1_ofT`). -/
-private lemma k1w_close :
-    ∀ (x : Fin 7 → Euc(3)),
-    ∀ (N : NF29 x),
-    (IsNopert (image x univ)) →
-    let a : ℝ := -N.a0
-    let b : ℝ := N.b0
-    let h : ℝ := N.h0
-    let c : ℝ := -N.a2
-    let e : ℝ := -N.b2
-    let k : ℝ := N.h2
-    (1 ≤ k) →
-    let s : ℝ := N.s
-    (1 < s) →
-    let t : ℝ := N.t
-    (t < 1) →
-    (Cvx a b h c e k s t) →
-    (Lt N a b h c e k s t) →
-    (h ≤ 1) →
-    (a < 28) →
-    let ε : ℝ := eps_of s
-    let u : ℝ := u_of c k s
-    let C : ℝ := u - ε
-    let r : ℝ := r_of a h s
-    let R : ℝ := R_of a h s
-    let E : ℝ := E_of c e k s
-    let f : ℝ := f_of c e k
-    let δ : ℝ := del_of a b h c e k
-    let τ : ℝ := tau_of a b h c e k
-    let Δ : ℝ := k * R - u
-    let T : ℝ := R - Δ
-    let lam1 : ℝ := 1 + ε
-    (0 < s - 1) →
-    (s - 1 ≠ 0) →
-    (0 < ε) →
-    (k < c) →
-    (f = ε * E) →
-    (1 < R) →
-    (0 < R) →
-    (a * ε = h * (R + ε)) →
-    (0 < t - E) →
-    (0 < δ) →
-    (0 < τ) →
-    (Δ < 1) →
-    (0 < T) →
-    let YY : ℝ := ⟪x 5 - x 1, x 5 - x 1⟫
-    (0 < YY) →
-    (YY ≠ 0) →
-    let X : Euc(3) := x 4 - x 1
-    let Y_v : Euc(3) := x 5 - x 1
-    let Z : Euc(3) := x 3 - x 1
-    let P : Euc(3) := x 3 - x 4
-    (⟪x 5 - x 6, P⟫ ≤ 0) →
-    let ν : ℝ := ⟪X, Y_v⟫ / YY
-    let v : ℝ := ⟪Z, Y_v⟫ / YY
-    let w : ℝ := v - ν
-    let x_ : ℝ := (s - 1) * ν + E
-    let F : Euc(3) := (s - 1) • X + E • Y_v
-    let B : Euc(3) := F - x_ • Y_v
-    let H_ : Euc(3) := P - w • Y_v
-    let D0 : ℝ := ⟪F, P⟫ / YY
-    let N_ : ℝ := ⟪B, B⟫ / YY
-    let D_ : ℝ := ⟪B, H_⟫ / YY
-    let L_ : ℝ := ⟪H_, H_⟫ / YY
-    let σ : ℝ := R * x_ - w
-    let z_val : ℝ := 1 - δ - h * σ
-    (ν < 0) →
-    (⟪X, Y_v⟫ = ν * YY) →
-    (⟪Y_v, P⟫ = w * YY) →
-    (⟪B, Y_v⟫ = 0) →
-    (F = B + x_ • Y_v) →
-    (P = H_ + w • Y_v) →
-    (D0 = D_ + x_ * w) →
-    (X = ε • F - f • Y_v) →
-    (x 6 - x 1 = lam1 • F + (t - E - f) • Y_v) →
-    (0 ≤ ⟪x 3 - x 6, x 5 - x 1⟫) →
-    (⟪x 4 - x 6, x 5 - x 6⟫ ≤ 0) →
-    (w ≤ R * x_) →
-    (x_ + (t - E) ≤ w) →
-    (0 < w) →
-    (v ≤ 1 / a) →
-    (0 ≤ σ) →
-    (z_val ≤ 1) →
-    (w ≤ 1 / a) →
-    (0 < N_) →
-    (L_ ≤ R * D_ + ε * (R * N_ - D_)) →
-    (R * D_ + (σ + τ) * w ≤ L_) →
-    (D_ ≤ R * N_) →
-    (x 4 - x 6 = -B + -(x_ + (t - E)) • Y_v) →
-    (N_ ≤ w) →
-    ((r - C) * D_ + (k - h) * L_ ≤ (z_val - (k * w - C * x_ - f)) * w) →
-    (u * N_ ≤ k * D_ + x_ * (k * w - u * x_)) →
-    (k * D_ - C * N_ ≤ (E - x_) * (k * w - C * x_ - f)) →
-    (326 / 10000 < ε) →
-    (ε < 42 / 1000) →
-    (224 / 10 < a) →
-    (R < 22 / 10) →
-    (k < 1031 / 1000) →
+/-- The remaining hypotheses of `k1_needle_close`, and hence a contradiction (a block of
+`wallK1_ofT`). -/
+private lemma k1w_close {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (image x univ))
+    (hUY_raw : 0 ≤ ⟪x 3 - x 6, x 5 - x 1⟫) (hBC_raw : ⟪x 4 - x 6, x 5 - x 6⟫ ≤ 0) :
+    let a := -N.a0; let b := N.b0; let h := N.h0; let c := -N.a2; let e := -N.b2; let k := N.h2
+    let s := N.s; let t := N.t; let ε := eps_of s; let u := u_of c k s; let C := u - ε
+    let r := r_of a h s; let R := R_of a h s; let E := E_of c e k s; let f := f_of c e k
+    let δ := del_of a b h c e k; let τ := tau_of a b h c e k; let Δ := k * R - u; let T := R - Δ
+    let lam1 := 1 + ε; let YY := ⟪x 5 - x 1, x 5 - x 1⟫; let X := x 4 - x 1; let Y_v := x 5 - x 1
+    let Z := x 3 - x 1; let P := x 3 - x 4; let ν := ⟪X, Y_v⟫ / YY; let v := ⟪Z, Y_v⟫ / YY
+    let w := v - ν; let x_ := (s - 1) * ν + E; let F := (s - 1) • X + E • Y_v; let B := F - x_ • Y_v
+    let H_ := P - w • Y_v; let D0 := ⟪F, P⟫ / YY; let N_ := ⟪B, B⟫ / YY; let D_ := ⟪B, H_⟫ / YY
+    let L_ := ⟪H_, H_⟫ / YY; let σ := R * x_ - w; let z_val := 1 - δ - h * σ
+    ∀ (hk_ge : 1 ≤ k) (hs1 : 1 < s) (ht : t < 1) (H : Cvx a b h c e k s t)
+      (LtN : Lt N a b h c e k s t) (hh1 : h ≤ 1) (ha_lt28 : a < 28) (hs1_pos : 0 < s - 1)
+      (hs1_ne : s - 1 ≠ 0) (hε_pos : 0 < ε) (hck : k < c) (hf_eq : f = ε * E) (hR_lb : 1 < R)
+      (hR_pos : 0 < R) (hR_eq : a * ε = h * (R + ε)) (hJ_pos : 0 < t - E) (hδ_pos : 0 < δ)
+      (hτ_pos : 0 < τ) (hΔ_lt1 : Δ < 1) (hT_pos : 0 < T) (hYY_pos : 0 < YY) (hYY_ne : YY ≠ 0)
+      (hCP_raw : ⟪x 5 - x 6, P⟫ ≤ 0) (hnu_neg : ν < 0) (hXY : ⟪X, Y_v⟫ = ν * YY)
+      (hYP : ⟪Y_v, P⟫ = w * YY) (hBY : ⟪B, Y_v⟫ = 0) (hF_eq : F = B + x_ • Y_v)
+      (hP_H : P = H_ + w • Y_v) (hD0_eq : D0 = D_ + x_ * w) (hX_eq : X = ε • F - f • Y_v)
+      (hQ_eq : x 6 - x 1 = lam1 • F + (t - E - f) • Y_v) (hax_ub : w ≤ R * x_)
+      (hax_lb : x_ + (t - E) ≤ w) (hw_pos : 0 < w) (hv_le : v ≤ 1 / a) (hσ_nn : 0 ≤ σ)
+      (hz_le1 : z_val ≤ 1) (hw_ub : w ≤ 1 / a) (hN_pos : 0 < N_)
+      (hL_ub : L_ ≤ R * D_ + ε * (R * N_ - D_)) (hL_lb : R * D_ + (σ + τ) * w ≤ L_)
+      (hD_le_RN : D_ ≤ R * N_) (hXQ' : x 4 - x 6 = -B + -(x_ + (t - E)) • Y_v) (hN_le_w : N_ ≤ w)
+      (hOAP_proj : (r - C) * D_ + (k - h) * L_ ≤ (z_val - (k * w - C * x_ - f)) * w)
+      (hfar_proj : u * N_ ≤ k * D_ + x_ * (k * w - u * x_))
+      (hmov_proj : k * D_ - C * N_ ≤ (E - x_) * (k * w - C * x_ - f)) (hε_lb_b : 326 / 10000 < ε)
+      (hε_ub_b : ε < 42 / 1000) (ha_lb_b : 224 / 10 < a) (hR_ub_b : R < 22 / 10)
+      (hk_ub_b : k < 1031 / 1000),
     False := by
-  intro x N hN a b h c e k hk_ge s hs1 t ht H LtN hh1 ha_lt28 ε u C r R E f δ τ Δ T lam1 hs1_pos hs1_ne hε_pos hck hf_eq hR_lb hR_pos hR_eq hJ_pos hδ_pos hτ_pos hΔ_lt1 hT_pos YY hYY_pos hYY_ne X Y_v Z P hCP_raw ν v w x_ F B H_ D0 N_ D_ L_ σ z_val hnu_neg hXY hYP hBY hF_eq hP_H hD0_eq hX_eq hQ_eq hUY_raw hBC_raw hax_ub hax_lb hw_pos hv_le hσ_nn hz_le1 hw_ub hN_pos hL_ub hL_lb hD_le_RN hXQ' hN_le_w hOAP_proj hfar_proj hmov_proj hε_lb_b hε_ub_b ha_lb_b hR_ub_b hk_ub_b
+  intro a b h c e k s t ε u C r R E f δ τ Δ T lam1 YY X Y_v Z P ν v w x_ F B H_ D0 N_ D_ L_ σ z_val
+    hk_ge hs1 ht H LtN hh1 ha_lt28 hs1_pos hs1_ne hε_pos hck hf_eq hR_lb hR_pos hR_eq hJ_pos hδ_pos
+    hτ_pos hΔ_lt1 hT_pos hYY_pos hYY_ne hCP_raw hnu_neg hXY hYP hBY hF_eq hP_H hD0_eq hX_eq hQ_eq
+    hax_ub hax_lb hw_pos hv_le hσ_nn hz_le1 hw_ub hN_pos hL_ub hL_lb hD_le_RN hXQ' hN_le_w hOAP_proj
+    hfar_proj hmov_proj hε_lb_b hε_ub_b ha_lb_b hR_ub_b hk_ub_b
   -- (31)-(33) bounds for k1_needle_close via (Y - Q).P ≤ 0 and (X - Q).(Y - Q) ≤ 0
   have hQY_eq2 : ⟪x 6 - x 1, Y_v⟫ / YY = s * ν + t := by
     have hQ0 : x 6 - x 1 = s • X + t • Y_v := by
@@ -1728,14 +1406,19 @@ theorem wallK1_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
       · nlinarith only [H.hb, hha, hv_neg]
     rw [le_div_iff₀ H.ha]; linarith only [h1, h2, hz_le1]
   obtain ⟨hF_Y_raw, hN0_le, hN_pos, hD0_pos, hN0_pos, hN0_le_D0, hF_lin, hY_lin⟩ : (D0 ≥ p0 * w) ∧ (N0 ≤ p0 * w) ∧ (0 < N_) ∧ (0 < D0) ∧ (0 < N0) ∧ (N0 ≤ D0) ∧ (∀ (α β γ : ℝ), ⟪F, α • P + β • F + γ • Y_v⟫ = α * ⟪F, P⟫ + β * ⟪F, F⟫ + γ * x_ * YY) ∧ (∀ (α β γ : ℝ), ⟪Y_v, α • P + β • F + γ • Y_v⟫ = (α * w + β * x_ + γ) * YY) :=
-    k1w_gram_basic x N hD hs1_ne hε_pos hf_eq hJ_pos hp0_pos hYY_pos hYY_ne hCP_raw hYP hFY hN0_eq hX_eq hQ_eq hBC_raw hax_lb hx_pos hw_pos
+    k1w_gram_basic N hBC_raw hs1_ne hε_pos hf_eq hJ_pos hp0_pos hYY_pos hYY_ne hCP_raw hYP hFY
+      hN0_eq hX_eq hQ_eq hax_lb hx_pos hw_pos
   obtain ⟨hL_ub, hL_lb, hD_le_RN, hXQ', hRN0_D0_pos, hN_le_w⟩ : (L_ ≤ R * D_ + ε * (R * N_ - D_)) ∧ (R * D_ + (σ + τ) * w ≤ L_) ∧ (D_ ≤ R * N_) ∧ (x 4 - x 6 = -B + -(x_ + (t - E)) • Y_v) ∧ (0 < R * N0 - D0) ∧ (N_ ≤ w) :=
-    k1w_gram_L x N ht H hs1_ne hε_pos hf_eq hJ_pos hτ_pos hYY_pos hYY_ne hCP_raw hnu_neg hXY hPY hYP hBY hF_eq hN0_eq hD0_eq hL0_eq hX_eq hZ_eq hO_eq hQ_eq hV_eq hEP_raw hZV_raw hXV_raw hBC_raw hax_lb hx_pos hw_pos hσ_nn hF_lin hY_lin
+    k1w_gram_L hEP_raw hZV_raw hXV_raw hBC_raw ht H hs1_ne hε_pos hf_eq hJ_pos hτ_pos hYY_pos hYY_ne
+      hCP_raw hnu_neg hXY hPY hYP hBY hF_eq hN0_eq hD0_eq hL0_eq hX_eq hZ_eq hO_eq hQ_eq hV_eq
+      hax_lb hx_pos hw_pos hσ_nn hF_lin hY_lin
   -- DQ row (9), (O-A).P (10), moving row (12), far row (2)
   obtain ⟨hDQ, hOAP_proj, hMp⟩ : (Hk * (u * x_ + n * w) ≤ h * M * (u * N0 + n * D0)) ∧ ((r - C) * D_ + (k - h) * L_ ≤ (z_val - (k * w - C * x_ - f)) * w) ∧ (M * (D0 / w) ≤ B0) :=
-    k1w_rows x N H hhk hτ_pos hYY_pos hYY_ne hPY hYP hFY hD0_eq hL0_eq hZ_eq hA_eq hO_eq hOAP_raw hDQ_raw hw_pos hF_lin hL_lb
+    k1w_rows H hhk hOAP_raw hDQ_raw hτ_pos hYY_pos hYY_ne hPY hYP hFY hD0_eq hL0_eq hZ_eq hA_eq
+      hO_eq hw_pos hF_lin hL_lb
   have hζ_le_j : x_ / w ≤ N0 / D0 :=
-    k1w_zeta_le x N hk_ge H hha hh_lt1 hg_pos hu_pos hf_pos hR_pos hT_pos hM_pos hHk_pos hw_pos hx_lb hD0_pos hDQ hMp
+    k1w_zeta_le x hk_ge H hha hh_lt1 hg_pos hu_pos hf_pos hR_pos hT_pos hM_pos hHk_pos hw_pos hx_lb
+      hD0_pos hDQ hMp
   have hfar : u * N0 ≤ k * D0 := by
     have hF_cr : g • X + e • Y_v = u • F := by
       dsimp only [F, u, g, E, ε, u_of, g_of, E_of, eps_of]
@@ -1787,7 +1470,10 @@ theorem wallK1_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
   set j0 := min (1 : ℝ) (k / u)
   set b1 := max (k - u) 0
   obtain ⟨hj0_le1, huj0_le_k, hj_le_j0, hkCj0_eq, hkCj0, hAX, hlam17, h18, h19, hhf_le, hε_lt01⟩ : (j0 ≤ 1) ∧ (u * j0 ≤ k) ∧ (N0 / D0 ≤ j0) ∧ (k - C * j0 = j0 * (ε + b1)) ∧ (0 < k - C * j0) ∧ (ε * (D0 / w) / w ≤ max 0 (k - (u - 2 * ε) * (x_ / w)) ^ 2 / (4 * (k - C * (N0 / D0)))) ∧ (R / (R + ε) ≤ (k * (1 - δ + h * f - h * f) + h * f) / (k * Hsc) ∧ (k * (1 - δ + h * f - h * f) + h * f) / (k * Hsc) ≤ (k * (1 - δ + h * f - h * f) + h * f) * (R - (k * R - u)) * min 1 (k / u) / (Hsc * (u * min 1 (k / u) + (1 - k)))) ∧ (4 * R * (R + ε) * (ε + b1) ≤ (Δ + ε) * (Δ + 2 * ε) ^ 2) ∧ (ε < (k - Δ / R) * (R - 1)) ∧ (h * f ≤ ε / R) ∧ (ε < 1 / 10) :=
-    k1w_eps_lt x N hk_ge H hgn1 hAK' hFar' hs1_pos hs1_ne hε_pos hg_pos h1ck_ne hu_pos hC_pos hE_pos hf_pos hf_eq hR_lb hR_pos hR_eq hδ_pos hτ_pos hΔ_pos hΔ_lt1 hT_pos hM_pos hOS_scaled hH_pos hHk_ge_H hHk_pos hH_lb hnu_neg hax_ub hax_lb hw_pos hx_lb hav_le hD0_pos hN0_pos hN0_le_D0 hDQ hζ_le_j hfar hmov_1
+    k1w_eps_lt x hk_ge H hgn1 hAK' hs1_pos hs1_ne h1ck_ne hFar' hε_pos hg_pos hu_pos hC_pos hE_pos
+      hf_pos hf_eq hR_lb hR_pos hR_eq hδ_pos hτ_pos hΔ_pos hΔ_lt1 hT_pos hM_pos hOS_scaled hH_pos
+      hHk_ge_H hHk_pos hH_lb hnu_neg hax_ub hax_lb hw_pos hx_lb hav_le hD0_pos hN0_pos hN0_le_D0 hDQ
+      hζ_le_j hfar hmov_1
   -- Step 2: (8) + (14) + (27) + (28) → k1_bootstrap → (30)!
   have hscale8 : ∀ {p : ℝ}, p = D0 / w →
       ε * (R * (N0 / D0) - 1) * p ≥ S * τ * p + w * (R * (x_ / w) - 1) * (1 + ε * (x_ / w)) := by
@@ -1820,8 +1506,17 @@ theorem wallK1_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
       hD0_pos hax_ub hN0_le_D0 rfl hτ_lt hf_pos
       (by dsimp only [τ, tau_of, δ, del_of]; field_simp [H.hh.ne']) hhf_le (hscale8 rfl)
   obtain ⟨hε_lb_b, hε_ub_b, ha_lb_b, hR_ub_b, hk_ub_b⟩ : (326 / 10000 < ε) ∧ (ε < 42 / 1000) ∧ (224 / 10 < a) ∧ (R < 22 / 10) ∧ (k < 1031 / 1000) :=
-    k1w_boot_bounds x N hk_ge ht H hha ha_lt28 hAK' hs1_ne hε_pos hg_pos h1ck_ne hu_pos hC_pos hE_pos hf_pos hf_eq hR_lb hR_pos hR_eq hJ_pos hτ_pos hΔ_pos hΔ_lt1 hT_pos hM_pos hτ_lt hS_pos hp0_pos hH_pos hHk_ge_H hHk_pos hH_lb hYY_pos hYY_ne hXY hX_eq hz_eq hV_eq hperp_raw hax_ub hax_lb hx_pos hw_pos hx_lb hw_ub hF_Y_raw hN0_le hD0_pos hN0_pos hF_lin hY_lin hRN0_D0_pos hDQ hζ_le_j hj0_le1 huj0_le_k hj_le_j0 hkCj0_eq hkCj0 hAX hlam17 h18 h19 hε_lt01 hscale8 hτ_ub hδ_lt_ε
-  exact k1w_close x N hN hk_ge hs1 ht H LtN hh1 ha_lt28 hs1_pos hs1_ne hε_pos hck hf_eq hR_lb hR_pos hR_eq hJ_pos hδ_pos hτ_pos hΔ_lt1 hT_pos hYY_pos hYY_ne hCP_raw hnu_neg hXY hYP hBY hF_eq hP_H hD0_eq hX_eq hQ_eq hUY_raw hBC_raw hax_ub hax_lb hw_pos hv_le hσ_nn hz_le1 hw_ub hN_pos hL_ub hL_lb hD_le_RN hXQ' hN_le_w hOAP_proj hfar_proj hmov_proj hε_lb_b hε_ub_b ha_lb_b hR_ub_b hk_ub_b
+    k1w_boot_bounds hk_ge ht H hha ha_lt28 hAK' hs1_ne h1ck_ne hperp_raw hε_pos hg_pos hu_pos hC_pos
+      hE_pos hf_pos hf_eq hR_lb hR_pos hR_eq hJ_pos hτ_pos hΔ_pos hΔ_lt1 hT_pos hM_pos hτ_lt hS_pos
+      hp0_pos hH_pos hHk_ge_H hHk_pos hH_lb hYY_pos hYY_ne hXY hX_eq hz_eq hV_eq hax_ub hax_lb
+      hx_pos hw_pos hx_lb hw_ub hF_Y_raw hN0_le hD0_pos hN0_pos hF_lin hY_lin hRN0_D0_pos hDQ
+      hζ_le_j hj0_le1 huj0_le_k hj_le_j0 hkCj0_eq hkCj0 hAX hlam17 h18 h19 hε_lt01 hscale8 hτ_ub
+      hδ_lt_ε
+  exact k1w_close N hN hUY_raw hBC_raw hk_ge hs1 ht H LtN hh1 ha_lt28 hs1_pos hs1_ne hε_pos hck
+    hf_eq hR_lb hR_pos hR_eq hJ_pos hδ_pos hτ_pos hΔ_lt1 hT_pos hYY_pos hYY_ne hCP_raw hnu_neg hXY
+    hYP hBY hF_eq hP_H hD0_eq hX_eq hQ_eq hax_ub hax_lb hw_pos hv_le hσ_nn hz_le1 hw_ub hN_pos hL_ub
+    hL_lb hD_le_RN hXQ' hN_le_w hOAP_proj hfar_proj hmov_proj hε_lb_b hε_ub_b ha_lb_b hR_ub_b
+    hk_ub_b
 
 /-- **`wallK1_of`**: the guarded form of `wallK1_ofT`. -/
 theorem wallK1_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x))
