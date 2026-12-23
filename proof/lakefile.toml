@@ -34,6 +34,7 @@ globs = [
   "MainTheorem",
   "MatrixPose",
   "Nopert",
+  "Nopert2D",
   "ParallelBool",
   "PointSym",
   "Pose",
