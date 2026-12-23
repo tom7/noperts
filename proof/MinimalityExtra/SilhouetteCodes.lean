@@ -292,6 +292,29 @@ theorem card_filter_ofMask (P : Finset (Fin 9) → Prop) [DecidablePred P] (c : 
 
 /-! ### The counts -/
 
+/-- Exactly half of the silhouette codes contain face `0`: Taking complements preserves codes. -/
+private theorem two_mul_half (F : Fin 9 → List (Fin 7)) :
+    2 * (Finset.univ.filter fun S => (0 : Fin 9) ∈ S ∧ IsSilhouetteCode F S).card =
+      (Finset.univ.filter (IsSilhouetteCode F)).card := by
+  have hcompl : ∀ S, IsSilhouetteCode F Sᶜ ↔ IsSilhouetteCode F S := by
+    intro S
+    have h : silhouetteEdges F Sᶜ = silhouetteEdges F S := by
+      rw [silhouetteEdges, silhouetteEdges, compl_compl, Finset.inter_comm]
+    simp only [IsSilhouetteCode, h, compl_compl]
+    tauto
+  have hsplit := Finset.card_filter_add_card_filter_not
+    (s := Finset.univ.filter (IsSilhouetteCode F)) (fun S => (0 : Fin 9) ∈ S)
+  have hbij : ((Finset.univ.filter (IsSilhouetteCode F)).filter fun S => (0 : Fin 9) ∉ S).card =
+      ((Finset.univ.filter (IsSilhouetteCode F)).filter fun S => (0 : Fin 9) ∈ S).card :=
+    Finset.card_nbij' compl compl (fun S hS => by simp_all) (fun S hS => by simp_all)
+      (fun S _ => compl_compl S) (fun S _ => compl_compl S)
+  have heq : (Finset.univ.filter fun S => (0 : Fin 9) ∈ S ∧ IsSilhouetteCode F S) =
+      (Finset.univ.filter (IsSilhouetteCode F)).filter fun S => (0 : Fin 9) ∈ S := by
+    rw [Finset.filter_filter]
+    simp only [and_comm]
+  rw [heq]
+  omega
+
 def tables24 : Tables type24Faces where
   E := ![518, 8258, 524324, 100663344, 17179869264, 1057280, 67764224, 135397376, 17347641344]
   A := ![39, 51, 77, 348, 282, 163, 204, 480, 408]
@@ -309,10 +332,9 @@ theorem total24 : (Finset.univ.filter (IsSilhouetteCode type24Faces)).card = 174
 theorem half24 : (Finset.univ.filter
     (fun S => (0 : Fin 9) ∈ S ∧ IsSilhouetteCode type24Faces S)).card
     = 87 := by
-  rw [card_filter_ofMask _ (fun m => m.testBit 0 && isCode tables24 m) (fun m => by
-    rw [Bool.and_eq_true, mem_ofMask, isCode_iff]
-    rfl)]
-  decide +kernel
+  have h := two_mul_half type24Faces
+  rw [total24] at h
+  omega
 
 def tables29 : Tables type29Faces where
   E := ![518, 4130, 131084, 67108904, 264704, 2216203130880, 33947648, 17347641344, 2199224582144]
@@ -331,10 +353,9 @@ theorem total29 : (Finset.univ.filter (IsSilhouetteCode type29Faces)).card = 198
 theorem half29 : (Finset.univ.filter
     (fun S => (0 : Fin 9) ∈ S ∧ IsSilhouetteCode type29Faces S)).card
     = 99 := by
-  rw [card_filter_ofMask _ (fun m => m.testBit 0 && isCode tables29 m) (fun m => by
-    rw [Bool.and_eq_true, mem_ofMask, isCode_iff]
-    rfl)]
-  decide +kernel
+  have h := two_mul_half type29Faces
+  rw [total29] at h
+  omega
 
 /-- Sanity: the cyclic vertex lists are genuine face boundaries: each of the 14 edges lies on
 exactly two faces (so the face lists form a closed surface with `7 - 14 + 9 = 2`). -/
