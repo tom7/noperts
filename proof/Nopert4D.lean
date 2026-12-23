@@ -7,6 +7,9 @@ public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
 public import Mathlib.Algebra.Polynomial.Roots
 public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 
+import Duopyramid.DuopyramidNypert
+import Duopyramid.TriangularDuopyramid
+
 /-!
 # Every 4-simplex is Rupert
 
@@ -932,5 +935,22 @@ theorem isRupert_of_simplex4 (V : Finset E4) (hcard : V.card = 5)
       rw [h1, h2, map_add, map_smul]
     rw [hpt]
     exact hint μ hμpos hμsum
+
+/-- There exists a 6-vertex 4D Nopert ("Nypert"),
+    namely the triangular Duopyramid. -/
+theorem ExistsNypertSizeSix : ∃ (V : Finset E4),
+    V.card = 6 ∧
+    (interior (convexHull ℝ (V : Set E4))).Nonempty ∧
+    ¬ IsRupertND (n := 3) V := by
+  let vs := TriangularDuopyramid.vertices
+  use vs
+  let hcount : vs.card = 6 := TriangularDuopyramid.card_vertices
+  let hconvex : (interior (convexHull ℝ (vs : Set E4))).Nonempty :=
+    TriangularDuopyramid.solid
+  let hnypert := TriangularDuopyramid.isNypert
+  refine ⟨?_, ?_, ?_⟩
+  · exact hcount
+  · exact hconvex
+  · exact hnypert
 
 end Nopert4D
