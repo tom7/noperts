@@ -3,7 +3,6 @@ Copyright (c) 2026 The Nopert Project Authors.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
-public import Minimality.Type24CollarI1T
 public import Minimality.Type24CollarI2
 
 @[expose] public section
@@ -66,14 +65,7 @@ def f1 : ℝ := (1 - p.t) * (p.a1 + p.a3) + p.s * (p.a2 - 1)
 def f3 : ℝ := p.kq (-(p.s * (p.a2 - 1))) (-(p.a2 * (p.t - 1)))
 /-- `f4 = k (-(a + (a3 - 1) x3)) = -(a3 - 1) k(n)`. -/
 def f4 : ℝ := p.kq (-(p.a1 + (p.a3 - 1) * p.s)) (-(p.a2 + (p.a3 - 1) * p.t))
-/-- `k (n)`, `n = x3 - Y`. -/
-noncomputable def kn : ℝ := -p.f4 / (p.a3 - 1)
 def D : ℝ := p.kq (-(p.s * (p.a2 - 1) + p.a3 * (p.s - 1) * (p.t - 1))) (-((p.a2 + p.a3 * p.t) * (p.t - 1)))
-def NG : ℝ :=
-  p.kq (p.a3 * p.t * (p.t - 1) * (p.a1 + p.a3) - p.a2 ^ 2 * p.s - 2 * p.a2 * p.a3 * p.s * p.t
-      + p.a2 * p.a3 * p.s + p.a2 * p.a3 * p.t - p.a2 * p.a3 + p.a2 * p.s * p.t + p.a2 * p.s
-      + p.a3 * p.s * p.t - p.a3 * p.t ^ 2 + p.a3 * p.t - p.s * p.t)
-    (-(p.a2 * (p.t - 1) * (p.a2 + (p.a3 - 1) * p.t)))
 
 /-- plane part of `x2 - x0`. -/
 def mvec : Fin 3 → ℝ := vv p.a1 p.a2 0
@@ -86,20 +78,6 @@ noncomputable def C2 : Fin 3 → ℝ := collarC2pt 0 p.mvec p.P3 p.a3
 
 /-- `T2 = <x6 - C2, x3 - Y>_G`. -/
 noncomputable def T2 (G : Fin 3 → Fin 3 → ℝ) : ℝ := ipG G (vP6 - p.C2) (p.P3 - p.Y)
-
-/-- row G `= u^T G v`. -/
-noncomputable def rowG (G : Fin 3 → Fin 3 → ℝ) : ℝ :=
-  ipG G (vv (-(p.h 0 0 1 - p.h 0 0 0)) 0 (p.h 1 0 0 - p.h 0 0 0))
-    (vv (-(p.k 0 1 0)) (p.k 1 0 0) 0)
-/-- row FD. -/
-noncomputable def rowFD (G : Fin 3 → Fin 3 → ℝ) : ℝ :=
-  ipG G (vv (-(p.k 0 0 1)) 0 (p.k 1 0 0)) (vv (p.s - 1) p.t 0)
-/-- row J (`= (a3 - 1) <x3 - Y, x5 - x3>_B`). -/
-noncomputable def rowJ (G : Fin 3 → Fin 3 → ℝ) : ℝ :=
-  ipG G (vv (p.a1 - p.s + p.a3 * p.s) (p.a2 - p.t + p.a3 * p.t) 0) (vv (-p.s) (1 - p.t) 0)
-/-- row K46. -/
-noncomputable def rowK46 (G : Fin 3 → Fin 3 → ℝ) : ℝ :=
-  ipG G (vv p.s p.t (-1)) (vv 1 0 0)
 
 end Fz
 

@@ -2,6 +2,7 @@ module
 
 public import Minimality.TriQuad
 public import Minimality.TriShadow2Chord
+public import Minimality.TriShadowChord
 
 @[expose] public section
 

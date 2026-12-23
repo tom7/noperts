@@ -1,7 +1,7 @@
 module
 
-public import Minimality.Type29.PerpV
-public import Minimality.Type29.P3Consolidate
+public import MathlibSubset
+public import Minimality.Type29.P3Regions
 
 /-!
 # Type 29, P3 replay: `PerpV` without the tie guard `t c ≠ s e`
@@ -27,6 +27,6 @@ end Minimality.H29.WallM
 open Finset
 open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
 open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
-open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.ArcView
+open Minimality.H29.RimCerts
 open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.RimH Minimality.EdgeTie
 open Minimality.H29.Transport Minimality.SVC Minimality.SVCC Minimality.LexCell

@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import Minimality.Type24CollarI1T
+public import MathlibSubset
+public import Minimality.Type24CollarI1
+public import Minimality.Type24CoverCell
 
 @[expose] public section
 
@@ -28,12 +30,8 @@ set_option maxHeartbeats 1000000
 namespace Minimality.T24.CollarI2
 
 open scoped RealInnerProductSpace
-open Finset Minimality Minimality.RimCell Minimality.Frame Minimality.CoverOB1 Minimality.CoverCell
-  Minimality.CoverOB1.K836Cell Minimality.Split Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT
-  Minimality.T24 Minimality.T24.M4 Minimality.T24.Cell
-  Minimality.T24.TailLabels Minimality.T24.TailF2 Minimality.T24.TailCover
-  Minimality.T24.TailCerts Minimality.T24.TailHinge Minimality.T24.CollarI1
-  Minimality.T24.CollarI1T
+open Finset Minimality Minimality.RimCell Minimality.Frame Minimality.CoverOB1 Minimality.CoverCell Minimality.Split Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT
+  Minimality.T24 Minimality.T24.M4 Minimality.T24.Cell Minimality.T24.CollarI1
 
 /-- `Y`: line `x6 x2` meets plane 0345 (`O` = x0, `m` = plane part of `x2 - x0`). -/
 noncomputable def collarYpt (O m : Fin 3 → ℝ) (a3 : ℝ) : Fin 3 → ℝ := O - (1 / (a3 - 1)) • m

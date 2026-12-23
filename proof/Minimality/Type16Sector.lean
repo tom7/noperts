@@ -1,7 +1,8 @@
 module
 
-public import Minimality.Type16Limit
 public import Minimality.Sector
+public import Minimality.Type16Limit
+public import Minimality.Type16Main
 
 @[expose] public section
 

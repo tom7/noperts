@@ -71,7 +71,7 @@ theorem a1w_s_lt_one {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (L : A1WBase x s t) : 
   rw [ha3, hc3] at b1
   by_contra hh
   push Not at hh
-  nlinarith [mul_pos (mul_pos L.ht (by linarith [L.h4] : 0 < oblX0 x 4)) hc5,
+  nlinarith only [b1, mul_pos (mul_pos L.ht (by linarith [L.h4] : 0 < oblX0 x 4)) hc5,
     mul_nonneg (sub_nonneg.2 hh) hc4.le]
 
 /-- The wall data give `A1TBase` (the tie-locus structure), `s ≤ 1` derived. -/
@@ -97,7 +97,7 @@ theorem a1w_f7 (F : S0xFac 9 s0x_S24 x) (hs : 0 < oblX0 x 3) :
       (oblX0 x 3 * (oblX2 x 4 + oblX6 x 4 - 1) - oblX0 x 4 * (oblX2 x 3 + oblX6 x 3 - 1)) :=
     mul_nonneg (neg_pos.2 n1).le (sub_nonneg.2 hh)
   rw [← key] at h1
-  nlinarith [mul_pos hs (neg_pos.2 n4)]
+  nlinarith only [h1, mul_pos hs (neg_pos.2 n4)]
 
 /-- Facet `235`: `(c3 - a3 c5) (f6 x6 - f6 x1) = (a3 (b5 - 1) - (b3 - 1)) (-f6 x1)` on `a5 = 1`. -/
 theorem a1w_f6 (F : S0xFac 9 s0x_S24 x) (h5 : oblX0 x 5 = 1) :
@@ -131,7 +131,7 @@ theorem a1w_I1 {s t a3 b3 c3 a4 b4 c4 b5 c5 G06 G26 G66 r3 r4 : ℝ}
     ring
   have l1 : 0 ≤ (1 + s * (a4 - 1)) * ((1 + s * (a4 - 1)) * G06 + (s * b4 + t * b5) * G26 +
       (s * c4 + t * c5) * G66 - (a4 * G06 + b4 * G26 + c4 * G66)) :=
-    mul_nonneg (by nlinarith [mul_pos hs0 (sub_pos.2 ha4)]) (by linarith)
+    mul_nonneg (by nlinarith only [mul_pos hs0 (sub_pos.2 ha4)]) (by linarith)
   have l2 : 0 ≤ (1 - s) * (a4 - 1) * ((1 + s * (a4 - 1)) * G06 + (s * b4 + t * b5) * G26 +
       (s * c4 + t * c5) * G66 - G26) :=
     mul_nonneg (mul_nonneg (sub_nonneg.2 hs1.le) (sub_pos.2 ha4).le) (by linarith)
@@ -199,8 +199,8 @@ theorem a1w_w6 {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (L : A1WBase x s t) (hO : ¬
   have z5 : ⟪x 5 - x 1, x 6 - x 1⟫ = ⟪x 0 - x 1, x 6 - x 1⟫ + oblX2 x 5 * ⟪x 2 - x 1, x 6 - x 1⟫ +
       oblX6 x 5 * ⟪x 6 - x 1, x 6 - x 1⟫ := by
     rw [zp 5, L.h5]; ring
-  have a3pos : 0 < oblX0 x 3 := by rw [ha3]; nlinarith [mul_pos L.hs (sub_pos.2 L.h4)]
-  have a3gt : 1 < oblX0 x 3 := by rw [ha3]; nlinarith [mul_pos L.hs (sub_pos.2 L.h4)]
+  have a3pos : 0 < oblX0 x 3 := by rw [ha3]; nlinarith only [mul_pos L.hs (sub_pos.2 L.h4)]
+  have a3gt : 1 < oblX0 x 3 := by rw [ha3]; nlinarith only [mul_pos L.hs (sub_pos.2 L.h4)]
   have f7 := a1w_f7 F a3pos
   have b1 := L.b1
   have I1 := a1w_I1 ha3 hb3 hc3 (zp 3) (zp 4) hs1 L.h4 h26 hG66 b1 f7 L.hs
@@ -213,7 +213,7 @@ theorem a1w_w6 {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (L : A1WBase x s t) (hO : ¬
   have f3' : 0 < ⟪F.N 3, x 1 - x 6⟫ := by rw [F.inner_sub]; linarith
   rcases a1t_lexPos3_or_neg (a := ⟪F.N 6, x 1 - x 6⟫) (b := ⟪F.N 6, x 0 - x 1⟫) hn6 with h6 | h6
   · -- rim `0 1 2 3 4`
-    have hc3p : 0 < oblX6 x 3 := by rw [hc3]; nlinarith [mul_pos L.hs hc4, mul_pos L.ht hc5]
+    have hc3p : 0 < oblX6 x 3 := by rw [hc3]; nlinarith only [mul_pos L.hs hc4, mul_pos L.ht hc5]
     rcases lt_or_eq_of_le h26 with hX | hX
     · -- `G26 < 0`: clauses `0 < 1`, `0 < 2`, `1 < 2`, `2 < 3 or 4 < 3`
       refine lexAny_of_view F ![.pair 1 6, .pair 0 1, .pair 2 1] ![0, 0, 0] a1tRim5 a1tU5 a1tDn5
@@ -224,9 +224,9 @@ theorem a1w_w6 {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (L : A1WBase x s t) (hO : ¬
       · exact Or.inr (hl 4 3 h)
     · -- `G26 = 0`: `r3, r4 > r0`
       have h30 : ⟪x 0 - x 1, x 6 - x 1⟫ < ⟪x 3 - x 1, x 6 - x 1⟫ := by
-        rw [zp 3, hX, ha3]; nlinarith [mul_pos (mul_pos L.hs (sub_pos.2 L.h4)) hG06, mul_pos hc3p hG66]
+        rw [zp 3, hX, ha3]; nlinarith only [mul_pos (mul_pos L.hs (sub_pos.2 L.h4)) hG06, mul_pos hc3p hG66]
       have h40 : ⟪x 0 - x 1, x 6 - x 1⟫ < ⟪x 4 - x 1, x 6 - x 1⟫ := by
-        rw [zp 4, hX]; nlinarith [mul_pos (sub_pos.2 L.h4) hG06, mul_pos hc4 hG66]
+        rw [zp 4, hX]; nlinarith only [mul_pos (sub_pos.2 L.h4) hG06, mul_pos hc4 hG66]
       exact lexAny_of_view F ![.pair 1 6, .pair 0 1, .pair 2 1] ![0, 0, 0] a1tRim5 a1tU5 a1tDn5
         [(2, 0, .pos), (3, 0, .pos)] ⟨f2', f3'⟩ [] trivial [(6, true)] h6
         [[(0, 1)], [(0, 2)], [(3, 0)], [(4, 0)]] ⟨l01, l02, hl 3 0 h30, hl 4 0 h40⟩ (by decide)
@@ -241,17 +241,17 @@ theorem a1w_w6 {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (L : A1WBase x s t) (hO : ¬
         have b4 := L.b4
         rw [L.h5] at b4
         rw [hc3, ha3]
-        nlinarith [mul_pos L.hs b4, mul_pos (sub_pos.2 L.hst) hc5]
+        nlinarith only [mul_pos L.hs b4, mul_pos (sub_pos.2 L.hst) hc5]
       have h1 : 0 ≤ (oblX0 x 3 * (oblX2 x 5 - 1) - (oblX2 x 3 - 1)) * (-F.f 6 (x 1)) := by
         rw [← key]; exact mul_nonneg hc.le hp
       by_contra hneg
       push Not at hneg
-      nlinarith [mul_pos (neg_pos.2 hneg) (neg_pos.2 (F.neg 6 1 (by decide)))]
+      nlinarith only [h1, mul_pos (neg_pos.2 hneg) (neg_pos.2 (F.neg 6 1 (by decide)))]
     have hcpos : 0 < oblX6 x 3 - oblX0 x 3 * oblX6 x 5 := by
       have b4 := L.b4
       rw [L.h5] at b4
       rw [hc3, ha3]
-      nlinarith [mul_pos L.hs b4, mul_pos (sub_pos.2 L.hst) hc5]
+      nlinarith only [mul_pos L.hs b4, mul_pos (sub_pos.2 L.hst) hc5]
     by_cases hA : ⟪x 2 - x 1, x 6 - x 1⟫ ≤ ⟪x 5 - x 1, x 6 - x 1⟫
     · have I2 := a1w_I2 (zp 3) z5 a3gt hBr hcpos h26 hG66 hA
       have h34 : ⟪x 3 - x 1, x 6 - x 1⟫ < ⟪x 4 - x 1, x 6 - x 1⟫ := by
@@ -264,7 +264,7 @@ theorem a1w_w6 {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (L : A1WBase x s t) (hO : ¬
           [[(0, 1)], [(0, 2)], [(1, 2)], [(3, 5)], [(4, 3)]]
           ⟨l01, l02, hl 1 2 (by simpa using hX), hl 3 5 I2, hl 4 3 h34⟩ (by decide)
       · have h50 : ⟪x 0 - x 1, x 6 - x 1⟫ < ⟪x 5 - x 1, x 6 - x 1⟫ := by
-          rw [z5, hX]; nlinarith [mul_pos hc5 hG66]
+          rw [z5, hX]; nlinarith only [mul_pos hc5 hG66]
         exact lexAny_of_view F ![.pair 1 6, .pair 0 1, .pair 2 1] ![0, 0, 0] a1tRim6 a1tU6 a1tDn6
           [(2, 0, .pos), (3, 0, .pos)] ⟨f2', f3'⟩ [] trivial [(6, false)] h6
           [[(0, 1)], [(0, 2)], [(5, 0)], [(3, 5)], [(4, 3)]]
@@ -274,7 +274,7 @@ theorem a1w_w6 {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (L : A1WBase x s t) (hO : ¬
         rcases lt_or_eq_of_le h26 with h | h
         · exact h
         · exfalso
-          have : 0 < ⟪x 5 - x 1, x 6 - x 1⟫ := by rw [z5, h]; nlinarith [mul_pos hc5 hG66]
+          have : 0 < ⟪x 5 - x 1, x 6 - x 1⟫ := by rw [z5, h]; nlinarith only [hG06, mul_pos hc5 hG66]
           linarith
       have h5r : ⟪x 5 - x 1, x 6 - x 1⟫ < ⟪x 0 - x 1, x 6 - x 1⟫ := by linarith
       have h5neg : ⟪x 5 - x 1, x 6 - x 1⟫ < 0 := by linarith

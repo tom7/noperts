@@ -1,6 +1,8 @@
 module
 
-public import Minimality.Type24OffOB1SpineA5i
+public import MathlibSubset
+public import Minimality.Type24OffOB1SpineA5f
+public import Minimality.Type24OffOB1SpineA5h
 
 /-!
 # Type 24 off-`OB1`: the S3 sliver of the J0a locus, part j (job SPINEA5N)
@@ -405,8 +407,6 @@ theorem spa5n_ule_geom {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aW F s)
 /-! ### The cells E (T < 0) and Em (T > 0) -/
 
 open Minimality.LexCell Minimality.T24.ViewGen
-
-def rimE : ZMod 5 → Fin 7 := ![0, 1, 6, 3, 5]
 
 theorem spa5n_S3 {F : S0xFac 9 s0x_S24 x} {α β : ℝ} (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0)) :
     ⟪F.N 3, x 2 - x 6⟫ = 0 := by

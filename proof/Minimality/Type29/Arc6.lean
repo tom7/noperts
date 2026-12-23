@@ -1,7 +1,10 @@
 module
 
+public import MathlibSubset
+public import Minimality.TailClassALits
+public import Minimality.TailK1aZ16Base
+public import Minimality.TailK2Closed
 public import Minimality.Type29.QuadViews
-public import Minimality.Type29.ArcView
 
 /-!
 # Type 29: the facet-015 arc as a six-way split, and the rim rows at five views
@@ -16,7 +19,6 @@ set_option linter.unreachableTactic false
 open scoped RealInnerProductSpace
 open Finset
 open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM Minimality.LexCell Minimality.GenQuad
-open Minimality.ArcView
 
 namespace Minimality.H29
 
@@ -90,91 +92,16 @@ theorem Up_of_p {N : NF29 x} {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) 
   unfold Up; rw [ff_eq L]; exact hp
 theorem Dn_edge {N : NF29 x} {v1 v2 v3 : ℝ} {w : ℝ³} {i : Fin 9} (h0 : ff N v1 v2 v3 i = 0) (h : tl N w i < 0) :
     Dn N v1 v2 v3 w i := Or.inr ⟨h0, h⟩
-theorem Up_edge {N : NF29 x} {v1 v2 v3 : ℝ} {w : ℝ³} {i : Fin 9} (h0 : ff N v1 v2 v3 i = 0) (h : 0 < tl N w i) :
-    Up N v1 v2 v3 w i := Or.inr ⟨h0, h⟩
 
 /-! ### Part 1: the six-way split -/
 
 /-! ### Part 2: the five views (row orientation: `v3 > 0` or `v3 = 0`, 012, 015, 023, 035 down at `Y`).
 `vBE`: line 015/124, `vBI`: 015/356, `vDF`: 035/1456, `vBG`: 015/234, `vDG`: 035/234.  The arc ends are `P = -vBE`, `Q = -vBG`. -/
 
-def vBG3 (h c k : ℝ) : ℝ := (h*(c - k + 1))
 def vDG1 (a c e k : ℝ) : ℝ := (-a*(c + e - k + 1))
 def vDG2 (a b h e : ℝ) : ℝ := (-e*(a - b - h + 1))
 def vDG3 (a b h c e k : ℝ) : ℝ := (a*e + b*c - b*k + b + c*h - c - h*k + h + k - 1)
 noncomputable def YDG (N : NF29 x) (a b h c e k : ℝ) : ℝ³ := Y N (vDG1 a c e k) (vDG2 a b h e) (vDG3 a b h c e k)
-
-/-- `Y_self` with `Y ≠ 0` from one nonzero facing. -/
-theorem Y_selfG (N : NF29 x) {v1 v2 v3 : ℝ} (hne1 : ff N v1 v2 v3 1 ≠ 0) :
-    0 < v1 * (⟪x 1, Y N v1 v2 v3⟫ - ⟪x 4, Y N v1 v2 v3⟫) + v2 * (⟪x 1, Y N v1 v2 v3⟫ - ⟪x 5, Y N v1 v2 v3⟫) +
-      v3 * (⟪x 1, Y N v1 v2 v3⟫ - ⟪x 3, Y N v1 v2 v3⟫) := by
-  have hne : Y N v1 v2 v3 ≠ 0 := by
-    intro h
-    have h5 := inner_Y N v1 v2 v3 1
-    rw [h, inner_zero_right] at h5
-    exact hne1 ((mul_eq_zero.1 h5.symm).resolve_left (stageG_D2pos N).ne')
-  have h1 : 0 < ⟪Y N v1 v2 v3, Y N v1 v2 v3⟫ := real_inner_self_pos.2 hne
-  have h2 : ⟪Y N v1 v2 v3, Y N v1 v2 v3⟫ = -(v1 * (⟪x 4, Y N v1 v2 v3⟫ - ⟪x 1, Y N v1 v2 v3⟫) +
-      v2 * (⟪x 5, Y N v1 v2 v3⟫ - ⟪x 1, Y N v1 v2 v3⟫) + v3 * (⟪x 3, Y N v1 v2 v3⟫ - ⟪x 1, Y N v1 v2 v3⟫)) := by
-    conv_lhs => rw [show Y N v1 v2 v3 = -(v1 • (x 4 - x 1) + v2 • (x 5 - x 1) + v3 • (x 3 - x 1)) from rfl,
-      inner_neg_left, inner_add_left, inner_add_left, real_inner_smul_left, real_inner_smul_left, real_inner_smul_left,
-      inner_sub_left, inner_sub_left, inner_sub_left]
-    rfl
-  linarith
-
-/-- `rows1235` also at a view with `v3 = 0` (facet 1456 edge-on, turned up by the tilt `w`). -/
-theorem rows1235G (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) {v1 v2 v3 : ℝ} (w : ℝ³)
-    (h3 : 0 ≤ v3) (hne1 : ff N v1 v2 v3 1 ≠ 0) (f5 : Up N v1 v2 v3 w 5) (f0 : Dn N v1 v2 v3 w 0) (f1 : Dn N v1 v2 v3 w 1) (f2 : Dn N v1 v2 v3 w 2) (f3 : Dn N v1 v2 v3 w 3)
-    (f4 : Up N v1 v2 v3 w 4) (f6 : Up N v1 v2 v3 w 6) (f7 : Up N v1 v2 v3 w 7) (f8 : Up N v1 v2 v3 w 8) :
-    ⟪x 2, Y N v1 v2 v3⟫ ≤ ⟪x 1, Y N v1 v2 v3⟫ ∧ ⟪x 2, Y N v1 v2 v3⟫ ≤ ⟪x 3, Y N v1 v2 v3⟫ ∧
-    ⟪x 5, Y N v1 v2 v3⟫ ≤ ⟪x 1, Y N v1 v2 v3⟫ ∧ ⟪x 5, Y N v1 v2 v3⟫ ≤ ⟪x 3, Y N v1 v2 v3⟫ := by
-  have hQ := Y_selfG N (v1 := v1) (v2 := v2) (v3 := v3) hne1
-  have g0 := f0.nonpos; have g1 := f1.nonpos; have g2 := f2.nonpos; have g4 := f4.nonneg
-  rw [ff_0] at g0; rw [ff_1] at g1; rw [ff_2] at g2; rw [ff_4] at g4
-  have ha := N.ha0; have hh := N.hh0; have hk := N.hh2; have he := N.hb2
-  have hv1 : v1 ≤ 0 := by
-    by_contra hn; push Not at hn; nlinarith [mul_pos hn hh, mul_nonneg h3 (neg_pos.2 ha).le]
-  have hcc : 0 < -N.a2 := neg_pos.2 ha2
-  -- weights of x2, x5, x3 in `c v`
-  obtain ⟨w5, w3, ws⟩ := weights1235 (A := -v1) (B := -N.a2 * v2 + N.b2 * v1) (C := -N.a2 * v3 + N.h2 * v1) (e := -N.b2)
-    (k := N.h2) (K := N.h0 * N.a2 - N.h2 * N.a0) (M := N.a0 * N.b2 - N.a2 * N.b0) (J := N.h2 * N.b0 - N.h0 * N.b2)
-    (c := -N.a2) (g5 := N.a2 * (1 - N.h0) - N.a0 * (1 - N.h2)) hk (neg_pos.2 he) N.hF5 hcc N.hF4 N.hDG5 (by ring)
-    (by nlinarith [mul_nonneg hcc.le (neg_nonneg.2 g0)]) (by nlinarith [mul_nonneg hcc.le g4])
-    (by nlinarith [mul_nonneg hcc.le (neg_nonneg.2 g2)])
-  have hr : x 2 - x 1 = N.a2 • (x 4 - x 1) + N.b2 • (x 5 - x 1) + N.h2 • (x 3 - x 1) := by nf29_vec N
-  have hz := congrArg (fun y => ⟪y, Y N v1 v2 v3⟫) hr
-  simp only [inner_add_left, inner_sub_left, real_inner_smul_left] at hz
-  have hc := crossQuad (z2 := ⟪x 1, Y N v1 v2 v3⟫ - ⟪x 2, Y N v1 v2 v3⟫) (z5 := ⟪x 1, Y N v1 v2 v3⟫ - ⟪x 5, Y N v1 v2 v3⟫)
-    (z3 := ⟪x 1, Y N v1 v2 v3⟫ - ⟪x 3, Y N v1 v2 v3⟫) (neg_nonneg.2 hv1) w5 w3 ws
-    (by
-      have h := mul_pos hcc hQ
-      have e : -v1 * (⟪x 1, Y N v1 v2 v3⟫ - ⟪x 2, Y N v1 v2 v3⟫) + (-N.a2 * v2 + N.b2 * v1) *
-          (⟪x 1, Y N v1 v2 v3⟫ - ⟪x 5, Y N v1 v2 v3⟫) + (-N.a2 * v3 + N.h2 * v1) *
-          (⟪x 1, Y N v1 v2 v3⟫ - ⟪x 3, Y N v1 v2 v3⟫) = -N.a2 * (v1 * (⟪x 1, Y N v1 v2 v3⟫ - ⟪x 4, Y N v1 v2 v3⟫) +
-          v2 * (⟪x 1, Y N v1 v2 v3⟫ - ⟪x 5, Y N v1 v2 v3⟫) + v3 * (⟪x 1, Y N v1 v2 v3⟫ - ⟪x 3, Y N v1 v2 v3⟫)) := by
-        linear_combination v1 * hz
-      rw [e]; exact h)
-  by_contra hcon
-  refine hN.2 (Minimality.Gen.lexAny_isRupert _ N.inj (lexAny_quad N cyc1235_inj cyc1235_ud (Y N v1 v2 v3) w ?_ ?_ ?_ ?_))
-  · intro i hi
-    simp only [mem_insert, mem_singleton] at hi
-    rcases hi with rfl | rfl | rfl | rfl | rfl
-    · exact f4.lex
-    · exact f5.lex
-    · exact f6.lex
-    · exact f7.lex
-    · exact f8.lex
-  · intro i hi
-    simp only [mem_insert, mem_singleton] at hi
-    rcases hi with rfl | rfl | rfl | rfl
-    exacts [f0.lex, f1.lex, f2.lex, f3.lex]
-  · show ¬ (⟪x 2, Y N v1 v2 v3⟫ ≤ ⟪x 1, Y N v1 v2 v3⟫ ∧ ⟪x 2, Y N v1 v2 v3⟫ ≤ ⟪x 3, Y N v1 v2 v3⟫ ∧
-      ⟪x 5, Y N v1 v2 v3⟫ ≤ ⟪x 1, Y N v1 v2 v3⟫ ∧ ⟪x 5, Y N v1 v2 v3⟫ ≤ ⟪x 3, Y N v1 v2 v3⟫)
-    exact hcon
-  · show ¬ (⟪x 1, Y N v1 v2 v3⟫ ≤ ⟪x 2, Y N v1 v2 v3⟫ ∧ ⟪x 1, Y N v1 v2 v3⟫ ≤ ⟪x 5, Y N v1 v2 v3⟫ ∧
-      ⟪x 3, Y N v1 v2 v3⟫ ≤ ⟪x 2, Y N v1 v2 v3⟫ ∧ ⟪x 3, Y N v1 v2 v3⟫ ≤ ⟪x 5, Y N v1 v2 v3⟫)
-    rintro ⟨a1, a2, a3, a4⟩
-    exact hc ⟨by linarith, by linarith, by linarith, by linarith⟩
 
 /-- **Rows at the view DG** (rim 1435).  Edge-on facets (3, 6) are handled by the tilt `w = (x 1 - x 3)`; the others are given as explicit
 polynomials. -/

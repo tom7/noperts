@@ -29,11 +29,11 @@ open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimal
   Minimality.W6Views Minimality.G10DUWire Minimality.G10Core1 Minimality.G10Core2
   Minimality.G10Core3
 open Minimality.T24.Kenobi Minimality.T24.Z0 Minimality.T24.ChamberAssembly
-open Minimality.FootView126 Minimality.FootView025 Minimality.GlueChain
+open Minimality.FootView126 Minimality.FootView025
 open Minimality.ChainTails Minimality.ChainTails2 Minimality.ChainTails3 Minimality.ChainTails4
-open Minimality.ChainTails5 Minimality.ChainTails6 Minimality.ChainTails7 Minimality.ChainTails8
+open Minimality.ChainTails5
 open Minimality.ChainTails10 Minimality.ChainTails12
-open Minimality.MuReciprocal Minimality.ChainTails9
+open Minimality.MuReciprocal
 open Minimality.RimBridge24
 
 variable {x : Fin 7 → ℝ³}

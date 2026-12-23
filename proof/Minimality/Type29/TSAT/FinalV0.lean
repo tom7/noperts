@@ -1,5 +1,7 @@
 module
 
+public import MathlibSubset
+public import Minimality.Type29.TSAT.ChkV0
 public import Minimality.Type29.TSAT.LinkV0
 public import Minimality.Type29.TSAT.NfV0
 

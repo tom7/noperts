@@ -3,7 +3,6 @@ module
 public import Minimality.FaceCircle
 public import Minimality.CaseC18Step4
 public import Minimality.LeafB24b
-public import Minimality.LeafB24c
 
 @[expose] public section
 

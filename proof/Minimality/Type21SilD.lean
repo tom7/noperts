@@ -1,6 +1,8 @@
 module
 
-public import Minimality.Type21SilC
+public import MathlibSubset
+public import Minimality.ManyTies
+public import Minimality.Type29HDN
 
 @[expose] public section
 

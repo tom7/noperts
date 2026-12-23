@@ -20,39 +20,17 @@ open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Min
   Minimality.MidG0SeamS Minimality.Seam295 Minimality.Seam297 Minimality.EdgeTieBridge
   Minimality.EdgeTieBridge.SeamInst Minimality.SeamRoute2 Minimality.T24.ResidueRows
   Minimality.TailFlipFacet Minimality.SeamRoute3 Minimality.Seam311 Minimality.Seam316
-  Minimality.T24.A1 Minimality.Seam321 Minimality.Seam333 Minimality.Seam336 Minimality.Seam341
-  Minimality.Seam353 Minimality.Seam356 Minimality.Seam337 Minimality.SeamGeCert
+  Minimality.T24.A1 Minimality.Seam333 Minimality.Seam341
+  Minimality.Seam353 Minimality.Seam356 Minimality.SeamGeCert
   Minimality.SeamGeBase Minimality.SeamView32 Minimality.SeamView32Frame Minimality.SeamView32One
   Minimality.SeamGeView32 Minimality.SeamUniform Minimality.SeamT1Neg Minimality.SeamT1Pos
   Minimality.SeamT1NegS Minimality.T24.SeamCarve Minimality.T24.Corner Minimality.T24.Stmt
   Minimality.MidG0SeamT1 Minimality.MidG0SeamT1B Minimality.SeamT1Wire Minimality.TailWire
   Minimality.T24.ResidueRows Minimality.T24.Z0 Minimality.CoverOB1 Minimality.TailSplit
   Minimality.TailK2Wire Minimality.TailClassA Minimality.TailK2Close Minimality.T24.Corner
-  Minimality.T24.Sym Minimality.TailMirror Minimality.TailLam2Split Minimality.TailTies
-  Minimality.OpenSeven Minimality.HeadOpen Minimality.TailClassALits Minimality.TailClassC2
+  Minimality.T24.Sym Minimality.TailMirror Minimality.TailLam2Split
+  Minimality.OpenSeven Minimality.HeadOpen Minimality.TailClassALits
   Minimality.TailLam2Neg Minimality.T24.ChamberAssembly Minimality.T24.Sym
-
-theorem solid_of_fac {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    (interior (convexHull ℝ ((univ.image x : Finset ℝ³) : Set ℝ³))).Nonempty := by
-  have hdet := T24.TailCerts.frameE_det_ne_of_fac F
-  have hd3 : det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) ≠ 0 := by
-    intro h; apply hdet
-    rw [← h]
-    simp only [frameE, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.cons_val, PiLp.sub_apply, det3_expand]
-    ring
-  rw [interior_convexHull_nonempty_iff_affineSpan_eq_top]
-  have hne : (((univ.image x : Finset ℝ³) : Set ℝ³)).Nonempty :=
-    ⟨x 1, by simp⟩
-  rw [AffineSubspace.affineSpan_eq_top_iff_vectorSpan_eq_top_of_nonempty ℝ _ _ hne]
-  refine Submodule.eq_top_iff'.2 fun w => ?_
-  obtain ⟨a, b, c, hw⟩ := Minimality.MidG0SeamT1B.span3_aux _ _ _ hd3 w
-  have hm : ∀ i : Fin 7, x i - x 1 ∈ vectorSpan ℝ (((univ.image x : Finset ℝ³) : Set ℝ³)) := by
-    intro i
-    exact vsub_mem_vectorSpan ℝ (by simp) (by simp)
-  rw [hw]
-  exact Submodule.add_mem _ (Submodule.add_mem _ (Submodule.smul_mem _ _ (hm 0))
-    (Submodule.smul_mem _ _ (hm 2))) (Submodule.smul_mem _ _ (hm 6))
 
 theorem image_comp_pi24 (x : Fin 7 → ℝ³) : univ.image (x ∘ pi24) = univ.image x := by
   ext v

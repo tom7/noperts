@@ -1,6 +1,9 @@
 module
-public import Minimality.SplitEdgePlane
-public import Minimality.EdgePlaneLevel
+public import MathlibSubset
+public import Minimality.RimCellClosed
+public import Minimality.SplitRows
+public import Minimality.Type20SilB
+public import Minimality.Type24SAT.Facets24
 
 /-!
 # Cycle reversal for strict rims and L-Wrap at edge `a - 1`

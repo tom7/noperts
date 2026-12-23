@@ -32,6 +32,7 @@ globs = [
   "EuclideanSpaceNotation",
   "Global",
   "MainTheorem",
+  "MathlibSubset",
   "MatrixPose",
   "Nopert",
   "Nopert2D",

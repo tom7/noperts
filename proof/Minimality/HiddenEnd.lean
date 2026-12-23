@@ -1,6 +1,6 @@
 module
 
-public import Mathlib
+public import MathlibSubset
 public import Minimality.SplitRows
 
 @[expose] public section
@@ -130,13 +130,6 @@ theorem isRupert_of_lexTilt {n : ℕ} (x : Fin n → ℝ³) (i₀ : Fin n) (u v�
 
 /-! ### Row lemmas: from the limit system to lexicographic certificates -/
 
-/-- A strict `TiltCert` at the limit view (rows (a), strictly hidden points). -/
-theorem lexTilt_of_tiltCert {V : Finset ℝ³} {u v₁ v₂ ω τ x : ℝ³} (h : TiltCert V u ω τ x) :
-    LexTiltCert V u v₁ v₂ ω τ x := by
-  rcases h with ⟨y₀, h₀, y₁, h₁, d1, d2, d3⟩ | ⟨a, ha, b, hb, c, hc, d1, d2, d3, d4⟩
-  · exact Or.inl ⟨y₀, h₀, y₁, h₁, Or.inl d1, Or.inl d2, Or.inl d3⟩
-  · exact Or.inr ⟨a, ha, b, hb, c, hc, Or.inl d1, Or.inl d2, Or.inl d3, Or.inl d4⟩
-
 syntax "hel_simp" : tactic
 macro_rules
   | `(tactic| hel_simp) => `(tactic| simp only [det3, PiLp.add_apply, PiLp.sub_apply,
@@ -170,28 +163,6 @@ theorem lexTilt_K (ω τ : ℝ³) (hD0 : 0 < hD x c K J M) (hαγ : LexPos2 α �
     rw [this]; exact hD0
   · exact lexPos3_zero_mul hD0 hαγ (by simp only [hk]; hel_simp; ring)
       (by simp only [hv₁, hD]; hel_simp; ring) (by simp only [hv₂, hD]; hel_simp; ring)
-
-/-- **Hidden-End Lemma.**  `c` a point with `K, J, M` (the corner edge `cK` and the two other edge
-ends), `D = det3 (x J - x c) (x M - x c) (x K - x c) > 0` (swap `J, M` otherwise).  Views
-`u s = k - s (α j + β m) - s² (γ j + δ m)` with `(α, γ)` and `(β, δ)` lexicographically positive
-(the hiding cone: `K` is hidden behind `c`).  If one motion `(ω, τ)` has a lexicographic
-`TiltCert` at every point other than `K` (the limit system), then all small views are free. -/
-theorem hel (ω τ : ℝ³) (hD0 : 0 < hD x c K J M) (hαγ : LexPos2 α γ) (hβδ : LexPos2 β δ)
-    (hcert : ∀ i, i ≠ K →
-      LexTiltCert (univ.image x) (hk x c K) (hv₁ x c J M α β) (hv₂ x c J M γ δ) ω τ (x i)) :
-    ∀ᶠ s in 𝓝[>] (0:ℝ), FreeAt (univ.image x)
-      (x K - x c - s • (α • (x J - x c) + β • (x M - x c)) -
-        s ^ 2 • (γ • (x J - x c) + δ • (x M - x c))) := by
-  have hall : ∀ i, LexTiltCert (univ.image x) (hk x c K) (hv₁ x c J M α β)
-      (hv₂ x c J M γ δ) ω τ (x i) := by
-    intro i
-    by_cases hi : i = K
-    · rw [hi]; exact lexTilt_K x c K J M α β γ δ ω τ hD0 hαγ hβδ
-    · exact hcert i hi
-  filter_upwards [freeAt_of_lexTilt x (univ.image x)
-    (fun y hy => by obtain ⟨i, -, rfl⟩ := mem_image.1 hy; exact ⟨i, rfl⟩) _ _ _ ω τ hall] with s hs
-  convert hs using 1
-  simp only [tiltView, hk, hv₁, hv₂, smul_neg]; abel
 
 theorem hel_rupert (ω τ : ℝ³) (hD0 : 0 < hD x c K J M) (hαγ : LexPos2 α γ) (hβδ : LexPos2 β δ)
     (hcert : ∀ i, i ≠ K →

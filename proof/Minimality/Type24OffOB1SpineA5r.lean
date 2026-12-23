@@ -1,6 +1,7 @@
 module
 
-public import Minimality.Type24OffOB1SpineA5q
+public import MathlibSubset
+public import Minimality.Type24OffOB1DW9
 
 /-!
 # Type 24 off-`OB1`: the J0b S3 cover from letter records (job J0BS3-B)

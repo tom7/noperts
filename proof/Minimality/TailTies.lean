@@ -1,23 +1,10 @@
 module
 
-public import Minimality.TailK1cTies
-public import Minimality.Type24C3One
-public import Minimality.TailSplit
-public import Minimality.TailK2Facts
-public import Minimality.TailK2Wire
-public import Minimality.RowC01234N
-public import Minimality.TailLamPos
-public import Minimality.TailRowsC
-public import Minimality.TailK1aClose
-public import Minimality.SeamT1Pos
-public import Minimality.HeadLeafR
-public import Minimality.RDispatch24
-public import Minimality.Type24Regions
-public import Minimality.TailK2Closed
-public import Minimality.TailLam2Neg
+public import MathlibSubset
 public import Minimality.TailClassALits
-public import Minimality.HeadOpen
-public import Minimality.TailClassC2
+public import Minimality.TailK1aZ16Base
+public import Minimality.TailK1cTies
+public import Minimality.TailK2Closed
 
 @[expose] public section
 
@@ -39,18 +26,6 @@ open Finset Matrix Minimality Minimality.TailK1Facts Minimality.H21 Minimality.R
   Minimality.TailK2Close2
 
 /-! ### (A) `r = 1`: closed off the `w63` ties by `c3eq1_closed` and `¬ LexAny` -/
-
-theorem obl_eq_one_of_N0 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (h : ⟪F.N 0, x 3 - x 6⟫ = 0) : oblX6 x 3 = 1 := by
-  have ev3 := fac_eval F 0 3
-  rw [F.zero 0 0 (by decide), F.zero 0 1 (by decide), F.zero 0 2 (by decide)] at ev3
-  have hid : ⟪F.N 0, x 3 - x 6⟫ = (1 - oblX6 x 3) * (-F.f 0 (x 6)) := by
-    rw [F.inner_sub, ev3]; ring
-  have hpos : 0 < -F.f 0 (x 6) := neg_pos.mpr (F.neg 0 6 (by decide))
-  rw [hid] at h
-  rcases mul_eq_zero.1 h with h | h
-  · linarith
-  · linarith
 
 /-! ### (B) `D = 0`, `a < p`: class A with a first-order tie tilt -/
 

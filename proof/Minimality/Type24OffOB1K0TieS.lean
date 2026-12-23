@@ -38,7 +38,7 @@ theorem k0tie_S2 (F : S0xFac 9 s0x_S24 x)
   have hid := k0asm_k7_id F hkJ hc hRA hdec ht0 hst
   rw [hk0] at hid
   have ha4 := vm_a4_pos F
-  have h4' : 1 < oblX0 x 4 := by nlinarith
+  have h4' : 1 < oblX0 x 4 := by nlinarith only [h5, hid, ht1]
   obtain ⟨l36, l60, l65⟩ := v4063_lex F hc hRA hdec ht0 hst
   have h7z : ⟪F.N 7, x 0 - x 4⟫ = 0 := by rw [tc_P7 F hc hRA hdec, hk0]; ring
   exact lexAny_of_view F ![.pair 0 4, .pair 6 4, .pair 3 4] ![0, 0, 0]
@@ -58,7 +58,7 @@ theorem k0tie_f7 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x) (hRA : ⟪x 0 - x 4, x
   rw [F.inner_sub 7 4 0]
   by_contra h
   push Not at h
-  nlinarith [mul_nonneg hα.le (show (0:ℝ) ≤ F.f 7 (x 0) - F.f 7 (x 4) by linarith),
+  nlinarith only [e, mul_nonneg hα.le (show (0:ℝ) ≤ F.f 7 (x 0) - F.f 7 (x 4) by linarith),
     mul_pos (show (0:ℝ) < vmBe x + vmGa x - 1 by linarith) (show (0:ℝ) < -F.f 7 (x 4) by linarith)]
 
 theorem k0tie_z (F : S0xFac 9 s0x_S24 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) {s : ℝ}
@@ -90,10 +90,10 @@ theorem k0tie_z (F : S0xFac 9 s0x_S24 x) (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) 
   have hp : 0 < vmAl x * vmA x := mul_pos hα hA
   constructor
   · have : ⟪x 5 - x 0, x 2 - x 3⟫ < 0 := by
-      rw [d50, h5, hEAu]; nlinarith
+      rw [d50, h5, hEAu]; nlinarith only [hp, hs1]
     rw [inner_sub_left] at this; linarith
   · have : ⟪x 3 - x 5, x 2 - x 3⟫ < 0 := by
-      rw [d35, h5, hEBu]; nlinarith
+      rw [d35, h5, hEBu]; nlinarith only [hp, hs]
     rw [inner_sub_left] at this; linarith
 
 theorem k0tie_S1a (F : S0xFac 9 s0x_S24 x)
@@ -117,7 +117,7 @@ theorem k0tie_S1a (F : S0xFac 9 s0x_S24 x)
     have hkt : 0 < k0c2 x * 1 := by linarith
     by_contra h
     push Not at h
-    nlinarith [mul_nonneg (neg_nonneg.2 h) hkt.le, mul_pos ha4 (show (0:ℝ) < s + 1 - 1 by linarith)]
+    nlinarith only [r1, mul_nonneg (neg_nonneg.2 h) hkt.le, mul_pos ha4 (show (0:ℝ) < s + 1 - 1 by linarith)]
   have hγ := a130p_gam F hc hRA hdec
   have hb3 : 1 < oblX2 x 3 := by
     obtain ⟨-, hb, -⟩ := e26L_coords F hdec
@@ -126,7 +126,7 @@ theorem k0tie_S1a (F : S0xFac 9 s0x_S24 x)
     have hD : oblX0 x 4 * (oblX2 x 5 - 1) = oblX0 x 5 * oblX2 x 4 := by unfold k0DK at hDK0; linarith
     have key : oblX0 x 4 * (oblX2 x 3 - 1) = oblX2 x 4 * (s * oblX0 x 4 + oblX0 x 5) := by
       rw [hb]; linear_combination hD
-    nlinarith [mul_pos hb4 (add_pos (mul_pos hs ha4) ha5)]
+    nlinarith only [ha4, key, mul_pos hb4 (add_pos (mul_pos hs ha4) ha5)]
   have hf1 := a130p_f1 F hb3
   have hf4 : ⟪F.N 4, x 2 - x 3⟫ = 0 := by
     have e := w_e2 F hc hRA hdec 4
@@ -172,9 +172,9 @@ theorem k0tie_S1b (F : S0xFac 9 s0x_S24 x)
   have hk7 : 0 < wKap7 x := by
     unfold wKap7; rw [hbe1]; exact div_pos (by linarith) hal0
   have hκ : wKap7 x * vmAl x = vmBe x + vmGa x - 1 := by unfold wKap7; field_simp
-  have hk6 : vmA x * (t * vmBe x - 1) < vmC x * vmGa x := by rw [htb]; nlinarith [mul_pos hC hga]
+  have hk6 : vmA x * (t * vmBe x - 1) < vmC x * vmGa x := by rw [htb]; nlinarith only [mul_pos hC hga]
   have hc6pos : 0 < k0c6 x := by rw [← r3]; exact mul_pos hc2 hga
-  have hDKC : vmA x * (-k0DK x) < vmC x * k0c6 x := by rw [hDK0]; nlinarith [mul_pos hC hc6pos]
+  have hDKC : vmA x * (-k0DK x) < vmC x * k0c6 x := by rw [hDK0]; nlinarith only [mul_pos hC hc6pos]
   have hc4 := w_c4 F hkJ hDKC
   have hal1 : 1 < vmAl x := by rw [h_al, hbe1]; linarith
   have hbe : 0 < vmBe x := by rw [hbe1]; exact one_pos
@@ -203,7 +203,7 @@ theorem k0tie_S1b (F : S0xFac 9 s0x_S24 x)
     · exfalso; exact (mul_pos hA hC).ne' h
   obtain ⟨vA, vC, vB, v2, v5⟩ := w_vals F hc hRA hdec
   have hal1 : 1 < vmAl x := by
-    rw [h_al]; nlinarith [mul_pos (sub_pos.2 hs1) hbe, h_tb]
+    rw [h_al]; nlinarith only [mul_pos (sub_pos.2 hs1) hbe, h_tb]
   have e0 : ⟪x 0, wV1 x⟫ - ⟪x 4, wV1 x⟫ = -1 := by rw [← inner_sub_left]; exact vA
   have e6 : ⟪x 6, wV1 x⟫ - ⟪x 4, wV1 x⟫ = -1 := by rw [← inner_sub_left]; exact vC
   have e2 : ⟪x 2, wV1 x⟫ - ⟪x 4, wV1 x⟫ = -(vmAl x + vmGa x) := by rw [← inner_sub_left]; exact v2
@@ -219,7 +219,7 @@ theorem k0tie_S1b (F : S0xFac 9 s0x_S24 x)
       have : t * ((⟪x 5, wV1 x⟫ - ⟪x 4, wV1 x⟫) - (⟪x 2, wV1 x⟫ - ⟪x 4, wV1 x⟫)) =
           -(s + t - 1) + t * vmAl x + t * vmGa x := by linear_combination hy5 - t * e2
       rw [this, h_al]
-      nlinarith [mul_nonneg hm.le (sub_nonneg.2 h_tb), mul_pos ht0 hga]
+      nlinarith only [mul_nonneg hm.le (sub_nonneg.2 h_tb), mul_pos ht0 hga]
     have h2 := (mul_pos_iff_of_pos_left ht0).1 h1
     linarith
   have hs6A : ⟪x 6, x 0 - x 4⟫ - ⟪x 4, x 0 - x 4⟫ = 0 := by

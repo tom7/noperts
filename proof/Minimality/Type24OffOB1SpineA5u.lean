@@ -1,7 +1,9 @@
 module
 
-public import Minimality.Type24OffOB1SpineA5t
+public import MathlibSubset
+public import Minimality.QuadCross
 public import Minimality.Type24OffOB1SpineA5p
+public import Minimality.Type24OffOB1SpineA5t
 
 /-!
 # Type 24 off-`OB1`, A5 / S3, `J0d`: the `pi24` mirror of the closed `J0b` cell (job J0D-MIRROR)

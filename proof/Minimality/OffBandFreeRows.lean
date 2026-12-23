@@ -1,10 +1,7 @@
 module
 
-public import Minimality.OffBandTies
+public import MathlibSubset
 public import Minimality.OffBandDepths
-public import Minimality.OffBandView36
-public import Minimality.OffBandWlog
-public import Minimality.OffBandShape
 
 @[expose] public section
 

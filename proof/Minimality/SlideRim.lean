@@ -1,8 +1,9 @@
 module
 
-public import Minimality.SlideE
-public import Minimality.RimHDN
+public import Minimality.CaseC18Tests
 public import Minimality.CaseC20TestsNR
+public import Minimality.RimCert
+public import Minimality.SlideE
 
 @[expose] public section
 

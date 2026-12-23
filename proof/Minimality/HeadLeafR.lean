@@ -1,11 +1,7 @@
 module
 
-public import Minimality.TailLam2Neg
-public import Minimality.Type24Z0
-public import Minimality.Type24Regions
-public import Minimality.Type24TailCerts
-public import Minimality.RDispatch24
-public import Minimality.ResidueRows
+public import MathlibSubset
+public import Minimality.TailFlipFacet
 
 @[expose] public section
 
@@ -15,7 +11,7 @@ namespace Minimality.HeadLeafR
 
 open scoped Matrix RealInnerProductSpace
 open Finset Minimality Minimality.TailFlipFacet Minimality.T24.ResidueRows Minimality.T24
-  Minimality.T24.SAT Minimality.Frame Minimality.TailLam2Neg Minimality.T24.TailCerts Minimality.T24.Q45 Minimality.T24.Z0 Minimality.H21
+  Minimality.T24.SAT Minimality.Frame Minimality.T24.TailCerts Minimality.T24.Q45 Minimality.T24.Z0 Minimality.H21
 
 /-- Step 1 (raw reals): `(1-r) a2 + r a6 = c R + f (W (a-1) - b p)` under the frame relation. -/
 theorem lam2_id (p q r a b c d e f s t : ℝ)
@@ -33,12 +29,6 @@ theorem core (W p e c f b a d : ℝ) (hW : 0 < W) (hp : 0 < p) (hc : 0 < c)
     c * (p * e - (d - 1) * W) + f * (W * (a - 1) - b * p) < 0 := by
   nlinarith [mul_nonneg hc.le (neg_nonneg.2 hR), mul_pos hf (mul_pos hb hp),
     mul_nonneg hf.le (mul_nonneg hW.le (sub_nonneg.2 ha))]
-
-theorem d_gt_one (W p e d : ℝ) (hW : 0 < W) (hp : 0 < p) (he : 0 < e)
-    (hR : p * e - (d - 1) * W ≤ 0) : 1 < d := by
-  by_contra h
-  push Not at h
-  nlinarith [mul_pos hp he, mul_nonneg hW.le (sub_nonneg.2 h)]
 
 variable {x : Fin 7 → ℝ³}
 

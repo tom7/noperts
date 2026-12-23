@@ -1,13 +1,11 @@
 module
 public import Minimality.Type24HoleStatement
-public import Minimality.HiddenCapFree
 public import Minimality.EdgePlane
 public import Minimality.Type24BeltCell
 public import Minimality.SplitEdgePlane
 public import Minimality.EdgePlaneHidden
 public import Minimality.Type24SplitFamily
 public import Minimality.Type24LexEP
-public import Minimality.EdgePlaneLevel
 
 /-!
 # `w_D` cell (`rD = ![0, 1, 2, 3, 6]`, vertices `4, 5` hidden, Carbon A84 Section 1)
@@ -33,16 +31,6 @@ open Minimality.T24.HC Minimality.T24.SF Minimality.T24.DeepC
 namespace Minimality.T24.TwoCone
 
 /-! ## FR1: Cell `(U_D, D_D)`, 7-facet reduction, and hidden vertices `4, 5` -/
-
-/-- Rim `rD = ![0, 1, 2, 3, 6]` (reverse of `0.6.3.2.1`). -/
-def rD : ZMod 5 → Fin 7 := ![0, 1, 2, 3, 6]
-
-theorem rD_inj : Function.Injective rD := by
-  intro i j h; fin_cases i <;> fin_cases j <;> first | rfl | exact absurd h (by decide)
-
-/-- View `w_D(x, β, γ) := capView x (-1) (-β) γ`. -/
-noncomputable def wD (x : Fin 7 → ℝ³) (beta gamma : ℝ) : ℝ³ :=
-  capView x (-1) (-beta) gamma
 
 /-- Shared 3-facet hidden-vertex helper: if vertex `v` is coplanar with `(p0, p1)` on `t0`
 (off `p2`), `(p1, p2)` on `t1` (off `p0`), and `(p2, p0)` on `t2` (off `p1`), and all three

@@ -1,6 +1,7 @@
 module
 
-public import Minimality.Type24OffOB1Spine6
+public import MathlibSubset
+public import Minimality.Type24OffOB1DW9
 
 /-!
 # Type 24 off-`OB1`: the X2 side of B1T / C1T by one face-chord view (job B1TX2)

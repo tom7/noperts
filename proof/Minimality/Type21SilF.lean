@@ -1,7 +1,6 @@
 module
 public import Minimality.Type21SilD
 
-
 @[expose] public section
 
 set_option autoImplicit true
@@ -47,11 +46,6 @@ variable {x : Fin 7 → ℝ³}
 theorem Fac8.up (F : Fac8 x) (t : Fin 8) {i j : Fin 7} (hj : j ∈ h21S t) (hi : i ∉ h21S t) :
     0 < F.f t (x j) - F.f t (x i) := by
   rw [F.zero t j hj]; linarith [F.neg t i hi]
-
-/-- Facing down: `i` in the facet, `j` not. -/
-theorem Fac8.dn (F : Fac8 x) (t : Fin 8) {i j : Fin 7} (hi : i ∈ h21S t) (hj : j ∉ h21S t) :
-    F.f t (x j) - F.f t (x i) < 0 := by
-  rw [F.zero t i hi]; linarith [F.neg t j hj]
 
 end H21
 end Minimality

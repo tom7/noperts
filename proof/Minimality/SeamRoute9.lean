@@ -1,6 +1,8 @@
 module
+public import MathlibSubset
 public import Minimality.SeamCaseB7
 public import Minimality.SeamRoute8
+public import Minimality.SeamRouteLits
 
 @[expose] public section
 
@@ -19,8 +21,7 @@ open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Min
   Minimality.MidG0SeamR Minimality.T24 Minimality.T24.TailHinge Minimality.Frame Minimality.T24.M4
   Minimality.MidG0SeamS Minimality.Seam295 Minimality.Seam297 Minimality.EdgeTieBridge
   Minimality.EdgeTieBridge.SeamInst Minimality.SeamRoute2 Minimality.T24.ResidueRows
-  Minimality.TailFlipFacet Minimality.SeamRoute3 Minimality.Seam311 Minimality.Seam316
-  Minimality.T24.A1 Minimality.Seam321 Minimality.Seam333 Minimality.Seam336 Minimality.Seam341
+  Minimality.TailFlipFacet Minimality.Seam311 Minimality.Seam316 Minimality.Seam333 Minimality.Seam341
 
 open Minimality.Seam353 Minimality.Seam341
 /-! ### 1. Elimination of p q r -/
@@ -238,12 +239,6 @@ theorem F3aLits_of {p q r a b c d e f s t β α : ℝ} (F : FrameF p q r a b c d
   obtain ⟨h1, h2, h3, h4, h5, h6⟩ := f3a_pure F hD
   exact ⟨h1, h2, h3, h4, h5, L.1, h6, L.2⟩
 /-! ### 4. The frame facts from the seam hypotheses, and F3a with `ma`, `c` only -/
-
-theorem Delta_ne' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Delta x ≠ 0 := by
-  have T := type24OfFac F
-  have h : Delta x = det24 x := by
-    simp [Delta, det24, vol3, det3, cross, PiLp.inner_apply, Fin.sum_univ_succ]; ring
-  rw [h]; exact T.det_ne
 
 /-- `coords3_eq` for a nonzero (not necessarily positive) determinant. -/
 theorem coords3_eq' {E0 E1 E2 : ℝ³} (hΔ : Minimality.Split.det3 E0 E1 E2 ≠ 0)

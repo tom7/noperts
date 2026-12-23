@@ -25,11 +25,6 @@ open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimal
   Minimality.ChainAssembly Minimality.ChainTails3 Minimality.ChainTails13
   Minimality.ViewA Minimality.G13ViewA Minimality.G13ViewA2 Minimality.G13Carbon Minimality.W7Circle
 
-/-- **Named open Prop (N8b1):** on the box `b1` (`0 < N4.V`, `N7.V < 0`) with `LC012Fail`, `N8.V < 0`
-(i.e. the pattern `++--+` of `lc012Fail_iff` does not occur). -/
-def G13N8b1 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
-  0 < ⟪F.N 4, V012 x⟫ → ⟪F.N 7, V012 x⟫ < 0 → LC012Fail x F → ⟪F.N 8, V012 x⟫ < 0
-
 /-- **Named open Prop (weak NoAlt):** at view A level 0 the 4-cycle `0,2,3,4` is not weakly alternating. -/
 def G13WeakNoAlt (x : Fin 7 → ℝ³) : Prop :=
   ¬ (zA x 3 ≤ zA x 2 ∧ zA x 3 ≤ zA x 4 ∧ zA x 0 ≤ zA x 4)
@@ -40,35 +35,6 @@ def G13NoTwoMax5Hyp (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
   LPA x (-F.N 6) →
     ((¬ LPA x (x 4 - x 5) ∨ ¬ LPA x (x 4 - x 0) ∨ ¬ LPA x (x 4 - x 3)) ∧
      (¬ LPA x (x 2 - x 5) ∨ ¬ LPA x (x 3 - x 5)))
-
-/-- Target 1: on `b1 ∧ LC012Fail`, `c > 1`. -/
-theorem c_gt_one_of_b1_fail {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s)
-    (ht : 0 < t) (hst : 1 < s + t) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hbq : Yf x 4 1 ≤ Yf x 3 1) (hfr : Yf x 5 2 ≤ Yf x 3 2) (hO : OB1 x)
-    (hf4 : 0 < ⟪F.N 4, V012 x⟫) (hf7 : ⟪F.N 7, V012 x⟫ < 0)
-    (hfail : LC012Fail x F) (hN8 : G13N8b1 x F) : 1 < Yf x 4 2 := by
-  have hMne : M22_012 x ≠ 0 := by
-    obtain ⟨_, _, hM22, _⟩ := v012_pos_of_ob1 F hO
-    rw [M22_012_eq]; exact hM22.ne'
-  obtain ⟨_, h2, h6⟩ := h012_026 F hMne
-  obtain ⟨_, _, _, hmu⟩ := v012_pos_of_ob1 F hO
-  have hmu_nn : 0 ≤ mu012 x := by rw [mu012_eq]; exact hmu
-  have h8 := hN8 hf4 hf7 hfail
-  rw [lc012Fail_iff] at hfail
-  simp only at hfail
-  rcases hfail with ⟨_, _, _, _, h8', hh⟩ | ⟨_, h4, _⟩ | ⟨_, h4, _⟩ | ⟨_, _, _, _, h8', _⟩ |
-    ⟨_, h4, _⟩ | ⟨_, h4, _⟩ | ⟨_, _, _, _, _, hq⟩ | ⟨_, h4, _⟩
-  · rcases hh with ⟨hA, hB, hC, hD⟩ | ⟨hA, hB, _, _⟩
-    · rw [h6] at hC; rw [h2, h6] at hD; linarith
-    · rw [h2] at hA
-      exact a341_g1_c_gt_one F ht hx3 hbq hO hf4 h8' hA hB
-  · linarith
-  · linarith
-  · linarith
-  · linarith
-  · linarith
-  · exact a348_m3_c_gt_one F hs ht hst hx3 hbq hfr hO hf4 h8 hq
-  · linarith
 
 /-- Target 2: `G13F2` from `b1`. -/
 theorem g13F2_of_b1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hf4 : 0 < ⟪F.N 4, V012 x⟫) :

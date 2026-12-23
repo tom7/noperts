@@ -19,11 +19,6 @@ namespace Minimality.H29.SixSigns
 
 /-- `[015, 035, 234] / a`. -/
 def D1 (a b h c e k : ℝ) : ℝ := (1 - b) * (1 + c - k) - (a - h) * e
-/-- `[015, 035, 346] / a`. -/
-def D4 (a b h s t : ℝ) : ℝ := (1 - b) * (s - 1) - (a - h) * t
-/-- `[015, 023, 234]`. -/
-def D2 (a b h c e k : ℝ) : ℝ :=
-  (1 + c - k) * (h * (a * e + b * c) + a * (b * (1 - k) + e * (1 - h))) + (a - h) * e * (a * (1 - k) - c * (1 - h))
 /-- `[015, 023, 346]`. -/
 def D3 (a b h c e k s t : ℝ) : ℝ :=
   (s - 1) * (h * (a * e + b * c) + a * (b * (1 - k) + e * (1 - h))) + (a - h) * t * (a * (1 - k) - c * (1 - h))

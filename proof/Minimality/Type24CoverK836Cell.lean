@@ -1,6 +1,5 @@
 module
 
-public import Minimality.Type24CoverLeaves
 public import Minimality.Type24CoverCell
 public import Minimality.Type24CoverOB1
 public import Minimality.Type24CoverCircuit
@@ -118,20 +117,6 @@ end L2
 /-! ### Frame helpers for general `Y` -/
 
 section FrameY
-
-theorem sub_emb_of {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 0)
-    (Y : Fin 7 → Fin 3 → ℝ) (hY : ∀ i, frameY x 1 0 2 6 i = Y i) (i j : Fin 7) :
-    x i - x j = emb (frameE x 1 0 2 6) (Y i - Y j) := by
-  rw [← hY i, ← hY j, frame_eq x 1 0 2 6 hE i, frame_eq x 1 0 2 6 hE j]
-  simp only [emb, Matrix.mulVec_sub, WithLp.toLp_sub]
-  abel
-
-theorem det3_of {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 0)
-    (Y : Fin 7 → Fin 3 → ℝ) (hY : ∀ i, frameY x 1 0 2 6 i = Y i)
-    (a b c d e f : Fin 7) :
-    Minimality.det3 (x a - x b) (x c - x d) (x e - x f) =
-      (frameE x 1 0 2 6).det * (Matrix.of ![Y a - Y b, Y c - Y d, Y e - Y f]).det := by
-  rw [sub_emb_of hE Y hY a b, sub_emb_of hE Y hY c d, sub_emb_of hE Y hY e f, det3_emb]
 
 end FrameY
 

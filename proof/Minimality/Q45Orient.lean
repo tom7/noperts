@@ -1,12 +1,10 @@
 module
 
-public import Minimality.SilS0XC
-public import Minimality.RimFromSigns
-public import Minimality.Type24SAT.Facets24
-public import Minimality.Type24
-public import Minimality.TheoremP24
+public import MathlibSubset
 public import Minimality.DiagCross
-public import Minimality.Q45Signs
+public import Minimality.RimFromSigns
+public import Minimality.TheoremP24
+public import Minimality.Type24
 
 @[expose] public section
 

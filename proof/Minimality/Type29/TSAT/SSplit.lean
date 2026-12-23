@@ -480,39 +480,6 @@ theorem FdW_sound {g : Geo} (hG : GeoOK g) {t e : Nat} (he : e < 21) : SgW (rhoW
 theorem binet_Q (d1 d2 a b : ℝ³) : det3 d1 d2 (cross a b) = ⟪a, d1⟫ * ⟪d2, b⟫ - ⟪d1, b⟫ * ⟪a, d2⟫ := by
   simp only [det3_expand, inn3, cross_apply_zero, cross_apply_one, cross_apply_two]; ring
 
-/-- The rows of the line `Q` zero sum (family 42, tag `42 key e1 e2`, `key` = line view `e`, `(A, B) = lines[e - 21]`):
-`zsum{-Q, F_A(e1) F_B(e2), -F_B(e1) F_A(e2)}`. -/
-def rows42 (key e1 e2 : Nat) : List (List LitW) :=
-  let A := (lines.getD (key - 21) (0, 0)).1
-  let B := (lines.getD (key - 21) (0, 0)).2
-  z4W (negSW (QS 0 key e1 e2)) (mul3W (FdW A e1) (FdW B e2)) (negSW (mul3W (FdW B e1) (FdW A e2))) zeroSW
-
-def chk42 (key e1 e2 : Nat) (cl : List LitW) : Bool :=
-  decide (21 ≤ key ∧ e1 < 21 ∧ e2 < 21) && anyCovW cl (rows42 key e1 e2)
-
-/-- **Soundness of family 42.** -/
-theorem chk42_sound {g : Geo} (hG : GeoOK g) {key e1 e2 : Nat} {cl : List LitW} (h : chk42 key e1 e2 cl = true) :
-    HoldsW (rhoW g) cl := by
-  unfold chk42 at h
-  rw [Bool.and_eq_true, decide_eq_true_eq] at h
-  obtain ⟨⟨hk, h1, h2⟩, hcov⟩ := h
-  refine anyCovW_holds (rhoW_proper g) hcov ?_
-  have hP := rhoW_proper g
-  have hGt := rhoW_gateOK g
-  have hv : g.vv key = cross (g.N (lines.getD (key - 21) (0, 0)).1) (g.N (lines.getD (key - 21) (0, 0)).2) := by
-    simp [Geo.vv, show ¬ key < 21 by omega]
-  have hQ := (SgW_Q g 0 key e1 e2).neg
-  refine z4W_sound hQ
-    ((FdW_sound (t := (lines.getD (key - 21) (0, 0)).1) hG h1).mul3 hP hGt
-      (FdW_sound (t := (lines.getD (key - 21) (0, 0)).2) hG h2))
-    ((FdW_sound (t := (lines.getD (key - 21) (0, 0)).2) hG h1).mul3 hP hGt
-      (FdW_sound (t := (lines.getD (key - 21) (0, 0)).1) hG h2)).neg
-    (SgW_zero hP) ?_
-  rw [Qv, qvVec, ite_eq_left rfl, hv, binet_Q, real_inner_comm (g.dv e1) (g.N (lines.getD (key - 21) (0, 0)).1),
-    real_inner_comm (g.dv e1) (g.N (lines.getD (key - 21) (0, 0)).2),
-    real_inner_comm (g.dv e2) (g.N (lines.getD (key - 21) (0, 0)).2)]
-  ring
-
 /-- The rows of the tie `Q` zero sum (family 43, tag `43 key e1 e2`, `key = 32 t + f`):
 `zsum{-Q, F_t(e1) T(e2,f), -T(e1,f) F_t(e2)}`. -/
 def rows43 (key e1 e2 : Nat) : List (List LitW) :=
@@ -535,22 +502,5 @@ theorem chk43_sound {g : Geo} (hG : GeoOK g) {key e1 e2 : Nat} {cl : List LitW} 
     ((TW_sound hG h1 hf).mul3 hP hGt (FdW_sound (t := key / 32) hG h2)).neg (SgW_zero hP) ?_
   rw [Qv, qvVec, ite_eq_right (by norm_num), ite_eq_left rfl, wf, binet_Q, real_inner_comm (g.dv e2) (g.N (key / 32))]
   ring
-
-/-- Family 44 (tag `44 kind key e1 e2`): `{-Q.p, -Q.q}`. -/
-def chk44 (kind key e1 e2 : Nat) (cl : List LitW) : Bool :=
-  coversW cl [(QS kind key e1 e2).1.neg, (QS kind key e1 e2).2.neg]
-
-/-- **Soundness of family 44.** -/
-theorem chk44_sound (g : Geo) {kind key e1 e2 : Nat} {cl : List LitW} (h : chk44 kind key e1 e2 cl = true) :
-    HoldsW (rhoW g) cl := by
-  refine HoldsW.of_covers (rhoW_proper g) h ?_
-  obtain ⟨q1, q2⟩ := SgW_Q g kind key e1 e2
-  by_cases hp : evalW (rhoW g) (QS kind key e1 e2).1 = true
-  · refine ⟨(QS kind key e1 e2).2.neg, by simp, ?_⟩
-    rw [evalW_neg]
-    have : evalW (rhoW g) (QS kind key e1 e2).2 = false := by
-      rw [← Bool.not_eq_true]; intro h2; linarith [q1.mp hp, q2.mp h2]
-    simp [this]
-  · exact ⟨(QS kind key e1 e2).1.neg, by simp, by rw [evalW_neg]; simpa using hp⟩
 
 end Minimality.H29T.SAT

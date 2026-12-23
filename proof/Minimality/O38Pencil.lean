@@ -1,6 +1,8 @@
 module
 
 public import Minimality.B17Bridge
+public import Minimality.A33Rows
+public import Minimality.A34
 public import Minimality.Type24VVFree
 public import Minimality.Type24ViewGen
 public import Minimality.SeamT1Neg
@@ -16,6 +18,7 @@ open Minimality.B17W Minimality.FootView025 Minimality.FootView012 Minimality.Fo
 open Minimality.H24K.SAT (OB1)
 open Minimality.T24.Corner Minimality.B17P012 Minimality.B17 Minimality.B17S8 Minimality.B17S9
 open Minimality.ChainAssembly Minimality.B17Asm Minimality.B17Red Minimality.T24.HC Minimality.B17Bridge
+open Minimality.H38
 
 namespace Minimality.O38Pencil
 
@@ -188,8 +191,8 @@ theorem hm1_eq (F : S0xFac 9 s0x_S24 x) (h : ℝ) :
   linarith
 
 /-- pure core of the facet-7 sign -/
-theorem f7_pure {g i j k X p q r w h α β γ : ℝ} (hi : 0 ≤ i) (hk : 0 ≤ k) (hw : 0 < w)
-    (hwp : w * p = q + r - 1) (hq : q ≤ 1) (hr : 1 < r) (hbox : w * (X + i) < g + i)
+theorem f7_pure {g i j k X p q r w h α β γ : ℝ} (hi : 0 ≤ i) (hk : 0 ≤ k) (hw : 0 < w) (hg : 0 < g)
+    (hwp : w * p = q + r - 1) (hq : q ≤ 1) (hr : 1 < r) (hbox : w * (X + i) ≤ g + i)
     (hcrown : 0 ≤ p * (g - w * i) + (q - 1) * (w * X - i) - r * (j + w * k))
     (hu : 0 < g - 2 * w * i + w ^ 2 * X) (hβ : 0 < β) (hγ : 0 < γ) (hh : h < 1)
     (hrow : h - 1 = α * (g + i) - β * (X + i) + γ * (k - j)) : w * α < β + γ := by
@@ -204,13 +207,14 @@ theorem f7_pure {g i j k X p q r w h α β γ : ℝ} (hi : 0 ≤ i) (hk : 0 ≤ 
     by_contra hn
     push Not at hn
     nlinarith [mul_lt_mul_of_pos_left hn (by linarith : (0:ℝ) < r)]
-  have s3 : 0 ≤ g + i - w * j + w * k := by nlinarith [mul_nonneg hw.le hk, mul_nonneg hw.le hi, mul_nonneg hw.le (mul_nonneg hw.le hk)]
-  have s4 : 0 < (g + i) - w * (X + i) := by linarith
+  have s3 : 0 ≤ g + i - w * j + w * k := by
+    nlinarith [mul_nonneg hw.le hk, mul_nonneg hw.le hi, mul_nonneg hw.le (mul_nonneg hw.le hk)]
+  have s4 : 0 ≤ (g + i) - w * (X + i) := by linarith
   have s5 : 0 ≤ (β + γ) * (g + i) - w * β * (X + i) + w * γ * (k - j) := by
-    nlinarith [mul_pos hβ s4, mul_nonneg hγ.le s3]
+    nlinarith [mul_nonneg hβ.le s4, mul_nonneg hγ.le s3]
   have s6 : w * (h - 1) < 0 := mul_neg_of_pos_of_neg hw (by linarith)
   have s7 : w * (h - 1) = w * α * (g + i) - w * β * (X + i) + w * γ * (k - j) := by rw [hrow]; ring
-  have hgi : 0 < g + i := by nlinarith
+  have hgi : 0 < g + i := by linarith
   nlinarith [mul_le_mul_of_nonneg_right hc hgi.le]
 
 /-! ## facet values on the pencil -/
@@ -264,11 +268,11 @@ theorem F7_eq (F : S0xFac 9 s0x_S24 x) (h : ℝ) :
 
 theorem c7_pos (F : S0xFac 9 s0x_S24 x) : 0 < -F.f 7 (x 1) := neg_pos.2 (F.neg 7 1 (by decide))
 
-theorem hcrown_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : B17Facts x F s t) :
+theorem hcrown_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) :
     0 ≤ Yf x 3 0 * (gG x - omega3 x * gI x) + (Yf x 3 1 - 1) * (omega3 x * gX x - gI x) -
       Yf x 3 2 * (gJ x + omega3 x * gK x) := by
-  have hCR := facts_dom hF
-  have hr := facts_hr hF
+  have hCR := h38_dom hF
+  have hr := h38_hr hF
   have cd := (Minimality.A11.crown_data_of_rgt1 hCR hr).2.2.2.1
   have h2 := cd.2.1
   have e : x 3 - x 2 = Yf x 3 0 • (x 0 - x 1) + (Yf x 3 1 - 1) • (x 2 - x 1) + Yf x 3 2 • (x 6 - x 1) := by
@@ -290,21 +294,49 @@ theorem hu_pos (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) {w : ℝ} :
   have : 0 < gX x * (gG x - 2 * w * gI x + w ^ 2 * gX x) := by nlinarith [sq_nonneg (w * gX x - gI x)]
   exact pos_of_mul_pos_right this hX.le
 
-theorem F7_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : B17Facts x F s t) {h : ℝ} (hh : In1 x h) :
-    0 < Fv F 7 h := by
-  have hCR := facts_dom hF
+/-- `gate23_of_b17` on `H38Facts` (via `ca_cut`; no box row). -/
+theorem gate23_h38 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : H38Facts x F s t)
+    (hik : ⟪x 0 - x 1, x 2 - x 1⟫ < ⟪x 2 - x 1, x 6 - x 1⟫)
+    (hKL : F.f 6 (x 6) ≤ F.f 6 (x 0)) : Gen.LexAny F := by
+  have hCR := h38_dom hF
   have hO : OB1 x := hCR.1
-  have hb : BoxL2 x F := facts_boxL2 hF
+  have hinj := Minimality.H24.SAT.inj_of_fac F
+  have hw := w_pos hCR
+  have hp := p_pos F
+  have hr : 0 < Yf x 3 2 := by linarith [h38_hr hF]
+  have hq := h38_hq hF
+  have hwp := w_mul_p F
+  have hx3 := hxY F 3
+  obtain ⟨-, -, -, hRH⟩ := Minimality.A33Rows.crown_pack hCR (h38_hr hF)
+  have hmr := (mirror_rows hCR hq).1
+  have e2 : x 6 - x 0 = (x 6 - x 1) - (x 0 - x 1) := by abel
+  have hcap : ⟪x 0 - x 1, x 0 - x 6⟫ ≤ omega3 x * ⟪x 6 - x 1, x 6 - x 0⟫ := by
+    have e3 : ⟪x 0 - x 1, x 0 - x 6⟫ = ⟪x 0 - x 1, x 0 - x 1⟫ - ⟪x 0 - x 1, x 6 - x 1⟫ := by
+      rw [← inner_sub_right]; congr 1; abel
+    have e4 : ⟪x 6 - x 1, x 6 - x 0⟫ = ⟪x 6 - x 1, x 6 - x 1⟫ - ⟪x 0 - x 1, x 6 - x 1⟫ := by
+      rw [real_inner_comm (x 6 - x 1) (x 0 - x 1), ← inner_sub_right]; congr 1
+    rw [e3, e4]; linarith
+  have hl := hl_of_fac F hCR
+  have hik' : 0 < ⟪x 2 - x 1, x 6 - x 0⟫ := by
+    have := real_inner_comm (x 0 - x 1) (x 2 - x 1)
+    rw [e2, inner_sub_right]
+    linarith
+  exact Minimality.A34.ca_cut F hO hinj hw hp hr hq hwp hx3 hRH hcap hKL hl hik'
+
+theorem F7_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) {h : ℝ} (hh : In1 x h) :
+    0 < Fv F 7 h := by
+  have hCR := h38_dom hF
+  have hO : OB1 x := hCR.1
   rw [F7_eq]
   refine mul_pos (c7_pos F) ?_
-  have hbox := Minimality.B17.boxL2_D_pos hCR hb
+  have hbox := hF.hD
   have g00 : Gm x 0 0 = gG x := rfl
   have g01 : Gm x 0 1 = -gI x := by simp only [gI, neg_neg]; rfl
   have g11 : Gm x 1 1 = gX x := rfl
   rw [g00, g01, g11] at hbox
   have := f7_pure (g := gG x) (i := gI x) (j := gJ x) (k := gK x) (X := gX x) (p := Yf x 3 0) (q := Yf x 3 1)
     (r := Yf x 3 2) (w := omega3 x) (h := h) (α := aZ x h) (β := bZ x h) (γ := cZ x h) (gI_nn hO)
-    (gK_nn hO) (w_pos hCR) (w_mul_p F) (facts_hq hF) (facts_hr hF) (by linarith) (hcrown_of F hF)
+    (gK_nn hO) (w_pos hCR) (gG_pos F) (w_mul_p F) (h38_hq hF) (h38_hr hF) (by linarith) (hcrown_of F hF)
     (hu_pos F hO) (bZ_pos F hO hh.1) (cZ_pos F hO hh.1) hh.2.2 (hm1_eq F h)
   linarith
 
@@ -358,9 +390,9 @@ theorem f_expand (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (v : Fin 7) :
   simp only [inner_add_right, real_inner_smul_right, F.inner_sub] at e
   exact e
 
-theorem F8_pos_of_F4 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : B17Facts x F s t) {h : ℝ} (hh : In1 x h)
+theorem F8_pos_of_F4 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) {h : ℝ} (hh : In1 x h)
     (h4 : 0 ≤ Fv F 4 h) : 0 < Fv F 8 h := by
-  have hCR := facts_dom hF
+  have hCR := h38_dom hF
   have hO : OB1 x := hCR.1
   have hα := aZ_pos F hh.1
   have hβ := bZ_pos F hO hh.1
@@ -724,9 +756,9 @@ theorem d1_pos : 0 < ⟪x 2 - x 6, x 2 - x 6⟫ := by
   have hx := Minimality.H24.SAT.inj_of_fac F
   exact real_inner_self_pos.2 (sub_ne_zero.mpr (hx.ne (by decide)))
 
-theorem basic_facets {s t : ℝ} (hF : B17Facts x F s t) {h : ℝ} (hh : In1 x h) (d1 d2 : ℝ³) :
+theorem basic_facets {s t : ℝ} (hF : H38Facts x F s t) {h : ℝ} (hh : In1 x h) (d1 d2 : ℝ³) :
     LN F (Zv x h) d1 d2 0 ∧ LN F (Zv x h) d1 d2 1 ∧ LN F (Zv x h) d1 d2 5 ∧ LP F (Zv x h) d1 d2 7 := by
-  have hO : OB1 x := (facts_dom hF).1
+  have hO : OB1 x := (h38_dom hF).1
   exact ⟨ln_neg F (F0_neg F hO hh), ln_neg F (F1_neg F hO hh), ln_neg F (F5_neg F hh),
     lp_pos F (F7_pos F hF hh)⟩
 
@@ -740,13 +772,13 @@ theorem dz3_gt {h : ℝ} (hh : In1 x h) :
   have hp := p_pos F
   nlinarith [mul_pos hp (show 0 < omega3 x + h by linarith [hh.2.1])]
 
-theorem min45 {s t : ℝ} (hF : B17Facts x F s t) {h : ℝ} (hh : In1 x h) :
+theorem min45 {s t : ℝ} (hF : H38Facts x F s t) {h : ℝ} (hh : In1 x h) :
     ⟪x 4 - x 1, Zv x h⟫ < ⟪x 3 - x 1, Zv x h⟫ ∨ ⟪x 5 - x 1, Zv x h⟫ < ⟪x 3 - x 1, Zv x h⟫ := by
-  have hCR := facts_dom hF
+  have hCR := h38_dom hF
   have hst : 1 < s + t := (Minimality.T24.chamber24_of_hole hCR).hst
-  have hs := facts_hs hF
-  have ht := facts_ht hF
-  have hx3 := facts_hx3 hF
+  have hs := h38_hs hF
+  have ht := h38_ht hF
+  have hx3 := h38_hx3 hF
   have e : ⟪x 3 - x 0, Zv x h⟫ = s * ⟪x 4 - x 0, Zv x h⟫ + t * ⟪x 5 - x 0, Zv x h⟫ := by
     rw [hx3, inner_add_left, real_inner_smul_left, real_inner_smul_left]
   rw [zdiff h 3 0, zdiff h 4 0, zdiff h 5 0, (dz_vals F h).1] at e
@@ -763,10 +795,10 @@ section stmts3
 variable (F : S0xFac 9 s0x_S24 x)
 include F
 
-theorem dn3_false {s t : ℝ} (hF : B17Facts x F s t) {h : ℝ} (hh : In1 x h) (hH : Hh x < h)
+theorem dn3_false {s t : ℝ} (hF : H38Facts x F s t) {h : ℝ} (hh : In1 x h) (hH : Hh x < h)
     (hF2 : Fv F 2 h < 0) (h3 : LN F (Zv x h) (x 2 - x 6) (F.N 3) 3) : False := by
-  have hCR := facts_dom hF
-  have hnl := facts_hnl hF
+  have hCR := h38_dom hF
+  have hnl := h38_hnl hF
   have hfc : ¬ T24.Z0.FacetCellF F := hCR.2.1.1.2.1
   obtain ⟨v0, v2, v6⟩ := dz_vals F h
   have z3 := dz3_gt F hh
@@ -804,10 +836,10 @@ theorem dn3_false {s t : ℝ} (hF : B17Facts x F s t) {h : ℝ} (hh : In1 x h) (
       · exact hnl (rD F (Zv x h) (x 2 - x 6) (F.N 3) u7 (lp_pos F h8) n0 n1 n2 h3 n4 n5 n6 l62 l23)
       · exact hfc (facetCell_76 F (Zv x h) (x 2 - x 6) p7 (F5_neg F hh) (not_le.1 h6) (not_lt.1 h8) (tie8 F))
 
-theorem up3_up4_false {s t : ℝ} (hF : B17Facts x F s t) {h : ℝ} (hh : In1 x h) (hH : Hh x < h)
+theorem up3_up4_false {s t : ℝ} (hF : H38Facts x F s t) {h : ℝ} (hh : In1 x h) (hH : Hh x < h)
     (hF2 : Fv F 2 h < 0) (u3 : LP F (Zv x h) (x 2 - x 6) (F.N 3) 3) (h4 : 0 < Fv F 4 h) : False := by
-  have hCR := facts_dom hF
-  have hnl := facts_hnl hF
+  have hCR := h38_dom hF
+  have hnl := h38_hnl hF
   have hfc : ¬ T24.Z0.FacetCellF F := hCR.2.1.1.2.1
   obtain ⟨v0, v2, v6⟩ := dz_vals F h
   have z3 := dz3_gt F hh
@@ -834,11 +866,11 @@ theorem up3_up4_false {s t : ℝ} (hF : B17Facts x F s t) {h : ℝ} (hh : In1 x 
   · exact hnl (rF F (Zv x h) (x 2 - x 6) (F.N 3) u3 u4 (lpA F h6 (tie6 F)) u7 u8 n0 n1 n2 n5 l06 l62 l25)
   · exact hnl (rG F (Zv x h) (x 2 - x 6) (F.N 3) u3 u4 u7 u8 n0 n1 n2 n5 (ln_neg F (not_le.1 h6)) l05 l06 l62 l23)
 
-theorem up3_dn4_false {s t : ℝ} (hF : B17Facts x F s t) {h : ℝ} (hh : In1 x h) (hH : Hh x < h)
+theorem up3_dn4_false {s t : ℝ} (hF : H38Facts x F s t) {h : ℝ} (hh : In1 x h) (hH : Hh x < h)
     (hF2 : Fv F 2 h < 0) (u3 : LP F (Zv x h) (x 2 - x 6) (F.N 3) 3) (h4 : Fv F 4 h ≤ 0) (h8 : 0 < Fv F 8 h)
     (hD4 : Yf x 4 0 * h + Yf x 4 1 + Yf x 4 2 < 1) : False := by
-  have hCR := facts_dom hF
-  have hnl := facts_hnl hF
+  have hCR := h38_dom hF
+  have hnl := h38_hnl hF
   have hfc : ¬ T24.Z0.FacetCellF F := hCR.2.1.1.2.1
   obtain ⟨v0, v2, v6⟩ := dz_vals F h
   have z3 := dz3_gt F hh
@@ -866,7 +898,7 @@ theorem up3_dn4_false {s t : ℝ} (hF : B17Facts x F s t) {h : ℝ} (hh : In1 x 
   · exact hnl (rI F (Zv x h) (x 2 - x 6) (F.N 3) u3 u7 u8 n0 n1 n2 n4 n5 (ln_neg F (not_le.1 h6)) l05 l46 l62 l23)
 
 /-- **(6)**: the right of the `256` normal. -/
-theorem stmt6 {s t : ℝ} (hF : B17Facts x F s t) {h : ℝ} (hh : In1 x h) (hH : Hh x < h)
+theorem stmt6 {s t : ℝ} (hF : H38Facts x F s t) {h : ℝ} (hh : In1 x h) (hH : Hh x < h)
     (hF2 : Fv F 2 h < 0) :
     0 ≤ Fv F 3 h ∧ Fv F 4 h ≤ 0 ∧ (Fv F 8 h ≤ 0 ∨ 1 ≤ Yf x 4 0 * h + Yf x 4 1 + Yf x 4 2) := by
   have c3 : 0 ≤ Fv F 3 h := by
@@ -899,12 +931,12 @@ theorem d1_pos' : 0 < ⟪x 6 - x 2, x 6 - x 2⟫ := by
   exact real_inner_self_pos.2 (sub_ne_zero.mpr (hx.ne (by decide)))
 
 /-- **(7)**: the left of the `256` normal. -/
-theorem stmt7 {s t : ℝ} (hF : B17Facts x F s t) {h : ℝ} (hh : In1 x h) (hH : h < Hh x)
+theorem stmt7 {s t : ℝ} (hF : H38Facts x F s t) {h : ℝ} (hh : In1 x h) (hH : h < Hh x)
     (hF2 : Fv F 2 h < 0) (hF6 : 0 < Fv F 6 h) (h8 : h < Yf x 5 0 * h + Yf x 5 1 + Yf x 5 2) :
     Fv F 3 h ≤ 0 := by
   by_contra hc
   have hF3 := not_le.1 hc
-  have hnl := facts_hnl hF
+  have hnl := h38_hnl hF
   obtain ⟨v0, v2, v6⟩ := dz_vals F h
   have z3 := dz3_gt F hh
   have p7 : 0 < Fv F 7 h := F7_pos F hF hh
@@ -947,8 +979,8 @@ theorem cA7_eq (F : S0xFac 9 s0x_S24 x) :
     linear_combination (-1) * e73 + (-F.f 7 (x 1)) * hwp
   exact mul_left_cancel₀ hp.ne' this
 
-theorem Hh_lt_one (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : B17Facts x F s t) : Hh x < 1 := by
-  have hCR := facts_dom hF
+theorem Hh_lt_one (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) : Hh x < 1 := by
+  have hCR := h38_dom hF
   obtain ⟨hd, he, hf⟩ := yf_pos' F 5 (by decide)
   have T := Minimality.T24.M4.type24OfFac F
   obtain ⟨y0, y1, y2⟩ := yf_obl F 5
@@ -984,7 +1016,7 @@ theorem R5_iff (F : S0xFac 9 s0x_S24 x) : R5 x < 1 ↔ -muG x < Hh x := by
   · intro h; exact div_pos h hd
   · intro h; exact (div_pos_iff_of_pos_right hd).1 h
 
-theorem In1_Hh (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : B17Facts x F s t) (h5 : R5 x < 1) : In1 x (Hh x) :=
+theorem In1_Hh (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (h5 : R5 x < 1) : In1 x (Hh x) :=
   ⟨(R5_iff F).1 h5, neg_w_lt_Hh F, Hh_lt_one F hF⟩
 
 theorem Fv_cont (F : S0xFac 9 s0x_S24 x) (t : Fin 9) : Continuous (Fv F t) := by
@@ -1033,7 +1065,7 @@ theorem open38_reduce (sA : SubA x F) (sB : SubB x F) (sC : SubC x F) {s t : ℝ
   by_cases h5 : 1 ≤ R5 x
   · exact Or.inl h5
   push Not at h5
-  have hI := In1_Hh F hF h5
+  have hI := In1_Hh F (h38Facts_of_b17 hF) h5
   by_cases hF2 : 0 ≤ Fv F 2 (Hh x)
   · exact Or.inr (Or.inl ⟨sA hF h5 hF2, hF2⟩)
   push Not at hF2
@@ -1043,7 +1075,7 @@ theorem open38_reduce (sA : SubA x F) (sB : SubB x F) (sC : SubC x F) {s t : ℝ
   push Not at hF6
   obtain ⟨hd, -, -⟩ := yf_pos' F 5 (by decide)
   have hHe := Hh_eq hd
-  have hH1 := Hh_lt_one F hF
+  have hH1 := Hh_lt_one F (h38Facts_of_b17 hF)
   have hge : 0 ≤ Fv F 3 (Hh x) := by
     by_contra hn
     push Not at hn
@@ -1054,7 +1086,7 @@ theorem open38_reduce (sA : SubA x F) (sB : SubB x F) (sC : SubC x F) {s t : ℝ
     have ev : ∀ᶠ h in 𝓝[>] (Hh x), (In1 x h ∧ Fv F 2 h < 0 ∧ Fv F 3 h < 0) ∧ Hh x < h :=
       (eventually_nhdsWithin_of_eventually_nhds e0).and self_mem_nhdsWithin
     obtain ⟨h, ⟨h1, h2, h3⟩, h4⟩ := ev.exists
-    exact absurd (stmt6 F hF h1 h4 h2).1 (not_le.2 h3)
+    exact absurd (stmt6 F (h38Facts_of_b17 hF) h1 h4 h2).1 (not_le.2 h3)
   have hle : Fv F 3 (Hh x) ≤ 0 := by
     by_contra hn
     push Not at hn
@@ -1069,7 +1101,7 @@ theorem open38_reduce (sA : SubA x F) (sB : SubB x F) (sC : SubC x F) {s t : ℝ
         h < Yf x 5 0 * h + Yf x 5 1 + Yf x 5 2) ∧ h < Hh x :=
       (eventually_nhdsWithin_of_eventually_nhds e0).and self_mem_nhdsWithin
     obtain ⟨h, ⟨h1, h2, h3, h4, h5'⟩, h6⟩ := ev.exists
-    exact absurd (stmt7 F hF h1 h6 h2 h3 h5') (not_le.2 h4)
+    exact absurd (stmt7 F (h38Facts_of_b17 hF) h1 h6 h2 h3 h5') (not_le.2 h4)
   have h3 : Fv F 3 (Hh x) = 0 := le_antisymm hle hge
   obtain ⟨c1, c2⟩ := sC hF hO h5 hF2 hF6 h3
   exact Or.inr (Or.inr (Or.inr ⟨c1, h3, c2⟩))
@@ -1148,7 +1180,7 @@ theorem gX_ge : gI x ^ 2 ≤ gG x * gX x := by
 theorem subA_holds (F : S0xFac 9 s0x_S24 x) : SubA x F := by
   intro s t hF h5 hF2
   have hO : OB1 x := (facts_dom hF).1
-  have hI := In1_Hh F hF h5
+  have hI := In1_Hh F (h38Facts_of_b17 hF) h5
   obtain ⟨r1, r2, r3⟩ := gram_rows F (Hh x)
   have hc := cZ_pos F hO hI.1
   have hn : 0 ≤ aZ x (Hh x) + bZ x (Hh x) - o5_of x * cZ x (Hh x) := by
@@ -1177,12 +1209,12 @@ theorem crownj_pure {g i j k X p q r w : ℝ} (hw : 0 < w)
   nlinarith [mul_lt_mul_of_pos_left hn (by linarith : (0:ℝ) < r)]
 
 theorem pure3 {g i j k X Y w : ℝ} (hw : 1 ≤ w) (hi : 0 ≤ i) (hk : 0 ≤ k)
-    (hmir : g + j ≤ w * (Y + j)) (hbox : w * (X + i) < g + i) (hcj : w * (j + w * k) ≤ g - w * i) :
+    (hmir : g + j ≤ w * (Y + j)) (hbox : w * (X + i) ≤ g + i) (hcj : w * (j + w * k) ≤ g - w * i) :
     X ≤ w * Y ∧ j ≤ w * Y := by
   have hw0 : 0 < w := by linarith
   have m1 : g - (w - 1) * j ≤ w * Y := by nlinarith
   have s : w * j ≤ g := by nlinarith [mul_nonneg hw0.le (mul_nonneg hw0.le hk), mul_nonneg hw0.le hi]
-  have hgX : w * X < g := by nlinarith [mul_nonneg (sub_nonneg.2 hw) hi]
+  have hgX : w * X ≤ g := by nlinarith [mul_nonneg (sub_nonneg.2 hw) hi]
   have key : g ≤ w * (w * Y) := by
     nlinarith [mul_le_mul_of_nonneg_left m1 hw0.le, mul_nonneg (sub_nonneg.2 hw) (sub_nonneg.2 s)]
   constructor
@@ -1235,14 +1267,14 @@ theorem hbox_of {s t : ℝ} (hF : B17Facts x F s t) : omega3 x * (gX x + gI x) <
   rw [g00, g01, g11] at hbox
   linarith
 
-theorem mirror_cut {s t : ℝ} (hF : B17Facts x F s t) (hq : Yf x 3 1 < 1) :
+theorem mirror_cut {s t : ℝ} (hF : H38Facts x F s t) (hq : Yf x 3 1 < 1) :
     0 ≤ Yf x 5 0 * (1 - Yf x 3 1) - Yf x 3 0 * (1 - Yf x 5 1) := by
-  have hCR := facts_dom hF
+  have hCR := h38_dom hF
   have hR := Minimality.G10DUWire.notRupert_of_coreRest hCR
   have hm := Minimality.G13Assembly2.coreRest_mirror hCR hR
   obtain ⟨a3, b3, c3⟩ := Minimality.G13Q.yf_pi24_swapQ F 3 3 rfl
   obtain ⟨a4, b4, c4⟩ := Minimality.G13Q.yf_pi24_swapQ F 4 5 rfl
-  have hr' : 1 < Yf (x ∘ Minimality.T24.Sym.pi24) 3 1 := by rw [b3]; exact facts_hr hF
+  have hr' : 1 < Yf (x ∘ Minimality.T24.Sym.pi24) 3 1 := by rw [b3]; exact h38_hr hF
   have hq' : Yf (x ∘ Minimality.T24.Sym.pi24) 3 2 < 1 := by rw [c3]; exact hq
   have := (Minimality.A8.tail_cuts hm hr' hq').1
   rw [a4, c3, a3, c4] at this
@@ -1285,10 +1317,10 @@ theorem sev5 : Yf x 5 1 + Yf x 5 2 - omega3 x * Yf x 5 0 < 1 := by
   push Not at hn
   nlinarith [mul_nonneg hc7.le (sub_nonneg.2 hn)]
 
-theorem K_neg {s t : ℝ} (hF : B17Facts x F s t) (h5 : R5 x < 1) (hF6 : Fv F 6 (Hh x) ≤ 0) : Kc F < 0 := by
+theorem K_neg {s t : ℝ} (hF : H38Facts x F s t) (h5 : R5 x < 1) (hF6 : Fv F 6 (Hh x) ≤ 0) : Kc F < 0 := by
   by_contra hK
   push Not at hK
-  have hO : OB1 x := (facts_dom hF).1
+  have hO : OB1 x := (h38_dom hF).1
   have hI := In1_Hh F hF h5
   have hα := aZ_pos F hI.1
   have hβ := bZ_pos F hO hI.1
@@ -1296,19 +1328,19 @@ theorem K_neg {s t : ℝ} (hF : B17Facts x F s t) (h5 : R5 x < 1) (hF6 : Fv F 6 
   rw [F7_eq] at f7
   have f7' := pos_of_mul_pos_right f7 (c7_pos F).le
   rw [Fv6_eq] at hF6
-  have := pure1 (p_pos F) (w_mul_p F) (facts_hq hF) hK (Kc_lt F) (Kc_eqs F).1 hα hβ f7'
+  have := pure1 (p_pos F) (w_mul_p F) (h38_hq hF) hK (Kc_lt F) (Kc_eqs F).1 hα hβ f7'
   nlinarith [mul_pos (c6_pos F) this]
 
-theorem subB_holds' {s t : ℝ} (hF : B17Facts x F s t) (h5 : R5 x < 1) (hF6 : Fv F 6 (Hh x) ≤ 0) :
+theorem subB_holds' {s t : ℝ} (hF : H38Facts x F s t) (h5 : R5 x < 1) (hF6 : Fv F 6 (Hh x) ≤ 0) :
     Yf x 3 1 = 1 ∧ Yf x 5 1 < 1 ∧ omega3 x < 1 ∧ gI x ≤ gK x := by
-  have hCR := facts_dom hF
+  have hCR := h38_dom hF
   have hO : OB1 x := hCR.1
   have hI := In1_Hh F hF h5
   have hK := K_neg F hF h5 hF6
   have hp := p_pos F
   have hwp := w_mul_p F
-  have hq := facts_hq hF
-  have hr := facts_hr hF
+  have hq := h38_hq hF
+  have hr := h38_hr hF
   have hw := w_pos hCR
   obtain ⟨eq1, eq2⟩ := Kc_eqs F
   have s7 := sev5 F
@@ -1341,6 +1373,13 @@ theorem subB_holds' {s t : ℝ} (hF : B17Facts x F s t) (h5 : R5 x < 1) (hF6 : F
     · exact absurd h hp.ne'
     · linarith
   have hLpos : 0 < Lc F := by rw [hL]; nlinarith
+  have hbox' : omega3 x * (gX x + gI x) ≤ gG x + gI x := by
+    have hbox := hF.hD
+    have g00 : Gm x 0 0 = gG x := rfl
+    have g01 : Gm x 0 1 = -gI x := by simp only [gI, neg_neg]; rfl
+    have g11 : Gm x 1 1 = gX x := rfl
+    rw [g00, g01, g11] at hbox
+    linarith
   have hgj := crownj_pure hw hwp hq hr (hcrown_of F hF) (hu_pos F hO)
   have hmir : gG x + gJ x ≤ omega3 x * (gY x + gJ x) := by
     have := (mirror_rows hCR hq).1
@@ -1348,7 +1387,7 @@ theorem subB_holds' {s t : ℝ} (hF : B17Facts x F s t) (h5 : R5 x < 1) (hF6 : F
   refine ⟨hq1, he1, ?_, ?_⟩
   · by_contra hw1
     push Not at hw1
-    obtain ⟨hX, hj⟩ := pure3 hw1 (gI_nn hO) (gK_nn hO) hmir (hbox_of F hF) hgj
+    obtain ⟨hX, hj⟩ := pure3 hw1 (gI_nn hO) (gK_nn hO) hmir hbox' hgj
     obtain ⟨-, r2, r3⟩ := gram_rows F (Hh x)
     have hpos := pure2 hw1 (gI_nn hO) (gK_nn hO) (gY_pos F) r2 r3 hX hj (aZ_pos F hI.1) (bZ_pos F hO hI.1) hK hL
       (Lc_lt F)
@@ -1360,7 +1399,7 @@ theorem subB_holds' {s t : ℝ} (hF : B17Facts x F s t) (h5 : R5 x < 1) (hF6 : F
     have hc6 := c6_pos F
     have d6 : F.f 6 (x 6) - F.f 6 (x 1) < 0 := aux_pos_div hc6 hK
     have d0 : 0 < F.f 6 (x 0) - F.f 6 (x 1) := (div_pos_iff_of_pos_right hc6).1 hLpos
-    exact facts_hnl hF (gate23_of_b17 hF hik' (by linarith))
+    exact h38_hnl hF (gate23_h38 hF hik' (by linarith))
 
 end subBlem
 

@@ -1,14 +1,10 @@
 module
 
-public import Minimality.Type24SplitFamily
-public import Minimality.TailK1aClose
-public import Minimality.ResidueRows
+public import MathlibSubset
+public import Minimality.G10Core3
+public import Minimality.G13Corner6
 public import Minimality.LCCell
-public import Minimality.R16Lex
-public import Minimality.HEnd
-public import Minimality.Type24OffOB1J64
-public import Minimality.G13Letter635
-public import Minimality.A582
+public import Minimality.OffBandDepths
 
 /-!
 # AxM: the `Ax.m` SplitAny closer at `u4 = x4 - x0` (module port of `Cell1E2V.e2v_fail'`)
@@ -36,15 +32,6 @@ variable {x : Fin 7 → ℝ³}
 /-! ### `Ax.m` -/
 
 /-! ### `235` up at `x4 - x0` from `σ6 ≤ 0` -/
-
-/-- `t < 1` iff `235` up at `u4` (`x3, x5 ∈ 235`): `(1 - t) (-f6(x0)) = s <N6, x4 - x0>`. -/
-theorem t_lt_one (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (h6 : 0 < ⟪F.N 6, x 4 - x 0⟫) : t < 1 := by
-  have e := congrArg (fun w => ⟪F.N 6, w⟫) hx3
-  simp only [inner_add_right, real_inner_smul_right] at e
-  rw [← F.hN 6 (x 3) (x 0), ← F.hN 6 (x 5) (x 0), F.zero 6 3 (by decide), F.zero 6 5 (by decide)] at e
-  have h0 := F.neg 6 0 (by decide)
-  nlinarith [mul_pos hs h6]
 
 /-- Lemma M in oblique coordinates (`0`- and `2`-components). -/
 theorem lemM (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)

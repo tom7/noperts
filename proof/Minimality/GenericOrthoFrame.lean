@@ -1,7 +1,10 @@
 module
 
-public import Minimality.GenericCovector
-public import Minimality.OctaTools
+public import MathlibSubset
+public import Minimality.LexCell
+public import Minimality.SplitRows
+public import Minimality.Type20Bridge
+public import Minimality.Type24SAT.Facets24
 
 /-!
 # GenericOrthoFrame
@@ -64,10 +67,6 @@ theorem facet_inner_zero (F : S0xFac m S x) (t : Fin m) {i j : Fin n}
 theorem facet_inner_neg (F : S0xFac m S x) (t : Fin m) {i j : Fin n}
     (hi : i ∉ S t) (hj : j ∈ S t) : ⟪F.N t, x i - x j⟫ < 0 := by
   rw [F.inner_sub, F.zero t j hj]; simpa using F.neg t i hi
-
-theorem facet_inner_pos (F : S0xFac m S x) (t : Fin m) {i j : Fin n}
-    (hi : i ∈ S t) (hj : j ∉ S t) : 0 < ⟪F.N t, x i - x j⟫ := by
-  rw [F.inner_sub, F.zero t i hi]; simpa using F.neg t j hj
 
 end facets
 

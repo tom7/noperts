@@ -1,6 +1,8 @@
 module
 
-public import Minimality.Type16SAT.Tll
+public import MathlibSubset
+public import Minimality.Type16SAT.Row
+public import Minimality.Type20Bridge
 
 @[expose] public section
 

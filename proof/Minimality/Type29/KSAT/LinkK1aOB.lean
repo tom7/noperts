@@ -1,8 +1,15 @@
 module
 
-public import Minimality.Type29.SAT.LinkBase
+public import MathlibSubset
+public import Minimality.LevelCorner
+public import Minimality.RimCellClosed
+public import Minimality.SATBlocks
+public import Minimality.Type24SAT.Facets24
+public import Minimality.Type29.KSAT.DataK1aOB
 public import Minimality.Type29.KSAT.ProofK1aOB
-public import Minimality.Type29.KSAT.ChkK1aOB
+public import Minimality.Type29.SAT.LinkBase
+public import Minimality.Type29.SAT.Top
+public import Minimality.Type29.TSAT.TRule
 
 @[expose] public section
 

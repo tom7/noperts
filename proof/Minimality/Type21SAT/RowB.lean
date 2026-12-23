@@ -1,9 +1,12 @@
 module
 
+public import Minimality.Type21SAT.RowA
+public import MathlibSubset
+public import Minimality.SATRow
 public import Minimality.Type21SAT.DataB
-public import Minimality.Type21SAT.RuleA
+public import Minimality.Type21SAT.LexRow
+public import Minimality.Type21SAT.LexRule
 public import Minimality.Type21SAT.WitRow
-public import Minimality.Type21SAT.LexSound
 
 @[expose] public section
 

@@ -1,9 +1,9 @@
 module
 
+public import MathlibSubset
 public import Minimality.CornerFrame
 public import Minimality.PivotSpinOB1
-public import Minimality.Type24ViewGen
-public import Minimality.Type24TieFighterAxis
+public import Minimality.Type24Cell
 
 /-!
 # OB1 cover certificates: a per-shape closure statement
@@ -147,40 +147,6 @@ theorem inner_frameGram (x : Fin n → ℝ³) (v p q r : Fin n) (hE : (frameE x 
   rw [hsub i j, hsub k l, inner_emb]
   simp only [pairG, outerM, frameGram_eq, mulVec, dotProduct, Fin.sum_univ_three]
   ring
-
-/-- **PIV leaf in frame coordinates.**  A pivot triple `(ρ, σ)` of a rim cycle `y` of frame points with
-`0 < ⟨frameGram, pivC ρ σ⟩` (i.e. `ρᵀ G σ < 0`) gives a Rupert solid. -/
-theorem pivLeaf_frame (x : Fin n → ℝ³) (v p q r : Fin n) (hE : (frameE x v p q r).det ≠ 0)
-    {k : ℕ} [NeZero k] (hk : 3 ≤ k) (y : ZMod k → Fin 3 → ℝ) (hy : Function.Injective y)
-    (hyY : ∀ i, y i ∈ univ.image (frameY x v p q r)) {ρ σ : Fin 3 → ℝ}
-    (hρ : ρ ∈ closure (cellSet (univ.image (frameY x v p q r)) y)) (hσ : σ ∈ closure (convSet y))
-    (h : 0 < pairG (frameGram x v p q r) (pivC ρ σ)) : IsRupert (univ.image x) := by
-  refine isRupert_of_frame x v p q r hE fun E' hE' hG => ?_
-  refine isRupert_of_conv_pair_closure hk E' hE' y hy _ hyY hρ hσ ?_
-  have hG' : ∀ a b, (E'ᵀ * E') a b = frameGram x v p q r a b := fun a b => by
-    rw [hG, frameGram_eq]
-  have s10 := frameGram_symm x v p q r 1 0
-  have s20 := frameGram_symm x v p q r 2 0
-  have s21 := frameGram_symm x v p q r 2 1
-  simp only [pairG, pivC, Fin.sum_univ_three] at h
-  simp only [mulVec, dotProduct, Fin.sum_univ_three, hG']
-  rw [s10, s20, s21] at h ⊢
-  nlinarith [h]
-
-/-- **OB1 cover theorem at a corner frame.**  `P` follows from every leaf at the frame Gram matrix of a
-nondegenerate corner whose Gram matrix has nonpositive off-diagonal entries (OB1). -/
-theorem ob1_frame_cover {ι κ ν : Type*} [Fintype ι] [Fintype κ] [Fintype ν] (P : Prop)
-    (x : Fin n → ℝ³) (v p q r : Fin n) (hE : (frameE x v p q r).det ≠ 0)
-    (hGo : ∀ a b, a ≠ b → frameGram x v p q r a b ≤ 0)
-    (Lc : ν → Fin 3 → Fin 3 → ℝ) (hcut : ∀ i, 0 ≤ pairG (frameGram x v p q r) (Lc i))
-    (C : ι → Fin 3 → Fin 3 → ℝ) (hpiv : ∀ t, 0 < pairG (frameGram x v p q r) (C t) → P)
-    (Rw : κ → Type*) [∀ j, Fintype (Rw j)] (M : ∀ j, Rw j → Fin 3 → Fin 3 → ℝ)
-    (hleaf : ∀ j, (∀ o, 0 < pairG (frameGram x v p q r) (M j o)) → P)
-    (hcert : ∀ e : ∀ j, Rw j, ∃ (α : ι → ℝ) (μ : κ → ℝ) (lam : ν → ℝ),
-      (∀ t, 0 ≤ α t) ∧ (∀ j, 0 ≤ μ j) ∧ (∀ i, 0 ≤ lam i) ∧
-        DualOK (fun a b => ∑ t, α t * C t a b + ∑ j, μ j * M j (e j) a b - ∑ i, lam i * Lc i a b)) :
-    P :=
-  ob1_cover P _ (frameGram_quad x v p q r hE) hGo Lc hcut C hpiv Rw M hleaf hcert
 
 /-! ### An edge-view instance as a cover leaf -/
 

@@ -1,13 +1,13 @@
 module
 
-public import Minimality.FaceTieBridge
-public import Minimality.ResidueRows
+public import MathlibSubset
+public import Minimality.SeamInstances
 
 @[expose] public section
 
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Minimality.T24.SAT
-  Minimality.EdgeTieBridge Minimality.EdgeTieBridge.SeamInst Minimality.FaceTieBridge
+  Minimality.EdgeTieBridge Minimality.EdgeTieBridge.SeamInst
 
 namespace Minimality.SeamGe
 
@@ -32,23 +32,6 @@ example : ∃ (Y : Fin 7 → Fin 3 → ℝ) (s t : ℝ), Y 0 = ![1, 0, 0] ∧
 /-! ### Satisfiability at an explicit shape: frame coordinates `y` (`x1 = 0, x0 = e1, x2 = e2, x6 = e3`,
 `x3 = x0 + 1/2 (x4 - x0) + 7/5 (x5 - x0)`, `c = 11/8 ≥ r = 69/80`), embedded by a rational lower-triangular map. -/
 
-noncomputable def xs : Fin 7 → ℝ³ :=
-  ![!₂[5/4, -1/2, -1/4], !₂[0, 0, 0], !₂[0, 3/2, 1/4], !₂[89/64, 89/80, 69/80], !₂[35/32, -1/4, 19/16], !₂[45/32, 9/16, 1/32], !₂[0, 0, 1]]
-
-noncomputable def Ns : Fin 9 → ℝ³ :=
-  ![!₂[-4, 5, -30], !₂[-2, -5, 0], !₂[4, 55, -210], !₂[10444, -1925, 1470], !₂[-52, -205, 30], !₂[-3, 0, 0], !₂[6748, 11935, -7770], !₂[-804, 1335, 2670], !₂[-892, 2105, 8010]]
-
 noncomputable def cs : Fin 9 → ℝ := ![0, 0, 30, 13650, 30, 0, 15960, 2670, 8010]
-
-noncomputable def Fs : S0xFac 9 s0x_S24 xs where
-  f t y := ⟪Ns t, y⟫ - cs t
-  N := Ns
-  hN t y z := by rw [inner_sub_right]; ring
-  zero t i hi := by
-    fin_cases t <;> fin_cases i <;> first | (exfalso; revert hi; decide) |
-      (norm_num [SeamInst.inner3, Ns, xs, cs])
-  neg t i hi := by
-    fin_cases t <;> fin_cases i <;> first | (exfalso; revert hi; decide) |
-      (norm_num [SeamInst.inner3, Ns, xs, cs])
 
 end Minimality.SeamGe

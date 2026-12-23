@@ -1,7 +1,5 @@
 module
 
-public import Minimality.Chords
-public import Minimality.OctaTools
 public import Minimality.Type08Slide
 
 @[expose] public section

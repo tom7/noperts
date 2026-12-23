@@ -1,10 +1,8 @@
 module
 
-public import Minimality.EdgePlaneRim4Level
-public import Minimality.EdgeViewLink
-public import Minimality.LinkRim24
-public import Minimality.SplitLeaf
-public import Minimality.Type24SAT.K24.Wire24
+public import MathlibSubset
+public import Minimality.Type24C3One
+public import Minimality.Type24MerC2C5
 
 /-!
 # No five vertices of a type-24 solid are coplanar

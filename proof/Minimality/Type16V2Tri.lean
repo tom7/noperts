@@ -1,8 +1,7 @@
 module
-public import Minimality.Type16
-public import Minimality.Type08S.C2K3C
-public import Minimality.Type08S.P2RFinalJ
-public import Minimality.TwoRayCell
+public import MathlibSubset
+public import Minimality.Type08S.G6O
+public import Minimality.Type29HDN
 
 @[expose] public section
 
@@ -24,7 +23,7 @@ open Finset Filter
 
 namespace Minimality
 namespace V2
-open Type08Sp Type08Sp.C2
+open Type08Sp
 
 /-- The vertex sets of the facets `A = 0235, B = 1356, C = 024, D = 036, E = 046, F = 145, G = 146, H = 245`. -/
 def fIdx : Fin 8 → Finset (Fin 7) :=

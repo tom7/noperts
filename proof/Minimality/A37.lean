@@ -1,7 +1,7 @@
 module
 
-public import Minimality.A33CDE
-public import Minimality.A34
+public import MathlibSubset
+public import Minimality.A33Sec3
 
 @[expose] public section
 

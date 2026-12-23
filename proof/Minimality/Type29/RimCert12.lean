@@ -15,9 +15,8 @@ set_option autoImplicit false
 open scoped RealInnerProductSpace
 open Finset
 open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM Minimality.LexCell Minimality.GenQuad
-open Minimality.ArcView
 open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
-open Minimality.H29.SlidePerp Minimality.H29.RimCerts
+open Minimality.H29.RimCerts
 
 namespace Minimality.H29.RimCerts12
 

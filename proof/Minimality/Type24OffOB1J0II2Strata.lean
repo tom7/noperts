@@ -1,8 +1,7 @@
 module
 
-public import Minimality.Type24OffOB1J0II2Slab
-public import Minimality.Type24OffOB1J0II2GL
-public import Minimality.Type24OffOB1J0AsmII2
+public import MathlibSubset
+public import Minimality.Type24OffOB1J0LetE
 
 /-!
 # Type24OffOB1J0II2Strata

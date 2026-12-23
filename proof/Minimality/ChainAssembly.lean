@@ -1,6 +1,8 @@
 module
 
-public import Minimality.GlueChain
+public import Minimality.MuReciprocal
+public import Minimality.FootView126
+public import Minimality.FootView025
 public import Minimality.FootView012b
 public import Minimality.Type24ChamberAssembly
 public import Minimality.Type24CornerOpen
@@ -27,7 +29,7 @@ open Minimality.T24.Sym Minimality.T24.Kenobi Minimality.T24.Z0
 open Minimality.T24.ChamberAssembly
 open Minimality.Frame Minimality.CoverOB1 Minimality.TailK2Close
 open Minimality.FootView012 Minimality.FootView012b
-open Minimality.FootView126 Minimality.FootView025 Minimality.GlueChain
+open Minimality.FootView126 Minimality.FootView025
 
 namespace Minimality.ChainAssembly
 
@@ -74,184 +76,6 @@ namespace Minimality.ChainAssembly
   BoxL1b (x ∘ pi24) (sym24 F)
 
 /-! ### 2. Named glue & hypothesis tail `Prop`s (`A318` / `A320`) -/
-
-private theorem facetCell_pert {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (hFC : ¬ FacetCellF F) (t : Fin 9) (u w : ℝ³)
-    (ht : 0 < ⟪F.N t, u⟫ ∨ (⟪F.N t, u⟫ = 0 ∧ 0 < ⟪F.N t, w⟫))
-    (hnb : ∀ s ∈ Minimality.T24.Z0.nb t,
-      ⟪F.N s, u⟫ < 0 ∨ (⟪F.N s, u⟫ ≤ 0 ∧ ⟪F.N s, w⟫ < 0)) : False := by
-  let g : Fin 9 → ℝ := fun i =>
-    if ⟪F.N i, u⟫ = 0 then 1 else |⟪F.N i, u⟫| / (|⟪F.N i, w⟫| + 1)
-  have hg_pos : ∀ i : Fin 9, 0 < g i := fun i => by
-    dsimp only [g]
-    split_ifs with h
-    · norm_num
-    · exact div_pos (abs_pos.mpr h) (by positivity)
-  let m : ℝ := Finset.univ.inf' Finset.univ_nonempty g
-  have hm_pos : 0 < m := (Finset.lt_inf'_iff Finset.univ_nonempty).mpr fun i _ => hg_pos i
-  let ε : ℝ := m / 2
-  have hε_pos : 0 < ε := half_pos hm_pos
-  have hε_le : ∀ i : Fin 9, ⟪F.N i, u⟫ ≠ 0 → ε * |⟪F.N i, w⟫| < |⟪F.N i, u⟫| := fun i hi => by
-    have hm_le : m ≤ g i := Finset.inf'_le g (Finset.mem_univ i)
-    have hgi : g i = |⟪F.N i, u⟫| / (|⟪F.N i, w⟫| + 1) := by simp [g, hi]
-    have hεm : ε ≤ m := half_le_self hm_pos.le
-    have h1 : ε * (|⟪F.N i, w⟫| + 1) ≤ |⟪F.N i, u⟫| := by
-      have hden : 0 < |⟪F.N i, w⟫| + 1 := by positivity
-      exact (le_div_iff₀ hden).mp (by linarith)
-    nlinarith
-  refine hFC ⟨t, u + ε • w, ?_, ?_⟩
-  · rw [inner_add_right, real_inner_smul_right]
-    rcases ht with ht_pos | ⟨ht_zero, htw_pos⟩
-    · have hbd := hε_le t ht_pos.ne'
-      rw [abs_of_pos ht_pos] at hbd
-      nlinarith [neg_le_abs ⟪F.N t, w⟫]
-    · rw [ht_zero, zero_add]
-      exact mul_pos hε_pos htw_pos
-  · intro s hs
-    rw [inner_add_right, real_inner_smul_right]
-    rcases hnb s hs with hs_neg | ⟨hs_le, hsw_neg⟩
-    · have hbd := hε_le s hs_neg.ne
-      rw [abs_of_neg hs_neg] at hbd
-      nlinarith [le_abs_self ⟪F.N s, w⟫]
-    · nlinarith [mul_neg_of_pos_of_neg hε_pos hsw_neg]
-
-/-- **Glue `[G0a]` `(U,U)` exclusion (one-sided):** under `OB1 x`, `¬ LCTriAny F`, and
-`¬ FacetCellF F`, `(x, F)` cannot lie in the strict `(U,U)` quadrant `0 < ⟪N 4, V012⟫ ∧ 0 < ⟪N 7, V012⟫`. -/
-public theorem g0a_not_uu {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (hO : OB1 x) (hL : ¬ LCTriAny F) (hFC : ¬ FacetCellF F) :
-    ¬ (0 < ⟪F.N 4, V012 x⟫ ∧ 0 < ⟪F.N 7, V012 x⟫) := by
-  rintro ⟨h4, h7⟩
-  obtain ⟨hA, hB, _hM22, _hmu⟩ := v012_pos_of_ob1 F hO
-  have h1V : ⟪F.N 1, V012 x⟫ < 0 := by
-    rw [V012_eq x, inner_add_right, real_inner_smul_right, real_inner_smul_right,
-      F.inner_sub, F.zero 1 0 (by decide), F.zero 1 1 (by decide),
-      F.inner_sub, F.zero 1 1 (by decide), sub_self, sub_zero, mul_zero, zero_add]
-    exact mul_neg_of_pos_of_neg hB (F.neg 1 2 (by decide))
-  have h2V : 0 < ⟪F.N 2, V012 x⟫ := by
-    rw [V012_eq x, inner_add_right, real_inner_smul_right, real_inner_smul_right,
-      F.inner_sub, F.zero 2 0 (by decide), zero_sub,
-      F.inner_sub, F.zero 2 2 (by decide), zero_sub]
-    have hneg := F.neg 2 1 (by decide)
-    linarith [mul_neg_of_pos_of_neg hA hneg, mul_neg_of_pos_of_neg hB hneg]
-  by_cases h3 : 0 < ⟪F.N 3, V012 x⟫
-  · by_cases h8 : 0 < ⟪F.N 8, V012 x⟫
-    · by_cases h6 : 0 < ⟪F.N 6, V012 x⟫
-      · exact hL (Minimality.FootView012f.m31TriRupert_proof F hO h3 h4 h6 h7 h8)
-      · have h6le : ⟪F.N 6, V012 x⟫ ≤ 0 := le_of_not_gt h6
-        have hN6pos : 0 < ⟪F.N 6, F.N 6⟫ := real_inner_self_pos.mpr fun h0 => by
-          have hsub := F.inner_sub 6 1 2
-          rw [h0, inner_zero_left] at hsub
-          linarith [F.neg 6 1 (by decide), F.zero 6 2 (by decide)]
-        refine facetCell_pert F hFC 6 (-V012 x) (F.N 6) ?_ ?_
-        · rw [inner_neg_right]
-          rcases lt_or_eq_of_le h6le with hlt | heq
-          · exact Or.inl (neg_pos.mpr hlt)
-          · exact Or.inr ⟨by rw [heq, neg_zero], hN6pos⟩
-        · intro s hs
-          fin_cases s <;> simp_all [Minimality.T24.Z0.nb]
-    · have h8le : ⟪F.N 8, V012 x⟫ ≤ 0 := le_of_not_gt h8
-      have hN8pos : 0 < ⟪F.N 8, F.N 8⟫ := real_inner_self_pos.mpr fun h0 => by
-        have hsub := F.inner_sub 8 1 3
-        rw [h0, inner_zero_left] at hsub
-        linarith [F.neg 8 1 (by decide), F.zero 8 3 (by decide)]
-      refine facetCell_pert F hFC 8 (-V012 x) (F.N 8) ?_ ?_
-      · rw [inner_neg_right]
-        rcases lt_or_eq_of_le h8le with hlt | heq
-        · exact Or.inl (neg_pos.mpr hlt)
-        · exact Or.inr ⟨by rw [heq, neg_zero], hN8pos⟩
-      · intro s hs
-        fin_cases s <;> simp_all [Minimality.T24.Z0.nb]
-  · have h3le : ⟪F.N 3, V012 x⟫ ≤ 0 := le_of_not_gt h3
-    by_cases h8 : 0 < ⟪F.N 8, V012 x⟫
-    · by_cases h6 : 0 < ⟪F.N 6, V012 x⟫
-      · have hN3pos : 0 < ⟪F.N 3, F.N 3⟫ := real_inner_self_pos.mpr fun h0 => by
-          have hsub := F.inner_sub 3 1 0
-          rw [h0, inner_zero_left] at hsub
-          linarith [F.neg 3 1 (by decide), F.zero 3 0 (by decide)]
-        refine facetCell_pert F hFC 3 (-V012 x) (F.N 3) ?_ ?_
-        · rw [inner_neg_right]
-          rcases lt_or_eq_of_le h3le with hlt | heq
-          · exact Or.inl (neg_pos.mpr hlt)
-          · exact Or.inr ⟨by rw [heq, neg_zero], hN3pos⟩
-        · intro s hs
-          fin_cases s <;> simp_all [Minimality.T24.Z0.nb]
-      · have h6le : ⟪F.N 6, V012 x⟫ ≤ 0 := le_of_not_gt h6
-        rcases lt_or_eq_of_le h6le with h6lt | h6eq
-        · rcases lt_or_eq_of_le h3le with h3lt | h3eq
-          · have h0V : ⟪F.N 0, V012 x⟫ = 0 := by
-              rw [V012_eq x, inner_add_right, real_inner_smul_right, real_inner_smul_right,
-                F.inner_sub, F.zero 0 0 (by decide), F.zero 0 1 (by decide),
-                F.inner_sub, F.zero 0 2 (by decide), F.zero 0 1 (by decide)]
-              ring
-            have hN0pos : 0 < ⟪F.N 0, F.N 0⟫ := real_inner_self_pos.mpr fun h0 => by
-              have hsub := F.inner_sub 0 6 0
-              rw [h0, inner_zero_left] at hsub
-              linarith [F.neg 0 6 (by decide), F.zero 0 0 (by decide)]
-            refine facetCell_pert F hFC 2 (V012 x) (-F.N 0) (Or.inl h2V) ?_
-            intro s hs
-            fin_cases s <;> first
-              | exact absurd hs (by decide)
-              | exact Or.inr ⟨h0V.le, by rw [inner_neg_right, neg_lt_zero]; exact hN0pos⟩
-              | exact Or.inl h3lt
-              | exact Or.inl h6lt
-          · have hw0 : ⟪F.N 0, x 6 - x 0⟫ < 0 := by
-              rw [F.inner_sub, F.zero 0 0 (by decide), sub_zero]
-              exact F.neg 0 6 (by decide)
-            have hw3 : ⟪F.N 3, x 6 - x 0⟫ < 0 := by
-              rw [F.inner_sub, F.zero 3 0 (by decide), sub_zero]
-              exact F.neg 3 6 (by decide)
-            have h0V : ⟪F.N 0, V012 x⟫ = 0 := by
-              rw [V012_eq x, inner_add_right, real_inner_smul_right, real_inner_smul_right,
-                F.inner_sub, F.zero 0 0 (by decide), F.zero 0 1 (by decide),
-                F.inner_sub, F.zero 0 2 (by decide), F.zero 0 1 (by decide)]
-              ring
-            refine facetCell_pert F hFC 2 (V012 x) (x 6 - x 0) (Or.inl h2V) ?_
-            intro s hs
-            fin_cases s <;> first
-              | exact absurd hs (by decide)
-              | exact Or.inr ⟨h0V.le, hw0⟩
-              | exact Or.inr ⟨h3eq.le, hw3⟩
-              | exact Or.inl h6lt
-        · have hw3 : 0 < ⟪F.N 3, x 0 - x 2⟫ := by
-            rw [F.inner_sub, F.zero 3 0 (by decide), zero_sub]
-            exact neg_pos.mpr (F.neg 3 2 (by decide))
-          have hw6 : ⟪F.N 6, x 0 - x 2⟫ < 0 := by
-            rw [F.inner_sub, F.zero 6 2 (by decide), sub_zero]
-            exact F.neg 6 0 (by decide)
-          refine facetCell_pert F hFC 3 (-V012 x) (x 0 - x 2) ?_ ?_
-          · rw [inner_neg_right]
-            rcases lt_or_eq_of_le h3le with hlt | heq
-            · exact Or.inl (neg_pos.mpr hlt)
-            · exact Or.inr ⟨by rw [heq, neg_zero], hw3⟩
-          · intro s hs
-            fin_cases s <;> dsimp only at hs ⊢ <;> (try exact absurd hs (by decide))
-            · exact Or.inl (by rw [inner_neg_right]; exact neg_lt_zero.mpr h2V)
-            · exact Or.inl (by rw [inner_neg_right]; exact neg_lt_zero.mpr h4)
-            · exact Or.inr ⟨by change ⟪F.N 6, -V012 x⟫ ≤ 0; rw [inner_neg_right, h6eq, neg_zero], hw6⟩
-            · exact Or.inl (by rw [inner_neg_right]; exact neg_lt_zero.mpr h8)
-    · have h8le : ⟪F.N 8, V012 x⟫ ≤ 0 := le_of_not_gt h8
-      have hw3 : ⟪F.N 3, x 1 - x 3⟫ < 0 := by
-        rw [F.inner_sub, F.zero 3 3 (by decide), sub_zero]
-        exact F.neg 3 1 (by decide)
-      have hw8 : ⟪F.N 8, x 1 - x 3⟫ < 0 := by
-        rw [F.inner_sub, F.zero 8 3 (by decide), sub_zero]
-        exact F.neg 8 1 (by decide)
-      refine facetCell_pert F hFC 4 (V012 x) (x 1 - x 3) (Or.inl h4) ?_
-      intro s hs
-      fin_cases s <;> first
-        | exact absurd hs (by decide)
-        | exact Or.inl h1V
-        | exact Or.inr ⟨h3le, hw3⟩
-        | exact Or.inr ⟨h8le, hw8⟩
-
-public theorem chainGlueG0a_of_not_fc'
-    {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
-    (hCR : CoreRestDomain x F s t) (hFC' : ¬ FacetCellF (sym24 F)) :
-    ¬ (0 < ⟪F.N 4, V012 x⟫ ∧ 0 < ⟪F.N 7, V012 x⟫) ∧
-    ¬ (0 < ⟪(sym24 F).N 4, V012 (x ∘ pi24)⟫ ∧ 0 < ⟪(sym24 F).N 7, V012 (x ∘ pi24)⟫) :=
-  ⟨g0a_not_uu F hCR.1 hCR.2.2.1 hCR.2.1.1.2.1,
-   g0a_not_uu (sym24 F) ((Minimality.T24.A19.ob1_comp_pi24 x).2 hCR.1)
-     (fun h => hCR.2.2.1 (lcTriAny_sym F h)) hFC'⟩
 
 private theorem yf_pi24_4_eq {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     Yf (x ∘ pi24) 4 0 = Yf x 5 0 ∧ Yf (x ∘ pi24) 4 1 = Yf x 5 2 ∧
@@ -315,14 +139,6 @@ public theorem g9_016_up {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     ring
   rw [hN1]
   exact mul_pos (neg_pos.mpr (F.neg 1 2 (by decide))) (mul_pos hf (sub_pos.mpr hlt))
-
-/-- **`[G12]` Asymmetric box (`(L1 ∩ R2) ∪ (L2 ∩ R1)`):**
-no `CoreRestDomain` point in `(BoxL1 ∩ BoxR2) ∪ (BoxL2 ∩ BoxR1)` survives `LC126`. -/
-@[expose] public def ChainTailG12 : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-    CoreRestDomain x F s t →
-    ((BoxL1 x F ∧ BoxR2 x F) ∨ (BoxL2 x F ∧ BoxR1 x F)) →
-    (LC126Fail x F ∨ LC126Tie x F) → False
 
 /-! ### 3. `[G14]` Final assembly: `coreRest_of_tails` -/
 

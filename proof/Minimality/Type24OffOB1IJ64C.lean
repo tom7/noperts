@@ -80,7 +80,7 @@ theorem j64_n4_prop (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0⟫ = 
     rw [real_inner_comm, he5, F.inner_sub 4 5 0, F.zero 4 0 (by decide)]; linarith [F.neg 4 5 (by decide)]
   have h4v : ⟪F.N 4, e5⟫ ≠ 0 := by rw [real_inner_comm]; exact r4.ne
   have hG2 := Q45.gram_pos u e5 (F.N 4) hu0 du h4v
-  have rw' : 0 < ⟪e5, w⟫ := by rw [iw, real_inner_comm u e5]; nlinarith
+  have rw' : 0 < ⟪e5, w⟫ := by rw [iw, real_inner_comm u e5]; nlinarith only [hG2]
   refine ⟨-⟪e5, F.N 4⟫ / ⟪e5, w⟫, div_pos (by linarith) rw', fun N => ?_⟩
   have e1 := gw N; have e2 := gd e5; have e3 := gw e5; have e4 := gd N
   have key : G * G * (⟪N, w⟫ * ⟪e5, F.N 4⟫ - ⟪e5, w⟫ * ⟪N, F.N 4⟫) = 0 := by
@@ -109,14 +109,14 @@ theorem j64_t_lt_one_a41 (F : S0xFac 9 s0x_S24 x) (ha4 : oblX0 x 4 = 1) (ha5 : 1
   have P5 := F.neg 5 0 (by decide)
   have P1 := F.neg 1 2 (by decide)
   have o50 : oblX0 x 0 = 1 := by
-    have := ev5 0; field_simp at this ⊢; nlinarith
+    have := ev5 0; field_simp at this ⊢; nlinarith only [P5, this]
   have o10 : oblX2 x 0 = 0 := by
     have := ev1 0; rw [F.zero 1 0 (by decide)] at this
     rcases mul_eq_zero.mp this.symm with h | h
     · exact h
     · linarith
-  have b4 : 0 < oblX2 x 4 := by have := F.neg 1 4 (by decide); rw [ev1 4] at this; nlinarith
-  have b5 : 0 < oblX2 x 5 := by have := F.neg 1 5 (by decide); rw [ev1 5] at this; nlinarith
+  have b4 : 0 < oblX2 x 4 := by have := F.neg 1 4 (by decide); rw [ev1 4] at this; nlinarith only [P1, this]
+  have b5 : 0 < oblX2 x 5 := by have := F.neg 1 5 (by decide); rw [ev1 5] at this; nlinarith only [P1, this]
   have E3 : oblX0 x 3 - 1 = s * (oblX0 x 4 - 1) + t * (oblX0 x 5 - 1) := by
     have h3 := congrArg (fun v => ⟪F.N 5, v⟫) hdec
     simp only [inner_add_right, real_inner_smul_right] at h3
@@ -140,7 +140,7 @@ theorem j64_t_lt_one_a41 (F : S0xFac 9 s0x_S24 x) (ha4 : oblX0 x 4 = 1) (ha5 : 1
     rw [B3, show oblX0 x 3 = 1 + t * (oblX0 x 5 - 1) by linarith]; ring
   rw [id] at b2
   by_contra hc; push Not at hc
-  nlinarith [mul_pos (mul_pos hs (by linarith : (0 : ℝ) < oblX0 x 5)) b4,
+  nlinarith only [b2, mul_pos (mul_pos hs (by linarith : (0 : ℝ) < oblX0 x 5)) b4,
     mul_nonneg b5.le (by linarith : (0 : ℝ) ≤ t - 1)]
 
 def rimN4a : ZMod 5 → Fin 7 := ![0, 4, 6, 2, 5]
@@ -173,7 +173,7 @@ theorem lexAny_of_j64N4 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0�
   have hcE : c < E := by
     rw [hacI] at hac
     by_contra h; push Not at h
-    nlinarith [mul_le_mul_of_nonneg_left h ht0.le]
+    nlinarith only [hE0, hac, hst, mul_le_mul_of_nonneg_left h ht0.le]
   -- oblique coordinates (facets 126, 016, 012)
   have ev5 : ∀ v : Fin 7, F.f 5 (x v) = oblX0 x v * F.f 5 (x 0) := by
     intro v
@@ -193,20 +193,20 @@ theorem lexAny_of_j64N4 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0�
   have P5 := F.neg 5 0 (by decide)
   have P1 := F.neg 1 2 (by decide)
   have P0 := F.neg 0 6 (by decide)
-  have b4p : 0 < oblX2 x 4 := by have := F.neg 1 4 (by decide); rw [ev1 4] at this; nlinarith
-  have b5p : 0 < oblX2 x 5 := by have := F.neg 1 5 (by decide); rw [ev1 5] at this; nlinarith
-  have c4p : 0 < oblX6 x 4 := by have := F.neg 0 4 (by decide); rw [ev0 4] at this; nlinarith
-  have c5p : 0 < oblX6 x 5 := by have := F.neg 0 5 (by decide); rw [ev0 5] at this; nlinarith
+  have b4p : 0 < oblX2 x 4 := by have := F.neg 1 4 (by decide); rw [ev1 4] at this; nlinarith only [P1, this]
+  have b5p : 0 < oblX2 x 5 := by have := F.neg 1 5 (by decide); rw [ev1 5] at this; nlinarith only [P1, this]
+  have c4p : 0 < oblX6 x 4 := by have := F.neg 0 4 (by decide); rw [ev0 4] at this; nlinarith only [P0, this]
+  have c5p : 0 < oblX6 x 5 := by have := F.neg 0 5 (by decide); rw [ev0 5] at this; nlinarith only [P0, this]
   have b45 : oblX2 x 4 < oblX2 x 5 := by
-    rw [ha4, one_mul] at b3; nlinarith
+    rw [ha4, one_mul] at b3; nlinarith only [b3, b4p, ha5]
   -- level-1 facet values `⟪N t, dA⟫` (times `κ`: `⟪N t, -N4⟫`)
   have q1 : ⟪F.N 1, -F.N 4⟫ < 0 := by
     rw [hN, F.inner_sub 1 5 0, F.inner_sub 1 4 0, F.zero 1 0 (by decide), ev1 5, ev1 4]
     have : 0 < E * oblX2 x 5 - c * oblX2 x 4 := by
       rcases le_or_gt c 0 with h | h
-      · nlinarith
-      · nlinarith [mul_lt_mul_of_pos_left b45 hE0, mul_lt_mul_of_pos_right hcE b4p]
-    nlinarith [mul_pos hκ (mul_pos this (by linarith : (0 : ℝ) < -F.f 1 (x 2)))]
+      · nlinarith only [b45, b4p, h, hE0]
+      · nlinarith only [mul_lt_mul_of_pos_left b45 hE0, mul_lt_mul_of_pos_right hcE b4p]
+    nlinarith only [mul_pos hκ (mul_pos this (by linarith : (0 : ℝ) < -F.f 1 (x 2)))]
   have q3 : ⟪F.N 3, -F.N 4⟫ = 0 := by
     rw [hN, F.inner_sub 3 5 0, F.inner_sub 3 4 0, F.zero 3 5 (by decide), F.zero 3 4 (by decide),
       F.zero 3 0 (by decide)]; ring
@@ -215,7 +215,7 @@ theorem lexAny_of_j64N4 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0�
   have l5 : LexPos3 (-⟪F.N 5, -F.N 4⟫) (-⟪F.N 5, x 5 - x 6⟫) (-⟪F.N 5, x 3 - x 0⟫) := by
     rcases ha5.lt_or_eq with h | h
     · left; rw [v5]
-      nlinarith [mul_pos hκ (mul_pos hE0 (mul_pos (by linarith : (0 : ℝ) < oblX0 x 5 - 1) (by linarith :
+      nlinarith only [mul_pos hκ (mul_pos hE0 (mul_pos (by linarith : (0 : ℝ) < oblX0 x 5 - 1) (by linarith :
         (0 : ℝ) < -F.f 5 (x 0))))]
     · right
       refine ⟨by rw [v5, ← h]; ring, Or.inl ?_⟩
@@ -303,7 +303,7 @@ theorem lexAny_of_j64N4 (F : S0xFac 9 s0x_S24 x) (h4 : ⟪x 6 - x 4, x 4 - x 0�
     have l2 : LexPos3 ⟪F.N 2, -F.N 4⟫ ⟪F.N 2, x 5 - x 6⟫ ⟪F.N 2, x 3 - x 0⟫ := by
       rcases hcn.lt_or_eq with h | h
       · left; rw [v2]
-        exact mul_pos hκ (by nlinarith [F.neg 2 4 (by decide)])
+        exact mul_pos hκ (by nlinarith only [h, F.neg 2 4 (by decide)])
       · right
         refine ⟨by rw [v2, ← h]; ring, Or.inl ?_⟩
         rw [F.inner_sub 2 5 6, F.zero 2 5 (by decide)]; linarith [F.neg 2 6 (by decide)]

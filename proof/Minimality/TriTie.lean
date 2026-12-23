@@ -859,36 +859,6 @@ theorem TriGenTriN.tie {V Q1 Q2 : Finset ℝ³} {v : ℝ³}
     TriGenTri.far hint hcard h.weaken f1 f2 z1 n1 z2 n2 e he e1 e2⟩
 
 set_option maxHeartbeats 4000000 in
-/-- **Lemma T over an edge, the tie allowed.** As `isRupert_triShadow2`, with
-three modes in place of `s z_B < s z_A`: strict; `C1` rises strictly in `s z`
-to `A`; `C2` reversed rises strictly from `B` to its start `C2 0` (and on to
-`C1 0` by `hap`). The last two allow `z_A = z_B` (Lemma T at the tie, (b), (c),
-mixed sectors). -/
-theorem isRupert_triShadow2_gen (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n : ℕ}
-    (hm : 1 ≤ m) (hn : 1 ≤ n) (s : ℝ) (hs : s = 1 ∨ s = -1) (ca cz cb dz : ℕ → ℝ)
-    (hca0 : ca 0 = 0) (hcb0 : cb 0 = 0) (hap : s * dz 0 < s * cz 0)
-    (hca : ∀ l, l < m → ca l < ca (l + 1)) (hcb : ∀ l, l < n → cb l < cb (l + 1))
-    (V : Finset ℝ³)
-    (hC1V : ∀ l, l ≤ m → oblPt O r1 r2 (ca l) 0 (cz l) ∈ V)
-    (hC2V : ∀ l, l ≤ n → oblPt O r1 r2 0 (cb l) (dz l) ∈ V)
-    (hVc : ∀ y ∈ V, ∃ a b z, y = oblPt O r1 r2 a b z ∧ 0 ≤ a ∧ 0 ≤ b ∧
-      (a * cb n + b * ca m < ca m * cb n ∨ y = oblPt O r1 r2 (ca m) 0 (cz m) ∨
-        y = oblPt O r1 r2 0 (cb n) (dz n)) ∧
-      (a = 0 → b = 0 → y = oblPt O r1 r2 (ca 0) 0 (cz 0) ∨ y = oblPt O r1 r2 0 (cb 0) (dz 0)) ∧
-      (b = 0 → ∀ l, l < m → y ≠ oblPt O r1 r2 (ca l) 0 (cz l) →
-        y ≠ oblPt O r1 r2 (ca (l + 1)) 0 (cz (l + 1)) →
-        s * ((ca (l + 1) - ca l) * (z - cz l) - (cz (l + 1) - cz l) * (a - ca l)) < 0) ∧
-      (a = 0 → ∀ l, l < n → y ≠ oblPt O r1 r2 0 (cb (l + 1)) (dz (l + 1)) →
-        y ≠ oblPt O r1 r2 0 (cb l) (dz l) →
-        s * ((cb l - cb (l + 1)) * (z - dz (l + 1)) - (dz l - dz (l + 1)) * (b - cb (l + 1))) < 0))
-    (hmode : s * dz n < s * cz m ∨ (∀ l, l < m → s * cz l < s * cz (l + 1)) ∨
-      (∀ j, j < n → s * dz (j + 1) < s * dz j)) : IsRupert V := by
-  refine isRupert_triShadow2_gen_tilt O r1 r2 hρ hm hn s hs one_pos one_pos ca cz cb dz hca0 hcb0 hap
-    hca hcb V hC1V hC2V (fun y hy => ?_) hmode
-  obtain ⟨a, b, z, e, ha, hb, hin, h⟩ := hVc y hy
-  exact ⟨a, b, z, e, ha, hb, hin.imp (fun h => far_tiltOK (by linarith)) id, h⟩
-
-set_option maxHeartbeats 4000000 in
 /-- The core of `isRupert_edge_frame_tie` in the mixed sectors, for given chains and a
 mode of `isRupert_triShadow2_gen`. -/
 theorem edge_core_gen (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)

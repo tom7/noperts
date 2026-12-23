@@ -9,11 +9,7 @@ set_option linter.unusedTactic false
 set_option linter.unusedSectionVars false
 namespace Minimality.Seam297
 open scoped RealInnerProductSpace Topology
-open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt
-  Minimality.MidQuad Minimality.MidQuad2 Minimality.T24.SAT Minimality.LexCell
-  Minimality.MidAssembly Minimality.MidTiltFix Minimality.MidTwoView Minimality.MidG0
-  Minimality.MidG0Seam Minimality.MidG0SeamR Minimality.T24 Minimality.T24.TailHinge Minimality.Frame Minimality.T24.M4
-  Minimality.MidG0SeamS Minimality.Seam295
+open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Minimality.T24.SAT Minimality.LexCell Minimality.T24 Minimality.T24.TailHinge Minimality.Frame Minimality.T24.M4 Minimality.Seam295
 
 structure TS where
   T11 : ℝ
@@ -223,23 +219,6 @@ variable (E0 E1 E2 v1 v2 v3 u : ℝ³) (p q r d e f A B C : ℝ)
   (hv3 : v3 = (d - 1) • E0 + e • E1 + f • E2) (h13 : ⟪v1, v3⟫ = 0)
 
 end vec
-
-structure SeamFacts (x : Fin 7 → ℝ³) (p q r d e f s t α β : ℝ) : Prop where
-  hv1 : x 3 - x 2 = p • (x 0 - x 1) + (q - 1) • (x 2 - x 1) + r • (x 6 - x 1)
-  hv2 : x 0 - x 6 = (x 0 - x 1) - (x 6 - x 1)
-  hv3 : x 5 - x 0 = (d - 1) • (x 0 - x 1) + e • (x 2 - x 1) + f • (x 6 - x 1)
-  hw5 : x 5 - x 2 = (x 5 - x 0) + (x 0 - x 1) - (x 2 - x 1)
-  h13 : ⟪x 3 - x 2, x 5 - x 0⟫ = 0
-  u34 : x 4 - x 3 = ((1 - s) * β) • (x 3 - x 2) + ((s - 1) * α) • (x 0 - x 6) + (-t) • (x 5 - x 0)
-  u43 : x 3 - x 4 = ((s - 1) * β) • (x 3 - x 2) + (-((s - 1) * α)) • (x 0 - x 6) + t • (x 5 - x 0)
-  u54 : x 5 - x 4 = (-β) • (x 3 - x 2) + α • (x 0 - x 6) + (1 : ℝ) • (x 5 - x 0)
-  u53 : x 3 - x 5 = (s * β) • (x 3 - x 2) + (-(s * α)) • (x 0 - x 6) + (t - 1) • (x 5 - x 0)
-  u30 : x 3 - x 0 = (s * β) • (x 3 - x 2) + (-(s * α)) • (x 0 - x 6) + t • (x 5 - x 0)
-  u46 : x 4 - x 6 = β • (x 3 - x 2) + (1 - α) • (x 0 - x 6) + (0 : ℝ) • (x 5 - x 0)
-  u36 : x 3 - x 6 = (s * β) • (x 3 - x 2) + (1 - s * α) • (x 0 - x 6) + t • (x 5 - x 0)
-  g22 : 0 < ⟪x 6 - x 1, x 6 - x 1⟫
-  g02 : ⟪x 0 - x 1, x 6 - x 1⟫ ≤ 0
-  g11 : 0 < ⟪x 2 - x 1, x 2 - x 1⟫
 
 /-! ### Frame-level assemblies -/
 

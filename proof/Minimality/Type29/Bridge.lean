@@ -1,7 +1,8 @@
 module
 
-public import Minimality.Type29Facets
 public import Minimality.Classify
+public import Minimality.Type21Cover
+public import Minimality.Type29K4
 
 @[expose] public section
 

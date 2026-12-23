@@ -1,7 +1,11 @@
 module
 
-public import Minimality.FootView025
-public import Minimality.A20OrbitMirror
+public import MathlibSubset
+public import Minimality.B17F5
+public import Minimality.G10Core3
+public import Minimality.G13Corner6
+public import Minimality.LCCell
+public import Minimality.OffBandDepths
 
 @[expose] public section
 
@@ -39,12 +43,6 @@ private theorem yf52_pos (F : S0xFac 9 s0x_S24 x) : 0 < Yf x 5 2 := by
   have h52 : 0 < oblX6 x 5 := T.X6_pos (v := 5) (by decide)
   rw [← (yf_obl F 5).2.2] at h52
   exact h52
-
-private theorem yf50_pos (F : S0xFac 9 s0x_S24 x) : 0 < Yf x 5 0 := by
-  have T := T24.M4.type24OfFac F
-  have h50 : 0 < oblX0 x 5 := T.X0_pos (v := 5) (by decide)
-  rw [← (yf_obl F 5).1] at h50
-  exact h50
 
 private theorem yf30_pos (F : S0xFac 9 s0x_S24 x) : 0 < Yf x 3 0 := by
   have T := T24.M4.type24OfFac F

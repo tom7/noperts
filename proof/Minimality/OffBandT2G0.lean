@@ -2,7 +2,6 @@ module
 
 public import Minimality.OffBandT2Free
 public import Minimality.OffBandT2Cert
-public import Minimality.OffBandT2Lin
 
 @[expose] public section
 
@@ -20,7 +19,7 @@ set_option maxHeartbeats 4000000
 
 namespace Minimality.OffBandT2G0
 
-open Minimality.OffBandDepths Minimality.OffBandT2Cert Minimality.OffBandT2Lin
+open Minimality.OffBandDepths Minimality.OffBandT2Cert
 
 variable {G : Matrix (Fin 3) (Fin 3) ℝ}
 
@@ -40,10 +39,5 @@ theorem bep_pos (x : Sh) (hx : T2F x) (hg : gam x ≤ 0) : 0 < bepG x := by
 /-! ### `f ≤ r` on `Γ46 ≤ 0` (identity `id_lam`) -/
 
 /-! ### Non-vacuity -/
-
-noncomputable def wA : Sh :=
-  ⟨368/1000, 475/100, 276/100, 932/1000, 23/100, 102/100, 837/1000, 146/100, 117/1000⟩
-noncomputable def wB : Sh :=
-  ⟨508/1000, 2843/1000, 13824/1000, 946/1000, 121/1000, 1505/1000, 983/1000, 1147/1000, 62/100⟩
 
 end Minimality.OffBandT2G0

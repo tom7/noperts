@@ -60,15 +60,7 @@ theorem f023_u015_023 (N : NF29 x) :
 
 /-! ### 1b. `F015xF023+-+` on rim `![0, 1, 4, 3]` -/
 
-private def c_0143 : ZMod 4 → Fin 7 := ![0, 1, 4, 3]
-
-private theorem c_0143_inj : Function.Injective c_0143 := by decide
-
 /-! ### 2. `F035xF234+++` on rim `![1, 4, 3, 5]` -/
-
-private def c_1435 : ZMod 4 → Fin 7 := ![1, 4, 3, 5]
-
-private theorem c_1435_inj : Function.Injective c_1435 := by decide
 
 /-! ### 3. `F023xF346+--` on rim `![1, 2, 3, 4]` -/
 

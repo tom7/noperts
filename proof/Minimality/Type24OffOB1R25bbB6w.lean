@@ -1,7 +1,8 @@
 module
 
-public import Minimality.Type24OffOB1R25bbA7w
+public import MathlibSubset
 public import Minimality.Type24OffOB1BBM
+public import Minimality.Type24OffOB1R25bbD6
 
 /-!
 # Type 24 off-`OB1`, R25bb, `Q < 0`: the explicit witness view for the B6 arc (job R25BB-B6W)

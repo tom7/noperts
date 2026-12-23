@@ -82,47 +82,10 @@ theorem q45_det_comp_pi24 (x : Fin 7 → ℝ³) :
   simp [Function.comp_apply, Minimality.cross, PiLp.inner_apply, Fin.sum_univ_succ]
   ring
 
-theorem q45_chi_comp_pi24 (x : Fin 7 → ℝ³) :
-    det3 ((x ∘ pi24) 0 - (x ∘ pi24) 1) ((x ∘ pi24) 2 - (x ∘ pi24) 1) ((x ∘ pi24) 6 - (x ∘ pi24) 1) =
-      - det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) := by
-  unfold det3
-  simp [Function.comp_apply, Minimality.cross, PiLp.inner_apply, Fin.sum_univ_succ]
-  ring
-
-/-- `Q45HalfHyp` of the mirror at `(t, s)` gives `Q45HalfHyp` of `x` at `(s, t)`. -/
-theorem q45HalfHyp_of_sym {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (s t : ℝ)
-    (h : Q45HalfHyp (sym24 F) t s) : Q45HalfHyp F s t := by
-  unfold Q45HalfHyp at h ⊢
-  simp only [q45_det_comp_pi24, q45_chi_comp_pi24] at h
-  simp only [sym24_N, sig24_5, Function.comp_apply, pi24_0, pi24_3, pi24_4, pi24_5] at h
-  obtain ⟨h1, h2, h3⟩ := h
-  refine ⟨fun hP => ?_, fun hP => ?_, fun hP => ?_⟩
-  · have := h2 (by nlinarith)
-    exact this
-  · have := h1 (by nlinarith)
-    exact this
-  · have := h3 hP
-    exact ⟨this.2, this.1⟩
-
-/-- `Q45HalfPred` of the mirror gives `Q45HalfPred` of `x`. -/
-theorem q45HalfPred_of_sym {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h : Q45HalfPred (sym24 F)) :
-    Q45HalfPred F := by
-  intro s t hs ht hst hdec
-  refine q45HalfHyp_of_sym F s t (h t s ht hs (by linarith) ?_)
-  simpa [Function.comp_apply, pi24_0, pi24_3, pi24_4, pi24_5, add_comm] using hdec
-
 theorem anyFaceChord_of_sym {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h : AnyFaceChord (sym24 F)) :
     AnyFaceChord F := by
   obtain ⟨t, ht⟩ := h
   exact ⟨_, faceChordView_sym F ht⟩
-
-/-- **Target 1**: `Hole24R` transports along `pi24`. -/
-theorem hole24R_comp_pi24 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} (h : Hole24R x F) :
-    Hole24R (x ∘ pi24) (sym24 F) := by
-  obtain ⟨hC, hR, hQ, hA, hL, hS⟩ := h
-  exact ⟨(cbarIn_comp_pi24 x).2 hC, resid24_comp_pi24 hR, fun hq => hQ (q45HalfPred_of_sym F hq),
-    fun ha => hA (anyFaceChord_of_sym F ha), fun hl => hL (lexAny_sym F hl),
-    fun hs => hS (splitAny24_sym F hs)⟩
 
 /-! ### Coordinate maps -/
 
@@ -132,81 +95,6 @@ theorem oblX0_comp_pi24_4 (x : Fin 7 → ℝ³) : oblX0 (x ∘ pi24) 4 = oblX0 x
 theorem oblX0_comp_pi24_5 (x : Fin 7 → ℝ³) : oblX0 (x ∘ pi24) 5 = oblX0 x 4 := by
   simp [oblX0_comp_pi24]
 
-/-- sigma of the mirror is tau (facet 6 = 235 of `x`): the `f8` values at `x'0, x'5` are the `f6` values at
-`x0, x4`. -/
-theorem sym24_f8_x0 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    (sym24 F).f 8 ((x ∘ pi24) 0) = F.f 6 (x 0) := by simp
-theorem sym24_f8_x5 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    (sym24 F).f 8 ((x ∘ pi24) 5) = F.f 6 (x 4) := by simp
-/-- tau of the mirror is sigma. -/
-theorem sym24_f6_x0 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    (sym24 F).f 6 ((x ∘ pi24) 0) = F.f 8 (x 0) := by simp
-theorem sym24_f6_x4 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    (sym24 F).f 6 ((x ∘ pi24) 4) = F.f 8 (x 5) := by simp
-
 /-! ### Region maps -/
-
-/-- `BA4 -> A1 or A2` of the image (`A1` iff `tau <= 1`). -/
-theorem ba4_to_a {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} (h : BA4 x F) :
-    A1 (x ∘ pi24) (sym24 F) ∨ A2 (x ∘ pi24) (sym24 F) := by
-  obtain ⟨-, -, h4⟩ := h
-  unfold A1 A2
-  rw [oblX0_comp_pi24_5, sym24_f8_x0, sym24_f8_x5]
-  rcases le_or_gt (F.f 6 (x 0)) (F.f 6 (x 4)) with ht | ht
-  · exact Or.inl ⟨h4, ht⟩
-  · exact Or.inr ⟨h4, ht⟩
-
-/-- `CA -> A1` of the image. -/
-theorem ca_to_a1 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} (h : CA x F) :
-    A1 (x ∘ pi24) (sym24 F) := by
-  obtain ⟨-, -, h4, ht⟩ := h
-  unfold A1
-  rw [oblX0_comp_pi24_5, sym24_f8_x0, sym24_f8_x5]
-  exact ⟨h4, ht⟩
-
-/-- `CA2 -> A2` of the image. -/
-theorem ca2_to_a2 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} (h : CA2 x F) :
-    A2 (x ∘ pi24) (sym24 F) := by
-  obtain ⟨-, -, h4, ht⟩ := h
-  unfold A2
-  rw [oblX0_comp_pi24_5, sym24_f8_x0, sym24_f8_x5]
-  exact ⟨h4, ht⟩
-
-/-- `C_flip`: `a5 < 1`, `sigma >= 1`, `a4 < 1`, `tau < 1` (the part of `CB` and `CC` with `a4 < 1`, `tau < 1`). -/
-def CFlip (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
-  oblX0 x 5 < 1 ∧ F.f 8 (x 5) ≤ F.f 8 (x 0) ∧ oblX0 x 4 < 1 ∧ F.f 6 (x 0) < F.f 6 (x 4)
-
-theorem cb_a4lt_cflip {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} (h : CB x F) (h4 : oblX0 x 4 < 1) :
-    CFlip x F := ⟨h.1, h.2.1, h4, h.2.2.2.2⟩
-
-theorem cc_tau_cflip {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} (h : CC x F) (h4 : oblX0 x 4 < 1)
-    (ht : F.f 6 (x 0) < F.f 6 (x 4)) : CFlip x F := ⟨h.1, h.2.1, h4, ht⟩
-
-/-- `CFlip -> BRest` of the image. -/
-theorem cflip_to_brest {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} (h : CFlip x F) :
-    BRest (x ∘ pi24) (sym24 F) := by
-  obtain ⟨h5, hs, h4, ht⟩ := h
-  unfold BRest
-  simp only [oblX0_comp_pi24_5, oblX0_comp_pi24_4, sym24_f8_x0, sym24_f8_x5, sym24_f6_x0, sym24_f6_x4]
-  exact ⟨h4, ht, h5.le, fun hq => absurd hq.2 (not_lt.mpr hs)⟩
-
-/-- `WallA4C` (`a5 < 1`, `σ ≥ 1`, `a4 = 1`) maps under `pi24` into `WallA5` with `a4 < 1` and `τ ≥ 1`. -/
-theorem wallA4C_to_wallA5 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x}
-    (h5 : oblX0 x 5 < 1) (hs : F.f 8 (x 5) ≤ F.f 8 (x 0)) (h4 : oblX0 x 4 = 1) :
-    WallA5 (x ∘ pi24) ∧ oblX0 (x ∘ pi24) 4 < 1 ∧
-      (sym24 F).f 6 ((x ∘ pi24) 4) ≤ (sym24 F).f 6 ((x ∘ pi24) 0) := by
-  unfold WallA5
-  simp only [oblX0_comp_pi24_5, oblX0_comp_pi24_4, sym24_f6_x0, sym24_f6_x4]
-  exact ⟨h4, h5, hs⟩
-
-/-- `WallA5` (`a5 = 1`) with `a4 > 1` maps under `pi24` into `A1` or `A2` (with `a4 = 1`). -/
-theorem wallA5_a4gt_to_a {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x}
-    (_h5 : oblX0 x 5 = 1) (h4 : 1 < oblX0 x 4) :
-    A1 (x ∘ pi24) (sym24 F) ∨ A2 (x ∘ pi24) (sym24 F) := by
-  unfold A1 A2
-  simp only [oblX0_comp_pi24_5, sym24_f8_x0, sym24_f8_x5]
-  rcases le_or_gt (F.f 6 (x 0)) (F.f 6 (x 4)) with ht | ht
-  · exact Or.inl ⟨h4, ht⟩
-  · exact Or.inr ⟨h4, ht⟩
 
 end Minimality.T24.Reg

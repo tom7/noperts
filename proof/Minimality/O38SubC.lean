@@ -14,6 +14,7 @@ open Minimality.H24K.SAT (OB1)
 open Minimality.T24.Corner Minimality.B17P012 Minimality.B17 Minimality.B17S8 Minimality.B17S9
 open Minimality.ChainAssembly Minimality.B17Asm Minimality.B17Red Minimality.T24.HC Minimality.B17Bridge
 open Minimality.O38Pencil
+open Minimality.H38
 
 namespace Minimality.O38SubC
 
@@ -143,11 +144,11 @@ theorem lexT (t : Fin 9) (b d1 : ℝ³) : LP F b d1 (F.N t) t ∨ LN F b d1 (F.N
     · exact Or.inl (lp_tie F h h')
   · exact Or.inl (lp_pos F h)
 
-theorem tilt_false {s t : ℝ} (hF : B17Facts x F s t) {h : ℝ} (hI : In1 x h)
+theorem tilt_false {s t : ℝ} (hF : H38Facts x F s t) {h : ℝ} (hI : In1 x h)
     (hH : Yf x 5 0 * h + Yf x 5 1 + Yf x 5 2 = 1)
     (hF2 : Fv F 2 h < 0) (hF6 : 0 < Fv F 6 h) (hF3 : Fv F 3 h = 0)
     (T : ℝ³) (h1 : 0 < ⟪x 5 - x 2, T⟫) (h2 : 0 < ⟪x 2 - x 6, T⟫) (h3 : ⟪F.N 3, T⟫ < 0) : False := by
-  have hnl := facts_hnl hF
+  have hnl := h38_hnl hF
   obtain ⟨v0, v2, v6⟩ := dz_vals F h
   have z3 := dz3_gt F hI
   have p7 : 0 < Fv F 7 h := F7_pos F hF hI
@@ -233,7 +234,7 @@ section subc
 variable (F : S0xFac 9 s0x_S24 x)
 include F
 
-theorem subC_Q {s t : ℝ} (hF : B17Facts x F s t) (hI : In1 x (Hh x))
+theorem subC_Q {s t : ℝ} (hF : H38Facts x F s t) (hI : In1 x (Hh x))
     (hH : Yf x 5 0 * Hh x + Yf x 5 1 + Yf x 5 2 = 1)
     (hF2 : Fv F 2 (Hh x) < 0) (hF6 : 0 < Fv F 6 (Hh x)) (hF3 : Fv F 3 (Hh x) = 0) :
     ∃ u v : ℝ, 0 ≤ u ∧ 0 ≤ v ∧ F.N 3 = u • (x 5 - x 2) + v • (x 2 - x 6) := by
@@ -277,15 +278,13 @@ theorem subC_Q {s t : ℝ} (hF : B17Facts x F s t) (hI : In1 x (Hh x))
     exact hlt
   exact ⟨u, v, huv.1, huv.2, hQ⟩
 
-theorem subC_ME {s t : ℝ} (hF : B17Facts x F s t) {u v : ℝ} (hv : 0 ≤ v)
+theorem subC_ME {s t : ℝ} (hF : H38Facts x F s t) {u v : ℝ} (hv : 0 ≤ v)
     (hQ : F.N 3 = u • (x 5 - x 2) + v • (x 2 - x 6)) :
     ⟪x 4 - x 0, x 2 - x 0⟫ ≤ 0 ∧ ⟪x 4 - x 0, x 5 - x 0⟫ ≤ 0 := by
-  have hCR := facts_dom hF
+  have hCR := h38_dom hF
   have hO : OB1 x := hCR.1
   have hinj := Minimality.H24.SAT.inj_of_fac F
-  have hF' := hF
-  unfold B17Facts at hF'
-  obtain ⟨-, hbox, -, -, -, -, -, -, hup, -, hws, -, -⟩ := hF'
+  have hws : 0 < ⟪F.N 3, Wn x⟫ ∧ ⟪F.N 8, Wn x⟫ ≤ 0 := ⟨hF.ws3, hF.ws⟩
   have hWne : Wn x ≠ 0 := by
     intro h; have := hws.1; rw [h, inner_zero_right] at this; exact lt_irrefl _ this
   have hEne : x 2 - x 0 ≠ 0 := sub_ne_zero.2 (hinj.ne (by decide))
@@ -298,9 +297,7 @@ theorem subC_ME {s t : ℝ} (hF : B17Facts x F s t) {u v : ℝ} (hv : 0 ≤ v)
     rw [real_inner_comm, F.inner_sub, F.zero 2 2 (by decide), F.zero 2 0 (by decide)]; ring
   have hWN2 : ⟪Wn x, F.N 2⟫ = 0 := by
     rw [real_inner_comm, inner_Wn F 2, n2_V025_zero F, mul_zero]
-  have hMW : ⟪x 4 - x 0, Wn x⟫ ≤ 0 := by
-    obtain ⟨-, -, -, h40, -, -⟩ := wsign_depths F hCR hbox hup
-    rw [inner_sub_left]; linarith
+  have hMW : ⟪x 4 - x 0, Wn x⟫ ≤ 0 := hF.mW
   have hMQ : ⟪x 4 - x 0, F.N 3⟫ = 0 := by
     rw [real_inner_comm, F.inner_sub, F.zero 3 4 (by decide), F.zero 3 0 (by decide)]; ring
   have hQE : ⟪F.N 3, x 2 - x 0⟫ < 0 := by
@@ -331,7 +328,7 @@ theorem subC_ME {s t : ℝ} (hF : B17Facts x F s t) {u v : ℝ} (hv : 0 ≤ v)
     linarith
   have hMN : ⟪x 4 - x 0, x 5 - x 0⟫ ≤ 0 := by
     have key := orth3_inner (x 2 - x 0) (Wn x) (F.N 2) (x 4 - x 0) (x 5 - x 0) hEne hWne hN2ne hEW hEN2 hWN2
-    have nE : 0 < ⟪x 5 - x 0, x 2 - x 0⟫ := by rw [real_inner_comm]; exact facts_hb2 hF
+    have nE : 0 < ⟪x 5 - x 0, x 2 - x 0⟫ := by rw [real_inner_comm]; exact h38_hb2 hF
     have nW : 0 < ⟪x 5 - x 0, Wn x⟫ := by
       rw [NW_eq F hO]; exact mul_pos (yf52_pos' F) hWW
     have nN2 : ⟪x 5 - x 0, F.N 2⟫ = 0 := by
@@ -346,8 +343,9 @@ theorem subC_ME {s t : ℝ} (hF : B17Facts x F s t) {u v : ℝ} (hv : 0 ≤ v)
     linarith
   exact ⟨hME, hMN⟩
 
-theorem subC_holds : SubC x F := by
-  intro s t hF hOpen h5 hF2 hF6 hF3
+theorem subC {s t : ℝ} (hF : H38Facts x F s t) (hOpen : Open38 x)
+    (h5 : R5 x < 1) (hF2 : Fv F 2 (Hh x) < 0) (hF6 : 0 < Fv F 6 (Hh x)) (hF3 : Fv F 3 (Hh x) = 0) :
+    1 ≤ t ∧ ⟪x 4 - x 0, x 2 - x 0⟫ ≤ 0 := by
   have hI := In1_Hh F hF h5
   obtain ⟨hd, -, -⟩ := yf_pos' F 5 (by decide)
   have hH := Hh_eq hd
@@ -355,14 +353,17 @@ theorem subC_holds : SubC x F := by
   obtain ⟨hME, hMN⟩ := subC_ME F hF hv hQ
   refine ⟨?_, hME⟩
   have e : x 3 - x 5 = s • (x 4 - x 0) + (t - 1) • (x 5 - x 0) := by
-    rw [show x 3 - x 5 = (x 3 - x 0) - (x 5 - x 0) by abel, facts_hx3 hF]; module
+    rw [show x 3 - x 5 = (x 3 - x 0) - (x 5 - x 0) by abel, h38_hx3 hF]; module
   have hop := hOpen.2
   rw [e, inner_add_left, real_inner_smul_left, real_inner_smul_left] at hop
   have hNN := inner_F5_pos F
-  have hs := facts_hs hF
+  have hs := h38_hs hF
   by_contra hlt
   push Not at hlt
   nlinarith [mul_nonneg hs.le (neg_nonneg.2 hMN), mul_pos hNN (sub_pos.2 hlt)]
+
+theorem subC_holds : SubC x F :=
+  fun hF hOpen h5 hF2 hF6 hF3 => subC F (h38Facts_of_b17 hF) hOpen h5 hF2 hF6 hF3
 
 /-- `open38_reduce` with `SubC` discharged. -/
 theorem open38_reduce' (sA : SubA x F) (sB : SubB x F) {s t : ℝ} (hF : B17Facts x F s t)
@@ -377,7 +378,7 @@ theorem open38_reduce_full {s t : ℝ} (hF : B17Facts x F s t) (hO : Open38 x) :
     1 ≤ R5 x ∨ (chi x < 0 ∧ 0 ≤ Fv F 2 (Hh x)) ∨
       (Yf x 3 1 = 1 ∧ Yf x 5 1 < 1 ∧ omega3 x < 1 ∧ gI x ≤ gK x ∧ Fv F 6 (Hh x) ≤ 0) ∨
       (1 ≤ t ∧ Fv F 3 (Hh x) = 0 ∧ ⟪x 4 - x 0, x 2 - x 0⟫ ≤ 0) :=
-  open38_reduce' F (subA_holds F) (fun hF' h5 h6 => subB_holds' F hF' h5 h6) hF hO
+  open38_reduce' F (subA_holds F) (fun hF' h5 h6 => subB_holds' F (h38Facts_of_b17 hF') h5 h6) hF hO
 
 end subc
 

@@ -1,5 +1,6 @@
 module
 
+public import Minimality.SATBlocks
 public import Minimality.Type29.KSAT.DataK1aOB
 public import Minimality.Type29.KSAT.NfZB
 public import Minimality.Type29.KSAT.K1CornerOB
@@ -24,34 +25,34 @@ open Minimality.H29.SAT Minimality.H29T.SAT Minimality.H29K1
 def allDK1aOB (n : Nat) : Bool := rowKs unitsK1aB clausesOB chunksK1aOB n
 
 /-- Chunk 0 of core K1aOB: all rows pass. -/
-theorem chkK1aOB0 : (rowsK1aOB0.all allDK1aOB) = true := by decide +kernel
+theorem chkK1aOB0 : (rowsK1aOB0.all allDK1aOB) = true := by decide_blocks
 
 /-- Chunk 1 of core K1aOB: all rows pass. -/
-theorem chkK1aOB1 : (rowsK1aOB1.all allDK1aOB) = true := by decide +kernel
+theorem chkK1aOB1 : (rowsK1aOB1.all allDK1aOB) = true := by decide_blocks
 
 /-- Chunk 2 of core K1aOB: all rows pass. -/
-theorem chkK1aOB2 : (rowsK1aOB2.all allDK1aOB) = true := by decide +kernel
+theorem chkK1aOB2 : (rowsK1aOB2.all allDK1aOB) = true := by decide_blocks
 
 /-- Chunk 3 of core K1aOB: all rows pass. -/
-theorem chkK1aOB3 : (rowsK1aOB3.all allDK1aOB) = true := by decide +kernel
+theorem chkK1aOB3 : (rowsK1aOB3.all allDK1aOB) = true := by decide_blocks
 
 /-- Chunk 4 of core K1aOB: all rows pass. -/
-theorem chkK1aOB4 : (rowsK1aOB4.all allDK1aOB) = true := by decide +kernel
+theorem chkK1aOB4 : (rowsK1aOB4.all allDK1aOB) = true := by decide_blocks
 
 /-- Chunk 5 of core K1aOB: all rows pass. -/
-theorem chkK1aOB5 : (rowsK1aOB5.all allDK1aOB) = true := by decide +kernel
+theorem chkK1aOB5 : (rowsK1aOB5.all allDK1aOB) = true := by decide_blocks
 
 /-- Chunk 6 of core K1aOB: all rows pass. -/
-theorem chkK1aOB6 : (rowsK1aOB6.all allDK1aOB) = true := by decide +kernel
+theorem chkK1aOB6 : (rowsK1aOB6.all allDK1aOB) = true := by decide_blocks
 
 /-- Chunk 7 of core K1aOB: all rows pass. -/
-theorem chkK1aOB7 : (rowsK1aOB7.all allDK1aOB) = true := by decide +kernel
+theorem chkK1aOB7 : (rowsK1aOB7.all allDK1aOB) = true := by decide_blocks
 
 /-- Chunk 8 of core K1aOB: all rows pass. -/
-theorem chkK1aOB8 : (rowsK1aOB8.all allDK1aOB) = true := by decide +kernel
+theorem chkK1aOB8 : (rowsK1aOB8.all allDK1aOB) = true := by decide_blocks
 
 /-- Chunk 9 of core K1aOB: all rows pass. -/
-theorem chkK1aOB9 : (rowsK1aOB9.all allDK1aOB) = true := by decide +kernel
+theorem chkK1aOB9 : (rowsK1aOB9.all allDK1aOB) = true := by decide_blocks
 
 /-- Every row of core K1aOB passes the check. -/
 theorem allOKK1aOB : ∀ ch ∈ rowsK1aOB, ∀ n ∈ ch, allDK1aOB n = true := by

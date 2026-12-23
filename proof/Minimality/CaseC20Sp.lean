@@ -1,5 +1,6 @@
 module
 
+public import Minimality.CaseC20Core
 public import Minimality.CaseC20Leaves
 
 @[expose] public section

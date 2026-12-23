@@ -1,7 +1,11 @@
 module
 
-public import Minimality.Type16SAT.SSplit
-public import Minimality.Type16SAT.Top
+public import MathlibSubset
+public import Minimality.Type16SAT.KRel
+public import Minimality.Type16SAT.RuleA
+public import Minimality.Type16SAT.TLink
+public import Minimality.Type16SAT.TRule
+public import Minimality.Type16SAT.Tll
 
 @[expose] public section
 
@@ -37,7 +41,7 @@ open Minimality Minimality.H21 Minimality.H29.SAT Minimality.H16.SAT
 def nmOfW (chunks : List (List W)) (i : Nat) : LitW :=
   match i with
   | 0 => ltrueW
-  | j + 1 => (true, Minimality.H16.SAT.lget (Minimality.H16.SAT.lget chunks (j / 200) []) (j % 200) (W.base V.tru))
+  | j + 1 => (true, Minimality.SATRow.lget (Minimality.SATRow.lget chunks (j / 200) []) (j % 200) (W.base V.tru))
 
 /-- The literal of a code `2 i + (1 if negative)`. -/
 def litOfCW (chunks : List (List W)) (c : Nat) : LitW :=
@@ -138,10 +142,6 @@ def rowWc (U : List LitW) (fam : Nat) (p : List Nat) (cl : List LitW) : Bool :=
   ((fam == 38 && chk38 (p.getD 1 0) (p.getD 2 0) (p.getD 3 0) (p.getD 4 0) (p.getD 5 0) (p.getD 6 0) (p.getD 7 0) cl) ||
   (fam == 39 && chk39 (p.getD 1 0) (p.getD 2 0) (p.getD 3 0) (tfailVarOf cl (p.getD 1 0) (p.getD 2 0) (p.getD 3 0)) cl)
   )))))))))))))))
-
-/-- The check of a packed row. -/
-def rowW (U : List LitW) (chunks : List (List W)) (n : Nat) : Bool :=
-  rowWc U (Minimality.H16.SAT.decRow n).1 (Minimality.H16.SAT.decRow n).2.1 ((Minimality.H16.SAT.decRow n).2.2.map (litOfCW chunks))
 
 variable {x : Fin 7 → ℝ³}
 

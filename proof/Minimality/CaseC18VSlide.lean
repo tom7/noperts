@@ -1,7 +1,6 @@
 module
 
-public import Minimality.SlideRim
-public import Minimality.CaseC18Reduce
+public import Minimality.CaseC20NR
 
 @[expose] public section
 

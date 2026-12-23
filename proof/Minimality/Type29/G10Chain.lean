@@ -238,7 +238,6 @@ alias G10.Stub.G_pos := G10.P_S1.G_pos
 alias G10.Stub.G_id := G10.P_S1.G_id
 alias G10.Stub.M_pos := G10.P_S1.M_pos
 alias G10.Stub.M_lb := G10.P_S1.M_lb
-alias G10.Stub.N_ub := G10.P_S1.N_ub
 alias G10.Stub.r_le_y := G10.P_S1.r_le_y
 alias G10.Stub.transv_pos := G10.P_S1.transv_pos
 alias G10.Stub.alpha_up := G10.P_S1.alpha_up
@@ -564,7 +563,6 @@ end G10.P_S2
 
 alias G10.Stub.eq2a := G10.P_S2.eq2a
 alias G10.Stub.eq2b := G10.P_S2.eq2b
-alias G10.Stub.eq3 := G10.P_S2.eq3
 alias G10.Stub.eq4 := G10.P_S2.eq4
 alias G10.Stub.eq5 := G10.P_S2.eq5
 alias G10.Stub.kR_gt_h := G10.P_S2.kR_gt_h
@@ -1121,12 +1119,9 @@ end claims
 
 end G10.P_S3
 
-alias G10.Stub.eq9 := G10.P_S3.eq9
 alias G10.Stub.eq10 := G10.P_S3.eq10
-alias G10.Stub.eq11 := G10.P_S3.eq11
 alias G10.Stub.eq12 := G10.P_S3.eq12
 alias G10.Stub.eq13 := G10.P_S3.eq13
-alias G10.Stub.eq14 := G10.P_S3.eq14
 alias G10.Stub.eq15 := G10.P_S3.eq15
 alias G10.Stub.eq18 := G10.P_S3.eq18
 
@@ -1188,7 +1183,6 @@ theorem eq16 (H : Hyp P) :
       linarith [hW]
     nlinarith
   linarith
-
 
 theorem hj1 (H : Hyp P) : 1 < P.j := by
   have hy := Stub.y_lt1 H
@@ -1294,7 +1288,6 @@ theorem Kv_le (H : Hyp P) : P.K_ / P.v ≤ P.k * P.S / (P.m * P.D) := by
   have : P.K_ * (P.m * P.D) * (P.m + P.n) ≤ P.k * P.S * P.v * (P.m + P.n) := by
     linarith [mul_le_mul_of_nonneg_left hK hmD.le, mul_le_mul_of_nonneg_left hX hS.le]
   exact le_of_mul_le_mul_right this hmn
-
 
 theorem GQ_le (H : Hyp P) : P.G * (P.K_ / P.v - P.zeta) ≤ P.k * P.S - P.m * P.D := by
   have hl := H.hl0
@@ -1446,7 +1439,6 @@ theorem n_lt_z (H : Hyp P) : P.n < P.z ∧ P.n * P.S < P.z := by
 end
 end G10.P_S4
 
-alias G10.Stub.eq16 := G10.P_S4.eq16
 alias G10.Stub.eq17 := G10.P_S4.eq17
 alias G10.Stub.n_lt_z := G10.P_S4.n_lt_z
 
@@ -1590,7 +1582,6 @@ theorem pr_T (k m z y T l D S : ℝ) (hz0 : 0 < z) (hz : z ≤ 1 / 10) (hk1 : k 
     linarith [mul_le_mul_of_nonneg_left hy.le hk0'.le]
   nlinarith [mul_le_mul_of_nonneg_left h1 hT0.le, mul_pos hz0 (sq_pos_of_pos hk0')]
 
-
 theorem pr_th (k θ z y D Sg : ℝ) (hk0 : 0 < k) (hk1 : k < 1) (hθ0 : 0 ≤ θ) (hθ1 : θ ≤ 1)
     (hz0 : 0 < z) (hz : z ≤ 1 / 10) (hD : D = k * (1 - θ * (1 - z)))
     (hS : Sg = (1 - θ + 2 * θ * z) ^ 2 / 4) (h : k * y - k * θ * (1 - z) ≤ k * D * Sg)
@@ -1679,7 +1670,6 @@ theorem pr_ratio (k m l y n z : ℝ) (hn : n = 1 - k) (hz0 : 0 < z) (hz : z ≤ 
         have := mul_le_mul_of_nonneg_left hQ hz0.le
         nlinarith [mul_pos hk0 hy0]
       nlinarith [mul_pos hk0 hy0]
-
 
 theorem pr_v (v r l y T p ζ δ B0 : ℝ) (hp : p = T * v) (hv0 : 0 ≤ v) (hp0 : 0 ≤ p) (hζ : 0 ≤ ζ)
     (hr0 : 0 < r) (hδ : 0 < δ) (hB0 : 0 < B0) (hry : r ≤ y) (hT1 : T < 1)
@@ -1916,7 +1906,6 @@ alias G10.Stub3.a_n := G10.P_S5.a_n
 alias G10.Stub3.a_th := G10.P_S5.a_th
 alias G10.Stub3.a_ratio := G10.P_S5.a_ratio
 alias G10.Stub3.a_T := G10.P_S5.a_T
-alias G10.Stub3.a_v := G10.P_S5.a_v
 alias G10.Stub3.a_p := G10.P_S5.a_p
 
 namespace G10.P_S6

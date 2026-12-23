@@ -1,10 +1,7 @@
 module
 
-public import Minimality.FootView126
-public import Minimality.Wire60
+public import MathlibSubset
 public import Minimality.Res236K
-public import Minimality.K3Common
-public import Minimality.U36g
 
 @[expose] public section
 
@@ -64,10 +61,6 @@ theorem p3_pos (F : S0xFac 9 s0x_S24 x) : 0 < oblX0 x 3 :=
   (M4.type24OfFac F).X0_pos (v := 3) (by decide)
 
 /-! ### N3 and the K3 / Alt-B identities -/
-
-/-- the depth pattern `(4, 5)` below `min 1 (h3)` (Alt-A, the residual). -/
-def AltA (x : Fin 7 → ℝ³) : Prop :=
-  h126 x 4 < min 1 (h126 x 3) ∧ h126 x 5 < min 1 (h126 x 3)
 
 theorem det_Gm_pos (F : S0xFac 9 s0x_S24 x) : 0 < (Gm x).det := by
   have hE := frameE_det_ne_of_fac F

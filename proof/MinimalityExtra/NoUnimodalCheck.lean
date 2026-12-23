@@ -1,6 +1,6 @@
 module
 
-public import Mathlib
+public import MathlibSubset
 
 /-!
 # No unimodal view: the checker and its soundness

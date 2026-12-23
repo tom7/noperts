@@ -1,6 +1,7 @@
 module
 
-public import Minimality.CaseC18Step4
+public import Mathlib.Analysis.Convex.KreinMilman
+public import Minimality.CaseC18Reduce
 
 @[expose] public section
 

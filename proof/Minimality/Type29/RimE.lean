@@ -1,6 +1,7 @@
 module
 
-public import Minimality.Type29.PRows
+public import MathlibSubset
+public import Minimality.Type29.RimX
 
 /-!
 # Type 29: the rim 01465 at the edge 12
@@ -21,7 +22,7 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
 open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
-open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.ArcView
+open Minimality.H29.RimCerts
 
 namespace Minimality.H29.RimE
 open Minimality.H29.Edge34 Minimality.H29.RimX

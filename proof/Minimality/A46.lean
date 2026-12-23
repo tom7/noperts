@@ -1,12 +1,8 @@
 module
 
+public import MathlibSubset
 public import Minimality.A635
-public import Minimality.A8
-public import Minimality.Lem256
-public import Minimality.B17S5
-public import Minimality.O38Pencil
-public import Minimality.LC126Red
-public import Minimality.ResidueRows
+public import Minimality.Edge02
 
 @[expose] public section
 

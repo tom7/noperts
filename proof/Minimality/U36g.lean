@@ -1,7 +1,9 @@
 module
 
-public import Minimality.U36f
+public import MathlibSubset
+public import Minimality.A585
 public import Minimality.Cell2Corner
+public import Minimality.U36f
 
 @[expose] public section
 

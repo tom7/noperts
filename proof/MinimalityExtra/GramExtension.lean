@@ -1,6 +1,6 @@
 module
 
-public import Mathlib
+public import MathlibSubset
 public import MinimalityExtra
 
 /-!
@@ -45,14 +45,16 @@ theorem exists_pd_completion (a b c p q : ℝ) (ha : 0 < a) (hD : c ^ 2 < a * b)
     have h2 : 0 ≤ ((a * b - c ^ 2) / a) * (x 1 + ((a * q - c * p) / (a * b - c ^ 2)) * x 2) ^ 2 := by
       positivity
     have h3 : 0 ≤ (x 2) ^ 2 := sq_nonneg _
-    have e3 : x 2 = 0 := by nlinarith
+    have e3 : x 2 = 0 :=
+      (pow_eq_zero_iff two_ne_zero).1 (le_antisymm (by linarith only [hneg, h1, h2]) h3)
     have e2 : x 1 = 0 := by
-      have : ((a * b - c ^ 2) / a) * (x 1 + ((a * q - c * p) / (a * b - c ^ 2)) * x 2) ^ 2 = 0 := by
-        nlinarith
+      have : ((a * b - c ^ 2) / a) * (x 1 + ((a * q - c * p) / (a * b - c ^ 2)) * x 2) ^ 2 = 0 :=
+        le_antisymm (by linarith only [hneg, h1, h3]) h2
       rw [e3] at this
       simpa [ha.ne', hD'.ne'] using this
     have e1 : x 0 = 0 := by
-      have : a * (x 0 + (c * x 1 + p * x 2) / a) ^ 2 = 0 := by nlinarith
+      have : a * (x 0 + (c * x 1 + p * x 2) / a) ^ 2 = 0 :=
+        le_antisymm (by linarith only [hneg, h2, h3]) h1
       rw [e3, e2] at this
       simpa [ha.ne'] using this
     apply hx
@@ -102,7 +104,8 @@ theorem gram_necessary (u1 u2 w1 w2 : Fin 3 → ℝ) (hli : LinearIndependent �
   rw [Matrix.mulVec_sub, Matrix.mulVec_smul, Matrix.mulVec_smul, h1, h2] at key
   simp only [sub_dotProduct, dotProduct_sub, smul_dotProduct, dotProduct_smul, smul_eq_mul, e1, e2,
     e3, e4] at key
-  nlinarith
+  have h : 0 < a * (a * b - c ^ 2) := by linear_combination key
+  linarith only [pos_of_mul_pos_right h ha.le]
 
 
 /-- Sufficiency direction. -/
@@ -182,7 +185,7 @@ theorem one_view_sufficient (u w : Fin 3 → ℝ) (hu : u ≠ 0) (hs0 : 0 < w �
         simp
         subst hud
         have hne := huu.ne'
-        have hne2 : u 0 ^ 2 + u 1 ^ 2 + u 2 ^ 2 ≠ 0 := by intro h; apply hne; nlinarith
+        have hne2 : u 0 ^ 2 + u 1 ^ 2 + u 2 ^ 2 ≠ 0 := by intro h; apply hne; linear_combination h
         field_simp
         ring
       rw [hQ]
@@ -205,8 +208,12 @@ theorem one_view_sufficient (u w : Fin 3 → ℝ) (hu : u ≠ 0) (hs0 : 0 < w �
       · have : 0 < (x 0 - t * u 0) ^ 2 + (x 1 - t * u 1) ^ 2 + (x 2 - t * u 2) ^ 2 := by
           by_contra hc
           apply hy
-          refine ⟨?_, ?_, ?_⟩ <;> nlinarith [sq_nonneg (x 0 - t * u 0), sq_nonneg (x 1 - t * u 1),
-            sq_nonneg (x 2 - t * u 2)]
+          have s0 := sq_nonneg (x 0 - t * u 0)
+          have s1 := sq_nonneg (x 1 - t * u 1)
+          have s2 := sq_nonneg (x 2 - t * u 2)
+          refine ⟨?_, ?_, ?_⟩ <;>
+            exact (pow_eq_zero_iff two_ne_zero).1
+              (le_antisymm (by linarith only [hc, s0, s1, s2]) (sq_nonneg _))
         linarith
   · ext i
     fin_cases i <;> (simp [Matrix.mulVec, dotProduct, Fin.sum_univ_three]; field_simp; rw [hsd, hud]; ring)

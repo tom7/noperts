@@ -1,8 +1,10 @@
 module
 
+public import MathlibSubset
+public import Minimality.Type29.KSAT.ChkZB
 public import Minimality.Type29.KSAT.LinkZB
 public import Minimality.Type29.KSAT.NfZA
-public import Minimality.Type29.TSAT.FinalBoundary
+public import Minimality.Type29SAT.Nf
 
 @[expose] public section
 

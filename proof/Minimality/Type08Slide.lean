@@ -1,7 +1,8 @@
 module
 
+public import Minimality.QuadFacets
 public import Minimality.SlideDS
-public import Minimality.Type08
+public import Minimality.Type08T4
 
 @[expose] public section
 

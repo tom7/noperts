@@ -1,6 +1,6 @@
 module
 
-public import Minimality.Type21F1
+public import Minimality.Type21Cover
 
 @[expose] public section
 

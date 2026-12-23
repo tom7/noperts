@@ -23,12 +23,12 @@ theorem k0g2r_psi_le1 (p r b g a : ℝ) (hg : 0 < g) (ha : 1 ≤ a) (hb1 : b ≤
     (1 - p) * (a - p) * (b + g - 1) - a * r * (g - r) ≤ 0 := by
   have hap : 0 ≤ a - p := by
     have h : g * (a - p) = (a - 1) * (g * p - a * r) + a * ((a - 1) * r - g * (p - 1)) := by ring
-    have : 0 ≤ g * (a - p) := by rw [h]; nlinarith [mul_nonneg (sub_nonneg.2 ha) (sub_nonneg.2 B1), mul_nonneg (by linarith : (0:ℝ) ≤ a) (sub_nonneg.2 Y)]
+    have : 0 ≤ g * (a - p) := by rw [h]; nlinarith only [mul_nonneg (sub_nonneg.2 ha) (sub_nonneg.2 B1), mul_nonneg (by linarith : (0:ℝ) ≤ a) (sub_nonneg.2 Y)]
     exact nonneg_of_mul_nonneg_right this hg
   have key : (1 - p) * (a - p) * (b + g - 1) - a * r * (g - r) =
       -((a - p) * ((b + g - 1) * p + g * r - g)) - (1 - b) * (a - p) - r * (g * p - a * r) := by ring
   rw [key]
-  nlinarith [mul_nonneg hap (sub_nonneg.2 l1), mul_nonneg (sub_nonneg.2 hb1) hap, mul_nonneg hr (sub_nonneg.2 B1)]
+  nlinarith only [mul_nonneg hap (sub_nonneg.2 l1), mul_nonneg (sub_nonneg.2 hb1) hap, mul_nonneg hr (sub_nonneg.2 B1)]
 
 /-- `b > 1` branch: degree-2 certificate with slacks LB = g p - a r, LY = (a-1) r - g (p-1),
 L2 = u0 p + e (r - 1) (u0 = b (t-1), e = t b - 1). -/
@@ -43,16 +43,16 @@ theorem k0g2r_psi_gt1 (p r b g s t : ℝ) (hg : 0 < g) (hs1 : 1 < s) (ht1 : 1 < 
   rw [← ha] at B1 Y ⊢
   rw [← hu0, ← he] at l2
   rw [← hc]
-  have hu : 0 < u0 := by rw [hu0]; nlinarith
-  have hee : 0 < e := by rw [he]; nlinarith
+  have hu : 0 < u0 := by rw [hu0]; nlinarith only [hb1, ht1]
+  have hee : 0 < e := by rw [he]; nlinarith only [hb1, ht1]
   have hc0 : 0 < c := by rw [hc]; linarith
-  have hae : e < a := by rw [he, ha]; nlinarith
-  have ha1 : 1 < a := by rw [ha]; nlinarith
+  have hae : e < a := by rw [he, ha]; nlinarith only [hb1, hs1]
+  have ha1 : 1 < a := by rw [ha]; nlinarith only [hb1, hs1, ht1]
   have hD : 0 < u0 * a + e * g := by positivity
-  have hDp : 0 < u0 * a + e * g - u0 := by nlinarith [mul_pos hu (sub_pos.2 ha1), mul_pos hee hg]
+  have hDp : 0 < u0 * a + e * g - u0 := by nlinarith only [mul_pos hu (sub_pos.2 ha1), mul_pos hee hg]
   have hca : 0 ≤ c * a - e * g := by
     have : c * a - e * g = (b - 1) * a + g * (a - e) := by rw [hc]; ring
-    rw [this]; nlinarith [mul_pos (sub_pos.2 hb1) (by linarith : (0:ℝ) < a), mul_pos hg (sub_pos.2 hae)]
+    rw [this]; nlinarith only [mul_pos (sub_pos.2 hb1) (by linarith : (0:ℝ) < a), mul_pos hg (sub_pos.2 hae)]
   have hbe : e = u0 + b - 1 := by rw [he, hu0]; ring
   obtain ⟨D, hDdef⟩ : ∃ D, D = u0 * a + e * g := ⟨_, rfl⟩
   obtain ⟨Dp, hDpdef⟩ : ∃ Dp, Dp = u0 * a + e * g - u0 := ⟨_, rfl⟩
@@ -101,10 +101,10 @@ theorem k0g2r_aux2 (a b c t e g u : ℝ) (hb : 0 < b) (hc : 0 < c) (hg : 0 < g) 
     (hu : u = b * (t - 1)) (h1 : a * c * t < (t - 1) * g * (1 - g)) (hh : 0 < 1 - g) : c * e ≤ u * g := by
   have h2 : b * (a * c * t) < b * ((t - 1) * g * (1 - g)) := mul_lt_mul_of_pos_left h1 hb
   have hbc : 0 < b * c := mul_pos hb hc
-  have h3 : c * e < c * (t * b) := by rw [he]; nlinarith
+  have h3 : c * e < c * (t * b) := by rw [he]; nlinarith only [hc]
   have h4 : c * (t * b) ≤ b * (a * c * t) := by
     have : 0 ≤ (a - 1) * (b * c * t) := mul_nonneg (sub_nonneg.2 ha1) (mul_pos hbc (by linarith)).le
-    nlinarith
+    nlinarith only [this]
   have h5 : b * ((t - 1) * g * (1 - g)) ≤ u * g := by
     have : u * g - b * ((t - 1) * g * (1 - g)) = b * (t - 1) * g * g := by rw [hu]; ring
     have : 0 ≤ b * (t - 1) * g * g := by positivity
@@ -131,12 +131,12 @@ theorem k0g2r_l12 (p q r b g s t : ℝ) (hb : 0 < b) (hg : 0 < g) (hs1 : 1 < s) 
   obtain ⟨e, he⟩ : ∃ e, e = t * b - 1 := ⟨_, rfl⟩
   rw [← hu] at M2 ⊢
   rw [← he]
-  have hu0 : 0 < u := by rw [hu]; nlinarith
+  have hu0 : 0 < u := by rw [hu]; nlinarith only [ht1, htb]
   have he0 : 0 ≤ e := by rw [he]; linarith
   have hea : 0 < a := by rw [ha]; positivity
-  have hae : e < a := by rw [he, ha, hm]; nlinarith
+  have hae : e < a := by rw [he, ha, hm]; nlinarith only [hb, hs1]
   have ha1 : 1 ≤ a := by
-    have : t * b < m * b := by nlinarith
+    have : t * b < m * b := by nlinarith only [hm, hs1, ht1, htb]
     rw [ha]; linarith
   have hee : e = u + b - 1 := by rw [he, hu]; ring
   have e1 : b * (c * p + g * r - g) = c * (b * (p + r - 1) - q * (a + g - 1)) + (b - 1) * (b * (1 - r) - q * (1 - g)) + q * (c * a + g * g - g) := by
@@ -149,13 +149,13 @@ theorem k0g2r_l12 (p q r b g s t : ℝ) (hb : 0 < b) (hg : 0 < g) (hs1 : 1 < s) 
   constructor
   · intro hb1
     by_cases hK : 0 ≤ c * a + g * g - g
-    · have : 0 ≤ b * (c * p + g * r - g) := by rw [e1]; nlinarith [mul_nonneg hq.le hK]
+    · have : 0 ≤ b * (c * p + g * r - g) := by rw [e1]; nlinarith only [M1, mul_nonneg hq.le hK]
       exact nonneg_of_mul_nonneg_right this hb
     · exfalso
       push Not at hK
       obtain ⟨K, hKd⟩ : ∃ K, K = c * a + g * g - g := ⟨_, rfl⟩
       rw [← hKd] at hK
-      have hh : 0 < 1 - g := by nlinarith [mul_pos hc hea]
+      have hh : 0 < 1 - g := by nlinarith only [hK, hKd, mul_pos hc hea]
       by_cases hX1 : 0 ≤ m * b * c + (t - 1) * K
       · have key : (-K) * (m - (t - 1) * p - m * q - m * r) + (m * b * c + (t - 1) * K) * (a - p) + (m * c * (g + a)) * (g - r)
             + m * (c * (b * (p + r - 1) - q * (a + g - 1)) + (b - 1) * (b * (1 - r) - q * (1 - g))) = m * (e + g) * K := by
@@ -199,7 +199,7 @@ theorem k0g2r_l12 (p q r b g s t : ℝ) (hb : 0 < b) (hg : 0 < g) (hs1 : 1 < s) 
         linarith
   · intro hb1
     by_cases hK : 0 ≤ u * a - (1 - g) * e
-    · have : 0 ≤ b * (u * p + e * (r - 1)) := by rw [e2]; nlinarith [mul_nonneg hq.le hK]
+    · have : 0 ≤ b * (u * p + e * (r - 1)) := by rw [e2]; nlinarith only [M2, mul_nonneg hq.le hK]
       exact nonneg_of_mul_nonneg_right this hb
     · exfalso
       push Not at hK
@@ -254,7 +254,7 @@ theorem k0g2r_M12 (p q r b g s t A C a4 : ℝ) (hA : 0 < A) (hC : 0 < C) (hb : 0
   have hc : 0 < b + g - 1 := by
     have h1 : 0 < (b + g - 1) * C := lt_of_lt_of_le (mul_pos hA ha0) hW
     by_contra hn; push Not at hn
-    nlinarith [mul_nonneg (neg_nonneg.2 hn) hC.le]
+    nlinarith only [h1, mul_nonneg (neg_nonneg.2 hn) hC.le]
   have hfin : ∀ (hU0 : 0 ≤ U) , (U = 0 ∨ (0 < U ∧ C * g * U ≤ A * (m * b) * (Dd + U))) := by
     intro hU0
     rcases hU0.eq_or_lt with h | h
@@ -277,27 +277,27 @@ theorem k0g2r_M12 (p q r b g s t A C a4 : ℝ) (hA : 0 < A) (hC : 0 < C) (hb : 0
       linarith
   have hU0 : 0 ≤ U := by
     have : 0 ≤ (a4 - 1) * Dd := mul_nonneg (by linarith) hDd.le
-    nlinarith
+    nlinarith only [ha4, this]
   refine ⟨hc, ?_, ?_⟩
   · rcases hfin hU0 with h | ⟨h, h2⟩
-    · rw [h]; nlinarith [mul_pos hc hDd]
+    · rw [h]; nlinarith only [mul_pos hc hDd]
     · have h3 : C * g * U ≤ (b + g - 1) * C * (Dd + U) := by
         have : A * (m * b) * (Dd + U) ≤ (b + g - 1) * C * (Dd + U) := mul_le_mul_of_nonneg_right hW (by linarith)
         linarith
-      have h4' : 0 ≤ C * ((b + g - 1) * (Dd + U) - g * U) := by nlinarith
+      have h4' : 0 ≤ C * ((b + g - 1) * (Dd + U) - g * U) := by nlinarith only [h3]
       have h5 := nonneg_of_mul_nonneg_right h4' hC
-      nlinarith
+      nlinarith only [h5]
   · rcases hfin hU0 with h | ⟨h, h2⟩
-    · rw [h]; nlinarith [mul_pos hb (sub_pos.2 ht1), hDd]
+    · rw [h]; nlinarith only [mul_pos hb (sub_pos.2 ht1), hDd]
     · have he0 : 0 ≤ t * b - 1 := by linarith
       have h3 : C * g * ((t * b - 1) * U) ≤ (t - 1) * g * C * b * (Dd + U) := by
         have h6 : (t * b - 1) * (C * g * U) ≤ (t * b - 1) * (A * (m * b) * (Dd + U)) := mul_le_mul_of_nonneg_left h2 he0
         have h7 : (m * (t * b - 1) * A) * (b * (Dd + U)) ≤ ((t - 1) * g * C) * (b * (Dd + U)) :=
           mul_le_mul_of_nonneg_right hU (by positivity)
-        nlinarith
-      have h4' : 0 ≤ C * g * ((t - 1) * b * Dd - (b - 1) * U) := by nlinarith
+        nlinarith only [h6, h7]
+      have h4' : 0 ≤ C * g * ((t - 1) * b * Dd - (b - 1) * U) := by nlinarith only [h3]
       have h5 := nonneg_of_mul_nonneg_right h4' (mul_pos hC hg)
-      nlinarith
+      nlinarith only [h5]
 
 end Minimality.T24.K0G2R
 open scoped RealInnerProductSpace

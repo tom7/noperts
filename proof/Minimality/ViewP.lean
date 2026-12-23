@@ -1,7 +1,8 @@
 module
 
+public import MathlibSubset
+public import Minimality.ChainAssembly
 public import Minimality.ViewA
-public import Minimality.Circle012Lex
 
 @[expose] public section
 
@@ -27,7 +28,7 @@ open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimality.T24.SAT
   Minimality.T24.Sym Minimality.Frame Minimality.T24.TailCerts Minimality.TailK2Close
   Minimality.FootView012 Minimality.FootView012b Minimality.CoverOB1 Minimality.T24.Corner
-  Minimality.RimCell Minimality.ChainAssembly Minimality.Circle012Lex
+  Minimality.RimCell Minimality.ChainAssembly
 
 /-- Orientation sign of `frameE x 1 0 2 6`: `+1` if `det > 0`, `-1` if `det < 0`. -/
 noncomputable def orientSign (x : Fin 7 → ℝ³) : ℝ :=

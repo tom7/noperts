@@ -43,6 +43,14 @@ theorem det_smul3 (k1 k2 k3 : ℝ) (u v w : V3) :
     V3.det (V3.smul k1 u) (V3.smul k2 v) (V3.smul k3 w) = k1 * k2 * k3 * V3.det u v w := by
   simp only [V3.det, V3.smul]; ring
 
+private theorem neg_one_div_mul_cancel_left {D : ℝ} (hD : D ≠ 0) (x : ℝ) :
+    (-1 / D) * (D * x) = -x := by
+  field_simp
+
+private theorem neg_one_div_mul_cancel_right {D : ℝ} (hD : D ≠ 0) (x : ℝ) :
+    (-1 / D) * (x * D) = -x := by
+  field_simp
+
 /-- (1) the generic division-free three-normal lemma, direction `eps * D < 0 -> cell`. -/
 theorem exists_w (N n1 n2 n3 : V3) (eps : ℝ) (heps : eps = 1 ∨ eps = -1)
     (h1 : 0 < eps * V3.det N n2 n3) (h2 : 0 < eps * V3.det n1 N n3)
@@ -469,36 +477,24 @@ lemma exists_w_of_det_ne_zero (N n1 n2 n3 n4 : V3) (hD : V3.det n1 n2 n3 ≠ 0)
     dsimp [β1, β2, β3, D]; field_simp; simp only [V3.dot, V3.cross, V3.det, W]; ring
   refine ⟨w, ?_, ?_, ?_, ?_, ?_⟩
   · rw [sm, dN]
-    have : (-1 / D) * (D * (β1 * y1 + β2 * y2 + β3 * y3)) = -(β1 * y1 + β2 * y2 + β3 * y3) := by
-      have hDD : D / D = 1 := div_self hD
-      calc (-1 / D) * (D * (β1 * y1 + β2 * y2 + β3 * y3))
-          = -(D / D) * (β1 * y1 + β2 * y2 + β3 * y3) := by ring
-        _ = -(β1 * y1 + β2 * y2 + β3 * y3) := by rw [hDD]; ring
+    have : (-1 / D) * (D * (β1 * y1 + β2 * y2 + β3 * y3)) = -(β1 * y1 + β2 * y2 + β3 * y3) :=
+      neg_one_div_mul_cancel_left hD _
     linarith
   · rw [sm, d1]
-    have : (-1 / D) * (y1 * D) = -y1 := by
-      have hDD : D / D = 1 := div_self hD
-      calc (-1 / D) * (y1 * D) = -(D / D) * y1 := by ring
-        _ = -y1 := by rw [hDD]; ring
+    have : (-1 / D) * (y1 * D) = -y1 :=
+      neg_one_div_mul_cancel_right hD _
     linarith
   · rw [sm, d2]
-    have : (-1 / D) * (y2 * D) = -y2 := by
-      have hDD : D / D = 1 := div_self hD
-      calc (-1 / D) * (y2 * D) = -(D / D) * y2 := by ring
-        _ = -y2 := by rw [hDD]; ring
+    have : (-1 / D) * (y2 * D) = -y2 :=
+      neg_one_div_mul_cancel_right hD _
     linarith
   · rw [sm, d3]
-    have : (-1 / D) * (y3 * D) = -y3 := by
-      have hDD : D / D = 1 := div_self hD
-      calc (-1 / D) * (y3 * D) = -(D / D) * y3 := by ring
-        _ = -y3 := by rw [hDD]; ring
+    have : (-1 / D) * (y3 * D) = -y3 :=
+      neg_one_div_mul_cancel_right hD _
     linarith
   · rw [sm, d4]
-    have : (-1 / D) * (D * (α1 * y1 + α2 * y2 + α3 * y3)) = -(α1 * y1 + α2 * y2 + α3 * y3) := by
-      have hDD : D / D = 1 := div_self hD
-      calc (-1 / D) * (D * (α1 * y1 + α2 * y2 + α3 * y3))
-          = -(D / D) * (α1 * y1 + α2 * y2 + α3 * y3) := by ring
-        _ = -(α1 * y1 + α2 * y2 + α3 * y3) := by rw [hDD]; ring
+    have : (-1 / D) * (D * (α1 * y1 + α2 * y2 + α3 * y3)) = -(α1 * y1 + α2 * y2 + α3 * y3) :=
+      neg_one_div_mul_cancel_left hD _
     linarith
 
 lemma zeroInConv4_swap23 {n1 n2 n3 n4 : V3} (h : ZeroInConv4 n1 n2 n3 n4) :

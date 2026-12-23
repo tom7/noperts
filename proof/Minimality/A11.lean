@@ -48,9 +48,6 @@ def CrownARgt1Strict : Prop :=
     Yf x 3 1 ≤ 1 → 1 < Yf x 3 2 → 0 ≤ ⟪F.N 3, C2E9.bE9 x⟫ → 0 < ⟪F.N 2, x 6 - x 3⟫ →
     ⟪x 2, C2E9.bE9 x⟫ < ⟪x 0, C2E9.bE9 x⟫ → C2Asm.CrownA x → False
 
-theorem strict_of_empty (h : CrownARgt1Empty) : CrownARgt1Strict :=
-  fun x F s t hCR hq hr hk h2 _ hA => h x F s t hCR hq hr hk h2 hA
-
 /-! ### Crown B is impossible when `p + q > 1` (the crown-B part of `C2Asm.cell2_ctx`, no box, no `gdet`) -/
 
 theorem crownB_false_pq (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hr : 1 < oblX6 x 3) (hq : oblX2 x 3 ≤ 1)
@@ -186,40 +183,9 @@ theorem boxL2_false (hS : CrownARgt1Strict) {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
   obtain ⟨hq, hk, h2, hA, hs⟩ := crown_data_of_rgt1 hCR hr
   exact hS x F s t hCR hq hr hk h2 (hs hL2.2) hA
 
-/-- `R2` is empty under the strict milestone (`L2` at the mirror). -/
-theorem boxR2_false (hS : CrownARgt1Strict) {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
-    (hCR : CoreRestDomain x F s t) (hR2 : BoxR2 x F) : False :=
-  boxL2_false hS (G13Assembly2.coreRest_mirror hCR (G10DUWire.notRupert_of_coreRest hCR)) hR2
-
-/-- **A11 §3 payoff (b)**. -/
-theorem p12_of_strict (hS : CrownARgt1Strict) :
-    A8.P12CellASmall ∧ A8.P12CellBSmall ∧ A8.P12CellCSmall :=
-  ⟨fun _ _ _ _ hCR hR2 _ => boxR2_false hS hCR hR2, fun _ _ _ _ hCR hR2 _ _ => boxR2_false hS hCR hR2,
-    fun _ _ _ _ hCR hR2 _ _ => boxR2_false hS hCR hR2⟩
-
 /-! ### (c) `CrownARgt1Empty ⟹` the Cell-2 residues and `P10Rem2Small` -/
 
 /-! ### What remains: the `q, r ≤ 1` parts of `P10Small`, `P13MixLSmall`, `P13TieTieSmall` -/
-
-def P10SmallQR : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), CoreRestDomain x F s t →
-    BoxL1a x F → BoxR1a x F → Yf x 3 1 ≤ 1 → Yf x 3 2 ≤ 1 → False
-
-def P13MixLQR : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), CoreRestDomain x F s t →
-    BoxL1b x F → BoxR1a x F → Yf x 3 1 ≤ 1 → Yf x 3 2 ≤ 1 → False
-
-def P13TieTieQR : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), CoreRestDomain x F s t →
-    BoxL1b x F → BoxR1b x F → Yf x 3 1 ≤ 1 → Yf x 3 2 ≤ 1 → False
-
-/-- **A11 §3**: `CrownARgt1Empty` and the three `q, r ≤ 1` statements give `A8.Open58Small`. -/
-theorem open58Small_of (hE : CrownARgt1Empty) (h10 : P10SmallQR) (hM : P13MixLQR) (hT : P13TieTieQR) :
-    A8.Open58Small :=
-  ⟨fun x F s t hCR hL hR => h10 x F s t hCR hL hR (coreRest_qr_le hE hCR).1 (coreRest_qr_le hE hCR).2,
-    p12_of_strict (strict_of_empty hE),
-    fun x F s t hCR hL hR => hM x F s t hCR hL hR (coreRest_qr_le hE hCR).1 (coreRest_qr_le hE hCR).2,
-    fun x F s t hCR hL hR => hT x F s t hCR hL hR (coreRest_qr_le hE hCR).1 (coreRest_qr_le hE hCR).2⟩
 
 /-! ## Job 2 (A11 §1a-§1b): the Cell-2 compositions -/
 

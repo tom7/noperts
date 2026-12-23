@@ -139,27 +139,4 @@ theorem csl_corner (F : S0xFac m S x) (hx : Function.Injective x) (v J M K : Fin
       rw [← inner_sub_left]; congr 1; abel
     linarith
 
-open Minimality.T24.SAT in
-/-- **Lemma W (type 24)**: the sub-tie `E12 = E13 = E23 = 0` (vertex 5 trirectangular), as the instance of
-`csl_corner` at corner `5`, `J = 2`, `M = 3`, `K = 0`, `tg = 6 = {2,3,5}`, `te = 3 = {0,3,4,5}`, `tf = 2 = {0,2,5}`. -/
-theorem csl24 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (h20 : ⟪x 2 - x 5, x 0 - x 5⟫ = 0) (h23 : ⟪x 2 - x 5, x 3 - x 5⟫ = 0)
-    (h03 : ⟪x 0 - x 5, x 3 - x 5⟫ = 0)
-    (h1 : ⟪x 1 - x 2, x 2 - x 5⟫ < 0) (h6 : ⟪x 6 - x 2, x 2 - x 5⟫ < 0)
-    (hq : 0 < ⟪x 6 - x 3, x 3 - x 5⟫ ∨ 0 < ⟪x 4 - x 3, x 3 - x 5⟫) :
-    IsRupert (univ.image x) := by
-  have hx := Minimality.EdgeViewLink.inj_of_fac24 F
-  have hMK : ⟪x 3 - x 5, x 0 - x 5⟫ = 0 := by rw [real_inner_comm]; exact h03
-  have hg : ∀ i : Fin 7, i ∈ s0x_S24 6 ↔ i = 2 ∨ i = 3 ∨ i = 5 := by decide
-  have hNj : ∀ i : Fin 7, i ∉ s0x_S24 3 → i ≠ 2 → ⟪x i - x 2, x 2 - x 5⟫ < 0 := by
-    intro i hi h2
-    have : i = 1 ∨ i = 6 := by revert hi h2; revert i; decide
-    rcases this with rfl | rfl
-    exacts [h1, h6]
-  rcases hq with hq | hq
-  · exact csl_corner F hx 5 2 3 0 6 3 2 (by decide) (by decide) (by decide) h23 h20 hMK hg (by decide)
-      (by decide) (by decide) hNj 6 hq
-  · exact csl_corner F hx 5 2 3 0 6 3 2 (by decide) (by decide) (by decide) h23 h20 hMK hg (by decide)
-      (by decide) (by decide) hNj 4 hq
-
 end Minimality.CSLCorner

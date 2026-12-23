@@ -1,6 +1,8 @@
 module
 
-public import Minimality.Type29.Rim0235
+public import MathlibSubset
+public import Minimality.Type29.Edge34
+public import Minimality.Type29.RimCert12
 
 /-!
 # Type 29: a total order on the rim 03415, inside the plane of the facet 346
@@ -20,10 +22,10 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
 open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
-open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.ArcView
+open Minimality.H29.RimCerts
 
 namespace Minimality.H29.Rim03415
-open Minimality.H29.Edge34 Minimality.H29.Rim0235 Minimality.H29.RimCerts12
+open Minimality.H29.Edge34 Minimality.H29.RimCerts12
 
 section geom
 variable {x : Fin 7 → ℝ³}

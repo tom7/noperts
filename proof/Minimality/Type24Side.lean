@@ -261,18 +261,6 @@ section SideSafe
 
 variable {cx cy cw : Fin 7 → ℝ} {k : ℕ} [NeZero k] {r : ZMod k → Fin 7}
 
-/-- Acute-safe is safe on side `y`. -/
-theorem AcuteSafe.sideSafe (h : AcuteSafe cx cy cw r) : SideSafe cx cy cw r :=
-  fun g hy hw hg h1 hinj => h g hy hw hg (Or.inl h1) hinj
-
-/-- Acute-safe is safe on side `w`. -/
-theorem AcuteSafe.sideSafe' (h : AcuteSafe cx cy cw r) : SideSafe cx cw cy r := by
-  intro g hw hy hg h1 hinj
-  have e : (fun i => cx (r i) * g + cw (r i) * hw + cy (r i) * hy) =
-      fun i => cx (r i) * g + cy (r i) * hy + cw (r i) * hw := funext fun i => by ring
-  rw [e] at hinj ⊢
-  exact h g hy hw hg (Or.inr h1) hinj
-
 end SideSafe
 
 /-- **A cap edge safe on side `y` certifies `K` at `K`'s own metric** whenever its angle with
@@ -346,18 +334,6 @@ def SafeE0at6 (x : Fin 7 → ℝ³) : Prop :=
 `c_bc` by `E_2` (side `6`) or `E_6` (side `2`). -/
 def SideCovered (x : Fin 7 → ℝ³) : Prop :=
   (SafeE2at0 x ∨ SafeE0at2 x) ∧ (SafeE6at0 x ∨ SafeE0at6 x) ∧ (SafeE2at6 x ∨ SafeE6at2 x)
-
-theorem SafeE2.sides {x : Fin 7 → ℝ³} (h : SafeE2 x) : SafeE2at0 x ∧ SafeE2at6 x := by
-  obtain ⟨k, hk, r, hR, hS⟩ := h
-  exact ⟨⟨k, hk, r, hR, hS.sideSafe⟩, ⟨k, hk, r, hR, hS.sideSafe'⟩⟩
-
-theorem SafeE6.sides {x : Fin 7 → ℝ³} (h : SafeE6 x) : SafeE6at2 x ∧ SafeE6at0 x := by
-  obtain ⟨k, hk, r, hR, hS⟩ := h
-  exact ⟨⟨k, hk, r, hR, hS.sideSafe⟩, ⟨k, hk, r, hR, hS.sideSafe'⟩⟩
-
-theorem SafeE0.sides {x : Fin 7 → ℝ³} (h : SafeE0 x) : SafeE0at2 x ∧ SafeE0at6 x := by
-  obtain ⟨k, hk, r, hR, hS⟩ := h
-  exact ⟨⟨k, hk, r, hR, hS.sideSafe⟩, ⟨k, hk, r, hR, hS.sideSafe'⟩⟩
 
 end Type24
 
@@ -469,51 +445,6 @@ theorem isRupert_of_edgeView_depthSeparated (V M Wn : Finset ℝ³) (u : ℝ³) 
     (hM : ∀ m ∈ M, EdgeMiddle u (p i₀) w (p (i₀ + 1)) (p (i₀ - 1)) h m) : IsRupert V :=
   isRupert_of_edgeView_depthSeparated_rim V M u hu hk p i₀ w h hwV hw hh hpV hpM hcyc hrest hds
     (hnd.rim p hpW) hM
-
-/-- **In a depth-separated pair `(e, c)` the two rim neighbours of `c` lie strictly on opposite
-sides of its depth** (the chain from `c` to `a` starts at `c + 1`, the chain from `a + 1` back to
-`c` ends at `c − 1`, and both are nonempty since `c` is neither end of `e`). -/
-theorem DepthSepAt.nbrs {k : ℕ} [NeZero k] (hk : 3 ≤ k) {p : ZMod k → ℝ³} {u : ℝ³}
-    {a c : ZMod k} (h : DepthSepAt p u a c) :
-    (⟪p c, u⟫ < ⟪p (c + 1), u⟫ ∧ ⟪p (c - 1), u⟫ < ⟪p c, u⟫) ∨
-      (⟪p (c + 1), u⟫ < ⟪p c, u⟫ ∧ ⟪p c, u⟫ < ⟪p (c - 1), u⟫) := by
-  obtain ⟨hn, hz⟩ := h
-  have hc1 : c + 1 ≠ c := (zmod_ne_add_one (by omega) c).symm
-  have hca : c ≠ a := by
-    rintro rfl
-    have := hn (c + 1) hc1
-    rw [sub_self, show det3 (p (c + 1) - p c) 0 u = 0 by simp [det3_expand], mul_zero] at this
-    exact lt_irrefl _ this
-  have hca1 : c ≠ a + 1 := by
-    rintro rfl
-    have := hn (a + 1 + 1) hc1
-    rw [show det3 (p (a + 1) - p a) (p (a + 1) - p a) u = 0 by simp only [det3_expand]; ring,
-      mul_zero] at this
-    exact lt_irrefl _ this
-  have hv1 : 1 ≤ (a - c).val := by
-    rcases Nat.eq_zero_or_pos (a - c).val with h0 | h0
-    · exact absurd (sub_eq_zero.mp ((ZMod.val_eq_zero _).mp h0)) (Ne.symm hca)
-    · exact h0
-  have hvk : (a - c).val < k - 1 := by
-    have hlt := ZMod.val_lt (a - c)
-    rcases Nat.lt_or_ge (a - c).val (k - 1) with h' | h'
-    · exact h'
-    · exfalso
-      have e : (a - c).val = k - 1 := by omega
-      have e2 := ZMod.natCast_zmod_val (a - c)
-      rw [e, zmod_natCast_pred (by omega)] at e2
-      exact hca1 (by linear_combination e2)
-  have s1 : c + ((1 : ℕ) : ZMod k) = c + 1 := by rw [Nat.cast_one]
-  have sk : c + ((k - 1 : ℕ) : ZMod k) = c - 1 := by rw [zmod_natCast_pred (by omega)]; ring
-  rcases hz with ⟨h1, h2⟩ | ⟨h1, h2⟩
-  · have a1 := h1 1 (by norm_num) hv1
-    have a2 := h2 (k - 1) hvk (by omega)
-    rw [s1] at a1; rw [sk] at a2
-    exact Or.inl ⟨a1, a2⟩
-  · have a1 := h1 1 (by norm_num) hv1
-    have a2 := h2 (k - 1) hvk (by omega)
-    rw [s1] at a1; rw [sk] at a2
-    exact Or.inr ⟨a1, a2⟩
 
 /-- **A cap-edge crossing with a depth-separated pair certifies `K`** (Theorem 8.10 with
 Theorem 8.9; the axis vertex `x ax` is the axle end over the cap `1`).  This is the cap-edge

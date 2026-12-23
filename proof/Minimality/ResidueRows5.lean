@@ -6,7 +6,7 @@ public import Mathlib.Tactic
 public import Mathlib.LinearAlgebra.Matrix.Adjugate
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Minimality.Type24CoverOB1
-public import Minimality.ResidueRows4
+public import Minimality.Farkas3D
 
 @[expose] public section
 
@@ -27,16 +27,10 @@ set_option maxHeartbeats 4000000
 
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.RimCell Minimality.Frame Minimality.CoverOB1 Minimality.CoverCell
-  Minimality.T24 Minimality.T24.TailCerts Minimality.T24.TailHinge Minimality.T24.CollarWire
-  Minimality.T24.CollarI1T Minimality.T24.CollarI1 Minimality.H24.SAT Minimality.T24.SAT
+  Minimality.T24 Minimality.T24.TailCerts Minimality.T24.TailHinge Minimality.H24.SAT Minimality.T24.SAT
   Minimality.Split Minimality.H21 Minimality.CoverOB1.K836Cell
 
 namespace Minimality.T24.ResidueRows
-
-/-- Shape literal `h235`: `det[Y2 - Y3, Y5 - Y3, Y4 - Y6] < 0`
-("`Y4` is closer than `Y6` to plane `(Y2, Y3, Y5)`"). -/
-def h235 (Y : Fin 7 → Fin 3 → ℝ) : Prop :=
-  (Matrix.of ![Y 2 - Y 3, Y 5 - Y 3, Y 4 - Y 6]).det < 0
 
 /-! ### 1. `strictCA_extra_of_two` and `depthZ46A'` -/
 

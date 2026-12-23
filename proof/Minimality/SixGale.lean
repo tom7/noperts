@@ -1,8 +1,6 @@
 module
 
-public import Minimality.OctahedronAll
-public import Minimality.L8T3
-public import Minimality.L8T4
+public import Minimality.Oct9Gale
 public import Minimality.RightPrism
 public import Minimality.Witnesses
 

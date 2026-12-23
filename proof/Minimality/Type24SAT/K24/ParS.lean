@@ -1,7 +1,9 @@
 module
 
-public import Minimality.Type24SAT.K24.ParRect
+public import MathlibSubset
+public import Minimality.RightSlide
 public import Minimality.Type24
+public import Minimality.Type24SAT.K24.ParEdge
 
 @[expose] public section
 

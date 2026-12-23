@@ -1,5 +1,6 @@
 module
 
+public import Minimality.BicappedTetrahedron
 public import Minimality.Unimodal
 
 @[expose] public section

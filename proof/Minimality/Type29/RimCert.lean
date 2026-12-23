@@ -1,6 +1,7 @@
 module
 
-public import Minimality.Type29.SlideRegion
+public import MathlibSubset
+public import Minimality.Type29.Arc6Rows
 
 /-!
 # Type 29: one certificate from the three 4-rims 0143, 1235, 1435
@@ -17,9 +18,7 @@ set_option autoImplicit false
 open scoped RealInnerProductSpace
 open Finset
 open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM Minimality.LexCell Minimality.GenQuad
-open Minimality.ArcView
 open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
-open Minimality.H29.SlidePerp
 
 namespace Minimality.H29.RimCerts
 

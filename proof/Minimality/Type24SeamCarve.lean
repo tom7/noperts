@@ -1,9 +1,9 @@
 module
 
-public import Minimality.Type24CornerOpen
-public import Minimality.MidG0SeamS
-public import Minimality.MidG0SeamT1H
-public import Minimality.SeamGeView32
+public import MathlibSubset
+public import Minimality.MidG0SeamT1
+public import Minimality.SeamGeBase
+public import Minimality.SeamView32Frame
 
 @[expose] public section
 
@@ -18,7 +18,7 @@ namespace Minimality.T24.SeamCarve
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.Frame Minimality.MidAssembly
   Minimality.MidG0 Minimality.MidG0Seam Minimality.MidG0SeamR Minimality.MidG0SeamS
-  Minimality.MidG0SeamT1 Minimality.MidG0SeamT1B Minimality.T24.Corner Minimality.SeamGeBase
+  Minimality.MidG0SeamT1 Minimality.T24.Corner Minimality.SeamGeBase
   Minimality.SeamView32Frame Minimality.SeamRoute2
 
 /-! ### 1. Carve-out definitions and `CoreRest` split -/

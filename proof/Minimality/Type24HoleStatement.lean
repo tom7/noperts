@@ -1,7 +1,8 @@
 module
 
-public import Minimality.Type24HoleAtlas
-public import Minimality.ThinCases
+public import MathlibSubset
+public import Minimality.Type24HoleReduce
+public import Minimality.Type24MerC2C5
 
 @[expose] public section
 
@@ -89,58 +90,6 @@ end Perturb
 
 /-! ## 5. Form C: corner frame `x = c + E ∘ X` -/
 
-/-- The linear map `w ↦ w₀ a + w₁ b + w₂ c` (columns `a`, `b`, `c`). -/
-noncomputable def frameMap (a b c : ℝ³) : ℝ³ →ₗ[ℝ] ℝ³ where
-  toFun w := w 0 • a + w 1 • b + w 2 • c
-  map_add' w w' := by simp only [PiLp.add_apply, add_smul]; abel
-  map_smul' r w := by simp only [PiLp.smul_apply, smul_eq_mul, mul_smul, RingHom.id_apply, smul_add]
-
-/-- The shape `X` is in the corner frame at vertex 1: `X₁ = 0`, `X₀ = e_a`, `X₂ = e_b`, `X₆ = e_c`. -/
-def FrameNormal (X : Fin 7 → ℝ³) : Prop :=
-  X 1 = !₂[0, 0, 0] ∧ X 0 = !₂[1, 0, 0] ∧ X 2 = !₂[0, 1, 0] ∧ X 6 = !₂[0, 0, 1]
-
-/-- The corner-frame (oblique) coordinates of `x`: `(a_v, b_v, c_v) = (oblX0, oblX2, oblX6)`. -/
-noncomputable def frameCoords (x : Fin 7 → ℝ³) (v : Fin 7) : ℝ³ := !₂[oblX0 x v, oblX2 x v, oblX6 x v]
-
-/-- [PROVED] Every type-24 configuration is `c + E ∘ X` with `c = x₁`, `E` = the corner edges, `X` = the
-oblique coordinates, and `X` is in the corner frame. -/
-theorem frame_decomp {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    FrameNormal (frameCoords x) ∧
-      x = fun v => x 1 + frameMap (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) (frameCoords x v) := by
-  have T := M4.type24OfFac F
-  have hd := T.det_ne
-  have a0 : oblX0 x 0 = 1 := by unfold oblX0; exact div_self hd
-  have b2 : oblX2 x 2 = 1 := by unfold oblX2; exact div_self hd
-  have c6 : oblX6 x 6 = 1 := by unfold oblX6; exact div_self hd
-  have z : ∀ r : ℝ, (0 : ℝ) / r = 0 := fun r => zero_div r
-  have a1 : oblX0 x 1 = 0 := by simp only [oblX0, sub_self, vol3]; simp
-  have b1 : oblX2 x 1 = 0 := by simp only [oblX2, sub_self, vol3]; simp
-  have c1 : oblX6 x 1 = 0 := by simp only [oblX6, sub_self, vol3]; simp
-  have a2 : oblX0 x 2 = 0 := by simp only [oblX0, vol3]; ring_nf
-  have a6 : oblX0 x 6 = 0 := by simp only [oblX0, vol3]; ring_nf
-  have b0 : oblX2 x 0 = 0 := by simp only [oblX2, vol3]; ring_nf
-  have b6 : oblX2 x 6 = 0 := by simp only [oblX2, vol3]; ring_nf
-  have c0 : oblX6 x 0 = 0 := by simp only [oblX6, vol3]; ring_nf
-  have c2 : oblX6 x 2 = 0 := by simp only [oblX6, vol3]; ring_nf
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ?_⟩
-  · simp only [frameCoords, a1, b1, c1]
-  · simp only [frameCoords, a0, b0, c0]
-  · simp only [frameCoords, a2, b2, c2]
-  · simp only [frameCoords, a6, b6, c6]
-  · funext v
-    rw [T.rep v]
-    simp [frameMap, frameCoords, add_assoc]
-
-/-- [PROVED] The metric: `⟪E a, E b⟫ = ⟪a, (Eᵀ E) b⟫`. -/
-theorem frame_gram (E : ℝ³ →ₗ[ℝ] ℝ³) (a b : ℝ³) :
-    ⟪E a, E b⟫ = ⟪a, (LinearMap.adjoint E ∘ₗ E) b⟫ := by
-  rw [LinearMap.comp_apply, LinearMap.adjoint_inner_right]
-
 /-! ## 6. Form D: quantitative splits (hypotheses for different proof styles) -/
-
-/-- The three corner Gram entries at vertex 1 (`G_ab, G_ac, G_bc`). -/
-noncomputable def gab (x : Fin 7 → ℝ³) : ℝ := ⟪x 0 - x 1, x 2 - x 1⟫
-noncomputable def gac (x : Fin 7 → ℝ³) : ℝ := ⟪x 0 - x 1, x 6 - x 1⟫
-noncomputable def gbc (x : Fin 7 → ℝ³) : ℝ := ⟪x 2 - x 1, x 6 - x 1⟫
 
 end Minimality.T24.Stmt

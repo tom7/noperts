@@ -1,7 +1,7 @@
 module
 
-public import Minimality.Type29
-public import Minimality.RobustEdge
+public import Minimality.QuadFacets
+public import Minimality.Type08Lemmas
 
 @[expose] public section
 

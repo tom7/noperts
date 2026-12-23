@@ -237,7 +237,7 @@ labels `(v, xa, m1+, m1-, xb, m2+, m2-) = (0, 3, 1, 4, 5, 2, 6)`): the basis
 `x 6 = (0, s-, -k-)` with `S : Shape09` (the constraints of `Shape09` included, `k-` the
 determined one), and the Euclidean metric is the Gram matrix of `(u₁, u₂, e)`:
 `G = diag(A, g)`, `A = [[A11, A12], [A12, A22]]` with `0 < A12 ≤ min (A11, A22)`
-(`inner_frame`).  The strict `A12 < A11`, `A12 < A22` (acute far angles) is *not* given by
+(`CaseC18.Frame7.inner_frame` for `toFrame7`).  The strict `A12 < A11`, `A12 < A22` (acute far angles) is *not* given by
 `¬TriGenTieO`: a right far angle is allowed by `TieHT` (the paper's codimension-3 item). -/
 structure Frame09 (x : Fin 7 → ℝ³) where
   e : ℝ³
@@ -258,28 +258,7 @@ namespace Frame09
 
 variable {x : Fin 7 → ℝ³} (F : Frame09 x)
 
-/-- The coordinate basis `(x 3 - x 0, x 5 - x 0, e)`. -/
-noncomputable def basis : Module.Basis (Fin 3) ℝ ℝ³ :=
-  basisOfLinearIndependentOfCardEqFinrank F.indep (by simp)
-
-lemma basis_apply (i : Fin 3) : F.basis i = ![x 3 - x 0, x 5 - x 0, F.e] i := by
-  simp [basis]
-
 lemma g_pos : 0 < ⟪F.e, F.e⟫ := real_inner_self_pos.mpr F.e_ne
-
-/-- The Euclidean metric in the frame: `G = diag(A, g)`. -/
-lemma inner_frame (a b c a' b' c' : ℝ) :
-    ⟪a • (x 3 - x 0) + b • (x 5 - x 0) + c • F.e, a' • (x 3 - x 0) + b' • (x 5 - x 0) + c' • F.e⟫ =
-      ⟪x 3 - x 0, x 3 - x 0⟫ * (a * a') + ⟪x 3 - x 0, x 5 - x 0⟫ * (a * b' + a' * b) +
-        ⟪x 5 - x 0, x 5 - x 0⟫ * (b * b') + ⟪F.e, F.e⟫ * (c * c') := by
-  have h1 := F.inner_u1_e
-  have h2 := F.inner_u2_e
-  have h1' : ⟪F.e, x 3 - x 0⟫ = 0 := by rw [real_inner_comm]; exact h1
-  have h2' : ⟪F.e, x 5 - x 0⟫ = 0 := by rw [real_inner_comm]; exact h2
-  have h12 : ⟪x 5 - x 0, x 3 - x 0⟫ = ⟪x 3 - x 0, x 5 - x 0⟫ := real_inner_comm _ _
-  simp only [inner_add_left, inner_add_right, inner_smul_left, inner_smul_right, h1, h2, h1', h2',
-    h12, conj_trivial]
-  ring
 
 include F in
 /-- The Gram determinant of `A` is positive (`A` is positive definite). -/

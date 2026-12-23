@@ -1,7 +1,7 @@
 module
 
-public import Mathlib
-public import Minimality.Unimodal
+public import MathlibSubset
+public import Minimality.Thm73
 
 @[expose] public section
 

@@ -16,7 +16,7 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
 open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
-open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.ArcView
+open Minimality.H29.RimCerts
 open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.RimH Minimality.EdgeTie
 open Minimality.H29.Transport Minimality.SVC Minimality.SVCC Minimality.LexCell
 
@@ -90,19 +90,5 @@ theorem wallG10_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.imag
 end Minimality.H29.WallG10T
 
 namespace Minimality.H29.WallG10
-
-theorem wallG10_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x))
-    (hD : StageGDomain N) (ht : N.t < 1)
-    (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) (hGN : WallA185.WallGNN N)
-    (hOS : OrdStrict.WallOrdSN N) (hK2S : Consolidate.WallK2SN N) (hM : WallM.WallMN N)
-    (hUU : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      0 ≤ (1 - N.t) * (-N.a0 * (1 + -N.a2 - N.h2)) +
-        N.s * (-N.b2 * (-N.a0 - N.h0) - N.h0 * (1 + -N.a2 - N.h2)))
-    (hCR : CoreRows.CoreRowsN N) (hPV : PerpV.WallPerpVN N) (hTau : WallTau.WallTauN N) :
-    WallG10N N := by
-  intro hs1 hq hJ htcse hm1ne hk
-  exact WallG10T.wallG10_ofT N hN hD ht hMH hA hGN hOS (fun a b c => hK2S a b c htcse)
-    (fun a b c d e f g => hM a b c d e f g htcse) hUU (fun a b c => hCR a b c htcse)
-    (fun a b c => hPV a b c htcse) (fun a b c => hTau a b c htcse) hs1 hq hJ hm1ne hk
 
 end Minimality.H29.WallG10

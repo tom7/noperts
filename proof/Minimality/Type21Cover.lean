@@ -1,6 +1,6 @@
 module
 
-public import Minimality.Type21Tier
+public import Minimality.Type21LiftCert
 
 @[expose] public section
 

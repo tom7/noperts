@@ -4,7 +4,7 @@ public import Minimality.G10RN7Kill
 public import Minimality.ChainTails12
 public import Minimality.G10Core3
 public import Minimality.G10DUWire
-public import Minimality.G11bCells2
+public import Minimality.G11bCells
 
 @[expose] public section
 
@@ -18,11 +18,10 @@ open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimal
   Minimality.FootView012 Minimality.FootView012b Minimality.CoverOB1 Minimality.T24.Corner
   Minimality.RimCell Minimality.ChainAssembly Minimality.Circle012Lex Minimality.ViewP
   Minimality.RimBridge Minimality.EdgeOrient24 Minimality.G13ViewA Minimality.G13ViewA2
-  Minimality.W7Circle Minimality.G11bCells Minimality.G11bCells2 Minimality.T24.Kenobi
-  Minimality.FootView025 Minimality.G10RN7Kill Minimality.TailR0Cells Minimality.G10RN7
+  Minimality.W7Circle Minimality.G11bCells Minimality.T24.Kenobi
+  Minimality.FootView025 Minimality.G10RN7Kill Minimality.TailR0Cells
   Minimality.G13Carbon Minimality.G13Generic Minimality.G13Kill Minimality.G13Assembly2
-  Minimality.G13Tie Minimality.G13Q Minimality.G13Corner8Proof Minimality.G13Corner3Proof
-  Minimality.G10Corner Minimality.G12Letter Minimality.G13Corner7Proof Minimality.SweepIds
+  Minimality.G13Tie Minimality.G13Q Minimality.G13Corner8Proof Minimality.G13Corner3Proof Minimality.G13Corner7Proof Minimality.SweepIds
   Minimality.W7Mid Minimality.W7Line Minimality.W6Circle Minimality.W6Views Minimality.G10DUWire
   Minimality.G10Core1 Minimality.G10Core2 Minimality.G10Core3 Minimality.RimBridge24
 
@@ -162,12 +161,6 @@ theorem n3c_n3_neg (F : S0xFac 9 s0x_S24 x) (h5 : 0 < ⟪F.N 5, V025 x⟫) (hd :
 def Surv4 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
   LC025Tie x F ∨ (P9 x F ∧ 1 < Yf x 5 0) ∨ P11A x F ∨ P11B x F ∨ (P14 x F ∧ 1 < Yf x 5 0)
 
-def G10RN7Rem4 : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), CoreRestDomain x F s t →
-    BoxL1a x F → BoxR1a x F → RN7 x F → 1 < Yf x 3 2 → Yf x 4 0 ≤ 1 →
-    Surv4 x F → ¬ LetterOK (x ∘ pi24) (sym24 F) →
-    ¬ WCond x F → ¬ ACond x F → ¬ MCond x → IsRupert (univ.image x)
-
 theorem surv4_of_surv (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hRN : RN7 x F) (h : Surv x F) : Surv4 x F := by
   have h5 := n5_V025_pos F hCR hRN
@@ -181,10 +174,6 @@ theorem surv4_of_surv (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain
   · refine Or.inr (Or.inr (Or.inr (Or.inr ⟨h, ?_⟩)))
     by_contra hc; push Not at hc
     exact absurd h.1 (not_lt.2 (n3c_n3_neg F h5 hc).le)
-
-theorem g10RN7Rem3_of_rem4 (h : G10RN7Rem4) : G10RN7Rem3 := by
-  intro x F s t hCR hL hR hN hr ha hs h2 w a m
-  exact h x F s t hCR hL hR hN hr ha (surv4_of_surv F hCR hN hs) h2 w a m
 
 /-! ### (2) `G11bResN3zero` away from the level-0 ties `z0 = z5`, `z3 = z5`: view P' = rim `0-6-3-5` -/
 

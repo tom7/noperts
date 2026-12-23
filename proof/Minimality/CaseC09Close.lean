@@ -30,28 +30,6 @@ open scoped RealInnerProductSpace Topology
 namespace Frame09
 variable {x : Fin 7 → ℝ³} (F : Frame09 x)
 
-/-- `rupert_rim` with a robustly unimodal limit depth cycle, for `Frame09` (copy of
-`Frame7.rupert_rim_rob`, `CaseC18M.lean`). -/
-theorem rupert_rim_rob {k : ℕ} [NeZero k] (hk : 3 ≤ k) (c : ZMod k → Fin 7) (σ : ℝ)
-    (u v : C3) (hu : u.x ≠ 0 ∨ u.y ≠ 0 ∨ u.z ≠ 0)
-    (hcyc : ∀ i j : ZMod k, j ≠ i → j ≠ i + 1 →
-      ST σ u v ((F.ptC (c (i + 1))).sub (F.ptC (c i))) ((F.ptC (c j)).sub (F.ptC (c i))))
-    (hrest : ∀ j' : Fin 7, (∀ jj, j' ≠ c jj) → ∀ i : ZMod k,
-      ST σ u v ((F.ptC (c (i + 1))).sub (F.ptC (c i))) ((F.ptC j').sub (F.ptC (c i))))
-    (hz : IsRobustUnimodal fun i => F.GG (F.ptC (c i)) u) :
-    IsRupert (Finset.univ.image x) := by
-  refine F.rupert_rim hk c σ u v hu hcyc hrest QRob QRob_open (fun z a ha => QRob_smul ha)
-    (fun z a => QRob_shift a) ?_ (fun z hz hq => QRob_unimodal hz hq)
-  have hQ : QRob fun i => F.GG (F.ptC (c i)) u := QRob_of_robust (by omega) hz
-  have hcont : Continuous fun s : ℝ =>
-      (fun i : ZMod k => F.GG (F.ptC (c i)) u + s * F.GG (F.ptC (c i)) v) := by
-    refine continuous_pi fun i => ?_
-    fun_prop
-  have h0 : (0 : ℝ) ∈ (fun s : ℝ => (fun i : ZMod k => F.GG (F.ptC (c i)) u +
-      s * F.GG (F.ptC (c i)) v)) ⁻¹' {z | QRob z} := by
-    simpa using hQ
-  exact nhdsWithin_le_nhds ((QRob_open.preimage hcont).mem_nhds h0)
-
 /-- `A12 = A22` forces `A12 < A11` (otherwise the Gram matrix `A` is singular). -/
 theorem a12_lt_a11_of_eq (hA : F.a12 = F.a22) : F.a12 < F.a11 := by
   have h0 : 0 < F.a12 := F.A12_pos
@@ -574,7 +552,7 @@ theorem rimW (hdc : F.S.cm < F.S.dp) (hA : F.a22 * F.S.sp ≤ F.a12) :
     rw [h1, h2] at this
     linarith
   obtain ⟨p0, p1, p2, p3, p4, p5, p6⟩ := F.ptC_pts
-  refine F.rupert_rim4 2 3 4 0 ⟨0, F.S.sp, F.S.kp⟩ ⟨1, 0, 0⟩ ⟨F.S.tm, 0, -F.S.hm⟩ ⟨0, 0, 0⟩
+  refine F.toFrame7.rupert_rim4 2 3 4 0 ⟨0, F.S.sp, F.S.kp⟩ ⟨1, 0, 0⟩ ⟨F.S.tm, 0, -F.S.hm⟩ ⟨0, 0, 0⟩
     p2 p3 p4 p0 1 ⟨0, 1 - F.S.sp, -F.S.kp⟩ ⟨-1, 2, 0⟩
     (Or.inr (Or.inl (by linarith))) ?_ ?_ ?_
   · exact rimW_cyc hsp hsp1 hkp htm htm1 hhm
@@ -637,7 +615,7 @@ theorem rimT2p (hA : F.a12 = F.a22) (hdc : F.S.dp < F.S.cm) :
     rw [h1, h2] at this
     linarith
   obtain ⟨p0, p1, p2, p3, p4, p5, p6⟩ := F.ptC_pts
-  refine F.rupert_rim4 5 3 4 6 ⟨0, 1, 0⟩ ⟨1, 0, 0⟩ ⟨F.S.tm, 0, -F.S.hm⟩ ⟨0, F.S.sm, -F.S.km⟩
+  refine F.toFrame7.rupert_rim4 5 3 4 6 ⟨0, 1, 0⟩ ⟨1, 0, 0⟩ ⟨F.S.tm, 0, -F.S.hm⟩ ⟨0, F.S.sm, -F.S.km⟩
     p5 p3 p4 p6 1 ⟨0, F.S.sm, -F.S.km⟩ ⟨1, 0, 0⟩
     (Or.inr (Or.inl (ne_of_gt hsm))) ?_ ?_ ?_
   · exact rimT2p_cyc hsm hsm1 hkm htm htm1 hhm
@@ -724,7 +702,7 @@ theorem rimWpp_core (hA : F.a12 = F.a22) (hdc : F.S.dp = F.S.cm) (hamd : F.S.am 
     linarith
   have Km := F.Km_eq
   obtain ⟨p0, p1, p2, p3, p4, p5, p6⟩ := F.ptC_pts
-  refine F.rupert_rim5p 0 2 3 4 6 ⟨0, 0, 0⟩ ⟨0, F.S.sp, F.S.kp⟩ ⟨1, 0, 0⟩ ⟨F.S.tm, 0, -F.S.hm⟩
+  refine F.toFrame7.rupert_rim5p 0 2 3 4 6 ⟨0, 0, 0⟩ ⟨0, F.S.sp, F.S.kp⟩ ⟨1, 0, 0⟩ ⟨F.S.tm, 0, -F.S.hm⟩
     ⟨0, F.S.sm, -F.S.km⟩ p0 p2 p3 p4 p6 1 ⟨0, 1 - F.S.sp, -F.S.kp⟩ ⟨-1, 0, D⟩
     (Or.inr (Or.inl (by linarith))) ?_ ?_ ?_
   · exact rimWpp_cyc hsp hsp1 hkp htm htm1 hhm hsm hsm1 hkm hkc hD1 hD2
@@ -1095,8 +1073,8 @@ theorem rimK1a (hts : F.S.tm = F.S.sm) (hdp : F.S.am = F.S.dp) (hΔ : 0 < F.K1De
   have hA22 : F.a12 ≤ F.a22 := F.A12_le_A22
   have hA11 : F.a12 ≤ F.a11 := F.A12_le_A11
   obtain ⟨p0, p1, p2, p3, p4, p5, p6⟩ := F.ptC_pts
-  have p6' : F.ptC 6 = ⟨0, F.S.tm, -F.S.hm⟩ := by rw [p6, ← hts, hkm]
-  refine F.rupert_rim5p 6 5 2 3 4 ⟨0, F.S.tm, -F.S.hm⟩ ⟨0, 1, 0⟩ ⟨0, F.S.sp, F.S.kp⟩ ⟨1, 0, 0⟩
+  have p6' : F.toFrame7.ptC 6 = ⟨0, F.S.tm, -F.S.hm⟩ := by rw [p6, ← hts, hkm]
+  refine F.toFrame7.rupert_rim5p 6 5 2 3 4 ⟨0, F.S.tm, -F.S.hm⟩ ⟨0, 1, 0⟩ ⟨0, F.S.sp, F.S.kp⟩ ⟨1, 0, 0⟩
     ⟨F.S.tm, 0, -F.S.hm⟩ p6' p5 p2 p3 p4 1 ⟨0, 1 - F.S.sp, -F.S.kp⟩ ⟨1, 0, 0⟩
     (Or.inr (Or.inl (by linarith))) ?_ ?_ ?_
   · exact rimK1a_cyc hsp hsp1 hkp htm htm1 hhm hkc
@@ -1162,8 +1140,8 @@ theorem rimK1b (hts : F.S.tm = F.S.sm) (hdp : F.S.am = F.S.dp) (hΔ : F.K1Delta 
   have ht1 : 0 < 1 - F.S.tm := by linarith
   have hA22 : F.a12 ≤ F.a22 := F.A12_le_A22
   obtain ⟨p0, p1, p2, p3, p4, p5, p6⟩ := F.ptC_pts
-  have p6' : F.ptC 6 = ⟨0, F.S.tm, -F.S.hm⟩ := by rw [p6, ← hts, hkm]
-  refine F.rupert_rim5p 0 2 5 3 4 ⟨0, 0, 0⟩ ⟨0, F.S.sp, F.S.kp⟩ ⟨0, 1, 0⟩ ⟨1, 0, 0⟩
+  have p6' : F.toFrame7.ptC 6 = ⟨0, F.S.tm, -F.S.hm⟩ := by rw [p6, ← hts, hkm]
+  refine F.toFrame7.rupert_rim5p 0 2 5 3 4 ⟨0, 0, 0⟩ ⟨0, F.S.sp, F.S.kp⟩ ⟨0, 1, 0⟩ ⟨1, 0, 0⟩
     ⟨F.S.tm, 0, -F.S.hm⟩ p0 p2 p5 p3 p4 1 ⟨0, 1 - F.S.sp, -F.S.kp⟩ ⟨-1, 0, 0⟩
     (Or.inr (Or.inl (by linarith))) ?_ ?_ ?_
   · exact rimK1b_cyc hsp hsp1 hkp htm htm1 hhm hkc
@@ -1604,9 +1582,9 @@ theorem k1c_core5 (hts : F.S.tm = F.S.sm) (hdp : F.S.am = F.S.dp) (hΔ : F.K1Del
   have hsp' : 0 < 1 - F.S.sp := by linarith
   have ht1 : 0 < 1 - F.S.tm := by linarith
   obtain ⟨p0, p1, p2, p3, p4, p5, p6⟩ := F.ptC_pts
-  have p6' : F.ptC 6 = ⟨0, F.S.tm, -F.S.hm⟩ := by rw [p6, ← hts, hkm]
+  have p6' : F.toFrame7.ptC 6 = ⟨0, F.S.tm, -F.S.hm⟩ := by rw [p6, ← hts, hkm]
   obtain ⟨hc, hr⟩ := hST
-  refine F.rupert_rim5p 0 1 3 5 2 ⟨0, 0, 0⟩ ⟨F.S.tp, 0, F.S.hp⟩ ⟨1, 0, 0⟩ ⟨0, 1, 0⟩
+  refine F.toFrame7.rupert_rim5p 0 1 3 5 2 ⟨0, 0, 0⟩ ⟨F.S.tp, 0, F.S.hp⟩ ⟨1, 0, 0⟩ ⟨0, 1, 0⟩
     ⟨0, F.S.sp, F.S.kp⟩ p0 p1 p3 p5 p2 1 ⟨1 - F.S.tm, 0, F.S.hm⟩ ⟨-l, 1, 0⟩
     (Or.inl ht1.ne') hc ?_ ?_
   · intro j' h0 h1 h3 h5 h2 i
@@ -1667,9 +1645,9 @@ theorem k1c_core4 (hts : F.S.tm = F.S.sm) (hdp : F.S.am = F.S.dp) (hΔ : F.K1Del
   have hsp' : 0 < 1 - F.S.sp := by linarith
   have ht1 : 0 < 1 - F.S.tm := by linarith
   obtain ⟨p0, p1, p2, p3, p4, p5, p6⟩ := F.ptC_pts
-  have p6' : F.ptC 6 = ⟨0, F.S.tm, -F.S.hm⟩ := by rw [p6, ← hts, hkm]
+  have p6' : F.toFrame7.ptC 6 = ⟨0, F.S.tm, -F.S.hm⟩ := by rw [p6, ← hts, hkm]
   obtain ⟨hc, hr⟩ := hST
-  refine F.rupert_rim4 1 3 5 2 ⟨F.S.tp, 0, F.S.hp⟩ ⟨1, 0, 0⟩ ⟨0, 1, 0⟩
+  refine F.toFrame7.rupert_rim4 1 3 5 2 ⟨F.S.tp, 0, F.S.hp⟩ ⟨1, 0, 0⟩ ⟨0, 1, 0⟩
     ⟨0, F.S.sp, F.S.kp⟩ p1 p3 p5 p2 1 ⟨1 - F.S.tm, 0, F.S.hm⟩ ⟨-l, 1, 0⟩
     (Or.inl ht1.ne') hc ?_ ?_
   · intro j' h1 h3 h5 h2 i
@@ -1932,13 +1910,13 @@ theorem rimK2T1p (H1 : F.S.am = F.S.bp) (H2 : F.S.bp = F.S.sp * F.S.A2) (hts : F
     rw [e2, e3] at this; linarith
   obtain ⟨p0, p1, p2, p3, p4, p5, p6⟩ := F.ptC_pts
   let c : ZMod 6 → Fin 7 := ![4, 3, 1, 2, 5, 6]
-  have hc : ∀ i, F.ptC (c i) =
+  have hc : ∀ i, F.toFrame7.ptC (c i) =
       hex6 (⟨F.S.tm, 0, -F.S.hm⟩ : C3) ⟨1, 0, 0⟩ ⟨F.S.tp, 0, F.S.hp⟩ ⟨0, F.S.sp, F.S.kp⟩ ⟨0, 1, 0⟩
         ⟨0, F.S.sm, -F.S.km⟩ i := by
     intro i
     rcases zmod6_cases i with rfl | rfl | rfl | rfl | rfl | rfl <;>
       simp [c, hex6_0, hex6_1, hex6_2, hex6_3, hex6_4, hex6_5, p4, p3, p1, p2, p5, p6]
-  refine F.rupert_rim_rob (k := 6) (by norm_num) c (-1)
+  refine F.toFrame7.rupert_rim_rob (k := 6) (by norm_num) c (-1)
     ⟨F.S.tm, 0, -F.S.hm⟩ ⟨0, 1, 0⟩ (Or.inl (ne_of_gt htm)) ?_ ?_ ?_
   · intro i j h1 h2
     simp only [hc]
@@ -1953,7 +1931,7 @@ theorem rimK2T1p (H1 : F.S.am = F.S.bp) (H2 : F.S.bp = F.S.sp * F.S.A2) (hts : F
     · exact absurd rfl (hj' 0)
     · exact absurd rfl (hj' 4)
     · exact absurd rfl (hj' 5)
-  · have hz : ∀ i, F.GG (F.ptC (c i)) ⟨F.S.tm, 0, -F.S.hm⟩ = ![
+  · have hz : ∀ i, F.GG (F.toFrame7.ptC (c i)) ⟨F.S.tm, 0, -F.S.hm⟩ = ![
         F.a11 * F.S.tm * F.S.tm + F.gg * F.S.hm * F.S.hm, F.a11 * F.S.tm,
         F.a11 * F.S.tp * F.S.tm - F.gg * F.S.hp * F.S.hm,
         F.a12 * F.S.tm * F.S.sp - F.gg * F.S.hm * F.S.kp, F.a12 * F.S.tm,
@@ -1962,11 +1940,12 @@ theorem rimK2T1p (H1 : F.S.am = F.S.bp) (H2 : F.S.bp = F.S.sp * F.S.A2) (hts : F
       rw [hc]
       rcases zmod6_cases i with rfl | rfl | rfl | rfl | rfl | rfl <;>
         simp only [hex6_0, hex6_1, hex6_2, hex6_3, hex6_4, hex6_5, GG, Gf] <;> simp <;> ring
-    have hz' : (fun i => F.GG (F.ptC (c i)) ⟨F.S.tm, 0, -F.S.hm⟩) = fun i : ZMod 6 => ![
+    have hz' : (fun i => F.GG (F.toFrame7.ptC (c i)) ⟨F.S.tm, 0, -F.S.hm⟩) = fun i : ZMod 6 => ![
         F.a11 * F.S.tm * F.S.tm + F.gg * F.S.hm * F.S.hm, F.a11 * F.S.tm,
         F.a11 * F.S.tp * F.S.tm - F.gg * F.S.hp * F.S.hm,
         F.a12 * F.S.tm * F.S.sp - F.gg * F.S.hm * F.S.kp, F.a12 * F.S.tm,
         F.a12 * F.S.tm * F.S.sm + F.gg * F.S.hm * F.S.km] i := funext hz
+    simp only [toFrame7_GG]
     rw [hz']
     have hz40 := t1_z4_lt_z0 (g := F.gg) hA11 htm hsm1 hts F.Km_eq hS
     have m1 := mul_pos hA htm

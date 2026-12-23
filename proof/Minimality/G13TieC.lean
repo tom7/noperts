@@ -1,5 +1,7 @@
 module
 
+public import MathlibSubset
+public import Minimality.G13Tie
 public import Minimality.G13TieProof
 
 @[expose] public section
@@ -17,11 +19,11 @@ open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimal
   Minimality.T24.Sym Minimality.Frame Minimality.T24.TailCerts Minimality.TailK2Close
   Minimality.FootView012 Minimality.FootView012b Minimality.CoverOB1 Minimality.T24.Corner
   Minimality.T24.Z0 Minimality.T24.ChamberAssembly
-  Minimality.FootView126 Minimality.FootView025 Minimality.GlueChain Minimality.MuReciprocal
+  Minimality.FootView126 Minimality.FootView025 Minimality.MuReciprocal
   Minimality.ChainAssembly Minimality.ChainTails Minimality.ChainTails2
-  Minimality.ChainTails3 Minimality.ChainTails4 Minimality.ChainTails6 Minimality.ChainTails13
+  Minimality.ChainTails3 Minimality.ChainTails4 Minimality.ChainTails13
   Minimality.ViewA Minimality.G13ViewA Minimality.G13ViewA2 Minimality.G13Carbon Minimality.W7Circle
-  Minimality.G13Generic Minimality.G13Kill Minimality.G13Assembly2 Minimality.G13Tie Minimality.G13Q
+  Minimality.G13Generic Minimality.G13Kill Minimality.G13Assembly2 Minimality.G13Tie
   Minimality.RimCell Minimality.Circle012Lex Minimality.RimBridge24 Minimality.RimBridge Minimality.ViewP
   Minimality.EdgeOrient24 Minimality.G13TieProof
 
@@ -800,16 +802,6 @@ theorem g13TieC_core (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain 
         · rw [inner_neg_right, real_inner_comm, B.hf0, neg_zero]
         · rw [inner_neg_right, real_inner_comm, B.hP0, neg_zero]
       exact n8_ne F (zv_zero hdet h hz.2 hz.1)
-
-theorem g13TieC_proof : Minimality.G13Tie.G13TieC := by
-  intro x F s t hh hb _
-  exact g13TieC_core F hh.1 (fun h => hh.1.2.2.2.2.2.2.2 h) hb
-
-theorem g13TieC'_proof : Minimality.G13Tie.G13TieC' := by
-  intro x F s t hh hb _
-  have hR : ¬ IsRupert (univ.image x) := fun h => hh.1.2.2.2.2.2.2.2 h
-  have hCRm := coreRest_mirror hh.1 hR
-  exact g13TieC_core (sym24 F) hCRm (fun h => hR (isRupert_of_comp_pi24 h)) hb
 
 /-! ### 8. Rims for `N4 < 0` (case 2A / 2C of A369) -/
 

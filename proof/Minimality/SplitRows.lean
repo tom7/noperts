@@ -1,6 +1,6 @@
 module
 
-public import Mathlib
+public import MathlibSubset
 public import Minimality.DepthSeparated
 public import Minimality.Tilt
 

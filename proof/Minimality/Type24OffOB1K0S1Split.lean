@@ -1,8 +1,7 @@
 module
 
-public import Minimality.Type24OffOB1Res34
-public import Minimality.Type24OffOB1K0TieS
-public import Minimality.Type24HoleStatement
+public import MathlibSubset
+public import Minimality.Type24OffOB1K0A130P
 
 /-!
 # Type24OffOB1K0S1Split

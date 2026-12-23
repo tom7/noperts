@@ -1,8 +1,7 @@
 module
 
-public import Minimality.Type08T4
-public import Minimality.EdgeView
 public import Minimality.QuadFacets
+public import Minimality.Type08Lemmas
 
 @[expose] public section
 

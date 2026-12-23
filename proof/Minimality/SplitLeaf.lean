@@ -1,9 +1,9 @@
 module
 
-public import Mathlib
+public import MathlibSubset
 public import Minimality.SplitRows
+public import Minimality.Type20Bridge
 public import Minimality.Type21SAT.Lex2
-public import Minimality.ManyTies
 
 /-!
 # The split leaf (Theorem 8.10 rows) for the SAT bridges of types 16 and 29

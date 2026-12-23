@@ -1,6 +1,6 @@
 module
 
-public import Mathlib
+public import MathlibSubset
 public import Minimality.RimCellVertex
 public import Minimality.RobustUnimodal
 public import Minimality.EdgeView

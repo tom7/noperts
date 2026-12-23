@@ -1,7 +1,8 @@
 module
 
+public import MathlibSubset
+public import Minimality.Type21Sl2C
 public import Minimality.WallView
-public import Minimality.SilS0XB
 
 @[expose] public section
 

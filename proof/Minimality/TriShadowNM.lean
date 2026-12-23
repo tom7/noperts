@@ -1,6 +1,6 @@
 module
 
-public import Minimality.TriShadowMid
+public import Minimality.TriShadow
 
 @[expose] public section
 

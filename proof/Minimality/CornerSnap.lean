@@ -1,6 +1,7 @@
 module
 
-public import Minimality.Type24Snap
+public import MathlibSubset
+public import Minimality.Type24WP
 
 @[expose] public section
 
@@ -45,43 +46,9 @@ structure Corner (ι : Type*) where
 
 variable {ι : Type*}
 
-/-- The frame coordinates represent the points `x`. -/
-def Corner.Rep (C : Corner ι) (x : ι → ℝ³) : Prop :=
-  ∀ v w, x v - x w = (C.Xa v - C.Xa w) • C.ea + (C.Xb v - C.Xb w) • C.eb +
-    (C.Xc v - C.Xc w) • C.ec
-
 /-- The space view of oblique view coordinates `d`. -/
 noncomputable def Corner.view (C : Corner ι) (d : Fin 3 → ℝ) : ℝ³ :=
   d 0 • C.ea + d 1 • C.eb + d 2 • C.ec
-
-/-- **The snap depth** (depth at the exact corner, same oblique coordinates and axis lengths). -/
-noncomputable def Corner.snapDepth (C : Corner ι) (d : Fin 3 → ℝ) (v : ι) : ℝ :=
-  d 0 * ‖C.ea‖ ^ 2 * C.Xa v + d 1 * ‖C.eb‖ ^ 2 * C.Xb v + d 2 * ‖C.ec‖ ^ 2 * C.Xc v
-
-/-- The coefficient of `h_ab = ⟪e_a, e_b⟫` in `z_v − z_w` at the view `d` (17.1). -/
-noncomputable def Corner.cosCoefAB (C : Corner ι) (d : Fin 3 → ℝ) (v w : ι) : ℝ :=
-  d 0 * (C.Xb v - C.Xb w) + d 1 * (C.Xa v - C.Xa w)
-
-/-- The coefficient of `h_ac`. -/
-noncomputable def Corner.cosCoefAC (C : Corner ι) (d : Fin 3 → ℝ) (v w : ι) : ℝ :=
-  d 0 * (C.Xc v - C.Xc w) + d 2 * (C.Xa v - C.Xa w)
-
-/-- The coefficient of `h_bc`. -/
-noncomputable def Corner.cosCoefBC (C : Corner ι) (d : Fin 3 → ℝ) (v w : ι) : ℝ :=
-  d 1 * (C.Xc v - C.Xc w) + d 2 * (C.Xb v - C.Xb w)
-
-/-- **Lemma F2 (ii) / 17.1 at any oblique view**: `z_v − z_w` is the snap depth difference plus
-a form linear in the three axis inner products. -/
-theorem Corner.Rep.depth_sub {C : Corner ι} {x : ι → ℝ³} (hC : C.Rep x) (d : Fin 3 → ℝ) (v w : ι) :
-    ⟪x v, C.view d⟫ - ⟪x w, C.view d⟫ =
-      (C.snapDepth d v - C.snapDepth d w) + C.cosCoefAB d v w * ⟪C.ea, C.eb⟫ +
-        C.cosCoefAC d v w * ⟪C.ea, C.ec⟫ + C.cosCoefBC d v w * ⟪C.eb, C.ec⟫ := by
-  rw [← inner_sub_left, hC v w]
-  simp only [Corner.view]
-  rw [inner_frame_diff, real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq,
-    real_inner_self_eq_norm_sq]
-  simp only [Corner.snapDepth, Corner.cosCoefAB, Corner.cosCoefAC, Corner.cosCoefBC]
-  ring
 
 /-! ### The type-free snap lemma -/
 

@@ -1,8 +1,8 @@
 module
 
-public import Minimality.Type24SAT.K24.CornerOB1
-public import Mathlib
-public import Minimality.CornerEQCert
+public import MathlibSubset
+public import Minimality.RimCellView
+public import Minimality.Type24SAT.Tie.TRule
 
 @[expose] public section
 set_option autoImplicit false

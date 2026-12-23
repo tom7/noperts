@@ -1,6 +1,9 @@
 module
 
-public import Minimality.Type24OffOB1J0AsmII
+public import MathlibSubset
+public import Minimality.Type24OffOB1J0AsmId
+public import Minimality.Type24OffOB1J0LetB
+public import Minimality.Type24OffOB1J0LetE
 
 /-!
 # Type24OffOB1J0LetF

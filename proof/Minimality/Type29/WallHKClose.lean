@@ -1,7 +1,9 @@
 module
 
+public import Minimality.SVCLex
+public import MathlibSubset
+public import Minimality.Type29.PerpRim
 public import Minimality.Type29.TieHK
-public import Minimality.Type29.Transport
 
 /-!
 # Type 29: Complete closure of the `h = k = 1` tie (`A185` §1 / `HT484a` (b))
@@ -24,7 +26,7 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
 open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
-open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.ArcView
+open Minimality.H29.RimCerts
 open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.RimH Minimality.EdgeTie
 open Minimality.H29.Transport Minimality.SVC Minimality.SVCC Minimality.LexCell
 open Minimality.H29.TieHK

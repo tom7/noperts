@@ -1,8 +1,19 @@
 module
 
-public import Minimality.Type29.CapSandwich
+public import MathlibSubset
+public import Basic
 public import Minimality.GenericAffineSamples
+public import Minimality.LevelCorner
+public import Minimality.LinkDSP24
+public import Minimality.SAT.Lit
+public import Minimality.SATBlocks
+public import Minimality.SVC
+public import Minimality.Sym24Transport
+public import Minimality.Type24SAT.K24.Wire24
+public import Minimality.Type24SAT.Tie.DataNotation
+public import Minimality.Type24SAT.Tie.TRule
 public import Minimality.Type29.GA
+public import Minimality.Type29.TSAT.TRule
 
 @[expose] public section
 

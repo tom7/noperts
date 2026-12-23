@@ -14,52 +14,6 @@ open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24.Z0
   Minimality.T24.ResidueRows Minimality.T24.TailCerts Minimality.Frame Minimality.RimCell
   Minimality.TailFlipFacet
 
-/-- facet functional proportional to the frame determinant on any facet through frame points a b c -/
-theorem facet_ratio {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (k : Fin 9) (a b c i j : Fin 7)
-    (ha : F.f k (x a) = 0) (hb : F.f k (x b) = 0) (hc : F.f k (x c) = 0) :
-    (Matrix.of ![frameY x 1 0 2 6 b - frameY x 1 0 2 6 a, frameY x 1 0 2 6 c - frameY x 1 0 2 6 a,
-        frameY x 1 0 2 6 j - frameY x 1 0 2 6 a]).det * F.f k (x i) =
-    (Matrix.of ![frameY x 1 0 2 6 b - frameY x 1 0 2 6 a, frameY x 1 0 2 6 c - frameY x 1 0 2 6 a,
-        frameY x 1 0 2 6 i - frameY x 1 0 2 6 a]).det * F.f k (x j) := by
-  obtain ⟨Y, hY_eq⟩ : ∃ Y, Y = frameY x 1 0 2 6 := ⟨_, rfl⟩
-  rw [← hY_eq]
-  have hE := frameE_det_ne_of_fac F
-  let p := Y b - Y a
-  let q := Y c - Y a
-  let D : Fin 7 → ℝ := fun m => (Matrix.of ![p, q, Y m - Y a]).det
-  let α := (Matrix.of ![Y i - Y a, q, Y j - Y a]).det
-  let β := (Matrix.of ![p, Y i - Y a, Y j - Y a]).det
-  have hY_comb : D j • (Y i - Y a) - D i • (Y j - Y a) = α • (Y b - Y a) + β • (Y c - Y a) := by
-    ext m
-    rcases (by decide : ∀ j : Fin 3, j = 0 ∨ j = 1 ∨ j = 2) m with rfl | rfl | rfl <;>
-      (dsimp [D, α, β, p, q]
-       simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-         Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, Pi.add_apply,
-         smul_eq_mul]
-       ring)
-  have hmul : ∀ v : Fin 7,
-      WithLp.ofLp (x v - x 1) = (frameE x 1 0 2 6) *ᵥ (Y v) := by
-    intro v
-    have hv := congrArg WithLp.ofLp (frame_eq (x := x) 1 0 2 6 hE v)
-    simp only [WithLp.ofLp_add, Minimality.RimCell.emb] at hv
-    rw [WithLp.ofLp_sub, hv, hY_eq]
-    abel
-  have hdiff : ∀ a b : Fin 7,
-      WithLp.ofLp (x a - x b) = (frameE x 1 0 2 6) *ᵥ (Y a - Y b) := by
-    intro a b
-    rw [show x a - x b = (x a - x 1) - (x b - x 1) by abel, WithLp.ofLp_sub,
-      hmul a, hmul b, Matrix.mulVec_sub]
-  have hx_comb : D j • (x i - x a) - D i • (x j - x a) =
-      α • (x b - x a) + β • (x c - x a) := by
-    apply WithLp.ofLp_injective
-    simp only [WithLp.ofLp_sub, WithLp.ofLp_add, WithLp.ofLp_smul, hdiff,
-      ← Matrix.mulVec_smul, ← Matrix.mulVec_sub, ← Matrix.mulVec_add, hY_comb]
-  have h := congrArg (fun v => ⟪F.N k, v⟫) hx_comb
-  simp only [inner_sub_right, inner_add_right, real_inner_smul_right, F.inner_sub, ha, hb, hc] at h
-  simp only [sub_zero, mul_zero, add_zero] at h
-  show D j * F.f k (x i) = D i * F.f k (x j)
-  linarith
-
 /-! ## (B) k02 row in general position -/
 
 open Minimality.SeamRowK02 Minimality.TailRowsE

@@ -1,7 +1,6 @@
 module
 
 public import Minimality.Type08Lemmas
-public import Minimality.L8T3
 
 @[expose] public section
 

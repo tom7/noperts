@@ -1,12 +1,9 @@
 module
 
-public import Minimality.ChainTails3
-public import Minimality.Tilt
-public import Minimality.RimCellView
-public import Minimality.HiddenEnd
-public import Minimality.CornerFrame
-public import Minimality.Type24CoverOB1
-public import Minimality.FrameMotionRows
+public import MathlibSubset
+public import Minimality.TailClassALits
+public import Minimality.TailK1aZ16Base
+public import Minimality.TailK2Closed
 
 @[expose] public section
 
@@ -31,7 +28,7 @@ namespace Minimality.Circle012Lex
 
 open scoped RealInnerProductSpace Topology Matrix
 open Finset Filter Minimality Minimality.H21 Minimality.T24 Minimality.T24.SAT Minimality.Frame
-  Minimality.T24.TailCerts Minimality.ChainTails3 Minimality.FrameMotionRows Minimality.RimCell
+  Minimality.T24.TailCerts Minimality.RimCell
 
 /-! ### 1. Facet inner products in `frameE x 1 0 2 6` -/
 
@@ -40,14 +37,6 @@ private theorem emb_frameE_eq (x : Fin 7 → ℝ³) (v : Fin 3 → ℝ) :
   ext k
   simp [emb, frameE, Matrix.mulVec, dotProduct, Fin.sum_univ_three]
   ring
-
-private theorem fac_zero {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (i : Fin 7)
-    (hi : i ∈ s0x_S24 t) : F.f t (x i) = 0 :=
-  F.zero t i hi
-
-private theorem fac_neg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (i : Fin 7)
-    (hi : i ∉ s0x_S24 t) : F.f t (x i) < 0 :=
-  F.neg t i hi
 
 /-! ### 1b. Mirror `016` circle `w016 lam eps = ![lam, eps, 1]` -/
 

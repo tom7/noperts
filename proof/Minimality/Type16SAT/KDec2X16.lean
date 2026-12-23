@@ -1,6 +1,8 @@
 module
 
-public import Minimality.Type16SAT.KDecX16
+public import Minimality.SATRow
+public import MathlibSubset
+public import Minimality.Type16SAT.KDecK16
 public import Minimality.Type16SAT.TabY
 
 @[expose] public section
@@ -48,7 +50,7 @@ def rowSK2Xc (U C C2 : List LitW) (fam : Nat) (p : List Nat) (cl : List LitW) : 
 
 /-- The check of a packed row. -/
 def rowSK2X (U C C2 : List LitW) (chunks : List (List W)) (n : Nat) : Bool :=
-  rowSK2Xc U C C2 (decRow n).1 (decRow n).2.1 ((decRow n).2.2.map (litOfCW chunks))
+  rowSK2Xc U C C2 (Minimality.SATRow.decRow n).1 (Minimality.SATRow.decRow n).2.1 ((Minimality.SATRow.decRow n).2.2.map (litOfCW chunks))
 
 /-- A checked row holds under `rhoW` of every non-Rupert type 16 shape. -/
 theorem rowSK2Xc_holds (U C C2 : List LitW) (F : S0xFac 8 V2.fIdx x) (hx : Function.Injective x)

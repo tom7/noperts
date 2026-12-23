@@ -22,9 +22,9 @@ open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimal
   Minimality.T24.Sym Minimality.Frame Minimality.T24.TailCerts Minimality.TailK2Close
   Minimality.FootView012 Minimality.FootView012b Minimality.CoverOB1 Minimality.T24.Corner
   Minimality.T24.Z0 Minimality.T24.ChamberAssembly
-  Minimality.FootView126 Minimality.FootView025 Minimality.GlueChain Minimality.MuReciprocal
+  Minimality.FootView126 Minimality.FootView025 Minimality.MuReciprocal
   Minimality.ChainAssembly Minimality.ChainTails Minimality.ChainTails2
-  Minimality.ChainTails3 Minimality.ChainTails4 Minimality.ChainTails6 Minimality.ChainTails13
+  Minimality.ChainTails3 Minimality.ChainTails4 Minimality.ChainTails13
   Minimality.ViewA Minimality.G13ViewA Minimality.G13ViewA2 Minimality.G13Carbon Minimality.W7Circle
   Minimality.G13Generic Minimality.G13Kill Minimality.G13Assembly2 Minimality.G13Tie Minimality.G13Q
   Minimality.RimCell Minimality.Circle012Lex Minimality.RimBridge24 Minimality.RimBridge Minimality.ViewP
@@ -409,35 +409,5 @@ theorem b1l_closed5 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x
     exact ⟨hrn, fun ⟨a, b, c, d, e, f⟩ => hR (rn7_closed_A F hCR hrn.1 a b c d e f)⟩
   · right
     exact ⟨hrh, fun hG => hR (rh4_closed_of_good F hCR.1 (cbarIn_of_coreRestDomain hCR) hrh hG)⟩
-
-/-- **Open corner (left), A385.** -/
-def G13TieB1L_open5 : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), G13Hyp x F s t →
-    BoxL1b x F → (H3_num x ≤ 0 ∨ H4_num x ≤ 0) → LC012Tie x F → B1LCorner5 x F →
-    G13b1 (x ∘ pi24) (sym24 F)
-
-/-- **Open corner (right, mirror), A385.** -/
-def G13TieB1R_open5 : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), G13Hyp x F s t →
-    BoxR1b x F → (H3_num (x ∘ pi24) ≤ 0 ∨ H4_num (x ∘ pi24) ≤ 0) →
-    LC012Tie (x ∘ pi24) (sym24 F) → B1LCorner5 (x ∘ pi24) (sym24 F) → G13b1 x F
-
-theorem open4_of_open5L (h : G13TieB1L_open5) : G13TieB1L_open4 := by
-  intro x F s t hh hbox hH ht hc4
-  by_cases hc : B1LCorner5 x F
-  · exact h x F s t hh hbox hH ht hc
-  · exact (hh.1.2.2.2.2.2.2.2 ((b1l_closed5 F hh.1 hbox hc))).elim
-
-theorem open4_of_open5R (h : G13TieB1R_open5) : G13TieB1R_open4 := by
-  intro x F s t hh hbox hH ht hc4
-  by_cases hc : B1LCorner5 (x ∘ pi24) (sym24 F)
-  · exact h x F s t hh hbox hH ht hc
-  · have hR : ¬ IsRupert (univ.image x) := fun h => hh.1.2.2.2.2.2.2.2 h
-    exact (hR (isRupert_of_comp_pi24 (b1l_closed5 (sym24 F) (coreRest_mirror hh.1 hR) hbox hc))).elim
-
-/-- **Assembly 9.**  `ChainTailG13_leaf2` from the two A385 corner Props. -/
-theorem chainTailG13_leaf2_of_props9 (hL : G13TieB1L_open5) (hR : G13TieB1R_open5) :
-    ChainTailG13_leaf2 :=
-  chainTailG13_leaf2_of_props8 (open4_of_open5L hL) (open4_of_open5R hR)
 
 end Minimality.G13Corner5Proof

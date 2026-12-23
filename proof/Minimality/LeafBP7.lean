@@ -1,6 +1,7 @@
 module
 
-public import Minimality.LeafB
+public import MathlibSubset
+public import Minimality.A81
 
 @[expose] public section
 

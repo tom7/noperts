@@ -1,6 +1,6 @@
 module
 
-public import Mathlib
+public import MathlibSubset
 public import Minimality.Type16Limit
 public import Minimality.LimitRim
 public import Minimality.Tilt
@@ -92,88 +92,10 @@ theorem exists_limit_rimCert_aux {n : ℕ} (x : Fin n → ℝ³)
     isRobustUnimodal_of_tendsto_ties (fun i => (hxs (lab i)).inner hus)
       (hcert.mono fun t ht => ⟨ht.1.robust, ht.2⟩)
   -- the frame at `K`
-  obtain ⟨R, hR, r, hr, hRu⟩ := exists_rotation_to_ez_pos u hu
+  obtain ⟨R, hR, r, hr, hRu, hW2, hhull, hNC⟩ := exists_screen_frame x hsp lab hu hW hS
   set P : ℝ³ → ℝ² := fun v => proj_xy (R.toEuclideanLin v) with hPdef
   have hPsub : ∀ a b, P a - P b = P (a - b) := fun a b => proj_rot_sub R a b
-  have hPadd : ∀ a b, P (a + b) = P a + P b := fun a b => by
-    simp only [hPdef, map_add, proj_xy_add']
-  have hPsmul : ∀ (c : ℝ) a, P (c • a) = c • P a := fun c a => by
-    simp only [hPdef, map_smul, proj_xy_smul']
-  have hPu : P u = 0 := by
-    simp only [hPdef, hRu, proj_xy_smul']
-    have : proj_xy ez = 0 := by ext j; fin_cases j <;> simp [proj_xy, ez]
-    rw [this, smul_zero]
   set p : ZMod k → ℝ² := fun i => P (X i) with hpdef
-  have hW2 : ∀ a b c, CycBetween a b c → 0 ≤ cross2 (p b - p a) (p c - p a) := by
-    intro a b c h
-    have := hW a b c h
-    rw [← cross2_proj_rot hR hRu, ← proj_rot_sub, ← proj_rot_sub] at this
-    exact nonneg_of_mul_nonneg_right (by linarith) hr
-  -- every point projects into the hull of the labels
-  have hhull : ∀ m, P (x m) ∈ convexHull ℝ (Set.range p) := by
-    intro m
-    by_contra hnot
-    obtain ⟨f, c, hfz, hfC⟩ := geometric_hahn_banach_point_closed (convex_convexHull ℝ _)
-      ((Set.finite_range p).isCompact_convexHull (𝕜 := ℝ)).isClosed hnot
-    have hf : ∀ z : ℝ², f z = ⟪!₂[f (EuclideanSpace.single 0 1), f (EuclideanSpace.single 1 1)],
-        z⟫ := by
-      intro z
-      have hz : z = z 0 • EuclideanSpace.single 0 1 + z 1 • EuclideanSpace.single 1 1 := by
-        ext j; fin_cases j <;> simp
-      conv_lhs => rw [hz]
-      rw [map_add, map_smul, map_smul]
-      simp [PiLp.inner_apply, Fin.sum_univ_two, smul_eq_mul]
-    obtain ⟨w, hwv, hwu, -⟩ := exists_lift_screen hR hRu
-      (-!₂[f (EuclideanSpace.single 0 1), f (EuclideanSpace.single 1 1)])
-    obtain ⟨i, hi⟩ := hS m w hwu
-    rw [hwv, hwv, inner_neg_left, inner_neg_left, ← hf, ← hf] at hi
-    have := hfC (p i) (subset_convexHull ℝ _ ⟨i, rfl⟩)
-    simp only [hpdef, hXdef] at this hi
-    linarith
-  -- the labels are not on one line
-  have hNC : ∃ a b c, cross2 (p b - p a) (p c - p a) ≠ 0 := by
-    by_contra hcol
-    push Not at hcol
-    obtain ⟨i, j, l', m, hdet⟩ := hsp
-    apply hdet
-    -- a nonzero screen functional constant on the labels
-    obtain ⟨ν, hν0, hν⟩ : ∃ ν : ℝ², ν ≠ 0 ∧ ∀ a, ⟪ν, p a - p 0⟫ = 0 := by
-      by_cases hall : ∀ a, p a = p 0
-      · refine ⟨EuclideanSpace.single 0 1, ?_, fun a => by rw [hall a, sub_self, inner_zero_right]⟩
-        intro h0
-        have := congrArg (fun z : ℝ² => z 0) h0
-        simp at this
-      push Not at hall
-      obtain ⟨b, hb⟩ := hall
-      refine ⟨!₂[-(p b - p 0) 1, (p b - p 0) 0], ?_, fun a => ?_⟩
-      · intro h0
-        apply hb
-        have h0' := congrArg (fun z : ℝ² => z 0) h0
-        have h1' := congrArg (fun z : ℝ² => z 1) h0
-        simp at h0' h1'
-        rw [← sub_eq_zero]
-        ext j; fin_cases j <;> simp <;> linarith
-      · rw [inner_rot_eq_cross2]; exact hcol 0 b a
-    have hplane : ∀ z ∈ convexHull ℝ (Set.range p), ⟪ν, z - p 0⟫ = 0 := by
-      intro z hz
-      have hconv : Convex ℝ {z : ℝ² | ⟪ν, z - p 0⟫ = 0} := by
-        have : {z : ℝ² | ⟪ν, z - p 0⟫ = 0} = {z : ℝ² | ⟪ν, z⟫ = ⟪ν, p 0⟫} := by
-          ext z; simp only [Set.mem_ofPred_eq, inner_sub_right, sub_eq_zero]
-        rw [this]
-        exact convex_hyperplane (innerₛₗ ℝ ν).isLinear _
-      refine convexHull_min ?_ hconv hz
-      rintro _ ⟨a, rfl⟩
-      exact hν a
-    obtain ⟨w, hwv, -, hw0⟩ := exists_lift_screen hR hRu ν
-    have hperp : ∀ a b : Fin n, ⟪w, x b - x a⟫ = 0 := by
-      intro a b
-      have ha := hplane _ (hhull a)
-      have hb := hplane _ (hhull b)
-      have e : proj_xy (R.toEuclideanLin (x b - x a)) = (P (x b) - p 0) - (P (x a) - p 0) := by
-        rw [← proj_rot_sub]; abel
-      rw [hwv, e, inner_sub_right, ha, hb, sub_zero]
-    exact det3_eq_zero_of_perp (hw0 hν0) (by rw [real_inner_comm]; exact hperp _ _)
-      (by rw [real_inner_comm]; exact hperp _ _) (by rw [real_inner_comm]; exact hperp _ _)
   -- the corner rim
   obtain ⟨k', hk', σ, hσcyc, hq, hpin⟩ := exists_cornerRim p hW2 hNC
   have hhull' : ∀ m, P (x m) ∈ convexHull ℝ (Set.range (p ∘ σ)) := fun m =>

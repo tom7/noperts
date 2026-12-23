@@ -1,7 +1,7 @@
 module
 
 
-public import Mathlib
+public import MathlibSubset
 
 @[expose] public section
 

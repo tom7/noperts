@@ -1,9 +1,10 @@
 module
 
-public import Minimality.SeamView32
-public import Minimality.SeamGeBase
-public import Minimality.SeamRoute9
-public import Minimality.FaceTieBridge
+public import MathlibSubset
+public import Minimality.K02General
+public import Minimality.SeamGeCert
+public import Minimality.SeamRouteLits
+public import Minimality.SeamRowC05264
 
 @[expose] public section
 
@@ -22,10 +23,7 @@ open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Min
   Minimality.MidG0SeamR Minimality.T24 Minimality.T24.TailHinge Minimality.Frame Minimality.T24.M4
   Minimality.MidG0SeamS Minimality.Seam295 Minimality.Seam297 Minimality.EdgeTieBridge
   Minimality.EdgeTieBridge.SeamInst Minimality.SeamRoute2 Minimality.T24.ResidueRows
-  Minimality.TailFlipFacet Minimality.SeamRoute3 Minimality.Seam311 Minimality.Seam316
-  Minimality.T24.A1 Minimality.Seam321 Minimality.Seam333 Minimality.Seam336 Minimality.Seam341
-  Minimality.Seam353 Minimality.Seam356 Minimality.Seam337 Minimality.SeamGeCert
-  Minimality.SeamGeBase Minimality.SeamView32
+  Minimality.TailFlipFacet Minimality.SeamGeCert
 
 /-- orientation of the seam basis `v1 = x3 - x2`, `v2 = x0 - x6`, `v3 = x5 - x0`. -/
 noncomputable def Dv (x : Fin 7 → ℝ³) : ℝ := det3 (x 3 - x 2) (x 0 - x 6) (x 5 - x 0)
@@ -125,9 +123,5 @@ theorem lit_f46 (C : Coord x B A s t) (hB : 0 < B) (hA1 : A < 1)
 end lits
 
 /-! ### Satisfiability of the algebraic part -/
-
-noncomputable def x7 : Fin 7 → ℝ³ :=
-  ![!₂[0, 0, 0], !₂[3, 3, 3], !₂[-21/16, -5/8, 2 - 0], !₂[-5/16, -5/8, 2], !₂[-1/4, -1/2, 0],
-    !₂[0, 0, 1], !₂[-1, -1, 0]]
 
 end Minimality.SeamView32Frame

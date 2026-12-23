@@ -1,6 +1,8 @@
 module
 
+public import MathlibSubset
 public import Minimality.Type21SAT.LexRule
+public import Minimality.Type21SAT.Rule2
 
 @[expose] public section
 

@@ -1,9 +1,8 @@
 module
 
-public import Minimality.DiagCross
-public import Minimality.RimCell
-public import Minimality.Slide
-public import Minimality.UnimodalCert
+public import MathlibSubset
+public import Minimality.RimCellClosed
+public import Minimality.Type24SAT.K24.WallEG
 
 @[expose] public section
 

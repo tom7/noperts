@@ -1467,16 +1467,4 @@ theorem n8ZeroSplit : A48.N8ZeroSplit := by
   intro x F s t C hpos hZ
   exact (n8zero_close F C hpos hZ (Or.inl (n8zero_dt F C hpos hZ))).elim
 
-/-- root v80 form of leaf (c1), unconditional. -/
-theorem c1_root :
-    ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), H38Res4 x F s t → Yf x 5 0 ≤ Yf x 3 0 →
-      (Orth235 x F ∨ Copl2456 x ∨ Perp34_256 x) → False :=
-  A48b.c1_root n8ZeroSplit orthSplitParW A52.parRes
-
-/-- root v80 form of leaf (f), unconditional. -/
-theorem f_root :
-    ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-      (A41f2.FCtx x F s t ∧ (Orth235 x F ∨ Copl2456 x ∨ Perp34_256 x)) → False :=
-  A48b.f_root n8ZeroSplit orthSplitParW A52.parRes
-
 end Minimality.A48c

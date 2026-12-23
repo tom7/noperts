@@ -1,6 +1,6 @@
 module
 
-public import Minimality.Type29.SAT.Sem
+public import Minimality.Type29SAT.Core
 
 @[expose] public section
 
@@ -273,9 +273,6 @@ def liftL (l : Lit) : LitW := (l.1, W.base l.2)
 def liftS (t : S3) : S3W := (liftL t.1, liftL t.2)
 /-- Embed a menu clause. -/
 def liftCl (c : List Lit) : List LitW := c.map liftL
-
-/-- **`evalW_lift`**: a lifted literal has the value of the menu literal under `ρ ∘ base`. -/
-theorem evalW_lift (ρ : W → Bool) (l : Lit) : evalW ρ (liftL l) = evalL (fun v => ρ (W.base v)) l := rfl
 
 /-- **`holds_lift`**: a lifted clause holds under `ρ` iff the menu clause holds under `ρ ∘ base`. -/
 theorem holds_lift (ρ : W → Bool) (c : List Lit) :

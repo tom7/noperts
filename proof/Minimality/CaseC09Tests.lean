@@ -7,13 +7,36 @@ public import Minimality.Crossing
 
 /-!
 # Type 09, acute case (c): the tests (`FEWER-FACES-PROOFS.md` §27, continued (4))
+
+The tilt test `ST` and the type `C3` of frame coordinates are here, with `CaseC18.Frame7`, an
+arbitrary frame of the seven points; `Frame09.toFrame7` is the frame of type 09.
 -/
 
 namespace Minimality.CaseC09
 
 open Finset
 open scoped RealInnerProductSpace
+/-- Frame coordinates `(a, b, c)` of a vector `a u₁ + b u₂ + c e`. -/
+structure C3 where
+  x : ℝ
+  y : ℝ
+  z : ℝ
 
+namespace C3
+def sub (a b : C3) : C3 := ⟨a.x - b.x, a.y - b.y, a.z - b.z⟩
+end C3
+
+/-- The determinant of three coordinate vectors (`⟪a × b, w⟫`). -/
+def Dc (a b w : C3) : ℝ :=
+  (a.y * b.z - a.z * b.y) * w.x + (a.z * b.x - a.x * b.z) * w.y + (a.x * b.y - a.y * b.x) * w.z
+
+/-- The Gram form `diag(A, g)` on coordinates. -/
+def Gf (A11 A12 A22 g : ℝ) (a b : C3) : ℝ :=
+  A11 * (a.x * b.x) + A12 * (a.x * b.y + b.x * a.y) + A22 * (a.y * b.y) + g * (a.z * b.z)
+
+/-- The tilt test in frame coordinates (the sign `σ` fixes the screen orientation). -/
+def ST (σ : ℝ) (u v a b : C3) : Prop :=
+  0 < σ * Dc a b u ∨ (Dc a b u = 0 ∧ 0 < σ * Dc a b v)
 namespace Frame09
 variable {x : Fin 7 → ℝ³} (F : Frame09 x)
 
@@ -39,30 +62,8 @@ lemma x_eq (j : Fin 7) :
   · show x 6 = x 0 + 0 • (x 3 - x 0) + F.S.sm • (x 5 - x 0) + (-F.S.km) • F.e
     rw [F.x6_eq]; simp [sub_eq_add_neg]
 
-lemma coord_zero {a b c : ℝ} (h : a • (x 3 - x 0) + b • (x 5 - x 0) + c • F.e = 0) :
-    a = 0 ∧ b = 0 ∧ c = 0 := by
-  have := Fintype.linearIndependent_iff.mp F.indep ![a, b, c] (by
-    simpa [Fin.sum_univ_three] using h)
-  exact ⟨this 0, this 1, this 2⟩
-
-lemma exists_normal (a1 a2 a3 : ℝ) :
-    ∃ N : ℝ³, ∀ a b c : ℝ,
-      ⟪N, a • (x 3 - x 0) + b • (x 5 - x 0) + c • F.e⟫ = a1 * a + a2 * b + a3 * c := by
-  let ℓ : ℝ³ →ₗ[ℝ] ℝ := F.basis.constr ℝ ![a1, a2, a3]
-  refine ⟨(InnerProductSpace.toDual ℝ ℝ³).symm (LinearMap.toContinuousLinearMap ℓ), fun a b c => ?_⟩
-  rw [InnerProductSpace.toDual_symm_apply]
-  have h0 : ℓ (x 3 - x 0) = a1 := by
-    have := F.basis.constr_basis ℝ ![a1, a2, a3] 0
-    rwa [F.basis_apply] at this
-  have h1 : ℓ (x 5 - x 0) = a2 := by
-    have := F.basis.constr_basis ℝ ![a1, a2, a3] 1
-    rwa [F.basis_apply] at this
-  have h2 : ℓ F.e = a3 := by
-    have := F.basis.constr_basis ℝ ![a1, a2, a3] 2
-    rwa [F.basis_apply] at this
-  show ℓ _ = _
-  rw [map_add, map_add, map_smul, map_smul, map_smul, h0, h1, h2]
-  simp only [smul_eq_mul]; ring
+/-- The frame coordinates of the point `x j` (relative to `x 0`). -/
+noncomputable def ptC (j : Fin 7) : C3 := ⟨F.cx j, F.cy j, F.cz j⟩
 
 end Frame09
 
@@ -85,8 +86,245 @@ lemma affineIndependent_of_pair {a b c : ℝ³}
   have := h 1 0 (by rw [h0]; simp)
   exact one_ne_zero this.1
 
+end Minimality.CaseC09
+
+/-! ### An arbitrary frame of the seven points -/
+
+namespace Minimality.CaseC18
+
+open Finset Minimality.CaseC09
+open scoped RealInnerProductSpace
+
+/-- A frame of the seven points: `x j = base + ptC j` in the coordinates of `u₁, u₂, e`. -/
+structure Frame7 (x : Fin 7 → ℝ³) where
+  base : ℝ³
+  u1 : ℝ³
+  u2 : ℝ³
+  e : ℝ³
+  indep : LinearIndependent ℝ ![u1, u2, e]
+  inner_u1_e : ⟪u1, e⟫ = 0
+  inner_u2_e : ⟪u2, e⟫ = 0
+  ptC : Fin 7 → C3
+  x_eq : ∀ j, x j = base + (ptC j).x • u1 + (ptC j).y • u2 + (ptC j).z • e
+
+namespace Frame7
+variable {x : Fin 7 → ℝ³} (F : Frame7 x)
+
+/-- The vector with frame coordinates `p`. -/
+noncomputable def fvC (p : C3) : ℝ³ := p.x • F.u1 + p.y • F.u2 + p.z • F.e
+
+noncomputable def kap : ℝ := det3 F.u1 F.u2 F.e
+noncomputable def a11 : ℝ := ⟪F.u1, F.u1⟫
+noncomputable def a12 : ℝ := ⟪F.u1, F.u2⟫
+noncomputable def a22 : ℝ := ⟪F.u2, F.u2⟫
+noncomputable def gg : ℝ := ⟪F.e, F.e⟫
+
+/-- The depth form of the frame. -/
+noncomputable def GG (a b : C3) : ℝ := Gf F.a11 F.a12 F.a22 F.gg a b
+
+noncomputable def basis : Module.Basis (Fin 3) ℝ ℝ³ :=
+  basisOfLinearIndependentOfCardEqFinrank F.indep (by simp)
+
+lemma basis_apply (i : Fin 3) : F.basis i = ![F.u1, F.u2, F.e] i := by
+  simp [basis]
+
+lemma inner_frame (a b c a' b' c' : ℝ) :
+    ⟪a • F.u1 + b • F.u2 + c • F.e, a' • F.u1 + b' • F.u2 + c' • F.e⟫ =
+      F.a11 * (a * a') + F.a12 * (a * b' + a' * b) + F.a22 * (b * b') + F.gg * (c * c') := by
+  have h1 := F.inner_u1_e
+  have h2 := F.inner_u2_e
+  have h1' : ⟪F.e, F.u1⟫ = 0 := by rw [real_inner_comm]; exact h1
+  have h2' : ⟪F.e, F.u2⟫ = 0 := by rw [real_inner_comm]; exact h2
+  have h12 : ⟪F.u2, F.u1⟫ = ⟪F.u1, F.u2⟫ := real_inner_comm _ _
+  simp only [a11, a12, a22, gg, inner_add_left, inner_add_right, inner_smul_left,
+    inner_smul_right, h1, h2, h1', h2', h12, conj_trivial]
+  ring
+
+lemma coord_zero {a b c : ℝ} (h : a • F.u1 + b • F.u2 + c • F.e = 0) :
+    a = 0 ∧ b = 0 ∧ c = 0 := by
+  have := Fintype.linearIndependent_iff.mp F.indep ![a, b, c] (by
+    simpa [Fin.sum_univ_three] using h)
+  exact ⟨this 0, this 1, this 2⟩
+
+lemma exists_normal (a1 a2 a3 : ℝ) :
+    ∃ N : ℝ³, ∀ a b c : ℝ, ⟪N, a • F.u1 + b • F.u2 + c • F.e⟫ = a1 * a + a2 * b + a3 * c := by
+  let ℓ : ℝ³ →ₗ[ℝ] ℝ := F.basis.constr ℝ ![a1, a2, a3]
+  refine ⟨(InnerProductSpace.toDual ℝ ℝ³).symm (LinearMap.toContinuousLinearMap ℓ), fun a b c => ?_⟩
+  rw [InnerProductSpace.toDual_symm_apply]
+  have h0 : ℓ F.u1 = a1 := by
+    have := F.basis.constr_basis ℝ ![a1, a2, a3] 0
+    rwa [F.basis_apply] at this
+  have h1 : ℓ F.u2 = a2 := by
+    have := F.basis.constr_basis ℝ ![a1, a2, a3] 1
+    rwa [F.basis_apply] at this
+  have h2 : ℓ F.e = a3 := by
+    have := F.basis.constr_basis ℝ ![a1, a2, a3] 2
+    rwa [F.basis_apply] at this
+  show ℓ _ = _
+  rw [map_add, map_add, map_smul, map_smul, map_smul, h0, h1, h2]
+  simp only [smul_eq_mul]; ring
+
+lemma x_sub (j i : Fin 7) : x j - x i = F.fvC ((F.ptC j).sub (F.ptC i)) := by
+  rw [F.x_eq j, F.x_eq i]
+  simp only [fvC, C3.sub]
+  module
+
+lemma x_eq' (j : Fin 7) : x j = F.base + F.fvC (F.ptC j) := by
+  rw [F.x_eq j]
+  simp only [fvC]
+  module
+
+lemma decomp (w : ℝ³) : ∃ p : C3, w = F.fvC p := by
+  have h := F.basis.sum_repr w
+  simp only [Fin.sum_univ_three, F.basis_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
+    Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons] at h
+  exact ⟨⟨F.basis.repr w 0, F.basis.repr w 1, F.basis.repr w 2⟩, h.symm⟩
+
+lemma det3_fvC (a b w : C3) :
+    det3 (F.fvC a) (F.fvC b) (F.fvC w) = F.kap * Dc a b w := by
+  simp only [det3, kap, fvC, Dc, cross, PiLp.inner_apply, Fin.sum_univ_three]
+  simp
+  ring
+
+lemma inner_fvC (p q : C3) : ⟪F.fvC p, F.fvC q⟫ = F.GG p q := by
+  simp only [fvC, GG, Gf]
+  rw [F.inner_frame]
+
+lemma inner_x_fvC (j : Fin 7) (q : C3) :
+    ⟪x j, F.fvC q⟫ = ⟪F.base, F.fvC q⟫ + F.GG (F.ptC j) q := by
+  conv_lhs => rw [F.x_eq' j]
+  rw [inner_add_left, F.inner_fvC]
+
+lemma kap_ne : F.kap ≠ 0 := by
+  intro h0
+  have hN : ∀ w : ℝ³, ⟪cross F.u1 F.u2, w⟫ = 0 := by
+    intro w
+    obtain ⟨p, rfl⟩ := F.decomp w
+    simp only [fvC, inner_add_right, real_inner_smul_right, inner_cross_left, inner_cross_right]
+    have : ⟪cross F.u1 F.u2, F.e⟫ = 0 := h0
+    rw [this]; ring
+  have hc : cross F.u1 F.u2 = 0 := by
+    have := hN (cross F.u1 F.u2)
+    exact inner_self_eq_zero.mp this
+  have hu1 : F.u1 ≠ 0 := by
+    intro h
+    have := F.coord_zero (a := 1) (b := 0) (c := 0) (by rw [h]; simp)
+    exact one_ne_zero this.1
+  obtain ⟨r, hr⟩ : ∃ r : ℝ, F.u2 = r • F.u1 := ⟨_, eq_smul_of_cross_eq_zero hu1 hc⟩
+  have := F.coord_zero (a := -r) (b := 1) (c := 0) (by rw [one_smul, hr]; simp [neg_smul])
+  exact one_ne_zero this.2.1
+
+lemma GG_self_pos (p : C3) (hp : p.x ≠ 0 ∨ p.y ≠ 0 ∨ p.z ≠ 0) : 0 < F.GG p p := by
+  rw [← F.inner_fvC]
+  apply real_inner_self_pos.mpr
+  intro h0
+  have := F.coord_zero (a := p.x) (b := p.y) (c := p.z) (by exact h0)
+  rcases hp with h | h | h
+  · exact h this.1
+  · exact h this.2.1
+  · exact h this.2.2
+
+/-- **Theorem 5 in frame coordinates.**  `W = {x j | j ∈ I}` lies in the plane
+`a₁ cx + a₂ cy + a₃ cz = c₀`, contains three points of independent directions, and along the view
+`u₀ = p u₁ + q u₂ + r e` every other point of the set reaches a point of `W` with positive
+weights. -/
+theorem rupert_crossing (hx : Function.Injective x) (I : Finset (Fin 7)) (j0 j1 j2 : Fin 7)
+    (h0 : j0 ∈ I) (h1 : j1 ∈ I) (h2 : j2 ∈ I)
+    (hind : ∀ s t : ℝ,
+      s * ((F.ptC j1).x - (F.ptC j0).x) + t * ((F.ptC j2).x - (F.ptC j0).x) = 0 →
+      s * ((F.ptC j1).y - (F.ptC j0).y) + t * ((F.ptC j2).y - (F.ptC j0).y) = 0 →
+      s * ((F.ptC j1).z - (F.ptC j0).z) + t * ((F.ptC j2).z - (F.ptC j0).z) = 0 → s = 0 ∧ t = 0)
+    (a1 a2 a3 c0 : ℝ) (hplane : ∀ j ∈ I, a1 * (F.ptC j).x + a2 * (F.ptC j).y + a3 * (F.ptC j).z = c0)
+    (p q r : ℝ) (hnp : a1 * p + a2 * q + a3 * r ≠ 0)
+    (hcross : ∀ i : Fin 7, i ∉ I → ∃ (τ : ℝ) (m : Fin 7 → ℝ), (∀ j ∈ I, 0 < m j) ∧
+      ∑ j ∈ I, m j = 1 ∧ ∑ j ∈ I, m j * (F.ptC j).x = (F.ptC i).x + τ * p ∧
+      ∑ j ∈ I, m j * (F.ptC j).y = (F.ptC i).y + τ * q ∧
+      ∑ j ∈ I, m j * (F.ptC j).z = (F.ptC i).z + τ * r) :
+    IsRupert (Finset.univ.image x) := by
+  classical
+  obtain ⟨N, hN⟩ := F.exists_normal a1 a2 a3
+  have hNpt : ∀ j : Fin 7, ⟪N, x j⟫ = ⟪N, F.base⟫ +
+      (a1 * (F.ptC j).x + a2 * (F.ptC j).y + a3 * (F.ptC j).z) := by
+    intro j
+    rw [F.x_eq j, add_assoc, add_assoc, ← add_assoc ((F.ptC j).x • F.u1), inner_add_right]
+    rw [show (F.ptC j).x • F.u1 + (F.ptC j).y • F.u2 + (F.ptC j).z • F.e =
+      (F.ptC j).x • F.u1 + (F.ptC j).y • F.u2 + (F.ptC j).z • F.e from rfl]
+    rw [hN]
+  set W : Finset ℝ³ := I.image x with hW
+  have hWV : W ⊆ Finset.univ.image x := Finset.image_subset_image (Finset.subset_univ _)
+  have hWN : ∀ w ∈ W, ⟪N, w⟫ = ⟪N, F.base⟫ + c0 := by
+    intro w hw
+    obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hw
+    rw [hNpt, hplane j hj]
+  have hind3 : AffineIndependent ℝ ![x j0, x j1, x j2] := by
+    refine affineIndependent_of_pair fun s t hst => hind s t ?_ ?_ ?_ |> fun h => h
+    all_goals
+      have e : s • (x j1 - x j0) + t • (x j2 - x j0) =
+          (s * ((F.ptC j1).x - (F.ptC j0).x) + t * ((F.ptC j2).x - (F.ptC j0).x)) • F.u1 +
+          (s * ((F.ptC j1).y - (F.ptC j0).y) + t * ((F.ptC j2).y - (F.ptC j0).y)) • F.u2 +
+          (s * ((F.ptC j1).z - (F.ptC j0).z) + t * ((F.ptC j2).z - (F.ptC j0).z)) • F.e := by
+        rw [F.x_eq j1, F.x_eq j0, F.x_eq j2]; module
+      rw [e] at hst
+      have := F.coord_zero hst
+    · exact this.1
+    · exact this.2.1
+    · exact this.2.2
+  have hu0 : ⟪N, p • F.u1 + q • F.u2 + r • F.e⟫ ≠ 0 := by
+    rw [hN]; exact hnp
+  refine isRupert_of_crossing (Finset.univ.image x) W hWV N (⟪N, F.base⟫ + c0) hWN
+    (a := x j0) (b := x j1) (d := x j2) (Finset.mem_image_of_mem x h0)
+    (Finset.mem_image_of_mem x h1) (Finset.mem_image_of_mem x h2) hind3
+    (p • F.u1 + q • F.u2 + r • F.e) hu0 ?_
+  intro v hv hvW
+  obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp hv
+  have hi : i ∉ I := fun h => hvW (Finset.mem_image_of_mem x h)
+  obtain ⟨τ, m, hm, hm1, hcx, hcy, hcz⟩ := hcross i hi
+  have hinv : ∀ j, Function.invFun x (x j) = j := Function.leftInverse_invFun hx
+  refine ⟨τ, fun w => m (Function.invFun x w), ?_, ?_, ?_⟩
+  · intro w hw
+    obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hw
+    simp only [hinv]
+    exact hm j hj
+  · rw [hW, Finset.sum_image hx.injOn]
+    simp only [hinv]
+    exact hm1
+  · rw [hW, Finset.sum_image hx.injOn]
+    simp only [hinv]
+    have key : ∑ j ∈ I, m j • x j = (∑ j ∈ I, m j) • F.base +
+        (∑ j ∈ I, m j * (F.ptC j).x) • F.u1 + (∑ j ∈ I, m j * (F.ptC j).y) • F.u2 +
+        (∑ j ∈ I, m j * (F.ptC j).z) • F.e := by
+      simp only [Finset.sum_smul, ← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl fun j _ => ?_
+      rw [F.x_eq j]; module
+    rw [key, hm1, hcx, hcy, hcz, F.x_eq i]
+    module
+
+end Frame7
+
+end Minimality.CaseC18
+
+namespace Minimality.CaseC09
+
+open Finset
+open scoped RealInnerProductSpace
+
 namespace Frame09
 variable {x : Fin 7 → ℝ³} (F : Frame09 x)
+
+/-- The `Frame7` of a type-09 frame. -/
+noncomputable def toFrame7 : CaseC18.Frame7 x where
+  base := x 0
+  u1 := x 3 - x 0
+  u2 := x 5 - x 0
+  e := F.e
+  indep := F.indep
+  inner_u1_e := F.inner_u1_e
+  inner_u2_e := F.inner_u2_e
+  ptC := F.ptC
+  x_eq := F.x_eq
+
+/-- The points of the `Frame7` are those of the type-09 frame. -/
+@[simp] lemma toFrame7_ptC : F.toFrame7.ptC = F.ptC := rfl
 
 /-- **The coordinate form of Theorem 5.**  `W = {x j | j ∈ I}` lies in the plane
 `a₁ cx + a₂ cy + a₃ cz = c₀` (frame coordinates), contains three points of independent
@@ -104,61 +342,7 @@ theorem rupert_crossing (hx : Function.Injective x) (I : Finset (Fin 7)) (j0 j1 
       ∑ j ∈ I, m j = 1 ∧ ∑ j ∈ I, m j * F.cx j = F.cx i + τ * p ∧
       ∑ j ∈ I, m j * F.cy j = F.cy i + τ * q ∧ ∑ j ∈ I, m j * F.cz j = F.cz i + τ * r) :
     IsRupert (Finset.univ.image x) := by
-  classical
-  obtain ⟨N, hN⟩ := F.exists_normal a1 a2 a3
-  have hNpt : ∀ a b c : ℝ, ⟪N, x 0 + a • (x 3 - x 0) + b • (x 5 - x 0) + c • F.e⟫ =
-      ⟪N, x 0⟫ + (a1 * a + a2 * b + a3 * c) := by
-    intro a b c
-    rw [show x 0 + a • (x 3 - x 0) + b • (x 5 - x 0) + c • F.e =
-      x 0 + (a • (x 3 - x 0) + b • (x 5 - x 0) + c • F.e) by abel, inner_add_right, hN]
-  set W : Finset ℝ³ := I.image x with hW
-  have hWV : W ⊆ Finset.univ.image x := Finset.image_subset_image (Finset.subset_univ _)
-  have hWN : ∀ w ∈ W, ⟪N, w⟫ = ⟪N, x 0⟫ + c0 := by
-    intro w hw
-    obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hw
-    rw [F.x_eq j, hNpt, hplane j hj]
-  have hind3 : AffineIndependent ℝ ![x j0, x j1, x j2] := by
-    refine affineIndependent_of_pair fun s t hst => hind s t ?_ ?_ ?_ |> fun h => h
-    all_goals
-      have e : s • (x j1 - x j0) + t • (x j2 - x j0) =
-          (s * (F.cx j1 - F.cx j0) + t * (F.cx j2 - F.cx j0)) • (x 3 - x 0) +
-          (s * (F.cy j1 - F.cy j0) + t * (F.cy j2 - F.cy j0)) • (x 5 - x 0) +
-          (s * (F.cz j1 - F.cz j0) + t * (F.cz j2 - F.cz j0)) • F.e := by
-        rw [F.x_eq j1, F.x_eq j0, F.x_eq j2]; module
-      rw [e] at hst
-      have := F.coord_zero hst
-    · exact this.1
-    · exact this.2.1
-    · exact this.2.2
-  have hu0 : ⟪N, p • (x 3 - x 0) + q • (x 5 - x 0) + r • F.e⟫ ≠ 0 := by
-    rw [hN]; exact hnp
-  refine isRupert_of_crossing (Finset.univ.image x) W hWV N (⟪N, x 0⟫ + c0) hWN
-    (a := x j0) (b := x j1) (d := x j2) (Finset.mem_image_of_mem x h0)
-    (Finset.mem_image_of_mem x h1) (Finset.mem_image_of_mem x h2) hind3
-    (p • (x 3 - x 0) + q • (x 5 - x 0) + r • F.e) hu0 ?_
-  intro v hv hvW
-  obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp hv
-  have hi : i ∉ I := fun h => hvW (Finset.mem_image_of_mem x h)
-  obtain ⟨τ, m, hm, hm1, hcx, hcy, hcz⟩ := hcross i hi
-  have hinv : ∀ j, Function.invFun x (x j) = j := Function.leftInverse_invFun hx
-  refine ⟨τ, fun w => m (Function.invFun x w), ?_, ?_, ?_⟩
-  · intro w hw
-    obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hw
-    simp only [hinv]
-    exact hm j hj
-  · rw [hW, Finset.sum_image hx.injOn]
-    simp only [hinv]
-    exact hm1
-  · rw [hW, Finset.sum_image hx.injOn]
-    simp only [hinv]
-    have key : ∑ j ∈ I, m j • x j = (∑ j ∈ I, m j) • x 0 +
-        (∑ j ∈ I, m j * F.cx j) • (x 3 - x 0) + (∑ j ∈ I, m j * F.cy j) • (x 5 - x 0) +
-        (∑ j ∈ I, m j * F.cz j) • F.e := by
-      simp only [Finset.sum_smul, ← Finset.sum_add_distrib]
-      refine Finset.sum_congr rfl fun j _ => ?_
-      rw [F.x_eq j]; module
-    rw [key, hm1, hcx, hcy, hcz, F.x_eq i]
-    module
+  exact F.toFrame7.rupert_crossing hx I j0 j1 j2 h0 h1 h2 hind a1 a2 a3 c0 hplane p q r hnp hcross
 
 end Frame09
 
@@ -519,31 +703,6 @@ structure Tests09 (F : Frame09 x) : Prop where
     IsRupert (Finset.univ.image x)
   /-- 27.32's `M`-image (`c+ > d- = b-`), off the special position `c+ = b-`. -/
   t32 : F.S.cp ≠ F.S.bm → ¬ F.S.cp < F.S.bm → IsRupert (Finset.univ.image x)
-
-/-- **In the frame, off the special positions, either `V` is Rupert or the five conditions of
-Theorem 27.48 hold** (27.58, with the tests of item 3 as the hypotheses `T`). -/
-theorem rupert_or_27_48 (hx : Function.Injective x) (T : Tests09 F)
-    (sp0 : F.S.tm ≠ F.S.sm) (sp4 : F.S.ap ≠ F.S.cp) (sp5 : F.S.cp ≠ F.S.bm)
-    (sp1 : F.S.am ≠ F.S.bp) (sp2 : F.S.am ≠ F.S.dp) (sp3 : F.S.bp ≠ F.S.sp * F.S.A2) :
-    IsRupert (Finset.univ.image x) ∨
-      (F.S.tm < F.S.sm ∧ F.S.bp < F.S.am ∧ F.S.am < F.S.dp ∧ F.S.cm < F.S.dp ∧
-        F.S.bp < F.S.sp * F.S.A2) := by
-  by_cases hts : F.S.tm < F.S.sm
-  swap
-  · exact Or.inl (T.t31 sp0 sp4 (Or.inl hts))
-  by_cases hca : F.S.cp < F.S.ap
-  swap
-  · exact Or.inl (T.t31 sp0 sp4 (Or.inr hca))
-  by_cases hcb : F.S.cp < F.S.bm
-  swap
-  · exact Or.inl (T.t32 sp5 hcb)
-  by_cases hAM : F.S.AM
-  · exact Or.inl (T.am hAM)
-  by_cases hT5 : F.S.T5F1
-  · exact Or.inl (F.rupert_of_T5F1 hx hT5)
-  by_cases hQ : F.S.Q3456
-  · exact Or.inl (F.rupert_of_Q3456 hx hQ)
-  exact Or.inr (F.S.thm_27_58 hts hca hcb hAM hT5 hQ sp1 sp2 sp3)
 
 end Frame09
 

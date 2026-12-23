@@ -1,6 +1,7 @@
 module
 
-public import Minimality.A41f
+public import MathlibSubset
+public import Minimality.Edge02
 
 @[expose] public section
 
@@ -62,20 +63,6 @@ theorem chi_psi_pos {g X Y i j k p q r w μ μ' : ℝ} (hg : 0 < g) (hX : 0 < X)
   have b := j_lt_Xi (g := g) (X := Y) (i := j) (j := i) (k := k) (p := p) (q := r) (r := q) (w := w) (μ := μ') hg hdY hY hj hi hk hp hw hμ' (by linarith) hr h3' hd2
   constructor <;> linarith
 
-/-- (7): `λ v4 + (R - λ) u = R`, and `R > λ`, from the three coefficient identities
-(`s, t, F4, F5 > 0`, `R > 0`). -/
-theorem eq7 {lam s t F4 F5 v4 R u : ℝ} (hs : 0 < s) (ht : 0 < t) (h4 : 0 < F4) (h5 : 0 < F5)
-    (hR : 0 < R) (c1 : s * F4 + t * F5 = 1) (c2 : s * F4 * R = lam)
-    (c3 : s * F4 * v4 + t * F5 * u = 1) :
-    lam * v4 + (R - lam) * u = R ∧ lam < R := by
-  have ha : 0 < s * F4 := mul_pos hs h4
-  have hb : 0 < t * F5 := mul_pos ht h5
-  refine ⟨?_, ?_⟩
-  · have e : t * F5 = 1 - s * F4 := by linarith
-    rw [← c2]
-    linear_combination R * c3 - R * u * e
-  · rw [← c2]; nlinarith
-
 /-! ## (2) the equal-depth sweep -/
 
 section Sweep
@@ -98,8 +85,6 @@ def sJ (A2 E : V) (θ : ℝ) : V := A2 - θ • E
 def sT (W A2 E : V) (θ y : ℝ) : V := W - y • sJ A2 E θ
 
 theorem Gram.hEW (G : Gram W E A2 Q D δ χ θ) : ⟪E, W⟫ = 0 := by rw [real_inner_comm]; exact G.hWE
-theorem Gram.hWA (G : Gram W E A2 Q D δ χ θ) : ⟪W, A2⟫ = -δ := by rw [real_inner_comm]; exact G.hAW
-theorem Gram.hEA (G : Gram W E A2 Q D δ χ θ) : ⟪E, A2⟫ = χ := by rw [real_inner_comm]; exact G.hAE
 
 theorem Gram.J_E (G : Gram W E A2 Q D δ χ θ) : ⟪sJ A2 E θ, E⟫ = 0 := by
   simp only [sJ, inner_sub_left, real_inner_smul_left, G.hAE, G.hE]; linarith [G.hθ]

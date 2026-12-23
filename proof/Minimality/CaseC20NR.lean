@@ -1,6 +1,6 @@
 module
 
-public import Minimality.CaseC20ST
+public import Minimality.CaseC18Vertex
 public import Minimality.CaseC20Bridge
 
 @[expose] public section

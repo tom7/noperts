@@ -22,7 +22,7 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
 open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
-open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.ArcView
+open Minimality.H29.RimCerts
 open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.RimH Minimality.EdgeTie
 open Minimality.H29.Transport Minimality.SVC Minimality.SVCC Minimality.LexCell
 
@@ -120,16 +120,6 @@ lemma pick_u {m d L : ℝ} (hm : 0 < m) (hd : 0 < d) (hL : 0 ≤ L) :
   · field_simp; ring
 
 end facets
-
-/-- `WallTauN`: `0 < vDG3` on the main side with `k < 1`. -/
-def WallTauN {x : Fin 7 → ℝ³} (N : NF29 x) : Prop :=
-  1 < N.s →
-  -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 →
-  -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-  N.t * -N.a2 ≠ N.s * -N.b2 →
-  (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
-  N.h2 < 1 →
-    0 < vDG3 (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2
 
 variable {x : Fin 7 → ℝ³}
 
@@ -245,17 +235,5 @@ theorem wallTau_ofT (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDoma
     rw [hfin]; exact hpos
   have := pos_of_mul_pos_right this hd0.le
   linarith only [hG, this]
-
-
-theorem wallTau_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
-    (ht : N.t < 1)
-    (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N)
-    (hOS : OrdStrict.WallOrdSN N)
-    (hGN : WallA185.WallGNN N)
-    (hUU : WallH4U.WallUUN N)
-    (hK2S : Consolidate.WallK2SN N) :
-    WallTauN N := by
-  intro hs hq hJ htcse hm1ne hk1
-  exact wallTau_ofT N hN hD ht hMH hA hOS hGN hUU (fun a b c => hK2S a b c htcse) hs hq hJ hm1ne hk1
 
 end Minimality.H29.WallTau

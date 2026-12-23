@@ -1,6 +1,8 @@
 module
 
-public import Minimality.Type24Hole
+public import Minimality.TentApex
+public import Minimality.CornerTransfer
+public import Minimality.Type24OutsideCbar
 public import Minimality.M4bType24
 public import Minimality.M4Type24
 
@@ -48,29 +50,9 @@ def A1 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
 def A2 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
   1 < oblX0 x 5 ∧ F.f 8 (x 5) < F.f 8 (x 0)
 
-/-- The wall `a5 = 1` (in no region of A10). -/
-def WallA5 (x : Fin 7 → ℝ³) : Prop := oblX0 x 5 = 1
-
-/-- B-a4>1: `a5 < 1`, `sigma < 1`, `a4 > 1`. -/
-def BA4 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
-  oblX0 x 5 < 1 ∧ F.f 8 (x 0) < F.f 8 (x 5) ∧ 1 < oblX0 x 4
-
-/-- B-E0416: `a5 < 1`, `sigma < 1`, `a4 <= 1`, `nC < 0`, `tau < 1` (`tau < 1` iff `f6(x0) < f6(x4)`). -/
-def BE0416 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
-  oblX0 x 5 < 1 ∧ F.f 8 (x 0) < F.f 8 (x 5) ∧ oblX0 x 4 ≤ 1 ∧ nC x < 0 ∧ F.f 6 (x 0) < F.f 6 (x 4)
-
-/-- B-rest: `a5 < 1`, `sigma < 1`, `a4 <= 1`, not (`nC < 0` and `tau < 1`). -/
-def BRest (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
-  oblX0 x 5 < 1 ∧ F.f 8 (x 0) < F.f 8 (x 5) ∧ oblX0 x 4 ≤ 1 ∧
-    ¬ (nC x < 0 ∧ F.f 6 (x 0) < F.f 6 (x 4))
-
 /-- C_a: `a5 < 1`, `sigma >= 1`, `a4 > 1`, `tau <= 1` (`tau <= 1` iff `f6(x0) <= f6(x4)`). -/
 def CA (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
   oblX0 x 5 < 1 ∧ F.f 8 (x 5) ≤ F.f 8 (x 0) ∧ 1 < oblX0 x 4 ∧ F.f 6 (x 0) ≤ F.f 6 (x 4)
-
-/-- C_a2: `a5 < 1`, `sigma >= 1`, `a4 > 1`, `tau > 1`. -/
-def CA2 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
-  oblX0 x 5 < 1 ∧ F.f 8 (x 5) ≤ F.f 8 (x 0) ∧ 1 < oblX0 x 4 ∧ F.f 6 (x 4) < F.f 6 (x 0)
 
 /-- C_b: `a5 < 1`, `sigma >= 1`, `a4 <= 1`, `nC < 0`, `tau < 1`. -/
 def CB (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
@@ -167,47 +149,6 @@ theorem resid24_frame_signs {x : Fin 7 → ℝ³} (h : Resid24 x) (hO : ¬ H24K.
     exact ⟨div_neg_of_pos_of_neg b hD, div_pos_of_neg_of_neg c hD, div_pos_of_neg_of_neg d hD⟩
 
 /-! ### The covering theorem -/
-
-/-- The regions inside `OB1`, by trichotomies only (no hypothesis at all). -/
-theorem frame_cases (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) :
-    A1 x F ∨ A2 x F ∨ WallA5 x ∨ BA4 x F ∨ BE0416 x F ∨ BRest x F ∨
-      CA x F ∨ CA2 x F ∨ CB x F ∨ CC x F := by
-  unfold A1 A2 WallA5 BA4 BE0416 BRest CA CA2 CB CC
-  rcases lt_trichotomy (oblX0 x 5) 1 with h5 | h5 | h5
-  · -- a5 < 1
-    rcases lt_or_ge (F.f 8 (x 0)) (F.f 8 (x 5)) with hs | hs
-    · rcases lt_or_ge 1 (oblX0 x 4) with h4 | h4
-      · exact Or.inr (Or.inr (Or.inr (Or.inl ⟨h5, hs, h4⟩)))
-      · by_cases hq : nC x < 0 ∧ F.f 6 (x 0) < F.f 6 (x 4)
-        · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨h5, hs, h4, hq⟩))))
-        · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨h5, hs, h4, hq⟩)))))
-    · rcases lt_or_ge 1 (oblX0 x 4) with h4 | h4
-      · rcases le_or_gt (F.f 6 (x 0)) (F.f 6 (x 4)) with ht | ht
-        · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨h5, hs, h4, ht⟩))))))
-        · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨h5, hs, h4, ht⟩)))))))
-      · by_cases hq : nC x < 0 ∧ F.f 6 (x 0) < F.f 6 (x 4)
-        · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl
-            ⟨h5, hs, h4, hq⟩))))))))
-        · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr
-            ⟨h5, hs, h4, hq⟩))))))))
-  · exact Or.inr (Or.inr (Or.inl h5))
-  · rcases le_or_gt (F.f 8 (x 0)) (F.f 8 (x 5)) with hs | hs
-    · exact Or.inl ⟨h5, hs⟩
-    · exact Or.inr (Or.inl ⟨h5, hs⟩)
-
-/-- **The region cover of `Hole24R`**: off `OB1` the point is in `ROff` or `OffWall`; inside `OB1` it is in one of
-the ten regions. -/
-theorem hole24R_cases {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} (hR : Hole24R x F) :
-    ROff x ∨ OffWall x ∨
-      (H24K.SAT.OB1 x ∧ (A1 x F ∨ A2 x F ∨ WallA5 x ∨ BA4 x F ∨ BE0416 x F ∨ BRest x F ∨
-        CA x F ∨ CA2 x F ∨ CB x F ∨ CC x F)) := by
-  by_cases hO : H24K.SAT.OB1 x
-  · exact Or.inr (Or.inr ⟨hO, frame_cases x F⟩)
-  · obtain ⟨h1, h2, h3⟩ := resid24_frame_signs hR.2.1 hO
-    by_cases ha : oblX0 x 4 < 1 ∨ oblX0 x 5 < 1
-    · exact Or.inl ⟨hO, h1, h2, h3, ha⟩
-    · push Not at ha
-      exact Or.inr (Or.inl ⟨hO, ha.1, ha.2⟩)
 
 /-! ### `a4 > 1` and `a5 > 1` contradict `not Q45HalfPred` -/
 

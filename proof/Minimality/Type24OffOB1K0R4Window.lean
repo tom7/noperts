@@ -44,7 +44,7 @@ theorem k0R4_pq (h3 : K0Orth3 x) (hα : 0 < ⟪x 0 - x 4, x 0 - x 4⟫)
   refine ⟨d1, e1, hq0, ?_, hp0, ?_, ?_, ?_, ?_⟩
   · by_contra h; push Not at h; nlinarith
   · by_contra h; push Not at h; nlinarith
-  · by_contra h; push Not at h; nlinarith [mul_le_mul_of_nonneg_left h ht0.le]
+  · by_contra h; push Not at h; nlinarith only [c1, d1, hs, mul_le_mul_of_nonneg_left h ht0.le]
   · intro h; by_contra h'; push Not at h'; nlinarith
   · intro h
     have : t * p = t * 1 := by rw [e1, h]; ring
@@ -91,7 +91,7 @@ theorem k0r4w_fac2 (F : S0xFac 9 s0x_S24 x) (a1 b1 c1 a2 b2 g p q : ℝ)
 theorem k0R4_b1c1 {a1 b1 c1 p q : ℝ} (hB2 : a1 * (1 - q) + p * (b1 + c1 - 1) < 0) (ha1 : 0 < a1)
     (hq : q < 1) (hp : 0 < p) : b1 + c1 < 1 := by
   by_contra h; push Not at h
-  nlinarith [mul_pos ha1 (sub_pos.2 hq), mul_nonneg hp.le (sub_nonneg.2 h)]
+  nlinarith only [hB2, mul_pos ha1 (sub_pos.2 hq), mul_nonneg hp.le (sub_nonneg.2 h)]
 
 /-! ### Oblique layer -/
 
@@ -168,24 +168,24 @@ theorem k0r4w_L4win (a1 b1 c1 a2 b2 g p q : ℝ) (ha1 : 0 < a1) (hb1 : 0 < b1) (
     have E05_2 : q * (a2 - 1) - (p - 1) * b2 < q * g * m := by
       have h1 : (q * (a2 - 1) - (p - 1) * b2) * (1 - q) =
           (a2 * (1 - q) - p * (1 - b2)) * q + (q - b2) * (p + q - 1) := by ring
-      have h2 : (q - b2) * (p + q - 1) ≤ 0 := by nlinarith
+      have h2 : (q - b2) * (p + q - 1) ≤ 0 := by nlinarith only [hpq, hqb2]
       have h3 := mul_lt_mul_of_pos_right E53_2 hq0
-      have : (q * (a2 - 1) - (p - 1) * b2) * (1 - q) < (q * g * m) * (1 - q) := by nlinarith
+      have : (q * (a2 - 1) - (p - 1) * b2) * (1 - q) < (q * g * m) * (1 - q) := by nlinarith only [h2, h3]
       exact lt_of_mul_lt_mul_right this hq1'.le
     refine ⟨hm0, ?_, E05_2, ?_, E53_2, ?_⟩
     · have hid : (q * (a1 - 1) - (p - 1) * b1) * g =
           (q * (a2 - 1) - (p - 1) * b2) * c1 - (-a1 * g * q + a2 * c1 * q + b1 * g * p - b1 * g
             - b2 * c1 * p + b2 * c1 - c1 * q + g * q) := by ring
       have h4 := mul_lt_mul_of_pos_left E05_2 hc1
-      have : (q * (a1 - 1) - (p - 1) * b1) * g < (q * c1 * m) * g := by nlinarith
+      have : (q * (a1 - 1) - (p - 1) * b1) * g < (q * c1 * m) * g := by nlinarith only [h4, hF05]
       exact lt_of_mul_lt_mul_right this hg.le
     · have hid : (a1 * (1 - q) - p * (1 - b1)) * g =
           (a2 * (1 - q) - p * (1 - b2)) * c1 - (a1 * g * q - a1 * g - a2 * c1 * q + a2 * c1
             - b1 * g * p + b2 * c1 * p - c1 * p + g * p) := by ring
       have h4 := mul_lt_mul_of_pos_right E53_2 hc1
-      have : (a1 * (1 - q) - p * (1 - b1)) * g < ((1 - q) * c1 * m) * g := by nlinarith
+      have : (a1 * (1 - q) - p * (1 - b1)) * g < ((1 - q) * c1 * m) * g := by nlinarith only [h4, hF61]
       exact lt_of_mul_lt_mul_right this hg.le
-    · nlinarith [mul_pos hm0 (sub_pos.2 hb1c1)]
+    · nlinarith only [ha1, mul_pos hm0 (sub_pos.2 hb1c1)]
   by_cases hbg : 0 < b2 + g - 1
   · refine ⟨max 0 ((a2 * (1 - q) - p * (1 - b2)) / ((1 - q) * g)), a2 / (b2 + g - 1),
       le_max_left _ _, ?_, ?_⟩
@@ -193,7 +193,7 @@ theorem k0r4w_L4win (a1 b1 c1 a2 b2 g p q : ℝ) (ha1 : 0 < a1) (hb1 : 0 < b1) (
       rw [div_lt_div_iff₀ hqq hbg]
       have e : (a2 * (1 - q) - p * (1 - b2)) * (b2 + g - 1) - a2 * ((1 - q) * g) =
           -((1 - b2) * (-a2 * q + a2 + b2 * p + g * p - p)) := by ring
-      nlinarith [mul_pos (sub_pos.2 hb2l) hF66]
+      nlinarith only [mul_pos (sub_pos.2 hb2l) hF66]
     · intro m hm1 hm2
       obtain ⟨h1, h2, h3, h4, h5, h6⟩ := main m hm1
       exact ⟨h1, h2, h3, h4, h5, h6, (lt_div_iff₀ hbg).1 hm2 |> fun h => by linarith⟩
@@ -202,7 +202,7 @@ theorem k0r4w_L4win (a1 b1 c1 a2 b2 g p q : ℝ) (ha1 : 0 < a1) (hb1 : 0 < b1) (
     intro m hm1 _
     obtain ⟨h1, h2, h3, h4, h5, h6⟩ := main m hm1
     refine ⟨h1, h2, h3, h4, h5, h6, ?_⟩
-    nlinarith [mul_nonneg (neg_nonneg.2 (not_lt.1 hbg)) h1.le]
+    nlinarith only [ha2, mul_nonneg (neg_nonneg.2 (not_lt.1 hbg)) h1.le]
 
 /-! ### The window theorem for s < 1 -/
 
@@ -230,15 +230,15 @@ theorem k0R4_window_gen (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
   obtain ⟨hF05, hF61⟩ := k0r4w_fac2 F a1 b1 c1 a2 b2 g p q hx1 hx2 hx5
   have hmu1 : 1 ≤ mu := by
     by_contra h; push Not at h
-    nlinarith [mul_pos (sub_pos.2 h) hB3]
+    nlinarith only [hDK, hDKe, mul_pos (sub_pos.2 h) hB3]
   have hmuB : mu * (oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4) = oblX0 x 4 := by
     unfold k0DK at hDKe; linear_combination hDKe
   have hmut : mu < t := by
     by_contra h; push Not at h
-    nlinarith [mul_nonneg (sub_nonneg.2 h) hB3.le]
+    nlinarith only [hb2, hmuB, mul_nonneg (sub_nonneg.2 h) hB3.le]
   have hb2lt : b2 < 1 := by
-    rw [hb2']; nlinarith [mul_pos (sub_pos.2 hmut) hq0]
-  have hqb2 : q ≤ b2 := by rw [hb2']; nlinarith [mul_nonneg (sub_nonneg.2 hmu1) hq0.le]
+    rw [hb2']; nlinarith only [htq, mul_pos (sub_pos.2 hmut) hq0]
+  have hqb2 : q ≤ b2 := by rw [hb2']; nlinarith only [mul_nonneg (sub_nonneg.2 hmu1) hq0.le]
   have hB2' : 0 < -(a1 * (1 - q) + p * (b1 + c1 - 1)) / (a1 * b2 - a2 * b1 - b1 * g + b1 + b2 * c1 - b2) := by
     rw [← k0r4w_B2 hD a1 b1 c1 a2 b2 g p q hx1 hx2 hx5 hF06]; exact hB2
   have hnum : 0 < -(a1 * (1 - q) + p * (b1 + c1 - 1)) := by

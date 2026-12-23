@@ -1,6 +1,8 @@
 module
 
-public import Minimality.Type29.CellII
+public import MathlibSubset
+public import Minimality.SVC
+public import Minimality.Type29.SubPencil
 
 @[expose] public section
 
@@ -101,38 +103,18 @@ variable (p : L41P)
 /-- Carbon names: `S, D0, P4 = P4C, P5 = P5C, G4, U4, U5, q_A4`. -/
 abbrev S : ℝ := S_sp p.s p.t
 abbrev D0 : ℝ := D0_sp p.a0 p.b0 p.a2 p.b2
-abbrev P4 : ℝ := P4C_sp p.b0 p.h0 p.b2 p.h2
-abbrev P5 : ℝ := P5C_sp p.a0 p.h0 p.a2 p.h2
-abbrev G4 : ℝ := G4_sp p.b0 p.h0 p.b2 p.h2
 abbrev U4 : ℝ := U4_sp p.a0 p.b0 p.h0 p.a2 p.b2 p.h2 p.s p.t
 abbrev U5 : ℝ := U5_sp p.a0 p.b0 p.h0 p.a2 p.b2 p.h2 p.s p.t
-abbrev qA4 : ℝ := qA4_sp p.a2 p.b2 p.s p.t
 abbrev V : ℝ := p.h0 * (1 - p.a2 - p.b2) - p.h2 * (1 - p.a0 - p.b0)
-abbrev chi : ℝ := (-p.V) * p.s - p.P5 * p.S
-abbrev w4 : ℝ := p.s * (p.h2 - p.P4) + (1 - p.t) * p.P5
-abbrev w5 : ℝ := p.t * p.P5 - (p.s - 1) * (p.h2 - p.P4)
-abbrev w5p : ℝ := p.w5 + p.S * p.h2
 
 /-- `Row_sp` at the view `v = v4 e4 + v5 e5`; equals `S ⟪x_i - x_j, v⟫` (`nf29_row_eq_inner`). -/
 abbrev row (q4 q5 Y v4 v5 : ℝ) : ℝ := Row_sp q4 q5 Y v4 v5 p.G44 p.G55 p.g45 p.g34 p.g35 p.S
 
-/-- `Q_{05} = S (z0 - z5)(v_Q)`, `v_Q = (0, -U4, -U5)`. -/
-abbrev Q05 : ℝ := p.row (D035_sp p.a0 p.b0 p.h0 p.s p.t) (P0_sp p.a0 p.b0 p.h0 p.s p.t - p.S) p.h0 (-p.U4) (-p.U5)
-abbrev Q04 : ℝ := p.row (D035_sp p.a0 p.b0 p.h0 p.s p.t - p.S) (P0_sp p.a0 p.b0 p.h0 p.s p.t) p.h0 (-p.U4) (-p.U5)
-/-- `Q4_neg = -S z4(v_Q)`, `Q5_neg = -S z5(v_Q)`. -/
-abbrev Q4n : ℝ := -p.row p.S 0 0 (-p.U4) (-p.U5)
-abbrev Q5n : ℝ := -p.row 0 p.S 0 (-p.U4) (-p.U5)
 /-- `W21' = S^2 (z1 - z4)(v12 / S)`-row at `v14 = (1 - t) e4 + t e5`, `W23 = S (z2 - z3)(v14)`. -/
 abbrev W21 : ℝ := p.row (P2_sp p.a2 p.b2 p.h2 p.s p.t - p.s) (D234_sp p.a2 p.b2 p.h2 p.s p.t - p.t) p.h2 (1 - p.t) p.t
 abbrev W23 : ℝ := p.row (P2_sp p.a2 p.b2 p.h2 p.s p.t) (D234_sp p.a2 p.b2 p.h2 p.s p.t) (p.h2 - 1) (1 - p.t) p.t
-/-- `F12 = S (z1 - z2)(v012)`. -/
-abbrev F12 : ℝ := -p.row (P2_sp p.a2 p.b2 p.h2 p.s p.t - p.s) (D234_sp p.a2 p.b2 p.h2 p.s p.t - p.t) p.h2
-  (v4_sp p.a0 p.b0 p.h0 p.a2 p.b2 p.h2 p.s p.t) (v5_sp p.a0 p.b0 p.h0 p.a2 p.b2 p.h2 p.s p.t)
 
-abbrev B05 : ℝ := p.h2 * p.P4 * p.Q05 + p.h0 * (p.h2 - p.h0) * p.D0 * p.W21 + p.h0 * p.G4 * p.F12
-abbrev B04 : ℝ := p.h2 * p.P4 * p.Q04 + p.h0 * (p.h2 - p.h0) * p.D0 * p.W21 + p.h0 * p.G4 * p.F12
 abbrev H : ℝ := p.h2 * p.W23 - (p.h2 - 1) * p.W21
-abbrev J0 : ℝ := p.qA4 * (1 - p.t) * p.B05 + p.P4 * p.w4 * p.U4 * p.H
 
 end L41P
 

@@ -1,7 +1,8 @@
 module
 
+public import MathlibSubset
 public import Minimality.QuadTripleRect
-public import Minimality.Type10RightPrism
+public import Minimality.Type29HDN
 
 @[expose] public section
 

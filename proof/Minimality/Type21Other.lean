@@ -1,6 +1,8 @@
 module
 
+public import Minimality.Type21Cap
 public import Minimality.Type21O2
+public import Minimality.Type21R
 
 @[expose] public section
 

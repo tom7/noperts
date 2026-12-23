@@ -1,6 +1,9 @@
 module
-public import Minimality.U36
-public import Minimality.U36c
+public import MathlibSubset
+public import Minimality.G10Core3
+public import Minimality.G13Corner6
+public import Minimality.LC126Red
+public import Minimality.LCCell
 
 @[expose] public section
 
@@ -45,38 +48,6 @@ theorem core1 {f1 f0 f2 f3 f6 p q r lam : ℝ} (h1 : f2 < 0) (h6 : f6 = 0) (h0 :
   subst h6 h0 h1'
   have := mul_pos_of_neg_of_neg h1 (sub_neg.2 h : (1 - q) - lam < 0)
   rw [e3]; nlinarith [this]
-
-theorem core2 {f0 f1 f2 f3 f5 f6 p q r d e f lam : ℝ} (hf : 0 < f) (h1 : f1 < 0) (h0 : f0 = 0) (h2 : f2 = 0)
-    (h5 : f5 = 0)
-    (e3 : f3 = f1 + p * (f0 - f1) + q * (f2 - f1) + r * (f6 - f1))
-    (e5 : f5 = f1 + d * (f0 - f1) + e * (f2 - f1) + f * (f6 - f1))
-    (h : lam * (d + e + f - 1) < r * (d + e - 1) - f * (p + q - 1)) :
-    0 < (f2 - f3) - lam * (f2 - f6) := by
-  subst h0 h2 h5
-  have key : f * ((0 - f3) - lam * (0 - f6)) =
-      f1 * (lam * (d + e + f - 1) - (r * (d + e - 1) - f * (p + q - 1))) := by
-    rw [e3]; linear_combination (r - lam) * e5
-  have : 0 < f * ((0 - f3) - lam * (0 - f6)) := by
-    rw [key]; exact mul_pos_of_neg_of_neg h1 (by linarith)
-  by_contra hc
-  push Not at hc
-  nlinarith [mul_nonpos_of_nonneg_of_nonpos hf.le hc]
-
-theorem core4 {f0 f1 f2 f3 f4 f6 a b c p q r lam : ℝ} (hb : 0 < b) (h1 : f1 < 0) (h0 : f0 = 0) (h6 : f6 = 0)
-    (h4 : f4 = 0)
-    (e3 : f3 = f1 + p * (f0 - f1) + q * (f2 - f1) + r * (f6 - f1))
-    (e4 : f4 = f1 + a * (f0 - f1) + b * (f2 - f1) + c * (f6 - f1))
-    (h : lam * (a + b + c - 1) < b * (p + r) + (a + c - 1) * (1 - q)) :
-    (f2 - f3) - lam * (f2 - f6) < 0 := by
-  subst h0 h6 h4
-  have key : b * ((f2 - f3) - lam * (f2 - 0)) =
-      f1 * (b * (p + r) + (a + c - 1) * (1 - q) - lam * (a + b + c - 1)) := by
-    rw [e3]; linear_combination (lam + q - 1) * e4
-  have : b * ((f2 - f3) - lam * (f2 - 0)) < 0 := by
-    rw [key]; exact mul_neg_of_neg_of_pos h1 (by linarith)
-  by_contra hc
-  push Not at hc
-  nlinarith [mul_nonneg hb.le hc]
 
 /-! ### facet signs -/
 

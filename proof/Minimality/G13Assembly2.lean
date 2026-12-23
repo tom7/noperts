@@ -1,9 +1,9 @@
 module
 
+public import MathlibSubset
+public import Minimality.ChainTails4
 public import Minimality.G13Generic
 public import Minimality.OffBandWlog
-public import Minimality.ChainTails6
-public import Minimality.G13Kill
 
 @[expose] public section
 
@@ -21,10 +21,10 @@ open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimal
   Minimality.T24.Sym Minimality.Frame Minimality.T24.TailCerts Minimality.TailK2Close
   Minimality.FootView012 Minimality.FootView012b Minimality.CoverOB1 Minimality.T24.Corner
   Minimality.T24.Z0 Minimality.T24.ChamberAssembly
-  Minimality.FootView126 Minimality.FootView025 Minimality.GlueChain Minimality.MuReciprocal
+  Minimality.FootView126 Minimality.FootView025 Minimality.MuReciprocal
   Minimality.ChainAssembly Minimality.ChainTails Minimality.ChainTails2
-  Minimality.ChainTails3 Minimality.ChainTails4 Minimality.ChainTails6 Minimality.ChainTails13
-  Minimality.G13Generic Minimality.G13Kill
+  Minimality.ChainTails3 Minimality.ChainTails4 Minimality.ChainTails13
+  Minimality.G13Generic
 
 variable {x : Fin 7 → ℝ³}
 

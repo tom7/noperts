@@ -1,7 +1,9 @@
 module
 
 public import Minimality.RimCertLift
+public import Minimality.Type21Lemmas
 public import Minimality.Type21Lift
+public import Minimality.Type29.Lift
 
 @[expose] public section
 
@@ -188,15 +190,15 @@ theorem lemmaE_of_dep {x x' y y' p p' : ℝ³} {L : ℝ³ → ℝ} (hL : IsDep x
   have fp' : f p' = 0 := by simp only [hfdef, det3_expand, PiLp.sub_apply]; ring
   have fy' : f y' = 0 := by simp only [hfdef, det3_expand, PiLp.sub_apply]; ring
   rw [fp, fp', fy', h0] at key
-  have e : L x * f x + L y * f y = 0 := by linarith
+  have e : L x * f x + L y * f y = 0 := by linarith only [key]
   change f x * f y ≤ 0
   by_contra hc
   push Not at hc
   have : (L x * L y) * (f x * f y) = -(L y * f y) ^ 2 := by
-    have : L x * f x = -(L y * f y) := by linarith
+    have : L x * f x = -(L y * f y) := by linarith only [key]
     calc (L x * L y) * (f x * f y) = (L x * f x) * (L y * f y) := by ring
       _ = _ := by rw [this]; ring
-  nlinarith [mul_pos hxy hc, sq_nonneg (L y * f y)]
+  linarith only [mul_pos hxy hc, sq_nonneg (L y * f y), this]
 
 theorem lemmaE_swap (p p' y' x y : ℝ³) :
     det3 (p - p') (y' - p') (x - p') * det3 (p - p') (y' - p') (y - p') =
@@ -245,9 +247,9 @@ theorem cert_type21_05 (F : OctFacets a a' b b' c c') (hd : IsCap21 F d)
     have hf := affine_frame F.a'bc'.hN a b' c' α β
     rw [← hco, hd.a'bc', F.a'bc'.hR] at hf
     have n := F.a'bc'.neg a (by simp) haa' hab hac'
-    nlinarith [mul_lt_mul_of_pos_left hq₂ hα]
+    nlinarith only [mul_lt_mul_of_pos_left hq₂ hα, hf, n]
   have hmid : QuadMiddle a b' c c' d :=
-    ⟨β, α + β - 1, hβ, hβ1, by linarith, by linarith, Or.inr (by rw [hco]; module)⟩
+    ⟨β, α + β - 1, hβ, hβ1, by linarith only [hαβ], by linarith only [hαβ, hβ1], Or.inr (by rw [hco]; module)⟩
   rw [← (type21_set a a' b b' c c' d).1] at hgen ⊢
   obtain ⟨hqa, hrc⟩ := qaData_of_lift (rimCertPts_quad_edge_lift_tie F.swap₂ hq₁ hq₂ hgood
     (Or.inl hmid) ⟨hda, hda', hdb', hdb, hdc, hdc'⟩ (hgen.touch_oct F.swap₂)) hLE
@@ -279,9 +281,9 @@ theorem cert_type21_06 (F : OctFacets a a' b b' c c') (hd : IsCap21 F d)
     rw [← hco, F.a'b'c.hQ] at hf
     have n := F.a'b'c.neg c' (by simp) (Ne.symm ha'c') (Ne.symm hb'c') (Ne.symm hcc')
     have na := F.a'b'c.neg a (by simp) haa' hab' hac
-    nlinarith [mul_lt_mul_of_pos_left hq₂ hβ, hd.a'b'c]
+    nlinarith only [mul_lt_mul_of_pos_left hq₂ hβ, hd.a'b'c, hd, hf, hq₂, hαβ, n]
   have hmid : QuadMiddle a c' b b' d :=
-    ⟨α, α + β - 1, hα, hα1, by linarith, by linarith, Or.inr (by rw [hco]; module)⟩
+    ⟨α, α + β - 1, hα, hα1, by linarith only [hαβ], by linarith only [hα1, hαβ], Or.inr (by rw [hco]; module)⟩
   rw [← (type21_set a a' b b' c c' d).2.2.1] at hgen ⊢
   obtain ⟨hqa, hrc⟩ := qaData_of_lift (rimCertPts_quad_edge_lift_tie F.perm₂₃.swap₂ hq₁ hq₂ hgood
     (Or.inl hmid) ⟨hda, hda', hdc', hdc, hdb, hdb'⟩ (hgen.touch_oct F.perm₂₃.swap₂)) hLE
@@ -337,7 +339,7 @@ theorem cert_type21_60_far (F : OctFacets a a' b b' c c') (hd : IsCap21 F d)
     have e : D = det3 (b - a) (a' - a) (a - c') := by
       simp only [hDdef, det3_expand, PiLp.sub_apply]; ring
     rw [e]; exact e1a'
-  have hμν1 : 0 < μ + ν - 1 := by linarith
+  have hμν1 : 0 < μ + ν - 1 := by linarith only [hμν]
   -- the four tests of the hidden vertex `1`, in the orientation `σ`
   have t1 : 0 < σ * det3 (a' - b) (c - b) (a - c') := e2c
   have t4 : 0 < σ * det3 (b - c') (c - c') (a - c') := by rw [det3_shift_xy]; exact e1c
@@ -377,7 +379,7 @@ theorem cert_type21_60_far (F : OctFacets a a' b b' c c') (hd : IsCap21 F d)
     abel
   have hαi : 0 < α⁻¹ := inv_pos.mpr hα
   have hαi1 : α⁻¹ < 1 := inv_lt_one_of_one_lt₀ hα1
-  have hδ : 0 < 1 - α⁻¹ + β * α⁻¹ := by nlinarith [mul_pos hβ hαi]
+  have hδ : 0 < 1 - α⁻¹ + β * α⁻¹ := by linarith only [mul_pos hβ hαi, hαi1]
   -- no three of `4, 6, 3` at one depth along `06` (`GenPosTie`)
   have hnt : ¬ (⟪c', a - c'⟫ = ⟪b, a - c'⟫ ∧ ⟪b, a - c'⟫ = ⟪a', a - c'⟫) :=
     hgen.noTriple (by simp [V]) (by simp [V]) (by simp [V]) (by simp [V]) (by simp [V])
@@ -389,7 +391,7 @@ theorem cert_type21_60_far (F : OctFacets a a' b b' c c') (hd : IsCap21 F d)
   · -- `σ = -1`: the rim `4, 6, 2, 3` counterclockwise; `v = 6` is its corner `1`
     have hσ1 : σ = -1 := by
       rcases hσ with rfl | rfl
-      · linarith
+      · linarith only [hDn, hσD]
       · rfl
     rw [hσ1] at t1 t2 t3 t4
     suffices hR : RimCertPts V (a - c') (quad b c' d a') from
@@ -432,13 +434,13 @@ theorem cert_type21_60_far (F : OctFacets a a' b b' c c') (hd : IsCap21 F d)
       · rw [h]
         rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
           simp only [a0, a1, a2, a3, quad_0, quad_1, quad_2, quad_3]
-        · rw [det3_rev]; linarith
-        · rw [det3_rev]; linarith
-        · rw [det3_rev]; linarith
-        · rw [det3_rev]; linarith
+        · rw [det3_rev]; linarith only [t4]
+        · rw [det3_rev]; linarith only [t3]
+        · rw [det3_rev]; linarith only [t2]
+        · rw [det3_rev]; linarith only [t1]
       · exact absurd h h1
     · rw [quad_inner]
-      refine (nws4_of_planar_quad_tie hν hμ (by linarith) (by rw [hco2]; abel) ?_).isRobustUnimodal
+      refine (nws4_of_planar_quad_tie hν hμ (by linarith only [hμν]) (by rw [hco2]; abel) ?_).isRobustUnimodal
       rintro ⟨e1, e2⟩
       exact hnt ⟨e1.symm, e2⟩
     · intro m hm
@@ -451,7 +453,7 @@ theorem cert_type21_60_far (F : OctFacets a a' b b' c c') (hd : IsCap21 F d)
     have hσ1 : σ = 1 := by
       rcases hσ with rfl | rfl
       · rfl
-      · linarith
+      · linarith only [hDp, hσD]
     rw [hσ1, one_mul] at t1 t2 t3 t4
     suffices hR : RimCertPts V (a - c') (quad b a' d c') from
       CertV.seg' (v := a) (w := c') (by simp [V]) (by simp [V]) hac'
@@ -502,7 +504,7 @@ theorem cert_type21_60_far (F : OctFacets a a' b b' c c') (hd : IsCap21 F d)
     · intro m hm
       rw [mem_singleton.mp hm, a3, zmod4_three_sub_one]
       simp only [quad_0, quad_2, quad_3]
-      refine ⟨c', 1 - α⁻¹, 1 - α⁻¹ + β * α⁻¹, Or.inl rfl, by linarith, by linarith, hδ.ne',
+      refine ⟨c', 1 - α⁻¹, 1 - α⁻¹ + β * α⁻¹, Or.inl rfl, by linarith only [hαi1], by linarith only [hαi], hδ.ne',
         Or.inr ?_⟩
       conv_lhs => rw [hb'0]
       module
@@ -527,7 +529,7 @@ theorem cert_type21_60 (F : OctFacets a a' b b' c c') (hd : IsCap21 F d)
   obtain ⟨α, β, hα, hβ, hαβ, hco⟩ := hd.coords'
   rcases lt_trichotomy α 1 with hα1 | hα1 | hα1
   · have hmid : QuadMiddle c' a b b' d :=
-      ⟨α, -β, hα, hα1, by linarith, by linarith, Or.inr (by rw [hco]; module)⟩
+      ⟨α, -β, hα, hα1, by linarith only [hα1, hαβ], by linarith only [hαβ], Or.inr (by rw [hco]; module)⟩
     rw [← (type21_set a a' b b' c c' d).2.2.2.1] at hgen ⊢
     obtain ⟨hqa, hrc⟩ := qaData_of_lift (rimCertPts_quad_edge_lift_tie F.perm₂₃.swap₂.perm₁₂ hq₁
       hq₂ hgood (Or.inl hmid) ⟨hdc', hdc, hda, hda', hdb, hdb'⟩
@@ -567,7 +569,7 @@ theorem cert_type21_50 (F : OctFacets a a' b b' c c') (hd : IsCap21 F d)
     have hf := affine_frame F.a'bc'.hN a b' c' α β
     rw [← hco, hd.a'bc', F.a'bc'.hR] at hf
     have n := F.a'bc'.neg a (by simp) haa' hab hac'
-    nlinarith [mul_lt_mul_of_pos_left hq₂ hα]
+    nlinarith only [mul_lt_mul_of_pos_left hq₂ hα, hf, n]
   have hu : a - b' ≠ 0 := sub_ne_zero.mpr hab'
   -- the shadow of `O6` at the quad edge `5 → 0`: `q, 1, 3, 6` (orientation `σ`)
   obtain ⟨σ, hσ, -, E1, E2, E3, E4⟩ := quad_edge_testsσ F.swap₂.perm₁₂ hq₁ hq₂
@@ -583,7 +585,7 @@ theorem cert_type21_50 (F : OctFacets a a' b b' c c') (hd : IsCap21 F d)
   have hX : det3 (a - c') (a' - c') (a - b') ≠ 0 := by
     intro h0; rw [h0, mul_zero] at e4a'; exact lt_irrefl _ e4a'
   have hD : det3 (d - c') (a' - c') (a - b') ≠ 0 := by
-    rw [hDX]; exact mul_ne_zero (by linarith) hX
+    rw [hDX]; exact mul_ne_zero (by linarith only [hβ1]) hX
   -- `D SA > 0`
   have hDSA : 0 < det3 (d - c') (a' - c') (a - b') * det3 (a' - c') (c - c') (a - b') := by
     rw [hDX, det3_rev a' c' c]
@@ -594,14 +596,14 @@ theorem cert_type21_50 (F : OctFacets a a' b b' c c') (hd : IsCap21 F d)
         rw [show σ * det3 (a - c') (a' - c') (a - b') * (σ * det3 (c' - a') (c - a') (a - b')) =
           (σ * σ) * (det3 (a - c') (a' - c') (a - b') * det3 (c' - a') (c - a') (a - b')) by ring,
           hσ2, one_mul]
-      linarith
-    nlinarith [mul_pos (sub_pos.mpr hβ1) hXY]
+      linarith only [e, h]
+    linarith only [mul_pos (sub_pos.mpr hβ1) hXY]
   -- `D S1 > 0`: the silhouette edge `23` between the faces `2346` and `235`
-  have hN₁ : 0 < ⟪F.a'bc'.N, a - b'⟫ := by rw [← F.a'bc'.hN]; linarith
+  have hN₁ : 0 < ⟪F.a'bc'.N, a - b'⟫ := by rw [← F.a'bc'.hN]; linarith only [hq₂]
   have hN₂ : ⟪hd.f235.N, a - b'⟫ < 0 := by
     rw [← hd.f235.hN, hd.f235.hP]
     have := hd.f235.neg a (by simp) hab' haa' hda.symm
-    linarith
+    linarith only [hd, this]
   have hf235c' : hd.f235.f c' < 0 := hd.sigma2.abc'
   have hDS1 : 0 < det3 (d - c') (a' - c') (a - b') * det3 (a' - d) (c - d) (a - b') := by
     have e : det3 (d - c') (a' - c') (a - b') = det3 (a' - d) (c' - d) (a - b') := by
@@ -610,10 +612,10 @@ theorem cert_type21_50 (F : OctFacets a a' b b' c c') (hd : IsCap21 F d)
     refine det3_mul_pos_of_combo F.a'bc'.hN hd.f235.hN hd.a'bc' F.a'bc'.hP hd.f235.hR
       hd.f235.hQ (α := -⟪hd.f235.N, a - b'⟫) (β := ⟪F.a'bc'.N, a - b'⟫) (by ring)
       (by rw [← e]; exact hD) ?_ ?_
-    · rw [F.a'bc'.hR]; nlinarith
+    · rw [F.a'bc'.hR]; nlinarith only [hN₁, hd, hf235c']
     · have n1 := F.a'bc'.neg c (by simp) (Ne.symm ha'c) (Ne.symm hbc) hcc'
       have n2 := hd.f235.neg c (by simp) (Ne.symm hb'c) (Ne.symm ha'c) hdc.symm
-      nlinarith [mul_pos (neg_pos.mpr hN₂) (neg_pos.mpr n1), mul_pos hN₁ (neg_pos.mpr n2)]
+      linarith only [mul_pos (neg_pos.mpr hN₂) (neg_pos.mpr n1), mul_pos hN₁ (neg_pos.mpr n2), hd]
   -- the identity of `1` in the frame `6, 2, 3`
   have hpar := four_point_parallel c' d a' c (a - b') hu
   have hsum := four_point_sum c' d a' c (a - b')
@@ -626,14 +628,14 @@ theorem cert_type21_50 (F : OctFacets a a' b b' c c') (hd : IsCap21 F d)
   set lam := ⟪S1 • c' - SA • d + SB • a' - D • c, a - b'⟫ / uu with hlam
   have hL : S1 • c' - SA • d + SB • a' - D • c =
       S1 • (c' - c) - SA • (d - c) + SB • (a' - c) := by
-    rw [show D = S1 - SA + SB by linarith]; module
+    rw [show D = S1 - SA + SB by linarith only [hsum]]; module
   have hf : -(D * F.a'bc'.f c) = lam * Nu := by
     have e1 : ⟪F.a'bc'.N, S1 • c' - SA • d + SB • a' - D • c⟫ = lam * Nu := by
       rw [hpar, real_inner_smul_right]
     rw [hL, inner_add_right, inner_sub_right, real_inner_smul_right, real_inner_smul_right,
       real_inner_smul_right, ← F.a'bc'.hN, ← F.a'bc'.hN, ← F.a'bc'.hN, F.a'bc'.hR, hd.a'bc',
       F.a'bc'.hP] at e1
-    rw [← e1, show D = S1 - SA + SB by linarith]; ring
+    rw [← e1, show D = S1 - SA + SB by linarith only [hsum]]; ring
   have hz : S1 * ⟪c', a - b'⟫ - SA * ⟪d, a - b'⟫ + SB * ⟪a', a - b'⟫ - D * ⟪c, a - b'⟫ =
       lam * uu := by
     have e1 : ⟪S1 • c' - SA • d + SB • a' - D • c, a - b'⟫ = lam * uu := by
@@ -647,17 +649,17 @@ theorem cert_type21_50 (F : OctFacets a a' b b' c c') (hd : IsCap21 F d)
       rw [hco]; simp only [inner_add_left, real_inner_smul_left, inner_sub_left]
     have e' : ⟪b' - a, a - b'⟫ = -uu := by rw [huu, ← neg_sub a b', inner_neg_left]
     rw [e'] at e
-    linarith
+    linarith only [e]
   have hgood2 : ¬ max ⟪a, a - b'⟫ ⟪a', a - b'⟫ ≤ min ⟪c, a - b'⟫ ⟪d, a - b'⟫ :=
     type21_far_not_bad_core (real_inner_self_pos.mpr hu) hα hβ1 hc' hf hz hsum hDS1 hDSA
       (F.a'bc'.neg c (by simp) (Ne.symm ha'c) (Ne.symm hbc) hcc') hN₁ hgood
   -- `6` is a middle over the chord from `0` to the far end `2`
-  have hβ0 : β ≠ 0 := by linarith
-  have hβi : 0 < β⁻¹ := inv_pos.mpr (by linarith)
+  have hβ0 : β ≠ 0 := by linarith only [hβ1]
+  have hβi : 0 < β⁻¹ := inv_pos.mpr (by linarith only [hβ1])
   have hmid : QuadMiddle b' a c d c' := by
     refine ⟨β⁻¹, α * β⁻¹, hβi, inv_lt_one_of_one_lt₀ hβ1, (mul_pos hα hβi).ne', ?_, Or.inr ?_⟩
     · have := inv_lt_one_of_one_lt₀ hβ1
-      exact (show 0 < α * β⁻¹ + 1 - β⁻¹ by linarith [mul_pos hα hβi]).ne'
+      exact (show 0 < α * β⁻¹ + 1 - β⁻¹ by linarith only [mul_pos hα hβi, this]).ne'
     · calc c' = a + β⁻¹ • (β • (c' - a)) := by
             rw [smul_smul, inv_mul_cancel₀ hβ0, one_smul]; abel
         _ = a + β⁻¹ • (d - a) + (α * β⁻¹) • (a - b') := by

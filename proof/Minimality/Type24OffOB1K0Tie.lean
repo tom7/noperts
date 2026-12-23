@@ -1,6 +1,8 @@
 module
 
-public import Minimality.Type24OffOB1K0Regime
+public import MathlibSubset
+public import Minimality.Type24OffOB1K0Asm
+public import Minimality.Type24OffOB1K0Chords
 
 /-!
 # Type24OffOB1K0Tie

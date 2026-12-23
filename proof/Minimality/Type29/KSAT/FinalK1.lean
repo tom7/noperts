@@ -1,7 +1,8 @@
 module
 
+public import MathlibSubset
+public import Minimality.Type29.KSAT.ChkK1aL
 public import Minimality.Type29.KSAT.LinkK1aL
-public import Minimality.Type29.KSAT.K1Corner
 
 @[expose] public section
 

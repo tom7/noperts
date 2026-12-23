@@ -116,54 +116,10 @@ theorem g13F2_iff {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   · intro h
     nlinarith [mul_pos (neg_pos.2 hf) (neg_pos.2 h)]
 
-/-- affine expansion of a facet functional in frame coordinates -/
-private theorem f_expand' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (i : Fin 7) :
-    F.f t (x i) - F.f t (x 1) =
-      frameY x 1 0 2 6 i 0 * (F.f t (x 0) - F.f t (x 1)) +
-      frameY x 1 0 2 6 i 1 * (F.f t (x 2) - F.f t (x 1)) +
-      frameY x 1 0 2 6 i 2 * (F.f t (x 6) - F.f t (x 1)) := by
-  have hE := frameE_det_ne_of_fac F
-  have hx : x i - x 1 =
-      frameY x 1 0 2 6 i 0 • (x 0 - x 1) + frameY x 1 0 2 6 i 1 • (x 2 - x 1) +
-      frameY x 1 0 2 6 i 2 • (x 6 - x 1) := by
-    have hx_emb : emb (frameE x 1 0 2 6) (frameY x 1 0 2 6 i) = x i - x 1 := by
-      ext k
-      simp only [emb, frameY, Matrix.mulVec_mulVec, Matrix.mul_nonsing_inv _ (Ne.isUnit hE),
-        Matrix.one_mulVec, PiLp.sub_apply]
-    have e : emb (frameE x 1 0 2 6) (frameY x 1 0 2 6 i) =
-        frameY x 1 0 2 6 i 0 • (x 0 - x 1) + frameY x 1 0 2 6 i 1 • (x 2 - x 1) +
-        frameY x 1 0 2 6 i 2 • (x 6 - x 1) := by
-      ext k
-      simp [emb, frameE, Matrix.mulVec, dotProduct, Fin.sum_univ_three]
-      ring
-    rw [← e]; exact hx_emb.symm
-  have hL : F.f t (x i) - F.f t (x 1) = ⟪F.N t, x i - x 1⟫ := F.inner_sub t i 1 |>.symm
-  rw [hL, hx, inner_add_right, inner_add_right, inner_smul_right, inner_smul_right,
-    inner_smul_right, F.inner_sub t 0 1, F.inner_sub t 2 1, F.inner_sub t 6 1]
-
 /-! ### 4. Named Props and the assembly -/
 
 /-- **G13F2**: `z0 < z2` at view A (equivalently `0 < ⟪F.N 4, V012 x⟫`, see `g13F2_iff`). -/
 def G13F2 (x : Fin 7 → ℝ³) : Prop := ⟪x 0 - x 2, uViewA x⟫ < 0
-
-private theorem x_expand {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (i : Fin 7) :
-    x i - x 1 =
-      frameY x 1 0 2 6 i 0 • (x 0 - x 1) + frameY x 1 0 2 6 i 1 • (x 2 - x 1) +
-      frameY x 1 0 2 6 i 2 • (x 6 - x 1) := by
-  have hE := frameE_det_ne_of_fac F
-  have hx_emb : emb (frameE x 1 0 2 6) (frameY x 1 0 2 6 i) = x i - x 1 := by
-    ext k
-    simp only [emb, frameY, Matrix.mulVec_mulVec, Matrix.mul_nonsing_inv _ (Ne.isUnit hE),
-      Matrix.one_mulVec, PiLp.sub_apply]
-  have e : emb (frameE x 1 0 2 6) (frameY x 1 0 2 6 i) =
-      frameY x 1 0 2 6 i 0 • (x 0 - x 1) + frameY x 1 0 2 6 i 1 • (x 2 - x 1) +
-      frameY x 1 0 2 6 i 2 • (x 6 - x 1) := by
-    ext k
-    simp [emb, frameE, Matrix.mulVec, dotProduct, Fin.sum_univ_three]
-    ring
-  rw [← e]; exact hx_emb.symm
-
-private theorem r0234_inj' : Function.Injective (![0, 2, 3, 4] : ZMod 4 → Fin 7) := by decide
 
 private theorem r0234_a_mem' : ∀ i : ZMod 4,
     (![0, 2, 3, 4] : ZMod 4 → Fin 7) i ∈ s0x_S24 ((![0, 7, 8, 4] : ZMod 4 → Fin 9) i) ∧

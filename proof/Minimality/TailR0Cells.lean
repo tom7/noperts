@@ -43,14 +43,6 @@ theorem emb_frameE_eq {x : Fin 7 → ℝ³} (v : Fin 3 → ℝ) :
 
 /-! ### 2. Instance I2 (`c0264`, `U = {2, 3, 7, 8}`, `Dn = {0, 4, 5}`, `rA = (p, W, 0)`) -/
 
-def cI2 : ZMod 4 → Fin 7 := ![0, 2, 6, 4]
-
-noncomputable def rA_Y (x : Fin 7 → ℝ³) : Fin 3 → ℝ :=
-  ![Yf x 3 0, Yf x 3 1 + Yf x 3 2 - 1, 0]
-
-noncomputable def rA (x : Fin 7 → ℝ³) : ℝ³ :=
-  emb (frameE x 1 0 2 6) (rA_Y x)
-
 theorem fac_eval_Yf {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (i : Fin 7) :
     F.f t (x i) - F.f t (x 1) =
       Yf x i 0 * (F.f t (x 0) - F.f t (x 1)) +
@@ -66,8 +58,6 @@ theorem fac_eval_Yf {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (
   exact h
 
 /-! ### 3. Instance I1 (`c0536`, `U = {1, 2, 6, 7}`, `Dn = {3, 4, 8}`) -/
-
-def cI1 : ZMod 4 → Fin 7 := ![0, 5, 3, 6]
 
 /-! ### 4. Instance I3 (`c02164`, `U = {2, 3, 5, 8}`, `Dn = {0, 1, 4}`) -/
 

@@ -22,23 +22,13 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
 open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
-open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.ArcView
+open Minimality.H29.RimCerts
 open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.RimH Minimality.EdgeTie
 open Minimality.H29.Transport Minimality.SVC Minimality.SVCC Minimality.LexCell
 
 namespace Minimality.H29.BranchK1
 
 variable {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ}
-
-/-- **`WallBranchK1N`**: on the main side off both ties, `k ≥ 1 → ⟪X, Y⟫ < 0`. -/
-def WallBranchK1N (N : NF29 x) : Prop :=
-  1 < N.s →
-  -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 →
-  -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-  N.t * -N.a2 ≠ N.s * -N.b2 →
-  (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
-  1 ≤ N.h2 →
-    ⟪x 4 - x 1, x 5 - x 1⟫ < 0
 
 /-- **`WallBranchK1NT`**: on the main side off both ties, `k ≥ 1 → ⟪X, Y⟫ < 0`. -/
 def WallBranchK1NT (N : NF29 x) : Prop :=
@@ -633,32 +623,5 @@ theorem wallBranchK1_ofT (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : Stage
   exact scalar_kge1_contra H.ha H.hb H.hh H.he hk1 hha hg hKh hKhs hcks
     (add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he))
     hr_ge hx_pos hr_eq h8 h13a h13b rfl rfl
-
-/-- **`wallBranchK1_of`**: proves `WallBranchK1N` from `Q58` antecedents. -/
-theorem wallBranchK1_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
-    (ht : N.t < 1)
-    (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) (hGA : ChamberGA.WallGAN N)
-    (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      (1 - N.t) * (N.h2 * -N.a0 - N.h0 * -N.a2) < N.s * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0)))
-    (hCK : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → N.h2 ≤ -N.a2)
-    (hH4 : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      N.h0 * (1 + -N.a2) ≤ N.h2 * -N.a0)
-    (hU : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      0 ≤ (1 - N.t) * (-N.a0 * (1 + -N.a2 - N.h2)) + N.s * (-N.b2 * (-N.a0 - N.h0) - N.h0 * (1 + -N.a2 - N.h2)))
-    (hM : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      N.t * -N.a2 ≠ N.s * -N.b2 →
-      (-N.a0 - N.h0) * -N.b2 ≤ (1 - N.b0) * (1 + -N.a2 - N.h2))
-    (hK2S : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      N.t * -N.a2 ≠ N.s * -N.b2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
-      N.h0 < N.h2 * -N.a0 - N.h0 * -N.a2 ∧
-        (N.h2 < 1 → N.h2 * N.b0 + N.h0 * -N.b2 < N.h2 * -N.a0 - N.h0 * -N.a2 ∧ -N.a2 < -N.a0 ∧
-          N.h0 * (N.h0 * -N.a2 + -N.a0 * (1 - N.h2)) < N.h2 * (-N.a0 - N.h0) * (N.h2 * -N.a0 - N.h0 * -N.a2)))
-    (hSZS : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      N.t * -N.a2 ≠ N.s * -N.b2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
-      1 ≤ N.h2 → N.h2 * -N.a0 - N.h0 * -N.a2 < N.h0 * N.s) :
-    WallBranchK1N N := by
-  intro hs hq hJ htcse hm1ne hk1
-  exact wallBranchK1_ofT N hN hD ht hMH hA hGA hOS hCK hH4 hU (fun h1 h2 h3 => hM h1 h2 h3 htcse)
-    (fun h1 h2 h3 => hK2S h1 h2 h3 htcse) (fun h1 h2 h3 => hSZS h1 h2 h3 htcse) hs hq hJ hm1ne hk1
 
 end Minimality.H29.BranchK1

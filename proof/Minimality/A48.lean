@@ -1,13 +1,7 @@
 module
 
-public import Minimality.A42ge
-public import Minimality.GenericCovector
-public import Minimality.GenericOrthoFrame
+public import MathlibSubset
 public import Minimality.PgAsm
-public import Minimality.PgTie
-public import Minimality.G11bN3Close
-public import Minimality.SwOpen
-public import Minimality.FEndPg
 
 @[expose] public section
 

@@ -60,56 +60,6 @@ lemma det_eq_dot (u w d : Fin 3 → ℝ) :
   simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val, cr3, dotp]; ring
 
-lemma dirlem (n1 n2 r : Fin 3 → ℝ) (h : r = cr3 n1 n2) :
-    dotp n1 (cr3 n2 r + cr3 r n1) = dotp r r ∧ dotp n2 (cr3 n2 r + cr3 r n1) = dotp r r := by
-  subst h
-  simp only [dotp, cr3, Pi.add_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
-  constructor <;> ring
-
-lemma zc5 : ∀ i : ZMod 5, i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 := by decide
-
-def yC3 (Y : Fin 7 → Fin 3 → ℝ) : ZMod 4 → Fin 3 → ℝ := ![Y 0, Y 5, Y 2, Y 6]
-
-lemma yC3_inj {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) : Function.Injective (yC3 Y) := by
-  have hne := ne_all H
-  intro i j hij
-  have hi := zc4 i
-  have hj := zc4 j
-  rcases hi with rfl | rfl | rfl | rfl <;> rcases hj with rfl | rfl | rfl | rfl <;>
-    first | rfl | (dsimp [yC3] at hij; exact absurd hij (hne _ _ (by decide)))
-
-lemma yC3_mem {Y : Fin 7 → Fin 3 → ℝ} :
-    ∀ i : ZMod 4, yC3 Y i ∈ (Finset.univ.image Y : Finset (Fin 3 → ℝ)) := by
-  intro i
-  have hi := zc4 i
-  rcases hi with rfl | rfl | rfl | rfl <;> exact Finset.mem_image_of_mem Y (Finset.mem_univ _)
-
-lemma sig3 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
-    (hq₀ : ∃ q₀, q₀ ∈ cellSet (Finset.univ.image Y) (yC3 Y)) (σ : Fin 3 → ℝ)
-    (h0 : 0 ≤ (Matrix.of ![Y 5 - Y 0, Y 2 - Y 0, σ]).det) (h1 : 0 ≤ (Matrix.of ![Y 2 - Y 5, Y 6 - Y 5, σ]).det) (h2 : 0 ≤ (Matrix.of ![Y 6 - Y 2, Y 0 - Y 2, σ]).det) (h3 : 0 ≤ (Matrix.of ![Y 0 - Y 6, Y 5 - Y 6, σ]).det) :
-    σ ∈ closure (convSet (yC3 Y)) := by
-  obtain ⟨q₀, hq₀⟩ := hq₀
-  refine Minimality.CornerEQ.mem_closure_convSet
-    (cellSet_subset_convSet (by norm_num) (yC3_inj H) yC3_mem hq₀) fun i => ?_
-  have hi := zc4 i
-  rcases hi with rfl | rfl | rfl | rfl
-  · have e0 : yC3 Y (0 + 1) = Y 5 := rfl
-    have e1 : yC3 Y (0 + 2) = Y 2 := rfl
-    have e2 : yC3 Y 0 = Y 0 := rfl
-    dsimp [omega]; rw [e2, e0, e1]; exact h0
-  · have e0 : yC3 Y (1 + 1) = Y 2 := rfl
-    have e1 : yC3 Y (1 + 2) = Y 6 := rfl
-    have e2 : yC3 Y 1 = Y 5 := rfl
-    dsimp [omega]; rw [e2, e0, e1]; exact h1
-  · have e0 : yC3 Y (2 + 1) = Y 6 := rfl
-    have e1 : yC3 Y (2 + 2) = Y 0 := rfl
-    have e2 : yC3 Y 2 = Y 2 := rfl
-    dsimp [omega]; rw [e2, e0, e1]; exact h2
-  · have e0 : yC3 Y (3 + 1) = Y 0 := rfl
-    have e1 : yC3 Y (3 + 2) = Y 5 := rfl
-    have e2 : yC3 Y 3 = Y 6 := rfl
-    dsimp [omega]; rw [e2, e0, e1]; exact h3
-
 /-! Satisfiable instances. -/
 
 end Minimality.TailRowsEG

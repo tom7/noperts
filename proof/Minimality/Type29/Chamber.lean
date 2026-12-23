@@ -1,6 +1,7 @@
 module
 
-public import Minimality.Type29.Edge23
+public import MathlibSubset
+public import Minimality.Type29.Edge34C
 
 /-!
 # Type 29: walls of the chamber
@@ -23,7 +24,7 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
 open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
-open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.ArcView
+open Minimality.H29.RimCerts
 
 namespace Minimality.H29.Chamber
 open Minimality.H29.Edge34 Minimality.EdgeTie

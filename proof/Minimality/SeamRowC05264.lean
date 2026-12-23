@@ -39,8 +39,6 @@ def MM (Y : Fin 7 → Fin 3 → ℝ) : ℝ := Y 4 0 * (1 - Y 5 1 - Y 5 2) + Y 5 
 def dirS (Y : Fin 7 → Fin 3 → ℝ) : Fin 3 → ℝ :=
   (FF Y 0 + FF Y 1) • (Y 2 - Y 1) + FF Y 1 • (Y 0 - Y 1)
 
-def yS (Y : Fin 7 → Fin 3 → ℝ) : ZMod 5 → Fin 3 → ℝ := ![Y 0, Y 5, Y 2, Y 6, Y 4]
-
 theorem e3 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     Y 3 0 = 1 + s * (Y 4 0 - 1) + t * (Y 5 0 - 1) ∧ Y 3 1 = s * Y 4 1 + t * Y 5 1 ∧
       Y 3 2 = s * Y 4 2 + t * Y 5 2 := by

@@ -1,5 +1,7 @@
 module
 
+public import MathlibSubset
+public import Minimality.Type29.Cert
 public import Minimality.Type29Faces
 
 @[expose] public section
@@ -41,13 +43,6 @@ abbrev Lab29 : Type :=
     (View29 × (Fin 7 × Fin 7 × Fin 7 × Fin 7 × Fin 7)) ⊕
     (View29 × (Fin 7 × Fin 7 × Fin 7) × Ex29) ⊕ (Fin 7 × Fin 7 × Fin 7 × Fin 7 × Fin 7)
 
-/-- The closings that occur in the covers (`quadLabels29`, …, `ePairLabels29`). -/
-def Lab29.Ok : Lab29 → Prop
-  | .inl q => q ∈ quadLabels29
-  | .inr (.inl q) => q ∈ quintLabels29
-  | .inr (.inr (.inl q)) => q ∈ triLabels29
-  | .inr (.inr (.inr q)) => q ∈ ePairLabels29
-
 /-- The named view of a closing (an edge pair lives at the segment `v w`). -/
 def Lab29.view : Lab29 → View29
   | .inl q => q.1
@@ -56,20 +51,6 @@ def Lab29.view : Lab29 → View29
   | .inr (.inr (.inr q)) => .inl (q.1, q.2.1)
 
 /-! ### Labelled rims with a sign -/
-
-/-- **A rim certificate at `c • w`, `c ≠ 0`, is one at `sgnB ε • w`** (positive scaling). -/
-theorem RimCertPts.sgn {k : ℕ} {V : Finset ℝ³} {w : ℝ³} {Y : ZMod k → ℝ³} {c : ℝ} (hc : c ≠ 0)
-    (h : RimCertPts V (c • w) Y) : ∃ ε : Bool, RimCertPts V (sgnB ε • w) Y := by
-  have hpos : 0 < |c|⁻¹ := inv_pos.mpr (abs_pos.mpr hc)
-  have hz' := h.smul hpos
-  rw [smul_smul] at hz'
-  have hsg : |c|⁻¹ * c = sgnB (decide (0 < c)) := by
-    rcases lt_or_gt_of_ne hc with h | h
-    · rw [abs_of_neg h, sgnB, decide_eq_false (not_lt.mpr h.le)]
-      field_simp; simp
-    · rw [abs_of_pos h, sgnB, decide_eq_true h, inv_mul_cancel₀ h.ne']; simp
-  rw [hsg] at hz'
-  exact ⟨_, hz'⟩
 
 /-! ### Lemma 18.2 with a tilt alternative -/
 
@@ -110,17 +91,6 @@ theorem IsRobustUnimodal.reflect {k : ℕ} {z : ZMod k → ℝ} (hz : IsRobustUn
     exact ⟨fun h => this.2 ⟨h.2, h.1⟩, fun h => this.1 ⟨h.2, h.1⟩⟩
 
 /-! ### The region facts at the limit -/
-
-/-- **The closed region facts of a certificate, at the limit** (in the parameters of `x`): the
-facts `Ex29.facts` of the approximants `K_n`, in the limit. -/
-def Ex29.lim {x : Fin 7 → ℝ³} (N : NF29 x) : Ex29 → Prop
-  | .none => True
-  | .t1 => (0 ≤ -N.a2 * N.t + N.b2 * N.s ∧ N.h2 ≤ 1) ∧
-      0 ≤ ⟪view29 x (.inr 0), view29 x (.inr 1)⟫
-  | .t1o => (0 ≤ -N.a2 * N.t + N.b2 * N.s ∧ 1 ≤ N.h2) ∧
-      ⟪view29 x (.inr 0), view29 x (.inr 3)⟫ ≤ 0
-  | .t2 => N.h0 ≤ N.h2 ∧ N.h2 ≤ 1
-  | .t2o => N.h0 ≤ 1 ∧ 1 ≤ N.h2
 
 end Minimality
 

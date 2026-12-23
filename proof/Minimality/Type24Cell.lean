@@ -1,20 +1,8 @@
 module
 
-public import Minimality.Type24OffOB1
+public import MathlibSubset
 public import Minimality.EdgePlaneRev
-public import Minimality.Type24HoleStatement
-public import Minimality.HiddenCapFree
-public import Minimality.EdgePlane
-public import Minimality.Type24BeltCell
-public import Minimality.SplitEdgePlane
-public import Minimality.EdgePlaneHidden
-public import Minimality.Type24SplitFamily
-public import Minimality.Type24LexEP
-public import Minimality.Cell0234
-public import Minimality.OctaTools
-public import Minimality.EdgeViewLink
-public import Minimality.Type24SAT.K24.CornerOB1
-public import Minimality.Type24WallFoot
+public import Minimality.Type24WDCell
 
 /-!
 # Type 24: cell certificates (generic form of the named-view cover, task CELL24, 2026-11-27)

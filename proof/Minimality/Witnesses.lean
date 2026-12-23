@@ -2,7 +2,6 @@ module
 
 public import Minimality.L8T3
 public import Minimality.L8T4
-public import Minimality.OctahedronAll
 public import Minimality.Planar
 
 @[expose] public section

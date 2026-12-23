@@ -1,6 +1,8 @@
 module
 
-public import Minimality.Type29.ChamberGA
+public import MathlibSubset
+public import Minimality.Type29.Planes
+public import Minimality.Type29.RimH
 
 /-!
 # Type 29: transport of a depth comparison from the edge 34, and pentagons on a segment of views
@@ -23,7 +25,7 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
 open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
-open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.ArcView
+open Minimality.H29.RimCerts
 
 namespace Minimality.H29.Transport
 open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.RimH Minimality.EdgeTie
@@ -879,17 +881,6 @@ theorem tr_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 
   · obtain ⟨-, h5, h34⟩ := rowsT' N hN ha2 hb0 L H G h3
     exact belowB N hN hOB L H G hB R.hL h5 h34
 
-/-- `RegionTr` in the letters of the normal form. -/
-def RegionTrN (N : NF29 x) : Prop := RegionTr (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t
-
-theorem regionTr_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) :
-    ¬ RegionTrN N := fun R =>
-  tr_false N hN hOB ha2 hb0 ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩ (cvx_of N ha2 hb0) R
-
 end geom
-
-theorem not_regionTrN_of {x : Fin 7 → ℝ³} {N : NF29 x} (hI : IsNopert (univ.image x))
-    (hD : StageGDomain N) : ¬ RegionTrN N :=
-  regionTr_false N hI hD.hOB hD.ha2 hD.hb0
 
 end Minimality.H29.Transport

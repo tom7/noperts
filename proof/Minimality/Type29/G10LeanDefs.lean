@@ -1,9 +1,8 @@
 module
 
-public import Minimality.Type29.G10Defs
-public import Minimality.Type29.WallQuadRow
-public import Minimality.Type29.WallNeedle
-public import Minimality.Type29.WallTau
+public import MathlibSubset
+public import Minimality.Type29.G10Core
+public import Minimality.Type29.Transport
 
 /-!
 # Type 29: `WallG10N` skeleton (A202 section 2).  Lean-side glue.
@@ -21,7 +20,7 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
 open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
-open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.ArcView
+open Minimality.H29.RimCerts
 open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.RimH Minimality.EdgeTie
 open Minimality.H29.Transport Minimality.SVC Minimality.SVCC Minimality.LexCell
 
@@ -40,15 +39,6 @@ noncomputable def parOf {x : Fin 7 → ℝ³} (N : NF29 x) : G10.Par :=
   { h := h, k := k, l := l, g := g, f := f, r := (s - 1) * l, J := t - (s - 1) * f,
     δ := 1 - b - (a - h) * f,
     N := ⟪F, F⟫ / YY, M := ⟪F, Pv⟫ / YY, L := ⟪Pv, Pv⟫ / YY, x := ⟪F, Y⟫ / YY, w := ⟪Pv, Y⟫ / YY }
-
-/-- `WallG10N`: main side, off both ties, `k < 1` gives `g < 10`. -/
-def WallG10N {x : Fin 7 → ℝ³} (N : NF29 x) : Prop :=
-  1 < N.s →
-  -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 →
-  -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-  N.t * -N.a2 ≠ N.s * -N.b2 →
-  (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
-    N.h2 < 1 → 1 + -N.a2 - N.h2 < 10
 
 end Minimality.H29.WallG10
 

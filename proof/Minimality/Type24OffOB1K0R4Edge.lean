@@ -1,6 +1,7 @@
 module
 
-public import Minimality.Type24OffOB1K0R4Split
+public import MathlibSubset
+public import Minimality.Type24OffOB1K0R4Window
 public import Minimality.Type24OffOB1K0SEdge
 
 /-!

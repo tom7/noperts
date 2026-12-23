@@ -58,7 +58,7 @@ theorem jc_delta {a b c : ℝ³} (hab : ⟪a, b⟫ = 0) (hac : ⟪a, c⟫ = 0) (
   have hcb : ⟪c, b⟫ = 0 := by rw [real_inner_comm]; exact hbc
   intro h
   rw [hab, hca, hcb, h] at g
-  nlinarith [mul_pos (mul_pos ha hb) hc]
+  nlinarith only [g, mul_pos (mul_pos ha hb) hc]
 
 theorem jc_chi (a b c N p q : ℝ³) (hab : ⟪a, b⟫ = 0) (hac : ⟪a, c⟫ = 0) (hbc : ⟪b, c⟫ = 0)
     (ha : 0 < ⟪a, a⟫) (hb : 0 < ⟪b, b⟫) (hc : 0 < ⟪c, c⟫) (k al be ga qq rr : ℝ)
@@ -86,8 +86,8 @@ theorem jc_ds_core (z : ZMod 4 → ℝ³) (o a b c : ℝ³) (al be ga q r : ℝ)
   have hba : ⟪b, a⟫ = 0 := by rw [real_inner_comm]; exact hab
   have hca : ⟪c, a⟫ = 0 := by rw [real_inner_comm]; exact hac
   have hcb : ⟪c, b⟫ = 0 := by rw [real_inner_comm]; exact hbc
-  have hS : 0 < al + (ga - 1) * q := by nlinarith
-  have hgq : 0 < (ga - 1) * q := by nlinarith
+  have hS : 0 < al + (ga - 1) * q := by nlinarith only [hal, hga, hq]
+  have hgq : 0 < (ga - 1) * q := by nlinarith only [hga, hq]
   have hcu : Continuous (fun ε : ℝ => b + ε • (-a)) := by fun_prop
   have hcd : ∀ e v : ℝ³, Continuous (fun ε : ℝ => det3 e v (b + ε • (-a))) := fun e v => by
     unfold det3; exact continuous_const.inner hcu
@@ -108,15 +108,15 @@ theorem jc_ds_core (z : ZMod 4 → ℝ³) (o a b c : ℝ³) (al be ga q r : ℝ)
   have p0 : det3 (z 0 - z 3) (z 0 - z 2) b * det3 (z 0 - z 3) (z 2 - z 3) b < 0 := by
     rw [d0, d5]
     have h := mul_pos (mul_self_pos.2 hδ) (mul_pos hS hS)
-    nlinarith
+    nlinarith only [h]
   have p1 : det3 (z 0 - z 3) (z 1 - z 2) b * det3 (z 0 - z 3) (z 2 - z 3) b < 0 := by
     rw [d1, d5]
     have h := mul_pos (mul_self_pos.2 hδ) (mul_pos hgq hS)
-    nlinarith
+    nlinarith only [h]
   have p3 : det3 (z 0 - z 3) (z 3 - z 2) b * det3 (z 0 - z 3) (z 2 - z 3) b < 0 := by
     rw [d3, d5]
     have h := mul_pos (mul_self_pos.2 hδ) (mul_pos hS hS)
-    nlinarith
+    nlinarith only [h]
   have q0 := jc_ev_lt (f := fun ε => det3 (z 0 - z 3) (z 0 - z 2) (b + ε • (-a)) *
     det3 (z 0 - z 3) (z 2 - z 3) (b + ε • (-a))) ((hcd _ _).mul (hcd _ _)) (by simp only [zero_smul, add_zero]; exact p0)
   have q1 := jc_ev_lt (f := fun ε => det3 (z 0 - z 3) (z 1 - z 2) (b + ε • (-a)) *
@@ -126,15 +126,15 @@ theorem jc_ds_core (z : ZMod 4 → ℝ³) (o a b c : ℝ³) (al be ga q r : ℝ)
   have i3 := jc_ev_inner (z 2) (z 3) a b (by
     rw [hz2, hz3]
     simp only [inner_add_left, real_inner_smul_left, hcb]
-    nlinarith [mul_pos hb (sub_pos.2 hrb)])
+    nlinarith only [hab, hal, hq, mul_pos hb (sub_pos.2 hrb)])
   have i0 := jc_ev_inner (z 0) (z 2) a b (by
     rw [hz0, hz2]
     simp only [inner_add_left, real_inner_smul_left, hcb]
-    nlinarith [mul_pos hb hr])
+    nlinarith only [hab, hq, mul_pos hb hr])
   have i1 := jc_ev_inner (z 1) (z 2) a b (by
     rw [hz1, hz2]
     simp only [inner_add_left, real_inner_smul_left]
-    nlinarith [mul_pos hb hr])
+    nlinarith only [hab, hq, mul_pos hb hr])
   filter_upwards [q0, q1, q3, i3, i0, i1] with ε hq0 hq1 hq3 hi3 hi0 hi1
   have h31 : (3 : ZMod 4) + 1 = 0 := by decide
   have hv : ((3 : ZMod 4) - 2).val = 1 := by decide
@@ -302,23 +302,23 @@ theorem j0close_tbe (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     rw [hbe] at hD; have : (s + t - 1) * (1 / t) = (s + t - 1) / t := by ring
     linarith
   refine jc_rank5 _ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
-  · exact jc_lt F hRA hd 4 6 0 0 0 0 0 1 h4 h6 (jc_lp3 (by ring) (by ring) (by nlinarith))
+  · exact jc_lt F hRA hd 4 6 0 0 0 0 0 1 h4 h6 (jc_lp3 (by ring) (by ring) (by nlinarith only [hf6]))
   · exact jc_lt F hRA hd 4 2 0 0 0 (vmAl x) (vmBe x) (vmGa x) h4 h2 (jc_lp1 (by
-      rw [hbe]; nlinarith [mul_pos hbpos hB]))
+      rw [hbe]; nlinarith only [mul_pos hbpos hB]))
   · exact jc_lt F hRA hd 4 5 0 0 0 ((s + t - 1) / t) (1 / t) 0 h4 h5' (jc_lp1 (by
-      nlinarith [mul_pos hbpos hB]))
-  · exact jc_lt F hRA hd 4 3 0 0 0 0 1 0 h4 h3 (jc_lp1 (by nlinarith))
+      nlinarith only [mul_pos hbpos hB]))
+  · exact jc_lt F hRA hd 4 3 0 0 0 0 1 0 h4 h3 (jc_lp1 (by nlinarith only [hB]))
   · exact jc_lt F hRA hd 6 2 0 0 1 (vmAl x) (vmBe x) (vmGa x) h6 h2 (jc_lp1 (by
-      rw [hbe]; nlinarith [mul_pos hbpos hB]))
+      rw [hbe]; nlinarith only [mul_pos hbpos hB]))
   · exact jc_lt F hRA hd 6 5 0 0 1 ((s + t - 1) / t) (1 / t) 0 h6 h5' (jc_lp1 (by
-      nlinarith [mul_pos hbpos hB]))
-  · exact jc_lt F hRA hd 6 3 0 0 1 0 1 0 h6 h3 (jc_lp1 (by nlinarith))
+      nlinarith only [mul_pos hbpos hB]))
+  · exact jc_lt F hRA hd 6 3 0 0 1 0 1 0 h6 h3 (jc_lp1 (by nlinarith only [hB]))
   · exact jc_lt F hRA hd 2 5 (vmAl x) (vmBe x) (vmGa x) ((s + t - 1) / t) (1 / t) 0 h2 h5'
-      (jc_lp2 (by rw [hbe]; ring) (by nlinarith [mul_pos hA hA']))
+      (jc_lp2 (by rw [hbe]; ring) (by nlinarith only [mul_pos hA hA']))
   · exact jc_lt F hRA hd 2 3 (vmAl x) (vmBe x) (vmGa x) 0 1 0 h2 h3
-      (jc_lp1 (by rw [hbe]; nlinarith [mul_pos (sub_pos.2 hb1) hB]))
+      (jc_lp1 (by rw [hbe]; nlinarith only [mul_pos (sub_pos.2 hb1) hB]))
   · exact jc_lt F hRA hd 5 3 ((s + t - 1) / t) (1 / t) 0 0 1 0 h5' h3
-      (jc_lp1 (by nlinarith [mul_pos (sub_pos.2 hb1) hB]))
+      (jc_lp1 (by nlinarith only [mul_pos (sub_pos.2 hb1) hB]))
 
 set_option maxHeartbeats 2000000 in
 /-- Piece fact 2. -/
@@ -337,7 +337,7 @@ theorem j0close_ga (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
   have h2 := jc_x2 F hRA hd
   have hbe : 1 / t < vmBe x := by rw [div_lt_iff₀ ht0]; linarith
   have hbpos : 0 < 1 / t := by positivity
-  have hal : 0 < vmAl x := by nlinarith [mul_pos hm (hbpos.trans hbe)]
+  have hal : 0 < vmAl x := by nlinarith only [hD, mul_pos hm (hbpos.trans hbe)]
   refine ⟨⟨3, 2, ?_⟩, Or.inr (Or.inl ⟨?_, ?_⟩)⟩
   · have hD' : x 4 - x 0 = -(x 0 - x 4) := (neg_sub _ _).symm
     have key := jc_ds_core (fun i => x (quad 6 4 5 2 i)) (x 4) (x 0 - x 4) (x 3 - x 4) (x 6 - x 4)
@@ -351,7 +351,7 @@ theorem j0close_ga (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
       hga (by positivity) hbpos hal hbe
     rw [hD']
     exact key
-  · rw [jc_f2 F hRA hd]; nlinarith
+  · rw [jc_f2 F hRA hd]; nlinarith only [hf6, hga]
   · refine jc_chi (x 0 - x 4) (x 3 - x 4) (x 6 - x 4) (F.N 3) (x 5 - x 4) (x 2 - x 4) hab hac hbc
       (real_inner_self_pos.2 (sub_ne_zero_of_ne F (by decide)))
       (real_inner_self_pos.2 (sub_ne_zero_of_ne F (by decide)))

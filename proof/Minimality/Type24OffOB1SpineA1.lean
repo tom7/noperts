@@ -1,7 +1,7 @@
 module
 
-public import Minimality.Type24OffOB1SpineA5i
-public import Minimality.Type24OffOB1All2
+public import MathlibSubset
+public import Minimality.Type24OffOB1DW9
 
 /-!
 # Type 24 off-`OB1`: emptiness lemmas for spine locus A1 (job SPINEA1)

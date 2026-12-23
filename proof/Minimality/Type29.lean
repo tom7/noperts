@@ -1,6 +1,6 @@
 module
-public import Minimality.Type08
-public import Minimality.Type29.Lift
+public import Minimality.QuadFacets
+public import Minimality.Type08Lemmas
 
 
 @[expose] public section

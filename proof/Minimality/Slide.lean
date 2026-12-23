@@ -1,8 +1,7 @@
 module
 
-public import Minimality.Type08Cases
-public import Minimality.Oct9Weak
 public import Minimality.EdgeView
+public import Minimality.Type08Cases
 
 @[expose] public section
 

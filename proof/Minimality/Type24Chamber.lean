@@ -1,6 +1,7 @@
 module
 
-public import Minimality.M4bType24
+public import MathlibSubset
+public import Minimality.M4Type24
 
 /-!
 # Type24Chamber

@@ -1,5 +1,6 @@
 module
 
+public import Minimality.SATBlocks
 public import Minimality.Type29.KSAT.DataK2
 public import Minimality.Type29.KSAT.KDec
 public import Minimality.Type29.KSAT.NfK2
@@ -23,43 +24,43 @@ open Minimality.H29.SAT Minimality.H29T.SAT
 def allDK2 (n : Nat) : Bool := rowK unitsK2 clauseK2 chunksK2 n
 
 /-- Chunk 0 of core K2: all rows pass. -/
-theorem chkK20 : (rowsK20.all allDK2) = true := by decide +kernel
+theorem chkK20 : (rowsK20.all allDK2) = true := by decide_blocks
 
 /-- Chunk 1 of core K2: all rows pass. -/
-theorem chkK21 : (rowsK21.all allDK2) = true := by decide +kernel
+theorem chkK21 : (rowsK21.all allDK2) = true := by decide_blocks
 
 /-- Chunk 2 of core K2: all rows pass. -/
-theorem chkK22 : (rowsK22.all allDK2) = true := by decide +kernel
+theorem chkK22 : (rowsK22.all allDK2) = true := by decide_blocks
 
 /-- Chunk 3 of core K2: all rows pass. -/
-theorem chkK23 : (rowsK23.all allDK2) = true := by decide +kernel
+theorem chkK23 : (rowsK23.all allDK2) = true := by decide_blocks
 
 /-- Chunk 4 of core K2: all rows pass. -/
-theorem chkK24 : (rowsK24.all allDK2) = true := by decide +kernel
+theorem chkK24 : (rowsK24.all allDK2) = true := by decide_blocks
 
 /-- Chunk 5 of core K2: all rows pass. -/
-theorem chkK25 : (rowsK25.all allDK2) = true := by decide +kernel
+theorem chkK25 : (rowsK25.all allDK2) = true := by decide_blocks
 
 /-- Chunk 6 of core K2: all rows pass. -/
-theorem chkK26 : (rowsK26.all allDK2) = true := by decide +kernel
+theorem chkK26 : (rowsK26.all allDK2) = true := by decide_blocks
 
 /-- Chunk 7 of core K2: all rows pass. -/
-theorem chkK27 : (rowsK27.all allDK2) = true := by decide +kernel
+theorem chkK27 : (rowsK27.all allDK2) = true := by decide_blocks
 
 /-- Chunk 8 of core K2: all rows pass. -/
-theorem chkK28 : (rowsK28.all allDK2) = true := by decide +kernel
+theorem chkK28 : (rowsK28.all allDK2) = true := by decide_blocks
 
 /-- Chunk 9 of core K2: all rows pass. -/
-theorem chkK29 : (rowsK29.all allDK2) = true := by decide +kernel
+theorem chkK29 : (rowsK29.all allDK2) = true := by decide_blocks
 
 /-- Chunk 10 of core K2: all rows pass. -/
-theorem chkK210 : (rowsK210.all allDK2) = true := by decide +kernel
+theorem chkK210 : (rowsK210.all allDK2) = true := by decide_blocks
 
 /-- Chunk 11 of core K2: all rows pass. -/
-theorem chkK211 : (rowsK211.all allDK2) = true := by decide +kernel
+theorem chkK211 : (rowsK211.all allDK2) = true := by decide_blocks
 
 /-- Chunk 12 of core K2: all rows pass. -/
-theorem chkK212 : (rowsK212.all allDK2) = true := by decide +kernel
+theorem chkK212 : (rowsK212.all allDK2) = true := by decide_blocks
 
 /-- Every row of core K2 passes the check. -/
 theorem allOKK2 : ∀ ch ∈ rowsK2, ∀ n ∈ ch, allDK2 n = true := by

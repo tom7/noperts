@@ -1,8 +1,9 @@
 module
 
-public import Minimality.Type24OffOB1Res33
+public import MathlibSubset
+public import Minimality.Type24OffOB1
+public import Minimality.Type24OffOB1All14
 public import Minimality.Type24OffOB1J0AsmI
-public import Minimality.Type24OffOB1J0AsmII
 public import Minimality.Type24OffOB1J0AsmII2
 public import Minimality.Type24OffOB1J0AsmIII
 public import Minimality.Type24OffOB1J0AsmIV

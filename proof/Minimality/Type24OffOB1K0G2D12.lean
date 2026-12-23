@@ -1,6 +1,8 @@
 module
 
+public import MathlibSubset
 public import Minimality.Type24OffOB1K0G2Psi
+public import Minimality.Type24OffOB1K0PR
 public import Minimality.Type24ViewCell
 
 /-!

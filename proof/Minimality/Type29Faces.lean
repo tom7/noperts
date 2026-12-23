@@ -14,7 +14,8 @@ public import Minimality.Generic.PairR2T
 public import Minimality.Generic.LimitSeq
 public import Minimality.Type29.Bridge
 public import Minimality.Sector
-public import Minimality.Type29.Sec
+public import Minimality.Type16Sector
+public import Minimality.Type29.CertTie
 
 @[expose] public section
 
@@ -183,32 +184,6 @@ structure Facets29 (x : Fin 7 → ℝ³) where
 /-- The facets of a normal form. -/
 noncomputable def NF29.facets (N : NF29 x) : Facets29 x :=
   ⟨N.inj, N.f012, N.f015, N.f023, N.f035, N.f124, N.f1456, N.f234, N.f346, N.f356⟩
-
-/-- **Type 29 is in convex position**: each vertex is cut off by its facets. -/
-theorem Facets29.noSeg (T : Facets29 x) :
-    ∀ i j m : Fin 7, x m ≠ x i → x m ≠ x j → ∀ s : ℝ, 0 < s → s < 1 →
-      x m ≠ x i + s • (x j - x i) := by
-  intro i j m hmi hmj s hs0 hs1
-  have hmi' : m ≠ i := fun h => hmi (by rw [h])
-  have hmj' : m ≠ j := fun h => hmj (by rw [h])
-  fin_cases m <;> fin_cases i <;> fin_cases j <;>
-    first
-    | exact absurd rfl hmi'
-    | exact absurd rfl hmj'
-    | exact T.f012.ne_seg (by decide) (by decide) s hs0 hs1
-    | exact T.f015.ne_seg (by decide) (by decide) s hs0 hs1
-    | exact T.f023.ne_seg (by decide) (by decide) s hs0 hs1
-    | exact T.f035.ne_seg (by decide) (by decide) s hs0 hs1
-    | exact T.f124.ne_seg (by decide) (by decide) s hs0 hs1
-    | exact T.f1456.ne_seg (by decide) (by decide) s hs0 hs1
-    | exact T.f234.ne_seg (by decide) (by decide) s hs0 hs1
-    | exact T.f346.ne_seg (by decide) (by decide) s hs0 hs1
-    | exact T.f356.ne_seg (by decide) (by decide) s hs0 hs1
-
-theorem NF29.noSeg (N : NF29 x) :
-    ∀ i j m : Fin 7, x m ≠ x i → x m ≠ x j → ∀ s : ℝ, 0 < s → s < 1 →
-      x m ≠ x i + s • (x j - x i) :=
-  N.facets.noSeg
 
 end Minimality
 

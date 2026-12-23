@@ -3,7 +3,6 @@ module
 public import Minimality.Type29.StageGOpen
 public import Minimality.Type29.StageGTies
 public import Minimality.Type29.SlabTlt
-public import Minimality.Type29.SlideRegion
 public import Minimality.Type29.PRows
 public import Minimality.Type29.Edge36
 public import Minimality.Type29.Planes
@@ -28,15 +27,12 @@ public import Minimality.Type29.OrdStrict
 public import Minimality.Type29.Tie356
 public import Minimality.Type29.Consolidate
 public import Minimality.Type29.WallH4U
-public import Minimality.Type29.WallM1K
 public import Minimality.Type29.WallA185
-public import Minimality.Type29.WallQ59
 public import Minimality.Type29.Row18
 public import Minimality.Type29.PerpV
 public import Minimality.Type29.BranchK1
 public import Minimality.Type29.CoreRows
 public import Minimality.Type29.WallAK
-public import Minimality.Type29.WallQ72
 public import Minimality.Type29.WallTau
 public import Minimality.Type29.Final
 

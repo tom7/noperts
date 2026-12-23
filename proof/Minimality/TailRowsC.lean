@@ -73,22 +73,6 @@ lemma det_pos_of_cr (u w d m : Fin 3 → ℝ) (μ : ℝ) (hμ : 0 < μ)
   rw [h0, h1, h2]; nlinarith [mul_pos hμ hd]
 
 /-! ### cycles -/
-def y12346 (Y : Fin 7 → Fin 3 → ℝ) : ZMod 5 → Fin 3 → ℝ := ![Y 1, Y 2, Y 3, Y 4, Y 6]
-
-lemma y12346_inj {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
-    Function.Injective (y12346 Y) := by
-  have hne := ne_all H
-  intro i j hij
-  have hi := Minimality.TailRowsE.zc5 i
-  have hj := Minimality.TailRowsE.zc5 j
-  rcases hi with rfl | rfl | rfl | rfl | rfl <;> rcases hj with rfl | rfl | rfl | rfl | rfl <;>
-    first | rfl | (dsimp [y12346] at hij; exact absurd hij (hne _ _ (by decide)))
-
-lemma y12346_mem {Y : Fin 7 → Fin 3 → ℝ} :
-    ∀ i : ZMod 5, y12346 Y i ∈ (Finset.univ.image Y : Finset (Fin 3 → ℝ)) := by
-  intro i
-  have hi := Minimality.TailRowsE.zc5 i
-  rcases hi with rfl | rfl | rfl | rfl | rfl <;> exact Finset.mem_image_of_mem Y (Finset.mem_univ _)
 
 section rows
 variable {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ}

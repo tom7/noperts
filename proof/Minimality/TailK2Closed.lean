@@ -1,6 +1,9 @@
 module
 
+public import MathlibSubset
+public import Minimality.EdgeOnFace
 public import Minimality.TailK2EO
+public import Minimality.TailK2Final
 
 @[expose] public section
 

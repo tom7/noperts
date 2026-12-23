@@ -1,6 +1,7 @@
 module
 
-public import Minimality.Type24OffOB1DW4
+public import MathlibSubset
+public import Minimality.Type24OffOB1DW
 
 /-!
 # Type24ViewGen: a generic off-`OB1` view lemma (job VIEWGEN, nopert229 notes/GENREV-OFFOB1.md, refactors 1, 2)

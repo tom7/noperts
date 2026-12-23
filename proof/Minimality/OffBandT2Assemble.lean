@@ -19,8 +19,7 @@ open Finset Minimality Minimality.RimCell Minimality.T24 Minimality.T24.ResidueR
   Minimality.MidQuad Minimality.MidQuad2 Minimality.T24.SAT Minimality.LexCell
   Minimality.MidAssembly Minimality.TailMirror Minimality.OpenSeven Minimality.T24.M4
   Minimality.TailEVT Minimality.OffBandView36 Minimality.OffBandDepths Minimality.OffBandShape
-  Minimality.OffBandTies Minimality.OffBandT2Guards Minimality.OffBandT2Rows
-  Minimality.OffBandFreeRows Minimality.OffBandT2Wire Minimality.OffBandT2Cert
+  Minimality.OffBandTies Minimality.OffBandT2Guards Minimality.OffBandT2Rows Minimality.OffBandT2Wire Minimality.OffBandT2Cert
 
 /-- Shape coordinates of a frame `Y`: `x3 = (p,q,r)`, `x4 = (a,b,c)`, `x5 = (d,e,f)`. -/
 def shY (Y : Fin 7 → Fin 3 → ℝ) : Sh :=

@@ -1,6 +1,7 @@
 module
 
-public import Minimality.Type21SAT.Tabs
+public import Mathlib.Tactic
+public import Minimality.Type21SAT.Ent2
 
 @[expose] public section
 

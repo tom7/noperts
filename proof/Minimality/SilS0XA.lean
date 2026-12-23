@@ -1,7 +1,9 @@
 module
 
+public import MathlibSubset
+public import Minimality.EdgeView
+public import Minimality.LexCellBase
 public import Minimality.Sector
-public import Minimality.Type21SilD
 
 @[expose] public section
 

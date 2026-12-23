@@ -1,6 +1,8 @@
 module
 
-public import Minimality.Type24SAT.K24.ParEdge
+public import MathlibSubset
+public import Minimality.RimCellClosed
+public import Minimality.Type24SAT.K24.WallEG
 
 @[expose] public section
 

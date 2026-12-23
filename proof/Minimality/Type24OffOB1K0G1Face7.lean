@@ -1,7 +1,8 @@
 module
 
-public import Minimality.Type24OffOB1K0G1Tie
-public import Minimality.Type24OffOB1K0R4Window
+public import MathlibSubset
+public import Minimality.Type24OffOB1K0FaceChordR4
+public import Minimality.Type24OffOB1K0G1Split
 
 /-!
 # Type24OffOB1K0G1Face7

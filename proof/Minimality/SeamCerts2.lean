@@ -12,11 +12,7 @@ set_option linter.unusedSectionVars false
 namespace Minimality.Seam311
 
 open scoped RealInnerProductSpace Topology
-open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt
-  Minimality.MidQuad Minimality.MidQuad2 Minimality.T24.SAT Minimality.LexCell
-  Minimality.MidAssembly Minimality.MidTiltFix Minimality.MidTwoView Minimality.MidG0
-  Minimality.MidG0Seam Minimality.MidG0SeamR Minimality.T24 Minimality.T24.TailHinge Minimality.Frame Minimality.T24.M4
-  Minimality.MidG0SeamS Minimality.Seam295 Minimality.Seam297
+open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Minimality.T24.SAT Minimality.LexCell Minimality.T24 Minimality.T24.TailHinge Minimality.Frame Minimality.T24.M4 Minimality.Seam295 Minimality.Seam297
 
 /-! ### Part 1: pattern P1_h21 = {h5, h60, ha5, h43, OB02, h21} (Carbon A263 part 1) -/
 
@@ -30,76 +26,6 @@ noncomputable def h21m60 (D : P1Data) : ℝ :=
 /-- Sign literals of P1_h21 (all polynomial inequalities in the frame data). -/
 def H21Lits (D : P1Data) : Prop :=
   0 < D.dl ∧ D.dl < D.d0 ∧ 0 < h21DP D ∧ 0 ≤ h21m21 D ∧ 0 ≤ h21m43 D ∧ 0 < h21m60 D
-
-theorem h21_slots (D : P1Data) (he : D.e ≠ 0) (hd : D.d0 - D.dl ≠ 0) (hP : h21DP D ≠ 0) :
-    D.T11 = -(D.e ^ 2 * D.nu) ∧
-    D.T22 = -(D.s - 1) * D.α * h21m43 D - sL1 D * h21m21 D - D.L0 * D.L2 * D.nu ∧
-    D.T33 = (D.d0 - D.dl) * D.mha - D.q1 ^ 2 * D.nu ∧
-    D.T12 = h21m60 D + (D.s - 1) * D.β * h21m43 D - (D.L0 + D.L2) * D.e * D.nu
-      + sdf D * h21m21 D ∧
-    D.T23 = D.c3 * D.mha + D.t * h21m43 D - spr D * h21m21 D
-      + (D.L0 + D.L2) * D.q1 * D.nu := by
-  have hnu : D.e ^ 2 * D.nu = (D.s - 1) * D.β * D.c6 := by unfold P1Data.nu; field_simp
-  have hmha : (D.d0 - D.dl) * D.mha = D.t * D.d0 + D.q1 ^ 2 * D.nu := by
-    unfold P1Data.mha; field_simp
-  have hm43 : h21DP D * h21m43 D = -(spr D) * D.U22 + sL1 D * D.U23 := by
-    unfold h21m43; field_simp
-  have hm21 : h21DP D * h21m21 D = -(D.s - 1) * D.α * D.U23 - D.t * D.U22 := by
-    unfold h21m21 h21N; field_simp
-  have hDPd : h21DP D = (D.s - 1) * D.α * spr D + D.t * sL1 D := rfl
-  have hU22 : D.U22 = D.T22 + D.L0 * D.L2 * D.nu := rfl
-  have hU23 : D.U23 = D.T23 - D.c3 * D.mha - (D.L0 + D.L2) * D.q1 * D.nu := rfl
-  have hT11 : D.T11 = -(D.s - 1) * D.β * D.c6 := rfl
-  have hT33 : D.T33 = D.t * D.d0 := rfl
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩
-  · linear_combination hnu + hT11
-  · apply mul_left_cancel₀ hP
-    linear_combination ((D.s - 1) * D.α) * hm43 + sL1 D * hm21 - h21DP D * hU22 + D.U22 * hDPd
-  · linear_combination (-1) * hmha + hT33
-  · unfold h21m60; ring
-  · apply mul_left_cancel₀ hP
-    linear_combination (-D.t) * hm43 + spr D * hm21 - h21DP D * hU23 + D.U23 * hDPd
-
-theorem h21_ident (D : P1Data) (he : D.e ≠ 0) (hd : D.d0 - D.dl ≠ 0) (hP : h21DP D ≠ 0)
-    (H11 H22 H33 H12 H23 : ℝ) :
-    D.Tf H11 H22 H33 H12 H23 =
-      h21m60 D * H12 + D.mha * (D.c3 * H23 + (D.d0 - D.dl) * H33)
-      + h21m43 D * ((D.s - 1) * D.β * H12 - (D.s - 1) * D.α * H22 + D.t * H23)
-      + D.nu * (-(D.e ^ 2 * H11 + D.q1 ^ 2 * H33 + (D.L0 + D.L2) * D.e * H12
-          + D.L0 * D.L2 * H22 - (D.L0 + D.L2) * D.q1 * H23))
-      + h21m21 D * (sdf D * H12 - sL1 D * H22 - spr D * H23) := by
-  obtain ⟨s1, s2, s3, s4, s5⟩ := h21_slots D he hd hP
-  unfold P1Data.Tf
-  linear_combination H11 * s1 + H22 * s2 + H33 * s3 + H12 * s4 + H23 * s5
-
-theorem h21_pos (D : P1Data) (hL : H21Lits D) (hs : 1 < D.s) (ht : 0 < D.t) (hβ : 0 < D.β) (he : 0 < D.e)
-    (hc6 : 0 < D.c6) (H11 H22 H33 H12 H23 : ℝ)
-    (r60 : 0 < H12) (rha : 0 ≤ D.c3 * H23 + (D.d0 - D.dl) * H33)
-    (r43 : 0 ≤ (D.s - 1) * D.β * H12 - (D.s - 1) * D.α * H22 + D.t * H23)
-    (rOB : 0 ≤ -(D.e ^ 2 * H11 + D.q1 ^ 2 * H33 + (D.L0 + D.L2) * D.e * H12
-          + D.L0 * D.L2 * H22 - (D.L0 + D.L2) * D.q1 * H23))
-    (r21 : 0 ≤ sdf D * H12 - sL1 D * H22 - spr D * H23) :
-    0 < D.Tf H11 H22 H33 H12 H23 ∧
-    (D.dl ≤ h21m43 D → 0 < D.Tf H11 H22 H33 H12 H23
-      - D.dl * ((D.s - 1) * D.β * H12 - (D.s - 1) * D.α * H22 + D.t * H23)) := by
-  obtain ⟨hdl, hdd, hDP, h21, h43, h60⟩ := hL
-  have hd0 : 0 < D.d0 := hdl.trans hdd
-  have hnu : 0 < D.nu := by
-    unfold P1Data.nu
-    exact div_pos (mul_pos (mul_pos (sub_pos.2 hs) hβ) hc6) (pow_pos he 2)
-  have hmha : 0 ≤ D.mha := by
-    unfold P1Data.mha
-    exact div_nonneg (add_nonneg (mul_nonneg ht.le hd0.le)
-      (mul_nonneg (sq_nonneg _) hnu.le)) (sub_pos.2 hdd).le
-  have hid := h21_ident D he.ne' (sub_pos.2 hdd).ne' hDP.ne' H11 H22 H33 H12 H23
-  have p1 := mul_pos h60 r60
-  have p2 := mul_nonneg hmha rha
-  have p3 := mul_nonneg h43 r43
-  have p4 := mul_nonneg hnu.le rOB
-  have p5 := mul_nonneg h21 r21
-  refine ⟨by rw [hid]; linarith, fun h => ?_⟩
-  have p6 := mul_nonneg (sub_nonneg.2 h) r43
-  rw [hid]; nlinarith
 
 /-! ### Part 2: pattern P1c = {h5, h60, ha5, ha56, OB02, Bc} (REPORT304 section 1) -/
 
@@ -156,28 +82,7 @@ variable (E0 E1 E2 v1 v2 v3 : ℝ³) (p q r d e f : ℝ)
   (hv1 : v1 = p • E0 + (q - 1) • E1 + r • E2) (hv2 : v2 = E0 - E2)
   (hv3 : v3 = (d - 1) • E0 + e • E1 + f • E2)
 
-include hv1 hv2 hv3 in
-theorem vec_E1_v2 :
-    fDl p q r d e f * ⟪E1, v2⟫ = -(d + f - 1) * ⟪v1, v2⟫ + fL1 p r d f * ⟪v2, v2⟫
-      + (p + r) * ⟪v3, v2⟫ := by
-  have t1 : fDl p q r d e f • E1 = (-(d + f - 1)) • v1 + fL1 p r d f • v2 + (p + r) • v3 := by
-    subst hv1 hv2 hv3; unfold fDl fL1; module
-  have c := congrArg (fun z => ⟪z, v2⟫) t1
-  simp only [inner_add_left, real_inner_smul_left] at c
-  linear_combination c
 end vec2
-
-theorem row21 {x : Fin 7 → ℝ³} {p q r d e f s t α β : ℝ}
-    (S : SeamFacts x p q r d e f s t α β) (hΔ : 0 < fDl p q r d e f)
-    (h21 : ⟪x 2, x 0 - x 6⟫ ≤ ⟪x 1, x 0 - x 6⟫) :
-    0 ≤ (d + f - 1) * ⟪x 3 - x 2, x 0 - x 6⟫ - fL1 p r d f * ⟪x 0 - x 6, x 0 - x 6⟫
-      - (p + r) * ⟪x 0 - x 6, x 5 - x 0⟫ := by
-  have vE := vec_E1_v2 _ _ _ _ _ _ p q r d e f S.hv1 S.hv2 S.hv3
-  have h1 : ⟪x 2 - x 1, x 0 - x 6⟫ ≤ 0 := by rw [inner_sub_left]; linarith
-  have hh := mul_nonpos_of_nonneg_of_nonpos hΔ.le h1
-  have c : ⟪x 5 - x 0, x 0 - x 6⟫ = ⟪x 0 - x 6, x 5 - x 0⟫ := real_inner_comm _ _
-  rw [c] at vE
-  nlinarith [vE, hh]
 
 /-! ### Frame-level assemblies -/
 

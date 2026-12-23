@@ -1,6 +1,6 @@
 module
 
-public import Minimality.Type24SAT.Tie.KDec
+public import Minimality.Type24SAT.Tie.TTop
 public import Minimality.Type29SAT.Mir
 
 @[expose] public section
@@ -9,7 +9,7 @@ public import Minimality.Type29SAT.Mir
 # Type 24, off the obtuse corner `OB1`: the class clause for `¬OB1` and the mirror
 
 `OB1` says that all three face angles at vertex `1` (faces `012`, `016`, `126`) are non-acute.  Its negation says that one
-of them is acute, which is the clause `clauseOB1` of the SAT cores (edges `01 = 0`, `12 = 6`, `16 = 10`, the views
+of them is acute, which is the clause `clauseOB1` of the SAT core (edges `01 = 0`, `12 = 6`, `16 = 10`, the views
 `x0 - x1`, `x1 - x2`, `x1 - x6`; an acute angle at `1` between `a` and `b` is `⟪x1 - xa, x1 - xb⟫ > 0`, the literal `tp`, or
 `⟪x_a - x1, x_1 - x_b⟫ < 0`, the literal `tq`).  `¬OB1` is invariant under the mirror.
 -/

@@ -1,6 +1,8 @@
 module
 
+public import MathlibSubset
 public import Minimality.Type24CorePieces7
+public import Minimality.Type24P126Cover
 
 /-!
 # Type 24 Core Pieces 12 (Task GV)

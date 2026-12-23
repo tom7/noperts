@@ -1,6 +1,9 @@
 module
 
-public import Minimality.Type29.ChamberBackup
+public import MathlibSubset
+public import Minimality.SVC
+public import Minimality.Type29.LeavesA16
+public import Minimality.Type29.SubPencil
 
 @[expose] public section
 
@@ -136,63 +139,5 @@ theorem chamber234_coordinates (N : NF29 x) :
       chamber234Axis4 N • (x 4 - x 6) + N.D234 • (x 5 - x 6) := by
   dsimp only [S_sp, chamber234View, chamber234Axis4, NF29.D234]
   nf29_vec N
-
-/-- On this facing cell, both coordinates of the 234 ray are positive. -/
-theorem chamber234Axis4_pos (N : NF29 x) (hc : Chamber234Cell N) :
-    0 < chamber234Axis4 N := by
-  let F := s0x_fac29 N.facets
-  have hneg : ⟪F.N 8, chamber234View N⟫ < 0 := hc.2.1 8 (by decide)
-  have hb : ⟪F.N 8, x 4 - x 6⟫ < 0 := by
-    rw [← F.hN 8, F.zero 8 6 (by decide), sub_zero]
-    exact F.neg 8 4 (by decide)
-  have hz : ⟪F.N 8, x 5 - x 6⟫ = 0 := by
-    rw [← F.hN 8, F.zero 8 5 (by decide), F.zero 8 6 (by decide), sub_self]
-  have he := congrArg (fun y : ℝ³ => ⟪F.N 8, y⟫) (chamber234_coordinates N)
-  simp only [real_inner_smul_right, inner_add_right, hz, mul_zero, add_zero] at he
-  have hprod := mul_neg_of_pos_of_neg (sub_pos.mpr N.hst) hneg
-  change S_sp N.s N.t * ⟪F.N 8, chamber234View N⟫ < 0 at hprod
-  rw [he] at hprod
-  exact (mul_neg_iff.mp hprod).elim And.left (fun h => (not_lt_of_ge hb.le h.2).elim)
-
-/-- The 02465 view implies a uniform transverse bound on every metric failure. -/
-theorem chamber234_depth4_nonneg_of_not_lexAny (N : NF29 x) (hc : Chamber234Cell N)
-    (hn : ¬ LexAny29 (s0x_fac29 N.facets)) : 0 ≤ chamber234Depth N 4 := by
-  let v := chamber234View N
-  let z := chamber234Depth N
-  change 0 ≤ z 4
-  by_contra! h4
-  have he := congrArg (fun y : ℝ³ => ⟪y, v⟫) (chamber234_coordinates N)
-  simp only [real_inner_smul_left, inner_add_left] at he
-  change S_sp N.s N.t * ⟪v, v⟫ =
-    chamber234Axis4 N * z 4 + N.D234 * z 5 at he
-  have hD : 0 < N.D234 := N.d234
-  have hL := mul_nonneg (sub_pos.mpr N.hst).le (real_inner_self_nonneg (x := v))
-  change 0 ≤ S_sp N.s N.t * ⟪v, v⟫ at hL
-  have h5 : 0 < z 5 := by
-    by_contra! h5
-    linarith only [he, hL, mul_neg_of_pos_of_neg (chamber234Axis4_pos N hc) h4,
-      mul_nonpos_of_nonneg_of_nonpos hD.le h5]
-  have hf := chamber234_failure_of_not_lexAny N hc hn
-  change (z 2 ≤ z 0 ∧ z 2 ≤ z 4 ∧ 0 ≤ z 0 ∧ 0 ≤ z 4) ∨
-    (z 2 ≤ z 0 ∧ z 2 ≤ z 4 ∧ z 5 ≤ z 0 ∧ z 5 ≤ z 4) ∨
-    (z 2 ≤ z 0 ∧ z 2 ≤ 0 ∧ z 5 ≤ z 0 ∧ z 5 ≤ 0) ∨
-    (z 0 ≤ z 4 ∧ z 0 ≤ z 5 ∧ 0 ≤ z 4 ∧ 0 ≤ z 5) ∨
-    (z 2 ≤ z 4 ∧ z 2 ≤ z 5 ∧ 0 ≤ z 4 ∧ 0 ≤ z 5) at hf
-  rcases hf with h | h | h | h | h
-  · exact (not_le_of_gt h4) h.2.2.2
-  · exact (not_le_of_gt (h4.trans h5)) h.2.2.2
-  · exact (not_le_of_gt h5) h.2.2.2
-  · exact (not_le_of_gt h4) h.2.2.1
-  · exact (not_le_of_gt h4) h.2.2.1
-
-/-- A surviving failure has the constant row bounding the fourth corner depth. -/
-theorem chamber234_gram_bound_of_not_lexAny (N : NF29 x) (hc : Chamber234Cell N)
-    (hn : ¬ LexAny29 (s0x_fac29 N.facets)) :
-    0 ≤ chamber234Axis4 N * ⟪x 4 - x 6, x 4 - x 6⟫ +
-      N.D234 * ⟪x 4 - x 6, x 5 - x 6⟫ := by
-  have he := congrArg (fun y : ℝ³ => ⟪x 4 - x 6, y⟫) (chamber234_coordinates N)
-  simp only [real_inner_smul_right, inner_add_right] at he
-  rw [← he]
-  exact mul_nonneg (sub_pos.mpr N.hst).le (chamber234_depth4_nonneg_of_not_lexAny N hc hn)
 
 end Minimality.H29

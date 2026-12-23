@@ -16,6 +16,7 @@ open Minimality.ChainAssembly Minimality.B17Asm Minimality.B17Red Minimality.T24
 open Minimality.C2E9 Minimality.C2CrownA Minimality.C2E36 Minimality.CoverOB1 Minimality.B17Bridge
 open Minimality.ResS37 Minimality.O38Pencil Minimality.A33Sec3 Minimality.O38SubC Minimality.A36
 open Filter Topology
+open Minimality.H38
 
 namespace Minimality.A36b
 
@@ -136,12 +137,12 @@ end rims
 
 /-! ## 3. the opposite tilt -/
 
-theorem tilt2_false (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : B17Facts x F s t) {h : ℝ} (hI : In1 x h)
+theorem tilt2_false (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) {h : ℝ} (hI : In1 x h)
     (hH : Yf x 5 0 * h + Yf x 5 1 + Yf x 5 2 = 1)
     (hF2 : Fv F 2 h < 0) (hF6 : 0 < Fv F 6 h) (hF3 : Fv F 3 h = 0) (hF4 : Fv F 4 h < 0)
     (hz4 : 1 < ⟪x 4 - x 1, Zv x h⟫)
     (T : ℝ³) (h1 : 0 < ⟪x 5 - x 2, T⟫) (h2 : ⟪x 2 - x 6, T⟫ < 0) (h3 : ⟪F.N 3, T⟫ < 0) : False := by
-  have hnl := facts_hnl hF
+  have hnl := h38_hnl hF
   obtain ⟨v0, v2, v6⟩ := dz_vals F h
   have z3 := dz3_gt F hI
   have hz5 : ⟪x 5 - x 1, Zv x h⟫ = 1 := by rw [zdepth F h 5]; exact hH
@@ -165,10 +166,10 @@ theorem tilt2_false (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : B17Facts x F s t)
 
 /-! ## 4. strict signs `F4(H) < 0`, `z4(Z) > 1` -/
 
-theorem f4_neg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : B17Facts x F s t) (hO : Open38 x)
+theorem f4_neg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (hO : Open38 x)
     (h5 : R5 x < 1) (hF3 : Fv F 3 (Hh x) = 0) (hME : ⟪x 4 - x 0, x 2 - x 0⟫ ≤ 0) :
     Fv F 4 (Hh x) < 0 := by
-  have hCR := facts_dom hF
+  have hCR := h38_dom hF
   have hO1 : OB1 x := hCR.1
   have hinj := Minimality.H24.SAT.inj_of_fac F
   have hI := In1_Hh F hF h5
@@ -210,9 +211,9 @@ theorem f4_neg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : B17Facts x F s t) (hO 
   rw [hκ, real_inner_smul_left] at hZE
   nlinarith [mul_nonneg hκpos.le (neg_nonneg.2 hME)]
 
-theorem q_eq (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : B17Facts x F s t) :
+theorem q_eq (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) :
     Yf x 3 1 = s * Yf x 4 1 + t * Yf x 5 1 := by
-  have e := congrArg (fun y => ⟪F.N 1, y⟫) (facts_hx3 hF)
+  have e := congrArg (fun y => ⟪F.N 1, y⟫) (h38_hx3 hF)
   simp only [inner_add_right, real_inner_smul_right, F.inner_sub] at e
   have f3 := f_expand F 1 3
   have f4 := f_expand F 1 4
@@ -226,24 +227,22 @@ theorem q_eq (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : B17Facts x F s t) :
   · linarith
   · exact absurd h hneg.ne
 
-theorem e_lt_one (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : B17Facts x F s t) (ht : 1 ≤ t) (hq : Yf x 3 1 < 1) :
+theorem e_lt_one (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (ht : 1 ≤ t) (hq : Yf x 3 1 < 1) :
     Yf x 5 1 < 1 := by
-  have hs := facts_hs hF
+  have hs := h38_hs hF
   obtain ⟨-, he, -⟩ := yf_pos' F 5 (by decide)
   obtain ⟨-, hb, -⟩ := yf_pos' F 4 (by decide)
   have := q_eq F hF
   nlinarith [mul_pos hs hb, mul_nonneg (sub_nonneg.2 ht) he.le]
 
 /-- `n8(x2 - x5) >= 0` from `n8(E) >= 0`. -/
-theorem n8y_nonneg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : B17Facts x F s t) (hO : Open38 x)
+theorem n8y_nonneg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (hO : Open38 x)
     (hJ : 0 ≤ ⟪F.N 8, x 2 - x 0⟫) : 0 ≤ ⟪F.N 8, x 2 - x 5⟫ := by
-  have hCR := facts_dom hF
+  have hCR := h38_dom hF
   have hO1 : OB1 x := hCR.1
   have hinj := Minimality.H24.SAT.inj_of_fac F
   have hfpos := yf52_pos' F
-  have hF' := hF
-  unfold B17Facts at hF'
-  obtain ⟨-, hbox, -, -, -, -, -, -, hup, -, hws, -, -⟩ := hF'
+  have hws : 0 < ⟪F.N 3, Wn x⟫ ∧ ⟪F.N 8, Wn x⟫ ≤ 0 := ⟨hF.ws3, hF.ws⟩
   have hWne : Wn x ≠ 0 := by
     intro h; have := hws.1; rw [h, inner_zero_right] at this; exact lt_irrefl _ this
   have hEne : x 2 - x 0 ≠ 0 := sub_ne_zero.2 (hinj.ne (by decide))
@@ -280,7 +279,7 @@ theorem n8y_nonneg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : B17Facts x F s t) 
   rw [key]
   linarith
 
-theorem z4_gt (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : B17Facts x F s t) (hO : Open38 x)
+theorem z4_gt (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (hO : Open38 x)
     (ht : 1 ≤ t) (hq : Yf x 3 1 < 1) (hJ : 0 ≤ ⟪F.N 8, x 2 - x 0⟫) :
     1 < ⟪x 4 - x 1, Zv x (Hh x)⟫ := by
   obtain ⟨hd, he0, hf⟩ := yf_pos' F 5 (by decide)
@@ -326,9 +325,9 @@ def Orth235 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
   ⟪x 2 - x 5, x 4 - x 0⟫ = 0 ∧ (∃ c : ℝ, 0 < c ∧ x 5 - x 0 = c • F.N 6) ∧
   (∃ u : ℝ, 0 < u ∧ F.N 3 = u • (x 5 - x 2))
 
-theorem orth235_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : B17Facts x F s t) (hO : Open38 x) {u : ℝ}
+theorem orth235_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (hO : Open38 x) {u : ℝ}
     (hu : 0 < u) (hQ : F.N 3 = u • (x 5 - x 2)) : Orth235 x F := by
-  have hCR := facts_dom hF
+  have hCR := h38_dom hF
   have hinj := Minimality.H24.SAT.inj_of_fac F
   have z35 : ⟪F.N 3, x 5 - x 0⟫ = 0 := by
     rw [F.inner_sub, F.zero 3 5 (by decide), F.zero 3 0 (by decide)]; ring
@@ -346,7 +345,7 @@ theorem orth235_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : B17Facts x F s t) 
   have e25 : x 5 - x 2 = (x 5 - x 0) - (x 2 - x 0) := by abel
   have hb2 : ⟪x 2 - x 0, x 5 - x 0⟫ = ⟪x 5 - x 0, x 5 - x 0⟫ := by
     rw [e25, inner_sub_left] at y5; linarith
-  obtain ⟨h3r, -⟩ := A33Rows.rows hCR (facts_hr hF)
+  obtain ⟨h3r, -⟩ := A33Rows.rows hCR (h38_hr hF)
   have hO2 := hO.2
   have e35 : x 3 - x 5 = (x 3 - x 0) - (x 5 - x 0) := by abel
   rw [e35, inner_sub_left] at hO2
@@ -374,7 +373,7 @@ theorem orth235_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : B17Facts x F s t) 
     nlinarith [mul_nonneg (neg_nonneg.2 hc) hn6.le]
 
 /-- **the facet-3 exception with `q < 1`** (needs `n8(E) ≥ 0`, i.e. `J ≥ I`). -/
-theorem fac3_orth (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : B17Facts x F s t) (hO : Open38 x)
+theorem fac3_orth (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (hO : Open38 x)
     (h5 : R5 x < 1) (hq : Yf x 3 1 < 1) (ht : 1 ≤ t) (hF3 : Fv F 3 (Hh x) = 0)
     (hME : ⟪x 4 - x 0, x 2 - x 0⟫ ≤ 0) (hJ : 0 ≤ ⟪F.N 8, x 2 - x 0⟫) : Orth235 x F := by
   have hI := In1_Hh F hF h5
@@ -430,7 +429,7 @@ theorem redD_split (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : B17Facts x F s t) 
     refine ⟨hD, h5, ?_⟩
     rcases (facts_hq hF).lt_or_eq with hq | hq
     · by_cases hJ : 0 ≤ ⟪F.N 8, x 2 - x 0⟫
-      · exact Or.inr (Or.inl (fac3_orth F hF hO h5 hq hD.1 hD.2.1 hD.2.2 hJ))
+      · exact Or.inr (Or.inl (fac3_orth F (h38Facts_of_b17 hF) hO h5 hq hD.1 hD.2.1 hD.2.2 hJ))
       · have hs : Wire60.Surv48 x F := by
           unfold B17Facts at hF
           obtain ⟨-, -, -, -, -, h, -, -, -, -, -, -, -⟩ := hF

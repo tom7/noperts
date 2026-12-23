@@ -1,8 +1,11 @@
 module
 
+public import MathlibSubset
+public import Minimality.SATBlocks
+public import Minimality.Type29.SAT.DataK3a
 public import Minimality.Type29.SAT.LinkBase
 public import Minimality.Type29.SAT.ProofK3a
-public import Minimality.Type29.SAT.ChkK3a
+public import Minimality.Type29.SAT.Top
 
 @[expose] public section
 

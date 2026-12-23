@@ -1,8 +1,7 @@
 module
 
-public import Minimality.Type24OffOB1Res28
-public import Minimality.Type24OffOB1K0S4
-public import Minimality.Type24OffOB1IJ64C
+public import MathlibSubset
+public import Minimality.Type24OffOB1K0Main
 
 /-!
 # Type 24 `ResK0K` assembly: named pieces and the first leaves (2026-12-02)

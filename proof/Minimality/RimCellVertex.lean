@@ -1,9 +1,8 @@
 module
 
-public import Mathlib
+public import MathlibSubset
+public import Minimality.QuadFacets
 public import Minimality.RimCellView
-public import Minimality.Perturb
-public import Minimality.Sector
 
 @[expose] public section
 

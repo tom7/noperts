@@ -1,8 +1,8 @@
 module
 
-public import Minimality.Type21Switch
+public import Minimality.Type21Lemmas
+public import Minimality.RimCert
 public import Minimality.Type29K4
-public import Minimality.Type29K3
 
 @[expose] public section
 
@@ -20,6 +20,15 @@ namespace Minimality
 
 open scoped RealInnerProductSpace
 open Finset
+
+/-- **A face parallel to the view.**  An affine `f` vanishing at `P`, `Q` with `⟪N, u⟫ = 0`:
+the triple tests `det3 (Q − P) (y − P) u` are proportional to the facet values `f y`. -/
+theorem det3_facet_prop {f : ℝ³ → ℝ} {N : ℝ³} (hf : ∀ y z, f y - f z = ⟪N, y - z⟫)
+    {P Q u : ℝ³} (hP : f P = 0) (hQ : f Q = 0) (hu : ⟪N, u⟫ = 0) (y y' : ℝ³) :
+    det3 (Q - P) (y - P) u * f y' = det3 (Q - P) (y' - P) u * f y := by
+  have h1 : ⟪N, Q - P⟫ = 0 := by rw [← hf, hP, hQ, sub_self]
+  have key := det3_mul_inner_eq (e := Q - P) (u := u) (w := y - P) (w' := y' - P) h1 hu
+  rwa [← hf, ← hf, hP, sub_zero, sub_zero] at key
 
 /-- The ratio of a facet function at two points is the ratio of the determinants with the facet. -/
 theorem facet_ratio {V : Finset ℝ³} {P Q R : ℝ³} (FF : FacetFn V P Q R) (y y' : ℝ³) :

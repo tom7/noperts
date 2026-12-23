@@ -1,6 +1,6 @@
 module
 
-public import Minimality.Type29.FailureInterval
+public import Minimality.Type29.GramCutoff
 
 @[expose] public section
 

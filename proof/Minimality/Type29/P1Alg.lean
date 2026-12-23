@@ -1,6 +1,11 @@
 module
 
-public import Minimality.Type29.Transport
+public import MathlibSubset
+public import Basic
+public import Minimality.SVC
+public import Minimality.TailClassALits
+public import Minimality.TailK1aZ16Base
+public import Minimality.TailK2Closed
 
 /-!
 # Type 29, piece P1 (`q = 0`): the algebraic contradiction of Astra A205 section 3c

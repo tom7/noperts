@@ -120,7 +120,7 @@ theorem k0r_dep (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 
         zK x 4 + oblX2 x 4 * ⟪x 6 - x 2, x 6 - x 2⟫ := by
       rw [hz, e, hL, d0, e2, e6]; ring
     have h0 : 0 < (oblX2 x 4 + oblX6 x 4) * (⟪x 6 - x 1, x 6 - x 1⟫ - ⟪x 2 - x 1, x 6 - x 1⟫) := by
-      rw [key]; nlinarith [mul_pos hb4 hD]
+      rw [key]; nlinarith only [hz4, mul_pos hb4 hD]
     exact pos_of_mul_pos_right h0 (by linarith)
   have lev2 : ⟪x 2, x 5 - x 3⟫ - ⟪x 1, x 5 - x 3⟫ = (oblX2 x 5 - oblX2 x 3) * ⟪x 2 - x 1, x 2 - x 1⟫ +
       (oblX6 x 5 - oblX6 x 3) * ⟪x 2 - x 1, x 6 - x 1⟫ := by
@@ -319,7 +319,7 @@ theorem k0r_dtv (F : S0xFac 9 s0x_S24 x) (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 
   have q3 : ⟪x 3, x 1 - x 2⟫ < ⟪x 4, x 1 - x 2⟫ ∨ ⟪x 3, x 1 - x 2⟫ < ⟪x 5, x 1 - x 2⟫ := by
     by_contra hc
     push Not at hc
-    nlinarith [mul_pos (by linarith : (0 : ℝ) < s + t - 1) (neg_pos.2 q4), mul_pos ht (neg_pos.2 q5),
+    nlinarith only [dd, hs, hst, mul_pos (by linarith : (0 : ℝ) < s + t - 1) (neg_pos.2 q4), mul_pos ht (neg_pos.2 q5),
       mul_nonneg hs.le (sub_nonneg.2 hc.1), mul_nonneg ht.le (sub_nonneg.2 hc.2)]
   -- `b5 = b4 + λ > 1`
   have hb51 : 1 < oblX2 x 5 := by linarith

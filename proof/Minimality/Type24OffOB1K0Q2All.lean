@@ -90,7 +90,7 @@ theorem k0q2_facets (F : S0xFac 9 s0x_S24 x) {a1 b1 c1 g mu q : ℝ}
   have o1 : ⟪F.N 1, x 5 - x 4⟫ < 0 := by
     rw [F.inner_sub]
     have : mu * (F.f 1 (x 5) - F.f 1 (x 4)) < 0 := by
-      rw [hv1]; nlinarith [mul_nonneg (sub_nonneg.2 hg) (neg_nonneg.2 n14.le)]
+      rw [hv1]; nlinarith only [n12, mul_nonneg (sub_nonneg.2 hg) (neg_nonneg.2 n14.le)]
     exact neg_of_mul_neg_right this mu0.le
   -- facets 5, 7
   have L52 := k0fc_f_lin F 5 2 mu (mu * q) g hx2
@@ -144,7 +144,7 @@ theorem k0q2_facets (F : S0xFac 9 s0x_S24 x) {a1 b1 c1 g mu q : ℝ}
       rw [this]; have h5 := mul_pos mu0 Br6; have h6 := mul_pos (sub_pos.2 hmu) Br7; linarith
     exact (pos_iff_pos_of_mul_pos h2).2 hM
   have hb12 : b1 < mu * q := by
-    nlinarith [mul_nonneg pb1.le (sub_nonneg.2 hg), mul_pos (mul_pos mu0 pq) (sub_pos.2 hc1)]
+    nlinarith only [hD, mul_nonneg pb1.le (sub_nonneg.2 hg), mul_pos (mul_pos mu0 pq) (sub_pos.2 hc1)]
   refine ⟨o1, o5, o7, hb12, hHs, ?_, o0id, o0q⟩
   intro hg1
   subst hg1
@@ -155,7 +155,7 @@ theorem k0q2_facets (F : S0xFac 9 s0x_S24 x) {a1 b1 c1 g mu q : ℝ}
   have Y1 : mu * F.f 7 (x 1) = (mu * (1 - b1 - c1) + a1 * (mu * q)) * F.f 7 (x 4) := by
     linear_combination mu * L71 - a1 * L72
   have W : 0 < q + b1 + c1 - a1 * q := by
-    nlinarith [mul_pos pq Wsig, mul_nonneg pc1.le (sub_nonneg.2 hb2), mul_pos pq pc1]
+    nlinarith only [pb1, mul_pos pq Wsig, mul_nonneg pc1.le (sub_nonneg.2 hb2), mul_pos pq pc1]
   have n74 := F.neg 7 4 (by decide)
   rw [F.inner_sub]
   have : mu * (F.f 7 (x 0) - F.f 7 (x 1)) = mu * (F.f 7 (x 4) * (q + b1 + c1 - a1 * q)) := by

@@ -39,18 +39,6 @@ noncomputable def nB (x : Fin 7 → ℝ³) : ℝ :=
 noncomputable def nC (x : Fin 7 → ℝ³) : ℝ :=
   oblX2 x 5 * (1 - oblX0 x 4) - oblX2 x 4 * (1 - oblX0 x 5)
 
-noncomputable def Lam5 (x : Fin 7 → ℝ³) : ℝ :=
-  oblX2 x 5 + oblX6 x 5 + omega3 x * (1 - oblX0 x 5)
-
-noncomputable def R46 (x : Fin 7 → ℝ³) : ℝ :=
-  -(oblX2 x 5 + oblX6 x 5) * oblX0 x 4 + (1 - oblX0 x 5) * (1 - oblX2 x 4 - oblX6 x 4)
-
-noncomputable def R04 (x : Fin 7 → ℝ³) : ℝ :=
-  (oblX2 x 5 + oblX6 x 5) * (oblX0 x 4 - 1) + (1 - oblX0 x 5) * (oblX2 x 4 + oblX6 x 4)
-
-noncomputable def v31 (x : Fin 7 → ℝ³) : ℝ³ :=
-  -nC x • (x 0 - x 1) + D45 x • (x 6 - x 1)
-
 theorem d45_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : 0 < D45 x := by
   have T := type24OfFac F
   have hc5 : 0 < oblX6 x 5 := T.X6_pos (v := 5) (by decide)
@@ -227,58 +215,5 @@ theorem nB_pos_iff {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
 /-! ### V7: Theorem V30 (twin of V31) and Diagonal Corollary -/
 
 /-! ### P1–P4: Leaf E05-P5 (`a5 > 1`, `σ < 1`, rim `0 4 6 2 5`, pivot `5`, edge `26`) -/
-
-theorem rows_P5 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    det3 (x 4 - x 0) (x 2 - x 6) (x 5 - x 0) = det24 x * R04 x ∧
-    det3 (x 6 - x 4) (x 2 - x 6) (x 5 - x 0) = det24 x * R46 x ∧
-    det3 (x 5 - x 2) (x 2 - x 6) (x 5 - x 0) =
-      det24 x * (oblX0 x 5 + oblX2 x 5 + oblX6 x 5 - 1) ∧
-    det3 (x 0 - x 5) (x 2 - x 6) (x 6 - x 1) = det24 x * (1 - oblX0 x 5) := by
-  have T := type24OfFac F
-  have hrep : ∀ v : Fin 7, x v - x 1 =
-      oblX0 x v • (x 0 - x 1) + oblX2 x v • (x 2 - x 1) + oblX6 x v • (x 6 - x 1) := by
-    intro v; rw [T.rep v]; abel
-  have hw : x 5 - x 0 = (oblX0 x 5 - 1) • (x 0 - x 1) + oblX2 x 5 • (x 2 - x 1) +
-      oblX6 x 5 • (x 6 - x 1) := by
-    rw [show x 5 - x 0 = (x 5 - x 1) - (x 0 - x 1) by abel, hrep 5]; module
-  have h26 : x 2 - x 6 = (0 : ℝ) • (x 0 - x 1) + (1 : ℝ) • (x 2 - x 1) + (-1 : ℝ) • (x 6 - x 1) := by
-    module
-  have h40 : x 4 - x 0 = (oblX0 x 4 - 1) • (x 0 - x 1) + oblX2 x 4 • (x 2 - x 1) +
-      oblX6 x 4 • (x 6 - x 1) := by
-    rw [show x 4 - x 0 = (x 4 - x 1) - (x 0 - x 1) by abel, hrep 4]; module
-  have h64 : x 6 - x 4 = (-oblX0 x 4) • (x 0 - x 1) + (-oblX2 x 4) • (x 2 - x 1) +
-      (1 - oblX6 x 4) • (x 6 - x 1) := by
-    rw [show x 6 - x 4 = (x 6 - x 1) - (x 4 - x 1) by abel, hrep 4]; module
-  have h52 : x 5 - x 2 = oblX0 x 5 • (x 0 - x 1) + (oblX2 x 5 - 1) • (x 2 - x 1) +
-      oblX6 x 5 • (x 6 - x 1) := by
-    rw [show x 5 - x 2 = (x 5 - x 1) - (x 2 - x 1) by abel, hrep 5]; module
-  have h05 : x 0 - x 5 = (1 - oblX0 x 5) • (x 0 - x 1) + (-oblX2 x 5) • (x 2 - x 1) +
-      (-oblX6 x 5) • (x 6 - x 1) := by
-    rw [show x 0 - x 5 = (x 0 - x 1) - (x 5 - x 1) by abel, hrep 5]; module
-  have h61 : x 6 - x 1 = (0 : ℝ) • (x 0 - x 1) + (0 : ℝ) • (x 2 - x 1) + (1 : ℝ) • (x 6 - x 1) := by module
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · conv_lhs => arg 1; rw [h40]
-    conv_lhs => arg 2; rw [h26]
-    conv_lhs => arg 3; rw [hw]
-    rw [M4.det3_frame x (oblX0 x 4 - 1) (oblX2 x 4) (oblX6 x 4) 0 1 (-1)
-      (oblX0 x 5 - 1) (oblX2 x 5) (oblX6 x 5)]
-    dsimp [R04]; ring
-  · conv_lhs => arg 1; rw [h64]
-    conv_lhs => arg 2; rw [h26]
-    conv_lhs => arg 3; rw [hw]
-    rw [M4.det3_frame x (-oblX0 x 4) (-oblX2 x 4) (1 - oblX6 x 4) 0 1 (-1)
-      (oblX0 x 5 - 1) (oblX2 x 5) (oblX6 x 5)]
-    dsimp [R46]; ring
-  · conv_lhs => arg 1; rw [h52]
-    conv_lhs => arg 2; rw [h26]
-    conv_lhs => arg 3; rw [hw]
-    rw [M4.det3_frame x (oblX0 x 5) (oblX2 x 5 - 1) (oblX6 x 5) 0 1 (-1)
-      (oblX0 x 5 - 1) (oblX2 x 5) (oblX6 x 5)]
-    ring
-  · conv_lhs => arg 1; rw [h05]
-    conv_lhs => arg 2; rw [h26]
-    conv_lhs => arg 3; rw [h61]
-    rw [M4.det3_frame x (1 - oblX0 x 5) (-oblX2 x 5) (-oblX6 x 5) 0 1 (-1) 0 0 1]
-    ring
 
 end Minimality.T24.A7

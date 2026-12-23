@@ -1,6 +1,7 @@
 module
 
 public import Minimality.EdgeFive
+public import Minimality.EdgeHDN
 
 @[expose] public section
 

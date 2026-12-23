@@ -4,7 +4,6 @@ public import Minimality.Type24OffOB1SpineA1T
 public import Minimality.Type24OffOB1Res
 public import Minimality.Type24OffOB1B1TX2b
 public import Minimality.Type24W63Radon
-public import Minimality.Type24A1Frame
 
 /-!
 # Type 24 off-`OB1`: the A117 closer of the spine locus `BS1_S2` (job BS1S2-LEAN, Carbon A117 (2026-12-01))

@@ -9,7 +9,6 @@ public import Minimality.Type24HiddenCone
 public import Minimality.MonoCorner
 public import Minimality.Q4Lex
 public import Minimality.Sym24Transport
-public import Minimality.Type24RayQuad
 
 @[expose] public section
 
@@ -28,10 +27,6 @@ open Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24.HC Minimality.S
 namespace Minimality.T24.SF
 
 variable {x : Fin 7 → ℝ³}
-
-/-- Heights above the base edge `[1,2]` at the view `capView x (-x0) 1 γ`. -/
-noncomputable def Hh (x : Fin 7 → ℝ³) (x0 γ : ℝ) (v : Fin 7) : ℝ :=
-  oblX0 x v * γ + oblX6 x v * x0
 
 /-- Rim determinants of a strict rim have one global sign. -/
 theorem rim_det_sign (F : S0xFac 9 s0x_S24 x) {k : ℕ} [NeZero k] (hk : 3 ≤ k)
@@ -171,18 +166,7 @@ theorem inner_cap (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (α β γ : ℝ) :
 
 variable (F : S0xFac 9 s0x_S24 x)
 
-/-- The family `c^(b)(x0, δ) = (-x0, 1, (1 - x0 + δ) / ω5)` as a view. -/
-noncomputable def uF (x : Fin 7 → ℝ³) (x0 δ : ℝ) : ℝ³ :=
-  capView x (-x0) 1 ((1 - x0 + δ) / omega5 x)
-
-theorem ev_pos {g : ℝ → ℝ} (hg : Continuous g) (h0 : 0 < g 0) :
-    ∀ᶠ δ in 𝓝[>] (0 : ℝ), 0 < g δ :=
-  (hg.continuousAt.eventually (lt_mem_nhds h0)).filter_mono nhdsWithin_le_nhds
-
 /-! ## The four systems -/
-
-/-- The base view `c^(b)(x0, 0)` of the family. -/
-noncomputable def uB (x : Fin 7 → ℝ³) (x0 : ℝ) : ℝ³ := capView x (-x0) 1 ((1 - x0) / omega5 x)
 
 def cA : ZMod 5 → Fin 7 := ![1, 2, 5, 3, 6]
 def cB : ZMod 6 → Fin 7 := ![1, 2, 5, 3, 4, 6]

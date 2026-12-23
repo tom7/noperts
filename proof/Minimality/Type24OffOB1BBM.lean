@@ -1,6 +1,7 @@
 module
 
-public import Minimality.Type24OffOB1M025
+public import MathlibSubset
+public import Minimality.Type24OffOB1Off03
 
 /-!
 # Type 24 off-`OB1`: R25bb ∩ M by facet-chord slides at fixed base views (job OFFBBM)

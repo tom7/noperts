@@ -1,6 +1,11 @@
 module
 
-public import Minimality.Type29.KSAT.K1Corner
+public import MathlibSubset
+public import Minimality.LevelCorner
+public import Minimality.RimCellClosed
+public import Minimality.Type24SAT.Facets24
+public import Minimality.Type29.TSAT.TRule
+public import Minimality.Type29SAT.Nf
 
 @[expose] public section
 

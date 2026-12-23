@@ -1,7 +1,8 @@
 module
 
-public import Mathlib
-public import Minimality.RimCellConv
+public import MathlibSubset
+public import Minimality.QuadFacets
+public import Minimality.RimCell
 
 /-!
 # Tent apex, steps L1 and L2: the x*-frame normal form and the rim of each cell of `Z`
@@ -118,17 +119,6 @@ theorem dR_pos : 0 < F.dR := by
   nlinarith [mul_lt_mul_of_pos_left F.hR3 F.ha0,
     mul_nonneg (sub_nonneg.2 F.hT0.le) (neg_nonneg.2 h)]
 
-/-- The facing covector of `Q`: `nu_Q = d_Q (1, (1 - a2)/b2, (1 - a0)/g0)`. -/
-theorem nQ_eq : F.nQ = ![F.dQ, F.dQ * ((1 - F.a2) / F.b2), F.dQ * ((1 - F.a0) / F.g0)] := by
-  have e2 := F.hQ2
-  have e0 := F.hQ0
-  rw [F.hQ3] at e2 e0
-  have h1 : F.nQ 1 = F.dQ * ((1 - F.a2) / F.b2) := by
-    field_simp [F.hb2.ne']; linarith
-  have h2 : F.nQ 2 = F.dQ * ((1 - F.a0) / F.g0) := by
-    field_simp [F.hg0.ne']; linarith
-  ext i; fin_cases i <;> simp [F.hQ3, h1, h2]
-
 /-- The facing covector of `P`: `nu_P = d_P ((1 - b2)/a2, 1, (1 - b1)/g1)`. -/
 theorem nP_eq : F.nP = ![F.dP * ((1 - F.b2) / F.a2), F.dP, F.dP * ((1 - F.b1) / F.g1)] := by
   have e2 := F.hP2
@@ -139,15 +129,6 @@ theorem nP_eq : F.nP = ![F.dP * ((1 - F.b2) / F.a2), F.dP, F.dP * ((1 - F.b1) / 
   have h2 : F.nP 2 = F.dP * ((1 - F.b1) / F.g1) := by
     field_simp [F.hg1.ne']; linarith
   ext i; fin_cases i <;> simp [F.hP4, h0, h2]
-
-/-- Planarity of `Q`: `(1 - a2) b1 / b2 + (1 - a0) g1 / g0 = 1`. -/
-theorem planar : (1 - F.a2) * F.b1 / F.b2 + (1 - F.a0) * F.g1 / F.g0 = 1 := by
-  have h := F.hQ1
-  rw [F.nQ_eq] at h
-  have := F.dQ_pos
-  simp at h
-  field_simp at h ⊢
-  nlinarith [h]
 
 /-! ### L2: the facet table -/
 
@@ -194,17 +175,6 @@ namespace Frame
 
 variable (F : Frame)
 
-/-- The edge `a -> b` of the facets `f`, `g` has `nu f x nu g = kappa (b - a)` with `kappa > 0`
-(`f` is the back facet, `g` the front facet, `a -> b` counterclockwise). -/
-def Kap (f g : Fin 6) (a b : Fin 7) : Prop :=
-  ∃ κ : ℝ, 0 < κ ∧ F.nu f ⨯₃ F.nu g = κ • (F.pt b - F.pt a)
-
-theorem Kap.swap {F : Frame} {f g : Fin 6} {a b : Fin 7} (h : F.Kap f g a b) : F.Kap g f b a := by
-  obtain ⟨κ, hκ, hc⟩ := h
-  refine ⟨κ, hκ, ?_⟩
-  rw [← cross_anticomm, hc]
-  ext i; simp; ring
-
 end Frame
 
 namespace Frame
@@ -221,9 +191,6 @@ variable (F : Frame)
 /-! ### From facings to the rim cell -/
 
 /-! ### The six rims -/
-
-/-- Rim of `{P}`: `1 2 4`. -/
-def rimP : ZMod 3 → Fin 7 := ![1, 2, 4]
 
 end Frame
 

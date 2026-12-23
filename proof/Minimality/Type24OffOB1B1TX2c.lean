@@ -1,6 +1,7 @@
 module
 
-public import Minimality.Type24OffOB1B1TX2w
+public import MathlibSubset
+public import Minimality.Type24OffOB1B1TX2b
 
 /-!
 # Type 24 off-`OB1`: the B1T X2 leftovers by a second view on facet 126 (job B1TX2-FC5)

@@ -1,10 +1,8 @@
 module
 
-public import Minimality.CaseC18Tests
-public import Minimality.RobustCert
-public import Minimality.RimCert
-public import Minimality.RimHDN
-public import Minimality.Type08Cases
+public import Mathlib.Analysis.Convex.KreinMilman
+public import Minimality.CaseC18Bridge
+public import Minimality.RobustAxis
 
 @[expose] public section
 
@@ -55,32 +53,6 @@ def uV : C3 := ⟨-S.sp * S.tp + S.tp, 0, -S.hp * S.sp + S.hp - S.kp⟩
 /-- `φ(m1-)` along the view of `V`, in the normalization of `uV`. -/
 noncomputable def Vp : ℝ := (1 - S.sp) * (S.hp * S.tm + S.hm * S.tp) - S.kp * S.tm
 
-/-- The upper middle `v` of `F1` lies over the open chord `(m1+, m1-)`. -/
-lemma mid_v (hV : 0 < S.Vp) :
-    ∃ s δ : ℝ, 0 < s ∧ s < 1 ∧ δ ≠ 0 ∧ 0 = S.tp + s * (S.tm - S.tp) + δ * S.uV.x ∧
-      0 = S.hp + s * (-S.hm - S.hp) + δ * S.uV.z := by
-  have htp := S.tp_pos; have htp1 := S.tp_lt; have htm := S.tm_pos; have hkp := S.kp_pos
-  have hsp1 := S.sp_lt
-  have hux : 0 < -S.sp * S.tp + S.tp := by nlinarith [mul_pos htp (sub_pos.2 hsp1)]
-  have hden : 0 < S.Vp + S.tp * S.kp := by positivity
-  obtain ⟨s, hsdef⟩ : ∃ s : ℝ, s = S.tp * S.kp / (S.Vp + S.tp * S.kp) := ⟨_, rfl⟩
-  have hs0 : 0 < s := by rw [hsdef]; exact div_pos (mul_pos htp hkp) hden
-  have hs1 : s < 1 := by rw [hsdef, div_lt_one hden]; nlinarith
-  have hPx : 0 < S.tp + s * (S.tm - S.tp) := by
-    rcases le_or_gt S.tp S.tm with h | h
-    · nlinarith [mul_le_mul_of_nonneg_left h hs0.le]
-    · nlinarith [mul_pos hs0 (sub_pos.2 h)]
-  have hs : s * (S.Vp + S.tp * S.kp) = S.tp * S.kp := by rw [hsdef]; field_simp
-  obtain ⟨δ, hδdef⟩ : ∃ δ : ℝ, δ = -(S.tp + s * (S.tm - S.tp)) / (-S.sp * S.tp + S.tp) := ⟨_, rfl⟩
-  have hδ : δ * (-S.sp * S.tp + S.tp) = -(S.tp + s * (S.tm - S.tp)) := by
-    rw [hδdef]; exact div_mul_cancel₀ _ hux.ne'
-  refine ⟨s, δ, hs0, hs1, ?_, ?_, ?_⟩
-  · rw [hδdef]; exact div_ne_zero (by linarith) hux.ne'
-  · simp only [uV]; linarith
-  · apply mul_left_cancel₀ hux.ne'
-    simp only [uV, Vp] at hs hδ ⊢
-    linear_combination (-(-S.hp * S.sp + S.hp - S.kp)) * hδ + hs
-
 end Shape18
 
 theorem quadTie_of_nws {z0 z1 z2 z3 : ℝ} (hA : z0 < z1 ∨ z0 < z3 ∨ z2 < z1 ∨ z2 < z3)
@@ -130,9 +102,6 @@ lemma ptC_3 : F.toFrame7.ptC 3 = ⟨1, 0, 0⟩ := by simp [toFrame7, pt]
 lemma ptC_4 : F.toFrame7.ptC 4 = ⟨0, 1, 0⟩ := by simp [toFrame7, pt]
 lemma ptC_5 : F.toFrame7.ptC 5 = ⟨0, 0, 0⟩ := by simp [toFrame7, pt]
 lemma ptC_6 : F.toFrame7.ptC 6 = ⟨F.S.tm, 0, -F.S.hm⟩ := by simp [toFrame7, pt]
-
-/-- The depth of the point `j` along the view of `V`. -/
-noncomputable def dV (j : Fin 7) : ℝ := F.toFrame7.GG (F.toFrame7.ptC j) F.S.uV
 
 end Frame18
 

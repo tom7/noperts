@@ -1,5 +1,7 @@
 module
 
+public import MathlibSubset
+public import Minimality.Type16SAT.SSplit
 public import Minimality.Type16SAT.TTop
 
 @[expose] public section
@@ -62,10 +64,6 @@ def rowSplit (fam : Nat) (p : List Nat) (cl : List LitW) : Bool :=
 def rowSc (U : List LitW) (fam : Nat) (p : List Nat) (cl : List LitW) : Bool :=
   rowWc U fam p cl || rowSplit fam p cl
 
-/-- The check of a packed row. -/
-def rowS (U : List LitW) (chunks : List (List W)) (n : Nat) : Bool :=
-  rowSc U (decRow n).1 (decRow n).2.1 ((decRow n).2.2.map (litOfCW chunks))
-
 /-- A checked split row holds under `rhoW` of every non-Rupert type 16 shape with `GeoOK`. -/
 theorem rowSplit_holds (F : S0xFac 8 V2.fIdx x) (hx : Function.Injective x)
     (hNR : ¬ IsRupert (univ.image x)) (hG : GeoOK (geoF F))
@@ -91,19 +89,5 @@ theorem rowSc_holds (U : List LitW) (F : S0xFac 8 V2.fIdx x) (hx : Function.Inje
   rcases Bool.or_eq_true _ _ |>.mp h with h1 | h2
   · exact rowWc_holds U F hx hNR hG hU h1
   · exact rowSplit_holds F hx hNR hG h2
-
-/-- **Top theorem for a type 16 core.**  If the numbered clauses are unsatisfiable and every packed row passes `rowS`
-(names `chunks : List (List W)`, class literals `U`), every type 16 shape of the chirality `0 < [3056]` whose real data
-satisfy the class literals `U` is Rupert. -/
-theorem caseS_of_unsat (chunks : List (List W)) (rows : List (List Nat)) (U : List LitW)
-    (hA : Minimality.H16.SAT.CoreUnsat rows) (hall : ∀ ch ∈ rows, ∀ n ∈ ch, rowS U chunks n = true)
-    (F : S0xFac 8 V2.fIdx x) (hchir : 0 < det3 (x 0 - x 3) (x 5 - x 3) (x 6 - x 3))
-    (hU : ∀ l ∈ U, evalW (rhoW (geoF F)) l = true) : IsRupert (univ.image x) := by
-  by_contra hNR
-  have hG := geoOK_of F hchir
-  refine hA (fun i => evalW (rhoW (geoF F)) (nmOfW chunks i)) ?_
-  intro ch hch n hn
-  exact code_of_holdsW chunks _ n
-    (rowSc_holds U F (inj_of_fac F) hNR hG hU (hall ch hch n hn))
 
 end Minimality.H16K.SAT

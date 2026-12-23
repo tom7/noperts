@@ -9,7 +9,7 @@ The tetrahedron `TX` of `TetraViews` with its free two-peaked view `WB = (-7,4,6
 (`freeB`), and the matrix `AM = [[2,0,-2],[-1,0,0],[1,1,1]]` (determinant `2`). The image
 `TY = AM TX` with view `WY = AM WB = (-26,7,3)` has the same rim `0,1,2,3` and depths
 `0,109,57,58` in the same order as `0,11,9,10`, but is rigid: a certificate at a vertex gives
-the two true rim inequalities (case split), and a positive combination of six of them
+the two true rim inequalities (`corner_rows`), and a positive combination of six of them
 vanishes (the weights were found by an LP, closed by `linarith`).
 -/
 
@@ -43,28 +43,18 @@ theorem AM_TX (i : Fin 4) : Matrix.toEuclideanLin AM (TX i) = TY i := by
 theorem AM_WB : Matrix.toEuclideanLin AM WB = WY := by
   rw [AM_apply]; ext j; fin_cases j <;> norm_num [WB, WY]
 
-set_option maxHeartbeats 1600000 in
 /-- At view `WY`, a certificate at vertex `i` gives the two inequalities of the true rim. -/
 theorem certY (ω τ : ℝ³) (i : Fin 4) (h : TiltCert (univ.image TY) WY ω τ (TY i)) :
     0 < det3 (TY (![1, 2, 3, 0] i) - TY i) (cross ω (TY i) + τ) WY ∧
     0 < det3 (TY i - TY (![3, 0, 1, 2] i)) (cross ω (TY i) + τ) WY := by
-  rcases h with ⟨y0, hy0, y1, hy1, h1, h2, h3⟩ | ⟨a, ha, b, hb, c, hc, h1, h2, h3, h4⟩
-  · simp only [Finset.mem_image, Finset.mem_univ, true_and] at hy0 hy1
-    obtain ⟨j0, rfl⟩ := hy0
-    obtain ⟨j1, rfl⟩ := hy1
-    rcases all4 i with rfl | rfl | rfl | rfl <;> rcases all4 j0 with rfl | rfl | rfl | rfl <;>
-      rcases all4 j1 with rfl | rfl | rfl | rfl <;>
-      norm_num [det3, cross, TY, WY] at h1 <;> norm_num [det3, cross, TY, WY] at h2 <;>
-      norm_num [det3, cross, TY, WY] at h3 <;> refine ⟨?_, ?_⟩ <;>
-      norm_num [det3, cross, TY, WY] <;> linarith
-  · simp only [Finset.mem_image, Finset.mem_univ, true_and] at ha hb hc
-    obtain ⟨j0, rfl⟩ := ha
-    obtain ⟨j1, rfl⟩ := hb
-    obtain ⟨j2, rfl⟩ := hc
-    rcases all4 i with rfl | rfl | rfl | rfl <;> rcases all4 j0 with rfl | rfl | rfl | rfl <;>
-      rcases all4 j1 with rfl | rfl | rfl | rfl <;> rcases all4 j2 with rfl | rfl | rfl | rfl <;>
-      norm_num [det3, TY, WY] at h1 <;> norm_num [det3, TY, WY] at h2 <;>
-      norm_num [det3, TY, WY] at h3 <;> norm_num [det3, TY, WY] at h4
+  refine corner_rows _ _ ω τ _ _ _ ?_ ?_ ?_ h
+  · intro y hy
+    obtain ⟨j, -, rfl⟩ := Finset.mem_image.1 hy
+    fin_cases i <;> fin_cases j <;> norm_num [det3, TY, WY]
+  · intro y hy
+    obtain ⟨j, -, rfl⟩ := Finset.mem_image.1 hy
+    fin_cases i <;> fin_cases j <;> norm_num [det3, TY, WY]
+  · fin_cases i <;> norm_num [det3, TY, WY]
 
 /-- Rigid at `WY`: a positive combination of the next-side inequalities at vertices 0, 2, 3 and
 the previous-side inequalities at vertices 0, 1, 2 vanishes. -/

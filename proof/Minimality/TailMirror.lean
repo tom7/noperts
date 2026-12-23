@@ -1,22 +1,10 @@
 module
 
-public import Minimality.TailSplit
-public import Minimality.TailLam2Neg
-public import Minimality.Sym24Transport
-public import Minimality.M4Sym24
-public import Minimality.TailK1cTies
-public import Minimality.TailK2Facts
-public import Minimality.TailK2Wire
-public import Minimality.RowC01234N
-public import Minimality.TailLamPos
-public import Minimality.TailRowsC
-public import Minimality.TailK1aClose
-public import Minimality.SeamT1Pos
-public import Minimality.HeadLeafR
-public import Minimality.RDispatch24
-public import Minimality.Type24Regions
+public import MathlibSubset
+public import Minimality.TailK1aZ16Base
+public import Minimality.TailK1bClosed
+public import Minimality.TailK1cClose
 public import Minimality.TailK2Closed
-public import Minimality.TailClassC
 
 @[expose] public section
 
@@ -31,10 +19,7 @@ open scoped RealInnerProductSpace Topology Matrix
 open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.T24.SAT Minimality.T24
   Minimality.T24.Sym Minimality.T24.Z0 Minimality.TailLam2Neg Minimality.TailSplit
   Minimality.MidAssembly Minimality.TailWire Minimality.T24.ResidueRows Minimality.TailK2Wire Minimality.TailK2Close Minimality.TailFlipFacet Minimality.T24.Stmt
-  Minimality.MidG0SeamS Minimality.Frame Minimality.TailClassC Minimality.T24.Corner Minimality.TailK1Facts
-
-theorem not_facetCellF_sym {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h : ¬ FacetCellF F) :
-    ¬ FacetCellF (sym24 F) := fun hc => h (facetCellF_sym F hc)
+  Minimality.MidG0SeamS Minimality.Frame Minimality.T24.Corner Minimality.TailK1Facts
 
 /-- (3) The mirror `g`-determinant, in frame coordinates `Y = frameY x 1 0 2 6`
 (`gdet (x ∘ pi24) = det[x2-x0, x5-x0, x3-x6]` read in frame coordinates; frame form

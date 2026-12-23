@@ -1,8 +1,7 @@
 module
 
+public import MathlibSubset
 public import Minimality.K02General
-public import Minimality.TailLam2Neg
-public import Minimality.TailFlipFacet
 
 @[expose] public section
 
@@ -15,14 +14,6 @@ open scoped RealInnerProductSpace Matrix
 open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24.Z0
   Minimality.T24.ResidueRows Minimality.T24.TailCerts Minimality.Frame Minimality.RimCell
   Minimality.TailFlipFacet
-
-/-- `F_i = - det (Y3 - Y2, Y5 - Y2, Yi - Y2)` (`F6 = d5`). -/
-noncomputable def FD (Y : Fin 7 → Fin 3 → ℝ) (i : Fin 7) : ℝ :=
-  -(Matrix.of ![Y 3 - Y 2, Y 5 - Y 2, Y i - Y 2]).det
-
-/-- Carbon's `D_H = p F4 + (a - p) d5` (`p = Y 3 0`, `a = Y 4 0`). -/
-noncomputable def DH (Y : Fin 7 → Fin 3 → ℝ) : ℝ :=
-  Y 3 0 * FD Y 4 + (Y 4 0 - Y 3 0) * dD Y 5
 
 /-- affine dependence of every facet function on the frame coordinates (origin `x 1`). -/
 theorem affine_f {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)

@@ -1,7 +1,7 @@
 module
 
-public import Minimality.UnimodalCert
-public import Minimality.EdgePair
+public import Minimality.QuadFacets
+public import Minimality.Type08Cases
 
 @[expose] public section
 

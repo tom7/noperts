@@ -1,20 +1,9 @@
 module
 
-public import Minimality.Type24Hole
-public import Minimality.PlateRule
-public import Minimality.Type24Regions
-public import Minimality.Type24ROffTie
-public import Minimality.Type24A1Closed
-public import Minimality.Type24A2Band
-public import Minimality.Type24Wlog
-public import Minimality.Type24BSharp
-public import Minimality.Type24BUstar2
-public import Minimality.Type24W63Radon
+public import MathlibSubset
 public import Minimality.Type24C3One
-public import Minimality.M4Sym24
+public import Minimality.Type24OutsideCbar
 public import Minimality.Type24Z0
-public import Minimality.Type24SAT.K24.Par2546
-public import Minimality.Type24E23
 
 @[expose] public section
 

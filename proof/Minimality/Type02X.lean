@@ -1,6 +1,6 @@
 module
 
-public import Minimality.ZModLemmas
+public import Minimality.CaseC18Fo
 public import Minimality.Type02B
 
 @[expose] public section

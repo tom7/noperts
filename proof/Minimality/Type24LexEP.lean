@@ -5,7 +5,7 @@ public import Minimality.SplitEdgePlane
 public import Minimality.EdgeViewLink
 public import Minimality.SplitApex
 public import Minimality.Type24HoleStatement
-public import Mathlib
+public import MathlibSubset
 public import Minimality.Type24Corner
 public import Minimality.Prism
 public import Minimality.SlideDS
@@ -42,9 +42,6 @@ open Finset Filter
 open Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24.Z0 Minimality.T24.NC
 
 namespace Minimality.T24.LexEP
-
-private theorem s24_sep :
-    ∀ i j : Fin 7, j ≠ i → ∃ t : Fin 9, i ∈ s0x_S24 t ∧ j ∉ s0x_S24 t := by decide
 
 /-- Step 2: an open cell view `CellAt F U Dn u` on `S0xCycUD` gives `StrictRimN` (up to reversal). -/
 theorem strictRimN_of_openCell {k : ℕ} [NeZero k] (hk : 3 ≤ k) {x : Fin 7 → ℝ³}

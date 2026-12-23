@@ -1,7 +1,9 @@
 module
 
-public import Minimality.Type29.TieS1b
+public import MathlibSubset
+public import Minimality.Type29.ChamberJ
 public import Minimality.Type29.Far
+public import Minimality.Type29.PRows
 public import Minimality.Type29.TieM1Wire
 
 /-!
@@ -23,7 +25,7 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
 open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
-open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.ArcView
+open Minimality.H29.RimCerts
 
 namespace Minimality.H29.FarRegion
 open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.RimH Minimality.EdgeTie
@@ -33,48 +35,6 @@ open Minimality.H29.ChamberJ
 
 section scalar
 variable {a b h c e k s t : ℝ}
-
-/-- The shape condition: `E_x` if `(1 - t)/s ≤ κ/K`, `E_μ` if `κ/K ≤ (1 - t)/s`; for `k < 1` and for `1 ≤ k`. -/
-structure RegionFar (a b h c e k s t : ℝ) : Prop extends GuardT a b h c e k s t where
-  hL : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c)
-  hm : 0 < (1 + c - k) * (1 - b) - e * (a - h)
-  hq : a * (1 - k) - c * (1 - h) ≤ 0
-  h1 : h ≤ 1
-  hne : t * c ≠ s * e
-  hx : (1 - t) * (k * a - h * c) ≤ s * (h * (1 + e) - k * (1 - b)) →
-    (k < 1 ∧ k * (a - h) * ((h * c + a * (1 - k)) * ((1 + c - k) * (h * (1 + e) - k * (1 - b)) + e * (k * a - h * c)) +
-        (1 - k) * (k * a - h * c) * ((1 + c - k) * (1 - b) - e * (a - h))) <
-      h * (1 + c - k) * (((1 + c - k) * (k * b + h * e) + e * (k * a - h * c)) * (h * c + a * (1 - k)))) ∨
-    (1 ≤ k ∧ (a - h) * ((1 + c - k) * (h * (1 + e) - k * (1 - b)) + e * (k * a - h * c)) <
-      ((1 + c - k) * (k * b + h * e) + e * (k * a - h * c)) * (h * c + a * (1 - k)))
-  hμ : s * (h * (1 + e) - k * (1 - b)) ≤ (1 - t) * (k * a - h * c) →
-    (k < 1 ∧ k * (a - h) * ((k * a - h * c) * (s * (1 - k) * ((1 + c - k) * (1 - b) - e * (a - h)) + (h * c + a * (1 - k)) * ((1 + c - k) * (1 - t) + s * e))) <
-      s * (h * (1 + c - k) * (((1 + c - k) * (k * b + h * e) + e * (k * a - h * c)) * (h * c + a * (1 - k))))) ∨
-    (1 ≤ k ∧ (a - h) * ((k * a - h * c) * ((1 + c - k) * (1 - t) + s * e)) <
-        s * (((1 + c - k) * (k * b + h * e) + e * (k * a - h * c)) * (h * c + a * (1 - k))) ∧
-      (k - 1) * (a - h) * ((1 - t) * (k * a - h * c) - s * (h * (1 + e) - k * (1 - b))) <
-        (s * (k * b + h * e) - (1 - t) * (k * a - h * c)) * (h * c + a * (1 - k)))
-
-/-- `RegionFar` with `m1 ≥ 0` (at `m1 = 0` the rows of `TieM1Wire`, Hydrogen HT480d/f). -/
-structure RegionFar0 (a b h c e k s t : ℝ) : Prop extends GuardT a b h c e k s t where
-  hL : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c)
-  hm : 0 ≤ (1 + c - k) * (1 - b) - e * (a - h)
-  hq : a * (1 - k) - c * (1 - h) ≤ 0
-  h1 : h ≤ 1
-  hne : t * c ≠ s * e
-  hx : (1 - t) * (k * a - h * c) ≤ s * (h * (1 + e) - k * (1 - b)) →
-    (k < 1 ∧ k * (a - h) * ((h * c + a * (1 - k)) * ((1 + c - k) * (h * (1 + e) - k * (1 - b)) + e * (k * a - h * c)) +
-        (1 - k) * (k * a - h * c) * ((1 + c - k) * (1 - b) - e * (a - h))) <
-      h * (1 + c - k) * (((1 + c - k) * (k * b + h * e) + e * (k * a - h * c)) * (h * c + a * (1 - k)))) ∨
-    (1 ≤ k ∧ (a - h) * ((1 + c - k) * (h * (1 + e) - k * (1 - b)) + e * (k * a - h * c)) <
-      ((1 + c - k) * (k * b + h * e) + e * (k * a - h * c)) * (h * c + a * (1 - k)))
-  hμ : s * (h * (1 + e) - k * (1 - b)) ≤ (1 - t) * (k * a - h * c) →
-    (k < 1 ∧ k * (a - h) * ((k * a - h * c) * (s * (1 - k) * ((1 + c - k) * (1 - b) - e * (a - h)) + (h * c + a * (1 - k)) * ((1 + c - k) * (1 - t) + s * e))) <
-      s * (h * (1 + c - k) * (((1 + c - k) * (k * b + h * e) + e * (k * a - h * c)) * (h * c + a * (1 - k))))) ∨
-    (1 ≤ k ∧ (a - h) * ((k * a - h * c) * ((1 + c - k) * (1 - t) + s * e)) <
-        s * (((1 + c - k) * (k * b + h * e) + e * (k * a - h * c)) * (h * c + a * (1 - k))) ∧
-      (k - 1) * (a - h) * ((1 - t) * (k * a - h * c) - s * (h * (1 + e) - k * (1 - b))) <
-        (s * (k * b + h * e) - (1 - t) * (k * a - h * c)) * (h * c + a * (1 - k)))
 
 /-- `RegionFarT` with `m1 ≥ 0` (at `m1 = 0` the rows of `TieM1Wire`, Hydrogen HT480d/f). -/
 structure RegionFar0T (a b h c e k s t : ℝ) : Prop extends GuardT a b h c e k s t where
@@ -95,10 +55,6 @@ structure RegionFar0T (a b h c e k s t : ℝ) : Prop extends GuardT a b h c e k 
         s * (((1 + c - k) * (k * b + h * e) + e * (k * a - h * c)) * (h * c + a * (1 - k))) ∧
       (k - 1) * (a - h) * ((1 - t) * (k * a - h * c) - s * (h * (1 + e) - k * (1 - b))) <
         (s * (k * b + h * e) - (1 - t) * (k * a - h * c)) * (h * c + a * (1 - k)))
-
-/-- `RegionFar` is the part `m1 > 0` of `RegionFar0`. -/
-theorem RegionFar.toF0 {a b h c e k s t : ℝ} (R : RegionFar a b h c e k s t) : RegionFar0 a b h c e k s t :=
-  { R.toGuardT with hL := R.hL, hm := R.hm.le, hq := R.hq, h1 := R.h1, hne := R.hne, hx := R.hx, hμ := R.hμ }
 
 end scalar
 
@@ -340,28 +296,6 @@ theorem belowFT (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 :
     have := Far.row_R N hN L H G.ht1 hg R.h1 hk1 hBR hCR h05
     rw [e24] at this
     linarith
-
-/-- **`x2` is below `x3` at `Q`** in the region. -/
-theorem belowF (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
-    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (R : RegionFar0 a b h c e k s t) : ⟪x 2 - x 3, QQ x h k⟫ < 0 :=
-  belowFT N hN hOB ha2 hb0 L H { R.toGuardT with hL := R.hL, hm := R.hm, hq := R.hq, h1 := R.h1, hx := R.hx, hμ := R.hμ }
-
-/-- **No Nopert in the region `RegionFar`.** -/
-theorem far0_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
-    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (R : RegionFar0 a b h c e k s t) : False :=
-  endgame N hN hOB ha2 hb0 L H (add_pos (mul_pos H.ht H.x0F4) (mul_pos (sub_pos.2 R.hs) (add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he))))
-    R.ht1 R.hg R.hhk R.hL (belowF N hN hOB ha2 hb0 L H R) (Or.inr ⟨R.hne, hF0_of H R.h1 R.hhk R.hq⟩)
-
-theorem far_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
-    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (R : RegionFar a b h c e k s t) : False :=
-  endgame N hN hOB ha2 hb0 L H (add_pos (mul_pos H.ht H.x0F4) (mul_pos (sub_pos.2 R.hs) (add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he))))
-    R.ht1 R.hg R.hhk R.hL (belowF N hN hOB ha2 hb0 L H R.toF0) (Or.inr ⟨R.hne, hF0_of H R.h1 R.hhk R.hq⟩)
-
-/-- `RegionFar` in the letters of the normal form. -/
-def RegionFarN (N : NF29 x) : Prop := RegionFar (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t
-
-theorem regionFar_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) : ¬ RegionFarN N :=
-  fun R => far_false N hN hOB ha2 hb0 ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩ (cvx_of N ha2 hb0) R
 
 end geom
 

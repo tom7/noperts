@@ -1,11 +1,7 @@
 module
-public import Minimality.Type21Limit
-public import Minimality.Type16Limit
-public import Minimality.Sector
-public import Minimality.EdgeClassD
-public import Minimality.Type16NF
-public import Minimality.VtxMain
+public import MathlibSubset
 public import Minimality.Type21QEdge
+public import Minimality.Type21Sector
 
 
 @[expose] public section

@@ -18,7 +18,7 @@ namespace Minimality.A586
 
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.T24 Minimality.T24.SAT Minimality.FootView126
-  Minimality.FootView025 Minimality.LC126Red Minimality.TailK2Close Minimality.T24.ResidueRows
+  Minimality.FootView025 Minimality.TailK2Close Minimality.T24.ResidueRows
   Minimality.T24.TailCerts Minimality.TailR0Cells Minimality.H24K.SAT Minimality.Frame Minimality.CoverOB1
   Minimality.T24.Corner Minimality.T24.Sym Minimality.C2Tie Minimality.A583
   Minimality.FootView012b
@@ -26,13 +26,6 @@ open Finset Minimality Minimality.H21 Minimality.T24 Minimality.T24.SAT Minimali
 variable {x : Fin 7 → ℝ³}
 
 /-! ### Pure algebra -/
-
-theorem p1a {A B d e f dl o5 : ℝ} (hAB : 0 < A + B) (hd : d ≤ 1) (h5 : 0 < A * o5 + dl)
-    (hf : 0 < f) (ho : f * o5 = d + e - 1) : 0 < A * e + B * (1 - d) + f * dl := by
-  have key : A * e + B * (1 - d) + f * dl = f * (A * o5 + dl) + (A + B) * (1 - d) := by
-    linear_combination (-A) * ho
-  rw [key]
-  nlinarith [mul_pos hf h5, mul_nonneg hAB.le (sub_nonneg.2 hd)]
 
 /-- Theorem 4, pure form. -/
 theorem p4 {a b c o4 o5 A B dl α γ : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 1 < c) (ho5 : 0 < o5)

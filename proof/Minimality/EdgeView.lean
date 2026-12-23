@@ -196,6 +196,122 @@ far vertices are `A ∈ {0, 1}` and `B ∈ {5, 6}`. In `W` the cycle is
 below says: the `W` cycle has a unique local minimum, or the `-W` cycle has a
 unique local maximum. Indices are `Fin k` (definitionally `ZMod k`). -/
 
+/-- Two distinct local minima on a quadrilateral are not adjacent. -/
+private theorem two_valleys4 (f : Fin 4 → ℝ) (h : ∃ c d, f c < f (c - 1) ∧ f c < f (c + 1) ∧
+    f d < f (d - 1) ∧ f d < f (d + 1) ∧ c ≠ d) :
+    (f 0 < f 3 ∧ f 0 < f 1 ∧ f 2 < f 1 ∧ f 2 < f 3) ∨
+    (f 1 < f 0 ∧ f 1 < f 2 ∧ f 3 < f 2 ∧ f 3 < f 0) := by
+  obtain ⟨c, d, hc1, hc2, hd1, hd2, hcd⟩ := h
+  fin_cases c <;> fin_cases d <;>
+    simp only [Fin.reduceFinMk, Fin.reduceSub, Fin.reduceAdd] at hc1 hc2 hd1 hd2 <;>
+    first
+    | exact absurd rfl hcd
+    | exact absurd (hc1.trans hd1) (lt_irrefl _)
+    | exact absurd (hc1.trans hd2) (lt_irrefl _)
+    | exact absurd (hc2.trans hd1) (lt_irrefl _)
+    | exact absurd (hc2.trans hd2) (lt_irrefl _)
+    | simp only [hc1, hc2, hd1, hd2, and_self, true_or, or_true]
+
+/-- Two distinct local minima on a pentagon are not adjacent. -/
+private theorem two_valleys5 (f : Fin 5 → ℝ) (h : ∃ c d, f c < f (c - 1) ∧ f c < f (c + 1) ∧
+    f d < f (d - 1) ∧ f d < f (d + 1) ∧ c ≠ d) :
+    (f 0 < f 4 ∧ f 0 < f 1 ∧ f 2 < f 1 ∧ f 2 < f 3) ∨
+    (f 0 < f 4 ∧ f 0 < f 1 ∧ f 3 < f 2 ∧ f 3 < f 4) ∨
+    (f 1 < f 0 ∧ f 1 < f 2 ∧ f 3 < f 2 ∧ f 3 < f 4) ∨
+    (f 1 < f 0 ∧ f 1 < f 2 ∧ f 4 < f 3 ∧ f 4 < f 0) ∨
+    (f 2 < f 1 ∧ f 2 < f 3 ∧ f 4 < f 3 ∧ f 4 < f 0) := by
+  obtain ⟨c, d, hc1, hc2, hd1, hd2, hcd⟩ := h
+  fin_cases c <;> fin_cases d <;>
+    simp only [Fin.reduceFinMk, Fin.reduceSub, Fin.reduceAdd] at hc1 hc2 hd1 hd2 <;>
+    first
+    | exact absurd rfl hcd
+    | exact absurd (hc1.trans hd1) (lt_irrefl _)
+    | exact absurd (hc1.trans hd2) (lt_irrefl _)
+    | exact absurd (hc2.trans hd1) (lt_irrefl _)
+    | exact absurd (hc2.trans hd2) (lt_irrefl _)
+    | simp only [hc1, hc2, hd1, hd2, and_self, true_or, or_true]
+
+/-- Two distinct local minima on a hexagon are not adjacent. -/
+private theorem two_valleys6 (f : Fin 6 → ℝ) (h : ∃ c d, f c < f (c - 1) ∧ f c < f (c + 1) ∧
+    f d < f (d - 1) ∧ f d < f (d + 1) ∧ c ≠ d) :
+    (f 0 < f 5 ∧ f 0 < f 1 ∧ f 2 < f 1 ∧ f 2 < f 3) ∨
+    (f 0 < f 5 ∧ f 0 < f 1 ∧ f 3 < f 2 ∧ f 3 < f 4) ∨
+    (f 0 < f 5 ∧ f 0 < f 1 ∧ f 4 < f 3 ∧ f 4 < f 5) ∨
+    (f 1 < f 0 ∧ f 1 < f 2 ∧ f 3 < f 2 ∧ f 3 < f 4) ∨
+    (f 1 < f 0 ∧ f 1 < f 2 ∧ f 4 < f 3 ∧ f 4 < f 5) ∨
+    (f 1 < f 0 ∧ f 1 < f 2 ∧ f 5 < f 4 ∧ f 5 < f 0) ∨
+    (f 2 < f 1 ∧ f 2 < f 3 ∧ f 4 < f 3 ∧ f 4 < f 5) ∨
+    (f 2 < f 1 ∧ f 2 < f 3 ∧ f 5 < f 4 ∧ f 5 < f 0) ∨
+    (f 3 < f 2 ∧ f 3 < f 4 ∧ f 5 < f 4 ∧ f 5 < f 0) := by
+  obtain ⟨c, d, hc1, hc2, hd1, hd2, hcd⟩ := h
+  fin_cases c <;> fin_cases d <;>
+    simp only [Fin.reduceFinMk, Fin.reduceSub, Fin.reduceAdd] at hc1 hc2 hd1 hd2 <;>
+    first
+    | exact absurd rfl hcd
+    | exact absurd (hc1.trans hd1) (lt_irrefl _)
+    | exact absurd (hc1.trans hd2) (lt_irrefl _)
+    | exact absurd (hc2.trans hd1) (lt_irrefl _)
+    | exact absurd (hc2.trans hd2) (lt_irrefl _)
+    | simp only [hc1, hc2, hd1, hd2, and_self, true_or, or_true]
+
+/-- Two distinct local maxima on a quadrilateral are not adjacent. -/
+private theorem two_peaks4 (f : Fin 4 → ℝ) (h : ∃ c d, f (c - 1) < f c ∧ f (c + 1) < f c ∧
+    f (d - 1) < f d ∧ f (d + 1) < f d ∧ c ≠ d) :
+    (f 3 < f 0 ∧ f 1 < f 0 ∧ f 1 < f 2 ∧ f 3 < f 2) ∨
+    (f 0 < f 1 ∧ f 2 < f 1 ∧ f 2 < f 3 ∧ f 0 < f 3) := by
+  obtain ⟨c, d, hc1, hc2, hd1, hd2, hcd⟩ := h
+  fin_cases c <;> fin_cases d <;>
+    simp only [Fin.reduceFinMk, Fin.reduceSub, Fin.reduceAdd] at hc1 hc2 hd1 hd2 <;>
+    first
+    | exact absurd rfl hcd
+    | exact absurd (hc1.trans hd1) (lt_irrefl _)
+    | exact absurd (hc1.trans hd2) (lt_irrefl _)
+    | exact absurd (hc2.trans hd1) (lt_irrefl _)
+    | exact absurd (hc2.trans hd2) (lt_irrefl _)
+    | simp only [hc1, hc2, hd1, hd2, and_self, true_or, or_true]
+
+/-- Two distinct local maxima on a pentagon are not adjacent. -/
+private theorem two_peaks5 (f : Fin 5 → ℝ) (h : ∃ c d, f (c - 1) < f c ∧ f (c + 1) < f c ∧
+    f (d - 1) < f d ∧ f (d + 1) < f d ∧ c ≠ d) :
+    (f 4 < f 0 ∧ f 1 < f 0 ∧ f 1 < f 2 ∧ f 3 < f 2) ∨
+    (f 4 < f 0 ∧ f 1 < f 0 ∧ f 2 < f 3 ∧ f 4 < f 3) ∨
+    (f 0 < f 1 ∧ f 2 < f 1 ∧ f 2 < f 3 ∧ f 4 < f 3) ∨
+    (f 0 < f 1 ∧ f 2 < f 1 ∧ f 3 < f 4 ∧ f 0 < f 4) ∨
+    (f 1 < f 2 ∧ f 3 < f 2 ∧ f 3 < f 4 ∧ f 0 < f 4) := by
+  obtain ⟨c, d, hc1, hc2, hd1, hd2, hcd⟩ := h
+  fin_cases c <;> fin_cases d <;>
+    simp only [Fin.reduceFinMk, Fin.reduceSub, Fin.reduceAdd] at hc1 hc2 hd1 hd2 <;>
+    first
+    | exact absurd rfl hcd
+    | exact absurd (hc1.trans hd1) (lt_irrefl _)
+    | exact absurd (hc1.trans hd2) (lt_irrefl _)
+    | exact absurd (hc2.trans hd1) (lt_irrefl _)
+    | exact absurd (hc2.trans hd2) (lt_irrefl _)
+    | simp only [hc1, hc2, hd1, hd2, and_self, true_or, or_true]
+
+/-- Two distinct local maxima on a hexagon are not adjacent. -/
+private theorem two_peaks6 (f : Fin 6 → ℝ) (h : ∃ c d, f (c - 1) < f c ∧ f (c + 1) < f c ∧
+    f (d - 1) < f d ∧ f (d + 1) < f d ∧ c ≠ d) :
+    (f 5 < f 0 ∧ f 1 < f 0 ∧ f 1 < f 2 ∧ f 3 < f 2) ∨
+    (f 5 < f 0 ∧ f 1 < f 0 ∧ f 2 < f 3 ∧ f 4 < f 3) ∨
+    (f 5 < f 0 ∧ f 1 < f 0 ∧ f 3 < f 4 ∧ f 5 < f 4) ∨
+    (f 0 < f 1 ∧ f 2 < f 1 ∧ f 2 < f 3 ∧ f 4 < f 3) ∨
+    (f 0 < f 1 ∧ f 2 < f 1 ∧ f 3 < f 4 ∧ f 5 < f 4) ∨
+    (f 0 < f 1 ∧ f 2 < f 1 ∧ f 4 < f 5 ∧ f 0 < f 5) ∨
+    (f 1 < f 2 ∧ f 3 < f 2 ∧ f 3 < f 4 ∧ f 5 < f 4) ∨
+    (f 1 < f 2 ∧ f 3 < f 2 ∧ f 4 < f 5 ∧ f 0 < f 5) ∨
+    (f 2 < f 3 ∧ f 4 < f 3 ∧ f 4 < f 5 ∧ f 0 < f 5) := by
+  obtain ⟨c, d, hc1, hc2, hd1, hd2, hcd⟩ := h
+  fin_cases c <;> fin_cases d <;>
+    simp only [Fin.reduceFinMk, Fin.reduceSub, Fin.reduceAdd] at hc1 hc2 hd1 hd2 <;>
+    first
+    | exact absurd rfl hcd
+    | exact absurd (hc1.trans hd1) (lt_irrefl _)
+    | exact absurd (hc1.trans hd2) (lt_irrefl _)
+    | exact absurd (hc2.trans hd1) (lt_irrefl _)
+    | exact absurd (hc2.trans hd2) (lt_irrefl _)
+    | simp only [hc1, hc2, hd1, hd2, and_self, true_or, or_true]
+
 set_option linter.unreachableTactic false in
 set_option linter.unusedTactic false in
 theorem cycles02_A1B6 {z0 z1 z2 z3 z4 z5 z6 t0 t1 t5 t6 s2 u2 : ℝ} (h34 : z3 < z4)
@@ -237,10 +353,13 @@ theorem cycles02_A1B6 {z0 z1 z2 z3 z4 z5 z6 t0 t1 t5 t6 s2 u2 : ℝ} (h34 : z3 <
   rw [not_or] at hcon
   obtain ⟨hW, hM⟩ := hcon
   push Not at hW hM
-  obtain ⟨a, b, ha1, ha2, hb1, hb2, hab⟩ := hW
-  obtain ⟨c, d, hc1, hc2, hd1, hd2, hcd⟩ := hM
-  fin_cases a <;> fin_cases b <;> simp at ha1 ha2 hb1 hb2 hab <;>
-    fin_cases c <;> fin_cases d <;> simp at hc1 hc2 hd1 hd2 hcd <;>
+  rcases two_valleys4 _ hW with
+    ⟨ha1, ha2, hb1, hb2⟩ | ⟨ha1, ha2, hb1, hb2⟩ <;>
+    rcases two_peaks6 _ hM with
+      ⟨hc1, hc2, hd1, hd2⟩ | ⟨hc1, hc2, hd1, hd2⟩ | ⟨hc1, hc2, hd1, hd2⟩ |
+      ⟨hc1, hc2, hd1, hd2⟩ | ⟨hc1, hc2, hd1, hd2⟩ | ⟨hc1, hc2, hd1, hd2⟩ |
+      ⟨hc1, hc2, hd1, hd2⟩ | ⟨hc1, hc2, hd1, hd2⟩ | ⟨hc1, hc2, hd1, hd2⟩ <;>
+    simp at ha1 ha2 hb1 hb2 hc1 hc2 hd1 hd2 <;>
     first
     | linarith only [h34, ha1, ha2, hb1, hb2, hc1, hc2, hd1, hd2]
     | exact Fclaim (by linarith only [ha2, hb2]) (by linarith only [ha1, hb1]) (by linarith only [hc2, hd2]) (by linarith only [hc1, hd1])
@@ -296,10 +415,13 @@ theorem cycles02_A0B6 {z0 z1 z2 z3 z4 z5 z6 t0 t1 t5 t6 s2 u2 : ℝ} (h34 : z3 <
   rw [not_or] at hcon
   obtain ⟨hW, hM⟩ := hcon
   push Not at hW hM
-  obtain ⟨a, b, ha1, ha2, hb1, hb2, hab⟩ := hW
-  obtain ⟨c, d, hc1, hc2, hd1, hd2, hcd⟩ := hM
-  fin_cases a <;> fin_cases b <;> simp at ha1 ha2 hb1 hb2 hab <;>
-    fin_cases c <;> fin_cases d <;> simp at hc1 hc2 hd1 hd2 hcd <;>
+  rcases two_valleys5 _ hW with
+    ⟨ha1, ha2, hb1, hb2⟩ | ⟨ha1, ha2, hb1, hb2⟩ | ⟨ha1, ha2, hb1, hb2⟩ |
+      ⟨ha1, ha2, hb1, hb2⟩ | ⟨ha1, ha2, hb1, hb2⟩ <;>
+    rcases two_peaks5 _ hM with
+      ⟨hc1, hc2, hd1, hd2⟩ | ⟨hc1, hc2, hd1, hd2⟩ | ⟨hc1, hc2, hd1, hd2⟩ |
+      ⟨hc1, hc2, hd1, hd2⟩ | ⟨hc1, hc2, hd1, hd2⟩ <;>
+    simp at ha1 ha2 hb1 hb2 hc1 hc2 hd1 hd2 <;>
     first
     | linarith only [ha1, ha2, hb1, hb2, hc1, hc2, hd1, hd2]
     | exact Fclaim (by linarith only [ha2, hb2]) (by linarith only [ha1, hb1]) (by linarith only [hc2, hd2]) (by linarith only [hc1, hd1])
@@ -353,10 +475,13 @@ theorem cycles02_A1B5 {z0 z1 z2 z3 z4 z5 z6 t0 t1 t5 t6 s2 u2 : ℝ} (h34 : z3 <
   rw [not_or] at hcon
   obtain ⟨hW, hM⟩ := hcon
   push Not at hW hM
-  obtain ⟨a, b, ha1, ha2, hb1, hb2, hab⟩ := hW
-  obtain ⟨c, d, hc1, hc2, hd1, hd2, hcd⟩ := hM
-  fin_cases a <;> fin_cases b <;> simp at ha1 ha2 hb1 hb2 hab <;>
-    fin_cases c <;> fin_cases d <;> simp at hc1 hc2 hd1 hd2 hcd <;>
+  rcases two_valleys5 _ hW with
+    ⟨ha1, ha2, hb1, hb2⟩ | ⟨ha1, ha2, hb1, hb2⟩ | ⟨ha1, ha2, hb1, hb2⟩ |
+      ⟨ha1, ha2, hb1, hb2⟩ | ⟨ha1, ha2, hb1, hb2⟩ <;>
+    rcases two_peaks5 _ hM with
+      ⟨hc1, hc2, hd1, hd2⟩ | ⟨hc1, hc2, hd1, hd2⟩ | ⟨hc1, hc2, hd1, hd2⟩ |
+      ⟨hc1, hc2, hd1, hd2⟩ | ⟨hc1, hc2, hd1, hd2⟩ <;>
+    simp at ha1 ha2 hb1 hb2 hc1 hc2 hd1 hd2 <;>
     first
     | linarith only [h34, ha1, ha2, hb1, hb2, hc1, hc2, hd1, hd2]
     | exact Fclaim (by linarith only [ha2, hb2]) (by linarith only [ha1, hb1]) (by linarith only [hc2, hd2]) (by linarith only [hc1, hd1])
@@ -407,10 +532,13 @@ theorem cycles02_A0B5 {z0 z1 z2 z3 z4 z5 z6 t0 t1 t5 t6 s2 u2 : ℝ} (h34 : z3 <
   rw [not_or] at hcon
   obtain ⟨hW, hM⟩ := hcon
   push Not at hW hM
-  obtain ⟨a, b, ha1, ha2, hb1, hb2, hab⟩ := hW
-  obtain ⟨c, d, hc1, hc2, hd1, hd2, hcd⟩ := hM
-  fin_cases a <;> fin_cases b <;> simp at ha1 ha2 hb1 hb2 hab <;>
-    fin_cases c <;> fin_cases d <;> simp at hc1 hc2 hd1 hd2 hcd <;>
+  rcases two_valleys6 _ hW with
+    ⟨ha1, ha2, hb1, hb2⟩ | ⟨ha1, ha2, hb1, hb2⟩ | ⟨ha1, ha2, hb1, hb2⟩ |
+      ⟨ha1, ha2, hb1, hb2⟩ | ⟨ha1, ha2, hb1, hb2⟩ | ⟨ha1, ha2, hb1, hb2⟩ |
+      ⟨ha1, ha2, hb1, hb2⟩ | ⟨ha1, ha2, hb1, hb2⟩ | ⟨ha1, ha2, hb1, hb2⟩ <;>
+    rcases two_peaks4 _ hM with
+      ⟨hc1, hc2, hd1, hd2⟩ | ⟨hc1, hc2, hd1, hd2⟩ <;>
+    simp at ha1 ha2 hb1 hb2 hc1 hc2 hd1 hd2 <;>
     first
     | linarith only [ha1, ha2, hb1, hb2, hc1, hc2, hd1, hd2]
     | exact Fclaim (by linarith only [ha2, hb2]) (by linarith only [ha1, hb1]) (by linarith only [hc2, hd2]) (by linarith only [hc1, hd1])
@@ -1655,7 +1783,9 @@ theorem isRupert_type02_vertical (y : Fin 7 → ℝ³)
       (by
         rw [swap, swap, swap, swap, swap, E 2, E5, E 6, E0, E 1]
         have hs : ({y 5, y 6, y 0, y 1} : Set ℝ³) = {y 0, y 1, y 5, y 6} := by
-          ext p; simp only [Set.mem_insert_iff, Set.mem_singleton_iff]; tauto
+          ext p; simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
+          constructor <;> intro h <;> rcases h with h | h | h | h <;>
+            simp only [h, true_or, or_true]
         rw [hs]; exact hext)
       hG2'.symm hG1'.symm
       (by

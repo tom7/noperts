@@ -27,8 +27,7 @@ open scoped RealInnerProductSpace Topology Matrix
 open Finset Matrix Minimality Minimality.H21 Minimality.RimCell
   Minimality.T24.SAT Minimality.T24 Minimality.Frame Minimality.T24.ResidueRows
   Minimality.TailK2Close Minimality.TailSplit Minimality.TailWire Minimality.T24.TailCerts
-  Minimality.TailK2Wire Minimality.T24.Corner Minimality.TailR0Cells
-  Minimality.TailCornerAP Minimality.TailFlipFacet Minimality.TailLam2Split Minimality.TailClassA
+  Minimality.TailK2Wire Minimality.T24.Corner Minimality.TailFlipFacet Minimality.TailClassA
   Minimality.TailClassALits Minimality.TailRowsC Minimality.TailR0Rows
 
 variable {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}

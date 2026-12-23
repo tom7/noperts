@@ -1,6 +1,7 @@
 module
 
-public import Minimality.Type29.PlanarRegion
+public import MathlibSubset
+public import Minimality.Type29.ChamberHA
 
 /-!
 # Type 29: the tie `k = 1 + c`, `s < 1`, `h ≤ 1`, `h < a` (`HT468a`, `A177.txt` §1)
@@ -25,7 +26,7 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
 open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
-open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.ArcView
+open Minimality.H29.RimCerts
 
 namespace Minimality.H29.TieKC
 open Minimality.H29.Edge34 Minimality.EdgeTie Minimality.SVC Minimality.SVCC Minimality.LexCell

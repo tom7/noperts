@@ -1,5 +1,6 @@
 module
 
+public import Minimality.SATBlocks
 public import Minimality.Type29.KSAT.DataZA
 public import Minimality.Type29.KSAT.KDec
 public import Minimality.Type29.KSAT.NfZA
@@ -23,13 +24,13 @@ open Minimality.H29.SAT Minimality.H29T.SAT
 def allDZA (n : Nat) : Bool := rowK unitsZA clauseZA chunksZA n
 
 /-- Chunk 0 of core ZA: all rows pass. -/
-theorem chkZA0 : (rowsZA0.all allDZA) = true := by decide +kernel
+theorem chkZA0 : (rowsZA0.all allDZA) = true := by decide_blocks
 
 /-- Chunk 1 of core ZA: all rows pass. -/
-theorem chkZA1 : (rowsZA1.all allDZA) = true := by decide +kernel
+theorem chkZA1 : (rowsZA1.all allDZA) = true := by decide_blocks
 
 /-- Chunk 2 of core ZA: all rows pass. -/
-theorem chkZA2 : (rowsZA2.all allDZA) = true := by decide +kernel
+theorem chkZA2 : (rowsZA2.all allDZA) = true := by decide_blocks
 
 /-- Every row of core ZA passes the check. -/
 theorem allOKZA : ∀ ch ∈ rowsZA, ∀ n ∈ ch, allDZA n = true := by

@@ -1,6 +1,8 @@
 module
 
-public import Minimality.Type24OffOB1All14
+public import MathlibSubset
+public import Minimality.Type24OffOB1GLc
+public import Minimality.Type24OffOB1SpineA5q
 
 /-!
 # Type 24 off-`OB1`: the K0 view on the `64` / `52` right-angle ties (job RA84-LEAN)

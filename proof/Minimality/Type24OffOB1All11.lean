@@ -1,6 +1,7 @@
 module
 
-public import Minimality.Type24OffOB1All10
+public import MathlibSubset
+public import Minimality.Type24OffOB1DW9
 
 /-!
 # Type 24 off-`OB1`: identities of the corner piece `R25bb` behind the zero letters of `OffsA` / `OffsB` (job OFFBB)

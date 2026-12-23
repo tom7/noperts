@@ -17,7 +17,7 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt
-  Minimality.T24.Q45 Minimality.T24.Reg Minimality.T24.A19 Minimality.T24.M4 Minimality.T24.Sym
+  Minimality.T24.Q45 Minimality.T24.M4 Minimality.T24.Sym
 namespace Minimality.T24.OSpec
 variable {x : Fin 7 → ℝ³}
 

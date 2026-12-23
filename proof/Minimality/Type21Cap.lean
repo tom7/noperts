@@ -1,7 +1,8 @@
 module
 
+public import Minimality.Type08
 public import Minimality.Type21F1
-public import Minimality.Type21Switch
+public import Minimality.Type21Tier
 
 @[expose] public section
 

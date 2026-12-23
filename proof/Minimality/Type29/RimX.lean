@@ -1,6 +1,7 @@
 module
 
-public import Minimality.Type29.RimV
+public import MathlibSubset
+public import Minimality.Type29.RimW
 
 /-!
 # Type 29: the rim 12364 at `vW` for `a (k - 1) < h c`
@@ -20,7 +21,7 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
 open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
-open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.ArcView
+open Minimality.H29.RimCerts
 
 namespace Minimality.H29.RimX
 open Minimality.H29.Edge34 Minimality.H29.RimCerts12 Minimality.H29.RimW
@@ -28,11 +29,7 @@ open Minimality.H29.Edge34 Minimality.H29.RimCerts12 Minimality.H29.RimW
 /-- `vW = u1 B + u2 C` (up to the factor `s + t - 1`). -/
 def u1 (a b h c e k s t : ℝ) : ℝ := s * (k * b + h * e) - (1 - t) * (k * a - h * c)
 def u2 (a b h c e k s t : ℝ) : ℝ := (1 - s) * (k * b + h * e) - t * (k * a - h * c)
-/-- The coordinates of `x2` on `B`, `C`. -/
-def X2 (c e k s t : ℝ) : ℝ := (1 - t) * c + s * e - s * k + s
 def Y2 (c e k s t : ℝ) : ℝ := t * (1 + c - k) - (s - 1) * e
-/-- The coordinate of `m` on `B`; the one on `C` is `(a - h) Y2`. -/
-def mB (a h c e k s t : ℝ) : ℝ := (1 - t) * a * (1 + c - k) + s * e * (a - h) - s * h * (1 + c - k)
 def W (a h c e k s t : ℝ) : ℝ := (s - 1) * (Y2 c e k s t * (k * a - h * c - h) + h * (1 + c - k) * t)
 
 section geom

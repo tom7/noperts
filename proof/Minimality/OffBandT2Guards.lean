@@ -1,6 +1,7 @@
 module
 
-public import Minimality.OffBandFreeRows
+public import MathlibSubset
+public import Minimality.OffBandTies
 
 @[expose] public section
 

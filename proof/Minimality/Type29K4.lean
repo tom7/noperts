@@ -42,12 +42,6 @@ theorem img29 {x : Fin 7 → ℝ³} (i : Fin 7) : x i ∈ univ.image x :=
 
 variable {x : Fin 7 → ℝ³}
 
-/-- The view of `Z = 035/234`: `u_Z = (A0 (B2 − e2), B2 (A0 − e0), A0 B2 − e0 e2)`, along
-`aff 035 ∩ aff 234`. -/
-noncomputable def NF29.vZ (N : NF29 x) : ℝ³ :=
-  nfV N.E₁ N.E₂ N.E₃ (-N.a0 * (-N.b2 - (N.a2 + N.h2 - 1)))
-    (-N.b2 * (-N.a0 - (N.b0 + N.h0 - 1))) (N.a0 * N.b2 - (N.b0 + N.h0 - 1) * (N.a2 + N.h2 - 1))
-
 end Minimality
 
 end

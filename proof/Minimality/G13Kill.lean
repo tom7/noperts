@@ -15,7 +15,7 @@ open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimal
   Minimality.FootView012 Minimality.FootView012b Minimality.CoverOB1 Minimality.T24.Corner
   Minimality.RimCell Minimality.ChainAssembly Minimality.Circle012Lex Minimality.ViewP
   Minimality.RimBridge Minimality.ChainTails16 Minimality.EdgeOrient24 Minimality.ViewA
-  Minimality.G13ViewA Minimality.G13ViewA2 Minimality.ChainTails12 Minimality.ChainTails13
+  Minimality.G13ViewA Minimality.G13ViewA2 Minimality.ChainTails13
   Minimality.ChainTails3 Minimality.G13Carbon Minimality.G13Generic Minimality.W7Circle
 
 /-- **A361 master lemma** (pure real). -/
@@ -51,40 +51,6 @@ theorem no_h5_lt_h3_at {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ
     (e := Yf x 5 1) (f := Yf x 5 2) (s := s) (t := t) (r := Yf x 3 2) (o5 := omega5 x)
     (mu := mu012 x) hc.ps hc.pc5 hc.qc hfr hc.e5 hc.l025_4
     (h012_eq F hMne 4) (h012_eq F hMne 5) (by linarith)
-
-/-- A361 item 3. -/
-theorem g13N8b1_of_core {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
-    (hCR : CoreRestDomain x F s t) : G13N8b1 x F := by
-  intro hf4 hf7 hfail
-  have hch := chamber24_of_hole hCR
-  obtain ⟨hO, _, _, _, hs, ht, hx3, _⟩ := hCR
-  have hfr : Yf x 5 2 ≤ Yf x 3 2 := by
-    have := hch.noCell.1.2.2.2.2.1
-    have hq := hch.cham.qc
-    simp only [Minimality.NoCell24.cfgY, Minimality.NoCell24.Cfg.r] at this
-    simp only [Yf]; linarith
-  have hMne : M22_012 x ≠ 0 := by
-    obtain ⟨_, _, hM22, _⟩ := v012_pos_of_ob1 F hO
-    rw [M22_012_eq]; exact hM22.ne'
-  obtain ⟨_, h2, h6⟩ := h012_026 F hMne
-  obtain ⟨_, _, _, hmu⟩ := v012_pos_of_ob1 F hO
-  have hmu_nn : 0 ≤ mu012 x := by rw [mu012_eq]; exact hmu
-  have hk := no_h5_lt_h3_at F hMne hx3 hch hfr
-  rw [lc012Fail_iff] at hfail
-  simp only at hfail
-  rcases hfail with ⟨a1, a2, a3, a4, a5, _⟩ | ⟨a1, a2, _⟩ | ⟨a1, a2, _⟩ | ⟨_, _, _, _, a5, hq⟩ |
-    ⟨a1, a2, _⟩ | ⟨a1, a2, _⟩ | ⟨_, _, _, _, a5, _⟩ | ⟨a1, a2, _⟩
-  · exact a5
-  · linarith
-  · linarith
-  · exfalso
-    rcases hq with ⟨q1, q2, q3, q4⟩ | ⟨q1, q2, q3, q4⟩
-    · rw [h2, h6] at q4; linarith
-    · rw [h2] at q1; exact hk ⟨q1, q2⟩
-  · linarith
-  · linarith
-  · exact a5
-  · linarith
 
 private theorem x6_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (v : Fin 7) (hv : v = 3 ∨ v = 4 ∨ v = 5) :
     0 < Yf x v 2 := by

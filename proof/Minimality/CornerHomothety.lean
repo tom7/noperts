@@ -1,8 +1,8 @@
 module
 public import Minimality.SameView
 public import Minimality.RimCellClosed
-public import Mathlib
-public import Minimality.CornerStar
+public import MathlibSubset
+public import Minimality.CornerSnap
 
 /-!
 # Lemma LH (Laplacian homothety) and the scaling normal form of a metric
@@ -56,9 +56,6 @@ end General
 section Corner
 
 variable {ι : Type*}
-
-/-- The Gram matrix `G_jk = ⟪e_j, e_k⟫` of the corner frame. -/
-noncomputable def Corner.gram (C : Corner ι) : Matrix (Fin 3) (Fin 3) ℝ := Matrix.gram ℝ C.axis
 
 end Corner
 

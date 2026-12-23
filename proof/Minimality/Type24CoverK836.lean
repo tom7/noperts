@@ -1,6 +1,5 @@
 module
 
-public import Minimality.Type24CoverLeaves
 public import Minimality.Type24CoverCell
 
 /-!
@@ -41,8 +40,6 @@ def cC : ZMod 4 → Fin 7 := ![0, 5, 2, 6]
 def qC : Fin 3 → ℝ := ![320739, 25064, 611449]
 def cD : ZMod 6 → Fin 7 := ![1, 2, 5, 3, 4, 6]
 def qD : Fin 3 → ℝ := ![61483359907, -72643549692, -62101758645]
-
-def Sig : Fin 10 → Fin 3 → ℝ := ![![4072, 246134, 13441], ![0, 246134, 13441], ![-49, 52, 983], ![0, 1, -1], ![-1, 2, -1], ![-1, 1, 0], ![951, 52, -17], ![-1, 0, 1], ![470287272, -2536721966, 24879291], ![0, -1, 0]]
 
 section frame
 variable {x : Fin 7 → ℝ³}
@@ -85,11 +82,6 @@ theorem aff (F : S0xFac 9 s0x_S24 x) (hE : (frameE x 1 0 2 6).det ≠ 0)
   rw [← k0, ← k2, ← k6] at key
   linarith
 
-theorem fz (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (i : Fin 7) (h : i ∈ s0x_S24 t) : F.f t (x i) = 0 :=
-  F.zero t i h
-theorem fn (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (i : Fin 7) (h : i ∉ s0x_S24 t) : F.f t (x i) < 0 :=
-  F.neg t i h
-
 /-! ### The leaf signs at the shape -/
 
 end frame
@@ -113,19 +105,7 @@ section sat
 
 noncomputable def x0 : Fin 7 → ℝ³ := fun i => WithLp.toLp 2 (Yd i)
 
-noncomputable def NN : Fin 9 → Fin 3 → ℝ := ![![0, 0, -1], ![0, -1, 0], ![(13441/250000), (13441/250000), (-125103/125000)], ![(221331/250000), (-8553/500000), (11259/250000)], ![(13/250), (-467/500), (13/250)], ![-1, 0, 0], ![(1554359/125000000), (233679583/250000000), (4224651/125000000)], ![(-923/1000), (969/1000), (969/1000)], ![(3669/250000), (5553/500000), (213741/250000)]]
 noncomputable def CC : Fin 9 → ℝ := ![0, 0, (13441/250000), (221331/250000), (13/250), 0, (233679583/250000000), (969/1000), (213741/250000)]
-
-noncomputable def F0 : S0xFac 9 s0x_S24 x0 where
-  f t y := ⟪WithLp.toLp 2 (NN t), y⟫ - CC t
-  N t := WithLp.toLp 2 (NN t)
-  hN t y z := by rw [inner_sub_right]; ring
-  zero t i hi := by
-    fin_cases t <;> fin_cases i <;> first | (exfalso; revert hi; decide) |
-      (norm_num [x0, NN, CC, Yd, PiLp.inner_apply, Fin.sum_univ_three])
-  neg t i hi := by
-    fin_cases t <;> fin_cases i <;> first | (exfalso; revert hi; decide) |
-      (norm_num [x0, NN, CC, Yd, PiLp.inner_apply, Fin.sum_univ_three])
 
 end sat
 

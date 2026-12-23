@@ -1,9 +1,7 @@
 module
 
-public import Minimality.Type21Limit
-public import Minimality.Type08S.P2RFinalJ
-public import Minimality.ManyTies
-public import Minimality.Type08S.P2RLexUni5
+public import MathlibSubset
+public import Minimality.Type29HDN
 
 @[expose] public section
 

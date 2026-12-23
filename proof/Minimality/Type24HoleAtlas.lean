@@ -1,40 +1,10 @@
 module
 
-public import Minimality.Type24HoleReduce
+public import MathlibSubset
 public import Minimality.Q4Lex
-public import Minimality.SplitApex
-public import Minimality.RimOrder
-public import Minimality.Type24LexRc
+public import Minimality.Type24C3One
 public import Minimality.Type24HiddenCone
-public import Minimality.RCell24
-public import Minimality.RDispatch24
-public import Minimality.Type24MerC6C10
-public import Minimality.GenericLeaves
-public import Minimality.SlideDS
-public import Minimality.SplitRows
-public import Minimality.SilS0XA
-public import Minimality.LexCell
-public import Minimality.MonoCorner
-public import Minimality.Type21SAT.Lex2
-public import Minimality.Type24Z0
-public import Mathlib
-public import Minimality.DiagCross
-public import Minimality.Thm73
-public import Minimality.SameView
-public import Minimality.RimCell
-public import Minimality.RimCellClosed
-public import Minimality.Type24SAT.Geo.Top
-public import Minimality.Type24SAT.K24.CornerOB1
-public import Minimality.FaceChordFac
-public import Minimality.Type24NxSign
-public import Minimality.SplitLeaf
-public import Minimality.FiveRim
-public import Minimality.FiveRimApex
-public import Minimality.Type24M42
-public import Minimality.Type24Pieces236
-public import Minimality.Type24Sectors236
-public import Minimality.Type24J54
-public import Minimality.Type24C0125
+public import Minimality.Type24MerC2C5
 
 /-!
 # Type 24: the hole atlas

@@ -1,6 +1,8 @@
 module
 
-public import Minimality.Type24Wall3Cover
+public import MathlibSubset
+public import Minimality.Type24Cell
+public import Minimality.Type24T0Interior
 
 /-!
 # Type24CorePieces7: `P.t5_21_61`, `Cp.t7_32_36` (`E1`), `C.t1_01_61`, and interior crossing (Task GQ)

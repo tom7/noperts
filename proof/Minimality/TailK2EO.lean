@@ -1,7 +1,7 @@
 module
 
-public import Minimality.TailK2Final
-public import Minimality.EdgeOnFace
+public import MathlibSubset
+public import Minimality.TailK2Wire
 
 @[expose] public section
 
@@ -17,7 +17,7 @@ open Finset Filter Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeT
   Minimality.TailK2Facts Minimality.TailK2Close Minimality.TailK2Close2 Minimality.TailSplit
   Minimality.TailWire Minimality.T24.TailCerts Minimality.TailFlipFacet Minimality.TailRowsC
   Minimality.MidAssembly Minimality.T24.M4 Minimality.TailK2Wire Minimality.T24.Z0
-  Minimality.TailRowsE Minimality.TailK2Final
+  Minimality.TailRowsE
 
 /-- one cell-determinant row at the rays `u`, `w` (`rho_M = M u - w`, `M` large). -/
 def RowOK (a b v u w d : Fin 3 → ℝ) : Prop :=

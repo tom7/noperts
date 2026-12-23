@@ -1,5 +1,6 @@
 module
-public import Minimality.G10Core5
+public import MathlibSubset
+public import Minimality.G10Core3
 public import Minimality.TriView246
 
 @[expose] public section

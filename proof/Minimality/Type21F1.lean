@@ -235,6 +235,19 @@ theorem rimCert_quint_rim_robust (V : Finset ℝ³) (u : ℝ³) (hu : u ≠ 0) {
 
 /-! ### `Y`: the edge crossing along `04` (Lemma 16.7 (c), (d)) -/
 
+/-- Both orientations of the edge `04` carry no torque obligation. A separate lemma, so that the
+`spair_ne` calls search a small context. -/
+private theorem segOK21_ab (K : Finset ℝ³) {a a' b b' c c' d : ℝ³} (haa' : a ≠ a') (hab : a ≠ b)
+    (hab' : a ≠ b') (hac : a ≠ c) (hac' : a ≠ c') (ha'b : a' ≠ b) (ha'b' : a' ≠ b')
+    (ha'c : a' ≠ c) (ha'c' : a' ≠ c') (hbb' : b ≠ b') (hbc : b ≠ c) (hbc' : b ≠ c')
+    (hb'c : b' ≠ c) (hb'c' : b' ≠ c') (hcc' : c ≠ c') (hda : d ≠ a) (hda' : d ≠ a') (hdb : d ≠ b)
+    (hdb' : d ≠ b') (hdc : d ≠ c) (hdc' : d ≠ c') :
+    SegOK21 K a a' b b' c c' d b a ∧ SegOK21 K a a' b b' c c' d a b :=
+  ⟨SegOK21.of_edge (by simp [Edge21, SPair]) (by spair_ne) (by spair_ne) (by spair_ne)
+      (by spair_ne) (by spair_ne) (by spair_ne) (by spair_ne),
+    SegOK21.of_edge (by simp [Edge21, SPair]) (by spair_ne) (by spair_ne) (by spair_ne)
+      (by spair_ne) (by spair_ne) (by spair_ne) (by spair_ne)⟩
+
 /-- **`Y` (Lemma 16.7 (c), (d))**, in the normalized class.  Let (ii) `{3 5} < [6 3]`
 (`δ_014(2) < δ_014(5)`) and (iii) `0 → 4` a quad edge of `K − 6` (`f₁₃₅(0) < f₁₃₅(4)`,
 `f₂₃₅(0) < f₂₃₅(4)`).  At the view `u = 0 − 4` the rim of `K − 4` is the pentagon
@@ -500,10 +513,8 @@ theorem cert_type21_Y {a a' b b' c c' d : ℝ³} (F : OctFacets a a' b b' c c')
   -- the edge view
   obtain ⟨a0, a1, a2, a3, a4⟩ := zmod5_add_one
   refine CertV.seg_sigma hσ hKb hKa (Ne.symm hab)
-    ⟨SegOK21.of_edge (by simp [Edge21, SPair]) (by spair_ne) (by spair_ne) (by spair_ne)
-      (by spair_ne) (by spair_ne) (by spair_ne) (by spair_ne),
-      SegOK21.of_edge (by simp [Edge21, SPair]) (by spair_ne) (by spair_ne)
-      (by spair_ne) (by spair_ne) (by spair_ne) (by spair_ne) (by spair_ne)⟩ (rimCert_quint_rim_robust K u hu hσ (h := 1)
+    (segOK21_ab K haa' hab hab' hac hac' ha'b ha'b' ha'c ha'c' hbb' hbc hbc' hb'c hb'c' hcc'
+      hda hda' hdb hdb' hdc hdc') (rimCert_quint_rim_robust K u hu hσ (h := 1)
     one_ne_zero (by rw [hu_def]; module) hKb
     (fun i => by rcases zmod5_cases i with rfl | rfl | rfl | rfl | rfl <;> assumption)
     (fun i j hi hj => ?_) (fun y hy hyb hyx i => ?_) hz)

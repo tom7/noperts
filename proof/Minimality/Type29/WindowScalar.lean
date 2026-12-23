@@ -1,6 +1,6 @@
 module
 
-public import Mathlib
+public import MathlibSubset
 
 /-!
 # Type 29 window scalar exclusion (A204, section 1a)

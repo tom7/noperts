@@ -1,6 +1,7 @@
 module
 
-public import Minimality.Type16Seg35
+public import Mathlib.Algebra.MvPolynomial.Funext
+public import Minimality.Type16NF
 
 @[expose] public section
 

@@ -2,6 +2,7 @@ module
 
 public import Minimality.LimitRim
 public import Minimality.RobustEdge
+public import Minimality.Type08T4
 
 @[expose] public section
 

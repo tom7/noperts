@@ -1,7 +1,6 @@
 module
 
 public import Minimality.RobustCert
-public import Minimality.Type08Cases
 
 @[expose] public section
 

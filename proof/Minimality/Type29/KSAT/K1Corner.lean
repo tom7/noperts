@@ -1,15 +1,10 @@
 module
 
-public import Minimality.Type29.TSAT.TTop
-public import Minimality.LevelCorner
-public import Minimality.CSLCorner
+public import MathlibSubset
 public import Minimality.GenericCorner
-public import Minimality.Oct9Par
-public import Minimality.BadViews
+public import Minimality.Type29.SAT.Top
+public import Minimality.Type29.TSAT.TRule
 public import Minimality.Type29SAT.Nf
-public import Minimality.Type29SAT.Mir
-public import Minimality.Type29.Bridge
-public import Minimality.Type29Faces
 
 @[expose] public section
 

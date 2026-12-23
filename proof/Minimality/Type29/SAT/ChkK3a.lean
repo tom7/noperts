@@ -1,5 +1,6 @@
 module
 
+public import Minimality.SATBlocks
 public import Minimality.Type29.SAT.DataK3a
 public import Minimality.Type29.SAT.Top
 
@@ -29,40 +30,40 @@ def allDK3a (n : Nat) : Bool :=
   rowD chunksK3a n && ruleD chunksK3a n && witD chunksK3a n && tllD chunksK3a n && unitD unitsK3a chunksK3a n && krelD chunksK3a n
 
 /-- Chunk 0 of core K3a: all six row checks pass. -/
-theorem chkK3a0 : (rowsK3a0.all allDK3a) = true := by decide +kernel
+theorem chkK3a0 : (rowsK3a0.all allDK3a) = true := by decide_blocks
 
 /-- Chunk 1 of core K3a: all six row checks pass. -/
-theorem chkK3a1 : (rowsK3a1.all allDK3a) = true := by decide +kernel
+theorem chkK3a1 : (rowsK3a1.all allDK3a) = true := by decide_blocks
 
 /-- Chunk 2 of core K3a: all six row checks pass. -/
-theorem chkK3a2 : (rowsK3a2.all allDK3a) = true := by decide +kernel
+theorem chkK3a2 : (rowsK3a2.all allDK3a) = true := by decide_blocks
 
 /-- Chunk 3 of core K3a: all six row checks pass. -/
-theorem chkK3a3 : (rowsK3a3.all allDK3a) = true := by decide +kernel
+theorem chkK3a3 : (rowsK3a3.all allDK3a) = true := by decide_blocks
 
 /-- Chunk 4 of core K3a: all six row checks pass. -/
-theorem chkK3a4 : (rowsK3a4.all allDK3a) = true := by decide +kernel
+theorem chkK3a4 : (rowsK3a4.all allDK3a) = true := by decide_blocks
 
 /-- Chunk 5 of core K3a: all six row checks pass. -/
-theorem chkK3a5 : (rowsK3a5.all allDK3a) = true := by decide +kernel
+theorem chkK3a5 : (rowsK3a5.all allDK3a) = true := by decide_blocks
 
 /-- Chunk 6 of core K3a: all six row checks pass. -/
-theorem chkK3a6 : (rowsK3a6.all allDK3a) = true := by decide +kernel
+theorem chkK3a6 : (rowsK3a6.all allDK3a) = true := by decide_blocks
 
 /-- Chunk 7 of core K3a: all six row checks pass. -/
-theorem chkK3a7 : (rowsK3a7.all allDK3a) = true := by decide +kernel
+theorem chkK3a7 : (rowsK3a7.all allDK3a) = true := by decide_blocks
 
 /-- Chunk 8 of core K3a: all six row checks pass. -/
-theorem chkK3a8 : (rowsK3a8.all allDK3a) = true := by decide +kernel
+theorem chkK3a8 : (rowsK3a8.all allDK3a) = true := by decide_blocks
 
 /-- Chunk 9 of core K3a: all six row checks pass. -/
-theorem chkK3a9 : (rowsK3a9.all allDK3a) = true := by decide +kernel
+theorem chkK3a9 : (rowsK3a9.all allDK3a) = true := by decide_blocks
 
 /-- Chunk 10 of core K3a: all six row checks pass. -/
-theorem chkK3a10 : (rowsK3a10.all allDK3a) = true := by decide +kernel
+theorem chkK3a10 : (rowsK3a10.all allDK3a) = true := by decide_blocks
 
 /-- Chunk 11 of core K3a: all six row checks pass. -/
-theorem chkK3a11 : (rowsK3a11.all allDK3a) = true := by decide +kernel
+theorem chkK3a11 : (rowsK3a11.all allDK3a) = true := by decide_blocks
 
 /-- Every row of core K3a passes all six checks. -/
 theorem allOKK3a : ∀ ch ∈ rowsK3a, ∀ n ∈ ch, allDK3a n = true := by

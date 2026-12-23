@@ -1,7 +1,7 @@
 module
 
-public import Minimality.Type16M
-public import Minimality.OctAxis
+public import Minimality.EdgeChords
+public import Minimality.QuadFacets
 
 @[expose] public section
 
@@ -107,11 +107,6 @@ theorem edgePair_param {v w a b c : ℝ³} {s t μ : ℝ} (hs1 : s ≤ 1)
     exact hL (by rw [hFv, hFw]; ring)
 
 /-! ### (ii) ⟺ (iii) -/
-
-/-- The segment `[a, b]` meets the closed triangle `(v, w, c)`. -/
-def SegMeetsTri (a b v w c : ℝ³) : Prop :=
-  ∃ t α β γ : ℝ, 0 ≤ t ∧ t ≤ 1 ∧ 0 ≤ α ∧ 0 ≤ β ∧ 0 ≤ γ ∧ α + β + γ = 1 ∧
-    a + t • (b - a) = α • v + β • w + γ • c
 
 /-! ### The converse, at the level of depth functionals -/
 

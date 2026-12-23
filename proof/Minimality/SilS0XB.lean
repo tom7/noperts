@@ -1,6 +1,8 @@
 module
 
+public import MathlibSubset
 public import Minimality.SilS0XA
+public import Minimality.Type21Sl2C
 public import Minimality.Type21Sl2E
 
 @[expose] public section
@@ -101,7 +103,7 @@ theorem s0x_sil_cell_lexUni_rim (hk : 3 ≤ k) (hx : Function.Injective x) (hc :
       rw [show -(i + 1) = -i - 1 by ring, neg_smul, ← this]
       abel
     obtain ⟨v', h⟩ := h21b_core_pos_rim (c := fun i => c (-i)) (fun i j h => neg_injective (hc h)) hk
-      D.rev (fun i => - μ (-i - 1)) (fun i => by linarith [hn (-i - 1)]) hd' (Type08Sp.lexUni_neg hL)
+      D.rev (fun i => - μ (-i - 1)) (fun i => by linarith [hn (-i - 1)]) hd' (lexUni_neg hL)
     exact ⟨v', _, fun i => ⟨-i, rfl⟩, h⟩
 
 /-- Rim-exposing `s0x_sil_cell_lex`. -/

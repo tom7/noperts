@@ -1,11 +1,7 @@
 module
 
-public import Minimality.CaseC18Fo
-public import Minimality.CaseC18M
-public import Minimality.CaseC09Frame
-public import Minimality.TripleTieObtuse
-public import Minimality.ParDichotomy
-public import Minimality.SevenTypes
+public import Mathlib.Analysis.Convex.KreinMilman
+public import Minimality.CaseC18Bridge
 
 @[expose] public section
 

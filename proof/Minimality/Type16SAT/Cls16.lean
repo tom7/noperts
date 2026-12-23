@@ -57,16 +57,6 @@ theorem b2_sigma (y : Fin 7 → ℝ³) : br16 (y ∘ sigma16) 0 1 3 4 = - br16 y
   simp [Matrix.cons_val]
   ring
 
-theorem b3_sigma (y : Fin 7 → ℝ³) : br16 (y ∘ sigma16) 1 2 3 4 = - br16 y 1 2 3 4 := by
-  simp only [br16, det3_expand, Function.comp, sigma16, PiLp.sub_apply]
-  simp [Matrix.cons_val]
-  ring
-
-theorem b4_sigma (y : Fin 7 → ℝ³) : br16 (y ∘ sigma16) 2 3 4 6 = - br16 y 0 1 3 4 := by
-  simp only [br16, det3_expand, Function.comp, sigma16, PiLp.sub_apply]
-  simp [Matrix.cons_val]
-  ring
-
 theorem C16_mir (y : Fin 7 → ℝ³) : C16 (fun i => mir (y i)) = - C16 y := mir_br _ _ _ _
 theorem br16_mir (y : Fin 7 → ℝ³) (a b c d : Fin 7) :
     br16 (fun i => mir (y i)) a b c d = - br16 y a b c d := mir_br _ _ _ _

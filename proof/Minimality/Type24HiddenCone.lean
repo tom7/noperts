@@ -1,7 +1,6 @@
 module
 
 public import Minimality.M4Type24
-public import Minimality.HiddenCapFree
 public import Minimality.Type24SAT.K24.CornerOB1
 
 /-!
@@ -58,26 +57,5 @@ theorem inner_cross_right (b c d : ℝ³) : ⟪d, cross b c⟫ = det3 b c d := b
 
 theorem det3_cyc (a b c : ℝ³) : det3 b c a = det3 a b c := by
   simp only [det3_expand]; ring
-
-theorem gram_pos (a b c : ℝ³) (h : LinearIndependent ℝ ![a, b, c]) (x y z : ℝ)
-    (hxyz : x ≠ 0 ∨ y ≠ 0 ∨ z ≠ 0) :
-    0 < ⟪a, a⟫ * x ^ 2 + ⟪b, b⟫ * y ^ 2 + ⟪c, c⟫ * z ^ 2 +
-      2 * (⟪a, b⟫ * x * y + ⟪a, c⟫ * x * z + ⟪b, c⟫ * y * z) := by
-  have hw : x • a + y • b + z • c ≠ 0 := by
-    intro h0
-    have := Fintype.linearIndependent_iff.1 h ![x, y, z]
-      (by simpa [Fin.sum_univ_three] using h0)
-    rcases hxyz with h1 | h1 | h1
-    · exact h1 (by simpa using this 0)
-    · exact h1 (by simpa using this 1)
-    · exact h1 (by simpa using this 2)
-  have := real_inner_self_pos.2 hw
-  have e : ⟪x • a + y • b + z • c, x • a + y • b + z • c⟫ =
-      ⟪a, a⟫ * x ^ 2 + ⟪b, b⟫ * y ^ 2 + ⟪c, c⟫ * z ^ 2 +
-      2 * (⟪a, b⟫ * x * y + ⟪a, c⟫ * x * z + ⟪b, c⟫ * y * z) := by
-    simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right]
-    rw [real_inner_comm a b, real_inner_comm a c, real_inner_comm b c]
-    ring
-  linarith
 
 end Minimality.T24.HC

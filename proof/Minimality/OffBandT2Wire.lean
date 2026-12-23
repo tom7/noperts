@@ -1,12 +1,10 @@
 module
 
+public import MathlibSubset
 public import Minimality.OffBandT2Guards
 public import Minimality.OffBandT2Rows
-public import Minimality.OffBandFreeRows
-public import Minimality.HeadRowsC0234
-public import Minimality.TailRowT0536
 public import Minimality.TailR0Cells
-public import Minimality.Chamber24
+public import Minimality.TailRowT0536
 
 @[expose] public section
 
@@ -24,8 +22,7 @@ open Finset Minimality Minimality.RimCell Minimality.T24 Minimality.T24.ResidueR
   Minimality.MidQuad Minimality.MidQuad2 Minimality.T24.SAT Minimality.LexCell
   Minimality.MidAssembly Minimality.TailMirror Minimality.OpenSeven Minimality.T24.M4
   Minimality.TailEVT Minimality.OffBandView36 Minimality.OffBandDepths Minimality.OffBandShape
-  Minimality.OffBandTies Minimality.OffBandT2Guards Minimality.OffBandT2Rows
-  Minimality.OffBandFreeRows Minimality.TailR0Cells Minimality.HeadRowsC0234 Minimality.TailRowT0536
+  Minimality.OffBandTies Minimality.OffBandT2Guards Minimality.OffBandT2Rows Minimality.TailR0Cells Minimality.HeadRowsC0234 Minimality.TailRowT0536
 
 /-! ## Frame polynomials -/
 

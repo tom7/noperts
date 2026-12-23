@@ -1,6 +1,7 @@
 module
 
-public import Minimality.G13Final
+public import MathlibSubset
+public import Minimality.G13Corner
 
 @[expose] public section
 
@@ -19,14 +20,14 @@ open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimal
   Minimality.T24.Sym Minimality.Frame Minimality.T24.TailCerts Minimality.TailK2Close
   Minimality.FootView012 Minimality.FootView012b Minimality.CoverOB1 Minimality.T24.Corner
   Minimality.T24.Z0 Minimality.T24.ChamberAssembly
-  Minimality.FootView126 Minimality.FootView025 Minimality.GlueChain Minimality.MuReciprocal
+  Minimality.FootView126 Minimality.FootView025 Minimality.MuReciprocal
   Minimality.ChainAssembly Minimality.ChainTails Minimality.ChainTails2
-  Minimality.ChainTails3 Minimality.ChainTails4 Minimality.ChainTails6 Minimality.ChainTails13
+  Minimality.ChainTails3 Minimality.ChainTails4 Minimality.ChainTails13
   Minimality.ViewA Minimality.G13ViewA Minimality.G13ViewA2 Minimality.G13Carbon Minimality.W7Circle
-  Minimality.G13Generic Minimality.G13Kill Minimality.G13Assembly2 Minimality.G13Tie Minimality.G13Q
+  Minimality.G13Generic Minimality.G13Kill Minimality.G13Assembly2 Minimality.G13Tie
   Minimality.RimCell Minimality.Circle012Lex Minimality.RimBridge24 Minimality.RimBridge Minimality.ViewP
-  Minimality.EdgeOrient24 Minimality.G13TieProof Minimality.G13TieCProof Minimality.G13NoAlt
-  Minimality.G13CornerProof Minimality.HeadAltitude Minimality.T24.ResidueRows Minimality.G13FinalProof
+  Minimality.EdgeOrient24 Minimality.G13TieProof Minimality.G13TieCProof
+  Minimality.G13CornerProof Minimality.T24.ResidueRows
 
 variable {x : Fin 7 → ℝ³}
 
@@ -156,19 +157,6 @@ theorem n7_neg_of_n4_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hch : Chamber24 x
     by_contra h'; push Not at h'
     nlinarith [mul_pos hk7 (neg_pos.2 h')]
   nlinarith [mul_nonneg ho4.le a7, mul_pos hA (sub_pos.2 hp34)]
-
-theorem sym24_N4 (F : S0xFac 9 s0x_S24 x) : (sym24 F).N 4 = F.N 2 := rfl
-
-/-- **Mirror simplification.**  `G13b1` at the mirror is equivalent to `N2 . V016 > 0`
-(`V016 = V012 (x ∘ pi24)`): `N7' . V016 < 0` is automatic. -/
-theorem g13b1_mirror_iff (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hR : ¬ IsRupert (univ.image x)) :
-    G13b1 (x ∘ pi24) (sym24 F) ↔ 0 < ⟪F.N 2, V012 (x ∘ pi24)⟫ := by
-  have hCRm := coreRest_mirror hCR hR
-  have hch' := chamber24_of_hole hCRm
-  have hO' : OB1 (x ∘ pi24) := hCRm.1
-  rw [← sym24_N4 F]
-  exact ⟨fun h => h.1, fun h => ⟨h, n7_neg_of_n4_pos (sym24 F) hch' hO' h⟩⟩
 
 /-! ### 3. Lex version of Case 1 / Step B (generalizes `G13TieC` for `N4.V012 ≥ 0`) -/
 

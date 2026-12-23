@@ -1,9 +1,9 @@
 module
 
-public import Minimality.LeafBUV
+public import MathlibSubset
 public import Minimality.LeafBP3
 public import Minimality.LeafBP4b
-public import Minimality.LeafBJE
+public import Minimality.LeafBUV
 
 @[expose] public section
 
@@ -20,7 +20,7 @@ namespace Minimality.LeafB.UV10
 
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimality.LexCell Minimality.B17
-  Minimality.T24.ViewGen Minimality.O38Pencil Minimality.A94 Minimality.A100
+  Minimality.T24.ViewGen Minimality.O38Pencil Minimality.A100
 open Minimality.T24.HC Minimality.TailK2Close Minimality.CoverOB1 Minimality.FootView126 Minimality.T24.TailCerts
   Minimality.A65 Minimality.A66 Minimality.A70 Minimality.T24.Corner Minimality.LeafB Minimality.LeafBP3
   Minimality.LeafB.P4b Minimality.FootView012 Minimality.FootView012b

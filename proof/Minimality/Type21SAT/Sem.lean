@@ -1,6 +1,7 @@
 module
 
-public import Minimality.Type21SAT.Core
+public import Minimality.OctaTools
+public import Minimality.Type29SAT.Core
 
 @[expose] public section
 

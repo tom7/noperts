@@ -1,10 +1,7 @@
 module
 
+public import MathlibSubset
 public import Minimality.EdgeOrbit
-public import Minimality.A20OrbitMirror
-public import Minimality.Sym24Transport
-public import Minimality.M4Sym24
-public import Minimality.RDispatch24
 
 @[expose] public section
 

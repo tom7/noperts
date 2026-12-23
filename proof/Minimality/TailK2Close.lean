@@ -1,7 +1,11 @@
 module
 
-public import Minimality.TailK2Facts
-public import Minimality.SeamUniform
+public import MathlibSubset
+public import Minimality.SeamCovers
+public import Minimality.SeamGeCert
+public import Minimality.SeamRouteLits
+public import Minimality.SeamRowC05264
+public import Minimality.TailRowsC
 
 @[expose] public section
 
@@ -16,8 +20,7 @@ namespace Minimality.TailK2Close
 open scoped RealInnerProductSpace Topology Matrix
 open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Minimality.T24.SAT
   Minimality.T24 Minimality.Frame Minimality.CoverOB1 Minimality.T24.ResidueRows
-  Minimality.SeamRoute2 Minimality.MidG0SeamS Minimality.EdgeTieBridge Minimality.EdgeViewLink
-  Minimality.TailK2Facts Minimality.SeamGeView32 Minimality.EdgeTieBridge.SeamInst
+  Minimality.SeamRoute2 Minimality.MidG0SeamS Minimality.EdgeTieBridge Minimality.EdgeViewLink Minimality.EdgeTieBridge.SeamInst
 
 /-! ### F0 : `z1 < z0` at the view `u = x0 - x6` -/
 

@@ -697,7 +697,7 @@ theorem V_cases {y : ℝ³} (hy : y ∈ c.V) : y = c.v ∨ y = c.pP ∨ c.IsRim 
   classical
   simp only [V, Finset.mem_insert, Finset.mem_singleton] at hy
   unfold IsRim
-  tauto
+  simp only [or_assoc, or_comm, or_left_comm] at hy ⊢; exact hy
 
 theorem dz_N2_M2 (t : ℝ)
     (h : 0 < (c.t2 - c.s2 * c.b) * ⟪c.A, c.A⟫ + t * ((c.k2 - c.h2) * ⟪c.E, c.E⟫)) :
@@ -727,7 +727,6 @@ theorem dz_B_M1 (t : ℝ) (ht : 0 < t) :
   have := c.depth_sub c.b 1 0 c.t1 0 c.h1 t
   simp only [Bq, M1]
   linarith only [mul_pos (mul_pos ht c.hh1) c.e2_pos, mul_pos c.ht1 c.a2_pos, mul_nonpos_of_nonpos_of_nonneg c.hb c.a2_pos.le, this]
-
 
 theorem ev_N2_M2 : ∀ᶠ t in 𝓝[>] (0 : ℝ),
     0 < (c.t2 - c.s2 * c.b) * ⟪c.A, c.A⟫ + t * ((c.k2 - c.h2) * ⟪c.E, c.E⟫) := by
@@ -1317,20 +1316,9 @@ theorem isRupert_of_obtuse_apex (V Q1 Q2 : Finset ℝ³) (hgen : NoThreeCollinea
     ext x
     simp only [CObt.V, Finset.mem_insert, Finset.mem_singleton, Finset.mem_union]
     rw [hM1, hM2, hN1, hN2, hP, hB, hcv]
-    tauto
+    simp only [or_assoc, or_comm, or_left_comm, or_self, or_self_left]
   rw [← hV]
   exact c.isRupert_model
-
-/-- The former general position `TriGenTieON`, kept for reference: as `TriGenTieO`, with no
-segment at all parallel to the line.  `TriGenTieON.weaken` gives `TriGenTieO`. -/
-def TriGenTieON (V Q1 Q2 : Finset ℝ³) (v : ℝ³) : Prop :=
-  ∀ f1 f2 : ℝ³ →ᵃ[ℝ] ℝ, (∀ p ∈ Q1, f1 p = 0) → (∀ p ∈ V, p ∉ Q1 → f1 p < 0) →
-    (∀ p ∈ Q2, f2 p = 0) → (∀ p ∈ V, p ∉ Q2 → f2 p < 0) →
-    ∀ e : ℝ³, e ≠ 0 → f1 (v + e) = 0 → f2 (v + e) = 0 →
-      (∀ p ∈ V, ∀ q ∈ V, p ≠ q → ∀ c : ℝ, q - p ≠ c • e) ∧
-      ∀ p ∈ Q1, ∀ q ∈ Q2, p ≠ q → (∀ p' ∈ Q1, f2 p ≤ f2 p') → (∀ q' ∈ Q2, f1 q ≤ f1 q') →
-        TieHT Q1 Q2 v p q (fun x => ⟪x, e⟫) ∨
-          (⟪p, e⟫ = ⟪q, e⟫ ∧ ⟪v, e⟫ = ⟪p, e⟫ ∧ ⟪p - v, q - v⟫ ≤ 0)
 
 /-- **General position for Lemma T at the line of the planes of two facets, the triple tie
 settled including a right or obtuse apex** (Theorems 24.5 and 24.8 of
@@ -1354,19 +1342,6 @@ def TriGenTieO (V Q1 Q2 : Finset ℝ³) (v : ℝ³) : Prop :=
       ∀ p ∈ Q1, ∀ q ∈ Q2, p ≠ q → (∀ p' ∈ Q1, f2 p ≤ f2 p') → (∀ q' ∈ Q2, f1 q ≤ f1 q') →
         TieHT Q1 Q2 v p q (fun x => ⟪x, e⟫) ∨
           (⟪p, e⟫ = ⟪q, e⟫ ∧ ⟪v, e⟫ = ⟪p, e⟫ ∧ ⟪p - v, q - v⟫ ≤ 0)
-
-/-- No parallel segment at all gives `TriGenTieO`. -/
-theorem TriGenTieON.weaken {V Q1 Q2 : Finset ℝ³} {v : ℝ³} (h : TriGenTieON V Q1 Q2 v) :
-    TriGenTieO V Q1 Q2 v := by
-  intro f1 f2 z1 n1 z2 n2 e he e1 e2
-  obtain ⟨hpar, hfar⟩ := h f1 f2 z1 n1 z2 n2 e he e1 e2
-  exact ⟨fun p hp q hq hpq c hc => absurd hc (hpar p hp q hq hpq c), hfar⟩
-
-theorem TriGenTieT.toO {V Q1 Q2 : Finset ℝ³} {v : ℝ³} (h : TriGenTieT V Q1 Q2 v) :
-    TriGenTieO V Q1 Q2 v := by
-  intro f1 f2 z1 n1 z2 n2 e he e1 e2
-  obtain ⟨hpar, hfar⟩ := h f1 f2 z1 n1 z2 n2 e he e1 e2
-  exact ⟨hpar, fun p hp q hq hpq h1 h2 => Or.inl (hfar p hp q hq hpq h1 h2)⟩
 
 /-- **Lemma T over a vertex, the triple tie settled including a right or obtuse apex, facet
 form** (Theorems 24.5 and 24.8 of `FEWER-FACES-PROOFS.md`): as `isRupert_of_facets_vertex_tieT`,

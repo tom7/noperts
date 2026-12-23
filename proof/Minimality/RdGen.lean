@@ -29,7 +29,7 @@ theorem SlideTest.smul_T {ρ : ℝ} {X Y T U : ℝ³} (h : SlideTest ρ X Y T U)
   have hs : det3 X Y (r • T) = r * det3 X Y T := by
     simp only [det3_expand, PiLp.smul_apply, smul_eq_mul]; ring
   rcases h with h | ⟨h0, h1⟩
-  · left; rw [hs]; nlinarith
+  · left; rw [hs]; nlinarith only [h, hr]
   · exact Or.inr ⟨by rw [hs, h0, mul_zero], h1⟩
 
 theorem RdSlideHidden.smul_T {V : Finset ℝ³} {T U x : ℝ³} (h : RdSlideHidden V T U x) {r : ℝ}
@@ -99,10 +99,10 @@ theorem rd_limit_cert0 {sm tm sf tf s1 t1 s2 t2 ρ s0 : ℝ}
       0 < (s2 - s1) * θ ∧
       0 < -ρ * M * (0 + θ) ∧ 0 < -ρ * M * (t1 + θ) ∧
       0 < ρ * M * (tf + θ) ∧ 0 < ρ * M * (t2 + θ) := by
-  have ht12 : 0 < t1 - t2 := by linarith
+  have ht12 : 0 < t1 - t2 := by linarith only [ht1, ht2]
   have hρneg : ρ < 0 := by
     by_contra hc; push Not at hc
-    linarith [mul_nonpos_of_nonneg_of_nonpos hc (by linarith : t2 - t1 ≤ 0)]
+    linarith only [mul_nonpos_of_nonneg_of_nonpos hc (by linarith : t2 - t1 ≤ 0), h12, ht1, ht2, hρ]
   -- `K = 0`: `(s_f − s_m) − ρ (t_f − t_m) = 0`
   have hK : (sf - sm) - ρ * (tf - tm) = 0 := by
     have : ((sf - sm) - ρ * (tf - tm)) * (t1 - t2) = 0 := by
@@ -113,14 +113,14 @@ theorem rd_limit_cert0 {sm tm sf tf s1 t1 s2 t2 ρ s0 : ℝ}
     have : DF * (t1 - t2) = (sf - s1) * (t1 - t2) + (s2 - s1) * (tf - t1) := by
       rw [hDF, hs0]; linear_combination (tf - t1) * hρ
     by_contra hc; push Not at hc
-    nlinarith [mul_nonpos_of_nonpos_of_nonneg hc ht12.le]
+    linarith only [mul_nonpos_of_nonpos_of_nonneg hc ht12.le, hDf, this]
   have hDM : sm - s0 - ρ * tm = DF := by rw [hDF]; linear_combination -hK
-  have hsmρ : 0 < sm - ρ * tm := by nlinarith [mul_pos (neg_pos.mpr hρneg) htm]
+  have hsmρ : 0 < sm - ρ * tm := by linarith only [mul_pos (neg_pos.mpr hρneg) htm, hsm]
   set θ := min (DF / 2) (min (-tf / 2) (-t2 / 2)) with hθdef
-  have hθ : 0 < θ := lt_min (by linarith) (lt_min (by linarith) (by linarith))
-  have hθF : θ < DF := lt_of_le_of_lt (min_le_left _ _) (by linarith)
-  have hθf : θ < -tf := lt_of_le_of_lt ((min_le_right _ _).trans (min_le_left _ _)) (by linarith)
-  have hθ2 : θ < -t2 := lt_of_le_of_lt ((min_le_right _ _).trans (min_le_right _ _)) (by linarith)
+  have hθ : 0 < θ := lt_min (by linarith only [hDF']) (lt_min (by linarith only [htf]) (by linarith only [ht2]))
+  have hθF : θ < DF := lt_of_le_of_lt (min_le_left _ _) (by linarith only [hDF'])
+  have hθf : θ < -tf := lt_of_le_of_lt ((min_le_right _ _).trans (min_le_left _ _)) (by linarith only [htf])
+  have hθ2 : θ < -t2 := lt_of_le_of_lt ((min_le_right _ _).trans (min_le_right _ _)) (by linarith only [ht2])
   set A := |sm * (s0 + θ)| + 1 with hA
   have hA0 : 0 < A := by positivity
   have hθs : 0 < θ * (sm - ρ * tm) := mul_pos hθ hsmρ
@@ -130,16 +130,16 @@ theorem rd_limit_cert0 {sm tm sf tf s1 t1 s2 t2 ρ s0 : ℝ}
     rw [hMdef, mul_assoc]; exact div_mul_cancel₀ _ hθs.ne'
   refine ⟨θ, M, hθ, hM, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · have := le_abs_self (sm * (s0 + θ))
-    nlinarith
+    linarith only [hMθ, this]
   · rw [hDM]
-    exact add_pos (mul_pos hsm (by linarith)) (mul_pos (mul_pos hM (by linarith)) hsmρ)
-  · rw [hDM, hK, mul_zero, add_zero]; exact mul_pos (by linarith) (by linarith)
-  · rw [hK, mul_zero, add_zero]; exact mul_pos (by linarith) (by linarith)
-  · exact mul_pos (by linarith) hθ
-  · have := mul_pos (mul_pos (neg_pos.mpr hρneg) hM) hθ; linarith
-  · exact mul_pos (mul_pos (neg_pos.mpr hρneg) hM) (by linarith)
-  · exact mul_pos_of_neg_of_neg (mul_neg_of_neg_of_pos hρneg hM) (by linarith)
-  · exact mul_pos_of_neg_of_neg (mul_neg_of_neg_of_pos hρneg hM) (by linarith)
+    exact add_pos (mul_pos hsm (by linarith only [hθF])) (mul_pos (mul_pos hM (by linarith only [htm, hθ])) hsmρ)
+  · rw [hDM, hK, mul_zero, add_zero]; exact mul_pos (by linarith only [hmf]) (by linarith only [hθF])
+  · rw [hK, mul_zero, add_zero]; exact mul_pos (by linarith only [hmf]) (by linarith only [hθF])
+  · exact mul_pos (by linarith only [h12]) hθ
+  · have := mul_pos (mul_pos (neg_pos.mpr hρneg) hM) hθ; linarith only [this]
+  · exact mul_pos (mul_pos (neg_pos.mpr hρneg) hM) (by linarith only [ht1, hθ])
+  · exact mul_pos_of_neg_of_neg (mul_neg_of_neg_of_pos hρneg hM) (by linarith only [hθf])
+  · exact mul_pos_of_neg_of_neg (mul_neg_of_neg_of_pos hρneg hM) (by linarith only [hθ2])
 
 /-- **Theorem R from a certificate, frame-free** (as `isRupert_rd`, with the certificate `W1`–`W9`
 and points hidden at first order along the tilt toward `g_v` allowed). -/
@@ -232,7 +232,7 @@ theorem RdRim.toG {v m f gf gv e : ℝ³} (h : RdRim v m f gf gv e) : RdRimG v m
   obtain ⟨S, N, sm, tm, sf, tf, s1, t1, s2, t2, h, hF, cm, cf, cgf, cgv, hh, hsm, hmf, h12, htm,
     ht1, htf, ht2, hH2, hDv, hDf⟩ := h
   obtain ⟨ρ, hρ⟩ : ∃ ρ : ℝ, ρ * (t2 - t1) = s2 - s1 :=
-    ⟨(s2 - s1) / (t2 - t1), div_mul_cancel₀ _ (by linarith)⟩
+    ⟨(s2 - s1) / (t2 - t1), div_mul_cancel₀ _ (by linarith only [ht1, ht2])⟩
   obtain ⟨θ, M', hθ, hM', W1, W2, W3, W4, W5, W6, W7, W8, W9⟩ :=
     rd_limit_cert (s0 := s1 - ρ * t1) hsm hmf h12 htm ht1 htf ht2 hH2 hDv hDf hρ rfl
   exact ⟨S, N, sm, tm, sf, tf, s1, t1, s2, t2, h, ρ, θ, M', hF, cm, cf, cgf, cgv, hh, hsm, hmf,
@@ -342,7 +342,7 @@ theorem rdRimG0_of_H {v m f gf gv w : ℝ³} {s δ : ℝ}
     have hpos : 0 < L * L * (⟪f - v, S⟫ * (⟪gv - v, N⟫ * ⟪gv - v, N⟫)) :=
       mul_pos (mul_pos hL hL) (mul_pos hfS (mul_pos_of_neg_of_neg hgvN hgvN))
     have := pos_of_mul_pos_right horient hpos.le
-    linarith
+    linarith only [this]
   -- `K = 0` from the coplanarity of `m, f, g_f, g_v`
   have hK0 : (⟪f - v, T⟫ - ⟪m - v, T⟫) * (⟪gf - v, S⟫ - ⟪gv - v, S⟫) =
       (⟪gf - v, T⟫ - ⟪gv - v, T⟫) * (⟪f - v, S⟫ - ⟪m - v, S⟫) := by
@@ -360,23 +360,23 @@ theorem rdRimG0_of_H {v m f gf gv w : ℝ³} {s δ : ℝ}
         (⟪gf - v, T⟫ - ⟪gv - v, T⟫) * (⟪f - v, S⟫ - ⟪m - v, S⟫))) = 0 := by
       linear_combination -hC
     have h2 := (mul_eq_zero.mp ((mul_eq_zero.mp this).resolve_left hε0)).resolve_left hn0
-    linarith
+    linarith only [h2]
   -- the foot of the double normal
   have hDv : v + lam • (f - v) - (gv + mu • (gf - gv)) =
       lam • (f - v) - (gv - v) - mu • ((gf - v) - (gv - v)) := by module
   have hct : lam * ⟪f - v, T⟫ = ⟪gv - v, T⟫ + mu * (⟪gf - v, T⟫ - ⟪gv - v, T⟫) := by
     have := inner_foot hDv T
     rw [hTX, hD1, mul_zero] at this
-    linarith
+    linarith only [this]
   have hcs : lam * ⟪f - v, S⟫ = ⟪gv - v, S⟫ + mu * (⟪gf - v, S⟫ - ⟪gv - v, S⟫) := by
     have hpar2 := hF.inner_eq (v + lam • (f - v) - (gv + mu • (gf - gv))) (f - v)
     rw [hD2, νf, mul_zero, add_zero, hTX, hD1, mul_zero, zero_mul, add_zero] at hpar2
     have h0 : ⟪v + lam • (f - v) - (gv + mu • (gf - gv)), S⟫ = 0 :=
       (mul_eq_zero.mp hpar2.symm).resolve_right hfS.ne'
     rw [inner_foot hDv S] at h0
-    linarith
+    linarith only [h0]
   have hsmf : ⟪m - v, S⟫ < ⟪f - v, S⟫ := by
-    rw [smv]; have := mul_lt_mul_of_pos_right hs1 hfS; linarith
+    rw [smv]; have := mul_lt_mul_of_pos_right hs1 hfS; linarith only [this]
   have hsm0 : 0 < ⟪m - v, S⟫ := by rw [smv]; exact mul_pos hs0 hfS
   -- `D(f) > 0`: the foot is on the open chord, and (H4) fails
   have hX : ⟪f - v, S⟫ * (⟪gf - v, T⟫ - ⟪gv - v, T⟫) - ⟪f - v, T⟫ * (⟪gf - v, S⟫ - ⟪gv - v, S⟫) < 0 := by
@@ -384,8 +384,8 @@ theorem rdRimG0_of_H {v m f gf gv w : ℝ³} {s δ : ℝ}
         ⟪m - v, S⟫ * (⟪gf - v, T⟫ - ⟪gv - v, T⟫) - ⟪m - v, T⟫ * (⟪gf - v, S⟫ - ⟪gv - v, S⟫) := by
       linear_combination -hK0
     rw [e]
-    nlinarith [mul_pos hsm0 (by linarith : (0:ℝ) < ⟪gv - v, T⟫ - ⟪gf - v, T⟫),
-      mul_pos htm (by linarith : (0:ℝ) < ⟪gf - v, S⟫ - ⟪gv - v, S⟫)]
+    linarith only [mul_pos hsm0 (by linarith : (0:ℝ) < ⟪gv - v, T⟫ - ⟪gf - v, T⟫), mul_pos htm (by linarith : (0:ℝ) < ⟪gf - v, S⟫ - ⟪gv - v, S⟫), h12, ht1, ht2]
+
   have hDf : (⟪gf - v, T⟫ - ⟪gv - v, T⟫) * (⟪f - v, S⟫ - ⟪gv - v, S⟫) <
       (⟪gf - v, S⟫ - ⟪gv - v, S⟫) * (⟪f - v, T⟫ - ⟪gv - v, T⟫) := by
     have : (⟪gf - v, T⟫ - ⟪gv - v, T⟫) * (⟪f - v, S⟫ - ⟪gv - v, S⟫) -
@@ -393,9 +393,9 @@ theorem rdRimG0_of_H {v m f gf gv w : ℝ³} {s δ : ℝ}
         (1 - lam) * (⟪f - v, S⟫ * (⟪gf - v, T⟫ - ⟪gv - v, T⟫) -
           ⟪f - v, T⟫ * (⟪gf - v, S⟫ - ⟪gv - v, S⟫)) := by
       linear_combination (⟪gf - v, T⟫ - ⟪gv - v, T⟫) * hcs - (⟪gf - v, S⟫ - ⟪gv - v, S⟫) * hct
-    nlinarith [mul_neg_of_pos_of_neg (sub_pos.mpr hl1) hX]
+    linarith only [mul_neg_of_pos_of_neg (sub_pos.mpr hl1) hX, this]
   obtain ⟨ρ, hρ⟩ : ∃ ρ : ℝ, ρ * (⟪gf - v, T⟫ - ⟪gv - v, T⟫) = ⟪gf - v, S⟫ - ⟪gv - v, S⟫ :=
-    ⟨(⟪gf - v, S⟫ - ⟪gv - v, S⟫) / (⟪gf - v, T⟫ - ⟪gv - v, T⟫), div_mul_cancel₀ _ (by linarith)⟩
+    ⟨(⟪gf - v, S⟫ - ⟪gv - v, S⟫) / (⟪gf - v, T⟫ - ⟪gv - v, T⟫), div_mul_cancel₀ _ (by linarith only [ht1, ht2])⟩
   obtain ⟨θ, M', hθ, hM', W1, W2, W3, W4, W5, W6, W7, W8, W9⟩ :=
     rd_limit_cert0 (s0 := ⟪gv - v, S⟫ - ρ * ⟪gv - v, T⟫) hsm0 hsmf h12 htm ht1 htf ht2 hK0 hDf
       hρ rfl

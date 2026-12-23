@@ -1,9 +1,9 @@
 module
 
-public import Minimality.RobustCycVec
-public import Minimality.ZModLemmas
-public import Minimality.CaseC18Sp
 public import Minimality.CaseC09Rims
+public import Minimality.CaseC18Sp
+public import Minimality.CaseC18Vertex
+public import Minimality.RobustCycVec
 
 @[expose] public section
 

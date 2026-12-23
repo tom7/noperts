@@ -1,6 +1,6 @@
 module
 
-public import Mathlib
+public import MathlibSubset
 public import Minimality.A118core
 
 @[expose] public section

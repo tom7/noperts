@@ -351,20 +351,10 @@ theorem rows0143 (N : NF29 x) (hN : IsNopert (univ.image x)) (hb0 : 0 < N.b0) {v
 
 /-! ### Inner products in the corner frame `U = x3 - x6`, `B = x4 - x6`, `C = x5 - x6` -/
 
-theorem inner3 (U B C : ℝ³) (a b c u q r : ℝ) : ⟪a • U + b • B + c • C, u • U + q • B + r • C⟫ =
-    a * u * ⟪U, U⟫ + b * q * ⟪B, B⟫ + c * r * ⟪C, C⟫ + (a * q + b * u) * ⟪U, B⟫ + (a * r + c * u) * ⟪U, C⟫ +
-      (b * r + c * q) * ⟪B, C⟫ := by
-  simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right]
-  rw [real_inner_comm U B, real_inner_comm U C, real_inner_comm B C]; ring
-
 theorem facet_lt {N : NF29 x} {t : Fin 9} {i j : Fin 7} (hi : i ∉ s0x_S29 t) (hj : j ∈ s0x_S29 t) :
     ⟪(s0x_fac29 N.facets).N t, x i - x j⟫ < 0 := by
   rw [(s0x_fac29 N.facets).inner_sub, (s0x_fac29 N.facets).zero t j hj]
   linarith [(s0x_fac29 N.facets).neg t i hi]
-theorem facet_gt {N : NF29 x} {t : Fin 9} {i j : Fin 7} (hi : i ∈ s0x_S29 t) (hj : j ∉ s0x_S29 t) :
-    0 < ⟪(s0x_fac29 N.facets).N t, x i - x j⟫ := by
-  rw [(s0x_fac29 N.facets).inner_sub, (s0x_fac29 N.facets).zero t i hi]
-  linarith [(s0x_fac29 N.facets).neg t j hj]
 
 /-! ### Region theorem 1: the views 015/356 and 035/234
 

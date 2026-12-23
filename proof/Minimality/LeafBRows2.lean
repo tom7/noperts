@@ -1,9 +1,8 @@
 module
 
+public import MathlibSubset
 public import Minimality.LeafBFoot
 public import Minimality.LeafBP0
-public import Minimality.LeafBP4c
-public import Minimality.LeafBB2
 
 @[expose] public section
 
@@ -16,16 +15,12 @@ open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimali
   Minimality.T24.Kenobi Minimality.LexCell Minimality.H24K.SAT Minimality.B17 Minimality.Res236K
 open Minimality.TailK2Close Minimality.CoverOB1 Minimality.FootView126 Minimality.T24.TailCerts
   Minimality.T24.Corner Minimality.Frame Minimality.FootView012 Minimality.A635 Minimality.T24.ViewGen
-  Minimality.C2E36 Minimality.A66 Minimality.LeafB.B2
+  Minimality.C2E36 Minimality.A66
 
 variable {x : Fin 7 → ℝ³}
 
 /-- Astra's `n = p (1 + w) = p + K`. -/
 noncomputable abbrev nF (x : Fin 7 → ℝ³) : ℝ := oblX0 x 3 * (1 + omega3 x)
-
-/-- Astra's `l = n f / C5`, `C5 = e + f - (1 - d)`. -/
-noncomputable def lF (x : Fin 7 → ℝ³) : ℝ :=
-  nF x * oblX6 x 5 / (oblX2 x 5 + oblX6 x 5 - (1 - oblX0 x 5))
 
 theorem n_eq (F : S0xFac 9 s0x_S24 x) : nF x = oblX0 x 3 + (oblX2 x 3 + oblX6 x 3 - 1) := by
   have := omega3_mul_X0 F; unfold nF; linear_combination this

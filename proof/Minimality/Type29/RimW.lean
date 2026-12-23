@@ -1,5 +1,8 @@
 module
 
+public import MathlibSubset
+public import Minimality.Type29.CertTree
+public import Minimality.Type29.Edge34C
 public import Minimality.Type29.Triangle
 
 /-!
@@ -26,7 +29,7 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
 open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
-open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.ArcView
+open Minimality.H29.RimCerts
 
 namespace Minimality.H29.RimW
 open Minimality.H29.Edge34 Minimality.H29.RimCerts12
@@ -183,40 +186,6 @@ theorem row12_C (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb
     · left; simp [rimSgn, ffp]; linarith
     · left; simp [rimSgn, ffp]; linarith
     · right; constructor <;> simp [rimSgn, ffp] <;> linarith
-
-/-- **`z2 < z1` at a view `u1 B + u2 C`, `u1 > 0 ≥ u2`**, from `z1 ≤ z2` at `C` and `OB6`, when `t (k - c) ≤ (1 - s) e`. -/
-theorem z12 (N : NF29 x) (hOB : OB6 x) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
-    (hC : ⟪x 1 - x 2, x 5 - x 6⟫ ≤ 0) (hbe : 0 < s * k - (1 - t) * c - s * e) (hga : t * (k - c) ≤ (1 - s) * e) {w0 w1 : ℝ}
-    (h8 : 0 < ffp a b h c e k s t w0 w1 0 8) (h7 : ffp a b h c e k s t w0 w1 0 7 ≤ 0) : ⟪x 1, Y N w0 w1 0⟫ < ⟪x 2, Y N w0 w1 0⟫ := by
-  have hsg : 0 < s + t - 1 := by linarith [H.hst]
-  have hB : 0 < ⟪x 4 - x 6, x 4 - x 6⟫ := real_inner_self_pos.2 (sub_ne_zero.2 (N.inj.ne (by decide)))
-  have hY := frame_Y N L w0 w1 0
-  rw [mul_zero, zero_smul, zero_add] at hY
-  have h12 : (s + t - 1) • (x 1 - x 2) = -(((s + t - 1) * k) • (x 3 - x 6)) + (s * k - (1 - t) * c - s * e) • (x 4 - x 6) +
-      (t * (k - c) - (1 - s) * e) • (x 5 - x 6) := by
-    have h6 : x 6 - x 1 = s • (x 4 - x 1) + t • (x 5 - x 1) := by rw [L.hs, L.ht]; nf29_vec N
-    have h2 : x 2 - x 1 = (-c) • (x 4 - x 1) + (-e) • (x 5 - x 1) + k • (x 3 - x 1) := by simpa [rimCpt] using coord N L 2
-    rw [show x 1 - x 2 = -(x 2 - x 1) by abel, h2, show x 3 - x 6 = (x 3 - x 1) - (x 6 - x 1) by abel,
-      show x 4 - x 6 = (x 4 - x 1) - (x 6 - x 1) by abel, show x 5 - x 6 = (x 5 - x 1) - (x 6 - x 1) by abel, h6]
-    module
-  have p0 : 0 < ⟪(s + t - 1) • (x 1 - x 2), x 4 - x 6⟫ := by
-    rw [h12, inner_add_left, inner_add_left, inner_neg_left, real_inner_smul_left, real_inner_smul_left, real_inner_smul_left,
-      real_inner_comm (x 4 - x 6) (x 5 - x 6)]
-    have q1 := mul_nonneg (mul_pos hsg H.hk).le (neg_nonneg.2 hOB.1)
-    have q2 := mul_pos hbe hB
-    have q3 := mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.2 hga) hOB.2.2
-    linarith
-  rw [real_inner_smul_left] at p0
-  have p1 : 0 < ⟪x 1 - x 2, x 4 - x 6⟫ := (mul_pos_iff_of_pos_left hsg).1 p0
-  have e1 : (s + t - 1) * ⟪x 1 - x 2, Y N w0 w1 0⟫ =
-      -(ffp a b h c e k s t w0 w1 0 8 * ⟪x 1 - x 2, x 4 - x 6⟫ + ffp a b h c e k s t w0 w1 0 7 * ⟪x 1 - x 2, x 5 - x 6⟫) := by
-    rw [← real_inner_smul_right, hY, inner_neg_right, inner_add_right, real_inner_smul_right, real_inner_smul_right]
-  have p2 := mul_pos h8 p1
-  have p3 := mul_nonneg_of_nonpos_of_nonpos h7 hC
-  by_contra hcon
-  push Not at hcon
-  have p4 : 0 ≤ ⟪x 1 - x 2, Y N w0 w1 0⟫ := by rw [inner_sub_left]; linarith
-  linarith [mul_nonneg hsg.le p4]
 
 /-- The rows 0, 1 and 0, 2 of the rim 0142 at the line of the facets 015 and 023, `p = -F1 x F2`. -/
 theorem rows_p (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}

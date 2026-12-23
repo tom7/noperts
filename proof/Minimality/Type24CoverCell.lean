@@ -1,8 +1,9 @@
 module
 
-public import Minimality.Type24CoverOB1
-public import Mathlib
+public import MathlibSubset
+public import Minimality.CornerEQCert
 public import Minimality.OB1DualCone
+public import Minimality.Type24CoverOB1
 
 /-!
 # OB1 cover certificates on shape cells, and the lex (tie) form
@@ -49,41 +50,6 @@ open Minimality.RimCell Minimality.Frame Minimality.CornerEQ Minimality.CoverOB1
 
 variable {n : ℕ}
 
-/-- **PIV leaf with polynomial obligations.**  Rim cycle `cyc` of vertex indices; all membership
-conditions are determinant signs in the frame coordinates `Y = frameY x v p q r` (polynomial in the
-shape): weak at `ρ`, `σ`, strict at the witnesses `q0`, `s0`. -/
-theorem pivLeaf_poly (x : Fin n → ℝ³) (v p q r : Fin n) (hE : (frameE x v p q r).det ≠ 0)
-    (hinj : Function.Injective x) {k : ℕ} [NeZero k] (hk : 3 ≤ k) (cyc : ZMod k → Fin n)
-    (hcyc : Function.Injective cyc) (ρ σ q0 s0 : Fin 3 → ℝ)
-    (hρ : ∀ i : ZMod k, ∀ w : Fin n, w ≠ cyc i → w ≠ cyc (i + 1) →
-      0 ≤ (Matrix.of ![frameY x v p q r (cyc (i + 1)) - frameY x v p q r (cyc i),
-        frameY x v p q r w - frameY x v p q r (cyc i), ρ]).det)
-    (hq0 : ∀ i : ZMod k, ∀ w : Fin n, w ≠ cyc i → w ≠ cyc (i + 1) →
-      0 < (Matrix.of ![frameY x v p q r (cyc (i + 1)) - frameY x v p q r (cyc i),
-        frameY x v p q r w - frameY x v p q r (cyc i), q0]).det)
-    (hσ : ∀ i : ZMod k, 0 ≤ omega σ (frameY x v p q r (cyc (i + 1)) - frameY x v p q r (cyc i))
-      (frameY x v p q r (cyc (i + 2)) - frameY x v p q r (cyc i)))
-    (hs0 : ∀ i : ZMod k, 0 < omega s0 (frameY x v p q r (cyc (i + 1)) - frameY x v p q r (cyc i))
-      (frameY x v p q r (cyc (i + 2)) - frameY x v p q r (cyc i)))
-    (h : 0 < pairG (frameGram x v p q r) (pivC ρ σ)) : IsRupert (univ.image x) := by
-  set Y := frameY x v p q r with hYdef
-  have hY : Function.Injective Y := fun i j hij => by
-    apply hinj
-    rw [frame_eq x v p q r hE i, frame_eq x v p q r hE j]
-    simp only [hYdef] at hij
-    rw [hij]
-  have hne : ∀ (w c : Fin n), Y w ≠ Y c → w ≠ c := fun w c h e => h (by rw [e])
-  refine pivLeaf_frame x v p q r hE hk (Y ∘ cyc) (hY.comp hcyc)
-    (fun i => mem_image.2 ⟨cyc i, mem_univ _, rfl⟩) ?_ ?_ h
-  · refine CornerEQ.mem_closure_cellSet (q₀ := q0) ?_ ?_
-    · intro i u hu h1 h2
-      obtain ⟨w, -, rfl⟩ := mem_image.1 hu
-      exact hq0 i w (hne _ _ h1) (hne _ _ h2)
-    · intro i u hu h1 h2
-      obtain ⟨w, -, rfl⟩ := mem_image.1 hu
-      exact hρ i w (hne _ _ h1) (hne _ _ h2)
-  · exact CornerEQ.mem_closure_convSet (q₀ := s0) (fun i => hs0 i) (fun i => hσ i)
-
 /-! ### The cell form of the cover theorem -/
 
 /-! ### The lex (tie) form -/
@@ -127,12 +93,6 @@ theorem pairG_sum2 {κ : Type*} [Fintype κ] (T : κ → Type*) [∀ j, Fintype 
 
 /-- symmetrized row `(u wᵀ + w uᵀ) / 2` -/
 noncomputable def symOuter (u w : Fin 3 → ℝ) (a b : Fin 3) : ℝ := (u a * w b + u b * w a) / 2
-
-/-- at a symmetric `G` the symmetrized row has the same pairing as `outerM u w` -/
-theorem pairG_symOuter (G : Fin 3 → Fin 3 → ℝ) (hsymm : ∀ a b, G a b = G b a) (u w : Fin 3 → ℝ) :
-    pairG G (symOuter u w) = pairG G (outerM u w) := by
-  simp only [pairG, symOuter, outerM, Fin.sum_univ_three, hsymm 1 0, hsymm 2 0, hsymm 2 1]
-  ring
 
 /-- **OB1 cover theorem, lex form.**  Instance rows are lex vectors `M j o l` (`l < L` levels); a leaf
 needs every row of the instance lex positive.  For every choice `e` of a failing row per instance and

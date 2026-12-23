@@ -1,6 +1,8 @@
 module
 
-public import Minimality.TriShadow
+public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Minimality.SixClass
 
 @[expose] public section
 

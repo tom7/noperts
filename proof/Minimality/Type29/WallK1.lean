@@ -1,9 +1,7 @@
 module
 
-public import Minimality.Type29.CoreRows
-public import Minimality.Type29.WallA185
+public import MathlibSubset
 public import Minimality.Type29.WallNeedle
-public import Minimality.Type29.WallAK
 public import Minimality.Type29.WallQuadRow
 
 /-!
@@ -24,7 +22,7 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
 open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
-open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.ArcView
+open Minimality.H29.RimCerts
 open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.RimH Minimality.EdgeTie
 open Minimality.H29.Transport Minimality.SVC Minimality.SVCC Minimality.LexCell
 
@@ -992,15 +990,6 @@ lemma k1_eq29_step {ε ε0 cA cL cR : ℝ}
   linarith only [h1, h29]
 
 /-! ## Step 4: `WallK1N` and `wallK1_of` (`A198` §2c) -/
-
-/-- **`WallK1N`** (`HT505a`, `A198` §2): on the main side, off the two ties, `N.h2 < 1`. -/
-def WallK1N {x : Fin 7 → ℝ³} (N : NF29 x) : Prop :=
-  1 < N.s →
-  -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 →
-  -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-  N.t * -N.a2 ≠ N.s * -N.b2 →
-  (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
-    N.h2 < 1
 
 private lemma of_mu_from_ck (I : Fin 7 → ℝ) {a l w y ε lam1 lam_WN u_g c_k N_ D_ N_WN D_WN : ℝ}
     (hIub : ∀ i, I i ≤ (1 / u_g) * (c_k * y + ε + lam1 / a))

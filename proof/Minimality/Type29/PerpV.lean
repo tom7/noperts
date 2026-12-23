@@ -1,8 +1,10 @@
 module
 
-public import Minimality.Type29.WallGN
-public import Minimality.Type29.Transport
+public import Minimality.SVCLex
+public import MathlibSubset
+public import Minimality.Type29.ChamberGA
 public import Minimality.Type29.EndgameTie
+public import Minimality.Type29.WallGN
 
 /-!
 # Type 29: Perpendicular rows `(4)`, `(5)`, `(7)` from Astra `A186` §1 (`HT486a` (b))
@@ -30,7 +32,7 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
 open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
-open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.ArcView
+open Minimality.H29.RimCerts
 open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.RimH Minimality.EdgeTie
 open Minimality.H29.Transport Minimality.SVC Minimality.SVCC Minimality.LexCell
 
@@ -43,21 +45,6 @@ def WallPerpVNT (N : NF29 x) : Prop :=
   1 < N.s →
   -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 →
   -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-  (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
-    let YY := ⟪x 5 - x 1, x 5 - x 1⟫
-    let z := ⟪x 0 - x 1, x 5 - x 1⟫ / YY
-    let V := (1 / N.h0) • ((x 0 - x 1) - z • (x 5 - x 1))
-    ⟪x 4 - x 1, V⟫ < 0 ∧
-    -N.a0 * N.h0 * (-⟪x 4 - x 1, V⟫) ≤ (1 - z) * (N.b0 * YY - -N.a0 * ⟪x 4 - x 1, x 5 - x 1⟫) ∧
-    ⟪x 3 - x 1, V⟫ ≤ 0 ∧
-    -N.a0 * ⟪x 3 - x 1, x 5 - x 1⟫ ≤ N.b0 * YY
-
-/-- **`WallPerpVN`**: equations `(4)`, `(5)`, `(7)` of Astra `A186` §1. -/
-def WallPerpVN (N : NF29 x) : Prop :=
-  1 < N.s →
-  -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 →
-  -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-  N.t * -N.a2 ≠ N.s * -N.b2 →
   (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
     let YY := ⟪x 5 - x 1, x 5 - x 1⟫
     let z := ⟪x 0 - x 1, x 5 - x 1⟫ / YY
@@ -1077,29 +1064,5 @@ theorem wallPerpV_ofT (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDo
       WallGN.wallGN_signs N hN hD.hOB hD.ha2 hD.hb0 L H hG hLpos hq hJ' hUC hhs
     exact hahs'
   exact perpVT N hN hD.hOB L H hs ht h1 hhk hha hg hHM hordS hLpos hF8 hm1 hKh hGpos hJ' hahs hCP hYP hCY hUY hYT hQP
-
-/-- **`wallPerpV_of`**: proves `WallPerpVN` from `Q58` antecedents. -/
-theorem wallPerpV_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
-    (ht : N.t < 1)
-    (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) (hGA : ChamberGA.WallGAN N)
-    (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      (1 - N.t) * (N.h2 * -N.a0 - N.h0 * -N.a2) < N.s * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0)))
-    (hCK : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → N.h2 ≤ -N.a2)
-    (hH4 : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      N.h0 * (1 + -N.a2) ≤ N.h2 * -N.a0)
-    (hU : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      0 ≤ (1 - N.t) * (-N.a0 * (1 + -N.a2 - N.h2)) + N.s * (-N.b2 * (-N.a0 - N.h0) - N.h0 * (1 + -N.a2 - N.h2)))
-    (hM : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      N.t * -N.a2 ≠ N.s * -N.b2 →
-      (-N.a0 - N.h0) * -N.b2 ≤ (1 - N.b0) * (1 + -N.a2 - N.h2))
-    (hK2S : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      N.t * -N.a2 ≠ N.s * -N.b2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
-      N.h0 < N.h2 * -N.a0 - N.h0 * -N.a2 ∧
-        (N.h2 < 1 → N.h2 * N.b0 + N.h0 * -N.b2 < N.h2 * -N.a0 - N.h0 * -N.a2 ∧ -N.a2 < -N.a0 ∧
-          N.h0 * (N.h0 * -N.a2 + -N.a0 * (1 - N.h2)) < N.h2 * (-N.a0 - N.h0) * (N.h2 * -N.a0 - N.h0 * -N.a2))) :
-    WallPerpVN N := by
-  intro hs hq hJ htcse hm1ne
-  exact wallPerpV_ofT N hN hD ht hMH hA hGA hOS hCK hH4 hU (fun h1 h2 h3 => hM h1 h2 h3 htcse)
-    (fun h1 h2 h3 => hK2S h1 h2 h3 htcse) hs hq hJ hm1ne
 
 end Minimality.H29.PerpV

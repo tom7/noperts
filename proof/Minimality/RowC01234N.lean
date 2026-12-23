@@ -1,8 +1,8 @@
 module
 
-public import Minimality.TailALFlip
+public import MathlibSubset
 public import Minimality.K02General
-public import Minimality.TailLam2Neg
+public import Minimality.TailALFlip
 
 @[expose] public section
 

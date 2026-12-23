@@ -39,8 +39,8 @@ theorem dot_zero_of_parallel₀ {p0 p1 p2 q0 q1 q2 u0 u1 u2 w0 w1 w2 d0 d1 d2 : 
   -- q ∥ m and m0 ≠ 0 force q0 ≠ 0
   have hq0 : q0 ≠ 0 := by
     intro h0
-    have h1 : q1 * m0 = 0 := by rw [h0] at b01; linarith
-    have h2 : q2 * m0 = 0 := by rw [h0] at b20; linarith
+    have h1 : q1 * m0 = 0 := by rw [h0] at b01; linarith only [b01]
+    have h2 : q2 * m0 = 0 := by rw [h0] at b20; linarith only [b20]
     have h1' := (mul_eq_zero.mp h1).resolve_right hm
     have h2' := (mul_eq_zero.mp h2).resolve_right hm
     rcases hq with h | h | h <;> exact h (by assumption)
@@ -67,20 +67,20 @@ theorem dot_zero_of_parallel {p0 p1 p2 q0 q1 q2 u0 u1 u2 w0 w1 w2 d0 d1 d2 : ℝ
   · -- rotate coordinates 1 → 0
     have := dot_zero_of_parallel₀ (p0 := p1) (p1 := p2) (p2 := p0) (q0 := q1) (q1 := q2) (q2 := q0)
       (u0 := u1) (u1 := u2) (u2 := u0) (w0 := w1) (w1 := w2) (w2 := w0) (d0 := d1) (d1 := d2)
-      (d2 := d0) (by linarith) (by linarith) (by linarith) (by linarith) h
+      (d2 := d0) (by linarith only [pu]) (by linarith only [pw]) (by linarith only [qu]) (by linarith only [qw]) h
       (by rcases hq with h' | h' | h'
           · exact Or.inr (Or.inr h')
           · exact Or.inl h'
-          · exact Or.inr (Or.inl h')) (by linarith)
-    linarith
+          · exact Or.inr (Or.inl h')) (by linarith only [qd])
+    linarith only [this]
   · have := dot_zero_of_parallel₀ (p0 := p2) (p1 := p0) (p2 := p1) (q0 := q2) (q1 := q0) (q2 := q1)
       (u0 := u2) (u1 := u0) (u2 := u1) (w0 := w2) (w1 := w0) (w2 := w1) (d0 := d2) (d1 := d0)
-      (d2 := d1) (by linarith) (by linarith) (by linarith) (by linarith) h
+      (d2 := d1) (by linarith only [pu]) (by linarith only [pw]) (by linarith only [qu]) (by linarith only [qw]) h
       (by rcases hq with h' | h' | h'
           · exact Or.inr (Or.inl h')
           · exact Or.inr (Or.inr h')
-          · exact Or.inl h') (by linarith)
-    linarith
+          · exact Or.inl h') (by linarith only [qd])
+    linarith only [this]
 
 /-- Two affine functions on `ℝ³` vanishing on three non-collinear points `a, b, c`
 (with `f2` not constant) vanish together: `f2 y = 0 → f1 y = 0`. -/
@@ -103,7 +103,7 @@ theorem affine_zero_of_zero_three (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ) {a b c y z : �
     · simp [cross]; linear_combination h.2.2
   have hq : q0 ≠ 0 ∨ q1 ≠ 0 ∨ q2 ≠ 0 := by
     by_contra h; push Not at h; obtain ⟨h0, h1, h2⟩ := h
-    apply h2z; rw [h0, h1, h2] at h2a ⊢; linarith
+    apply h2z; rw [h0, h1, h2] at h2a ⊢; linarith only [h2a]
   have := dot_zero_of_parallel (p0 := p0) (p1 := p1) (p2 := p2) (q0 := q0) (q1 := q1) (q2 := q2)
     (d0 := y 0 - a 0) (d1 := y 1 - a 1) (d2 := y 2 - a 2)
     (by linear_combination h1b - h1a) (by linear_combination h1c - h1a)
@@ -122,19 +122,19 @@ theorem exists_smul_of_cross_eq_zero {a b c : ℝ³} (hab : a ≠ b)
   by_cases h0 : b 0 - a 0 = 0
   · by_cases h1 : b 1 - a 1 = 0
     · have h2 : b 2 - a 2 ≠ 0 := by
-        intro h2; apply hba; ext i; fin_cases i <;> simp <;> linarith
+        intro h2; apply hba; ext i; fin_cases i <;> simp <;> linarith only [h0, h1, h2]
       refine ⟨(c 2 - a 2) / (b 2 - a 2), ?_⟩
       ext i; fin_cases i <;> simp <;> field_simp
-      · rw [h0] at c1 ⊢; nlinarith [c1]
-      · rw [h1] at c0 ⊢; nlinarith [c0]
+      · rw [h0] at c1 ⊢; linarith only [c1]
+      · rw [h1] at c0 ⊢; linarith only [c0]
     · refine ⟨(c 1 - a 1) / (b 1 - a 1), ?_⟩
       ext i; fin_cases i <;> simp <;> field_simp
-      · nlinarith [c2]
-      · nlinarith [c0]
+      · linarith only [c2]
+      · linarith only [c0]
   · refine ⟨(c 0 - a 0) / (b 0 - a 0), ?_⟩
     ext i; fin_cases i <;> simp <;> field_simp
-    · nlinarith [c2]
-    · nlinarith [c1]
+    · linarith only [c2]
+    · linarith only [c1]
 
 /-- Three distinct collinear points: one lies on the segment of the other two. -/
 theorem mem_segment_of_cross_eq_zero {a b c : ℝ³} (hab : a ≠ b)
@@ -145,18 +145,18 @@ theorem mem_segment_of_cross_eq_zero {a b c : ℝ³} (hab : a ≠ b)
   rcases le_or_gt 0 t with h0 | h0
   · rcases le_or_gt t 1 with h1 | h1
     · left
-      refine ⟨1 - t, t, by linarith, h0, by ring, ?_⟩
+      refine ⟨1 - t, t, by linarith only [h1], h0, by ring, ?_⟩
       rw [hc]; ext i; simp; ring
     · right; left
       refine ⟨1 - 1 / t, 1 / t, ?_, ?_, by ring, ?_⟩
-      · rw [sub_nonneg, div_le_one (by linarith)]; linarith
+      · rw [sub_nonneg, div_le_one (by linarith only [h1])]; linarith only [h1]
       · positivity
       · rw [hc]; ext i; simp; field_simp; ring
   · right; right
-    have h1t : 1 - t ≠ 0 := (by linarith : (0 : ℝ) < 1 - t).ne'
+    have h1t : 1 - t ≠ 0 := (by linarith only [h0] : (0 : ℝ) < 1 - t).ne'
     refine ⟨1 / (1 - t), -t / (1 - t), ?_, ?_, ?_, ?_⟩
-    · apply div_nonneg <;> linarith
-    · apply div_nonneg <;> linarith
+    · apply div_nonneg <;> linarith only [h0]
+    · apply div_nonneg <;> linarith only [h0]
     · field_simp; ring
     · rw [hc]; ext i; simp; field_simp; ring
 
@@ -226,13 +226,13 @@ theorem exists_affine_repr (f : ℝ³ →ᵃ[ℝ] ℝ) {x0 x1 x2 x3 z : ℝ³}
   have hmm : m 0 * m 0 + m 1 * m 1 + m 2 * m 2 ≠ 0 := by
     intro h; apply hm
     have a := mul_self_nonneg (m 0); have b := mul_self_nonneg (m 1); have c := mul_self_nonneg (m 2)
-    ext i; fin_cases i <;> simp <;> nlinarith
+    ext i; fin_cases i <;> simp <;> nlinarith only [h]
   -- m · d = 0: m and f's normal are both orthogonal to u and w
   obtain ⟨K, q0, q1, q2, e⟩ := affine_xyz f
   rw [e] at h0 h1 h2 h3 hz
   have hq : q0 ≠ 0 ∨ q1 ≠ 0 ∨ q2 ≠ 0 := by
     by_contra h; push Not at h; obtain ⟨a, b, c⟩ := h
-    apply hz; rw [a, b, c] at h0 ⊢; linarith
+    apply hz; rw [a, b, c] at h0 ⊢; linarith only [h0]
   have hmd : m 0 * d 0 + m 1 * d 1 + m 2 * d 2 = 0 := by
     refine dot_zero_of_parallel (q0 := q0) (q1 := q1) (q2 := q2) (u0 := u 0) (u1 := u 1) (u2 := u 2)
       (w0 := w 0) (w1 := w 1) (w2 := w 2) ?_ ?_ ?_ ?_ hm' hq ?_
@@ -260,7 +260,7 @@ theorem exists_affine_repr (f : ℝ³ →ᵃ[ℝ] ℝ) {x0 x1 x2 x3 z : ℝ³}
   have hdi : d i = (((cross d w) 0 * m 0 + (cross d w) 1 * m 1 + (cross d w) 2 * m 2) * u i +
       ((cross u d) 0 * m 0 + (cross u d) 1 * m 1 + (cross u d) 2 * m 2) * w i) /
       (m 0 * m 0 + m 1 * m 1 + m 2 * m 2) := by
-    rw [eq_div_iff hmm]; linarith
+    rw [eq_div_iff hmm]; linarith only [this]
   rw [hdi]; ring
 
 /-- An affine function at an affine combination. -/
@@ -278,7 +278,7 @@ theorem cross_ne_of_affine {g : ℝ³ →ᵃ[ℝ] ℝ} {x0 x1 x2 : ℝ³} (h01 :
   have hx2 : x2 = x0 + t • (x1 - x0) + (0 : ℝ) • (x2 - x0) := by rw [← ht]; simp
   have := affine_at_comb g x0 x1 x2 t 0
   rw [← hx2, g0, g1] at this
-  exact g2 (by linarith)
+  exact g2 (by linarith only [this])
 
 /-- **No three sides at one vertex.** In a quadrilateral facet `x0 x1 x2 x3`
 (an affine `f` vanishing there, nonconstant), the pairs `x0x1`, `x0x2`, `x0x3`
@@ -289,7 +289,7 @@ theorem not_three_sides_at_vertex {f g1 g2 g3 : ℝ³ →ᵃ[ℝ] ℝ} {x0 x1 x2
     (a0 : g1 x0 = 0) (a1 : g1 x1 = 0) (a2 : g1 x2 < 0) (a3 : g1 x3 < 0)
     (b0 : g2 x0 = 0) (b2 : g2 x2 = 0) (b1 : g2 x1 < 0) (b3 : g2 x3 < 0)
     (c0 : g3 x0 = 0) (c3 : g3 x3 = 0) (c1 : g3 x1 < 0) (c2 : g3 x2 < 0) : False := by
-  have h01 : x0 ≠ x1 := fun h => by rw [h] at b0; linarith
+  have h01 : x0 ≠ x1 := fun h => by rw [h] at b0; linarith only [b0, b1]
   obtain ⟨α, β, hx3⟩ := exists_affine_repr f (cross_ne_of_affine h01 a0 a1 a2.ne) f0 f1 f2 f3 fz
   have e1 := affine_at_comb g1 x0 x1 x2 α β
   have e2 := affine_at_comb g2 x0 x1 x2 α β
@@ -297,9 +297,9 @@ theorem not_three_sides_at_vertex {f g1 g2 g3 : ℝ³ →ᵃ[ℝ] ℝ} {x0 x1 x2
   rw [← hx3] at e1 e2 e3
   rw [a0, a1] at e1; rw [b0, b2] at e2; rw [c0, c3] at e3
   -- β > 0 from g1, α > 0 from g2, then g3 x3 < 0
-  have hβ : 0 < β := by nlinarith
-  have hα : 0 < α := by nlinarith
-  nlinarith [mul_pos hα (neg_pos.mpr c1), mul_pos hβ (neg_pos.mpr c2)]
+  have hβ : 0 < β := by nlinarith only [a2, a3, e1]
+  have hα : 0 < α := by nlinarith only [b1, b3, e2]
+  linarith only [mul_pos hα (neg_pos.mpr c1), mul_pos hβ (neg_pos.mpr c2), e3]
 
 /-- **No triangle of sides.** If `x0x1`, `x0x2`, `x1x2` are all sides of the
 quadrilateral facet `x0 x1 x2 x3` (cut out by facets `g1`, `g2`, `g3`), then
@@ -310,21 +310,21 @@ theorem mem_triangle_of_three_sides {f g1 g2 g3 : ℝ³ →ᵃ[ℝ] ℝ} {x0 x1 
     (b0 : g2 x0 = 0) (b2 : g2 x2 = 0) (b1 : g2 x1 < 0) (b3 : g2 x3 < 0)
     (c1 : g3 x1 = 0) (c2 : g3 x2 = 0) (c0 : g3 x0 < 0) (c3 : g3 x3 < 0) :
     x3 ∈ convexHull ℝ ({x0, x1, x2} : Set ℝ³) := by
-  have h01 : x0 ≠ x1 := fun h => by rw [h] at b0; linarith
+  have h01 : x0 ≠ x1 := fun h => by rw [h] at b0; linarith only [b0, b1]
   obtain ⟨α, β, hx3⟩ := exists_affine_repr f (cross_ne_of_affine h01 a0 a1 a2.ne) f0 f1 f2 f3 fz
   have e1 := affine_at_comb g1 x0 x1 x2 α β
   have e2 := affine_at_comb g2 x0 x1 x2 α β
   have e3 := affine_at_comb g3 x0 x1 x2 α β
   rw [← hx3] at e1 e2 e3
   rw [a0, a1] at e1; rw [b0, b2] at e2; rw [c1, c2] at e3
-  have hβ : 0 < β := by nlinarith
-  have hα : 0 < α := by nlinarith
-  have hγ : 0 < 1 - α - β := by nlinarith
+  have hβ : 0 < β := by nlinarith only [a2, a3, e1]
+  have hα : 0 < α := by nlinarith only [b1, b3, e2]
+  have hγ : 0 < 1 - α - β := by nlinarith only [c0, c3, e3]
   have hS := convex_convexHull ℝ ({x0, x1, x2} : Set ℝ³)
   have m0 : x0 ∈ convexHull ℝ ({x0, x1, x2} : Set ℝ³) := subset_convexHull ℝ _ (by simp)
   have m1 : x1 ∈ convexHull ℝ ({x0, x1, x2} : Set ℝ³) := subset_convexHull ℝ _ (by simp)
   have m2 : x2 ∈ convexHull ℝ ({x0, x1, x2} : Set ℝ³) := subset_convexHull ℝ _ (by simp)
-  have hab : 0 < α + β := by linarith
+  have hab : 0 < α + β := by linarith only [hα, hβ]
   have my := hS m1 m2 (div_pos hα hab).le (div_pos hβ hab).le (by field_simp)
   have mx := hS m0 my hγ.le hab.le (by ring)
   convert mx using 1
@@ -358,10 +358,97 @@ def IsType02Pattern (P1 P2 P3 P4 : Finset (Fin 7)) : Prop :=
 instance (P1 P2 P3 P4 : Finset (Fin 7)) : Decidable (IsType02Pattern P1 P2 P3 P4) := by
   unfold IsType02Pattern; infer_instance
 
+/-- The subset of `Fin 7` with bit mask `m`. -/
+private def ofMask (m : ℕ) : Finset (Fin 7) := Finset.univ.filter fun i => m.testBit i.val
+
+/-- The number of bits of `m < 128`: a table with three bits per mask. -/
+private def pop (m : ℕ) : ℕ :=
+  (0xfb5d6cd6cb23d6cb23b238dad6cb23b238dab238da8da691d6cb23b238dab238da8da691b238da8da6918da691691448 >>> (3 * m)) &&& 7
+
+/-- The masks of the 4-subsets. -/
+private def masks4 : List ℕ :=
+  [15, 23, 27, 29, 30, 39, 43, 45, 46, 51, 53, 54, 57, 58, 60, 71, 75, 77, 78, 83, 85, 86, 89, 90, 92, 99, 101, 102, 105, 106, 108, 113, 114, 116, 120]
+
+private def SidesM (x y z w : ℕ) : Prop :=
+  ¬ (pop (x &&& y) = 2 ∧ pop (x &&& z) = 2 ∧ pop (x &&& w) = 2 ∧
+    x &&& y ≠ x &&& z ∧ x &&& y ≠ x &&& w ∧ x &&& z ≠ x &&& w ∧
+    (x &&& y &&& z &&& w ≠ 0 ∨ pop ((x &&& y) ||| (x &&& z) ||| (x &&& w)) = 3))
+
+private instance (x y z w : ℕ) : Decidable (SidesM x y z w) := by unfold SidesM; infer_instance
+
 set_option maxRecDepth 100000 in
 set_option synthInstance.maxHeartbeats 2000000 in
 set_option synthInstance.maxSize 4096 in
-/-- **The classification**, decided by the kernel (about 15 s). -/
+private theorem classify_mask : ∀ b ∈ masks4, pop (15 &&& b) ≤ 2 →
+    ∀ c ∈ masks4, pop (15 &&& c) ≤ 2 → pop (b &&& c) ≤ 2 → b ≠ c →
+    ∀ d ∈ masks4, pop (15 &&& d) ≤ 2 → pop (b &&& d) ≤ 2 → pop (c &&& d) ≤ 2 → b ≠ d → c ≠ d →
+    SidesM 15 b c d → SidesM b 15 c d → SidesM c 15 b d → SidesM d 15 b c →
+    (IsType02Pattern (ofMask 15) (ofMask b) (ofMask c) (ofMask d) ∨
+     IsType02Pattern (ofMask 15) (ofMask c) (ofMask b) (ofMask d) ∨
+     IsType02Pattern (ofMask 15) (ofMask d) (ofMask b) (ofMask c) ∨
+     IsType02Pattern (ofMask b) (ofMask c) (ofMask 15) (ofMask d) ∨
+     IsType02Pattern (ofMask b) (ofMask d) (ofMask 15) (ofMask c) ∨
+     IsType02Pattern (ofMask c) (ofMask d) (ofMask 15) (ofMask b)) := by
+  decide +kernel
+
+private theorem card_mk : ∀ m < 128, (ofMask m).card = pop m := by
+  decide +kernel
+
+private theorem mem_masks4 : ∀ m < 128, pop m = 4 → m ∈ masks4 := by
+  decide +kernel
+
+private theorem masks4_lt : ∀ m ∈ masks4, m < 128 := by
+  decide +kernel
+
+private theorem ofMask_and (a b : ℕ) : ofMask a ∩ ofMask b = ofMask (a &&& b) := by
+  ext i; simp [ofMask, Nat.testBit_and]
+
+private theorem ofMask_or (a b : ℕ) : ofMask a ∪ ofMask b = ofMask (a ||| b) := by
+  ext i; simp [ofMask, Nat.testBit_or, Finset.filter_or]
+
+private theorem exists_mask (B : Finset (Fin 7)) (hB : B ∈ Finset.univ.powersetCard 4) :
+    ∃ b ∈ masks4, ofMask b = B := by
+  have hm : Nat.ofBits (fun i : Fin 7 => decide (i ∈ B)) < 128 := Nat.ofBits_lt_two_pow _
+  have e : ofMask (Nat.ofBits fun i : Fin 7 => decide (i ∈ B)) = B := by
+    ext i; simp [ofMask]
+  refine ⟨_, mem_masks4 _ hm ?_, e⟩
+  rw [← card_mk _ hm, e]
+  exact (Finset.mem_powersetCard.mp hB).2
+
+private theorem ofMask_inj {a b : ℕ} (ha : a < 128) (hb : b < 128) (h : ofMask a = ofMask b) :
+    a = b := by
+  refine Nat.eq_of_testBit_eq fun i => ?_
+  by_cases hi : i < 7
+  · have := Finset.ext_iff.mp h ⟨i, hi⟩
+    simp only [ofMask, Finset.mem_filter, Finset.mem_univ, true_and] at this
+    exact Bool.eq_iff_iff.mpr this
+  · have h7 : 128 ≤ 2 ^ i := Nat.pow_le_pow_right (by norm_num : 0 < 2) (by omega : 7 ≤ i)
+    rw [Nat.testBit_lt_two_pow (by omega), Nat.testBit_lt_two_pow (by omega)]
+
+private theorem sides_of_ofMask {x y z w : ℕ} (hx : x < 128)
+    (h : QuadSidesOK (ofMask x) (ofMask y) (ofMask z) (ofMask w)) : SidesM x y z w := by
+  intro ⟨h1, h2, h3, n1, n2, n3, hc⟩
+  apply h
+  have lt : ∀ t, x &&& t < 128 := fun t => Nat.lt_of_le_of_lt Nat.and_le_left hx
+  refine ⟨by rw [ofMask_and, card_mk _ (lt _)]; exact h1, by rw [ofMask_and, card_mk _ (lt _)]; exact h2,
+    by rw [ofMask_and, card_mk _ (lt _)]; exact h3, ?_, ?_, ?_, ?_⟩
+  · simp only [ofMask_and]; exact fun e => n1 (ofMask_inj (lt _) (lt _) e)
+  · simp only [ofMask_and]; exact fun e => n2 (ofMask_inj (lt _) (lt _) e)
+  · simp only [ofMask_and]; exact fun e => n3 (ofMask_inj (lt _) (lt _) e)
+  · have lt' : (x &&& y ||| x &&& z ||| x &&& w) < 128 :=
+      Nat.or_lt_two_pow (n := 7) (Nat.or_lt_two_pow (lt _) (lt _)) (lt _)
+    simp only [ofMask_and, ofMask_or, card_mk _ lt']
+    refine hc.imp_left fun hn => ?_
+    rw [Finset.nonempty_iff_ne_empty]
+    intro e
+    have h0 : ofMask 0 = ∅ := by simp [ofMask]
+    exact hn (ofMask_inj (Nat.lt_of_le_of_lt Nat.and_le_left
+      (Nat.lt_of_le_of_lt Nat.and_le_left (lt _))) (by norm_num) (e.trans h0.symm))
+
+set_option maxRecDepth 100000 in
+set_option synthInstance.maxHeartbeats 2000000 in
+set_option synthInstance.maxSize 4096 in
+/-- **The classification**, reduced to bit masks (`classify_mask`). -/
 theorem quad_facets_classify : ∀ B ∈ (Finset.univ : Finset (Fin 7)).powersetCard 4,
     ({0, 1, 2, 3} ∩ B).card ≤ 2 →
     ∀ C ∈ (Finset.univ : Finset (Fin 7)).powersetCard 4,
@@ -373,7 +460,22 @@ theorem quad_facets_classify : ∀ B ∈ (Finset.univ : Finset (Fin 7)).powerset
     (IsType02Pattern {0, 1, 2, 3} B C D ∨ IsType02Pattern {0, 1, 2, 3} C B D ∨
      IsType02Pattern {0, 1, 2, 3} D B C ∨ IsType02Pattern B C {0, 1, 2, 3} D ∨
      IsType02Pattern B D {0, 1, 2, 3} C ∨ IsType02Pattern C D {0, 1, 2, 3} B) := by
-  decide +kernel
+  intro B hB h0B C hC h0C hBC nBC D hD h0D hBD hCD nBD nCD s0 sB sC sD
+  obtain ⟨b, hb, rfl⟩ := exists_mask B hB
+  obtain ⟨c, hc, rfl⟩ := exists_mask C hC
+  obtain ⟨d, hd, rfl⟩ := exists_mask D hD
+  have h15 : ({0, 1, 2, 3} : Finset (Fin 7)) = ofMask 15 := by decide +kernel
+  rw [h15] at h0B h0C h0D s0 sB sC sD ⊢
+  have lt := masks4_lt
+  have l15 : ∀ m, 15 &&& m < 128 := fun m => Nat.lt_of_le_of_lt Nat.and_le_left (by norm_num)
+  have lb : ∀ m ∈ masks4, ∀ n, m &&& n < 128 := fun m hm n =>
+    Nat.lt_of_le_of_lt Nat.and_le_left (lt m hm)
+  rw [ofMask_and, card_mk _ (l15 _)] at h0B h0C h0D
+  rw [ofMask_and, card_mk _ (lb b hb _)] at hBC hBD
+  rw [ofMask_and, card_mk _ (lb c hc _)] at hCD
+  exact classify_mask b hb h0B c hc h0C hBC (fun e => nBC (by rw [e])) d hd h0D hBD hCD
+    (fun e => nBD (by rw [e])) (fun e => nCD (by rw [e])) (sides_of_ofMask (by norm_num) s0)
+    (sides_of_ofMask (lt b hb) sB) (sides_of_ofMask (lt c hc) sC) (sides_of_ofMask (lt d hd) sD)
 
 /-! ### From the geometry to `QuadSidesOK` -/
 
@@ -600,8 +702,8 @@ theorem isRupert_of_type02Pattern (e : Fin 7 → ℝ³) (he : Function.Injective
       · rw [hi, hj] at h0
         have : ⟪x 3 - x 4, x 4 - x 3⟫ = -⟪x 4 - x 3, x 4 - x 3⟫ := by
           rw [← inner_neg_left, neg_sub]
-        linarith
-      · rw [hi, hj] at h0; linarith
+        linarith only [h0, hn, this]
+      · rw [hi, hj] at h0; linarith only [h0, hn]
       · exact hij' (hi.trans hj.symm)
     · exact (hgen _ (mem j) _ (mem i) _ (mem 3) _ (mem 4) (xne j i (Ne.symm hne))
         (xne 3 4 (by decide)) hp).2 h0

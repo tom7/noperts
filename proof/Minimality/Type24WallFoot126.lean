@@ -52,18 +52,7 @@ theorem f4_rel (F : S0xFac 9 s0x_S24 x) : F.f 4 (x 2) - F.f 4 (x 1) = omega4 x *
     linear_combination -ev + F.f 4 (x 1) * e4
   exact sub_eq_zero.mp ((mul_eq_zero.mp h).resolve_left hb4.ne')
 
-theorem omega45_gt_one (hC : CbarIn x) : 1 < omega4 x * omega5 x := by
-  refine omega_prod_gt_one hC.2.1 hC.2.2.1 hC.1 ?_
-  have h := hC.2.2.2
-  unfold Delta24 at h
-  linarith [show omega4 x * omega5 x * omega3 x = omega3 x * omega4 x * omega5 x by ring]
-
 /-! ## The wall line of facet `126` -/
-
-private theorem ev_lin {A B : ℝ} (h : 0 < A) : ∀ᶠ η : ℝ in 𝓝[>] 0, 0 < A + η * B := by
-  have hc : Continuous (fun η : ℝ => A + η * B) := by fun_prop
-  have ht : Tendsto (fun η : ℝ => A + η * B) (𝓝 0) (𝓝 A) := by simpa using hc.tendsto 0
-  exact nhdsWithin_le_nhds (ht.eventually (lt_mem_nhds h))
 
 /-! ## The foot `r26` -/
 
@@ -74,16 +63,6 @@ noncomputable def r26 (x : Fin 7 → ℝ³) : ℝ :=
 
 /-! ## L2 = CW2: Lemma F4 on wall `126` (cells `0.5.2.6` above the window, `0.2.6.4` below it) -/
 
-/-- Rim `0.2.6.4` (vertices `1, 3, 5` hidden; the `π_24` twin of `0.5.2.6`). -/
-def c0264 : ZMod 4 → Fin 7 := ![0, 2, 6, 4]
-def U0264 : Finset (Fin 9) := {2, 3, 6, 7, 8}
-def Dn0264 : Finset (Fin 9) := {0, 1, 4, 5}
-
-theorem cyc0264 : S0xCycUD s0x_S24 c0264 U0264 Dn0264 := by decide
-
 /-! ## L3 = WF2: the window foot on wall `126` (pentagon `0.4.6.2.5`) -/
-
-private theorem zmod5_cases (B : ZMod 5) : B = 0 ∨ B = 1 ∨ B = 2 ∨ B = 3 ∨ B = 4 := by
-  revert B; decide
 
 end Minimality.T24.WallFoot126

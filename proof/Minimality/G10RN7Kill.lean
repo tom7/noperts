@@ -1,6 +1,7 @@
 module
 
-public import Minimality.G10RN7
+public import MathlibSubset
+public import Minimality.G10Core3
 public import Minimality.G13Corner8
 
 @[expose] public section
@@ -22,9 +23,8 @@ open Filter Topology
 open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimality.T24.SAT
   Minimality.T24.Sym Minimality.Frame Minimality.T24.TailCerts Minimality.TailK2Close
   Minimality.FootView012 Minimality.FootView012b Minimality.CoverOB1 Minimality.T24.Corner
-  Minimality.T24.Z0 Minimality.T24.ChamberAssembly Minimality.FootView126 Minimality.FootView025
-  Minimality.GlueChain Minimality.MuReciprocal Minimality.ChainAssembly Minimality.ChainTails
-  Minimality.ChainTails2 Minimality.ChainTails3 Minimality.ChainTails4 Minimality.ChainTails6
+  Minimality.T24.Z0 Minimality.T24.ChamberAssembly Minimality.FootView126 Minimality.FootView025 Minimality.MuReciprocal Minimality.ChainAssembly Minimality.ChainTails
+  Minimality.ChainTails2 Minimality.ChainTails3 Minimality.ChainTails4
   Minimality.ChainTails13 Minimality.ViewA Minimality.G13ViewA Minimality.G13ViewA2
   Minimality.G13Carbon Minimality.W7Circle Minimality.G13Generic Minimality.G13Kill
   Minimality.G13Assembly2 Minimality.G13Tie Minimality.G13Q Minimality.RimCell
@@ -32,10 +32,8 @@ open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimal
   Minimality.EdgeOrient24 Minimality.G13TieProof Minimality.G13TieCProof Minimality.G13NoAlt
   Minimality.G13CornerProof Minimality.G13FinalProof Minimality.HeadAltitude
   Minimality.T24.ResidueRows Minimality.BoxV012Proof Minimality.G13Corner3Proof Minimality.G10DUWire
-  Minimality.G10Core3 Minimality.G10Core5 Minimality.G13Corner4Proof Minimality.G13Corner5Proof
-  Minimality.G12Letter Minimality.G13Corner7Proof Minimality.MirrorSym Minimality.G10Corner
-  Minimality.G13Corner8Proof Minimality.G10RN7
-
+  Minimality.G10Core3 Minimality.G13Corner4Proof Minimality.G13Corner5Proof Minimality.G13Corner7Proof
+  Minimality.G13Corner8Proof
 
 variable {x : Fin 7 → ℝ³}
 
@@ -171,16 +169,5 @@ theorem surv_of_not_letterOK (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRes
   · exact hS.2.2.2.2 hf
   · exact absurd hf.2.2.2.1 (not_lt.2 hN7)
   · exact absurd hf.2.2.2.1 (not_lt.2 hN7)
-
-/-- **`G10RN7Rem3`**: `G10RN7Rem2` with `¬ LetterOK x F` replaced by `Surv x F`. -/
-def G10RN7Rem3 : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), CoreRestDomain x F s t →
-    BoxL1a x F → BoxR1a x F → RN7 x F → 1 < Yf x 3 2 → Yf x 4 0 ≤ 1 →
-    Surv x F → ¬ LetterOK (x ∘ pi24) (sym24 F) →
-    ¬ WCond x F → ¬ ACond x F → ¬ MCond x → IsRupert (univ.image x)
-
-theorem g10RN7Rem2_of_rem3 (h : G10RN7Rem3) : G10RN7Rem2 := by
-  intro x F s t hCR hL hR hN hr ha h1 h2 w a m
-  exact h x F s t hCR hL hR hN hr ha (surv_of_not_letterOK F hCR hR hN h1) h2 w a m
 
 end Minimality.G10RN7Kill

@@ -1,9 +1,7 @@
 module
 
+public import MathlibSubset
 public import Minimality.Type29.RimCertX
-public import Minimality.Type29.ExchangeRegion
-public import Minimality.Type29.Edge34B
-public import Minimality.Type29.SlabH0
 
 /-!
 # Type 29: finite certificate trees
@@ -25,7 +23,7 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM Minimality.LexCell Minimality.GenQuad
 open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
-open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.H29.RimCerts12 Minimality.H29.RimCertsX
+open Minimality.H29.RimCerts Minimality.H29.RimCerts12 Minimality.H29.RimCertsX
 
 namespace Minimality.H29.CertTree
 

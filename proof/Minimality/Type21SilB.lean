@@ -31,31 +31,5 @@ structure SilData {n : ℕ} (k : ℕ) (x : Fin n → ℝ³) (c : ZMod k → Fin 
   up : ∀ i, 0 < ⟪A i, u₀⟫
   dn : ∀ i, ⟪B i, u₀⟫ < 0
 
-/-- The reversed cycle `i ↦ c (-i)`. -/
-def SilData.rev {n k : ℕ} {x : Fin n → ℝ³} {c : ZMod k → Fin n} {u₀ : ℝ³} (D : SilData k x c u₀) :
-    SilData k x (fun i => c (-i)) u₀ where
-  A i := D.A (-i - 1)
-  B i := D.B (-i - 1)
-  fA i := D.fA (-i - 1)
-  fB i := D.fB (-i - 1)
-  hA i := D.hA (-i - 1)
-  hB i := D.hB (-i - 1)
-  zA0 i := by
-    have := D.zA1 (-i - 1); rwa [sub_add_cancel] at this
-  zA1 i := by
-    have := D.zA0 (-i - 1); rwa [show -(i + 1) = -i - 1 by ring]
-  zB0 i := by
-    have := D.zB1 (-i - 1); rwa [sub_add_cancel] at this
-  zB1 i := by
-    have := D.zB0 (-i - 1); rwa [show -(i + 1) = -i - 1 by ring]
-  nA i := D.nA (-i - 1)
-  nB i := D.nB (-i - 1)
-  strict i m h0 h1 := by
-    apply D.strict (-i - 1) m
-    · rw [show -i - 1 = -(i + 1) by ring]; exact h1
-    · rw [sub_add_cancel]; exact h0
-  up i := D.up _
-  dn i := D.dn _
-
 end H21
 end Minimality

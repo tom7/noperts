@@ -1,6 +1,6 @@
 module
 
-public import Mathlib
+public import MathlibSubset
 
 /-!
 # A202 needle: the pure-real setting (YY = 1 normalisation)

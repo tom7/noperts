@@ -1,6 +1,7 @@
 module
 
-public import Minimality.Type20Bridge
+public import MathlibSubset
+public import Minimality.Type20SilB
 
 @[expose] public section
 

@@ -25,15 +25,6 @@ namespace Minimality.H29.WallGBig
 variable {x : Fin 7 → ℝ³}
 
 /-- On the main side, off both ties, `k < 1` forces `g = 1 + c - k > 10`. -/
-def WallGBigN (N : NF29 x) : Prop :=
-  1 < N.s →
-  -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 →
-  -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-  N.t * -N.a2 ≠ N.s * -N.b2 →
-  (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
-  N.h2 < 1 → 10 < 1 + -N.a2 - N.h2
-
-/-- On the main side, off both ties, `k < 1` forces `g = 1 + c - k > 10`. -/
 def WallGBigNT (N : NF29 x) : Prop :=
   1 < N.s →
   -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 →
@@ -90,18 +81,5 @@ theorem wallGBig_ofT (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDom
   refine ThetaTails.tail_false I ?_
   rw [div_le_div_iff₀ (by norm_num) hgp]
   linarith only [hg]
-
-
-theorem wallGBig_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
-    (ht : N.t < 1)
-    (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) (hOS : OrdStrict.WallOrdSN N)
-    (hGN : WallA185.WallGNN N) (h14 : WallA185.Wall14NN N) (hK2S : Consolidate.WallK2SN N)
-    (hWM : WallM.WallMN N) (hH4U : WallH4U.WallH4UN N) (hUU : WallH4U.WallUUN N) (hCR : CoreRows.CoreRowsN N)
-    (hPV : PerpV.WallPerpVN N) (hTau : WallTau.WallTauN N) (hAK : WallAK.WallAKN N) :
-    WallGBigN N := by
-  intro hs hq hJ htcse hm1ne hk1
-  exact wallGBig_ofT N hN hD ht hMH hA hOS hGN h14 (fun a b c => hK2S a b c htcse)
-    (fun a b c d e f g => hWM a b c d e f g htcse) hH4U hUU (fun a b c => hCR a b c htcse)
-    (fun a b c => hPV a b c htcse) (fun a b c => hTau a b c htcse) (fun a b c => hAK a b c htcse) hs hq hJ hm1ne hk1
 
 end Minimality.H29.WallGBig

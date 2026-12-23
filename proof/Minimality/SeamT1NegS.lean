@@ -1,5 +1,7 @@
 module
 
+public import MathlibSubset
+public import Minimality.SeamRoute9
 public import Minimality.SeamT1Neg
 
 @[expose] public section

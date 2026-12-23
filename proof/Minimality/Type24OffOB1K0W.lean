@@ -1,5 +1,7 @@
 module
 
+public import MathlibSubset
+public import Minimality.Type24OffOB1E26L
 public import Minimality.Type24OffOB1K0VmAC
 
 /-!

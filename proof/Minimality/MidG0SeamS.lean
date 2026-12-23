@@ -1,6 +1,7 @@
 module
 
-public import Minimality.MidG0SeamT1H
+public import MathlibSubset
+public import Minimality.MidG0SeamR
 
 @[expose] public section
 

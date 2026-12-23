@@ -1,5 +1,6 @@
 module
 
+public import Minimality.SATBlocks
 public import Minimality.Type29.SAT.DataK4a
 public import Minimality.Type29.SAT.Top
 
@@ -29,31 +30,31 @@ def allDK4a (n : Nat) : Bool :=
   rowD chunksK4a n && ruleD chunksK4a n && witD chunksK4a n && tllD chunksK4a n && unitD unitsK4a chunksK4a n && krelD chunksK4a n
 
 /-- Chunk 0 of core K4a: all six row checks pass. -/
-theorem chkK4a0 : (rowsK4a0.all allDK4a) = true := by decide +kernel
+theorem chkK4a0 : (rowsK4a0.all allDK4a) = true := by decide_blocks
 
 /-- Chunk 1 of core K4a: all six row checks pass. -/
-theorem chkK4a1 : (rowsK4a1.all allDK4a) = true := by decide +kernel
+theorem chkK4a1 : (rowsK4a1.all allDK4a) = true := by decide_blocks
 
 /-- Chunk 2 of core K4a: all six row checks pass. -/
-theorem chkK4a2 : (rowsK4a2.all allDK4a) = true := by decide +kernel
+theorem chkK4a2 : (rowsK4a2.all allDK4a) = true := by decide_blocks
 
 /-- Chunk 3 of core K4a: all six row checks pass. -/
-theorem chkK4a3 : (rowsK4a3.all allDK4a) = true := by decide +kernel
+theorem chkK4a3 : (rowsK4a3.all allDK4a) = true := by decide_blocks
 
 /-- Chunk 4 of core K4a: all six row checks pass. -/
-theorem chkK4a4 : (rowsK4a4.all allDK4a) = true := by decide +kernel
+theorem chkK4a4 : (rowsK4a4.all allDK4a) = true := by decide_blocks
 
 /-- Chunk 5 of core K4a: all six row checks pass. -/
-theorem chkK4a5 : (rowsK4a5.all allDK4a) = true := by decide +kernel
+theorem chkK4a5 : (rowsK4a5.all allDK4a) = true := by decide_blocks
 
 /-- Chunk 6 of core K4a: all six row checks pass. -/
-theorem chkK4a6 : (rowsK4a6.all allDK4a) = true := by decide +kernel
+theorem chkK4a6 : (rowsK4a6.all allDK4a) = true := by decide_blocks
 
 /-- Chunk 7 of core K4a: all six row checks pass. -/
-theorem chkK4a7 : (rowsK4a7.all allDK4a) = true := by decide +kernel
+theorem chkK4a7 : (rowsK4a7.all allDK4a) = true := by decide_blocks
 
 /-- Chunk 8 of core K4a: all six row checks pass. -/
-theorem chkK4a8 : (rowsK4a8.all allDK4a) = true := by decide +kernel
+theorem chkK4a8 : (rowsK4a8.all allDK4a) = true := by decide_blocks
 
 /-- Every row of core K4a passes all six checks. -/
 theorem allOKK4a : ∀ ch ∈ rowsK4a, ∀ n ∈ ch, allDK4a n = true := by

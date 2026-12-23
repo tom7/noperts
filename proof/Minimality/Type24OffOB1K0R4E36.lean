@@ -130,13 +130,13 @@ theorem k0R4_Q2_e63 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
   have hmuB := k0vb_mu_B3 F hmu
   have hmu1 : 1 < mu := by
     by_contra h; push Not at h
-    nlinarith [mul_nonneg (sub_nonneg.2 h) hB3.le]
+    nlinarith only [hDK, hDKe, mul_nonneg (sub_nonneg.2 h) hB3.le]
   have hmut : mu ≤ t := by
     by_contra h; push Not at h
-    nlinarith [mul_pos (sub_pos.2 h) hB3]
+    nlinarith only [hb2, hmuB, mul_pos (sub_pos.2 h) hB3]
   have ha2' : 1 < a2 := by rw [ha2, hp1']; linarith
   have hb2le : b2 ≤ 1 := by
-    rw [hb2']; nlinarith [mul_le_mul_of_nonneg_right hmut hq0.le]
+    rw [hb2']; nlinarith only [htq, mul_le_mul_of_nonneg_right hmut hq0.le]
   have hF0' := hF0 a1 b1 c1 a2 b2 g hx1 hx2
   have ht' := htie a2 b2 g hx2
   have hC : 0 < ⟪x 6 - x 4, x 6 - x 4⟫ :=
@@ -161,7 +161,7 @@ theorem k0R4_Q2_e63 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
       linear_combination e6 - e3
     rw [F.inner_sub]
     by_contra h; push Not at h
-    nlinarith [mul_pos_of_neg_of_neg n4 (sub_neg.2 hF0'), mul_nonneg hF04.le (neg_nonneg.2 h)]
+    nlinarith only [key, mul_pos_of_neg_of_neg n4 (sub_neg.2 hF0'), mul_nonneg hF04.le (neg_nonneg.2 h)]
   -- facet 2
   have h2 : ⟪F.N 2, x 6 - x 3⟫ < 0 := by
     have e := congrArg (fun w => ⟪F.N 2, w⟫) hmu
@@ -176,7 +176,7 @@ theorem k0R4_Q2_e63 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
     have h34 : F.f 2 (x 3) = F.f 2 (x 4) := by rw [hs1] at d; linarith
     rw [F.inner_sub, h34]
     by_contra h; push Not at h
-    nlinarith [mul_nonneg pg.le h, mul_pos (sub_pos.2 hmu1) (neg_pos.2 n4)]
+    nlinarith only [e, mul_nonneg pg.le h, mul_pos (sub_pos.2 hmu1) (neg_pos.2 n4)]
   have hv := k0fc_hv_all (x := x) a1 b1 c1 a2 b2 g p q hx1 hx2 hx5
   have ip := k0e43_ipij h3 _ _ _ hv
   subst hp1'
@@ -195,7 +195,7 @@ theorem k0R4_Q2_e63 (F : S0xFac 9 s0x_S24 x) (hc : K0Ch64 x)
   · apply lexAny_of_e63m F h0 h2 h04 h04'
     · rw [z2]; linarith
     · rw [ip]; simp [k0fc_cA, k0fc_cB, k0fc_cC]
-      nlinarith [mul_nonneg hβ.le (sub_nonneg.2 hb2le), mul_pos hC pg]
+      nlinarith only [mul_nonneg hβ.le (sub_nonneg.2 hb2le), mul_pos hC pg]
     · rw [ip]; simp [k0fc_cA, k0fc_cB, k0fc_cC]; linarith
   · have hT : B * b2 < A * (a2 - 1) := by
       rcases ht' with h | h

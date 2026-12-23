@@ -4,12 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import Minimality.Type24ChamberAssembly
-public import Minimality.RCell24
-public import Minimality.HiddenEnd
-public import Minimality.CornerFrame
+public import MathlibSubset
+public import Minimality.GenericFree
 public import Minimality.Type24CoverOB1
-public import Minimality.FrameMotionRows
+public import Minimality.Type24Kenobi
 
 @[expose] public section
 
@@ -41,7 +39,7 @@ namespace Minimality.T24.Corner
 open scoped RealInnerProductSpace Matrix
 open Finset Matrix Minimality Minimality.Frame Minimality.CoverOB1
   Minimality.H21 Minimality.H24K.SAT Minimality.T24.SAT Minimality.T24.Stmt
-  Minimality.T24.Kenobi Minimality.FrameMotionRows Minimality.T24.ChamberAssembly
+  Minimality.T24.Kenobi
 
 /-- `DiagGram x`: the frame Gram matrix `frameGram x 1 0 2 6` is diagonal (`T3` face). -/
 def DiagGram (x : Fin 7 → ℝ³) : Prop :=

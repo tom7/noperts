@@ -108,10 +108,10 @@ theorem Oct16.five_beyond {x : Fin 7 → ℝ³} (T : Type16 x) (O : Oct16 x) :
       exact neg_neg_of_pos (div_pos_of_neg_of_neg (mul_neg_of_pos_of_neg hβ B2) B0)
     have e := affine_eval_frame T.q0235.hN T.q1356.hN T.t036.hN O.t123.hN (x 3) (x 1) (x 2)
       (x 0) (x 5) 0 β γ ?_ ?_ ?_ ?_
-    · rw [e, g1, g2, g3]; nlinarith
+    · rw [e, g1, g2, g3]; nlinarith only [g0, hγ]
     · rw [A0, A2, A3, B1, B3, D0, D3]
       have := mul_ne_zero A1.ne (mul_ne_zero B0.ne D2.ne)
-      intro h; apply this; linarith
+      intro h; apply this; linarith only [h]
     · rw [A0, A2, A3, A5]; ring
     · have := B0.ne; rw [B1, B3, B5]; simp only [γ]; field_simp; ring
     · have := D2.ne; rw [D0, D3]; simp only [β]; field_simp; ring
@@ -136,10 +136,10 @@ theorem Oct16.five_beyond {x : Fin 7 → ℝ³} (T : Type16 x) (O : Oct16 x) :
       exact neg_neg_of_pos (div_pos_of_neg_of_neg (mul_neg_of_pos_of_neg hα H1) H0)
     have e := affine_eval_frame T.t245.hN T.t145.hN T.t024.hN O.t124.hN (x 4) (x 1) (x 2)
       (x 0) (x 5) α β γ ?_ ?_ ?_ ?_
-    · rw [e, g1, g2, g4]; nlinarith
+    · rw [e, g1, g2, g4]; nlinarith only [g0, hγ]
     · rw [H2, H4, F1, F4, C0, C2, C4]
       have := mul_ne_zero H0.ne (mul_ne_zero F2.ne C1.ne)
-      intro h; apply this; linarith
+      intro h; apply this; linarith only [h]
     · have := H0.ne; rw [H2, H4, H5]; simp only [γ]; field_simp; ring
     · have := F2.ne; rw [F1, F4, F5]; simp only [β]; field_simp; ring
     · have := C1.ne; rw [C0, C2, C4]; simp only [α]; field_simp; ring
@@ -149,7 +149,7 @@ theorem affine_line {f : ℝ³ → ℝ} {N : ℝ³} (hf : ∀ y z, f y - f z = �
     (l : ℝ) : f (o + l • (v - o)) = (1 - l) * f o + l * f v := by
   have h := hf (o + l • (v - o)) o
   rw [add_sub_cancel_left, real_inner_smul_right, ← hf] at h
-  linarith
+  linarith only [h]
 
 /-- The parameter of `5* = 3 + λ (5 − 3)` on the plane `124`. -/
 noncomputable def Oct16.lam {x : Fin 7 → ℝ³} (O : Oct16 x) : ℝ :=
@@ -163,8 +163,8 @@ theorem Oct16.lam_pos {x : Fin 7 → ℝ³} (T : Type16 x) (O : Oct16 x) :
     0 < O.lam ∧ O.lam < 1 := by
   have g3 := O.t124.neg 3 (by decide) (by decide)
   have g5 := (O.five_beyond T).2
-  refine ⟨div_pos_of_neg_of_neg g3 (by linarith), ?_⟩
-  rw [Oct16.lam, div_lt_one_of_neg (by linarith)]; linarith
+  refine ⟨div_pos_of_neg_of_neg g3 (by linarith only [g3, g5]), ?_⟩
+  rw [Oct16.lam, div_lt_one_of_neg (by linarith only [g3, g5])]; linarith only [g5]
 
 /-- Any affine function at `5*`. -/
 theorem Oct16.star_eval {x : Fin 7 → ℝ³} (O : Oct16 x) {f : ℝ³ → ℝ} {N : ℝ³}
@@ -176,7 +176,7 @@ theorem Oct16.t124_star {x : Fin 7 → ℝ³} (T : Type16 x) (O : Oct16 x) :
     O.t124.f O.star = 0 := by
   have g3 := O.t124.neg 3 (by decide) (by decide)
   have g5 := (O.five_beyond T).2
-  have hne : O.t124.f (x 3) - O.t124.f (x 5) ≠ 0 := by linarith
+  have hne : O.t124.f (x 3) - O.t124.f (x 5) ≠ 0 := by linarith only [g3, g5]
   rw [O.star_eval O.t124.hN, Oct16.lam]
   field_simp
   ring
@@ -187,7 +187,7 @@ theorem Oct16.star_neg {x : Fin 7 → ℝ³} (T : Type16 x) (O : Oct16 x) {f : �
     f O.star < 0 := by
   obtain ⟨l0, l1⟩ := O.lam_pos T
   rw [O.star_eval hf]
-  nlinarith
+  nlinarith only [h3, h5, l0, l1]
 
 /-- A facet function of `O` from a facet of `K`. -/
 noncomputable def Face16.toO {x : Fin 7 → ℝ³} {S : Finset (Fin 7)} (F : Face16 x S)
@@ -250,10 +250,10 @@ theorem Oct16.isCap {x : Fin 7 → ℝ³} (T : Type16 x) (O : Oct16 x) :
     ?_, O.star_neg T T.t046.hN (T.t046.neg 3 (by decide)) (T.t046.neg 5 (by decide)).le⟩
   · show 0 < O.t123.f O.star
     rw [O.star_eval O.t123.hN, O.t123.zero 3 (by decide)]
-    nlinarith [(O.five_beyond T).1]
+    nlinarith only [(O.five_beyond T).1, l0]
   · show T.t036.f O.star < 0
     rw [O.star_eval T.t036.hN, T.t036.zero 3 (by decide)]
-    nlinarith [T.t036.neg 5 (by decide)]
+    nlinarith only [T.t036.neg 5 (by decide), l0]
 
 /-! ### The case N2 of S1: the test at `02` -/
 
@@ -279,11 +279,11 @@ theorem middle_Qbc_of {a a' b b' c c' d : ℝ³} (F : OctFacets a a' b b' c c')
   set t := F.abc.f d / F.abc.f a'
   have hs : 0 < s := div_pos_of_neg_of_neg h2 n2
   have ht : t < 0 := div_neg_of_pos_of_neg h3 n3
-  refine ⟨s, -t, hs, ?_, by linarith, ?_⟩
+  refine ⟨s, -t, hs, ?_, by linarith only [ht], ?_⟩
   · have hf := affine_frame F.abc'.hN c b a' s t
     rw [← hco, h4, F.abc'.hQ] at hf
-    nlinarith [mul_pos_of_neg_of_neg ht (show F.abc'.f a' - F.abc'.f c < 0 by linarith),
-      F.abc'.neg c (by simp) (Ne.symm hac) (Ne.symm hbc) hcc']
+    nlinarith only [mul_pos_of_neg_of_neg ht (show F.abc'.f a' - F.abc'.f c < 0 by linarith), F.abc'.neg c (by simp) (Ne.symm hac) (Ne.symm hbc) hcc', hf, hfar]
+
   · rw [hco]; module
 
 /-- `univ.image (x ∘ σ) = univ.image x`. -/
@@ -384,7 +384,7 @@ theorem Oct16.z_star {x : Fin 7 → ℝ³} (T : Type16 x) (O : Oct16 x) :
   have hov : x 3 ≠ x 5 := T.inj.ne (by decide)
   have hU := real_inner_self_pos.mpr (sub_ne_zero.mpr (Ne.symm hov))
   simp only [Oct16.star, inner_add_left, real_inner_smul_left]
-  nlinarith
+  nlinarith only [hU, l0]
 
 /-- **Lemma 11.3 (a) (third quadrilateral).**  In the octahedral region, if the far
 ends along `35` are `2` and `1`, then `35` is not bad: `5*, 1, 4, 2` is a convex plane
@@ -425,13 +425,13 @@ theorem type16_not_bad35_thirdQuad {x : Fin 7 → ℝ³} (T : Type16 x) (O : Oct
   set z1 := ⟪x 1, x 5 - x 3⟫
   set z2 := ⟪x 2, x 5 - x 3⟫
   set zd := ⟪O.star, x 5 - x 3⟫
-  have hp : 0 < zd - z1 := by linarith
-  have hq : 0 < zd - z2 := by linarith
-  have I1 : 0 < (1 - α) * (zd - z1) - β * (zd - z2) := by nlinarith
-  have I2 : 0 < (1 - β) * (zd - z2) - α * (zd - z1) := by nlinarith
+  have hp : 0 < zd - z1 := by linarith only [a2, hs]
+  have hq : 0 < zd - z2 := by linarith only [a1, hs]
+  have I1 : 0 < (1 - α) * (zd - z1) - β * (zd - z2) := by linarith only [a4, hz4]
+  have I2 : 0 < (1 - β) * (zd - z2) - α * (zd - z1) := by linarith only [a3, hz4]
   rcases lt_or_ge α 1 with hα1 | hα1
-  · nlinarith [mul_pos hα I1, mul_pos (sub_pos.mpr hα1) I2, mul_pos (sub_pos.mpr hαβ) hq]
-  · nlinarith [mul_nonneg (sub_nonneg.mpr hα1) hp.le, mul_pos hβ hq]
+  · linarith only [mul_pos hα I1, mul_pos (sub_pos.mpr hα1) I2, mul_pos (sub_pos.mpr hαβ) hq]
+  · linarith only [mul_nonneg (sub_nonneg.mpr hα1) hp.le, mul_pos hβ hq, a4, hz4]
 
 /-! ### Lemma 11.3 (b): §10's T4 case in `K*` -/
 
@@ -448,14 +448,14 @@ theorem t4_not_bad' {a a' b b' c c' d : ℝ³} (h : IsOctahedron a a' b b' c c')
   obtain ⟨b1, -, b3⟩ := pole_signs F.perm₁₂ (G.hl.galeD G.hm b).perm₁₂ (galeD_self _ _ b) hκb
   have hba : 0 < galeD G.l G.m b a := pos_of_mul_neg_neg b3 hU
   have hba' : 0 < galeD G.l G.m b a' := pos_of_mul_pos_pos b1 hba
-  have ha'b : galeD G.l G.m a' b < 0 := by rw [anti]; linarith
+  have ha'b : galeD G.l G.m a' b < 0 := by rw [anti]; linarith only [hba']
   obtain ⟨e1, -, -⟩ := pole_signs F.swap₁ (G.hl.galeD G.hm a').swap₁ (galeD_self _ _ a')
-    (by rw [anti]; linarith)
+    (by rw [anti]; linarith only [hκa])
   have ha'b' : galeD G.l G.m a' b' < 0 := neg_of_mul_pos_neg e1 ha'b
   obtain ⟨e, he, sab, sba', -, sb'a⟩ := axis_quad_signs h
   obtain ⟨hBCD, -⟩ := inTri_of_dep (G.hl.galeD G.hm a') (galeD_self _ _ a')
-    (by rw [galeD_anti]; linarith) ha'b ha'b' he sab
-  obtain ⟨-, hii, hiii⟩ := hd.axis_facts e (by rw [det3_swap12]; linarith) sba'.ne'
+    (by rw [galeD_anti]; linarith only [hκa]) ha'b ha'b' he sab
+  obtain ⟨-, hii, hiii⟩ := hd.axis_facts e (by rw [det3_swap12]; linarith only [sb'a]) sba'.ne'
   obtain ⟨h1, h2, h3⟩ := inTri_cap_BD sba' sb'a hii hiii hBCD
   refine not_bad_of_inTri (g := fun X => det3 (b - d) (b' - d) (X - d))
     (N := cross (b - d) (b' - d)) (fun s t => by simp only [det3, ← inner_sub_right]; abel_nf)
@@ -465,7 +465,7 @@ theorem t4_not_bad' {a a' b b' c c' d : ℝ³} (h : IsOctahedron a a' b b' c c')
   · exact Or.inl ⟨h2, h3, h1⟩
   · right
     simp only [show c - c' = -(c' - c) by abel, det3_neg_right] at h1 h2 h3
-    exact ⟨by linarith, by linarith, by linarith⟩
+    exact ⟨by linarith only [h2], by linarith only [h3], by linarith⟩
 
 /-- The orientation from the axle point `o` in the plane `o P X`, seen from a point
 `d = o + l u` of the axle. -/
@@ -516,7 +516,7 @@ theorem type16_not_bad35_T4 {x : Fin 7 → ℝ³} (T : Type16 x) (O : Oct16 x)
     rw [det3_axle_star, det3_axle_star, d1, d0]
     have := mul_self_pos.mpr hE
     have := mul_pos l0 l0
-    nlinarith [mul_pos (mul_pos hr hq) (mul_pos (mul_pos l0 l0) (mul_self_pos.mpr hE))]
+    linarith only [mul_pos (mul_pos hr hq) (mul_pos (mul_pos l0 l0) (mul_self_pos.mpr hE))]
   have nb := t4_not_bad' F.isOctahedron F hd G hκa hκb hU hopp
   rintro ⟨A, m, B, m', hA, hB, hmA, hmB, -, hlt⟩
   rcases hA with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
@@ -530,7 +530,7 @@ theorem type16_not_bad35_T4 {x : Fin 7 → ℝ³} (T : Type16 x) (O : Oct16 x)
   simp only [e, real_inner_smul_right, max_le_iff, le_min_iff]
   simp only [max_lt_iff, lt_min_iff] at hlt
   obtain ⟨⟨a1, a2⟩, a3, a4⟩ := hlt
-  refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> nlinarith
+  refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> nlinarith only [a1, a2, a3, a4, l0]
 
 /-- "35 is bad" is invariant under `σ = (0 6)(1 2)`. -/
 theorem Type16Bad35.sigma {x : Fin 7 → ℝ³} (h : Type16Bad35 x) : Type16Bad35 (x ∘ sigma16) := by
@@ -566,7 +566,7 @@ theorem exists_gale_sign {a a' b b' c c' : ℝ³} (G : GaleData a a' b b' c c') 
     ∃ G' : GaleData a a' b b' c c', 0 < galeD G'.l G'.m s t ∧
       ∃ ε : ℝ, (ε = 1 ∨ ε = -1) ∧ ∀ p q, galeD G'.l G'.m p q = ε * galeD G.l G.m p q := by
   rcases lt_or_gt_of_ne hst with h | h
-  · exact ⟨G.mirror, by rw [G.galeD_mirror]; linarith, -1, Or.inr rfl,
+  · exact ⟨G.mirror, by rw [G.galeD_mirror]; linarith only [h], -1, Or.inr rfl,
       fun p q => by rw [G.galeD_mirror]; ring⟩
   · exact ⟨G, h, 1, Or.inl rfl, fun p q => by ring⟩
 
@@ -588,11 +588,11 @@ theorem isRupert_type16_N2σ' {x : Fin 7 → ℝ³} (T : Type16 x) (O : Oct16 x)
   refine isRupert_type16_N2σ T O G'.perm₁₂.perm₂₃ ?_ ?_ ?_ ?_ hfar hgen hnd
   · show 0 < galeD G'.l G'.m (x 2) (x 6); rw [hG']; exact hpos
   · show 0 < galeD G'.l G'.m (x 3) (x 4); rw [hG']
-    nlinarith [mul_pos hpos h2]
+    nlinarith only [mul_pos hpos h2, h2, hpos, hε2]
   · show galeD G'.l G'.m (x 1) (x 0) ≠ 0; rw [hG']
     exact mul_ne_zero (by rcases hε with rfl | rfl <;> norm_num) hκ
   · show galeD G'.l G'.m (x 3) (x 1) < 0; rw [hG', anti]
-    nlinarith [mul_pos hpos h1]
+    nlinarith only [mul_pos hpos h1, h1, hpos, hε2]
 
 /-- **Lemma 11.3 (b) by `σ`, Gale form**: far ends `2`, `6`, `[2 3] [1 0] > 0`,
 `κ_3 ≠ 0`. -/
@@ -612,7 +612,7 @@ theorem type16_not_bad35_T4σ' {x : Fin 7 → ℝ³} (T : Type16 x) (O : Oct16 x
   · show galeD G'.l G'.m (x 3) (x 4) ≠ 0; rw [hG']
     exact mul_ne_zero (by rcases hε with rfl | rfl <;> norm_num) hκ
   · show galeD G'.l G'.m (x 3) (x 2) < 0; rw [hG', anti]
-    nlinarith [mul_pos hpos h]
+    nlinarith only [mul_pos hpos h, h, hpos, hε2]
 
 /-! ### Proposition 11.V: Lemma 8 (the bonus edge `2 → 4`), R1, R2 -/
 
@@ -684,39 +684,39 @@ theorem isRupert_quad_rim_coords (V : Finset ℝ³) {o v A y' B : ℝ³} {r3 q3 
   · refine isRupert_quad_rim_int V ∅ u hu (-1) (by norm_num) hw hvV hoV hy'V hBV hAV
       (by simp) (by simp) (by simp) (by simp) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
       (NWS4_quad_swap hN) (by simp) hnd
-    · rw [D o B y' 0 0 0 0 1 0 r3 q3 0 co cB c3']; nlinarith
-    · rw [D o B A 0 0 0 0 1 0 1 0 0 co cB cA]; nlinarith
-    · rw [D B y' A 0 1 0 r3 q3 0 1 0 0 cB c3' cA]; nlinarith
-    · rw [D B y' o 0 1 0 r3 q3 0 0 0 0 cB c3' co]; nlinarith
-    · rw [D y' A o r3 q3 0 1 0 0 0 0 0 c3' cA co]; nlinarith
-    · rw [D y' A B r3 q3 0 1 0 0 0 1 0 c3' cA cB]; nlinarith
-    · rw [D A o B 1 0 0 0 0 0 0 1 0 cA co cB]; nlinarith
-    · rw [D A o y' 1 0 0 0 0 0 r3 q3 0 cA co c3']; nlinarith
+    · rw [D o B y' 0 0 0 0 1 0 r3 q3 0 co cB c3']; nlinarith only [hneg, hr3]
+    · rw [D o B A 0 0 0 0 1 0 1 0 0 co cB cA]; linarith only [hneg]
+    · rw [D B y' A 0 1 0 r3 q3 0 1 0 0 cB c3' cA]; nlinarith only [hneg, hrq3]
+    · rw [D B y' o 0 1 0 r3 q3 0 0 0 0 cB c3' co]; nlinarith only [hneg, hr3]
+    · rw [D y' A o r3 q3 0 1 0 0 0 0 0 c3' cA co]; nlinarith only [hneg, hq3]
+    · rw [D y' A B r3 q3 0 1 0 0 0 1 0 c3' cA cB]; nlinarith only [hneg, hrq3]
+    · rw [D A o B 1 0 0 0 0 0 0 1 0 cA co cB]; linarith only [hneg]
+    · rw [D A o y' 1 0 0 0 0 0 r3 q3 0 cA co c3']; nlinarith only [hneg, hq3]
     · intro z hz _ hzw hzo hzB hzy hzA
       obtain ⟨rX, qX, τ, hX, h1, h2, h3, h4⟩ := hrest z hz hzw hzo hzA hzy hzB
       refine ⟨?_, ?_, ?_, ?_⟩
-      · rw [D o B z 0 0 0 0 1 0 rX qX τ co cB hX]; nlinarith
-      · rw [D B y' z 0 1 0 r3 q3 0 rX qX τ cB c3' hX]; nlinarith
-      · rw [D y' A z r3 q3 0 1 0 0 rX qX τ c3' cA hX]; nlinarith
-      · rw [D A o z 1 0 0 0 0 0 rX qX τ cA co hX]; nlinarith
+      · rw [D o B z 0 0 0 0 1 0 rX qX τ co cB hX]; nlinarith only [h1, hneg]
+      · rw [D B y' z 0 1 0 r3 q3 0 rX qX τ cB c3' hX]; nlinarith only [h4, hneg]
+      · rw [D y' A z r3 q3 0 1 0 0 rX qX τ c3' cA hX]; nlinarith only [h3, hneg]
+      · rw [D A o z 1 0 0 0 0 0 rX qX τ cA co hX]; nlinarith only [h2, hneg]
     · exact quad_injective d3 d2 d1 (Ne.symm d6) (Ne.symm d5) (Ne.symm d4)
   · refine isRupert_quad_rim_int V ∅ u hu (-1) (by norm_num) hw hvV hoV hy'V hAV hBV
       (by simp) (by simp) (by simp) (by simp) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
       (quad_injective d1 d2 d3 d4 d5 d6) hN (by simp) hnd
-    · rw [D o A y' 0 0 0 1 0 0 r3 q3 0 co cA c3']; nlinarith
-    · rw [D o A B 0 0 0 1 0 0 0 1 0 co cA cB]; nlinarith
-    · rw [D A y' B 1 0 0 r3 q3 0 0 1 0 cA c3' cB]; nlinarith
-    · rw [D A y' o 1 0 0 r3 q3 0 0 0 0 cA c3' co]; nlinarith
-    · rw [D y' B o r3 q3 0 0 1 0 0 0 0 c3' cB co]; nlinarith
-    · rw [D y' B A r3 q3 0 0 1 0 1 0 0 c3' cB cA]; nlinarith
-    · rw [D B o A 0 1 0 0 0 0 1 0 0 cB co cA]; nlinarith
-    · rw [D B o y' 0 1 0 0 0 0 r3 q3 0 cB co c3']; nlinarith
+    · rw [D o A y' 0 0 0 1 0 0 r3 q3 0 co cA c3']; nlinarith only [hpos, hq3]
+    · rw [D o A B 0 0 0 1 0 0 0 1 0 co cA cB]; linarith only [hpos]
+    · rw [D A y' B 1 0 0 r3 q3 0 0 1 0 cA c3' cB]; nlinarith only [hpos, hrq3]
+    · rw [D A y' o 1 0 0 r3 q3 0 0 0 0 cA c3' co]; nlinarith only [hpos, hq3]
+    · rw [D y' B o r3 q3 0 0 1 0 0 0 0 c3' cB co]; nlinarith only [hpos, hr3]
+    · rw [D y' B A r3 q3 0 0 1 0 1 0 0 c3' cB cA]; nlinarith only [hpos, hrq3]
+    · rw [D B o A 0 1 0 0 0 0 1 0 0 cB co cA]; linarith only [hpos]
+    · rw [D B o y' 0 1 0 0 0 0 r3 q3 0 cB co c3']; nlinarith only [hpos, hr3]
     · intro z hz _ hzw hzo hzA hzy hzB
       obtain ⟨rX, qX, τ, hX, h1, h2, h3, h4⟩ := hrest z hz hzw hzo hzA hzy hzB
       refine ⟨?_, ?_, ?_, ?_⟩
-      · rw [D o A z 0 0 0 1 0 0 rX qX τ co cA hX]; nlinarith
-      · rw [D A y' z 1 0 0 r3 q3 0 rX qX τ cA c3' hX]; nlinarith
-      · rw [D y' B z r3 q3 0 0 1 0 rX qX τ c3' cB hX]; nlinarith
+      · rw [D o A z 0 0 0 1 0 0 rX qX τ co cA hX]; nlinarith only [h2, hpos]
+      · rw [D A y' z 1 0 0 r3 q3 0 rX qX τ cA c3' hX]; nlinarith only [h3, hpos]
+      · rw [D y' B z r3 q3 0 0 1 0 rX qX τ c3' cB hX]; nlinarith only [h4, hpos]
       · rw [D B o z 0 1 0 0 0 0 rX qX τ cB co hX]; nlinarith
 
 /-- The frame `2; 0, 5` of the view along `24`: the face `0235` (`3` opposite `2`). -/
@@ -780,35 +780,35 @@ theorem Type16.inner24 {x : Fin 7 → ℝ³} (T : Type16 x)
       rw [eA, eD]; ring
     have l : (T.t036.f (x 4) - T.t036.f (x 2)) * T.q0235.f X - T.q0235.f (x 4) * T.t036.f X
         < 0 := by
-      nlinarith [mul_neg_of_pos_of_neg (sub_pos.mpr hq2) hAX,
-        mul_nonneg (neg_nonneg.mpr A4.le) (neg_nonneg.mpr hDX)]
+      linarith only [mul_neg_of_pos_of_neg (sub_pos.mpr hq2) hAX, mul_nonneg (neg_nonneg.mpr A4.le) (neg_nonneg.mpr hDX)]
+
     rw [e] at l
-    exact neg_of_mul_neg_right l (by linarith)
+    exact neg_of_mul_neg_right l (by linarith only [A4])
   have hH : T.q1356.f (x 2) * (1 - rX - qX) + rX * T.q1356.f (x 0) < 0 := by
     have e : (T.q1356.f (x 4) - T.q1356.f (x 2)) * T.q0235.f X - T.q0235.f (x 4) * T.q1356.f X =
         -T.q0235.f (x 4) * (T.q1356.f (x 2) * (1 - rX - qX) + rX * T.q1356.f (x 0)) := by
       rw [eA, eB]; ring
     have l : (T.q1356.f (x 4) - T.q1356.f (x 2)) * T.q0235.f X - T.q0235.f (x 4) * T.q1356.f X
         < 0 := by
-      nlinarith [mul_neg_of_pos_of_neg (sub_pos.mpr hq1) hAX,
-        mul_nonneg (neg_nonneg.mpr A4.le) (neg_nonneg.mpr hBX)]
+      linarith only [mul_neg_of_pos_of_neg (sub_pos.mpr hq1) hAX, mul_nonneg (neg_nonneg.mpr A4.le) (neg_nonneg.mpr hBX)]
+
     rw [e] at l
-    exact neg_of_mul_neg_right l (by linarith)
-  have G3 : T.t036.f (x 2) * (1 - r3 - q3) + q3 * T.t036.f (x 5) = 0 := by linarith
-  have H3 : T.q1356.f (x 2) * (1 - r3 - q3) + r3 * T.q1356.f (x 0) = 0 := by linarith
+    exact neg_of_mul_neg_right l (by linarith only [A4])
+  have G3 : T.t036.f (x 2) * (1 - r3 - q3) + q3 * T.t036.f (x 5) = 0 := by linarith only [eD3]
+  have H3 : T.q1356.f (x 2) * (1 - r3 - q3) + r3 * T.q1356.f (x 0) = 0 := by linarith only [eB3]
   constructor
   · have e : T.t036.f (x 2) * ((r3 - 1) * qX - q3 * (rX - 1)) =
         q3 * (T.t036.f (x 2) * (1 - rX - qX) + qX * T.t036.f (x 5)) := by
       linear_combination (-qX) * G3
     have h' := mul_pos hq3 (neg_pos.mpr hG)
     by_contra hc; push Not at hc
-    linarith [mul_nonneg_of_nonpos_of_nonpos D2.le hc, mul_neg_of_pos_of_neg hq3 hG]
+    linarith only [mul_nonneg_of_nonpos_of_nonpos D2.le hc, mul_neg_of_pos_of_neg hq3 hG, e, h']
   · have e : T.q1356.f (x 2) * (r3 * (1 - qX) - rX * (1 - q3)) =
         r3 * (T.q1356.f (x 2) * (1 - rX - qX) + rX * T.q1356.f (x 0)) := by
       linear_combination (-rX) * H3
     have h' := mul_pos hr3 (neg_pos.mpr hH)
     by_contra hc; push Not at hc
-    linarith [mul_nonneg_of_nonpos_of_nonpos B2.le hc, mul_neg_of_pos_of_neg hr3 hH]
+    linarith only [mul_nonneg_of_nonpos_of_nonpos B2.le hc, mul_neg_of_pos_of_neg hr3 hH, e, h']
 
 /-- **Lemma 11.8 (the bonus edge `2 → 4`).**  If `2 → 4` is a quad edge of `O` (`2`
 strictly farther than `4` from the planes `136` and `036`), then at the view along `24`
@@ -905,9 +905,9 @@ theorem type16_R1 {x : Fin 7 → ℝ³} (T : Type16 x) (hfar : MidOf (x 3) (x 5)
     linear_combination (-T.q1356.f (x 0)) * this + T.t145.f (x 0) * es - T.q1356.f (x 0) * et
   have hn : T.q1356.f (x 2) - l * T.q1356.f (x 0) < 0 := by
     have : 0 < (T.q1356.f (x 2) - l * T.q1356.f (x 0)) * T.t145.f (x 0) := by
-      rw [key]; exact mul_pos_of_neg_of_neg (mul_neg_of_neg_of_pos B0 (by linarith)) F3
+      rw [key]; exact mul_pos_of_neg_of_neg (mul_neg_of_neg_of_pos B0 (by linarith only [hαβ])) F3
     by_contra hc; push Not at hc
-    nlinarith [mul_nonpos_of_nonneg_of_nonpos hc F0.le]
+    linarith only [mul_nonpos_of_nonneg_of_nonpos hc F0.le, this]
   have hμ : 0 < μ := div_pos_of_neg_of_neg hn B4
   have hs : T.q1356.f (x 2) = l * T.q1356.f (x 0) + μ * T.q1356.f (x 4) := by
     have := B4.ne; simp only [μ]; field_simp; ring
@@ -920,15 +920,15 @@ theorem type16_R1 {x : Fin 7 → ℝ³} (T : Type16 x) (hfar : MidOf (x 3) (x 5)
     refine eq_of_affine3 T.t145.hN T.q1356.hN (inner_affine e) (x 1) (x 0) (x 4) (x 5) ?_ ?_ ?_ ?_
     · rw [F1, F4, F5, B1, B5]
       have := mul_ne_zero F0.ne (mul_ne_zero B4.ne hU.ne')
-      intro h; apply this; linarith
+      intro h; apply this; linarith only [h]
     · have := F0.ne; rw [affine_frame3 T.t145.hN, F1, F4, F5]; simp only [l]; field_simp; ring
     · rw [affine_frame3 T.q1356.hN, B1, B5, hs]; ring
     · rw [affine_frame3 (inner_affine e)]; field_simp; ring
   -- R1's inequality
   have hfar' := hfar.lt T.q1356.hN B3 B5 B0
   by_contra hc; push Not at hc
-  nlinarith [mul_lt_mul_of_pos_left hfar' hl, mul_le_mul_of_nonneg_left hc hμ.le,
-    mul_le_mul_of_nonpos_right hlμ B2.le]
+  linarith only [mul_lt_mul_of_pos_left hfar' hl, mul_le_mul_of_nonneg_left hc hμ.le, mul_le_mul_of_nonpos_right hlμ B2.le, hs]
+
 
 /-- **Lemma 11.R2 (ii) (the S2 option in Gale signs).**  In the octahedral region, with
 Gale data of `O` normalized for J's option `(a, b) = (2, 1)` (`κ_1 > 0`, `κ_2 ≠ 0`,
@@ -945,22 +945,22 @@ theorem type16_R2 {x : Fin 7 → ℝ³} (T : Type16 x) (O : Oct16 x)
   have self := galeD_self G.l G.m
   obtain ⟨-, p2, p3⟩ := pole_signs F (G.hl.galeD G.hm (x 1)) (self _) hκ1.ne'
   have h12 : 0 < galeD G.l G.m (x 1) (x 2) := by
-    by_contra hc; push Not at hc; nlinarith [mul_nonneg_of_nonpos_of_nonpos hc hU.le]
+    by_contra hc; push Not at hc; linarith only [mul_nonneg_of_nonpos_of_nonpos hc hU.le, p3]
   have h14 : galeD G.l G.m (x 1) (x 4) < 0 := neg_of_mul_pos_right p2 hU.le
   obtain ⟨q1, -, -⟩ := pole_signs F.perm₁₂ (G.hl.galeD G.hm (x 2)).perm₁₂ (self _) hκ2
   have h02 : 0 < galeD G.l G.m (x 0) (x 2) := by
     have : galeD G.l G.m (x 2) (x 0) < 0 := by
-      have h21 : galeD G.l G.m (x 2) (x 1) < 0 := by rw [anti]; linarith
+      have h21 : galeD G.l G.m (x 2) (x 1) < 0 := by rw [anti]; linarith only [h12]
       exact neg_of_mul_pos_right q1 h21.le
-    rw [anti]; linarith
+    rw [anti]; linarith only [this]
   obtain ⟨-, r2, r3⟩ := pole_signs F.swap₁ (G.hl.galeD G.hm (x 0)).swap₁ (self _)
-    (by rw [anti]; linarith)
+    (by rw [anti]; linarith only [hκ1])
   have h03 : galeD G.l G.m (x 0) (x 3) < 0 := neg_of_mul_neg_right r3 h02.le
   have h04 : galeD G.l G.m (x 0) (x 4) < 0 := neg_of_mul_pos_right r2 h03.le
   obtain ⟨s1, s2, -⟩ := pole_signs F.perm₂₃.perm₁₂.swap₁
     (G.hl.galeD G.hm (x 4)).perm₂₃.perm₁₂.swap₁ (self _) (by rw [anti]; exact neg_ne_zero.mpr hκ3)
   have h42 : galeD G.l G.m (x 4) (x 2) < 0 := by
-    have h41 : 0 < galeD G.l G.m (x 4) (x 1) := by rw [anti]; linarith
+    have h41 : 0 < galeD G.l G.m (x 4) (x 1) := by rw [anti]; linarith only [h14]
     obtain ⟨-, -, s3⟩ := pole_signs F.perm₂₃.perm₁₂.swap₁
       (G.hl.galeD G.hm (x 4)).perm₂₃.perm₁₂.swap₁ (self _) (by rw [anti]; exact neg_ne_zero.mpr hκ3)
     exact neg_of_mul_neg_right s3 h41.le
@@ -971,15 +971,16 @@ theorem type16_R2 {x : Fin 7 → ℝ³} (T : Type16 x) (O : Oct16 x)
     (T.q1356.toO 6 3 1 (by decide) (by decide) (by decide) (by decide)) (by simp) (by simp) hnd6
     (self _) h02.ne').mp h
   have hs0 : galeD G.l G.m (x 0) (x 2) + galeD G.l G.m (x 0) (x 4) < 0 := by
-    by_contra hc; push Not at hc; nlinarith
+    by_contra hc; push Not at hc; nlinarith only [h02, hc, i1]
   -- Plücker gives `[1 2] + [1 4] < 0`
   have hpl := galeD_plucker G.l G.m (x 1) (x 0) (x 4) (x 2)
   have hs1 : galeD G.l G.m (x 1) (x 2) + galeD G.l G.m (x 1) (x 4) < 0 := by
     by_contra hc; push Not at hc
     have : 0 < galeD G.l G.m (x 1) (x 0) * galeD G.l G.m (x 4) (x 2) := by
-      nlinarith [mul_pos h12 (show 0 < -galeD G.l G.m (x 0) (x 4) - galeD G.l G.m (x 0) (x 2) by
-        linarith), mul_nonneg h02.le hc]
-    nlinarith [mul_neg_of_pos_of_neg hκ1 h42]
+      linarith only [mul_pos h12 (show 0 < -galeD G.l G.m (x 0) (x 4) - galeD G.l G.m (x 0) (x 2) by
+        linarith), mul_nonneg h02.le hc, hpl, hs0]
+
+    linarith only [mul_neg_of_pos_of_neg hκ1 h42, this]
   exact facet_lt_of_dep (G.hl.galeD G.hm (x 1)).perm₁₂.perm₂₃.swap₂.swap₃
     (T.t036.toO 6 3 0 (by decide) (by decide) (by decide) (by decide)) (by simp) (by simp) hnd6'
     (self _) (mul_neg_of_pos_of_neg h12 hs1)
@@ -1016,12 +1017,12 @@ theorem isRupert_type16_V {x : Fin 7 → ℝ³} (T : Type16 x) (O : Oct16 x)
       set F := O.facets T
       obtain ⟨-, -, p3⟩ := pole_signs F (G.hl.galeD G.hm (x 1)) (galeD_self _ _ _) hκ1.ne'
       have h12 : 0 < galeD G.l G.m (x 1) (x 2) := by
-        by_contra hc; push Not at hc; nlinarith [mul_nonneg_of_nonpos_of_nonpos hc hU.le]
+        by_contra hc; push Not at hc; linarith only [mul_nonneg_of_nonpos_of_nonpos hc hU.le, p3]
       obtain ⟨-, -, q3⟩ := pole_signs F.perm₁₂ (G.hl.galeD G.hm (x 2)).perm₁₂ (galeD_self _ _ _)
         hκ2.ne'
       have h23 : 0 < galeD G.l G.m (x 2) (x 3) := by
-        have h21 : galeD G.l G.m (x 2) (x 1) < 0 := by rw [anti]; linarith
-        by_contra hc; push Not at hc; nlinarith [mul_nonneg_of_nonpos_of_nonpos h21.le hc]
+        have h21 : galeD G.l G.m (x 2) (x 1) < 0 := by rw [anti]; linarith only [h12]
+        by_contra hc; push Not at hc; linarith only [mul_nonneg_of_nonpos_of_nonpos h21.le hc, q3]
       exact type16_not_bad35_T4σ' T O G (mul_pos h23 hκ1) hκ3 (mid h0) (mid h1)
     · exact type16_not_bad35_thirdQuad T O (mid h0) (mid h1)
 

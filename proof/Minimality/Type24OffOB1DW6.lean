@@ -87,7 +87,7 @@ theorem dw7_c4 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (h46 : DwV46 x)
     rw [g66, g22]
     linear_combination e2 - e6 + (oblX6 x 4 - 1) * c1 + t2
   by_contra hc; push Not at hc
-  nlinarith [mul_pos hb4 ha2, mul_nonneg (by linarith : (0:ℝ) ≤ 1 - oblX6 x 4) ha6.le]
+  nlinarith only [key, mul_pos hb4 ha2, mul_nonneg (by linarith : (0:ℝ) ≤ 1 - oblX6 x 4) ha6.le]
 
 set_option maxHeartbeats 1000000 in
 /-- **View A `(vA, N4, x 0 - x 6)` is a lex cell** on `x 4` above `x 6`, `x 5` above `x 2`, with the right top
@@ -121,34 +121,34 @@ theorem dw7_viewA (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 
     linarith
   have hP0 : 0 < ⟪x 4 - x 0, x 5 - x 0⟫ := by
     by_contra hc; push Not at hc
-    nlinarith [mul_pos (sub_pos.2 hs1) hE0, mul_nonneg ht.le (neg_nonneg.2 hc)]
+    nlinarith only [hP, mul_pos (sub_pos.2 hs1) hE0, mul_nonneg ht.le (neg_nonneg.2 hc)]
   have hQ0 : ⟪x 4 - x 0, x 5 - x 0⟫ < ⟪x 0 - x 4, x 0 - x 4⟫ := by
     by_contra hc; push Not at hc
-    nlinarith [mul_pos (by linarith : (0:ℝ) < s + t - 1) hE0, mul_le_mul_of_nonneg_left hc ht.le]
+    nlinarith only [hP, mul_pos (by linarith : (0:ℝ) < s + t - 1) hE0, mul_le_mul_of_nonneg_left hc ht.le]
   -- facet signs at level 1
   have n0 : ⟪F.N 0, dwVA x⟫ < 0 := by
     rw [dw7_nA, F.zero 0 0 (by decide), dw6_f0 F 4]
     have f6 := F.neg 0 6 (by decide)
     have f4 := F.neg 0 4 (by decide)
     rw [dw6_f0 F 4] at f4
-    nlinarith [mul_nonneg hE0.le (mul_nonneg (sub_pos.2 hc4).le (neg_pos.2 f6).le), mul_pos hH0 (neg_pos.2 f4)]
+    nlinarith only [mul_nonneg hE0.le (mul_nonneg (sub_pos.2 hc4).le (neg_pos.2 f6).le), mul_pos hH0 (neg_pos.2 f4)]
   have n1 : ⟪F.N 1, dwVA x⟫ < 0 := by
     rw [dw7_nA, F.zero 1 0 (by decide), F.zero 1 6 (by decide)]
-    nlinarith [mul_pos (add_pos hE0 hH0) (neg_pos.2 (F.neg 1 4 (by decide)))]
+    nlinarith only [mul_pos (add_pos hE0 hH0) (neg_pos.2 (F.neg 1 4 (by decide)))]
   have n2 : ⟪F.N 2, dwVA x⟫ < 0 := by
     have z : F.f 2 (x 4) - F.f 2 (x 6) = 0 := by
       rw [← F.inner_sub 2 4 6, ← hE, F.inner_sub 2 5 2, F.zero 2 5 (by decide), F.zero 2 2 (by decide)]; ring
     rw [dw7_nA, z, F.zero 2 0 (by decide)]
-    nlinarith [mul_pos hH0 (neg_pos.2 (F.neg 2 4 (by decide)))]
+    nlinarith only [mul_pos hH0 (neg_pos.2 (F.neg 2 4 (by decide)))]
   have n3 : 0 < ⟪F.N 3, dwVA x⟫ := by
     rw [dw7_nA, F.zero 3 0 (by decide), F.zero 3 4 (by decide)]
-    nlinarith [mul_pos hE0 (neg_pos.2 (F.neg 3 6 (by decide)))]
+    nlinarith only [mul_pos hE0 (neg_pos.2 (F.neg 3 6 (by decide)))]
   have n4 : ⟪F.N 4, dwVA x⟫ = 0 := by
     rw [dw7_nA, F.zero 4 0 (by decide), F.zero 4 4 (by decide), F.zero 4 6 (by decide)]; ring
   have n5 : ⟪F.N 5, dwVA x⟫ < 0 := by
     rw [dw7_nA, F.zero 5 6 (by decide), bs_f5_obl F 4, hw4]
     have := F.neg 5 0 (by decide)
-    nlinarith [mul_pos hE0 (neg_pos.2 this)]
+    nlinarith only [mul_pos hE0 (neg_pos.2 this)]
   have n6 : 0 < ⟪F.N 6, dwVA x⟫ := by
     have z : F.f 6 (x 4) - F.f 6 (x 6) = 0 := by
       rw [← F.inner_sub 6 4 6, ← hE, F.inner_sub 6 5 2, F.zero 6 5 (by decide), F.zero 6 2 (by decide)]; ring
@@ -157,13 +157,13 @@ theorem dw7_viewA (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 
     have f0 := F.neg 6 0 (by decide)
     have k : 0 < F.f 6 (x 4) - F.f 6 (x 0) := by
       by_contra hc; push Not at hc
-      nlinarith [mul_pos (sub_pos.2 ht1) (neg_pos.2 f0), mul_nonneg hs.le (neg_nonneg.2 hc)]
-    rw [dw7_nA, z]; nlinarith [mul_pos hH0 k]
+      nlinarith only [a, mul_pos (sub_pos.2 ht1) (neg_pos.2 f0), mul_nonneg hs.le (neg_nonneg.2 hc)]
+    rw [dw7_nA, z]; nlinarith only [mul_pos hH0 k]
   have n7 : 0 < ⟪F.N 7, dwVA x⟫ := by
     rw [dw7_nA, F.zero 7 6 (by decide)]; unfold DwC7 at hC; linarith
   have n8 : 0 < ⟪F.N 8, dwVA x⟫ := by
     rw [dw7_nA, F.zero 8 4 (by decide), F.zero 8 6 (by decide)]
-    nlinarith [mul_pos hH0 (neg_pos.2 (F.neg 8 0 (by decide)))]
+    nlinarith only [mul_pos hH0 (neg_pos.2 (F.neg 8 0 (by decide)))]
   -- rim comparisons at level 1
   have h26 : x 2 - x 6 = x 5 - x 4 := by
     calc x 2 - x 6 = x 5 - x 4 - ((x 5 - x 2) - (x 4 - x 6)) := by abel
@@ -176,7 +176,7 @@ theorem dw7_viewA (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 
       rw [hEe, show x 5 - x 4 = (x 5 - x 0) - (x 4 - x 0) by abel, show x 0 - x 4 = -(x 4 - x 0) by abel,
         inner_neg_right, inner_sub_left, real_inner_comm (x 4 - x 0) (x 5 - x 0)]; ring
     rw [l1, l2, ← h26, inner_sub_left] at h
-    nlinarith [mul_pos hH0 (sub_pos.2 hQ0)]
+    nlinarith only [h, mul_pos hH0 (sub_pos.2 hQ0)]
   have r05 : ⟪x 0, dwVA x⟫ < ⟪x 5, dwVA x⟫ := by
     have h := dw7_rA (x := x) (x 0 - x 5)
     have l1 : ⟪x 0 - x 5, x 4 - x 6⟫ = 0 := by
@@ -185,7 +185,7 @@ theorem dw7_viewA (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 
       rw [show x 0 - x 5 = -(x 5 - x 0) by abel, show x 0 - x 4 = -(x 4 - x 0) by abel, inner_neg_neg,
         real_inner_comm]
     rw [l1, l2, inner_sub_left] at h
-    nlinarith [mul_pos hH0 hP0]
+    nlinarith only [h, mul_pos hH0 hP0]
   have r06 : ⟪x 0, dwVA x⟫ = ⟪x 6, dwVA x⟫ := by
     have h := dw7_rA (x := x) (x 0 - x 6)
     have l1 : ⟪x 0 - x 6, x 4 - x 6⟫ = ⟪x 4 - x 6, x 4 - x 6⟫ := by

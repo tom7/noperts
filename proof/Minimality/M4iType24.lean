@@ -1,9 +1,8 @@
 module
 
-public import Minimality.M4hType24
+public import Minimality.SilS0XC
+public import MathlibSubset
 public import Minimality.M4fType24
-public import Minimality.M4Sym24
-public import Minimality.GenQuad
 
 @[expose] public section
 
@@ -25,7 +24,7 @@ open Finset Filter
 namespace Minimality.T24.A19
 
 open Minimality Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT Minimality.T24.RCell
-  Minimality.LexCell Minimality.Split Minimality.T24.M4 Minimality.T24.A7 Minimality.T24.A8
+  Minimality.LexCell Minimality.Split Minimality.T24.M4 Minimality.T24.A7
   Minimality.T24.Sym
 
 /-- S3 (I3 consequence): `nB > 0 ∨ nC > 0` when `a4 < 1 ∨ a5 < 1`. -/

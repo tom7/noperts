@@ -1,9 +1,9 @@
 module
 
+public import Minimality.CaseC18Tests
 public import Minimality.CaseC20Bridge
-public import Minimality.CaseC20ST
-public import Minimality.CaseC20NR
 public import Minimality.CaseC20Pos
+public import Minimality.CaseC20ST
 
 @[expose] public section
 

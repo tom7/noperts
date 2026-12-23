@@ -88,30 +88,6 @@ theorem lexdn_n7n (F : S0xFac 9 s0x_S24 x) (ε t : ℝ) :
 
 /-! ### D. Rim data and rim bridges -/
 
-private theorem r0625_inj : Function.Injective (![0, 6, 2, 5] : ZMod 4 → Fin 7) := by decide
-private theorem r0625_a_mem : ∀ i : ZMod 4,
-    (![0, 6, 2, 5] : ZMod 4 → Fin 7) i ∈ s0x_S24 ((![1, 5, 2, 2] : ZMod 4 → Fin 9) i) ∧
-    (![0, 6, 2, 5] : ZMod 4 → Fin 7) (i + 1 : ZMod 4) ∈
-      s0x_S24 ((![1, 5, 2, 2] : ZMod 4 → Fin 9) i) := by
-  intro i; fin_cases i <;> decide
-private theorem r0625_b_mem : ∀ i : ZMod 4,
-    (![0, 6, 2, 5] : ZMod 4 → Fin 7) i ∈ s0x_S24 ((![4, 7, 6, 3] : ZMod 4 → Fin 9) i) ∧
-    (![0, 6, 2, 5] : ZMod 4 → Fin 7) (i + 1 : ZMod 4) ∈
-      s0x_S24 ((![4, 7, 6, 3] : ZMod 4 → Fin 9) i) := by
-  intro i; fin_cases i <;> decide
-
-private theorem r0462_inj : Function.Injective (![0, 4, 6, 2] : ZMod 4 → Fin 7) := by decide
-private theorem r0462_a_mem : ∀ i : ZMod 4,
-    (![0, 4, 6, 2] : ZMod 4 → Fin 7) i ∈ s0x_S24 ((![4, 4, 5, 0] : ZMod 4 → Fin 9) i) ∧
-    (![0, 4, 6, 2] : ZMod 4 → Fin 7) (i + 1 : ZMod 4) ∈
-      s0x_S24 ((![4, 4, 5, 0] : ZMod 4 → Fin 9) i) := by
-  intro i; fin_cases i <;> decide
-private theorem r0462_b_mem : ∀ i : ZMod 4,
-    (![0, 4, 6, 2] : ZMod 4 → Fin 7) i ∈ s0x_S24 ((![3, 8, 7, 2] : ZMod 4 → Fin 9) i) ∧
-    (![0, 4, 6, 2] : ZMod 4 → Fin 7) (i + 1 : ZMod 4) ∈
-      s0x_S24 ((![3, 8, 7, 2] : ZMod 4 → Fin 9) i) := by
-  intro i; fin_cases i <;> decide
-
 /-! ### E. Outer regimes (A357 1(c)) -/
 
 /-! ### F. The `-N7` tilt: `R3`, `R1`, `R2` (A359 3) -/

@@ -1,7 +1,6 @@
 module
 
 public import Minimality.Type16SAT.TriDataY
-public import Minimality.Type16SAT.TriSound
 
 @[expose] public section
 

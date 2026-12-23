@@ -1,7 +1,7 @@
 module
 
-public import Minimality.LexCell
-public import Minimality.MidQuad2
+public import MathlibSubset
+public import Minimality.ResidueRows
 
 @[expose] public section
 

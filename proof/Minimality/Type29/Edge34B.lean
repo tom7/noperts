@@ -18,7 +18,7 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
 open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
-open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.ArcView
+open Minimality.H29.RimCerts
 
 namespace Minimality.H29.Edge34
 
@@ -80,45 +80,6 @@ structure Region34B (a b h c e k s t : ℝ) : Prop where
   hF4 : e * h * (s - 1) < k * t * (a - h)
   hN : t * (1 + c - k) - (s - 1) * e ≤ t * a + (s - 1) * b - t * h + t
   hG : 0 < (1 - t) * ((k * a - h * c) * (s - 1)) + s * ((k - h) * (t * (a - h)) - h * (s - 1) * (e + b))
-
-/-- The common direction of the facets 015 and 346 is in the closed cone of the rim 0143. -/
-theorem row_B (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
-    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (R : Region34B a b h c e k s t) :
-    0 ≤ ⟪x 3 - x 4, Y N (a * (s - 1)) (t * (a - h)) (-(h * (s - 1)))⟫ := by
-  have hs1 : 0 < s - 1 := sub_pos.2 R.hs
-  have hLp : 0 < a - h := sub_pos.2 R.hL
-  have hd : (s - 1) * (-(2 * t / (s - 1))) = -(2 * t) := by field_simp
-  have ha := H.ha
-  have ht := H.ht
-  have f0 : 0 < (k * a - h * c) * (b * (s - 1) + t * (a - h)) :=
-    mul_pos H.x0F4 (add_pos (mul_pos H.hb hs1) (mul_pos ht hLp))
-  have f3 : 0 < a * ((a - h) * t - (1 - b) * (s - 1)) := mul_pos ha (by linarith [R.hD4])
-  have f5 : 0 < h * (s - 1) := mul_pos H.hh hs1
-  have f6 : 0 < (a - h) * (t * (1 + c - k) - (s - 1) * e) := mul_pos hLp H.x2F7
-  have f8 : 0 < (1 - t) * (a * (s - 1)) + s * (t * (a - h)) - s * (h * (s - 1)) := by
-    have e8 : a * h * ((1 - t) * (a * (s - 1)) + s * (t * (a - h)) - s * (h * (s - 1))) =
-        s * h * (a * ((a - h) * t - (1 - b) * (s - 1))) + a * ((1 - t) * a - s * b - s * h + s) * (h * (s - 1)) := by ring
-    refine (mul_pos_iff_of_pos_left (mul_pos ha H.hh)).1 ?_
-    rw [e8]
-    exact add_pos (mul_pos (mul_pos H.hs H.hh) f3) (mul_pos (mul_pos ha H.x0F8) f5)
-  have hD3 := R.hD3
-  unfold D3 at hD3
-  refine row34_gen N hN ha2 hb0 L (v := ![a * (s - 1), t * (a - h), -(h * (s - 1))]) (d := ![0, -(2 * t / (s - 1)), -1]) ?_
-  intro i
-  fin_cases i
-  · left; simp [sg34, ffp]; nlinarith
-  · right; constructor <;> simp [sg34, ffp]
-    · nlinarith
-    · exact ha
-  · left; simp [sg34, ffp]; nlinarith
-  · left; simp [sg34, ffp]; nlinarith
-  · left; simp [sg34, ffp]; nlinarith [R.hF4]
-  · left; simp [sg34, ffp]; nlinarith
-  · left; simp [sg34, ffp]; nlinarith
-  · right; constructor <;> simp [sg34, ffp]
-    · nlinarith
-    · nlinarith
-  · left; simp [sg34, ffp]; nlinarith
 
 /-- The region is not empty (an open shape of the sample, rounded). -/
 example : Region34B (209/2) (1/2) (1/4) (455/4) (1/2) (1) (307/2) (3/4) := by

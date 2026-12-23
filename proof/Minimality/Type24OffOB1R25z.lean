@@ -1,7 +1,8 @@
 module
 
-public import Minimality.Type24OffOB1All10
+public import MathlibSubset
 public import Minimality.Type24MerC6C10
+public import Minimality.Type24OffOB1All5
 
 /-!
 # Type 24 off-`OB1`: the `R25z` corner by the diagonal slide face chord (job OFFR25Z)

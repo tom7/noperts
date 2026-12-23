@@ -56,13 +56,4 @@ theorem not_stageGCells_of_genResid (N : NF29 x) (hN : IsNopert (univ.image x)) 
     not_cellT3_of_genResid N hD.hb0 hD.hOB hres h,
     not_cellT1Slab_all N hN hD.ha2 hD.hb0 hD.hOB hD.hZ h]
 
-theorem Chamber29Remaining.stageGDomain {N : NF29 x} (h : Chamber29Remaining N) : StageGDomain N where
-  ha2 := h.1.1
-  hb0 := h.1.2.1
-  hV := h.1.2.2
-  hOB := h.ob6
-  hZ := by
-    have h23 : Hole29R23 x N := h.2.1.1.1.1.1.1
-    exact (hole29_of_hole29R7 h23.1.1.1.1.1.1.1.1.1.1.1.1.1).2.1
-
 end Minimality.H29

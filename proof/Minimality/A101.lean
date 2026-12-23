@@ -1,9 +1,10 @@
 module
 
-public import Minimality.A97
-public import Minimality.A96
+public import MathlibSubset
 public import Minimality.A101S6a
 public import Minimality.A101S6s
+public import Minimality.A92
+public import Minimality.A96
 
 @[expose] public section
 
@@ -860,14 +861,6 @@ theorem z_facts_c (c : WCtx x F s t) (k : ℝ) :
   · rw [← hZ', ← real_inner_smul_left, hZ, p2, part1, hq1, hr1]; ring
   · rw [h60]; linarith [p3]
 
-theorem Qh_alg {S : SD} (a : ScA S) (k : Sc10 S) : S.h * S.R * (1 - S.θ) ≤ S.Q := by
-  have hσ : 0 ≤ 1 - S.θ := by linarith [a.hθ1]
-  have hpd : 0 < S.p * S.d0 := mul_pos a.hp a.hd0
-  have h1 := mul_le_mul_of_nonneg_left k.k4 hσ
-  have h2 : (1 - S.θ) * (S.R0 + S.θ) ≤ S.P := by
-    rw [a.eP]; linarith only [mul_nonneg a.hR0 a.hθ0.le]
-  have h3 : S.p * S.d0 * ((1 - S.θ) * (S.R0 + S.θ)) ≤ S.p * S.d0 * S.P := mul_le_mul_of_nonneg_left h2 hpd.le
-  rw [a.eQ]; linarith only [h1, h3]
 theorem z_x20_c (c : WCtx x F s t) (k : ℝ) :
     ⟪x 2 - x 0, WallEdges.Wv x + k • (x 6 - x 2)⟫ = -k * WallEdges.chi x := by
   have haW : ⟪x 0 - x 2, WallEdges.Wv x⟫ = 0 := by

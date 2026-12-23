@@ -1,6 +1,8 @@
 module
 
+public import MathlibSubset
 public import Minimality.OffBandView36
+public import Minimality.OffBandWlog
 
 @[expose] public section
 

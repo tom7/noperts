@@ -1,9 +1,8 @@
 module
 
-public import Minimality.Type24OffOB1Res28
+public import MathlibSubset
+public import Minimality.Type24OffOB1DW9
 public import Minimality.Type24OffOB1K0B
-public import Minimality.Type24ViewGen
-public import Minimality.M4Type24
 
 /-!
 # Type 24 off `OB1`: the K0 closer, first part (job K0MAIN, Carbon A120, A120 CHECK 2026-12-01)

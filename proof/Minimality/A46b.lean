@@ -22,18 +22,6 @@ variable {x : Fin 7 → ℝ³}
 
 /-! ### 1. the four rims `2-1-6-[4]-3-[5]` (facet 5 up) -/
 
-def rimA : ZMod 6 → Fin 7 := ![2, 1, 6, 4, 3, 5]
-theorem rimA_inj : Function.Injective rimA := by decide
-theorem rimA_cyc : S0xCycUD s0x_S24 rimA {5, 6, 8} {0, 1, 2, 3, 4} := by decide +kernel
-def rimB : ZMod 5 → Fin 7 := ![2, 1, 6, 3, 5]
-theorem rimB_cyc : S0xCycUD s0x_S24 rimB {5, 6, 7} {0, 1, 2, 3, 8} := by decide +kernel
-def rimC : ZMod 5 → Fin 7 := ![2, 1, 6, 4, 3]
-theorem rimC_inj : Function.Injective rimC := by decide
-theorem rimC_cyc : S0xCycUD s0x_S24 rimC {5, 7, 8} {0, 1, 3, 4, 6} := by decide +kernel
-def rimD : ZMod 4 → Fin 7 := ![2, 1, 6, 3]
-theorem rimD_inj : Function.Injective rimD := by decide
-theorem rimD_cyc : S0xCycUD s0x_S24 rimD {5, 7} {0, 1, 6, 8} := by decide +kernel
-
 /-! ### 2. the transverse signs `nu, rho > 0` (A46 (5), (6)) -/
 
 theorem cap_e20 (x : Fin 7 → ℝ³) : x 2 - x 0 = capView x (-1) 1 0 := by simp only [capView]; module

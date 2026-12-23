@@ -1,15 +1,14 @@
 module
 
-public import Minimality.Type29.EndgameTie
+public import MathlibSubset
+public import Minimality.Type29.Chamber
+public import Minimality.Type29.Far
 public import Minimality.Type29.P1Alg
 public import Minimality.Type29.P1Ord0
-public import Minimality.Type29.WallGN
-public import Minimality.Type29.P1Row12
 public import Minimality.Type29.P1PerpV0
-public import Minimality.Type29.Far
-public import Minimality.Type29.WallH4U
-public import Minimality.Type29.WallOrd
-public import Minimality.Type29.WallP1
+public import Minimality.Type29.P1Row12
+public import Minimality.Type29.Tie356
+public import Minimality.Type29.WallA185
 
 /-!
 # Type 29, piece P1 (`q = 0`) closed by Astra A205 section 3
@@ -28,7 +27,7 @@ open Finset
 open scoped RealInnerProductSpace
 open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
 open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
-open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.ArcView
+open Minimality.H29.RimCerts
 open Minimality.H29.Edge34 Minimality.H29.Transport
 
 namespace Minimality.H29.P1A205

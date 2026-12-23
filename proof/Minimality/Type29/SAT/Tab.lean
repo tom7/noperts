@@ -1,6 +1,6 @@
 module
 
-public import Minimality.Type29.SAT.Ent3
+public import Minimality.Type29SAT.Ent2
 
 @[expose] public section
 

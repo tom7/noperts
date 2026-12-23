@@ -1,8 +1,7 @@
 module
 
-public import Minimality.ViewP
+public import MathlibSubset
 public import Minimality.RimBridge
-public import Minimality.Sym24Transport
 
 @[expose] public section
 

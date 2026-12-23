@@ -44,9 +44,6 @@ noncomputable def Uq (F : S0xFac 9 s0x_S24 x) : ℝ := ⟪F.N 3, x 2 - x 1⟫ / 
 /-- Astra's `V = <N3, C> / <N3, A>`. -/
 noncomputable def Vq (F : S0xFac 9 s0x_S24 x) : ℝ := ⟪F.N 3, x 6 - x 1⟫ / ⟪F.N 3, x 0 - x 1⟫
 
-/-- reciprocal depth `zv(R) = (xv - x1).Rst`. -/
-noncomputable def zR (x : Fin 7 → ℝ³) (v : Fin 7) : ℝ := ⟪x v - x 1, A81.Rst x⟫
-
 /-- `H5 = N.T0 = (x5 - x0).(x5 - x3)` (A128 (15)). -/
 noncomputable def H5 (x : Fin 7 → ℝ³) : ℝ := ⟪x 5 - x 0, x 5 - x 3⟫
 /-- `H6 = E5.T0 = (x5 - x2).(x5 - x3)` (A128 (15)). -/

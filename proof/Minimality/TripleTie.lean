@@ -535,9 +535,6 @@ def TieHW (Rb : Prop) (Q1 Q2 : Finset ℝ³) (v p q : ℝ³) (h : ℝ³ → ℝ)
   TieH Q1 Q2 v p q h ∨ (Rb ∧ h p = h q ∧ h v ≠ h p) ∨ (h p = h q ∧ h v = h p ∧
     (OneSided Q1 v p h ∨ OneSided Q2 v q h ∨ 0 < ⟪q - p, p - v⟫ ∨ 0 < ⟪p - q, q - v⟫))
 
-theorem TieHR.toT {Q1 Q2 : Finset ℝ³} {v p q : ℝ³} {h : ℝ³ → ℝ} (H : TieHR Q1 Q2 v p q h) :
-    TieHT Q1 Q2 v p q h := Or.inl H
-
 theorem TieHT.toW {Q1 Q2 : Finset ℝ³} {v p q : ℝ³} {h : ℝ³ → ℝ} (H : TieHT Q1 Q2 v p q h) :
     TieHW True Q1 Q2 v p q h := by
   rcases H with (H | H) | H
@@ -846,16 +843,6 @@ theorem isRupert_vertex_coords_tieW {Rb : Prop} (O r1 r2 : ℝ²) (hρ : 0 < cro
       · rw [angle_frame2 (pt1 p hp) hq' hv'] at h
         rw [← e1, ← f1]; exact Or.inr (Or.inr (Or.inr (pos_of_mul_pos_right h hbq.le)))
 
-/-- The former general position `TriGenTieWN`, kept for reference: as `TriGenTieW`, with no
-segment at all parallel to the line.  `TriGenTieWN.weaken` gives `TriGenTieW`. -/
-def TriGenTieWN (Rb : Prop) (V Q1 Q2 : Finset ℝ³) (v : ℝ³) : Prop :=
-  ∀ f1 f2 : ℝ³ →ᵃ[ℝ] ℝ, (∀ p ∈ Q1, f1 p = 0) → (∀ p ∈ V, p ∉ Q1 → f1 p < 0) →
-    (∀ p ∈ Q2, f2 p = 0) → (∀ p ∈ V, p ∉ Q2 → f2 p < 0) →
-    ∀ e : ℝ³, e ≠ 0 → f1 (v + e) = 0 → f2 (v + e) = 0 →
-      (∀ p ∈ V, ∀ q ∈ V, p ≠ q → ∀ c : ℝ, q - p ≠ c • e) ∧
-      ∀ p ∈ Q1, ∀ q ∈ Q2, p ≠ q → (∀ p' ∈ Q1, f2 p ≤ f2 p') → (∀ q' ∈ Q2, f1 q ≤ f1 q') →
-        TieHW Rb Q1 Q2 v p q (fun x => ⟪x, e⟫)
-
 /-- General position at the line of the planes of two facets with the far
 condition `TieHW Rb` (the lifting form), **segments parallel to the line allowed between two
 middles of one face, or two hidden vertices** (`MidPair`; FEWER-FACES-PROOFS.md Proposition
@@ -870,23 +857,6 @@ def TriGenTieW (Rb : Prop) (V Q1 Q2 : Finset ℝ³) (v : ℝ³) : Prop :=
           p q) ∧
       ∀ p ∈ Q1, ∀ q ∈ Q2, p ≠ q → (∀ p' ∈ Q1, f2 p ≤ f2 p') → (∀ q' ∈ Q2, f1 q ≤ f1 q') →
         TieHW Rb Q1 Q2 v p q (fun x => ⟪x, e⟫)
-
-/-- No parallel segment at all gives `TriGenTieW`. -/
-theorem TriGenTieWN.weaken {Rb : Prop} {V Q1 Q2 : Finset ℝ³} {v : ℝ³}
-    (h : TriGenTieWN Rb V Q1 Q2 v) : TriGenTieW Rb V Q1 Q2 v := by
-  intro f1 f2 z1 n1 z2 n2 e he e1 e2
-  obtain ⟨hpar, hfar⟩ := h f1 f2 z1 n1 z2 n2 e he e1 e2
-  exact ⟨fun p hp q hq hpq c hc => absurd hc (hpar p hp q hq hpq c), hfar⟩
-
-/-- The former general position `TriGenTieTN`, kept for reference: as `TriGenTieT`, with no
-segment at all parallel to the line.  `TriGenTieTN.weaken` gives `TriGenTieT`. -/
-def TriGenTieTN (V Q1 Q2 : Finset ℝ³) (v : ℝ³) : Prop :=
-  ∀ f1 f2 : ℝ³ →ᵃ[ℝ] ℝ, (∀ p ∈ Q1, f1 p = 0) → (∀ p ∈ V, p ∉ Q1 → f1 p < 0) →
-    (∀ p ∈ Q2, f2 p = 0) → (∀ p ∈ V, p ∉ Q2 → f2 p < 0) →
-    ∀ e : ℝ³, e ≠ 0 → f1 (v + e) = 0 → f2 (v + e) = 0 →
-      (∀ p ∈ V, ∀ q ∈ V, p ≠ q → ∀ c : ℝ, q - p ≠ c • e) ∧
-      ∀ p ∈ Q1, ∀ q ∈ Q2, p ≠ q → (∀ p' ∈ Q1, f2 p ≤ f2 p') → (∀ q' ∈ Q2, f1 q ≤ f1 q') →
-        TieHT Q1 Q2 v p q (fun x => ⟪x, e⟫)
 
 /-- **General position for Lemma T at the line of the planes of two facets, the
 triple tie settled** (Theorem 24.5): as `TriGenTieR`, with `TieHT` at the far
@@ -905,19 +875,6 @@ def TriGenTieT (V Q1 Q2 : Finset ℝ³) (v : ℝ³) : Prop :=
           p q) ∧
       ∀ p ∈ Q1, ∀ q ∈ Q2, p ≠ q → (∀ p' ∈ Q1, f2 p ≤ f2 p') → (∀ q' ∈ Q2, f1 q ≤ f1 q') →
         TieHT Q1 Q2 v p q (fun x => ⟪x, e⟫)
-
-/-- No parallel segment at all gives `TriGenTieT`. -/
-theorem TriGenTieTN.weaken {V Q1 Q2 : Finset ℝ³} {v : ℝ³} (h : TriGenTieTN V Q1 Q2 v) :
-    TriGenTieT V Q1 Q2 v := by
-  intro f1 f2 z1 n1 z2 n2 e he e1 e2
-  obtain ⟨hpar, hfar⟩ := h f1 f2 z1 n1 z2 n2 e he e1 e2
-  exact ⟨fun p hp q hq hpq c hc => absurd hc (hpar p hp q hq hpq c), hfar⟩
-
-theorem TriGenTieR.toT {V Q1 Q2 : Finset ℝ³} {v : ℝ³} (h : TriGenTieR V Q1 Q2 v) :
-    TriGenTieT V Q1 Q2 v := by
-  intro f1 f2 z1 n1 z2 n2 e he e1 e2
-  obtain ⟨hpar, hfar⟩ := h f1 f2 z1 n1 z2 n2 e he e1 e2
-  exact ⟨hpar, fun p hp q hq hpq h1 h2 => (hfar p hp q hq hpq h1 h2).toT⟩
 
 theorem TriGenTieT.toW {V Q1 Q2 : Finset ℝ³} {v : ℝ³} (h : TriGenTieT V Q1 Q2 v) :
     TriGenTieW True V Q1 Q2 v := by
@@ -1218,7 +1175,6 @@ theorem isRupert_of_facets_vertex_tieW {Rb : Prop} (V : Finset ℝ³) (hgen : No
     ⟨xa, hxa, xb, hxb, hxav, hxbv, hin' f1 f2 z1 n1 z2 n2⟩ hsol
   exact hgen
 
-
 set_option maxHeartbeats 4000000 in
 /-- **Lemma T over a vertex, the triple tie settled, facet form**: as
 `isRupert_of_facets_vertex_tieR`, with `TriGenTieT` (Theorem 24.5 at the triple tie). -/
@@ -1339,11 +1295,6 @@ def TriGenPar (V Q1 Q2 : Finset ℝ³) (v : ℝ³) : Prop :=
     ∀ e : ℝ³, e ≠ 0 → f1 (v + e) = 0 → f2 (v + e) = 0 →
       ∀ p ∈ V, ∀ q ∈ V, p ≠ q → ∀ c : ℝ, q - p = c • e →
         MidPair Q1 Q2 (fun p => ∀ p' ∈ Q1, f2 p ≤ f2 p') (fun q => ∀ q' ∈ Q2, f1 q ≤ f1 q') p q
-
-/-- No parallel segment at all gives `TriGenPar`. -/
-theorem TriGenParN.weaken {V Q1 Q2 : Finset ℝ³} {v : ℝ³} (h : TriGenParN V Q1 Q2 v) :
-    TriGenPar V Q1 Q2 v := fun f1 f2 z1 n1 z2 n2 e he e1 e2 p hp q hq hpq c hc =>
-  absurd hc (h f1 f2 z1 n1 z2 n2 e he e1 e2 p hp q hq hpq c)
 
 theorem TriGenTri.par {V Q1 Q2 : Finset ℝ³} {v : ℝ³} (h : TriGenTri V Q1 Q2 v) :
     TriGenPar V Q1 Q2 v := fun f1 f2 z1 n1 z2 n2 e he e1 e2 =>

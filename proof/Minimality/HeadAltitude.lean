@@ -134,24 +134,8 @@ noncomputable def g0 (x : Fin 7 → ℝ³) : ℝ := -be12 x * Gm x 0 1 - ga12 x 
 
 /-! ### 4. Generic frame view, rotation, and the walls 012 / 016 -/
 
-/-- The frame vector `v0 (x0 - x1) + v1 (x2 - x1) + v2 (x6 - x1)`. -/
-noncomputable def frameVec (x : Fin 7 → ℝ³) (v0 v1 v2 : ℝ) : ℝ³ :=
-  v0 • (x 0 - x 1) + v1 • (x 2 - x 1) + v2 • (x 6 - x 1)
-
 /-! #### Wall 012: `AltA01t` (rim `0 2 3 6 4`) -/
 
-noncomputable def be01 (x : Fin 7 → ℝ³) : ℝ := Gm x 1 1 - Gm x 0 1
-noncomputable def ga01 (x : Fin 7 → ℝ³) : ℝ := Gm x 0 0 - Gm x 0 1
-/-- `D01 = G00 G11 - G01²`. -/
-noncomputable def D01 (x : Fin 7 → ℝ³) : ℝ := Gm x 0 0 * Gm x 1 1 - Gm x 0 1 ^ 2
-/-- `g2w = -(G11 - G01) G02 - (G00 - G01) G12`. -/
-noncomputable def g2w (x : Fin 7 → ℝ³) : ℝ := -be01 x * Gm x 0 2 - ga01 x * Gm x 1 2
-
 /-! #### Wall 016: `AltA02t` (rim `0 5 2 3 6`) -/
-
-noncomputable def be02 (x : Fin 7 → ℝ³) : ℝ := Gm x 2 2 - Gm x 0 2
-noncomputable def ga02 (x : Fin 7 → ℝ³) : ℝ := Gm x 0 0 - Gm x 0 2
-/-- `g1w = -(G22 - G02) G01 - (G00 - G02) G12`. -/
-noncomputable def g1w (x : Fin 7 → ℝ³) : ℝ := -be02 x * Gm x 0 1 - ga02 x * Gm x 1 2
 
 end Minimality.HeadAltitude

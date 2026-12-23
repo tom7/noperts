@@ -1,24 +1,5 @@
 module
-public import Minimality.Type24Cell
-public import Minimality.Type24OffOB1Res
-public import Minimality.Type24OffOB1T234N
-public import Minimality.DepthSeparated
-public import Minimality.MonoCorner
-public import Minimality.Type24WDCell
-public import Minimality.Type24HoleStatement
-public import Minimality.HiddenCapFree
-public import Minimality.EdgePlane
-public import Minimality.Type24BeltCell
-public import Minimality.SplitEdgePlane
-public import Minimality.EdgePlaneHidden
-public import Minimality.Type24SplitFamily
-public import Minimality.Type24LexEP
-public import Minimality.SameView
-public import Minimality.Type24WallFoot126
-public import Minimality.TieMerge
-public import Minimality.RobustUnimodal
-public import Mathlib
-public import Minimality.Type24OffOB1DW
+public import MathlibSubset
 public import Minimality.Type24CorePieces12
 
 /-!

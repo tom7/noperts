@@ -24,7 +24,7 @@ open Minimality.T24.Sym Minimality.T24.Kenobi Minimality.T24.Z0
 open Minimality.T24.ChamberAssembly
 open Minimality.Frame Minimality.CoverOB1 Minimality.TailK2Close
 open Minimality.FootView012 Minimality.FootView012b
-open Minimality.FootView126 Minimality.FootView025 Minimality.GlueChain
+open Minimality.FootView126 Minimality.FootView025
 open Minimality.ChainAssembly Minimality.ChainTails
 
 namespace Minimality.ChainTails2
@@ -63,34 +63,6 @@ private theorem O3_pos' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : Min
   have ho3 : 0 < (Yf x 3 1 + Yf x 3 2 - 1) / Yf x 3 0 := by
     rw [h0, h1, h2]; exact hC.1
   exact (div_pos_iff.mp ho3).resolve_right (fun ⟨_, h⟩ => by linarith) |>.1
-
-private theorem yf_pi24_swap' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (u v : Fin 7)
-    (huv : (x ∘ pi24) u = x v) :
-    Yf (x ∘ pi24) u 0 = Yf x v 0 ∧ Yf (x ∘ pi24) u 1 = Yf x v 2 ∧
-    Yf (x ∘ pi24) u 2 = Yf x v 1 := by
-  have hE := Minimality.T24.TailCerts.frameE_det_ne_of_fac F
-  have hE' := Minimality.T24.TailCerts.frameE_det_ne_of_fac (sym24 F)
-  have hu' := Minimality.Frame.frame_eq (x ∘ pi24) 1 0 2 6 hE' u
-  have hv := Minimality.Frame.frame_eq x 1 0 2 6 hE v
-  have hemb : Minimality.RimCell.emb (frameE (x ∘ pi24) 1 0 2 6) (Yf (x ∘ pi24) u) =
-      Minimality.RimCell.emb (frameE x 1 0 2 6) (Yf x v) := by
-    have h1x : (x ∘ pi24) 1 = x 1 := rfl
-    rw [huv, h1x] at hu'
-    exact add_left_cancel (hu'.symm.trans hv)
-  have hmul : Matrix.mulVec (frameE (x ∘ pi24) 1 0 2 6) (Yf (x ∘ pi24) u) =
-      Matrix.mulVec (frameE x 1 0 2 6) (Yf x v) := congrArg WithLp.ofLp hemb
-  let z : Fin 3 → ℝ := ![Yf (x ∘ pi24) u 0, Yf (x ∘ pi24) u 2, Yf (x ∘ pi24) u 1]
-  have hz : Matrix.mulVec (frameE x 1 0 2 6) z =
-      Matrix.mulVec (frameE (x ∘ pi24) 1 0 2 6) (Yf (x ∘ pi24) u) := by
-    ext i
-    simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_three, frameE, Matrix.of_apply,
-      Function.comp_apply, pi24, z, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two]
-    fin_cases i <;> simp [Matrix.vecHead, Matrix.vecTail] <;> ring
-  have hzu : z = Yf x v := by
-    have hu : IsUnit (frameE x 1 0 2 6).det := isUnit_iff_ne_zero.2 hE
-    have hinv := congrArg (Matrix.mulVec (frameE x 1 0 2 6)⁻¹) (hz.trans hmul)
-    simpa [Matrix.mulVec_mulVec, Matrix.nonsing_inv_mul _ hu, Matrix.one_mulVec] using hinv
-  exact ⟨congrFun hzu 0, congrFun hzu 2, congrFun hzu 1⟩
 
 /-! ### 1. `A323` `G9a (a), (b)` and glue-free `coreRest_of_tails'` -/
 
@@ -154,99 +126,7 @@ public theorem g9a_126_up_at_V5 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   rw [hN5]
   exact mul_pos (neg_pos.mpr (F.neg 5 0 (by decide))) hsum_pos
 
-/-- **A323 `[G9a (b)]` (`F''4 ≤ 0 → 126` strictly UP at `V_4`):**
-Mirror of `g9a_126_up_at_V5` via `pi24`. -/
-public theorem g9a_126_up_at_V4 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (hO : OB1 x) (hC : Minimality.T24.CbarIn x) (hb : 0 < Yf x 4 1)
-    (hFpp4 : ⟪F.N 4, V126 x⟫ ≤ 0) : 0 < ⟪(sym24 F).N 5, V025 (x ∘ pi24)⟫ := by
-  have hO' : OB1 (x ∘ pi24) := (Minimality.T24.A19.ob1_comp_pi24 x).2 hO
-  have hC' : Minimality.T24.CbarIn (x ∘ pi24) := by
-    have hE := Minimality.T24.TailCerts.frameE_det_ne_of_fac F
-    have hE' := Minimality.T24.TailCerts.frameE_det_ne_of_fac (sym24 F)
-    obtain ⟨hy30, hy31, hy32⟩ := yf_pi24_swap' F 3 3 rfl
-    obtain ⟨hy40, hy41, hy42⟩ := yf_pi24_swap' F 4 5 rfl
-    obtain ⟨hy50, hy51, hy52⟩ := yf_pi24_swap' F 5 4 rfl
-    have hob3 := Minimality.T24.TailCerts.frameY_eq_obl hE 3
-    have hob4 := Minimality.T24.TailCerts.frameY_eq_obl hE 4
-    have hob5 := Minimality.T24.TailCerts.frameY_eq_obl hE 5
-    have hob3' := Minimality.T24.TailCerts.frameY_eq_obl hE' 3
-    have hob4' := Minimality.T24.TailCerts.frameY_eq_obl hE' 4
-    have hob5' := Minimality.T24.TailCerts.frameY_eq_obl hE' 5
-    have ho3' : Minimality.omega3 (x ∘ pi24) = Minimality.omega3 x := by
-      simp only [Minimality.omega3]
-      have h1 : (Yf (x ∘ pi24) 3 1 + Yf (x ∘ pi24) 3 2 - 1) / Yf (x ∘ pi24) 3 0 =
-          (oblX2 (x ∘ pi24) 3 + oblX6 (x ∘ pi24) 3 - 1) / oblX0 (x ∘ pi24) 3 := by simp [Yf, hob3']
-      have h2 : (Yf x 3 1 + Yf x 3 2 - 1) / Yf x 3 0 =
-          (oblX2 x 3 + oblX6 x 3 - 1) / oblX0 x 3 := by simp [Yf, hob3]
-      rw [← h1, ← h2, hy30, hy31, hy32]; ring
-    have ho4' : Minimality.omega4 (x ∘ pi24) = Minimality.omega5 x := by
-      simp only [Minimality.omega4, Minimality.omega5]
-      have h1 : (Yf (x ∘ pi24) 4 0 + Yf (x ∘ pi24) 4 2 - 1) / Yf (x ∘ pi24) 4 1 =
-          (oblX0 (x ∘ pi24) 4 + oblX6 (x ∘ pi24) 4 - 1) / oblX2 (x ∘ pi24) 4 := by simp [Yf, hob4']
-      have h2 : (Yf x 5 0 + Yf x 5 1 - 1) / Yf x 5 2 =
-          (oblX0 x 5 + oblX2 x 5 - 1) / oblX6 x 5 := by simp [Yf, hob5]
-      rw [← h1, ← h2, hy40, hy41, hy42]
-    have ho5' : Minimality.omega5 (x ∘ pi24) = Minimality.omega4 x := by
-      simp only [Minimality.omega5, Minimality.omega4]
-      have h1 : (Yf (x ∘ pi24) 5 0 + Yf (x ∘ pi24) 5 1 - 1) / Yf (x ∘ pi24) 5 2 =
-          (oblX0 (x ∘ pi24) 5 + oblX2 (x ∘ pi24) 5 - 1) / oblX6 (x ∘ pi24) 5 := by simp [Yf, hob5']
-      have h2 : (Yf x 4 0 + Yf x 4 2 - 1) / Yf x 4 1 =
-          (oblX0 x 4 + oblX6 x 4 - 1) / oblX2 x 4 := by simp [Yf, hob4]
-      rw [← h1, ← h2, hy50, hy51, hy52]
-    refine ⟨by rw [ho3']; exact hC.1, by rw [ho4']; exact hC.2.2.1,
-      by rw [ho5']; exact hC.2.1, ?_⟩
-    have hD : Minimality.Delta24 (x ∘ pi24) = Minimality.Delta24 x := by
-      simp only [Minimality.Delta24, ho3', ho4', ho5']; ring
-    rw [hD]; exact hC.2.2.2
-  obtain ⟨_, _, hy52⟩ := yf_pi24_swap' F 5 4 rfl
-  have hV126' : V126 (x ∘ pi24) = V126 x := by
-    have hg11 : Gm (x ∘ pi24) 1 1 = Gm x 2 2 := by simp [Gm, frameGram, pi24]
-    have hg22 : Gm (x ∘ pi24) 2 2 = Gm x 1 1 := by simp [Gm, frameGram, pi24]
-    have hg12 : Gm (x ∘ pi24) 1 2 = Gm x 1 2 := by simp [Gm, frameGram, pi24, real_inner_comm]
-    have hA' : A126 (x ∘ pi24) = B126 x := by dsimp only [A126, B126]; rw [hg22, hg12]
-    have hB' : B126 (x ∘ pi24) = A126 x := by dsimp only [A126, B126]; rw [hg11, hg12]
-    dsimp only [V126]; rw [hA', hB']
-    change B126 x • (x 6 - x 1) + A126 x • (x 2 - x 1) = A126 x • (x 2 - x 1) + B126 x • (x 6 - x 1)
-    abel
-  have hsym2 : (sym24 F).N 2 = F.N 4 := rfl
-  refine g9a_126_up_at_V5 (sym24 F) hO' hC' (by rw [hy52]; exact hb) ?_
-  rw [hsym2, hV126']; exact hFpp4
-
 /-! ### 2. `ChainTailG13` (`A323` Sec. 2: `G13.1`, `G13.2`, `G13.4`) -/
-
-/-- **A323 `[G13.1]` (`BoxL1b` kills `1 < min(h3, h4)`):**
-Under `OB1 x`, `0 < c, r`, and `a + b ≤ 1 ∨ p + q ≤ 1`, `H3_num > 0 ∧ H4_num > 0` is impossible. -/
-public theorem g13_1_boxL1b {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hO : OB1 x)
-    (hc : 0 < Yf x 4 2) (hr : 0 < Yf x 3 2)
-    (h1b : Yf x 4 0 + Yf x 4 1 ≤ 1 ∨ Yf x 3 0 + Yf x 3 1 ≤ 1) :
-    let mu_num := (Gm x 1 1 - Gm x 0 1) * (-Gm x 0 2) + (Gm x 0 0 - Gm x 0 1) * (-Gm x 1 2)
-    let H3_num := M22_012 x * (Yf x 3 0 + Yf x 3 1 - 1) - Yf x 3 2 * mu_num
-    let H4_num := M22_012 x * (Yf x 4 0 + Yf x 4 1 - 1) - Yf x 4 2 * mu_num
-    ¬ (0 < H3_num ∧ 0 < H4_num) := by
-  intro mu_num H3_num H4_num ⟨h3pos, h4pos⟩
-  obtain ⟨hA, hB, hM22, _⟩ := v012_pos_of_ob1 F hO
-  have hu02 : 0 ≤ -Gm x 0 2 := by simpa [Gm, frameGram] using neg_nonneg.mpr hO.2.1
-  have hu12 : 0 ≤ -Gm x 1 2 := by simpa [Gm, frameGram] using neg_nonneg.mpr hO.2.2
-  have hmu_nonneg : 0 ≤ mu_num := add_nonneg (mul_nonneg hA.le hu02) (mul_nonneg hB.le hu12)
-  have hM22' : 0 < M22_012 x := by rw [M22_012_eq]; exact hM22
-  rcases h1b with hab | hpq
-  · have h1 : M22_012 x * (Yf x 4 0 + Yf x 4 1 - 1) ≤ 0 :=
-      mul_nonpos_of_nonneg_of_nonpos hM22'.le (by linarith)
-    have h2 : 0 ≤ Yf x 4 2 * mu_num := mul_nonneg hc.le hmu_nonneg
-    dsimp only [H4_num] at h4pos; linarith
-  · have h1 : M22_012 x * (Yf x 3 0 + Yf x 3 1 - 1) ≤ 0 :=
-      mul_nonpos_of_nonneg_of_nonpos hM22'.le (by linarith)
-    have h2 : 0 ≤ Yf x 3 2 * mu_num := mul_nonneg hr.le hmu_nonneg
-    dsimp only [H3_num] at h3pos; linarith
-
-/-- **A323 `[G13.2]` (`BoxL3` with `S5 ≥ 0` forces `1 < s`):**
-From `H3_num - H4_num = (s - 1)*H4_num + t*S5`, `H3_num < H4_num < 0`, `0 < t`, `0 ≤ S5`,
-we get `1 < s`. -/
-public theorem g13_2_boxL3 {s t H3_num H4_num S5 : ℝ} (ht : 0 < t)
-    (hid : H3_num - H4_num = (s - 1) * H4_num + t * S5)
-    (h34 : H3_num < H4_num) (h4neg : H4_num < 0) (hS5 : 0 ≤ S5) : 1 < s := by
-  have hlt : (s - 1) * H4_num < 0 := by nlinarith
-  nlinarith
 
 /-- **A323 `[G13.4]` (`R-III` cleared-denominator bound from `MuReciprocal`):**
 When `S5 < 0`, `S'4 < 0`, and `S''3 < 0` (`mu > o5, mu' > o4, mu'' > o3`),

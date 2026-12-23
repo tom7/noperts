@@ -4,11 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import Minimality.Type24TailRegion
-public import Minimality.Type24CollarFinal
-public import Minimality.Type24Moat
-public import Minimality.Type24Kenobi
+public import MathlibSubset
 public import Minimality.GenericFree
+public import Minimality.Type24CoverOB1
+public import Minimality.Type24Kenobi
+public import Minimality.Type24OffOB1Final
 
 @[expose] public section
 
@@ -31,7 +31,7 @@ namespace Minimality.T24.ChamberAssembly
 
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.Frame Minimality.CoverOB1 Minimality.H21 Minimality.H24K.SAT
-  Minimality.T24.SAT Minimality.T24.Stmt Minimality.T24.Kenobi Minimality.T24.TailHinge
+  Minimality.T24.SAT Minimality.T24.Stmt Minimality.T24.Kenobi
 
 /-- Every `OB1` hole point outside `LCTriAny` and `Gen.FreeAny` is Rupert (stated with `¬ IsRupert` among the
 hypotheses, so that the pieces, which conclude `False`, may use it). -/

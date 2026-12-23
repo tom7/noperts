@@ -1,7 +1,7 @@
 module
 
-public import Minimality.Generic.PV.PVFaceChain
-public import Minimality.Generic.PV.FaceCircle
+public import Minimality.Generic.PV.PVReal
+public import Minimality.Type29NF
 
 @[expose] public section
 

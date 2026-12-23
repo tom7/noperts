@@ -221,14 +221,6 @@ theorem tetS2356 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   have e2 : tet x 2 3 5 6 = (-1:ℝ) * tet x 2 3 6 5 := by tet_perm
   rw [e2]; nlinarith [h2]
 
-public theorem edge01_01 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    0 < orientSign x * Minimality.det3 (x 1 - x 0) (F.N 0) (F.N 1) := by
-  have H := tetS0126 F
-  have e1 : tet x 0 1 2 6 = (1:ℝ) * tet x 0 1 2 6 := by tet_perm
-  have h1 : 0 < tet x 0 1 2 6 * ((1:ℝ) * ((-1:ℝ) * frameDet24 x)) := by rw [e1] at H; nlinarith [H]
-  have h2 : 0 < tet x 0 1 2 6 * ((-1:ℝ) * frameDet24 x) := by nlinarith [h1]
-  exact edgeN F (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) h2
-
 public theorem edge02_02 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     orientSign x * Minimality.det3 (x 2 - x 0) (F.N 0) (F.N 2) < 0 := by
   have H := tetS0125 F
@@ -260,22 +252,6 @@ public theorem edge06_14 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   have h1 : 0 < tet x 0 6 1 4 * ((1:ℝ) * ((-1:ℝ) * frameDet24 x)) := by rw [e1] at H; nlinarith [H]
   have h2 : 0 < tet x 0 6 1 4 * ((-1:ℝ) * frameDet24 x) := by nlinarith [h1]
   exact edgeN F (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) h2
-
-public theorem edge12_05 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    0 < orientSign x * Minimality.det3 (x 2 - x 1) (F.N 0) (F.N 5) := by
-  have H := tetS0126 F
-  have e1 : tet x 0 1 2 6 = (1:ℝ) * tet x 1 2 0 6 := by tet_perm
-  have h1 : 0 < tet x 1 2 0 6 * ((1:ℝ) * ((-1:ℝ) * frameDet24 x)) := by rw [e1] at H; nlinarith [H]
-  have h2 : 0 < tet x 1 2 0 6 * ((-1:ℝ) * frameDet24 x) := by nlinarith [h1]
-  exact edgeN F (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) h2
-
-public theorem edge16_15 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    orientSign x * Minimality.det3 (x 6 - x 1) (F.N 1) (F.N 5) < 0 := by
-  have H := tetS0126 F
-  have e1 : tet x 0 1 2 6 = (-1:ℝ) * tet x 1 6 0 2 := by tet_perm
-  have h1 : 0 < tet x 1 6 0 2 * ((-1:ℝ) * ((-1:ℝ) * frameDet24 x)) := by rw [e1] at H; nlinarith [H]
-  have h2 : 0 < tet x 1 6 0 2 * ((1:ℝ) * frameDet24 x) := by nlinarith [h1]
-  exact edgeP F (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) h2
 
 public theorem edge23_67 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     0 < orientSign x * Minimality.det3 (x 3 - x 2) (F.N 6) (F.N 7) := by

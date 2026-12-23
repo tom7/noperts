@@ -1,5 +1,6 @@
 module
 
+public import Minimality.OctaTools
 public import Minimality.Type29SAT.Core
 
 @[expose] public section

@@ -1,5 +1,7 @@
 module
 
+public import MathlibSubset
+public import Minimality.Type21SAT.LexSound
 public import Minimality.Type21SAT.SpecB
 public import Minimality.Type21SAT.TopT
 

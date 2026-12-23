@@ -1,7 +1,9 @@
 module
 
-public import Minimality.ChainTails12
-public import Minimality.Circle012Lex
+public import MathlibSubset
+public import Minimality.TailClassALits
+public import Minimality.TailK1aZ16Base
+public import Minimality.TailK2Closed
 
 @[expose] public section
 
@@ -15,7 +17,7 @@ namespace Minimality.ViewA
 
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimality.T24.SAT Minimality.Frame
-  Minimality.T24.TailCerts Minimality.TailK2Close Minimality.FootView012 Minimality.FootView012b
+  Minimality.T24.TailCerts Minimality.TailK2Close
   Minimality.CoverOB1 Minimality.T24.Corner Minimality.RimCell
 
 /-- base direction of view A. -/

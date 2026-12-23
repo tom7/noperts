@@ -1,5 +1,7 @@
 module
 
+public import MathlibSubset
+public import Minimality.Type21SilC
 public import Minimality.Type21Sl2A
 
 @[expose] public section

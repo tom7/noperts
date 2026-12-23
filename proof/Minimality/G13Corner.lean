@@ -18,11 +18,11 @@ open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimal
   Minimality.T24.Sym Minimality.Frame Minimality.T24.TailCerts Minimality.TailK2Close
   Minimality.FootView012 Minimality.FootView012b Minimality.CoverOB1 Minimality.T24.Corner
   Minimality.T24.Z0 Minimality.T24.ChamberAssembly
-  Minimality.FootView126 Minimality.FootView025 Minimality.GlueChain Minimality.MuReciprocal
+  Minimality.FootView126 Minimality.FootView025 Minimality.MuReciprocal
   Minimality.ChainAssembly Minimality.ChainTails Minimality.ChainTails2
-  Minimality.ChainTails3 Minimality.ChainTails4 Minimality.ChainTails6 Minimality.ChainTails13
+  Minimality.ChainTails3 Minimality.ChainTails4 Minimality.ChainTails13
   Minimality.ViewA Minimality.G13ViewA Minimality.G13ViewA2 Minimality.G13Carbon Minimality.W7Circle
-  Minimality.G13Generic Minimality.G13Kill Minimality.G13Assembly2 Minimality.G13Tie Minimality.G13Q
+  Minimality.G13Generic Minimality.G13Kill Minimality.G13Assembly2 Minimality.G13Tie
   Minimality.RimCell Minimality.Circle012Lex Minimality.RimBridge24 Minimality.RimBridge Minimality.ViewP
   Minimality.EdgeOrient24 Minimality.G13TieProof Minimality.G13TieCProof
 
@@ -652,32 +652,6 @@ theorem c_close (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s
   refine v012_rim0264 F _ _ _ B.hVne (kit_N0 F B one_pos) hN5 (Or.inl (neg_pos.2 hN4))
     (Or.inl B.hf2) hN7 (Or.inl h8) (Or.inl h3) ?_
   exact uni0264 (fun i : ZMod 4 => zz ((![0, 2, 6, 4] : ZMod 4 → Fin 7) i)) o02 (lt_trans o60 o02) o40
-
-/-- **(d)** `N7.V = 0`, `⟨N7,-N0⟩ ≥ 0`, `N6.V < 0`, `N8.V < 0`: facet 7 is a facet cell at `v1t 1`. -/
-theorem d_close (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (h7 : ⟪F.N 7, V012 x⟫ = 0) (hb7 : 0 ≤ ⟪F.N 7, -F.N 0⟫)
-    (h6 : ⟪F.N 6, V012 x⟫ < 0) (h8 : ⟪F.N 8, V012 x⟫ < 0) : IsRupert (univ.image x) := by
-  have hFC := noFC hCR
-  obtain ⟨hO, _⟩ := hCR
-  exfalso
-  refine facetCell_of_lex3 hFC 7 (V012 x) (v1t F 1) (v2t F 1)
-    (Or.inr ⟨h7, Or.inl (by rw [inner_v1t_gen]; linarith [np7 F])⟩) ?_
-  intro s hs
-  have e : Minimality.T24.Z0.nb 7 = {6, 8, 5} := by decide
-  rw [e] at hs
-  simp only [Finset.mem_insert, Finset.mem_singleton] at hs
-  rcases hs with rfl | rfl | rfl
-  · exact Or.inl (neg_pos.2 h6)
-  · exact Or.inl (neg_pos.2 h8)
-  · exact Or.inl (neg_pos.2 (n5_neg F hO))
-
-/-- **(e)** `N7.V = 0`, `N3.V > 0`, `N6.V > 0`, `h3 < 1`: flipped view, small `τ`. -/
-theorem e_close (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hN4 : ⟪F.N 4, V012 x⟫ < 0) (hh4 : h012 x 4 < 1) (h7 : ⟪F.N 7, V012 x⟫ = 0)
-    (h3 : 0 < ⟪F.N 3, V012 x⟫) (h6 : 0 < ⟪F.N 6, V012 x⟫) (hh3 : h012 x 3 < 1) :
-    IsRupert (univ.image x) := by
-  obtain ⟨τ, h7', hτ⟩ := ((ev7p_small F h7).and small_pos).exists
-  exact flip_pos_close F hCR hτ (Or.inl (neg_pos.2 hN4)) h7' (Or.inl h3) (Or.inl h6) hh3 hh4
 
 /-! ### 10. The narrowed corner -/
 

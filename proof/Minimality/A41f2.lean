@@ -1,7 +1,8 @@
 module
 
+public import MathlibSubset
+public import Minimality.A38
 public import Minimality.A41f
-public import Minimality.A37
 
 @[expose] public section
 

@@ -27,6 +27,10 @@ namespace Minimality
 open Finset
 open scoped RealInnerProductSpace
 
+/- `decide` as a term: a nested `by decide` in these large contexts costs
+0.1-0.2 s each (the tactic framework processes the whole context). -/
+local notation "dec_rfl" => of_decide_eq_true rfl
+
 set_option maxHeartbeats 8000000 in
 /-- Theorem L in the case where the far end of `0246` in the view along `04` is
 `2` (`fT x6 / fT x2 ≤ 1`). -/
@@ -77,30 +81,30 @@ theorem type26_core (x : Fin 7 → ℝ³) (hx : Function.Injective x)
   set QT := ({0, 3, 4} : Finset (Fin 7)).image x
   set QG := ({2, 3, 5} : Finset (Fin 7)).image x
   have sub : ∀ P : Finset (Fin 7), P.image x ⊆ V := fun P => Finset.image_subset_image (Finset.subset_univ P)
-  have a0 := (hA 0).1 (by decide); have a2 := (hA 2).1 (by decide); have a4 := (hA 4).1 (by decide)
-  have a6 := (hA 6).1 (by decide); have a1 := (hA 1).2 (by decide); have a3 := (hA 3).2 (by decide)
-  have a5 := (hA 5).2 (by decide)
-  have t0 := (hT 0).1 (by decide); have t3 := (hT 3).1 (by decide); have t4 := (hT 4).1 (by decide)
-  have t1 := (hT 1).2 (by decide); have t2 := (hT 2).2 (by decide); have t5 := (hT 5).2 (by decide)
-  have t6 := (hT 6).2 (by decide)
-  have g2 := (hG 2).1 (by decide); have g3 := (hG 3).1 (by decide); have g5 := (hG 5).1 (by decide)
-  have g0 := (hG 0).2 (by decide); have g1 := (hG 1).2 (by decide); have g4 := (hG 4).2 (by decide)
-  have h1 := (hH 1).1 (by decide); have h3 := (hH 3).1 (by decide); have h6 := (hH 6).1 (by decide)
-  have h0 := (hH 0).2 (by decide); have h2 := (hH 2).2 (by decide)
-  have u0 := (hU 0).1 (by decide); have u1 := (hU 1).1 (by decide); have u3 := (hU 3).1 (by decide)
-  have u2 := (hU 2).2 (by decide); have u4 := (hU 4).2 (by decide); have u6 := (hU 6).2 (by decide)
-  have w0 := (hW 0).1 (by decide); have w1 := (hW 1).1 (by decide); have w6 := (hW 6).1 (by decide)
-  have w2 := (hW 2).2 (by decide); have w3 := (hW 3).2 (by decide)
-  have y2 := (hY 2).1 (by decide); have y4 := (hY 4).1 (by decide); have y5 := (hY 5).1 (by decide)
-  have y0 := (hY 0).2 (by decide); have y3 := (hY 3).2 (by decide)
+  have a0 := (hA 0).1 dec_rfl; have a2 := (hA 2).1 dec_rfl; have a4 := (hA 4).1 dec_rfl
+  have a6 := (hA 6).1 dec_rfl; have a1 := (hA 1).2 dec_rfl; have a3 := (hA 3).2 dec_rfl
+  have a5 := (hA 5).2 dec_rfl
+  have t0 := (hT 0).1 dec_rfl; have t3 := (hT 3).1 dec_rfl; have t4 := (hT 4).1 dec_rfl
+  have t1 := (hT 1).2 dec_rfl; have t2 := (hT 2).2 dec_rfl; have t5 := (hT 5).2 dec_rfl
+  have t6 := (hT 6).2 dec_rfl
+  have g2 := (hG 2).1 dec_rfl; have g3 := (hG 3).1 dec_rfl; have g5 := (hG 5).1 dec_rfl
+  have g0 := (hG 0).2 dec_rfl; have g1 := (hG 1).2 dec_rfl; have g4 := (hG 4).2 dec_rfl
+  have h1 := (hH 1).1 dec_rfl; have h3 := (hH 3).1 dec_rfl; have h6 := (hH 6).1 dec_rfl
+  have h0 := (hH 0).2 dec_rfl; have h2 := (hH 2).2 dec_rfl
+  have u0 := (hU 0).1 dec_rfl; have u1 := (hU 1).1 dec_rfl; have u3 := (hU 3).1 dec_rfl
+  have u2 := (hU 2).2 dec_rfl; have u4 := (hU 4).2 dec_rfl; have u6 := (hU 6).2 dec_rfl
+  have w0 := (hW 0).1 dec_rfl; have w1 := (hW 1).1 dec_rfl; have w6 := (hW 6).1 dec_rfl
+  have w2 := (hW 2).2 dec_rfl; have w3 := (hW 3).2 dec_rfl
+  have y2 := (hY 2).1 dec_rfl; have y4 := (hY 4).1 dec_rfl; have y5 := (hY 5).1 dec_rfl
+  have y0 := (hY 0).2 dec_rfl; have y3 := (hY 3).2 dec_rfl
   have na1 := a1.ne; have na3 := a3.ne; have nt2 := t2.ne; have ng4 := g4.ne
   -- (i) `P` holds at `1`: Cramer for `x2` in the frame `x1; x0, x3, x6`
   have hP1 : fT (x 1) / fT (x 2) + fA (x 1) / fA (x 3) < 1 := by
     have hΔ : vol3 (x 0 - x 1) (x 3 - x 1) (x 6 - x 1) ≠ 0 := by
       intro h0'
       have k := affine_vanish3 fH h1 h3 h6 (x 0) (x 1 + crs3 (x 3 - x 1) (x 6 - x 1))
-      have pos := vol3_crs3_pos (p := x 1) (q := x 3) (r := x 6) (fun h => by have := hx h; omega)
-        (ncol 1 3 6 (by decide) (by decide) (by decide))
+      have pos := vol3_crs3_pos (p := x 1) (q := x 3) (r := x 6) (hx.ne dec_rfl)
+        (ncol 1 3 6 dec_rfl dec_rfl dec_rfl)
       have e : vol3 (x 3 - x 1) (x 6 - x 1) (x 0 - x 1) = vol3 (x 0 - x 1) (x 3 - x 1) (x 6 - x 1) := by
         simp only [vol3, PiLp.sub_apply]; ring
       rw [add_sub_cancel_left, e, h0', zero_mul] at k
@@ -138,30 +142,30 @@ theorem type26_core (x : Fin 7 → ℝ³) (hx : Function.Injective x)
   rcases lt_or_ge (fT (x 5) / fT (x 2) + fA (x 5) / fA (x 3)) 1 with h5lt | h5gt
   · -- the view `P` along the edge `04`
     refine isRupert_of_facets_edge_tri_or V hgen QA QT (sub _) (sub _) (isFacet_of_index x _ fA hA)
-      (isFacet_of_index x _ fT hT) (x 0) (x 4) (fun h => by have := hx h; omega) ?_
-      ⟨x 2, (memQ _ 2).mpr (by decide), by rw [memQ]; decide⟩
-      ⟨x 3, (memQ _ 3).mpr (by decide), by rw [memQ]; decide⟩
+      (isFacet_of_index x _ fT hT) (x 0) (x 4) (hx.ne dec_rfl) ?_
+      ⟨x 2, (memQ _ 2).mpr dec_rfl, mt (memQ _ _).mp dec_rfl⟩
+      ⟨x 3, (memQ _ 3).mpr dec_rfl, mt (memQ _ _).mp dec_rfl⟩
         (Or.inr (by rw [Finset.card_image_of_injective _ hx]; rfl)) hZ1 ?_ hsol
     · rw [inter, show ({0, 2, 4, 6} ∩ {0, 3, 4} : Finset (Fin 7)) = {0, 4} by decide]
       simp [Finset.image_insert]
-    refine ⟨x 2, (memQ _ 2).mpr (by decide), x 3, (memQ _ 3).mpr (by decide),
-      by rw [memQ]; decide, by rw [memQ]; decide, ?_⟩
+    refine ⟨x 2, (memQ _ 2).mpr dec_rfl, x 3, (memQ _ 3).mpr dec_rfl,
+      mt (memQ _ _).mp dec_rfl, mt (memQ _ _).mp dec_rfl, ?_⟩
     intro f1 f2 z1 n1 z2 n2 y hy hy1 hy2
     obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp hy
     rw [memQ] at hy1 hy2
     have hi : i = 1 ∨ i = 5 := by clear * - hy1 hy2; fin_cases i <;> simp_all
     have e2' : ∀ k : Fin 7, f2 (x k) / f2 (x 2) = fT (x k) / fT (x 2) :=
-      fun k => ratio f2 fT 0 3 4 (by decide) (by decide) (by decide)
-        (z2 _ ((memQ _ 0).mpr (by decide))) (z2 _ ((memQ _ 3).mpr (by decide)))
-        (z2 _ ((memQ _ 4).mpr (by decide))) ((hT 0).1 (by decide)) ((hT 3).1 (by decide))
-        ((hT 4).1 (by decide)) _ _ (n2 _ (hxV 2) (by rw [memQ]; decide)).ne
-        ((hT 2).2 (by decide)).ne
+      fun k => ratio f2 fT 0 3 4 dec_rfl dec_rfl dec_rfl
+        (z2 _ ((memQ _ 0).mpr dec_rfl)) (z2 _ ((memQ _ 3).mpr dec_rfl))
+        (z2 _ ((memQ _ 4).mpr dec_rfl)) ((hT 0).1 dec_rfl) ((hT 3).1 dec_rfl)
+        ((hT 4).1 dec_rfl) _ _ (n2 _ (hxV 2) (mt (memQ _ _).mp dec_rfl)).ne
+        ((hT 2).2 dec_rfl).ne
     have e1' : ∀ k : Fin 7, f1 (x k) / f1 (x 3) = fA (x k) / fA (x 3) :=
-      fun k => ratio f1 fA 0 2 4 (by decide) (by decide) (by decide)
-        (z1 _ ((memQ _ 0).mpr (by decide))) (z1 _ ((memQ _ 2).mpr (by decide)))
-        (z1 _ ((memQ _ 4).mpr (by decide))) ((hA 0).1 (by decide)) ((hA 2).1 (by decide))
-        ((hA 4).1 (by decide)) _ _ (n1 _ (hxV 3) (by rw [memQ]; decide)).ne
-        ((hA 3).2 (by decide)).ne
+      fun k => ratio f1 fA 0 2 4 dec_rfl dec_rfl dec_rfl
+        (z1 _ ((memQ _ 0).mpr dec_rfl)) (z1 _ ((memQ _ 2).mpr dec_rfl))
+        (z1 _ ((memQ _ 4).mpr dec_rfl)) ((hA 0).1 dec_rfl) ((hA 2).1 dec_rfl)
+        ((hA 4).1 dec_rfl) _ _ (n1 _ (hxV 3) (mt (memQ _ _).mp dec_rfl)).ne
+        ((hA 3).2 dec_rfl).ne
     rcases hi with rfl | rfl
     · rw [e2' 1, e1' 1]; exact hP1
     · rw [e2' 5, e1' 5]; exact h5lt
@@ -169,8 +173,8 @@ theorem type26_core (x : Fin 7 → ℝ³) (hx : Function.Injective x)
     have hΔ : vol3 (x 4 - x 0) (x 2 - x 0) (x 3 - x 0) ≠ 0 := by
       intro h0'
       have k := affine_vanish3 fT t0 t4 t3 (x 2) (x 0 + crs3 (x 4 - x 0) (x 3 - x 0))
-      have pos := vol3_crs3_pos (p := x 0) (q := x 4) (r := x 3) (fun h => by have := hx h; omega)
-        (ncol 0 4 3 (by decide) (by decide) (by decide))
+      have pos := vol3_crs3_pos (p := x 0) (q := x 4) (r := x 3) (hx.ne dec_rfl)
+        (ncol 0 4 3 dec_rfl dec_rfl dec_rfl)
       have e : vol3 (x 4 - x 0) (x 3 - x 0) (x 2 - x 0) = -vol3 (x 4 - x 0) (x 2 - x 0) (x 3 - x 0) := by
         simp only [vol3, PiLp.sub_apply]; ring
       rw [add_sub_cancel_left, e, h0', neg_zero, zero_mul] at k
@@ -217,29 +221,29 @@ theorem type26_core (x : Fin 7 → ℝ³) (hx : Function.Injective x)
       simp
     refine isRupert_of_facets_vertex_tieS_or V hgen QA QG (sub _) (sub _) (isFacet_of_index x _ fA hA)
       (isFacet_of_index x _ fG hG) (x 2) hivhT2
-      ⟨x 4, (memQ _ 4).mpr (by decide), fun h => by have := hx h; omega⟩
-      ⟨x 3, (memQ _ 3).mpr (by decide), fun h => by have := hx h; omega⟩
+      ⟨x 4, (memQ _ 4).mpr dec_rfl, hx.ne dec_rfl⟩
+      ⟨x 3, (memQ _ 3).mpr dec_rfl, hx.ne dec_rfl⟩
       (hT2.imp (fun h => h.tieS hgen (sub _) (sub _) hivhT2
         (Or.inr (by show (({2, 3, 5} : Finset (Fin 7)).image x).card = 3; rw [Finset.card_image_of_injective _ hx]; decide))) id) ?_
-    refine ⟨x 4, (memQ _ 4).mpr (by decide), x 3, (memQ _ 3).mpr (by decide),
-      fun h => by have := hx h; omega, fun h => by have := hx h; omega, ?_⟩
+    refine ⟨x 4, (memQ _ 4).mpr dec_rfl, x 3, (memQ _ 3).mpr dec_rfl,
+      hx.ne dec_rfl, hx.ne dec_rfl, ?_⟩
     intro f1 f2 z1 n1 z2 n2 y hy hy1 hy2
     obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp hy
     rw [memQ] at hy1 hy2
     have hi : i = 1 := by clear * - hy1 hy2; fin_cases i <;> simp_all
     subst hi
     have e2' : f2 (x 1) / f2 (x 4) = fG (x 1) / fG (x 4) :=
-      ratio f2 fG 2 3 5 (by decide) (by decide) (by decide)
-        (z2 _ ((memQ _ 2).mpr (by decide))) (z2 _ ((memQ _ 3).mpr (by decide)))
-        (z2 _ ((memQ _ 5).mpr (by decide))) ((hG 2).1 (by decide)) ((hG 3).1 (by decide))
-        ((hG 5).1 (by decide)) _ _ (n2 _ (hxV 4) (by rw [memQ]; decide)).ne
-        ((hG 4).2 (by decide)).ne
+      ratio f2 fG 2 3 5 dec_rfl dec_rfl dec_rfl
+        (z2 _ ((memQ _ 2).mpr dec_rfl)) (z2 _ ((memQ _ 3).mpr dec_rfl))
+        (z2 _ ((memQ _ 5).mpr dec_rfl)) ((hG 2).1 dec_rfl) ((hG 3).1 dec_rfl)
+        ((hG 5).1 dec_rfl) _ _ (n2 _ (hxV 4) (mt (memQ _ _).mp dec_rfl)).ne
+        ((hG 4).2 dec_rfl).ne
     have e1' : f1 (x 1) / f1 (x 3) = fA (x 1) / fA (x 3) :=
-      ratio f1 fA 0 2 4 (by decide) (by decide) (by decide)
-        (z1 _ ((memQ _ 0).mpr (by decide))) (z1 _ ((memQ _ 2).mpr (by decide)))
-        (z1 _ ((memQ _ 4).mpr (by decide))) ((hA 0).1 (by decide)) ((hA 2).1 (by decide))
-        ((hA 4).1 (by decide)) _ _ (n1 _ (hxV 3) (by rw [memQ]; decide)).ne
-        ((hA 3).2 (by decide)).ne
+      ratio f1 fA 0 2 4 dec_rfl dec_rfl dec_rfl
+        (z1 _ ((memQ _ 0).mpr dec_rfl)) (z1 _ ((memQ _ 2).mpr dec_rfl))
+        (z1 _ ((memQ _ 4).mpr dec_rfl)) ((hA 0).1 dec_rfl) ((hA 2).1 dec_rfl)
+        ((hA 4).1 dec_rfl) _ _ (n1 _ (hxV 3) (mt (memQ _ _).mp dec_rfl)).ne
+        ((hA 3).2 dec_rfl).ne
     rw [e1', e2']
     have k : fG (x 1) / fG (x 4) + fA (x 1) / fA (x 3) =
         fG (x 0) / fG (x 4) * (1 - (α1 + β1 + γ1)) + α1 + γ1 := by
@@ -311,7 +315,7 @@ theorem isRupert_type26 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
   have y6 : y 6 = x 2 := rfl
   rw [← hV]
   have t2 := (hT 2).2 (by decide); have t6 := (hT 6).2 (by decide)
-  refine type26_core y (hx.comp σinj) (hV ▸ hgen) (hV ▸ hsol) fA fT fH fG fZ fY fW
+  refine type26_core y (hx.comp σinj) (by rwa [hV]) (by rwa [hV]) fA fT fH fG fZ fY fW
     (tr fA _ _ (by decide) hA) (tr fT _ _ (by decide) hT) (tr fH _ _ (by decide) hH)
     (tr fG _ _ (by decide) hG) (tr fZ _ _ (by decide) hZ) (tr fY _ _ (by decide) hY)
     (tr fW _ _ (by decide) hW) ?_ ?_ ?_

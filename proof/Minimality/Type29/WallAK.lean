@@ -25,7 +25,7 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
 open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
-open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.ArcView
+open Minimality.H29.RimCerts
 open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.RimH Minimality.EdgeTie
 open Minimality.H29.Transport Minimality.SVC Minimality.SVCC Minimality.LexCell
 
@@ -39,18 +39,6 @@ def WallAKNT (N : NF29 x) : Prop :=
   1 < N.s →
   -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 →
   -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-  (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
-  1 ≤ N.h2 →
-    0 < N.b0 * (1 - N.h2) + -N.b2 * (1 - N.h0) ∧
-    -N.a0 * (N.h2 - 1) < N.h2 * (1 - N.h0)
-
-/-- **Wall `WallAKN`** (`A192` §1a `(10)`): on the main side, off ties, `1 ≤ k` implies
-    `0 < b(1 - k) + e(1 - h)` and `a(k - 1) < k(1 - h)`. -/
-def WallAKN (N : NF29 x) : Prop :=
-  1 < N.s →
-  -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 →
-  -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-  N.t * -N.a2 ≠ N.s * -N.b2 →
   (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
   1 ≤ N.h2 →
     0 < N.b0 * (1 - N.h2) + -N.b2 * (1 - N.h0) ∧
@@ -563,20 +551,5 @@ theorem wallAK_ofT (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomai
     have h7' : (a * (k - 1)) * w < (k * (1 - h)) * w := by linarith only [h5', h6']
     exact lt_of_mul_lt_mul_right h7' hw_pos.le
   exact ⟨hp0_pos, h10⟩
-
-/-- **`wallAK_of`** (`A192` §1a `(5)–(10)`): proves `WallAKN` on `1 ≤ k` using
-    `CoreRows.CoreRowsN`, `PerpV.WallPerpVN` (for `X.V < 0`), `WallA185.WallGNN`
-    (for `a > h * s` and `c > k`), and `OrdStrict` (for `κ > 0`). -/
-theorem wallAK_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
-    (ht : N.t < 1)
-    (hA : ChamberHA.WallHAN N)
-    (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      (1 - N.t) * (N.h2 * -N.a0 - N.h0 * -N.a2) < N.s * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0)))
-    (hGN : WallA185.WallGNN N) (hCR : CoreRows.CoreRowsN N) (hPV : PerpV.WallPerpVN N)
-    (hBK1 : BranchK1.WallBranchK1N N) :
-    WallAKN N := by
-  intro hs hq hJ htcse hm1ne hk1
-  exact wallAK_ofT N hN hD ht hA hOS hGN (fun h1 h2 h3 => hCR h1 h2 h3 htcse) (fun h1 h2 h3 => hPV h1 h2 h3 htcse)
-    (fun h1 h2 h3 => hBK1 h1 h2 h3 htcse) hs hq hJ hm1ne hk1
 
 end Minimality.H29.WallAK

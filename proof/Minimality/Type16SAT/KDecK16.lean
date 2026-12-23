@@ -29,10 +29,6 @@ variable {x : Fin 7 → ℝ³}
 def rowSKc (U C : List LitW) (fam : Nat) (p : List Nat) (cl : List LitW) : Bool :=
   rowSc U fam p cl || (fam == 26 && coversW cl C)
 
-/-- The check of a packed row. -/
-def rowSK (U C : List LitW) (chunks : List (List W)) (n : Nat) : Bool :=
-  rowSKc U C (decRow n).1 (decRow n).2.1 ((decRow n).2.2.map (litOfCW chunks))
-
 /-- A checked row holds under `rhoW` of every non-Rupert type 16 shape, given the class literals `U` and the class
 clause `C`. -/
 theorem rowSKc_holds (U C : List LitW) (F : S0xFac 8 V2.fIdx x) (hx : Function.Injective x)
@@ -44,19 +40,5 @@ theorem rowSKc_holds (U C : List LitW) (F : S0xFac 8 V2.fIdx x) (hx : Function.I
   · exact rowSc_holds U F hx hNR hG hU h1
   · simp only [Bool.and_eq_true] at h2
     exact HoldsW.of_covers (rhoW_proper _) h2.2 hC
-
-/-- **Top theorem for a type 16 core with a class clause.**  If the numbered clauses are unsatisfiable and every packed
-row passes `rowSK`, every type 16 shape of the chirality `0 < [3056]` whose real data satisfy the class literals `U` and
-the class clause `C` is Rupert. -/
-theorem caseSK_of_unsat (chunks : List (List W)) (rows : List (List Nat)) (U C : List LitW)
-    (hA : Minimality.H16.SAT.CoreUnsat rows) (hall : ∀ ch ∈ rows, ∀ n ∈ ch, rowSK U C chunks n = true)
-    (F : S0xFac 8 V2.fIdx x) (hchir : 0 < det3 (x 0 - x 3) (x 5 - x 3) (x 6 - x 3))
-    (hU : ∀ l ∈ U, evalW (rhoW (geoF F)) l = true) (hC : HoldsW (rhoW (geoF F)) C) : IsRupert (univ.image x) := by
-  by_contra hNR
-  have hG := geoOK_of F hchir
-  refine hA (fun i => evalW (rhoW (geoF F)) (nmOfW chunks i)) ?_
-  intro ch hch n hn
-  exact code_of_holdsW chunks _ n
-    (rowSKc_holds U C F (inj_of_fac F) hNR hG hU hC (hall ch hch n hn))
 
 end Minimality.H16K.SAT

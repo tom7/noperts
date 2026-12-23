@@ -134,45 +134,8 @@ theorem n6le_114j (c : WCtx x F s t) (hC : ⟪F.N 6, x 6 - x 1⟫ ≤ 0) {xs : �
   nlinarith [mul_nonpos_of_nonneg_of_nonpos hpos.le hC, mul_pos a.hp hn]
 
 
-/-! ## Part 2: copies of the A101 / A113b `T*` estimates without `t >= 1` (`h1t` is unused there; the n6 input is `hC`) -/
+/-! ## Part 2: `T*` estimates without `t >= 1` (the n6 input is `hC`); `hlt_g`, `d3x_113b`, `d4_113b` are reused -/
 
-theorem hlt_j (c : WCtx x F s t)
-    (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
-    (hDb : D96J x ≤ (sdOf x).lam * ((sdOf x).m / (sdOf x).d0 - (1 - (sdOf x).θ))) :
-    D96J x < l96J x * ((sdOf x).p * (sdOf x).θ + (sdOf x).h) := by
-  have a := scA_of_c c
-  have b := reg2_of_c c
-  have k3 := sc10_k3_c c
-  have k4 := (sc10_k4k12_c c).1
-  have tg := tang_g c
-  have hl0 : 0 < (sdOf x).lam := by linarith [a.hm, a.hmL]
-  have hRv : (sdOf x).v0 ≤ (sdOf x).R := by
-    rw [b.e2]; have : 0 ≤ (sdOf x).κ / (sdOf x).u := div_nonneg a.hκ0 (by linarith [b.hu1])
-    nlinarith [b.hv0]
-  have hpu : (sdOf x).p ≤ (sdOf x).u := by
-    have h1 : (sdOf x).v0 ≤ (1 - (sdOf x).θ) * (sdOf x).v0 + (sdOf x).θ * (sdOf x).u := by
-      nlinarith [mul_nonneg a.hθ0.le (show 0 ≤ (sdOf x).u - (sdOf x).v0 by linarith [b.hu1, b.hv01])]
-    have h2 : (sdOf x).p * (sdOf x).v0 ≤ (sdOf x).u * (sdOf x).v0 := by
-      nlinarith [mul_le_mul_of_nonneg_left h1 a.hp.le]
-    exact le_of_mul_le_mul_right h2 b.hv0
-  have Qmu := Qmu_c a k3
-  have Qh := Qh_c a k4
-  have hlt : (sdOf x).lam < (sdOf x).θ := by
-    by_contra hge; push Not at hge
-    have : 0 < (sdOf x).m * (sdOf x).u * (sdOf x).θ :=
-      mul_pos (mul_pos a.hm (by linarith [b.hu1])) a.hθ0
-    nlinarith [mul_nonneg hl0.le (sub_nonneg.2 hge)]
-  have key : D96J x < ((sdOf x).lam - (sdOf x).m) * (sdOf x).θ := fb21_g (D := D96J x) a.hm a.hθ0 a.hθ1 a.hd0 hl0 b.hu1 b.hv0 b.e1 hRv rfl hDb k3 hpu hQ Qmu Qh hlt
-  have hpl : (sdOf x).p * l96J x = (sdOf x).lam - (sdOf x).m := by
-    unfold l96J; have := a.hp.ne'; field_simp
-  have hlp : 0 < l96J x := l96_posJ c hQ
-  have : l96J x * ((sdOf x).p * (sdOf x).θ + (sdOf x).h) = ((sdOf x).lam - (sdOf x).m) * (sdOf x).θ +
-      l96J x * (sdOf x).h := by rw [← hpl]; ring
-  rw [this]
-  nlinarith [mul_pos hlp a.hh]
-
-
-/-- (16)+(17), `z3 > z2`: `w > -lam` at `T*`; zero-depth line monotonicity, `D4 h < p R`, (14), (18) -/
 theorem d3xa_j (c : WCtx x F s t)
     (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
     (hDb : D96J x ≤ (sdOf x).lam * ((sdOf x).m / (sdOf x).d0 - (1 - (sdOf x).θ)))
@@ -271,170 +234,12 @@ theorem d4a_j (c : WCtx x F s t) (hD : (sdOf x).D4 * (sdOf x).h ≤ (sdOf x).p *
     by_cases hK : (sdOf x).D4 * ((sdOf x).h + (sdOf x).lam) ≤ (sdOf x).p * ((sdOf x).R - (sdOf x).lam)
     · exact add_pos_of_pos_of_nonneg (mul_pos (by linarith [a.hp]) hg3) (mul_nonneg he.le (by linarith))
     · push Not at hK
-      have hlt := hlt_j c hQ hDb
+      have hlt := hlt_g c hQ hDb
       have hw := hd3.2 hlt
       have hDh := hD
       have e1 := mul_pos (show 0 < (sdOf x).p + (sdOf x).D4 by linarith [a.hp]) (sub_pos.2 hw)
       have e2 := mul_nonneg he.le (sub_nonneg.2 hDh)
       nlinarith [e1, e2]
-  exact d4sJ _ _ _ _ _ (WallEdges.F4 x) (WallEdges.L4 x) (WallEdges.K4 x) (sdOf x).p (sdOf x).h (sdOf x).lam
-    (sdOf x).D4 (sdOf x).R hF4 hD4 hR hW hg4' a.hp hpos hg3'
-
-
-/-- (16)+(17), `z3 > z2`: `w > -lam` at `T*`; zero-depth line monotonicity, `D4 h < p R`, (14), (18) -/
-theorem d3xb_j (c : WCtx x F s t)
-    (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
-    (hDb : D96J x ≤ (sdOf x).lam * ((sdOf x).m / (sdOf x).d0 - (1 - (sdOf x).θ)))
-    {xs0 : ℝ} (hBC : ⟪x 2 - x 1, x 6 - x 1⟫ < 0)
-    (hz2 : ⟪x 2 - x 1, Tp x (l96J x, xs0)⟫ = 0) : 0 < ⟪x 3 - x 2, Tp x (l96J x, xs0)⟫ ∧
-      (D96J x < l96J x * ((sdOf x).p * (sdOf x).θ + (sdOf x).h) →
-        (sdOf x).lam * ⟪x 6 - x 2, Tp x (l96J x, xs0)⟫ < ⟪x 3 - x 2, Tp x (l96J x, xs0)⟫) ∧
-      ((sdOf x).lam - (1 - (sdOf x).θ) * (sdOf x).d0 + l96J x * (sdOf x).d0) *
-        (⟪x 3 - x 2, Tp x (l96J x, xs0)⟫ - (sdOf x).lam * ⟪x 6 - x 2, Tp x (l96J x, xs0)⟫) =
-      (sdOf x).d0 * (-D96J x + l96J x * ((sdOf x).p * (sdOf x).θ + (sdOf x).h)) *
-        ⟪x 6 - x 2, Tp x (l96J x, xs0)⟫ := by
-  have a := scA_of_c c
-  have c8 := sc8_of_g c
-  have hDD := DD_pos F
-  have hl := l96_posJ c hQ
-  have hpl : (sdOf x).p * l96J x = (sdOf x).lam - (sdOf x).m := by
-    unfold l96J; have := a.hp.ne'; field_simp
-  have he := d6_96J c hQ hBC hz2
-  have hrep := ZT_rep96'J F (l96J x) xs0
-  have hB := (show ((sdOf x).p + (sdOf x).m + (sdOf x).h) • (x 2 - x 1) =
-      (1:ℝ) • WallEdges.Wv x + (-(sdOf x).p) • (x 0 - x 2) + (-(sdOf x).h) • (x 6 - x 2) by
-    have := WallEdges.Wv_rep F
-    simp only [sdOf, pp]
-    rw [this]; module)
-  have hx3 := x3_rep96J (x := x)
-  have hdl := dlt_zero_c c
-  have hch := hcDD_g F
-  have gB := gI F 1 (-(sdOf x).p) (-(sdOf x).h) (l96J x + xs0 - 1)
-    (-(((sdOf x).p + (sdOf x).m + (sdOf x).h) + (l96J x + xs0 - 1) * (sdOf x).p))
-    (((sdOf x).p + (sdOf x).m + (sdOf x).h) * xs0 - (l96J x + xs0 - 1) * (sdOf x).h)
-  rw [← hB, ← hrep, real_inner_smul_left, real_inner_smul_right, hz2] at gB
-  have gG := gI F 1 0 (sdOf x).lam (l96J x + xs0 - 1)
-    (-(((sdOf x).p + (sdOf x).m + (sdOf x).h) + (l96J x + xs0 - 1) * (sdOf x).p))
-    (((sdOf x).p + (sdOf x).m + (sdOf x).h) * xs0 - (l96J x + xs0 - 1) * (sdOf x).h)
-  rw [← hx3, ← hrep, real_inner_smul_right] at gG
-  have gE := gI F 0 0 1 (l96J x + xs0 - 1)
-    (-(((sdOf x).p + (sdOf x).m + (sdOf x).h) + (l96J x + xs0 - 1) * (sdOf x).p))
-    (((sdOf x).p + (sdOf x).m + (sdOf x).h) * xs0 - (l96J x + xs0 - 1) * (sdOf x).h)
-  have hEE : (0:ℝ) • WallEdges.Wv x + (0:ℝ) • (x 0 - x 2) + (1:ℝ) • (x 6 - x 2) = x 6 - x 2 := by module
-  rw [hEE, ← hrep, real_inner_smul_right] at gE
-  have eQ := a.eQ
-  have eP := a.eP
-  have hQd : QQ x = (sdOf x).p * (sdOf x).d0 * PP x := by
-    have h1 : (sdOf x).Q = QQ x / DD x := rfl
-    have h2 : (sdOf x).P = PP x / DD x := rfl
-    rw [h1, h2] at eQ
-    field_simp at eQ; linarith
-  have hPP : PP x = ((sdOf x).R0 + (sdOf x).θ * (1 - (sdOf x).θ)) * DD x := by
-    have h2 : (sdOf x).P = PP x / DD x := rfl
-    rw [← eP, h2]; field_simp
-  have hθ : WallEdges.chi x = (sdOf x).θ * DD x := hch
-  have hth : th x = (sdOf x).θ := rfl
-  rw [hdl, hθ, hth] at gB gG gE
-  exact d3s113b (xs := xs0) (QQ := QQ x) (PP := PP x) (DD := DD x) _ _ _ _ _ _ _ _ _ _ a.hp a.hm a.hh a.hθ0 a.hd0 hl
-    (by linarith) c8.c1 he hDb hQd hPP (by linear_combination gB) (by linear_combination gG)
-    (by linear_combination gE)
-
-
-theorem d4b_j (c : WCtx x F s t) (hD : (sdOf x).p * (sdOf x).R < (sdOf x).D4 * (sdOf x).h)
-    (h6 : (sdOf x).m * (sdOf x).θ ≤ (sdOf x).h * (1 - (sdOf x).θ)) (hD4d : (sdOf x).D4 ≤ (sdOf x).d0)
-    (hQ : (sdOf x).Q ≤ (sdOf x).lam * ((sdOf x).θ - (sdOf x).lam))
-    (hDb : D96J x ≤ (sdOf x).lam * ((sdOf x).m / (sdOf x).d0 - (1 - (sdOf x).θ)))
-    {xs0 : ℝ} (hBC : ⟪x 2 - x 1, x 6 - x 1⟫ < 0)
-    (hz2 : ⟪x 2 - x 1, Tp x (l96J x, xs0)⟫ = 0) : 0 < ⟪x 4 - x 2, Tp x (l96J x, xs0)⟫ := by
-  have a := scA_of_c c
-  have W := A54.wd_of A54.psiPos c.N
-  have hF4 := WallEdges.F4_pos F W.H.hO W.H.hR W.H.hC
-  have hL4 := WallEdges.L4_pos F W.H.hO W.H.hR
-  have hd3 := d3xb_j c hQ hDb hBC hz2
-  have hg3 := hd3.1
-  have he := d6_96J c hQ hBC hz2
-  have hB := (show ((sdOf x).p + (sdOf x).m + (sdOf x).h) • (x 2 - x 1) =
-      (1:ℝ) • WallEdges.Wv x + (-(sdOf x).p) • (x 0 - x 2) + (-(sdOf x).h) • (x 6 - x 2) by
-    have := WallEdges.Wv_rep F
-    simp only [sdOf, pp]
-    rw [this]; module)
-  have hZ : 0 < (sdOf x).p + (sdOf x).m + (sdOf x).h := by linarith [a.hp, a.hm, a.hh]
-  have hW : ⟪WallEdges.Wv x, Tp x (l96J x, xs0)⟫ = (sdOf x).p * ⟪x 0 - x 2, Tp x (l96J x, xs0)⟫ +
-      (sdOf x).h * ⟪x 6 - x 2, Tp x (l96J x, xs0)⟫ := by
-    have := congrArg (fun v => ⟪v, Tp x (l96J x, xs0)⟫) hB
-    simp only [inner_add_left, real_inner_smul_left, hz2, mul_zero, one_mul] at this
-    linarith
-  have hx4 : x 4 - x 2 = WallEdges.F4 x • WallEdges.Wv x + WallEdges.L4 x • (x 0 - x 2) +
-      (WallEdges.K4 x - WallEdges.L4 x + 1) • (x 6 - x 2) := by
-    rw [show x 4 - x 2 = (x 4 - x 6) + (x 6 - x 2) by abel, x46_g c]; module
-  have hx3 : x 3 - x 2 = WallEdges.Wv x + (sdOf x).lam • (x 6 - x 2) := hT5
-  have hg3' : ⟪x 3 - x 2, Tp x (l96J x, xs0)⟫ =
-      ⟪WallEdges.Wv x, Tp x (l96J x, xs0)⟫ + (sdOf x).lam * ⟪x 6 - x 2, Tp x (l96J x, xs0)⟫ := by
-    rw [hx3, inner_add_left, real_inner_smul_left]
-  have hg4' : ⟪x 4 - x 2, Tp x (l96J x, xs0)⟫ = WallEdges.F4 x * ⟪WallEdges.Wv x, Tp x (l96J x, xs0)⟫ +
-      WallEdges.L4 x * ⟪x 0 - x 2, Tp x (l96J x, xs0)⟫ +
-      (WallEdges.K4 x - WallEdges.L4 x + 1) * ⟪x 6 - x 2, Tp x (l96J x, xs0)⟫ := by
-    rw [hx4, inner_add_left, inner_add_left, real_inner_smul_left, real_inner_smul_left, real_inner_smul_left]
-  have hD4 : (sdOf x).D4 = WallEdges.L4 x / WallEdges.F4 x := rfl
-  have hR : (sdOf x).R = (1 - WallEdges.L4 x) / WallEdges.F4 x + WallEdges.K4 x / WallEdges.F4 x := rfl
-  have hD4p : 0 < (sdOf x).D4 := by rw [hD4]; exact div_pos hL4 hF4
-  have hpos : 0 < ((sdOf x).p + (sdOf x).D4) * ⟪x 3 - x 2, Tp x (l96J x, xs0)⟫ +
-      ⟪x 6 - x 2, Tp x (l96J x, xs0)⟫ * ((sdOf x).p * ((sdOf x).R - (sdOf x).lam) -
-        (sdOf x).D4 * ((sdOf x).h + (sdOf x).lam)) := by
-    obtain ⟨-, hw, hEq⟩ := hd3
-    have hlt := hlt_j c hQ hDb
-    have hw' := hw hlt
-    have hl := l96_posJ c hQ
-    have hpl : (sdOf x).p * l96J x = (sdOf x).lam - (sdOf x).m := by
-      unfold l96J; have := a.hp.ne'; field_simp
-    have hlh := lam_lt_h_113b c hD hD4d
-    have h22 := est22_of_c c hQ h6 hlh
-    have hm_lt : (sdOf x).m < (sdOf x).lam := sub_pos.1 (lm_pos_g c hQ)
-    have hRpos : 0 < (sdOf x).R := by
-      have := lam_le_pR_113b c
-      have hl0 : 0 < (sdOf x).lam := by linarith [a.hm, a.hmL]
-      by_contra hc; push Not at hc
-      nlinarith [mul_nonneg a.hp.le (neg_nonneg.2 hc)]
-    obtain ⟨w, hwd⟩ : ∃ w : ℝ, ⟪x 3 - x 2, Tp x (l96J x, xs0)⟫ - (sdOf x).lam * ⟪x 6 - x 2, Tp x (l96J x, xs0)⟫ =
-        w * ⟪x 6 - x 2, Tp x (l96J x, xs0)⟫ :=
-      ⟨(⟪x 3 - x 2, Tp x (l96J x, xs0)⟫ - (sdOf x).lam * ⟪x 6 - x 2, Tp x (l96J x, xs0)⟫) /
-        ⟪x 6 - x 2, Tp x (l96J x, xs0)⟫, by field_simp⟩
-    have hwpos : 0 < w := by
-      have : 0 < w * ⟪x 6 - x 2, Tp x (l96J x, xs0)⟫ := by rw [← hwd]; linarith
-      exact (mul_pos_iff_of_pos_right he).1 this
-    have e1 : (l96J x * ((sdOf x).p + (sdOf x).d0) + ((sdOf x).m - (sdOf x).d0 * (1 - (sdOf x).θ))) =
-        (sdOf x).lam - (1 - (sdOf x).θ) * (sdOf x).d0 + l96J x * (sdOf x).d0 := by linear_combination hpl
-    have h23 : (l96J x * ((sdOf x).p + (sdOf x).d0) + ((sdOf x).m - (sdOf x).d0 * (1 - (sdOf x).θ))) * w =
-        (sdOf x).d0 * (-D96J x + l96J x * ((sdOf x).p * (sdOf x).θ + (sdOf x).h)) := by
-      apply mul_right_cancel₀ he.ne'
-      rw [e1, mul_assoc, ← hwd, hEq]
-    have h14 : (sdOf x).d0 * D96J x ≤ (sdOf x).lam * ((sdOf x).m - (sdOf x).d0 * (1 - (sdOf x).θ)) := by
-      have := mul_le_mul_of_nonneg_left hDb a.hd0.le
-      have e : (sdOf x).d0 * ((sdOf x).lam * ((sdOf x).m / (sdOf x).d0 - (1 - (sdOf x).θ))) =
-          (sdOf x).lam * ((sdOf x).m - (sdOf x).d0 * (1 - (sdOf x).θ)) := by
-        have := a.hd0.ne'; field_simp
-      linarith
-    have hδ : 0 ≤ (sdOf x).m - (sdOf x).d0 * (1 - (sdOf x).θ) := by linarith [(sc8_of_g c).c1]
-    have f1 := est24 a.hp a.hd0 hRpos hpl hm_lt hδ h23 h14 h22
-    have f0 : 0 < (sdOf x).p * (w + (sdOf x).R) := mul_pos a.hp (by linarith)
-    have fD : 0 < ((sdOf x).p + (sdOf x).D4) * w + (sdOf x).p * (sdOf x).R - (sdOf x).D4 * (sdOf x).h := by
-      have hk : (sdOf x).d0 * (((sdOf x).p + (sdOf x).D4) * w + (sdOf x).p * (sdOf x).R - (sdOf x).D4 * (sdOf x).h) =
-          ((sdOf x).d0 - (sdOf x).D4) * ((sdOf x).p * (w + (sdOf x).R)) + (sdOf x).D4 *
-            (((sdOf x).p + (sdOf x).d0) * w + (sdOf x).p * (sdOf x).R - (sdOf x).d0 * (sdOf x).h) := by ring
-      have : 0 < (sdOf x).d0 * (((sdOf x).p + (sdOf x).D4) * w + (sdOf x).p * (sdOf x).R - (sdOf x).D4 * (sdOf x).h) := by
-        rw [hk]
-        have := mul_nonneg (sub_nonneg.2 hD4d) f0.le
-        have := mul_pos hD4p f1
-        linarith
-      exact (mul_pos_iff_of_pos_left a.hd0).1 this
-    have e2 : ((sdOf x).p + (sdOf x).D4) * ⟪x 3 - x 2, Tp x (l96J x, xs0)⟫ +
-        ⟪x 6 - x 2, Tp x (l96J x, xs0)⟫ * ((sdOf x).p * ((sdOf x).R - (sdOf x).lam) -
-          (sdOf x).D4 * ((sdOf x).h + (sdOf x).lam)) =
-        ⟪x 6 - x 2, Tp x (l96J x, xs0)⟫ * (((sdOf x).p + (sdOf x).D4) * w + (sdOf x).p * (sdOf x).R - (sdOf x).D4 * (sdOf x).h) := by
-      have : ⟪x 3 - x 2, Tp x (l96J x, xs0)⟫ = w * ⟪x 6 - x 2, Tp x (l96J x, xs0)⟫ + (sdOf x).lam * ⟪x 6 - x 2, Tp x (l96J x, xs0)⟫ := by
-        linarith
-      rw [this]; ring
-    rw [e2]; exact mul_pos he fD
   exact d4sJ _ _ _ _ _ (WallEdges.F4 x) (WallEdges.L4 x) (WallEdges.K4 x) (sdOf x).p (sdOf x).h (sdOf x).lam
     (sdOf x).D4 (sdOf x).R hF4 hD4 hR hW hg4' a.hp hpos hg3'
 
@@ -725,11 +530,11 @@ theorem nonpos_114j (c : W3 x F s t) (hV : A101.V3 x F = 0) (he : oblX2 x 5 ≤ 
   obtain ⟨n2, n3, n4⟩ := signs_114j cw hQ h0 h1
   have d6 := d6_96J cw hQ hBC hzz
   have hDb := hDb_114j cw hC hQ
-  have d3 := (d3xb_j cw hQ hDb hBC hzz).1
+  have d3 := (d3x_113b cw hQ hDb hBC hzz).1
   have d4 : 0 < ⟪x 4 - x 2, Tp x (l96J x, xs0)⟫ := by
     by_cases hD : (sdOf x).D4 * (sdOf x).h ≤ (sdOf x).p * (sdOf x).R
     · exact d4a_j cw hD hQ hDb hBC hzz
-    · exact d4b_j cw (not_le.1 hD) (A113c.h6_113c cw) (A114c.D4_le_d_114c c) hQ hDb hBC hzz
+    · exact d4_113b cw (not_le.1 hD) (A113c.h6_113c cw) (A114c.D4_le_d_114c c) hQ hDb hBC hzz
   exact split_of_tstar101t cw hQ h0 hBC hzz n2 n3 n4 (fun xs hxs => n6le_114j cw hC hxs) hA6 d3 d4 d6
 
 /-- A114 sec. 3c + 3d-3f: the fourth `ResRefl7` conjunct -/

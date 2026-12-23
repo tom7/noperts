@@ -1,5 +1,6 @@
 module
 
+public import Minimality.SATBlocks
 public import Minimality.Type29.TSAT.DataB0
 public import Minimality.Type29.TSAT.TTop
 
@@ -31,34 +32,34 @@ def unitsB0 : List LitW := [(true, W.base (V.gate false (V.br 0 1 3 4) false (V.
 def allDB0 (n : Nat) : Bool := rowW unitsB0 chunksB0 n
 
 /-- Chunk 0 of core B0: all rows pass. -/
-theorem chkB00 : (rowsB00.all allDB0) = true := by decide +kernel
+theorem chkB00 : (rowsB00.all allDB0) = true := by decide_blocks
 
 /-- Chunk 1 of core B0: all rows pass. -/
-theorem chkB01 : (rowsB01.all allDB0) = true := by decide +kernel
+theorem chkB01 : (rowsB01.all allDB0) = true := by decide_blocks
 
 /-- Chunk 2 of core B0: all rows pass. -/
-theorem chkB02 : (rowsB02.all allDB0) = true := by decide +kernel
+theorem chkB02 : (rowsB02.all allDB0) = true := by decide_blocks
 
 /-- Chunk 3 of core B0: all rows pass. -/
-theorem chkB03 : (rowsB03.all allDB0) = true := by decide +kernel
+theorem chkB03 : (rowsB03.all allDB0) = true := by decide_blocks
 
 /-- Chunk 4 of core B0: all rows pass. -/
-theorem chkB04 : (rowsB04.all allDB0) = true := by decide +kernel
+theorem chkB04 : (rowsB04.all allDB0) = true := by decide_blocks
 
 /-- Chunk 5 of core B0: all rows pass. -/
-theorem chkB05 : (rowsB05.all allDB0) = true := by decide +kernel
+theorem chkB05 : (rowsB05.all allDB0) = true := by decide_blocks
 
 /-- Chunk 6 of core B0: all rows pass. -/
-theorem chkB06 : (rowsB06.all allDB0) = true := by decide +kernel
+theorem chkB06 : (rowsB06.all allDB0) = true := by decide_blocks
 
 /-- Chunk 7 of core B0: all rows pass. -/
-theorem chkB07 : (rowsB07.all allDB0) = true := by decide +kernel
+theorem chkB07 : (rowsB07.all allDB0) = true := by decide_blocks
 
 /-- Chunk 8 of core B0: all rows pass. -/
-theorem chkB08 : (rowsB08.all allDB0) = true := by decide +kernel
+theorem chkB08 : (rowsB08.all allDB0) = true := by decide_blocks
 
 /-- Chunk 9 of core B0: all rows pass. -/
-theorem chkB09 : (rowsB09.all allDB0) = true := by decide +kernel
+theorem chkB09 : (rowsB09.all allDB0) = true := by decide_blocks
 
 /-- Every row of core B0 passes the check. -/
 theorem allOKB0 : ∀ ch ∈ rowsB0, ∀ n ∈ ch, allDB0 n = true := by

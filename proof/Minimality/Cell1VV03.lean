@@ -36,12 +36,6 @@ noncomputable def v0 (x : Fin 7 → ℝ³) : ℝ := oblX6 x 4 * oblX2 x 5 - oblX
 /-- `vy = (1-d) c - (1-a) f`. -/
 noncomputable def vy (x : Fin 7 → ℝ³) : ℝ := (1 - oblX0 x 5) * oblX6 x 4 - (1 - oblX0 x 4) * oblX6 x 5
 
-/-- The view `-VV03`. -/
-noncomputable def wV (x : Fin 7 → ℝ³) : ℝ³ := capView x (-vy x) (v0 x) 0
-
-/-- The rim `0 1 6 4`. -/
-def cR : ZMod 4 → Fin 7 := ![0, 1, 6, 4]
-
 /-! ## Pure algebra -/
 
 /-- Coplanarity of `x3` with the quad `0345`, times `κ`. -/
@@ -116,19 +110,5 @@ noncomputable def G11 (x : Fin 7 → ℝ³) : ℝ := ⟪x 2 - x 1, x 2 - x 1⟫
 noncomputable def h01 (x : Fin 7 → ℝ³) : ℝ := -⟪x 0 - x 1, x 2 - x 1⟫
 noncomputable def h02 (x : Fin 7 → ℝ³) : ℝ := -⟪x 0 - x 1, x 6 - x 1⟫
 noncomputable def h12 (x : Fin 7 → ℝ³) : ℝ := -⟪x 2 - x 1, x 6 - x 1⟫
-
-/-- Depths at `b` relative to `x1`, Gram-linear. -/
-theorem dz (F : S0xFac 9 s0x_S24 x) (v : Fin 7) :
-    ⟪x v, wV x⟫ - ⟪x 1, wV x⟫ = oblX0 x v * (-vy x * G00 x - v0 x * h01 x) +
-      oblX2 x v * (vy x * h01 x + v0 x * G11 x) + oblX6 x v * (vy x * h02 x - v0 x * h12 x) := by
-  have T := Minimality.T24.M4.type24OfFac F
-  have e : x v - x 1 = oblX0 x v • (x 0 - x 1) + oblX2 x v • (x 2 - x 1) + oblX6 x v • (x 6 - x 1) := by
-    rw [T.rep v]; abel
-  rw [← inner_sub_left, e]
-  unfold wV capView G00 G11 h01 h02 h12
-  simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right,
-    real_inner_comm (x 0 - x 1) (x 2 - x 1), real_inner_comm (x 0 - x 1) (x 6 - x 1),
-    real_inner_comm (x 2 - x 1) (x 6 - x 1)]
-  ring
 
 end Minimality.VV03

@@ -1,6 +1,7 @@
 module
 
-public import Minimality.Oct9Axis
+public import Mathlib.Data.ZMod.Basic
+public import Minimality.Octahedron
 
 @[expose] public section
 

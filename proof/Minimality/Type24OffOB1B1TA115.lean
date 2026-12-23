@@ -1,8 +1,9 @@
 module
 
-public import Minimality.Type24OffOB1B1TClassB
+public import MathlibSubset
+public import Minimality.ThinCases
+public import Minimality.Type24OffOB1B1TX2
 public import Minimality.Type24OffOB1GLc
-public import Minimality.Type24MerC2C5
 
 /-!
 # Type 24 off-`OB1`: the view `1F` on facet `1 = 016` (job B1TX2-A115, Carbon A115 (2026-12-01))

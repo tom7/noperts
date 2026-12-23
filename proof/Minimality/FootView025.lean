@@ -73,10 +73,6 @@ private theorem v025_perp_20 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   unfold A025 B025 delta012
   ring
 
-private theorem det3_smul_right' (a b c : ℝ³) (r : ℝ) :
-    det3 a b (r • c) = r * det3 a b c := by
-  simp only [det3_expand, PiLp.smul_apply, smul_eq_mul]; ring
-
 private theorem det3_perp_identity' (e nU nD v1 v2 : ℝ³)
     (hU : ⟪nU, e⟫ = 0) (hD : ⟪nD, e⟫ = 0) :
     ⟪e, e⟫ * (⟪nU, v1⟫ * ⟪nD, v2⟫ - ⟪nD, v1⟫ * ⟪nU, v2⟫) =
@@ -632,7 +628,6 @@ theorem lcTriAny_of_v025_cyc
 
 /-! ### 3. The 15 realizable rims of `LC025_02` and A317 certificates -/
 
-private def r025     : ZMod 3 → Fin 7 := ![0, 2, 5]
 private def r026     : ZMod 3 → Fin 7 := ![0, 2, 6]
 private def r0234    : ZMod 4 → Fin 7 := ![0, 2, 3, 4]
 private def r0235    : ZMod 4 → Fin 7 := ![0, 2, 3, 5]
@@ -663,7 +658,6 @@ private theorem inj_r025346  : Function.Injective r025346  := by decide
 private theorem inj_r026435  : Function.Injective r026435  := by decide
 private theorem inj_r025364  : Function.Injective r025364  := by decide
 
-private theorem cyc_r1  : S0xCycUD s0x_S24 r025     {0, 1, 3, 4, 5, 6, 7, 8} {2}                := by decide
 private theorem cyc_r2  : S0xCycUD s0x_S24 r026     {0, 1, 5}                {2, 3, 4, 6, 7, 8} := by decide
 private theorem cyc_r3  : S0xCycUD s0x_S24 r0234    {0, 1, 4, 5, 7, 8}       {2, 3, 6}          := by decide
 private theorem cyc_r4  : S0xCycUD s0x_S24 r0235    {0, 1, 3, 4, 5, 7, 8}    {2, 6}             := by decide
@@ -1973,19 +1967,6 @@ theorem G0c_lc025_or_fail
       · exfalso; exact v5_2_025_contra F H h0V hf5 hf6.le hf7.le
       · exfalso; exact m31_025_contra F hFC h0V hf1 h2V hf3 hf4 hf5 hf6 hf7 hf8
       · exfalso; exact r025_facetCell_contra F hFC h0V hf1 h2V hf3 hf4 hf5 hf6 hf7 hf8
-
-/-- **A318 `[G0c]` mirror (`LC046_06` via `pi24` / `sym24`):** -/
-theorem G0c_lc046_or_fail
-    {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
-    (hO : OB1 (x ∘ pi24)) (hs : 0 < s) (ht : 0 < t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hFC : ¬ FacetCellF (sym24 F))
-    (hf1 : 0 < ⟪(sym24 F).N 1, V025 (x ∘ pi24)⟫)
-    (hf5 : 0 < ⟪(sym24 F).N 5, V025 (x ∘ pi24)⟫) :
-    LCTriAny (sym24 F) ∨ Gen.LexAny (sym24 F) ∨ LC025Fail (x ∘ pi24) (sym24 F) ∨ LC025Tie (x ∘ pi24) (sym24 F) := by
-  have hx3' : (x ∘ pi24) 3 - (x ∘ pi24) 0 = t • ((x ∘ pi24) 4 - (x ∘ pi24) 0) + s • ((x ∘ pi24) 5 - (x ∘ pi24) 0) := by
-    simp only [Function.comp_apply, pi24_3, pi24_0, pi24_4, pi24_5]; rw [hx3]; abel
-  exact G0c_lc025_or_fail hO ht hs hx3' hFC hf1 hf5
 
 end Minimality.FootView025
 

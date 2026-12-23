@@ -1,6 +1,8 @@
 module
 
-public import Minimality.Type08Cases
+public import Mathlib.GroupTheory.CosetCover
+public import Minimality.L8T3
+public import Minimality.OctaTools
 
 @[expose] public section
 

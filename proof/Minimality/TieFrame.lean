@@ -355,7 +355,7 @@ theorem isRupert_triShadow_robust (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m 
     rcases classify i h1 h2 with ⟨w, hw, rfl⟩ | ⟨k, hk0, hk, rfl⟩
     · rw [hxC1 w hw.le, nbC1 w hw, inner_cross_obl_ez]
       have hinc := hca w hw
-      refine ⟨?_, by nlinarith⟩
+      refine ⟨?_, by nlinarith only [hinc, hρ]⟩
       rcases Nat.eq_zero_or_pos w with rfl | hw0
       · rw [nbApex, inner_cross_ez_obl, hca0]; have := hcbm0 1 (by omega) hn; nlinarith only [hρ, this]
       · rw [nbC1' w hw0 hw, inner_cross_ez_obl]
@@ -363,7 +363,7 @@ theorem isRupert_triShadow_robust (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m 
     · rw [hC2pos k hk0 hk, nbC2 k hk0 hk, nbC2' k hk0 hk, inner_cross_ez_obl, inner_cross_obl_ez]
       have e1 := hcb k hk
       have e2 := hcb (k - 1) (by omega); rw [show k - 1 + 1 = k by omega] at e2
-      exact ⟨by nlinarith only [e1, hρ], by nlinarith⟩
+      exact ⟨by nlinarith only [e1, hρ], by nlinarith only [e2, hρ]⟩
   have hdetA := farDet_obl O r1 r2 (ca m) (ca (m - 1)) (cb n) (cb (n - 1)) (cz m) (cz (m - 1)) (dz (n - 1))
   have hdetB := farDet_obl_neg O r1 r2 (ca m) (ca (m - 1)) (cb n) (cb (n - 1)) (cz m) (cz (m - 1)) (dz (n - 1))
   have hA0 : 0 < ca m - ca (m - 1) := by have := hca (m - 1) (by omega); rw [show m - 1 + 1 = m by omega] at this; linarith only [this]
@@ -385,7 +385,7 @@ theorem isRupert_triShadow_robust (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m 
         · rw [hC2pos k hk0 hk, nbC2 k hk0 hk, nbC2' k hk0 hk, inner_cross_ez_obl, inner_cross_obl_ez]
           have e1 := hcb k hk
           have e2 := hcb (k - 1) (by omega); rw [show k - 1 + 1 = k by omega] at e2
-          exact ⟨by nlinarith only [e1, hρ], by nlinarith⟩
+          exact ⟨by nlinarith only [e1, hρ], by nlinarith only [e2, hρ]⟩
       · rw [xa0, xa, inner_cross_ez_obl]; simp
       · rw [xb, xa, inner_cross_obl_ez]; nlinarith only [hBn, hρ]
       · rw [xa0, xa, xb, xb1, hdetA]
@@ -405,7 +405,7 @@ theorem isRupert_triShadow_robust (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m 
       · rw [hC2pos k hk0 hk, nbC2 k hk0 hk, nbC2' k hk0 hk, inner_cross_ez_obl, inner_cross_obl_ez]
         have e1 := hcb k hk
         have e2 := hcb (k - 1) (by omega); rw [show k - 1 + 1 = k by omega] at e2
-        exact ⟨by nlinarith only [e1, hρ], by nlinarith⟩
+        exact ⟨by nlinarith only [e1, hρ], by nlinarith only [e2, hρ]⟩
     · rw [xa0, xa, inner_cross_ez_obl]; simp
     · rw [xb, xa, inner_cross_obl_ez]; nlinarith only [hBn, hρ]
     · rw [xa, xb, xa0, inner_obl_right_a, hang, mul_zero]
@@ -434,7 +434,7 @@ theorem isRupert_triShadow_robust (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m 
       · rw [hC2pos k hk0 hk, nbC2 k hk0 hk, nbC2' k hk0 hk, inner_cross_ez_obl, inner_cross_obl_ez]
         have e1 := hcb k hk
         have e2 := hcb (k - 1) (by omega); rw [show k - 1 + 1 = k by omega] at e2
-        exact ⟨Or.inl (by nlinarith only [e1, hρ]), Or.inl (by nlinarith)⟩
+        exact ⟨Or.inl (by nlinarith only [e1, hρ]), Or.inl (by nlinarith only [e2, hρ])⟩
     · rw [xa, xb, xb1, det2_obl]
       exact mul_ne_zero (mul_ne_zero hAm.ne' hB0.ne') hρ'.ne'
   · by_cases hang : r2 0 * (ca m * r1 0 - cb n * r2 0) + r2 1 * (ca m * r1 1 - cb n * r2 1) ≠ 0
@@ -453,7 +453,7 @@ theorem isRupert_triShadow_robust (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m 
         rcases classify i h1 h2 with ⟨w, hw, rfl⟩ | ⟨k, hk0, hk, rfl⟩
         · rw [hxC1 w hw.le, nbC1 w hw, inner_cross_obl_ez]
           have hinc := hca w hw
-          refine ⟨?_, by nlinarith⟩
+          refine ⟨?_, by nlinarith only [hinc, hρ]⟩
           rcases Nat.eq_zero_or_pos w with rfl | hw0
           · rw [nbApex, inner_cross_ez_obl, hca0]; simp
           · rw [nbC1' w hw0 hw, inner_cross_ez_obl]
@@ -482,7 +482,7 @@ theorem isRupert_triShadow_robust (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m 
       rcases classify i h1 h2 with ⟨w, hw, rfl⟩ | ⟨k, hk0, hk, rfl⟩
       · rw [hxC1 w hw.le, nbC1 w hw, inner_cross_obl_ez]
         have hinc := hca w hw
-        refine ⟨?_, by nlinarith⟩
+        refine ⟨?_, by nlinarith only [hinc, hρ]⟩
         rcases Nat.eq_zero_or_pos w with rfl | hw0
         · rw [nbApex, inner_cross_ez_obl, hca0]; simp
         · rw [nbC1' w hw0 hw, inner_cross_ez_obl]
@@ -857,43 +857,6 @@ theorem interior_convexHull_image_rot {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R �
   rw [e, ← (so3Isometry hR).toHomeomorph.image_interior]
   exact ⟨c, hc, rfl⟩
 
-/-- The former general position `TriGenTieR`, kept for reference: as `TriGenTie`, with `TieHR`
-at the far ends (at a tie of the far ends, the shared vertex off their height suffices), and no
-segment at all parallel to the line.  `TriGenTieRN.weaken` gives `TriGenTieR`. -/
-def TriGenTieRN (V Q1 Q2 : Finset ℝ³) (v : ℝ³) : Prop :=
-  ∀ f1 f2 : ℝ³ →ᵃ[ℝ] ℝ, (∀ p ∈ Q1, f1 p = 0) → (∀ p ∈ V, p ∉ Q1 → f1 p < 0) →
-    (∀ p ∈ Q2, f2 p = 0) → (∀ p ∈ V, p ∉ Q2 → f2 p < 0) →
-    ∀ e : ℝ³, e ≠ 0 → f1 (v + e) = 0 → f2 (v + e) = 0 →
-      (∀ p ∈ V, ∀ q ∈ V, p ≠ q → ∀ c : ℝ, q - p ≠ c • e) ∧
-      ∀ p ∈ Q1, ∀ q ∈ Q2, p ≠ q → (∀ p' ∈ Q1, f2 p ≤ f2 p') → (∀ q' ∈ Q2, f1 q ≤ f1 q') →
-        TieHR Q1 Q2 v p q (fun x => ⟪x, e⟫)
-
-/-- General position for Lemma T at the line of the planes of two facets, with
-the robust tie: as `TriGenTie`, with `TieHR` at the far ends (at a tie of the
-far ends, the shared vertex off their height suffices), **and segments parallel to the line
-allowed between two middles of one face, or between two hidden vertices** (`MidPair`: a middle
-is not a far end of its face; a hidden vertex lies off both faces).  By FEWER-FACES-PROOFS.md
-Proposition 23.19 (2), (3) such a pair changes no corner and no chain extreme, so the robust
-Lemma T at the tie still holds.  A segment parallel to the line with an endpoint at a far end,
-or joining a face vertex to a hidden one, is still excluded.  Codimension 2 for any two faces.  The earlier version, with no parallel
-segment at all, is `TriGenTieRN`. -/
-def TriGenTieR (V Q1 Q2 : Finset ℝ³) (v : ℝ³) : Prop :=
-  ∀ f1 f2 : ℝ³ →ᵃ[ℝ] ℝ, (∀ p ∈ Q1, f1 p = 0) → (∀ p ∈ V, p ∉ Q1 → f1 p < 0) →
-    (∀ p ∈ Q2, f2 p = 0) → (∀ p ∈ V, p ∉ Q2 → f2 p < 0) →
-    ∀ e : ℝ³, e ≠ 0 → f1 (v + e) = 0 → f2 (v + e) = 0 →
-      (∀ p ∈ V, ∀ q ∈ V, p ≠ q → ∀ c : ℝ, q - p = c • e →
-        MidPair Q1 Q2 (fun p => ∀ p' ∈ Q1, f2 p ≤ f2 p') (fun q => ∀ q' ∈ Q2, f1 q ≤ f1 q')
-          p q) ∧
-      ∀ p ∈ Q1, ∀ q ∈ Q2, p ≠ q → (∀ p' ∈ Q1, f2 p ≤ f2 p') → (∀ q' ∈ Q2, f1 q ≤ f1 q') →
-        TieHR Q1 Q2 v p q (fun x => ⟪x, e⟫)
-
-/-- No parallel segment at all gives `TriGenTieR`. -/
-theorem TriGenTieRN.weaken {V Q1 Q2 : Finset ℝ³} {v : ℝ³} (h : TriGenTieRN V Q1 Q2 v) :
-    TriGenTieR V Q1 Q2 v := by
-  intro f1 f2 z1 n1 z2 n2 e he e1 e2
-  obtain ⟨hpar, hfar⟩ := h f1 f2 z1 n1 z2 n2 e he e1 e2
-  exact ⟨fun p hp q hq hpq c hc => absurd hc (hpar p hp q hq hpq c), hfar⟩
-
 set_option maxHeartbeats 4000000 in
 /-- The robust tie over an edge, same-sign sector: both chains start at the apex
 vertex `z1s` (strictly beyond the tied far depth in `s z`), the other apex
@@ -1093,16 +1056,6 @@ theorem TieHER.map {Q1 Q2 : Finset ℝ³} {v w p q : ℝ³} {h h' : ℝ³ → �
   · exact Or.inl (H.map g hr hh)
   · exact Or.inr (by rw [hh, hh, e])
 
-/-- The former general position `EdgeTieR`, kept for reference: as `EdgeTie`, with `TieHER` at the
-far ends (a tie of the far ends suffices), and no other segment at all parallel to the edge.
-`EdgeTieRN.weaken` gives `EdgeTieR`. -/
-def EdgeTieRN (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) : Prop :=
-  (∀ p ∈ V, ∀ q ∈ V, p ≠ q → ({p, q} : Finset ℝ³) ≠ {v, w} → ∀ c : ℝ, q - p ≠ c • (w - v)) ∧
-  ∀ f1 f2 : ℝ³ →ᵃ[ℝ] ℝ, (∀ p ∈ Q1, f1 p = 0) → (∀ p ∈ V, p ∉ Q1 → f1 p < 0) →
-    (∀ p ∈ Q2, f2 p = 0) → (∀ p ∈ V, p ∉ Q2 → f2 p < 0) →
-    ∀ p ∈ Q1, ∀ q ∈ Q2, p ≠ q → (∀ p' ∈ Q1, f2 p ≤ f2 p') → (∀ q' ∈ Q2, f1 q ≤ f1 q') →
-      TieHER Q1 Q2 v w p q (fun x => ⟪x, w - v⟫)
-
 /-- General position for Lemma T along an edge with the robust tie: as
 `EdgeTie`, with `TieHER` at the far ends (a tie of the far ends suffices), **and segments
 parallel to the edge allowed between two middles of one face, or between two hidden vertices**
@@ -1119,12 +1072,6 @@ def EdgeTieR (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) : Prop :=
       MidPair Q1 Q2 (fun p => ∀ p' ∈ Q1, f2 p ≤ f2 p') (fun q => ∀ q' ∈ Q2, f1 q ≤ f1 q') p q) ∧
     ∀ p ∈ Q1, ∀ q ∈ Q2, p ≠ q → (∀ p' ∈ Q1, f2 p ≤ f2 p') → (∀ q' ∈ Q2, f1 q ≤ f1 q') →
       TieHER Q1 Q2 v w p q (fun x => ⟪x, w - v⟫)
-
-/-- No other parallel segment at all gives `EdgeTieR`. -/
-theorem EdgeTieRN.weaken {V Q1 Q2 : Finset ℝ³} {v w : ℝ³} (h : EdgeTieRN V Q1 Q2 v w) :
-    EdgeTieR V Q1 Q2 v w :=
-  fun f1 f2 z1 n1 z2 n2 =>
-    ⟨fun p hp q hq hpq hne c hc => absurd hc (h.1 p hp q hq hpq hne c), h.2 f1 f2 z1 n1 z2 n2⟩
 
 set_option maxHeartbeats 4000000 in
 /-- **Lemma T over an edge, in frame coordinates.**  The points of `V` are

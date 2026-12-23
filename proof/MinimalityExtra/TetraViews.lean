@@ -1,6 +1,7 @@
 module
 
 public import MinimalityExtra
+public import MinimalityExtra.CornerRows
 
 /-!
 # Three views of one tetrahedron: rim shape and first-order freedom are independent
@@ -11,7 +12,7 @@ Tetrahedron `TX` with vertices `(0,0,0), (1,0,3), (1,1,2), (0,1,1)`; views
 `WC = (-1,0,-2)` (two-peaked, rigid).  The views were found by a small search over integer vectors.
 
 Rigidity is proved by: a certificate at a vertex gives the two inequalities of the true rim
-(`cert*`, by finite case analysis on the choices `y₀, y₁` or the triangle), then a Farkas
+(`cert*`, by `corner_rows`), then a Farkas
 combination of four of them (weights found by an LP, closed by `linarith`).
 -/
 
@@ -35,53 +36,33 @@ theorem all4z (i : ZMod 4) : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 := by revert i;
 theorem tx_noncoplanar : det3 (TX 1 - TX 0) (TX 2 - TX 0) (TX 3 - TX 0) ≠ 0 := by
   norm_num [det3, TX]
 
-set_option maxHeartbeats 1600000 in
 /-- At view `WA`, a certificate at vertex `i` gives the two inequalities of the true rim
 (cyclic order given by `![1, 2, 3, 0]`, `![3, 0, 1, 2]`). -/
 theorem certA (ω τ : ℝ³) (i : Fin 4) (h : TiltCert (univ.image TX) WA ω τ (TX i)) :
     0 < det3 (TX (![1, 2, 3, 0] i) - TX i) (cross ω (TX i) + τ) WA ∧
     0 < det3 (TX i - TX (![3, 0, 1, 2] i)) (cross ω (TX i) + τ) WA := by
-  rcases h with ⟨y0, hy0, y1, hy1, h1, h2, h3⟩ | ⟨a, ha, b, hb, c, hc, h1, h2, h3, h4⟩
-  · simp only [Finset.mem_image, Finset.mem_univ, true_and] at hy0 hy1
-    obtain ⟨j0, rfl⟩ := hy0
-    obtain ⟨j1, rfl⟩ := hy1
-    rcases all4 i with rfl | rfl | rfl | rfl <;> rcases all4 j0 with rfl | rfl | rfl | rfl <;>
-      rcases all4 j1 with rfl | rfl | rfl | rfl <;>
-      norm_num [det3, cross, TX, WA] at h1 <;> norm_num [det3, cross, TX, WA] at h2 <;>
-      norm_num [det3, cross, TX, WA] at h3 <;> refine ⟨?_, ?_⟩ <;>
-      norm_num [det3, cross, TX, WA] <;> linarith
-  · simp only [Finset.mem_image, Finset.mem_univ, true_and] at ha hb hc
-    obtain ⟨j0, rfl⟩ := ha
-    obtain ⟨j1, rfl⟩ := hb
-    obtain ⟨j2, rfl⟩ := hc
-    rcases all4 i with rfl | rfl | rfl | rfl <;> rcases all4 j0 with rfl | rfl | rfl | rfl <;>
-      rcases all4 j1 with rfl | rfl | rfl | rfl <;> rcases all4 j2 with rfl | rfl | rfl | rfl <;>
-      norm_num [det3, TX, WA] at h1 <;> norm_num [det3, TX, WA] at h2 <;>
-      norm_num [det3, TX, WA] at h3 <;> norm_num [det3, TX, WA] at h4
+  refine corner_rows _ _ ω τ _ _ _ ?_ ?_ ?_ h
+  · intro y hy
+    obtain ⟨j, -, rfl⟩ := Finset.mem_image.1 hy
+    fin_cases i <;> fin_cases j <;> norm_num [det3, TX, WA]
+  · intro y hy
+    obtain ⟨j, -, rfl⟩ := Finset.mem_image.1 hy
+    fin_cases i <;> fin_cases j <;> norm_num [det3, TX, WA]
+  · fin_cases i <;> norm_num [det3, TX, WA]
 
-set_option maxHeartbeats 1600000 in
 /-- At view `WC`, a certificate at vertex `i` gives the two inequalities of the true rim
 (cyclic order given by `![1, 3, 0, 2]`, `![2, 0, 3, 1]`). -/
 theorem certC (ω τ : ℝ³) (i : Fin 4) (h : TiltCert (univ.image TX) WC ω τ (TX i)) :
     0 < det3 (TX (![1, 3, 0, 2] i) - TX i) (cross ω (TX i) + τ) WC ∧
     0 < det3 (TX i - TX (![2, 0, 3, 1] i)) (cross ω (TX i) + τ) WC := by
-  rcases h with ⟨y0, hy0, y1, hy1, h1, h2, h3⟩ | ⟨a, ha, b, hb, c, hc, h1, h2, h3, h4⟩
-  · simp only [Finset.mem_image, Finset.mem_univ, true_and] at hy0 hy1
-    obtain ⟨j0, rfl⟩ := hy0
-    obtain ⟨j1, rfl⟩ := hy1
-    rcases all4 i with rfl | rfl | rfl | rfl <;> rcases all4 j0 with rfl | rfl | rfl | rfl <;>
-      rcases all4 j1 with rfl | rfl | rfl | rfl <;>
-      norm_num [det3, cross, TX, WC] at h1 <;> norm_num [det3, cross, TX, WC] at h2 <;>
-      norm_num [det3, cross, TX, WC] at h3 <;> refine ⟨?_, ?_⟩ <;>
-      norm_num [det3, cross, TX, WC] <;> linarith
-  · simp only [Finset.mem_image, Finset.mem_univ, true_and] at ha hb hc
-    obtain ⟨j0, rfl⟩ := ha
-    obtain ⟨j1, rfl⟩ := hb
-    obtain ⟨j2, rfl⟩ := hc
-    rcases all4 i with rfl | rfl | rfl | rfl <;> rcases all4 j0 with rfl | rfl | rfl | rfl <;>
-      rcases all4 j1 with rfl | rfl | rfl | rfl <;> rcases all4 j2 with rfl | rfl | rfl | rfl <;>
-      norm_num [det3, TX, WC] at h1 <;> norm_num [det3, TX, WC] at h2 <;>
-      norm_num [det3, TX, WC] at h3 <;> norm_num [det3, TX, WC] at h4
+  refine corner_rows _ _ ω τ _ _ _ ?_ ?_ ?_ h
+  · intro y hy
+    obtain ⟨j, -, rfl⟩ := Finset.mem_image.1 hy
+    fin_cases i <;> fin_cases j <;> norm_num [det3, TX, WC]
+  · intro y hy
+    obtain ⟨j, -, rfl⟩ := Finset.mem_image.1 hy
+    fin_cases i <;> fin_cases j <;> norm_num [det3, TX, WC]
+  · fin_cases i <;> norm_num [det3, TX, WC]
 
 /-- Rigid at `WA`: the Farkas weights are `1` on the next-side inequality at vertices 0, 2 and
 the previous-side inequality at vertices 1, 3 (a horizontal double normal). -/

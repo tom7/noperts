@@ -1,6 +1,7 @@
 module
 
-public import Minimality.Type24OffOB1B1TX2b
+public import MathlibSubset
+public import Minimality.Type24OffOB1Spine2
 
 /-!
 # Type 24 off-`OB1`: dispatch of the B1T / C1T residue (job B1TX2-WIRE)

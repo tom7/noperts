@@ -22,9 +22,9 @@ open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimal
   Minimality.T24.Sym Minimality.Frame Minimality.T24.TailCerts Minimality.TailK2Close
   Minimality.FootView012 Minimality.FootView012b Minimality.CoverOB1 Minimality.T24.Corner
   Minimality.T24.Z0 Minimality.T24.ChamberAssembly
-  Minimality.FootView126 Minimality.FootView025 Minimality.GlueChain Minimality.MuReciprocal
+  Minimality.FootView126 Minimality.FootView025 Minimality.MuReciprocal
   Minimality.ChainAssembly Minimality.ChainTails Minimality.ChainTails2
-  Minimality.ChainTails3 Minimality.ChainTails4 Minimality.ChainTails6 Minimality.ChainTails13
+  Minimality.ChainTails3 Minimality.ChainTails4 Minimality.ChainTails13
   Minimality.ViewA Minimality.G13ViewA Minimality.G13ViewA2 Minimality.G13Carbon Minimality.W7Circle
   Minimality.G13Generic Minimality.G13Kill Minimality.G13Assembly2 Minimality.G13Tie Minimality.G13Q
   Minimality.RimCell Minimality.Circle012Lex Minimality.RimBridge24 Minimality.RimBridge Minimality.ViewP
@@ -362,71 +362,5 @@ theorem corner_status (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain
           h5_gt_one_of_h3 F hCR h3gt.le⟩
 
 /-! ### 6. The w7 route on the residues, and the leaf-2 summary -/
-
-/-- Heights needed by the cells, from the status. -/
-theorem h5_of_status (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hR : ¬ IsRupert (univ.image x)) (hL : BoxL1a x F) (h : K7 x F ∨ RN7 x F ∨ N7B x F) :
-    1 < h012 x 5 := by
-  rcases h with hK | hN | hB
-  · exact h5_gt_one_of_K7 F hCR hR hL.1.1 hK
-  · exact h5_gt_one_of_h3 F hCR hN.2.2.2.2.2.2.2.1
-  · exact hB.2.2.2.2.2.2.2.2.2
-
-/-- Mirror cell with the two heights as hypotheses (`cell_mirror_rupert` without `K7`). -/
-theorem cell_mirror_gen (F : S0xFac 9 s0x_S24 x) {s τ : ℝ} (hCR : CoreRestDomain x F s τ)
-    (hL : BoxL1a x F) (hR : BoxR1a x F) (h5m : 1 < h012 (x ∘ pi24) 5) (h4x : 1 ≤ h012 x 4)
-    (hr : 1 < Yf x 3 2) (ha : Yf x 4 0 ≤ 1) : IsRupert (univ.image x) := by
-  by_contra hnot
-  have hCR' := coreRest_mirror hCR hnot
-  have hq' : 1 < Yf (x ∘ pi24) 3 1 := by
-    rw [(Minimality.G13Q.yf_pi24_swapQ F 3 3 rfl).2.1]; exact hr
-  have hd' : Yf (x ∘ pi24) 5 0 ≤ 1 := by
-    rw [(Minimality.G13Q.yf_pi24_swapQ F 5 4 rfl).1]; exact ha
-  have h5' : 1 ≤ h012 ((x ∘ pi24) ∘ pi24) 4 := by rw [comp_pi24_pi24]; exact h4x
-  exact hnot (isRupert_of_comp_pi24 (cell_core_weak (sym24 F) hCR' hR.1 (boxL1_dm hL.1) hq' hd'
-    h5m h5'))
-
-/-- **The remainder of the corner in leaf 2**: `RN7` together with the mirror cell `r > 1`, `a ≤ 1`. -/
-def G10DURN7Cell : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), CoreRestDomain x F s t →
-    BoxL1a x F → BoxR1a x F → RN7 x F → 1 < Yf x 3 2 → Yf x 4 0 ≤ 1 → IsRupert (univ.image x)
-
-/-- **(3) Summary.**  `ChainTailG10DU_leaf2` from the one symmetric open cell and `RN7 ∧ (r > 1 ∧ a ≤ 1)`.
-No `G10DUN7Corner`, no `G10DUH4One`, and `N7B` is absorbed (it has `h4 ≥ 1`, `h5 > 1`). -/
-theorem chainTailG10DU_leaf2_of_cell (hC : G10DURN7Cell) (hO : G10DUOpenSym) :
-    ChainTailG10DU_leaf2 := by
-  intro x F s t hCR hFC hL hR h126 hd
-  have hnot := notRupert_of_coreRest hCR
-  have hCRm := coreRest_mirror hCR hnot
-  have hnotm : ¬ IsRupert (univ.image (x ∘ pi24)) := fun h => hnot (isRupert_of_comp_pi24 h)
-  have hRb : BoxL1a (x ∘ pi24) (sym24 F) := hR
-  have hRb2 : BoxR1a (x ∘ pi24) (sym24 F) := boxL1a_dm hL
-  have sx : K7 x F ∨ RN7 x F ∨ N7B x F := by
-    rcases corner_status F hCR hL with h | h
-    · exact (hnot h).elim
-    · exact h
-  have sm : K7 (x ∘ pi24) (sym24 F) ∨ RN7 (x ∘ pi24) (sym24 F) ∨ N7B (x ∘ pi24) (sym24 F) := by
-    rcases corner_status (sym24 F) hCRm hRb with h | h
-    · exact (hnotm h).elim
-    · exact h
-  by_cases c1 : 1 < Yf x 3 1 ∧ Yf x 5 0 ≤ 1
-  · refine (hnot ?_).elim
-    have h5 := h5_of_status F hCR hnot hL sx
-    rcases sm with hK | hN | hB
-    · exact cell_core_weak F hCR hL.1 hR.1 c1.1 c1.2 h5 (h5'_ge_one_of_K7 F hCR hnot hR hK)
-    · refine isRupert_of_comp_pi24 (hC (x ∘ pi24) (sym24 F) t s hCRm hRb hRb2 hN ?_ ?_)
-      · rw [(Minimality.G13Q.yf_pi24_swapQ F 3 3 rfl).2.2]; exact c1.1
-      · rw [(Minimality.G13Q.yf_pi24_swapQ F 4 5 rfl).1]; exact c1.2
-    · exact cell_core_weak F hCR hL.1 hR.1 c1.1 c1.2 h5 hB.2.2.2.2.2.2.2.2.1
-  by_cases c2 : 1 < Yf x 3 2 ∧ Yf x 4 0 ≤ 1
-  · refine (hnot ?_).elim
-    have h5m := h5_of_status (sym24 F) hCRm hnotm hRb sm
-    rcases sx with hK | hN | hB
-    · exact cell_mirror_gen F hCR hL hR h5m (h4_ge_one F hCR hnot hL.1.1 hK) c2.1 c2.2
-    · exact hC x F s t hCR hL hR hN c2.1 c2.2
-    · exact cell_mirror_gen F hCR hL hR h5m hB.2.2.2.2.2.2.2.2.1 c2.1 c2.2
-  refine hnot (hO x F s t hCR hFC hL hR h126 hd ?_ ?_)
-  · by_contra hh; push Not at hh; exact c1 ⟨hh.1, hh.2⟩
-  · by_contra hh; push Not at hh; exact c2 ⟨hh.1, hh.2⟩
 
 end Minimality.G10Corner

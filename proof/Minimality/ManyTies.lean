@@ -1,7 +1,8 @@
 module
 
-public import Minimality.Sector
-public import Minimality.FaceFive
+public import Mathlib.Analysis.Convex.KreinMilman
+public import Mathlib.GroupTheory.CosetCover
+public import Minimality.QuadFacets
 
 @[expose] public section
 

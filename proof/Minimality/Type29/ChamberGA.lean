@@ -1,6 +1,7 @@
 module
 
-public import Minimality.Type29.TieS1
+public import MathlibSubset
+public import Minimality.Type29.ChamberHA
 
 /-!
 # Type 29: the walls `h s ≤ a` and `t k < c` for `1 ≤ s`
@@ -18,7 +19,7 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
 open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
-open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.ArcView
+open Minimality.H29.RimCerts
 
 namespace Minimality.H29.ChamberGA
 open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.RimH Minimality.H29.Edge36

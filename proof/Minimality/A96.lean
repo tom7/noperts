@@ -1,8 +1,8 @@
 module
 
-public import Minimality.A95
-public import Minimality.A91
+public import MathlibSubset
 public import Minimality.A90
+public import Minimality.A91
 
 @[expose] public section
 

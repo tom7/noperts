@@ -1,7 +1,7 @@
 module
 
-public import Minimality.Type24ViewCell
-public import Minimality.Type24OffOB1K0W
+public import MathlibSubset
+public import Minimality.Type24OffOB1K0VmAC
 
 /-!
 # Type24OffOB1K0Pencil
@@ -17,7 +17,7 @@ set_option relaxedAutoImplicit false
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt
   Minimality.T24.Q45 Minimality.T24.Reg Minimality.T24.A19 Minimality.T24.Mer Minimality.T24.Sym
-  Minimality.T24.ViewGen Minimality.LexCell Minimality.T24.ViewCell
+  Minimality.T24.ViewGen Minimality.LexCell
 
 namespace Minimality.T24.OSpec
 open Minimality.T24.OSpec

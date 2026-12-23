@@ -1,6 +1,7 @@
 module
 
-public import Minimality.PStarPivot
+public import MathlibSubset
+public import Minimality.ResidueRows
 
 @[expose] public section
 

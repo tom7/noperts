@@ -75,10 +75,10 @@ lemma u0_strict (hN : NF F.S) :
   have km0 := F.S.km_pos; have rp := roofP_n F.S hN
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · rw [uA]; exact sm0
-  · rw [uB]; linarith
-  · rw [uF]; linarith
-  · rw [uG]; linarith
-  · rw [uH]; linarith
+  · rw [uB]; linarith only [sp0]
+  · rw [uF]; linarith only [rp]
+  · rw [uG]; linarith only [km0, sm1]
+  · rw [uH]; linarith only [kp0]
 
 /-- E1: line view `u = (0,-1,1)` (the line `E ∩ H`) tilted by `(1,1,0)`, cycle `13526`;
 needs `km <= sm` and `ph > 0`. -/
@@ -104,17 +104,17 @@ theorem ia_E1 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 
   refine leaf_of_view F (h20s_fac hR) hx (by norm_num) e1_inj e1_cyc ⟨0, -1, 1⟩ ⟨1, 1, 0⟩ 2
     (by rw [uC]; exact tm0.ne') ?_ ?_
   · intro t; fin_cases t
-    · exact ⟨fun h => absurd h (by decide), fun _ => lpn_pos (eq_neg uA (by nlinarith [mul_nonneg (sub_nonneg.2 hk) tm1.le]))⟩
+    · exact ⟨fun h => absurd h (by decide), fun _ => lpn_pos (eq_neg uA (by linarith only [mul_nonneg (sub_nonneg.2 hk) tm1.le, tm0]))⟩
     · exact ⟨fun _ => lp_pos (eq_pos uB (by positivity)), fun h => absurd h (by decide)⟩
     · exact ⟨fun _ => lp_pos (eq_pos uC tm0), fun h => absurd h (by decide)⟩
     · refine ⟨fun h => absurd h (by decide), fun _ => ?_⟩
       rcases hk.lt_or_eq with h | h
-      · exact lpn_pos (eq_neg uD (mul_neg_of_pos_of_neg tm0 (by linarith)))
-      · exact lpn_zero (uD.trans (by rw [h]; ring)) (eq_neg vD (by nlinarith [mul_pos tm0 sm0, mul_pos tm0 km0]))
-    · exact ⟨fun _ => lp_zero uE (eq_pos vE (by linarith)), fun h => absurd h (by decide)⟩
-    · exact ⟨fun _ => lp_pos (eq_pos uF (mul_pos tp0 (by linarith))), fun h => absurd h (by decide)⟩
-    · exact ⟨fun h => absurd h (by decide), fun _ => lpn_pos (eq_neg uG (by linarith))⟩
-    · exact ⟨fun h => absurd h (by decide), fun _ => lpn_zero uH (eq_neg vH (by linarith))⟩
+      · exact lpn_pos (eq_neg uD (mul_neg_of_pos_of_neg tm0 (by linarith only [h])))
+      · exact lpn_zero (uD.trans (by rw [h]; ring)) (eq_neg vD (by linarith only [mul_pos tm0 sm0, mul_pos tm0 km0]))
+    · exact ⟨fun _ => lp_zero uE (eq_pos vE (by linarith only [tp1])), fun h => absurd h (by decide)⟩
+    · exact ⟨fun _ => lp_pos (eq_pos uF (mul_pos tp0 (by linarith only [rp]))), fun h => absurd h (by decide)⟩
+    · exact ⟨fun h => absurd h (by decide), fun _ => lpn_pos (eq_neg uG (by linarith only [km0, sm1]))⟩
+    · exact ⟨fun h => absurd h (by decide), fun _ => lpn_zero uH (eq_neg vH (by linarith only [kp0]))⟩
   · have z1 : F.dep ⟨0, -1, 1⟩ 1 = -F.a12 := by rw [Frame20.dep_1]; ring
     have z2 : F.dep ⟨0, -1, 1⟩ 2 = -F.a22*F.S.sp + F.gg*F.S.kp := by rw [Frame20.dep_2]; ring
     have z3 : F.dep ⟨0, -1, 1⟩ 3 = -F.S.tm*(F.a12+F.gg) := by rw [Frame20.dep_3, hN.1]; ring
@@ -122,13 +122,13 @@ theorem ia_E1 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 
     have z6 : F.dep ⟨0, -1, 1⟩ 6 = -F.a22 := by rw [Frame20.dep_6]; ring
     refine robUni5_H3 ?_ ?_ ?_ ?_
     · show F.dep _ 1 < F.dep _ 3
-      rw [z1, z3]; nlinarith
+      rw [z1, z3]; linarith only [hph]
     · show F.dep _ 3 < F.dep _ 5
-      rw [z3, z5]; nlinarith [mul_pos tm0 (add_pos ha hg)]
+      rw [z3, z5]; linarith only [mul_pos tm0 (add_pos ha hg)]
     · show F.dep _ 6 ≤ F.dep _ 1
-      rw [z6, z1]; linarith
+      rw [z6, z1]; linarith only [h22]
     · show F.dep _ 6 < F.dep _ 2
-      rw [z6, z2]; nlinarith [mul_pos hg kp0, F.A22_pos]
+      rw [z6, z2]; nlinarith only [mul_pos hg kp0, F.A22_pos, h22, ha, sm0, sm1, sp1]
 
 /-- S56: segment view `x6 - x5`, cycle `01462`; needs `A56 > 0` and `Lp >= 0`. -/
 theorem ia_S56 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
@@ -138,7 +138,7 @@ theorem ia_S56 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces
   have ha : 0 < F.a12 := F.A12_pos; have hg : 0 < F.gg := F.g_pos
   have nA : nf F.S ⟨0, 1, 0⟩ 0 < 0 := by
     have e : nf F.S ⟨0, 1, 0⟩ 0 = -(F.S.km*(1-F.S.tm)-F.S.tm) := by simp only [nf_A, hN.1]; ring
-    rw [e]; linarith
+    rw [e]; linarith only [hA]
   refine seg_leaf F (h20s_fac hR) hx ias_S56 ias_S56_good ⟨0, 1, 0⟩
     (seg_vec F 5 6 _ (by rw [F.ptC_6, F.ptC_5]; simp only [C3.sub]; congr 1 <;> ring)) (by ia_lits) ?_
   have z0 : F.dep ⟨0, 1, 0⟩ 0 = F.a12*F.S.tp := by rw [Frame20.dep_0]; ring
@@ -147,16 +147,16 @@ theorem ia_S56 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces
   have z6 : F.dep ⟨0, 1, 0⟩ 6 = F.a22 := by rw [Frame20.dep_6]; ring
   have h22 : 0 < F.a22 := F.A22_pos
   have cs : F.a12 < F.a22*F.S.sm := by
-    have h1 : 0 < (1-F.S.sm)*(F.a22*F.S.sm - F.a12) := by nlinarith [mul_pos hg (pow_pos km0 2)]
+    have h1 : 0 < (1-F.S.sm)*(F.a22*F.S.sm - F.a12) := by linarith only [mul_pos hg (pow_pos km0 2), hL]
     have := pos_of_mul_pos_right h1 sm1.le
-    linarith
+    linarith only [this]
   refine robUni5_H1 ?_ ?_ ?_
   · show F.dep _ 0 < F.dep _ 1
-    rw [z0, z1]; nlinarith
+    rw [z0, z1]; nlinarith only [ha, tp1]
   · show F.dep _ 1 < F.dep _ 4
     rw [z1, z4]; exact cs
   · show F.dep _ 4 < F.dep _ 6
-    rw [z4, z6]; nlinarith
+    rw [z4, z6]; nlinarith only [hL, ha, hg, sm0, sm1]
 
 /-- U2: the view `u0` tilted by `(1,1,0)`, cycle `01346`; needs `Phi > 0` and `Y < 0 or Z4 < 0`. -/
 theorem ia_U2 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
@@ -174,23 +174,23 @@ theorem ia_U2 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 
   · intro t; fin_cases t
     · exact ⟨fun _ => lp_pos sA, fun h => absurd h (by decide)⟩
     · exact ⟨fun h => absurd h (by decide), fun _ => lpn_pos sB⟩
-    · exact ⟨fun h => absurd h (by decide), fun _ => lpn_zero uC (eq_neg vC (by linarith))⟩
-    · exact ⟨fun h => absurd h (by decide), fun _ => lpn_zero uD (eq_neg vD (by nlinarith [mul_pos tm0 sm0, mul_pos tm0 km0]))⟩
-    · exact ⟨fun _ => lp_zero uE (eq_pos vE (by linarith)), fun h => absurd h (by decide)⟩
+    · exact ⟨fun h => absurd h (by decide), fun _ => lpn_zero uC (eq_neg vC (by linarith only [tm0]))⟩
+    · exact ⟨fun h => absurd h (by decide), fun _ => lpn_zero uD (eq_neg vD (by linarith only [mul_pos tm0 sm0, mul_pos tm0 km0]))⟩
+    · exact ⟨fun _ => lp_zero uE (eq_pos vE (by linarith only [tp1])), fun h => absurd h (by decide)⟩
     · exact ⟨fun h => absurd h (by decide), fun _ => lpn_pos sF⟩
     · exact ⟨fun _ => lp_pos sG, fun h => absurd h (by decide)⟩
     · exact ⟨fun h => absurd h (by decide), fun _ => lpn_pos sH⟩
   · obtain ⟨z0, z1, z3, z4, z5, z6⟩ := u0_dep F hN
     refine robUni5_H4 ?_ ?_ ?_
     · show F.dep _ 0 < F.dep _ 1
-      rw [z0, z1]; nlinarith
+      rw [z0, z1]; nlinarith only [h11, ha, hg, tp1]
     · show F.dep _ 6 < F.dep _ 4
-      rw [z6, z4]; linarith
+      rw [z6, z4]; linarith only [hP]
     · show F.dep _ 1 < F.dep _ 3 ∨ F.dep _ 4 < F.dep _ 3
       rw [z1, z3, z4]
       rcases hYZ with h | h
-      · left; nlinarith
-      · right; nlinarith
+      · left; linarith only [h]
+      · right; linarith only [h]
 
 /-- U1: the view `u0` tilted by `(2,-1,0)`, cycle `05346`; needs `km <= sm`, `Phi > 0`, `Lq < 0`. -/
 theorem ia_U1 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
@@ -209,7 +209,7 @@ theorem ia_U1 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 
     · exact ⟨fun _ => lp_pos sA, fun h => absurd h (by decide)⟩
     · exact ⟨fun h => absurd h (by decide), fun _ => lpn_pos sB⟩
     · exact ⟨fun _ => lp_zero uC (eq_pos vC tm0), fun h => absurd h (by decide)⟩
-    · exact ⟨fun h => absurd h (by decide), fun _ => lpn_zero uD (eq_neg vD (by nlinarith [mul_pos tm0 sm0, mul_nonneg tm0.le (sub_nonneg.2 hk)]))⟩
+    · exact ⟨fun h => absurd h (by decide), fun _ => lpn_zero uD (eq_neg vD (by linarith only [mul_pos tm0 sm0, mul_nonneg tm0.le (sub_nonneg.2 hk)]))⟩
     · exact ⟨fun _ => lp_zero uE (eq_pos vE tp1), fun h => absurd h (by decide)⟩
     · exact ⟨fun h => absurd h (by decide), fun _ => lpn_pos sF⟩
     · exact ⟨fun _ => lp_pos sG, fun h => absurd h (by decide)⟩
@@ -217,11 +217,11 @@ theorem ia_U1 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 
   · obtain ⟨z0, z1, z3, z4, z5, z6⟩ := u0_dep F hN
     refine robUni5_H5 ?_ ?_ ?_
     · show F.dep _ 0 < F.dep _ 6
-      rw [z0, z6]; linarith
+      rw [z0, z6]; linarith only [hL]
     · show F.dep _ 6 < F.dep _ 4
-      rw [z6, z4]; linarith
+      rw [z6, z4]; linarith only [hP]
     · show F.dep _ 5 < F.dep _ 3
-      rw [z5, z3]; nlinarith [mul_pos tm0 (add_pos (lt_of_lt_of_le ha h11) hg)]
+      rw [z5, z3]; linarith only [mul_pos tm0 (add_pos (lt_of_lt_of_le ha h11) hg)]
 
 end IAT
 end Minimality.CaseC20
@@ -299,7 +299,7 @@ lemma lah_common (hN : NF F.S) (h56 : (F.S.km*(1-F.S.tm)-F.S.tm) ≤ 0) (hL : 0 
   have tm1 := F.S.tm1; have tp0 := F.S.tp_pos; have km0 := F.S.km_pos
   have ha : 0 < F.a12 := F.A12_pos; have hg : 0 < F.gg := F.g_pos
   have rm := rm_pos F.S hN; have h22 : 0 < F.a22 := F.A22_pos
-  have hf : 0 ≤ F.S.tm - F.S.km*(1-F.S.tm) := by linarith
+  have hf : 0 ≤ F.S.tm - F.S.km*(1-F.S.tm) := by linarith only [h56]
   have he : 0 < F.S.sm*(1-F.S.tm) := by positivity
   refine ⟨?_, ?_, ?_, ?_⟩
   · rw [z4, z1]
@@ -328,30 +328,30 @@ theorem ia_LAHa (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFace
   have tm1 := F.S.tm1; have tp0 := F.S.tp_pos; have kp0 := F.S.kp_pos; have km0 := F.S.km_pos
   have rm := rm_pos F.S hN
   obtain ⟨uA, uB, uC, uD, uE, uF, uG, uH⟩ := lq_nf F.S hN
-  have hf : 0 ≤ F.S.tm - F.S.km*(1-F.S.tm) := by linarith
+  have hf : 0 ≤ F.S.tm - F.S.km*(1-F.S.tm) := by linarith only [h56]
   have he : 0 < F.S.sm*(1-F.S.tm) := by positivity
   have vA : nf F.S ⟨1-F.S.tm, 0, 2*F.S.tm⟩ 0 = -(F.S.tm*F.S.sm*(1-F.S.tm)) := by simp only [nf_A, hN.1]; ring
   have vH : nf F.S ⟨1-F.S.tm, 0, 2*F.S.tm⟩ 7 = -(F.S.kp*(1-F.S.tm)) := by simp only [nf_H]; ring
   obtain ⟨c1, c2, c3, c4⟩ := lah_common F hN h56 hL hX
   obtain ⟨z0, z1, z4, z5, z6⟩ := lq_dep F hN
   refine leaf_of_view F (h20s_fac hR) hx (by norm_num) laha_inj laha_cyc (lq F.S) ⟨1-F.S.tm, 0, 2*F.S.tm⟩ 2
-    (eq_neg uC (by linarith [mul_pos tm0 he])).ne ?_ ?_
+    (eq_neg uC (by linarith only [mul_pos tm0 he])).ne ?_ ?_
   · intro t; fin_cases t
-    · exact ⟨fun h => absurd h (by decide), fun _ => lpn_zero uA (eq_neg vA (by linarith [mul_pos (mul_pos tm0 sm0) tm1]))⟩
+    · exact ⟨fun h => absurd h (by decide), fun _ => lpn_zero uA (eq_neg vA (by linarith only [mul_pos (mul_pos tm0 sm0) tm1]))⟩
     · exact ⟨fun h => absurd h (by decide), fun _ => lpn_pos (eq_neg uB (mul_neg_of_pos_of_neg tp0 h25))⟩
-    · exact ⟨fun h => absurd h (by decide), fun _ => lpn_pos (eq_neg uC (by linarith [mul_pos tm0 he]))⟩
-    · exact ⟨fun h => absurd h (by decide), fun _ => lpn_pos (eq_neg uD (by linarith [mul_pos tm0 (mul_pos km0 he), mul_nonneg tm0.le (mul_nonneg sm0.le hf)]))⟩
+    · exact ⟨fun h => absurd h (by decide), fun _ => lpn_pos (eq_neg uC (by linarith only [mul_pos tm0 he]))⟩
+    · exact ⟨fun h => absurd h (by decide), fun _ => lpn_pos (eq_neg uD (by linarith only [mul_pos tm0 (mul_pos km0 he), mul_nonneg tm0.le (mul_nonneg sm0.le hf)]))⟩
     · exact ⟨fun _ => lp_pos (eq_pos uE (mul_pos tp1 (add_pos_of_pos_of_nonneg he hf))), fun h => absurd h (by decide)⟩
     · exact ⟨fun _ => lp_pos (eq_pos uF (mul_pos tp0 (add_pos_of_pos_of_nonneg (mul_pos kp0 he) (mul_nonneg F.S.sp1.le hf)))), fun h => absurd h (by decide)⟩
     · exact ⟨fun _ => lp_pos (eq_pos uG rm), fun h => absurd h (by decide)⟩
-    · exact ⟨fun h => absurd h (by decide), fun _ => lpn_zero uH (eq_neg vH (by linarith [mul_pos kp0 tm1]))⟩
+    · exact ⟨fun h => absurd h (by decide), fun _ => lpn_zero uH (eq_neg vH (by linarith only [mul_pos kp0 tm1]))⟩
   · refine robUni5_H1 ?_ ?_ ?_
     · show F.dep _ 0 < F.dep _ 1
-      linarith
+      linarith only [c3]
     · show F.dep _ 1 < F.dep _ 4
-      linarith
+      linarith only [c1]
     · show F.dep _ 4 < F.dep _ 6
-      linarith
+      linarith only [c2]
 
 end IAT
 end Minimality.CaseC20
@@ -383,7 +383,7 @@ theorem ia_LAHb (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFace
   have sp0 := F.S.sp_pos; have sp1 := F.S.sp1
   have rm := rm_pos F.S hN
   obtain ⟨uA, uB, uC, uD, uE, uF, uG, uH⟩ := lq_nf F.S hN
-  have hf : 0 ≤ F.S.tm - F.S.km*(1-F.S.tm) := by linarith
+  have hf : 0 ≤ F.S.tm - F.S.km*(1-F.S.tm) := by linarith only [h56]
   have he : 0 < F.S.sm*(1-F.S.tm) := by positivity
   have vA : nf F.S ⟨-1, 0, 0⟩ 0 = -(F.S.tm*F.S.sm) := by simp only [nf_A, hN.1]; ring
   have vB : nf F.S ⟨-1, 0, 0⟩ 1 = (1-F.S.tp)*F.S.sp := by simp only [nf_B, hN.2]; ring
@@ -391,16 +391,16 @@ theorem ia_LAHb (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFace
   obtain ⟨c1, c2, c3, c4⟩ := lah_common F hN h56 hL hX
   obtain ⟨z0, z1, z4, z5, z6⟩ := lq_dep F hN
   refine leaf_of_view F (h20s_fac hR) hx (by norm_num) lahb_inj lahb_cyc (lq F.S) ⟨-1, 0, 0⟩ 2
-    (eq_neg uC (by have := mul_pos tm0 he; linarith)).ne ?_ ?_
+    (eq_neg uC (by have := mul_pos tm0 he; linarith only [this])).ne ?_ ?_
   · intro t; fin_cases t
-    · exact ⟨fun h => absurd h (by decide), fun _ => lpn_zero uA (eq_neg vA (by have := mul_pos tm0 sm0; linarith))⟩
+    · exact ⟨fun h => absurd h (by decide), fun _ => lpn_zero uA (eq_neg vA (by have := mul_pos tm0 sm0; linarith only [h56, rm]))⟩
     · refine ⟨fun _ => ?_, fun h => absurd h (by decide)⟩
       rcases h25.lt_or_eq with h | h
       · exact lp_pos (eq_pos uB (mul_pos tp0 h))
       · exact lp_zero (uB.trans (by rw [← h]; ring)) (eq_pos vB (mul_pos tp1 sp0))
-    · exact ⟨fun h => absurd h (by decide), fun _ => lpn_pos (eq_neg uC (by have := mul_pos tm0 he; linarith))⟩
+    · exact ⟨fun h => absurd h (by decide), fun _ => lpn_pos (eq_neg uC (by have := mul_pos tm0 he; linarith only [this]))⟩
     · exact ⟨fun h => absurd h (by decide), fun _ => lpn_pos (eq_neg uD (by
-        linarith [mul_pos tm0 (mul_pos km0 he), mul_nonneg tm0.le (mul_nonneg sm0.le hf)]))⟩
+        linarith only [mul_pos tm0 (mul_pos km0 he), mul_nonneg tm0.le (mul_nonneg sm0.le hf)]))⟩
     · exact ⟨fun _ => lp_pos (eq_pos uE (mul_pos tp1 (add_pos_of_pos_of_nonneg he hf))), fun h => absurd h (by decide)⟩
     · exact ⟨fun _ => lp_pos (eq_pos uF (mul_pos tp0 (add_pos_of_pos_of_nonneg (mul_pos kp0 he) (mul_nonneg sp1.le hf)))), fun h => absurd h (by decide)⟩
     · exact ⟨fun _ => lp_pos (eq_pos uG rm), fun h => absurd h (by decide)⟩
@@ -408,11 +408,11 @@ theorem ia_LAHb (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFace
   · refine robUni4 ?_ ?_
     · rintro ⟨h1, h2, h3, h4⟩
       have h1' : F.dep (lq F.S) 1 ≤ F.dep (lq F.S) 0 := h1
-      linarith
+      linarith only [c3, h1']
     · rintro ⟨h1, h2, h3, h4⟩
       have h2' : F.dep (lq F.S) 0 ≤ F.dep (lq F.S) 5 := h2
       rw [z5] at h2'
-      linarith
+      linarith only [c4, h2']
 
 /-- C6: segment view `x1 - x4`, cycle `46253`; needs `A2 > 0`, `Lp >= 0`, `B14 > 0`, `A14 > 0`. -/
 theorem ia_C6 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
@@ -438,7 +438,7 @@ theorem ia_C6 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 
       have : (1-F.S.sm) * T = ((1-F.S.sm)*(F.a22*F.S.sm-F.a12)-F.gg*F.S.km^2) + F.gg*F.S.km^2 := by rw [hT]; ring
       rw [this]; exact add_pos_of_nonneg_of_pos hL (mul_pos hg (pow_pos km0 2))
     exact pos_of_mul_pos_right h1 sm1.le
-  have hY : 0 < F.a11 - F.a12*F.S.sm := by nlinarith [mul_pos ha sm1]
+  have hY : 0 < F.a11 - F.a12*F.S.sm := by linarith only [mul_pos ha sm1, h11]
   have z2 : F.dep ⟨1, -F.S.sm, F.S.km⟩ 2 = -T*F.S.sp + F.gg*F.S.km*F.S.kp := by rw [Frame20.dep_2, hT]; ring
   have z3 : F.dep ⟨1, -F.S.sm, F.S.km⟩ 3 = (F.a11 - F.a12*F.S.sm)*F.S.tm - F.gg*F.S.km*F.S.tm := by
     rw [Frame20.dep_3, hN.1]; ring
@@ -454,7 +454,7 @@ theorem ia_C6 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 
     rw [z2, z5]
     have e : (1-F.S.sm) * (-T*F.S.sp + F.gg*F.S.km*F.S.kp) = -F.gg*F.S.km*(F.S.km*F.S.sp-F.S.kp*(1-F.S.sm)) - F.S.sp*((1-F.S.sm)*(F.a22*F.S.sm-F.a12)-F.gg*F.S.km^2) := by rw [hT]; ring
     have h1 : (1-F.S.sm) * (-T*F.S.sp + F.gg*F.S.km*F.S.kp) < 0 := by
-      rw [e]; nlinarith [mul_pos (mul_pos hg km0) hA, mul_nonneg sp0.le hL]
+      rw [e]; linarith only [mul_pos (mul_pos hg km0) hA, mul_nonneg sp0.le hL]
     exact neg_of_mul_neg_right h1 sm1.le
   · show F.dep _ 4 < F.dep _ 3
     rw [z4, z3]
@@ -467,7 +467,7 @@ theorem ia_C6 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 
       have := mul_pos (mul_pos hg km0) s2
       linarith
     have := pos_of_mul_pos_right h1 sm1.le
-    linarith
+    linarith only [this]
 
 /-- S15: segment view `x1 - x5`, cycle `01346`; needs `rho > 0` and `a12 < a11 tp`. -/
 theorem ia_S15 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 19))
@@ -478,7 +478,7 @@ theorem ia_S15 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces
   have h11 : 0 < F.a11 := F.A11_pos
   have nF : nf F.S ⟨1, 0, 0⟩ 5 < 0 := by
     have e : nf F.S ⟨1, 0, 0⟩ 5 = -((1-F.S.sp)*(1-F.S.tp)-F.S.kp) := by simp only [nf_F, hN.2]; ring
-    rw [e]; linarith
+    rw [e]; linarith only [hr]
   refine seg_leaf F (h20s_fac hR) hx h20s_s15 h20s_s15_good ⟨1, 0, 0⟩
     (seg_vec F 5 1 _ (by rw [F.ptC_1, F.ptC_5]; simp only [C3.sub]; congr 1 <;> ring)) (by ia_lits) ?_
   have z0 : F.dep ⟨1, 0, 0⟩ 0 = F.a11 * F.S.tp := by rw [Frame20.dep_0]; ring
@@ -490,11 +490,11 @@ theorem ia_S15 (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces
   · show F.dep _ 6 < F.dep _ 0
     rw [z6, z0]; exact hq
   · show F.dep _ 0 < F.dep _ 1
-    rw [z0, z1]; nlinarith
+    rw [z0, z1]; nlinarith only [h11, tp1]
   · show F.dep _ 3 < F.dep _ 1
-    rw [z3, z1]; nlinarith
+    rw [z3, z1]; nlinarith only [h11, tm1]
   · show F.dep _ 4 < F.dep _ 6
-    rw [z4, z6]; nlinarith
+    rw [z4, z6]; nlinarith only [ha, sm1]
 
 end IAT
 end Minimality.CaseC20
@@ -532,7 +532,7 @@ theorem ia_LCF (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces
   have ha : 0 < F.a11 := F.A11_pos; have hg : 0 < F.gg := F.g_pos
   have rp := roofP_n F.S hN
   have hxh : 0 < F.S.tp*(1-F.S.sp) := mul_pos tp0 sp1
-  have hw : 0 < 1 - F.S.sp - F.S.kp := by linarith
+  have hw : 0 < 1 - F.S.sp - F.S.kp := by linarith only [rp]
   have uA : nf F.S ⟨F.S.tp*(1-F.S.sp), 0, ((1-F.S.sp)*(1-F.S.tp)-F.S.kp)⟩ 0 = F.S.sm*(F.S.tm*(F.S.tp*(1-F.S.sp)) - (1-F.S.tm)*((1-F.S.sp)*(1-F.S.tp)-F.S.kp)) := by
     simp only [nf_A, hN.1]; ring
   have uB : nf F.S ⟨F.S.tp*(1-F.S.sp), 0, ((1-F.S.sp)*(1-F.S.tp)-F.S.kp)⟩ 1 = -(F.S.sp*F.S.tp*F.S.kp) := by simp only [nf_B, hN.2]; ring
@@ -558,17 +558,17 @@ theorem ia_LCF (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces
   · intro t; fin_cases t
     · exact ⟨fun _ => lp_pos (eq_pos uA pA), fun h => absurd h (by decide)⟩
     · exact ⟨fun h => absurd h (by decide), fun _ => lpn_pos (eq_neg uB (by
-        have := mul_pos (mul_pos sp0 tp0) kp0; linarith))⟩
+        have := mul_pos (mul_pos sp0 tp0) kp0; linarith only [this]))⟩
     · exact ⟨fun h => absurd h (by decide), fun _ => lpn_zero uC (eq_neg vC (by
-        have := mul_pos tm0 sp1; linarith))⟩
+        have := mul_pos tm0 sp1; linarith only [this]))⟩
     · exact ⟨fun h => absurd h (by decide), fun _ => lpn_pos (eq_neg uD (by
-        have := mul_pos (mul_pos tm0 sm0) hw; linarith))⟩
+        have := mul_pos (mul_pos tm0 sm0) hw; linarith only [this]))⟩
     · exact ⟨fun _ => lp_pos (eq_pos uE (mul_pos tp1 hw)), fun h => absurd h (by decide)⟩
     · exact ⟨fun h => absurd h (by decide), fun _ => lpn_zero uF (eq_neg vF (by
-        have := mul_pos tp0 (pow_pos sp1 2); linarith))⟩
+        have := mul_pos tp0 (pow_pos sp1 2); linarith only [this]))⟩
     · exact ⟨fun _ => lp_pos (eq_pos uG pG), fun h => absurd h (by decide)⟩
     · exact ⟨fun h => absurd h (by decide), fun _ => lpn_pos (eq_neg uH (by
-        have := mul_pos kp0 hxh; linarith))⟩
+        have := mul_pos kp0 hxh; linarith only [this]))⟩
   · have z0 : F.dep ⟨F.S.tp*(1-F.S.sp), 0, ((1-F.S.sp)*(1-F.S.tp)-F.S.kp)⟩ 0 = F.a11*F.S.tp*(F.S.tp*(1-F.S.sp)) + F.gg*(1-F.S.tp)*((1-F.S.sp)*(1-F.S.tp)-F.S.kp) := by
       rw [Frame20.dep_0, hN.2]; ring
     have z1 : F.dep ⟨F.S.tp*(1-F.S.sp), 0, ((1-F.S.sp)*(1-F.S.tp)-F.S.kp)⟩ 1 = F.a11*(F.S.tp*(1-F.S.sp)) := by rw [Frame20.dep_1]; ring
@@ -584,7 +584,7 @@ theorem ia_LCF (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces
           = (F.S.tp*(1-F.S.sp))*(F.a11*F.S.tp-F.a12-F.gg*(1-F.S.tp)) + F.gg*(1-F.S.tp)*(1-F.S.sp-F.S.kp) := by ring
       have : 0 < F.a11*F.S.tp*(F.S.tp*(1-F.S.sp)) + F.gg*(1-F.S.tp)*((1-F.S.sp)*(1-F.S.tp)-F.S.kp) - F.a12*(F.S.tp*(1-F.S.sp)) := by
         rw [e]; exact add_pos_of_nonneg_of_pos (mul_nonneg hxh.le hL) (mul_pos (mul_pos hg tp1) hw)
-      linarith
+      linarith only [this]
     · show F.dep _ 0 < F.dep _ 1
       rw [z0, z1]
       have e : F.a11*(F.S.tp*(1-F.S.sp)) - (F.a11*F.S.tp*(F.S.tp*(1-F.S.sp)) + F.gg*(1-F.S.tp)*((1-F.S.sp)*(1-F.S.tp)-F.S.kp))
@@ -628,17 +628,17 @@ theorem ia_W (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 1
   refine leaf_of_view F (h20s_fac hR) hx (by norm_num) w_inj w_cyc ⟨0, 1-F.S.sm, F.S.km⟩ ⟨1, 0, 0⟩ 4
     (eq_pos uE (by positivity)).ne' ?_ ?_
   · intro t; fin_cases t
-    · exact ⟨fun h => absurd h (by decide), fun _ => lpn_pos (eq_neg uA (by linarith))⟩
+    · exact ⟨fun h => absurd h (by decide), fun _ => lpn_pos (eq_neg uA (by linarith only [rm]))⟩
     · refine ⟨fun h => absurd h (by decide), fun _ => ?_⟩
       rcases hA.lt_or_eq with h | h
       · exact lpn_pos (eq_neg uB (mul_neg_of_pos_of_neg tp0 h))
-      · exact lpn_zero (uB.trans (by rw [h]; ring)) (eq_neg vB (by have := mul_pos tp1 sp0; linarith))
-    · exact ⟨fun h => absurd h (by decide), fun _ => lpn_pos (eq_neg uC (by have := mul_pos tm0 sm1; linarith))⟩
-    · exact ⟨fun h => absurd h (by decide), fun _ => lpn_pos (eq_neg uD (by have := mul_pos tm0 km0; linarith))⟩
+      · exact lpn_zero (uB.trans (by rw [h]; ring)) (eq_neg vB (by have := mul_pos tp1 sp0; linarith only [this]))
+    · exact ⟨fun h => absurd h (by decide), fun _ => lpn_pos (eq_neg uC (by have := mul_pos tm0 sm1; linarith only [this]))⟩
+    · exact ⟨fun h => absurd h (by decide), fun _ => lpn_pos (eq_neg uD (by have := mul_pos tm0 km0; linarith only [this]))⟩
     · exact ⟨fun _ => lp_pos (eq_pos uE (by positivity)), fun h => absurd h (by decide)⟩
     · exact ⟨fun _ => lp_pos (eq_pos uF (by positivity)), fun h => absurd h (by decide)⟩
     · exact ⟨fun _ => lp_zero uG (eq_pos vG km0), fun h => absurd h (by decide)⟩
-    · exact ⟨fun h => absurd h (by decide), fun _ => lpn_zero uH (eq_neg vH (by linarith))⟩
+    · exact ⟨fun h => absurd h (by decide), fun _ => lpn_zero uH (eq_neg vH (by linarith only [kp0]))⟩
   · have z0 : F.dep ⟨0, 1-F.S.sm, F.S.km⟩ 0 = F.a12*(1-F.S.sm)*F.S.tp + F.gg*F.S.km*(1-F.S.tp) := by
       rw [Frame20.dep_0, hN.2]; ring
     have z1 : F.dep ⟨0, 1-F.S.sm, F.S.km⟩ 1 = F.a12*(1-F.S.sm) := by rw [Frame20.dep_1]; ring
@@ -648,21 +648,21 @@ theorem ia_W (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 1
     have hT : ((1-F.S.sm)*(F.S.tp*F.a12-F.a22)+F.gg*F.S.km*(1-F.S.tp)) < 0 := by
       have e : ((1-F.S.sm)*(F.a22*F.S.sm-F.a12)-F.gg*F.S.km^2) + F.S.sm*((1-F.S.sm)*(F.S.tp*F.a12-F.a22)+F.gg*F.S.km*(1-F.S.tp)) = -(1-F.S.sm)*(1-F.S.sm*F.S.tp)*F.a12 + F.gg*F.S.km*(F.S.sm*(1-F.S.tp)-F.S.km) := by ring
       have h1 : 0 < (1-F.S.sm)*(1-F.S.sm*F.S.tp)*F.a12 := by
-        have : 0 < 1 - F.S.sm*F.S.tp := by nlinarith [mul_pos sm0 tp0]
+        have : 0 < 1 - F.S.sm*F.S.tp := by nlinarith only [mul_pos sm0 tp0, sm0, sm1, tp1]
         positivity
-      have h2 : F.S.sm*(1-F.S.tp) - F.S.km < 0 := by nlinarith [mul_pos sm0 km0]
+      have h2 : F.S.sm*(1-F.S.tp) - F.S.km < 0 := by nlinarith only [mul_pos sm0 km0, hkm, kp0, rp, sm1, sp0, tp1]
       have h3 : F.gg*F.S.km*(F.S.sm*(1-F.S.tp)-F.S.km) < 0 := mul_neg_of_pos_of_neg (mul_pos hg km0) h2
-      have h4 : F.S.sm*((1-F.S.sm)*(F.S.tp*F.a12-F.a22)+F.gg*F.S.km*(1-F.S.tp)) < 0 := by linarith
+      have h4 : F.S.sm*((1-F.S.sm)*(F.S.tp*F.a12-F.a22)+F.gg*F.S.km*(1-F.S.tp)) < 0 := by linarith only [h1, h3, hL]
       by_contra hc
       push Not at hc
       have := mul_nonneg sm0.le hc
-      linarith
+      linarith only [h1, h3, hL, this]
     refine robUni5_H8 ?_ ?_ ?_
     · show F.dep _ 1 < F.dep _ 0
       rw [z1, z0]
       have e : F.a12*(1-F.S.sm)*F.S.tp + F.gg*F.S.km*(1-F.S.tp) - F.a12*(1-F.S.sm) = (1-F.S.tp)*(F.gg*F.S.km-F.a12*(1-F.S.sm)) := by ring
       have := mul_pos tp1 hP
-      linarith
+      linarith only [this]
     · show F.dep _ 4 < F.dep _ 6
       rw [z4, z6]
       have e : F.a22*(1-F.S.sm) - (F.a22*F.S.sm*(1-F.S.sm) - F.gg*F.S.km^2) = F.a22*(1-F.S.sm)^2 + F.gg*F.S.km^2 := by ring
@@ -672,7 +672,7 @@ theorem ia_W (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 1
       rw [z0, z2]
       have e : F.a22*(1-F.S.sm)*F.S.sp + F.gg*F.S.km*F.S.kp - (F.a12*(1-F.S.sm)*F.S.tp + F.gg*F.S.km*(1-F.S.tp)) = -F.S.sp*((1-F.S.sm)*(F.S.tp*F.a12-F.a22)+F.gg*F.S.km*(1-F.S.tp)) - ((1-F.S.sp)*F.S.tp*F.a12*(1-F.S.sm)+F.gg*F.S.km*((1-F.S.sp)*(1-F.S.tp)-F.S.kp)) := by ring
       have := mul_pos sp0 (neg_pos.2 hT)
-      linarith
+      linarith only [hK, this]
 
 end IAT
 end Minimality.CaseC20
@@ -743,11 +743,11 @@ theorem tree (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 1
     have hX' : ((1-F.S.tm)*F.S.sm*F.a12+F.gg*(F.S.km*(1-F.S.tm)-F.S.tm)) = 0 := hX.symm
     have hY0 : (F.a11*(1-F.S.tm)-F.gg*F.S.tm) = 0 := by
       have h1 := mul_nonneg tm0.le hY; have h2 := mul_nonneg tm1.le hZ
-      have : F.S.tm*(F.a11*(1-F.S.tm)-F.gg*F.S.tm) = 0 := by linarith
+      have : F.S.tm*(F.a11*(1-F.S.tm)-F.gg*F.S.tm) = 0 := by linarith only [h1, h2, hX]
       exact (mul_eq_zero.1 this).resolve_left tm0.ne'
     have hZ0 : (F.a12*F.S.sm+F.gg*(F.S.km-F.S.tm)-F.a11*F.S.tm) = 0 := by
       have h1 := mul_nonneg tm0.le hY; have h2 := mul_nonneg tm1.le hZ
-      have : (1-F.S.tm)*(F.a12*F.S.sm+F.gg*(F.S.km-F.S.tm)-F.a11*F.S.tm) = 0 := by linarith
+      have : (1-F.S.tm)*(F.a12*F.S.sm+F.gg*(F.S.km-F.S.tm)-F.a11*F.S.tm) = 0 := by linarith only [h1, h2, hX]
       exact (mul_eq_zero.1 this).resolve_left tm1.ne'
     by_cases hLq : (F.a11*F.S.tp-F.a12-F.gg*(1-F.S.tp)) < 0
     · exact ia_U1 F hx hR hN hk hP hLq
@@ -761,7 +761,7 @@ theorem tree (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 1
       · by_cases hr : 0 < ((1-F.S.sp)*(1-F.S.tp)-F.S.kp)
         · refine ia_S15 F hx hR hN hr ?_
           have := mul_pos hg tp1
-          linarith
+          linarith only [hLq, this]
         · exact ia_LCF F hx hR hN (not_lt.1 hr) hKf hY hLq
       · exact ia_W F hx hR hN hA hP hL (not_lt.1 hKf) hkP
 

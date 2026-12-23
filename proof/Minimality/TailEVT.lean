@@ -1,11 +1,8 @@
 module
 
+public import MathlibSubset
 public import Minimality.EdgeTiltBD
-public import Minimality.Type24Corner
-public import Minimality.Prism
-public import Minimality.SlideDS
-public import Minimality.RimHDN
-public import Minimality.Type24Side
+public import Minimality.EdgeViewLink
 
 @[expose] public section
 
@@ -100,9 +97,6 @@ theorem isRupert_tail_T36 {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0x_S24 x)
     · exact dn_of_mem_not_mem F 6 (by decide) (by decide)
     · exact absurd rfl h7
     · exact absurd rfl h8
-
-/-- Rim `0 1 2 3 4`: valid `S0xCycUD` rim for edge `p = 6, J = 3` (`u₀ = x 3 - x 6`). -/
-def c63 : ZMod 5 → Fin 7 := ![0, 1, 2, 3, 4]
 
 /-! ### Part 2: EV-Tilt / Rim View with a Middle (`EdgeMiddle`, no `NoHDNRim`) -/
 

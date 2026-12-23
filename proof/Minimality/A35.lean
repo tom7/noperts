@@ -17,6 +17,7 @@ open Minimality.ChainAssembly Minimality.B17Asm Minimality.B17Red Minimality.T24
 open Minimality.TailK2Close Minimality.TailK1aClose
 open Minimality.H24K.SAT (OB1)
 open Minimality.B17Bridge Minimality.ResS37 Minimality.C2E9 Minimality.C2CrownA Minimality.C2E36 Minimality.CoverOB1
+open Minimality.Crown38
 
 namespace Minimality.A35
 
@@ -117,21 +118,21 @@ theorem p9_open38 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) (
 
 /-! ## cm facts, b4 positivity at n = 0, R.D > 0 -/
 
-theorem cm_facts {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) (hs : s ≤ 1) :
+theorem cm_facts {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t) (hs : s ≤ 1) :
     1 < Yf x 4 2 ∧ Yf x 4 0 + Yf x 4 1 < o5_of x * (Yf x 4 2 - 1) := by
   have h8 : 0 ≤ ⟪F.N 8, x 5 - x 0⟫ := by
-    obtain ⟨-, h2, h3⟩ := n8_F5_sign F (facts_hx3 hF) (facts_ht hF)
+    obtain ⟨-, h2, h3⟩ := n8_F5_sign F (cf_hx3 hF) (cf_ht hF)
     rcases hs.lt_or_eq with h | h
     · exact (h2 h).le
     · exact (h3 h).ge
-  exact c_m_of_n8E F (facts_hr hF) (m_r_gt F (facts_h2 hF)) (n8E_nonneg hF h8)
+  exact c_m_of_n8E F (cf_hr hF) (m_r_gt F (cf_h2 hF)) (n8E_nonneg hF h8)
 
 /-- depth at `D` relation: b4 > 0 when `b4 = b6` (n = 0), `d <= 1` -/
-theorem b4_pos_of_n0 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) (hd : Yf x 5 0 ≤ 1)
+theorem b4_pos_of_n0 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t) (hd : Yf x 5 0 ≤ 1)
     (hn : ⟪x 5 - x 0, x 4 - x 6⟫ = 0) : 0 < ⟪x 4 - x 0, x 5 - x 0⟫ := by
   have hb1 := b1_nonneg hF hd
   have hb16 := b16_of_b17 hF hd
-  have hb2 := facts_hb2 hF
+  have hb2 := cf_hb2 hF
   have hxy : x 4 - x 1 = Yf x 4 0 • (x 0 - x 1) + Yf x 4 1 • (x 2 - x 1) + Yf x 4 2 • (x 6 - x 1) := hxY F 4
   have hb : 0 < Yf x 4 1 := by
     rw [(yf_obl F 4).2.1]; exact (Minimality.T24.M4.type24OfFac F).X2_pos (v := 4) (by decide)
@@ -211,10 +212,10 @@ theorem RD_alg (A B C : ℝ³) (p q r w a b c : ℝ) (hq : q ≤ 1) (hp : 0 < p)
   nlinarith [mul_nonneg ha.le hH', mul_nonneg (sub_nonneg.2 hb.le) (neg_nonneg.2 hRB),
     mul_pos (sub_pos.2 hc) hRC]
 
-theorem RD_pos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) (hs : s ≤ 1) :
+theorem RD_pos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t) (hs : s ≤ 1) :
     0 < ⟪x 3 - x 2, x 4 - x 6⟫ := by
-  have hCR := facts_dom hF
-  have hr := facts_hr hF
+  have hCR := cf_dom hF
+  have hr := cf_hr hF
   obtain ⟨hq0, hq0', hp, hH⟩ := A33Rows.crown_pack hCR hr
   have hO : OB1 x := hCR.1
   have hx := hxY F 3
@@ -223,7 +224,7 @@ theorem RD_pos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) (hs 
   have eD : x 4 - x 6 = Yf x 4 0 • (x 0 - x 1) + Yf x 4 1 • (x 2 - x 1) + (Yf x 4 2 - 1) • (x 6 - x 1) := by
     rw [show x 4 - x 6 = (x 4 - x 1) - (x 6 - x 1) by abel, hxY F 4]; module
   have hC := A33Rows.z6_pos hCR hr
-  have hq : Yf x 3 1 ≤ 1 := facts_hq hF
+  have hq : Yf x 3 1 ≤ 1 := cf_hq hF
   obtain ⟨hc, -⟩ := cm_facts hF hs
   have ha : 0 < Yf x 4 0 := by
     rw [(yf_obl F 4).1]; exact (Minimality.T24.M4.type24OfFac F).X0_pos (v := 4) (by decide)
@@ -393,12 +394,12 @@ theorem e34v {s t : ℝ} (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0
   rw [this, hx3, sub_smul, one_smul]; abel
 
 /-- **A35 (3a)** the D view: `s < 1`, `F34 >= 0`, `h <= 0` -/
-theorem dview_main {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) (hd : Yf x 5 0 ≤ 1)
+theorem dview_main {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t) (hd : Yf x 5 0 ≤ 1)
     (hs : s ≤ 1) (hb : ⟪x 4 - x 0, x 5 - x 0⟫ ≤ ⟪x 6 - x 0, x 5 - x 0⟫) :
     s < 1 ∧ 0 ≤ ⟪x 3 - x 4, x 4 - x 6⟫ ∧ ⟪x 4 - x 0, x 4 - x 6⟫ ≤ 0 := by
   obtain ⟨hc, hmc⟩ := cm_facts hF hs
-  have hx3 := facts_hx3 hF
-  have ht := facts_ht hF
+  have hx3 := cf_hx3 hF
+  have ht := cf_ht hF
   have hn : ⟪x 5 - x 0, x 4 - x 6⟫ ≤ 0 := by
     have e : x 4 - x 6 = (x 4 - x 0) - (x 6 - x 0) := by abel
     rw [e, inner_sub_right, real_inner_comm (x 4 - x 0) (x 5 - x 0), real_inner_comm (x 6 - x 0) (x 5 - x 0)]
@@ -414,7 +415,7 @@ theorem dview_main {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) 
       by_cases h1 : s = 1
       · exact Or.inr h1
       · left; by_contra h2; exact hcon ⟨not_lt.1 h2, h1⟩
-    apply facts_hnl hF
+    apply cf_hnl hF
     refine dclose F hc hmc ?_ ?_ ?_ ?_
     · -- 3 < 4
       rcases hcase with h | h1
@@ -459,18 +460,18 @@ theorem dview_main {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) 
   nlinarith [mul_pos (sub_pos.2 hs1) hh, mul_nonneg ht.le (neg_nonneg.2 hn), key.1]
 
 /-- **A35 (12)**: from `Surv35`: `b4 > 0` and `t < 1` -/
-theorem b4_t1 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) (hs1 : s < 1)
+theorem b4_t1 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t) (hs1 : s < 1)
     (hF34 : 0 ≤ ⟪x 3 - x 4, x 4 - x 6⟫) (hh : ⟪x 4 - x 0, x 4 - x 6⟫ ≤ 0)
     (hb53 : ⟪x 3 - x 0, x 5 - x 0⟫ < ⟪x 5 - x 0, x 5 - x 0⟫) :
     0 < ⟪x 4 - x 0, x 5 - x 0⟫ ∧ t < 1 := by
-  have hx3 := facts_hx3 hF
-  have ht := facts_ht hF
-  have hs0 := facts_hs hF
+  have hx3 := cf_hx3 hF
+  have ht := cf_ht hF
+  have hs0 := cf_hs hF
   have hDD : 0 < ⟪x 4 - x 6, x 4 - x 6⟫ :=
     real_inner_self_pos.2 (sub_ne_zero.2 ((Minimality.H24.SAT.inj_of_fac F).ne (by decide)))
   have hMM : 0 < ⟪x 4 - x 0, x 4 - x 0⟫ :=
     real_inner_self_pos.2 (sub_ne_zero.2 ((Minimality.H24.SAT.inj_of_fac F).ne (by decide)))
-  have hS := facts_s35 hF
+  have hS := cf_s35 hF
   have hv : x 3 - x 6 = (x 3 - x 4) + (x 4 - x 6) := by abel
   have hMv : 0 ≤ ⟪x 4 - x 0, x 3 - x 6⟫ := by
     rcases hS with h | h
@@ -544,15 +545,15 @@ theorem N_T (x : Fin 7 → ℝ³) : ⟪x 5 - x 0, Tstar x⟫ = 0 := by
   rw [inner_sub_right, real_inner_smul_right, real_inner_smul_right, real_inner_comm (x 5 - x 0) (x 4 - x 0)]
   ring
 
-theorem final_closer {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) (hs1 : s ≤ 1)
+theorem final_closer {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t) (hs1 : s ≤ 1)
     (hb4 : 0 < ⟪x 4 - x 0, x 5 - x 0⟫)
     (hb53 : ⟪x 3 - x 0, x 5 - x 0⟫ < ⟪x 5 - x 0, x 5 - x 0⟫)
     (hA : ⟪x 0 - x 1, Tstar x⟫ < 0) (hB : ⟪x 2 - x 1, Tstar x⟫ < 0) (hC : 0 < ⟪x 6 - x 1, Tstar x⟫)
     (hN0 : ⟪F.N 0, Tstar x⟫ < 0) : Gen.LexAny F := by
   obtain ⟨hc, hmc⟩ := cm_facts hF hs1
   obtain ⟨hf0, hf1, hf2, hf5, hf7, hf3, hf4D, hf8D, hf4M⟩ := dfac F hc hmc
-  have hx3 := facts_hx3 hF
-  have hs0 := facts_hs hF
+  have hx3 := cf_hx3 hF
+  have hs0 := cf_hs hF
   have h55 := inner_F5_pos F
   have hb3 := b3_eq hx3
   have hbb : s * ⟪x 4 - x 0, x 5 - x 0⟫ + t * ⟪x 5 - x 0, x 5 - x 0⟫ < ⟪x 5 - x 0, x 5 - x 0⟫ := by
@@ -585,7 +586,7 @@ theorem final_closer {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t
     have e2 : ⟪F.N 7, x 5 - x 0⟫ = F.f 7 (x 5) - F.f 7 (x 0) := F.inner_sub 7 5 0
     have h5 := F.neg 7 5 (by decide)
     rw [e1] at h
-    exact pos_comb7 s t _ _ _ _ _ hs0 (facts_h7 hF) (by rw [e2]; linarith) h55 h hbb
+    exact pos_comb7 s t _ _ _ _ _ hs0 (cf_h7 hF) (by rw [e2]; linarith) h55 h hbb
   have g2 : FD F T d e 2 := by
     refine lp_neg ?_
     rw [nTs, f5_n2 F]; nlinarith [mul_neg_of_pos_of_neg h55 (f4_n2 F)]
@@ -908,20 +909,20 @@ theorem f7_support (F : S0xFac 9 s0x_S24 x) :
 noncomputable def Tv (x : Fin 7 → ℝ³) : ℝ³ :=
   ⟪x 5 - x 0, x 5 - x 0⟫ • (x 4 - x 0) - ⟪x 4 - x 0, x 5 - x 0⟫ • (x 5 - x 0)
 
-theorem T_all {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) (hd : Yf x 5 0 ≤ 1) (hs1 : s < 1)
+theorem T_all {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t) (hd : Yf x 5 0 ≤ 1) (hs1 : s < 1)
     (ha1 : Yf x 4 0 < 1) (hb4 : 0 < ⟪x 4 - x 0, x 5 - x 0⟫) (ht1 : t < 1)
     (hb53 : ⟪x 3 - x 0, x 5 - x 0⟫ < ⟪x 5 - x 0, x 5 - x 0⟫)
     (hh : ⟪x 4 - x 0, x 4 - x 6⟫ ≤ 0)
     (hF34 : 0 ≤ ⟪x 3 - x 4, x 4 - x 6⟫) :
     ⟪x 0 - x 1, Tv x⟫ < 0 ∧ ⟪x 2 - x 1, Tv x⟫ < 0 ∧ 0 < ⟪x 6 - x 1, Tv x⟫ ∧ ⟪x 5 - x 0, Tv x⟫ = 0 ∧
       0 < ⟪x 4 - x 0, Tv x⟫ ∧ ⟪F.N 0, Tv x⟫ < 0 := by
-  have hCR := facts_dom hF
+  have hCR := cf_dom hF
   have hO : OB1 x := hCR.1
-  have hs := facts_hs hF
-  have ht := facts_ht hF
-  have hx3 := facts_hx3 hF
-  have hr := facts_hr hF
-  have hq := facts_hq hF
+  have hs := cf_hs hF
+  have ht := cf_ht hF
+  have hx3 := cf_hx3 hF
+  have hr := cf_hr hF
+  have hq := cf_hq hF
   have hst := B17.hst_of_fac F hx3 hs ht
   have hw := w_pos hCR
   obtain ⟨-, -, hp, hH⟩ := A33Rows.crown_pack hCR hr
@@ -934,7 +935,7 @@ theorem T_all {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) (hd :
   have he : 0 < Yf x 5 1 := by rw [d1]; exact hT.X2_pos (v := 5) (by decide)
   have hf : 0 < Yf x 5 2 := by rw [d2]; exact hT.X6_pos (v := 5) (by decide)
   have h8 : 0 ≤ ⟪F.N 8, x 5 - x 0⟫ := ((n8_F5_sign F hx3 ht).2.1 hs1).le
-  obtain ⟨hc, hm⟩ := c_m_of_n8E F hr (B17.m_r_gt F (facts_h2 hF)) (n8E_nonneg hF h8)
+  obtain ⟨hc, hm⟩ := c_m_of_n8E F hr (B17.m_r_gt F (cf_h2 hF)) (n8E_nonneg hF h8)
   have ho := yf52_mul_o5 F
   have hec : Yf x 4 1 * Yf x 5 2 < Yf x 5 1 * (Yf x 4 2 - 1) := by
     have h1 : Yf x 5 2 * (Yf x 4 0 + Yf x 4 1) < Yf x 5 2 * (o5_of x * (Yf x 4 2 - 1)) :=
@@ -1007,7 +1008,7 @@ theorem T_all {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) (hd :
   rw [this]
   exact mul_neg_of_pos_of_neg hγ h6
 
-theorem T_signs {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) (hd : Yf x 5 0 ≤ 1) (hs1 : s < 1)
+theorem T_signs {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t) (hd : Yf x 5 0 ≤ 1) (hs1 : s < 1)
     (ha1 : Yf x 4 0 < 1) (hb4 : 0 < ⟪x 4 - x 0, x 5 - x 0⟫) (ht1 : t < 1)
     (hb53 : ⟪x 3 - x 0, x 5 - x 0⟫ < ⟪x 5 - x 0, x 5 - x 0⟫)
     (hh : ⟪x 4 - x 0, x 4 - x 6⟫ ≤ 0)
@@ -1017,7 +1018,7 @@ theorem T_signs {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) (hd
   obtain ⟨a, b, c, d, e, -⟩ := T_all hF hd hs1 ha1 hb4 ht1 hb53 hh hF34
   exact ⟨a, b, c, d, e⟩
 
-theorem T_n0 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) (hd : Yf x 5 0 ≤ 1) (hs1 : s < 1)
+theorem T_n0 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t) (hd : Yf x 5 0 ≤ 1) (hs1 : s < 1)
     (ha1 : Yf x 4 0 < 1) (hb4 : 0 < ⟪x 4 - x 0, x 5 - x 0⟫) (ht1 : t < 1)
     (hb53 : ⟪x 3 - x 0, x 5 - x 0⟫ < ⟪x 5 - x 0, x 5 - x 0⟫)
     (hh : ⟪x 4 - x 0, x 4 - x 6⟫ ≤ 0)
@@ -1118,39 +1119,20 @@ theorem M_view_facets (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
       · refine lp_tie (by rw [e, ← h]; ring) ?_
         linarith
 
-/-- `M . Wn <= 0` -/
-theorem mWn {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) : ⟪x 4 - x 0, Wn x⟫ ≤ 0 := by
-  have hup : R17 x ≤ (rho17 x - N17 x) * P17 x := by
-    unfold B17Facts at hF
-    obtain ⟨-, -, -, -, -, -, -, -, h, -, -, -, -⟩ := hF; exact h
-  have hO : OB1 x := (facts_dom hF).1
-  obtain ⟨hA, hB, hM, -⟩ := v012_pos_of_ob1 F hO
-  have hA0 : 0 < A025 x := by unfold A025; exact hA
-  have hB0 : 0 < B025 x := by unfold B025; exact hB
-  have hZ : Gm x 0 0 * Gm x 1 1 - Gm x 0 1 ^ 2 ≠ 0 := by intro h; linarith [hM]
-  rw [depth_z4 F (yf52_pos' F).ne' hA0.ne' (by linarith : A025 x + B025 x ≠ 0) hZ]
-  have hc := yf42_pos' F
-  nlinarith [mul_nonneg hc.le (sub_nonneg.2 hup)]
-
-theorem facts_ws3 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : B17Facts x F s t) : 0 < ⟪F.N 3, Wn x⟫ := by
-  unfold B17Facts at h
-  obtain ⟨-, -, -, -, -, -, -, -, -, -, hws, -, -⟩ := h; exact hws.1
-
 /-- (14): `<x5 - x0, M> < <x2 - x0, M>` -/
-theorem m52 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t)
+theorem m52 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t)
     (hb4 : 0 < ⟪x 4 - x 0, x 5 - x 0⟫) :
     ⟪x 5 - x 0, x 4 - x 0⟫ < ⟪x 2 - x 0, x 4 - x 0⟫ := by
-  have hCR := facts_dom hF
+  have hCR := cf_dom hF
   have hO : OB1 x := hCR.1
-  have hb2 := facts_hb2 hF
-  have hr := facts_hr hF
+  have hb2 := cf_hb2 hF
+  have hr := cf_hr hF
   -- e_rows_strict data
   obtain ⟨hq, hk, h2, hA, hs⟩ := A11.crown_data_of_rgt1 hCR hr
   obtain ⟨y30, y31, y32⟩ := TailK1aClose.yf_obl F 3
   have hr' : 1 < oblX6 x 3 := by rw [← y32]; exact hr
   have hq' : oblX2 x 3 ≤ 1 := by rw [← y31]; exact hq
-  have hD := boxL2_D_pos hCR (by unfold B17Facts at hF; exact hF.2.1)
-  have hlt := (e_rows_strict F hO hr' hq' hD hA.2.1).2
+  have hlt := cf_e52 hF
   have hEE : ⟪x 5 - x 0, x 2 - x 0⟫ < ⟪x 2 - x 0, x 2 - x 0⟫ := by
     simp only [inner_sub_left] at hlt ⊢; linarith
   have hE0 : 0 < ⟪x 2 - x 0, x 2 - x 0⟫ :=
@@ -1166,7 +1148,7 @@ theorem m52 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t)
     rw [Wn, real_inner_smul_right, n2_V025_zero F, mul_zero]
   have hWE : ⟪x 2 - x 0, Wn x⟫ = 0 := by
     rw [Wn, real_inner_smul_right, inner_neg_right, v025_perp_20', neg_zero, mul_zero]
-  have hW3 := facts_ws3 hF
+  have hW3 := cf_ws3 hF
   have hWne : Wn x ≠ 0 := fun h => by rw [h, inner_zero_right] at hW3; exact lt_irrefl _ hW3
   have hN2ne : F.N 2 ≠ 0 := fun h => by
     have := nn24 F 2; rw [h, inner_zero_left] at this; exact lt_irrefl _ this
@@ -1194,7 +1176,7 @@ theorem m52 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t)
       have : (x 5 - x 0) - lam • (x 2 - x 0) = κ • Wn x := hZ
       rw [← this]; abel
     rw [e, inner_add_right, real_inner_smul_right, real_inner_smul_right]
-  have hM := mWn hF
+  have hM := cf_mW hF
   have hME : 0 < ⟪x 4 - x 0, x 2 - x 0⟫ := by
     by_contra hc; push Not at hc
     nlinarith [mul_nonneg hκ0.le (neg_nonneg.2 hM), mul_nonneg hl0.le (neg_nonneg.2 hc)]
@@ -1202,7 +1184,7 @@ theorem m52 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t)
   have c2 := real_inner_comm (x 4 - x 0) (x 2 - x 0)
   nlinarith [mul_nonneg hκ0.le (neg_nonneg.2 hM), mul_pos (sub_pos.2 hl1) hME]
 
-theorem m62 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) (h9 : P9 x) :
+theorem m62 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t) (h9 : P9 x) :
     ⟪x 2 - x 0, x 4 - x 0⟫ < ⟪x 6 - x 0, x 4 - x 0⟫ := by
   obtain ⟨α, β, γ, hα, hβ, hγ, H⟩ := A31Red.p9_18 hF h9
   have e := (H (x 6 - x 2)).2.1
@@ -1213,14 +1195,14 @@ theorem m62 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) (h9 : P
   rw [real_inner_comm] at e
   nlinarith [mul_pos hβ h8]
 
-theorem a_lt_one {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t)
+theorem a_lt_one {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t)
     (hs1 : s < 1) (hb4 : 0 < ⟪x 4 - x 0, x 5 - x 0⟫) (ht1 : t < 1)
     (hh : ⟪x 4 - x 0, x 4 - x 6⟫ ≤ 0) (hn : ⟪x 5 - x 0, x 4 - x 6⟫ ≤ 0)
     (hF34 : 0 ≤ ⟪x 3 - x 4, x 4 - x 6⟫) : Yf x 4 0 < 1 := by
   by_contra ha; push Not at ha
-  have hx3 := facts_hx3 hF
-  have hs := facts_hs hF
-  have ht := facts_ht hF
+  have hx3 := cf_hx3 hF
+  have hs := cf_hs hF
+  have ht := cf_ht hF
   obtain ⟨hfU, hfD⟩ := M_view_facets F hx3 hs ht ht1 ha
   have c0 : rimN ((0 : ℕ) : ZMod 5) = 0 := by decide
   have c1 : rimN ((1 : ℕ) : ZMod 5) = 4 := by decide
@@ -1236,7 +1218,7 @@ theorem a_lt_one {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t)
   have hx6 : x 6 - x 0 = (x 4 - x 0) - (x 4 - x 6) := by abel
   have hhc : ⟪x 4 - x 6, x 4 - x 0⟫ = ⟪x 4 - x 0, x 4 - x 6⟫ := real_inner_comm _ _
   rcases hh.lt_or_eq with hlt | heq
-  · refine facts_hnl hF (gen_closer F rimN (by norm_num) rimN_inj _ _ rimN_cyc (x 4 - x 0) (x 4 - x 6)
+  · refine cf_hnl hF (gen_closer F rimN (by norm_num) rimN_inj _ _ rimN_cyc (x 4 - x 0) (x 4 - x 6)
       (x 5 - x 0) hfU hfD [(0, 1), (1, 2), (4, 3), (0, 4)] ?_ (by decide))
     intro p hp
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
@@ -1261,7 +1243,7 @@ theorem a_lt_one {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t)
     have hDN : ⟪x 4 - x 6, x 5 - x 0⟫ = 0 := by rw [real_inner_comm]; exact hn0
     have h9 := h0_reduce hF hs1.le ((n8_F5_sign F hx3 ht).2.1 hs1).le hDM hDN
     have h62 := m62 hF h9
-    refine facts_hnl hF (gen_closer F rimN (by norm_num) rimN_inj _ _ rimN_cyc (x 4 - x 0) (x 4 - x 6)
+    refine cf_hnl hF (gen_closer F rimN (by norm_num) rimN_inj _ _ rimN_cyc (x 4 - x 0) (x 4 - x 6)
       (x 5 - x 0) hfU hfD [(0, 4), (4, 3), (3, 2), (2, 1)] ?_ (by decide))
     intro p hp
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
@@ -1282,11 +1264,11 @@ variable {x : Fin 7 → ℝ³}
 
 /-! ## assembly -/
 
-theorem d1res_open38 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) (hd : Yf x 5 0 ≤ 1)
+theorem d1res_open38 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t) (hd : Yf x 5 0 ≤ 1)
     (hs : s ≤ 1) (hb : ⟪x 4 - x 0, x 5 - x 0⟫ ≤ ⟪x 6 - x 0, x 5 - x 0⟫) : Open38 x := by
   by_contra hO
-  have hCR := facts_dom hF
-  obtain ⟨r3, -⟩ := A33Rows.rows hCR (facts_hr hF)
+  have hCR := cf_dom hF
+  obtain ⟨r3, -⟩ := A33Rows.rows hCR (cf_hr hF)
   have hb53 : ⟪x 3 - x 0, x 5 - x 0⟫ < ⟪x 5 - x 0, x 5 - x 0⟫ := by
     by_contra h
     have h' := not_lt.1 h
@@ -1302,7 +1284,7 @@ theorem d1res_open38 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t
   have hN0 := A35T.T_n0 hF hd hs1 ha1 hb4 ht1 hb53 hh hF34
   have eT : Tstar x = A35T.Tv x := rfl
   rw [← eT] at hA hB hC hN0
-  exact facts_hnl hF (final_closer hF hs hb4 hb53 hA hB hC hN0)
+  exact cf_hnl hF (final_closer hF hs hb4 hb53 hA hB hC hN0)
 
 /-! ## wrappers in the root leaf shapes -/
 
@@ -1314,6 +1296,6 @@ theorem leafP9 (h38 : ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : 
 theorem leafD1 (h38 : ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), ResOpen38 x F s t) :
     ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), B17Facts x F s t → Yf x 5 0 ≤ 1 →
       D1Exc x F s → s ≤ 1 → ⟪x 4 - x 0, x 5 - x 0⟫ ≤ ⟪x 6 - x 0, x 5 - x 0⟫ → False :=
-  fun x F s t hF hd _ hs hb => h38 x F s t hF (d1res_open38 hF hd hs hb)
+  fun x F s t hF hd _ hs hb => h38 x F s t hF (d1res_open38 (crownFacts_of_b17 hF) hd hs hb)
 
 end Minimality.A35

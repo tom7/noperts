@@ -28,8 +28,7 @@ open Finset
 namespace Minimality.TailFacetTieE04
 
 open Minimality Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT Minimality.T24.RCell
-  Minimality.LexCell Minimality.Split Minimality.T24.M4 Minimality.T24.A7 Minimality.T24.A10
-  Minimality.T24.A8 Minimality.T24.Q24 Minimality.T24 Minimality.T24.A15 Minimality.T24.A20
+  Minimality.LexCell Minimality.Split Minimality.T24.M4 Minimality.T24.A7 Minimality.T24.A10 Minimality.T24.Q24 Minimality.T24 Minimality.T24.A15 Minimality.T24.A20
   Minimality.FaceChord Minimality.T24.Stmt Minimality.T24.Q45 Minimality.T24.Reg Minimality.T24.A19
   Minimality.T24.Sym Minimality.T24.ViewGen Minimality.T24.Mer Minimality.T24.ViewCell Minimality.Frame
 

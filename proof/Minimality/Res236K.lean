@@ -1,15 +1,8 @@
 module
 
-public import Minimality.A20Orbit
+public import MathlibSubset
+public import Minimality.A20OrbitMirror
 public import Minimality.B17S5
-public import Minimality.Type24VVFree
-public import Minimality.Type08Lemmas
-public import Minimality.Type24HoleAtlas
-public import Minimality.Type24HiddenCone
-public import Minimality.MonoCorner
-public import Minimality.Q4Lex
-public import Minimality.Sym24Transport
-public import Minimality.Type24RayQuad
 
 @[expose] public section
 
@@ -28,29 +21,6 @@ namespace Minimality.Res236K
 variable {x : Fin 7 → ℝ³}
 
 /-! ## Frame helpers -/
-
-theorem exists_view {a b c : ℝ³} (hD : det3 a b c ≠ 0) (α β γ : ℝ) :
-    ∃ v : ℝ³, ⟪a, v⟫ = α ∧ ⟪b, v⟫ = β ∧ ⟪c, v⟫ = γ := by
-  let φ : ℝ³ →ₗ[ℝ] (Fin 3 → ℝ) :=
-    { toFun := fun v => ![⟪a, v⟫, ⟪b, v⟫, ⟪c, v⟫]
-      map_add' := by intro v w; ext i; fin_cases i <;> simp [inner_add_right]
-      map_smul' := by intro r v; ext i; fin_cases i <;> simp [real_inner_smul_right] }
-  have hinj : Function.Injective φ := by
-    rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
-    intro v hv
-    have h0 := congrFun hv 0
-    have h1 := congrFun hv 1
-    have h2 := congrFun hv 2
-    simp only [φ, LinearMap.coe_mk, AddHom.coe_mk, Pi.zero_apply, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.cons_val] at h0 h1 h2
-    exact eq_zero_of_inner3 hD h0 h1 h2
-  have hsurj : Function.Surjective φ :=
-    (LinearMap.injective_iff_surjective_of_finrank_eq_finrank (by simp)).1 hinj
-  obtain ⟨v, hv⟩ := hsurj ![α, β, γ]
-  refine ⟨v, ?_, ?_, ?_⟩
-  · have := congrFun hv 0; simpa [φ] using this
-  · have := congrFun hv 1; simpa [φ] using this
-  · have := congrFun hv 2; simpa [φ] using this
 
 theorem exists_cap (F : S0xFac 9 s0x_S24 x) (Z : ℝ³) : ∃ α β γ : ℝ, Z = capView x α β γ := by
   have hli := li_of_det3 _ _ _ (det3_e026_ne F)
@@ -512,13 +482,6 @@ theorem x5x2_neg (F : S0xFac 9 s0x_S24 x) (hω5 : 0 < omega5 x)
     · linarith [cV 5, z6, z5, h6.2]
 
 /-! ## (2b) `Delta <= 0` forces `N3 . N7 >= 0` -/
-
-noncomputable def crs (a b : ℝ³) : ℝ³ :=
-  !₂[a 1 * b 2 - a 2 * b 1, a 2 * b 0 - a 0 * b 2, a 0 * b 1 - a 1 * b 0]
-
-theorem lagrange (M N W D : ℝ³) :
-    ⟪crs M N, crs W D⟫ = ⟪M, W⟫ * ⟪N, D⟫ - ⟪M, D⟫ * ⟪N, W⟫ := by
-  simp [crs, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
 theorem delta4_eq (x : Fin 7 → ℝ³) :
     Delta4 x = ⟪x 4 - x 0, -footVec (x 2) (x 6) (x 3)⟫ * ⟪x 5 - x 0, x 2 - x 6⟫ -

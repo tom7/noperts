@@ -1,5 +1,6 @@
 module
 
+public import Minimality.SilS0XC
 public import Minimality.Type24TieFighterAxis
 public import Minimality.Sym24Transport
 
@@ -30,39 +31,11 @@ set_option relaxedAutoImplicit false
 
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT Minimality.T24.RCell
-  Minimality.LexCell Minimality.Split Minimality.T24.A8 Minimality.T24.TieFighter
+  Minimality.LexCell Minimality.Split Minimality.T24.TieFighter
 
 namespace Minimality.T24.FacetCap
 
 /-! ### Generic templates -/
-
-/-- `splitAny24_of_lex3'` with sign tables (`dsg` per depth vertex, `ρ` per rise edge) at an arbitrary
-lex view `(b, d1, d2)`.  `edgeInst_splitAny` is the special case of an edge-based view. -/
-theorem lexInst_splitAny {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (b d1 d2 : ℝ³)
-    {k : ℕ} [NeZero k] (hk : 3 ≤ k) (c : ZMod k → Fin 7) (hc : Function.Injective c)
-    (pat : Fin 9 → Bool) (hcyc : S0xCycOK s0x_S24 c pat)
-    (hfac : ∀ t : Fin 9,
-      LexPos3 (if pat t then ⟪F.N t, b⟫ else -⟪F.N t, b⟫)
-              (if pat t then ⟪F.N t, d1⟫ else -⟪F.N t, d1⟫)
-              (if pat t then ⟪F.N t, d2⟫ else -⟪F.N t, d2⟫))
-    (a cc : ZMod k) (hca : cc ≠ a) (hca1 : cc ≠ a + 1) (σ : ℝ) (dsg ρ : ZMod k → ℤ)
-    (hcons : ∀ i : ZMod k, i ≠ a → ∀ j : ZMod k, (j = i ∨ j = i + 1) → j ≠ cc → dsg j = ρ i)
-    (hdep : ∀ j : ZMod k, j ≠ cc →
-      LexPos3 ((dsg j : ℝ) * ⟪x (c j) - x (c cc), b⟫) ((dsg j : ℝ) * ⟪x (c j) - x (c cc), d1⟫)
-              ((dsg j : ℝ) * ⟪x (c j) - x (c cc), d2⟫))
-    (hrise : ∀ i : ZMod k, i ≠ a →
-      LexPos3 ((ρ i : ℝ) * (σ * det3 (x (c (i + 1)) - x (c i)) (x (c (a + 1)) - x (c a)) b))
-              ((ρ i : ℝ) * (σ * det3 (x (c (i + 1)) - x (c i)) (x (c (a + 1)) - x (c a)) d1))
-              ((ρ i : ℝ) * (σ * det3 (x (c (i + 1)) - x (c i)) (x (c (a + 1)) - x (c a)) d2))) :
-    Gen.SplitAny F := by
-  refine splitAny24_of_lex3' F hk c hc pat hcyc b d1 d2 hfac a cc hca hca1 σ ?_
-  intro i hi j hj hjc
-  refine ⟨(dsg j : ℝ), hdep j hjc, ?_⟩
-  have hr := hrise i hi
-  have e : ∀ X : ℝ, σ * (dsg j : ℝ) * X = (ρ i : ℝ) * (σ * X) := by
-    intro X; rw [hcons i hi j hj hjc]; ring
-  simp only [e]
-  exact hr
 
 /-! ### Algebra -/
 

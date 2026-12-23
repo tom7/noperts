@@ -1,6 +1,6 @@
 module
 
-public import Minimality.EdgeSlide
+public import Minimality.LimitRim
 
 @[expose] public section
 

@@ -12,11 +12,7 @@ set_option linter.unusedSectionVars false
 namespace Minimality.Seam316
 
 open scoped RealInnerProductSpace Topology
-open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt
-  Minimality.MidQuad Minimality.MidQuad2 Minimality.T24.SAT Minimality.LexCell
-  Minimality.MidAssembly Minimality.MidTiltFix Minimality.MidTwoView Minimality.MidG0
-  Minimality.MidG0Seam Minimality.MidG0SeamR Minimality.T24 Minimality.T24.TailHinge Minimality.Frame Minimality.T24.M4
-  Minimality.MidG0SeamS Minimality.Seam295 Minimality.Seam297 Minimality.Seam311
+open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Minimality.T24.SAT Minimality.LexCell Minimality.T24 Minimality.T24.TailHinge Minimality.Frame Minimality.T24.M4 Minimality.Seam295 Minimality.Seam297 Minimality.Seam311
 
 /-! ### Part 1 (T4): case C' pattern {h5, ha5, h43, OB02, G00, C} at view 53, facts 1<6 and 2<6 -/
 

@@ -1,8 +1,7 @@
 module
 
-public import Minimality.EdgePair
 public import Minimality.Type10
-public import Minimality.FewVertices
+public import Minimality.Type16
 
 @[expose] public section
 

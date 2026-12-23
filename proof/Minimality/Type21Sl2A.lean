@@ -1,6 +1,7 @@
 module
 
-public import Minimality.Type21SilF
+public import MathlibSubset
+public import Minimality.Type29HDN
 
 @[expose] public section
 

@@ -137,7 +137,7 @@ theorem dw6_qb (F : S0xFac 9 s0x_S24 x) (hw3 : oblX0 x 3 = 1) (hw5 : oblX0 x 5 =
   have kk : (oblX6 x 3 - oblX6 x 5) * (F.f 6 (x 6) - F.f 6 (x 1)) =
       (oblX2 x 5 - oblX2 x 3) * (-F.f 6 (x 1)) := by linear_combination e5 - e3
   by_contra hc; push Not at hc
-  nlinarith [mul_le_mul_of_nonneg_right hc (neg_pos.2 f61).le,
+  nlinarith only [kk, mul_le_mul_of_nonneg_right hc (neg_pos.2 f61).le,
     mul_pos (sub_pos.2 hc53) (by linarith : (0:ℝ) < -F.f 6 (x 6))]
 
 /-- `x 3 - x 5` in the bottom frame. -/
@@ -179,18 +179,18 @@ theorem dw6_viewV1 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x
   have l01 : ⟪x 0, x 3 - x 5⟫ < ⟪x 1, x 3 - x 5⟫ := by
     have h := I (x 0 - x 1)
     rw [e02, inner_sub_left] at h
-    nlinarith [mul_pos (neg_pos.2 hσ) (by linarith : (0:ℝ) < γ - β)]
+    nlinarith only [h, mul_pos (neg_pos.2 hσ) (by linarith : (0:ℝ) < γ - β)]
   have l16 : ⟪x 1, x 3 - x 5⟫ < ⟪x 6, x 3 - x 5⟫ := by
     have h := I (x 6 - x 1)
     rw [real_inner_comm (x 2 - x 1) (x 6 - x 1), inner_sub_left] at h
-    nlinarith [mul_pos hγ0 (by linarith : (0:ℝ) < ⟪x 6 - x 1, x 6 - x 1⟫ - ⟪x 2 - x 1, x 6 - x 1⟫),
+    nlinarith only [h, mul_pos hγ0 (by linarith : (0:ℝ) < ⟪x 6 - x 1, x 6 - x 1⟫ - ⟪x 2 - x 1, x 6 - x 1⟫),
       mul_pos (by linarith : (0:ℝ) < γ - β) hG]
   have l26 : ⟪x 2, x 3 - x 5⟫ < ⟪x 6, x 3 - x 5⟫ := by
     have h6 := I (x 6 - x 1)
     have h2 := I (x 2 - x 1)
     rw [real_inner_comm (x 2 - x 1) (x 6 - x 1), inner_sub_left] at h6
     rw [inner_sub_left] at h2
-    nlinarith [mul_pos hγ0 (by linarith : (0:ℝ) < ⟪x 6 - x 1, x 6 - x 1⟫ - ⟪x 2 - x 1, x 6 - x 1⟫),
+    nlinarith only [h2, h6, mul_pos hγ0 (by linarith : (0:ℝ) < ⟪x 6 - x 1, x 6 - x 1⟫ - ⟪x 2 - x 1, x 6 - x 1⟫),
       mul_pos hβ0 (by linarith : (0:ℝ) < ⟪x 2 - x 1, x 2 - x 1⟫ - ⟪x 2 - x 1, x 6 - x 1⟫)]
   refine ⟨5, inferInstance, rimV1, UV1, DnV1, x 3 - x 5, x 3 - x 6, x 3 - x 0, by norm_num, rimV1_inj,
     rimV1_cyc, ?_, ?_, ?_⟩
@@ -198,7 +198,7 @@ theorem dw6_viewV1 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x
     simp only [UV1, Finset.mem_insert, Finset.mem_singleton] at hu
     rcases hu with rfl | rfl | rfl | rfl | rfl | rfl
     · left; rw [F.inner_sub 1 3 5, dw6_f1 F 3, dw6_f1 F 5]
-      nlinarith [mul_pos hβ0 (neg_pos.2 (F.neg 1 2 (by decide)))]
+      nlinarith only [mul_pos hβ0 (neg_pos.2 (F.neg 1 2 (by decide)))]
     · right
       exact ⟨by rw [F.inner_sub 3 3 5, F.zero 3 3 (by decide), F.zero 3 5 (by decide)]; ring,
         Or.inl (by rw [F.inner_sub 3 3 6, F.zero 3 3 (by decide)]; linarith [F.neg 3 6 (by decide)])⟩
@@ -206,7 +206,7 @@ theorem dw6_viewV1 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x
       have a := dw_aff F hd 4
       rw [F.zero 4 0 (by decide), F.zero 4 4 (by decide)] at a
       rw [F.inner_sub 4 3 5]
-      nlinarith [mul_pos (sub_pos.2 ht1) (neg_pos.2 (F.neg 4 5 (by decide)))]
+      nlinarith only [a, mul_pos (sub_pos.2 ht1) (neg_pos.2 (F.neg 4 5 (by decide)))]
     · right
       exact ⟨by rw [F.inner_sub 6 3 5, F.zero 6 3 (by decide), F.zero 6 5 (by decide)]; ring,
         Or.inl (by rw [F.inner_sub 6 3 6, F.zero 6 3 (by decide)]; linarith [F.neg 6 6 (by decide)])⟩
@@ -216,7 +216,7 @@ theorem dw6_viewV1 (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x
     simp only [DnV1, Finset.mem_insert, Finset.mem_singleton] at hu
     rcases hu with rfl | rfl | rfl
     · left; rw [F.inner_sub 0 3 5, dw6_f0 F 3, dw6_f0 F 5]
-      nlinarith [mul_pos hγ0 (neg_pos.2 (F.neg 0 6 (by decide)))]
+      nlinarith only [mul_pos hγ0 (neg_pos.2 (F.neg 0 6 (by decide)))]
     · left; rw [F.inner_sub 2 3 5, F.zero 2 5 (by decide)]; linarith [F.neg 2 3 (by decide)]
     · right
       refine ⟨by rw [F.inner_sub 5 3 5, bs_f5_obl F 3, bs_f5_obl F 5, hw3, hw5]; ring, Or.inl ?_⟩
@@ -297,7 +297,7 @@ theorem dw6_viewW (F : S0xFac 9 s0x_S24 x) (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 
       have a := dw_aff F hd 4
       rw [F.zero 4 0 (by decide), F.zero 4 4 (by decide)] at a
       rw [F.inner_sub 4 3 5]
-      nlinarith [mul_pos (sub_pos.2 ht1) (neg_pos.2 (F.neg 4 5 (by decide)))]
+      nlinarith only [a, mul_pos (sub_pos.2 ht1) (neg_pos.2 (F.neg 4 5 (by decide)))]
     · right
       exact ⟨by rw [F.inner_sub 8 4 6, F.zero 8 4 (by decide), F.zero 8 6 (by decide)]; ring,
         Or.inl (by rw [F.inner_sub 8 3 5, F.zero 8 3 (by decide)]; linarith [F.neg 8 5 (by decide)])⟩
@@ -440,9 +440,9 @@ theorem dw6_tie (F : S0xFac 9 s0x_S24 x) (hO : ¬ H24K.SAT.OB1 x) (hw4 : oblX0 x
   have hb4 : 0 < oblX2 x 4 := T.X2_pos (by decide)
   have hc5 : 0 < oblX6 x 5 := T.X6_pos (by decide)
   have hc53 : oblX6 x 5 < oblX6 x 3 := by
-    rw [dw5_c3 F hd]; nlinarith [mul_pos hs (sub_pos.2 hc54), mul_pos (sub_pos.2 hst) hc5]
+    rw [dw5_c3 F hd]; nlinarith only [mul_pos hs (sub_pos.2 hc54), mul_pos (sub_pos.2 hst) hc5]
   have hb43 : oblX2 x 4 < oblX2 x 3 := by
-    rw [dw5_b3 F hd]; nlinarith [mul_pos ht (sub_pos.2 hb45), mul_pos (sub_pos.2 hst) hb4]
+    rw [dw5_b3 F hd]; nlinarith only [mul_pos ht (sub_pos.2 hb45), mul_pos (sub_pos.2 hst) hb4]
   have e02 : ⟪x 0 - x 1, x 2 - x 1⟫ = ⟪x 0 - x 1, x 6 - x 1⟫ := by
     have : x 2 - x 6 = (x 2 - x 1) - (x 6 - x 1) := by abel
     rw [this, inner_sub_right] at hτ; linarith
@@ -459,9 +459,9 @@ theorem dw6_tie (F : S0xFac 9 s0x_S24 x) (hO : ¬ H24K.SAT.OB1 x) (hw4 : oblX0 x
   rw [dw6_inr F hw4, r6] at hq1
   rw [dw6_inr F hw5, r2] at hp2
   have hφ2 : ⟪x 2 - x 5, x 2 - x 1⟫ ≤ 0 := by
-    by_contra h; push Not at h; nlinarith [mul_pos hb4 h]
+    by_contra h; push Not at h; nlinarith only [hq1, mul_pos hb4 h]
   have hφ1 : ⟪x 6 - x 4, x 6 - x 1⟫ ≤ 0 := by
-    by_contra h; push Not at h; nlinarith [mul_pos hc5 h]
+    by_contra h; push Not at h; nlinarith only [hp2, mul_pos hc5 h]
   -- `x 3 - x 5`, `x 3 - x 4` against the junction vectors
   have j5 : ⟪x 2 - x 5, x 3 - x 5⟫ = (oblX2 x 3 - oblX2 x 5) * ⟪x 2 - x 5, x 2 - x 1⟫ := by
     rw [dw6_u F hw3 hw5, inner_add_right, real_inner_smul_right, real_inner_smul_right, r6]; ring
@@ -476,17 +476,17 @@ theorem dw6_tie (F : S0xFac 9 s0x_S24 x) (hO : ¬ H24K.SAT.OB1 x) (hw4 : oblX0 x
     · rcases hφ2.lt_or_eq with h2 | h2
       · refine (hH ⟨1, 1, one_pos, one_pos, Or.inr ⟨?_, ?_⟩⟩).elim
         · rw [dwM, one_smul, one_smul, inner_add_right, dw6_inr F hw4, dw6_inr F hw5, r2]
-          nlinarith [mul_pos (T.X6_pos (v := 4) (by decide)) (neg_pos.2 h1), mul_pos hc5 (neg_pos.2 h1)]
+          nlinarith only [mul_pos (T.X6_pos (v := 4) (by decide)) (neg_pos.2 h1), mul_pos hc5 (neg_pos.2 h1)]
         · rw [dwM, one_smul, one_smul, inner_add_right, dw6_inr F hw4, dw6_inr F hw5, r6]
-          nlinarith [mul_pos hb4 (neg_pos.2 h2), mul_pos (T.X2_pos (v := 5) (by decide)) (neg_pos.2 h2)]
+          nlinarith only [mul_pos hb4 (neg_pos.2 h2), mul_pos (T.X2_pos (v := 5) (by decide)) (neg_pos.2 h2)]
       · exact (dw6_sig_v52 F hw5 ⟨h2, r6⟩ hτ h).elim
     · exact (dw6_sig_v46 F hw4 ⟨r2, h1⟩ hτ h).elim
   rcases hφ2.lt_or_eq with h2 | h2
   · exact Or.inl (dw6_viewV1 F hw4 hw5 ht1 hd hb35 hc53 a6 a2 hG hτ hσ'
-      (Or.inl (by rw [j5]; nlinarith [mul_pos (sub_pos.2 hb35) (neg_pos.2 h2)])))
+      (Or.inl (by rw [j5]; nlinarith only [mul_pos (sub_pos.2 hb35) (neg_pos.2 h2)])))
   rcases hφ1.lt_or_eq with h1 | h1
   · exact Or.inl (dw6_viewV1_sym F hw4 hw5 hs1 hd hc34 hb43 a6 a2 hG hτ hσ'
-      (Or.inl (by rw [j4]; nlinarith [mul_pos (sub_pos.2 hc34) (neg_pos.2 h1)])))
+      (Or.inl (by rw [j4]; nlinarith only [mul_pos (sub_pos.2 hc34) (neg_pos.2 h1)])))
   -- both vertical
   have h46 : DwV46 x := ⟨r2, h1⟩
   have h52 : DwV52 x := ⟨h2, r6⟩

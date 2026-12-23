@@ -1,8 +1,8 @@
 module
 
-public import Minimality.Type24OffOB1Res38
-public import Minimality.Type24OffOB1SpineA5u
-public import Minimality.Type24OffOB1IJ64G
+public import MathlibSubset
+public import Minimality.Type24OffOB1J0II2Strata
+public import Minimality.Type24OffOB1J0V53
 
 /-!
 # Type24OffOB1Res39

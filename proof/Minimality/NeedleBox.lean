@@ -1,6 +1,7 @@
 module
 
-public import Minimality.ThinCases
+public import MathlibSubset
+public import Minimality.ThinBox
 
 /-! # Needle box lemma (nopert229 notes/OB1-NEEDLE-BOX.md section 1, parts (A) and (B))
 

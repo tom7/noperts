@@ -1,8 +1,14 @@
 module
 
-public import Minimality.Tilt
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.Analysis.Convex.Radon
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 public import Minimality.Generic.PV.SK
-public import Minimality.L8T3
 
 @[expose] public section
 

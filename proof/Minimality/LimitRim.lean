@@ -552,29 +552,24 @@ theorem RimGeomG.cyc_all {n k : ℕ} [NeZero k] {x : Fin n → ℝ³} {u : ℝ³
   rw [← cross2_proj_rot hR hRu, ← proj_rot_sub, ← proj_rot_sub]
   exact mul_pos hr this
 
-theorem isRupert_or_rimHDN_of_tendsto_geom {n : ℕ} (x : Fin n → ℝ³)
-    (hseg : ∀ i j m : Fin n, x m ≠ x i → x m ≠ x j → ∀ s : ℝ, 0 < s → s < 1 →
-      x m ≠ x i + s • (x j - x i))
+/-- The screen frame at a view `u` with a weakly convex labelled rim: the projected labels turn
+weakly left, their hull contains every projected point, and they are not on one line. -/
+theorem exists_screen_frame {n : ℕ} (x : Fin n → ℝ³)
     (hsp : ∃ i j l m : Fin n, det3 (x j - x i) (x l - x i) (x m - x i) ≠ 0)
     {k : ℕ} [NeZero k] (lab : ZMod k → Fin n) {u : ℝ³} (hu : u ≠ 0)
-    {ι : Type*} {l : Filter ι} (xs : ι → Fin n → ℝ³) (us : ι → ℝ³)
-    (hxs : ∀ m, Tendsto (fun t => xs t m) l (𝓝 (x m))) (hus : Tendsto us l (𝓝 u))
-    (hc : ∃ᶠ t in l, RimGeomG (xs t) (us t) lab)
-    (hZ : IsRobustUnimodal (fun i => ⟪x (lab i), u⟫)) :
-    IsRupert (univ.image x) ∨
-      ∃ (k' : ℕ) (_ : NeZero k') (σ : ZMod k' → ZMod k),
-        RimCertAt x u (lab ∘ σ) ∧ IsRobustUnimodal (fun i => ⟪x (lab (σ i)), u⟫) ∧
-          ¬ NoHDNRim (fun i => x (lab (σ i))) u := by
+    (hW : ∀ a b c, CycBetween a b c → 0 ≤ det3 (x (lab b) - x (lab a)) (x (lab c) - x (lab a)) u)
+    (hS : ∀ m, SuppIn u (fun i => x (lab i)) (x m)) :
+    ∃ R ∈ SO3, ∃ r : ℝ, 0 < r ∧ R.toEuclideanLin u = r • ez ∧
+      (∀ a b c : ZMod k, CycBetween a b c → 0 ≤ cross2
+        (proj_xy (R.toEuclideanLin (x (lab b))) - proj_xy (R.toEuclideanLin (x (lab a))))
+        (proj_xy (R.toEuclideanLin (x (lab c))) - proj_xy (R.toEuclideanLin (x (lab a))))) ∧
+      (∀ m, proj_xy (R.toEuclideanLin (x m)) ∈
+        convexHull ℝ (Set.range fun i => proj_xy (R.toEuclideanLin (x (lab i))))) ∧
+      ∃ a b c : ZMod k, cross2
+        (proj_xy (R.toEuclideanLin (x (lab b))) - proj_xy (R.toEuclideanLin (x (lab a))))
+        (proj_xy (R.toEuclideanLin (x (lab c))) - proj_xy (R.toEuclideanLin (x (lab a)))) ≠ 0 := by
   classical
   set X : ZMod k → ℝ³ := fun i => x (lab i) with hXdef
-  -- Lemma 18.2 at `K`
-  have hW : ∀ a b c, CycBetween a b c → 0 ≤ det3 (X b - X a) (X c - X a) u :=
-    fun a b c h => le_of_tendsto_frequently tendsto_const_nhds
-      (Tendsto.det3' ((hxs _).sub (hxs _)) ((hxs _).sub (hxs _)) hus)
-      (hc.mono fun _ ht => (ht.cyc_all h).le)
-  have hS : ∀ m, SuppIn u X (x m) := fun m =>
-    suppIn_of_tendsto hu hus (fun i => hxs (lab i)) (hxs m) (hc.mono fun t ht => ht.suppIn m)
-  -- the frame at `K`
   obtain ⟨R, hR, r, hr, hRu⟩ := exists_rotation_to_ez_pos u hu
   set P : ℝ³ → ℝ² := fun v => proj_xy (R.toEuclideanLin v) with hPdef
   have hPsub : ∀ a b, P a - P b = P (a - b) := fun a b => proj_rot_sub R a b
@@ -657,6 +652,43 @@ theorem isRupert_or_rimHDN_of_tendsto_geom {n : ℕ} (x : Fin n → ℝ³)
       rw [hwv, e, inner_sub_right, ha, hb, sub_zero]
     exact det3_eq_zero_of_perp (hw0 hν0) (by rw [real_inner_comm]; exact hperp _ _)
       (by rw [real_inner_comm]; exact hperp _ _) (by rw [real_inner_comm]; exact hperp _ _)
+  exact ⟨R, hR, r, hr, hRu, hW2, hhull, hNC⟩
+
+theorem isRupert_or_rimHDN_of_tendsto_geom {n : ℕ} (x : Fin n → ℝ³)
+    (hseg : ∀ i j m : Fin n, x m ≠ x i → x m ≠ x j → ∀ s : ℝ, 0 < s → s < 1 →
+      x m ≠ x i + s • (x j - x i))
+    (hsp : ∃ i j l m : Fin n, det3 (x j - x i) (x l - x i) (x m - x i) ≠ 0)
+    {k : ℕ} [NeZero k] (lab : ZMod k → Fin n) {u : ℝ³} (hu : u ≠ 0)
+    {ι : Type*} {l : Filter ι} (xs : ι → Fin n → ℝ³) (us : ι → ℝ³)
+    (hxs : ∀ m, Tendsto (fun t => xs t m) l (𝓝 (x m))) (hus : Tendsto us l (𝓝 u))
+    (hc : ∃ᶠ t in l, RimGeomG (xs t) (us t) lab)
+    (hZ : IsRobustUnimodal (fun i => ⟪x (lab i), u⟫)) :
+    IsRupert (univ.image x) ∨
+      ∃ (k' : ℕ) (_ : NeZero k') (σ : ZMod k' → ZMod k),
+        RimCertAt x u (lab ∘ σ) ∧ IsRobustUnimodal (fun i => ⟪x (lab (σ i)), u⟫) ∧
+          ¬ NoHDNRim (fun i => x (lab (σ i))) u := by
+  classical
+  set X : ZMod k → ℝ³ := fun i => x (lab i) with hXdef
+  -- Lemma 18.2 at `K`
+  have hW : ∀ a b c, CycBetween a b c → 0 ≤ det3 (X b - X a) (X c - X a) u :=
+    fun a b c h => le_of_tendsto_frequently tendsto_const_nhds
+      (Tendsto.det3' ((hxs _).sub (hxs _)) ((hxs _).sub (hxs _)) hus)
+      (hc.mono fun _ ht => (ht.cyc_all h).le)
+  have hS : ∀ m, SuppIn u X (x m) := fun m =>
+    suppIn_of_tendsto hu hus (fun i => hxs (lab i)) (hxs m) (hc.mono fun t ht => ht.suppIn m)
+  -- the frame at `K`
+  obtain ⟨R, hR, r, hr, hRu, hW2, hhull, hNC⟩ := exists_screen_frame x hsp lab hu hW hS
+  set P : ℝ³ → ℝ² := fun v => proj_xy (R.toEuclideanLin v) with hPdef
+  have hPsub : ∀ a b, P a - P b = P (a - b) := fun a b => proj_rot_sub R a b
+  set p : ZMod k → ℝ² := fun i => P (X i) with hpdef
+  have hPadd : ∀ a b, P (a + b) = P a + P b := fun a b => by
+    simp only [hPdef, map_add, proj_xy_add']
+  have hPsmul : ∀ (c : ℝ) a, P (c • a) = c • P a := fun c a => by
+    simp only [hPdef, map_smul, proj_xy_smul']
+  have hPu : P u = 0 := by
+    simp only [hPdef, hRu, proj_xy_smul']
+    have : proj_xy ez = 0 := by ext j; fin_cases j <;> simp [proj_xy, ez]
+    rw [this, smul_zero]
   -- the corner rim
   obtain ⟨k', hk', σ, hσcyc, hq, hpin⟩ := exists_cornerRim p hW2 hNC
   set xc : ZMod k' → ℝ³ := fun i => X (σ i) with hxcdef

@@ -1,10 +1,12 @@
 module
 
-public import Minimality.Type24OffOB1K0Asm
-public import Minimality.Type24OffOB1K0Regime
+public import MathlibSubset
+public import Minimality.Type24OffOB1All28
 public import Minimality.Type24OffOB1K0C4le
+public import Minimality.Type24OffOB1K0Regime
 public import Minimality.Type24OffOB1K0Tie
 public import Minimality.Type24OffOB1K0TieGap
+public import Minimality.Type24OffOB1Res26
 
 /-!
 # Type24OffOB1K0Close

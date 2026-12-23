@@ -1,6 +1,7 @@
 module
 
-public import Minimality.EdgeLimit
+public import Minimality.EdgeConf
+public import Minimality.Type16NF
 
 @[expose] public section
 

@@ -1,13 +1,9 @@
 module
 
-public import Minimality.A58
+public import MathlibSubset
 public import Minimality.A54
-public import Minimality.A585
-public import Minimality.A11
-public import Minimality.A48b
-public import Minimality.A20OrbitMirror
-public import Minimality.EdgeOrbitMirror
 public import Minimality.A601
+public import Minimality.R236comp
 
 @[expose] public section
 

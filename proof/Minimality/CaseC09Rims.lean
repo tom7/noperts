@@ -301,15 +301,15 @@ theorem rupert_rim5t (c0 c1 c2 c3 c4 : Fin 7) (P0 P1 P2 P3 P4 : C3)
         ((quint P0 P1 P2 P3 P4 j).sub (quint P0 P1 P2 P3 P4 i)))
     (hrest : ∀ j' : Fin 7, j' ≠ c0 → j' ≠ c1 → j' ≠ c2 → j' ≠ c3 → j' ≠ c4 → ∀ i : ZMod 5,
       ST σ u v ((quint P0 P1 P2 P3 P4 (i + 1)).sub (quint P0 P1 P2 P3 P4 i))
-        ((F.ptC j').sub (quint P0 P1 P2 P3 P4 i)))
+        ((F.toFrame7.ptC j').sub (quint P0 P1 P2 P3 P4 i)))
     (hQe : ∀ᶠ s in 𝓝[>] (0 : ℝ), Q5t fun i => F.GG (quint P0 P1 P2 P3 P4 i) u +
       s * F.GG (quint P0 P1 P2 P3 P4 i) v) :
     IsRupert (Finset.univ.image x) := by
-  have hc : ∀ i, F.ptC (quint c0 c1 c2 c3 c4 i) = quint P0 P1 P2 P3 P4 i := by
+  have hc : ∀ i, F.toFrame7.ptC (quint c0 c1 c2 c3 c4 i) = quint P0 P1 P2 P3 P4 i := by
     intro i
     rcases zmod5_cases i with rfl | rfl | rfl | rfl | rfl <;>
       simp [quint_0, quint_1, quint_2, quint_3, quint_4, e0, e1, e2, e3, e4]
-  refine F.rupert_rim (k := 5) (by norm_num) (quint c0 c1 c2 c3 c4) σ u v hu ?_ ?_ Q5t
+  refine F.toFrame7.rupert_rim (k := 5) (by norm_num) (quint c0 c1 c2 c3 c4) σ u v hu ?_ ?_ Q5t
     Q5t_open (fun z a ha => Q5t_smul ha) (fun z a => Q5t_shift a) ?_
     (fun z hz hq => Q5t_unimodal hz hq)
   · intro i j h1 h2
@@ -323,7 +323,7 @@ theorem rupert_rim5t (c0 c1 c2 c3 c4 : Fin 7) (P0 P1 P2 P3 P4 : C3)
     · exact fun h => hj' 2 (by simp [quint_2, h])
     · exact fun h => hj' 3 (by simp [quint_3, h])
     · exact fun h => hj' 4 (by simp [quint_4, h])
-  · simpa only [hc] using hQe
+  · simpa only [hc, toFrame7_GG] using hQe
 
 end Frame09
 
@@ -416,7 +416,7 @@ theorem rimT2 (H3 : F.S.sm * F.S.hp < (F.S.km * F.S.sp + F.S.sm * F.S.kp) * (1 -
   have hA : 0 < F.a12 := F.A12_pos
   have hg : 0 < F.gg := F.g_pos
   obtain ⟨p0, p1, p2, p3, p4, p5, p6⟩ := F.ptC_pts
-  refine F.rupert_rim4 0 4 3 2 ⟨0, 0, 0⟩ ⟨F.S.tm, 0, -F.S.hm⟩ ⟨1, 0, 0⟩ ⟨0, F.S.sp, F.S.kp⟩
+  refine F.toFrame7.rupert_rim4 0 4 3 2 ⟨0, 0, 0⟩ ⟨F.S.tm, 0, -F.S.hm⟩ ⟨1, 0, 0⟩ ⟨0, F.S.sp, F.S.kp⟩
     p0 p4 p3 p2 (-1) ⟨0, F.S.sm, -F.S.km⟩ ⟨-1, 0, 0⟩
     (Or.inr (Or.inl (ne_of_gt hsm))) ?_ ?_ ?_
   · exact t2_cyc hsp hsp1 hkp htm htm1 hhm hsm hsm1 hkm
@@ -445,35 +445,6 @@ theorem rimT2 (H3 : F.S.sm * F.S.hp < (F.S.km * F.S.sp + F.S.sm * F.S.kp) * (1 -
       (Or.inr (Or.inr (Or.inl (Or.inl ?_))))
     · rw [e0, e1]; linarith
     · rw [e1, e2]; linarith
-
-/-- **Theorem 27.48 (P09; type 09) in the frame, at the frame's own metric.**  If
-`t- < s-`, `b+ < a- < d+`, `c- < d+` and `b+ < s+ A2`, then one of the tests `T1`, `T2` is
-unimodal, so the shape is Rupert (no acuteness is needed here beyond the frame's own
-`A12 ≤ A11`). -/
-theorem rupert_of_27_48 (hts : F.S.tm < F.S.sm) (h1 : F.S.bp < F.S.am) (h2 : F.S.am < F.S.dp)
-    (h3 : F.S.cm < F.S.dp) (h4 : F.S.bp < F.S.sp * F.S.A2) :
-    IsRupert (Finset.univ.image x) := by
-  have H1 := F.S.t48_T1_m1p_inside.2 h1
-  have H2 := F.S.t48_T1_m2p_above.2 h2
-  have H3 := F.S.t48_T2_m1p_below.2 (by rw [← F.S.sp_A2]; exact h4)
-  have H4 := F.A1_of h3
-  have hA : 0 < F.a12 := F.A12_pos
-  by_cases hc : F.a12 * F.S.tm * (1 - F.S.sm) < F.gg * F.S.hm * F.S.km
-  · exact F.rimT1 hts H1 H2 hc
-  · refine F.rimT2 H3 H4 ?_
-    by_contra hn
-    refine F.S.t48_contra hA hts (not_lt.mp hc) ?_
-    linarith [not_lt.mp hn]
-
-/-- **Type 09, acute case (c), in the frame**: at the frame's own metric, off the special
-positions, with the far angle at `xb` acute, the shape is Rupert. -/
-theorem isRupert_caseC (hx : Function.Injective x) (hA : F.a12 < F.a22)
-    (sp0 : F.S.tm ≠ F.S.sm) (sp4 : F.S.ap ≠ F.S.cp) (sp5 : F.S.cp ≠ F.S.bm)
-    (sp1 : F.S.am ≠ F.S.bp) (sp2 : F.S.am ≠ F.S.dp) (sp3 : F.S.bp ≠ F.S.sp * F.S.A2) :
-    IsRupert (Finset.univ.image x) := by
-  rcases F.rupert_or_27_48' hx hA sp0 sp4 sp5 sp1 sp2 sp3 with h | ⟨a, b, c, d, e⟩
-  · exact h
-  · exact F.rupert_of_27_48 a b c d e
 
 end Frame09
 

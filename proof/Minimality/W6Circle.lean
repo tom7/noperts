@@ -1,7 +1,7 @@
 module
 
-public import Minimality.W7Line
-public import Minimality.RimBridge24
+public import MathlibSubset
+public import Minimality.W7Circle
 
 @[expose] public section
 
@@ -22,33 +22,9 @@ open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimal
   Minimality.FootView012 Minimality.FootView012b Minimality.CoverOB1 Minimality.T24.Corner
   Minimality.RimCell Minimality.ChainAssembly Minimality.Circle012Lex Minimality.ViewP
   Minimality.RimBridge Minimality.EdgeOrient24 Minimality.G13ViewA Minimality.G13ViewA2
-  Minimality.W7Circle Minimality.SweepIds Minimality.W7Mid Minimality.W7Line
+  Minimality.W7Circle
 
 open Minimality.RimBridge24
-
-private theorem r04625_inj : Function.Injective (![0, 4, 6, 2, 5] : ZMod 5 → Fin 7) := by decide
-private theorem r04625_a_mem : ∀ i : ZMod 5,
-    (![0, 4, 6, 2, 5] : ZMod 5 → Fin 7) i ∈ s0x_S24 ((![4, 4, 5, 2, 2] : ZMod 5 → Fin 9) i) ∧
-    (![0, 4, 6, 2, 5] : ZMod 5 → Fin 7) (i + 1 : ZMod 5) ∈
-      s0x_S24 ((![4, 4, 5, 2, 2] : ZMod 5 → Fin 9) i) := by
-  intro i; fin_cases i <;> decide
-private theorem r04625_b_mem : ∀ i : ZMod 5,
-    (![0, 4, 6, 2, 5] : ZMod 5 → Fin 7) i ∈ s0x_S24 ((![3, 8, 7, 6, 3] : ZMod 5 → Fin 9) i) ∧
-    (![0, 4, 6, 2, 5] : ZMod 5 → Fin 7) (i + 1 : ZMod 5) ∈
-      s0x_S24 ((![3, 8, 7, 6, 3] : ZMod 5 → Fin 9) i) := by
-  intro i; fin_cases i <;> decide
-
-private theorem r0625_inj : Function.Injective (![0, 6, 2, 5] : ZMod 4 → Fin 7) := by decide
-private theorem r0625_a_mem : ∀ i : ZMod 4,
-    (![0, 6, 2, 5] : ZMod 4 → Fin 7) i ∈ s0x_S24 ((![1, 5, 2, 2] : ZMod 4 → Fin 9) i) ∧
-    (![0, 6, 2, 5] : ZMod 4 → Fin 7) (i + 1 : ZMod 4) ∈
-      s0x_S24 ((![1, 5, 2, 2] : ZMod 4 → Fin 9) i) := by
-  intro i; fin_cases i <;> decide
-private theorem r0625_b_mem : ∀ i : ZMod 4,
-    (![0, 6, 2, 5] : ZMod 4 → Fin 7) i ∈ s0x_S24 ((![4, 7, 6, 3] : ZMod 4 → Fin 9) i) ∧
-    (![0, 6, 2, 5] : ZMod 4 → Fin 7) (i + 1 : ZMod 4) ∈
-      s0x_S24 ((![4, 7, 6, 3] : ZMod 4 → Fin 9) i) := by
-  intro i; fin_cases i <;> decide
 
 variable {x : Fin 7 → ℝ³}
 

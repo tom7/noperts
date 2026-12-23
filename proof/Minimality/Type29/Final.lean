@@ -1,14 +1,10 @@
 module
 
-public import Minimality.Type29.WallK1Wrap
-public import Minimality.Type29.WallM1Low
-public import Minimality.Type29.WallGBig
-public import Minimality.Type29.WallJTie
-public import Minimality.Type29.WallG10
-public import Minimality.Type29.WallS1J
+public import MathlibSubset
+public import Minimality.Type29.TieS1c
 public import Minimality.Type29.WallP1b
 public import Minimality.Type29.WallP3
-public import Minimality.Type29.WallP1
+public import Minimality.Type29.WallS1J
 
 /-!
 # Type 29: the final assembly of the open statement `WallQ75.StageGOpen29Q75`
@@ -31,9 +27,9 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
 open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
-open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.ArcView
+open Minimality.H29.RimCerts
 open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.TieKC Minimality.H29.WallOrd Minimality.H29.WallM Minimality.H29.WallH4 Minimality.H29.WallU Minimality.H29.WallFar Minimality.H29.WallCK Minimality.H29.TieHK Minimality.H29.Coverage2 Minimality.H29.PlanarS
-open Minimality.H29.WallE01 Minimality.H29.TieD1 Minimality.H29.OrdStrict Minimality.H29.Tie356 Minimality.H29.PlanarS Minimality.H29.Consolidate Minimality.H29.WallH4U Minimality.H29.PlanarRegion Minimality.H29.WallM1 Minimality.H29.Consolidate Minimality.H29.Transport Minimality.H29.PlanarS Minimality.H29.WallM1K Minimality.H29.WallQ59 Minimality.H29.WallQ72
+open Minimality.H29.WallE01 Minimality.H29.TieD1 Minimality.H29.OrdStrict Minimality.H29.Tie356 Minimality.H29.PlanarS Minimality.H29.Consolidate Minimality.H29.WallH4U Minimality.H29.PlanarRegion Minimality.H29.Consolidate Minimality.H29.Transport Minimality.H29.PlanarS
 
 namespace Minimality.H29.Final
 

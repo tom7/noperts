@@ -1,6 +1,6 @@
 module
 
-public import Minimality.Type24WP
+public import Minimality.Type24Cap
 
 @[expose] public section
 
@@ -124,15 +124,6 @@ theorem isRupert_capRim0 {x : Fin 7 → ℝ³} (hinj : Function.Injective x) {ax
 
 /-! ### Acute-safety and Lemma 20.2 (a) -/
 
-/-- **Acute-safe** (§20.2): for every column `(g, h_y, h_w)` of a Gram matrix with `g > 0` and
-`h_y > 0` or `h_w > 0`, the rim depths `g X_x + h_y X_y + h_w X_w` are cyclically unimodal when
-distinct.  X-only; since `g_y`, `g_w` are free, every such column occurs at some metric, so this
-says that the cap edge does not fail at any metric with an acute angle next to it. -/
-def AcuteSafe (cx cy cw : Fin 7 → ℝ) {k : ℕ} [NeZero k] (r : ZMod k → Fin 7) : Prop :=
-  ∀ g hy hw : ℝ, 0 < g → (0 < hy ∨ 0 < hw) →
-    Function.Injective (fun i => cx (r i) * g + cy (r i) * hy + cw (r i) * hw) →
-    IsCyclicUnimodal (fun i => cx (r i) * g + cy (r i) * hy + cw (r i) * hw)
-
 theorem isCyclicUnimodal_const_add {k : ℕ} [NeZero k] {z : ZMod k → ℝ} (c : ℝ)
     (h : IsCyclicUnimodal z) : IsCyclicUnimodal (fun i => c + z i) := by
   refine ⟨fun i j e => h.1 (add_left_cancel e), ?_⟩
@@ -146,21 +137,6 @@ theorem isCyclicUnimodal_const_add {k : ℕ} [NeZero k] {z : ZMod k → ℝ} (c 
 namespace Type24
 
 variable {x : Fin 7 → ℝ³}
-
-/-- `E_2 = 012/126-2` (view `e_b`, far path from `0` to `6`) has an acute-safe rim. -/
-def SafeE2 (x : Fin 7 → ℝ³) : Prop :=
-  ∃ (k : ℕ) (_ : NeZero k) (r : ZMod k → Fin 7),
-    CapRim0 x 2 0 6 k r ∧ AcuteSafe (oblX2 x) (oblX0 x) (oblX6 x) r
-
-/-- `E_6 = 016/126-6` (view `e_c`, far path from `2` to `0`) has an acute-safe rim. -/
-def SafeE6 (x : Fin 7 → ℝ³) : Prop :=
-  ∃ (k : ℕ) (_ : NeZero k) (r : ZMod k → Fin 7),
-    CapRim0 x 6 2 0 k r ∧ AcuteSafe (oblX6 x) (oblX2 x) (oblX0 x) r
-
-/-- `E_0 = 012/016-0` (view `e_a`, far path from `2` to `6`) has an acute-safe rim. -/
-def SafeE0 (x : Fin 7 → ℝ³) : Prop :=
-  ∃ (k : ℕ) (_ : NeZero k) (r : ZMod k → Fin 7),
-    CapRim0 x 0 2 6 k r ∧ AcuteSafe (oblX0 x) (oblX2 x) (oblX6 x) r
 
 variable (T : Type24 x)
 include T

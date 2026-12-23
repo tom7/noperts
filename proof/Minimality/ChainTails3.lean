@@ -17,7 +17,7 @@ open Minimality.T24.Corner Minimality.T24.Sym Minimality.T24.Kenobi Minimality.T
 open Minimality.T24.ChamberAssembly
 open Minimality.Frame Minimality.CoverOB1 Minimality.TailK2Close
 open Minimality.FootView012 Minimality.FootView012b
-open Minimality.FootView126 Minimality.FootView025 Minimality.GlueChain
+open Minimality.FootView126 Minimality.FootView025
 open Minimality.ChainAssembly Minimality.ChainTails Minimality.ChainTails2
 
 namespace Minimality.ChainTails3
@@ -244,46 +244,5 @@ public theorem lc126_uu_empty {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   nlinarith [mul_pos hApp hBpp, mul_pos hO4 hApp, mul_pos hO5 hBpp]
 
 /-! ### 3. Narrowed tail remainders (`ChainTailG10DU_rem`, `ChainTailG11b_rem`, `ChainTailG13_rem`) -/
-
-private theorem yf_pi24_swap'' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (u v : Fin 7)
-    (huv : (x ∘ pi24) u = x v) :
-    Yf (x ∘ pi24) u 0 = Yf x v 0 ∧ Yf (x ∘ pi24) u 1 = Yf x v 2 ∧
-    Yf (x ∘ pi24) u 2 = Yf x v 1 := by
-  have hE := Minimality.T24.TailCerts.frameE_det_ne_of_fac F
-  have hE' := Minimality.T24.TailCerts.frameE_det_ne_of_fac (sym24 F)
-  have hu' := Minimality.Frame.frame_eq (x ∘ pi24) 1 0 2 6 hE' u
-  have hv := Minimality.Frame.frame_eq x 1 0 2 6 hE v
-  have hemb : Minimality.RimCell.emb (frameE (x ∘ pi24) 1 0 2 6) (Yf (x ∘ pi24) u) =
-      Minimality.RimCell.emb (frameE x 1 0 2 6) (Yf x v) := by
-    have h1x : (x ∘ pi24) 1 = x 1 := rfl
-    rw [huv, h1x] at hu'
-    exact add_left_cancel (hu'.symm.trans hv)
-  have hmul : Matrix.mulVec (frameE (x ∘ pi24) 1 0 2 6) (Yf (x ∘ pi24) u) =
-      Matrix.mulVec (frameE x 1 0 2 6) (Yf x v) := congrArg WithLp.ofLp hemb
-  let z : Fin 3 → ℝ := ![Yf (x ∘ pi24) u 0, Yf (x ∘ pi24) u 2, Yf (x ∘ pi24) u 1]
-  have hz : Matrix.mulVec (frameE x 1 0 2 6) z =
-      Matrix.mulVec (frameE (x ∘ pi24) 1 0 2 6) (Yf (x ∘ pi24) u) := by
-    ext i
-    simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_three, frameE, Matrix.of_apply,
-      Function.comp_apply, pi24, z, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two]
-    fin_cases i <;> simp [Matrix.vecHead, Matrix.vecTail] <;> ring
-  have hzu : z = Yf x v := by
-    have hu : IsUnit (frameE x 1 0 2 6).det := isUnit_iff_ne_zero.2 hE
-    have hinv := congrArg (Matrix.mulVec (frameE x 1 0 2 6)⁻¹) (hz.trans hmul)
-    simpa [Matrix.mulVec_mulVec, Matrix.nonsing_inv_mul _ hu, Matrix.one_mulVec] using hinv
-  exact ⟨congrFun hzu 0, congrFun hzu 2, congrFun hzu 1⟩
-
-private theorem s5_pi24_eq {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    S5_num (x ∘ pi24) = S4'_num x := by
-  have h4 := yf_pi24_swap'' F 5 4 rfl
-  have hg00 : Gm (x ∘ pi24) 0 0 = Gm x 0 0 := rfl
-  have hg11 : Gm (x ∘ pi24) 1 1 = Gm x 2 2 := rfl
-  have hg01 : Gm (x ∘ pi24) 0 1 = Gm x 0 2 := rfl
-  have hg02 : Gm (x ∘ pi24) 0 2 = Gm x 0 1 := rfl
-  have hg12 : Gm (x ∘ pi24) 1 2 = Gm x 2 1 := rfl
-  have hs21 : Gm x 2 1 = Gm x 1 2 := by
-    simpa [Gm] using (congr_fun (congr_fun (Minimality.TailK2Close.Gm_symm x) 2) 1).symm
-  dsimp only [S5_num, S4'_num]
-  rw [h4.1, h4.2.1, h4.2.2, hg00, hg11, hg01, hg02, hg12, hs21]
 
 end Minimality.ChainTails3

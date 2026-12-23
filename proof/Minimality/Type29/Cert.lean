@@ -1,7 +1,7 @@
 module
 
-public import Minimality.Type29K3
-public import Minimality.Type21F2
+public import Minimality.Type21Cover
+public import Minimality.Type29K4
 
 @[expose] public section
 
@@ -52,11 +52,6 @@ noncomputable def view29 (x : Fin 7 → ℝ³) : View29 → ℝ³
   | .inl (i, j) => x j - x i
   | .inr t => vtxView29 x t
 
-/-- **At most one tied pair at each nonzero named view** (the codimension-2 hypothesis of the
-tie-tolerant tests: a second tied pair is a second equation on the shape). -/
-def OneTie29 (x : Fin 7 → ℝ³) : Prop :=
-  ∀ v : View29, view29 x v ≠ 0 → OneTieAt (univ.image x) (view29 x v)
-
 /-! ### Labelled views of a normal form -/
 
 variable {x : Fin 7 → ℝ³}
@@ -80,74 +75,6 @@ def Ex29.facts (x : Fin 7 → ℝ³) : Ex29 → Prop
       ⟪view29 x (.inr 0), view29 x (.inr 3)⟫ ≤ 0
   | .t2 => ∃ N : NF29 x, N.h0 ≤ N.h2 ∧ N.h2 ≤ 1
   | .t2o => ∃ N : NF29 x, N.h0 ≤ 1 ∧ 1 ≤ N.h2
-
-/-- The labelled four-corner rims of the K3a / K4a covers: view, rim, region tag (the last entry
-is `V' = 1456/234`, the `σ`-image of `V`, tier (B1)). -/
-def quadLabels29 : Finset (View29 × (Fin 7 × Fin 7 × Fin 7 × Fin 7) × Ex29) :=
-  {(.inr 0, (1, 2, 3, 6), .t1), (.inr 0, (1, 2, 3, 6), .t1o), (.inr 1, (4, 3, 0, 5), .t2),
-    (.inr 1, (4, 2, 0, 5), .t2o), (.inr 3, (1, 4, 3, 0), .none), (.inr 3, (1, 4, 6, 5), .none),
-    (.inr 3, (1, 4, 3, 5), .none), (.inl (0, 5), (5, 1, 4, 3), .none),
-    (.inr 4, (1, 4, 6, 5), .none), (.inr 4, (5, 1, 4, 3), .none),
-    (.inr 2, (5, 1, 2, 3), .none), (.inl (0, 3), (3, 5, 1, 2), .none),
-    (.inr 6, (3, 0, 1, 4), .none), (.inr 1, (4, 1, 0, 3), .none)}
-
-/-- The labelled five-corner rims: `Y2` (`1456/346-4`), `Y = 035/356-3` and `Y' = 234/346-3`
-(the `σ`-image of `Y`, tier (B1)). -/
-def quintLabels29 : Finset (View29 × (Fin 7 × Fin 7 × Fin 7 × Fin 7 × Fin 7)) :=
-  {(.inl (4, 6), (6, 3, 2, 0, 5)), (.inl (3, 5), (5, 0, 1, 4, 6)),
-    (.inl (3, 4), (4, 2, 1, 5, 6))}
-
-/-- The labelled triangular rims: `T2` with `0` or `1`-side hidden (region `h2 < 1`). -/
-def triLabels29 : Finset (View29 × (Fin 7 × Fin 7 × Fin 7) × Ex29) :=
-  {(.inr 1, (4, 3, 5), .t2), (.inr 1, (4, 3, 6), .t2)}
-
-/-- The labelled edge pairs `(v, w, a, b, c)` of Lemma E (C1 tier and `6 ∉ R`). -/
-def ePairLabels29 : Finset (Fin 7 × Fin 7 × Fin 7 × Fin 7 × Fin 7) :=
-  {(0, 5, 1, 3, 2), (2, 4, 3, 1, 0), (4, 1, 5, 2, 3), (4, 1, 6, 2, 3), (1, 5, 4, 0, 2),
-    (5, 1, 0, 4, 3), (5, 1, 0, 6, 3), (0, 3, 5, 2, 1), (1, 4, 2, 5, 0), (6, 5, 3, 1, 2),
-    (4, 6, 3, 1, 2)}
-
-/-- A four-corner certificate: a rim of `quadLabels29` as `RimCertPts` at `c • view29 x v`. -/
-def CertQ29 (x : Fin 7 → ℝ³) : Prop :=
-  ∃ (v : View29) (i₀ i₁ i₂ i₃ : Fin 7) (e : Ex29),
-    (v, (i₀, i₁, i₂, i₃), e) ∈ quadLabels29 ∧ e.facts x ∧
-      ∃ c : ℝ, c ≠ 0 ∧
-        RimCertPts (univ.image x) (c • view29 x v) (quad (x i₀) (x i₁) (x i₂) (x i₃))
-
-/-- A five-corner certificate. -/
-def CertQ5_29 (x : Fin 7 → ℝ³) : Prop :=
-  ∃ (v : View29) (i₀ i₁ i₂ i₃ i₄ : Fin 7), (v, (i₀, i₁, i₂, i₃, i₄)) ∈ quintLabels29 ∧
-    ∃ c : ℝ, c ≠ 0 ∧
-      RimCertPts (univ.image x) (c • view29 x v) (quint (x i₀) (x i₁) (x i₂) (x i₃) (x i₄))
-
-/-- A triangular certificate. -/
-def CertT29 (x : Fin 7 → ℝ³) : Prop :=
-  ∃ (v : View29) (i₀ i₁ i₂ : Fin 7) (e : Ex29), (v, (i₀, i₁, i₂), e) ∈ triLabels29 ∧
-    e.facts x ∧ ∃ c : ℝ, c ≠ 0 ∧
-      RimCertPts (univ.image x) (c • view29 x v) (tri (x i₀) (x i₁) (x i₂))
-
-/-- An edge-pair certificate (Lemma E with ties, Corollary 14.1): the data of
-`rimCert_edgePairσ_robust`, including the Lemma E inequality `hE`. -/
-def CertE29 (x : Fin 7 → ℝ³) : Prop :=
-  ∃ v w a b c : Fin 7, (v, w, a, b, c) ∈ ePairLabels29 ∧
-    ∃ σ : ℝ, EPairData (univ.image x) σ (x v) (x w) (x a) (x b) (x c)
-
-/-- **A type-29 certificate**: a labelled rim certificate at a named view (with its region
-facts), or an edge pair of Lemma E.  Every step of the K3a / K4a covers ends in one. -/
-def Cert29 (x : Fin 7 → ℝ³) : Prop := CertQ29 x ∨ CertQ5_29 x ∨ CertT29 x ∨ CertE29 x
-
-/-- Every type-29 certificate is a rim certificate at (a multiple of) a named view. -/
-theorem Cert29.rimCert (h : Cert29 x) :
-    ∃ (v : View29) (c : ℝ), c ≠ 0 ∧ RimCert (univ.image x) (c • view29 x v) := by
-  rcases h with ⟨v, i₀, i₁, i₂, i₃, e, -, -, c, hc, hr⟩ | ⟨v, i₀, i₁, i₂, i₃, i₄, -, c, hc, hr⟩ |
-    ⟨v, i₀, i₁, i₂, e, -, -, c, hc, hr⟩ | ⟨v, w, a, b, c, -, σ, hσ, q₁, q₂, q₃, q₄, hE, h3, hV⟩
-  · exact ⟨v, c, hc, hr.rimCert4⟩
-  · exact ⟨v, c, hc, hr.rimCert5⟩
-  · exact ⟨v, c, hc, hr.rimCert3⟩
-  · exact ⟨.inl (v, w), 1, one_ne_zero, by
-      rw [one_smul]
-      exact rimCert_edgePairσ_robust _ hσ (img29 v) (img29 w) (img29 a) (img29 b) (img29 c)
-        q₁ q₂ q₃ q₄ hE h3 hV⟩
 
 end Minimality
 

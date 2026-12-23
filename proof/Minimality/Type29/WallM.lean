@@ -1,6 +1,8 @@
 module
 
-public import Minimality.Type29.TieS1c
+public import MathlibSubset
+public import Minimality.Type29.Transport
+public import Minimality.Type29.WallOrd
 
 /-!
 # Type 29: the order wall `(1 - t) K ≤ s κ`
@@ -17,7 +19,7 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
 open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
-open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.ArcView
+open Minimality.H29.RimCerts
 
 namespace Minimality.H29.WallM
 open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.EdgeTie Minimality.H29.TieKC Minimality.H29.WallOrd
@@ -43,36 +45,12 @@ end scalar
 section wall
 variable {x : Fin 7 → ℝ³}
 
-/-- **Wall M**: `m < 1`, i.e. `g (1 - b) > e (a - h)`, on the main side (`1 < s`, `q < 0`, `J < 0`), given the guards
-`k ≤ c`, `h (1 + c) ≤ k a`, `u ≥ 0` and off the ties `m = 1`, `t c = s e`.  The other side is `RegionTr`. -/
-def WallMN (N : NF29 x) : Prop :=
-  1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-    (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 → N.h2 ≤ -N.a2 → N.h0 * (1 + -N.a2) ≤ N.h2 * -N.a0 →
-      0 ≤ (1 - N.t) * (-N.a0 * (1 + -N.a2 - N.h2)) + N.s * (-N.b2 * (-N.a0 - N.h0) - N.h0 * (1 + -N.a2 - N.h2)) →
-        N.t * -N.a2 ≠ N.s * -N.b2 →
-          (1 + -N.a2 - N.h2) * (N.b0 - 1) + -N.b2 * (-N.a0 - N.h0) < 0
-
 /-- `WallMN` without the tie guard. -/
 def WallMN1T (N : NF29 x) : Prop :=
   1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
     (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 → N.h2 ≤ -N.a2 → N.h0 * (1 + -N.a2) ≤ N.h2 * -N.a0 →
       0 ≤ (1 - N.t) * (-N.a0 * (1 + -N.a2 - N.h2)) + N.s * (-N.b2 * (-N.a0 - N.h0) - N.h0 * (1 + -N.a2 - N.h2)) →
           (1 + -N.a2 - N.h2) * (N.b0 - 1) + -N.b2 * (-N.a0 - N.h0) < 0
-
-theorem wallM_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1)
-    (hTr : ¬ Transport.RegionTrN N) (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) (hO : WallOrdN N) : WallMN N := by
-  intro hs hq hJ hm1 hck h4 hu htie
-  by_contra hm
-  push Not at hm
-  have H := cvx_of N hD.ha2 hD.hb0
-  have h1 := Minimality.SlabH0.h0_le_one N hN hD
-  have hhk : N.h0 < N.h2 := _root_.Minimality.H29.Edge34.hk_of H h1 hq
-  have hah := hA.ha (by linarith) hhk
-  have hHM := hMH hs.le (by linarith) hhk
-  have o := hO hs.le hq hJ hm1
-  have hp := ord_pos H ht hhk o
-  refine hTr ⟨⟨hs, ht, by linarith, hhk, hah, by linarith [hHM, mul_comm N.b0 N.h2], hck, h4, by linarith, hu⟩, hp.2, Or.inl hm,
-    Or.inr ⟨htie, hii_of H ht h1 hq⟩⟩
 
 end wall
 

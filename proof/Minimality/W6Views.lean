@@ -23,7 +23,7 @@ open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimal
   Minimality.FootView012 Minimality.FootView012b Minimality.CoverOB1 Minimality.T24.Corner
   Minimality.RimCell Minimality.ChainAssembly Minimality.Circle012Lex Minimality.ViewP
   Minimality.RimBridge Minimality.EdgeOrient24 Minimality.G13ViewA Minimality.G13ViewA2
-  Minimality.W7Circle Minimality.SweepIds Minimality.W7Mid Minimality.W7Line Minimality.W6Circle
+  Minimality.W7Circle Minimality.W6Circle
 
 open Minimality.RimBridge24
 
@@ -39,10 +39,6 @@ macro "edgeTac " E:term : tactic => `(tactic|
   | (rw [det3_perm23]; linarith [$E])
   | (rw [det3_rev]; linarith [$E])
   | (rw [det3_rev, det3_perm23]; linarith [$E]))
-
-/-- Lex height of vertex `i` at the view `(w6 x u, x 1 - x 3, x 6 - x 1)`. -/
-noncomputable abbrev zv (x : Fin 7 → ℝ³) (u : ℝ) (i : Fin 7) : Lex (ℝ × Lex (ℝ × ℝ)) :=
-  zl (w6 x u) (x 1 - x 3) (x 6 - x 1) (x i)
 
 /-- No two non-adjacent strict local maxima on a cycle (the hypothesis of `uni_of_noTwoMax`). -/
 def NoTwoMaxC {α : Type*} [LinearOrder α] {n : ℕ} (f : ZMod n → α) : Prop :=

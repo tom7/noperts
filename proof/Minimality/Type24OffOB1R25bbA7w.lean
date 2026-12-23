@@ -1,7 +1,7 @@
 module
 
+public import MathlibSubset
 public import Minimality.Type24OffOB1R25bbD6
-public import Minimality.Type24OffOB1R25bbK23
 
 /-!
 # Type 24 off-`OB1`, R25bb, `Q < 0`: the explicit witness `u0 + eps (x2 - x6)` for the A7 arc (job R25BB-A7W)

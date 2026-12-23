@@ -75,13 +75,6 @@ noncomputable def lamC1 (x : Sh) : Fin 9 → ℝ := if gam x ≤ 0 then lamC1N x
 
 /-! ## (2) The vector identity -/
 
-/-- `hd5 (x3-x4) + T1 (x6-x3) + B4 (x5-x2) = tie (x3-x2)`, componentwise. -/
-theorem vec_id (x : Sh) :
-    hd5 x * (x.p - x.a) + T1 x * (0 - x.p) + B4 x * (x.d - 0) = tie x * (x.p - 0) ∧
-    hd5 x * (x.q - x.b) + T1 x * (0 - x.q) + B4 x * (x.e - 1) = tie x * (x.q - 1) ∧
-    hd5 x * (x.r - x.c) + T1 x * (1 - x.r) + B4 x * (x.f - 0) = tie x * (x.r - 0) := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp only [hd5, T1, B4, tie] <;> ring
-
 /-! ## (3) The Gram coefficients on the tie -/
 
 set_option hygiene false in

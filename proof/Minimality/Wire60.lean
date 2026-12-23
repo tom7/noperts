@@ -43,8 +43,6 @@ variable {x : Fin 7 → ℝ³}
 /-- A box predicate (a property of the point `(x, F)`). -/
 abbrev BoxP : Type := ∀ x : Fin 7 → ℝ³, S0xFac 9 s0x_S24 x → Prop
 
-/-- `L1a ∧ R1a` (`P10`). -/
-def P10B : BoxP := fun x F => BoxL1a x F ∧ BoxR1a x F
 /-- `L1b ∧ R1a` (`P13MixL`). -/
 def MixB : BoxP := fun x F => BoxL1b x F ∧ BoxR1a x F
 /-- `L1b ∧ R1b` (`P13TieTie`). -/
@@ -179,15 +177,6 @@ theorem cell1_of (B : BoxP) (hT : Tie236W B) (hRes : Res236W B) {F : S0xFac 9 s0
     · exact hCR.2.2.1 (sig6neg_rupert11_le F hO hHR hq hr hnd hR)
     · exact hT x F s t hCR hB hq hr hR hnd
 
-theorem p10SmallQR_of (hT : Tie236W P10B) (hRes : Res236W P10B) : A11.P10SmallQR :=
-  fun _ _ _ _ hCR hL hR hq hr => cell1_of P10B hT hRes hCR ⟨hL, hR⟩ hq hr
-
-theorem p13MixLQR_of (hT : Tie236W MixB) (hRes : Res236W MixB) : A11.P13MixLQR :=
-  fun _ _ _ _ hCR hL hR hq hr => cell1_of MixB hT hRes hCR ⟨hL, hR⟩ hq hr
-
-theorem p13TieTieQR_of (hT : Tie236W TTB) (hRes : Res236W TTB) : A11.P13TieTieQR :=
-  fun _ _ _ _ hCR hL hR hq hr => cell1_of TTB hT hRes hCR ⟨hL, hR⟩ hq hr
-
 /-! ## Crown leaves (`C ∧ q ≤ 1 < r`) -/
 
 /-- B17 F5 sector A at `F5 = x5 - x0`: `N5, N8 < 0 < N7` and `RobUni` of the rim `2-5-3-6`. -/
@@ -308,21 +297,6 @@ theorem nonstrict_of (hK0 : C2K0.C2ResK0R) (hTie : A11.C2ResTie) (hRem : CrownNS
 
 /-! ## The reduction theorem -/
 
-/-- **wire60**: the type-24 root `A8.Open58Small` from 14 named leaves (six Cell-1, eight crown; `C2K0.C2ResK0R`
-and `A11.C2ResTie` are existing Props). -/
-theorem open58Small_of_wire
-    -- Cell 1 (`q, r ≤ 1`)
-    (hT10 : Tie236W P10B) (hTMix : Tie236W MixB) (hTTT : Tie236W TTB)
-    (hR10 : Res236W P10B) (hRMix : Res236W MixB) (hRTT : Res236W TTB)
-    -- crown, strict (`BoxL2`)
-    (hSN : CrownStrictNoT246) (hSB : CrownStrictT246Bad)
-    -- crown, non-strict (`BoxL1 ∧ r > 1`)
-    (hK0 : C2K0.C2ResK0R) (hTie : A11.C2ResTie) (hRem : CrownNS Rem2B) (hMR : CrownNS MixRB)
-    (hML : CrownNS MixB) (hTT : CrownNS TTB) :
-    A8.Open58Small :=
-  A11.open58Small_of (empty_of_strict_nonstrict (strict_of_noF5 (noF5_of hSN hSB)) (nonstrict_of hK0 hTie hRem hMR hML hTT))
-    (p10SmallQR_of hT10 hR10) (p13MixLQR_of hTMix hRMix) (p13TieTieQR_of hTTT hRTT)
-
 /-! ## Equivalent forms of the leaves (for the report) -/
 
 /-- On `C ∧ r ≤ 1`: `BoxL1b ↔ FlatL` (`a + b = 1`, `G02 = G12 = 0`), a special position. -/
@@ -368,22 +342,6 @@ theorem crownNS_mixL_iff : CrownNS MixB ↔ RGt1Empty MixB := crownNS_iff MixB (
 theorem crownNS_tt_iff : CrownNS TTB ↔ RGt1Empty TTB := crownNS_iff TTB (fun _ _ hb => hb.1.1)
 
 /-! ### Monotonicity in the box and the box-free corollary -/
-
-theorem tie_mono {B B' : BoxP} (h : ∀ x F, B x F → B' x F) (hT : Tie236W B') : Tie236W B :=
-  fun x F s t hCR hb => hT x F s t hCR (h x F hb)
-
-theorem res_mono {B B' : BoxP} (h : ∀ x F, B x F → B' x F) (hR : Res236W B') : Res236W B :=
-  fun x F s t hCR hb => hR x F s t hCR (h x F hb)
-
-/-- **wire60, box-free Cell-1 leaves** (the form the `Residue236` / tie work actually addresses). -/
-theorem open58Small_of_wire_boxfree (hT : Tie236W (fun _ _ => True)) (hR : Res236W (fun _ _ => True))
-    (hSN : CrownStrictNoT246) (hSB : CrownStrictT246Bad)
-    (hK0 : C2K0.C2ResK0R) (hTie : A11.C2ResTie) (hRem : A8.P10Rem2Small) (hMR : RGt1Empty MixRB)
-    (hML : RGt1Empty MixB) (hTT : RGt1Empty TTB) : A8.Open58Small :=
-  open58Small_of_wire (tie_mono (fun _ _ _ => trivial) hT) (tie_mono (fun _ _ _ => trivial) hT)
-    (tie_mono (fun _ _ _ => trivial) hT) (res_mono (fun _ _ _ => trivial) hR) (res_mono (fun _ _ _ => trivial) hR)
-    (res_mono (fun _ _ _ => trivial) hR) hSN hSB hK0 hTie (crownNS_rem2_iff.2 hRem) (crownNS_mixR_iff.2 hMR)
-    (crownNS_mixL_iff.2 hML) (crownNS_tt_iff.2 hTT)
 
 /-- **The type-24 root without the box split of `q, r ≤ 1`**: `CoreRest` from the two Cell-1 leaves and the crown
 leaves.  The crown leaves give `r ≤ 1`, hence (at the mirror) `q ≤ 1` (`A11.coreRest_qr_le`), and `cell1_of` closes. -/

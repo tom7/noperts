@@ -1,6 +1,10 @@
 module
 
-public import Minimality.Type29.TSAT.LinkB0
+public import MathlibSubset
+public import Minimality.SAT.Lit
+public import Minimality.SATBlocks
+public import Minimality.Type29.KSAT.DataNotation
+public import Minimality.Type29.TSAT.TRule
 public import Minimality.Type29SAT.Nf
 
 @[expose] public section

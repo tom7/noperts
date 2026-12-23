@@ -1,8 +1,7 @@
 module
 
-public import Minimality.Type24Side
-public import Minimality.RimHDN
-public import Minimality.Type24Circle
+public import MathlibSubset
+public import Minimality.Type24DS
 
 @[expose] public section
 
@@ -22,13 +21,6 @@ namespace Minimality.HDNRim
 open Minimality
 
 section bridge
-
-theorem depth_rot {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R ∈ SO3) {u : ℝ³} {r : ℝ}
-    (hRu : R.toEuclideanLin u = r • ez) (a : ℝ³) : r * (R.toEuclideanLin a) 2 = ⟪a, u⟫ := by
-  have := inner_toEuclideanLin_SO3 hR a u
-  rw [hRu, real_inner_smul_right] at this
-  rw [← this]
-  simp [ez, PiLp.inner_apply]
 
 end bridge
 

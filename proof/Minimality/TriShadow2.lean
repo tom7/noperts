@@ -28,12 +28,6 @@ noncomputable def triPt2 (O r1 r2 : ℝ²) (m n : ℕ) (ca cz cb dz : ℕ → �
 noncomputable def triZ2 (m n : ℕ) (cz dz : ℕ → ℝ) (v : ℕ) : ℝ :=
   if v ≤ m then cz v else dz (m + n + 1 - v)
 
-/-- The test of Lemma 8.0 (β) for the vertical edge over the apex. -/
-theorem vert_tiltOK {s zp zq ay by' zy : ℝ} (h : 0 < s * (zq - zp)) (hy : 0 < ay + by') :
-    TiltOK 0 0 zp 0 0 zq ay by' zy (-s) s := by
-  right; refine ⟨by ring, ?_⟩
-  nlinarith [mul_pos h hy]
-
 end Minimality
 
 end

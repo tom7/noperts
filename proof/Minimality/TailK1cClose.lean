@@ -1,10 +1,9 @@
 module
 
-public import Minimality.TailK2Wire
-public import Minimality.TailRowsE
-public import Minimality.RowC01234N
-public import Minimality.TailK2Facts
+public import MathlibSubset
+public import Minimality.SeamT1Neg
 public import Minimality.TailK1Facts
+public import Minimality.TailK2Close
 
 @[expose] public section
 
@@ -17,9 +16,9 @@ namespace Minimality.TailK1cClose
 open scoped RealInnerProductSpace Topology Matrix
 open Finset Matrix Minimality Minimality.TailK1Facts Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Minimality.T24.SAT
   Minimality.T24 Minimality.Frame Minimality.CoverOB1 Minimality.T24.ResidueRows
-  Minimality.TailK2Facts Minimality.TailK2Close Minimality.TailK2Close2 Minimality.TailSplit
+  Minimality.TailK2Facts Minimality.TailK2Close
   Minimality.TailWire Minimality.T24.TailCerts Minimality.TailFlipFacet Minimality.TailRowsC
-  Minimality.MidAssembly Minimality.TailK2Wire
+  Minimality.MidAssembly
   Minimality.SeamRoute2 Minimality.MidG0SeamS Minimality.EdgeTieBridge Minimality.EdgeViewLink
   Minimality.SeamGeView32 Minimality.EdgeTieBridge.SeamInst Minimality.RowC01234N
 

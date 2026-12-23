@@ -9,7 +9,6 @@ public import Minimality.DepthSeparated
 public import Minimality.MonoCorner
 public import Minimality.Type24WDCell
 public import Minimality.Type24HoleStatement
-public import Minimality.HiddenCapFree
 public import Minimality.EdgePlane
 public import Minimality.Type24BeltCell
 public import Minimality.SplitEdgePlane
@@ -20,7 +19,7 @@ public import Minimality.SameView
 public import Minimality.Type24WallFoot126
 public import Minimality.TieMerge
 public import Minimality.RobustUnimodal
-public import Mathlib
+public import MathlibSubset
 public import Minimality.Type24OffOB1DW
 
 @[expose] public section

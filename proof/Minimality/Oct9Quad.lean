@@ -1,5 +1,6 @@
 module
 
+public import Minimality.Oct9Axis
 public import Minimality.Oct9Data
 
 @[expose] public section

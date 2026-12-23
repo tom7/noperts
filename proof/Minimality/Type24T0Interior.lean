@@ -1,6 +1,8 @@
 module
 
-public import Minimality.Type24T2Cone
+public import MathlibSubset
+public import Minimality.EdgePlaneHidden
+public import Minimality.Type24SplitFamily
 
 /-!
 # Interior `T_0` cone leaves (`CA0CertAt`, `CB0CertAt`, Carbon A86 Section 0)

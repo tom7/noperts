@@ -1,6 +1,7 @@
 module
 
-public import Minimality.Type29.ChamberCover
+public import MathlibSubset
+public import Minimality.Type29.GramCutoff
 
 @[expose] public section
 
@@ -102,76 +103,5 @@ theorem chamberBackup_rows_of_not_lexAny (N : NF29 x) (hc : ChamberBackupCell N)
       exact Or.inl (neg_pos.mpr (hc.2.2.1 i hi'))
   · exact clauses_four (p := fun i => x (backupRim i))
       (lexClause_of_frontOf hu hc.2.2.2) (lexClause_of_notM hm)
-
-/-- Scale the backup depth rows to the same axial slopes as the first view. -/
-noncomputable def chamberBackupOffset (N : NF29 x) (i : Fin 4) : ℝ :=
-  (-N.dG / (1 - N.h2 - N.a2)) *
-    gramDepthOffset (x 3 - x 6) (![x 1 - x 0, x 2 - x 0, x 1 - x 4, x 2 - x 4] i)
-      (chamberBackupView N) (![-N.h0, N.h2 - N.h0, 0, N.h2] i) (N.h0 * (1 - N.h2 - N.a2))
-
-/-- The common first and backup rows have the lower of the two normalized offsets. -/
-noncomputable def chamberJointOffset (N : NF29 x) (i : Fin 4) : ℝ :=
-  min (offset015023 N i) (chamberBackupOffset N i)
-
-private theorem chamberBackup_affine (N : NF29 x) (hc : GramCutoffCell N)
-    (hb : ChamberBackupCell N) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) :
-    ∀ i, 0 ≤ slope015023 N i * ⟪x 3 - x 6, x 3 - x 6⟫ + chamberBackupOffset N i := by
-  obtain ⟨h01, h02, h41, h42⟩ := chamberBackup_rows_of_not_lexAny N hb hn
-  let k := 1 - N.h2 - N.a2
-  let l := -N.dG / k
-  have hk : 0 < k := hb.1
-  have hl : 0 < l := div_pos (neg_pos.mpr hc.1) hk
-  have hlk : l * k = -N.dG := div_mul_cancel₀ _ hk.ne'
-  intro i
-  let e := ![-N.h0, N.h2 - N.h0, 0, N.h2] i
-  let d := ![x 1 - x 0, x 2 - x 0, x 1 - x 4, x 2 - x 4] i
-  let a := x 3 - x 6
-  let u := chamberBackupView N
-  have hd : 0 ≤ ⟪d, u⟫ := by
-    fin_cases i
-    · change 0 ≤ ⟪x 1 - x 0, u⟫
-      rw [inner_sub_left, sub_nonneg]
-      exact h01
-    · change 0 ≤ ⟪x 2 - x 0, u⟫
-      rw [inner_sub_left, sub_nonneg]
-      exact h02
-    · change 0 ≤ ⟪x 1 - x 4, u⟫
-      rw [inner_sub_left, sub_nonneg]
-      exact h41
-    · change 0 ≤ ⟪x 2 - x 4, u⟫
-      rw [inner_sub_left, sub_nonneg]
-      exact h42
-  have hgram := gramDepth_eq a d u e (N.h0 * k)
-  have hpos := mul_nonneg hl.le hd
-  rw [hgram, mul_add] at hpos
-  change 0 ≤ e * (-(N.h0 * N.dG)) * ⟪a, a⟫ +
-    l * gramDepthOffset a d u e (N.h0 * k)
-  rwa [show e * (-(N.h0 * N.dG)) * ⟪a, a⟫ =
-    l * (e * (N.h0 * k) * ⟪a, a⟫) by
-      calc
-        _ = e * N.h0 * (-N.dG) * ⟪a, a⟫ := by ring
-        _ = _ := by rw [← hlk]; ring, add_comm]
-
-/-- Joint failures on the front-diagonal chamber remain in this interval.
-The offsets depend only on the five fixed Gram entries. -/
-def ChamberJointBand (N : NF29 x) : Prop :=
-  let floor := gramSchurFloor (x 3 - x 6) (x 4 - x 6) (x 5 - x 6)
-  let t := ⟪x 3 - x 6, x 3 - x 6⟫
-  affineConeLower floor (slope015023 N) (chamberJointOffset N) ≤ t ∧
-    t ≤ affineConeUpper (gramCutoff015023 N) (slope015023 N) (chamberJointOffset N) ∧
-    ∀ i, slope015023 N i = 0 → 0 ≤ chamberJointOffset N i
-
-theorem chamberJointBand_of_not_lexAny (N : NF29 x) (hc : GramCutoffCell N)
-    (hf : FrontOf (x 1) (x 2) (x 0) (x 4) (N.u015_023 x))
-    (hb : ChamberBackupCell N) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) :
-    ChamberJointBand N := by
-  have hfirst := failureRows015023_of_not_lexAny N hc hf hn
-  have hbackup := chamberBackup_affine N hc hb hn
-  have hr i : 0 ≤ slope015023 N i * ⟪x 3 - x 6, x 3 - x 6⟫ + chamberJointOffset N i := by
-    rw [chamberJointOffset, ← min_add_add_left, le_min_iff]
-    exact ⟨hfirst i, hbackup i⟩
-  have hu : ⟪x 3 - x 6, x 3 - x 6⟫ ≤ gramCutoff015023 N :=
-    le_of_not_gt fun h => hn (lexAny_of_gramCutoff015023 N hc h)
-  exact ((affineCone_iff _ _ _ _ _).1 ⟨gramSchurFloor_lt_nf29 N, hu, hr⟩).2
 
 end Minimality.H29

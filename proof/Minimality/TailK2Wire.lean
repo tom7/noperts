@@ -1,9 +1,9 @@
 module
 
+public import MathlibSubset
 public import Minimality.TailK2Close2
 public import Minimality.TailRow12346
-public import Minimality.TailRowsC
-public import Minimality.TailLamPos
+public import Minimality.TailSplit
 
 @[expose] public section
 

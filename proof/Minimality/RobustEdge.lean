@@ -1,6 +1,9 @@
 module
 
+public import Minimality.EdgePair
+public import Minimality.OctAxis
 public import Minimality.RobustAxis
+public import Minimality.RobustCert
 
 @[expose] public section
 

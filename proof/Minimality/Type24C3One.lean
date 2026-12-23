@@ -1,5 +1,8 @@
 module
 
+public import Minimality.SilS0XC
+public import MathlibSubset
+public import Minimality.Type24A2Chain
 public import Minimality.Type24W63Radon
 
 @[expose] public section
@@ -29,8 +32,7 @@ open Finset
 namespace Minimality.T24.A20
 
 open Minimality Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT Minimality.T24.RCell
-  Minimality.LexCell Minimality.Split Minimality.T24.M4 Minimality.T24.A7 Minimality.T24.A10
-  Minimality.T24.A8 Minimality.T24.Q24 Minimality.T24 Minimality.T24.A15
+  Minimality.LexCell Minimality.Split Minimality.T24.M4 Minimality.T24.A7 Minimality.T24.A10 Minimality.T24
 
 /-! ### Pencil normal form, syzygies, and `leaf_O2` (`P236`) -/
 

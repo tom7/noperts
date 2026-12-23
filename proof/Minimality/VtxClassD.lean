@@ -1,8 +1,8 @@
 module
 
-public import Minimality.VtxClassC
-public import Minimality.RdGen
 public import Minimality.EdgeClassD
+public import Minimality.RdGen
+public import Minimality.VtxConf
 
 @[expose] public section
 

@@ -1,7 +1,10 @@
 module
 
-public import Minimality.SAT.Checker
 public import Minimality.Type21SAT.RowA
+public import Mathlib.Tactic
+public import Minimality.SAT.Checker
+public import Minimality.SATRow
+public import Minimality.Type21SAT.Ent2
 
 @[expose] public section
 set_option maxRecDepth 100000

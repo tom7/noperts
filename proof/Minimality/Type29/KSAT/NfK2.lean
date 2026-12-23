@@ -1,7 +1,8 @@
 module
 
-public import Minimality.Type29.KSAT.KDec
-public import Minimality.Type29SAT.Nf
+public import MathlibSubset
+public import Minimality.Type29.TSAT.TRule
+public import Minimality.Type29SAT.Mir
 
 @[expose] public section
 

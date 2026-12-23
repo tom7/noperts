@@ -1,6 +1,7 @@
 module
 
-public import Minimality.CaseC18Vertex
+public import Mathlib.Analysis.Convex.KreinMilman
+public import Minimality.CaseC18Bridge
 public import Minimality.CaseC20R
 
 @[expose] public section

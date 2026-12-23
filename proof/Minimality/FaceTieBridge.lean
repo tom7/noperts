@@ -1,6 +1,11 @@
 module
 
-public import Minimality.SeamInstances
+public import MathlibSubset
+public import Minimality.EdgeTieBridge
+public import Minimality.Farkas3D
+public import Minimality.Generic.PV.PVReal
+public import Minimality.ResidueRows
+public import Minimality.Type24OffOB1K0G1Face7
 
 @[expose] public section
 

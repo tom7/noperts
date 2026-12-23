@@ -30,12 +30,12 @@ theorem k0g2r_g2F1 (p q r b g s t u w3 w2 w5 : ℝ) (hq : 0 < q) (ht : 0 < t) (h
       linear_combination q * H2 - b * H1
     by_contra h
     push Not at h
-    nlinarith [mul_nonneg (neg_nonneg.2 hu.le) h, mul_pos hq (neg_pos.2 h2)]
+    nlinarith only [key, mul_nonneg (neg_nonneg.2 hu.le) h, mul_pos hq (neg_pos.2 h2)]
   · have key : q * t * w5 = u * (p + r - 1 - (s - 1) * q) := by
       linear_combination q * H5 - H1
     by_contra h
     push Not at h
-    nlinarith [mul_nonneg (neg_nonneg.2 hu.le) (neg_nonneg.2 h), mul_pos (mul_pos hq ht) (neg_pos.2 h5)]
+    nlinarith only [key, mul_nonneg (neg_nonneg.2 hu.le) (neg_nonneg.2 h), mul_pos (mul_pos hq ht) (neg_pos.2 h5)]
 
 /-- Facet 2 = {0,2,5}. -/
 theorem k0g2r_g2F2 (p q r b g s t u w3 w6 f1 : ℝ) (hg : 0 < g) (hu : u < 0) (hf : f1 < 0)
@@ -51,7 +51,7 @@ theorem k0g2r_g2F2 (p q r b g s t u w3 w6 f1 : ℝ) (hg : 0 < g) (hu : u < 0) (h
   refine ⟨?_, ?_⟩
   · by_contra h
     push Not at h
-    nlinarith [mul_nonneg (neg_nonneg.2 hu.le) (neg_nonneg.2 h), mul_pos hg (neg_pos.2 hf)]
+    nlinarith only [key, mul_nonneg (neg_nonneg.2 hu.le) (neg_nonneg.2 h), mul_pos hg (neg_pos.2 hf)]
   · linear_combination key - e6
 
 
@@ -69,11 +69,11 @@ theorem k0g2r_g2F6 (p q r b g s t u w0 w6 f1 : ℝ) (hm : 0 < s + t - 1) (hg : 0
   have hpos : 0 < -u * (g * (t - 1) * p + (s + t - 1) * g * q + (s + t - 1) * (t * b - 1) * (1 - r)) := by
     apply mul_pos (neg_pos.2 hu)
     have : 0 ≤ (t * b - 1) * (1 - r) := mul_nonneg (by linarith) (by linarith)
-    nlinarith [mul_pos (mul_pos hg (sub_pos.2 ht1)) hp, mul_pos (mul_pos hm hg) hq, mul_nonneg hm.le this]
+    nlinarith only [mul_pos (mul_pos hg (sub_pos.2 ht1)) hp, mul_pos (mul_pos hm hg) hq, mul_nonneg hm.le this]
   have : 0 < (s + t - 1) * g * (f1 - w6) := by rw [key]; exact hpos
   have h2 : 0 < f1 - w6 := by
     by_contra h; push Not at h
-    nlinarith [mul_nonneg (mul_pos hm hg).le (neg_nonneg.2 h)]
+    nlinarith only [this, mul_nonneg (mul_pos hm hg).le (neg_nonneg.2 h)]
   linarith
 
 /-- The assembly: from the facet inequalities to the linear facts. -/
@@ -86,30 +86,30 @@ theorem k0g2r_lin (p q r b g s t : ℝ) (hb : 0 < b) (hg : 0 < g) (hs1 : 1 < s) 
     r < 1 ∧ g * (p - 1) < ((s + t - 1) * b - 1) * r ∧ q * g < b * r ∧ r < g ∧ p < (s + t - 1) * b ∧ q < b := by
   have hm : 0 < s + t - 1 := by linarith
   have hr1 : r < 1 := by
-    nlinarith [mul_pos (sub_pos.2 ht1) hp, mul_pos hm hq]
+    nlinarith only [L, hm, mul_pos (sub_pos.2 ht1) hp, mul_pos hm hq]
   have hden : 0 < t * b + g - 1 := by linarith
   have Y : g * (p - 1) - ((s + t - 1) * b - 1) * r < 0 := by
     have key : (t * b + g - 1) * (g * (p - 1) - ((s + t - 1) * b - 1) * r) =
         -((s + t - 1) * b + g - 1) * (g - g * p + (s - 1) * g * q + (t * b - 1) * r) + g * (s - 1) * (q * ((s + t - 1) * b + g - 1) + b * (1 - p - r)) := by
       ring
-    have h1 : 0 < ((s + t - 1) * b + g - 1) * (g - g * p + (s - 1) * g * q + (t * b - 1) * r) := mul_pos (by nlinarith) c2
+    have h1 : 0 < ((s + t - 1) * b + g - 1) * (g - g * p + (s - 1) * g * q + (t * b - 1) * r) := mul_pos (by nlinarith only [hden, hm, hmb, hs1]) c2
     have h2 : g * (s - 1) * (q * ((s + t - 1) * b + g - 1) + b * (1 - p - r)) < 0 :=
       mul_neg_of_pos_of_neg (mul_pos hg (sub_pos.2 hs1)) E1
     by_contra h; push Not at h
-    nlinarith [mul_nonneg hden.le h]
+    nlinarith only [h1, h2, mul_nonneg hden.le h]
   have Z : q * g - b * r < 0 := by
     have key : (t * b + g - 1) * (q * g - b * r) = -b * (g - g * p + (s - 1) * g * q + (t * b - 1) * r) + g * (q * ((s + t - 1) * b + g - 1) + b * (1 - p - r)) := by
       ring
     have h1 : 0 < b * (g - g * p + (s - 1) * g * q + (t * b - 1) * r) := mul_pos hb c2
     have h2 : g * (q * ((s + t - 1) * b + g - 1) + b * (1 - p - r)) < 0 := mul_neg_of_pos_of_neg hg E1
     by_contra h; push Not at h
-    nlinarith [mul_nonneg hden.le h]
-  have hrg : r < g := by nlinarith
+    nlinarith only [h1, h2, mul_nonneg hden.le h]
+  have hrg : r < g := by nlinarith only [P3, Y]
   refine ⟨hr1, by linarith, by linarith, hrg, ?_, ?_⟩
   · by_contra h; push Not at h
-    nlinarith [mul_nonneg (sub_nonneg.2 hmb) (sub_nonneg.2 hrg.le)]
+    nlinarith only [Y, h, hg, mul_nonneg (sub_nonneg.2 hmb) (sub_nonneg.2 hrg.le)]
   · by_contra h; push Not at h
-    nlinarith [mul_nonneg hb.le (sub_nonneg.2 hrg.le), mul_nonneg hg.le (sub_nonneg.2 h)]
+    nlinarith only [Z, mul_nonneg hb.le (sub_nonneg.2 hrg.le), mul_nonneg hg.le (sub_nonneg.2 h)]
 
 end Minimality.T24.K0G2R
 
@@ -152,7 +152,7 @@ theorem k0g2_brackets {s t : ℝ} (ht0 : 0 < t)
 
 
 theorem k0g2r_g2_pos (a w v : ℝ) (hw : w < 0) (hv : v < 0) (h : v = a * w) : 0 < a := by
-  by_contra hn; push Not at hn; nlinarith [mul_nonneg (neg_nonneg.2 hn) (neg_nonneg.2 hw.le)]
+  by_contra hn; push Not at hn; nlinarith only [h, hv, mul_nonneg (neg_nonneg.2 hn) (neg_nonneg.2 hw.le)]
 
 theorem k0g2_al2 (F : S0xFac 9 s0x_S24 x)
     (hkJ : det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) = 0) (hc : K0Ch64 x)
@@ -171,17 +171,17 @@ theorem k0g2_al2 (F : S0xFac 9 s0x_S24 x)
   have hbe : 0 < vmBe x := by
     by_contra hn
     push Not at hn
-    nlinarith [mul_nonneg hkt.le (neg_nonneg.2 hn)]
+    nlinarith only [h2, hDK', hc2, mul_nonneg hkt.le (neg_nonneg.2 hn)]
   have hal : vmAl x = (s + t - 1) * vmBe x := by
     apply mul_left_cancel₀ hkt.ne'
     linear_combination h1 - (s + t - 1) * h2
   have htb : 1 ≤ t * vmBe x := by
     by_contra hn
     push Not at hn
-    nlinarith [mul_lt_mul_of_pos_left hn hc2]
+    nlinarith only [h2, hDK', mul_lt_mul_of_pos_left hn hc2]
   refine ⟨?_, hbe, hal, htb⟩
   rw [hal]
-  nlinarith [mul_le_mul_of_nonneg_left htb hm.le]
+  nlinarith only [hs1, ht0, mul_le_mul_of_nonneg_left htb hm.le]
 
 theorem k0g2_pqr (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hc : K0Ch64 x)
     (hRA : ⟪x 0 - x 4, x 3 - x 4⟫ = 0) (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
@@ -287,7 +287,7 @@ theorem k0g2d_lin2 (F : S0xFac 9 s0x_S24 x)
     have e := hf 3; have z0 := F.zero 3 0 (by decide); have z3 := F.zero 3 3 (by decide)
     have z4 := F.zero 3 4 (by decide); rw [z0, z3, z4] at e
     have n6 := F.neg 3 6 (by decide)
-    nlinarith [mul_pos (sub_pos.2 hr1) (neg_pos.2 n6)]
+    nlinarith only [e, mul_pos (sub_pos.2 hr1) (neg_pos.2 n6)]
   have f2 : F.f 2 (x 6) < F.f 2 (x 1) := by
     have hu := F.neg 2 4 (by decide)
     have hk : 0 ≤ (t * b - 1) * (1 - r) := mul_nonneg (by linarith) (by linarith)
@@ -366,9 +366,9 @@ theorem k0g2r_g2_h16 (A B C p q r b g M : ℝ) (hA : 0 < A) (hB : 0 < B) (hg : 0
   have h3 : 0 ≤ g * (A * (M - p) * (-p) + B * (b - q) * (-q) + C * (g - r) * (1 - r)) :=
     mul_nonneg hg.le hG
   have h4 : (g - r) * (A * p * (M - 1) + B * q * b - C * g * (1 - r)) < 0 := by
-    rw [key]; nlinarith
+    rw [key]; nlinarith only [h1, h2, h3]
   by_contra hn; push Not at hn
-  nlinarith [mul_nonneg (sub_nonneg.2 hrg.le) hn]
+  nlinarith only [h4, mul_nonneg (sub_nonneg.2 hrg.le) hn]
 
 theorem k0g2r_g2_G01 (A B C p q r b g M : ℝ) (hA : 0 < A) (hB : 0 < B) (hC : 0 < C) (hq : 0 < q) (hr : 0 < r)
     (hM : 0 < M) (hqb : q < b) (hrg : r < g) (hpM : p < M) (hW : A * M ≤ (b + g - 1) * C)
@@ -379,15 +379,15 @@ theorem k0g2r_g2_G01 (A B C p q r b g M : ℝ) (hA : 0 < A) (hB : 0 < B) (hC : 0
   by_cases hp1 : 1 ≤ p
   · have : A * (1 - p) * (M - p) ≤ 0 :=
       mul_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonneg_of_nonpos hA.le (by linarith)) (by linarith)
-    nlinarith
+    nlinarith only [hBt, hCt, this]
   · push Not at hp1
     have h1 : 0 < (1 - p) * (M - p) := mul_pos (by linarith) (by linarith)
     have h2 : A * M * ((1 - p) * (M - p)) ≤ (b + g - 1) * C * ((1 - p) * (M - p)) :=
       mul_le_mul_of_nonneg_right hW h1.le
     have h3 : M * (A * (1 - p) * (M - p) + B * (-q) * (b - q) + C * (-r) * (g - r)) ≤ 0 := by
-      nlinarith [mul_le_mul_of_nonneg_left hψ hC.le, mul_nonneg hM.le hBt]
+      nlinarith only [h2, mul_le_mul_of_nonneg_left hψ hC.le, mul_nonneg hM.le hBt]
     by_contra hn; push Not at hn
-    nlinarith [mul_pos hM hn]
+    nlinarith only [h3, mul_pos hM hn]
 
 /-- Metric on the orthogonal frame at `x 4`. -/
 theorem k0g2_inner {s t : ℝ} (hc : K0Ch64 x)

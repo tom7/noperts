@@ -1,6 +1,7 @@
 module
-public import Minimality.Type24OffOB1R25z
-public import Minimality.Type24OffOB1All12
+public import MathlibSubset
+public import Minimality.Type24MerC6C10
+public import Minimality.Type24OffOB1DW9
 
 /-!
 # Type 24 off-`OB1`: tie-breaking the `R25z` equation strata (job TIEBRK)

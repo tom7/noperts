@@ -16,6 +16,7 @@ open Minimality.T24.Corner Minimality.B17P012 Minimality.B17 Minimality.B17S8 Mi
 open Minimality.ChainAssembly Minimality.B17Asm Minimality.B17Red Minimality.T24.HC Minimality.T24.Sym
 open Minimality.C2E9 Minimality.C2CrownA Minimality.C2E36 Minimality.CoverOB1 Minimality.B17Bridge
 open Minimality.ResS37
+open Minimality.Crown38
 
 namespace Minimality.A31Red
 
@@ -26,7 +27,7 @@ variable {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
 theorem d1_s1_n8E_nonneg (hF : B17Facts x F s t) (hs : s = 1) :
     0 ≤ ⟪F.N 8, x 2 - x 0⟫ := by
   obtain ⟨-, -, h3⟩ := n8_F5_sign F (facts_hx3 hF) (facts_ht hF)
-  exact n8E_nonneg hF (h3 hs).ge
+  exact n8E_nonneg (crownFacts_of_b17 hF) (h3 hs).ge
 
 theorem d1exc_third_false (hF : B17Facts x F s t) :
     ¬ (s = 1 ∧ ⟪F.N 8, x 2 - x 0⟫ < 0) :=
@@ -79,31 +80,31 @@ theorem p9_orth3 {D M R Z : ℝ³} (hD : D ≠ 0) (hM : M ≠ 0) (hR : R ≠ 0)
   rw [hZ'] at h0
   exact sub_eq_zero.1 h0
 
-theorem p9_x34 (hF : B17Facts x F s t) :
+theorem p9_x34 (hF : CrownFacts x F s t) :
     x 3 - x 4 = t • ((x 5 - x 0) - ((1 - s) / t) • (x 4 - x 0)) := by
-  have ht := (facts_ht hF).ne'
-  have h := facts_hx3 hF
+  have ht := (cf_ht hF).ne'
+  have h := cf_hx3 hF
   have e : x 3 - x 4 = (x 3 - x 0) - (x 4 - x 0) := by abel
   have k : t • (((1 - s) / t) • (x 4 - x 0)) = (1 - s) • (x 4 - x 0) := by
     rw [smul_smul, mul_div_cancel₀ _ ht]
   rw [e, h, smul_sub t (x 5 - x 0), k]; module
 
-theorem p9_v (hF : B17Facts x F s t) :
+theorem p9_v (hF : CrownFacts x F s t) :
     x 3 - x 6 = (x 4 - x 6) + (s - 1) • (x 4 - x 0) + t • (x 5 - x 0) := by
-  have h := facts_hx3 hF
+  have h := cf_hx3 hF
   have e : x 3 - x 6 = (x 3 - x 0) - (x 6 - x 0) := by abel
   rw [e, h]; module
 
-theorem p9_MN (hF : B17Facts x F s t) (h9 : P9 x) :
+theorem p9_MN (hF : CrownFacts x F s t) (h9 : P9 x) :
     ⟪x 4 - x 0, x 5 - x 0⟫ = (1 - s) / t * ⟪x 4 - x 0, x 4 - x 0⟫ := by
-  have ht := (facts_ht hF).ne'
+  have ht := (cf_ht hF).ne'
   obtain ⟨hDM, -, hMv⟩ := h9
   rw [p9_v hF, inner_add_right, inner_add_right, real_inner_smul_right, real_inner_smul_right,
     real_inner_comm (x 4 - x 6) (x 4 - x 0), hDM] at hMv
   field_simp
   linarith
 
-theorem p9_R_orth (hF : B17Facts x F s t) (h9 : P9 x) :
+theorem p9_R_orth (hF : CrownFacts x F s t) (h9 : P9 x) :
     ⟪x 4 - x 0, (x 5 - x 0) - ((1 - s) / t) • (x 4 - x 0)⟫ = 0 ∧
     ⟪x 4 - x 6, (x 5 - x 0) - ((1 - s) / t) • (x 4 - x 0)⟫ = 0 := by
   obtain ⟨hDM, hDN, -⟩ := id h9
@@ -111,10 +112,10 @@ theorem p9_R_orth (hF : B17Facts x F s t) (h9 : P9 x) :
   · rw [inner_sub_right, real_inner_smul_right, ← p9_MN hF h9]; ring
   · rw [inner_sub_right, real_inner_smul_right, hDN, hDM]; ring
 
-theorem p9_ne (hF : B17Facts x F s t) :
+theorem p9_ne (hF : CrownFacts x F s t) :
     x 4 - x 6 ≠ 0 ∧ x 4 - x 0 ≠ 0 ∧ (x 5 - x 0) - ((1 - s) / t) • (x 4 - x 0) ≠ 0 := by
   have hinj := Minimality.H24.SAT.inj_of_fac F
-  have ht := (facts_ht hF).ne'
+  have ht := (cf_ht hF).ne'
   refine ⟨fun h => ?_, fun h => ?_, fun h => ?_⟩
   · exact absurd (hinj (sub_eq_zero.1 h)) (by decide)
   · exact absurd (hinj (sub_eq_zero.1 h)) (by decide)
@@ -124,7 +125,7 @@ theorem p9_ne (hF : B17Facts x F s t) :
 
 /-- **(18)**: the orthogonal frame `D, M, R` are positive/negative multiples of the physical normals of
 facets 3, 8, 4, as exact identities. -/
-theorem p9_18 (hF : B17Facts x F s t) (h9 : P9 x) :
+theorem p9_18 (hF : CrownFacts x F s t) (h9 : P9 x) :
     ∃ α β γ : ℝ, 0 < α ∧ 0 < β ∧ 0 < γ ∧ ∀ T : ℝ³,
       ⟪x 4 - x 6, T⟫ = α * ⟪F.N 3, T⟫ ∧ ⟪x 4 - x 0, T⟫ = β * ⟪F.N 8, T⟫ ∧
       ⟪(x 5 - x 0) - ((1 - s) / t) • (x 4 - x 0), T⟫ = -γ * ⟪F.N 4, T⟫ := by
@@ -134,7 +135,7 @@ theorem p9_18 (hF : B17Facts x F s t) (h9 : P9 x) :
   set D := x 4 - x 6 with hD
   set M := x 4 - x 0 with hM
   set R := (x 5 - x 0) - ((1 - s) / t) • (x 4 - x 0) with hR
-  have ht := (facts_ht hF).ne'
+  have ht := (cf_ht hF).ne'
   have h34 : x 3 - x 4 = t • R := p9_x34 hF
   -- facet inner products
   have i3M : ⟪F.N 3, M⟫ = 0 := by
@@ -198,11 +199,11 @@ theorem p9_18 (hF : B17Facts x F s t) (h9 : P9 x) :
   · rw [key _ _ _ p4 c4.ne T]; ring
 
 /-- **(3a) the `s = 1` part of P9 is impossible** (mirror cap contradicts the sign of `n4`). -/
-theorem p9_s1_false (hF : B17Facts x F s t) (h9 : P9 x) (hs : s = 1) :
+theorem p9_s1_false (hF : CrownFacts x F s t) (h9 : P9 x) (hs : s = 1) :
     False := by
   obtain ⟨α, β, γ, hα, hβ, hγ, H⟩ := p9_18 hF h9
-  have hw := w_pos (facts_dom hF)
-  have hcap := (mirror_rows (facts_dom hF) (facts_hq hF)).2
+  have hw := w_pos (cf_dom hF)
+  have hcap := (mirror_rows (cf_dom hF) (cf_hq hF)).2
   have T := (H ((x 0 - x 1) + omega3 x • (x 6 - x 1))).2.2
   rw [hs, sub_self, zero_div, zero_smul, sub_zero] at T
   have e : ⟪F.N 4, (x 0 - x 1) + omega3 x • (x 6 - x 1)⟫ = (1 + omega3 x) * (-F.f 4 (x 1)) := by

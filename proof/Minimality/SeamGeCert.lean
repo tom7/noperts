@@ -2,7 +2,7 @@ module
 public import Minimality.FaceTieBridge
 public import Minimality.ResidueRows
 public import Minimality.FaceCircleClosed
-public import Minimality.SeamGeFCC
+public import Minimality.SeamGe
 
 @[expose] public section
 
@@ -11,7 +11,6 @@ set_option autoImplicit false
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Minimality.T24.SAT
   Minimality.EdgeTieBridge Minimality.EdgeTieBridge.SeamInst Minimality.FaceTieBridge
-  Minimality.SeamGeFCC
 
 namespace Minimality.SeamGeCert
 
@@ -140,10 +139,6 @@ end facts
 /-! ### Wrappers -/
 
 /-! ### Satisfiability of the fact hypotheses (explicit shapes) -/
-
-noncomputable def xs0 : Fin 7 → ℝ³ :=
-  ![!₂[0, 0, 0], !₂[5, 7, 3], !₂[-1, -1/4, 2], !₂[0, -1/4, 2], !₂[0, -1/2, 0], !₂[0, 0, 1],
-    !₂[-1, -1, 0]]
 
 end Minimality.SeamGeCert
 

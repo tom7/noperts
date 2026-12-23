@@ -1,7 +1,7 @@
 module
 
-public import Minimality.Type21SAT.Rule2
-public import Minimality.Type21SAT.LexRow
+public import MathlibSubset
+public import Minimality.Type21SAT.Rule
 
 @[expose] public section
 

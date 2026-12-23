@@ -1,9 +1,8 @@
 module
 
-public import Mathlib
-public import Minimality.CornerLift
-public import Minimality.HiddenCapFree
-public import Minimality.Type08S.P2RR0
+public import MathlibSubset
+public import Minimality.SplitRows
+public import Minimality.Type29HDN
 
 /-!
 # Lift transfer: a leaf at the lifted apex is a leaf at `x₆`
@@ -37,9 +36,6 @@ def _root_.Minimality.TiltWeak (a b u₀ v : ℝ³) : Prop := 0 < det3 a b u₀ 
 theorem _root_.Minimality.TiltWeak.zero (a u₀ v : ℝ³) : TiltWeak a 0 u₀ v := by
   have h : ∀ w : ℝ³, det3 a 0 w = 0 := fun w => by simpa using det3_smul_mid a 0 w 0
   exact Or.inr ⟨h u₀, (h v).ge⟩
-
-theorem _root_.Minimality.TiltWeak.self (a u₀ v : ℝ³) : TiltWeak a a u₀ v :=
-  Or.inr ⟨det3_self_left a u₀, (det3_self_left a v).ge⟩
 
 theorem _root_.Minimality.TiltWeak.add {a b b' u₀ v : ℝ³} (h : TiltWeak a b u₀ v) (h' : TiltWeak a b' u₀ v) :
     TiltWeak a (b + b') u₀ v := by

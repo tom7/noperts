@@ -1,6 +1,7 @@
 module
-public import Minimality.Type21Sl2C
-public import Minimality.Type21Sl2D
+public import MathlibSubset
+public import Minimality.Type21SilA
+public import Minimality.Type21SilF
 
 @[expose] public section
 
@@ -14,26 +15,6 @@ namespace H21
 variable {x : Fin 7 → ℝ³}
 
 /-! ### Segment views -/
-
-/-- A segment-view leaf at `r = x j - x i`: the two edge-on facets `X`, `Y` (through both), the facing
-pattern `pat` (true = up; forced for facets through exactly one of `i`, `j`, a literal for the
-facets through neither, tilt-chosen for `X`, `Y`) and the silhouette cycle `c`. -/
-structure h21b_SegSpec (k : ℕ) where
-  i : Fin 7
-  j : Fin 7
-  X : Fin 8
-  Y : Fin 8
-  pat : Fin 8 → Bool
-  c : ZMod k → Fin 7
-
-/-- The decidable side conditions of a segment leaf. -/
-def h21b_SegSpec.Good {k : ℕ} [NeZero k] (s : h21b_SegSpec k) : Prop :=
-  s.i ≠ s.j ∧ s.X ≠ s.Y ∧ s.i ∈ h21S s.X ∧ s.j ∈ h21S s.X ∧ s.i ∈ h21S s.Y ∧ s.j ∈ h21S s.Y ∧
-  (∀ t, s.i ∈ h21S t → s.j ∈ h21S t → t = s.X ∨ t = s.Y) ∧
-  (∀ t, s.j ∈ h21S t → s.i ∉ h21S t → s.pat t = true) ∧
-  (∀ t, s.i ∈ h21S t → s.j ∉ h21S t → s.pat t = false) ∧
-  (∃ m, m ∈ h21S s.X ∧ m ∉ h21S s.Y) ∧ (∃ m, m ∈ h21S s.Y ∧ m ∉ h21S s.X) ∧
-  Function.Injective s.c ∧ 3 ≤ k ∧ h21b_CycOK s.c s.pat
 
 /-! ### Line views -/
 

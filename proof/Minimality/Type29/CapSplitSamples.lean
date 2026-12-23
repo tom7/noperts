@@ -14,10 +14,6 @@ namespace Minimality.H29
 def CapSameSign (a b : ℝ) : Prop :=
   (0 < a ↔ 0 < b) ∧ (a < 0 ↔ b < 0)
 
-theorem CapSameSign.ne_zero {a b : ℝ} (h : CapSameSign a b) :
-    a ≠ 0 ↔ b ≠ 0 := by
-  rw [ne_iff_lt_or_gt, ne_iff_lt_or_gt, h.1, h.2]
-
 theorem CapSameSign.mul_pos {a b c d r : ℝ} (h : CapSameSign a b) (h' : CapSameSign c d) :
     0 < r * (a * c) ↔ 0 < r * (b * d) := by
   have hp : 0 < a * c ↔ 0 < b * d := by simp only [mul_pos_iff, h.1, h.2, h'.1, h'.2]
@@ -27,9 +23,6 @@ theorem CapSameSign.mul_pos {a b c d r : ℝ} (h : CapSameSign a b) (h' : CapSam
 /-- A strict sign at the source persists at the destination. -/
 def CapKeepsSign (a b : ℝ) : Prop :=
   (0 < b → 0 < a) ∧ (b < 0 → a < 0)
-
-theorem CapKeepsSign.ne_zero {a b : ℝ} (h : CapKeepsSign a b) (hb : b ≠ 0) : a ≠ 0 :=
-  (lt_or_gt_of_ne hb).elim (fun hn => (h.2 hn).ne) (fun hp => (h.1 hp).ne')
 
 theorem CapKeepsSign.mul_pos {a b c d r : ℝ} (h : CapKeepsSign a b)
     (h' : CapKeepsSign c d) (hp : 0 < r * (b * d)) : 0 < r * (a * c) := by

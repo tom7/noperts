@@ -1,10 +1,8 @@
 module
 
-public import Minimality.Type29.WallK1
-public import Minimality.Type29.WallQuadRow
-public import Minimality.Type29.WallK1Boot
+public import MathlibSubset
 public import Minimality.Type29.WallA28
-public import Minimality.Type29.P3Consolidate
+public import Minimality.Type29.WallK1Boot
 
 /-!
 # Type 29: Root-wiring wrapper `wallK1_of` (`HT505b`, Astra `A198` §2)
@@ -24,7 +22,7 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
 open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
-open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.ArcView
+open Minimality.H29.RimCerts
 open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.RimH Minimality.EdgeTie
 open Minimality.H29.Transport Minimality.SVC Minimality.SVCC Minimality.LexCell
 
@@ -1517,44 +1515,5 @@ theorem wallK1_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
     hYP hBY hF_eq hP_H hD0_eq hX_eq hQ_eq hax_ub hax_lb hw_pos hv_le hσ_nn hz_le1 hw_ub hN_pos hL_ub
     hL_lb hD_le_RN hXQ' hN_le_w hOAP_proj hfar_proj hmov_proj hε_lb_b hε_ub_b ha_lb_b hR_ub_b
     hk_ub_b
-
-/-- **`wallK1_of`**: the guarded form of `wallK1_ofT`. -/
-theorem wallK1_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x))
-    (hD : StageGDomain N) (ht : N.t < 1)
-    (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N)
-    (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      (1 - N.t) * (N.h2 * -N.a0 - N.h0 * -N.a2) < N.s * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0)))
-    (hGN : WallA185.WallGNN N)
-    (hUU : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      0 ≤ (1 - N.t) * (-N.a0 * (1 + -N.a2 - N.h2)) +
-        N.s * (-N.b2 * (-N.a0 - N.h0) - N.h0 * (1 + -N.a2 - N.h2)))
-    (hK2S : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      N.t * -N.a2 ≠ N.s * -N.b2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
-        N.h0 < N.h2 * -N.a0 - N.h0 * -N.a2 ∧
-          (N.h2 < 1 → N.h2 * N.b0 + N.h0 * -N.b2 < N.h2 * -N.a0 - N.h0 * -N.a2 ∧ -N.a2 < -N.a0))
-    (hSZS : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      N.t * -N.a2 ≠ N.s * -N.b2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
-        1 ≤ N.h2 → N.h2 * -N.a0 - N.h0 * -N.a2 < N.h0 * N.s)
-    (hFar : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      N.t * -N.a2 ≠ N.s * -N.b2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
-        1 ≤ N.h2 → ((1 + -N.a2 - N.h2) * (N.h2 * N.b0 + N.h0 * -N.b2) + -N.b2 * (N.h2 * -N.a0 - N.h0 * -N.a2)) *
-            (N.h0 * -N.a2 + -N.a0 * (1 - N.h2)) ≤
-          (-N.a0 - N.h0) * ((1 + -N.a2 - N.h2) * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0)) +
-            -N.b2 * (N.h2 * -N.a0 - N.h0 * -N.a2)))
-    (hδ_of : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      N.t * -N.a2 ≠ N.s * -N.b2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
-        0 < 1 - N.b0 - (-N.a0 - N.h0) / (1 + -N.a2 - N.h2) * -N.b2)
-    (hCR : CoreRows.CoreRowsN N)
-    (hPV : PerpV.WallPerpVN N)
-    (hBK1 : BranchK1.WallBranchK1N N)
-    (hAK : WallAK.WallAKN N)
-    (hA28 : WallA28.WallA28N N) :
-    WallK1N N := by
-  intro hs1 hq hJ htcse hm1ne
-  exact wallK1_ofT N hN hD ht hMH hA hOS hGN hUU (fun p q r s => hK2S p q r htcse s)
-    (fun p q r s => hSZS p q r htcse s) (fun p q r s => hFar p q r htcse s)
-    (fun p q r s => hδ_of p q r htcse s) (fun p q r s => hCR p q r htcse s)
-    (fun p q r s => hPV p q r htcse s) (fun p q r s => hBK1 p q r htcse s)
-    (fun p q r s => hAK p q r htcse s) (fun p q r s => hA28 p q r htcse s) hs1 hq hJ hm1ne
 
 end Minimality.H29.WallK1Wrap

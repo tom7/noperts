@@ -1,6 +1,6 @@
 module
 
-public import Mathlib
+public import MathlibSubset
 public import MinimalityExtra
 public import Minimality.Generic.PV.FaceCircle
 

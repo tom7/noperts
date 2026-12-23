@@ -1,7 +1,7 @@
 module
 
 public import Minimality.Type29.TwoMaskII
-public import Minimality.Type29.CapSandwich
+public import Minimality.Q45B2View
 public import Minimality.Type29.CapSegmentScreen
 public import Minimality.Oct9Par
 public import Minimality.CornerHomothety
@@ -637,10 +637,6 @@ theorem not_cells_of_genResid (N : NF29 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hO
     · exact hs _ _ _ h
     · exact hl _ _ _ h
     · exact hl _ _ _ h
-
-theorem Chamber29Remaining.ob6 {N : NF29 x} (h : Chamber29Remaining N) : OB6 x := by
-  have h23 : Hole29R23 x N := h.2.1.1.1.1.1.1
-  exact (hole29_of_hole29R7 h23.1.1.1.1.1.1.1.1.1.1.1.1.1).2.2.1
 
 /-! ### Root Prop (proposed) -/
 

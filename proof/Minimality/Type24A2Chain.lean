@@ -1,8 +1,12 @@
 module
 
-public import Minimality.Type24A2Lam
-public import Minimality.Type24BSharp
-public import Mathlib
+public import Minimality.SilS0XC
+public import Minimality.M4Type24
+public import MathlibSubset
+public import Minimality.LevelCorner
+public import Minimality.M4dType24
+public import Minimality.Type29.GA
+public import Minimality.Type29.TSAT.TRule
 
 @[expose] public section
 
@@ -29,8 +33,7 @@ open Finset
 namespace Minimality.T24.A20
 
 open Minimality Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT Minimality.T24.RCell
-  Minimality.LexCell Minimality.Split Minimality.T24.M4 Minimality.T24.A7 Minimality.T24.A10
-  Minimality.T24.A8 Minimality.T24.Q24 Minimality.T24 Minimality.T24.A15
+  Minimality.LexCell Minimality.Split Minimality.T24.M4 Minimality.T24.A7 Minimality.T24.A10 Minimality.T24
 
 /-- **1. `F236` syzygy**: `(om3 + 1) w63 + t3 u27 = mu* u07` with `w63 = x 3 - x 6`. -/
 theorem w63_syzygy {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :

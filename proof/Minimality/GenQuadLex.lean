@@ -121,21 +121,4 @@ theorem frontOf_lex {p q r s v b d1 d2 : ℝ³} (h : FrontOf p q r s v)
 
 /-! ### Lexicographic sign conditions and the tilt `b + ε d1` -/
 
-/-- `0 < A + ε B` for the small tilts `ε > 0`: `A > 0`, or `A = 0` and `B > 0`. -/
-def Pos2 (A B : ℝ) : Prop := 0 < A ∨ (A = 0 ∧ 0 < B)
-
-theorem ev_pos {A B : ℝ} (h : Pos2 A B) : ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < A + ε * B := by
-  rcases h with hA | ⟨hA, hB⟩
-  · have hc : ContinuousAt (fun ε : ℝ => A + ε * B) 0 := by fun_prop
-    have : ∀ᶠ ε in 𝓝 (0 : ℝ), 0 < A + ε * B :=
-      hc.eventually (lt_mem_nhds (show 0 < A + 0 * B by simpa using hA))
-    exact this.filter_mono nhdsWithin_le_nhds
-  · filter_upwards [eventually_mem_nhdsWithin] with ε hε
-    have : 0 < ε := hε
-    rw [hA]; positivity
-
-theorem det3_tilt (u w b d : ℝ³) (ε : ℝ) :
-    Split.det3 u w (b + ε • d) = Split.det3 u w b + ε * Split.det3 u w d := by
-  simp only [Split.det3, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]; ring
-
 end Minimality.GenQuad

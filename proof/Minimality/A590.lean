@@ -17,7 +17,7 @@ namespace Minimality.A590
 
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.T24 Minimality.T24.SAT Minimality.FootView126
-  Minimality.FootView025 Minimality.LC126Red Minimality.TailK2Close Minimality.T24.ResidueRows
+  Minimality.FootView025 Minimality.TailK2Close Minimality.T24.ResidueRows
   Minimality.T24.TailCerts Minimality.TailR0Cells Minimality.H24K.SAT Minimality.Frame Minimality.CoverOB1
   Minimality.T24.Corner Minimality.T24.Sym Minimality.C2Tie Minimality.A583
   Minimality.FootView012b Minimality.A586 Minimality.FootView012 Minimality.ChainAssembly

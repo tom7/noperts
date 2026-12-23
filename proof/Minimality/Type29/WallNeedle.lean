@@ -1,10 +1,8 @@
 module
 
-public import Minimality.Type29.CoreRows
-public import Minimality.Type29.WallA185
-public import Minimality.Type29.WallBox
-public import Minimality.Type29.BranchK1
+public import MathlibSubset
 public import Minimality.NeedleBox
+public import Minimality.Type29.Transport
 
 /-!
 # Type 29: Parametric needle region `WallNeedleN` (Astra `A191`, `HT492a` retarget)
@@ -27,7 +25,7 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
 open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
-open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.ArcView
+open Minimality.H29.RimCerts
 open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.RimH Minimality.EdgeTie
 open Minimality.H29.Transport Minimality.SVC Minimality.SVCC Minimality.LexCell
 
@@ -39,45 +37,8 @@ noncomputable def g_of (c k : ℝ) : ℝ := 1 + c - k
 noncomputable def f_of (c k : ℝ) : ℝ := 1 / g_of c k
 noncomputable def l_of (c k : ℝ) : ℝ := 1 - f_of c k
 noncomputable def m_of (a h c k : ℝ) : ℝ := (a - h) / g_of c k
-noncomputable def M_of (a h c k : ℝ) : ℝ := m_of a h c k / h
 noncomputable def S_of (c k s : ℝ) : ℝ := s / g_of c k
-noncomputable def σ_of (c k s : ℝ) : ℝ := S_of c k s - f_of c k
 noncomputable def δ_of (a b h c e k : ℝ) : ℝ := 1 - b - m_of a h c k * e
-noncomputable def J_of (c e k s t : ℝ) : ℝ := t - σ_of c k s * e
-
-noncomputable def B0_of (a b c e k : ℝ) : ℝ := b / a + e * f_of c k
-noncomputable def xm_of (a h c e k s t : ℝ) : ℝ :=
-  J_of c e k s t / (M_of a h c k - σ_of c k s)
-noncomputable def xp_of (a b c e k s t : ℝ) : ℝ :=
-  (B0_of a b c e k - J_of c e k s t) / S_of c k s
-noncomputable def wp_of (a b h c e k : ℝ) : ℝ :=
-  B0_of a b c e k / (1 + f_of c k / M_of a h c k)
-
-noncomputable def d0_of (a b c k s : ℝ) : ℝ := (1 - b / a) / S_of c k s
-noncomputable def τ_of (a b h c e k s : ℝ) : ℝ :=
-  wp_of a b h c e k / d0_of a b c k s
-
-noncomputable def α_of (k : ℝ) : ℝ := if 1 ≤ k then k else 2 * k - 1
-noncomputable def β_of (k : ℝ) : ℝ := if 1 ≤ k then 0 else k * (1 - k)
-noncomputable def C1_den (a h c k : ℝ) : ℝ :=
-  1 - β_of k * M_of a h c k * f_of c k
-noncomputable def C1_of (a b h c e k s : ℝ) : ℝ :=
-  (α_of k + β_of k * (M_of a h c k - f_of c k) +
-    (α_of k ^ 2 / 4 + β_of k) * τ_of a b h c e k s) / C1_den a h c k
-noncomputable def C2_of (a b h c e k s : ℝ) : ℝ :=
-  1 / σ_of c k s + τ_of a b h c e k s / (4 * σ_of c k s ^ 2)
-noncomputable def C_of (a b h c e k s : ℝ) : ℝ :=
-  if 0 < C1_den a h c k then min (C1_of a b h c e k s) (C2_of a b h c e k s)
-  else C2_of a b h c e k s
-
-noncomputable def χ_of (a b h c e k s t : ℝ) : ℝ :=
-  max (e - xm_of a h c e k s t) 0 *
-    max (k - l_of c k / M_of a h c k - e * f_of c k / wp_of a b h c e k) 0 /
-    d0_of a b c k s
-noncomputable def ym_of (a b h c e k s : ℝ) : ℝ := 1 / C_of a b h c e k s
-noncomputable def yp_of (a b h c e k s t : ℝ) : ℝ :=
-  let χ := χ_of a b h c e k s t
-  if χ < k then min (M_of a h c k) (l_of c k / (k - χ)) else M_of a h c k
 
 /-- The seven `I_i(x, w, y)` evaluations for `i : Fin 7` (`A191` §2b). -/
 noncomputable def Ival (a b h c e k s t lam x w y : ℝ) (i : Fin 7) : ℝ :=
@@ -99,20 +60,6 @@ noncomputable def Δ_of (a b h c e k s t lam x w y : ℝ) : ℝ :=
 
 /-! ## Step 2: `NeedlePhi` (18), inner length bound (15), outer bounds (16)–(17),
     and `boxApplies_of_needle_gram` -/
-
-/-- The six evaluation corners `(x, w, y)` for `(15)`: `{T₁, T₂, T₃} × {y₋, y₊}`. -/
-noncomputable def corner (a b h c e k s t : ℝ) (idx : Fin 6) : ℝ × ℝ × ℝ :=
-  let M := M_of a h c k; let σ := σ_of c k s; let J := J_of c e k s t
-  let xm := xm_of a h c e k s t; let xp := xp_of a b c e k s t
-  let wp := wp_of a b h c e k
-  let ym := ym_of a b h c e k s; let yp := yp_of a b h c e k s t
-  match idx with
-  | 0 => (xm, M * xm, ym)
-  | 1 => (xm, M * xm, yp)
-  | 2 => (xp, J + σ * xp, ym)
-  | 3 => (xp, J + σ * xp, yp)
-  | 4 => (wp / M, wp, ym)
-  | 5 => (wp / M, wp, yp)
 
 set_option maxHeartbeats 400000 in
 /-- **Generalized parametric `boxApplies_of_needle_gram`**:

@@ -45,7 +45,7 @@ theorem h1_core {zv zm zf zgf zgv zw s : ℝ} (hs0 : 0 < s) (hs1 : s < 1)
     rcases not_and_or.mp hNw with hA | hB
     · push Not at hA
       exfalso
-      rcases hNv.1 with h | h | h | h <;> linarith [hA.1, hA.2.1, hA.2.2.1, hA.2.2.2]
+      rcases hNv.1 with h | h | h | h <;> linarith only [hA.1, hA.2.1, hA.2.2.1, hA.2.2.2, h, hw]
     · push Not at hB
       have h1 : zf ≠ zgf := fun e => absurd (@hinj 2 3 e) (by decide)
       have h2 : zgv ≠ zgf := fun e => absurd (@hinj 4 3 e) (by decide)
@@ -54,7 +54,7 @@ theorem h1_core {zv zm zf zgf zgv zw s : ℝ} (hs0 : 0 < s) (hs1 : s < 1)
   -- `m` is not below both `v` and `f`
   have hval : ¬ (zm < zv ∧ zm < zf) := by
     rintro ⟨h1, h2⟩
-    nlinarith [mul_pos hs0 (sub_pos.mpr h2), mul_pos (sub_pos.mpr hs1) (sub_pos.mpr h1)]
+    linarith only [mul_pos hs0 (sub_pos.mpr h2), mul_pos (sub_pos.mpr hs1) (sub_pos.mpr h1), hchord]
   obtain ⟨i, j, hij, hi, hj⟩ := h2
   obtain ⟨b0, b1, b2, b3, b4⟩ := zmod5_add_one
   obtain ⟨c0, c1, c2, c3, c4⟩ := zmod5_sub_one
@@ -64,14 +64,14 @@ theorem h1_core {zv zm zf zgf zgv zw s : ℝ} (hs0 : 0 < s) (hs1 : s < 1)
     quint_4] at hi hj <;>
   first
   | exact absurd rfl hij
-  | (exfalso; linarith [hi.1, hi.2, hj.1, hj.2])
-  | (exfalso; apply hval; constructor <;> linarith [hi.1, hi.2, hj.1, hj.2])
-  | (refine ⟨by linarith [hi.1, hi.2, hj.1, hj.2], by linarith [hi.1, hi.2, hj.1, hj.2], ?_, ?_⟩ <;>
-      rcases hNv.2 with h | h | h | h <;> linarith [hi.1, hi.2, hj.1, hj.2])
+  | (exfalso; linarith only [hi.1, hi.2, hj.1, hj.2, hK1])
+  | (exfalso; apply hval; constructor <;> linarith only [hi.1, hi.2, hj.1, hj.2])
+  | (refine ⟨by linarith only [hi.1, hi.2, hj.1, hj.2], by linarith only [hi.1, hi.2, hj.1, hj.2], ?_, ?_⟩ <;>
+      rcases hNv.2 with h | h | h | h <;> linarith only [hi.1, hi.2, hj.1, hj.2, h, hK1, hK2])
   | (exfalso
      have hfv : zf < zv := by
-       rcases hNv.2 with h | h | h | h <;> linarith [hi.1, hi.2, hj.1, hj.2]
-     nlinarith [mul_pos (sub_pos.mpr hs1) (sub_pos.mpr hfv), hi.1, hi.2, hj.1, hj.2])
+       rcases hNv.2 with h | h | h | h <;> linarith only [hi.1, hi.2, hj.1, hj.2, h, hK1, hK2]
+     linarith only [mul_pos (sub_pos.mpr hs1) (sub_pos.mpr hfv), hi.1, hi.2, hj.1, hj.2, hchord])
 
 /-- **(H2) and `D(v) > 0 > D(f)` from (H4)** (Theorem 22.8, in A.10's coordinates; no face
 through `m, f, g_f`): `m` above the chord (`t_m > 0 > t_f`, `0 < s_m < s_f`) and (H4)
@@ -84,28 +84,28 @@ theorem rd_coords' {sm tm sf tf s1 t1 s2 t2 lam mu : ℝ}
     (hct : lam * tf = t1 + mu * (t2 - t1)) :
     (tf - tm) * (s2 - s1) < (t2 - t1) * (sf - sm) ∧ 0 < s1 * t2 - s2 * t1 ∧
       (s2 - s1) * (tf - t1) < (t2 - t1) * (sf - s1) := by
-  have hsf : 0 < sf := by linarith
+  have hsf : 0 < sf := by linarith only [hmf, hsm]
   refine ⟨?_, ?_, ?_⟩
   · have key : sf * ((tf - tm) * (s2 - s1) - (t2 - t1) * (sf - sm)) =
         (sf - sm) * (tf * (s2 - s1) - sf * (t2 - t1)) + (s2 - s1) * (sm * tf - sf * tm) := by
       ring
     have e1 : (sf - sm) * (tf * (s2 - s1) - sf * (t2 - t1)) < 0 :=
-      mul_neg_of_pos_of_neg (by linarith) (by linarith)
+      mul_neg_of_pos_of_neg (by linarith only [hmf]) (by linarith only [hH4])
     have e3 : sm * tf - sf * tm < 0 := by
       have := mul_pos hsm (neg_pos.mpr htf)
       have := mul_pos hsf htm
       nlinarith
-    have e2 : (s2 - s1) * (sm * tf - sf * tm) < 0 := mul_neg_of_pos_of_neg (by linarith) e3
-    have : sf * ((tf - tm) * (s2 - s1) - (t2 - t1) * (sf - sm)) < 0 := by rw [key]; linarith
+    have e2 : (s2 - s1) * (sm * tf - sf * tm) < 0 := mul_neg_of_pos_of_neg (by linarith only [h12]) e3
+    have : sf * ((tf - tm) * (s2 - s1) - (t2 - t1) * (sf - sm)) < 0 := by rw [key]; linarith only [e1, e2]
     have := neg_of_mul_neg_right this hsf.le
-    linarith
+    linarith only [this]
   · have : s1 * t2 - s2 * t1 = lam * (sf * (t2 - t1) - tf * (s2 - s1)) := by
       linear_combination (s2 - s1) * hct - (t2 - t1) * hcs
-    rw [this]; exact mul_pos hl0 (by linarith)
+    rw [this]; exact mul_pos hl0 (by linarith only [hH4])
   · have : (t2 - t1) * (sf - s1) - (s2 - s1) * (tf - t1) =
         (1 - lam) * (sf * (t2 - t1) - tf * (s2 - s1)) := by
       linear_combination (t2 - t1) * hcs - (s2 - s1) * hct
-    nlinarith [mul_pos (sub_pos.mpr hl1) (show 0 < sf * (t2 - t1) - tf * (s2 - s1) by linarith)]
+    linarith only [mul_pos (sub_pos.mpr hl1) (show 0 < sf * (t2 - t1) - tf * (s2 - s1) by linarith), hH4, this]
 
 set_option maxHeartbeats 1000000 in
 /-- **A.10's conditions from Theorem 22.8's hypotheses.**  `m = v + s (f − v) + δ (v − w)`
@@ -177,7 +177,7 @@ theorem rdRim_of_H {v m f gf gv w : ℝ³} {s δ : ℝ}
     have hpos : 0 < L * L * (⟪f - v, S⟫ * (⟪gv - v, N⟫ * ⟪gv - v, N⟫)) :=
       mul_pos (mul_pos hL hL) (mul_pos hfS (mul_pos_of_neg_of_neg hgvN hgvN))
     have := pos_of_mul_pos_right horient hpos.le
-    linarith
+    linarith only [this]
   -- (H4) from Lemma E
   have hpt : ∀ a b c a' b' c' a'' b'' c'' : ℝ, det3 (pt a b c) (pt a' b' c') (pt a'' b'' c'') =
       (b * c' - c * b') * a'' + (c * a' - a * c') * b'' + (a * b' - b * a') * c'' := by
@@ -210,27 +210,27 @@ theorem rdRim_of_H {v m f gf gv w : ℝ³} {s δ : ℝ}
     rw [e, hεε, one_mul] at hE
     have hn2 : 0 < n0 * n0 := mul_pos_of_neg_of_neg hgvN hgvN
     have hXX : X * (X - L * (⟪gf - v, S⟫ - ⟪gv - v, S⟫)) < 0 := neg_of_mul_neg_right hE hn2.le
-    have hLs : 0 < L * (⟪gf - v, S⟫ - ⟪gv - v, S⟫) := mul_pos hL (by linarith)
+    have hLs : 0 < L * (⟪gf - v, S⟫ - ⟪gv - v, S⟫) := mul_pos hL (by linarith only [h12])
     by_contra hcon
     push Not at hcon
-    have hX0 : X ≤ 0 := by rw [hX]; linarith
-    nlinarith
+    have hX0 : X ≤ 0 := by rw [hX]; linarith only [hcon]
+    nlinarith only [hLs, hXX, hcon, hs0, hs1]
   -- the foot of the double normal
   have hDv : v + lam • (f - v) - (gv + mu • (gf - gv)) =
       lam • (f - v) - (gv - v) - mu • ((gf - v) - (gv - v)) := by module
   have hct : lam * ⟪f - v, T⟫ = ⟪gv - v, T⟫ + mu * (⟪gf - v, T⟫ - ⟪gv - v, T⟫) := by
     have := inner_foot hDv T
     rw [hTX, hD1, mul_zero] at this
-    linarith
+    linarith only [this]
   have hcs : lam * ⟪f - v, S⟫ = ⟪gv - v, S⟫ + mu * (⟪gf - v, S⟫ - ⟪gv - v, S⟫) := by
     have hpar2 := hF.inner_eq (v + lam • (f - v) - (gv + mu • (gf - gv))) (f - v)
     rw [hD2, νf, mul_zero, add_zero, hTX, hD1, mul_zero, zero_mul, add_zero] at hpar2
     have h0 : ⟪v + lam • (f - v) - (gv + mu • (gf - gv)), S⟫ = 0 :=
       (mul_eq_zero.mp hpar2.symm).resolve_right hfS.ne'
     rw [inner_foot hDv S] at h0
-    linarith
+    linarith only [h0]
   have hsmf : ⟪m - v, S⟫ < ⟪f - v, S⟫ := by
-    rw [smv]; have := mul_lt_mul_of_pos_right hs1 hfS; linarith
+    rw [smv]; have := mul_lt_mul_of_pos_right hs1 hfS; linarith only [this]
   have hsm0 : 0 < ⟪m - v, S⟫ := by rw [smv]; exact mul_pos hs0 hfS
   obtain ⟨H2, Dv, Df⟩ := rd_coords' (sm := ⟪m - v, S⟫) (tm := ⟪m - v, T⟫) (sf := ⟪f - v, S⟫)
     (tf := ⟪f - v, T⟫) (s1 := ⟪gv - v, S⟫) (t1 := ⟪gv - v, T⟫) (s2 := ⟪gf - v, S⟫)

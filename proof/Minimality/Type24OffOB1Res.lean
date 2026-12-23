@@ -1,11 +1,10 @@
 module
 
-public import Minimality.Type24OffOB1
-public import Minimality.Q45
-public import Minimality.Q45J0Edge
-public import Minimality.Q45J0Tilt
+public import MathlibSubset
 public import Minimality.Q45B2View
 public import Minimality.Q45W4View
+public import Minimality.Type24HoleStatement
+public import Minimality.Type24Wlog
 
 @[expose] public section
 

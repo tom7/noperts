@@ -85,40 +85,6 @@ private theorem n7_v012_eq {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     F.inner_sub 7 0 1, F.inner_sub 7 2 1, f7_01 F, F.zero 7 2 (by decide)]
   ring
 
-private theorem n4_v012_eq {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    ⟪F.N 4, V012 x⟫ =
-      (-F.f 4 (x 1)) * ((Gm x 1 1 - Gm x 0 1) - omega4 x * (Gm x 0 0 - Gm x 0 1)) := by
-  rw [V012_eq, inner_add_right, real_inner_smul_right, real_inner_smul_right,
-    F.inner_sub 4 0 1, F.inner_sub 4 2 1, f4_21 F, F.zero 4 0 (by decide)]
-  ring
-
-private theorem yf_pi24_swap {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (u v : Fin 7) (huv : (x ∘ pi24) u = x v) :
-    Yf (x ∘ pi24) u 0 = Yf x v 0 ∧ Yf (x ∘ pi24) u 1 = Yf x v 2 ∧
-      Yf (x ∘ pi24) u 2 = Yf x v 1 := by
-  have hE := frameE_det_ne_of_fac F
-  have hE' := frameE_det_ne_of_fac (sym24 F)
-  have hu' := frame_eq (x ∘ pi24) 1 0 2 6 hE' u
-  have hv := frame_eq x 1 0 2 6 hE v
-  have hemb : emb (frameE (x ∘ pi24) 1 0 2 6) (Yf (x ∘ pi24) u) = emb (frameE x 1 0 2 6) (Yf x v) := by
-    have h1x : (x ∘ pi24) 1 = x 1 := rfl
-    rw [huv, h1x] at hu'
-    exact add_left_cancel (hu'.symm.trans hv)
-  have hmul : Matrix.mulVec (frameE (x ∘ pi24) 1 0 2 6) (Yf (x ∘ pi24) u) =
-      Matrix.mulVec (frameE x 1 0 2 6) (Yf x v) := congrArg WithLp.ofLp hemb
-  let z : Fin 3 → ℝ := ![Yf (x ∘ pi24) u 0, Yf (x ∘ pi24) u 2, Yf (x ∘ pi24) u 1]
-  have hz : Matrix.mulVec (frameE x 1 0 2 6) z =
-      Matrix.mulVec (frameE (x ∘ pi24) 1 0 2 6) (Yf (x ∘ pi24) u) := by
-    ext i
-    simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_three, frameE, Matrix.of_apply,
-      Function.comp_apply, pi24, z, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two]
-    fin_cases i <;> simp [Matrix.vecHead, Matrix.vecTail] <;> ring
-  have hzu : z = Yf x v := by
-    have hu : IsUnit (frameE x 1 0 2 6).det := isUnit_iff_ne_zero.2 hE
-    have hinv := congrArg (Matrix.mulVec (frameE x 1 0 2 6)⁻¹) (hz.trans hmul)
-    simpa [Matrix.mulVec_mulVec, Matrix.nonsing_inv_mul _ hu, Matrix.one_mulVec] using hinv
-  exact ⟨congrFun hzu 0, congrFun hzu 2, congrFun hzu 1⟩
-
 private theorem boxL2_lt_omega3 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hL2 : BoxL2 x F) :
     omega3 x * (Gm x 1 1 - Gm x 0 1) < Gm x 0 0 - Gm x 0 1 := by
@@ -203,123 +169,6 @@ theorem a341_id_h34 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (
     exact (mul_neg_iff.mp hprod).resolve_right (fun ⟨h, _⟩ => by linarith) |>.2
   exact mul_pos_of_neg_of_neg (neg_lt_zero.mpr ht) hneg
 
-/-- **`[A341 G1]`:** `c > 1` (`1 < Yf x 4 2`) strictly in the `m7`/`m3` class! -/
-theorem a341_g1_c_gt_one {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (ht : 0 < t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hbq : Yf x 4 1 ≤ Yf x 3 1) (hO : OB1 x)
-    (hf4 : 0 < ⟪F.N 4, V012 x⟫) (hf8 : ⟪F.N 8, V012 x⟫ < 0)
-    (hh32 : h012 x 3 < 1) (hh34 : h012 x 3 < h012 x 4) :
-    1 < Yf x 4 2 := by
-  by_contra hc_le
-  push Not at hc_le
-  obtain ⟨_hA, hB, hM22, hmu⟩ := v012_pos_of_ob1 F hO
-  have hMpos : 0 < M22_012 x := by rw [M22_012_eq]; exact hM22
-  have hMne : M22_012 x ≠ 0 := hMpos.ne'
-  have hmu_nn : 0 ≤ mu012 x := by rw [mu012_eq]; exact hmu
-  have hb_pos : 0 < Yf x 4 1 := ViewA.b4_pos F
-  have hr_pos : 0 < Yf x 3 2 := by
-    have hE := frameE_det_ne_of_fac F
-    have hob := frameY_eq_obl hE 3
-    rw [show Yf x 3 2 = oblX6 x 3 by simp [Yf, hob]]
-    exact (Minimality.T24.M4.type24OfFac F).X6_pos (v := 3) (by decide)
-  -- Step 1: `b * (1 - r) > q * (1 - c)` from `hf4`, `hf8`, `c <= 1`, and `F.f 4 (x 3) < 0`
-  have hk4 : 0 < -F.f 4 (x 1) := neg_pos.mpr (F.neg 4 1 (by decide))
-  have hAB_pos : 0 < (Gm x 1 1 - Gm x 0 1) - omega4 x * (Gm x 0 0 - Gm x 0 1) := by
-    rw [n4_v012_eq F] at hf4
-    exact pos_of_mul_pos_right hf4 hk4.le
-  have hV_decomp : V012 x = (Gm x 0 0 - Gm x 0 1) • ViewA.uViewA x +
-      ((Gm x 1 1 - Gm x 0 1) - omega4 x * (Gm x 0 0 - Gm x 0 1)) • (x 0 - x 1) := by
-    rw [V012_eq, ViewA.uViewA]
-    ext k; simp only [PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]; ring
-  have h80 : F.f 8 (x 0) < 0 := F.neg 8 0 (by decide)
-  have h83 : F.f 8 (x 3) = 0 := F.zero 8 3 (by decide)
-  have h84 : F.f 8 (x 4) = 0 := F.zero 8 4 (by decide)
-  have h86 : F.f 8 (x 6) = 0 := F.zero 8 6 (by decide)
-  have he83 := f_expand' F 8 3
-  have he84 := f_expand' F 8 4
-  rw [h83, h86] at he83
-  rw [h84, h86] at he84
-  have hN8_uA : Yf x 4 1 * ⟪F.N 8, ViewA.uViewA x⟫ = (Yf x 4 2 - 1) * F.f 8 (x 0) := by
-    rw [ViewA.uA_inner F 8]
-    have ho4 : omega4 x * Yf x 4 1 = Yf x 4 0 + Yf x 4 2 - 1 := ViewA.omega4_mul_b F
-    linear_combination (F.f 8 (x 0) - F.f 8 (x 1)) * ho4 - he84
-  have hu0_neg : F.f 8 (x 0) - F.f 8 (x 1) < 0 := by
-    have hmul : Yf x 4 1 * ⟪F.N 8, V012 x⟫ =
-        (Gm x 0 0 - Gm x 0 1) * ((Yf x 4 2 - 1) * F.f 8 (x 0)) +
-        ((Gm x 1 1 - Gm x 0 1) - omega4 x * (Gm x 0 0 - Gm x 0 1)) *
-          (Yf x 4 1 * (F.f 8 (x 0) - F.f 8 (x 1))) := by
-      rw [hV_decomp, inner_add_right, real_inner_smul_right, real_inner_smul_right, F.inner_sub 8 0 1]
-      linear_combination (Gm x 0 0 - Gm x 0 1) * hN8_uA
-    have hneg : Yf x 4 1 * ⟪F.N 8, V012 x⟫ < 0 := mul_neg_of_pos_of_neg hb_pos hf8
-    have hnn : 0 ≤ (Gm x 0 0 - Gm x 0 1) * ((Yf x 4 2 - 1) * F.f 8 (x 0)) :=
-      mul_nonneg hB.le (mul_nonneg_of_nonpos_of_nonpos (by linarith) h80.le)
-    have hterm : ((Gm x 1 1 - Gm x 0 1) - omega4 x * (Gm x 0 0 - Gm x 0 1)) *
-        (Yf x 4 1 * (F.f 8 (x 0) - F.f 8 (x 1))) < 0 := by linarith
-    have hprod : Yf x 4 1 * (F.f 8 (x 0) - F.f 8 (x 1)) < 0 :=
-      (mul_neg_iff.mp hterm).resolve_right (fun ⟨h, _⟩ => by linarith) |>.2
-    exact (mul_neg_iff.mp hprod).resolve_right (fun ⟨h, _⟩ => by linarith) |>.2
-  have h43_neg : Yf x 4 1 * Yf x 3 0 - Yf x 4 0 * Yf x 3 1 <
-      Yf x 3 1 * (Yf x 4 2 - 1) - Yf x 4 1 * (Yf x 3 2 - 1) := by
-    have h43 : F.f 4 (x 3) < 0 := F.neg 4 3 (by decide)
-    have he43 := f_expand' F 4 3
-    have h40 : F.f 4 (x 0) = 0 := F.zero 4 0 (by decide)
-    have h46 : F.f 4 (x 6) = 0 := F.zero 4 6 (by decide)
-    rw [h40, h46] at he43
-    have h42 : F.f 4 (x 2) - F.f 4 (x 1) = -omega4 x * (-F.f 4 (x 1)) := by
-      have he44 := f_expand' F 4 4
-      rw [F.zero 4 4 (by decide), h40, h46] at he44
-      have ho4 : omega4 x * Yf x 4 1 = Yf x 4 0 + Yf x 4 2 - 1 := ViewA.omega4_mul_b F
-      apply mul_left_cancel₀ hb_pos.ne'
-      linear_combination -he44 + (-F.f 4 (x 1)) * ho4
-    rw [h42] at he43
-    have ho4 : omega4 x * Yf x 4 1 = Yf x 4 0 + Yf x 4 2 - 1 := ViewA.omega4_mul_b F
-    have hmul : Yf x 4 1 * F.f 4 (x 3) =
-        (-F.f 4 (x 1)) * (Yf x 4 1 * (Yf x 3 0 + Yf x 3 2 - 1) -
-          Yf x 3 1 * (Yf x 4 0 + Yf x 4 2 - 1)) := by
-      linear_combination Yf x 4 1 * he43 - Yf x 3 1 * (-F.f 4 (x 1)) * ho4
-    have hneg : Yf x 4 1 * (Yf x 3 0 + Yf x 3 2 - 1) - Yf x 3 1 * (Yf x 4 0 + Yf x 4 2 - 1) < 0 := by
-      have hprod : (-F.f 4 (x 1)) * (Yf x 4 1 * (Yf x 3 0 + Yf x 3 2 - 1) -
-          Yf x 3 1 * (Yf x 4 0 + Yf x 4 2 - 1)) < 0 := by
-        rw [← hmul]; exact mul_neg_of_pos_of_neg hb_pos h43
-      exact (mul_neg_iff.mp hprod).resolve_right (fun ⟨h, _⟩ => by linarith) |>.2
-    linarith
-  have hrel : (Yf x 4 1 * Yf x 3 0 - Yf x 4 0 * Yf x 3 1) * (F.f 8 (x 0) - F.f 8 (x 1)) =
-      (Yf x 3 1 * (Yf x 4 2 - 1) - Yf x 4 1 * (Yf x 3 2 - 1)) * (-F.f 8 (x 1)) := by
-    linear_combination -Yf x 4 1 * he83 + Yf x 3 1 * he84
-  have hk8 : 0 < -F.f 8 (x 1) := neg_pos.mpr (F.neg 8 1 (by decide))
-  have hstep1 : 0 < Yf x 3 1 * (Yf x 4 2 - 1) - Yf x 4 1 * (Yf x 3 2 - 1) := by
-    by_contra hle
-    push Not at hle
-    have h1 : (Yf x 3 1 * (Yf x 4 2 - 1) - Yf x 4 1 * (Yf x 3 2 - 1)) * (-F.f 8 (x 1)) ≤ 0 :=
-      mul_nonpos_of_nonpos_of_nonneg hle hk8.le
-    rw [← hrel] at h1
-    have h2 : 0 ≤ Yf x 4 1 * Yf x 3 0 - Yf x 4 0 * Yf x 3 1 :=
-      nonneg_of_mul_nonpos_left h1 hu0_neg
-    linarith
-  -- Step 2: `c - r > 0`
-  have hcr : 0 < Yf x 4 2 - Yf x 3 2 := by
-    have : Yf x 4 1 * (1 - Yf x 3 2) > Yf x 3 1 * (1 - Yf x 4 2) := by linarith
-    have : Yf x 3 1 * (1 - Yf x 4 2) ≥ Yf x 4 1 * (1 - Yf x 4 2) :=
-      mul_le_mul_of_nonneg_right hbq (by linarith)
-    nlinarith
-  -- Step 3: eliminate `mu012 x >= 0` between `h3 < 1` and `h3 < h4`
-  have hh3 := h012_eq F hMne 3
-  have hh4 := h012_eq F hMne 4
-  have hp1 : Yf x 3 0 + Yf x 3 1 - 1 < mu012 x * Yf x 3 2 := by rw [hh3] at hh32; linarith
-  have hp2 : mu012 x * (Yf x 4 2 - Yf x 3 2) < (Yf x 4 0 + Yf x 4 1) - (Yf x 3 0 + Yf x 3 1) := by
-    rw [hh3, hh4] at hh34; linarith
-  have hstep3 : Yf x 4 2 * (Yf x 3 0 + Yf x 3 1 - 1) < Yf x 3 2 * (Yf x 4 0 + Yf x 4 1 - 1) := by
-    have m1 : (Yf x 4 2 - Yf x 3 2) * (Yf x 3 0 + Yf x 3 1 - 1) <
-        (Yf x 4 2 - Yf x 3 2) * (mu012 x * Yf x 3 2) :=
-      mul_lt_mul_of_pos_left hp1 hcr
-    have m2 : Yf x 3 2 * (mu012 x * (Yf x 4 2 - Yf x 3 2)) <
-        Yf x 3 2 * ((Yf x 4 0 + Yf x 4 1) - (Yf x 3 0 + Yf x 3 1)) :=
-      mul_lt_mul_of_pos_left hp2 hr_pos
-    linarith
-  -- Step 4 & 5: contradict `a341_id_h34`
-  have h34_pos := (a341_id_h34 F ht hx3).2
-  linarith
-
 /-! ### 2. A342 (`[BOX-PD]`, `[ID-Z06]`, `[ID-Z02]`) -/
 
 /-- **`[A342 BOX-PD]` (left):** on `BoxL2 ∧ OB1 ∧ CbarIn`, `0 < Gm x 0 0 + omega3 x * Gm x 0 1`. -/
@@ -343,10 +192,5 @@ theorem a342_box_pd_L {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     lt_trans (mul_lt_mul_of_pos_left h2 ho3) h1
   have hpos : 0 < Gm x 0 0 - Gm x 0 1 := by linarith
   nlinarith
-
-private theorem omega34_gt_one {x : Fin 7 → ℝ³} (hC : CbarIn x) : 1 < omega3 x * omega4 x := by
-  have ho3 := hC.1; have ho4 := hC.2.1; have ho5 := hC.2.2.1; have hD := hC.2.2.2
-  dsimp only [Delta24] at hD
-  nlinarith [mul_pos ho3 ho4]
 
 end Minimality.ChainTails13

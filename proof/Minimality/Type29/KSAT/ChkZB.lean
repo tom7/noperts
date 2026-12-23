@@ -1,5 +1,6 @@
 module
 
+public import Minimality.SATBlocks
 public import Minimality.Type29.KSAT.DataZB
 public import Minimality.Type29.KSAT.NfZB
 
@@ -23,10 +24,10 @@ open Minimality.H29.SAT Minimality.H29T.SAT
 def allDZB (n : Nat) : Bool := rowKs unitsZB clausesZB chunksZB n
 
 /-- Chunk 0 of core ZB: all rows pass. -/
-theorem chkZB0 : (rowsZB0.all allDZB) = true := by decide +kernel
+theorem chkZB0 : (rowsZB0.all allDZB) = true := by decide_blocks
 
 /-- Chunk 1 of core ZB: all rows pass. -/
-theorem chkZB1 : (rowsZB1.all allDZB) = true := by decide +kernel
+theorem chkZB1 : (rowsZB1.all allDZB) = true := by decide_blocks
 
 /-- Every row of core ZB passes the check. -/
 theorem allOKZB : ∀ ch ∈ rowsZB, ∀ n ∈ ch, allDZB n = true := by

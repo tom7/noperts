@@ -13,27 +13,19 @@ import Minimality.Type24OffOB1X2T10
 import Minimality.Type16V2Tri
 import Minimality.Type16UW
 import Minimality.SilS0XD
-import Minimality.M4cType24
 import Minimality.M4dType24
 import Minimality.Type29Leaves
 import Minimality.Type29.LeavesA16
-import Minimality.Type29.QPencil
 import Minimality.Type29.SubPencil
 import Minimality.Type29.Single
 import Minimality.Type29.Quad
 import Minimality.GenQuad
 import Minimality.GenQuadCross
-import Minimality.Type29Exact
-import Minimality.Chi29
 import Minimality.M4fType24
 import Minimality.M4hType24
 import Minimality.Type24Quad
 import Minimality.CSLCorner
 import Minimality.Type24TieFighterAxis
-import Minimality.Type24QuadW02
-import Minimality.Type24TieCover
-import Minimality.Type24TieCover2
-import Minimality.Type24TieLex
 import Minimality.Type24TieSigma
 import Minimality.M4iType24
 import Minimality.Type24Regions
@@ -42,135 +34,16 @@ import Minimality.Type24OffOB1K0AsmReg
 import Minimality.Type24OffOB1K0AsmDisp
 import Minimality.Type24OffOB1Res32
 import Minimality.Type24OffOB1Res33
-import Minimality.Type24A1Bridge
 import Minimality.M4jType24
-import Minimality.Type24A1Frame
 import Minimality.Type24ROff
-import Minimality.Type24A2Lam
 import Minimality.Type24A1Tie
-import Minimality.Type24A1E25
 import Minimality.Type24Wlog
 import Minimality.GenQuadLex
 import Minimality.Type24ROffTie
-import Minimality.Type29.T1Pair
-import Minimality.Type29.T1Close
-import Minimality.Type29.T1Escape
-import Minimality.Type29.T1Res
 import Minimality.Type29.CellII42
-import Minimality.Type29.CellII44
 import Minimality.SVCLex
-import Minimality.Type24A1Small
-import Minimality.Type24A2Band
-import Minimality.Type24A1Z54
-import Minimality.Type24A1Closed
-import Minimality.Type24BUstar
-import Minimality.Type24BUstar2
-import Minimality.Type24BCertW26
-import Minimality.Type24BSharp
 import Minimality.Type24A2Chain
-import Minimality.Type08S.C2K5LP
-import Minimality.Type08S.C2K5AG
-import Minimality.Type08S.C2K5AI
-import Minimality.Type08S.C2K5FN
-import Minimality.Type08S.C2K5DL
-import Minimality.Type08S.C2K5DM
-import Minimality.Type08S.C2K5ZD
-import Minimality.Type08S.C2K5ZE
-import Minimality.Type08S.C2K6PZ
-import Minimality.Type08S.C2K6MZ
-import Minimality.Type08S.C2K14P
-import Minimality.Type08S.C2K17GCZ
-import Minimality.Type08S.C2K17HZ
-import Minimality.Type08S.C2K17AZ
-import Minimality.Type08S.C2K19G
-import Minimality.Type08S.C2K19ZA
-import Minimality.Type08S.C2K20E
-import Minimality.Type08S.C2K20ZA
-import Minimality.Type08S.C2K20HI
-import Minimality.Type08S.C2K21ZA
-import Minimality.Type08S.C2K22ZA
-import Minimality.Type08S.C2K25ZA
-import Minimality.Type08S.C2K26ZA
-import Minimality.Type08S.C2K27ZA
-import Minimality.Type08S.C2K28ZA
-import Minimality.Type08S.C2K29ZA
-import Minimality.Type08S.C2K30ZA
-import Minimality.Type08S.C2K31ZA
-import Minimality.Type08S.C2K32ZA
-import Minimality.Type08S.C2K33ZA
-import Minimality.Type08S.C2K34ZA
-import Minimality.Type08S.C2K35ZA
-import Minimality.Type08S.C2K36ZA
-import Minimality.Type08S.C2K37ZA
-import Minimality.Type08S.C2K38ZA
-import Minimality.Type08S.C2K39ZA
-import Minimality.Type08S.C2K40ZA
-import Minimality.Type08S.C2K41ZA
-import Minimality.Type08S.C2K42ZA
-import Minimality.Type08S.C2K43ZA
-import Minimality.Type08S.C2K44ZA
-import Minimality.Type08S.C2K45ZA
-import Minimality.Type08S.C2K46ZA
-import Minimality.Type08S.C2K47ZA
-import Minimality.Generic.CayleyJet
-import Minimality.Type08S.LexGenA
-import Minimality.Type08S.C2K25Tie
 import Minimality.Type16GenA
-import Minimality.Type08S.C2K24B1B
-import Minimality.Type08S.C2K22C1bJ
-import Minimality.Type08S.C2K22X1B
-import Minimality.Type08S.C2K22X2B
-import Minimality.Type08S.C2K22X3B
-import Minimality.Type08S.C2K22T1B
-import Minimality.Type08S.C2K22T2B
-import Minimality.Type08S.C2K18A
-import Minimality.Type08S.C2K18B
-import Minimality.Type08S.C2K18C
-import Minimality.Type08S.C2K18D
-import Minimality.Type08S.C2K18E
-import Minimality.Type08S.C2K17GA1
-import Minimality.Type08S.C2K17GA10
-import Minimality.Type08S.C2K17GA11
-import Minimality.Type08S.C2K17GA2
-import Minimality.Type08S.C2K17GA3
-import Minimality.Type08S.C2K17GA4
-import Minimality.Type08S.C2K17GA5
-import Minimality.Type08S.C2K17GA6
-import Minimality.Type08S.C2K17GA7
-import Minimality.Type08S.C2K17GA8
-import Minimality.Type08S.C2K17GA9
-import Minimality.Type08S.C2K17GB0
-import Minimality.Type08S.C2K17GB1
-import Minimality.Type08S.C2K17GB10
-import Minimality.Type08S.C2K17GB11
-import Minimality.Type08S.C2K17GB12
-import Minimality.Type08S.C2K17GB2
-import Minimality.Type08S.C2K17GB3
-import Minimality.Type08S.C2K17GB4
-import Minimality.Type08S.C2K17GB5
-import Minimality.Type08S.C2K17GB6
-import Minimality.Type08S.C2K17GB7
-import Minimality.Type08S.C2K17GB8
-import Minimality.Type08S.C2K17GB9
-import Minimality.Type08S.C2K17GD1
-import Minimality.Type08S.C2K17GD2A
-import Minimality.Type08S.C2K17GD2B
-import Minimality.Type08S.C2K17GD2C
-import Minimality.Type08S.C2K17GD2D
-import Minimality.Type08S.C2K17GD2E
-import Minimality.Type08S.C2K17GD2F
-import Minimality.Type08S.C2K17GD3A
-import Minimality.Type08S.C2K17GD3B
-import Minimality.Type08S.C2K17GD3C
-import Minimality.Type08S.C2K17GD4A
-import Minimality.Type08S.C2K17GD4B
-import Minimality.Type08S.C2K17GD4C
-import Minimality.Type08S.C2K17GD5A
-import Minimality.Type08S.C2K17GD5B
-import Minimality.Type08S.C2K17GD5C
-import Minimality.Type08S.C2K17GD5D
-import Minimality.Type08S.C2K17F1A
-import Minimality.Type08S.C2K17F2A
 import Minimality.AcuteEdge
 import Minimality.Type16SAT.Main16
 import Minimality.M4Type24
@@ -448,24 +321,19 @@ import Minimality.LevelCorner2
 import Minimality.Type24Kenobi
 import Minimality.SameView
 import Minimality.RimHDN
-import Minimality.PSVC
-import Minimality.Type08S.C2K3C
-import Minimality.Type08S.P2RFinalJ
 import Minimality.ZModLemmas
 import Minimality.Type16
 import Minimality.Type16NF
 import Minimality.Type21SilD
 import Minimality.SilS0XB
 import Minimality.GenericOrthoFrame
-import Minimality.Type29.HoleReduce
 import Minimality.SVCCells
 import Minimality.EdgeViewLink
 import Minimality.Type24W63Radon
 import Minimality.Type24Z0
 import Minimality.Type24SAT.K24.Par2546
-import Mathlib
+import MathlibSubset
 import Minimality.CornerEQCert
-import Minimality.CornerKernel
 import Minimality.RimCellView
 import Minimality.SplitRows
 import Minimality.GenericLeaves
@@ -494,7 +362,6 @@ import Minimality.Prism
 import Minimality.Type24DS
 import Minimality.Type24SAT.K24.Wire24
 import Minimality.EdgePlane
-import Minimality.HiddenCapFree
 import Minimality.Unimodal
 import Minimality.Cell0234
 import Minimality.OctaTools
@@ -512,44 +379,14 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Minimality.Type24C3One
 import Minimality.LevelChord
-import Minimality.Arc016Witness
-import Minimality.Type29.Quad2
-import Minimality.Type29.ExactFront
-import Minimality.Type29.CellII
 import Minimality.Type29.CellII41
-import Minimality.Type29.CellII45
 import Minimality.Type29.CellII46
-import Minimality.Type24SVCCells
-import Minimality.Type24Pieces236
-import Minimality.Type24Sectors236
-import Minimality.Type24J54
-import Minimality.Type24C0125
-import Minimality.Type24M42
-import Minimality.FiveRimApex
-import Minimality.Type24RayQuad
-import Minimality.Type24EPWall
-import Minimality.Type24EPHide
-import Minimality.EdgePlaneRim3
-import Minimality.EdgePlaneRim4Level
-import Minimality.Type24EPQuad
 import Minimality.Type24NoCoplanar
-import Minimality.Type24DeepC
-import Minimality.Type24WCOrder
-import Minimality.Type24T2Cone
 import Minimality.Type24T0Interior
-import Minimality.Type24WallFoot
-import Minimality.EdgePlaneLevel
-import Minimality.Type24RayCT
-import Minimality.Type24FootLex
-import Minimality.Type24A236Cover
 import Minimality.Type24P126Cover
-import Minimality.Type24Wall3Cover
-import Minimality.SupportStep
 import Minimality.Type24A236Regions
 import Minimality.Type24CorePieces7
 import Minimality.Type24CorePieces12
-import Minimality.Type24Fibre236
-import Minimality.Type24OffOB1J0VB
 import Minimality.OB1DualCone
 
 /-!
@@ -594,7 +431,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.isRupert_of_edgeChords_depthSeparated
 #assert_standard_axioms Minimality.tie_core_right
 #assert_standard_axioms Minimality.isRupert_of_tie_right
-#assert_standard_axioms Minimality.isRupert_of_tie_right_neg
 #assert_standard_axioms not_type25_of_isNopert
 #assert_standard_axioms not_type26_of_isNopert
 #assert_standard_axioms Minimality.isRupert_of_facets_edge_chord
@@ -618,24 +454,7 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.type08_lemma6
 #assert_standard_axioms Minimality.type08_lemma7
 #assert_standard_axioms Minimality.type08_t4_not_bad
-#assert_standard_axioms Minimality.isRupert_type08_flatA
-#assert_standard_axioms Minimality.isRupert_type08_flatB
-#assert_standard_axioms Minimality.flat_cross
-#assert_standard_axioms Minimality.not_bad_of_cross
-#assert_standard_axioms Minimality.type08_quad_edge
-#assert_standard_axioms Minimality.flatB_signs
-#assert_standard_axioms Minimality.isRupert_type08_slide_normalized
-#assert_standard_axioms Minimality.isRupert_type08_slide_core
 #assert_standard_axioms Minimality.exists_type08_cap
-#assert_standard_axioms Minimality.t4_kappa_pos
-#assert_standard_axioms Minimality.type08_T_far
-#assert_standard_axioms Minimality.type08_T'_far
-#assert_standard_axioms Minimality.isRupert_kb_four
-#assert_standard_axioms Minimality.isRupert_kd_four
-#assert_standard_axioms Minimality.isRupert_r2pp
-#assert_standard_axioms Minimality.isRupert_r2p
-#assert_standard_axioms Minimality.isRupert_r4pp
-#assert_standard_axioms Minimality.isRupert_r4p
 #assert_standard_axioms Minimality.isRupert_quad_edge_middle_slide
 #assert_standard_axioms Minimality.isRupert_quad_edge_middle_five
 #assert_standard_axioms Minimality.rd_limit_cert
@@ -664,10 +483,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.exists_pairDir_of_hdn'
 #assert_standard_axioms Minimality.eventually_depthSepAt
 #assert_standard_axioms Minimality.isDepthSeparatedPair_of_depthSepAt
-#assert_standard_axioms Minimality.t4d_five_strict
-#assert_standard_axioms Minimality.t4d_slide_of_par
-#assert_standard_axioms Minimality.isRupert_routeT
-#assert_standard_axioms Minimality.isRupert_routeT'
 #assert_standard_axioms Minimality.IsCap21.sigma2
 #assert_standard_axioms Minimality.quadHidden_of_beneath
 #assert_standard_axioms Minimality.inside_line_pos
@@ -747,9 +562,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.WindowChain.cases
 #assert_standard_axioms Minimality.CapRim0.ne_ax
 #assert_standard_axioms Minimality.CapRim0.path
-#assert_standard_axioms Minimality.AcuteSafe.sideSafe
-#assert_standard_axioms Minimality.AcuteSafe.sideSafe'
-#assert_standard_axioms Minimality.DepthSepAt.nbrs
 #assert_standard_axioms Minimality.ChainData.cases
 #assert_standard_axioms Minimality.exists_type21_cap
 #assert_standard_axioms Minimality.cert_type21_capFace
@@ -845,10 +657,7 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Cu13.S2
 #assert_standard_axioms Cu13.S4
 #assert_standard_axioms Minimality.QuadTest'.isRupert_planar
-#assert_standard_axioms Minimality.FrontDiag.not_back
-#assert_standard_axioms Minimality.frontDiag_of_rim
 #assert_standard_axioms Minimality.QuadTestR'.isRupert
-#assert_standard_axioms Minimality.QuadTestR'.frontDiag
 #assert_standard_axioms Minimality.isRupert_type21_limit_facets_codim2
 #assert_standard_axioms Minimality.lemmaE_far21
 #assert_standard_axioms Minimality.isRupert_q5Edge21
@@ -876,7 +685,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.specLevel_of_facet
 #assert_standard_axioms Minimality.tri3Level_of_facet
 #assert_standard_axioms Minimality.hasHorizontalDoubleNormal_of_level_triangle
-#assert_standard_axioms Minimality.Arc.isRupert_of_row_neg
 #assert_standard_axioms Minimality.eventually_noHDNRim_slide
 #assert_standard_axioms Minimality.CaseC18.Frame7.eventually_noHDNRim_slide
 #assert_standard_axioms Minimality.CaseC20.Frame20.tANR'
@@ -956,233 +764,22 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.CaseC18.Frame02.isRupert
 #assert_standard_axioms Minimality.CaseC18.type02_false
 #assert_standard_axioms Minimality.robust_corner_rim_of_MF
-#assert_standard_axioms Minimality.isRupert_of_motionCert
 
 -- C2 (2026-11-01): type 08's residual shrunk by face cells at the edge views a - d, c - d
-#assert_standard_axioms Minimality.Type08Sp.C2.s4TR_hasLexCell
-#assert_standard_axioms Minimality.Type08Sp.C2.s4TpR_hasLexCell
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalJ_imp_K
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK_imp_K2
-#assert_standard_axioms Minimality.Type08Sp.C2.p3Tpii_hasLexCell
-#assert_standard_axioms Minimality.Type08Sp.C2.l2K_hasLexCell
-#assert_standard_axioms Minimality.Type08Sp.C2.k1_hasLexCell
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK2_imp_K3
-#assert_standard_axioms Minimality.Type08Sp.C2.s4TpRK_hasLexCell
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK3_imp_K4
-#assert_standard_axioms Minimality.Type08Sp.C2.tpA1ii_hasLexCell
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK4_imp_K5
-#assert_standard_axioms Minimality.Type08Sp.s4TRK3_hasLexCell
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK5_imp_K6
-#assert_standard_axioms Minimality.Type08Sp.s4TRK4_hasLexCell
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK6_imp_K7
-#assert_standard_axioms Minimality.Type08Sp.tpA1iiK_hasLexCell
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK7_imp_K8
-#assert_standard_axioms Minimality.Type08Sp.tpA1iiK8_hasLexCell
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK8_imp_K9
-#assert_standard_axioms Minimality.Type08Sp.C2.k5e_lt_hasLexCell
-#assert_standard_axioms Minimality.Type08Sp.C2.k5e_gt_hasLexCell
-#assert_standard_axioms Minimality.Type08Sp.C2.k5c_qpc_gt_hasLexCell
-#assert_standard_axioms Minimality.Type08Sp.C2.k5c_qpc_lt_hasLexCell
-#assert_standard_axioms Minimality.Type08Sp.C2.k5c_qtc_lt_hasLexCell
-#assert_standard_axioms Minimality.Type08Sp.C2.k5c_qtc_gt_hasLexCell
-#assert_standard_axioms Minimality.Type08Sp.C2.norm08w_coordsT
-#assert_standard_axioms Minimality.Type08Sp.C2.norm08w_coordsTp
-#assert_standard_axioms Minimality.Type08Sp.C2.planar_a_iff
-#assert_standard_axioms Minimality.Type08Sp.C2.planar_b_iff
-#assert_standard_axioms Minimality.Type08Sp.C2.planar_c_iff
-#assert_standard_axioms Minimality.Type08Sp.C2.k5a_qce2_hasLexCell
-#assert_standard_axioms Minimality.Type08Sp.C2.k5a_core_hasLexCellAt
-#assert_standard_axioms Minimality.Type08Sp.C2.p0_k2_extract
-#assert_standard_axioms Minimality.Type08Sp.C2.p0_k2_par5_empty
-#assert_standard_axioms Minimality.Type08Sp.C2.p0_kb_collpers
-#assert_standard_axioms Minimality.Type08Sp.C2.p0_n2_collpers
-#assert_standard_axioms Minimality.Type08Sp.C2.k5f_A_hasLexCell
-#assert_standard_axioms Minimality.Type08Sp.C2.k5f_B_hasLexCell
-#assert_standard_axioms Minimality.Type08Sp.C2.k5f_C_hasLexCell
-#assert_standard_axioms Minimality.Type08Sp.C2.k5f_E_hasLexCell
-#assert_standard_axioms Minimality.Type08Sp.C2.k5f_qta_hasLexCell
-#assert_standard_axioms Minimality.Type08Sp.C2.k5d_qpa_hasLexCell
-#assert_standard_axioms Minimality.Type08Sp.C2.k5d_qtt_hasLexCell
-#assert_standard_axioms Minimality.Type08Sp.C2.k5d_cell
-#assert_standard_axioms Minimality.Type08Sp.C2.k5d_uni_of_nopair
-#assert_standard_axioms Minimality.Type08Sp.C2.k5z_qta_D_hasLexCell
-#assert_standard_axioms Minimality.Type08Sp.C2.k5z_qta_hasLexCell
-#assert_standard_axioms Minimality.Type08Sp.k5z_resP_split
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK9_imp_K10
-#assert_standard_axioms Minimality.Type08Sp.C2.k5b_qn2_hasLexCell
-#assert_standard_axioms Minimality.Type08Sp.C2.k5b_qceb_hasLexCell
-#assert_standard_axioms Minimality.Type08Sp.k5z_bhyp
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK9_imp_K10'
-#assert_standard_axioms Minimality.Type08Sp.C2.k6p_qce2_final
-#assert_standard_axioms Minimality.Type08Sp.C2.k6p_qceb_final
-#assert_standard_axioms Minimality.Type08Sp.C2.k6p_qn2_final
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK10_imp_K11
-#assert_standard_axioms Minimality.Type08Sp.C2.k6m_qn2
-#assert_standard_axioms Minimality.Type08Sp.C2.k6m_qceb
-#assert_standard_axioms Minimality.Type08Sp.C2.k6m_dn2
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK11_imp_K12
-#assert_standard_axioms Minimality.Type08Sp.C2.k6mh1_left
-#assert_standard_axioms Minimality.Type08Sp.k6t3_TT
-#assert_standard_axioms Minimality.Type08Sp.k6t3_Pa
-#assert_standard_axioms Minimality.Type08Sp.C2.k6t3_Pc
 #assert_standard_axioms Minimality.H21.s0x_lexUni_of_robUni
 #assert_standard_axioms Minimality.H21.s0x_sil_cell_lex
 #assert_standard_axioms Minimality.H21.s0x_seg_rupert
 #assert_standard_axioms Minimality.H21.s0x_lin_rupert
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK12_imp_K14
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK14_imp_K16
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK16_imp_K17C
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK17C_imp_K17B
-#assert_standard_axioms Minimality.Type08Sp.k17f_s17
-#assert_standard_axioms Minimality.Type08Sp.C2.k17f_s11_tc
-#assert_standard_axioms Minimality.Type08Sp.C2.k17f_Pa
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK17B_imp_K17B2
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK17B2_imp_K17G
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK17G_imp_K17H
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK17H_imp_K17I
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK17I_imp_K19
-#assert_standard_axioms Minimality.Type08Sp.C2.k20_s15_corner
-#assert_standard_axioms Minimality.Type08Sp.C2.k20_s14
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK19_imp_K20
-#assert_standard_axioms Minimality.Type08Sp.C2.k20h_h5
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK20_imp_K21
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK21_imp_K22
-#assert_standard_axioms Minimality.Type08Sp.C2.k22c1b_close
-#assert_standard_axioms Minimality.Type08Sp.C2.k22x1_cell
-#assert_standard_axioms Minimality.Type08Sp.C2.k22x2_cell
-#assert_standard_axioms Minimality.Type08Sp.C2.k22x3_cell
-#assert_standard_axioms Minimality.Type08Sp.C2.k22t1_cell
-#assert_standard_axioms Minimality.Type08Sp.C2.k22t2_cell
-#assert_standard_axioms Minimality.Type08Sp.C2.k22c2_close
-#assert_standard_axioms Minimality.Type08Sp.C2.k22c3_cell
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK22_imp_K25
-#assert_standard_axioms Minimality.Type08Sp.C2.k24b1_cell
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK25_imp_K26
-#assert_standard_axioms Minimality.Type08Sp.C2.k22z1_close
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK26_imp_K27
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK27_imp_K28
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK28_imp_K29
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK29_imp_K30
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK30_imp_K31
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK31_imp_K32
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK32_imp_K33
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK33_imp_K34
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK34_imp_K35
-#assert_standard_axioms Minimality.Type08Sp.k35_h5B
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK35_imp_K36
-#assert_standard_axioms Minimality.Type08Sp.k36_kb
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK36_imp_K37
-#assert_standard_axioms Minimality.Type08Sp.k37_boundary
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK37_imp_K38
-#assert_standard_axioms Minimality.Type08Sp.k38_b4
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK38_imp_K39
-#assert_standard_axioms Minimality.Type08Sp.k39_b4
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK39_imp_K40
-#assert_standard_axioms Minimality.Type08Sp.C2.k28b2_R16
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK40_imp_K41
-#assert_standard_axioms Minimality.Type08Sp.k41_sig
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK41_imp_K42
-#assert_standard_axioms Minimality.Type08Sp.k42_sig
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK42_imp_K43
-#assert_standard_axioms Minimality.Type08Sp.k43_sig
-#assert_standard_axioms Minimality.Type08Sp.C2.k41dz_V3a
-#assert_standard_axioms Minimality.Type08Sp.C2.k41dz_V3b
-#assert_standard_axioms Minimality.Type08Sp.C2.k41dz_V3c
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK43_imp_K44
-#assert_standard_axioms Minimality.Type08Sp.k44_sig
-#assert_standard_axioms Minimality.Type08Sp.C2.k43r2_A
-#assert_standard_axioms Minimality.Type08Sp.C2.k43r2_B
-#assert_standard_axioms Minimality.Type08Sp.C2.k43r2_C
-#assert_standard_axioms Minimality.Type08Sp.C2.k43r2_D
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK44_imp_K45
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK45_imp_K46
-#assert_standard_axioms Minimality.Type08Sp.resid08FinalK46_false
 #assert_standard_axioms not_type08_closed
 #assert_standard_axioms not_type24_closed
-#assert_standard_axioms Minimality.Type08Sp.C2.k46_tie_rupert
-#assert_standard_axioms Minimality.Type08Sp.C2.a2mc_all
-#assert_standard_axioms Minimality.isRupert_of_cayleyPolyJet
-#assert_standard_axioms Minimality.Type08Sp.k45_sig
-#assert_standard_axioms Minimality.Type08Sp.C2.k43r2_B0
-#assert_standard_axioms Minimality.Type08Sp.C2.k32h_LpLz
-#assert_standard_axioms Minimality.Type08Sp.C2.k32h_LzLq
-#assert_standard_axioms Minimality.Type08Sp.C2.k24b2m_tieM
-#assert_standard_axioms Minimality.Type08Sp.C2.k28b2_R25
-#assert_standard_axioms Minimality.Type08Sp.C2.k28b2_R24
-#assert_standard_axioms Minimality.Type08Sp.C2.k28b2_R15
-#assert_standard_axioms Minimality.Type08Sp.k32e_b4q
-#assert_standard_axioms Minimality.Type08Sp.k32e_b4E
-#assert_standard_axioms Minimality.Type08Sp.k32e_l2x4
-#assert_standard_axioms Minimality.Type08Sp.k32e_l2x3
-#assert_standard_axioms Minimality.Type08Sp.lexk_cell_frame
-#assert_standard_axioms Minimality.Type08Sp.C2.k24b2_ge
-#assert_standard_axioms Minimality.Type08Sp.C2.k24b2_lt
-#assert_standard_axioms Minimality.Type08Sp.C2.k28b4_Bp0
-#assert_standard_axioms Minimality.Type08Sp.C2.k28b4_Cp0
-#assert_standard_axioms Minimality.Type08Sp.C2.k28b4_Dq0
-#assert_standard_axioms Minimality.Type08Sp.C2.k28b4_Cq0
-#assert_standard_axioms Minimality.Type08Sp.C2.k28b4_Bz0
-#assert_standard_axioms Minimality.Type08Sp.C2.k28b4_Cz0
-#assert_standard_axioms Minimality.Type08Sp.C2.k28b4_Dz0
-#assert_standard_axioms Minimality.Type08Sp.C2.k28b4_B
-#assert_standard_axioms Minimality.Type08Sp.C2.k28b4_C
-#assert_standard_axioms Minimality.Type08Sp.C2.k28b4_D
-#assert_standard_axioms Minimality.Type08Sp.C2.k28b4_E
-#assert_standard_axioms Minimality.Type08Sp.C2.k28h5a0_A'
-#assert_standard_axioms Minimality.Type08Sp.C2.k28b4_A
-#assert_standard_axioms Minimality.Type08Sp.C2.k28l2_A0
-#assert_standard_axioms Minimality.Type08Sp.C2.k28l2_B
-#assert_standard_axioms Minimality.Type08Sp.C2.k28l2_Bp
-#assert_standard_axioms Minimality.Type08Sp.C2.k28h5_A'
-#assert_standard_axioms Minimality.Type08Sp.C2.k28h5rb_hrb
-#assert_standard_axioms Minimality.Type08Sp.C2.k25_tie_cell
-#assert_standard_axioms Minimality.Type08Sp.C2.k25_tie_cell2
 #assert_standard_axioms Minimality.Split.AcuteEdge.ael_euclid
 #assert_standard_axioms Minimality.Split.AcuteEdge.ael_core'_rupert
 #assert_standard_axioms Minimality.H16.SAT.core16One
 #assert_standard_axioms Minimality.H16.SAT.isRupert_type16
 #assert_standard_axioms Minimality.T24.Sym.splitAny24_sym
 #print axioms Minimality.T24.Sym.splitAny24_sym
-#assert_standard_axioms Minimality.T24.A8.splitAny24_of_lex3'
-#assert_standard_axioms Minimality.T24.A8.w26_bound
-#assert_standard_axioms Minimality.T24.A8.lexAny_or_split_E05P5U
-#assert_standard_axioms Minimality.T24.A8.splitAny24_E0416
-#print axioms Minimality.T24.A8.splitAny24_of_lex3'
-#print axioms Minimality.T24.A8.w26_bound
-#print axioms Minimality.T24.A8.lexAny_or_split_E05P5U
-#print axioms Minimality.T24.A8.splitAny24_E0416
-#assert_standard_axioms Minimality.T24.A10.ustar_facings
-#assert_standard_axioms Minimality.T24.A10.splitAny24_Ustar
-#assert_standard_axioms Minimality.T24.A10.u27_bound
-#print axioms Minimality.T24.A10.ustar_facings
-#print axioms Minimality.T24.A10.splitAny24_Ustar
-#print axioms Minimality.T24.A10.u27_bound
 #assert_standard_axioms Minimality.NF29.e023quad
-#assert_standard_axioms Minimality.NF29.f012_u23Q
-#assert_standard_axioms Minimality.NF29.f015_u23Q
-#assert_standard_axioms Minimality.NF29.f023_u23Q
-#assert_standard_axioms Minimality.NF29.f035_u23Q
-#assert_standard_axioms Minimality.NF29.f124_u23Q
-#assert_standard_axioms Minimality.NF29.f1456_u23Q
-#assert_standard_axioms Minimality.NF29.f234_u23Q
-#assert_standard_axioms Minimality.NF29.f346_u23Q
-#assert_standard_axioms Minimality.NF29.f356_u23Q
-#assert_standard_axioms Minimality.NF29.lexAny29_W14
 #print axioms Minimality.NF29.e023quad
-#print axioms Minimality.NF29.f012_u23Q
-#print axioms Minimality.NF29.f015_u23Q
-#print axioms Minimality.NF29.f023_u23Q
-#print axioms Minimality.NF29.f035_u23Q
-#print axioms Minimality.NF29.f124_u23Q
-#print axioms Minimality.NF29.f1456_u23Q
-#print axioms Minimality.NF29.f234_u23Q
-#print axioms Minimality.NF29.f346_u23Q
-#print axioms Minimality.NF29.f356_u23Q
-#print axioms Minimality.NF29.lexAny29_W14
-#assert_standard_axioms Minimality.NF29.u2346_eq
-#assert_standard_axioms Minimality.NF29.lexAny29_U2346
-#print axioms Minimality.NF29.u2346_eq
-#print axioms Minimality.NF29.lexAny29_U2346
 #assert_standard_axioms Minimality.GenQuad.clauses_four
 #assert_standard_axioms Minimality.GenQuad.clauses_five
 #assert_standard_axioms Minimality.GenQuad.clauses_six
@@ -1204,225 +801,42 @@ elab "#assert_standard_axioms " id:ident : command => do
 #print axioms Minimality.GenQuad.lexClause_of_notM
 #print axioms Minimality.GenQuad.robUniLex_of_clauses
 #assert_standard_axioms Minimality.GenQuad.FrontDet.frontOf
-#assert_standard_axioms Minimality.NF29.lexAny29_U023Qx_clauses
-#assert_standard_axioms Minimality.NF29.lexAny29_F012F1456_clauses
 #print axioms Minimality.GenQuad.FrontDet.frontOf
-#print axioms Minimality.NF29.lexAny29_U023Qx_clauses
-#print axioms Minimality.NF29.lexAny29_F012F1456_clauses
-#assert_standard_axioms Minimality.NF29.lexAny29_F015_124_pmp
-#assert_standard_axioms Minimality.NF29.lexAny29_F015_035_ppp
-#assert_standard_axioms Minimality.NF29.lexAny29_F015_035_pmm
-#assert_standard_axioms Minimality.NF29.lexAny29_F015_124_5
-#print axioms Minimality.NF29.lexAny29_F015_124_pmp
-#print axioms Minimality.NF29.lexAny29_F015_035_ppp
-#print axioms Minimality.NF29.lexAny29_F015_035_pmm
-#print axioms Minimality.NF29.lexAny29_F015_124_5
-#assert_standard_axioms Minimality.NF29.split_det3_eq
 #assert_standard_axioms Minimality.GenQuad.lexClause_of_crossOf
 #assert_standard_axioms Minimality.T24.A17.e12_A2
-#assert_standard_axioms Minimality.T24.Q24.lexAny_T26
 #assert_standard_axioms Minimality.CSLCorner.csl_corner
-#assert_standard_axioms Minimality.CSLCorner.csl24
-#assert_standard_axioms Minimality.T24.Q24.lexAny_w02_ppp
-#assert_standard_axioms Minimality.T24.Q24.lexAny_w02_pmm
-#assert_standard_axioms Minimality.T24.Q24.identityI
-#assert_standard_axioms Minimality.T24.Q24.identityT6
-#assert_standard_axioms Minimality.T24.Q24.T_dich
-#assert_standard_axioms Minimality.T24.Q24.T6_strict
-#assert_standard_axioms Minimality.T24.Q24.kill26
-#assert_standard_axioms Minimality.T24.Q24.line13_56
-#assert_standard_axioms Minimality.T24.Q24.line14_36
-#assert_standard_axioms Minimality.T24.Q24.line06_14
-#assert_standard_axioms Minimality.T24.Q24.tieCover_016435
-#print axioms Minimality.T24.Q24.line13_56
-#print axioms Minimality.T24.Q24.line14_36
-#print axioms Minimality.T24.Q24.line06_14
-#print axioms Minimality.T24.Q24.tieCover_016435
-#assert_standard_axioms Minimality.T24.Q24.lexAny_T26_2536
-#assert_standard_axioms Minimality.T24.Q24.kill26_2536
-#assert_standard_axioms Minimality.T24.Q24.facet8_T25
-#assert_standard_axioms Minimality.T24.Q24.facet8_T26
 #assert_standard_axioms Minimality.T24.Q24.a4_le_of_not_half
-#assert_standard_axioms Minimality.T24.Q24.c1_lt_one
 #assert_standard_axioms Minimality.T24.A19.nBC_pos
 #assert_standard_axioms Minimality.T24.A19.nu235c_pos
 #assert_standard_axioms Minimality.T24.A19.nu346b_pos
 #assert_standard_axioms Minimality.T24.A19.e16_sym
 #assert_standard_axioms Minimality.T24.A19.e12_sym
-#print axioms Minimality.T24.Q24.lexAny_w02_ppp
-#print axioms Minimality.T24.Q24.lexAny_w02_pmm
-#assert_standard_axioms Minimality.T24.Reg.hole24R_cases
-#assert_standard_axioms Minimality.T24.Reg.frame_cases
 #assert_standard_axioms Minimality.T24.Reg.resid24_frame_signs
 #assert_standard_axioms Minimality.T24.Reg.q45HalfPred_of_gt
-#assert_standard_axioms Minimality.T24.A1.sigma_le_one_iff
-#assert_standard_axioms Minimality.T24.A1.a5_gt_one_iff_N5
-#assert_standard_axioms Minimality.T24.A1.lam5_pos_of_sigma
-#assert_standard_axioms Minimality.T24.A1.lam5_nonneg_A1
-#assert_standard_axioms Minimality.T24.A1.E05P5U_A1
-#assert_standard_axioms Minimality.T24.A1.E05P5U_A1
-#assert_standard_axioms Minimality.T24.A1.t25_facets
-#assert_standard_axioms Minimality.T24.A1.t25_016
-#assert_standard_axioms Minimality.T24.A1.t26_facets
-#assert_standard_axioms Minimality.T24.A1.t25_tilt_frame
 #assert_standard_axioms Minimality.T24.A19.e12_neg6
 #assert_standard_axioms Minimality.T24.A19.e12_neg6_fo
-#assert_standard_axioms Minimality.T24.A1.frame5_exists
-#assert_standard_axioms Minimality.T24.A1.x6_frame
-#assert_standard_axioms Minimality.T24.A1.x1_frame
-#assert_standard_axioms Minimality.T24.A1.x4_frame
-#assert_standard_axioms Minimality.T24.A1.rim_pair_lemma
-#assert_standard_axioms Minimality.T24.A1.csl24_h16
-#assert_standard_axioms Minimality.T24.A1.csl24_h16_of_region
-#assert_standard_axioms Minimality.T24.A1.bT26_frame_gen
-#assert_standard_axioms Minimality.T24.A1.bT26_frame
-#assert_standard_axioms Minimality.T24.A1.c1_frame_link
-#assert_standard_axioms Minimality.T24.A1.frame_c1_lt_one
-#assert_standard_axioms Minimality.T24.Q24.q4_gt_one_of_facet8
-#assert_standard_axioms Minimality.T24.Q24.lexPos3_N8_T25
-#assert_standard_axioms Minimality.T24.Q24.lexPos3_N8_T26
-#assert_standard_axioms Minimality.T24.Q24.tieCover_0536_le
-#assert_standard_axioms Minimality.T24.Q24.tieCover_01635_le
-#assert_standard_axioms Minimality.T24.Q24.tieCover_0536_2536_le
-#assert_standard_axioms Minimality.T24.Q24.tieCover_01635_2536_le
-#print axioms Minimality.T24.Q24.q4_gt_one_of_facet8
-#print axioms Minimality.T24.Q24.lexPos3_N8_T25
-#print axioms Minimality.T24.Q24.lexPos3_N8_T26
-#print axioms Minimality.T24.Q24.tieCover_0536_le
-#print axioms Minimality.T24.Q24.tieCover_01635_le
-#print axioms Minimality.T24.Q24.tieCover_0536_2536_le
-#print axioms Minimality.T24.Q24.tieCover_01635_2536_le
 #assert_standard_axioms Minimality.T24.A19.rOff_core
 #assert_standard_axioms Minimality.T24.A19.frame1245
 #assert_standard_axioms Minimality.T24.A19.resid24_b1245
 #assert_standard_axioms Minimality.T24.A19.nB_neg_iff
 #assert_standard_axioms Minimality.T24.A19.ob1_comp_pi24
-#assert_standard_axioms Minimality.GenQuad.obtuse_frame
-#assert_standard_axioms Minimality.T24.A20.w02_cminus_empty
-#assert_standard_axioms Minimality.T24.A20.splitAny_w02_ppp_e12
-#assert_standard_axioms Minimality.T24.A20.splitAny_w02_ppp_e36
-#assert_standard_axioms Minimality.T24.A20.splitAny_w02_ppp_e12_tilt
-#assert_standard_axioms Minimality.T24.A20.u27_z_bound
-#assert_standard_axioms Minimality.T24.A1.a4_le_of_hA1
 #assert_standard_axioms Minimality.T24.A1.D45_pos
-#assert_standard_axioms Minimality.T24.A1.t25_det_ne_zero
-#assert_standard_axioms Minimality.T24.A1.csl24_hq_of_frame
-#assert_standard_axioms Minimality.T24.A1.a1_tie_rupert
-#print axioms Minimality.T24.A1.a1_tie_rupert
-#assert_standard_axioms Minimality.T24.A1.e25_dom_0536
-#assert_standard_axioms Minimality.T24.A1.e25_dom_01635
-#assert_standard_axioms Minimality.T24.A1.e25_dom_05346
-#assert_standard_axioms Minimality.T24.A1.e25_dom_016435
-#assert_standard_axioms Minimality.T24.A1.a1_e25
-#print axioms Minimality.T24.A1.a1_e25
-#assert_standard_axioms Minimality.T24.Q24.tieCover_01635_flip_le
-#assert_standard_axioms Minimality.T24.Q24.tieCover_01635_2536_flip_le
-#assert_standard_axioms Minimality.T24.A1.e25_dom_01635_flip
-#assert_standard_axioms Minimality.T24.Reg.hole24R_comp_pi24
-#assert_standard_axioms Minimality.T24.Reg.ba4_to_a
-#assert_standard_axioms Minimality.T24.Reg.cflip_to_brest
 #assert_standard_axioms Minimality.GenQuad.frontOf_lex
-#assert_standard_axioms Minimality.T24.A19.rOff_closed
 #assert_standard_axioms Minimality.T24.A19.tieA_lexAny
 #assert_standard_axioms Minimality.T24.A17.e12_A2_tie
 #assert_standard_axioms Minimality.T24.A19.Tilt.tilt_neg6
-#assert_standard_axioms Minimality.NF29.t1_par
-#assert_standard_axioms Minimality.NF29.V46_depth_t1
-#assert_standard_axioms Minimality.NF29.g35_g45_zero_of_V46
-#assert_standard_axioms Minimality.NF29.W14_depths_t1
-#assert_standard_axioms Minimality.NF29.lexAny29_W14_of_V46
-#assert_standard_axioms Minimality.NF29.v46_fail
-#assert_standard_axioms Minimality.NF29.t1_closed
-#assert_standard_axioms Minimality.NF29.t1_escape
-#assert_standard_axioms Minimality.NF29.t1_closed'
-#assert_standard_axioms Minimality.NF29.t1r_K1b_false
-#assert_standard_axioms Minimality.NF29.lexAny29_F023F356
-#assert_standard_axioms Minimality.SVC.single_view_closure_lex
-#assert_standard_axioms Minimality.T24.A1.f2356_26_of_region
-#assert_standard_axioms Minimality.T24.A1.t26c_of_region
-#assert_standard_axioms Minimality.T24.A1.t26d_of_region
-#assert_standard_axioms Minimality.T24.A1.c13_c63_pos_of_region
-#assert_standard_axioms Minimality.T24.A1.t25_01635b_of_region
-#assert_standard_axioms Minimality.T24.A1.t16_04_of_region
-#assert_standard_axioms Minimality.T24.A1.t16_06_of_region
-#assert_standard_axioms Minimality.T24.A1.t16_07_of_region
-#assert_standard_axioms Minimality.T24.A1.t16_13_of_region
-#assert_standard_axioms Minimality.T24.A1.a1TieSample_of_small
-#assert_standard_axioms Minimality.T24.A1.a1_tie_rupert_small
-#assert_standard_axioms Minimality.T24.A1.hu3_of_region
-#assert_standard_axioms Minimality.T24.A1.a1E25Sample_of_small
-#assert_standard_axioms Minimality.T24.A1.a1_e25_small
-#assert_standard_axioms Minimality.T24.A1.a1_e25_lt_small
-#assert_standard_axioms Minimality.T24.A1.a1_closed
 #assert_standard_axioms Minimality.T24.type24_rupert_or_hole
 #assert_standard_axioms Minimality.T24.A20.pencil236_decomp
 #assert_standard_axioms Minimality.T24.A20.w63_eq_smul_u07
 #assert_standard_axioms Minimality.T24.A20.w63_facings_c3eq1
 #assert_standard_axioms Minimality.T24.A20.one_add_omega3_pos
 #assert_standard_axioms Minimality.T24.A20.one_add_omega4_pos
-#assert_standard_axioms Minimality.T24.A20.w02_u27_noA
-#assert_standard_axioms Minimality.T24.A20.z_core_neg_z3
-#assert_standard_axioms Minimality.T24.A20.w02_neg_false
-#assert_standard_axioms Minimality.GenQuad.obtuse_frame
-#assert_standard_axioms Minimality.T24.A10.ustar_lexAny_of_clauses
-#assert_standard_axioms Minimality.T24.A1.z54_A1
-#assert_standard_axioms Minimality.T24.A1.u07_z40_bound
-#assert_standard_axioms Minimality.T24.A1.u27_z26_bound
-#assert_standard_axioms Minimality.T24.A1.a1_closed
 #assert_standard_axioms Minimality.T24.type24_rupert_or_hole
 #assert_standard_axioms Minimality.T24.A20.pencil236_decomp
 #assert_standard_axioms Minimality.T24.A20.w63_eq_smul_u07
 #assert_standard_axioms Minimality.T24.A20.w63_facings_c3eq1
 #assert_standard_axioms Minimality.T24.A20.one_add_omega3_pos
 #assert_standard_axioms Minimality.T24.A20.one_add_omega4_pos
-#assert_standard_axioms Minimality.T24.A10.ustar_collapse
-#assert_standard_axioms Minimality.T24.A10.ustar_z0_nonpos
-#assert_standard_axioms Minimality.T24.A10.splitAny24_Ustar2
-#assert_standard_axioms Minimality.T24.A10.ustar2_collapse
-#assert_standard_axioms Minimality.T24.A10.nu346_ustar2
-#assert_standard_axioms Minimality.T24.A10.ustar2_facings
-#assert_standard_axioms Minimality.T24.A10.ustar2_z0_nonpos
-#assert_standard_axioms Minimality.T24.Q24.lexPos3_N1_T25
-#assert_standard_axioms Minimality.T24.Q24.lexNeg3_N1_T25
-#assert_standard_axioms Minimality.NF29.qpencil_depth_split
-#assert_standard_axioms Minimality.T24.A10.cert_w26_alg
-#assert_standard_axioms Minimality.T24.A10.cert_w26_geom
-#assert_standard_axioms Minimality.T24.A10.hu3_of_a5
-#assert_standard_axioms Minimality.T24.A10.hu8_of_c3
-#assert_standard_axioms Minimality.T24.A10.ustar_closed_W26
-#assert_standard_axioms Minimality.T24.M4.weak_shadow_of_frontDiag
-#assert_standard_axioms Minimality.T24.M4.u07_facings
-#assert_standard_axioms Minimality.T24.M4.u07_frontDiag
-#assert_standard_axioms Minimality.T24.A10.u27_facings
-#assert_standard_axioms Minimality.T24.Reg.wallA4C_to_wallA5
-#assert_standard_axioms Minimality.T24.Reg.wallA5_a4gt_to_a
-#assert_standard_axioms Minimality.T24.A10.dl_neg_of_wallA5
-#assert_standard_axioms Minimality.T24.A10.nB_lt_nC_of_wallA5_a4lt
-#assert_standard_axioms Minimality.T24.A20.a2_band_closed_gen
-#assert_standard_axioms Minimality.H29.hole29_of_hole29R1
-#assert_standard_axioms Minimality.H29.hole29_reduce
-#assert_standard_axioms Minimality.H29.type29_rupert_or_hole'
-#assert_standard_axioms Minimality.H29.gstar_FB_residual
-#assert_standard_axioms Minimality.H29.hole29_of_hole29R2
-#assert_standard_axioms Minimality.H29.hole29R1_reduce
-#assert_standard_axioms Minimality.H29.type29_rupert_or_hole''
-#assert_standard_axioms Minimality.T24.A10.ustar_sharp
-#assert_standard_axioms Minimality.T24.A10.ustar_closed_W26_full
-#print axioms Minimality.NF29.syz_012_14_Q
-#print axioms Minimality.NF29.cert_FB_CQ1_ge
-#print axioms Minimality.NF29.cert_FB_CQ1_lt
-#assert_standard_axioms Minimality.NF29.cert_FB_CQ1_ge_false
-#assert_standard_axioms Minimality.NF29.cert_FB_CQ1_lt_false
-#assert_standard_axioms Minimality.NF29.cert_FB_CQ1_false
-#assert_standard_axioms Minimality.NF29.nf29_row_eq_inner
-#print axioms Minimality.NF29.block_B20
-#print axioms Minimality.NF29.Kstar_sos
-#print axioms Minimality.NF29.cert_FB_CQ34_common
-#assert_standard_axioms Minimality.NF29.cert_FB_CQ34_mults_pos
-#assert_standard_axioms Minimality.NF29.cert_FB_CQ34_false
-#assert_standard_axioms Minimality.NF29.w14_of_not_lexAny29
-#assert_standard_axioms Minimality.NF29.u23Q_cones_of_not_lexAny29
-#assert_standard_axioms Minimality.NF29.fb_of_not_lexAny29
 #assert_standard_axioms Minimality.T24.A20.w63_syzygy
 #assert_standard_axioms Minimality.T24.type24_rupert_or_hole
 #assert_standard_axioms Minimality.T24.A20.pencil236_decomp
@@ -1432,13 +846,9 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.A20.one_add_omega4_pos
 
 -- Single-view closure (SVC; GENERALIZE-1122B section 1)
-#assert_standard_axioms Minimality.SVC.radon_no_sep
-#assert_standard_axioms Minimality.SVC.exists_order
 #assert_standard_axioms Minimality.T24.A20.nx_neg
 
 -- SVC cells (SVCCELLS: SIGCHECK sign-closed cells as SVC instances)
-#assert_standard_axioms Minimality.SVCC.tilt_gram
-#assert_standard_axioms Minimality.SVCC.tilt2
 #assert_standard_axioms Minimality.SVCC.exists_dep
 
 -- T2b: the triple-tie locus at w63 / E23 (T2BLEAN)
@@ -1446,117 +856,26 @@ elab "#assert_standard_axioms " id:ident : command => do
 -- Task DL: pair closure, SVC cell / pair hole exclusions, star-closed region
 #assert_standard_axioms Minimality.T24.type24_rupert_or_hole
 -- SINGLE29: sixteen more type-29 single-view cells, Hole29R4
-#assert_standard_axioms Minimality.PL29.ps23501_pos
 #assert_standard_axioms Minimality.PL29.ps23501_neg
-#assert_standard_axioms Minimality.PL29.ps13402_pos
 #assert_standard_axioms Minimality.PL29.ps13402_neg
 #assert_standard_axioms Minimality.PL29.ps13405_pos
-#assert_standard_axioms Minimality.PL29.ps13405_neg
 #assert_standard_axioms Minimality.PL29.ps23514_pos
-#assert_standard_axioms Minimality.PL29.ps23514_neg
 #assert_standard_axioms Minimality.PL29.ps24501_pos
-#assert_standard_axioms Minimality.PL29.ps24501_neg
-#assert_standard_axioms Minimality.H29.hole29R3_reduce
-#assert_standard_axioms Minimality.H29.type29_rupert_or_hole''''
-#assert_standard_axioms Minimality.H29.hole29R2_reduce
-#assert_standard_axioms Minimality.H29.type29_rupert_or_hole'''
 
 -- Task DM: three-view triple closure + pencil rule + T1..T10
-#assert_standard_axioms Minimality.PSVC.triple_closure
 
 -- Task DN: tie-tolerant SVC / PSVC closures
-#assert_standard_axioms Minimality.SVC.svc_local_lex
-#assert_standard_axioms Minimality.PSVC.pair_closure_lex
 
 -- PAIR29: two-view pair closures (Type29.Pair*), Hole29R5
-#assert_standard_axioms Minimality.PL29.all_perms_split
-#assert_standard_axioms Minimality.PL29.perms7_split
-#assert_standard_axioms Minimality.H29.hole29R4_reduce
-#assert_standard_axioms Minimality.H29.type29_rupert_or_hole'''''
 
 -- Task DO: Type 29 K1a ∩ G* ∩ Cell II refereed pieces
 
 -- TRI29L: triple closures (Type29Tri*), Hole29R6
-#assert_standard_axioms Minimality.PL29.gram_ne_of_cross
-#assert_standard_axioms Minimality.PL29.lexAny_tri2
-#assert_standard_axioms Minimality.PL29.lexAny29_tri2
-#assert_standard_axioms Minimality.PL29.lexAny_tri3
-#assert_standard_axioms Minimality.PL29.lexAny29_tri3
-#assert_standard_axioms Minimality.PL29.lexAny_tri10
-#assert_standard_axioms Minimality.PL29.lexAny29_tri10
-#assert_standard_axioms Minimality.PL29.lexAny_tri8
-#assert_standard_axioms Minimality.PL29.lexAny29_tri8
-#assert_standard_axioms Minimality.PL29.lexAny_tri7
-#assert_standard_axioms Minimality.PL29.lexAny29_tri7
-#assert_standard_axioms Minimality.PL29.lexAny_tri6
-#assert_standard_axioms Minimality.PL29.lexAny29_tri6
-#assert_standard_axioms Minimality.PL29.lexAny_tri5
-#assert_standard_axioms Minimality.PL29.lexAny29_tri5
-#assert_standard_axioms Minimality.PL29.lexAny_tri1
-#assert_standard_axioms Minimality.PL29.lexAny29_tri1
-#assert_standard_axioms Minimality.PL29.lexAny_tri9
-#assert_standard_axioms Minimality.PL29.lexAny29_tri9
-#assert_standard_axioms Minimality.PL29.lexAny_tri4
-#assert_standard_axioms Minimality.PL29.lexAny29_tri4
-#assert_standard_axioms Minimality.H29.hole29R5_reduce
-#assert_standard_axioms Minimality.H29.type29_rupert_or_hole''''''
 -- Task DP: tie-tolerant type-29 single and pair closures + weakOrders_split3
-#assert_standard_axioms Minimality.SVC.weakOrders_split3
-#assert_standard_axioms Minimality.SVC.mem_linExts_of_weakOrders
-#assert_standard_axioms Minimality.PSVC.check1W_of_masks
-#assert_standard_axioms Minimality.PSVC.check2W_of_masks
-#assert_standard_axioms Minimality.PL29.lexAny29_K1a_e01_lex
-#assert_standard_axioms Minimality.PL29.lexAny29_K1a_e24_lex
-#assert_standard_axioms Minimality.PL29.lexAny29_K1b_e05_lex
-#assert_standard_axioms Minimality.PL29.lexAny29_K1b_e12_lex
-#assert_standard_axioms Minimality.PL29.lexAny29_K1a_e02_lex
-#assert_standard_axioms Minimality.PL29.lexAny29_K1a_e15_lex
-#assert_standard_axioms Minimality.PL29.lexAny29_K1a_e15_2_lex
-#assert_standard_axioms Minimality.PL29.lexAny29_K1b_e02_lex
-#assert_standard_axioms Minimality.PL29.lexAny29_K1b_e14_lex
-#assert_standard_axioms Minimality.PL29.lexAny29_K1b_e14_2_lex
-#assert_standard_axioms Minimality.PL29.lexAny29_K1a_e15_3_lex
-#assert_standard_axioms Minimality.PL29.lexAny29_K1b_e14_3_lex
-#assert_standard_axioms Minimality.PL29.lexAny29_K1a_e24_2_lex
-#assert_standard_axioms Minimality.PL29.lexAny29_K1b_e05_2_lex
-#assert_standard_axioms Minimality.PL29.lexAny29_K1a_e03_lex
-#assert_standard_axioms Minimality.PL29.lexAny29_K1b_e23_lex
-#assert_standard_axioms Minimality.PL29.lexAny29_l1456x234_lex
-#assert_standard_axioms Minimality.PL29.lexAny29_l035x1456_lex
-#assert_standard_axioms Minimality.PL29.lexAny29_pair1_lex
-#assert_standard_axioms Minimality.PL29.lexAny29_pair2_lex
-#assert_standard_axioms Minimality.PL29.lexAny29_pair3_lex
-#assert_standard_axioms Minimality.PL29.lexAny29_pair4_lex
-#assert_standard_axioms Minimality.PL29.lexAny29_pair5_lex
-#assert_standard_axioms Minimality.PL29.lexAny29_pair6_lex
 -- Task TRI24B: further three-view triple closures T11..T24 (tri3 stage 2)
-#assert_standard_axioms Minimality.NF29.alt4_of_not_robUni_four
-#assert_standard_axioms Minimality.NF29.zmod5_all
 -- Task TRI24C: further three-view triple closures T25..T26 (tri3 stage 2 leftovers)
 
 -- TRI29B: triple closures (Type29Tri*), Hole29R7
-#assert_standard_axioms Minimality.PL29.lexAny_tri11
-#assert_standard_axioms Minimality.PL29.lexAny29_tri11
-#assert_standard_axioms Minimality.PL29.lexAny_tri12
-#assert_standard_axioms Minimality.PL29.lexAny29_tri12
-#assert_standard_axioms Minimality.PL29.lexAny_tri13
-#assert_standard_axioms Minimality.PL29.lexAny29_tri13
-#assert_standard_axioms Minimality.PL29.lexAny_tri14
-#assert_standard_axioms Minimality.PL29.lexAny29_tri14
-#assert_standard_axioms Minimality.PL29.lexAny_tri15
-#assert_standard_axioms Minimality.PL29.lexAny29_tri15
-#assert_standard_axioms Minimality.PL29.lexAny_tri16
-#assert_standard_axioms Minimality.PL29.lexAny29_tri16
-#assert_standard_axioms Minimality.PL29.lexAny_tri17
-#assert_standard_axioms Minimality.PL29.lexAny29_tri17
-#assert_standard_axioms Minimality.PL29.lexAny_tri18
-#assert_standard_axioms Minimality.PL29.lexAny29_tri18
-#assert_standard_axioms Minimality.PL29.lexAny_tri19
-#assert_standard_axioms Minimality.PL29.lexAny29_tri19
-#assert_standard_axioms Minimality.PL29.lexAny_tri20
-#assert_standard_axioms Minimality.PL29.lexAny29_tri20
-#assert_standard_axioms Minimality.H29.hole29R6_reduce
-#assert_standard_axioms Minimality.H29.type29_rupert_or_hole'''''''
 #print axioms Minimality.isRupert_of_plate_triangle
 #print axioms Minimality.isRupert_of_boxApplies
 #assert_standard_axioms Minimality.hullComb_of_mem
@@ -1571,13 +890,7 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.isRupert_outsideCbar_frame
 #assert_standard_axioms Minimality.isRupert_type24_outside_Cbar''
 #assert_standard_axioms Minimality.GenRev.robUniO_of_noAlt
-#assert_standard_axioms Minimality.GenRev.robUni_iff_O
-#assert_standard_axioms Minimality.GenRev.robUni_of_noAlt
 #assert_standard_axioms Minimality.GenRev.robUniLex_iff_O
-#assert_standard_axioms Minimality.T24.EG.n7_pos
-#assert_standard_axioms Minimality.T24.EI.injB
-#assert_standard_axioms Minimality.T24.EI.n7_neg
-#assert_standard_axioms Minimality.T24.EJ.n3_pos
 #assert_standard_axioms Minimality.T24.EM.isRupert_of_lexAny
 #assert_standard_axioms Minimality.T24.Z0.facetCellF_iff_facetCell24
 #assert_standard_axioms Minimality.T24.Atlas.closedCell_lexAny
@@ -1587,8 +900,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Stmt.main_of_open24Rupert
 #assert_standard_axioms Minimality.T24.Stmt.holeFull_of_hole24
 #assert_standard_axioms Minimality.T24.Stmt.splitAny_of_openCellSplit
-#assert_standard_axioms Minimality.T24.Stmt.frame_decomp
-#assert_standard_axioms Minimality.T24.Stmt.frame_gram
 #assert_standard_axioms Minimality.Split.EV.epRows_of_splitRows
 #assert_standard_axioms Minimality.Split.EV.split_core_ep
 #assert_standard_axioms Minimality.Gen.splitAny_edgePlaneAny
@@ -1597,7 +908,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.Split.Rev.strictRimN_rev
 #assert_standard_axioms Minimality.Split.Rev.hiddenInTriangles_rev
 #assert_standard_axioms Minimality.T24.LexEP.strictRimN_of_openCell
-#assert_standard_axioms Minimality.T24.WC.lexAny_of_cellAt_robUni
 #assert_standard_axioms Minimality.T24.DeepC.hidden_zero_of_T0
 #assert_standard_axioms Minimality.T24.SF.oc_splitAny_of_cell
 #assert_standard_axioms Minimality.T24.OSpec.rOff_lexAny
@@ -1647,7 +957,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.Q45.isRupert_of_j0Chord'
 #assert_standard_axioms Minimality.T24.OSpec.q45_resE_local
 #assert_standard_axioms Minimality.T24.OSpec.q45_resE
-#assert_standard_axioms Minimality.T24.Cell.det3_cone
 
 -- Q45J0Tilt / Q45J0Edge (OSPEC4 J0 tilt and edge cores), OSPEC4 T-chain in Type24OffOB1Res, CellWallE T forms (11-27)
 #assert_standard_axioms Minimality.T24.Q45.lexAny_of_tilt
@@ -1858,7 +1167,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.not_e26CondI_of_resS
 
 -- Type24FootLex: FOOT (level chord in Lex / cell form at the wall feet) and RAY-R (lex cells at edge views) (FOOTLEX, 11-27)
-#assert_standard_axioms Minimality.T24.FootLex.ev_lexPos3
 
 -- Type24T2Corner (T2CLEAN, 11-27)
 
@@ -1951,7 +1259,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 -- Type24CellsE (CELLE, 11-27): CellCoverEmptyE (only A236E points on both sides)
 -- Type24P126Cover (P126, 11-27): the 126 wall of P carries a certificate or P126E; CellCoverEmptyEP (A236E and P126E)
 -- Type24Wall3Cover (WALL3, 11-27): walls C'.236, 0536.046, C.016 carry a certificate or their letter condition; CellCoverEmptyE4
-#assert_standard_axioms Minimality.T24.Cell.comb_pos
 -- Type24Wall5Cover (WALL5, 11-27): walls 0164.0345, 0164.346, A2.025, A2.346, B2.025, B2.346 carry a certificate or their letter condition; CellCoverEmptyE10
 -- Type24CellWallGen (GA, 11-27): generic cellWallOf constructor and four re-derived wall certificates
 -- Type24WallsAll (GB, 11-27): all 140 feasible shared-vertex walls across cells28
@@ -2488,14 +1795,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.edgePlaneAny_of_k0C24
 #assert_standard_axioms Minimality.T24.OSpec.k0M0Res_of
 #assert_standard_axioms Minimality.T24.OSpec.q45ResWR41_of_R40
-#assert_standard_axioms Minimality.T24.Fibre236.eta236_basis
-#assert_standard_axioms Minimality.T24.Fibre236.h236_vals
-#assert_standard_axioms Minimality.T24.Fibre236.eta236_diff
-#assert_standard_axioms Minimality.T24.Fibre236.stretch236_inner
-#assert_standard_axioms Minimality.T24.Fibre236.fibre236_oblX
-#assert_standard_axioms Minimality.T24.Fibre236.fibre236_omega_CbarIn
-#assert_standard_axioms Minimality.T24.Fibre236.fibre236Fac
-#assert_standard_axioms Minimality.T24.Fibre236.fibre236_OB1_affine
 #assert_standard_axioms Minimality.T24.OSpec.nA_ok
 #assert_standard_axioms Minimality.T24.OSpec.nB_ok
 #assert_standard_axioms Minimality.T24.OSpec.nC_ok
@@ -3345,7 +2644,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.OSpec.j0ra_s1_nov
 
 -- defs for the Q view and the tie closers (Type24OffOB1K0QDefs)
-#assert_standard_axioms Minimality.T24.OSpec.qU
 #assert_standard_axioms Minimality.T24.OSpec.tcU
 
 -- V_AC-star and 5-sign V_BC (Carbon A126) (Type24OffOB1K0VS)

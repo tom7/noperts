@@ -1,9 +1,9 @@
 module
 
-public import Minimality.Split16
+public import MathlibSubset
 public import Minimality.A11
 public import Minimality.A20OrbitMirror
-public import Minimality.B17S5W
+public import Minimality.Split16
 
 @[expose] public section
 

@@ -39,12 +39,6 @@ def FarDepthOK (Q1 Q2 : Finset ℝ³) (far1 far2 : ℝ³ → Prop) (d : ℝ³ �
       ∀ p' ∈ Q1, far1 p' → d p' ≠ d p → ∀ q' ∈ Q2, far2 q' → d q' ≠ d q → p' ≠ q' →
         d p' ≠ d q')
 
-/-- Distinct far depths give `FarDepthOK` (no tie to discuss). -/
-theorem FarDepthOK.of_ne {Q1 Q2 : Finset ℝ³} {far1 far2 : ℝ³ → Prop} {d : ℝ³ → ℝ}
-    (h : ∀ p ∈ Q1, ∀ q ∈ Q2, p ≠ q → far1 p → far2 q → d p ≠ d q) :
-    FarDepthOK Q1 Q2 far1 far2 d :=
-  fun p hp q hq hpq h1 h2 hd => absurd hd (h p hp q hq hpq h1 h2)
-
 /-- `FarDepthOK` is symmetric in the two faces. -/
 theorem FarDepthOK.symm {Q1 Q2 : Finset ℝ³} {far1 far2 : ℝ³ → Prop} {d : ℝ³ → ℝ}
     (h : FarDepthOK Q1 Q2 far1 far2 d) : FarDepthOK Q2 Q1 far2 far1 d := by
@@ -219,21 +213,6 @@ theorem RectOK.map {Q1 Q2 : Finset ℝ³} {far1 far2 far1' far2' : ℝ³ → Pro
       have h2 := mul_pos hpos (sub_pos.mpr hyl)
       exact ⟨⟨g x, hxu, by rw [key x hx, hw']; nlinarith⟩,
         ⟨g y, hyu, by rw [key y hy, hw']; nlinarith⟩⟩
-
-/-- `FarDepthOK` implies `FarDepthOKT`. -/
-theorem FarDepthOK.toT {Q1 Q2 : Finset ℝ³} {far1 far2 : ℝ³ → Prop} {d : ℝ³ → ℝ}
-    (h : FarDepthOK Q1 Q2 far1 far2 d) : FarDepthOKT Q1 Q2 far1 far2 d := by
-  intro p hp q hq hpq f1 f2 hd
-  rcases h p hp q hq hpq f1 f2 hd with h | h | ⟨a, b, c⟩
-  · exact Or.inl h
-  · exact Or.inr (Or.inl h)
-  · exact Or.inr (Or.inr ⟨a, b, Or.inl c⟩)
-
-/-- Distinct far depths give `FarDepthOKT` (no tie to discuss). -/
-theorem FarDepthOKT.of_ne {Q1 Q2 : Finset ℝ³} {far1 far2 : ℝ³ → Prop} {d : ℝ³ → ℝ}
-    (h : ∀ p ∈ Q1, ∀ q ∈ Q2, p ≠ q → far1 p → far2 q → d p ≠ d q) :
-    FarDepthOKT Q1 Q2 far1 far2 d :=
-  (FarDepthOK.of_ne h).toT
 
 /-- `FarDepthOKT` is symmetric in the two faces. -/
 theorem FarDepthOKT.symm {Q1 Q2 : Finset ℝ³} {far1 far2 : ℝ³ → Prop} {d : ℝ³ → ℝ}
@@ -935,30 +914,6 @@ theorem isRupert_facets_vertex_par' (V Q1 Q2 : Finset ℝ³) (v : ℝ³)
     rw [tF1, tF1, tF2, tF2]
     exact h y hy (fun h => hy1 ((memg Q1 y).mpr h)) (fun h => hy2 ((memg Q2 y).mpr h))
 
-/-- The former general position `TriGenFarPU`, kept for reference: distinct depths at the far
-ends (as `TriGenFar`) and, in addition, one facet with a single point where the other's
-functional is least (to avoid Corollary T1's rectangle exception, which the four sign sectors of
-`isRupert_vertex_frame_par'` make unnecessary).  `TriGenFarPU.weaken` gives `TriGenFarPD`. -/
-def TriGenFarPU (V Q1 Q2 : Finset ℝ³) (v : ℝ³) : Prop :=
-  ∀ f1 f2 : ℝ³ →ᵃ[ℝ] ℝ, (∀ p ∈ Q1, f1 p = 0) → (∀ p ∈ V, p ∉ Q1 → f1 p < 0) →
-    (∀ p ∈ Q2, f2 p = 0) → (∀ p ∈ V, p ∉ Q2 → f2 p < 0) →
-    ∀ e : ℝ³, e ≠ 0 → f1 (v + e) = 0 → f2 (v + e) = 0 →
-      (∀ p ∈ Q1, ∀ q ∈ Q2, p ≠ q → (∀ p' ∈ Q1, f2 p ≤ f2 p') → (∀ q' ∈ Q2, f1 q ≤ f1 q') →
-        ⟪p, e⟫ ≠ ⟪q, e⟫) ∧
-      ((∀ p ∈ Q1, ∀ p' ∈ Q1, (∀ p'' ∈ Q1, f2 p ≤ f2 p'') → f2 p' = f2 p → p' = p) ∨
-        (∀ q ∈ Q2, ∀ q' ∈ Q2, (∀ q'' ∈ Q2, f1 q ≤ f1 q'') → f1 q' = f1 q → q' = q))
-
-/-- The former general position `TriGenFarP`, kept for reference: **distinct** depths at the far
-ends (as `TriGenFar`), with segments parallel to the line allowed and no condition on the number
-of far vertices.  `TriGenFarPD.weaken` gives `TriGenFarP`, which also allows a tie when exactly
-one face has a vertical far edge. -/
-def TriGenFarPD (V Q1 Q2 : Finset ℝ³) (v : ℝ³) : Prop :=
-  ∀ f1 f2 : ℝ³ →ᵃ[ℝ] ℝ, (∀ p ∈ Q1, f1 p = 0) → (∀ p ∈ V, p ∉ Q1 → f1 p < 0) →
-    (∀ p ∈ Q2, f2 p = 0) → (∀ p ∈ V, p ∉ Q2 → f2 p < 0) →
-    ∀ e : ℝ³, e ≠ 0 → f1 (v + e) = 0 → f2 (v + e) = 0 →
-      ∀ p ∈ Q1, ∀ q ∈ Q2, p ≠ q → (∀ p' ∈ Q1, f2 p ≤ f2 p') → (∀ q' ∈ Q2, f1 q ≤ f1 q') →
-        ⟪p, e⟫ ≠ ⟪q, e⟫
-
 /-- General position for Lemma T at the line of the planes of two facets,
 **segments parallel to the line allowed, and a tie of far depths when exactly one face has a
 vertical far edge** (`FarDepthOKT`).  The far ends of the two faces (the points of each facet where
@@ -978,22 +933,6 @@ def TriGenFarP (V Q1 Q2 : Finset ℝ³) (v : ℝ³) : Prop :=
     ∀ e : ℝ³, e ≠ 0 → f1 (v + e) = 0 → f2 (v + e) = 0 →
       FarDepthOKT Q1 Q2 (fun p => ∀ p' ∈ Q1, f2 p ≤ f2 p') (fun q => ∀ q' ∈ Q2, f1 q ≤ f1 q')
         (fun p => ⟪p, e⟫)
-
-/-- Distinct far depths imply `TriGenFarP`. -/
-theorem TriGenFarPD.weaken {V Q1 Q2 : Finset ℝ³} {v : ℝ³} (h : TriGenFarPD V Q1 Q2 v) :
-    TriGenFarP V Q1 Q2 v :=
-  fun f1 f2 z1 n1 z2 n2 e he e1 e2 =>
-    FarDepthOKT.of_ne (h f1 f2 z1 n1 z2 n2 e he e1 e2)
-
-/-- `TriGenFarPU` implies `TriGenFarPD`. -/
-theorem TriGenFarPU.weakenD {V Q1 Q2 : Finset ℝ³} {v : ℝ³} (h : TriGenFarPU V Q1 Q2 v) :
-    TriGenFarPD V Q1 Q2 v :=
-  fun f1 f2 z1 n1 z2 n2 e he e1 e2 => (h f1 f2 z1 n1 z2 n2 e he e1 e2).1
-
-/-- `TriGenFarPU` implies `TriGenFarP`. -/
-theorem TriGenFarPU.weaken {V Q1 Q2 : Finset ℝ³} {v : ℝ³} (h : TriGenFarPU V Q1 Q2 v) :
-    TriGenFarP V Q1 Q2 v :=
-  h.weakenD.weaken
 
 set_option maxHeartbeats 4000000 in
 /-- **Lemma T over a vertex, facet form, segments parallel to the view line
@@ -1579,26 +1518,6 @@ theorem isRupert_facets_edge_par' (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) (hvw : 
     rw [tF1, tF1, tF2, tF2]
     exact h y hy (fun h => hy1 ((memg Q1 y).mpr h)) (fun h => hy2 ((memg Q2 y).mpr h))
 
-/-- The former general position `EdgeFarPU`, kept for reference: distinct far depths along the
-edge (as `EdgeFar`) and, in addition, one facet with a single point where the other's functional
-is least.  `EdgeFarPU.weaken` gives `EdgeFarP`. -/
-def EdgeFarPU (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) : Prop :=
-  ∀ f1 f2 : ℝ³ →ᵃ[ℝ] ℝ, (∀ p ∈ Q1, f1 p = 0) → (∀ p ∈ V, p ∉ Q1 → f1 p < 0) →
-    (∀ p ∈ Q2, f2 p = 0) → (∀ p ∈ V, p ∉ Q2 → f2 p < 0) →
-    (∀ p ∈ Q1, ∀ q ∈ Q2, p ≠ q → (∀ p' ∈ Q1, f2 p ≤ f2 p') → (∀ q' ∈ Q2, f1 q ≤ f1 q') →
-      ⟪p, w - v⟫ ≠ ⟪q, w - v⟫) ∧
-    ((∀ p ∈ Q1, ∀ p' ∈ Q1, (∀ p'' ∈ Q1, f2 p ≤ f2 p'') → f2 p' = f2 p → p' = p) ∨
-      (∀ q ∈ Q2, ∀ q' ∈ Q2, (∀ q'' ∈ Q2, f1 q ≤ f1 q'') → f1 q' = f1 q → q' = q))
-
-/-- The former general position `EdgeFarP`, kept for reference: **distinct** far depths along the
-edge (as `EdgeFar`), with segments parallel to the edge allowed and no condition on the number
-of far vertices.  `EdgeFarPD.weaken` gives `EdgeFarP`. -/
-def EdgeFarPD (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) : Prop :=
-  ∀ f1 f2 : ℝ³ →ᵃ[ℝ] ℝ, (∀ p ∈ Q1, f1 p = 0) → (∀ p ∈ V, p ∉ Q1 → f1 p < 0) →
-    (∀ p ∈ Q2, f2 p = 0) → (∀ p ∈ V, p ∉ Q2 → f2 p < 0) →
-    ∀ p ∈ Q1, ∀ q ∈ Q2, p ≠ q → (∀ p' ∈ Q1, f2 p ≤ f2 p') → (∀ q' ∈ Q2, f1 q ≤ f1 q') →
-      ⟪p, w - v⟫ ≠ ⟪q, w - v⟫
-
 /-- General position for Lemma T along an edge, **segments parallel to the edge allowed, and a tie
 of far depths when exactly one face has a vertical far edge** (`FarDepthOK`; see `TriGenFarP`).
 Far depths along the edge are distinct, except that a tie is allowed when exactly one of the two
@@ -1612,21 +1531,6 @@ def EdgeFarP (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) : Prop :=
     (∀ p ∈ Q2, f2 p = 0) → (∀ p ∈ V, p ∉ Q2 → f2 p < 0) →
       FarDepthOK Q1 Q2 (fun p => ∀ p' ∈ Q1, f2 p ≤ f2 p') (fun q => ∀ q' ∈ Q2, f1 q ≤ f1 q')
         (fun p => ⟪p, w - v⟫)
-
-/-- Distinct far depths imply `EdgeFarP`. -/
-theorem EdgeFarPD.weaken {V Q1 Q2 : Finset ℝ³} {v w : ℝ³} (h : EdgeFarPD V Q1 Q2 v w) :
-    EdgeFarP V Q1 Q2 v w :=
-  fun f1 f2 z1 n1 z2 n2 => FarDepthOK.of_ne (h f1 f2 z1 n1 z2 n2)
-
-/-- `EdgeFarPU` implies `EdgeFarPD`. -/
-theorem EdgeFarPU.weakenD {V Q1 Q2 : Finset ℝ³} {v w : ℝ³} (h : EdgeFarPU V Q1 Q2 v w) :
-    EdgeFarPD V Q1 Q2 v w :=
-  fun f1 f2 z1 n1 z2 n2 => (h f1 f2 z1 n1 z2 n2).1
-
-/-- `EdgeFarPU` implies `EdgeFarP`. -/
-theorem EdgeFarPU.weaken {V Q1 Q2 : Finset ℝ³} {v w : ℝ³} (h : EdgeFarPU V Q1 Q2 v w) :
-    EdgeFarP V Q1 Q2 v w :=
-  h.weakenD.weaken
 
 set_option maxHeartbeats 4000000 in
 /-- **Lemma T over an edge, facet form, segments parallel to the edge

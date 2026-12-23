@@ -269,11 +269,11 @@ theorem cert_type21_F2_frame {a a' b b' c c' d : ℝ³} (F : OctFacets a a' b b'
     linear_combination (D * g10 * (g35 - τ * g13 * g51)) * P1
   have hΛ0 : 0 < τ * g13 * g56 + r * g35 := by linarith
   have hsign : 0 < det3 u (b' - b) (c - d) * det3 v (b' - b) (c - d) :=
-    mul_pos_of_scaled (by positivity) (by positivity) dS1 dS2
+    mul_pos_of_scaled (mul_pos (mul_pos one_pos one_pos) (mul_pos p10 p51)) (mul_pos (mul_pos p10 one_pos) (mul_pos p10 p51)) dS1 dS2
       (mul_pos_of_neg_of_neg (by
-        have : 0 < g51 * (g05 * g63 + g10 * (τ * g13 * g56 + r * g35)) := by positivity
+        have : 0 < g51 * (g05 * g63 + g10 * (τ * g13 * g56 + r * g35)) := mul_pos p51 (add_pos (mul_pos p05 p63) (mul_pos p10 hΛ0))
         linarith) (by
-        have : 0 < g10 * g51 * (g13 * (r * g05 - τ * g51 * g60) + g35 * g60) := by positivity
+        have : 0 < g10 * g51 * (g13 * (r * g05 - τ * g51 * g60) + g35 * g60) := mul_pos (mul_pos p10 p51) (add_pos (mul_pos p13 hP) (mul_pos p35 p60))
         linarith)) hD
   -- the views are nonzero and lie in the face planes
   have hu0 : u ≠ 0 := by
@@ -289,7 +289,7 @@ theorem cert_type21_F2_frame {a a' b b' c c' d : ℝ³} (F : OctFacets a a' b b'
       rw [h0]; simp only [det3_expand, PiLp.zero_apply]; ring
     rw [e] at dG2
     have : (g60 * g51) * D = 0 := by linarith
-    exact mul_ne_zero (by positivity) hD this
+    exact mul_ne_zero (mul_pos p60 p51).ne' hD this
   have hN1 : det3 (a - b) (c - b) u = 0 := by
     rw [hu]; simp only [det3_expand, PiLp.add_apply, PiLp.smul_apply, PiLp.sub_apply,
       smul_eq_mul]; ring
@@ -307,22 +307,22 @@ theorem cert_type21_F2_frame {a a' b b' c c' d : ℝ³} (F : OctFacets a a' b b'
   have hm₁ : 0 < g56 / (τ * g13 * g56 + r * g35) ∧ g56 / (τ * g13 * g56 + r * g35) < 1 ∧
       r / (τ * g13 * g56 + r * g35) ≠ 0 ∧ a' = b + (g56 / (τ * g13 * g56 + r * g35)) • (d - b) +
         (r / (τ * g13 * g56 + r * g35)) • u := by
-    refine ⟨by positivity, (div_lt_one hΛ0).mpr hΛ, by positivity, ?_⟩
+    refine ⟨div_pos p56 hΛ0, (div_lt_one hΛ0).mpr hΛ, (div_pos pr hΛ0).ne', ?_⟩
     have k : (τ * g13 * g56 + r * g35) • (a' - b) = g56 • (d - b) + r • u := by
       linear_combination (norm := module) (-g56) • VD - r • hu2
     have := combo_div hΛ0.ne' k
     linear_combination (norm := module) this
   have hm₁' : 0 < g51 / g05 ∧ g51 / g05 < 1 ∧ (-1) / g05 ≠ 0 ∧
       a = b + (g51 / g05) • (c - b) + ((-1) / g05) • u := by
-    refine ⟨by positivity, (div_lt_one p05).mpr h51, div_ne_zero (by norm_num) p05.ne', ?_⟩
+    refine ⟨div_pos p51 p05, (div_lt_one p05).mpr h51, div_ne_zero (by norm_num) p05.ne', ?_⟩
     have k : g05 • (a - b) = g51 • (c - b) + (-1 : ℝ) • u := by
       linear_combination (norm := module) hu
     have := combo_div p05.ne' k
     linear_combination (norm := module) this
   have hX₁ : AxisExtra b' b d c u c' := by
     refine Or.inr (Or.inl ⟨g35 / (τ * g13 * g56 + r * g35), (-(τ * g13)) / (τ * g13 * g56 + r * g35),
-      by positivity, (div_lt_one hΛ0).mpr (by linarith), div_ne_zero (by
-        have : 0 < τ * g13 := by positivity
+      div_pos p35 hΛ0, (div_lt_one hΛ0).mpr (by linarith), div_ne_zero (by
+        have : 0 < τ * g13 := mul_pos pτ p13
         linarith) hΛ0.ne', ?_⟩)
     have k : (τ * g13 * g56 + r * g35) • (c' - b) = g35 • (d - b) + (-(τ * g13)) • u := by
       linear_combination (norm := module) (-g35) • VD + (τ * g13) • hu2
@@ -331,14 +331,14 @@ theorem cert_type21_F2_frame {a a' b b' c c' d : ℝ³} (F : OctFacets a a' b b'
   -- `V′`: the middles `1` (over `4 → 3`), `6` (over `4 → 0`), and `2` hidden
   have hm₂ : 0 < g35 / g51 ∧ g35 / g51 < 1 ∧ (-1) / g51 ≠ 0 ∧
       c = b + (g35 / g51) • (a' - b) + ((-1) / g51) • v := by
-    refine ⟨by positivity, (div_lt_one p51).mpr h35, div_ne_zero (by norm_num) p51.ne', ?_⟩
+    refine ⟨div_pos p35 p51, (div_lt_one p51).mpr h35, div_ne_zero (by norm_num) p51.ne', ?_⟩
     have k : g51 • (c - b) = g35 • (a' - b) + (-1 : ℝ) • v := by
       linear_combination (norm := module) VC + hu'
     have := combo_div p51.ne' k
     linear_combination (norm := module) this
   have hm₂' : 0 < g05 / g56 ∧ g05 / g56 < 1 ∧ 1 / g56 ≠ 0 ∧
       c' = b + (g05 / g56) • (a - b) + (1 / g56) • v := by
-    refine ⟨by positivity, (div_lt_one p56).mpr h05, by positivity, ?_⟩
+    refine ⟨div_pos p05 p56, (div_lt_one p56).mpr h05, (div_pos one_pos p56).ne', ?_⟩
     have k : g56 • (c' - b) = g05 • (a - b) + (1 : ℝ) • v := by
       linear_combination (norm := module) -hu'
     have := combo_div p56.ne' k
@@ -358,7 +358,7 @@ theorem cert_type21_F2_frame {a a' b b' c c' d : ℝ³} (F : OctFacets a a' b b'
     have hq : (τ * g51 * g56) / g56 = τ * g51 := by field_simp
     rw [hq, hPe] at k
     refine axisHidden_of_rel (p := (r * g05 - τ * g51 * g60) / g56) (q := τ * g51)
-      (γ := (r + τ * g61) / g56) (by positivity) (by positivity) ?_ (by
+      (γ := (r + τ * g61) / g56) (div_pos hP p56) (mul_pos pτ p51) ?_ (by
         linear_combination (norm := module) k) (combo_div3 (mul_pos p13 p56).ne' fR)
     rw [div_add' _ _ _ p56.ne', div_lt_one p56]
     linarith
@@ -369,7 +369,7 @@ theorem cert_type21_F2_frame {a a' b b' c c' d : ℝ³} (F : OctFacets a a' b b'
     have e : det3 (b' - b) (a - b) v = -D' := by
       simp only [hD'def, det3_expand, PiLp.sub_apply]; ring
     rw [e, h0, neg_zero, mul_zero] at dB2
-    exact mul_ne_zero (by positivity) hD dB2.symm
+    exact mul_ne_zero (mul_pos (mul_pos p13 p10) p56).ne' hD dB2.symm
   have f5 : (1 : ℝ) • (b' - b) = (0 : ℝ) • (a - b) + (1 : ℝ) • (b' - b) + (0 : ℝ) • v := by module
   have fV : (1 : ℝ) • v = (0 : ℝ) • (a - b) + (0 : ℝ) • (b' - b) + (1 : ℝ) • v := by module
   have fC : (g13 * g56 * g51) • (c - b) = (g35 * (g61 * g05 - g10 * g56)) • (a - b) +
@@ -407,33 +407,33 @@ theorem cert_type21_F2_frame {a a' b b' c c' d : ℝ³} (F : OctFacets a a' b b'
           (r * g05 - τ * g51 * g60) * (g35 * g60 - g35 * g56 + g13 * g56)) := by
       rw [hW, hPp]; ring
     have : 0 < g51 * (g35 * g60 * (g56 - τ * g51 * g56 - (r * g05 - τ * g51 * g60)) +
-        (r * g05 - τ * g51 * g60) * (g35 * g60 - g35 * g56 + g13 * g56)) := by positivity
+        (r * g05 - τ * g51 * g60) * (g35 * g60 - g35 * g56 + g13 * g56)) := mul_pos p51 (add_pos (mul_pos (mul_pos p35 p60) hab) (mul_pos hP hP5))
     have h2 : g56 * (g35 * W * (1 - τ * g51) + g51 * P * (g35 - g13)) < 0 := by
       rw [key]; linarith
     exact neg_of_mul_neg_right h2 p56.le
   have hmeet : SegMeet b b' d c v := by
     refine segMeet_of_sides ?_ ?_
-    · refine mul_neg_of_scaled (by positivity) (by positivity) mD1 mD2 ?_ hD'
+    · refine mul_neg_of_scaled (mul_pos (mul_pos one_pos p56) one_pos) (mul_pos (mul_pos one_pos (mul_pos (mul_pos p13 p56) p51)) one_pos) mD1 mD2 ?_ hD'
       rw [hW, hPp]
-      have := mul_pos hP (show 0 < g35 * g60 * g51 by positivity)
+      have := mul_pos hP (show 0 < g35 * g60 * g51 from mul_pos (mul_pos p35 p60) p51)
       linarith
-    · refine (mul_neg_of_scaled (by positivity) (by positivity) mE1 mE2 ?_ hD').le
-      exact mul_neg_of_pos_of_neg (by positivity) (mul_neg_of_pos_of_neg (by positivity) hQ)
+    · refine (mul_neg_of_scaled (mul_pos (mul_pos (mul_pos (mul_pos p13 p56) p51) (mul_pos (mul_pos p13 p56) p51)) one_pos) (mul_pos (mul_pos (mul_pos (mul_pos p13 p56) p51) (mul_pos (mul_pos p13 p56) p51)) one_pos) mE1 mE2 ?_ hD').le
+      exact mul_neg_of_pos_of_neg (mul_pos (mul_pos (mul_pos (mul_pos (mul_pos p13 p51) p51) p56) p35) (mul_pos pr p05)) (mul_neg_of_pos_of_neg (mul_pos (mul_pos p13 p51) p56) hQ)
   -- the data of §22: `6` below the chord `4 2` along `u_V`, the cone of Lemma 22.14 (iii) and the
   -- fact of Lemma 22.13 (`ρ ∈ (0, 1)`)
   have kc' : (τ * g13 * g56 + r * g35) • (c' - b) = g35 • (d - b) + (-(τ * g13)) • u := by
     linear_combination (norm := module) (-g35) • VD + (τ * g13) • hu2
   have hc'u : ∃ s δ : ℝ, δ < 0 ∧ c' = b + s • (d - b) + δ • u := by
     refine ⟨g35 / (τ * g13 * g56 + r * g35), (-(τ * g13)) / (τ * g13 * g56 + r * g35),
-      div_neg_of_neg_of_pos (neg_neg_of_pos (by positivity)) hΛ0, ?_⟩
+      div_neg_of_neg_of_pos (neg_neg_of_pos (mul_pos pτ p13)) hΛ0, ?_⟩
     have := combo_div hΛ0.ne' kc'
     linear_combination (norm := module) this
   have kv : (τ * g13) • (-v) = (τ * g13 * g51) • (c - b) + g35 • (b - d) + (g35 * r) • (c' - b) := by
     linear_combination (norm := module) (-(τ * g13)) • hv2 + g35 • VD
   have hcone : ∃ α β γ : ℝ, 0 < α ∧ 0 < β ∧ 0 < γ ∧
       -v = α • (c - b) + β • (b - d) + γ • (c' - b) :=
-    ⟨_, _, _, by positivity, by positivity, by positivity,
-      combo_div3 (by positivity : (0 : ℝ) < τ * g13).ne' kv⟩
+    ⟨_, _, _, div_pos (mul_pos (mul_pos pτ p13) p51) (mul_pos pτ p13), div_pos p35 (mul_pos pτ p13), div_pos (mul_pos p35 pr) (mul_pos pτ p13),
+      combo_div3 (mul_pos pτ p13 : (0 : ℝ) < τ * g13).ne' kv⟩
   have cBC : (g10 * g51) • (b - c) = (-(g10 * g35 - g05 * g13)) • (a' - b) +
       (-(g05 * g51)) • (b' - b) + (-(g05 * g61 - g10 * g56)) • (c' - b) := by
     linear_combination (norm := module) (-1 : ℝ) • cC
@@ -460,7 +460,7 @@ theorem cert_type21_F2_frame {a a' b b' c c' d : ℝ³} (F : OctFacets a a' b b'
     unfold VDelta
     rw [show det3 (b - c) (b' - c) (c' - c) - det3 (b - c) (b' - c) (d - c) =
       det3 (b - c) (b' - c) (c' - d) by simp only [det3_expand, PiLp.sub_apply]; ring]
-    refine mul_pos_of_scaled (by positivity) (by positivity) dd d6 ?_ hD
+    refine mul_pos_of_scaled (mul_pos (mul_pos (mul_pos p10 p51) (mul_pos p10 p51)) (mul_pos p10 p51)) (mul_pos (mul_pos (mul_pos p10 p51) (mul_pos p10 p51)) one_pos) dd d6 ?_ hD
     have h1 : 0 < r * g30 - τ * g13 * g60 := by linarith
     have k := mul_pos p10 p51
     exact mul_pos (mul_pos (mul_pos k k) (mul_pos p51 h1)) (mul_pos k (mul_pos p51 hDD))
@@ -474,24 +474,24 @@ theorem cert_type21_F2_frame {a a' b b' c c' d : ℝ³} (F : OctFacets a a' b b'
   have hL₂' := (hF2.2.1 (σ • v) (smul_ne_zero (by rcases hσ with rfl | rfl <;> norm_num) hv0)
       (by rw [det3_smul_right, hN3, mul_zero]) (by rw [det3_smul_right, hN4, mul_zero])).2
   exact cert_type21_F2_weak F G hσ₁
-    (pos_of_scaled (by positivity) dT1 (by
-      have := mul_pos (show 0 < g05 * g51 * (τ * g13 * g56 + r * g35) by positivity) hσD
+    (pos_of_scaled (mul_pos (mul_pos one_pos (mul_pos p10 p51)) one_pos) dT1 (by
+      have := mul_pos (show 0 < g05 * g51 * (τ * g13 * g56 + r * g35) from mul_pos (mul_pos p05 p51) hΛ0) hσD
       linarith))
-    (pos_of_scaled (by positivity) dG1 (by
+    (pos_of_scaled (mul_pos (mul_pos one_pos one_pos) one_pos) dG1 (by
       have := mul_pos hΛ0 hσD
       linarith))
-    (pos_of_scaled (by positivity) dB1 (by
-      have := mul_pos (show 0 < g05 * g51 * g63 by positivity) hσD
+    (pos_of_scaled (mul_pos (mul_pos one_pos (mul_pos p10 p51)) one_pos) dB1 (by
+      have := mul_pos (show 0 < g05 * g51 * g63 from mul_pos (mul_pos p05 p51) p63) hσD
       linarith))
     hP₁ hm₁ hm₁' hX₁ hσ
-    (pos_of_scaled (by positivity) dT2 (by
-      have := mul_pos (show 0 < g51 * g10 * g56 by positivity) hσD
+    (pos_of_scaled (mul_pos (mul_pos one_pos p10) p10) dT2 (by
+      have := mul_pos (show 0 < g51 * g10 * g56 from mul_pos (mul_pos p51 p10) p56) hσD
       linarith))
-    (pos_of_scaled (by positivity) dG2 (by
-      have := mul_pos (show 0 < g60 * g51 by positivity) hσD
+    (pos_of_scaled (mul_pos (mul_pos one_pos one_pos) p10) dG2 (by
+      have := mul_pos (show 0 < g60 * g51 from mul_pos p60 p51) hσD
       linarith))
-    (pos_of_scaled (by positivity) dB2 (by
-      have := mul_pos (show 0 < g13 * g10 * g56 by positivity) hσD
+    (pos_of_scaled (mul_pos (mul_pos one_pos p10) p10) dB2 (by
+      have := mul_pos (show 0 < g13 * g10 * g56 from mul_pos (mul_pos p13 p10) p56) hσD
       linarith))
     hP₂ hm₂ hm₂' hX₂ hmeet hsign hties hc'u hcone hΔ
     hL₁' hL₂'

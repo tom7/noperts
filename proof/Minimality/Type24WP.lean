@@ -323,18 +323,6 @@ end Type24
 
 /-! ### Radii: 17.1, 17.1′ and WP's radius (17.11) -/
 
-/-- **Lemma 17.1 (exactness)**: in a frame `e_a, e_b, e_c` the depth difference
-`⟪Δ, d⟫ = Σ d_i Δ_i g_i + Σ_{i<j} (d_i Δ_j + d_j Δ_i) h_ij` is exactly linear in the axis inner
-products `h_ij`. -/
-theorem inner_frame_diff (ea eb ec : ℝ³) (Da Db Dc da db dc : ℝ) :
-    ⟪Da • ea + Db • eb + Dc • ec, da • ea + db • eb + dc • ec⟫ =
-      da * Da * ⟪ea, ea⟫ + db * Db * ⟪eb, eb⟫ + dc * Dc * ⟪ec, ec⟫ +
-        (da * Db + db * Da) * ⟪ea, eb⟫ + (da * Dc + dc * Da) * ⟪ea, ec⟫ +
-        (db * Dc + dc * Db) * ⟪eb, ec⟫ := by
-  simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right,
-    real_inner_comm ea eb, real_inner_comm ea ec, real_inner_comm eb ec]
-  ring
-
 namespace Type24
 
 variable {x : Fin 7 → ℝ³} (T : Type24 x)

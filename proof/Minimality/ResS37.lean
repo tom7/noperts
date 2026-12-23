@@ -15,6 +15,7 @@ open Minimality.H24K.SAT (OB1)
 open Minimality.T24.Corner Minimality.B17P012 Minimality.B17 Minimality.B17S8 Minimality.B17S9
 open Minimality.ChainAssembly Minimality.B17Asm Minimality.B17Red Minimality.T24.HC Minimality.T24.Sym
 open Minimality.C2E9 Minimality.C2CrownA Minimality.C2E36 Minimality.CoverOB1 Minimality.B17Bridge
+open Minimality.Crown38
 
 namespace Minimality.ResS37
 
@@ -121,29 +122,12 @@ theorem b2_frame (F : S0xFac 9 s0x_S24 x) :
   simp only [A025, B025, delta012, g00, g01, g11, g02, g12]
   linear_combination (⟪x 0 - x 1, x 0 - x 1⟫ - ⟪x 0 - x 1, x 2 - x 1⟫) * ho
 
-theorem facts_ws {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : B17Facts x F s t) : ⟪F.N 8, Wn x⟫ ≤ 0 := by
-  unfold B17Facts at h
-  obtain ⟨-, -, -, -, -, -, -, -, -, -, hws, -, -⟩ := h; exact hws.2
-
-theorem facts_h2 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : B17Facts x F s t) : 0 < ⟪F.N 2, x 6 - x 3⟫ := by
-  unfold B17Facts at h
-  obtain ⟨-, -, -, -, h2, -⟩ := h; exact h2
-
-theorem facts_s35 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : B17Facts x F s t) : Wire60.Surv35 x := by
-  unfold B17Facts at h
-  obtain ⟨-, -, -, -, -, -, h, -⟩ := h; exact h
-
-theorem facts_b2' {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : B17Facts x F s t) :
-    0 < ⟪x 5 - x 0, x 2 - x 0⟫ := by
-  unfold B17Facts at h
-  obtain ⟨-, -, -, -, -, -, -, -, -, -, -, hb2, -⟩ := h; exact hb2
-
 /-- `n8 . N >= 0` and the Wsign survivor `n8 . W <= 0` give `n8 . E >= 0`. -/
-theorem n8E_nonneg {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t)
+theorem n8E_nonneg {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t)
     (h8 : 0 ≤ ⟪F.N 8, x 5 - x 0⟫) : 0 ≤ ⟪F.N 8, x 2 - x 0⟫ := by
-  have hws := facts_ws hF
-  have hb2 := facts_b2' hF
-  have hO : OB1 x := (facts_dom hF).1
+  have hws := cf_ws hF
+  have hb2 := cf_b2p hF
+  have hO : OB1 x := (cf_dom hF).1
   obtain ⟨hA, hB, -, -⟩ := v012_pos_of_ob1 F hO
   have hg : 0 < -F.f 8 (x 1) := neg_pos.2 (F.neg 8 1 (by decide))
   have hne : F.f 8 (x 1) ≠ 0 := (F.neg 8 1 (by decide)).ne
@@ -408,11 +392,11 @@ theorem dview_lexAny (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
 
 /-! ## 4. the `h = 0` reduction -/
 
-theorem h0_reduce {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) (hs : s ≤ 1)
+theorem h0_reduce {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t) (hs : s ≤ 1)
     (h8 : 0 ≤ ⟪F.N 8, x 5 - x 0⟫) (hDM : ⟪x 4 - x 6, x 4 - x 0⟫ = 0) (hDN : ⟪x 4 - x 6, x 5 - x 0⟫ = 0) :
     P9 x := by
-  have hx3 := facts_hx3 hF
-  have ht := facts_ht hF
+  have hx3 := cf_hx3 hF
+  have ht := cf_ht hF
   have hk := k_neg F hDM hDN
   have e34 : x 3 - x 4 = (s - 1) • (x 4 - x 0) + t • (x 5 - x 0) := by
     have : x 3 - x 4 = (x 3 - x 0) - (x 4 - x 0) := by abel
@@ -424,7 +408,7 @@ theorem h0_reduce {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) (
     rw [this, inner_add_right, e34, inner_add_right, real_inner_smul_right, real_inner_smul_right, hDM, hDN]
     linarith
   have hMv0 : 0 ≤ ⟪x 4 - x 0, x 3 - x 6⟫ := by
-    rcases facts_s35 hF with h | h
+    rcases cf_s35 hF with h | h
     · exact h
     · exfalso
       have e : x 4 - x 6 = (x 4 - x 0) - (x 6 - x 0) := by abel
@@ -433,19 +417,19 @@ theorem h0_reduce {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) (
   refine ⟨hDM, hDN, ?_⟩
   rcases hMv0.lt_or_eq with h | h
   · exfalso
-    have hO := (facts_dom hF).1
-    obtain ⟨hc, hmc⟩ := c_m_of_n8E F (facts_hr hF) (Minimality.B17.m_r_gt F (facts_h2 hF)) (n8E_nonneg hF h8)
-    exact facts_hnl hF (dview_lexAny F hx3 ht hs hDM hDN h hk hc hmc)
+    have hO := (cf_dom hF).1
+    obtain ⟨hc, hmc⟩ := c_m_of_n8E F (cf_hr hF) (Minimality.B17.m_r_gt F (cf_h2 hF)) (n8E_nonneg hF h8)
+    exact cf_hnl hF (dview_lexAny F hx3 ht hs hDM hDN h hk hc hmc)
   · exact h.symm
 
 /-- (2) the `s = 1` piece `P9h` of `resS1_reduce` is exactly `P9`. -/
-theorem p9h_reduce {F : S0xFac 9 s0x_S24 x} {t : ℝ} (hF : B17Facts x F 1 t) (hP : P9h x) : P9 x := by
+theorem p9h_reduce {F : S0xFac 9 s0x_S24 x} {t : ℝ} (hF : CrownFacts x F 1 t) (hP : P9h x) : P9 x := by
   obtain ⟨h46, hh, -⟩ := hP
   have hDN : ⟪x 4 - x 6, x 5 - x 0⟫ = 0 := by
     have : x 4 - x 6 = (x 4 - x 0) - (x 6 - x 0) := by abel
     rw [this, inner_sub_left]; linarith
   have h8 : 0 ≤ ⟪F.N 8, x 5 - x 0⟫ :=
-    ((n8_F5_sign F (facts_hx3 hF) (facts_ht hF)).2.2 rfl).ge
+    ((n8_F5_sign F (cf_hx3 hF) (cf_ht hF)).2.2 rfl).ge
   exact h0_reduce hF le_rfl h8 hh hDN
 
 /-! ## 5. ResS37 -/
@@ -561,7 +545,7 @@ theorem resS37_reduce' {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s
       · rw [show x 6 - x 4 = -(x 4 - x 6) by abel, inner_neg_left, inner_neg_right, neg_neg]
         exact hh
       · rw [show x 6 - x 4 = -(x 4 - x 6) by abel, inner_neg_left, inner_neg_right, neg_neg]; exact hk
-    · exact h0_reduce hF hs.le h8.le hh hDN
+    · exact h0_reduce (crownFacts_of_b17 hF) hs.le h8.le hh hDN
   · exfalso
     refine hA (ll_tie x t46 (Or.inl ?_))
     rw [show x 6 - x 4 = -(x 4 - x 6) by abel, inner_neg_left, inner_neg_right, neg_neg]; exact hh
@@ -580,6 +564,6 @@ theorem resS1_of_P9 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h38 : ResOpen38 x F s 
   rcases e with e | e | e
   · exact Or.inl e
   · exact Or.inr (Or.inl e)
-  · exact Or.inr (Or.inr (p9h_reduce hF e))
+  · exact Or.inr (Or.inr (p9h_reduce (crownFacts_of_b17 hF) e))
 
 end Minimality.ResS37

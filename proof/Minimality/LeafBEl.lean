@@ -48,38 +48,6 @@ theorem gram_identity {l i j k Y E B Δ μ R0 z G0 det : ℝ}
   rw [this]; subst hΔ
   ring
 
-theorem eq25 {M0 D δ L : ℝ} (hL : 1 ≤ L) (hδ1 : δ ≤ 1) (hM : M0 = D - 1 + L * δ)
-    (hD : 0 ≤ D) : M0 + 1 ≤ L * (D + 1) := by
-  subst hM; linarith only [mul_nonneg (sub_nonneg.2 hL) hD, mul_nonneg (sub_nonneg.2 hδ1) (by linarith : (0:ℝ) ≤ L)]
-
-/-- A148 (24). -/
-theorem ineq24 {l E B M0 δ D A1 B1 : ℝ} (hl : 0 < l) (hB : 0 < B) (hB1 : B ≤ 1)
-    (hδ : δ = 1 - B) (hM0 : M0 = E - B) (hD : D = E - l * δ) (hMl : l < M0)
-    (hA1 : A1 = M0 * (D + 1) / (M0 + 1)) (hB1' : B1 = E * (E + l * B) / M0) :
-    (1 + l) * ((1 + l) * E - l * δ * M0) < (l ^ 2 + 2 * l) * A1 + B1 := by
-  have hM0p : 0 < M0 := by linarith
-  have hE : M0 ≤ E := by linarith
-  have hδ0 : 0 ≤ δ := by linarith
-  have hW : 0 < M0 + 1 := by linarith
-  have key : (l ^ 2 + 2 * l) * A1 + B1 - (1 + l) * ((1 + l) * E - l * δ * M0)
-      = l * δ * M0 * ((1 + l) - l * (l + 2) / (M0 + 1))
-        + B * ((1 + l) * E / M0 - l * (l + 2) / (M0 + 1)) := by
-    rw [hA1, hB1']; subst hδ hD hM0
-    field_simp
-    ring
-  have c1 : l * (l + 2) / (M0 + 1) < 1 + l := by
-    rw [div_lt_iff₀ hW]; nlinarith
-  have c2 : l * (l + 2) / (M0 + 1) < (1 + l) * E / M0 := by
-    have : l * (l + 2) / (M0 + 1) < 1 + l := c1
-    have h3 : 1 + l ≤ (1 + l) * E / M0 := by
-      rw [le_div_iff₀ hM0p]; nlinarith
-    linarith
-  have t1 : 0 ≤ l * δ * M0 * ((1 + l) - l * (l + 2) / (M0 + 1)) :=
-    mul_nonneg (by positivity) (by linarith)
-  have t2 : 0 < B * ((1 + l) * E / M0 - l * (l + 2) / (M0 + 1)) :=
-    mul_pos hB (by linarith)
-  linarith
-
 /-! ## Elimination (A150 interface): derive the scaled premises -/
 
 /-- A150 1c: `k ≤ μ`, `Q > 0`, `T0 ≥ Q y C4`, `T0 > 0` (T4 is redundant). -/

@@ -1,6 +1,5 @@
 module
 
-
 @[expose] public section
 /-!
 # a small verified RUP (LRAT-hint) checker, shared by all SAT routes
@@ -202,23 +201,6 @@ def run (D : Nat) : Tr → List Step → Bool
        | _ :: _ => run D (ins D db id c) rest)
     else false
 
-theorem run_sound (ρ : Nat → Bool) (D : Nat) : ∀ (steps : List Step) (db : Tr),
-    AllT (SatCl ρ) D db → run D db steps = true → False := by
-  intro steps
-  induction steps with
-  | nil => intro db _ h; simp [run] at h
-  | cons s rest ih =>
-    obtain ⟨id, c, hs⟩ := s
-    intro db hdb h
-    simp only [run] at h
-    by_cases hr : rup D db c hs = true
-    · have hsat := rup_sound ρ D db hdb c hs hr
-      simp only [hr, ite_true] at h
-      cases c with
-      | nil => obtain ⟨l, hl, _⟩ := hsat; simp at hl
-      | cons l c' => exact ih _ (ins_sound _ D db id _ hdb hsat) h
-    · simp [hr] at h
-
 /-- Load the original clauses with ids `k, k+1, ...`. -/
 def load (D : Nat) : Tr → Nat → List Cl → Tr
   | db, _, [] => db
@@ -234,13 +216,6 @@ theorem load_sound (ρ : Nat → Bool) (D : Nat) : ∀ (cs : List Cl) (db : Tr) 
     exact ih _ _ (ins_sound _ D db k c h (hc c List.mem_cons_self)) (fun d hd => hc d (List.mem_cons_of_mem _ hd))
 
 def check (D : Nat) (cnf : List Cl) (steps : List Step) : Bool := run D (load D Tr.nil 1 cnf) steps
-
-/-- **Soundness**: if the check passes, no assignment satisfies every clause of `cnf`. -/
-theorem check_sound (D : Nat) (cnf : List Cl) (steps : List Step) (h : check D cnf steps = true) :
-    ∀ ρ : Nat → Bool, ¬ ∀ c ∈ cnf, SatCl ρ c := by
-  intro ρ hρ
-  exact run_sound ρ D steps _ (load_sound ρ D cnf _ 1 (nil_allT _ D) hρ) h
-
 
 /-! ## Chunked checking: each chunk is one kernel declaration, the derived clauses are passed forward as data -/
 

@@ -1,7 +1,11 @@
 module
 
-public import Minimality.Type24OffOB1R25bbQ0
+public import MathlibSubset
+public import Minimality.CSLCorner
+public import Minimality.Type24OffOB1All11
+public import Minimality.Type24OffOB1R25bbL
 public import Minimality.Type24OffOB1R25bbL2
+public import Minimality.Type24OffOB1R25bbQ0
 
 /-!
 # Type 24 off-`OB1`: R25bb anchor views B5 / B7 and the dispatcher (job R25BB-B57)
@@ -377,14 +381,14 @@ theorem r25bbl_B5_anchor (F : S0xFac 9 s0x_S24 x)
       rw [hl, F.zero 1 0 (by decide), F.zero 1 1 (by decide)]; linarith
     have hN2 : ⟪F.N 2, r25bbl_uB5 x ε⟫ < 0 := by
       have := F.neg 2 1 (by decide)
-      rw [hl, F.zero 2 0 (by decide), F.zero 2 2 (by decide)]; nlinarith
+      rw [hl, F.zero 2 0 (by decide), F.zero 2 2 (by decide)]; nlinarith only [hε, this]
     have hN3 : ⟪F.N 3, r25bbl_uB5 x ε⟫ < 0 := by
       have a := F.neg 3 1 (by decide)
       have b := F.neg 3 2 (by decide)
-      rw [hl, F.zero 3 0 (by decide)]; nlinarith
+      rw [hl, F.zero 3 0 (by decide)]; nlinarith only [a, b, hε]
     have hN5 : 0 < ⟪F.N 5, r25bbl_uB5 x ε⟫ := by
       have := F.neg 5 0 (by decide)
-      rw [hl, F.zero 5 1 (by decide), F.zero 5 2 (by decide)]; nlinarith
+      rw [hl, F.zero 5 1 (by decide), F.zero 5 2 (by decide)]; nlinarith only [hε, this]
     have hz53 : ⟪x 5, r25bbl_uB5 x ε⟫ < ⟪x 3, r25bbl_uB5 x ε⟫ := by
       have h := q2 (r25bbl_uB5 x ε)
       have h2 : ⟪r25bbl_uB5 x ε, x 5 - x 3⟫ = ⟪x 5 - x 3, r25bbl_uB5 x ε⟫ := real_inner_comm _ _
@@ -627,7 +631,7 @@ theorem r25bbl_B7_data (F : S0xFac 9 s0x_S24 x)
     have h := F.hN 3 (x 2) (x 5)
     rw [e25, real_inner_smul_right, ← F.hN 3 (x 6) (x 4), z5, z4] at h
     rw [hw', F.inner_sub 3 2 0, F.inner_sub 3 6 4, z0, z4]
-    nlinarith [mul_pos (neg_pos.mpr n6) (sub_pos.mpr hF50)]
+    nlinarith only [h, hF4, mul_pos (neg_pos.mpr n6) (sub_pos.mpr hF50)]
   · -- N4
     have z0 : F.f 4 (x 0) = 0 := F.zero 4 0 (by decide)
     have z4 : F.f 4 (x 4) = 0 := F.zero 4 4 (by decide)
@@ -790,7 +794,7 @@ theorem r25bbl_B7_anchor (F : S0xFac 9 s0x_S24 x)
     have e6' : 0 < ⟪F.N 6, r25bbl_uB7 F ε⟫ := by rw [inner_zero_left] at e6; exact e6
     have e8' : 0 < ⟪F.N 8, r25bbl_uB7 F ε⟫ := by rw [inner_zero_left] at e8; exact e8
     have hN7 : ⟪F.N 7, r25bbl_uB7 F ε⟫ = 0 := by rw [lin, n7, m7]; ring
-    have hN2 : 0 < ⟪F.N 2, r25bbl_uB7 F ε⟫ := by rw [lin, n2]; nlinarith
+    have hN2 : 0 < ⟪F.N 2, r25bbl_uB7 F ε⟫ := by rw [lin, n2]; nlinarith only [hε, m2]
     have hz64 : ⟪x 6, r25bbl_uB7 F ε⟫ < ⟪x 4, r25bbl_uB7 F ε⟫ := by
       rw [← sub_pos, ← inner_sub_left, ← neg_sub, inner_neg_left, lin]
       nlinarith

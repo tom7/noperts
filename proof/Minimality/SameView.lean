@@ -1,13 +1,8 @@
 module
 
+public import MathlibSubset
 public import Minimality.RobustEdge
-public import Mathlib
 public import Minimality.Type24Corner
-public import Minimality.Prism
-public import Minimality.SlideDS
-public import Minimality.RimHDN
-public import Minimality.Type24DS
-public import Minimality.Type24Circle
 
 @[expose] public section
 
@@ -77,86 +72,6 @@ def FrontDiag (d₀ d₁ e₀ e₁ u : ℝ³) : Prop :=
   ∃ s t γ : ℝ, 0 ≤ s ∧ s ≤ 1 ∧ 0 ≤ t ∧ t ≤ 1 ∧ 0 < γ ∧
     (d₀ + s • (d₁ - d₀)) - (e₀ + t • (e₁ - e₀)) = γ • u
 
-theorem FrontDiag.swap_e {d₀ d₁ e₀ e₁ u : ℝ³} (h : FrontDiag d₀ d₁ e₀ e₁ u) :
-    FrontDiag d₀ d₁ e₁ e₀ u := by
-  obtain ⟨s, t, γ, hs0, hs1, ht0, ht1, hγ, he⟩ := h
-  refine ⟨s, 1 - t, γ, hs0, hs1, by linarith, by linarith, hγ, ?_⟩
-  rw [← he]; module
-
-/-- **Lemma 20.26, depth form.**  If `[d₀, d₁]` passes in front of `[e₀, e₁]` along `u ≠ 0`,
-then `{d₀, d₁}` is never weakly below `{e₀, e₁}` at `u`, whatever the ties. -/
-theorem FrontDiag.not_back {d₀ d₁ e₀ e₁ u : ℝ³} (h : FrontDiag d₀ d₁ e₀ e₁ u) (hu : u ≠ 0) :
-    ¬ (max ⟪d₀, u⟫ ⟪d₁, u⟫ ≤ min ⟪e₀, u⟫ ⟪e₁, u⟫) := by
-  obtain ⟨s, t, γ, hs0, hs1, ht0, ht1, hγ, he⟩ := h
-  intro hle
-  simp only [max_le_iff, le_min_iff] at hle
-  obtain ⟨⟨h1, h2⟩, h3, h4⟩ := hle
-  have huu : 0 < ⟪u, u⟫ := real_inner_self_pos.mpr hu
-  have i5 := congrArg (fun x => ⟪x, u⟫) he
-  simp only [inner_sub_left, inner_add_left, real_inner_smul_left] at i5
-  set D0 := ⟪d₀, u⟫
-  set D1 := ⟪d₁, u⟫
-  set E0 := ⟪e₀, u⟫
-  set E1 := ⟪e₁, u⟫
-  have k0 : D0 + s * (D1 - D0) ≤ E0 := by
-    nlinarith [mul_nonneg (sub_nonneg.mpr hs1) (sub_nonneg.mpr h1),
-      mul_nonneg hs0 (sub_nonneg.mpr h2)]
-  have k1 : D0 + s * (D1 - D0) ≤ E1 := by
-    nlinarith [mul_nonneg (sub_nonneg.mpr hs1) (sub_nonneg.mpr h3),
-      mul_nonneg hs0 (sub_nonneg.mpr h4)]
-  have k2 : D0 + s * (D1 - D0) ≤ E0 + t * (E1 - E0) := by
-    nlinarith [mul_nonneg (sub_nonneg.mpr ht1) (sub_nonneg.mpr k0),
-      mul_nonneg ht0 (sub_nonneg.mpr k1)]
-  nlinarith [mul_pos hγ huu]
-
-/-- **Lemma 20.26, failure form**: a closed failure of a 4-corner rim with front diagonal
-`{d₀, d₁}` is `{d₀, d₁}` weakly above `{e₀, e₁}` (the forced orders hold even at ties). -/
-theorem FrontDiag.fails4 {d₀ d₁ e₀ e₁ u : ℝ³} (h : FrontDiag d₀ d₁ e₀ e₁ u) (hu : u ≠ 0)
-    (hF : Fails4 d₀ d₁ e₀ e₁ u) : max ⟪e₀, u⟫ ⟪e₁, u⟫ ≤ min ⟪d₀, u⟫ ⟪d₁, u⟫ :=
-  hF.resolve_left (h.not_back hu)
-
-/-- **Lemma 20.26, Cramer form** (`γ` as a determinant quotient).  For a strictly convex
-counterclockwise rim `(y, a, c, b)` at `u`, the diagonal `[y, c]` is in front if
-`[c − y, b − a, y − a] > 0` and `[a, b]` is in front if it is `< 0`.  (Over the crossing,
-`(a + t (b − a)) − (y + s (c − y)) = μ u` with `μ [c − y, b − a, u] = −[c − y, b − a, y − a]`,
-and `[c − y, b − a, u] > 0` is the rim's area.) -/
-theorem frontDiag_of_rim {y a c b u : ℝ³}
-    (q₁ : 0 < det3 (a - y) (c - y) u) (q₂ : 0 < det3 (c - a) (b - a) u)
-    (q₃ : 0 < det3 (b - c) (y - c) u) (q₄ : 0 < det3 (y - b) (a - b) u) :
-    (0 < det3 (c - y) (b - a) (y - a) → FrontDiag y c a b u) ∧
-      (det3 (c - y) (b - a) (y - a) < 0 → FrontDiag a b y c u) := by
-  have i1 : det3 (c - y) (a - y) u = -det3 (a - y) (c - y) u := by
-    simp only [det3_expand, PiLp.sub_apply]; ring
-  have i2 : det3 (c - y) (b - y) u = det3 (b - c) (y - c) u := by
-    simp only [det3_expand, PiLp.sub_apply]; ring
-  have i3 : det3 (b - a) (y - a) u = det3 (y - b) (a - b) u := by
-    simp only [det3_expand, PiLp.sub_apply]; ring
-  have i4 : det3 (b - a) (c - a) u = -det3 (c - a) (b - a) u := by
-    simp only [det3_expand, PiLp.sub_apply]; ring
-  have hsm : SegMeet y c a b u := by
-    refine segMeet_of_sides ?_ ?_
-    · rw [i1, i2]; nlinarith
-    · rw [i3, i4]; nlinarith
-  obtain ⟨s, t, μ, hs0, hs1, ht0, ht1, h⟩ := hsm
-  have hΔ : det3 (c - y) (b - a) u = det3 (a - y) (c - y) u + det3 (b - c) (y - c) u := by
-    simp only [det3_expand, PiLp.sub_apply]; ring
-  have hΔ0 : 0 < det3 (c - y) (b - a) u := by rw [hΔ]; linarith
-  have key : μ * det3 (c - y) (b - a) u = -det3 (c - y) (b - a) (y - a) := by
-    have e := congrArg (fun X => det3 (c - y) (b - a) X) h
-    simp only [det3_expand, PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply,
-      smul_eq_mul] at e ⊢
-    linear_combination -e
-  constructor
-  · intro hΓ
-    have hμ : μ < 0 := by
-      by_contra hn; push Not at hn; nlinarith [mul_nonneg hn hΔ0.le]
-    refine ⟨s, t, -μ, hs0, hs1, ht0, ht1, by linarith, ?_⟩
-    rw [neg_smul, ← h]; abel
-  · intro hΓ
-    have hμ : 0 < μ := by
-      by_contra hn; push Not at hn; nlinarith [mul_nonneg (neg_nonneg.mpr hn) hΔ0.le]
-    exact ⟨t, s, μ, ht0, ht1, hs0, hs1, hμ, h⟩
-
 /-! ### 4-corner tests with ties -/
 
 /-- **A 4-corner test with ties allowed**: `QuadTest` without the distinct depths.  The rim
@@ -177,27 +92,6 @@ def QuadTestR (V : Finset ℝ³) (u y a c b : ℝ³) : Prop :=
 /-- A 4-corner test with ties allowed, with the rim `(y, a, c, b)` in either orientation. -/
 def QuadTestR' (V : Finset ℝ³) (u y a c b : ℝ³) : Prop :=
   QuadTestR V u y a c b ∨ QuadTestR V u y b c a
-
-theorem QuadTest.toR {V : Finset ℝ³} {u y a c b : ℝ³} (h : QuadTest V u y a c b) :
-    QuadTestR V u y a c b := by
-  obtain ⟨M, D, Wn, hu, hyV, haV, hbV, hcV, hyM, haM, hbM, hcM, q₁, q₂, q₃, q₄, hrest, -, hM,
-    hD, hnd, hW⟩ := h
-  exact ⟨M, D, Wn, hu, hyV, haV, hbV, hcV, hyM, haM, hbM, hcM, q₁, q₂, q₃, q₄, hrest, hM, hD,
-    hnd, hW⟩
-
-theorem QuadTest'.toR {V : Finset ℝ³} {u y a c b : ℝ³} (h : QuadTest' V u y a c b) :
-    QuadTestR' V u y a c b :=
-  h.imp QuadTest.toR QuadTest.toR
-
-theorem QuadTestR.ne_zero {V : Finset ℝ³} {u y a c b : ℝ³} (h : QuadTestR V u y a c b) :
-    u ≠ 0 := by
-  obtain ⟨-, -, -, hu, -⟩ := h
-  exact hu
-
-theorem QuadTestR'.ne_zero {V : Finset ℝ³} {u y a c b : ℝ³} (h : QuadTestR' V u y a c b) :
-    u ≠ 0 := by
-  rcases h with h | h
-  exacts [h.ne_zero, h.ne_zero]
 
 /-- A 4-corner rim whose diagonals are not weakly separated (`¬ Fails4`) is `NWS4`. -/
 theorem nws4_of_not_fails4 {y a c b u : ℝ³} (hF : ¬ Fails4 y c a b u) :
@@ -261,38 +155,9 @@ theorem QuadTestR'.isRupert {V : Finset ℝ³} {u y a c b : ℝ³} (h : QuadTest
   · exact h.isRupert hF
   · exact h.isRupert (fun h' => hF (fails4_swap.mp h'))
 
-/-- **Lemma 20.26, Cramer form, either orientation**: for a 4-corner test `(y, a, c, b)`,
-`{y, c}` is the front diagonal when `[c − y, b − a, y − a]` and `[c − y, b − a, u]` have the
-same sign (both products flip with the orientation). -/
-theorem QuadTestR'.frontDiag {V : Finset ℝ³} {u y a c b : ℝ³} (h : QuadTestR' V u y a c b)
-    (hΓ : 0 < det3 (c - y) (b - a) (y - a) * det3 (c - y) (b - a) u) :
-    FrontDiag y c a b u := by
-  rcases h with ⟨-, -, -, -, -, -, -, -, -, -, -, -, q₁, q₂, q₃, q₄, -⟩ |
-    ⟨-, -, -, -, -, -, -, -, -, -, -, -, q₁, q₂, q₃, q₄, -⟩
-  · have hΔ : det3 (c - y) (b - a) u = det3 (a - y) (c - y) u + det3 (b - c) (y - c) u := by
-      simp only [det3_expand, PiLp.sub_apply]; ring
-    have hΔ0 : 0 < det3 (c - y) (b - a) u := by rw [hΔ]; linarith
-    exact (frontDiag_of_rim q₁ q₂ q₃ q₄).1 (pos_of_mul_pos_left hΓ hΔ0.le)
-  · have hΔ : det3 (c - y) (a - b) u = det3 (b - y) (c - y) u + det3 (a - c) (y - c) u := by
-      simp only [det3_expand, PiLp.sub_apply]; ring
-    have hΔ0 : 0 < det3 (c - y) (a - b) u := by rw [hΔ]; linarith
-    have e1 : det3 (c - y) (a - b) u = -det3 (c - y) (b - a) u := by
-      simp only [det3_expand, PiLp.sub_apply]; ring
-    have e2 : det3 (c - y) (a - b) (y - b) = -det3 (c - y) (b - a) (y - a) := by
-      simp only [det3_expand, PiLp.sub_apply]; ring
-    have hΓ' : 0 < det3 (c - y) (a - b) (y - b) := by
-      rw [e2]; rw [e1] at hΔ0; nlinarith
-    exact ((frontDiag_of_rim q₁ q₂ q₃ q₄).1 hΓ').swap_e
-
 /-! ### Lemma 20.27: the same-view pair -/
 
 /-! ### Corollary 20.27′ (the piercing form) = Lemma E -/
-
-/-- The segment `[a, b]` meets the closed triangle `(v, w, c)` iff `[b, a]` does. -/
-theorem SegMeetsTri.swap {a b v w c : ℝ³} (h : SegMeetsTri a b v w c) : SegMeetsTri b a v w c := by
-  obtain ⟨t, α, β, γ, ht0, ht1, hα, hβ, hγ, hsum, he⟩ := h
-  refine ⟨1 - t, α, β, γ, by linarith, by linarith, hα, hβ, hγ, hsum, ?_⟩
-  rw [← he]; module
 
 /-! ### Type 24: the pairs along `36` and `23` -/
 

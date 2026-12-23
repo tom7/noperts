@@ -221,9 +221,106 @@ theorem NV_pos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) :
 theorem h5_of_d {F : S0xFac 9 s0x_S24 x} (hd : Yf x 5 0 ≤ 1) : 0 ≤ ⟪F.N 5, x 5 - x 0⟫ :=
   not_lt.1 (fun h => absurd ((n5_F5_neg_iff F).1 h) (not_lt.2 hd))
 
-theorem b1_nonneg {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) (hd : Yf x 5 0 ≤ 1) :
+end Minimality.B17Bridge
+
+namespace Minimality.Crown38
+open Minimality.B17Bridge
+
+variable {x : Fin 7 → ℝ³}
+
+/-- the facts the `d <= 1` / `s = 1` closers of `A35`, `A31Red`, `ResS37` use, in the weakest form:
+they hold on `B17Facts` (`crownFacts_of_b17`), and on the crown (`RN7`, `r > 1`, `b2 > 0`) except possibly
+`s35` (`Crown38.crownFacts_of`). -/
+structure CrownFacts (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop where
+  dom : CoreRestDomain x F s t
+  hr : 1 < Yf x 3 2
+  hq : Yf x 3 1 ≤ 1
+  h2 : 0 < ⟪F.N 2, x 6 - x 3⟫
+  b2p : 0 < ⟪x 5 - x 0, x 2 - x 0⟫
+  h7 : 0 < ⟪F.N 7, x 5 - x 0⟫
+  s35 : Wire60.Surv35 x
+  ws3 : 0 < ⟪F.N 3, Wn x⟫
+  ws : ⟪F.N 8, Wn x⟫ ≤ 0
+  mW : ⟪x 4 - x 0, Wn x⟫ ≤ 0
+  e52 : ⟪x 5, x 2 - x 0⟫ < ⟪x 2, x 2 - x 0⟫
+
+variable {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
+
+theorem cf_dom (h : CrownFacts x F s t) : CoreRestDomain x F s t := h.dom
+theorem cf_hx3 (h : CrownFacts x F s t) : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0) := h.dom.2.2.2.2.2.2.1
+theorem cf_hs (h : CrownFacts x F s t) : 0 < s := h.dom.2.2.2.2.1
+theorem cf_ht (h : CrownFacts x F s t) : 0 < t := h.dom.2.2.2.2.2.1
+theorem cf_hnl (h : CrownFacts x F s t) : ¬ Gen.LexAny F := h.dom.2.1.1.2.2.2.1
+theorem cf_h7 (h : CrownFacts x F s t) : 0 < ⟪F.N 7, x 5 - x 0⟫ := h.h7
+theorem cf_hb2 (h : CrownFacts x F s t) : 0 < ⟪x 2 - x 0, x 5 - x 0⟫ := by
+  rw [real_inner_comm]; exact h.b2p
+theorem cf_b2p (h : CrownFacts x F s t) : 0 < ⟪x 5 - x 0, x 2 - x 0⟫ := h.b2p
+theorem cf_hq (h : CrownFacts x F s t) : Yf x 3 1 ≤ 1 := h.hq
+theorem cf_hr (h : CrownFacts x F s t) : 1 < Yf x 3 2 := h.hr
+theorem cf_ws (h : CrownFacts x F s t) : ⟪F.N 8, Wn x⟫ ≤ 0 := h.ws
+theorem cf_h2 (h : CrownFacts x F s t) : 0 < ⟪F.N 2, x 6 - x 3⟫ := h.h2
+theorem cf_s35 (h : CrownFacts x F s t) : Wire60.Surv35 x := h.s35
+theorem cf_ws3 (h : CrownFacts x F s t) : 0 < ⟪F.N 3, Wn x⟫ := h.ws3
+theorem cf_mW (h : CrownFacts x F s t) : ⟪x 4 - x 0, Wn x⟫ ≤ 0 := h.mW
+theorem cf_e52 (h : CrownFacts x F s t) : ⟪x 5, x 2 - x 0⟫ < ⟪x 2, x 2 - x 0⟫ := h.e52
+
+theorem crownFacts_of_b17 (hF : B17Facts x F s t) : CrownFacts x F s t := by
+  have hCR := facts_dom hF
+  have hO : OB1 x := hCR.1
+  obtain ⟨-, hBox, -, -, h2, -, s35, -, hR17, -, hws, b2p, h7⟩ := id hF
+  obtain ⟨-, -, -, hA, -⟩ := A11.crown_data_of_rgt1 hCR (facts_hr hF)
+  obtain ⟨y30, y31, y32⟩ := TailK1aClose.yf_obl F 3
+  have hr' : 1 < oblX6 x 3 := by rw [← y32]; exact facts_hr hF
+  have hq' : oblX2 x 3 ≤ 1 := by rw [← y31]; exact facts_hq hF
+  have hmW : ⟪x 4 - x 0, Wn x⟫ ≤ 0 := by
+    obtain ⟨hA', hB', hM, -⟩ := v012_pos_of_ob1 F hO
+    have hA0 : 0 < A025 x := by unfold A025; exact hA'
+    have hB0 : 0 < B025 x := by unfold B025; exact hB'
+    have hZ : Gm x 0 0 * Gm x 1 1 - Gm x 0 1 ^ 2 ≠ 0 := by intro h; linarith [hM]
+    rw [depth_z4 F (yf52_pos' F).ne' hA0.ne' (by linarith : A025 x + B025 x ≠ 0) hZ]
+    have hc := yf42_pos' F
+    nlinarith [mul_nonneg hc.le (sub_nonneg.2 hR17)]
+  have hlt := (e_rows_strict F hO hr' hq' (boxL2_D_pos hCR hBox) hA.2.1).2
+  exact ⟨hCR, facts_hr hF, facts_hq hF, h2, b2p, h7, s35, hws.1, hws.2, hmW, hlt⟩
+
+end Minimality.Crown38
+
+namespace Minimality.H38
+open Minimality.Crown38 Minimality.B17Bridge
+
+variable {x : Fin 7 → ℝ³}
+
+/-- **H38** (Astra A39): the crown facts of `Crown38.CrownFacts` plus the WEAK box row `D >= 0`,
+`w (X + i) <= g + i` (`X = Gm 1 1`, `i = -Gm 0 1`, `g = Gm 0 0`; `RN7` is the equality case). -/
+structure H38Facts (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop extends CrownFacts x F s t where
+  hD : omega3 x * (Gm x 1 1 - Gm x 0 1) ≤ Gm x 0 0 - Gm x 0 1
+
+theorem h38_dom {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : H38Facts x F s t) : CoreRestDomain x F s t := h.dom
+theorem h38_hx3 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : H38Facts x F s t) :
+    x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0) := cf_hx3 h.toCrownFacts
+theorem h38_hs {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : H38Facts x F s t) : 0 < s := cf_hs h.toCrownFacts
+theorem h38_ht {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : H38Facts x F s t) : 0 < t := cf_ht h.toCrownFacts
+theorem h38_hnl {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : H38Facts x F s t) : ¬ Gen.LexAny F := cf_hnl h.toCrownFacts
+theorem h38_hb2 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : H38Facts x F s t) :
+    0 < ⟪x 2 - x 0, x 5 - x 0⟫ := cf_hb2 h.toCrownFacts
+theorem h38_hq {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : H38Facts x F s t) : Yf x 3 1 ≤ 1 := h.hq
+theorem h38_hr {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : H38Facts x F s t) : 1 < Yf x 3 2 := h.hr
+theorem h38_h7 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : H38Facts x F s t) : 0 < ⟪F.N 7, x 5 - x 0⟫ := h.h7
+
+theorem h38Facts_of_b17 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) : H38Facts x F s t :=
+  { toCrownFacts := crownFacts_of_b17 hF
+    hD := (Minimality.B17.boxL2_D_pos (facts_dom hF) (facts_boxL2 hF)).le }
+
+end Minimality.H38
+
+namespace Minimality.B17Bridge
+open Minimality.Crown38
+
+variable {x : Fin 7 → ℝ³}
+
+theorem b1_nonneg {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t) (hd : Yf x 5 0 ≤ 1) :
     0 ≤ ⟪x 1 - x 0, x 5 - x 0⟫ := by
-  have hO : OB1 x := (facts_dom hF).1
+  have hO : OB1 x := (cf_dom hF).1
   have e : x 1 - x 0 = -(x 0 - x 1) := by abel
   have h5 : x 5 - x 0 = (Yf x 5 0 - 1) • (x 0 - x 1) + Yf x 5 1 • (x 2 - x 1) + Yf x 5 2 • (x 6 - x 1) := by
     have := hxY F 5
@@ -243,7 +340,7 @@ theorem b12_of_b17 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) 
   have hO : OB1 x := (facts_dom hF).1
   obtain ⟨hA, hB, -, -⟩ := FootView012b.v012_pos_of_ob1 F hO
   have hNV := NV_pos hF
-  have hb1 := b1_nonneg hF hd
+  have hb1 := b1_nonneg (crownFacts_of_b17 hF) hd
   rw [V012_eq] at hNV
   simp only [inner_add_right, real_inner_smul_right] at hNV
   have q1 : ⟪x 1 - x 0, x 5 - x 0⟫ = -⟪x 0 - x 1, x 5 - x 0⟫ := by
@@ -260,11 +357,11 @@ theorem b12_of_b17 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) 
   nlinarith [mul_nonneg hA.le hb1, mul_nonneg hB.le (neg_nonneg.2 hu2)]
 
 /-- `b1 <= b6` -/
-theorem b16_of_b17 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t) (hd : Yf x 5 0 ≤ 1) :
+theorem b16_of_b17 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : CrownFacts x F s t) (hd : Yf x 5 0 ≤ 1) :
     ⟪x 1 - x 0, x 5 - x 0⟫ ≤ ⟪x 6 - x 0, x 5 - x 0⟫ := by
-  have hCR := facts_dom hF
+  have hCR := cf_dom hF
   have hw := w_pos hCR
-  obtain ⟨-, h5⟩ := mirror_rows hCR (facts_hq hF)
+  obtain ⟨-, h5⟩ := mirror_rows hCR (cf_hq hF)
   have hb1 := b1_nonneg hF hd
   have q1 : ⟪x 1 - x 0, x 5 - x 0⟫ = -⟪x 0 - x 1, x 5 - x 0⟫ := by
     rw [show x 1 - x 0 = -(x 0 - x 1) by abel, inner_neg_left]
@@ -288,8 +385,8 @@ theorem d1_le_of_b17 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : B17Facts x F s t
     (hs1 : s ≤ 1) (h8E : s = 1 → 0 ≤ ⟪F.N 8, x 2 - x 0⟫)
     (hb64 : ⟪x 6 - x 0, x 5 - x 0⟫ < ⟪x 4 - x 0, x 5 - x 0⟫) : Open38 x :=
   d1_le_open38 F (facts_hx3 hF) (facts_hs hF) (facts_ht hF) (hst_of_fac F (facts_hx3 hF) (facts_hs hF)
-    (facts_ht hF)) hs1 h8E (h5_of_d hd) (facts_h7 hF) (b1_nonneg hF hd) (b12_of_b17 hF hd)
-    (b16_of_b17 hF hd) hb64 (facts_hnl hF)
+    (facts_ht hF)) hs1 h8E (h5_of_d hd) (facts_h7 hF) (b1_nonneg (crownFacts_of_b17 hF) hd) (b12_of_b17 hF hd)
+    (b16_of_b17 (crownFacts_of_b17 hF) hd) hb64 (facts_hnl hF)
 
 
 /-! ## reductions of the residue Props to `Open38` and named exceptions -/

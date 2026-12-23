@@ -1,7 +1,8 @@
 module
 
+public import MathlibSubset
+public import Minimality.Type24OffOB1All10
 public import Minimality.Type24OffOB1R25z
-public import Minimality.Type24OffOB1All11
 
 /-!
 # Type 24 off-`OB1`: the `R25z` cut as a conjunct of the residue (job OFFR25Z2)

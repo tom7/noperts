@@ -2,7 +2,6 @@ module
 
 public import Minimality.Type24Circle
 public import Minimality.HDNRim24
-public import Minimality.LinkRim24
 public import Minimality.RimCellConv
 
 @[expose] public section

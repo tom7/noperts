@@ -1,8 +1,10 @@
 module
 
-public import Minimality.Type24OffOB1SpineA5
-public import Minimality.Type24NxSign
+public import MathlibSubset
 public import Minimality.Type24Cell
+public import Minimality.Type24NxSign
+public import Minimality.Type24OffOB1Res
+public import Minimality.Type24OffOB1SpineA5
 
 /-!
 # Type 24 off-`OB1`: the S3 sliver of the J0a locus, part b (job SPINEA5B)

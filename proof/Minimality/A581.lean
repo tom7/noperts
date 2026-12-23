@@ -28,19 +28,6 @@ variable {x : Fin 7 → ℝ³}
 
 /-! ### Step A: facet `0345` up at `x2 - x6` on `R13` -/
 
-/-- **Pure core.**  `b vy + (a + c - 1) vz = (1 - a)(k - vz)` (facet `0345` through `x4`), `k > vz`, `a ≤ 1`,
-`A > 0`, `b B > (a + c - 1) A` (`n4 > 0`), `a + c > 1`, `A vy + B vz < 0` (`n3 < 0`) ⇒ `vz < 0 < vy`. -/
-theorem n3_core {vy vz k a b c A B : ℝ} (hb : 0 < b) (hac : 0 < a + c - 1) (ha : a ≤ 1) (hk : vz < k)
-    (hA : 0 < A) (e3 : b * vy + (a + c - 1) * vz = (1 - a) * (k - vz)) (h4 : (a + c - 1) * A < b * B)
-    (h3 : A * vy + B * vz < 0) : vz < 0 ∧ 0 < vy := by
-  have h0 : 0 ≤ b * vy + (a + c - 1) * vz := by rw [e3]; exact mul_nonneg (by linarith) (by linarith)
-  have hz : vz < 0 := by
-    by_contra hn
-    push Not at hn
-    nlinarith [mul_nonneg hA.le h0, mul_nonneg hn (by linarith : (0 : ℝ) ≤ b * B - (a + c - 1) * A)]
-  refine ⟨hz, ?_⟩
-  nlinarith [mul_pos hac (neg_pos.mpr hz)]
-
 /-! ### Facet signs at `u = x2 - x6` and the tilts `±(x0 - x1)` -/
 
 /-- Facet `236` at `x0 - x1`: down iff `q + r > 1` (`ω3 > 0`). -/

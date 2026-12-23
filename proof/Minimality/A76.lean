@@ -1,6 +1,7 @@
 module
 
-public import Minimality.A75
+public import MathlibSubset
+public import Minimality.A70
 
 /-!
 # A76: leaf b p < 1 -- the A65 `tau > 0` closer needs no `p >= 1` (pnear1, 12-17)

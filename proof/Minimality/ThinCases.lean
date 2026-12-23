@@ -1,9 +1,7 @@
 module
 
-public import Minimality.ThinBox
-public import Mathlib.Analysis.Convex.Radon
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-public import Mathlib
+public import MathlibSubset
+public import Minimality.Planes
 
 /-! Assembly of "thin solid => BoxApplies" (THIN-LEAN-SPEC.md 2.0, 2.1, 2.2).
 L3 and L4 (exists_dir_small_dots, exists_line_fit) are in Minimality/ThinArc.lean. -/

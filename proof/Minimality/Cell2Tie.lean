@@ -1,9 +1,7 @@
 module
 
+public import MathlibSubset
 public import Minimality.Cell2CrownA
-public import Minimality.FootView025
-public import Minimality.Type24CornerOpen
-public import Minimality.ChainTails3
 public import Minimality.Cell2LC
 
 @[expose] public section

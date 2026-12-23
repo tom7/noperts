@@ -1,6 +1,7 @@
 module
 
 public import Minimality.Type24Metric
+public import Minimality.Type24WP
 
 @[expose] public section
 

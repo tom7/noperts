@@ -1,14 +1,11 @@
 module
 
-public import Minimality.Type24OffOB1Res45
-public import Minimality.Type24OffOB1K0G1Tie
-public import Minimality.Type24OffOB1K0G1Face7
-public import Minimality.Type24OffOB1K0R4Window
-public import Minimality.Type24OffOB1K0R4Edge
-public import Minimality.Type24OffOB1K0Q2Hz
-public import Minimality.Type24OffOB1K0TieLE12
-public import Minimality.LevelCorner
+public import MathlibSubset
 public import Minimality.LevelCorner2
+public import Minimality.Type24OffOB1K0Q2Hz
+public import Minimality.Type24OffOB1Res40
+public import Minimality.Type24OffOB1Res43
+public import Minimality.Type24OffOB1Res45
 
 /-!
 # Type24OffOB1Final

@@ -28,7 +28,7 @@ open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimal
   Minimality.RimBridge Minimality.EdgeOrient24 Minimality.G13ViewA Minimality.G13ViewA2
   Minimality.W7Circle Minimality.SweepIds Minimality.W7Mid Minimality.W7Line Minimality.W6Circle
   Minimality.W6Views Minimality.G10DUWire Minimality.G10Core1 Minimality.G10Core2
-  Minimality.FootView126 Minimality.FootView025 Minimality.ChainTails3 Minimality.ChainTails6
+  Minimality.FootView126 Minimality.FootView025 Minimality.ChainTails3
   Minimality.G13CornerProof Minimality.BoxV012Proof Minimality.G13Assembly2
 
 open Minimality.RimBridge24
@@ -297,18 +297,6 @@ theorem isRupert_or_patII7' (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) (hFC : ¬ M
           intro hh; apply hII; unfold PatII7w; rw [e]; exact hh
         exact isRupert_rim0536_E0 F hC (t4_pos hC) ht42 le_rfl h hz0.le hz' hII'
 
-/-- Cell core (no `S5_num`, no `G10DUCornerL`): the cell argument from `h5`, `h5'` and the boxes. -/
-theorem cell_core (F : S0xFac 9 s0x_S24 x) {s τ : ℝ} (hCR : CoreRestDomain x F s τ)
-    (hL1 : BoxL1 x F) (hR1 : BoxR1 x F) (hq : 1 < Yf x 3 1) (hd : Yf x 5 0 ≤ 1)
-    (h5 : 1 < h012 x 5) (h5' : 1 < h012 (x ∘ pi24) 4) :
-    IsRupert (univ.image x) ∨ PatII7w x := by
-  by_cases hnot : IsRupert (univ.image x)
-  · exact Or.inl hnot
-  · have hCb : CbarIn x := Minimality.ChainTails3.cbarIn_of_coreRestDomain hCR
-    have hz := grand_miracle_w7 F hCR hnot hL1 hR1 hd h5 h5'
-      (tstar_pos F hCb hq).le (tstar_le_o3 hCb)
-    exact isRupert_or_patII7' F hCb (noFC hCR) hq hz
-
 /-! ### 2. The `pi24` mirror cell (second disjunct of `G10DUCore`) -/
 
 theorem comp_pi24_pi24 (x : Fin 7 → ℝ³) : (x ∘ pi24) ∘ pi24 = x := by
@@ -324,19 +312,6 @@ theorem s5_comp_pi24 (F : S0xFac 9 s0x_S24 x) :
     show Gm (x ∘ pi24) 1 1 = Gm x 2 2 from rfl, show Gm (x ∘ pi24) 0 1 = Gm x 0 2 from rfl,
     show Gm (x ∘ pi24) 0 2 = Gm x 0 1 from rfl, show Gm (x ∘ pi24) 1 2 = Gm x 2 1 from rfl,
     hs21]
-
-theorem boxL1_dm {F : S0xFac 9 s0x_S24 x} (h : BoxL1 x F) :
-    BoxL1 ((x ∘ pi24) ∘ pi24) (sym24 (sym24 F)) := by
-  unfold BoxL1 at h ⊢
-  simp only [sym24_N, sig24_sig24]
-  rw [comp_pi24_pi24]
-  exact h
-
-theorem boxL1a_dm {F : S0xFac 9 s0x_S24 x} (h : BoxL1a x F) :
-    BoxL1a ((x ∘ pi24) ∘ pi24) (sym24 (sym24 F)) := by
-  refine ⟨boxL1_dm h.1, ?_, ?_⟩
-  · rw [comp_pi24_pi24]; exact h.2.1
-  · rw [comp_pi24_pi24]; exact h.2.2
 
 /-! ### 3. Summary: the two disjuncts of `G10DUCore`, the cells and the open cells -/
 

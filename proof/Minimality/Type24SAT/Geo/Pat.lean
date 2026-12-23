@@ -1,6 +1,7 @@
 module
 
-public import Minimality.Type24SAT.Geo.Tabs
+public import Mathlib.Tactic
+public import Minimality.Type24SAT.Geo.Ent2
 
 @[expose] public section
 

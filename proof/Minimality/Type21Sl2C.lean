@@ -1,5 +1,7 @@
 module
 
+public import MathlibSubset
+public import Minimality.LexCellBase
 public import Minimality.Type21Sl2B
 
 @[expose] public section

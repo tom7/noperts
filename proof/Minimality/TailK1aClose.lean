@@ -315,31 +315,6 @@ theorem pp_gen34 {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 0) (a b 
 
 /-! ### The six parallel-pair instances (frame inequalities as named hypotheses) -/
 
-theorem pp_C {x : Fin 7 → ℝ³} {s t : ℝ} (H : Facts (Yf x) s t)
-    (hE : (frameE x 1 0 2 6).det ≠ 0)
-    (hDb : Yf x 4 1 - Yf x 3 1 < 0)
-    (hdiff : 0 < (Yf x 4 1 * Yf x 3 0 - Yf x 4 0 * Yf x 3 1) - (Yf x 4 1 - Yf x 3 1)) :
-    ParPairAt (fun i => x (cJ34 i)) (x 4 - x 3) 1 0 := by
-  refine pp_gen34 hE 1 0 ?_
-  intro j hj
-  rcases zc4 j with rfl | rfl | rfl | rfl
-  · exact absurd rfl hj
-  · show cr34 (Yf x 4 - Yf x 3) (Yf x 6 - Yf x 1) (Yf x 1 - Yf x 0) *
-        cr34 (Yf x 4 - Yf x 3) (Yf x 6 - Yf x 1) (Yf x 0 - Yf x 1) < 0
-    simp only [cr34, H.hY0, H.hY1, H.hY2, H.hY6, Pi.sub_apply, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val]
-    nlinarith [mul_pos (neg_pos.2 hDb) (neg_pos.2 hDb)]
-  · show cr34 (Yf x 4 - Yf x 3) (Yf x 6 - Yf x 1) (Yf x 6 - Yf x 0) *
-        cr34 (Yf x 4 - Yf x 3) (Yf x 6 - Yf x 1) (Yf x 0 - Yf x 1) < 0
-    simp only [cr34, H.hY0, H.hY1, H.hY2, H.hY6, Pi.sub_apply, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val]
-    nlinarith [mul_pos (neg_pos.2 hDb) (neg_pos.2 hDb)]
-  · show cr34 (Yf x 4 - Yf x 3) (Yf x 6 - Yf x 1) (Yf x 4 - Yf x 0) *
-        cr34 (Yf x 4 - Yf x 3) (Yf x 6 - Yf x 1) (Yf x 0 - Yf x 1) < 0
-    simp only [cr34, H.hY0, H.hY1, H.hY2, H.hY6, Pi.sub_apply, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val]
-    nlinarith [mul_neg_of_pos_of_neg hdiff hDb]
-
 theorem pp_D1 {x : Fin 7 → ℝ³} {s t : ℝ} (H : Facts (Yf x) s t)
     (hE : (frameE x 1 0 2 6).det ≠ 0)
     (hDb : Yf x 4 1 * Yf x 3 0 - Yf x 4 0 * Yf x 3 1 < 0)
@@ -631,40 +606,5 @@ theorem cover34_YpXB {x : Fin 7 → ℝ³} (u : ℝ³) (f04 : 0 < ⟪x 4 - x 0, 
 
 theorem Gm_eqS (x : Fin 7 → ℝ³) : Gm x = (frameE x 1 0 2 6)ᵀ * frameE x 1 0 2 6 := by
   ext i j; simp [Gm, frameGram_eq]
-
-/-- The named K1a literals (all SAMPLED on 1786/1786 K1a shapes; `hLE` is the open one). -/
-structure K1aLits (Y : Fin 7 → Fin 3 → ℝ) (s t : ℝ) : Prop where
-  hs1 : s < 1
-  hpa : Y 3 0 < Y 4 0
-  hrc : Y 3 2 < Y 4 2
-  hD0 : D0f (Y 3) (Y 4) (Y 5) s t < 0
-  hA1 : 0 < A1f (Y 3) (Y 4) (Y 5)
-  hkW : 0 < kWf (Y 3) (Y 4)
-  hLE : 0 < LEf (Y 3) (Y 4) (Y 5) s t
-  hY : Y 4 1 * (1 - Y 3 0) - Y 3 1 * (1 - Y 4 0) ≠ 0
-  hX : (Y 4 2 - 1) * (Y 4 1 - Y 3 1) - Y 4 1 * (Y 4 2 - Y 3 2) ≠ 0
-  hLamD : 0 ≤ Y 3 1 * a2f (Y 4) (Y 5) + (1 - Y 3 1) * a6f (Y 4) (Y 5)
-  hr1 : Y 3 2 < 1
-  hLam2 : 0 < Minimality.RowC01234N.Lam2_244 Y
-  h2 : 0 < (Y 4 2 - 1) * Y 3 0 + Minimality.TailFlipFacet.dD Y 4
-  h3 : 0 < (Y 4 2 - 1) * Minimality.TailFlipFacet.dD Y 5 +
-    Minimality.TailFlipFacet.dD Y 4 * (1 - Y 5 2)
-  h4 : 0 < Y 4 2 * (Minimality.TailFlipFacet.dD Y 0 - Minimality.TailFlipFacet.dD Y 5) -
-    Y 5 2 * (Minimality.TailFlipFacet.dD Y 0 - Minimality.TailFlipFacet.dD Y 4)
-  hQ : 0 < (Y 4 0 + Y 4 1 + Y 4 2 - 1) -
-    t * ((Y 4 0 - 1) * (Y 5 1 + Y 5 2) - (Y 5 0 - 1) * (Y 4 1 + Y 4 2))
-
-/-! ### Satisfiability at an exact K1a shape (`s = 3/10`, `t = 19/20`) -/
-
-noncomputable def Ysh : Fin 7 → Fin 3 → ℝ :=
-  ![![1, 0, 0], ![0, 0, 0], ![0, 1, 0], ![49/50, 607/400, 2/5], ![5/4, 3/20, 7/10],
-    ![9/10, 31/20, 1/5], ![0, 0, 1]]
-
-noncomputable def Gsh : Matrix (Fin 3) (Fin 3) ℝ := !![5, 0, 0; 0, 3, -5/2; 0, -5/2, 5]
-
-macro "ex2" : tactic => `(tactic| ((try simp [R3Af, R3Qf, E1f, rho4f, Gsh, Ysh, lamf, d4f, Wf, A1f, kWf, Sf, Pqf, a1f, LEf, D0f, wf,
-  a6f, a2f, dt, vAf, e0, e2, e6, Minimality.RowC01234N.Lam2_244, Minimality.TailFlipFacet.aD,
-  Minimality.TailFlipFacet.dD, Matrix.det_fin_three, Matrix.vecHead, Matrix.vecTail,
-  Matrix.mulVec, dotProduct, Fin.sum_univ_three]) <;> norm_num))
 
 end Minimality.TailK1aClose

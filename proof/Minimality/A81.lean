@@ -119,10 +119,6 @@ theorem pure_vBA {p q r w g X i j k : ℝ} (hp : 0 < p) (hq : q ≤ 1) (hi : 0 �
   nlinarith [mul_pos hp (show 0 < g - w * j + i + w * k by nlinarith [mul_nonneg hw.le hk]),
     mul_nonneg (sub_nonneg.2 hq) (show 0 ≤ X + i - j + k by linarith)]
 
-/-- The reciprocal view `R* = N + η (B - A)`, `N = x5 - x0`, `η = x* - β`, `x* = f / z*`. -/
-noncomputable def etaS (x : Fin 7 → ℝ³) : ℝ := oblX6 x 5 / A61.zstar x - (1 - oblX0 x 5)
-noncomputable def Rst (x : Fin 7 → ℝ³) : ℝ³ := (x 5 - x 0) + etaS x • (x 2 - x 0)
-
 theorem inner_vBA (A B C : ℝ³) (p q' r : ℝ) :
     ⟪p • A + q' • B + r • C, B - A⟫ = p * (⟪A, B⟫ - ⟪A, A⟫) + q' * (⟪B, B⟫ - ⟪A, B⟫) +
       r * (⟪B, C⟫ - ⟪A, C⟫) := by

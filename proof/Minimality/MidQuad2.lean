@@ -20,6 +20,10 @@ public import Minimality.ResidueRows
 
 namespace Minimality.MidQuad2
 
+/- `decide` as a term: a nested `by decide` in these large contexts costs
+0.1-0.2 s each. -/
+local notation "dec_rfl" => of_decide_eq_true rfl
+
 open scoped RealInnerProductSpace Topology Matrix
 open Finset Filter Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt
   Minimality.MidQuad Minimality.Frame Minimality.T24 Minimality.T24.TailCerts
@@ -54,7 +58,7 @@ theorem pierce_of_facts {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s
         (Matrix.of ![Y 3 - Y 2, Y 5 - Y 2, Y 6 - Y 2]).det := by
       simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
         Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply]; ring
-    rw [h]; linarith [H.f6]
+    rw [h]; linarith only [H.f6]
   · have h3 : Y 3 = Y 0 + s • (Y 4 - Y 0) + t • (Y 5 - Y 0) := by
       rw [← sub_add_cancel (Y 3) (Y 0), H.hx3]; abel
     have h : (Matrix.of ![Y 6 - Y 5, Y 3 - Y 5, Y 0 - Y 5]).det =
@@ -235,8 +239,8 @@ private lemma rim_signs_of_cell {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0x_
         det3 (x (c (i + 1)) - x (c i)) (x q - x (c i)) (u + ε • d) < 0) := by
   have hx := EdgeViewLink.inj_of_fac24 F
   obtain ⟨ε₀, hC₀, _⟩ := (hcell.and self_mem_nhdsWithin).exists
-  have hc20 : c 2 ≠ c 0 := fun h => absurd (hc h) (by decide)
-  have hc21 : c 2 ≠ c 1 := fun h => absurd (hc h) (by decide)
+  have hc20 : c 2 ≠ c 0 := fun h => absurd (hc h) dec_rfl
+  have hc21 : c 2 ≠ c 1 := fun h => absurd (hc h) dec_rfl
   rcases cell_rim_dets (by norm_num : 3 ≤ 4) F hx hc hcyc hC₀ with hp₀ | hn₀
   · left
     refine hcell.mono fun ε hC => ?_
@@ -397,24 +401,24 @@ theorem isRupert_mid_quad_ev {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0x_S24
     intro i hi j hj hij h23 h32 heq
     apply hdist i hi j hj hij h23 h32
     rw [inner_sub_left]; exact sub_eq_zero.mpr heq
-  have h05 := hne 0 (by decide) 5 (by decide) (by decide) (by decide) (by decide)
-  have h06 := hne 0 (by decide) 6 (by decide) (by decide) (by decide) (by decide)
-  have h02 := hne 0 (by decide) 2 (by decide) (by decide) (by decide) (by decide)
-  have h03 := hne 0 (by decide) 3 (by decide) (by decide) (by decide) (by decide)
-  have h56 := hne 5 (by decide) 6 (by decide) (by decide) (by decide) (by decide)
-  have h52 := hne 5 (by decide) 2 (by decide) (by decide) (by decide) (by decide)
-  have h53 := hne 5 (by decide) 3 (by decide) (by decide) (by decide) (by decide)
-  have h62 := hne 6 (by decide) 2 (by decide) (by decide) (by decide) (by decide)
-  have h63 := hne 6 (by decide) 3 (by decide) (by decide) (by decide) (by decide)
+  have h05 := hne 0 dec_rfl 5 dec_rfl dec_rfl dec_rfl dec_rfl
+  have h06 := hne 0 dec_rfl 6 dec_rfl dec_rfl dec_rfl dec_rfl
+  have h02 := hne 0 dec_rfl 2 dec_rfl dec_rfl dec_rfl dec_rfl
+  have h03 := hne 0 dec_rfl 3 dec_rfl dec_rfl dec_rfl dec_rfl
+  have h56 := hne 5 dec_rfl 6 dec_rfl dec_rfl dec_rfl dec_rfl
+  have h52 := hne 5 dec_rfl 2 dec_rfl dec_rfl dec_rfl dec_rfl
+  have h53 := hne 5 dec_rfl 3 dec_rfl dec_rfl dec_rfl dec_rfl
+  have h62 := hne 6 dec_rfl 2 dec_rfl dec_rfl dec_rfl dec_rfl
+  have h63 := hne 6 dec_rfl 3 dec_rfl dec_rfl dec_rfl dec_rfl
   have hz23 : z 2 < z 3 := by
     have h0 : 0 < ⟪x 3 - x 2, x 3 - x 2⟫ := by
       rw [real_inner_self_eq_norm_sq]
       exact sq_pos_of_ne_zero (norm_ne_zero_iff.mpr (sub_ne_zero.mpr (fun h =>
-        absurd (EdgeViewLink.inj_of_fac24 F (a₁ := 3) (a₂ := 2) h) (by decide))))
-    dsimp [z, u]; rw [inner_sub_left] at h0; linarith
+        absurd (EdgeViewLink.inj_of_fac24 F (a₁ := 3) (a₂ := 2) h) dec_rfl)))
+    dsimp [z, u]; rw [inner_sub_left] at h0; linarith only [h0]
   have hD3_neg : ⟪F.N 3, x 2 - x 3⟫ < 0 := by
-    have h3 : F.f 3 (x 3) = 0 := F.zero 3 3 (by decide)
-    have h2 : F.f 3 (x 2) < 0 := F.neg 3 2 (by decide)
+    have h3 : F.f 3 (x 3) = 0 := F.zero 3 3 dec_rfl
+    have h2 : F.f 3 (x 2) < 0 := F.neg 3 2 dec_rfl
     rw [F.inner_sub, h3, sub_zero]; exact h2
   have hU23 : ∀ t ∈ U23, 0 < ⟪F.N t, x 3 - x 2⟫ ∨
       (⟪F.N t, x 3 - x 2⟫ = 0 ∧
@@ -428,8 +432,8 @@ theorem isRupert_mid_quad_ev {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0x_S24
       · exact Or.inl hpos
       · exact Or.inr ⟨hz0, h1, h2⟩
     · exact Or.inl (by
-        have h0 : F.f 8 (x 3) = 0 := F.zero 8 3 (by decide)
-        have h2 : F.f 8 (x 2) < 0 := F.neg 8 2 (by decide)
+        have h0 : F.f 8 (x 3) = 0 := F.zero 8 3 dec_rfl
+        have h2 : F.f 8 (x 2) < 0 := F.neg 8 2 dec_rfl
         rw [F.inner_sub, h0, zero_sub]; exact neg_pos.mpr h2)
   have hD23 : ∀ t ∈ Dn23, t ≠ 6 → t ≠ 7 → ⟪F.N t, x 3 - x 2⟫ < 0 ∨
       (⟪F.N t, x 3 - x 2⟫ = 0 ∧
@@ -437,17 +441,17 @@ theorem isRupert_mid_quad_ev {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0x_S24
        ⟪F.N t, (2 : ℝ) • (x 6 - x 2) + (x 5 - x 2)⟫ < 0) := by
     intro t ht h6 h7; fin_cases t <;> simp [Dn23] at ht <;> dsimp
     · exact Or.inl (by
-        have h0 : F.f 0 (x 2) = 0 := F.zero 0 2 (by decide)
-        have h3 : F.f 0 (x 3) < 0 := F.neg 0 3 (by decide)
+        have h0 : F.f 0 (x 2) = 0 := F.zero 0 2 dec_rfl
+        have h3 : F.f 0 (x 3) < 0 := F.neg 0 3 dec_rfl
         rw [F.inner_sub, h0, sub_zero]; exact h3)
     · exact Or.inl hB'
     · exact Or.inl (by
-        have h3 : F.f 2 (x 3) < 0 := F.neg 2 3 (by decide)
-        have h2 : F.f 2 (x 2) = 0 := F.zero 2 2 (by decide)
+        have h3 : F.f 2 (x 3) < 0 := F.neg 2 3 dec_rfl
+        have h2 : F.f 2 (x 2) = 0 := F.zero 2 2 dec_rfl
         rw [F.inner_sub, h2, sub_zero]; exact h3)
     · exact Or.inl (by
-        have h3 : F.f 5 (x 3) < 0 := F.neg 5 3 (by decide)
-        have h2 : F.f 5 (x 2) = 0 := F.zero 5 2 (by decide)
+        have h3 : F.f 5 (x 3) < 0 := F.neg 5 3 dec_rfl
+        have h2 : F.f 5 (x 2) = 0 := F.zero 5 2 dec_rfl
         rw [F.inner_sub, h2, sub_zero]; exact h3)
     · exact absurd rfl h6
     · exact absurd rfl h7
@@ -457,19 +461,19 @@ theorem isRupert_mid_quad_ev {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0x_S24
        0 < ⟪F.N t, (2 : ℝ) • (x 6 - x 3) + (x 5 - x 3)⟫) := by
     intro t ht; fin_cases t <;> simp [U32] at ht <;> dsimp
     · exact Or.inl (by
-        have h0 : F.f 0 (x 2) = 0 := F.zero 0 2 (by decide)
-        have h3 : F.f 0 (x 3) < 0 := F.neg 0 3 (by decide)
+        have h0 : F.f 0 (x 2) = 0 := F.zero 0 2 dec_rfl
+        have h3 : F.f 0 (x 3) < 0 := F.neg 0 3 dec_rfl
         rw [F.inner_sub, h0, zero_sub]; exact neg_pos.mpr h3)
     · exact Or.inl (by
         have heq : ⟪F.N 1, x 2 - x 3⟫ = -⟪F.N 1, x 3 - x 2⟫ := by rw [← inner_neg_right]; simp
         rw [heq]; exact neg_pos.mpr hB')
     · exact Or.inl (by
-        have h3 : F.f 2 (x 3) < 0 := F.neg 2 3 (by decide)
-        have h2 : F.f 2 (x 2) = 0 := F.zero 2 2 (by decide)
+        have h3 : F.f 2 (x 3) < 0 := F.neg 2 3 dec_rfl
+        have h2 : F.f 2 (x 2) = 0 := F.zero 2 2 dec_rfl
         rw [F.inner_sub, h2, zero_sub]; exact neg_pos.mpr h3)
     · exact Or.inl (by
-        have h3 : F.f 5 (x 3) < 0 := F.neg 5 3 (by decide)
-        have h2 : F.f 5 (x 2) = 0 := F.zero 5 2 (by decide)
+        have h3 : F.f 5 (x 3) < 0 := F.neg 5 3 dec_rfl
+        have h2 : F.f 5 (x 2) = 0 := F.zero 5 2 dec_rfl
         rw [F.inner_sub, h2, zero_sub]; exact neg_pos.mpr h3)
   have hD32 : ∀ t ∈ Dn32, t ≠ 6 → t ≠ 7 → ⟪F.N t, x 2 - x 3⟫ < 0 ∨
       (⟪F.N t, x 2 - x 3⟫ = 0 ∧
@@ -487,8 +491,8 @@ theorem isRupert_mid_quad_ev {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0x_S24
     · exact absurd rfl h6
     · exact absurd rfl h7
     · exact Or.inl (by
-        have h0 : F.f 8 (x 3) = 0 := F.zero 8 3 (by decide)
-        have h2 : F.f 8 (x 2) < 0 := F.neg 8 2 (by decide)
+        have h0 : F.f 8 (x 3) = 0 := F.zero 8 3 dec_rfl
+        have h2 : F.f 8 (x 2) < 0 := F.neg 8 2 dec_rfl
         rw [F.inner_sub, h0, sub_zero]; exact h2)
   have hcell23 : ∀ l : ℝ, l = 1 ∨ l = 2 →
       ∀ᶠ ε in 𝓝[>] (0 : ℝ), CellAt F U23 Dn23 ((x 3 - x 2) + ε • (l • (x 6 - x 2) + (x 5 - x 2))) := by
@@ -500,12 +504,12 @@ theorem isRupert_mid_quad_ev {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0x_S24
       · refine Or.inr ⟨hz0, ?_⟩; rcases hl with rfl | rfl <;> assumption
     · by_cases h6 : t = 6
       · subst h6
-        refine Or.inr ⟨?_, evTilt_back₁ F (by decide) (by decide) 5 hl_pos⟩
-        rw [F.inner_sub, F.zero _ _ (by decide), F.zero _ _ (by decide), sub_zero]
+        refine Or.inr ⟨?_, evTilt_back₁ F dec_rfl dec_rfl 5 hl_pos⟩
+        rw [F.inner_sub, F.zero _ _ dec_rfl, F.zero _ _ dec_rfl, sub_zero]
       · by_cases h7 : t = 7
         · subst h7
-          refine Or.inr ⟨?_, evTilt_back₂ F (by decide) 6 (by decide) hl_pos.le⟩
-          rw [F.inner_sub, F.zero _ _ (by decide), F.zero _ _ (by decide), sub_zero]
+          refine Or.inr ⟨?_, evTilt_back₂ F dec_rfl 6 dec_rfl hl_pos.le⟩
+          rw [F.inner_sub, F.zero _ _ dec_rfl, F.zero _ _ dec_rfl, sub_zero]
         · rcases hD23 t ht h6 h7 with hneg | ⟨hz0, h1, h2⟩
           · exact Or.inl hneg
           · refine Or.inr ⟨hz0, ?_⟩; rcases hl with rfl | rfl <;> assumption
@@ -519,12 +523,12 @@ theorem isRupert_mid_quad_ev {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0x_S24
       · refine Or.inr ⟨hz0, ?_⟩; rcases hl with rfl | rfl <;> assumption
     · by_cases h6 : t = 6
       · subst h6
-        refine Or.inr ⟨?_, evTilt_back₁ F (by decide) (by decide) 5 hl_pos⟩
-        rw [F.inner_sub, F.zero _ _ (by decide), F.zero _ _ (by decide), sub_zero]
+        refine Or.inr ⟨?_, evTilt_back₁ F dec_rfl dec_rfl 5 hl_pos⟩
+        rw [F.inner_sub, F.zero _ _ dec_rfl, F.zero _ _ dec_rfl, sub_zero]
       · by_cases h7 : t = 7
         · subst h7
-          refine Or.inr ⟨?_, evTilt_back₂ F (by decide) 6 (by decide) hl_pos.le⟩
-          rw [F.inner_sub, F.zero _ _ (by decide), F.zero _ _ (by decide), sub_zero]
+          refine Or.inr ⟨?_, evTilt_back₂ F dec_rfl 6 dec_rfl hl_pos.le⟩
+          rw [F.inner_sub, F.zero _ _ dec_rfl, F.zero _ _ dec_rfl, sub_zero]
         · rcases hD32 t ht h6 h7 with hneg | ⟨hz0, h1, h2⟩
           · exact Or.inl hneg
           · refine Or.inr ⟨hz0, ?_⟩; rcases hl with rfl | rfl <;> assumption
@@ -604,44 +608,44 @@ theorem isRupert_mid_quad_ev {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0x_S24
       det3 (x (cQuad23 (i + 1)) - x (cQuad23 i)) (x q - x (cQuad23 i)) (x 3 - x 2) ≠ 0 := by
     rcases hs12_nz with hs1 | hs2
     · by_cases h3 : det3 (x 5 - x 0) (x 3 - x 0) (x 3 - x 2) = 0
-      · refine ⟨0, 6, by decide, by decide, fun h6 => hs1 ?_⟩
+      · refine ⟨0, 6, dec_rfl, dec_rfl, fun h6 => hs1 ?_⟩
         change det3 (x 5 - x 0) (x 3 - x 0) (x 3 - x 2) = 0 at h3
         change det3 (x 5 - x 0) (x 6 - x 0) (x 3 - x 2) = 0 at h6
         have hdiff : det3 (x 5 - x 0) (x 6 - x 3) (x 3 - x 2) =
             det3 (x 5 - x 0) (x 6 - x 0) (x 3 - x 2) - det3 (x 5 - x 0) (x 3 - x 0) (x 3 - x 2) := by
           simp only [det3_expand, PiLp.sub_apply]; ring
         rw [hdiff, h6, h3, sub_zero]
-      · exact ⟨0, 3, by decide, by decide, h3⟩
+      · exact ⟨0, 3, dec_rfl, dec_rfl, h3⟩
     · by_cases h0 : det3 (x 3 - x 5) (x 0 - x 5) (x 3 - x 2) = 0
-      · refine ⟨1, 6, by decide, by decide, fun h6 => hs2 ?_⟩
+      · refine ⟨1, 6, dec_rfl, dec_rfl, fun h6 => hs2 ?_⟩
         change det3 (x 3 - x 5) (x 0 - x 5) (x 3 - x 2) = 0 at h0
         change det3 (x 3 - x 5) (x 6 - x 5) (x 3 - x 2) = 0 at h6
         have hdiff : det3 (x 3 - x 5) (x 0 - x 6) (x 3 - x 2) =
             det3 (x 3 - x 5) (x 0 - x 5) (x 3 - x 2) - det3 (x 3 - x 5) (x 6 - x 5) (x 3 - x 2) := by
           simp only [det3_expand, PiLp.sub_apply]; ring
         rw [hdiff, h0, h6, sub_zero]
-      · exact ⟨1, 0, by decide, by decide, h0⟩
+      · exact ⟨1, 0, dec_rfl, dec_rfl, h0⟩
   have hnon32 : ∃ i q, q ≠ cQuad32 i ∧ q ≠ cQuad32 (i + 1) ∧
       det3 (x (cQuad32 (i + 1)) - x (cQuad32 i)) (x q - x (cQuad32 i)) (x 2 - x 3) ≠ 0 := by
     rcases hs12_nz with hs1 | hs2
     · by_cases h2 : det3 (x 5 - x 0) (x 2 - x 0) (x 2 - x 3) = 0
-      · refine ⟨0, 6, by decide, by decide, fun h6 => hs1 ?_⟩
+      · refine ⟨0, 6, dec_rfl, dec_rfl, fun h6 => hs1 ?_⟩
         change det3 (x 5 - x 0) (x 2 - x 0) (x 2 - x 3) = 0 at h2
         change det3 (x 5 - x 0) (x 6 - x 0) (x 2 - x 3) = 0 at h6
         have hdiff : det3 (x 5 - x 0) (x 6 - x 3) (x 3 - x 2) =
             det3 (x 5 - x 0) (x 2 - x 0) (x 2 - x 3) - det3 (x 5 - x 0) (x 6 - x 0) (x 2 - x 3) := by
           simp only [det3_expand, PiLp.sub_apply]; ring
         rw [hdiff, h2, h6, sub_zero]
-      · exact ⟨0, 2, by decide, by decide, h2⟩
+      · exact ⟨0, 2, dec_rfl, dec_rfl, h2⟩
     · by_cases h0 : det3 (x 2 - x 5) (x 0 - x 5) (x 2 - x 3) = 0
-      · refine ⟨1, 6, by decide, by decide, fun h6 => hs2 ?_⟩
+      · refine ⟨1, 6, dec_rfl, dec_rfl, fun h6 => hs2 ?_⟩
         change det3 (x 2 - x 5) (x 0 - x 5) (x 2 - x 3) = 0 at h0
         change det3 (x 2 - x 5) (x 6 - x 5) (x 2 - x 3) = 0 at h6
         have hdiff : det3 (x 3 - x 5) (x 0 - x 6) (x 3 - x 2) =
             det3 (x 2 - x 5) (x 6 - x 5) (x 2 - x 3) - det3 (x 2 - x 5) (x 0 - x 5) (x 2 - x 3) := by
           simp only [det3_expand, PiLp.sub_apply]; ring
         rw [hdiff, h6, h0, sub_zero]
-      · exact ⟨1, 0, by decide, by decide, h0⟩
+      · exact ⟨1, 0, dec_rfl, dec_rfl, h0⟩
   have hsign23 := same_two inj_cQuad23 cyc_cQuad23 (hcell23 1 (Or.inl rfl)) (hcell23 2 (Or.inr rfl)) hnon23
   have hsign32 := same_two inj_cQuad32 cyc_cQuad32 (hcell32 1 (Or.inl rfl)) (hcell32 2 (Or.inr rfl)) hnon32
   have hnp : ¬ ((z 0 < z 5 ∧ z 2 < z 5 ∧ z 3 < z 5 ∧ z 0 < z 6 ∧ z 2 < z 6 ∧ z 3 < z 6) ∨
@@ -790,12 +794,12 @@ theorem isRupert_mid_quad_ev {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0x_S24
     rcases hsign32 with ⟨hr32_1, hr32_2⟩ | ⟨hr32_1, hr32_2⟩
   · exfalso
     rcases hs12_nz with hs1 | hs2
-    · have h23_3 := htend_ge0 (hr23_1.mono fun _ h => h 0 3 (by decide) (by decide))
-      have h23_6 := htend_ge0 (hr23_1.mono fun _ h => h 0 6 (by decide) (by decide))
+    · have h23_3 := htend_ge0 (hr23_1.mono fun _ h => h 0 3 dec_rfl dec_rfl)
+      have h23_6 := htend_ge0 (hr23_1.mono fun _ h => h 0 6 dec_rfl dec_rfl)
       have h32_2 := htend_ge0_neg (by
-        rw [← hd_neg_u]; exact hr32_1.mono fun _ h => h 0 2 (by decide) (by decide))
+        rw [← hd_neg_u]; exact hr32_1.mono fun _ h => h 0 2 dec_rfl dec_rfl)
       have h32_6 := htend_ge0_neg (by
-        rw [← hd_neg_u]; exact hr32_1.mono fun _ h => h 0 6 (by decide) (by decide))
+        rw [← hd_neg_u]; exact hr32_1.mono fun _ h => h 0 6 dec_rfl dec_rfl)
       change 0 ≤ det3 (x 5 - x 0) (x 3 - x 0) u at h23_3
       change 0 ≤ det3 (x 5 - x 0) (x 6 - x 0) u at h23_6
       change 0 ≤ det3 (x 5 - x 0) (x 2 - x 0) (-u) at h32_2
@@ -807,13 +811,13 @@ theorem isRupert_mid_quad_ev {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0x_S24
       have hdiff : det3 (x 5 - x 0) (x 6 - x 3) u =
           det3 (x 5 - x 0) (x 6 - x 0) u - det3 (x 5 - x 0) (x 3 - x 0) u := by
         simp only [det3_expand, PiLp.sub_apply, u]; ring
-      apply hs1; change det3 (x 5 - x 0) (x 6 - x 3) u = 0; rw [hdiff]; linarith
-    · have h23_0 := htend_ge0 (hr23_1.mono fun _ h => h 1 0 (by decide) (by decide))
-      have h23_6 := htend_ge0 (hr23_1.mono fun _ h => h 1 6 (by decide) (by decide))
+      apply hs1; change det3 (x 5 - x 0) (x 6 - x 3) u = 0; rw [hdiff]; linarith only [h23_3, h23_6, h32_2, h32_6, heq3, heq6]
+    · have h23_0 := htend_ge0 (hr23_1.mono fun _ h => h 1 0 dec_rfl dec_rfl)
+      have h23_6 := htend_ge0 (hr23_1.mono fun _ h => h 1 6 dec_rfl dec_rfl)
       have h32_0 := htend_ge0_neg (by
-        rw [← hd_neg_u]; exact hr32_1.mono fun _ h => h 1 0 (by decide) (by decide))
+        rw [← hd_neg_u]; exact hr32_1.mono fun _ h => h 1 0 dec_rfl dec_rfl)
       have h32_6 := htend_ge0_neg (by
-        rw [← hd_neg_u]; exact hr32_1.mono fun _ h => h 1 6 (by decide) (by decide))
+        rw [← hd_neg_u]; exact hr32_1.mono fun _ h => h 1 6 dec_rfl dec_rfl)
       change 0 ≤ det3 (x 3 - x 5) (x 0 - x 5) u at h23_0
       change 0 ≤ det3 (x 3 - x 5) (x 6 - x 5) u at h23_6
       change 0 ≤ det3 (x 2 - x 5) (x 0 - x 5) (-u) at h32_0
@@ -825,7 +829,7 @@ theorem isRupert_mid_quad_ev {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0x_S24
       have hdiff : det3 (x 3 - x 5) (x 0 - x 6) u =
           det3 (x 3 - x 5) (x 0 - x 5) u - det3 (x 3 - x 5) (x 6 - x 5) u := by
         simp only [det3_expand, PiLp.sub_apply, u]; ring
-      apply hs2; change det3 (x 3 - x 5) (x 0 - x 6) u = 0; rw [hdiff]; linarith
+      apply hs2; change det3 (x 3 - x 5) (x 0 - x 6) u = 0; rw [hdiff]; linarith only [h23_0, h23_6, h32_0, h32_6, heq0, heq6]
   · -- `hsign23 > 0`, `hsign32 < 0`
     rcases hs1_ev with ⟨hs1_23_neg, hs1_32_neg⟩ | ⟨hs1_23_pos, hs1_32_pos⟩ <;>
       rcases hs2_ev with ⟨hs2_23_neg, hs2_32_pos⟩ | ⟨hs2_23_pos, hs2_32_neg⟩
@@ -1114,12 +1118,12 @@ theorem isRupert_mid_quad_ev {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0x_S24
         exact hs2_32_neg
   · exfalso
     rcases hs12_nz with hs1 | hs2
-    · have h23_3 := htend_le0 (hr23_1.mono fun _ h => h 0 3 (by decide) (by decide))
-      have h23_6 := htend_le0 (hr23_1.mono fun _ h => h 0 6 (by decide) (by decide))
+    · have h23_3 := htend_le0 (hr23_1.mono fun _ h => h 0 3 dec_rfl dec_rfl)
+      have h23_6 := htend_le0 (hr23_1.mono fun _ h => h 0 6 dec_rfl dec_rfl)
       have h32_2 := htend_le0_neg (by
-        rw [← hd_neg_u]; exact hr32_1.mono fun _ h => h 0 2 (by decide) (by decide))
+        rw [← hd_neg_u]; exact hr32_1.mono fun _ h => h 0 2 dec_rfl dec_rfl)
       have h32_6 := htend_le0_neg (by
-        rw [← hd_neg_u]; exact hr32_1.mono fun _ h => h 0 6 (by decide) (by decide))
+        rw [← hd_neg_u]; exact hr32_1.mono fun _ h => h 0 6 dec_rfl dec_rfl)
       change det3 (x 5 - x 0) (x 3 - x 0) u ≤ 0 at h23_3
       change det3 (x 5 - x 0) (x 6 - x 0) u ≤ 0 at h23_6
       change det3 (x 5 - x 0) (x 2 - x 0) (-u) ≤ 0 at h32_2
@@ -1131,13 +1135,13 @@ theorem isRupert_mid_quad_ev {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0x_S24
       have hdiff : det3 (x 5 - x 0) (x 6 - x 3) u =
           det3 (x 5 - x 0) (x 6 - x 0) u - det3 (x 5 - x 0) (x 3 - x 0) u := by
         simp only [det3_expand, PiLp.sub_apply, u]; ring
-      apply hs1; change det3 (x 5 - x 0) (x 6 - x 3) u = 0; rw [hdiff]; linarith
-    · have h23_0 := htend_le0 (hr23_1.mono fun _ h => h 1 0 (by decide) (by decide))
-      have h23_6 := htend_le0 (hr23_1.mono fun _ h => h 1 6 (by decide) (by decide))
+      apply hs1; change det3 (x 5 - x 0) (x 6 - x 3) u = 0; rw [hdiff]; linarith only [h23_3, h23_6, h32_2, h32_6, heq3, heq6]
+    · have h23_0 := htend_le0 (hr23_1.mono fun _ h => h 1 0 dec_rfl dec_rfl)
+      have h23_6 := htend_le0 (hr23_1.mono fun _ h => h 1 6 dec_rfl dec_rfl)
       have h32_0 := htend_le0_neg (by
-        rw [← hd_neg_u]; exact hr32_1.mono fun _ h => h 1 0 (by decide) (by decide))
+        rw [← hd_neg_u]; exact hr32_1.mono fun _ h => h 1 0 dec_rfl dec_rfl)
       have h32_6 := htend_le0_neg (by
-        rw [← hd_neg_u]; exact hr32_1.mono fun _ h => h 1 6 (by decide) (by decide))
+        rw [← hd_neg_u]; exact hr32_1.mono fun _ h => h 1 6 dec_rfl dec_rfl)
       change det3 (x 3 - x 5) (x 0 - x 5) u ≤ 0 at h23_0
       change det3 (x 3 - x 5) (x 6 - x 5) u ≤ 0 at h23_6
       change det3 (x 2 - x 5) (x 0 - x 5) (-u) ≤ 0 at h32_0
@@ -1149,7 +1153,7 @@ theorem isRupert_mid_quad_ev {x : Fin 7 → ℝ³} (F : S0xFac 9 T24.SAT.s0x_S24
       have hdiff : det3 (x 3 - x 5) (x 0 - x 6) u =
           det3 (x 3 - x 5) (x 0 - x 5) u - det3 (x 3 - x 5) (x 6 - x 5) u := by
         simp only [det3_expand, PiLp.sub_apply, u]; ring
-      apply hs2; change det3 (x 3 - x 5) (x 0 - x 6) u = 0; rw [hdiff]; linarith
+      apply hs2; change det3 (x 3 - x 5) (x 0 - x 6) u = 0; rw [hdiff]; linarith only [h23_0, h23_6, h32_0, h32_6, heq0, heq6]
 
 private lemma ev_det3_of_eq_zero_pos {a b u d : ℝ³} (h0 : det3 a b u = 0) (hd : 0 < det3 a b d) :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < det3 a b (u + ε • d) := by

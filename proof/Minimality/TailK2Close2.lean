@@ -1,7 +1,9 @@
 module
 
+public import MathlibSubset
+public import Minimality.SeamT1Neg
 public import Minimality.TailK2Close
-public import Minimality.TailSplit
+public import Minimality.TailK2Facts
 
 @[expose] public section
 

@@ -16,63 +16,6 @@ theorem b0_nonneg (c : Sc p m h κ u v0 R lam θ d Q D4 R0) (hd : 1 - lam + κ �
     κ ≤ d * (1 - θ) := by
   linarith [c.htd, c.hhη]
 
-theorem sig_le_lam (c : Sc p m h κ u v0 R lam θ d Q D4 R0) (hd : 1 - lam + κ ≤ d) :
-    1 - θ ≤ lam := by
-  have h1 := m_le_lamη c
-  have hη : 0 < 1 - lam := by linarith [c.hl1]
-  have hσ : 0 ≤ 1 - θ := by linarith [c.hθ1]
-  have h2 : (1 - lam) * (1 - θ) ≤ lam * (1 - lam) := by
-    linarith [mul_le_mul_of_nonneg_right (show 1 - lam ≤ d by linarith [c.hκ0]) hσ, c.hsd]
-  nlinarith
-
-theorem eta_le_θ (c : Sc p m h κ u v0 R lam θ d Q D4 R0) (hd : 1 - lam + κ ≤ d) :
-    1 - lam ≤ θ := by linarith [sig_le_lam c hd]
-
-theorem etaθ_le_h (c : Sc p m h κ u v0 R lam θ d Q D4 R0) (hd : 1 - lam + κ ≤ d) :
-    (1 - lam) * θ ≤ h := by
-  linarith only [mul_le_mul_of_nonneg_right (show 1 - lam ≤ d by linarith [c.hκ0]) c.hθ0.le, c.htd]
-
-theorem B_le_σS (c : Sc p m h κ u v0 R lam θ d Q D4 R0) (hd : 1 - lam + κ ≤ d) :
-    R * (1 - θ) + κ * θ ≤ (1 - θ) * (R + d * θ) := by
-  linarith only [mul_le_mul_of_nonneg_right (b0_nonneg c hd) c.hθ0.le]
-
-theorem p_le_eta1 (c : Sc p m h κ u v0 R lam θ d Q D4 R0) {L : ℝ} (hL : L * p * (lam - κ) = lam - m)
-    (hG : R * (1 - θ) - D4 * R0 + L * (Q + κ * (R + D4 * θ)) ≤ 0) (hd : 1 - lam + κ ≤ d) :
-    p ≤ (1 - lam) * (1 - p * L) := by
-  have h9 := eq9 c hL hG
-  have hBs := B_le_σS c hd
-  have hpL := pL_pos c hL
-  have hσ : 0 < 1 - θ := by linarith [c.hθ1]
-  have hRp := hR_pos c
-  have hB : 0 < R * (1 - θ) + κ * θ := by linarith only [mul_pos hRp hσ, mul_nonneg c.hκ0 c.hθ0.le]
-  have hS : 0 < R + d * θ := by linarith [mul_pos c.hd c.hθ0]
-  have h1 : p * (R * (1 - θ) + κ * θ) ≤ (1 - p * L) * Q := by
-    linarith [mul_le_mul_of_nonneg_left hBs c.hp.le, mul_nonneg (mul_nonneg hpL.le c.hκ0) hS.le]
-  have h2 := mul_le_mul_of_nonneg_left c.hQη (show 0 ≤ 1 - p * L by linarith [pL_lt_one c hL])
-  have : p * (R * (1 - θ) + κ * θ) ≤ (1 - lam) * (1 - p * L) * (R * (1 - θ) + κ * θ) := by linarith
-  exact le_of_mul_le_mul_right (by linarith) hB
-
-theorem onepL_le_eta (c : Sc p m h κ u v0 R lam θ d Q D4 R0) {L : ℝ} (hL : L * p * (lam - κ) = lam - m) :
-    1 - p * L ≤ 1 - lam := by
-  have := pL_ge c hL; nlinarith [c.hl0, c.hv01, c.hv0, mul_pos (pL_pos c hL) c.hv0]
-
-theorem p_le_eta2 (c : Sc p m h κ u v0 R lam θ d Q D4 R0) {L : ℝ} (hL : L * p * (lam - κ) = lam - m)
-    (hG : R * (1 - θ) - D4 * R0 + L * (Q + κ * (R + D4 * θ)) ≤ 0) (hd : 1 - lam + κ ≤ d) :
-    p ≤ (1 - lam) ^ 2 := by
-  have := p_le_eta1 c hL hG hd; have := onepL_le_eta c hL
-  nlinarith [c.hl1]
-
-theorem R_le_eta (c : Sc p m h κ u v0 R lam θ d Q D4 R0) {L : ℝ} (hL : L * p * (lam - κ) = lam - m)
-    (hG : R * (1 - θ) - D4 * R0 + L * (Q + κ * (R + D4 * θ)) ≤ 0) (hd : 1 - lam + κ ≤ d) :
-    R ≤ 1 - lam := by
-  have := p_le_eta2 c hL hG hd; have := c.hRp; have := m_le_lamη c; linarith
-
-theorem θp_ge (c : Sc p m h κ u v0 R lam θ d Q D4 R0) {L : ℝ} (hL : L * p * (lam - κ) = lam - m)
-    (hG : R * (1 - θ) - D4 * R0 + L * (Q + κ * (R + D4 * θ)) ≤ 0) (hd : 1 - lam + κ ≤ d) :
-    p + d * (1 - θ) ≤ θ := by
-  have := p_le_eta2 c hL hG hd; have := eta_le_θ c hd; have := c.hsd; have := m_le_lamη c
-  linarith [c.hl0, c.hl1]
-
 /-- the Sc fields plus `hL`, `hG` give the A118 `Core` hypotheses with `l = p L` -/
 theorem toCore (c : Sc p m h κ u v0 R lam θ d Q D4 R0) {L : ℝ} (hL : L * p * (lam - κ) = lam - m)
     (hG : R * (1 - θ) - D4 * R0 + L * (Q + κ * (R + D4 * θ)) ≤ 0) :

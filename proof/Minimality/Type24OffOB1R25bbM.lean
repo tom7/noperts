@@ -1,6 +1,12 @@
 module
 
-public import Minimality.Type24OffOB1R25bbB57
+public import MathlibSubset
+public import Minimality.CSLCorner
+public import Minimality.Type24OffOB1All11
+public import Minimality.Type24OffOB1All6
+public import Minimality.Type24OffOB1M025
+public import Minimality.Type24OffOB1R25bbL
+public import Minimality.Type24OffOB1R25bbL2
 
 /-!
 # Type 24 off-`OB1`: on R25bb with `Q > 0`, `L20 < 0` gives `M025Let3` (job R25BB-M025)

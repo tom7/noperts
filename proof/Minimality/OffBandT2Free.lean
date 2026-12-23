@@ -1,6 +1,9 @@
 module
 
-public import Minimality.OffBandT2Assemble
+public import MathlibSubset
+public import Minimality.Chamber24
+public import Minimality.OffBandFreeRows
+public import Minimality.OffBandT2Wire
 
 @[expose] public section
 
@@ -19,8 +22,7 @@ open Finset Minimality Minimality.RimCell Minimality.T24 Minimality.T24.ResidueR
   Minimality.MidAssembly Minimality.TailMirror Minimality.OpenSeven Minimality.T24.M4
   Minimality.TailEVT Minimality.OffBandView36 Minimality.OffBandDepths Minimality.OffBandShape
   Minimality.OffBandTies Minimality.OffBandT2Guards Minimality.OffBandT2Rows
-  Minimality.OffBandFreeRows Minimality.OffBandT2Wire Minimality.OffBandT2Cert Minimality.TailRowsE
-  Minimality.OffBandT2Assemble
+  Minimality.OffBandFreeRows Minimality.OffBandT2Wire Minimality.TailRowsE
 
 /-! ## Step 1: pure real identities -/
 

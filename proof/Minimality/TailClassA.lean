@@ -1,15 +1,11 @@
 module
 
-public import Minimality.K02General
+public import MathlibSubset
 public import Minimality.LamZeroRows
-public import Minimality.TailK1cTies
-public import Minimality.TailK2Facts
-public import Minimality.TailK2Wire
-public import Minimality.RowC01234N
-public import Minimality.TailLamPos
-public import Minimality.TailRowsC
 public import Minimality.TailK1aClose
-public import Minimality.TailK1cFinal
+public import Minimality.TailK1bClosed
+public import Minimality.TailK1cClose
+public import Minimality.TailK2Wire
 
 @[expose] public section
 

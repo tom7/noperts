@@ -1,6 +1,8 @@
 module
 
-public import Minimality.CaseC20Core
+public import Minimality.CaseC20PosF
+public import Minimality.CaseC20Step4
+public import Minimality.CaseC20Tests
 
 @[expose] public section
 

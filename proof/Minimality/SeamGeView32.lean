@@ -1,9 +1,9 @@
 module
-public import Minimality.SeamView32One
-public import Minimality.SeamRoute9
-public import Minimality.FaceTieBridge
-public import Minimality.SeamGeBase
-public import Minimality.EdgeViewLink
+public import MathlibSubset
+public import Minimality.K02General
+public import Minimality.SeamGeCert
+public import Minimality.SeamRouteLits
+public import Minimality.SeamRowC05264
 
 @[expose] public section
 
@@ -22,10 +22,7 @@ open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Min
   Minimality.MidG0SeamR Minimality.T24 Minimality.T24.TailHinge Minimality.Frame Minimality.T24.M4
   Minimality.MidG0SeamS Minimality.Seam295 Minimality.Seam297 Minimality.EdgeTieBridge
   Minimality.EdgeTieBridge.SeamInst Minimality.SeamRoute2 Minimality.T24.ResidueRows
-  Minimality.TailFlipFacet Minimality.SeamRoute3 Minimality.Seam311 Minimality.Seam316
-  Minimality.T24.A1 Minimality.Seam321 Minimality.Seam333 Minimality.Seam336 Minimality.Seam341
-  Minimality.Seam353 Minimality.Seam356 Minimality.Seam337 Minimality.SeamGeCert
-  Minimality.SeamGeBase Minimality.SeamView32One Minimality.SeamView32Frame
+  Minimality.TailFlipFacet Minimality.SeamGeCert
 
 /-! ### (1) The `h40` row and `f62` -/
 

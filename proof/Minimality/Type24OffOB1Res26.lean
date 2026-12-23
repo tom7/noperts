@@ -1,4 +1,6 @@
 module
+public import MathlibSubset
+public import Minimality.Type24OffOB1
 public import Minimality.Type24OffOB1All26
 /-!
 # Type 24 off-`OB1`: the reduced dispatcher after the A117 / A118 cuts (job RES26)

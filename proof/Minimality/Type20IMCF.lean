@@ -32,38 +32,38 @@ namespace Cor
 lemma z2_lt (sp kk sm t z e : ℝ) (sp0 : 0 < sp) (sp1 : sp < 1) (kk0 : 0 < kk) (sm0 : 0 < sm)
     (sm1 : sm < 1) (t0 : 0 < t) (hG : kk*(1-sm) - sp < 0) (hC : 0 < sm*t*e - (1-sm)*z) :
     sp*z - kk*sm*t*e < 0 ∨ sp*z - kk*sm*t*e < z := by
-  have s1 : 0 < 1 - sm := by linarith
+  have s1 : 0 < 1 - sm := by linarith only [sm1]
   have k1 : 0 < kk*sm*t := by positivity
   by_cases he0 : 0 ≤ e
   · by_cases hz0 : 0 < z
     · right
       have h7 : 0 ≤ kk*sm*t*e := mul_nonneg k1.le he0
       have h8 : sp*z < 1*z := mul_lt_mul_of_pos_right sp1 hz0
-      linarith
+      linarith only [h7, h8]
     · left
       push Not at hz0
       by_cases hz1 : z < 0
       · have h7 : 0 ≤ kk*sm*t*e := mul_nonneg k1.le he0
         have h8 : sp*z < 0 := mul_neg_of_pos_of_neg sp0 hz1
-        linarith
+        linarith only [h7, h8]
       · have hz : z = 0 := le_antisymm hz0 (not_lt.1 hz1)
         subst hz
         have h1 : 0 < e := by
-          have : 0 < sm*t*e := by linarith
+          have : 0 < sm*t*e := by linarith only [hC]
           exact pos_of_mul_pos_right this (by positivity)
         have : 0 < kk*sm*t*e := mul_pos k1 h1
-        linarith
+        linarith only [this]
   · push Not at he0
     left
     have hz0 : z < 0 := by
       have h1 : sm*t*e < 0 := mul_neg_of_pos_of_neg (by positivity) he0
       by_contra hn; push Not at hn
       have := mul_nonneg s1.le hn
-      linarith
-    have h5 : sm*t*(-e) < (1-sm)*(-z) := by linarith
+      linarith only [h1, hC, this]
+    have h5 : sm*t*(-e) < (1-sm)*(-z) := by linarith only [hC]
     have h6 : kk*(sm*t*(-e)) < kk*((1-sm)*(-z)) := mul_lt_mul_of_pos_left h5 kk0
-    have h9 : 0 < (sp - kk*(1-sm)) * (-z) := mul_pos (by linarith) (by linarith)
-    linarith
+    have h9 : 0 < (sp - kk*(1-sm)) * (-z) := mul_pos (by linarith only [hG]) (by linarith only [hz0])
+    linarith only [h6, h9]
 
 /-- **Leaf T**: view `u = (tp, -sp, q - kk)` (`x0 - x2`), tilt `(2 tp, -1, 2 q)`. -/
 theorem leaf_T {q tm sp sm kk B : ℝ} (h : Hy q tm sp sm kk B) (hK : 0 ≤ Kc q tm sp sm kk)
@@ -89,10 +89,10 @@ theorem leaf_T {q tm sp sm kk B : ℝ} (h : Hy q tm sp sm kk B) (hK : 0 ≤ Kc q
   have v1 : NN q tm sp sm kk (2*(1-q*tm)) (-1) (2*q) 1 = kk*(1-q*tm) := by rw [NN_1]; ring
   have v5 : NN q tm sp sm kk (2*(1-q*tm)) (-1) (2*q) 5 = kk*(1-q*tm) := by rw [NN_5]; ring
   have pA : 0 < sm*(1-q) - tm*sp + (1-tm)*sm*kk := by
-    have : tm*sp < tm := by nlinarith
+    have : tm*sp < tm := by nlinarith only [r1, tm0]
     have : 0 < (1-tm)*sm*kk := by positivity
     linarith
-  have pD : 0 < sm - tm*sp - sm*tm*kk := by nlinarith
+  have pD : 0 < sm - tm*sp - sm*tm*kk := by nlinarith only [hroof, sm0, sp0, tmsm]
   refine ⟨⟨2, ?_⟩, ?_, ?_⟩
   · rw [e2]; exact sp0.ne'
   · intro t
@@ -101,13 +101,13 @@ theorem leaf_T {q tm sp sm kk B : ℝ} (h : Hy q tm sp sm kk B) (hK : 0 ≤ Kc q
     · exact ⟨fun _ => lp_pos (by rw [e0]; exact pA), fun h => absurd h (by decide)⟩
     · exact ⟨fun _ => lp_zero e1 (by rw [v1]; positivity), fun h => absurd h (by decide)⟩
     · exact ⟨fun _ => lp_pos (by rw [e2]; exact sp0), fun h => absurd h (by decide)⟩
-    · exact ⟨fun h => absurd h (by decide), fun _ => lp_pos (by rw [e3]; linarith)⟩
-    · exact ⟨fun _ => lp_pos (by rw [e4]; exact mul_pos q0 (by linarith)), fun h => absurd h (by decide)⟩
+    · exact ⟨fun h => absurd h (by decide), fun _ => lp_pos (by rw [e3]; linarith only [pD])⟩
+    · exact ⟨fun _ => lp_pos (by rw [e4]; exact mul_pos q0 (by linarith only [hroof])), fun h => absurd h (by decide)⟩
     · exact ⟨fun _ => lp_zero e5 (by rw [v5]; positivity), fun h => absurd h (by decide)⟩
     · exact ⟨fun _ => lp_pos (by rw [e6]; exact hGs), fun h => absurd h (by decide)⟩
     · exact ⟨fun h => absurd h (by decide), fun _ => lp_pos (by
         rw [e7]; have : 0 < kk*(1-q*tm) := by positivity
-        linarith)⟩
+        linarith only [this])⟩
   · have d35 : zN q tm sp sm kk B (1-q*tm) (-sp) (q-kk) 3 = tm * (sm*(1-q) - tm*sp + (1-tm)*sm*kk) := by
       rw [zN_3]; ring
     have d34 : zN q tm sp sm kk B (1-q*tm) (-sp) (q-kk) 3 - zN q tm sp sm kk B (1-q*tm) (-sp) (q-kk) 4 =
@@ -124,11 +124,11 @@ theorem leaf_T {q tm sp sm kk B : ℝ} (h : Hy q tm sp sm kk B) (hK : 0 ≤ Kc q
     · show zN q tm sp sm kk B _ _ _ 4 < zN q tm sp sm kk B _ _ _ 3
       have : 0 < (B*sm - tm^2)*sp := by
         have : 0 < B*sm - tm^2 := by
-          linarith [mul_le_mul_of_nonneg_right hBt sm0.le, mul_pos tm0 (sub_pos.2 tmsm)]
+          linarith only [mul_le_mul_of_nonneg_right hBt sm0.le, mul_pos tm0 (sub_pos.2 tmsm)]
         positivity
-      linarith
+      linarith only [d34, this]
     · show zN q tm sp sm kk B _ _ _ 6 < zN q tm sp sm kk B _ _ _ 4
-      linarith
+      linarith only [d46, hC]
     · show zN q tm sp sm kk B _ _ _ 2 < zN q tm sp sm kk B _ _ _ 5 ∨
         zN q tm sp sm kk B _ _ _ 2 < zN q tm sp sm kk B _ _ _ 6
       rw [zN_5, z6, z2]
@@ -141,8 +141,8 @@ theorem leaf_T {q tm sp sm kk B : ℝ} (h : Hy q tm sp sm kk B) (hK : 0 ≤ Kc q
         (by simpa using hC)
       have e1 : kk*sm*(1-tm)*(kk*tm - q*tm) = kk*sm*(1-tm)*(kk*tm - q*tm) := rfl
       rcases this with h1 | h1
-      · left; linarith
-      · right; linarith
+      · left; linarith only [h1]
+      · right; linarith only [h1]
 
 end Cor
 end Minimality.CaseC20
@@ -178,7 +178,7 @@ lemma Wt_F_neg {q tm sp sm kk B : ℝ} (h : Hy q tm sp sm kk B) :
     by_cases hp : 2*(q*tm) - 1 ≤ 0
     · have : (kk*tm)*(1-sm)*(2*(q*tm)-1) ≤ 0 :=
         mul_nonpos_of_nonneg_of_nonpos (by positivity) hp
-      linarith
+      linarith only [hneg, this]
     · push Not at hp
       have h1 : (kk*tm)*(1-sm)*(2*(q*tm)-1) ≤ (1-sp)*(1-sm)*(2*(q*tm)-1) := by
         apply mul_le_mul_of_nonneg_right _ hp.le
@@ -186,7 +186,7 @@ lemma Wt_F_neg {q tm sp sm kk B : ℝ} (h : Hy q tm sp sm kk B) :
       have h2 : (1-sp)*(1-sm)*(2*(q*tm)-1) - (1-sp)*((q*tm)^2*(1-sm) + tm*(1-q*tm)^2) =
           -((1-sp)*(1-q*tm)^2*((1-sm) + tm)) := by ring
       have : 0 < (1-sp)*(1-q*tm)^2*((1-sm) + tm) := by positivity
-      linarith
+      linarith only [h1, this]
   exact neg_of_mul_neg_right this tm0.le
 
 set_option maxHeartbeats 800000 in
@@ -197,10 +197,10 @@ theorem leaf_Wt {q tm sp sm kk B : ℝ} (h : Hy q tm sp sm kk B) (hK : Kc q tm s
   obtain ⟨tm0, sm0, sp0, q0, tp0, kk0, t1, r1, s1, q2, tmsm⟩ := h.pf
   have hBt := h.hB
   have hF5 := Wt_F_neg h
-  have hq1 : q < 1 := by linarith
-  have g1 : 0 < 1 + tm - sm := by linarith
-  have g1' : 1 + tm - sm < 1 := by linarith
-  have qs : 0 < 1 - q*(1+tm-sm) := by nlinarith
+  have hq1 : q < 1 := by linarith only [q2]
+  have g1 : 0 < 1 + tm - sm := by linarith only [s1, tm0]
+  have g1' : 1 + tm - sm < 1 := by linarith only [tmsm]
+  have qs : 0 < 1 - q*(1+tm-sm) := by nlinarith only [q0, q2, tmsm]
   have e0 : NN q tm sp sm kk (q*tm*(1-sm)) (-(1-sm)) (-(1-q*tm)) 0 = (sm-tm)*(1-q*tm*sm) := by
     rw [NN_0]; ring
   have e1 : NN q tm sp sm kk (q*tm*(1-sm)) (-(1-sm)) (-(1-q*tm)) 1 =
@@ -220,33 +220,33 @@ theorem leaf_Wt {q tm sp sm kk B : ℝ} (h : Hy q tm sp sm kk B) (hK : Kc q tm s
     rw [NN_7]; ring
   have v6 : NN q tm sp sm kk (-(1-tm)) 0 (-1) 6 = tm - sm := by rw [NN_6]; ring
   have hQ := h.hQ
-  have pd : 0 < sm - tm := by linarith
+  have pd : 0 < sm - tm := by linarith only [tmsm]
   have p3 : 0 < tm - q*tm*sm*(1+tm-sm) := by
-    have a1 : q*sm < 1 := by linarith [mul_nonneg q0.le (sub_nonneg.2 hq1.le)]
-    have a2 : q*sm*(1+tm-sm) < 1 := by nlinarith [mul_nonneg (by positivity : 0 ≤ q*sm) (sub_nonneg.2 a1.le)]
+    have a1 : q*sm < 1 := by linarith only [mul_nonneg q0.le (sub_nonneg.2 hq1.le), hQ, s1, tm0]
+    have a2 : q*sm*(1+tm-sm) < 1 := by nlinarith only [mul_nonneg (by positivity : 0 ≤ q*sm) (sub_nonneg.2 a1.le), qs, s1, sm0]
     have := mul_pos tm0 (sub_pos.2 a2)
-    linarith
+    linarith only [this]
   have pT : 0 < 1 - q*tm*sm := by
-    have := (by linarith [mul_nonneg (mul_pos q0 tm0).le (sub_nonneg.2 h.sm_lt.le)] : q*tm*sm < 1)
-    linarith
+    have := (by linarith only [mul_nonneg (mul_pos q0 tm0).le (sub_nonneg.2 h.sm_lt.le), tp0] : q*tm*sm < 1)
+    linarith only [this]
   have hBs : (1-sm)*B = (1-sm)*tm*(1-q*tm) + sm*(1-tm)*(q*tm) := by
     have : sp * ((1-sm)*B - ((1-sm)*tm*(1-q*tm) + sm*(1-tm)*(q*tm))) = 0 := by
       unfold Cone at hC; unfold Kc at hK
       linear_combination hC - hK
     have := (mul_eq_zero.1 this).resolve_left sp0.ne'
-    linarith
+    linarith only [this]
   have qtm : q*(1+tm) < 1 := by
-    have h1 : sm*q ≤ sm - tm := by linarith
-    have h2 : sm*(q*(1+tm)) ≤ (sm - tm)*(1+tm) := by nlinarith
-    have h3 : (sm - tm)*(1+tm) < sm := by nlinarith
+    have h1 : sm*q ≤ sm - tm := by linarith only [hQ]
+    have h2 : sm*(q*(1+tm)) ≤ (sm - tm)*(1+tm) := by nlinarith only [hQ, tm0]
+    have h3 : (sm - tm)*(1+tm) < sm := by nlinarith only [s1, tm0]
     by_contra hn; push Not at hn
-    nlinarith
+    nlinarith only [h2, hn, s1, sm0, tm0]
   have z4v : zN q tm sp sm kk B (q*tm*(1-sm)) (-(1-sm)) (-(1-q*tm)) 4 =
       sm*(sm-tm)*(tm - q*tm*(1+tm)) := by
     rw [zN_4]; linear_combination (-sm) * hBs
   have z4p : 0 < sm*(sm-tm)*(tm - q*tm*(1+tm)) := by
-    have : 0 < tm - q*tm*(1+tm) := by nlinarith
-    have : 0 < sm - tm := by linarith
+    have : 0 < tm - q*tm*(1+tm) := by nlinarith only [qtm, tm0]
+    have : 0 < sm - tm := by linarith only [tmsm]
     positivity
   have d10 : zN q tm sp sm kk B (q*tm*(1-sm)) (-(1-sm)) (-(1-q*tm)) 1 -
       zN q tm sp sm kk B (q*tm*(1-sm)) (-(1-sm)) (-(1-q*tm)) 0 = q*tm*((sm-tm)*(1-q*tm*sm)) := by
@@ -261,12 +261,12 @@ theorem leaf_Wt {q tm sp sm kk B : ℝ} (h : Hy q tm sp sm kk B) (hK : Kc q tm s
         -(sp*(1-sm)*(B - tm*(q*tm)) + kk*sm*(1-tm)*tm*(1-q*tm)) := by rw [zN_2]; ring
     rw [this]
     have h1 : 0 < B - tm*(q*tm) := by
-      have := mul_lt_mul_of_pos_left (by linarith : q*tm < 1) tm0
-      linarith
+      have := mul_lt_mul_of_pos_left (by linarith only [q0, qtm] : q*tm < 1) tm0
+      linarith only [hBt, this]
     have k1 : 0 < sp*(1-sm)*(B - tm*(q*tm)) := mul_pos (mul_pos sp0 s1) h1
     have k2 : 0 < kk*sm*(1-tm)*tm*(1-q*tm) :=
       mul_pos (mul_pos (mul_pos (mul_pos kk0 sm0) t1) tm0) tp0
-    linarith
+    linarith only [k1, k2]
   refine ⟨⟨2, ?_⟩, ?_, ?_⟩
   · rw [e2]; exact s1.ne'
   · intro t
@@ -279,25 +279,25 @@ theorem leaf_Wt {q tm sp sm kk B : ℝ} (h : Hy q tm sp sm kk B) (hK : Kc q tm s
     · exact ⟨fun _ => lp_pos (by rw [e2]; exact s1), fun h => absurd h (by decide)⟩
     · exact ⟨fun _ => lp_pos (by rw [e3]; exact p3), fun h => absurd h (by decide)⟩
     · have : 0 < (1-q*tm)*(q*((1-sm)+tm)) := by positivity
-      exact ⟨fun h => absurd h (by decide), fun _ => lp_pos (by rw [e4]; linarith)⟩
-    · exact ⟨fun h => absurd h (by decide), fun _ => lp_pos (by rw [e5]; linarith)⟩
-    · exact ⟨fun h => absurd h (by decide), fun _ => lp_zero (by rw [e6]; ring) (by rw [v6]; linarith)⟩
+      exact ⟨fun h => absurd h (by decide), fun _ => lp_pos (by rw [e4]; linarith only [this])⟩
+    · exact ⟨fun h => absurd h (by decide), fun _ => lp_pos (by rw [e5]; linarith only [hF5])⟩
+    · exact ⟨fun h => absurd h (by decide), fun _ => lp_zero (by rw [e6]; ring) (by rw [v6]; linarith only [tmsm])⟩
     · have : 0 < kk*(q*tm*(1-sm)) := by positivity
-      exact ⟨fun h => absurd h (by decide), fun _ => lp_pos (by rw [e7]; linarith)⟩
+      exact ⟨fun h => absurd h (by decide), fun _ => lp_pos (by rw [e7]; linarith only [this])⟩
   · refine ruWt ?_ ?_ ?_ ?_
     · show zN q tm sp sm kk B _ _ _ 0 < zN q tm sp sm kk B _ _ _ 1
       have : 0 < q*tm*((sm-tm)*(1-q*tm*sm)) := by
-        have : 0 < sm - tm := by linarith
-        have : 0 < 1 - q*tm*sm := by linarith
+        have : 0 < sm - tm := by linarith only [tmsm]
+        have : 0 < 1 - q*tm*sm := by linarith only [pT]
         positivity
-      linarith
+      linarith only [d10, this]
     · show zN q tm sp sm kk B _ _ _ 5 < zN q tm sp sm kk B _ _ _ 4
       rw [zN_5, z4v]; exact z4p
     · show zN q tm sp sm kk B _ _ _ 2 < zN q tm sp sm kk B _ _ _ 0
       have : 0 < q*tm*((sm-tm)*((1-sm)*(1-q*tm) + sp*(q*tm))) := by
-        have : 0 < sm - tm := by linarith
+        have : 0 < sm - tm := by linarith only [tmsm]
         positivity
-      linarith
+      linarith only [d02, this]
     · show zN q tm sp sm kk B _ _ _ 2 < zN q tm sp sm kk B _ _ _ 5
       rw [zN_5]; exact z2n
 

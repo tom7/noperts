@@ -1,6 +1,7 @@
 module
 
-public import Minimality.Type24OffOB1R25bbL
+public import MathlibSubset
+public import Minimality.Type24OffOB1DW9
 
 /-!
 # Type 24 off-`OB1`: derived letters of `R25bbLet_A5` / `R25bbLet_A7` (job R25BBL-LEAN2)

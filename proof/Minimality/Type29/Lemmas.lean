@@ -1,6 +1,7 @@
 module
 
-public import Minimality.Type08
+public import Mathlib.GroupTheory.CosetCover
+public import Minimality.QuadFacets
 
 @[expose] public section
 

@@ -1,5 +1,7 @@
 module
 
+public import MathlibSubset
+public import Minimality.LeafBJE
 public import Minimality.LeafBUV10
 
 @[expose] public section
@@ -10,7 +12,7 @@ namespace Minimality.LeafB.Tie
 
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimality.LexCell Minimality.B17
-  Minimality.T24.ViewGen Minimality.O38Pencil Minimality.A94 Minimality.A100
+  Minimality.T24.ViewGen Minimality.O38Pencil Minimality.A100
 open Minimality.T24.HC Minimality.TailK2Close Minimality.CoverOB1 Minimality.FootView126 Minimality.T24.TailCerts
   Minimality.A65 Minimality.A66 Minimality.A70 Minimality.T24.Corner Minimality.LeafB Minimality.LeafBP3
   Minimality.LeafB.P4b Minimality.FootView012 Minimality.FootView012b Minimality.LeafB.UV10
@@ -177,10 +179,6 @@ theorem W0_n7_lt {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hL : LH x F s t) : ⟪F.N
     unfold l0 u0; rw [← mul_div_assoc, ← sub_div]
     exact div_pos key hL0
   nlinarith
-
-/-- the secondary `d = B' B + C` with `B' = (X + i + k + j)/(X + i)`, so that `Z.d = X + i + 2 j > 0` -/
-noncomputable def bb (x : Fin 7 → ℝ³) : ℝ := (Gm x 1 1 - Gm x 0 1 - Gm x 1 2 - Gm x 0 2) / (Gm x 1 1 - Gm x 0 1)
-noncomputable def dd (x : Fin 7 → ℝ³) : ℝ³ := dirv x 0 (bb x) 1
 
 /-! ### lbTie3: Gram helpers -/
 

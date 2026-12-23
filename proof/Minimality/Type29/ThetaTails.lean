@@ -1,6 +1,6 @@
 module
 
-public import Mathlib
+public import MathlibSubset
 
 /-!
 # Type 29: the theta tails (Astra A203 section 1), scalar interface

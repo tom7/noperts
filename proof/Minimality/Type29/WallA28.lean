@@ -1,11 +1,9 @@
 module
 
+public import MathlibSubset
 public import Minimality.Type29.WallA64
-public import Minimality.Type29.WallNeedle
 public import Minimality.Type29.WallAK
-public import Minimality.Type29.CoreRows
-public import Minimality.Type29.P3PerpV
-public import Minimality.Type29.BranchK1
+public import Minimality.Type29.WallNeedle
 
 /-!
 # Type 29: Finite cutoff `a < 28` (`WallA28N`, Astra `A194` §1, `HT498a RETARGET`)
@@ -31,7 +29,7 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
 open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
-open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.ArcView
+open Minimality.H29.RimCerts
 open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.RimH Minimality.EdgeTie
 open Minimality.H29.Transport Minimality.SVC Minimality.SVCC Minimality.LexCell
 
@@ -779,15 +777,6 @@ theorem a28_excursion_lt {a h r R C u k ε δ y w x_ N D L : ℝ}
             linarith only [this])
 
 /-! ## Step 3: `a28_needle_close`, `WallA28N`, and `wallA28_of` (`A194` §1d–§1e) -/
-
-/-- **`WallA28N`** (`HT498a RETARGET`, `A194` §1): on the main side, off ties, `-N.a0 < 28`. -/
-def WallA28N {x : Fin 7 → ℝ³} (N : NF29 x) : Prop :=
-  1 < N.s →
-  -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 →
-  -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-  N.t * -N.a2 ≠ N.s * -N.b2 →
-  (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
-    -N.a0 < 28
 
 set_option linter.unusedVariables false in
 set_option maxHeartbeats 1000000 in
@@ -2780,39 +2769,5 @@ theorem wallA28_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.imag
   exact a28w_one_le_k hAK hfge_raw hge hq hJ hs H hm1ne hK2S hSZS hFar hs1_ne hε_pos hg_pos hne_g
     hu_pos hE_pos hR1 hE_lt1 hδ_nn hYY_pos hBY hYB hYH hBB hBH hP_BH hNn_pos hw_ub hw_pos hε_lt
     hrh_lt hD_lb close hk1
-
-/-- **`wallA28_of`**: the guarded form of `wallA28_ofT`. -/
-theorem wallA28_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
-    (ht : N.t < 1)
-    (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N)
-    (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      (1 - N.t) * (N.h2 * -N.a0 - N.h0 * -N.a2) < N.s * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0)))
-    (hGN : WallA185.WallGNN N) (hCR : CoreRows.CoreRowsN N)
-    (hδ_of : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      N.t * -N.a2 ≠ N.s * -N.b2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
-        0 < 1 - N.b0 - (-N.a0 - N.h0) / (1 + -N.a2 - N.h2) * -N.b2)
-    (hK2S : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      N.t * -N.a2 ≠ N.s * -N.b2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
-        N.h0 < N.h2 * -N.a0 - N.h0 * -N.a2 ∧
-          (N.h2 < 1 → N.h2 * N.b0 + N.h0 * -N.b2 < N.h2 * -N.a0 - N.h0 * -N.a2 ∧ -N.a2 < -N.a0))
-    (hSZS : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      N.t * -N.a2 ≠ N.s * -N.b2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
-        1 ≤ N.h2 → N.h2 * -N.a0 - N.h0 * -N.a2 < N.h0 * N.s)
-    (hFar : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      N.t * -N.a2 ≠ N.s * -N.b2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
-        1 ≤ N.h2 → ((1 + -N.a2 - N.h2) * (N.h2 * N.b0 + N.h0 * -N.b2) + -N.b2 * (N.h2 * -N.a0 - N.h0 * -N.a2)) *
-            (N.h0 * -N.a2 + -N.a0 * (1 - N.h2)) ≤
-          (-N.a0 - N.h0) * ((1 + -N.a2 - N.h2) * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0)) +
-            -N.b2 * (N.h2 * -N.a0 - N.h0 * -N.a2)))
-    (hE01 : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      N.t * -N.a2 ≠ N.s * -N.b2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
-        (1 - N.t) * -N.a0 ≤ N.s * (N.b0 + N.h0))
-    (hAK : WallAK.WallAKN N) :
-    WallA28N N := by
-  intro hs hq hJ htcse hm1ne
-  exact wallA28_ofT N hN hD ht hMH hA hOS hGN (fun p q r s => hCR p q r htcse s)
-    (fun p q r s => hδ_of p q r htcse s) (fun p q r s => hK2S p q r htcse s)
-    (fun p q r s => hSZS p q r htcse s) (fun p q r s => hFar p q r htcse s)
-    (fun p q r s => hE01 p q r htcse s) (fun p q r s => hAK p q r htcse s) hs hq hJ hm1ne
 
 end Minimality.H29.WallA28

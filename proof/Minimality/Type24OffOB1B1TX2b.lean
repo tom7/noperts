@@ -1,6 +1,8 @@
 module
 
+public import MathlibSubset
 public import Minimality.Type24OffOB1B1TX2
+public import Minimality.Type24OffOB1Spine4
 
 /-!
 # Type 24 off-`OB1`: the B1T X2 cut without the letter Z1 (job B1TX2-LEAN2)

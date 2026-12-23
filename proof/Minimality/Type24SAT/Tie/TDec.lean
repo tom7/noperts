@@ -1,9 +1,11 @@
 module
 
+public import MathlibSubset
+public import Minimality.Type24SAT.Geo.KRel
+public import Minimality.Type24SAT.Geo.RuleA
+public import Minimality.Type24SAT.Geo.Tll
 public import Minimality.Type24SAT.Tie.TLink
 public import Minimality.Type24SAT.Tie.TRule
-public import Minimality.Type24SAT.Geo.Top
-public import Minimality.Type24SAT.Geo.RuleA
 
 @[expose] public section
 

@@ -1,5 +1,7 @@
 module
 
+public import MathlibSubset
+public import Minimality.Type29.SAT.ChkK3a
 public import Minimality.Type29.SAT.LinkK3a
 public import Minimality.Type29.SAT.NfK3a
 

@@ -1,16 +1,10 @@
 module
 
-public import Mathlib
-public import Minimality.DiagCross
-public import Minimality.RimCell
-public import Minimality.Slide
-public import Minimality.UnimodalCert
-public import Minimality.FaceChordFac
-public import Minimality.Q45Signs
-public import Minimality.Q45Orient
+public import MathlibSubset
 public import Minimality.CornerU
-public import Minimality.Q45Leaf
-public import Minimality.RimFromSigns
+public import Minimality.FaceChordFac
+public import Minimality.Q45Orient
+public import Minimality.Q45Signs
 
 @[expose] public section
 

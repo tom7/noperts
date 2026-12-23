@@ -1,6 +1,8 @@
 module
 
+public import MathlibSubset
 public import Minimality.Type29.TSAT.FinalV0
+public import Minimality.Type29.TSAT.LinkB0
 public import Minimality.Type29.TSAT.NfB0
 
 @[expose] public section

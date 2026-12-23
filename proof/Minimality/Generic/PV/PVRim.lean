@@ -1,7 +1,7 @@
 module
 
+public import Minimality.Generic.PV.PVFaceChain
 public import Minimality.Generic.PV.PVRows
-public import Minimality.Generic.PV.PVDefs
 
 @[expose] public section
 

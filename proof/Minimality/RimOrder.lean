@@ -1,7 +1,7 @@
 module
 
-public import Minimality.MonoCorner
-public import Minimality.Type21SAT.Lex2
+public import MathlibSubset
+public import Minimality.Sym24Transport
 
 /-!
 # RimOrder: general linear-order alternating-extrema criterion for `RobUni`
@@ -131,16 +131,6 @@ theorem robUniO_of_noAlt {α : Type*} [LinearOrder α] {k : ℕ} [NeZero k] {z :
     have : M₁ + (k + m₁ - M₁) = k + m₁ := by omega
     rw [add_assoc, ← Nat.cast_add, this, hBkm₁]
   exact hhalt ⟨hM₁_Mx, hb' ▸ hm₂_Mn, hc' ▸ hM₂_Mx, hd' ▸ hm₁_Mn⟩
-
-theorem robUni_iff_O {k : ℕ} (z : ZMod k → ℝ) : RobUni z ↔ RobUniO z := Iff.rfl
-
-theorem robUni_of_noAlt {k : ℕ} [NeZero k] {z : ZMod k → ℝ} (Mn Mx : Finset (ZMod k))
-    (hMn : ∀ v ∉ Mn, z (v - 1) < z v ∨ z (v + 1) < z v)
-    (hMx : ∀ v ∉ Mx, z v < z (v - 1) ∨ z v < z (v + 1))
-    (halt : ∀ (B : ZMod k) (b c d : ℕ), 0 < b → b < c → c < d → d < k →
-      ¬ (B ∈ Mx ∧ B + b ∈ Mn ∧ B + c ∈ Mx ∧ B + d ∈ Mn)) :
-    RobUni z :=
-  (robUni_iff_O z).2 (robUniO_of_noAlt Mn Mx hMn hMx halt)
 
 private theorem lexLt3_iff_toLex (p q : ℝ × ℝ × ℝ) :
     LexLt3 p q ↔ toLex (p.1, toLex (p.2.1, p.2.2)) < toLex (q.1, toLex (q.2.1, q.2.2)) := by

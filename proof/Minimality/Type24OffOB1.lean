@@ -1,17 +1,9 @@
 module
 
+public import MathlibSubset
+public import Minimality.Type24HoleReduce
+public import Minimality.Type24MerC2C5
 public import Minimality.Type24ROffTie
-public import Minimality.Type24WDCell
-public import Minimality.Type24HoleStatement
-public import Minimality.HiddenCapFree
-public import Minimality.EdgePlane
-public import Minimality.Type24BeltCell
-public import Minimality.SplitEdgePlane
-public import Minimality.EdgePlaneHidden
-public import Minimality.Type24SplitFamily
-public import Minimality.Type24LexEP
-public import Minimality.SameView
-public import Minimality.Type24T0Interior
 
 @[expose] public section
 
@@ -21,7 +13,7 @@ set_option relaxedAutoImplicit false
 open scoped RealInnerProductSpace
 open Finset
 open Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24.RCell Minimality.T24.M4 Minimality.T24.A7
-  Minimality.T24.Sym Minimality.T24.Reg Minimality.T24.A19 Minimality.T24.Stmt
+  Minimality.T24.Sym Minimality.T24.Reg Minimality.T24.A19
 
 /-!
 # Type 24 off `OB1`: the hole lies on `OffWall` (job OSPEC, nopert229 notes/OPENSPECIAL-STRATEGY.md)

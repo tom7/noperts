@@ -1,6 +1,8 @@
 module
 
-public import Minimality.RobustCert
+public import Mathlib.GroupTheory.CosetCover
+public import Minimality.QuadFacets
+public import Minimality.RobustUnimodal
 
 @[expose] public section
 

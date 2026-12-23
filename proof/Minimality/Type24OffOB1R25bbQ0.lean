@@ -1,7 +1,7 @@
 module
 
-public import Minimality.Type24OffOB1R25bbL
-public import Minimality.Type24SAT.K24.ParBox
+public import MathlibSubset
+public import Minimality.Type24OffOB1All6
 
 /-!
 # Type 24 off-`OB1`: the rectangle stratum `Q = 0` of the R25bb corner (job R25BB-Q0)

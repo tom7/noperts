@@ -1,14 +1,14 @@
 module
 
-public import Minimality.TorqueLeaves
-public import Minimality.RimCellClosed
-public import Minimality.Type21Sl2C
-public import Minimality.Forces
+public import MathlibSubset
+public import Minimality.SAT.Lit
+public import Minimality.SATBlocks
+public import Minimality.Sym24Transport
 public import Minimality.TheoremP24
-public import Minimality.EdgeViewLink
-public import Minimality.Cell0234
-public import Minimality.OctaTools
-public import Minimality.FrontDiag
+public import Minimality.TorqueLeaves
+public import Minimality.Type24SAT.K24.Wire24
+public import Minimality.Type24SAT.Tie.DataNotation
+public import Minimality.Type24SAT.Tie.TRule
 
 @[expose] public section
 
@@ -339,12 +339,6 @@ theorem isRupert_edgeView_link_torque (F : S0xFac m S x) (hx : Function.Injectiv
     (((FaceCircle.ev_parPairAt d hpp).and (FaceCircle.ev_depthSepZ d hz)).mono fun _ h => depthSepAt_of h.1 h.2) hW
 
 /-! ### Lemma BD: the back diagonal -/
-
-theorem S0xCycUD.swap {k : ℕ} [NeZero k] {c : ZMod k → Fin n} {U Dn : Finset (Fin m)}
-    (h : S0xCycUD S c U Dn) : S0xCycUD S c Dn U := by
-  intro i
-  obtain ⟨a, ha, b, hb, h0a, h0b, h1a, h1b, hs⟩ := h i
-  exact ⟨b, hb, a, ha, h0b, h0a, h1b, h1a, fun q h0 h1 => (hs q h0 h1).symm⟩
 
 theorem CellAt.neg {F : S0xFac m S x} {U Dn : Finset (Fin m)} {u : ℝ³} (h : CellAt F U Dn u) :
     CellAt F Dn U (-u) :=

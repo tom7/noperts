@@ -24,14 +24,9 @@ public import Minimality.G10Core5
 public import Minimality.G10Core3
 public import Minimality.FootView126
 public import Minimality.FootView025
-public import Minimality.G12Letter
-public import Minimality.G12CellSplitW
-public import Minimality.G12CellCApex0
-public import Minimality.G12Dichotomy
 public import Minimality.G13Corner7
 public import Minimality.G13Corner8
 public import Minimality.G13Kill
-public import Minimality.G13MixLetterOK
 public import Minimality.G13Corner4
 public import Minimality.G13Corner6
 public import Minimality.W7Circle
@@ -48,8 +43,6 @@ public import Minimality.TriView246
 public import Minimality.Type24ViewCell
 public import Minimality.RCell24
 public import Minimality.ViewP
-public import Minimality.ResidueRWindow
-public import Minimality.G12CellC
 
 @[expose] public section
 
@@ -341,50 +334,6 @@ theorem r_gt_of_n7_pos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomai
   by_contra h
   exact absurd (n7V_nonpos hCR (not_lt.1 h)) (not_le.2 h7)
 
-/-- Mirror: `0 < ⟪N7', V012'⟫` forces `q > 1`. -/
-theorem q_gt_of_n7'_pos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (h7 : 0 < ⟪(sym24 F).N 7, V012 (x ∘ pi24)⟫) : 1 < Yf x 3 1 := by
-  have hCR' := G13Assembly2.coreRest_mirror hCR (G10DUWire.notRupert_of_coreRest hCR)
-  have h := r_gt_of_n7_pos hCR' h7
-  rwa [(G13Q.yf_pi24_swapQ F 3 3 rfl).2.2] at h
-
-/-- **A8 §1**: the two strict `N7` signs (at `x` and at the mirror) are incompatible on `CoreRestDomain`. -/
-theorem n7_pos_pos_false {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (h7 : 0 < ⟪F.N 7, V012 x⟫) (h7' : 0 < ⟪(sym24 F).N 7, V012 (x ∘ pi24)⟫) : False := by
-  rcases Cell3.coreRest_q_le_or_r_le hCR with hq | hr
-  · exact absurd hq (not_le.2 (q_gt_of_n7'_pos hCR h7'))
-  · exact absurd hr (not_le.2 (r_gt_of_n7_pos hCR h7))
-
-/-- `BoxL2 ∧ BoxR2` is empty on `CoreRestDomain`. -/
-theorem boxL2_boxR2_false {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hL2 : BoxL2 x F) (hR2 : BoxR2 x F) : False :=
-  n7_pos_pos_false hCR hL2.2 hR2.2
-
-/-- **`ChainTailG11b_rem7` is proved** (no G11b residue). -/
-theorem g11b_closed : ChainTails12.ChainTailG11b_rem7 := by
-  intro x F s t hCR _ hL2 hR2
-  exact (boxL2_boxR2_false hCR hL2 hR2).elim
-
-/-- The sufficient statement without both G11b Props. -/
-def Open58NoG11b : Prop :=
-  (OpenFiftyEight.P10Rem2 ∧ OpenFiftyEight.P10OpenSym) ∧
-  (OpenFiftyEight.P12CellA ∧ OpenFiftyEight.P12CellB ∧ OpenFiftyEight.P12CellC) ∧
-  (OpenFiftyEight.P13MixL ∧ OpenFiftyEight.P13TieTie)
-
-theorem type24_open_of_open58NoG11b (h : Open58NoG11b) :
-    Minimality.ChainTails6.ChainTailG10DU_leaf2 ∧ Minimality.ChainTails12.ChainTailG11b_rem7 ∧
-      (Minimality.ChainTails9.ChainTailG12_12a_rem6 ∧ Minimality.ChainTails9.ChainTailG12_12b_rem4) ∧
-      Minimality.ChainTails6.ChainTailG13_leaf2 := by
-  obtain ⟨⟨a1, a2⟩, ⟨c1, c2, c3⟩, ⟨d1, d2⟩⟩ := h
-  have g12 := Minimality.G12Letter.g12_pieces_of_cells (Minimality.G12CellSplitW.g12CellA_of_splitW c1)
-    (Minimality.G12CellSplitW.g12CellB_of_splitW c2) (Minimality.G12CellCApex0.g12CellC_of_split3 c3)
-  have g13 := Minimality.G13MixLetterOK.g13_corners_of_res22 d1 d2
-  exact ⟨Minimality.G10Corner.chainTailG10DU_leaf2_of_cell
-      (Minimality.G10RN7.g10DURN7Cell_of_rem2 (Minimality.G10RN7Kill.g10RN7Rem2_of_rem3
-        (Minimality.G11bN3Close.g10RN7Rem3_of_rem4 a1))) a2,
-    g11b_closed, g12,
-    Minimality.G13Corner9Proof.chainTailG13_leaf2_of_props13' g12.1 g12.2 g13.1 g13.2.1 g13.2.2⟩
-
 /-! ### Package (2): `C → r ≤ 1 → L1 ∧ 1 ≤ h4 ∧ 1 < h3 ∧ 1 < h5` -/
 
 /-- **A8**: `CoreRestDomain` ⟹ `⟪N4, V012⟫ ≤ 0` (via `G13b1` and `G13Tie.here2`; no `G13Hyp`). -/
@@ -521,19 +470,6 @@ theorem pkg3 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
   refine ⟨hCR'.2.1.1.2.1, ?_, leafAnte_of_coreRest hCR⟩
   exact (lc126_or_fail_core hCR.1 hCR.2.2.2.2.1 hCR.2.2.2.2.2.1 hCR.2.2.2.2.2.2.1).resolve_left hCR.2.2.1
 
-/-- `P10OpenSym` in its small form: the box conditions and the two shape disjunctions only. -/
-def P10OpenSymSmall : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), CoreRestDomain x F s t →
-    BoxL1a x F → BoxR1a x F → (Yf x 3 1 ≤ 1 ∨ 1 < Yf x 5 0) → (Yf x 3 2 ≤ 1 ∨ 1 < Yf x 4 0) → False
-
-theorem p10OpenSym_iff : OpenFiftyEight.P10OpenSym ↔ P10OpenSymSmall := by
-  constructor
-  · intro h x F s t hCR hL hR hq hr
-    obtain ⟨hFC, h126, hA⟩ := pkg3 hCR
-    exact G10DUWire.notRupert_of_coreRest hCR (h x F s t hCR hFC hL hR h126 hA hq hr)
-  · intro h x F s t hCR _ hL hR _ _ hq hr
-    exact (h x F s t hCR hL hR hq hr).elim
-
 /-- **A8 (4) core**: `C, L1a, R1a, r > 1, a ≤ 1` ⟹ `RN7`. -/
 theorem rn7_of_rem {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hL : BoxL1a x F) (hRa : BoxR1a x F) (hr : 1 < Yf x 3 2) (ha : Yf x 4 0 ≤ 1) :
@@ -564,101 +500,12 @@ def P10Rem2Small : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), CoreRestDomain x F s t →
     BoxL1a x F → BoxR1a x F → 1 < Yf x 3 2 → Yf x 4 0 ≤ 1 → False
 
-/-- **A8 (4)**: `P10Rem2 ↔ Empty(L1a ∧ R1a ∧ r > 1 ∧ a ≤ 1)`. -/
-theorem p10Rem2_iff : OpenFiftyEight.P10Rem2 ↔ P10Rem2Small := by
-  constructor
-  · intro h x F s t hCR hL hR hr ha
-    have hC := G10RN7.g10DURN7Cell_of_rem2 (G10RN7Kill.g10RN7Rem2_of_rem3 (G11bN3Close.g10RN7Rem3_of_rem4 h))
-    exact G10DUWire.notRupert_of_coreRest hCR (hC x F s t hCR hL hR (rn7_of_rem hCR hL hR hr ha) hr ha)
-  · intro h x F s t hCR hL hR _ hr ha _ _ _ _ _
-    exact (h x F s t hCR hL hR hr ha).elim
-
-/-- Both G10 Props together: `Empty(L1a ∧ R1a)`. -/
-def P10Small : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), CoreRestDomain x F s t →
-    BoxL1a x F → BoxR1a x F → False
-
-theorem p10_iff : (OpenFiftyEight.P10Rem2 ∧ OpenFiftyEight.P10OpenSym) ↔ P10Small := by
-  rw [p10Rem2_iff, p10OpenSym_iff]
-  constructor
-  · rintro ⟨h1, h2⟩ x F s t hCR hL hR
-    by_cases c1 : 1 < Yf x 3 2 ∧ Yf x 4 0 ≤ 1
-    · exact h1 x F s t hCR hL hR c1.1 c1.2
-    by_cases c2 : 1 < Yf x 3 1 ∧ Yf x 5 0 ≤ 1
-    · have hCR' := coreRest_mirror hCR (G10DUWire.notRupert_of_coreRest hCR)
-      obtain ⟨y30, y31, y32⟩ := G13Q.yf_pi24_swapQ F 3 3 rfl
-      obtain ⟨y40, y41, y42⟩ := G13Q.yf_pi24_swapQ F 4 5 rfl
-      have hR' : BoxR1a (x ∘ pi24) (sym24 F) :=
-        (MirrorSym.mirror_mirror_iff (fun y G => BoxL1a y G) F).2 hL
-      exact h1 _ _ _ _ hCR' hR hR' (by rw [y32]; exact c2.1) (by rw [y40]; exact c2.2)
-    push Not at c1 c2
-    refine h2 x F s t hCR hL hR ?_ ?_
-    · by_cases hq : Yf x 3 1 ≤ 1
-      · exact Or.inl hq
-      · exact Or.inr (c2 (not_le.1 hq))
-    · by_cases hr : Yf x 3 2 ≤ 1
-      · exact Or.inl hr
-      · exact Or.inr (c1 (not_le.1 hr))
-  · intro h
-    exact ⟨fun x F s t hCR hL hR _ _ => h x F s t hCR hL hR,
-      fun x F s t hCR hL hR _ _ => h x F s t hCR hL hR⟩
-
 end G10
 
 /-! ### A8 §3: G12 -/
 
 section G12
 open Minimality.G13Assembly2 Minimality.ChainTails3
-
-/-- **A8 §3**: `C ∧ R2` gives the G12 context, both `¬ LetterOK`, `q > 1`, `r ≤ 1`, `gdet x < 0`. -/
-theorem g12_of_R2 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t) (hR2 : BoxR2 x F) :
-    G12Dichotomy.G12Ctx x F s t ∧ ¬ G13Corner7Proof.LetterOK x F ∧
-      ¬ G13Corner7Proof.LetterOK (x ∘ pi24) (sym24 F) ∧ 1 < Yf x 3 1 ∧ Yf x 3 2 ≤ 1 ∧
-      MidAssembly.gdet x < 0 := by
-  have hR := G10DUWire.notRupert_of_coreRest hCR
-  have hq := q_gt_of_n7'_pos hCR hR2.2
-  have hr : Yf x 3 2 ≤ 1 := (Cell3.coreRest_q_le_or_r_le hCR).resolve_left (not_le.2 hq)
-  refine ⟨⟨hCR, (pkg3 hCR).1, boxL1_of_r_le hCR hr, hR2⟩,
-    fun h => hR (G13Corner7Proof.rupert_of_letterOK hCR h),
-    fun h => hR (G12Letter.rupert_of_letterOK_mirror hCR h), hq, hr, ?_⟩
-  by_contra h
-  exact hR (Cell3.piece1 hCR hq (not_lt.1 h))
-
-def P12CellASmall : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), CoreRestDomain x F s t →
-    BoxR2 x F → 1 < omega3 x → False
-
-def P12CellBSmall : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), CoreRestDomain x F s t →
-    BoxR2 x F → omega3 x ≤ 1 → 0 < H3_num (x ∘ pi24) → False
-
-def P12CellCSmall : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), CoreRestDomain x F s t →
-    BoxR2 x F → omega3 x ≤ 1 → H3_num (x ∘ pi24) ≤ 0 → False
-
-theorem p12CellA_iff : OpenFiftyEight.P12CellA ↔ P12CellASmall := by
-  constructor
-  · intro h x F s t hCR hR2 hw
-    obtain ⟨hG, h1, h2, -⟩ := g12_of_R2 hCR hR2
-    exact G10DUWire.notRupert_of_coreRest hCR (G12CellSplitW.g12CellA_of_splitW h x F s t hG h1 h2 hw)
-  · intro h x F s t hG _ _ hw
-    exact (h x F s t hG.1 hG.2.2.2 hw).elim
-
-theorem p12CellB_iff : OpenFiftyEight.P12CellB ↔ P12CellBSmall := by
-  constructor
-  · intro h x F s t hCR hR2 hw hH
-    obtain ⟨hG, h1, h2, -⟩ := g12_of_R2 hCR hR2
-    exact G10DUWire.notRupert_of_coreRest hCR (G12CellSplitW.g12CellB_of_splitW h x F s t hG h1 h2 hw hH)
-  · intro h x F s t hG _ _ hw hH
-    exact (h x F s t hG.1 hG.2.2.2 hw hH).elim
-
-theorem p12CellC_iff : OpenFiftyEight.P12CellC ↔ P12CellCSmall := by
-  constructor
-  · intro h x F s t hCR hR2 hw hH
-    obtain ⟨hG, h1, h2, -⟩ := g12_of_R2 hCR hR2
-    exact G10DUWire.notRupert_of_coreRest hCR (G12CellCApex0.g12CellC_of_split3 h x F s t hG h1 h2 hw hH)
-  · intro h x F s t hG _ _ hw hH
-    exact (h x F s t hG.1 hG.2.2.2 hw hH).elim
 
 end G12
 
@@ -725,43 +572,9 @@ theorem g13_of_L1b {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x 
     exact hR (G13Corner8Proof.b1l_closed8 F hCR hL hc)
   exact ⟨g13Hyp_of hCR (Or.inr (Or.inr (Or.inl ⟨hL, Or.inr hH4⟩))), hH4, hT, hB⟩
 
-def P13MixLSmall : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), CoreRestDomain x F s t →
-    BoxL1b x F → BoxR1a x F → False
-
-def P13TieTieSmall : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), CoreRestDomain x F s t →
-    BoxL1b x F → BoxR1b x F → False
-
-theorem p13MixL_iff : OpenFiftyEight.P13MixL ↔ P13MixLSmall := by
-  constructor
-  · intro h x F s t hCR hL hRa
-    obtain ⟨hh, hH4, hT, hB⟩ := g13_of_L1b hCR hL
-    exact G13MixLetterOK.g13MixL_open9_of_res2 h x F s t hh hL (Or.inr hH4) hT hB hRa
-  · intro h x F s t hh hL _ _ _ hRa
-    exact (h x F s t hh.1 hL hRa).elim
-
-theorem p13TieTie_iff : OpenFiftyEight.P13TieTie ↔ P13TieTieSmall := by
-  constructor
-  · intro h x F s t hCR hL hRb
-    obtain ⟨hh, hH4, hT, hB⟩ := g13_of_L1b hCR hL
-    have hCR' := coreRest_mirror hCR (G10DUWire.notRupert_of_coreRest hCR)
-    obtain ⟨-, -, -, hB'⟩ := g13_of_L1b hCR' hRb
-    exact G13MixLetterOK.g13TieTie_open9_L_of_res2 h x F s t hh hL hRb hB hB' ⟨Or.inr hH4, hT⟩
-  · intro h x F s t hh hL hRb _ _ _
-    exact (h x F s t hh.1 hL hRb).elim
-
 end G13
 
 /-! ### The sufficient statement in small form -/
-
-/-- `Open58NoG11b` in small form: five emptiness statements on `CoreRestDomain`. -/
-def Open58Small : Prop :=
-  P10Small ∧ (P12CellASmall ∧ P12CellBSmall ∧ P12CellCSmall) ∧ (P13MixLSmall ∧ P13TieTieSmall)
-
-theorem open58NoG11b_iff_small : Open58NoG11b ↔ Open58Small := by
-  unfold Open58NoG11b Open58Small
-  rw [p10_iff, p12CellA_iff, p12CellB_iff, p12CellC_iff, p13MixL_iff, p13TieTie_iff]
 
 /-! ### A8 §2 box simplification: `L1a ↔ N7·V ≤ 0 ∧ a + b > 1` on `C` -/
 

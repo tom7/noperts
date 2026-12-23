@@ -1,6 +1,8 @@
 module
 
+public import Minimality.Type08
 public import Minimality.Type29
+public import Minimality.Type29.Lift
 
 @[expose] public section
 
@@ -36,6 +38,8 @@ the middles on the two axes, `4 = (r, q)` with `r, q > 0`; `4` is a corner iff
 
 namespace Minimality
 
+local notation "dec_rfl" => of_decide_eq_true rfl
+
 open scoped RealInnerProductSpace Topology
 open Finset Filter
 
@@ -51,7 +55,7 @@ theorem affine_frame3 {f : ℝ³ → ℝ} {N : ℝ³} (hf : ∀ y z, f y - f z =
       r • (p - o) + s • (q - o) + t • (w - o) by abel,
     inner_add_right, inner_add_right, real_inner_smul_right, real_inner_smul_right,
     real_inner_smul_right, ← hf, ← hf, ← hf] at h
-  linarith
+  linarith only [h]
 
 /-- The depth `⟪·, u⟫` is affine with linear part `u`. -/
 theorem inner_affine (u : ℝ³) : ∀ y z : ℝ³, ⟪y, u⟫ - ⟪z, u⟫ = ⟪u, y - z⟫ := by
@@ -82,7 +86,7 @@ theorem frame_hdet {gA gB : ℝ³ → ℝ} {o v A B : ℝ³}
   rw [gAo, gAv, gAA, gBo, gBv, gBB]
   simp only [sub_zero, zero_mul, zero_sub, sub_self, mul_zero, sub_zero]
   have := mul_ne_zero gAB (mul_ne_zero gBA hU.ne')
-  intro h; apply this; linarith
+  intro h; apply this; linarith only [h]
 
 /-- **Screen coordinates of the view along `o v`.**  If `g_A` vanishes on the plane
 `o v A` and `g_B` on the plane `o v B` (and not at `B`, resp. `A`), every point is
@@ -165,18 +169,20 @@ theorem lemmaU_b_real {zo zv zA zB zP ho hA hB r q τ : ℝ} (hzv : zo < zv)
   obtain ⟨⟨h1, h2⟩, h3, h4⟩ := hbad
   have hK : r * hA + q * hB < 0 := by
     rcases hAB with h | h
-    · nlinarith [mul_nonpos_of_nonneg_of_nonpos hq.le hhB]
-    · nlinarith [mul_nonpos_of_nonneg_of_nonpos hr.le hhA]
+    · nlinarith only [mul_nonpos_of_nonneg_of_nonpos hq.le hhB, h, hr]
+    · nlinarith only [mul_nonpos_of_nonneg_of_nonpos hr.le hhA, h, hq]
   have e : ho * (τ - (1 - r - q)) = r * hA + q * hB := by linear_combination hP
   have hτ : 0 < τ - (1 - r - q) := by
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg_of_nonpos_of_nonpos hho.le hc]
-  have hW : 0 < zv - zo := by linarith
+    linarith only [mul_nonneg_of_nonpos_of_nonpos hho.le hc, hK, hP]
+  have hW : 0 < zv - zo := by linarith only [hzv]
   rcases le_total zA zB with hab | hab
-  · nlinarith [mul_pos hτ hW, mul_nonneg (show 0 ≤ r + q - 1 by linarith)
-      (show 0 ≤ zA - zv by linarith), mul_nonneg hq.le (show 0 ≤ zB - zA by linarith)]
-  · nlinarith [mul_pos hτ hW, mul_nonneg (show 0 ≤ r + q - 1 by linarith)
-      (show 0 ≤ zB - zv by linarith), mul_nonneg hr.le (show 0 ≤ zA - zB by linarith)]
+  · linarith only [mul_pos hτ hW, mul_nonneg (show 0 ≤ r + q - 1 by linarith)
+      (show 0 ≤ zA - zv by linarith), mul_nonneg hq.le (show 0 ≤ zB - zA by linarith), h1, h2, hab, hrq, hzP]
+
+  · linarith only [mul_pos hτ hW, mul_nonneg (show 0 ≤ r + q - 1 by linarith)
+      (show 0 ≤ zB - zv by linarith), mul_nonneg hr.le (show 0 ≤ zA - zB by linarith), h3, h4, hab, hrq, hzP]
+
 
 /-- The closing decision of Lemma 11.U (c): if the rim `v, A, P, B` is weakly
 separated, then (by (b)) `P` and `v` are above both far ends, and unless `35` is bad
@@ -197,8 +203,8 @@ theorem lemmaU_nws4 {zo zv zA zB zP : ℝ}
       first
         | exact Or.inl (lt_of_le_of_ne h h1)
         | exact Or.inr (Or.inl (lt_of_le_of_ne h h2))
-        | (exfalso; linarith)
-  · rcases hb with (h | h) | (h | h) <;> linarith
+        | (exfalso; linarith only [h, hPA, hPB])
+  · rcases hb with (h | h) | (h | h) <;> linarith only [h, n1, n2, n3, n4]
 
 /-! ### Lemma 11.U in screen coordinates -/
 
@@ -266,14 +272,14 @@ theorem lemmaU_coords_pos
     rcases mem_insert.mp hm with rfl | hm
     · exact ⟨v, s, t + s - 1, Or.inl rfl, hs0, hs1, hts, Or.inl (by rw [hmA]; module)⟩
     · rw [mem_singleton.mp hm]
-      exact ⟨v, 1 - s', t' + s' - 1, Or.inl rfl, by linarith, by linarith, hts',
+      exact ⟨v, 1 - s', t' + s' - 1, Or.inl rfl, by linarith only [hs1'], by linarith only [hs0'], hts',
         Or.inr (by rw [hmB]; module)⟩
   have hEMo : ∀ m ∈ M, EdgeMiddle u o v A B (-1) m := by
     intro m hm
     rcases mem_insert.mp hm with rfl | hm
     · exact ⟨o, s, t, Or.inl rfl, hs0, hs1, ht, Or.inl hmA⟩
     · rw [mem_singleton.mp hm]
-      exact ⟨o, 1 - s', t', Or.inl rfl, by linarith, by linarith, ht',
+      exact ⟨o, 1 - s', t', Or.inl rfl, by linarith only [hs1'], by linarith only [hs0'], ht',
         Or.inr (by rw [hmB]; module)⟩
   have zne : ∀ X Y, (X = o ∨ X = v ∨ X = A ∨ X = B ∨ X = P) → (Y = A ∨ Y = B ∨ Y = P) →
       X ≠ Y → ⟪X, u⟫ ≠ ⟪Y, u⟫ := hinj
@@ -284,9 +290,9 @@ theorem lemmaU_coords_pos
       (nM v hvmA hvmB) (nM A hAmA hAmB) (nM B (Ne.symm hmAB) hBmB) ?_ ?_ ?_ ?_
       ⟨zne v A (by simp) (by simp) hvA, zne v B (by simp) (by simp) hvB,
         zne A B (by simp) (by simp) hAB⟩ hEMv hnd.1
-    · rw [D v A B 0 0 1 1 0 0 0 1 0 cv cA cB]; nlinarith
-    · rw [D A B v 1 0 0 0 1 0 0 0 1 cA cB cv]; nlinarith
-    · rw [D B v A 0 1 0 0 0 1 1 0 0 cB cv cA]; nlinarith
+    · rw [D v A B 0 0 1 1 0 0 0 1 0 cv cA cB]; linarith only [hE]
+    · rw [D A B v 1 0 0 0 1 0 0 0 1 cA cB cv]; linarith only [hE]
+    · rw [D B v A 0 1 0 0 0 1 1 0 0 cB cv cA]; linarith only [hE]
     · intro z hz hzM hzo hzv hzA hzB
       rcases hmem z hz with h | h | h | h | h | h | h
       · exact absurd h hzo
@@ -297,9 +303,9 @@ theorem lemmaU_coords_pos
       · exact absurd (by simp [M, h]) hzM
       · rw [h]
         refine ⟨?_, ?_, ?_⟩
-        · rw [D v A P 0 0 1 1 0 0 r q τ cv cA cP]; nlinarith
-        · rw [D A B P 1 0 0 0 1 0 r q τ cA cB cP]; nlinarith
-        · rw [D B v P 0 1 0 0 0 1 r q τ cB cv cP]; nlinarith
+        · rw [D v A P 0 0 1 1 0 0 r q τ cv cA cP]; nlinarith only [hE, hq]
+        · rw [D A B P 1 0 0 0 1 0 r q τ cA cB cP]; nlinarith only [hE, hlt]
+        · rw [D B v P 0 1 0 0 0 1 r q τ cB cv cP]; nlinarith only [hE, hr]
   · -- `P` a corner: the rims `v, A, P, B` and `o, A, P, B`
     have hrest : ∀ w y, (w = o ∧ y = v ∨ w = v ∧ y = o) →
         ∀ z ∈ V, z ∉ M → z ≠ w → z ≠ y → z ≠ A → z ≠ P → z ≠ B → False := by
@@ -332,11 +338,11 @@ theorem lemmaU_coords_pos
         0 < det3 (y - B) (A - B) u ∧ 0 < det3 (y - B) (P - B) u := by
       intro y ty cy
       refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-      · rw [D y A P 0 0 ty 1 0 0 r q τ cy cA cP]; nlinarith
-      · rw [D y A B 0 0 ty 1 0 0 0 1 0 cy cA cB]; nlinarith
-      · rw [D A P B 1 0 0 r q τ 0 1 0 cA cP cB]; nlinarith
-      · rw [D A P y 1 0 0 r q τ 0 0 ty cA cP cy]; nlinarith
-      · rw [D P B y r q τ 0 1 0 0 0 ty cP cB cy]; nlinarith
+      · rw [D y A P 0 0 ty 1 0 0 r q τ cy cA cP]; nlinarith only [hE, hq]
+      · rw [D y A B 0 0 ty 1 0 0 0 1 0 cy cA cB]; linarith only [hE]
+      · rw [D A P B 1 0 0 r q τ 0 1 0 cA cP cB]; nlinarith only [hE, hgt]
+      · rw [D A P y 1 0 0 r q τ 0 0 ty cA cP cy]; nlinarith only [hE, hq]
+      · rw [D P B y r q τ 0 1 0 0 0 ty cP cB cy]; nlinarith only [hE, hr]
       · rw [D P B A r q τ 0 1 0 1 0 0 cP cB cA]; nlinarith
       · rw [D B y A 0 1 0 0 0 ty 1 0 0 cB cy cA]; nlinarith
       · rw [D B y P 0 1 0 0 0 ty r q τ cB cy cP]; nlinarith
@@ -396,10 +402,10 @@ theorem lemmaU_coords
         exacts [Or.inr (Or.inl h), Or.inl h, Or.inr (Or.inr h)]
     have := lemmaU_coords_pos (A := B) (mA := mB) (B := A) (mB := mA) (r := q) (q := r)
       hnodup' hmB hs0' hs1' ht' hts' hmA hs0 hs1 ht hts (by rw [hP]; abel) hq hr
-      (by rwa [add_comm]) (by rw [det3_swap12]; linarith)
+      (by rwa [add_comm]) (by rw [det3_swap12]; linarith only [hneg])
       hinj'
-      (fun h => by rw [min_comm]; exact hb (by linarith))
-      (fun h => by rw [max_comm]; exact hbad (by linarith)) (by rw [e]; exact hnd)
+      (fun h => by rw [min_comm]; exact hb (by linarith only [h]))
+      (fun h => by rw [max_comm]; exact hbad (by linarith only [h])) (by rw [e]; exact hnd)
     rwa [e] at this
   · exact lemmaU_coords_pos hnodup hmA hs0 hs1 ht hts hmB hs0' hs1' ht' hts' hP hr hq hrq hpos
       hinj hb hbad hnd
@@ -457,7 +463,7 @@ theorem lemmaU_facets {o v A mA B mB P : ℝ³} {gA gB gH : ℝ³ → ℝ} {NA N
   have hzv : ⟪o, u⟫ < ⟪v, u⟫ := by
     have : 0 < ⟪v, u⟫ - ⟪o, u⟫ := by
       rw [← inner_sub_left]; exact real_inner_self_pos.mpr (sub_ne_zero.mpr (Ne.symm hov))
-    linarith
+    linarith only [this]
   have hzP : ⟪P, u⟫ = ⟪o, u⟫ + r * (⟪A, u⟫ - ⟪o, u⟫) + q * (⟪B, u⟫ - ⟪o, u⟫) +
       τ * (⟪v, u⟫ - ⟪o, u⟫) := by
     conv_lhs => rw [hP]
@@ -469,7 +475,7 @@ theorem lemmaU_facets {o v A mA B mB P : ℝ³} {gA gB gH : ℝ³ → ℝ} {NA N
     (fun h => lemmaU_b_real hzv hzP hHP gHo gHA gHB gHAB hr hq h) (fun h => hbad ?_) hnd
   rw [d1, d2]
   have hE2 := mul_self_pos.mpr hE
-  nlinarith
+  nlinarith only [h, hE2]
 
 /-! ### Type 16 -/
 
@@ -514,10 +520,10 @@ def sigma16 : Fin 7 → Fin 7 := ![6, 2, 1, 3, 4, 5, 0]
 /-- The relabelled type-16 point set `x ∘ σ`. -/
 def Type16.sigma {x : Fin 7 → ℝ³} (T : Type16 x) : Type16 (x ∘ sigma16) :=
   ⟨T.inj.comp (by intro i j h; revert i j; decide),
-    T.q1356.comp sigma16 _ (by decide), T.q0235.comp sigma16 _ (by decide),
-    T.t146.comp sigma16 _ (by decide), T.t036.comp sigma16 _ (by decide),
-    T.t046.comp sigma16 _ (by decide), T.t245.comp sigma16 _ (by decide),
-    T.t024.comp sigma16 _ (by decide), T.t145.comp sigma16 _ (by decide)⟩
+    T.q1356.comp sigma16 _ dec_rfl, T.q0235.comp sigma16 _ dec_rfl,
+    T.t146.comp sigma16 _ dec_rfl, T.t036.comp sigma16 _ dec_rfl,
+    T.t046.comp sigma16 _ dec_rfl, T.t245.comp sigma16 _ dec_rfl,
+    T.t024.comp sigma16 _ dec_rfl, T.t145.comp sigma16 _ dec_rfl⟩
 
 /-- `m` is a *middle* over the chord from `o` to `A` at the view along `o v`: it
 projects strictly between the images of `o` and `A` (and `A` is the far end). -/
@@ -531,7 +537,7 @@ theorem MidOf.lt {o v A m : ℝ³} (h : MidOf o v A m) {g : ℝ³ → ℝ} {N : 
     g A < g m := by
   obtain ⟨s, t, hs0, hs1, rfl⟩ := h
   rw [affine_frame hg, ho, hv]
-  nlinarith
+  nlinarith only [hA, hs1]
 
 /-- **"35 is bad"** (Lemma 11.U (c)): at the view along `ℓ = 35` (depth
 `z = ⟪·, x 5 − x 3⟫`), with the far ends `A` of `0235` and `B` of `1356` (the other
@@ -566,7 +572,7 @@ theorem plane_quad_coords {f₀ f₁ f₂ f₃ : ℝ³ → ℝ} {N₀ N₁ N₂ 
   refine ⟨hα, div_pos_of_neg_of_neg h₂w h₂q, ?_, hco⟩
   have hf := affine_frame h₃ o p q α β
   rw [← hco, h₃w, h₃q] at hf
-  nlinarith [mul_pos hα (neg_pos.mpr h₃p)]
+  nlinarith only [mul_pos hα (neg_pos.mpr h₃p), hf, h₃o]
 
 /-- The middle of a convex quadrilateral `o, p, w, q` at the view along `o q`: if
 `α < 1` the far end is `p` and `w` the middle, if `α > 1` the far end is `w`; in both
@@ -577,11 +583,11 @@ theorem quad_middle {o p q w : ℝ³} {α β : ℝ} (hα : 0 < α) (hβ : 0 < β
       w = o + s • (p - o) + t • (q - o)) ∧
     (1 < α → ∃ s t : ℝ, 0 < s ∧ s < 1 ∧ t ≠ 0 ∧ t + s - 1 ≠ 0 ∧
       p = o + s • (w - o) + t • (q - o)) := by
-  refine ⟨fun h => ⟨α, β, hα, h, hβ.ne', by linarith, hw⟩, fun h => ?_⟩
+  refine ⟨fun h => ⟨α, β, hα, h, hβ.ne', by linarith only [hαβ], hw⟩, fun h => ?_⟩
   refine ⟨1 / α, -β / α, by positivity, (div_lt_one hα).mpr h,
     div_ne_zero (neg_ne_zero.mpr hβ.ne') hα.ne', ?_, ?_⟩
   · rw [show -β / α + 1 / α - 1 = (1 - β - α) / α by field_simp; ring]
-    exact div_ne_zero (by linarith) hα.ne'
+    exact div_ne_zero (by linarith only [h, hβ]) hα.ne'
   · rw [hw]
     have : α ≠ 0 := hα.ne'
     rw [show o + (1 / α) • (o + α • (p - o) + β • (q - o) - o) + (-β / α) • (q - o) =
@@ -595,14 +601,14 @@ theorem Type16.coords0235 {x : Fin 7 → ℝ³} (T : Type16 x) :
     x 2 = x 3 + (T.q1356.f (x 2) / T.q1356.f (x 0)) • (x 0 - x 3) +
       (T.t036.f (x 2) / T.t036.f (x 5)) • (x 5 - x 3) :=
   plane_quad_coords T.q0235.hN T.q1356.hN T.t036.hN T.t245.hN
-    (T.q0235.zero 3 (by decide)) (T.q0235.zero 0 (by decide)) (T.q0235.zero 5 (by decide))
-    (T.q0235.zero 2 (by decide)) (T.q0235.neg 1 (by decide)).ne
-    (T.q1356.zero 3 (by decide)) (T.q1356.zero 5 (by decide)) (T.q1356.neg 0 (by decide))
-    (T.q1356.neg 2 (by decide))
-    (T.t036.zero 3 (by decide)) (T.t036.zero 0 (by decide)) (T.t036.neg 5 (by decide))
-    (T.t036.neg 2 (by decide))
-    (T.t245.zero 2 (by decide)) (T.t245.zero 5 (by decide)) (T.t245.neg 3 (by decide))
-    (T.t245.neg 0 (by decide))
+    (T.q0235.zero 3 dec_rfl) (T.q0235.zero 0 dec_rfl) (T.q0235.zero 5 dec_rfl)
+    (T.q0235.zero 2 dec_rfl) (T.q0235.neg 1 dec_rfl).ne
+    (T.q1356.zero 3 dec_rfl) (T.q1356.zero 5 dec_rfl) (T.q1356.neg 0 dec_rfl)
+    (T.q1356.neg 2 dec_rfl)
+    (T.t036.zero 3 dec_rfl) (T.t036.zero 0 dec_rfl) (T.t036.neg 5 dec_rfl)
+    (T.t036.neg 2 dec_rfl)
+    (T.t245.zero 2 dec_rfl) (T.t245.zero 5 dec_rfl) (T.t245.neg 3 dec_rfl)
+    (T.t245.neg 0 dec_rfl)
 
 /-- The quadrilateral `1356` (cyclic `3, 6, 1, 5`) in the frame `3; 6, 5`. -/
 theorem Type16.coords1356 {x : Fin 7 → ℝ³} (T : Type16 x) :
@@ -611,14 +617,14 @@ theorem Type16.coords1356 {x : Fin 7 → ℝ³} (T : Type16 x) :
     x 1 = x 3 + (T.q0235.f (x 1) / T.q0235.f (x 6)) • (x 6 - x 3) +
       (T.t036.f (x 1) / T.t036.f (x 5)) • (x 5 - x 3) :=
   plane_quad_coords T.q1356.hN T.q0235.hN T.t036.hN T.t145.hN
-    (T.q1356.zero 3 (by decide)) (T.q1356.zero 6 (by decide)) (T.q1356.zero 5 (by decide))
-    (T.q1356.zero 1 (by decide)) (T.q1356.neg 0 (by decide)).ne
-    (T.q0235.zero 3 (by decide)) (T.q0235.zero 5 (by decide)) (T.q0235.neg 6 (by decide))
-    (T.q0235.neg 1 (by decide))
-    (T.t036.zero 3 (by decide)) (T.t036.zero 6 (by decide)) (T.t036.neg 5 (by decide))
-    (T.t036.neg 1 (by decide))
-    (T.t145.zero 1 (by decide)) (T.t145.zero 5 (by decide)) (T.t145.neg 3 (by decide))
-    (T.t145.neg 6 (by decide))
+    (T.q1356.zero 3 dec_rfl) (T.q1356.zero 6 dec_rfl) (T.q1356.zero 5 dec_rfl)
+    (T.q1356.zero 1 dec_rfl) (T.q1356.neg 0 dec_rfl).ne
+    (T.q0235.zero 3 dec_rfl) (T.q0235.zero 5 dec_rfl) (T.q0235.neg 6 dec_rfl)
+    (T.q0235.neg 1 dec_rfl)
+    (T.t036.zero 3 dec_rfl) (T.t036.zero 6 dec_rfl) (T.t036.neg 5 dec_rfl)
+    (T.t036.neg 1 dec_rfl)
+    (T.t145.zero 1 dec_rfl) (T.t145.zero 5 dec_rfl) (T.t145.neg 3 dec_rfl)
+    (T.t145.neg 6 dec_rfl)
 
 /-- The far end of `0235` at the view along `35` is `0` or `2` (no tie in general
 position), with the other vertex a middle. -/
@@ -634,8 +640,8 @@ theorem Type16.far0235 {x : Fin 7 → ℝ³} (T : Type16 x) (hgen : GenPos (univ
   · exact Or.inl (m1 h)
   · exfalso
     rw [h, one_smul] at h2
-    exact hgen.ne_smul (memV 0) (memV 2) (memV 3) (memV 5) (T.inj.ne (by decide))
-      (T.inj.ne (by decide)) ⟨T.inj.ne (by decide), T.inj.ne (by decide)⟩ _ (by rw [h2]; abel)
+    exact hgen.ne_smul (memV 0) (memV 2) (memV 3) (memV 5) (T.inj.ne dec_rfl)
+      (T.inj.ne dec_rfl) ⟨T.inj.ne dec_rfl, T.inj.ne dec_rfl⟩ _ (by rw [h2]; abel)
   · exact Or.inr (m2 h)
 
 /-- The far end of `1356` at the view along `35` is `6` or `1`. -/
@@ -651,8 +657,8 @@ theorem Type16.far1356 {x : Fin 7 → ℝ³} (T : Type16 x) (hgen : GenPos (univ
   · exact Or.inl (m1 h)
   · exfalso
     rw [h, one_smul] at h1
-    exact hgen.ne_smul (memV 6) (memV 1) (memV 3) (memV 5) (T.inj.ne (by decide))
-      (T.inj.ne (by decide)) ⟨T.inj.ne (by decide), T.inj.ne (by decide)⟩ _ (by rw [h1]; abel)
+    exact hgen.ne_smul (memV 6) (memV 1) (memV 3) (memV 5) (T.inj.ne dec_rfl)
+      (T.inj.ne dec_rfl) ⟨T.inj.ne dec_rfl, T.inj.ne dec_rfl⟩ _ (by rw [h1]; abel)
   · exact Or.inr (m2 h)
 
 set_option maxHeartbeats 1000000 in
@@ -685,10 +691,10 @@ theorem isRupert_type16_35 {x : Fin 7 → ℝ³} (T : Type16 x) (hgen : GenPos (
         · rintro (rfl | rfl | rfl | rfl | rfl | rfl | rfl) <;> exact ⟨_, rfl⟩
     have hnodup : [x 3, x 5, A, mA, B, mB, x 4].Nodup := by
       rcases hA with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> rcases hB with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-      exacts [List.Nodup.map (l := [3, 5, 0, 2, 1, 6, 4]) T.inj (by decide),
-        List.Nodup.map (l := [3, 5, 0, 2, 6, 1, 4]) T.inj (by decide),
-        List.Nodup.map (l := [3, 5, 2, 0, 1, 6, 4]) T.inj (by decide),
-        List.Nodup.map (l := [3, 5, 2, 0, 6, 1, 4]) T.inj (by decide)]
+      exacts [List.Nodup.map (l := [3, 5, 0, 2, 1, 6, 4]) T.inj dec_rfl,
+        List.Nodup.map (l := [3, 5, 0, 2, 6, 1, 4]) T.inj dec_rfl,
+        List.Nodup.map (l := [3, 5, 2, 0, 1, 6, 4]) T.inj dec_rfl,
+        List.Nodup.map (l := [3, 5, 2, 0, 6, 1, 4]) T.inj dec_rfl]
     have hAi : ∃ i, A = x i ∧ (i = 0 ∨ i = 2) := by
       rcases hA with ⟨rfl, -⟩ | ⟨rfl, -⟩
       exacts [⟨0, rfl, Or.inl rfl⟩, ⟨2, rfl, Or.inr rfl⟩]
@@ -702,38 +708,38 @@ theorem isRupert_type16_35 {x : Fin 7 → ℝ³} (T : Type16 x) (hgen : GenPos (
       intro X Y hX hY hXY
       have hXV : X ∈ V := by rcases hX with rfl | rfl | rfl | rfl | rfl <;> exact memV _
       have hYV : Y ∈ V := by rcases hY with rfl | rfl | rfl <;> exact memV _
-      refine hgen.inner_ne_of_ne hXV hYV (memV 3) (memV 5) hXY (T.inj.ne (by decide)) (Or.inl ?_)
+      refine hgen.inner_ne_of_ne hXV hYV (memV 3) (memV 5) hXY (T.inj.ne dec_rfl) (Or.inl ?_)
       rcases hY with rfl | rfl | rfl <;>
         [rcases ha with rfl | rfl; rcases hb with rfl | rfl; skip] <;>
-        exact ⟨T.inj.ne (by decide), T.inj.ne (by decide)⟩
+        exact ⟨T.inj.ne dec_rfl, T.inj.ne dec_rfl⟩
     have hline : det3 (x b - x a) (x 4 - x a) (x 5 - x 3) ≠ 0 := by
       refine hpar _ (memV a) _ (memV b) _ (memV 4) _ (memV 3) _ (memV 5) ?_
       rcases ha with rfl | rfl <;> rcases hb with rfl | rfl
-      exacts [List.Nodup.map (l := [0, 1, 4, 3, 5]) T.inj (by decide),
-        List.Nodup.map (l := [0, 6, 4, 3, 5]) T.inj (by decide),
-        List.Nodup.map (l := [2, 1, 4, 3, 5]) T.inj (by decide),
-        List.Nodup.map (l := [2, 6, 4, 3, 5]) T.inj (by decide)]
+      exacts [List.Nodup.map (l := [0, 1, 4, 3, 5]) T.inj dec_rfl,
+        List.Nodup.map (l := [0, 6, 4, 3, 5]) T.inj dec_rfl,
+        List.Nodup.map (l := [2, 1, 4, 3, 5]) T.inj dec_rfl,
+        List.Nodup.map (l := [2, 6, 4, 3, 5]) T.inj dec_rfl]
     have hmid : ∀ (P m : ℝ³), (∃ s t : ℝ, 0 < s ∧ s < 1 ∧ t ≠ 0 ∧ t + s - 1 ≠ 0 ∧
         m = x 3 + s • (P - x 3) + t • (x 5 - x 3)) → MidOf (x 3) (x 5) P m := by
       rintro P m ⟨s, t, h1, h2, -, -, h⟩; exact ⟨s, t, h1, h2, h⟩
     rw [hVeq]
-    refine lemmaU_facets T.q0235.hN T.q1356.hN T.t245.hN (T.q0235.zero 3 (by decide))
-      (T.q0235.zero 5 (by decide)) ?_ ?_ (T.q0235.neg 4 (by decide))
-      (T.q1356.zero 3 (by decide)) (T.q1356.zero 5 (by decide)) ?_ ?_
-      (T.q1356.neg 4 (by decide)) (T.t245.zero 5 (by decide)) (T.t245.zero 4 (by decide))
-      (T.t245.neg 3 (by decide)) ?_ ?_ (Or.inr ?_) hnodup hmA hmB hline hinj
+    refine lemmaU_facets T.q0235.hN T.q1356.hN T.t245.hN (T.q0235.zero 3 dec_rfl)
+      (T.q0235.zero 5 dec_rfl) ?_ ?_ (T.q0235.neg 4 dec_rfl)
+      (T.q1356.zero 3 dec_rfl) (T.q1356.zero 5 dec_rfl) ?_ ?_
+      (T.q1356.neg 4 dec_rfl) (T.t245.zero 5 dec_rfl) (T.t245.zero 4 dec_rfl)
+      (T.t245.neg 3 dec_rfl) ?_ ?_ (Or.inr ?_) hnodup hmA hmB hline hinj
       (fun hc hlt => hbad ⟨x a, mA, x b, mB, hA, hB, hmid _ _ hmA, hmid _ _ hmB, hc, hlt⟩) ?_
-    · rcases ha with rfl | rfl <;> exact T.q0235.zero _ (by decide)
-    · rcases hb with rfl | rfl <;> exact T.q0235.neg _ (by decide)
-    · rcases hb with rfl | rfl <;> exact T.q1356.zero _ (by decide)
-    · rcases ha with rfl | rfl <;> exact T.q1356.neg _ (by decide)
+    · rcases ha with rfl | rfl <;> exact T.q0235.zero _ dec_rfl
+    · rcases hb with rfl | rfl <;> exact T.q0235.neg _ dec_rfl
+    · rcases hb with rfl | rfl <;> exact T.q1356.zero _ dec_rfl
+    · rcases ha with rfl | rfl <;> exact T.q1356.neg _ dec_rfl
     · rcases ha with rfl | rfl
-      exacts [(T.t245.neg _ (by decide)).le, (T.t245.zero _ (by decide)).le]
-    · rcases hb with rfl | rfl <;> exact (T.t245.neg _ (by decide)).le
-    · rcases hb with rfl | rfl <;> exact T.t245.neg _ (by decide)
+      exacts [(T.t245.neg _ dec_rfl).le, (T.t245.zero _ dec_rfl).le]
+    · rcases hb with rfl | rfl <;> exact (T.t245.neg _ dec_rfl).le
+    · rcases hb with rfl | rfl <;> exact T.t245.neg _ dec_rfl
     · rw [← hVeq]
-      refine ⟨?_, hnd (x 3) (memV 3) (x 5) (memV 5) (T.inj.ne (by decide))⟩
-      have := (hnd (x 5) (memV 5) (x 3) (memV 3) (T.inj.ne (by decide))).neg
+      refine ⟨?_, hnd (x 3) (memV 3) (x 5) (memV 5) (T.inj.ne dec_rfl)⟩
+      have := (hnd (x 5) (memV 5) (x 3) (memV 3) (T.inj.ne dec_rfl)).neg
       rwa [neg_sub] at this
   rcases T.far0235 hgen with h0 | h0 <;> rcases T.far1356 hgen with h1 | h1
   · exact key _ _ _ _ (Or.inl ⟨rfl, rfl⟩) (Or.inr ⟨rfl, rfl⟩) h0 h1

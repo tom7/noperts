@@ -1,8 +1,8 @@
 module
 
+public import MathlibSubset
 public import Minimality.OffBandT2C1
-public import Minimality.OffBandT2Wire
-public import Minimality.Q45
+public import Minimality.Type24CollarA2S
 
 @[expose] public section
 
@@ -52,7 +52,6 @@ def gamF (a b c d e f p q r : ℝ) : ℝ :=
   b * (d * r - f * p) + (a + c - 1) * (r * (1 - e) - f * (1 - q))
 def Yv (d e f p q r : ℝ) : ℝ := (q - 1) * (d + f) - (e - 1) * (p + r)
 def F1f (b c e f : ℝ) : ℝ := c * (e - 1) - b * f
-def NN (a b c d e f : ℝ) : ℝ := d * a6f a b c d e f - a * a2f a b c d e f
 
 theorem I1 (a b c d e f s t : ℝ) :
     gamF a b c d e f (p3 a d s t) (q3 b e s t) (r3 c f s t) -
@@ -74,23 +73,11 @@ theorem I4 (a b c d e f s t : ℝ) :
       gdetG a b c (p3 a d s t) (q3 b e s t) (r3 c f s t) := by
   simp only [gdetG, p3, q3, r3, abc1f, Xf]; ring
 
-theorem I5 (a b c d e f : ℝ) : a6f a b c d e f = Xf a b c d e f + abc1f a b c := by
-  simp only [a6f, Xf, abc1f]; ring
-
 theorem I6 (a b c d e f s t : ℝ) :
     B4F a b c d e f s t * hgNf a b c d e f s t =
       t * a6f a b c d e f * hd5F a b c d e f s t -
         (s * abc1f a b c + t * Echf d e f) * tieF a b c d e f s t := by
   simp only [B4F, hgNf, hd5F, a6f, abc1f, Echf, tieF, Xf, Pf, p3, q3, r3]; ring
-
-theorem I7 (a b c d e f s t : ℝ) :
-    hgNf a b c d e f s t = t * a2f a b c d e f - Xf a b c d e f - tieF a b c d e f s t := by
-  simp only [hgNf, Echf, a2f, tieF, Xf, Pf]; ring
-
-theorem J1 (a b c d e f s t : ℝ) :
-    Xf a b c d e f * (p3 a d s t - a) =
-      t * NN a b c d e f + (a - 1) * tieF a b c d e f s t := by
-  simp only [NN, a6f, a2f, tieF, Xf, Pf, p3]; ring
 
 theorem J2 (a b c d e f s t : ℝ) :
     t * tauF a b c d e f s t =

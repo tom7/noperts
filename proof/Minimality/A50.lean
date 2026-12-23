@@ -1,8 +1,8 @@
 module
 
-public import Minimality.A49
-public import Minimality.Type08Lemmas
+public import MathlibSubset
 public import Minimality.A48b
+public import Minimality.A49
 
 @[expose] public section
 

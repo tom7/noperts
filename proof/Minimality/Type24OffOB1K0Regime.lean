@@ -1,6 +1,8 @@
 module
 
+public import MathlibSubset
 public import Minimality.Type24OffOB1K0Asm
+public import Minimality.Type24OffOB1K0S4
 
 /-!
 # Type 24 `ResK0K` assembly leaf M2: the regime dichotomy (2026-12-02)

@@ -1,5 +1,7 @@
 module
 
+public import MathlibSubset
+public import Minimality.Type24SAT.K24.ParRect
 public import Minimality.Type24SAT.K24.ParS
 
 @[expose] public section

@@ -1,4 +1,6 @@
 module
+public import MathlibSubset
+public import Minimality.OffBandT2Assemble
 public import Minimality.OffBandT2Pa
 
 @[expose] public section

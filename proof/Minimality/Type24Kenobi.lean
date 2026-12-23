@@ -1,7 +1,8 @@
 module
 
-public import Minimality.Type24OffOB1Final
+public import MathlibSubset
 public import Minimality.LevelChord
+public import Minimality.Type24OffOB1K0G1Face7
 
 /-!
 # Type24Kenobi

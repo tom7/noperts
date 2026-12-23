@@ -1,7 +1,9 @@
 module
 
-public import Minimality.Type24SAT.Geo.KRel
 public import Minimality.Type24SAT.Geo.Dec
+public import MathlibSubset
+public import Minimality.SATRow
+public import Minimality.Type24SAT.Geo.Rule
 
 @[expose] public section
 

@@ -145,9 +145,6 @@ variable {R S : Type} [CommRing R] [CommRing S]
 theorem V3.map_sub (f : R →+* S) (a b : V3 R) : (V3.sub a b).map f = V3.sub (a.map f) (b.map f) := by
   simp [V3.sub, V3.map]
 
-theorem V3.map_smul (f : R →+* S) (k : R) (a : V3 R) : (V3.smul k a).map f = V3.smul (f k) (a.map f) := by
-  simp [V3.smul, V3.map]
-
 end Map
 
 /-! ### Rational shapes -/

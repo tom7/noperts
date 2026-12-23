@@ -1,5 +1,7 @@
 module
 
+public import MathlibSubset
+public import Minimality.RimOrder
 public import Minimality.Type24OffOB1Res
 
 @[expose] public section

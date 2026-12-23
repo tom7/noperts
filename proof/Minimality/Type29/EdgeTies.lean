@@ -1,6 +1,6 @@
 module
 
-public import Minimality.Type29.SingleLex
+public import Minimality.SVCLex
 public import Minimality.Type29.StageGOpen
 
 @[expose] public section

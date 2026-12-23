@@ -1,6 +1,6 @@
 module
 
-public import Minimality.Type29.CellII45
+public import Minimality.Type29.CellII42
 
 @[expose] public section
 
@@ -38,14 +38,8 @@ namespace L42P
 
 variable (p : L42P)
 
-/-- `Phi = h0 P2 - h2 D035`. -/
-abbrev Phi : ℝ := p.h0 * p.P2 - p.h2 * p.D035
 /-- `c1 = h2 P0 - h0 D234 - (h2 - h0) S` (`= Phi - V`). -/
 abbrev c1 : ℝ := p.h2 * p.P0 - p.h0 * p.D234 - (p.h2 - p.h0) * p.S
-/-- `Del = S (h2 - h0) D0 (= U4 v5 - U5 v4)`. -/
-abbrev Del : ℝ := p.S * (p.h2 - p.h0) * p.D0
-/-- `m = (-v4) U4 (P2 c1 + D234 Phi) - P2 Phi Del`. -/
-abbrev mC5 : ℝ := (-p.v4) * p.U4 * (p.P2 * p.c1 + p.D234 * p.Phi) - p.P2 * p.Phi * p.Del
 
 end L42P
 

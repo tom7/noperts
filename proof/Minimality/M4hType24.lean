@@ -1,10 +1,10 @@
 module
 
-public import Minimality.M4dType24
-public import Minimality.M4cType24
-public import Minimality.M4bType24
+public import Minimality.SilS0XC
+public import Minimality.M4Type24
+public import Minimality.LexCell
+public import MathlibSubset
 public import Minimality.M4Sym24
-public import Minimality.M4eType24
 
 @[expose] public section
 
@@ -16,7 +16,7 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality Minimality.LexCell Minimality.H21 Minimality.H24.SAT
   Minimality.T24.SAT Minimality.T24.RCell Minimality.Split Minimality.T24.M4
-  Minimality.T24.A7 Minimality.T24.A8
+  Minimality.T24.A7
 
 namespace Minimality.T24.A17
 

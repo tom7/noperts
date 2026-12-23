@@ -1,7 +1,7 @@
 module
 
-public import Minimality.Type24OffOB1Res43
-public import Minimality.CornerSlide
+public import MathlibSubset
+public import Minimality.Type24OffOB1K0Asm
 
 /-!
 # Type24OffOB1Res44

@@ -1,7 +1,7 @@
 module
 
 public import Minimality.M4Type24
-public import Minimality.Type24Wall3Cover
+public import Minimality.Type24P126Cover
 
 /-!
 # Type24A236Regions: sign-only region lemmas for the wall `A2.t7_32_62` (A2T7LEAN)
@@ -47,9 +47,6 @@ variable {x : Fin 7 → ℝ³}
 
 /-! ## The `016` corner `u = x₀ + ω₃ x₆` (frame at `1`) -/
 
-/-- The wall parameter of the `016` corner: `(b₃ - 1) / b₃`. -/
-noncomputable def lU (x : Fin 7 → ℝ³) : ℝ := (oblX2 x 3 - 1) / oblX2 x 3
-
 /-! ## The `0345` corner `v₃` -/
 
 /-- The wall parameter of the `0345` corner: `φ₃(E₀) / (φ₃(E₀) - φ₃(E₁))`. -/
@@ -57,10 +54,6 @@ noncomputable def l3 (F : S0xFac 9 s0x_S24 x) : ℝ :=
   ⟪F.N 3, x 3 - x 2⟫ / (⟪F.N 3, x 3 - x 2⟫ - ⟪F.N 3, x 6 - x 2⟫)
 
 /-! ## The point `w_Q` where `Q` vanishes on the wall -/
-
-/-- The wall parameter of `w_Q`: `q₀ / (q₀ - q₁)`, `qᵢ = ⟪a236Q, Eᵢ⟫`. -/
-noncomputable def lQ (x : Fin 7 → ℝ³) : ℝ :=
-  ⟪a236Q x, x 3 - x 2⟫ / (⟪a236Q x, x 3 - x 2⟫ - ⟪a236Q x, x 6 - x 2⟫)
 
 /-! ## Germs at the wall ends -/
 

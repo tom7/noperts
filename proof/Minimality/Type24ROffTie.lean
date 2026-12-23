@@ -12,7 +12,7 @@ set_option maxHeartbeats 800000
 open scoped RealInnerProductSpace
 open Finset
 open Minimality Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT Minimality.T24.RCell
-  Minimality.Split Minimality.T24.M4 Minimality.T24.A7 Minimality.T24.A8 Minimality.T24.Sym
+  Minimality.Split Minimality.T24.M4 Minimality.T24.A7 Minimality.T24.Sym
   Minimality.T24.Reg Minimality.T24.A17
 
 /-!
@@ -57,27 +57,5 @@ theorem rOff_core_all {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarI
       exact hU (tieA_lexAny F hC ((nB_zero_iff F).mp hB) hnc h346 h1356 h1456 hab hbc)
     · exact e12_A2_tie F hC ((nB_neg_iff F).mp hB) h8.symm hab hbc hU
   · exact rOff_core F hC h1234 h1356 h1456 hO hU hnC hT
-
-/-- **S7 (`offOB1_closed`) on `R_off`**: `Hole24R` and `ROff` give `False` . -/
-theorem rOff_closed {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} (hR : Hole24R x F) (hRo : Reg.ROff x) :
-    False := by
-  obtain ⟨hO, h1234, h1356, h1456, ha⟩ := hRo
-  have hC : CbarIn x := hR.1
-  have hU : ¬ LexAny F := hR.2.2.2.2.1
-  have h1245 := resid24_b1245 hR.2.1 hO
-  rcases nBC_pos F ha with hB | hCp
-  · by_cases hCn : 0 < nC x
-    · exact rOff_core_all F hC h1234 h1356 h1456 hO hU hCn
-    · have hnC' : 0 < nC (x ∘ pi24) := by rw [nC_comp_pi24]; exact hB
-      refine rOff_core_all (sym24 F) ((cbarIn_comp_pi24 x).2 hC) ?_ ?_ ?_ ?_ ?_ hnC'
-      · simp only [oblX0_comp_pi24, oblX6_comp_pi24, pi24_3, pi24_4]
-        linarith
-      · simp only [oblX0_comp_pi24, oblX2_comp_pi24, pi24_3, pi24_5]
-        linarith
-      · simp only [oblX0_comp_pi24, oblX2_comp_pi24, pi24_4, pi24_5]
-        linarith
-      · rwa [ob1_comp_pi24]
-      · exact fun h => hU (lexAny_sym F h)
-  · exact rOff_core_all F hC h1234 h1356 h1456 hO hU hCp
 
 end Minimality.T24.A19

@@ -1,13 +1,7 @@
 module
 
-public import Minimality.Cases
-public import Minimality.ZModLemmas
-public import Minimality.Type08S.C2K3C
-public import Minimality.Type08S.P2RFinalJ
+public import MathlibSubset
 public import Minimality.Type16V2Tri
-public import Minimality.Type16NF
-public import Minimality.Type16UI
-public import Minimality.Type16UD
 
 @[expose] public section
 

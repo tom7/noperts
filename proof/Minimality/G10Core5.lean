@@ -28,7 +28,7 @@ open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimal
   Minimality.W7Circle Minimality.SweepIds Minimality.W7Mid Minimality.W7Line Minimality.W6Circle
   Minimality.W6Views Minimality.G10DUWire Minimality.G10Core1 Minimality.G10Core2 Minimality.G10Core3
   Minimality.G10Core4
-  Minimality.FootView126 Minimality.FootView025 Minimality.ChainTails3 Minimality.ChainTails6
+  Minimality.FootView126 Minimality.FootView025 Minimality.ChainTails3
   Minimality.G13CornerProof Minimality.BoxV012Proof Minimality.G13Assembly2
 
 open Minimality.RimBridge24
@@ -36,26 +36,6 @@ open Minimality.RimBridge24
 variable {x : Fin 7 → ℝ³}
 
 /-! ### 0. `h5 > 1` from `K7` by L2 -/
-
-/-- **A388 sec. 0 (x side).**  On `N4.V <= 0` and `K7`: `h012 x 5 > 1`, strictly, from `h4 >= 1`, `h3 > 1`
-and strict L2.  No `S5_num`, no `h4 <> 1`. -/
-theorem h5_gt_one_of_K7 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hR : ¬ IsRupert (univ.image x)) (hN4 : ⟪F.N 4, V012 x⟫ ≤ 0) (hK : K7 x F) :
-    1 < h012 x 5 := by
-  have h4ge := h4_ge_one F hCR hR hN4 hK
-  have h3 := h3_gt_one F hCR h4ge
-  have hch := chamber24_of_hole hCR
-  have B := Minimality.G13TieCProof.base_of_ob1 F hCR.1
-  have hfr := Minimality.G13TieCProof.fr_of_chamber hch
-  rcases Minimality.G13TieProof.l2_strict F B.hMpos.ne' hch hfr with h | h
-  · rw [B.hh2] at h; exact h
-  · linarith
-
-/-- Weak `h012 (x o pi24) 4 >= 1` (the mirror height needed by `grand_miracle_w7`), from `K7` of the mirror. -/
-theorem h5'_ge_one_of_K7 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hR : ¬ IsRupert (univ.image x)) (hb : BoxR1a x F) (hK : K7 (x ∘ pi24) (sym24 F)) :
-    1 ≤ h012 (x ∘ pi24) 4 :=
-  h4_ge_one (sym24 F) (coreRest_mirror hCR hR) (fun h => hR (isRupert_of_comp_pi24 h)) hb.1.1 hK
 
 /-! ### 1. `grand_miracle_w7` with weak `h5'` -/
 
@@ -179,19 +159,6 @@ theorem cell_core_weak (F : S0xFac 9 s0x_S24 x) {s τ : ℝ} (hCR : CoreRestDoma
   · exact patII7w_false_gen F (tstar_pos F hCb hq) (min_le_right _ _)
       (n3_w7_tstar_nonneg F hCb (noFC hCR)) hz.le (hpos_of_d_le_one F hCb hd) h
 
-/-- **A388 sec. 2 (strict version).**  `q > 1`, `o3 (d - 1) <= e + f` and `z0 < z5` at `w7(t*)` close,
-for ANY `d` (the `d <= 1` case needs no `hz` hypothesis, see `cell_x_rupert`).  The weak `z0 <= z5` of A388
-does not suffice: the rim lemma `isRupert_or_patII7'` needs `z0 < z5`. -/
-theorem cell_dgt1_rupert (F : S0xFac 9 s0x_S24 x) {s τ : ℝ} (hCR : CoreRestDomain x F s τ)
-    (hq : 1 < Yf x 3 1) (hpos : omega3 x * (Yf x 5 0 - 1) ≤ Yf x 5 1 + Yf x 5 2)
-    (hz : zt x (tstar x) 0 < zt x (tstar x) 5) : IsRupert (univ.image x) := by
-  by_contra hnot
-  have hCb : CbarIn x := Minimality.ChainTails3.cbarIn_of_coreRestDomain hCR
-  rcases isRupert_or_patII7' F hCb (noFC hCR) hq hz with h | h
-  · exact hnot h
-  · exact patII7w_false_gen F (tstar_pos F hCb hq) (min_le_right _ _)
-      (n3_w7_tstar_nonneg F hCb (noFC hCR)) hz.le (by linarith) h
-
 /-! ### 3. Summary -/
 
 /-- The antecedent of `ChainTailG10DU_leaf2` after `h126` (verbatim). -/
@@ -208,14 +175,5 @@ def G10DULeafAnte (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
         (0 ≤ ⟪(sym24 F).N 7, V025 (x ∘ pi24)⟫ ∨
          (⟪(sym24 F).N 7, V025 (x ∘ pi24)⟫ < 0 ∧
           (0 < ⟪(sym24 F).N 4, V025 (x ∘ pi24)⟫ ∨ LC025Tie (x ∘ pi24) (sym24 F))))))))
-
-/-- **The single symmetric open cell** (A388 sec. 0).  Hypotheses of `ChainTailG10DU_leaf2` plus the failure of
-both cells. -/
-def G10DUOpenSym : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-    CoreRestDomain x F s t → ¬ Minimality.T24.Z0.FacetCellF (sym24 F) → BoxL1a x F → BoxR1a x F →
-    (LC126Fail x F ∨ LC126Tie x F) → G10DULeafAnte x F →
-    (Yf x 3 1 ≤ 1 ∨ 1 < Yf x 5 0) → (Yf x 3 2 ≤ 1 ∨ 1 < Yf x 4 0) →
-    IsRupert (univ.image x)
 
 end Minimality.G10Core5

@@ -1,15 +1,17 @@
 module
 
-public import Minimality.Type24SAT.Tie.KDec
+public import MathlibSubset
+public import Minimality.Type24SAT.Geo.Top
+public import Minimality.Type24SAT.Tie.TTop
 
 @[expose] public section
 
 /-!
 # Type 24: the dispatcher with several class clauses (`rowKs`) and the top theorem `caseKs_of_unsat`
 
-`Tie/KDec` has one class clause `C` (`rowK`).  The cores of the parallelogram split cases need several class clauses (the
-facet-parallelism exclusions and the acute-angle clause), so `rowKs U Cs` accepts a family 26 row that contains one of
-the clauses of `Cs` (as `Type29/KSAT/NfZB` does for type 29).
+The dispatcher `rowWc` handles family 26 rows with a single literal of the class unit list `U`.  A core can also have class
+clauses, with one family 26 row of several literals each: `rowKs U Cs` accepts a family 26 row that contains one of the
+clauses of `Cs` (as `Type29/KSAT/NfZB` does for type 29).
 -/
 
 set_option autoImplicit false

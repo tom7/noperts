@@ -1,7 +1,11 @@
 module
 
-public import Minimality.Type29.G10LeanDefs
+public import MathlibSubset
 public import Minimality.Type29.G10ChainB
+public import Minimality.Type29.G10LeanDefs
+public import Minimality.Type29.WallNeedle
+public import Minimality.Type29.WallQuadRow
+public import Minimality.Type29.WallTau
 
 @[expose] public section
 
@@ -10,7 +14,7 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
 open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
-open Minimality.H29.SlidePerp Minimality.H29.RimCerts Minimality.ArcView
+open Minimality.H29.RimCerts
 open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.RimH Minimality.EdgeTie
 open Minimality.H29.Transport Minimality.SVC Minimality.SVCC Minimality.LexCell
 
@@ -206,11 +210,11 @@ theorem YY_pos (N : NF29 x) : 0 < ⟪x 5 - x 1, x 5 - x 1⟫ :=
 theorem pl (N : NF29 x) : (parOf N).l = N.h0 / (-N.a0 - N.h0) := rfl
 theorem pg (N : NF29 x) : (parOf N).g = 1 + -N.a2 - N.h2 := rfl
 theorem pf (N : NF29 x) : (parOf N).f = -N.b2 / (1 + -N.a2 - N.h2) := rfl
-theorem ph (N : NF29 x) : (parOf N).h = N.h0 := rfl
 theorem pk (N : NF29 x) : (parOf N).k = N.h2 := rfl
-theorem pr (N : NF29 x) : (parOf N).r = (N.s - 1) * (parOf N).l := rfl
 theorem pJ (N : NF29 x) : (parOf N).J = N.t - (N.s - 1) * (parOf N).f := rfl
 theorem pδ (N : NF29 x) : (parOf N).δ = 1 - N.b0 - (-N.a0 - N.h0) * (parOf N).f := rfl
+theorem ph (N : NF29 x) : (parOf N).h = N.h0 := rfl
+theorem pr (N : NF29 x) : (parOf N).r = (N.s - 1) * (parOf N).l := rfl
 
 theorem ne_l (N : NF29 x) (hha : N.h0 < -N.a0) : (parOf N).l ≠ 0 := by
   rw [pl]; exact div_ne_zero N.hh0.ne' (sub_pos.2 hha).ne'
@@ -696,7 +700,6 @@ theorem fld_hDG (N : NF29 x) (hB : WallG10T.Branch N) (hha : N.h0 < -N.a0) (hck 
 end Minimality.H29.WallG10
 
 namespace Minimality.H29.WallG10.LB
-
 
 lemma sup'_div (f : Fin 7 → ℝ) {m : ℝ} (hm : 0 < m) :
     univ.sup' univ_nonempty (fun i => f i / m) = univ.sup' univ_nonempty f / m := by

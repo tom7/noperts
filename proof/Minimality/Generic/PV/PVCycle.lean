@@ -1,6 +1,7 @@
 module
 
-public import Minimality.Generic.PV.PVRim
+public import Minimality.Generic.PV.PVReal
+public import Minimality.Type29NF
 
 @[expose] public section
 

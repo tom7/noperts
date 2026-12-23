@@ -23,8 +23,6 @@ def dB2 (Y : Fin 7 → Fin 3 → ℝ) : ℝ := (Matrix.of ![Y 4 - Y 0, Y 6 - Y 0
 def dg (Y : Fin 7 → Fin 3 → ℝ) : ℝ := (Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det
 def dD4 (Y : Fin 7 → Fin 3 → ℝ) : ℝ := (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 4 - Y 2]).det
 
-def yT (Y : Fin 7 → Fin 3 → ℝ) : ZMod 4 → Fin 3 → ℝ := ![Y 2, Y 3, Y 4, Y 6]
-
 set_option hygiene false in
 macro "chk" : tactic => `(tactic| (
   simp only [dA1, dA2, dA6, dB2, dg, dD4, Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,

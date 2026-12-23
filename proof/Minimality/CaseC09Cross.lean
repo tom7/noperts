@@ -10,8 +10,8 @@ public import Minimality.Octahedron
 # Type 09, acute case (c): the three crossing tests (`FEWER-FACES-PROOFS.md` §27, continued (2))
 
 The bridge from frame coordinates to `isRupert_of_tilted_unimodal'`: a rim cycle of the seven
-points, tilt tests in frame coordinates (`ST`), and an open depth condition (`rupert_rim`,
-`rupert_rim4`, `rupert_rim5`, `rupert_rim5p`).  Then, at the frame's own metric `diag(A, g)`:
+points, tilt tests in frame coordinates (`ST`), and an open depth condition
+(`CaseC18.Frame7.rupert_rim`, `rupert_rim4`, `rupert_rim5`, `rupert_rim5p`, at the end).  Then, at the frame's own metric `diag(A, g)`:
 
 * `Frame09.t32M` (27.32^M, `c+ > b-`): the rim `(m2+, xb, xa, m1+)`; needs `A12 < A22`.
 * `Frame09.t31` (27.31 for type 09): the folded-plane rims `(v, m1-, xa, m2+)` (`t- < s-`,
@@ -29,40 +29,9 @@ namespace Minimality.CaseC09
 
 open Finset Filter
 open scoped RealInnerProductSpace Topology
-
-/-- Frame coordinates `(a, b, c)` of a vector `a u₁ + b u₂ + c e`. -/
-structure C3 where
-  x : ℝ
-  y : ℝ
-  z : ℝ
-
-namespace C3
-def sub (a b : C3) : C3 := ⟨a.x - b.x, a.y - b.y, a.z - b.z⟩
-end C3
-
-/-- The determinant of three coordinate vectors (`⟪a × b, w⟫`). -/
-def Dc (a b w : C3) : ℝ :=
-  (a.y * b.z - a.z * b.y) * w.x + (a.z * b.x - a.x * b.z) * w.y + (a.x * b.y - a.y * b.x) * w.z
-
-/-- The Gram form `diag(A, g)` on coordinates. -/
-def Gf (A11 A12 A22 g : ℝ) (a b : C3) : ℝ :=
-  A11 * (a.x * b.x) + A12 * (a.x * b.y + b.x * a.y) + A22 * (a.y * b.y) + g * (a.z * b.z)
-
-/-- The tilt test in frame coordinates (the sign `σ` fixes the screen orientation). -/
-def ST (σ : ℝ) (u v a b : C3) : Prop :=
-  0 < σ * Dc a b u ∨ (Dc a b u = 0 ∧ 0 < σ * Dc a b v)
-
 namespace Frame09
 variable {x : Fin 7 → ℝ³} (F : Frame09 x)
 
-/-- The vector with frame coordinates `p`. -/
-noncomputable def fvC (p : C3) : ℝ³ :=
-  p.x • (x 3 - x 0) + p.y • (x 5 - x 0) + p.z • F.e
-
-/-- The frame coordinates of the point `x j` (relative to `x 0`). -/
-noncomputable def ptC (j : Fin 7) : C3 := ⟨F.cx j, F.cy j, F.cz j⟩
-
-noncomputable def kap : ℝ := det3 (x 3 - x 0) (x 5 - x 0) F.e
 noncomputable def a11 (_F : Frame09 x) : ℝ := ⟪x 3 - x 0, x 3 - x 0⟫
 noncomputable def a12 (_F : Frame09 x) : ℝ := ⟪x 3 - x 0, x 5 - x 0⟫
 noncomputable def a22 (_F : Frame09 x) : ℝ := ⟪x 5 - x 0, x 5 - x 0⟫
@@ -71,148 +40,8 @@ noncomputable def gg : ℝ := ⟪F.e, F.e⟫
 /-- The depth form of the frame. -/
 noncomputable def GG (a b : C3) : ℝ := Gf F.a11 F.a12 F.a22 F.gg a b
 
-lemma x_sub (j i : Fin 7) : x j - x i = F.fvC ((F.ptC j).sub (F.ptC i)) := by
-  rw [F.x_eq j, F.x_eq i]
-  simp only [fvC, ptC, C3.sub]
-  module
-
-lemma x_eq' (j : Fin 7) : x j = x 0 + F.fvC (F.ptC j) := by
-  rw [F.x_eq j]
-  simp only [fvC, ptC]
-  module
-
-lemma decomp (w : ℝ³) : ∃ p : C3, w = F.fvC p := by
-  have h := F.basis.sum_repr w
-  simp only [Fin.sum_univ_three, F.basis_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons] at h
-  exact ⟨⟨F.basis.repr w 0, F.basis.repr w 1, F.basis.repr w 2⟩, h.symm⟩
-
-lemma det3_fvC (a b w : C3) :
-    det3 (F.fvC a) (F.fvC b) (F.fvC w) = F.kap * Dc a b w := by
-  simp only [det3, kap, fvC, Dc, cross, PiLp.inner_apply, Fin.sum_univ_three]
-  simp
-  ring
-
-lemma inner_fvC (p q : C3) : ⟪F.fvC p, F.fvC q⟫ = F.GG p q := by
-  simp only [fvC, GG, Gf, a11, a12, a22, gg]
-  rw [F.inner_frame]
-
-lemma inner_x_fvC (j : Fin 7) (q : C3) : ⟪x j, F.fvC q⟫ = ⟪x 0, F.fvC q⟫ + F.GG (F.ptC j) q := by
-  conv_lhs => rw [F.x_eq' j]
-  rw [inner_add_left, F.inner_fvC]
-
-lemma kap_ne : F.kap ≠ 0 := by
-  intro h0
-  have hN : ∀ w : ℝ³, ⟪cross (x 3 - x 0) (x 5 - x 0), w⟫ = 0 := by
-    intro w
-    obtain ⟨p, rfl⟩ := F.decomp w
-    simp only [fvC, inner_add_right, real_inner_smul_right, inner_cross_left, inner_cross_right]
-    have : ⟪cross (x 3 - x 0) (x 5 - x 0), F.e⟫ = 0 := h0
-    rw [this]; ring
-  have hc : cross (x 3 - x 0) (x 5 - x 0) = 0 := by
-    have := hN (cross (x 3 - x 0) (x 5 - x 0))
-    exact inner_self_eq_zero.mp this
-  have hu1 : x 3 - x 0 ≠ 0 := by
-    intro h
-    have := F.coord_zero (a := 1) (b := 0) (c := 0) (by rw [h]; simp)
-    exact one_ne_zero this.1
-  obtain ⟨r, hr⟩ : ∃ r : ℝ, x 5 - x 0 = r • (x 3 - x 0) := ⟨_, eq_smul_of_cross_eq_zero hu1 hc⟩
-  have := F.coord_zero (a := -r) (b := 1) (c := 0) (by rw [one_smul, hr]; simp [neg_smul])
-  exact one_ne_zero this.2.1
-
-/-- **The bridge.**  A cycle `c` of the seven points, the view `u` and the tilt `v` in frame
-coordinates, the determinant tests `ST` for the cycle and for the remaining points (read off
-frame coordinates), and an open, positively homogeneous, shift-invariant depth condition `Q`
-holding eventually at the tilted depths and forcing unimodality. -/
-theorem rupert_rim {k : ℕ} [NeZero k] (hk : 3 ≤ k) (c : ZMod k → Fin 7) (σ : ℝ)
-    (u v : C3) (hu : u.x ≠ 0 ∨ u.y ≠ 0 ∨ u.z ≠ 0)
-    (hcyc : ∀ i j : ZMod k, j ≠ i → j ≠ i + 1 →
-      ST σ u v ((F.ptC (c (i + 1))).sub (F.ptC (c i))) ((F.ptC (c j)).sub (F.ptC (c i))))
-    (hrest : ∀ j' : Fin 7, (∀ jj, j' ≠ c jj) → ∀ i : ZMod k,
-      ST σ u v ((F.ptC (c (i + 1))).sub (F.ptC (c i))) ((F.ptC j').sub (F.ptC (c i))))
-    (Q : (ZMod k → ℝ) → Prop) (hQo : IsOpen {z | Q z})
-    (hQs : ∀ z : ZMod k → ℝ, ∀ a : ℝ, 0 < a → Q z → Q fun i => a * z i)
-    (hQsh : ∀ z : ZMod k → ℝ, ∀ a : ℝ, Q z → Q fun i => z i + a)
-    (hQe : ∀ᶠ s in 𝓝[>] (0 : ℝ), Q fun i => F.GG (F.ptC (c i)) u + s * F.GG (F.ptC (c i)) v)
-    (hQu : ∀ z, Function.Injective z → Q z → IsCyclicUnimodal z) :
-    IsRupert (Finset.univ.image x) := by
-  classical
-  set u0 : ℝ³ := F.fvC u with hu0def
-  set w : ℝ³ := F.fvC v with hwdef
-  have hκ := F.kap_ne
-  set t := σ * F.kap with ht
-  set ε : ℝ := if 0 < t then 1 else -1 with hε
-  have hεs : ε = 1 ∨ ε = -1 := sgn_cases t
-  have hεε : ε * ε = 1 := sgn_sq t
-  have hconv : ∀ a b : C3, ST σ u v a b →
-      TiltSign (F.fvC a) (F.fvC b) (ε • u0) (ε • w) := by
-    intro a b h
-    have hk2 : 0 < F.kap ^ 2 := by positivity
-    rcases h with h | ⟨h0, h1⟩
-    · left
-      rw [det3_smul_right, hu0def, F.det3_fvC]
-      refine sgn_pos t _ ?_
-      have := mul_pos hk2 h
-      calc 0 < F.kap ^ 2 * (σ * Dc a b u) := this
-        _ = t * (F.kap * Dc a b u) := by rw [ht]; ring
-    · right
-      refine ⟨by rw [det3_smul_right, hu0def, F.det3_fvC, h0, mul_zero, mul_zero], ?_⟩
-      rw [det3_smul_right, hwdef, F.det3_fvC]
-      refine sgn_pos t _ ?_
-      have := mul_pos hk2 h1
-      calc 0 < F.kap ^ 2 * (σ * Dc a b v) := this
-        _ = t * (F.kap * Dc a b v) := by rw [ht]; ring
-  have hu0 : u0 ≠ 0 := by
-    intro h0
-    have := F.coord_zero (a := u.x) (b := u.y) (c := u.z) (by exact h0)
-    rcases hu with h | h | h
-    · exact h this.1
-    · exact h this.2.1
-    · exact h this.2.2
-  have hu' : ε • u0 ≠ 0 := by
-    intro h0
-    rcases hεs with h | h <;> rw [h] at h0 <;> simp at h0 <;> exact hu0 h0
-  refine isRupert_of_tilted_unimodal' (Finset.univ.image x) (ε • u0) (ε • w) hu' (k := k) hk
-    (fun i => x (c i)) (fun i => Finset.mem_image_of_mem x (Finset.mem_univ _))
-    (fun i j hi hj => ?_) (fun y hy hyx i => ?_)
-    (fun z => Q fun i => ε * z i) ?_ ?_ ?_ ?_
-  · show TiltSign (x (c (i + 1)) - x (c i)) (x (c j) - x (c i)) (ε • u0) (ε • w)
-    rw [F.x_sub, F.x_sub]
-    exact hconv _ _ (hcyc i j hi hj)
-  · obtain ⟨j', -, rfl⟩ := Finset.mem_image.mp hy
-    show TiltSign (x (c (i + 1)) - x (c i)) (x j' - x (c i)) (ε • u0) (ε • w)
-    rw [F.x_sub, F.x_sub]
-    exact hconv _ _ (hrest j' (fun jj h => hyx jj (by simp [h])) i)
-  · have : {z : ZMod k → ℝ | Q fun i => ε * z i} =
-        (fun z : ZMod k → ℝ => fun i => ε * z i) ⁻¹' {z | Q z} := rfl
-    rw [this]
-    exact hQo.preimage (by fun_prop)
-  · intro z a ha hQ
-    have := hQs _ a ha hQ
-    convert this using 2 with i
-    ring
-  · have hdep : ∀ (s : ℝ) (i : ZMod k), ε * ⟪x (c i), ε • u0 + s • (ε • w)⟫ =
-        (⟪x 0, u0⟫ + s * ⟪x 0, w⟫) +
-          (F.GG (F.ptC (c i)) u + s * F.GG (F.ptC (c i)) v) := by
-      intro s i
-      have h1 : ⟪x (c i), ε • u0 + s • (ε • w)⟫ = ε * (⟪x (c i), u0⟫ + s * ⟪x (c i), w⟫) := by
-        rw [inner_add_right, real_inner_smul_right, real_inner_smul_right,
-          real_inner_smul_right]; ring
-      rw [h1, ← mul_assoc, hεε, one_mul, hu0def, hwdef, F.inner_x_fvC (c i) u, F.inner_x_fvC (c i) v]
-      ring
-    filter_upwards [hQe] with s hs
-    have := hQsh _ (⟪x 0, u0⟫ + s * ⟪x 0, w⟫) hs
-    show Q fun i => ε * ⟪x (c i), ε • u0 + s • (ε • w)⟫
-    convert this using 2 with i
-    rw [hdep s i]; ring
-  · intro z hinj hQ
-    have h1 : IsCyclicUnimodal (fun i => ε * z i) :=
-      hQu _ (fun i j hij => hinj (by
-        rcases hεs with h | h <;> rw [h] at hij <;> simpa using hij)) hQ
-    have h2 := h1.affine_sign (by omega) hεs 0
-    convert h2 using 2 with i
-    simp only [add_zero]
-    rw [← mul_assoc, hεε, one_mul]
+/-- The depth form of the `Frame7` is that of the type-09 frame. -/
+@[simp] lemma toFrame7_GG (a b : C3) : F.toFrame7.GG a b = F.GG a b := rfl
 
 end Frame09
 
@@ -1001,41 +830,6 @@ theorem Q4_eventually {z w : ZMod 4 → ℝ}
   filter_upwards [eA, eB] with s a b
   exact ⟨a, b⟩
 
-namespace Frame09
-variable {x : Fin 7 → ℝ³} (F : Frame09 x)
-
-/-- The bridge for four-corner rims, with the corners' frame coordinates `P₀ … P₃`. -/
-theorem rupert_rim4 (c0 c1 c2 c3 : Fin 7) (P0 P1 P2 P3 : C3)
-    (e0 : F.ptC c0 = P0) (e1 : F.ptC c1 = P1) (e2 : F.ptC c2 = P2) (e3 : F.ptC c3 = P3)
-    (σ : ℝ) (u v : C3) (hu : u.x ≠ 0 ∨ u.y ≠ 0 ∨ u.z ≠ 0)
-    (hcyc : ∀ i j : ZMod 4, j ≠ i → j ≠ i + 1 →
-      ST σ u v ((quad P0 P1 P2 P3 (i + 1)).sub (quad P0 P1 P2 P3 i))
-        ((quad P0 P1 P2 P3 j).sub (quad P0 P1 P2 P3 i)))
-    (hrest : ∀ j' : Fin 7, j' ≠ c0 → j' ≠ c1 → j' ≠ c2 → j' ≠ c3 → ∀ i : ZMod 4,
-      ST σ u v ((quad P0 P1 P2 P3 (i + 1)).sub (quad P0 P1 P2 P3 i))
-        ((F.ptC j').sub (quad P0 P1 P2 P3 i)))
-    (hQe : ∀ᶠ s in 𝓝[>] (0 : ℝ), Q4 fun i => F.GG (quad P0 P1 P2 P3 i) u +
-      s * F.GG (quad P0 P1 P2 P3 i) v) :
-    IsRupert (Finset.univ.image x) := by
-  have hc : ∀ i, F.ptC (quad c0 c1 c2 c3 i) = quad P0 P1 P2 P3 i := by
-    intro i
-    rcases zmod4_cases i with rfl | rfl | rfl | rfl <;> simp [quad_0, quad_1, quad_2, quad_3, e0, e1, e2, e3]
-  refine F.rupert_rim (k := 4) (by norm_num) (quad c0 c1 c2 c3) σ u v hu ?_ ?_ Q4 Q4_open
-    (fun z a ha => Q4_smul ha) (fun z a => Q4_shift a) ?_ (fun z hz hq => Q4_unimodal hz hq)
-  · intro i j h1 h2
-    simp only [hc]
-    exact hcyc i j h1 h2
-  · intro j' hj' i
-    simp only [hc]
-    refine hrest j' ?_ ?_ ?_ ?_ i
-    · exact fun h => hj' 0 (by simp [quad_0, h])
-    · exact fun h => hj' 1 (by simp [quad_1, h])
-    · exact fun h => hj' 2 (by simp [quad_2, h])
-    · exact fun h => hj' 3 (by simp [quad_3, h])
-  · simpa only [hc] using hQe
-
-end Frame09
-
 /-! ### The 5-cycle depth condition -/
 
 /-- The open depth condition of the five-corner rim `(a, b, c, d, e)` of case I-B: the chain
@@ -1079,45 +873,6 @@ theorem Q5c_eventually {z w : ZMod 5 → ℝ}
     ∀ᶠ s in 𝓝[>] (0 : ℝ), Q5c fun i => z i + s * w i := by
   filter_upwards [ev_lt h1, ev_lt h2, ev_lt h3, ev_lt h4, ev_lt h5] with s a b c d e
   exact ⟨a, b, c, d, e⟩
-
-namespace Frame09
-variable {x : Fin 7 → ℝ³} (F : Frame09 x)
-
-/-- The bridge for five-corner rims. -/
-theorem rupert_rim5 (c0 c1 c2 c3 c4 : Fin 7) (P0 P1 P2 P3 P4 : C3)
-    (e0 : F.ptC c0 = P0) (e1 : F.ptC c1 = P1) (e2 : F.ptC c2 = P2) (e3 : F.ptC c3 = P3)
-    (e4 : F.ptC c4 = P4)
-    (σ : ℝ) (u v : C3) (hu : u.x ≠ 0 ∨ u.y ≠ 0 ∨ u.z ≠ 0)
-    (hcyc : ∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 →
-      ST σ u v ((quint P0 P1 P2 P3 P4 (i + 1)).sub (quint P0 P1 P2 P3 P4 i))
-        ((quint P0 P1 P2 P3 P4 j).sub (quint P0 P1 P2 P3 P4 i)))
-    (hrest : ∀ j' : Fin 7, j' ≠ c0 → j' ≠ c1 → j' ≠ c2 → j' ≠ c3 → j' ≠ c4 → ∀ i : ZMod 5,
-      ST σ u v ((quint P0 P1 P2 P3 P4 (i + 1)).sub (quint P0 P1 P2 P3 P4 i))
-        ((F.ptC j').sub (quint P0 P1 P2 P3 P4 i)))
-    (hQe : ∀ᶠ s in 𝓝[>] (0 : ℝ), Q5c fun i => F.GG (quint P0 P1 P2 P3 P4 i) u +
-      s * F.GG (quint P0 P1 P2 P3 P4 i) v) :
-    IsRupert (Finset.univ.image x) := by
-  have hc : ∀ i, F.ptC (quint c0 c1 c2 c3 c4 i) = quint P0 P1 P2 P3 P4 i := by
-    intro i
-    rcases zmod5_cases i with rfl | rfl | rfl | rfl | rfl <;>
-      simp [quint_0, quint_1, quint_2, quint_3, quint_4, e0, e1, e2, e3, e4]
-  refine F.rupert_rim (k := 5) (by norm_num) (quint c0 c1 c2 c3 c4) σ u v hu ?_ ?_ Q5c
-    Q5c_open (fun z a ha => Q5c_smul ha) (fun z a => Q5c_shift a) ?_
-    (fun z hz hq => Q5c_unimodal hz hq)
-  · intro i j h1 h2
-    simp only [hc]
-    exact hcyc i j h1 h2
-  · intro j' hj' i
-    simp only [hc]
-    refine hrest j' ?_ ?_ ?_ ?_ ?_ i
-    · exact fun h => hj' 0 (by simp [quint_0, h])
-    · exact fun h => hj' 1 (by simp [quint_1, h])
-    · exact fun h => hj' 2 (by simp [quint_2, h])
-    · exact fun h => hj' 3 (by simp [quint_3, h])
-    · exact fun h => hj' 4 (by simp [quint_4, h])
-  · simpa only [hc] using hQe
-
-end Frame09
 
 theorem lex_wrap {a b c d e f g h a' b' c' d' e' f' g' h' : ℝ}
     (hh : a < b ∨ c < d ∨ e < f ∨ g < h) :
@@ -1217,45 +972,6 @@ theorem Q5p_eventually {z w : ZMod 5 → ℝ}
     · exact (ev_lt h).mono fun s hs => Or.inr (Or.inr (Or.inr hs))
   filter_upwards [m h0, m h1, m h2, m h3, m h4] with s a b c d e
   exact ⟨a, b, c, d, e⟩
-
-namespace Frame09
-variable {x : Fin 7 → ℝ³} (F : Frame09 x)
-
-/-- The bridge for five-corner rims, with the five-pairs condition `Q5p`. -/
-theorem rupert_rim5p (c0 c1 c2 c3 c4 : Fin 7) (P0 P1 P2 P3 P4 : C3)
-    (e0 : F.ptC c0 = P0) (e1 : F.ptC c1 = P1) (e2 : F.ptC c2 = P2) (e3 : F.ptC c3 = P3)
-    (e4 : F.ptC c4 = P4)
-    (σ : ℝ) (u v : C3) (hu : u.x ≠ 0 ∨ u.y ≠ 0 ∨ u.z ≠ 0)
-    (hcyc : ∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 →
-      ST σ u v ((quint P0 P1 P2 P3 P4 (i + 1)).sub (quint P0 P1 P2 P3 P4 i))
-        ((quint P0 P1 P2 P3 P4 j).sub (quint P0 P1 P2 P3 P4 i)))
-    (hrest : ∀ j' : Fin 7, j' ≠ c0 → j' ≠ c1 → j' ≠ c2 → j' ≠ c3 → j' ≠ c4 → ∀ i : ZMod 5,
-      ST σ u v ((quint P0 P1 P2 P3 P4 (i + 1)).sub (quint P0 P1 P2 P3 P4 i))
-        ((F.ptC j').sub (quint P0 P1 P2 P3 P4 i)))
-    (hQe : ∀ᶠ s in 𝓝[>] (0 : ℝ), Q5p fun i => F.GG (quint P0 P1 P2 P3 P4 i) u +
-      s * F.GG (quint P0 P1 P2 P3 P4 i) v) :
-    IsRupert (Finset.univ.image x) := by
-  have hc : ∀ i, F.ptC (quint c0 c1 c2 c3 c4 i) = quint P0 P1 P2 P3 P4 i := by
-    intro i
-    rcases zmod5_cases i with rfl | rfl | rfl | rfl | rfl <;>
-      simp [quint_0, quint_1, quint_2, quint_3, quint_4, e0, e1, e2, e3, e4]
-  refine F.rupert_rim (k := 5) (by norm_num) (quint c0 c1 c2 c3 c4) σ u v hu ?_ ?_ Q5p
-    Q5p_open (fun z a ha => Q5p_smul ha) (fun z a => Q5p_shift a) ?_
-    (fun z hz hq => Q5p_unimodal hz hq)
-  · intro i j h1 h2
-    simp only [hc]
-    exact hcyc i j h1 h2
-  · intro j' hj' i
-    simp only [hc]
-    refine hrest j' ?_ ?_ ?_ ?_ ?_ i
-    · exact fun h => hj' 0 (by simp [quint_0, h])
-    · exact fun h => hj' 1 (by simp [quint_1, h])
-    · exact fun h => hj' 2 (by simp [quint_2, h])
-    · exact fun h => hj' 3 (by simp [quint_3, h])
-    · exact fun h => hj' 4 (by simp [quint_4, h])
-  · simpa only [hc] using hQe
-
-end Frame09
 
 /-! ### 27.32^M: the edge crossing at `m2+ v` (apex `m2+`) -/
 
@@ -1421,6 +1137,220 @@ theorem B_lex4 {z w : ZMod 4 → ℝ} {p q r s : ℝ} (hp : 0 < p) (hq : 0 < q) 
   · exact Or.inr (Or.inr (Or.inl (Or.inl h)))
   · exact Or.inr (Or.inr (Or.inr (Or.inl h)))
 
+end Minimality.CaseC09
+
+/-! ### The rim bridges, for any frame -/
+
+namespace Minimality.CaseC18
+
+open Finset Filter Minimality.CaseC09
+open scoped RealInnerProductSpace Topology
+
+namespace Frame7
+variable {x : Fin 7 → ℝ³} (F : Frame7 x)
+
+/-- **The bridge.**  A cycle `c` of the seven points, the view `u` and the tilt `v` in frame
+coordinates, the determinant tests `ST` for the cycle and for the remaining points, and an open,
+positively homogeneous, shift-invariant depth condition `Q` holding eventually at the tilted
+depths and forcing unimodality. -/
+theorem rupert_rim {k : ℕ} [NeZero k] (hk : 3 ≤ k) (c : ZMod k → Fin 7) (σ : ℝ)
+    (u v : C3) (hu : u.x ≠ 0 ∨ u.y ≠ 0 ∨ u.z ≠ 0)
+    (hcyc : ∀ i j : ZMod k, j ≠ i → j ≠ i + 1 →
+      ST σ u v ((F.ptC (c (i + 1))).sub (F.ptC (c i))) ((F.ptC (c j)).sub (F.ptC (c i))))
+    (hrest : ∀ j' : Fin 7, (∀ jj, j' ≠ c jj) → ∀ i : ZMod k,
+      ST σ u v ((F.ptC (c (i + 1))).sub (F.ptC (c i))) ((F.ptC j').sub (F.ptC (c i))))
+    (Q : (ZMod k → ℝ) → Prop) (hQo : IsOpen {z | Q z})
+    (hQs : ∀ z : ZMod k → ℝ, ∀ a : ℝ, 0 < a → Q z → Q fun i => a * z i)
+    (hQsh : ∀ z : ZMod k → ℝ, ∀ a : ℝ, Q z → Q fun i => z i + a)
+    (hQe : ∀ᶠ s in 𝓝[>] (0 : ℝ), Q fun i => F.GG (F.ptC (c i)) u + s * F.GG (F.ptC (c i)) v)
+    (hQu : ∀ z, Function.Injective z → Q z → IsCyclicUnimodal z) :
+    IsRupert (Finset.univ.image x) := by
+  classical
+  set u0 : ℝ³ := F.fvC u with hu0def
+  set w : ℝ³ := F.fvC v with hwdef
+  have hκ := F.kap_ne
+  set t := σ * F.kap with ht
+  set ε : ℝ := if 0 < t then 1 else -1 with hε
+  have hεs : ε = 1 ∨ ε = -1 := sgn_cases t
+  have hεε : ε * ε = 1 := sgn_sq t
+  have hconv : ∀ a b : C3, ST σ u v a b →
+      TiltSign (F.fvC a) (F.fvC b) (ε • u0) (ε • w) := by
+    intro a b h
+    have hk2 : 0 < F.kap ^ 2 := by positivity
+    rcases h with h | ⟨h0, h1⟩
+    · left
+      rw [det3_smul_right, hu0def, F.det3_fvC]
+      refine sgn_pos t _ ?_
+      have := mul_pos hk2 h
+      calc 0 < F.kap ^ 2 * (σ * Dc a b u) := this
+        _ = t * (F.kap * Dc a b u) := by rw [ht]; ring
+    · right
+      refine ⟨by rw [det3_smul_right, hu0def, F.det3_fvC, h0, mul_zero, mul_zero], ?_⟩
+      rw [det3_smul_right, hwdef, F.det3_fvC]
+      refine sgn_pos t _ ?_
+      have := mul_pos hk2 h1
+      calc 0 < F.kap ^ 2 * (σ * Dc a b v) := this
+        _ = t * (F.kap * Dc a b v) := by rw [ht]; ring
+  have hu0 : u0 ≠ 0 := by
+    intro h0
+    have := F.coord_zero (a := u.x) (b := u.y) (c := u.z) (by exact h0)
+    rcases hu with h | h | h
+    · exact h this.1
+    · exact h this.2.1
+    · exact h this.2.2
+  have hu' : ε • u0 ≠ 0 := by
+    intro h0
+    rcases hεs with h | h <;> rw [h] at h0 <;> simp at h0 <;> exact hu0 h0
+  refine isRupert_of_tilted_unimodal' (Finset.univ.image x) (ε • u0) (ε • w) hu' (k := k) hk
+    (fun i => x (c i)) (fun i => Finset.mem_image_of_mem x (Finset.mem_univ _))
+    (fun i j hi hj => ?_) (fun y hy hyx i => ?_)
+    (fun z => Q fun i => ε * z i) ?_ ?_ ?_ ?_
+  · show TiltSign (x (c (i + 1)) - x (c i)) (x (c j) - x (c i)) (ε • u0) (ε • w)
+    rw [F.x_sub, F.x_sub]
+    exact hconv _ _ (hcyc i j hi hj)
+  · obtain ⟨j', -, rfl⟩ := Finset.mem_image.mp hy
+    show TiltSign (x (c (i + 1)) - x (c i)) (x j' - x (c i)) (ε • u0) (ε • w)
+    rw [F.x_sub, F.x_sub]
+    exact hconv _ _ (hrest j' (fun jj h => hyx jj (by simp [h])) i)
+  · have : {z : ZMod k → ℝ | Q fun i => ε * z i} =
+        (fun z : ZMod k → ℝ => fun i => ε * z i) ⁻¹' {z | Q z} := rfl
+    rw [this]
+    exact hQo.preimage (by fun_prop)
+  · intro z a ha hQ
+    have := hQs _ a ha hQ
+    convert this using 2 with i
+    ring
+  · have hdep : ∀ (s : ℝ) (i : ZMod k), ε * ⟪x (c i), ε • u0 + s • (ε • w)⟫ =
+        (⟪F.base, u0⟫ + s * ⟪F.base, w⟫) +
+          (F.GG (F.ptC (c i)) u + s * F.GG (F.ptC (c i)) v) := by
+      intro s i
+      have h1 : ⟪x (c i), ε • u0 + s • (ε • w)⟫ = ε * (⟪x (c i), u0⟫ + s * ⟪x (c i), w⟫) := by
+        rw [inner_add_right, real_inner_smul_right, real_inner_smul_right,
+          real_inner_smul_right]; ring
+      rw [h1, ← mul_assoc, hεε, one_mul, hu0def, hwdef, F.inner_x_fvC (c i) u, F.inner_x_fvC (c i) v]
+      ring
+    filter_upwards [hQe] with s hs
+    have := hQsh _ (⟪F.base, u0⟫ + s * ⟪F.base, w⟫) hs
+    show Q fun i => ε * ⟪x (c i), ε • u0 + s • (ε • w)⟫
+    convert this using 2 with i
+    rw [hdep s i]; ring
+  · intro z hinj hQ
+    have h1 : IsCyclicUnimodal (fun i => ε * z i) :=
+      hQu _ (fun i j hij => hinj (by
+        rcases hεs with h | h <;> rw [h] at hij <;> simpa using hij)) hQ
+    have h2 := h1.affine_sign (by omega) hεs 0
+    convert h2 using 2 with i
+    simp only [add_zero]
+    rw [← mul_assoc, hεε, one_mul]
+
+/-- The bridge for four-corner rims. -/
+theorem rupert_rim4 (c0 c1 c2 c3 : Fin 7) (P0 P1 P2 P3 : C3)
+    (e0 : F.ptC c0 = P0) (e1 : F.ptC c1 = P1) (e2 : F.ptC c2 = P2) (e3 : F.ptC c3 = P3)
+    (σ : ℝ) (u v : C3) (hu : u.x ≠ 0 ∨ u.y ≠ 0 ∨ u.z ≠ 0)
+    (hcyc : ∀ i j : ZMod 4, j ≠ i → j ≠ i + 1 →
+      ST σ u v ((quad P0 P1 P2 P3 (i + 1)).sub (quad P0 P1 P2 P3 i))
+        ((quad P0 P1 P2 P3 j).sub (quad P0 P1 P2 P3 i)))
+    (hrest : ∀ j' : Fin 7, j' ≠ c0 → j' ≠ c1 → j' ≠ c2 → j' ≠ c3 → ∀ i : ZMod 4,
+      ST σ u v ((quad P0 P1 P2 P3 (i + 1)).sub (quad P0 P1 P2 P3 i))
+        ((F.ptC j').sub (quad P0 P1 P2 P3 i)))
+    (hQe : ∀ᶠ s in 𝓝[>] (0 : ℝ), Q4 fun i => F.GG (quad P0 P1 P2 P3 i) u +
+      s * F.GG (quad P0 P1 P2 P3 i) v) :
+    IsRupert (Finset.univ.image x) := by
+  have hc : ∀ i, F.ptC (quad c0 c1 c2 c3 i) = quad P0 P1 P2 P3 i := by
+    intro i
+    rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
+      simp [quad_0, quad_1, quad_2, quad_3, e0, e1, e2, e3]
+  refine F.rupert_rim (k := 4) (by norm_num) (quad c0 c1 c2 c3) σ u v hu ?_ ?_ Q4 Q4_open
+    (fun z a ha => Q4_smul ha) (fun z a => Q4_shift a) ?_ (fun z hz hq => Q4_unimodal hz hq)
+  · intro i j h1 h2
+    simp only [hc]
+    exact hcyc i j h1 h2
+  · intro j' hj' i
+    simp only [hc]
+    refine hrest j' ?_ ?_ ?_ ?_ i
+    · exact fun h => hj' 0 (by simp [quad_0, h])
+    · exact fun h => hj' 1 (by simp [quad_1, h])
+    · exact fun h => hj' 2 (by simp [quad_2, h])
+    · exact fun h => hj' 3 (by simp [quad_3, h])
+  · simpa only [hc] using hQe
+
+/-- The bridge for five-corner rims. -/
+theorem rupert_rim5 (c0 c1 c2 c3 c4 : Fin 7) (P0 P1 P2 P3 P4 : C3)
+    (e0 : F.ptC c0 = P0) (e1 : F.ptC c1 = P1) (e2 : F.ptC c2 = P2) (e3 : F.ptC c3 = P3)
+    (e4 : F.ptC c4 = P4)
+    (σ : ℝ) (u v : C3) (hu : u.x ≠ 0 ∨ u.y ≠ 0 ∨ u.z ≠ 0)
+    (hcyc : ∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 →
+      ST σ u v ((quint P0 P1 P2 P3 P4 (i + 1)).sub (quint P0 P1 P2 P3 P4 i))
+        ((quint P0 P1 P2 P3 P4 j).sub (quint P0 P1 P2 P3 P4 i)))
+    (hrest : ∀ j' : Fin 7, j' ≠ c0 → j' ≠ c1 → j' ≠ c2 → j' ≠ c3 → j' ≠ c4 → ∀ i : ZMod 5,
+      ST σ u v ((quint P0 P1 P2 P3 P4 (i + 1)).sub (quint P0 P1 P2 P3 P4 i))
+        ((F.ptC j').sub (quint P0 P1 P2 P3 P4 i)))
+    (hQe : ∀ᶠ s in 𝓝[>] (0 : ℝ), Q5c fun i => F.GG (quint P0 P1 P2 P3 P4 i) u +
+      s * F.GG (quint P0 P1 P2 P3 P4 i) v) :
+    IsRupert (Finset.univ.image x) := by
+  have hc : ∀ i, F.ptC (quint c0 c1 c2 c3 c4 i) = quint P0 P1 P2 P3 P4 i := by
+    intro i
+    rcases zmod5_cases i with rfl | rfl | rfl | rfl | rfl <;>
+      simp [quint_0, quint_1, quint_2, quint_3, quint_4, e0, e1, e2, e3, e4]
+  refine F.rupert_rim (k := 5) (by norm_num) (quint c0 c1 c2 c3 c4) σ u v hu ?_ ?_ Q5c
+    Q5c_open (fun z a ha => Q5c_smul ha) (fun z a => Q5c_shift a) ?_
+    (fun z hz hq => Q5c_unimodal hz hq)
+  · intro i j h1 h2
+    simp only [hc]
+    exact hcyc i j h1 h2
+  · intro j' hj' i
+    simp only [hc]
+    refine hrest j' ?_ ?_ ?_ ?_ ?_ i
+    · exact fun h => hj' 0 (by simp [quint_0, h])
+    · exact fun h => hj' 1 (by simp [quint_1, h])
+    · exact fun h => hj' 2 (by simp [quint_2, h])
+    · exact fun h => hj' 3 (by simp [quint_3, h])
+    · exact fun h => hj' 4 (by simp [quint_4, h])
+  · simpa only [hc] using hQe
+
+/-- The bridge for five-corner rims, with the five-pairs condition `Q5p`. -/
+theorem rupert_rim5p (c0 c1 c2 c3 c4 : Fin 7) (P0 P1 P2 P3 P4 : C3)
+    (e0 : F.ptC c0 = P0) (e1 : F.ptC c1 = P1) (e2 : F.ptC c2 = P2) (e3 : F.ptC c3 = P3)
+    (e4 : F.ptC c4 = P4)
+    (σ : ℝ) (u v : C3) (hu : u.x ≠ 0 ∨ u.y ≠ 0 ∨ u.z ≠ 0)
+    (hcyc : ∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 →
+      ST σ u v ((quint P0 P1 P2 P3 P4 (i + 1)).sub (quint P0 P1 P2 P3 P4 i))
+        ((quint P0 P1 P2 P3 P4 j).sub (quint P0 P1 P2 P3 P4 i)))
+    (hrest : ∀ j' : Fin 7, j' ≠ c0 → j' ≠ c1 → j' ≠ c2 → j' ≠ c3 → j' ≠ c4 → ∀ i : ZMod 5,
+      ST σ u v ((quint P0 P1 P2 P3 P4 (i + 1)).sub (quint P0 P1 P2 P3 P4 i))
+        ((F.ptC j').sub (quint P0 P1 P2 P3 P4 i)))
+    (hQe : ∀ᶠ s in 𝓝[>] (0 : ℝ), Q5p fun i => F.GG (quint P0 P1 P2 P3 P4 i) u +
+      s * F.GG (quint P0 P1 P2 P3 P4 i) v) :
+    IsRupert (Finset.univ.image x) := by
+  have hc : ∀ i, F.ptC (quint c0 c1 c2 c3 c4 i) = quint P0 P1 P2 P3 P4 i := by
+    intro i
+    rcases zmod5_cases i with rfl | rfl | rfl | rfl | rfl <;>
+      simp [quint_0, quint_1, quint_2, quint_3, quint_4, e0, e1, e2, e3, e4]
+  refine F.rupert_rim (k := 5) (by norm_num) (quint c0 c1 c2 c3 c4) σ u v hu ?_ ?_ Q5p
+    Q5p_open (fun z a ha => Q5p_smul ha) (fun z a => Q5p_shift a) ?_
+    (fun z hz hq => Q5p_unimodal hz hq)
+  · intro i j h1 h2
+    simp only [hc]
+    exact hcyc i j h1 h2
+  · intro j' hj' i
+    simp only [hc]
+    refine hrest j' ?_ ?_ ?_ ?_ ?_ i
+    · exact fun h => hj' 0 (by simp [quint_0, h])
+    · exact fun h => hj' 1 (by simp [quint_1, h])
+    · exact fun h => hj' 2 (by simp [quint_2, h])
+    · exact fun h => hj' 3 (by simp [quint_3, h])
+    · exact fun h => hj' 4 (by simp [quint_4, h])
+  · simpa only [hc] using hQe
+
+end Frame7
+
+end Minimality.CaseC18
+
+namespace Minimality.CaseC09
+
+open Finset Filter
+open scoped RealInnerProductSpace Topology
+
 /-! ### The frame-level statements -/
 
 namespace Frame09
@@ -1458,10 +1388,10 @@ theorem t32M (hA : F.a12 < F.a22) (h : F.S.bm < F.S.cp) :
   have roof := F.roof'
   have H32 := F.H32_of h
   have hy6 := F.hy6_of h
-  have p0 : F.ptC 0 = ⟨0, 0, 0⟩ := by simp [ptC_eq, cx, cy, cz]
-  have p4 : F.ptC 4 = ⟨F.S.tm, 0, -F.S.hm⟩ := by simp [ptC_eq, cx, cy, cz]
-  have p6 : F.ptC 6 = ⟨0, F.S.sm, -F.S.km⟩ := by simp [ptC_eq, cx, cy, cz]
-  refine F.rupert_rim4 2 5 3 1 ⟨0, F.S.sp, F.S.kp⟩ ⟨0, 1, 0⟩ ⟨1, 0, 0⟩ ⟨F.S.tp, 0, F.S.hp⟩
+  have p0 : F.toFrame7.ptC 0 = ⟨0, 0, 0⟩ := by simp [ptC_eq, cx, cy, cz]
+  have p4 : F.toFrame7.ptC 4 = ⟨F.S.tm, 0, -F.S.hm⟩ := by simp [ptC_eq, cx, cy, cz]
+  have p6 : F.toFrame7.ptC 6 = ⟨0, F.S.sm, -F.S.km⟩ := by simp [ptC_eq, cx, cy, cz]
+  refine F.toFrame7.rupert_rim4 2 5 3 1 ⟨0, F.S.sp, F.S.kp⟩ ⟨0, 1, 0⟩ ⟨1, 0, 0⟩ ⟨F.S.tp, 0, F.S.hp⟩
     (by simp [ptC_eq, cx, cy, cz]) (by simp [ptC_eq, cx, cy, cz]) (by simp [ptC_eq, cx, cy, cz])
     (by simp [ptC_eq, cx, cy, cz]) (-1) ⟨0, F.S.sp, F.S.kp⟩
     ⟨F.S.tp, 1 - 2 * F.S.sp, F.S.hp - 2 * F.S.kp⟩ (Or.inr (Or.inl hsp.ne')) ?_ ?_ ?_
@@ -1502,9 +1432,9 @@ lemma Km_eq : F.S.km * (1 - F.S.tm) = (1 - F.S.sm) * F.S.hm := by
   rw [e]; linear_combination (1 - F.S.sm) * e1
 
 lemma ptC_pts :
-    F.ptC 0 = ⟨0, 0, 0⟩ ∧ F.ptC 1 = ⟨F.S.tp, 0, F.S.hp⟩ ∧ F.ptC 2 = ⟨0, F.S.sp, F.S.kp⟩ ∧
-    F.ptC 3 = ⟨1, 0, 0⟩ ∧ F.ptC 4 = ⟨F.S.tm, 0, -F.S.hm⟩ ∧ F.ptC 5 = ⟨0, 1, 0⟩ ∧
-    F.ptC 6 = ⟨0, F.S.sm, -F.S.km⟩ := by
+    F.toFrame7.ptC 0 = ⟨0, 0, 0⟩ ∧ F.toFrame7.ptC 1 = ⟨F.S.tp, 0, F.S.hp⟩ ∧ F.toFrame7.ptC 2 = ⟨0, F.S.sp, F.S.kp⟩ ∧
+    F.toFrame7.ptC 3 = ⟨1, 0, 0⟩ ∧ F.toFrame7.ptC 4 = ⟨F.S.tm, 0, -F.S.hm⟩ ∧ F.toFrame7.ptC 5 = ⟨0, 1, 0⟩ ∧
+    F.toFrame7.ptC 6 = ⟨0, F.S.sm, -F.S.km⟩ := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp [ptC_eq, cx, cy, cz]
 
 /-- **27.31, case II** (`t- < s-`, `a+ < c+`; the edge crossing at `xa xb`, apex `xa`): the rim
@@ -1518,7 +1448,7 @@ theorem t31II (hA1 : F.a12 ≤ F.a11) (hts : F.S.tm < F.S.sm) (hac : F.S.ap < F.
   have H31 := F.H31_of hac
   have Km := F.Km_eq
   obtain ⟨p0, p1, p2, p3, p4, p5, p6⟩ := F.ptC_pts
-  refine F.rupert_rim4 0 4 3 2 ⟨0, 0, 0⟩ ⟨F.S.tm, 0, -F.S.hm⟩ ⟨1, 0, 0⟩ ⟨0, F.S.sp, F.S.kp⟩
+  refine F.toFrame7.rupert_rim4 0 4 3 2 ⟨0, 0, 0⟩ ⟨F.S.tm, 0, -F.S.hm⟩ ⟨1, 0, 0⟩ ⟨0, F.S.sp, F.S.kp⟩
     p0 p4 p3 p2 1 ⟨1, -1, 0⟩ ⟨-1, 0, 0⟩ (Or.inl one_ne_zero) ?_ ?_ ?_
   · exact t31II_cyc hsp hsp1 hkp htm htm1 hhm
   · intro j' h0 h4 h3 h2 i
@@ -1567,7 +1497,7 @@ theorem t31IA (hA2 : F.a12 < F.a22) (hst : F.S.sm < F.S.tm) (hac : F.S.ap < F.S.
   have H31 := F.H31_of hac
   have Km := F.Km_eq
   obtain ⟨p0, p1, p2, p3, p4, p5, p6⟩ := F.ptC_pts
-  refine F.rupert_rim4 0 6 5 2 ⟨0, 0, 0⟩ ⟨0, F.S.sm, -F.S.km⟩ ⟨0, 1, 0⟩ ⟨0, F.S.sp, F.S.kp⟩
+  refine F.toFrame7.rupert_rim4 0 6 5 2 ⟨0, 0, 0⟩ ⟨0, F.S.sm, -F.S.km⟩ ⟨0, 1, 0⟩ ⟨0, F.S.sp, F.S.kp⟩
     p0 p6 p5 p2 1 ⟨1, -1, 0⟩ ⟨1, 0, 0⟩ (Or.inl one_ne_zero) ?_ ?_ ?_
   · exact t31IA_cyc hsp hsp1 hkp hsm hsm1 hkm
   · intro j' h0 h6 h5 h2 i
@@ -1607,7 +1537,7 @@ theorem t31IB (hA1 : F.a12 ≤ F.a11) (hA2 : F.a12 < F.a22) (hst : F.S.sm < F.S.
   have H31 := F.H31'_of hac
   have Km := F.Km_eq
   obtain ⟨p0, p1, p2, p3, p4, p5, p6⟩ := F.ptC_pts
-  refine F.rupert_rim5 0 6 5 2 1 ⟨0, 0, 0⟩ ⟨0, F.S.sm, -F.S.km⟩ ⟨0, 1, 0⟩ ⟨0, F.S.sp, F.S.kp⟩
+  refine F.toFrame7.rupert_rim5 0 6 5 2 1 ⟨0, 0, 0⟩ ⟨0, F.S.sm, -F.S.km⟩ ⟨0, 1, 0⟩ ⟨0, F.S.sp, F.S.kp⟩
     ⟨F.S.tp, 0, F.S.hp⟩ p0 p6 p5 p2 p1 1 ⟨1, -1, 0⟩ ⟨1, 0, 0⟩ (Or.inl one_ne_zero)
     ?_ ?_ ?_
   · exact t31IB_cyc hsp hsp1 htp htp1 hhp hkp hsm hsm1 hkm roof H31
@@ -1684,7 +1614,7 @@ theorem amT1 (hg : 0 < F.g12) (A1 : F.S.cm < F.S.dp) :
   have A1' := F.A1_of A1
   obtain ⟨p0, p1, p2, p3, p4, p5, p6⟩ := F.ptC_pts
   have hg0 : 0 < F.gg := F.g_pos
-  refine F.rupert_rim4 0 4 3 2 ⟨0, 0, 0⟩ ⟨F.S.tm, 0, -F.S.hm⟩ ⟨1, 0, 0⟩ ⟨0, F.S.sp, F.S.kp⟩
+  refine F.toFrame7.rupert_rim4 0 4 3 2 ⟨0, 0, 0⟩ ⟨F.S.tm, 0, -F.S.hm⟩ ⟨1, 0, 0⟩ ⟨0, F.S.sp, F.S.kp⟩
     p0 p4 p3 p2 1 ⟨0, F.S.sp - 1, F.S.kp⟩ ⟨1, -2 * F.S.sp, -2 * F.S.kp⟩
     (Or.inr (Or.inl (by linarith))) ?_ ?_ ?_
   · exact am1_cyc hsp hsp1 hkp htm htm1 hhm
@@ -1714,16 +1644,6 @@ theorem amT1 (hg : 0 < F.g12) (A1 : F.S.cm < F.S.dp) :
       linarith
     · simp only [hzz, hPq, GG, Gf, quad_0, quad_1, quad_2, quad_3]
       linarith [mul_pos hsp (mul_pos hhm hnu)]
-
-lemma GG_self_pos (p : C3) (hp : p.x ≠ 0 ∨ p.y ≠ 0 ∨ p.z ≠ 0) : 0 < F.GG p p := by
-  rw [← F.inner_fvC]
-  apply real_inner_self_pos.mpr
-  intro h0
-  have := F.coord_zero (a := p.x) (b := p.y) (c := p.z) (by exact h0)
-  rcases hp with h | h | h
-  · exact h this.1
-  · exact h this.2.1
-  · exact h this.2.2
 
 lemma A2_of (h : F.S.hm < F.S.tm * (F.S.kp + F.S.sp * F.S.cm)) :
     F.S.hm * F.S.sm < F.S.tm * F.S.kp * F.S.sm + F.S.tm * F.S.sp * F.S.km := by
@@ -1761,7 +1681,7 @@ theorem amT2 (hg : F.g12 ≤ 0) (A1 : F.S.cm < F.S.dp)
   -- the tilt parameter
   set nu : ℝ := F.GG ⟨0, F.S.sp - 1, F.S.kp⟩ ⟨0, F.S.sp - 1, F.S.kp⟩ with hnu
   set X : ℝ := F.GG ⟨0, F.S.sp - 1, F.S.kp⟩ ⟨F.S.tp, -F.S.sp, F.S.hp - F.S.kp⟩ with hX
-  have hnu0 : 0 < nu := F.GG_self_pos _ (Or.inr (Or.inl (by linarith)))
+  have hnu0 : 0 < nu := F.toFrame7.GG_self_pos _ (Or.inr (Or.inl (by linarith)))
   set b : ℝ := nu / (2 * (|X| + 1)) with hbdef
   have hb : 0 < b := by positivity
   have hbX : b * X < nu := by
@@ -1770,7 +1690,7 @@ theorem amT2 (hg : F.g12 ≤ 0) (A1 : F.S.cm < F.S.dp)
       rw [hbdef, div_mul_eq_mul_div, div_lt_iff₀ (by positivity)]
       nlinarith [abs_nonneg X]
     linarith
-  refine F.rupert_rim5p 2 1 0 6 5 ⟨0, F.S.sp, F.S.kp⟩ ⟨F.S.tp, 0, F.S.hp⟩ ⟨0, 0, 0⟩
+  refine F.toFrame7.rupert_rim5p 2 1 0 6 5 ⟨0, F.S.sp, F.S.kp⟩ ⟨F.S.tp, 0, F.S.hp⟩ ⟨0, 0, 0⟩
     ⟨0, F.S.sm, -F.S.km⟩ ⟨0, 1, 0⟩ p2 p1 p0 p6 p5 (-1) ⟨-1, F.S.sp, F.S.kp⟩
     ⟨b * F.S.tp, (1 - F.S.sp) - b * F.S.sp, -F.S.kp + b * (F.S.hp - F.S.kp)⟩
     (Or.inr (Or.inl (by linarith))) ?_ ?_ ?_
@@ -1791,7 +1711,7 @@ theorem amT2 (hg : F.g12 ≤ 0) (A1 : F.S.cm < F.S.dp)
       with hvt
     set zz : ZMod 5 → ℝ := fun i => F.GG (Pq i) u2c with hzz
     set ww : ZMod 5 → ℝ := fun i => F.GG (Pq i) vt with hww
-    have hc0 : 0 < F.GG u2c u2c := F.GG_self_pos _ (Or.inl (by simp [hu2c]))
+    have hc0 : 0 < F.GG u2c u2c := F.toFrame7.GG_self_pos _ (Or.inl (by simp [hu2c]))
     have hc3 : 0 < F.gg * F.S.kp := mul_pos hgg hkp
     have e0 : zz 0 = (F.a22 * F.S.sp - F.a12) * F.S.sp + (F.gg * F.S.kp) * F.S.kp := by
       simp only [hzz, hPq, hu2c, GG, Gf, quint_0]; ring
@@ -1836,17 +1756,6 @@ theorem tests09 (hA : F.a12 < F.a22) : Tests09 F where
   am := fun h => F.amM h
   t31 := fun h1 h2 h3 => F.t31 F.A12_le_A11 hA h1 h2 h3
   t32 := fun h1 h2 => F.t32M hA (lt_of_le_of_ne (not_lt.mp h2) h1.symm)
-
-/-- **In the frame, off the special positions, either `V` is Rupert or the five conditions of
-Theorem 27.48 hold** (27.58), now without the hypothesis `T`, for a frame whose far angle at
-`xb` is acute. -/
-theorem rupert_or_27_48' (hx : Function.Injective x) (hA : F.a12 < F.a22)
-    (sp0 : F.S.tm ≠ F.S.sm) (sp4 : F.S.ap ≠ F.S.cp) (sp5 : F.S.cp ≠ F.S.bm)
-    (sp1 : F.S.am ≠ F.S.bp) (sp2 : F.S.am ≠ F.S.dp) (sp3 : F.S.bp ≠ F.S.sp * F.S.A2) :
-    IsRupert (Finset.univ.image x) ∨
-      (F.S.tm < F.S.sm ∧ F.S.bp < F.S.am ∧ F.S.am < F.S.dp ∧ F.S.cm < F.S.dp ∧
-        F.S.bp < F.S.sp * F.S.A2) :=
-  F.rupert_or_27_48 hx (F.tests09 hA) sp0 sp4 sp5 sp1 sp2 sp3
 
 end Frame09
 

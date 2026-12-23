@@ -1,14 +1,9 @@
 module
-public import Minimality.SeamRouteFrame
-public import Minimality.Type24A1Tie
-public import Minimality.MidG0SeamS
-public import Minimality.SeamInstances
-public import Minimality.TailRowsE
-public import Minimality.TailFlipFacet
-public import Minimality.TailLam2Neg
-public import Minimality.SeamView53Lits
-public import Minimality.SeamF3B
-public import Minimality.SeamRowC12346
+public import MathlibSubset
+public import Minimality.K02General
+public import Minimality.MidQuad
+public import Minimality.SeamRowC05264
+public import Minimality.SeamStarB
 
 @[expose] public section
 
@@ -21,14 +16,8 @@ set_option linter.unusedSectionVars false
 namespace Minimality.Seam341
 
 open scoped RealInnerProductSpace Topology Matrix
-open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Minimality.MidQuad
-  Minimality.MidQuad2 Minimality.T24.SAT Minimality.LexCell Minimality.MidAssembly
-  Minimality.MidTiltFix Minimality.MidTwoView Minimality.MidG0 Minimality.MidG0Seam
-  Minimality.MidG0SeamR Minimality.T24 Minimality.T24.TailHinge Minimality.Frame Minimality.T24.M4
-  Minimality.MidG0SeamS Minimality.Seam295 Minimality.Seam297 Minimality.EdgeTieBridge
-  Minimality.EdgeTieBridge.SeamInst Minimality.SeamRoute2 Minimality.T24.ResidueRows
-  Minimality.TailFlipFacet Minimality.SeamRoute3 Minimality.Seam311 Minimality.Seam316
-  Minimality.T24.A1 Minimality.Seam321 Minimality.Seam333 Minimality.Seam336
+open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Minimality.MidQuad Minimality.T24.SAT Minimality.LexCell Minimality.T24 Minimality.T24.TailHinge Minimality.Frame Minimality.T24.M4 Minimality.Seam295 Minimality.Seam297 Minimality.EdgeTieBridge Minimality.T24.ResidueRows
+  Minimality.TailFlipFacet Minimality.Seam333
 
 /-! ### 1. The exact identity for `m60` -/
 

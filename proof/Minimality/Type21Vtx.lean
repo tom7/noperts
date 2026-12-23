@@ -1,6 +1,8 @@
 module
 
+public import MathlibSubset
 public import Minimality.Type21Ridge
+public import Minimality.VtxLimit
 
 @[expose] public section
 

@@ -1,5 +1,6 @@
 module
 
+public import Minimality.CaseC18M
 public import Minimality.Type02Frame
 
 @[expose] public section

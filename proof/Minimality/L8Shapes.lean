@@ -1,8 +1,7 @@
 module
 
-public import Minimality.ZModLemmas
+public import Minimality.SixVertices
 public import Minimality.Tilt
-public import Minimality.Octahedron
 
 @[expose] public section
 

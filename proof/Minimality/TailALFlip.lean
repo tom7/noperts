@@ -1,8 +1,7 @@
 module
 
-public import Minimality.PStarPivot
-public import Minimality.TailRow12346
-public import Minimality.ViewSOS
+public import MathlibSubset
+public import Minimality.TailRowsE
 
 @[expose] public section
 

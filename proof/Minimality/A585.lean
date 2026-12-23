@@ -1,6 +1,8 @@
 module
 
+public import MathlibSubset
 public import Minimality.A584
+public import Minimality.R16Lex
 
 /-!
 # A585: `Ax.m` rows `#2` (`z5 < z6`) and `#3` (`z5 < z4`) at `u4 = x4 - x0` on the R16 tie slice (Carbon A585)

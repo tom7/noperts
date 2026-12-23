@@ -1,8 +1,7 @@
 module
 
-public import Minimality.EdgePair
-public import Minimality.RobustEdge
 public import Minimality.RimCert
+public import Minimality.Type16
 
 @[expose] public section
 

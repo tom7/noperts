@@ -1,10 +1,9 @@
 module
 
-public import Minimality.SixVertices
-public import Minimality.Thm73
-public import Minimality.BadViews
-public import Minimality.Perturb
 public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.Analysis.Convex.Radon
+public import Minimality.FirstOrder
+public import Minimality.Perturb
 
 @[expose] public section
 

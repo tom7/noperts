@@ -1,10 +1,9 @@
 module
 
+public import MathlibSubset
+public import Minimality.SeamT1Neg
+public import Minimality.TailK2Close
 public import Minimality.TailK2Facts
-public import Minimality.TailK2Wire
-public import Minimality.RowC01234N
-public import Minimality.TailLamPos
-public import Minimality.TailRowsC
 
 @[expose] public section
 
@@ -14,7 +13,7 @@ namespace Minimality.TailK1bCert
 
 open scoped RealInnerProductSpace Topology Matrix
 open Finset Minimality Minimality.RimCell Minimality.T24.ResidueRows Minimality.TailK2Facts
-  Minimality.TailK2Close Minimality.TailSplit Minimality.TailK2Wire Minimality.TailFlipFacet
+  Minimality.TailK2Close Minimality.TailFlipFacet
   Minimality.RowC01234N Minimality.Frame Minimality.H21 Minimality.EdgeTilt Minimality.T24.SAT
   Minimality.T24 Minimality.CoverOB1 Minimality.TailWire Minimality.MidAssembly Minimality.T24.TailCerts
 
@@ -62,9 +61,6 @@ def CA : ℝ :=
 def CB : ℝ := P.c * P.CA - P.D * P.p * P.mv2 * (P.e * P.rho42 + P.W * P.sg4 * P.f)
 
 end Pt
-
-def bg (g00 g11 g22 g01 g02 g12 : ℝ) (u v : Fin 3 → ℝ) : ℝ :=
-  bil g00 g11 g22 g01 g02 g12 (u 0) (u 1) (u 2) (v 0) (v 1) (v 2)
 
 theorem tailK1b_identity (P : Pt) (g00 g11 g22 g01 g02 g12 : ℝ) :
     P.CA * bil g00 g11 g22 g01 g02 g12 (P.a - 1) P.b P.c P.p P.W 0 +

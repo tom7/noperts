@@ -444,24 +444,4 @@ theorem isRupert_rim0462 (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) {ε t : ℝ}
 
 /-! ### 8. `[ID-W7-04]`, `[ID-T04-RIGHT]` -/
 
-private theorem w7_inner_g (u : ℝ³) (t : ℝ) :
-    ⟪u, w7 x t⟫ = ⟪u, x 0 - x 1⟫ + t * ⟪u, x 2 - x 1⟫ + (omega3 x - t) * ⟪u, x 6 - x 1⟫ := by
-  simp [w7, inner_add_right, real_inner_smul_right]
-
-private theorem z0_g (t : ℝ) :
-    ⟪x 0 - x 1, w7 x t⟫ = Gm x 0 0 + t * Gm x 0 1 + (omega3 x - t) * Gm x 0 2 := by
-  rw [w7_inner_g]
-  simp only [Gm, frameGram, Matrix.of_apply, Function.comp_apply, Fin.succ_zero_eq_one,
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.vecHead, Matrix.vecTail]
-
-private theorem z6_g (t : ℝ) :
-    ⟪x 6 - x 1, w7 x t⟫ = Gm x 0 2 + t * Gm x 1 2 + (omega3 x - t) * Gm x 2 2 := by
-  have hs02 : Gm x 2 0 = Gm x 0 2 := by
-    simpa [Gm] using (congr_fun (congr_fun (Gm_symm x) 2) 0).symm
-  have hs12 : Gm x 2 1 = Gm x 1 2 := by
-    simpa [Gm] using (congr_fun (congr_fun (Gm_symm x) 2) 1).symm
-  rw [w7_inner_g]
-  change Gm x 2 0 + t * Gm x 2 1 + (omega3 x - t) * Gm x 2 2 = _
-  rw [hs02, hs12]
-
 end Minimality.W7Mid

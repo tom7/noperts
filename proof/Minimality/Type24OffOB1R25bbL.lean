@@ -1,8 +1,8 @@
 module
 
-public import Minimality.Type24OffOB1BBM
-public import Minimality.Type24OffOB1All11
-public import Minimality.CSLCorner
+public import MathlibSubset
+public import Minimality.Type24MerC6C10
+public import Minimality.Type24OffOB1DW9
 
 /-!
 # Type 24 off-`OB1`: the R25bb leftover corner letter set `R25bbLet` (job R25BBL)

@@ -1,7 +1,9 @@
 module
 
-public import Minimality.Type24OffOB1K0TieLetters
+public import MathlibSubset
 public import Minimality.Type24OffOB1K0R4E36
+public import Minimality.Type24OffOB1K0R4Split
+public import Minimality.Type24OffOB1K0TieLetters
 
 /-!
 # Type24OffOB1K0TieLE12

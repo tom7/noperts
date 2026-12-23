@@ -1,6 +1,7 @@
 module
 
-public import Minimality.Type24OffOB1K0PR
+public import MathlibSubset
+public import Minimality.Type24OffOB1K0VmAC
 
 /-!
 # Type24OffOB1K0QDefs
@@ -21,9 +22,6 @@ open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Mi
 namespace Minimality.T24.OSpec
 variable {x : Fin 7 → ℝ³}
 
-/-- Level-1 vector `-(e_B / B + e_C / C)` of the Q view `Q = lex(qU, +e_C, -e_A)` (A126 Section 3). -/
-noncomputable def qU (x : Fin 7 → ℝ³) : ℝ³ := (-(1 / vmB x)) • (x 3 - x 4) + (-(1 / vmC x)) • (x 6 - x 4)
-def qL : Fin 3 → Lev := ![.free, .pair 6 4, .pair 4 0]
 /-- Level-1 vector `C e_B - (C/B) B e_C = C (x3 - x6)` of the tie-stratum closers (`C/B = beta_2/gamma_2`). -/
 noncomputable def tcU (x : Fin 7 → ℝ³) : ℝ³ := vmC x • (x 3 - x 6)
 

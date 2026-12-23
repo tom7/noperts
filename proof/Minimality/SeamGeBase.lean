@@ -13,8 +13,7 @@ set_option autoImplicit false
 
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Minimality.T24.SAT
-  Minimality.EdgeTieBridge Minimality.EdgeTieBridge.SeamInst Minimality.FaceTieBridge
-  Minimality.SeamGeFCC Minimality.SeamGeCert Minimality.SeamRoute3 Minimality.MidG0SeamS
+  Minimality.EdgeTieBridge Minimality.EdgeTieBridge.SeamInst Minimality.FaceTieBridge Minimality.SeamGeCert Minimality.SeamRoute3 Minimality.MidG0SeamS
   Minimality.MidAssembly Minimality.T24.ResidueRows Minimality.Frame
 
 namespace Minimality.SeamGeBase

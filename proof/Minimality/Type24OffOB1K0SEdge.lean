@@ -284,8 +284,8 @@ theorem k0S_e43 (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x) {t : ℝ}
     rw [e3, e6] at L1
     have n1 := F.neg 2 1 (by decide)
     have n4 := F.neg 2 4 (by decide)
-    nlinarith
-  have hbq : b1 < q := by nlinarith
+    nlinarith only [L1, n1, n4]
+  have hbq : b1 < q := by nlinarith only [hF54, ha1, hq1]
   -- the frame coordinates
   have hv := k0fc_hv_all (x := x) a1 b1 c1 1 q g 1 q hx1 hx2' hx5
   have ip := k0e43_ipij h3 _ _ _ hv
@@ -305,24 +305,24 @@ theorem k0S_e43 (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x) {t : ℝ}
     rw [hb, real_inner_smul_right, F.inner_sub, F.zero 2 0 (by decide), F.zero 2 5 (by decide)]; ring
   -- rim
   have r53 : 0 < ⟪x 3 - x 5, x 4 - x 3⟫ := by
-    rw [ip]; simp [k0fc_cA, k0fc_cB, k0fc_cC]; nlinarith [mul_pos (sub_pos.2 hq1) hB]
+    rw [ip]; simp [k0fc_cA, k0fc_cB, k0fc_cC]; nlinarith only [mul_pos (sub_pos.2 hq1) hB]
   have r64 : ⟪x 4 - x 6, x 4 - x 3⟫ = 0 := by
     rw [ip]; simp [k0fc_cA, k0fc_cB, k0fc_cC]
   have r64' : 0 < ⟪x 4 - x 6, x 0 - x 6⟫ := by
-    rw [ip]; simp [k0fc_cA, k0fc_cB, k0fc_cC]; nlinarith [hC]
+    rw [ip]; simp [k0fc_cA, k0fc_cB, k0fc_cC]; nlinarith only [hC]
   have r26 : 0 < ⟪x 6 - x 2, x 4 - x 3⟫ := by
-    rw [ip]; simp [k0fc_cA, k0fc_cB, k0fc_cC]; nlinarith [mul_pos hq0 hB]
+    rw [ip]; simp [k0fc_cA, k0fc_cB, k0fc_cC]; nlinarith only [mul_pos hq0 hB]
   have r25 : 0 < ⟪x 5 - x 2, x 4 - x 3⟫ ∨ (⟪x 5 - x 2, x 4 - x 3⟫ = 0 ∧ 0 < ⟪x 5 - x 2, x 0 - x 6⟫) := by
     right
     constructor
     · rw [ip]; simp [k0fc_cA, k0fc_cB, k0fc_cC]
-    · rw [ip]; simp [k0fc_cA, k0fc_cB, k0fc_cC]; nlinarith [mul_pos hg hC]
+    · rw [ip]; simp [k0fc_cA, k0fc_cB, k0fc_cC]; nlinarith only [mul_pos hg hC]
   by_cases hc : 0 < ⟪F.N 5, x 4 - x 3⟫
   · exact lexAny_of_e43A F h0 h1 h2 hc r25 r53 r64 r64' r26
   · have r16 : 0 < ⟪x 6 - x 1, x 4 - x 3⟫ := by
-      rw [ip]; simp [k0fc_cA, k0fc_cB, k0fc_cC]; nlinarith [mul_pos hb1 hB]
+      rw [ip]; simp [k0fc_cA, k0fc_cB, k0fc_cC]; nlinarith only [mul_pos hb1 hB]
     have r12 : 0 < ⟪x 1 - x 2, x 4 - x 3⟫ := by
-      rw [ip]; simp [k0fc_cA, k0fc_cB, k0fc_cC]; nlinarith [mul_pos (sub_pos.2 hbq) hB]
+      rw [ip]; simp [k0fc_cA, k0fc_cB, k0fc_cC]; nlinarith only [mul_pos (sub_pos.2 hbq) hB]
     exact lexAny_of_e43B F h0 h1 h2 (not_lt.1 hc) r25 r53 r64 r64' r16 r12
 
 end Minimality.T24.K0fc

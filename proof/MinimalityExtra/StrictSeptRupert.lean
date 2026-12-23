@@ -1,6 +1,6 @@
 module
 
-public import Mathlib
+public import MathlibSubset
 public import MinimalityExtra
 public import Minimality.Global
 public import Nopert
@@ -12,7 +12,7 @@ Proof of `MinimalityExtra.Strict7SeptIsRupert` (see `MinimalityExtra.lean`).  Ge
 searched for the pose.  The pose is two rational rotations `SR1` (inner) and `SR2`
 (outer), both exact rational rotation matrices from integer quaternions, an offset `SO`, and for
 each inner vertex positive rational weights `SM j` over the seven outer projected vertices
-(`Minimality.isRupert_of_pos_combinations`).  Everything is checked by `norm_num`.
+(`Minimality.isRupert_of_pos_combinations`).  The pose is checked in rational arithmetic by kernel `decide`.
 -/
 
 @[expose] public section
@@ -39,40 +39,115 @@ theorem isRupert_of_index_posComb (X : Fin 7 → ℝ³) (hX : Function.Injective
   · rw [Finset.sum_image (fun a _ b _ h => hX h)]
     simpa [hinv] using heq j
 
-noncomputable def SX : Fin 7 → ℝ³ := ![!₂[(-112/125 : ℝ), (157/500 : ℝ), (311/1000 : ℝ)], !₂[(157/500 : ℝ), (-179/200 : ℝ), (39/125 : ℝ)], !₂[(63/200 : ℝ), (31/100 : ℝ), (-897/1000 : ℝ)], !₂[(331/500 : ℝ), (47/1000 : ℝ), (11/200 : ℝ)], !₂[(1/25 : ℝ), (329/500 : ℝ), (29/500 : ℝ)], !₂[(11/250 : ℝ), (53/1000 : ℝ), (327/500 : ℝ)], !₂[(-477/1000 : ℝ), (-487/1000 : ℝ), (-123/250 : ℝ)]]
+/-! ### The pose, in rationals -/
 
-noncomputable def SR1 : Matrix (Fin 3) (Fin 3) ℝ := !![(24251/45039 : ℝ), (-34078/45039 : ℝ), (-16706/45039 : ℝ); (-35354/45039 : ℝ), (-27494/45039 : ℝ), (4763/45039 : ℝ); (-13802/45039 : ℝ), (10549/45039 : ℝ), (-41554/45039 : ℝ)]
+/-- The seven vertices of `strict7_sept`. -/
+def SXq : Fin 7 → Fin 3 → ℚ :=
+  ![![-112/125, 157/500, 311/1000],
+    ![157/500, -179/200, 39/125],
+    ![63/200, 31/100, -897/1000],
+    ![331/500, 47/1000, 11/200],
+    ![1/25, 329/500, 29/500],
+    ![11/250, 53/1000, 327/500],
+    ![-477/1000, -487/1000, -123/250]]
 
-noncomputable def SR2 : Matrix (Fin 3) (Fin 3) ℝ := !![(-10172/44953 : ℝ), (-35280/44953 : ℝ), (25935/44953 : ℝ); (420/44953 : ℝ), (-26703/44953 : ℝ), (-36160/44953 : ℝ); (43785/44953 : ℝ), (-7940/44953 : ℝ), (6372/44953 : ℝ)]
+/-- The inner rotation. -/
+def SR1q : Matrix (Fin 3) (Fin 3) ℚ :=
+  !![24251/45039, -34078/45039, -16706/45039;
+     -35354/45039, -27494/45039, 4763/45039;
+     -13802/45039, 10549/45039, -41554/45039]
 
-noncomputable def SO : ℝ² := !₂[(9/1000 : ℝ), (-7/1000 : ℝ)]
+/-- The outer rotation. -/
+def SR2q : Matrix (Fin 3) (Fin 3) ℚ :=
+  !![-10172/44953, -35280/44953, 25935/44953;
+     420/44953, -26703/44953, -36160/44953;
+     43785/44953, -7940/44953, 6372/44953]
 
-noncomputable def SM : Fin 7 → Fin 7 → ℝ := ![![(18891956245359581/9715135204226382000 : ℝ), (9922013712986639/4857567602113191000 : ℝ), (3223615904908020879/3238378401408794000 : ℝ), (1/7000 : ℝ), (1/7000 : ℝ), (1/7000 : ℝ), (1/7000 : ℝ)], ![(4528400891855483/1256233927288609500 : ℝ), (4432828368434701387/5024935709154438000 : ℝ), (1/7000 : ℝ), (1/7000 : ℝ), (1/7000 : ℝ), (1/7000 : ℝ), (38074823021234143/334995713943629200 : ℝ)], ![(64307112224975917/487937413636459500 : ℝ), (1/7000 : ℝ), (1/7000 : ℝ), (1/7000 : ℝ), (9454079036892933/325291609090973000 : ℝ), (818340722953846699/975874827272919000 : ℝ), (1/7000 : ℝ)], ![(9156225399956139/162645804545486500 : ℝ), (1/7000 : ℝ), (1/7000 : ℝ), (1/7000 : ℝ), (2146969917085933/325291609090973000 : ℝ), (304646307454494233/325291609090973000 : ℝ), (1/7000 : ℝ)], ![(8590859436992647/1443034285713748000 : ℝ), (1/7000 : ℝ), (13087550842229251/4329102857141244000 : ℝ), (1/7000 : ℝ), (107194223873170331/108227571428531100 : ℝ), (1/7000 : ℝ), (1/7000 : ℝ)], ![(5285451731369486081/9715135204226382000 : ℝ), (162838401437429639/4857567602113191000 : ℝ), (1366151721383683379/3238378401408794000 : ℝ), (1/7000 : ℝ), (1/7000 : ℝ), (1/7000 : ℝ), (1/7000 : ℝ)], ![(3987323175791983/1256233927288609500 : ℝ), (808477280383815887/5024935709154438000 : ℝ), (1/7000 : ℝ), (1/7000 : ℝ), (1/7000 : ℝ), (1/7000 : ℝ), (279842516282243443/334995713943629200 : ℝ)]]
+/-- The offset of the inner shadow. -/
+def SOq : Fin 2 → ℚ := ![9/1000, -7/1000]
+
+/-- The weights: `SMq j` writes the inner vertex `j` in terms of the outer ones. -/
+def SMq : Fin 7 → Fin 7 → ℚ :=
+  ![![18891956245359581/9715135204226382000, 9922013712986639/4857567602113191000,
+     3223615904908020879/3238378401408794000, 1/7000, 1/7000, 1/7000, 1/7000],
+    ![4528400891855483/1256233927288609500, 4432828368434701387/5024935709154438000, 1/7000,
+     1/7000, 1/7000, 1/7000, 38074823021234143/334995713943629200],
+    ![64307112224975917/487937413636459500, 1/7000, 1/7000, 1/7000,
+     9454079036892933/325291609090973000, 818340722953846699/975874827272919000, 1/7000],
+    ![9156225399956139/162645804545486500, 1/7000, 1/7000, 1/7000,
+     2146969917085933/325291609090973000, 304646307454494233/325291609090973000, 1/7000],
+    ![8590859436992647/1443034285713748000, 1/7000, 13087550842229251/4329102857141244000, 1/7000,
+     107194223873170331/108227571428531100, 1/7000, 1/7000],
+    ![5285451731369486081/9715135204226382000, 162838401437429639/4857567602113191000,
+     1366151721383683379/3238378401408794000, 1/7000, 1/7000, 1/7000, 1/7000],
+    ![3987323175791983/1256233927288609500, 808477280383815887/5024935709154438000, 1/7000, 1/7000,
+     1/7000, 1/7000, 279842516282243443/334995713943629200]]
+
+noncomputable def SX : Fin 7 → ℝ³ := ![
+  !₂[(-112/125 : ℝ), (157/500 : ℝ), (311/1000 : ℝ)],
+  !₂[(157/500 : ℝ), (-179/200 : ℝ), (39/125 : ℝ)],
+  !₂[(63/200 : ℝ), (31/100 : ℝ), (-897/1000 : ℝ)],
+  !₂[(331/500 : ℝ), (47/1000 : ℝ), (11/200 : ℝ)],
+  !₂[(1/25 : ℝ), (329/500 : ℝ), (29/500 : ℝ)],
+  !₂[(11/250 : ℝ), (53/1000 : ℝ), (327/500 : ℝ)],
+  !₂[(-477/1000 : ℝ), (-487/1000 : ℝ), (-123/250 : ℝ)]]
+
+noncomputable def SR1 : Matrix (Fin 3) (Fin 3) ℝ := SR1q.map (Rat.castHom ℝ)
+
+noncomputable def SR2 : Matrix (Fin 3) (Fin 3) ℝ := SR2q.map (Rat.castHom ℝ)
+
+noncomputable def SO : ℝ² := !₂[(SOq 0 : ℝ), (SOq 1 : ℝ)]
+
+noncomputable def SM (j k : Fin 7) : ℝ := (SMq j k : ℝ)
+
+theorem sx_apply (i : Fin 7) (c : Fin 3) : SX i c = (SXq i c : ℝ) := by
+  fin_cases i <;> fin_cases c <;> norm_num [SX, SXq]
 
 theorem sx_inj : Function.Injective SX := by
   intro a b h
-  fin_cases a <;> fin_cases b <;> first | rfl | (exfalso; have h0 := congrArg (fun v : ℝ³ => v 0) h; norm_num [SX] at h0)
+  have hq : ∀ a b : Fin 7, (∀ c, SXq a c = SXq b c) → a = b := by decide +kernel
+  refine hq a b fun c => ?_
+  have h0 := congrArg (fun v : ℝ³ => v c) h
+  simp only [sx_apply] at h0
+  exact_mod_cast h0
+
+/-- A rational rotation matrix is a real one. -/
+theorem cast_mem_so (R : Matrix (Fin 3) (Fin 3) ℚ) (horth : R * R.transpose = 1) (hdet : R.det = 1) :
+    R.map (Rat.castHom ℝ) ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ := by
+  rw [Matrix.mem_specialOrthogonalGroup_iff, Matrix.mem_orthogonalGroup_iff]
+  constructor
+  · rw [← Matrix.transpose_map, ← Matrix.map_mul, horth, Matrix.map_one _ (map_zero _) (map_one _)]
+  · rw [← RingHom.mapMatrix_apply, ← RingHom.map_det, hdet, map_one]
 
 theorem sr_mem (R : Matrix (Fin 3) (Fin 3) ℝ) (h : R = SR1 ∨ R = SR2) : R ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ := by
-  rw [Matrix.mem_specialOrthogonalGroup_iff, Matrix.mem_orthogonalGroup_iff]
   rcases h with rfl | rfl
-  · constructor
-    · ext i j; fin_cases i <;> fin_cases j <;> norm_num [SR1, Matrix.mul_apply, Fin.sum_univ_three, Matrix.star_eq_conjTranspose]
-    · norm_num [SR1, Matrix.det_fin_three]
-  · constructor
-    · ext i j; fin_cases i <;> fin_cases j <;> norm_num [SR2, Matrix.mul_apply, Fin.sum_univ_three, Matrix.star_eq_conjTranspose]
-    · norm_num [SR2, Matrix.det_fin_three]
+  · exact cast_mem_so SR1q (by decide +kernel) (by decide +kernel)
+  · exact cast_mem_so SR2q (by decide +kernel) (by decide +kernel)
 
 theorem sx_hsol : (interior (convexHull ℝ ((Finset.univ.image SX : Finset ℝ³) : Set ℝ³))).Nonempty := by
   rw [← not_coplanar_iff_interior_convexHull_nonempty]
   refine Noperts.not_coplanar_of_det3_ne_zero (a := SX 0) (b := SX 1) (c := SX 2) (d := SX 3) ?_ ?_ ?_ ?_ ?_ <;>
-    first | exact Finset.mem_image_of_mem _ (Finset.mem_univ _) | norm_num [Noperts.det3, Matrix.det_fin_three, SX]
+    first | exact Finset.mem_image_of_mem _ (Finset.mem_univ _) | norm_num [Noperts.det3, Matrix.det_fin_three, sx_apply, SXq]
 
-set_option maxHeartbeats 4000000 in
 theorem strict7SeptIsRupert : Strict7SeptIsRupert := by
-  refine isRupert_of_index_posComb SX sx_inj sx_hsol (sr_mem SR1 (Or.inl rfl)) (sr_mem SR2 (Or.inr rfl)) SO SM ?_ ?_ ?_
-  · intro j k; fin_cases j <;> fin_cases k <;> norm_num [SM]
-  · intro j; fin_cases j <;> norm_num [SM, Fin.sum_univ_succ]
-  · intro j; fin_cases j <;> (ext i; fin_cases i <;> norm_num [SM, SX, SR1, SR2, SO, proj_xy, Matrix.mulVec, dotProduct, Fin.sum_univ_succ, Fin.sum_univ_three])
+  have hpos : ∀ j k, 0 < SMq j k := by decide +kernel
+  have hsum : ∀ j, ∑ k, SMq j k = 1 := by decide +kernel
+  have hx : ∀ j (i : Fin 3), i.val < 2 →
+      (SOq (if i = 0 then 0 else 1) + ∑ c, SR1q i c * SXq j c) =
+        ∑ k, SMq j k * ∑ c, SR2q i c * SXq k c := by decide +kernel
+  refine isRupert_of_index_posComb SX sx_inj sx_hsol (sr_mem SR1 (Or.inl rfl))
+    (sr_mem SR2 (Or.inr rfl)) SO SM ?_ ?_ ?_
+  · intro j k
+    exact Rat.cast_pos.2 (hpos j k)
+  · intro j
+    unfold SM
+    exact_mod_cast hsum j
+  · intro j
+    ext i
+    fin_cases i
+    · have h := congrArg (fun q : ℚ => (q : ℝ)) (hx j 0 (by decide))
+      simpa [SM, sx_apply, SR1, SR2, SO, proj_xy, Matrix.mulVec, dotProduct] using h
+    · have h := congrArg (fun q : ℚ => (q : ℝ)) (hx j 1 (by decide))
+      simpa [SM, sx_apply, SR1, SR2, SO, proj_xy, Matrix.mulVec, dotProduct] using h
 
 end MinimalityExtra

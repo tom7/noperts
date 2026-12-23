@@ -1,9 +1,7 @@
 module
 
-public import Minimality.Type24A236Cover
-public import Minimality.Type24OffOB1DW
-public import Minimality.Type24RayCT
-public import Minimality.MonoCorner
+public import MathlibSubset
+public import Minimality.Type24Cell
 
 /-!
 # P126Cover: the `126` wall of the pentagon `P` carries a certificate unless the letter condition `P126E` holds
@@ -46,10 +44,6 @@ namespace Minimality.T24.Cell
 variable {x : Fin 7 → ℝ³}
 
 /-! ## Generic: certificate systems on a rim -/
-
-/-- The `RobUni` sign system `(i0, L)`: the form of rim edge `j → j + 1`, increasing iff `(j - i0).val < L`. -/
-noncomputable def rForm {k : ℕ} (X : ZMod k → ℝ³) (i0 : ZMod k) (L : ℕ) (j : ZMod k) : ℝ³ :=
-  if (j - i0).val < L then X (j + 1) - X j else X j - X (j + 1)
 
 /-- The depth forms of the apex system `(a, m, σ)`: `σ (z_m - z_j)` on the arc before `m`, `σ (z_j - z_m)` after. -/
 noncomputable def dForm {k : ℕ} (X : ZMod k → ℝ³) (a m : ZMod k) (σ : ℝ) (j : {j : ZMod k // j ≠ m}) : ℝ³ :=

@@ -1,5 +1,6 @@
 module
 
+public import Minimality.SATBlocks
 public import Minimality.Type29.KSAT.DataK1aL
 public import Minimality.Type29.KSAT.NfZB
 public import Minimality.Type29.KSAT.K1Corner
@@ -24,19 +25,19 @@ open Minimality.H29.SAT Minimality.H29T.SAT Minimality.H29K1
 def allDK1aL (n : Nat) : Bool := rowKs unitsK1a clausesK1 chunksK1aL n
 
 /-- Chunk 0 of core K1aL: all rows pass. -/
-theorem chkK1aL0 : (rowsK1aL0.all allDK1aL) = true := by decide +kernel
+theorem chkK1aL0 : (rowsK1aL0.all allDK1aL) = true := by decide_blocks
 
 /-- Chunk 1 of core K1aL: all rows pass. -/
-theorem chkK1aL1 : (rowsK1aL1.all allDK1aL) = true := by decide +kernel
+theorem chkK1aL1 : (rowsK1aL1.all allDK1aL) = true := by decide_blocks
 
 /-- Chunk 2 of core K1aL: all rows pass. -/
-theorem chkK1aL2 : (rowsK1aL2.all allDK1aL) = true := by decide +kernel
+theorem chkK1aL2 : (rowsK1aL2.all allDK1aL) = true := by decide_blocks
 
 /-- Chunk 3 of core K1aL: all rows pass. -/
-theorem chkK1aL3 : (rowsK1aL3.all allDK1aL) = true := by decide +kernel
+theorem chkK1aL3 : (rowsK1aL3.all allDK1aL) = true := by decide_blocks
 
 /-- Chunk 4 of core K1aL: all rows pass. -/
-theorem chkK1aL4 : (rowsK1aL4.all allDK1aL) = true := by decide +kernel
+theorem chkK1aL4 : (rowsK1aL4.all allDK1aL) = true := by decide_blocks
 
 /-- Every row of core K1aL passes the check. -/
 theorem allOKK1aL : ∀ ch ∈ rowsK1aL, ∀ n ∈ ch, allDK1aL n = true := by

@@ -14,7 +14,7 @@ open scoped RealInnerProductSpace
 open Finset Filter Topology
 open Minimality Minimality.LexCell Minimality.H21 Minimality.H24.SAT
   Minimality.T24.SAT Minimality.T24.RCell Minimality.Split Minimality.T24.M4
-  Minimality.T24.A7 Minimality.T24.A8 Minimality.T24.A15 Minimality.T24.Q24 Minimality.T24.A19
+  Minimality.T24.A7 Minimality.T24.A15 Minimality.T24.Q24 Minimality.T24.A19
 
 namespace Minimality.T24.A19.Tilt
 

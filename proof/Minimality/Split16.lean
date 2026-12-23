@@ -87,10 +87,6 @@ theorem z3_gt_z6 (F : S0xFac 9 s0x_S24 x) (N : ℝ³) (hw : 0 < omega3 x) (hr : 
 noncomputable def hh (x : Fin 7 → ℝ³) (v : Fin 7) : ℝ :=
   oblX2 x 5 * oblX0 x v + (1 - oblX0 x 5) * oblX2 x v
 
-/-- `Z = D e - b u`. -/
-noncomputable def ZZ (x : Fin 7 → ℝ³) : ℝ :=
-  (1 - oblX0 x 4) * oblX2 x 5 - oblX2 x 4 * (1 - oblX0 x 5)
-
 /-! ### The five-rim for `s > 1` -/
 
 /-! ### Facings for `s > 1` at `(N, W) = (x5 - x0, x1 - x0)`: facet 8 is down -/
@@ -102,12 +98,5 @@ noncomputable def ZZ (x : Fin 7 → ℝ³) : ℝ :=
 /-! ### Combined residues (sec. 1 + 2) -/
 
 /-! ### Sec. 3: the one-parameter family `N_lam = (x5 - x0) + lam (x2 - x0)` -/
-
-/-- `N_lam = N + lam (B - A)`. -/
-noncomputable def Nl (x : Fin 7 → ℝ³) (lam : ℝ) : ℝ³ := (x 5 - x 0) + lam • (x 2 - x 0)
-
-/-- `H_lam(y) = (e + lam) y_A + (u + lam) y_B`. -/
-noncomputable def hhl (x : Fin 7 → ℝ³) (lam : ℝ) (v : Fin 7) : ℝ :=
-  (oblX2 x 5 + lam) * oblX0 x v + (1 - oblX0 x 5 + lam) * oblX2 x v
 
 end Minimality.Split16

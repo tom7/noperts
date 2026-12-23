@@ -1,9 +1,9 @@
 module
 
-public import Minimality.M4hType24
-public import Minimality.Type24Quad
-public import Minimality.GenQuadCross
+public import Minimality.SilS0XC
+public import MathlibSubset
 public import Minimality.GenQuadLex
+public import Minimality.Type24Quad
 
 @[expose] public section
 
@@ -15,7 +15,7 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality Minimality.LexCell Minimality.H21 Minimality.H24.SAT
   Minimality.T24.SAT Minimality.T24.RCell Minimality.Split Minimality.T24.M4
-  Minimality.T24.A7 Minimality.T24.A8 Minimality.T24.A15 Minimality.T24.Q24
+  Minimality.T24.A7 Minimality.T24.A15 Minimality.T24.Q24
 
 namespace Minimality.T24.A19
 

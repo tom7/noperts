@@ -1,6 +1,10 @@
 module
 
-public import Minimality.M4jType24
+public import MathlibSubset
+public import Minimality.LevelCorner
+public import Minimality.M4Sym24
+public import Minimality.Type29.GA
+public import Minimality.Type29.TSAT.TRule
 
 @[expose] public section
 

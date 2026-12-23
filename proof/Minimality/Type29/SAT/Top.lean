@@ -1,8 +1,10 @@
 module
 
+public import MathlibSubset
 public import Minimality.Type29.SAT.KRel
-public import Minimality.Type29.SAT.WitA
 public import Minimality.Type29.SAT.RuleA
+public import Minimality.Type29.SAT.Tll
+public import Minimality.Type29.SAT.WitA
 
 @[expose] public section
 

@@ -1,7 +1,10 @@
 module
 
-public import Minimality.Type29.Cert
-public import Minimality.Type21F2Weak
+public import MathlibSubset
+public import Minimality.CaseC09Cross
+public import Minimality.Generic.LimitSeq
+public import Minimality.Type21Cover
+public import Minimality.Type29NF
 
 @[expose] public section
 
@@ -55,27 +58,6 @@ theorem NoTieAt.neg {K : Finset ℝ³} {w : ℝ³} (h : NoTieAt K w) : NoTieAt K
 variable {x : Fin 7 → ℝ³}
 
 /-! ### The tie hypothesis of the covers -/
-
-/-- The combined pairs with a tie at both views allowed when the two tied pairs are independent
-(`IndepF`; the sign-product route `pair_core_ie`, `shared_core_ie`): `P14`, `P11`, `{Xa, T2}`,
-`P13`, tier (A) `(V, Y)`, its `σ`-image `(T2, Y')` and tier (B2) `(W, Z)`.  (`{Y1, Y2}` needs no
-such clause: `cert_k3_Yp` uses only one tie at each view.) -/
-def pairViewsGO29 : Finset (View29 × View29) :=
-  {(.inr 0, .inr 1), (.inr 0, .inr 3), (.inl (0, 5), .inr 1), (.inr 3, .inr 1),
-    (.inr 2, .inl (3, 5)), (.inr 1, .inl (3, 4)), (.inl (0, 3), .inr 6)}
-
-/-- **The ties allowed in the covers** (the codimension-2 hypothesis): at most one tied pair at
-each nonzero named view; and for the pairs `pairViewsGO29` the tied pairs at the two views (one at
-each, if both views have a tie) are independent (`IndepF`; a second tie that is dependent would be
-a second equation on the shape). -/
-structure Tie29 (x : Fin 7 → ℝ³) : Prop where
-  one : OneTie29 x
-  indep : ∀ p ∈ pairViewsGO29, view29 x p.1 ≠ 0 → view29 x p.2 ≠ 0 →
-    IndepF (univ.image x) (view29 x p.1) (view29 x p.2)
-
-theorem Tie29.edge {x : Fin 7 → ℝ³} (hx : Function.Injective x) (ht : Tie29 x) {i j : Fin 7}
-    (hij : i ≠ j) : OneTieAt (univ.image x) (x j - x i) :=
-  ht.one (.inl (i, j)) (sub_ne_zero.mpr (hx.ne hij.symm))
 
 variable {x : Fin 7 → ℝ³}
 

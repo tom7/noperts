@@ -1,8 +1,10 @@
 module
 
-public import Minimality.Type24Regions
+public import MathlibSubset
+public import Minimality.M4hType24
 public import Minimality.M4iType24
 public import Minimality.M4jType24
+public import Minimality.Type24Regions
 
 @[expose] public section
 
@@ -13,7 +15,7 @@ set_option maxHeartbeats 800000
 open scoped RealInnerProductSpace
 open Finset
 open Minimality Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT Minimality.T24.RCell
-  Minimality.Split Minimality.T24.M4 Minimality.T24.A7 Minimality.T24.A8 Minimality.T24.Sym
+  Minimality.Split Minimality.T24.M4 Minimality.T24.A7 Minimality.T24.Sym
   Minimality.T24.Reg Minimality.T24.A17
 
 /-!

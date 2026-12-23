@@ -16,6 +16,7 @@ open Minimality.T24.Corner Minimality.B17P012 Minimality.B17 Minimality.B17S8 Mi
 open Minimality.ChainAssembly Minimality.B17Asm Minimality.B17Red Minimality.T24.HC Minimality.T24.Sym
 open Minimality.C2E9 Minimality.C2CrownA Minimality.C2E36 Minimality.CoverOB1 Minimality.B17Bridge
 open Minimality.ResS37
+open Minimality.Crown38
 
 namespace Minimality.A33Rows
 
@@ -308,7 +309,7 @@ theorem leaf_s1_full {F : S0xFac 9 s0x_S24 x} {s t : ℝ} :
   rcases h with h | h | h
   · exact p11_false hF h
   · exact p8_false hF h
-  · exact A31Red.p9_s1_false hF h hs
+  · exact A31Red.p9_s1_false (crownFacts_of_b17 hF) h hs
 
 /-- `d > 1`, `s < 1`: `P8 ∨ P9` reduces to `P9` alone. -/
 theorem leaf_lt_P9 {F : S0xFac 9 s0x_S24 x} {s t : ℝ}

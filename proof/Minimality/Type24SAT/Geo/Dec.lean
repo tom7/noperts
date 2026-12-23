@@ -1,7 +1,8 @@
 module
 
-public import Minimality.Type24SAT.Geo.RowSound
+public import Mathlib.Tactic
 public import Minimality.SATRow
+public import Minimality.Type24SAT.Geo.Ent2
 
 @[expose] public section
 

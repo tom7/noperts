@@ -1,8 +1,7 @@
 module
-public import Minimality.Type24HoleStatement
-public import Minimality.HiddenCapFree
-public import Minimality.EdgePlane
-public import Minimality.Type24DeepC
+public import MathlibSubset
+public import Minimality.Type24C3One
+public import Minimality.Type24MerC2C5
 
 
 /-!

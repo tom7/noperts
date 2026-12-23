@@ -1,5 +1,6 @@
 module
 
+public import Minimality.SATBlocks
 public import Minimality.Type29.TSAT.DataV0
 public import Minimality.Type29.SAT.Top
 
@@ -31,34 +32,34 @@ def allDV0 (n : Nat) : Bool :=
   rowD chunksV0 n && ruleD chunksV0 n && witD chunksV0 n && tllD chunksV0 n && unitD unitsV0 chunksV0 n && krelD chunksV0 n
 
 /-- Chunk 0 of core V0: all six row checks pass. -/
-theorem chkV00 : (rowsV00.all allDV0) = true := by decide +kernel
+theorem chkV00 : (rowsV00.all allDV0) = true := by decide_blocks
 
 /-- Chunk 1 of core V0: all six row checks pass. -/
-theorem chkV01 : (rowsV01.all allDV0) = true := by decide +kernel
+theorem chkV01 : (rowsV01.all allDV0) = true := by decide_blocks
 
 /-- Chunk 2 of core V0: all six row checks pass. -/
-theorem chkV02 : (rowsV02.all allDV0) = true := by decide +kernel
+theorem chkV02 : (rowsV02.all allDV0) = true := by decide_blocks
 
 /-- Chunk 3 of core V0: all six row checks pass. -/
-theorem chkV03 : (rowsV03.all allDV0) = true := by decide +kernel
+theorem chkV03 : (rowsV03.all allDV0) = true := by decide_blocks
 
 /-- Chunk 4 of core V0: all six row checks pass. -/
-theorem chkV04 : (rowsV04.all allDV0) = true := by decide +kernel
+theorem chkV04 : (rowsV04.all allDV0) = true := by decide_blocks
 
 /-- Chunk 5 of core V0: all six row checks pass. -/
-theorem chkV05 : (rowsV05.all allDV0) = true := by decide +kernel
+theorem chkV05 : (rowsV05.all allDV0) = true := by decide_blocks
 
 /-- Chunk 6 of core V0: all six row checks pass. -/
-theorem chkV06 : (rowsV06.all allDV0) = true := by decide +kernel
+theorem chkV06 : (rowsV06.all allDV0) = true := by decide_blocks
 
 /-- Chunk 7 of core V0: all six row checks pass. -/
-theorem chkV07 : (rowsV07.all allDV0) = true := by decide +kernel
+theorem chkV07 : (rowsV07.all allDV0) = true := by decide_blocks
 
 /-- Chunk 8 of core V0: all six row checks pass. -/
-theorem chkV08 : (rowsV08.all allDV0) = true := by decide +kernel
+theorem chkV08 : (rowsV08.all allDV0) = true := by decide_blocks
 
 /-- Chunk 9 of core V0: all six row checks pass. -/
-theorem chkV09 : (rowsV09.all allDV0) = true := by decide +kernel
+theorem chkV09 : (rowsV09.all allDV0) = true := by decide_blocks
 
 /-- Every row of core V0 passes all six checks. -/
 theorem allOKV0 : ∀ ch ∈ rowsV0, ∀ n ∈ ch, allDV0 n = true := by

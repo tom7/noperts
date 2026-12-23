@@ -18,41 +18,6 @@ open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimal
 
 /-! ### Group 1: M3S5Resid is empty -/
 
-theorem m3_resid_false {h3 h4 h5 s t : ℝ} (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
-    (hL : h3 - 1 = s * (h4 - 1) + t * (h5 - 1)) (h31 : 1 ≤ h3) (h35 : h3 < h5) (h34 : h3 < h4) :
-    False := by
-  by_cases h45 : h4 ≤ h5
-  · nlinarith [mul_pos (by linarith : 0 < s + t - 1) (by linarith : 0 < h4 - 1),
-      mul_nonneg ht.le (sub_nonneg.mpr h45)]
-  · push Not at h45
-    nlinarith [mul_pos (by linarith : 0 < s + t - 1) (by linarith : 0 < h5 - 1),
-      mul_nonneg hs.le (sub_nonneg.mpr h45.le)]
-
-theorem a348_m3_noResid {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s)
-    (ht : 0 < t) (hst : 1 < s + t) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hO : OB1 x) : ¬ M3S5Resid x := by
-  rintro ⟨h31, h35, h34⟩
-  obtain ⟨_hA, _hB, hM22, _hmu⟩ := v012_pos_of_ob1 F hO
-  have hMpos : 0 < M22_012 x := by rw [M22_012_eq]; exact hM22
-  obtain ⟨_h0, h2, _h6⟩ := h012_026 F hMpos.ne'
-  have hL := h012_L F hMpos.ne' hx3
-  rw [h2] at hL
-  exact m3_resid_false hs ht hst hL h31 h35 h34
-
-theorem a348_m3_c_gt_one {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s)
-    (ht : 0 < t) (hst : 1 < s + t) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hbq : Yf x 4 1 ≤ Yf x 3 1) (hfr : Yf x 5 2 ≤ Yf x 3 2) (hO : OB1 x)
-    (hf4 : 0 < ⟪F.N 4, V012 x⟫) (hf8 : ⟪F.N 8, V012 x⟫ < 0)
-    (hq : let h := h012 x
-      (((h 2 < h 5 ∧ h 3 < h 5 ∧ h 3 < h 4 ∧ h 2 < h 4) ∨ (h 5 < h 2 ∧ h 5 < h 3 ∧ h 4 < h 3 ∧ h 4 < h 2)) ∨
-       ((h 2 < h 5 ∧ h 3 < h 5 ∧ h 3 < h 6 ∧ h 2 < h 6) ∨ (h 5 < h 2 ∧ h 5 < h 3 ∧ h 6 < h 3 ∧ h 6 < h 2)) ∨
-       ((h 2 < h 5 ∧ h 4 < h 5 ∧ h 4 < h 6 ∧ h 2 < h 6) ∨ (h 5 < h 2 ∧ h 5 < h 4 ∧ h 6 < h 4 ∧ h 6 < h 2)) ∨
-       ((h 2 < h 3 ∧ h 4 < h 3 ∧ h 4 < h 6 ∧ h 2 < h 6) ∨ (h 3 < h 2 ∧ h 3 < h 4 ∧ h 6 < h 4 ∧ h 6 < h 2)) ∨
-       ((h 5 < h 3 ∧ h 4 < h 3 ∧ h 4 < h 6 ∧ h 5 < h 6) ∨ (h 3 < h 5 ∧ h 3 < h 4 ∧ h 6 < h 4 ∧ h 6 < h 5)))) :
-    1 < Yf x 4 2 :=
-  (a348_m3 F hs ht hst hx3 hbq hfr hO hf4 hf8 hq).resolve_right
-    (a348_m3_noResid F hs ht hst hx3 hO)
-
 /-! ### Group 2: the 236-circle line -/
 
 /-- The 236-circle line `E0 + t E1 + (o3 - t) E2`. -/

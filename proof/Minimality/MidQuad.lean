@@ -114,13 +114,6 @@ private lemma ev_inner_ne_zero {W u d : ℝ³} (h : ⟪W, u⟫ ≠ 0 ∨ ⟪W, d
     · have : ⟪W, u⟫ / ⟪W, d⟫ = -ε := by rw [hε_eq]; ring
       linarith
 
-private lemma zmod4_cases (i : ZMod 4) : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 := by
-  fin_cases i
-  · exact Or.inl rfl
-  · exact Or.inr (Or.inl rfl)
-  · exact Or.inr (Or.inr (Or.inl rfl))
-  · exact Or.inr (Or.inr (Or.inr rfl))
-
 private lemma cellAt_seg {x : Fin 7 → ℝ³} {F : S0xFac 9 T24.SAT.s0x_S24 x}
     {U Dn : Finset (Fin 9)} {v₁ v₂ : ℝ³}
     (h1 : CellAt F U Dn v₁) (h2 : CellAt F U Dn v₂)

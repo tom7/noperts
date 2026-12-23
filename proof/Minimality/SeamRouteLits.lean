@@ -17,12 +17,6 @@ open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Min
   Minimality.MidG0SeamS Minimality.Seam295 Minimality.Seam297 Minimality.EdgeTieBridge
   Minimality.EdgeTieBridge.SeamInst
 
-/-- `K1 = (a-1)(e+f) - (d-1)(b+c)` in the corner frame `Y = frameY x 1 0 2 6` (`x4 = (a,b,c)`,
-`x5 = (d,e,f)`). -/
-noncomputable def K1 (x : Fin 7 → ℝ³) : ℝ :=
-  (frameY x 1 0 2 6 4 0 - 1) * (frameY x 1 0 2 6 5 1 + frameY x 1 0 2 6 5 2)
-    - (frameY x 1 0 2 6 5 0 - 1) * (frameY x 1 0 2 6 4 1 + frameY x 1 0 2 6 4 2)
-
 /-- Orientation of the corner frame: `det E = det3 (x0-x1) (x2-x1) (x6-x1)`. -/
 noncomputable def Delta (x : Fin 7 → ℝ³) : ℝ := det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1)
 

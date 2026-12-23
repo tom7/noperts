@@ -1,6 +1,8 @@
 module
 
-public import Minimality.FaceTieBridge
+public import MathlibSubset
+public import Minimality.SeamCovers
+public import Minimality.SeamInstances
 
 @[expose] public section
 
@@ -80,7 +82,6 @@ theorem tie32_data {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
 
 noncomputable def x32 : Fin 7 → ℝ³ :=
   ![!₂[1, 0, 0], !₂[0, 0, 0], !₂[0, 1, 0], !₂[201137251383935533847/81790595430202800000, 25214965433607970964003/16153642597465053000000, 580661018813651668021/408952977151014000000], !₂[716711/400000, 254941/1000000, 1942373/2000000], !₂[209019/200000, 6423/40000, 2897/500000], !₂[1/2, 0, 1/2]]
-noncomputable def c32 : Fin 9 → ℝ := ![0, 0, 2897, 308942288167, 254941, 0, 3543392502472055, 243311549350551116637, 3282219502124851539538]
 
 end Minimality.SeamView32
 

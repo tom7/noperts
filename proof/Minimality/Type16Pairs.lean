@@ -33,9 +33,6 @@ variable {x : Fin 7 → ℝ³}
 
 /-! ### Lemma 19.3 -/
 
-/-- `f15 = f046(1) − f046(5)`: `046` faces toward `5` at the view along `15` iff `f15 > 0`. -/
-def f15 (N : NF16 x) : ℝ := (N.g - 1) * (N.p + N.r - 1) - N.d * N.q
-
 -- order: [3, 1, 4, 2]
 
 -- order: [3, 1, 4, 0]
@@ -50,10 +47,6 @@ def f03 (N : NF16 x) : ℝ := N.q * (1 - N.d) + N.g * (N.r - 1)
 /-- **The view of `A`** (§19.4 (i)): `v_A = (g p, 0, f03) = g p (0 − 6) + [0146] (6 − 3)`, along the
 line of the planes `036` and `146`. -/
 noncomputable def vA (N : NF16 x) : ℝ³ := nfV N.E₁ N.E₂ N.E₃ (N.g * N.p) 0 N.f03
-
-/-- **The view of `T_a`** (§19.5): `u_a = (p + r − 1, q, 0) = (4 − 0) + r (0 − 6)`, along the
-line of the planes `0235` and `046`. -/
-noncomputable def uA (N : NF16 x) : ℝ³ := nfV N.E₁ N.E₂ N.E₃ (N.p + N.r - 1) N.q 0
 
 -- order: [6, 3, 5, 4]
 

@@ -1,4 +1,4 @@
-import Mathlib
+import MathlibSubset
 import Minimality.CornerEQCert
 
 /-!

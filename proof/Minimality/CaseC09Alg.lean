@@ -428,61 +428,6 @@ lemma t5_case_III (hts : S.tm < S.sm) (hca : S.cp < S.ap) (hcb : S.cp ≤ S.bm)
       _ = S.bp / S.sp - S.A2 := by field_simp
   exact S.t5_of hlo hmid hcb hca
 
-/-- **Theorem 27.58** (type 09 is closed; the algebra).  Suppose "27.34 fails", in the form used by
-the paper: `t- < s-` and `c+ < a+` (27.31 fails; type 09), `c+ < b-` (the `M`-image of 27.32
-fails), the family `A^M` fails, Theorem 5 fails with `W = F1` (27.17) and with `W = 3456`
-(27.57), and none of the special positions `a- = b+`, `a- = d+`, `b+ = s+A2` occurs.  Then the
-five conditions of Theorem 27.48 hold:
-`t- < s-`, `a- > b+`, `d+ > a-`, `d+ > c-`, `b+ < s+A2`. -/
-theorem thm_27_58 (hts : S.tm < S.sm) (hca : S.cp < S.ap) (hcb : S.cp < S.bm)
-    (hAM : ¬ S.AM) (hT5 : ¬ S.T5F1) (hQ : ¬ S.Q3456)
-    (sp1 : S.am ≠ S.bp) (sp2 : S.am ≠ S.dp) (sp3 : S.bp ≠ S.sp * S.A2) :
-    S.tm < S.sm ∧ S.bp < S.am ∧ S.am < S.dp ∧ S.cm < S.dp ∧ S.bp < S.sp * S.A2 := by
-  have had : S.am < S.dp := by
-    rcases lt_or_gt_of_ne sp2 with h | h
-    · exact h
-    · exact absurd (S.q3456_of_lt hts h) hQ
-  have hcmam := S.cm_lt_am hts
-  have hcmd : S.cm < S.dp := hcmam.trans had
-  have hspA : S.sp * S.A2 = S.kp + S.sp * S.cm := S.sp_A2
-  have hbm := S.bm_pos; have hbp := S.bp_pos; have hkp := S.kp_pos
-  have hsp := S.sp_pos; have hsp1 := S.sp_lt; have htm := S.tm_pos
-  have hmm : S.bm * (1 - S.tm) = S.hm := S.bm_mul
-  have hamm : S.am * S.tm = S.hm := S.am_mul
-  -- (A^M3) holds in type 09
-  have hAM3 : S.hm < S.kp * S.tm + S.dm * (1 - S.sp * S.tm) := by
-    rw [S.dm_eq]
-    nlinarith [mul_pos hkp htm, mul_pos (mul_pos hbm htm) (sub_pos.2 hsp1)]
-  have hAM1 : S.cm < S.dp := hcmd
-  refine ⟨hts, ?_, had, hcmd, ?_⟩
-  · -- a- > b+
-    rcases lt_or_gt_of_ne sp1 with h | h
-    · exfalso
-      rcases lt_or_gt_of_ne sp3 with h3 | h3
-      · -- (II)
-        refine hAM ⟨hAM1, ?_, hAM3⟩
-        nlinarith [mul_lt_mul_of_pos_right (h.trans h3) htm, hspA]
-      · -- (III)
-        have h2 : S.sp * S.A2 ≤ S.am := by
-          by_contra hh
-          rw [not_le] at hh
-          refine hAM ⟨hAM1, ?_, hAM3⟩
-          nlinarith [mul_lt_mul_of_pos_right hh htm, hspA]
-        exact hT5 (S.t5_case_III hts hca hcb.le h.le h3 h2)
-    · exact h
-  · -- b+ < s+A2
-    rcases lt_or_gt_of_ne sp3 with h3 | h3
-    · exact h3
-    · exfalso
-      rcases lt_or_gt_of_ne sp1 with h | h
-      · have h2 : S.sp * S.A2 ≤ S.am := by
-          by_contra hh
-          rw [not_le] at hh
-          refine hAM ⟨hAM1, ?_, hAM3⟩
-          nlinarith [mul_lt_mul_of_pos_right hh htm, hspA]
-        exact hT5 (S.t5_case_III hts hca hcb.le h.le h3 h2)
-      · exact hT5 (S.t5_case_I hts hca hcb.le h h3)
-
 /-! ### Theorem 27.48: the rim comparisons and the contradiction of the two failures -/
 
 /-- 27.48, T1's rim: in the screen `(y, h- x + t- z)`, `m1+ = (0, h- t+ + t- h+)` lies inside the

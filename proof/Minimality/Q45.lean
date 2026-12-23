@@ -1,6 +1,6 @@
 module
 
-public import Mathlib
+public import MathlibSubset
 public import Minimality.DiagCross
 public import Minimality.RimCell
 public import Minimality.Slide

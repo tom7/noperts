@@ -1,7 +1,7 @@
 module
 
-public import Minimality.Type24CollarWire
-public import Minimality.Type24CollarI1T
+public import MathlibSubset
+public import Minimality.Type24TailHinge
 
 @[expose] public section
 
@@ -10,16 +10,13 @@ set_option maxHeartbeats 2000000
 
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.RimCell Minimality.Frame Minimality.CoverOB1 Minimality.CoverCell
-  Minimality.T24 Minimality.T24.TailCerts Minimality.T24.TailHinge Minimality.T24.CollarWire
-  Minimality.T24.CollarI1T Minimality.T24.CollarI1 Minimality.H24.SAT Minimality.T24.SAT
+  Minimality.T24 Minimality.T24.TailCerts Minimality.T24.TailHinge Minimality.H24.SAT Minimality.T24.SAT
   Minimality.Split Minimality.H21 Minimality.CoverOB1.K836Cell
 
 namespace Minimality.T24.ResidueRows
 
 /-- the hexagon `0 4 6 2 3 5` -/
 def c6 : ZMod 6 → Fin 7 := ![0, 4, 6, 2, 3, 5]
-
-theorem zmod6_cases : ∀ i : ZMod 6, i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 ∨ i = 5 := by decide
 
 /-- The metric-free facts on the frame points `Y = frameY x 1 0 2 6` of a type-24 shape
 (all consequences of `S0xFac 9 s0x_S24`, `hx3`, `s,t > 0`; each one is a tree lemma). -/

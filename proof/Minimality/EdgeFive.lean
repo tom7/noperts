@@ -1,6 +1,6 @@
 module
 
-public import Minimality.EdgeHDN
+public import Minimality.EdgeSlide
 
 @[expose] public section
 

@@ -1,10 +1,7 @@
 module
 
-public import Minimality.A20OrbitMirror
+public import MathlibSubset
 public import Minimality.A584
-public import Minimality.MidG0SeamT1B
-public import Minimality.GenericLeaves
-public import Minimality.SplitRows
 
 @[expose] public section
 

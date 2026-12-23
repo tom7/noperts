@@ -1,11 +1,9 @@
 module
 
+public import MathlibSubset
 public import Minimality.Type29.Chamber234
-public import Minimality.Type29.ChamberCapFive
+public import Minimality.Type29.ChamberBackup
 public import Minimality.Type29.ChamberCofactor
-public import Mathlib.Analysis.Convex.Caratheodory
-public import Mathlib.LinearAlgebra.Matrix.Nonsingular
-public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 
 @[expose] public section
 
@@ -266,57 +264,6 @@ theorem lexAny_of_chamber234CapFiveCover (N : NF29 x) (hOB : OB6 x)
   · exact close _ _ h.2.1 (hRow 6 2 (hz6 ▸ hF.2.1)) (hRow 6 5 (hz6 ▸ hF.2.2.2))
   · exact close _ _ h.2.2.1 (hRow 5 0 hF.2.1) (hRow 5 6 (hz6 ▸ hF.2.2.2))
   · exact close _ _ h.2.2.2 (hRow 5 2 hF.2.1) hzero
-
-/-- Omit Gram coefficients whose metric entries vanish. -/
-def eraseGramEntries (zeros : Finset (Fin 6)) (r : Fin 6 → ℝ) : Fin 6 → ℝ :=
-  fun j => if j ∈ zeros then 0 else r j
-
-/-- Replay a conic combination against the obtuse signs and prescribed
-zero entries in the corner Gram matrix. -/
-theorem gramRows_false_with_zeros {ι : Type*} [Fintype ι] (N : NF29 x) (hOB : OB6 x)
-    (left right : ι → Fin 7) (ray : ι → Fin 3 → ℝ) (weight : ι → ℝ)
-    (hw : ∀ i, 0 ≤ weight i)
-    (zeros : Finset (Fin 6)) (hz : ∀ j ∈ zeros, gram x j = 0)
-    (hsign : StrictGramSigns (eraseGramEntries zeros
-      (∑ i, weight i • chamberGramRow (scaledEdge N (left i) (right i)) (ray i))))
-    (hdepth : ∀ i, 0 ≤ ⟪x (left i) - x (right i), chamberCornerVector x (ray i)⟫) :
-    False := by
-  let r := fun i => chamberGramRow (scaledEdge N (left i) (right i)) (ray i)
-  have hrow (i : ι) : 0 ≤ rowEval x (r i) := by
-    change 0 ≤ rowEval x (chamberGramRow (scaledEdge N (left i) (right i)) (ray i))
-    rw [rowEval_gramRow, scaledEdge_vec, real_inner_smul_left]
-    exact mul_nonneg (sub_pos.mpr N.hst).le (hdepth i)
-  have hs : rowEval x (∑ i, weight i • r i) = ∑ i, weight i * rowEval x (r i) := by
-    calc
-      _ = ∑ j, ∑ i, weight i * r i j * gram x j := by
-        simp only [rowEval, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Finset.sum_mul]
-      _ = _ := by rw [Finset.sum_comm]; simp only [rowEval, Finset.mul_sum, mul_assoc]
-  have he (v : Fin 6 → ℝ) : rowEval x (eraseGramEntries zeros v) = rowEval x v := by
-    apply Finset.sum_congr rfl
-    intro j _
-    by_cases hj : j ∈ zeros
-    · simp [eraseGramEntries, hj, hz j hj]
-    · simp [eraseGramEntries, hj]
-  have hn := rowEval_neg N hOB _ hsign
-  rw [he] at hn
-  change rowEval x (∑ i, weight i • r i) < 0 at hn
-  rw [hs] at hn
-  exact (not_lt_of_ge (Finset.sum_nonneg fun i _ => mul_nonneg (hw i) (hrow i))) hn
-
-/-- Replay a finite conic combination against the weak obtuse signs. -/
-theorem gramRows_false {ι : Type*} [Fintype ι] (N : NF29 x) (hOB : OB6 x)
-    (left right : ι → Fin 7) (ray : ι → Fin 3 → ℝ) (weight : ι → ℝ)
-    (hw : ∀ i, 0 ≤ weight i)
-    (hsign : StrictGramSigns
-      (∑ i, weight i • chamberGramRow (scaledEdge N (left i) (right i)) (ray i)))
-    (hdepth : ∀ i, 0 ≤ ⟪x (left i) - x (right i), chamberCornerVector x (ray i)⟫) :
-    False := by
-  have he (r : Fin 6 → ℝ) : eraseGramEntries ∅ r = r := by
-    funext j
-    simp [eraseGramEntries]
-  apply gramRows_false_with_zeros N hOB left right ray weight hw ∅ (by simp) _ hdepth
-  rw [he]
-  exact hsign
 
 end Chamber234Cert
 

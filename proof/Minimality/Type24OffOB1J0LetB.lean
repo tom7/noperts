@@ -507,9 +507,9 @@ theorem j0lb_f6nC {P α β γ s t nA nC : ℝ}
   linear_combination (-(s + t - 1)) * e2 + (-α) * h1
 
 set_option maxHeartbeats 4000000 in
-theorem j0lb_vfacets (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
+theorem j0ld_vfacets (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hm : 0 < s + t - 1)
-    (hs1 : 1 < s) (hn2 : a131nC2 x s ≤ 0)
+    (hf2 : vmC x * vmGa x * (1 - s) + vmB x * a131nC2 x s < 0)
     (hc0 : (oblX6 x 4 - 1) * vmB x < vmC x * (s * oblX6 x 4 + t * oblX6 x 5 - oblX6 x 4))
     (hb1 : oblX2 x 4 * vmB x < vmC x * (s * oblX2 x 4 + t * oblX2 x 5 - oblX2 x 4))
     (ha5 : oblX0 x 4 * vmB x < vmC x * ((s - 1) * (oblX0 x 4 - 1) + t * (oblX0 x 5 - 1)))
@@ -578,7 +578,7 @@ theorem j0lb_vfacets (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
       linear_combination vmC x * vmGa x * hB' + vmB x * hh
     have : vmGa x * (vmC x * (F.f 2 (x 3) - F.f 2 (x 4)) + vmB x * (F.f 2 (x 6) - F.f 2 (x 4))) < 0 := by
       rw [key]
-      exact mul_neg_of_pos_of_neg hP (by nlinarith [mul_pos hC hga, mul_nonneg hB.le (neg_nonneg.2 hn2)])
+      exact mul_neg_of_pos_of_neg hP hf2
     by_contra hn
     push Not at hn
     nlinarith [mul_nonneg hga.le hn]
@@ -716,7 +716,10 @@ theorem a131_VBCm_4rim (F : S0xFac 9 s0x_S24 x) (hRA : J64RA64w x) {s t : ℝ}
     (hf6 : -a131nC6 x s t * vmB x < vmC x * (s + t - 1) * vmGa x) : Gen.LexAny F := by
   have hm0 : 0 < s + t - 1 := by linarith
   obtain ⟨g0, g1, g2, g3, g4, g5, g6, g7, g8⟩ :=
-    j0lb_vfacets F hRA hd hm0 hs1 hn2 hc0 hb1 ha5 hf6
+    j0ld_vfacets F hRA hd hm0 (by
+      obtain ⟨_, hB, hC⟩ := vm_ABC_pos F
+      have hga := vm_gamma_pos F ⟨hRA.1, hRA.2.1⟩ hRA.2.2 hd
+      nlinarith [mul_pos hC hga, mul_nonneg hB.le (neg_nonneg.2 hn2)]) hc0 hb1 ha5 hf6
   obtain ⟨l52, l53, l36⟩ := j0lb_vlex F hRA hd ht1 hbe
   refine lexAny_of_view F j0lbLV (j0lbFrV x) j0lbRimV ({6, 7} : Finset (Fin 9))
     ({0, 1, 2, 3, 4, 5, 8} : Finset (Fin 9))

@@ -1,7 +1,6 @@
 module
 
 public import Minimality.TriShadow2
-public import Minimality.TriShadowChord
 
 @[expose] public section
 

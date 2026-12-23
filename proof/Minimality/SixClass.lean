@@ -1,5 +1,6 @@
 module
 
+public import Minimality.OctahedronAll
 public import Minimality.SixGale
 
 @[expose] public section

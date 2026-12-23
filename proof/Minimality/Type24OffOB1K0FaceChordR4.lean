@@ -149,7 +149,7 @@ theorem k0fcR4_L4 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x
     have ha := F.neg 6 4 (by decide)
     have hb := F.neg 6 0 (by decide)
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg (neg_nonneg.mpr ha.le) (sub_nonneg.mpr hc), mul_pos hp (neg_pos.mpr hb)]
+    nlinarith only [this, mul_nonneg (neg_nonneg.mpr ha.le) (sub_nonneg.mpr hc), mul_pos hp (neg_pos.mpr hb)]
   have hφ := F.neg 4 3 (by decide)
   have hf5 : F.f 4 (x 5) = q * F.f 4 (x 3) := by
     have := k0fc_f_lin F 4 5 p q 0 hx5'
@@ -200,7 +200,7 @@ theorem k0fcR4_L4 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x
       have hp3 : 1 < p := lt_of_le_of_ne hc' (Ne.symm hp1)
       have := hU hp3
       nlinarith
-    nlinarith
+    nlinarith only [hmα, hp2]
   refine ⟨u, 4, inferInstance, k0r4l_rim, 3, 2, det3 (x 0 - x 4) (x 3 - x 4) (x 6 - x 4), ?_, by decide,
     by decide, by decide, hD, ?_, ?_, ?_, ?_, ?_, by decide, ?_, ?_⟩
   · rw [hu, inner_add_right, real_inner_smul_right, hN0, hN6]; simp
@@ -209,12 +209,12 @@ theorem k0fcR4_L4 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x
       first
       | exact absurd rfl h1'
       | exact absurd (by decide) h2'
-      | (refine key _ _ _ ?_; simp [k0r4l_rim, k0fc_cA, k0fc_cB, k0fc_cC]; first | linarith | nlinarith)
+      | (refine key _ _ _ ?_; simp [k0r4l_rim, k0fc_cA, k0fc_cB, k0fc_cC]; first | linarith | nlinarith only [hmq, hq0, hq1])
   · intro q' hqS hqr i
     have h12 : q' = 1 ∨ q' = 2 := k0r4l_cases q' hqS hqr
     rcases h12 with rfl | rfl <;>
       rcases k0fc_zcases4 i with rfl | rfl | rfl | rfl <;>
-      (refine key _ _ _ ?_; simp [k0r4l_rim, k0fc_cA, k0fc_cB, k0fc_cC]; first | linarith | nlinarith)
+      (refine key _ _ _ ?_; simp [k0r4l_rim, k0fc_cA, k0fc_cB, k0fc_cC]; first | linarith | nlinarith only [hb1, hb2, hm])
   · intro q' hqS hqr
     have h4 : q' = 4 := k0r4l_cases4 q' hqS hqr
     subst h4
@@ -242,7 +242,7 @@ theorem k0fcR4_L4 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h3 : K0Orth3 x
     rcases k0fc_zcases4 m' with rfl | rfl | rfl | rfl
     · exact absurd (by decide) hmS
     · show F.f 4 (x 3) < F.f 4 (x 5)
-      rw [hf5]; nlinarith [mul_neg_of_pos_of_neg hq1 hφ]
+      rw [hf5]; nlinarith only [mul_neg_of_pos_of_neg hq1 hφ]
     · exact absurd rfl hmw
     · exact absurd (by decide) hmS
   · left
