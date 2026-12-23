@@ -18,6 +18,11 @@ Lean entry point: [`proof/ChippedM18.lean`](proof/ChippedM18.lean).
 
 ![The Chipped M18, still confident despite damage](web/chipped-m18.gif)
 
+You may be looking at that wondering: Where are the acute dihedral
+angles? The orange pieces are not triangles that end at a single 
+point with the blue and red faces. A tiny part of the red faces are
+cut off too, making them quads. See the edge info below.
+
 Here is an exact [STL file](web/chipped-m18.stl) (in the integer coordinates
 below).
 
