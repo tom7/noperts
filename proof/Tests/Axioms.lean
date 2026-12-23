@@ -1354,10 +1354,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.A1.a1_e25_small
 #assert_standard_axioms Minimality.T24.A1.a1_e25_lt_small
 #assert_standard_axioms Minimality.T24.A1.a1_closed
-#assert_standard_axioms Minimality.T24.hole24R_of_hole24R1
-#assert_standard_axioms Minimality.T24.hole24R1_iff
-#assert_standard_axioms Minimality.T24.hole24_iff_core
-#assert_standard_axioms Minimality.T24.hole24R_reduce
 #assert_standard_axioms Minimality.T24.type24_rupert_or_hole
 #assert_standard_axioms Minimality.T24.A20.pencil236_decomp
 #assert_standard_axioms Minimality.T24.A20.w63_eq_smul_u07
@@ -1373,10 +1369,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.T24.A1.u07_z40_bound
 #assert_standard_axioms Minimality.T24.A1.u27_z26_bound
 #assert_standard_axioms Minimality.T24.A1.a1_closed
-#assert_standard_axioms Minimality.T24.hole24R_of_hole24R1
-#assert_standard_axioms Minimality.T24.hole24R1_iff
-#assert_standard_axioms Minimality.T24.hole24_iff_core
-#assert_standard_axioms Minimality.T24.hole24R_reduce
 #assert_standard_axioms Minimality.T24.type24_rupert_or_hole
 #assert_standard_axioms Minimality.T24.A20.pencil236_decomp
 #assert_standard_axioms Minimality.T24.A20.w63_eq_smul_u07

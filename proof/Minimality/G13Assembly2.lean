@@ -11,7 +11,7 @@ set_option linter.unusedSimpArgs false
 
 /-!
 # G13Assembly2: `ChainTailG13_leaf2` verbatim from `g13_generic` (view A, at `x` and mirror) and tie-stratum Props.
-`¬ IsRupert` comes from `CoreRestDomain` (`CarvedOut`'s first disjunct).
+`¬ IsRupert` comes from `CoreRestDomain` (its last conjunct).
 -/
 
 namespace Minimality.G13Assembly2

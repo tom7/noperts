@@ -77,7 +77,7 @@ theorem offWall_of_brackets {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC :
 /-- **A `Hole24` point off `OB1` lies on `OffWall`** (`a4 ≥ 1`, `a5 ≥ 1`). -/
 theorem offWall_of_hole24 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F)
     (hO : ¬ H24K.SAT.OB1 x) : Reg.OffWall x := by
-  obtain ⟨h1, h2, h3⟩ := resid24_frame_signs h.2.2.1 hO
-  exact ⟨hO, offWall_of_brackets F h.1.1 hO h1 h2 h3 (resid24_b1245 h.2.2.1 hO) h.1.2.2.2.1⟩
+  obtain ⟨h1, h2, h3⟩ := resid24_frame_signs h.2.1 hO
+  exact ⟨hO, offWall_of_brackets F h.1.1 hO h1 h2 h3 (resid24_b1245 h.2.1 hO) h.1.2.2.2.1⟩
 
 end Minimality.T24.OSpec

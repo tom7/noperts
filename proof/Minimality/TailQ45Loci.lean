@@ -26,12 +26,10 @@ open Finset Minimality Minimality.H21 Minimality.T24 Minimality.T24.SAT Minimali
 
 /-! ### 1. Extracting `Q45Special'` from `CoreRestDomain` + `Q45HalfPred` -/
 
-/-- On `CoreRestDomain` inside `Q45HalfPred`, `Hole24.Region24` forces `Q45.Q45Special' F`. -/
+/-- On `CoreRestDomain` inside `Q45HalfPred`, `Q45.Q45Special' F` holds (last conjunct of `Hole24`). -/
 theorem q45Special_of_core {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
-    (hdom : CoreRestDomain x F s t) (hq : Q45HalfPred F) : Q45Special' F := by
-  rcases hdom.2.1.2.2.2 with ⟨_, hsp⟩ | ⟨hnq, _⟩
-  · exact hsp
-  · exact absurd hq hnq
+    (hdom : CoreRestDomain x F s t) (hq : Q45HalfPred F) : Q45Special' F :=
+  hdom.2.1.2.2 hq
 
 /-! ### 2. Named locus `Prop`s for every special-position locus of `Q45Special'` -/
 

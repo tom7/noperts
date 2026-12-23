@@ -803,11 +803,11 @@ theorem g13TieC_core (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain 
 
 theorem g13TieC_proof : Minimality.G13Tie.G13TieC := by
   intro x F s t hh hb _
-  exact g13TieC_core F hh.1 (fun h => hh.1.2.2.2.2.2.2.2 (Or.inl h)) hb
+  exact g13TieC_core F hh.1 (fun h => hh.1.2.2.2.2.2.2.2 h) hb
 
 theorem g13TieC'_proof : Minimality.G13Tie.G13TieC' := by
   intro x F s t hh hb _
-  have hR : ¬ IsRupert (univ.image x) := fun h => hh.1.2.2.2.2.2.2.2 (Or.inl h)
+  have hR : ¬ IsRupert (univ.image x) := fun h => hh.1.2.2.2.2.2.2.2 h
   have hCRm := coreRest_mirror hh.1 hR
   exact g13TieC_core (sym24 F) hCRm (fun h => hR (isRupert_of_comp_pi24 h)) hb
 

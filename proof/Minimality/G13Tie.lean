@@ -104,7 +104,7 @@ theorem chainTailG13_leaf2_of_props2
     (hC : G13TieC) (hC' : G13TieC') (hL : G13TieB1L) (hR' : G13TieB1R) : ChainTailG13_leaf2 := by
   intro x F s t hCR hFC hS hCb hg1 hg2 hg3 hg4 hBox h012 h012' h126
   have hh0 : G13Hyp x F s t := ⟨hCR, hFC, hS, hCb, hg1, hg2, hg3, hg4, hBox, h012, h012', h126⟩
-  have hR : ¬ IsRupert (univ.image x) := fun h => hCR.2.2.2.2.2.2.2 (Or.inl h)
+  have hR : ¬ IsRupert (univ.image x) := fun h => hCR.2.2.2.2.2.2.2 h
   have hCRm := coreRest_mirror hCR hR
   have fx : G13b1 x F → False := fun hb => by
     have hc : 1 < Yf x 4 2 := by

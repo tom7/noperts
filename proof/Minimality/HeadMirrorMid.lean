@@ -72,12 +72,10 @@ noncomputable def facAff532 {x : Fin 7 → ℝ³} (G : S0xFac 9 s0x_S24 x) (t : 
 /-- The mirror of a type-24 solid is Rupert or lies in `Hole24` (at some facet data). -/
 theorem mirror_or_hole {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     IsRupert (univ.image (x ∘ pi24)) ∨ ∃ G : S0xFac 9 s0x_S24 (x ∘ pi24), Hole24 (x ∘ pi24) G := by
-  have hsol : (interior (convexHull ℝ ((univ.image (x ∘ pi24) : Finset ℝ³) : Set ℝ³))).Nonempty := by
-    rw [image_comp_pi24]; exact solid_of_fac F
   have hh : ∀ t i, (i ∈ s0x_S24 t → facAff532 (sym24 F) t ((x ∘ pi24) i) = 0) ∧
       (i ∉ s0x_S24 t → facAff532 (sym24 F) t ((x ∘ pi24) i) < 0) :=
     fun t i => ⟨fun hi => (sym24 F).zero t i hi, fun hi => (sym24 F).neg t i hi⟩
-  rcases type24_rupert_or_hole hsol (facAff532 (sym24 F) 0) (facAff532 (sym24 F) 1) (facAff532 (sym24 F) 5)
+  rcases type24_rupert_or_hole (facAff532 (sym24 F) 0) (facAff532 (sym24 F) 1) (facAff532 (sym24 F) 5)
     (facAff532 (sym24 F) 7) (facAff532 (sym24 F) 4) (facAff532 (sym24 F) 2) (facAff532 (sym24 F) 3) (facAff532 (sym24 F) 6)
     (facAff532 (sym24 F) 8) (hh 0) (hh 1) (hh 5) (hh 7) (hh 4) (hh 2) (hh 3) (hh 6) (hh 8) with hR | ⟨_, hH⟩
   · exact Or.inl hR
@@ -98,20 +96,9 @@ theorem head_mirror_middle (hSeam : OpenSeven.SeamT1GeNeg') {x : Fin 7 → ℝ³
   · exact Minimality.T24.Kenobi.isRupert_of_LCTriAny G hL
   by_cases hF : Gen.FreeAny (x ∘ pi24)
   · exact Gen.freeAny_isRupert hF
-  have hC : CbarIn (x ∘ pi24) := hG.1.1
-  have hGo := Minimality.T24.ChamberAssembly.frameGram_offdiag_nonpos_of_OB1 hO'
-  by_cases hCarved : CarvedOut (x ∘ pi24) G t s
-  · rcases hCarved with hRup | hT | hCollar | hMoat
-    · exact hRup
-    · exact Minimality.T24.TailRegion.tail_region_rupert G hC ht hs hx3'
-        hT.1 hT.2.1 hT.2.2.1 hT.2.2.2.1 hT.2.2.2.2.1 hT.2.2.2.2.2.1 hT.2.2.2.2.2.2 hGo
-    · exact Minimality.T24.CollarFinal.collar_cover_final_v G hC ht hs hx3'
-        hCollar.1 hCollar.2.1 hCollar.2.2.1 hCollar.2.2.2.1 hGo
-        hCollar.2.2.2.2.1 hCollar.2.2.2.2.2.1 hCollar.2.2.2.2.2.2
-    · exact Minimality.T24.Moat.moat_rupert G hC ht hs hx3' hMoat.1
-        hMoat.2.1 hMoat.2.2.1 hMoat.2.2.2.1 hMoat.2.2.2.2.1 hMoat.2.2.2.2.2.1
-        hMoat.2.2.2.2.2.2 hGo
-  · have hdom' : CoreRestDomain (x ∘ pi24) G t s := ⟨hO', hG, hL, hF, ht, hs, hx3', hCarved⟩
+  by_cases hRup : IsRupert (univ.image (x ∘ pi24))
+  · exact hRup
+  · have hdom' : CoreRestDomain (x ∘ pi24) G t s := ⟨hO', hG, hL, hF, ht, hs, hx3', hRup⟩
     have h1 := hSeam
     exact Minimality.MidG0SeamT1B.middle_rupert_8 (x := x ∘ pi24) (F := G) (s := t) (t := s)
       ⟨hdom', hb⟩ hg (Minimality.HeadOpen.midR6_of_T1'

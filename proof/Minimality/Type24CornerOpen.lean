@@ -51,12 +51,12 @@ def DiagGram (x : Fin 7 → ℝ³) : Prop :=
 def CoreRestDomain (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop :=
   OB1 x ∧ Hole24 x F ∧ ¬ LCTriAny F ∧ ¬ Gen.FreeAny x ∧
   0 < s ∧ 0 < t ∧ x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0) ∧
-  ¬ CarvedOut x F s t
+  ¬ IsRupert (univ.image x)
 
 /-! ### Satisfiability / Non-vacuity Checks -/
 
 /-- Non-vacuity of the `CoreRest` geometric/chamber hypotheses (`OB1`, `CbarIn`, Lemma-M
-`s, t > 0`, `¬ CarvedOut`, and non-degenerate `frameE`) on BOTH a diagonal `frameGram` (`DiagGram`)
+`s, t > 0`, and non-degenerate `frameE`) on BOTH a diagonal `frameGram` (`DiagGram`)
 and a non-diagonal `OB1` `frameGram` (`¬ DiagGram`). -/
 example :
     let Y : Fin 7 → Fin 3 → ℝ :=

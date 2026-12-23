@@ -31,7 +31,7 @@ theorem resW_dispatch_all28 {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H
     (hR : Q45ResWAll28 F) : IsRupert (univ.image x) ∨ Q45ResWG28 F := by
   have hR26 : Q45ResWAll26 F := all27_q45_to_all26 (all28_q45_to_all27 hR)
   have hR12 := all26_q45_to_all12 hR26
-  obtain ⟨b1, b2, b3⟩ := resid24_frame_signs h.2.2.1 hO
+  obtain ⟨b1, b2, b3⟩ := resid24_frame_signs h.2.1 hO
   rcases resW_dispatch_all26 h hO hR26 with hr | ⟨s, t, hs, ht, hst, hd, hp⟩
   · exact Or.inl hr
   · refine Or.inr ⟨s, t, hs, ht, hst, hd, ?_⟩

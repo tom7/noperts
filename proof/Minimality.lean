@@ -593,8 +593,8 @@ Where the hard types are closed (each proof is complete; the notes named are in 
 * Type 16: one sign-matrix SAT core (`Minimality.H16.SAT.core16One`), and by hand the solids it leaves out
   (the Slide Lemma and split leaves, `Minimality.H16.SAT.isRupert_PL_le`).
 * Type 21: the sign-matrix SAT route.
-* Type 24 (12-18): `not_type24_closed`; `Minimality.T24.Hole24` is closed through
-  `Minimality.OpenFiftySeven.not_hole24_of_open57` and the chain of `type24_open58small`, ending in
+* Type 24 (12-18): `not_type24_closed`; `Minimality.T24.Hole24` is closed off `OB1` by
+  `T24.ChamberAssembly.open24Rupert_of_coreRest` and on `OB1` by the chain of `type24_coreRest`, ending in
   `Minimality.LeafB.Final.leafBRestP1T_proof'` (notes LEAF-B-OUTLINE.md, TYPE24-CASE-STUDY.md).
 * Type 29 (12-21): classes K2, K3, K4 and the class boundaries by the SAT route and the Slide Lemma;
   class K1 on the obtuse corner `OB6` by the flat assembly `Minimality.H29.type29_K1_OB6_false`
@@ -860,8 +860,9 @@ theorem byThm5Faces {x : Fin 7 → ℝ³} (hx : Function.Injective x)
   · push Not at hex
     exact rest (fun f hf => by simpa [Set.not_nonempty_iff_eq_empty] using hex f hf)
 
-/-- v59 (`Minimality.A8.Open58Small`) from the v66 leaves (`Wire60.open58Small_of_wire_boxfree`, `B17Asm`, `Axis24`). -/
-private theorem type24_open58small : Minimality.A8.Open58Small := by
+/-- `CoreRest` (every `OB1` hole point outside `LCTriAny` and `Gen.FreeAny` is Rupert) from the leaves
+(`Wire60.coreRest_of_wire`, `B17Asm`, `Axis24`). -/
+private theorem type24_coreRest : Minimality.T24.ChamberAssembly.CoreRest := by
   have hZ2 := Minimality.A96.z2Nonpos
   have hP1 := Minimality.A76.leafBRestP1_of Minimality.LeafB.Final.leafBRestP1T_proof'
   have hRR := Minimality.A75.resRefl_of (Minimality.A87.resRefl2_of (Minimality.A91.resRefl3_of' (Minimality.A90.resRefl4_of (Minimality.A92.resRefl5_of (Minimality.A101.resRefl6_of (Minimality.A113L.resRefl7_of (Minimality.A114L.resRefl8_of Minimality.A114n.resRefl9_closed)))) hZ2)))
@@ -933,24 +934,16 @@ private theorem type24_open58small : Minimality.A8.Open58Small := by
   have h6 := fun x F s t => Minimality.ResS37.resS37_of (hS37 x F s t)
   have h3 := fun x F s t => Minimality.B17Bridge.resGt_of_open38 (h38 x F s t)
   have h4 := fun x F s t => Minimality.B17Bridge.resLt_of_open38 (h38 x F s t)
-  exact Minimality.Wire60.open58Small_of_wire_boxfree (Minimality.Tie236.tie236W_of Minimality.ExcWProof.excW_closed
+  exact Minimality.Wire60.coreRest_of_wire (Minimality.Tie236.tie236W_of Minimality.ExcWProof.excW_closed
       (Minimality.WallEdges.wallN2Rest_of_edges hW2) (Minimality.WallEdges.wallN4Rest_of_edges hW4)) hR
     (Minimality.B17Asm.strictNoT246_of_b17 h1 h2 h3 h4 Minimality.ResS36.resS36_closed h6)
     (Minimality.B17Asm.strictT246Bad_of_b17 h1 h2 h3 h4 Minimality.ResS36.resS36_closed h6)
     Minimality.LeafE.c2ResK0R_closed hTie hRem
     Minimality.Axis24.rgt1Empty_mixRB hML hTT
 
-/-- The five pieces of the 7-letter `LCTriAny` chain, from `type24_open58small` (`A8.type24_open_of_open58NoG11b`).
-With it, `Minimality.OpenFiftySeven.not_hole24_of_open57` closes the type-24 hole. -/
-private theorem type24_open :
-    Minimality.ChainTails6.ChainTailG10DU_leaf2 ∧ Minimality.ChainTails12.ChainTailG11b_rem7 ∧
-      (Minimality.ChainTails9.ChainTailG12_12a_rem6 ∧ Minimality.ChainTails9.ChainTailG12_12b_rem4) ∧
-      Minimality.ChainTails6.ChainTailG13_leaf2 :=
-  Minimality.A8.type24_open_of_open58NoG11b (Minimality.A8.open58NoG11b_iff_small.mpr type24_open58small)
-
 /-- **Type 24 is closed** (12-18): no 7-point Nopert realizes the faces of type 24 (general and special
 positions).  SAT + region lemmas leave `Minimality.T24.Hole24` (`T24.type24_rupert_or_hole`), which
-`OpenFiftySeven.not_hole24_of_open57` closes from `type24_open`; its last leaf is leaf b
+`type24_coreRest` closes (off `OB1`: `T24.ChamberAssembly.open24Rupert_of_coreRest`); its last leaf is leaf b
 (`LeafB.Final.leafBRestP1T_proof'`).  Separate from the case split so that its axioms can be checked
 (`Tests/Axioms.lean`). -/
 theorem not_type24_closed {x : Fin 7 → ℝ³}
@@ -965,10 +958,11 @@ theorem not_type24_closed {x : Fin 7 → ℝ³}
   obtain ⟨fG, hfG⟩ := hR {0, 3, 4, 5} (by decide)
   obtain ⟨fH, hfH⟩ := hR {2, 3, 5} (by decide)
   obtain ⟨fI, hfI⟩ := hR {3, 4, 6} (by decide)
-  rcases Minimality.T24.type24_rupert_or_hole hN.interior_nonempty fA fB fC fD fE fF fG fH fI hfA hfB hfC hfD hfE
+  rcases Minimality.T24.type24_rupert_or_hole fA fB fC fD fE fF fG fH fI hfA hfB hfC hfD hfE
       hfF hfG hfH hfI with hRup | ⟨_, hHole⟩
   · exact hN.2 hRup
-  · exact Minimality.OpenFiftySeven.not_hole24_of_open57 type24_open hN hHole
+  · exact Minimality.T24.Stmt.main_of_open24Rupert
+      (Minimality.T24.ChamberAssembly.open24Rupert_of_coreRest type24_coreRest) hN hHole
 
 /-- **Type 08 is closed**: no 7-point Nopert realizes the faces of type 08 (general and special positions).
 Separate from the case split so that its axioms can be checked (`Tests/Axioms.lean`). -/

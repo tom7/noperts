@@ -385,4 +385,18 @@ theorem open58Small_of_wire_boxfree (hT : Tie236W (fun _ _ => True)) (hR : Res23
     (res_mono (fun _ _ _ => trivial) hR) hSN hSB hK0 hTie (crownNS_rem2_iff.2 hRem) (crownNS_mixR_iff.2 hMR)
     (crownNS_mixL_iff.2 hML) (crownNS_tt_iff.2 hTT)
 
+/-- **The type-24 root without the box split of `q, r ≤ 1`**: `CoreRest` from the two Cell-1 leaves and the crown
+leaves.  The crown leaves give `r ≤ 1`, hence (at the mirror) `q ≤ 1` (`A11.coreRest_qr_le`), and `cell1_of` closes. -/
+theorem coreRest_of_wire (hT : Tie236W (fun _ _ => True)) (hR : Res236W (fun _ _ => True))
+    (hSN : CrownStrictNoT246) (hSB : CrownStrictT246Bad)
+    (hK0 : C2K0.C2ResK0R) (hTie : A11.C2ResTie) (hRem : A8.P10Rem2Small) (hMR : RGt1Empty MixRB)
+    (hML : RGt1Empty MixB) (hTT : RGt1Empty TTB) : T24.ChamberAssembly.CoreRest := by
+  intro x F hO hH hL hF s t hs ht hx3 hnR
+  have hCR : CoreRestDomain x F s t := ⟨hO, hH, hL, hF, hs, ht, hx3, hnR⟩
+  have hE := empty_of_strict_nonstrict (strict_of_noF5 (noF5_of hSN hSB))
+    (nonstrict_of hK0 hTie (crownNS_rem2_iff.2 hRem) (crownNS_mixR_iff.2 hMR) (crownNS_mixL_iff.2 hML)
+      (crownNS_tt_iff.2 hTT))
+  obtain ⟨hq, hr⟩ := A11.coreRest_qr_le hE hCR
+  exact (cell1_of _ hT hR hCR trivial hq hr).elim
+
 end Minimality.Wire60

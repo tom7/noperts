@@ -757,13 +757,13 @@ theorem g13TieB1L_of_open4 (h : G13TieB1L_open4) : Minimality.G13Tie.G13TieB1L :
   intro x F s t hh hbox hH ht
   by_cases hc : B1LCorner4 x F
   · exact h x F s t hh hbox hH ht hc
-  · exact (hh.1.2.2.2.2.2.2.2 (Or.inl (b1l_closed4 F hh.1 hbox hc))).elim
+  · exact (hh.1.2.2.2.2.2.2.2 ((b1l_closed4 F hh.1 hbox hc))).elim
 
 theorem g13TieB1R_of_open4 (h : G13TieB1R_open4) : Minimality.G13Tie.G13TieB1R := by
   intro x F s t hh hbox hH ht
   by_cases hc : B1LCorner4 (x ∘ pi24) (sym24 F)
   · exact h x F s t hh hbox hH ht hc
-  · have hR : ¬ IsRupert (univ.image x) := fun h => hh.1.2.2.2.2.2.2.2 (Or.inl h)
+  · have hR : ¬ IsRupert (univ.image x) := fun h => hh.1.2.2.2.2.2.2.2 h
     exact (hR (isRupert_of_comp_pi24 (b1l_closed4 (sym24 F) (coreRest_mirror hh.1 hR) hbox hc))).elim
 
 /-- **Assembly 8.**  `ChainTailG13_leaf2` from the two A380 corner Props. -/
@@ -772,9 +772,9 @@ theorem chainTailG13_leaf2_of_props8 (hL : G13TieB1L_open4) (hR : G13TieB1R_open
   refine chainTailG13_leaf2_of_props2 ?_ ?_ g13TieC_proof g13TieC'_proof (g13TieB1L_of_open4 hL)
     (g13TieB1R_of_open4 hR)
   · intro x F s t hh hb _
-    exact g13Props_of_b1 F hh.1 (fun h => hh.1.2.2.2.2.2.2.2 (Or.inl h)) hb
+    exact g13Props_of_b1 F hh.1 (fun h => hh.1.2.2.2.2.2.2.2 h) hb
   · intro x F s t hh hb _
-    have hR : ¬ IsRupert (univ.image x) := fun h => hh.1.2.2.2.2.2.2.2 (Or.inl h)
+    have hR : ¬ IsRupert (univ.image x) := fun h => hh.1.2.2.2.2.2.2.2 h
     exact g13Props_of_b1 (sym24 F) (coreRest_mirror hh.1 hR)
       (fun h => hR (isRupert_of_comp_pi24 h)) hb
 

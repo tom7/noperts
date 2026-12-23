@@ -60,12 +60,10 @@ def OffBandSeamTie : Prop :=
 theorem mirror_or_hole' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     IsRupert (univ.image (x ∘ pi24)) ∨
       ∃ G : S0xFac 9 s0x_S24 (x ∘ pi24), (∀ t y, G.f t y = F.f (sig24 t) y) ∧ Hole24 (x ∘ pi24) G := by
-  have hsol : (interior (convexHull ℝ ((univ.image (x ∘ pi24) : Finset ℝ³) : Set ℝ³))).Nonempty := by
-    rw [image_comp_pi24]; exact solid_of_fac F
   have hh : ∀ t i, (i ∈ s0x_S24 t → facAff532 (sym24 F) t ((x ∘ pi24) i) = 0) ∧
       (i ∉ s0x_S24 t → facAff532 (sym24 F) t ((x ∘ pi24) i) < 0) :=
     fun t i => ⟨fun hi => (sym24 F).zero t i hi, fun hi => (sym24 F).neg t i hi⟩
-  rcases type24_rupert_or_hole hsol (facAff532 (sym24 F) 0) (facAff532 (sym24 F) 1) (facAff532 (sym24 F) 5)
+  rcases type24_rupert_or_hole (facAff532 (sym24 F) 0) (facAff532 (sym24 F) 1) (facAff532 (sym24 F) 5)
     (facAff532 (sym24 F) 7) (facAff532 (sym24 F) 4) (facAff532 (sym24 F) 2) (facAff532 (sym24 F) 3) (facAff532 (sym24 F) 6)
     (facAff532 (sym24 F) 8) (hh 0) (hh 1) (hh 5) (hh 7) (hh 4) (hh 2) (hh 3) (hh 6) (hh 8) with hR | ⟨_, hH⟩
   · exact Or.inl hR
@@ -86,21 +84,9 @@ theorem mirror_dom' {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
   · exact Or.inl (isRupert_of_comp_pi24 (Minimality.T24.Kenobi.isRupert_of_LCTriAny G hL))
   by_cases hF : Gen.FreeAny (x ∘ pi24)
   · exact Or.inl (isRupert_of_comp_pi24 (Gen.freeAny_isRupert hF))
-  have hC : CbarIn (x ∘ pi24) := hG.1.1
-  have hGo := Minimality.T24.ChamberAssembly.frameGram_offdiag_nonpos_of_OB1 hO'
-  by_cases hCarved : CarvedOut (x ∘ pi24) G t s
-  · refine Or.inl (isRupert_of_comp_pi24 ?_)
-    rcases hCarved with hRup | hT | hCollar | hMoat
-    · exact hRup
-    · exact Minimality.T24.TailRegion.tail_region_rupert G hC ht hs hx3'
-        hT.1 hT.2.1 hT.2.2.1 hT.2.2.2.1 hT.2.2.2.2.1 hT.2.2.2.2.2.1 hT.2.2.2.2.2.2 hGo
-    · exact Minimality.T24.CollarFinal.collar_cover_final_v G hC ht hs hx3'
-        hCollar.1 hCollar.2.1 hCollar.2.2.1 hCollar.2.2.2.1 hGo
-        hCollar.2.2.2.2.1 hCollar.2.2.2.2.2.1 hCollar.2.2.2.2.2.2
-    · exact Minimality.T24.Moat.moat_rupert G hC ht hs hx3' hMoat.1
-        hMoat.2.1 hMoat.2.2.1 hMoat.2.2.2.1 hMoat.2.2.2.2.1 hMoat.2.2.2.2.2.1
-        hMoat.2.2.2.2.2.2 hGo
-  · exact Or.inr ⟨G, hGf, hO', hG, hL, hF, ht, hs, hx3', hCarved⟩
+  by_cases hRup : IsRupert (univ.image (x ∘ pi24))
+  · exact Or.inl (isRupert_of_comp_pi24 hRup)
+  · exact Or.inr ⟨G, hGf, hO', hG, hL, hF, ht, hs, hx3', hRup⟩
 
 /-- Mirror swaps `Lam2` and `LamD`. -/
 theorem lam_mirror {x : Fin 7 → ℝ³} (hdet : (frameE x 1 0 2 6).det ≠ 0) :

@@ -426,13 +426,13 @@ theorem open4_of_open5L (h : G13TieB1L_open5) : G13TieB1L_open4 := by
   intro x F s t hh hbox hH ht hc4
   by_cases hc : B1LCorner5 x F
   · exact h x F s t hh hbox hH ht hc
-  · exact (hh.1.2.2.2.2.2.2.2 (Or.inl (b1l_closed5 F hh.1 hbox hc))).elim
+  · exact (hh.1.2.2.2.2.2.2.2 ((b1l_closed5 F hh.1 hbox hc))).elim
 
 theorem open4_of_open5R (h : G13TieB1R_open5) : G13TieB1R_open4 := by
   intro x F s t hh hbox hH ht hc4
   by_cases hc : B1LCorner5 (x ∘ pi24) (sym24 F)
   · exact h x F s t hh hbox hH ht hc
-  · have hR : ¬ IsRupert (univ.image x) := fun h => hh.1.2.2.2.2.2.2.2 (Or.inl h)
+  · have hR : ¬ IsRupert (univ.image x) := fun h => hh.1.2.2.2.2.2.2.2 h
     exact (hR (isRupert_of_comp_pi24 (b1l_closed5 (sym24 F) (coreRest_mirror hh.1 hR) hbox hc))).elim
 
 /-- **Assembly 9.**  `ChainTailG13_leaf2` from the two A385 corner Props. -/

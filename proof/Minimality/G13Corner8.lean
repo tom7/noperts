@@ -242,13 +242,13 @@ theorem open7_of_open8L (h : G13TieB1L_open8) : G13TieB1L_open7 := by
   intro x F s t hh hbox hH ht hc7
   by_cases hc : B1LCorner8 x F
   · exact h x F s t hh hbox hH ht hc
-  · exact (hh.1.2.2.2.2.2.2.2 (Or.inl (b1l_closed8 F hh.1 hbox hc))).elim
+  · exact (hh.1.2.2.2.2.2.2.2 ((b1l_closed8 F hh.1 hbox hc))).elim
 
 theorem open7_of_open8R (h : G13TieB1R_open8) : G13TieB1R_open7 := by
   intro x F s t hh hbox hH ht hc7
   by_cases hc : B1LCorner8 (x ∘ pi24) (sym24 F)
   · exact h x F s t hh hbox hH ht hc
-  · have hR : ¬ IsRupert (univ.image x) := fun h => hh.1.2.2.2.2.2.2.2 (Or.inl h)
+  · have hR : ¬ IsRupert (univ.image x) := fun h => hh.1.2.2.2.2.2.2.2 h
     exact (hR (isRupert_of_comp_pi24
       (b1l_closed8 (sym24 F) (coreRest_mirror hh.1 hR) hbox hc))).elim
 

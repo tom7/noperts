@@ -83,7 +83,7 @@ theorem q45ResWAll_of_R2U {F : S0xFac 9 s0x_S24 x} (hO : ¬ H24K.SAT.OB1 x)
     (hr : Q45ResWR2U F) (hF : HoleFull x F) : Q45ResWAll F := by
   have hC : CbarIn x := hF.1.1
   have hL : ¬ Gen.LexAny F := hF.1.2.2.2.1
-  have hE : ¬ Gen.EdgePlaneAny x := hF.1.2.2.2.2.2.2
+  have hE : ¬ Gen.EdgePlaneAny x := hF.1.2.2.2.2.2
   have hR2V : Q45ResWR2V F :=
     ⟨hr, dwRA45_of_resQU hO b1 b2 b3 b4 ⟨hr.1.1, hr.2⟩ hF⟩
   have hR2W : Q45ResWR2W F :=

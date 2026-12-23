@@ -31,8 +31,8 @@ def G13MixL_res2 : Prop :=
 theorem g13MixL_open9_of_res2 (h : G13MixL_res2) : Minimality.G13Corner9Proof.G13MixL_open9 := by
   intro x F s t hh h1 h2 h3 h4 h5
   rcases h x F s t hh h1 h2 h3 h4 h5 with hL | hR
-  · exact hh.1.2.2.2.2.2.2.2 (Or.inl (Minimality.G13Corner7Proof.rupert_of_letterOK hh.1 hL))
-  · exact hh.1.2.2.2.2.2.2.2 (Or.inl (Minimality.G13Mix.rupert_of_letterEither F (by decide) (by decide)
+  · exact hh.1.2.2.2.2.2.2.2 ((Minimality.G13Corner7Proof.rupert_of_letterOK hh.1 hL))
+  · exact hh.1.2.2.2.2.2.2.2 ((Minimality.G13Mix.rupert_of_letterEither F (by decide) (by decide)
       (by decide) (Minimality.G13Letter635.letterEither_of_res hR)))
 
 /-- G13 tie-tie residue, second form: `LetterOK` (the V025 letter) at `x` or at the mirror, or `Res635` at `x` or at

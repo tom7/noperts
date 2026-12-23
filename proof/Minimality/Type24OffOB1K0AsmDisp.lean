@@ -96,7 +96,7 @@ theorem k0asm_chord64 (F : S0xFac 9 s0x_S24 x) (h : Hole24 x F) (hO : ¬ H24K.SA
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht0 : 0 < t) (hst : 1 < s + t)
     (hDK : k0DK x ≤ 0) (hcell : ¬ K0Cell64 F t) : Gen.LexAny F ∨ K0AsmRest x s t := by
   obtain ⟨-, h4, h5⟩ := offWall_of_hole24 h hO
-  obtain ⟨hB1, -, hB3⟩ := resid24_frame_signs h.2.2.1 hO
+  obtain ⟨hB1, -, hB3⟩ := resid24_frame_signs h.2.1 hO
   have hΔ : 0 ≤ Delta24 x := h.1.1.2.2.2
   rcases lt_trichotomy t 1 with ht | ht | ht
   · exact k0asm_chord64_lt F hkJ hc hRA hdec hs ht0 hst hDK hB3 h4 hΔ ht

@@ -69,8 +69,8 @@ def Q45ResWG26 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
 lies in `Q45ResWG26` (no `ResWallZ`, `ResBs1`, `ResCt1`). -/
 theorem resW_dispatch_all26 {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.OB1 x)
     (hR : Q45ResWAll26 F) : IsRupert (univ.image x) ∨ Q45ResWG26 F := by
-  obtain ⟨b1, b2, b3⟩ := resid24_frame_signs h.2.2.1 hO
-  have b4 := resid24_b1245 h.2.2.1 hO
+  obtain ⟨b1, b2, b3⟩ := resid24_frame_signs h.2.1 hO
+  have b4 := resid24_b1245 h.2.1 hO
   obtain ⟨-, h4, h5⟩ := offWall_of_hole24 h hO
   have hF := holeFull_of_hole24 h
   rcases q45_resF F h4 h5 with hL | hA | hRu | ⟨s, t, hs, ht, hst, hd, hr⟩

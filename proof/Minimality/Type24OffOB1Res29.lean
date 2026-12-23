@@ -61,8 +61,8 @@ theorem resW_dispatch_all29 {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H
 `openSpecialAll28_iff_R2U` run pointwise from `q45_resO`). -/
 theorem all28_or_rupert_of_hole {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.OB1 x) :
     IsRupert (univ.image x) ∨ Q45ResWAll28 F := by
-  obtain ⟨b1, b2, b3⟩ := resid24_frame_signs h.2.2.1 hO
-  have b4 := resid24_b1245 h.2.2.1 hO
+  obtain ⟨b1, b2, b3⟩ := resid24_frame_signs h.2.1 hO
+  have b4 := resid24_b1245 h.2.1 hO
   obtain ⟨-, h4, h5⟩ := offWall_of_hole24 h hO
   have hF := holeFull_of_hole24 h
   rcases q45_resO F h4 h5 with hL | hA | hR | hrO

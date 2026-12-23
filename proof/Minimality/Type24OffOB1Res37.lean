@@ -56,7 +56,7 @@ theorem k0OpenRAr_reduce5 {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24
   · rcases k0asm_chord64 F h hO hkJ h1 h2 hdec hs ht hst hDK hc with r | r0
     · exact Or.inl r
     · obtain ⟨-, h4, h5⟩ := offWall_of_hole24 h hO
-      obtain ⟨-, -, hB3⟩ := resid24_frame_signs h.2.2.1 hO
+      obtain ⟨-, -, hB3⟩ := resid24_frame_signs h.2.1 hO
       rcases k0asm_rest2 F hkJ h1 h2 hdec hs ht hst hB3 h4 h5 r0 with l | r
       · exact Or.inl l
       · rcases k0asm_rest4 F hkJ h1 h2 hdec hB3 h4 h5 r with l | l | r'
@@ -65,8 +65,8 @@ theorem k0OpenRAr_reduce5 {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24
         · exact Or.inr (Or.inr (Or.inl ⟨h1, h2, r'⟩))
   · obtain ⟨hkJ', hdec'⟩ := k0_sym_data hkJ hdec
     obtain ⟨-, h4, h5⟩ := offWall_of_hole24 h hO
-    obtain ⟨b1, b2, b3⟩ := resid24_frame_signs h.2.2.1 hO
-    have b4 := resid24_b1245 h.2.2.1 hO
+    obtain ⟨b1, b2, b3⟩ := resid24_frame_signs h.2.1 hO
+    have b4 := resid24_b1245 h.2.1 hO
     have hΔ : 0 ≤ Delta24 x := h.1.1.2.2.2
     have hc' : K0Ch64 (x ∘ Sym.pi24) := by
       obtain ⟨a1, a2⟩ := h1

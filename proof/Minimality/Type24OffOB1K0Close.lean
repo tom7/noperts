@@ -88,8 +88,8 @@ theorem resK0K_close_v1 {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.
     (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hK : ResK0K F s t) :
     Gen.LexAny F ∨ K0OpenRA x ∨ K0RemC4 F ∨ K0RemC4 (Sym.sym24 F) ∨
       K0RemTieW F t ∨ K0RemTieW (Sym.sym24 F) s ∨ K0RemTieE F t ∨ K0RemTieE (Sym.sym24 F) s := by
-  obtain ⟨b1, b2, b3⟩ := resid24_frame_signs h.2.2.1 hO
-  have b4 := resid24_b1245 h.2.2.1 hO
+  obtain ⟨b1, b2, b3⟩ := resid24_frame_signs h.2.1 hO
+  have b4 := resid24_b1245 h.2.1 hO
   obtain ⟨-, h4, h5⟩ := offWall_of_hole24 h hO
   have hR12 := all26_q45_to_all12 (all27_q45_to_all26 (all28_q45_to_all27 hR))
   obtain ⟨⟨hkJ, hLoc⟩, -⟩ := hK

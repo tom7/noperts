@@ -213,15 +213,15 @@ theorem j0w_facts {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.OB
     oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0 ∧
     0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3 := by
   obtain ⟨-, h4, h5⟩ := offWall_of_hole24 h hO
-  obtain ⟨b1, b2, -⟩ := resid24_frame_signs h.2.2.1 hO
+  obtain ⟨b1, b2, -⟩ := resid24_frame_signs h.2.1 hO
   exact ⟨h4, h5, (type24OfFac F).X6_pos (v := 5) (by decide), b1, b2⟩
 
 theorem j0a_reduce {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.OB1 x) {s t : ℝ}
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
     (p : ResJ0aF F s) : Gen.LexAny F ∨ J0ResA F s t := by
   obtain ⟨h4, h5, hc5, b1, b2⟩ := j0w_facts h hO
-  obtain ⟨-, -, b3⟩ := resid24_frame_signs h.2.2.1 hO
-  have b4 := resid24_b1245 h.2.2.1 hO
+  obtain ⟨-, -, b3⟩ := resid24_frame_signs h.2.1 hO
+  have b4 := resid24_b1245 h.2.1 hO
   have hs1 : s ≤ 1 := p.1.1.1.1.2.1
   rcases j0RACut_of_hole (holeFull_of_hole24 h) s t hs ht hst hd h4 h5 b1 b2 b3 b4 (Or.inl p) with hRA | hRA
   · rcases j0w_I F hRA hd hs ht hst h4 h5 hs1 with l | r
@@ -239,8 +239,8 @@ theorem j0b_reduce {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.O
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
     (p : ResJ0bF F s) : Gen.LexAny F ∨ J0ResB F s t := by
   obtain ⟨h4, h5, hc5, b1, b2⟩ := j0w_facts h hO
-  obtain ⟨-, -, b3⟩ := resid24_frame_signs h.2.2.1 hO
-  have b4 := resid24_b1245 h.2.2.1 hO
+  obtain ⟨-, -, b3⟩ := resid24_frame_signs h.2.1 hO
+  have b4 := resid24_b1245 h.2.1 hO
   have hK : kOm x < 0 := p.1.1.1.1.1
   have hs1 : 1 < s := p.1.1.1.1.2.1
   rcases j0RACut_of_hole (holeFull_of_hole24 h) s t hs ht hst hd h4 h5 b1 b2 b3 b4 (Or.inr (Or.inl p)) with hRA | hRA
@@ -256,8 +256,8 @@ theorem j0c_reduce {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.O
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
     (p : ResJ0cF F t) : Gen.LexAny F ∨ J0ResC F s t := by
   obtain ⟨h4, h5, hc5, b1, b2⟩ := j0w_facts h hO
-  obtain ⟨-, -, b3⟩ := resid24_frame_signs h.2.2.1 hO
-  have b4 := resid24_b1245 h.2.2.1 hO
+  obtain ⟨-, -, b3⟩ := resid24_frame_signs h.2.1 hO
+  have b4 := resid24_b1245 h.2.1 hO
   have hK : 0 < kOm x := p.1.1.1.1.1
   have ht1 : t ≤ 1 := p.1.1.1.1.2.1
   rcases j0RACut_of_hole (holeFull_of_hole24 h) s t hs ht hst hd h4 h5 b1 b2 b3 b4 (Or.inr (Or.inr (Or.inl p))) with hRA | hRA
@@ -273,8 +273,8 @@ theorem j0d_reduce {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.O
     (hd : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
     (p : ResJ0dF F t) : Gen.LexAny F ∨ J0ResD F s t := by
   obtain ⟨h4, h5, hc5, b1, b2⟩ := j0w_facts h hO
-  obtain ⟨-, -, b3⟩ := resid24_frame_signs h.2.2.1 hO
-  have b4 := resid24_b1245 h.2.2.1 hO
+  obtain ⟨-, -, b3⟩ := resid24_frame_signs h.2.1 hO
+  have b4 := resid24_b1245 h.2.1 hO
   have hK : 0 < kOm x := p.1.1.1.1.1
   have ht1 : 1 < t := p.1.1.1.1.2.1
   rcases j0RACut_of_hole (holeFull_of_hole24 h) s t hs ht hst hd h4 h5 b1 b2 b3 b4 (Or.inr (Or.inr (Or.inr p))) with hRA | hRA

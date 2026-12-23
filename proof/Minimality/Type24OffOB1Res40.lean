@@ -37,8 +37,8 @@ theorem k0OpenRAr_reduce7 {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24
     (p : K0OpenRAr F s t) : Gen.LexAny F ∨ Gen.SplitAny F ∨ K0RestRA7 F s t := by
   obtain ⟨⟨⟨hkJ, -⟩, hDK⟩, hc, hcm⟩ := id p
   obtain ⟨-, h4, h5⟩ := offWall_of_hole24 h hO
-  obtain ⟨b1, b2, b3⟩ := resid24_frame_signs h.2.2.1 hO
-  have b4 := resid24_b1245 h.2.2.1 hO
+  obtain ⟨b1, b2, b3⟩ := resid24_frame_signs h.2.1 hO
+  have b4 := resid24_b1245 h.2.1 hO
   rcases k0OpenRAr_reduce6 h hO hdec hs ht hst p with l | l | r
   · exact Or.inl l
   · exact Or.inr (Or.inl l)

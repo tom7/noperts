@@ -9,7 +9,7 @@ public import Minimality.ThinCases
 # The type-24 hole as one open problem
 
 Companion of nopert229 notes/TYPE24-HOLE-STATEMENT.md.  The open problem (closed 2026-12-18) is stated as `def ... : Prop` (statements, nothing proved).  `Hole24`, `HoleLeaf`,
-`Hole24Lemmas`, `Region24` are defined in Type24HoleReduce.lean.
+are defined in Type24HoleReduce.lean.
 
 Markers used in the docstrings:
 * [PROVED] kernel-checked here (or a re-export of a tree theorem).
@@ -18,7 +18,7 @@ Markers used in the docstrings:
 
 Sections:
 1. The open statement as the main theorem needs it (`Open24`, `Open24Rupert`, `Open24RupertS`, `AllRupert24`).
-2. Form A, leaf-negation form: `HoleLeaf` (in Type24HoleReduce) and `HoleFull` (adds the four proved-lemma flags).
+2. Form A, leaf-negation form: `HoleLeaf` (in Type24HoleReduce) and `HoleFull` (adds `Resid24`).
 3. Generic / special split: off `OB1` the hole lives on special-position strata.
 4. Form B, chamber form: open chambers of the facet arrangement on the view sphere.
 5. Form C, corner-frame form `x = c + E ∘ X` (shape `X`, linear map `E`, metric `G = Eᵀ E`), metric-free depths.
@@ -54,10 +54,9 @@ theorem main_of_open24Rupert (h : Open24Rupert) {x : Fin 7 → ℝ³} {fs : Fin 
 
 /-! ## 2. Form A: leaf-negation form -/
 
-/-- **`HoleFull`**: `HoleLeaf` plus the four other free flags of the hole (Root T0, Lemma NC, Adjacency, Lemma E2
-face pair), the proved-lemma flags `Hole24Lemmas`. -/
+/-- **`HoleFull`**: `HoleLeaf` and the SAT residual `Resid24`. -/
 def HoleFull (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
-  HoleLeaf x F ∧ Hole24Lemmas x
+  HoleLeaf x F ∧ Resid24 x
 
 /-- [PROVED] `Hole24 → HoleFull` (the two leading conjuncts of `Hole24`). -/
 theorem holeFull_of_hole24 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) : HoleFull x F :=
@@ -65,7 +64,7 @@ theorem holeFull_of_hole24 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} (h : H
 
 /-! ## 3. Generic / special split -/
 
-/-! ## 4. `Hole24` = generic leaf negations + proved lemmas + `Resid24` + region tag -/
+/-! ## 4. `Hole24` = generic leaf negations + `Resid24` + the `Q45` special locus -/
 
 /-! ## 4b. Form B: chamber form (open cells of the facet arrangement on the view sphere) -/
 

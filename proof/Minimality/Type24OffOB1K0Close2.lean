@@ -26,14 +26,14 @@ variable {x : Fin 7 → ℝ³}
 theorem k0RemC4_false {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.OB1 x) :
     ¬ K0RemC4 F := by
   intro hK
-  have h1 := (resid24_frame_signs h.2.2.1 hO).1
+  have h1 := (resid24_frame_signs h.2.1 hO).1
   linarith [hK.2.2.2.2]
 
 /-- The mirror remainder C4 is empty in the hole. -/
 theorem k0RemC4_sym_false {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) (hO : ¬ H24K.SAT.OB1 x) :
     ¬ K0RemC4 (Sym.sym24 F) := by
   intro hK
-  have hR : Resid24 (x ∘ Sym.pi24) := resid24_comp_pi24 h.2.2.1
+  have hR : Resid24 (x ∘ Sym.pi24) := resid24_comp_pi24 h.2.1
   have hO' : ¬ H24K.SAT.OB1 (x ∘ Sym.pi24) := fun e => hO ((Minimality.T24.A19.ob1_comp_pi24 x).1 e)
   have h1 := (resid24_frame_signs hR hO').1
   linarith [hK.2.2.2.2]

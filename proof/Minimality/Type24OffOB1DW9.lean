@@ -617,7 +617,7 @@ theorem dw_piece_empty {F : S0xFac 9 s0x_S24 x} (hO : ¬ H24K.SAT.OB1 x) (hr : Q
     (hw4 : oblX0 x 4 = 1) (hw5 : oblX0 x 5 = 1) : False := by
   obtain ⟨⟨⟨⟨⟨⟨⟨hP, -⟩, hT⟩, hU⟩, -⟩, -⟩, -⟩, hM⟩ := hr
   obtain ⟨s, t, -, -, -, hd, -⟩ := hP
-  exact hF.1.2.2.2.2.2.2 (edgePlaneAny_of_dwRA45M F hO hw4 hw5 hd (hT hw4 hw5) (hU hw4 hw5).1 (hM hw4 hw5))
+  exact hF.1.2.2.2.2.2 (edgePlaneAny_of_dwRA45M F hO hw4 hw5 hd (hT hw4 hw5) (hU hw4 hw5).1 (hM hw4 hw5))
 
 /-- `Q45ResWR2Y` without its double-wall piece. -/
 def Q45ResWR2Z (F : S0xFac 9 s0x_S24 x) : Prop :=

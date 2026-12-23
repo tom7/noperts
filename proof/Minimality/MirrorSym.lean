@@ -393,7 +393,7 @@ theorem lc126_mirror (F : S0xFac 9 s0x_S24 x)
 theorem g13Hyp_mirror {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hh : G13Hyp x F s t) :
     G13Hyp (x ∘ pi24) (sym24 F) t s := by
   obtain ⟨hCR, hFC, hS, hY, c5, c4, c45, hS3, hbox, h012, h012', h126⟩ := hh
-  have hR : ¬ IsRupert (univ.image x) := fun h => hCR.2.2.2.2.2.2.2 (Or.inl h)
+  have hR : ¬ IsRupert (univ.image x) := fun h => hCR.2.2.2.2.2.2.2 h
   have e5 := s5_mirror F
   have e4 := s4p_mirror F
   have e3 := s3_mirror F
@@ -431,7 +431,7 @@ theorem mm_inner (F : S0xFac 9 s0x_S24 x) (k : Fin 9) (f : (Fin 7 → ℝ³) →
   mirror_mirror_iff (fun y G => R ⟪G.N k, f y⟫) F
 
 theorem hR_of_hyp {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : CoreRestDomain x F s t) :
-    ¬ IsRupert (univ.image x) := fun h' => h.2.2.2.2.2.2.2 (Or.inl h')
+    ¬ IsRupert (univ.image x) := fun h' => h.2.2.2.2.2.2.2 h'
 
 /-- **Mixed corner (right)** from the left one, by mirror. -/
 theorem g13MixR_open9_of_L (hM : G13MixL_open9) : G13MixR_open9 := by

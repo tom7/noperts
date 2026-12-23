@@ -54,7 +54,7 @@ theorem rupert_of_fc' (F : S0xFac 9 s0x_S24 x) (h : FacetCellF (sym24 F)) :
 theorem g12a_rem_of_rem' (h : ChainTailG12_12a_rem') : ChainTailG12_12a_rem := by
   intro x F s t hCR h126 hd
   by_cases hFC : FacetCellF (sym24 F)
-  · exact hCR.2.2.2.2.2.2.2 (Or.inl (rupert_of_fc' F hFC))
+  · exact hCR.2.2.2.2.2.2.2 ((rupert_of_fc' F hFC))
   · refine h x F s t hCR hFC h126 ?_
     rcases hd with ⟨a, b, c, d⟩ | hr
     · exact Or.inl ⟨a, b, c, d.resolve_left hFC⟩
@@ -63,7 +63,7 @@ theorem g12a_rem_of_rem' (h : ChainTailG12_12a_rem') : ChainTailG12_12a_rem := b
 theorem g12b_rem_of_rem' (h : ChainTailG12_12b_rem') : ChainTailG12_12b_rem := by
   intro x F s t hCR h126 hd
   by_cases hFC : FacetCellF (sym24 F)
-  · exact hCR.2.2.2.2.2.2.2 (Or.inl (rupert_of_fc' F hFC))
+  · exact hCR.2.2.2.2.2.2.2 ((rupert_of_fc' F hFC))
   · refine h x F s t hCR hFC h126 ?_
     rcases hd with ⟨a, b, c, d | ⟨e, f⟩⟩ | hr
     · exact Or.inl ⟨a, b, c, Or.inl d⟩
@@ -108,7 +108,7 @@ def G13TieTie_open9 : Prop :=
 theorem open8L_of_open9 (hG12 : ChainTailG12) (hM : G13MixL_open9) (hT : G13TieTie_open9) :
     G13TieB1L_open8 := by
   intro x F s t hh hbox hH ht hc
-  have hR : ¬ IsRupert (univ.image x) := fun h => hh.1.2.2.2.2.2.2.2 (Or.inl h)
+  have hR : ¬ IsRupert (univ.image x) := fun h => hh.1.2.2.2.2.2.2.2 h
   rw [g13b1_mirror_iff F hh.1 hR]
   by_contra hneg
   push Not at hneg
@@ -127,7 +127,7 @@ theorem open8L_of_open9 (hG12 : ChainTailG12) (hM : G13MixL_open9) (hT : G13TieT
 theorem open8R_of_open9 (hG12 : ChainTailG12) (hM : G13MixR_open9) (hT : G13TieTie_open9) :
     G13TieB1R_open8 := by
   intro x F s t hh hbox hH ht hc
-  have hR : ¬ IsRupert (univ.image x) := fun h => hh.1.2.2.2.2.2.2.2 (Or.inl h)
+  have hR : ¬ IsRupert (univ.image x) := fun h => hh.1.2.2.2.2.2.2.2 h
   by_cases h4 : 0 < ⟪F.N 4, V012 x⟫
   · exact ⟨h4, n7_neg_of_n4_pos F (chamber24_of_hole hh.1) hh.1.1 h4⟩
   exfalso
