@@ -25,6 +25,11 @@ namespace Minimality.CaseC18
 open Finset Filter Minimality.CaseC09
 open scoped RealInnerProductSpace Topology
 
+/-- `linarith` with the hints, falling back to `nlinarith` (the products are rarely needed, and
+`nlinarith` is slow here). -/
+local macro "nlin " "[" ts:term,* "]" : tactic =>
+  `(tactic| first | linarith [$ts,*] | nlinarith only [$ts,*] | nlinarith [$ts,*])
+
 set_option maxHeartbeats 1000000 in
 theorem rimH_cyc (tm hm tp hp sp kp d1 d3 : ℝ) (htm : 0 < tm) (hhm : 0 < hm) (htp : 0 < tp) (hhp : 0 < hp)
     (htp1 : tp < 1) (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm1 : tm < 1)
@@ -49,7 +54,7 @@ theorem rimH_cyc (tm hm tp hp sp kp d1 d3 : ℝ) (htm : 0 < tm) (hhm : 0 < hm) (
   all_goals
     simp only [CaseC09.ST, Dc, C3.sub, b0, b1, b2, b3, b4, quint_0, quint_1, quint_2, quint_3, quint_4]
     left
-    nlinarith [mul_pos htm hhm, mul_pos htm hhp, mul_pos hhm htp, mul_pos hhp a1, mul_pos hhm a1, mul_pos a1 hsp, mul_pos a2 hsp, mul_pos hhp hsp, mul_pos hhm hsp, mul_pos htp hkp, mul_pos a1 hkp, mul_pos htm hkp, mul_pos hsp hkp, mul_pos hhp htm, mul_pos a3 hhp, mul_pos a3 hkp, mul_pos htp hsp, mul_pos a4 htp, mul_pos a4 htm, mul_pos a4 a3, mul_pos a2 hhp, mul_pos a2 hkp, mul_pos a2 hhm]
+    nlin [mul_pos htm hhm, mul_pos htm hhp, mul_pos hhm htp, mul_pos hhp a1, mul_pos hhm a1, mul_pos a1 hsp, mul_pos a2 hsp, mul_pos hhp hsp, mul_pos hhm hsp, mul_pos htp hkp, mul_pos a1 hkp, mul_pos htm hkp, mul_pos hsp hkp, mul_pos hhp htm, mul_pos a3 hhp, mul_pos a3 hkp, mul_pos htp hsp, mul_pos a4 htp, mul_pos a4 htm, mul_pos a4 a3, mul_pos a2 hhp, mul_pos a2 hkp, mul_pos a2 hhm]
 set_option maxHeartbeats 1000000 in
 theorem rimH_rest (tm hm tp hp sp kp sm km d1 d3 : ℝ) (htm : 0 < tm) (hhm : 0 < hm) (htp : 0 < tp) (hhp : 0 < hp)
     (htp1 : tp < 1) (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp) (htm1 : tm < 1)
@@ -77,10 +82,10 @@ theorem rimH_rest (tm hm tp hp sp kp sm km d1 d3 : ℝ) (htm : 0 < tm) (hhm : 0 
   rcases zmod5_cases i with rfl | rfl | rfl | rfl | rfl <;>
   · simp only [CaseC09.ST, Dc, C3.sub, b0, b1, b2, b3, b4, quint_0, quint_1, quint_2, quint_3, quint_4]
     first
-    | (left; nlinarith [mul_pos htm hhm, mul_pos htm hhp, mul_pos hhm htp, mul_pos hhp a1, mul_pos hhm a1, mul_pos a1 hsp, mul_pos a2 hsp, mul_pos hhp hsp, mul_pos hhm hsp, mul_pos htp hkp, mul_pos a1 hkp, mul_pos htm hkp, mul_pos hsp hkp, mul_pos hhp htm, mul_pos a3 hhp, mul_pos a3 hkp, mul_pos htp hsp, mul_pos a4 htp, mul_pos a4 htm, mul_pos a4 a3, mul_pos a2 hhp, mul_pos a2 hkp, mul_pos a2 hhm, mul_pos a6 htp, mul_pos a6 hsp, mul_pos a6 hhp, mul_pos a7 hsp, mul_pos a7 htp, mul_pos a5 hhm, mul_pos a5 htm, mul_pos hsm hhp, mul_pos hkm htp, mul_pos hkm hsp, mul_pos a4 hsm, mul_pos a6 a1, mul_pos a7 a1])
     | (right; constructor
        · ring1
-       · nlinarith [mul_pos a1 hDa, mul_pos a2 hDb, mul_pos htp hDa, hDa, hDb, mul_pos hsp hDa, mul_pos hsp hDb, mul_pos a2 hDa, mul_pos a1 hDb, mul_pos htp hDb])
+       · nlin [mul_pos a1 hDa, mul_pos a2 hDb, mul_pos htp hDa, hDa, hDb, mul_pos hsp hDa, mul_pos hsp hDb, mul_pos a2 hDa, mul_pos a1 hDb, mul_pos htp hDb])
+    | (left; nlin [mul_pos htm hhm, mul_pos htm hhp, mul_pos hhm htp, mul_pos hhp a1, mul_pos hhm a1, mul_pos a1 hsp, mul_pos a2 hsp, mul_pos hhp hsp, mul_pos hhm hsp, mul_pos htp hkp, mul_pos a1 hkp, mul_pos htm hkp, mul_pos hsp hkp, mul_pos hhp htm, mul_pos a3 hhp, mul_pos a3 hkp, mul_pos htp hsp, mul_pos a4 htp, mul_pos a4 htm, mul_pos a4 a3, mul_pos a2 hhp, mul_pos a2 hkp, mul_pos a2 hhm, mul_pos a6 htp, mul_pos a6 hsp, mul_pos a6 hhp, mul_pos a7 hsp, mul_pos a7 htp, mul_pos a5 hhm, mul_pos a5 htm, mul_pos hsm hhp, mul_pos hkm htp, mul_pos hkm hsp, mul_pos a4 hsm, mul_pos a6 a1, mul_pos a7 a1])
 
 set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
@@ -127,10 +132,10 @@ theorem rimE2a_cyc (tm hm tp hp sp kp sm km ap am d1 d3 : ℝ) (htm : 0 < tm) (h
   all_goals
     simp only [CaseC09.ST, Dc, C3.sub, b0, b1, b2, b3, b4, b5, hex6_0, hex6_1, hex6_2, hex6_3, hex6_4, hex6_5]
     first
-    | (left; nlinarith [mul_pos htm hap, mul_pos htm ham, mul_pos htp hap, mul_pos htp ham, mul_pos hsp htp, mul_pos hsm htp, mul_pos a1 htm, mul_pos a2 htp, mul_pos a5 htp, mul_pos a4 htm, mul_pos a4 hsm, mul_pos a6 htp, mul_pos a6 hsp, mul_pos a3 htp, mul_pos a3 ham, mul_pos a3 hap])
     | (right; constructor
        · ring1
-       · nlinarith [a7, mul_pos hsp a7, mul_pos hsm a7, mul_pos a2 a7, mul_pos htm a7, mul_pos htp a7, mul_pos a1 a7, mul_pos a3 a7, mul_pos a5 a7])
+       · nlin [a7, mul_pos hsp a7, mul_pos hsm a7, mul_pos a2 a7, mul_pos htm a7, mul_pos htp a7, mul_pos a1 a7, mul_pos a3 a7, mul_pos a5 a7])
+    | (left; nlin [mul_pos htm hap, mul_pos htm ham, mul_pos htp hap, mul_pos htp ham, mul_pos hsp htp, mul_pos hsm htp, mul_pos a1 htm, mul_pos a2 htp, mul_pos a5 htp, mul_pos a4 htm, mul_pos a4 hsm, mul_pos a6 htp, mul_pos a6 hsp, mul_pos a3 htp, mul_pos a3 ham, mul_pos a3 hap])
 
 set_option maxHeartbeats 2000000 in
 theorem rimE2a_rest (tm hm tp hp sp kp sm km ap am d1 d3 : ℝ)
@@ -160,10 +165,10 @@ theorem rimE2a_rest (tm hm tp hp sp kp sm km ap am d1 d3 : ℝ)
   rcases zmod6_cases i with rfl | rfl | rfl | rfl | rfl | rfl <;>
   · simp only [CaseC09.ST, Dc, C3.sub, b0, b1, b2, b3, b4, b5, hex6_0, hex6_1, hex6_2, hex6_3, hex6_4, hex6_5]
     first
-    | (left; nlinarith [mul_pos htm hap, mul_pos htm ham, mul_pos htp hap, mul_pos htp ham, mul_pos hsm htp, mul_pos a1 htm, mul_pos a2 htp, mul_pos a5 htp, mul_pos a4 htm, mul_pos a4 hsm, mul_pos a6 htp, mul_pos a3 htp, mul_pos a3 ham, mul_pos a3 hap])
     | (right; constructor
        · ring1
-       · nlinarith [mul_pos a1 hDa, mul_pos a2 hDa, mul_pos htp hDa, hDa, a7, mul_pos hsm a7, mul_pos a2 a7, mul_pos htm a7, mul_pos htp a7, mul_pos a1 a7, mul_pos a3 a7, mul_pos a5 a7])
+       · nlin [mul_pos a1 hDa, mul_pos a2 hDa, mul_pos htp hDa, hDa, a7, mul_pos hsm a7, mul_pos a2 a7, mul_pos htm a7, mul_pos htp a7, mul_pos a1 a7, mul_pos a3 a7, mul_pos a5 a7])
+    | (left; nlin [mul_pos htm hap, mul_pos htm ham, mul_pos htp hap, mul_pos htp ham, mul_pos hsm htp, mul_pos a1 htm, mul_pos a2 htp, mul_pos a5 htp, mul_pos a4 htm, mul_pos a4 hsm, mul_pos a6 htp, mul_pos a3 htp, mul_pos a3 ham, mul_pos a3 hap])
 
 set_option maxHeartbeats 2000000 in
 theorem rimE2b_cyc (tm hm tp hp sp kp sm ap am d1 d3 : ℝ)
@@ -198,7 +203,7 @@ theorem rimE2b_cyc (tm hm tp hp sp kp sm ap am d1 d3 : ℝ)
   all_goals
     simp only [CaseC09.ST, Dc, C3.sub, b0, b1, b2, b3, b4, quint_0, quint_1, quint_2, quint_3, quint_4]
     first
-    | (left; nlinarith [mul_pos htm hap, mul_pos htm ham, mul_pos htp hap, mul_pos htp ham, mul_pos hsp htp, mul_pos a1 htm, mul_pos a2 htp, mul_pos a5 htp, mul_pos a4 htm, mul_pos a6 htp, mul_pos a6 hsp, mul_pos a3 htp, mul_pos a3 ham, mul_pos a3 hap])
+    | (left; nlin [mul_pos htm hap, mul_pos htm ham, mul_pos htp hap, mul_pos htp ham, mul_pos hsp htp, mul_pos a1 htm, mul_pos a2 htp, mul_pos a5 htp, mul_pos a4 htm, mul_pos a6 htp, mul_pos a6 hsp, mul_pos a3 htp, mul_pos a3 ham, mul_pos a3 hap])
 
 set_option maxHeartbeats 2000000 in
 theorem rimE2b_rest (tm hm tp hp sp kp sm km ap am d1 d3 : ℝ)
@@ -231,10 +236,10 @@ theorem rimE2b_rest (tm hm tp hp sp kp sm km ap am d1 d3 : ℝ)
   rcases zmod5_cases i with rfl | rfl | rfl | rfl | rfl <;>
   · simp only [CaseC09.ST, Dc, C3.sub, b0, b1, b2, b3, b4, quint_0, quint_1, quint_2, quint_3, quint_4]
     first
-    | (left; nlinarith [mul_pos htm hap, mul_pos htm ham, mul_pos htp hap, mul_pos htp ham, mul_pos hsp htp, mul_pos hsm htp, mul_pos a1 htm, mul_pos a2 htp, mul_pos a5 htp, mul_pos a4 htm, mul_pos a4 hsm, mul_pos a6 htp, mul_pos a6 hsp, mul_pos a3 htp, mul_pos a3 ham, mul_pos a3 hap])
     | (right; constructor
        · ring1
-       · nlinarith [mul_pos a1 a7, mul_pos a2 a7, mul_pos htp a7, a7, a8, mul_pos hsp a8, mul_pos hsm a8, mul_pos a2 a8, mul_pos htm a8, mul_pos htp a8, mul_pos a1 a8, mul_pos a3 a8, mul_pos a5 a8, mul_pos hap a8, mul_pos ham a8])
+       · nlin [mul_pos a1 a7, mul_pos a2 a7, mul_pos htp a7, a7, a8, mul_pos hsp a8, mul_pos hsm a8, mul_pos a2 a8, mul_pos htm a8, mul_pos htp a8, mul_pos a1 a8, mul_pos a3 a8, mul_pos a5 a8, mul_pos hap a8, mul_pos ham a8])
+    | (left; nlin [mul_pos htm hap, mul_pos htm ham, mul_pos htp hap, mul_pos htp ham, mul_pos hsp htp, mul_pos hsm htp, mul_pos a1 htm, mul_pos a2 htp, mul_pos a5 htp, mul_pos a4 htm, mul_pos a4 hsm, mul_pos a6 htp, mul_pos a6 hsp, mul_pos a3 htp, mul_pos a3 ham, mul_pos a3 hap])
 
 set_option linter.unusedTactic false in
 set_option linter.unusedSimpArgs false in
@@ -320,10 +325,10 @@ theorem rimW1_cyc (tm hm tp hp sp kp sm km ap am d1 d3 : ℝ) (htm : 0 < tm) (ht
   all_goals
     simp only [CaseC09.ST, Dc, C3.sub, b0, b1, b2, b3, b4, b5, hex6_0, hex6_1, hex6_2, hex6_3, hex6_4, hex6_5]
     first
-    | (left; nlinarith [mul_pos (mul_pos hsm a3) (mul_pos hap htp), mul_pos (mul_pos hsm ham) (mul_pos htm a1), mul_pos htm hap, mul_pos htm ham, mul_pos htp hap, mul_pos htp ham, mul_pos hsm htp, mul_pos a1 htm, mul_pos a5 htp, mul_pos a4 htm, mul_pos a4 hsm, mul_pos a3 htp, mul_pos a3 ham, mul_pos a3 hap, mul_pos hsm a8, mul_pos hsm hd3, mul_pos htp hd3, mul_pos htm hd3])
     | (right; constructor
        · ring1
-       · nlinarith [mul_pos hsm a8, mul_pos hsm hd3, mul_pos htp hd3, mul_pos htm hd3, mul_pos hsm htp, mul_pos htp a8, mul_pos htm a8, mul_pos a5 a8, mul_pos a5 hd3, mul_pos a1 hd3, mul_pos a3 hd3, mul_pos a1 a8, mul_pos a3 a8])
+       · nlin [mul_pos hsm a8, mul_pos hsm hd3, mul_pos htp hd3, mul_pos htm hd3, mul_pos hsm htp, mul_pos htp a8, mul_pos htm a8, mul_pos a5 a8, mul_pos a5 hd3, mul_pos a1 hd3, mul_pos a3 hd3, mul_pos a1 a8, mul_pos a3 a8])
+    | (left; nlin [mul_pos (mul_pos hsm a3) (mul_pos hap htp), mul_pos (mul_pos hsm ham) (mul_pos htm a1), mul_pos htm hap, mul_pos htm ham, mul_pos htp hap, mul_pos htp ham, mul_pos hsm htp, mul_pos a1 htm, mul_pos a5 htp, mul_pos a4 htm, mul_pos a4 hsm, mul_pos a3 htp, mul_pos a3 ham, mul_pos a3 hap, mul_pos hsm a8, mul_pos hsm hd3, mul_pos htp hd3, mul_pos htm hd3])
 
 set_option maxHeartbeats 4000000 in
 theorem rimW1_rest (tm hm tp hp sp kp sm km ap am d1 d3 : ℝ) (htm : 0 < tm) (htp : 0 < tp)
@@ -351,10 +356,10 @@ theorem rimW1_rest (tm hm tp hp sp kp sm km ap am d1 d3 : ℝ) (htm : 0 < tm) (h
   rcases zmod6_cases i with rfl | rfl | rfl | rfl | rfl | rfl <;>
   · simp only [CaseC09.ST, Dc, C3.sub, b0, b1, b2, b3, b4, b5, hex6_0, hex6_1, hex6_2, hex6_3, hex6_4, hex6_5]
     first
-    | (left; nlinarith [ mul_pos (mul_pos hsm ham) (mul_pos htm a1), mul_pos htm ham, mul_pos htp ham, mul_pos hsm htp, mul_pos a1 htm, mul_pos a5 htp, mul_pos a4 htm, mul_pos a4 hsm, mul_pos a3 htp, mul_pos a3 ham, mul_pos hsm a8, mul_pos hsm hd3, mul_pos htp hd3, mul_pos htm hd3])
     | (right; constructor
        · ring1
-       · nlinarith [mul_pos hsm a8, mul_pos hsm hd3, mul_pos htp hd3, mul_pos htm hd3, mul_pos hsm htp, mul_pos htp a8, mul_pos htm a8, mul_pos a5 a8, mul_pos a5 hd3, mul_pos a1 hd3, mul_pos a3 hd3, mul_pos a1 a8, mul_pos a3 a8])
+       · nlin [mul_pos hsm a8, mul_pos hsm hd3, mul_pos htp hd3, mul_pos htm hd3, mul_pos hsm htp, mul_pos htp a8, mul_pos htm a8, mul_pos a5 a8, mul_pos a5 hd3, mul_pos a1 hd3, mul_pos a3 hd3, mul_pos a1 a8, mul_pos a3 a8])
+    | (left; nlin [ mul_pos (mul_pos hsm ham) (mul_pos htm a1), mul_pos htm ham, mul_pos htp ham, mul_pos hsm htp, mul_pos a1 htm, mul_pos a5 htp, mul_pos a4 htm, mul_pos a4 hsm, mul_pos a3 htp, mul_pos a3 ham, mul_pos hsm a8, mul_pos hsm hd3, mul_pos htp hd3, mul_pos htm hd3])
 
 set_option maxHeartbeats 4000000 in
 theorem rimW2_cyc (tm hm tp hp sp kp sm km ap am d1 d3 : ℝ) (htm : 0 < tm) (htp : 0 < tp)
@@ -387,10 +392,10 @@ theorem rimW2_cyc (tm hm tp hp sp kp sm km ap am d1 d3 : ℝ) (htm : 0 < tm) (ht
   all_goals
     simp only [CaseC09.ST, Dc, C3.sub, b0, b1, b2, b3, b4, b5, hex6_0, hex6_1, hex6_2, hex6_3, hex6_4, hex6_5]
     first
-    | (left; nlinarith [mul_pos (mul_pos hsm a3) (mul_pos hap htp), mul_pos (mul_pos hsm ham) (mul_pos htm a1), mul_pos htm hap, mul_pos htm ham, mul_pos htp hap, mul_pos htp ham, mul_pos hsm htp, mul_pos a1 htm, mul_pos a5 htp, mul_pos a4 htm, mul_pos a4 hsm, mul_pos a3 htp, mul_pos a3 ham, mul_pos a3 hap, mul_pos hsm a8, mul_pos hsm hd3, mul_pos htp hd3, mul_pos htm hd3])
     | (right; constructor
        · ring1
-       · nlinarith [mul_pos hsm a8, mul_pos hsm hd3, mul_pos htp hd3, mul_pos htm hd3, mul_pos hsm htp, mul_pos htp a8, mul_pos htm a8, mul_pos a5 a8, mul_pos a5 hd3, mul_pos a1 hd3, mul_pos a3 hd3, mul_pos a1 a8, mul_pos a3 a8])
+       · nlin [mul_pos hsm a8, mul_pos hsm hd3, mul_pos htp hd3, mul_pos htm hd3, mul_pos hsm htp, mul_pos htp a8, mul_pos htm a8, mul_pos a5 a8, mul_pos a5 hd3, mul_pos a1 hd3, mul_pos a3 hd3, mul_pos a1 a8, mul_pos a3 a8])
+    | (left; nlin [mul_pos (mul_pos hsm a3) (mul_pos hap htp), mul_pos (mul_pos hsm ham) (mul_pos htm a1), mul_pos htm hap, mul_pos htm ham, mul_pos htp hap, mul_pos htp ham, mul_pos hsm htp, mul_pos a1 htm, mul_pos a5 htp, mul_pos a4 htm, mul_pos a4 hsm, mul_pos a3 htp, mul_pos a3 ham, mul_pos a3 hap, mul_pos hsm a8, mul_pos hsm hd3, mul_pos htp hd3, mul_pos htm hd3])
 
 set_option maxHeartbeats 4000000 in
 theorem rimW2_rest (tm hm tp hp sp kp sm km ap am d1 d3 : ℝ) (htm : 0 < tm) (htp : 0 < tp)
@@ -418,10 +423,10 @@ theorem rimW2_rest (tm hm tp hp sp kp sm km ap am d1 d3 : ℝ) (htm : 0 < tm) (h
   rcases zmod6_cases i with rfl | rfl | rfl | rfl | rfl | rfl <;>
   · simp only [CaseC09.ST, Dc, C3.sub, b0, b1, b2, b3, b4, b5, hex6_0, hex6_1, hex6_2, hex6_3, hex6_4, hex6_5]
     first
-    | (left; nlinarith [mul_pos (mul_pos hsm a3) (mul_pos hap htp), mul_pos (mul_pos hsm ham) (mul_pos htm a1), mul_pos htm hap, mul_pos htm ham, mul_pos htp hap, mul_pos htp ham, mul_pos hsm htp, mul_pos a1 htm, mul_pos a5 htp, mul_pos a4 htm, mul_pos a4 hsm, mul_pos a3 htp, mul_pos a3 ham, mul_pos a3 hap, mul_pos hsm a8, mul_pos hsm hd3, mul_pos htp hd3, mul_pos htm hd3])
     | (right; constructor
        · ring1
-       · nlinarith [mul_pos hsm a8, mul_pos hsm hd3, mul_pos htp hd3, mul_pos htm hd3, mul_pos hsm htp, mul_pos htp a8, mul_pos htm a8, mul_pos a5 a8, mul_pos a5 hd3, mul_pos a1 hd3, mul_pos a3 hd3, mul_pos a1 a8, mul_pos a3 a8])
+       · nlin [mul_pos hsm a8, mul_pos hsm hd3, mul_pos htp hd3, mul_pos htm hd3, mul_pos hsm htp, mul_pos htp a8, mul_pos htm a8, mul_pos a5 a8, mul_pos a5 hd3, mul_pos a1 hd3, mul_pos a3 hd3, mul_pos a1 a8, mul_pos a3 a8])
+    | (left; nlin [mul_pos (mul_pos hsm a3) (mul_pos hap htp), mul_pos (mul_pos hsm ham) (mul_pos htm a1), mul_pos htm hap, mul_pos htm ham, mul_pos htp hap, mul_pos htp ham, mul_pos hsm htp, mul_pos a1 htm, mul_pos a5 htp, mul_pos a4 htm, mul_pos a4 hsm, mul_pos a3 htp, mul_pos a3 ham, mul_pos a3 hap, mul_pos hsm a8, mul_pos hsm hd3, mul_pos htp hd3, mul_pos htm hd3])
 
 /-! ### Group E-C support: pure-real lemmas for Theorem C (robust patterns, rim `(v,m2-,m1-,xa,m1+,m2+)`
 at the view `u1`, tilt `(0,0,-1)`; `hp = a tp`, `hm = a (1-tm)`, `kp = a sp` are the corner relations) -/
@@ -463,7 +468,8 @@ theorem Cq_pos (a tm tp sp sm km : ℝ) (ha : 0 < a) (htm : 0 < tm) (htp : 0 < t
   have a5 := sub_pos.2 hsm1
   rcases le_total (tp * sp) tm with h | h
   · have : 0 < tm * (a * (sp * tm + sp * tp - tp * sp * sm - sm * tp) + km * (tm - tp * sp)) := by
-      nlinarith [mul_nonneg (sub_nonneg.2 h) (sub_nonneg.2 hc), mul_pos ha htm, mul_pos (mul_pos ha hsp) (mul_pos htm htm), mul_pos (mul_pos ha hsp) (mul_pos htm htp), mul_pos (mul_pos ha hsp) (mul_pos htp htp), mul_pos (mul_pos ha hsp) (sub_pos.2 hf), mul_pos (mul_pos ha hsp) (mul_pos htm (mul_pos htp a5))]
+      linarith [mul_nonneg (sub_nonneg.2 h) (sub_nonneg.2 hc), mul_pos (mul_pos ha hsp) (mul_pos htm htm),
+        mul_pos (mul_pos ha hsp) (mul_pos htp (sub_pos.2 hf))]
     exact pos_of_mul_pos_right this htm.le
   · have : 0 < a * (sp * tm + sp * tp - tp * sp * sm - sm * tp) + km * (tm - tp * sp) := by
       linarith [mul_nonneg (sub_nonneg.2 h) (sub_nonneg.2 hr2.le), mul_pos ha hsp, mul_pos (mul_pos ha hsp) htm, mul_pos ha (sub_pos.2 hf), mul_pos (mul_pos ha htm) hsp]
@@ -502,10 +508,10 @@ theorem rimC6_cyc (tm hm tp hp sp kp sm km a : ℝ) (htm : 0 < tm) (htp : 0 < tp
     simp only [CaseC09.ST, Dc, C3.sub, b0, b1, b2, b3, b4, b5, hex6_0, hex6_1, hex6_2, hex6_3, hex6_4, hex6_5]
     first
     | (left; linarith [hQ])
-    | (left; nlinarith [mul_pos ha htp, mul_pos ha hsp, mul_pos htp hsp, mul_pos a6 htp, mul_pos a6 hsp, mul_pos (mul_pos ha htp) a5, mul_pos hkm htp, mul_pos hkm hsp, mul_pos hkm a1, mul_pos (mul_pos ha htp) hsm, mul_pos (mul_pos ha htp) hsp, mul_pos (mul_pos ha hsp) hsm, mul_pos (mul_pos ha hsp) a3, mul_pos (mul_pos ha a3) hsm, mul_pos (mul_pos ha a3) htp, mul_pos (mul_pos ha a3) a1, mul_pos (mul_pos ha a3) a5, mul_pos (mul_pos ha htm) a1, mul_pos (mul_pos ha htm) a5, mul_pos (mul_pos ha htm) hsm, mul_pos (mul_pos ha a4) htm, mul_pos (mul_pos ha a4) hsm, mul_pos ha a4, mul_pos hkm htm, mul_pos hkm hsm, mul_pos (mul_pos hkm htm) a1, mul_pos hkm a5, mul_pos (mul_pos hkm htp) a5, mul_pos (mul_pos hkm hsm) htp])
     | (right; constructor
-       · nlinarith [hc]
-       · nlinarith [mul_pos ha htp, mul_pos ha hsp, mul_pos ha hsm, mul_pos ha htm, mul_pos ha a1, mul_pos ha a2, mul_pos ha a3, mul_pos ha a5, mul_pos ha hkm])
+       · nlin [hc]
+       · nlin [mul_pos ha htp, mul_pos ha hsp, mul_pos ha hsm, mul_pos ha htm, mul_pos ha a1, mul_pos ha a2, mul_pos ha a3, mul_pos ha a5, mul_pos ha hkm, mul_pos hsm htm])
+    | (left; nlin [mul_pos ha htp, mul_pos ha hsp, mul_pos htp hsp, mul_pos a6 htp, mul_pos a6 hsp, mul_pos (mul_pos ha htp) a5, mul_pos hkm htp, mul_pos hkm hsp, mul_pos hkm a1, mul_pos (mul_pos ha htp) hsm, mul_pos (mul_pos ha htp) hsp, mul_pos (mul_pos ha hsp) hsm, mul_pos (mul_pos ha hsp) a3, mul_pos (mul_pos ha a3) hsm, mul_pos (mul_pos ha a3) htp, mul_pos (mul_pos ha a3) a1, mul_pos (mul_pos ha a3) a5, mul_pos (mul_pos ha htm) a1, mul_pos (mul_pos ha htm) a5, mul_pos (mul_pos ha htm) hsm, mul_pos (mul_pos ha a4) htm, mul_pos (mul_pos ha a4) hsm, mul_pos ha a4, mul_pos hkm htm, mul_pos hkm hsm, mul_pos (mul_pos hkm htm) a1, mul_pos hkm a5, mul_pos (mul_pos hkm htp) a5, mul_pos (mul_pos hkm hsm) htp, mul_pos a3 hkm])
 
 set_option maxHeartbeats 4000000 in
 theorem rimC6_rest (tm hm tp hp sp kp sm km a : ℝ) (htp : 0 < tp)
@@ -580,8 +586,8 @@ theorem rimBe_rest (S : Shape18) (P q : ℝ) (hP : P < 0) (hV1 : S.sm * S.hm * q
   rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
   · simp only [CaseC09.ST, Dc, C3.sub, b0, b1, b2, b3, quad_0, quad_1, quad_2, quad_3]
     first
-    | (left; nlinarith [mul_pos a11 a7, mul_pos a11 a9, mul_pos a11 a10, mul_pos a5 a9, mul_pos a5 a7, mul_pos a3 a13, mul_pos a5 (mul_pos a3 a13), mul_pos a7 a15, mul_pos a14 a3, mul_pos a14 a15, mul_pos a14 a6, hE])
-    | (right; refine ⟨by first | ring1 | linear_combination hE | linear_combination (-1 : ℝ) * hE, by nlinarith [mul_pos a1 (neg_pos.2 hP), mul_pos a9 (neg_pos.2 hP), mul_pos a2 (neg_pos.2 hP), mul_pos a10 (neg_pos.2 hP), mul_pos a7 (neg_pos.2 hP), mul_pos a1 hQ, mul_pos a2 hQ, mul_pos a9 hQ, mul_pos a10 hQ, mul_pos a6 hQ, mul_pos a3 hQ]⟩)
+    | (right; refine ⟨by first | ring1 | linear_combination hE | linear_combination (-1 : ℝ) * hE, by nlin [mul_pos a1 (neg_pos.2 hP), mul_pos a9 (neg_pos.2 hP), mul_pos a2 (neg_pos.2 hP), mul_pos a10 (neg_pos.2 hP), mul_pos a7 (neg_pos.2 hP), mul_pos a1 hQ, mul_pos a2 hQ, mul_pos a9 hQ, mul_pos a10 hQ, mul_pos a6 hQ, mul_pos a3 hQ]⟩)
+    | (left; nlin [mul_pos a11 a7, mul_pos a11 a9, mul_pos a11 a10, mul_pos a5 a9, mul_pos a5 a7, mul_pos a3 a13, mul_pos a5 (mul_pos a3 a13), mul_pos a7 a15, mul_pos a14 a3, mul_pos a14 a15, mul_pos a14 a6, hE])
 
 namespace Shape18
 variable (S : Shape18)
@@ -837,7 +843,7 @@ macro "fpre" H:ident : tactic => `(tactic| (
   have r2 : 0 < 1 + ρ - tm := by linarith
   have r3 : 0 < b * (1 - sp) - kp := by linarith
   have f1 : 0 < hm * (1 + ρ) - ρ * b * tm := by
-    nlinarith [mul_nonneg hρ.le (sub_nonneg.2 hbm)]
+    nlin [mul_nonneg hρ.le (sub_nonneg.2 hbm)]
   skip))
 
 section
@@ -2398,14 +2404,14 @@ theorem thmE (hi : F.a11 * F.S.tp - F.gg * F.S.am * F.S.hp > F.a12)
   have hm := F.S.am_mul
   have e1 : F.gg * F.S.hp * F.S.hm < F.S.tm * (F.a11 * F.S.tp - F.a12) := by
     have := mul_lt_mul_of_pos_left hi F.S.tm_pos
-    nlinarith [mul_pos hg F.S.hp_pos]
+    nlin [mul_pos hg F.S.hp_pos]
   have e1' : 0 < F.S.tm * (F.a11 * F.S.tp - F.a12) - F.gg * F.S.hp * F.S.hm := by linarith
   have e2 : 0 < F.a11 * F.S.tp - F.a12 := by
     by_contra hh
     push Not at hh
     linarith [mul_pos hg (mul_pos F.S.hp_pos F.S.hm_pos), mul_nonneg F.S.tm_pos.le (neg_nonneg.2 hh)]
   refine F.rimH_rupert d1 d3 hDa hDb hiii (robust_cycH e1' ?_ hii)
-  nlinarith [mul_pos hg (mul_pos F.S.hp_pos F.S.hm_pos), F.S.tm_lt]
+  nlin [mul_pos hg (mul_pos F.S.hp_pos F.S.hm_pos), F.S.tm_lt]
 
 /-- `ii` of Theorem E for `L_M'` (the computation of Corollary E1; no `c- < d+` needed). -/
 theorem hii_of_LMp (hL : F.LMp) :
@@ -2425,7 +2431,7 @@ theorem hii_of_LMp (hL : F.LMp) :
     have h2 : F.a12 * F.S.am < F.a12 * F.S.cm := mul_lt_mul_of_pos_left hamc ha12
     have h3 : F.a22 * F.S.am > F.a12 * F.S.am := by linarith
     have h4 : F.a22 > F.a12 := lt_of_mul_lt_mul_right h3 F.S.am_pos.le
-    nlinarith [F.S.tp_lt]
+    nlin [F.S.tp_lt]
   have key : F.S.hp - F.S.kp = F.S.tp * (F.S.A1 * F.S.sp - F.S.am) := by
     rw [hkp, hhp, hA1]; ring
   have e1 : F.S.tp * (F.a11 * F.S.tp - F.a12 - F.gg * F.S.am * F.S.hp) > 0 :=
@@ -2506,13 +2512,13 @@ theorem depth_basic (hi : F.a11 * F.S.tp - F.gg * F.S.am * F.S.hp > F.a12) :
   have hm := F.S.am_mul
   have e1 : F.gg * F.S.hp * F.S.hm < F.S.tm * (F.a11 * F.S.tp - F.a12) := by
     have := mul_lt_mul_of_pos_left hi F.S.tm_pos
-    nlinarith [mul_pos hg F.S.hp_pos]
+    nlin [mul_pos hg F.S.hp_pos]
   have e2 : 0 < F.a11 * F.S.tp - F.a12 := by
     by_contra hh
     push Not at hh
     linarith [mul_pos hg (mul_pos F.S.hp_pos F.S.hm_pos), mul_nonneg F.S.tm_pos.le (neg_nonneg.2 hh)]
   refine ⟨by linarith, ?_⟩
-  nlinarith [mul_pos hg (mul_pos F.S.hp_pos F.S.hm_pos), F.S.tm_lt]
+  nlin [mul_pos hg (mul_pos F.S.hp_pos F.S.hm_pos), F.S.tm_lt]
 
 /-- Rim `(v, m2-, m1-, xa, m1+, m2+) = (5,2,6,3,0,1)` at `u1` with tilt `(d1, 0, d3)` on `Q_H`
 at the window end `c- = d+`, robust depths. -/
@@ -2741,7 +2747,7 @@ theorem w_shape (hQ : F.QW) :
   by_contra hh
   push Not at hh
   have : F.S.sm * ((F.S.ap + F.S.am) * F.S.tp) < (F.S.ap + F.S.am) * F.S.tm * (1 - F.S.sm) := by
-    nlinarith [mul_pos hA F.S.tm_pos]
+    nlin [mul_pos hA F.S.tm_pos]
   linarith
 
 /-- Sector `W1`: rim `(m2-, m1-, xa, m1+, m2+, v) = (2,6,3,0,1,5)` at the view `W`, tilt
@@ -2776,7 +2782,7 @@ theorem rimW1_rupert (hQ : F.QW) (d1 d3 : ℝ) (hd1 : d1 < 0) (hd3 : 0 < F.S.am 
     rw [e]
     refine robust_cycW1 (mul_pos hl (mul_pos F.S.tp_pos hM)) ?_ ?_ ?_
     · have : F.S.tp * (F.S.am * F.S.sm - F.S.ap * F.S.sp) < F.S.am * F.S.sm := by
-        nlinarith [F.S.tp_lt, mul_pos F.S.sp_pos F.S.ap_pos, mul_pos F.S.tp_pos hM, mul_pos hz0 F.S.tp_pos]
+        nlin [F.S.tp_lt, mul_pos F.S.sp_pos F.S.ap_pos, mul_pos F.S.tp_pos hM, mul_pos hz0 F.S.tp_pos]
       exact mul_lt_mul_of_pos_left this hl
     · have : F.S.am * F.S.sm < (F.S.ap + F.S.am) * F.S.tp * F.S.sm := by
         linarith [mul_pos F.S.sm_pos (sub_pos.2 hr1)]
@@ -2836,7 +2842,7 @@ theorem rimW2_rupert (hQ : F.QW) (d1 d3 : ℝ) (hd1 : 0 < d1) (hd3 : 0 < F.S.am 
     rw [e]
     refine robust_cycW2 (mul_pos hl (by rw [mul_comm]; exact hz0)) ?_ ?_ ?_
     · have : F.S.tp * (F.S.am * F.S.sm - F.S.ap * F.S.sp) < F.S.am * F.S.sm := by
-        nlinarith [F.S.tp_lt, mul_pos F.S.sp_pos F.S.ap_pos, mul_pos hz0 F.S.tp_pos,
+        nlin [F.S.tp_lt, mul_pos F.S.sp_pos F.S.ap_pos, mul_pos hz0 F.S.tp_pos,
           mul_pos F.S.tp_pos (mul_pos F.S.sp_pos F.S.ap_pos)]
       exact mul_lt_mul_of_pos_left this hl
     · have : F.S.am * F.S.sm < F.S.am * F.S.tm := mul_lt_mul_of_pos_left hsm F.S.am_pos
@@ -3119,7 +3125,7 @@ theorem thmRp (heq : F.a12 = F.a11) (hb : F.S.am = F.S.bp) :
             F.S.sm * F.S.tm * ((F.S.am + F.S.cm) / 2 - F.S.cm) := by
           rw [← ham, ← hcm]; linear_combination (F.S.sm * F.S.tm) * hq1
         rw [this]
-        nlinarith [mul_pos hsm htm]
+        nlin [mul_pos hsm htm]
       refine F.rimBe_rupert hb (-1) q (by norm_num) hV1 (by linarith) ?_
       obtain ⟨gR, gT, gX, gZ1, gZ2, gZp, g0⟩ := F.GGc_u0
       refine Q4_eventually (z := fun i => F.toFrame7.GG
@@ -3415,7 +3421,7 @@ theorem rimFD_rupert (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
     have hk : F.S.bp * F.S.sm < F.S.km := by
       have h1 : F.S.tm * (F.S.bp * F.S.sm) < F.S.tm * F.S.km := by
         simp only [Ot, crF, scF, C3.sub, pV, pM, pN] at hx
-        nlinarith [mul_nonneg hρ.le (sub_nonneg.2 H.hbm), mul_pos F.S.sm_pos F.S.hm_pos,
+        nlin [mul_nonneg hρ.le (sub_nonneg.2 H.hbm), mul_pos F.S.sm_pos F.S.hm_pos,
           mul_nonneg F.S.sm_pos.le (sub_nonneg.2 H.hbm), mul_pos hρ F.S.tm_pos]
       exact lt_of_mul_lt_mul_left h1 F.S.tm_pos.le
     have hU : F.fMu = F.fG * (F.S.bp * (1 - F.S.tp)) * F.S.bp - F.S.tp := by
@@ -3526,7 +3532,7 @@ theorem fzN0 (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
   have hk : F.S.bp * F.S.sm < F.S.km := by
     have h1 : F.S.tm * (F.S.bp * F.S.sm) < F.S.tm * F.S.km := by
       simp only [Ot, crF, scF, C3.sub, pV, pM, pN] at hx
-      nlinarith [mul_nonneg hρ.le (sub_nonneg.2 hbm), mul_pos F.S.sm_pos F.S.hm_pos,
+      nlin [mul_nonneg hρ.le (sub_nonneg.2 hbm), mul_pos F.S.sm_pos F.S.hm_pos,
         mul_nonneg F.S.sm_pos.le (sub_nonneg.2 hbm), mul_pos hρ F.S.tm_pos]
     exact lt_of_mul_lt_mul_left h1 F.S.tm_pos.le
   have hU : F.fMu = F.fG * (F.S.bp * (1 - F.S.tp)) * F.S.bp - F.S.tp := by
@@ -3894,7 +3900,7 @@ theorem F2 {tp tm γ : ℝ} (htp : 0 < tp) (htp1 : tp < 1) (htm : 0 < tm) (htm1 
   have hκ : 0 < kappa tp tm γ := by
     by_contra hc
     push Not at hc
-    nlinarith [sq_nonneg tm]
+    nlin [sq_nonneg tm]
   unfold bB
   -- (T-1)/(T κ t-) < (T-1) t-/T since 1/(κ t-) < t-
   have h1 : (tp + tm - 1) / ((tp + tm) * kappa tp tm γ * tm) < (tp + tm - 1) * tm / (tp + tm) := by
@@ -3914,7 +3920,7 @@ theorem F3 {tp tm γ : ℝ} (htp : 0 < tp) (htp1 : tp < 1) (htm : 0 < tm) (htm1 
   refine ⟨?_, by linarith⟩
   have hk := F1 htp htm hγ hγ1
   rw [div_lt_iff₀ (by linarith)]
-  nlinarith [sub_pos.2 hT]
+  nlin [sub_pos.2 hT]
 
 end Efam
 
@@ -4033,7 +4039,7 @@ theorem lemmaD {tp tm γ lam : ℝ} (h : EFam F tp tm γ lam) (c : ℝ × ℝ) (
   have hκ : Efam.kappa tp tm γ = (tp + tm) / (γ * tm) - 1 / (tp * tm) := rfl
   have hΦ : (1 - Efam.kappa tp tm γ * tm ^ 2) ≠ 0 := by linarith
   have hp : γ * (tp + tm) / (tp * tm) < tp + tm := by
-    rw [div_lt_iff₀ (by positivity)]; nlinarith [h.γ_lt, hT]
+    rw [div_lt_iff₀ (by positivity)]; nlin [h.γ_lt, hT]
   have hTp : (tp + tm) - γ * (tp + tm) / (tp * tm) ≠ 0 := by linarith
   have hd3 : lam * ((tp + tm) - γ * (tp + tm) / (tp * tm)) ≠ 0 := mul_ne_zero hlam.ne' hTp
   -- σ
@@ -4093,7 +4099,7 @@ theorem eStar_cert {tp tm γ lam : ℝ} (h : EFam F tp tm γ lam) :
   have hκpos : 0 < κ := by
     by_contra hc
     push Not at hc
-    nlinarith [sq_nonneg tm]
+    nlin [sq_nonneg tm]
   obtain ⟨a, ha⟩ : ∃ a, a = (tp + tm - 1) / ((tp + tm) * κ) := ⟨_, rfl⟩
   have hapos : 0 < a := by rw [ha]; apply div_pos <;> [linarith; positivity]
   have haκ : a * κ * (tp + tm) = tp + tm - 1 := by rw [ha]; field_simp
