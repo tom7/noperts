@@ -101,6 +101,32 @@ theorem k20R7_tsc {α β β6 γ6 μ ν v1 v2 : ℝ} (hα : 1 < α) (hβ : 1 < β
   have p23 := mul_pos (sub_pos.2 hb) hA
   have p24 := mul_pos (sub_pos.2 hb) hν
   have p25 := mul_pos (sub_pos.2 hb) hβ0
+  have hγμβ : γ6 * μ * β = γ6 * μ + 1 := by linear_combination hνβ
+  have k1 : 0 < α * β6 * μ - α * β6 ^ 2 * μ := by
+    have := mul_pos p3 (mul_pos hb6 c6); linear_combination this
+  have k2 : 0 < α * β6 - α * β6 * (γ6 * μ * β) + α * (γ6 * μ * β) - β6 + β := by
+    rw [hγμβ]
+    have := mul_pos p4 c6; linarith
+  have hfac : 0 < 1 + μ * (1 - β6) * (β6 + γ6 - β) := by
+    have := mul_pos (mul_pos hμ c6) (sub_pos.2 hσ); linarith
+  have k3 : 0 < α * β6 - α * β6 * (γ6 * μ * β) + α * β6 * μ + α * β6 * μ * β - α * β6 ^ 2 * μ
+      + α * (γ6 * μ * β) - α * μ * β := by
+    rw [hγμβ]
+    refine lt_of_lt_of_eq (mul_pos hα0 hfac) ?_
+    ring
+  have k4 : 0 < α * β6 - α * β6 * (γ6 * μ * β) + α * (γ6 * μ * β) := by
+    rw [hγμβ]
+    have := mul_pos p4 c6; linarith
+  have k7 : 0 < α * β6 * μ - α * β6 ^ 2 * μ + β6 := by linarith
+  have k9 : 0 < α * β6 * μ * 2 - α * β6 * μ * γ6 - α * β6 ^ 2 * μ - α * μ + α * μ * γ6 := by
+    have := mul_pos (mul_pos p3 c6) hσ1; linear_combination this
+  have k10 : 0 < -(β * μ * v2) := by
+    have := mul_pos p5 hnv; linear_combination this
+  have k11 : 0 < -(α * β6 * (γ6 * μ * β)) + α * β6 * μ * β + α * β6 * μ * β ^ 2
+      - α * β6 ^ 2 * μ * β + α * (γ6 * μ * β) - α * μ * β ^ 2 + α * β := by
+    exact lt_of_lt_of_eq (mul_pos (mul_pos hα0 hβ0) hfac) (by ring)
+  have k12 : 0 < α * β - α * β * β6 := by
+    have := mul_pos (mul_pos hα0 hβ0) c6; linear_combination this
   constructor
   · intro i j h1 h2
     rcases z5_cases i with rfl | rfl | rfl | rfl | rfl <;>
@@ -110,14 +136,14 @@ theorem k20R7_tsc {α β β6 γ6 μ ν v1 v2 : ℝ} (hα : 1 < α) (hβ : 1 < β
       | exact (h2 (by decide)).elim
       | (simp only [TSc, d3, k20R7Cyc_0, k20R7Cyc_1, k20R7Cyc_2, k20R7Cyc_3, k20R7Cyc_4, f0, f1, f2, f3, f4,
           Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
-         first | (left; nlinarith) | (right; refine ⟨by first | ring1 | linear_combination (α * (1 - β6)) * hνβ | linear_combination (-(α * (1 - β6))) * hνβ, by nlinarith⟩))
+         first | (left; linarith) | (right; refine ⟨by first | ring1 | linear_combination (α * (1 - β6)) * hνβ | linear_combination (-(α * (1 - β6))) * hνβ, by linarith⟩))
   · intro t ht i
     simp only [List.mem_cons, List.not_mem_nil, or_false] at ht
     rcases ht with rfl | rfl <;>
       rcases z5_cases i with rfl | rfl | rfl | rfl | rfl <;>
       (simp only [TSc, d3, k20R7Cyc_0, k20R7Cyc_1, k20R7Cyc_2, k20R7Cyc_3, k20R7Cyc_4, f0, f1, f2, f3, f4,
           Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
-       first | (left; nlinarith) | (right; refine ⟨by first | ring1 | linear_combination (α * (1 - β6)) * hνβ | linear_combination (-(α * (1 - β6))) * hνβ, by nlinarith⟩))
+       first | (left; linarith) | (right; refine ⟨by first | ring1 | linear_combination (α * (1 - β6)) * hνβ | linear_combination (-(α * (1 - β6))) * hνβ, by linarith⟩))
 
 end C2
 end Type08Sp

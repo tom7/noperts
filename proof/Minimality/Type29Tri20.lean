@@ -3,7 +3,7 @@ module
 public import Minimality.Type29Pair
 public import Minimality.Type29TriA
 
-import Minimality.Type29TriChecks
+import Minimality.Type29TriFast
 
 @[expose] public section
 
@@ -424,54 +424,56 @@ private def tri20_vEvidence : TriEvidence :=
    ((true, true), (true, true))]
 
 private theorem tri20_vEvidence_eq :
-    triEvidence tri20_EA tri20_EC tri20_Bv = tri20_vEvidence := by decide +kernel
+    triEvidence tri20_EA tri20_EC tri20_Bv = tri20_vEvidence :=
+  triEvidence_fast (by decide +kernel) (by decide +kernel)
 
 private def tri20_wEvidence : TriEvidence :=
   [((false, true), (false, true)), ((true, false), (true, false))]
 
 private theorem tri20_wEvidence_eq :
-    triEvidence tri20_EA tri20_EB tri20_Bw = tri20_wEvidence := by decide +kernel
+    triEvidence tri20_EA tri20_EB tri20_Bw = tri20_wEvidence :=
+  triEvidence_fast (by decide +kernel) (by decide +kernel)
 
 theorem tri20_ct_0 : (((List.finRange 7).erase 0).permutations'.all fun L =>
     exclOK [] tri20_D tri20_EA (0 :: L) || tri20_RA.any (fun ρ => SVC.rimOK ρ (0 :: L)) ||
       triOK tri20_EA tri20_EB tri20_EC tri20_Bv tri20_Bw (0 :: L)) = true := by
-  exact triOuterCheck_sound 0 tri20_D tri20_RA tri20_vEvidence_eq tri20_wEvidence_eq
+  exact triOuterFast_sound 0 tri20_D tri20_RA tri20_vEvidence_eq tri20_wEvidence_eq
     (by decide +kernel)
 
 theorem tri20_ct_1 : (((List.finRange 7).erase 1).permutations'.all fun L =>
     exclOK [] tri20_D tri20_EA (1 :: L) || tri20_RA.any (fun ρ => SVC.rimOK ρ (1 :: L)) ||
       triOK tri20_EA tri20_EB tri20_EC tri20_Bv tri20_Bw (1 :: L)) = true := by
-  exact triOuterCheck_sound 1 tri20_D tri20_RA tri20_vEvidence_eq tri20_wEvidence_eq
+  exact triOuterFast_sound 1 tri20_D tri20_RA tri20_vEvidence_eq tri20_wEvidence_eq
     (by decide +kernel)
 
 theorem tri20_ct_2 : (((List.finRange 7).erase 2).permutations'.all fun L =>
     exclOK [] tri20_D tri20_EA (2 :: L) || tri20_RA.any (fun ρ => SVC.rimOK ρ (2 :: L)) ||
       triOK tri20_EA tri20_EB tri20_EC tri20_Bv tri20_Bw (2 :: L)) = true := by
-  exact triOuterCheck_sound 2 tri20_D tri20_RA tri20_vEvidence_eq tri20_wEvidence_eq
+  exact triOuterFast_sound 2 tri20_D tri20_RA tri20_vEvidence_eq tri20_wEvidence_eq
     (by decide +kernel)
 
 theorem tri20_ct_3 : (((List.finRange 7).erase 3).permutations'.all fun L =>
     exclOK [] tri20_D tri20_EA (3 :: L) || tri20_RA.any (fun ρ => SVC.rimOK ρ (3 :: L)) ||
       triOK tri20_EA tri20_EB tri20_EC tri20_Bv tri20_Bw (3 :: L)) = true := by
-  exact triOuterCheck_sound 3 tri20_D tri20_RA tri20_vEvidence_eq tri20_wEvidence_eq
+  exact triOuterFast_sound 3 tri20_D tri20_RA tri20_vEvidence_eq tri20_wEvidence_eq
     (by decide +kernel)
 
 theorem tri20_ct_4 : (((List.finRange 7).erase 4).permutations'.all fun L =>
     exclOK [] tri20_D tri20_EA (4 :: L) || tri20_RA.any (fun ρ => SVC.rimOK ρ (4 :: L)) ||
       triOK tri20_EA tri20_EB tri20_EC tri20_Bv tri20_Bw (4 :: L)) = true := by
-  exact triOuterCheck_sound 4 tri20_D tri20_RA tri20_vEvidence_eq tri20_wEvidence_eq
+  exact triOuterFast_sound 4 tri20_D tri20_RA tri20_vEvidence_eq tri20_wEvidence_eq
     (by decide +kernel)
 
 theorem tri20_ct_5 : (((List.finRange 7).erase 5).permutations'.all fun L =>
     exclOK [] tri20_D tri20_EA (5 :: L) || tri20_RA.any (fun ρ => SVC.rimOK ρ (5 :: L)) ||
       triOK tri20_EA tri20_EB tri20_EC tri20_Bv tri20_Bw (5 :: L)) = true := by
-  exact triOuterCheck_sound 5 tri20_D tri20_RA tri20_vEvidence_eq tri20_wEvidence_eq
+  exact triOuterFast_sound 5 tri20_D tri20_RA tri20_vEvidence_eq tri20_wEvidence_eq
     (by decide +kernel)
 
 theorem tri20_ct_6 : (((List.finRange 7).erase 6).permutations'.all fun L =>
     exclOK [] tri20_D tri20_EA (6 :: L) || tri20_RA.any (fun ρ => SVC.rimOK ρ (6 :: L)) ||
       triOK tri20_EA tri20_EB tri20_EC tri20_Bv tri20_Bw (6 :: L)) = true := by
-  exact triOuterCheck_sound 6 tri20_D tri20_RA tri20_vEvidence_eq tri20_wEvidence_eq
+  exact triOuterFast_sound 6 tri20_D tri20_RA tri20_vEvidence_eq tri20_wEvidence_eq
     (by decide +kernel)
 
 theorem tri20_checkT : checkT s0x_S29 tri20_P tri20_swA [] tri20_D tri20_EA tri20_EB tri20_EC tri20_RA tri20_Bv tri20_Bw = true := by
@@ -489,43 +491,43 @@ theorem tri20_checkT : checkT s0x_S29 tri20_P tri20_swA [] tri20_D tri20_EA tri2
 theorem tri20_cv_0 : (((List.finRange 7).erase 0).permutations'.all fun L =>
     exclOK [] tri20_D tri20_EB (0 :: L) || tri20_RB.any (fun ρ => SVC.rimOK ρ (0 :: L)) ||
       tri20_Bv.contains (0 :: L)) = true := by
-  exact triInnerCheck_sound 0 tri20_D tri20_EB tri20_RB tri20_BvByFirst
+  exact triInnerFast_sound 0 tri20_D tri20_EB tri20_RB tri20_BvByFirst
     (by decide +kernel)
 
 theorem tri20_cv_1 : (((List.finRange 7).erase 1).permutations'.all fun L =>
     exclOK [] tri20_D tri20_EB (1 :: L) || tri20_RB.any (fun ρ => SVC.rimOK ρ (1 :: L)) ||
       tri20_Bv.contains (1 :: L)) = true := by
-  exact triInnerCheck_sound 1 tri20_D tri20_EB tri20_RB tri20_BvByFirst
+  exact triInnerFast_sound 1 tri20_D tri20_EB tri20_RB tri20_BvByFirst
     (by decide +kernel)
 
 theorem tri20_cv_2 : (((List.finRange 7).erase 2).permutations'.all fun L =>
     exclOK [] tri20_D tri20_EB (2 :: L) || tri20_RB.any (fun ρ => SVC.rimOK ρ (2 :: L)) ||
       tri20_Bv.contains (2 :: L)) = true := by
-  exact triInnerCheck_sound 2 tri20_D tri20_EB tri20_RB tri20_BvByFirst
+  exact triInnerFast_sound 2 tri20_D tri20_EB tri20_RB tri20_BvByFirst
     (by decide +kernel)
 
 theorem tri20_cv_3 : (((List.finRange 7).erase 3).permutations'.all fun L =>
     exclOK [] tri20_D tri20_EB (3 :: L) || tri20_RB.any (fun ρ => SVC.rimOK ρ (3 :: L)) ||
       tri20_Bv.contains (3 :: L)) = true := by
-  exact triInnerCheck_sound 3 tri20_D tri20_EB tri20_RB tri20_BvByFirst
+  exact triInnerFast_sound 3 tri20_D tri20_EB tri20_RB tri20_BvByFirst
     (by decide +kernel)
 
 theorem tri20_cv_4 : (((List.finRange 7).erase 4).permutations'.all fun L =>
     exclOK [] tri20_D tri20_EB (4 :: L) || tri20_RB.any (fun ρ => SVC.rimOK ρ (4 :: L)) ||
       tri20_Bv.contains (4 :: L)) = true := by
-  exact triInnerCheck_sound 4 tri20_D tri20_EB tri20_RB tri20_BvByFirst
+  exact triInnerFast_sound 4 tri20_D tri20_EB tri20_RB tri20_BvByFirst
     (by decide +kernel)
 
 theorem tri20_cv_5 : (((List.finRange 7).erase 5).permutations'.all fun L =>
     exclOK [] tri20_D tri20_EB (5 :: L) || tri20_RB.any (fun ρ => SVC.rimOK ρ (5 :: L)) ||
       tri20_Bv.contains (5 :: L)) = true := by
-  exact triInnerCheck_sound 5 tri20_D tri20_EB tri20_RB tri20_BvByFirst
+  exact triInnerFast_sound 5 tri20_D tri20_EB tri20_RB tri20_BvByFirst
     (by decide +kernel)
 
 theorem tri20_cv_6 : (((List.finRange 7).erase 6).permutations'.all fun L =>
     exclOK [] tri20_D tri20_EB (6 :: L) || tri20_RB.any (fun ρ => SVC.rimOK ρ (6 :: L)) ||
       tri20_Bv.contains (6 :: L)) = true := by
-  exact triInnerCheck_sound 6 tri20_D tri20_EB tri20_RB tri20_BvByFirst
+  exact triInnerFast_sound 6 tri20_D tri20_EB tri20_RB tri20_BvByFirst
     (by decide +kernel)
 
 theorem tri20_checkv : check2 s0x_S29 tri20_P tri20_swB [] tri20_D tri20_EB tri20_RB tri20_Bv = true := by
@@ -543,43 +545,43 @@ theorem tri20_checkv : check2 s0x_S29 tri20_P tri20_swB [] tri20_D tri20_EB tri2
 theorem tri20_cw_0 : (((List.finRange 7).erase 0).permutations'.all fun L =>
     exclOK [] tri20_D tri20_EC (0 :: L) || tri20_RC.any (fun ρ => SVC.rimOK ρ (0 :: L)) ||
       tri20_Bw.contains (0 :: L)) = true := by
-  exact triInnerCheck_sound 0 tri20_D tri20_EC tri20_RC tri20_BwByFirst
+  exact triInnerFast_sound 0 tri20_D tri20_EC tri20_RC tri20_BwByFirst
     (by decide +kernel)
 
 theorem tri20_cw_1 : (((List.finRange 7).erase 1).permutations'.all fun L =>
     exclOK [] tri20_D tri20_EC (1 :: L) || tri20_RC.any (fun ρ => SVC.rimOK ρ (1 :: L)) ||
       tri20_Bw.contains (1 :: L)) = true := by
-  exact triInnerCheck_sound 1 tri20_D tri20_EC tri20_RC tri20_BwByFirst
+  exact triInnerFast_sound 1 tri20_D tri20_EC tri20_RC tri20_BwByFirst
     (by decide +kernel)
 
 theorem tri20_cw_2 : (((List.finRange 7).erase 2).permutations'.all fun L =>
     exclOK [] tri20_D tri20_EC (2 :: L) || tri20_RC.any (fun ρ => SVC.rimOK ρ (2 :: L)) ||
       tri20_Bw.contains (2 :: L)) = true := by
-  exact triInnerCheck_sound 2 tri20_D tri20_EC tri20_RC tri20_BwByFirst
+  exact triInnerFast_sound 2 tri20_D tri20_EC tri20_RC tri20_BwByFirst
     (by decide +kernel)
 
 theorem tri20_cw_3 : (((List.finRange 7).erase 3).permutations'.all fun L =>
     exclOK [] tri20_D tri20_EC (3 :: L) || tri20_RC.any (fun ρ => SVC.rimOK ρ (3 :: L)) ||
       tri20_Bw.contains (3 :: L)) = true := by
-  exact triInnerCheck_sound 3 tri20_D tri20_EC tri20_RC tri20_BwByFirst
+  exact triInnerFast_sound 3 tri20_D tri20_EC tri20_RC tri20_BwByFirst
     (by decide +kernel)
 
 theorem tri20_cw_4 : (((List.finRange 7).erase 4).permutations'.all fun L =>
     exclOK [] tri20_D tri20_EC (4 :: L) || tri20_RC.any (fun ρ => SVC.rimOK ρ (4 :: L)) ||
       tri20_Bw.contains (4 :: L)) = true := by
-  exact triInnerCheck_sound 4 tri20_D tri20_EC tri20_RC tri20_BwByFirst
+  exact triInnerFast_sound 4 tri20_D tri20_EC tri20_RC tri20_BwByFirst
     (by decide +kernel)
 
 theorem tri20_cw_5 : (((List.finRange 7).erase 5).permutations'.all fun L =>
     exclOK [] tri20_D tri20_EC (5 :: L) || tri20_RC.any (fun ρ => SVC.rimOK ρ (5 :: L)) ||
       tri20_Bw.contains (5 :: L)) = true := by
-  exact triInnerCheck_sound 5 tri20_D tri20_EC tri20_RC tri20_BwByFirst
+  exact triInnerFast_sound 5 tri20_D tri20_EC tri20_RC tri20_BwByFirst
     (by decide +kernel)
 
 theorem tri20_cw_6 : (((List.finRange 7).erase 6).permutations'.all fun L =>
     exclOK [] tri20_D tri20_EC (6 :: L) || tri20_RC.any (fun ρ => SVC.rimOK ρ (6 :: L)) ||
       tri20_Bw.contains (6 :: L)) = true := by
-  exact triInnerCheck_sound 6 tri20_D tri20_EC tri20_RC tri20_BwByFirst
+  exact triInnerFast_sound 6 tri20_D tri20_EC tri20_RC tri20_BwByFirst
     (by decide +kernel)
 
 theorem tri20_checkw : check2 s0x_S29 tri20_P tri20_swC [] tri20_D tri20_EC tri20_RC tri20_Bw = true := by

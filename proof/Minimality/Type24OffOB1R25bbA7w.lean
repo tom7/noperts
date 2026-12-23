@@ -152,13 +152,13 @@ theorem r25bbl_A7w_anchor (F : S0xFac 9 s0x_S24 x)
   have ne := fun {a b : Fin 7} (h : a ≠ b) => ViewGen.sub_ne_zero_of_ne F h
   have hC : 0 < ⟪x 4 - x 0, x 5 - x 0⟫ := by
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg (neg_nonneg.mpr hc) (show (0:ℝ) ≤ s + t - 1 by linarith)]
+    linarith only [mul_nonneg (neg_nonneg.mpr hc) (show (0:ℝ) ≤ s + t - 1 by linarith only [hst]), hQC, hQ]
   have hs1 : s < 1 := by
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg (sub_nonneg.mpr hc) hA.le, mul_pos ht hC]
+    linarith only [mul_nonneg (sub_nonneg.mpr hc) hA.le, mul_pos ht hC, E1]
   have ht1 : t < 1 := by
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg (sub_nonneg.mpr hc) hB.le, mul_pos hs hC]
+    linarith only [mul_nonneg (sub_nonneg.mpr hc) hB.le, mul_pos hs hC, E2]
   -- orthogonal frame a = x0 - x5, b = x3 - x5, c = x6 - x4
   have hab : ⟪x 0 - x 5, x 3 - x 5⟫ = 0 := hr5
   have hba : ⟪x 3 - x 5, x 0 - x 5⟫ = 0 := by rw [real_inner_comm]; exact hr5
@@ -189,14 +189,14 @@ theorem r25bbl_A7w_anchor (F : S0xFac 9 s0x_S24 x)
     rw [hd, inner_add_left, real_inner_smul_left, real_inner_smul_left, hab, mul_zero, zero_add]
     field_simp
   have hβ0 : 0 < β := by rw [hβ]; exact inv_pos.mpr hs
-  have hβ1 : 1 < β := by nlinarith [mul_pos hβ0 (sub_pos.mpr hs1)]
+  have hβ1 : 1 < β := by linarith only [mul_pos hβ0 (sub_pos.mpr hs1), hsβ]
   have hα0 : 0 < α := by rw [hα]; exact mul_pos (by linarith) hβ0
   have hα1' : 1 - α = (1 - t) * β := by rw [hα]; linear_combination (-1 : ℝ) * hsβ
   have hα1 : 0 < 1 - α := by rw [hα1']; exact mul_pos (by linarith) hβ0
   have hκ : 0 < (1 - α) * (1 - (1 + r)) + β * (1 + r) := by
     rcases le_or_gt r 0 with hr | hr
-    · nlinarith [mul_nonneg hα1.le (neg_nonneg.mpr hr), mul_pos hβ0 hρ]
-    · nlinarith [mul_pos hα0 hr, mul_pos (sub_pos.mpr hβ1) hρ]
+    · linarith only [mul_nonneg hα1.le (neg_nonneg.mpr hr), mul_pos hβ0 hρ]
+    · linarith only [mul_pos hα0 hr, mul_pos (sub_pos.mpr hβ1) hρ]
   -- vector identities
   have hv62 : x 6 - x 2 = (1 - (1 + r)) • (x 6 - x 4) + α • (x 0 - x 5) + β • (x 3 - x 5) := by
     rw [show x 6 - x 2 = (x 6 - x 4) + (x 4 - x 5) - (x 2 - x 5) by abel, hd, e25]; module
@@ -256,7 +256,7 @@ theorem r25bbl_A7w_anchor (F : S0xFac 9 s0x_S24 x)
     rw [fz 7 3 (by decide), r7] at f7_3
     have e : (s + t - 1) * ((1 + r) * F.f 7 (x 4) - F.f 7 (x 0)) = -F.f 7 (x 4) * (s + (1 - s) * (1 + r)) := by
       linear_combination (-1 : ℝ) * f7_3
-    have hp : 0 < s + (1 - s) * (1 + r) := by nlinarith [mul_pos (sub_pos.mpr hs1') hρ]
+    have hp : 0 < s + (1 - s) * (1 + r) := by linarith only [mul_pos (sub_pos.mpr hs1') hρ, hs]
     have h2 : 0 < -F.f 7 (x 4) * (s + (1 - s) * (1 + r)) := mul_pos (by linarith) hp
     by_contra hc; push Not at hc
     have := mul_nonpos_of_nonneg_of_nonpos (show (0:ℝ) ≤ s + t - 1 by linarith)
@@ -305,27 +305,27 @@ theorem r25bbl_A7w_anchor (F : S0xFac 9 s0x_S24 x)
       rw [this]; exact mul_neg_of_pos_of_neg hε (fn 4 5 (by decide))
     have e6 : ⟪F.N 6, r25bbl_uA7 x ε⟫ < 0 := by
       rw [hNu, fz 6 2 (by decide), fz 6 3 (by decide)]
-      nlinarith [mul_neg_of_pos_of_neg hAε (fn 6 6 (by decide))]
+      linarith only [mul_neg_of_pos_of_neg hAε (fn 6 6 (by decide))]
     have e8 : ⟪F.N 8, r25bbl_uA7 x ε⟫ < 0 := by
       rw [hNu, fz 8 6 (by decide), fz 8 3 (by decide)]
-      nlinarith [mul_pos (neg_pos.mpr (fn 8 2 (by decide))) (show 0 < β - 1 + α + ε by linarith)]
+      linarith only [mul_pos (neg_pos.mpr (fn 8 2 (by decide))) (show 0 < β - 1 + α + ε by linarith only [hβ1, hα0, hε])]
     have e2 : 0 < ⟪F.N 2, r25bbl_uA7 x ε⟫ := by
       rw [q2, show x 5 - x 3 = -(x 3 - x 5) by abel, inner_neg_right, real_inner_comm, ib]
       have : 0 < (α + ε) * β * ⟪x 3 - x 5, x 3 - x 5⟫ := by positivity
-      nlinarith
+      linarith only [mul_pos hc2 this]
     have e3 : ⟪F.N 3, r25bbl_uA7 x ε⟫ < 0 := by
       rw [q3, real_inner_comm, ic]
       have : 0 < ((1 - α - ε) * (1 - (1 + r)) + β * (1 + r)) * ⟪x 6 - x 4, x 6 - x 4⟫ := by positivity
-      nlinarith
+      linarith only [mul_pos hc3 this]
     have e1 : 0 < ⟪F.N 1, r25bbl_uA7 x ε⟫ := by
       rw [hu1 ε, inner_add_right, inner_add_right, real_inner_smul_right, real_inner_smul_right,
         real_inner_smul_right, F.inner_sub 1 0 6, F.inner_sub 1 6 4, F.inner_sub 1 2 6,
         fz 1 0 (by decide), fz 1 6 (by decide)]
-      nlinarith
+      linarith only [eN1]
     have e5 : ⟪F.N 5, r25bbl_uA7 x ε⟫ ≠ 0 := by
       rw [hNu, fz 5 6 (by decide), fz 5 2 (by decide)]
       have := mul_pos hβ0 (neg_pos.mpr (fn 5 3 (by decide)))
-      intro h; nlinarith
+      intro h; linarith only [h, this]
     have d50 : ⟪x 5, r25bbl_uA7 x ε⟫ < ⟪x 0, r25bbl_uA7 x ε⟫ := by
       rw [← sub_pos, ← inner_sub_left, ia]
       positivity

@@ -95,7 +95,7 @@ theorem front_dn {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {p q r s : Fin 7
       (mu * oblX2 x r + (1 - mu) * oblX2 x s)) = lam * F.f t (x p) + (1 - lam) * F.f t (x q) := by
     linear_combination (-lam) * e1 - (1 - lam) * e2 + mu * e3 + (1 - mu) * e4
       - (F.f t (x 0) - F.f t (x 1)) * ha - (F.f t (x 6) - F.f t (x 1)) * hc
-  nlinarith [mul_nonneg_of_nonpos_of_nonpos hB.le hcon]
+  linarith only [mul_nonneg_of_nonpos_of_nonpos hB.le hcon, key, hneg]
 
 /-- Front pair `p q` lying on an up-facing facet `t`, over a pair `r s`. -/
 theorem front_up {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {p q r s : Fin 7} {t : Fin 9}
@@ -123,7 +123,7 @@ theorem front_up {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {p q r s : Fin 7
       (mu * oblX2 x r + (1 - mu) * oblX2 x s)) = -(mu * F.f t (x r) + (1 - mu) * F.f t (x s)) := by
     linear_combination (-lam) * e1 - (1 - lam) * e2 + mu * e3 + (1 - mu) * e4
       - (F.f t (x 0) - F.f t (x 1)) * ha - (F.f t (x 6) - F.f t (x 1)) * hc
-  nlinarith [mul_nonneg hB.le (neg_nonneg.2 hcon)]
+  linarith only [mul_nonneg hB.le (neg_nonneg.2 hcon), key, hneg]
 
 /-- Silhouette edge `u v` (up facet `U`, down facet `D`): every vertex `w` is on the same side. -/
 theorem edge_orient {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {U D : Fin 9} {u v w w1 : Fin 7}
@@ -141,11 +141,11 @@ theorem edge_orient {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {U D : Fin 9}
   generalize hBU : F.f U (x 2) - F.f U (x 1) = BU at *
   generalize hBD : F.f D (x 2) - F.f D (x 1) = BD at *
   have hφw : (-BD) * F.f U (x w) + BU * F.f D (x w) < 0 := by
-    rcases hw with h | h <;> nlinarith [mul_nonneg (neg_nonneg.2 hD.le) (neg_nonneg.2 lU),
+    rcases hw with h | h <;> linarith only [mul_nonneg (neg_nonneg.2 hD.le) (neg_nonneg.2 lU),
       mul_nonneg hU.le (neg_nonneg.2 lD), mul_pos (neg_pos.2 hD) (neg_pos.2 h),
       mul_pos hU (neg_pos.2 h)]
   have hφ1 : (-BD) * F.f U (x w1) + BU * F.f D (x w1) < 0 := by
-    rcases hw1 with h | h <;> nlinarith [mul_nonneg (neg_nonneg.2 hD.le) (neg_nonneg.2 lU1),
+    rcases hw1 with h | h <;> linarith only [mul_nonneg (neg_nonneg.2 hD.le) (neg_nonneg.2 lU1),
       mul_nonneg hU.le (neg_nonneg.2 lD1), mul_pos (neg_pos.2 hD) (neg_pos.2 h),
       mul_pos hU (neg_pos.2 h)]
   have hphi : ∀ y : Fin 7, (-BD) * F.f U (x y) + BU * F.f D (x y) =
@@ -173,7 +173,7 @@ theorem edge_orient {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {U D : Fin 9}
       ((oblX0 x w - oblX0 x u) * (oblX6 x w1 - oblX6 x u) - (oblX6 x w - oblX6 x u) * (oblX0 x w1 - oblX0 x u)) * hv
   by_contra hcon
   push Not at hcon
-  nlinarith [mul_pos_of_neg_of_neg hφw hφ1, mul_nonneg (neg_nonneg.2 hφ1.le) (neg_nonneg.2 hcon)]
+  linarith only [mul_neg_of_neg_of_pos hφw hO1, mul_nonneg (neg_nonneg.2 hφ1.le) (neg_nonneg.2 hcon), key]
 
 set_option maxHeartbeats 4000000 in
 set_option linter.unusedSimpArgs false in
@@ -228,46 +228,46 @@ theorem neg6_fronts {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hω4 : 0 < o
     have h2 : 0 ≤ (F.f 4 (x 2) - F.f 4 (x 1)) * oblX2 x 4 := mul_nonneg hge hb4.le
     have h3 := mul_neg_of_neg_of_pos h1 (mul_pos hω4 hb4)
     linarith
-  have b051 : 0 < (((oblX0 x 5) - (oblX0 x 0)) * ((oblX6 x 1) - (oblX6 x 0)) - ((oblX6 x 5) - (oblX6 x 0)) * ((oblX0 x 1) - (oblX0 x 0))) := by (try simp only [ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6]); nlinarith [hc5]
+  have b051 : 0 < (((oblX0 x 5) - (oblX0 x 0)) * ((oblX6 x 1) - (oblX6 x 0)) - ((oblX6 x 5) - (oblX6 x 0)) * ((oblX0 x 1) - (oblX0 x 0))) := by (try simp only [ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6]); linarith only [hc5]
   have O053 := edge_orient F (U := 2) (D := 3) (u := 0) (v := 5) (w := 3) (w1 := 1) hB2 hB3 (F.zero 2 0 (by decide)) (F.zero 3 0 (by decide)) (F.zero 2 5 (by decide)) (F.zero 3 5 (by decide)) (Or.inl (F.neg 2 3 (by decide))) (Or.inl (F.neg 2 1 (by decide))) b051
   try simp only [ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6] at O053
   have O054 := edge_orient F (U := 2) (D := 3) (u := 0) (v := 5) (w := 4) (w1 := 1) hB2 hB3 (F.zero 2 0 (by decide)) (F.zero 3 0 (by decide)) (F.zero 2 5 (by decide)) (F.zero 3 5 (by decide)) (Or.inl (F.neg 2 4 (by decide))) (Or.inl (F.neg 2 1 (by decide))) b051
   try simp only [ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6] at O054
   have O056 := edge_orient F (U := 2) (D := 3) (u := 0) (v := 5) (w := 6) (w1 := 1) hB2 hB3 (F.zero 2 0 (by decide)) (F.zero 3 0 (by decide)) (F.zero 2 5 (by decide)) (F.zero 3 5 (by decide)) (Or.inl (F.neg 2 6 (by decide))) (Or.inl (F.neg 2 1 (by decide))) b051
   try simp only [ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6] at O056
-  have b530 : 0 < (((oblX0 x 3) - (oblX0 x 5)) * ((oblX6 x 0) - (oblX6 x 5)) - ((oblX6 x 3) - (oblX6 x 5)) * ((oblX0 x 0) - (oblX0 x 5))) := by (try simp only [ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6]); nlinarith [O053]
+  have b530 : 0 < (((oblX0 x 3) - (oblX0 x 5)) * ((oblX6 x 0) - (oblX6 x 5)) - ((oblX6 x 3) - (oblX6 x 5)) * ((oblX0 x 0) - (oblX0 x 5))) := by (try simp only [ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6]); linarith only [O053]
   have O531 := edge_orient F (U := 6) (D := 3) (u := 5) (v := 3) (w := 1) (w1 := 0) hB6 hB3 (F.zero 6 5 (by decide)) (F.zero 3 5 (by decide)) (F.zero 6 3 (by decide)) (F.zero 3 3 (by decide)) (Or.inl (F.neg 6 1 (by decide))) (Or.inl (F.neg 6 0 (by decide))) b530
   try simp only [ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6] at O531
   have O534 := edge_orient F (U := 6) (D := 3) (u := 5) (v := 3) (w := 4) (w1 := 0) hB6 hB3 (F.zero 6 5 (by decide)) (F.zero 3 5 (by decide)) (F.zero 6 3 (by decide)) (F.zero 3 3 (by decide)) (Or.inl (F.neg 6 4 (by decide))) (Or.inl (F.neg 6 0 (by decide))) b530
   try simp only [ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6] at O534
   have O536 := edge_orient F (U := 6) (D := 3) (u := 5) (v := 3) (w := 6) (w1 := 0) hB6 hB3 (F.zero 6 5 (by decide)) (F.zero 3 5 (by decide)) (F.zero 6 3 (by decide)) (F.zero 3 3 (by decide)) (Or.inl (F.neg 6 6 (by decide))) (Or.inl (F.neg 6 0 (by decide))) b530
   try simp only [ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6] at O536
-  have b345 : 0 < (((oblX0 x 4) - (oblX0 x 3)) * ((oblX6 x 5) - (oblX6 x 3)) - ((oblX6 x 4) - (oblX6 x 3)) * ((oblX0 x 5) - (oblX0 x 3))) := by (try simp only [ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6]); nlinarith [O534]
+  have b345 : 0 < (((oblX0 x 4) - (oblX0 x 3)) * ((oblX6 x 5) - (oblX6 x 3)) - ((oblX6 x 4) - (oblX6 x 3)) * ((oblX0 x 5) - (oblX0 x 3))) := by (try simp only [ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6]); linarith only [O534]
   have O341 := edge_orient F (U := 8) (D := 3) (u := 3) (v := 4) (w := 1) (w1 := 5) hB8 hB3 (F.zero 8 3 (by decide)) (F.zero 3 3 (by decide)) (F.zero 8 4 (by decide)) (F.zero 3 4 (by decide)) (Or.inl (F.neg 8 1 (by decide))) (Or.inl (F.neg 8 5 (by decide))) b345
   try simp only [ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6] at O341
   have O340 := edge_orient F (U := 8) (D := 3) (u := 3) (v := 4) (w := 0) (w1 := 5) hB8 hB3 (F.zero 8 3 (by decide)) (F.zero 3 3 (by decide)) (F.zero 8 4 (by decide)) (F.zero 3 4 (by decide)) (Or.inl (F.neg 8 0 (by decide))) (Or.inl (F.neg 8 5 (by decide))) b345
   try simp only [ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6] at O340
   have O346 := edge_orient F (U := 8) (D := 3) (u := 3) (v := 4) (w := 6) (w1 := 5) hB8 hB3 (F.zero 8 3 (by decide)) (F.zero 3 3 (by decide)) (F.zero 8 4 (by decide)) (F.zero 3 4 (by decide)) (Or.inr (F.neg 3 6 (by decide))) (Or.inl (F.neg 8 5 (by decide))) b345
   try simp only [ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6] at O346
-  have b463 : 0 < (((oblX0 x 6) - (oblX0 x 4)) * ((oblX6 x 3) - (oblX6 x 4)) - ((oblX6 x 6) - (oblX6 x 4)) * ((oblX0 x 3) - (oblX0 x 4))) := by (try simp only [ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6]); nlinarith [O346]
+  have b463 : 0 < (((oblX0 x 6) - (oblX0 x 4)) * ((oblX6 x 3) - (oblX6 x 4)) - ((oblX6 x 6) - (oblX6 x 4)) * ((oblX0 x 3) - (oblX0 x 4))) := by (try simp only [ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6]); linarith only [O346]
   have O461 := edge_orient F (U := 8) (D := 4) (u := 4) (v := 6) (w := 1) (w1 := 3) hB8 hB4 (F.zero 8 4 (by decide)) (F.zero 4 4 (by decide)) (F.zero 8 6 (by decide)) (F.zero 4 6 (by decide)) (Or.inl (F.neg 8 1 (by decide))) (Or.inr (F.neg 4 3 (by decide))) b463
   try simp only [ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6] at O461
   have O460 := edge_orient F (U := 8) (D := 4) (u := 4) (v := 6) (w := 0) (w1 := 3) hB8 hB4 (F.zero 8 4 (by decide)) (F.zero 4 4 (by decide)) (F.zero 8 6 (by decide)) (F.zero 4 6 (by decide)) (Or.inl (F.neg 8 0 (by decide))) (Or.inr (F.neg 4 3 (by decide))) b463
   try simp only [ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6] at O460
   have O465 := edge_orient F (U := 8) (D := 4) (u := 4) (v := 6) (w := 5) (w1 := 3) hB8 hB4 (F.zero 8 4 (by decide)) (F.zero 4 4 (by decide)) (F.zero 8 6 (by decide)) (F.zero 4 6 (by decide)) (Or.inl (F.neg 8 5 (by decide))) (Or.inr (F.neg 4 3 (by decide))) b463
   try simp only [ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6] at O465
-  have O153 : 0 < (((oblX0 x 5) - 0) * ((oblX6 x 3) - 0) - ((oblX6 x 5) - 0) * ((oblX0 x 3) - 0)) := by (try simp only [ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6] at O531); nlinarith [O531]
-  have O134 : 0 < (((oblX0 x 3) - 0) * ((oblX6 x 4) - 0) - ((oblX6 x 3) - 0) * ((oblX0 x 4) - 0)) := by (try simp only [ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6] at O341); nlinarith [O341]
+  have O153 : 0 < (((oblX0 x 5) - 0) * ((oblX6 x 3) - 0) - ((oblX6 x 5) - 0) * ((oblX0 x 3) - 0)) := by (try simp only [ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6] at O531); linarith only [O531]
+  have O134 : 0 < (((oblX0 x 3) - 0) * ((oblX6 x 4) - 0) - ((oblX6 x 3) - 0) * ((oblX0 x 4) - 0)) := by (try simp only [ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6] at O341); linarith only [O341]
   have O154 : 0 < (((oblX0 x 5) - 0) * ((oblX6 x 4) - 0) - ((oblX6 x 5) - 0) * ((oblX0 x 4) - 0)) := by
     by_contra hn; push Not at hn
     have h1 := mul_pos hc4 O153; have h2 := mul_pos hc5 O134
-    nlinarith [mul_nonneg hc3.le (neg_nonneg.2 hn)]
-  have O034 : 0 < (((oblX0 x 3) - 1) * ((oblX6 x 4) - 0) - ((oblX6 x 3) - 0) * ((oblX0 x 4) - 1)) := by (try simp only [ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6] at O340); nlinarith [O340]
-  have O046 : 0 < (((oblX0 x 4) - 1) * (1 - 0) - ((oblX6 x 4) - 0) * (0 - 1)) := by (try simp only [ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6] at O460); nlinarith [O460]
+    linarith only [h1, h2, mul_nonneg hc3.le (neg_nonneg.2 hn)]
+  have O034 : 0 < (((oblX0 x 3) - 1) * ((oblX6 x 4) - 0) - ((oblX6 x 3) - 0) * ((oblX0 x 4) - 1)) := by (try simp only [ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6] at O340); linarith only [O340]
+  have O046 : 0 < (((oblX0 x 4) - 1) * (1 - 0) - ((oblX6 x 4) - 0) * (0 - 1)) := by (try simp only [ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6] at O460); linarith only [O460]
   have O036 : 0 < (((oblX0 x 3) - 1) * (1 - 0) - ((oblX6 x 3) - 0) * (0 - 1)) := by
     by_contra hn; push Not at hn
     have h2 := mul_pos hc3 O046
-    nlinarith [mul_nonneg hc4.le (neg_nonneg.2 hn)]
+    linarith only [h2, O034, mul_nonneg hc4.le (neg_nonneg.2 hn)]
   have f15_03 : GenQuad.FrontOf (x 1) (x 5) (x 0) (x 3) (x 2 - x 1) := by
     have hD : 0 < crD x 1 5 0 3 := by simp only [crD, crL, crM, ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6]; linarith
     have hL0 : 0 < crL x 1 5 0 3 := by simp only [crD, crL, crM, ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6]; linarith
@@ -283,7 +283,7 @@ theorem neg6_fronts {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hω4 : 0 < o
     · exact hB3
     · exact F.zero 3 0 (by decide)
     · exact F.zero 3 3 (by decide)
-    · rw [F.zero 3 5 (by decide)]; nlinarith [mul_neg_of_pos_of_neg l0 (F.neg 3 1 (by decide))]
+    · rw [F.zero 3 5 (by decide)]; linarith only [mul_neg_of_pos_of_neg l0 (F.neg 3 1 (by decide))]
   have f15_04 : GenQuad.FrontOf (x 1) (x 5) (x 0) (x 4) (x 2 - x 1) := by
     have hD : 0 < crD x 1 5 0 4 := by simp only [crD, crL, crM, ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6]; linarith
     have hL0 : 0 < crL x 1 5 0 4 := by simp only [crD, crL, crM, ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6]; linarith
@@ -299,7 +299,7 @@ theorem neg6_fronts {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hω4 : 0 < o
     · exact hB3
     · exact F.zero 3 0 (by decide)
     · exact F.zero 3 4 (by decide)
-    · rw [F.zero 3 5 (by decide)]; nlinarith [mul_neg_of_pos_of_neg l0 (F.neg 3 1 (by decide))]
+    · rw [F.zero 3 5 (by decide)]; linarith only [mul_neg_of_pos_of_neg l0 (F.neg 3 1 (by decide))]
   have f15_06 : GenQuad.FrontOf (x 1) (x 5) (x 0) (x 6) (x 2 - x 1) := by
     have hD : 0 < crD x 1 5 0 6 := by simp only [crD, crL, crM, ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6]; linarith
     have hL0 : 0 < crL x 1 5 0 6 := by simp only [crD, crL, crM, ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6]; linarith
@@ -315,7 +315,7 @@ theorem neg6_fronts {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hω4 : 0 < o
     · exact hB1
     · exact F.zero 1 0 (by decide)
     · exact F.zero 1 6 (by decide)
-    · rw [F.zero 1 1 (by decide)]; nlinarith [mul_neg_of_pos_of_neg (sub_pos.2 l1) (F.neg 1 5 (by decide))]
+    · rw [F.zero 1 1 (by decide)]; linarith only [mul_neg_of_pos_of_neg (sub_pos.2 l1) (F.neg 1 5 (by decide))]
   have f13_04 : GenQuad.FrontOf (x 1) (x 3) (x 0) (x 4) (x 2 - x 1) := by
     have hD : 0 < crD x 1 3 0 4 := by simp only [crD, crL, crM, ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6]; linarith
     have hL0 : 0 < crL x 1 3 0 4 := by simp only [crD, crL, crM, ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6]; linarith
@@ -331,7 +331,7 @@ theorem neg6_fronts {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hω4 : 0 < o
     · exact hB3
     · exact F.zero 3 0 (by decide)
     · exact F.zero 3 4 (by decide)
-    · rw [F.zero 3 3 (by decide)]; nlinarith [mul_neg_of_pos_of_neg l0 (F.neg 3 1 (by decide))]
+    · rw [F.zero 3 3 (by decide)]; linarith only [mul_neg_of_pos_of_neg l0 (F.neg 3 1 (by decide))]
   have f13_06 : GenQuad.FrontOf (x 1) (x 3) (x 0) (x 6) (x 2 - x 1) := by
     have hD : 0 < crD x 1 3 0 6 := by simp only [crD, crL, crM, ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6]; linarith
     have hL0 : 0 < crL x 1 3 0 6 := by simp only [crD, crL, crM, ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6]; linarith
@@ -347,7 +347,7 @@ theorem neg6_fronts {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hω4 : 0 < o
     · exact hB1
     · exact F.zero 1 0 (by decide)
     · exact F.zero 1 6 (by decide)
-    · rw [F.zero 1 1 (by decide)]; nlinarith [mul_neg_of_pos_of_neg (sub_pos.2 l1) (F.neg 1 3 (by decide))]
+    · rw [F.zero 1 1 (by decide)]; linarith only [mul_neg_of_pos_of_neg (sub_pos.2 l1) (F.neg 1 3 (by decide))]
   have f14_06 : GenQuad.FrontOf (x 1) (x 4) (x 0) (x 6) (x 2 - x 1) := by
     have hD : 0 < crD x 1 4 0 6 := by simp only [crD, crL, crM, ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6]; linarith
     have hL0 : 0 < crL x 1 4 0 6 := by simp only [crD, crL, crM, ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6]; linarith
@@ -363,7 +363,7 @@ theorem neg6_fronts {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hω4 : 0 < o
     · exact hB1
     · exact F.zero 1 0 (by decide)
     · exact F.zero 1 6 (by decide)
-    · rw [F.zero 1 1 (by decide)]; nlinarith [mul_neg_of_pos_of_neg (sub_pos.2 l1) (F.neg 1 4 (by decide))]
+    · rw [F.zero 1 1 (by decide)]; linarith only [mul_neg_of_pos_of_neg (sub_pos.2 l1) (F.neg 1 4 (by decide))]
   have f13_54 : GenQuad.FrontOf (x 1) (x 3) (x 5) (x 4) (x 2 - x 1) := by
     have hD : 0 < crD x 1 3 5 4 := by simp only [crD, crL, crM, ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6]; linarith
     have hL0 : 0 < crL x 1 3 5 4 := by simp only [crD, crL, crM, ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6]; linarith
@@ -379,7 +379,7 @@ theorem neg6_fronts {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hω4 : 0 < o
     · exact hB3
     · exact F.zero 3 5 (by decide)
     · exact F.zero 3 4 (by decide)
-    · rw [F.zero 3 3 (by decide)]; nlinarith [mul_neg_of_pos_of_neg l0 (F.neg 3 1 (by decide))]
+    · rw [F.zero 3 3 (by decide)]; linarith only [mul_neg_of_pos_of_neg l0 (F.neg 3 1 (by decide))]
   have f56_13 : GenQuad.FrontOf (x 5) (x 6) (x 1) (x 3) (x 2 - x 1) := by
     have hD : crD x 5 6 1 3 < 0 := by simp only [crD, crL, crM, ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6]; linarith
     have hL0 : crL x 5 6 1 3 < 0 := by simp only [crD, crL, crM, ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6]; linarith
@@ -437,7 +437,7 @@ theorem neg6_fronts {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hω4 : 0 < o
     · exact hB8
     · exact F.zero 8 3 (by decide)
     · exact F.zero 8 6 (by decide)
-    · rw [F.zero 8 4 (by decide)]; nlinarith [mul_neg_of_pos_of_neg m0 (F.neg 8 1 (by decide))]
+    · rw [F.zero 8 4 (by decide)]; linarith only [mul_neg_of_pos_of_neg m0 (F.neg 8 1 (by decide))]
   have f56_03 : GenQuad.FrontOf (x 5) (x 6) (x 0) (x 3) (x 2 - x 1) := by
     have hD : crD x 5 6 0 3 < 0 := by simp only [crD, crL, crM, ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6]; linarith
     have hL0 : crL x 5 6 0 3 < 0 := by simp only [crD, crL, crM, ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6]; linarith
@@ -453,7 +453,7 @@ theorem neg6_fronts {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hω4 : 0 < o
     · exact hB3
     · exact F.zero 3 0 (by decide)
     · exact F.zero 3 3 (by decide)
-    · rw [F.zero 3 5 (by decide)]; nlinarith [mul_neg_of_pos_of_neg (sub_pos.2 l1) (F.neg 3 6 (by decide))]
+    · rw [F.zero 3 5 (by decide)]; linarith only [mul_neg_of_pos_of_neg (sub_pos.2 l1) (F.neg 3 6 (by decide))]
   have f56_04 : GenQuad.FrontOf (x 5) (x 6) (x 0) (x 4) (x 2 - x 1) := by
     have hD : crD x 5 6 0 4 < 0 := by simp only [crD, crL, crM, ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6]; linarith
     have hL0 : crL x 5 6 0 4 < 0 := by simp only [crD, crL, crM, ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6]; linarith
@@ -469,7 +469,7 @@ theorem neg6_fronts {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hω4 : 0 < o
     · exact hB3
     · exact F.zero 3 0 (by decide)
     · exact F.zero 3 4 (by decide)
-    · rw [F.zero 3 5 (by decide)]; nlinarith [mul_neg_of_pos_of_neg (sub_pos.2 l1) (F.neg 3 6 (by decide))]
+    · rw [F.zero 3 5 (by decide)]; linarith only [mul_neg_of_pos_of_neg (sub_pos.2 l1) (F.neg 3 6 (by decide))]
   have f36_04 : GenQuad.FrontOf (x 3) (x 6) (x 0) (x 4) (x 2 - x 1) := by
     have hD : crD x 3 6 0 4 < 0 := by simp only [crD, crL, crM, ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6]; linarith
     have hL0 : crL x 3 6 0 4 < 0 := by simp only [crD, crL, crM, ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6]; linarith
@@ -485,7 +485,7 @@ theorem neg6_fronts {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hω4 : 0 < o
     · exact hB3
     · exact F.zero 3 0 (by decide)
     · exact F.zero 3 4 (by decide)
-    · rw [F.zero 3 3 (by decide)]; nlinarith [mul_neg_of_pos_of_neg (sub_pos.2 l1) (F.neg 3 6 (by decide))]
+    · rw [F.zero 3 3 (by decide)]; linarith only [mul_neg_of_pos_of_neg (sub_pos.2 l1) (F.neg 3 6 (by decide))]
   have f36_54 : GenQuad.FrontOf (x 3) (x 6) (x 5) (x 4) (x 2 - x 1) := by
     have hD : crD x 3 6 5 4 < 0 := by simp only [crD, crL, crM, ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6]; linarith
     have hL0 : crL x 3 6 5 4 < 0 := by simp only [crD, crL, crM, ha0, hc0, ha1, hc1, ha6, hc6, hb1, hb6]; linarith
@@ -501,7 +501,7 @@ theorem neg6_fronts {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hω4 : 0 < o
     · exact hB3
     · exact F.zero 3 5 (by decide)
     · exact F.zero 3 4 (by decide)
-    · rw [F.zero 3 3 (by decide)]; nlinarith [mul_neg_of_pos_of_neg (sub_pos.2 l1) (F.neg 3 6 (by decide))]
+    · rw [F.zero 3 3 (by decide)]; linarith only [mul_neg_of_pos_of_neg (sub_pos.2 l1) (F.neg 3 6 (by decide))]
   exact ⟨f15_03, f15_04, f15_06, f13_04, f13_06, f14_06, f13_54, f56_13, f56_14, f36_14, f56_03, f56_04, f36_04, f36_54⟩
 
 private def cN6 : ZMod 6 → Fin 7 := ![1, 0, 5, 3, 4, 6]
@@ -638,16 +638,16 @@ theorem neg6_depth {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   set h := ⟪x 2 - x 1, x 6 - x 1⟫ with hh
   set B := ⟪x 2 - x 1, x 2 - x 1⟫ with hBdef
   have p3 : h = 0 → 0 < z x (x 2 - x 1) 3 := by
-    intro h0; rw [hz 3, h0]; nlinarith [mul_pos ha3 hab, mul_pos hb3 hB]
+    intro h0; rw [hz 3, h0]; linarith only [mul_pos ha3 hab, mul_pos hb3 hB]
   have p4 : h = 0 → 0 < z x (x 2 - x 1) 4 := by
-    intro h0; rw [hz 4, h0]; nlinarith [mul_pos ha4 hab, mul_pos hb4 hB]
+    intro h0; rw [hz 4, h0]; linarith only [mul_pos ha4 hab, mul_pos hb4 hB]
   have K : z x (x 2 - x 1) 4 ≤ z x (x 2 - x 1) 3 → z x (x 2 - x 1) 5 ≤ z x (x 2 - x 1) 3 →
       g ≤ z x (x 2 - x 1) 3 := by
     intro k4 k5
     by_contra hlt
     push Not at hlt
     rw [hz0] at hM
-    nlinarith [mul_nonneg hs.le (sub_nonneg.2 k4), mul_nonneg ht.le (sub_nonneg.2 k5),
+    linarith only [hM, mul_nonneg hs.le (sub_nonneg.2 k4), mul_nonneg ht.le (sub_nonneg.2 k5),
       mul_pos (sub_pos.2 hst) (sub_pos.2 hlt)]
   rw [hz0] at hM
   simp only [max_le_iff, le_min_iff, hz0, hz1, hz6]
@@ -660,7 +660,7 @@ theorem neg6_depth {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   · rintro ⟨⟨_, _⟩, h1, _⟩; linarith
   · rintro ⟨⟨h5, h4⟩, ⟨h3a, h3b⟩⟩
     have := K (by linarith) (by linarith)
-    nlinarith [mul_pos (sub_pos.2 hst) hab]
+    linarith only [this, hab, hM, mul_pos (sub_pos.2 hst) hab, mul_nonneg hs.le (neg_nonneg.2 h4), mul_nonneg ht.le (neg_nonneg.2 h5)]
   · rintro ⟨⟨h1, h3⟩, h5, h6⟩
     have h0 : h = 0 := by linarith
     have := p3 h0; linarith
@@ -675,7 +675,7 @@ theorem neg6_depth {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   · rintro ⟨⟨h0, h4⟩, h3, h6⟩; linarith
   · rintro ⟨⟨h5, h4⟩, h5', h4'⟩
     have := K h4 h5
-    nlinarith [mul_pos (sub_pos.2 hst) hab, mul_nonneg hs.le (sub_nonneg.2 (h4'.trans hbc)),
+    linarith [mul_pos (sub_pos.2 hst) hab, mul_nonneg hs.le (sub_nonneg.2 (h4'.trans hbc)),
       mul_nonneg ht.le (sub_nonneg.2 (h5'.trans hbc))]
 
 

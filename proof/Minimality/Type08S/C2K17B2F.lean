@@ -125,6 +125,11 @@ theorem k17b2_p13_tsc {α β β6 γ6 v1 v2 : ℝ} (hα : 1 < α) (hβ : 1 < β) 
   have q14 := mul_pos (mul_pos m0 hv2) c0
   have q15 := mul_pos (mul_pos m0 hv2) m0
   have q16 := mul_pos (mul_pos m0 a1) hv2
+  have k1 : 0 < α * β * (γ6 - 1) := mul_pos p1 g1
+  have k2 : 0 < α * (β - 1) * (γ6 - 1) := mul_pos (mul_pos a0 b1) g1
+  have k3 : 0 < α * (β6 - 1) * (β - 1 / 2) := mul_pos (mul_pos a0 c1) m0
+  have k4 : 0 < α * (β - 1) := mul_pos a0 b1
+  have k5 : 0 < α * (γ6 - 1) := mul_pos a0 g1
   constructor
   · intro i j h1 h2
     rcases z5_cases i with rfl | rfl | rfl | rfl | rfl <;>
@@ -134,14 +139,14 @@ theorem k17b2_p13_tsc {α β β6 γ6 v1 v2 : ℝ} (hα : 1 < α) (hβ : 1 < β) 
       | exact (h2 (by decide)).elim
       | (simp only [TSc, d3, k17b2Cy13_0, k17b2Cy13_1, k17b2Cy13_2, k17b2Cy13_3, k17b2Cy13_4, f0, f1, f2, f3, f4,
           Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
-         first | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
+         first | (left; linarith) | (right; refine ⟨by ring, by linarith⟩))
   · intro p hp i
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
     rcases hp with rfl | rfl <;>
       rcases z5_cases i with rfl | rfl | rfl | rfl | rfl <;>
       (simp only [TSc, d3, k17b2Cy13_0, k17b2Cy13_1, k17b2Cy13_2, k17b2Cy13_3, k17b2Cy13_4, f0, f1, f2, f3, f4,
           Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
-       first | (left; nlinarith) | (right; refine ⟨by ring, by nlinarith⟩))
+       first | (left; linarith) | (right; refine ⟨by ring, by linarith⟩))
 
 end C2
 end Type08Sp
