@@ -183,26 +183,4 @@ theorem isRupert_Z1_caseB_slide (N : NF29 x) (hZ : N.s = 1 ∧ N.t = 1 ∧ N.a0 
       rw [eℓ]
       intro i hi; fin_cases i <;> simp [tX, tY] at hi ⊢ <;> cb_close
 
-/-- **The `σ`-image** (`σ = (0 2)(4 5)`, class K2b on `σ(Z1)`): on `t = 1 ∧ s = 1 ∧ b2 + h2 = 0`
-with `x1 - x5` orthogonal to `x2 - x1` and `x2 - x4` (the facet `124`), the slab at one end of the
-edge `14` gives Rupert. -/
-theorem isRupert_sZ1_caseB_slide (N : NF29 x) (hZ : N.t = 1 ∧ N.s = 1 ∧ N.b2 + N.h2 = 0)
-    (hB : ⟪x 1 - x 5, x 2 - x 1⟫ = 0 ∧ ⟪x 1 - x 5, x 2 - x 4⟫ = 0)
-    (hSl : (∀ p ∈ ({0, 2, 3} : Finset (Fin 7)), 0 < ⟪x p - x 1, x 4 - x 1⟫) ∨
-      (∀ q ∈ ({0, 2, 3} : Finset (Fin 7)), 0 < ⟪x q - x 4, x 1 - x 4⟫)) :
-    IsRupert (univ.image x) := by
-  have key : ∀ (P : Fin 7 → Prop), (∀ p ∈ ({0, 2, 3} : Finset (Fin 7)), P p) →
-      ∀ p ∈ ({0, 2, 3} : Finset (Fin 7)), P (sigma29 p) := by
-    intro P h p hp
-    simp only [mem_insert, mem_singleton] at hp
-    rcases hp with rfl | rfl | rfl
-    · exact h 2 (by decide)
-    · exact h 0 (by decide)
-    · exact h 3 (by decide)
-  have := N.sigma.isRupert_Z1_caseB_slide (by exact hZ) (by exact hB) (by
-    rcases hSl with h | h
-    · exact Or.inl (key (fun p => 0 < ⟪x p - x 1, x 4 - x 1⟫) h)
-    · exact Or.inr (key (fun p => 0 < ⟪x p - x 4, x 1 - x 4⟫) h))
-  rwa [image_sigma29] at this
-
 end Minimality.NF29

@@ -40,11 +40,11 @@ lemma wall18_abs (k θ z T v y ζ n m l d P D S H G K A0 : ℝ)
     (k + l) * (m * ζ + n) < k * S := by
   have hn0 : 0 < n := by rw [hn]; linarith
   have hm0 : 0 < m := by rw [hm]; positivity
-  have hd0 : 0 < d := by rw [hd]; nlinarith
-  have hm1 : m < 1 := by rw [hm]; nlinarith
-  have h1d : 0 < 1 - d := by rw [hd]; nlinarith
+  have hd0 : 0 < d := by rw [hd]; nlinarith only [hk0, hθ1]
+  have hm1 : m < 1 := by rw [hm]; linarith only [hk1, hmd, hm, hd0]
+  have h1d : 0 < 1 - d := by rw [hd]; linarith only [hk1, hm, hm0]
   have hl0 : 0 < l := by rw [hl]; positivity
-  have hP0 : 0 < P := by rw [hP]; nlinarith [mul_pos hθ0 hz0]
+  have hP0 : 0 < P := by rw [hP]; linarith only [mul_pos hθ0 hz0, hθ1, hθ0, hz0]
   have hD0 : 0 < D := by rw [hD]; positivity
   have hS0 : 0 < S := by rw [hS]; linarith
   have hv0 : 0 < v := lt_of_lt_of_le hD0 hDv
@@ -60,17 +60,17 @@ lemma wall18_abs (k θ z T v y ζ n m l d P D S H G K A0 : ℝ)
   have hEθ : θ ≤ max θ A0 := le_max_left _ _
   have hEpos : 0 < max θ A0 := lt_of_lt_of_le hθ0 hEθ
   have hnmd : n = 1 - d - m := by linarith
-  have hmz : 0 < m * ζ + n := by nlinarith
+  have hmz : 0 < m * ζ + n := by nlinarith only [hn, hmd, hl, hk0, hl0, hk1, hm0, hd0, hz1, hζ]
   have c1' : (k + l) * A0 * (v / D) * (m * ζ + n) < H * (1 - d) := (div_lt_iff₀ h1d).1 c1
   have R1 : (k + l) * max θ A0 * (m * ζ + n) < (1 - d) * H := by
     have := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hE hkl.le) hmz.le
-    nlinarith [this, c1']
+    linarith only [this, c1']
   have hHd : (1 - d) * H < m * S := by rw [hG] at c0; linarith
   have hη : 0 ≤ ζ - 1 := by linarith
   have s1 : G < m * S - (k + l) * (1 - d) * max θ A0 - (k + l) * max θ A0 * m * (ζ - 1) := by
     rw [hnmd] at R1
     rw [hG]
-    nlinarith [R1]
+    linarith only [R1]
   have hG0 : 0 < m * S - (k + l) * (1 - d) * max θ A0 := by
     have : 0 ≤ (k + l) * max θ A0 * m * (ζ - 1) := by positivity
     linarith
@@ -82,7 +82,8 @@ lemma wall18_abs (k θ z T v y ζ n m l d P D S H G K A0 : ℝ)
     have hc0 : 0 < c := div_pos hS0 hθD0
     have hPS : P ≤ S := by
       have : S - P = θ * (1 - z) + k * θ * z := by rw [hS, hl, hm, hP]; ring
-      nlinarith [mul_pos hθ0 (sub_pos.2 hz1), mul_pos (mul_pos hk0 hθ0) hz0]
+      linarith only [mul_pos hθ0 (sub_pos.2 hz1), mul_pos (mul_pos hk0 hθ0) hz0, hP, hS, hl0, hθ0,
+        hz1]
     have hkθc : 1 ≤ k * θ * c := by
       have : 1 * P ≤ (k * θ * c) * P := by
         have e : (k * θ * c) * P = S := by rw [← hc, hD]; ring
@@ -91,8 +92,8 @@ lemma wall18_abs (k θ z T v y ζ n m l d P D S H G K A0 : ℝ)
     have hc1 : 1 ≤ c := by
       by_contra hcon
       push Not at hcon
-      have hkθ1 : k * θ < 1 := by nlinarith
-      nlinarith [mul_pos hk0 hθ0]
+      have hkθ1 : k * θ < 1 := by linarith only [hk1, hmd, hm, hd0]
+      nlinarith only [mul_pos hk0 hθ0, hmd, hkθc, hk0, hd0, hk1, hm0, hm, hc0, hcon]
     have hc1' : 0 ≤ c - 1 := by linarith
     have X1 : n * S ≤ (k + l) * max θ A0 * (c - 1) * (1 - d) := by
       have a1 : (k + l) * θ * (c - 1) ≤ (k + l) * max θ A0 * (c - 1) :=
@@ -107,7 +108,7 @@ lemma wall18_abs (k θ z T v y ζ n m l d P D S H G K A0 : ℝ)
         rw [e]; linarith [mul_pos hm0 hd0]
       have a4 : S ≤ 1 + θ * z := by
         have e : S = 1 + k * θ * z := by rw [hS, hl, hm]
-        rw [e]; nlinarith [mul_pos (mul_pos hθ0 hz0) (sub_pos.2 hk1)]
+        rw [e]; linarith only [mul_pos (mul_pos hθ0 hz0) (sub_pos.2 hk1), hθ0, hz0, hk1]
       have a5 : n * S ≤ n * (1 + θ * z) := mul_le_mul_of_nonneg_left a4 hn0.le
       have a6 : n * (1 + θ * z) ≤ (1 + θ * z) * (1 - m) * (1 - d) := by
         have := mul_le_mul_of_nonneg_left a3 (show 0 ≤ 1 + θ * z by positivity)
@@ -141,31 +142,40 @@ lemma wall18_abs (k θ z T v y ζ n m l d P D S H G K A0 : ℝ)
 
 lemma corner00 (k z : ℝ) (hk : 62/100 ≤ k) (hk1 : k ≤ 1) (hz : 1/2 ≤ z) (hz1 : z ≤ 1) :
     0 ≤ k^2*(1+z*(1-k)) - 2*k*(2*z-1)*(1-k) := by
-  nlinarith [mul_nonneg (sub_nonneg.2 hk) (sub_nonneg.2 hz), mul_nonneg (sub_nonneg.2 hk) (sub_nonneg.2 hz1),
-    mul_nonneg (sub_nonneg.2 hk1) (sub_nonneg.2 hz), mul_nonneg (sub_nonneg.2 hk1) (sub_nonneg.2 hz1),
+  nlinarith only [mul_nonneg (sub_nonneg.2 hk) (sub_nonneg.2 hz),
+    mul_nonneg (sub_nonneg.2 hk) (sub_nonneg.2 hz1),
+    mul_nonneg (sub_nonneg.2 hk1) (sub_nonneg.2 hz),
+    mul_nonneg (sub_nonneg.2 hk1) (sub_nonneg.2 hz1),
     mul_nonneg (mul_nonneg (sub_nonneg.2 hk) (sub_nonneg.2 hz)) (sub_nonneg.2 hz1),
     mul_nonneg (mul_nonneg (sub_nonneg.2 hk) (sub_nonneg.2 hk1)) (sub_nonneg.2 hz1),
-    mul_nonneg (mul_nonneg (sub_nonneg.2 hk) (sub_nonneg.2 hk1)) (sub_nonneg.2 hz)]
+    mul_nonneg (mul_nonneg (sub_nonneg.2 hk) (sub_nonneg.2 hk1)) (sub_nonneg.2 hz), hk, hz1, hz,
+    hk1]
 
 lemma corner0k (k z : ℝ) (hk : 62/100 ≤ k) (hk1 : k ≤ 1) (hz : 1/2 ≤ z) (hz1 : z ≤ 1) :
     0 ≤ k^2*(1+z*(1-k)) - 2*k*(2*z-1)*(1-k) + (k^2*z - (2*z-1)^2*(1-k))*k := by
-  nlinarith [mul_nonneg (sub_nonneg.2 hk) (sub_nonneg.2 hz), mul_nonneg (sub_nonneg.2 hk) (sub_nonneg.2 hz1),
-    mul_nonneg (sub_nonneg.2 hk1) (sub_nonneg.2 hz), mul_nonneg (sub_nonneg.2 hk1) (sub_nonneg.2 hz1),
+  nlinarith only [mul_nonneg (sub_nonneg.2 hk) (sub_nonneg.2 hz),
+    mul_nonneg (sub_nonneg.2 hk) (sub_nonneg.2 hz1),
+    mul_nonneg (sub_nonneg.2 hk1) (sub_nonneg.2 hz),
+    mul_nonneg (sub_nonneg.2 hk1) (sub_nonneg.2 hz1),
     mul_nonneg (mul_nonneg (sub_nonneg.2 hk) (sub_nonneg.2 hz)) (sub_nonneg.2 hz1),
     mul_nonneg (mul_nonneg (sub_nonneg.2 hk) (sub_nonneg.2 hk1)) (sub_nonneg.2 hz1),
     mul_nonneg (mul_nonneg (sub_nonneg.2 hk) (sub_nonneg.2 hk1)) (sub_nonneg.2 hz),
-    mul_nonneg (mul_nonneg (sub_nonneg.2 hz) (sub_nonneg.2 hz1)) (sub_nonneg.2 hk)]
+    mul_nonneg (mul_nonneg (sub_nonneg.2 hz) (sub_nonneg.2 hz1)) (sub_nonneg.2 hk), hk, hz1, hz,
+    hk1]
 
 lemma cornerkk (k z : ℝ) (hk : 62/100 ≤ k) (hk1 : k ≤ 1) (hz : 1/2 ≤ z) (hz1 : z ≤ 1) :
     0 ≤ k^2*(1+z*(1-k)) - 2*k*(2*z-1)*(1-k) + (k^2*z - (2*z-1)^2*(1-k))*(2*k)
       + (2*k*(2*z-1)*z - (2*z-1)^2*(1+z*(1-k)))*k^2 := by
-  nlinarith [mul_nonneg (sub_nonneg.2 hk) (sub_nonneg.2 hz), mul_nonneg (sub_nonneg.2 hk) (sub_nonneg.2 hz1),
-    mul_nonneg (sub_nonneg.2 hk1) (sub_nonneg.2 hz), mul_nonneg (sub_nonneg.2 hk1) (sub_nonneg.2 hz1),
+  nlinarith only [mul_nonneg (sub_nonneg.2 hk) (sub_nonneg.2 hz),
+    mul_nonneg (sub_nonneg.2 hk) (sub_nonneg.2 hz1),
+    mul_nonneg (sub_nonneg.2 hk1) (sub_nonneg.2 hz),
+    mul_nonneg (sub_nonneg.2 hk1) (sub_nonneg.2 hz1),
     mul_nonneg (mul_nonneg (sub_nonneg.2 hk) (sub_nonneg.2 hz)) (sub_nonneg.2 hz1),
     mul_nonneg (mul_nonneg (sub_nonneg.2 hk) (sub_nonneg.2 hk1)) (sub_nonneg.2 hz1),
     mul_nonneg (mul_nonneg (sub_nonneg.2 hk) (sub_nonneg.2 hk1)) (sub_nonneg.2 hz),
     mul_nonneg (mul_nonneg (sub_nonneg.2 hz) (sub_nonneg.2 hz1)) (sub_nonneg.2 hk),
-    mul_nonneg (mul_nonneg (sub_nonneg.2 hz) (sub_nonneg.2 hz1)) (sub_nonneg.2 hk1)]
+    mul_nonneg (mul_nonneg (sub_nonneg.2 hz) (sub_nonneg.2 hz1)) (sub_nonneg.2 hk1), hk, hz1, hz,
+    hk1]
 
 lemma lam_nonneg (k z u t : ℝ) (hk : 62/100 ≤ k) (hk1 : k ≤ 1) (hz : 1/2 ≤ z) (hz1 : z ≤ 1)
     (hu : 0 ≤ u) (hut : u ≤ k) (ht : 0 ≤ t) (htk : t ≤ k) :
@@ -199,9 +209,9 @@ lemma q_mono (k θ z ζ : ℝ) (hk : 62/100 ≤ k) (hk1 : k ≤ 1) (hθ0 : 0 < �
       (1 + (2*z-1)*θ)^2 * ((k*θ*ζ + (1-k)) * (1 + k*θ*z*ζ)) := by
   have hk0 : 0 < k := by linarith
   have hu : 0 ≤ k*θ := by positivity
-  have hut : k*θ ≤ k*θ*ζ := by nlinarith [mul_pos hk0 hθ0]
+  have hut : k*θ ≤ k*θ*ζ := by nlinarith only [mul_pos hk0 hθ0, hζ, hu]
   have ht : 0 ≤ k*θ*ζ := by positivity
-  have htk : k*θ*ζ ≤ k := by nlinarith
+  have htk : k*θ*ζ ≤ k := by nlinarith only [hθζ, hk]
   have hl := lam_nonneg k z (k*θ) (k*θ*ζ) hk hk1 hz hz1 hu (by linarith) ht htk
   have e : k^2 * ((1 + (2*z-1)*θ)^2 * ((k*θ*ζ + (1-k)) * (1 + k*θ*z*ζ)) -
       (1 + (2*z-1)*θ*ζ)^2 * ((1 - k + k*θ) * (1 + k*θ*z))) =
@@ -235,7 +245,7 @@ theorem v_bound {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ r)
     have : (0:ℝ) ≤ r*(ζ-1)*(T*v) :=
       mul_nonneg (mul_nonneg hr0.le (by linarith)) (mul_pos hT hv0).le
     have cv' : v ≤ k*θ*z + r + (1 - r*ζ)*(T*v) := cv
-    nlinarith
+    linarith only [this, cv']
   have h3 : v*(1+k*θ*z)^2 ≤ (k*θ*z+r)*(1+k*θ*z)^2 + (1-r)*z*v := by
     have e1 := mul_le_mul_of_nonneg_right h1 hS2.le
     have e2 : (1-r)*v*(T*(1+k*θ*z)^2) ≤ (1-r)*v*z :=
@@ -270,11 +280,11 @@ theorem v_y_bound {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ 
   have hTS1 : T * (1+k*θ*z) ≤ 1 := by
     have : T * (1+k*θ*z) ≤ T * (1+k*θ*z)^2 := by
       have : (1:ℝ) ≤ 1+k*θ*z := by linarith
-      nlinarith [mul_pos hT hS0]
+      nlinarith only [mul_pos hT hS0, hh, hhk, hk1, hl0, hT, hS0]
     linarith
   have hy0 : 0 < y := lt_trans (mul_pos hk0 hU0) hdy
   have hT1 : T < 1 := by
-    have hS21 : 1 ≤ (1+k*θ*z)^2 := by nlinarith
+    have hS21 : 1 ≤ (1+k*θ*z)^2 := by nlinarith only [hh, hl0, hhk, hk1]
     linarith [mul_le_mul_of_nonneg_left hS21 hT.le]
   have h1 : v ≤ k*θ*z + r + (1-r)*(T*v) := by
     have : (0:ℝ) ≤ r*(ζ-1)*(T*v) :=
@@ -321,7 +331,7 @@ theorem moving3 {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ r)
   have g3 : θ*z*((y-θ*(1-z))*(1+k*θ*z)^2) ≤ θ*z*(sg*(k*(1-θ+θ*z))*v) := by
     have e1 := mul_le_mul_of_nonneg_right c5b hS2.le
     have e2 := mul_le_mul_of_nonneg_left g2 (mul_nonneg hv0.le hsg0)
-    nlinarith [e1, e2]
+    linarith only [e1, e2]
   exact le_of_mul_le_mul_left g3 (mul_pos hθ0 hz0)
 
 theorem moving_refined {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ r)
@@ -344,7 +354,7 @@ theorem moving_refined {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v 
   have hL : 0 < 1 + k*θ*z*ζ := by positivity
   have c3c' : T*((1+k*θ*z)*(1+k*θ*z*ζ)*(k*θ*ζ+(1-k))) ≤ z*(1-k*(1-θ)) :=
     (le_div_iff₀ (by positivity)).1 c3c
-  have hd1 : 0 < 1 - k*(1-θ) := by nlinarith [mul_pos hk0 hθ0]
+  have hd1 : 0 < 1 - k*(1-θ) := by linarith only [mul_pos hk0 hθ0, hk1, hk0, hθ0]
   have hTQ : T*(1+(2*z-1)*θ*ζ)^2*(1+k*θ*z)^2 ≤ z*(1+(2*z-1)*θ)^2 := by
     have : T*(1+(2*z-1)*θ*ζ)^2*(1+k*θ*z)^2*(1-k*(1-θ)) ≤ z*(1+(2*z-1)*θ)^2*(1-k*(1-θ)) := by
       calc T*(1+(2*z-1)*θ*ζ)^2*(1+k*θ*z)^2*(1-k*(1-θ))
@@ -374,13 +384,13 @@ theorem zeta_B2 (k θ z ζ : ℝ) (hk0 : 0 < k) (hθ0 : 0 < θ) (hz0 : 0 < z)
   have h'' := lt_of_mul_lt_mul_left h' hk0.le
   have : (1-k)*θ*z/(k*(1+θ*z)) ≤ 1 - θ*ζ := by
     rw [div_le_iff₀ (by positivity)]
-    nlinarith [h'', mul_pos hk0 hθ0]
+    linarith only [h'', mul_pos hk0 hθ0]
   linarith
 
 theorem sig_low {θ z ζ : ℝ} (hθ0 : 0 < θ) (hz : z ≤ 1/2) (hz0 : 0 < z) (hζ1 : 1 ≤ ζ)
     (hθζ : θ*ζ ≤ 1) : (1 + (2*z-1)*θ*ζ)^2 ≤ (1-θ+2*θ*z)^2 := by
-  have a0 : 0 ≤ 1 + (2*z-1)*θ*ζ := by nlinarith
-  have a1 : 1 + (2*z-1)*θ*ζ ≤ 1-θ+2*θ*z := by nlinarith [mul_nonneg hθ0.le (sub_nonneg.2 hζ1)]
+  have a0 : 0 ≤ 1 + (2*z-1)*θ*ζ := by nlinarith only [hz0, hz, hθζ]
+  have a1 : 1 + (2*z-1)*θ*ζ ≤ 1-θ+2*θ*z := by nlinarith only [mul_nonneg hθ0.le (sub_nonneg.2 hζ1), hz, hθ0, hζ1]
   exact pow_le_pow_left₀ a0 a1 2
 
 theorem sig1_ok {k θ z ζ : ℝ} (hk0 : 0 < k) (hθ0 : 0 < θ) (hz0 : 0 < z) (hζ1 : 1 ≤ ζ)
@@ -394,10 +404,11 @@ theorem sig1_ok {k θ z ζ : ℝ} (hk0 : 0 < k) (hθ0 : 0 < θ) (hz0 : 0 < z) (h
   · push Not at hz
     have hB2 := zeta_B2 k θ z ζ hk0 hθ0 hz0 hB
     have a0 : 0 ≤ 1 + (2*z-1)*θ*ζ := by
-      nlinarith [mul_nonneg (mul_nonneg (show (0:ℝ) ≤ 2*z-1 by linarith) hθ0.le) (show (0:ℝ) ≤ ζ by linarith)]
+      nlinarith only [mul_nonneg (mul_nonneg (show (0:ℝ) ≤ 2*z-1 by linarith) hθ0.le) (show (0:ℝ) ≤ ζ by linarith),
+        hz, hθ0, hζ1]
     have a1 : 1 + (2*z-1)*θ*ζ ≤ 1 + (2*z-1)*(1 - (WindowScalar.n k)*θ*z/(k*(1+θ*z))) := by
       simp only [WindowScalar.n]
-      nlinarith
+      nlinarith only [hz, hB2]
     have := pow_le_pow_left₀ a0 a1 2
     linarith
 
@@ -408,13 +419,13 @@ end FromInputs
 theorem A_mono (k θ Y y : ℝ) (hk0 : 0 < k) (hk1 : k < 1) (hθ0 : 0 < θ) (hθ1 : θ < 1)
     (hY : 0 < Y) (hYy : Y ≤ y) :
     Y*(1-k*(1-θ))/(k*θ+(1-k)*Y) ≤ y*(1-k*(1-θ))/(k*θ+(1-k)*y) := by
-  have h1d : 0 < 1 - k*(1-θ) := by nlinarith [mul_pos hk0 hθ0]
+  have h1d : 0 < 1 - k*(1-θ) := by linarith only [mul_pos hk0 hθ0, hk1, hk0, hθ0]
   have hm : 0 < k*θ := mul_pos hk0 hθ0
   have hn : 0 < 1 - k := by linarith
   have hy : 0 < y := lt_of_lt_of_le hY hYy
-  rw [div_le_div_iff₀ (by nlinarith [mul_pos hn hY]) (by nlinarith [mul_pos hn hy])]
+  rw [div_le_div_iff₀ (by linarith only [mul_pos hn hY, hm, hn, hY, hy]) (by linarith only [mul_pos hn hy, hm, hn, hY, hy])]
   have := mul_nonneg (mul_nonneg h1d.le hm.le) (sub_nonneg.2 hYy)
-  nlinarith [this]
+  linarith only [this]
 
 theorem h3_abs (b0 Yw y l S T Tw a v : ℝ) (hYb : b0 ≤ Yw) (hYy : Yw ≤ y) (hTT : T ≤ Tw)
     (hT0 : 0 ≤ T) (hTw1 : Tw < 1) (hy1 : y ≤ 1) (hy0 : 0 < y) (hb0 : 0 ≤ b0) (hl0 : 0 ≤ l)
@@ -423,31 +434,31 @@ theorem h3_abs (b0 Yw y l S T Tw a v : ℝ) (hYb : b0 ≤ Yw) (hYy : Yw ≤ y) (
     (Yw-b0)*(1-(1-Yw)*Tw) ≤ a*(l+Yw)/S^2 := by
   have hTw0 : 0 ≤ Tw := hT0.trans hTT
   have hYw0 : 0 ≤ Yw := hb0.trans hYb
-  have hbw : 0 < 1 - (1-y)*Tw := by nlinarith [mul_nonneg hy0.le hTw0]
+  have hbw : 0 < 1 - (1-y)*Tw := by linarith only [mul_nonneg hy0.le hTw0, hTw1, hy0, hTw0]
   have hbwb : 1 - (1-y)*Tw ≤ 1 - (1-y)*T := by
-    nlinarith [mul_nonneg (sub_nonneg.2 hy1) (sub_nonneg.2 hTT)]
-  have hbY : 1 - (1-Yw)*Tw ≤ 1 - (1-y)*Tw := by nlinarith [mul_nonneg (sub_nonneg.2 hYy) hTw0]
-  have hbY0 : 0 ≤ 1 - (1-Yw)*Tw := by nlinarith [mul_nonneg hYw0 hTw0]
+    linarith only [mul_nonneg (sub_nonneg.2 hy1) (sub_nonneg.2 hTT), hy1, hTT]
+  have hbY : 1 - (1-Yw)*Tw ≤ 1 - (1-y)*Tw := by linarith only [mul_nonneg (sub_nonneg.2 hYy) hTw0, hYy, hTw0]
+  have hbY0 : 0 ≤ 1 - (1-Yw)*Tw := by linarith only [mul_nonneg hYw0 hTw0, hTw1, hYw0, hTw0]
   have hlY : 0 < l + y := by linarith
   have hlYw : 0 < l + Yw + 0 ∨ True := Or.inr trivial
   have stepA : (y-b0)*(1-(1-y)*Tw)*S^2 ≤ a*(l+y) := by
     have e1 := mul_le_mul_of_nonneg_right hmain hbw.le
     have e2 : a*v*(1-(1-y)*Tw) ≤ a*(v*(1-(1-y)*T)) := by
       have := mul_le_mul_of_nonneg_left hbwb hv0
-      nlinarith [mul_le_mul_of_nonneg_left this ha]
+      linarith only [mul_le_mul_of_nonneg_left this ha, this, ha]
     have e3 := mul_le_mul_of_nonneg_left hvb ha
-    nlinarith [e1, e2, e3]
+    linarith only [e1, e2, e3]
   have stepB : (Yw-b0)*(l+y) ≤ (y-b0)*(l+Yw) := by
-    nlinarith [mul_nonneg (add_nonneg hl0 hb0) (sub_nonneg.2 hYy)]
+    linarith only [mul_nonneg (add_nonneg hl0 hb0) (sub_nonneg.2 hYy), hl0, hb0, hYy]
   have hnn : 0 ≤ (y-b0)*(l+Yw) := mul_nonneg (by linarith) (by linarith)
   have stepC : (Yw-b0)*(1-(1-Yw)*Tw)*(l+y) ≤ (y-b0)*(l+Yw)*(1-(1-y)*Tw) := by
     have c1 := mul_le_mul_of_nonneg_right stepB hbY0
     have c2 := mul_le_mul_of_nonneg_left hbY hnn
-    nlinarith [c1, c2]
+    linarith only [c1, c2]
   have stepD : (Yw-b0)*(1-(1-Yw)*Tw)*S^2*(l+y) ≤ a*(l+Yw)*(l+y) := by
     have d1 := mul_le_mul_of_nonneg_right stepC hS2.le
     have d2 := mul_le_mul_of_nonneg_left stepA (show 0 ≤ l + Yw by linarith)
-    nlinarith [d1, d2]
+    linarith only [d1, d2]
   have stepE : (Yw-b0)*(1-(1-Yw)*Tw)*S^2 ≤ a*(l+Yw) := le_of_mul_le_mul_right stepD hlY
   rw [le_div_iff₀ hS2]
   exact stepE
@@ -490,7 +501,7 @@ theorem T_le {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ r)
   have hTpos := I.hT
   have key : T*((1+k*θ*z)^2*WindowScalar.Y k θ z) ≤ k*θ*z*(1-θ+θ*z) := by
     have := mul_le_mul_of_nonneg_left hYy (mul_nonneg hTpos.le (sq_nonneg (1+k*θ*z)))
-    nlinarith [this, g2]
+    linarith only [this, g2]
   exact (le_div_iff₀ (mul_pos (pow_pos hS0 2) hYp)).2 key
 
 theorem h3_of {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ r)
@@ -509,13 +520,13 @@ theorem h3_of {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ r)
   intro hb
   have hm3 := moving3 I _ hsg
   have hσ := WindowScalar.sig1_nonneg k θ z
-  have hP0 : 0 < 1 - θ + θ*z := by nlinarith [mul_pos hθ I.hz0]
+  have hP0 : 0 < 1 - θ + θ*z := by nlinarith only [mul_pos hθ I.hz0, hθ1, hθ]
   have hTw1 : WindowScalar.T k θ z < 1 := by
     have : WindowScalar.T k θ z ≤ z / (WindowScalar.S k θ z)^2 := min_le_left _ _
     have hS1 : (1:ℝ) ≤ WindowScalar.S k θ z := by
       show (1:ℝ) ≤ 1 + k*θ*z
-      have := I.hz0; nlinarith [mul_pos (mul_pos hk0 hθ) I.hz0]
-    have : z / (WindowScalar.S k θ z)^2 ≤ z := div_le_self I.hz0.le (by nlinarith)
+      have := I.hz0; linarith only [mul_pos (mul_pos hk0 hθ) I.hz0, hk0, hθ]
+    have : z / (WindowScalar.S k θ z)^2 ≤ z := div_le_self I.hz0.le (by nlinarith only [hS1])
     linarith [I.hz1]
   exact h3_abs (θ*(1-z)) (WindowScalar.Y k θ z) y (k*θ*z) (1+k*θ*z) T (WindowScalar.T k θ z)
     (k*(1-θ+θ*z)*WindowScalar.sig1 k θ z) v hb hY1 hTW I.hT.le hTw1 I.hy1.le hy0
@@ -549,7 +560,7 @@ theorem h4_of {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ r)
   have hc : y*(1 - WindowScalar.sig2 θ z/(θ*(1+k*θ*z+z))) ≤ θ*(1-z) := by
     rw [e]
     have : y - θ*(1-z) ≤ ((1-θ+2*θ*z)^2/4)*y/(θ*(1+k*θ*z+z)) := by
-      rw [le_div_iff₀ hQ]; nlinarith [hy]
+      rw [le_div_iff₀ hQ]; nlinarith only [hy]
     have e2 : y*(1 - (1-θ+2*θ*z)^2/4/(θ*(1+k*θ*z+z))) =
         y - ((1-θ+2*θ*z)^2/4)*y/(θ*(1+k*θ*z+z)) := by field_simp
     rw [e2]; linarith
@@ -557,7 +568,7 @@ theorem h4_of {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ r)
   by_cases hcs : 0 ≤ 1 - WindowScalar.sig2 θ z / (θ*(1+k*θ*z+z))
   · exact (mul_le_mul_of_nonneg_right hY1 hcs).trans hc
   · push Not at hcs
-    nlinarith [mul_pos hYpos (neg_pos.2 hcs)]
+    linarith only [mul_pos hYpos (neg_pos.2 hcs), hb0, hYpos, hcs]
 
 theorem window_false_of_tail {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ r)
     (hθ0 : 2/5 < θ) (hθ1 : θ < 13/20) (hz : 1/10 ≤ z) : False := by
@@ -572,8 +583,8 @@ theorem window_false_of_tail {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z 
   have hn0 : 0 < 1 - k := by linarith [I.hk1]
   have hA0 : 0 < ThetaTails.A0 k θ y := by
     unfold ThetaTails.A0 ThetaTails.d ThetaTails.m ThetaTails.n ThetaTails.U
-    exact div_pos (mul_pos hy0 (by nlinarith [mul_pos hk0 hθ]))
-      (by nlinarith [mul_pos hk0 hθ, mul_pos hn0 hy0])
+    exact div_pos (mul_pos hy0 (by linarith only [mul_pos hk0 hθ, hn0, hk0, hθ]))
+      (by linarith only [mul_pos hk0 hθ, mul_pos hn0 hy0, hk0, hθ, hn0, hy0])
   obtain ⟨hGlt, hw18, hkm⟩ := wall18_abs k θ z T v y ζ (ThetaTails.n k) (ThetaTails.m k θ)
     (ThetaTails.l k θ z) (ThetaTails.d k θ) (ThetaTails.P θ z) (ThetaTails.D k θ z)
     (ThetaTails.S k θ z) (ThetaTails.H k θ z h) (ThetaTails.G k θ z h) (ThetaTails.K k θ z h y)
@@ -588,7 +599,7 @@ theorem window_false_of_tail {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z 
     exact max_le_max le_rfl (A_mono k θ _ y hk0 I.hk1 hθ I.hθ1 hYpos hY1)
   have hco : 0 ≤ (k + ThetaTails.l k θ z) * (1 - ThetaTails.d k θ) := by
     have : 0 < 1 - ThetaTails.d k θ := by
-      simp only [ThetaTails.d, ThetaTails.U]; nlinarith [mul_pos hk0 hθ]
+      simp only [ThetaTails.d, ThetaTails.U]; linarith only [mul_pos hk0 hθ, hn0, hk0, hθ]
     have : 0 < k + ThetaTails.l k θ z := by
       simp only [ThetaTails.l]; have := I.hz0; positivity
     positivity
@@ -597,20 +608,20 @@ theorem window_false_of_tail {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z 
     have e : WindowScalar.G k θ z = ThetaTails.m k θ * ThetaTails.S k θ z
         - (k + ThetaTails.l k θ z) * (1 - ThetaTails.d k θ) * WindowScalar.E k θ z := rfl
     rw [e]
-    nlinarith [mul_le_mul_of_nonneg_left hEle hco]
+    linarith only [mul_le_mul_of_nonneg_left hEle hco, hEle, hco]
   have hG : 0 < WindowScalar.G k θ z := by
     have := I.c0
     linarith
   -- (1)
   have hθD : θ * ThetaTails.D k θ z ≤ ThetaTails.S k θ z := by
     simp only [ThetaTails.D, ThetaTails.P, ThetaTails.U, ThetaTails.S, ThetaTails.l]
-    nlinarith [mul_pos hk0 hθ, mul_pos (mul_pos hk0 hθ) I.hz0,
+    nlinarith only [mul_pos hk0 hθ, mul_pos (mul_pos hk0 hθ) I.hz0,
       mul_pos (mul_pos (mul_pos hk0 hθ) I.hz0) (sub_pos.2 I.hθ1),
-      mul_pos (mul_pos hk0 hθ) (sub_pos.2 I.hθ1), I.hk1]
+      mul_pos (mul_pos hk0 hθ) (sub_pos.2 I.hθ1), I.hk1, hθ1, hn0, hk0, hθ, hθ0]
   have hθD0 : 0 < θ * ThetaTails.D k θ z := by
     simp only [ThetaTails.D, ThetaTails.P, ThetaTails.U]
     have := I.hz0
-    have : 0 < 1 - θ + θ*z := by nlinarith [mul_pos hθ I.hz0]
+    have : 0 < 1 - θ + θ*z := by nlinarith only [mul_pos hθ I.hz0, hθ1, hθ]
     positivity
   have hc1 : 0 ≤ ThetaTails.S k θ z / (θ * ThetaTails.D k θ z) - 1 := by
     have : 1 ≤ ThetaTails.S k θ z / (θ * ThetaTails.D k θ z) := (one_le_div hθD0).2 hθD
@@ -633,7 +644,7 @@ theorem window_false_of_tail {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z 
     have mv := (moving I _ hsg).1
     have : WindowScalar.Y k θ z - θ*(1-z) ≤ k*(1-θ+θ*z)*WindowScalar.sig1 k θ z/(1+k*θ*z+z) := by
       rw [le_div_iff₀ hSz]
-      nlinarith [mul_le_mul_of_nonneg_right hY1 hSz.le, mv]
+      linarith only [mul_le_mul_of_nonneg_right hY1 hSz.le, mv, hY1, hSz]
     have e : k * WindowScalar.P θ z * WindowScalar.sig1 k θ z / (WindowScalar.S k θ z + z)
         = k*(1-θ+θ*z)*WindowScalar.sig1 k θ z/(1+k*θ*z+z) := rfl
     rw [e]; linarith

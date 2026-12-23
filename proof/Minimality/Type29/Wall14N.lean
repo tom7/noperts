@@ -325,14 +325,15 @@ theorem XY_neg (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k
       rw [N.x1, N.x3, N.x4, N.x5, N.x6]; simp only [nfP]; rw [← L.hs, ← L.ht]; module
     have hd := congrArg (fun v => ⟪v, W⟫) hZ_eq
     simp only [inner_add_left, real_inner_smul_left, hYW] at hd
-    nlinarith [mul_pos H.hs (neg_pos.2 hXW)]
+    linarith only [mul_pos H.hs (neg_pos.2 hXW), hUW, hd, hXW]
   have hAW_ge := rowW N hN L H hs hg h1 hq hL one_pos hν_nn (by linarith) hYW.ge hXW hZW
   have hA_eq : x 2 - x 1 = k • (x 3 - x 6) + (k * s - c) • (x 4 - x 1) + (k * t - e) • (x 5 - x 1) := by
     rw [L.hc, L.he, L.hk, N.x1, N.x2, N.x3, N.x4, N.x5, N.x6]; simp only [nfP]; rw [← L.hs, ← L.ht]; module
   have hd := congrArg (fun v => ⟪v, W⟫) hA_eq
   simp only [inner_add_left, real_inner_smul_left, hYW] at hd
   have : ⟪x 2 - x 1, W⟫ < 0 := by
-    nlinarith [mul_pos H.hk (neg_pos.2 hUW), mul_nonneg (sub_nonneg.2 hcks) (neg_pos.2 hXW).le]
+    linarith only [mul_pos H.hk (neg_pos.2 hUW), mul_nonneg (sub_nonneg.2 hcks) (neg_pos.2 hXW).le,
+      hAW_ge, hd, hUW, hcks, hXW]
   linarith
 
 set_option maxHeartbeats 800000 in
@@ -522,7 +523,7 @@ theorem wall14 (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k
     have hstep1 : r * (1 - t) * t < (s * G + r * (1 - t) * (s - 1)) * z := by linarith
     have hstep2 : g * (a - h * s) * (r * (1 - t) * t) <
         (s * G + r * (1 - t) * (s - 1)) * (e * (a - h) - h * t * g) := by
-      nlinarith [mul_pos hg hahs_pos]
+      nlinarith only [mul_pos hg hahs_pos, h12a, hcoeff, h13, hg, hahs_pos]
     have hdiff :
         s * G * (e * (a - h) - h * t * g) - r * (1 - t) * (a - h) * (t * g - (s - 1) * e) =
         (s * G + r * (1 - t) * (s - 1)) * (e * (a - h) - h * t * g) -

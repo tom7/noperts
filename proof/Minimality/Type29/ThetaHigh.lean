@@ -37,7 +37,7 @@ theorem moving {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ r) 
     have : (0:ℝ) ≤ r*(ζ-1)*(T*v) :=
       mul_nonneg (mul_nonneg hr0.le (by linarith)) (mul_pos hT hv0).le
     have cv' : v ≤ k*θ*z + r + (1 - r*ζ)*(T*v) := cv
-    nlinarith
+    linarith only [this, cv']
   have h3 : v*(1+k*θ*z)^2 ≤ (k*θ*z+r)*(1+k*θ*z)^2 + (1-r)*z*v := by
     have e1 := mul_le_mul_of_nonneg_right h1 hS2.le
     have e2 : (1-r)*v*(T*(1+k*θ*z)^2) ≤ (1-r)*v*z :=
@@ -202,16 +202,17 @@ theorem n_lt_z {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ r) 
   have hP0 : 0 < 1-θ+θ*z := add_pos hU0 (mul_pos hθ0 hz0)
   have hUθ : 0 < (1-θ)*(1+θ*z) := mul_pos hU0 (add_pos zero_lt_one (mul_pos hθ0 hz0))
   have e1 : (1-θ)*(1-z)*(1+θ*z) ≤ (1-θ)*(1-z)+θ*z+k*θ*z*(1-θ+θ*z) := by
-    nlinarith [mul_nonneg (mul_nonneg hθ0.le hz0.le) (mul_nonneg hU0.le (show 0 ≤ 1 - z by linarith)),
+    linarith only [mul_nonneg (mul_nonneg hθ0.le hz0.le) (mul_nonneg hU0.le (show 0 ≤ 1 - z by linarith)),
       mul_nonneg hz0.le (mul_nonneg (mul_nonneg hk0.le hθ0.le) hP0.le),
-      mul_nonneg (mul_nonneg hθ0.le hz0.le) (show 0 ≤ 1 - (1-θ)*(1-z) by nlinarith)]
+      mul_nonneg (mul_nonneg hθ0.le hz0.le) (show 0 ≤ 1 - (1-θ)*(1-z) by nlinarith), hz0, hk0,
+      hθ0, hP0, hz1]
   have hn0 : 0 < 1 - k := by linarith
   by_contra hc; push Not at hc
   have a := mul_le_mul_of_nonneg_left e1 hn0.le
   have b : (1-k)*(1-z) < k*z := by
     by_contra hb; push Not at hb
-    nlinarith [mul_nonneg hUθ.le (sub_nonneg.2 hb)]
-  nlinarith
+    linarith only [mul_nonneg hUθ.le (sub_nonneg.2 hb), h9, a, hUθ, hb]
+  linarith only [hc, b]
 
 /-- A203 (11): `t1/z < 1/(1+z/2)` in the form `(1-k)(1+z/2) < kz`. -/
 theorem tail11 {k θ z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ : 13/20 ≤ θ) (hθ1 : θ < 1)
@@ -222,25 +223,26 @@ theorem tail11 {k θ z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ : 13/20 ≤ θ) (
   have hU0 : 0 < 1-θ := by linarith
   have hθ0 : 0 < θ := by linarith
   have hP0 : 0 < 1-θ+θ*z := add_pos hU0 (mul_pos hθ0 hz0)
-  have hq1 : 0 ≤ θ^2+θ-1 := by nlinarith
+  have hq1 : 0 ≤ θ^2+θ-1 := by nlinarith only [hθ, hk0, hθ1, hk1]
   have hUθ : 0 < (1-θ)*(1+θ*z) := mul_pos hU0 (add_pos zero_lt_one (mul_pos hθ0 hz0))
   have e1 : (1-θ)*(1+θ*z) ≤ (1-θ)*(1-z)+θ*z+k*θ*z*(1-θ+θ*z) := by
     linarith only [mul_nonneg hz0.le hq1,
       mul_nonneg hz0.le (mul_nonneg (mul_nonneg hk0.le hθ0.le) hP0.le)]
   have e2 : 1-k < k*z := by
     by_contra hc; push Not at hc
-    nlinarith [mul_le_mul_of_nonneg_left e1 hn0.le,
-      mul_nonneg hUθ.le (show (0:ℝ) ≤ (1-k) - k*z by linarith)]
+    linarith only [mul_le_mul_of_nonneg_left e1 hn0.le,
+      mul_nonneg hUθ.le (show (0:ℝ) ≤ (1-k) - k*z by linarith), h9, e1, hn0, hUθ, hc]
   have e3 : (1-θ) ≤ k*(1-θ+θ*z) := by
     have : 0 < k + k*z - 1 := by linarith
-    nlinarith [mul_pos hU0 this,
-      mul_nonneg hk0.le (mul_nonneg hz0.le (show 0 ≤ θ-(1-θ) by linarith))]
+    nlinarith only [mul_pos hU0 this,
+      mul_nonneg hk0.le (mul_nonneg hz0.le (show 0 ≤ θ-(1-θ) by linarith)), hU0, this, hk0, hz0, hθ,
+      hθ1]
   have e4 : (1+θ*z)*(1+z/2)*(1-θ) ≤ (1-θ)*(1-z)+θ*z+k*θ*z*(1-θ+θ*z) := by
     have a : θ*z*(1-θ) ≤ k*θ*z*(1-θ+θ*z) := by
       linarith only [mul_nonneg (mul_nonneg hθ0.le hz0.le) (sub_nonneg.2 e3)]
     have b : 0 ≤ θ - 3/2*(1-θ) - 1/2*(1-θ)*θ*z := by
-      nlinarith [mul_nonneg (mul_nonneg hU0.le hθ0.le) (sub_nonneg.2 hz1.le),
-        mul_nonneg (sub_nonneg.2 hθ) (sub_nonneg.2 hθ)]
+      nlinarith only [mul_nonneg (mul_nonneg hU0.le hθ0.le) (sub_nonneg.2 hz1.le),
+        mul_nonneg (sub_nonneg.2 hθ) (sub_nonneg.2 hθ), hθ, hθ1, hU0, hθ0, hz1]
     linarith only [a, mul_nonneg hz0.le b]
   by_contra hc; push Not at hc
   linarith only [h9, mul_le_mul_of_nonneg_left e4 hn0.le, mul_nonneg hUθ.le (sub_nonneg.2 hc)]
@@ -253,7 +255,7 @@ theorem far {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ r) :
   have e := mul_le_mul_of_nonneg_left c4 hθ0.le
   have hne := hθ0.ne'
   have : θ*(t1 k*((1-θ)/θ)*y) = t1 k*(1-θ)*y := by field_simp
-  nlinarith [e, this]
+  linarith only [e, this]
 
 /-- case `1/10 ≤ z ≤ 1/2`: numerics after (6). -/
 theorem caseA {θ z n t y : ℝ} (hθ : 13/20 ≤ θ) (hθ1 : θ < 1) (hz : 0 < z) (hz2 : z ≤ 1/2)
@@ -261,15 +263,15 @@ theorem caseA {θ z n t y : ℝ} (hθ : 13/20 ≤ θ) (hθ1 : θ < 1) (hz : 0 < 
     (hfar : θ*(θ - n*z) ≤ (θ + t*(1-θ) - n*z*θ)*y)
     (hy : y ≤ θ*(1-z) + 37/100*(72/125)*z) : False := by
   have hθ0 : 0 < θ := by linarith
-  have ht4 : t ≤ 2/5 := by nlinarith [mul_pos ht0 hz]
-  have hnz : n < z := by nlinarith [mul_pos hn0 hz]
-  have hn1 : n*z < 1/4 := by nlinarith [mul_lt_mul_of_pos_right hnz hz]
+  have ht4 : t ≤ 2/5 := by nlinarith only [mul_pos ht0 hz, hz2, hθ, ht, hθ1, hz]
+  have hnz : n < z := by nlinarith only [mul_pos hn0 hz, hn, hn0, hz]
+  have hn1 : n*z < 1/4 := by nlinarith only [mul_lt_mul_of_pos_right hnz hz, hz2, hnz, hz]
   have hC0 : 0 ≤ θ + t*(1-θ) - n*z*θ := by
-    nlinarith [mul_nonneg ht0.le (show 0 ≤ 1-θ by linarith),
-      mul_nonneg hθ0.le (show 0 ≤ 1 - n*z by linarith)]
+    nlinarith only [mul_nonneg ht0.le (show 0 ≤ 1-θ by linarith),
+      mul_nonneg hθ0.le (show 0 ≤ 1 - n*z by linarith), ht0, hθ1, hθ0, hz2, hn0, hn, hnz]
   have hC1 : θ + t*(1-θ) - n*z*θ ≤ 152/125*θ := by
-    nlinarith [mul_le_mul_of_nonneg_right ht4 (show 0 ≤ 1-θ by linarith),
-      mul_nonneg (mul_nonneg hn0.le hz.le) hθ0.le]
+    nlinarith only [mul_le_mul_of_nonneg_right ht4 (show 0 ≤ 1-θ by linarith),
+      mul_nonneg (mul_nonneg hn0.le hz.le) hθ0.le, hθ, hz2, hn0, hnz, ht4, hθ1, hz, hθ0]
   have e1 : θ*(θ - n*z) ≤ (θ + t*(1-θ) - n*z*θ)*(θ*(1-z) + 37/100*(72/125)*z) :=
     hfar.trans (mul_le_mul_of_nonneg_left hy hC0)
   have e2 : θ*(θ - n*z) ≤
@@ -286,14 +288,16 @@ theorem caseA {θ z n t y : ℝ} (hθ : 13/20 ≤ θ) (hθ1 : θ < 1) (hz : 0 < 
     have a2 := mul_le_mul_of_nonneg_left ht.le
       (show 0 ≤ 7/20*(1-z)*(1+3/2*z) by positivity)
     have hp : 0 ≤ z^2*(7/40 - 3/80*z - 13/40*z^2) := by
-      apply mul_nonneg (sq_nonneg z); nlinarith
+      apply mul_nonneg (sq_nonneg z); nlinarith only [hz2, hθ, hθ1, hz]
     linarith only [a1, a2, hp]
   have nu2 := le_of_mul_le_mul_right nu1 (mul_pos hZ1 hZ2)
   have e5 : z*n*(1-θ+θ*z) ≤ z*n*(7/20+13/20*z) := by
-    nlinarith [mul_nonneg (mul_nonneg hz.le hn0.le)
-      (mul_nonneg (sub_nonneg.2 hθ) (show 0 ≤ 1-z by linarith))]
+    nlinarith only [mul_nonneg (mul_nonneg hz.le hn0.le)
+      (mul_nonneg (sub_nonneg.2 hθ) (show 0 ≤ 1-z by linarith)),
+      hz, hn0, hθ, hz2, hnz]
   have e6 : t*(1-θ)*(1-z) ≤ 7/20*t*(1-z) := by
-    nlinarith [mul_nonneg (mul_nonneg ht0.le (show 0 ≤ 1-z by linarith)) (sub_nonneg.2 hθ)]
+    nlinarith only [mul_nonneg (mul_nonneg ht0.le (show 0 ≤ 1-z by linarith)) (sub_nonneg.2 hθ),
+      ht0, hz2, hn0, hnz, hθ]
   have e7 : z*θ ≤ z*(61/100) := by linarith only [e3, e5, e6, nu2, hz]
   have := le_of_mul_le_mul_left e7 hz
   linarith
@@ -306,14 +310,14 @@ theorem caseB {θ z n q y s : ℝ} (hθ : 13/20 ≤ θ) (hθ1 : θ < 1) (hz : 1/
     (hs : 1 + 27/20*z ≤ s) (hm7 : θ*s*(y - θ*(1-z)) ≤ z^2*y) : False := by
   have hθ0 : 0 < θ := by linarith
   have hz0 : 0 < z := by linarith
-  have hn4 : n ≤ 2/5 := by nlinarith
-  have hq1 : q ≤ 1 := by nlinarith [mul_nonneg hq0 hz0.le]
+  have hn4 : n ≤ 2/5 := by nlinarith only [hz1, hθ, hn, hθ1, hz]
+  have hq1 : q ≤ 1 := by nlinarith only [mul_nonneg hq0 hz0.le, hq, hq0, hz0]
   have hs0 : 0 < s := by linarith
   have hΦ : 0 < θ*s - z^2 := by
-    nlinarith [mul_le_mul_of_nonneg_right hθ hs0.le]
+    nlinarith only [mul_le_mul_of_nonneg_right hθ hs0.le, hz1, hs, hθ, hs0, hz]
   have hC0 : 0 ≤ θ + q*z*(1-θ) - n*z*θ := by
-    nlinarith [mul_nonneg (mul_nonneg hq0 hz0.le) (show 0 ≤ 1-θ by linarith),
-      mul_nonneg hθ0.le (show 0 ≤ 1 - n*z by nlinarith)]
+    nlinarith only [mul_nonneg (mul_nonneg hq0 hz0.le) (show 0 ≤ 1-θ by linarith),
+      mul_nonneg hθ0.le (show 0 ≤ 1 - n*z by nlinarith), hq0, hz0, hθ1, hθ0, hθ, hz1, hn0, hn]
   have m7' : y*(θ*s - z^2) ≤ θ^2*s*(1-z) := by linarith only [hm7]
   have f1 : θ*(θ - n*z)*(θ*s - z^2) ≤ (θ + q*z*(1-θ) - n*z*θ)*(θ^2*s*(1-z)) := by
     linarith only [mul_le_mul_of_nonneg_right hfar hΦ.le, mul_le_mul_of_nonneg_left m7' hC0]
@@ -325,30 +329,32 @@ theorem caseB {θ z n q y s : ℝ} (hθ : 13/20 ≤ θ) (hθ1 : θ < 1) (hz : 1/
     have : z*(θ*s*(θ - n*(1-θ+θ*z) - q*(1-θ)*(1-z))) ≤ z*(z*(θ - n*z)) := by linarith only [f2]
     exact le_of_mul_le_mul_left this hz0
   have hRc : n*(7/20+13/20*z) + 7/20*(1-z)*q ≤ 23/40 := by
-    nlinarith [mul_nonneg hn0.le (show 0 ≤ 1 - (7/20+13/20*z) by linarith),
-      mul_nonneg (show 0 ≤ 1-z by linarith) (show 0 ≤ 1-q by linarith)]
+    nlinarith only [mul_nonneg hn0.le (show 0 ≤ 1 - (7/20+13/20*z) by linarith),
+      mul_nonneg (show 0 ≤ 1-z by linarith) (show 0 ≤ 1-q by linarith), hθ, hθ1, hz1, hn0, hn, hq1]
   by_cases hY : θ ≤ n*(7/20+13/20*z) + 7/20*(1-z)*q
   · linarith
   push Not at hY
   have hXY : θ - n*(7/20+13/20*z) - 7/20*(1-z)*q ≤ θ - n*(1-θ+θ*z) - q*(1-θ)*(1-z) := by
-    nlinarith [mul_nonneg hn0.le (mul_nonneg (sub_nonneg.2 hθ) (show 0 ≤ 1-z by linarith)),
-      mul_nonneg hq0 (mul_nonneg (sub_nonneg.2 hθ) (show 0 ≤ 1-z by linarith))]
+    nlinarith only [mul_nonneg hn0.le (mul_nonneg (sub_nonneg.2 hθ) (show 0 ≤ 1-z by linarith)),
+      mul_nonneg hq0 (mul_nonneg (sub_nonneg.2 hθ) (show 0 ≤ 1-z by linarith)), hn0, hθ, hz1, hq0]
   have hYp : 0 < θ - n*(7/20+13/20*z) - 7/20*(1-z)*q := by linarith
   have f4 : θ*((1+27/20*z)*(θ - n*(7/20+13/20*z) - 7/20*(1-z)*q)) ≤ z*(θ - n*z) := by
     have : (1+27/20*z)*(θ - n*(7/20+13/20*z) - 7/20*(1-z)*q) ≤
         s*(θ - n*(1-θ+θ*z) - q*(1-θ)*(1-z)) := by
-      nlinarith [mul_nonneg (sub_nonneg.2 hs)
+      nlinarith only [mul_nonneg (sub_nonneg.2 hs)
           (show 0 ≤ θ - n*(1-θ+θ*z) - q*(1-θ)*(1-z) by linarith),
-        mul_nonneg (show (0:ℝ) ≤ 1+27/20*z by linarith) (sub_nonneg.2 hXY)]
+        mul_nonneg (show (0:ℝ) ≤ 1+27/20*z by linarith) (sub_nonneg.2 hXY), hs, hθ, hRc, hXY, hθ1,
+        hz]
     linarith only [mul_le_mul_of_nonneg_left this hθ0.le, f3]
   have hin : 0 ≤ (1+27/20*z)*(θ + 13/20 - (n*(7/20+13/20*z) + 7/20*(1-z)*q)) - z := by
-    nlinarith [mul_nonneg (show (0:ℝ) ≤ 1+27/20*z by linarith)
-      (show 0 ≤ θ + 13/20 - (n*(7/20+13/20*z) + 7/20*(1-z)*q) - 29/40 by linarith)]
+    nlinarith only [mul_nonneg (show (0:ℝ) ≤ 1+27/20*z by linarith)
+      (show 0 ≤ θ + 13/20 - (n*(7/20+13/20*z) + 7/20*(1-z)*q) - 29/40 by linarith),
+      hθ, hθ1, hz1, hz, hRc]
   have hf0 : 13/20*((1+27/20*z)*(13/20 - (n*(7/20+13/20*z) + 7/20*(1-z)*q)) - z) + n*z^2 ≤ 0 := by
     linarith only [mul_nonneg (sub_nonneg.2 hθ) hin, f4]
   have hf : (1+27/20*z)*(13/20 - (n*(7/20+13/20*z) + 7/20*(1-z)*q)) - z + 3/2*n*z^2 ≤ 0 := by
     linarith only [hf0, mul_nonneg hn0.le (sq_nonneg z)]
-  have hc0 : 0 ≤ (1+27/20*z)*(7/20+13/20*z) - 3/2*z^2 := by nlinarith
+  have hc0 : 0 ≤ (1+27/20*z)*(7/20+13/20*z) - 3/2*z^2 := by nlinarith only [hθ, hθ1, hz, hz1]
   have hnZ : n*(1+3/2*z) ≤ z := hn.le
   have hqZ : q*(1+z/2) ≤ 1 := hq.le
   have a1 := mul_le_mul_of_nonneg_left hnZ
@@ -358,8 +364,9 @@ theorem caseB {θ z n q y s : ℝ} (hθ : 13/20 ≤ θ) (hθ1 : θ < 1) (hz : 1/
       have : 0 ≤ 1 - z := by linarith
       positivity)
   have hpoly : 0 < 3/10 + 9/50*z - 613/800*z^2 + 217/320*z^3 + 249/800*z^4 := by
-    nlinarith [mul_nonneg (show 0 ≤ 1 - z by linarith) (show 0 ≤ 3/10 + 12/25*z by linarith),
-      mul_nonneg (sq_nonneg z) (show 0 ≤ z - 1/2 by linarith), sq_nonneg z, pow_pos hz0 4]
+    nlinarith only [mul_nonneg (show 0 ≤ 1 - z by linarith) (show 0 ≤ 3/10 + 12/25*z by linarith),
+      mul_nonneg (sq_nonneg z) (show 0 ≤ z - 1/2 by linarith), sq_nonneg z, pow_pos hz0 4, hθ, hθ1,
+      hz, hz1, hz0]
   have hmul := mul_le_mul_of_nonneg_right hf
     (show 0 ≤ (1+z/2)*(1+3/2*z) by positivity)
   linarith only [a1, a2, hmul, hpoly]
@@ -378,17 +385,17 @@ theorem high_false {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ
   have h9 := wall9 I
   have h11 := tail11 hk0 hk1 hθ hθ1 hz0 hz1 h9
   have hnz : (1-k)*(1+3/2*z) < z := by linarith
-  have hn4 : 1 - k ≤ 2/5 := by nlinarith
+  have hn4 : 1 - k ≤ 2/5 := by nlinarith only [hz1, h11, hz]
   have hk6 : 3/5 ≤ k := by linarith
   obtain ⟨t, ht⟩ : ∃ t, t = t1 k := ⟨_, rfl⟩
   have htk : t*k = 1-k := by rw [ht]; unfold t1 n; field_simp
   have ht0 : 0 < t := by
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg (neg_nonneg.2 hc) hk0.le]
+    linarith only [mul_nonneg (neg_nonneg.2 hc) hk0.le, hk1, htk, hc, hk0]
   have htz : t*(1+z/2) < z := by
     by_contra hc; push Not at hc
     have e : t*k*(1+z/2) = (1-k)*(1+z/2) := by rw [htk]
-    nlinarith [mul_le_mul_of_nonneg_left hc hk0.le, e, h11]
+    nlinarith only [mul_le_mul_of_nonneg_left hc hk0.le, e, h11, hc, hk0]
   have hfar := far I
   rw [← ht] at hfar
   have hζθ' : θ*ζ < 1 := by
@@ -401,23 +408,24 @@ theorem high_false {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ
     have hf0 : 0 ≤ 1 + (2*z-1)*θ*ζ := by
       linarith only [hz0, mul_nonneg (show 0 ≤ 1-2*z by linarith only [hzh]) (sub_nonneg.mpr hζθ'.le)]
     have hfg : 1 + (2*z-1)*θ*ζ ≤ 1 - θ + 2*θ*z := by
-      nlinarith [mul_nonneg (show 0 ≤ 1-2*z by linarith)
-        (mul_nonneg hθ0.le (show 0 ≤ ζ - 1 by linarith))]
+      nlinarith only [mul_nonneg (show 0 ≤ 1-2*z by linarith)
+        (mul_nonneg hθ0.le (show 0 ≤ ζ - 1 by linarith)),
+        hzh, hθ0, hζ1]
     have hsg : (1 + (2*z-1)*θ*ζ)^2 ≤ 4*((1-θ+2*θ*z)^2/4) := by
       have := pow_le_pow_left₀ hf0 hfg 2
       linarith
     have m6 := (moving I _ hsg).1
     have hg1 : 1-θ+2*θ*z ≤ 7/20 + 13/10*z := by
       linarith only [mul_nonneg (sub_nonneg.2 hθ) (show 0 ≤ 1-2*z by linarith only [hzh])]
-    have hg0 : 0 ≤ 1-θ+2*θ*z := by nlinarith [mul_pos hθ0 hz0]
+    have hg0 : 0 ≤ 1-θ+2*θ*z := by linarith only [mul_pos hθ0 hz0, hf0, hfg]
     have hsg1 : (1-θ+2*θ*z)^2/4 ≤ 72/125*z := by
       have h1 : (1-θ+2*θ*z)^2 ≤ (7/20 + 13/10*z)^2 := pow_le_pow_left₀ hg0 hg1 2
       linarith only [h1, mul_nonneg (sub_nonneg.mpr hz) (sub_nonneg.mpr hzh), hz]
-    have hP0 : 0 < 1-θ+θ*z := by nlinarith [mul_pos hθ0 hz0]
+    have hP0 : 0 < 1-θ+θ*z := by nlinarith only [mul_pos hθ0 hz0, hθ1, hf0, hfg]
     have hkP : k*(1-θ+θ*z) ≤ 37/100*(1+k*θ*z+z) := by
-      have hB1 : 0 ≤ 1 - θ + 63/100*θ*z := by nlinarith [mul_pos hθ0 hz0]
+      have hB1 : 0 ≤ 1 - θ + 63/100*θ*z := by nlinarith only [mul_pos hθ0 hz0, hθ1, hP0]
       have hB2 : 1 - θ + 63/100*θ*z ≤ 7/20 + 4095/10000*z := by
-        nlinarith [mul_nonneg (sub_nonneg.2 hθ) (show 0 ≤ 1 - 63/100*z by linarith)]
+        nlinarith only [mul_nonneg (sub_nonneg.2 hθ) (show 0 ≤ 1 - 63/100*z by linarith), hθ, hg1]
       linarith only [hB2, hzh, mul_nonneg (sub_nonneg.2 hk1.le) hB1]
     have hy : y ≤ θ*(1-z) + 37/100*(72/125)*z := by
       have e1 : ((1-θ+2*θ*z)^2/4) * (k*(1-θ+θ*z)) ≤ (72/125*z) * (37/100*(1+k*θ*z+z)) :=
@@ -429,7 +437,8 @@ theorem high_false {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ
     exact caseA hθ hθ1 hz0 hzh hn0 ht0 hnz htz hfar hy
   · -- 1/2 ≤ z < 1
     have hf0 : 0 ≤ 1 + (2*z-1)*θ*ζ := by
-      nlinarith [mul_nonneg (show 0 ≤ 2*z-1 by linarith) (mul_pos hθ0 (show 0 < ζ by linarith)).le]
+      nlinarith only [mul_nonneg (show 0 ≤ 2*z-1 by linarith) (mul_pos hθ0 (show 0 < ζ by linarith)).le,
+        hθ, hθ1, hzh, hθ0, hζ1]
     have hfg : 1 + (2*z-1)*θ*ζ ≤ 2*z := by
       linarith only [mul_nonneg (show 0 ≤ 2*z-1 by linarith only [hzh]) (sub_nonneg.mpr hζθ'.le)]
     have hsg : (1 + (2*z-1)*θ*ζ)^2 ≤ 4*(z^2) := by
@@ -439,14 +448,14 @@ theorem high_false {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ
     obtain ⟨q, hq⟩ : ∃ q, t = q*z := ⟨t/z, by field_simp⟩
     have hq0 : 0 ≤ q := by
       by_contra hc; push Not at hc
-      nlinarith [mul_pos (neg_pos.2 hc) hz0]
+      linarith only [mul_pos (neg_pos.2 hc) hz0, ht0, hq, hc, hz0]
     have hqz : q*(1+z/2) < 1 := by
       by_contra hc; push Not at hc
       rw [hq] at htz
       linarith only [htz, mul_le_mul_of_nonneg_left hc hz0.le]
     rw [hq] at hfar
     have hs : 1 + 27/20*z ≤ 1 + k*θ*z + z := by
-      nlinarith [mul_le_mul hk6 hθ (by norm_num) hk0.le, hz0]
+      nlinarith only [mul_le_mul hk6 hθ (by norm_num) hk0.le, hz0, hθ, hk1, hz1, h11, hz, hn4]
     exact caseB hθ hθ1 hzh hz1 hn0 hq0 hnz hqz hfar hs m7
 
 end

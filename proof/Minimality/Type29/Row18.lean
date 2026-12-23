@@ -185,7 +185,7 @@ theorem row18 (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
   have hnq : 0 < -q := neg_pos.2 hq
   have hp_pos : 0 < p := by
     have : 0 ≤ e * (1 - h) := mul_nonneg H.he.le (by linarith)
-    nlinarith [H.hb, sub_pos.2 hk1]
+    nlinarith only [H.hb, sub_pos.2 hk1, this, hk1]
   have hlam_pos : 0 < lam := div_pos hp_pos hnq
   have hmul : lam * (-q) = p := div_mul_cancel₀ p hnq.ne'
   have hMq : 0 < M + q := by
@@ -206,9 +206,9 @@ theorem row18 (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
     rw [Fq 0, ffp_0]
     have : 0 < (k * b + h * e) + lam * (k * a - h * c) :=
       add_pos (add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he)) (mul_pos hlam_pos H.x0F4)
-    nlinarith
+    nlinarith only [hD, this]
   have hf1 : 0 < ⟪(s0x_fac29 N.facets).N 1, -W⟫ := by
-    rw [Fq 1, ffp_1]; nlinarith [H.hh]
+    rw [Fq 1, ffp_1]; nlinarith only [H.hh, hD]
   have hf2 : ⟪(s0x_fac29 N.facets).N 2, -W⟫ = 0 := by
     rw [Fq 2, ffp_2]
     have h0 : p + lam * q = 0 := by linarith
@@ -239,7 +239,7 @@ theorem row18 (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
       linarith
     exact mul_neg_of_pos_of_neg hD hneg
   have hf4 : 0 < ⟪(s0x_fac29 N.facets).N 4, -W⟫ := by
-    rw [Fq 4, ffp_4]; nlinarith [mul_pos H.hk hlam_pos]
+    rw [Fq 4, ffp_4]; nlinarith only [mul_pos H.hk hlam_pos, hD, hlam_pos]
   have hf5 : ⟪(s0x_fac29 N.facets).N 5, -W⟫ = 0 := by
     rw [Fq 5, ffp_5]; ring
   have hf5' : ⟪(s0x_fac29 N.facets).N 5, x 3 - x 1⟫ < 0 := by
@@ -251,7 +251,7 @@ theorem row18 (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
         _ = g * p + q * e := by rw [hmul]; ring
         _ = (1 - k) * (M + p) := by dsimp only [p, q, g, M]; ring
     have : 0 < (1 - k) * (M + p) := mul_pos (sub_pos.2 hk1) (add_pos hM hp_pos)
-    nlinarith
+    nlinarith only [h_id, hk1, hq, hp_pos, hMq]
   have hf6 : 0 < ⟪(s0x_fac29 N.facets).N 6, -W⟫ := by
     rw [Fq 6, ffp_6]
     have heq : (1 + 0) * -e + lam * (1 - -c - k) = g * lam - e := by dsimp only [g]; ring
@@ -385,7 +385,7 @@ theorem wall18_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain
   have hordS : (1 - t) * (k * a - h * c) < s * (k * b + h * e - k + h) := by
     have := hOS hs.le hq hJ; linarith
   have hLpos : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c) := by
-    nlinarith [mul_pos H.hs (sub_pos.2 hhk)]
+    linarith only [mul_pos H.hs (sub_pos.2 hhk), hordS, hhk]
   have hck : k ≤ c := hCK hs hq
   have hg : 0 < 1 + c - k := by linarith
   have h4' : h * (1 + c) ≤ k * a := hH4 hs hq hJ
@@ -411,7 +411,7 @@ theorem wall18_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain
       have hd := congrArg (fun v => ⟪v, TT x a h c e k⟫) e0
       simp only [inner_add_left, inner_sub_left (_ • _) (_ • _), real_inner_smul_left] at hd
       have hby : b * ⟪x 5 - x 1, TT x a h c e k⟫ ≤ 0 := by
-        nlinarith [hd, h0T, hPT, hXT, H.hh, sub_pos.2 hha]
+        nlinarith only [hd, h0T, hPT, hXT, H.hh, sub_pos.2 hha, hha]
       exact nonpos_of_mul_nonpos_right hby H.hb
     · exact (Transport.rowsT' N hN hD.ha2 hD.hb0 L H hG hm).2.1
   exact row18 N hN hD.hOB L H hs ht h1 hk1 hg hq hCP hYP hUY hUB hYT hha

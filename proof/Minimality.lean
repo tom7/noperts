@@ -13,13 +13,7 @@ public import Minimality.ExcW
 public import Minimality.ResS37
 public import Minimality.WallEdges
 public import Minimality.Type21SAT.Main
-public import Minimality.Type29.SAT.Main
-public import Minimality.Type29.TSAT.FinalBoundary
-public import Minimality.Type29.KSAT.FinalK2
-public import Minimality.Type29.KSAT.FinalZA
-public import Minimality.Type29.KSAT.FinalCaseB
-public import Minimality.Type29.KSAT.FinalK1
-public import Minimality.Type29.KSAT.FinalK1OB
+public import Minimality.Type29.KSAT.OneFinal
 public import Minimality.Type08SAT.Main08
 public import Minimality.Type16UW
 public import Minimality.Type16GenA
@@ -567,8 +561,8 @@ Where the hard types are closed (each proof is complete; the notes named are in 
 * Type 24 (12-18): `not_type24_closed`; `Minimality.T24.Hole24` is closed off `OB1` by
   `T24.ChamberAssembly.open24Rupert_of_coreRest` and on `OB1` by the chain of `type24_coreRest`, ending in
   `Minimality.LeafB.Final.leafBRestP1T_proof'` (notes LEAF-B-OUTLINE.md, TYPE24-CASE-STUDY.md).
-* Type 29 (12-21): classes K2, K3, K4 and the class boundaries by the SAT route and the Slide Lemma;
-  class K1 on the obtuse corner `OB6` by the flat assembly `Minimality.H29.type29_K1_OB6_false`
+* Type 29 (12-21): one SAT core and the Slide Lemma (`Minimality/Type29/KSAT/OneFinal.lean`), except
+  class K1 on the obtuse corner `OB6`: the flat assembly `Minimality.H29.type29_K1_OB6_false`
   (`Minimality/Type29/Main.lean`, ending in `Minimality.H29.Final.stageG_false`; notes TYPE29-CASE-STUDY.md). -/
 
 /-- A realized type with a face of 5 or 6 vertices is not a nopert (Theorem A). -/
@@ -915,8 +909,7 @@ private theorem type24_coreRest : Minimality.T24.ChamberAssembly.CoreRest := by
 /-- **Type 24 is closed** (12-18): no 7-point Nopert realizes the faces of type 24 (general and special
 positions).  SAT + region lemmas leave `Minimality.T24.Hole24` (`T24.type24_rupert_or_hole`), which
 `type24_coreRest` closes (off `OB1`: `T24.ChamberAssembly.open24Rupert_of_coreRest`); its last leaf is leaf b
-(`LeafB.Final.leafBRestP1T_proof'`).  Separate from the case split so that its axioms can be checked
-(`Tests/Axioms.lean`). -/
+(`LeafB.Final.leafBRestP1T_proof'`). -/
 theorem not_type24_closed {x : Fin 7 → ℝ³}
     (hN : IsNopert (Finset.univ.image x))
     (hR : Minimality.RealizesFaces x (Minimality.sevenTypeFaces 23)) : False := by
@@ -935,8 +928,7 @@ theorem not_type24_closed {x : Fin 7 → ℝ³}
   · exact Minimality.T24.Stmt.main_of_open24Rupert
       (Minimality.T24.ChamberAssembly.open24Rupert_of_coreRest type24_coreRest) hN hHole
 
-/-- **Type 08 is closed**: no 7-point Nopert realizes the faces of type 08 (general and special positions).
-Separate from the case split so that its axioms can be checked (`Tests/Axioms.lean`). -/
+/-- **Type 08 is closed**: no 7-point Nopert realizes the faces of type 08 (general and special positions). -/
 theorem not_type08_closed {x : Fin 7 → ℝ³} (_hx : Function.Injective x)
     (hN : IsNopert (Finset.univ.image x))
     (hR : Minimality.RealizesFaces x (Minimality.sevenTypeFaces 7)) : False :=
@@ -1294,58 +1286,12 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))
       (fun _ => Minimality.triGenPar_or_farP_idx hx hgen {0, 2, 4, 5} {0, 3, 6} 0
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))
-  · -- type 29: the octahedron `O = K − 6` with the cap `6` (`Minimality.type29_cap`) has the normal
-    -- form `N` (Lemma 21.1); its class (Lemma 21.2) is the sign pattern of `(a2, b0, V)`. Classes K3
-    -- and K4 are closed by the sign-matrix SAT route (`NF29.isRupert_K3a_closed`, …, Type29SAT/; no
-    -- general-position hypothesis). The class boundaries are closed by the SAT route with tie views (`NF29.isRupert_boundary`, Type29TSAT/), and K2 off `Z1` (`NF29.isRupert_K2_offZ1`, Type29KSAT/) and on `Z1` and `σ(Z1)` (case A by the SAT route, case B by the Slide Lemma and a residue core); K1 on the corner stratum `Z` (`NF29.isRupert_K1_Z`) and off the obtuse corner `OB6` (`NF29.isRupert_K1_offOB6`). K1 on `OB6` (all three face angles at vertex 6 non-acute) off `Z` is closed by `Minimality.H29.type29_K1_OB6_false`
+  · -- type 29: the octahedron `O = K − 6` with the cap `6` (`Minimality.type29_cap`) has the normal form `N` (Lemma 21.1).
+    -- Class K1 on the obtuse corner `OB6` (all three face angles at vertex 6 non-acute), off the stratum `Z` where they are
+    -- right, is `Minimality.H29.type29_K1_OB6_false`; everything else is one SAT core and the Slide Lemma
+    -- (`Minimality/Type29/KSAT/OneFinal.lean`)
     obtain ⟨F, hd⟩ := Minimality.type29_cap hx hvert hR
-    set N := Minimality.IsCap29.toNF29 hx F hd
-    rcases N.classes with hbd | hK2 | hK1 | ⟨ha2, hb0, hV⟩ | ⟨ha2, hb0, hV⟩ | ⟨ha2, hb0, hV⟩ |
-      ⟨ha2, hb0, hV⟩
-    · -- a class boundary (`a2 = 0`, `b0 = 0` or `V = 0`): the SAT route with tie views (`NF29.isRupert_boundary`)
-      exact hnR (N.isRupert_boundary hbd)
-    · -- class K2 (`a2, b0 < 0`): closed by the SAT route with tie views off the strata `Z1` (for `V < 0`) and `σ(Z1)`
-      -- (for `0 < V`), `V = 0` being a class boundary (`NF29.isRupert_K2_offZ1`); on `Z1` and `σ(Z1)` it is closed when the
-      -- edge `x1 - x4` (resp. `x1 - x5`) is not orthogonal to the plane of the facet `015` (resp. `124`) (`NF29.isRupert_K2a_Z1_caseA`,
-      -- `NF29.isRupert_K2b_Z1_caseA`); the residual is that orthogonal case
-      obtain ⟨ha2, hb0⟩ := hK2
-      by_cases hZ : (N.V < 0 ∧ N.s = 1 ∧ N.t = 1 ∧ N.a0 + N.h0 = 0) ∨ (0 < N.V ∧ N.t = 1 ∧ N.s = 1 ∧ N.b2 + N.h2 = 0)
-      · by_cases hA : (N.V < 0 ∧ (N.s = 1 ∧ N.t = 1 ∧ N.a0 + N.h0 = 0) ∧
-            (inner ℝ (x 1 - x 4) (x 0 - x 1) ≠ 0 ∨ inner ℝ (x 1 - x 4) (x 0 - x 5) ≠ 0)) ∨
-          (0 < N.V ∧ (N.t = 1 ∧ N.s = 1 ∧ N.b2 + N.h2 = 0) ∧
-            (inner ℝ (x 1 - x 5) (x 2 - x 1) ≠ 0 ∨ inner ℝ (x 1 - x 5) (x 2 - x 4) ≠ 0))
-        · rcases hA with ⟨hV, hZ1, hA⟩ | ⟨hV, hZ1, hA⟩
-          · exact hnR (N.isRupert_K2a_Z1_caseA ha2 hb0 hV hZ1 hA)
-          · exact hnR (N.isRupert_K2b_Z1_caseA ha2 hb0 hV hZ1 hA)
-        · -- case B: the edge `x1 - x4` (resp. `x1 - x5`) orthogonal to the plane of the facet `015` (resp. `124`); the Slide
-          -- Lemma leaf or the kernel-checked residue core (`NF29.isRupert_K2a_Z1_caseB`, `NF29.isRupert_K2b_Z1_caseB`)
-          rcases hZ with ⟨hV, hZ1⟩ | ⟨hV, hZ1⟩
-          · have hB : inner ℝ (x 1 - x 4) (x 0 - x 1) = 0 ∧ inner ℝ (x 1 - x 4) (x 0 - x 5) = 0 := by
-              by_contra hc; exact hA (Or.inl ⟨hV, hZ1, not_and_or.1 hc⟩)
-            exact hnR (N.isRupert_K2a_Z1_caseB ha2 hb0 hV hZ1 hB)
-          · have hB : inner ℝ (x 1 - x 5) (x 2 - x 1) = 0 ∧ inner ℝ (x 1 - x 5) (x 2 - x 4) = 0 := by
-              by_contra hc; exact hA (Or.inr ⟨hV, hZ1, not_and_or.1 hc⟩)
-            exact hnR (N.isRupert_K2b_Z1_caseB ha2 hb0 hV hZ1 hB)
-      · exact hnR (N.isRupert_K2_offZ1 ha2 hb0 hZ)
-    · -- class K1: `a2 < 0 < b0`, `V < 0` (K1a), or `a2 > 0 > b0`, `V > 0` (K1b)
-      by_cases hZ : inner ℝ (x 3 - x 6) (x 4 - x 6) = 0 ∧ inner ℝ (x 3 - x 6) (x 5 - x 6) = 0 ∧
-          inner ℝ (x 4 - x 6) (x 5 - x 6) = 0
-      · -- on the corner stratum `Z` (vertex 6 trirectangular): the SAT route with the Corner Slide and Level Corner
-        -- Slide clauses (`NF29.isRupert_K1_Z`; K1b as the sigma image of K1a)
-        exact hnR (N.isRupert_K1_Z hK1 hZ)
-      · by_cases hOB : inner ℝ (x 3 - x 6) (x 4 - x 6) ≤ 0 ∧ inner ℝ (x 3 - x 6) (x 5 - x 6) ≤ 0 ∧
-            inner ℝ (x 4 - x 6) (x 5 - x 6) ≤ 0
-        · exact Minimality.H29.type29_K1_OB6_false N hN hK1 hZ hOB
-        · -- some face angle at vertex 6 is acute: the SAT route (`NF29.isRupert_K1_offOB6`)
-          exact hnR (N.isRupert_K1_offOB6 hK1 hOB)
-    · -- class K3a: the SAT route (`NF29.isRupert_K3a_closed`)
-      exact hnR (N.isRupert_K3a_closed ha2 hb0 hV)
-    · -- class K3b: the SAT route (`NF29.isRupert_K3b_closed`)
-      exact hnR (N.isRupert_K3b_closed ha2 hb0 hV)
-    · -- class K4a: the SAT route (`NF29.isRupert_K4a_closed`)
-      exact hnR (N.isRupert_K4a_closed ha2 hb0 hV)
-    · -- class K4b: the SAT route (`NF29.isRupert_K4b_closed`)
-      exact hnR (N.isRupert_K4b_closed ha2 hb0 hV)
+    exact Minimality.H29K.SAT.type29_false (Minimality.IsCap29.toNF29 hx F hd) hN hnR
 
 end
 

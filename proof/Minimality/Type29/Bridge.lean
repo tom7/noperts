@@ -349,27 +349,11 @@ theorem type29_cap {x : Fin 7 → ℝ³} (hx : Function.Injective x)
   rw [this]
   linarith
 
-/-! ### The classes -/
+/-! ### The class coordinate `V` -/
 
 /-- The third class coordinate `V` of Lemma 21.2. -/
 def NF29.V {x : Fin 7 → ℝ³} (N : NF29 x) : ℝ :=
   N.h0 * (1 - N.a2 - N.b2) - N.h2 * (1 - N.a0 - N.b0)
-
-/-- **The classes of the octahedron** (Lemma 21.2) by the signs of `(a2, b0, V)`: a class
-boundary, K2, K1 (`a` or `b` form), K3a, K3b, K4a, K4b. -/
-theorem NF29.classes {x : Fin 7 → ℝ³} (N : NF29 x) :
-    (N.a2 = 0 ∨ N.b0 = 0 ∨ N.V = 0) ∨
-    (N.a2 < 0 ∧ N.b0 < 0) ∨
-    ((N.a2 < 0 ∧ 0 < N.b0 ∧ N.V < 0) ∨ (0 < N.a2 ∧ N.b0 < 0 ∧ 0 < N.V)) ∨
-    (N.a2 < 0 ∧ 0 < N.b0 ∧ 0 < N.V) ∨
-    (0 < N.a2 ∧ N.b0 < 0 ∧ N.V < 0) ∨
-    (0 < N.a2 ∧ 0 < N.b0 ∧ N.V < 0) ∨
-    (0 < N.a2 ∧ 0 < N.b0 ∧ 0 < N.V) := by
-  rcases lt_trichotomy N.a2 0 with ha | ha | ha <;>
-  rcases lt_trichotomy N.b0 0 with hb | hb | hb <;>
-  rcases lt_trichotomy N.V 0 with hv | hv | hv <;>
-  simp only [ha, hb, hv, lt_irrefl, true_and, and_true, true_or, or_true, not_lt.mpr,
-    le_of_lt]
 
 end Minimality
 

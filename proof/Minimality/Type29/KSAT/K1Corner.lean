@@ -12,8 +12,8 @@ public import Minimality.Type29SAT.Nf
 # Type 29, the trirectangular corner stratum `Z`: corner geometry and the clause bridges
 
 Geometry (`par_id`, `csl29`, `lcsl29`): an edge parallel to a facet normal at a trirectangular corner transfers signs.
-Literal bridges (`cslC`, `lcslC`, `cslC_true`, `lcslC_true`) turn these into SAT literals, giving the unit and clause
-lists `unitsK1a`, `clausesK1` and the reduction `nf29_K1_Z_of_core` of the stratum to an unsatisfiable core.
+Literal bridges (`cslC`, `lcslC`, `cslC_true`, `lcslC_true`) turn these into SAT literals, giving the clause list
+`clausesK1` of the single core (`Minimality/Type29/KSAT/OneDefs.lean`).
 -/
 
 set_option autoImplicit false
@@ -238,15 +238,7 @@ theorem lcslC_true (F : S0xFac 9 s0x_S29 x) (hZ : CornerZ x) (hNR : ¬ IsRupert 
     have := tp_false (EI_ok Wv M hWM).2.2 lM6 (hl _ (by simp [lcslC]))
     rwa [dv_EI F Wv M hWM, eM6] at this
 
-/-! ### Part 3: the class literals, the clause list, the frame -/
-
-open V W in
-/-- The class literals of class K1a on `Z`: `[0134]+ [0245]- [1235]-` and the six zero literals of
-`T:d36.d46`, `T:d36.d56`, `T:d46.d56` (edges `17 = 36`, `19 = 46`, `20 = 56`). -/
-def unitsK1a : List LitW :=
-  [(true, base (br 0 1 3 4)), (true, base (ng (br 0 2 4 5))), (true, base (ng (br 1 2 3 5))),
-   (false, base (tp 17 19)), (false, base (tq 17 19)), (false, base (tp 17 20)), (false, base (tq 17 20)),
-   (false, base (tp 19 20)), (false, base (tq 19 20))]
+/-! ### Part 3: the clause list -/
 
 /-- **All corner clauses**: the 12 CSL clauses (4 orderings, `q = 0, 1, 2`) and the 4 LCSL clauses.  A core may use
 any subset (`rowKs` accepts a family 26 row covering one of them). -/
@@ -278,32 +270,6 @@ theorem clausesK1_true (F : S0xFac 9 s0x_S29 x) (hZ : CornerZ x) (hNR : ¬ IsRup
   · exact lcslC_true F hZ hNR 3 4 5 2 0 1 7 5 8 (by decide)
   · exact lcslC_true F hZ hNR 3 5 4 2 0 1 8 5 7 (by decide)
 
-/-- The class literals of K1a hold for the brackets `[0134] > 0`, `[0245] < 0`, `[1235] < 0` on `Z`. -/
-theorem unitsK1a_true (F : S0xFac 9 s0x_S29 x) (h0 : 0 < det3 (x 1 - x 0) (x 3 - x 0) (x 4 - x 0))
-    (h1 : det3 (x 2 - x 0) (x 4 - x 0) (x 5 - x 0) < 0) (h2 : det3 (x 2 - x 1) (x 3 - x 1) (x 5 - x 1) < 0)
-    (hZ : CornerZ x) : ∀ l ∈ unitsK1a, evalW (rhoW (geoF F)) l = true := by
-  obtain ⟨z1, z2, z3⟩ := hZ
-  have e0 : (geoF F).x 0 = x 0 := geoF_x F 0
-  have e1 : (geoF F).x 1 = x 1 := geoF_x F 1
-  have e2 : (geoF F).x 2 = x 2 := geoF_x F 2
-  have e3 : (geoF F).x 3 = x 3 := geoF_x F 3
-  have e4 : (geoF F).x 4 = x 4 := geoF_x F 4
-  have e5 : (geoF F).x 5 = x 5 := geoF_x F 5
-  have e6 : (geoF F).x 6 = x 6 := geoF_x F 6
-  have v17 : (geoF F).vv 17 = x 3 - x 6 := by simp [Geo.vv, Geo.dv, EA, EB, edges, e3, e6]
-  have v19 : (geoF F).vv 19 = x 4 - x 6 := by simp [Geo.vv, Geo.dv, EA, EB, edges, e4, e6]
-  have v20 : (geoF F).vv 20 = x 5 - x 6 := by simp [Geo.vv, Geo.dv, EA, EB, edges, e5, e6]
-  intro l hl
-  simp only [unitsK1a, List.mem_cons, List.not_mem_nil, or_false] at hl
-  rcases hl with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · show evalL (rho (geoF F)) (true, V.br 0 1 3 4) = true
-    simp [evalL, rho, Geo.atom, e0, e1, e3, e4, h0]
-  · show evalL (rho (geoF F)) (true, V.ng (V.br 0 2 4 5)) = true
-    simp [evalL, rho, Geo.atom, e0, e2, e4, e5, h1]
-  · show evalL (rho (geoF F)) (true, V.ng (V.br 1 2 3 5)) = true
-    simp [evalL, rho, Geo.atom, e1, e2, e3, e5, h2]
-  all_goals simp [evalW, rhoW_base, rho, v17, v19, v20, z1, z2, z3]
-
 theorem cornerZ_mir (hZ : CornerZ x) : CornerZ (fun i => mir (x i)) := by
   obtain ⟨z1, z2, z3⟩ := hZ
   refine ⟨?_, ?_, ?_⟩ <;> simp only [← mir_sub, mir_inner] <;> assumption
@@ -314,45 +280,5 @@ theorem cornerZ_sigma (hZ : CornerZ x) : CornerZ (x ∘ sigma29) := by
   · exact z2
   · exact z1
   · rw [real_inner_comm]; exact z3
-
-/-- **K1a on `Z` from the core theorem** (as `nf29_K2a_Z1_caseA_of_core`; mirror for `D < 0`). -/
-theorem nf29_K1a_Z_of_core
-    (hcore : ∀ {y : Fin 7 → ℝ³}, S0xFac 9 s0x_S29 y →
-      0 < det3 (y 1 - y 0) (y 2 - y 0) (y 3 - y 0) → 0 < det3 (y 1 - y 0) (y 3 - y 0) (y 4 - y 0) →
-      det3 (y 2 - y 0) (y 4 - y 0) (y 5 - y 0) < 0 → det3 (y 2 - y 1) (y 3 - y 1) (y 5 - y 1) < 0 →
-      CornerZ y → IsRupert (univ.image y))
-    (N : NF29 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hV : N.V < 0) (hZ : CornerZ x) :
-    IsRupert (univ.image x) := by
-  obtain ⟨i0, i1, i2, i3⟩ := nf29_brackets N
-  have hDD := N.hDD
-  let F := s0x_fac29 N.facets
-  rcases lt_or_gt_of_ne N.hD with hD | hD
-  · refine isRupert_of_mir (hcore (mirFac F) ?_ ?_ ?_ ?_ (cornerZ_mir hZ))
-    · show 0 < det3 (mir (x 1) - mir (x 0)) (mir (x 2) - mir (x 0)) (mir (x 3) - mir (x 0))
-      rw [mir_br, i0]; have := mul_neg_of_neg_of_pos hD hDD; linarith
-    · show 0 < det3 (mir (x 1) - mir (x 0)) (mir (x 3) - mir (x 0)) (mir (x 4) - mir (x 0))
-      rw [mir_br, i1]; have := mul_neg_of_neg_of_pos hD hb0; linarith
-    · show det3 (mir (x 2) - mir (x 0)) (mir (x 4) - mir (x 0)) (mir (x 5) - mir (x 0)) < 0
-      rw [mir_br, i2]; have := mul_pos_of_neg_of_neg hD hV; linarith
-    · show det3 (mir (x 2) - mir (x 1)) (mir (x 3) - mir (x 1)) (mir (x 5) - mir (x 1)) < 0
-      rw [mir_br, i3]; have := mul_pos_of_neg_of_neg hD ha2; linarith
-  · exact hcore F (by rw [i0]; exact mul_pos hD hDD) (by rw [i1]; exact mul_pos hD hb0)
-      (by rw [i2]; exact mul_neg_of_pos_of_neg hD hV) (by rw [i3]; exact mul_neg_of_pos_of_neg hD ha2) hZ
-
-/-- **K1 on `Z` from the K1a core theorem**: K1b is the `σ`-image of K1a (`σ = (0 2)(4 5)` fixes `6` and `Z`). -/
-theorem nf29_K1_Z_of_core
-    (hcore : ∀ {y : Fin 7 → ℝ³}, S0xFac 9 s0x_S29 y →
-      0 < det3 (y 1 - y 0) (y 2 - y 0) (y 3 - y 0) → 0 < det3 (y 1 - y 0) (y 3 - y 0) (y 4 - y 0) →
-      det3 (y 2 - y 0) (y 4 - y 0) (y 5 - y 0) < 0 → det3 (y 2 - y 1) (y 3 - y 1) (y 5 - y 1) < 0 →
-      CornerZ y → IsRupert (univ.image y))
-    (N : NF29 x) (hK1 : (N.a2 < 0 ∧ 0 < N.b0 ∧ N.V < 0) ∨ (0 < N.a2 ∧ N.b0 < 0 ∧ 0 < N.V))
-    (hZ : CornerZ x) : IsRupert (univ.image x) := by
-  rcases hK1 with ⟨ha2, hb0, hV⟩ | ⟨ha2, hb0, hV⟩
-  · exact nf29_K1a_Z_of_core hcore N ha2 hb0 hV hZ
-  · have hv : N.sigma.V = -N.V := by simp only [NF29.sigma, NF29.V]; ring
-    have := nf29_K1a_Z_of_core hcore N.sigma (by exact hb0) (by exact ha2) (by linarith)
-      (cornerZ_sigma hZ)
-    rwa [image_sigma29] at this
-
 
 end Minimality.H29K1
