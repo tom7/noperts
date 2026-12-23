@@ -80,10 +80,21 @@ macro "face29_pos " N:term:max hi:term:max : tactic =>
     | (
       simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Fin.isValue,
         Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]
-      nlinarith [NF29.hh0 $N, NF29.hh2 $N, NF29.ha0 $N, NF29.hb2 $N, NF29.t345_0 $N,
-        NF29.t345_2 $N, NF29.hF4 $N, NF29.hF5 $N, NF29.hDD $N, NF29.hDG4 $N, NF29.hDG5 $N,
-        NF29.hE35 $N, NF29.hE24 $N, NF29.hs $N, NF29.ht $N, NF29.hst $N, NF29.d023 $N,
-        NF29.d035 $N, NF29.d234 $N]))
+      -- most entries of `p` are one of these facts; the rest need a product of two or three
+      first
+| linarith only [NF29.hh0 $N, NF29.hh2 $N, NF29.ha0 $N, NF29.hb2 $N, NF29.t345_0 $N, NF29.t345_2
+          $N, NF29.hF4 $N, NF29.hF5 $N, NF29.hDD $N, NF29.hDG4 $N, NF29.hDG5 $N, NF29.hE35 $N,
+          NF29.hE24 $N, NF29.hs $N, NF29.ht $N, NF29.hst $N, NF29.d023 $N, NF29.d035 $N,
+          NF29.d234 $N]
+| nlinarith only [NF29.hh0 $N, NF29.hs $N]
+| nlinarith only [NF29.hh2 $N, NF29.ht $N]
+| nlinarith only [NF29.hF4 $N, NF29.hF5 $N, NF29.hs $N, NF29.ht $N]
+| nlinarith only [NF29.t345_0 $N, NF29.t345_2 $N, NF29.hDG4 $N, NF29.hst $N, NF29.d234 $N]
+| nlinarith only [NF29.t345_0 $N, NF29.t345_2 $N, NF29.hDG5 $N, NF29.hst $N, NF29.d035 $N]
+| nlinarith [NF29.hh0 $N, NF29.hh2 $N, NF29.ha0 $N, NF29.hb2 $N, NF29.t345_0 $N, NF29.t345_2 $N,
+          NF29.hF4 $N, NF29.hF5 $N, NF29.hDD $N, NF29.hDG4 $N, NF29.hDG5 $N, NF29.hE35 $N,
+          NF29.hE24 $N, NF29.hs $N, NF29.ht $N, NF29.hst $N, NF29.d023 $N, NF29.d035 $N,
+          NF29.d234 $N]))
 
 /-- The facet `{0, 1, 2}` of a type-29 shape from the normal form. -/
 noncomputable def NF29.f012 (N : NF29 x) : Face16 x {0, 1, 2} :=
