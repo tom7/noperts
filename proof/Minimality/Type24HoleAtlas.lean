@@ -4,7 +4,6 @@ public import MathlibSubset
 public import Minimality.Q4Lex
 public import Minimality.Type24C3One
 public import Minimality.Type24HiddenCone
-public import Minimality.Type24MerC2C5
 
 /-!
 # Type 24: the hole atlas

@@ -74,11 +74,6 @@ theorem galeD_self (l m : ℝ³ → ℝ) (s : ℝ³) : galeD l m s s = 0 := by s
 theorem galeD_anti (l m : ℝ³ → ℝ) (s t : ℝ³) : galeD l m t s = -galeD l m s t := by
   simp [galeD]; ring
 
-theorem galeD_plucker (l m : ℝ³ → ℝ) (a b c d : ℝ³) :
-    galeD l m a b * galeD l m c d - galeD l m a c * galeD l m b d +
-      galeD l m a d * galeD l m b c = 0 := by
-  simp only [galeD]; ring
-
 /-- The dependency `t ↦ det (g_s, g_t)` vanishing at `s`. -/
 theorem IsDep.galeD {a a' b b' c c' : ℝ³} {l m : ℝ³ → ℝ} (hl : IsDep a a' b b' c c' l)
     (hm : IsDep a a' b b' c c' m) (s : ℝ³) : IsDep a a' b b' c c' (galeD l m s) := by
@@ -566,7 +561,6 @@ private theorem isRupert_gale_core {a a' b b' c c' : ℝ³} (h : IsOctahedron a 
     rwa [finset_perm_ba] at this
 
 theorem isRupert_congr_set {s t : Finset ℝ³} (h : IsRupert s) (e : s = t) : IsRupert t := e ▸ h
-
 
 theorem galeF_perm₁₂ (l m : ℝ³ → ℝ) (a b c t : ℝ³) : galeF l m b a c t = galeF l m a b c t := by
   simp only [galeF]; ring

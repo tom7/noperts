@@ -2,7 +2,6 @@ module
 
 public import MathlibSubset
 public import Minimality.Type24HoleReduce
-public import Minimality.Type24MerC2C5
 
 @[expose] public section
 
@@ -55,33 +54,11 @@ theorem main_of_open24Rupert (h : Open24Rupert) {x : Fin 7 → ℝ³} {fs : Fin 
 
 /-! ## 2. Form A: leaf-negation form -/
 
-/-- **`HoleFull`**: `HoleLeaf` and the SAT residual `Resid24`. -/
-def HoleFull (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
-  HoleLeaf x F ∧ Resid24 x
-
-/-- [PROVED] `Hole24 → HoleFull` (the two leading conjuncts of `Hole24`). -/
-theorem holeFull_of_hole24 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} (h : Hole24 x F) : HoleFull x F :=
-  ⟨h.1, h.2.1⟩
-
 /-! ## 3. Generic / special split -/
 
 /-! ## 4. `Hole24` = generic leaf negations + `Resid24` + the `Q45` special locus -/
 
 /-! ## 4b. Form B: chamber form (open cells of the facet arrangement on the view sphere) -/
-
-/-- Some `k ≥ 3` silhouette cycle has a view `u` with STRICT facings (pattern `pat`) carrying split rows. -/
-def OpenCellSplit {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
-  ∃ (k : ℕ) (_ : NeZero k) (c : ZMod k → Fin 7) (pat : Fin 9 → Bool) (u : ℝ³) (a cc : ZMod k) (σ : ℝ),
-    3 ≤ k ∧ Function.Injective c ∧ S0xCycOK s0x_S24 c pat ∧
-    (∀ t, (pat t = true → 0 < ⟪F.N t, u⟫) ∧ (pat t = false → ⟪F.N t, u⟫ < 0)) ∧
-    cc ≠ a ∧ cc ≠ a + 1 ∧ Split.SplitRows (fun i => x (c i)) u a cc σ
-
-/-- [PROVED] An open-cell split view is a split cell. -/
-theorem splitAny_of_openCellSplit {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} (h : OpenCellSplit F) :
-    Gen.SplitAny F := by
-  obtain ⟨k, hk0, c, pat, u, a, cc, σ, hk, hc, hcyc, hfac, hca, hca1, hrows⟩ := h
-  refine ⟨k, hk0, c, pat, u, u, a, cc, σ, hk, hc, hcyc, fun t => ⟨fun ht => Or.inl ((hfac t).1 ht),
-    fun ht => Or.inl (neg_pos.2 ((hfac t).2 ht))⟩, hca, hca1, hrows⟩
 
 section Perturb
 open Filter Topology

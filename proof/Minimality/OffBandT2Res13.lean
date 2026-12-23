@@ -522,8 +522,8 @@ private theorem tri356_core (F : S0xFac 9 s0x_S24 x) {s t lam d e f A R : ℝ} (
 
 section Wire
 open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24 Minimality.T24.SAT Minimality.T24.Stmt
-  Minimality.T24.OSpec Minimality.T24.Q45 Minimality.T24.Reg Minimality.T24.A19 Minimality.T24.M4
-  Minimality.T24.Sym Minimality.T24.ViewGen Minimality.LexCell Minimality.T24.Mer Minimality.T24.ViewCell
+  Minimality.T24.OSpec Minimality.T24.Q45 Minimality.T24.A19 Minimality.T24.M4
+  Minimality.T24.Sym Minimality.T24.ViewGen Minimality.LexCell Minimality.T24.ViewCell
   Minimality.OffBandT2Res7 Minimality.OffBandT2Res9 Minimality.OffBandT2Res10 Minimality.OffBandWlog
   Minimality.TailSplit Minimality.OffBandT2Res6 Minimality.OffBandT2Res8 Minimality.OffBandT2Res11
 open Minimality.T24.TailCerts Minimality.TailK2Close Minimality.TailK2Wire Minimality.TailLam2Split

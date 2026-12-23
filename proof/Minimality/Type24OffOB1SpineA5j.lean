@@ -2,7 +2,8 @@ module
 
 public import MathlibSubset
 public import Minimality.Type24OffOB1SpineA5f
-public import Minimality.Type24OffOB1SpineA5h
+public import Minimality.Type24OffOB1SpineA5b
+public import Minimality.Type24OffOB1SpineA5d
 
 /-!
 # Type 24 off-`OB1`: the S3 sliver of the J0a locus, part j (job SPINEA5N)
@@ -22,8 +23,7 @@ set_option relaxedAutoImplicit false
 
 open scoped RealInnerProductSpace
 open Finset
-open Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt Minimality.T24.Q45
-  Minimality.T24.Reg Minimality.T24.A19 Minimality.T24.M4
+open Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt Minimality.T24.Q45 Minimality.T24.A19 Minimality.T24.M4
 
 namespace Minimality.T24.OSpec
 variable {x : Fin 7 → ℝ³}
@@ -117,61 +117,10 @@ example : True := by
 
 /-! ### Geometric forms (plane frame `e4 = x4 - x0`, `e5 = x5 - x0`, `w = x2 - x6 = α e4 + β e5`) -/
 
-/-- Context: `u v` of `spa5_u_geom`, Mid facts, Gram positivity, `α < -1`, `1 ≤ β`. -/
-theorem spa5n_ctx {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aW F s)
-    (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
-    (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0)) :
-    ∃ u v : ℝ, 1 < u ∧ ⟪x 4 - x 0, x 6 - x 0⟫ = u * ⟪x 4 - x 0, x 4 - x 0⟫ + v * ⟪x 4 - x 0, x 5 - x 0⟫ ∧
-      ⟪x 5 - x 0, x 6 - x 0⟫ = u * ⟪x 4 - x 0, x 5 - x 0⟫ + v * ⟪x 5 - x 0, x 5 - x 0⟫ ∧
-      0 < ⟪x 5 - x 0, x 5 - x 0⟫ ∧ ⟪x 4 - x 0, x 5 - x 0⟫ ^ 2 < ⟪x 4 - x 0, x 4 - x 0⟫ * ⟪x 5 - x 0, x 5 - x 0⟫ ∧
-      ⟪x 5 - x 0, x 6 - x 0⟫ ≤ ⟪x 4 - x 0, x 5 - x 0⟫ ∧ ⟪x 4 - x 0, x 5 - x 0⟫ ≤ ⟪x 5 - x 0, x 5 - x 0⟫ ∧
-      0 ≤ ⟪x 2 - x 5, x 5 - x 0⟫ ∧ α < -1 ∧ 1 ≤ β := by
-  obtain ⟨hPO, hm, h45, h25, hq⟩ := spa5_mid_fwd hT hn
-  obtain ⟨u, v, hu, ha, hb⟩ := spa5_u_geom hT hn hd
-  have hab := spa5_beta_ge_one' hT hn hNT hd
-  have hpos := spa5_Om_D_pos F
-  have hD : det3 (x 4 - x 0) (x 5 - x 0) (x 6 - x 0) ≠ 0 := fun h => by rw [h, mul_zero] at hpos; exact lt_irrefl _ hpos
-  have m1 : ⟪x 6 - x 4, x 5 - x 0⟫ ≤ 0 := by
-    have e : x 4 - x 6 = -(x 6 - x 4) := by abel
-    rcases hm with h | ⟨h, -⟩ <;> rw [e, inner_neg_left] at h <;> linarith
-  have h1 : ⟪x 6 - x 0, x 5 - x 0⟫ ≤ ⟪x 4 - x 0, x 5 - x 0⟫ := by
-    have : x 6 - x 4 = (x 6 - x 0) - (x 4 - x 0) := by abel
-    rw [this, inner_sub_left] at m1; linarith
-  have h2 : ⟪x 4 - x 0, x 5 - x 0⟫ ≤ ⟪x 5 - x 0, x 5 - x 0⟫ := by
-    have : x 5 - x 4 = (x 5 - x 0) - (x 4 - x 0) := by abel
-    rw [this, inner_sub_left] at h45; linarith
-  refine ⟨u, v, hu, ha, hb, hq, spa5_gram_pos hD, ?_, h2, h25, hab.1, hab.2⟩
-  rw [real_inner_comm]; exact h1
-
 /-- vector algebra for the atoms: inner products against `w = α e4 + β e5`. -/
 theorem spa5n_inner_w {e4 e5 y : ℝ³} {α β : ℝ} :
     ⟪y, α • e4 + β • e5⟫ = α * ⟪y, e4⟫ + β * ⟪y, e5⟫ := by
   rw [inner_add_right, real_inner_smul_right, real_inner_smul_right]
-
-/-- Atom `3 < 4` of Em: `⟪x4, w⟫ < ⟪x3, w⟫`. -/
-theorem spa5n_w34_geom {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
-    (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
-    (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hst : 1 < s + t)
-    (hwB : 0 < ⟪x 5 - x 0, x 2 - x 6⟫) : ⟪x 4, x 2 - x 6⟫ < ⟪x 3, x 2 - x 6⟫ := by
-  obtain ⟨u, v, hu, ha, hb, hq, hG, h1, h2, h3, hα, hβ⟩ := spa5n_ctx hT hn hNT hd
-  have hs1 := hT.1.2.1
-  have h34 : x 3 - x 4 = (s - 1) • (x 4 - x 0) + t • (x 5 - x 0) := by
-    have : x 3 - x 4 = (x 3 - x 0) - (x 4 - x 0) := by abel
-    rw [this, hdec, sub_smul, one_smul]; abel
-  rw [← sub_pos, ← inner_sub_left, h34, hd]
-  rw [hd] at hwB
-  generalize x 4 - x 0 = e4 at *
-  generalize x 5 - x 0 = e5 at *
-  have c1 := real_inner_comm e4 e5
-  have e : ⟪(s - 1) • e4 + t • e5, α • e4 + β • e5⟫ = (s - 1) * (α * ⟪e4, e4⟫ + β * ⟪e4, e5⟫)
-      + t * (α * ⟪e4, e5⟫ + β * ⟪e5, e5⟫) := by
-    rw [inner_add_left, real_inner_smul_left, real_inner_smul_left, spa5n_inner_w, spa5n_inner_w, c1]
-  rw [spa5n_inner_w, c1] at hwB
-  rw [e]
-  have key := spa5n_w34 (g := ⟪e4, e4⟫) (c := ⟪e4, e5⟫) (q := ⟪e5, e5⟫)
-    (s := s) (t := t) (A := -α) (be := β) hs1 hst (by linarith) (by nlinarith) hq h2 (by nlinarith)
-  nlinarith [key]
 
 /-- Crossing in the plane coordinates (vector form). -/
 theorem spa5n_cross_vec {e4 e5 e6 n : ℝ³} {α β u v lam mu h : ℝ}
@@ -192,217 +141,13 @@ theorem spa5n_cross_vec {e4 e5 e6 n : ℝ³} {α β u v lam mu h : ℝ}
   have h2 := (mul_eq_zero.1 hY1).resolve_right hG'
   constructor <;> linarith
 
-/-- Crossing in the `w` direction (D4) from the in-plane crossing of `[4,5]` and `[6,2]`
-(`x6 - x0 + lam w = (1-mu) e4 + mu e5 + h N3`), for the `u v` of `spa5_u_geom`. -/
-theorem spa5n_Tq_geom {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aW F s)
-    (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
-    (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0)) {lam mu h u v : ℝ}
-    (ha : ⟪x 4 - x 0, x 6 - x 0⟫ = u * ⟪x 4 - x 0, x 4 - x 0⟫ + v * ⟪x 4 - x 0, x 5 - x 0⟫)
-    (hb : ⟪x 5 - x 0, x 6 - x 0⟫ = u * ⟪x 4 - x 0, x 5 - x 0⟫ + v * ⟪x 5 - x 0, x 5 - x 0⟫)
-    (hm : 0 ≤ mu) (hm1 : mu ≤ 1)
-    (hX : x 6 - x 0 + lam • (x 2 - x 6) = (1 - mu) • (x 4 - x 0) + mu • (x 5 - x 0) + h • F.N 3) :
-    β ≤ u * β + v * (-α) ∧ u * β + v * (-α) ≤ -α := by
-  obtain ⟨u0, v0, hu, ha0, hb0, hq, hG, h1, h2, h3, hα, hβ⟩ := spa5n_ctx hT hn hNT hd
-  have hs := spa5_sum_neg F hd hT.1.1
-  have h4 : ⟪x 4 - x 0, F.N 3⟫ = 0 := by
-    rw [real_inner_comm, F.inner_sub, F.zero 3 4 (by decide), F.zero 3 0 (by decide)]; ring
-  have h5 : ⟪x 5 - x 0, F.N 3⟫ = 0 := by
-    rw [real_inner_comm, F.inner_sub, F.zero 3 5 (by decide), F.zero 3 0 (by decide)]; ring
-  rw [hd] at hX
-  obtain ⟨e1, e2⟩ := spa5n_cross_vec ha hb h4 h5 hG hX
-  exact spa5n_Tq hm hm1 (by linarith) (by nlinarith [e1, e2])
-
 /-! ### Dihedral letters (D6): vector algebra -/
-
-/-- `N ⊥ a, b`: `⟪a × b, y⟫ N = ⟪N, y⟫ (a × b)`, in inner-product form with a second such pair. -/
-private theorem spa5n_par {a b y N a' b' y' N' : ℝ³} (h1 : ⟪N, a⟫ = 0) (h2 : ⟪N, b⟫ = 0)
-    (h1' : ⟪N', a'⟫ = 0) (h2' : ⟪N', b'⟫ = 0) :
-    ⟪N, N'⟫ * (det3 a b y * det3 a' b' y') = ⟪N, y⟫ * ⟪N', y'⟫ * ⟪cross a b, cross a' b'⟫ := by
-  have V : ∀ (a b y N : ℝ³), ⟪N, a⟫ = 0 → ⟪N, b⟫ = 0 →
-      det3 a b y • N = ⟪N, y⟫ • cross a b := by
-    intro a b y N h1 h2
-    simp only [PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial] at h1 h2
-    ext i
-    fin_cases i <;>
-    · simp only [det3_expand, PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial, cross,
-        PiLp.smul_apply, smul_eq_mul, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]
-      simp
-      first
-      | linear_combination ((y 1 * a 2 - y 2 * a 1)) * h2 - ((y 1 * b 2 - y 2 * b 1)) * h1
-      | linear_combination ((y 2 * a 0 - y 0 * a 2)) * h2 - ((y 2 * b 0 - y 0 * b 2)) * h1
-      | linear_combination ((y 0 * a 1 - y 1 * a 0)) * h2 - ((y 0 * b 1 - y 1 * b 0)) * h1
-  have e := congrArg₂ (fun p q => ⟪p, q⟫) (V a b y N h1 h2) (V a' b' y' N' h1' h2')
-  simp only [real_inner_smul_left, real_inner_smul_right] at e
-  unfold det3 at e ⊢
-  linarith [e]
 
 theorem spa5n_binet (y w e4 e5 : ℝ³) :
     ⟪cross y w, cross e4 e5⟫ = ⟪y, e4⟫ * ⟪w, e5⟫ - ⟪y, e5⟫ * ⟪w, e4⟫ := by
   simp only [PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial, cross]
   simp
   ring
-
-private theorem spa5n_det3_frame (e4 e5 e6 : ℝ³) (a b k α β : ℝ) :
-    det3 (a • e4 + b • e5 + k • e6) (α • e4 + β • e5) (-e6) = -(a * β - b * α) * det3 e4 e5 e6 := by
-  simp only [det3_expand]
-  simp
-  ring
-
-/-- Dihedral identity: `N ⊥ y, w` (`y = a e4 + b e5 + k e6`, `w = α e4 + β e5`), `N3 ⊥ e4, e5`. -/
-private theorem spa5n_dih_id {e4 e5 e6 N N3 : ℝ³} {α β a b k u v : ℝ}
-    (hN : ⟪N, a • e4 + b • e5 + k • e6⟫ = 0) (hNw : ⟪N, α • e4 + β • e5⟫ = 0)
-    (h4 : ⟪N3, e4⟫ = 0) (h5 : ⟪N3, e5⟫ = 0)
-    (ha : ⟪e4, e6⟫ = u * ⟪e4, e4⟫ + v * ⟪e4, e5⟫) (hb : ⟪e5, e6⟫ = u * ⟪e4, e5⟫ + v * ⟪e5, e5⟫) :
-    ⟪N, N3⟫ * (-(a * β - b * α) * (det3 e4 e5 e6 * det3 e4 e5 e6)) =
-      ⟪N, -e6⟫ * ⟪N3, e6⟫ * ((⟪e4, e4⟫ * ⟪e5, e5⟫ - ⟪e4, e5⟫ ^ 2) * ((a * β - b * α) + k * (u * β - v * α))) := by
-  have P := spa5n_par (y := -e6) (y' := e6) (a := a • e4 + b • e5 + k • e6) (b := α • e4 + β • e5)
-    (a' := e4) (b' := e5) hN hNw h4 h5
-  rw [spa5n_det3_frame, spa5n_binet] at P
-  have c1 := real_inner_comm e4 e5
-  have c2 := real_inner_comm e4 e6
-  have c3 := real_inner_comm e5 e6
-  simp only [inner_add_left, real_inner_smul_left, c1, c2, c3, ha, hb] at P
-  linear_combination P
-
-/-- The frame `x1 - x0 = a e4 + b e5 + c1 e6` and its sign facts (the `spa5_abc` block of `spa5_v1_up_geom'`). -/
-theorem spa5n_frame1 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
-    (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
-    (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) {a b c1 : ℝ}
-    (hx1 : x 1 - x 0 = a • (x 4 - x 0) + b • (x 5 - x 0) + c1 • (x 6 - x 0)) :
-    0 < c1 ∧ 0 < s ∧ α * c1 < a ∧ b < β * c1 ∧ a * β - b * α < 0 := by
-  have hab := spa5_beta_ge_one' hT hn hNT hd
-  have rel1 : ∀ t' : Fin 9, F.f t' (x 1) - F.f t' (x 0) = a * (F.f t' (x 4) - F.f t' (x 0)) +
-      b * (F.f t' (x 5) - F.f t' (x 0)) + c1 * (F.f t' (x 6) - F.f t' (x 0)) := by
-    intro t'
-    have := congrArg (fun w => ⟪F.N t', w⟫) hx1
-    simp only [inner_add_right, real_inner_smul_right, F.inner_sub] at this
-    linarith
-  have rel2 : ∀ t' : Fin 9, F.f t' (x 2) - F.f t' (x 6) = α * (F.f t' (x 4) - F.f t' (x 0)) +
-      β * (F.f t' (x 5) - F.f t' (x 0)) := by
-    intro t'
-    have := congrArg (fun w => ⟪F.N t', w⟫) hd
-    simp only [inner_add_right, real_inner_smul_right, F.inner_sub] at this
-    linarith
-  have rel3 : ∀ t' : Fin 9, F.f t' (x 3) - F.f t' (x 0) = s * (F.f t' (x 4) - F.f t' (x 0)) +
-      t * (F.f t' (x 5) - F.f t' (x 0)) := by
-    intro t'
-    have := congrArg (fun w => ⟪F.N t', w⟫) hdec
-    simp only [inner_add_right, real_inner_smul_right, F.inner_sub] at this
-    linarith
-  have z0 := F.zero 0 0 (by decide); have z1 := F.zero 0 1 (by decide); have z2 := F.zero 0 2 (by decide)
-  have y0 := F.zero 1 0 (by decide); have y1 := F.zero 1 1 (by decide); have y6 := F.zero 1 6 (by decide)
-  have w3 := F.zero 3 0 (by decide); have w4 := F.zero 3 4 (by decide); have w5 := F.zero 3 5 (by decide)
-  have w33 := F.zero 3 3 (by decide)
-  have v0 := F.zero 2 0 (by decide); have v2 := F.zero 2 2 (by decide); have v5 := F.zero 2 5 (by decide)
-  have u2 := F.zero 7 2 (by decide); have u3 := F.zero 7 3 (by decide); have u6 := F.zero 7 6 (by decide)
-  have r1 := rel1 0; have r2 := rel2 0; have r3 := rel1 1; have r4 := rel2 1
-  have r5 := rel1 3; have r6 := rel3 2; have r7 := rel2 7; have r8 := rel3 7; have r9 := rel1 7
-  simp only [z0, z1, z2, y0, y1, y6, w3, w4, w5, v0, v5, u2, u3, u6, sub_zero, zero_sub] at r1 r2 r3 r4 r5 r6 r7 r8 r9
-  have sg := spa5_abc (a := a) (b := b) (c1 := c1) (α := α) (β := β) (s := s) (t := t)
-    (n4 := F.f 0 (x 4)) (n5 := F.f 0 (x 5)) (n6 := F.f 0 (x 6)) (k4 := F.f 1 (x 4)) (k5 := F.f 1 (x 5))
-    (k2 := F.f 1 (x 2)) (u1 := F.f 3 (x 1)) (u6 := F.f 3 (x 6)) (v3 := F.f 2 (x 3)) (v4 := F.f 2 (x 4))
-    (h0 := F.f 7 (x 0)) (h4 := F.f 7 (x 4)) (h5 := F.f 7 (x 5)) (h1 := F.f 7 (x 1))
-    (by linarith [hab.1]) (by linarith [hab.2]) ht
-    (F.neg 0 4 (by decide)) (F.neg 0 5 (by decide)) (F.neg 0 6 (by decide))
-    (by linarith) (by linarith)
-    (F.neg 1 4 (by decide)) (F.neg 1 2 (by decide))
-    (by linarith) (by linarith)
-    (F.neg 3 1 (by decide)) (F.neg 3 6 (by decide)) (by linarith)
-    (F.neg 2 3 (by decide)) (F.neg 2 4 (by decide)) (by linarith)
-    (F.neg 7 0 (by decide)) (F.neg 7 1 (by decide))
-    (by linarith) (by linarith) (by linarith)
-  exact ⟨sg.1, sg.2.1, sg.2.2.1, sg.2.2.2.1, sg.2.2.2.2.1⟩
-
-/-- Dihedral letters (D6), common part: `⟪N, N3⟫ * (-(a β - b α) * D²) = ⟪N, x0 - x6⟫ ⟪N3, x6 - x0⟫ Gm (...)`
-for a facet `N ∋ x6, x2, y` with `y - x6 = a e4 + b e5 + k e6`. -/
-private theorem spa5n_dih_geom {F : S0xFac 9 s0x_S24 x} {i : Fin 9} {y : ℝ³} {α β a b k u v : ℝ}
-    (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
-    (hy : y = a • (x 4 - x 0) + b • (x 5 - x 0) + k • (x 6 - x 0))
-    (hi2 : F.f i (x 2) = 0) (hi6 : F.f i (x 6) = 0) (hiy : ⟪F.N i, y⟫ = 0)
-    (ha : ⟪x 4 - x 0, x 6 - x 0⟫ = u * ⟪x 4 - x 0, x 4 - x 0⟫ + v * ⟪x 4 - x 0, x 5 - x 0⟫)
-    (hb : ⟪x 5 - x 0, x 6 - x 0⟫ = u * ⟪x 4 - x 0, x 5 - x 0⟫ + v * ⟪x 5 - x 0, x 5 - x 0⟫) :
-    ⟪F.N i, F.N 3⟫ * (-(a * β - b * α) * (det3 (x 4 - x 0) (x 5 - x 0) (x 6 - x 0) *
-        det3 (x 4 - x 0) (x 5 - x 0) (x 6 - x 0))) =
-      ⟪F.N i, x 0 - x 6⟫ * ⟪F.N 3, x 6 - x 0⟫ * ((⟪x 4 - x 0, x 4 - x 0⟫ * ⟪x 5 - x 0, x 5 - x 0⟫ -
-        ⟪x 4 - x 0, x 5 - x 0⟫ ^ 2) * ((a * β - b * α) + k * (u * β - v * α))) := by
-  have h4 : ⟪F.N 3, x 4 - x 0⟫ = 0 := by
-    rw [F.inner_sub, F.zero 3 4 (by decide), F.zero 3 0 (by decide)]; ring
-  have h5 : ⟪F.N 3, x 5 - x 0⟫ = 0 := by
-    rw [F.inner_sub, F.zero 3 5 (by decide), F.zero 3 0 (by decide)]; ring
-  have hw : ⟪F.N i, α • (x 4 - x 0) + β • (x 5 - x 0)⟫ = 0 := by
-    rw [← hd, F.inner_sub, hi2, hi6]; ring
-  have := spa5n_dih_id (e4 := x 4 - x 0) (e5 := x 5 - x 0) (e6 := x 6 - x 0) (N := F.N i) (N3 := F.N 3)
-    (α := α) (β := β) (a := a) (b := b) (k := k) (u := u) (v := v) (hy ▸ hiy) hw h4 h5 ha hb
-  rw [show -(x 6 - x 0) = x 0 - x 6 by abel] at this
-  exact this
-
-set_option maxHeartbeats 1000000 in
-/-- Dihedral letter `⟪N126, N3⟫ < 0` (facet 5).  Extra hypotheses: the frame `x1 - x0 = a e4 + b e5 + c1 e6`
-(`spa5_cramer`), `c1 ≤ 1` (D5, not derived here), the in-plane crossing of `[4,5]` and `[6,2]`. -/
-theorem spa5n_N126_geom {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0aW F s)
-    (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
-    (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t) {a b c1 : ℝ}
-    (hx1 : x 1 - x 0 = a • (x 4 - x 0) + b • (x 5 - x 0) + c1 • (x 6 - x 0)) (hc1 : c1 ≤ 1)
-    {lam mu h : ℝ} (hm : 0 ≤ mu) (hm1 : mu ≤ 1)
-    (hX : x 6 - x 0 + lam • (x 2 - x 6) = (1 - mu) • (x 4 - x 0) + mu • (x 5 - x 0) + h • F.N 3) :
-    ⟪F.N 5, F.N 3⟫ < 0 := by
-  obtain ⟨u, v, hu, ha, hb, hq, hG, h1, h2, h3, hα, hβ⟩ := spa5n_ctx hT hn hNT hd
-  obtain ⟨hT1, hT2⟩ := spa5n_Tq_geom hT hn hNT hd ha hb hm hm1 hX
-  obtain ⟨hc1p, hs0, hP, hb1, hAB⟩ := spa5n_frame1 hT hn hNT hd hdec ht hx1
-  have hpos := spa5_Om_D_pos F
-  have hD : det3 (x 4 - x 0) (x 5 - x 0) (x 6 - x 0) ≠ 0 := fun h => by rw [h, mul_zero] at hpos; exact lt_irrefl _ hpos
-  have hy : x 1 - x 6 = a • (x 4 - x 0) + b • (x 5 - x 0) + (c1 - 1) • (x 6 - x 0) := by
-    rw [sub_smul, one_smul, ← add_sub_assoc, ← hx1]; abel
-  have key := spa5n_dih_geom (F := F) (i := 5) (y := x 1 - x 6) (a := a) (b := b) (k := c1 - 1) (u := u) (v := v) hd hy
-    (F.zero 5 2 (by decide)) (F.zero 5 6 (by decide))
-    (by rw [F.inner_sub, F.zero 5 1 (by decide), F.zero 5 6 (by decide)]; ring) ha hb
-  have n0 : ⟪F.N 5, x 0 - x 6⟫ < 0 := by
-    rw [F.inner_sub, F.zero 5 6 (by decide)]; linarith [F.neg 5 0 (by decide)]
-  have n6 : ⟪F.N 3, x 6 - x 0⟫ < 0 := by
-    rw [F.inner_sub, F.zero 3 0 (by decide)]; linarith [F.neg 3 6 (by decide)]
-  have hGm : 0 < ⟪x 4 - x 0, x 4 - x 0⟫ * ⟪x 5 - x 0, x 5 - x 0⟫ - ⟪x 4 - x 0, x 5 - x 0⟫ ^ 2 := by nlinarith
-  have hD2 : 0 < det3 (x 4 - x 0) (x 5 - x 0) (x 6 - x 0) * det3 (x 4 - x 0) (x 5 - x 0) (x 6 - x 0) :=
-    mul_self_pos.2 hD
-  have hbr : (a * β - b * α) + (c1 - 1) * (u * β - v * α) < 0 := by
-    nlinarith [mul_nonneg (sub_nonneg.2 hc1) (show 0 ≤ u * β - v * α by nlinarith)]
-  have hL : 0 < -(a * β - b * α) * (det3 (x 4 - x 0) (x 5 - x 0) (x 6 - x 0) *
-      det3 (x 4 - x 0) (x 5 - x 0) (x 6 - x 0)) := mul_pos (by linarith) hD2
-  have hR : ⟪F.N 5, x 0 - x 6⟫ * ⟪F.N 3, x 6 - x 0⟫ * ((⟪x 4 - x 0, x 4 - x 0⟫ * ⟪x 5 - x 0, x 5 - x 0⟫ -
-      ⟪x 4 - x 0, x 5 - x 0⟫ ^ 2) * ((a * β - b * α) + (c1 - 1) * (u * β - v * α))) < 0 :=
-    mul_neg_of_pos_of_neg (mul_pos_of_neg_of_neg n0 n6) (mul_neg_of_pos_of_neg hGm hbr)
-  rw [← key] at hR
-  by_contra hcon
-  push Not at hcon
-  nlinarith [mul_nonneg hcon hL.le]
-
-/-- `u ≤ A = -α` in geometric form (D7), for the `u v` of `spa5_u_geom`. -/
-theorem spa5n_ule_geom {F : S0xFac 9 s0x_S24 x} {s : ℝ} (hT : ResJ0aW F s)
-    (hn : ¬ Q45S2AdjJ0 x (x 5 - x 0) (x 4 - x 0)) (hNT : ¬ J0TiltOK F (x 5 - x 0) (x 4 - x 0)) {α β : ℝ}
-    (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0)) {lam mu h u v : ℝ}
-    (ha : ⟪x 4 - x 0, x 6 - x 0⟫ = u * ⟪x 4 - x 0, x 4 - x 0⟫ + v * ⟪x 4 - x 0, x 5 - x 0⟫)
-    (hb : ⟪x 5 - x 0, x 6 - x 0⟫ = u * ⟪x 4 - x 0, x 5 - x 0⟫ + v * ⟪x 5 - x 0, x 5 - x 0⟫)
-    (hm : 0 ≤ mu) (hm1 : mu ≤ 1)
-    (hX : x 6 - x 0 + lam • (x 2 - x 6) = (1 - mu) • (x 4 - x 0) + mu • (x 5 - x 0) + h • F.N 3)
-    (hwB : 0 < ⟪x 5 - x 0, x 2 - x 6⟫) : u ≤ -α := by
-  obtain ⟨u0, v0, hu, ha0, hb0, hq, hG, h1, h2, h3, hα, hβ⟩ := spa5n_ctx hT hn hNT hd
-  obtain ⟨hT1, hT2⟩ := spa5n_Tq_geom hT hn hNT hd ha hb hm hm1 hX
-  have hq5 : ⟪x 2 - x 0, x 5 - x 0⟫ = ⟪x 2 - x 5, x 5 - x 0⟫ + ⟪x 5 - x 0, x 5 - x 0⟫ := by
-    rw [← inner_add_left]; congr 1; abel
-  have e20 : x 2 - x 0 = (x 6 - x 0) + (α • (x 4 - x 0) + β • (x 5 - x 0)) := by rw [← hd]; abel
-  rw [hd] at hwB
-  rw [e20, inner_add_left, inner_add_left, real_inner_smul_left, real_inner_smul_left] at hq5
-  clear ha0 hb0
-  generalize x 4 - x 0 = e4 at *
-  generalize x 5 - x 0 = e5 at *
-  generalize x 6 - x 0 = e6 at *
-  have c1 := real_inner_comm e4 e5
-  have c3 := real_inner_comm e5 e6
-  rw [spa5n_inner_w, c1] at hwB
-  rw [c3, hb] at hq5
-  exact spa5n_u_le (c := ⟪e4, e5⟫) (q := ⟪e5, e5⟫) (u := u) (v := v) (A := -α) (be := β) (by linarith) hq
-    hT2 (by nlinarith) (by nlinarith)
 
 /-! ### The cells E (T < 0) and Em (T > 0) -/
 

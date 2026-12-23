@@ -22,11 +22,6 @@ open Minimality Minimality.LexCell Minimality.H21
 
 namespace Minimality.GenQuad
 
-/-- Segment `p q` lies in front of segment `r s` along `b`. -/
-def FrontOf (p q r s b : ℝ³) : Prop :=
-  ∃ lam mu eta : ℝ, 0 ≤ lam ∧ lam ≤ 1 ∧ 0 ≤ mu ∧ mu ≤ 1 ∧ 0 < eta ∧
-    lam • p + (1 - lam) • q = mu • r + (1 - mu) • s + eta • b
-
 /-- The RobUniLex clause of one alternating quadruple: peaks `r s`, valleys `p q`. -/
 def LexClause (p q r s b d1 d2 : ℝ³) : Prop :=
   LexLt3 (⟪r, b⟫, ⟪r, d1⟫, ⟪r, d2⟫) (⟪p, b⟫, ⟪p, d1⟫, ⟪p, d2⟫) ∨
@@ -216,16 +211,5 @@ theorem clauses_six {p : ZMod 6 → ℝ³} {b d1 d2 : ℝ³}
     have hc : c < 6 := by omega
     interval_cases a <;> interval_cases b <;> interval_cases c <;> interval_cases d <;>
       first | omega
-
-/-- `p q` in front of `r s` along `b`, as sign conditions on four `det3` values (either orientation). -/
-def FrontDet (p q r s b : ℝ³) : Prop :=
-  (0 < Split.det3 (p - q) (r - s) b ∧ 0 ≤ Split.det3 (s - q) (r - s) b ∧
-    Split.det3 (s - q) (r - s) b ≤ Split.det3 (p - q) (r - s) b ∧
-    0 ≤ -Split.det3 (p - q) (s - q) b ∧ -Split.det3 (p - q) (s - q) b ≤ Split.det3 (p - q) (r - s) b ∧
-    Split.det3 (p - q) (r - s) (s - q) < 0) ∨
-  (Split.det3 (p - q) (r - s) b < 0 ∧ Split.det3 (s - q) (r - s) b ≤ 0 ∧
-    Split.det3 (p - q) (r - s) b ≤ Split.det3 (s - q) (r - s) b ∧
-    -Split.det3 (p - q) (s - q) b ≤ 0 ∧ Split.det3 (p - q) (r - s) b ≤ -Split.det3 (p - q) (s - q) b ∧
-    0 < Split.det3 (p - q) (r - s) (s - q))
 
 end Minimality.GenQuad

@@ -33,12 +33,6 @@ open Minimality Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT Minimality.
 noncomputable def D45 (x : Fin 7 → ℝ³) : ℝ :=
   oblX2 x 5 * oblX6 x 4 - oblX2 x 4 * oblX6 x 5
 
-noncomputable def nB (x : Fin 7 → ℝ³) : ℝ :=
-  oblX6 x 4 * (1 - oblX0 x 5) - oblX6 x 5 * (1 - oblX0 x 4)
-
-noncomputable def nC (x : Fin 7 → ℝ³) : ℝ :=
-  oblX2 x 5 * (1 - oblX0 x 4) - oblX2 x 4 * (1 - oblX0 x 5)
-
 theorem d45_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : 0 < D45 x := by
   have T := type24OfFac F
   have hc5 : 0 < oblX6 x 5 := T.X6_pos (v := 5) (by decide)
@@ -94,121 +88,6 @@ theorem d45_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : 0 < D45 x := by
       mul_neg_of_pos_of_neg (mul_pos hα hc5) (by linarith)
     linarith
   nlinarith only [e_comb, hrhs_pos, f3_2]
-
-theorem lemmaM_coords {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    ∃ s t : ℝ, 0 < s ∧ 0 < t ∧
-      x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0) ∧
-      oblX0 x 3 - 1 = s * (oblX0 x 4 - 1) + t * (oblX0 x 5 - 1) ∧
-      oblX2 x 3 = s * oblX2 x 4 + t * oblX2 x 5 ∧
-      oblX6 x 3 = s * oblX6 x 4 + t * oblX6 x 5 := by
-  have T := type24OfFac F
-  obtain ⟨s, t, hs, ht, -, hdec⟩ := Minimality.T24.RimFromSigns.lemmaM_quad_decomp F
-  have hx0 : x 0 - x 0 = 0 := sub_self _
-  have hrep : ∀ v : Fin 7, x v - x 0 =
-      (oblX0 x v - 1) • (x 0 - x 1) + oblX2 x v • (x 2 - x 1) + oblX6 x v • (x 6 - x 1) := by
-    intro v
-    have hv := T.rep v
-    calc x v - x 0 = (x v - x 1) - (x 0 - x 1) := by abel
-      _ = (oblX0 x v • (x 0 - x 1) + oblX2 x v • (x 2 - x 1) + oblX6 x v • (x 6 - x 1)) -
-          (x 0 - x 1) := by rw [hv]; abel
-      _ = (oblX0 x v - 1) • (x 0 - x 1) + oblX2 x v • (x 2 - x 1) + oblX6 x v • (x 6 - x 1) := by
-          module
-  have hdec1 : (oblX0 x 3 - 1) • (x 0 - x 1) + oblX2 x 3 • (x 2 - x 1) + oblX6 x 3 • (x 6 - x 1) =
-      (s * (oblX0 x 4 - 1) + t * (oblX0 x 5 - 1)) • (x 0 - x 1) +
-      (s * oblX2 x 4 + t * oblX2 x 5) • (x 2 - x 1) +
-      (s * oblX6 x 4 + t * oblX6 x 5) • (x 6 - x 1) := by
-    calc _ = x 3 - x 0 := (hrep 3).symm
-      _ = s • (x 4 - x 0) + t • (x 5 - x 0) := hdec
-      _ = s • ((oblX0 x 4 - 1) • (x 0 - x 1) + oblX2 x 4 • (x 2 - x 1) + oblX6 x 4 • (x 6 - x 1)) +
-          t • ((oblX0 x 5 - 1) • (x 0 - x 1) + oblX2 x 5 • (x 2 - x 1) + oblX6 x 5 • (x 6 - x 1)) := by
-            rw [hrep 4, hrep 5]
-      _ = _ := by module
-  have hd := T.det_ne
-  have ha3 : oblX0 x 3 - 1 = s * (oblX0 x 4 - 1) + t * (oblX0 x 5 - 1) := by
-    have h := congrArg (fun w => det3 w (x 2 - x 1) (x 6 - x 1)) hdec1
-    have hL : det3 ((oblX0 x 3 - 1) • (x 0 - x 1) + oblX2 x 3 • (x 2 - x 1) +
-        oblX6 x 3 • (x 6 - x 1)) (x 2 - x 1) (x 6 - x 1) = (oblX0 x 3 - 1) * det24 x := by
-      simpa using M4.det3_frame x (oblX0 x 3 - 1) (oblX2 x 3) (oblX6 x 3) 0 1 0 0 0 1
-    have hR : det3 ((s * (oblX0 x 4 - 1) + t * (oblX0 x 5 - 1)) • (x 0 - x 1) +
-        (s * oblX2 x 4 + t * oblX2 x 5) • (x 2 - x 1) +
-        (s * oblX6 x 4 + t * oblX6 x 5) • (x 6 - x 1)) (x 2 - x 1) (x 6 - x 1) =
-        (s * (oblX0 x 4 - 1) + t * (oblX0 x 5 - 1)) * det24 x := by
-      simpa using M4.det3_frame x (s * (oblX0 x 4 - 1) + t * (oblX0 x 5 - 1))
-        (s * oblX2 x 4 + t * oblX2 x 5) (s * oblX6 x 4 + t * oblX6 x 5) 0 1 0 0 0 1
-    rw [hL, hR] at h
-    exact mul_right_cancel₀ hd h
-  have hb3 : oblX2 x 3 = s * oblX2 x 4 + t * oblX2 x 5 := by
-    have h := congrArg (fun w => det3 (x 0 - x 1) w (x 6 - x 1)) hdec1
-    have hL : det3 (x 0 - x 1) ((oblX0 x 3 - 1) • (x 0 - x 1) + oblX2 x 3 • (x 2 - x 1) +
-        oblX6 x 3 • (x 6 - x 1)) (x 6 - x 1) = oblX2 x 3 * det24 x := by
-      simpa using M4.det3_frame x 1 0 0 (oblX0 x 3 - 1) (oblX2 x 3) (oblX6 x 3) 0 0 1
-    have hR : det3 (x 0 - x 1) ((s * (oblX0 x 4 - 1) + t * (oblX0 x 5 - 1)) • (x 0 - x 1) +
-        (s * oblX2 x 4 + t * oblX2 x 5) • (x 2 - x 1) +
-        (s * oblX6 x 4 + t * oblX6 x 5) • (x 6 - x 1)) (x 6 - x 1) =
-        (s * oblX2 x 4 + t * oblX2 x 5) * det24 x := by
-      simpa using M4.det3_frame x 1 0 0 (s * (oblX0 x 4 - 1) + t * (oblX0 x 5 - 1))
-        (s * oblX2 x 4 + t * oblX2 x 5) (s * oblX6 x 4 + t * oblX6 x 5) 0 0 1
-    rw [hL, hR] at h
-    exact mul_right_cancel₀ hd h
-  have hc3 : oblX6 x 3 = s * oblX6 x 4 + t * oblX6 x 5 := by
-    have h := congrArg (fun w => det3 (x 0 - x 1) (x 2 - x 1) w) hdec1
-    have hL : det3 (x 0 - x 1) (x 2 - x 1) ((oblX0 x 3 - 1) • (x 0 - x 1) +
-        oblX2 x 3 • (x 2 - x 1) + oblX6 x 3 • (x 6 - x 1)) = oblX6 x 3 * det24 x := by
-      simpa using M4.det3_frame x 1 0 0 0 1 0 (oblX0 x 3 - 1) (oblX2 x 3) (oblX6 x 3)
-    have hR : det3 (x 0 - x 1) (x 2 - x 1) ((s * (oblX0 x 4 - 1) + t * (oblX0 x 5 - 1)) • (x 0 - x 1) +
-        (s * oblX2 x 4 + t * oblX2 x 5) • (x 2 - x 1) +
-        (s * oblX6 x 4 + t * oblX6 x 5) • (x 6 - x 1)) =
-        (s * oblX6 x 4 + t * oblX6 x 5) * det24 x := by
-      simpa using M4.det3_frame x 1 0 0 0 1 0 (s * (oblX0 x 4 - 1) + t * (oblX0 x 5 - 1))
-        (s * oblX2 x 4 + t * oblX2 x 5) (s * oblX6 x 4 + t * oblX6 x 5)
-    rw [hL, hR] at h
-    exact mul_right_cancel₀ hd h
-  exact ⟨s, t, hs, ht, hdec, ha3, hb3, hc3⟩
-
-theorem fac3_lin {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    (-F.f 3 (x 1)) * nC x = (F.f 3 (x 6) - F.f 3 (x 1)) * D45 x ∧
-    (-F.f 3 (x 1)) * nB x = (F.f 3 (x 2) - F.f 3 (x 1)) * D45 x := by
-  have f3_0 : F.f 3 (x 0) = 0 := F.zero 3 0 (by decide)
-  have f3_4 : F.f 3 (x 4) = 0 := F.zero 3 4 (by decide)
-  have f3_5 : F.f 3 (x 5) = 0 := F.zero 3 5 (by decide)
-  have ev4 := fac_eval F 3 4
-  have ev5 := fac_eval F 3 5
-  rw [f3_4, f3_0] at ev4
-  rw [f3_5, f3_0] at ev5
-  dsimp [nC, nB, D45]
-  constructor
-  · linear_combination oblX2 x 5 * ev4 - oblX2 x 4 * ev5
-  · linear_combination oblX6 x 4 * ev5 - oblX6 x 5 * ev4
-
-theorem nC_pos_iff {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    0 < nC x ↔ F.f 3 (x 1) < F.f 3 (x 6) := by
-  have h1 : 0 < -F.f 3 (x 1) := by linarith [F.neg 3 1 (by decide)]
-  have hD : 0 < D45 x := d45_pos F
-  have hlin := (fac3_lin F).1
-  constructor
-  · intro h
-    have : 0 < (F.f 3 (x 6) - F.f 3 (x 1)) * D45 x := by
-      rw [← hlin]; exact mul_pos h1 h
-    nlinarith
-  · intro h
-    have : 0 < (-F.f 3 (x 1)) * nC x := by
-      rw [hlin]; exact mul_pos (sub_pos.mpr h) hD
-    nlinarith
-
-theorem nB_pos_iff {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    0 < nB x ↔ F.f 3 (x 1) < F.f 3 (x 2) := by
-  have h1 : 0 < -F.f 3 (x 1) := by linarith [F.neg 3 1 (by decide)]
-  have hD : 0 < D45 x := d45_pos F
-  have hlin := (fac3_lin F).2
-  constructor
-  · intro h
-    have : 0 < (F.f 3 (x 2) - F.f 3 (x 1)) * D45 x := by
-      rw [← hlin]; exact mul_pos h1 h
-    nlinarith
-  · intro h
-    have : 0 < (-F.f 3 (x 1)) * nB x := by
-      rw [hlin]; exact mul_pos (sub_pos.mpr h) hD
-    nlinarith
 
 /-! ### V1–V6: Theorem V31 -/
 

@@ -229,10 +229,6 @@ def NoHDNRim {k : ℕ} (x : ZMod k → ℝ³) (u : ℝ³) : Prop :=
     ¬ HasHorizontalDoubleNormal (fun i => proj_xy (R.toEuclideanLin (x i)))
       (fun i => (R.toEuclideanLin (x i)) 2)
 
-theorem NoHDNAt.rim {V : Finset ℝ³} {u : ℝ³} (h : NoHDNAt V u) {k : ℕ} (x : ZMod k → ℝ³)
-    (hx : ∀ i, x i ∈ V) : NoHDNRim x u :=
-  fun R hR r hr hRu hp => h R hR r hr hRu k x hx hp
-
 theorem NoHDNRim.neg {k : ℕ} {x : ZMod k → ℝ³} {u : ℝ³} (h : NoHDNRim x u) : NoHDNRim x (-u) := by
   intro R hR r hr hRu
   refine h R hR (-r) (neg_ne_zero.mpr hr) ?_

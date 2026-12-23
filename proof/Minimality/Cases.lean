@@ -2,7 +2,8 @@ module
 
 public import MathlibSubset
 public import Minimality.SpecialTypes
-public import Minimality.Type21Vtx
+public import Minimality.Type21Ridge
+public import Minimality.VtxConf
 public import Minimality.Type25
 public import Minimality.Type26
 public import Minimality.Type29Faces
@@ -115,110 +116,6 @@ theorem not_type26_of_isNopert (x : Fin 7 → ℝ³) (h : IsNopert (Finset.univ.
   h.2 (Minimality.isRupert_type26 x hx (noThreeCollinear_seven x h hx)
     ((not_coplanar_iff_interior_convexHull_nonempty _).mp h.1)
     fA fT fG fH fU fW fY fZ hA hT hG hH hU hW hY hZ hZ1 hT2 hT6)
-
-/-- **Type 21 outside codimension 2** (§18.6 step 2 and §22 of `FEWER-FACES-PROOFS.md`): a nopert
-does not have seven points labelled so that `014`, `015`, `0256`, `046`, `134`, `135`, `2346`,
-`235` are facets (given by functionals negative off them), unless one of the following holds.
-* A horizontal double normal at the view along the line of one of the facet pairs `014/0256`,
-  `014/2346`, `135/0256`, `135/2346` together with a failure of the codimension-2 conditions there
-  (`Minimality.HDNOrVtx21Aff`: §22.4's conditions `Minimality.VtxGen` — no two points over one
-  point, (G1), distinct depths, at most one direction of horizontal double normals, no double
-  normal perpendicular to the quadrilateral from one of its vertices — and `2` off `013`, `2` off
-  `145`, `6` off `145`, `6` off `013` respectively, the boundary of Lemma 22.13 in `V`'s
-  labelling).  Each line carries F1's `T1` (realized on both face circles: Proposition 22.2)
-  and F2's `V` (its triangle rim by a sector rim, Proposition 22.2; its quadrilateral rim by
-  §22.3–22.10, with (H4) for the middle `3` from Lemma 22.13 and the residual of Lemma 22.9 for
-  the middle `6` impossible by Lemma 22.14: there `V′` would not fail, and F2's certificates
-  prefer `V′`).
-* A horizontal double normal at the view along `06`, `46`, `25` or `23` together with a failure of
-  the codimension-2 conditions of §22.4 there (`Minimality.QGenAff21`: only the axle seen
-  end-on, (G1), distinct depths, at most one direction of horizontal double normals, no double
-  normal perpendicular to a face from a face vertex, the axle off the two planes of Lemma E).
-  The certificates there are those of tier Q with Lemma E (the dependency of the E-good edge),
-  closed by §22.3–22.8 (`Minimality.isRupert_ePair_limit_facts`), and the planar closing of
-  §9 Lemma 3 (c), realized on both face circles (Proposition 22.2).
-* A horizontal double normal at the view along `05` or `34` together with a failure of the
-  codimension-2 conditions there (`Minimality.Q5GenAff21`: as at `06`, with the axle off the two
-  planes `164`, `123` of Lemma E at `05`).  The certificates are the edge pairs of tier Q in both
-  cases of §9 Lemma 3: in case (a) Lemma E comes from the dependency of the E-good edge, in case
-  (b) from the dependency of `K − 2` with `6` replaced by the cap (`Minimality.lemmaE_far21`, a
-  direct form of Proposition 14.2); closed by §22.3–22.8.
-* A horizontal double normal at the view along the ridge `26` together with a failure of the
-  codimension-2 conditions there (`Minimality.R26GenAff21`: as at `06`, with the axle off the
-  planes `013`, `514` of Lemma E).  Tier R's edge pairs are closed by §22.3–22.8; its triangle
-  closings (`1` hidden) by Lemma 22.3 on the two face circles (`Minimality.isRupert_ridgeTri`:
-  `K_6` and `K_2` are realized on different circles, or one of them on both, and the double
-  normals that persist on the two circles have different directions).
-* A horizontal double normal at the view along one of the six two-triangle edges `01`, `04`,
-  `14`, `15`, `13`, `35`, or along the line of `046/134`, `046/015`, `235/134`, `235/015`, together
-  with a failure of (G1) there (`Minimality.HDNOrG1Edge`, `Minimality.HDNOrG1Aff`:
-  `Minimality.G1Edge`, `Minimality.G1Vtx`, a second pair of points over one point, or a point
-  over a support line off the two triangles): codimension 2.  Every closing at two triangles is
-  realized on both face circles, so Proposition 22.2 (`Minimality.isRupert_of_tiltHides`) tilts
-  it to a generic unimodal view.
-* Two ties at the named views that are not one equation (`Minimality.OneTie21` fails):
-  codimension 2.
-Nothing is asked at the eight non-edge segments `02`, `03`, `12`, `16`, `24`, `36`, `45`, `56`:
-no certificate of the cover uses their views (`Minimality.Edge21`).  No general position, no sign
-condition or Gale equality of the tier cover, no planar equator, no switch surface (a
-`NoPlaneParallel` position of the approximants, `Minimality.IsCap21.not_switch`).  Every type-21
-shape is a limit of shapes off the special positions of the cover with the same tie; each of
-these has a rim certificate at a named view (Theorem 16.26), with the data of tiers Q and R at
-the seven edges with a quadrilateral and of `T1`, `V` at the four vertex lines with a
-quadrilateral; a subsequence carries one labelled certificate, and it passes to the limit
-(Lemma 18.2: the rim only loses corners; Theorems 18.1, 18.3, Proposition 22.2 at the
-two-circle views, §22.3–22.8 at the edges with a quadrilateral, and §22.2–22.14 at the vertex
-lines with a quadrilateral).  No plain horizontal-double-normal hypothesis is left. -/
-theorem not_type21_of_isNopert_codim2 (x : Fin 7 → ℝ³) (h : IsNopert (Finset.univ.image x))
-    (hx : Function.Injective x)
-    (fA fB fC fD fE fF fG fH : ℝ³ →ᵃ[ℝ] ℝ)
-    (hA : ∀ i, (i ∈ ({0, 1, 4} : Finset (Fin 7)) → fA (x i) = 0) ∧
-      (i ∉ ({0, 1, 4} : Finset (Fin 7)) → fA (x i) < 0))
-    (hB : ∀ i, (i ∈ ({0, 1, 5} : Finset (Fin 7)) → fB (x i) = 0) ∧
-      (i ∉ ({0, 1, 5} : Finset (Fin 7)) → fB (x i) < 0))
-    (hC : ∀ i, (i ∈ ({0, 2, 5, 6} : Finset (Fin 7)) → fC (x i) = 0) ∧
-      (i ∉ ({0, 2, 5, 6} : Finset (Fin 7)) → fC (x i) < 0))
-    (hD : ∀ i, (i ∈ ({0, 4, 6} : Finset (Fin 7)) → fD (x i) = 0) ∧
-      (i ∉ ({0, 4, 6} : Finset (Fin 7)) → fD (x i) < 0))
-    (hE : ∀ i, (i ∈ ({1, 3, 4} : Finset (Fin 7)) → fE (x i) = 0) ∧
-      (i ∉ ({1, 3, 4} : Finset (Fin 7)) → fE (x i) < 0))
-    (hF : ∀ i, (i ∈ ({1, 3, 5} : Finset (Fin 7)) → fF (x i) = 0) ∧
-      (i ∉ ({1, 3, 5} : Finset (Fin 7)) → fF (x i) < 0))
-    (hG : ∀ i, (i ∈ ({2, 3, 4, 6} : Finset (Fin 7)) → fG (x i) = 0) ∧
-      (i ∉ ({2, 3, 4, 6} : Finset (Fin 7)) → fG (x i) < 0))
-    (hH : ∀ i, (i ∈ ({2, 3, 5} : Finset (Fin 7)) → fH (x i) = 0) ∧
-      (i ∉ ({2, 3, 5} : Finset (Fin 7)) → fH (x i) < 0))
-    (hQ : (Minimality.NoHDNAt (Finset.univ.image x) (x 6 - x 0) ∨
-        Minimality.QGenAff21 x fD fC 0 3 4 5 6 {0, 4, 6} {0, 2, 5, 6}) ∧
-      (Minimality.NoHDNAt (Finset.univ.image x) (x 6 - x 4) ∨
-        Minimality.QGenAff21 x fD fG 4 5 0 3 6 {0, 4, 6} {2, 3, 4, 6}) ∧
-      (Minimality.NoHDNAt (Finset.univ.image x) (x 2 - x 5) ∨
-        Minimality.QGenAff21 x fH fC 5 4 3 0 2 {2, 3, 5} {0, 2, 5, 6}) ∧
-      (Minimality.NoHDNAt (Finset.univ.image x) (x 2 - x 3) ∨
-        Minimality.QGenAff21 x fH fG 3 0 5 4 2 {2, 3, 5} {2, 3, 4, 6}))
-    (h5 : (Minimality.NoHDNAt (Finset.univ.image x) (x 5 - x 0) ∨
-        Minimality.Q5GenAff21 x fB fC 0 3 1 6 2 5 4 {0, 1, 5} {0, 2, 5, 6}) ∧
-      (Minimality.NoHDNAt (Finset.univ.image x) (x 3 - x 4) ∨
-        Minimality.Q5GenAff21 x fE fG 4 5 1 6 2 3 0 {1, 3, 4} {2, 3, 4, 6}))
-    (h26 : Minimality.NoHDNAt (Finset.univ.image x) (x 2 - x 6) ∨
-      Minimality.R26GenAff21 x fC fG)
-    (hEd : Minimality.HDNOrG1Edge (Finset.univ.image x) (x 0) (x 1) (x 4) (x 5) ∧
-      Minimality.HDNOrG1Edge (Finset.univ.image x) (x 0) (x 4) (x 1) (x 6) ∧
-      Minimality.HDNOrG1Edge (Finset.univ.image x) (x 1) (x 4) (x 0) (x 3) ∧
-      Minimality.HDNOrG1Edge (Finset.univ.image x) (x 1) (x 5) (x 0) (x 3) ∧
-      Minimality.HDNOrG1Edge (Finset.univ.image x) (x 1) (x 3) (x 4) (x 5) ∧
-      Minimality.HDNOrG1Edge (Finset.univ.image x) (x 3) (x 5) (x 1) (x 2))
-    (hVq : Minimality.HDNOrVtx21Aff x fC fA {0, 2, 5, 6} {0, 1, 4} 0 1 3 2 ∧
-      Minimality.HDNOrVtx21Aff x fG fA {2, 3, 4, 6} {0, 1, 4} 4 1 5 2 ∧
-      Minimality.HDNOrVtx21Aff x fC fF {0, 2, 5, 6} {1, 3, 5} 5 1 4 6 ∧
-      Minimality.HDNOrVtx21Aff x fG fF {2, 3, 4, 6} {1, 3, 5} 3 1 0 6)
-    (hV : Minimality.HDNOrG1Aff (Finset.univ.image x) fD fE (x 4) (x 0) (x 6) (x 4) (x 3) (x 1) ∧
-      Minimality.HDNOrG1Aff (Finset.univ.image x) fD fB (x 0) (x 4) (x 6) (x 0) (x 5) (x 1) ∧
-      Minimality.HDNOrG1Aff (Finset.univ.image x) fH fE (x 3) (x 5) (x 2) (x 3) (x 4) (x 1) ∧
-      Minimality.HDNOrG1Aff (Finset.univ.image x) fH fB (x 5) (x 3) (x 2) (x 5) (x 0) (x 1))
-    (htie : Minimality.OneTie21 x) : False :=
-  h.2 (Minimality.isRupert_type21_limit_facets_codim2 x hx fA fB fC fD fE fF fG fH hA hB hC hD
-    hE hF hG hH hQ h5 h26 hEd hVq hV htie)
 
 /-! ### The special value of Lemma T′ settled (types 05, 10, 12, 13, 17, 19, 22, 23, 27, 28)
 

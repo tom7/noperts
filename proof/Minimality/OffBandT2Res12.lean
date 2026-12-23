@@ -20,8 +20,8 @@ open scoped RealInnerProductSpace
 namespace Minimality.OffBandT2Res12
 
 open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24 Minimality.T24.SAT Minimality.T24.Stmt
-  Minimality.T24.OSpec Minimality.T24.Q45 Minimality.T24.Reg Minimality.T24.A19 Minimality.T24.M4
-  Minimality.T24.Sym Minimality.T24.ViewGen Minimality.LexCell Minimality.T24.Mer Minimality.T24.ViewCell
+  Minimality.T24.OSpec Minimality.T24.Q45 Minimality.T24.A19 Minimality.T24.M4
+  Minimality.T24.Sym Minimality.T24.ViewGen Minimality.LexCell Minimality.T24.ViewCell
   Minimality.OffBandT2Res7 Minimality.OffBandT2Res9 Minimality.OffBandT2Res10 Minimality.OffBandWlog
   Minimality.TailSplit Minimality.OffBandT2Res6 Minimality.OffBandT2Res8 Minimality.OffBandT2Res11
 

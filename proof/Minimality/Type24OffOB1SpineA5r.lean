@@ -1,7 +1,9 @@
 module
 
 public import MathlibSubset
-public import Minimality.Type24OffOB1DW9
+public import Minimality.Type24WallFoot126
+public import Minimality.TieMerge
+public import Minimality.Type24ViewGen
 
 /-!
 # Type 24 off-`OB1`: the J0b S3 cover from letter records (job J0BS3-B)
@@ -19,8 +21,7 @@ set_option relaxedAutoImplicit false
 
 open scoped RealInnerProductSpace
 open Finset
-open Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt Minimality.T24.Q45
-  Minimality.T24.Reg Minimality.T24.A19 Minimality.T24.M4
+open Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt Minimality.T24.Q45 Minimality.T24.A19 Minimality.T24.M4
 open Minimality.T24.ViewGen Minimality.LexCell
 
 namespace Minimality.T24.OSpec

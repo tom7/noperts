@@ -2,7 +2,8 @@ module
 
 public import MathlibSubset
 public import Minimality.LevelChord
-public import Minimality.Type24OffOB1K0G1Face7
+public import Minimality.Type24WallFoot126
+public import Minimality.Type24ViewGen
 
 /-!
 # Type24Kenobi

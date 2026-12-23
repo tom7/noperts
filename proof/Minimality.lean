@@ -174,16 +174,11 @@ public import Minimality.TailFacetTieE04
 public import Minimality.OffBandT2X0Corner
 public import Minimality.Type24Cell
 public import Minimality.Type24OffOB1Res
-public import Minimality.Type24OffOB1T234N
 public import Minimality.DepthSeparated
 public import Minimality.MonoCorner
-public import Minimality.Type24WDCell
 public import Minimality.EdgePlane
 public import Minimality.Type24BeltCell
 public import Minimality.SplitEdgePlane
-public import Minimality.EdgePlaneHidden
-public import Minimality.Type24SplitFamily
-public import Minimality.Type24LexEP
 public import Minimality.Type24WallFoot126
 public import Minimality.TieMerge
 public import Minimality.RobustUnimodal
@@ -211,7 +206,6 @@ public import Minimality.TailRowsC
 public import Minimality.TailK1aClose
 public import Minimality.SeamT1Pos
 public import Minimality.RDispatch24
-public import Minimality.Type24Regions
 public import Minimality.TailK2Closed
 public import Minimality.TailLam2Neg
 public import Minimality.TailQ45Loci

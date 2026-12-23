@@ -838,22 +838,4 @@ theorem s2_rupert (F : S0xFac 9 s0x_S24 x) (h25 : ⟪x 3 - x 0, x 5 - x 2⟫ = 0
     rw [X6, Y1, Z6] at hac
     exact view H P F hT hg (by linarith) (by linarith)
 
-/-- **The clause of the core**, given the clause `ac` (some angle at 1 acute). The literal
-`S:F:45` (45 parallel to the facet 126) is not needed. -/
-theorem s2_clause (F : S0xFac 9 s0x_S24 x)
-    (ac : ⟪x 1 - x 0, x 2 - x 1⟫ < 0 ∨ ⟪x 1 - x 0, x 6 - x 1⟫ < 0 ∨ 0 < ⟪x 2 - x 1, x 6 - x 1⟫)
-    (hR : ¬ IsRupert (univ.image x)) :
-    ⟪F.N 3, x 6 - x 2⟫ ≠ 0 ∨ ⟪x 1 - x 0, x 6 - x 2⟫ ≠ 0 ∨ ⟪x 3 - x 0, x 5 - x 2⟫ ≠ 0 ∨ ⟪x 3 - x 0, x 6 - x 2⟫ ≠ 0 ∨
-      ⟪x 3 - x 0, x 6 - x 4⟫ ≠ 0 ∨ ⟪x 1 - x 0, x 2 - x 1⟫ < 0 ∨ ⟪x 1 - x 0, x 2 - x 1⟫ = 0 := by
-  by_contra h
-  push Not at h
-  obtain ⟨hD, h01, h25, h26, h46, h1, h2⟩ := h
-  have h16 : ⟪x 1 - x 0, x 6 - x 1⟫ = ⟪x 1 - x 0, x 2 - x 1⟫ := by
-    have : x 6 - x 1 = (x 6 - x 2) + (x 2 - x 1) := by abel
-    rw [this, inner_add_right, h01, zero_add]
-  have hob := lt_of_le_of_ne h1 (Ne.symm h2)
-  rcases ac with h | h | h
-  · linarith
-  · linarith
-  · exact hR (s2_rupert F h25 h26 h46 hD h01 hob h)
 end Minimality.S2

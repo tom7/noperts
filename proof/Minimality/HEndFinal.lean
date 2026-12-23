@@ -2,7 +2,6 @@ module
 
 public import Minimality.HFrame
 public import Minimality.Slide
-public import Minimality.UniformTilt
 
 @[expose] public section
 

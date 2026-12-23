@@ -1,7 +1,8 @@
 module
 
 public import Minimality.RobustUnimodal
-public import Minimality.UniformTilt
+public import Minimality.QuadFacets
+public import Minimality.Type08Cases
 
 @[expose] public section
 
@@ -65,27 +66,6 @@ private theorem exists_firstOrderInward_image_of_robustUnimodal (V : Finset ℝ�
       exact hin v hv fun i h => hc i (by rw [h]))
     hz hnd
 
-/-- **Theorem 18.3, certificate form.**  At a view `u₀` (`R u₀ = r e_z`,
-`r > 0`) where the silhouette of `V` is the strictly convex counterclockwise
-polygon `x`, every other point projecting strictly inside, with robustly
-unimodal depths and no horizontal double normal, some first-order motion
-`(ω, τ)` has a local certificate at every point of `V`, and moves each corner
-strictly to the inner side of both of its edges. -/
-theorem exists_tiltCert_of_robustUnimodal (V : Finset ℝ³) (R : Matrix (Fin 3) (Fin 3) ℝ)
-    (hR : R ∈ SO3) {u₀ : ℝ³} {r : ℝ} (hr : 0 < r) (hRu : R.toEuclideanLin u₀ = r • ez)
-    {k : ℕ} [NeZero k] (x : ZMod k → ℝ³) (hxV : ∀ i, x i ∈ V)
-    (hp : IsCcwPolygon (fun i => proj_xy (R.toEuclideanLin (x i))))
-    (hin : ∀ v ∈ V, (∀ i, v ≠ x i) → proj_xy (R.toEuclideanLin v) ∈
-      interior (convexHull ℝ (Set.range fun i => proj_xy (R.toEuclideanLin (x i)))))
-    (hz : IsRobustUnimodal (fun i => (R.toEuclideanLin (x i)) 2))
-    (hnd : ¬ HasHorizontalDoubleNormal (fun i => proj_xy (R.toEuclideanLin (x i)))
-      (fun i => (R.toEuclideanLin (x i)) 2)) :
-    ∃ ω τ : ℝ³, (∀ y ∈ V, TiltCert V u₀ ω τ y) ∧
-      ∀ i, 0 < det3 (x (i + 1) - x i) (cross ω (x i) + τ) u₀ ∧
-        0 < det3 (x (i + 1) - x i) (cross ω (x (i + 1)) + τ) u₀ :=
-  exists_tiltCert_of_firstOrderInward V R hR hr hRu x hxV hp hin
-    (exists_firstOrderInward_image_of_robustUnimodal V R x hxV hp hin hz hnd)
-
 /-- **Proposition 8.8 with a robustly unimodal `K′`.**  As
 `isRupert_of_chords_of_firstOrderInward`, with `K′` robustly unimodal at `u₀` and
 without horizontal double normal (Theorem 18.3). -/
@@ -127,49 +107,6 @@ theorem isRupert_of_edgeChords_robustUnimodal (V M : Finset ℝ³) (R : Matrix (
       (fun v hv hvx => by
         obtain ⟨hvw, hv'⟩ := mem_erase.mp hv
         exact hin v (mem_sdiff.mp hv').1 (mem_sdiff.mp hv').2 hvw hvx) hz hnd) hM
-
-/-- **Theorem 18.1, tie form** (Lemma 16.27′ with Theorem 18.3; §18.3 after the proof of
-Theorem 18.3).  One vertex `x i` over each corner of the shadow; the silhouette of
-`V ∖ (M ∪ D)` at `u₀` is the strictly convex counterclockwise polygon `x` with robustly
-unimodal depths and no horizontal double normal; each middle lies over a side of `x`, and
-each double lies over a corner of `x` (the axle of an edge crossing is one of them). -/
-theorem isRupert_of_uniform_doubles_robustUnimodal (V M D : Finset ℝ³)
-    (R : Matrix (Fin 3) (Fin 3) ℝ)
-    (hR : R ∈ SO3) {u₀ : ℝ³} {r : ℝ} (hr : 0 < r) (hRu : R.toEuclideanLin u₀ = r • ez)
-    {k : ℕ} [NeZero k] (x : ZMod k → ℝ³) (hxV : ∀ i, x i ∈ V) (hxM : ∀ i, x i ∉ M)
-    (hp : IsCcwPolygon (fun i => proj_xy (R.toEuclideanLin (x i))))
-    (hin : ∀ v ∈ V, v ∉ M → v ∉ D → (∀ i, v ≠ x i) → proj_xy (R.toEuclideanLin v) ∈
-      interior (convexHull ℝ (Set.range fun i => proj_xy (R.toEuclideanLin (x i)))))
-    (hz : IsRobustUnimodal (fun i => (R.toEuclideanLin (x i)) 2))
-    (hnd : ¬ HasHorizontalDoubleNormal (fun i => proj_xy (R.toEuclideanLin (x i)))
-      (fun i => (R.toEuclideanLin (x i)) 2))
-    (hM : ∀ m ∈ M, ∃ i : ZMod k, ∃ s δ : ℝ, 0 < s ∧ s < 1 ∧ δ ≠ 0 ∧
-      m = x i + s • (x (i + 1) - x i) + δ • u₀)
-    (hD : ∀ y ∈ D, ∃ i : ZMod k, ∃ h : ℝ, h ≠ 0 ∧ y = x i - h • u₀) : IsRupert V := by
-  classical
-  have hu₀ := ne_zero_of_rot_eq hr hRu
-  have hxD : ∀ i, x i ∉ D := by
-    intro i hiD
-    obtain ⟨j, h, hh, hy⟩ := hD (x i) hiD
-    exact corner_ne_axle hr hRu hp hy hh i rfl
-  obtain ⟨ω, τ, hcert, hedge⟩ := exists_tiltCert_of_robustUnimodal ((V \ M) \ D) R hR hr hRu x
-    (fun i => mem_sdiff.mpr ⟨mem_sdiff.mpr ⟨hxV i, hxM i⟩, hxD i⟩) hp
-    (fun v hv hvx => by
-      obtain ⟨hv1, hvD⟩ := mem_sdiff.mp hv
-      exact hin v (mem_sdiff.mp hv1).1 (mem_sdiff.mp hv1).2 hvD hvx) hz hnd
-  refine isRupert_of_uniform_doubles V M D u₀ ω τ hu₀ ?_
-    (fun y hy hyM hyD => (hcert y (mem_sdiff.mpr ⟨mem_sdiff.mpr ⟨hy, hyM⟩, hyD⟩)).mono
-      (sdiff_subset.trans sdiff_subset)) ?_
-  · intro y hyD
-    obtain ⟨i, h, hh, rfl⟩ := hD y hyD
-    have hB := hedge (i - 1)
-    rw [sub_add_cancel] at hB
-    exact ⟨x i, hxV i, x (i + 1), hxV _, x (i - 1), hxV _, h, hh, rfl,
-      det3_corner_pos hR hr hRu hp i, (hedge i).1, hB.2⟩
-  · intro m hm
-    obtain ⟨i, s, δ, hs0, hs1, hδ, rfl⟩ := hM m hm
-    exact ⟨x i, hxV i, x (i + 1), hxV _, x (i - 1), hxV _, s, δ, hs0, hs1, hδ, rfl,
-      det3_corner_pos hR hr hRu hp i, (hedge i).1, (hedge i).2⟩
 
 /-- **Theorem 8.9 with a robustly unimodal `K_v`, at an edge view given by determinant
 tests.**  Two faces share the edge `v w` (`v = x i₀`, `w = v − h u₀`); the cycle `x`

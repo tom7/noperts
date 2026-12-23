@@ -30,16 +30,7 @@ open Minimality Minimality.H21
 def s0x_S24 : Fin 9 → Finset (Fin 7) :=
   ![{0, 1, 2}, {0, 1, 6}, {0, 2, 5}, {0, 3, 4, 5}, {0, 4, 6}, {1, 2, 6}, {2, 3, 5}, {2, 3, 6}, {3, 4, 6}]
 
-/-- The `ℕ`-indexed configuration of Sem24. -/
-def ext (y : Fin 7 → ℝ³) (i : Nat) : ℝ³ := y (Fin.ofNat 7 i)
-
 theorem s24_off : ∀ t : Fin 9, ∃ j i : Fin 7, j ∈ s0x_S24 t ∧ i ∉ s0x_S24 t := by decide +kernel
-
-/-- First, second, third vertex of facet `t` as elements of `Fin 7`. -/
-def fA (t : Fin 9) : Fin 7 := (Fin.ofNat 7 (fa t.val))
-def fB (t : Fin 9) : Fin 7 := (Fin.ofNat 7 (fb t.val))
-def fC (t : Fin 9) : Fin 7 := (Fin.ofNat 7 (fc' t.val))
-private theorem fABC_mem : ∀ t : Fin 9, fA t ∈ s0x_S24 t ∧ fB t ∈ s0x_S24 t ∧ fC t ∈ s0x_S24 t := by decide
 
 section
 variable {y : Fin 7 → ℝ³}
@@ -134,7 +125,6 @@ theorem step24 (F : S0xFac 9 s0x_S24 y) (T S : Fin 9) (p q r r' a b c a' b' c' :
   have := adj24 F T S p q r r' hp hq hr hp' hq' hr' hns hnr ε h
   rw [e2, ← mul_assoc, hσ]; exact this
 
-
 /-- The chirality bracket `[0126] < 0` gives the orientation of the cap facet `012`. -/
 private theorem ori0 (F : S0xFac 9 s0x_S24 y) (h : det3 (y 1 - y 0) (y 2 - y 0) (y 6 - y 0) < 0) :
     0 < (1 : ℝ) * Ar F 0 0 1 2 := by
@@ -176,56 +166,6 @@ theorem ori24_aux (F : S0xFac 9 s0x_S24 y) (h : det3 (y 1 - y 0) (y 2 - y 0) (y 
       (1) (-1) (1) (1) (1) c6 (by ar_eq) (by ar_eq) (by norm_num) (by norm_num)
   exact ⟨c0, c1, c2, c3, c4, c5, c6, c7, c8⟩
 
-
-private theorem fABC_vals : ∀ t : Fin 9, fA t = ![0, 0, 0, 0, 0, 1, 2, 2, 3] t ∧ fB t = ![1, 1, 2, 3, 4, 2, 3, 3, 4] t ∧
-    fC t = ![2, 6, 5, 4, 6, 6, 5, 6, 6] t := by decide
-private theorem sig_vals : ∀ t : Fin 9, ((sig t.val : Int) : ℝ) = ![1, -1, 1, 1, 1, -1, 1, -1, -1] t := by
-  intro t; fin_cases t <;> norm_num [sig, sigs]
-
-/-- **The orientation chain**: all nine orientations, from the chirality bracket. -/
-private theorem ori24 (F : S0xFac 9 s0x_S24 y) (h : det3 (y 1 - y 0) (y 2 - y 0) (y 6 - y 0) < 0) (t : Fin 9) :
-    0 < ((sig t.val : Int) : ℝ) * Ar F t (fA t) (fB t) (fC t) := by
-  obtain ⟨c0, c1, c2, c3, c4, c5, c6, c7, c8⟩ := ori24_aux F h
-  rw [sig_vals t, (fABC_vals t).1, (fABC_vals t).2.1, (fABC_vals t).2.2]
-  fin_cases t
-  exacts [c0, c1, c2, c3, c4, c5, c6, c7, c8]
-
-private theorem ext_ofNat (y : Fin 7 → ℝ³) (v : Fin 7) : ext y v.val = y v := by
-  unfold ext; congr 1; exact Fin.ext (by simp [Fin.ofNat])
-
-private theorem inner_cross_det3 (a b c : ℝ³) : ⟪cross a b, c⟫ = det3 a b c := by
-  rw [inner_eq_dot, toV3_cross, det3_eq_det]; rfl
-
-theorem cv_ext (y : Fin 7 → ℝ³) (t : Fin 9) (v : Fin 7) :
-    cv (ext y) t.val v.val = -((sig t.val : Int) : ℝ) * det3 (y (fB t) - y (fA t)) (y (fC t) - y (fA t)) (y v - y (fA t)) := by
-  unfold cv nrm
-  rw [inner_smul_left, ext_ofNat, inner_cross_det3]
-  simp only [conj_trivial]
-  have a : ext y (fa t.val) = y (fA t) := rfl
-  have b : ext y (fb t.val) = y (fB t) := rfl
-  have c : ext y (fc' t.val) = y (fC t) := rfl
-  rw [a, b, c]; ring
-
-/-- **Convexity**: every vertex off a facet has positive `cv`. -/
-theorem cv_pos24 (F : S0xFac 9 s0x_S24 y) (h : det3 (y 1 - y 0) (y 2 - y 0) (y 6 - y 0) < 0) (t : Fin 9) (v : Fin 7)
-    (hv : v ∉ s0x_S24 t) : 0 < cv (ext y) t.val v.val := by
-  obtain ⟨hA, hB, hC⟩ := fABC_mem t
-  have i := brk_id24 F t (fA t) (fB t) (fC t) v hA hB hC
-  have o := ori24 F h t
-  have f := off24 F t (fA t) v hA hv
-  have n := nn24 F t
-  rw [cv_ext]
-  have : 0 < ⟪F.N t, F.N t⟫ * (-((sig t.val : Int) : ℝ) * det3 (y (fB t) - y (fA t)) (y (fC t) - y (fA t)) (y v - y (fA t))) := by
-    have e : ⟪F.N t, F.N t⟫ * (-((sig t.val : Int) : ℝ) * det3 (y (fB t) - y (fA t)) (y (fC t) - y (fA t)) (y v - y (fA t)))
-        = ((sig t.val : Int) : ℝ) * Ar F t (fA t) (fB t) (fC t) * ⟪F.N t, y (fA t) - y v⟫ := by
-      linear_combination (-((sig t.val : Int) : ℝ)) * i
-    rw [e]; exact mul_pos o f
-  exact pos_of_mul_pos_right this n.le
-
-
-
 end
-
-
 
 end Minimality.T24.SAT

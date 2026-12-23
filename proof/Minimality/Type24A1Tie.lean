@@ -1,8 +1,11 @@
 module
 
 public import Minimality.SilS0XC
-public import Minimality.Type24Regions
-public import Minimality.Type24Quad
+public import Minimality.TentApex
+public import Minimality.Type24OutsideCbar
+public import Minimality.M4Sym24
+public import Minimality.Type29.Hole
+public import Minimality.GenQuad
 public import Minimality.CSLCorner
 
 /-!
@@ -32,7 +35,7 @@ open Finset
 namespace Minimality.T24.A1
 
 open Minimality Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT Minimality.T24.RCell
-  Minimality.LexCell Minimality.Split Minimality.T24.M4 Minimality.T24.A7 Minimality.T24.Q24 Minimality.T24 Minimality.GenQuad
+  Minimality.LexCell Minimality.Split Minimality.T24.M4 Minimality.T24.A7 Minimality.T24 Minimality.GenQuad
 
 /-! ### Derived region and frame lemmas -/
 

@@ -51,12 +51,6 @@ def cls24 (x : Fin 7 → ℝ³) (s0 s1 s2 s3 s4 : Bool) : Prop :=
 
 /-! ### Forced brackets, chirality and two sign relations -/
 
-/-- A forced bracket: a facet's reference triple and a vertex off the facet, in the orientation `[0126] < 0`. -/
-private theorem forced24 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hc : chi24 x < 0) (t : Fin 9) (v i j k : Fin 7) (s : ℝ)
-    (hv : v ∉ s0x_S24 t) (hi : fA t = i) (hj : fB t = j) (hk : fC t = k) (hs : ((sig t.val : Int) : ℝ) = s) :
-    0 < -s * det3 (x j - x i) (x k - x i) (x v - x i) := by
-  subst hi hj hk hs; rw [← cv_ext]; exact cv_pos24 F hc t v hv
-
 private theorem det3_mul_det3' (N₀ N₁ N₂ e₀ e₁ e₂ : ℝ³) :
     det3 N₀ N₁ N₂ * det3 e₀ e₁ e₂ =
       ⟪N₀, e₀⟫ * (⟪N₁, e₁⟫ * ⟪N₂, e₂⟫ - ⟪N₁, e₂⟫ * ⟪N₂, e₁⟫) -
@@ -82,70 +76,11 @@ theorem chi24_ne {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : chi24 x ≠ 0 
   have := mul_neg_of_pos_of_neg (mul_pos_of_neg_of_neg ha hb) hc
   linarith
 
-/-- A bracket of the mirror image is minus the bracket. -/
-theorem mdet24 (a b c d : ℝ³) :
-    det3 (mir b - mir a) (mir c - mir a) (mir d - mir a) = - det3 (b - a) (c - a) (d - a) := by
-  rw [← mir_sub, ← mir_sub, ← mir_sub, mir_det3]
-
 /-! ### Two excluded sign pairs
 
 Three-term Grassmann-Plücker relations `[abcd][abef] - [abce][abdf] + [abcf][abde] = 0` whose brackets are class brackets or
 brackets of a facet triple and a vertex off the facet (sign forced by convexity, `cv_pos24`).  One term is strictly signed by
 the facets, so the class brackets may vanish. -/
-
-/-- In the orientation `[0126] < 0`, not both `[1245] ≤ 0` and `[1234] ≤ 0`. -/
-theorem exclw_R1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hc : chi24 x < 0) (h1 : b1245 x ≤ 0) (h0 : b1234 x ≤ 0) : False := by
-  have aF0_3 : 0 < -1 * (det3 (x 1 - x 0) (x 2 - x 0) (x 3 - x 0)) := by
-    have h := forced24 F hc 0 3 0 1 2 (1) (by decide) (by decide) (by decide) (by decide) (by norm_num [sig, sigs])
-    linarith
-  have ab1245 : 0 ≤ -1 * (b1245 x) := by linarith
-  have aF0_4 : 0 < -1 * (det3 (x 1 - x 0) (x 2 - x 0) (x 4 - x 0)) := by
-    have h := forced24 F hc 0 4 0 1 2 (1) (by decide) (by decide) (by decide) (by decide) (by norm_num [sig, sigs])
-    linarith
-  have aF6_1 : 0 < -1 * (det3 (x 3 - x 2) (x 5 - x 2) (x 1 - x 2)) := by
-    have h := forced24 F hc 6 1 2 3 5 (1) (by decide) (by decide) (by decide) (by decide) (by norm_num [sig, sigs])
-    linarith
-  have aF0_5 : 0 < -1 * (det3 (x 1 - x 0) (x 2 - x 0) (x 5 - x 0)) := by
-    have h := forced24 F hc 0 5 0 1 2 (1) (by decide) (by decide) (by decide) (by decide) (by norm_num [sig, sigs])
-    linarith
-  have ab1234 : 0 ≤ -1 * (b1234 x) := by linarith
-  have gp : (1) * (det3 (x 1 - x 0) (x 2 - x 0) (x 3 - x 0)) * (b1245 x) + (1) * (det3 (x 1 - x 0) (x 2 - x 0) (x 4 - x 0)) * (det3 (x 3 - x 2) (x 5 - x 2) (x 1 - x 2)) + (1) * (det3 (x 1 - x 0) (x 2 - x 0) (x 5 - x 0)) * (b1234 x) = 0 := by
-    simp only [b1234, b1245, det3_expand, PiLp.sub_apply]; ring
-  linarith [mul_nonneg aF0_3.le ab1245, mul_pos aF0_4 aF6_1, mul_nonneg aF0_5.le ab1234]
-
-/-- In the orientation `[0126] < 0`, not both `[1456] ≤ 0` and `0 ≤ [1356]`. -/
-theorem exclw_RB {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hc : chi24 x < 0) (h3 : b1456 x ≤ 0) (h2 : 0 ≤ b1356 x) : False := by
-  have aF1_3 : 0 < 1 * (det3 (x 1 - x 0) (x 6 - x 0) (x 3 - x 0)) := by
-    have h := forced24 F hc 1 3 0 1 6 (-1) (by decide) (by decide) (by decide) (by decide) (by norm_num [sig, sigs])
-    linarith
-  have ab1456 : 0 ≤ -1 * (b1456 x) := by linarith
-  have aF1_4 : 0 < 1 * (det3 (x 1 - x 0) (x 6 - x 0) (x 4 - x 0)) := by
-    have h := forced24 F hc 1 4 0 1 6 (-1) (by decide) (by decide) (by decide) (by decide) (by norm_num [sig, sigs])
-    linarith
-  have ab1356 : 0 ≤ 1 * (b1356 x) := by linarith
-  have aF1_5 : 0 < 1 * (det3 (x 1 - x 0) (x 6 - x 0) (x 5 - x 0)) := by
-    have h := forced24 F hc 1 5 0 1 6 (-1) (by decide) (by decide) (by decide) (by decide) (by norm_num [sig, sigs])
-    linarith
-  have aF8_1 : 0 < 1 * (det3 (x 4 - x 3) (x 6 - x 3) (x 1 - x 3)) := by
-    have h := forced24 F hc 8 1 3 4 6 (-1) (by decide) (by decide) (by decide) (by decide) (by norm_num [sig, sigs])
-    linarith
-  have gp : (1) * (det3 (x 1 - x 0) (x 6 - x 0) (x 3 - x 0)) * (b1456 x) + (-1) * (det3 (x 1 - x 0) (x 6 - x 0) (x 4 - x 0)) * (b1356 x) + (-1) * (det3 (x 1 - x 0) (x 6 - x 0) (x 5 - x 0)) * (det3 (x 4 - x 3) (x 6 - x 3) (x 1 - x 3)) = 0 := by
-    simp only [b1356, b1456, det3_expand, PiLp.sub_apply]; ring
-  linarith [mul_nonneg aF1_3.le ab1456, mul_nonneg aF1_4.le ab1356, mul_pos aF1_5 aF8_1]
-
-/-- The mirror image of `exclw_R1`. -/
-theorem exclw_R1' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hc : 0 < chi24 x) (h1 : 0 ≤ b1245 x)
-    (h0 : 0 ≤ b1234 x) : False :=
-  exclw_R1 (mirFac F) (by show det3 _ _ _ < 0; rw [mdet24]; exact neg_neg_of_pos hc)
-    (by show det3 _ _ _ ≤ 0; rw [mdet24]; exact neg_nonpos.mpr h1)
-    (by show det3 _ _ _ ≤ 0; rw [mdet24]; exact neg_nonpos.mpr h0)
-
-/-- The mirror image of `exclw_RB`. -/
-theorem exclw_RB' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hc : 0 < chi24 x) (h3 : 0 ≤ b1456 x)
-    (h2 : b1356 x ≤ 0) : False :=
-  exclw_RB (mirFac F) (by show det3 _ _ _ < 0; rw [mdet24]; exact neg_neg_of_pos hc)
-    (by show det3 _ _ _ ≤ 0; rw [mdet24]; exact neg_nonpos.mpr h3)
-    (by show 0 ≤ det3 _ _ _; rw [mdet24]; exact neg_nonneg.mpr h2)
 
 /-- Letter of a bracket in a class with possible zeros: `some true` = `p`, `some false` = `m`, `none` = `z` (the
 bracket is `0`). -/

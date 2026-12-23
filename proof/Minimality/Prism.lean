@@ -36,10 +36,6 @@ theorem quad_inner (p₀ p₁ p₂ p₃ u : ℝ³) :
     (fun i => ⟪quad p₀ p₁ p₂ p₃ i, u⟫) = quad ⟪p₀, u⟫ ⟪p₁, u⟫ ⟪p₂, u⟫ ⟪p₃, u⟫ := by
   funext i; rcases zmod4_cases i with rfl | rfl | rfl | rfl <;> rfl
 
-theorem quint_inner (p₀ p₁ p₂ p₃ p₄ u : ℝ³) :
-    (fun i => ⟪quint p₀ p₁ p₂ p₃ p₄ i, u⟫) = quint ⟪p₀, u⟫ ⟪p₁, u⟫ ⟪p₂, u⟫ ⟪p₃, u⟫ ⟪p₄, u⟫ := by
-  funext i; rcases zmod5_cases i with rfl | rfl | rfl | rfl | rfl <;> rfl
-
 /-- The open depth condition of the prism pentagon `X X' Y' Y Z`: the lifts
 `X → X'`, `Y → Y'` go up and `Z` is below `X` or `Y`. -/
 def PentaCond (z : ZMod 5 → ℝ) : Prop := z 0 < z 1 ∧ z 3 < z 2 ∧ (z 4 < z 0 ∨ z 4 < z 3)
@@ -103,35 +99,6 @@ private theorem pentagon {X Y Z s : ℝ²} (h1 : 0 < cross2 s (Z - X)) (h2 : 0 <
   · rcases zmod5_cases i with rfl | rfl | rfl | rfl | rfl <;>
     simp only [a0, a1, a2, a3, a4, quint_0, quint_1, quint_2, quint_3, quint_4, cross2,
       PiLp.add_apply, PiLp.sub_apply] <;> linarith
-
-theorem quint_injective {α : Type*} {p₀ p₁ p₂ p₃ p₄ : α} (h01 : p₀ ≠ p₁) (h02 : p₀ ≠ p₂)
-    (h03 : p₀ ≠ p₃) (h04 : p₀ ≠ p₄) (h12 : p₁ ≠ p₂) (h13 : p₁ ≠ p₃) (h14 : p₁ ≠ p₄)
-    (h23 : p₂ ≠ p₃) (h24 : p₂ ≠ p₄) (h34 : p₃ ≠ p₄) :
-    Function.Injective (quint p₀ p₁ p₂ p₃ p₄) := by
-  intro i j hij
-  fin_cases i <;> fin_cases j
-  all_goals first
-    | rfl
-    | exact absurd hij h01
-    | exact absurd hij h02
-    | exact absurd hij h03
-    | exact absurd hij h04
-    | exact absurd hij h12
-    | exact absurd hij h13
-    | exact absurd hij h14
-    | exact absurd hij h23
-    | exact absurd hij h24
-    | exact absurd hij h34
-    | exact absurd hij.symm h01
-    | exact absurd hij.symm h02
-    | exact absurd hij.symm h03
-    | exact absurd hij.symm h04
-    | exact absurd hij.symm h12
-    | exact absurd hij.symm h13
-    | exact absurd hij.symm h14
-    | exact absurd hij.symm h23
-    | exact absurd hij.symm h24
-    | exact absurd hij.symm h34
 
 /-! ### The tilted view -/
 

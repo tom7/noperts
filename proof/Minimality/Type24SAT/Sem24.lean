@@ -47,32 +47,9 @@ structure V3 (R : Type) where
 
 namespace V3
 variable {R S : Type} [CommRing R] [CommRing S]
-/-- Cross product (the convention of `Minimality.cross`). -/
-def cr (a b : V3 R) : V3 R := ⟨a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x⟩
-/-- Dot product. -/
-def dot (a b : V3 R) : R := a.x * b.x + a.y * b.y + a.z * b.z
-/-- `det (a, b, c) = (a × b) · c` (the convention of `Minimality.det3`). -/
-def det (a b c : V3 R) : R := dot (cr a b) c
 end V3
 
 /-! ### The facets -/
-
-/-- Vertex lists of the nine facets `A..I` (the loop's face list; the quadrilateral `D = 0345`). -/
-def faces : List (List Nat) :=
-  [[0, 1, 2], [0, 1, 6], [0, 2, 5], [0, 3, 4, 5], [0, 4, 6], [1, 2, 6], [2, 3, 5], [2, 3, 6], [3, 4, 6]]
-
-/-- First, second, third vertex of facet `t` (the points of the normal's cross product). -/
-def fa (t : Nat) : Nat := (faces.getD t []).getD 0 0
-/-- Second vertex of facet `t`. -/
-def fb (t : Nat) : Nat := (faces.getD t []).getD 1 0
-/-- Third vertex of facet `t`. -/
-def fc' (t : Nat) : Nat := (faces.getD t []).getD 2 0
-
-/-- the loop's `SIG`: the outward orientation of `(x b - x a) × (x c - x a)` per facet, read off the labelled
-reference shape the labelled reference shape. -/
-def sigs : List Int := [1, -1, 1, 1, 1, -1, 1, -1, -1]
-/-- Orientation sign of facet `t`. -/
-def sig (t : Nat) : Int := sigs.getD t 0
 
 /-! ### The literals -/
 
@@ -99,28 +76,7 @@ end Coord
 
 /-! ### The real definitions -/
 
-/-- Outward normal of facet `t` (a positive multiple of the facet function's gradient on a type 24 polytope). -/
-noncomputable def nrm (x : Nat → ℝ³) (t : Nat) : ℝ³ :=
-  ((sig t : ℝ)) • cross (x (fb t) - x (fa t)) (x (fc' t) - x (fa t))
-
-/-- Convexity value of vertex `v` at facet `t` (positive on a strictly convex shape with these facets). -/
-noncomputable def cv (x : Nat → ℝ³) (t v : Nat) : ℝ := -⟪nrm x t, x v - x (fa t)⟫
-
 /-! ### Real = coordinates -/
-
-/-- The coordinate triple of a point. -/
-noncomputable def toV3 (a : ℝ³) : V3 ℝ := ⟨a 0, a 1, a 2⟩
-
-theorem toV3_cross (a b : ℝ³) : toV3 (cross a b) = V3.cr (toV3 a) (toV3 b) := by
-  simp [toV3, V3.cr, cross_apply_zero, cross_apply_one, cross_apply_two]
-
-theorem inner_eq_dot (a b : ℝ³) : ⟪a, b⟫ = V3.dot (toV3 a) (toV3 b) := by
-  simp only [PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial, toV3, V3.dot]
-  ring
-
-theorem det3_eq_det (a b c : ℝ³) : det3 a b c = V3.det (toV3 a) (toV3 b) (toV3 c) := by
-  rw [det3_expand]
-  simp only [V3.det, V3.dot, V3.cr, toV3]
 
 /-! ### Ring homomorphisms -/
 

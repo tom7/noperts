@@ -26,8 +26,8 @@ covers a case split on facet signs (each choice gets its own cell and rim); a we
 
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt
-  Minimality.T24.Q45 Minimality.T24.Reg Minimality.T24.A19 Minimality.T24.M4 Minimality.T24.Sym
-  Minimality.T24.ViewGen Minimality.LexCell Minimality.T24.Mer
+  Minimality.T24.Q45 Minimality.T24.A19 Minimality.T24.M4 Minimality.T24.Sym
+  Minimality.T24.ViewGen Minimality.LexCell
 
 namespace Minimality.T24.ViewCell
 

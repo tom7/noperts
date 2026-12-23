@@ -26,7 +26,7 @@ open Finset
 namespace Minimality.TailFacetTieWeak
 
 open Minimality Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT Minimality.T24.RCell
-  Minimality.LexCell Minimality.Split Minimality.T24.M4 Minimality.T24.A7 Minimality.T24.A10 Minimality.T24.Q24 Minimality.T24 Minimality.T24.A15 Minimality.T24.A20
+  Minimality.LexCell Minimality.Split Minimality.T24.M4 Minimality.T24.A7 Minimality.T24.A10 Minimality.T24 Minimality.T24.A20
 
 /-! ### (1) The identity OB1-6-1 and `z6 ≤ z1` -/
 

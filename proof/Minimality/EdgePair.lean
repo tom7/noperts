@@ -168,10 +168,6 @@ theorem EdgeHidden.shift {v w a c b z : ℝ³} (h : EdgeHidden (w - v) v a c b z
 
 /-! ### Triangle closings (Corollary 14.1, Proposition 14.3 with `5` hidden) -/
 
-/-- A point strictly inside the triangular shadow `(v, a, b)` at the view `u`. -/
-def TriHidden (u v a b z : ℝ³) : Prop :=
-  0 < det3 (a - v) (z - v) u ∧ 0 < det3 (b - a) (z - a) u ∧ 0 < det3 (v - b) (z - b) u
-
 end Minimality
 
 end

@@ -333,10 +333,6 @@ abbrev FacFact := Fin 9 × Fin 3 × SignType
 /-- A rim fact `(v, w, l, s)`: `⟪x v, level l⟫ - ⟪x w, level l⟫` has sign `s` (`.neg`: `v` below `w`). -/
 abbrev RimAtom := Fin 7 × Fin 7 × Fin 3 × SignType
 
-/-- The three level vectors. -/
-noncomputable def lvec (F : S0xFac 9 s0x_S24 x) (L : Fin 3 → Lev) (fr : Fin 3 → ℝ³) (l : Fin 3) : ℝ³ :=
-  (L l).vec F (fr l)
-
 /-- Lex depth triple of a vertex. -/
 noncomputable def lexZ (F : S0xFac 9 s0x_S24 x) (L : Fin 3 → Lev) (fr : Fin 3 → ℝ³) (v : Fin 7) :
     ℝ × ℝ × ℝ :=
@@ -621,7 +617,7 @@ end Minimality.T24.ViewGen
 
 namespace Minimality.T24.OSpec
 
-open Minimality.FaceChord Minimality.T24.Stmt Minimality.T24.Q45 Minimality.T24.Reg Minimality.T24.A19
+open Minimality.FaceChord Minimality.T24.Stmt Minimality.T24.Q45 Minimality.T24.A19
 open Minimality.T24.ViewGen
 
 variable {x : Fin 7 → ℝ³}

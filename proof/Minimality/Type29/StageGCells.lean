@@ -1,7 +1,7 @@
 module
 
 public import Minimality.Type29.TwoMaskII
-public import Minimality.Q45B2View
+public import Minimality.Q45J0Tilt
 public import Minimality.Type29.CapSegmentScreen
 public import Minimality.Oct9Par
 public import Minimality.CornerHomothety

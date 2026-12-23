@@ -41,16 +41,6 @@ def QuadTie (z₀ z₁ z₂ z₃ : ℝ) : Prop :=
     ¬ (z₁ < z₂ ∧ z₂ = z₃ ∧ z₃ < z₀) ∧ ¬ (z₂ < z₁ ∧ z₂ = z₃ ∧ z₀ < z₃) ∧
     ¬ (z₂ < z₃ ∧ z₃ = z₀ ∧ z₀ < z₁) ∧ ¬ (z₃ < z₂ ∧ z₃ = z₀ ∧ z₁ < z₀)
 
-/-- Distinct depths are allowed ties. -/
-theorem QuadTie.of_nodup {z₀ z₁ z₂ z₃ : ℝ} (h : [z₀, z₁, z₂, z₃].Nodup) :
-    QuadTie z₀ z₁ z₂ z₃ := by
-  simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false, not_or,
-    List.nodup_nil, and_true] at h
-  obtain ⟨⟨h1, h2, h3⟩, ⟨h4, h5⟩, h6, -⟩ := h
-  refine ⟨fun h => h1 h.1, fun h => h1 h.1, fun h => h2 h.1, fun h => h4 h.1, fun h => h1 h.2.1,
-    fun h => h1 h.2.1, fun h => h4 h.2.1, fun h => h4 h.2.1, fun h => h6 h.2.1, fun h => h6 h.2.1,
-    fun h => h3 h.2.1.symm, fun h => h3 h.2.1.symm⟩
-
 /-- **A 4-cycle with ties.**  If neither diagonal `{z₀, z₂}`, `{z₁, z₃}` lies strictly above the
 other and the ties are allowed ones (`QuadTie`), the 4-cycle is robustly unimodal. -/
 theorem isRobustUnimodal_quad {z₀ z₁ z₂ z₃ : ℝ} (hq : QuadTie z₀ z₁ z₂ z₃)
@@ -85,10 +75,6 @@ theorem isRobustUnimodal_quad {z₀ z₁ z₂ z₃ : ℝ} (hq : QuadTie z₀ z�
     · exact ⟨fun h => l5 ⟨h.1, e, h.2⟩, fun h => l6 ⟨h.1, e, h.2⟩⟩
     · exact ⟨fun h => l7 ⟨h.1, e, h.2⟩, fun h => l8 ⟨h.1, e, h.2⟩⟩
     · exact ⟨fun h => l1 ⟨h.1, e, h.2⟩, fun h => l2 ⟨h.1, e, h.2⟩⟩
-
-theorem tri_robust_smul {σ x y w : ℝ} (hσ0 : σ ≠ 0) (h : ¬ (x = y ∧ y = w)) :
-    IsRobustUnimodal (tri (σ * x) (σ * y) (σ * w)) :=
-  isRobustUnimodal_three fun ⟨h1, h2⟩ => h ⟨mul_left_cancel₀ hσ0 h1, mul_left_cancel₀ hσ0 h2⟩
 
 end Minimality
 

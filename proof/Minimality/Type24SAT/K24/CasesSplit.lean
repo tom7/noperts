@@ -43,16 +43,6 @@ def clauseNotP : List LitW :=
 def ParStr (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
   ParD x F ∧ (⟪F.N 4, x 2 - x 3⟫ = 0 ∨ ⟪F.N 2, x 3 - x 6⟫ = 0)
 
-/-- **The statement of the single core**: `[0126] < 0`, `[1234] ≥ 0`, some face angle at `1` acute, off the parallel
-stratum: Rupert.  Proved as `core24One` (`LinkONES`). -/
-def Core24One : Prop :=
-  ∀ {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x), det3 (x 1 - x 0) (x 2 - x 0) (x 6 - x 0) < 0 →
-    0 ≤ det3 (x 2 - x 1) (x 3 - x 1) (x 4 - x 1) → ¬ OB1 x → ¬ ParStr x F → IsRupert (univ.image x)
-
-open V W in
-/-- The unit: `[1234]` is not negative. -/
-def unitsOne : List LitW := [(false, base (ng (br 1 2 3 4)))]
-
 open V W in
 /-- `D` is not a parallelogram, or `E:23 ≠ 0`. -/
 def clauseStrE : List LitW := clauseNotP ++ [(true, base (fv 4 2 3)), (true, base (ng (fv 4 2 3)))]
@@ -114,20 +104,6 @@ private theorem clauseNotP_true (F : S0xFac 9 s0x_S24 x) (hP : ¬ ParD x F) : Ho
   · rcases holds_pm (geoF F) _ h (by simp [H24.SAT.rho]) with h' | h'
     · exact ⟨_, List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_self ..)), h'⟩
     · exact ⟨_, List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_self ..))), h'⟩
-
-/-- The unit holds when `[1234] ≥ 0`. -/
-theorem unitsOne_true (F : S0xFac 9 s0x_S24 x) (h0 : 0 ≤ det3 (x 2 - x 1) (x 3 - x 1) (x 4 - x 1)) :
-    ∀ l ∈ unitsOne, evalW (rhoW (geoF F)) l = true := by
-  have e1 : (geoF F).x 1 = x 1 := geoF_x F 1
-  have e2 : (geoF F).x 2 = x 2 := geoF_x F 2
-  have e3 : (geoF F).x 3 = x 3 := geoF_x F 3
-  have e4 : (geoF F).x 4 = x 4 := geoF_x F 4
-  intro l hl
-  simp only [unitsOne, List.mem_cons, List.not_mem_nil, or_false] at hl
-  subst hl
-  have h0' := not_lt.2 h0
-  show evalL (rho (geoF F)) (false, V.ng (V.br 1 2 3 4)) = true
-  simp [evalL, H24.SAT.rho, H24.SAT.Geo.atom, e1, e2, e3, e4, h0']
 
 /-- `clauseNotP` with two more literals of an atom `v`. -/
 private theorem holds_str (F : S0xFac 9 s0x_S24 x) (v : V)

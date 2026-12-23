@@ -3,7 +3,6 @@ module
 public import Minimality.EdgePair
 public import Minimality.OctAxis
 public import Minimality.Type24
-public import Minimality.UniformTilt
 
 @[expose] public section
 
@@ -63,16 +62,6 @@ namespace Type24
 
 variable {x : Fin 7 → ℝ³}
 
-theorem oblX2_comb {v a b : Fin 7} {s t : ℝ} (h : x v = x 0 + s • (x a - x 0) + t • (x b - x 0)) :
-    oblX2 x v = (1 - s - t) * oblX2 x 0 + s * oblX2 x a + t * oblX2 x b := by
-  simp only [oblX2, h]
-  have e : vol3 (x 0 - x 1) (x 0 + s • (x a - x 0) + t • (x b - x 0) - x 1) (x 6 - x 1) =
-      (1 - s - t) * vol3 (x 0 - x 1) (x 0 - x 1) (x 6 - x 1) +
-        s * vol3 (x 0 - x 1) (x a - x 1) (x 6 - x 1) +
-        t * vol3 (x 0 - x 1) (x b - x 1) (x 6 - x 1) := by
-    simp only [vol3, PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]; ring
-  rw [e]; ring
-
 theorem oblX6_comb {v a b : Fin 7} {s t : ℝ} (h : x v = x 0 + s • (x a - x 0) + t • (x b - x 0)) :
     oblX6 x v = (1 - s - t) * oblX6 x 0 + s * oblX6 x a + t * oblX6 x b := by
   simp only [oblX6, h]
@@ -82,9 +71,6 @@ theorem oblX6_comb {v a b : Fin 7} {s t : ℝ} (h : x v = x 0 + s • (x a - x 0
         t * vol3 (x 0 - x 1) (x 2 - x 1) (x b - x 1) := by
     simp only [vol3, PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]; ring
   rw [e]; ring
-
-theorem oblX2_zero : oblX2 x 0 = 0 := by
-  simp only [oblX2, vol3]; ring_nf
 
 theorem oblX6_zero : oblX6 x 0 = 0 := by
   simp only [oblX6, vol3]; ring_nf

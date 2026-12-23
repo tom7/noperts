@@ -22,8 +22,7 @@ set_option relaxedAutoImplicit false
 
 open scoped RealInnerProductSpace
 open Finset
-open Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt Minimality.T24.Q45
-  Minimality.T24.Reg Minimality.T24.A19 Minimality.T24.M4
+open Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt Minimality.T24.Q45 Minimality.T24.A19 Minimality.T24.M4
 
 namespace Minimality.T24.OSpec
 variable {x : Fin 7 → ℝ³}

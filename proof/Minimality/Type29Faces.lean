@@ -9,12 +9,9 @@ public import Minimality.RobustAxis
 public import Minimality.OctAxis
 public import Minimality.Type16NF
 public import Minimality.Type16Limit
-public import Minimality.Generic.TwoTie
-public import Minimality.Generic.PairR2T
 public import Minimality.Generic.LimitSeq
 public import Minimality.Type29.Bridge
 public import Minimality.Sector
-public import Minimality.Type16Sector
 
 @[expose] public section
 

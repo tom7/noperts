@@ -63,26 +63,4 @@ theorem one_add_omega3_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     nlinarith [mul_nonneg_of_nonpos_of_nonpos hn h31.le]
   exact (mul_pos_iff_of_pos_left ha3).mp hpos
 
-/-- `0 < 1 + omega4 x` from `F : S0xFac 9 s0x_S24 x` alone (via facet `3 = {0, 3, 4, 5}` at `x 4`). -/
-theorem one_add_omega4_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    0 < 1 + omega4 x := by
-  have T := type24OfFac F
-  have hb4 : 0 < oblX2 x 4 := T.X2_pos (v := 4) (by decide)
-  have hc4 : 0 < oblX6 x 4 := T.X6_pos (v := 4) (by decide)
-  have h31 : F.f 3 (x 1) < 0 := F.neg 3 1 (by decide)
-  have h32 : F.f 3 (x 2) < 0 := F.neg 3 2 (by decide)
-  have h36 : F.f 3 (x 6) < 0 := F.neg 3 6 (by decide)
-  have ev3_4 := fac_eval F 3 4
-  rw [F.zero 3 0 (by decide), F.zero 3 4 (by decide)] at ev3_4
-  have hom4_eq : oblX2 x 4 * omega4 x = oblX0 x 4 + oblX6 x 4 - 1 := by
-    simp only [omega4]; field_simp [hb4.ne']
-  have hid : oblX2 x 4 * (1 + omega4 x) * F.f 3 (x 1) =
-      oblX2 x 4 * F.f 3 (x 2) + oblX6 x 4 * F.f 3 (x 6) := by
-    linear_combination ev3_4 + F.f 3 (x 1) * hom4_eq
-  have hneg : oblX2 x 4 * (1 + omega4 x) * F.f 3 (x 1) < 0 := by rw [hid]; nlinarith
-  have hpos : 0 < oblX2 x 4 * (1 + omega4 x) := by
-    by_contra hn; push Not at hn
-    nlinarith [mul_nonneg_of_nonpos_of_nonpos hn h31.le]
-  exact (mul_pos_iff_of_pos_left hb4).mp hpos
-
 end Minimality.T24.A20

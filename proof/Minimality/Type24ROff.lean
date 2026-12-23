@@ -1,10 +1,11 @@
 module
 
 public import MathlibSubset
-public import Minimality.M4hType24
-public import Minimality.M4iType24
-public import Minimality.M4jType24
-public import Minimality.Type24Regions
+public import Minimality.M4Sym24
+public import Minimality.GenQuad
+public import Minimality.Type29.Hole
+public import Minimality.TentApex
+public import Minimality.Type24OutsideCbar
 
 @[expose] public section
 
@@ -16,7 +17,6 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT Minimality.T24.RCell
   Minimality.Split Minimality.T24.M4 Minimality.T24.A7 Minimality.T24.Sym
-  Minimality.T24.Reg Minimality.T24.A17
 
 /-!
 # Type 24: S7 `offOB1_closed` on `R_off`
@@ -26,95 +26,6 @@ open Minimality Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT Minimality.
 -/
 
 namespace Minimality.T24.A19
-
-/-- Frame form of `b1245`: `a5 c4 - a4 c5`. -/
-private theorem frame1245 {x : Fin 7 → ℝ³} (hD : det24 x ≠ 0) :
-    oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 = b1245 x / det24 x := by
-  have := plucker (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) (x 4 - x 1) (x 5 - x 1)
-  unfold oblX0 oblX6 b1245
-  unfold det24 at hD ⊢
-  rw [eq_div_iff hD]; field_simp
-  linear_combination (-1 : ℝ) * this
-
-/-- On `Resid24` off `OB1`, the frame bracket `[1245]` is positive (class `.p.` in both orientations). -/
-theorem resid24_b1245 {x : Fin 7 → ℝ³} (h : Resid24 x) (hO : ¬ H24K.SAT.OB1 x) :
-    0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5 := by
-  have hc := chi24_eq x
-  have key : (chi24 x < 0 ∧ 0 < b1245 x) ∨ (0 < chi24 x ∧ b1245 x < 0) := by
-    rcases h with h | h | h | h
-    · exact absurd h hO
-    · unfold ZRes24 clsz24 at h
-      simp only [sgz, flipz, sg, Bool.not_true, Bool.not_false] at h
-      rcases h with ⟨a, -, e, -, -, -⟩ | ⟨a, -, e, -, -, -⟩
-      · exact Or.inl ⟨a, e⟩
-      · exact Or.inr ⟨a, e⟩
-    · unfold cls24 at h
-      simp only [sg, Bool.not_true, Bool.not_false] at h
-      rcases h with ⟨a, -, e, -, -, -⟩ | ⟨a, -, e, -, -, -⟩
-      · exact Or.inl ⟨a, e⟩
-      · exact Or.inr ⟨a, e⟩
-    · unfold cls24 at h
-      simp only [sg, Bool.not_true, Bool.not_false] at h
-      rcases h with ⟨a, -, e, -, -, -⟩ | ⟨a, -, e, -, -, -⟩
-      · exact Or.inl ⟨a, e⟩
-      · exact Or.inr ⟨a, e⟩
-  rcases key with ⟨a, e⟩ | ⟨a, e⟩
-  · have hD : 0 < det24 x := by linarith
-    rw [frame1245 hD.ne']
-    exact div_pos e hD
-  · have hD : det24 x < 0 := by linarith
-    rw [frame1245 hD.ne]
-    exact div_pos_of_neg_of_neg e hD
-
-theorem nB_neg_iff {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    nB x < 0 ↔ F.f 3 (x 2) < F.f 3 (x 1) := by
-  have h1 : 0 < -F.f 3 (x 1) := by linarith [F.neg 3 1 (by decide)]
-  have hD : 0 < D45 x := d45_pos F
-  have hlin := (fac3_lin F).2
-  constructor
-  · intro h
-    have : (-F.f 3 (x 1)) * nB x < 0 := mul_neg_of_pos_of_neg h1 h
-    rw [hlin] at this
-    by_contra hc
-    push Not at hc
-    nlinarith [mul_nonneg (sub_nonneg.mpr hc) hD.le]
-  · intro h
-    have : (F.f 3 (x 2) - F.f 3 (x 1)) * D45 x < 0 := mul_neg_of_neg_of_pos (by linarith) hD
-    rw [← hlin] at this
-    by_contra hc
-    push Not at hc
-    nlinarith [mul_nonneg h1.le hc]
-
-/-- The ties of the core argument at the edge view `e_b` (with `nC > 0`): `nB = 0`, or `nu346b = 0` with
-`nB < 0`. -/
-def CoreTie {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
-  nB x = 0 ∨ (nB x < 0 ∧ F.f 8 (x 1) = F.f 8 (x 2))
-
-/-- **Core of S7** (case `nC > 0`): off `OB1`, no lex leaf, brackets in frame form, off the ties. -/
-theorem rOff_core {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
-    (h1234 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0)
-    (h1356 : 0 < oblX0 x 3 * oblX2 x 5 - oblX0 x 5 * oblX2 x 3)
-    (h1456 : 0 < oblX0 x 4 * oblX2 x 5 - oblX0 x 5 * oblX2 x 4)
-    (hO : ¬ H24K.SAT.OB1 x) (hU : ¬ LexAny F) (hnC : 0 < nC x) (hT : ¬ CoreTie F) : False := by
-  have hnc : F.f 3 (x 1) < F.f 3 (x 6) := (nC_pos_iff F).mp hnC
-  have h235 : F.f 6 (x 1) < F.f 6 (x 6) := nu235c_pos F hC h1356 hnC.le
-  obtain ⟨hac, hbc⟩ := e16_sym F hC hnc h235 hU
-  have hab : 0 < ⟪x 0 - x 1, x 2 - x 1⟫ := by
-    by_contra h
-    exact hO ⟨not_lt.mp h, hac, hbc⟩
-  unfold CoreTie at hT
-  push Not at hT
-  rcases lt_trichotomy (nB x) 0 with hB | hB | hB
-  · have hnb : F.f 3 (x 2) < F.f 3 (x 1) := (nB_neg_iff F).mp hB
-    have hne := hT.2 hB
-    rcases lt_or_gt_of_ne hne with h346 | h346
-    · exact hU (e12_neg6 F hC hnb h346 h1356 h1456 hab hbc)
-    · exact e12_A2 F hC hnb h346.le hab hbc hU
-  · exact hT.1 hB
-  · have hnb : F.f 3 (x 1) < F.f 3 (x 2) := (nB_pos_iff F).mp hB
-    have h346 : F.f 8 (x 1) < F.f 8 (x 2) := nu346b_pos F hC h1234 hB.le
-    have := (e12_sym F hC hnb h346 hU).1
-    linarith
 
 theorem ob1_comp_pi24 (x : Fin 7 → ℝ³) : H24K.SAT.OB1 (x ∘ pi24) ↔ H24K.SAT.OB1 x := by
   unfold H24K.SAT.OB1

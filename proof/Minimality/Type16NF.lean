@@ -341,21 +341,7 @@ pairs) or at the view `−u` (single rims). -/
 
 /-! ### Tools for the certificates -/
 
-theorem nfV_ne_zero {E₁ E₂ E₃ : ℝ³} {α β γ : ℝ} (hD : det3 E₁ E₂ E₃ ≠ 0)
-    (h : α ≠ 0 ∨ β ≠ 0 ∨ γ ≠ 0) : nfV E₁ E₂ E₃ α β γ ≠ 0 := by
-  intro h0
-  apply hD
-  refine det3_eq_zero_of_lin (α := α) (β := β) (γ := γ) h0 ?_
-  rintro ⟨h1, h2, h3⟩
-  rcases h with h | h | h <;> contradiction
-
 /-! ### Certificates (§18.2): named views and rim certificates -/
-
-/-- The direction of the line of two planes, through `p₀ p₁ p₂` and through `q₀ q₁ q₂`: the
-cross product of the normals, `[A B D] C − [A B C] D` (`A = p₁ − p₀`, `B = p₂ − p₀`,
-`C = q₁ − q₀`, `D = q₂ − q₀`). -/
-noncomputable def planeLine (p₀ p₁ p₂ q₀ q₁ q₂ : ℝ³) : ℝ³ :=
-  det3 (p₁ - p₀) (p₂ - p₀) (q₂ - q₀) • (q₁ - q₀) - det3 (p₁ - p₀) (p₂ - p₀) (q₁ - q₀) • (q₂ - q₀)
 
 /-! ### The certificates of the cover, by family -/
 

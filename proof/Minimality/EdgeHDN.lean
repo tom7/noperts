@@ -26,42 +26,6 @@ namespace Minimality
 open scoped RealInnerProductSpace Topology
 open Finset Filter
 
-/-- **A horizontal double normal of the shadow of `V` at `u` along `ℓ`**: `ℓ ≠ 0`,
-`ℓ ⊥ u`, and two points `Y, Y'` of the hull with `Y' − Y = ℓ`, `Y'` maximal and `Y` minimal for
-`⟪ℓ, ·⟫` over `V`. -/
-def HDNDir (V : Finset ℝ³) (u ℓ : ℝ³) : Prop :=
-  ℓ ≠ 0 ∧ ⟪ℓ, u⟫ = 0 ∧ ∃ Y Y' : ℝ³, Y ∈ convexHull ℝ (V : Set ℝ³) ∧
-    Y' ∈ convexHull ℝ (V : Set ℝ³) ∧ Y' - Y = ℓ ∧ ∀ z ∈ V, ⟪ℓ, z - Y'⟫ ≤ 0 ∧ 0 ≤ ⟪ℓ, z - Y⟫
-
-/-- **At most one direction of horizontal double normals at `u`**: two horizontal double
-normals at one view are two conditions on the shape. -/
-def OneHDNDir (V : Finset ℝ³) (u : ℝ³) : Prop :=
-  ∀ ℓ ℓ', HDNDir V u ℓ → HDNDir V u ℓ' → cross ℓ ℓ' = 0
-
-private theorem segment_subset_hull {V : Finset ℝ³} {p q : ℝ³} (hp : p ∈ V) (hq : q ∈ V) :
-    segment ℝ p q ⊆ convexHull ℝ (V : Set ℝ³) :=
-  segment_subset_convexHull (s := (V : Set ℝ³)) (by exact_mod_cast hp) (by exact_mod_cast hq)
-
-/-- **A rim double normal is a shadow double normal** when every point of `V` lies in the
-cylinder over the rim (`SuppIn`). -/
-theorem hdnDir_of_rim {V : Finset ℝ³} {u : ℝ³} {k : ℕ} (R : ZMod k → ℝ³)
-    (hRV : ∀ i, R i ∈ V) (hsupp : ∀ z ∈ V, SuppIn u R z) {i j : ZMod k} {Y Y' : ℝ³}
-    (hY : Y ∈ segment ℝ (R i) (R (i + 1))) (hY' : Y' ∈ segment ℝ (R j) (R (j + 1)))
-    (hne : Y' ≠ Y) (hu : ⟪Y' - Y, u⟫ = 0)
-    (hext : ∀ m, ⟪Y' - Y, R m - Y'⟫ ≤ 0 ∧ ⟪Y - Y', R m - Y⟫ ≤ 0) :
-    HDNDir V u (Y' - Y) := by
-  refine ⟨sub_ne_zero.mpr hne, hu, Y, Y', segment_subset_hull (hRV i) (hRV (i + 1)) hY,
-    segment_subset_hull (hRV j) (hRV (j + 1)) hY', rfl, fun z hz => ⟨?_, ?_⟩⟩
-  · obtain ⟨m, hm⟩ := hsupp z hz (Y' - Y) hu
-    have := (hext m).1
-    rw [inner_sub_right] at this ⊢; linarith
-  · have hu' : ⟪-(Y' - Y), u⟫ = 0 := by rw [inner_neg_left, hu, neg_zero]
-    obtain ⟨m, hm⟩ := hsupp z hz _ hu'
-    have := (hext m).2
-    rw [inner_neg_left, inner_neg_left] at hm
-    rw [show Y - Y' = -(Y' - Y) by abel, inner_neg_left, inner_sub_right] at this
-    rw [inner_sub_right]; linarith
-
 /-- A point of a segment maximal for a linear functional is an end, or both ends attain the
 maximum. -/
 private theorem segment_ext {p q Y N : ℝ³} (hY : Y ∈ segment ℝ p q) (hp : ⟪N, p⟫ ≤ ⟪N, Y⟫)

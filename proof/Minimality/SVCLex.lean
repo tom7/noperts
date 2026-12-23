@@ -1,7 +1,6 @@
 module
 
 public import Minimality.SVC
-public import Minimality.GenQuadCross
 
 @[expose] public section
 

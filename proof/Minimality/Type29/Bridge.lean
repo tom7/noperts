@@ -1,7 +1,7 @@
 module
 
 public import Minimality.Classify
-public import Minimality.Type21Cover
+public import Minimality.Type21Lemmas
 public import Minimality.Type29K4
 
 @[expose] public section

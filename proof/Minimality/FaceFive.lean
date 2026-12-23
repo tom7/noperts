@@ -731,9 +731,6 @@ private theorem ConvPos.cross2_ne {S : Finset ℝ²} (hS : ConvPos S) {a b c : �
       · rw [← this]; simp [hc, hbc.symm]
       · rw [div_le_one (by linarith only [hgt])]; linarith only [hgt]
 
-theorem det3_add_right (v w x y : ℝ³) : det3 v w (x + y) = det3 v w x + det3 v w y := by
-  simp [det3, inner_add_right]
-
 theorem det3_smul_right (v w x : ℝ³) (c : ℝ) : det3 v w (c • x) = c * det3 v w x := by
   simp [det3, real_inner_smul_right]
 

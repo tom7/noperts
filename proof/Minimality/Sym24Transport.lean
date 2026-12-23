@@ -53,36 +53,6 @@ theorem isRupert_of_comp_pi24 {x : Fin 7 → ℝ³} (h : IsRupert (univ.image (x
     IsRupert (univ.image x) := by
   rwa [Minimality.CaseC18.isRupert_image_comp_perm] at h
 
-/-- Generic transport of `FaceChordView` along a relabelling of vertices and facets. -/
-private theorem faceChordView_transport {N nf : ℕ} {S S' : Fin nf → Finset (Fin N)} {x : Fin N → ℝ³}
-    (π : Equiv.Perm (Fin N)) (σ : Equiv.Perm (Fin nf))
-    {F : S0xFac nf S x} {F' : S0xFac nf S' (x ∘ π)}
-    (hN : ∀ t, F'.N t = F.N (σ t)) (hf : ∀ t, F'.f t = F.f (σ t))
-    (hS : ∀ t i, i ∈ S' t ↔ π i ∈ S (σ t)) {t : Fin nf}
-    (h : FaceChordView F' t) : FaceChordView F (σ t) := by
-  rcases h with ⟨u, k, hne, r, a, w, ρ, hnu, hk, hA, hB, hρ, hcyc, hin, hmid, hinj, hz, hwS, hfar,
-    hoff⟩
-  have : NeZero k := hne
-  refine ⟨u, k, hne, fun i => π (r i), a, w, ρ, ?_, hk, (hS _ _).1 hA, (hS _ _).1 hB, hρ,
-    hcyc, ?_, ?_, hinj, hz, fun h => hwS ((hS _ _).2 h), ?_, ?_⟩
-  · rw [← hN]; exact hnu
-  · intro q hq hqr i
-    obtain ⟨q', rfl⟩ := π.surjective q
-    exact hin q' (fun h => hq ((hS _ _).1 h)) (fun j h => hqr j (by rw [h])) i
-  · intro q hq hqr
-    obtain ⟨q', rfl⟩ := π.surjective q
-    exact hmid q' ((hS _ _).2 hq) (fun j h => hqr j (by rw [h]))
-  · intro m hm hmS
-    have := hfar m hm (fun h => hmS ((hS _ _).1 h))
-    rwa [hf] at this
-  · rw [← hN]; exact hoff
-
-/-- `FaceChordView` of the mirror solid gives `FaceChordView` of `x` at facet `σ t`. -/
-theorem faceChordView_sym {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {t : Fin 9}
-    (h : FaceChordView (sym24 F) t) : FaceChordView F (sig24 t) :=
-  faceChordView_transport pi24 sig24 (F := F) (F' := sym24 F) (fun _ => rfl) (fun _ => rfl)
-    s24_sym h
-
 /-- `LexAny` transfers along the `(2 6)(4 5)` symmetry `sym24`. -/
 theorem lexAny_sym {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h : LexAny (sym24 F)) :
     LexAny F := by

@@ -30,8 +30,8 @@ namespace Minimality.OffBandT2Res8
 
 section L0
 open Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt
-  Minimality.T24.Q45 Minimality.T24.Reg Minimality.T24.A19 Minimality.T24.M4 Minimality.T24.Sym
-  Minimality.T24.ViewGen Minimality.LexCell Minimality.T24.Mer Minimality.T24.ViewCell
+  Minimality.T24.Q45 Minimality.T24.A19 Minimality.T24.M4 Minimality.T24.Sym
+  Minimality.T24.ViewGen Minimality.LexCell Minimality.T24.ViewCell
   Minimality.OffBandT2Edge02
 
 variable {x : Fin 7 → ℝ³}
@@ -671,7 +671,7 @@ open Finset Minimality Minimality.H21 Minimality.T24 Minimality.T24.SAT Minimali
   Minimality.T24.TailCerts Minimality.T24.Sym Minimality.TailK2Close Minimality.TailK2Wire Minimality.TailLam2Split
   Minimality.TailFlipFacet Minimality.CoverOB1 Minimality.Frame Minimality.T24.Stmt Minimality.TailWire
   Minimality.OffBandT2Wire Minimality.OffBandT2Free Minimality.T24.ResidueRows Minimality.OffBandT2Signs
-  Minimality.MidAssembly Minimality.T24.Corner Minimality.T24.Mer Minimality.T24.ChamberAssembly
+  Minimality.MidAssembly Minimality.T24.Corner Minimality.T24.ChamberAssembly
   Minimality.OffBandT2Assemble Minimality.OffBandT2Res4 Minimality.T24.Q45 Minimality.OffBandT2Res5
 
 /-- `OffBandT2Residual7` with its `tauB = 0` disjunct restricted to the unclosed part of the X = 0 edge:

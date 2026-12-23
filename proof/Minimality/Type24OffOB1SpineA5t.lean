@@ -21,8 +21,7 @@ set_option relaxedAutoImplicit false
 
 open scoped RealInnerProductSpace
 open Finset
-open Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt Minimality.T24.Q45
-  Minimality.T24.Reg Minimality.T24.A19 Minimality.T24.M4
+open Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt Minimality.T24.Q45 Minimality.T24.A19 Minimality.T24.M4
 open Minimality.T24.ViewGen Minimality.LexCell
 
 namespace Minimality.T24.OSpec
@@ -118,72 +117,6 @@ theorem spa5b_G_ne (F : S0xFac 9 s0x_S24 x) {s t α β : ℝ} (hmid : J0MidLex x
   have : x 3 - x 4 = 0 := inner_self_eq_zero.1 hB0
   have T := M4.type24OfFac F
   exact absurd (T.inj (sub_eq_zero.1 this)) (by decide)
-
-/-- `c1 < 1` on J0b from the frame letters (`a4, a5 ≥ 1`, `ω3 > 0`, `b1`, `b4`) and `s > 1`. -/
-theorem jb_c1_lt {F : S0xFac 9 s0x_S24 x} {s t α β a b c1 : ℝ}
-    (hd : x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0))
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs : 1 < s) (ht : 0 < t)
-    (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (hω : 0 < omega3 x)
-    (b1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0)
-    (b4 : 0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5)
-    (hx1 : x 1 - x 0 = a • (x 4 - x 0) + b • (x 5 - x 0) + c1 • (x 6 - x 0)) : c1 < 1 := by
-  have hle := spa5p_c1_le (F := F) hd hdec (by linarith) ht h4 h5 hω hx1
-  refine lt_of_le_of_ne hle ?_
-  intro hc1
-  have T := M4.type24OfFac F
-  have n3 : ∀ i j : Fin 7, ⟪F.N 3, x i - x j⟫ = F.f 3 (x i) - F.f 3 (x j) := fun i j => F.inner_sub 3 i j
-  have hrep : ∀ v : Fin 7, x v - x 1 = oblX0 x v • (x 0 - x 1) + oblX2 x v • (x 2 - x 1) +
-      oblX6 x v • (x 6 - x 1) := fun v => by
-    have := T.rep v
-    rw [← sub_eq_iff_eq_add'] at this
-    rw [← this]; abel
-  have z0 : F.f 3 (x 0) = 0 := F.zero 3 0 (by decide)
-  have h26 : F.f 3 (x 2) = F.f 3 (x 6) := by have := n3 2 6; have := spa5n_S3 (F := F) hd; linarith
-  have h6 : F.f 3 (x 6) < 0 := F.neg 3 6 (by decide)
-  have f1 : F.f 3 (x 1) = c1 * F.f 3 (x 6) := by
-    have := congrArg (fun w => ⟪F.N 3, w⟫) hx1
-    simp only [inner_add_right, real_inner_smul_right] at this
-    have e4 : ⟪F.N 3, x 4 - x 0⟫ = 0 := by rw [n3, F.zero 3 4 (by decide), z0]; ring
-    have e5 : ⟪F.N 3, x 5 - x 0⟫ = 0 := by rw [n3, F.zero 3 5 (by decide), z0]; ring
-    rw [e4, e5, n3, n3, z0] at this
-    linarith
-  have key : ∀ v : Fin 7, F.f 3 (x v) = 0 → oblX0 x v = 1 := by
-    intro v hv
-    have := congrArg (fun w => ⟪F.N 3, w⟫) (hrep v)
-    simp only [inner_add_right, real_inner_smul_right, n3] at this
-    rw [hv, z0, h26, f1] at this
-    have e : F.f 3 (x 6) * (c1 * (oblX0 x v + oblX2 x v + oblX6 x v - 1) - (oblX2 x v + oblX6 x v)) = 0 := by
-      linear_combination this
-    have := (mul_eq_zero.1 e).resolve_left h6.ne
-    rw [hc1] at this
-    linarith
-  have a3 := key 3 (F.zero 3 3 (by decide))
-  have a4 := key 4 (F.zero 3 4 (by decide))
-  have a5 := key 5 (F.zero 3 5 (by decide))
-  have n0 : ∀ i j : Fin 7, ⟪F.N 0, x i - x j⟫ = F.f 0 (x i) - F.f 0 (x j) := fun i j => F.inner_sub 0 i j
-  have f0c : ∀ v : Fin 7, F.f 0 (x v) = oblX6 x v * F.f 0 (x 6) := by
-    intro v
-    have := congrArg (fun w => ⟪F.N 0, w⟫) (hrep v)
-    simp only [inner_add_right, real_inner_smul_right, n0] at this
-    rw [F.zero 0 0 (by decide), F.zero 0 1 (by decide), F.zero 0 2 (by decide)] at this
-    linarith
-  have h06 : F.f 0 (x 6) < 0 := F.neg 0 6 (by decide)
-  have h05 : F.f 0 (x 5) < 0 := F.neg 0 5 (by decide)
-  have c5 : 0 < oblX6 x 5 := by
-    have := f0c 5
-    by_contra hc; push Not at hc
-    linarith only [mul_nonneg (neg_nonneg.2 hc) (neg_nonneg.2 h06.le), this, h05]
-  have hc3 : oblX6 x 3 = s * oblX6 x 4 + t * oblX6 x 5 := by
-    have := congrArg (fun w => ⟪F.N 0, w⟫) hdec
-    simp only [inner_add_right, real_inner_smul_right, n0] at this
-    rw [F.zero 0 0 (by decide), f0c 3, f0c 4, f0c 5] at this
-    have e : F.f 0 (x 6) * (oblX6 x 3 - (s * oblX6 x 4 + t * oblX6 x 5)) = 0 := by linear_combination this
-    have := (mul_eq_zero.1 e).resolve_left h06.ne
-    linarith
-  rw [a3, a4] at b1
-  rw [a4, a5] at b4
-  rw [hc3] at b1
-  linarith only [b1, mul_pos (sub_pos.2 hs) (show 0 < oblX6 x 4 by linarith only [b4, c5]), mul_pos ht c5]
 
 set_option maxHeartbeats 16000000 in
 /-- **The J0b S3f cell** (`G = <x2 - x6, x3 - x4> > 0`): the SPINEA5R pair `D'` / `D` with all letters derived
@@ -578,21 +511,6 @@ theorem spa5b_letters_v {F : S0xFac 9 s0x_S24 x} (hk : kOm x < 0) (hnP : ¬ J0Pa
   rw [this, ← c2]
   module
 
-/-- **J0b S3 cell, weak form** (`spa5b_cell'` with `hv` for the `¬ Q45S4LocusJ0 F` conjunct and S3 explicit). -/
-theorem spa5b_cell_v {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hk : kOm x < 0) (hs1 : 1 < s)
-    (hS3 : F.f 3 (x 2) = F.f 3 (x 6)) (hS2 : ¬ Q45S2LocusJ0_e34 x) (hnP : ¬ J0PairOff F)
-    (hmid : J0MidLex x (x 3 - x 4) (x 4 - x 0)) (hv : ∀ h : ℝ, x 6 - x 4 ≠ h • F.N 3)
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t)
-    (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (hω : 0 < omega3 x)
-    (b1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0)
-    (b4 : 0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5) : Gen.LexAny F := by
-  obtain ⟨⟨α, β, hd⟩, ⟨a, b, c1, hx1⟩, hX⟩ := spa5b_letters_v hk hnP hS3
-  obtain ⟨lam, mu, h, hl0, hl1, hm, hm1, hX'⟩ := hX hd
-  have hc1 := jb_c1_lt (F := F) hd hdec hs1 ht h4 h5 hω b1 b4 hx1
-  by_cases hG : ⟪x 2 - x 6, x 3 - x 4⟫ < 0
-  · exact spa5b_S3r hk hs1 hmid hd hdec ht hx1 hc1 hm hm1 hX' hG
-  · exact spa5b_S3f hk hs1 hmid hS2 hv hd hdec ht hx1 hc1 hl0 hl1 hm hm1 hX' hG
-
 /-- On S3, `¬ Q45S4LocusJ0 F` gives `hv`: the S4 locus (vertex 6 over `x 4` along `N3`) holds there. -/
 theorem spa5b_hv_of_S4 {F : S0xFac 9 s0x_S24 x} (hS3 : F.f 3 (x 2) = F.f 3 (x 6))
     (hS4 : ¬ Q45S4LocusJ0 F) : ∀ h : ℝ, x 6 - x 4 ≠ h • F.N 3 := by
@@ -606,43 +524,6 @@ theorem spa5b_hv_of_S4 {F : S0xFac 9 s0x_S24 x} (hS3 : F.f 3 (x 2) = F.f 3 (x 6)
   · have e65 : x 6 - x 5 = h • F.N 3 + (x 4 - x 5) := by rw [← h64]; abel
     rw [e65, inner_add_left, real_inner_smul_left, spa5r_ort F 3 4 5 (by decide) (by decide)] at c
     linarith [real_inner_self_nonneg (x := x 4 - x 5)]
-
-/-- **The J0b S3 cell, closed.**  `ResJ0bT` off adjacent S2, with `x 3 - x 0 = s e4 + t e5` and the frame letters
-`a4, a5 ≥ 1`, `ω3 > 0`, `b1`, `b4`: `LexAny`.  `c1 < 1`, the S3f letters and the crossing are derived. -/
-theorem spa5b_cell' {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hT : ResJ0bT F s)
-    (hn : ¬ Q45S2AdjJ0 x (x 3 - x 4) (x 4 - x 0))
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t)
-    (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (hω : 0 < omega3 x)
-    (b1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0)
-    (b4 : 0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5) : Gen.LexAny F := by
-  obtain ⟨hS2, hnP, hS4, hmid⟩ : ¬ Q45S2LocusJ0_e34 x ∧ ¬ J0PairOff F ∧ ¬ Q45S4LocusJ0 F ∧
-      J0MidLex x (x 3 - x 4) (x 4 - x 0) := hT.2.resolve_left hn
-  have hS3 : F.f 3 (x 2) = F.f 3 (x 6) := by
-    rcases hT.1.2.2.2 with h | h | h
-    · exact h
-    · exact absurd h hS4
-    · exact absurd h hS2
-  exact spa5b_cell_v hT.1.1 hT.1.2.1 hS3 hS2 hnP hmid (spa5b_hv_of_S4 hS3 hS4) hdec ht h4 h5 hω b1 b4
-
-/-- The J0b residue after the J0 tilt (`ResJ0bU`): adjacent S2 or `LexAny`. -/
-private theorem spa5b_resJ0bU {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hU : ResJ0bU F s)
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t)
-    (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (hω : 0 < omega3 x)
-    (b1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0)
-    (b4 : 0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5) :
-    Q45S2AdjJ0 x (x 3 - x 4) (x 4 - x 0) ∨ Gen.LexAny F := by
-  by_cases hn : Q45S2AdjJ0 x (x 3 - x 4) (x 4 - x 0)
-  · exact Or.inl hn
-  · exact Or.inr (spa5b_cell' hU.1 hn hdec ht h4 h5 hω b1 b4)
-
-/-- The same for `ResJ0bF` (the further cuts only shrink the residue). -/
-theorem spa5b_resJ0bF {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : ResJ0bF F s)
-    (hdec : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (ht : 0 < t)
-    (h4 : 1 ≤ oblX0 x 4) (h5 : 1 ≤ oblX0 x 5) (hω : 0 < omega3 x)
-    (b1 : oblX0 x 4 * oblX6 x 3 - oblX0 x 3 * oblX6 x 4 < 0)
-    (b4 : 0 < oblX0 x 5 * oblX6 x 4 - oblX0 x 4 * oblX6 x 5) :
-    Q45S2AdjJ0 x (x 3 - x 4) (x 4 - x 0) ∨ Gen.LexAny F :=
-  spa5b_resJ0bU hF.1.1 hdec ht h4 h5 hω b1 b4
 
 /-! Satisfiable instances of the pure lemmas. -/
 example : True := by

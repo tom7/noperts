@@ -102,10 +102,6 @@ theorem cbarIn_comp_pi24 (x : Fin 7 → ℝ³) :
 @[simp] theorem sym24_f_apply {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (v : Fin 7) :
     (sym24 F).f t ((x ∘ pi24) v) = F.f (sig24 t) (x (pi24 v)) := rfl
 
-theorem nC_comp_pi24 (x : Fin 7 → ℝ³) :
-    nC (x ∘ pi24) = nB x := by
-  simp only [nC, nB, oblX0_comp_pi24, oblX2_comp_pi24, pi24_4, pi24_5]
-
 /-! ### Twin Check: Edge-`06` Mirror of `m4half` and `isRupert_of_m4half` -/
 
 end Minimality.T24.Sym

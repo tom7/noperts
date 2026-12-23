@@ -1,6 +1,5 @@
 module
 public import Minimality.R16Lex
-public import Minimality.Type24OffOB1J64
 
 /-!
 # A581: fixed lex views at `x2 - x6` (R13, conditional) and `x0 - x6` (R16 tie, `σ6 > 0`)
