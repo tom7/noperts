@@ -16,11 +16,11 @@ import Minimality.SilS0XD
 import Minimality.M4cType24
 import Minimality.M4dType24
 import Minimality.Type29Leaves
-import Minimality.Type29LeavesA16
-import Minimality.Type29QPencil
-import Minimality.Type29SubPencil
-import Minimality.Type29Single
-import Minimality.Type29Quad
+import Minimality.Type29.LeavesA16
+import Minimality.Type29.QPencil
+import Minimality.Type29.SubPencil
+import Minimality.Type29.Single
+import Minimality.Type29.Quad
 import Minimality.GenQuad
 import Minimality.GenQuadCross
 import Minimality.Type29Exact
@@ -52,12 +52,12 @@ import Minimality.Type24A1E25
 import Minimality.Type24Wlog
 import Minimality.GenQuadLex
 import Minimality.Type24ROffTie
-import Minimality.Type29T1Pair
-import Minimality.Type29T1Close
-import Minimality.Type29T1Escape
-import Minimality.Type29T1Res
-import Minimality.Type29CellII42
-import Minimality.Type29CellII44
+import Minimality.Type29.T1Pair
+import Minimality.Type29.T1Close
+import Minimality.Type29.T1Escape
+import Minimality.Type29.T1Res
+import Minimality.Type29.CellII42
+import Minimality.Type29.CellII44
 import Minimality.SVCLex
 import Minimality.Type24A1Small
 import Minimality.Type24A2Band
@@ -457,7 +457,7 @@ import Minimality.Type16NF
 import Minimality.Type21SilD
 import Minimality.SilS0XB
 import Minimality.GenericOrthoFrame
-import Minimality.Type29HoleReduce
+import Minimality.Type29.HoleReduce
 import Minimality.SVCCells
 import Minimality.EdgeViewLink
 import Minimality.Type24W63Radon
@@ -513,12 +513,12 @@ import Mathlib.Tactic.LinearCombination
 import Minimality.Type24C3One
 import Minimality.LevelChord
 import Minimality.Arc016Witness
-import Minimality.Type29Quad2
-import Minimality.Type29ExactFront
-import Minimality.Type29CellII
-import Minimality.Type29CellII41
-import Minimality.Type29CellII45
-import Minimality.Type29CellII46
+import Minimality.Type29.Quad2
+import Minimality.Type29.ExactFront
+import Minimality.Type29.CellII
+import Minimality.Type29.CellII41
+import Minimality.Type29.CellII45
+import Minimality.Type29.CellII46
 import Minimality.Type24SVCCells
 import Minimality.Type24Pieces236
 import Minimality.Type24Sectors236
@@ -1476,7 +1476,7 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Minimality.SVC.svc_local_lex
 #assert_standard_axioms Minimality.PSVC.pair_closure_lex
 
--- PAIR29: two-view pair closures (Type29Pair*), Hole29R5
+-- PAIR29: two-view pair closures (Type29.Pair*), Hole29R5
 #assert_standard_axioms Minimality.PL29.all_perms_split
 #assert_standard_axioms Minimality.PL29.perms7_split
 #assert_standard_axioms Minimality.H29.hole29R4_reduce

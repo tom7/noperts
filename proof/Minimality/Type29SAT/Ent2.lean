@@ -1,6 +1,6 @@
 module
 
-public import Minimality.Type29SAT.Ori
+public import Minimality.Type29.SAT.Ori
 
 @[expose] public section
 

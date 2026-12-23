@@ -7,7 +7,7 @@ public import Minimality.Type24SAT.Tie.TTop
 /-!
 # L24T, T11: the dispatcher with a class clause (`rowK`) and the top theorem `caseK_of_unsat`
 
-The dispatcher `rowW` of the tree (`Type29TSAT/TDec`) handles family 26 rows with a single literal of the class unit list `U`.
+The dispatcher `rowW` of the tree (`Type29/TSAT/TDec`) handles family 26 rows with a single literal of the class unit list `U`.
 A core with a class *clause* (K2 off `Z1`: "not all three of KF1456, KF1546, B:34 vanish") has one family 26 row with
 several literals.  `rowKc U C fam p cl` is `rowWc U fam p cl`, or a family 26 row whose literals include all of the
 class clause `C` (`coversW cl C`).  Soundness needs `HoldsW (rhoW (geoF F)) C`.

@@ -10,7 +10,7 @@ public import Minimality.SilS0XB
 /-!
 # H16G: the generic all-views route for type 16, and the combined arc residual
 
-Copy of `Type29GA` for type 16 (8 facets `fIdx`, 13 edges).  `h16g_seg i j pat` (view `x j - x i`) and
+Copy of `Type29.GA` for type 16 (8 facets `fIdx`, 13 edges).  `h16g_seg i j pat` (view `x j - x i`) and
 `h16g_lin X Y pat` (view `N_X x N_Y`) are the generic leaves; `H16GenResid T` = no generic leaf applies;
 `H16ArcGenResid T = H16ArcResid3 T ∧ H16GenResid T`.
 -/

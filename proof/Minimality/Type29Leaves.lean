@@ -1,6 +1,6 @@
 module
 
-public import Minimality.Type29Hole
+public import Minimality.Type29.Hole
 public import Minimality.GenericLeaves
 
 @[expose] public section

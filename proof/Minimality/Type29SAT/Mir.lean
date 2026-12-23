@@ -1,8 +1,8 @@
 module
 
-public import Minimality.Type29SAT.Ent
+public import Minimality.Type29.SAT.Ent
 public import Minimality.Type21SAT.Lex2
-public import Minimality.Type29Bridge
+public import Minimality.Type29.Bridge
 public import Minimality.SilS0XD
 
 @[expose] public section

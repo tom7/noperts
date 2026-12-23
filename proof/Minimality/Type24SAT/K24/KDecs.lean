@@ -9,7 +9,7 @@ public import Minimality.Type24SAT.Tie.KDec
 
 `Tie/KDec` has one class clause `C` (`rowK`).  The cores of the parallelogram split cases need several class clauses (the
 facet-parallelism exclusions and the acute-angle clause), so `rowKs U Cs` accepts a family 26 row that contains one of
-the clauses of `Cs` (as `Type29KSAT/NfZB` does for type 29).
+the clauses of `Cs` (as `Type29/KSAT/NfZB` does for type 29).
 -/
 
 set_option autoImplicit false

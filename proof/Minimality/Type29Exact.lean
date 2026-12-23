@@ -1,6 +1,6 @@
 module
 
-public import Minimality.Type29LeavesA16
+public import Minimality.Type29.LeavesA16
 public import Minimality.GenQuad
 
 @[expose] public section

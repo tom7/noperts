@@ -6,7 +6,7 @@ public import Minimality.LevelCorner
 /-!
 # GenericCorner: the facet-level Level Corner Slide Lemma over any `S0xFac`
 
-`lcsl_facet` is `Type29KSAT.K1Corner.lcsl29` with the corner vertex `v` a parameter and the facet family arbitrary
+`lcsl_facet` is `Type29.KSAT.K1Corner.lcsl29` with the corner vertex `v` a parameter and the facet family arbitrary
 (the type-29 hypotheses `hte3` / `i.val < 3` are folded into one `hNj` over all vertices off the wall facet).
 -/
 

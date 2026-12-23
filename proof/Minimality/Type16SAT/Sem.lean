@@ -5,7 +5,7 @@ public import Minimality.Type29SAT.Core
 @[expose] public section
 
 /-!
-# Type 16 bridge, Sem (copy of Type29SAT.Sem, J2a):  the real meaning of every variable, three valued schemas and their soundness
+# Type 16 bridge, Sem (copy of Type29.SAT.Sem, J2a):  the real meaning of every variable, three valued schemas and their soundness
 
 As L/B21Sem, but every entry is a three valued sign `S3` (no `Tm`, no `prod`, no `mux`) and no
 row needs a nonzero hypothesis on an atom.  `tpv` (the tope variable) is read off a parameter

@@ -7,7 +7,7 @@ public import Minimality.Type29Faces
 /-!
 # Type 29: the labelled closings and their limit (`FEWER-FACES-PROOFS.md` §22, §28)
 
-The limit lemma of `Type29Limit.lean` makes a type-29 shape of class K3a or K4a Rupert unless the
+The limit lemma of `Type29/Limit.lean` makes a type-29 shape of class K3a or K4a Rupert unless the
 limit rim has a horizontal double normal (HDN) at its named view.  Theorem 28.10 replaces "no HDN
 at every named view" by codimension-2 exceptions, closing by closing.  This file sets up the
 finitely many closings and the limit lemma for the two-triangle views.

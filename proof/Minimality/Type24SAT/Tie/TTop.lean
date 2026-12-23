@@ -5,7 +5,7 @@ public import Minimality.Type24SAT.Tie.TDec
 @[expose] public section
 
 /-!
-# L24T, T7: the top theorem for a tie-file core (copy of Type29SAT.Top.case_of_unsat over `W`)
+# L24T, T7: the top theorem for a tie-file core (copy of Type29.SAT.Top.case_of_unsat over `W`)
 
 `CoreUnsat rows` is the existing statement about the numbered clauses (it only mentions the packed rows).  If it holds, and
 every row passes `rowW` (names `chunks : List (List W)`, class literals `U`), then every type 24 shape of the chirality

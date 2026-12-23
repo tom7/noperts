@@ -12,7 +12,7 @@ public import Minimality.Type24SAT.Facets24
 /-!
 # Corner Slide Lemma at a G-orthogonal degree-3 corner, any facet list
 
-`csl_corner`: generic form of `csl29` (Type29KSAT/K1Corner) with the corner vertex as a parameter, built on the
+`csl_corner`: generic form of `csl29` (Type29/KSAT/K1Corner) with the corner vertex as a parameter, built on the
 Corner Slide Lemma; helpers `par_id`, `fac_zero`, `fac_neg`, `fac_le`, `edge_par`, `sign_tr` generalized.
 `csl24`: type 24, corner 5 (edges to 2, 0, 3 pairwise orthogonal): the residual W of the A1 tie cover
 (nopert229 out/bottleneck/p4/sat/WCORNER.md, TIECERT.md).
@@ -26,7 +26,7 @@ open Minimality Minimality.H21
 /-!
 # The Corner Slide Lemma at a G-orthogonal degree-3 corner, over any facet list
 
-Generic form of `csl29` (Type29KSAT/K1Corner): corner vertex `v`, three pairwise orthogonal edges `v J`, `v M`,
+Generic form of `csl29` (Type29/KSAT/K1Corner): corner vertex `v`, three pairwise orthogonal edges `v J`, `v M`,
 `v K`, facets `tg ∋ v, J, M` (exactly), `te ∋ v, M, K` missing `J`, `tf ∋ v, J, K` missing `M`.  `csl24` is the
 type-24 instance at corner 5 (Lemma W of `WCORNER.md`).
 -/

@@ -8,7 +8,7 @@ public import Minimality.Type16SAT.Top
 /-!
 # J6: decoding of the packed rows over `W` and the row dispatcher `rowW`
 
-The rows of a tie-file core are packed as in Type29SAT/Dec (`decRow`: family + 1, parameters, literal codes); the
+The rows of a tie-file core are packed as in Type29/SAT/Dec (`decRow`: family + 1, parameters, literal codes); the
 variable names are `W` terms (`nmOfW`, `litOfCW`).  `rowWc U fam p cl` is the check of a decoded row (family, the
 eight parameters, the clause over `W`):
 

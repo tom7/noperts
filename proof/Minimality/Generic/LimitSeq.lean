@@ -23,7 +23,7 @@ Statements of the generic limit tools (all proved in this file); nothing here is
   the paper, any number in the lemma) and tie *refinement* (values of prescribed signs; Theorem 24.2).
 * `exists_seq_restore_ties`: a generic sequence `θ_j → θ` with `P(θ_j) ≠ 0` and `L_j → 1`
   such that the ties of the limit hold at `L_j ∘ shape θ_j` (generalizes the one-tie shear of
-  Type29Limit, `restore`).
+  Type29.Limit, `restore`).
 * `isRupert_or_hdn_of_generic_cert`:
   the assembled "limit theorem": certificates at generic `L ∘ shape θ'` with the ties of `shape θ`
   give Rupert or an HDN at a certificate's view.

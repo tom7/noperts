@@ -1,6 +1,6 @@
 module
 public import Minimality.Type08
-public import Minimality.Type29Lift
+public import Minimality.Type29.Lift
 
 
 @[expose] public section
@@ -19,7 +19,7 @@ type 29 (Lemma 0 (a)).  The automorphism `σ = (0 2)(4 5)` is `IsCap29.sigma`.
 * **Lemma 3 (the quad edges at 1 always lift)** — (a) `isRupert_type29_14`: a quad edge
   `1 → 4` of `O` forces `t < 1`, so `6` is a middle (Lemma 2); (b)
   `isRupert_type29_41`: a quad edge `4 → 1` with `t < 1` lifts by Lemma 2, with `t > 1`
-  by the far-end lift `isRupert_lift_far` (`Type29Lift.lean`: the up/down-face rule
+  by the far-end lift `isRupert_lift_far` (`Type29/Lift.lean`: the up/down-face rule
   and the contradiction argument); `t = 1` would make `56 ∥ 14`.  At `15`:
   `isRupert_type29_15`, `isRupert_type29_51` (by `σ`).
 * **Lemma 4 (the cap is hidden)** — `type29_hidden_03`, `type29_hidden_05` (and by `σ`

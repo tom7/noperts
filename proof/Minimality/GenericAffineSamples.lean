@@ -12,7 +12,7 @@ public import Mathlib.Tactic.LinearCombination
 `[a, b]`, the two ends and one midpoint per gap (at most `2 |C| + 4` values) meet every cell of
 `[a, b]` cut at `C`.  Hence a finite family of affine rows `p + q t` realizes on these samples every
 sign pattern it has anywhere on `[a, b]`.  Any linearly ordered field; only order and arithmetic are
-used (no geometry).  Instances: `Type29CapArcSamples` (views on a segment). -/
+used (no geometry).  Instances: `Type29.CapArcSamples` (views on a segment). -/
 
 set_option autoImplicit false
 open Finset

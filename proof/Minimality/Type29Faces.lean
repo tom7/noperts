@@ -12,9 +12,9 @@ public import Minimality.Type16Limit
 public import Minimality.Generic.TwoTie
 public import Minimality.Generic.PairR2T
 public import Minimality.Generic.LimitSeq
-public import Minimality.Type29Bridge
+public import Minimality.Type29.Bridge
 public import Minimality.Sector
-public import Minimality.Type29Sec
+public import Minimality.Type29.Sec
 
 @[expose] public section
 

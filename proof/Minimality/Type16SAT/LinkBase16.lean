@@ -10,7 +10,7 @@ set_option maxHeartbeats 0
 /-!
 # Type 16, link, shared part (J8): comparing the decoded rows with the checker's CNF chunk by chunk
 
-Copy of `Type29SAT/LinkBase` over the type 16 decoder `Minimality.H16.SAT.decRow` (`digs 128`, so it is no longer the
+Copy of `Type29/SAT/LinkBase` over the type 16 decoder `Minimality.H16.SAT.decRow` (`digs 128`, so it is no longer the
 type 29 `decRow`).  `cnfOfRows16 rows` is the checker's view of the packed rows.  `chkAt16 rows c o` says the decoded rows,
 chunk by chunk, are consecutive slices of `c` starting at offset `o`; one `decide +kernel` per chunk keeps the kernel's cache small.
 -/
