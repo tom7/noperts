@@ -1,6 +1,7 @@
 module
 
-public import Minimality.Type21SAT.WitRow
+public import Minimality.SignSAT.WitRow
+public import Minimality.Type21SAT.RuleData
 public import Minimality.Type21SAT.RowA
 
 @[expose] public section
@@ -15,7 +16,7 @@ set_option maxHeartbeats 0
 open Minimality Minimality.H21
 
 open Minimality.SignSAT
-attribute [local instance] Minimality.H21.SAT.shape
+attribute [local instance] Minimality.H21.SAT.shape Minimality.H21.SAT.ruleData
 namespace Minimality.H21.SAT
 open Minimality.H29.SAT
 

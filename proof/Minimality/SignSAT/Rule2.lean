@@ -1,25 +1,24 @@
 module
-
-public import Minimality.Type08SAT.Rule
+public import Minimality.SignSAT.Rule
 
 @[expose] public section
 
 /-!
-# L3, part 17: soundness of the rule rows
+# The shared SAT bridge (6): soundness of the rule rows
+
+`ruleOK` checks a rule row, `ruleOK_sound`: a row that passes is true of the real data of every shape that is not Rupert.
 -/
 
 set_option autoImplicit false
 set_option maxRecDepth 100000
+set_option linter.concreteInstances false
+set_option linter.unusedSectionVars false
 open scoped RealInnerProductSpace
-open Classical
-open Finset
-open Minimality Minimality.H21
-
-open Minimality.H29.SAT
-
-open Minimality.SignSAT
-attribute [local instance] Minimality.H08.SAT.shape
-namespace Minimality.H08.SAT
+open Classical Finset
+open Minimality Minimality.H21 Minimality.H29.SAT
+namespace Minimality.SignSAT
+variable [Shape] [ShapeOK] [OriTabOK] [TabOK] [LinesOK] [RuleData] [RuleOK]
+variable {x : Fin 7 → ℝ³}
 
 /-- **The list check gives `AltCover2` of the cycle map.** -/
 theorem altFacts {k : ℕ} [NeZero k] {L cyc : List Nat} (hk : L.length = k) (h7 : ∀ v ∈ L, v < 7)
@@ -71,7 +70,7 @@ private theorem robUni_of_alt {k : ℕ} [NeZero k] (g : Geo) {x : Fin 7 → ℝ�
 /-! ### The rule clause -/
 
 /-- Number of facets in a mask. -/
-def popc (m : Nat) : Nat := ((List.range 7).filter fun t => m.testBit t).length
+def popc (m : Nat) : Nat := ((List.range Shape.nF).filter fun t => m.testBit t).length
 
 /-- The `Tp` signature in the clause (first `not Tp e mask _` literal). -/
 def tpvOf (cl : List Lit) (e mask : Nat) : Nat :=
@@ -87,7 +86,7 @@ def failOf (cl : List Lit) (e : Nat) : List Nat :=
 
 /-- The context literals of the rule `(e, pp, mask)`: the facings and the `Tp` literal (no `fail`). -/
 def ctxLits (e pp mask sigp : Nat) : List Lit :=
-  ((List.range 7).flatMap fun t =>
+  ((List.range Shape.nF).flatMap fun t =>
      if mask.testBit t then [(Fe e t).1, (Fe e t).2]
      else if pp.testBit t then [(Fe e t).1.neg] else [(Fe e t).2.neg]) ++
   (if 2 ≤ popc mask then [(false, V.tpv e mask sigp)] else [])
@@ -99,29 +98,52 @@ def ruleLits (e pp mask sigp : Nat) (cyc : List Nat) : List Lit :=
 
 /-- The signature `sigp` is the pattern on the mask, or its complement. -/
 def sigOK (pp mask sigp : Nat) : Bool :=
-  ((List.range 7).all fun t => !mask.testBit t || (pp.testBit t == sigp.testBit t)) ||
-  ((List.range 7).all fun t => !mask.testBit t || (pp.testBit t != sigp.testBit t))
+  ((List.range Shape.nF).all fun t => !mask.testBit t || (pp.testBit t == sigp.testBit t)) ||
+  ((List.range Shape.nF).all fun t => !mask.testBit t || (pp.testBit t != sigp.testBit t))
 
 /-- The check of a rule row `(e, pp, mask)`. -/
 def ruleOK (p : List Nat) (cl : List Lit) : Bool :=
   let e := prm p 0; let pp := prm p 1; let mask := prm p 2
   let L := patCyc.getD pp []
   let sigp := tpvOf cl e mask; let cyc := failOf cl e
-  decide (e < 30 ∧ pp < 128 ∧ mask < 127) && sigOK pp mask sigp && cycChk pp L &&
+  decide (e < nV ∧ pp < 2 ^ Shape.nF ∧ mask < 2 ^ Shape.nF - 1) && sigOK pp mask sigp && cycChk pp L &&
   (L.length == 3 || altChk L cyc) && coversF cl (ruleLits e pp mask sigp cyc)
 
+/-- `popc` counts the facets of the mask. -/
+theorem popc_eq (m : Nat) : popc m = (univ.filter fun t : Fin Shape.nF => bits m t = true).card := by
+  have h : ((List.range Shape.nF).filter fun t => m.testBit t).toFinset =
+      (univ.filter fun t : Fin Shape.nF => bits m t = true).image Fin.val := by
+    ext t
+    rw [List.mem_toFinset, List.mem_filter, List.mem_range, Finset.mem_image]
+    exact ⟨fun h => ⟨⟨t, h.1⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _, h.2⟩, rfl⟩,
+      by rintro ⟨s, hs, rfl⟩; exact ⟨s.isLt, (Finset.mem_filter.mp hs).2⟩⟩
+  rw [← card_image_of_injective _ Fin.val_injective, ← h,
+    List.toFinset_card_of_nodup (List.nodup_range.filter _), popc]
+
 /-- For masks of at most one facet the tope exists. -/
-private theorem popc_le1 : ∀ m < 128, popc m < 2 →
-    (∃ t0 : Fin 7, ∀ t : Fin 7, bits m t = true → t = t0) ∨ (∀ t : Fin 7, bits m t = false) := by
-  decide +kernel
+private theorem popc_le1 (m : Nat) (h : popc m < 2) :
+    (∃ t0 : Fin Shape.nF, ∀ t : Fin Shape.nF, bits m t = true → t = t0) ∨ (∀ t : Fin Shape.nF, bits m t = false) := by
+  by_cases hz : ∀ t : Fin Shape.nF, bits m t = false
+  · exact Or.inr hz
+  · push_neg at hz
+    obtain ⟨t0, h0⟩ := hz
+    rw [popc_eq] at h
+    exact Or.inl ⟨t0, fun t ht => card_le_one.mp (Nat.lt_succ_iff.mp h) t (by simpa using ht) t0 (by simpa using h0)⟩
 
-
-/-- A mask below 255 misses a facet. -/
-private theorem mask_miss : ∀ m < 127, ∃ t : Fin 7, bits m t = false := by decide +kernel
+/-- A mask other than all facets misses a facet. -/
+theorem mask_miss (m : Nat) (h : m < 2 ^ Shape.nF - 1) : ∃ t : Fin Shape.nF, bits m t = false := by
+  by_contra hc
+  push_neg at hc
+  refine absurd (Nat.eq_of_testBit_eq fun i => ?_) (Nat.ne_of_lt h)
+  rw [Nat.testBit_two_pow_sub_one]
+  by_cases hi : i < Shape.nF
+  · simpa [hi, bits] using hc ⟨i, hi⟩
+  · simpa [hi] using Nat.testBit_lt_two_pow
+      ((h.trans_le (Nat.sub_le _ _)).trans_le (Nat.pow_le_pow_right two_pos (not_lt.mp hi)))
 
 /-- The signature check gives the pattern on the mask, after complementing if needed. -/
 theorem sig_exists {pp mask sigp : Nat} (h : sigOK pp mask sigp = true) :
-    ∃ (sg : Fin 7 → Bool) (flip : Bool), (∀ t, bits mask t = true → bits pp t = sg t) ∧
+    ∃ (sg : Fin Shape.nF → Bool) (flip : Bool), (∀ t, bits mask t = true → bits pp t = sg t) ∧
       sg = (if flip then fun t => !bits sigp t else bits sigp) := by
   unfold sigOK at h
   simp only [Bool.or_eq_true, List.all_eq_true, List.mem_range, Bool.or_eq_true, Bool.not_eq_true',
@@ -165,31 +187,31 @@ private theorem s0xTope_of_data {n m : ℕ} {S : Fin m → Finset (Fin n)} {x : 
 
 /-- **The context of the rule soundness** (shared by the tope rule and the split rules): all context literals of the
 rule `(e, pp, mask)` false gives the cycle facts for `k = (patCyc pp).length` and a tope of the pattern at the view `e`. -/
-theorem rule_ctx {x : Fin 7 → ℝ³} (F : S0xFac 7 f08 x)
-    (hG : GeoOK (geoF F)) (e pp mask sigp : Nat) (he : e < 30) (hmask : mask < 127)
+theorem rule_ctx {x : Fin 7 → ℝ³} (F : S0xFac Shape.nF fS x)
+    (hG : GeoOK (geoF F)) (e pp mask sigp : Nat) (he : e < nV) (hmask : mask < 2 ^ Shape.nF - 1)
     (hsig : sigOK pp mask sigp = true) (hcyc : cycChk pp (patCyc.getD pp []) = true)
     (hno : ∀ l ∈ ctxLits e pp mask sigp, evalL (rho (geoF F)) l = false) :
     ∃ _ : NeZero (patCyc.getD pp []).length, 3 ≤ (patCyc.getD pp []).length ∧
       Function.Injective (cOf (k := (patCyc.getD pp []).length) (patCyc.getD pp [])) ∧
-      S0xCycOK f08 (cOf (k := (patCyc.getD pp []).length) (patCyc.getD pp [])) (bits pp) ∧
+      S0xCycOK fS (cOf (k := (patCyc.getD pp []).length) (patCyc.getD pp [])) (bits pp) ∧
       (geo0 F).vv e ≠ 0 ∧ S0xTope F (bits pp) ((geo0 F).vv e) := by
   set L := patCyc.getD pp [] with hL
   have hlen := cycChk_len hcyc
   have : NeZero L.length := ⟨by omega⟩
   obtain ⟨h3, hinj, hcycOK⟩ := cycFacts (k := L.length) rfl hcyc
   set u := (geo0 F).vv e with hudef
-  have S : ∀ t : Fin 7, Sg3 (rho (geoF F)) (Fe e t.val) ⟪F.N t, u⟫ := fun t => by
+  have S : ∀ t : Fin Shape.nF, Sg3 (rho (geoF F)) (Fe e t.val) ⟪F.N t, u⟫ := fun t => by
     have := Fe_sound hG he t.isLt
     rwa [geoF_N] at this
-  have mem1 : ∀ t : Fin 7, mask.testBit t.val = false → pp.testBit t.val = true →
+  have mem1 : ∀ t : Fin Shape.nF, mask.testBit t.val = false → pp.testBit t.val = true →
       (Fe e t.val).1.neg ∈ ctxLits e pp mask sigp := fun t h1 h2 => by
     simp only [ctxLits, List.mem_append, List.mem_flatMap, List.mem_range]
     exact Or.inl ⟨t.val, t.isLt, by simp [h1, h2]⟩
-  have mem2 : ∀ t : Fin 7, mask.testBit t.val = false → pp.testBit t.val = false →
+  have mem2 : ∀ t : Fin Shape.nF, mask.testBit t.val = false → pp.testBit t.val = false →
       (Fe e t.val).2.neg ∈ ctxLits e pp mask sigp := fun t h1 h2 => by
     simp only [ctxLits, List.mem_append, List.mem_flatMap, List.mem_range]
     exact Or.inl ⟨t.val, t.isLt, by simp [h1, h2]⟩
-  have mem3 : ∀ t : Fin 7, mask.testBit t.val = true →
+  have mem3 : ∀ t : Fin Shape.nF, mask.testBit t.val = true →
       (Fe e t.val).1 ∈ ctxLits e pp mask sigp ∧ (Fe e t.val).2 ∈ ctxLits e pp mask sigp :=
     fun t h1 => by
       simp only [ctxLits, List.mem_append, List.mem_flatMap, List.mem_range]
@@ -231,7 +253,7 @@ theorem rule_ctx {x : Fin 7 → ℝ³} (F : S0xFac 7 f08 x)
       have h2 : rho (geoF F) (V.tpv e mask sigp) = true := by simpa [evalL] using this
       rw [rho_tpv] at h2
       simpa using h2
-    · have := popc_le1 mask (by omega) (by omega)
+    · have := popc_le1 mask (by omega)
       rcases this with ⟨s0, hs0⟩ | hall
       · exact tpSem_of_tope F u (tope_single F (bits mask) sg s0 hs0 (by
           have := hG.hF.nn s0.val s0.isLt
@@ -247,8 +269,8 @@ theorem rule_ctx {x : Fin 7 → ℝ³} (F : S0xFac 7 f08 x)
   exact ⟨⟨by omega⟩, h3, hinj, hcycOK, hu, s0xTope_of_data F hoff hon htp'⟩
 
 /-- **The core of the rule soundness**: all literals of the rule clause false gives a Rupert shape. -/
-theorem rule_core {x : Fin 7 → ℝ³} (F : S0xFac 7 f08 x) (hx : Function.Injective x)
-    (hG : GeoOK (geoF F)) (e pp mask sigp : Nat) (cyc : List Nat) (he : e < 30) (hmask : mask < 127)
+theorem rule_core {x : Fin 7 → ℝ³} (F : S0xFac Shape.nF fS x) (hx : Function.Injective x)
+    (hG : GeoOK (geoF F)) (e pp mask sigp : Nat) (cyc : List Nat) (he : e < nV) (hmask : mask < 2 ^ Shape.nF - 1)
     (hsig : sigOK pp mask sigp = true) (hcyc : cycChk pp (patCyc.getD pp []) = true)
     (halt : ((patCyc.getD pp []).length == 3 || altChk (patCyc.getD pp []) cyc) = true)
     (hno : ∀ l ∈ ruleLits e pp mask sigp cyc, evalL (rho (geoF F)) l = false) :
@@ -279,4 +301,24 @@ theorem rule_core {x : Fin 7 → ℝ³} (F : S0xFac 7 f08 x) (hx : Function.Inje
       exact robUni_of_alt (geoF F) (geoF_x F) rfl hA hrf
   exact s0x_tope_rupert' F hx hinj h3 hcycOK hu ht hU
 
-end Minimality.H08.SAT
+/-- **A rule row that passes the check is true of the real data, if the shape is not Rupert.** -/
+theorem ruleOK_sound {x : Fin 7 → ℝ³} (F : S0xFac Shape.nF fS x) (hx : Function.Injective x)
+    (hNR : ¬ IsRupert (univ.image x)) (hG : GeoOK (geoF F)) {p : List Nat} {cl : List Lit}
+    (h : ruleOK p cl = true) : Holds (rho (geoF F)) cl := by
+  by_contra hn
+  apply hNR
+  unfold ruleOK at h
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at h
+  obtain ⟨⟨⟨⟨⟨he, hpp, hmask⟩, hsig⟩, hcyc⟩, halt⟩, hcov⟩ := h
+  refine rule_core F hx hG _ _ _ _ _ he hmask hsig hcyc halt ?_
+  intro l hl
+  rw [coversF_eq] at hcov
+  have := List.all_eq_true.mp hcov l hl
+  simp only [Bool.or_eq_true, beq_iff_eq, List.contains_iff_mem] at this
+  rcases this with h0 | h0
+  · subst h0
+    have e : rho (geoF F) V.tru = true := rho_proper _
+    simp [lfalse, evalL, e]
+  · rw [← Bool.not_eq_true]; exact fun he' => hn ⟨l, h0, he'⟩
+
+end Minimality.SignSAT

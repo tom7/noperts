@@ -21,9 +21,9 @@ open Minimality Minimality.H21
 open Minimality.H29.SAT hiding Geo Geo.dv EA EB rho inn3
 
 open Minimality.SignSAT
-attribute [local instance] Minimality.H08.SAT.shape
+attribute [local instance] Minimality.H08.SAT.shape Minimality.H08.SAT.ruleData Minimality.H08.SAT.tieData
 namespace Minimality.H08.SAT
-open Minimality.H16T.SAT Minimality.H08T.SAT Minimality.H08K.SAT
+open Minimality.H16T.SAT Minimality.H08K.SAT
 
 variable {x : Fin 7 → ℝ³}
 

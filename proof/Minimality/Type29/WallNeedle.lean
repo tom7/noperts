@@ -61,6 +61,22 @@ noncomputable def Δ_of (a b h c e k s t lam x w y : ℝ) : ℝ :=
 /-! ## Step 2: `NeedlePhi` (18), inner length bound (15), outer bounds (16)–(17),
     and `boxApplies_of_needle_gram` -/
 
+private lemma needle_split (u a b : ℝ³) : ⟪u, a⟫ = ⟪u, b⟫ + ⟪u, a - b⟫ := by
+  rw [inner_sub_right]; ring
+
+/-- Coordinates of `p • H + q • B + r • Y` along `B` and `Y`, when `Y` is
+orthogonal to `B` and `H`. -/
+private lemma needle_coord {B H Y : ℝ³} {YY Nn Dn lam p q r : ℝ} (hYY : YY ≠ 0) (hNn : Nn ≠ 0)
+    (hBB : ⟪B, B⟫ = Nn * YY) (hBH : ⟪B, H⟫ = Dn * YY) (hYY_eq : ⟪Y, Y⟫ = YY)
+    (hBY : ⟪B, Y⟫ = 0) (hHY : ⟪H, Y⟫ = 0) :
+    ⟪B, p • H + q • B + r • Y⟫ / (Nn * YY) + lam * (⟪Y, p • H + q • B + r • Y⟫ / YY) =
+      p * (Dn / Nn) + q + lam * r := by
+  have hYB : ⟪Y, B⟫ = 0 := by rw [real_inner_comm]; exact hBY
+  have hYH : ⟪Y, H⟫ = 0 := by rw [real_inner_comm]; exact hHY
+  simp only [inner_add_right, real_inner_smul_right, hBB, hBH, hYY_eq, hBY, hYB, hYH]
+  field_simp
+  ring
+
 set_option maxHeartbeats 400000 in
 /-- **Generalized parametric `boxApplies_of_needle_gram`**:
     Same as `WallBox.boxApplies_of_gram`, except the outer apex `Y` is allowed
@@ -225,6 +241,9 @@ theorem boxApplies_of_needle_gram {x : Fin 7 → ℝ³} (N : NF29 x)
       rw [this, hsgn_sq, Real.sq_sqrt hcp_pos.le]; ring
     rw [h2, hdet, hcp_sq, hBB_eq, hHH_eq, hBH_eq, show ⟪Y, Y⟫ = YY from rfl]
     field_simp [hYY_ne, hNn_pos.ne']
+  have hQ_def : ⟪j_vec, H⟫ = Q := rfl
+  clear_value Q j_vec
+  clear_value sgn cp
   -- Inner box extents:
   set sc_i := √YY * √(Dn / (y + lam ^ 2 * Dn))
   have hsc_i_eq : √YY * √Nn / √(1 + lam ^ 2 * Nn) = sc_i := by
@@ -275,8 +294,8 @@ theorem boxApplies_of_needle_gram {x : Fin 7 → ℝ³} (N : NF29 x)
       (hj_bd : 0 ≤ val_j ∧ val_j ≤ W) :
       a0 ≤ ⟪i_vec, x idx⟫ ∧ ⟪i_vec, x idx⟫ ≤ a0 + μ ∧
       b0 ≤ ⟪j_vec, x idx⟫ ∧ ⟪j_vec, x idx⟫ ≤ b0 + W := by
-    have hi_split : ⟪i_vec, x idx⟫ = ⟪i_vec, x 1⟫ + ⟪i_vec, x idx - x 1⟫ := by rw [inner_sub_right]; ring
-    have hj_split : ⟪j_vec, x idx⟫ = ⟪j_vec, x 1⟫ + ⟪j_vec, x idx - x 1⟫ := by rw [inner_sub_right]; ring
+    have hi_split := needle_split i_vec (x idx) (x 1)
+    have hj_split := needle_split j_vec (x idx) (x 1)
     rw [hi_split, hj_split, hi_eval (x idx - x 1), hI_eq, hj_eq]
     have h1 : I_min ≤ I_fn idx := Finset.inf'_le I_fn (mem_univ idx)
     have h2 : I_fn idx ≤ I_max := Finset.le_sup' I_fn (mem_univ idx)
@@ -284,45 +303,50 @@ theorem boxApplies_of_needle_gram {x : Fin 7 → ℝ³} (N : NF29 x)
             by dsimp only [a0]; have := mul_le_mul_of_nonneg_left (show I_fn idx - I_min ≤ I_max - I_min by linarith) hsc_i_pos.le; linarith only [this, hI_range_le],
             by dsimp only [b0]; linarith only [hj_bd.1],
             by dsimp only [b0]; linarith only [hj_bd.2]⟩
+  clear_value a0 b0 I_min I_max
+  have hbox_BH (idx : Fin 7) (p q r : ℝ) (hx : x idx - x 1 = p • H + q • B + r • Y)
+      (hI : p * y + q + lam * r = I_fn idx) (hbd : 0 ≤ p * Q ∧ p * Q ≤ W) :
+      a0 ≤ ⟪i_vec, x idx⟫ ∧ ⟪i_vec, x idx⟫ ≤ a0 + μ ∧
+      b0 ≤ ⟪j_vec, x idx⟫ ∧ ⟪j_vec, x idx⟫ ≤ b0 + W := by
+    refine hbox_rel idx (p * Q) ?_ ?_ hbd
+    · rw [hx, needle_coord hYY_ne hNn_pos.ne' hBB_eq hBH_eq rfl hBY hHY]; exact hI
+    · rw [hx]; simp only [inner_add_right, real_inner_smul_right, hjB, hjY, mul_zero, add_zero, hQ_def]
+  have hQW : Q ≤ W := le_trans (le_mul_of_one_le_left hQ_nn (le_max_left 1 k)) hW_max
+  have h0Q : (0 : ℝ) ≤ 0 * Q ∧ 0 * Q ≤ W := by
+    rw [zero_mul]; exact ⟨le_rfl, le_trans hQ_nn hQW⟩
+  have hbox_all : ∀ idx : Fin 7,
+      a0 ≤ ⟪i_vec, x idx⟫ ∧ ⟪i_vec, x idx⟫ ≤ a0 + μ ∧
+      b0 ≤ ⟪j_vec, x idx⟫ ∧ ⟪j_vec, x idx⟫ ≤ b0 + W
+    | 0 => by
+      exact hbox_BH 0 h (-m) OY hO_BH rfl
+          ⟨mul_nonneg hh_nn hQ_nn, le_trans (mul_le_mul_of_nonneg_right (le_trans hh_le1 (le_max_left 1 k)) hQ_nn) hW_max⟩
+    | 1 => by
+      exact hbox_BH 1 0 0 0 (by simp) (by simp [I_fn, Ival]) h0Q
+    | 2 => by
+      exact hbox_BH 2 k (-l) AY hA_BH rfl
+          ⟨mul_nonneg hk_pos.le hQ_nn, le_trans (mul_le_mul_of_nonneg_right (le_max_right 1 k) hQ_nn) hW_max⟩
+    | 3 => by
+      have h3 : v = w + f * x_ - e * f := by
+        dsimp only [w, x_, f, g]; field_simp [hg_pos.ne']; ring
+      exact hbox_BH 3 1 (1 / g) v (by rw [one_smul]; exact hZ_BH)
+        (by rw [one_mul, h3]; rfl) (by rw [one_mul]; exact ⟨hQ_nn, hQW⟩)
+    | 4 => by
+      have h4 : nu = f * (x_ - e) := by
+        dsimp only [x_, f, g]; field_simp [hg_pos.ne']; ring
+      exact hbox_BH 4 0 (1 / g) nu (by rw [zero_smul, zero_add]; exact hX_BH)
+        (by rw [zero_mul, zero_add, h4, ← mul_assoc]; rfl) h0Q
+    | 5 => by
+      exact hbox_BH 5 0 0 1 (by rw [zero_smul, zero_smul, one_smul, zero_add, zero_add])
+          (by rw [zero_mul, zero_add, zero_add, mul_one]; rfl) h0Q
+    | 6 => by
+      exact hbox_BH 6 0 S RY (by rw [zero_smul, zero_add]; exact hR_BH)
+          (by rw [zero_mul, zero_add]; rfl) h0Q
   have hbox : ∀ v_pt ∈ univ.image x,
       a0 ≤ ⟪i_vec, v_pt⟫ ∧ ⟪i_vec, v_pt⟫ ≤ a0 + μ ∧
       b0 ≤ ⟪j_vec, v_pt⟫ ∧ ⟪j_vec, v_pt⟫ ≤ b0 + W := by
     intro v_pt hv_pt
     obtain ⟨idx, -, rfl⟩ := mem_image.1 hv_pt
-    fin_cases idx
-    · exact hbox_rel 0 (h * Q)
-        (by rw [hO_BH]; simp only [inner_add_right, real_inner_smul_right, hBB_eq, hBH_eq, hBY, hYB, hYH, show ⟪Y, Y⟫ = YY from rfl]
-            dsimp only [I_fn, Ival, y, OY, m, m_of, g, g_of]; field_simp [hNn_pos.ne', hYY_ne]; ring)
-        (by rw [hO_BH]; simp only [inner_add_right, real_inner_smul_right, hjB, hjY]; dsimp only [Q]; ring)
-        ⟨mul_nonneg hh_nn hQ_nn, le_trans (mul_le_mul_of_nonneg_right (le_trans hh_le1 (le_max_left 1 k)) hQ_nn) hW_max⟩
-    · exact hbox_rel 1 0 (by simp [I_fn, Ival]) (by simp) ⟨le_rfl, by positivity⟩
-    · exact hbox_rel 2 (k * Q)
-        (by rw [hA_BH]; simp only [inner_add_right, real_inner_smul_right, hBB_eq, hBH_eq, hBY, hYB, hYH, show ⟪Y, Y⟫ = YY from rfl]
-            dsimp only [I_fn, Ival, y, AY, l, l_of, f, f_of, g, g_of]; field_simp [hNn_pos.ne', hYY_ne]; ring)
-        (by rw [hA_BH]; simp only [inner_add_right, real_inner_smul_right, hjB, hjY]; dsimp only [Q]; ring)
-        ⟨mul_nonneg hk_pos.le hQ_nn, le_trans (mul_le_mul_of_nonneg_right (le_max_right 1 k) hQ_nn) hW_max⟩
-    · exact hbox_rel 3 Q
-        (by change ⟪B, Z⟫ / (Nn * YY) + lam * (⟪Y, Z⟫ / YY) = _
-            rw [hZ_BH]; simp only [inner_add_right, real_inner_smul_right, hBB_eq, hBH_eq, hBY, hYB, hYH, show ⟪Y, Y⟫ = YY from rfl]
-            dsimp only [I_fn, Ival, y, f, f_of, g, g_of, w, x_]; field_simp [hNn_pos.ne', hYY_ne]; ring)
-        (by change ⟪j_vec, Z⟫ = Q; rw [hZ_BH]; simp only [inner_add_right, real_inner_smul_right, hjB, hjY]; dsimp only [Q]; ring)
-        ⟨hQ_nn, le_trans (by have := le_max_left (1 : ℝ) k; nlinarith only [this, hQ_nn]) hW_max⟩
-    · exact hbox_rel 4 0
-        (by change ⟪B, X⟫ / (Nn * YY) + lam * (⟪Y, X⟫ / YY) = _
-            rw [hX_BH]; simp only [inner_add_right, real_inner_smul_right, hBB_eq, hBY, hYB, show ⟪Y, Y⟫ = YY from rfl]
-            dsimp only [I_fn, Ival, f, f_of, g, g_of, x_, nu]; field_simp [hNn_pos.ne', hYY_ne, hg_pos.ne']; ring)
-        (by change ⟪j_vec, X⟫ = 0; rw [hX_BH]; simp only [inner_add_right, real_inner_smul_right, hjB, hjY]; ring)
-        ⟨le_rfl, by positivity⟩
-    · exact hbox_rel 5 0
-        (by change ⟪B, Y⟫ / (Nn * YY) + lam * (⟪Y, Y⟫ / YY) = _
-            simp only [hBY, show ⟪Y, Y⟫ = YY from rfl]; dsimp only [I_fn, Ival]; field_simp [hYY_ne]; ring)
-        (by change ⟪j_vec, Y⟫ = 0; exact hjY)
-        ⟨le_rfl, by positivity⟩
-    · exact hbox_rel 6 0
-        (by rw [hR_BH]; simp only [inner_add_right, real_inner_smul_right, hBB_eq, hBY, hYB, show ⟪Y, Y⟫ = YY from rfl]
-            dsimp only [I_fn, Ival, S, S_of, g, g_of, RY]; field_simp [hNn_pos.ne', hYY_ne]; ring)
-        (by rw [hR_BH]; simp only [inner_add_right, real_inner_smul_right, hjB, hjY]; ring)
-        ⟨le_rfl, by positivity⟩
+    exact hbox_all idx
   -- Outer orthonormal frame (u_vec, u'_vec) allowing apex outside [0, E]:
   have hPP_eq : ⟪P, P⟫ = pn * YY := by dsimp only [pn]; exact (div_mul_cancel₀ _ hYY_ne).symm
   have hPP_pos : 0 < ⟪P, P⟫ := by rw [hPP_eq]; exact mul_pos hpn_pos hYY_pos

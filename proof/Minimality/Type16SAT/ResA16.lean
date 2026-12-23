@@ -31,7 +31,7 @@ open scoped RealInnerProductSpace
 open Finset
 
 open Minimality.SignSAT
-attribute [local instance] Minimality.H16.SAT.shape
+attribute [local instance] Minimality.H16.SAT.shape Minimality.H16.SAT.ruleData Minimality.H16.SAT.tieData
 namespace Minimality.NF16
 
 variable {x : Fin 7 → ℝ³}

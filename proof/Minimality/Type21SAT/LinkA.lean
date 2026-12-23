@@ -11,7 +11,7 @@ public import Minimality.Type21SAT.Top
 -/
 
 open Minimality.SignSAT
-attribute [local instance] Minimality.H21.SAT.shape
+attribute [local instance] Minimality.H21.SAT.shape Minimality.H21.SAT.ruleData
 namespace Minimality.H21.SAT
 
 /-- **Core A is unsatisfiable**, from the kernel-checked LRAT certificate. -/

@@ -21,9 +21,9 @@ open Finset
 open Minimality Minimality.H21
 
 open Minimality.SignSAT
-attribute [local instance] Minimality.H08.SAT.shape
+attribute [local instance] Minimality.H08.SAT.shape Minimality.H08.SAT.ruleData Minimality.H08.SAT.tieData
 namespace Minimality.H08K.SAT
-open Minimality.H29.SAT Minimality.H16T.SAT Minimality.H08.SAT Minimality.H08T.SAT
+open Minimality.H29.SAT Minimality.H16T.SAT Minimality.H08.SAT
 
 variable {x : Fin 7 → ℝ³}
 
@@ -33,7 +33,7 @@ def rowSKc (U : List LitW) (Cs : List (List LitW)) (fam : Nat) (p : List Nat) (c
 
 /-- The check of a packed row. -/
 def rowSK (U : List LitW) (Cs : List (List LitW)) (chunks : List (List W)) (n : Nat) : Bool :=
-  rowSKc U Cs (decRow n).1 (decRow n).2.1 ((decRow n).2.2.map (litOfCW chunks))
+  rowSKc U Cs (SATRow.decRow n).1 (SATRow.decRow n).2.1 ((SATRow.decRow n).2.2.map (litOfCW chunks))
 
 /-- A checked row holds under `rhoW` of every non-Rupert type 08 shape, given the class literals `U` and the the class clauses `Cs`. -/
 private theorem rowSKc_holds (U : List LitW) (Cs : List (List LitW)) (F : S0xFac 7 f08 x) (hx : Function.Injective x)
@@ -51,7 +51,7 @@ private theorem rowSKc_holds (U : List LitW) (Cs : List (List LitW)) (F : S0xFac
 row passes `rowSK`, every type 08 shape of the chirality `0 < [2053]` whose real data satisfy the class literals `U` and
 the class clauses `Cs` is Rupert. -/
 theorem caseSK_of_unsat (chunks : List (List W)) (rows : List (List Nat)) (U : List LitW) (Cs : List (List LitW))
-    (hA : Minimality.H08.SAT.CoreUnsat rows) (hall : ∀ ch ∈ rows, ∀ n ∈ ch, rowSK U Cs chunks n = true)
+    (hA : Minimality.SignSAT.CoreUnsat rows) (hall : ∀ ch ∈ rows, ∀ n ∈ ch, rowSK U Cs chunks n = true)
     (F : S0xFac 7 f08 x) (hchir : 0 < det3 (x 0 - x 2) (x 5 - x 2) (x 3 - x 2))
     (hU : ∀ l ∈ U, evalW (rhoW (geoF F)) l = true) (hC : ∀ C ∈ Cs, HoldsW (rhoW (geoF F)) C) : IsRupert (univ.image x) := by
   by_contra hNR

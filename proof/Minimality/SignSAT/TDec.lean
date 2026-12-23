@@ -1,14 +1,14 @@
 module
-
-public import Minimality.Type08SAT.SSplit
-public import Minimality.Type08SAT.Top
+public import Minimality.SignSAT.SSplit
+public import Minimality.SignSAT.KRel
+public import Minimality.SATRow
 
 @[expose] public section
 
 /-!
-# J6: decoding of the packed rows over `W` and the row dispatcher `rowW`
+# The shared SAT bridge, tie rows (7): decoding of the packed rows over `W` and the row dispatcher `rowW`
 
-The rows of a tie-file core are packed as in Type29/SAT/Dec (`decRow`: family + 1, parameters, literal codes); the
+The rows of a tie-file core are packed as in `SATRow.decRow` (family + 1, parameters, literal codes); the
 variable names are `W` terms (`nmOfW`, `litOfCW`).  `rowWc U fam p cl` is the check of a decoded row (family, the
 eight parameters, the clause over `W`):
 
@@ -21,25 +21,25 @@ eight parameters, the clause over `W`):
   (`toI`); the `lineS` data `(view, k)` of families 32 (kind 1) and 35 (kind 2) is `p8 = 2 view + (1 if k < 0)`;
   family 39 reads the cycle off the clause's `tfail` literal (`tfailVarOf`; `tfailOf` of TRule is for the positive literal of rule rows).
 
-`rowWc_holds`: a checked row holds under `rhoW (geoF F)` of every non-Rupert type 08 shape with `GeoOK`.
+`rowWc_holds`: a checked row holds under `rhoW (geoF F)` of every non-Rupert shape of the type with `GeoOK`.
 -/
 
 set_option autoImplicit false
-set_option maxHeartbeats 0
 set_option maxRecDepth 100000
+set_option linter.concreteInstances false
+set_option linter.unusedSectionVars false
 open scoped RealInnerProductSpace
 open Finset
-
-open Minimality.SignSAT
-attribute [local instance] Minimality.H08.SAT.shape
-namespace Minimality.H08T.SAT
-open Minimality Minimality.H21 Minimality.H29.SAT Minimality.H16T.SAT Minimality.H08.SAT
+open Minimality Minimality.H21 Minimality.H29.SAT Minimality.H16T.SAT
+namespace Minimality.SignSAT
+variable [Shape] [ShapeOK] [OriTabOK] [TabOK] [LinesOK] [RuleData] [RuleOK] [TieData] [TieOK]
+variable {x : Fin 7 → ℝ³}
 
 /-- The literal of variable number `i` (`i = 0` is the constant true) from name chunks of 200. -/
 def nmOfW (chunks : List (List W)) (i : Nat) : LitW :=
   match i with
   | 0 => ltrueW
-  | j + 1 => (true, Minimality.H08.SAT.lget (Minimality.H08.SAT.lget chunks (j / 200) []) (j % 200) (W.base V.tru))
+  | j + 1 => (true, SATRow.lget (SATRow.lget chunks (j / 200) []) (j % 200) (W.base V.tru))
 
 /-- The literal of a code `2 i + (1 if negative)`. -/
 def litOfCW (chunks : List (List W)) (c : Nat) : LitW :=
@@ -60,9 +60,9 @@ private theorem liftCl_unlift : ∀ {cl : List LitW}, cl.all isBaseW = true → 
   | (s, w) :: cl, h => by
     simp only [List.all_cons, Bool.and_eq_true] at h
     have ih := liftCl_unlift h.2
-    cases w <;> simp [isBaseW] at h; simp only [liftCl, List.map_cons, unliftL, Minimality.H16T.SAT.liftL] at ih ⊢; rw [ih]
+    cases w <;> simp [isBaseW] at h; simp only [liftCl, List.map_cons, unliftL, H16T.SAT.liftL] at ih ⊢; rw [ih]
 
-private theorem holdsW_of_base (g : Geo) {cl : List LitW} (hb : cl.all isBaseW = true)
+theorem holdsW_of_base (g : Geo) {cl : List LitW} (hb : cl.all isBaseW = true)
     (h : Holds (rho g) (cl.map unliftL)) : HoldsW (rhoW g) cl := by
   rw [← liftCl_unlift hb]
   exact (holdsW_rho_lift g _).2 h
@@ -141,10 +141,8 @@ def rowWc (U : List LitW) (fam : Nat) (p : List Nat) (cl : List LitW) : Bool :=
   (fam == 39 && chk39 (p.getD 1 0) (p.getD 2 0) (p.getD 3 0) (tfailVarOf cl (p.getD 1 0) (p.getD 2 0) (p.getD 3 0)) cl)
   )))))))))))))))
 
-variable {x : Fin 7 → ℝ³}
-
-/-- **A checked row holds** under `rhoW` of every non-Rupert type 08 shape, given the class literals `U`. -/
-theorem rowWc_holds (U : List LitW) (F : S0xFac 7 f08 x) (hx : Function.Injective x)
+/-- **A checked row holds** under `rhoW` of every non-Rupert shape of the type, given the class literals `U`. -/
+theorem rowWc_holds (U : List LitW) (F : S0xFac Shape.nF fS x) (hx : Function.Injective x)
     (hNR : ¬ IsRupert (univ.image x)) (hG : GeoOK (geoF F)) (hU : ∀ l ∈ U, evalW (rhoW (geoF F)) l = true)
     {fam : Nat} {p : List Nat} {cl : List LitW} (h : rowWc U fam p cl = true) : HoldsW (rhoW (geoF F)) cl := by
   unfold rowWc at h
@@ -173,4 +171,22 @@ theorem rowWc_holds (U : List LitW) (F : S0xFac 7 f08 x) (hx : Function.Injectiv
   · exact fam38_sound hG h16
   · exact fam39_sound hG h17
 
-end Minimality.H08T.SAT
+/-! ### From rows to numbered clauses -/
+
+/-- A clause that holds under `rhoW g` gives the numbered-clause condition for the assignment `i -> rhoW g` of the name. -/
+theorem code_of_holdsW (chunks : List (List W)) (g : Geo) (n : Nat)
+    (h : HoldsW (rhoW g) ((SATRow.decRow n).2.2.map (litOfCW chunks))) :
+    ∃ c ∈ (SATRow.decRow n).2.2, ((c % 2 == 0) == evalW (rhoW g) (nmOfW chunks (c / 2))) = true := by
+  obtain ⟨l, hl, hev⟩ := h
+  obtain ⟨c, hc, rfl⟩ := List.mem_map.mp hl
+  refine ⟨c, hc, ?_⟩
+  have : evalW (rhoW g) (litOfCW chunks c) = ((c % 2 == 0) == evalW (rhoW g) (nmOfW chunks (c / 2))) := by
+    unfold litOfCW
+    by_cases hc2 : (c % 2 == 0) = true
+    · simp [hc2]
+    · have : (c % 2 == 0) = false := by simpa using hc2
+      simp [this, evalW_neg]
+  rw [this] at hev
+  exact hev
+
+end Minimality.SignSAT

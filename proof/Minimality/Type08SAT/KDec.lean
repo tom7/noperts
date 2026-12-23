@@ -1,6 +1,7 @@
 module
 
-public import Minimality.Type08SAT.TTop
+public import Minimality.SignSAT.TDec
+public import Minimality.Type08SAT.Top
 public import Minimality.Type08SAT.QFac
 
 @[expose] public section
@@ -36,9 +37,9 @@ open Finset
 open Minimality Minimality.H21
 
 open Minimality.SignSAT
-attribute [local instance] Minimality.H08.SAT.shape
+attribute [local instance] Minimality.H08.SAT.shape Minimality.H08.SAT.ruleData Minimality.H08.SAT.tieData
 namespace Minimality.H08K.SAT
-open Minimality.H29.SAT Minimality.H16T.SAT Minimality.H08.SAT Minimality.H08T.SAT
+open Minimality.H29.SAT Minimality.H16T.SAT Minimality.H08.SAT
 
 variable {x : Fin 7 → ℝ³}
 

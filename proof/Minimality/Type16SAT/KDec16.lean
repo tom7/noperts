@@ -1,8 +1,10 @@
 module
 
 public import MathlibSubset
-public import Minimality.Type16SAT.SSplit
-public import Minimality.Type16SAT.TTop
+public import Minimality.SignSAT.SSplit
+public import Minimality.Type16SAT.RuleData
+public import Minimality.SignSAT.TDec
+public import Minimality.Type16SAT.Top
 
 @[expose] public section
 
@@ -36,7 +38,7 @@ open Finset
 open Minimality Minimality.H21
 
 open Minimality.SignSAT
-attribute [local instance] Minimality.H16.SAT.shape
+attribute [local instance] Minimality.H16.SAT.shape Minimality.H16.SAT.ruleData Minimality.H16.SAT.tieData
 namespace Minimality.H16K.SAT
 open Minimality.H29.SAT Minimality.H16.SAT Minimality.H16T.SAT
 

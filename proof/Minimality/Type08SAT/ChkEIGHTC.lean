@@ -17,9 +17,9 @@ open Finset
 open Minimality Minimality.H21
 
 open Minimality.SignSAT
-attribute [local instance] Minimality.H08.SAT.shape
+attribute [local instance] Minimality.H08.SAT.shape Minimality.H08.SAT.ruleData Minimality.H08.SAT.tieData
 namespace Minimality.H08K.SAT
-open Minimality.H08T.SAT Minimality.H16T.SAT Minimality.H08.SAT Minimality.H29.SAT
+open Minimality.H08.SAT Minimality.H16T.SAT Minimality.H29.SAT
 
 /-- Chunk 6 of core EIGHT: all rows pass. -/
 theorem chkEIGHT6 : (rowsEIGHT6.all (rowSK [] clausesEIGHT chunksEIGHT)) = true := by decide_blocks

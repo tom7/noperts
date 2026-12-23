@@ -1,62 +1,57 @@
 module
-
-public import Minimality.Type16SAT.TSec
-public import Minimality.Type16SAT.TPar
+public import Minimality.SignSAT.TSec
+public import Minimality.SignSAT.TPar
 
 @[expose] public section
 
 /-!
-# L16T (copy of L29T T6): the tie rule (family 23), the `ty` / `tfail` defining rows (38, 39), and family 36 on `rhoW`
+# The shared SAT bridge, tie rows (5): the tie rule (family 23), the `ty` / `tfail` defining rows (38, 39), and family 36 on `rhoW`
 
-The leaf of `(t, f, sd)` (DESIGN 2): `u = wf = N_t x D_f`, tie-break `d = sigma dplus`, tilt `w = tau N_t`
+The leaf of `(t, f, sd)`: `u = wf = N_t x D_f`, tie-break `d = sigma dplus`, tilt `w = tau N_t`
 (`tau = +1` iff `t` is up in the pattern).  The state literals of a tie rule give the lex facings `LP3` of every
-facet (`tie_hfac`; the zero facet `zs` is antiparallel to `t` by T5's `zero_facet_antipar`), the failure literal
+facet (`tie_hfac`; the zero facet `zs` is antiparallel to `t` by `zero_facet_antipar`), the failure literal
 gives `RobUniL` along the rim (`robUniL_of_altT`), and `s0x_lex2_rupert` (Type21SAT/Lex2) makes the shape Rupert.
 So a checked tie rule holds under `rhoW (geoF F)` of any shape that is not Rupert (`tieOK_sound`); under `Z0`
 it holds by its guard literal.  The prefix of `tie_core` up to the facings and the cycle facts is `tie_ctx` (on the
-context literals `tieCtxLits`: state and `Z0`, no `tfail`), for the tie split rule (SSplit, family 40 kind 1).  The
-zero facet is one of the disjoint partners AG, BC, DF, DH (TPar's `zero_facet_pair`).
+context literals `tieCtxLits`: state and `Z0`, no `tfail`), for the tie split rule (SSplit, family 40 kind 1). 
 
-The `lineS` functional of `(t, s)` is read from the table `lsTab` (the vmap's `LS` Shape.lines of the type 16 dumps, L16/T0, equal
-in all three classes), checked once against T2's `lsOK` (`lsT_ok`), so the checkers need no `LS` data.
+The `lineS` functional of `(t, s)` is read from the table `lsTab` of the type, checked once against `lsOK` (`lsT_ok`), so the checkers need no `LS` data.
 -/
 
 set_option autoImplicit false
-set_option maxHeartbeats 0
 set_option maxRecDepth 100000
+set_option linter.concreteInstances false
+set_option linter.unusedSectionVars false
 open scoped RealInnerProductSpace
 open Finset
+open Minimality Minimality.H21 Minimality.H29.SAT Minimality.H16T.SAT
+namespace Minimality.SignSAT
+variable [Shape] [ShapeOK] [OriTabOK] [TabOK] [LinesOK] [RuleData] [RuleOK]
+variable {x : Fin 7 → ℝ³}
 
-open Minimality.SignSAT
-attribute [local instance] Minimality.H16.SAT.shape
-namespace Minimality.H16T.SAT
-open Minimality Minimality.H21 Minimality.H29.SAT Minimality.H16.SAT
+/-- The data for the tie rows of a type. -/
+class TieData where
+  /-- entry `(t, s)`: the view `(number, sign)` along the line of the facets `t` and `s`; see `lsOK` -/
+  lsTab : List (List (Nat × Int))
+export TieData (lsTab)
+variable [TieData]
 
 /-! ### The `lineS` table -/
-
-/-- `lsTab[t][s] = (view, k)`: `lineS(t,s,x) = k T(view,x)` (the vmap's `LS` lines; diagonal unused). -/
-def lsTab : List (List (Nat × Int)) := [
-  [(0, 0), (16, -1), (1, 1), (2, -1), (21, 1), (22, 1), (23, 1), (13, 1)],
-  [(16, 1), (0, 0), (24, 1), (17, -1), (25, 1), (9, -1), (10, 1), (26, 1)],
-  [(1, -1), (24, -1), (0, 0), (27, 1), (3, 1), (28, 1), (29, 1), (12, -1)],
-  [(2, 1), (17, 1), (27, -1), (0, 0), (5, -1), (30, 1), (31, 1), (32, 1)],
-  [(21, -1), (25, -1), (3, -1), (5, 1), (0, 0), (33, 1), (19, -1), (34, 1)],
-  [(22, -1), (9, 1), (28, -1), (30, -1), (33, -1), (0, 0), (8, -1), (18, -1)],
-  [(23, -1), (10, -1), (29, -1), (31, -1), (19, 1), (8, 1), (0, 0), (35, 1)],
-  [(13, -1), (26, -1), (12, 1), (32, -1), (34, -1), (18, 1), (35, -1), (0, 0)]
-]
 
 /-- The `LS` line `(view, k)` of the pair `(t, s)`. -/
 def lsT (t s : Nat) : Nat × Int := (lsTab.getD t []).getD s (0, 0)
 
-/-- Every off-diagonal entry of the table passes T2's check. -/
-private theorem lsT_ok : ∀ t < 8, ∀ s < 8, t ≠ s → lsOK t s (lsT t s).1 (lsT t s).2 = true := by decide +kernel
+/-- Every off-diagonal entry of the table passes the check `lsOK`. -/
+class TieOK : Prop where
+  lsT_ok : ∀ t < Shape.nF, ∀ s < Shape.nF, t ≠ s → lsOK t s (lsT t s).1 (lsT t s).2 = true
+export TieOK (lsT_ok)
+variable [TieOK]
 
 /-- The facing sign `Fp(s)` of the leaf `(t, f, sd)` with the table's `lineS`. -/
 def FpT (t f sd s : Nat) : S3W := FpW t f sd (lsT t s).1 (lsT t s).2 s
 
 /-- `Fp(s)` is the lex sign of `(-L(s,f), sigma Ktie(s))`. -/
-private theorem FpT_lex {g : Geo} (hG : GeoOK g) {t s f : Nat} (ht : t < 8) (hs : s < 8) (hts : t ≠ s) (hf : f < 21)
+theorem FpT_lex {g : Geo} (hG : GeoOK g) {t s f : Nat} (ht : t < Shape.nF) (hs : s < Shape.nF) (hts : t ≠ s) (hf : f < 21)
     (sd : Nat) : LexSg (rhoW g) (FpT t f sd s) (-Ls g t s f) (sdR sd * Ktie g t f s) :=
   FpW_lex hG (lsT_ok t ht s hs hts) hf sd
 
@@ -95,7 +90,7 @@ def stLits (t f sd pp zs1 s : Nat) : List LitW :=
 /-- The context literals of the tie leaf `(t, f, sd, pp, zs1)`: the state of every facet and the guard `Z0(t,f)`, no failure
 literal.  Shared by the tie rule (23) and the tie split rule (40, kind 1), as `ctxLits` of the menu rules (Rule2). -/
 def tieCtxLits (t f sd pp zs1 : Nat) : List LitW :=
-  ((List.range 8).flatMap fun s => stLits t f sd pp zs1 s) ++ [Z0L t f]
+  ((List.range Shape.nF).flatMap fun s => stLits t f sd pp zs1 s) ++ [Z0L t f]
 
 /-- The clause of the tie rule `(t, f, sd, pp, zs1)` (`zs1 = zs + 1`, `0` for no zero facet), with the cycle `cyc` of
 its failure variable: the state, the guard `Z0(t,f)`, and `tfail` if the rim has more than three vertices. -/
@@ -111,8 +106,8 @@ def tfailOf (cl : List LitW) (t f sd : Nat) : List Nat :=
 
 /-- The parameter conditions of a tie rule: with a zero facet, it is not `t` and has the other sign than `t`. -/
 def tieParOK (t f sd pp zs1 : Nat) : Prop :=
-  t < 8 ∧ f < 21 ∧ (sd = 0 ∨ sd = 1) ∧
-    (zs1 = 0 ∨ (zs1 ≤ 8 ∧ zs1 ≠ t + 1 ∧ pp.testBit t ≠ pp.testBit (zs1 - 1)))
+  t < Shape.nF ∧ f < 21 ∧ (sd = 0 ∨ sd = 1) ∧
+    (zs1 = 0 ∨ (zs1 ≤ Shape.nF ∧ zs1 ≠ t + 1 ∧ pp.testBit t ≠ pp.testBit (zs1 - 1)))
 
 instance (t f sd pp zs1 : Nat) : Decidable (tieParOK t f sd pp zs1) := by unfold tieParOK; infer_instance
 
@@ -124,7 +119,7 @@ def tieOK (t f sd pp zs1 : Nat) (cl : List LitW) : Bool :=
   decide (tieParOK t f sd pp zs1) && cycChk pp L && (L.length == 3 || altChk L cyc) &&
     coversW cl (tieLits t f sd pp zs1 cyc)
 
-private theorem mem_tieCtx_st {t f sd pp zs1 s : Nat} {l : LitW} (hs : s < 8)
+theorem mem_tieCtx_st {t f sd pp zs1 s : Nat} {l : LitW} (hs : s < Shape.nF)
     (hl : l ∈ stLits t f sd pp zs1 s) : l ∈ tieCtxLits t f sd pp zs1 := by
   unfold tieCtxLits
   exact List.mem_append_left _ (List.mem_flatMap.mpr ⟨s, List.mem_range.mpr hs, hl⟩)
@@ -149,21 +144,21 @@ private theorem mem_tieLits_fail {t f sd pp zs1 : Nat} {cyc : List Nat} (h : 3 <
 /-- **`tie_hfac`.**  Off `Z0`, all state literals false give the lex facings `LP3 (N.u, N.d, N.w)` of every facet at
 `u = wf`, `d = sigma dplus`, `w = tau N_t`: `t` by the tilt, a strict facet by `Fp`, the zero facet `zs` because it is
 antiparallel to `t` (T5) and has the opposite sign in the pattern. -/
-private theorem tie_hfac {x : Fin 7 → ℝ³} (F : S0xFac 8 V2.fIdx x) (hG : GeoOK (geoF F)) {t f sd pp zs1 : Nat}
+theorem tie_hfac {x : Fin 7 → ℝ³} (F : S0xFac Shape.nF fS x) (hG : GeoOK (geoF F)) {t f sd pp zs1 : Nat}
     (hp : tieParOK t f sd pp zs1) (hZ : ¬ Z0 (geoF F) t f)
-    (hno : ∀ l ∈ tieCtxLits t f sd pp zs1, evalW (rhoW (geoF F)) l = false) (r : Fin 8) :
+    (hno : ∀ l ∈ tieCtxLits t f sd pp zs1, evalW (rhoW (geoF F)) l = false) (r : Fin Shape.nF) :
     (bits pp r = true → LP3 ⟪F.N r, wf (geoF F) t f⟫ ⟪F.N r, sdR sd • dplus (geoF F) t f⟫
         ⟪F.N r, tauR pp t • F.N ⟨t, hp.1⟩⟫) ∧
     (bits pp r = false → LP3 (-⟪F.N r, wf (geoF F) t f⟫) (-⟪F.N r, sdR sd • dplus (geoF F) t f⟫)
         (-⟪F.N r, tauR pp t • F.N ⟨t, hp.1⟩⟫)) := by
   obtain ⟨ht, hf, hsd, hzs⟩ := hp
   set g := geoF F with hg
-  have eN : ∀ s : Fin 8, g.N s.val = F.N s := geoF_N F
+  have eN : ∀ s : Fin Shape.nF, g.N s.val = F.N s := geoF_N F
   have ea : ⟪F.N r, wf g t f⟫ = -Ls g t r.val f := by rw [← eN r]; exact facing_wf g t r.val f
   have eb : ⟪F.N r, sdR sd • dplus g t f⟫ = sdR sd * Kk g t f r.val := by
     rw [real_inner_smul_right, ← eN r, real_inner_comm]; rfl
   have ec : ⟪F.N r, tauR pp t • F.N ⟨t, ht⟩⟫ = tauR pp t * ⟪F.N r, F.N ⟨t, ht⟩⟫ := real_inner_smul_right _ _ _
-  have nn := nn16 F ⟨t, ht⟩
+  have nn := normal_sq_pos F ⟨t, ht⟩
   by_cases hrt : r.val = t
   · have hr : r = ⟨t, ht⟩ := Fin.ext hrt
     subst hr
@@ -197,7 +192,7 @@ private theorem tie_hfac {x : Fin 7 → ℝ³} (F : S0xFac 8 V2.fIdx x) (hG : Ge
       have hL : Ls g t r.val f = 0 := by linarith
       have hK : Kk g t f r.val = 0 := (mul_eq_zero.mp h2).resolve_left (sdR_ne sd)
       have hZ' : cross (F.N ⟨t, ht⟩) (g.dv f) ≠ 0 := by rw [← eN]; exact hZ
-      have hne : (⟨t, ht⟩ : Fin 8) ≠ r := fun e => hrt (by rw [← e])
+      have hne : (⟨t, ht⟩ : Fin Shape.nF) ≠ r := fun e => hrt (by rw [← e])
       have hLf : Lf (F.N ⟨t, ht⟩) (F.N r) (g.dv f) = 0 := by rw [← eN, ← eN]; exact hL
       have hKf : Kf (F.N ⟨t, ht⟩) (F.N r) (g.dv f) = 0 := by
         rw [← eN, ← eN]; unfold Kf; rw [← K_expand]; exact hK
@@ -288,15 +283,15 @@ private theorem robUniL_of_altT {k : ℕ} [NeZero k] (g : Geo) {x : Fin 7 → �
 all context literals false (state of every facet and the guard `Z0`) give the cycle facts of the pattern's silhouette,
 `Z0` false (so `u = wf != 0`), and the lex facings `LP3` of every facet at `u = wf`, `d = sigma dplus`, `w = tau N_t`
 (the `hfac` of `s0x_lex2_rupert` and `split_lex2_rupert`). -/
-theorem tie_ctx {x : Fin 7 → ℝ³} (F : S0xFac 8 V2.fIdx x) (hG : GeoOK (geoF F))
+theorem tie_ctx {x : Fin 7 → ℝ³} (F : S0xFac Shape.nF fS x) (hG : GeoOK (geoF F))
     {t f sd pp zs1 : Nat} (hp : tieParOK t f sd pp zs1)
     (hcyc : cycChk pp (patCyc.getD pp []) = true)
     (hno : ∀ l ∈ tieCtxLits t f sd pp zs1, evalW (rhoW (geoF F)) l = false) :
     ∃ _ : NeZero (patCyc.getD pp []).length, 3 ≤ (patCyc.getD pp []).length ∧
       Function.Injective (cOf (k := (patCyc.getD pp []).length) (patCyc.getD pp [])) ∧
-      S0xCycOK V2.fIdx (cOf (k := (patCyc.getD pp []).length) (patCyc.getD pp [])) (bits pp) ∧
+      S0xCycOK fS (cOf (k := (patCyc.getD pp []).length) (patCyc.getD pp [])) (bits pp) ∧
       ¬ Z0 (geoF F) t f ∧
-      ∀ r : Fin 8,
+      ∀ r : Fin Shape.nF,
         (bits pp r = true → LP3 ⟪F.N r, wf (geoF F) t f⟫ ⟪F.N r, sdR sd • dplus (geoF F) t f⟫
           ⟪F.N r, tauR pp t • F.N ⟨t, hp.1⟩⟫) ∧
         (bits pp r = false → LP3 (-⟪F.N r, wf (geoF F) t f⟫) (-⟪F.N r, sdR sd • dplus (geoF F) t f⟫)
@@ -313,7 +308,7 @@ theorem tie_ctx {x : Fin 7 → ℝ³} (F : S0xFac 8 V2.fIdx x) (hG : GeoOK (geoF
 
 /-- **The core of the tie rule soundness**: all literals of the tie rule clause false gives a Rupert shape
 (`tie_ctx`, the rim by `tfail`, then `s0x_lex2_rupert`). -/
-theorem tie_core {x : Fin 7 → ℝ³} (F : S0xFac 8 V2.fIdx x) (hx : Function.Injective x) (hG : GeoOK (geoF F))
+theorem tie_core {x : Fin 7 → ℝ³} (F : S0xFac Shape.nF fS x) (hx : Function.Injective x) (hG : GeoOK (geoF F))
     {t f sd pp zs1 : Nat} {cyc : List Nat} (hp : tieParOK t f sd pp zs1)
     (hcyc : cycChk pp (patCyc.getD pp []) = true)
     (halt : ((patCyc.getD pp []).length == 3 || altChk (patCyc.getD pp []) cyc) = true)
@@ -340,7 +335,7 @@ theorem tie_core {x : Fin 7 → ℝ³} (F : S0xFac 8 V2.fIdx x) (hx : Function.I
   exact s0x_lex2_rupert F hx hinj h3 hcycOK hune hfac hU
 
 /-- **A tie rule row that passes the check is true of the real data, if the shape is not Rupert.** -/
-theorem tieOK_sound {x : Fin 7 → ℝ³} (F : S0xFac 8 V2.fIdx x) (hx : Function.Injective x)
+theorem tieOK_sound {x : Fin 7 → ℝ³} (F : S0xFac Shape.nF fS x) (hx : Function.Injective x)
     (hNR : ¬ IsRupert (univ.image x)) (hG : GeoOK (geoF F)) {t f sd pp zs1 : Nat} {cl : List LitW}
     (h : tieOK t f sd pp zs1 cl = true) : HoldsW (rhoW (geoF F)) cl := by
   by_contra hn
@@ -478,9 +473,9 @@ theorem fam39_sound {g : Geo} (hG : GeoOK g) {t f sd : Nat} {c : List Nat} {cl :
     · refine List.mem_cons_of_mem _ (List.mem_map.mpr ⟨a, List.mem_filter.mpr ⟨ha, by simp [hd]⟩, rfl⟩)
     · simp [evalW, rhoW_ty, hZ, hy]
 
-/-! ### Family 36 on `rhoW` (glue of T5's `fam36_sound`) -/
+/-! ### Family 36 on `rhoW` (glue of `fam36_sound`) -/
 
-/-- The literals of a family 36 row `36 t f sd kind s s2`. -/
+/-- The literals of a family 36 row `nV t f sd kind s s2`. -/
 def lits36 (t f sd kind s s2 : Nat) : List LitW :=
   [(FpT t f sd s).1, (FpT t f sd s).2] ++ (if kind = 1 then [(FpT t f sd s2).1, (FpT t f sd s2).2] else [])
 
@@ -489,16 +484,16 @@ def chk36 (t f sd kind s s2 : Nat) (cl : List LitW) : Bool :=
   decide (f < 21) && p36OK t kind s s2 && coversW cl (lits36 t f sd kind s s2)
 
 /-- **Family 36 soundness on the real data** (`fam36_sound` of T5 with the literal values of `rhoW`). -/
-theorem fam36_rhoW {x : Fin 7 → ℝ³} (F : S0xFac 8 V2.fIdx x) (hG : GeoOK (geoF F)) {t f sd kind s s2 : Nat}
+theorem fam36_rhoW {x : Fin 7 → ℝ³} (F : S0xFac Shape.nF fS x) (hG : GeoOK (geoF F)) {t f sd kind s s2 : Nat}
     {cl : List LitW} (h : chk36 t f sd kind s s2 cl = true) : HoldsW (rhoW (geoF F)) cl := by
   unfold chk36 at h
   simp only [Bool.and_eq_true, decide_eq_true_eq] at h
   obtain ⟨⟨hf, hok⟩, hcov⟩ := h
   set g := geoF F with hg
-  have ht : t < 8 := by
+  have ht : t < Shape.nF := by
     simp only [p36OK, Bool.and_eq_true, decide_eq_true_eq] at hok; exact hok.1.1
   let fp : Nat → Bool × Bool := fun r => (evalW (rhoW g) (FpT t f sd r).1, evalW (rhoW g) (FpT t f sd r).2)
-  have hfp : ∀ r, r < 8 → r ≠ t → ∃ k : ℝ, KAsem (g.N t) (g.N r) (g.dv f) k ∧
+  have hfp : ∀ r, r < Shape.nF → r ≠ t → ∃ k : ℝ, KAsem (g.N t) (g.N r) (g.dv f) k ∧
       Lex2Sg (fp r).1 (fp r).2 (-Lf (g.N t) (g.N r) (g.dv f)) (sdR sd * k) := by
     intro r hr hrt
     refine ⟨Ktie g t f r, ⟨fun hz => ?_, fun hz => ?_⟩, FpT_lex hG ht hr (Ne.symm hrt) hf sd⟩
@@ -515,4 +510,4 @@ theorem fam36_rhoW {x : Fin 7 → ℝ³} (F : S0xFac 8 V2.fIdx x) (hG : GeoOK (g
   · exact ⟨_, by simp [lits36, hk], h1⟩
   · exact ⟨_, by simp [lits36, hk], h1⟩
 
-end Minimality.H16T.SAT
+end Minimality.SignSAT

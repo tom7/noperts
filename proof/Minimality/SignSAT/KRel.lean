@@ -1,33 +1,77 @@
 module
-
-public import MathlibSubset
-public import Minimality.Type16SAT.Shape
-public import Minimality.Type20Bridge
+public import Minimality.SignSAT.Rule
 
 @[expose] public section
 
 /-!
-# Type 16: the quad relations (family 24, `eq` rows with a K atom)
-
-Let `F` be a facet and `I` an adjacent facet that share the edge `y`; let `x` be an edge in `F`.  Then
-`K(x, y) = det3 (d x) (d y) (N F)` and the facing `<N I, d x>` satisfy
-`<N I, d x> * <N F, N F> * <d y, d y> = K(x, y) * det3 (N F) (N I) (d y)`,
-and `det3 (N F) (N I) (d y)` has the constant sign `-oriv F p q s'` (`kap_sound`).  So the facing has the sign of `K`
-times a constant: the clauses `K > 0 => facing > 0` and so on.
+# The shared SAT bridge (8): the `T(L, L)` rows (family 22) and the quad relations (rows with a K atom)
 -/
 
 set_option autoImplicit false
 set_option maxRecDepth 100000
+set_option linter.concreteInstances false
+set_option linter.unusedSectionVars false
 open scoped RealInnerProductSpace
-open Classical
-open Finset
-open Minimality Minimality.H21
+open Classical Finset
+open Minimality Minimality.H21 Minimality.H29.SAT
+namespace Minimality.SignSAT
+variable [Shape] [ShapeOK] [OriTabOK] [TabOK] [LinesOK] [RuleData] [RuleOK]
+variable {x : Fin 7 → ℝ³}
 
-open Minimality.H29.SAT
+/-- The clauses of a `T(L,L)` row (parameters `L`, `t`): a nonzero determinant sign implies `tp L L`. -/
+def tllS (L t : Nat) : List (List Lit) :=
+  [[(nEnt3 (lineOf L).1 (lineOf L).2 t).1.neg, (true, V.tp L L)],
+   [(nEnt3 (lineOf L).1 (lineOf L).2 t).2.neg, (true, V.tp L L)]]
 
-open Minimality.SignSAT
-attribute [local instance] Minimality.H16.SAT.shape
-namespace Minimality.H16.SAT
+/-- Check of a `T(L,L)` row. -/
+def tllOK (p : List Nat) (cl : List Lit) : Bool :=
+  decide (21 ≤ prm p 0 ∧ prm p 0 < nV ∧ prm p 1 < Shape.nF) && anyCov cl (tllS (prm p 0) (prm p 1))
+
+/-- **A `T(L,L)` row that passes the check is true** of the real data. -/
+theorem tllOK_sound {g : Geo} (hG : GeoOK g) {p : List Nat} {cl : List Lit}
+    (h : tllOK p cl = true) : Holds (rho g) cl := by
+  unfold tllOK at h
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at h
+  obtain ⟨⟨h1, h2, h3⟩, hc⟩ := h
+  set L := prm p 0
+  set t := prm p 1
+  have hlm : lineOf L ∈ Shape.lines := by
+    unfold lineOf
+    have : L - 21 < Shape.lines.length := by unfold nV at h2; omega
+    rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem this]
+    exact List.getElem_mem this
+  have hb := lines_ok _ hlm
+  have hv : g.vv L = cross (g.N (lineOf L).1) (g.N (lineOf L).2) := by
+    have : ¬ L < 21 := by omega
+    simp only [Geo.vv, this, ite_false]; rfl
+  have S := nEnt3_sound hG hb.1 hb.2 (show t < Shape.nF from h3)
+  have key : det3 (g.N (lineOf L).1) (g.N (lineOf L).2) (g.N t) ≠ 0 → rho g (V.tp L L) = true := by
+    intro hd
+    have hne : g.vv L ≠ 0 := by
+      intro h0
+      apply hd
+      rw [← inner_cross_det3', ← hv, h0]; simp
+    have : 0 < ⟪g.vv L, g.vv L⟫ := real_inner_self_pos.mpr hne
+    show decide (0 < ⟪g.vv L, g.vv L⟫) = true
+    exact decide_eq_true this
+  apply anyCov_holds (rho_proper g) hc
+  intro s hs
+  simp only [tllS, List.mem_cons, List.not_mem_nil, or_false] at hs
+  rcases hs with rfl | rfl
+  · by_cases hx : evalL (rho g) (nEnt3 (lineOf L).1 (lineOf L).2 t).1 = true
+    · have hp := S.1.mp hx
+      refine ⟨(true, V.tp L L), by simp, ?_⟩
+      simp [evalL, key hp.ne']
+    · refine ⟨(nEnt3 (lineOf L).1 (lineOf L).2 t).1.neg, by simp, ?_⟩
+      rw [evalL_neg]; simp [hx]
+  · by_cases hx : evalL (rho g) (nEnt3 (lineOf L).1 (lineOf L).2 t).2 = true
+    · have hp := S.2.mp hx
+      refine ⟨(true, V.tp L L), by simp, ?_⟩
+      simp [evalL, key hp.ne]
+    · refine ⟨(nEnt3 (lineOf L).1 (lineOf L).2 t).2.neg, by simp, ?_⟩
+      rw [evalL_neg]; simp [hx]
+
+/-! ### The quad relations -/
 
 /-- The Gram identity behind the quad relation. -/
 private theorem krel_id (a e nF nI : ℝ³) (h1 : ⟪nF, a⟫ = 0) (h2 : ⟪nF, e⟫ = 0) (h3 : ⟪nI, e⟫ = 0) :
@@ -53,7 +97,7 @@ private theorem krel_sign {g : Geo} (hF : FacOK g) (hO : OriOK g) (F I x y s' r'
     (hp1 : inF F (EA y) = true) (hq1 : inF F (EB y) = true)
     (hp2 : inF I (EA y) = true) (hq2 : inF I (EB y) = true)
     (hrI : inF I r' = true) (hrF : inF F r' = false) (hsF : inF F s' = true) (hsI : inF I s' = false)
-    (hr7 : r' < 7) (hs7 : s' < 7) (hF9 : F < 8) (ho : oriv F (EA y) (EB y) s' ≠ 0)
+    (hr7 : r' < 7) (hs7 : s' < 7) (hF9 : F < Shape.nF) (ho : oriv F (EA y) (EB y) s' ≠ 0)
  (hyB : EB y < 7)
     (hf : ∃ f, inF f (EA y) = true ∧ inF f (EB y) = false) :
     Sg3 (rho g) (krelS F x y s') ⟪g.N I, g.dv x⟫ := by
@@ -85,10 +129,10 @@ def krelClauses (F I x y s' : Nat) : List (List Lit) :=
 
 /-- Side conditions of a quad relation row (parameters `F I x y s' r'`). -/
 def krelSide (F I x y s' r' : Nat) : Bool :=
-  decide (F < 8 ∧ I < 8 ∧ x < 21 ∧ y < 21 ∧ s' < 7 ∧ r' < 7) &&
+  decide (F < Shape.nF ∧ I < Shape.nF ∧ x < 21 ∧ y < 21 ∧ s' < 7 ∧ r' < 7) &&
   inF F (EA x) && inF F (EB x) && inF F (EA y) && inF F (EB y) && inF I (EA y) && inF I (EB y) &&
   inF I r' && !inF F r' && inF F s' && !inF I s' && decide (oriv F (EA y) (EB y) s' ≠ 0) &&
-  (List.range 8).any (fun f => inF f (EA y) && !inF f (EB y))
+  (List.range Shape.nF).any (fun f => inF f (EA y) && !inF f (EB y))
 
 /-- The check of a quad relation row (the entry `K(x, y)` and the facing at the edge `x`). -/
 def krelOK1 (p : List Nat) (cl : List Lit) : Bool :=
@@ -134,7 +178,7 @@ private theorem krel_sign2 {g : Geo} (hF : FacOK g) (hO : OriOK g) (F I X Y s' r
     (hp1 : inF F (EA Y) = true) (hq1 : inF F (EB Y) = true)
     (hp2 : inF I (EA Y) = true) (hq2 : inF I (EB Y) = true)
     (hrI : inF I r' = true) (hrF : inF F r' = false) (hsF : inF F s' = true) (hsI : inF I s' = false)
-    (hr7 : r' < 7) (hs7 : s' < 7) (hF9 : F < 8) (ho : oriv F (EA Y) (EB Y) s' ≠ 0)
+    (hr7 : r' < 7) (hs7 : s' < 7) (hF9 : F < Shape.nF) (ho : oriv F (EA Y) (EB Y) s' ≠ 0)
  (hyB : EB Y < 7)
     (hf : ∃ f, inF f (EA Y) = true ∧ inF f (EB Y) = false) :
     Sg3 (rho g) (mul3 (atomS (V.kv F Y X)) (cS (oriv F (EA Y) (EB Y) s'))) ⟪g.N I, g.dv X⟫ := by
@@ -200,7 +244,7 @@ private theorem krelOK2_sound {g : Geo} (hG : GeoOK g) {p : List Nat} {cl : List
   · exact holds_imp fun h' => SA.1.mpr (SB.1.mp h')
   · exact holds_imp fun h' => SA.2.mpr (SB.2.mp h')
 
-/-! ### Two quads sharing an edge (`eq` rows of the triple routes through both quads, J8)
+/-! ### Two quads sharing an edge (`eq` rows of the triple routes through both quads)
 
 `F` and `I` share the edge `y`; `x` is an edge of `F`, `x'` an edge of `I`.  The bracket `det3 (d x) (d y) (d x')` has two
 quad routes (`triRaw` of the encoder): the sign of `K_F(x, y) * <N F, d x'>` and that of `K_I(x', y) * <N I, d x>`.  By
@@ -219,7 +263,7 @@ private theorem kk_sign {g : Geo} (hF : FacOK g) (F I x x' y : Nat)
     (hp1 : inF F (EA y) = true) (hq1 : inF F (EB y) = true)
     (hz1 : inF I (EA x') = true) (hz2 : inF I (EB x') = true)
     (hp2 : inF I (EA y) = true) (hq2 : inF I (EB y) = true)
-    (hF9 : F < 8) (hI9 : I < 8)
+    (hF9 : F < Shape.nF) (hI9 : I < Shape.nF)
     (hxA : EA x < 7) (hxB : EB x < 7) (hzA : EA x' < 7) (hzB : EB x' < 7) (hyB : EB y < 7)
     (hf : ∃ f, inF f (EA y) = true ∧ inF f (EB y) = false) :
     ∃ r : ℝ, Sg3 (rho g) (kkA F x x' y) r ∧ Sg3 (rho g) (negS (kkB I x x' y)) r := by
@@ -256,10 +300,10 @@ def kkClauses (F I x x' y : Nat) : List (List Lit) :=
 
 /-- Side conditions of a two quad row (parameters `F I x x' y`). -/
 def kkSide (F I x x' y : Nat) : Bool :=
-  decide (F < 8 ∧ I < 8 ∧ x < 21 ∧ x' < 21 ∧ y < 21) &&
+  decide (F < Shape.nF ∧ I < Shape.nF ∧ x < 21 ∧ x' < 21 ∧ y < 21) &&
   inF F (EA x) && inF F (EB x) && inF F (EA y) && inF F (EB y) &&
   inF I (EA x') && inF I (EB x') && inF I (EA y) && inF I (EB y) &&
-  (List.range 8).any (fun f => inF f (EA y) && !inF f (EB y))
+  (List.range Shape.nF).any (fun f => inF f (EA y) && !inF f (EB y))
 
 /-- The check of a two quad row: the parameters are `F I x x' y`. -/
 def kkrelOK (p : List Nat) (cl : List Lit) : Bool :=
@@ -303,4 +347,4 @@ theorem krelOK_sound {g : Geo} (hG : GeoOK g) {p : List Nat} {cl : List Lit}
     · exact krelOK2_sound hG h
   · exact kkrelOK_sound hG h
 
-end Minimality.H16.SAT
+end Minimality.SignSAT

@@ -17,13 +17,13 @@ open Finset
 open Minimality Minimality.H21
 
 open Minimality.SignSAT
-attribute [local instance] Minimality.H16.SAT.shape
+attribute [local instance] Minimality.H16.SAT.shape Minimality.H16.SAT.ruleData Minimality.H16.SAT.tieData
 namespace Minimality.H16K.SAT
 
 open Minimality.SAT.Checker Minimality.H29.SAT.Lrat
 
 /-- **The numbered clauses of core ONEH are unsatisfiable**, from the kernel-checked LRAT certificate. -/
-private theorem coreUnsatONEH : Minimality.H16.SAT.CoreUnsat rowsONEH := by
+private theorem coreUnsatONEH : Minimality.SignSAT.CoreUnsat rowsONEH := by
   intro ρ hρ
   have h := Minimality.H29.SAT.Lrat.ONEHunsat ρ
   apply h

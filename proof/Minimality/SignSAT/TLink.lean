@@ -1,12 +1,10 @@
 module
-
-public import Minimality.Type08SAT.TSem
-public import Minimality.Type08SAT.Shape
+public import Minimality.SignSAT.TSem
 
 @[expose] public section
 
 /-!
-# L16T, T3: clause families 30 (link), 31 (Pluecker), 32 (Cramer), 33 (row3 on P)
+# The shared SAT bridge, tie rows (2): clause families 30 (link), 31 (Pluecker), 32 (Cramer), 33 (row3 on P)
 
 For each family `F`: `FRows` is the list of the (up to) eight clauses of the zero sum, over `W`; `FChk` the decidable
 check of the tag's parameters; `F_sound` says that every row of a checked tag holds under `rhoW g`;
@@ -14,14 +12,15 @@ check of the tag's parameters; `F_sound` says that every row of a checked tag ho
 -/
 
 set_option autoImplicit false
-set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+set_option linter.concreteInstances false
+set_option linter.unusedSectionVars false
 open scoped RealInnerProductSpace
 open Classical
-
-open Minimality.SignSAT
-attribute [local instance] Minimality.H08.SAT.shape
-namespace Minimality.H08T.SAT
-open Minimality.H29.SAT Minimality.H16T.SAT Minimality.H08.SAT
+open Minimality Minimality.H21 Minimality.H29.SAT Minimality.H16T.SAT
+namespace Minimality.SignSAT
+variable [Shape] [ShapeOK] [OriTabOK] [TabOK] [LinesOK]
+variable {x : Fin 7 → ℝ³}
 
 /-- A list of rows covers: the clause covers one of them. -/
 private theorem holdsW_of_cover {g : Geo} {cl : List LitW} {rows : List (List LitW)}
@@ -58,7 +57,7 @@ def linkRows (t e1 e2 f h : Nat) (kap : Int) : List (List LitW) :=
 /-- The check of a link tag `30 t e1 e2 f h kap`: in-plane non-opposite edges, `kap` the forced sign constant
 (`Aconst`, the sign of `det(D_e1, D_e2, N_t)`), `f < h`. -/
 def linkChk (t e1 e2 f h : Nat) (kap : Int) : Bool :=
-  decide (t < 7) && decide (e1 < e2) && decide (e2 < 21) && decide (f < h) && decide (h < 21) &&
+  decide (t < Shape.nF) && decide (e1 < e2) && decide (e2 < 21) && decide (f < h) && decide (h < 21) &&
   inFe t e1 && inFe t e2 && !oppSides t e1 e2 && decide (kap ≠ 0) && decide (Aconst t e1 e2 = kap)
 
 private theorem link_sound {g : Geo} (hG : GeoOK g) {t e1 e2 f h : Nat} {kap : Int}
@@ -157,13 +156,13 @@ def cramRows (t kind x view : Nat) (k : Int) (a b c : Nat) : List (List LitW) :=
 
 /-- The check of a Cramer tag `32 t kind x a b c`; for kind 1 the `LS` line `(view, k)` of the pair `(t, x)`. -/
 def cramChk (t kind x view : Nat) (k : Int) (a b c : Nat) : Bool :=
-  decide (t < 7) && decide (a < b) && decide (b < c) && decide (c < 21) &&
+  decide (t < Shape.nF) && decide (a < b) && decide (b < c) && decide (c < 21) &&
   (if kind = 0 then decide (x < 21) && inFe t x
-   else decide (kind = 1) && decide (x < 7) && lsOK t x view k)
+   else decide (kind = 1) && decide (x < Shape.nF) && lsOK t x view k)
 
 private theorem lfun_sound {g : Geo} (hG : GeoOK g) {t kind x view : Nat} {k : Int}
     (hc : (if kind = 0 then decide (x < 21) && inFe t x
-           else decide (kind = 1) && decide (x < 7) && lsOK t x view k) = true) :
+           else decide (kind = 1) && decide (x < Shape.nF) && lsOK t x view k) = true) :
     ∃ l : ℝ³, ⟪l, g.N t⟫ = 0 ∧ ∀ w, w < 21 → SgW (rhoW g) (lfunS kind view k x w) ⟪l, g.dv w⟫ := by
   unfold lfunS
   by_cases h0 : kind = 0
@@ -241,4 +240,4 @@ theorem prow_cover {g : Geo} {t f a b c : Nat} (hc : prowChk t f a b c = true) {
     (hcov : (prowRows t f a b c).any (fun s => coversW cl s) = true) : HoldsW (rhoW g) cl :=
   holdsW_of_cover (prow_sound hc) hcov
 
-end Minimality.H08T.SAT
+end Minimality.SignSAT

@@ -1,18 +1,29 @@
 module
 
-public import MathlibSubset
+public import Minimality.SignSAT.TRule
 public import Minimality.Type16SAT.Shape
+public import Minimality.Type16V2Tri
 
 @[expose] public section
 
-/-! Silhouette cycles of the 256 patterns of type 16 (computed from the facet list by L16/mkpat16.py; untrusted, checked in Rule). -/
+/-!
+# Type 16: the data for the rule and witness rows and the tie rows of the shared bridge (`Minimality.SignSAT`)
 
-open Minimality.SignSAT
+* `ruleData`: the facet sets and the silhouette cycles of the 256 facet patterns;
+* `tieData`: the line of every pair of facets, as a view with a sign;
+* the checks of the data, by the kernel.
+
+The instances are local, as `shape` is: the other files of the type switch them on.
+-/
+
+set_option autoImplicit false
+set_option maxRecDepth 100000
+open Minimality Minimality.H21 Minimality.H29.SAT Minimality.SignSAT
 attribute [local instance] Minimality.H16.SAT.shape
 namespace Minimality.H16.SAT
 
-/-- `patCyc p` = the cycle of pattern `p` (empty if there is none). -/
-def patCyc : List (List Nat) := [
+/-- `patterns.getD p []` is the cycle of the pattern `p` (empty if there is none).  The checks of the rules test it. -/
+def patterns : List (List Nat) := [
   [],
   [0, 2, 5, 3],
   [1, 5, 3, 6],
@@ -269,5 +280,26 @@ def patCyc : List (List Nat) := [
   [1, 5, 3, 6],
   [0, 2, 5, 3],
   []]
+
+/-- The facet sets and the cycles. -/
+local instance ruleData : RuleData := ⟨V2.fIdx, patterns⟩
+instance : RuleOK :=
+  ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
+
+/-- The view `(number, sign)` along the line of the facets `t` and `s`: row `t`, column `s`. -/
+def lineTab : List (List (Nat × Int)) := [
+  [(0, 0), (16, -1), (1, 1), (2, -1), (21, 1), (22, 1), (23, 1), (13, 1)],
+  [(16, 1), (0, 0), (24, 1), (17, -1), (25, 1), (9, -1), (10, 1), (26, 1)],
+  [(1, -1), (24, -1), (0, 0), (27, 1), (3, 1), (28, 1), (29, 1), (12, -1)],
+  [(2, 1), (17, 1), (27, -1), (0, 0), (5, -1), (30, 1), (31, 1), (32, 1)],
+  [(21, -1), (25, -1), (3, -1), (5, 1), (0, 0), (33, 1), (19, -1), (34, 1)],
+  [(22, -1), (9, 1), (28, -1), (30, -1), (33, -1), (0, 0), (8, -1), (18, -1)],
+  [(23, -1), (10, -1), (29, -1), (31, -1), (19, 1), (8, 1), (0, 0), (35, 1)],
+  [(13, -1), (26, -1), (12, 1), (32, -1), (34, -1), (18, 1), (35, -1), (0, 0)]
+]
+
+/-- The lines of the pairs of facets. -/
+local instance tieData : TieData := ⟨lineTab⟩
+instance : TieOK := ⟨by decide +kernel⟩
 
 end Minimality.H16.SAT

@@ -1,14 +1,12 @@
 module
-
-public import Minimality.Type16SAT.TSem
-public import Minimality.Type16SAT.Shape
+public import Minimality.SignSAT.TSem
 public import Minimality.Type21SAT.Lex2
 import Mathlib.Algebra.Order.Star.Int
 
 @[expose] public section
 
 /-!
-# L16T, T4: the lex sign `lexS`, `lex_z3`, and the clause families 34 and 35
+# The shared SAT bridge, tie rows (3): the lex sign `lexS`, `lex_z3`, and the clause families 34 and 35
 
 * `lexSW a b` is the encoder's `lexS`; `lexS_sound`: it is the two-level lex sign (`LexSg`) of the reals of `a` and `b`.
 * `lex_z3`: lex signs of pairs whose components both sum to 0 satisfy the three-term zsum.
@@ -17,14 +15,15 @@ import Mathlib.Algebra.Order.Star.Int
 -/
 
 set_option autoImplicit false
-set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+set_option linter.concreteInstances false
+set_option linter.unusedSectionVars false
 open scoped RealInnerProductSpace Topology
 open Classical Filter
-
-open Minimality.SignSAT
-attribute [local instance] Minimality.H16.SAT.shape
-namespace Minimality.H16T.SAT
-open Minimality Minimality.H21 Minimality.H29.SAT Minimality.H16.SAT
+open Minimality Minimality.H21 Minimality.H29.SAT Minimality.H16T.SAT
+namespace Minimality.SignSAT
+variable [Shape] [ShapeOK] [OriTabOK] [TabOK] [LinesOK]
+variable {x : Fin 7 → ℝ³}
 
 /-! ### The lex sign -/
 
@@ -236,7 +235,7 @@ private theorem not_holds_append {ρ : W → Bool} {a b : List LitW} (h : ¬ Hol
   rw [HoldsW_append] at h; exact not_or.mp h
 
 /-- `not [x = sg]` as literals (the encoder's `eqN`). -/
-def eqNL (x : S3W) (sg : Int) : List LitW :=
+def neSg (x : S3W) (sg : Int) : List LitW :=
   if 0 < sg then [x.1.neg] else if sg < 0 then [x.2.neg] else [x.1, x.2]
 
 /-- The encoder's `force(b, x, sg)`: the clause(s) `b or [x = sg]`. -/
@@ -256,18 +255,18 @@ private theorem pair_zero {ρ : W → Bool} {x : S3W} {r : ℝ} (h : SgW ρ x r)
   have a2 : ¬ r < 0 := fun hr => e2 (h.2.mpr hr)
   exact le_antisymm (not_lt.mp a1) (not_lt.mp a2)
 
-private theorem eqNL_sem {ρ : W → Bool} {x : S3W} {r : ℝ} (h : SgW ρ x r) (sg : Int)
-    (hn : ¬ HoldsW ρ (eqNL x sg)) : (0 < sg → 0 < r) ∧ (sg < 0 → r < 0) ∧ (sg = 0 → r = 0) := by
+private theorem neSg_sem {ρ : W → Bool} {x : S3W} {r : ℝ} (h : SgW ρ x r) (sg : Int)
+    (hn : ¬ HoldsW ρ (neSg x sg)) : (0 < sg → 0 < r) ∧ (sg < 0 → r < 0) ∧ (sg = 0 → r = 0) := by
   rcases lt_trichotomy sg 0 with hs | hs | hs
-  · have : eqNL x sg = [x.2.neg] := by simp [eqNL, not_lt.mpr hs.le, hs]
+  · have : neSg x sg = [x.2.neg] := by simp [neSg, not_lt.mpr hs.le, hs]
     rw [this] at hn
     exact ⟨fun h' => absurd h' (not_lt.mpr hs.le), fun _ => h.2.mp (single_neg_false hn),
       fun h' => absurd h' hs.ne⟩
   · subst hs
-    have : eqNL x 0 = [x.1, x.2] := by simp [eqNL]
+    have : neSg x 0 = [x.1, x.2] := by simp [neSg]
     rw [this] at hn
     exact ⟨fun h' => absurd h' (lt_irrefl _), fun h' => absurd h' (lt_irrefl _), fun _ => pair_zero h hn⟩
-  · have : eqNL x sg = [x.1.neg] := by simp [eqNL, hs]
+  · have : neSg x sg = [x.1.neg] := by simp [neSg, hs]
     rw [this] at hn
     exact ⟨fun _ => h.1.mp (single_neg_false hn), fun h' => absurd h' (not_lt.mpr hs.le),
       fun h' => absurd h' hs.ne'⟩
@@ -367,14 +366,14 @@ private theorem z0_rows (g : Geo) (t f b : Nat) :
 /-- Family 35 kind 1 (RH rows). -/
 private theorem rh_rows {g : Geo} (t f x b : Nat) {s1 s2 : Int} (hs1 : s1 = 1 ∨ s1 = -1)
     (hs2 : s2 = -1 ∨ s2 = 0 ∨ s2 = 1) :
-    ∀ c ∈ forceL ([(liftS (PS t f x)).1, (liftS (PS t f x)).2] ++ eqNL (liftS (PS t b f)) s1 ++
-      eqNL (liftS (PS t b x)) s2) (RS t f x) (s1 * s2), HoldsW (rhoW g) c := by
+    ∀ c ∈ forceL ([(liftS (PS t f x)).1, (liftS (PS t f x)).2] ++ neSg (liftS (PS t b f)) s1 ++
+      neSg (liftS (PS t b x)) s2) (RS t f x) (s1 * s2), HoldsW (rhoW g) c := by
   refine forceL_sound (s1 * s2) (SgW_RH g t f x) fun hn => ?_
   obtain ⟨h12, h3⟩ := not_holds_append hn
   obtain ⟨h1, h2⟩ := not_holds_append h12
   have e0 := pair_zero (SgW_P g t f x) h1
-  have sA := eqNL_sem (SgW_P g t b f) s1 h2
-  have sB := eqNL_sem (SgW_P g t b x) s2 h3
+  have sA := neSg_sem (SgW_P g t b f) s1 h2
+  have sB := neSg_sem (SgW_P g t b x) s2 h3
   have hz : ¬ Z0 g t f := by
     intro hz
     have h0 : Pp g t b f = 0 := by rw [P_swap, P_of_Z0 hz b]; simp
@@ -391,14 +390,14 @@ private theorem rh_rows {g : Geo} (t f x b : Nat) {s1 s2 : Int} (hs1 : s1 = 1 �
 private theorem ka_rows {g : Geo} (hG : GeoOK g) {t f s b : Nat} (hf : f < 21) (hb : b < 21) {view : Nat} {k : Int}
     (hl : lsOK t s view k = true) {s1 s2 : Int} (hs1 : s1 = 1 ∨ s1 = -1)
     (hs2 : s2 = -1 ∨ s2 = 0 ∨ s2 = 1) :
-    ∀ c ∈ forceL ([(liftS (lsS view k f)).1, (liftS (lsS view k f)).2] ++ eqNL (liftS (PS t f b)) s1 ++
-      eqNL (liftS (lsS view k b)) s2) (KS t f s) (s1 * s2), HoldsW (rhoW g) c := by
+    ∀ c ∈ forceL ([(liftS (lsS view k f)).1, (liftS (lsS view k f)).2] ++ neSg (liftS (PS t f b)) s1 ++
+      neSg (liftS (lsS view k b)) s2) (KS t f s) (s1 * s2), HoldsW (rhoW g) c := by
   refine forceL_sound (s1 * s2) (SgW_KA g t f s) fun hn => ?_
   obtain ⟨h12, h3⟩ := not_holds_append hn
   obtain ⟨h1, h2⟩ := not_holds_append h12
   have e0 := pair_zero (ls_sound hG.hF hG.hO hl hf) h1
-  have sA := eqNL_sem (SgW_P g t f b) s1 h2
-  have sB := eqNL_sem (ls_sound hG.hF hG.hO hl hb) s2 h3
+  have sA := neSg_sem (SgW_P g t f b) s1 h2
+  have sB := neSg_sem (ls_sound hG.hF hG.hO hl hb) s2 h3
   have hz : ¬ Z0 g t f := by
     intro hz
     have h0 : Pp g t f b = 0 := P_of_Z0 hz b
@@ -417,11 +416,11 @@ def cands35 (kind t f x b : Nat) (s1 s2 : Int) (view : Nat) (k : Int) : List (Li
   if kind = 0 then
     [[(Z0L t f).neg, (liftS (PS t f b)).1.neg], [(Z0L t f).neg, (liftS (PS t f b)).2.neg]]
   else if kind = 1 then
-    forceL ([(liftS (PS t f x)).1, (liftS (PS t f x)).2] ++ eqNL (liftS (PS t b f)) s1 ++
-      eqNL (liftS (PS t b x)) s2) (RS t f x) (s1 * s2)
+    forceL ([(liftS (PS t f x)).1, (liftS (PS t f x)).2] ++ neSg (liftS (PS t b f)) s1 ++
+      neSg (liftS (PS t b x)) s2) (RS t f x) (s1 * s2)
   else if kind = 2 then
-    forceL ([(liftS (lsS view k f)).1, (liftS (lsS view k f)).2] ++ eqNL (liftS (PS t f b)) s1 ++
-      eqNL (liftS (lsS view k b)) s2) (KS t f x) (s1 * s2)
+    forceL ([(liftS (lsS view k f)).1, (liftS (lsS view k f)).2] ++ neSg (liftS (PS t f b)) s1 ++
+      neSg (liftS (lsS view k b)) s2) (KS t f x) (s1 * s2)
   else if kind = 3 then [[(false, W.rh t f x true), (false, W.rh t f x false)]]
   else [[(false, W.ka t f x true), (false, W.ka t f x false)]]
 
@@ -484,4 +483,4 @@ theorem FpW_lex {g : Geo} (hG : GeoOK g) {t s view : Nat} {k : Int} (hl : lsOK t
     LexSg (rhoW g) (FpW t f sd view k s) (-Ls g t s f) (sdR sd * Ktie g t f s) :=
   lexS_sound (rhoW_proper g) (rhoW_gateOK g) (ls_sound hG.hF hG.hO hl hf).neg (kSW_sg sd (SgW_KA g t f s))
 
-end Minimality.H16T.SAT
+end Minimality.SignSAT

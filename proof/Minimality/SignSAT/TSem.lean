@@ -1,13 +1,12 @@
 module
-
 public import Minimality.Type16SAT.TCore
-public import Minimality.Type16SAT.Shape
+public import Minimality.SignSAT.Rows
 public import Minimality.SplitLeaf
 
 @[expose] public section
 
 /-!
-# L16T, T2: the real meaning of the tie variables (`rhoW`) and their sign facts
+# The shared SAT bridge, tie rows (1): the real meaning of the tie variables (`rhoW`) and their sign facts
 
 DESIGN sections 2 to 4 and 3 in particular.  For a facet `t` and a difference `f` (index of `Sem.edges`):
 * `wf g t f = N_t x D_f` (the tie view `u_f`), `dplus g t f = |N_t|^2 D_f - <N_t, D_f> N_t = - N_t x wf`
@@ -19,14 +18,15 @@ DESIGN sections 2 to 4 and 3 in particular.  For a facet `t` and a difference `f
 -/
 
 set_option autoImplicit false
-set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+set_option linter.concreteInstances false
+set_option linter.unusedSectionVars false
 open scoped RealInnerProductSpace
 open Classical
-
-open Minimality.SignSAT
-attribute [local instance] Minimality.H16.SAT.shape
-namespace Minimality.H16T.SAT
-open Minimality.H29.SAT Minimality.H16.SAT
+open Minimality Minimality.H21 Minimality.H29.SAT Minimality.H16T.SAT
+namespace Minimality.SignSAT
+variable [Shape] [ShapeOK] [OriTabOK] [TabOK] [LinesOK]
+variable {x : Fin 7 → ℝ³}
 
 /-! ### The vectors and numbers -/
 
@@ -92,7 +92,7 @@ theorem facing_wf (g : Geo) (t s f : Nat) : ⟪g.N s, wf g t f⟫ = -Ls g t s f 
 theorem inner_N_wf (g : Geo) (t f : Nat) : ⟪g.N t, wf g t f⟫ = 0 := by unfold wf; vec_ring
 theorem inner_N_dplus (g : Geo) (t f : Nat) : ⟪g.N t, dplus g t f⟫ = 0 := by unfold dplus; vec_ring
 
-/-- **The master identity** (DESIGN 4.6), for all vectors:
+/-- **The master identity**, for all vectors:
 `det(N,x,y) |N x D|^2 = det(N,x,D) R(y) + R(x) det(N,D,y)`, `R(z) = <N x D, N x z>`. -/
 private theorem master_id (N D x y : ℝ³) :
     det3 N x y * ⟪cross N D, cross N D⟫ =
@@ -368,7 +368,7 @@ def lsAdjChk (t s view : Nat) (k : Int) : Bool :=
     inF t s' && !inF s s' &&
     ((decide (k = 1) && decide (oriv t (EA view) (EB view) s' < 0)) ||
      (decide (k = -1) && decide (0 < oriv t (EA view) (EB view) s'))) &&
-    (List.range 8).any fun f => inF f (EA view) && !inF f (EB view)
+    (List.range Shape.nF).any fun f => inF f (EA view) && !inF f (EB view)
 
 /-- **`LS` for an adjacent pair** (shared edge `view`): `lineS(t,s,x) = k T(view,x)`, `k = CE` of the encoder, for `x < 21`. -/
 private theorem ls_adj_sound {g : Geo} (hF : FacOK g) (hO : OriOK g) {t s view : Nat} {k : Int}
@@ -443,4 +443,4 @@ theorem ls_sound {g : Geo} (hF : FacOK g) (hO : OriOK g) {t s view : Nat} {k : I
   · exact sgW_rho_lift (ls_line_sound g h1 hx)
   · exact sgW_rho_lift (ls_adj_sound hF hO h1 hx)
 
-end Minimality.H16T.SAT
+end Minimality.SignSAT

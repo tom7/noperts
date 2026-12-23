@@ -2,7 +2,8 @@ module
 
 public import MathlibSubset
 public import Minimality.Type21SAT.LexRule
-public import Minimality.Type21SAT.Rule2
+public import Minimality.SignSAT.Rule2
+public import Minimality.Type21SAT.RuleData
 
 @[expose] public section
 
@@ -18,7 +19,7 @@ open Finset
 open Minimality Minimality.H21
 
 open Minimality.SignSAT
-attribute [local instance] Minimality.H21.SAT.shape
+attribute [local instance] Minimality.H21.SAT.shape Minimality.H21.SAT.ruleData
 namespace Minimality.H21.SAT
 open Minimality.H29.SAT
 
@@ -127,8 +128,8 @@ private theorem lex_core {x : Fin 7 → ℝ³} (F : S0xFac 8 S21 x) (hx : Functi
         show (geoF F).x (EB d) = x ⟨EB d, hdB⟩ from geoF_x F ⟨EB d, hdB⟩]
     have zt : ∀ t : Fin 8, (inF t.val (EA d) = true ∧ inF t.val (EB d) = true) → ⟪F.N t, δ⟫ = 0 := by
       intro t ⟨ha, hb⟩
-      rw [hδ', F.inner_sub, F.zero t _ ((mem_S21 t ⟨EA d, hdA⟩).mpr ha),
-        F.zero t _ ((mem_S21 t ⟨EB d, hdB⟩).mpr hb), sub_self]
+      rw [hδ', F.inner_sub, F.zero t _ ((mem_fS t ⟨EA d, hdA⟩).mpr ha),
+        F.zero t _ ((mem_fS t ⟨EB d, hdB⟩).mpr hb), sub_self]
     have hcase : (inF 3 (EA d) = true ∧ inF 3 (EB d) = true) ∨ (inF 7 (EA d) = true ∧ inF 7 (EB d) = true) := by
       simpa [dinDH] using hdin
     have e7 : ⟪F.N 7, δ⟫ = q * ⟪F.N 3, δ⟫ := by rw [h7q, inner_smul_left]; simp

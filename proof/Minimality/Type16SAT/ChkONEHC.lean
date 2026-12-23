@@ -18,7 +18,7 @@ open Finset
 open Minimality Minimality.H21
 
 open Minimality.SignSAT
-attribute [local instance] Minimality.H16.SAT.shape
+attribute [local instance] Minimality.H16.SAT.shape Minimality.H16.SAT.ruleData Minimality.H16.SAT.tieData
 namespace Minimality.H16K.SAT
 open Minimality.H16T.SAT Minimality.H16.SAT Minimality.H29.SAT
 

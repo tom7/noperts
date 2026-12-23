@@ -22,7 +22,7 @@ open Finset
 open Minimality Minimality.H21
 
 open Minimality.SignSAT
-attribute [local instance] Minimality.H16.SAT.shape
+attribute [local instance] Minimality.H16.SAT.shape Minimality.H16.SAT.ruleData Minimality.H16.SAT.tieData
 namespace Minimality.H16K.SAT
 open Minimality.H29.SAT Minimality.H16.SAT Minimality.H16T.SAT
 
@@ -50,7 +50,7 @@ private theorem rowSK2Xc_holds (U C C2 : List LitW) (F : S0xFac 8 V2.fIdx x) (hx
 
 /-- **Top theorem for a type 16 core with two class clauses.** -/
 theorem caseSK2X_of_unsat (chunks : List (List W)) (rows : List (List Nat)) (U C C2 : List LitW)
-    (hA : Minimality.H16.SAT.CoreUnsat rows) (hall : ∀ ch ∈ rows, ∀ n ∈ ch, rowSK2X U C C2 chunks n = true)
+    (hA : Minimality.SignSAT.CoreUnsat rows) (hall : ∀ ch ∈ rows, ∀ n ∈ ch, rowSK2X U C C2 chunks n = true)
     (F : S0xFac 8 V2.fIdx x) (hchir : 0 < det3 (x 0 - x 3) (x 5 - x 3) (x 6 - x 3))
     (hU : ∀ l ∈ U, evalW (rhoW (geoF F)) l = true) (hC : HoldsW (rhoW (geoF F)) C)
     (hC2 : HoldsW (rhoW (geoF F)) C2) : IsRupert (univ.image x) := by

@@ -1,66 +1,82 @@
 module
-
 public import Minimality.SilS0XD
 public import Minimality.Type21SAT.Wit
-public import Minimality.Type08SAT.Shape
-public import Minimality.Type08SAT.Pat
+public import Minimality.SignSAT.Rows
 
 @[expose] public section
 
 /-!
-# L3, part 16: the rule rows (family 17)
+# The shared SAT bridge (5): the data of the rules, and the rule rows (family 17)
+
+`RuleData` and `RuleOK` are the two classes a type has to supply beside `Shape`: the facet sets of its geometric
+statements, the silhouette cycles of the facet patterns, and the checks of both.
 
 A rule row is `(e, pp, mask)` and the clause.  The clause is computed from these (and the `Tp` signature and the
 encoder's cycle, which are read off the clause itself): for each facet `t` the negated state literal of the facing
 `Fe e t`, then `not Tp` (mask of at least two facets) and `fail` (cycle of more than three).  The cycle of the pattern
 is `patCyc pp`; its facts (injective, up/down silhouette, `AltCover` with the encoder's cycle) are checked on lists and
-translated to `ZMod k`.  Soundness is `rule_leaf'` against `not IsRupert`.
+translated to `ZMod k`.  Soundness is in `SignSAT.Rule2`.
 -/
 
 set_option autoImplicit false
 set_option maxRecDepth 100000
+set_option linter.concreteInstances false
+set_option linter.unusedSectionVars false
 open scoped RealInnerProductSpace
-open Classical
-open Finset
-open Minimality Minimality.H21
+open Classical Finset
+open Minimality Minimality.H21 Minimality.H29.SAT
+namespace Minimality.SignSAT
+/-- The data for the rule rows and the witness rows of a type. -/
+class RuleData [Shape] where
+  /-- the vertex sets of the facets, as in the geometric statements about the type -/
+  fS : Fin Shape.nF → Finset (Fin 7)
+  /-- `patCyc p` is the silhouette cycle of the facet pattern `p` (empty if there is none) -/
+  patCyc : List (List Nat)
+export RuleData (fS patCyc)
 
-open Minimality.H29.SAT
+/-- The checks of the data of a type that the rule and witness rows need. -/
+class RuleOK [Shape] [RuleData] : Prop where
+  /-- the facet vertex sets are those of `Shape.faces` -/
+  mem : ∀ (a : Fin Shape.nF) (q : Fin 7), q ∈ fS a ↔ inF a.val q.val = true
+  /-- the facets have points `0..6` only -/
+  pts : ∀ t < Shape.nF, ∀ i ∈ Shape.faces.getD t [], i < 7
+  /-- all sorted triples of facets are in the normal table -/
+  nl : ∀ a < Shape.nF, ∀ b < Shape.nF, ∀ c < Shape.nF, a < b → b < c → hasNl a b c = true
+  /-- a facet is not empty, and no facet lies inside another -/
+  pair : ∀ t0 t1 : Fin Shape.nF, t0 ≠ t1 → (fS t0).Nonempty ∧ ¬ fS t1 ⊆ fS t0
+  /-- every ordered pair of points is separated by a facet -/
+  sep : ∀ i j : Fin 7, j ≠ i → ∃ t : Fin Shape.nF, i ∈ fS t ∧ j ∉ fS t
 
-open Minimality.SignSAT
-attribute [local instance] Minimality.H08.SAT.shape
-namespace Minimality.H08.SAT
+variable [Shape] [ShapeOK] [OriTabOK] [TabOK] [LinesOK] [RuleData] [RuleOK]
+variable {x : Fin 7 → ℝ³}
 
-/-- The vertex sets of the facets `A = 0123, B = 014, C = 0245, D = 136, E = 146, F = 2356, G = 456`. -/
-def f08 : Fin 7 → Finset (Fin 7) :=
-  ![{0, 1, 2, 3}, {0, 1, 4}, {0, 2, 4, 5}, {1, 3, 6}, {1, 4, 6}, {2, 3, 5, 6}, {4, 5, 6}]
-
-/-- The facet vertex sets of the encoder are those of type 08 (`f08`). -/
-theorem mem_S08 : ∀ (a : Fin 7) (q : Fin 7), q ∈ f08 a ↔ inF a.val q.val = true := by decide +kernel
+/-- The facet vertex sets are those of the encoder. -/
+theorem mem_fS (a : Fin Shape.nF) (q : Fin 7) : q ∈ fS a ↔ inF a.val q.val = true := RuleOK.mem a q
 
 /-! ### The real data of a shape -/
 
 /-- Bit `t` of a number as a function on facets. -/
-def bits (n : Nat) : Fin 7 → Bool := fun t => n.testBit t.val
+def bits (n : Nat) : Fin Shape.nF → Bool := fun t => n.testBit t.val
 
 /-- The real data (points, normals) of a shape with facets `F`; the tope variable is left false. -/
-noncomputable def geo0 {x : Fin 7 → ℝ³} (F : S0xFac 7 f08 x) : Geo :=
-  ⟨fun i => x (Fin.ofNat 7 i), fun t => F.N (Fin.ofNat 7 t), fun _ _ _ => false⟩
+noncomputable def geo0 {x : Fin 7 → ℝ³} (F : S0xFac Shape.nF fS x) : Geo :=
+  ⟨fun i => x (Fin.ofNat 7 i), fun t => if h : t < Shape.nF then F.N ⟨t, h⟩ else 0, fun _ _ _ => false⟩
 
 /-- **The real data with the tope variable set to its meaning** `TpSem`. -/
-noncomputable def geoF {x : Fin 7 → ℝ³} (F : S0xFac 7 f08 x) : Geo :=
+noncomputable def geoF {x : Fin 7 → ℝ³} (F : S0xFac Shape.nF fS x) : Geo :=
   { geo0 F with tpv := fun e m s => decide (TpSem F ((geo0 F).vv e) (bits m) (bits s)) }
 
 /-- The views of `geoF` are those of `geo0`. -/
-theorem geoF_vv {x : Fin 7 → ℝ³} (F : S0xFac 7 f08 x) (e : Nat) : (geoF F).vv e = (geo0 F).vv e := rfl
+theorem geoF_vv {x : Fin 7 → ℝ³} (F : S0xFac Shape.nF fS x) (e : Nat) : (geoF F).vv e = (geo0 F).vv e := rfl
 
 /-- The tope variable of `geoF` is `TpSem`. -/
-theorem rho_tpv {x : Fin 7 → ℝ³} (F : S0xFac 7 f08 x) (e m s : Nat) :
+theorem rho_tpv {x : Fin 7 → ℝ³} (F : S0xFac Shape.nF fS x) (e m s : Nat) :
     rho (geoF F) (V.tpv e m s) = decide (TpSem F ((geo0 F).vv e) (bits m) (bits s)) := rfl
 
-theorem geoF_N {x : Fin 7 → ℝ³} (F : S0xFac 7 f08 x) (t : Fin 7) : (geoF F).N t.val = F.N t := by
-  simp only [geoF, geo0]; congr 1; ext; simp [Fin.ofNat]
+theorem geoF_N {x : Fin 7 → ℝ³} (F : S0xFac Shape.nF fS x) (t : Fin Shape.nF) : (geoF F).N t.val = F.N t := by
+  simp [geoF, geo0]
 
-theorem geoF_x {x : Fin 7 → ℝ³} (F : S0xFac 7 f08 x) (i : Fin 7) : (geoF F).x i.val = x i := by
+theorem geoF_x {x : Fin 7 → ℝ³} (F : S0xFac Shape.nF fS x) (i : Fin 7) : (geoF F).x i.val = x i := by
   simp only [geoF, geo0]; congr 1; ext; simp [Fin.ofNat]
 
 /-! ### Entries of normals with sign (`nEnt` of the encoder), three valued -/
@@ -73,12 +89,8 @@ def nEnt3 (a b c : Nat) : S3 :=
   else
     (if a < c then negS (nlOf b a c) else if b < c then nlOf b c a else negS (nlOf c b a))
 
-/-- All 56 sorted triples of facets are in the normal table. -/
-private theorem nl_keys : ∀ a < 7, ∀ b < 7, ∀ c < 7, a < b → b < c → hasNl a b c = true := by
-  decide +kernel
-
 /-- `nEnt3` tells the truth about `det3` of three normals. -/
-theorem nEnt3_sound {g : Geo} (hG : GeoOK g) {a b c : Nat} (ha : a < 7) (hb : b < 7) (hc : c < 7) :
+theorem nEnt3_sound {g : Geo} (hG : GeoOK g) {a b c : Nat} (ha : a < Shape.nF) (hb : b < Shape.nF) (hc : c < Shape.nF) :
     Sg3 (rho g) (nEnt3 a b c) (det3 (g.N a) (g.N b) (g.N c)) := by
   have sw23 : ∀ u v w : ℝ³, det3 u v w = -det3 u w v := fun u v w => by simp only [det3_expand]; ring
   have sw12 : ∀ u v w : ℝ³, det3 u v w = -det3 v u w := fun u v w => by simp only [det3_expand]; ring
@@ -97,22 +109,22 @@ theorem nEnt3_sound {g : Geo} (hG : GeoOK g) {a b c : Nat} (ha : a < 7) (hb : b 
     by_cases p1 : a < b
     · rw [ite_eq_left p1]
       by_cases p2 : b < c
-      · rw [ite_eq_left p2]; exact E.nl a b c (nl_keys a ha b hb c hc p1 p2)
+      · rw [ite_eq_left p2]; exact E.nl a b c (RuleOK.nl a ha b hb c hc p1 p2)
       · rw [ite_eq_right p2]
         have p2' : c < b := by omega
         by_cases p3 : a < c
-        · rw [ite_eq_left p3, sw23]; exact (E.nl a c b (nl_keys a ha c hc b hb p3 p2')).neg
-        · rw [ite_eq_right p3, cyc]; exact E.nl c a b (nl_keys c hc a ha b hb (by omega) p1)
+        · rw [ite_eq_left p3, sw23]; exact (E.nl a c b (RuleOK.nl a ha c hc b hb p3 p2')).neg
+        · rw [ite_eq_right p3, cyc]; exact E.nl c a b (RuleOK.nl c hc a ha b hb (by omega) p1)
     · rw [ite_eq_right p1]
       have p1' : b < a := by omega
       by_cases p3 : a < c
-      · rw [ite_eq_left p3, sw12]; exact (E.nl b a c (nl_keys b hb a ha c hc p1' p3)).neg
+      · rw [ite_eq_left p3, sw12]; exact (E.nl b a c (RuleOK.nl b hb a ha c hc p1' p3)).neg
       · rw [ite_eq_right p3]
         by_cases p2 : b < c
-        · rw [ite_eq_left p2, cyc, cyc]; exact E.nl b c a (nl_keys b hb c hc a ha p2 (by omega))
+        · rw [ite_eq_left p2, cyc, cyc]; exact E.nl b c a (RuleOK.nl b hb c hc a ha p2 (by omega))
         · rw [ite_eq_right p2, show det3 (g.N a) (g.N b) (g.N c) = -det3 (g.N c) (g.N b) (g.N a) by
             simp only [det3_expand]; ring]
-          exact (E.nl c b a (nl_keys c hc b hb a ha (by omega) p1')).neg
+          exact (E.nl c b a (RuleOK.nl c hc b hb a ha (by omega) p1')).neg
 
 /-- The inner product with a cross product is a determinant. -/
 theorem inner_cross_det3' (a b c : ℝ³) : ⟪c, cross a b⟫ = det3 a b c := by
@@ -123,7 +135,7 @@ def Fe (e t : Nat) : S3 :=
   if e < 21 then fup3 t (EA e) (EB e) else nEnt3 (lineOf e).1 (lineOf e).2 t
 
 /-- **The facing has the sign of `⟪N t, vv e⟫`.** -/
-theorem Fe_sound {g : Geo} (hG : GeoOK g) {e t : Nat} (he : e < 30) (ht : t < 7) :
+theorem Fe_sound {g : Geo} (hG : GeoOK g) {e t : Nat} (he : e < nV) (ht : t < Shape.nF) :
     Sg3 (rho g) (Fe e t) ⟪g.N t, g.vv e⟫ := by
   unfold Fe
   by_cases h21 : e < 21
@@ -132,7 +144,7 @@ theorem Fe_sound {g : Geo} (hG : GeoOK g) {e t : Nat} (he : e < 30) (ht : t < 7)
   · rw [ite_eq_right h21]
     have hlm : lineOf e ∈ Shape.lines := by
       unfold lineOf
-      have : e - 21 < Shape.lines.length := by simp [Shape.lines]; omega
+      have : e - 21 < Shape.lines.length := by unfold nV at he; omega
       rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem this]
       exact List.getElem_mem this
     have hb := lines_ok _ hlm
@@ -190,7 +202,7 @@ def cycChk (pp : Nat) (L : List Nat) : Bool :=
   let k := L.length
   decide (3 ≤ k) && L.all (fun v => decide (v < 7)) && decide L.Nodup &&
   (List.range k).all fun i =>
-    (List.range 7).any fun a => (List.range 7).any fun b =>
+    (List.range Shape.nF).any fun a => (List.range Shape.nF).any fun b =>
       pp.testBit a && !pp.testBit b && inF a (cv L i) && inF b (cv L i) &&
       inF a (cv L ((i + 1) % k)) && inF b (cv L ((i + 1) % k)) &&
       (List.range 7).all fun q => q == cv L i || q == cv L ((i + 1) % k) || !inF a q || !inF b q
@@ -211,7 +223,7 @@ theorem cOf_val {k : ℕ} [NeZero k] {L : List Nat} (h7 : ∀ v ∈ L, v < 7) (i
 
 /-- **Cycle facts from the Boolean check**: injective, and an up/down silhouette. -/
 theorem cycFacts {k : ℕ} [NeZero k] {pp : Nat} {L : List Nat} (hk : L.length = k) (h : cycChk pp L = true) :
-    3 ≤ k ∧ Function.Injective (cOf (k := k) L) ∧ S0xCycOK f08 (cOf (k := k) L) (bits pp) := by
+    3 ≤ k ∧ Function.Injective (cOf (k := k) L) ∧ S0xCycOK fS (cOf (k := k) L) (bits pp) := by
   unfold cycChk at h
   simp only [Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true] at h
   obtain ⟨⟨⟨h3, h7⟩, hnd⟩, hall⟩ := h
@@ -239,18 +251,18 @@ theorem cycFacts {k : ℕ} [NeZero k] {pp : Nat} {L : List Nat} (hk : L.length =
     obtain ⟨b, hb, hs⟩ := List.any_eq_true.mp hs
     simp only [Bool.and_eq_true, Bool.not_eq_true', List.all_eq_true, Bool.or_eq_true, beq_iff_eq] at hs
     obtain ⟨⟨⟨⟨⟨⟨pa, pb⟩, a1⟩, b1⟩, a2⟩, b2⟩, hq⟩ := hs
-    have ha8 : a < 7 := List.mem_range.mp ha
-    have hb8 : b < 7 := List.mem_range.mp hb
+    have ha8 : a < Shape.nF := List.mem_range.mp ha
+    have hb8 : b < Shape.nF := List.mem_range.mp hb
     have hv1 : (i + 1).val = (i.val + 1) % k := by
       rw [ZMod.val_add, ZMod.val_one]
     have c0 : (cOf (k := k) L i).val = cv L i.val := cOf_val h7' i
     have c1 : (cOf (k := k) L (i + 1)).val = cv L ((i.val + 1) % k) := by
       rw [cOf_val h7' (i + 1), hv1]
     refine ⟨⟨a, ha8⟩, ⟨b, hb8⟩, pa, by simpa [bits] using pb, ?_, ?_, ?_, ?_, ?_⟩
-    · rw [mem_S08]; simpa [c0] using a1
-    · rw [mem_S08]; simpa [c0] using b1
-    · rw [mem_S08]; simpa [c1] using a2
-    · rw [mem_S08]; simpa [c1] using b2
+    · rw [mem_fS]; simpa [c0] using a1
+    · rw [mem_fS]; simpa [c0] using b1
+    · rw [mem_fS]; simpa [c1] using a2
+    · rw [mem_fS]; simpa [c1] using b2
     · intro q hq0 hq1
       have := hq q.val (List.mem_range.mpr q.isLt)
       have hq0' : q.val ≠ cv L i.val := fun e => hq0 (Fin.ext (by rw [c0]; exact e))
@@ -258,7 +270,7 @@ theorem cycFacts {k : ℕ} [NeZero k] {pp : Nat} {L : List Nat} (hk : L.length =
       rcases this with ((h | h) | h) | h
       · exact absurd h hq0'
       · exact absurd h hq1'
-      · left; rw [mem_S08]; simpa using h
-      · right; rw [mem_S08]; simpa using h
+      · left; rw [mem_fS]; simpa using h
+      · right; rw [mem_fS]; simpa using h
 
-end Minimality.H08.SAT
+end Minimality.SignSAT

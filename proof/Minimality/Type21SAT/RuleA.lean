@@ -1,6 +1,7 @@
 module
 
-public import Minimality.Type21SAT.Rule2
+public import Minimality.SignSAT.Rule2
+public import Minimality.Type21SAT.RuleData
 public import Minimality.Type21SAT.RowA
 
 @[expose] public section
@@ -18,29 +19,9 @@ open Finset
 open Minimality Minimality.H21
 
 open Minimality.SignSAT
-attribute [local instance] Minimality.H21.SAT.shape
+attribute [local instance] Minimality.H21.SAT.shape Minimality.H21.SAT.ruleData
 namespace Minimality.H21.SAT
 open Minimality.H29.SAT
-
-/-- **A rule row that passes the check is true of the real data, if the shape is not Rupert.** -/
-theorem ruleOK_sound {x : Fin 7 → ℝ³} (F : S0xFac 8 S21 x) (hx : Function.Injective x)
-    (hNR : ¬ IsRupert (univ.image x)) (hG : GeoOK (geoF F)) {p : List Nat} {cl : List Lit}
-    (h : ruleOK p cl = true) : Holds (rho (geoF F)) cl := by
-  by_contra hn
-  apply hNR
-  unfold ruleOK at h
-  simp only [Bool.and_eq_true, decide_eq_true_eq] at h
-  obtain ⟨⟨⟨⟨⟨he, hpp, hmask⟩, hsig⟩, hcyc⟩, halt⟩, hcov⟩ := h
-  refine rule_core F hx hG _ _ _ _ _ he hmask hsig hcyc halt ?_
-  intro l hl
-  rw [coversF_eq] at hcov
-  have := List.all_eq_true.mp hcov l hl
-  simp only [Bool.or_eq_true, beq_iff_eq, List.contains_iff_mem] at this
-  rcases this with h0 | h0
-  · subst h0
-    have e : rho (geoF F) V.tru = true := rho_proper _
-    simp [lfalse, evalL, e]
-  · rw [← Bool.not_eq_true]; exact fun he' => hn ⟨l, h0, he'⟩
 
 /-- A packed row is not a rule row, or its rule check passes. -/
 def ruleD (n : Nat) : Bool :=

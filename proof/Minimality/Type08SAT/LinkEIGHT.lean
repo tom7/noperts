@@ -17,13 +17,13 @@ open Finset
 open Minimality Minimality.H21
 
 open Minimality.SignSAT
-attribute [local instance] Minimality.H08.SAT.shape
+attribute [local instance] Minimality.H08.SAT.shape Minimality.H08.SAT.ruleData Minimality.H08.SAT.tieData
 namespace Minimality.H08K.SAT
 
 open Minimality.SAT.Checker Minimality.H08.SAT.Lrat
 
 /-- **The numbered clauses of the core are unsatisfiable**, from the kernel-checked LRAT certificate. -/
-private theorem coreUnsatEIGHT : Minimality.H08.SAT.CoreUnsat rowsEIGHT := by
+private theorem coreUnsatEIGHT : Minimality.SignSAT.CoreUnsat rowsEIGHT := by
   intro ρ hρ
   apply EIGHTunsat ρ
   intro c hc

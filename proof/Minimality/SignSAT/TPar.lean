@@ -1,40 +1,41 @@
 module
-
-public import Minimality.Type08SAT.WitRow
+public import Minimality.SignSAT.WitRow
+public import Minimality.SignSAT.TSem
 public import Minimality.Type21SAT.Geom
 public import Minimality.Type21SAT.Par
 
 @[expose] public section
 
 /-!
-# L16T (copy of L29T piece T5): edge-on facets at a tie view, and the facing exclusions (family 30)
+# The shared SAT bridge, tie rows (4): edge-on facets at a tie view, and the facing exclusions (family 36)
 
 The tie view of `(t, f)` is `u'(eps) = w + eps sigma d` with `w = N_t x D_f` and `d = dpl N_t D_f =
-|N_t|^2 D_f - <N_t, D_f> N_t` (DESIGN 2.1).  The facing of a facet `s` there has the two levels
+|N_t|^2 D_f - <N_t, D_f> N_t`.  The facing of a facet `s` there has the two levels
 `<N_s, w> = - Lf N_t N_s D_f` and `<N_s, d> = Kf N_t N_s D_f` (`Lf` = the encoder's lineS, `Kf` = its `K`).
 
-* Geometry, free of the CNF: both levels zero means `N_s // N_t` (`tie_par`); a facet of type 08 parallel to
+* Geometry, free of the CNF: both levels zero means `N_s // N_t` (`tie_par`); a facet parallel to
   another one is antiparallel (`antipar_neg`), vertex disjoint from it (`antipar_disjoint`), and unique
-  (`at_most_one_antipar`); together `zero_facet_antipar` (what the tie rule, T6, needs for its facet `zi`).
-  The vertex-disjoint pairs of type 08 are AG, BC, DF, DH (`disjPairs`, `antipar_pairs`, `zero_facet_pair`).
-* Family 30 (DESIGN 4.7): `t36a_geom`, `t36b_geom` (off Z0), then `fam36a_sound`, `fam36b_sound`, `fam36_sound`
+  (`at_most_one_antipar`); together `zero_facet_antipar` (what the tie rule needs for its facet `zi`).
+* Family 36: `t36a_geom`, `t36b_geom` (off Z0), then `fam36a_sound`, `fam36b_sound`, `fam36_sound`
   against explicit lex sign hypotheses `Lex2Sg` on the two literals of `Fp(s)`, with the KA real `k` given by
-  `KAsem` (`k = 1` under Z0, `k = Kf` off Z0; the convention of TIE-REVIEW 1.4 / DESIGN 3).  The glue to `rhoW`
-  is to prove `Lex2Sg (evalW (rhoW g) (Fp s).1) (evalW (rhoW g) (Fp s).2) (-Lf ..) (sigma * k)` (T4's lexS_sound).
+  `KAsem` (`k = 1` under Z0, `k = Kf` off Z0).  The glue to `rhoW`
+  is to prove `Lex2Sg (evalW (rhoW g) (Fp s).1) (evalW (rhoW g) (Fp s).2) (-Lf ..) (sigma * k)`.
 -/
 
 set_option autoImplicit false
+set_option maxRecDepth 100000
+set_option linter.concreteInstances false
+set_option linter.unusedSectionVars false
 open scoped RealInnerProductSpace
 open Finset
-open Minimality Minimality.H21 Minimality.H29.SAT Minimality.H08.SAT
-
-open Minimality.SignSAT
-attribute [local instance] Minimality.H08.SAT.shape
-namespace Minimality.H08T.SAT
+open Minimality Minimality.H21 Minimality.H29.SAT Minimality.H16T.SAT
+namespace Minimality.SignSAT
+variable [Shape] [ShapeOK] [OriTabOK] [TabOK] [LinesOK] [RuleData] [RuleOK]
+variable {x : Fin 7 → ℝ³}
 
 /-! ### The vectors of the tie view -/
 
-/-- The plane direction of the tie view: `d_+ = |n|^2 D - <n, D> n` (DESIGN 2.1, `= - n x (n x D)`). -/
+/-- The plane direction of the tie view: `d_+ = |n|^2 D - <n, D> n` (`= - n x (n x D)`). -/
 noncomputable def dpl (n D : ℝ³) : ℝ³ := ⟪n, n⟫ • D - ⟪n, D⟫ • n
 
 /-- The encoder's line functional `L(s, x) = det3 (N_t, N_s, D_x)` (lineS). -/
@@ -89,39 +90,38 @@ private theorem tie_par {n D a : ℝ³} (hZ : cross n D ≠ 0) (h1 : Lf n a D = 
   par_of_perp2 (ne_of_cross_ne hZ) hZ (dpl_ne hZ) (inner_n_cross n D) (inner_n_dpl n D) (inner_cross_dpl n D)
     (by rw [inner_cross_eq_Lf, h1, neg_zero]) (by rw [inner_dpl_eq_Kf, h2])
 
-/-! ### Parallel facets of type 08 -/
+/-! ### Parallel facets -/
 
-variable {x : Fin 7 → ℝ³}
-
-/-- The normal of a facet of type 08 is not zero. -/
-private theorem N_ne16 (F : S0xFac 7 f08 x) (t : Fin 7) : F.N t ≠ 0 := by
-  have key : ∀ t : Fin 7, ∃ j i : Fin 7, j ∈ f08 t ∧ i ∉ f08 t := by decide +kernel
-  obtain ⟨j, i, hj, hi⟩ := key t
+/-- The normal of a facet is not zero. -/
+theorem normal_ne (F : S0xFac Shape.nF fS x) (t : Fin Shape.nF) : F.N t ≠ 0 := by
+  obtain ⟨j, hj7, i, hi7, hj, hi⟩ := ShapeOK.nn t.val t.isLt
+  have hj := (mem_fS t ⟨j, hj7⟩).mpr hj
+  have hi := mt (mem_fS t ⟨i, hi7⟩).mp (by simp [hi])
   intro h0
-  have h1 := F.hN t (x i) (x j)
+  have h1 := F.hN t (x ⟨i, hi7⟩) (x ⟨j, hj7⟩)
   rw [h0] at h1
   simp only [inner_zero_left] at h1
-  have := F.zero t j hj
-  have := F.neg t i hi
+  have := F.zero t _ hj
+  have := F.neg t _ hi
   linarith
 
-theorem nn16 (F : S0xFac 7 f08 x) (t : Fin 7) : 0 < ⟪F.N t, F.N t⟫ := real_inner_self_pos.2 (N_ne16 F t)
+theorem normal_sq_pos (F : S0xFac Shape.nF fS x) (t : Fin Shape.nF) : 0 < ⟪F.N t, F.N t⟫ := real_inner_self_pos.2 (normal_ne F t)
 
 /-- **antipar_neg**: two distinct facets with `N_s = r N_t` have `r < 0`. -/
-private theorem antipar_neg (F : S0xFac 7 f08 x) {t s : Fin 7} {r : ℝ} (hne : t ≠ s)
+theorem antipar_neg (F : S0xFac Shape.nF fS x) {t s : Fin Shape.nF} {r : ℝ} (hne : t ≠ s)
     (hN : F.N s = r • F.N t) : r < 0 := by
-  obtain ⟨hS, hsub⟩ := facet_pair t s hne
-  have h := neg_of_parallel F hN (nn16 F t).ne' (nn16 F s).ne' hS hsub
+  obtain ⟨hS, hsub⟩ := RuleOK.pair t s hne
+  have h := neg_of_parallel F hN (normal_sq_pos F t).ne' (normal_sq_pos F s).ne' hS hsub
   rw [hN, inner_smul_left] at h
   simp only [conj_trivial] at h
-  have hp := nn16 F t
+  have hp := normal_sq_pos F t
   by_contra hc
   nlinarith [mul_nonneg (not_lt.mp hc) hp.le]
 
 /-- **antipar_disjoint**: two distinct facets with proportional normals share no vertex. -/
-private theorem antipar_disjoint (F : S0xFac 7 f08 x) {t s : Fin 7} {r : ℝ} (hne : t ≠ s)
-    (hN : F.N s = r • F.N t) (v : Fin 7) (hvt : v ∈ f08 t) (hvs : v ∈ f08 s) : False := by
-  apply (facet_pair s t (Ne.symm hne)).2
+theorem antipar_disjoint (F : S0xFac Shape.nF fS x) {t s : Fin Shape.nF} {r : ℝ} (hne : t ≠ s)
+    (hN : F.N s = r • F.N t) (v : Fin 7) (hvt : v ∈ fS t) (hvs : v ∈ fS s) : False := by
+  apply (RuleOK.pair s t (Ne.symm hne)).2
   intro q hq
   by_contra hqs
   have e1 := F.hN s (x q) (x v)
@@ -132,31 +132,31 @@ private theorem antipar_disjoint (F : S0xFac 7 f08 x) {t s : Fin 7} {r : ℝ} (h
   linarith
 
 /-- **at_most_one_antipar**: a facet has at most one parallel partner. -/
-private theorem at_most_one_antipar (F : S0xFac 7 f08 x) {t s s2 : Fin 7} {r r2 : ℝ} (h1 : t ≠ s) (h2 : t ≠ s2)
+theorem at_most_one_antipar (F : S0xFac Shape.nF fS x) {t s s2 : Fin Shape.nF} {r r2 : ℝ} (h1 : t ≠ s) (h2 : t ≠ s2)
     (h3 : s ≠ s2) (hN1 : F.N s = r • F.N t) (hN2 : F.N s2 = r2 • F.N t) : False := by
   have hr := antipar_neg F h1 hN1
   have hr2 := antipar_neg F h2 hN2
   have hc : 0 < r2 / r := div_pos_of_neg_of_neg hr2 hr
   have hN : F.N s2 = (r2 / r) • F.N s := by
     rw [hN1, hN2, smul_smul, div_mul_cancel₀ _ hr.ne]
-  obtain ⟨hS, hsub⟩ := facet_pair s s2 h3
+  obtain ⟨hS, hsub⟩ := RuleOK.pair s s2 h3
   exact no_same_dir F hc hN hS hsub
 
-/-- **The zero facet of a tie view** (DESIGN 2.2, for T6's `tie_hfac`): off Z0, a facet `s != t` with both levels
+/-- **The zero facet of a tie view** (for `tie_hfac`): off Z0, a facet `s != t` with both levels
 zero is antiparallel to `t`. -/
-theorem zero_facet_antipar (F : S0xFac 7 f08 x) {t s : Fin 7} {D : ℝ³} (hZ : cross (F.N t) D ≠ 0)
+theorem zero_facet_antipar (F : S0xFac Shape.nF fS x) {t s : Fin Shape.nF} {D : ℝ³} (hZ : cross (F.N t) D ≠ 0)
     (hne : t ≠ s) (h1 : Lf (F.N t) (F.N s) D = 0) (h2 : Kf (F.N t) (F.N s) D = 0) :
     ∃ r : ℝ, r < 0 ∧ F.N s = r • F.N t := by
   obtain ⟨r, hr⟩ := tie_par hZ h1 h2
   exact ⟨r, antipar_neg F hne hr, hr⟩
 
-/-! ### The vertex-disjoint facet pairs of type 08: AG, BC, DF, DH -/
+/-! ### Facet pairs without a common vertex -/
 
 /-! ### Family 36, geometric core (off Z0) -/
 
 /-- (a): a facet `s != t` with a vertex of `t` is not edge-on at the tie view. -/
-private theorem t36a_geom (F : S0xFac 7 f08 x) {t s : Fin 7} {D : ℝ³} (hZ : cross (F.N t) D ≠ 0)
-    (hne : t ≠ s) (hv : ∃ v : Fin 7, v ∈ f08 t ∧ v ∈ f08 s) :
+theorem t36a_geom (F : S0xFac Shape.nF fS x) {t s : Fin Shape.nF} {D : ℝ³} (hZ : cross (F.N t) D ≠ 0)
+    (hne : t ≠ s) (hv : ∃ v : Fin 7, v ∈ fS t ∧ v ∈ fS s) :
     ¬ (Lf (F.N t) (F.N s) D = 0 ∧ Kf (F.N t) (F.N s) D = 0) := by
   rintro ⟨h1, h2⟩
   obtain ⟨r, -, hr⟩ := zero_facet_antipar F hZ hne h1 h2
@@ -164,7 +164,7 @@ private theorem t36a_geom (F : S0xFac 7 f08 x) {t s : Fin 7} {D : ℝ³} (hZ : c
   exact antipar_disjoint F hne hr v hvt hvs
 
 /-- (b): two distinct facets `s, s2`, both `!= t`, are not both edge-on at the tie view. -/
-private theorem t36b_geom (F : S0xFac 7 f08 x) {t s s2 : Fin 7} {D : ℝ³} (hZ : cross (F.N t) D ≠ 0)
+theorem t36b_geom (F : S0xFac Shape.nF fS x) {t s s2 : Fin Shape.nF} {D : ℝ³} (hZ : cross (F.N t) D ≠ 0)
     (h1 : t ≠ s) (h2 : t ≠ s2) (h3 : s ≠ s2) :
     ¬ ((Lf (F.N t) (F.N s) D = 0 ∧ Kf (F.N t) (F.N s) D = 0) ∧
        (Lf (F.N t) (F.N s2) D = 0 ∧ Kf (F.N t) (F.N s2) D = 0)) := by
@@ -173,7 +173,7 @@ private theorem t36b_geom (F : S0xFac 7 f08 x) {t s s2 : Fin 7} {D : ℝ³} (hZ 
   obtain ⟨r2, hr2⟩ := tie_par hZ b1 b2
   exact at_most_one_antipar F h1 h2 h3 hr hr2
 
-/-! ### Family 30 against lex signs -/
+/-! ### Family 36 against lex signs -/
 
 /-- The two literals `(p, q)` of a two-level lex sign say exactly "`(a, b)` lex positive", "lex negative". -/
 def Lex2Sg (bp bq : Bool) (a b : ℝ) : Prop :=
@@ -190,7 +190,7 @@ private theorem lex2_nz {bp bq : Bool} {a b : ℝ} (h : Lex2Sg bp bq a b) (hnz :
     · exact Or.inl (h.1.2 (Or.inr ⟨ha, hb⟩))
   · exact Or.inl (h.1.2 (Or.inl ha))
 
-/-- The KA real of `(t, f, s)` (DESIGN 3, TIE-REVIEW 1.4): `1` under Z0 (`n x D = 0`), `K` off Z0. -/
+/-- The KA real of `(t, f, s)`: `1` under Z0 (`n x D = 0`), `K` off Z0. -/
 def KAsem (n a D : ℝ³) (k : ℝ) : Prop := (cross n D = 0 → k = 1) ∧ (cross n D ≠ 0 → k = Kf n a D)
 
 /-- The pair of levels of `Fp(s)` is `(0, 0)` only off Z0 with both levels of the facing zero. -/
@@ -202,17 +202,17 @@ private theorem fp_zero {n a D : ℝ³} {σ k : ℝ} (hσ : σ = 1 ∨ σ = -1) 
   · have := hk.1 hZ; rw [hk0] at this; norm_num at this
   · exact ⟨hZ, by linarith [h.1], by rw [← hk.2 hZ, hk0]⟩
 
-/-- **Schema 30 (a), real form.**  `s != t` with a vertex of `t`: one literal of `Fp(s)` is true. -/
-private theorem fam36a_core (F : S0xFac 7 f08 x) {t s : Fin 7} {D : ℝ³} {σ k : ℝ} {bp bq : Bool}
-    (hσ : σ = 1 ∨ σ = -1) (hne : t ≠ s) (hv : ∃ v : Fin 7, v ∈ f08 t ∧ v ∈ f08 s)
+/-- **Schema nV (a), real form.**  `s != t` with a vertex of `t`: one literal of `Fp(s)` is true. -/
+theorem fam36a_core (F : S0xFac Shape.nF fS x) {t s : Fin Shape.nF} {D : ℝ³} {σ k : ℝ} {bp bq : Bool}
+    (hσ : σ = 1 ∨ σ = -1) (hne : t ≠ s) (hv : ∃ v : Fin 7, v ∈ fS t ∧ v ∈ fS s)
     (hk : KAsem (F.N t) (F.N s) D k) (hs : Lex2Sg bp bq (-Lf (F.N t) (F.N s) D) (σ * k)) :
     bp = true ∨ bq = true := by
   refine lex2_nz hs fun h => ?_
   obtain ⟨hZ, h1, h2⟩ := fp_zero hσ hk h
   exact t36a_geom F hZ hne hv ⟨h1, h2⟩
 
-/-- **Schema 30 (b), real form.**  Distinct `s, s2`, both `!= t`: one of the four literals is true. -/
-private theorem fam36b_core (F : S0xFac 7 f08 x) {t s s2 : Fin 7} {D : ℝ³} {σ k k2 : ℝ}
+/-- **Schema nV (b), real form.**  Distinct `s, s2`, both `!= t`: one of the four literals is true. -/
+theorem fam36b_core (F : S0xFac Shape.nF fS x) {t s s2 : Fin Shape.nF} {D : ℝ³} {σ k k2 : ℝ}
     {bp bq bp2 bq2 : Bool} (hσ : σ = 1 ∨ σ = -1) (h1 : t ≠ s) (h2 : t ≠ s2) (h3 : s ≠ s2)
     (hk : KAsem (F.N t) (F.N s) D k) (hk2 : KAsem (F.N t) (F.N s2) D k2)
     (hs : Lex2Sg bp bq (-Lf (F.N t) (F.N s) D) (σ * k))
@@ -230,39 +230,39 @@ private theorem fam36b_core (F : S0xFac 7 f08 x) {t s s2 : Fin 7} {D : ℝ³} {�
     · exact Or.inl h
     · exact Or.inr (Or.inl h)
 
-/-! ### Family 30 rows: tag check and soundness on the real data `geoF F` -/
+/-! ### Family 36 rows: tag check and soundness on the real data `geoF F` -/
 
 /-- Facets `t` and `s` (encoder indices) share a vertex. -/
 def shareV (t s : Nat) : Bool := (List.range 7).any fun i => inF t i && inF s i
 
-/-- The parameter check of a family 30 row `30 t f sd kind s s2` (FORMAT.md).  Kind 0: `s != t` shares a vertex
+/-- The parameter check of a family 36 row `nV t f sd kind s s2` (FORMAT.md).  Kind 0: `s != t` shares a vertex
 with `t`.  Kind 1: `t, s, s2` distinct (the encoder emits only facets disjoint from `t`; not needed). -/
 def p36OK (t kind s s2 : Nat) : Bool :=
-  decide (t < 7 ∧ s < 7 ∧ s ≠ t) &&
-  ((kind == 0 && shareV t s) || (kind == 1 && decide (s2 < 7 ∧ s2 ≠ t ∧ s2 ≠ s)))
+  decide (t < Shape.nF ∧ s < Shape.nF ∧ s ≠ t) &&
+  ((kind == 0 && shareV t s) || (kind == 1 && decide (s2 < Shape.nF ∧ s2 ≠ t ∧ s2 ≠ s)))
 
-/-- The clause of a family 30 row from the two literal values `fp r = (Fp(r).p, Fp(r).q)`. -/
+/-- The clause of a family 36 row from the two literal values `fp r = (Fp(r).p, Fp(r).q)`. -/
 def cl36 (kind s s2 : Nat) (fp : Nat → Bool × Bool) : Bool :=
   (fp s).1 || (fp s).2 || (kind == 1 && ((fp s2).1 || (fp s2).2))
 
-private theorem shareV_sound {t s : Nat} (ht : t < 7) (hs : s < 7) (h : shareV t s = true) :
-    ∃ v : Fin 7, v ∈ f08 ⟨t, ht⟩ ∧ v ∈ f08 ⟨s, hs⟩ := by
+theorem shareV_sound {t s : Nat} (ht : t < Shape.nF) (hs : s < Shape.nF) (h : shareV t s = true) :
+    ∃ v : Fin 7, v ∈ fS ⟨t, ht⟩ ∧ v ∈ fS ⟨s, hs⟩ := by
   simp only [shareV, List.any_eq_true, List.mem_range, Bool.and_eq_true] at h
   obtain ⟨i, hi, h1, h2⟩ := h
-  exact ⟨⟨i, hi⟩, (mem_S08 ⟨t, ht⟩ ⟨i, hi⟩).mpr h1, (mem_S08 ⟨s, hs⟩ ⟨i, hi⟩).mpr h2⟩
+  exact ⟨⟨i, hi⟩, (mem_fS ⟨t, ht⟩ ⟨i, hi⟩).mpr h1, (mem_fS ⟨s, hs⟩ ⟨i, hi⟩).mpr h2⟩
 
-/-- **Soundness of family 30 (a and b)** on the real data `g = geoF F`, at the tie leaf `(t, f, sd)` with the side
+/-- **Soundness of family 36 (a and b)** on the real data `g = geoF F`, at the tie leaf `(t, f, sd)` with the side
 `σ = ±1`.  Hypothesis `hfp`: for every facet `r != t`, the two literal values `fp r` are the lex sign of
-`(-L(r, f), σ k)` with the KA real `k` of DESIGN 3 (this is what `rhoW` and T4's lexS_sound must give). -/
-theorem fam36_sound (F : S0xFac 7 f08 x) {t f kind s s2 : Nat} {σ : ℝ} (hσ : σ = 1 ∨ σ = -1)
+`(-L(r, f), σ k)` with the KA real `k` (this is what `rhoW` and `lexS_sound` must give). -/
+theorem fam36_sound (F : S0xFac Shape.nF fS x) {t f kind s s2 : Nat} {σ : ℝ} (hσ : σ = 1 ∨ σ = -1)
     (hok : p36OK t kind s s2 = true) (fp : Nat → Bool × Bool)
-    (hfp : ∀ r, r < 7 → r ≠ t → ∃ k : ℝ, KAsem ((geoF F).N t) ((geoF F).N r) ((geoF F).dv f) k ∧
+    (hfp : ∀ r, r < Shape.nF → r ≠ t → ∃ k : ℝ, KAsem ((geoF F).N t) ((geoF F).N r) ((geoF F).dv f) k ∧
       Lex2Sg (fp r).1 (fp r).2 (-Lf ((geoF F).N t) ((geoF F).N r) ((geoF F).dv f)) (σ * k)) :
     cl36 kind s s2 fp = true := by
   simp only [p36OK, Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq, beq_iff_eq] at hok
   obtain ⟨⟨ht, hs, hst⟩, hk⟩ := hok
-  have eN : ∀ r (hr : r < 7), (geoF F).N r = F.N ⟨r, hr⟩ := fun r hr => geoF_N F ⟨r, hr⟩
-  have fne : ∀ {a b : Nat} (ha : a < 7) (hb : b < 7), a ≠ b → (⟨a, ha⟩ : Fin 7) ≠ ⟨b, hb⟩ :=
+  have eN : ∀ r (hr : r < Shape.nF), (geoF F).N r = F.N ⟨r, hr⟩ := fun r hr => geoF_N F ⟨r, hr⟩
+  have fne : ∀ {a b : Nat} (ha : a < Shape.nF) (hb : b < Shape.nF), a ≠ b → (⟨a, ha⟩ : Fin Shape.nF) ≠ ⟨b, hb⟩ :=
     fun ha hb h e => h (congrArg Fin.val e)
   obtain ⟨k, hkS, hlS⟩ := hfp s hs hst
   rw [eN t ht, eN s hs] at hkS hlS
@@ -282,6 +282,4 @@ theorem fam36_sound (F : S0xFac 7 f08 x) {t f kind s s2 : Nat} {σ : ℝ} (hσ :
 
 /-! ### For T6: the tie view at the real data -/
 
-end Minimality.H08T.SAT
-
-end
+end Minimality.SignSAT

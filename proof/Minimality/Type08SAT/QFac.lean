@@ -1,6 +1,7 @@
 module
 
-public import Minimality.Type08SAT.SSplit
+public import Minimality.SignSAT.SSplit
+public import Minimality.Type08SAT.RuleData
 
 @[expose] public section
 
@@ -17,9 +18,9 @@ set_option autoImplicit false
 open scoped RealInnerProductSpace
 
 open Minimality.SignSAT
-attribute [local instance] Minimality.H08.SAT.shape
-namespace Minimality.H08T.SAT
-open Minimality Minimality.H21 Minimality.H29.SAT Minimality.H16T.SAT Minimality.H08.SAT
+attribute [local instance] Minimality.H08.SAT.shape Minimality.H08.SAT.ruleData Minimality.H08.SAT.tieData
+namespace Minimality.H08.SAT
+open Minimality Minimality.H21 Minimality.H29.SAT Minimality.H16T.SAT
 
 /-- The sign of `det3 (d e1) (d e2) (N A)` for two edges of facet `A`. -/
 def kapS (A e1 e2 : Nat) : S3 := if oppSides A e1 e2 then atomS (V.kv A e1 e2) else cS (Aconst A e1 e2)
@@ -88,4 +89,4 @@ theorem chk45_sound {g : Geo} (hG : GeoOK g) {kind key e1 e2 A : Nat} {cl : List
       (facU_sound hG hA hv))) (SgW_zero hP) (SgW_zero hP) ?_
   rw [Qv]; ring
 
-end Minimality.H08T.SAT
+end Minimality.H08.SAT

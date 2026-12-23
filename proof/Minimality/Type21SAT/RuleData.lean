@@ -1,19 +1,31 @@
 module
 
-public import MathlibSubset
+public import Minimality.SignSAT.Rule
 public import Minimality.Type21SAT.Shape
 
 @[expose] public section
 
-/-! Silhouette cycles of the 256 patterns (ST/core/w/t.map PAT lines; untrusted, checked in B3Rule). -/
+/-!
+# Type 21: the data for the rule and witness rows of the shared bridge (`Minimality.SignSAT`)
 
-open Minimality.SignSAT
+* `ruleData`: the facet sets and the silhouette cycles of the 256 facet patterns;
+* the checks of the data, by the kernel.
+
+The instances are local, as `shape` is: the other files of the type switch them on.
+-/
+
+set_option autoImplicit false
+set_option maxRecDepth 100000
+open Minimality Minimality.H21 Minimality.H29.SAT Minimality.SignSAT
 attribute [local instance] Minimality.H21.SAT.shape
 namespace Minimality.H21.SAT
-open Minimality.H29.SAT
 
-/-- `patCyc p` = the cycle of pattern `p` (empty if none). -/
-def patCyc : List (List Nat) := [
+/-- The facet vertex sets of type 21. -/
+def S21 : Fin 8 → Finset (Fin 7) :=
+  ![{0, 1, 4}, {0, 1, 5}, {0, 2, 5, 6}, {0, 4, 6}, {1, 3, 4}, {1, 3, 5}, {2, 3, 4, 6}, {2, 3, 5}]
+
+/-- `patterns.getD p []` is the cycle of the pattern `p` (empty if there is none).  The checks of the rules test it. -/
+def patterns : List (List Nat) := [
   [],
   [0, 1, 4],
   [0, 1, 5],
@@ -270,5 +282,10 @@ def patCyc : List (List Nat) := [
   [0, 1, 5],
   [0, 1, 4],
   []]
+
+/-- The facet sets and the cycles. -/
+local instance ruleData : RuleData := ⟨S21, patterns⟩
+instance : RuleOK :=
+  ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
 
 end Minimality.H21.SAT

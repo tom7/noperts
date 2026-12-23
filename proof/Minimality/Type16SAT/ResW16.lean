@@ -1,7 +1,8 @@
 module
 
 public import Minimality.Type16SAT.PLSlide16
-public import Minimality.Type16SAT.SSplit
+public import Minimality.SignSAT.SSplit
+public import Minimality.Type16SAT.RuleData
 
 @[expose] public section
 
@@ -30,7 +31,7 @@ open scoped RealInnerProductSpace
 open Finset
 
 open Minimality.SignSAT
-attribute [local instance] Minimality.H16.SAT.shape
+attribute [local instance] Minimality.H16.SAT.shape Minimality.H16.SAT.ruleData Minimality.H16.SAT.tieData
 namespace Minimality.NF16
 
 variable {x : Fin 7 → ℝ³}
@@ -60,7 +61,7 @@ private theorem res_det (E₁ E₂ E₃ : ℝ³) (A B l : Fin 3 → ℝ) (ς : �
       (ς • nfV E₁ E₂ E₃ (l 0) (l 1) (l 2)) = ς * (resDet A B l * det3 E₁ E₂ E₃) := by
   have hs : ∀ (a b c : ℝ³) (s : ℝ), det3 a b (s • c) = s * det3 a b c := fun a b c s => by
     simp only [det3, real_inner_smul_right]
-  rw [H16T.SAT.split_det3, hs, det3_nfV]; rfl
+  rw [Minimality.SignSAT.split_det3, hs, det3_nfV]; rfl
 
 private theorem res_inner (E₁ E₂ E₃ : ℝ³) (e12 : ⟪E₁, E₂⟫ = 0) (e13 : ⟪E₁, E₃⟫ = 0) (e23 : ⟪E₂, E₃⟫ = 0)
     (A l : Fin 3 → ℝ) (ς : ℝ) :
@@ -138,7 +139,7 @@ theorem isRupert_res_split (N : NF16 x) (F : H21.S0xFac 8 Minimality.V2.fIdx x)
           (resY N.a N.b N.p A1 - resY N.a N.b N.p A0) l)) *
           (ς * det3 N.E₁ N.E₂ N.E₃) ^ 2 := by ring
     rw [e]; exact mul_pos this hsq
-  obtain ⟨w', hw', hfree⟩ := Minimality.Split.split_core hk x N.inj (H16T.SAT.noBetween16 F) lab
+  obtain ⟨w', hw', hfree⟩ := Minimality.Split.split_core hk x N.inj (Minimality.SignSAT.noBetween_fS F) lab
     (fun i j h => hinj i j h) w hrimN
     ai ci _ hca hca1 hrowsN
   exact Minimality.Split.FreeAt.isRupert hw' hfree

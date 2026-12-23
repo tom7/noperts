@@ -11,7 +11,7 @@ set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 open Minimality.SAT.Checker
 open Minimality.SignSAT
-attribute [local instance] Minimality.H08.SAT.shape
+attribute [local instance] Minimality.H08.SAT.shape Minimality.H08.SAT.ruleData Minimality.H08.SAT.tieData
 namespace Minimality.H08.SAT.Lrat
 /-- The clauses of core EIGHT: the literal codes of its rows. -/
 noncomputable def EIGHTCnf : List Cl := Minimality.H08K.SAT.rowsEIGHT.flatMap fun ch => ch.map fun n => (Minimality.SATRow.decRow n).2.2

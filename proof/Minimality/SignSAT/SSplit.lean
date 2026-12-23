@@ -1,13 +1,12 @@
 module
-
-public import Minimality.Type16SAT.TRule
-public import Minimality.Type16SAT.TLink
+public import Minimality.SignSAT.TRule
+public import Minimality.SignSAT.TLink
 import Mathlib.Data.List.GetD
 
 @[expose] public section
 
 /-!
-# Type 16 (J5): the split families 40 to 44 (ST16 18.3, 18.8; FORMAT16.md of L16/T0)
+# The shared SAT bridge, tie rows (6): the split families 40 to 44
 
 The split flag `sf kind view f sd cyc` means "no split certificate" (`rhoW_sf`, TSem: `SplitCert` = `SplitRows` at the menu
 view `vv view` for kind 0, `LexRows` at the tie view `(wf t f, sdR sd * dplus t f)`, `t = view`, for kind 1, with
@@ -21,7 +20,7 @@ view `vv view` for kind 0, `LexRows` at the tie view `(wf t f, sdR sd * dplus t 
   conjunct is `hfac` of `Split.split_lex2_rupert`) and `split_lex2_rupert`.
   In both, the cycle `cyc` of the flag is checked by `cycChk pp cyc` itself (orientation free, every rotation and reflection
   of the pattern's cycle passes), so a flag created for the reversed cycle (5 of the 28 core rows) needs no reindexing:
-  `cycFacts` gives the cycle facts for `cOf cyc` directly.  `NoBetween` by `noBetween_of_fac` and `decide` on `V2.fIdx`.
+  `cycFacts` gives the cycle facts for `cOf cyc` directly.  `NoBetween` by `noBetween_of_fac` and `decide` on `fS`.
 * **41** (certificate, tag `41 sfv kind key side a cc sig : cyc`): the clause covers `-sf` and the negated row literals
   `certRows` recomputed as in `splitFail` (split9.inc): for `i != a`, `j in {i, i+1}`, `j != cc` the literal
   `p` (sig = +1) or `q` (sig = -1) of `mul3(depth(c_j, c_cc), Delta_i)`.  `certOK`; `certOK_sound` (any shape with `GeoOK`):
@@ -34,15 +33,15 @@ view `vv view` for kind 0, `LexRows` at the tie view `(wf t f, sdR sd * dplus t 
 -/
 
 set_option autoImplicit false
-set_option maxHeartbeats 0
 set_option maxRecDepth 100000
+set_option linter.concreteInstances false
+set_option linter.unusedSectionVars false
 open scoped RealInnerProductSpace
 open Finset
-
-open Minimality.SignSAT
-attribute [local instance] Minimality.H16.SAT.shape
-namespace Minimality.H16T.SAT
-open Minimality Minimality.H21 Minimality.H29.SAT Minimality.H16.SAT
+open Minimality Minimality.H21 Minimality.H29.SAT Minimality.H16T.SAT
+namespace Minimality.SignSAT
+variable [Shape] [ShapeOK] [OriTabOK] [TabOK] [LinesOK] [RuleData] [RuleOK] [TieData] [TieOK]
+variable {x : Fin 7 → ℝ³}
 
 /-! ### Generic facts -/
 
@@ -50,11 +49,8 @@ open Minimality Minimality.H21 Minimality.H29.SAT Minimality.H16.SAT
 theorem split_det3 (a b c : ℝ³) : Minimality.Split.det3 a b c = det3 a b c := by
   rw [Minimality.Split.det3_eq_inner_cross]; rfl
 
-/-- Every two points of type 16 are separated by a facet (the `NoBetween` side condition). -/
-private theorem fIdx_sep : ∀ i j : Fin 7, j ≠ i → ∃ T : Fin 8, i ∈ V2.fIdx T ∧ j ∉ V2.fIdx T := by decide
-
-theorem noBetween16 {x : Fin 7 → ℝ³} (F : S0xFac 8 V2.fIdx x) : Minimality.Split.NoBetween x :=
-  Minimality.Split.noBetween_of_fac F fIdx_sep
+theorem noBetween_fS {x : Fin 7 → ℝ³} (F : S0xFac Shape.nF fS x) : Minimality.Split.NoBetween x :=
+  Minimality.Split.noBetween_of_fac F RuleOK.sep
 
 /-- Entries of a checked cycle are points. -/
 private theorem cycChk_lt7 {pp : Nat} {L : List Nat} (h : cycChk pp L = true) : ∀ v ∈ L, v < 7 := by
@@ -63,7 +59,7 @@ private theorem cycChk_lt7 {pp : Nat} {L : List Nat} (h : cycChk pp L = true) : 
   exact fun v hv => h.1.1.2 v hv
 
 /-- The vertex cycle of a flag is the cycle map of `cOf`. -/
-private theorem cycX_geoF {x : Fin 7 → ℝ³} (F : S0xFac 8 V2.fIdx x) {cyc : List Nat} [NeZero cyc.length]
+theorem cycX_geoF {x : Fin 7 → ℝ³} (F : S0xFac Shape.nF fS x) {cyc : List Nat} [NeZero cyc.length]
     (h7 : ∀ v ∈ cyc, v < 7) : cycX (geoF F) cyc = fun i => x (cOf (k := cyc.length) cyc i) := by
   funext i
   rw [← geoF_x F (cOf cyc i), cOf_val h7 i]
@@ -98,12 +94,12 @@ def splitLits0 (e pp mask sigp : Nat) (cyc : List Nat) : List LitW :=
 def split0OK (e pp mask : Nat) (cl : List LitW) : Bool :=
   let sigp := tpvOfW cl e mask
   let cyc := sfOf cl 0 e 0 0
-  decide (e < 36 ∧ pp < 256 ∧ mask < 255) && sigOK pp mask sigp && cycChk pp (patCyc.getD pp []) &&
+  decide (e < nV ∧ pp < 2 ^ Shape.nF ∧ mask < 2 ^ Shape.nF - 1) && sigOK pp mask sigp && cycChk pp (patCyc.getD pp []) &&
     cycChk pp cyc && coversW cl (splitLits0 e pp mask sigp cyc)
 
 /-- **Soundness of family 40, kind 0**: a menu split rule row that passes the check is true of the real data, if the shape is
 not Rupert. -/
-theorem split0OK_sound {x : Fin 7 → ℝ³} (F : S0xFac 8 V2.fIdx x) (hx : Function.Injective x)
+theorem split0OK_sound {x : Fin 7 → ℝ³} (F : S0xFac Shape.nF fS x) (hx : Function.Injective x)
     (hNR : ¬ IsRupert (univ.image x)) (hG : GeoOK (geoF F)) {e pp mask : Nat} {cl : List LitW}
     (h : split0OK e pp mask cl = true) : HoldsW (rhoW (geoF F)) cl := by
   by_contra hn
@@ -114,7 +110,7 @@ theorem split0OK_sound {x : Fin 7 → ℝ³} (F : S0xFac 8 V2.fIdx x) (hx : Func
   have hno := false_of_covers (rhoW_proper _) hcov hn
   have hctx : ∀ l ∈ ctxLits e pp mask (tpvOfW cl e mask), evalL (rho (geoF F)) l = false := by
     intro l hl
-    have := hno (liftL l) (List.mem_append_left _ (List.mem_map_of_mem hl))
+    have := hno (H16T.SAT.liftL l) (List.mem_append_left _ (List.mem_map_of_mem hl))
     rwa [evalW_lift] at this
   obtain ⟨_, -, -, -, -, ht⟩ := rule_ctx F hG e pp mask _ he hmask hsig hcyc hctx
   have hC := splitCert_of_sf (hno _ (List.mem_append_right _ (List.mem_singleton_self _)))
@@ -124,7 +120,7 @@ theorem split0OK_sound {x : Fin 7 → ℝ³} (F : S0xFac 8 V2.fIdx x) (hx : Func
   rw [ite_eq_left rfl] at hrows
   obtain ⟨h3, hinj, hcycOK⟩ := cycFacts (k := (sfOf cl 0 e 0 0).length) rfl hcyc2
   rw [cycX_geoF F (cycChk_lt7 hcyc2), geoF_vv] at hrows
-  exact Minimality.Split.split_tope_rupert' F hx (noBetween16 F) hinj h3 hcycOK ht a cc σ hca hca1 hrows
+  exact Minimality.Split.split_tope_rupert' F hx (noBetween_fS F) hinj h3 hcycOK ht a cc σ hca hca1 hrows
 
 /-! ### Family 40, kind 1: the tie split rule -/
 
@@ -141,7 +137,7 @@ def split1OK (t f sd pp zs1 : Nat) (cl : List LitW) : Bool :=
 
 /-- **Soundness of family 40, kind 1**: a tie split rule row that passes the check is true of the real data, if the shape is
 not Rupert. -/
-theorem split1OK_sound {x : Fin 7 → ℝ³} (F : S0xFac 8 V2.fIdx x) (hx : Function.Injective x)
+theorem split1OK_sound {x : Fin 7 → ℝ³} (F : S0xFac Shape.nF fS x) (hx : Function.Injective x)
     (hNR : ¬ IsRupert (univ.image x)) (hG : GeoOK (geoF F)) {t f sd pp zs1 : Nat} {cl : List LitW}
     (h : split1OK t f sd pp zs1 cl = true) : HoldsW (rhoW (geoF F)) cl := by
   by_contra hn
@@ -158,7 +154,7 @@ theorem split1OK_sound {x : Fin 7 → ℝ³} (F : S0xFac 8 V2.fIdx x) (hx : Func
   rw [ite_eq_right_iff.mpr (fun h => absurd h (by norm_num))] at hrows
   obtain ⟨h3, hinj, hcycOK⟩ := cycFacts (k := (sfOf cl 1 t f sd).length) rfl hcyc2
   rw [cycX_geoF F (cycChk_lt7 hcyc2)] at hrows
-  exact Minimality.Split.split_lex2_rupert F hx (noBetween16 F) hinj h3 hcycOK hfac a cc σ hca hca1 hrows
+  exact Minimality.Split.split_lex2_rupert F hx (noBetween_fS F) hinj h3 hcycOK hfac a cc σ hca hca1 hrows
 
 /-! ### Family 41: the split certificate -/
 
@@ -521,8 +517,6 @@ theorem certOK_sound {g : Geo} (hG : GeoOK g) {kind view f sd a cc sg : Nat} {cy
 /-- `Fd(t, e)` of split9.inc: the sign of `<N_t, d_e>`. -/
 def FdW (t e : Nat) : S3W := liftS (fup3 t (EA e) (EB e))
 
-private theorem EAB_lt : ∀ e < 21, EA e < 7 ∧ EB e < 7 := by decide
-
 private theorem FdW_sound {g : Geo} (hG : GeoOK g) {t e : Nat} (he : e < 21) : SgW (rhoW g) (FdW t e) ⟪g.N t, g.dv e⟫ :=
   sgW_rho_lift (fup3_sound hG.hF t (EA e) (EB e) (EAB_lt e he).1 (EAB_lt e he).2)
 
@@ -603,4 +597,4 @@ theorem chk44_sound (g : Geo) {kind key e1 e2 : Nat} {cl : List LitW} (h : chk44
     simp [this]
   · exact ⟨(QS kind key e1 e2).1.neg, by simp, by rw [evalW_neg]; simpa using hp⟩
 
-end Minimality.H16T.SAT
+end Minimality.SignSAT
