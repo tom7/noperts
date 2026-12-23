@@ -12,6 +12,7 @@ public import Mathlib.Analysis.Convex.Extreme
 public import Mathlib.LinearAlgebra.LinearIndependent.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+public import NopertND
 
 @[expose] public section
 
@@ -36,6 +37,114 @@ noncomputable def IsRupert2D (vertices : Finset ℝ²) : Prop :=
 
 def IsNopert2D (V : Finset ℝ²) : Prop :=
   ¬ Collinear ℝ (V : Set ℝ²) ∧ ¬ IsRupert2D V
+
+/-- A planar set affinely spans the plane iff it is not collinear. -/
+theorem affineSpan_eq_top_iff_not_collinear {S : Set ℝ²} :
+    affineSpan ℝ S = ⊤ ↔ ¬ Collinear ℝ S := by
+  rcases S.eq_empty_or_nonempty with rfl | hne
+  · simp [collinear_empty]
+  rw [AffineSubspace.affineSpan_eq_top_iff_vectorSpan_eq_top_of_nonempty ℝ _ _ hne,
+    collinear_iff_finrank_le_one, not_le]
+  have h2 := Submodule.finrank_le (vectorSpan ℝ S)
+  rw [finrank_euclideanSpace_fin] at h2
+  constructor
+  · intro h
+    rw [h, finrank_top, finrank_euclideanSpace_fin]
+    norm_num
+  · intro h
+    apply Submodule.eq_top_of_finrank_eq
+    rw [finrank_euclideanSpace_fin]
+    omega
+
+/-- The rotation of the plane whose first coordinate is `proj_angle θ`. -/
+noncomputable def rot2 (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
+  !![Real.cos θ, -Real.sin θ; Real.sin θ, Real.cos θ]
+
+theorem rot2_mem (θ : ℝ) : rot2 θ ∈ Matrix.specialOrthogonalGroup (Fin 2) ℝ := by
+  have h := Real.sin_sq_add_cos_sq θ
+  rw [Matrix.mem_specialOrthogonalGroup_iff, Matrix.mem_orthogonalGroup_iff]
+  constructor
+  · ext i j
+    fin_cases i <;> fin_cases j <;> simp [rot2, Matrix.mul_apply, Fin.sum_univ_two] <;>
+      linarith
+  · rw [rot2, Matrix.det_fin_two_of]
+    linarith
+
+/-- Every rotation of the plane is a rotation by some angle. -/
+theorem exists_eq_rot2 {R : Matrix (Fin 2) (Fin 2) ℝ}
+    (hR : R ∈ Matrix.specialOrthogonalGroup (Fin 2) ℝ) : ∃ θ, R = rot2 θ := by
+  obtain ⟨horth, hdet⟩ := Matrix.mem_specialOrthogonalGroup_iff.mp hR
+  rw [Matrix.mem_orthogonalGroup_iff] at horth
+  rw [Matrix.det_fin_two] at hdet
+  have h00 := congrFun (congrFun horth 0) 0
+  have h01 := congrFun (congrFun horth 0) 1
+  have h11 := congrFun (congrFun horth 1) 1
+  simp [Matrix.mul_apply, Fin.sum_univ_two] at h00 h01 h11
+  -- the first row is a unit vector, so it is `(cos θ, -sin θ)`
+  let z : ℂ := ⟨R 0 0, -R 0 1⟩
+  have hz : ‖z‖ = 1 := by
+    rw [Complex.norm_def, Real.sqrt_eq_one, Complex.normSq_mk]
+    linarith
+  have hz0 : z ≠ 0 := norm_ne_zero_iff.mp (by rw [hz]; exact one_ne_zero)
+  have hc : Real.cos z.arg = R 0 0 := by rw [Complex.cos_arg hz0, hz, div_one]
+  have hs : Real.sin z.arg = -R 0 1 := by rw [Complex.sin_arg, hz, div_one]
+  refine ⟨z.arg, ?_⟩
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [rot2, hc, hs]
+  · linear_combination (-R 1 0) * h00 + R 0 0 * h01 - R 0 1 * hdet
+  · linear_combination (-R 1 1) * h00 + R 0 1 * h01 + R 0 0 * hdet
+
+/-- One-dimensional Euclidean space is the real line. -/
+noncomputable def lineHomeo : EuclideanSpace ℝ (Fin (2 - 1)) ≃ₜ ℝ :=
+  (EuclideanSpace.equiv (Fin 1) ℝ).toHomeomorph.trans (Homeomorph.funUnique (Fin 1) ℝ)
+
+theorem lineHomeo_proj (θ : ℝ) (p : ℝ²) :
+    lineHomeo (NopertND.proj ((rot2 θ).toEuclideanLin p)) = proj_angle θ p := by
+  change (rot2 θ).toEuclideanLin p 0 = _
+  simp [rot2, proj_angle, Matrix.toLpLin_apply, dotProduct, Fin.sum_univ_two]
+  ring
+
+/-- For given angles and offset, the shadow containments in `IsRupert2D` and
+`IsRupertND` agree. -/
+theorem passage2D_iff (V : Finset ℝ²) (θᵢ θₒ : ℝ) (d : EuclideanSpace ℝ (Fin (2 - 1))) :
+    ({x | ∃ p ∈ convexHull ℝ (V : Set ℝ²),
+        d + NopertND.proj ((rot2 θᵢ).toEuclideanLin p) = x} ⊆
+      interior {x | ∃ p ∈ convexHull ℝ (V : Set ℝ²),
+        NopertND.proj ((rot2 θₒ).toEuclideanLin p) = x}) ↔
+    {x | ∃ p ∈ convexHull ℝ (V : Set ℝ²), lineHomeo d + proj_angle θᵢ p = x} ⊆
+      interior {x | ∃ p ∈ convexHull ℝ (V : Set ℝ²), proj_angle θₒ p = x} := by
+  have hadd : ∀ x y, lineHomeo (x + y) = lineHomeo x + lineHomeo y := fun _ _ => rfl
+  have hin : {x | ∃ p ∈ convexHull ℝ (V : Set ℝ²), lineHomeo d + proj_angle θᵢ p = x} =
+      lineHomeo '' {x | ∃ p ∈ convexHull ℝ (V : Set ℝ²),
+        d + NopertND.proj ((rot2 θᵢ).toEuclideanLin p) = x} := by
+    ext x
+    simp only [Set.mem_image, Set.mem_ofPred_eq, exists_exists_and_eq_and, hadd, lineHomeo_proj]
+  have hout : {x | ∃ p ∈ convexHull ℝ (V : Set ℝ²), proj_angle θₒ p = x} =
+      lineHomeo '' {x | ∃ p ∈ convexHull ℝ (V : Set ℝ²),
+        NopertND.proj ((rot2 θₒ).toEuclideanLin p) = x} := by
+    ext x
+    simp only [Set.mem_image, Set.mem_ofPred_eq, exists_exists_and_eq_and, lineHomeo_proj]
+  rw [hin, hout, ← Homeomorph.image_interior, Set.image_subset_image_iff lineHomeo.injective]
+
+/-- The two-dimensional Rupert property is the `n = 2` case of the general
+    one. -/
+theorem isRupert2D_iff_isRupertND {V : Finset ℝ²} :
+    IsRupert2D V ↔ NopertND.IsRupertND V := by
+  constructor
+  · rintro ⟨θᵢ, dy, θₒ, h⟩
+    refine ⟨rot2 θᵢ, rot2_mem θᵢ, lineHomeo.symm dy, rot2 θₒ, rot2_mem θₒ, ?_⟩
+    rw [passage2D_iff, Homeomorph.apply_symm_apply]
+    exact h
+  · rintro ⟨Rᵢ, hRᵢ, d, Rₒ, hRₒ, h⟩
+    obtain ⟨θᵢ, rfl⟩ := exists_eq_rot2 hRᵢ
+    obtain ⟨θₒ, rfl⟩ := exists_eq_rot2 hRₒ
+    exact ⟨θᵢ, lineHomeo d, θₒ, (passage2D_iff V θᵢ θₒ d).mp h⟩
+
+/-- `IsNopert2D` is the `n = 2` case of `IsNopertND`. -/
+theorem isNopert2D_iff_isNopertND {V : Finset ℝ²} :
+  IsNopert2D V ↔ NopertND.IsNopertND (n := 2) V := by
+  rw [IsNopert2D, NopertND.IsNopertND, affineSpan_eq_top_iff_not_collinear,
+      isRupert2D_iff_isRupertND]
 
 -- def No2DNoperts : Prop := ¬ ∃ vs : Finset ℝ², IsNopert2D vs
 

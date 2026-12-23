@@ -49,6 +49,12 @@ def IsRupertND (V : Finset (E n)) : Prop :=
       interior {x | ∃ p ∈ convexHull ℝ (V : Set (E n)),
         proj (outer.toEuclideanLin p) = x}
 
+/-- An N-dimensional nopert (sometimes "nypert" for "not-hyper-rupert"
+    when 4+ dimensional) is a convex polytope which is a proper
+    N-dimensional solid, and is not N-dimensional Rupert. --/
+def IsNopertND (V : Finset (E n)) : Prop :=
+   affineSpan ℝ (V : Set (E n)) = ⊤ ∧ ¬IsRupertND V
+
 /-- Points of a convex set moving with a velocity that points strictly inward
 at time `0` are in the interior for all small positive times. -/
 theorem eventually_mem_interior {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
