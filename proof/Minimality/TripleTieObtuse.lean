@@ -141,7 +141,7 @@ theorem cpt_inj {x y z x' y' z' : ℝ}
   have h0 : cpt c.v c.A c.N c.E x y z - cpt c.v c.A c.N c.E x' y' z' = 0 := sub_eq_zero.mpr h
   rw [cpt_sub] at h0
   obtain ⟨h1, h2, h3⟩ := c.coord_eq_zero h0
-  exact ⟨by linarith, by linarith, by linarith⟩
+  exact ⟨by linarith only [h1], by linarith only [h2], by linarith⟩
 
 /-- The determinant of the frame. -/
 noncomputable def D : ℝ := det3 c.A c.N c.E
@@ -269,7 +269,7 @@ theorem seg_cpt {x y z x' y' z' : ℝ} {Y : ℝ³}
       Y = cpt c.v c.A c.N c.E (a * x + b * x') (a * y + b * y') (a * z + b * z') := by
   obtain ⟨a, b, ha, hb, hab, rfl⟩ := h
   refine ⟨a, b, ha, hb, hab, ?_⟩
-  obtain rfl : b = 1 - a := by linarith
+  obtain rfl : b = 1 - a := by linarith only [hab]
   simp only [cpt]; module
 
 /-- The coordinates of a difference of two points. -/
@@ -294,10 +294,10 @@ theorem keyM2 (xF zF : ℝ) (hx : xF ≤ 0) (hz : zF ≤ 0) {a b a' b' : ℝ}
   have h1 := c.ht1; have h2 := c.ht2; have g1 := c.hh1; have g2 := c.hh2
   by_contra hne
   have hbpos : 0 < b := lt_of_le_of_ne hb (Ne.symm hne)
-  obtain rfl : a = 1 - b := by linarith
-  obtain rfl : b' = 1 - a' := by linarith
-  have hlt : a' < b := by nlinarith
-  nlinarith [mul_pos (sub_pos.mpr hlt) h2, mul_nonneg ha' h1.le, mul_nonneg hbpos.le (neg_nonneg.mpr hx)]
+  obtain rfl : a = 1 - b := by linarith only [hab]
+  obtain rfl : b' = 1 - a' := by linarith only [hab']
+  have hlt : a' < b := by nlinarith only [e2, g1, g2, hb, hbpos, hz]
+  linarith only [mul_pos (sub_pos.mpr hlt) h2, mul_nonneg ha' h1.le, mul_nonneg hbpos.le (neg_nonneg.mpr hx), e1]
 
 /-- Real core for the edges `(M+, F)`. -/
 theorem keyM1 (xF zF : ℝ) (hx : xF ≤ 0) (hz : 0 ≤ zF) {a b a' b' : ℝ}
@@ -307,10 +307,10 @@ theorem keyM1 (xF zF : ℝ) (hx : xF ≤ 0) (hz : 0 ≤ zF) {a b a' b' : ℝ}
   have h1 := c.ht1; have h2 := c.ht2; have g1 := c.hh1; have g2 := c.hh2
   by_contra hne
   have hbpos : 0 < b := lt_of_le_of_ne hb (Ne.symm hne)
-  obtain rfl : a = 1 - b := by linarith
-  obtain rfl : a' = 1 - b' := by linarith
-  have hlt : b' < b := by nlinarith
-  nlinarith [mul_pos (sub_pos.mpr hlt) h1, mul_nonneg hb' h2.le, mul_nonneg hbpos.le (neg_nonneg.mpr hx)]
+  obtain rfl : a = 1 - b := by linarith only [hab]
+  obtain rfl : a' = 1 - b' := by linarith only [hab']
+  have hlt : b' < b := by nlinarith only [e2, g1, g2, hb, hbpos, hz]
+  linarith only [mul_pos (sub_pos.mpr hlt) h1, mul_nonneg hb' h2.le, mul_nonneg hbpos.le (neg_nonneg.mpr hx), e1]
 
 /-- Real core for the edges between far corners. -/
 theorem keyFF (xP xQ : ℝ) (hP : xP ≤ 0) (hQ : xQ ≤ 0) {a b a' b' : ℝ}
@@ -319,12 +319,12 @@ theorem keyFF (xP xQ : ℝ) (hP : xP ≤ 0) (hQ : xQ ≤ 0) {a b a' b' : ℝ}
   have h1 := c.ht1; have h2 := c.ht2
   have : 0 < a' * c.t1 + b' * c.t2 := by
     rcases lt_or_ge 0 a' with h | h
-    · nlinarith [mul_pos h h1, mul_nonneg hb' h2.le]
+    · linarith only [mul_pos h h1, mul_nonneg hb' h2.le]
     · have : a' = 0 := le_antisymm h ha'
       subst this
-      have : b' = 1 := by linarith
-      subst this; linarith
-  nlinarith [mul_nonneg ha (neg_nonneg.mpr hP), mul_nonneg hb (neg_nonneg.mpr hQ)]
+      have : b' = 1 := by linarith only [hab']
+      subst this; linarith only [h2]
+  linarith only [mul_nonneg ha (neg_nonneg.mpr hP), mul_nonneg hb (neg_nonneg.mpr hQ), e1, this]
 
 theorem key_gen {xP yP zP xQ yQ zQ : ℝ}
     (hreal : ∀ a b a' b' : ℝ, 0 ≤ a → 0 ≤ b → a + b = 1 → 0 ≤ a' → 0 ≤ b' → a' + b' = 1 →
@@ -341,7 +341,7 @@ theorem key_gen {xP yP zP xQ yQ zQ : ℝ}
   rw [c.inner_cpt_sub_N]
   have h1 := (mul_eq_zero.mp hA).resolve_right c.a2_pos.ne'
   have h2 := (mul_eq_zero.mp hE).resolve_right c.e2_pos.ne'
-  have := hreal a b a' b' ha hb hab ha' hb' hab' (by linarith) (by linarith)
+  have := hreal a b a' b' ha hb hab ha' hb' hab' (by linarith only [h1]) (by linarith only [h2])
   rw [this]; ring
 
 theorem key' {P Q : ℝ³} (h : c.EdgeU P Q) {Y Y' : ℝ³} (hY : Y ∈ segment ℝ P Q)
@@ -352,7 +352,7 @@ theorem key' {P Q : ℝ³} (h : c.EdgeU P Q) {Y Y' : ℝ³} (hY : Y ∈ segment 
   rcases h with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
   · exact c.key_gen (fun a b a' b' _ _ _ _ _ _ _ _ => by ring) hY hY' hA hE
   · refine c.key_gen (fun a b a' b' ha hb hab ha' hb' hab' e1 e2 => ?_) hY hY' hA hE
-    have := c.keyM2 (c.s2 * c.b) (-c.k2) hsb2 (by linarith [c.hk2]) ha hb hab ha' hb' hab' e1 e2
+    have := c.keyM2 (c.s2 * c.b) (-c.k2) hsb2 (by linarith only [c.hk2]) ha hb hab ha' hb' hab' e1 e2
     rw [this]; ring
   · refine c.key_gen (fun a b a' b' ha hb hab ha' hb' hab' e1 e2 => ?_) hY hY' hA hE
     have := c.keyM2 c.b 0 c.hb le_rfl ha hb hab ha' hb' hab' e1 e2
@@ -392,7 +392,7 @@ theorem vd {P Q : ℝ³} (hP : c.IsRim P) (hQ : c.IsRim Q) (hA : ⟪Q - P, c.A�
      rw [inner_cpt_sub_E] at hE
      have h1 := (mul_eq_zero.mp hA).resolve_right c.a2_pos.ne'
      have h2 := (mul_eq_zero.mp hE).resolve_right c.e2_pos.ne'
-     linarith)
+     linarith only [g1, g2, h1, h2, hsb, hsb2, k1, k2, t1, t2])
 
 theorem ec {P Q : ℝ³} (h : c.Edge P Q) (hN : ⟪Q - P, c.N⟫ = 0) :
     (P = c.M1 ∧ Q = c.M2) ∨ (P = c.M2 ∧ Q = c.M1) := by
@@ -407,7 +407,7 @@ theorem ec {P Q : ℝ³} (h : c.Edge P Q) (hN : ⟪Q - P, c.N⟫ = 0) :
      simp only [M1, M2, N1, N2, Bq] at hN
      rw [inner_cpt_sub_N] at hN
      have h1 := (mul_eq_zero.mp hN).resolve_right c.n2_pos.ne'
-     linarith)
+     linarith only [h1, s1, s1', s2, s2'])
 
 theorem inner_perpTo_self' (w e : ℝ³) : ⟪perpTo w e, e⟫ = 0 := by
   by_cases he : ⟪e, e⟫ = 0
@@ -523,40 +523,40 @@ theorem mid_gen (X t s δ : ℝ)
 
 theorem mid_v : ∀ᶠ t in 𝓝[>] (0 : ℝ), ∃ s δ : ℝ, 0 < s ∧ s < 1 ∧ δ ≠ 0 ∧
     c.v = c.M1 + s • (c.M2 - c.M1) + δ • (c.A + t • c.E) := by
-  have e1 := eventually_pos_affine (A := c.h1 + c.h2) (B := c.t2 - c.t1) (Or.inl (by linarith [c.hh1, c.hh2]))
+  have e1 := eventually_pos_affine (A := c.h1 + c.h2) (B := c.t2 - c.t1) (Or.inl (by linarith only [c.hh1, c.hh2]))
   have e2 := eventually_pos_affine (A := c.h1) (B := -c.t1) (Or.inl c.hh1)
   filter_upwards [e1, e2, self_mem_nhdsWithin] with t h1 h2 ht
   have ht : 0 < t := ht
-  have hden : 0 < (c.t2 - c.t1) * t + c.h1 + c.h2 := by nlinarith
+  have hden : 0 < (c.t2 - c.t1) * t + c.h1 + c.h2 := by linarith only [h1]
   set den := (c.t2 - c.t1) * t + c.h1 + c.h2 with hdendef
   refine ⟨(c.h1 + t * (0 - c.t1)) / den, 0 - c.t1 - (c.h1 + t * (0 - c.t1)) / den * (c.t2 - c.t1),
-    div_pos (by nlinarith) hden, ?_, ?_, ?_⟩
-  · rw [div_lt_one hden]; nlinarith [c.ht2, c.hh2]
+    div_pos (by linarith only [h2]) hden, ?_, ?_, ?_⟩
+  · rw [div_lt_one hden]; nlinarith only [c.ht2, c.hh2, ht]
   · have : 0 - c.t1 - (c.h1 + t * (0 - c.t1)) / den * (c.t2 - c.t1) =
         -(c.t1 * c.h2 + c.h1 * c.t2) / den := by
       field_simp; rw [hdendef]; ring
     rw [this]
-    exact div_ne_zero (by nlinarith [mul_pos c.ht1 c.hh2, mul_pos c.hh1 c.ht2]) hden.ne'
+    exact div_ne_zero (by linarith only [mul_pos c.ht1 c.hh2, mul_pos c.hh1 c.ht2]) hden.ne'
   · rw [← c.mid_gen 0 t _ _ (div_mul_cancel₀ _ hden.ne') rfl]
     simp [cpt]
 
 theorem mid_p : ∀ᶠ t in 𝓝[>] (0 : ℝ), ∃ s δ : ℝ, 0 < s ∧ s < 1 ∧ δ ≠ 0 ∧
     c.pP = c.M1 + s • (c.M2 - c.M1) + δ • (c.A + t • c.E) := by
-  have e1 := eventually_pos_affine (A := c.h1 + c.h2) (B := c.t2 - c.t1) (Or.inl (by linarith [c.hh1, c.hh2]))
+  have e1 := eventually_pos_affine (A := c.h1 + c.h2) (B := c.t2 - c.t1) (Or.inl (by linarith only [c.hh1, c.hh2]))
   have e2 := eventually_pos_affine (A := c.h2) (B := -(1 - c.t2)) (Or.inl c.hh2)
   filter_upwards [e1, e2, self_mem_nhdsWithin] with t h1 h2 ht
   have ht : 0 < t := ht
-  have hden : 0 < (c.t2 - c.t1) * t + c.h1 + c.h2 := by nlinarith
+  have hden : 0 < (c.t2 - c.t1) * t + c.h1 + c.h2 := by linarith only [h1]
   set den := (c.t2 - c.t1) * t + c.h1 + c.h2 with hdendef
   have t1' := c.ht1'
   refine ⟨(c.h1 + t * (1 - c.t1)) / den, 1 - c.t1 - (c.h1 + t * (1 - c.t1)) / den * (c.t2 - c.t1),
-    div_pos (by nlinarith [mul_pos ht (sub_pos.mpr t1'), c.hh1]) hden, ?_, ?_, ?_⟩
-  · rw [div_lt_one hden]; nlinarith
+    div_pos (by linarith only [mul_pos ht (sub_pos.mpr t1'), c.hh1]) hden, ?_, ?_, ?_⟩
+  · rw [div_lt_one hden]; linarith only [h2]
   · have : 1 - c.t1 - (c.h1 + t * (1 - c.t1)) / den * (c.t2 - c.t1) =
         (c.h2 * (1 - c.t1) + c.h1 * (1 - c.t2)) / den := by
       field_simp; rw [hdendef]; ring
     rw [this]
-    exact div_ne_zero (by nlinarith [mul_pos c.hh2 (sub_pos.mpr c.ht1'), mul_pos c.hh1 (sub_pos.mpr c.ht2')]) hden.ne'
+    exact div_ne_zero (by linarith only [mul_pos c.hh2 (sub_pos.mpr c.ht1'), mul_pos c.hh1 (sub_pos.mpr c.ht2')]) hden.ne'
   · rw [pP, ← c.mid_gen 1 t _ _ (div_mul_cancel₀ _ hden.ne') rfl]
 
 /-! #### The slide along `F1`'s circle -/
@@ -576,7 +576,7 @@ theorem rim_ne_v {P : ℝ³} (h : c.IsRim P) : P ≠ c.v := by
   rcases h with rfl | rfl | rfl | rfl | rfl <;>
   · rw [hv] at hP
     have := c.cpt_inj hP
-    linarith [this.1, this.2.1, this.2.2]
+    linarith only [this.1, this.2.1, this.2.2, g2, s1, s2, t1]
 
 theorem rim_ne_p {P : ℝ³} (h : c.IsRim P) : P ≠ c.pP := by
   intro hP
@@ -585,7 +585,7 @@ theorem rim_ne_p {P : ℝ³} (h : c.IsRim P) : P ≠ c.pP := by
   have k1 := c.hk1; have k2 := c.hk2; have s1 := c.hs1; have s2 := c.hs2
   rcases h with rfl | rfl | rfl | rfl | rfl <;>
   · have := c.cpt_inj hP
-    linarith [this.1, this.2.1, this.2.2]
+    linarith only [this.1, this.2.1, this.2.2, g1, g2, s1, s2]
 
 /-- **The slide along `F1`'s circle for a rim cycle through the chord** (the shared core of
 the four regimes of Theorem 24.8): a cycle `x` of rim corners with `x 0 = M+`, `x 1 = M-`,
@@ -667,7 +667,7 @@ theorem rim_distinct : c.M1 ≠ c.M2 ∧ c.M1 ≠ c.N2 ∧ c.M1 ≠ c.Bq ∧ c.M
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
   · intro h
     have := c.cpt_inj h
-    linarith [this.1, this.2.1, this.2.2]
+    linarith only [this.1, this.2.1, this.2.2, g1, g2, k1, k2, s1, s1', s2, s2']
 
 theorem facts0 : 0 < (c.h1 + c.h2) * c.s2 ∧ 0 < c.h1 + c.h2 ∧ 0 < (c.h1 + c.h2) * c.s1 ∧
     0 < c.k2 + c.h1 * (1 - c.s2) ∧ 0 < c.k1 + c.h2 * (1 - c.s1) ∧
@@ -675,21 +675,21 @@ theorem facts0 : 0 < (c.h1 + c.h2) * c.s2 ∧ 0 < c.h1 + c.h2 ∧ 0 < (c.h1 + c.
   have g1 := c.hh1; have g2 := c.hh2; have k1 := c.hk1; have k2 := c.hk2
   have s1 := c.hs1; have s2 := c.hs2; have s1' := c.hs1'; have s2' := c.hs2'
   refine ⟨by positivity, by positivity, by positivity, ?_, ?_, ?_⟩
-  · nlinarith [mul_pos g1 (sub_pos.mpr s2')]
-  · nlinarith [mul_pos g2 (sub_pos.mpr s1')]
-  · nlinarith [mul_pos (sub_pos.mpr s2') k1, mul_pos k2 (sub_pos.mpr s1')]
+  · linarith only [mul_pos g1 (sub_pos.mpr s2'), k2]
+  · linarith only [mul_pos g2 (sub_pos.mpr s1'), k1]
+  · linarith only [mul_pos (sub_pos.mpr s2') k1, mul_pos k2 (sub_pos.mpr s1')]
 
 theorem f135 (hc1 : 0 ≤ c.k1 - c.h1 * (1 - c.s1)) :
     0 < c.s2 * (c.k1 - c.h1) + c.s1 * (c.k2 + c.h1) := by
   have g1 := c.hh1; have k2 := c.hk2
   have s1 := c.hs1; have s2 := c.hs2; have s1' := c.hs1'; have s2' := c.hs2'
-  nlinarith [mul_pos s1 (add_pos k2 (mul_pos g1 (sub_pos.mpr s2'))), mul_nonneg s2.le hc1]
+  linarith only [mul_pos s1 (add_pos k2 (mul_pos g1 (sub_pos.mpr s2'))), mul_nonneg s2.le hc1]
 
 theorem f235 (hc2 : 0 ≤ c.k2 - c.h2 * (1 - c.s2)) :
     0 < c.s1 * (c.k2 - c.h2) + c.s2 * (c.k1 + c.h2) := by
   have g2 := c.hh2; have k1 := c.hk1
   have s1 := c.hs1; have s2 := c.hs2; have s1' := c.hs1'; have s2' := c.hs2'
-  nlinarith [mul_pos s2 (add_pos k1 (mul_pos g2 (sub_pos.mpr s1'))), mul_nonneg s1.le hc2]
+  linarith only [mul_pos s2 (add_pos k1 (mul_pos g2 (sub_pos.mpr s1'))), mul_nonneg s1.le hc2]
 
 /-! #### Unimodality along the slide -/
 
@@ -704,14 +704,14 @@ theorem dz_N2_M2 (t : ℝ)
     ⟪c.N2, c.A + t • c.E⟫ < ⟪c.M2, c.A + t • c.E⟫ := by
   have := c.depth_sub (c.s2 * c.b) c.s2 (-c.k2) c.t2 0 (-c.h2) t
   simp only [N2, M2]
-  nlinarith
+  linarith only [h, this]
 
 theorem dz_N1_M1 (t : ℝ)
     (h : 0 < (c.t1 - c.s1 * c.b) * ⟪c.A, c.A⟫ + t * ((c.h1 - c.k1) * ⟪c.E, c.E⟫)) :
     ⟪c.N1, c.A + t • c.E⟫ < ⟪c.M1, c.A + t • c.E⟫ := by
   have := c.depth_sub (c.s1 * c.b) c.s1 c.k1 c.t1 0 c.h1 t
   simp only [N1, M1]
-  nlinarith
+  linarith only [h, this]
 
 theorem dz_B_N1 (t : ℝ) (ht : 0 < t) :
     ⟪c.Bq, c.A + t • c.E⟫ < ⟪c.N1, c.A + t • c.E⟫ := by
@@ -720,24 +720,24 @@ theorem dz_B_N1 (t : ℝ) (ht : 0 < t) :
   have h1 : c.b * (1 - c.s1) * ⟪c.A, c.A⟫ ≤ 0 :=
     mul_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonpos_of_nonneg c.hb (sub_nonneg.mpr c.hs1'.le))
       c.a2_pos.le
-  nlinarith [mul_pos (mul_pos ht c.hk1) c.e2_pos]
+  linarith only [mul_pos (mul_pos ht c.hk1) c.e2_pos, h1, this]
 
 theorem dz_B_M1 (t : ℝ) (ht : 0 < t) :
     ⟪c.Bq, c.A + t • c.E⟫ < ⟪c.M1, c.A + t • c.E⟫ := by
   have := c.depth_sub c.b 1 0 c.t1 0 c.h1 t
   simp only [Bq, M1]
-  nlinarith [mul_pos (mul_pos ht c.hh1) c.e2_pos, mul_pos c.ht1 c.a2_pos,
-    mul_nonpos_of_nonpos_of_nonneg c.hb c.a2_pos.le]
+  linarith only [mul_pos (mul_pos ht c.hh1) c.e2_pos, mul_pos c.ht1 c.a2_pos, mul_nonpos_of_nonpos_of_nonneg c.hb c.a2_pos.le, this]
+
 
 theorem ev_N2_M2 : ∀ᶠ t in 𝓝[>] (0 : ℝ),
     0 < (c.t2 - c.s2 * c.b) * ⟪c.A, c.A⟫ + t * ((c.k2 - c.h2) * ⟪c.E, c.E⟫) := by
   refine eventually_pos_affine (Or.inl (mul_pos ?_ c.a2_pos))
-  nlinarith [mul_nonpos_of_nonneg_of_nonpos c.hs2.le c.hb, c.ht2]
+  linarith only [mul_nonpos_of_nonneg_of_nonpos c.hs2.le c.hb, c.ht2]
 
 theorem ev_N1_M1 : ∀ᶠ t in 𝓝[>] (0 : ℝ),
     0 < (c.t1 - c.s1 * c.b) * ⟪c.A, c.A⟫ + t * ((c.h1 - c.k1) * ⟪c.E, c.E⟫) := by
   refine eventually_pos_affine (Or.inl (mul_pos ?_ c.a2_pos))
-  nlinarith [mul_nonpos_of_nonneg_of_nonpos c.hs1.le c.hb, c.ht1]
+  linarith only [mul_nonpos_of_nonneg_of_nonpos c.hs1.le c.hb, c.ht1]
 
 /-- Regime with both far middles corners of the rim (`N+`: `c1 ≥ 0`, `N-`: `c2 > 0`). -/
 theorem regime5 (hc1 : 0 ≤ c.k1 - c.h1 * (1 - c.s1)) (hc2 : 0 < c.k2 - c.h2 * (1 - c.s2)) :
@@ -769,10 +769,10 @@ theorem regime5 (hc1 : 0 ≤ c.k1 - c.h1 * (1 - c.s1)) (hc2 : 0 < c.k2 - c.h2 * 
       ⟨rfl, rfl | rfl | rfl⟩ | ⟨rfl, rfl | rfl | rfl⟩ | ⟨rfl, rfl | rfl | rfl⟩ <;>
     simp only [a0, a1, a2, a3, a4, quint_0, quint_1, quint_2, quint_3, quint_4, M1, M2, N1, N2, Bq] <;>
     first
-    | exact c.st_pos (by linarith)
+    | exact c.st_pos (by linarith only [f123, f124, f125, f134, f135, f235, f245, f345, hc2])
     | (rcases hc1.lt_or_eq with h | h
-       · exact c.st_pos (by linarith)
-       · exact c.st_zero (by linarith) (by linarith))
+       · exact c.st_pos (by linarith only [h])
+       · exact c.st_zero (by linarith only [h, hc1]) (by linarith only [d1]))
   · -- the other points: there are none
     intro y hy hyM hyx
     exfalso
@@ -797,7 +797,7 @@ theorem regime5 (hc1 : 0 ≤ c.k1 - c.h1 * (1 - c.s1)) (hc2 : 0 < c.k2 - c.h2 * 
     rcases zmod5_cases j with rfl | rfl | rfl | rfl | rfl <;>
     simp only [a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, quint_0, quint_1, quint_2, quint_3,
       quint_4] at hi hj <;>
-    first | rfl | (exfalso; linarith [hi.1, hi.2, hj.1, hj.2])
+    first | rfl | (exfalso; linarith only [hi.1, hi.2, hj.1, hj.2, z2, z3, z4])
 
 /-- Regime with `N-` a corner and `N+` inside the rim (`c1 < 0`, `c2 > 0`). -/
 theorem regime4a (hc1 : c.k1 - c.h1 * (1 - c.s1) < 0) (hc2 : 0 < c.k2 - c.h2 * (1 - c.s2)) :
@@ -823,7 +823,7 @@ theorem regime4a (hc1 : c.k1 - c.h1 * (1 - c.s1) < 0) (hc2 : 0 < c.k2 - c.h2 * (
     rcases zmod4_pairs i j hi hj with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ |
       ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
     simp only [a0, a1, a2, a3, quad_0, quad_1, quad_2, quad_3, M1, M2, N2, Bq] <;>
-    exact c.st_pos (by linarith)
+    exact c.st_pos (by linarith only [f123, f125, f134, f245, hc1, hc2])
   · intro y hy hyM hyx
     rcases c.V_cases hy with rfl | rfl | hr
     · exact absurd (by simp) hyM
@@ -837,7 +837,7 @@ theorem regime4a (hc1 : c.k1 - c.h1 * (1 - c.s1) < 0) (hc2 : 0 < c.k2 - c.h2 * (
       · intro i
         rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
         simp only [a0, a1, a2, a3, quad_0, quad_1, quad_2, quad_3, M1, M2, N1, N2, Bq] <;>
-        exact c.st_pos (by linarith)
+        exact c.st_pos (by linarith only [f125, f235, f345, hc1])
   · filter_upwards [c.ev_N2_M2, self_mem_nhdsWithin] with t e1 ht hinj
     have ht : 0 < t := ht
     have z2 := c.dz_N2_M2 t e1
@@ -846,7 +846,7 @@ theorem regime4a (hc1 : c.k1 - c.h1 * (1 - c.s1) < 0) (hc2 : 0 < c.k2 - c.h2 * (
     rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
     rcases zmod4_cases j with rfl | rfl | rfl | rfl <;>
     simp only [a0, a1, a2, a3, b0, b1, b2, b3, quad_0, quad_1, quad_2, quad_3] at hi hj <;>
-    first | rfl | (exfalso; linarith [hi.1, hi.2, hj.1, hj.2])
+    first | rfl | (exfalso; linarith only [hi.1, hi.2, hj.1, hj.2, z2, z3])
 
 /-- Regime with `N+` a corner and `N-` inside the rim (`c1 ≥ 0`, `c2 ≤ 0`). -/
 theorem regime4b (hc1 : 0 ≤ c.k1 - c.h1 * (1 - c.s1)) (hc2 : c.k2 - c.h2 * (1 - c.s2) ≤ 0) :
@@ -875,10 +875,10 @@ theorem regime4b (hc1 : 0 ≤ c.k1 - c.h1 * (1 - c.s1)) (hc2 : c.k2 - c.h2 * (1 
       ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
     simp only [a0, a1, a2, a3, quad_0, quad_1, quad_2, quad_3, M1, M2, N1, Bq] <;>
     first
-    | exact c.st_pos (by linarith)
+    | exact c.st_pos (by linarith only [f123, f125, f134, f245, hc2])
     | (rcases hc1.lt_or_eq with h | h
-       · exact c.st_pos (by linarith)
-       · exact c.st_zero (by linarith) (by linarith))
+       · exact c.st_pos (by linarith only [h])
+       · exact c.st_zero (by linarith only [h, hc1]) (by linarith only [d1]))
   · intro y hy hyM hyx
     rcases c.V_cases hy with rfl | rfl | hr
     · exact absurd (by simp) hyM
@@ -891,10 +891,10 @@ theorem regime4b (hc1 : 0 ≤ c.k1 - c.h1 * (1 - c.s1)) (hc2 : c.k2 - c.h2 * (1 
         rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
         simp only [a0, a1, a2, a3, quad_0, quad_1, quad_2, quad_3, M1, M2, N1, N2, Bq] <;>
         first
-        | exact c.st_pos (by linarith)
+        | exact c.st_pos (by linarith only [f123, f135, f345])
         | (rcases hc2.lt_or_eq with h | h
-           · exact c.st_pos (by linarith)
-           · exact c.st_zero (by linarith) (by linarith))
+           · exact c.st_pos (by linarith only [h])
+           · exact c.st_zero (by linarith only [h, hc2]) (by linarith only [d2]))
       · exact absurd (show c.Bq = quad c.M1 c.M2 c.Bq c.N1 2 from rfl) (hyx 2)
       · exact absurd (show c.N1 = quad c.M1 c.M2 c.Bq c.N1 3 from rfl) (hyx 3)
   · filter_upwards [c.ev_N1_M1, self_mem_nhdsWithin] with t e1 ht hinj
@@ -905,7 +905,7 @@ theorem regime4b (hc1 : 0 ≤ c.k1 - c.h1 * (1 - c.s1)) (hc2 : c.k2 - c.h2 * (1 
     rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
     rcases zmod4_cases j with rfl | rfl | rfl | rfl <;>
     simp only [a0, a1, a2, a3, b0, b1, b2, b3, quad_0, quad_1, quad_2, quad_3] at hi hj <;>
-    first | rfl | (exfalso; linarith [hi.1, hi.2, hj.1, hj.2])
+    first | rfl | (exfalso; linarith only [hi.1, hi.2, hj.1, hj.2, z2, z3])
 
 /-- Regime with both far middles inside the rim (`c1 < 0`, `c2 ≤ 0`): the rim is the
 triangle `M+, M-, B`. -/
@@ -929,7 +929,7 @@ theorem regime3 (hc1 : c.k1 - c.h1 * (1 - c.s1) < 0) (hc2 : c.k2 - c.h2 * (1 - c
   · intro i j hi hj
     rcases zmod3_pairs i j hi hj with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
     simp only [a0, a1, a2, tri_0, tri_1, tri_2, M1, M2, Bq] <;>
-    exact c.st_pos (by linarith)
+    exact c.st_pos (by linarith only [f125, f245, hc1])
   · intro y hy hyM hyx
     rcases c.V_cases hy with rfl | rfl | hr
     · exact absurd (by simp) hyM
@@ -942,15 +942,15 @@ theorem regime3 (hc1 : c.k1 - c.h1 * (1 - c.s1) < 0) (hc2 : c.k2 - c.h2 * (1 - c
         rcases zmod3_cases i with rfl | rfl | rfl <;>
         simp only [a0, a1, a2, tri_0, tri_1, tri_2, M1, M2, N2, Bq] <;>
         first
-        | exact c.st_pos (by linarith)
+        | exact c.st_pos (by linarith only [f123, f134])
         | (rcases hc2.lt_or_eq with h | h
-           · exact c.st_pos (by linarith)
-           · exact c.st_zero (by linarith) (by linarith))
+           · exact c.st_pos (by linarith only [h])
+           · exact c.st_zero (by linarith only [h, hc2]) (by linarith only [d2]))
       · exact absurd (show c.Bq = tri c.M1 c.M2 c.Bq 2 from rfl) (hyx 2)
       · intro i
         rcases zmod3_cases i with rfl | rfl | rfl <;>
         simp only [a0, a1, a2, tri_0, tri_1, tri_2, M1, M2, N1, Bq] <;>
-        exact c.st_pos (by linarith)
+        exact c.st_pos (by linarith only [f125, f245, hc1])
   · filter_upwards with t hinj
     exact isCyclicUnimodal_three hinj
 
@@ -989,7 +989,7 @@ theorem expand3 {A N E : ℝ³} (hAN : ⟪A, N⟫ = 0) (hAE : ⟪A, E⟫ = 0) (h
     have : 0 < ⟪A, A⟫ * ⟪N, N⟫ * ⟪E, E⟫ :=
       mul_pos (mul_pos (real_inner_self_pos.mpr hA) (real_inner_self_pos.mpr hN))
         (real_inner_self_pos.mpr hE)
-    nlinarith
+    linarith only [hsq, this]
   have D_smul : ∀ w : ℝ³, det3 A N E • w = ⟪w, A⟫ • cross N E + ⟪w, N⟫ • cross E A +
       ⟪w, E⟫ • cross A N := by
     intro w
@@ -1065,9 +1065,9 @@ theorem isRupert_of_obtuse_apex (V Q1 Q2 : Finset ℝ³) (hgen : NoThreeCollinea
   have f2p0 : f2 p0 < 0 := n2 p0 (h1V hp0) (fun h => hp0v (only p0 hp0 h))
   have f1q0 : f1 q0 < 0 := n1 q0 (h2V hq0) (fun h => hq0v (only q0 h hq0))
   have hpv : p ≠ v := by
-    intro h; have := hpm p0 hp0; rw [h, f2v] at this; linarith
+    intro h; have := hpm p0 hp0; rw [h, f2v] at this; linarith only [f2p0, this]
   have hqv : q ≠ v := by
-    intro h; have := hqm q0 hq0; rw [h, f1v] at this; linarith
+    intro h; have := hqm q0 hq0; rw [h, f1v] at this; linarith only [f1q0, this]
   have hf2p : f2 p < 0 := lt_of_le_of_lt (hpm p0 hp0) f2p0
   have hf1q : f1 q < 0 := lt_of_le_of_lt (hqm q0 hq0) f1q0
   have f1p : f1 p = 0 := z1 p hp
@@ -1094,23 +1094,23 @@ theorem isRupert_of_obtuse_apex (V Q1 Q2 : Finset ℝ³) (hgen : NoThreeCollinea
   have hNe : ⟪N, e⟫ = 0 := by
     rw [hNd, inner_sub_left, real_inner_smul_left, hAe, hBe]; ring
   have φ1A : f1.linear A = 0 := by
-    have := aff_sub f1 v p; rw [f1p, f1v, ← hAd] at this; linarith
+    have := aff_sub f1 v p; rw [f1p, f1v, ← hAd] at this; linarith only [this]
   have φ1e : f1.linear e = 0 := by
-    have := aff_add f1 v e; rw [e1, f1v] at this; linarith
+    have := aff_add f1 v e; rw [e1, f1v] at this; linarith only [this]
   have φ1B : f1.linear Bv = f1 q := by
-    have := aff_sub f1 v q; rw [f1v, ← hBd] at this; linarith
+    have := aff_sub f1 v q; rw [f1v, ← hBd] at this; linarith only [this]
   have φ2A : f2.linear A = f2 p := by
-    have := aff_sub f2 v p; rw [f2v, ← hAd] at this; linarith
+    have := aff_sub f2 v p; rw [f2v, ← hAd] at this; linarith only [this]
   have φ2e : f2.linear e = 0 := by
-    have := aff_add f2 v e; rw [e2, f2v] at this; linarith
+    have := aff_add f2 v e; rw [e2, f2v] at this; linarith only [this]
   have φ2B : f2.linear Bv = 0 := by
-    have := aff_sub f2 v q; rw [f2q, f2v, ← hBd] at this; linarith
+    have := aff_sub f2 v q; rw [f2q, f2v, ← hBd] at this; linarith only [this]
   have φ1N : f1.linear N = f1 q := by
     rw [hNd, map_sub, map_smul, φ1A, φ1B]; simp
   have φ2N : f2.linear N = -(b * f2 p) := by
     rw [hNd, map_sub, map_smul, φ2A, φ2B]; simp
   have hN0 : N ≠ 0 := by
-    intro h0; rw [h0, map_zero] at φ1N; linarith
+    intro h0; rw [h0, map_zero] at φ1N; linarith only [hf1q, φ1N]
   have hn2 : 0 < ⟪N, N⟫ := real_inner_self_pos.mpr hN0
   have he2 : 0 < ⟪e, e⟫ := real_inner_self_pos.mpr he
   have exp := expand3 hAN hAe hNe hA0 hN0 he
@@ -1150,11 +1150,11 @@ theorem isRupert_of_obtuse_apex (V Q1 Q2 : Finset ℝ³) (hgen : NoThreeCollinea
       by_contra hcon
       push Not at hcon
       rw [h2x] at hf2x
-      nlinarith
+      nlinarith only [hcon, hf2p, hf2x]
     have hα1 : α x ≤ 1 := by
       have := hpm x hx
       rw [h2x] at this
-      nlinarith
+      nlinarith only [hf2p, this]
     have hα1' : α x ≠ 1 := by
       intro h1
       have hc : p - x = (-(ζ x)) • e := by
@@ -1185,7 +1185,7 @@ theorem isRupert_of_obtuse_apex (V Q1 Q2 : Finset ℝ³) (hgen : NoThreeCollinea
       have := hlin2 y
       rw [z2 y hy] at this
       have h0 := (mul_eq_zero.mp this.symm).resolve_right hf2p.ne
-      linarith
+      linarith only [h0]
     have hyQ1 : y ∉ Q1 := fun h => hyv (only y h hy)
     have hf1y : f1 y < 0 := n1 y hyV hyQ1
     have h1y := hlin1 y
@@ -1193,11 +1193,11 @@ theorem isRupert_of_obtuse_apex (V Q1 Q2 : Finset ℝ³) (hgen : NoThreeCollinea
       by_contra hcon
       push Not at hcon
       rw [h1y] at hf1y
-      nlinarith
+      nlinarith only [hcon, hf1q, hf1y]
     have hν1 : ν y ≤ 1 := by
       have := hqm y hy
       rw [h1y] at this
-      nlinarith
+      nlinarith only [hf1q, this]
     have hν1' : ν y ≠ 1 := by
       intro h1
       have hc : q - y = (-(ζ y)) • e := by
@@ -1233,7 +1233,7 @@ theorem isRupert_of_obtuse_apex (V Q1 Q2 : Finset ℝ³) (hgen : NoThreeCollinea
     have hneg : ζ x < 0 := lt_of_le_of_ne (hcon x hx hxv hxp) (key1 x hx hxv hxp).2.2.2
     have := hzz x
     show 1 * ⟪x, e⟫ < 1 * ⟪v, e⟫
-    nlinarith
+    nlinarith only [he2, hneg, this]
   obtain ⟨xm, hxm, hxmv, hxmp, hxmz⟩ : ∃ x ∈ Q1, x ≠ v ∧ x ≠ p ∧ ζ x < 0 := by
     by_contra hcon
     push Not at hcon
@@ -1242,7 +1242,7 @@ theorem isRupert_of_obtuse_apex (V Q1 Q2 : Finset ℝ³) (hgen : NoThreeCollinea
     have hpos : 0 < ζ x := lt_of_le_of_ne (hcon x hx hxv hxp) (key1 x hx hxv hxp).2.2.2.symm
     have := hzz x
     show -1 * ⟪x, e⟫ < -1 * ⟪v, e⟫
-    nlinarith
+    nlinarith only [he2, hpos, this]
   obtain ⟨yp, hyp, hypv, hypq, hypz⟩ : ∃ y ∈ Q2, y ≠ v ∧ y ≠ q ∧ 0 < ζ y := by
     by_contra hcon
     push Not at hcon
@@ -1251,7 +1251,7 @@ theorem isRupert_of_obtuse_apex (V Q1 Q2 : Finset ℝ³) (hgen : NoThreeCollinea
     have hneg : ζ x < 0 := lt_of_le_of_ne (hcon x hx hxv hxq) (key2 x hx hxv hxq).2.2.2
     have := hzz x
     show 1 * ⟪x, e⟫ < 1 * ⟪v, e⟫
-    nlinarith
+    nlinarith only [he2, hneg, this]
   obtain ⟨ym, hym, hymv, hymq, hymz⟩ : ∃ y ∈ Q2, y ≠ v ∧ y ≠ q ∧ ζ y < 0 := by
     by_contra hcon
     push Not at hcon
@@ -1260,9 +1260,9 @@ theorem isRupert_of_obtuse_apex (V Q1 Q2 : Finset ℝ³) (hgen : NoThreeCollinea
     have hpos : 0 < ζ x := lt_of_le_of_ne (hcon x hx hxv hxq) (key2 x hx hxv hxq).2.2.2.symm
     have := hzz x
     show -1 * ⟪x, e⟫ < -1 * ⟪v, e⟫
-    nlinarith
-  have hxx : xp ≠ xm := fun h => by rw [h] at hxpz; linarith
-  have hyy : yp ≠ ym := fun h => by rw [h] at hypz; linarith
+    nlinarith only [he2, hpos, this]
+  have hxx : xp ≠ xm := fun h => by rw [h] at hxpz; linarith only [hxmz, hxpz]
+  have hyy : yp ≠ ym := fun h => by rw [h] at hypz; linarith only [hymz, hypz]
   have hQ1 : ({v, p, xp, xm} : Finset ℝ³) = Q1 := by
     apply Finset.eq_of_subset_of_card_le
     · intro x hx

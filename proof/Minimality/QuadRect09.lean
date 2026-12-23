@@ -72,13 +72,13 @@ theorem quadRectMotion_coords (a0 a1 b0 b1 d0 d1 lam : ℝ) (hlam : 0 < lam)
   have hk2 : 0 < k ^ 2 := by positivity
   have hN : 0 < d0 ^ 2 + d1 ^ 2 := by
     by_contra hc
-    have e0 : d0 = 0 := by nlinarith [sq_nonneg d0, sq_nonneg d1]
-    have e1 : d1 = 0 := by nlinarith [sq_nonneg d0, sq_nonneg d1]
+    have e0 : d0 = 0 := by nlinarith only [sq_nonneg d0, sq_nonneg d1, hc]
+    have e1 : d1 = 0 := by nlinarith only [sq_nonneg d0, sq_nonneg d1, hc]
     rw [e0, e1] at h1; simp at h1
   set tc : ℝ := -k * ((a0 + b0) * d0 + (a1 + b1) * d1) / (2 * (d0 ^ 2 + d1 ^ 2)) with htcdef
   have htc : tc * (d0 ^ 2 + d1 ^ 2) = -k * ((a0 + b0) * d0 + (a1 + b1) * d1) / 2 := by
     rw [htcdef]; field_simp
-  have hB4 : 0 < -(a0 * d1 - a1 * d0) := by linarith
+  have hB4 : 0 < -(a0 * d1 - a1 * d0) := by linarith only [h1]
   obtain ⟨t, ht⟩ := ((eventually_atTop_pos (tc * (a0 * d0 + a1 * d1)) _ hB4).and
     ((eventually_atTop_pos (-(tc * (b0 * d0 + b1 * d1))) _ h2).and
     ((eventually_atTop_pos (tc * (a0 * d0 + a1 * d1) + k * (a0 ^ 2 + a1 ^ 2)) _ hB4).and
@@ -92,24 +92,24 @@ theorem quadRectMotion_coords (a0 a1 b0 b1 d0 d1 lam : ℝ) (hlam : 0 < lam)
       _ hB8)).exists
   obtain ⟨hμ8, hμ11⟩ := hμ
   refine ⟨-μ * d1, μ * d0, k, -tc * d1 - t * d0, tc * d0 - t * d1, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · linarith
-  · linarith
+  · linarith only [ht4]
+  · linarith only [ht5]
   · have : (-(k * a1) + (-tc * d1 - t * d0)) * d1 - (k * a0 + (tc * d0 - t * d1)) * d0 = k ^ 2 / 2 := by
       rw [hkdef]; linear_combination (-1) * htc
     rw [this]; exact mul_pos hlam (by positivity)
-  · linarith
-  · linarith
+  · linarith only [ht7]
+  · linarith only [hμ8]
   · have : (μ * d0 * lam - k * a1 + (-tc * d1 - t * d0)) * d1 - (k * a0 - -μ * d1 * lam + (tc * d0 - t * d1)) * d0 = k ^ 2 / 2 := by
       rw [hkdef]; linear_combination (-1) * htc
     rw [this]; exact mul_pos hlam (by positivity)
   · have : (μ * d0 * lam - k * b1 + (-tc * d1 - t * d0)) * d1 - (k * b0 - -μ * d1 * lam + (tc * d0 - t * d1)) * d0 = -(k ^ 2 / 2) := by
       rw [hkdef]; linear_combination (-1) * htc
-    rw [this]; have := mul_pos hlam (show 0 < k ^ 2 / 2 by positivity); linarith
-  · linarith
-  · linarith
+    rw [this]; have := mul_pos hlam (show 0 < k ^ 2 / 2 by positivity); linarith only [this]
+  · linarith only [hμ11]
+  · linarith only [ht12]
   · have : (-(k * b1) + (-tc * d1 - t * d0)) * d1 - (k * b0 + (tc * d0 - t * d1)) * d0 = -(k ^ 2 / 2) := by
       rw [hkdef]; linear_combination (-1) * htc
-    rw [this]; have := mul_pos hlam (show 0 < k ^ 2 / 2 by positivity); linarith
+    rw [this]; have := mul_pos hlam (show 0 < k ^ 2 / 2 by positivity); linarith only [this]
 
 /-- **C1** (the limit LP, pure real algebra): for `0 < cross2 a b`, `0 < lam` a direction `dv` and
 a motion exist.  Paper: `dv = -(a+b)` perturbed so that `dv · (b - a) ≠ 0`; `ω₃ = ±1`,
@@ -125,22 +125,22 @@ theorem exists_quadRectMotion (a b : ℝ²) (lam : ℝ) (hab : 0 < cross2 a b) (
     · refine ⟨1 / 2, by norm_num, by norm_num, ?_⟩
       have hp : 0 < (b 0 - a 0) ^ 2 + (b 1 - a 1) ^ 2 := by
         by_contra hc
-        have e0 : b 0 - a 0 = 0 := by nlinarith [sq_nonneg (b 0 - a 0), sq_nonneg (b 1 - a 1)]
-        have e1 : b 1 - a 1 = 0 := by nlinarith [sq_nonneg (b 0 - a 0), sq_nonneg (b 1 - a 1)]
-        have : b 0 = a 0 := by linarith
-        have : b 1 = a 1 := by linarith
-        nlinarith
-      intro h; nlinarith
+        have e0 : b 0 - a 0 = 0 := by nlinarith only [sq_nonneg (b 0 - a 0), sq_nonneg (b 1 - a 1), hab, hc, hn]
+        have e1 : b 1 - a 1 = 0 := by nlinarith only [sq_nonneg (b 0 - a 0), sq_nonneg (b 1 - a 1), hab, hc, hn]
+        have : b 0 = a 0 := by linarith only [e0]
+        have : b 1 = a 1 := by linarith only [e1]
+        nlinarith only [hab, hc, hn]
+      intro h; linarith only [h, hn, hp]
     · refine ⟨0, by norm_num, by norm_num, ?_⟩
-      intro h; apply hn; nlinarith
+      intro h; apply hn; linarith only [h]
   obtain ⟨o1, o2, o3, t0, t1, hc⟩ := quadRectMotion_coords (a 0) (a 1) (b 0) (b 1)
     (-(a 0 + b 0) + s0 * (b 0 - a 0)) (-(a 1 + b 1) + s0 * (b 1 - a 1)) lam hlam
-    (by nlinarith) (by nlinarith) (by nlinarith) hsk
+    (by nlinarith only [hab, hs2]) (by nlinarith only [hab, hs1]) (by linarith only [hab]) hsk
   refine ⟨!₂[-(a 0 + b 0) + s0 * (b 0 - a 0), -(a 1 + b 1) + s0 * (b 1 - a 1)],
     !₂[o1, o2, o3], !₂[t0, t1, 0], ?_⟩
   simp [QuadRectMotion, cross2, cross, proj_xy, liftPt]
   obtain ⟨c4, c5, c6, c7, c8, c9, c10, c11, c12, c13⟩ := hc
-  refine ⟨by nlinarith, by nlinarith, by nlinarith, c4, c5, by linarith, c7, c8, by linarith, by linarith, c11, c12, by linarith⟩
+  refine ⟨by nlinarith only [hab, hs2], by nlinarith only [hab, hs1], by linarith only [hab], c4, c5, by linarith only [c6], c7, c8, by linarith only [c9], by linarith only [c10], c11, c12, by linarith⟩
 
 /-- **C2a**: the roof point `α a` at height `z1` is hidden at `ez + ε dv`: it lies on the edge `0a`
 of the bottom triangle in projection, and `cross2 a dv < 0` pushes it strictly inside (first-order
@@ -155,11 +155,11 @@ theorem cert_hidden_bottom_edge (V : Finset ℝ³) (ω τ : ℝ³) (a b dv : ℝ
   have T1 := tt dv (a - 0) 0 (liftPt (α • a) z1 - liftPt 0 0) (Or.inr ⟨by
     rw [proj_xy_sub', proj_xy_liftPt, proj_xy_liftPt]; simp [cross2]; ring, by
     rw [proj_xy_sub', proj_xy_liftPt, proj_xy_liftPt, PiLp.sub_apply, liftPt_two, liftPt_two]
-    simp [cross2]; nlinarith [mul_pos hα0 hab, mul_pos (sub_pos.2 hα1) hab]⟩)
+    simp [cross2]; nlinarith only [mul_pos hα0 hab, mul_pos (sub_pos.2 hα1) hab, hd, hz1]⟩)
   have T2 := tt dv (b - a) 0 (liftPt (α • a) z1 - liftPt a 0) (Or.inl (by
-    rw [proj_xy_sub', proj_xy_liftPt, proj_xy_liftPt]; simp [cross2]; nlinarith [mul_pos hα0 hab, mul_pos (sub_pos.2 hα1) hab]))
+    rw [proj_xy_sub', proj_xy_liftPt, proj_xy_liftPt]; simp [cross2]; linarith only [mul_pos hα0 hab, mul_pos (sub_pos.2 hα1) hab]))
   have T3 := tt dv (0 - b) 0 (liftPt (α • a) z1 - liftPt b 0) (Or.inl (by
-    rw [proj_xy_sub', proj_xy_liftPt, proj_xy_liftPt]; simp [cross2]; nlinarith [mul_pos hα0 hab, mul_pos (sub_pos.2 hα1) hab]))
+    rw [proj_xy_sub', proj_xy_liftPt, proj_xy_liftPt]; simp [cross2]; linarith only [mul_pos hα0 hab, mul_pos (sub_pos.2 hα1) hab]))
   filter_upwards [T0, T1, T2, T3] with ε t0 t1 t2 t3
   refine Or.inr ⟨_, h0, _, ha, _, hb, ?_, ?_, ?_, ?_⟩
   · rw [liftPt_sub_liftPt, liftPt_sub_liftPt, sub_self]; exact t0
@@ -176,13 +176,13 @@ theorem cert_hidden_bottom_edge' (V : Finset ℝ³) (ω τ : ℝ³) (a b dv : �
   have T0 := tt dv (a - 0) 0 (liftPt (b - 0) 0) (Or.inl (by
     rw [proj_xy_liftPt]; simpa [cross2] using hab))
   have T1 := tt dv (a - 0) 0 (liftPt (β • b) z2 - liftPt 0 0) (Or.inl (by
-    rw [proj_xy_sub', proj_xy_liftPt, proj_xy_liftPt]; simp [cross2]; nlinarith [mul_pos hβ0 hab, mul_pos (sub_pos.2 hβ1) hab]))
+    rw [proj_xy_sub', proj_xy_liftPt, proj_xy_liftPt]; simp [cross2]; linarith only [mul_pos hβ0 hab, mul_pos (sub_pos.2 hβ1) hab]))
   have T2 := tt dv (b - a) 0 (liftPt (β • b) z2 - liftPt a 0) (Or.inl (by
-    rw [proj_xy_sub', proj_xy_liftPt, proj_xy_liftPt]; simp [cross2]; nlinarith [mul_pos hβ0 hab, mul_pos (sub_pos.2 hβ1) hab]))
+    rw [proj_xy_sub', proj_xy_liftPt, proj_xy_liftPt]; simp [cross2]; linarith only [mul_pos hβ0 hab, mul_pos (sub_pos.2 hβ1) hab]))
   have T3 := tt dv (0 - b) 0 (liftPt (β • b) z2 - liftPt b 0) (Or.inr ⟨by
     rw [proj_xy_sub', proj_xy_liftPt, proj_xy_liftPt]; simp [cross2]; ring, by
     rw [proj_xy_sub', proj_xy_liftPt, proj_xy_liftPt, PiLp.sub_apply, liftPt_two, liftPt_two]
-    simp [cross2]; nlinarith [mul_pos hβ0 hab, mul_pos (sub_pos.2 hβ1) hab]⟩)
+    simp [cross2]; nlinarith only [mul_pos hβ0 hab, mul_pos (sub_pos.2 hβ1) hab, hd, hz2]⟩)
   filter_upwards [T0, T1, T2, T3] with ε t0 t1 t2 t3
   refine Or.inr ⟨_, h0, _, ha, _, hb, ?_, ?_, ?_, ?_⟩
   · rw [liftPt_sub_liftPt, liftPt_sub_liftPt, sub_self]; exact t0
@@ -212,18 +212,18 @@ theorem isRupert_quadRectStd_of_motion (a b : ℝ²) (lam α β z1 z2 : ℝ) (ha
   have mB' : liftPt b (0 + lam) ∈ V := by rw [zero_add]; exact mB
   have ma' : liftPt a (lam + -lam) ∈ V := by rw [add_neg_cancel]; exact ma
   have mb' : liftPt b (lam + -lam) ∈ V := by rw [add_neg_cancel]; exact mb
-  have k0 := cert_flat V dv ω τ (q := 0) (z := 0) mb ma (by simp only [cross2] at hab ⊢; simp; nlinarith)
+  have k0 := cert_flat V dv ω τ (q := 0) (z := 0) mb ma (by simp only [cross2] at hab ⊢; simp; linarith only [hab])
     (by rw [sub_zero]; exact c4) c5
   have k1 := cert_up V dv ω τ (q := a) (qm := 0) (z := 0) (d := lam) m0 mA'
     (by have : cross2 (0 - a) dv = -cross2 a dv := by simp [cross2]; ring
-        rw [this]; nlinarith) c6 c7
+        rw [this]; nlinarith only [hd1, hlam]) c6 c7
   have k2 := cert_down V dv ω τ (q := a) (qp := b) (z := lam) (d := -lam) ma' mB
-    (by nlinarith) c8 c9
+    (by nlinarith only [hd3, hlam]) c8 c9
   have k3 := cert_up V dv ω τ (q := b) (qm := a) (z := lam) (d := -lam) mA mb'
-    (by rw [show cross2 (a - b) dv = -cross2 (b - a) dv by simp [cross2]; ring]; nlinarith) c10 c11
+    (by rw [show cross2 (a - b) dv = -cross2 (b - a) dv by simp [cross2]; ring]; nlinarith only [hd3, hlam]) c10 c11
   have k4 := cert_down V dv ω τ (q := b) (qp := 0) (z := 0) (d := lam) mB' m0
     (by have : cross2 (0 - b) dv = -cross2 b dv := by simp [cross2]; ring
-        rw [this]; nlinarith) c12 c13
+        rw [this]; nlinarith only [hd2, hlam]) c12 c13
   have k5 := cert_hidden_bottom_edge V ω τ a b dv α z1 m0 ma mb hab hα0 hα1 hz1 hd1
   have k6 := cert_hidden_bottom_edge' V ω τ a b dv β z2 m0 ma mb hab hβ0 hβ1 hz2 hd2
   obtain ⟨ε, hε⟩ := (k0.and (k1.and (k2.and (k3.and (k4.and (k5.and k6)))))).exists
@@ -319,7 +319,7 @@ theorem isRupert_prismShape (v A B e : ℝ³) (l α β z1 z2 : ℝ) (he : e ≠ 
   rcases lt_or_gt_of_ne hdet with h | h
   · rw [prismShape_swap]
     refine isRupert_prismShape_pos v B A e l β α z2 z1 he hB hA ?_ hl hβ0 hβ1 hα0 hα1 hz2 hz1
-    rw [det3_swap]; linarith
+    rw [det3_swap]; linarith only [h]
   · exact isRupert_prismShape_pos v A B e l α β z1 z2 he hA hB h hl hα0 hα1 hβ0 hβ1 hz1 hz2
 
 /-! ### Group A: `QuadTripleRect` forces a prism shape -/
@@ -366,9 +366,9 @@ theorem eq_smul_of_ker_both (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ) (v e w y z : ℝ³) 
     have := aff_lin f1 (v + e) v; rw [add_sub_cancel_left, he1, hv1] at this; simpa using this
   have hLe2 : f2.linear e = 0 := by
     have := aff_lin f2 (v + e) v; rw [add_sub_cancel_left, he2, hv2] at this; simpa using this
-  have hLy2 : f2.linear (y - v) < 0 := by rw [aff_lin]; linarith
-  obtain ⟨α, ζ, h⟩ := ker_eq_span_pair f1.linear (z - v) (by rw [aff_lin]; linarith) (y - v) e w
-    (by rw [aff_lin]; linarith) hLe1 hw1 (by
+  have hLy2 : f2.linear (y - v) < 0 := by rw [aff_lin]; linarith only [hv2, hy2]
+  obtain ⟨α, ζ, h⟩ := ker_eq_span_pair f1.linear (z - v) (by rw [aff_lin]; linarith only [hv1, hz1]) (y - v) e w
+    (by rw [aff_lin]; linarith only [hv1, hy1]) hLe1 hw1 (by
       intro s r hsr
       have h2 := congrArg f2.linear hsr
       rw [map_add, map_smul, map_smul, hLe2, map_zero] at h2
@@ -376,7 +376,7 @@ theorem eq_smul_of_ker_both (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ) (v e w y z : ℝ³) 
       have hs : s = 0 := by
         rcases mul_eq_zero.mp h2 with h | h
         · exact h
-        · linarith
+        · linarith only [h, hLy2]
       subst hs
       simp only [zero_smul, zero_add] at hsr
       exact ⟨rfl, (smul_eq_zero.mp hsr).resolve_right he⟩)
@@ -386,7 +386,7 @@ theorem eq_smul_of_ker_both (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ) (v e w y z : ℝ³) 
   have hα : α = 0 := by
     rcases mul_eq_zero.mp h2.symm with h | h
     · exact h
-    · linarith
+    · linarith only [h, hLy2]
   exact ⟨ζ, by rw [h, hα, zero_smul, zero_add]⟩
 
 /-- **A2** (the faces): `Q1 = {v, p', p, r1}` with `p = p' + l e` and `r1 = v + α(p' - v) + ζ e`,
@@ -417,9 +417,9 @@ theorem quadFace_coords {V Q1 : Finset ℝ³} {v p p' e : ℝ³} (f1 f2 : ℝ³ 
     simp at this; omega
   have hneg0 := hfar x0 hx0 hx0v
   have hp'v : p' ≠ v := by
-    intro h; have := hpm' x0 hx0; rw [h, hf2v] at this; linarith
+    intro h; have := hpm' x0 hx0; rw [h, hf2v] at this; linarith only [hneg0, this]
   have hpv : p ≠ v := by
-    intro h; have := hpm x0 hx0; rw [h, hf2v] at this; linarith
+    intro h; have := hpm x0 hx0; rw [h, hf2v] at this; linarith only [hneg0, this]
   have hpp' : p ≠ p' := fun h => hne (by rw [h])
   have hfp' : f2 p' < 0 := hfar p' hp' hp'v
   have hfpp : f2 p = f2 p' := le_antisymm (hpm p' hp') (hpm' p hp)
@@ -456,7 +456,7 @@ theorem quadFace_coords {V Q1 : Finset ℝ³} {v p p' e : ℝ³} (f1 f2 : ℝ³ 
     · rintro (rfl | rfl | rfl | rfl) <;> assumption
   -- coordinates of r1
   have hp'v0 : p' - v ≠ 0 := sub_ne_zero.mpr hp'v
-  obtain ⟨α, ζ, hαζ⟩ := ker_eq_span_pair f1.linear (z - v) (by rw [aff_lin]; linarith) (p' - v) e
+  obtain ⟨α, ζ, hαζ⟩ := ker_eq_span_pair f1.linear (z - v) (by rw [aff_lin]; linarith only [hf1v, hz]) (p' - v) e
     (r1 - v) (by rw [aff_lin, hf1 p' hp', hf1v]; simp) hLe1
     (by rw [aff_lin, hf1 r1 hr1Q, hf1v]; simp) (by
       intro s r hsr
@@ -477,10 +477,10 @@ theorem quadFace_coords {V Q1 : Finset ℝ³} {v p p' e : ℝ³} (f1 f2 : ℝ³ 
     exact h2
   have hfr1 : f2 r1 < 0 := hfar r1 hr1Q hr1v
   have hα0 : 0 < α := by
-    by_contra h; push Not at h; nlinarith
+    by_contra h; push Not at h; nlinarith only [h, hf2r, hfp', hfr1]
   have hα1 : α ≤ 1 := by
     by_contra h; push Not at h
-    have := hpm' r1 hr1Q; nlinarith
+    have := hpm' r1 hr1Q; nlinarith only [h, hf2r, hfp', this]
   have hα1' : α ≠ 1 := by
     intro h
     have hpV := hQV hp; have hp'V := hQV hp'; have hrV := hQV hr1Q
@@ -507,7 +507,7 @@ theorem face_ne_v {Q : Finset ℝ³} {v a : ℝ³} (fb : ℝ³ →ᵃ[ℝ] ℝ) 
     simp at this; omega
   obtain ⟨x0, hx0, hx0v⟩ := hx
   refine ⟨⟨x0, hx0, hx0v⟩, ?_⟩
-  intro h; have := ham x0 hx0; rw [h, hfbv] at this; linarith [hfar x0 hx0 hx0v]
+  intro h; have := ham x0 hx0; rw [h, hfbv] at this; linarith only [hfar x0 hx0 hx0v, this]
 
 theorem minimizer_dir {V Q : Finset ℝ³} {v e a b : ℝ³} (fa fb : ℝ³ →ᵃ[ℝ] ℝ)
     (hc : Q.card = 4) (hvQ : v ∈ Q) (hfa : ∀ x ∈ Q, fa x = 0) (hfbv : fb v = 0)
@@ -542,7 +542,7 @@ theorem det3_ne_planes (L1 L2 : ℝ³ →ₗ[ℝ] ℝ) (A B e : ℝ³) (he : e �
   have hc := congrArg L1 (det3_cramer A B e (cross e A))
   simp only [map_add, map_sub, map_smul, hA1, he1, h0, zero_smul, map_zero, smul_eq_mul,
     mul_zero, add_zero] at hc
-  have h3 : det3 A e (cross e A) * L1 B = 0 := by linarith
+  have h3 : det3 A e (cross e A) * L1 B = 0 := by linarith only [hc]
   have h4 : det3 A e (cross e A) = 0 := (mul_eq_zero.mp h3).resolve_right hB1
   have h5 : det3 e A (cross e A) = 0 := by rw [det3_swap, h4]; simp
   have h6 : det3 e A (cross e A) = ⟪cross e A, cross e A⟫ := by rw [det3, real_inner_comm]
@@ -621,7 +621,7 @@ theorem prismShape_of_quadTripleRect {V Q1 Q2 : Finset ℝ³} {v : ℝ³}
       · rw [h] at hwe
         exact ⟨p', p, q', q, hp', hp, hq', hq, hpm', hpm, hqm', hqm, hpq', hpq, hne.symm,
           by rw [inner_sub_left, hpq', hwe, sub_self]⟩
-  have hav' : ⟪a, e⟫ = ⟪v, e⟫ := by rw [inner_sub_left] at hav; linarith
+  have hav' : ⟪a, e⟫ = ⟪v, e⟫ := by rw [inner_sub_left] at hav; linarith only [hav]
   have hcv' : ⟪c, e⟫ = ⟪v, e⟫ := by rw [← hac]; exact hav'
   obtain ⟨l, α, ζ, hbl, hα0, hα1, hζ, hQ1e⟩ := quadFace_coords (V := V) f1 f2 hgen h1V hc1 hvQ1 hf1
     hz1 hf2v hfar1 he he1 he2 hy1 hb ha hbm ham hab.symm hav
@@ -638,7 +638,7 @@ theorem prismShape_of_quadTripleRect {V Q1 Q2 : Finset ℝ³} {v : ℝ³}
     apply mul_right_cancel₀ hee; rw [← h1, ← h1', hbd, hac]
   subst hll
   have hl0 : l ≠ 0 := by
-    intro h; apply hab; rw [h, zero_mul] at h1; linarith
+    intro h; apply hab; rw [h, zero_mul] at h1; linarith only [h1]
   have hr1 : ⟪v + α • (a - v) + ζ • e - v, e⟫ = ζ * ⟪e, e⟫ := by
     simp only [inner_sub_left, inner_add_left, real_inner_smul_left, hav']; ring
   have hr2 : ⟪v + β • (c - v) + ζ' • e - v, e⟫ = ζ' * ⟪e, e⟫ := by
@@ -675,21 +675,21 @@ theorem prismShape_of_quadTripleRect {V Q1 Q2 : Finset ℝ³} {v : ℝ³}
   have hbQ : b ∈ Q1 ∪ Q2 := Finset.mem_union_left _ hb
   have hr1Q' : v + α • (a - v) + ζ • e ∈ Q1 ∪ Q2 := Finset.mem_union_left _ hr1Q
   have hr2Q' : v + β • (c - v) + ζ' • e ∈ Q1 ∪ Q2 := Finset.mem_union_right _ hr2Q
-  have hbv : ⟪b - v, e⟫ = l * ⟪e, e⟫ := by rw [inner_sub_left]; linarith
+  have hbv : ⟪b - v, e⟫ = l * ⟪e, e⟫ := by rw [inner_sub_left]; linarith only [h1, hav']
   rcases hS with hS | hS
   · have hl1 := hS b hbQ
     have hl2 := hS _ hr1Q'
     have hl3 := hS _ hr2Q'
     have hlp : 0 < l := by
-      have : 0 ≤ l := by by_contra h; push Not at h; nlinarith
+      have : 0 ≤ l := by by_contra h; push Not at h; nlinarith only [h, h1, hav', hee', hl1]
       exact lt_of_le_of_ne this (Ne.symm hl0)
     have hz1p : 0 < ζ := by
       have : 0 ≤ ζ := by
-        by_contra h; push Not at h; rw [inner_sub_left] at hr1; nlinarith
+        by_contra h; push Not at h; rw [inner_sub_left] at hr1; nlinarith only [h, hee', hl2, hr1]
       exact lt_of_le_of_ne this (Ne.symm hζ)
     have hz2p : 0 < ζ' := by
       have : 0 ≤ ζ' := by
-        by_contra h; push Not at h; rw [inner_sub_left] at hr2; nlinarith
+        by_contra h; push Not at h; rw [inner_sub_left] at hr2; nlinarith only [h, hee', hl3, hr2]
       exact lt_of_le_of_ne this (Ne.symm hζ')
     exact final e l ζ ζ' he hLe1 hLe2 (by rw [real_inner_comm]; exact hav)
       (by rw [real_inner_comm, inner_sub_left, hcv', sub_self]) hlp hz1p hz2p hQ1' hQ2'
@@ -697,20 +697,20 @@ theorem prismShape_of_quadTripleRect {V Q1 Q2 : Finset ℝ³} {v : ℝ³}
     have hl2 := hS _ hr1Q'
     have hl3 := hS _ hr2Q'
     have hlp : l < 0 := by
-      have : l ≤ 0 := by by_contra h; push Not at h; nlinarith
+      have : l ≤ 0 := by by_contra h; push Not at h; nlinarith only [h, h1, hav', hee', hl1]
       exact lt_of_le_of_ne this hl0
     have hz1p : ζ < 0 := by
       have : ζ ≤ 0 := by
-        by_contra h; push Not at h; rw [inner_sub_left] at hr1; nlinarith
+        by_contra h; push Not at h; rw [inner_sub_left] at hr1; nlinarith only [h, hee', hl2, hr1]
       exact lt_of_le_of_ne this hζ
     have hz2p : ζ' < 0 := by
       have : ζ' ≤ 0 := by
-        by_contra h; push Not at h; rw [inner_sub_left] at hr2; nlinarith
+        by_contra h; push Not at h; rw [inner_sub_left] at hr2; nlinarith only [h, hee', hl3, hr2]
       exact lt_of_le_of_ne this hζ'
     refine final (-e) (-l) (-ζ) (-ζ') (neg_ne_zero.mpr he) (by rw [map_neg, hLe1, neg_zero])
       (by rw [map_neg, hLe2, neg_zero]) (by rw [inner_neg_left, real_inner_comm, hav, neg_zero])
       (by rw [inner_neg_left, real_inner_comm, inner_sub_left, hcv', sub_self, neg_zero])
-      (by linarith) (by linarith) (by linarith) ?_ ?_
+      (by linarith only [hlp]) (by linarith only [hz1p]) (by linarith only [hz2p]) ?_ ?_
     · rw [neg_smul_neg, neg_smul_neg]; exact hQ1'
     · rw [neg_smul_neg, neg_smul_neg]; exact hQ2'
 

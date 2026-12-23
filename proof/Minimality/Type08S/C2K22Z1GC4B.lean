@@ -162,13 +162,13 @@ theorem k22z1g_c4 {a a' b b' c c' d : ℝ³} (W : Norm08w a a' b b' c c' d) (h :
   · intro v1 v2 hC hw
     obtain ⟨e0, e1, e2, e3, e4, f0, f1, f2, f3, f4⟩ := k19_z5
     refine k19_lexUni_nb _ _ hw 3 ?_ ?_ ?_
-    · rw [e3]; left; simp only [k22z1gc4Y_2, k22z1gc4Y_3, z2, z3]; nlinarith
+    · rw [e3]; left; simp only [k22z1gc4Y_2, k22z1gc4Y_3, z2, z3]; linarith only [mul_pos (by linarith : (0:ℝ) < 1 + k) hqq]
     · rw [f3]; left; simp only [k22z1gc4Y_4, k22z1gc4Y_3, z4, z3]; linarith [mul_pos hu0 hpp, mul_pos hk0 (mul_pos hu0 hpp)]
     · intro i hi
       rcases z5_cases i with rfl | rfl | rfl | rfl | rfl
-      · right; rw [f0]; left; simp only [k22z1gc4Y_0, k22z1gc4Y_1, z0, z1]; nlinarith [mul_pos hu0 hpp]
+      · right; rw [f0]; left; simp only [k22z1gc4Y_0, k22z1gc4Y_1, z0, z1]; linarith only [mul_pos hu0 hpp, mul_pos hu0 (mul_pos hu0 hpp)]
       · right; rw [f1]; left; simp only [k22z1gc4Y_1, k22z1gc4Y_2, z1, z2]; linarith
-      · right; rw [f2]; left; simp only [k22z1gc4Y_2, k22z1gc4Y_3, z2, z3]; nlinarith
+      · right; rw [f2]; left; simp only [k22z1gc4Y_2, k22z1gc4Y_3, z2, z3]; linarith only [mul_pos (by linarith : (0:ℝ) < 1 + k) hqq]
       · exact absurd rfl hi
       · left; rw [e4]; left; simp only [k22z1gc4Y_4, k22z1gc4Y_3, z4, z3]; linarith [mul_pos hu0 hpp, mul_pos hk0 (mul_pos hu0 hpp)]
   · intro l hl

@@ -76,7 +76,7 @@ theorem k95_gwb {a a' b b' c c' d : ℝ³} {α1 β1 β6 γ6 : ℝ}
     rw [ha', hb', hb6m, hg6m, hα, hβ]; module
   -- signs from the atoms
   have hsig : 0 < m*(u+v+1) - v := by
-    rw [hb6m, hg6m, hα, hβ] at hσ; nlinarith [hσ]
+    rw [hb6m, hg6m, hα, hβ] at hσ; linarith only [hσ]
   have hPm : 0 < k92Pm u v m x y := by
     unfold k92Pm
     have h1 := mul_pos hm hWn
@@ -179,7 +179,7 @@ theorem k95_gwb {a a' b b' c c' d : ℝ³} {α1 β1 β6 γ6 : ℝ}
     intro h
     rw [← hlamd, hα, hβ] at h
     have hPB : 0 < -u*k92Ac u v m x y - (v+1)*k92Bc u v m x y := by
-      nlinarith [mul_pos (sub_pos.2 (by linarith : (v+1)*lam < u)) (neg_pos.2 hAc), hlamc]
+      linear_combination mul_pos (sub_pos.2 (by linarith : (v+1)*lam < u)) (neg_pos.2 hAc) + (v+1) * hlamc
     have hq := hQ1 hPB
     rw [ipc (b' - a') (c - d) (u+1) (-((v+1)*m)) (v+1-(1+u*m)) 0 0 1
       (by rw [hb', ha', hb6m, hg6m, hα, hβ]; module) eC]
@@ -189,7 +189,7 @@ theorem k95_gwb {a a' b b' c c' d : ℝ³} {α1 β1 β6 γ6 : ℝ}
     rw [← hlamd, hα, hβ] at h
     have h' : 0 ≤ v*lam - (u+1) := by linarith
     have hPC : 0 ≤ (u+1)*k92Ac u v m x y + v*k92Bc u v m x y := by
-      nlinarith [mul_nonneg h' (neg_nonneg.2 hAc.le), hlamc]
+      linear_combination mul_nonneg h' (neg_nonneg.2 hAc.le) - v * hlamc
     have hq := hQ2 hPC
     rw [ipc (a' - b') (c - d) (-(u+1)) ((v+1)*m) (1+u*m-(v+1)) 0 0 1 e_apb eC]
     have e : k92G u v x y (-(u+1)) ((v+1)*m) (1+u*m-(v+1)) 0 0 1 =

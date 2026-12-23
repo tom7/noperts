@@ -143,7 +143,7 @@ theorem k34lw_Sq {a a' b b' c c' d : ℝ³} {α1 β1 γ6 : ℝ}
   have hN0 : 0 < ⟪c - d, c - d⟫ - ⟪a - d, c - d⟫ := by rw [hpq]; linarith
   have k1 : 0 < m1 := by
     rw [e1]; rw [hpq]
-    nlinarith [mul_pos hγ6 hqq, mul_pos (mul_pos hγ6 hγ6) hqq, mul_nonneg (by linarith : (0:ℝ) ≤ γ6 - (β1 - 1)) hX, mul_pos hγ6 hν0]
+    nlinarith only [hX, mul_pos hγ6 hqq, mul_pos (mul_pos hγ6 hγ6) hqq, mul_nonneg (by linarith : (0:ℝ) ≤ γ6 - (β1 - 1)) hX, mul_pos hγ6 hν0]
   have key : γ6 * (⟪a - d, a - d⟫ - ⟪a - d, c - d⟫) * m3 = γ6 * m1 * (⟪a - d, c - d⟫ - ⟪c - d, c - d⟫) := by
     linear_combination (β1 - 1) * hE - m3 * e1 + m1 * e3
   have hlt : ν * (⟪a - d, a - d⟫ - ⟪a - d, c - d⟫) < ⟪c - d, c - d⟫ - ⟪a - d, c - d⟫ := by
@@ -163,7 +163,7 @@ theorem k34lw_Sq {a a' b b' c c' d : ℝ³} {α1 β1 γ6 : ℝ}
   have e5 : b' - a = (α1 - 1) • (a - d) + β1 • (c - d) := by rw [hb']; module
   rw [e5, inner_add_right, inner_smul_right, inner_smul_right, ← hm1, ← hm3]
   have : α1 - 1 = β1 * ν := hνβ.symm
-  rw [this]; nlinarith [mul_pos hβ0 hβ0]
+  rw [this]; linarith only [mul_neg_of_pos_of_neg hβ0 hnum]
 
 
 end C2

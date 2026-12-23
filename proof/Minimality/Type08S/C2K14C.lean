@@ -104,14 +104,14 @@ theorem k14_H2tie_hasLexCell {a a' b b' c c' d : ℝ³} {α1 β1 β6 γ6 : ℝ}
       have h2 : b - c = (0:ℝ) • p + (1:ℝ) • q + (-1:ℝ) • r := by rw [hq, hr]; module
       rw [this, h2, k6m_ip]; ring
     rw [hm1] at e
-    nlinarith
+    exact pos_of_mul_pos_right (show 0 < β1 * (⟪q, q⟫ - ⟪q, r⟫) by linarith only [e, m2]) (by linarith : (0:ℝ) ≤ β1)
   have hm3 : ⟪q, r⟫ - ⟪r, r⟫ < 0 := by
     have e : ⟪b' - d, b - c⟫ = α1 * (⟪p, q⟫ - ⟪p, r⟫) + β1 * (⟪q, r⟫ - ⟪r, r⟫) := by
       have : b' - d = α1 • p + (0:ℝ) • q + β1 • r := by rw [hb']; simp only [hp, hr]; module
       have h2 : b - c = (0:ℝ) • p + (1:ℝ) • q + (-1:ℝ) • r := by rw [hq, hr]; module
       rw [this, h2, k6m_ip]; ring
     rw [hm1] at e
-    nlinarith
+    exact neg_of_mul_neg_right (show β1 * (⟪q, r⟫ - ⟪r, r⟫) < 0 by linarith only [e, m3]) (by linarith : (0:ℝ) ≤ β1)
   have inner_lt : ∀ X Y : ℝ³, ⟪X - Y, R⟫ < 0 → ⟪X, R⟫ < ⟪Y, R⟫ := by
     intro X Y h; rw [inner_sub_left] at h; linarith
   have hcR : ⟪c - a', R⟫ = (-β6) * ((1 - α1) * ⟪p, q⟫ - β1 * ⟪q, r⟫) + (1 - γ6) * ((1 - α1) * ⟪p, r⟫ - β1 * ⟪r, r⟫) := by
@@ -119,7 +119,7 @@ theorem k14_H2tie_hasLexCell {a a' b b' c c' d : ℝ³} {α1 β1 β6 γ6 : ℝ}
     rw [this, key]; ring
   -- zB - zC > 0
   have hBC : 0 < ((1 - α1) * ⟪p, q⟫ - β1 * ⟪q, r⟫) - ((1 - α1) * ⟪p, r⟫ - β1 * ⟪r, r⟫) := by
-    rw [hm1]; nlinarith
+    rw [hm1]; linarith only [mul_pos (by linarith : (0:ℝ) < β1) (show 0 < ⟪r, r⟫ - ⟪q, r⟫ by linarith only [hm3])]
   have hR0 : R ≠ 0 := by intro h0; apply hΔ; rw [h0]; simp [det3_expand]
   have hlit' : ⟪c - a', R⟫ = 0 := hlit
   have hcR0 : (-β6) * ((1 - α1) * ⟪p, q⟫ - β1 * ⟪q, r⟫) + (1 - γ6) * ((1 - α1) * ⟪p, r⟫ - β1 * ⟪r, r⟫) = 0 := by
@@ -127,9 +127,9 @@ theorem k14_H2tie_hasLexCell {a a' b b' c c' d : ℝ³} {α1 β1 β6 γ6 : ℝ}
   set zB := (1 - α1) * ⟪p, q⟫ - β1 * ⟪q, r⟫ with hzB
   set zC := (1 - α1) * ⟪p, r⟫ - β1 * ⟪r, r⟫ with hzC
   have hzC0 : zC < 0 := by
-    nlinarith [mul_pos (by linarith : (0:ℝ) < β6) hBC]
+    exact neg_of_mul_neg_right (show (β6 + γ6 - 1) * zC < 0 by linarith only [mul_pos (by linarith : (0:ℝ) < β6) hBC, hcR, hlit']) (by linarith : (0:ℝ) ≤ β6 + γ6 - 1)
   have hzB0 : zB < 0 := by
-    nlinarith [mul_pos (by linarith : (0:ℝ) < 1 - γ6) (neg_pos.2 hzC0)]
+    exact neg_of_mul_neg_right (show β6 * zB < 0 by linarith only [mul_pos (by linarith : (0:ℝ) < 1 - γ6) (neg_pos.2 hzC0), hcR, hlit']) (by linarith : (0:ℝ) ≤ β6)
   have hm0 : κ * (α1 - 1) / β1 = -1 := by
     have : κ * (α1 - 1) = -β1 := by linarith
     rw [this]; field_simp
@@ -147,7 +147,7 @@ theorem k14_H2tie_hasLexCell {a a' b b' c c' d : ℝ³} {α1 β1 β6 γ6 : ℝ}
       · rw [eB', eC']
         apply inner_lt
         have : b' - c' = (0:ℝ) • p + (-β1) • q + β1 • r := by rw [hb', hc']; simp only [hp, hq, hr]; module
-        rw [this, key]; nlinarith
+        rw [this, key]; linarith only [mul_pos (by linarith : (0:ℝ) < β1) hBC]
       · rw [eC', eA']
         exact inner_lt _ _ hneg
     exact ⟨R, hR0, hA⟩
@@ -172,7 +172,7 @@ theorem k14_H2tie_hasLexCell {a a' b b' c c' d : ℝ³} {α1 β1 β6 γ6 : ℝ}
         have e3 : fcomb q r R 1 (-1) 0 = (0:ℝ) • p + (1:ℝ) • q + (-1:ℝ) • r := by
           simp only [fcomb]; module
         rw [e3, e2, k6m_ip]
-        nlinarith
+        linarith only [mul_pos (by linarith : (0:ℝ) < β6) hm2, mul_pos (sub_pos.2 hγ61) (neg_pos.2 hm3)]
       · rw [eA', eC']
         have hp2 : 0 < ⟪c' - a', R⟫ := hpos
         rw [inner_sub_left] at hp2
@@ -187,7 +187,7 @@ theorem k14_H2tie_hasLexCell {a a' b b' c c' d : ℝ³} {α1 β1 β6 γ6 : ℝ}
         · left
           apply inner_lt
           have : c' - a = (α1 - 1) • p + β1 • q + (0:ℝ) • r := by rw [hc', hp, hq]; module
-          rw [this, key]; nlinarith
+          rw [this, key]; linarith only [mul_nonpos_of_nonneg_of_nonpos (by linarith : (0:ℝ) ≤ α1 - 1) hA0, mul_neg_of_pos_of_neg (by linarith : (0:ℝ) < β1) hzB0]
         · right
           apply inner_lt
           have : d - a = (-1:ℝ) • p + (0:ℝ) • q + (0:ℝ) • r := by rw [hp]; module

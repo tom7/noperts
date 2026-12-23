@@ -124,7 +124,7 @@ theorem k28h5b_tsc {D a1 b1 b6 g6 Ez Fz v1 v2 : ℝ} (hD : 0 < D) (ha1 : 1 < a1)
             k28h5bY_3, k28h5bY_4, Prod.fst_sub, Prod.snd_sub, Prod.mk_sub_mk]
          first
          | (left; linarith)
-         | (right; refine ⟨by ring, by nlinarith⟩))
+         | (right; refine ⟨by ring, lt_of_lt_of_eq (mul_pos hD (mul_pos (mul_pos (mul_pos b1p b1p) hE) hv)) (by ring)⟩))
   · intro t ht i
     simp only [List.mem_cons, List.not_mem_nil, or_false] at ht
     rcases ht with rfl | rfl <;>

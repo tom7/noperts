@@ -69,7 +69,7 @@ theorem tpA1ii_pos_hasLexCell {a a' b b' c c' d : ℝ³} (N : Norm08 a a' b b' c
     intro y hy
     simp only [eO, eA, eB, eC, eC', eB', eA']
     simp only [V8, Finset.mem_insert, Finset.mem_singleton] at hy
-    tauto
+    rcases hy with h | h | h | h | h | h | h <;> simp only [h, true_or, or_true]
   have hCC : ⟪q, r⟫ = ⟪c - d, b - d⟫ := real_inner_comm _ _
   have hC : 0 < ⟪q, r⟫ := by rw [hCC]; exact hCp
   have es1 : ⟪a' - c', r⟫ = (β6 - β1) * ⟪q, r⟫ + γ6 * ⟪r, r⟫ - ⟪p, r⟫ := by
@@ -90,7 +90,7 @@ theorem tpA1ii_pos_hasLexCell {a a' b b' c c' d : ℝ³} (N : Norm08 a a' b b' c
       by_contra hcon
       push Not at hcon
       rw [hXE] at hge
-      nlinarith
+      linarith only [hge, mul_neg_of_neg_of_pos (sub_neg.2 hcon) hEE]
     have h1' := h1 hge
     rw [es1] at h1'
     rcases lt_trichotomy ((β6 - β1) * ⟪q, r⟫ + γ6 * ⟪r, r⟫ - ⟪p, r⟫) 0 with hn | hz | hpp
@@ -125,7 +125,7 @@ theorem tpA1ii_pos_hasLexCell {a a' b b' c c' d : ℝ³} (N : Norm08 a a' b b' c
       by_contra hcon
       push Not at hcon
       rw [hXE] at hlt
-      nlinarith
+      linarith only [hlt, mul_nonneg (sub_nonneg.2 hcon) hEE.le]
     have h2' := h2 hlt
     rw [es2] at h2'
     rcases lt_trichotomy ((1 - β1) * ⟪q, r⟫ - ⟪p, r⟫) 0 with hn | hz | hpp

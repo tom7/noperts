@@ -75,10 +75,10 @@ theorem k28l2_Bp {a a' b b' c c' d : ℝ³} {α1 β1 β6 γ6 : ℝ}
   simp only [hPR] at hD' hB' hB0'
   have hq : ⟪Q, R⟫ < ⟪Q, Q⟫ := by
     by_contra hn; push Not at hn
-    nlinarith [mul_nonneg (by linarith : (0:ℝ) ≤ β1) (sub_nonneg.2 hn)]
+    linarith only [mul_nonneg (by linarith : (0:ℝ) ≤ β1) (sub_nonneg.2 hn), hm1', congrArg (α1 * ·) hPR]
   have hr : ⟪Q, R⟫ < ⟪R, R⟫ := by
     by_contra hn; push Not at hn
-    nlinarith [mul_nonneg (by linarith : (0:ℝ) ≤ β1) (sub_nonneg.2 hn)]
+    linarith only [mul_nonneg (by linarith : (0:ℝ) ≤ β1) (sub_nonneg.2 hn), hm2', congrArg (α1 * ·) hPR]
   have hD'' : (1 - α1) * mp - β1 * mr ≤ 0 := by rw [hmp, hmr]; linarith [hD']
   have hB'' : α1 * mp + (β1 - 1) * mr ≤ 0 := by rw [hmp, hmr]; linarith [hB']
   have hBs : α1 * mp + (β1 - 1) * mr ≠ 0 := by
@@ -93,10 +93,10 @@ theorem k28l2_Bp {a a' b b' c c' d : ℝ³} {α1 β1 β6 γ6 : ℝ}
   have hμt : μ * (-mp) = mr := by rw [hμ, div_mul_cancel₀ _ ht.ne']
   have hE5 : α1 ≤ β1 * μ + 1 := by
     by_contra hn; push Not at hn
-    nlinarith [mul_pos (sub_pos.2 hn) ht]
+    linarith only [mul_pos (sub_pos.2 hn) ht, hD'', congrArg (β1 * ·) hμt]
   have hE6 : (β1 - 1) * μ < α1 := by
     by_contra hn; push Not at hn
-    nlinarith [mul_le_mul_of_nonneg_right hn ht.le]
+    linarith only [mul_le_mul_of_nonneg_right hn ht.le, hB'', hBlt, hn, congrArg ((β1 - 1) * ·) hμt]
   obtain ⟨r, hr'⟩ : ∃ r : ℝ³, r = R + μ • P := ⟨_, rfl⟩
   have hΔ : det3 P Q r ≠ 0 := by
     have e : det3 P Q r = det3 P Q R := by
@@ -119,7 +119,7 @@ theorem k28l2_Bp {a a' b b' c c' d : ℝ³} {α1 β1 β6 γ6 : ℝ}
     rw [← hR, hr']
     simp only [inner_add_right, inner_smul_right, hRP, hPR]
     by_contra hn; push Not at hn
-    nlinarith [mul_nonneg ht.le (neg_nonneg.2 hn), hμt]
+    linarith only [mul_nonneg ht.le (neg_nonneg.2 hn), ‹0 < -mp * ⟪R, R⟫ + mr * ⟪P, Q⟫›, congrArg (· * ⟪P, Q⟫) hμt]
   obtain ⟨m1, hm1d⟩ : ∃ m1 : ℝ, m1 = ⟪c' - a, P⟫ := ⟨_, rfl⟩
   obtain ⟨m2, hm2d⟩ : ∃ m2 : ℝ, m2 = ⟪c' - a, Q⟫ := ⟨_, rfl⟩
   have hm1p : 0 < m1 := by
@@ -182,7 +182,7 @@ theorem k28l2_Bp {a a' b b' c c' d : ℝ³} {α1 β1 β6 γ6 : ℝ}
         y = fpoint P Q r d (α1 - β1 * μ, 0, β1) := by
       rw [Ea, Ec', Ea', Ec, Ed, Eb, Eb']
       simp only [V8, Finset.mem_insert, Finset.mem_singleton] at hy
-      tauto
+      rcases hy with h | h | h | h | h | h | h <;> simp only [h, true_or, or_true]
     have hT : ∀ v1 v2 : ℝ, k18Cone [((0:ℝ), (-1:ℝ)), (m1, m2)] v1 v2 → ∀ D : ℝ, 0 < D →
         ∀ t ∈ [((0 : ℝ), (1 : ℝ), (0 : ℝ)), (α1 - β1 * μ, 0, β1)], ∀ i : ZMod 5,
           TSc D (k28l2bY α1 β1 β6 γ6 μ (i + 1) - k28l2bY α1 β1 β6 γ6 μ i)

@@ -79,7 +79,7 @@ theorem isRupert_type13 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
     intro f g i j k hij hik hjk fi fj fk gi gj gk y w hfw hgw
     rw [div_eq_div_iff hfw hgw]
     have := vanish3_ratio f g (fun h => hij (hx h)) (ncol i j k hij hik hjk) fi fj fk gi gj gk y w
-    linarith
+    linarith only [this]
   set QA := ({0, 1, 4, 5} : Finset (Fin 7)).image x
   set QB := ({2, 4, 5, 6} : Finset (Fin 7)).image x
   set QD := ({1, 2, 3} : Finset (Fin 7)).image x
@@ -141,7 +141,7 @@ theorem isRupert_type13 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
       change _ * fG (x 5) = Δ * _ at k
       rw [h0, zero_mul] at k
       have := mul_neg_of_pos_of_neg pos g5
-      linarith
+      linarith only [k, this]
     have eD : (Δ1 + Δ2 + Δ3 - Δ) * fD (x 6) - Δ3 * fD (x 5) = 0 := by linear_combination ED
     have eA : (Δ1 + Δ2 + Δ3 - Δ) * fA (x 6) - Δ2 * fA (x 2) + Δ * fA (x 3) = 0 := by
       linear_combination EA
@@ -190,7 +190,7 @@ theorem isRupert_type13 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
           ((hA 4).1 (by decide)) _ _ (n1 _ (hxV 2) (by rw [memQ]; decide)).ne
           ((hA 2).2 (by decide)).ne
       rw [e1, e2]
-      nlinarith
+      nlinarith only [hgt', hk, hu0]
     · -- `s = 1`: the view along the edge `45` has `x3` on its far side; Lemma T′ over the edge
       refine isRupert_of_facets_edge_chord V hgen QA QB (sub _) (sub _) (isFacet_of_index x _ fA hA)
         (isFacet_of_index x _ fB hB) (x 4) (x 5) (fun h => by have := hx h; omega) ?_

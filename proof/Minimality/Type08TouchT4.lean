@@ -460,12 +460,12 @@ theorem isRupert_touchT4 (F : OctFacets a a' b b' c c') (hd : IsCap F d)
           rw [this]
           simp only [hzw, ha3, hU, inner_add_left, real_inner_smul_left, inner_sub_left]
         have h2 : zw + α₁ * (a3 - zw) + β₁ * U = 0 := by rw [← h1]; exact hZc'
-        have h3 : α₁ * a3 < (α₁ - 1) * zv := by nlinarith [mul_pos hβ₁ hUpos]
+        have h3 : α₁ * a3 < (α₁ - 1) * zv := by linear_combination h2 - (α₁ - 1) * hzvw + mul_pos hβ₁ hUpos + mul_pos (sub_pos.2 hα₁1) hUpos
         rw [show (1 - α₁⁻¹) * zv = ((α₁ - 1) * zv) / α₁ by field_simp, lt_div_iff₀ hα₁pos]
         linarith
       have hm' : (1 - β₂) * zv < za := by
         rw [hZa']
-        nlinarith [mul_pos (sub_pos.2 (show 1 - β₂ < α₂ by linarith)) hUpos]
+        linear_combination mul_pos (sub_pos.2 (show 1 - β₂ < α₂ by linarith)) hUpos + (1 - β₂) * hzvw
       exact HFrame.sector5_t4 Fr (V := insert d ({a, a', b, b', c, c'} : Finset ℝ³))
         (cP := b) (mP := a') (fP := c) (rP := b') (gP := c') (wP := d) (aP := a)
         (by

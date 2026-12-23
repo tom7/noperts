@@ -36,8 +36,8 @@ theorem exists_localMin_window {k : ℕ} (z : ZMod k → ℝ) (hz : Function.Inj
   have huL := hmin (L - 1) (Finset.mem_Ioo.mpr ⟨by omega, by omega⟩)
   obtain ⟨p, hp0, hpL, hp1, hp2⟩ := exists_localMax_window (fun i => -z i)
     (fun a b h => hz (neg_injective h)) B L hL u hu.1 hu.2
-    (by show -z B < -z (B + (u : ZMod k)); linarith)
-    (by show -z (B + (L : ZMod k)) < -z (B + (u : ZMod k)); linarith)
+    (by show -z B < -z (B + (u : ZMod k)); linarith only [h0, hu1])
+    (by show -z (B + (L : ZMod k)) < -z (B + (u : ZMod k)); linarith only [h1, huL])
   exact ⟨p, hp0, hpL, by simpa using hp1, by simpa using hp2⟩
 
 /-- At most one local minimum forces at most one local maximum: between two
@@ -60,14 +60,14 @@ theorem localMax_unique_of_localMin_unique {k : ℕ} [NeZero k] (z : ZMod k → 
     intro h1
     rw [h1, Nat.cast_one] at hbd
     rw [hbd, add_sub_cancel_right] at hb1
-    linarith
+    linarith only [ha2, hb1]
   have hba : a = b + ((k - d : ℕ) : ZMod k) := by
     rw [hbd, add_assoc, ← Nat.cast_add, Nat.add_sub_cancel' hdk.le, ZMod.natCast_self, add_zero]
   have hd1' : k - d ≠ 1 := by
     intro h1
     rw [h1, Nat.cast_one] at hba
     rw [hba, add_sub_cancel_right] at ha1
-    linarith
+    linarith only [ha1, hb2]
   -- a local minimum strictly inside each arc
   obtain ⟨p, hp0, hpd, hp1, hp2⟩ := exists_localMin_window z hz a d hdk (by omega)
     (by rw [Nat.cast_one]; exact ha2)
@@ -112,11 +112,11 @@ or (Q4) of the argument with denominators cleared. -/
 theorem plane_below {T1 T2 S U zb x y c : ℝ} (hT1 : 0 < T1) (hT2 : 0 < T2) (hS : 0 < S)
     (hU : 0 < U) (hpl : T1 * T2 * (c - zb) = S * T2 * (x - zb) + U * T1 * (y - zb))
     (hx : x < zb) (hy : y < zb) : c < zb := by
-  have h1 : S * T2 * (x - zb) < 0 := mul_neg_of_pos_of_neg (mul_pos hS hT2) (by linarith)
-  have h2 : U * T1 * (y - zb) < 0 := mul_neg_of_pos_of_neg (mul_pos hU hT1) (by linarith)
+  have h1 : S * T2 * (x - zb) < 0 := mul_neg_of_pos_of_neg (mul_pos hS hT2) (by linarith only [hx])
+  have h2 : U * T1 * (y - zb) < 0 := mul_neg_of_pos_of_neg (mul_pos hU hT1) (by linarith only [hy])
   by_contra h
-  have : 0 ≤ T1 * T2 * (c - zb) := mul_nonneg (mul_pos hT1 hT2).le (by linarith)
-  linarith
+  have : 0 ≤ T1 * T2 * (c - zb) := mul_nonneg (mul_pos hT1 hT2).le (by linarith only [h])
+  linarith only [h1, h2, hpl, this]
 
 /-- The far chord: if the point lies beyond the chord between the two points
 (`S/T1 + U/T2 > 1`) and both coefficients are negative, it is below one of
@@ -127,12 +127,12 @@ theorem plane_far {T1 T2 S U zb x y c : ℝ} (hT1 : 0 < T1) (hT2 : 0 < T2) (hS :
     False := by
   have hc := plane_below hT1 hT2 hS hU hpl hx hy
   have h1 : S * T2 * (x - zb) < S * T2 * (c - zb) :=
-    mul_lt_mul_of_pos_left (by linarith) (mul_pos hS hT2)
+    mul_lt_mul_of_pos_left (by linarith only [hcx]) (mul_pos hS hT2)
   have h2 : U * T1 * (y - zb) < U * T1 * (c - zb) :=
-    mul_lt_mul_of_pos_left (by linarith) (mul_pos hU hT1)
+    mul_lt_mul_of_pos_left (by linarith only [hcy]) (mul_pos hU hT1)
   have h3 : (S * T2 + U * T1) * (c - zb) < T1 * T2 * (c - zb) :=
-    mul_lt_mul_of_neg_right hch (by linarith)
-  nlinarith
+    mul_lt_mul_of_neg_right hch (by linarith only [hc])
+  linarith only [h1, h2, h3, hpl]
 
 /-- The mixed case ((A, B) = (1, 5) in §4): the plane through `b`, `x` (at
 `(T0, 0)`) and `y` (at `(0, T5)`), the far vertex `w` of the first side at
@@ -148,43 +148,43 @@ theorem plane_mixed {T0 T1 T5 S U zb x y w c : ℝ} (hT0 : 0 < T0) (hT5 : 0 < T5
   -- p = zb - x, q = zb - y
   obtain ⟨p, rfl⟩ : ∃ p, x = zb - p := ⟨zb - x, by ring⟩
   obtain ⟨q, rfl⟩ : ∃ q, y = zb - q := ⟨zb - y, by ring⟩
-  have hp0 : 0 < p := by linarith
-  have hq0 : 0 < q := by linarith
-  have hT1 : 0 < T1 := by linarith
+  have hp0 : 0 < p := by linarith only [hx]
+  have hq0 : 0 < q := by linarith only [hy]
+  have hT1 : 0 < T1 := by linarith only [hT0, hT01]
   have hpl' : T0 * T5 * (c - zb) = -(S * T5 * p) - U * T0 * q := by linear_combination hpl
   -- the convex chain: T0 (w - zb) > -T1 p
   have hw : -(T1 * p) < T0 * (w - zb) := by linear_combination hconv
   have hTT : 0 < T0 * T5 := mul_pos hT0 hT5
   -- (∗) from c > w
-  have hcw' : T0 * T5 * (w - zb) < T0 * T5 * (c - zb) := mul_lt_mul_of_pos_left (by linarith) hTT
+  have hcw' : T0 * T5 * (w - zb) < T0 * T5 * (c - zb) := mul_lt_mul_of_pos_left (by linarith only [hcw]) hTT
   have hw5 : T5 * -(T1 * p) < T5 * (T0 * (w - zb)) := mul_lt_mul_of_pos_left hw hT5
   have hstar : U * T0 * q < (T1 - S) * T5 * p := by linear_combination hcw' + hw5 + hpl'
   -- (∗∗) from c > y
-  have hcy' : T0 * T5 * (-q) < T0 * T5 * (c - zb) := mul_lt_mul_of_pos_left (by linarith) hTT
+  have hcy' : T0 * T5 * (-q) < T0 * T5 * (c - zb) := mul_lt_mul_of_pos_left (by linarith only [hcy]) hTT
   have hstar2 : S * T5 * p < (T5 - U) * T0 * q := by linear_combination hcy' + hpl'
   have hUT0q : 0 < U * T0 * q := mul_pos (mul_pos hU hT0) hq0
   have hST5p : 0 < S * T5 * p := mul_pos (mul_pos hS hT5) hp0
   by_cases hS1 : T1 ≤ S
   · have : (T1 - S) * T5 * p ≤ 0 :=
-      mul_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonpos_of_nonneg (by linarith) hT5.le) hp0.le
-    linarith
+      mul_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonpos_of_nonneg (by linarith only [hS1]) hT5.le) hp0.le
+    linarith only [hUT0q, hcw', hpl, hw5, this]
   rw [not_le] at hS1
   by_cases hU5 : T5 ≤ U
   · have : (T5 - U) * T0 * q ≤ 0 :=
-      mul_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonpos_of_nonneg (by linarith) hT0.le) hq0.le
-    linarith
+      mul_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonpos_of_nonneg (by linarith only [hU5]) hT0.le) hq0.le
+    linarith only [hST5p, hcy', hpl, this]
   rw [not_le] at hU5
   -- T0 q < T1 p: (T1 - S) T5 < U T1 (chord) and (∗)
-  have hA : (T1 - S) * T5 * p < U * T1 * p := mul_lt_mul_of_pos_right (by linarith) hp0
+  have hA : (T1 - S) * T5 * p < U * T1 * p := mul_lt_mul_of_pos_right (by linarith only [hch]) hp0
   have e1 : U * (T0 * q) < U * (T1 * p) := by linear_combination hstar + hA
   have e1' : T0 * q < T1 * p := lt_of_mul_lt_mul_left e1 hU.le
   -- T1 p < T0 q: (T5 - U) T1 < S T5 (chord) and (∗∗)
   have hB : (T5 - U) * T1 * (T0 * q) < S * T5 * (T0 * q) :=
-    mul_lt_mul_of_pos_right (by linarith) (mul_pos hT0 hq0)
+    mul_lt_mul_of_pos_right (by linarith only [hch]) (mul_pos hT0 hq0)
   have hstar2' : S * T5 * p * T1 < (T5 - U) * T0 * q * T1 := mul_lt_mul_of_pos_right hstar2 hT1
   have e2 : (S * T5) * (T1 * p) < (S * T5) * (T0 * q) := by linear_combination hstar2' + hB
   have e2' : T1 * p < T0 * q := lt_of_mul_lt_mul_left e2 (mul_pos hS hT5).le
-  linarith
+  linarith only [e1', e2']
 
 /-! ### The cycle core of Theorem B (type 02)
 
@@ -216,21 +216,21 @@ theorem cycles02_A1B6 {z0 z1 z2 z3 z4 z5 z6 t0 t1 t5 t6 s2 u2 : ℝ} (h34 : z3 <
     linear_combination -hQ3
   have Fclaim : z4 < z1 → z4 < z6 → z0 < z3 → z5 < z3 → False := fun h1 h6 h0 h5 => by
     have := plane_below ht0 ht5 hs2 hu2 hQ3 h0 h5
-    have := plane_below ht1 ht6 hs2 hu2 hneg4 (by linarith) (by linarith)
+    have := plane_below ht1 ht6 hs2 hu2 hneg4 (by linarith only [h1]) (by linarith only [h6])
     linarith
   have Fi : z1 < z2 → z6 < z2 → z1 < z4 → z6 < z4 → False := fun ha hb h1 h6 =>
     plane_far ht1 ht6 hs2 hu2 hQ4 hchord h1 h6 ha hb
   have Fii : z2 < z1 → z2 < z6 → z4 < z1 → z4 < z6 → False := fun ha hb h1 h6 =>
-    plane_far ht1 ht6 hs2 hu2 hneg4 hchord (by linarith) (by linarith) (by linarith) (by linarith)
+    plane_far ht1 ht6 hs2 hu2 hneg4 hchord (by linarith only [h1]) (by linarith only [h6]) (by linarith only [ha]) (by linarith only [hb])
   have Fc1 : z3 < z0 → z0 < z1 := fun h => by
     by_contra h'
-    have : 0 < (z0 - z3) * (t1 - t0) := mul_pos (by linarith) (by linarith)
-    have : (z1 - z0) * t0 ≤ 0 := mul_nonpos_of_nonpos_of_nonneg (by linarith) ht0.le
+    have : 0 < (z0 - z3) * (t1 - t0) := mul_pos (by linarith only [h]) (by linarith only [ht01])
+    have : (z1 - z0) * t0 ≤ 0 := mul_nonpos_of_nonpos_of_nonneg (by linarith only [h']) ht0.le
     linarith
   have Fc2 : z3 < z5 → z5 < z6 := fun h => by
     by_contra h'
-    have : 0 < (z5 - z3) * (t6 - t5) := mul_pos (by linarith) (by linarith)
-    have : (z6 - z5) * t5 ≤ 0 := mul_nonpos_of_nonpos_of_nonneg (by linarith) ht5.le
+    have : 0 < (z5 - z3) * (t6 - t5) := mul_pos (by linarith only [h]) (by linarith only [ht56])
+    have : (z6 - z5) * t5 ≤ 0 := mul_nonpos_of_nonpos_of_nonneg (by linarith only [h']) ht5.le
     linarith
   clear hQ3 hQ4 hneg3 hneg4 hch1 hch2 hchord ht0 ht1 ht5 ht6 hs2 hu2 ht01 ht56
   by_contra hcon
@@ -242,10 +242,10 @@ theorem cycles02_A1B6 {z0 z1 z2 z3 z4 z5 z6 t0 t1 t5 t6 s2 u2 : ℝ} (h34 : z3 <
   fin_cases a <;> fin_cases b <;> simp at ha1 ha2 hb1 hb2 hab <;>
     fin_cases c <;> fin_cases d <;> simp at hc1 hc2 hd1 hd2 hcd <;>
     first
-    | linarith
-    | exact Fclaim (by linarith) (by linarith) (by linarith) (by linarith)
-    | exact Fi (by linarith) (by linarith) (by linarith) (by linarith)
-    | exact Fii (by linarith) (by linarith) (by linarith) (by linarith)
+    | linarith only [h34, ha1, ha2, hb1, hb2, hc1, hc2, hd1, hd2]
+    | exact Fclaim (by linarith only [ha2, hb2]) (by linarith only [ha1, hb1]) (by linarith only [hc2, hd2]) (by linarith only [hc1, hd1])
+    | exact Fi (by linarith only [ha2, hb2]) (by linarith only [ha1, hb1]) (by linarith only [ha1, hb1]) (by linarith only [ha2, hb2])
+    | exact Fii (by linarith only [ha1, hb1]) (by linarith only [ha2, hb2]) (by linarith only [ha2, hb2]) (by linarith only [ha1, hb1])
     | linarith [Fc1 (by linarith)]
     | linarith [Fc2 (by linarith)]
     | linarith [Fc1 (by linarith), Fc2 (by linarith)]
@@ -270,26 +270,26 @@ theorem cycles02_A0B6 {z0 z1 z2 z3 z4 z5 z6 t0 t1 t5 t6 s2 u2 : ℝ} (h34 : z3 <
     linear_combination -hQ3
   have Fclaim : z4 < z1 → z4 < z6 → z0 < z3 → z5 < z3 → False := fun h1 h6 h0 h5 => by
     have := plane_below ht0 ht5 hs2 hu2 hQ3 h0 h5
-    have := plane_below ht1 ht6 hs2 hu2 hneg4 (by linarith) (by linarith)
+    have := plane_below ht1 ht6 hs2 hu2 hneg4 (by linarith only [h1]) (by linarith only [h6])
     linarith
   have Fi : z6 < z2 → z0 < z2 → z0 < z3 → z5 < z3 → False := fun ha hb h0 h5 =>
     plane_mixed (T0 := t5) (T1 := t6) (T5 := t0) (S := u2) (U := s2) (zb := z3) (x := z5)
       (y := z0) (w := z6) (c := z2) ht5 ht0 hu2 hs2 ht56 (by linear_combination hQ3) hch2
-      (by linarith) h5 h0 ha hb
+      (by linarith only [hchord]) h5 h0 ha hb
   have Fii : z2 < z0 → z2 < z6 → z4 < z1 → z4 < z6 → False := fun ha hb h1 h6 =>
     plane_mixed (T0 := t1) (T1 := t0) (T5 := t6) (S := s2) (U := u2) (zb := -z4) (x := -z1)
       (y := -z6) (w := -z0) (c := -z2) ht1 ht6 hs2 hu2 ht01 hneg4
-      (by linear_combination hch1) (by linarith) (by linarith) (by linarith) (by linarith)
-      (by linarith)
+      (by linear_combination hch1) (by linarith only [hchord]) (by linarith only [h1]) (by linarith only [h6]) (by linarith only [ha])
+      (by linarith only [hb])
   have Fc1 : z1 < z4 → z0 < z1 := fun h => by
     by_contra h'
-    have : (z1 - z4) * (t0 - t1) < 0 := mul_neg_of_neg_of_pos (by linarith) (by linarith)
-    have : 0 ≤ (z0 - z1) * t1 := mul_nonneg (by linarith) ht1.le
+    have : (z1 - z4) * (t0 - t1) < 0 := mul_neg_of_neg_of_pos (by linarith only [h]) (by linarith only [ht01])
+    have : 0 ≤ (z0 - z1) * t1 := mul_nonneg (by linarith only [h']) ht1.le
     linarith
   have Fc2 : z3 < z5 → z5 < z6 := fun h => by
     by_contra h'
-    have : 0 < (z5 - z3) * (t6 - t5) := mul_pos (by linarith) (by linarith)
-    have : (z6 - z5) * t5 ≤ 0 := mul_nonpos_of_nonpos_of_nonneg (by linarith) ht5.le
+    have : 0 < (z5 - z3) * (t6 - t5) := mul_pos (by linarith only [h]) (by linarith only [ht56])
+    have : (z6 - z5) * t5 ≤ 0 := mul_nonpos_of_nonpos_of_nonneg (by linarith only [h']) ht5.le
     linarith
   clear hQ3 hQ4 hneg3 hneg4 hch1 hch2 hchord ht0 ht1 ht5 ht6 hs2 hu2 ht01 ht56
   by_contra hcon
@@ -301,12 +301,12 @@ theorem cycles02_A0B6 {z0 z1 z2 z3 z4 z5 z6 t0 t1 t5 t6 s2 u2 : ℝ} (h34 : z3 <
   fin_cases a <;> fin_cases b <;> simp at ha1 ha2 hb1 hb2 hab <;>
     fin_cases c <;> fin_cases d <;> simp at hc1 hc2 hd1 hd2 hcd <;>
     first
-    | linarith
-    | exact Fclaim (by linarith) (by linarith) (by linarith) (by linarith)
-    | exact Fi (by linarith) (by linarith) (by linarith) (by linarith)
-    | exact Fii (by linarith) (by linarith) (by linarith) (by linarith)
-    | linarith [Fc1 (by linarith)]
-    | linarith [Fc2 (by linarith)]
+    | linarith only [ha1, ha2, hb1, hb2, hc1, hc2, hd1, hd2]
+    | exact Fclaim (by linarith only [ha2, hb2]) (by linarith only [ha1, hb1]) (by linarith only [hc2, hd2]) (by linarith only [hc1, hd1])
+    | exact Fi (by linarith only [ha1, hb1]) (by linarith only [ha2, hb2, hc1, hd1]) (by linarith only [hc2, hd2]) (by linarith only [hc1, hd1])
+    | exact Fii (by linarith only [ha1, hb1]) (by linarith only [ha2, hb2]) (by linarith only [ha2, hb2]) (by linarith only [ha1, hb1])
+    | linarith only [Fc1 (by linarith), h34, ha1, ha2, hb1, hb2, hc2, hd2]
+    | linarith only [Fc2 (by linarith), h34, ha1, hb1, hc1, hc2, hd1, hd2]
     | linarith [Fc1 (by linarith), Fc2 (by linarith)]
 
 set_option linter.unreachableTactic false in
@@ -329,24 +329,24 @@ theorem cycles02_A1B5 {z0 z1 z2 z3 z4 z5 z6 t0 t1 t5 t6 s2 u2 : ℝ} (h34 : z3 <
     linear_combination -hQ3
   have Fclaim : z4 < z1 → z4 < z6 → z0 < z3 → z5 < z3 → False := fun h1 h6 h0 h5 => by
     have := plane_below ht0 ht5 hs2 hu2 hQ3 h0 h5
-    have := plane_below ht1 ht6 hs2 hu2 hneg4 (by linarith) (by linarith)
+    have := plane_below ht1 ht6 hs2 hu2 hneg4 (by linarith only [h1]) (by linarith only [h6])
     linarith
   have Fi : z1 < z2 → z5 < z2 → z0 < z3 → z5 < z3 → False := fun ha hb h0 h5 =>
     plane_mixed ht0 ht5 hs2 hu2 ht01 hQ3 hch1 hchord h0 h5 ha hb
   have Fii : z2 < z1 → z2 < z5 → z4 < z1 → z4 < z6 → False := fun ha hb h1 h6 =>
     plane_mixed (T0 := t6) (T1 := t5) (T5 := t1) (S := u2) (U := s2) (zb := -z4) (x := -z6)
       (y := -z1) (w := -z5) (c := -z2) ht6 ht1 hu2 hs2 ht56 (by linear_combination hneg4)
-      (by linear_combination hch2) (by linarith) (by linarith) (by linarith) (by linarith)
-      (by linarith)
+      (by linear_combination hch2) (by linarith only [hchord]) (by linarith only [h6]) (by linarith only [h1]) (by linarith only [hb])
+      (by linarith only [ha])
   have Fc1 : z3 < z0 → z0 < z1 := fun h => by
     by_contra h'
-    have : 0 < (z0 - z3) * (t1 - t0) := mul_pos (by linarith) (by linarith)
-    have : (z1 - z0) * t0 ≤ 0 := mul_nonpos_of_nonpos_of_nonneg (by linarith) ht0.le
+    have : 0 < (z0 - z3) * (t1 - t0) := mul_pos (by linarith only [h]) (by linarith only [ht01])
+    have : (z1 - z0) * t0 ≤ 0 := mul_nonpos_of_nonpos_of_nonneg (by linarith only [h']) ht0.le
     linarith
   have Fc2 : z6 < z4 → z5 < z6 := fun h => by
     by_contra h'
-    have : (z6 - z4) * (t5 - t6) < 0 := mul_neg_of_neg_of_pos (by linarith) (by linarith)
-    have : 0 ≤ (z5 - z6) * t6 := mul_nonneg (by linarith) ht6.le
+    have : (z6 - z4) * (t5 - t6) < 0 := mul_neg_of_neg_of_pos (by linarith only [h]) (by linarith only [ht56])
+    have : 0 ≤ (z5 - z6) * t6 := mul_nonneg (by linarith only [h']) ht6.le
     linarith
   clear hQ3 hQ4 hneg3 hneg4 hch1 hch2 hchord ht0 ht1 ht5 ht6 hs2 hu2 ht01 ht56
   by_contra hcon
@@ -358,12 +358,12 @@ theorem cycles02_A1B5 {z0 z1 z2 z3 z4 z5 z6 t0 t1 t5 t6 s2 u2 : ℝ} (h34 : z3 <
   fin_cases a <;> fin_cases b <;> simp at ha1 ha2 hb1 hb2 hab <;>
     fin_cases c <;> fin_cases d <;> simp at hc1 hc2 hd1 hd2 hcd <;>
     first
-    | linarith
-    | exact Fclaim (by linarith) (by linarith) (by linarith) (by linarith)
-    | exact Fi (by linarith) (by linarith) (by linarith) (by linarith)
-    | exact Fii (by linarith) (by linarith) (by linarith) (by linarith)
-    | linarith [Fc1 (by linarith)]
-    | linarith [Fc2 (by linarith)]
+    | linarith only [h34, ha1, ha2, hb1, hb2, hc1, hc2, hd1, hd2]
+    | exact Fclaim (by linarith only [ha2, hb2]) (by linarith only [ha1, hb1]) (by linarith only [hc2, hd2]) (by linarith only [hc1, hd1])
+    | exact Fi (by linarith only [ha2, hb2]) (by linarith only [ha1, hb1, hc2, hd2]) (by linarith only [hc2, hd2]) (by linarith only [hc1, hd1])
+    | exact Fii (by linarith only [ha1, hb1]) (by linarith only [ha2, hb2]) (by linarith only [ha2, hb2]) (by linarith only [ha1, hb1])
+    | linarith only [Fc1 (by linarith), h34, ha2, hb2, hc1, hc2, hd1, hd2]
+    | linarith only [Fc2 (by linarith), h34, ha1, ha2, hb1, hb2, hc1, hd1]
     | linarith [Fc1 (by linarith), Fc2 (by linarith)]
 
 set_option linter.unreachableTactic false in
@@ -386,21 +386,21 @@ theorem cycles02_A0B5 {z0 z1 z2 z3 z4 z5 z6 t0 t1 t5 t6 s2 u2 : ℝ} (h34 : z3 <
     linear_combination -hQ3
   have Fclaim : z4 < z1 → z4 < z6 → z0 < z3 → z5 < z3 → False := fun h1 h6 h0 h5 => by
     have := plane_below ht0 ht5 hs2 hu2 hQ3 h0 h5
-    have := plane_below ht1 ht6 hs2 hu2 hneg4 (by linarith) (by linarith)
+    have := plane_below ht1 ht6 hs2 hu2 hneg4 (by linarith only [h1]) (by linarith only [h6])
     linarith
   have Fi : z0 < z2 → z5 < z2 → z0 < z3 → z5 < z3 → False := fun ha hb h0 h5 =>
     plane_far ht0 ht5 hs2 hu2 hQ3 hchord h0 h5 ha hb
   have Fii : z2 < z0 → z2 < z5 → z3 < z0 → z3 < z5 → False := fun ha hb h0 h5 =>
-    plane_far ht0 ht5 hs2 hu2 hneg3 hchord (by linarith) (by linarith) (by linarith) (by linarith)
+    plane_far ht0 ht5 hs2 hu2 hneg3 hchord (by linarith only [h0]) (by linarith only [h5]) (by linarith only [ha]) (by linarith only [hb])
   have Fc1 : z1 < z4 → z0 < z1 := fun h => by
     by_contra h'
-    have : (z1 - z4) * (t0 - t1) < 0 := mul_neg_of_neg_of_pos (by linarith) (by linarith)
-    have : 0 ≤ (z0 - z1) * t1 := mul_nonneg (by linarith) ht1.le
+    have : (z1 - z4) * (t0 - t1) < 0 := mul_neg_of_neg_of_pos (by linarith only [h]) (by linarith only [ht01])
+    have : 0 ≤ (z0 - z1) * t1 := mul_nonneg (by linarith only [h']) ht1.le
     linarith
   have Fc2 : z6 < z4 → z5 < z6 := fun h => by
     by_contra h'
-    have : (z6 - z4) * (t5 - t6) < 0 := mul_neg_of_neg_of_pos (by linarith) (by linarith)
-    have : 0 ≤ (z5 - z6) * t6 := mul_nonneg (by linarith) ht6.le
+    have : (z6 - z4) * (t5 - t6) < 0 := mul_neg_of_neg_of_pos (by linarith only [h]) (by linarith only [ht56])
+    have : 0 ≤ (z5 - z6) * t6 := mul_nonneg (by linarith only [h']) ht6.le
     linarith
   clear hQ3 hQ4 hneg3 hneg4 hch1 hch2 hchord ht0 ht1 ht5 ht6 hs2 hu2 ht01 ht56
   by_contra hcon
@@ -412,10 +412,10 @@ theorem cycles02_A0B5 {z0 z1 z2 z3 z4 z5 z6 t0 t1 t5 t6 s2 u2 : ℝ} (h34 : z3 <
   fin_cases a <;> fin_cases b <;> simp at ha1 ha2 hb1 hb2 hab <;>
     fin_cases c <;> fin_cases d <;> simp at hc1 hc2 hd1 hd2 hcd <;>
     first
-    | linarith
-    | exact Fclaim (by linarith) (by linarith) (by linarith) (by linarith)
-    | exact Fi (by linarith) (by linarith) (by linarith) (by linarith)
-    | exact Fii (by linarith) (by linarith) (by linarith) (by linarith)
+    | linarith only [ha1, ha2, hb1, hb2, hc1, hc2, hd1, hd2]
+    | exact Fclaim (by linarith only [ha2, hb2]) (by linarith only [ha1, hb1]) (by linarith only [hc2, hd2]) (by linarith only [hc1, hd1])
+    | exact Fi (by linarith only [ha2, hb2, hc1, hd1]) (by linarith only [ha1, hb1, hc2, hd2]) (by linarith only [hc2, hd2]) (by linarith only [hc1, hd1])
+    | exact Fii (by linarith only [ha1, hb1, hc2, hd2]) (by linarith only [ha2, hb2, hc1, hd1]) (by linarith only [hc1, hd1]) (by linarith only [hc2, hd2])
     | linarith [Fc1 (by linarith)]
     | linarith [Fc2 (by linarith)]
     | linarith [Fc1 (by linarith), Fc2 (by linarith)]
@@ -468,7 +468,7 @@ def TiltOK (ap bp zp aq bq zq ay by' zy α β : ℝ) : Prop :=
 /-- Side 1 (`b = 0`), outward, the test point off the quad's plane. -/
 theorem tiltOK_side1_off {ap aq zp zq ay by' zy α β : ℝ} (hpq : ap < aq) (hy : 0 < by') :
     TiltOK ap 0 zp aq 0 zq ay by' zy α β :=
-  Or.inl (by nlinarith [mul_pos (sub_pos.mpr hpq) hy])
+  Or.inl (by linarith only [mul_pos (sub_pos.mpr hpq) hy])
 
 /-- Side 1, the test point on the quad (`b = 0`): the sign of `β` and the
 orientation of `(p, q, y)` in the `(a, z)`-plane. -/
@@ -478,13 +478,13 @@ theorem tiltOK_side1_on {ap aq zp zq ay zy α β : ℝ}
     TiltOK ap 0 zp aq 0 zq ay 0 zy α β := by
   right; refine ⟨by ring, ?_⟩
   rcases h with ⟨hb, hc⟩ | ⟨hb, hc⟩
-  · nlinarith [mul_pos hb (neg_pos.mpr hc)]
-  · nlinarith [mul_pos (neg_pos.mpr hb) hc]
+  · linarith only [mul_pos hb (neg_pos.mpr hc)]
+  · linarith only [mul_pos (neg_pos.mpr hb) hc]
 
 /-- Side 2 (`a = 0`), inward (`b` decreasing), the test point off the quad. -/
 theorem tiltOK_side2_off {bp bq zp zq ay by' zy α β : ℝ} (hpq : bq < bp) (hy : 0 < ay) :
     TiltOK 0 bp zp 0 bq zq ay by' zy α β :=
-  Or.inl (by nlinarith [mul_pos (sub_pos.mpr hpq) hy])
+  Or.inl (by linarith only [mul_pos (sub_pos.mpr hpq) hy])
 
 /-- Side 2, the test point on the quad (`a = 0`). -/
 theorem tiltOK_side2_on {bp bq zp zq by' zy α β : ℝ}
@@ -493,8 +493,8 @@ theorem tiltOK_side2_on {bp bq zp zq by' zy α β : ℝ}
     TiltOK 0 bp zp 0 bq zq 0 by' zy α β := by
   right; refine ⟨by ring, ?_⟩
   rcases h with ⟨ha, hc⟩ | ⟨ha, hc⟩
-  · nlinarith [mul_pos ha hc]
-  · nlinarith [mul_pos (neg_pos.mpr ha) (neg_pos.mpr hc)]
+  · linarith only [mul_pos ha hc]
+  · linarith only [mul_pos (neg_pos.mpr ha) (neg_pos.mpr hc)]
 
 /-- The far edge from `A = (tA, 0)` to `2 = (s2, u2)`, beyond the chord to
 `B = (0, tB)`. -/
@@ -504,11 +504,11 @@ theorem tiltOK_farA {tA tB s2 u2 zp zq ay by' zy α β : ℝ} (hA : 0 < tA)
     TiltOK tA 0 zp s2 u2 zq ay by' zy α β := by
   left
   rcases hy with ⟨h0, h1⟩ | ⟨h0, h1, h2⟩
-  · subst h0; nlinarith [mul_pos hu2 (sub_pos.mpr h1)]
+  · subst h0; linarith only [mul_pos hu2 (sub_pos.mpr h1)]
   · subst h0
     rcases le_or_gt tA s2 with hs | hs
-    · nlinarith [mul_nonneg (sub_nonneg.mpr hs) h1, mul_pos hu2 hA]
-    · nlinarith [mul_nonneg (sub_nonneg.mpr h2) (sub_pos.mpr hs).le]
+    · linarith only [mul_nonneg (sub_nonneg.mpr hs) h1, mul_pos hu2 hA]
+    · linarith only [mul_nonneg (sub_nonneg.mpr h2) (sub_pos.mpr hs).le, hch]
 
 /-- The far edge from `2 = (s2, u2)` to `B = (0, tB)`. -/
 theorem tiltOK_farB {tA tB s2 u2 zp zq ay by' zy α β : ℝ} (hB : 0 < tB)
@@ -517,11 +517,11 @@ theorem tiltOK_farB {tA tB s2 u2 zp zq ay by' zy α β : ℝ} (hB : 0 < tB)
     TiltOK s2 u2 zp 0 tB zq ay by' zy α β := by
   left
   rcases hy with ⟨h0, h1⟩ | ⟨h0, h1, h2⟩
-  · subst h0; nlinarith [mul_pos hs2 (sub_pos.mpr h1)]
+  · subst h0; linarith only [mul_pos hs2 (sub_pos.mpr h1)]
   · subst h0
     rcases le_or_gt tB u2 with hu | hu
-    · nlinarith [mul_nonneg (sub_nonneg.mpr hu) h1, mul_pos hs2 hB]
-    · nlinarith [mul_nonneg (sub_nonneg.mpr h2) (sub_pos.mpr hu).le]
+    · linarith only [mul_nonneg (sub_nonneg.mpr hu) h1, mul_pos hs2 hB]
+    · linarith only [mul_nonneg (sub_nonneg.mpr h2) (sub_pos.mpr hu).le, hch]
 
 /-- A cyclic sequence of distinct reals (at least two terms) with at most one
 local maximum is unimodal. -/
@@ -531,7 +531,7 @@ theorem isCyclicUnimodal_of_localMax_unique {k : ℕ} [NeZero k] (hk : 2 ≤ k) 
       z (b - 1) < z b → z (b + 1) < z b → a = b) : IsCyclicUnimodal z := by
   have h := isCyclicUnimodal_of_localMin_unique hk (fun i => -z i)
     (fun a b e => hz (neg_injective e))
-    (fun a b h1 h2 h3 h4 => hmax a b (by linarith) (by linarith) (by linarith) (by linarith))
+    (fun a b h1 h2 h3 h4 => hmax a b (by linarith only [h1]) (by linarith only [h2]) (by linarith only [h3]) (by linarith only [h4]))
   refine ⟨hz, ?_⟩
   -- the local maxima of `z` are the local minima of `-z`
   obtain ⟨-, hc⟩ := h
@@ -611,16 +611,16 @@ theorem rupert02_W_A1B6 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
     intro i j hji hji1
     fin_cases i <;> fin_cases j <;> simp [hx] at hji hji1 ⊢ <;> apply key
     all_goals first
-      | (refine tiltOK_side1_off ?_ ?_ <;> linarith)
-      | (refine tiltOK_side2_off ?_ ?_ <;> linarith)
+      | (refine tiltOK_side1_off ?_ ?_ <;> linarith only [ht0, ht01, ht5, ht56, hu2])
+      | (refine tiltOK_side2_off ?_ ?_ <;> linarith only [hs2, ht0, ht01, ht5, ht56])
       | (refine tiltOK_side1_on (Or.inl ⟨?_, ?_⟩) <;> linarith)
       | (refine tiltOK_side1_on (Or.inr ⟨?_, ?_⟩) <;> linarith)
       | (refine tiltOK_side2_on (Or.inl ⟨?_, ?_⟩) <;> linarith)
       | (refine tiltOK_side2_on (Or.inr ⟨?_, ?_⟩) <;> linarith)
       | (refine tiltOK_farA ht1 hu2 hch ?_
-         first | (left; constructor <;> linarith) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith))
+         first | (left; constructor <;> linarith only [ht0, ht01]) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith only [ht5, ht56]))
       | (refine tiltOK_farB ht6 hs2 hch ?_
-         first | (left; constructor <;> linarith) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith))
+         first | (left; constructor <;> linarith only [ht5, ht56]) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith only [ht0, ht01]))
   have hrest : ∀ y ∈ ({oblPt O r1 r2 t0 0 z0, oblPt O r1 r2 t1 0 z1, oblPt O r1 r2 s2 u2 z2, oblPt O r1 r2 0 0 z3, oblPt O r1 r2 0 0 z4, oblPt O r1 r2 0 t5 z5, oblPt O r1 r2 0 t6 z6} : Finset ℝ³), (∀ j : Fin 4, y ≠ x j) → ∀ i : Fin 4,
       TiltSign (x (i + 1) - x i) (y - x i) ez (oblPt 0 r1 r2 (1) (1) 0) := by
     intro y hy hyx i
@@ -632,16 +632,16 @@ theorem rupert02_W_A1B6 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
       | (exfalso; apply hyx 2; simp [hx]; done)
       | (exfalso; apply hyx 3; simp [hx]; done)
       | (fin_cases i <;> simp [hx] <;> apply key <;> first
-          | (refine tiltOK_side1_off ?_ ?_ <;> linarith)
-          | (refine tiltOK_side2_off ?_ ?_ <;> linarith)
-          | (refine tiltOK_side1_on (Or.inl ⟨?_, ?_⟩) <;> linarith)
+          | (refine tiltOK_side1_off ?_ ?_ <;> linarith only [ht0, ht01, ht5])
+          | (refine tiltOK_side2_off ?_ ?_ <;> linarith only [ht0, ht5, ht56])
+          | (refine tiltOK_side1_on (Or.inl ⟨?_, ?_⟩) <;> linarith only [q1c, q1e])
           | (refine tiltOK_side1_on (Or.inr ⟨?_, ?_⟩) <;> linarith)
-          | (refine tiltOK_side2_on (Or.inl ⟨?_, ?_⟩) <;> linarith)
+          | (refine tiltOK_side2_on (Or.inl ⟨?_, ?_⟩) <;> linarith only [q2c, q2e])
           | (refine tiltOK_side2_on (Or.inr ⟨?_, ?_⟩) <;> linarith)
           | (refine tiltOK_farA ht1 hu2 hch ?_
-             first | (left; constructor <;> linarith) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith))
+             first | (left; constructor <;> linarith only [ht0, ht01]) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith only [ht5, ht56]))
           | (refine tiltOK_farB ht6 hs2 hch ?_
-             first | (left; constructor <;> linarith) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith)))
+             first | (left; constructor <;> linarith only [ht5, ht56]) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith only [ht0, ht01])))
   have hz : (fun i : Fin 4 => ⟪x i, ez⟫) = ![z6, z4, z1, z2] := by
     funext i; fin_cases i <;> simp [hx, oblPt, inner_ez]
   have hu0 : IsCyclicUnimodal (k := 4) fun i => ⟪x i, ez⟫ := by
@@ -682,16 +682,16 @@ theorem rupert02_W_A0B6 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
     intro i j hji hji1
     fin_cases i <;> fin_cases j <;> simp [hx] at hji hji1 ⊢ <;> apply key
     all_goals first
-      | (refine tiltOK_side1_off ?_ ?_ <;> linarith)
-      | (refine tiltOK_side2_off ?_ ?_ <;> linarith)
-      | (refine tiltOK_side1_on (Or.inl ⟨?_, ?_⟩) <;> linarith)
+      | (refine tiltOK_side1_off ?_ ?_ <;> linarith only [ht01, ht1, ht5, ht56, hu2])
+      | (refine tiltOK_side2_off ?_ ?_ <;> linarith only [hs2, ht01, ht1, ht5, ht56])
+      | (refine tiltOK_side1_on (Or.inl ⟨?_, ?_⟩) <;> linarith only [q1c])
       | (refine tiltOK_side1_on (Or.inr ⟨?_, ?_⟩) <;> linarith)
       | (refine tiltOK_side2_on (Or.inl ⟨?_, ?_⟩) <;> linarith)
       | (refine tiltOK_side2_on (Or.inr ⟨?_, ?_⟩) <;> linarith)
       | (refine tiltOK_farA ht0 hu2 hch ?_
-         first | (left; constructor <;> linarith) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith))
+         first | (left; constructor <;> linarith only [ht01, ht1]) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith only [ht5, ht56]))
       | (refine tiltOK_farB ht6 hs2 hch ?_
-         first | (left; constructor <;> linarith) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith))
+         first | (left; constructor <;> linarith only [ht5, ht56]) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith only [ht01, ht1]))
   have hrest : ∀ y ∈ ({oblPt O r1 r2 t0 0 z0, oblPt O r1 r2 t1 0 z1, oblPt O r1 r2 s2 u2 z2, oblPt O r1 r2 0 0 z3, oblPt O r1 r2 0 0 z4, oblPt O r1 r2 0 t5 z5, oblPt O r1 r2 0 t6 z6} : Finset ℝ³), (∀ j : Fin 5, y ≠ x j) → ∀ i : Fin 5,
       TiltSign (x (i + 1) - x i) (y - x i) ez (oblPt 0 r1 r2 (1) (1) 0) := by
     intro y hy hyx i
@@ -704,16 +704,16 @@ theorem rupert02_W_A0B6 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
       | (exfalso; apply hyx 3; simp [hx]; done)
       | (exfalso; apply hyx 4; simp [hx]; done)
       | (fin_cases i <;> simp [hx] <;> apply key <;> first
-          | (refine tiltOK_side1_off ?_ ?_ <;> linarith)
+          | (refine tiltOK_side1_off ?_ ?_ <;> linarith only [ht01, ht1, ht5])
           | (refine tiltOK_side2_off ?_ ?_ <;> linarith)
-          | (refine tiltOK_side1_on (Or.inl ⟨?_, ?_⟩) <;> linarith)
+          | (refine tiltOK_side1_on (Or.inl ⟨?_, ?_⟩) <;> linarith only [q1a, q1e])
           | (refine tiltOK_side1_on (Or.inr ⟨?_, ?_⟩) <;> linarith)
-          | (refine tiltOK_side2_on (Or.inl ⟨?_, ?_⟩) <;> linarith)
+          | (refine tiltOK_side2_on (Or.inl ⟨?_, ?_⟩) <;> linarith only [q2c, q2e])
           | (refine tiltOK_side2_on (Or.inr ⟨?_, ?_⟩) <;> linarith)
           | (refine tiltOK_farA ht0 hu2 hch ?_
-             first | (left; constructor <;> linarith) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith))
+             first | (left; constructor <;> linarith only [ht01, ht1]) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith only [ht5, ht56]))
           | (refine tiltOK_farB ht6 hs2 hch ?_
-             first | (left; constructor <;> linarith) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith)))
+             first | (left; constructor <;> linarith only [ht5, ht56]) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith)))
   have hz : (fun i : Fin 5 => ⟪x i, ez⟫) = ![z6, z4, z1, z0, z2] := by
     funext i; fin_cases i <;> simp [hx, oblPt, inner_ez]
   have hu0 : IsCyclicUnimodal (k := 5) fun i => ⟪x i, ez⟫ := by
@@ -754,16 +754,16 @@ theorem rupert02_W_A1B5 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
     intro i j hji hji1
     fin_cases i <;> fin_cases j <;> simp [hx] at hji hji1 ⊢ <;> apply key
     all_goals first
-      | (refine tiltOK_side1_off ?_ ?_ <;> linarith)
-      | (refine tiltOK_side2_off ?_ ?_ <;> linarith)
+      | (refine tiltOK_side1_off ?_ ?_ <;> linarith only [ht0, ht01, ht56, ht6, hu2])
+      | (refine tiltOK_side2_off ?_ ?_ <;> linarith only [hs2, ht0, ht01, ht56, ht6])
       | (refine tiltOK_side1_on (Or.inl ⟨?_, ?_⟩) <;> linarith)
       | (refine tiltOK_side1_on (Or.inr ⟨?_, ?_⟩) <;> linarith)
-      | (refine tiltOK_side2_on (Or.inl ⟨?_, ?_⟩) <;> linarith)
+      | (refine tiltOK_side2_on (Or.inl ⟨?_, ?_⟩) <;> linarith only [q2c])
       | (refine tiltOK_side2_on (Or.inr ⟨?_, ?_⟩) <;> linarith)
       | (refine tiltOK_farA ht1 hu2 hch ?_
-         first | (left; constructor <;> linarith) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith))
+         first | (left; constructor <;> linarith only [ht0, ht01]) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith only [ht56, ht6]))
       | (refine tiltOK_farB ht5 hs2 hch ?_
-         first | (left; constructor <;> linarith) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith))
+         first | (left; constructor <;> linarith only [ht56, ht6]) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith only [ht0, ht01]))
   have hrest : ∀ y ∈ ({oblPt O r1 r2 t0 0 z0, oblPt O r1 r2 t1 0 z1, oblPt O r1 r2 s2 u2 z2, oblPt O r1 r2 0 0 z3, oblPt O r1 r2 0 0 z4, oblPt O r1 r2 0 t5 z5, oblPt O r1 r2 0 t6 z6} : Finset ℝ³), (∀ j : Fin 5, y ≠ x j) → ∀ i : Fin 5,
       TiltSign (x (i + 1) - x i) (y - x i) ez (oblPt 0 r1 r2 (1) (1) 0) := by
     intro y hy hyx i
@@ -777,15 +777,15 @@ theorem rupert02_W_A1B5 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
       | (exfalso; apply hyx 4; simp [hx]; done)
       | (fin_cases i <;> simp [hx] <;> apply key <;> first
           | (refine tiltOK_side1_off ?_ ?_ <;> linarith)
-          | (refine tiltOK_side2_off ?_ ?_ <;> linarith)
-          | (refine tiltOK_side1_on (Or.inl ⟨?_, ?_⟩) <;> linarith)
+          | (refine tiltOK_side2_off ?_ ?_ <;> linarith only [ht0, ht56, ht6])
+          | (refine tiltOK_side1_on (Or.inl ⟨?_, ?_⟩) <;> linarith only [q1c, q1e])
           | (refine tiltOK_side1_on (Or.inr ⟨?_, ?_⟩) <;> linarith)
-          | (refine tiltOK_side2_on (Or.inl ⟨?_, ?_⟩) <;> linarith)
+          | (refine tiltOK_side2_on (Or.inl ⟨?_, ?_⟩) <;> linarith only [q2a, q2e])
           | (refine tiltOK_side2_on (Or.inr ⟨?_, ?_⟩) <;> linarith)
           | (refine tiltOK_farA ht1 hu2 hch ?_
-             first | (left; constructor <;> linarith) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith))
+             first | (left; constructor <;> linarith only [ht0, ht01]) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith))
           | (refine tiltOK_farB ht5 hs2 hch ?_
-             first | (left; constructor <;> linarith) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith)))
+             first | (left; constructor <;> linarith only [ht56, ht6]) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith only [ht0, ht01])))
   have hz : (fun i : Fin 5 => ⟪x i, ez⟫) = ![z5, z6, z4, z1, z2] := by
     funext i; fin_cases i <;> simp [hx, oblPt, inner_ez]
   have hu0 : IsCyclicUnimodal (k := 5) fun i => ⟪x i, ez⟫ := by
@@ -826,16 +826,16 @@ theorem rupert02_W_A0B5 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
     intro i j hji hji1
     fin_cases i <;> fin_cases j <;> simp [hx] at hji hji1 ⊢ <;> apply key
     all_goals first
-      | (refine tiltOK_side1_off ?_ ?_ <;> linarith)
-      | (refine tiltOK_side2_off ?_ ?_ <;> linarith)
-      | (refine tiltOK_side1_on (Or.inl ⟨?_, ?_⟩) <;> linarith)
+      | (refine tiltOK_side1_off ?_ ?_ <;> linarith only [ht01, ht1, ht56, ht6, hu2])
+      | (refine tiltOK_side2_off ?_ ?_ <;> linarith only [hs2, ht01, ht1, ht56, ht6])
+      | (refine tiltOK_side1_on (Or.inl ⟨?_, ?_⟩) <;> linarith only [q1c])
       | (refine tiltOK_side1_on (Or.inr ⟨?_, ?_⟩) <;> linarith)
-      | (refine tiltOK_side2_on (Or.inl ⟨?_, ?_⟩) <;> linarith)
+      | (refine tiltOK_side2_on (Or.inl ⟨?_, ?_⟩) <;> linarith only [q2c])
       | (refine tiltOK_side2_on (Or.inr ⟨?_, ?_⟩) <;> linarith)
       | (refine tiltOK_farA ht0 hu2 hch ?_
-         first | (left; constructor <;> linarith) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith))
+         first | (left; constructor <;> linarith only [ht01, ht1]) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith only [ht56, ht6]))
       | (refine tiltOK_farB ht5 hs2 hch ?_
-         first | (left; constructor <;> linarith) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith))
+         first | (left; constructor <;> linarith only [ht56, ht6]) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith only [ht01, ht1]))
   have hrest : ∀ y ∈ ({oblPt O r1 r2 t0 0 z0, oblPt O r1 r2 t1 0 z1, oblPt O r1 r2 s2 u2 z2, oblPt O r1 r2 0 0 z3, oblPt O r1 r2 0 0 z4, oblPt O r1 r2 0 t5 z5, oblPt O r1 r2 0 t6 z6} : Finset ℝ³), (∀ j : Fin 6, y ≠ x j) → ∀ i : Fin 6,
       TiltSign (x (i + 1) - x i) (y - x i) ez (oblPt 0 r1 r2 (1) (1) 0) := by
     intro y hy hyx i
@@ -851,14 +851,14 @@ theorem rupert02_W_A0B5 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
       | (fin_cases i <;> simp [hx] <;> apply key <;> first
           | (refine tiltOK_side1_off ?_ ?_ <;> linarith)
           | (refine tiltOK_side2_off ?_ ?_ <;> linarith)
-          | (refine tiltOK_side1_on (Or.inl ⟨?_, ?_⟩) <;> linarith)
+          | (refine tiltOK_side1_on (Or.inl ⟨?_, ?_⟩) <;> linarith only [q1a, q1e])
           | (refine tiltOK_side1_on (Or.inr ⟨?_, ?_⟩) <;> linarith)
-          | (refine tiltOK_side2_on (Or.inl ⟨?_, ?_⟩) <;> linarith)
+          | (refine tiltOK_side2_on (Or.inl ⟨?_, ?_⟩) <;> linarith only [q2a, q2e])
           | (refine tiltOK_side2_on (Or.inr ⟨?_, ?_⟩) <;> linarith)
           | (refine tiltOK_farA ht0 hu2 hch ?_
-             first | (left; constructor <;> linarith) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith))
+             first | (left; constructor <;> linarith only [ht01, ht1]) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith))
           | (refine tiltOK_farB ht5 hs2 hch ?_
-             first | (left; constructor <;> linarith) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith)))
+             first | (left; constructor <;> linarith only [ht56, ht6]) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith)))
   have hz : (fun i : Fin 6 => ⟪x i, ez⟫) = ![z5, z6, z4, z1, z0, z2] := by
     funext i; fin_cases i <;> simp [hx, oblPt, inner_ez]
   have hu0 : IsCyclicUnimodal (k := 6) fun i => ⟪x i, ez⟫ := by
@@ -899,16 +899,16 @@ theorem rupert02_M_A1B6 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
     intro i j hji hji1
     fin_cases i <;> fin_cases j <;> simp [hx] at hji hji1 ⊢ <;> apply key
     all_goals first
-      | (refine tiltOK_side1_off ?_ ?_ <;> linarith)
-      | (refine tiltOK_side2_off ?_ ?_ <;> linarith)
+      | (refine tiltOK_side1_off ?_ ?_ <;> linarith only [ht0, ht01, ht5, ht56, hu2])
+      | (refine tiltOK_side2_off ?_ ?_ <;> linarith only [hs2, ht0, ht01, ht5, ht56])
       | (refine tiltOK_side1_on (Or.inl ⟨?_, ?_⟩) <;> linarith)
-      | (refine tiltOK_side1_on (Or.inr ⟨?_, ?_⟩) <;> linarith)
+      | (refine tiltOK_side1_on (Or.inr ⟨?_, ?_⟩) <;> linarith only [q1a])
       | (refine tiltOK_side2_on (Or.inl ⟨?_, ?_⟩) <;> linarith)
-      | (refine tiltOK_side2_on (Or.inr ⟨?_, ?_⟩) <;> linarith)
+      | (refine tiltOK_side2_on (Or.inr ⟨?_, ?_⟩) <;> linarith only [q2a])
       | (refine tiltOK_farA ht1 hu2 hch ?_
-         first | (left; constructor <;> linarith) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith))
+         first | (left; constructor <;> linarith only [ht0, ht01]) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith only [ht5, ht56]))
       | (refine tiltOK_farB ht6 hs2 hch ?_
-         first | (left; constructor <;> linarith) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith))
+         first | (left; constructor <;> linarith only [ht5, ht56]) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith only [ht0, ht01]))
   have hrest : ∀ y ∈ ({oblPt O r1 r2 t0 0 z0, oblPt O r1 r2 t1 0 z1, oblPt O r1 r2 s2 u2 z2, oblPt O r1 r2 0 0 z3, oblPt O r1 r2 0 0 z4, oblPt O r1 r2 0 t5 z5, oblPt O r1 r2 0 t6 z6} : Finset ℝ³), (∀ j : Fin 6, y ≠ x j) → ∀ i : Fin 6,
       TiltSign (x (i + 1) - x i) (y - x i) ez (oblPt 0 r1 r2 (-1) (-1) 0) := by
     intro y hy hyx i
@@ -925,13 +925,13 @@ theorem rupert02_M_A1B6 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
           | (refine tiltOK_side1_off ?_ ?_ <;> linarith)
           | (refine tiltOK_side2_off ?_ ?_ <;> linarith)
           | (refine tiltOK_side1_on (Or.inl ⟨?_, ?_⟩) <;> linarith)
-          | (refine tiltOK_side1_on (Or.inr ⟨?_, ?_⟩) <;> linarith)
+          | (refine tiltOK_side1_on (Or.inr ⟨?_, ?_⟩) <;> linarith only [q1b, q1c])
           | (refine tiltOK_side2_on (Or.inl ⟨?_, ?_⟩) <;> linarith)
-          | (refine tiltOK_side2_on (Or.inr ⟨?_, ?_⟩) <;> linarith)
+          | (refine tiltOK_side2_on (Or.inr ⟨?_, ?_⟩) <;> linarith only [q2b, q2c])
           | (refine tiltOK_farA ht1 hu2 hch ?_
-             first | (left; constructor <;> linarith) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith))
+             first | (left; constructor <;> linarith only [ht0, ht01]) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith))
           | (refine tiltOK_farB ht6 hs2 hch ?_
-             first | (left; constructor <;> linarith) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith)))
+             first | (left; constructor <;> linarith only [ht5, ht56]) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith)))
   have hz : (fun i : Fin 6 => ⟪x i, ez⟫) = ![z6, z5, z3, z0, z1, z2] := by
     funext i; fin_cases i <;> simp [hx, oblPt, inner_ez]
   have hu0 : IsCyclicUnimodal (k := 6) fun i => ⟪x i, ez⟫ := by
@@ -972,16 +972,16 @@ theorem rupert02_M_A0B6 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
     intro i j hji hji1
     fin_cases i <;> fin_cases j <;> simp [hx] at hji hji1 ⊢ <;> apply key
     all_goals first
-      | (refine tiltOK_side1_off ?_ ?_ <;> linarith)
-      | (refine tiltOK_side2_off ?_ ?_ <;> linarith)
+      | (refine tiltOK_side1_off ?_ ?_ <;> linarith only [ht01, ht1, ht5, ht56, hu2])
+      | (refine tiltOK_side2_off ?_ ?_ <;> linarith only [hs2, ht01, ht1, ht5, ht56])
       | (refine tiltOK_side1_on (Or.inl ⟨?_, ?_⟩) <;> linarith)
       | (refine tiltOK_side1_on (Or.inr ⟨?_, ?_⟩) <;> linarith)
       | (refine tiltOK_side2_on (Or.inl ⟨?_, ?_⟩) <;> linarith)
-      | (refine tiltOK_side2_on (Or.inr ⟨?_, ?_⟩) <;> linarith)
+      | (refine tiltOK_side2_on (Or.inr ⟨?_, ?_⟩) <;> linarith only [q2a])
       | (refine tiltOK_farA ht0 hu2 hch ?_
-         first | (left; constructor <;> linarith) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith))
+         first | (left; constructor <;> linarith only [ht01, ht1]) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith only [ht5, ht56]))
       | (refine tiltOK_farB ht6 hs2 hch ?_
-         first | (left; constructor <;> linarith) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith))
+         first | (left; constructor <;> linarith only [ht5, ht56]) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith only [ht01, ht1]))
   have hrest : ∀ y ∈ ({oblPt O r1 r2 t0 0 z0, oblPt O r1 r2 t1 0 z1, oblPt O r1 r2 s2 u2 z2, oblPt O r1 r2 0 0 z3, oblPt O r1 r2 0 0 z4, oblPt O r1 r2 0 t5 z5, oblPt O r1 r2 0 t6 z6} : Finset ℝ³), (∀ j : Fin 5, y ≠ x j) → ∀ i : Fin 5,
       TiltSign (x (i + 1) - x i) (y - x i) ez (oblPt 0 r1 r2 (-1) (-1) 0) := by
     intro y hy hyx i
@@ -995,15 +995,15 @@ theorem rupert02_M_A0B6 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
       | (exfalso; apply hyx 4; simp [hx]; done)
       | (fin_cases i <;> simp [hx] <;> apply key <;> first
           | (refine tiltOK_side1_off ?_ ?_ <;> linarith)
-          | (refine tiltOK_side2_off ?_ ?_ <;> linarith)
+          | (refine tiltOK_side2_off ?_ ?_ <;> linarith only [ht1, ht5, ht56])
           | (refine tiltOK_side1_on (Or.inl ⟨?_, ?_⟩) <;> linarith)
-          | (refine tiltOK_side1_on (Or.inr ⟨?_, ?_⟩) <;> linarith)
+          | (refine tiltOK_side1_on (Or.inr ⟨?_, ?_⟩) <;> linarith only [q1a, q1b])
           | (refine tiltOK_side2_on (Or.inl ⟨?_, ?_⟩) <;> linarith)
-          | (refine tiltOK_side2_on (Or.inr ⟨?_, ?_⟩) <;> linarith)
+          | (refine tiltOK_side2_on (Or.inr ⟨?_, ?_⟩) <;> linarith only [q2b, q2c])
           | (refine tiltOK_farA ht0 hu2 hch ?_
-             first | (left; constructor <;> linarith) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith))
+             first | (left; constructor <;> linarith only [ht01, ht1]) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith))
           | (refine tiltOK_farB ht6 hs2 hch ?_
-             first | (left; constructor <;> linarith) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith)))
+             first | (left; constructor <;> linarith only [ht5, ht56]) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith only [ht01, ht1])))
   have hz : (fun i : Fin 5 => ⟪x i, ez⟫) = ![z6, z5, z3, z0, z2] := by
     funext i; fin_cases i <;> simp [hx, oblPt, inner_ez]
   have hu0 : IsCyclicUnimodal (k := 5) fun i => ⟪x i, ez⟫ := by
@@ -1044,16 +1044,16 @@ theorem rupert02_M_A1B5 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
     intro i j hji hji1
     fin_cases i <;> fin_cases j <;> simp [hx] at hji hji1 ⊢ <;> apply key
     all_goals first
-      | (refine tiltOK_side1_off ?_ ?_ <;> linarith)
-      | (refine tiltOK_side2_off ?_ ?_ <;> linarith)
+      | (refine tiltOK_side1_off ?_ ?_ <;> linarith only [ht0, ht01, ht56, ht6, hu2])
+      | (refine tiltOK_side2_off ?_ ?_ <;> linarith only [hs2, ht0, ht01, ht56, ht6])
       | (refine tiltOK_side1_on (Or.inl ⟨?_, ?_⟩) <;> linarith)
-      | (refine tiltOK_side1_on (Or.inr ⟨?_, ?_⟩) <;> linarith)
+      | (refine tiltOK_side1_on (Or.inr ⟨?_, ?_⟩) <;> linarith only [q1a])
       | (refine tiltOK_side2_on (Or.inl ⟨?_, ?_⟩) <;> linarith)
       | (refine tiltOK_side2_on (Or.inr ⟨?_, ?_⟩) <;> linarith)
       | (refine tiltOK_farA ht1 hu2 hch ?_
-         first | (left; constructor <;> linarith) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith))
+         first | (left; constructor <;> linarith only [ht0, ht01]) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith only [ht56, ht6]))
       | (refine tiltOK_farB ht5 hs2 hch ?_
-         first | (left; constructor <;> linarith) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith))
+         first | (left; constructor <;> linarith only [ht56, ht6]) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith only [ht0, ht01]))
   have hrest : ∀ y ∈ ({oblPt O r1 r2 t0 0 z0, oblPt O r1 r2 t1 0 z1, oblPt O r1 r2 s2 u2 z2, oblPt O r1 r2 0 0 z3, oblPt O r1 r2 0 0 z4, oblPt O r1 r2 0 t5 z5, oblPt O r1 r2 0 t6 z6} : Finset ℝ³), (∀ j : Fin 5, y ≠ x j) → ∀ i : Fin 5,
       TiltSign (x (i + 1) - x i) (y - x i) ez (oblPt 0 r1 r2 (-1) (-1) 0) := by
     intro y hy hyx i
@@ -1066,16 +1066,16 @@ theorem rupert02_M_A1B5 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
       | (exfalso; apply hyx 3; simp [hx]; done)
       | (exfalso; apply hyx 4; simp [hx]; done)
       | (fin_cases i <;> simp [hx] <;> apply key <;> first
-          | (refine tiltOK_side1_off ?_ ?_ <;> linarith)
+          | (refine tiltOK_side1_off ?_ ?_ <;> linarith only [ht0, ht01, ht6])
           | (refine tiltOK_side2_off ?_ ?_ <;> linarith)
           | (refine tiltOK_side1_on (Or.inl ⟨?_, ?_⟩) <;> linarith)
-          | (refine tiltOK_side1_on (Or.inr ⟨?_, ?_⟩) <;> linarith)
+          | (refine tiltOK_side1_on (Or.inr ⟨?_, ?_⟩) <;> linarith only [q1b, q1c])
           | (refine tiltOK_side2_on (Or.inl ⟨?_, ?_⟩) <;> linarith)
-          | (refine tiltOK_side2_on (Or.inr ⟨?_, ?_⟩) <;> linarith)
+          | (refine tiltOK_side2_on (Or.inr ⟨?_, ?_⟩) <;> linarith only [q2a, q2b])
           | (refine tiltOK_farA ht1 hu2 hch ?_
-             first | (left; constructor <;> linarith) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith))
+             first | (left; constructor <;> linarith only [ht0, ht01]) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith only [ht56, ht6]))
           | (refine tiltOK_farB ht5 hs2 hch ?_
-             first | (left; constructor <;> linarith) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith)))
+             first | (left; constructor <;> linarith only [ht56, ht6]) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith)))
   have hz : (fun i : Fin 5 => ⟪x i, ez⟫) = ![z5, z3, z0, z1, z2] := by
     funext i; fin_cases i <;> simp [hx, oblPt, inner_ez]
   have hu0 : IsCyclicUnimodal (k := 5) fun i => ⟪x i, ez⟫ := by
@@ -1116,16 +1116,16 @@ theorem rupert02_M_A0B5 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
     intro i j hji hji1
     fin_cases i <;> fin_cases j <;> simp [hx] at hji hji1 ⊢ <;> apply key
     all_goals first
-      | (refine tiltOK_side1_off ?_ ?_ <;> linarith)
-      | (refine tiltOK_side2_off ?_ ?_ <;> linarith)
+      | (refine tiltOK_side1_off ?_ ?_ <;> linarith only [ht01, ht1, ht56, ht6, hu2])
+      | (refine tiltOK_side2_off ?_ ?_ <;> linarith only [hs2, ht01, ht1, ht56, ht6])
       | (refine tiltOK_side1_on (Or.inl ⟨?_, ?_⟩) <;> linarith)
       | (refine tiltOK_side1_on (Or.inr ⟨?_, ?_⟩) <;> linarith)
       | (refine tiltOK_side2_on (Or.inl ⟨?_, ?_⟩) <;> linarith)
       | (refine tiltOK_side2_on (Or.inr ⟨?_, ?_⟩) <;> linarith)
       | (refine tiltOK_farA ht0 hu2 hch ?_
-         first | (left; constructor <;> linarith) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith))
+         first | (left; constructor <;> linarith only [ht01, ht1]) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith only [ht56, ht6]))
       | (refine tiltOK_farB ht5 hs2 hch ?_
-         first | (left; constructor <;> linarith) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith))
+         first | (left; constructor <;> linarith only [ht56, ht6]) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith only [ht01, ht1]))
   have hrest : ∀ y ∈ ({oblPt O r1 r2 t0 0 z0, oblPt O r1 r2 t1 0 z1, oblPt O r1 r2 s2 u2 z2, oblPt O r1 r2 0 0 z3, oblPt O r1 r2 0 0 z4, oblPt O r1 r2 0 t5 z5, oblPt O r1 r2 0 t6 z6} : Finset ℝ³), (∀ j : Fin 4, y ≠ x j) → ∀ i : Fin 4,
       TiltSign (x (i + 1) - x i) (y - x i) ez (oblPt 0 r1 r2 (-1) (-1) 0) := by
     intro y hy hyx i
@@ -1137,16 +1137,16 @@ theorem rupert02_M_A0B5 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
       | (exfalso; apply hyx 2; simp [hx]; done)
       | (exfalso; apply hyx 3; simp [hx]; done)
       | (fin_cases i <;> simp [hx] <;> apply key <;> first
-          | (refine tiltOK_side1_off ?_ ?_ <;> linarith)
-          | (refine tiltOK_side2_off ?_ ?_ <;> linarith)
+          | (refine tiltOK_side1_off ?_ ?_ <;> linarith only [ht01, ht1, ht6])
+          | (refine tiltOK_side2_off ?_ ?_ <;> linarith only [ht1, ht56, ht6])
           | (refine tiltOK_side1_on (Or.inl ⟨?_, ?_⟩) <;> linarith)
-          | (refine tiltOK_side1_on (Or.inr ⟨?_, ?_⟩) <;> linarith)
+          | (refine tiltOK_side1_on (Or.inr ⟨?_, ?_⟩) <;> linarith only [q1a, q1b])
           | (refine tiltOK_side2_on (Or.inl ⟨?_, ?_⟩) <;> linarith)
-          | (refine tiltOK_side2_on (Or.inr ⟨?_, ?_⟩) <;> linarith)
+          | (refine tiltOK_side2_on (Or.inr ⟨?_, ?_⟩) <;> linarith only [q2a, q2b])
           | (refine tiltOK_farA ht0 hu2 hch ?_
-             first | (left; constructor <;> linarith) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith))
+             first | (left; constructor <;> linarith only [ht01, ht1]) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith only [ht56, ht6]))
           | (refine tiltOK_farB ht5 hs2 hch ?_
-             first | (left; constructor <;> linarith) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith)))
+             first | (left; constructor <;> linarith only [ht56, ht6]) | (right; refine ⟨?_, ?_, ?_⟩ <;> linarith only [ht01, ht1])))
   have hz : (fun i : Fin 4 => ⟪x i, ez⟫) = ![z5, z3, z0, z2] := by
     funext i; fin_cases i <;> simp [hx, oblPt, inner_ez]
   have hu0 : IsCyclicUnimodal (k := 4) fun i => ⟪x i, ez⟫ := by
@@ -1178,7 +1178,7 @@ theorem isRupert_type02_frame (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
   obtain ⟨⟨q2a, q2b⟩, ⟨q2c, q2d⟩, ⟨q2e, q2f⟩, ⟨q2g, q2h⟩⟩ := q2
   rcases lt_or_gt_of_ne ht01 with h01 | h01 <;> rcases lt_or_gt_of_ne ht56 with h56 | h56
   · rw [max_eq_right h01.le, max_eq_right h56.le] at hch
-    rcases cycles02_A1B6 h34 ht0 ht1 ht5 ht6 hs2 hu2 hQ3 hQ4 h01 h56 (by linarith) (by linarith)
+    rcases cycles02_A1B6 h34 ht0 ht1 ht5 ht6 hs2 hu2 hQ3 hQ4 h01 h56 (by linarith only [q1a]) (by linarith only [q2a])
         hch with hW | hM
     · exact rupert02_W_A1B6 O r1 r2 hρ ht0 ht1 ht5 ht6 hs2 hu2 hQ1 hQ2 h01 h56 hch
         (by
@@ -1191,7 +1191,7 @@ theorem isRupert_type02_frame (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
               (![6, 5, 3, 0, 1, 2] : Fin 6 → Fin 7) := by funext i; fin_cases i <;> rfl
           rw [e]; exact hzinj.comp (by decide)) hM
   · rw [max_eq_right h01.le, max_eq_left h56.le] at hch
-    rcases cycles02_A1B5 h34 ht0 ht1 ht5 ht6 hs2 hu2 hQ3 hQ4 h01 h56 (by linarith) (by linarith)
+    rcases cycles02_A1B5 h34 ht0 ht1 ht5 ht6 hs2 hu2 hQ3 hQ4 h01 h56 (by linarith only [q1a]) (by linarith only [q2c])
         hch with hW | hM
     · exact rupert02_W_A1B5 O r1 r2 hρ ht0 ht1 ht5 ht6 hs2 hu2 hQ1 hQ2 h01 h56 hch
         (by
@@ -1204,7 +1204,7 @@ theorem isRupert_type02_frame (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
               (![5, 3, 0, 1, 2] : Fin 5 → Fin 7) := by funext i; fin_cases i <;> rfl
           rw [e]; exact hzinj.comp (by decide)) hM
   · rw [max_eq_left h01.le, max_eq_right h56.le] at hch
-    rcases cycles02_A0B6 h34 ht0 ht1 ht5 ht6 hs2 hu2 hQ3 hQ4 h01 h56 (by linarith) (by linarith)
+    rcases cycles02_A0B6 h34 ht0 ht1 ht5 ht6 hs2 hu2 hQ3 hQ4 h01 h56 (by linarith only [q1c]) (by linarith only [q2a])
         hch with hW | hM
     · exact rupert02_W_A0B6 O r1 r2 hρ ht0 ht1 ht5 ht6 hs2 hu2 hQ1 hQ2 h01 h56 hch
         (by
@@ -1217,7 +1217,7 @@ theorem isRupert_type02_frame (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
               (![6, 5, 3, 0, 2] : Fin 5 → Fin 7) := by funext i; fin_cases i <;> rfl
           rw [e]; exact hzinj.comp (by decide)) hM
   · rw [max_eq_left h01.le, max_eq_left h56.le] at hch
-    rcases cycles02_A0B5 h34 ht0 ht1 ht5 ht6 hs2 hu2 hQ3 hQ4 h01 h56 (by linarith) (by linarith)
+    rcases cycles02_A0B5 h34 ht0 ht1 ht5 ht6 hs2 hu2 hQ3 hQ4 h01 h56 (by linarith only [q1c]) (by linarith only [q2c])
         hch with hW | hM
     · exact rupert02_W_A0B5 O r1 r2 hρ ht0 ht1 ht5 ht6 hs2 hu2 hQ1 hQ2 h01 h56 hch
         (by
@@ -1258,7 +1258,7 @@ theorem sheets_on_chord {μ ν tA tB ZA ZB Z2 Z3 Z4 K3 α3 β3 γ3 K4 α4 β4 γ
     (f42 : K4 + α4 * (μ * tA) + β4 * (ν * tB) + γ4 * Z2 = 0) :
     μ + ν = 1 ∧ Z2 = μ * ZA + ν * ZB := by
   set l := 1 - μ - ν with hl
-  have hl0 : 0 ≤ l := by linarith
+  have hl0 : 0 ≤ l := by linarith only [hμν]
   -- the convex combination of 3, A, B lies above the lower plane, of 4, A, B below the upper
   have c3 : l * (K3 + γ3 * Z3) + μ * (K3 + α3 * tA + γ3 * ZA) + ν * (K3 + β3 * tB + γ3 * ZB) ≤ 0 := by
     have := mul_nonpos_of_nonneg_of_nonpos hl0 f33
@@ -1273,26 +1273,26 @@ theorem sheets_on_chord {μ ν tA tB ZA ZB Z2 Z3 Z4 K3 α3 β3 γ3 K4 α4 β4 γ
   have e3 : γ3 * (l * Z3 + μ * ZA + ν * ZB - Z2) ≤ 0 := by linear_combination c3 - f32
   have e4 : γ4 * (l * Z4 + μ * ZA + ν * ZB - Z2) ≤ 0 := by linear_combination c4 - f42
   have g3 : 0 ≤ l * Z3 + μ * ZA + ν * ZB - Z2 := by
-    by_contra h; push Not at h; nlinarith
+    by_contra h; push Not at h; nlinarith only [c3, f32, h, hγ3]
   have g4 : l * Z4 + μ * ZA + ν * ZB - Z2 ≤ 0 := by
-    by_contra h; push Not at h; nlinarith
+    by_contra h; push Not at h; nlinarith only [c4, f42, h, hγ4]
   have hl00 : l = 0 := by
     by_contra h
     have : 0 < l := lt_of_le_of_ne hl0 (Ne.symm h)
-    nlinarith
-  refine ⟨by linarith, ?_⟩
+    nlinarith only [g3, g4, h34, this]
+  refine ⟨by linarith only [hl00, hμν], ?_⟩
   rw [hl00] at g3 g4
-  linarith
+  linarith only [g3, g4]
 
 /-- Sign bookkeeping: `a < 0`, `a b < 0` give `b > 0`. -/
 theorem pos_of_neg_mul {a b : ℝ} (ha : a < 0) (h : a * b < 0) : 0 < b := by
   by_contra hb; push Not at hb
-  have := mul_nonneg_of_nonpos_of_nonpos ha.le hb; linarith
+  have := mul_nonneg_of_nonpos_of_nonpos ha.le hb; linarith only [h, this]
 
 /-- `0 < a`, `a b < 0` give `b < 0`. -/
 theorem neg_of_pos_mul {a b : ℝ} (ha : 0 < a) (h : a * b < 0) : b < 0 := by
   by_contra hb; push Not at hb
-  have := mul_nonneg ha.le hb; linarith
+  have := mul_nonneg ha.le hb; linarith only [h, this]
 
 /-- **Theorem B from four quadrilateral facets** (oblique frame, positive
 orientation): the shadows of 0 and 5 span the frame (`t0 = t5 = 1`), 3 and 4
@@ -1332,7 +1332,7 @@ theorem isRupert_type02_obl (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
     (hG1 : a1 ≠ 1 ∨ b1 ≠ 0) (hG2 : a6 ≠ 0 ∨ b6 ≠ 1)
     (hZ : Function.Injective (![Z0, Z1, Z2, Z3, Z4, Z5, Z6] : Fin 7 → ℝ)) :
     IsRupert ({oblPt O r1 r2 1 0 Z0, oblPt O r1 r2 a1 b1 Z1, oblPt O r1 r2 a2 b2 Z2, oblPt O r1 r2 0 0 Z3, oblPt O r1 r2 0 0 Z4, oblPt O r1 r2 0 1 Z5, oblPt O r1 r2 a6 b6 Z6} : Finset ℝ³) := by
-  have hZ34 : 0 < Z4 - Z3 := by linarith
+  have hZ34 : 0 < Z4 - Z3 := by linarith only [h34]
   -- 0134: a vertical plane, `f = β b`
   obtain ⟨f1, e13, e10, e11, e14, n12, n15, n16⟩ := hF1
   obtain ⟨K1, α1, β1, γ1, hf1⟩ := affine_obl f1 O r1 r2
@@ -1341,21 +1341,21 @@ theorem isRupert_type02_obl (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
     have : γ1 * (Z4 - Z3) = 0 := by linear_combination e14 - e13
     rcases mul_eq_zero.mp this with h | h
     · exact h
-    · linarith
+    · linarith only [h, h34]
   subst hγ1
-  have hK1 : K1 = 0 := by linarith
+  have hK1 : K1 = 0 := by linarith only [e13]
   subst hK1
-  have hα1 : α1 = 0 := by linarith
+  have hα1 : α1 = 0 := by linarith only [e10]
   subst hα1
-  have hβ1 : β1 < 0 := by linarith
+  have hβ1 : β1 < 0 := by linarith only [n15]
   have hb1 : b1 = 0 := by
-    have : β1 * b1 = 0 := by linarith
+    have : β1 * b1 = 0 := by linarith only [e11]
     rcases mul_eq_zero.mp this with h | h
-    · linarith
+    · linarith only [h, n15]
     · exact h
   subst hb1
-  have hb2 : 0 < b2 := pos_of_neg_mul hβ1 (by linarith)
-  have hb6 : 0 < b6 := pos_of_neg_mul hβ1 (by linarith)
+  have hb2 : 0 < b2 := pos_of_neg_mul hβ1 (by linarith only [n12])
+  have hb6 : 0 < b6 := pos_of_neg_mul hβ1 (by linarith only [n16])
   -- 3456: `f = α a`
   obtain ⟨f2, e23, e25, e26, e24, n20, n21, n22⟩ := hF2
   obtain ⟨K2, α2, β2, γ2, hf2⟩ := affine_obl f2 O r1 r2
@@ -1364,37 +1364,37 @@ theorem isRupert_type02_obl (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
     have : γ2 * (Z4 - Z3) = 0 := by linear_combination e24 - e23
     rcases mul_eq_zero.mp this with h | h
     · exact h
-    · linarith
+    · linarith only [h, h34]
   subst hγ2
-  have hK2 : K2 = 0 := by linarith
+  have hK2 : K2 = 0 := by linarith only [e23]
   subst hK2
-  have hβ2 : β2 = 0 := by linarith
+  have hβ2 : β2 = 0 := by linarith only [e25]
   subst hβ2
-  have hα2 : α2 < 0 := by linarith
+  have hα2 : α2 < 0 := by linarith only [n20]
   have ha6 : a6 = 0 := by
-    have : α2 * a6 = 0 := by linarith
+    have : α2 * a6 = 0 := by linarith only [e26]
     rcases mul_eq_zero.mp this with h | h
-    · linarith
+    · linarith only [h, n20]
     · exact h
   subst ha6
-  have ha1 : 0 < a1 := pos_of_neg_mul hα2 (by linarith)
-  have ha2 : 0 < a2 := pos_of_neg_mul hα2 (by linarith)
+  have ha1 : 0 < a1 := pos_of_neg_mul hα2 (by linarith only [n21])
+  have ha2 : 0 < a2 := pos_of_neg_mul hα2 (by linarith only [n22])
   have hG1' : a1 ≠ 1 := hG1.resolve_right (fun h => h rfl)
   have hG2' : b6 ≠ 1 := hG2.resolve_left (fun h => h rfl)
   -- 0235: the lower plane through 3
   obtain ⟨f3, e33, e30, e32, e35, n31, n34, n36⟩ := hF3
   obtain ⟨K3, α3, β3, γ3, hf3⟩ := affine_obl f3 O r1 r2
   simp only [hf3] at e33 e30 e32 e35 n31 n34 n36
-  have hγ3 : γ3 < 0 := neg_of_mul_neg_pos (by linarith : γ3 * (Z4 - Z3) < 0) hZ34
-  have hK3 : K3 = -(γ3 * Z3) := by linarith
-  have hα3 : α3 = -(γ3 * (Z0 - Z3)) := by linarith
-  have hβ3 : β3 = -(γ3 * (Z5 - Z3)) := by linarith
+  have hγ3 : γ3 < 0 := neg_of_mul_neg_pos (by linarith only [e33, n34] : γ3 * (Z4 - Z3) < 0) hZ34
+  have hK3 : K3 = -(γ3 * Z3) := by linarith only [e33]
+  have hα3 : α3 = -(γ3 * (Z0 - Z3)) := by linarith only [e30, e33]
+  have hβ3 : β3 = -(γ3 * (Z5 - Z3)) := by linarith only [e33, e35]
   have hQ3 : 1 * 1 * (Z2 - Z3) = a2 * 1 * (Z0 - Z3) + b2 * 1 * (Z5 - Z3) := by
     have : γ3 * ((Z2 - Z3) - a2 * (Z0 - Z3) - b2 * (Z5 - Z3)) = 0 := by
       linear_combination e32 - e33 - a2 * hα3 - b2 * hβ3
     rcases mul_eq_zero.mp this with h | h
-    · linarith
-    · linarith
+    · linarith only [h, hγ3]
+    · linarith only [h]
   have T301 : 0 < (Z1 - Z3) - a1 * (Z0 - Z3) :=
     pos_of_neg_mul hγ3 (by linear_combination n31 - e33 - a1 * hα3)
   have T356 : 0 < (Z6 - Z3) - b6 * (Z5 - Z3) :=
@@ -1403,17 +1403,17 @@ theorem isRupert_type02_obl (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
   obtain ⟨f4, e44, e41, e42, e46, n40, n43, n45⟩ := hF4
   obtain ⟨K4, α4, β4, γ4, hf4⟩ := affine_obl f4 O r1 r2
   simp only [hf4] at e44 e41 e42 e46 n40 n43 n45
-  have hγ4 : 0 < γ4 := pos_of_neg_mul (by linarith : Z3 - Z4 < 0)
-    (by linarith : (Z3 - Z4) * γ4 < 0)
-  have hK4 : K4 = -(γ4 * Z4) := by linarith
-  have hα4 : α4 * a1 = -(γ4 * (Z1 - Z4)) := by linarith
-  have hβ4 : β4 * b6 = -(γ4 * (Z6 - Z4)) := by linarith
+  have hγ4 : 0 < γ4 := pos_of_neg_mul (by linarith only [h34] : Z3 - Z4 < 0)
+    (by linarith only [e44, n43] : (Z3 - Z4) * γ4 < 0)
+  have hK4 : K4 = -(γ4 * Z4) := by linarith only [e44]
+  have hα4 : α4 * a1 = -(γ4 * (Z1 - Z4)) := by linarith only [e41, e44]
+  have hβ4 : β4 * b6 = -(γ4 * (Z6 - Z4)) := by linarith only [e44, e46]
   have hQ4 : a1 * b6 * (Z2 - Z4) = a2 * b6 * (Z1 - Z4) + b2 * a1 * (Z6 - Z4) := by
     have : γ4 * (a1 * b6 * (Z2 - Z4) - a2 * b6 * (Z1 - Z4) - b2 * a1 * (Z6 - Z4)) = 0 := by
       linear_combination (a1 * b6) * e42 - (a1 * b6) * e44 - (a2 * b6) * hα4 - (b2 * a1) * hβ4
     rcases mul_eq_zero.mp this with h | h
-    · linarith
-    · linarith
+    · linarith only [h, hγ4]
+    · linarith only [h]
   have T014 : a1 * (Z0 - Z4) - (Z1 - Z4) < 0 := by
     have h := mul_lt_mul_of_pos_left n40 ha1
     exact neg_of_pos_mul hγ4 (by linear_combination h - a1 * e44 - hα4)
@@ -1424,10 +1424,10 @@ theorem isRupert_type02_obl (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
   have P2 : 0 < b6 * (Z4 - Z3) := mul_pos hb6 hZ34
   have hQ1 : ConvQuad 0 Z3 1 Z0 a1 Z1 0 Z4 := by
     unfold ConvQuad
-    refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> linarith
+    refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> linarith only [P1, T014, T301, h34]
   have hQ2 : ConvQuad 0 Z3 1 Z5 b6 Z6 0 Z4 := by
     unfold ConvQuad
-    refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> linarith
+    refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> linarith only [P2, T356, T564, h34]
   -- 2 lies beyond the chord of the far vertices
   have hch : max 1 a1 * max 1 b6 < a2 * max 1 b6 + b2 * max 1 a1 := by
     by_contra hle
@@ -1437,14 +1437,14 @@ theorem isRupert_type02_obl (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
         K3 + α3 * tA + γ3 * ZA ≤ 0 ∧ K4 + α4 * tA + γ4 * ZA ≤ 0 ∧
         (oblPt O r1 r2 tA 0 ZA = oblPt O r1 r2 1 0 Z0 ∨ oblPt O r1 r2 tA 0 ZA = oblPt O r1 r2 a1 0 Z1) := by
       rcases lt_or_gt_of_ne hG1' with h | h
-      · exact ⟨1, Z0, one_pos, max_eq_left h.le, by linarith, by linarith, Or.inl rfl⟩
-      · exact ⟨a1, Z1, ha1, max_eq_right h.le, by linarith, by linarith, Or.inr rfl⟩
+      · exact ⟨1, Z0, one_pos, max_eq_left h.le, by linarith only [e30], by linarith only [n40], Or.inl rfl⟩
+      · exact ⟨a1, Z1, ha1, max_eq_right h.le, by linarith only [n31], by linarith only [e41], Or.inr rfl⟩
     obtain ⟨tB, ZB, htB, hmB, f3B, f4B, hyB⟩ : ∃ tB ZB : ℝ, 0 < tB ∧ max 1 b6 = tB ∧
         K3 + β3 * tB + γ3 * ZB ≤ 0 ∧ K4 + β4 * tB + γ4 * ZB ≤ 0 ∧
         (oblPt O r1 r2 0 tB ZB = oblPt O r1 r2 0 1 Z5 ∨ oblPt O r1 r2 0 tB ZB = oblPt O r1 r2 0 b6 Z6) := by
       rcases lt_or_gt_of_ne hG2' with h | h
-      · exact ⟨1, Z5, one_pos, max_eq_left h.le, by linarith, by linarith, Or.inl rfl⟩
-      · exact ⟨b6, Z6, hb6, max_eq_right h.le, by linarith, by linarith, Or.inr rfl⟩
+      · exact ⟨1, Z5, one_pos, max_eq_left h.le, by linarith only [e35], by linarith only [n45], Or.inl rfl⟩
+      · exact ⟨b6, Z6, hb6, max_eq_right h.le, by linarith only [n36], by linarith only [e46], Or.inr rfl⟩
     rw [hmA, hmB] at hle
     set μ := a2 / tA with hμ
     set ν := b2 / tB with hν
@@ -1454,9 +1454,9 @@ theorem isRupert_type02_obl (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
     have hν0 : 0 ≤ ν := div_nonneg hb2.le htB.le
     have hμν : μ + ν ≤ 1 := by
       have e : μ + ν = (a2 * tB + b2 * tA) / (tA * tB) := by rw [hμ, hν]; field_simp
-      rw [e, div_le_one (mul_pos htA htB)]; linarith
-    obtain ⟨hsum, hZ2⟩ := sheets_on_chord (Z2 := Z2) hμ0 hν0 hμν h34 hγ3 hγ4 (by linarith) f3A f3B
-      (by rw [hμt, hνt]; linarith) (by linarith) f4A f4B (by rw [hμt, hνt]; linarith)
+      rw [e, div_le_one (mul_pos htA htB)]; linarith only [hle]
+    obtain ⟨hsum, hZ2⟩ := sheets_on_chord (Z2 := Z2) hμ0 hν0 hμν h34 hγ3 hγ4 (by linarith only [e33]) f3A f3B
+      (by rw [hμt, hνt]; linarith only [e32]) (by linarith only [e44]) f4A f4B (by rw [hμt, hνt]; linarith only [e42])
     apply hext
     have hseg : oblPt O r1 r2 a2 b2 Z2 ∈ segment ℝ (oblPt O r1 r2 tA 0 ZA) (oblPt O r1 r2 0 tB ZB) := by
       refine ⟨μ, ν, hμ0, hν0, hsum, ?_⟩
@@ -1544,7 +1544,7 @@ theorem isRupert_type02_vertical (y : Fin 7 → ℝ³)
     obtain ⟨K2, α2, β2, γ2, h2⟩ := affine_xyz f2
     rw [h1] at e13 e10 e14 n15
     rw [h2] at e23 e25 e24 n20
-    have hZ34 : 0 < y 4 2 - y 3 2 := by linarith
+    have hZ34 : 0 < y 4 2 - y 3 2 := by linarith only [h34]
     have hγ1 : γ1 = 0 := by
       have : γ1 * (y 4 2 - y 3 2) = 0 := by
         linear_combination e14 - e13 + α1 * h340 + β1 * h341
@@ -1559,8 +1559,8 @@ theorem isRupert_type02_vertical (y : Fin 7 → ℝ³)
     simp at hρ0
     -- f1 vanishes on r1 and is negative on r2; f2 the other way round
     have g1 : α1 * (y 0 0 - y 3 0) + β1 * (y 0 1 - y 3 1) = 0 := by linear_combination e10 - e13
-    have g2 : α1 * (y 5 0 - y 3 0) + β1 * (y 5 1 - y 3 1) < 0 := by linarith
-    have g3 : α2 * (y 0 0 - y 3 0) + β2 * (y 0 1 - y 3 1) < 0 := by linarith
+    have g2 : α1 * (y 5 0 - y 3 0) + β1 * (y 5 1 - y 3 1) < 0 := by linarith only [e13, n15]
+    have g3 : α2 * (y 0 0 - y 3 0) + β2 * (y 0 1 - y 3 1) < 0 := by linarith only [e23, n20]
     have g4 : α2 * (y 5 0 - y 3 0) + β2 * (y 5 1 - y 3 1) = 0 := by linear_combination e25 - e23
     -- (N · r2) r1 = (N · r1) r2 when cross2 r1 r2 = 0
     have k0 : (α1 * (y 5 0 - y 3 0) + β1 * (y 5 1 - y 3 1)) * (y 0 0 - y 3 0) = 0 := by
@@ -1569,7 +1569,7 @@ theorem isRupert_type02_vertical (y : Fin 7 → ℝ³)
       linear_combination (y 5 1 - y 3 1) * g1 - α1 * hρ0
     have r10 : y 0 0 - y 3 0 = 0 := (mul_eq_zero.mp k0).resolve_left g2.ne
     have r11 : y 0 1 - y 3 1 = 0 := (mul_eq_zero.mp k1).resolve_left g2.ne
-    rw [r10, r11] at g3; linarith
+    rw [r10, r11] at g3; linarith only [g3]
   -- oblique coordinates (Cramer)
   set ρ := cross2 r1 r2 with hρdef
   set a : Fin 7 → ℝ := fun i => cross2 !₂[y i 0 - y 3 0, y i 1 - y 3 1] r2 / ρ with ha
@@ -1578,8 +1578,8 @@ theorem isRupert_type02_vertical (y : Fin 7 → ℝ³)
     intro i
     obtain ⟨c0, c1⟩ := cramer2 !₂[y i 0 - y 3 0, y i 1 - y 3 1] r1 r2 hρ
     ext j; fin_cases j
-    · simp only [oblPt, ha, hb]; simp only [hO]; simp at c0 ⊢; linarith
-    · simp only [oblPt, ha, hb]; simp only [hO]; simp at c1 ⊢; linarith
+    · simp only [oblPt, ha, hb]; simp only [hO]; simp at c0 ⊢; linarith only [c0]
+    · simp only [oblPt, ha, hb]; simp only [hO]; simp at c1 ⊢; linarith only [c1]
     · simp [oblPt]
   have ha0 : a 0 = 1 := by simp only [ha, hr1, hρdef]; exact div_self hρ
   have hb0 : b 0 = 0 := by
@@ -1612,7 +1612,7 @@ theorem isRupert_type02_vertical (y : Fin 7 → ℝ³)
     have d1 := congrArg (fun p : ℝ³ => p 1) E0
     simp only [oblPt, h.1, h.2] at c0 c1 d0 d1
     simp at c0 c1 d0 d1
-    rcases hG1 with h' | h' <;> apply h' <;> linarith
+    rcases hG1 with h' | h' <;> apply h' <;> linarith only [c0, c1, d0, d1]
   have hG2' : a 6 ≠ 0 ∨ b 6 ≠ 1 := by
     by_contra h; push Not at h
     have c0 := congrArg (fun p : ℝ³ => p 0) (E 6)
@@ -1621,14 +1621,14 @@ theorem isRupert_type02_vertical (y : Fin 7 → ℝ³)
     have d1 := congrArg (fun p : ℝ³ => p 1) E5
     simp only [oblPt, h.1, h.2] at c0 c1 d0 d1
     simp at c0 c1 d0 d1
-    rcases hG2 with h' | h' <;> apply h' <;> linarith
+    rcases hG2 with h' | h' <;> apply h' <;> linarith only [c0, c1, d0, d1]
   have hZ7 : ∀ σ : Fin 7 → Fin 7, Function.Injective σ →
       Function.Injective (fun i => y (σ i) 2) := fun σ hσ => hZ.comp hσ
   rcases lt_or_gt_of_ne hρ with hneg | hpos
   · -- negative orientation: swap the two quads (0 5)(1 6) and the two rays
     have hpos' : 0 < cross2 r2 r1 := by
       have : cross2 r2 r1 = -cross2 r1 r2 := by unfold cross2; ring
-      rw [this]; linarith
+      rw [this]; linarith only [hneg]
     obtain ⟨f1, e13, e10, e11, e14, n12, n15, n16⟩ := hF1
     obtain ⟨f2, e23, e25, e26, e24, n20, n21, n22⟩ := hF2
     obtain ⟨f3, e33, e30, e32, e35, n31, n34, n36⟩ := hF3
@@ -1742,16 +1742,16 @@ theorem isRupert_type02 (x : Fin 7 → ℝ³) (h34 : x 3 ≠ x 4)
   have hgz : ∀ p, g p 2 = ⟪p, e⟫ / r := fun p => by
     have := inner_toEuclideanLin_SO3 hR p e
     rw [hRe, real_inner_smul_right, inner_ez] at this
-    field_simp; linarith
+    field_simp; linarith only [this]
   -- facets transported by the inverse rotation
   have tr : ∀ {f : ℝ³ →ᵃ[ℝ] ℝ}, ∃ f' : ℝ³ →ᵃ[ℝ] ℝ, ∀ i, f' (g (x i)) = f (x i) := by
     intro f
     refine ⟨f.comp I.symm.toLinearEquiv.toLinearMap.toAffineMap, fun i => ?_⟩
     simp [hgI]
   refine isRupert_type02_vertical (fun i => g (x i)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
-  · have := congrArg (fun p : ℝ³ => p 0) hge; simp [ez] at this; linarith
-  · have := congrArg (fun p : ℝ³ => p 1) hge; simp [ez] at this; linarith
-  · have := congrArg (fun p : ℝ³ => p 2) hge; simp [ez] at this; linarith
+  · have := congrArg (fun p : ℝ³ => p 0) hge; simp [ez] at this; linarith only [this]
+  · have := congrArg (fun p : ℝ³ => p 1) hge; simp [ez] at this; linarith only [this]
+  · have := congrArg (fun p : ℝ³ => p 2) hge; simp [ez] at this; linarith only [hr, this]
   · obtain ⟨f, h⟩ := hF1
     obtain ⟨f', hf'⟩ := tr (f := f)
     exact ⟨f', by simp only [hf']; exact h⟩
@@ -1779,8 +1779,8 @@ theorem isRupert_type02 (x : Fin 7 → ℝ³) (h34 : x 3 ≠ x 4)
     apply hginj
     rw [map_smul, map_sub g (x 4), hge]
     ext j; fin_cases j
-    · simp [ez, map_sub]; linarith
-    · simp [ez, map_sub]; linarith
+    · simp [ez, map_sub]; linarith only [h0]
+    · simp [ez, map_sub]; linarith only [h1]
     · simp [ez]; field_simp
   · by_contra h; push Not at h
     obtain ⟨h0, h1⟩ := h
@@ -1788,8 +1788,8 @@ theorem isRupert_type02 (x : Fin 7 → ℝ³) (h34 : x 3 ≠ x 4)
     apply hginj
     rw [map_smul, map_sub g (x 4), hge]
     ext j; fin_cases j
-    · simp [ez, map_sub]; linarith
-    · simp [ez, map_sub]; linarith
+    · simp [ez, map_sub]; linarith only [h0]
+    · simp [ez, map_sub]; linarith only [h1]
     · simp [ez]; field_simp
   · intro i j hij
     apply hZ

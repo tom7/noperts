@@ -181,8 +181,8 @@ theorem isRupert_triShadow_robust (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m 
       · exact absurd c.1 (hcam _ _ l h2).ne
       · exact l
       · exact absurd c.1 (hcam _ _ l h1).ne'
-    · have := hcbm 0 (m + n + 1 - wj) (by omega) (by omega); rw [hcb0] at this; linarith [c.2.1]
-    · have := hcbm 0 (m + n + 1 - wi) (by omega) (by omega); rw [hcb0] at this; linarith [c.2.1]
+    · have := hcbm 0 (m + n + 1 - wj) (by omega) (by omega); rw [hcb0] at this; linarith only [c.2.1, h1, h2, this]
+    · have := hcbm 0 (m + n + 1 - wi) (by omega) (by omega); rw [hcb0] at this; linarith only [c.2.1, h1, h2, this]
     · rcases lt_trichotomy (m + n + 1 - wi) (m + n + 1 - wj) with l | l | l
       · exact absurd c.2.1 (hcbm _ _ l (by omega)).ne
       · omega
@@ -199,16 +199,16 @@ theorem isRupert_triShadow_robust (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m 
     intro ap aq zp zq ay zy h
     apply tiltOK_side1_on
     rcases hs with rfl | rfl
-    · left; exact ⟨by linarith, by linarith⟩
-    · right; exact ⟨by linarith, by linarith⟩
+    · left; exact ⟨by linarith only [hβ], by linarith⟩
+    · right; exact ⟨by linarith only [hβ], by linarith⟩
   have side2 : ∀ {bp bq zp zq by' zy : ℝ},
       t * ((bq - bp) * (zy - zp) - (zq - zp) * (by' - bp)) < 0 →
       TiltOK 0 bp zp 0 bq zq 0 by' zy (-t * α) (s * β) := by
     intro bp bq zp zq by' zy h
     apply tiltOK_side2_on
     rcases ht with rfl | rfl
-    · right; exact ⟨by linarith, by linarith⟩
-    · left; exact ⟨by linarith, by linarith⟩
+    · right; exact ⟨by linarith only [hα], by linarith⟩
+    · left; exact ⟨by linarith only [hα], by linarith⟩
   -- every test of Lemma 8.0
   have tests : ∀ y ∈ V, ∀ i : ZMod (m + n + 1), y ≠ x i → y ≠ x (i + 1) →
       TiltSign (x (i + 1) - x i) (y - x i) ez v := by
@@ -357,17 +357,17 @@ theorem isRupert_triShadow_robust (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m 
       have hinc := hca w hw
       refine ⟨?_, by nlinarith⟩
       rcases Nat.eq_zero_or_pos w with rfl | hw0
-      · rw [nbApex, inner_cross_ez_obl, hca0]; have := hcbm0 1 (by omega) hn; nlinarith
+      · rw [nbApex, inner_cross_ez_obl, hca0]; have := hcbm0 1 (by omega) hn; nlinarith only [hρ, this]
       · rw [nbC1' w hw0 hw, inner_cross_ez_obl]
-        have := hca (w - 1) (by omega); rw [show w - 1 + 1 = w by omega] at this; nlinarith
+        have := hca (w - 1) (by omega); rw [show w - 1 + 1 = w by omega] at this; nlinarith only [hρ, this]
     · rw [hC2pos k hk0 hk, nbC2 k hk0 hk, nbC2' k hk0 hk, inner_cross_ez_obl, inner_cross_obl_ez]
       have e1 := hcb k hk
       have e2 := hcb (k - 1) (by omega); rw [show k - 1 + 1 = k by omega] at e2
-      exact ⟨by nlinarith, by nlinarith⟩
+      exact ⟨by nlinarith only [e1, hρ], by nlinarith⟩
   have hdetA := farDet_obl O r1 r2 (ca m) (ca (m - 1)) (cb n) (cb (n - 1)) (cz m) (cz (m - 1)) (dz (n - 1))
   have hdetB := farDet_obl_neg O r1 r2 (ca m) (ca (m - 1)) (cb n) (cb (n - 1)) (cz m) (cz (m - 1)) (dz (n - 1))
-  have hA0 : 0 < ca m - ca (m - 1) := by have := hca (m - 1) (by omega); rw [show m - 1 + 1 = m by omega] at this; linarith
-  have hB0 : 0 < cb n - cb (n - 1) := by have := hcb (n - 1) (by omega); rw [show n - 1 + 1 = n by omega] at this; linarith
+  have hA0 : 0 < ca m - ca (m - 1) := by have := hca (m - 1) (by omega); rw [show m - 1 + 1 = m by omega] at this; linarith only [this]
+  have hB0 : 0 < cb n - cb (n - 1) := by have := hcb (n - 1) (by omega); rw [show n - 1 + 1 = n by omega] at this; linarith only [this]
   have hAm := hcam0 m hm le_rfl
   have hBn := hcbm0 n hn le_rfl
   rcases hcase with hDp | hDn
@@ -380,14 +380,14 @@ theorem isRupert_triShadow_robust (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m 
         · rw [hxC1 w hw.le, nbC1 w hw, inner_cross_obl_ez]
           refine ⟨?_, by simp⟩
           rcases Nat.eq_zero_or_pos w with rfl | hw0
-          · rw [nbApex, inner_cross_ez_obl, hca0]; have := hcbm0 1 (by omega) hn; nlinarith
+          · rw [nbApex, inner_cross_ez_obl, hca0]; have := hcbm0 1 (by omega) hn; nlinarith only [hρ, this]
           · rw [nbC1' w hw0 hw, inner_cross_ez_obl]; simp
         · rw [hC2pos k hk0 hk, nbC2 k hk0 hk, nbC2' k hk0 hk, inner_cross_ez_obl, inner_cross_obl_ez]
           have e1 := hcb k hk
           have e2 := hcb (k - 1) (by omega); rw [show k - 1 + 1 = k by omega] at e2
-          exact ⟨by nlinarith, by nlinarith⟩
+          exact ⟨by nlinarith only [e1, hρ], by nlinarith⟩
       · rw [xa0, xa, inner_cross_ez_obl]; simp
-      · rw [xb, xa, inner_cross_obl_ez]; nlinarith
+      · rw [xb, xa, inner_cross_obl_ez]; nlinarith only [hBn, hρ]
       · rw [xa0, xa, xb, xb1, hdetA]
         exact mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero hA0.ne' hB0.ne') hρ'.ne') hAm.ne') hang
     -- a right angle at `a`
@@ -400,41 +400,41 @@ theorem isRupert_triShadow_robust (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m 
       · rw [hxC1 w hw.le, nbC1 w hw, inner_cross_obl_ez]
         refine ⟨?_, by simp⟩
         rcases Nat.eq_zero_or_pos w with rfl | hw0
-        · rw [nbApex, inner_cross_ez_obl, hca0]; have := hcbm0 1 (by omega) hn; nlinarith
+        · rw [nbApex, inner_cross_ez_obl, hca0]; have := hcbm0 1 (by omega) hn; nlinarith only [hρ, this]
         · rw [nbC1' w hw0 hw, inner_cross_ez_obl]; simp
       · rw [hC2pos k hk0 hk, nbC2 k hk0 hk, nbC2' k hk0 hk, inner_cross_ez_obl, inner_cross_obl_ez]
         have e1 := hcb k hk
         have e2 := hcb (k - 1) (by omega); rw [show k - 1 + 1 = k by omega] at e2
-        exact ⟨by nlinarith, by nlinarith⟩
+        exact ⟨by nlinarith only [e1, hρ], by nlinarith⟩
     · rw [xa0, xa, inner_cross_ez_obl]; simp
-    · rw [xb, xa, inner_cross_obl_ez]; nlinarith
+    · rw [xb, xa, inner_cross_obl_ez]; nlinarith only [hBn, hρ]
     · rw [xa, xb, xa0, inner_obl_right_a, hang, mul_zero]
     · have hr1 : 0 < r1 0 ^ 2 + r1 1 ^ 2 := by
         rcases (show r1 0 ≠ 0 ∨ r1 1 ≠ 0 by
           by_contra h; push Not at h; simp [cross2, h.1, h.2] at hρ') with h | h
-        · have := pow_pos (abs_pos.mpr h) 2; rw [sq_abs] at this; nlinarith [sq_nonneg (r1 1)]
-        · have := pow_pos (abs_pos.mpr h) 2; rw [sq_abs] at this; nlinarith [sq_nonneg (r1 0)]
+        · have := pow_pos (abs_pos.mpr h) 2; rw [sq_abs] at this; linarith only [sq_nonneg (r1 1), this]
+        · have := pow_pos (abs_pos.mpr h) 2; rw [sq_abs] at this; linarith only [sq_nonneg (r1 0), this]
       intro i h1 h2
       rcases classify i h1 h2 with ⟨w, hw, rfl⟩ | ⟨k, hk0, hk, rfl⟩
-      · have hAw : 0 < ca m - ca w := by have := hcam w m hw le_rfl; linarith
+      · have hAw : 0 < ca m - ca w := by have := hcam w m hw le_rfl; linarith only [this]
         rw [hxC1 w hw.le, nbC1 w hw, xb]
         refine ⟨?_, Or.inr ?_⟩
         · rcases Nat.eq_zero_or_pos w with rfl | hw0
-          · left; rw [nbApex, inner_cross_ez_obl, hca0]; have := hcbm0 1 (by omega) hn; nlinarith
+          · left; rw [nbApex, inner_cross_ez_obl, hca0]; have := hcbm0 1 (by omega) hn; nlinarith only [hρ, this]
           · right
             rw [nbC1' w hw0 hw, torque_obl_left]
             have hd : 0 < ca w - ca (w - 1) := by
-              have := hca (w - 1) (by omega); rw [show w - 1 + 1 = w by omega] at this; linarith
+              have := hca (w - 1) (by omega); rw [show w - 1 + 1 = w by omega] at this; linarith only [this]
             have hpos := mul_pos (mul_pos hd hAw) hr1
             linear_combination hpos - (ca w - ca (w - 1)) * hang
         · rw [torque_obl_right]
-          have hd : 0 < ca (w + 1) - ca w := by have := hca w hw; linarith
+          have hd : 0 < ca (w + 1) - ca w := by have := hca w hw; linarith only [this]
           have hpos := mul_pos (mul_pos hd hAw) hr1
           linear_combination hpos - (ca (w + 1) - ca w) * hang
       · rw [hC2pos k hk0 hk, nbC2 k hk0 hk, nbC2' k hk0 hk, inner_cross_ez_obl, inner_cross_obl_ez]
         have e1 := hcb k hk
         have e2 := hcb (k - 1) (by omega); rw [show k - 1 + 1 = k by omega] at e2
-        exact ⟨Or.inl (by nlinarith), Or.inl (by nlinarith)⟩
+        exact ⟨Or.inl (by nlinarith only [e1, hρ]), Or.inl (by nlinarith)⟩
     · rw [xa, xb, xb1, det2_obl]
       exact mul_ne_zero (mul_ne_zero hAm.ne' hB0.ne') hρ'.ne'
   · by_cases hang : r2 0 * (ca m * r1 0 - cb n * r2 0) + r2 1 * (ca m * r1 1 - cb n * r2 1) ≠ 0
@@ -444,7 +444,7 @@ theorem isRupert_triShadow_robust (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m 
         have e : s * ⟪x (m : ZMod (m + n + 1)) - x ((m : ZMod (m + n + 1)) + 1), v⟫ =
             -(s * ⟪x ((m : ZMod (m + n + 1)) + 1) - x (m : ZMod (m + n + 1)), v⟫) := by
           rw [← neg_sub, inner_neg_left]; ring
-        rw [e, this]; linarith
+        rw [e, this]; linarith only [hDn]
       · intro i h1 h2
         have := hXz' i h1 h2
         rwa [xb, show (oblPt O r1 r2 0 (cb n) (cz m)) 2 = cz m by simp [oblPt], ← show
@@ -457,11 +457,11 @@ theorem isRupert_triShadow_robust (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m 
           rcases Nat.eq_zero_or_pos w with rfl | hw0
           · rw [nbApex, inner_cross_ez_obl, hca0]; simp
           · rw [nbC1' w hw0 hw, inner_cross_ez_obl]
-            have := hca (w - 1) (by omega); rw [show w - 1 + 1 = w by omega] at this; nlinarith
+            have := hca (w - 1) (by omega); rw [show w - 1 + 1 = w by omega] at this; nlinarith only [hρ, this]
         · rw [hC2pos k hk0 hk, nbC2 k hk0 hk, nbC2' k hk0 hk, inner_cross_ez_obl, inner_cross_obl_ez]
           exact ⟨by simp, by simp⟩
       · rw [xb1, xb, inner_cross_obl_ez]; simp
-      · rw [xb, xa, inner_cross_obl_ez]; nlinarith
+      · rw [xb, xa, inner_cross_obl_ez]; nlinarith only [hAm, hρ]
       · rw [xa0, xa, xb, xb1, hdetB]
         exact mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero hA0.ne' hB0.ne') hρ'.ne') hBn.ne') hang
     -- a right angle at `b`
@@ -473,7 +473,7 @@ theorem isRupert_triShadow_robust (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m 
       have e : s * ⟪x (m : ZMod (m + n + 1)) - x ((m : ZMod (m + n + 1)) + 1), v⟫ =
           -(s * ⟪x ((m : ZMod (m + n + 1)) + 1) - x (m : ZMod (m + n + 1)), v⟫) := by
         rw [← neg_sub, inner_neg_left]; ring
-      rw [e, this]; linarith
+      rw [e, this]; linarith only [hDn]
     · intro i h1 h2
       have := hXz' i h1 h2
       rwa [xb, show (oblPt O r1 r2 0 (cb n) (cz m)) 2 = cz m by simp [oblPt], ← show
@@ -486,17 +486,17 @@ theorem isRupert_triShadow_robust (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m 
         rcases Nat.eq_zero_or_pos w with rfl | hw0
         · rw [nbApex, inner_cross_ez_obl, hca0]; simp
         · rw [nbC1' w hw0 hw, inner_cross_ez_obl]
-          have := hca (w - 1) (by omega); rw [show w - 1 + 1 = w by omega] at this; nlinarith
+          have := hca (w - 1) (by omega); rw [show w - 1 + 1 = w by omega] at this; nlinarith only [hρ, this]
       · rw [hC2pos k hk0 hk, nbC2 k hk0 hk, nbC2' k hk0 hk, inner_cross_ez_obl, inner_cross_obl_ez]
         exact ⟨by simp, by simp⟩
     · rw [xb1, xb, inner_cross_obl_ez]; simp
-    · rw [xb, xa, inner_cross_obl_ez]; nlinarith
+    · rw [xb, xa, inner_cross_obl_ez]; nlinarith only [hAm, hρ]
     · rw [xa, xb, xb1, inner_obl_right_b, hang, mul_zero]
     · have hr2 : 0 < r2 0 ^ 2 + r2 1 ^ 2 := by
         rcases (show r2 0 ≠ 0 ∨ r2 1 ≠ 0 by
           by_contra h; push Not at h; simp [cross2, h.1, h.2] at hρ') with h | h
-        · have := pow_pos (abs_pos.mpr h) 2; rw [sq_abs] at this; nlinarith [sq_nonneg (r2 1)]
-        · have := pow_pos (abs_pos.mpr h) 2; rw [sq_abs] at this; nlinarith [sq_nonneg (r2 0)]
+        · have := pow_pos (abs_pos.mpr h) 2; rw [sq_abs] at this; linarith only [sq_nonneg (r2 1), this]
+        · have := pow_pos (abs_pos.mpr h) 2; rw [sq_abs] at this; linarith only [sq_nonneg (r2 0), this]
       intro i h1 h2
       rcases classify i h1 h2 with ⟨w, hw, rfl⟩ | ⟨k, hk0, hk, rfl⟩
       · rw [hxC1 w hw.le, nbC1 w hw, xa]
@@ -509,22 +509,22 @@ theorem isRupert_triShadow_robust (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m 
             linear_combination hpos - cb 1 * hang
           · left
             rw [nbC1' w hw0 hw, inner_cross_ez_obl]
-            have := hca (w - 1) (by omega); rw [show w - 1 + 1 = w by omega] at this; nlinarith
-        · rw [inner_cross_obl_ez]; nlinarith
-      · have hBk : 0 < cb n - cb k := by have := hcbm k n hk le_rfl; linarith
+            have := hca (w - 1) (by omega); rw [show w - 1 + 1 = w by omega] at this; nlinarith only [hρ, this]
+        · rw [inner_cross_obl_ez]; nlinarith only [hinc, hρ]
+      · have hBk : 0 < cb n - cb k := by have := hcbm k n hk le_rfl; linarith only [this]
         rw [hC2pos k hk0 hk, nbC2 k hk0 hk, nbC2' k hk0 hk, xa]
         refine ⟨Or.inr ?_, Or.inr ?_⟩
         · rw [torque_obl_left]
-          have hd : 0 < cb (k + 1) - cb k := by have := hcb k hk; linarith
+          have hd : 0 < cb (k + 1) - cb k := by have := hcb k hk; linarith only [this]
           have hpos := mul_pos (mul_pos hd hBk) hr2
           linear_combination hpos - (cb (k + 1) - cb k) * hang
         · rw [torque_obl_right]
           have hd : 0 < cb k - cb (k - 1) := by
-            have := hcb (k - 1) (by omega); rw [show k - 1 + 1 = k by omega] at this; linarith
+            have := hcb (k - 1) (by omega); rw [show k - 1 + 1 = k by omega] at this; linarith only [this]
           have hpos := mul_pos (mul_pos hd hBk) hr2
           linear_combination hpos - (cb k - cb (k - 1)) * hang
     · rw [xa, xb, xa0, det2_obl_neg]
-      exact mul_ne_zero (mul_ne_zero (by linarith) hBn.ne') hρ'.ne'
+      exact mul_ne_zero (mul_ne_zero (by linarith only [hA0]) hBn.ne') hρ'.ne'
 
 /-- A finite sequence with no interior local minimum (`ChainOK.conc`) exceeds
 the smaller of its end values at every interior index. -/
@@ -542,7 +542,7 @@ theorem gt_min_ends_of_conc {f : ℕ → ℝ} {m : ℕ}
     have h1 := hgmin (g - 1) (mem_range.mpr (by omega))
     have h2 := hgmin (g + 1) (mem_range.mpr (by omega))
     rw [min_lt_iff] at this
-    rcases this with h3 | h3 <;> linarith
+    rcases this with h3 | h3 <;> linarith only [h1, h2, h3]
   have hfl : f g ≤ f l := hgmin l (mem_range.mpr (by omega))
   have hstrict : f g < f l := by
     rcases hfl.lt_or_eq with h | h
@@ -552,7 +552,7 @@ theorem gt_min_ends_of_conc {f : ℕ → ℝ} {m : ℕ}
       have h1 := hgmin (l - 1) (mem_range.mpr (by omega))
       have h2 := hgmin (l + 1) (mem_range.mpr (by omega))
       rw [min_lt_iff] at this
-      rcases this with h3 | h3 <;> linarith
+      rcases this with h3 | h3 <;> linarith only [h, h1, h2, h3]
   rcases hend with rfl | rfl
   · exact lt_of_le_of_lt (min_le_left _ _) hstrict
   · exact lt_of_le_of_lt (min_le_right _ _) hstrict
@@ -572,9 +572,9 @@ theorem exists_tie_tilt' (r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (A B : ℝ) (h
     have hu : (B * r2 0 - A * r1 0) ^ 2 + (B * r2 1 - A * r1 1) ^ 2 = 0 := by
       linear_combination B * h2 - A * h1
     have u0 : B * r2 0 - A * r1 0 = 0 := by
-      nlinarith [sq_nonneg (B * r2 0 - A * r1 0), sq_nonneg (B * r2 1 - A * r1 1)]
+      nlinarith only [sq_nonneg (B * r2 0 - A * r1 0), sq_nonneg (B * r2 1 - A * r1 1), hu]
     have u1 : B * r2 1 - A * r1 1 = 0 := by
-      nlinarith [sq_nonneg (B * r2 0 - A * r1 0), sq_nonneg (B * r2 1 - A * r1 1)]
+      nlinarith only [sq_nonneg (B * r2 0 - A * r1 0), sq_nonneg (B * r2 1 - A * r1 1), hu]
     have : B * cross2 r1 r2 = 0 := by
       simp only [cross2]; linear_combination r1 0 * u1 - r1 1 * u0
     have := mul_pos hB hρ; linarith
@@ -582,8 +582,8 @@ theorem exists_tie_tilt' (r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (A B : ℝ) (h
   by_cases h : p1 + p2 = 0
   · refine ⟨1, 2, one_pos, two_pos, ne _ ?_⟩
     rw [key]; intro h'
-    exact hne ⟨by linarith, by linarith⟩
-  · exact ⟨1, 1, one_pos, one_pos, ne _ (by rw [key]; intro h'; exact h (by linarith))⟩
+    exact hne ⟨by linarith only [h, h'], by linarith⟩
+  · exact ⟨1, 1, one_pos, one_pos, ne _ (by rw [key]; intro h'; exact h (by linarith only [h']))⟩
 
 set_option maxHeartbeats 8000000 in
 /-- **Lemma T at the tie, robust form, from chains.** The setting of
@@ -668,17 +668,17 @@ theorem isRupert_vertex_frame_robust (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) 
     rcases Nat.eq_zero_or_pos l with rfl | hl0
     · rw [c10.2]; exact hsz
     · have hc := gt_min_ends_of_conc (f := fun l => s * cz l) (m := m) C1.conc l hl0 hl
-      have h0 : s * cz m < s * cz 0 := by rw [c10.2, e1.2]; linarith
+      have h0 : s * cz m < s * cz 0 := by rw [c10.2, e1.2]; linarith only [hsz]
       simp only [min_eq_right h0.le] at hc
-      rw [← e1.2]; linarith
+      rw [← e1.2]; linarith only [hc]
   have hz2 : ∀ k, 0 < k → k < n → 0 < s * (dz k - cz m) := by
     intro k hk0 hk
     have C2' : ChainOK Q2 z0 s n cb dz := by rw [htdef, neg_neg] at C2; exact C2
     have hc := gt_min_ends_of_conc (f := fun l => s * dz l) (m := n) C2'.conc k hk0 hk
     have h0 : s * dz n < s * dz 0 := by
-      rw [C2'.start.2, ← htie, e1.2]; linarith
+      rw [C2'.start.2, ← htie, e1.2]; linarith only [hsz]
     simp only [min_eq_right h0.le] at hc
-    rw [htie]; linarith
+    rw [htie]; linarith only [hc]
   obtain ⟨α, β, hα, hβ, hcase⟩ := exists_tie_tilt' r1 r2 hρ (ca m) (cb n) hB0
   refine isRupert_triShadow_robust O r1 r2 hρ C1.one_le C2.one_le s hs t ht hα hβ ca cz cb dz
     c10.1 c20.1 (by rw [c10.2, c20.2]) C1.inc C2.inc V (fun l hl => hV1 _ _ (C1.mem l hl))
@@ -688,12 +688,12 @@ theorem isRupert_vertex_frame_robust (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) 
   rcases hc with ⟨rfl, hq⟩ | ⟨rfl, hq⟩ | ⟨ha, hb, hin⟩
   · refine ⟨a, 0, z, rfl, hpos1 a z hq, le_rfl, ?_, fun _ => side1 a z hq, ?_⟩
     · rcases far1 a z hq with h | ⟨e1, e2⟩
-      · left; exact far_tiltOK (by linarith)
+      · left; exact far_tiltOK (by linarith only [h])
       · right; left; rw [e1, e2]
     · intro ha; subst ha; rw [hap1 z hq]; exact side2 0 z0 q20
   · refine ⟨0, b, z, rfl, le_rfl, hpos2 b z hq, ?_, ?_, fun _ => side2 b z hq⟩
     · rcases far2 b z hq with h | ⟨e1, e2⟩
-      · left; exact far_tiltOK (by linarith)
+      · left; exact far_tiltOK (by linarith only [h])
       · right; right; rw [e1, e2]
     · intro hb; subst hb; rw [hap2 z hq]; exact side1 0 z0 q10
   · refine ⟨a, b, z, rfl, ha.le, hb.le, Or.inl (far_tiltOK ?_), fun h => absurd h hb.ne',
@@ -804,18 +804,18 @@ theorem exists_chainOK_edge_uniq (S : Finset (ℝ × ℝ)) (zs zo s : ℝ) (hs :
         have : 0 < ca 1 := by have := C.inc 0 (by omega); rw [C.start.1] at this; exact this
         have k : s * ((ca (0 + 1) - 0) * (zo - zs) - (cz (0 + 1) - zs) * (0 - 0)) =
             (ca 1) * (s * zo - s * zs) := by ring
-        rw [k]; exact mul_neg_of_pos_of_neg this (by linarith)
+        rw [k]; exact mul_neg_of_pos_of_neg this (by linarith only [hso])
       · have hl1 : 0 < ca l := C.pos l hl0 (by omega)
         have hs0 := C.side 0 zs (C.mem 0 (by omega) |> fun h => by
           rw [C.start.1, C.start.2] at h; exact h) l hl
-          (fun h => by linarith [h.1]) (fun h => by linarith [h.1, C.pos (l + 1) (by omega) (by omega)])
+          (fun h => by linarith only [h.1, hl1]) (fun h => by linarith only [h.1, C.pos (l + 1) (by omega) (by omega), hd, hl1])
         have k : s * ((ca (l + 1) - ca l) * (zo - cz l) - (cz (l + 1) - cz l) * (0 - ca l)) =
             s * ((ca (l + 1) - ca l) * (zs - cz l) - (cz (l + 1) - cz l) * (0 - ca l)) +
             (ca (l + 1) - ca l) * (s * zo - s * zs) := by ring
         rw [k]
         have : (ca (l + 1) - ca l) * (s * zo - s * zs) < 0 :=
-          mul_neg_of_pos_of_neg (by linarith) (by linarith)
-        linarith
+          mul_neg_of_pos_of_neg (by linarith only [hd]) (by linarith only [hso])
+        linarith only [hs0, this]
     · exact C.side a z (Finset.mem_erase.mpr ⟨e, hq⟩) l hl h1' h2'
 
 theorem inner_obl_angle1 (O r1 r2 : ℝ²) (A B c z0 : ℝ) :
@@ -957,15 +957,15 @@ theorem edge_robust_core (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ
     rcases Nat.eq_zero_or_pos l with rfl | hl0
     · rw [c10.2]; exact hz
     · have hc := gt_min_ends_of_conc (f := fun l => s * cz l) (m := m) C1.conc l hl0 hl
-      have h0 : s * cz m < s * cz 0 := by rw [c10.2]; linarith
+      have h0 : s * cz m < s * cz 0 := by rw [c10.2]; linarith only [hz]
       simp only [min_eq_right h0.le] at hc
-      linarith
+      linarith only [hc]
   have hz2 : ∀ k, 0 < k → k < n → 0 < s * (dz k - cz m) := by
     intro k hk0 hk
     have hc := gt_min_ends_of_conc (f := fun l => s * dz l) (m := n) C2.conc k hk0 hk
-    have h0 : s * dz n < s * dz 0 := by rw [c20.2, ← htie]; linarith
+    have h0 : s * dz n < s * dz 0 := by rw [c20.2, ← htie]; linarith only [hz]
     simp only [min_eq_right h0.le] at hc
-    rw [htie]; linarith
+    rw [htie]; linarith only [hc]
   obtain ⟨α, β, hα, hβ, hcase⟩ := exists_tie_tilt' r1 r2 hρ (ca m) (cb n) C2.far_pos
   refine isRupert_triShadow_robust O r1 r2 hρ C1.one_le C2.one_le s hs (-s) hns hα hβ ca cz
     cb dz c10.1 c20.1 (by rw [c10.2, c20.2]) C1.inc C2.inc V (fun l hl => hV1 _ _ (C1.mem l hl))
@@ -975,12 +975,12 @@ theorem edge_robust_core (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ
   rcases hc with ⟨rfl, hq⟩ | ⟨rfl, hq⟩ | ⟨ha, hb, hin⟩
   · refine ⟨a, 0, z, rfl, hpos1 a z hq, le_rfl, ?_, fun _ => side1 a z hq, ?_⟩
     · rcases far1 a z hq with h | ⟨e1, e2⟩
-      · left; exact far_tiltOK (by linarith)
+      · left; exact far_tiltOK (by linarith only [h])
       · right; left; rw [e1, e2]
     · intro ha; subst ha; exact side2 0 z (q2of z hq)
   · refine ⟨0, b, z, rfl, le_rfl, hpos2 b z hq, ?_, ?_, fun _ => side2 b z hq⟩
     · rcases far2 b z hq with h | ⟨e1, e2⟩
-      · left; exact far_tiltOK (by linarith)
+      · left; exact far_tiltOK (by linarith only [h])
       · right; right; rw [e1, e2]
     · intro hb; subst hb; exact side1 0 z (q1of z hq)
   · exact ⟨a, b, z, rfl, ha.le, hb.le, Or.inl (far_tiltOK hin), fun h => absurd h hb.ne',
@@ -1028,11 +1028,11 @@ theorem isRupert_edge_frame_robust (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q
   have eU1' := U1.far_eq U1
   have eU2' := U2.far_eq U2
   rcases lt_or_ge (cz0 m0) zx' with hc | hc
-  · exact edge_robust_core O r1 r2 hρ Q1 Q2 1 (Or.inl rfl) (z1s := zx') (z2s := zx) (by linarith)
-      U1 U2 htie (by linarith) (fun z h => (hap1 z h).symm) (fun z h => (hap2 z h).symm)
+  · exact edge_robust_core O r1 r2 hρ Q1 Q2 1 (Or.inl rfl) (z1s := zx') (z2s := zx) (by linarith only [hxx])
+      U1 U2 htie (by linarith only [hc]) (fun z h => (hap1 z h).symm) (fun z h => (hap2 z h).symm)
       hQ1x hQ2x hpos1 hpos2 V hV1 hV2 (conv eU1'.1 eU2'.1) hsol
-  · refine edge_robust_core O r1 r2 hρ Q1 Q2 (-1) (Or.inr rfl) (z1s := zx) (z2s := zx') (by linarith)
-      L1 L2 (by rw [eU1.2, eU2.2]; exact htie) (by rw [eU1.2]; linarith) hap1 hap2 hQ1x' hQ2x' hpos1 hpos2 V hV1 hV2
+  · refine edge_robust_core O r1 r2 hρ Q1 Q2 (-1) (Or.inr rfl) (z1s := zx) (z2s := zx') (by linarith only [hxx])
+      L1 L2 (by rw [eU1.2, eU2.2]; exact htie) (by rw [eU1.2]; linarith only [hc, hxx]) hap1 hap2 hQ1x' hQ2x' hpos1 hpos2 V hV1 hV2
       (conv eU1.1 eU2.1) hsol
 
 /-- **Lemma T over an edge from chains, the tie allowed, robust.** -/
@@ -1217,14 +1217,14 @@ theorem isRupert_edge_coords_tieR (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V 
       have hxpos := ha2' x (h1V hx) hx2
       have hpos : 0 < a p := by
         have := hmax (a x, x 2) (Finset.mem_erase.mpr ⟨fun h => by
-          have := congrArg Prod.fst h; simp only at this; linarith, Finset.mem_image_of_mem _ hx⟩)
+          have := congrArg Prod.fst h; simp only at this; linarith only [hxpos, this], Finset.mem_image_of_mem _ hx⟩)
         rw [e1]; exact lt_of_lt_of_le hxpos this
       have hpmax : ∀ y ∈ Q1, a y ≤ a p := fun y hy => by
         by_cases hy2 : y ∈ Q2
         · rw [ha2 y hy2]; exact hpos.le
         · rw [e1]; exact hmax (a y, y 2) (Finset.mem_erase.mpr ⟨fun h => by
             have := congrArg Prod.fst h; simp only at this
-            linarith [ha2' y (h1V hy) hy2], Finset.mem_image_of_mem _ hy⟩)
+            linarith only [ha2' y (h1V hy) hy2, this], Finset.mem_image_of_mem _ hy⟩)
       by_cases hpp : p' = p
       · exact Prod.ext e (by rw [← e2', ← e2, hpp])
       · exfalso
@@ -1277,14 +1277,14 @@ theorem isRupert_edge_coords_tieR (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V 
       have hxpos := hb1' x (h2V hx) hx1
       have hpos : 0 < b p := by
         have := hmax (b x, x 2) (Finset.mem_erase.mpr ⟨fun h => by
-          have := congrArg Prod.fst h; simp only at this; linarith, Finset.mem_image_of_mem _ hx⟩)
+          have := congrArg Prod.fst h; simp only at this; linarith only [hxpos, this], Finset.mem_image_of_mem _ hx⟩)
         rw [e1]; exact lt_of_lt_of_le hxpos this
       have hpmax : ∀ y ∈ Q2, b y ≤ b p := fun y hy => by
         by_cases hy1 : y ∈ Q1
         · rw [hb1 y hy1]; exact hpos.le
         · rw [e1]; exact hmax (b y, y 2) (Finset.mem_erase.mpr ⟨fun h => by
             have := congrArg Prod.fst h; simp only at this
-            linarith [hb1' y (h2V hy) hy1], Finset.mem_image_of_mem _ hy⟩)
+            linarith only [hb1' y (h2V hy) hy1, this], Finset.mem_image_of_mem _ hy⟩)
       by_cases hpp : p' = p
       · exact Prod.ext e (by rw [← e2', ← e2, hpp])
       · exfalso
@@ -1299,8 +1299,8 @@ theorem isRupert_edge_coords_tieR (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V 
         · rw [hb1 p hp1] at hpos; exact lt_irrefl _ hpos
         · exact nf hpmax
         · exact absurd hp' hp'2
-  have up : (1 : ℝ) * v 2 < 1 * w 2 := by linarith
-  have lo : (-1 : ℝ) * w 2 < -1 * v 2 := by linarith
+  have up : (1 : ℝ) * v 2 < 1 * w 2 := by linarith only [hvw]
+  have lo : (-1 : ℝ) * w 2 < -1 * v 2 := by linarith only [hvw]
   obtain ⟨xa, hxa, xb, hxb, hxa2, hxb1, hin'⟩ := hin
   refine isRupert_edge_frame_tieR O r1 r2 hρ (fun x z => (x, z) ∈ S1) (fun x z => (x, z) ∈ S2)
     (zx := v 2) (zx' := w 2) hvw
@@ -1317,14 +1317,14 @@ theorem isRupert_edge_coords_tieR (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V 
     · rcases mem12 p hp hp2 with rfl | rfl
       · exact Or.inl e2.symm
       · exact Or.inr e2.symm
-    · linarith [ha2' p (h1V hp) hp2]
+    · linarith only [ha2' p (h1V hp) hp2, e1]
   · intro z h
     obtain ⟨p, hp, e1, e2⟩ := ofS2 0 z h
     by_cases hp1 : p ∈ Q1
     · rcases mem12 p hp1 hp with rfl | rfl
       · exact Or.inl e2.symm
       · exact Or.inr e2.symm
-    · linarith [hb1' p (h2V hp) hp1]
+    · linarith only [hb1' p (h2V hp) hp1, e1]
   · intro x z h
     obtain ⟨p, hp, e1, e2⟩ := ofS1 x z h
     by_cases hp2 : p ∈ Q2
@@ -1366,9 +1366,9 @@ theorem isRupert_edge_coords_tieR (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V 
     have hb := hb1' y hy' h1
     have t1 : a y / ca m ≤ a y / a xa := div_le_div_of_nonneg_left ha.le hxa0 le1
     have t2 : b y / cb n ≤ b y / b xb := div_le_div_of_nonneg_left hb.le hxb0 le2
-    have : a y / ca m + b y / cb n < 1 := by linarith
+    have : a y / ca m + b y / cb n < 1 := by linarith only [k, t1, t2]
     rw [div_add_div _ _ hA.ne' hB.ne', div_lt_one (mul_pos hA hB)] at this
-    linarith
+    linarith only [this]
   · intro m ca cz n cb dz C1 C2
     obtain ⟨p, hp, e1, e2⟩ := ofS1 _ _ (C1.mem m le_rfl)
     obtain ⟨q, hq, f1, f2⟩ := ofS2 _ _ (C2.mem n le_rfl)
@@ -1445,13 +1445,13 @@ theorem isRupert_facets_edge_vertical_lt_tieR (V Q1 Q2 : Finset ℝ³) (v w : �
   obtain ⟨K2, α2, β2, γ2, h2⟩ := affine_xyz f2
   have v1 := z1 v hv1; have v2 := z2 v hv2
   have hγ1 : γ1 = 0 := by
-    rw [h1] at e1 v1; simp [ez] at e1; linarith
+    rw [h1] at e1 v1; simp [ez] at e1; linarith only [e1, v1]
   have hγ2 : γ2 = 0 := by
-    rw [h2] at e2 v2; simp [ez] at e2; linarith
+    rw [h2] at e2 v2; simp [ez] at e2; linarith only [e2, v2]
   have g1 : ∀ p, f1 p = α1 * (p 0 - v 0) + β1 * (p 1 - v 1) := by
-    intro p; have := v1; rw [h1, hγ1] at this ⊢; linarith
+    intro p; have := v1; rw [h1, hγ1] at this ⊢; linarith only [this]
   have g2 : ∀ p, f2 p = α2 * (p 0 - v 0) + β2 * (p 1 - v 1) := by
-    intro p; have := v2; rw [h2, hγ2] at this ⊢; linarith
+    intro p; have := v2; rw [h2, hγ2] at this ⊢; linarith only [this]
   set O : ℝ² := !₂[v 0, v 1] with hO
   set r1 : ℝ² := !₂[p1 0 - v 0, p1 1 - v 1] with hr1
   set r2 : ℝ² := !₂[p2 0 - v 0, p2 1 - v 1] with hr2
@@ -1467,7 +1467,7 @@ theorem isRupert_facets_edge_vertical_lt_tieR (V Q1 Q2 : Finset ℝ³) (v w : �
       rw [g1]; linear_combination (p2 1 - v 1) * q11 - α1 * hρ0
     have r10 := (mul_eq_zero.mp k0).resolve_left m12.ne
     have r11 := (mul_eq_zero.mp k1).resolve_left m12.ne
-    have := g2 p1; rw [r10, r11] at this; linarith
+    have := g2 p1; rw [r10, r11] at this; linarith only [m21, this]
   set ρ := cross2 r1 r2 with hρdef
   set a : ℝ³ → ℝ := fun p => cross2 !₂[p 0 - v 0, p 1 - v 1] r2 / ρ with ha
   set b : ℝ³ → ℝ := fun p => cross2 r1 !₂[p 0 - v 0, p 1 - v 1] / ρ with hb
@@ -1478,8 +1478,8 @@ theorem isRupert_facets_edge_vertical_lt_tieR (V Q1 Q2 : Finset ℝ³) (v w : �
   have hy : ∀ p : ℝ³, p = oblPt O r1 r2 (a p) (b p) (p 2) := by
     intro p; obtain ⟨c0, c1⟩ := hxy p
     ext j; fin_cases j
-    · simp only [oblPt, hO]; simp; linarith
-    · simp only [oblPt, hO]; simp; linarith
+    · simp only [oblPt, hO]; simp; linarith only [c0]
+    · simp only [oblPt, hO]; simp; linarith only [c1]
     · simp [oblPt]
   have r10 : r1 0 = p1 0 - v 0 := by simp [hr1]
   have r11 : r1 1 = p1 1 - v 1 := by simp [hr1]
@@ -1498,15 +1498,15 @@ theorem isRupert_facets_edge_vertical_lt_tieR (V Q1 Q2 : Finset ℝ³) (v w : �
     have := G2 p; rw [z2 p hp] at this
     exact (mul_eq_zero.mp this.symm).resolve_right m21.ne
   have hb1' : ∀ p ∈ V, p ∉ Q1 → 0 < b p := fun p hp hq => by
-    have := n1 p hp hq; rw [G1] at this; nlinarith
+    have := n1 p hp hq; rw [G1] at this; nlinarith only [m12, this]
   have ha2' : ∀ p ∈ V, p ∉ Q2 → 0 < a p := fun p hp hq => by
-    have := n2 p hp hq; rw [G2] at this; nlinarith
+    have := n2 p hp hq; rw [G2] at this; nlinarith only [m21, this]
   have hmid : ∀ p ∈ V, ∀ q ∈ V, p ≠ q → ({p, q} : Finset ℝ³) ≠ {v, w} → a p = a q → b p = b q →
       MidPair Q1 Q2 (fun p => ∀ p' ∈ Q1, a p' ≤ a p) (fun q => ∀ q' ∈ Q2, b q' ≤ b q) p q := by
     intro p hp q hq hpq hne ea eb
     obtain ⟨c0, c1⟩ := hxy p; obtain ⟨d0, d1⟩ := hxy q
     rw [ea, eb] at c0 c1
-    refine (hpar p hp q hq hpq hne (by linarith) (by linarith)).mono (fun x _ hx p' hp' => ?_)
+    refine (hpar p hp q hq hpq hne (by linarith only [c0, d0]) (by linarith only [c1, d1])).mono (fun x _ hx p' hp' => ?_)
       (fun x _ hx q' hq' => ?_)
     · rw [G2 x, G2 p']; exact mul_le_mul_of_nonpos_right (hx p' hp') m21.le
     · rw [G1 x, G1 q']; exact mul_le_mul_of_nonpos_right (hx q' hq') m12.le
@@ -1525,7 +1525,7 @@ theorem isRupert_facets_edge_vertical_lt_tieR (V Q1 Q2 : Finset ℝ³) (v w : �
   rcases lt_or_gt_of_ne hρ with hneg | hpos
   · have hpos' : 0 < cross2 r2 r1 := by
       have : cross2 r2 r1 = -cross2 r1 r2 := by unfold cross2; ring
-      rw [this]; linarith
+      rw [this]; linarith only [hneg]
     have swap : ∀ p q z, oblPt O r2 r1 q p z = oblPt O r1 r2 p q z := by
       intro p q z; ext j; fin_cases j <;> simp [oblPt] <;> ring
     refine isRupert_edge_coords_tieR O r2 r1 hpos' V Q2 Q1 v w hvw b a
@@ -1570,7 +1570,7 @@ theorem isRupert_facets_edge_vertical_tieR (V Q1 Q2 : Finset ℝ³) (v w : ℝ³
         rw [show v + ez = ez +ᵥ v by rw [vadd_eq_add, add_comm]]; exact f.map_vadd v ez
       have k2 : f (w + ez) = f.linear ez + f w := by
         rw [show w + ez = ez +ᵥ w by rw [vadd_eq_add, add_comm]]; exact f.map_vadd w ez
-      rw [k2, hw0]; rw [k1, h0] at h1; linarith
+      rw [k2, hw0]; rw [k1, h0] at h1; linarith only [h1]
     have hv1 := (Finset.mem_inter.mp hvi).1; have hv2 := (Finset.mem_inter.mp hvi).2
     have hw1 := (Finset.mem_inter.mp hwi).1; have hw2 := (Finset.mem_inter.mp hwi).2
     refine isRupert_facets_edge_vertical_lt_tieR V Q1 Q2 w v hgt h1V h2V
@@ -1609,7 +1609,7 @@ theorem isRupert_facets_edge_tieR (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) (hvw : 
   have hgz : ∀ p, g p 2 = ⟪p, w - v⟫ / r := fun p => by
     have := inner_toEuclideanLin_SO3 hR p (w - v)
     rw [hRe, real_inner_smul_right, inner_ez] at this
-    field_simp; linarith
+    field_simp; linarith only [this]
   have hIe : I.symm ez = r⁻¹ • (w - v) := by
     apply I.injective
     rw [LinearIsometryEquiv.apply_symm_apply, map_smul, ← hgI, hRe, smul_smul,
@@ -1658,8 +1658,8 @@ theorem isRupert_facets_edge_tieR (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) (hvw : 
       apply hginj
       rw [map_smul, hRe]
       ext k; fin_cases k
-      · simp [ez, map_sub]; linarith
-      · simp [ez, map_sub]; linarith
+      · simp [ez, map_sub]; linarith only [h0]
+      · simp [ez, map_sub]; linarith only [h1]
       · simp [ez]; field_simp
     refine (hpar p hp q hq (fun e => hpq (by rw [e])) (fun e => hpair (by
       rw [show ({g p, g q} : Finset ℝ³) = Finset.image g {p, q} by simp,
@@ -1670,7 +1670,7 @@ theorem isRupert_facets_edge_tieR (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) (hvw : 
   · rw [hgz, hgz]
     intro h
     have k : ⟪v, w - v⟫ = ⟪w, w - v⟫ := by simpa [hr.ne'] using h
-    have : ⟪w - v, w - v⟫ = 0 := by rw [inner_sub_left]; linarith
+    have : ⟪w - v, w - v⟫ = 0 := by rw [inner_sub_left]; linarith only [k]
     exact hvw (sub_eq_zero.mp (inner_self_eq_zero.mp this)).symm
   · refine allg Q1 _ (fun p hp => allg Q2 _ (fun q hq => ?_))
     intro hpq h1 h2

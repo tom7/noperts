@@ -38,19 +38,19 @@ theorem part11c_proof : Part11c_Open := by
   have hf : 0 < oblX6 x 5 := Tt.X6_pos (v := 5) (by decide)
   have hb : 0 < oblX2 x 4 := Tt.X2_pos (v := 4) (by decide)
   have hc : 0 < oblX6 x 4 := Tt.X6_pos (v := 4) (by decide)
-  have hYj : 0 < Gm x 2 2 + -Gm x 0 2 := by linarith
-  have hgj : 0 < Gm x 0 0 + -Gm x 0 2 := by linarith
+  have hYj : 0 < Gm x 2 2 + -Gm x 0 2 := by linarith only [hi', i0]
+  have hgj : 0 < Gm x 0 0 + -Gm x 0 2 := by linarith only [g00, j0]
   -- the cap
   have hcap := cap5v hCR hq
   have hL0 : 0 ≤ oblX2 x 5 * ((Gm x 2 2 - Gm x 0 2) * (-Gm x 0 1) + (Gm x 0 0 - Gm x 0 2) * (-Gm x 1 2)) :=
-    mul_nonneg he.le (add_nonneg (mul_nonneg (by linarith) i0) (mul_nonneg (by linarith) k0))
+    mul_nonneg he.le (add_nonneg (mul_nonneg (by linarith only [hi', i0]) i0) (mul_nonneg (by linarith only [g00, j0]) k0))
   have hdet : 0 < Gm x 0 0 * Gm x 2 2 - Gm x 0 2 ^ 2 := hgY
   have hfb : 0 ≤ oblX6 x 5 - (1 - oblX0 x 5) := by
     by_contra hn; push Not at hn
-    nlinarith [mul_pos (neg_pos.2 hn) hdet]
+    linarith only [mul_pos (neg_pos.2 hn) hdet, hL0, hcap]
   obtain ⟨hDk, -⟩ := B2.cap_pair (g := Gm x 0 0) (Y := Gm x 2 2) (i := -Gm x 0 1) (j := -Gm x 0 2)
-    (k := -Gm x 1 2) (e := oblX2 x 5) (f := oblX6 x 5) (β := 1 - oblX0 x 5) g00 hY (by nlinarith [hgY])
-    i0 j0 k0 he (by linarith [hcap])
+    (k := -Gm x 1 2) (e := oblX2 x 5) (f := oblX6 x 5) (β := 1 - oblX0 x 5) g00 hY (by linarith only [hgY])
+    i0 j0 k0 he (by linarith only [hcap])
   -- frame expressions
   obtain ⟨c00, c01, c02, c11, c12, c22⟩ := A81.gm_in x
   have hn5 : x 5 - x 0 = (oblX0 x 5 - 1) • (x 0 - x 1) + oblX2 x 5 • (x 2 - x 1) + oblX6 x 5 • (x 6 - x 1) := by
@@ -63,14 +63,14 @@ theorem part11c_proof : Part11c_Open := by
     rw [inner_c3, ← c00, ← c01, ← c02, ← c11, ← c12, ← c22]; ring
   -- facet 3 slopes
   have hκ : 0 < ⟪F.N 3, x 0 - x 1⟫ := by
-    rw [F.inner_sub, F.zero 3 0 (by decide)]; linarith [F.neg 3 1 (by decide)]
+    rw [F.inner_sub, F.zero 3 0 (by decide)]; linarith only [F.neg 3 1 (by decide)]
   have hAB : 0 < ⟪F.N 3, x 0 - x 1⟫ - ⟪F.N 3, x 2 - x 1⟫ := by
-    rw [F.inner_sub, F.inner_sub, F.zero 3 0 (by decide)]; linarith [F.neg 3 2 (by decide)]
+    rw [F.inner_sub, F.inner_sub, F.zero 3 0 (by decide)]; linarith only [F.neg 3 2 (by decide)]
   have hUA : Uq F * ⟪F.N 3, x 0 - x 1⟫ = ⟪F.N 3, x 2 - x 1⟫ := div_mul_cancel₀ _ hκ.ne'
   have hVA : Vq F * ⟪F.N 3, x 0 - x 1⟫ = ⟪F.N 3, x 6 - x 1⟫ := div_mul_cancel₀ _ hκ.ne'
   have hU1 : Uq F < 1 := by
     by_contra hn; push Not at hn
-    nlinarith [mul_nonneg (sub_nonneg.2 hn) hκ.le]
+    linarith only [mul_nonneg (sub_nonneg.2 hn) hκ.le, hAB, hUA]
   have E4 := P4c.n3_frame_eqs F 4 (by decide)
   have E5 := P4c.n3_frame_eqs F 5 (by decide)
   have e4 : oblX0 x 4 + oblX2 x 4 * Uq F + oblX6 x 4 * Vq F = 1 := by
@@ -78,19 +78,19 @@ theorem part11c_proof : Part11c_Open := by
   have e5 : oblX0 x 5 + oblX2 x 5 * Uq F + oblX6 x 5 * Vq F = 1 := by
     apply mul_right_cancel₀ hκ.ne'; linear_combination E5 + oblX2 x 5 * hUA + oblX6 x 5 * hVA
   have hβ : 0 < 1 - oblX0 x 5 := by
-    linarith [mul_pos hU he, mul_nonneg hVq hf.le]
+    linarith only [mul_pos hU he, mul_nonneg hVq hf.le, e5]
   have hα : 0 < 1 - oblX0 x 4 := by
-    linarith [mul_pos hU hb, mul_nonneg hVq hc.le]
+    linarith only [mul_pos hU hb, mul_nonneg hVq hc.le, e4]
   have hW : (1 - oblX0 x 4) * oblX6 x 5 - (1 - oblX0 x 5) * oblX6 x 4 =
       -(Uq F * (oblX6 x 4 * oblX2 x 5 - oblX2 x 4 * oblX6 x 5)) := by
     linear_combination (-oblX6 x 5) * e4 + oblX6 x 4 * e5
   have DW := P4c.DW_pos F
   have hΔ : 0 < oblX6 x 4 * oblX2 x 5 - oblX2 x 4 * oblX6 x 5 := by
     by_contra hn; push Not at hn
-    linarith [mul_nonneg (sub_nonneg.2 hU1.le) (neg_nonneg.2 hn), hW, DW]
+    linarith only [mul_nonneg (sub_nonneg.2 hU1.le) (neg_nonneg.2 hn), hW, DW]
   have hVV : 0 < EdgeOrbit.VV x := by
     unfold EdgeOrbit.VV
-    linarith [mul_pos hU hΔ, hW]
+    linarith only [mul_pos hU hΔ, hW]
   -- depth rows
   have zD : ⟪x 6 - x 1, x 5 - x 0⟫ = oblX6 x 5 * Gm x 2 2 + (1 - oblX0 x 5) * (-Gm x 0 2) -
       oblX2 x 5 * (-Gm x 1 2) := by
@@ -98,21 +98,21 @@ theorem part11c_proof : Part11c_Open := by
     rw [inner_c3, ← c00, ← c01, ← c02, ← c11, ← c12, ← c22]; ring
   have hDpos : 0 < ⟪x 6 - x 1, x 5 - x 0⟫ := by
     rw [zD]
-    linarith [mul_pos hβ hYj, hDk]
+    linarith only [mul_pos hβ hYj, hDk]
   have hν := A46b.nu_pos F hCR hq hr hL.res (HB.hB_of_core hCR hq hr).2
   have hsplit : x 2 - x 1 = (x 6 - x 1) + (x 2 - x 6) := by abel
   have hE : 0 < ⟪x 2 - x 1, x 5 - x 0⟫ := by
-    rw [hsplit, inner_add_left, ← real_inner_comm (x 2 - x 6) (x 5 - x 0)]; linarith
+    rw [hsplit, inner_add_left, ← real_inner_comm (x 2 - x 6) (x 5 - x 0)]; linarith only [hDpos, hν]
   have r1 : ⟪x 1, x 5 - x 0⟫ < ⟪x 2, x 5 - x 0⟫ := by
-    have := inner_sub_left (𝕜 := ℝ) (x 2) (x 1) (x 5 - x 0); linarith
+    have := inner_sub_left (𝕜 := ℝ) (x 2) (x 1) (x 5 - x 0); linarith only [hE, this]
   have r2 : ⟪x 1, x 5 - x 0⟫ < ⟪x 6, x 5 - x 0⟫ := by
-    have := inner_sub_left (𝕜 := ℝ) (x 6) (x 1) (x 5 - x 0); linarith
+    have := inner_sub_left (𝕜 := ℝ) (x 6) (x 1) (x 5 - x 0); linarith only [hDpos, this]
   have r3 : ⟪x 6, x 5 - x 0⟫ < ⟪x 4, x 5 - x 0⟫ := by
-    have := inner_sub_left (𝕜 := ℝ) (x 4) (x 6) (x 5 - x 0); unfold Dg4 at hD4; linarith
+    have := inner_sub_left (𝕜 := ℝ) (x 4) (x 6) (x 5 - x 0); unfold Dg4 at hD4; linarith only [hD4, this]
   have r4 : ⟪x 4, x 5 - x 0⟫ < ⟪x 5, x 5 - x 0⟫ := by
     have h1 := inner_sub_left (𝕜 := ℝ) (x 5) (x 0) (x 5 - x 0)
     have h2 := inner_sub_left (𝕜 := ℝ) (x 4) (x 0) (x 5 - x 0)
-    unfold Ng2 Pg at hNP; linarith
-  exact hL.oA ⟨hL.s1, by linarith, hVV, by linarith, r1, r2, r3, Or.inl r4⟩
+    unfold Ng2 Pg at hNP; linarith only [h1, h2, hNP]
+  exact hL.oA ⟨hL.s1, by linarith only [hβ], hVV, by linarith only [hVV, hfb], r1, r2, r3, Or.inl r4⟩
 
 end Minimality.LeafB

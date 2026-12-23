@@ -3,6 +3,7 @@ module
 public import Minimality.CaseC09Ac
 public import Minimality.QuadRect09
 public import Minimality.CaseC18M
+public import Minimality.RobustCycVec
 
 @[expose] public section
 
@@ -125,23 +126,15 @@ theorem tm_lt_sm_of_K2 (H1 : S.am = S.bp) (H2 : S.bp = S.sp * S.A2) : S.tm < S.s
 
 end Shape09
 
-set_option maxHeartbeats 1000000 in
-set_option linter.unusedTactic false in
-set_option linter.unusedSimpArgs false in
 /-- The robust depth cycle of K2's test `T1'`, in the Lean order `(m1-, xa, m1+, m2+, xb, m2-)`
 (= `z0 … z5`): `m1+ < xa`, `m2+ < xb < m2-`, and `m1-` above `xa` or above `m2-`.
 (Checked on all 498 weak orders in `{0..5}^6`, `scratchpad/c09C/rob.cc`: 0 failures.) -/
 theorem robust_cycT1p {z0 z1 z2 z3 z4 z5 : ℝ} (h21 : z2 < z1) (h34 : z3 < z4) (h45 : z4 < z5)
     (h0 : z1 < z0 ∨ z5 < z0) :
     IsRobustUnimodal (k := 6) (fun i : ZMod 6 => ![z0, z1, z2, z3, z4, z5] i) := by
-  have hB : ∀ B : ZMod 6, B = 0 ∨ B = 1 ∨ B = 2 ∨ B = 3 ∨ B = 4 ∨ B = 5 := by decide
-  refine ⟨?_, ?_, ?_⟩
-  · intro B a b c d hab hbc hcd hdk
-    interval_cases d <;> interval_cases c <;> (try omega) <;> interval_cases b <;> (try omega) <;> interval_cases a <;> (try omega) <;> rcases hB B with rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num <;> intros <;> rcases h0 with h0 | h0 <;> linarith
-  · intro i j l hij hjl hil e1 e2
-    rcases hB i with rfl | rfl | rfl | rfl | rfl | rfl <;> rcases hB j with rfl | rfl | rfl | rfl | rfl | rfl <;> rcases hB l with rfl | rfl | rfl | rfl | rfl | rfl <;> simp at hij hjl hil <;> norm_num at e1 e2 <;> rcases h0 with h0 | h0 <;> linarith
-  · intro B a b c d hab hbc hcd hdk e
-    interval_cases d <;> interval_cases c <;> (try omega) <;> interval_cases b <;> (try omega) <;> interval_cases a <;> (try omega) <;> rcases hB B with rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num at e ⊢ <;> intros <;> rcases h0 with h0 | h0 <;> constructor <;> intro hh <;> linarith
+  refine Minimality.isRobustUnimodal_vec6 ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+    <;> refine ⟨fun ⟨_, _, _, _⟩ => ?_, fun ⟨_, _, _, _⟩ => ?_⟩
+    <;> rcases h0 with h0 | h0 <;> linarith
 
 /-! ### Group 1: the right angle `A12 = A22` -- edge views of F2 (Lemma W, Lemma T2', Lemma W″)
 
@@ -1856,9 +1849,9 @@ theorem t1pST_cyc {tm hm tp hp sp kp sm km : ℝ} (hsp : 0 < sp) (hsp1 : sp < 1)
     first
     | (left; linarith)
     | (right; refine ⟨by linarith, by linarith⟩)
-    | (left; nlinarith)
     | (right; refine ⟨by linear_combination (-sp) * hH, by nlinarith⟩)
     | (right; refine ⟨by linear_combination (-sm) * hH, by nlinarith⟩)
+    | (left; nlinarith)
 
 set_option linter.unusedTactic false in
 theorem t1pST_rest {tm hm tp hp sp kp sm km : ℝ} (hsp : 0 < sp) (hsp1 : sp < 1) (hkp : 0 < kp)

@@ -142,13 +142,13 @@ theorem isRupert_cap_translationPrism_right (A B C w y : ℝ³) (hw0 : w ≠ 0)
     by_contra hx'
     push Not at hx'
     have := mul_nonpos_of_nonneg_of_nonpos (mul_pos hlam hlam).le hx'
-    linarith
+    linarith only [hx, this]
   have s1 : 0 < cross2 b c * cross2 b q := by
-    rw [← hcr, ← hbq] at h1; exact hpl _ (by linarith)
+    rw [← hcr, ← hbq] at h1; exact hpl _ (by linarith only [h1])
   have s2 : 0 < cross2 b c * cross2 q c := by
-    rw [← hcr, ← hqc] at h2; exact hpl _ (by linarith)
+    rw [← hcr, ← hqc] at h2; exact hpl _ (by linarith only [h2])
   have s3 : 0 < cross2 b c * cross2 (c - b) (q - b) := by
-    rw [← hcr, ← hcbq] at h3; exact hpl _ (by linarith)
+    rw [← hcr, ← hcbq] at h3; exact hpl _ (by linarith only [h3])
   have k1 : cross2 (c - 0) (b - 0) = -cross2 b c := by simp [cross2]; ring
   have k2 : cross2 (c - 0) (q - 0) = -cross2 q c := by simp [cross2]; ring
   have k3 : cross2 (b - c) (q - c) = -cross2 (c - b) (q - b) := by simp [cross2]; ring
@@ -157,19 +157,19 @@ theorem isRupert_cap_translationPrism_right (A B C w y : ℝ³) (hw0 : w ≠ 0)
   have k6 : cross2 (b - 0) (q - 0) = cross2 b q := by simp
   have k7 : cross2 (0 - c) (q - c) = cross2 q c := by simp [cross2]; ring
   rcases lt_or_gt_of_ne hbc with hneg | hpos
-  · have hp : IsCcwPolygon (tri 0 c b) := isCcwPolygon_tri (by rw [k1]; linarith)
+  · have hp : IsCcwPolygon (tri 0 c b) := isCcwPolygon_tri (by rw [k1]; linarith only [hneg])
     have := isRupert_rightPrism_cap (tri 0 c b) hp hlam y0 0 1 2
-      (by show 0 < cross2 (c - 0) (b - 0); rw [k1]; linarith)
-      (by rw [hy0p]; show 0 < cross2 (c - 0) (q - 0); rw [k2]; nlinarith)
-      (by rw [hy0p]; show 0 < cross2 (b - c) (q - c); rw [k3]; nlinarith)
-      (by rw [hy0p]; show 0 < cross2 (0 - b) (q - b); rw [k4]; nlinarith)
+      (by show 0 < cross2 (c - 0) (b - 0); rw [k1]; linarith only [hneg])
+      (by rw [hy0p]; show 0 < cross2 (c - 0) (q - 0); rw [k2]; nlinarith only [hneg, s2])
+      (by rw [hy0p]; show 0 < cross2 (b - c) (q - c); rw [k3]; nlinarith only [hneg, s3])
+      (by rw [hy0p]; show 0 < cross2 (0 - b) (q - b); rw [k4]; nlinarith only [hneg, s1])
     rw [rightPrism_tri] at this
     rw [six_swap]; exact this
   · have hp : IsCcwPolygon (tri 0 b c) := isCcwPolygon_tri (by rw [k5]; exact hpos)
     have := isRupert_rightPrism_cap (tri 0 b c) hp hlam y0 0 1 2
       (by show 0 < cross2 (b - 0) (c - 0); rw [k5]; exact hpos)
-      (by rw [hy0p]; show 0 < cross2 (b - 0) (q - 0); rw [k6]; nlinarith)
-      (by rw [hy0p]; show 0 < cross2 (c - b) (q - b); nlinarith)
+      (by rw [hy0p]; show 0 < cross2 (b - 0) (q - 0); rw [k6]; nlinarith only [hpos, s1])
+      (by rw [hy0p]; show 0 < cross2 (c - b) (q - b); nlinarith only [hpos, s3])
       (by rw [hy0p]; show 0 < cross2 (0 - c) (q - c); rw [k7]; nlinarith)
     rwa [rightPrism_tri] at this
 
@@ -193,16 +193,16 @@ theorem t10_sign1 {D E g₁ g₂ : ℝ} (hD : 0 < D * D) (h : D * g₂ = E * g�
   have e : (D * E) * g₁ = (D * D) * g₂ := by rw [mul_assoc, ← h]; ring
   have h1 : (D * D) * g₂ < 0 := mul_neg_of_pos_of_neg hD hg₂
   have h2 : 0 ≤ (D * E) * g₁ := mul_nonneg_of_nonpos_of_nonpos hneg hg₁.le
-  linarith
+  linarith only [e, h1, h2]
 
 theorem t10_sign2 {D T ρ g : ℝ} (hρ : 0 < ρ) (hD : 0 < D * D) (h : D * g = T * ρ)
     (hg : g < ρ) : 0 < D * (D - T) := by
   by_contra hneg
   push Not at hneg
   have e : ρ * (D * (D - T)) = (D * D) * (ρ - g) := by linear_combination D * h
-  have h1 : 0 < (D * D) * (ρ - g) := mul_pos hD (by linarith)
+  have h1 : 0 < (D * D) * (ρ - g) := mul_pos hD (by linarith only [hg])
   have h2 : ρ * (D * (D - T)) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hρ.le hneg
-  linarith
+  linarith only [e, h1, h2]
 
 theorem affine_linear_sub (φ : ℝ³ →ᵃ[ℝ] ℝ) (a b : ℝ³) : φ.linear (a - b) = φ a - φ b := by
   simpa using φ.linear_apply_vsub a b
@@ -276,17 +276,17 @@ theorem isRupert_type10_rightPrism (x : Fin 7 → ℝ³) (hx : Function.Injectiv
   have c0 := (hfC 0).2 (by decide)
   have wA : fA.linear w = 0 := by rw [hw, gA]; simp only [a4, a1]; ring
   have uA : fA.linear u = 0 := by rw [hu, gA]; simp only [B, A, a2, a1]; ring
-  have vA : fA.linear v < 0 := by rw [hv, gA]; simp only [C, A, a1]; linarith
-  have zA : fA.linear z < 0 := by rw [hz, gA]; simp only [y, A, a1]; linarith
+  have vA : fA.linear v < 0 := by rw [hv, gA]; simp only [C, A, a1]; linarith only [a3]
+  have zA : fA.linear z < 0 := by rw [hz, gA]; simp only [y, A, a1]; linarith only [a0]
   have wB : fB.linear w = 0 := by rw [hw, gB]; simp only [b4, b1]; ring
   have vB : fB.linear v = 0 := by rw [hv, gB]; simp only [C, A, b3, b1]; ring
-  have uB : fB.linear u < 0 := by rw [hu, gB]; simp only [B, A, b1]; linarith
-  have zB : fB.linear z < 0 := by rw [hz, gB]; simp only [y, A, b1]; linarith
+  have uB : fB.linear u < 0 := by rw [hu, gB]; simp only [B, A, b1]; linarith only [b2]
+  have zB : fB.linear z < 0 := by rw [hz, gB]; simp only [y, A, b1]; linarith only [b0]
   have wC : fC.linear w = 0 := by rw [hw5, gC]; simp only [c5, c2]; ring
   have uC : fC.linear u = -fC A := by rw [hu, gC]; simp only [B, A, c2]; ring
   have vC : fC.linear v = -fC A := by rw [hv, gC]; simp only [C, A, c3]; ring
   have zC : fC.linear z = fC y - fC A := by rw [hz, gC]
-  have hρ : 0 < -fC A := by simp only [A]; linarith
+  have hρ : 0 < -fC A := by simp only [A]; linarith only [c1]
   have hy0 : fC y < 0 := c0
   -- nondegeneracy
   have hv0 : v ≠ 0 := by
@@ -307,7 +307,7 @@ theorem isRupert_type10_rightPrism (x : Fin 7 → ℝ³) (hx : Function.Injectiv
       rw [det3_cross_self, hvw]
       have h1 : 0 < ⟪v, v⟫ := real_inner_self_pos.mpr hv0
       have h2 : 0 < ⟪w, w⟫ := real_inner_self_pos.mpr hw0
-      nlinarith
+      nlinarith only [h1, h2]
     nlinarith
   have hD2 : 0 < det3 u v w * det3 u v w := mul_self_pos.mpr hD
   have e1 : 0 < det3 u v w * det3 u z w := by

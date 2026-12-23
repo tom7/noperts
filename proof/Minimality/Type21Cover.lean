@@ -69,8 +69,8 @@ theorem isDep_of_values {x₁ x₂ x₃ x₄ x₅ x₆ : ℝ³} (hnd : [x₁, x�
 /-- Gale data with the two dependencies exchanged: every bracket changes sign. -/
 def GaleData.flip {a a' b b' c c' : ℝ³} (G : GaleData a a' b b' c c') : GaleData a a' b b' c c' :=
   ⟨G.m, G.l, G.hm, G.hl, fun α β h1 h2 h3 h4 h5 h6 => by
-    obtain ⟨hb, ha⟩ := G.indep β α (by linarith) (by linarith) (by linarith) (by linarith)
-      (by linarith) (by linarith)
+    obtain ⟨hb, ha⟩ := G.indep β α (by linarith only [h1]) (by linarith only [h2]) (by linarith only [h3]) (by linarith only [h4])
+      (by linarith only [h5]) (by linarith only [h6])
     exact ⟨ha, hb⟩⟩
 
 theorem galeD_flip {a a' b b' c c' : ℝ³} (G : GaleData a a' b b' c c') (s t : ℝ³) :
@@ -101,19 +101,19 @@ theorem type21_cross_signs {a a' b b' c c' : ℝ³} (F : OctFacets a a' b b' c c
   obtain ⟨⟨A1, A2, A3⟩, ⟨A1', A2', A3'⟩, AB, ⟨C1, C2, C3⟩⟩ := cluster_signs F G
   obtain ⟨⟨B1, -, B3⟩, -, -, -⟩ := cluster_signs F.perm₁₂ G.perm₁₂
   dsimp only [GaleData.perm₁₂] at B1 B3
-  have h34 : 0 < galeD G.l G.m a' b := by nlinarith
-  have h04 : 0 < galeD G.l G.m a b := by nlinarith
-  have h05 : 0 < galeD G.l G.m a b' := by nlinarith
-  have h31 : galeD G.l G.m a' c < 0 := by nlinarith
-  have h36 : galeD G.l G.m a' c' < 0 := by nlinarith
-  have h01 : galeD G.l G.m a c < 0 := by nlinarith
-  have h06 : galeD G.l G.m a c' < 0 := by nlinarith
-  have h40 : galeD G.l G.m b a < 0 := by rw [anti]; linarith
-  have h41 : 0 < galeD G.l G.m b c := by nlinarith
-  have h46 : 0 < galeD G.l G.m b c' := by nlinarith
-  have h51 : 0 < galeD G.l G.m b' c := by nlinarith
-  have h56 : 0 < galeD G.l G.m b' c' := by nlinarith
-  refine ⟨h34, h05, h04, h56, h51, h46, h41, ?_, ?_, ?_, ?_⟩ <;> rw [anti] <;> linarith
+  have h34 : 0 < galeD G.l G.m a' b := by nlinarith only [A1', h35]
+  have h04 : 0 < galeD G.l G.m a b := by nlinarith only [A1', AB, h35]
+  have h05 : 0 < galeD G.l G.m a b' := by nlinarith only [A1, AB, h34]
+  have h31 : galeD G.l G.m a' c < 0 := by nlinarith only [A1', A3', h35]
+  have h36 : galeD G.l G.m a' c' < 0 := by nlinarith only [A2', A3', h34]
+  have h01 : galeD G.l G.m a c < 0 := by nlinarith only [A1, A3, h05]
+  have h06 : galeD G.l G.m a c' < 0 := by nlinarith only [A2, A3, h04]
+  have h40 : galeD G.l G.m b a < 0 := by rw [anti]; linarith only [h04]
+  have h41 : 0 < galeD G.l G.m b c := by nlinarith only [B3, h40]
+  have h46 : 0 < galeD G.l G.m b c' := by nlinarith only [B3, C1, h40]
+  have h51 : 0 < galeD G.l G.m b' c := by nlinarith only [C1, C2, h46]
+  have h56 : 0 < galeD G.l G.m b' c' := by nlinarith only [C1, C3, h46]
+  refine ⟨h34, h05, h04, h56, h51, h46, h41, ?_, ?_, ?_, ?_⟩ <;> rw [anti] <;> linarith only [h01, h06, h31, h36]
 
 theorem CapNorm.signs {a a' b b' c c' : ℝ³} (F : OctFacets a a' b b' c c')
     {G : GaleData a a' b b' c c'} (hN : CapNorm G) :
@@ -169,7 +169,7 @@ theorem IsCap21.gale_rel {a a' b b' c c' d : ℝ³} {F : OctFacets a a' b b' c c
   have key : F.a'bc'.f a * (α * galeD G.l G.m c a - (1 - α - β) * galeD G.l G.m c b') = 0 := by
     linear_combination α * r + galeD G.l G.m c b' * hf
   have := (mul_eq_zero.mp key).resolve_left na.ne
-  rw [hanti]; linarith
+  rw [hanti]; linarith only [this]
 
 /-! ### Bracket identities
 
@@ -178,7 +178,7 @@ Each identity is a consequence of the Plücker relations and `Σ_t [s t] = 0`; i
 (`type21_ring`). -/
 
 theorem IsDep.l_last {a a' b b' c c' : ℝ³} {l : ℝ³ → ℝ} (hl : IsDep a a' b b' c c' l) :
-    l c' = -(l a + l a' + l b + l b' + l c) := by linarith [hl.sum]
+    l c' = -(l a + l a' + l b + l b' + l c) := by linarith only [hl.sum]
 
 /-- Unfold the brackets, eliminate the dependencies at the sixth point, `ring`. -/
 macro "type21_ring " hl:term:max hm:term:max : tactic =>
@@ -305,7 +305,7 @@ theorem IsCap21.tau' {a a' b b' c c' d : ℝ³} {F : OctFacets a a' b b' c c'} (
   generalize F.ab'c.f d / F.ab'c.f c' = β at *
   refine ⟨α, β, α / galeD G.l G.m b' c, hα, hβ, hαβ, div_pos hα h51, hco, by field_simp, ?_⟩
   rw [div_mul_eq_mul_div, eq_div_iff h51.ne']
-  linarith
+  linarith only [hrel]
 
 theorem IsCap21.tau {a a' b b' c c' d : ℝ³} {F : OctFacets a a' b b' c c'} (hd : IsCap21 F d)
     {G : GaleData a a' b b' c c'} (hN : CrossNorm G) :
@@ -471,7 +471,7 @@ theorem type21_r_pos' {a a' b b' c c' d : ℝ³} {F : OctFacets a a' b b' c c'} 
   have φn := F.a'bc.neg c' (by simp) (Ne.symm ha'c') (Ne.symm hbc') (Ne.symm hcc')
   have key : galeD G.l G.m a b' * F.a'bc.f d =
       galeD G.l G.m a b' * ((β + τ * galeD G.l G.m c c') * F.a'bc.f c') := by
-    have h1 : 1 - α - β = -(τ * galeD G.l G.m c a) := by linarith
+    have h1 : 1 - α - β = -(τ * galeD G.l G.m c a) := by linarith only [ht]
     rw [e3, h1, hα]
     rw [galeD_anti G.l G.m c c'] at P1
     linear_combination (-τ * galeD G.l G.m c a) * e2 + τ * galeD G.l G.m b' c * e1 +
@@ -528,7 +528,7 @@ theorem type21_A1 {a a' b b' c c' d : ℝ³} {F : OctFacets a a' b b' c c'} (hd 
     have k : galeD G.l G.m a b * F.a'b'c.f d =
         F.a'b'c.f c' * (galeD G.l G.m a b - τ * (galeD G.l G.m c a' * galeD G.l G.m a b -
           galeD G.l G.m b c * galeD G.l G.m a b + galeD G.l G.m b c * galeD G.l G.m c' a)) := by
-      have h1 : 1 - α - β = -(τ * galeD G.l G.m c a) := by linarith
+      have h1 : 1 - α - β = -(τ * galeD G.l G.m c a) := by linarith only [ht]
       rw [g3, h1]
       linear_combination (-τ * galeD G.l G.m c a) * g1 + F.a'b'c.f c' * τ * D135 +
         F.a'b'c.f c' * galeD G.l G.m a b * (ht - hα)
@@ -539,7 +539,7 @@ theorem type21_A1 {a a' b b' c c' d : ℝ³} {F : OctFacets a a' b b' c c'} (hd 
   have hA : galeD G.l G.m c' a < (β + τ * galeD G.l G.m c c') * galeD G.l G.m a b' := by
     rw [hrr]
     by_cases h : galeD G.l G.m c a' ≤ galeD G.l G.m b c
-    · nlinarith [mul_nonneg hτ.le (sub_nonneg.mpr h)]
+    · nlinarith only [mul_nonneg hτ.le (sub_nonneg.mpr h), hF3, s05]
     · push Not at h
       have hE : 0 < galeD G.l G.m c a' * galeD G.l G.m a b - galeD G.l G.m b c * galeD G.l G.m a b +
           galeD G.l G.m b c * galeD G.l G.m c' a := by
@@ -548,7 +548,7 @@ theorem type21_A1 {a a' b b' c c' d : ℝ³} {F : OctFacets a a' b b' c c'} (hd 
               (galeD G.l G.m c a' - galeD G.l G.m b c) + galeD G.l G.m b c * galeD G.l G.m c' a := by
           ring
         rw [this]
-        exact add_pos (mul_pos s04 (by linarith)) (mul_pos s41 s60)
+        exact add_pos (mul_pos s04 (by linarith only [h])) (mul_pos s41 s60)
       have key : (galeD G.l G.m c a' * galeD G.l G.m a b - galeD G.l G.m b c * galeD G.l G.m a b +
           galeD G.l G.m b c * galeD G.l G.m c' a) *
           ((1 + τ * (galeD G.l G.m b c - galeD G.l G.m c a')) * galeD G.l G.m a b' -
@@ -563,16 +563,16 @@ theorem type21_A1 {a a' b b' c c' d : ℝ³} {F : OctFacets a a' b b' c c'} (hd 
           (galeD G.l G.m c a' - galeD G.l G.m b c) * galeD G.l G.m a b' *
             (galeD G.l G.m a b - τ * (galeD G.l G.m c a' * galeD G.l G.m a b -
               galeD G.l G.m b c * galeD G.l G.m a b + galeD G.l G.m b c * galeD G.l G.m c' a)) :=
-        add_pos (mul_pos (mul_pos s60 s10) (by linarith))
-          (mul_pos (mul_pos (by linarith) s05) hC)
+        add_pos (mul_pos (mul_pos s60 s10) (by linarith only [hF4]))
+          (mul_pos (mul_pos (by linarith only [h]) s05) hC)
       rw [← key] at hpos
       have := pos_of_mul_pos_right hpos hE.le
-      linarith
+      linarith only [this]
   -- `f(2) = r f(6) < [6 0] f(6) / [0 5] = f(5)`
   rw [hfd]
   have : galeD G.l G.m a b' * ((β + τ * galeD G.l G.m c c') * F.a'bc.f c') <
       galeD G.l G.m a b' * F.a'bc.f b' := by
-    rw [e1]; nlinarith
+    rw [e1]; nlinarith only [hA, φn]
   exact lt_of_mul_lt_mul_left this s05.le
 
 /-- **`Q` at `25` of `K − 6`**: if `1` is hidden along `2 → 5` in `K − 6` (`δ_014(2) > δ_014(5)`
@@ -591,14 +591,14 @@ theorem cert_type21_Q25 {a a' b b' c c' d : ℝ³} (F : OctFacets a a' b b' c c'
   have anti := galeD_anti G.l G.m
   have hgood : ¬ max ⟪b', b' - d⟫ ⟪b, b' - d⟫ ≤ min ⟪a', b' - d⟫ ⟪a, b' - d⟫ := by
     refine not_bad_of_dep hL (hd.ne.2.2.2.1) Lc ?_ ?_ ?_ ?_ ?_
-    · rw [Ld, anti c' c]; linarith [hN.h61]
-    · rw [Ld, Lb', anti b' c]; nlinarith [mul_pos hr s51, anti c' c, hN.h61]
-    · rw [Lb, anti b c]; nlinarith
+    · rw [Ld, anti c' c]; linarith only [hN.h61]
+    · rw [Ld, Lb', anti b' c]; linarith only [mul_pos hr s51, anti c' c, hN.h61]
+    · rw [Lb, anti b c]; nlinarith only [hβ, s41]
     · rw [La']; positivity
     · rw [La]; positivity
   rw [← type21_set_O2] at hgen ⊢
-  have hLd : L d < 0 := by rw [Ld, anti c' c]; linarith [hN.h61]
-  have hLb' : L b' < 0 := by rw [Lb', anti b' c]; nlinarith [mul_pos hr s51]
+  have hLd : L d < 0 := by rw [Ld, anti c' c]; linarith only [hN.h61]
+  have hLb' : L b' < 0 := by rw [Lb', anti b' c]; linarith only [mul_pos hr s51]
   exact (cert_type21_60 hd.O2 hd.sigma2 hA1 h3 hgood
     (lemmaE_of_dep hL Lc (mul_pos_of_neg_of_neg hLd hLb')) hgen).monoE fun _ _ h => h.sigma2
 
@@ -647,7 +647,7 @@ theorem cert_type21_step5 {a a' b b' c c' d : ℝ³} (F : OctFacets a a' b b' c 
     obtain ⟨e1, e2⟩ := type21_f015 F G hco
     have n6 := F.ab'c.neg c' (by simp) (Ne.symm hac') (Ne.symm hb'c') (Ne.symm hcc')
     have : galeD G.l G.m a' b * F.ab'c.f a' < galeD G.l G.m a' b * F.ab'c.f d := by
-      rw [e1, e2]; nlinarith
+      rw [e1, e2]; nlinarith only [hH1, n6]
     exact lt_of_mul_lt_mul_left this s34.le
   -- the face `014`: H2
   have hq₂ : F.abc.f a' < F.abc.f d := by
@@ -657,7 +657,7 @@ theorem cert_type21_step5 {a a' b b' c c' d : ℝ³} (F : OctFacets a a' b b' c 
       have k : galeD G.l G.m c' a' * F.abc.f d - galeD G.l G.m c' a' * F.abc.f a' =
           F.abc.f b' * (α * galeD G.l G.m c' a' + β * galeD G.l G.m a' b' - galeD G.l G.m b' c') := by
         rw [e3]; linear_combination -e1 - β * e2
-      nlinarith
+      nlinarith only [hH2, k, n5]
     exact lt_of_mul_lt_mul_left this s63.le
   -- not bad: the dependency `{0 ·}`
   obtain ⟨L, hL, La, La', Lb', Lb, Lc, Ld⟩ := type21_depO2_a hd G hco hα ht
@@ -665,13 +665,13 @@ theorem cert_type21_step5 {a a' b b' c c' d : ℝ³} (F : OctFacets a a' b b' c 
   have hLb : 0 < L b := by
     obtain ⟨p1, -, -⟩ := pole_signs' hd.O2.perm₁₂.swap₁ hL La hLb'.ne'
     exact pos_of_mul_pos_right p1 hLb'.le
-  have hLa' : L a' < 0 := by rw [La', anti a' a]; nlinarith
+  have hLa' : L a' < 0 := by rw [La', anti a' a]; linarith only [hE]
   have hgood : ¬ max ⟪d, d - a'⟫ ⟪c, d - a'⟫ ≤ min ⟪b', d - a'⟫ ⟪b, d - a'⟫ := by
     refine not_bad_of_dep hL.swap₁.perm₂₃.swap₂ (Ne.symm hd.ne.2.1) La hLa' ?_ ?_ hLb'.le hLb.le
-    · rw [Ld, anti c' a]; linarith
-    · rw [Lc, anti c a]; nlinarith
+    · rw [Ld, anti c' a]; linarith only [hLa', s60]
+    · rw [Lc, anti c a]; nlinarith only [hr, s10]
   rw [← type21_set_O2] at hgen ⊢
-  have hLd : L d < 0 := by rw [Ld, anti c' a]; linarith
+  have hLd : L d < 0 := by rw [Ld, anti c' a]; linarith only [s60]
   exact (cert_type21_46 hd.O2 hd.sigma2 hq₁ hq₂ hgood
     (lemmaE_of_dep hL.swap₁.perm₂₃.swap₂ La (mul_pos_of_neg_of_neg hLa' hLd)) hgen).monoE
     fun _ _ h => h.sigma2
@@ -720,17 +720,17 @@ theorem type21_lemma1612 {a a' b b' c c' : ℝ³} {F : OctFacets a a' b b' c c'}
   set x04 := galeD G.l G.m a b; set x56 := galeD G.l G.m b' c'; set x51 := galeD G.l G.m b' c
   set x46 := galeD G.l G.m b c'; set x41 := galeD G.l G.m b c; set x63 := galeD G.l G.m c' a'
   set x60 := galeD G.l G.m c' a; set x13 := galeD G.l G.m c a'; set x10 := galeD G.l G.m c a
-  have hβ : β = 1 + τ * (x10 - x51) := by linarith
+  have hβ : β = 1 + τ * (x10 - x51) := by linarith only [ht, hα]
   have hr : β + τ * galeD G.l G.m c c' = 1 + τ * (x41 - x13) := by
     rw [e61]; linear_combination ht - hα + τ * s1
   rw [hr]
   set k := x35 * x10 + x51 * (x63 - x35) with hk_def
   have hk : 0 < k := by
     have : k = x35 * (x10 - x51) + x51 * x63 := by rw [hk_def]; ring
-    rw [this]; nlinarith
+    rw [this]; nlinarith only [h35, hF5, s51, s63]
   have h35k : α * x63 + β * x35 = x35 + τ * k := by rw [hα, hβ, hk_def]; ring
   rw [h35k] at hS ⊢
-  have hmS : 0 < x63 - x35 := by nlinarith
+  have hmS : 0 < x63 - x35 := by nlinarith only [hS, hk, hτ]
   refine ⟨?_, ?_, ?_⟩
   · -- E
     have key : (x63 - x35) * ((1 + τ * (x41 - x13)) * x30 - τ * x13 * x60) =
@@ -738,7 +738,7 @@ theorem type21_lemma1612 {a a' b b' c c' : ℝ³} {F : OctFacets a a' b b' c c'}
       rw [← kE, hk_def]; ring
     have : 0 < (x63 - x35) * ((1 + τ * (x41 - x13)) * x30 - τ * x13 * x60) := by
       rw [key]
-      exact add_pos_of_nonneg_of_pos (mul_nonneg (by linarith) h30.le)
+      exact add_pos_of_nonneg_of_pos (mul_nonneg (by linarith only [hS]) h30.le)
         (mul_pos hτ (mul_pos (mul_pos s10 s63) (sub_pos.mpr hF1)))
     have := pos_of_mul_pos_right this hmS.le
     linarith only [this]
@@ -756,12 +756,12 @@ theorem type21_lemma1612 {a a' b b' c c' : ℝ³} {F : OctFacets a a' b b' c c'}
       linarith
     have : 0 < (x63 - x35) * (x46 - β * x34) := by
       rw [key]
-      exact add_pos_of_nonneg_of_pos (mul_nonneg (by linarith) (by linarith)) (mul_pos hτ h1)
+      exact add_pos_of_nonneg_of_pos (mul_nonneg (by linarith only [hS]) (by linarith only [hF6])) (mul_pos hτ h1)
     have := pos_of_mul_pos_right this hmS.le
     linarith only [this]
   · -- `[5 6] < [6 3]`: (B), and (A) unless H1, H2
     intro h56
-    refine ⟨by linarith, fun hn => ?_⟩
+    refine ⟨by linarith only [h56, h61, iB], fun hn => ?_⟩
     -- `τ k ≥ τ_2 k = [5 6] − [3 5]`
     have hτ2 : x56 - x35 ≤ τ * k := by
       by_contra hc
@@ -777,7 +777,7 @@ theorem type21_lemma1612 {a a' b b' c c' : ℝ³} {F : OctFacets a a' b b' c c'}
         have := mul_pos s51 (sub_pos.mpr hF6)
         positivity
       have h3 : 0 ≤ (x56 - x35 - τ * k) * ((x10 - x51) * x34) :=
-        mul_nonneg (by linarith) (mul_nonneg (by linarith) s34.le)
+        mul_nonneg (by linarith only [hc]) (mul_nonneg (by linarith only [hF5]) s34.le)
       have : 0 < k * (x46 - β * x34) := by rw [key]; exact add_pos_of_pos_of_nonneg h2 h3
       have := pos_of_mul_pos_right this hk.le
       linarith only [this]
@@ -787,8 +787,8 @@ theorem type21_lemma1612 {a a' b b' c c' : ℝ³} {F : OctFacets a a' b b' c c'}
           (x63 - x35) * ((x10 - x51) * x41 - (x41 - x13) * x10)) := by
       rw [hβ]; ring
     rw [kA2, kAS] at key
-    have hp1 : 0 < x41 * x51 * (x63 - x56) := mul_pos (mul_pos s41 s51) (by linarith)
-    have hp2 : 0 < x10 * x13 * (x63 - x56) := mul_pos (mul_pos s10 s13) (by linarith)
+    have hp1 : 0 < x41 * x51 * (x63 - x56) := mul_pos (mul_pos s41 s51) (by linarith only [h56])
+    have hp2 : 0 < x10 * x13 * (x63 - x56) := mul_pos (mul_pos s10 s13) (by linarith only [h56])
     have : 0 < (x63 - x56) * k * (β * x41 - (1 + τ * (x41 - x13)) * x10) := by
       rw [key]
       rcases eq_or_lt_of_le hS with heq | hlt

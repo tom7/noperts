@@ -74,7 +74,7 @@ theorem isRupert_type17 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
     intro f g i j k hij hik hjk fi fj fk gi gj gk y w hfw hgw
     rw [div_eq_div_iff hfw hgw]
     have := vanish3_ratio f g (fun h => hij (hx h)) (ncol i j k hij hik hjk) fi fj fk gi gj gk y w
-    linarith
+    linarith only [this]
   set QA := ({0, 2, 4, 6} : Finset (Fin 7)).image x
   set QB := ({2, 3, 4, 5} : Finset (Fin 7)).image x
   set QD := ({1, 3, 6} : Finset (Fin 7)).image x
@@ -137,7 +137,7 @@ theorem isRupert_type17 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
             simp only [Δ, vol3, PiLp.sub_apply]; ring
           rw [add_sub_cancel_left, e, h0, zero_mul] at k
           have := mul_neg_of_pos_of_neg pos a3
-          linarith
+          linarith only [k, this]
         have nb6 := b6.ne; have na3 := a3.ne; have nd4 := d4.ne
         have key0 : Δ * (fB (x 1) * fA (x 3) * fD (x 4) + fA (x 1) * fB (x 6) * fD (x 4) -
             fB (x 6) * fA (x 3) * fD (x 4)) = Δ3 * (fB (x 0) * fA (x 3) * fD (x 4) +
@@ -236,7 +236,7 @@ theorem isRupert_type17 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
       change _ * fE (x 6) = Δ * _ at k
       rw [h0, zero_mul] at k
       have := mul_neg_of_pos_of_neg pos e6
-      linarith
+      linarith only [k, this]
     have nd4 := d4.ne; have na3 := a3.ne; have nb0 := b0.ne; have nb6 := b6.ne; have ne6 := e6.ne
     set r := Δ1 / Δ
     have hl : r = -(fE (x 5) / fE (x 6)) * (fB (x 6) / fB (x 0)) := by
@@ -250,8 +250,8 @@ theorem isRupert_type17 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
       rw [hl]
       have p1 : 0 < fE (x 5) / fE (x 6) := div_pos_of_neg_of_neg e5 e6
       have p2 : 0 < fB (x 6) / fB (x 0) := div_pos_of_neg_of_neg b6 b0
-      nlinarith
-    rw [hk]; nlinarith
+      nlinarith only [p1, p2]
+    rw [hk]; nlinarith only [hgt, hr]
 
 end Minimality
 

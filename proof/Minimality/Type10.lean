@@ -68,7 +68,7 @@ theorem affine_vanish3 (f : ℝ³ →ᵃ[ℝ] ℝ) {p q r : ℝ³} (hp : f p = 0
   have := affine_cramer f p q r w y
   rw [hp, hq, hr] at this
   simp only [sub_zero, mul_zero, zero_add] at this
-  linarith
+  linarith only [this]
 
 /-- Three points `p ≠ q`, `r` off the line `p q` give a nonzero determinant
 with the cross product. -/
@@ -85,16 +85,16 @@ theorem vol3_crs3_pos {p q r : ℝ³} (hpq : p ≠ q) (hcol : ∀ c : ℝ, r - p
   have q0 := sq_nonneg (u 1 * v 2 - u 2 * v 1)
   have q1 := sq_nonneg (u 2 * v 0 - u 0 * v 2)
   have q2 := sq_nonneg (u 0 * v 1 - u 1 * v 0)
-  have h0 : u 1 * v 2 - u 2 * v 1 = 0 := pow_eq_zero_iff (n := 2) (by norm_num) |>.mp (by linarith)
-  have h1 : u 2 * v 0 - u 0 * v 2 = 0 := pow_eq_zero_iff (n := 2) (by norm_num) |>.mp (by linarith)
-  have h2 : u 0 * v 1 - u 1 * v 0 = 0 := pow_eq_zero_iff (n := 2) (by norm_num) |>.mp (by linarith)
+  have h0 : u 1 * v 2 - u 2 * v 1 = 0 := pow_eq_zero_iff (n := 2) (by norm_num) |>.mp (by linarith only [hle, q0, q1, q2])
+  have h1 : u 2 * v 0 - u 0 * v 2 = 0 := pow_eq_zero_iff (n := 2) (by norm_num) |>.mp (by linarith only [hle, q0, q1, q2])
+  have h2 : u 0 * v 1 - u 1 * v 0 = 0 := pow_eq_zero_iff (n := 2) (by norm_num) |>.mp (by linarith only [hle, q0, q1, q2])
   have hu0 : u 0 ^ 2 + u 1 ^ 2 + u 2 ^ 2 ≠ 0 := by
     intro h
     apply hpq
     have r0 := sq_nonneg (u 0); have r1 := sq_nonneg (u 1); have r2 := sq_nonneg (u 2)
-    have a0 : u 0 = 0 := pow_eq_zero_iff (n := 2) (by norm_num) |>.mp (by linarith)
-    have a1 : u 1 = 0 := pow_eq_zero_iff (n := 2) (by norm_num) |>.mp (by linarith)
-    have a2 : u 2 = 0 := pow_eq_zero_iff (n := 2) (by norm_num) |>.mp (by linarith)
+    have a0 : u 0 = 0 := pow_eq_zero_iff (n := 2) (by norm_num) |>.mp (by linarith only [h, r0, r1, r2])
+    have a1 : u 1 = 0 := pow_eq_zero_iff (n := 2) (by norm_num) |>.mp (by linarith only [h, r0, r1, r2])
+    have a2 : u 2 = 0 := pow_eq_zero_iff (n := 2) (by norm_num) |>.mp (by linarith only [h, r0, r1, r2])
     have : u = 0 := by ext i; fin_cases i <;> simp [a0, a1, a2]
     rw [hu] at this; exact (sub_eq_zero.mp this).symm
   apply hcol ((u 0 * v 0 + u 1 * v 1 + u 2 * v 2) / (u 0 ^ 2 + u 1 ^ 2 + u 2 ^ 2))
@@ -184,7 +184,7 @@ theorem isRupert_type10 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
     intro f g i j k hij hik hjk fi fj fk gi gj gk y w hfw hgw
     rw [div_eq_div_iff hfw hgw]
     have := vanish3_ratio f g (fun h => hij (hx h)) (ncol i j k hij hik hjk) fi fj fk gi gj gk y w
-    linarith
+    linarith only [this]
   set QA := ({1, 2, 4, 5} : Finset (Fin 7)).image x
   set QB := ({1, 3, 4, 6} : Finset (Fin 7)).image x
   set QD := ({0, 2, 3} : Finset (Fin 7)).image x
@@ -246,7 +246,7 @@ theorem isRupert_type10 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
         simp only [Δ, vol3, PiLp.sub_apply]; ring
       rw [add_sub_cancel_left, e, h0, neg_zero, zero_mul] at k
       have := mul_neg_of_pos_of_neg pos d4
-      linarith
+      linarith only [k, this]
     have g1 : fD (x 6) * Δ * fC (x 4) + Δ1 * fC (x 0) * fD (x 4) = 0 := by
       linear_combination fC (x 4) * ED - fD (x 4) * EC
     have g2 : fA (x 6) * fD (x 4) * Δ * fB (x 2) + fD (x 6) * fA (x 3) * Δ * fB (x 2) -
@@ -266,8 +266,8 @@ theorem isRupert_type10 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
     have hκ : 0 < fC (x 0) / fC (x 4) := div_pos_of_neg_of_neg c0 c4
     have hr : r < 0 := by
       by_contra h; push Not at h
-      have : -r * (fC (x 0) / fC (x 4)) ≤ 0 := by nlinarith
-      linarith
+      have : -r * (fC (x 0) / fC (x 4)) ≤ 0 := by nlinarith only [h, hl, hlpos, hκ]
+      linarith only [hl, hlpos, this]
     have hiv : QD ∩ QA = {x 2} := by
       rw [inter, show ({0, 2, 3} ∩ {1, 2, 4, 5} : Finset (Fin 7)) = {2} by decide]
       simp
@@ -300,7 +300,7 @@ theorem isRupert_type10 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
           ((hD 3).1 (by decide)) _ _ (n1 _ (hxV 4) (by rw [memQ]; decide)).ne
           ((hD 4).2 (by decide)).ne
       rw [e1, e2]
-      rw [hk]; nlinarith
+      rw [hk]; nlinarith only [hgt, hgt', hl, hlpos, hκ]
     · -- `s = 1`: the view along the edge `14` has `x0` on its far side; Lemma T′ over the edge
       refine isRupert_of_facets_edge_chord V hgen QA QB (sub _) (sub _) (isFacet_of_index x _ fA hA)
         (isFacet_of_index x _ fB hB) (x 1) (x 4) (fun h => by have := hx h; omega) ?_

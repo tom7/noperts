@@ -33,14 +33,18 @@ def lexkPos : List ℝ → Prop
 theorem lexkPos_head {b : ℝ} {l : List ℝ} (h : 0 < b) : lexkPos (b :: l) := Or.inl h
 theorem lexkPos_tail {b : ℝ} {l : List ℝ} (h0 : b = 0) (h : lexkPos l) : lexkPos (b :: l) := Or.inr ⟨h0, h⟩
 
-/-- Closes one row `lexkPos [e₀, e₁, …]`: the first entry that `nlinarith` proves positive, all earlier ones `ring1`
-zeros (`ring1`, else `linarith`).  Hint facts must be in the context. -/
+/-- Closes one row `lexkPos [e₀, e₁, …]`: the first entry that is positive, all earlier ones zeros.  The cheap
+tries come first, because `nlinarith` on a zero head cannot succeed and is very slow in a large context:
+`ring1`-zero entry, `linarith` head, `linarith`-zero entry, and only then `nlinarith` head.
+Hint facts must be in the context. -/
 syntax "lexk_row" : tactic
 macro_rules
   | `(tactic| lexk_row) =>
     `(tactic| first
-      | exact lexkPos_head (by first | linarith | nlinarith)
-      | (refine lexkPos_tail (by first | ring1 | linarith) ?_; lexk_row))
+      | (refine lexkPos_tail ?_ ?_; ring1; lexk_row)
+      | (refine lexkPos_head ?_; linarith)
+      | (refine lexkPos_tail ?_ ?_; linarith; lexk_row)
+      | exact lexkPos_head (by nlinarith))
 
 /-- Positive rescaling of the entries. -/
 theorem lexkPos_map_of {α : Type*} (f g : α → ℝ) (c : ℝ) (hc : 0 < c) (hfg : ∀ a, f a = c * g a) :

@@ -315,105 +315,43 @@ theorem rowE_local (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c
               neg_pos.2 (edge_neg _ _ (by decide) (by decide))⟩) z41 z64 hz
 
 set_option maxHeartbeats 1600000 in
-/-- Core proof of equations `(4)`, `(5)`, `(7)` of Astra `A186` §1, with `DQ ≥ 0` and `h e < k (1 - b)`
-    as hypotheses; used by `perpV`, `perpVT` and `PerpV0.perpV0`. -/
-theorem perpV_core (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
-    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
-    (hs : 1 < s) (hh1 : h ≤ 1) (hhk : h < k) (hha : h < a)
-    (hg : 0 < 1 + c - k) (hHM : k * b + h * e < a * e + b * c)
-    (hordS : (1 - t) * (k * a - h * c) < s * (k * b + h * e - k + h))
-    (hDQ : 0 ≤ ⟪x 2 - x 3, QQ x h k⟫)
-    (hm1 : 0 < (1 + c - k) * (1 - b) - e * (a - h))
-    (hg4 : h * e < k * (1 - b))
-    (hGpos : 0 < t * (c - k) - (s - 1) * e)
-    (hJ : a * (k - 1) - h * c < 0)
-    (hahs : h * s < a)
-    (hCP : ⟪x 5 - x 6, x 3 - x 4⟫ ≤ 0)
-    (hYP : 0 < ⟪x 5 - x 1, x 3 - x 4⟫)
-    (hCY : 0 < ⟪x 5 - x 6, x 5 - x 1⟫)
-    (hUY : 0 ≤ ⟪x 3 - x 6, x 5 - x 1⟫)
-    (hYT : ⟪x 5 - x 1, TT x a h c e k⟫ ≤ 0)
-    (hQP : 0 < ⟪QQ x h k, x 3 - x 4⟫) :
-    let YY := ⟪x 5 - x 1, x 5 - x 1⟫
-    let z := ⟪x 0 - x 1, x 5 - x 1⟫ / YY
-    let V := (1 / h) • ((x 0 - x 1) - z • (x 5 - x 1))
-    ⟪x 4 - x 1, V⟫ < 0 ∧
-    a * h * (-⟪x 4 - x 1, V⟫) ≤ (1 - z) * (b * YY - a * ⟪x 4 - x 1, x 5 - x 1⟫) ∧
-    ⟪x 3 - x 1, V⟫ ≤ 0 ∧
-    a * ⟪x 3 - x 1, x 5 - x 1⟫ ≤ b * YY := by
-  intro YY z V
-  set g := 1 + c - k with hg_def
-  set K := k * a - h * c with hK_def
-  set H' := k * b + h * e with hH_def
-  set M := a * e + b * c with hM_def
-  set q := a * (1 - k) - c * (1 - h) with hq_def
-  set m1 := g * (1 - b) - e * (a - h) with hm1_def
-  have hK_pos : 0 < K := H.x0F4
-  have hH_pos : 0 < H' := add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he)
-  have hM_pos : 0 < M := add_pos (mul_pos H.ha H.he) (mul_pos H.hb H.hc)
-  have hMq : 0 < M + q := by have := H.x5F2; dsimp only [M, q]; linarith
-  have hYY : 0 < YY := real_inner_self_pos.2 (sub_ne_zero.2 (N.inj.ne (by decide)))
-  have hz_mul : z * YY = ⟪x 0 - x 1, x 5 - x 1⟫ := div_mul_cancel₀ _ hYY.ne'
-  -- Step 1: DQ ≥ 0 (equation (1))
-  -- Step 2: shorthands in unnormalized inner products
-  set nu := ⟪x 4 - x 1, x 5 - x 1⟫ with hnu_def
-  set vY := ⟪x 3 - x 1, x 5 - x 1⟫ with hvY_def
-  set wY := vY - nu with hwY_def
-  have hw_eq : wY = ⟪x 5 - x 1, x 3 - x 4⟫ := by
-    dsimp only [wY, vY, nu]
-    rw [real_inner_comm (x 3 - x 4) (x 5 - x 1)]
-    have hsub : x 3 - x 4 = (x 3 - x 1) - (x 4 - x 1) := by module
-    calc ⟪x 3 - x 1, x 5 - x 1⟫ - ⟪x 4 - x 1, x 5 - x 1⟫
-        = ⟪(x 3 - x 1) - (x 4 - x 1), x 5 - x 1⟫ := (inner_sub_left _ _ _).symm
-      _ = ⟪x 3 - x 4, x 5 - x 1⟫ := by rw [← hsub]
-  have hwY_pos : 0 < wY := by rw [hw_eq]; exact hYP
-  -- T = hg P - (a - h)(g X + e Y)
-  have hT_eq : TT x a h c e k =
-      (h * g) • (x 3 - x 4) - (a - h) • (g • (x 4 - x 1) + e • (x 5 - x 1)) := by
-    unfold TT; dsimp only [g]; module
-  set fY := g * nu + e * YY with hfY_def
-  set sig := (a - h) * fY - h * g * wY with hsig_def
-  have hsig_nn : 0 ≤ sig := by
-    have hd : ⟪x 5 - x 1, TT x a h c e k⟫ = h * g * wY - (a - h) * fY := by
-      calc ⟪x 5 - x 1, TT x a h c e k⟫
-          = ⟪x 5 - x 1, (h * g) • (x 3 - x 4) - (a - h) • (g • (x 4 - x 1) + e • (x 5 - x 1))⟫ := by rw [hT_eq]
-        _ = (h * g) * ⟪x 5 - x 1, x 3 - x 4⟫ -
-              (a - h) * (g * ⟪x 5 - x 1, x 4 - x 1⟫ + e * ⟪x 5 - x 1, x 5 - x 1⟫) := by
-            rw [inner_sub_right, real_inner_smul_right, real_inner_smul_right,
-                inner_add_right, real_inner_smul_right, real_inner_smul_right]
-        _ = h * g * wY - (a - h) * fY := by
-            rw [← hw_eq, real_inner_comm (x 4 - x 1) (x 5 - x 1)]
-    linarith
-  have hfY_pos : 0 < fY := by
-    have : 0 < (a - h) * fY := by linarith [mul_pos (mul_pos H.hh hg) hwY_pos]
-    exact pos_of_mul_pos_right this (sub_pos.2 hha).le
-  -- Relation between z * YY and sig:
-  have h0_eq : x 0 - x 1 = (-a) • (x 4 - x 1) + b • (x 5 - x 1) + h • (x 3 - x 1) := by
-    rw [L.ha, L.hb, L.hh, N.x0, N.x1, N.x3, N.x4, N.x5]; simp only [nfP]; module
-  have hz_eq : g * (z * YY) = (g * b + e * (a - h)) * YY - sig := by
-    have hd : ⟪x 0 - x 1, x 5 - x 1⟫ = -a * nu + b * YY + h * vY := by
-      calc ⟪x 0 - x 1, x 5 - x 1⟫
-          = ⟪(-a) • (x 4 - x 1) + b • (x 5 - x 1) + h • (x 3 - x 1), x 5 - x 1⟫ := by rw [h0_eq]
-        _ = -a * nu + b * YY + h * vY := by
-            rw [inner_add_left, inner_add_left, real_inner_smul_left,
-                real_inner_smul_left, real_inner_smul_left]
-    rw [hz_mul, hd]; dsimp only [sig, fY, wY]; ring
-  have h1mz_eq : g * ((1 - z) * YY) = m1 * YY + sig := by
-    dsimp only [m1]; linarith [hz_eq]
-  have h1mz_pos : 0 < 1 - z := by
-    have hprod : 0 < g * ((1 - z) * YY) := by
-      rw [h1mz_eq]; linarith [mul_pos hm1 hYY, hsig_nn]
-    have hpos : 0 < (1 - z) * YY := pos_of_mul_pos_right hprod hg.le
-    exact pos_of_mul_pos_left hpos hYY.le
-  -- Express h * V = h • P - (a - h) • F + (sig / (g * YY)) • Y:
-  have hhV_eq : h • V = (x 0 - x 1) - z • (x 5 - x 1) := by
-    dsimp only [V]; rw [smul_smul, mul_one_div_cancel H.hh.ne', one_smul]
-  have hVY : ⟪V, x 5 - x 1⟫ = 0 := by
-    have hd : h * ⟪V, x 5 - x 1⟫ = ⟪x 0 - x 1, x 5 - x 1⟫ - z * YY := by
-      rw [← real_inner_smul_left, hhV_eq, inner_sub_left, real_inner_smul_left]
-    have : h * ⟪V, x 5 - x 1⟫ = 0 := by linarith
-    exact (mul_eq_zero.1 this).resolve_left H.hh.ne'
-  -- Step 3: prove -⟪X, V⟫ > 0 (equation (5))
+/-- Step 3 of `perpV_core`, equation `(5)`: the inner product `X . V` is negative. -/
+private lemma perpV_xv_neg
+    (x : Fin 7 → Euc(3)) (a b h c e k s t : ℝ) (N : NF29 x) :
+    (Lt N a b h c e k s t) →
+    (Cvx a b h c e k s t) →
+    (h < a) →
+    (0 ≤ ⟪x 2 - x 3, QQ x h k⟫) →
+    (a * (k - 1) - h * c < 0) →
+    (⟪x 5 - x 6, x 3 - x 4⟫ ≤ 0) →
+    (0 < ⟪x 5 - x 6, x 5 - x 1⟫) →
+    (0 < ⟪QQ x h k, x 3 - x 4⟫) →
+    let YY : ℝ := ⟪x 5 - x 1, x 5 - x 1⟫
+    let z : ℝ := ⟪x 0 - x 1, x 5 - x 1⟫ / YY
+    let V : Euc(3) := (1 / h) • (x 0 - x 1 - z • (x 5 - x 1))
+    let g : ℝ := 1 + c - k
+    (0 < g) →
+    let K : ℝ := k * a - h * c
+    (0 < K) →
+    (0 < YY) →
+    let nu : ℝ := ⟪x 4 - x 1, x 5 - x 1⟫
+    let vY : ℝ := ⟪x 3 - x 1, x 5 - x 1⟫
+    let wY : ℝ := vY - nu
+    (wY = ⟪x 5 - x 1, x 3 - x 4⟫) →
+    (0 < wY) →
+    let fY : ℝ := g * nu + e * YY
+    let sig : ℝ := (a - h) * fY - h * g * wY
+    (sig = (a - h) * fY - h * g * wY) →
+    (0 ≤ sig) →
+    (0 < fY) →
+    (x 0 - x 1 = -a • (x 4 - x 1) + b • (x 5 - x 1) + h • (x 3 - x 1)) →
+    (g * (z * YY) = (g * b + e * (a - h)) * YY - sig) →
+    (h • V = x 0 - x 1 - z • (x 5 - x 1)) →
+    (⟪V, x 5 - x 1⟫ = 0) →
+    ⟪x 4 - x 1, V⟫ < 0 := by
+  intro L H hha hDQ hJ hCP hCY hQP YY z V g hg K hK_pos hYY nu vY wY hw_eq hwY_pos fY sig hsig_def
+    hsig_nn hfY_pos h0_eq hz_eq hhV_eq hVY
+  let H' : ℝ := k * b + h * e
   have hXV_neg : ⟪x 4 - x 1, V⟫ < 0 := by
     set F := g • (x 4 - x 1) + e • (x 5 - x 1) with hF_def
     have hD_eq : x 2 - x 3 = -F - (1 - k) • (x 3 - x 4) := by
@@ -545,74 +483,54 @@ theorem perpV_core (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
       rw [hF_def, inner_add_left, real_inner_smul_left, real_inner_smul_left,
           real_inner_comm V (x 5 - x 1), hVY]; ring
     exact neg_of_mul_neg_right (by linarith : g * ⟪x 4 - x 1, V⟫ < 0) hg.le
-  -- Step 4: (a X - b Y).E ≥ 0 and equation (7)
-  have hE_eq : x 0 - x 5 = h • V - (1 - z) • (x 5 - x 1) := by
-    have : x 0 - x 5 = (x 0 - x 1) - (x 5 - x 1) := by module
-    rw [this, show x 0 - x 1 = h • V + z • (x 5 - x 1) by rw [hhV_eq]; module]; module
-  have hYE_neg : ⟪x 5 - x 1, x 0 - x 5⟫ < 0 := by
-    have hYE : ⟪x 5 - x 1, x 0 - x 5⟫ = -(1 - z) * YY := by
-      calc ⟪x 5 - x 1, x 0 - x 5⟫
-          = ⟪x 5 - x 1, h • V - (1 - z) • (x 5 - x 1)⟫ := by rw [hE_eq]
-        _ = h * ⟪V, x 5 - x 1⟫ - (1 - z) * YY := by
-            rw [inner_sub_right, real_inner_smul_right (r := h),
-                real_inner_smul_right (r := 1 - z), real_inner_comm V (x 5 - x 1)]
-        _ = -(1 - z) * YY := by rw [hVY]; ring
-    rw [hYE]; have := mul_pos h1mz_pos hYY; linarith
-  have hrowE : 0 ≤ a * ⟪x 4 - x 1, x 0 - x 5⟫ - b * ⟪x 5 - x 1, x 0 - x 5⟫ := by
-    rcases rowE_local N hN L (by linarith) H.ht hg4 hm1 hYE_neg with hXE | ⟨hOE, hZE⟩
-    · have h1' := mul_nonneg H.ha.le hXE
-      have h2' := mul_pos H.hb (neg_pos.2 hYE_neg)
-      linarith
-    · have hv : a • (x 4 - x 1) - b • (x 5 - x 1) = h • (x 3 - x 0) - (1 - h) • (x 0 - x 1) := by
-        have h30 : x 3 - x 0 = (x 3 - x 1) - (x 0 - x 1) := by module
-        rw [h30, h0_eq]; module
-      have hd' : a * ⟪x 4 - x 1, x 0 - x 5⟫ - b * ⟪x 5 - x 1, x 0 - x 5⟫ =
-          h * ⟪x 3 - x 0, x 0 - x 5⟫ - (1 - h) * ⟪x 0 - x 1, x 0 - x 5⟫ := by
-        have hl : ⟪a • (x 4 - x 1) - b • (x 5 - x 1), x 0 - x 5⟫ =
-            a * ⟪x 4 - x 1, x 0 - x 5⟫ - b * ⟪x 5 - x 1, x 0 - x 5⟫ := by
-          rw [inner_sub_left, real_inner_smul_left (r := a), real_inner_smul_left (r := b)]
-        have hr : ⟪h • (x 3 - x 0) - (1 - h) • (x 0 - x 1), x 0 - x 5⟫ =
-            h * ⟪x 3 - x 0, x 0 - x 5⟫ - (1 - h) * ⟪x 0 - x 1, x 0 - x 5⟫ := by
-          rw [inner_sub_left, real_inner_smul_left (r := h), real_inner_smul_left (r := 1 - h)]
-        rw [← hl, hv, hr]
-      rw [hd']
-      have h1' := mul_nonneg H.hh.le hZE
-      have h2' := mul_nonpos_of_nonneg_of_nonpos (by linarith : 0 ≤ 1 - h) hOE
-      linarith
-  have heq7 : a * h * (-⟪x 4 - x 1, V⟫) ≤ (1 - z) * (b * YY - a * nu) := by
-    have hXE : ⟪x 4 - x 1, x 0 - x 5⟫ = h * ⟪x 4 - x 1, V⟫ - (1 - z) * nu := by
-      calc ⟪x 4 - x 1, x 0 - x 5⟫
-          = ⟪x 4 - x 1, h • V - (1 - z) • (x 5 - x 1)⟫ := by rw [hE_eq]
-        _ = h * ⟪x 4 - x 1, V⟫ - (1 - z) * nu := by
-            rw [inner_sub_right, real_inner_smul_right (r := h), real_inner_smul_right (r := 1 - z)]
-    have hYE : ⟪x 5 - x 1, x 0 - x 5⟫ = -(1 - z) * YY := by
-      calc ⟪x 5 - x 1, x 0 - x 5⟫
-          = ⟪x 5 - x 1, h • V - (1 - z) • (x 5 - x 1)⟫ := by rw [hE_eq]
-        _ = h * ⟪V, x 5 - x 1⟫ - (1 - z) * YY := by
-            rw [inner_sub_right, real_inner_smul_right (r := h), real_inner_smul_right (r := 1 - z),
-                real_inner_comm V (x 5 - x 1)]
-        _ = -(1 - z) * YY := by rw [hVY]; ring
-    rw [hXE, hYE] at hrowE; linarith
-  have hnu_lt : a * nu < b * YY := by
-    have : 0 < (1 - z) * (b * YY - a * nu) := by
-      exact (mul_pos (mul_pos H.ha H.hh) (neg_pos.2 hXV_neg)).trans_le heq7
-    exact sub_pos.mp (pos_of_mul_pos_right this h1mz_pos.le)
-  have hz_pos : 0 < z := by
-    have : 0 < z * YY := by
-      rw [hz_mul]
-      have hd : ⟪x 0 - x 1, x 5 - x 1⟫ = b * YY - (a - h) * nu + h * wY := by
-        calc ⟪x 0 - x 1, x 5 - x 1⟫
-            = ⟪(-a) • (x 4 - x 1) + b • (x 5 - x 1) + h • (x 3 - x 1), x 5 - x 1⟫ := by rw [h0_eq]
-          _ = -a * nu + b * YY + h * vY := by
-              rw [inner_add_left, inner_add_left, real_inner_smul_left (r := -a),
-                  real_inner_smul_left (r := b), real_inner_smul_left (r := h)]
-          _ = b * YY - (a - h) * nu + h * wY := by dsimp only [wY]; ring
-      rw [hd]
-      rcases le_or_gt 0 nu with hnu | hnu
-      · linarith [mul_nonneg H.hh.le hnu, mul_pos H.hh hwY_pos]
-      · linarith [mul_pos H.hb hYY, mul_neg_of_pos_of_neg (sub_pos.2 hha) hnu, mul_pos H.hh hwY_pos]
-    exact pos_of_mul_pos_left this hYY.le
-  -- Step 5: Z.V ≤ 0 via lex view (V, Y, -X) on rims 14235 / 1235
+  exact hXV_neg
+
+set_option maxHeartbeats 1600000 in
+/-- Step 5 of `perpV_core`: `Z . V <= 0`, by the lex view `(V, Y, -X)` on rims 14235 and 1235. -/
+private lemma perpV_zv_nonpos
+    (x : Fin 7 → Euc(3)) (a b h c e k s t : ℝ) (N : NF29 x) :
+    (IsNopert (image x univ)) →
+    (Lt N a b h c e k s t) →
+    (Cvx a b h c e k s t) →
+    (1 < s) →
+    (h < a) →
+    (h * e < k * (1 - b)) →
+    (0 < t * (c - k) - (s - 1) * e) →
+    (h * s < a) →
+    (0 < ⟪x 5 - x 6, x 5 - x 1⟫) →
+    (0 ≤ ⟪x 3 - x 6, x 5 - x 1⟫) →
+    let YY : ℝ := ⟪x 5 - x 1, x 5 - x 1⟫
+    let z : ℝ := ⟪x 0 - x 1, x 5 - x 1⟫ / YY
+    let V : Euc(3) := (1 / h) • (x 0 - x 1 - z • (x 5 - x 1))
+    let g : ℝ := 1 + c - k
+    (0 < g) →
+    let K : ℝ := k * a - h * c
+    let H' : ℝ := k * b + h * e
+    let M : ℝ := a * e + b * c
+    let q : ℝ := a * (1 - k) - c * (1 - h)
+    (0 < K) →
+    (0 < H') →
+    (0 < M) →
+    (0 < M + q) →
+    (0 < YY) →
+    (z * YY = ⟪x 0 - x 1, x 5 - x 1⟫) →
+    let nu : ℝ := ⟪x 4 - x 1, x 5 - x 1⟫
+    let vY : ℝ := ⟪x 3 - x 1, x 5 - x 1⟫
+    let wY : ℝ := vY - nu
+    (wY = ⟪x 5 - x 1, x 3 - x 4⟫) →
+    let fY : ℝ := g * nu + e * YY
+    let sig : ℝ := (a - h) * fY - h * g * wY
+    (0 ≤ sig) →
+    (x 0 - x 1 = -a • (x 4 - x 1) + b • (x 5 - x 1) + h • (x 3 - x 1)) →
+    (g * (z * YY) = (g * b + e * (a - h)) * YY - sig) →
+    (0 < 1 - z) →
+    (h • V = x 0 - x 1 - z • (x 5 - x 1)) →
+    (⟪V, x 5 - x 1⟫ = 0) →
+    (⟪x 4 - x 1, V⟫ < 0) →
+    (0 < z) →
+    ⟪x 3 - x 1, V⟫ ≤ 0 := by
+  intro hN L H hs hha hg4 hGpos hahs hCY hUY YY z V g hg K H' M q hK_pos hH_pos hM_pos hMq hYY
+    hz_mul nu vY wY hw_eq fY sig hsig_nn h0_eq hz_eq h1mz_pos hhV_eq hVY hXV_neg hz_pos
   have hZV : ⟪x 3 - x 1, V⟫ ≤ 0 := by
     by_contra hZV_pos
     push Not at hZV_pos
@@ -761,6 +679,41 @@ theorem perpV_core (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
           rw [Fq2 4, ffp_4]; exact mul_pos hD (by linarith [H.hk])⟩
       exact hN.2 (Minimality.Gen.lexAny_isRupert _ N.inj
         (rim1235 N hf0 hf1 hf1' hf1'' hf2 hf3 hf4 hf5 hf6 hf7 hf8 z21 z31 z51))
+  exact hZV
+
+set_option maxHeartbeats 1600000 in
+/-- Step 6 of `perpV_core`: `a v_Y <= b |Y|^2` (that is, `v <= b / a`), by `PRows.exchange2`. -/
+private lemma perpV_v_le
+    (x : Fin 7 → Euc(3)) (a b h c e k s t : ℝ) (N : NF29 x) :
+    (IsNopert (image x univ)) →
+    (OB6 x) →
+    (Lt N a b h c e k s t) →
+    (Cvx a b h c e k s t) →
+    (h < k) →
+    (h < a) →
+    let YY : ℝ := ⟪x 5 - x 1, x 5 - x 1⟫
+    let z : ℝ := ⟪x 0 - x 1, x 5 - x 1⟫ / YY
+    let V : Euc(3) := (1 / h) • (x 0 - x 1 - z • (x 5 - x 1))
+    let K : ℝ := k * a - h * c
+    let H' : ℝ := k * b + h * e
+    ((1 - t) * K < s * (H' - k + h)) →
+    (H' = k * b + h * e) →
+    let M : ℝ := a * e + b * c
+    (H' < M) →
+    (M = a * e + b * c) →
+    (0 < K) →
+    let nu : ℝ := ⟪x 4 - x 1, x 5 - x 1⟫
+    let vY : ℝ := ⟪x 3 - x 1, x 5 - x 1⟫
+    let wY : ℝ := vY - nu
+    (wY = ⟪x 5 - x 1, x 3 - x 4⟫) →
+    (0 < wY) →
+    (0 < 1 - z) →
+    (x 0 - x 5 = h • V - (1 - z) • (x 5 - x 1)) →
+    (a * h * -⟪x 4 - x 1, V⟫ ≤ (1 - z) * (b * YY - a * nu)) →
+    (⟪x 3 - x 1, V⟫ ≤ 0) →
+    a * vY ≤ b * YY := by
+  intro hN hOB L H hhk hha YY z V K H' hordS hH_def M hHM hM_def hK_pos nu vY wY hw_eq hwY_pos
+    h1mz_pos hE_eq heq7 hZV
   -- Step 6: v ≤ b/a via PRows.exchange2
   have hEP : 0 ≤ ⟪x 0 - x 5, x 3 - x 4⟫ := by
     have h1 : N.h0 < -N.a0 := by linarith [L.ha, L.hh]
@@ -829,6 +782,185 @@ theorem perpV_core (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
     have h3' : a * wY ≤ b * YY - a * nu :=
       le_of_mul_le_mul_left (by linarith [heq7]) h1mz_pos
     dsimp only [wY] at h3'; linarith
+  exact hvl
+
+set_option maxHeartbeats 1600000 in
+/-- Core proof of equations `(4)`, `(5)`, `(7)` of Astra `A186` §1, with `DQ ≥ 0` and `h e < k (1 - b)`
+    as hypotheses; used by `perpV`, `perpVT` and `PerpV0.perpV0`. -/
+theorem perpV_core (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
+    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
+    (hs : 1 < s) (hh1 : h ≤ 1) (hhk : h < k) (hha : h < a)
+    (hg : 0 < 1 + c - k) (hHM : k * b + h * e < a * e + b * c)
+    (hordS : (1 - t) * (k * a - h * c) < s * (k * b + h * e - k + h))
+    (hDQ : 0 ≤ ⟪x 2 - x 3, QQ x h k⟫)
+    (hm1 : 0 < (1 + c - k) * (1 - b) - e * (a - h))
+    (hg4 : h * e < k * (1 - b))
+    (hGpos : 0 < t * (c - k) - (s - 1) * e)
+    (hJ : a * (k - 1) - h * c < 0)
+    (hahs : h * s < a)
+    (hCP : ⟪x 5 - x 6, x 3 - x 4⟫ ≤ 0)
+    (hYP : 0 < ⟪x 5 - x 1, x 3 - x 4⟫)
+    (hCY : 0 < ⟪x 5 - x 6, x 5 - x 1⟫)
+    (hUY : 0 ≤ ⟪x 3 - x 6, x 5 - x 1⟫)
+    (hYT : ⟪x 5 - x 1, TT x a h c e k⟫ ≤ 0)
+    (hQP : 0 < ⟪QQ x h k, x 3 - x 4⟫) :
+    let YY := ⟪x 5 - x 1, x 5 - x 1⟫
+    let z := ⟪x 0 - x 1, x 5 - x 1⟫ / YY
+    let V := (1 / h) • ((x 0 - x 1) - z • (x 5 - x 1))
+    ⟪x 4 - x 1, V⟫ < 0 ∧
+    a * h * (-⟪x 4 - x 1, V⟫) ≤ (1 - z) * (b * YY - a * ⟪x 4 - x 1, x 5 - x 1⟫) ∧
+    ⟪x 3 - x 1, V⟫ ≤ 0 ∧
+    a * ⟪x 3 - x 1, x 5 - x 1⟫ ≤ b * YY := by
+  intro YY z V
+  set g := 1 + c - k with hg_def
+  set K := k * a - h * c with hK_def
+  set H' := k * b + h * e with hH_def
+  set M := a * e + b * c with hM_def
+  set q := a * (1 - k) - c * (1 - h) with hq_def
+  set m1 := g * (1 - b) - e * (a - h) with hm1_def
+  have hK_pos : 0 < K := H.x0F4
+  have hH_pos : 0 < H' := add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he)
+  have hM_pos : 0 < M := add_pos (mul_pos H.ha H.he) (mul_pos H.hb H.hc)
+  have hMq : 0 < M + q := by have := H.x5F2; dsimp only [M, q]; linarith
+  have hYY : 0 < YY := real_inner_self_pos.2 (sub_ne_zero.2 (N.inj.ne (by decide)))
+  have hz_mul : z * YY = ⟪x 0 - x 1, x 5 - x 1⟫ := div_mul_cancel₀ _ hYY.ne'
+  -- Step 1: DQ ≥ 0 (equation (1))
+  -- Step 2: shorthands in unnormalized inner products
+  set nu := ⟪x 4 - x 1, x 5 - x 1⟫ with hnu_def
+  set vY := ⟪x 3 - x 1, x 5 - x 1⟫ with hvY_def
+  set wY := vY - nu with hwY_def
+  have hw_eq : wY = ⟪x 5 - x 1, x 3 - x 4⟫ := by
+    dsimp only [wY, vY, nu]
+    rw [real_inner_comm (x 3 - x 4) (x 5 - x 1)]
+    have hsub : x 3 - x 4 = (x 3 - x 1) - (x 4 - x 1) := by module
+    calc ⟪x 3 - x 1, x 5 - x 1⟫ - ⟪x 4 - x 1, x 5 - x 1⟫
+        = ⟪(x 3 - x 1) - (x 4 - x 1), x 5 - x 1⟫ := (inner_sub_left _ _ _).symm
+      _ = ⟪x 3 - x 4, x 5 - x 1⟫ := by rw [← hsub]
+  have hwY_pos : 0 < wY := by rw [hw_eq]; exact hYP
+  -- T = hg P - (a - h)(g X + e Y)
+  have hT_eq : TT x a h c e k =
+      (h * g) • (x 3 - x 4) - (a - h) • (g • (x 4 - x 1) + e • (x 5 - x 1)) := by
+    unfold TT; dsimp only [g]; module
+  set fY := g * nu + e * YY with hfY_def
+  set sig := (a - h) * fY - h * g * wY with hsig_def
+  have hsig_nn : 0 ≤ sig := by
+    have hd : ⟪x 5 - x 1, TT x a h c e k⟫ = h * g * wY - (a - h) * fY := by
+      calc ⟪x 5 - x 1, TT x a h c e k⟫
+          = ⟪x 5 - x 1, (h * g) • (x 3 - x 4) - (a - h) • (g • (x 4 - x 1) + e • (x 5 - x 1))⟫ := by rw [hT_eq]
+        _ = (h * g) * ⟪x 5 - x 1, x 3 - x 4⟫ -
+              (a - h) * (g * ⟪x 5 - x 1, x 4 - x 1⟫ + e * ⟪x 5 - x 1, x 5 - x 1⟫) := by
+            rw [inner_sub_right, real_inner_smul_right, real_inner_smul_right,
+                inner_add_right, real_inner_smul_right, real_inner_smul_right]
+        _ = h * g * wY - (a - h) * fY := by
+            rw [← hw_eq, real_inner_comm (x 4 - x 1) (x 5 - x 1)]
+    linarith
+  have hfY_pos : 0 < fY := by
+    have : 0 < (a - h) * fY := by linarith [mul_pos (mul_pos H.hh hg) hwY_pos]
+    exact pos_of_mul_pos_right this (sub_pos.2 hha).le
+  -- Relation between z * YY and sig:
+  have h0_eq : x 0 - x 1 = (-a) • (x 4 - x 1) + b • (x 5 - x 1) + h • (x 3 - x 1) := by
+    rw [L.ha, L.hb, L.hh, N.x0, N.x1, N.x3, N.x4, N.x5]; simp only [nfP]; module
+  have hz_eq : g * (z * YY) = (g * b + e * (a - h)) * YY - sig := by
+    have hd : ⟪x 0 - x 1, x 5 - x 1⟫ = -a * nu + b * YY + h * vY := by
+      calc ⟪x 0 - x 1, x 5 - x 1⟫
+          = ⟪(-a) • (x 4 - x 1) + b • (x 5 - x 1) + h • (x 3 - x 1), x 5 - x 1⟫ := by rw [h0_eq]
+        _ = -a * nu + b * YY + h * vY := by
+            rw [inner_add_left, inner_add_left, real_inner_smul_left,
+                real_inner_smul_left, real_inner_smul_left]
+    rw [hz_mul, hd]; dsimp only [sig, fY, wY]; ring
+  have h1mz_eq : g * ((1 - z) * YY) = m1 * YY + sig := by
+    dsimp only [m1]; linarith [hz_eq]
+  have h1mz_pos : 0 < 1 - z := by
+    have hprod : 0 < g * ((1 - z) * YY) := by
+      rw [h1mz_eq]; linarith [mul_pos hm1 hYY, hsig_nn]
+    have hpos : 0 < (1 - z) * YY := pos_of_mul_pos_right hprod hg.le
+    exact pos_of_mul_pos_left hpos hYY.le
+  -- Express h * V = h • P - (a - h) • F + (sig / (g * YY)) • Y:
+  have hhV_eq : h • V = (x 0 - x 1) - z • (x 5 - x 1) := by
+    dsimp only [V]; rw [smul_smul, mul_one_div_cancel H.hh.ne', one_smul]
+  have hVY : ⟪V, x 5 - x 1⟫ = 0 := by
+    have hd : h * ⟪V, x 5 - x 1⟫ = ⟪x 0 - x 1, x 5 - x 1⟫ - z * YY := by
+      rw [← real_inner_smul_left, hhV_eq, inner_sub_left, real_inner_smul_left]
+    have : h * ⟪V, x 5 - x 1⟫ = 0 := by linarith
+    exact (mul_eq_zero.1 this).resolve_left H.hh.ne'
+  -- Step 3: prove -⟪X, V⟫ > 0 (equation (5))
+  have hXV_neg : ⟪x 4 - x 1, V⟫ < 0 :=
+    perpV_xv_neg x a b h c e k s t N L H hha hDQ hJ hCP hCY hQP hg hK_pos hYY hw_eq hwY_pos hsig_def
+      hsig_nn hfY_pos h0_eq hz_eq hhV_eq hVY
+  -- Step 4: (a X - b Y).E ≥ 0 and equation (7)
+  have hE_eq : x 0 - x 5 = h • V - (1 - z) • (x 5 - x 1) := by
+    have : x 0 - x 5 = (x 0 - x 1) - (x 5 - x 1) := by module
+    rw [this, show x 0 - x 1 = h • V + z • (x 5 - x 1) by rw [hhV_eq]; module]; module
+  have hYE_neg : ⟪x 5 - x 1, x 0 - x 5⟫ < 0 := by
+    have hYE : ⟪x 5 - x 1, x 0 - x 5⟫ = -(1 - z) * YY := by
+      calc ⟪x 5 - x 1, x 0 - x 5⟫
+          = ⟪x 5 - x 1, h • V - (1 - z) • (x 5 - x 1)⟫ := by rw [hE_eq]
+        _ = h * ⟪V, x 5 - x 1⟫ - (1 - z) * YY := by
+            rw [inner_sub_right, real_inner_smul_right (r := h),
+                real_inner_smul_right (r := 1 - z), real_inner_comm V (x 5 - x 1)]
+        _ = -(1 - z) * YY := by rw [hVY]; ring
+    rw [hYE]; have := mul_pos h1mz_pos hYY; linarith
+  have hrowE : 0 ≤ a * ⟪x 4 - x 1, x 0 - x 5⟫ - b * ⟪x 5 - x 1, x 0 - x 5⟫ := by
+    rcases rowE_local N hN L (by linarith) H.ht hg4 hm1 hYE_neg with hXE | ⟨hOE, hZE⟩
+    · have h1' := mul_nonneg H.ha.le hXE
+      have h2' := mul_pos H.hb (neg_pos.2 hYE_neg)
+      linarith
+    · have hv : a • (x 4 - x 1) - b • (x 5 - x 1) = h • (x 3 - x 0) - (1 - h) • (x 0 - x 1) := by
+        have h30 : x 3 - x 0 = (x 3 - x 1) - (x 0 - x 1) := by module
+        rw [h30, h0_eq]; module
+      have hd' : a * ⟪x 4 - x 1, x 0 - x 5⟫ - b * ⟪x 5 - x 1, x 0 - x 5⟫ =
+          h * ⟪x 3 - x 0, x 0 - x 5⟫ - (1 - h) * ⟪x 0 - x 1, x 0 - x 5⟫ := by
+        have hl : ⟪a • (x 4 - x 1) - b • (x 5 - x 1), x 0 - x 5⟫ =
+            a * ⟪x 4 - x 1, x 0 - x 5⟫ - b * ⟪x 5 - x 1, x 0 - x 5⟫ := by
+          rw [inner_sub_left, real_inner_smul_left (r := a), real_inner_smul_left (r := b)]
+        have hr : ⟪h • (x 3 - x 0) - (1 - h) • (x 0 - x 1), x 0 - x 5⟫ =
+            h * ⟪x 3 - x 0, x 0 - x 5⟫ - (1 - h) * ⟪x 0 - x 1, x 0 - x 5⟫ := by
+          rw [inner_sub_left, real_inner_smul_left (r := h), real_inner_smul_left (r := 1 - h)]
+        rw [← hl, hv, hr]
+      rw [hd']
+      have h1' := mul_nonneg H.hh.le hZE
+      have h2' := mul_nonpos_of_nonneg_of_nonpos (by linarith : 0 ≤ 1 - h) hOE
+      linarith
+  have heq7 : a * h * (-⟪x 4 - x 1, V⟫) ≤ (1 - z) * (b * YY - a * nu) := by
+    have hXE : ⟪x 4 - x 1, x 0 - x 5⟫ = h * ⟪x 4 - x 1, V⟫ - (1 - z) * nu := by
+      calc ⟪x 4 - x 1, x 0 - x 5⟫
+          = ⟪x 4 - x 1, h • V - (1 - z) • (x 5 - x 1)⟫ := by rw [hE_eq]
+        _ = h * ⟪x 4 - x 1, V⟫ - (1 - z) * nu := by
+            rw [inner_sub_right, real_inner_smul_right (r := h), real_inner_smul_right (r := 1 - z)]
+    have hYE : ⟪x 5 - x 1, x 0 - x 5⟫ = -(1 - z) * YY := by
+      calc ⟪x 5 - x 1, x 0 - x 5⟫
+          = ⟪x 5 - x 1, h • V - (1 - z) • (x 5 - x 1)⟫ := by rw [hE_eq]
+        _ = h * ⟪V, x 5 - x 1⟫ - (1 - z) * YY := by
+            rw [inner_sub_right, real_inner_smul_right (r := h), real_inner_smul_right (r := 1 - z),
+                real_inner_comm V (x 5 - x 1)]
+        _ = -(1 - z) * YY := by rw [hVY]; ring
+    rw [hXE, hYE] at hrowE; linarith
+  have hnu_lt : a * nu < b * YY := by
+    have : 0 < (1 - z) * (b * YY - a * nu) := by
+      exact (mul_pos (mul_pos H.ha H.hh) (neg_pos.2 hXV_neg)).trans_le heq7
+    exact sub_pos.mp (pos_of_mul_pos_right this h1mz_pos.le)
+  have hz_pos : 0 < z := by
+    have : 0 < z * YY := by
+      rw [hz_mul]
+      have hd : ⟪x 0 - x 1, x 5 - x 1⟫ = b * YY - (a - h) * nu + h * wY := by
+        calc ⟪x 0 - x 1, x 5 - x 1⟫
+            = ⟪(-a) • (x 4 - x 1) + b • (x 5 - x 1) + h • (x 3 - x 1), x 5 - x 1⟫ := by rw [h0_eq]
+          _ = -a * nu + b * YY + h * vY := by
+              rw [inner_add_left, inner_add_left, real_inner_smul_left (r := -a),
+                  real_inner_smul_left (r := b), real_inner_smul_left (r := h)]
+          _ = b * YY - (a - h) * nu + h * wY := by dsimp only [wY]; ring
+      rw [hd]
+      rcases le_or_gt 0 nu with hnu | hnu
+      · linarith [mul_nonneg H.hh.le hnu, mul_pos H.hh hwY_pos]
+      · linarith [mul_pos H.hb hYY, mul_neg_of_pos_of_neg (sub_pos.2 hha) hnu, mul_pos H.hh hwY_pos]
+    exact pos_of_mul_pos_left this hYY.le
+  -- Step 5: Z.V ≤ 0 via lex view (V, Y, -X) on rims 14235 / 1235
+  have hZV : ⟪x 3 - x 1, V⟫ ≤ 0 :=
+    perpV_zv_nonpos x a b h c e k s t N hN L H hs hha hg4 hGpos hahs hCY hUY hg hK_pos hH_pos hM_pos
+      hMq hYY hz_mul hw_eq hsig_nn h0_eq hz_eq h1mz_pos hhV_eq hVY hXV_neg hz_pos
+  have hvl : a * vY ≤ b * YY :=
+    perpV_v_le x a b h c e k s t N hN hOB L H hhk hha hordS hH_def hHM hM_def hK_pos hw_eq hwY_pos
+      h1mz_pos hE_eq heq7 hZV
   exact ⟨hXV_neg, heq7, hZV, hvl⟩
 
 
