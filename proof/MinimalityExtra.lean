@@ -2321,6 +2321,22 @@ def SymmetricLocallyRupertSolidsNearSeptopert : Prop :=
     ∠ (w 0) (w 6) (w 1) = Real.pi / 2 ∧ ∠ (w 1) (w 6) (w 2) = Real.pi / 2 ∧
     ∠ (w 2) (w 6) (w 0) = Real.pi / 2 ∧ IsLocallyRupert (Finset.univ.image w)
 
+open scoped EuclideanGeometry in
+/-- **Necessary conditions for a Nopert near the Septopert.** Move the seven vertices of the Septopert, all at once and in any
+directions, by less than some `ε > 0`. If the new solid is not Rupert, then three things hold. It still has the symmetry of a
+triangular pyramid, in the sense of `SeptopertIsLocallyUnique`. The three angles at the apex `w 6` are at least 90 degrees.
+And the sides of the small triangle `w 3`, `w 4`, `w 5` are at least half as long as those of the large triangle `w 0`, `w 1`,
+`w 2`. The Septopert itself has right angles and the ratio one half, so it is on the boundary of both conditions. No value
+of `ε` is given. We do not know whether the three conditions are also sufficient. -/
+def NopertsNearSeptopertSatisfy : Prop :=
+  ∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin 7 → ℝ³,
+    (∀ i, ‖w i - (![!₂[-7, 7, 7], !₂[7, -7, 7], !₂[7, 7, -7], !₂[3, -4, -4], !₂[-4, 3, -4],
+      !₂[-4, -4, 3], !₂[7, 7, 7]] : Fin 7 → ℝ³) i‖ < ε) →
+    ¬ IsRupert (Finset.univ.image w) →
+      (∃ g : ℝ³ ≃ᵃⁱ[ℝ] ℝ³, ∀ (π : Equiv.Perm (Fin 3)) (i : Fin 7), ∃ j, ∀ k, g (w i) (π k) = g (w j) k) ∧
+        (Real.pi / 2 ≤ ∠ (w 0) (w 6) (w 1) ∧ Real.pi / 2 ≤ ∠ (w 1) (w 6) (w 2) ∧ Real.pi / 2 ≤ ∠ (w 2) (w 6) (w 0)) ∧
+        dist (w 0) (w 1) ≤ 2 * dist (w 3) (w 4)
+
 /-- **Near the SeptopertM12, only solids with its symmetry can be Noperts.** Move the seven vertices of the
 SeptopertM12, all at once and in any directions, by less than some `ε > 0`. Then the new solid is Rupert, or it
 still has the symmetry of a triangular pyramid, in the sense of `SeptopertIsLocallyUnique`. No value of `ε` is
@@ -3964,6 +3980,25 @@ def CapSidePlanesMeetHasTriangularShadow : Prop :=
   ∀ (V : Finset ℝ³) (a x y z w : ℝ³) (f g h k : ℝ³ →ᵃ[ℝ] ℝ), AreSidePlanes V x y z f g h →
     k x = 0 → k y = 0 → k z = 0 → (∀ v ∈ V, v ≠ x → v ≠ y → v ≠ z → v ≠ a → k v < 0) →
     0 < k a → f a < 0 → g a < 0 → h a < 0 →
+    f w = 0 → g w = 0 → h w = 0 → k w < 0 → HasTriangularShadow V
+
+/-- **The planes around a triangle at a cap, chosen freely.** As `CapSidePlanesMeetHasTriangularShadow`, but the plane at a side of the triangle
+`xyz` may also contain the cap `a`. So if `a` is a vertex with the three neighbors `x`, `y`, `z`, then at each side we may take the plane of
+either of the two faces there: the face at `a`, or the face beyond the side. If the three planes meet in a point `w` on the side of the other vertices, then
+the solid has a triangular shadow, and it is locally Rupert.
+
+The condition on each plane is that it does not contain `a`, or that it contains no vertex below the triangle. The plane of a triangular face `yza` is of the second kind.
+
+Why: Let the plane at the side `yz` contain `a`. Turn it a little about `yz`, so that `a` is strictly inside. The point where the three planes meet moves on the line
+through `x` and `w`, toward `x`, and stays below the triangle.
+
+In a nopert, such planes never meet below the triangle. This gives the signs of seven determinants of three normals at each vertex of
+degree three. -/
+def PlanesAtCapMeetHasTriangularShadow : Prop :=
+  ∀ (V : Finset ℝ³) (a x y z w : ℝ³) (f g h k : ℝ³ →ᵃ[ℝ] ℝ), AreSidePlanes V x y z f g h → a ∈ V →
+    k x = 0 → k y = 0 → k z = 0 → (∀ v ∈ V, v ≠ x → v ≠ y → v ≠ z → v ≠ a → k v < 0) → 0 < k a →
+    (f a < 0 ∨ ∀ v ∈ V, k v < 0 → f v < 0) → (g a < 0 ∨ ∀ v ∈ V, k v < 0 → g v < 0) →
+    (h a < 0 ∨ ∀ v ∈ V, k v < 0 → h v < 0) →
     f w = 0 → g w = 0 → h w = 0 → k w < 0 → HasTriangularShadow V
 
 /-- **A cap that is always hidden.** Let the vertex `a` be on the positive side of the plane `k = 0` of the triangle

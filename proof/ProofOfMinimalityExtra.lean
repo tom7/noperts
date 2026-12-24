@@ -36,6 +36,8 @@ public import MinimalityExtra.FlatSolids
 public import MinimalityExtra.FlatRupert
 public import MinimalityExtra.FlatNoperts
 public import MinimalityExtra.SeptopertSmallTriangle
+public import MinimalityExtra.PlanesAtCap
+public import MinimalityExtra.NearSeptopert
 public import MinimalityExtra.Revolution
 public import MinimalityExtra.CompactFamily
 public import MinimalityExtra.RisingFaces
@@ -995,6 +997,11 @@ end MinimalityExtra
 #guard_msgs in #print axioms MinimalityExtra.acuteSolidsNearSeptopertM18AreLocallyRupert
 /-- info: 'MinimalityExtra.symmetricLocallyRupertSolidsNearSeptopert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms MinimalityExtra.symmetricLocallyRupertSolidsNearSeptopert
+/-- info: 'MinimalityExtra.nopertsNearSeptopertSatisfy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms MinimalityExtra.nopertsNearSeptopertSatisfy
+-- This one has two hypotheses about the Septopert that are not proved yet.
+/-- info: 'MinimalityExtra.nopertsNearSeptopert_of' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms MinimalityExtra.nopertsNearSeptopert_of
 /-- info: 'MinimalityExtra.nopertsNearSeptopertM18' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms MinimalityExtra.nopertsNearSeptopertM18
 /-- info: 'MinimalityExtra.septopertM18FamilyOfNoperts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -1141,3 +1148,6 @@ info: 'MinimalityExtra.greatCircleIsNotRupert' depends on axioms: [propext, Clas
 
 /-- info: 'MinimalityExtra.bipyramidOutsideRoofPatternIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidOutsideRoofPatternIsLocallyRupert
+
+/-- info: 'MinimalityExtra.planesAtCapMeetHasTriangularShadow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms MinimalityExtra.planesAtCapMeetHasTriangularShadow
