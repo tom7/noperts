@@ -114,6 +114,7 @@ public import MinimalityExtra.OnlyLocalM18
 public import MinimalityExtra.Small14Far
 public import MinimalityExtra.RobustNopertsFrom14
 public import MinimalityExtra.QuadrilateralShadow
+public import MinimalityExtra.LevelSide
 public import MinimalityExtra.OnlyGlobal
 public import MinimalityExtra.OnlyLocal
 public import MinimalityExtra.StrictSeptOnlyGlobal
@@ -1315,3 +1316,24 @@ info: 'MinimalityExtra.symmetricNopertsAreLocallyUnique_of_tables' depends on ax
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.passagesNearSeptopertAreLocal_of_tables
 /-- info: 'MinimalityExtra.passagesNearSeptopertM18AreLocal_of_tables' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.passagesNearSeptopertM18AreLocal_of_tables
+
+-- A level side of the shadow, and the view along an altitude of a face.
+/--
+info: 'MinimalityExtra.quadrilateralShadowWithLevelSideIsLocallyRupert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.quadrilateralShadowWithLevelSideIsLocallyRupert
+/--
+info: 'MinimalityExtra.altitudeViewWithQuadrilateralShadowIsLocallyRupert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.altitudeViewWithQuadrilateralShadowIsLocallyRupert
+/--
+info: 'MinimalityExtra.levelSideWithHigherNeighborIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.levelSideWithHigherNeighborIsLocallyRupert

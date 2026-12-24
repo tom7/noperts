@@ -2905,6 +2905,47 @@ def QuadrilateralCornerIsLocallyRupert : Prop :=
     min ⟪c, d - c⟫ ⟪q, d - c⟫ < max ⟪p, d - c⟫ ⟪r, d - c⟫ →
     IsLocallyRupert V
 
+/-- **A quadrilateral shadow with a level side.** The shadow of a solid along `u` is a convex quadrilateral with the corners `a`, `b`, `c`,
+`d` in this order, and `a` and `b` have the same height (up is the direction `u`). Other vertices project into the interior, or to the inner
+points of the side `ab`. We ask that the vertices over `ab` are all above this side or all below it (the sign of `σ`). Then the solid is
+locally Rupert, without exceptions for the heights of `c` and `d`.
+
+Compare `QuadrilateralShadowWithTwoSides`: There other vertices may also lie over the side `ad` or over the corner `a`, but nothing is concluded if
+one of `c`, `d` is not below the level of `ab` and the other one is not above it. We cannot allow a vertex over the corner `a` here, because then the
+statement would apply to the Septopert, with `a = (7, 7, 7)`, `b = (-7, 7, 7)`, `c = (-4, -4, 3)`, `d = (7, -7, 7)` and `u = (0, 0, -1)`:
+The side `ab` is level, and the vertex `(7, 7, -7)` is over `a`.
+
+Why: Tilt the view such that the vertices over `ab` move inside. This leaves one free parameter, so we can put `a` above `b` or `b` above `a`.
+If `c` is above the level of `ab` and `d` is below, put `b` above `a`. Then the heights increase from `a` to `b` to `c`, so there is one peak. If
+all four corners have the same height, they lie in a plane, and then there is one peak after every tilt. -/
+def QuadrilateralShadowWithLevelSideIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (a b c d u : ℝ³) (σ : ℝ), a ∈ V → b ∈ V → c ∈ V → d ∈ V →
+    AffineIndependent ℝ ![a, b, d, a + u] →
+    (∃ y ∈ openSegment ℝ a c, ∃ t : ℝ, y - t • u ∈ openSegment ℝ b d) →
+    ⟪b - a, u⟫ = 0 →
+    (∀ v ∈ V, v ≠ a → v ≠ b → v ≠ c → v ≠ d →
+      (∃ t : ℝ, v + t • u ∈ intrinsicInterior ℝ (convexHull ℝ {a, b, c, d})) ∨
+      (∃ t : ℝ, 0 < σ * t ∧ v + t • u ∈ openSegment ℝ a b)) →
+    IsLocallyRupert V
+
+/-- **The view along an altitude of a face.** Let `abe` be a triangular face with acute angles at `a` and `b`. Look along its altitude from `e`.
+If the shadow is a quadrilateral `a`, `b`, `c`, `d`, and all vertices except these four and `e` project into its interior, then the solid is
+locally Rupert.
+
+The foot `f` of the altitude is an inner point of the side `ab`, since the two angles are acute. We do not have to say that `abe` is a
+face, since this follows from the shadow. The angle at `e` may be anything. Right angles at `a` or `b` are not allowed:
+The Septopert has a face with a right angle and such a shadow, see `QuadrilateralShadowWithLevelSideIsLocallyRupert`.
+
+Why: The side `ab` is perpendicular to the altitude, so it is level, and `QuadrilateralShadowWithLevelSideIsLocallyRupert` applies. -/
+def AltitudeViewWithQuadrilateralShadowIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (a b c d e f : ℝ³), a ∈ V → b ∈ V → c ∈ V → d ∈ V →
+    f ∈ openSegment ℝ a b → ⟪e - f, b - a⟫ = 0 →
+    AffineIndependent ℝ ![a, b, d, a + (e - f)] →
+    (∃ y ∈ openSegment ℝ a c, ∃ t : ℝ, y - t • (e - f) ∈ openSegment ℝ b d) →
+    (∀ v ∈ V, v ≠ a → v ≠ b → v ≠ c → v ≠ d → v ≠ e →
+      ∃ t : ℝ, v + t • (e - f) ∈ intrinsicInterior ℝ (convexHull ℝ {a, b, c, d})) →
+    IsLocallyRupert V
+
 end QuadrilateralShadow
 
 section EdgeShadow
@@ -3806,6 +3847,30 @@ def SlidingSideWithVerticesOverItIsLocallyRupert : Prop :=
       0 < det3 (b - a) (v - a) u ∨ ∃ t : ℝ, 0 < τ * t ∧ v + t • u ∈ openSegment ℝ a b) →
     IsStrictSide V b c u → IsStrictSide V c d u → IsStrictSide V d e u → IsStrictSide V e a u →
     HasSlidingSides a b c d e u σ → IsLocallyRupert V
+
+/-- **A level side of the shadow, with a higher neighbor.** Let `r 0`, `r 1`, … be the corners of the shadow along `u`, counterclockwise. The side
+from `r 0` to `r 1` is level (up is the direction `u`). Other vertices may project to this side, if they are all above it or all below it (the sign of
+`σ`). All other vertices are strictly inside. Suppose that one of the two neighbors `r (-1)` and `r 2` of the side is higher than the side.
+Suppose also that among the corners except `r 0` and `r 1` there are no two that are not neighbors and are both peaks (not lower than either
+neighbor). Then the solid is locally Rupert.
+
+So the level side counts as one corner. If both neighbors are lower, use `-u` in place of `u` and go around in the opposite order. A level side
+occurs in the view along an altitude of a triangular face, if the foot of the altitude is an inner point of the side. For shadows with four corners
+see also `QuadrilateralShadowWithLevelSideIsLocallyRupert`, where the heights are arbitrary.
+
+Why: Tilt the view such that the vertices over the side move inside, and such that the end of the side next to the higher neighbor gets above the
+other end. Then neither end is a peak. -/
+def LevelSideWithHigherNeighborIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (u : ℝ³) (σ : ℝ) (k : ℕ) (r : ZMod k → ℝ³), 3 ≤ k → Function.Injective r → (∀ i, r i ∈ V) →
+    (∀ i, i ≠ 0 → IsStrictSide V (r i) (r (i + 1)) u) →
+    (∀ v ∈ V, v ≠ r 0 → v ≠ r 1 →
+      0 < det3 (r 1 - r 0) (v - r 0) u ∨ det3 (r 1 - r 0) (v - r 0) u = 0 ∧ 0 < σ * ⟪v - r 0, u⟫) →
+    ⟪r 1 - r 0, u⟫ = 0 →
+    (⟪r 0, u⟫ < ⟪r (-1), u⟫ ∨ ⟪r 1, u⟫ < ⟪r 2, u⟫) →
+    (∀ i j, i ≠ 0 → i ≠ 1 → j ≠ 0 → j ≠ 1 → j ≠ i → j ≠ i + 1 → i ≠ j + 1 →
+      ⟪r (i - 1), u⟫ ≤ ⟪r i, u⟫ → ⟪r (i + 1), u⟫ ≤ ⟪r i, u⟫ →
+      ⟪r (j - 1), u⟫ ≤ ⟪r j, u⟫ → ⟪r (j + 1), u⟫ ≤ ⟪r j, u⟫ → False) →
+    IsLocallyRupert V
 
 end SlidingSides
 
