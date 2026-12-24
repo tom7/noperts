@@ -39,24 +39,11 @@ theorem cone1_good : Good dat46 [(0, 0, 1), (1, -1, 0), (-1, 2, -1)] := good_of_
 theorem eq_zero_of_cone {q : MatrixPose} (hfit : FitsWithin 0 q solid)
     (hv : 0 ≤ q.view 2 ∧ q.view 1 ≤ q.view 0 ∧ q.view 0 + q.view 2 ≤ 2 * q.view 1) {w : Fin 3 → ℝ}
     (hR : q.relativeRotation = cayleyMatrix (w 0) (w 1) (w 2)) (hw : w 0 ^ 2 + w 1 ^ 2 + w 2 ^ 2 ≤ (1 / 46) ^ 2) : w = 0 := by
-  have hRo := q.outerRot.property
-  have hO : q.outerRot.val * q.outerRot.valᵀ = 1 := (mem_orthogonalGroup_iff (Fin 3) ℝ).mp hRo.1
-  have hu : (q.view 0, q.view 1, q.view 2) ≠ (0 : ℝ × ℝ × ℝ) := by
-    intro h0
-    simp only [Prod.mk_eq_zero, MatrixPose.view] at h0
-    have := congrFun (congrFun hO 2) 2
-    simp [Matrix.mul_apply, Fin.sum_univ_three, h0] at this
   obtain ⟨d1, d2, d3⟩ := hv
-  have h := cone1_good _ hu (by
-    simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq, NearCover.rdot]
-    push_cast
-    exact ⟨by linarith, by linarith, by linarith⟩)
-  have hs := shadowFits_of_fitsWithin hfit
-  have e : q.innerRot.val = q.outerRot.val * cayleyMatrix (w 0) (w 1) (w 2) := by
-    rw [← hR, MatrixPose.relativeRotation, ← Matrix.mul_assoc, hO, Matrix.one_mul]
-  rw [e] at hs
-  obtain ⟨h0, h1, h2⟩ := cayley_eq_zero_of_noFit_mid scaled rows46_ok hRo (w := q.view) (.inl rfl) h
-    (by show ((46 : ℕ) : ℝ) ^ 2 * _ ≤ 1; push_cast; linarith) hs
-  ext i; fin_cases i; exacts [h0, h1, h2]
+  refine ThreefoldFits.eq_zero_of_noFit scaled rows46_ok hfit (cone1_good _ (ThreefoldFits.view_ne q) ?_) hR
+    (by show ((46 : ℕ) : ℝ) ^ 2 * _ ≤ 1; push_cast; linarith)
+  simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq, NearCover.rdot]
+  push_cast
+  exact ⟨by linarith, by linarith, by linarith⟩
 
 end MinimalityExtra.M7Near

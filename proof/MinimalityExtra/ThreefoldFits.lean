@@ -13,9 +13,11 @@ import MinimalityExtra.PassageSymmetry
 The parts of the argument "the solid fits into itself only in the trivial ways" that are the same for all solids.
 
 * `shadowFits_of_fitsWithin`, `fitsWithin_of_shadowFits`: a fit of the solid (`FitsWithin 0`) is a fit of its vertices (`ShadowFits`);
-* `eq_zero_of_noFit`: a fit has the relative rotation 1 if its view has a certificate of `NearCover`;
+* `eq_zero_of_noFit`, `eq_zero_of_noFit_row`: a fit has the relative rotation 1 if its view has a certificate of `NearCover`;
 * `nearTrivial_of_eq_zero`: then the pose is a trivial pose;
-* `Base.symmetry_edges`: a linear symmetry of the solid permutes the three edges at the apex;
+* `shadowFits_of_affine`: a fit of a moved and scaled solid is a fit of the solid;
+* `fits_of_shadowFits`: if all fits are trivial poses, then vectors that the symmetries permute have the same shadows, up to the permutation;
+* `symmetry_apex`, `Base.symmetry_edges`: a linear symmetry of the solid permutes the three edges at the apex;
 * `Base.fits_trivial`: if all fits are trivial poses, then the edges at the apex have the same shadows, up to a permutation. This is the
   hypothesis `hfit` of `ThreefoldNear.Base.exists_radius_walls`.
 -/
@@ -92,12 +94,97 @@ theorem eq_zero_of_noFit {P : Polyhedron (Fin n) ℝ³} {D : Dat} {L : ℕ} {vs 
   obtain ⟨h0, h1, h2⟩ := cayley_eq_zero_of_noFit_mid hv hrows q.outerRot.property (w := q.view) (.inl rfl) h hw hs
   ext i; fin_cases i; exacts [h0, h1, h2]
 
+/-- The same for certificates without the rows over the middles of the sides. -/
+theorem eq_zero_of_noFit_row {P : Polyhedron (Fin n) ℝ³} {D : Dat} {L : ℕ} {vs : List V3} (hv : Scaled P.v L vs) (hrows : rowsOk D.tab vs = true)
+    {q : MatrixPose} (hfit : FitsWithin 0 q P.hull) (h : NoFit D (q.view 0, q.view 1, q.view 2)) {w : Fin 3 → ℝ}
+    (hR : q.relativeRotation = cayleyMatrix (w 0) (w 1) (w 2)) (hw : (D.R : ℝ) ^ 2 * (w 0 ^ 2 + w 1 ^ 2 + w 2 ^ 2) ≤ 1) : w = 0 := by
+  have hs := shadowFits_of_fitsWithin hfit
+  rw [inner_eq, hR] at hs
+  obtain ⟨h0, h1, h2⟩ := cayley_eq_zero_of_noFit hv hrows q.outerRot.property (w := q.view) (.inl rfl) h hw hs
+  ext i; fin_cases i; exacts [h0, h1, h2]
+
 theorem nearTrivial_of_eq_zero {V : Set ℝ³} {q : MatrixPose} {w : Fin 3 → ℝ} (hR : q.relativeRotation = cayleyMatrix (w 0) (w 1) (w 2))
     (h0 : w = 0) : NearTrivial V 0 q.innerRot.val q.outerRot.val := by
   have e : q.innerRot.val = q.outerRot.val := by
     rw [inner_eq, hR, h0]; simp [cayleyMatrix_zero]
   refine ⟨1, .one _, fun v => ?_⟩
   simp [e, screenSign_one]
+
+/-- A fit of the solid `u`, as a fit of a solid `v` that has the points `a + s • u i`. -/
+theorem shadowFits_of_affine {v u : Fin n → ℝ³} {σ : Fin n → Fin n} (hσ : Function.Surjective σ) {a : ℝ³} {s : ℝ}
+    (e : ∀ i, v (σ i) = a + s • u i)
+    {Ri Ro : Matrix (Fin 3) (Fin 3) ℝ} {o : ℝ²} (h : ∀ i, o + sh Ri (u i) ∈ convexHull ℝ (Set.range fun j => sh Ro (u j))) :
+    ShadowFits v Ri (s • o + sh Ro a - sh Ri a) Ro := by
+  intro j
+  obtain ⟨i, rfl⟩ := hσ j
+  let M : ℝ² →ᵃ[ℝ] ℝ² := s • AffineMap.id ℝ ℝ² + AffineMap.const ℝ ℝ² (sh Ro a)
+  have hM : ∀ y, M y = s • y + sh Ro a := fun y => rfl
+  have h1 := Set.mem_image_of_mem M (h i)
+  rw [AffineMap.image_convexHull, hM] at h1
+  have h2 : s • o + sh Ro a - sh Ri a + proj_xy (Ri.toEuclideanLin (v (σ i))) = s • (o + sh Ri (u i)) + sh Ro a := by
+    change _ + sh Ri _ = _
+    rw [e, _root_.ArcCap.sh_add_right, _root_.ArcCap.sh_smul_right]
+    module
+  rw [h2]
+  refine convexHull_mono ?_ h1
+  rintro _ ⟨_, ⟨k, rfl⟩, rfl⟩
+  refine ⟨σ k, ?_⟩
+  change sh Ro _ = _
+  rw [e, _root_.ArcCap.sh_add_right, _root_.ArcCap.sh_smul_right, hM, add_comm]
+
+/-- **If every fit of `P` is a trivial pose** (up to the symmetries of `V`), then vectors `q` that these symmetries permute have the same shadows in
+every fit, up to a permutation. -/
+theorem fits_of_shadowFits {ι : Type*} {P : Polyhedron (Fin n) ℝ³} {V : Set ℝ³} {q : ι → ℝ³}
+    (hsym : ∀ g, IsLinearSymmetry V g → ∃ π : Equiv.Perm ι, ∀ i, g.toEuclideanLin (q i) = q (π i))
+    (hN : ∀ p : MatrixPose, FitsWithin 0 p P.hull → NearTrivial V 0 p.innerRot.val p.outerRot.val)
+    {Ri Ro : Matrix (Fin 3) (Fin 3) ℝ} (hRi : Ri ∈ specialOrthogonalGroup (Fin 3) ℝ) (hRo : Ro ∈ specialOrthogonalGroup (Fin 3) ℝ) {o : ℝ²}
+    (hS : ShadowFits P.v Ri o Ro) : ∃ π : Equiv.Perm ι, ∀ i, sh Ri (q i) = sh Ro (q (π i)) := by
+  obtain ⟨g, hg, hn⟩ := hN _ (fitsWithin_of_shadowFits hRi hRo hS)
+  have hE : Ri = screenSign g.det * Ro * g := by
+    rw [← sub_eq_zero]
+    refine Matrix.ext_of_mulVec_single fun j => ?_
+    have h1 := hn (Pi.single j 1)
+    rw [zero_mul] at h1
+    rw [Matrix.zero_mulVec]
+    exact dotProduct_self_eq_zero.mp (le_antisymm h1 (by simp only [dotProduct]; exact Finset.sum_nonneg fun _ _ => mul_self_nonneg _))
+  obtain ⟨π, hπ⟩ := hsym g hg
+  refine ⟨π, fun i => ?_⟩
+  rw [hE, Matrix.mul_assoc, ← hπ]
+  refine (proj_diag _ _ _).trans ?_
+  rw [tel_mul]
+  rfl
+
+/-- A linear symmetry of seven points fixes the apex `v 6` and permutes the three edges to `v 0`, `v 1`, `v 2`, if the squares `N i / s` of the lengths
+of the points tell the apex and these three points apart from the others. -/
+theorem symmetry_apex {v : Fin 7 → ℝ³} {N : Fin 7 → ℕ} {s : ℝ} (hs : s ≠ 0) (hN : ∀ i, (v i).ofLp ⬝ᵥ (v i).ofLp = N i / s)
+    (h6 : ∀ j, N 6 = N j → j = 6) (hup : ∀ i j, N (up i) = N j → ∃ k, up k = j) (he : Function.Injective fun k => v (up k) - v 6)
+    {g : Matrix (Fin 3) (Fin 3) ℝ} (hg : IsLinearSymmetry (Set.range v) g) :
+    ∃ π : Equiv.Perm (Fin 3), ∀ i, g.toEuclideanLin (v (up i) - v 6) = v (up (π i)) - v 6 := by
+  have hn : ∀ i, ∃ j, g.toEuclideanLin (v i) = v j ∧ N i = N j := by
+    intro i
+    obtain ⟨j, hj⟩ := hg.2 ⟨i, rfl⟩
+    refine ⟨j, hj.symm, ?_⟩
+    have h1 := dotProduct_mulVec_orthogonal hg.1 (v i).ofLp
+    have h2 : g *ᵥ (v i).ofLp = (v j).ofLp := congrArg (·.ofLp) hj.symm
+    rw [h2, hN, hN, div_left_inj₀ hs] at h1
+    exact_mod_cast h1.symm
+  have h6' : g.toEuclideanLin (v 6) = v 6 := by
+    obtain ⟨j, h1, h2⟩ := hn 6
+    rw [h1, h6 j h2]
+  have h3 : ∀ i, ∃ k, g.toEuclideanLin (v (up i)) = v (up k) := by
+    intro i
+    obtain ⟨j, h1, h2⟩ := hn (up i)
+    obtain ⟨k, rfl⟩ := hup i j h2
+    exact ⟨k, h1⟩
+  choose f hf using h3
+  have hinj : Function.Injective g.toEuclideanLin := by
+    intro x y hxy
+    have h : gᵀ * g = 1 := (mem_orthogonalGroup_iff' (Fin 3) ℝ).mp hg.1
+    have h2 := congrArg gᵀ.toEuclideanLin hxy
+    have h3 : ∀ x : ℝ³, (1 : Matrix (Fin 3) (Fin 3) ℝ).toEuclideanLin x = x := fun x => by ext i; simp
+    rwa [← tel_mul, ← tel_mul, h, h3, h3] at h2
+  have hfi : Function.Injective f := fun i j hij => he (hinj (by simp only [map_sub, hf, hij]))
+  exact ⟨Equiv.ofBijective f (Finite.injective_iff_bijective.mp hfi), fun i => by rw [map_sub, hf, h6']; rfl⟩
 
 section Base
 
@@ -134,42 +221,9 @@ theorem fits_trivial (H : Base v D x₀ z₀ g₀ L q) {P : Polyhedron (Fin 7) �
       (∀ i, o + sh Ri (cap x₀ z₀ q i) ∈ convexHull ℝ (Set.range fun j => sh Ro (cap x₀ z₀ q j))) →
       ∃ π : Equiv.Perm (Fin 3), ∀ i, sh Ri (q i) = sh Ro (q (π i)) := by
   intro Ri hRi Ro hRo o h
-  obtain ⟨a, ha⟩ : ∃ a, a = c • v 6 := ⟨_, rfl⟩
-  obtain ⟨s, hs⟩ : ∃ s, s = c * L := ⟨_, rfl⟩
-  have e : ∀ i, P.v (![6, 0, 1, 2, 3, 4, 5] i) = a + s • cap x₀ z₀ q i := fun i => by
-    rw [hP, H.eq, smul_add, smul_smul, ha, hs]
-  have hS : ShadowFits P.v Ri (s • o + sh Ro a - sh Ri a) Ro := by
-    intro j
-    obtain ⟨i, rfl⟩ := Base.idx_surj j
-    let M : ℝ² →ᵃ[ℝ] ℝ² := s • AffineMap.id ℝ ℝ² + AffineMap.const ℝ ℝ² (sh Ro a)
-    have hM : ∀ y, M y = s • y + sh Ro a := fun y => rfl
-    have h1 := Set.mem_image_of_mem M (h i)
-    rw [AffineMap.image_convexHull, hM] at h1
-    have h2 : s • o + sh Ro a - sh Ri a + proj_xy (Ri.toEuclideanLin (P.v (![6, 0, 1, 2, 3, 4, 5] i))) =
-        s • (o + sh Ri (cap x₀ z₀ q i)) + sh Ro a := by
-      change _ + sh Ri _ = _
-      rw [e, _root_.ArcCap.sh_add_right, _root_.ArcCap.sh_smul_right]
-      module
-    rw [h2]
-    refine convexHull_mono ?_ h1
-    rintro _ ⟨_, ⟨k, rfl⟩, rfl⟩
-    refine ⟨![6, 0, 1, 2, 3, 4, 5] k, ?_⟩
-    change sh Ro _ = _
-    rw [e, _root_.ArcCap.sh_add_right, _root_.ArcCap.sh_smul_right, hM, add_comm]
-  obtain ⟨g, hg, hn⟩ := hN _ (fitsWithin_of_shadowFits hRi hRo hS)
-  have hE : Ri = screenSign g.det * Ro * g := by
-    rw [← sub_eq_zero]
-    refine Matrix.ext_of_mulVec_single fun j => ?_
-    have h1 := hn (Pi.single j 1)
-    rw [zero_mul] at h1
-    rw [Matrix.zero_mulVec]
-    exact dotProduct_self_eq_zero.mp (le_antisymm h1 (by simp only [dotProduct]; exact Finset.sum_nonneg fun _ _ => mul_self_nonneg _))
-  obtain ⟨π, hπ⟩ := symmetry_edges H hc hP hg
-  refine ⟨π, fun i => ?_⟩
-  rw [hE, Matrix.mul_assoc, ← hπ]
-  refine (proj_diag _ _ _).trans ?_
-  rw [tel_mul]
-  rfl
+  have e : ∀ i, P.v (![6, 0, 1, 2, 3, 4, 5] i) = c • v 6 + (c * L) • cap x₀ z₀ q i := fun i => by
+    rw [hP, H.eq, smul_add, smul_smul]
+  exact fits_of_shadowFits (fun _ hg => symmetry_edges H hc hP hg) hN hRi hRo (shadowFits_of_affine Base.idx_surj e h)
 
 end Base
 
