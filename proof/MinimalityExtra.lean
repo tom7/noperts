@@ -2323,6 +2323,43 @@ def Strict7SeptHasOnlyGlobalPassages : Prop :=
     (∀ i, ‖w i - (![!₂[-112/125, 157/500, 311/1000], !₂[157/500, -179/200, 39/125], !₂[63/200, 31/100, -897/1000], !₂[331/500, 47/1000, 11/200], !₂[1/25, 329/500, 29/500], !₂[11/250, 53/1000, 327/500], !₂[-477/1000, -487/1000, -123/250]] : Fin 7 → ℝ³) i‖ < ε) →
     IsRupert (Finset.univ.image w) ∧ ¬ IsLocallyRupert (Finset.univ.image w)
 
+/-- Outer normals of the nine faces of the solid in `NineFacesNotLocallyRupert`. -/
+noncomputable def nineFaceNormals : Fin 9 → ℝ³ :=
+  ![!₂[124, 2009, 908], !₂[1943, 106, -6], !₂[-844, 879, 2019], !₂[1022, 1015, -1591],
+    !₂[-704, 1031, -1119], !₂[1575, -1412, 109], !₂[-1479, -273, -1440], !₂[-15, -1543, 1175],
+    !₂[-1397, -1431, 275]]
+
+/-- **A solid with nine faces that is not locally Rupert.** The polytope is given by nine planes, with explicit integer
+normals (`nineFaceNormals`). It has 14 vertices `v`, and each plane contains three of them that are linearly independent, so it carries a face. The
+solid is rigid to first order at every view. So it is not locally Rupert, and neither is any solid whose vertices are close to
+the points `v`. This solid is a candidate for a Nopert: no passage is known, but passages far from the trivial one are not excluded here. -/
+def NineFacesNotLocallyRupert : Prop :=
+  ∃ v : Fin 14 → ℝ³,
+    convexHull ℝ (Set.range v) = {x : ℝ³ | ∀ f, ⟪nineFaceNormals f, x⟫ ≤ 1000} ∧
+    (∀ i, v i ∉ convexHull ℝ (v '' {j | j ≠ i})) ∧
+    (∀ f, ∃ i j k, LinearIndependent ℝ ![v i, v j, v k] ∧
+      ∀ l ∈ ({i, j, k} : Set (Fin 14)), ⟪nineFaceNormals f, v l⟫ = 1000) ∧
+    RigidToFirstOrder v ∧
+    ∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin 14 → ℝ³, (∀ i, ‖w i - v i‖ < ε) → ¬ IsLocallyRupert (Finset.univ.image w)
+
+/-- Outer normals of the eight faces of the solid in `EightFacesNotLocallyRupert`. -/
+noncomputable def eightFaceNormals : Fin 8 → ℝ³ :=
+  ![!₂[32, -10, 26], !₂[-7, -39, 15], !₂[-26, -25, 30], !₂[45, 6, -5], !₂[-9, 10, 41],
+    !₂[-17, -26, -27], !₂[-20, 31, 3], !₂[-1, 14, -32]]
+
+/-- **A solid with eight faces that is not locally Rupert.** The polytope is given by eight planes, with explicit integer
+normals (`eightFaceNormals`). It has 12 vertices `v`, and each plane contains three of them that are linearly independent, so it carries a face. The
+solid is rigid to first order at every view. So it is not locally Rupert, and neither is any solid whose vertices are close to
+the points `v`. It is not claimed that it has no passages: numerically it has some, far from the trivial one. -/
+def EightFacesNotLocallyRupert : Prop :=
+  ∃ v : Fin 12 → ℝ³,
+    convexHull ℝ (Set.range v) = {x : ℝ³ | ∀ f, ⟪eightFaceNormals f, x⟫ ≤ 20} ∧
+    (∀ i, v i ∉ convexHull ℝ (v '' {j | j ≠ i})) ∧
+    (∀ f, ∃ i j k, LinearIndependent ℝ ![v i, v j, v k] ∧
+      ∀ l ∈ ({i, j, k} : Set (Fin 12)), ⟪eightFaceNormals f, v l⟫ = 20) ∧
+    RigidToFirstOrder v ∧
+    ∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin 12 → ℝ³, (∀ i, ‖w i - v i‖ < ε) → ¬ IsLocallyRupert (Finset.univ.image w)
+
 end LocallyRupert
 
 section TetrahedronChain
