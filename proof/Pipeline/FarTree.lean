@@ -26,6 +26,8 @@ The rows. A row makes its claim (`FitsOnlyNear`) for the poses of an interval an
 
 - `viewRoot` is the root: all poses of the chart. Its four children are the four octants;
 - `split` halves one coordinate, `viewSplit` cuts the triangle of views into four, and `relax` goes over to a larger triangle;
+- `viewCut` cuts the triangle of views in two, from a corner to a rational point of the opposite side. Two such cuts divide a
+  triangle along a line, for instance along the plane of a face, where the outline of the shadow changes;
 - `outside` is a box with `|w|² > 3`. No pose of the atlas is there;
 - `near` is a box in chart 0 inside the ball `|w|² ≤ ρ2`;
 - `global` and `mixed` are the strict certificate leaves (`Box.ValidBy`): No shadow fits.
@@ -263,6 +265,71 @@ theorem TriangleWithin.inTriangle {outer inner : Triangle} (h : TriangleWithin o
     rw [e0, e1, e2]
     ring
 
+/-! ### Cuts of a triangle of views -/
+
+/-- The point of the side from corner `i` to corner `j` with the weights `1 - s` and `s`. -/
+def cutPoint (triangle : Triangle) (i j : Fin 3) (s : ℚ) : AtlasProjectiveView.Vector ℚ :=
+  fun c => (1 - s) * triangle i c + s * triangle j c
+
+/-- One of the two parts of a triangle that is cut from a corner to the point `cutPoint triangle side (side + 1) s` of the opposite
+side: the part with the corner `side` for `upper = false`, the part with the corner `side + 1` for `upper = true`. The other of
+these two corners is replaced by the point. -/
+def cutTriangle (triangle : Triangle) (side : Fin 3) (s : ℚ) (upper : Bool) : Triangle :=
+  Function.update triangle (if upper then side else side + 1) (cutPoint triangle side (side + 1) s)
+
+/-- A point whose weights at two corners satisfy `(1 - s) wⱼ ≤ s wᵢ` lies in the part with the corner `i`. -/
+theorem inTriangle_update_cutPoint {triangle : Triangle} {i j : Fin 3} (hij : i ≠ j) {s : ℚ} (h0 : 0 < s)
+    {w : AtlasProjectiveView.Vector ℝ} (hw : ∀ k, 0 ≤ w k) (hsum : ∑ k, w k = 1) (h : (1 - s) * w j ≤ s * w i) :
+    InTriangle (toReal (Function.update triangle j (cutPoint triangle i j s))) (affinePoint (toReal triangle) w) := by
+  have hs : (0 : ℝ) < s := by exact_mod_cast h0
+  have hi : 0 ≤ w i - (1 - s) * (w j / s) := by
+    rw [sub_nonneg, ← mul_div_assoc, div_le_iff₀ hs]
+    linarith
+  have hj : 0 ≤ w j / s := div_nonneg (hw j) hs.le
+  have hv : ∀ k, 0 ≤ Function.update (Function.update w j (w j / s)) i (w i - (1 - s) * (w j / s)) k := by
+    intro k
+    simp only [Function.update_apply]
+    split_ifs
+    exacts [hi, hj, hw k]
+  refine ⟨_, hv, ?_, ?_⟩
+  · refine Eq.trans ?_ hsum
+    fin_cases i <;> fin_cases j <;> simp [Function.update_apply, Fin.sum_univ_three] at hij ⊢ <;> field_simp <;> ring
+  · funext c
+    fin_cases i <;> fin_cases j <;>
+      simp [Function.update_apply, Fin.sum_univ_three, affinePoint, toReal, cutPoint] at hij ⊢ <;> field_simp <;> ring
+
+theorem cutPoint_comm (triangle : Triangle) (i j : Fin 3) (s : ℚ) :
+    cutPoint triangle i j s = cutPoint triangle j i (1 - s) := by
+  funext c
+  simp only [cutPoint]
+  ring
+
+/-- The two parts cover the triangle. (This holds for every `s`: If the point is not on the side, then one part contains the whole
+triangle.) -/
+theorem mem_cutTriangle {triangle : Triangle} (side : Fin 3) (s : ℚ)
+    {point : AtlasProjectiveView.Vector ℝ} (h : InTriangle (toReal triangle) point) :
+    ∃ upper, InTriangle (toReal (cutTriangle triangle side s upper)) point := by
+  obtain ⟨w, hw, hsum, rfl⟩ := h
+  have hne : side ≠ side + 1 := by fin_cases side <;> decide
+  have lower (hs : 0 < s) (h : (1 - s) * w (side + 1) ≤ s * w side) :
+      ∃ upper, InTriangle (toReal (cutTriangle triangle side s upper)) (affinePoint (toReal triangle) w) :=
+    ⟨false, inTriangle_update_cutPoint hne hs hw hsum h⟩
+  have upper (hs : s < 1) (h : s * w side ≤ (1 - s) * w (side + 1)) :
+      ∃ upper, InTriangle (toReal (cutTriangle triangle side s upper)) (affinePoint (toReal triangle) w) := by
+    refine ⟨true, ?_⟩
+    have h' := inTriangle_update_cutPoint (triangle := triangle) hne.symm (sub_pos.mpr hs) hw hsum
+      (by push_cast; linarith)
+    rwa [← cutPoint_comm] at h'
+  have hi := hw side
+  have hj := hw (side + 1)
+  rcases le_or_gt s 0 with h0 | h0
+  · have h0' : (s : ℝ) ≤ 0 := by exact_mod_cast h0
+    exact upper (by linarith) (by nlinarith)
+  · rcases le_or_gt 1 s with h1 | h1
+    · have h1' : (1 : ℝ) ≤ s := by exact_mod_cast h1
+      exact lower h0 (by nlinarith)
+    · exact (le_total _ _).elim (lower h0) (upper h1)
+
 /-! ### Rows -/
 
 inductive Region where
@@ -287,21 +354,23 @@ inductive Row where
   | near (id : ℕ) (interval : Interval) (region : Region)
   | global (id : ℕ) (box : AtlasProjectiveGlobalCertificate.Box)
   | mixed (id : ℕ) (box : AtlasProjectiveMixedGlobalCertificate.Box)
+  | viewCut (id lowerChild upperChild : ℕ) (side : Fin 3) (s : ℚ) (interval : Interval) (root : Fin 8) (triangle : Triangle)
 
 def Row.id : Row → ℕ
   | .viewRoot id .. | .split id .. | .viewSplit id .. | .relax id .. | .outside id .. | .near id .. | .global id .. |
-      .mixed id .. => id
+      .mixed id .. | .viewCut id .. => id
 
 def Row.interval : Row → Interval
   | .viewRoot _ _ interval | .split _ _ _ _ interval _ | .viewSplit _ _ interval _ _ | .relax _ _ interval _ _ _ |
-      .outside _ interval _ | .near _ interval _ => interval
+      .outside _ interval _ | .near _ interval _ | .viewCut _ _ _ _ _ interval _ _ => interval
   | .global _ box => box.interval
   | .mixed _ box => box.interval
 
 def Row.region : Row → Region
   | .viewRoot .. => .half
   | .split _ _ _ _ _ region | .outside _ _ region | .near _ _ region => region
-  | .viewSplit _ _ _ root triangle | .relax _ _ _ root triangle _ => .triangle root triangle
+  | .viewSplit _ _ _ root triangle | .relax _ _ _ root triangle _ | .viewCut _ _ _ _ _ _ root triangle =>
+      .triangle root triangle
   | .global _ box => .triangle box.root box.triangle
   | .mixed _ box => .triangle box.root box.triangle
 
@@ -330,6 +399,11 @@ def Row.ValidAt (η ρ2 : ℚ) (chart : ChartIndex) (get : ℕ → Row) (size : 
   | .near _ interval _ => chart = 0 ∧ insideBall ρ2 interval
   | .global _ box => box.chart = chart ∧ box.ValidBy η
   | .mixed _ box => box.chart = chart ∧ box.ValidBy η
+  | .viewCut id lowerChild upperChild side s interval root triangle =>
+      id < lowerChild ∧ id < upperChild ∧ lowerChild < size ∧ upperChild < size ∧ 0 ≤ s ∧ s ≤ 1 ∧
+      (get lowerChild).interval = interval ∧ (get upperChild).interval = interval ∧
+      (get lowerChild).region = .triangle root (cutTriangle triangle side s false) ∧
+      (get upperChild).region = .triangle root (cutTriangle triangle side s true)
 
 @[reducible] instance (η ρ2 : ℚ) (chart : ChartIndex) (get : ℕ → Row) (size : ℕ) (row : Row) :
     Decidable (row.ValidAt η ρ2 chart get size) := by
@@ -398,6 +472,18 @@ theorem fitsOnlyNear_of_rows (P : CyclicModel) {η ρ2 : ℚ} (hη : 0 ≤ η) (
       obtain ⟨hchart, hbox⟩ := hvalid
       subst hchart
       exact (box.not_fitsWithin hη hbox hp hbounded hregion.1 hregion.2 offset hfit).elim
+  | viewCut id lowerChild upperChild side s interval root triangle =>
+      intro p hp hbounded hregion
+      obtain ⟨hlower, hupper, hlowerSize, hupperSize, -, -,
+        hlowerInterval, hupperInterval, hlowerRegion, hupperRegion⟩ := hvalid
+      have h1 := fitsOnlyNear_of_rows P hη chart get size rowsValid lowerChild hlowerSize
+      have h2 := fitsOnlyNear_of_rows P hη chart get size rowsValid upperChild hupperSize
+      rw [hlowerInterval, hlowerRegion] at h1
+      rw [hupperInterval, hupperRegion] at h2
+      obtain ⟨upper, hmem⟩ := mem_cutTriangle side s hregion.2
+      cases upper
+      · exact h1 p hp hbounded ⟨hregion.1, hmem⟩
+      · exact h2 p hp hbounded ⟨hregion.1, hmem⟩
 termination_by size - i
 decreasing_by
   all_goals

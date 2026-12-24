@@ -12,8 +12,8 @@ The tables of `FarTree` are read from files. For each chart there are four files
 the other solids: comma-separated natural numbers, first the intervals, then the triangles, then the rows. Row 0 of a file covers
 all relative rotations of the chart for the views of the octant. The four files are put behind one `viewRoot` row.
 
-The tags are 1 (`split`), 2 (`viewSplit`), 4 and 17 (`global`), 7 (`outside`), 9 and 18 (`mixed`), 11 (`relax`), and
-16 (`near`). Tags 17 and 18 have inner points on the segments between two vertices.
+The tags are 1 (`split`), 2 (`viewSplit`), 4 and 17 (`global`), 7 (`outside`), 9 and 18 (`mixed`), 11 (`relax`),
+16 (`near`), and 19 (`viewCut`). Tags 17 and 18 have inner points on the segments between two vertices.
 
 The files stay in memory as bytes, and a row is decoded when it is needed. Nothing has to be proved about the decoder: `Table.Valid`
 is checked for the rows that it returns.
@@ -130,6 +130,14 @@ def readRow (chart : CayleyAtlas.ChartIndex) (intervalOf : ℕ → Interval) (tr
     return .near id interval (← readRegion triangles)
   | 17 => readGlobal chart triangles id interval true
   | 18 => readMixed chart triangles id interval true
+  | 19 =>
+    let lower ← readNat
+    let upper ← readNat
+    let side ← readNat
+    let s ← readRat
+    let root ← readNat
+    let index ← readNat
+    pure (.viewCut id (lower + shift) (upper + shift) (fin3 side) s interval (fin8 root) (triangleAt triangles index))
   | _ => pure (.outside id rootInterval .half)
 
 /-- Skip `count` numbers from byte `pos`. -/

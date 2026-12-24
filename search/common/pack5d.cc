@@ -20,7 +20,14 @@
 // only needs its own pack (and check) redone: packs newer than their journal
 // are skipped unless --force.
 //
+// Per octant (--per_octant DIR): one pack per projective root, DIR/c<C>/t<R>.pack,
+// for a search whose codebdd.json divides the octants R = 0..3 of views into
+// several triangles. The trees of the triangles are put behind rows that cut
+// the octant into them (viewcut.h; Lean FarTree viewCut, tag 19). An octant that
+// is one triangle gets the same pack as with --per_code. --t R packs one octant.
+//
 // Usage: pack5d.exe --chart C (--all | --t T | --per_code DIR) [--journals jobs]
+//                   [--per_octant DIR]
 //                   [--out FILE] [--trees_dir trees_r2] [--bdd codebdd.json]
 //                   [--exact_check] [--threads 8] [--force]
 
@@ -52,6 +59,7 @@
 #include "solve5d.h"
 #include "threadutil.h"
 #include "tubeatlas5d.h"
+#include "viewcut.h"
 
 namespace {
 
@@ -483,6 +491,60 @@ class Packer {
     num_rows_++;
   }
 
+  // Adds the rows of all view triangles in the octant `root`, behind the rows
+  // that cut the octant into them. read_tree(t) gives the tree of job t.
+  template <class ReadTreeFor>
+  void AddOctant(int root, const ReadTreeFor &read_tree) {
+    std::vector<int> jobs;
+    std::vector<exact5d::TriangleQ> tiles;
+    for (int t = 0; t < atlas_.NumTriangles(); t++) {
+      if (atlas_.Root(t) != root) continue;
+      jobs.push_back(t);
+      tiles.push_back(atlas_.Triangle(t));
+    }
+    CHECK(!jobs.empty()) << "no view triangles with root " << root;
+    exact5d::TriangleQ octant;
+    for (int i = 0; i < 3; i++)
+      for (int c = 0; c < 3; c++) octant[i][c] = BigRat(i != c ? 0 : (root >> (2 - i)) & 1 ? -1 : 1);
+    const std::vector<viewcut::Node> cuts = viewcut::CutTree::Make(octant, tiles);
+
+    // A leaf that is its tile has no row of its own; any other is relaxed to its tile. The cut rows come first.
+    std::vector<int> id(cuts.size(), -1), tile_id(tiles.size(), -1);
+    std::vector<char> used(tiles.size(), 0);
+    int next_id = 0;
+    for (size_t q = 0; q < cuts.size(); q++) {
+      if (!cuts[q].same) id[q] = next_id++;
+      if (cuts[q].tile >= 0) used[cuts[q].tile] = 1;
+    }
+    const int num_cut_rows = next_id;
+    for (size_t k = 0; k < tiles.size(); k++) {
+      if (!used[k]) continue;
+      const size_t before = num_rows_;
+      tile_id[k] = AddJob(jobs[k], read_tree(jobs[k]), next_id);
+      next_id += num_rows_ - before;
+    }
+    std::string rows;
+    const std::string box = IntervalString(geom5d::RootBox(chart_));
+    auto child = [&](int q) { return cuts[q].same ? tile_id[cuts[q].tile] : id[q]; };
+    for (size_t q = 0; q < cuts.size(); q++) {
+      const viewcut::Node &n = cuts[q];
+      if (n.same) continue;
+      const int tri = TriangleId(TriangleString(n.tri));
+      if (n.tile >= 0) {
+        rows += std::format(",11,{},{},{},{},{},{}", id[q], IntervalId(box), tile_id[n.tile], root, tri,
+                            TriangleId(TriangleString(tiles[n.tile])));
+      } else {
+        rows += std::format(",19,{},{},{},{},{},{},{},{}", id[q], IntervalId(box), child(n.lower),
+                            child(n.upper), n.side, Zigzag(n.s), root, tri);
+      }
+    }
+    rows_.insert(rows_.begin(), rows);
+    num_rows_ += num_cut_rows;
+    cut_rows_ += num_cut_rows;
+  }
+
+  int64_t CutRows() const { return cut_rows_; }
+
   void Write(const std::string &path) const {
     std::ofstream f(path, std::ios::binary);
     CHECK(f.good()) << path;
@@ -649,6 +711,7 @@ class Packer {
   bool exact_check_;
   int threads_ = 8;
   int64_t relax_rows_ = 0;
+  int64_t cut_rows_ = 0;
   // The rows, concatenated in chunks (each row starts with ',').
   std::vector<std::string> rows_;
   size_t num_rows_ = 0;
@@ -719,12 +782,40 @@ void PackPerCode(const tubeatlas5d::TubeAtlas &atlas, int chart, bool exact_chec
   ParallelComp(todo.size() - k, [&](int64_t i) { pack_one(todo[k + i], 1); }, threads);
 }
 
+// Packs the view triangles of each octant (or of the octant `only` if it is >= 0) to one file under out_dir, one octant after the
+// other. Skips packs newer than all their journals unless `force`.
+void PackPerOctant(const tubeatlas5d::TubeAtlas &atlas, int chart, bool exact_check, const std::string &journals,
+                   const std::string &out_dir, int only, bool force, int threads) {
+  namespace fs = std::filesystem;
+  fs::create_directories(std::format("{}/c{}", out_dir, chart));
+  for (int root = 0; root < 4; root++) {
+    if (only >= 0 && root != only) continue;
+    const std::string path = std::format("{}/c{}/t{}.pack", out_dir, chart, root);
+    bool fresh = !force && fs::exists(path);
+    for (int t = 0; fresh && t < atlas.NumTriangles(); t++) {
+      if (atlas.Root(t) != root) continue;
+      const fs::path journal = std::format("{}/c{}/t{}.journal", journals, chart, t);
+      CHECK(fs::exists(journal)) << "no journal " << journal;
+      fresh = fs::last_write_time(path) > fs::last_write_time(journal);
+    }
+    if (fresh) continue;
+    Packer packer(atlas, chart, exact_check);
+    packer.SetThreads(threads);
+    packer.AddOctant(root, [&](int t) { return ReadTree(journals, chart, t); });
+    packer.Write(path + ".tmp");
+    fs::rename(path + ".tmp", path);
+    printf("wrote %s: %zu rows (%lld regionRelax, %lld to cut the views)\n", path.c_str(), packer.NumRows(),
+           (long long)packer.RelaxRows(), (long long)packer.CutRows());
+    fflush(stdout);
+  }
+}
+
 }  // namespace
 
 int main(int argc, char **argv) {
   int chart = -1, single = -1, threads = 8;
   bool all = false, exact_check = false, force = false;
-  std::string journals = "jobs", out, trees_dir = "trees_r2", bdd = "codebdd.json", per_code;
+  std::string journals = "jobs", out, trees_dir = "trees_r2", bdd = "codebdd.json", per_code, per_octant;
   for (int i = 1; i < argc; i++) {
     const std::string a = argv[i];
     auto next = [&]() -> std::string {
@@ -735,6 +826,7 @@ int main(int argc, char **argv) {
     else if (a == "--t") single = std::stoi(next());
     else if (a == "--all") all = true;
     else if (a == "--per_code") per_code = next();
+    else if (a == "--per_octant") per_octant = next();
     else if (a == "--journals") journals = next();
     else if (a == "--out") out = next();
     else if (a == "--trees_dir") trees_dir = next();
@@ -748,6 +840,12 @@ int main(int argc, char **argv) {
   CHECK(chart >= 0 && chart <= solid::kMaxChart) << "--chart 0.." << solid::kMaxChart;
 
   const auto atlas = tubeatlas5d::TubeAtlas::Load(trees_dir, bdd);
+  if (!per_octant.empty()) {
+    CHECK(!all && per_code.empty()) << "--per_octant packs every octant (or the octant --t)";
+    CHECK(single < 4) << "--t 0..3 with --per_octant";
+    PackPerOctant(atlas, chart, exact_check, journals, per_octant, single, force, threads);
+    return 0;
+  }
   if (!per_code.empty()) {
     CHECK(!all) << "--per_code packs every job (or the --t job)";
     std::vector<int> jobs;
@@ -759,7 +857,7 @@ int main(int argc, char **argv) {
     PackPerCode(atlas, chart, exact_check, journals, per_code, jobs, force, threads);
     return 0;
   }
-  CHECK(all != (single >= 0)) << "exactly one of --all, --t, --per_code";
+  CHECK(all != (single >= 0)) << "exactly one of --all, --t, --per_code, --per_octant";
   if (out.empty()) out = all ? std::format("chart{}.pack", chart) : std::format("chart{}.t{}.pack", chart, single);
 
   Packer packer(atlas, chart, exact_check);
