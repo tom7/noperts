@@ -18,10 +18,13 @@ namespace Simplicial
 theorem isRupert_type33 {x : Fin 7 → ℝ³} (h : OrientedFaces 3 x) :
     IsRupert (Finset.univ.image x) := by
   /- OPEN.
-  Known: nothing is proved for this type as a whole. A SAT search over sign patterns, with the menu
-  of views that settles most non-simplicial types, leaves patterns for which no view of the menu is
-  free. No solid with such a pattern is known. In floating-point searches every solid found has a view
-  with a first-order passage.
+  Proved, with locally Rupert in place of Rupert: A solid of this type with a mirror symmetry through the two
+  apexes is locally Rupert if the mirror swaps a pair of the other vertices that is joined through the interior
+  (`MinimalityExtra.MirrorWithThreeVerticesIsLocallyRupert`). Nothing is proved for the type as a whole.
+
+  Also known: A SAT search over sign patterns, with the menu of views that settles most non-simplicial types,
+  leaves patterns for which no view of the menu is free. No solid with such a pattern is known. In
+  floating-point searches every solid found has a view with a first-order passage.
 
   Expected: the statement holds, but the menu needs further views or an argument of a new kind. -/
   sorry

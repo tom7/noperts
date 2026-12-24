@@ -6,6 +6,7 @@ public import MinimalityExtra.Simplicial.Chain
 public import Simplicial.Type33Rupert
 public import Simplicial.Type34Nopert
 public import Simplicial.NearSeptopert
+public import Pipeline.Similarity
 
 @[expose] public section
 
@@ -24,8 +25,8 @@ is OPEN (`sorry`):
 * `isRupert_type30`, `isRupert_type33`: every solid of these types is Rupert;
 * `inFamily_type34`: a nopert of type 34 is in the family.
 
-`nearSeptopert`, also open, is a milestone for type 34. The goal implies it
-(`nearSeptopert_of_goal`), and the assembly does not use it.
+`nearSeptopert` is proved: it is type 34 near the Septopert. The goal implies it (`nearSeptopert_of_goal`),
+and the assembly does not use it.
 
 `goal_of_types` is the assembly, with the open statements as hypotheses. It has no `sorry`.
 -/
@@ -60,7 +61,10 @@ theorem goal_of_types
       rw [Finset.image_image]; rfl
     have hR : ¬ IsRupert (Finset.univ.image fun i => -x i) := by
       rw [himg]
-      exact fun h => hN.2 (Minimality.Frame.isRupert_neg _ h)
+      refine fun h => hN.2 ?_
+      have h' := Noperts.Pipeline.isRupert_image_smul (-1) (by norm_num) _ h
+      rwa [Finset.image_image, show ((fun x : ℝ³ => (-1 : ℝ) • x) ∘ Neg.neg) = id by
+        funext x; simp, Finset.image_id] at h'
     have h := (himg ▸ key k _ hx hR : InFamily ((Finset.univ.image x).image Neg.neg)).neg
     rw [Finset.image_image, neg_comp_neg, Finset.image_id] at h
     exact h
@@ -68,18 +72,10 @@ theorem goal_of_types
 /-- The goal implies the milestone near the Septopert. -/
 theorem nearSeptopert_of_goal (h : Goal) : NearSeptopert := by
   classical
-  obtain ⟨ε, hε, hsol⟩ : ∃ ε : ℝ, 0 < ε ∧ ∀ x : Fin 7 → ℝ³,
-      (∀ i, ‖x i - ofInt (sample 4) i‖ < ε) →
-      0 < Minimality.det4 (x 0) (x 6) (x 1) (x 2) := by
-    have hc : Continuous fun x : Fin 7 → ℝ³ => Minimality.det4 (x 0) (x 6) (x 1) (x 2) := by
-      simp only [Minimality.Classify.det4_eq]
-      fun_prop
-    have h0 := orientedFaces_sample 4 (0, 6, 1) (by decide) 2 (by decide) (by decide) (by decide)
-    obtain ⟨ε, hε, hball⟩ := Metric.eventually_nhds_iff.mp
-      (hc.continuousAt.eventually (lt_mem_nhds h0))
-    refine ⟨ε, hε, fun x hx => hball ?_⟩
-    rw [dist_pi_lt_iff hε]
-    exact fun i => by rw [dist_eq_norm]; exact hx i
+  obtain ⟨ε, hε, hball⟩ := Metric.eventually_nhds_iff.mp Simplicial.Near.eventually_det4
+  have hsol : ∀ x : Fin 7 → ℝ³, (∀ i, ‖x i - ofInt (sample 4) i‖ < ε) →
+      0 < Minimality.det4 (x 0) (x 6) (x 1) (x 2) := fun x hx =>
+    hball ((dist_pi_lt_iff hε).mpr fun i => by rw [dist_eq_norm]; exact hx i)
   refine ⟨ε, hε, fun x hx hR => h _ ?_ ⟨fun hcop => ?_, hR⟩⟩
   · exact Finset.card_image_le.trans (by simp)
   · have hd := hsol x hx
