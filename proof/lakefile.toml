@@ -70,6 +70,11 @@ globs = ["Minimality", "Minimality.+"]
 name = "SeptopertM12"
 globs = ["SeptopertM12", "SeptopertM12.+"]
 
+# Optional, and not in the default targets: its tables are made by search/septopert-family/make-tables.sh.
+[[lean_lib]]
+name = "SeptopertFamilyKernel"
+globs = ["SeptopertFamilyKernel.+"]
+
 [[lean_lib]]
 name = "Septopert"
 globs = ["Septopert", "Septopert.+"]

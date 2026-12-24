@@ -10,7 +10,8 @@ public import MinimalityExtra.FamilyCubeSound
 `exists_uniform`: a property that holds near every point of a compact set holds in a neighborhood of one size.
 With `Cube.oddServed_of_cubeOK` and `locallyUnique_of_oddServed` this gives
 `septopertFamilyIsLocallyUnique_of_tables`.  Its hypothesis `CubeTablesValid` is checked by the program
-`checkSeptopertFamilyCubes`.
+`checkSeptopertFamilyCubes`.  The optional library `SeptopertFamilyKernel` proves the same without a hypothesis: there
+the kernel checks the tables.
 -/
 
 @[expose] public section
@@ -68,8 +69,10 @@ theorem continuous_familyMember : Continuous septopertFamilyMember := by
     fin_cases j <;> fin_cases k <;> simp [septopertFamilyMember] <;> fun_prop
   exact (PiLp.continuous_toLp 2 fun _ : Fin 3 => ℝ).comp h
 
-/-- **Near these solids, only solids with the symmetry can be Noperts**, given the checked tables. -/
-theorem septopertFamilyIsLocallyUnique_of_tables (hT : CubeTablesValid) : SeptopertFamilyIsLocallyUnique := by
+/-- **Near these solids, only solids with the symmetry can be Noperts**, if every mirror-odd displacement opens every solid of
+the 49 cubes. -/
+theorem septopertFamilyIsLocallyUnique_of_served
+    (hS : ∀ c ∈ centres, ∀ t : Fin 3 → ℝ, (∀ i, |t i| ≤ 1) → NearSept.OddServed ((member c).pt t)) : SeptopertFamilyIsLocallyUnique := by
   let B : ℤ × ℤ × ℤ → Set (Fin 3 → ℝ) := fun c =>
     Set.Icc ![(c.1 - 16 : ℝ), c.2.1 - 16, c.2.2 - 16] ![(c.1 + 16 : ℝ), c.2.1 + 16, c.2.2 + 16]
   have hK : IsCompact (septopertFamilyMember '' ⋃ c ∈ septopertFamilyCubes.toFinset, B c) :=
@@ -87,9 +90,8 @@ theorem septopertFamilyIsLocallyUnique_of_tables (hT : CubeTablesValid) : Septop
       rw [abs_le]
       fin_cases i <;> simp <;> constructor <;> linarith
     rw [familyMember_eq c p]
-    obtain ⟨u, T, hOK⟩ := hT _ (mem_centres c hc)
     obtain ⟨ε, hε, H⟩ := locallyUnique_of_oddServed ⟨_, _, _, _, _, Mem.pt_eq _ _⟩ (spread (mem_centres c hc) ht)
-      (oddServed_of_cubeOK hOK ht)
+      (hS _ (mem_centres c hc) _ ht)
     exact ⟨ε, hε, fun w hw => H w fun i => by
       rw [← dist_eq_norm]; exact (dist_le_pi_dist w _ i).trans_lt hw⟩)
   refine ⟨ε, hε, fun c hc p hp w hw => H _ ⟨p, ?_, rfl⟩ w ?_⟩
@@ -98,5 +100,9 @@ theorem septopertFamilyIsLocallyUnique_of_tables (hT : CubeTablesValid) : Septop
     refine ⟨c, hc, fun i => ?_, fun i => ?_⟩ <;> fin_cases i <;> simp <;> linarith
   · rw [dist_pi_lt_iff hε]
     exact fun i => by rw [dist_eq_norm]; exact hw i
+
+/-- **Near these solids, only solids with the symmetry can be Noperts**, given the checked tables. -/
+theorem septopertFamilyIsLocallyUnique_of_tables (hT : CubeTablesValid) : SeptopertFamilyIsLocallyUnique :=
+  septopertFamilyIsLocallyUnique_of_served fun c hc _ ht => let ⟨_, _, h⟩ := hT c hc; oddServed_of_cubeOK h ht
 
 end MinimalityExtra

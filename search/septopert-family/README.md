@@ -14,6 +14,15 @@ and the theorem says: there is one epsilon such that every solid within epsilon
 of a member of the 49 cubes is Rupert or has the symmetry of the family. The C++
 code need not be trusted.
 
+## Without trusting a compiled program
+
+`make-tables.sh WORK/cubes WORK ../../proof` writes the same certificates as
+Lean modules, `proof/SeptopertFamilyKernel/Cubes/*.lean` (6.9 MB, not in the
+repository). Then `lake build SeptopertFamilyKernel` checks them with the kernel
+of Lean, and the theorem `symmetricNopertsAreLocallyUnique` there has no
+hypothesis. A module needs up to 4 GB of memory, and all of them together about
+12 minutes of CPU time.
+
 ## What a certificate says
 
 After a rigid motion, an odd displacement is given by six numbers. A tree of
