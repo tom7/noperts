@@ -3,7 +3,7 @@ defaultTargets = ["Noperts", "SeptopertClassic", "SeptopertM18", "ChippedM18", "
   "MinimalityExtra", "ProofOfMinimalityExtra",
   "Nopert2D", "Nopert4D",
   "DeltoidalHexecontahedron", "PentagonalHexecontahedron", "SnubDodecahedron", "SnubCube", "Nopert231",
-  "constructSeptopertClassic", "checkSeptopertClassicCap", "constructSeptopertM18", "checkSeptopertM18Cap", "checkSeptopertM18Arc", "checkSeptopertM18Far", "constructChippedM18", "checkChippedM18Cap", "checkChippedM18Arc", "checkSeptopertM12Arc", "checkSeptopertM12Axis", "checkSeptopertM12PCap", "constructSeptopertM12", "checkSeptopertArc", "checkSeptopertAxis", "checkSeptopertPCap", "constructSeptopert", "constructDeltoidalHexecontahedron",
+  "constructSeptopertClassic", "checkSeptopertClassicCap", "constructSeptopertM18", "checkSeptopertM18Cap", "checkSeptopertM18Arc", "checkSeptopertM18Far", "checkSmall14Far", "constructChippedM18", "checkChippedM18Cap", "checkChippedM18Arc", "checkSeptopertM12Arc", "checkSeptopertM12Axis", "checkSeptopertM12PCap", "constructSeptopertM12", "checkSeptopertArc", "checkSeptopertAxis", "checkSeptopertPCap", "constructSeptopert", "constructDeltoidalHexecontahedron",
   "constructPentagonalHexecontahedron", "constructSnubDodecahedron", "constructSnubCube",
   "checkSnubCubeCap", "constructNopert231",
   "SeptopertFamily", "checkSeptopertFamily", "SeptopertShell", "SeptopertShellNative",
@@ -168,6 +168,15 @@ buildType = "release"
 [[lean_exe]]
 name = "checkSeptopertM18Far"
 root = "checkSeptopertM18Far"
+buildType = "release"
+
+[[lean_lib]]
+name = "Small14"
+globs = ["Small14.+"]
+
+[[lean_exe]]
+name = "checkSmall14Far"
+root = "checkSmall14Far"
 buildType = "release"
 
 [[lean_exe]]

@@ -1,0 +1,5 @@
+cap 1/4096
+piece 1 1 1
+piece 1 1 -1
+piece 1 -1 1
+piece 1 -1 -1

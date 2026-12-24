@@ -88,6 +88,7 @@ public import MinimalityExtra.LevelLine
 public import MinimalityExtra.NineFacesRigid
 public import MinimalityExtra.EightFacesRigid
 public import MinimalityExtra.OnlyLocalM18
+public import MinimalityExtra.Small14Far
 public import MinimalityExtra.QuadrilateralShadow
 public import MinimalityExtra.OnlyGlobal
 public import MinimalityExtra.OnlyLocal
@@ -1026,3 +1027,12 @@ info: 'MinimalityExtra.oneHillNextToAViewIsLocallyRupert' depends on axioms: [pr
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.oneHillNextToAViewIsLocallyRupert
+
+-- A robust Nopert. Its hypothesis `Small14.FarTablesValid` is checked by the native program `checkSmall14Far`.
+/--
+info: 'MinimalityExtra.Small14Far.small14IsRobustNopert_of_farTables' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.Small14Far.small14IsRobustNopert_of_farTables
