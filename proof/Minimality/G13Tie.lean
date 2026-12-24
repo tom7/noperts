@@ -31,7 +31,7 @@ variable {x : Fin 7 → ℝ³}
 Fail pattern is used is to get `c > 1`; view A itself needs `N4.V > 0`, `c > 1`, weak NoAlt, NoTwoMax5. -/
 private theorem g13_generic_c (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hCR : CoreRestDomain x F s t) (hf4 : 0 < ⟪F.N 4, V012 x⟫) (hc : 1 < Yf x 4 2)
-    (hW : G13WeakNoAlt x) (hM : G13NoTwoMax5Hyp x F) : IsRupert (univ.image x) := by
+    (hW : G13WeakNoAlt x) (hM : G13NoTwoMax5Hyp x F) : IsLocallyRupert (univ.image x) := by
   have hC : CbarIn x := cbarIn_of_coreRestDomain hCR
   have hch := chamber24_of_hole hCR
   obtain ⟨hO, _, _, _, hs, ht, hx3, _⟩ := hCR
@@ -44,7 +44,7 @@ private theorem g13_generic_c (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (fun h => a349_noTwoMax5 ht hch.hst hx3 h02 (hM h).1 (hM h).2)
 
 theorem here2 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hb : G13b1 x F) (hc : 1 < Yf x 4 2) (hp : G13Props x F) (hR : ¬ IsRupert (univ.image x)) :
+    (hb : G13b1 x F) (hc : 1 < Yf x 4 2) (hp : G13Props x F) (hR : ¬ IsLocallyRupert (univ.image x)) :
     False :=
   hR (g13_generic_c F hCR hb.1 hc hp.1 hp.2)
 

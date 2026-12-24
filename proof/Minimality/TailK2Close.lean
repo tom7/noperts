@@ -333,18 +333,18 @@ private theorem cover60 {m : ℕ} {S : Fin m → Finset (Fin 7)} {x : Fin 7 → 
 /-- **K2 closer at view 60, depth facts form.**  `u = x0 - x6` is the edge `F1 ∩ F4` ({0,1,6}, {0,4,6});
 facets 1, 4 edge-on (tilted down), facets 0, 3 up and 5, 7, 8 down by incidence, facet 6 up by `hf6`
 (the K2 cell condition `f1`). -/
-theorem isRupert_tailK2_facts {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+theorem isLocallyRupert_tailK2_facts {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hs : 0 < s) (ht : 0 < t) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hf6 : 0 < ⟪F.N 6, x 0 - x 6⟫) (L : Lit x)
     (z23 : ⟪x 2, x 0 - x 6⟫ < ⟪x 3, x 0 - x 6⟫) (z34 : ⟪x 3, x 0 - x 6⟫ < ⟪x 4, x 0 - x 6⟫)
     (z10 : ⟪x 1, x 0 - x 6⟫ < ⟪x 0, x 0 - x 6⟫) :
-    IsRupert (Finset.univ.image x) := by
+    IsLocallyRupert (Finset.univ.image x) := by
   have hE := frameE_det_ne F
   have H := facts_of_fac F hs ht hx3
   have hx := EdgeViewLink.inj_of_fac24 F
   have hz : ∀ a b : Fin 7, ⟪x a, x 0 - x 6⟫ < ⟪x b, x 0 - x 6⟫ → 0 < ⟪x b - x a, x 0 - x 6⟫ := by
     intro a b h; rw [inner_sub_left]; linarith
-  refine Minimality.FaceTieBridge.isRupert_edgeOn_closedTie F hx (u := x 0 - x 6)
+  refine Minimality.FaceTieBridge.isLocallyRupert_edgeOn_closedTie F hx (u := x 0 - x 6)
     ∅ {1, 4} ?_ ?_ ?_ {IA, IAp, IB, IC}
     (((((Set.finite_singleton _).insert _).insert _).insert _)) ?_ ?_ ?_ ?_ ?_
   · intro t ht; simp at ht

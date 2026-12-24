@@ -66,8 +66,8 @@ private theorem ev_signs {m : ℕ} (N : Fin m → ℝ³) (K : Finset (Fin m)) (v
 /-- the rim `0, 2, 6, 4`. -/
 abbrev c4 : ZMod 4 → Fin 7 := ![0, 2, 6, 4]
 
-private theorem isRupert_t1_s_lt_one {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
-    (ctx : T1Ctx x F s t) (hs1 : s < 1) : IsRupert (univ.image x) := by
+private theorem isLocallyRupert_t1_s_lt_one {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
+    (ctx : T1Ctx x F s t) (hs1 : s < 1) : IsLocallyRupert (univ.image x) := by
   obtain ⟨_, _, _, _, hs, ht0, hx3, _⟩ := id ctx.hM.1
   have ht : t = 1 := t_eq_one F hs ht0 hx3 ctx.hg ctx.hγ
   subst ht
@@ -139,7 +139,7 @@ private theorem isRupert_t1_s_lt_one {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24
   have exw : ∀ k : Fin 9, ⟪F.N k, -(x 4 - x 0) - (x 2 - x 5)⟫ =
       -⟪F.N k, x 4 - x 0⟫ - ⟪F.N k, x 2 - x 5⟫ := by
     intro k; rw [inner_sub_right, inner_neg_right]
-  refine isRupert_of_closedCell_q4 F (EdgeViewLink.inj_of_fac24 F) hc hcyc
+  refine isLocallyRupert_of_closedCell_q4 F (EdgeViewLink.inj_of_fac24 F) hc hcyc
     (a := x 5 - x 0 + e • (-(x 4 - x 0) - (x 2 - x 5))) (g := x 5 - x 0)
     (g' := x 5 - x 0 + e • (-(x 4 - x 0))) ?_ ?_ ?_ ?_ ?_
   · constructor
@@ -194,22 +194,22 @@ private theorem isRupert_t1_s_lt_one {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24
       neg_neg, i40]
     nlinarith only [n4, he]
 
-/-- The seam stratum `T1` (`t = 1`) closes: `s < 1` by one view (`isRupert_t1_s_lt_one`), `s = 1` by symmetry,
+/-- The seam stratum `T1` (`t = 1`) closes: `s < 1` by one view (`isLocallyRupert_t1_s_lt_one`), `s = 1` by symmetry,
 `s > 1` by the sign of `kappa = 1 - A - s B`. -/
 theorem seamT1R6'_closed : SeamT1R6' := by
   intro x F s t ctx
   rcases lt_or_ge s 1 with hs1 | hs1
-  · exact isRupert_t1_s_lt_one ctx hs1
+  · exact isLocallyRupert_t1_s_lt_one ctx hs1
   obtain ⟨_, _, _, _, hs, ht0, hx3, _⟩ := id ctx.hM.1
   have ht : t = 1 := t_eq_one F hs ht0 hx3 ctx.hg ctx.hγ
   rcases hs1.eq_or_lt with hs1 | hs1
-  · exact SeamT1Strata.isRupert_seam_t1_s_one F hs1.symm ht hx3 ctx.hg
+  · exact SeamT1Strata.isLocallyRupert_seam_t1_s_one F hs1.symm ht hx3 ctx.hg
   obtain ⟨B0, A0, C0, -, -, -⟩ := seam_base0 F hs ht0 hx3 ctx.hg
   have key : ∀ {B A : ℝ}, Coord x B A s t → 1 - A - s * B = 1 - A0 - s * B0 := fun C => by
     obtain ⟨rfl, rfl⟩ := coord_unique (Dv_ne F hs ht0 hx3) C C0; rfl
   rcases lt_or_ge 0 (1 - A0 - s * B0) with hk | hk
   · exact pos_any F hs ht hx3 ctx.hg ctx.h60 ctx.h5 (fun B A C => by rw [key C]; exact hk)
-  · exact SeamT1Strata.isRupert_seam_t1_s_gt_one' F hs1 ht hx3 ctx.hg ctx.h5 ctx.ha5 ctx.ha56 ctx.h40
+  · exact SeamT1Strata.isLocallyRupert_seam_t1_s_gt_one' F hs1 ht hx3 ctx.hg ctx.h5 ctx.ha5 ctx.ha56 ctx.h40
       ctx.h40' ctx.h43 (fun B A C => by rw [key C]; exact hk) ctx.hS
 
 end Minimality.SeamT1Closed

@@ -98,11 +98,11 @@ variable (F : S0xFac 9 s0x_S24 x)
 /-- Leaf 6U: view `(x0 - x6, x0 - x2, 0)`, rim `12346` (`U = {A,B,C,D,E,G}`, `Dn = {F,H,I}`). -/
 private theorem seam6_up (hγ : ⟪F.N 6, x 6 - x 0⟫ < 0)
     (h61 : ⟪x 6, x 0 - x 6⟫ < ⟪x 1, x 0 - x 6⟫) (h12 : ⟪x 1, x 0 - x 6⟫ < ⟪x 2, x 0 - x 6⟫)
-    (h23 : ⟪x 2, x 0 - x 6⟫ < ⟪x 3, x 0 - x 6⟫) : IsRupert (univ.image x) := by
+    (h23 : ⟪x 2, x 0 - x 6⟫ < ⟪x 3, x 0 - x 6⟫) : IsLocallyRupert (univ.image x) := by
   let U0 : Finset (Fin 9) := {0, 1, 2, 3, 4, 6}
   let Dn0 : Finset (Fin 9) := {5, 7, 8}
   have hcyc : S0xCycUD s0x_S24 c12346 U0 Dn0 := by decide
-  refine LexCell.isRupert_of_lexCell (by norm_num : 4 ≤ 5) F
+  refine LexCell.isLocallyRupert_of_lexCell (by norm_num : 4 ≤ 5) F
     (EdgeViewLink.inj_of_fac24 F) inj_c12346 hcyc (x 0 - x 6) (x 0 - x 2) 0 ?_ ?_ ?_
   · intro t ht
     simp only [U0, Finset.mem_insert, Finset.mem_singleton] at ht
@@ -140,11 +140,11 @@ private theorem seam6_down (hγ : ⟪F.N 6, x 6 - x 0⟫ ≤ 0)
     (h10 : ⟪x 1, x 0 - x 6⟫ < ⟪x 0, x 0 - x 6⟫) (h23 : ⟪x 2, x 0 - x 6⟫ < ⟪x 3, x 0 - x 6⟫)
     (h21 : ⟪x 2, x 0 - x 6⟫ ≤ ⟪x 1, x 0 - x 6⟫) (t12 : ⟪x 1, x 2 - x 0⟫ < ⟪x 2, x 2 - x 0⟫)
     (h4 : ⟪x 3, x 0 - x 6⟫ < ⟪x 4, x 0 - x 6⟫ ∨ ⟪x 0, x 0 - x 6⟫ < ⟪x 4, x 0 - x 6⟫) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   let U0 : Finset (Fin 9) := {0, 2, 3, 6}
   let Dn0 : Finset (Fin 9) := {1, 4, 5, 7, 8}
   have hcyc : S0xCycUD s0x_S24 c01234 U0 Dn0 := by decide
-  refine LexCell.isRupert_of_lexCell (by norm_num : 4 ≤ 5) F
+  refine LexCell.isLocallyRupert_of_lexCell (by norm_num : 4 ≤ 5) F
     (EdgeViewLink.inj_of_fac24 F) inj_c01234 hcyc (x 0 - x 6) (x 2 - x 0) 0 ?_ ?_ ?_
   · intro t ht
     simp only [U0, Finset.mem_insert, Finset.mem_singleton] at ht
@@ -196,7 +196,7 @@ def MidG0SeamR6 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s 
   ⟪x 5 - x 0, x 5 - x 2⟫ ≤ 0 → ⟪x 5 - x 0, x 6 - x 0⟫ ≤ 0 →
   ⟪x 0, x 3 - x 2⟫ ≤ ⟪x 3, x 3 - x 2⟫ → ⟪x 0, x 3 - x 2⟫ ≤ ⟪x 4, x 3 - x 2⟫ →
   ⟪x 2, x 0 - x 6⟫ ≤ ⟪x 1, x 0 - x 6⟫ → ⟪x 4, x 0 - x 6⟫ ≤ ⟪x 3, x 0 - x 6⟫ →
-  ⟪x 4, x 0 - x 6⟫ ≤ ⟪x 0, x 0 - x 6⟫ → IsRupert (univ.image x)
+  ⟪x 4, x 0 - x 6⟫ ≤ ⟪x 0, x 0 - x 6⟫ → IsLocallyRupert (univ.image x)
 
 /-- **Special position `γ = 0`** (`G ∥ E`) with `h1 < h2`: tilt `x0 - x2` puts `G` down. -/
 def MidG0SeamRG0 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
@@ -205,7 +205,7 @@ def MidG0SeamRG0 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s
   ⟪F.N 6, x 6 - x 0⟫ = 0 → 0 ≤ ⟪F.N 4, x 5 - x 2⟫ →
   ⟪x 5 - x 0, x 5 - x 2⟫ ≤ 0 → ⟪x 5 - x 0, x 6 - x 0⟫ ≤ 0 →
   ⟪x 0, x 3 - x 2⟫ ≤ ⟪x 3, x 3 - x 2⟫ → ⟪x 0, x 3 - x 2⟫ ≤ ⟪x 4, x 3 - x 2⟫ →
-  ⟪x 1, x 0 - x 6⟫ < ⟪x 2, x 0 - x 6⟫ → IsRupert (univ.image x)
+  ⟪x 1, x 0 - x 6⟫ < ⟪x 2, x 0 - x 6⟫ → IsLocallyRupert (univ.image x)
 
 /-- `MidG0SeamR` from the edge-06 residue and the `γ = 0` slice. -/
 private theorem midG0SeamR_of (oR6 : MidG0SeamR6) (oG0 : MidG0SeamRG0) : MidG0SeamR := by
@@ -231,7 +231,7 @@ private theorem midG0SeamR_of (oR6 : MidG0SeamR6) (oG0 : MidG0SeamRG0) : MidG0Se
 theorem middle_rupert_5 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (hM : MidShape x F s t) (hg : 0 ≤ gdet x)
     (oR6 : MidG0SeamR6) (oG0 : MidG0SeamRG0) (oT : MidG0SeamT056) :
-    IsRupert (univ.image x) :=
+    IsLocallyRupert (univ.image x) :=
   MidG0Seam.middle_rupert_4 hM hg (midG0SeamR_of oR6 oG0) oT MidAssembly.midT056ObtuseOpen
 
 end Minimality.MidG0SeamR

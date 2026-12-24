@@ -33,6 +33,6 @@ open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Min
 def TailClassBOffBandOpen : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
     CoreRestDomain x F s t → Tail x → ⟪F.N 0, x 3 - x 6⟫ < 0 → 0 ≤ Lam2 x →
-      0 ≤ ⟪F.N 2, x 6 - x 3⟫ → IsRupert (univ.image x)
+      0 ≤ ⟪F.N 2, x 6 - x 3⟫ → IsLocallyRupert (univ.image x)
 
 end Minimality.OpenSeven

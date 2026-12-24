@@ -35,6 +35,6 @@ theorem midR6_of_T1' (hT1R6 : SeamT1R6') : MidG0SeamR.MidG0SeamR6 := by
   rcases eq_or_lt_of_le hγ with hγ0 | hγ_neg
   · exact hT1R6 x' F' s' t' ⟨hM', hg', h5, h60, hγ0, hN4, ha5, ha56, h30, h40, h21, h43, h40', h1, hS⟩
   · have ht1 : 1 < t' := t_gt_one_of_gamma_neg F' hs' ht' hx3' hg' h5 ha5 ha56 hγ_neg
-    exact Minimality.SeamUniform.isRupert_seam_uniform F' hs' ht1 hx3' hg' h5 h60
+    exact Minimality.SeamUniform.isLocallyRupert_seam_uniform F' hs' ht1 hx3' hg' h5 h60
 
 end Minimality.HeadOpen

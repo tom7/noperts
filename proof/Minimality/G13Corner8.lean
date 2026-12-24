@@ -205,7 +205,7 @@ def MirrorW (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
 
 /-- **`LC046_06` closes under `MirrorW`.** -/
 private theorem letterOK_mirror_of_W (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hR : ¬ IsRupert (univ.image x)) (hM : MirrorW x F) : LetterOK (x ∘ pi24) (sym24 F) := by
+    (hR : ¬ IsLocallyRupert (univ.image x)) (hM : MirrorW x F) : LetterOK (x ∘ pi24) (sym24 F) := by
   obtain ⟨h3, hn1, hn3, hn4, hn6, hn7, hn8, hd⟩ := hM
   have hC := coreRest_mirror hCR hR
   exact letterOK_of_W (sym24 F) hC (h5_gt_of_h3 (sym24 F) hC h3) hn1 hn3 hn4 hn6 hn7 hn8 hd
@@ -216,7 +216,7 @@ private theorem letterOK_mirror_of_W (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR :
 def B1LCorner8 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop := B1LCorner7 x F ∧ ¬ MirrorW x F
 
 theorem b1l_closed8 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hL1b : BoxL1b x F) (hc : ¬ B1LCorner8 x F) : IsRupert (univ.image x) := by
+    (hL1b : BoxL1b x F) (hc : ¬ B1LCorner8 x F) : IsLocallyRupert (univ.image x) := by
   by_contra hR
   have h7 : B1LCorner7 x F := by
     by_contra h

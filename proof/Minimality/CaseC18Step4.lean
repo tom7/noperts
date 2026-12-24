@@ -14,7 +14,7 @@ public import Minimality.SlideDS
 # Type 18: the torque of a depth-separated pair at a view
 
 `torque3` is the torque, in space, of the parallel pair formed by an edge and a corner of a cycle of points
-at a view.  `isRupert_of_chordView_torque`: at a view where the points off the cycle are middles over chords
+at a view.  `isLocallyRupert_of_chordView_torque`: at a view where the points off the cycle are middles over chords
 and the pair is depth-separated, a nonzero torque gives a passage.
 -/
 
@@ -124,15 +124,15 @@ private theorem pairInterior_of_depthSepAt {R : Matrix (Fin 3) (Fin 3) ℝ} (hR 
 /-- **Middles over chords at a view, depth-separated with nonzero torque** (no `pairDirs`/`NoFeet`
 hypothesis: `isLocallyRupert_of_chordViewG` with the `DepthSepAt` branch and `hnd` replaced by the torque).
 Proof: `exists_rotation_to_ez_pos`, `isDepthSeparatedPair_of_depthSepAt`, `pairInterior_of_depthSepAt`
-(above), `pairTorque_rot_eq` (above), `isRupert_of_chords_depthSeparated_torque`; the first five
+(above), `pairTorque_rot_eq` (above), `isLocallyRupert_of_chords_depthSeparated_torque`; the first five
 hypotheses are those of `isLocallyRupert_of_chordViewG`. -/
-theorem isRupert_of_chordView_torque (V M : Finset ℝ³) (u : ℝ³) (hu : u ≠ 0) {k : ℕ} [NeZero k]
+theorem isLocallyRupert_of_chordView_torque (V M : Finset ℝ³) (u : ℝ³) (hu : u ≠ 0) {k : ℕ} [NeZero k]
     (x : ZMod k → ℝ³) (hxV : ∀ i, x i ∈ V) (hxM : ∀ i, x i ∉ M) (hk : 3 ≤ k)
     (hcyc : ∀ i j, j ≠ i → j ≠ i + 1 → 0 < det3 (x (i + 1) - x i) (x j - x i) u)
     (hrest : ∀ y ∈ V, y ∉ M → (∀ j, y ≠ x j) → ∀ i, 0 < det3 (x (i + 1) - x i) (y - x i) u)
     {a c : ZMod k} (hds : DepthSepAt x u a c) (hτ : torque3 x u a c ≠ 0)
     (hM : ∀ m ∈ M, ∃ i : ZMod k, ∃ s δ : ℝ, 0 < s ∧ s < 1 ∧ δ ≠ 0 ∧
-      m = x i + s • (x (i + 1) - x i) + δ • u) : IsRupert V := by
+      m = x i + s • (x (i + 1) - x i) + δ • u) : IsLocallyRupert V := by
   classical
   obtain ⟨R, hR, r, hr, hRu⟩ := exists_rotation_to_ez_pos u hu
   have hp : IsCcwPolygon (fun i => proj_xy (R.toEuclideanLin (x i))) := by
@@ -158,7 +158,7 @@ theorem isRupert_of_chordView_torque (V M : Finset ℝ³) (u : ℝ³) (hu : u �
   have hτ' : pairTorque (fun i => proj_xy (R.toEuclideanLin (x i)))
       (fun i => (R.toEuclideanLin (x i)) 2) a c ≠ 0 := by
     rw [pairTorque_rot_eq hR hr hRu x a c hden]; exact hτ
-  exact isRupert_of_chords_depthSeparated_torque V M R hR hr hRu x hxV hxM hp hin hds' hint hτ' hM
+  exact isLocallyRupert_of_chords_depthSeparated_torque V M R hR hr hRu x hxV hxM hp hin hds' hint hτ' hM
 
 end Minimality
 

@@ -84,7 +84,7 @@ private theorem boxL2g_pp (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDo
     (hN4 : ⟪F.N 4, V012 x⟫ < 0)
     (hN7 : LexPos3 ⟪F.N 7, V012 x⟫ ⟪F.N 7, v1p F τ⟫ ⟪F.N 7, v2p F τ⟫)
     (h3 : LPv (V012 x) (v1p F τ) (v2p F τ) (F.N 3)) (h8 : LPv (V012 x) (v1p F τ) (v2p F τ) (F.N 8)) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   obtain ⟨hO, _⟩ := hCR
   have B := base_of_ob1 F hO
   have hinj := Minimality.H24.SAT.inj_of_fac F
@@ -103,7 +103,7 @@ private theorem boxL2g_nn (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDo
     (hN6 : 0 < ⟪F.N 6, V012 x⟫)
     (hN7 : LexPos3 ⟪F.N 7, V012 x⟫ ⟪F.N 7, v1p F τ⟫ ⟪F.N 7, v2p F τ⟫)
     (h3 : LPv (V012 x) (v1p F τ) (v2p F τ) (-F.N 3)) (h8 : LPv (V012 x) (v1p F τ) (v2p F τ) (-F.N 8)) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   have hch := chamber24_of_hole hCR
   obtain ⟨hO, _⟩ := hCR
   have B := base_of_ob1 F hO
@@ -127,7 +127,7 @@ private theorem boxL2g_nn (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDo
     (inj_rim (by decide : Function.Injective (![0, 2, 6, 3, 5] : ZMod 5 → Fin 7)) zz hzinj) o20 o62 hL
 
 private theorem boxL2g_pn (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hR : ¬ IsRupert (univ.image x)) {τ : ℝ} (hτ : 0 < τ)
+    (hR : ¬ IsLocallyRupert (univ.image x)) {τ : ℝ} (hτ : 0 < τ)
     (hN4 : ⟪F.N 4, V012 x⟫ < 0)
     (hN7 : LexPos3 ⟪F.N 7, V012 x⟫ ⟪F.N 7, v1p F τ⟫ ⟪F.N 7, v2p F τ⟫)
     (hτ0 : 0 < ⟪x 4 - x 0, v1p F τ⟫)
@@ -156,7 +156,7 @@ private theorem boxL2g_pn (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDo
   exact lt_asymm this hk.1
 
 private theorem boxL2g_np (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hR : ¬ IsRupert (univ.image x)) {τ : ℝ} (hτ : 0 < τ)
+    (hR : ¬ IsLocallyRupert (univ.image x)) {τ : ℝ} (hτ : 0 < τ)
     (hN4 : ⟪F.N 4, V012 x⟫ < 0) (hN6 : 0 < ⟪F.N 6, V012 x⟫)
     (hN7 : LexPos3 ⟪F.N 7, V012 x⟫ ⟪F.N 7, v1p F τ⟫ ⟪F.N 7, v2p F τ⟫)
     (hτc : Yf x 4 2 < Yf x 3 2 → 0 < ⟪x 3 - x 4, v1p F τ⟫)
@@ -212,7 +212,7 @@ private theorem boxL2g_np (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDo
 /-- `BoxL2` analysis for an arbitrary lex-positive `N7` at the flipped view, giving `h4 < 1` for
 large `τ` (the kill of `N7.V012 = 0` on RH4). -/
 private theorem boxL2g_h4lt (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hR : ¬ IsRupert (univ.image x)) (hN4 : ⟪F.N 4, V012 x⟫ < 0) (hN6 : 0 < ⟪F.N 6, V012 x⟫)
+    (hR : ¬ IsLocallyRupert (univ.image x)) (hN4 : ⟪F.N 4, V012 x⟫ < 0) (hN6 : 0 < ⟪F.N 6, V012 x⟫)
     (h7 : ∀ᶠ τ : ℝ in atTop,
       LexPos3 ⟪F.N 7, V012 x⟫ ⟪F.N 7, v1p F τ⟫ ⟪F.N 7, v2p F τ⟫) : h012 x 4 < 1 := by
   have hCR' := hCR
@@ -241,7 +241,7 @@ private theorem boxL2g_h4lt (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRest
 /-- **Kill of `N7.V012 = 0` on RH4.**  `⟨N7,-N0⟩ > 0` makes `N7` lex-positive at `v1p τ`
 for large `τ`, and the `BoxL2` rims force `h4 < 1`. -/
 private theorem rh4_n7_ne_zero (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hR : ¬ IsRupert (univ.image x)) (hg02 : Gm x 0 2 = 0) (hg12 : Gm x 1 2 = 0)
+    (hR : ¬ IsLocallyRupert (univ.image x)) (hg02 : Gm x 0 2 = 0) (hg12 : Gm x 1 2 = 0)
     (hN4 : ⟪F.N 4, V012 x⟫ < 0) (h4 : h012 x 4 = 1) (h7 : ⟪F.N 7, V012 x⟫ = 0) : False := by
   have hch := chamber24_of_hole hCR
   have hO : OB1 x := hCR.1
@@ -258,7 +258,7 @@ private theorem rh4_n7_ne_zero (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreR
 /-- **Kill of `N3.V012 ≤ 0` on RH4** (with `N7 < 0`, `h3 > 1`): rim `0-2-3-5` at `v1t`
 (`z0 < z2 < z3`; for `N3 = 0` a small `τ`). -/
 private theorem rh4_n3_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hR : ¬ IsRupert (univ.image x)) (hN7 : ⟪F.N 7, V012 x⟫ < 0) (hh3 : 1 < h012 x 3) :
+    (hR : ¬ IsLocallyRupert (univ.image x)) (hN7 : ⟪F.N 7, V012 x⟫ < 0) (hh3 : 1 < h012 x 3) :
     0 < ⟪F.N 3, V012 x⟫ := by
   by_contra h; push Not at h
   apply hR
@@ -290,7 +290,7 @@ private theorem uni0534 {α : Type*} [LinearOrder α] (f : ZMod 5 → α) (h01 :
 /-- **Kill of `N8.V012 < 0` on RH4** (with `N4, N7 < 0`, `N3 > 0`, `h4 = 1 < h3, h5`):
 rims `0-2-3-4` / `0-2-5-3-4` at `v1t τ` for large `τ` (`z0 < z2 < z4 < min(z3, z5)`). -/
 private theorem rh4_n8_nonneg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hR : ¬ IsRupert (univ.image x)) (hN4 : ⟪F.N 4, V012 x⟫ < 0) (hN7 : ⟪F.N 7, V012 x⟫ < 0)
+    (hR : ¬ IsLocallyRupert (univ.image x)) (hN4 : ⟪F.N 4, V012 x⟫ < 0) (hN7 : ⟪F.N 7, V012 x⟫ < 0)
     (hN3 : 0 < ⟪F.N 3, V012 x⟫) (h4 : h012 x 4 = 1) (hh3 : 1 < h012 x 3) (hh5 : 1 < h012 x 5) :
     0 ≤ ⟪F.N 8, V012 x⟫ := by
   by_contra h8; push Not at h8
@@ -336,9 +336,9 @@ def RH4Slice (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
   Yf x 4 0 + Yf x 4 1 = 1 ∧ Gm x 0 2 = 0 ∧ Gm x 1 2 = 0 ∧ ⟪F.N 4, V012 x⟫ < 0 ∧
     ⟪F.N 7, V012 x⟫ < 0 ∧ 0 < ⟪F.N 3, V012 x⟫ ∧ 0 ≤ ⟪F.N 8, V012 x⟫
 
-/-- **Target (1).**  `RH4 → RH4Slice` for a non-Rupert core-rest point. -/
+/-- **Target (1).**  `RH4 → RH4Slice` for a non-locally Rupert core-rest point. -/
 private theorem rh4_slice_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hR : ¬ IsRupert (univ.image x)) (h : RH4 x F) : RH4Slice x F := by
+    (hR : ¬ IsLocallyRupert (univ.image x)) (h : RH4 x F) : RH4Slice x F := by
   obtain ⟨hab, g02, g12, hN4, hN7le⟩ := h
   have hO : OB1 x := hCR.1
   have B := base_of_ob1 F hO
@@ -553,7 +553,7 @@ theorem diff_W (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (i j : Fin 7) :
 /-! ### 7. `BoxL2` at an arbitrary lex view -/
 
 /-- **`BoxL2` at an arbitrary lex view.**  With `N0` lex-negative, `N2`, `N7` lex-positive, `N5`, `N4`
-lex-negative and `z2 < z0`, `z6 < z2`, `z0 < z5 ∨ z3 < z5`: either `IsRupert` or one of the two
+lex-negative and `z2 < z0`, `z6 < z2`, `z0 < z5 ∨ z3 < z5`: either `IsLocallyRupert` or one of the two
 rims `0-2-6-3-4`, `0-2-6-4-3-5` is not unimodal, i.e. the displayed residue. -/
 private theorem boxL2_view (F : S0xFac 9 s0x_S24 x) (hFC : ¬ FacetCellF F) (u v1 v2 : ℝ³) (hu : u ≠ 0)
     (hd : Minimality.det3 u v1 v2 ≠ 0)
@@ -564,7 +564,7 @@ private theorem boxL2_view (F : S0xFac 9 s0x_S24 x) (hFC : ¬ FacetCellF F) (u v
     (fN7 : LexPos3 ⟪F.N 7, u⟫ ⟪F.N 7, v1⟫ ⟪F.N 7, v2⟫)
     (o20 : zl u v1 v2 (x 2) < zl u v1 v2 (x 0)) (o62 : zl u v1 v2 (x 6) < zl u v1 v2 (x 2))
     (hL : zl u v1 v2 (x 0) < zl u v1 v2 (x 5) ∨ zl u v1 v2 (x 3) < zl u v1 v2 (x 5)) :
-    IsRupert (univ.image x) ∨
+    IsLocallyRupert (univ.image x) ∨
     (LPv u v1 v2 (F.N 3) ∧ LPv u v1 v2 (-F.N 8) ∧ zl u v1 v2 (x 4) < zl u v1 v2 (x 0) ∧
       zl u v1 v2 (x 4) < zl u v1 v2 (x 3) ∧ zl u v1 v2 (x 6) < zl u v1 v2 (x 3)) ∨
     (LPv u v1 v2 (-F.N 3) ∧ LPv u v1 v2 (F.N 8) ∧ zl u v1 v2 (x 3) < zl u v1 v2 (x 4) ∧
@@ -641,7 +641,7 @@ or the `m13` / `m28` rims survive (`z4 < z0`, resp. `z4 > z3`, at `V025`). -/
 private theorem rn7_closed_W (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hRN : RN7 x F) (hb7 : 0 < ⟪F.N 7, -F.N 0⟫) (h4W : ⟪F.N 4, V025v x F⟫ < 0)
     (hz62 : 0 < ⟪x 2 - x 6, V025v x F⟫) (hz40 : 0 < ⟪x 4 - x 0, V025v x F⟫)
-    (hz43 : ⟪x 4 - x 3, V025v x F⟫ < 0) : IsRupert (univ.image x) := by
+    (hz43 : ⟪x 4 - x 3, V025v x F⟫ < 0) : IsLocallyRupert (univ.image x) := by
   have hch := chamber24_of_hole hCR
   have hFC := noFC hCR
   have hO : OB1 x := hCR.1
@@ -729,7 +729,7 @@ def RN7m13 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
 def B1LCorner4 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop := RN7m13 x F ∨ RH4Slice x F
 
 theorem b1l_closed4 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hL1b : BoxL1b x F) (hc : ¬ B1LCorner4 x F) : IsRupert (univ.image x) := by
+    (hL1b : BoxL1b x F) (hc : ¬ B1LCorner4 x F) : IsLocallyRupert (univ.image x) := by
   by_contra hR
   have h3 : B1LCorner3 x F := by
     by_contra h

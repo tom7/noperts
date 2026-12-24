@@ -264,25 +264,25 @@ def CrownB (x : Fin 7 → ℝ³) : Prop :=
 /-- Open corner 1: the boundary `k = <N_0345, b'> = 0`. -/
 def C2ResK0 : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), C2Ctx x F s t →
-    ⟪F.N 3, C2E9.bE9 x⟫ = 0 → IsRupert (univ.image x)
+    ⟪F.N 3, C2E9.bE9 x⟫ = 0 → IsLocallyRupert (univ.image x)
 
 /-- Open corner 2: the tie slice at `q = 1`. -/
 def C2ResTieQ1 : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), C2Ctx x F s t →
-    0 < ⟪F.N 3, C2E9.bE9 x⟫ → C2CrownA.Cell2TieRes x → oblX2 x 3 = 1 → IsRupert (univ.image x)
+    0 < ⟪F.N 3, C2E9.bE9 x⟫ → C2CrownA.Cell2TieRes x → oblX2 x 3 = 1 → IsLocallyRupert (univ.image x)
 
 /-- Open corner 3: the tie slice at `q < 1` with `E5Res` false. -/
 def C2ResTieE5 : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), C2Ctx x F s t →
     0 < ⟪F.N 3, C2E9.bE9 x⟫ → C2CrownA.Cell2TieRes x → oblX2 x 3 < 1 → ¬ C2Up025.E5Res x F →
-    IsRupert (univ.image x)
+    IsLocallyRupert (univ.image x)
 
 /-- Open corner 4: crown B, `c > r`, the codim-3 exception `z0 = z1, b = q, z6 = z1`. -/
 def C2ResBEx : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), C2Ctx x F s t →
     0 < ⟪F.N 3, C2E9.bE9 x⟫ → CrownB x → oblX6 x 3 < oblX6 x 4 →
     ⟪x 0, C2E9.bE9 x⟫ = ⟪x 1, C2E9.bE9 x⟫ → oblX2 x 4 = oblX2 x 3 →
-    ⟪x 6, C2E9.bE9 x⟫ = ⟪x 1, C2E9.bE9 x⟫ → IsRupert (univ.image x)
+    ⟪x 6, C2E9.bE9 x⟫ = ⟪x 1, C2E9.bE9 x⟫ → IsLocallyRupert (univ.image x)
 
 /-- Open corner 5: crown B, `c > r`, `z0 > z1`, `y9 < 0`, not the `1b` rows. -/
 def C2ResBY9 : Prop :=
@@ -291,7 +291,7 @@ def C2ResBY9 : Prop :=
     ⟪x 1, C2E9.bE9 x⟫ < ⟪x 0, C2E9.bE9 x⟫ →
     oblX6 x 3 * (1 - oblX2 x 4) - oblX6 x 4 * (1 - oblX2 x 3) < 0 →
     ¬ (oblX2 x 4 < oblX2 x 3 ∧ oblX0 x 4 * (1 - oblX2 x 3) < oblX0 x 3 * (1 - oblX2 x 4)) →
-    IsRupert (univ.image x)
+    IsLocallyRupert (univ.image x)
 
 /-- **The Cell-2 residue**: the five open corners. -/
 def Cell2Residue : Prop := C2ResK0 ∧ C2ResTieQ1 ∧ C2ResTieE5 ∧ C2ResBEx ∧ C2ResBY9
@@ -299,7 +299,7 @@ def Cell2Residue : Prop := C2ResK0 ∧ C2ResTieQ1 ∧ C2ResTieE5 ∧ C2ResBEx �
 /-! ### Assembly -/
 
 private theorem cell2_ctx (hRes : Cell2Residue) {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (C : C2Ctx x F s t) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   obtain ⟨hCR, -, hB, -, -, -, hq, hr, -, -, -⟩ := id C
   obtain ⟨y30, y31, y32⟩ := TailK1aClose.yf_obl F 3
   have hq' : oblX2 x 3 ≤ 1 := by rw [← y31]; exact hq
@@ -360,7 +360,7 @@ theorem cell2_rupert_mod (hRes : Cell2Residue) :
       CoreRestDomain x F s t → ¬ Minimality.T24.Z0.FacetCellF (sym24 F) → BoxL1a x F → BoxR1a x F →
       (LC126Fail x F ∨ LC126Tie x F) → G10DULeafAnte x F →
       (Yf x 3 1 ≤ 1 ∨ 1 < Yf x 5 0) → (Yf x 3 2 ≤ 1 ∨ 1 < Yf x 4 0) →
-      Yf x 3 1 ≤ 1 → 1 < Yf x 3 2 → IsRupert (univ.image x) := by
+      Yf x 3 1 ≤ 1 → 1 < Yf x 3 2 → IsLocallyRupert (univ.image x) := by
   intro x F s t hCR hFC hL hR h126 hd _ h2 hq hr
   have ha : 1 < Yf x 4 0 := h2.resolve_left (not_le.2 hr)
   by_cases hT : gdet x < 0

@@ -296,7 +296,7 @@ private theorem split_core_ep {n k : ℕ} [NeZero k] (hk : 3 ≤ k) (x : Fin n �
 variable {n m : ℕ} {S : Fin m → Finset (Fin n)} {x : Fin n → ℝ³}
 
 /-- **Gen.splitAny_edgePlaneAny.**  A generic split-pair view yields an Edge-Plane view (the rim and
-the nearby view are those of `split_core`).  Hypotheses as in `Gen.splitAny_isRupert`. -/
+the nearby view are those of `split_core`).  Hypotheses as in `Gen.splitAny_isLocallyRupert`. -/
 theorem _root_.Minimality.Gen.splitAny_edgePlaneAny (F : S0xFac m S x) (hx : Function.Injective x)
     (hsep : ∀ i j : Fin n, j ≠ i → ∃ t : Fin m, i ∈ S t ∧ j ∉ S t)
     (h : Gen.SplitAny F) : Gen.EdgePlaneAny x := by

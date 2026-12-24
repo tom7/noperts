@@ -186,7 +186,7 @@ private theorem cell_y2' {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y 
 private theorem eo_core_Y' {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (ht1 : 1 < t)
     (hq1 : 1 < Y 3 1) (hbq : Y 4 1 ≤ Y 3 1) (hLam : LamY Y < 0)
     (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
-    (hnot : ¬ IsRupert ((Finset.univ.image Y).image (emb E))) :
+    (hnot : ¬ IsLocallyRupert ((Finset.univ.image Y).image (emb E))) :
     ((Eᵀ * E) *ᵥ (Y 0 - Y 6)) ⬝ᵥ (Y 4 - Y 0) = 0 ∧
     ((Eᵀ * E) *ᵥ (Y 0 - Y 6)) ⬝ᵥ (Y 5 - Y 0) = 0 := by
   obtain ⟨M0, hM⟩ := Filter.eventually_atTop.mp
@@ -201,7 +201,7 @@ private theorem eo_core_Y' {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts 
     have hσ2 : -(Y 0 - Y 6) ∈ closure (convSet (y2 Y)) :=
       Minimality.CornerEQ.mem_closure_convSet
         (cellSet_subset_convSet (by norm_num) (y2_inj H) y2_mem hq2) (conv_y2 H)
-    exact isRupert_or_pair_eq_zero (by norm_num) (by norm_num) E hE (y1 Y) (y1_inj H) (y2 Y)
+    exact isLocallyRupert_or_pair_eq_zero (by norm_num) (by norm_num) E hE (y1 Y) (y1_inj H) (y2 Y)
       (y2_inj H) _ y1_mem y2_mem hρ1 hρ2 hσ1 hσ2 hnot
   have h1 := pair M0 le_rfl
   have h2 := pair (M0 + 1) (by linarith)

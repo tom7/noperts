@@ -21,6 +21,6 @@ namespace MinimalityExtra
 /-- Proof of `HiddenEndLemma`. -/
 theorem hiddenEndLemma : HiddenEndLemma := by
   intro n x c K J M α β γ δ ω τ hD hαγ hβδ hcert
-  exact Minimality.Split.HEL.hel_rupert x c K J M α β γ δ ω τ hD hαγ hβδ hcert
+  exact (Minimality.Split.HEL.hel_rupert x c K J M α β γ δ ω τ hD hαγ hβδ hcert).isRupert
 
 end MinimalityExtra

@@ -9,8 +9,8 @@ public import Minimality.OffBandDepths
 # Certificate-independent rows of the T2 low half (`OffBandETieLow`)
 
 * `fin_low` (finite check), `low_of_view36`: at `u = x 6 - x 3`, on the four strict depth facts,
-  Rupert or `z4, z5 ≤ z0`.
-* `t2_rows`: Rupert or the Gram rows `A, C, R1, P36, R6` (the OffBandDepths rows), `M4`, `M5`,
+  locally Rupert or `z4, z5 ≤ z0`.
+* `t2_rows`: locally Rupert or the Gram rows `A, C, R1, P36, R6` (the OffBandDepths rows), `M4`, `M5`,
   `D1..D4` (`z4, z5 ≤ z0` at `x 6 - x 3`, `z'4, z'5 ≤ z'0` at `x 2 - x 3`), all as
   `0 ≤ pr (Gm x) _ _` in the frame `frameY x 1 0 2 6`.
 
@@ -43,11 +43,11 @@ private theorem fin_low : ∀ r : Fin 5 → Fin 5, r 0 < r 1 → r 2 < r 4 → r
 private theorem low_of_view36 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : 0 < ⟪F.N 2, x 6 - x 3⟫)
     (h02 : ⟪x 0, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫) (h46 : ⟪x 4, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫)
     (h52 : ⟪x 5, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫) (h06 : ⟪x 0, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫) :
-    IsRupert (univ.image x) ∨
+    IsLocallyRupert (univ.image x) ∨
       (⟪x 4, x 6 - x 3⟫ ≤ ⟪x 0, x 6 - x 3⟫ ∧ ⟪x 5, x 6 - x 3⟫ ≤ ⟪x 0, x 6 - x 3⟫) := by
   set zf : Fin 5 → ℝ := fun i => ⟪x (idx552 i), x 6 - x 3⟫ with hzf
   by_cases hnv : NoViol (rk552 zf)
-  · exact Or.inl (Gen.lexAny_isRupert F (EdgeViewLink.inj_of_fac24 F) (lexAny_view36 F hC hnv))
+  · exact Or.inl (Gen.lexAny_isLocallyRupert F (EdgeViewLink.inj_of_fac24 F) (lexAny_view36 F hC hnv))
   right
   obtain ⟨a, b⟩ := fin_low (rk552 zf) ((rk552_lt_iff zf 0 1).1 h02) ((rk552_lt_iff zf 2 4).1 h46)
     ((rk552_lt_iff zf 3 1).1 h52) ((rk552_lt_iff zf 0 4).1 h06) hnv
@@ -74,7 +74,7 @@ private theorem z_eq23 {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 0)
 private theorem low_mirror {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (hdom : CoreRestDomain x F s t) (hT : Tail x) (hL : 0 ≤ Lam2 x) (hLD : 0 ≤ LamD (Yf x))
     (hg' : gdet (x ∘ pi24) < 0) :
-    IsRupert (univ.image x) ∨
+    IsLocallyRupert (univ.image x) ∨
       (⟪x 5, x 2 - x 3⟫ ≤ ⟪x 0, x 2 - x 3⟫ ∧ ⟪x 4, x 2 - x 3⟫ ≤ ⟪x 0, x 2 - x 3⟫) := by
   have hdet := frameE_det_ne_of_fac F
   rcases mirror_dom' hdom with hR | ⟨G, hGf, hd⟩
@@ -85,16 +85,16 @@ private theorem low_mirror {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t :
   have hg'' : gdet ((x ∘ pi24) ∘ pi24) < 0 := by rw [hcc]; exact hT
   have hT' : Tail (x ∘ pi24) := hg'
   rcases offBand4 hd hT' (by rw [hlam.1]; exact hLD) (by rw [hlam.2]; exact hL) hg'' with hR' | ⟨h02, h46, h52, h06⟩
-  · exact Or.inl (isRupert_of_comp_pi24 hR')
+  · exact Or.inl (isLocallyRupert_of_comp_pi24 hR')
   rcases low_of_view36 G (n2u_pos G hg'') h02 h46 h52 h06 with hR' | hlow
-  · exact Or.inl (isRupert_of_comp_pi24 hR')
+  · exact Or.inl (isLocallyRupert_of_comp_pi24 hR')
   exact Or.inr hlow
 
 /-- **Certificate-independent rows of T2 low.** -/
 theorem t2_rows {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (hdom : CoreRestDomain x F s t) (hT : Tail x) (hL : 0 ≤ Lam2 x) (hLD : 0 ≤ LamD (Yf x))
     (hg' : gdet (x ∘ pi24) < 0) :
-    IsRupert (univ.image x) ∨
+    IsLocallyRupert (univ.image x) ∨
       (let Y := frameY x 1 0 2 6
        let G := Gm x
        -- D1, D2 (view x 6 - x 3), D3, D4 (mirror, view x 2 - x 3)
@@ -105,7 +105,7 @@ theorem t2_rows {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
        -- R1, P36, R6, M5
        (0 ≤ pr G (Y 0 - Y 6) (rho1 Y) ∧ 0 ≤ pr G (Y 3 - Y 6) (rho1 Y) ∧
         0 ≤ pr G (Y 3 - Y 6) (rho4 Y) ∧ 0 ≤ pr G (Y 0 - Y 5) (rho1 Y))) := by
-  by_cases hR : IsRupert (univ.image x)
+  by_cases hR : IsLocallyRupert (univ.image x)
   · exact Or.inl hR
   right
   have C := tailCtx_of hdom hT
@@ -151,7 +151,7 @@ theorem t2_rows {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
   have hM5 := LamZeroRows.r2_ge_of_not_rupert H hw1 C.hq1 hXi hLam hOm1 E hEp hnotE
   rw [hG] at hR1 hP36 hR6 hM5
   have hM5p : 0 ≤ pr (Gm x) (frameY x 1 0 2 6 0 - frameY x 1 0 2 6 5) (rho1 (frameY x 1 0 2 6)) := hM5
-  have hR'' : ¬ IsRupert (univ.image (x ∘ pi24)) := by rw [image_comp_pi24]; exact hR
+  have hR'' : ¬ IsLocallyRupert (univ.image (x ∘ pi24)) := by rw [image_comp_pi24]; exact hR
   have hE' := frameE_det_ne_of_fac G'
   obtain ⟨E', hEp', hG', hnotE'⟩ := gram_of_not_rupert hE' hR''
   have hLD' : 0 ≤ LamD (Yf (x ∘ pi24)) := by rw [(lam_mirror hE).2]; exact hL

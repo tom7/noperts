@@ -8,9 +8,9 @@ public import Minimality.Type24SAT.K24.ParBoxCoord
 /-!
 # Type 24 box corner `R₄'`
 
-`isRupert_parBox`: on `D` a parallelogram with `E ∥ G`, the box corner `ParBox` (`D` a rectangle, `E, G, C, I` all
-perpendicular to it, `X 2 = 0`, `X 6 = |e|²`) is Rupert.  The facet structure gives box coordinates
-(`isRupert_box_of_facets`: frame `e/|e|`, `-N_D/|N_D|`, `g/|g|`; vertex `1` between the planes `026` and `H`), and
+`isLocallyRupert_parBox`: on `D` a parallelogram with `E ∥ G`, the box corner `ParBox` (`D` a rectangle, `E, G, C, I` all
+perpendicular to it, `X 2 = 0`, `X 6 = |e|²`) is locally Rupert.  The facet structure gives box coordinates
+(`isLocallyRupert_box_of_facets`: frame `e/|e|`, `-N_D/|N_D|`, `g/|g|`; vertex `1` between the planes `026` and `H`), and
 `box_rupert` (`ParBoxCoord`) closes it by one fixed lexicographic motion per case.
 -/
 
@@ -26,10 +26,10 @@ variable {x : Fin 7 → ℝ³}
 
 /-- The box corner from the facet structure: `D` a rectangle, `E, G, C, I` perpendicular to it, `X 2 = 0`,
 `X 6 = |e|²`, in the frame `e/|e|`, `-N_D/|N_D|`, `g/|g|` (either orientation). -/
-theorem isRupert_box_of_facets (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
+theorem isLocallyRupert_box_of_facets (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
     (hE : ⟪F.N 4, x 2 - x 3⟫ = 0) (hw : ⟪x 5 - x 0, x 2 - x 3⟫ = 0) (hs : ⟪x 5 - x 0, x 6 - x 0⟫ = 0)
     (h2 : ⟪x 2 - x 0, x 4 - x 0⟫ = 0) (h6 : ⟪x 6 - x 0, x 4 - x 0⟫ = ⟪x 4 - x 0, x 4 - x 0⟫) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   obtain ⟨heg, hen, hng, -, -⟩ := rect_frame F hP hE hw hs
   have IS := F.inner_sub
   have hx := Minimality.H24.SAT.inj_of_fac F
@@ -177,17 +177,17 @@ open Minimality Minimality.H21 Minimality.T24.SAT
 
 /-- **The box corner `R₄'`** of the parallel-pair stratum: `05 ⊥ 23`, `05 ⊥ 06`, `h = ⟪x 6 - x 0, x 2 - x 3⟫ ≥ 0`,
 `X 2 = 0`, `X 6 = |e|²` and `T ≤ 0` (`e = x 4 - x 0`, `X i = ⟪x i - x 0, e⟫`, `T = ⟪x 3 - x 6, x 2 - x 0⟫`).
-(`h ≥ 0` and `T ≤ 0` are not used by `isRupert_parBox`.) -/
+(`h ≥ 0` and `T ≤ 0` are not used by `isLocallyRupert_parBox`.) -/
 def ParBox (x : Fin 7 → ℝ³) : Prop :=
   ⟪x 5 - x 0, x 2 - x 3⟫ = 0 ∧ ⟪x 5 - x 0, x 6 - x 0⟫ = 0 ∧ 0 ≤ ⟪x 6 - x 0, x 2 - x 3⟫ ∧
     ⟪x 2 - x 0, x 4 - x 0⟫ = 0 ∧ ⟪x 6 - x 0, x 4 - x 0⟫ = ⟪x 4 - x 0, x 4 - x 0⟫ ∧
     ⟪x 3 - x 6, x 2 - x 0⟫ ≤ 0
 
-/-- **The box corner `R₄'` is Rupert** (the last piece of the parallel-pair stratum): `D` a parallelogram with
+/-- **The box corner `R₄'` is locally Rupert** (the last piece of the parallel-pair stratum): `D` a parallelogram with
 `E ∥ G` (`⟪N_E, x 2 - x 3⟫ = 0`) inside `ParBox`.  Recipes I, IV, III, L at the edge view along `e`. -/
-theorem isRupert_parBox {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
-    (hE : ⟪F.N 4, x 2 - x 3⟫ = 0) (hB : ParBox x) : IsRupert (Finset.univ.image x) := by
+theorem isLocallyRupert_parBox {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
+    (hE : ⟪F.N 4, x 2 - x 3⟫ = 0) (hB : ParBox x) : IsLocallyRupert (Finset.univ.image x) := by
   obtain ⟨hw, hs, -, h2, h6, -⟩ := hB
-  exact isRupert_box_of_facets F hP hE hw hs h2 h6
+  exact isLocallyRupert_box_of_facets F hP hE hw hs h2 h6
 
 end Minimality.T24.Par

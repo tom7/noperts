@@ -315,14 +315,14 @@ theorem pstar_ge_of_not_rupert {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Fa
     (hLam : 0 ≤ (Matrix.of ![Y 5 - Y 0, Y 4 - Y 0, ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1]]).det)
     (hOm1 : 0 < (Matrix.of ![Y 3 - Y 5, Y 1 - Y 5, ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1]]).det)
     (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
-    (hnot : ¬ IsRupert ((Finset.univ.image Y).image (emb E))) :
+    (hnot : ¬ IsLocallyRupert ((Finset.univ.image Y).image (emb E))) :
     0 ≤ ((Eᵀ * E) *ᵥ (Y 0 - Y 6)) ⬝ᵥ ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1] := by
   let y : ZMod 4 → Fin 3 → ℝ := ![Y 0, Y 5, Y 3, Y 6]
   obtain ⟨hy_inj, hyY, ⟨_, hq₀⟩, hρ_mem⟩ := rho1_mem_closure_cellSet_ge H hw hq1 hXi hLam hOm1
   have hσ_mem := Minimality.PStarPivot.sigma06_mem_closure_convSet H rfl rfl rfl rfl hy_inj hyY hq₀
   by_contra hlt
   push Not at hlt
-  exact hnot (isRupert_of_conv_pair_closure (by norm_num : 3 ≤ 4) E hE y hy_inj
+  exact hnot (isLocallyRupert_of_conv_pair_closure (by norm_num : 3 ≤ 4) E hE y hy_inj
     (Finset.univ.image Y) hyY hρ_mem hσ_mem hlt)
 
 theorem r2_ge_of_not_rupert {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
@@ -331,13 +331,13 @@ theorem r2_ge_of_not_rupert {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts
     (hLam : 0 ≤ (Matrix.of ![Y 5 - Y 0, Y 4 - Y 0, ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1]]).det)
     (hOm1 : 0 < (Matrix.of ![Y 3 - Y 5, Y 1 - Y 5, ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1]]).det)
     (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
-    (hnot : ¬ IsRupert ((Finset.univ.image Y).image (emb E))) :
+    (hnot : ¬ IsLocallyRupert ((Finset.univ.image Y).image (emb E))) :
     0 ≤ ((Eᵀ * E) *ᵥ (Y 0 - Y 5)) ⬝ᵥ ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1] := by
   obtain ⟨hy_inj, _, ⟨q₀, hq₀⟩, hρ_mem⟩ := rho1_mem_closure_cellSet_ge H hw hq1 hXi hLam hOm1
   have hσ_mem := sigma05_mem_closure_convSet H hy_inj hq₀
   by_contra hlt
   push Not at hlt
-  exact hnot (isRupert_of_conv_pair_closure (by norm_num : 3 ≤ 4) E hE (y0536 Y)
+  exact hnot (isLocallyRupert_of_conv_pair_closure (by norm_num : 3 ≤ 4) E hE (y0536 Y)
     hy_inj (Finset.univ.image Y) hy_mem_image hρ_mem hσ_mem hlt)
 
 theorem pstar36_ge_of_not_rupert {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
@@ -346,14 +346,14 @@ theorem pstar36_ge_of_not_rupert {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : 
     (hLam : 0 ≤ (Matrix.of ![Y 5 - Y 0, Y 4 - Y 0, ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1]]).det)
     (hOm1 : 0 < (Matrix.of ![Y 3 - Y 5, Y 1 - Y 5, ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1]]).det)
     (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
-    (hnot : ¬ IsRupert ((Finset.univ.image Y).image (emb E))) :
+    (hnot : ¬ IsLocallyRupert ((Finset.univ.image Y).image (emb E))) :
     0 ≤ ((Eᵀ * E) *ᵥ (Y 3 - Y 6)) ⬝ᵥ ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1] := by
   let y : ZMod 4 → Fin 3 → ℝ := ![Y 0, Y 5, Y 3, Y 6]
   obtain ⟨hy_inj, hyY, ⟨_, hq₀⟩, hρ_mem⟩ := rho1_mem_closure_cellSet_ge H hw hq1 hXi hLam hOm1
   have hσ_mem := Minimality.PStarPivot36.sigma36_mem_closure_convSet H rfl rfl rfl rfl hy_inj hyY hq₀
   by_contra hlt
   push Not at hlt
-  exact hnot (isRupert_of_conv_pair_closure (by norm_num : 3 ≤ 4) E hE y hy_inj
+  exact hnot (isLocallyRupert_of_conv_pair_closure (by norm_num : 3 ≤ 4) E hE y hy_inj
     (Finset.univ.image Y) hyY hρ_mem hσ_mem hlt)
 
 noncomputable def YH176 : Fin 7 → Fin 3 → ℝ :=

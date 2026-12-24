@@ -13,10 +13,10 @@ The obtuse remainder of `T056`:
   `b56 = x 6 - x 5` and `b* = x 6 - P` (`P = x 0 + α₂ (x 5 - x 0) + β₂ (x 6 - x 0) = x 2 - γ₂ u`).
 * `isRupert_T056_view56p` (`T1A`: `b = x 6 - x 5`, `d1 = u`, `d2 = 0`, rims `![0, 4, 3, 2]` / `![0, 4, 3, 2, 1]`).
 * `isRupert_T056_view56m` (`T1B`: `b = x 6 - x 5`, `d1 = -u`, `d2 = 0`, rims `![0, 4, 3, 2]` / `![0, 4, 3, 2, 1]`).
-* `isRupert_T056_bStar_gt` (`β₂ > 1`: `b*`, `d1 = -u`, `d2 = -(x 5 - x 0)`, triangle rim `![2, 5, 3]` via `silL_of_cell` + `s0x_sil_isLocallyRupert_lex`).
-* `isRupert_T056_bStar_lt` (`β₂ < 1`: `b*`, `d1 = -u`, `d2 = x 5 - x 0`, rims `![0, 4, 3, 2]` / `![0, 4, 3, 2, 1]`).
-* `isRupert_T056_bStar_eq1` (`β₂ = 1`: `b*`, `d1 = x 6 - x 0`, `d2 = -u`, rim `![0, 2, 3, 4]`).
-* `isRupert_T056_obtuse`: combined dispatcher over `T1A`, `T1B`, and `β₂ < 1 / = 1 / > 1`.
+* `isLocallyRupert_T056_bStar_gt` (`β₂ > 1`: `b*`, `d1 = -u`, `d2 = -(x 5 - x 0)`, triangle rim `![2, 5, 3]` via `silL_of_cell` + `s0x_sil_isLocallyRupert_lex`).
+* `isLocallyRupert_T056_bStar_lt` (`β₂ < 1`: `b*`, `d1 = -u`, `d2 = x 5 - x 0`, rims `![0, 4, 3, 2]` / `![0, 4, 3, 2, 1]`).
+* `isLocallyRupert_T056_bStar_eq1` (`β₂ = 1`: `b*`, `d1 = x 6 - x 0`, `d2 = -u`, rim `![0, 2, 3, 4]`).
+* `isLocallyRupert_T056_obtuse`: combined dispatcher over `T1A`, `T1B`, and `β₂ < 1 / = 1 / > 1`.
 -/
 
 namespace Minimality.T056Obtuse
@@ -123,18 +123,18 @@ private lemma bStar_H_e5 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
 
 /-! ## Route T2' (`β₂ > 1`): triangle rim `![2, 5, 3]` -/
 
-/-- **`isRupert_T056_bStar_gt`**: for `β₂ > 1`, `b* = x 6 - P` with tilt `-(x 5 - x 0)`
+/-- **`isLocallyRupert_T056_bStar_gt`**: for `β₂ > 1`, `b* = x 6 - P` with tilt `-(x 5 - x 0)`
 closes via the triangle rim `![2, 5, 3]` (`U = {0,1,2,3,4,5,7,8}`, `Dn = {6}`) directly from
 `F`, `E1..E3`, and the middle `u`-signs (`⟪F.N 5, u⟫ < 0`, `⟪F.N 6, u⟫ = ⟪F.N 7, u⟫ = 0`,
 `0 < ⟪F.N 8, u⟫`). -/
-private theorem isRupert_T056_bStar_gt {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+private theorem isLocallyRupert_T056_bStar_gt {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     {al2 be2 ga2 : ℝ} {P : ℝ³}
     (hal2 : 0 < al2) (hbe2 : 1 < be2) (hga2_neg : ga2 < 0) (hga2_gt : -1 < ga2)
     (hP1 : P = x 0 + al2 • (x 5 - x 0) + be2 • (x 6 - x 0))
     (hP2 : P = x 2 - ga2 • (x 3 - x 2))
     (huF : ⟪F.N 5, x 3 - x 2⟫ < 0) (huG : ⟪F.N 6, x 3 - x 2⟫ = 0)
     (huH : ⟪F.N 7, x 3 - x 2⟫ = 0) (huI : 0 < ⟪F.N 8, x 3 - x 2⟫) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   have hx := EdgeViewLink.inj_of_fac24 F
   let b : ℝ³ := x 6 - P
   let d1 : ℝ³ := x 3 - x 2
@@ -201,13 +201,13 @@ private theorem isRupert_T056_bStar_gt {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S
   have hR : RobUni (fun i : ZMod 3 => ⟪x (c253 i), b + ε • d1 + ε ^ 2 • d2⟫) := by
     intro B b' c' d' hb' hbc' hcd' hd'
     omega
-  exact (s0x_sil_isLocallyRupert_lex (by norm_num : 3 ≤ 3) hx inj_c253 hne D hR).isRupert
+  exact s0x_sil_isLocallyRupert_lex (by norm_num : 3 ≤ 3) hx inj_c253 hne D hR
 
 /-! ## Route T2' (`β₂ < 1`): rims `![0, 4, 3, 2]` / `![0, 4, 3, 2, 1]` -/
 
-/-- **`isRupert_T056_bStar_lt`**: for `0 < β₂ < 1`, `b* = x 6 - P` with tilt `d1 = -u`,
+/-- **`isLocallyRupert_T056_bStar_lt`**: for `0 < β₂ < 1`, `b* = x 6 - P` with tilt `d1 = -u`,
 `d2 = x 5 - x 0`. Derives `B, C, D, E, F, G, H, I` signs from `F` + `E1..E3` and dispatches `A`. -/
-private theorem isRupert_T056_bStar_lt {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+private theorem isLocallyRupert_T056_bStar_lt {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     {al2 be2 ga2 : ℝ} {P : ℝ³}
     (hal2 : 0 < al2) (hbe2_lt : be2 < 1) (hga2_neg : ga2 < 0) (hga2_gt : -1 < ga2)
     (hP1 : P = x 0 + al2 • (x 5 - x 0) + be2 • (x 6 - x 0))
@@ -218,7 +218,7 @@ private theorem isRupert_T056_bStar_lt {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S
       (⟪x (c0432 i), x 6 - P⟫, ⟪x (c0432 i), -(x 3 - x 2)⟫, ⟪x (c0432 i), x 5 - x 0⟫)))
     (hR5 : RobUniLex (fun i : ZMod 5 =>
       (⟪x (c04321 i), x 6 - P⟫, ⟪x (c04321 i), -(x 3 - x 2)⟫, ⟪x (c04321 i), x 5 - x 0⟫))) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   have hx := EdgeViewLink.inj_of_fac24 F
   let b : ℝ³ := x 6 - P
   let d1 : ℝ³ := -(x 3 - x 2)
@@ -263,7 +263,7 @@ private theorem isRupert_T056_bStar_lt {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S
     exact neg_ne_zero.mpr (F.neg 0 3 (by decide)).ne
   by_cases hA_pos : LexPos3 ⟪F.N 0, b⟫ ⟪F.N 0, d1⟫ ⟪F.N 0, d2⟫
   · have hcyc : S0xCycUD s0x_S24 c0432 {0, 1, 4, 5, 7, 8} {2, 3, 6} := by decide
-    refine LexCell.isRupert_of_lexCell (k := 4) (by norm_num) F hx inj_c0432 hcyc b d1 d2 ?_ ?_ hR4
+    refine LexCell.isLocallyRupert_of_lexCell (k := 4) (by norm_num) F hx inj_c0432 hcyc b d1 d2 ?_ ?_ hR4
     · intro t ht
       have ht' : t = 0 ∨ t ∈ ({1, 4, 5, 7, 8} : Finset (Fin 9)) := by
         simpa [Finset.mem_insert] using ht
@@ -280,7 +280,7 @@ private theorem isRupert_T056_bStar_lt {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S
         · exact absurd (Or.inr ⟨h, Or.inl h1⟩) hA_pos
       · exact absurd (Or.inl h) hA_pos
     have hcyc : S0xCycUD s0x_S24 c04321 {1, 4, 5, 7, 8} {0, 2, 3, 6} := by decide
-    refine LexCell.isRupert_of_lexCell (k := 5) (by norm_num) F hx inj_c04321 hcyc b d1 d2 ?_ ?_ hR5
+    refine LexCell.isLocallyRupert_of_lexCell (k := 5) (by norm_num) F hx inj_c04321 hcyc b d1 d2 ?_ ?_ hR5
     · exact hU_base
     · intro t ht
       have ht' : t = 0 ∨ t ∈ ({2, 3, 6} : Finset (Fin 9)) := by
@@ -291,9 +291,9 @@ private theorem isRupert_T056_bStar_lt {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S
 
 /-! ## Route T2' (`β₂ = 1`): `(b*, +e6, -u)`, rim `![0, 2, 3, 4]` -/
 
-/-- **`isRupert_T056_bStar_eq1`**: boundary `β₂ = 1`, using `(b*, x 6 - x 0, -(x 3 - x 2))`
+/-- **`isLocallyRupert_T056_bStar_eq1`**: boundary `β₂ = 1`, using `(b*, x 6 - x 0, -(x 3 - x 2))`
 with rim `![0, 2, 3, 4]` (`U = {0, 1, 4, 5, 7, 8}`, `Dn = {2, 3, 6}`). -/
-private theorem isRupert_T056_bStar_eq1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+private theorem isLocallyRupert_T056_bStar_eq1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     {al2 ga2 : ℝ} {P : ℝ³}
     (hal2 : 0 < al2) (hga2_neg : ga2 < 0) (hga2_gt : -1 < ga2)
     (hP1 : P = x 0 + al2 • (x 5 - x 0) + (1 : ℝ) • (x 6 - x 0))
@@ -302,7 +302,7 @@ private theorem isRupert_T056_bStar_eq1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_
     (huH : ⟪F.N 7, x 3 - x 2⟫ = 0) (huI : 0 < ⟪F.N 8, x 3 - x 2⟫)
     (hR4 : RobUniLex (fun i : ZMod 4 =>
       (⟪x (c0234 i), x 6 - P⟫, ⟪x (c0234 i), x 6 - x 0⟫, ⟪x (c0234 i), -(x 3 - x 2)⟫))) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   have hx := EdgeViewLink.inj_of_fac24 F
   let b : ℝ³ := x 6 - P
   let d1 : ℝ³ := x 6 - x 0
@@ -331,7 +331,7 @@ private theorem isRupert_T056_bStar_eq1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_
   let U0 : Finset (Fin 9) := {0, 1, 4, 5, 7, 8}
   let Dn0 : Finset (Fin 9) := {2, 3, 6}
   have hcyc : S0xCycUD s0x_S24 c0234 U0 Dn0 := by decide
-  refine LexCell.isRupert_of_lexCell (k := 4) (by norm_num) F hx inj_c0234 hcyc b d1 d2 ?_ ?_ hR4
+  refine LexCell.isLocallyRupert_of_lexCell (k := 4) (by norm_num) F hx inj_c0234 hcyc b d1 d2 ?_ ?_ hR4
   · intro t ht
     have ht' : t = 0 ∨ t = 1 ∨ t = 4 ∨ t = 5 ∨ t = 7 ∨ t = 8 := by
       simp only [U0, Finset.mem_insert, Finset.mem_singleton] at ht; exact ht
@@ -352,9 +352,9 @@ private theorem isRupert_T056_bStar_eq1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_
 
 /-! ## Combined T056 obtuse dispatcher -/
 
-/-- **`isRupert_T056_obtuse`**: closes the obtuse remainder of `T056` by dispatching
+/-- **`isLocallyRupert_T056_obtuse`**: closes the obtuse remainder of `T056` by dispatching
 to `T1A` (`56 + u`), `T1B` (`56 - u`), or `T2'` (`β₂ < 1 / = 1 / > 1`). -/
-theorem isRupert_T056_obtuse {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+theorem isLocallyRupert_T056_obtuse {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     {al2 be2 ga2 : ℝ} {P : ℝ³}
     (hal2 : 0 < al2) (hga2_neg : ga2 < 0) (hga2_gt : -1 < ga2)
     (hP1 : P = x 0 + al2 • (x 5 - x 0) + be2 • (x 6 - x 0))
@@ -367,12 +367,12 @@ theorem isRupert_T056_obtuse {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
       (⟪x (c04321 i), x 6 - P⟫, ⟪x (c04321 i), -(x 3 - x 2)⟫, ⟪x (c04321 i), x 5 - x 0⟫)))
     (hR_bStar_eq1 : be2 = 1 → RobUniLex (fun i : ZMod 4 =>
       (⟪x (c0234 i), x 6 - P⟫, ⟪x (c0234 i), x 6 - x 0⟫, ⟪x (c0234 i), -(x 3 - x 2)⟫))) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   rcases lt_trichotomy be2 1 with hlt | rfl | hgt
-  · exact isRupert_T056_bStar_lt F hal2 hlt hga2_neg hga2_gt hP1 hP2 huF huG huH huI
+  · exact isLocallyRupert_T056_bStar_lt F hal2 hlt hga2_neg hga2_gt hP1 hP2 huF huG huH huI
       (hR_bStar_lt4 hlt) (hR_bStar_lt5 hlt)
-  · exact isRupert_T056_bStar_eq1 F hal2 hga2_neg hga2_gt hP1 hP2 huF huG huH huI
+  · exact isLocallyRupert_T056_bStar_eq1 F hal2 hga2_neg hga2_gt hP1 hP2 huF huG huH huI
       (hR_bStar_eq1 rfl)
-  · exact isRupert_T056_bStar_gt F hal2 hgt hga2_neg hga2_gt hP1 hP2 huF huG huH huI
+  · exact isLocallyRupert_T056_bStar_gt F hal2 hgt hga2_neg hga2_gt hP1 hP2 huF huG huH huI
 
 end Minimality.T056Obtuse

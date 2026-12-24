@@ -47,17 +47,17 @@ def MidT056 (x : Fin 7 → ℝ³) : Prop :=
 def MidAcute (x : Fin 7 → ℝ³) : Prop :=
   ⟪x 2 - x 5, x 5 - x 0⟫ < 0 ∨ ⟪x 2 - x 6, x 6 - x 0⟫ < 0
 
-/-! ### Named open Props (each: a middle shape with the stated special position is Rupert) -/
+/-! ### Named open Props (each: a middle shape with the stated special position is locally Rupert) -/
 
 /-- The seam `g = 0`: facet E is edge-on at `u = x3 - x2`. -/
 def MidG0Open : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-  MidShape x F s t → gdet x = 0 → IsRupert (univ.image x)
+  MidShape x F s t → gdet x = 0 → IsLocallyRupert (univ.image x)
 
 /-- `T056` with both angles `x0-x5-x2`, `x0-x6-x2` non-acute.
 `midT056ObtuseOpen` proves it; the F-level form is
-`(F) (hs ht hx3) (hB : <N1,x3-x2> < 0) (hE : 0 < <N4,x3-x2>) (hT5 hT6) (hL : not acute) : IsRupert`. -/
+`(F) (hs ht hx3) (hB : <N1,x3-x2> < 0) (hE : 0 < <N4,x3-x2>) (hT5 hT6) (hL : not acute) : IsLocallyRupert`. -/
 def MidT056ObtuseOpen : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-  MidShape x F s t → 0 < gdet x → MidT056 x → ¬ MidAcute x → IsRupert (univ.image x)
+  MidShape x F s t → 0 < gdet x → MidT056 x → ¬ MidAcute x → IsLocallyRupert (univ.image x)
 
 /-! ### Facet-sign wiring -/
 

@@ -20,10 +20,10 @@ free (`Split.FreeAt`).  This is the common target of every SplitRows / Edge-Plan
 def FreeAny {n : ℕ} (x : Fin n → ℝ³) : Prop :=
   ∃ w : ℝ³, w ≠ 0 ∧ Split.FreeAt (univ.image x) w
 
-theorem freeAny_isRupert {n : ℕ} {x : Fin n → ℝ³} (h : FreeAny x) :
-    IsRupert (univ.image x) := by
+theorem freeAny_isLocallyRupert {n : ℕ} {x : Fin n → ℝ³} (h : FreeAny x) :
+    IsLocallyRupert (univ.image x) := by
   obtain ⟨w, hw, hf⟩ := h
-  exact (FreeAt.isLocallyRupert hw hf).isRupert
+  exact FreeAt.isLocallyRupert hw hf
 
 /-- Every generic Edge-Plane view is a free view. -/
 theorem freeAny_of_edgePlaneAny {n : ℕ} {x : Fin n → ℝ³} (h : EdgePlaneAny x) : FreeAny x := by
@@ -34,7 +34,7 @@ theorem freeAny_of_edgePlaneAny {n : ℕ} {x : Fin n → ℝ³} (h : EdgePlaneAn
   exact ⟨w, hw, freeAt_of_edgePlane hk x w lab hinj hrim hhid a s α μ hD hrows⟩
 
 /-- Every generic split-pair view is a free view (via `splitAny_edgePlaneAny`; same hypotheses as
-`splitAny_isRupert`). -/
+`splitAny_isLocallyRupert`). -/
 theorem freeAny_of_splitAny {m n : ℕ} {S : Fin m → Finset (Fin n)} {x : Fin n → ℝ³}
     (F : S0xFac m S x) (hx : Function.Injective x)
     (hsep : ∀ i j : Fin n, j ≠ i → ∃ t : Fin m, i ∈ S t ∧ j ∉ S t)

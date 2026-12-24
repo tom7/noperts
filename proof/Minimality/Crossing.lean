@@ -118,13 +118,13 @@ theorem hasInwardMotion_of_crossing (V W : Finset ℝ³) (hWV : W ⊆ V) (N : �
   rwa [← Finset.image_image] at this
 
 /-- `hasInwardMotion_of_crossing`, as a passage. -/
-theorem isRupert_of_crossing (V W : Finset ℝ³) (hWV : W ⊆ V) (N : ℝ³) (c : ℝ)
+theorem isLocallyRupert_of_crossing (V W : Finset ℝ³) (hWV : W ⊆ V) (N : ℝ³) (c : ℝ)
     (hWN : ∀ w ∈ W, ⟪N, w⟫ = c) {a b d : ℝ³} (ha : a ∈ W) (hb : b ∈ W) (hd : d ∈ W)
     (hind : AffineIndependent ℝ ![a, b, d]) (u₀ : ℝ³) (hu₀ : ⟪N, u₀⟫ ≠ 0)
     (hcross : ∀ v ∈ V, v ∉ W → ∃ t : ℝ, ∃ μ : ℝ³ → ℝ, (∀ w ∈ W, 0 < μ w) ∧
       ∑ w ∈ W, μ w = 1 ∧ v + t • u₀ = ∑ w ∈ W, μ w • w) :
-    IsRupert V :=
-  (hasInwardMotion_of_crossing V W hWV N c hWN ha hb hd hind u₀ hu₀ hcross).isRupert
+    IsLocallyRupert V :=
+  (hasInwardMotion_of_crossing V W hWV N c hWN ha hb hd hind u₀ hu₀ hcross).isLocallyRupert
 
 /-- **Corollary 5.3 (pyramids).** If all points of `V` but one are coplanar
 (and `conv V` is solid), `V` is Rupert. -/

@@ -14,10 +14,10 @@ Fix a direction `ρ` (shape coordinates) and finitely many "row vectors" `a i`. 
 the `a i`, then for every metric `Eᵀ E` some row is negative (otherwise `-ρᵀ G ρ ≥ 0`).
 
 * `exists_row_neg_of_neg_mem_cone`: the metric-free linear core.
-* `PPRow`: the data of one row of Lemma N (`isRupert_of_conv_pair_closure`), with `ρ` a point of
+* `PPRow`: the data of one row of Lemma N (`isLocallyRupert_of_conv_pair_closure`), with `ρ` a point of
   the closure of a cell and `a` a point of the closure of the cone `convSet` of its rim, or the
   other way round.
-* `isRupert_of_star`: if every row is a `PPRow`, `E Y` is Rupert.
+* `isRupert_of_star`: if every row is a `PPRow`, `E Y` is locally Rupert.
 * `isRupert_of_star_three`: the three-vector form.
 * `isRupert_of_star_leaf`: the leaf form, where further vectors are depth differences
   `y p - y q` of a robust vertex leaf at `ρ` (`isRupert_of_rimCell_vertex_robust`).
@@ -59,13 +59,13 @@ theorem row_sum {ι : Type*} (G : Matrix (Fin 3) (Fin 3) ℝ) (s : Finset ι)
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [Matrix.mulVec_smul, smul_dotProduct, smul_eq_mul]
 
-/-- A `PPRow` with negative pairing gives a Rupert pair. -/
-theorem isRupert_of_PPRow (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
+/-- A `PPRow` with negative pairing gives a locally Rupert pair. -/
+theorem isLocallyRupert_of_PPRow (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
     (Y : Finset (Fin 3 → ℝ)) {ρ a : Fin 3 → ℝ} (h : PPRow Y ρ a)
-    (hneg : ((Eᵀ * E) *ᵥ a) ⬝ᵥ ρ < 0) : IsRupert (Y.image (emb E)) := by
+    (hneg : ((Eᵀ * E) *ᵥ a) ⬝ᵥ ρ < 0) : IsLocallyRupert (Y.image (emb E)) := by
   obtain ⟨k, hne, hk, y, hy, hyY, h | h⟩ := h
-  · exact isRupert_of_conv_pair_closure hk E hE y hy Y hyY h.1 h.2 hneg
-  · refine isRupert_of_conv_pair_closure hk E hE y hy Y hyY h.1 h.2 ?_
+  · exact isLocallyRupert_of_conv_pair_closure hk E hE y hy Y hyY h.1 h.2 hneg
+  · refine isLocallyRupert_of_conv_pair_closure hk E hE y hy Y hyY h.1 h.2 ?_
     rw [pairing_symm _ (by simp [Matrix.transpose_mul]) ] ; exact hneg
 
 end Minimality.RimCell

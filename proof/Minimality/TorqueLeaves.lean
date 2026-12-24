@@ -14,7 +14,7 @@ open Filter Topology
 
 /-! # Torque forms of the face-circle leaf, Leaf A and Leaf B
 
-`isRupert_of_chordView_torque` (CaseC18Step4) with `M = ∅`: the no-HDN hypothesis `NoHDNRim` is
+`isLocallyRupert_of_chordView_torque` (CaseC18Step4) with `M = ∅`: the no-HDN hypothesis `NoHDNRim` is
 replaced by `pairTorque ≠ 0` of the single depth-separated pair, which is `⟪W, u⟫ ≠ 0` for
 `W = ⟪V,E⟫ E - |E|² V` (`E` the pair edge, `V` the far corner from its start). -/
 
@@ -92,14 +92,14 @@ private theorem inner_edge_ne_of_depthSepAt {k : ℕ} [NeZero k] (hk : 3 ≤ k) 
 
 /-- **Theorem 8.10 at a rim view, torque form** (`M = ∅`): a depth-separated pair whose torque
 vector `W` is not orthogonal to `u`; no horizontal-double-normal hypothesis. -/
-theorem isRupert_of_rimView_depthSeparated_torque (V : Finset ℝ³) (u : ℝ³) (hu : u ≠ 0)
+theorem isLocallyRupert_of_rimView_depthSeparated_torque (V : Finset ℝ³) (u : ℝ³) (hu : u ≠ 0)
     {k : ℕ} [NeZero k] (hk : 3 ≤ k) (p : ZMod k → ℝ³) (hpV : ∀ i, p i ∈ V)
     (hcyc : ∀ i j, j ≠ i → j ≠ i + 1 → 0 < det3 (p (i + 1) - p i) (p j - p i) u)
     (hrest : ∀ v ∈ V, (∀ j, v ≠ p j) → ∀ i, 0 < det3 (p (i + 1) - p i) (v - p i) u)
     {a c : ZMod k} (hds : DepthSepAt p u a c)
-    (hW : ⟪Wv (p (a + 1) - p a) (p c - p a), u⟫ ≠ 0) : IsRupert V := by
+    (hW : ⟪Wv (p (a + 1) - p a) (p c - p a), u⟫ ≠ 0) : IsLocallyRupert V := by
   have hden := inner_edge_ne_of_depthSepAt hk hds
-  refine isRupert_of_chordView_torque V ∅ u hu p hpV (fun i => Finset.notMem_empty _) hk hcyc
+  refine isLocallyRupert_of_chordView_torque V ∅ u hu p hpV (fun i => Finset.notMem_empty _) hk hcyc
     (fun y hy _ hyp i => hrest y hy hyp i) hds ?_ (fun m hm => absurd hm (Finset.notMem_empty _))
   intro h0
   apply hW

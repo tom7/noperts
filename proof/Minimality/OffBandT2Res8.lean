@@ -489,9 +489,9 @@ are contradictory. -/
 theorem x0_close (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ)
     (hdom : CoreRestDomain x F s t) (hT : Tail x) (hg' : gdet (x ∘ pi24) < 0)
     (hσ : sigma542 F = 0) (h02 : ⟪x 0, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫)
-    (hτ0 : OffBandT2Wire.tauB (frameY x 1 0 2 6) s t = 0) (hNR : ¬ IsRupert (univ.image x))
+    (hτ0 : OffBandT2Wire.tauB (frameY x 1 0 2 6) s t = 0) (hNR : ¬ IsLocallyRupert (univ.image x))
     (hP : X0Pins x) (hNz : ¬ NzY (frameY x 1 0 2 6) < 0) : False :=
-  hNR (T24.EM.isRupert_of_lexAny F (x0_lexAny hdom hT hg' hσ h02 hτ0 hP (not_lt.1 hNz)))
+  hNR (T24.EM.isLocallyRupert_of_lexAny F (x0_lexAny hdom hT hg' hσ h02 hτ0 hP (not_lt.1 hNz)))
 
 /-- **x0_close'**: with `¬ Q45HalfPred`, only branch 1 with `N_z < 0` is left. -/
 private theorem x0_close' (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ)
@@ -501,7 +501,7 @@ private theorem x0_close' (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : 
         (⟪x 5, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫ ∧ ⟪x 6, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫) ∨
         (⟪x 2, x 6 - x 3⟫ = ⟪x 6, x 6 - x 3⟫ ∧ ⟪x 4, x 6 - x 3⟫ ≤ ⟪x 0, x 6 - x 3⟫ ∧
           ⟪x 5, x 6 - x 3⟫ ≤ ⟪x 0, x 6 - x 3⟫))
-    (hτ0 : OffBandT2Wire.tauB (frameY x 1 0 2 6) s t = 0) (hNR : ¬ IsRupert (univ.image x))
+    (hτ0 : OffBandT2Wire.tauB (frameY x 1 0 2 6) s t = 0) (hNR : ¬ IsLocallyRupert (univ.image x))
     (hP : X0Pins x) (hn : ¬ T24.Q45HalfPred F)
     (hb1 : ¬ ((⟪x 4, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫ ∧ ⟪x 2, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫) ∧
       NzY (frameY x 1 0 2 6) < 0)) : False := by
@@ -544,13 +544,13 @@ theorem pr_Gm_eq (x : Fin 7 → ℝ³) (u v : Fin 3 → ℝ) :
     frameGram_symm x 1 0 2 6 1 0, frameGram_symm x 1 0 2 6 2 0, frameGram_symm x 1 0 2 6 2 1]
   ring
 
-/-- **X0Pins from the rows**: on `tauB = 0`, the six rows D1, D4, L2, L8, P4, N5 (Rupert otherwise;
+/-- **X0Pins from the rows**: on `tauB = 0`, the six rows D1, D4, L2, L8, P4, N5 (locally Rupert otherwise;
 L2 / P4 under the named guards `L2N`, `P4N` of `t2_all_rows`) vanish and pin the metric. -/
 theorem x0Pins_of_rows (hdom : CoreRestDomain x F s t) (hT : Tail x) (hL : 0 ≤ Lam2 x)
     (hLD : 0 ≤ LamD (Yf x)) (hg' : gdet (x ∘ pi24) < 0) (hst : sigma542 F ≤ tau542 F)
     (hσ : sigma542 F = 0) (hτ0 : OffBandT2Wire.tauB (frameY x 1 0 2 6) s t = 0)
     (hpa : frameY x 1 0 2 6 3 0 ≠ frameY x 1 0 2 6 4 0)
-    (hNR : ¬ IsRupert (univ.image x)) : X0Pins x := by
+    (hNR : ¬ IsLocallyRupert (univ.image x)) : X0Pins x := by
   obtain ⟨hs1, ht1, hl, hd, he, hf, ha, hc, -, -⟩ := x0_data hdom hT hg' hσ hτ0
   have C := tailCtx_of hdom hT
   have H := C.facts
@@ -655,7 +655,7 @@ private theorem x0_close_rows (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s 
           ⟪x 5, x 6 - x 3⟫ ≤ ⟪x 0, x 6 - x 3⟫))
     (hτ0 : OffBandT2Wire.tauB (frameY x 1 0 2 6) s t = 0)
     (hpa : frameY x 1 0 2 6 3 0 ≠ frameY x 1 0 2 6 4 0)
-    (hNR : ¬ IsRupert (univ.image x)) (hn : ¬ T24.Q45HalfPred F)
+    (hNR : ¬ IsLocallyRupert (univ.image x)) (hn : ¬ T24.Q45HalfPred F)
     (hb1 : ¬ ((⟪x 4, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫ ∧ ⟪x 2, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫) ∧
       NzY (frameY x 1 0 2 6) < 0)) : False :=
   x0_close' x F s t hdom hT hg' hσ h02 hpat hτ0 hNR
@@ -698,7 +698,7 @@ def OffBandT2Residual8 : Prop :=
           (F.f 4 (x 5) = F.f 4 (x 2) ∨ J52Tie x) ∧
           (ResB2T x s ∨
             (ResJ0b F s ∧ Q45S2AdjJ0 x (x 3 - x 4) (x 4 - x 0) ∧
-              ¬ J0TiltOK F (x 3 - x 4) (x 4 - x 0))))) → ¬ IsRupert (univ.image x) →
+              ¬ J0TiltOK F (x 3 - x 4) (x 4 - x 0))))) → ¬ IsLocallyRupert (univ.image x) →
       (CellA5 (shY (frameY x 1 0 2 6)) ∨ CellA8 (shY (frameY x 1 0 2 6)) ∨
           ∃ lam, CertOK9 (shY (frameY x 1 0 2 6)) lam)
 

@@ -147,13 +147,13 @@ theorem row5A_x01_of_not_rupert (H : Facts Y s t) (hr : Y 3 2 < 1)
     (hd : 0 < dD Y 0 - dD Y 4 + eD Y 0)
     (hN : 0 ≤ (Y 3 1 - 1) * (Y 4 2 - Y 3 2) - Y 3 2 * (Y 4 1 - Y 3 1))
     (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
-    (hnot : ¬ IsRupert ((Finset.univ.image Y).image (emb E))) :
+    (hnot : ¬ IsLocallyRupert ((Finset.univ.image Y).image (emb E))) :
     0 ≤ ((Eᵀ * E) *ᵥ (Y 0 - Y 1)) ⬝ᵥ (Y 3 - Y 6) := by
   obtain ⟨hq₀, hρ⟩ := rho5A_mem H hr hd
   have hσ := sigmaA_mem_closure_convSet H hq₀ hN
   by_contra hlt
   push Not at hlt
-  exact hnot (isRupert_of_conv_pair_closure (by norm_num : 3 ≤ 5) E hE (y01234 Y)
+  exact hnot (isLocallyRupert_of_conv_pair_closure (by norm_num : 3 ≤ 5) E hE (y01234 Y)
     (y01234_inj H) (Finset.univ.image Y) y01234_mem hρ hσ hlt)
 
 /-! ## Rows (5B) and (6): ray n_G x n_D -/

@@ -23,7 +23,7 @@ Contents:
 - Five rim cycles `c1..c5`, cells `U1..U5`, `D1..D5`, `S0xCycUD`, injectivity
 - Order lemmas `orderR1`, `orderR2`, `orderR3`, `orderR4_of_lt`, `orderR4_pos_iff`,
   `orderR4_neg_iff`, `orderR5m`, `orderR5p`, `one_lt_A5`
-- Leaves `lexAny_of_Rc`, `lexAny_R1..R5p`, `isRupert_of_lexAny`
+- Leaves `lexAny_of_Rc`, `lexAny_R1..R5p`, `isLocallyRupert_of_lexAny`
 
 Note on `orderR4`: for `s = 1`, `RobUniLex ↔ A3 < 1` holds (`orderR4_pos_iff`);
 for `s = -1`, `RobUniLex ↔ A3 ≤ 1` holds (`orderR4_neg_iff`) because at the tie `A3 = 1`
@@ -52,8 +52,8 @@ variable {x : Fin 7 → ℝ³}
 
 /-! ## (ii) The leaves -/
 
-/-- Every leaf above yields `IsRupert` (`lexAny_isRupert`). -/
-theorem isRupert_of_lexAny (F : S0xFac 9 s0x_S24 x) (h : Gen.LexAny F) : IsRupert (univ.image x) :=
-  Gen.lexAny_isRupert F (Minimality.H24.SAT.inj_of_fac F) h
+/-- Every leaf above yields `IsLocallyRupert` (`lexAny_isLocallyRupert`). -/
+theorem isLocallyRupert_of_lexAny (F : S0xFac 9 s0x_S24 x) (h : Gen.LexAny F) : IsLocallyRupert (univ.image x) :=
+  Gen.lexAny_isLocallyRupert F (Minimality.H24.SAT.inj_of_fac F) h
 
 end Minimality.T24.EM

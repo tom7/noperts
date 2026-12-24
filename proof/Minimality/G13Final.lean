@@ -33,7 +33,7 @@ variable {x : Fin 7 → ℝ³}
 /-! ### 1. Claim 1a (all `b1` points, no `Fail`/`Tie` needed): `h3 < 1 ∧ h3 < h4` -/
 
 private theorem h3h34_core (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hR : ¬ IsRupert (univ.image x)) (hb : G13b1 x F) : h012 x 3 < 1 ∧ h012 x 3 < h012 x 4 := by
+    (hR : ¬ IsLocallyRupert (univ.image x)) (hb : G13b1 x F) : h012 x 3 < 1 ∧ h012 x 3 < h012 x 4 := by
   have hch := chamber24_of_hole hCR
   have hCR' := hCR
   obtain ⟨hO, _, _, _, hs, ht, hx3, _⟩ := hCR
@@ -121,9 +121,9 @@ theorem r_gt_c_pure {c r h3 h4 : ℝ} (hc : 0 < c) (hr : 0 < r) (h31 : h3 < 1) (
   by_contra h; push Not at h
   nlinarith [mul_pos hc (sub_pos.mpr h34), mul_nonneg (sub_nonneg.mpr h) (sub_pos.mpr h4lt).le]
 
-/-- Frame form: on `b1` (and `¬ IsRupert`), `h4 < 1` and `c < r`. -/
+/-- Frame form: on `b1` (and `¬ IsLocallyRupert`), `h4 < 1` and `c < r`. -/
 private theorem r_gt_c_of_b1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hR : ¬ IsRupert (univ.image x)) (hb : G13b1 x F) :
+    (hR : ¬ IsLocallyRupert (univ.image x)) (hb : G13b1 x F) :
     h012 x 4 < 1 ∧ Yf x 4 2 < Yf x 3 2 := by
   obtain ⟨h31, h34⟩ := h3h34_core F hCR hR hb
   have hch := chamber24_of_hole hCR
@@ -256,7 +256,7 @@ private theorem noAlt34_of_b1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRe
     hcR.po4 hcR.e4 hcR.e5 hp hcR.qb hcR.qc hcR.l046_5 hcR.l025_4 hrc hF2' hu ⟨g2, g3⟩
 
 private theorem noTwoMax1_of_b1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hR : ¬ IsRupert (univ.image x)) (hb : G13b1 x F) :
+    (hR : ¬ IsLocallyRupert (univ.image x)) (hb : G13b1 x F) :
     ¬ LPA x (x 4 - x 0) ∨ ¬ LPA x (x 4 - x 3) := by
   by_contra hcon
   rw [not_or, not_not, not_not] at hcon
@@ -312,9 +312,9 @@ private theorem noTwoMax2_of_b1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : Core
     (W2 := ⟪x 2 - x 1, uViewA x⟫) (W6 := ⟪x 6 - x 1, uViewA x⟫) hcR.pc5 hcR.po4 hfr
     (by linarith) hS hF2' hu g2 g3
 
-/-- **`G13NoTwoMax5Hyp` on every `b1` point** (`CoreRestDomain`, `¬ IsRupert`). -/
+/-- **`G13NoTwoMax5Hyp` on every `b1` point** (`CoreRestDomain`, `¬ IsLocallyRupert`). -/
 private theorem g13NoTwoMax5_of_b1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hR : ¬ IsRupert (univ.image x)) (hb : G13b1 x F) : G13NoTwoMax5Hyp x F := by
+    (hR : ¬ IsLocallyRupert (univ.image x)) (hb : G13b1 x F) : G13NoTwoMax5Hyp x F := by
   intro hN6
   refine ⟨?_, noTwoMax2_of_b1 F hCR hb hN6⟩
   rcases noTwoMax1_of_b1 F hCR hR hb with h | h
@@ -323,13 +323,13 @@ private theorem g13NoTwoMax5_of_b1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : C
 
 /-- Weak NoAlt on every `b1` point. -/
 private theorem g13WeakNoAlt_of_b1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hR : ¬ IsRupert (univ.image x)) (hb : G13b1 x F) : G13WeakNoAlt x := by
+    (hR : ¬ IsLocallyRupert (univ.image x)) (hb : G13b1 x F) : G13WeakNoAlt x := by
   have hc := g13TieC_core F hCR hR hb
   have hrc := (r_gt_c_of_b1 F hCR hR hb).2
   exact weakNoAlt_of_b1 hCR hb hc (Or.inr (fun h => absurd h.1 (not_lt.mpr hrc.le)))
 
 theorem g13Props_of_b1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hR : ¬ IsRupert (univ.image x)) (hb : G13b1 x F) : G13Props x F :=
+    (hR : ¬ IsLocallyRupert (univ.image x)) (hb : G13b1 x F) : G13Props x F :=
   ⟨g13WeakNoAlt_of_b1 F hCR hR hb, g13NoTwoMax5_of_b1 F hCR hR hb⟩
 
 /-! ### 6. Assembly -/

@@ -18,10 +18,10 @@ public import Minimality.Type24SAT.Facets24
 * `cell_rim_dets`: at a view `u` of an open rim cell (`CellAt F U Dn u`, rim `c` with
   `S0xCycUD`), all rim determinants `det3 (x (c (i+1)) - x (c i)) (x q - x (c i)) u`, `q` off the
   edge, have one common strict sign.
-* `isRupert_of_cellAt_depthSep_torque`: a depth-separated pair `(a, b)` of the rim at a cell view
-  `u` whose torque vector `W = Wv E V` is not orthogonal to `u`: Rupert.  No horizontal-double-
+* `isLocallyRupert_of_cellAt_depthSep_torque`: a depth-separated pair `(a, b)` of the rim at a cell view
+  `u` whose torque vector `W = Wv E V` is not orthogonal to `u`: locally Rupert.  No horizontal-double-
   normal hypothesis and no orientation bookkeeping (a clockwise rim is seen from `-u`).
-* `isRupert_of_cellTilt_depthSep_torque`: the same along a tilt `u₀ + ε d` (cell, pair eventually),
+* `isLocallyRupert_of_cellTilt_depthSep_torque`: the same along a tilt `u₀ + ε d` (cell, pair eventually),
   `W` not orthogonal to `u₀` or to `d`.
 
 **Lemma EV-Tilt** (edge view `u₀ = x J - x p` of a polyhedron edge `pJ = F₁ ∩ F₂`, `v₁ ∈ F₂ \ F₁`,
@@ -33,11 +33,11 @@ public import Minimality.Type24SAT.Facets24
   three is zero (only the two facet normals are used, no collinearity hypothesis).
 * `Wv_ne_zero_of_parPairAt`: the torque vector of a parallel pair is nonzero.
 * `exists_tilt_Wv_ne`: so some `λ ∈ {1, 2}` has `⟪W, u₀⟫ ≠ 0 ∨ ⟪W, d λ⟫ ≠ 0`.
-* `isRupert_edgeView_link_torque` (**edge-view depth-separation leaf in the link chamber, no `NoHDNRim`, no
+* `isLocallyRupert_edgeView_link_torque` (**edge-view depth-separation leaf in the link chamber, no `NoHDNRim`, no
   foot, no torque hypothesis**): a rim cell whose facets other than `F₁`, `F₂` face strictly at `u₀`
   (up facets up, down facets down), and a parallel pair of the rim at `u₀` that the depths at `u₀`
-  separate: Rupert.
-* `isRupert_edgeView_link_torque_tilt`: the same with weak facings of the other facets at `u₀`
+  separate: locally Rupert.
+* `isLocallyRupert_edgeView_link_torque_tilt`: the same with weak facings of the other facets at `u₀`
   (each edge-on one strictly signed along the tilt) and the pair eventually along the tilt, for a
   given `λ > 0` with `⟪W, u₀⟫ ≠ 0 ∨ ⟪W, d λ⟫ ≠ 0`.
 * `isRupert_edgeView23_ds`: type 24 instance, Lemma E23's view `x 3 - x 2` and rim (the link of
@@ -85,13 +85,13 @@ theorem cell_rim_dets {k : ℕ} [NeZero k] (hk : 3 ≤ k) (F : S0xFac m S x)
 
 /-- **Depth separation at a cell view, torque form.**  A rim cell (`S0xCycUD`), a view `u` in the open
 cell, a depth-separated pair `(a, b)` of the rim at `u` whose torque vector is not orthogonal to `u`:
-Rupert.  Either orientation of the rim. -/
-theorem isRupert_of_cellAt_depthSep_torque (F : S0xFac m S x) (hx : Function.Injective x)
+locally Rupert.  Either orientation of the rim. -/
+theorem isLocallyRupert_of_cellAt_depthSep_torque (F : S0xFac m S x) (hx : Function.Injective x)
     {k : ℕ} [NeZero k] (hk : 3 ≤ k) {c : ZMod k → Fin n} (hc : Function.Injective c)
     {U Dn : Finset (Fin m)} (hcyc : S0xCycUD S c U Dn) {u : ℝ³} (hu : CellAt F U Dn u)
     {a b : ZMod k} (hds : DepthSepAt (fun i => x (c i)) u a b)
     (hW : ⟪Wv (x (c (a + 1)) - x (c a)) (x (c b) - x (c a)), u⟫ ≠ 0) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   have hu0 : u ≠ 0 := by rintro rfl; simp at hW
   have hpV : ∀ i, x (c i) ∈ univ.image x := fun i => mem_image_of_mem _ (mem_univ _)
   have hoff : ∀ v ∈ univ.image x, (∀ j, v ≠ x (c j)) → ∃ q, v = x q ∧ ∀ j, q ≠ c j := by
@@ -100,12 +100,12 @@ theorem isRupert_of_cellAt_depthSep_torque (F : S0xFac m S x) (hx : Function.Inj
     exact ⟨q, rfl, fun j h => hvp j (by rw [h])⟩
   have hne : ∀ i j : ZMod k, j ≠ i → c j ≠ c i := fun i j h e => h (hc e)
   rcases cell_rim_dets hk F hx hc hcyc hu with hp | hn
-  · refine isRupert_of_rimView_depthSeparated_torque _ u hu0 hk (fun i => x (c i)) hpV
+  · refine isLocallyRupert_of_rimView_depthSeparated_torque _ u hu0 hk (fun i => x (c i)) hpV
       (fun i j hj hj' => hp i (c j) (hne i j hj) (hne (i + 1) j hj')) ?_ hds hW
     intro v hv hvp i
     obtain ⟨q, rfl, hq⟩ := hoff v hv hvp
     exact hp i q (hq i) (hq (i + 1))
-  · refine isRupert_of_rimView_depthSeparated_torque _ (-u) (neg_ne_zero.2 hu0) hk
+  · refine isLocallyRupert_of_rimView_depthSeparated_torque _ (-u) (neg_ne_zero.2 hu0) hk
       (fun i => x (c i)) hpV (fun i j hj hj' => ?_) ?_ hds.neg ?_
     · rw [det3_neg_right']; exact neg_pos.2 (hn i (c j) (hne i j hj) (hne (i + 1) j hj'))
     · intro v hv hvp i
@@ -142,16 +142,16 @@ theorem ev_cellAt_tilt (F : S0xFac m S x) {U Dn : Finset (Fin m)} {u₀ d : ℝ�
 /-- **Depth separation along a tilt, torque form.**  The tilt `u₀ + ε d` is eventually in the open rim
 cell and the pair is eventually depth-separated; the torque vector is not orthogonal to `u₀` or
 to `d`. -/
-theorem isRupert_of_cellTilt_depthSep_torque (F : S0xFac m S x) (hx : Function.Injective x)
+theorem isLocallyRupert_of_cellTilt_depthSep_torque (F : S0xFac m S x) (hx : Function.Injective x)
     {k : ℕ} [NeZero k] (hk : 3 ≤ k) {c : ZMod k → Fin n} (hc : Function.Injective c)
     {U Dn : Finset (Fin m)} (hcyc : S0xCycUD S c U Dn) {u₀ d : ℝ³}
     (hcell : ∀ᶠ ε in 𝓝[>] (0 : ℝ), CellAt F U Dn (u₀ + ε • d)) {a b : ZMod k}
     (hds : ∀ᶠ ε in 𝓝[>] (0 : ℝ), DepthSepAt (fun i => x (c i)) (u₀ + ε • d) a b)
     (hW : ⟪Wv (x (c (a + 1)) - x (c a)) (x (c b) - x (c a)), u₀⟫ ≠ 0 ∨
       ⟪Wv (x (c (a + 1)) - x (c a)) (x (c b) - x (c a)), d⟫ ≠ 0) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   obtain ⟨ε, h1, h2, h3⟩ := (hcell.and (hds.and (ev_Wv_ne hW))).exists
-  exact isRupert_of_cellAt_depthSep_torque F hx hk hc hcyc h1 h2 h3
+  exact isLocallyRupert_of_cellAt_depthSep_torque F hx hk hc hcyc h1 h2 h3
 
 /-! ### Lemma EV-Tilt -/
 
@@ -275,7 +275,7 @@ theorem eq_zero_of_perp_edgeFrame (F : S0xFac m S x) {F₁ F₂ : Fin m} {p J v�
 (both `F₁`, `F₂` back: the chamber hiding `p`).  The other facets of the rim cell face weakly at
 `u₀`, each edge-on one strictly along `d`; the pair is eventually depth-separated along the tilt
 and its torque vector is not orthogonal to `u₀` or to `d`. -/
-theorem isRupert_edgeView_link_torque_tilt (F : S0xFac m S x) (hx : Function.Injective x)
+theorem isLocallyRupert_edgeView_link_torque_tilt (F : S0xFac m S x) (hx : Function.Injective x)
     {k : ℕ} [NeZero k] (hk : 3 ≤ k) {c : ZMod k → Fin n} (hc : Function.Injective c)
     {U Dn : Finset (Fin m)} (hcyc : S0xCycUD S c U Dn) {F₁ F₂ : Fin m} {p J v₁ v₂ : Fin n}
     (hp₁ : p ∈ S F₁) (hp₂ : p ∈ S F₂) (hJ₁ : J ∈ S F₁) (hJ₂ : J ∈ S F₂)
@@ -289,8 +289,8 @@ theorem isRupert_edgeView_link_torque_tilt (F : S0xFac m S x) (hx : Function.Inj
       DepthSepAt (fun i => x (c i)) (x J - x p + ε • (l • (x v₁ - x p) + (x v₂ - x p))) a b)
     (hW : ⟪Wv (x (c (a + 1)) - x (c a)) (x (c b) - x (c a)), x J - x p⟫ ≠ 0 ∨
       ⟪Wv (x (c (a + 1)) - x (c a)) (x (c b) - x (c a)), l • (x v₁ - x p) + (x v₂ - x p)⟫ ≠ 0) :
-    IsRupert (univ.image x) := by
-  refine isRupert_of_cellTilt_depthSep_torque F hx hk hc hcyc (ev_cellAt_tilt F hU ?_) hds hW
+    IsLocallyRupert (univ.image x) := by
+  refine isLocallyRupert_of_cellTilt_depthSep_torque F hx hk hc hcyc (ev_cellAt_tilt F hU ?_) hds hW
   intro t ht
   by_cases h1 : t = F₁
   · subst h1
@@ -305,12 +305,12 @@ theorem isRupert_edgeView_link_torque_tilt (F : S0xFac m S x) (hx : Function.Inj
 /-- **Edge-view 8.10 leaf in the link chamber (Lemma EV-Tilt).**  Edge view `u₀ = x J - x p` of the
 edge `pJ = F₁ ∩ F₂` with `v₁ ∈ F₂ \ F₁` and `v₂ ∉ F₂`.  A rim cell (`S0xCycUD S c U Dn`) whose
 up facets face strictly up at `u₀` and whose down facets other than `F₁`, `F₂` face strictly down,
-and a parallel pair `(a, b)` of the rim at `u₀` that the depths at `u₀` separate: Rupert.  No
+and a parallel pair `(a, b)` of the rim at `u₀` that the depths at `u₀` separate: locally Rupert.  No
 horizontal-double-normal (`NoHDNRim`), foot, torque or Cauchy-Schwarz hypothesis: the tilt
 `λ (x v₁ - x p) + (x v₂ - x p)` turns `F₁` and `F₂` back for every `λ > 0`, and as
 `x J - x p, x v₁ - x p, x v₂ - x p` is a frame, `λ = 1` or `λ = 2` makes the (nonzero) torque vector
 non-orthogonal to the view or the tilt. -/
-theorem isRupert_edgeView_link_torque (F : S0xFac m S x) (hx : Function.Injective x)
+theorem isLocallyRupert_edgeView_link_torque (F : S0xFac m S x) (hx : Function.Injective x)
     {k : ℕ} [NeZero k] (hk : 3 ≤ k) {c : ZMod k → Fin n} (hc : Function.Injective c)
     {U Dn : Finset (Fin m)} (hcyc : S0xCycUD S c U Dn) {F₁ F₂ : Fin m} {p J v₁ v₂ : Fin n}
     (hp₁ : p ∈ S F₁) (hp₂ : p ∈ S F₂) (hJ₁ : J ∈ S F₁) (hJ₂ : J ∈ S F₂)
@@ -318,7 +318,7 @@ theorem isRupert_edgeView_link_torque (F : S0xFac m S x) (hx : Function.Injectiv
     (hU : ∀ t ∈ U, 0 < ⟪F.N t, x J - x p⟫)
     (hD : ∀ t ∈ Dn, t ≠ F₁ → t ≠ F₂ → ⟪F.N t, x J - x p⟫ < 0)
     {a b : ZMod k} (hpp : ParPairAt (fun i => x (c i)) (x J - x p) a b)
-    (hz : DepthSepZ (fun i => ⟪x (c i), x J - x p⟫) a b) : IsRupert (univ.image x) := by
+    (hz : DepthSepZ (fun i => ⟪x (c i), x J - x p⟫) a b) : IsLocallyRupert (univ.image x) := by
   have hJp : x J ≠ x p := by
     intro h
     obtain ⟨t, ht, -⟩ := hcyc 0
@@ -330,7 +330,7 @@ theorem isRupert_edgeView_link_torque (F : S0xFac m S x) (hx : Function.Injectiv
     (eq_zero_of_perp_edgeFrame F hJp hp₁ hp₂ hJ₁ hJ₂ hv₁ hv₁' hv₂')
   have hl0 : 0 < l := by rcases hl with rfl | rfl <;> norm_num
   set d := l • (x v₁ - x p) + (x v₂ - x p)
-  exact isRupert_edgeView_link_torque_tilt F hx hk hc hcyc hp₁ hp₂ hJ₁ hJ₂ hv₁' hv₂' hl0
+  exact isLocallyRupert_edgeView_link_torque_tilt F hx hk hc hcyc hp₁ hp₂ hJ₁ hJ₂ hv₁' hv₂' hl0
     (fun t ht => Or.inl (hU t ht)) (fun t ht h1 h2 => Or.inl (hD t ht h1 h2))
     (((FaceCircle.ev_parPairAt d hpp).and (FaceCircle.ev_depthSepZ d hz)).mono fun _ h => depthSepAt_of h.1 h.2) hW
 

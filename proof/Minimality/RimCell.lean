@@ -26,7 +26,7 @@ and the views of a *cell* form a convex set `A` not containing `0`.
   convex cell `A` has distinct, cyclically unimodal depths.
 * `rimCell_no_unimodal` (Lemma Q4, "only if"): if all forms are `≥ 0` (or all `≤ 0`) at generators
   of `A`, no view of `A` has unimodal depths.
-* `isRupert_of_rimCell`: the certificate form, feeding `isRupert_of_genericUnimodalView`.
+* `isRupert_of_rimCell`: the certificate form, feeding `isLocallyRupert_of_genericUnimodalView`.
 -/
 
 set_option autoImplicit false

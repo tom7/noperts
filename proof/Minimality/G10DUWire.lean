@@ -16,9 +16,9 @@ open Finset Minimality Minimality.H21 Minimality.T24 Minimality.T24.SAT Minimali
 
 variable {x : Fin 7 → ℝ³}
 
-/-- `¬ IsRupert` from `CoreRestDomain` (its last conjunct). -/
+/-- `¬ IsLocallyRupert` from `CoreRestDomain` (its last conjunct). -/
 theorem notRupert_of_coreRest {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : CoreRestDomain x F s t) :
-    ¬ IsRupert (univ.image x) :=
+    ¬ IsLocallyRupert (univ.image x) :=
   fun hr => h.2.2.2.2.2.2.2 hr
 
 end Minimality.G10DUWire

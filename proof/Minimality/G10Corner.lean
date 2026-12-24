@@ -42,7 +42,7 @@ private theorem n7p_pp (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomai
     (hN7 : LexPos3 ⟪F.N 7, V012 x⟫ ⟪F.N 7, v1p F τ⟫ ⟪F.N 7, v2p F τ⟫)
     (hN4 : ⟪F.N 4, V012 x⟫ < 0)
     (h3 : LPv (V012 x) (v1p F τ) (v2p F τ) (F.N 3)) (h8 : LPv (V012 x) (v1p F τ) (v2p F τ) (F.N 8)) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   obtain ⟨hO, _⟩ := hCR
   have B := base_of_ob1 F hO
   have hinj := Minimality.H24.SAT.inj_of_fac F
@@ -61,7 +61,7 @@ private theorem n7p_nn (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomai
     (hN7 : LexPos3 ⟪F.N 7, V012 x⟫ ⟪F.N 7, v1p F τ⟫ ⟪F.N 7, v2p F τ⟫)
     (hN6 : 0 < ⟪F.N 6, V012 x⟫)
     (h3 : LPv (V012 x) (v1p F τ) (v2p F τ) (-F.N 3)) (h8 : LPv (V012 x) (v1p F τ) (v2p F τ) (-F.N 8)) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   have hch := chamber24_of_hole hCR
   obtain ⟨hO, _⟩ := hCR
   have B := base_of_ob1 F hO
@@ -85,7 +85,7 @@ private theorem n7p_nn (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomai
     (inj_rim (by decide : Function.Injective (![0, 2, 6, 3, 5] : ZMod 5 → Fin 7)) zz hzinj) o20 o62 hL
 
 private theorem n7p_pn (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hR : ¬ IsRupert (univ.image x)) {τ : ℝ} (hτ : 0 < τ)
+    (hR : ¬ IsLocallyRupert (univ.image x)) {τ : ℝ} (hτ : 0 < τ)
     (hN7 : LexPos3 ⟪F.N 7, V012 x⟫ ⟪F.N 7, v1p F τ⟫ ⟪F.N 7, v2p F τ⟫)
     (hN4 : ⟪F.N 4, V012 x⟫ < 0)
     (hτ0 : 0 < ⟪x 4 - x 0, v1p F τ⟫)
@@ -114,7 +114,7 @@ private theorem n7p_pn (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomai
   exact lt_asymm this hk.1
 
 private theorem n7p_np (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hR : ¬ IsRupert (univ.image x)) {τ : ℝ} (hτ : 0 < τ)
+    (hR : ¬ IsLocallyRupert (univ.image x)) {τ : ℝ} (hτ : 0 < τ)
     (hN7 : LexPos3 ⟪F.N 7, V012 x⟫ ⟪F.N 7, v1p F τ⟫ ⟪F.N 7, v2p F τ⟫)
     (hN4 : ⟪F.N 4, V012 x⟫ < 0)
     (hN6 : 0 < ⟪F.N 6, V012 x⟫)
@@ -177,7 +177,7 @@ private theorem s2_close_flipped_weak (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR 
     (hN8 : LexPos3 (-⟪F.N 8, V012 x⟫) (-⟪F.N 8, v1p F τ⟫) (-⟪F.N 8, v2p F τ⟫))
     (hN3 : LexPos3 ⟪F.N 3, V012 x⟫ ⟪F.N 3, v1p F τ⟫ ⟪F.N 3, v2p F τ⟫)
     (h3 : 1 < h012 x 3) (h4 : 1 ≤ h012 x 4) (hτ0 : 0 < ⟪x 4 - x 0, v1p F τ⟫) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   have hch := chamber24_of_hole hCR
   obtain ⟨hO, _, _, _, hs, ht, hx3, _⟩ := hCR
   have B := base_of_ob1 F hO
@@ -276,7 +276,7 @@ private theorem n7_lexpos_p_ev (F : S0xFac 9 s0x_S24 x) (h7 : ⟪F.N 7, V012 x�
 /-! ### 3. Kill 2: `⟨N7, -N0⟩ > 0` forces `h4 < 1` (the `BoxL2` patterns at `v1p τ`, `τ` large) -/
 
 private theorem beta_pos_h4_lt_one (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hR : ¬ IsRupert (univ.image x)) (hN4 : ⟪F.N 4, V012 x⟫ < 0) (hN6 : 0 < ⟪F.N 6, V012 x⟫)
+    (hR : ¬ IsLocallyRupert (univ.image x)) (hN4 : ⟪F.N 4, V012 x⟫ < 0) (hN6 : 0 < ⟪F.N 6, V012 x⟫)
     (h7 : ⟪F.N 7, V012 x⟫ = 0) (hb : 0 < ⟪F.N 7, -F.N 0⟫) : h012 x 4 < 1 := by
   have hCR' := hCR
   obtain ⟨hO, _⟩ := hCR
@@ -303,7 +303,7 @@ private theorem beta_pos_h4_lt_one (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : C
 
 private theorem beta_zero_n8_neg_closed (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hN4 : ⟪F.N 4, V012 x⟫ < 0) (h7 : ⟪F.N 7, V012 x⟫ = 0) (hb : ⟪F.N 7, -F.N 0⟫ = 0)
-    (h4 : 1 ≤ h012 x 4) (h8 : ⟪F.N 8, V012 x⟫ < 0) : IsRupert (univ.image x) := by
+    (h4 : 1 ≤ h012 x 4) (h8 : ⟪F.N 8, V012 x⟫ < 0) : IsLocallyRupert (univ.image x) := by
   have hCR' := hCR
   obtain ⟨hO, _⟩ := hCR
   have B := base_of_ob1 F hO
@@ -327,9 +327,9 @@ def N7B (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
     0 < ⟪F.N 6, V012 x⟫ ∧ 0 ≤ ⟪F.N 8, V012 x⟫ ∧ Yf x 3 2 ≤ 1 ∧ 1 < h012 x 3 ∧ 1 ≤ h012 x 4 ∧
     1 < h012 x 5
 
-/-- **Corner reduction.**  On `BoxL1a`, either `IsRupert`, or `K7`, or one of the two residues. -/
+/-- **Corner reduction.**  On `BoxL1a`, either `IsLocallyRupert`, or `K7`, or one of the two residues. -/
 theorem corner_status (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hL : BoxL1a x F) : IsRupert (univ.image x) ∨ K7 x F ∨ RN7 x F ∨ N7B x F := by
+    (hL : BoxL1a x F) : IsLocallyRupert (univ.image x) ∨ K7 x F ∨ RN7 x F ∨ N7B x F := by
   by_cases hK : K7 x F
   · exact Or.inr (Or.inl hK)
   by_contra hcon

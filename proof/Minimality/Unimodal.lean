@@ -519,14 +519,14 @@ theorem hasInwardMotion_of_genericUnimodalView (V : Finset ℝ³) (R : Matrix (F
   exact fun _ => ⟨h1, h2, h3⟩
 
 /-- `hasInwardMotion_of_genericUnimodalView`, as a passage. -/
-theorem isRupert_of_genericUnimodalView (V : Finset ℝ³) (R : Matrix (Fin 3) (Fin 3) ℝ)
+theorem isLocallyRupert_of_genericUnimodalView (V : Finset ℝ³) (R : Matrix (Fin 3) (Fin 3) ℝ)
     (hR : R ∈ SO3) {k : ℕ} [NeZero k] (x : ZMod k → ℝ³) (hxV : ∀ i, x i ∈ V)
     (hp : IsCcwPolygon (fun i => proj_xy (R.toEuclideanLin (x i))))
     (hin : ∀ v ∈ V, (∀ i, v ≠ x i) → proj_xy (R.toEuclideanLin v) ∈
       interior (convexHull ℝ (Set.range fun i => proj_xy (R.toEuclideanLin (x i)))))
     (hz : IsCyclicUnimodal (fun i => (R.toEuclideanLin (x i)) 2)) :
-    IsRupert V :=
-  (hasInwardMotion_of_genericUnimodalView V R hR x hxV hp hin hz).isRupert
+    IsLocallyRupert V :=
+  (hasInwardMotion_of_genericUnimodalView V R hR x hxV hp hin hz).isLocallyRupert
 
 /-- **Theorem 7.5, open-condition form.**  At the view of `R₀` the cycle `x`
 (distinct points of `V`) is a strictly convex counterclockwise silhouette, every

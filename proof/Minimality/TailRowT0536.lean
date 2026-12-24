@@ -241,15 +241,15 @@ private theorem t0536_sigma {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts
   · simp only [omega, yT0536_0, yT0536_0p, yT0536_0q, yT0536_1, yT0536_1p, yT0536_1q, yT0536_2, yT0536_2p, yT0536_2q, yT0536_3, yT0536_3p, yT0536_3q]; exact t0536v_360 H hr0 he hq hx0 hx3
   · simp only [omega, yT0536_0, yT0536_0p, yT0536_0q, yT0536_1, yT0536_1p, yT0536_1q, yT0536_2, yT0536_2p, yT0536_2q, yT0536_3, yT0536_3p, yT0536_3q]; exact t0536v_605 H hr0 he hq hx0 hx3
 
-/-- `T0536`: `0 ≤ <(Eᵀ E)(Y 3 - Y 5), ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]>` under `¬ IsRupert`. -/
+/-- `T0536`: `0 ≤ <(Eᵀ E)(Y 3 - Y 5), ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]>` under `¬ IsLocallyRupert`. -/
 theorem t0536_of_not_rupert {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (he : 1 < Y 5 1) (hq : 1 < Y 3 1) (hx0 : 0 < (Matrix.of ![Y 6 - Y 3, Y 4 - Y 3, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det) (hx3 : 0 < (Matrix.of ![Y 3 - Y 5, Y 6 - Y 5, ![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]]).det)
     (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
-    (hnot : ¬ IsRupert ((Finset.univ.image Y).image (emb E))) :
+    (hnot : ¬ IsLocallyRupert ((Finset.univ.image Y).image (emb E))) :
     0 ≤ ((Eᵀ * E) *ᵥ (Y 3 - Y 5)) ⬝ᵥ (![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]) := by
   have hr0 := hr0_of H he
   by_contra hlt
   push Not at hlt
-  exact hnot (isRupert_of_conv_pair_closure (by norm_num : 3 ≤ 4) E hE _
+  exact hnot (isLocallyRupert_of_conv_pair_closure (by norm_num : 3 ≤ 4) E hE _
     (t0536_inj H) (Finset.univ.image Y) t0536_mem ((t0536_closure H he hq hx0 hx3).2) (t0536_sigma H he hq hx0 hx3) hlt)
 
 end Minimality.TailRowT0536

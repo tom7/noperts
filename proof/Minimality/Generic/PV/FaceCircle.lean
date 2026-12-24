@@ -82,7 +82,7 @@ theorem isRupert_of_rim_key (V : Finset ℝ³) (u₀ v : ℝ³) (hu₀ : u₀ �
       TiltSignS σ (x (i + 1) - x i) (y - x i) u₀ v)
     (hCU : IsCyclicUnimodal fun i => ⟪x i, u₀⟫) : IsRupert V := by
   have hxinj : Function.Injective x := fun a b h => hinj (by simp only [h])
-  refine isRupert_of_tilted_unimodal_σ V u₀ v hu₀ hk x hxV σ hσ ?_ ?_ IsCyclicUnimodal
+  refine IsLocallyRupert.isRupert <| isLocallyRupert_of_tilted_unimodal_σ V u₀ v hu₀ hk x hxV σ hσ ?_ ?_ IsCyclicUnimodal
     isOpen_isCyclicUnimodal (fun z c hc hz => isCyclicUnimodal_smul hc hz) ?_ (fun z _ hz => hz)
   · intro i j hj1 hj2
     exact key i (x j) (hxV j) (fun h => hj1 (hxinj h)) (fun h => hj2 (hxinj h))
