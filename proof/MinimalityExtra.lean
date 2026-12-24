@@ -3474,6 +3474,29 @@ def FiveTypesAreLocallyRupert : Prop :=
   VeryGenericSolidsAreLocallyRupert (F := 7) (V := 7)
     ![{3, 4, 0, 2}, {4, 3, 6}, {2, 0, 5, 1}, {0, 4, 5}, {4, 6, 5}, {3, 2, 1, 6}, {1, 5, 6}]
 
+/-- No two vertices are at the same height along a line in which two of the planes meet. -/
+def HasNoLevelVertices {F V : ℕ} (p : Fin V → ℝ³) (a : Fin F → ℝ³ →ᵃ[ℝ] ℝ) : Prop :=
+  ∀ i j, i ≠ j → ∀ v w, v ≠ w → ∀ x : ℝ³, x ≠ 0 → (a i).linear x = 0 → (a j).linear x = 0 → ⟪x, p v - p w⟫ ≠ 0
+
+/-- Every solid with these faces, in general position and without vertices at the same height, is locally Rupert. -/
+def UnlevelSolidsAreLocallyRupert {F V : ℕ} (I : Fin F → Finset (Fin V)) : Prop :=
+  ∀ (p : Fin V → ℝ³) (a : Fin F → ℝ³ →ᵃ[ℝ] ℝ), IsSolid I p a → InGeneralPosition a → HasNoLevelVertices p a →
+    IsLocallyRupert (univ.image p)
+
+/-- **Two more combinatorial types.** For these two lists of faces every solid in general position is locally Rupert if no two of its
+vertices are at the same height along a line in which two of the planes meet. The solids have eight and nine vertices, and seven faces.
+
+Why: As for `FiveTypesAreLocallyRupert`, but a view close to some `n i × n j` is now also good if the level of a corner of the outline meets
+the outline only in this corner and in the opposite edge (`LevelLineOfRimIsLocallyRupert`). If the edge between the faces `i` and `j`
+is on the outline, it is very short in such a view, and all its directions between those of the two neighboring edges occur. If no view is good, then
+the signs contradict each other, with 706 and 782 cases of the relations. Here the signs of the heights of the segments between
+any two vertices are needed too. -/
+def TwoUnlevelTypesAreLocallyRupert : Prop :=
+  UnlevelSolidsAreLocallyRupert (F := 7) (V := 8)
+    ![{1, 5, 4}, {5, 1, 6, 7}, {4, 5, 2, 3}, {4, 3, 0}, {7, 6, 0, 3, 2}, {1, 4, 0, 6}, {5, 7, 2}] ∧
+  UnlevelSolidsAreLocallyRupert (F := 7) (V := 9)
+    ![{1, 5, 7}, {5, 1, 6, 8}, {7, 5, 2, 3, 4}, {4, 3, 0}, {8, 6, 0, 3, 2}, {1, 7, 4, 0, 6}, {5, 8, 2}]
+
 end SolidTypes
 
 section NeighborPlanes

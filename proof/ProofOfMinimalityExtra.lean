@@ -98,6 +98,7 @@ public import MinimalityExtra.WallView
 public import MinimalityExtra.RimCell
 public import MinimalityExtra.ClosedCellQ4
 public import MinimalityExtra.GramExtension
+public import MinimalityExtra.UnlevelTypes
 public import Minimality.Tilt
 public import Minimality.Thm73
 public import Minimality.OctaTools
@@ -864,3 +865,9 @@ info: 'MinimalityExtra.septopertClassicIsLocallyUnique' depends on axioms: [prop
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.septopertClassicIsLocallyUnique
+
+/--
+info: 'MinimalityExtra.twoUnlevelTypesAreLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.twoUnlevelTypesAreLocallyRupert
