@@ -1,6 +1,6 @@
 module
 
-public import Simplicial.Types
+public import MinimalityExtra.Simplicial.Types
 public import SeptopertFamily.Basic
 public import Mathlib.Analysis.Normed.Affine.Isometry
 

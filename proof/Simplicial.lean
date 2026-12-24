@@ -1,9 +1,8 @@
 module
 
-public import Simplicial.Nopert
+public import MinimalityExtra.Simplicial.Nopert
 public import Simplicial.Type30Rupert
-public import Simplicial.Type31Rupert
-public import Simplicial.Type32Rupert
+public import MinimalityExtra.Simplicial.Chain
 public import Simplicial.Type33Rupert
 public import Simplicial.Type34Nopert
 public import Simplicial.NearSeptopert
@@ -17,9 +16,9 @@ Goal: every nopert with at most seven points is similar to a member of the Septo
 (`isNopert_card_seven_inFamily`).
 
 `Minimality.lean` proves that such a nopert has only triangular faces.
-`IsNopert.exists_simplicialType` (`Simplicial/Nopert.lean`) proves that it then has one of the
-five types 30 to 34 of `Simplicial/Types.lean`. Types 31 and 32 are proved: every such solid has a
-triangular shadow (`Simplicial/Chain.lean`). What remains is stated, one file per type, and
+`IsNopert.exists_simplicialType` (`MinimalityExtra/Simplicial/Nopert.lean`) proves that it then has one of the
+five types 30 to 34 of `MinimalityExtra/Simplicial/Types.lean`. Types 31 and 32 are proved: every such solid has a
+triangular shadow (`MinimalityExtra/Simplicial/Chain.lean`). What remains is stated, one file per type, and
 is OPEN (`sorry`):
 
 * `isRupert_type30`, `isRupert_type33`: every solid of these types is Rupert;
@@ -39,8 +38,6 @@ def Goal : Prop := ∀ V : Finset ℝ³, V.card ≤ 7 → IsNopert V → InFamil
 /-- **The assembly**: the goal follows from the statements about the five types. -/
 theorem goal_of_types
     (h30 : ∀ x, OrientedFaces 0 x → IsRupert (Finset.univ.image x))
-    (h31 : ∀ x, OrientedFaces 1 x → IsRupert (Finset.univ.image x))
-    (h32 : ∀ x, OrientedFaces 2 x → IsRupert (Finset.univ.image x))
     (h33 : ∀ x, OrientedFaces 3 x → IsRupert (Finset.univ.image x))
     (h34 : ∀ x, OrientedFaces 4 x → ¬ IsRupert (Finset.univ.image x) →
       InFamily (Finset.univ.image x)) : Goal := by
@@ -52,8 +49,8 @@ theorem goal_of_types
     intro k x hx hR
     fin_cases k
     · exact absurd (h30 x hx) hR
-    · exact absurd (h31 x hx) hR
-    · exact absurd (h32 x hx) hR
+    · exact absurd (isLocallyRupert_type31 (Or.inl hx)).isRupert hR
+    · exact absurd (isLocallyRupert_type32 (Or.inl hx)).isRupert hR
     · exact absurd (h33 x hx) hR
     · exact h34 x hx hR
   obtain ⟨k, x, -, rfl, hx | hx⟩ := hN.exists_simplicialType hcard
@@ -101,7 +98,6 @@ member of the Septopert family. The proof has no `sorry` of its own but uses the
 `Simplicial/Type30Rupert.lean`, `Type33Rupert.lean` and `Type34Nopert.lean`. -/
 theorem isNopert_card_seven_inFamily : Simplicial.Goal :=
   Simplicial.goal_of_types (fun _ => Simplicial.isRupert_type30)
-    (fun _ => Simplicial.isRupert_type31) (fun _ => Simplicial.isRupert_type32)
     (fun _ => Simplicial.isRupert_type33) (fun _ => Simplicial.inFamily_type34)
 
 end

@@ -1,6 +1,6 @@
 module
 
-public import Simplicial.Types
+public import MinimalityExtra.Simplicial.Types
 public import MainTheorem
 
 @[expose] public section
