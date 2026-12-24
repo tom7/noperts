@@ -5,7 +5,6 @@ public import MinimalityExtra.LexView
 public import Minimality.EdgeTieBridge
 public import Minimality.BadViews
 public import Minimality.OctaTools
-import Mathlib.Analysis.Convex.Join
 import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
@@ -701,7 +700,7 @@ theorem hasInwardMotion_of_coords {V : Finset ℝ³} {p q a b : ℝ³} (hp : p �
         · exact upper_right hd0 Dz h1.symm (by linarith) sb2 sa2 (hside y z hyz t ht) ht0
             (by linarith [Dt.2.1]) l2
 
-/-! ### The statements of `MinimalityExtra.lean` -/
+/-! ### The theorem without coordinates -/
 
 /-- No three vertices are on a line. -/
 theorem cross_ne_zero_of_convexIndependent {V : Finset ℝ³} (hV : ConvexIndependent ℝ ((↑) : V → ℝ³)) :
@@ -793,122 +792,6 @@ theorem hasInwardMotion_of_edgeShadow {V : Finset ℝ³} {p q a b : ℝ³} (hp :
     · rw [(hc v hv).1]; module
     · obtain ⟨h1, h2, h3, h4⟩ := (hc v hv).2
       exact ⟨h2, h1, by simp only; linarith, fun e => h4 (by simp only at e; linarith)⟩
-
-theorem _root_.MinimalityExtra.triangularEdgeShadowIsLocallyRupert :
-    MinimalityExtra.TriangularEdgeShadowIsLocallyRupert := by
-  intro V p q a b hp hq ha hb hci hai hV hab
-  have hli := (affineIndependent_iff_linearIndependent_vsub ℝ _ (0 : Fin 4)).1 hai
-  have h3 : LinearIndependent ℝ ![a - p, b - p, q - p] := by
-    have := hli.comp (fun i : Fin 3 => (⟨i.succ, Fin.succ_ne_zero i⟩ : {x : Fin 4 // x ≠ 0}))
-      (fun i j hij => by simpa using hij)
-    convert this using 1
-    ext i : 1; fin_cases i <;> rfl
-  refine (hasInwardMotion_of_edgeShadow hp hq ha hb (det3_ne_zero_of_linearIndependent h3)
-    (cross_ne_zero_of_convexIndependent hci) (fun v hv => ?_) hab).isLocallyRupert
-  obtain ⟨y, hy, t, hvt, ht⟩ := hV v hv
-  rw [convexHull_insert (by simp), convexHull_pair] at hy
-  simp only [convexJoin_singleton_left, Set.mem_iUnion₂] at hy
-  obtain ⟨y', ⟨m, n, hm, hn, hmn, rfl⟩, ⟨r, s, hr, hs, hrs, rfl⟩⟩ := hy
-  have hs' : s = 1 - r := by linarith
-  have hn' : n = 1 - m := by linarith
-  refine ⟨s * m, s * n, t, ?_, by positivity, by positivity, ?_, fun h => ht ?_⟩
-  · rw [hvt, hs', hn']; module
-  · nlinarith
-  · have : s = 1 := by rw [← mul_add, hmn, mul_one] at h; exact h
-    have hr0 : r = 0 := by linarith
-    exact ⟨m, n, hm, hn, hmn, by rw [this, hr0]; simp⟩
-
-theorem _root_.MinimalityExtra.twoFacesWithAllVerticesIsLocallyRupert :
-    MinimalityExtra.TwoFacesWithAllVerticesIsLocallyRupert := by
-  classical
-  intro V φ ψ p q hci hp hq hpq φp φq ψp ψq hV htie
-  -- values in terms of the linear parts
-  have hφ : ∀ v, φ v = φ.linear (v - p) := fun v => by
-    have := φ.linear_apply_vsub v p
-    simp only [vsub_eq_sub] at this
-    rw [this, φp, sub_zero]
-  have hψ : ∀ v, ψ v = ψ.linear (v - p) := fun v => by
-    have := ψ.linear_apply_vsub v p
-    simp only [vsub_eq_sub] at this
-    rw [this, ψp, sub_zero]
-  -- the farthest vertices, and among them the lowest
-  have far : ∀ χ : ℝ³ →ᵃ[ℝ] ℝ, ∃ a ∈ V, (∀ v ∈ V, χ a ≤ χ v) ∧
-      ∀ v ∈ V, χ v = χ a → ⟪a, q - p⟫ ≤ ⟪v, q - p⟫ := by
-    intro χ
-    obtain ⟨a₀, h0, hmin⟩ := exists_min_image V χ ⟨p, hp⟩
-    obtain ⟨a, h1, h2⟩ := exists_min_image (V.filter fun v => χ v = χ a₀) (fun v => ⟪v, q - p⟫)
-      ⟨a₀, by simp [h0]⟩
-    obtain ⟨h1, h3⟩ := mem_filter.1 h1
-    exact ⟨a, h1, fun v hv => h3 ▸ hmin v hv, fun v hv h => h2 v (mem_filter.2 ⟨hv, h.trans h3⟩)⟩
-  obtain ⟨a, ha, amin, alow⟩ := far ψ
-  obtain ⟨b, hb, bmin, blow⟩ := far φ
-  -- neither face contains all the vertices: otherwise `a = b` would be allowed in `htie`
-  have hψa : ψ a < 0 := by
-    refine lt_of_le_of_ne (hV a ha).2.1 fun h => ?_
-    refine htie b hb b hb (fun v hv => ?_) bmin (by simp)
-    have h1 : ∀ v ∈ V, ψ v = 0 := fun v hv => le_antisymm (hV v hv).2.1 (h ▸ amin v hv)
-    rw [h1 b hb, h1 v hv]
-  have hφb : φ b < 0 := by
-    refine lt_of_le_of_ne (hV b hb).1 fun h => ?_
-    refine htie a ha a ha amin (fun v hv => ?_) (by simp)
-    have h1 : ∀ v ∈ V, φ v = 0 := fun v hv => le_antisymm (hV v hv).1 (h ▸ bmin v hv)
-    rw [h1 a ha, h1 v hv]
-  have hφa : φ a = 0 := (hV a ha).2.2.resolve_right hψa.ne
-  have hψb : ψ b = 0 := (hV b hb).2.2.resolve_left hφb.ne
-  have lφ : ∀ x y z : ℝ, φ.linear (x • (a - p) + y • (b - p) + z • (q - p)) = y * φ b := by
-    intro x y z
-    simp only [map_add, map_smul, ← hφ, hφa, φq, smul_eq_mul]; ring
-  have lψ : ∀ x y z : ℝ, ψ.linear (x • (a - p) + y • (b - p) + z • (q - p)) = x * ψ a := by
-    intro x y z
-    simp only [map_add, map_smul, ← hψ, hψb, ψq, smul_eq_mul]; ring
-  have hD : det3 (a - p) (b - p) (q - p) ≠ 0 := by
-    apply det3_ne_zero_of_linearIndependent
-    rw [Fintype.linearIndependent_iff]
-    intro g hg
-    simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at hg
-    have e1 := lφ (g 0) (g 1) (g 2)
-    have e0 := lψ (g 0) (g 1) (g 2)
-    rw [hg, map_zero] at e0 e1
-    have g1 : g 1 = 0 := (mul_eq_zero.1 e1.symm).resolve_right hφb.ne
-    have g0 : g 0 = 0 := (mul_eq_zero.1 e0.symm).resolve_right hψa.ne
-    rw [g0, g1, zero_smul, zero_smul, zero_add, zero_add] at hg
-    have g2 : g 2 = 0 := (smul_eq_zero.1 hg).resolve_right (sub_ne_zero.2 hpq.symm)
-    intro i; fin_cases i <;> assumption
-  have hdd : 0 < ⟪q - p, q - p⟫ := real_inner_self_pos.2 (sub_ne_zero.2 hpq.symm)
-  refine (hasInwardMotion_of_edgeShadow hp hq ha hb hD (cross_ne_zero_of_convexIndependent hci)
-    (fun v hv => ?_) (htie a ha b hb amin bmin)).isLocallyRupert
-  obtain ⟨x, y, z, h⟩ := exists_coords hD (v - p)
-  have eφ : φ v = y * φ b := by rw [hφ, h, lφ]
-  have eψ : ψ v = x * ψ a := by rw [hψ, h, lψ]
-  have hx0 : 0 ≤ x := by by_contra hc; nlinarith [(hV v hv).2.1]
-  have hy0 : 0 ≤ y := by by_contra hc; nlinarith [(hV v hv).1]
-  have hx1 : x ≤ 1 := by by_contra hc; nlinarith [amin v hv]
-  have hy1 : y ≤ 1 := by by_contra hc; nlinarith [bmin v hv]
-  have hz : ∀ e : ℝ³, v - e = z • (q - p) → ⟪e, q - p⟫ ≤ ⟪v, q - p⟫ → 0 ≤ z := by
-    intro e he hle
-    have h1 : ⟪v - e, q - p⟫ = z * ⟪q - p, q - p⟫ := by rw [he, real_inner_smul_left]
-    rw [inner_sub_left] at h1
-    by_contra hc
-    nlinarith
-  refine ⟨x, y, z, h, hx0, hy0, ?_, fun hxy => ?_⟩
-  · rcases (hV v hv).2.2 with h0 | h0
-    · have : y = 0 := (mul_eq_zero.1 (eφ.symm.trans h0)).resolve_right hφb.ne
-      linarith
-    · have : x = 0 := (mul_eq_zero.1 (eψ.symm.trans h0)).resolve_right hψa.ne
-      linarith
-  · rcases (hV v hv).2.2 with h0 | h0
-    · have y0 : y = 0 := (mul_eq_zero.1 (eφ.symm.trans h0)).resolve_right hφb.ne
-      have x1 : x = 1 := by linarith
-      refine hz a ?_ (alow v hv (by rw [eψ, x1, one_mul]))
-      rw [x1, y0] at h
-      calc v - a = (v - p) - (a - p) := by abel
-        _ = _ := by rw [h]; module
-    · have x0 : x = 0 := (mul_eq_zero.1 (eψ.symm.trans h0)).resolve_right hψa.ne
-      have y1 : y = 1 := by linarith
-      refine hz b ?_ (blow v hv (by rw [eφ, y1, one_mul]))
-      rw [x0, y1] at h
-      calc v - b = (v - p) - (b - p) := by abel
-        _ = _ := by rw [h]; module
 
 end Minimality.EdgeShadow
 
