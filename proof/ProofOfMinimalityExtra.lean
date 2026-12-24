@@ -120,6 +120,7 @@ public import MinimalityExtra.M12Fits
 public import MinimalityExtra.NearSeptopertClassicOfTables
 public import MinimalityExtra.MinkowskiSum
 public import MinimalityExtra.OddMove
+public import MinimalityExtra.SevenVertexSymmetries
 public import MinimalityExtra.TriakisNear
 public import MinimalityExtra.TriakisTetrahedronFamily
 public import MinimalityExtra.TriakisTetrahedronRigid
@@ -1447,3 +1448,11 @@ theorem TriakisTetrahedron.triakisTetrahedraAreNoperts_of_tables (hF : TriakisTe
 /-- info: 'TriakisTetrahedron.triakisTetrahedraAreNoperts_of_tables' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TriakisTetrahedron.triakisTetrahedraAreNoperts_of_tables
+
+/-- info: 'MinimalityExtra.sevenVertexNopertSymmetries' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MinimalityExtra.sevenVertexNopertSymmetries
+
+/-- info: 'MinimalityExtra.septopertHasSixSymmetries' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MinimalityExtra.septopertHasSixSymmetries

@@ -4153,6 +4153,29 @@ def SymmetricSevenVertexNopertIsCappedOctahedron : Prop :=
   ∀ (vs : Finset ℝ³) (g : ℝ³ →ᵃⁱ[ℝ] ℝ³), vs.card ≤ 7 → (interior (convexHull ℝ (vs : Set ℝ³))).Nonempty →
     ¬ IsLocallyRupert vs → (∀ v ∈ vs, g v ∈ vs) → (∃ v ∈ vs, g v ≠ v) → IsCappedOctahedron vs
 
+/-- **A nopert with seven vertices has at most six symmetries.** Take a solid spanned by at most
+seven points that is not Rupert, or, more generally, not locally Rupert. At most six isometries of space map
+the set of these points to itself. They have a common fixed point among the points. Each of them is the identity, a
+third of a turn (three times the same is the identity), or the reflection in a plane `⟪n, y⟫ = c`. The Septopert has six
+symmetries (`SeptopertHasSixSymmetries`), so the bound is sharp.
+
+Why: Suppose that some symmetry moves a vertex. Then the solid is an octahedron with one cap
+(`SymmetricSevenVertexNopertIsCappedOctahedron`). The tip of the cap is the only vertex with three edges, so every symmetry
+fixes it and permutes the three vertices around it. These four points do not lie in a plane, so the
+permutation determines the symmetry. -/
+def SevenVertexNopertSymmetries : Prop :=
+  ∀ vs : Finset ℝ³, vs.card ≤ 7 → (interior (convexHull ℝ (vs : Set ℝ³))).Nonempty → ¬ IsLocallyRupert vs →
+    {g : ℝ³ → ℝ³ | Isometry g ∧ ∀ v ∈ vs, g v ∈ vs}.encard ≤ 6 ∧
+    ∃ v ∈ vs, ∀ g : ℝ³ → ℝ³, Isometry g → (∀ w ∈ vs, g w ∈ vs) → g v = v ∧
+      ((∀ y, g (g (g y)) = y) ∨ ∃ (n : ℝ³) (c : ℝ), ‖n‖ = 1 ∧ ∀ y, g y = y - (2 * (⟪n, y⟫ - c)) • n)
+
+/-- **The Septopert has exactly six symmetries**, the permutations of the three coordinates. By
+`SevenVertexNopertSymmetries`, no nopert with seven vertices has more. -/
+def SeptopertHasSixSymmetries : Prop :=
+  let x : Fin 7 → ℝ³ := ![!₂[-7, 7, 7], !₂[7, -7, 7], !₂[7, 7, -7], !₂[3, -4, -4], !₂[-4, 3, -4], !₂[-4, -4, 3],
+    !₂[7, 7, 7]]
+  {g : ℝ³ → ℝ³ | Isometry g ∧ ∀ v ∈ Finset.univ.image x, g v ∈ Finset.univ.image x}.encard = 6
+
 section TwistedSeptopert
 
 /-- **Turning the base triangle of the Septopert.** The Septopert has the vertices `(7, 7, 7)`, the permutations of
