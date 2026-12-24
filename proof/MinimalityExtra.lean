@@ -2237,6 +2237,36 @@ def SeptopertClassicIsLocallyUnique : Prop :=
       ∃ g : ℝ³ ≃ᵃⁱ[ℝ] ℝ³, ∀ (π : Equiv.Perm (Fin 3)) (i : Fin 7), ∃ j, ∀ k,
         g (w i) (π k) = g (w j) k
 
+/-- **Near the SeptopertM18, only solids with its symmetry can be Noperts.** Move the seven vertices of the
+SeptopertM18, all at once and in any directions, by less than some `ε > 0`. Then the new solid is Rupert, or it
+still has the symmetry of a triangular pyramid, in the sense of `SeptopertIsLocallyUnique`. No value of `ε` is
+given. The same then holds, with half of this `ε`, around every solid within `ε / 2` of the SeptopertM18. The
+coordinates are 32 times those of `septopertM18Pulled 0`. Not every symmetric solid nearby is a Nopert: pulling
+out one vertex along the axis keeps the symmetry and makes the solid locally Rupert
+(`PulledSeptopertM18IsLocallyRupert`). -/
+def SeptopertM18IsLocallyUnique : Prop :=
+  ∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin 7 → ℝ³,
+    (∀ i, ‖w i - (![!₂[-18, 9, 9], !₂[9, -18, 9],
+      !₂[9, 9, -18], !₂[17, 3, 3], !₂[3, 17, 3],
+      !₂[3, 3, 17], !₂[-9, -9, -9]] : Fin 7 → ℝ³) i‖ < ε) →
+    IsRupert (Finset.univ.image w) ∨
+      ∃ g : ℝ³ ≃ᵃⁱ[ℝ] ℝ³, ∀ (π : Equiv.Perm (Fin 3)) (i : Fin 7), ∃ j, ∀ k,
+        g (w i) (π k) = g (w j) k
+
+/-- **Near the SeptopertM12, only solids with its symmetry can be Noperts.** Move the seven vertices of the
+SeptopertM12, all at once and in any directions, by less than some `ε > 0`. Then the new solid is Rupert, or it
+still has the symmetry of a triangular pyramid, in the sense of `SeptopertIsLocallyUnique`. No value of `ε` is
+given. The same then holds, with half of this `ε`, around every solid within `ε / 2` of the SeptopertM12. The
+coordinates are 16 times those of the solid in `SeptopertM12.lean`. -/
+def SeptopertM12IsLocallyUnique : Prop :=
+  ∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin 7 → ℝ³,
+    (∀ i, ‖w i - (![!₂[-11, 7, 7], !₂[7, -11, 7],
+      !₂[7, 7, -11], !₂[12, 3, 3], !₂[3, 12, 3],
+      !₂[3, 3, 12], !₂[-5, -5, -5]] : Fin 7 → ℝ³) i‖ < ε) →
+    IsRupert (Finset.univ.image w) ∨
+      ∃ g : ℝ³ ≃ᵃⁱ[ℝ] ℝ³, ∀ (π : Equiv.Perm (Fin 3)) (i : Fin 7), ∃ j, ∀ k,
+        g (w i) (π k) = g (w j) k
+
 section EqualWidth
 
 /-- **No passage with equal widths.** If the inner and outer shadows of a nonempty convex body have

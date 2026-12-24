@@ -78,6 +78,8 @@ public import MinimalityExtra.ThirdTurn
 public import MinimalityExtra.SymmetricTricapped
 public import MinimalityExtra.SeptopertMirror
 public import MinimalityExtra.ClassicUnique
+public import MinimalityExtra.M18Unique
+public import MinimalityExtra.M12Unique
 public import MinimalityExtra.HubEdge
 public import MinimalityExtra.TetrahedronChain
 public import MinimalityExtra.SevenVertexTypes
@@ -871,3 +873,15 @@ info: 'MinimalityExtra.twoUnlevelTypesAreLocallyRupert' depends on axioms: [prop
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.twoUnlevelTypesAreLocallyRupert
+
+/--
+info: 'MinimalityExtra.septopertM18IsLocallyUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.septopertM18IsLocallyUnique
+
+/--
+info: 'MinimalityExtra.septopertM12IsLocallyUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.septopertM12IsLocallyUnique
