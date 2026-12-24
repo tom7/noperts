@@ -117,6 +117,9 @@ public import MinimalityExtra.QuadrilateralShadow
 public import MinimalityExtra.LevelSide
 public import MinimalityExtra.TricappedNoperts
 public import MinimalityExtra.NearSeptopertClassic
+public import MinimalityExtra.OddMove
+public import MinimalityExtra.Rhombicosidodecahedron
+public import MinimalityExtra.SeptopertNotIsolated
 public import MinimalityExtra.OnlyGlobal
 public import MinimalityExtra.OnlyLocal
 public import MinimalityExtra.StrictSeptOnlyGlobal
@@ -1362,3 +1365,13 @@ info: 'MinimalityExtra.levelSideWithHigherNeighborIsLocallyRupert' depends on ax
 -- This one has two hypotheses about Septopert Classic that are not proved yet.
 /-- info: 'MinimalityExtra.nopertsNearSeptopertClassic_of' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms MinimalityExtra.nopertsNearSeptopertClassic_of
+
+-- Centrally symmetric noperts with an odd move are not isolated; the rhombicosidodecahedron; the Septopert.
+/-- info: 'MinimalityExtra.nopertWithOddMoveIsNotIsolated' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.nopertWithOddMoveIsNotIsolated
+/-- info: 'MinimalityExtra.oddMoveIffAsymmetricSummand' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.oddMoveIffAsymmetricSummand
+/-- info: 'MinimalityExtra.rhombicosidodecahedronIsNotIsolated' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.rhombicosidodecahedronIsNotIsolated
+/-- info: 'MinimalityExtra.SeptopertNotIsolated.hasNopertsNearby' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.SeptopertNotIsolated.hasNopertsNearby
