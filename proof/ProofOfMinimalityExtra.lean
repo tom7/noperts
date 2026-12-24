@@ -119,6 +119,7 @@ public import MinimalityExtra.TricappedNoperts
 public import MinimalityExtra.NearSeptopertClassicOfTables
 public import MinimalityExtra.MinkowskiSum
 public import MinimalityExtra.OddMove
+public import MinimalityExtra.TriakisTetrahedron
 public import MinimalityExtra.Rhombicosidodecahedron
 public import MinimalityExtra.SeptopertNotIsolated
 public import MinimalityExtra.OnlyGlobal
@@ -1385,3 +1386,18 @@ info: 'MinimalityExtra.minkowskiSumIsRupert' depends on axioms: [propext, Classi
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.minkowskiSumIsRupert
+
+theorem MinimalityExtra.lowOrHighTriakisTetrahedronIsLocallyRupert : MinimalityExtra.LowOrHighTriakisTetrahedronIsLocallyRupert := by
+  rintro a (⟨h0, h1⟩ | ⟨h0, h1⟩)
+  · exact TriakisTetrahedron.isLocallyRupert_of_lt h0 h1
+  · have h3 : (0 : ℝ) < √3 := by positivity
+    have h2 : 1 < a * √3 := (div_lt_iff₀ h3).1 h0
+    have ha : 0 < a := (by positivity : (0 : ℝ) < 1 / √3).trans h0
+    refine TriakisTetrahedron.isLocallyRupert_of_gt ha ?_ h1
+    nlinarith [Real.mul_self_sqrt (show (0 : ℝ) ≤ 3 by norm_num)]
+
+/--
+info: 'MinimalityExtra.lowOrHighTriakisTetrahedronIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.lowOrHighTriakisTetrahedronIsLocallyRupert
