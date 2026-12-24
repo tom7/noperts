@@ -41,6 +41,7 @@ public import MinimalityExtra.LimitRows
 public import MinimalityExtra.LocallyRupert
 public import MinimalityExtra.LocallyRupertSeven
 public import MinimalityExtra.TetrahedronChain
+public import MinimalityExtra.SevenVertexTypes
 public import MinimalityExtra.MirrorSolid
 public import MinimalityExtra.SymmetryLimit
 public import MinimalityExtra.RobustCriterion
@@ -360,6 +361,16 @@ info: 'MinimalityExtra.tetrahedronChainsExist' depends on axioms: [propext, Clas
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.tetrahedronChainsExist
+/--
+info: 'MinimalityExtra.sevenVertexNopertTypes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.sevenVertexNopertTypes
+/--
+info: 'MinimalityExtra.sevenVertexLocalNopertTypes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.sevenVertexLocalNopertTypes
 
 /--
 info: 'MinimalityExtra.mirrorWithThreeVerticesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -2178,6 +2178,54 @@ def TetrahedronChainsExist : Prop :=
 
 end TetrahedronChain
 
+section SevenVertexTypes
+
+/-! There are five types of solids with seven vertices and only triangular faces. Two of them are
+chains of tetrahedra, so these solids are locally Rupert. The other three are defined here. The ten
+listed triangles are all the faces, since each of their edges belongs to two of them. -/
+
+/-- `vs` is the set of vertices of a tetrahedron `0123` with a cap on three of its faces: `4` on
+`012`, `5` on `023` and `6` on `013`. The degrees of the vertices are 6, 5, 5, 5, 3, 3, 3. -/
+def IsTricappedTetrahedron (vs : Finset ℝ³) : Prop :=
+  HasFaces vs [{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3},
+    {1, 2, 4}, {1, 3, 6}, {2, 3, 5}]
+
+/-- `vs` is the set of vertices of a bipyramid over a pentagon `01234` with the apexes `5` and `6`.
+The pentagon does not have to be flat. The degrees of the vertices are 4, 4, 4, 4, 4, 5, 5. -/
+def IsPentagonalBipyramid (vs : Finset ℝ³) : Prop :=
+  HasFaces vs [{0, 1, 5}, {1, 2, 5}, {2, 3, 5}, {3, 4, 5}, {0, 4, 5}, {0, 1, 6}, {1, 2, 6},
+    {2, 3, 6}, {3, 4, 6}, {0, 4, 6}]
+
+/-- `vs` is the set of vertices of an octahedron with a cap `6` on its face `012`. The opposite pairs
+of the octahedron are `03`, `14` and `25`. The degrees of the vertices are 5, 5, 5, 4, 4, 4, 3. The
+Septopert has this type. -/
+def IsCappedOctahedron (vs : Finset ℝ³) : Prop :=
+  HasFaces vs [{0, 1, 6}, {1, 2, 6}, {0, 2, 6}, {0, 1, 5}, {1, 2, 3}, {0, 2, 4}, {0, 4, 5},
+    {1, 3, 5}, {2, 3, 4}, {3, 4, 5}]
+
+/-- **A Nopert with seven vertices has one of three types.** A solid spanned by at most seven points
+that is not Rupert is a tetrahedron with three caps, a bipyramid over a pentagon, or an octahedron
+with one cap. This strengthens `AnySevenVertexNopertIsSimplicial`. The Septopert is an example of
+the third type. We do not know if there are Noperts of the first two types. -/
+def SevenVertexNopertTypes : Prop :=
+  ∀ vs : Finset ℝ³, vs.card ≤ 7 → (interior (convexHull ℝ (vs : Set ℝ³))).Nonempty →
+    ¬ IsRupert vs →
+    IsTricappedTetrahedron vs ∨ IsPentagonalBipyramid vs ∨ IsCappedOctahedron vs
+
+/-- **A solid with at most seven vertices that is not locally Rupert has one of five types**: the
+three types of `SevenVertexNopertTypes`, or one of the two exceptions in
+`NonSimplicialSevenVerticesLocallyRupert`. -/
+def SevenVertexLocalNopertTypes : Prop :=
+  ∀ vs : Finset ℝ³, vs.card ≤ 7 → (interior (convexHull ℝ (vs : Set ℝ³))).Nonempty →
+    ¬ IsLocallyRupert vs →
+    IsTricappedTetrahedron vs ∨ IsPentagonalBipyramid vs ∨ IsCappedOctahedron vs ∨
+      HasFaces vs [{0, 1, 2}, {0, 1, 6}, {0, 2, 5}, {0, 3, 4, 5}, {0, 4, 6}, {1, 2, 6},
+        {2, 3, 5}, {2, 3, 6}, {3, 4, 6}] ∨
+      HasFaces vs [{0, 1, 2}, {0, 1, 5}, {0, 2, 3}, {0, 3, 5}, {1, 2, 4}, {1, 4, 5, 6},
+        {2, 3, 4}, {3, 4, 6}, {3, 5, 6}]
+
+end SevenVertexTypes
+
 /-- **A mirror with three vertices in it.** Three vertices of a solid with 7 vertices lie in the plane
 `⟪n, ·⟫ = h`, and the reflection in this plane swaps the other four in two pairs. If one of the pairs
 is joined by a segment through the interior of the solid, then the solid is locally Rupert. This
