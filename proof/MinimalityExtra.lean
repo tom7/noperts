@@ -3077,6 +3077,53 @@ def EdgesAreSidesOfFaces : Prop :=
     ConvexIndependent ℝ ((↑) : V → ℝ³) → FaceCycles V φ c → 0 < m →
     (IsEdge V v w ↔ ∃ i k, c i k = v ∧ c i (k + 1) = w)
 
+/-- **Only the edges count.** This is `DepthsLikeALinearFunctionIsLocallyRupert` with a weaker assumption: The condition is needed only for the two ends
+of an edge of the solid that lies over a side of the shadow. If a face is seen from the side, then other pairs of its vertices are free.
+
+Why: After a small change of the view, each side of the shadow is the shadow of one edge. -/
+def EdgeDepthsLikeALinearFunctionIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (u l : ℝ³), ConvexIndependent ℝ ((↑) : V → ℝ³) → 3 ≤ V.card → u ≠ 0 → ⟪l, u⟫ = 0 →
+    (∀ v w, IsEdge V v w → IsOverOneSide V u v w →
+      ⟪u, w - v⟫ = ⟪l, w - v⟫ ∨ 0 < ⟪l, w - v⟫ * ⟪u, w - v⟫) →
+    IsLocallyRupert V
+
+/-- **All edges rise in two orthogonal directions together.** Let `u` and `l` be orthogonal. If each edge of a solid that rises in the direction `u` also
+rises in the direction `l`, and the other way round, and no edge is orthogonal to `u` or `l`, then the solid is locally Rupert.
+
+Why: Look along `u`. The depths change along the sides of the shadow like the linear function `l` on the screen. -/
+def EdgesRiseTogetherIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (u l : ℝ³), ConvexIndependent ℝ ((↑) : V → ℝ³) → 3 ≤ V.card → ⟪l, u⟫ = 0 →
+    (∀ v w, IsEdge V v w → 0 < ⟪l, w - v⟫ * ⟪u, w - v⟫) →
+    IsLocallyRupert V
+
+open Classical in
+/-- **All edges make small angles with a plane.** Let `n` be a unit vector, and suppose that no edge of the solid has the direction `n`. Let `θ` be the angle
+of an edge with the plane orthogonal to `n`. If the sum of `arcsin (tan θ)` over all edges is less than `π / 2`, then the solid is locally Rupert.
+(The sum below has each edge twice, once from each end, and so the bound is `π`.) The solid can have any number of vertices. For example, 15 edges with
+angles of at most 5.9 degrees are enough.
+
+Why: Let `a` be a unit vector in the plane. An edge with the part `p` in the plane and the height `h` rises together in the directions `a + n` and `a - n` if
+`|⟪a, p⟫| > |h|`. This fails only for `a` in two arcs, each of the length `2 arcsin (tan θ)`. All these arcs together do not cover the circle. So there is a
+direction `a` that is good for all edges; see `EdgesRiseTogetherIsLocallyRupert`. -/
+def SmallAnglesWithAPlaneIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (n : ℝ³), ConvexIndependent ℝ ((↑) : V → ℝ³) → 3 ≤ V.card → ‖n‖ = 1 →
+    (∀ v w, IsEdge V v w → w - v ≠ ⟪n, w - v⟫ • n) →
+    ∑ e ∈ (V ×ˢ V).filter (fun e => IsEdge V e.1 e.2),
+      Real.arcsin (|⟪n, e.2 - e.1⟫| / ‖e.2 - e.1 - ⟪n, e.2 - e.1⟫ • n‖) < Real.pi →
+    IsLocallyRupert V
+
+/-- **Flat solids are locally Rupert, with a number.** A solid has `N` vertices, and `n` is a unit vector. For each edge, let `h` be the height of the edge in the
+direction `n`, and let `p` be the length of its projection to the plane orthogonal to `n`. If `N (N - 1) h < 2 p` for all edges, then the
+solid is locally Rupert.
+
+For example, this is so if all vertices are between two planes with the distance `d`, and the projections of any two vertices to these planes have a distance
+greater than `N (N - 1) d / 2`. For seven vertices this is `21 d`. A short steep edge is not allowed. -/
+def FlatSolidIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (n : ℝ³), ConvexIndependent ℝ ((↑) : V → ℝ³) → 3 ≤ V.card → ‖n‖ = 1 →
+    (∀ v w, IsEdge V v w →
+      (V.card * (V.card - 1) : ℝ) * |⟪n, w - v⟫| < 2 * ‖w - v - ⟪n, w - v⟫ • n‖) →
+    IsLocallyRupert V
+
 end EdgeShadow
 
 /-! ## The view perpendicular to a plane through vertices -/

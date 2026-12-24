@@ -32,6 +32,7 @@ public import MinimalityExtra.TorqueForms
 public import MinimalityExtra.TwoDisjointFaces
 public import MinimalityExtra.QuadrilateralTwoSides
 public import MinimalityExtra.LinearDepth
+public import MinimalityExtra.FlatSolids
 public import MinimalityExtra.SmallNoperts
 public import MinimalityExtra.FreeCorners
 public import MinimalityExtra.SymmetricBipyramid
@@ -513,6 +514,32 @@ info: 'MinimalityExtra.depthsLikeALinearFunctionIsLocallyRupert' depends on axio
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.depthsLikeALinearFunctionIsLocallyRupert
+
+/--
+info: 'MinimalityExtra.edgeDepthsLikeALinearFunctionIsLocallyRupert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.edgeDepthsLikeALinearFunctionIsLocallyRupert
+
+/--
+info: 'MinimalityExtra.edgesRiseTogetherIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.edgesRiseTogetherIsLocallyRupert
+
+/--
+info: 'MinimalityExtra.smallAnglesWithAPlaneIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.smallAnglesWithAPlaneIsLocallyRupert
+
+/--
+info: 'MinimalityExtra.flatSolidIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.flatSolidIsLocallyRupert
 
 /--
 info: 'MinimalityExtra.twoParallelFacesAtAnAngleIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]

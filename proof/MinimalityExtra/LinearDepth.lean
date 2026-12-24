@@ -68,25 +68,44 @@ theorem _root_.Minimality.EdgeShadow.RimEdge.isOverOneSide {V : Finset ℝ³} {w
     rw [det3_eq_inner_view, inner_sub_right] at this
     rw [inner_neg_left, inner_neg_left]; linarith
 
-/-- **The rim has one hill.** The screen function is `⟪n, u⟫ ⟪u, x⟫ - ⟪u, u⟫ ⟪n, x⟫`, which is zero at `x = u`. It depends
+theorem _root_.MinimalityExtra.IsEdge.symm {V : Finset ℝ³} {v w : ℝ³} (h : IsEdge V v w) : IsEdge V w v := by
+  obtain ⟨hv, hw, hne, χ, h1, h2, h3⟩ := h
+  exact ⟨hw, hv, hne.symm, χ, h2, h1, fun x hx a b => h3 x hx b a⟩
+
+/-- An edge of the rim is an edge of the solid: The plane through it and the direction of the view touches no other vertex. -/
+theorem _root_.Minimality.EdgeShadow.RimEdge.isEdge {V : Finset ℝ³} {w x y : ℝ³} (h : RimEdge V w x y) : IsEdge V x y := by
+  obtain ⟨hx, hy, hne, h⟩ := h
+  have e : ∀ z, ((innerₛₗ ℝ (-Minimality.cross w (y - x))).toAffineMap -
+      AffineMap.const ℝ ℝ³ ⟪-Minimality.cross w (y - x), x⟫) z = -Minimality.det3 (y - x) (z - x) w := by
+    intro z
+    rw [det3_eq_inner_view]
+    simp only [FunLike.coe_sub, Pi.sub_apply, LinearMap.coe_toAffineMap, innerₛₗ_apply_apply, AffineMap.const_apply,
+      inner_neg_left, inner_sub_right]
+    ring
+  refine ⟨hx, hy, hne, _, (e x).trans ?_, (e y).trans ?_, fun z hz h1 h2 => ?_⟩
+  · simp only [Minimality.det3_expand, PiLp.sub_apply]; ring
+  · simp only [Minimality.det3_expand, PiLp.sub_apply]; ring
+  · rw [e]; linarith [h z hz h1 h2]
+
+/-- **The rim has one hill.** Only the edges of the solid over the sides of the shadow need the condition. The screen function is `⟪n, u⟫ ⟪u, x⟫ - ⟪u, u⟫ ⟪n, x⟫`, which is zero at `x = u`. It depends
 continuously on `u`, and so the condition survives a small change of the view. -/
 theorem hasInwardMotion {V : Finset ℝ³} {n u : ℝ³}
     (hline : ∀ x ∈ V, ∀ y ∈ V, ∀ z ∈ V, x ≠ y → x ≠ z → y ≠ z → Minimality.cross (y - x) (z - x) ≠ 0)
     (hcard : 3 ≤ V.card) (hN : ⟪n, u⟫ ≠ 0)
-    (h : ∀ v ∈ V, ∀ w ∈ V, v ≠ w → IsOverOneSide V u v w → ⟪n, w - v⟫ = 0 ∨
+    (h : ∀ v w, IsEdge V v w → IsOverOneSide V u v w → ⟪n, w - v⟫ = 0 ∨
       0 < ⟪n, u⟫ * ⟪u, w - v⟫ * (⟪n, u⟫ * ⟪u, w - v⟫ - ⟪u, u⟫ * ⟪n, w - v⟫)) :
     Minimality.HasInwardMotion V := by
   classical
-  have hev : ∀ᶠ z in 𝓝 u, ⟪n, z⟫ ≠ 0 ∧ ∀ t ∈ V ×ˢ V, t.1 ≠ t.2 → IsOverOneSide V z t.1 t.2 → ⟪n, t.2 - t.1⟫ = 0 ∨
+  have hev : ∀ᶠ z in 𝓝 u, ⟪n, z⟫ ≠ 0 ∧ ∀ t ∈ V ×ˢ V, IsEdge V t.1 t.2 → IsOverOneSide V z t.1 t.2 → ⟪n, t.2 - t.1⟫ = 0 ∨
       0 < ⟪n, z⟫ * ⟪z, t.2 - t.1⟫ * (⟪n, z⟫ * ⟪z, t.2 - t.1⟫ - ⟪z, z⟫ * ⟪n, t.2 - t.1⟫) := by
     refine ((show Continuous fun z : ℝ³ => ⟪n, z⟫ by fun_prop).continuousAt.eventually_ne hN).and
       ((eventually_all_finset _).2 fun t ht => ?_)
-    obtain ⟨h1, h2⟩ := mem_product.1 ht
-    by_cases hne : t.1 = t.2
-    · exact Eventually.of_forall fun z h => absurd hne h
+    by_cases hE : IsEdge V t.1 t.2
+    swap
+    · exact Eventually.of_forall fun z h => absurd h hE
     refine (eventually_of_isOverOneSide (fun z => ⟪n, t.2 - t.1⟫ = 0 ∨
       0 < ⟪n, z⟫ * ⟪z, t.2 - t.1⟫ * (⟪n, z⟫ * ⟪z, t.2 - t.1⟫ - ⟪z, z⟫ * ⟪n, t.2 - t.1⟫)) ?_
-      (h _ h1 _ h2 hne)).mono fun z hz _ => hz
+      (h _ _ hE)).mono fun z hz _ => hz
     by_cases h0 : ⟪n, t.2 - t.1⟫ = 0
     · simp [h0]
     · simp only [h0, false_or]
@@ -119,15 +138,16 @@ theorem hasInwardMotion {V : Finset ℝ³} {n u : ℝ³}
   have hLsub : ∀ e f, L (e - f) = L e - L f := by
     intro e f; simp only [hL, inner_sub_right]; ring
   -- on the rim it changes like the depth
-  have hdown : ∀ x ∈ V, ∀ y ∈ V, x ≠ y → IsOverOneSide V w x y → ⟪x, w⟫ ≤ ⟪y, w⟫ → L (x - y) < 0 := by
-    intro x hx y hy hne hs hle
+  have hdown : ∀ x ∈ V, ∀ y ∈ V, IsEdge V x y → IsOverOneSide V w x y → ⟪x, w⟫ ≤ ⟪y, w⟫ → L (x - y) < 0 := by
+    intro x hx y hy hE hs hle
+    have hne := hE.2.2.1
     have h1 : 0 < ⟪w, y - x⟫ := by
       refine lt_of_le_of_ne ?_ (hdepth x hx y hy hne).symm
       rw [inner_sub_right, real_inner_comm, real_inner_comm x w]; linarith
     have e : L (x - y) = -(⟪n, w⟫ * (⟪n, w⟫ * ⟪w, y - x⟫ - ⟪w, w⟫ * ⟪n, y - x⟫)) := by
       simp only [hL, inner_sub_right]; ring
     rw [e, neg_lt_zero]
-    rcases hP (x, y) (by simp [hx, hy]) hne hs with h2 | h2
+    rcases hP (x, y) (by simp [hx, hy]) hE hs with h2 | h2
     · simp only at h2
       rw [h2, mul_zero, sub_zero, ← mul_assoc]
       exact mul_pos (mul_self_pos.2 hNw) h1
@@ -152,10 +172,10 @@ theorem hasInwardMotion {V : Finset ℝ³} {n u : ℝ³}
     have a2 := hyz.2.2.2 t ht t2 t1
     rw [Minimality.EdgeShadow.det3_reverse] at a1
     linarith
-  have L1 : L (x - y) < 0 := hdown x hx y hy hxy.2.2.1 (hxy.isOverOneSide (hcr x hx y hy hxy.2.2.1)) hyx
+  have L1 : L (x - y) < 0 := hdown x hx y hy hxy.isEdge (hxy.isOverOneSide (hcr x hx y hy hxy.2.2.1)) hyx
   have L2 : L (z - y) < 0 := by
     obtain ⟨m, m0, m1, m2, m3⟩ := hyz.isOverOneSide (hcr y hy z hz hyz.2.2.1)
-    exact hdown z hz y hy hyz.2.2.1.symm ⟨m, m0, m1, m2.symm, by rwa [← m2]⟩ hzy
+    exact hdown z hz y hy hyz.isEdge.symm ⟨m, m0, m1, m2.symm, by rwa [← m2]⟩ hzy
   obtain ⟨r, s, t, hr, hs, e⟩ := Minimality.TwoSides.cone hxy hyz hxz top htop
   have L3 : 0 ≤ L (top - y) := by rw [hLsub]; linarith [hmax y hy]
   have hxt : x ≠ top := by rintro rfl; linarith
@@ -204,7 +224,8 @@ theorem depthsLikeALinearFunctionIsLocallyRupert : DepthsLikeALinearFunctionIsLo
   have hW : 0 < ⟪u, u⟫ := real_inner_self_pos.2 hu
   have hN : ⟪u - l, u⟫ = ⟪u, u⟫ := by rw [inner_sub_left, hl, sub_zero]
   refine (LinearDepth.hasInwardMotion (n := u - l) (u := u) (Minimality.EdgeShadow.cross_ne_zero_of_convexIndependent hV)
-    hcard (by rw [hN]; exact hW.ne') fun v hv w hw hne hs => ?_).isLocallyRupert
+    hcard (by rw [hN]; exact hW.ne') fun v w hE hs => ?_).isLocallyRupert
+  obtain ⟨hv, hw, hne, -⟩ := hE
   rcases h v hv w hw hne hs with h1 | h1
   · left; rw [inner_sub_left, h1, sub_self]
   · right
@@ -215,7 +236,8 @@ theorem depthsLikeALinearFunctionIsLocallyRupert : DepthsLikeALinearFunctionIsLo
 theorem twoParallelFacesAtAnAngleIsLocallyRupert : TwoParallelFacesAtAnAngleIsLocallyRupert := by
   intro V n u hV hcard hN hin h
   refine (LinearDepth.hasInwardMotion (n := n) (u := u) (Minimality.EdgeShadow.cross_ne_zero_of_convexIndependent hV)
-    hcard hN.ne' fun v hv w hw _ hs => ?_).isLocallyRupert
+    hcard hN.ne' fun v w hE hs => ?_).isLocallyRupert
+  obtain ⟨hv, hw, -⟩ := hE
   have hW : 0 ≤ ⟪u, u⟫ := real_inner_self_nonneg
   have key : ∀ g ∈ V, ∀ f ∈ V, ⟪n, g⟫ = 0 → ⟪n, f⟫ = 1 → IsOverOneSide V u g f →
       0 < ⟪n, u⟫ * ⟪u, f - g⟫ * (⟪n, u⟫ * ⟪u, f - g⟫ - ⟪u, u⟫) := by
@@ -244,7 +266,8 @@ theorem twoParallelFacesAtAnAngleIsLocallyRupert : TwoParallelFacesAtAnAngleIsLo
 theorem faceThatHidesTheRestIsLocallyRupert : FaceThatHidesTheRestIsLocallyRupert := by
   intro V n d c hV hcard hN hin
   refine (LinearDepth.hasInwardMotion (n := n) (u := d) (Minimality.EdgeShadow.cross_ne_zero_of_convexIndependent hV)
-    hcard hN fun v hv w hw _ hs => Or.inl ?_).isLocallyRupert
+    hcard hN fun v w hE hs => Or.inl ?_).isLocallyRupert
+  obtain ⟨hv, hw, -⟩ := hE
   rcases hin v hv with v0 | hv'
   · rcases hin w hw with w0 | hw'
     · rw [inner_sub_right, v0, w0, sub_self]
