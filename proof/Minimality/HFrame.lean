@@ -1,6 +1,7 @@
 module
 
-public import Minimality.HEnd
+public import Mathlib.GroupTheory.CosetCover
+public import Minimality.EdgeView
 
 @[expose] public section
 

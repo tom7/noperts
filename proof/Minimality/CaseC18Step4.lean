@@ -1,7 +1,10 @@
 module
 
 public import Minimality.ZModLemmas
-public import Minimality.CaseC18Vertex
+public import Mathlib.Analysis.Convex.KreinMilman
+public import Minimality.CaseC09Cross
+public import Minimality.CaseC18Frame
+public import Minimality.RobustAxis
 public import Minimality.DepthSepTorque
 public import Minimality.SlideDS
 

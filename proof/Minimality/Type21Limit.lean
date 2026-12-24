@@ -11,7 +11,8 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 public import Mathlib.LinearAlgebra.FreeModule.PID
 public import Mathlib.RingTheory.RegularLocalRing.Defs
 public import Minimality.Sector
-public import Minimality.CaseC18Vertex
+public import Minimality.CaseC09Cross
+public import Minimality.CaseC18Frame
 public import Minimality.Type29K4
 import Mathlib.Topology.GDelta.MetrizableSpace
 

@@ -1,6 +1,7 @@
 module
 
-public import Minimality.CaseC18Bridge
+public import Minimality.CaseC09Cross
+public import Minimality.CaseC18Frame
 public import Minimality.FirstOrder
 
 @[expose] public section
@@ -183,44 +184,6 @@ theorem rupert_of_foCert_eventually (σ : ℝ) (u d ωc m : C3)
   exact F.rupert_of_foCert σ _ ωc m hne' hε
 
 /-! ### Group F2: rescaling `e` -/
-
-/-- Replace `e` by `c • e` (`c > 0`): the same seven points, `z`-coordinates divided by `c`,
-`gg` multiplied by `c ^ 2`, `a11, a12, a22` unchanged.  Used to normalise `h = 1` on the family E. -/
-noncomputable def scaleE (c : ℝ) (hc : 0 < c) : Frame7 x where
-  base := F.base
-  u1 := F.u1
-  u2 := F.u2
-  e := c • F.e
-  indep := by
-    have h := Fintype.linearIndependent_iff.mp F.indep
-    refine Fintype.linearIndependent_iff.mpr fun g hg => ?_
-    simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons] at hg
-    have h' := h ![g 0, g 1, g 2 * c] (by
-      simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one,
-        Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
-      rw [← hg]; module)
-    have a0 := h' 0
-    have a1 := h' 1
-    have a2 := h' 2
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-      Matrix.head_cons, Matrix.tail_cons] at a0 a1 a2
-    intro i
-    fin_cases i
-    · exact a0
-    · exact a1
-    · exact (mul_eq_zero.mp a2).resolve_right hc.ne'
-  inner_u1_e := by rw [real_inner_smul_right, F.inner_u1_e, mul_zero]
-  inner_u2_e := by rw [real_inner_smul_right, F.inner_u2_e, mul_zero]
-  ptC := fun j => ⟨(F.ptC j).x, (F.ptC j).y, (F.ptC j).z / c⟩
-  x_eq := fun j => by
-    rw [F.x_eq j, smul_smul, div_mul_cancel₀ _ hc.ne']
-
-theorem scaleE_ptC (c : ℝ) (hc : 0 < c) (j : Fin 7) :
-    (F.scaleE c hc).ptC j = ⟨(F.ptC j).x, (F.ptC j).y, (F.ptC j).z / c⟩ := rfl
-theorem scaleE_gg (c : ℝ) (hc : 0 < c) : (F.scaleE c hc).gg = c ^ 2 * F.gg := by
-  show ⟪c • F.e, c • F.e⟫ = c ^ 2 * ⟪F.e, F.e⟫
-  rw [real_inner_smul_left, real_inner_smul_right]; ring
 
 end Frame7
 

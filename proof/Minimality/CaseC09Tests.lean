@@ -68,25 +68,6 @@ noncomputable def ptC (j : Fin 7) : C3 := ⟨F.cx j, F.cy j, F.cz j⟩
 
 end Frame09
 
-private lemma affineIndependent_of_pair {a b c : ℝ³}
-    (h : ∀ s t : ℝ, s • (b - a) + t • (c - a) = 0 → s = 0 ∧ t = 0) :
-    AffineIndependent ℝ ![a, b, c] := by
-  rw [affineIndependent_iff_not_collinear_set]
-  intro hcol
-  obtain ⟨v, hv⟩ := (collinear_iff_of_mem (p₀ := a) (by simp)).mp hcol
-  obtain ⟨rb, hrb⟩ := hv b (by simp)
-  obtain ⟨rc, hrc⟩ := hv c (by simp)
-  rw [vadd_eq_add] at hrb hrc
-  have hb : b - a = rb • v := by rw [hrb]; abel
-  have hc : c - a = rc • v := by rw [hrc]; abel
-  have := h rc (-rb) (by rw [hb, hc, smul_smul, neg_smul, smul_smul, mul_comm]; simp)
-  obtain ⟨h1, h2⟩ := this
-  have h2' : rb = 0 := by linarith
-  have h0 : b - a = 0 := by rw [hb, h2']; simp
-  have h0' : c - a = 0 := by rw [hc, h1]; simp
-  have := h 1 0 (by rw [h0]; simp)
-  exact one_ne_zero this.1
-
 end Minimality.CaseC09
 
 /-! ### An arbitrary frame of the seven points -/
@@ -147,24 +128,6 @@ lemma coord_zero {a b c : ℝ} (h : a • F.u1 + b • F.u2 + c • F.e = 0) :
     simpa [Fin.sum_univ_three] using h)
   exact ⟨this 0, this 1, this 2⟩
 
-lemma exists_normal (a1 a2 a3 : ℝ) :
-    ∃ N : ℝ³, ∀ a b c : ℝ, ⟪N, a • F.u1 + b • F.u2 + c • F.e⟫ = a1 * a + a2 * b + a3 * c := by
-  let ℓ : ℝ³ →ₗ[ℝ] ℝ := F.basis.constr ℝ ![a1, a2, a3]
-  refine ⟨(InnerProductSpace.toDual ℝ ℝ³).symm (LinearMap.toContinuousLinearMap ℓ), fun a b c => ?_⟩
-  rw [InnerProductSpace.toDual_symm_apply]
-  have h0 : ℓ F.u1 = a1 := by
-    have := F.basis.constr_basis ℝ ![a1, a2, a3] 0
-    rwa [F.basis_apply] at this
-  have h1 : ℓ F.u2 = a2 := by
-    have := F.basis.constr_basis ℝ ![a1, a2, a3] 1
-    rwa [F.basis_apply] at this
-  have h2 : ℓ F.e = a3 := by
-    have := F.basis.constr_basis ℝ ![a1, a2, a3] 2
-    rwa [F.basis_apply] at this
-  show ℓ _ = _
-  rw [map_add, map_add, map_smul, map_smul, map_smul, h0, h1, h2]
-  simp only [smul_eq_mul]; ring
-
 lemma x_sub (j i : Fin 7) : x j - x i = F.fvC ((F.ptC j).sub (F.ptC i)) := by
   rw [F.x_eq j, F.x_eq i]
   simp only [fvC, C3.sub]
@@ -190,11 +153,6 @@ lemma det3_fvC (a b w : C3) :
 lemma inner_fvC (p q : C3) : ⟪F.fvC p, F.fvC q⟫ = F.GG p q := by
   simp only [fvC, GG, Gf]
   rw [F.inner_frame]
-
-lemma inner_x_fvC (j : Fin 7) (q : C3) :
-    ⟪x j, F.fvC q⟫ = ⟪F.base, F.fvC q⟫ + F.GG (F.ptC j) q := by
-  conv_lhs => rw [F.x_eq' j]
-  rw [inner_add_left, F.inner_fvC]
 
 lemma kap_ne : F.kap ≠ 0 := by
   intro h0
@@ -224,81 +182,6 @@ lemma GG_self_pos (p : C3) (hp : p.x ≠ 0 ∨ p.y ≠ 0 ∨ p.z ≠ 0) : 0 < F.
   · exact h this.1
   · exact h this.2.1
   · exact h this.2.2
-
-/-- **Theorem 5 in frame coordinates.**  `W = {x j | j ∈ I}` lies in the plane
-`a₁ cx + a₂ cy + a₃ cz = c₀`, contains three points of independent directions, and along the view
-`u₀ = p u₁ + q u₂ + r e` every other point of the set reaches a point of `W` with positive
-weights. -/
-theorem rupert_crossing (hx : Function.Injective x) (I : Finset (Fin 7)) (j0 j1 j2 : Fin 7)
-    (h0 : j0 ∈ I) (h1 : j1 ∈ I) (h2 : j2 ∈ I)
-    (hind : ∀ s t : ℝ,
-      s * ((F.ptC j1).x - (F.ptC j0).x) + t * ((F.ptC j2).x - (F.ptC j0).x) = 0 →
-      s * ((F.ptC j1).y - (F.ptC j0).y) + t * ((F.ptC j2).y - (F.ptC j0).y) = 0 →
-      s * ((F.ptC j1).z - (F.ptC j0).z) + t * ((F.ptC j2).z - (F.ptC j0).z) = 0 → s = 0 ∧ t = 0)
-    (a1 a2 a3 c0 : ℝ) (hplane : ∀ j ∈ I, a1 * (F.ptC j).x + a2 * (F.ptC j).y + a3 * (F.ptC j).z = c0)
-    (p q r : ℝ) (hnp : a1 * p + a2 * q + a3 * r ≠ 0)
-    (hcross : ∀ i : Fin 7, i ∉ I → ∃ (τ : ℝ) (m : Fin 7 → ℝ), (∀ j ∈ I, 0 < m j) ∧
-      ∑ j ∈ I, m j = 1 ∧ ∑ j ∈ I, m j * (F.ptC j).x = (F.ptC i).x + τ * p ∧
-      ∑ j ∈ I, m j * (F.ptC j).y = (F.ptC i).y + τ * q ∧
-      ∑ j ∈ I, m j * (F.ptC j).z = (F.ptC i).z + τ * r) :
-    IsRupert (Finset.univ.image x) := by
-  classical
-  obtain ⟨N, hN⟩ := F.exists_normal a1 a2 a3
-  have hNpt : ∀ j : Fin 7, ⟪N, x j⟫ = ⟪N, F.base⟫ +
-      (a1 * (F.ptC j).x + a2 * (F.ptC j).y + a3 * (F.ptC j).z) := by
-    intro j
-    rw [F.x_eq j, add_assoc, add_assoc, ← add_assoc ((F.ptC j).x • F.u1), inner_add_right]
-    rw [show (F.ptC j).x • F.u1 + (F.ptC j).y • F.u2 + (F.ptC j).z • F.e =
-      (F.ptC j).x • F.u1 + (F.ptC j).y • F.u2 + (F.ptC j).z • F.e from rfl]
-    rw [hN]
-  set W : Finset ℝ³ := I.image x with hW
-  have hWV : W ⊆ Finset.univ.image x := Finset.image_subset_image (Finset.subset_univ _)
-  have hWN : ∀ w ∈ W, ⟪N, w⟫ = ⟪N, F.base⟫ + c0 := by
-    intro w hw
-    obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hw
-    rw [hNpt, hplane j hj]
-  have hind3 : AffineIndependent ℝ ![x j0, x j1, x j2] := by
-    refine affineIndependent_of_pair fun s t hst => hind s t ?_ ?_ ?_ |> fun h => h
-    all_goals
-      have e : s • (x j1 - x j0) + t • (x j2 - x j0) =
-          (s * ((F.ptC j1).x - (F.ptC j0).x) + t * ((F.ptC j2).x - (F.ptC j0).x)) • F.u1 +
-          (s * ((F.ptC j1).y - (F.ptC j0).y) + t * ((F.ptC j2).y - (F.ptC j0).y)) • F.u2 +
-          (s * ((F.ptC j1).z - (F.ptC j0).z) + t * ((F.ptC j2).z - (F.ptC j0).z)) • F.e := by
-        rw [F.x_eq j1, F.x_eq j0, F.x_eq j2]; module
-      rw [e] at hst
-      have := F.coord_zero hst
-    · exact this.1
-    · exact this.2.1
-    · exact this.2.2
-  have hu0 : ⟪N, p • F.u1 + q • F.u2 + r • F.e⟫ ≠ 0 := by
-    rw [hN]; exact hnp
-  refine isRupert_of_crossing (Finset.univ.image x) W hWV N (⟪N, F.base⟫ + c0) hWN
-    (a := x j0) (b := x j1) (d := x j2) (Finset.mem_image_of_mem x h0)
-    (Finset.mem_image_of_mem x h1) (Finset.mem_image_of_mem x h2) hind3
-    (p • F.u1 + q • F.u2 + r • F.e) hu0 ?_
-  intro v hv hvW
-  obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp hv
-  have hi : i ∉ I := fun h => hvW (Finset.mem_image_of_mem x h)
-  obtain ⟨τ, m, hm, hm1, hcx, hcy, hcz⟩ := hcross i hi
-  have hinv : ∀ j, Function.invFun x (x j) = j := Function.leftInverse_invFun hx
-  refine ⟨τ, fun w => m (Function.invFun x w), ?_, ?_, ?_⟩
-  · intro w hw
-    obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hw
-    simp only [hinv]
-    exact hm j hj
-  · rw [hW, Finset.sum_image hx.injOn]
-    simp only [hinv]
-    exact hm1
-  · rw [hW, Finset.sum_image hx.injOn]
-    simp only [hinv]
-    have key : ∑ j ∈ I, m j • x j = (∑ j ∈ I, m j) • F.base +
-        (∑ j ∈ I, m j * (F.ptC j).x) • F.u1 + (∑ j ∈ I, m j * (F.ptC j).y) • F.u2 +
-        (∑ j ∈ I, m j * (F.ptC j).z) • F.e := by
-      simp only [Finset.sum_smul, ← Finset.sum_add_distrib]
-      refine Finset.sum_congr rfl fun j _ => ?_
-      rw [F.x_eq j]; module
-    rw [key, hm1, hcx, hcy, hcz, F.x_eq i]
-    module
 
 end Frame7
 
@@ -330,38 +213,6 @@ noncomputable def toFrame7 : CaseC18.Frame7 x where
 end Frame09
 
 /-! ### Positive weights in the two quads -/
-
-/-- Weights in the upper-left quad `0, 1, 3, 4` of `F1` (coordinates `(X, Z)`, vertices
-`(0,0)`, `(t+,h+)`, `(1,0)`, `(t-,-h-)`): the generic core. -/
-lemma weights_core {tp tm hp hm X Z u0 l0 : ℝ} (htp : 0 < tp) (htp1 : tp < 1) (htm : 0 < tm)
-    (htm1 : tm < 1) (hhp : 0 < hp) (hhm : 0 < hm) (hu0 : 0 ≤ u0) (hl0 : 0 ≤ l0)
-    (hZ : hp * u0 - hm * l0 = Z) (h3 : tp * u0 + tm * l0 < X)
-    (h0 : (1 - tp) * u0 + (1 - tm) * l0 < 1 - X) :
-    ∃ m0 m1 m3 m4 : ℝ, 0 < m0 ∧ 0 < m1 ∧ 0 < m3 ∧ 0 < m4 ∧ m0 + m1 + m3 + m4 = 1 ∧
-      m3 + tp * m1 + tm * m4 = X ∧ hp * m1 - hm * m4 = Z := by
-  set A3 := X - (tp * u0 + tm * l0) with hA3
-  set A0 := 1 - X - ((1 - tp) * u0 + (1 - tm) * l0) with hA0
-  have hA3p : 0 < A3 := by rw [hA3]; linarith
-  have hA0p : 0 < A0 := by rw [hA0]; linarith
-  set c3 := tp * hm + tm * hp with hc3
-  set c0 := (1 - tp) * hm + (1 - tm) * hp with hc0
-  have hc3p : 0 < c3 := by rw [hc3]; positivity
-  have hc0p : 0 < c0 := by
-    rw [hc0]; have := sub_pos.2 htp1; have := sub_pos.2 htm1; positivity
-  have hD : 0 < A3 * c0 + A0 * c3 := by positivity
-  set s := A3 * A0 / (2 * (A3 * c0 + A0 * c3)) with hs
-  have hsp : 0 < s := by rw [hs]; positivity
-  have hs3 : s * c3 < A3 := by
-    rw [hs, div_mul_eq_mul_div, div_lt_iff₀ (by positivity)]
-    nlinarith [mul_pos hA3p (mul_pos hA0p hc3p), mul_pos (mul_pos hA3p hA3p) hc0p]
-  have hs0 : s * c0 < A0 := by
-    rw [hs, div_mul_eq_mul_div, div_lt_iff₀ (by positivity)]
-    nlinarith [mul_pos hA3p (mul_pos hA0p hc0p), mul_pos (mul_pos hA0p hA0p) hc3p]
-  refine ⟨A0 - s * c0, u0 + hm * s, A3 - s * c3, l0 + hp * s, by linarith, by positivity,
-    by linarith, by positivity, ?_, ?_, ?_⟩
-  · rw [hA3, hA0, hc3, hc0]; ring
-  · rw [hA3, hc3]; ring
-  · rw [← hZ]; ring
 
 namespace Shape09
 variable (S : Shape09)

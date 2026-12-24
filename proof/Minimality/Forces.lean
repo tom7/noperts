@@ -65,10 +65,6 @@ theorem det3_cramer (a b c w : ℝ³) :
   ext i; fin_cases i <;>
     simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three] <;> ring
 
-theorem det3_swap (x y w : ℝ³) : det3 x y w = -det3 y x w := by
-  simp only [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]
-  simp; ring
-
 /-- A vector is determined by its inner products with a basis `a, b, w`. -/
 theorem det3_smul_eq (a b w F : ℝ³) :
     det3 a b w • F = ⟪F, a⟫ • cross b w + ⟪F, b⟫ • cross w a + ⟪F, w⟫ • cross a b := by
