@@ -19,7 +19,7 @@ Goal: every nopert with at most seven points is similar to a member of the Septo
 `Minimality.lean` proves that such a nopert has only triangular faces.
 `IsNopert.exists_simplicialType` (`Simplicial/Nopert.lean`) proves that it then has one of the
 five types 30 to 34 of `Simplicial/Types.lean`. Types 31 and 32 are proved: every such solid has a
-triangular shadow (`Simplicial/TriangularShadow.lean`). What remains is stated, one file per type, and
+triangular shadow (`Simplicial/Chain.lean`). What remains is stated, one file per type, and
 is OPEN (`sorry`):
 
 * `isRupert_type30`, `isRupert_type33`: every solid of these types is Rupert;
