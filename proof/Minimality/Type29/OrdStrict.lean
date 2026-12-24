@@ -78,7 +78,7 @@ private lemma tie_depth_id (N : NF29 x) (L : Lt N a b h c e k s t)
 
 /-- At the order tie `s * κ = (1 - t) * K` with `m1 ≠ 0`,
     `exchange2`'s case B implies weak case A via `tie_depth_id`, so `PRows.caseA_neg` closes both. -/
-private theorem ordTie_off_m1_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
+private theorem ordTie_off_m1_false (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x)
     (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (hJ : a * (k - 1) < h * c) (hL : h < a) (hM : b * k + h * e < a * e + b * c)
@@ -137,7 +137,7 @@ private theorem ordTie_off_m1_false (N : NF29 x) (hN : IsNopert (univ.image x)) 
 /-- When `m1 = 0` and `κ < K`, case A of `exchange2` is impossible
     via the open 0143 cone around `V = x 0 - x 5 = Y N a (1 - b) (-h)` tilted by
     `D = x 4 - x 5 = Y N (-1) 1 0`. -/
-theorem m1_eq_zero_caseA_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
+theorem m1_eq_zero_caseA_false (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x)
     (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (hJ : a * (k - 1) < h * c) (hL : h < a)
@@ -314,7 +314,7 @@ theorem m1_eq_zero_caseA_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB 
 
 /-- When `m1 = 0`, the weak order inequality `s * κ ≤ (1 - t) * K`
     is impossible (both the tie and the strict inequality are ruled out). -/
-private theorem m1_eq_zero_ordLe_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
+private theorem m1_eq_zero_ordLe_false (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x)
     (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (hJ : a * (k - 1) < h * c) (hL : h < a) (hM : b * k + h * e < a * e + b * c)
@@ -379,7 +379,7 @@ private theorem m1_eq_zero_ordLe_false (N : NF29 x) (hN : IsNopert (univ.image x
 
 /-- The order tie `s * κ = (1 - t) * K` is impossible on the main side,
     with NO exception for `m1 = 0` or `s = 1`. -/
-private theorem ordTie_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
+private theorem ordTie_false (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x)
     (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (hJ : a * (k - 1) < h * c) (hL : h < a) (hM : b * k + h * e < a * e + b * c)
@@ -409,7 +409,7 @@ def WallOrdSN (N : NF29 x) : Prop :=
   1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
     (1 - N.t) * (N.h2 * -N.a0 - N.h0 * -N.a2) < N.s * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0))
 
-theorem wallOrdS_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N) (hO : WallOrdN N)
+theorem wallOrdS_of (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N) (hO : WallOrdN N)
     (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) : WallOrdSN N := by
   intro hs hq hJ
   have H := cvx_of N hD.ha2 hD.hb0

@@ -31,12 +31,12 @@ theorem g5_pos_of_h2_le_h0 (N : NF29 x) (ha2 : N.a2 < 0) (h0 : N.h0 ≤ 1) (h : 
     nlinarith [mul_pos (sub_pos.2 hac) (sub_pos.2 hk), mul_nonneg (neg_pos.2 ha2).le (sub_nonneg.2 h)]
   · exact Or.inr ⟨le_antisymm h0 (hk ▸ h), hk⟩
 
-theorem slab_h2 (N : NF29 x) (hN : IsNopert (Finset.univ.image x)) (hD : StageGDomain N) (h : N.h2 ≤ N.h0) :
+theorem slab_h2 (N : NF29 x) (hN : IsLocalNopert (Finset.univ.image x)) (hD : StageGDomain N) (h : N.h2 ≤ N.h0) :
     (0 < g5 N ∧ 1 ≤ N.s) ∨ (N.h0 = 1 ∧ N.h2 = 1) := by
   have h0 := Minimality.SlabH0.h0_le_one N hN hD
   refine (g5_pos_of_h2_le_h0 N hD.ha2 h0 h).imp_left fun hg => ⟨hg, ?_⟩
   by_contra hs
-  exact cellW_closed N hD.hOB (fun hl => hN.2 (Minimality.Gen.lexAny_isRupert _ N.inj hl)) hD.hb0 hg
+  exact cellW_closed N hD.hOB (fun hl => hN.2 (Minimality.Gen.lexAny_isLocallyRupert _ N.inj hl)) hD.hb0 hg
     (by linarith [hD.ha2, h.trans h0]) (not_le.1 hs)
 
 end Minimality.SlabH2

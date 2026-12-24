@@ -61,7 +61,7 @@ section geom
 variable {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ}
 
 
-private theorem farT_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
+private theorem farT_false (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (R : RegionFarT a b h c e k s t) : False :=
   EndgameTie.endgame' N hN hOB ha2 hb0 L H (add_pos (mul_pos H.ht H.x0F4) (mul_pos (sub_pos.2 R.hs) (add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he))))
     R.ht1 R.hg R.hhk R.hL (belowFT N hN hOB ha2 hb0 L H R.toF0T) (Or.inr (hF0_of H R.h1 R.hhk R.hq))
@@ -69,7 +69,7 @@ private theorem farT_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB
 /-- `RegionFarT` in the letters of the normal form. -/
 def RegionFarNT (N : NF29 x) : Prop := RegionFarT (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t
 
-theorem regionFarT_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) : ¬ RegionFarNT N :=
+theorem regionFarT_false (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) : ¬ RegionFarNT N :=
   fun R => farT_false N hN hOB ha2 hb0 ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩ (cvx_of N ha2 hb0) R
 
 end geom
@@ -109,7 +109,7 @@ variable {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ}
 
 /-- **No Nopert in the region `RegionPlanar`.** -/
 
-private theorem planarT_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
+private theorem planarT_false (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (R : RegionPlanarT a b h c e k s t) : False :=
   EndgameTie.endgame' N hN hOB ha2 hb0 L H (add_pos (mul_pos H.ht H.x0F4) (mul_pos (sub_pos.2 R.hs) (add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he))))
     R.ht1 R.hg R.hhk R.hL (belowPT N hN hOB ha2 hb0 L H R.toP0T) (Or.inr (hF0_of H R.h1 R.hhk R.hq.le))
@@ -117,7 +117,7 @@ private theorem planarT_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB :
 /-- `RegionPlanarT` in the letters of the normal form. -/
 def RegionPlanarNT (N : NF29 x) : Prop := RegionPlanarT (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t
 
-theorem regionPlanarT_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) : ¬ RegionPlanarNT N :=
+theorem regionPlanarT_false (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) : ¬ RegionPlanarNT N :=
   fun R => planarT_false N hN hOB ha2 hb0 ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩ (cvx_of N ha2 hb0) R
 
 end geom
@@ -137,7 +137,7 @@ def WallMNT (N : NF29 x) : Prop :=
       0 ≤ (1 - N.t) * (-N.a0 * (1 + -N.a2 - N.h2)) + N.s * (-N.b2 * (-N.a0 - N.h0) - N.h0 * (1 + -N.a2 - N.h2)) →
           (1 + -N.a2 - N.h2) * (N.b0 - 1) + -N.b2 * (-N.a0 - N.h0) < 0
 
-theorem wallMT_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1)
+theorem wallMT_of (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1)
     (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) (hOS : OrdStrict.WallOrdSN N) : WallMNT N := by
   intro hs hq hJ hck h4 hu
   by_contra hm

@@ -24,7 +24,7 @@ namespace Minimality.H29.PerpV0
 variable {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ}
 
 /-- Core proof of the perpendicular rows `(4)`, `(5)`, `(7)` of `PerpV`. -/
-theorem perpV0 (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
+theorem perpV0 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (hs : 1 < s) (hh1 : h ≤ 1) (hhk : h < k) (hha : h < a)
     (hg : 0 < 1 + c - k) (hHM : k * b + h * e < a * e + b * c)

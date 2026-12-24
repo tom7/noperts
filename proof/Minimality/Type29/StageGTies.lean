@@ -45,8 +45,8 @@ structure EdgeTieResid (N : NF29 x) : Prop where
   e15a3 : ¬ (0 < ⟪(s0x_fac29 N.facets).N 2, x 1 - x 5⟫ ∧ 0 < ⟪(s0x_fac29 N.facets).N 6, x 1 - x 5⟫ ∧
     ⟪(s0x_fac29 N.facets).N 7, x 1 - x 5⟫ < 0)
 
-theorem edgeTieResid (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N) : EdgeTieResid N := by
-  have hn : ¬ LexAny29 (s0x_fac29 N.facets) := fun h => hN.2 (Minimality.Gen.lexAny_isRupert _ N.inj h)
+theorem edgeTieResid (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N) : EdgeTieResid N := by
+  have hn : ¬ LexAny29 (s0x_fac29 N.facets) := fun h => hN.2 (Minimality.Gen.lexAny_isLocallyRupert _ N.inj h)
   have hs : 0 < g5 N → N.s ≤ 1 := fun hg => not_lt.1 fun h =>
     Minimality.EdgeStrata.not_liveE15a2 N hD.ha2 hD.hb0 hD.hV hn ((liveE15a2_iff N).2 ⟨hg, h⟩)
   exact

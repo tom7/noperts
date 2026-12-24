@@ -85,7 +85,7 @@ theorem planar_m1_eq_zero {a b h c e k s t ν v A ξ : ℝ}
 /-- At `m1 = 0`, `Transport.rowsT` supplies all three conclusions of `Transport.rowsT'`
     (with `⟪x 5 - x 1, T⟫ < 0` strict). -/
 theorem rowsT_m1_eq_zero {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ}
-    (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
+    (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (G : GuardT a b h c e k s t)
     (hm0 : (1 + c - k) * (1 - b) = e * (a - h)) :
     ⟪x 4 - x 1, TT x a h c e k⟫ ≤ 0 ∧
@@ -141,7 +141,7 @@ private theorem rimM0143 {x : Fin 7 → ℝ³} (N : NF29 x) (hn : ¬ LexAny29 (s
 /-- **`PlanarRegion.rowE` generalized to `0 ≤ m1` and `h * e ≤ k * (1 - b)`**,
     using the tie-breaker `v1 = x 4 - x 0` on facets `4` (`124`) and `6` (`234`). -/
 theorem rowE_m1_eq_zero {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ}
-    (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k s t)
+    (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (L : Lt N a b h c e k s t)
     (g4 : h * e ≤ k * (1 - b))
     (g6 : 0 ≤ (1 + c - k) * (1 - b) - e * (a - h))
     (g7 : (s - 1) * (1 - b) < t * (a - h)) :
@@ -149,7 +149,7 @@ theorem rowE_m1_eq_zero {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ}
   by_contra hcon
   push Not at hcon
   obtain ⟨h4, h03⟩ := hcon
-  have hn : ¬ LexAny29 (s0x_fac29 N.facets) := fun hlex => hN.2 (Minimality.Gen.lexAny_isRupert _ N.inj hlex)
+  have hn : ¬ LexAny29 (s0x_fac29 N.facets) := fun hlex => hN.2 (Minimality.Gen.lexAny_isLocallyRupert _ N.inj hlex)
   have hD := stageG_D2pos N
   have eW : x 0 - x 5 = Y N a (1 - b) (-h) := by
     simp only [Y]

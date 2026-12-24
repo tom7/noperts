@@ -46,7 +46,7 @@ private theorem not_cellV_of_genResid (N : NF29 x) (hD : StageGDomain N) (hres :
     ⟨sub_pos.mpr N.hst, hC.1, hC.2.1, hD.hb0, hC.2.2.1, hC.2.2.2⟩ hres hD.hOB)
 
 /-- On the domain, no Nopert with the generic residual lies in a closed cell. -/
-theorem not_stageGCells_of_genResid (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
+theorem not_stageGCells_of_genResid (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N)
     (hres : H29GenResid N.facets) : ¬ StageGCells N := by
   obtain ⟨h1, h2⟩ := not_cells_of_genResid N hD.ha2 hD.hb0 hD.hOB hres
   rintro (h | h | h | h | h | h | h | h | h | h)

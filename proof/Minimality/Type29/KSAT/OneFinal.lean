@@ -9,9 +9,9 @@ public import Minimality.Type29.Main
 /-!
 # Type 29 from one SAT core
 
-* `rupert_or_K1OB`: every type 29 solid is Rupert or in class K1 on `OB6` off `Z`.  The case `0 < V` is the `σ`-image of
-  `V < 0`; the Slide leaf is `NF29.isRupert_Z1_caseB_slide`; the rest is the core `core29One`.
-* `type29_false`: with the hand proof of that region (`type29_K1_OB6_false`), no type 29 solid is a Nopert.
+* `rupert_or_K1OB`: every type 29 solid is locally Rupert or in class K1 on `OB6` off `Z`.  The case `0 < V` is the `σ`-image of
+  `V < 0`; the Slide leaf is `NF29.isLocallyRupert_Z1_caseB_slide`; the rest is the core `core29One`.
+* `isLocallyRupert_type29`: with the hand proof of that region (`type29_K1_OB6_false`), every type 29 solid is locally Rupert.
 -/
 
 set_option autoImplicit false
@@ -27,9 +27,9 @@ variable {x : Fin 7 → ℝ³}
 
 /-! ### Exhaustiveness -/
 
-/-- `V ≤ 0`: Rupert, or class K1 on `OB6` off `Z`. -/
+/-- `V ≤ 0`: locally Rupert, or class K1 on `OB6` off `Z`. -/
 private theorem rupert_or_K1OB_of_V (N : NF29 x) (hV : N.V ≤ 0) :
-    IsRupert (univ.image x) ∨ (K1_29 N ∧ ¬ Z29 x ∧ OB6 x) := by
+    IsLocallyRupert (univ.image x) ∨ (K1_29 N ∧ ¬ Z29 x ∧ OB6 x) := by
   by_cases hK : (N.a2 < 0 ∧ 0 < N.b0 ∧ N.V < 0) ∧ ¬ Z29 x ∧ OB6 x
   · exact Or.inr ⟨Or.inl hK.1, hK.2⟩
   left
@@ -38,14 +38,14 @@ private theorem rupert_or_K1OB_of_V (N : NF29 x) (hV : N.V ≤ 0) :
   · obtain ⟨hz, hB, hR⟩ := hS
     have hZ1 : N.s = 1 ∧ N.t = 1 ∧ N.a0 + N.h0 = 0 := by
       by_contra h; exact hz (k2nz_of_nf N F h)
-    refine N.isRupert_Z1_caseB_slide hZ1 hB ?_
+    refine N.isLocallyRupert_Z1_caseB_slide hZ1 hB ?_
     by_contra h
     push Not at h
     exact hR h
   obtain ⟨i0, i1, i2, i3⟩ := nf29_brackets N
   have hDD := N.hDD
   rcases lt_or_gt_of_ne N.hD with hD | hD
-  · refine isRupert_of_mir (core29One (mirFac F) ?_ ?_ ?_ ?_)
+  · refine isLocallyRupert_of_mir (core29One (mirFac F) ?_ ?_ ?_ ?_)
     · show 0 < det3 (mir (x 1) - mir (x 0)) (mir (x 2) - mir (x 0)) (mir (x 3) - mir (x 0))
       rw [mir_br, i0]; have := mul_neg_of_neg_of_pos hD hDD; linarith
     · show det3 (mir (x 2) - mir (x 0)) (mir (x 4) - mir (x 0)) (mir (x 5) - mir (x 0)) ≤ 0
@@ -77,9 +77,9 @@ private theorem rupert_or_K1OB_of_V (N : NF29 x) (hV : N.V ≤ 0) :
       · exact pos_of_mul_pos_right c0 hD.le
       · by_contra h; have := mul_nonneg hD.le (not_lt.1 h); linarith
 
-/-- **One core closes everything off the hand region**: every type 29 solid is Rupert, or in class K1 on `OB6` off `Z`. -/
+/-- **One core closes everything off the hand region**: every type 29 solid is locally Rupert, or in class K1 on `OB6` off `Z`. -/
 theorem rupert_or_K1OB (N : NF29 x) :
-    IsRupert (univ.image x) ∨ (K1_29 N ∧ ¬ Z29 x ∧ OB6 x) := by
+    IsLocallyRupert (univ.image x) ∨ (K1_29 N ∧ ¬ Z29 x ∧ OB6 x) := by
   rcases le_or_gt N.V 0 with hV | hV
   · exact rupert_or_K1OB_of_V N hV
   have hv : N.sigma.V = -N.V := by simp only [NF29.sigma, NF29.V]; ring
@@ -92,11 +92,12 @@ theorem rupert_or_K1OB (N : NF29 x) :
       · linarith
     · by_contra h; exact ob6_sigma h hO
 
-/-- **Type 29 from the single core and the hand proof of the obtuse corner** (the form `Minimality.lean` needs). -/
-theorem type29_false (N : NF29 x) (hN : IsNopert (univ.image x))
-    (hnR : ¬ IsRupert (univ.image x)) : False := by
+/-- **Every solid of type 29 is locally Rupert**, from the single core and the hand proof of the obtuse corner. -/
+theorem isLocallyRupert_type29 (N : NF29 x) (hsol : ¬ Coplanar ℝ (univ.image x : Set ℝ³)) :
+    IsLocallyRupert (univ.image x) := by
+  by_contra hnR
   rcases rupert_or_K1OB N with h | ⟨hK, hZ, hO⟩
   · exact hnR h
-  · exact type29_K1_OB6_false N hN hK hZ hO
+  · exact type29_K1_OB6_false N ⟨hsol, hnR⟩ hK hZ hO
 
 end Minimality.H29K.SAT

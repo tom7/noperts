@@ -2,6 +2,7 @@ module
 
 public import MathlibSubset
 public import Minimality.Type29.WallA28
+public import Minimality.Type29.NeedleClose
 public import Minimality.Type29.WallK1Boot
 
 /-!
@@ -1060,7 +1061,7 @@ set_option maxHeartbeats 3000000 in
 /-- **`wallK1_ofT`**: proves `WallK1.WallK1NT N` (i.e. `N.h2 < 1`
     on the main side, off the two ties) from root-level hypotheses ONLY, without the tie guard
     `t c ≠ s e`. -/
-theorem wallK1_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x))
+theorem wallK1_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsLocalNopert (univ.image x))
     (hD : StageGDomain N) (ht : N.t < 1)
     (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N)
     (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
@@ -1510,10 +1511,10 @@ theorem wallK1_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
       hx_pos hw_pos hx_lb hw_ub hF_Y_raw hN0_le hD0_pos hN0_pos hF_lin hY_lin hRN0_D0_pos hDQ
       hζ_le_j hj0_le1 huj0_le_k hj_le_j0 hkCj0_eq hkCj0 hAX hlam17 h18 h19 hε_lt01 hscale8 hτ_ub
       hδ_lt_ε
-  exact k1w_close N hN hUY_raw hBC_raw hk_ge hs1 ht H LtN hh1 ha_lt28 hs1_pos hs1_ne hε_pos hck
-    hf_eq hR_lb hR_pos hR_eq hJ_pos hδ_pos hτ_pos hΔ_lt1 hT_pos hYY_pos hYY_ne hCP_raw hnu_neg hXY
-    hYP hBY hF_eq hP_H hD0_eq hX_eq hQ_eq hax_ub hax_lb hw_pos hv_le hσ_nn hz_le1 hw_ub hN_pos hL_ub
-    hL_lb hD_le_RN hXQ' hN_le_w hOAP_proj hfar_proj hmov_proj hε_lb_b hε_ub_b ha_lb_b hR_ub_b
-    hk_ub_b
+  have hR : NeedleMotion.NeedleRows N :=
+    NeedleMotion.needleRows_of_core N hCR hs1 hq hJ hm1ne hha hck hhk hh1 H.he hK_gt_h (hδ_of hs1 hq hJ hm1ne)
+      (by linarith only [hgn1, H.ht]) ht hCP_raw hBC_raw
+  exact hN.2 (NeedleMotion.k1_needle_motion hR H.hb hε_ub_b ha_lb_b hR_lb hR_ub_b hk_ge hk_ub_b hnu_neg
+    (by rw [sub_div]; exact hw_ub) hSZ hAK' hFar' (hfar_raw hk_ge)).isLocallyRupert
 
 end Minimality.H29.WallK1Wrap

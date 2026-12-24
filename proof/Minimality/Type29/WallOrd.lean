@@ -66,7 +66,7 @@ def WallOrdN (N : NF29 x) : Prop :=
     (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
       (1 - N.t) * (N.h2 * -N.a0 - N.h0 * -N.a2) ≤ N.s * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0))
 
-theorem wallOrd_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1) (hC : ¬ StageGCells N)
+theorem wallOrd_of (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1) (hC : ¬ StageGCells N)
     (h5 : ¬ PRows.RegionW5N N) (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) : WallOrdN N := by
   intro hs hq hJ hm
   by_contra hcon

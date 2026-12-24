@@ -43,7 +43,7 @@ variable {x : Fin 7 → ℝ³}
 def WallsN (N : NF29 x) : Prop := Walls (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s
 
 /-- **The tie `q = 0`**: not with `s ≤ 1`, `h < a`, `H < M`.  The view along the edge 15. -/
-theorem q0_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
+theorem q0_false (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (h1 : h ≤ 1) (hL : h < a)
     (hM : N.h2 * N.b0 - N.h0 * N.b2 < N.a0 * N.b2 - N.a2 * N.b0) (hq : a * (1 - k) = c * (1 - h)) (hs1 : s ≤ 1) : False := by
   have ha := H.ha
@@ -99,7 +99,7 @@ theorem q0_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 
     linarith
 
 /-- `q ≤ 0` off the plane `s = 1`. -/
-theorem g5_nonpos (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N) (hC : ¬ StageGCells N) (ht1 : N.t < 1)
+theorem g5_nonpos (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N) (hC : ¬ StageGCells N) (ht1 : N.t < 1)
     (h1 : N.h0 ≤ 1) (hg : N.a2 + N.h2 ≤ 1) (hs : N.s ≠ 1) : g5 N ≤ 0 := by
   by_contra hq
   push Not at hq
@@ -115,7 +115,7 @@ theorem g5_nonpos (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain
     · rw [facing_eq, slk15_2]; exact mul_pos (stageG_D2pos N) hq
     · rw [facing_eq, slk15_7]; exact mul_pos (stageG_D2pos N) (sub_pos.2 h)
 
-theorem walls_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N) (hC : ¬ StageGCells N) (ht1 : N.t < 1)
+theorem walls_of (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N) (hC : ¬ StageGCells N) (ht1 : N.t < 1)
     (hg : N.a2 + N.h2 ≤ 1) : WallsN N := by
   have h1 := Minimality.SlabH0.h0_le_one N hN hD
   have H := cvx_of N hD.ha2 hD.hb0

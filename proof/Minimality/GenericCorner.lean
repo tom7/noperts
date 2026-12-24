@@ -25,7 +25,7 @@ variable {n m : ℕ} {S : Fin m → Finset (Fin n)} {x : Fin n → ℝ³}
 /-- **Level Corner Slide Lemma at a trirectangular corner `v`, facet level.**  `J, M, K` the corner neighbours,
 `tg` the triangular facet `v J M`, `te` the wall facet `{Wv, M, K, v}` missing `J`, `tf` a facet through `v, J, K`
 missing `M`.  `P` (off `tf`) is level with `J` (`⟪N te, x P - x J⟫ = 0`), every other vertex off `te` is strictly short
-of `J` along `v → J`, and `Wv` is beyond `M` along `v → M`: the polytope is Rupert. -/
+of `J` along `v → J`, and `Wv` is beyond `M` along `v → M`: the polytope is locally Rupert. -/
 theorem lcsl_facet (F : S0xFac m S x) (hx : Function.Injective x) (v J M K P Wv : Fin n) (tg te tf : Fin m)
     (hJv : J ≠ v) (hMv : M ≠ v) (hKv : K ≠ v)
     (hJM : ⟪x J - x v, x M - x v⟫ = 0) (hJK : ⟪x J - x v, x K - x v⟫ = 0)
@@ -37,7 +37,7 @@ theorem lcsl_facet (F : S0xFac m S x) (hx : Function.Injective x) (v J M K P Wv 
     (hlev : ⟪F.N te, x P - x J⟫ = 0)
     (hNj : ∀ i : Fin n, i ∉ S te → i ≠ J → i ≠ P → ⟪x i - x J, x J - x v⟫ < 0)
     (hWf : 0 < ⟪x Wv - x M, x M - x v⟫) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   have hteM : M ∈ S te := (hte M).2 (Or.inr (Or.inl rfl))
   have hteK : K ∈ S te := (hte K).2 (Or.inr (Or.inr (Or.inl rfl)))
   have htev : v ∈ S te := (hte v).2 (Or.inr (Or.inr (Or.inr rfl)))
@@ -50,7 +50,7 @@ theorem lcsl_facet (F : S0xFac m S x) (hx : Function.Injective x) (v J M K P Wv 
   have hgJ : J ∈ S tg := (hg J).2 (Or.inl rfl)
   have hgM : M ∈ S tg := (hg M).2 (Or.inr (Or.inl rfl))
   have hgv : v ∈ S tg := (hg v).2 (Or.inr (Or.inr rfl))
-  refine IsLocallyRupert.isRupert <| Minimality.Split.LevelCorner.level_corner_euclid x v J M P Wv (x J - x v) (x M - x v) (-F.N tg)
+  refine Minimality.Split.LevelCorner.level_corner_euclid x v J M P Wv (x J - x v) (x M - x v) (-F.N tg)
     rfl rfl (sub_ne_of_ne (hx) hJv) (sub_ne_of_ne (hx) hMv) ?_ hJM ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
   · intro h
     have := fac_neg F hKg hgv

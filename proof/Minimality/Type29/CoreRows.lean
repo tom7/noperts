@@ -76,7 +76,7 @@ set_option maxHeartbeats 600000 in
 
 set_option maxHeartbeats 600000 in
 /-- **`coreRows_ofT`**: proves `CoreRowsNT` from `Q58` antecedents. -/
-theorem coreRows_ofT (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
+theorem coreRows_ofT (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N)
     (ht : N.t < 1)
     (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) (hGA : ChamberGA.WallGAN N)
     (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →

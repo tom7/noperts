@@ -1144,7 +1144,7 @@ private theorem lam_eq (H : Hyp P) : P.lam18 = P.f + P.l * P.n * P.B0 / P.G := b
   generalize P.c * (1 - P.h) - P.a * P.n = den at *
   field_simp
 
-private theorem eq16 (H : Hyp P) :
+theorem eq16 (H : Hyp P) :
     P.n / P.T ≤ P.G * (P.K_ / P.v - P.zeta) + P.n * (P.S + (P.h + P.l) * P.eta) := by
   have hw := Stub.w_pos H
   have hM := Stub.M_pos H
@@ -1730,7 +1730,7 @@ private theorem B1_eq (H : Hyp P) : P.B1 = (1 - P.y) / P.y := by
   unfold Par.B1 Par.j Par.y
   field_simp
 
-private theorem key20 (H : Hyp P) :
+theorem key20 (H : Hyp P) :
     P.m * (P.m - P.k * P.y) ≤ P.n * ((P.k - P.m) * P.y + P.k * P.l * (1 - P.y)) := by
   have hy0 := y_pos H
   have hB1 := B1_eq H
