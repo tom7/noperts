@@ -126,6 +126,11 @@ globs = ["SnubDodecahedron", "SnubDodecahedron.+"]
 name = "Nopert231"
 globs = ["Nopert231", "Nopert231.+"]
 
+# Work in progress (contains sorry): which 7-vertex solids are noperts. Not a default target.
+[[lean_lib]]
+name = "Simplicial"
+globs = ["Simplicial", "Simplicial.+"]
+
 [[lean_lib]]
 name = "SeptopertFamily"
 globs = ["SeptopertFamily", "SeptopertFamily.+"]
