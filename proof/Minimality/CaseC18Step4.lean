@@ -1,7 +1,8 @@
 module
 
 public import Minimality.ZModLemmas
-public import Minimality.CaseC18VSlide
+public import Minimality.CaseC18Vertex
+public import Minimality.CaseC20Bridge
 public import Minimality.DepthSepTorque
 public import Minimality.SlideDS
 
@@ -126,36 +127,6 @@ private theorem pairInterior_of_depthSepAt {R : Matrix (Fin 3) (Fin 3) ℝ} (hR 
     linarith
   exact ⟨key _ hc1, key _ hc2⟩
 
-/-- **The torque is nonzero along the slide if it is at `u₀`** (continuity: the denominator
-`⟪x (a+1) - x a, u₀⟫` is nonzero). -/
-theorem eventually_torque3_ne_zero {k : ℕ} (x : ZMod k → ℝ³) (u₀ e : ℝ³) (a c : ZMod k)
-    (hden : ⟪x (a + 1) - x a, u₀⟫ ≠ 0) (h0 : torque3 x u₀ a c ≠ 0) :
-    ∀ᶠ t in 𝓝[>] (0 : ℝ), ⟪x (a + 1) - x a, u₀ + t • e⟫ ≠ 0 ∧ torque3 x (u₀ + t • e) a c ≠ 0 := by
-  have hlin : ∀ l : ℝ³, ∀ t : ℝ, ⟪l, u₀ + t • e⟫ = ⟪l, u₀⟫ + t * ⟪l, e⟫ := by
-    intro l t; rw [inner_add_right, real_inner_smul_right]
-  have hden' : ∀ᶠ t in 𝓝[>] (0 : ℝ), ⟪x (a + 1) - x a, u₀ + t • e⟫ ≠ 0 := by
-    have hc : Continuous fun t : ℝ => ⟪x (a + 1) - x a, u₀ + t • e⟫ := by fun_prop
-    exact (hc.continuousAt.eventually (isOpen_ne.mem_nhds
-      (show ⟪x (a + 1) - x a, u₀ + (0 : ℝ) • e⟫ ≠ 0 by simpa using hden))).filter_mono
-      nhdsWithin_le_nhds
-  have hτ' : ∀ᶠ t in 𝓝[>] (0 : ℝ), torque3 x (u₀ + t • e) a c ≠ 0 := by
-    have hc : ContinuousAt (fun t : ℝ => torque3 x (u₀ + t • e) a c) 0 := by
-      unfold torque3
-      have : ContinuousAt (fun t : ℝ => ⟪x c - x a, u₀ + t • e⟫ / ⟪x (a + 1) - x a, u₀ + t • e⟫) 0 := by
-        apply ContinuousAt.div
-        · fun_prop
-        · fun_prop
-        · simpa using hden
-      fun_prop
-    exact (hc.eventually (isOpen_ne.mem_nhds (by simpa using h0))).filter_mono nhdsWithin_le_nhds
-  filter_upwards [hden', hτ'] with t h1 h2 using ⟨h1, h2⟩
-
-private theorem torque3_smul {k : ℕ} (x : ZMod k → ℝ³) (u : ℝ³) (a c : ZMod k) {ε : ℝ} (hε : ε ≠ 0) :
-    torque3 x (ε • u) a c = torque3 x u a c := by
-  unfold torque3
-  simp only [real_inner_smul_right]
-  rw [mul_div_mul_left _ _ hε]
-
 /-- **Proposition 8.8 at a view, depth-separated with nonzero torque** (no `pairDirs`/`NoFeet`
 hypothesis: `isRupert_of_chordViewG` with the `DepthSepAt` branch and `hnd` replaced by the torque).
 Proof: `exists_rotation_to_ez_pos`, `isDepthSeparatedPair_of_depthSepAt`, `pairInterior_of_depthSepAt`
@@ -204,117 +175,15 @@ namespace Minimality.CaseC18
 open Finset Filter Minimality.CaseC09 Minimality.CaseC20
 open scoped RealInnerProductSpace Topology
 
-/-- The pentagon `c0 c1 c2 c3 c4` as a 5-cycle. -/
-def pent {α : Type*} (c0 c1 c2 c3 c4 : α) : ZMod 5 → α := ![c0, c1, c2, c3, c4]
-
 namespace Frame7
 variable {x : Fin 7 → ℝ³} (F : Frame7 x)
-
-/-- **`rupert_vertex_or_rim` with the torque of a depth-separated pair** instead of `hz` and `hnd`:
-the rim `x ∘ c` has a `DepthSepAt` pair `(a, c₀)` at `fvC u` (strict, orientation-free, so the sign `ε`
-of `rupert_vertex_or_rim` is harmless, `DepthSepAt.neg`) and nonzero `torque3` (scale invariant).
-Proof: copy of `rupert_vertex_or_rim` replacing the last call by `isRupert_of_chordView_torque`
-(~120 lines). -/
-theorem rupert_vertex_torque (hx : Function.Injective x) {k : ℕ} [NeZero k] (hk : 3 ≤ k)
-    (c : ZMod k → Fin 7) (M : Finset (Fin 7)) (σ : ℝ) (u : C3)
-    (hu : u.x ≠ 0 ∨ u.y ≠ 0 ∨ u.z ≠ 0) (hMc : ∀ m ∈ M, ∀ i, m ≠ c i)
-    (hcyc : ∀ i j : ZMod k, j ≠ i → j ≠ i + 1 →
-      PS σ u ((F.ptC (c (i + 1))).sub (F.ptC (c i))) ((F.ptC (c j)).sub (F.ptC (c i))))
-    (hrest : ∀ j' : Fin 7, j' ∉ M → (∀ jj, j' ≠ c jj) → ∀ i : ZMod k,
-      PS σ u ((F.ptC (c (i + 1))).sub (F.ptC (c i))) ((F.ptC j').sub (F.ptC (c i))))
-    {a c₀ : ZMod k} (hds : DepthSepAt (fun i => x (c i)) (F.fvC u) a c₀)
-    (hτ : torque3 (fun i => x (c i)) (F.fvC u) a c₀ ≠ 0)
-    (hM : ∀ m ∈ M, ∃ i : ZMod k, ∃ s δ : ℝ, 0 < s ∧ s < 1 ∧ δ ≠ 0 ∧
-      (F.ptC m).x = (F.ptC (c i)).x + s * ((F.ptC (c (i + 1))).x - (F.ptC (c i)).x) + δ * u.x ∧
-      (F.ptC m).y = (F.ptC (c i)).y + s * ((F.ptC (c (i + 1))).y - (F.ptC (c i)).y) + δ * u.y ∧
-      (F.ptC m).z = (F.ptC (c i)).z + s * ((F.ptC (c (i + 1))).z - (F.ptC (c i)).z) + δ * u.z) :
-    IsRupert (Finset.univ.image x) := by
-  classical
-  set u0 : ℝ³ := F.fvC u with hu0def
-  have hκ := F.kap_ne
-  set t := σ * F.kap with ht
-  set ε : ℝ := if 0 < t then 1 else -1 with hε
-  have hεs : ε = 1 ∨ ε = -1 := sgn_cases t
-  have hεε : ε * ε = 1 := sgn_sq t
-  have hu0 : u0 ≠ 0 := by
-    intro h0
-    have := F.coord_zero (a := u.x) (b := u.y) (c := u.z) (by exact h0)
-    rcases hu with h | h | h
-    · exact h this.1
-    · exact h this.2.1
-    · exact h this.2.2
-  have hu' : ε • u0 ≠ 0 := by
-    intro h0
-    rcases hεs with h | h <;> rw [h] at h0 <;> simp at h0 <;> exact hu0 h0
-  have hconv : ∀ a b : C3, 0 < σ * Dc a b u → 0 < det3 (F.fvC a) (F.fvC b) (ε • u0) := by
-    intro a b h
-    have hk2 : 0 < F.kap ^ 2 := by positivity
-    rw [det3_smul_right, hu0def, F.det3_fvC]
-    refine sgn_pos t _ ?_
-    have := mul_pos hk2 h
-    calc 0 < F.kap ^ 2 * (σ * Dc a b u) := this
-      _ = t * (F.kap * Dc a b u) := by rw [ht]; ring
-  have hds' : DepthSepAt (fun i => x (c i)) (ε • u0) a c₀ := by
-    rcases hεs with h | h
-    · rw [h, one_smul]; exact hds
-    · rw [h, neg_one_smul]; exact hds.neg
-  have hτ' : torque3 (fun i => x (c i)) (ε • u0) a c₀ ≠ 0 := by
-    have hε0 : ε ≠ 0 := by rcases hεs with h | h <;> rw [h] <;> norm_num
-    rw [torque3_smul _ _ _ _ hε0]; exact hτ
-  refine isRupert_of_chordView_torque (Finset.univ.image x) (M.image x) (ε • u0) hu' (k := k)
-    (fun i => x (c i)) (fun i => Finset.mem_image_of_mem x (Finset.mem_univ _)) ?_ hk ?_ ?_ hds' hτ' ?_
-  · intro i hi
-    obtain ⟨m, hm, hmi⟩ := Finset.mem_image.mp hi
-    exact hMc m hm i (hx hmi)
-  · intro i j hi hj
-    show 0 < det3 (x (c (i + 1)) - x (c i)) (x (c j) - x (c i)) (ε • u0)
-    rw [F.x_sub, F.x_sub]
-    exact hconv _ _ (hcyc i j hi hj)
-  · intro y hy hyM hyx i
-    obtain ⟨j', -, rfl⟩ := Finset.mem_image.mp hy
-    show 0 < det3 (x (c (i + 1)) - x (c i)) (x j' - x (c i)) (ε • u0)
-    rw [F.x_sub, F.x_sub]
-    exact hconv _ _ (hrest j' (fun h => hyM (Finset.mem_image_of_mem x h))
-      (fun jj h => hyx jj (by simp [h])) i)
-  · intro m hm
-    obtain ⟨m0, hm0, rfl⟩ := Finset.mem_image.mp hm
-    obtain ⟨i, s, δ, hs0, hs1, hδ, ex, ey, ez⟩ := hM m0 hm0
-    refine ⟨i, s, ε * δ, hs0, hs1, ?_, ?_⟩
-    · rcases hεs with h | h <;> rw [h] <;> simp [hδ]
-    · have key : F.fvC ((F.ptC m0).sub (F.ptC (c i))) =
-          s • F.fvC ((F.ptC (c (i + 1))).sub (F.ptC (c i))) + δ • u0 := by
-        rw [← F.fvC_lin ((F.ptC (c (i + 1))).sub (F.ptC (c i))) u s δ]
-        congr 1
-        simp only [C3.sub]
-        congr 1 <;> linarith
-      rw [← F.x_sub, ← F.x_sub] at key
-      show x m0 = x (c i) + s • (x (c (i + 1)) - x (c i)) + (ε * δ) • (ε • u0)
-      rw [smul_smul, show ε * δ * ε = δ * (ε * ε) by ring, hεε, mul_one]
-      have : x m0 = x (c i) + (x m0 - x (c i)) := by abel
-      rw [this, key]; abel
 
 end Frame7
 
 /-! ### Type 18: the slide on `Δ`'s circle -/
 
-private theorem Dc_slide (a b u e : C3) (η : ℝ) :
-    Dc a b (C3.slide u e η) = Dc a b u + η * Dc a b e := by
-  simp only [Dc, C3.slide]; ring
-
-/-- A test that is positive at `u`, or zero with positive derivative along `e`, is positive for small
-`η > 0`. -/
-theorem PS_ev' (u e a b : C3) (h : 0 < Dc a b u ∨ (Dc a b u = 0 ∧ 0 < Dc a b e)) :
-    ∀ᶠ η in 𝓝[>] (0 : ℝ), PS 1 (C3.slide u e η) a b := by
-  filter_upwards [eventually_pos_affine (A := Dc a b u) (B := Dc a b e) h] with η hη
-  unfold PS; rw [one_mul, Dc_slide]; exact hη
-
 section pent
 variable {α : Type*} (c0 c1 c2 c3 c4 : α)
-theorem pent_0 : pent c0 c1 c2 c3 c4 0 = c0 := rfl
-theorem pent_1 : pent c0 c1 c2 c3 c4 1 = c1 := rfl
-theorem pent_2 : pent c0 c1 c2 c3 c4 2 = c2 := rfl
-theorem pent_3 : pent c0 c1 c2 c3 c4 3 = c3 := rfl
-theorem pent_4 : pent c0 c1 c2 c3 c4 4 = c4 := rfl
 end pent
 
 namespace Shape18
@@ -344,54 +213,6 @@ end Shape18
 
 namespace Frame7
 variable {x : Fin 7 → ℝ³} (F : Frame7 x)
-
-/-- `DepthSepAt` of a rim from its frame data (the determinants are `kap · Dc`, the depths differ
-from `GG` by a constant). -/
-theorem depthSepAt_of_frame {k : ℕ} [NeZero k] (c : ZMod k → Fin 7) (u : C3) (a c0 : ZMod k)
-    (h1 : ∀ j, j ≠ c0 →
-      Dc ((F.ptC (c (a + 1))).sub (F.ptC (c a))) ((F.ptC (c j)).sub (F.ptC (c c0))) u *
-        Dc ((F.ptC (c (a + 1))).sub (F.ptC (c a))) ((F.ptC (c c0)).sub (F.ptC (c a))) u < 0)
-    (h2 : ((∀ s : ℕ, 0 < s → s ≤ (a - c0).val →
-          F.GG (F.ptC (c c0)) u < F.GG (F.ptC (c (c0 + s))) u) ∧
-        ∀ s : ℕ, (a - c0).val < s → s < k →
-          F.GG (F.ptC (c (c0 + s))) u < F.GG (F.ptC (c c0)) u) ∨
-      ((∀ s : ℕ, 0 < s → s ≤ (a - c0).val →
-          F.GG (F.ptC (c (c0 + s))) u < F.GG (F.ptC (c c0)) u) ∧
-        ∀ s : ℕ, (a - c0).val < s → s < k →
-          F.GG (F.ptC (c c0)) u < F.GG (F.ptC (c (c0 + s))) u)) :
-    DepthSepAt (fun i => x (c i)) (F.fvC u) a c0 := by
-  have key : ∀ i j : ZMod k, ⟪x (c i), F.fvC u⟫ < ⟪x (c j), F.fvC u⟫ ↔
-      F.GG (F.ptC (c i)) u < F.GG (F.ptC (c j)) u := by
-    intro i j
-    rw [F.inner_x_fvC, F.inner_x_fvC]
-    constructor <;> intro h <;> linarith
-  refine ⟨fun j hj => ?_, ?_⟩
-  · have := h1 j hj
-    show det3 (x (c (a + 1)) - x (c a)) (x (c j) - x (c c0)) (F.fvC u) *
-      det3 (x (c (a + 1)) - x (c a)) (x (c c0) - x (c a)) (F.fvC u) < 0
-    simp only [F.x_sub, F.det3_fvC]
-    have hk := F.kap_ne
-    nlinarith [sq_pos_of_ne_zero hk, mul_pos (sq_pos_of_ne_zero hk) (neg_pos.2 this)]
-  · rcases h2 with ⟨g1, g2⟩ | ⟨g1, g2⟩
-    · exact Or.inl ⟨fun s hs hs' => (key _ _).2 (g1 s hs hs'), fun s hs hs' => (key _ _).2 (g2 s hs hs')⟩
-    · exact Or.inr ⟨fun s hs hs' => (key _ _).2 (g1 s hs hs'), fun s hs hs' => (key _ _).2 (g2 s hs hs')⟩
-
-/-- The torque of the pair in frame coordinates. -/
-theorem torque3_frame {k : ℕ} (c : ZMod k → Fin 7) (u : C3) (a c0 : ZMod k) :
-    torque3 (fun i => x (c i)) (F.fvC u) a c0 =
-      F.GG ((F.ptC (c c0)).sub (F.ptC (c a))) ((F.ptC (c (a + 1))).sub (F.ptC (c a))) -
-        (F.GG ((F.ptC (c c0)).sub (F.ptC (c a))) u /
-          F.GG ((F.ptC (c (a + 1))).sub (F.ptC (c a))) u) *
-          F.GG ((F.ptC (c (a + 1))).sub (F.ptC (c a))) ((F.ptC (c (a + 1))).sub (F.ptC (c a))) := by
-  unfold torque3
-  set d := x (c (a + 1)) - x (c a) with hdd
-  set w := x (c c0) - x (c a) with hww
-  have e : x (c c0) - (x (c a) + (⟪w, F.fvC u⟫ / ⟪d, F.fvC u⟫) • d) =
-      w - (⟪w, F.fvC u⟫ / ⟪d, F.fvC u⟫) • d := by rw [hww]; abel
-  rw [e, inner_sub_left, real_inner_smul_left]
-  have hw : w = F.fvC ((F.ptC (c c0)).sub (F.ptC (c a))) := F.x_sub _ _
-  have hd : d = F.fvC ((F.ptC (c (a + 1))).sub (F.ptC (c a))) := F.x_sub _ _
-  rw [hw, hd, F.inner_fvC, F.inner_fvC, F.inner_fvC, F.inner_fvC]
 
 end Frame7
 

@@ -4,7 +4,7 @@ public import MathlibSubset
 public import Minimality.LevelCorner
 public import Minimality.SVCCells
 public import Minimality.Type29.GA
-public import Minimality.Type29.TSAT.TRule
+public import Minimality.SilS0XD
 
 @[expose] public section
 

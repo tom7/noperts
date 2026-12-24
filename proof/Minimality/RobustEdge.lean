@@ -338,17 +338,6 @@ structure GenPosTie (V : Finset ℝ³) : Prop where
 
 /-! ### Robust unimodality by perturbation (Lemma 18.4 (α) for an explicit family) -/
 
-theorem IsRobustUnimodal.neg {k : ℕ} {z : ZMod k → ℝ} (hz : IsRobustUnimodal z) :
-    IsRobustUnimodal (fun i => -z i) where
-  noPeaks B a b c d hab hbc hcd hdk h := by
-    simp only [neg_lt_neg_iff] at h
-    exact hz.noPeaks' B hab hbc hcd hdk ⟨h.1, h.2.1, h.2.2.1, h.2.2.2⟩
-  noTriple i j l hij hjl hil e1 e2 := hz.noTriple i j l hij hjl hil (neg_inj.mp e1) (neg_inj.mp e2)
-  noLevelRun B a b c d hab hbc hcd hdk e := by
-    have := hz.noLevelRun B a b c d hab hbc hcd hdk (neg_inj.mp e)
-    simp only [neg_lt_neg_iff]
-    exact ⟨fun h => this.2 ⟨h.1, h.2⟩, fun h => this.1 ⟨h.1, h.2⟩⟩
-
 end Minimality
 
 end

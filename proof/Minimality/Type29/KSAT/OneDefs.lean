@@ -21,8 +21,10 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality Minimality.H21
 
+open Minimality.SignSAT
+attribute [local instance] Minimality.H29.SAT.shape Minimality.H29.SAT.ruleData Minimality.H29.SAT.tieData
 namespace Minimality.H29K.SAT
-open Minimality.H29.SAT Minimality.H29T.SAT Minimality.H29K1
+open Minimality.H29.SAT Minimality.H16T.SAT Minimality.H29K1
 
 /-- The region of the hand proof in the orientation of the core: class K1a on `OB6` off `Z`. -/
 def K1aOBr (x : Fin 7 → ℝ³) : Prop :=

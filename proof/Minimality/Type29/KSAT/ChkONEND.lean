@@ -14,6 +14,8 @@ public import Minimality.Type29.KSAT.OneDefs
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 
+open Minimality.SignSAT
+attribute [local instance] Minimality.H29.SAT.shape Minimality.H29.SAT.ruleData Minimality.H29.SAT.tieData
 namespace Minimality.H29K.SAT
 open Minimality.H29.SAT Minimality.H29T.SAT
 

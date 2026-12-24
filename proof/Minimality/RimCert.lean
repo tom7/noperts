@@ -27,16 +27,6 @@ namespace Minimality
 open scoped RealInnerProductSpace
 open Finset
 
-/-- **A rim certificate in point form**: the cycle `y` of points of `V` is strictly convex and
-counterclockwise at `u`, every point of `V` lies weakly left of every side, and the depths
-along `u` are robustly unimodal. -/
-structure RimCertPts {k : ℕ} (V : Finset ℝ³) (u : ℝ³) (y : ZMod k → ℝ³) : Prop where
-  three : 3 ≤ k
-  mem : ∀ i, y i ∈ V
-  cyc : ∀ i j : ZMod k, j ≠ i → j ≠ i + 1 → 0 < det3 (y (i + 1) - y i) (y j - y i) u
-  left : ∀ z ∈ V, ∀ i : ZMod k, 0 ≤ det3 (y (i + 1) - y i) (z - y i) u
-  robust : IsRobustUnimodal (fun i => ⟪y i, u⟫)
-
 /-! ### Explicit rims -/
 
 /-! ### Lemma E with ties, certificate form -/
@@ -49,12 +39,6 @@ structure TieSeg (V : Finset ℝ³) : Prop where
   tie : ∀ v ∈ V, ∀ w ∈ V, v ≠ w → OneTieAt V (w - v)
 
 /-! ### Orientation signs -/
-
-theorem IsRobustUnimodal.sigma {k : ℕ} {z : ZMod k → ℝ} {σ : ℝ} (hσ : σ = 1 ∨ σ = -1)
-    (hz : IsRobustUnimodal z) : IsRobustUnimodal (fun i => σ * z i) := by
-  rcases hσ with rfl | rfl
-  · simpa using hz
-  · simpa using hz.neg
 
 end Minimality
 

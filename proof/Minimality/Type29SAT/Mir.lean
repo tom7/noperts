@@ -2,7 +2,7 @@ module
 
 public import MathlibSubset
 public import Minimality.Type20Bridge
-public import Minimality.Type29.SAT.Sem
+public import Minimality.OctaTools
 
 @[expose] public section
 
@@ -38,7 +38,8 @@ theorem mir_sub (a b : ℝ³) : mir (a - b) = mir a - mir b := by
 
 /-- The reflection preserves inner products. -/
 theorem mir_inner (a b : ℝ³) : ⟪mir a, mir b⟫ = ⟪a, b⟫ := by
-  simp only [inn3, mir_apply0, mir_apply1, mir_apply2]; ring
+  simp only [PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial, mir_apply0, mir_apply1,
+    mir_apply2]; ring
 
 /-- The reflection negates determinants. -/
 theorem mir_det3 (a b c : ℝ³) : det3 (mir a) (mir b) (mir c) = - det3 a b c := by

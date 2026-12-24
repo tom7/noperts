@@ -1,6 +1,7 @@
 module
 
-public import Minimality.Type29.TSAT.TTop
+public import Minimality.SignSAT.SplitDec
+public import Minimality.Type29.SAT.Top
 
 @[expose] public section
 
@@ -24,8 +25,10 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality Minimality.H21
 
+open Minimality.SignSAT
+attribute [local instance] Minimality.H29.SAT.shape Minimality.H29.SAT.ruleData Minimality.H29.SAT.tieData
 namespace Minimality.H29K.SAT
-open Minimality.H29.SAT Minimality.H29T.SAT
+open Minimality.H29.SAT Minimality.H16T.SAT
 
 variable {x : Fin 7 → ℝ³}
 
@@ -38,13 +41,13 @@ def CaseBRes (y : Fin 7 → ℝ³) : Prop :=
   (∃ p ∈ ({0, 2, 3} : Finset (Fin 7)), ⟪y p - y 1, y 5 - y 1⟫ ≤ 0) ∧
     (∃ q ∈ ({0, 2, 3} : Finset (Fin 7)), ⟪y q - y 5, y 1 - y 5⟫ ≤ 0)
 
-/-- The check of a decoded row: the tree's `rowWc`, or a family 26 row containing one of the class clauses `Cs`. -/
+/-- The check of a decoded row: the shared dispatcher `rowSc`, or a family 26 row containing one of the class clauses `Cs`. -/
 def rowKsc (U : List LitW) (Cs : List (List LitW)) (fam : Nat) (p : List Nat) (cl : List LitW) : Bool :=
-  rowWc U fam p cl || (fam == 26 && Cs.any fun C => coversW cl C)
+  rowSc U fam p cl || (fam == 26 && Cs.any fun C => coversW cl C)
 
 /-- The check of a packed row. -/
 def rowKs (U : List LitW) (Cs : List (List LitW)) (chunks : List (List W)) (n : Nat) : Bool :=
-  rowKsc U Cs (decRow n).1 (decRow n).2.1 ((decRow n).2.2.map (litOfCW chunks))
+  rowKsc U Cs (SATRow.decRow n).1 (SATRow.decRow n).2.1 ((SATRow.decRow n).2.2.map (litOfCW chunks))
 
 /-- A checked row holds under `rhoW` of every non-Rupert type 29 shape, given the class literals `U` and the class
 clauses `Cs`. -/
@@ -54,7 +57,7 @@ private theorem rowKsc_holds (U : List LitW) (Cs : List (List LitW)) (F : S0xFac
     {fam : Nat} {p : List Nat} {cl : List LitW} (h : rowKsc U Cs fam p cl = true) : HoldsW (rhoW (geoF F)) cl := by
   unfold rowKsc at h
   rcases Bool.or_eq_true _ _ |>.mp h with h1 | h2
-  · exact rowWc_holds U F hx hNR hG hU h1
+  · exact rowSc_holds U F hx hNR hG hU h1
   · simp only [Bool.and_eq_true, List.any_eq_true] at h2
     obtain ⟨-, C, hC', hc⟩ := h2
     exact HoldsW.of_covers (rhoW_proper _) hc (hC C hC')

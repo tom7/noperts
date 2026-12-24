@@ -413,8 +413,10 @@ checks an LRAT proof that the clauses have no satisfying assignment.
 | `Type08SAT/*` | type 08: bridge, one core (`ChkEIGHT*`, `LratEIGHT`, `LinkEIGHT`), the right prisms (`Prism08`), and `Main08` (`isRupert_of_realizes08`) |
 | `Type16SAT/*` | type 16: bridge, one core (`ChkONEH*`, `LratONEH`, `LinkONEH`: `core16One`), the solids it leaves out (`PLSlide16`, `ResW16`, `ResA16`), and `Main16` (`isRupert_type16`) |
 | `Type21SAT/*` | type 21: bridge and certificates; `Main` (`type21_isRupert`) |
-| `Type24SAT/*` | type 24: `Geo`, `Tie` (bridge), `K24` (one core: `ChkONES*`, `LinkONES`, `core24One`; `Wire24`, `Wire24Res`: `rupert_or_resid24`; the parallel stratum `Par*`) |
-| `Type29SAT/*`, `Type29/SAT`, `Type29/TSAT`, `Type29/KSAT` | type 29: shared literals and gates, sign rules, and the single core (`KSAT/*ONEN*`, assembled in `KSAT/OneFinal`) |
+| `Type24SAT/*` | type 24 off the obtuse corner: `Geo`, `Tie` (bridge), `K24` (one core: `ChkALL*`, `LinkALL`), and `OffOB1` (`T24.isRupert_offOB1`) |
+| `SignSAT/*` | the bridge from sign-matrix SAT cores to geometry, shared by types 08, 09, 16, 20, 21 and 29: semantics, orientations, rules, tie views; each type gives its data in `Shape` and `RuleData` |
+| `Type09SAT/*`, `Type20SAT/*` | types 09 and 20: data and one core each; `Main` (`isRupert_type09`, `isRupert_type20`) |
+| `Type29SAT/*`, `Type29/SAT`, `Type29/KSAT` | type 29: data, and the single core (`KSAT/*ONEN*`, assembled in `KSAT/OneFinal`) |
 
 The imports of the proof go through `MathlibSubset.lean` (at the root of
 `proof/`), a list of the Mathlib modules it needs, in place of `import Mathlib`.

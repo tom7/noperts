@@ -4,7 +4,6 @@ public import Minimality.Type16GenA
 public import Minimality.Type16NF
 public import Minimality.Type16M
 public import Minimality.Type29SAT.Mir
-public import Minimality.Type29SAT.Ent2
 public import Minimality.Type29SAT.Nf
 
 @[expose] public section

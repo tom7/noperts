@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Analysis.Convex.KreinMilman
-public import Minimality.RimHDN
+public import Minimality.RobustCert
 public import Minimality.Perturb
 
 @[expose] public section

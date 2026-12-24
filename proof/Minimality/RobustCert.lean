@@ -66,26 +66,6 @@ private theorem exists_firstOrderInward_image_of_robustUnimodal (V : Finset ℝ�
       exact hin v hv fun i h => hc i (by rw [h]))
     hz hnd
 
-/-- **Proposition 8.8 with a robustly unimodal `K′`.**  As
-`isRupert_of_chords_of_firstOrderInward`, with `K′` robustly unimodal at `u₀` and
-without horizontal double normal (Theorem 18.3). -/
-theorem isRupert_of_chords_robustUnimodal (V M : Finset ℝ³) (R : Matrix (Fin 3) (Fin 3) ℝ)
-    (hR : R ∈ SO3) {u₀ : ℝ³} {r : ℝ} (hr : 0 < r) (hRu : R.toEuclideanLin u₀ = r • ez)
-    {k : ℕ} [NeZero k] (x : ZMod k → ℝ³) (hxV : ∀ i, x i ∈ V) (hxM : ∀ i, x i ∉ M)
-    (hp : IsCcwPolygon (fun i => proj_xy (R.toEuclideanLin (x i))))
-    (hin : ∀ v ∈ V, v ∉ M → (∀ i, v ≠ x i) → proj_xy (R.toEuclideanLin v) ∈
-      interior (convexHull ℝ (Set.range fun i => proj_xy (R.toEuclideanLin (x i)))))
-    (hz : IsRobustUnimodal (fun i => (R.toEuclideanLin (x i)) 2))
-    (hnd : ¬ HasHorizontalDoubleNormal (fun i => proj_xy (R.toEuclideanLin (x i)))
-      (fun i => (R.toEuclideanLin (x i)) 2))
-    (hM : ∀ m ∈ M, ∃ i : ZMod k, ∃ s δ : ℝ, 0 < s ∧ s < 1 ∧ δ ≠ 0 ∧
-      m = x i + s • (x (i + 1) - x i) + δ • u₀) : IsRupert V := by
-  classical
-  exact isRupert_of_chords_of_firstOrderInward V M R hR hr hRu x hxV hxM hp hin
-    (exists_firstOrderInward_image_of_robustUnimodal (V \ M) R x
-      (fun i => mem_sdiff.mpr ⟨hxV i, hxM i⟩) hp
-      (fun v hv hvx => hin v (mem_sdiff.mp hv).1 (mem_sdiff.mp hv).2 hvx) hz hnd) hM
-
 /-- **Theorem 8.9 with a robustly unimodal `K_v`.**  As
 `isRupert_of_edgeChords_of_firstOrderInward`, with `K_v` robustly unimodal at `u₀` and
 without horizontal double normal (Theorem 18.3). -/

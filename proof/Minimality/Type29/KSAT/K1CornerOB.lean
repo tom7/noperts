@@ -4,7 +4,6 @@ public import MathlibSubset
 public import Minimality.LevelCorner
 public import Minimality.RimCellClosed
 public import Minimality.Type24SAT.Facets24
-public import Minimality.Type29.TSAT.TRule
 public import Minimality.Type29SAT.Nf
 
 @[expose] public section
@@ -22,7 +21,6 @@ open Finset
 open Minimality Minimality.H21 Minimality.H29.SAT
 
 namespace Minimality.H29K1
-open Minimality.H29T.SAT
 
 variable {x : Fin 7 → ℝ³}
 

@@ -21,26 +21,8 @@ namespace Minimality.CaseC18
 open Finset Filter Minimality.CaseC09
 open scoped RealInnerProductSpace Topology
 
-/-- The strict screen test (sign `σ`). -/
-def PS (σ : ℝ) (u a b : C3) : Prop := 0 < σ * Dc a b u
-
-theorem robust_add_const {k : ℕ} {z : ZMod k → ℝ} (hz : IsRobustUnimodal z) (a : ℝ) :
-    IsRobustUnimodal (fun i => z i + a) where
-  noPeaks B a' b c d hab hbc hcd hdk h := hz.noPeaks B a' b c d hab hbc hcd hdk (by
-    simp only [add_lt_add_iff_right] at h; exact h)
-  noTriple i j l hij hjl hil e1 e2 := hz.noTriple i j l hij hjl hil
-    (add_right_cancel e1) (add_right_cancel e2)
-  noLevelRun B a' b c d hab hbc hcd hdk e := by
-    have := hz.noLevelRun B a' b c d hab hbc hcd hdk (add_right_cancel e)
-    simp only [add_lt_add_iff_right]; exact this
-
 namespace Frame7
 variable {x : Fin 7 → ℝ³} (F : Frame7 x)
-
-lemma fvC_lin (a u : C3) (s δ : ℝ) :
-    F.fvC ⟨s * a.x + δ * u.x, s * a.y + δ * u.y, s * a.z + δ * u.z⟩ =
-      s • F.fvC a + δ • F.fvC u := by
-  simp only [fvC]; module
 
 end Frame7
 

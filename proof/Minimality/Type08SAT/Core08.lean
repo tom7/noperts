@@ -17,8 +17,7 @@ set_option autoImplicit false
 open scoped RealInnerProductSpace
 open Finset
 open Minimality Minimality.H21
--- `Type29SAT.Mir` brings in type 29's own semantics; the names meant here are those of the shared bridge.
-open Minimality.H29.SAT hiding Geo Geo.dv EA EB rho inn3
+open Minimality.H29.SAT
 
 open Minimality.SignSAT
 attribute [local instance] Minimality.H08.SAT.shape Minimality.H08.SAT.ruleData Minimality.H08.SAT.tieData

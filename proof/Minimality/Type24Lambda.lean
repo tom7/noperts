@@ -2,7 +2,7 @@ module
 
 public import Minimality.Type24Chain
 public import Minimality.SlideDS
-public import Minimality.RimHDN
+public import Minimality.RobustCert
 
 @[expose] public section
 

@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Convex.KreinMilman
 public import Minimality.CaseC18Bridge
-public import Minimality.CaseC20R
+public import Minimality.CaseC20Frame
 
 @[expose] public section
 
@@ -69,11 +69,6 @@ noncomputable def a12 (_F : Frame20 x) : ℝ := ⟪x 1 - x 5, x 6 - x 5⟫
 noncomputable def a22 (_F : Frame20 x) : ℝ := ⟪x 6 - x 5, x 6 - x 5⟫
 noncomputable def gg : ℝ := ⟪F.e, F.e⟫
 
-lemma g_pos : 0 < F.gg := real_inner_self_pos.mpr F.e_ne
-
-lemma A11_pos : 0 < F.a11 := lt_of_lt_of_le F.A12_pos F.A12_le_A11
-lemma A22_pos : 0 < F.a22 := lt_of_lt_of_le F.A12_pos F.A12_le_A22
-
 /-- The depth of the point `j` along the view `u`. -/
 noncomputable def dep (u : C3) (j : Fin 7) : ℝ := F.toFrame7.GG (F.toFrame7.ptC j) u
 
@@ -85,45 +80,7 @@ end Frame20
 
 section RImage
 
-lemma rperm_0 : rperm 0 = 4 := rfl
-lemma rperm_1 : rperm 1 = 6 := rfl
-lemma rperm_2 : rperm 2 = 3 := rfl
-lemma rperm_3 : rperm 3 = 2 := rfl
-lemma rperm_4 : rperm 4 = 0 := rfl
-lemma rperm_5 : rperm 5 = 5 := rfl
-lemma rperm_6 : rperm 6 = 1 := rfl
-
 variable {x : Fin 7 → ℝ³} (F : Frame20 x)
-
-/-- The `R`-image coordinates of a vector: `(p, q, r) ↦ (q, p, -r)`. -/
-def C3.rimg (u : C3) : C3 := ⟨u.y, u.x, -u.z⟩
-
-lemma rFrame_S : F.rFrame.S = F.S.swap := rfl
-
-private lemma rFrame_ptC (j : Fin 7) :
-    F.rFrame.toFrame7.ptC j = C3.rimg (F.toFrame7.ptC (rperm j)) := by
-  fin_cases j <;>
-    simp [Frame20.toFrame7, Frame20.pt, Frame20.rFrame, Shape20.swap, rperm, C3.rimg]
-
-private lemma rFrame_GG (a b : C3) :
-    F.rFrame.toFrame7.GG a b = F.toFrame7.GG (C3.rimg a) (C3.rimg b) := by
-  have h11 : F.rFrame.a11 = F.a22 := rfl
-  have h22 : F.rFrame.a22 = F.a11 := rfl
-  have h12 : F.rFrame.a12 = F.a12 := by
-    show ⟪x (rperm 1) - x (rperm 5), x (rperm 6) - x (rperm 5)⟫ = _
-    show ⟪x 6 - x 5, x 1 - x 5⟫ = _
-    exact real_inner_comm _ _
-  have hg : F.rFrame.gg = F.gg := by
-    show ⟪-F.e, -F.e⟫ = ⟪F.e, F.e⟫
-    simp
-  simp only [Frame20.GG_eq, h11, h22, h12, hg, C3.rimg]
-  ring
-
-lemma rFrame_dep (u : C3) (j : Fin 7) :
-    F.rFrame.dep u j = F.dep (C3.rimg u) (rperm j) := by
-  simp only [Frame20.dep, rFrame_ptC, rFrame_GG]
-  congr 1
-  simp [C3.rimg]
 
 end RImage
 

@@ -50,8 +50,6 @@ public import Minimality.CaseC18Bridge
 public import Minimality.CaseC18Tests
 public import Minimality.CaseC18Reduce
 public import Minimality.CaseC18Vertex
-public import Minimality.SlideRim
-public import Minimality.CaseC18VSlide
 public import Minimality.CaseC18Step4
 public import Minimality.CaseC18Sp
 public import Minimality.CaseC18M

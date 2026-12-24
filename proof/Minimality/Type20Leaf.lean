@@ -15,8 +15,6 @@ is kept because the I_V and I_Q developments are written against it; `Type20IMCA
 names in `IMCT`.
 -/
 
-
-
 open Minimality Minimality.CaseC20 Minimality.CaseC09 Minimality.CaseC18 Minimality.H20S Minimality.H21 Finset
 open scoped RealInnerProductSpace
 
@@ -33,7 +31,6 @@ noncomputable def nf (S : Shape20) (q : C3) : Fin 8 → ℝ :=
     (S.kp - S.hp*(1-S.sp))*q.x + S.kp*S.tp*q.y + S.tp*(1-S.sp)*q.z,
     S.km*q.x + S.km*q.y + (S.sm-1)*q.z,
     -S.kp*q.x]
-
 
 lemma nf_B (S : Shape20) (q : C3) : nf S q 1 = -S.hp*S.sp*q.x - S.kp*S.tp*q.y + S.sp*S.tp*q.z := rfl
 lemma nf_C (S : Shape20) (q : C3) : nf S q 2 = -(S.hm*S.tp + S.hp*S.tm)*q.y := rfl
@@ -247,7 +244,6 @@ theorem leaf_of_view {k : ℕ} [NeZero k] (hx : Function.Injective x) (hk : 3 �
   obtain ⟨D⟩ := s0x_silL FF hcyc (facOK F FF pat qu qv h)
   exact s0x_sil_isRupert_lex hk hx hc (fvC_ne_zero F FF qu t0 hu) D (F.robUni_of_dep c qu hU)
 
-
 /-- Segment view `x j - x i` in frame coordinates, from the coordinates of the two endpoints. -/
 lemma seg_vec (i j : Fin 7) (q : C3) (hq : q = (F.toFrame7.ptC j).sub (F.toFrame7.ptC i)) :
     x j - x i = F.toFrame7.fvC q := by
@@ -269,21 +265,6 @@ end Minimality.CaseC20
 
 namespace Minimality.H20S
 
-/-- `RobUni` is invariant under negating all depths (relabel the quadruple by a rotation). -/
-theorem robUni_neg {k : ℕ} {z : ZMod k → ℝ} (h : RobUni z) : RobUni (fun i => - z i) := by
-  intro B b c d hb hbc hcd hd hh
-  apply h (B + b) (c - b) (d - b) (k - b) (by omega) (by omega) (by omega) (by omega)
-  have e1 : (B + (b : ZMod k)) + ((c - b : ℕ) : ZMod k) = B + c := by
-    rw [Nat.cast_sub hbc.le]; ring
-  have e2 : (B + (b : ZMod k)) + ((d - b : ℕ) : ZMod k) = B + d := by
-    rw [Nat.cast_sub (by omega : b ≤ d)]; ring
-  have e3 : (B + (b : ZMod k)) + ((k - b : ℕ) : ZMod k) = B := by
-    rw [Nat.cast_sub (by omega : b ≤ k), ZMod.natCast_self]; ring
-  rw [e1, e2, e3]
-  simp only at hh
-  obtain ⟨h1, h2, h3, h4⟩ := hh
-  exact ⟨by linarith, by linarith, by linarith, by linarith⟩
-
 set_option hygiene false in
 /-- Closes `RobUni z` on `ZMod 5` from strict/weak order facts about `z 0, ..., z 4` in context. -/
 macro "robuni5" : tactic => `(tactic| (
@@ -300,130 +281,23 @@ macro "robuni5" : tactic => `(tactic| (
     intro a1 a2 a3 a4
     linarith))
 
-/-- Five-cycle shape D: `z1 < z2 < z3` and `z0 < z4` (a path 1,2,3 rising, 0 below 4). -/
-theorem robUni5_d {z : ZMod 5 → ℝ} (h12 : z 1 < z 2) (h23 : z 2 < z 3) (h04 : z 0 < z 4) :
-    RobUni z := by robuni5
-
-/-- Five-cycle shape E: `z1 < z0`, `z2 < z3`, and `z4` above `z0` or above `z3`. -/
-theorem robUni5_e {z : ZMod 5 → ℝ} (h10 : z 1 < z 0) (h23 : z 2 < z 3)
-    (h4 : ¬ (z 4 ≤ z 0 ∧ z 4 ≤ z 3)) : RobUni z := by
-  have h4' : z 0 < z 4 ∨ z 3 < z 4 := by
-    by_contra hc
-    push Not at hc
-    exact h4 ⟨hc.1, hc.2⟩
-  rcases h4' with h | h <;> robuni5
-
-/-- Five-cycle shape F: `z1 < z0`, `z2 < z1`, `z3 < z1`, `z3 < z4`. -/
-theorem robUni5_f {z : ZMod 5 → ℝ} (h10 : z 1 < z 0) (h21 : z 2 < z 1) (h31 : z 3 < z 1)
-    (h34 : z 3 < z 4) : RobUni z := by robuni5
-
 end Minimality.H20S
-
-
 
 open Minimality Minimality.CaseC20 Minimality.CaseC09 Minimality.CaseC18 Minimality.H20S Minimality.H21 Finset
 
 namespace Minimality.H20S
 
-/-- On a 5-cycle with `z0 < z4 < z3 = z2` and `z1 < z2` (a plateau at the peak), `RobUni` holds. -/
-theorem robUni5_t {z : ZMod 5 → ℝ} (h04 : z 0 < z 4) (h43 : z 4 < z 3) (h32 : z 2 = z 3)
-    (h12 : z 1 < z 2) : RobUni z := by
-  intro B b c d hb hbc hcd hd
-  have hB : B = 0 ∨ B = 1 ∨ B = 2 ∨ B = 3 ∨ B = 4 := by revert B; decide
-  have hb4 : b < 5 := by omega
-  have hc4 : c < 5 := by omega
-  obtain ⟨e01, e02, e03, e04, e11, e12, e13, e14, e21, e22, e23, e24, e31, e32, e33, e34, e41, e42, e43, e44⟩ := zmod5_sums
-  interval_cases b <;> interval_cases c <;> (try omega) <;> interval_cases d  <;>
-  rcases hB with rfl | rfl | rfl | rfl | rfl <;>
-  · rintro ⟨a1, a2, a3, a4⟩
-    revert a1 a2 a3 a4
-    simp only [Nat.cast_ofNat, Nat.cast_one, e01, e02, e03, e04, e11, e12, e13, e14, e21, e22, e23, e24, e31, e32, e33, e34, e41, e42, e43, e44]
-    intro a1 a2 a3 a4
-    linarith
-
-/-- On a 5-cycle with a peak plateau `z0 = z1`, `z3 < z2 < z1`, `z4 < z1`, `RobUni` holds. -/
-theorem robUni5_u {z : ZMod 5 → ℝ} (h01 : z 0 = z 1) (h12 : z 2 < z 1) (h23 : z 3 < z 2)
-    (h41 : z 4 < z 1) : RobUni z := by
-  intro B b c d hb hbc hcd hd
-  have hB : B = 0 ∨ B = 1 ∨ B = 2 ∨ B = 3 ∨ B = 4 := by revert B; decide
-  have hb4 : b < 5 := by omega
-  have hc4 : c < 5 := by omega
-  obtain ⟨e01, e02, e03, e04, e11, e12, e13, e14, e21, e22, e23, e24, e31, e32, e33, e34, e41, e42, e43, e44⟩ := zmod5_sums
-  interval_cases b <;> interval_cases c <;> (try omega) <;> interval_cases d  <;>
-  rcases hB with rfl | rfl | rfl | rfl | rfl <;>
-  · rintro ⟨a1, a2, a3, a4⟩
-    revert a1 a2 a3 a4
-    simp only [Nat.cast_ofNat, Nat.cast_one, e01, e02, e03, e04, e11, e12, e13, e14, e21, e22, e23, e24, e31, e32, e33, e34, e41, e42, e43, e44]
-    intro a1 a2 a3 a4
-    linarith
-
 end Minimality.H20S
-
-
 
 open Minimality Minimality.CaseC20 Minimality.CaseC09 Minimality.CaseC18 Minimality.H20S Minimality.H21 Finset
 
 namespace Minimality.H20S
 
-/-- Sums in `ZMod 6`, for rewriting cycle positions. -/
-private theorem zmod6_sums :     ((0:ZMod 6) + 1 = 1) ∧
-    ((0:ZMod 6) + 2 = 2) ∧
-    ((0:ZMod 6) + 3 = 3) ∧
-    ((0:ZMod 6) + 4 = 4) ∧
-    ((0:ZMod 6) + 5 = 5) ∧
-    ((1:ZMod 6) + 1 = 2) ∧
-    ((1:ZMod 6) + 2 = 3) ∧
-    ((1:ZMod 6) + 3 = 4) ∧
-    ((1:ZMod 6) + 4 = 5) ∧
-    ((1:ZMod 6) + 5 = 0) ∧
-    ((2:ZMod 6) + 1 = 3) ∧
-    ((2:ZMod 6) + 2 = 4) ∧
-    ((2:ZMod 6) + 3 = 5) ∧
-    ((2:ZMod 6) + 4 = 0) ∧
-    ((2:ZMod 6) + 5 = 1) ∧
-    ((3:ZMod 6) + 1 = 4) ∧
-    ((3:ZMod 6) + 2 = 5) ∧
-    ((3:ZMod 6) + 3 = 0) ∧
-    ((3:ZMod 6) + 4 = 1) ∧
-    ((3:ZMod 6) + 5 = 2) ∧
-    ((4:ZMod 6) + 1 = 5) ∧
-    ((4:ZMod 6) + 2 = 0) ∧
-    ((4:ZMod 6) + 3 = 1) ∧
-    ((4:ZMod 6) + 4 = 2) ∧
-    ((4:ZMod 6) + 5 = 3) ∧
-    ((5:ZMod 6) + 1 = 0) ∧
-    ((5:ZMod 6) + 2 = 1) ∧
-    ((5:ZMod 6) + 3 = 2) ∧
-    ((5:ZMod 6) + 4 = 3) ∧
-    ((5:ZMod 6) + 5 = 4) := by decide
-
-/-- On a 6-cycle with the peak `z1 > z2 > z3 > z4`, `z1 > z0 ≥ z4` and `z5 < z0`, `RobUni` holds. -/
-theorem robUni6_a {z : ZMod 6 → ℝ} (h12 : z 2 < z 1) (h23 : z 3 < z 2) (h34 : z 4 < z 3)
-    (h01 : z 0 < z 1) (h50 : z 5 < z 0) : RobUni z := by
-  intro B b c d hb hbc hcd hd
-  have hB : B = 0 ∨ B = 1 ∨ B = 2 ∨ B = 3 ∨ B = 4 ∨ B = 5 := by revert B; decide
-  have hb4 : b < 6 := by omega
-  have hc4 : c < 6 := by omega
-  obtain ⟨e01, e02, e03, e04, e05, e11, e12, e13, e14, e15, e21, e22, e23, e24, e25, e31, e32, e33, e34, e35, e41, e42, e43, e44, e45, e51, e52, e53, e54, e55⟩ := zmod6_sums
-  interval_cases b <;> interval_cases c <;> (try omega) <;> interval_cases d  <;>
-  rcases hB with rfl | rfl | rfl | rfl | rfl | rfl <;>
-  · rintro ⟨a1, a2, a3, a4⟩
-    revert a1 a2 a3 a4
-    simp only [Nat.cast_ofNat, Nat.cast_one, e01, e02, e03, e04, e05, e11, e12, e13, e14, e15, e21, e22, e23, e24, e25, e31, e32, e33, e34, e35, e41, e42, e43, e44, e45, e51, e52, e53, e54, e55]
-    intro a1 a2 a3 a4
-    linarith
-
 end Minimality.H20S
-
 
 namespace Minimality.CaseC20
 namespace Shape20
 variable (S : Shape20)
-
-lemma sp1 : 0 < 1 - S.sp := by linarith [S.sp_lt]
-lemma sm1 : 0 < 1 - S.sm := by linarith [S.sm_lt]
-lemma tp1 : 0 < 1 - S.tp := by linarith [S.tp_lt]
-lemma tm1 : 0 < 1 - S.tm := by linarith [S.tm_lt]
 
 end Shape20
 end Minimality.CaseC20

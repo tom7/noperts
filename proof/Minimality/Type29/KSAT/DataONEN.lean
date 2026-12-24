@@ -1,7 +1,7 @@
 module
 
 public meta import Minimality.SAT.Data
-public import Minimality.Type29.TSAT.TCore
+public import Minimality.Type16SAT.TCore
 
 @[expose] public section
 
@@ -16,6 +16,7 @@ parameters, the parameters, and a code for each literal, `2 i + (1 if negated)`.
 set_option maxRecDepth 100000
 
 namespace Minimality.H29T.SAT
+open Minimality.H16T.SAT
 
 noncomputable def namesONEN0 : List W := prefix_terms% W Minimality.H29.SAT.V "
 base fv 1 4 6 base ng fv 1 4 6 base kv 5 9 19 base ng kv 5 9 19 base kv 5 8 20 base ng kv 5 8 20 base fv 4 5 6 base ng

@@ -1,7 +1,8 @@
 module
 
 public import MathlibSubset
-public import Minimality.Type29.TSAT.TRule
+public import Minimality.SilS0XD
+public import Minimality.Type29.SAT.Shape
 public import Minimality.Type29SAT.Mir
 
 @[expose] public section
@@ -22,6 +23,8 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality Minimality.H21 Minimality.H29.SAT
 
+open Minimality.SignSAT
+attribute [local instance] Minimality.H29.SAT.shape
 namespace Minimality.H29K.SAT
 
 /-- **The three atoms of the class clause are not all zero** (for a facet family `F` of `y`). -/

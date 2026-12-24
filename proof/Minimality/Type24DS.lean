@@ -2,7 +2,7 @@ module
 public import Minimality.Type24Corner
 public import Minimality.Prism
 public import Minimality.SlideDS
-public import Minimality.RimHDN
+public import Minimality.RobustCert
 public import Minimality.Type24Metric
 
 @[expose] public section

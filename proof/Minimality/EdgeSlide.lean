@@ -28,14 +28,6 @@ theorem strictUnimodal_of_cyclic {k : ℕ} [NeZero k] (hk : 2 ≤ k) {z : ZMod k
     (h : IsCyclicUnimodal z) : StrictUnimodal z :=
   ⟨fun i e => zmod_ne_add_one hk i (h.1 e), h.2⟩
 
-/-- Eventually along `t → 0⁺`, an affine function of `t` positive at `0` stays in `(0, 1)` if
-its value at `0` is. -/
-theorem eventually_mem_Ioo_affine {s₀ B : ℝ} (h0 : 0 < s₀) (h1 : s₀ < 1) :
-    ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < s₀ + t * B ∧ s₀ + t * B < 1 := by
-  filter_upwards [eventually_pos_affine (A := s₀) (B := B) (Or.inl h0),
-    eventually_pos_affine (A := 1 - s₀) (B := -B) (Or.inl (by linarith))] with t ht1 ht2
-  exact ⟨ht1, by linarith⟩
-
 namespace EdgeConf
 
 variable {V : Finset ℝ³} {u v w a b c : ℝ³} {h : ℝ} {Na Nb : ℝ³} {κa κb : ℝ}

@@ -47,43 +47,6 @@ structure Shape20 where
 namespace Shape20
 variable (S : Shape20)
 
-noncomputable def bp : ℝ := S.hp / (1 - S.tp)
-noncomputable def bm : ℝ := S.hm / (1 - S.tm)
-noncomputable def dp : ℝ := S.kp / (1 - S.sp)
-noncomputable def dm : ℝ := S.km / (1 - S.sm)
-
-private lemma bp_mul : S.bp * (1 - S.tp) = S.hp := by
-  have : (1 - S.tp) ≠ 0 := by linarith [S.tp_lt]
-  unfold bp; field_simp
-private lemma bm_mul : S.bm * (1 - S.tm) = S.hm := by
-  have : (1 - S.tm) ≠ 0 := by linarith [S.tm_lt]
-  unfold bm; field_simp
-private lemma dp_mul : S.dp * (1 - S.sp) = S.kp := by
-  have : (1 - S.sp) ≠ 0 := by linarith [S.sp_lt]
-  unfold dp; field_simp
-private lemma dm_mul : S.dm * (1 - S.sm) = S.km := by
-  have : (1 - S.sm) ≠ 0 := by linarith [S.sm_lt]
-  unfold dm; field_simp
-
-/-- The upper roof (C+): `d+ < b+`. -/
-private lemma dp_lt_bp : S.dp < S.bp := S.roof_p
-/-- The lower roof: `b- < d-`. -/
-private lemma bm_lt_dm : S.bm < S.dm := S.roof_m
-
-/-- The upper roof `d+ < b+` cleared of denominators. -/
-lemma roof_p' : S.kp * (1 - S.tp) < S.hp * (1 - S.sp) := by
-  have h := S.dp_lt_bp
-  have e1 := S.bp_mul; have e2 := S.dp_mul
-  have hs := S.sp_lt; have ht := S.tp_lt
-  nlinarith [mul_lt_mul_of_pos_right h (mul_pos (sub_pos.2 ht) (sub_pos.2 hs))]
-
-/-- The lower roof `b- < d-` cleared of denominators. -/
-lemma roof_m' : S.hm * (1 - S.sm) < S.km * (1 - S.tm) := by
-  have h := S.bm_lt_dm
-  have e1 := S.bm_mul; have e2 := S.dm_mul
-  have hs := S.sm_lt; have ht := S.tm_lt
-  nlinarith [mul_lt_mul_of_pos_right h (mul_pos (sub_pos.2 ht) (sub_pos.2 hs))]
-
 end Shape20
 
 end Minimality.CaseC20

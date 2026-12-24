@@ -3,7 +3,6 @@ module
 public import MathlibSubset
 public import Minimality.GenericCorner
 public import Minimality.Type29.SAT.Top
-public import Minimality.Type29.TSAT.TRule
 public import Minimality.Type29SAT.Nf
 
 @[expose] public section
@@ -21,8 +20,10 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality Minimality.H21 Minimality.H29.SAT Minimality.CSLCorner
 
+open Minimality.SignSAT
+attribute [local instance] Minimality.H29.SAT.shape Minimality.H29.SAT.ruleData Minimality.H29.SAT.tieData
 namespace Minimality.H29K1
-open Minimality.H29T.SAT
+open Minimality.H16T.SAT
 
 variable {x : Fin 7 → ℝ³}
 
@@ -85,6 +86,9 @@ private theorem dv_EI (F : S0xFac 9 s0x_S29 x) (a b : Fin 7) (h : a < b) :
     (geoF F).dv (EI a.val b.val) = x a - x b := by
   obtain ⟨h1, h2, -⟩ := EI_ok a b h
   simp only [Geo.dv, h1, h2, geoF_x]
+
+/-- A lifted variable keeps its value. -/
+theorem rhoW_base (g : Geo) (v : V) : rhoW g (W.base v) = rho g v := rfl
 
 /-- A false `T:e.f~-` literal (`(false, tq e f)`) says `⟪d_e, d_f⟫ < 0`. -/
 private theorem tq_false {g : Geo} {e f : Nat} (he : e < 21) (hf : f < 21)
