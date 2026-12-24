@@ -53,12 +53,12 @@ points. -/
 theorem facet_card_le_three (V F : Finset ℝ³) (hN : IsLocalNopert V) (hT : TriangularFaces V)
     (hV : V.card = 7) (hFV : F ⊂ V) (hfacet : IsFacet V F) : F.card ≤ 3 := by
   classical
-  have h4 := facet_card_le_four_of_isLocalNopert V F hN hV hFV hfacet
+  have h4 := facet_card_le_four_of_isFirstOrderNopert V F hN.isFirstOrderNopert hV hFV hfacet
   by_contra hlt
   have hF4 : F.card = 4 := by omega
   have hsol := hN.interior_nonempty
   have hvert : ∀ v ∈ V, v ∉ convexHull ℝ ((V.erase v : Finset ℝ³) : Set ℝ³) :=
-    fun v hv hin => hN.2 (isLocallyRupert_of_mem_convexHull_erase hV hsol hv hin)
+    fun v hv hin => hN.2 (hasInwardMotion_of_mem_convexHull_erase hV hsol hv hin).isLocallyRupert
   obtain ⟨f, hf0, hfneg⟩ := hfacet
   set face : Set ℝ³ := {z | z ∈ convexHull ℝ (V : Set ℝ³) ∧ f z = 0} with hface
   have hext : IsExtreme ℝ (convexHull ℝ (V : Set ℝ³)) face := isExtreme_zeroSet hf0 hfneg
@@ -146,9 +146,9 @@ theorem IsLocalNopert.exists_simplicialType {V : Finset ℝ³} (hN : IsLocalNope
   have hsol := hN.interior_nonempty
   have h7 : V.card = 7 := by
     by_contra hne
-    exact hN.2 (Minimality.isLocallyRupert_of_card_le_six V (by omega) hsol)
+    exact hN.2 (Minimality.hasInwardMotion_of_card_le_six V (by omega) hsol).isLocallyRupert
   exact Simplicial.exists_simplicialType V h7 hsol
-    (fun v hv hin => hN.2 (Minimality.isLocallyRupert_of_mem_convexHull_erase h7 hsol hv hin))
+    (fun v hv hin => hN.2 (Minimality.hasInwardMotion_of_mem_convexHull_erase h7 hsol hv hin).isLocallyRupert)
     (fun F hFV hF => Simplicial.facet_card_le_three V F hN hT h7 hFV hF)
 
 /-- **Every nopert with at most 7 points has one of the five simplicial types**, up to labelling

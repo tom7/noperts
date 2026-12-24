@@ -282,14 +282,14 @@ theorem w7_ne_zero (F : S0xFac 9 s0x_S24 x) {t : ℝ} (h : 0 < ⟪F.N 3, w7 x t�
   intro h0; rw [h0, inner_zero_right] at h; exact lt_irrefl _ h
 
 /-- Rim bridge for `0-4-6-2-5` at the lex view; unimodality of the lex heights as a hypothesis. -/
-theorem isLocallyRupert_rim04625 (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) {ε t : ℝ}
+theorem hasInwardMotion_rim04625 (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) {ε t : ℝ}
     (ht4 : t4 x < t) (ht6 : t6 x < t) (ht2 : t < t2 x) (ht8 : t < t8 x)
     (huni : ∃ p : ZMod 5, ∀ i : ZMod 5, i ≠ p →
       zlw x ε t ((![0, 4, 6, 2, 5] : ZMod 5 → Fin 7) i) <
         zlw x ε t ((![0, 4, 6, 2, 5] : ZMod 5 → Fin 7) (i - 1 : ZMod 5)) ∨
       zlw x ε t ((![0, 4, 6, 2, 5] : ZMod 5 → Fin 7) i) <
         zlw x ε t ((![0, 4, 6, 2, 5] : ZMod 5 → Fin 7) (i + 1 : ZMod 5))) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   have hN3 : 0 < ⟪F.N 3, w7 x t⟫ := w7_f3_pos F (by linarith) (by linarith)
   have hN4 : ⟪F.N 4, w7 x t⟫ < 0 := w7_f4_neg F hC ht4
   have hN2 : ⟪F.N 2, w7 x t⟫ < 0 := w7_f2_neg F hC ht2
@@ -348,14 +348,14 @@ theorem zlw_eq0_lt1 {ε t : ℝ} {i j : Fin 7} (h0 : zt x t i = zt x t j)
 /-! ### 7. Outer regimes (Lemma 2): 4-rims -/
 
 /-- Left outer regime rim `0-6-2-5`. -/
-theorem isLocallyRupert_rim0625 (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) {ε t : ℝ}
+theorem hasInwardMotion_rim0625 (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) {ε t : ℝ}
     (ht0 : 0 < t) (ht6 : t6 x < t) (ht4 : t < t4 x) (ht8 : t < t8 x)
     (huni : ∃ p : ZMod 4, ∀ i : ZMod 4, i ≠ p →
       zlw x ε t ((![0, 6, 2, 5] : ZMod 4 → Fin 7) i) <
         zlw x ε t ((![0, 6, 2, 5] : ZMod 4 → Fin 7) (i - 1 : ZMod 4)) ∨
       zlw x ε t ((![0, 6, 2, 5] : ZMod 4 → Fin 7) i) <
         zlw x ε t ((![0, 6, 2, 5] : ZMod 4 → Fin 7) (i + 1 : ZMod 4))) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   have ht2 : t < t2 x := by linarith [t4_le_t2 hC]
   have hN3 : 0 < ⟪F.N 3, w7 x t⟫ := w7_f3_pos F (by linarith) (by linarith)
   have hN4 : 0 < ⟪F.N 4, w7 x t⟫ := w7_f4_pos F hC ht4
@@ -395,14 +395,14 @@ theorem isLocallyRupert_rim0625 (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) {ε t :
     · exact Or.inr ((LPv_iff_lt _ _ _ _ _).mpr h)
 
 /-- Right outer regime rim `0-4-6-2`. -/
-theorem isLocallyRupert_rim0462 (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) {ε t : ℝ}
+theorem hasInwardMotion_rim0462 (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) {ε t : ℝ}
     (ht2 : t2 x < t) (ht6 : t6 x < t) (hto : t < omega3 x) (ht8 : t < t8 x)
     (huni : ∃ p : ZMod 4, ∀ i : ZMod 4, i ≠ p →
       zlw x ε t ((![0, 4, 6, 2] : ZMod 4 → Fin 7) i) <
         zlw x ε t ((![0, 4, 6, 2] : ZMod 4 → Fin 7) (i - 1 : ZMod 4)) ∨
       zlw x ε t ((![0, 4, 6, 2] : ZMod 4 → Fin 7) i) <
         zlw x ε t ((![0, 4, 6, 2] : ZMod 4 → Fin 7) (i + 1 : ZMod 4))) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   have ht4 : t4 x < t := by linarith [t4_le_t2 hC]
   have hN3 : 0 < ⟪F.N 3, w7 x t⟫ := w7_f3_pos F (by linarith) (by linarith)
   have hN4 : ⟪F.N 4, w7 x t⟫ < 0 := w7_f4_neg F hC ht4

@@ -51,11 +51,11 @@ private theorem clause_of_Cl {p q r s b d1 d2 : ℝ³}
   rcases h with h | h | h | h <;> linarith
 
 /-- Generic leaf: a 5-rim with facing signs at `b = Y N (-1) 0 1` (tilt `w`) and all clauses. -/
-theorem core (N : NF29 x) (hN : IsLocalNopert (univ.image x)) {c : ZMod 5 → Fin 7}
+theorem core (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) {c : ZMod 5 → Fin 7}
     (hc : Function.Injective c) {Us Ds : Finset (Fin 9)} (hcyc : S0xCycUD s0x_S29 c Us Ds) (w : ℝ³)
     (hU : ∀ t ∈ Us, Up N (-1) 0 1 w t) (hD : ∀ t ∈ Ds, QuadView.Dn N (-1) 0 1 w t)
     (hcl : Cls (fun i => ⟪x (c i), Y N (-1) 0 1⟫)) : False := by
-  suffices hL : LexAny29 (s0x_fac29 N.facets) from hN.2 (Minimality.Gen.lexAny_isLocallyRupert _ N.inj hL)
+  suffices hL : LexAny29 (s0x_fac29 N.facets) from hN.2 (Minimality.Gen.lexAny_hasInwardMotion _ N.inj hL)
   obtain ⟨c1, c2, c3, c4, c5, c6, c7, c8, c9, c10⟩ := hcl
   refine GenQuad.lexAny_of_clauses (s0x_fac29 N.facets) (k := 5) (by norm_num) hc hcyc (Y N (-1) 0 1) w 0
     (fun t ht => (hU t ht).lex) (fun t ht => (hD t ht).lex) ?_
@@ -117,7 +117,7 @@ theorem rim2_cyc : S0xCycUD s0x_S29 rim2 ({0, 1, 4, 5, 6, 7} : Finset (Fin 9)) (
   intro i
   fin_cases i <;> decide
 
-theorem exchange (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x)
+theorem exchange (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x)
     (h1 : N.h0 < -N.a0) (h2 : N.h2 * N.b0 - N.h0 * N.b2 < N.a0 * N.b2 - N.a2 * N.b0) :
     (0 < ⟪x 5 - x 6, x 3 - x 4⟫ → ⟪x 0, x 3 - x 4⟫ ≤ ⟪x 5, x 3 - x 4⟫) ∧
     (⟪x 5 - x 6, x 3 - x 4⟫ < 0 → ⟪x 2, x 3 - x 4⟫ ≤ ⟪x 0, x 3 - x 4⟫) ∧

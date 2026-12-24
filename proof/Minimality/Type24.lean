@@ -24,15 +24,15 @@ functional is `f(x 1) (1 − (X_x + X_c − ω X_y))`).  `Δ = ω3 ω4 ω5 − �
 (`Delta24`); so all `ω > 0` with `Δ ≥ 0` force every product above 1
 (`omega_prod_gt_one`).
 
-* **Lemma CV, the corner view** (`isLocallyRupert_obliqueView_frame`, `isLocallyRupert_cornerView_frame`): if
+* **Lemma CV, the corner view** (`hasInwardMotion_obliqueView_frame`, `hasInwardMotion_cornerView_frame`): if
   `1 + ω_ac, 1 + ω_bc, 1 + ω_ab > 0` and `Δ < 0`, the oblique view
   `((1 + ω_ac)(1 + ω_ab), (1 + ω_bc)(1 + ω_ab), (1 + ω_ac)(1 + ω_bc))` has the triangle `a b c`
-  as silhouette with every other vertex strictly inside (`isLocallyRupert_obliqueView_frame`: any view
+  as silhouette with every other vertex strictly inside (`hasInwardMotion_obliqueView_frame`: any view
   coefficients with positive sum and the three inside conditions).  Metric-free: no depth
   condition, no horizontal double normal.
 * The window triangle is covered by one generic frame lemma,
-  `Minimality.isLocallyRupert_outsideCbar_frame` with the type-24 corollary
-  `isLocallyRupert_type24_outside_Cbar''` (Type24OutsideCbar.lean).
+  `Minimality.hasInwardMotion_outsideCbar_frame` with the type-24 corollary
+  `hasInwardMotion_type24_outside_Cbar''` (Type24OutsideCbar.lean).
   `sideView` and the views `view0 / view2 / view6` are still used by Type24Corner.
 
 Not formalized here: the ties, and the crossing certificates near the corner (
@@ -362,7 +362,7 @@ theorem fin7_cases (i : Fin 7) :
 
 /-- Generic oblique-view frame lemma (the window frame's `key`, factored for any view coefficients
 `da, db, dc` with `0 < da + db + dc`). -/
-theorem isLocallyRupert_obliqueView_frame (V : Finset ℝ³) (o pa pb pc : ℝ³)
+theorem hasInwardMotion_obliqueView_frame (V : Finset ℝ³) (o pa pb pc : ℝ³)
     (ha : pa ∈ V) (hb : pb ∈ V) (hc : pc ∈ V)
     (hD : vol3 (pa - o) (pb - o) (pc - o) ≠ 0) {da db dc : ℝ}
     (hS : 0 < da + db + dc)
@@ -371,7 +371,7 @@ theorem isLocallyRupert_obliqueView_frame (V : Finset ℝ³) (o pa pb pc : ℝ³
       0 < A * (db + dc) + da * (1 - B - C) ∧
       0 < B * (da + dc) + db * (1 - A - C) ∧
       0 < C * (da + db) + dc * (1 - A - B)) :
-    IsLocallyRupert V := by
+    HasInwardMotion V := by
   classical
   obtain ⟨S, hS_eq⟩ : ∃ S : ℝ, S = da + db + dc := ⟨_, rfl⟩
   have hS0 : 0 < S := by rw [hS_eq]; exact hS
@@ -413,7 +413,7 @@ theorem isLocallyRupert_obliqueView_frame (V : Finset ℝ³) (o pa pb pc : ℝ³
       g pa • pa + g pb • pb + g pc • pc := by
     intro g; rw [Finset.sum_insert hpa_b, Finset.sum_insert hpb_c, Finset.sum_singleton,
       add_assoc]
-  refine isLocallyRupert_of_crossing V {pa, pb, pc}
+  refine hasInwardMotion_of_crossing V {pa, pb, pc}
     (fun w hw => by
       simp only [Finset.mem_insert, Finset.mem_singleton] at hw
       rcases hw with rfl | rfl | rfl <;> assumption)
@@ -459,7 +459,7 @@ theorem isLocallyRupert_obliqueView_frame (V : Finset ℝ³) (o pa pb pc : ℝ³
 /-- **Lemma CV (corner view) in a frame.**  If `1 + ω_ac, 1 + ω_bc, 1 + ω_ab > 0` and `Δ < 0`,
 then along the oblique direction `((1 + ω_ac)(1 + ω_ab), (1 + ω_bc)(1 + ω_ab), (1 + ω_ac)(1 + ω_bc))`
 from `o`, every other vertex projects strictly inside triangle `pa pb pc`. -/
-theorem isLocallyRupert_cornerView_frame (V : Finset ℝ³) (o pa pb pc : ℝ³)
+theorem hasInwardMotion_cornerView_frame (V : Finset ℝ³) (o pa pb pc : ℝ³)
     (ha : pa ∈ V) (hb : pb ∈ V) (hc : pc ∈ V)
     (hD : vol3 (pa - o) (pb - o) (pc - o) ≠ 0) {wac wbc wab : ℝ}
     (h1 : 0 < 1 + wac) (h2 : 0 < 1 + wbc) (h3 : 0 < 1 + wab)
@@ -468,7 +468,7 @@ theorem isLocallyRupert_cornerView_frame (V : Finset ℝ³) (o pa pb pc : ℝ³)
       v = o + A • (pa - o) + B • (pb - o) + C • (pc - o) ∧ 0 < A ∧ 0 < B ∧
       0 < C ∧ B + C - wbc * A ≤ 1 ∧ A + C - wac * B ≤ 1 ∧
       A + B - wab * C ≤ 1) :
-    IsLocallyRupert V := by
+    HasInwardMotion V := by
   set da := (1 + wac) * (1 + wab)
   set db := (1 + wbc) * (1 + wab)
   set dc := (1 + wac) * (1 + wbc)
@@ -476,7 +476,7 @@ theorem isLocallyRupert_cornerView_frame (V : Finset ℝ³) (o pa pb pc : ℝ³)
   have hdb : 0 < db := mul_pos h2 h3
   have hdc : 0 < dc := mul_pos h1 h2
   have hnΔ : 0 < -(wac * wbc * wab - wac - wbc - wab - 2) := neg_pos.mpr hΔ
-  refine isLocallyRupert_obliqueView_frame V o pa pb pc ha hb hc hD (da := da) (db := db) (dc := dc)
+  refine hasInwardMotion_obliqueView_frame V o pa pb pc ha hb hc hD (da := da) (db := db) (dc := dc)
     (by linarith) ?_
   intro v hv hpa hpb hpc
   rcases hV v hv hpa hpb hpc with rfl | ⟨A, B, C, rfl, hA, hB, hC, s1, s2, s3⟩

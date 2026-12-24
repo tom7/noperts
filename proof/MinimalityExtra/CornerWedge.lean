@@ -51,7 +51,7 @@ theorem cornerWedgeRupert : CornerWedgeRupert := by
         · simp only [cornerWedgeVertices, wpts]
           ext i
           fin_cases i <;> simp [hρH, hρH6, ← hHdef] }
-  exact IsLocallyRupert.isRupert <| G.wedge_rupert ρ hρ hρ1
+  exact Minimality.HasInwardMotion.isRupert <| G.wedge_rupert ρ hρ hρ1
     (by simp [Frame7.a12, G, EuclideanSpace.inner_eq_star_dotProduct, dotProduct, Fin.sum_univ_succ]) rfl
 
 end MinimalityExtra

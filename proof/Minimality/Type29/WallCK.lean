@@ -105,7 +105,7 @@ variable {x : Fin 7 → ℝ³}
 def WallCKN (N : NF29 x) : Prop :=
   1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → N.h2 ≤ -N.a2
 
-theorem wallCK_of (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1) (hC : ¬ StageGCells N)
+theorem wallCK_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1) (hC : ¬ StageGCells N)
     (hP : P1456N N) (hW9 : ¬ RegionW9N N) : WallCKN N := by
   intro hs hq
   by_contra hck
@@ -124,7 +124,7 @@ theorem wallCK_of (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGD
     · unfold gH; linarith
 
 /-- `WallCKN` from the domain, `t < 1`, `a2 + h2 ≤ 1`, no cell, and `P1456N` (W9 is excluded by `regionW9_false`). -/
-theorem wallCKN_of {N : NF29 x} (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1)
+theorem wallCKN_of {N : NF29 x} (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1)
     (ha : N.a2 + N.h2 ≤ 1) (hC : ¬ StageGCells N) (hP : P1456N N) : WallCKN N :=
   wallCK_of N hN hD ht hC hP
     (fun R => regionW9_false N hN hD.ha2 hD.hb0 hD.hOB ht (Minimality.SlabH0.h0_le_one N hN hD) ha R)

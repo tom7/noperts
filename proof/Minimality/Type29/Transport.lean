@@ -86,7 +86,7 @@ noncomputable def TT (x : Fin 7 → ℝ³) (a h c e k : ℝ) : ℝ³ :=
   (h * (1 + c - k)) • (x 3 - x 1) - (a * (1 + c - k)) • (x 4 - x 1) - (e * (a - h)) • (x 5 - x 1)
 
 /-- The rim 0143 at `T`, for `1 ≤ m = b + h w`. -/
-theorem rowsT (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
+theorem rowsT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (G : GuardT a b h c e k s t)
     (h3 : 0 ≤ (1 + c - k) * (b - 1) + e * (a - h)) :
     ⟪x 0 - x 1, TT x a h c e k⟫ ≤ 0 ∧ ⟪x 4 - x 1, TT x a h c e k⟫ ≤ 0 ∧ 0 ≤ ⟪x 3 - x 4, TT x a h c e k⟫ := by
@@ -141,7 +141,7 @@ theorem rowsT (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha2 : N.a2 < 0) 
   · rw [← neg_sub (x 1) (x 4), inner_neg_left]; linarith
 
 /-- The rim 1435 at `T`, for `m < 1`. -/
-theorem rowsT' (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
+theorem rowsT' (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (G : GuardT a b h c e k s t)
     (h3 : (1 + c - k) * (b - 1) + e * (a - h) < 0) :
     ⟪x 4 - x 1, TT x a h c e k⟫ ≤ 0 ∧ ⟪x 5 - x 1, TT x a h c e k⟫ ≤ 0 ∧ 0 ≤ ⟪x 3 - x 4, TT x a h c e k⟫ := by
@@ -198,7 +198,7 @@ theorem rowsT' (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha2 : N.a2 < 0)
   · rw [← neg_sub (x 1) (x 5), inner_neg_left]; linarith
 
 /-- The rim 1235 at `C = x5 - x6`. -/
-theorem rowsC (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
+theorem rowsC (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (ht1 : t < 1) (hg : 0 < 1 + c - k)
     (hL : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c))
     (h2 : 0 < s * (b * (1 - k) + e * (1 - h)) - (1 - t) * (a * (1 - k) - c * (1 - h))) :
@@ -271,7 +271,7 @@ theorem TT_eq (N : NF29 x) (L : Lt N a b h c e k s t) : TT x a h c e k = (h * c 
   rw [L.hc, L.he, L.hk, N.x1, N.x2, N.x3, N.x4, N.x5]; simp only [nfP]; module
 
 /-- The exchange at `P = x3 - x4`, the branch `⟪C, P⟫ < 0`. -/
-theorem exchP (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x) (L : Lt N a b h c e k s t) (G : GuardT a b h c e k s t)
+theorem exchP (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x) (L : Lt N a b h c e k s t) (G : GuardT a b h c e k s t)
     (hc : ⟪x 5 - x 6, x 3 - x 4⟫ < 0) : ⟪x 2 - x 1, x 3 - x 4⟫ ≤ ⟪x 0 - x 1, x 3 - x 4⟫ := by
   have E := (Exchange.exchange N hN hOB (by linarith [L.ha, L.hh, G.hah])
     (by have := G.hHM; rw [L.ha, L.hb, L.hh, L.hc, L.he, L.hk] at this; linarith)).2.1 hc
@@ -285,7 +285,7 @@ theorem signsP (N : NF29 x) (hOB : OB6 x) : ⟪x 4 - x 6, x 3 - x 4⟫ < 0 ∧ 0
   exact ⟨by rw [eP, inner_sub_right, real_inner_comm]; linarith [hOB.1], by rw [eP, inner_sub_right]; linarith [hOB.1]⟩
 
 /-- **`⟪Q, P⟫ > 0`**, from the rims at `T` and the exchange. -/
-theorem qP_pos (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x) (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
+theorem qP_pos (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x) (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (G : GuardT a b h c e k s t) (hL : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c))
     (h34 : 0 ≤ ⟪x 3 - x 4, TT x a h c e k⟫) : 0 < ⟪QQ x h k, x 3 - x 4⟫ := by
   have hsg : 0 < s + t - 1 := by linarith [H.hst]
@@ -580,13 +580,13 @@ theorem moving (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (hOB : OB6 x
     exact hn (rim12364 N f0 f1 f2 f3 f4 f5 f6 f7 f8 (by linarith) (Or.inl ⟨by linarith, by linarith⟩))
 
 /-- **The endgame**: `x2` is below `x3` at `Q`; the pentagons on the segment from `C` to `Q` close the shape. -/
-theorem endgame (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
+theorem endgame (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (hNn : 0 < t * (k * a - h * c) + (s - 1) * (k * b + h * e))
     (ht1 : t < 1) (hg : 0 < 1 + c - k) (hhk : h < k)
     (hL : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c)) (h23 : ⟪x 2 - x 3, QQ x h k⟫ < 0)
     (hii : (0 ≤ s * k - (1 - t) * c - s * e ∧ 0 ≤ t * (c - k) - (s - 1) * e ∧ 0 < (s * k - (1 - t) * c - s * e) + (t * (c - k) - (s - 1) * e)) ∨
       (t * c ≠ s * e ∧ 0 < s * (b * (1 - k) + e * (1 - h)) - (1 - t) * (a * (1 - k) - c * (1 - h)))) : False := by
-  have hn : ¬ LexAny29 (s0x_fac29 N.facets) := fun hX => hN.2 (Minimality.Gen.lexAny_isLocallyRupert (s0x_fac29 N.facets) N.inj hX)
+  have hn : ¬ LexAny29 (s0x_fac29 N.facets) := fun hX => hN.2 (Minimality.Gen.lexAny_hasInwardMotion (s0x_fac29 N.facets) N.inj hX)
   have hsg : 0 < s + t - 1 := by linarith [H.hst]
   have hK := H.x0F4
   have hJ : 0 < k * b + h * e := add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he)
@@ -813,7 +813,7 @@ private theorem belowB_scalar (H : Cvx a b h c e k s t) (G : GuardT a b h c e k 
 
 set_option linter.unusedVariables false in
 /-- **Transport for `m < 1`**: the rim 1435 at `T`, the exchange, and the rim 02365 at `x5 - x1`. -/
-theorem belowB (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x) (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
+theorem belowB (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x) (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (G : GuardT a b h c e k s t) (R : GuardB a b h c e k s t) (hL : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c))
     (h5 : ⟪x 5 - x 1, TT x a h c e k⟫ ≤ 0) (h34 : 0 ≤ ⟪x 3 - x 4, TT x a h c e k⟫) : ⟪x 2 - x 3, QQ x h k⟫ < 0 := by
   have hqP := qP_pos N hN hOB L H G hL h34
@@ -855,7 +855,7 @@ theorem belowB (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x) (L
     push Not at hu
     have hD := stageG_D2pos N
     simp only [inner_sub_left (x _) (x _) (x 5 - x 1)] at hu hCY hDY
-    refine hN.2 (Minimality.Gen.lexAny_isLocallyRupert (s0x_fac29 N.facets) N.inj (rim02365 N (q := x 5 - x 1) (edge_neg _ 0 (by decide) (by decide))
+    refine hN.2 (Minimality.Gen.lexAny_hasInwardMotion (s0x_fac29 N.facets) N.inj (rim02365 N (q := x 5 - x 1) (edge_neg _ 0 (by decide) (by decide))
       (edge_zero _ 1 (by decide) (by decide)) ?_ (edge_pos _ 3 (by decide) (by decide)) (edge_neg _ 4 (by decide) (by decide))
       (edge_zero _ 5 (by decide) (by decide)) ?_ ?_ (edge_pos _ 8 (by decide) (by decide)) (by linarith) (by linarith) (by linarith)))
     · rw [facing_eq, slk_023, slk_023]
@@ -893,7 +893,7 @@ theorem belowB (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x) (L
   exact belowB_scalar H G R h5 h34 hbp hUY hd fQ f1 f2 f3 f4 f5 f6 pB pC ex h0' h2' o1 o3
 
 /-- **No Nopert in the region `RegionTr`.** -/
-theorem tr_false (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
+theorem tr_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (R : RegionTr a b h c e k s t) : False := by
   have G := R.toGuardT
   refine endgame N hN hOB ha2 hb0 L H (add_pos (mul_pos H.ht H.x0F4) (mul_pos (sub_pos.2 G.hs) (add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he)))) G.ht1 G.hg G.hhk R.hL ?_ R.hii

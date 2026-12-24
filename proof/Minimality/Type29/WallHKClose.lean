@@ -15,7 +15,7 @@ using two lex views:
 2. `j = 0`: `(-v, Z - Y, Z)` on rim `1235` (4-cycle, `U = {0, 1, 2, 3}`, `Dn = {4, 5, 6, 7, 8}`).
 
 Combined with `TieHK.tieHK_lex`, this gives `wallHK_lex` (no `hUP` hypothesis!) and
-`wallHK_false` (under `IsLocalNopert`).
+`wallHK_false` (under `IsFirstOrderNopert`).
 
 -/
 
@@ -327,12 +327,12 @@ private theorem wallHK_lex (N : NF29 x) (hOB : OB6 x)
   by_contra hUX_ne
   exact hn (tieHK_gt_lex N hOB L H hh1 hk1 ht1 hs1 hsa hUY hUX_ne)
 
-/-- `IsLocalNopert` form of `wallHK_lex`. -/
-theorem wallHK_false (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x)
+/-- `IsFirstOrderNopert` form of `wallHK_lex`. -/
+theorem wallHK_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (hh1 : h = 1) (hk1 : k = 1) (ht1 : t < 1)
     (hnnz : ⟪x 3 - x 6, x 4 - x 6⟫ ≠ 0 ∨ ⟪x 3 - x 6, x 5 - x 6⟫ ≠ 0 ∨ ⟪x 4 - x 6, x 5 - x 6⟫ ≠ 0) :
     False :=
-  hN.2 (Minimality.Gen.lexAny_isLocallyRupert _ N.inj (wallHK_lex N hOB L H hh1 hk1 ht1 hnnz))
+  hN.2 (Minimality.Gen.lexAny_hasInwardMotion _ N.inj (wallHK_lex N hOB L H hh1 hk1 ht1 hnnz))
 
 end Minimality.H29.WallHKClose

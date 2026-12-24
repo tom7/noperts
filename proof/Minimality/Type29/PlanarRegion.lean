@@ -127,13 +127,13 @@ private theorem rimM01463 (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) {
       rcases hz with hz | hz <;> linarith
 
 /-- **The rims 0143 and 01463 at the edge direction `x0 - x5`**: how they can fail. -/
-theorem rowE (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (L : Lt N a b h c e k s t) (hs : 0 ≤ s - 1) (ht : 0 < t)
+theorem rowE (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (L : Lt N a b h c e k s t) (hs : 0 ≤ s - 1) (ht : 0 < t)
     (g4 : h * e < k * (1 - b)) (g6 : 0 < (1 + c - k) * (1 - b) - e * (a - h)) (h5 : ⟪x 5 - x 1, x 0 - x 5⟫ < 0) :
     0 ≤ ⟪x 4 - x 1, x 0 - x 5⟫ ∨ ⟪x 0 - x 1, x 0 - x 5⟫ ≤ 0 ∧ 0 ≤ ⟪x 3 - x 0, x 0 - x 5⟫ := by
   by_contra hcon
   push Not at hcon
   obtain ⟨h4, h03⟩ := hcon
-  have hn : ¬ LexAny29 (s0x_fac29 N.facets) := fun hlex => hN.2 (Minimality.Gen.lexAny_isLocallyRupert _ N.inj hlex)
+  have hn : ¬ LexAny29 (s0x_fac29 N.facets) := fun hlex => hN.2 (Minimality.Gen.lexAny_hasInwardMotion _ N.inj hlex)
   have hD := stageG_D2pos N
   have eW : x 0 - x 5 = Y N a (1 - b) (-h) := by
     simp only [Y]
@@ -186,14 +186,14 @@ theorem rowE (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (L : Lt N a b h c 
           | exact Or.inr ⟨by rw [neg_eq_zero]; exact edge_zero _ _ (by decide) (by decide), neg_pos.2 (edge_neg _ _ (by decide) (by decide))⟩) z41 z64 hz
 
 /-- `0 ≤ ⟪x3 - x6, x5 - x1⟫`: the pentagon 02365 at `x5 - x1`. -/
-theorem rowUY (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (L : Lt N a b h c e k s t) (hs1 : 0 < s - 1) (hg : 0 < 1 + c - k)
+theorem rowUY (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (L : Lt N a b h c e k s t) (hs1 : 0 < s - 1) (hg : 0 < 1 + c - k)
     (hq : a * (1 - k) - c * (1 - h) < 0) (hCY : 0 < ⟪x 5 - x 6, x 5 - x 1⟫) (hDY : ⟪x 2 - x 3, x 5 - x 1⟫ < 0) :
     0 ≤ ⟪x 3 - x 6, x 5 - x 1⟫ := by
   by_contra hu
   push Not at hu
   have hD := stageG_D2pos N
   simp only [inner_sub_left (x _) (x _) (x 5 - x 1)] at hu hCY hDY
-  refine hN.2 (Minimality.Gen.lexAny_isLocallyRupert (s0x_fac29 N.facets) N.inj (rim02365 N (q := x 5 - x 1) (edge_neg _ 0 (by decide) (by decide))
+  refine hN.2 (Minimality.Gen.lexAny_hasInwardMotion (s0x_fac29 N.facets) N.inj (rim02365 N (q := x 5 - x 1) (edge_neg _ 0 (by decide) (by decide))
     (edge_zero _ 1 (by decide) (by decide)) ?_ (edge_pos _ 3 (by decide) (by decide)) (edge_neg _ 4 (by decide) (by decide))
     (edge_zero _ 5 (by decide) (by decide)) ?_ ?_ (edge_pos _ 8 (by decide) (by decide)) (by linarith) (by linarith) (by linarith)))
   · rw [facing_eq, slk_023, slk_023]
@@ -208,7 +208,7 @@ theorem rowUY (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (L : Lt N a b h c
 
 set_option maxHeartbeats 800000 in
 /-- **`x2` is below `x3` at `Q`** in the region. -/
-theorem belowPT (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
+theorem belowPT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (R : RegionPlanar0T a b h c e k s t) : ⟪x 2 - x 3, QQ x h k⟫ < 0 := by
   have G := R.toGuardT
   obtain ⟨-, h5, h34⟩ : ⟪x 4 - x 1, TT x a h c e k⟫ ≤ 0 ∧ ⟪x 5 - x 1, TT x a h c e k⟫ ≤ 0 ∧ 0 ≤ ⟪x 3 - x 4, TT x a h c e k⟫ := by

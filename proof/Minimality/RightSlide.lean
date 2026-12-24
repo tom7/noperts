@@ -36,7 +36,7 @@ open Finset Filter
 namespace Minimality.Split.Slide
 open Minimality.Split
 open Minimality (pt pt_zero pt_one pt_two cross IsFrame orthoFrameMat orthoFrameMat_apply
-  isLocallyRupert_of_frame_image)
+  hasInwardMotion_of_frame_image)
 
 /-- Small-parameter tool: `s^m (g₀ + s g₁ s)` with `g₀ > 0` is eventually positive. -/
 theorem ev_pos_pow {f : ℝ → ℝ} (m : ℕ) (g0 : ℝ) (g1 : ℝ → ℝ) (hg : Continuous g1) (h0 : 0 < g0)
@@ -282,9 +282,9 @@ theorem slide_core_rupert {n : ℕ} (x : Fin n → ℝ³) (a b a' b' : Fin n) (L
     (hR : ∃ q, 0 < x q 1 ∧ x q 2 = -h)
     (hK : ∃ κ : ℝ, (∀ i, 0 < x i 1 → x i 2 = -h → x i 1 < κ * x i 0) ∧
       (∀ i, 0 < x i 1 → x i 2 = 0 → L < x i 0 → κ * (x i 0 - L) < x i 1)) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   obtain ⟨s, hs⟩ := (slide_core x a b a' b' L h hL hh ha hb ha' hb' hD hZ hSl hR hK).exists
-  exact FreeAt.isLocallyRupert (U_ne s) hs
+  exact FreeAt.hasInwardMotion (U_ne s) hs
 
 
 /-- **Slide Lemma (σ = +1), Euclidean form with coordinate tables.**  `a, b, a', b'` the corners
@@ -307,7 +307,7 @@ private theorem slide_tab {n : ℕ} (x : Fin n → ℝ³) (a b a' b' : Fin n) (e
     (hR : ∃ q, 0 < Y q ∧ G q = ⟪g, g⟫)
     (hK : ∃ κ : ℝ, (∀ i, 0 < Y i → G i = ⟪g, g⟫ → Y i < κ * X i) ∧
       (∀ i, 0 < Y i → G i = 0 → ⟪e, e⟫ < X i → κ * (X i - ⟪e, e⟫) < Y i)) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   classical
   have hL : 0 < ‖e‖ := norm_pos_iff.2 he0
   have hh : 0 < ‖g‖ := norm_pos_iff.2 hg0
@@ -331,7 +331,7 @@ private theorem slide_tab {n : ℕ} (x : Fin n → ℝ³) (a b a' b' : Fin n) (e
   have hXa : X a = 0 := by rw [← hX a, sub_self, inner_zero_left]
   have hYa : Y a = 0 := by rw [← hY a, sub_self, inner_zero_left]
   have hGa : G a = 0 := by rw [← hG a, sub_self, inner_zero_left]
-  have hcR : IsLocallyRupert (univ.image c) := by
+  have hcR : HasInwardMotion (univ.image c) := by
     obtain ⟨q, hqY, hqG⟩ := hR
     obtain ⟨κ, hKH, hKF⟩ := hK
     refine slide_core_rupert c a b a' b' ‖e‖ ‖g‖ hL hh ?_ ?_ ?_ ?_ ?_ ?_ ?_ ⟨q, ?_, ?_⟩
@@ -385,7 +385,7 @@ private theorem slide_tab {n : ℕ} (x : Fin n → ℝ³) (a b a' b' : Fin n) (e
       have : κ * ‖e‖ / ‖nQ‖ * (‖e‖⁻¹ * X i - ‖e‖) = ‖nQ‖⁻¹ * (κ * (X i - ⟪e, e⟫)) := by
         rw [hee]; field_simp
       rw [this]; exact mul_lt_mul_of_pos_left hk (inv_pos.2 hn)
-  apply isLocallyRupert_of_frame_image (univ.image x) (v := x a) hFr
+  apply hasInwardMotion_of_frame_image (univ.image x) (v := x a) hFr
   rw [Finset.image_image]
   convert hcR using 2
   funext i
@@ -407,7 +407,7 @@ theorem slide_euclid {n : ℕ} (x : Fin n → ℝ³) (a b a' b' : Fin n) (e g nQ
       (∀ i, 0 < ⟪x i - x a, nQ⟫ → ⟪x i - x a, g⟫ = 0 → ⟪e, e⟫ < ⟪x i - x a, e⟫ →
         κ * (⟪x i - x a, e⟫ - ⟪e, e⟫) < ⟪x i - x a, nQ⟫)) :
     IsRupert (univ.image x) :=
-  IsLocallyRupert.isRupert <| slide_tab x a b a' b' e g nQ _ _ _ (fun _ => rfl) (fun _ => rfl) (fun _ => rfl) he hg hb' he0
+  HasInwardMotion.isRupert <| slide_tab x a b a' b' e g nQ _ _ _ (fun _ => rfl) (fun _ => rfl) (fun _ => rfl) he hg hb' he0
     hg0 hn0 heg hen hgn hD hZ hSl hR hK
 
 /-- **The (K) dichotomy**.  Two walls share the slab `X > 0` (lengths along the
@@ -443,7 +443,7 @@ private theorem kdich {ℓ X0 X3 Y0 Y3 : ℝ} (hℓ : 0 < ℓ) (hX0 : 0 < X0) (h
 
 /-- **Slide Lemma between two walls, the case `X > 0` on the deep points.**  The rectangle data of
 `slide_tab` with the coordinate tables `X Y G`; each wall (`G = 0`, `G = ⟪g, g⟫`) has exactly one
-deep point (`p`, `q`).  Then locally Rupert: `kdich` gives (K₊) at one of the two walls, and the other wall
+deep point (`p`, `q`).  Then there is an inward motion: `kdich` gives (K₊) at one of the two walls, and the other wall
 is the first after the swap `g ↦ -g`, `G ↦ ⟪g, g⟫ - G`, with the corners `a' b' a b`. -/
 private theorem slide_walls_pos {n : ℕ} (x : Fin n → ℝ³) (a b a' b' p q : Fin n) (e g nQ : ℝ³)
     (X Y G : Fin n → ℝ)
@@ -457,7 +457,7 @@ private theorem slide_walls_pos {n : ℕ} (x : Fin n → ℝ³) (a b a' b' p q :
     (hp : 0 < Y p) (hpG : G p = 0) (hpu : ∀ i, 0 < Y i → G i = 0 → i = p)
     (hq : 0 < Y q) (hqG : G q = ⟪g, g⟫) (hqu : ∀ i, 0 < Y i → G i = ⟪g, g⟫ → i = q)
     (hSl : ∀ i, 0 < Y i → 0 < X i) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   have hee : 0 < ⟪e, e⟫ := by
     rw [real_inner_self_eq_norm_sq]; have := norm_pos_iff.2 he0; positivity
   have hgeg : ⟪g, e⟫ = 0 := by rw [real_inner_comm]; exact heg
@@ -500,7 +500,7 @@ private theorem slide_walls_pos {n : ℕ} (x : Fin n → ℝ³) (a b a' b' p q :
 `slide_tab`, the walls `F ∋ a, b` (`G = 0`) and `H ∋ a', b'` (`G = ⟪g, g⟫`), all points in the slab
 `0 ≤ G ≤ ⟪g, g⟫`, deep points `Y > 0` off the corners).  Each wall has exactly one deep point (`p`
 on `F`, `q` on `H`), and the deep points all lie beyond the plane through `a` orthogonal to `e`
-(`X > 0`) or all before the plane through `b` (`X < ⟪e, e⟫`).  Then locally Rupert, with no slope
+(`X > 0`) or all before the plane through `b` (`X < ⟪e, e⟫`).  Then there is an inward motion, with no slope
 hypothesis: `kdich` supplies (K₊) at one of the two walls, and `slide_tab` is applied at the
 corner labellings `(a, b, a', b')`, `(a', b', a, b)` for the first slab case and, by the edge
 reversal `e ↦ -e`, `X ↦ ⟪e, e⟫ - X`, at `(b, a, b', a')`, `(b', a', b, a)` for the second. -/
@@ -516,7 +516,7 @@ theorem slide_walls {n : ℕ} (x : Fin n → ℝ³) (a b a' b' p q : Fin n) (e g
     (hp : 0 < Y p) (hpG : G p = 0) (hpu : ∀ i, 0 < Y i → G i = 0 → i = p)
     (hq : 0 < Y q) (hqG : G q = ⟪g, g⟫) (hqu : ∀ i, 0 < Y i → G i = ⟪g, g⟫ → i = q)
     (hSl : (∀ i, 0 < Y i → 0 < X i) ∨ (∀ i, 0 < Y i → X i < ⟪e, e⟫)) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   rcases hSl with hSl | hSl
   · exact slide_walls_pos x a b a' b' p q e g nQ X Y G hX hY hG he hg hb' he0 hg0 hn0 heg hen hgn
       hD hZ hp hpG hpu hq hqG hqu hSl

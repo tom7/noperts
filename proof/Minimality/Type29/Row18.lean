@@ -162,7 +162,7 @@ private theorem rim03415 (N : NF29 x) {q q2 q3 : ℝ³}
 
 set_option maxHeartbeats 400000 in
 /-- Core letter-level proof of row `(18)`. -/
-private theorem row18 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x)
+private theorem row18 (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (hs : 1 < s) (ht : t < 1) (hh1 : h ≤ 1) (hk1 : k < 1) (hg : 0 < 1 + c - k)
     (hq : a * (1 - k) - c * (1 - h) < 0)
@@ -351,16 +351,16 @@ private theorem row18 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB
           rw [this, mul_zero]
         · rw [Fq2 7, ffp_7]; have : -(N.D ^ 2) * (0 * (s - 1) - (0 + 1) * t) = N.D ^ 2 * t := by ring
           rw [this]; exact mul_pos hD H.ht
-    exact hN.2 (Minimality.Gen.lexAny_isLocallyRupert _ N.inj
+    exact hN.2 (Minimality.Gen.lexAny_hasInwardMotion _ N.inj
       (rim036415 (q3 := 0) N hf0 hf1 hf2 hf2' hf3 hf4 hf5 hf5' hf6 hf7 hf8 z03 z36 z64 z51))
   · -- Case 2: lam < t/(s-1), rim 03415
     have hf7 : ⟪(s0x_fac29 N.facets).N 7, -W⟫ < 0 := by
       rw [Fq 7, ffp_7]; exact mul_neg_of_pos_of_neg hD (by linarith)
-    exact hN.2 (Minimality.Gen.lexAny_isLocallyRupert _ N.inj
+    exact hN.2 (Minimality.Gen.lexAny_hasInwardMotion _ N.inj
       (rim03415 (q3 := 0) N hf0 hf1 hf2 hf2' hf3 hf4 hf5 hf5' hf6 hf7 hf8 z03 z34 z51))
 
 /-- **`wall18_of`**: proves `Wall18N` from `Q58` antecedents. -/
-theorem wall18_of (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N)
+theorem wall18_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N)
     (ht : N.t < 1)
     (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) (hGA : ChamberGA.WallGAN N)
     (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →

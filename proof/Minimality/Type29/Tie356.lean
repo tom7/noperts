@@ -331,7 +331,7 @@ def WallH4SN (N : NF29 x) : Prop :=
   1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 → N.t * -N.a2 ≠ N.s * -N.b2 →
     N.h0 * (1 + -N.a2) ≤ N.h2 * -N.a0
 
-theorem wallH4S_of (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1)
+theorem wallH4S_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1)
     (hA : ChamberHA.WallHAN N) (h4 : WallH4N N) : WallH4SN N := by
   intro hs hq hJ htie
   by_cases h356 : (1 - N.t) * (1 + -N.a2) + N.s * -N.b2 = N.s * N.h2
@@ -339,7 +339,7 @@ theorem wallH4S_of (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageG
     have h1 := Minimality.SlabH0.h0_le_one N hN hD
     have hhk : N.h0 < N.h2 := _root_.Minimality.H29.Edge34.hk_of H h1 hq
     have hha := hA.ha (by linarith) hhk
-    exact tie356_h4_le N (fun h => hN.2 (Minimality.Gen.lexAny_isLocallyRupert _ N.inj h)) hD.hOB ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+    exact tie356_h4_le N (fun h => hN.2 (Minimality.Gen.lexAny_hasInwardMotion _ N.inj h)) hD.hOB ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
       H.hb H.hh H.hc H.he H.hk (by nlinarith [H.x2F7, H.ht, H.he, hs]) hha hs H.ht ht (by linarith [H.x2F7]) (by linarith [H.x0F8]) h356
   · exact h4 hs hq hJ htie h356
 

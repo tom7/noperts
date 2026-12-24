@@ -67,7 +67,7 @@ private theorem lexLE_ev {k : ℕ} [NeZero k] (z y : ZMod k → ℝ) :
 
 /-- **Lex tilt leaf, two levels of perturbation.**  A cycle `c` that is a silhouette of the pattern
 `pat`, with the facings of every facet determined lexicographically by `(N·u, N·d, N·w)`, and depths
-`x (c i) · u` robustly unimodal after the tie-break `x (c i) · d`, gives a locally Rupert point set.  Proof:
+`x (c i) · u` robustly unimodal after the tie-break `x (c i) · d`, gives a point set with an inward motion.  Proof:
 at `u + ε d` for small `ε > 0` this is the plain tilt leaf with tilt `w`. -/
 theorem s0x_lex2_rupert {k : ℕ} [NeZero k] (F : S0xFac m S x) (hx : Function.Injective x)
     {c : ZMod k → Fin n} {pat : Fin m → Bool} {u d w : ℝ³} (hc : Function.Injective c)
@@ -75,7 +75,7 @@ theorem s0x_lex2_rupert {k : ℕ} [NeZero k] (F : S0xFac m S x) (hx : Function.I
     (hfac : ∀ t, (pat t = true → LP3 ⟪F.N t, u⟫ ⟪F.N t, d⟫ ⟪F.N t, w⟫) ∧
       (pat t = false → LP3 (-⟪F.N t, u⟫) (-⟪F.N t, d⟫) (-⟪F.N t, w⟫)))
     (hU : RobUniL (fun i => ⟪x (c i), u⟫) (fun i => ⟪x (c i), d⟫)) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   have e1 : ∀ ε : ℝ, ∀ p : ℝ³, ⟪p, u + ε • d⟫ = ⟪p, u⟫ + ε * ⟪p, d⟫ := by
     intro ε p; rw [inner_add_right, inner_smul_right]
   have hfacev : ∀ᶠ ε in 𝓝[>] (0 : ℝ), S0xFacOK F pat (u + ε • d) w := by
@@ -100,7 +100,7 @@ theorem s0x_lex2_rupert {k : ℕ} [NeZero k] (F : S0xFac m S x) (hx : Function.I
   have hlex := lexLE_ev (fun i => ⟪x (c i), u⟫) (fun i => ⟪x (c i), d⟫)
   obtain ⟨ε, h1, h2, h3⟩ := (hfacev.and (hune.and hlex)).exists
   obtain ⟨D⟩ := s0x_silL (k := k) F hcyc h1
-  refine s0x_sil_isLocallyRupert_lex hk hx hc h2 D ?_
+  refine s0x_sil_hasInwardMotion_lex hk hx hc h2 D ?_
   intro B b c' d' hb hbc hcd hdk ⟨q1, q2, q3, q4⟩
   have e2 : ∀ i, ⟪x (c i), u + ε • d⟫ = ⟪x (c i), u⟫ + ε * ⟪x (c i), d⟫ := fun i => e1 ε _
   simp only [e2] at q1 q2 q3 q4
@@ -109,24 +109,24 @@ theorem s0x_lex2_rupert {k : ℕ} [NeZero k] (F : S0xFac m S x) (hx : Function.I
 /-- **Any tope at `u` is a leaf** (type-free).  If the facings of all facets at `(u, v)` follow the
 pattern in the lex sense (facets edge-on at `u` are decided by the tilt `v`; any number of them),
 the cycle `c` is a silhouette of the pattern, and the depths `x (c i) · u` are robustly unimodal,
-then the point set is locally Rupert.  This holds for every `u ≠ 0`. -/
+then the point set has an inward motion.  This holds for every `u ≠ 0`. -/
 theorem s0x_tope_rupert {k : ℕ} [NeZero k] (F : S0xFac m S x) (hx : Function.Injective x)
     {c : ZMod k → Fin n} {pat : Fin m → Bool} {u : ℝ³} (v : ℝ³) (hc : Function.Injective c)
     (hk : 3 ≤ k) (hcyc : S0xCycOK S c pat) (hu : u ≠ 0) (hfac : S0xFacOK F pat u v)
-    (hU : RobUni (fun a : ZMod k => ⟪x (c a), u⟫)) : IsLocallyRupert (univ.image x) := by
+    (hU : RobUni (fun a : ZMod k => ⟪x (c a), u⟫)) : HasInwardMotion (univ.image x) := by
   obtain ⟨D⟩ := s0x_silL (k := k) F hcyc hfac
-  exact s0x_sil_isLocallyRupert_lex hk hx hc hu D hU
+  exact s0x_sil_hasInwardMotion_lex hk hx hc hu D hU
 
 /-- A tope at `u`: a pattern whose facings at `u` are strict, or edge-on and settled by one tilt `v`
 (rank 2 tope: all the edge-on facets share the single tilt). -/
 def S0xTope (F : S0xFac m S x) (pat : Fin m → Bool) (u : ℝ³) : Prop := ∃ v, S0xFacOK F pat u v
 
 /-- **Tope leaf, packaged**: a tope at `u ≠ 0` with a silhouette cycle of robustly unimodal depths
-makes the point set locally Rupert. -/
+gives the point set an inward motion. -/
 theorem s0x_tope_rupert' {k : ℕ} [NeZero k] (F : S0xFac m S x) (hx : Function.Injective x)
     {c : ZMod k → Fin n} {pat : Fin m → Bool} {u : ℝ³} (hc : Function.Injective c)
     (hk : 3 ≤ k) (hcyc : S0xCycOK S c pat) (hu : u ≠ 0) (ht : S0xTope F pat u)
-    (hU : RobUni (fun a : ZMod k => ⟪x (c a), u⟫)) : IsLocallyRupert (univ.image x) := by
+    (hU : RobUni (fun a : ZMod k => ⟪x (c a), u⟫)) : HasInwardMotion (univ.image x) := by
   obtain ⟨v, hv⟩ := ht
   exact s0x_tope_rupert F hx v hc hk hcyc hu hv hU
 

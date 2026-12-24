@@ -226,7 +226,7 @@ theorem v012_rim4 (F : S0xFac 9 s0x_S24 x) (u v1 v2 : ℝ³) (hu : u ≠ 0)
     (huni : ∃ p : ZMod 4, ∀ i : ZMod 4, i ≠ p →
       LPv u v1 v2 (x ((![0, 2, 3, 6] : ZMod 4 → Fin 7) (i - 1 : ZMod 4)) - x ((![0, 2, 3, 6] : ZMod 4 → Fin 7) i)) ∨
       LPv u v1 v2 (x ((![0, 2, 3, 6] : ZMod 4 → Fin 7) (i + 1 : ZMod 4)) - x ((![0, 2, 3, 6] : ZMod 4 → Fin 7) i))) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   refine rimAny F u v1 v2 hu (by decide : 3 ≤ 4) ![0, 2, 3, 6] (by decide : Function.Injective (![0, 2, 3, 6] : ZMod 4 → Fin 7)) ![0, 7, 7, 1] ![2, 6, 8, 4]
     ?_ ?_ (orientSign x) (orientSign_ne_zero x) ?_ ?_ ?_ huni
   · intro i; fin_cases i <;> decide
@@ -262,7 +262,7 @@ theorem v012_rim5 (F : S0xFac 9 s0x_S24 x) (u v1 v2 : ℝ³) (hu : u ≠ 0)
     (huni : ∃ p : ZMod 5, ∀ i : ZMod 5, i ≠ p →
       LPv u v1 v2 (x ((![0, 2, 5, 3, 6] : ZMod 5 → Fin 7) (i - 1 : ZMod 5)) - x ((![0, 2, 5, 3, 6] : ZMod 5 → Fin 7) i)) ∨
       LPv u v1 v2 (x ((![0, 2, 5, 3, 6] : ZMod 5 → Fin 7) (i + 1 : ZMod 5)) - x ((![0, 2, 5, 3, 6] : ZMod 5 → Fin 7) i))) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   refine rimAny F u v1 v2 hu (by decide : 3 ≤ 5) ![0, 2, 5, 3, 6] (by decide : Function.Injective (![0, 2, 5, 3, 6] : ZMod 5 → Fin 7)) ![0, 6, 6, 7, 1]
     ![2, 2, 3, 8, 4] ?_ ?_ (orientSign x) (orientSign_ne_zero x) ?_ ?_ ?_ huni
   · intro i; fin_cases i <;> decide

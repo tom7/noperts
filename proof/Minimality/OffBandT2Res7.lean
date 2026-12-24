@@ -425,7 +425,7 @@ def OffBandT2Residual7 : Prop :=
           (F.f 4 (x 5) = F.f 4 (x 2) ∨ J52Tie x) ∧
           (ResB2T x s ∨
             (ResJ0b F s ∧ Q45S2AdjJ0 x (x 3 - x 4) (x 4 - x 0) ∧
-              ¬ J0TiltOK F (x 3 - x 4) (x 4 - x 0))))) → ¬ IsLocallyRupert (univ.image x) →
+              ¬ J0TiltOK F (x 3 - x 4) (x 4 - x 0))))) → ¬ HasInwardMotion (univ.image x) →
       (CellA5 (shY (frameY x 1 0 2 6)) ∨ CellA8 (shY (frameY x 1 0 2 6)) ∨
           ∃ lam, CertOK9 (shY (frameY x 1 0 2 6)) lam)
 
@@ -439,7 +439,7 @@ theorem residual6_of_residual7 (h : OffBandT2Residual7) : OffBandT2Residual6 := 
   simp only [not_or] at hX
   obtain ⟨hne4, hJ⟩ := hX
   have C := tailCtx_of hdom hT
-  exact absurd (T24.EM.isLocallyRupert_of_lexAny F
+  exact absurd (T24.EM.hasInwardMotion_of_lexAny F
     (lexAny_t2_q45 F C.hx3 hs1 C.ht hσ (lt_of_le_of_ne hb hne4) h02 hR hJ)) hNR
 
 end Minimality.OffBandT2Res7

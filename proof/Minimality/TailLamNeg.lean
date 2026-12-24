@@ -1248,7 +1248,7 @@ private theorem tail_flip_rupert_weak0 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ}
     (hF4 : (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 5 - Y 2]).det <
       (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 0 - Y 2]).det)
     (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det) :
-    IsLocallyRupert ((Finset.univ.image Y).image (emb E)) := by
+    HasInwardMotion ((Finset.univ.image Y).image (emb E)) := by
   let a1 := (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 1 - Y 0]).det
   let a2 := (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 2 - Y 0]).det
   let a6 := (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 6 - Y 0]).det
@@ -1311,7 +1311,7 @@ private theorem tail_flip_rupert_weak {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} 
     (hLam : LamD Y < 0)
     (h2 : Y 4 1 ≤ Y 3 1) (h3 : dD Y 4 ≤ dD Y 0)
     (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det) :
-    IsLocallyRupert ((Finset.univ.image Y).image (emb E)) :=
+    HasInwardMotion ((Finset.univ.image Y).image (emb E)) :=
   tail_flip_rupert_weak0 H hLam (F1_of_lam H hLam) h2 h3 (F4_of_lam H hLam) E hE
 
 theorem tail_lam_neg_rupert {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
@@ -1320,7 +1320,7 @@ theorem tail_lam_neg_rupert {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hLam : LamD (frameY x 1 0 2 6) < 0)
     (hno : ¬ FacetCellF F)
     (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det) :
-    IsLocallyRupert ((Finset.univ.image (frameY x 1 0 2 6)).image (emb E)) := by
+    HasInwardMotion ((Finset.univ.image (frameY x 1 0 2 6)).image (emb E)) := by
   have H := facts_of_fac F hs ht hx3
   have hA := facetCellF_of_q_lt_b F hs ht hx3
   have hB := facetCellF_of_d0_lt_d4 F hs ht hx3

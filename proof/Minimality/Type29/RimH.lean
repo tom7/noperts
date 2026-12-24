@@ -45,7 +45,7 @@ section geom
 variable {x : Fin 7 → ℝ³}
 
 /-- **The failure modes of 01465 as a joint statement**: if `y6 < y4` and `y5 < y6`, then the failure needs `y1 ≤ y4`, `y1 ≤ y0` and `y5 ≤ y0` together. -/
-theorem modesE2 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) {v d : Fin 3 → ℝ}
+theorem modesE2 (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) {v d : Fin 3 → ℝ}
     (hv : ∀ i, 0 < (if i ∈ upE then (1 : ℝ) else -1) * ffp a b h c e k s t (v 0) (v 1) (v 2) i ∨
       (0 ≤ (if i ∈ upE then (1 : ℝ) else -1) * ffp a b h c e k s t (v 0) (v 1) (v 2) i ∧
         0 < (if i ∈ upE then (1 : ℝ) else -1) * ffp a b h c e k s t (d 0) (d 1) (d 2) i)) :
@@ -113,7 +113,7 @@ structure RegionW9 (a b h c e k s t : ℝ) : Prop where
   hp : b + h ≤ 1 → 0 ≤ b * (1 - k) + e * (1 - h)
   hm : s < 1 → (1 - s) * (k * b + h * e - k) ≤ t * (k * a - h * c)
 
-theorem w9_false (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
+theorem w9_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (ht1 : t < 1) (h1 : h ≤ 1) (hg : k ≤ 1 + c)
     (R : RegionW9 a b h c e k s t) : False := by
   obtain ⟨hbe, hga, hF3, hte, hbt, g0, g2, hp, hmm⟩ := R
@@ -333,7 +333,7 @@ theorem w9_false (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x) 
 /-- `RegionW9` in the letters of the normal form. -/
 def RegionW9N (N : NF29 x) : Prop := RegionW9 (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t
 
-theorem regionW9_false (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hOB : OB6 x)
+theorem regionW9_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hOB : OB6 x)
     (ht1 : N.t < 1) (h1 : N.h0 ≤ 1) (hg : N.a2 + N.h2 ≤ 1) (R : RegionW9N N) : False :=
   w9_false N hN hOB ha2 hb0 ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩ (cvx_of N ha2 hb0) ht1 h1 (by linarith) R
 

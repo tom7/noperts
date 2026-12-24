@@ -2391,6 +2391,17 @@ def NonSimplicialSevenVerticesLocallyRupert : Prop :=
       (face.extremePoints ℝ).ncard ≠ 3 →
       IsLocallyRupert vs
 
+/-- **Near a solid that is not a simplicial solid with seven vertices, every solid is locally Rupert.** Let seven points
+span a solid. Suppose that one of the points lies in the hull of the others, or that the solid has a face that is not a
+triangle. Then all solids spanned by seven points close to the given ones are locally Rupert. (Points may coincide, so
+solids with fewer vertices are included.) -/
+def NearNonSimplicialLocallyRupert : Prop :=
+  ∀ v : Fin 7 → ℝ³, (interior (convexHull ℝ (Set.range v))).Nonempty →
+    (¬ ConvexIndependent ℝ v ∨ ∃ face : Set ℝ³,
+      (IsExtreme ℝ (convexHull ℝ (Set.range v)) face ∧ (affineSpan ℝ face).finDim = 2 ∧ Convex ℝ face) ∧
+        (face.extremePoints ℝ).ncard ≠ 3) →
+    ∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin 7 → ℝ³, (∀ i, ‖w i - v i‖ < ε) → IsLocallyRupert (Finset.univ.image w)
+
 /-- **Rigid solids have no local passages.** Let the points `v` be rigid to first order at every view. Then
 `v` is not locally Rupert, and the same is true for all point families close to `v`. (With no points at all,
 every pose counts as a passage.) -/

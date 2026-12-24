@@ -13,9 +13,9 @@ public import EuclideanSpaceNotation
 /-!
 # Type 24 box corner `R₄'`: all of it in box coordinates
 
-`box_rupert`: the box corner with `L, c, y₂, y₆ > 0`, `0 < ξ, ζ` and vertex `1` between the planes `026` and `H` is locally Rupert.
+`box_rupert`: the box corner with `L, c, y₂, y₆ > 0`, `0 < ξ, ζ` and vertex `1` between the planes `026` and `H` has an inward motion.
 Cases: `y₆ < y₂` (recipe I if `b < y₂`, else IV or III), `y₂ = y₆` (recipe L if `b ≤ y₂`, else IV or III), `y₂ < y₆` by the
-coordinate swap `x ↔ z` (view along `g`), an orthogonal map (`isLocallyRupert_image_similarity`). Also `rupert_of_frame`: the
+coordinate swap `x ↔ z` (view along `g`), an orthogonal map (`hasInwardMotion_image_similarity`). Also `rupert_of_frame`: the
 transport from an orthonormal frame, of either orientation.
 -/
 
@@ -66,13 +66,13 @@ theorem frame_inner {f1 f2 f3 : ℝ³} (h11 : ⟪f1, f1⟫ = 1) (h22 : ⟪f2, f2
 /-- **Frame transport.** -/
 theorem rupert_of_frame {n : ℕ} (x : Fin n → ℝ³) (f1 f2 f3 O : ℝ³) (h11 : ⟪f1, f1⟫ = 1) (h22 : ⟪f2, f2⟫ = 1)
     (h33 : ⟪f3, f3⟫ = 1) (h12 : ⟪f1, f2⟫ = 0) (h13 : ⟪f1, f3⟫ = 0) (h23 : ⟪f2, f3⟫ = 0)
-    (h : IsLocallyRupert (univ.image fun i => (!₂[⟪f1, x i - O⟫, ⟪f2, x i - O⟫, ⟪f3, x i - O⟫] : ℝ³))) :
-    IsLocallyRupert (univ.image x) := by
+    (h : HasInwardMotion (univ.image fun i => (!₂[⟪f1, x i - O⟫, ⟪f2, x i - O⟫, ⟪f3, x i - O⟫] : ℝ³))) :
+    HasInwardMotion (univ.image x) := by
   have hQ := frameMat_orth h11 h22 h33 h12 h13 h23
   have hMQ : (frameMat f1 f2 f3)ᵀ ∈ Matrix.orthogonalGroup (Fin 3) ℝ := by
     rw [Matrix.mem_orthogonalGroup_iff]
     simpa [Matrix.star_eq_conjTranspose] using (Matrix.mem_orthogonalGroup_iff' (Fin 3) ℝ).mp hQ
-  have h2 := isLocallyRupert_image_similarity O 1 one_ne_zero _ hMQ _ h
+  have h2 := hasInwardMotion_image_similarity O 1 one_ne_zero _ hMQ _ h
   rw [Finset.image_image] at h2
   convert h2 using 2
   funext i
@@ -166,7 +166,7 @@ open Minimality (cross)
 /-- The box corner with `y6 ≤ y2`. -/
 private theorem box_rupert_ge {L c y2 y6 xi ze b : ℝ} (hL : 0 < L) (hc : 0 < c) (hy6 : 0 < y6) (hy : y6 ≤ y2)
     (hxi : 0 < xi) (hze : 0 < ze) (hlo : y6 * xi + y2 * ze < b) (hhi : b < y2 * (1 - xi) + y6 * (1 - ze)) :
-    IsLocallyRupert (univ.image (boxCfg L c y2 y6 xi ze b)) := by
+    HasInwardMotion (univ.image (boxCfg L c y2 y6 xi ze b)) := by
   rcases hy.lt_or_eq with hy' | hy'
   · by_cases hb : b < y2
     · exact rec_I hL hc hy6 hy' hxi hze hlo hhi hb
@@ -208,12 +208,12 @@ private theorem box_swap {L c y2 y6 xi ze b : ℝ} :
 
 theorem box_rupert {L c y2 y6 xi ze b : ℝ} (hL : 0 < L) (hc : 0 < c) (hy2 : 0 < y2) (hy6 : 0 < y6)
     (hxi : 0 < xi) (hze : 0 < ze) (hlo : y6 * xi + y2 * ze < b) (hhi : b < y2 * (1 - xi) + y6 * (1 - ze)) :
-    IsLocallyRupert (univ.image (boxCfg L c y2 y6 xi ze b)) := by
+    HasInwardMotion (univ.image (boxCfg L c y2 y6 xi ze b)) := by
   rcases le_total y6 y2 with hy | hy
   · exact box_rupert_ge hL hc hy6 hy hxi hze hlo hhi
   · have h := box_rupert_ge (L := c) (c := L) (y2 := y6) (y6 := y2) (xi := ze) (ze := xi) (b := b) hc hL hy2 hy hze hxi
       (by linarith) (by linarith)
-    have h2 := isLocallyRupert_image_similarity 0 1 one_ne_zero swapXZ swapXZ_mem _ h
+    have h2 := hasInwardMotion_image_similarity 0 1 one_ne_zero swapXZ swapXZ_mem _ h
     rwa [box_swap] at h2
 
 end Minimality.T24.Par

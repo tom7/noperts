@@ -36,19 +36,19 @@ namespace Minimality.T24.Stmt
 
 /-! ## 1. The open statement -/
 
-/-- [OPEN] **locally Rupert form** (weaker than `Open24`, exactly sufficient): every hole point is locally Rupert.  It admits
-proofs by any locally Rupert mechanism (free views, second-order motions, ...), not only by the generic leaves that the
+/-- [OPEN] **Inward-motion form** (weaker than `Open24`, exactly sufficient): every hole point has an inward motion.  It admits
+proofs by any inward motion, not only by the generic leaves that the
 hole already negates. -/
 def Open24Rupert : Prop :=
   ∀ (x : Fin 7 → ℝ³) (fs : Fin 9 → ℝ³ →ᵃ[ℝ] ℝ)
     (hh : ∀ t i, (i ∈ s0x_S24 t → fs t (x i) = 0) ∧ (i ∉ s0x_S24 t → fs t (x i) < 0)),
-    Hole24 x (mkFac24 fs hh) → IsLocallyRupert (univ.image x)
+    Hole24 x (mkFac24 fs hh) → HasInwardMotion (univ.image x)
 
-/-- [PROVED] What the main theorem's type-24 case needs: from the locally Rupert form, a hole point is not a local nopert. -/
+/-- [PROVED] What the main theorem's type-24 case needs: from the inward-motion form, a hole point is not a first-order nopert. -/
 theorem main_of_open24Rupert (h : Open24Rupert) {x : Fin 7 → ℝ³} {fs : Fin 9 → ℝ³ →ᵃ[ℝ] ℝ}
     {hh : ∀ t i, (i ∈ s0x_S24 t → fs t (x i) = 0) ∧ (i ∉ s0x_S24 t → fs t (x i) < 0)}
-    (hN : IsLocalNopert (univ.image x)) (hH : Hole24 x (mkFac24 fs hh)) : False :=
-  ((isLocalNopert_iff _).1 hN).2 (h x fs hh hH)
+    (hN : IsFirstOrderNopert (univ.image x)) (hH : Hole24 x (mkFac24 fs hh)) : False :=
+  ((isFirstOrderNopert_iff _).1 hN).2 (h x fs hh hH)
 
 /-! ## 2. Form A: leaf-negation form -/
 

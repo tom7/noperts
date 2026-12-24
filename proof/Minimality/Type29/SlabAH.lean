@@ -526,8 +526,8 @@ theorem slab_ah_boundary (N : NF29 x) (hD : StageGDomain N) (hn : ¬ LexAny29 (s
     exact mul_pos hDp (by nlinarith [mul_pos (neg_pos.2 N.hb2) (sub_pos.2 l2)])
 
 /-- **`a2 + h2 ≤ 1` is a hypothesis of type 29** (once `t < 1` is). -/
-theorem a2_add_h2_le_one (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N) (ht1 : N.t < 1) :
+theorem a2_add_h2_le_one (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (ht1 : N.t < 1) :
     N.a2 + N.h2 ≤ 1 :=
-  slab_ah_noLex N hD ht1 fun h => hN.2 (Minimality.Gen.lexAny_isLocallyRupert _ N.inj h)
+  slab_ah_noLex N hD ht1 fun h => hN.2 (Minimality.Gen.lexAny_hasInwardMotion _ N.inj h)
 
 end Minimality.SlabAH

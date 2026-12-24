@@ -20,7 +20,7 @@ of the planes of `023` and `1245` has one if `s ≥ 1` (Lemma T at a vertex),
 by a Cramer identity for `x6` in the frame `x4; x0, x2, x3`.
 At `s = 1` the edge `14` is parallel to the line of the second view (the plane
 of `023` is parallel to it, `ParallelEdge.lean`), and the view along `14` has
-`x0` on its far side: Lemma T′ over the edge (`isLocallyRupert_of_facets_edge_chord`),
+`x0` on its far side: Lemma T′ over the edge (`hasInwardMotion_of_facets_edge_chord`),
 given `EdgeFar` along `14` there.
 
 The first part of the file is general: Cramer's rule applied to affine
@@ -141,12 +141,12 @@ theorem isFacet_of_index (x : Fin 7 → ℝ³) (P : Finset (Fin 7)) (f : ℝ³ �
 set_option maxHeartbeats 4000000 in
 /-- **Theorem E (type 10, the capped frustum).** Seven labelled points in general
 position with facets `1245, 1346, 2356` (the side quadrilaterals) and `023` (a
-cap triangle), given by functionals negative off them, are locally Rupert, given no
+cap triangle), given by functionals negative off them, have an inward motion, given no
 other segment parallel to `14` and a settled tie of the far depths there
 (`EdgeTieR`) and `TriGenPar` at the line of the planes of `023` and `1245`
 (at the special value where the deciding number is 1, `EdgeFar` along `14`
 instead, for Lemma T′ over that edge). -/
-theorem isLocallyRupert_type10 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
+theorem hasInwardMotion_type10 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
     (hgen : NoThreeCollinear (univ.image x))
     (hsol : (interior (convexHull ℝ ((univ.image x : Finset ℝ³) : Set ℝ³))).Nonempty)
     (fA fB fC fD : ℝ³ →ᵃ[ℝ] ℝ)
@@ -169,7 +169,7 @@ theorem isLocallyRupert_type10 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
       (fB (x 0) / fB (x 2) + fA (x 0) / fA (x 3) = 1 →
         EdgeFar (univ.image x) (({1, 2, 4, 5} : Finset (Fin 7)).image x)
           (({1, 3, 4, 6} : Finset (Fin 7)).image x) (x 1) (x 4))) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   classical
   set V := univ.image x with hV
   have hxV : ∀ i, x i ∈ V := fun i => Finset.mem_image_of_mem x (Finset.mem_univ i)
@@ -195,7 +195,7 @@ theorem isLocallyRupert_type10 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
   have sub : ∀ P : Finset (Fin 7), P.image x ⊆ V := fun P => Finset.image_subset_image (Finset.subset_univ P)
   rcases lt_or_ge (fB (x 0) / fB (x 2) + fA (x 0) / fA (x 3)) 1 with hlt | hgt
   · -- the view along the edge `14`
-    refine isLocallyRupert_of_facets_edge_tieR_or V hgen QA QB (sub _) (sub _) (isFacet_of_index x _ fA hA)
+    refine hasInwardMotion_of_facets_edge_tieR_or V hgen QA QB (sub _) (sub _) (isFacet_of_index x _ fA hA)
       (isFacet_of_index x _ fB hB) (x 1) (x 4) (hx.ne dec_rfl) ?_
       ⟨x 2, (memQ _ 2).mpr dec_rfl, mt (memQ _ _).mp dec_rfl⟩
       ⟨x 3, (memQ _ 3).mpr dec_rfl, mt (memQ _ _).mp dec_rfl⟩ hZ1 ?_ hsol
@@ -277,7 +277,7 @@ theorem isLocallyRupert_type10 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
       simp
     rcases hgt.lt_or_eq with hgt' | hgeq
     · -- `s > 1`: the point off both planes strictly inside; Lemma T (the tie allowed)
-      refine isLocallyRupert_of_facets_vertex_tieS_or V hgen QD QA (sub _) (sub _)
+      refine hasInwardMotion_of_facets_vertex_tieS_or V hgen QD QA (sub _) (sub _)
         (isFacet_of_index x _ fD hD) (isFacet_of_index x _ fA hA) (x 2) hiv
         ⟨x 3, (memQ _ 3).mpr dec_rfl, hx.ne dec_rfl⟩
         ⟨x 4, (memQ _ 4).mpr dec_rfl, hx.ne dec_rfl⟩
@@ -306,7 +306,7 @@ theorem isLocallyRupert_type10 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
       rw [e1, e2]
       rw [hk]; nlinarith only [hgt, hgt', hl, hlpos, hκ]
     · -- `s = 1`: the view along the edge `14` has `x0` on its far side; Lemma T′ over the edge
-      refine isLocallyRupert_of_facets_edge_chord V hgen QA QB (sub _) (sub _) (isFacet_of_index x _ fA hA)
+      refine hasInwardMotion_of_facets_edge_chord V hgen QA QB (sub _) (sub _) (isFacet_of_index x _ fA hA)
         (isFacet_of_index x _ fB hB) (x 1) (x 4) (hx.ne dec_rfl) ?_
         (hT2.2 hgeq.symm) (x 2) (x 3) ((memQ _ 2).mpr dec_rfl) ((memQ _ 3).mpr dec_rfl)
         (mt (memQ _ _).mp dec_rfl) (mt (memQ _ _).mp dec_rfl) (x 0) (hxV 0) (mt

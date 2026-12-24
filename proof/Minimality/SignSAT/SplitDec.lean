@@ -60,9 +60,9 @@ def rowSplit (fam : Nat) (p : List Nat) (cl : List LitW) : Bool :=
 def rowSc (U : List LitW) (fam : Nat) (p : List Nat) (cl : List LitW) : Bool :=
   rowWc U fam p cl || rowSplit fam p cl
 
-/-- A checked split row holds under `rhoW` of every shape of the type that is not locally Rupert with `GeoOK`. -/
+/-- A checked split row holds under `rhoW` of every shape of the type that has no inward motion with `GeoOK`. -/
 private theorem rowSplit_holds (F : S0xFac Shape.nF fS x) (hx : Function.Injective x)
-    (hNR : ¬ IsLocallyRupert (univ.image x)) (hG : GeoOK (geoF F))
+    (hNR : ¬ HasInwardMotion (univ.image x)) (hG : GeoOK (geoF F))
     {fam : Nat} {p : List Nat} {cl : List LitW} (h : rowSplit fam p cl = true) : HoldsW (rhoW (geoF F)) cl := by
   unfold rowSplit at h
   simp only [Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq] at h
@@ -78,9 +78,9 @@ private theorem rowSplit_holds (F : S0xFac Shape.nF fS x) (hx : Function.Injecti
   · exact chk44_sound _ h4
   · exact chk45_sound hG h5
 
-/-- **A checked row holds** under `rhoW` of every shape of the type that is not locally Rupert, given the class literals `U`. -/
+/-- **A checked row holds** under `rhoW` of every shape of the type that has no inward motion, given the class literals `U`. -/
 theorem rowSc_holds (U : List LitW) (F : S0xFac Shape.nF fS x) (hx : Function.Injective x)
-    (hNR : ¬ IsLocallyRupert (univ.image x)) (hG : GeoOK (geoF F)) (hU : ∀ l ∈ U, evalW (rhoW (geoF F)) l = true)
+    (hNR : ¬ HasInwardMotion (univ.image x)) (hG : GeoOK (geoF F)) (hU : ∀ l ∈ U, evalW (rhoW (geoF F)) l = true)
     {fam : Nat} {p : List Nat} {cl : List LitW} (h : rowSc U fam p cl = true) : HoldsW (rhoW (geoF F)) cl := by
   unfold rowSc at h
   rcases Bool.or_eq_true _ _ |>.mp h with h1 | h2

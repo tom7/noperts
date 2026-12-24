@@ -33,7 +33,7 @@ private theorem recI_core {L c y2 y6 xi ze b r dl M : ℝ} (hL : 0 < L) (hc : 0 
     (hM2 : (1 - xi) * ((y2 - b) * (y2 + dl) + (c - ze * c) * (c - r * y2)) + xi * ((c - ze * c) * c)
         - ((y2 - b) * b + (c - ze * c) * (ze * c))
         < M * (xi * ((y2 - b) - (c - ze * c) * 2 * r))) :
-    IsLocallyRupert (univ.image (boxCfg L c y2 y6 xi ze b)) := by
+    HasInwardMotion (univ.image (boxCfg L c y2 y6 xi ze b)) := by
   have hy2 : 0 < y2 := by linarith
   have hM0' : 0 < M := by linarith
   have hb2 : 0 < b - ze * y2 := by linarith [mul_pos hy6 hxi]
@@ -125,7 +125,7 @@ private theorem recI_exM {g1 D1 g2 D2 g3 D3 : ℝ} (h1 : 0 < D1) (h2 : 0 < D2) (
 /-- Recipe I: `y6 < y2`, `b < y2`. -/
 theorem rec_I {L c y2 y6 xi ze b : ℝ} (hL : 0 < L) (hc : 0 < c) (hy6 : 0 < y6) (hy : y6 < y2)
     (hxi : 0 < xi) (hze : 0 < ze) (hlo : y6 * xi + y2 * ze < b) (hhi : b < y2 * (1 - xi) + y6 * (1 - ze))
-    (hb : b < y2) : IsLocallyRupert (univ.image (boxCfg L c y2 y6 xi ze b)) := by
+    (hb : b < y2) : HasInwardMotion (univ.image (boxCfg L c y2 y6 xi ze b)) := by
   have hy2 : 0 < y2 := by linarith
   have hsum : xi + ze < 1 := by
     by_contra h

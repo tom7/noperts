@@ -7,7 +7,7 @@ public import Minimality.FaceChordFac
 /-!
 # The face-chord leaf with a far PAIR
 
-`isLocallyRupert_faceChord` (FaceChordLeaf.lean) needs a strict farthest rim vertex `w` from the face (Lemma H,
+`hasInwardMotion_faceChord` (FaceChordLeaf.lean) needs a strict farthest rim vertex `w` from the face (Lemma H,
 `noPersistHDN_of_far_offChord`): the only possible persistent double normal along the slide is along the face
 normal `n`, from the chord `[A, B]` to the farthest feature.  When two rim vertices `c`, `b` tie for farthest (the
 far feature is an EDGE parallel to the face, e.g. type 24 stratum S3: edge 26 parallel to 0345) the same argument
@@ -17,8 +17,8 @@ of `[c, b]` along `n` to meet `[A, B]`.  It cannot if the line `A B` strictly se
 strictly on one side.  No tie is assumed: `min ⟪n, c⟫ ⟪n, b⟫` covers a strict farthest vertex too.
 
 * `noPersistHDN_of_farPair_offChord`: Lemma H with a far pair.
-* `isLocallyRupert_faceChord_pair`: `isLocallyRupert_faceChord` with a far pair (`n ≠ 0` as a hypothesis).
-* `isLocallyRupert_faceChord_fac_pair`: the same on facet `t` of an `S0xFac` solid.
+* `hasInwardMotion_faceChord_pair`: `hasInwardMotion_faceChord` with a far pair (`n ≠ 0` as a hypothesis).
+* `hasInwardMotion_faceChord_fac_pair`: the same on facet `t` of an `S0xFac` solid.
 -/
 
 set_option autoImplicit false
@@ -93,10 +93,10 @@ theorem noPersistHDN_of_farPair_offChord {V : Finset ℝ³} {k : ℕ} (hk : 2 �
 namespace FaceChord
 open Minimality.H21
 
-/-- **The on-face-circle chord-middle leaf with a far pair.**  `isLocallyRupert_faceChord` with the strict farthest rim
+/-- **The on-face-circle chord-middle leaf with a far pair.**  `hasInwardMotion_faceChord` with the strict farthest rim
 vertex replaced by two rim vertices `c w`, `c w'` (every other rim vertex strictly nearer to the face than their
 `min`; a tie is allowed) whose segment is off the chord in the sense of `noPersistHDN_of_farPair_offChord`. -/
-private theorem isLocallyRupert_faceChord_pair {V M : Finset ℝ³} {k : ℕ} [NeZero k] (hk : 3 ≤ k) (c : ZMod k → ℝ³)
+private theorem hasInwardMotion_faceChord_pair {V M : Finset ℝ³} {k : ℕ} [NeZero k] (hk : 3 ≤ k) (c : ZMod k → ℝ³)
     (hcV : ∀ i, c i ∈ V) {n : ℝ³} {κ : ℝ} (hle : ∀ z ∈ V, ⟪n, z⟫ ≤ κ) {a : ZMod k}
     (hA : ⟪n, c a⟫ = κ) (hB : ⟪n, c (a + 1)⟫ = κ) {u : ℝ³} (hnu : ⟪n, u⟫ = 0) {ρ : ℝ}
     (hρ : ρ ≠ 0)
@@ -108,7 +108,7 @@ private theorem isLocallyRupert_faceChord_pair {V M : Finset ℝ³} {k : ℕ} [N
     (hlow : ∀ m, m ≠ w → m ≠ w' → min ⟪n, c w⟫ ⟪n, c w'⟫ < ⟪n, c m⟫)
     (hoff : 0 < ⟪n, cross (c (a + 1) - c a) (c w - c a)⟫ * ⟪n, cross (c (a + 1) - c a) (c w' - c a)⟫ ∨
       0 < ⟪n, cross (c w' - c w) (c a - c w)⟫ * ⟪n, cross (c w' - c w) (c (a + 1) - c w)⟫) :
-    IsLocallyRupert V := by
+    HasInwardMotion V := by
   classical
   have hk2 : 2 ≤ k := by omega
   set e : ℝ³ := c (a + 1) - c a with he
@@ -188,15 +188,15 @@ private theorem isLocallyRupert_faceChord_pair {V M : Finset ℝ³} {k : ℕ} [N
     noPersistHDN_of_farPair_offChord (V := V) hk2 c hcinj hcV hle hA hB ⟨a, rfl⟩ htop ⟨w, rfl⟩
       ⟨w', rfl⟩ (fun m h1 h2 => hlow m (fun h => h1 (by rw [h])) (fun h => h2 (by rw [h]))) hnu hne hcross
       hoff
-  exact isLocallyRupert_of_slideP V M u e hu0 c hcV hcM hk ρ hρ
+  exact hasInwardMotion_of_slideP V M u e hu0 c hcV hcM hk ρ hρ
     (fun i j h1 h2 => Or.inl (hcyc i j h1 h2)) (fun y hy hyM hyc i => Or.inl (hin y hy hyM hyc i))
     hM' hinj hz hbad
 
-/-- **The far-pair chord leaf for an arbitrary facet** (`isLocallyRupert_faceChord_fac` with a far pair).  Facet `t` of
+/-- **The far-pair chord leaf for an arbitrary facet** (`hasInwardMotion_faceChord_fac` with a far pair).  Facet `t` of
 an `S0xFac` solid, view `u` on its face circle, rim edge `r a → r (a + 1)` in the facet, the rim tests at `u`;
 the two off-facet rim vertices `r w`, `r w'` are at least as far from the facet as every other off-facet rim
 vertex, strictly farther than their `min`, and their segment is off the chord. -/
-theorem isLocallyRupert_faceChord_fac_pair {N nf : ℕ} {S : Fin nf → Finset (Fin N)} {x : Fin N → ℝ³}
+theorem hasInwardMotion_faceChord_fac_pair {N nf : ℕ} {S : Fin nf → Finset (Fin N)} {x : Fin N → ℝ³}
     (F : S0xFac nf S x) (t : Fin nf) {u : ℝ³} (hnu : ⟪F.N t, u⟫ = 0)
     {k : ℕ} [NeZero k] (hk : 3 ≤ k) (r : ZMod k → Fin N) {a : ZMod k}
     (hA : r a ∈ S t) (hB : r (a + 1) ∈ S t) {ρ : ℝ} (hρ : ρ ≠ 0)
@@ -213,7 +213,7 @@ theorem isLocallyRupert_faceChord_fac_pair {N nf : ℕ} {S : Fin nf → Finset (
           ⟪F.N t, cross (x (r (a + 1)) - x (r a)) (x (r w') - x (r a))⟫ ∨
       0 < ⟪F.N t, cross (x (r w') - x (r w)) (x (r a) - x (r w))⟫ *
           ⟪F.N t, cross (x (r w') - x (r w)) (x (r (a + 1)) - x (r w))⟫) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   classical
   set n := F.N t with hn
   have Nsub : ∀ i j : Fin N, ⟪n, x i - x j⟫ = F.f t (x i) - F.f t (x j) := F.inner_sub t
@@ -260,7 +260,7 @@ theorem isLocallyRupert_faceChord_fac_pair {N nf : ℕ} {S : Fin nf → Finset (
       linarith
     · have hlt := hlow m hm hm' hmS
       linarith
-  refine isLocallyRupert_faceChord_pair (M := M) hk (fun i => x (r i))
+  refine hasInwardMotion_faceChord_pair (M := M) hk (fun i => x (r i))
     (fun i => mem_image_of_mem x (mem_univ _)) hle rfl hB_inner hnu hρ hcyc ?_ hM hinj hz hn0 hlow' hoff
   intro y hy hyM hyc i
   obtain ⟨q, -, rfl⟩ := mem_image.mp hy

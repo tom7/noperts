@@ -59,7 +59,7 @@ def WallQuadRowNT {x : Fin 7 → ℝ³} (N : NF29 x) : Prop :=
 
 /-- Exact facing identities proving `vDG3 > 0`, `ffp[0,1,2,4] < 0`, `ffp[7,8] > 0`,
 and `YDG = vDG3 • (R* • F - P)`. -/
-theorem wallQuadRow_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsLocalNopert (univ.image x))
+theorem wallQuadRow_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x))
     (hD : StageGDomain N) (ht : N.t < 1)
     (hA : ChamberHA.WallHAN N)
     (hGN : WallA185.WallGNN N)

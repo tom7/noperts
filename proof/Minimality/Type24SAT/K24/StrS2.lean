@@ -625,7 +625,7 @@ theorem facets (H : Crd x X Y Z a b d h0 h3 p q w m r g k) (F : S0xFac 9 s0x_S24
 /-- **Ordinary view.** `w < g`, angle 0-1-2 obtuse, angle 2-1-6 acute. -/
 theorem view (H : Crd x X Y Z a b d h0 h3 p q w m r g k) (P : PosS2 h0 h3 p q w m r g k) (F : S0xFac 9 s0x_S24 x)
     (hT : p * ((g - w) * h0 + w * k) < r * g * h0) (hg : w < g)
-    (ho : 0 < g * (w - g) + k * (h0 - k)) (hac : m * r < (g - w) ^ 2 + k ^ 2) : IsLocallyRupert (univ.image x) := by
+    (ho : 0 < g * (w - g) + k * (h0 - k)) (hac : m * r < (g - w) ^ 2 + k ^ 2) : HasInwardMotion (univ.image x) := by
   obtain ⟨p0, p3, pp, pq, pw, pg, pm, pr⟩ := P
   have he : 0 < g - w := by linarith
   have hk' : 0 < k * (h0 - k) := by nlinarith [mul_pos pg he]
@@ -757,7 +757,7 @@ theorem view (H : Crd x X Y Z a b d h0 h3 p q w m r g k) (P : PosS2 h0 h3 p q w 
         simp only [mem_insert, mem_singleton] at ht
         rcases ht with rfl | rfl | rfl | rfl
         exacts [Or.inl s1, Or.inr s3, Or.inl s5, Or.inl s6'])
-    refine isLocallyRupert_of_closedCell (by norm_num) F inj (by decide) cyc0125' ha (u₀ := Y + c • Z) ⟨?_, ?_⟩ ?_
+    refine hasInwardMotion_of_closedCell (by norm_num) F inj (by decide) cyc0125' ha (u₀ := Y + c • Z) ⟨?_, ?_⟩ ?_
     · intro t ht
       simp only [mem_insert, mem_singleton] at ht
       rcases ht with rfl | rfl
@@ -772,7 +772,7 @@ theorem view (H : Crd x X Y Z a b d h0 h3 p q w m r g k) (P : PosS2 h0 h3 p q w 
 acute: Rupert. -/
 theorem s2_rupert (F : S0xFac 9 s0x_S24 x) (h25 : ⟪x 3 - x 0, x 5 - x 2⟫ = 0) (h26 : ⟪x 3 - x 0, x 6 - x 2⟫ = 0)
     (h46 : ⟪x 3 - x 0, x 6 - x 4⟫ = 0) (hD : ⟪F.N 3, x 6 - x 2⟫ = 0) (h01 : ⟪x 1 - x 0, x 6 - x 2⟫ = 0)
-    (hob : 0 < ⟪x 1 - x 0, x 2 - x 1⟫) (hac : 0 < ⟪x 2 - x 1, x 6 - x 1⟫) : IsLocallyRupert (univ.image x) := by
+    (hob : 0 < ⟪x 1 - x 0, x 2 - x 1⟫) (hac : 0 < ⟪x 2 - x 1, x 6 - x 1⟫) : HasInwardMotion (univ.image x) := by
   have inj := Minimality.H24.SAT.inj_of_fac F
   have ne : ∀ i j : Fin 7, i ≠ j → x i - x j ≠ 0 := fun i j h => sub_ne_of_ne inj h
   -- the frame
@@ -870,7 +870,7 @@ theorem s2_rupert (F : S0xFac 9 s0x_S24 x) (h25 : ⟪x 3 - x 0, x 5 - x 2⟫ = 0
     rw [h, real_inner_comm X, real_inner_comm Y, real_inner_comm Z]
     simp only [inner_sub_right]; ring
   rcases le_or_gt (⟪X, x 1⟫ - ⟪X, x 0⟫) (⟪X, x 2⟫ - ⟪X, x 0⟫) with hg | hg
-  · exact (level H P hg).isLocallyRupert
+  · exact (level H P hg)
   · rw [prod] at hob hac
     rw [Y1] at hob
     rw [X6, Y1, Z6] at hac

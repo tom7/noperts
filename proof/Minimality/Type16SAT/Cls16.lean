@@ -22,7 +22,7 @@ public import Minimality.Type29SAT.Nf
 * `sigFac F`: the facet family of `y ∘ sigma16` obtained from a facet family `F` of `y` by the facet permutation `tau16`
   (`sigma16 = (0 6)(1 2)` maps the facets `A B C D E F G H` to `B A G D E H C F`).
 * `OnPL16 y F`: `y` is on `Z`, not in `CaseT16`, and `C * [0134] ≤ 0`.  Such a solid is Rupert by hand
-  (`isLocallyRupert_PL_le`, `Main16.lean`).
+  (`hasInwardMotion_PL_le`, `Main16.lean`).
 * `Core16One`: every other solid with `0 < C` and `0 ≤ [0126]` is Rupert.  Proved in `LinkONEH.lean` from one LRAT certificate.
 -/
 
@@ -107,9 +107,9 @@ theorem onPL16_mir (y : Fin 7 → ℝ³) (F : S0xFac 8 Minimality.V2.fIdx y) :
   simp only [OnPL16, zShape16_mir, caseT16_mir, C16_mir, br16_mir, neg_mul_neg]
 
 /-- The statement of the single core: with `0 < C` and `0 ≤ [0126]` (free by `sigma16`), off `OnPL16` and off its `sigma16`
-image, every solid is locally Rupert. -/
+image, every solid has an inward motion. -/
 def Core16One : Prop :=
   ∀ {y : Fin 7 → ℝ³} (F : S0xFac 8 Minimality.V2.fIdx y), 0 < C16 y → 0 ≤ br16 y 0 1 2 6 →
-    ¬ OnPL16 y F → ¬ OnPL16 (y ∘ sigma16) (sigFac F) → IsLocallyRupert (univ.image y)
+    ¬ OnPL16 y F → ¬ OnPL16 (y ∘ sigma16) (sigFac F) → HasInwardMotion (univ.image y)
 
 end Minimality.H16.SAT

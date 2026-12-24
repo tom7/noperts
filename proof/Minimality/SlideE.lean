@@ -7,7 +7,7 @@ public import Minimality.SlideDS
 /-!
 # Slides with the persistent double normal only
 
-`isLocallyRupert_of_slideG` (Lemma C) excludes every *bad direction* normal to the plane of the face
+`hasInwardMotion_of_slideG` (Lemma C) excludes every *bad direction* normal to the plane of the face
 circle, with feet on the two edges (`NoBadNormalR`).  The slide argument needs less: along the circle a
 horizontal double normal of the slid rim along a direction `l` normal to the circle's plane is
 a double normal of the rim *in space*: a point `Y'` of one edge and `Y` of another with
@@ -18,7 +18,7 @@ slide with exactly that exclusion (`NoPersistHDN`).
 
 * `exists_pairDir_of_hdnE`: `exists_pairDir_of_hdn'` by edges with extremal feet.
 * `NoPersistHDN x u₀ e`: no double normal of the cycle in space perpendicular to `u₀` and `e`.
-* `isLocallyRupert_of_slideP`: the slide along `u₀ + t e` (`t → 0⁺`) from the tests at `u₀`
+* `hasInwardMotion_of_slideP`: the slide along `u₀ + t e` (`t → 0⁺`) from the tests at `u₀`
   (`SlideTest`, a vertex may poke out), distinct depths at `u₀`, a strictly unimodal rim or a
   depth-separated pair at `u₀`, and `NoPersistHDN`.
 -/
@@ -152,9 +152,9 @@ def NoPersistHDN {k : ℕ} (x : ZMod k → ℝ³) (u₀ e : ℝ³) : Prop :=
       ¬ ∀ m, ⟪Y' - Y, x m - Y'⟫ ≤ 0 ∧ ⟪Y - Y', x m - Y⟫ ≤ 0
 
 /-- **The slide with the persistent double normal only.**
-Variant `isLocallyRupert_of_slideP_uos'` with injectivity required only in the unimodal branch;
+Variant `hasInwardMotion_of_slideP_uos'` with injectivity required only in the unimodal branch;
 the depth-separated branch (`DepthSepAt`) does not require injective rim depths at `u₀`. -/
-theorem isLocallyRupert_of_slideP_uos' (V M : Finset ℝ³) (u₀ e : ℝ³) (hu₀ : u₀ ≠ 0) {k : ℕ} [NeZero k]
+theorem hasInwardMotion_of_slideP_uos' (V M : Finset ℝ³) (u₀ e : ℝ³) (hu₀ : u₀ ≠ 0) {k : ℕ} [NeZero k]
     (x : ZMod k → ℝ³) (hxV : ∀ i, x i ∈ V) (hxM : ∀ i, x i ∉ M)
     (hk : 3 ≤ k) (ρ : ℝ) (hρ : ρ ≠ 0)
     (hcyc : ∀ i j, j ≠ i → j ≠ i + 1 → SlideTest ρ (x (i + 1) - x i) (x j - x i) u₀ e)
@@ -164,7 +164,7 @@ theorem isLocallyRupert_of_slideP_uos' (V M : Finset ℝ³) (u₀ e : ℝ³) (hu
       m = x i + s • (x (i + 1) - x i) + δ • (u₀ + t • e))
     (hz : (StrictUnimodal (fun i => ⟪x i, u₀⟫) ∧ Function.Injective (fun i => ⟪x i, u₀⟫)) ∨
           ∃ a c : ZMod k, DepthSepAt x u₀ a c)
-    (hbad : NoPersistHDN x u₀ e) : IsLocallyRupert V := by
+    (hbad : NoPersistHDN x u₀ e) : HasInwardMotion V := by
   classical
   have hlin : ∀ l : ℝ³, ∀ t : ℝ, ⟪l, u₀ + t • e⟫ = ⟪l, u₀⟫ + t * ⟪l, e⟫ := by
     intro l t; rw [inner_add_right, real_inner_smul_right]
@@ -223,7 +223,7 @@ theorem isLocallyRupert_of_slideP_uos' (V M : Finset ℝ³) (u₀ e : ℝ³) (hu
     ((((h1.and h2).and h3).and h4).and hne).and hpair |>.exists
   -- the view `u = u₀ + t e`, in either orientation
   set u := u₀ + t • e with hu_def
-  have key : ∀ (σ : ℝ), (σ = 1 ∨ σ = -1) → 0 < σ * ρ → IsLocallyRupert V := by
+  have key : ∀ (σ : ℝ), (σ = 1 ∨ σ = -1) → 0 < σ * ρ → HasInwardMotion V := by
     intro σ hσ hσρ
     have hσ0 : σ ≠ 0 := by rcases hσ with rfl | rfl <;> norm_num
     have hsu : σ • u ≠ 0 := smul_ne_zero hσ0 hu
@@ -277,7 +277,7 @@ theorem isLocallyRupert_of_slideP_uos' (V M : Finset ℝ³) (u₀ e : ℝ³) (hu
       rw [hmeq, smul_smul, mul_assoc]
       rcases hσ with rfl | rfl <;> norm_num
     rcases hz' with ⟨hdi, hu'⟩ | ⟨a, c, hds'⟩
-    · refine isLocallyRupert_of_chords_unimodal V M R hR hr hRu x hxV hxM hp hin ?_ hhdn hM''
+    · refine hasInwardMotion_of_chords_unimodal V M R hR hr hRu x hxV hxM hp hin ?_ hhdn hM''
       simp only [hdepth, real_inner_smul_right]
       rcases hσ with rfl | rfl
       · simp only [one_mul]; exact hu'.smul (inv_pos.mpr hr)
@@ -289,7 +289,7 @@ theorem isLocallyRupert_of_slideP_uos' (V M : Finset ℝ³) (u₀ e : ℝ³) (hu
         · rw [neg_one_smul]; exact hds'.neg
       have hcyc2 : ∀ i j, j ≠ i → j ≠ i + 1 → 0 < det3 (x (i + 1) - x i) (x j - x i) (σ • u) :=
         fun i j hi hj => hpos _ _ (hcyc' i j hi hj)
-      exact isLocallyRupert_of_chords_depthSeparated V M R hR hr hRu x hxV hxM hp hin
+      exact hasInwardMotion_of_chords_depthSeparated V M R hR hr hRu x hxV hxM hp hin
         (isDepthSeparatedPair_of_depthSepAt hR hr hRu x hk hcyc2 hds2) hhdn hM''
   rcases lt_or_gt_of_ne hρ with hn | hp
   · exact key (-1) (Or.inr rfl) (by nlinarith)
@@ -300,8 +300,8 @@ the views `u₀ + t e` (`t → 0⁺`): the cycle's own tests and every other poi
 strictly at `u₀` or vanish there with a positive derivative along `e` (`SlideTest`), the
 middles `M` lie over edges for small `t`, the depths at `u₀` are distinct, and the rim is
 strictly unimodal or has a depth-separated pair at `u₀`.  If no double normal of the cycle in
-space is perpendicular to the circle's plane (`NoPersistHDN`), `V` is locally Rupert. -/
-theorem isLocallyRupert_of_slideP (V M : Finset ℝ³) (u₀ e : ℝ³) (hu₀ : u₀ ≠ 0) {k : ℕ} [NeZero k]
+space is perpendicular to the circle's plane (`NoPersistHDN`), `V` has an inward motion. -/
+theorem hasInwardMotion_of_slideP (V M : Finset ℝ³) (u₀ e : ℝ³) (hu₀ : u₀ ≠ 0) {k : ℕ} [NeZero k]
     (x : ZMod k → ℝ³) (hxV : ∀ i, x i ∈ V) (hxM : ∀ i, x i ∉ M)
     (hk : 3 ≤ k) (ρ : ℝ) (hρ : ρ ≠ 0)
     (hcyc : ∀ i j, j ≠ i → j ≠ i + 1 → SlideTest ρ (x (i + 1) - x i) (x j - x i) u₀ e)
@@ -310,13 +310,13 @@ theorem isLocallyRupert_of_slideP (V M : Finset ℝ³) (u₀ e : ℝ³) (hu₀ :
     (hM : ∀ m ∈ M, ∀ᶠ t in 𝓝[>] (0 : ℝ), ∃ i : ZMod k, ∃ s δ : ℝ, 0 < s ∧ s < 1 ∧ δ ≠ 0 ∧
       m = x i + s • (x (i + 1) - x i) + δ • (u₀ + t • e))
     (hinj0 : Function.Injective (fun i => ⟪x i, u₀⟫))
-    (hz : UniOrSep x u₀) (hbad : NoPersistHDN x u₀ e) : IsLocallyRupert V := by
+    (hz : UniOrSep x u₀) (hbad : NoPersistHDN x u₀ e) : HasInwardMotion V := by
   have hz' : (StrictUnimodal (fun i => ⟪x i, u₀⟫) ∧ Function.Injective (fun i => ⟪x i, u₀⟫)) ∨
       ∃ a c : ZMod k, DepthSepAt x u₀ a c := by
     rcases hz with hu | hs
     · exact Or.inl ⟨hu, hinj0⟩
     · exact Or.inr hs
-  exact isLocallyRupert_of_slideP_uos' V M u₀ e hu₀ x hxV hxM hk ρ hρ hcyc hrest hM hz' hbad
+  exact hasInwardMotion_of_slideP_uos' V M u₀ e hu₀ x hxV hxM hk ρ hρ hcyc hrest hM hz' hbad
 
 end Minimality
 

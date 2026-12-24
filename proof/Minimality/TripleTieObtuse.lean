@@ -20,10 +20,10 @@ along `a = p - v` has `F1` edge-on with chord ends `M±` (the middles of `F1`), 
 chord middles, and the rim a cyclic subsequence of `(M+, M-, N-, B, N+)` with depths
 `(t1, t2, s2 b, b, s1 b)` (in units of `⟪a, a⟫`); for `b < 0` the cycle has one maximum and one
 minimum, for `b = 0` the same holds at small tilts of the right side, and the slide theorem
-(`isLocallyRupert_of_slideG`) applies.
+(`hasInwardMotion_of_slideG`) applies.
 
 * `CObt`: the Euclidean model (an orthogonal frame `A, N, E` at the apex `v`, the seven
-  points in explicit coordinates); `CObt.isLocallyRupert_model` is the obtuse-apex theorem for it, in the
+  points in explicit coordinates); `CObt.hasInwardMotion_model` is the obtuse-apex theorem for it, in the
   four regimes (`regime5`, `regime4a`, `regime4b`, `regime3`) according to which of the middles
   `N±` of `F2` are corners of the rim at the horizontal view.  The tie `N+` on the edge `M+ B`
   is a corner after the slide and `N-` on the edge `M- B` is not: `SlideTest` with the derivative.
@@ -32,10 +32,10 @@ minimum, for `b = 0` the same holds at small tilts of the right side, and the sl
   `M+ M-`) never occurs for `b ≤ 0`, because the feet have depth `≤ 0` along `a` and the diagonal
   has depth `> 0`; the remaining bad directions are excluded by `CObt.key` (the feet of the
   two edges meet only at a common vertex).  So the statement has no exceptional hypothesis.
-* `isLocallyRupert_of_obtuse_apex`: the facet form (two quadrilateral facets covering `V`, any facet
+* `hasInwardMotion_of_obtuse_apex`: the facet form (two quadrilateral facets covering `V`, any facet
   functionals, `p`, `q` the far ends), obtaining the model from the facets.
 * `TriGenTieO`: `TriGenTieT` with the right or obtuse apex as one more way out at the far ends;
-  `isLocallyRupert_of_facets_vertex_tieO`: `TriGenTieO` gives Rupert (`TriGenTieT` is `TriGenTieO`
+  `hasInwardMotion_of_facets_vertex_tieO`: `TriGenTieO` gives Rupert (`TriGenTieT` is `TriGenTieO`
   minus the new clause, `TriGenTieT.toO`).
 -/
 
@@ -591,7 +591,7 @@ private theorem rim_ne_p {P : ℝ³} (h : c.IsRim P) : P ≠ c.pP := by
 the four regimes of the obtuse-apex theorem): a cycle `x` of rim corners with `x 0 = M+`, `x 1 = M-`,
 strictly convex at the horizontal view along `A` (or with zero test and positive derivative
 along `E`), all the other points of `V` off `v`, `p` strictly inside (or on the boundary with
-positive derivative), and distinct unimodal depths along the slide, makes `V` locally Rupert.  The
+positive derivative), and distinct unimodal depths along the slide, gives `V` an inward motion.  The
 absence of a persistent horizontal double normal is `noBad`. -/
 theorem slide_core {k : ℕ} [NeZero k] (hk : 3 ≤ k) (x : ZMod k → ℝ³)
     (hx0 : x 0 = c.M1) (hx1 : x 1 = c.M2) (hedge : ∀ i, c.Edge (x i) (x (i + 1)))
@@ -601,7 +601,7 @@ theorem slide_core {k : ℕ} [NeZero k] (hk : 3 ≤ k) (x : ZMod k → ℝ³)
     (hrest : ∀ y ∈ c.V, y ∉ ({c.v, c.pP} : Finset ℝ³) → (∀ j, y ≠ x j) → ∀ i,
       SlideTest c.D (x (i + 1) - x i) (y - x i) c.A c.E)
     (hz : ∀ᶠ t in 𝓝[>] (0 : ℝ), Function.Injective (fun i => ⟪x i, c.A + t • c.E⟫) →
-      IsCyclicUnimodal (fun i => ⟪x i, c.A + t • c.E⟫)) : IsLocallyRupert c.V := by
+      IsCyclicUnimodal (fun i => ⟪x i, c.A + t • c.E⟫)) : HasInwardMotion c.V := by
   classical
   have hxV : ∀ i, x i ∈ c.V := fun i => c.rim_mem_V (hedge i).rim.1
   have hxM : ∀ i, x i ∉ ({c.v, c.pP} : Finset ℝ³) := by
@@ -610,7 +610,7 @@ theorem slide_core {k : ℕ} [NeZero k] (hk : 3 ≤ k) (x : ZMod k → ℝ³)
     rcases hi with h | h
     · exact c.rim_ne_v (hedge i).rim.1 h
     · exact c.rim_ne_p (hedge i).rim.1 h
-  refine isLocallyRupert_of_slideG c.V {c.v, c.pP} c.A c.E c.hA x hxV hxM hinj hk c.D c.D_ne ?_
+  refine hasInwardMotion_of_slideG c.V {c.v, c.pP} c.A c.E c.hA x hxV hxM hinj hk c.D c.D_ne ?_
     (c.noBad x hedge)
   have h1 := eventually_forall_cycle fun i j hi hj => eventually_det3_slide (hcyc i j hi hj)
   have h2 : ∀ᶠ t in 𝓝[>] (0 : ℝ), ∀ y ∈ c.V, ∀ i : ZMod k, y ∉ ({c.v, c.pP} : Finset ℝ³) →
@@ -740,7 +740,7 @@ private theorem ev_N1_M1 : ∀ᶠ t in 𝓝[>] (0 : ℝ),
 
 /-- Regime with both far middles corners of the rim (`N+`: `c1 ≥ 0`, `N-`: `c2 > 0`). -/
 private theorem regime5 (hc1 : 0 ≤ c.k1 - c.h1 * (1 - c.s1)) (hc2 : 0 < c.k2 - c.h2 * (1 - c.s2)) :
-    IsLocallyRupert c.V := by
+    HasInwardMotion c.V := by
   classical
   obtain ⟨f123, f124, f125, f134, f245, f345⟩ := c.facts0
   have f135 := c.f135 hc1
@@ -800,7 +800,7 @@ private theorem regime5 (hc1 : 0 ≤ c.k1 - c.h1 * (1 - c.s1)) (hc2 : 0 < c.k2 -
 
 /-- Regime with `N-` a corner and `N+` inside the rim (`c1 < 0`, `c2 > 0`). -/
 private theorem regime4a (hc1 : c.k1 - c.h1 * (1 - c.s1) < 0) (hc2 : 0 < c.k2 - c.h2 * (1 - c.s2)) :
-    IsLocallyRupert c.V := by
+    HasInwardMotion c.V := by
   classical
   obtain ⟨f123, f124, f125, f134, f245, f345⟩ := c.facts0
   have f235 := c.f235 hc2.le
@@ -849,7 +849,7 @@ private theorem regime4a (hc1 : c.k1 - c.h1 * (1 - c.s1) < 0) (hc2 : 0 < c.k2 - 
 
 /-- Regime with `N+` a corner and `N-` inside the rim (`c1 ≥ 0`, `c2 ≤ 0`). -/
 private theorem regime4b (hc1 : 0 ≤ c.k1 - c.h1 * (1 - c.s1)) (hc2 : c.k2 - c.h2 * (1 - c.s2) ≤ 0) :
-    IsLocallyRupert c.V := by
+    HasInwardMotion c.V := by
   classical
   obtain ⟨f123, f124, f125, f134, f245, f345⟩ := c.facts0
   have f135 := c.f135 hc1
@@ -909,7 +909,7 @@ private theorem regime4b (hc1 : 0 ≤ c.k1 - c.h1 * (1 - c.s1)) (hc2 : c.k2 - c.
 /-- Regime with both far middles inside the rim (`c1 < 0`, `c2 ≤ 0`): the rim is the
 triangle `M+, M-, B`. -/
 private theorem regime3 (hc1 : c.k1 - c.h1 * (1 - c.s1) < 0) (hc2 : c.k2 - c.h2 * (1 - c.s2) ≤ 0) :
-    IsLocallyRupert c.V := by
+    HasInwardMotion c.V := by
   classical
   obtain ⟨f123, f124, f125, f134, f245, f345⟩ := c.facts0
   have d2 := c.d2_pos
@@ -955,10 +955,10 @@ private theorem regime3 (hc1 : c.k1 - c.h1 * (1 - c.s1) < 0) (hc2 : c.k2 - c.h2 
 
 /-- **The shape theorem** (the obtuse-apex theorem, Euclidean model): the
 seven points `v`, `p`, `M±`, `B`, `N±` of a case-(c) shape with `⟨a, b⟩ ≤ 0` (the angle of
-the shadow triangle at the apex `v` at least `π/2`, `b ≤ 0`) form a locally Rupert polyhedron.  There is
+the shadow triangle at the apex `v` at least `π/2`, `b ≤ 0`) form a polyhedron with an inward motion.  There is
 no exceptional set: persistent double normals do not occur, since the far
 corners `B`, `N±` all have depth `≤ 0` along `A` and the chord `M+ M-` has depth `> 0`. -/
-private theorem isLocallyRupert_model : IsLocallyRupert c.V := by
+private theorem hasInwardMotion_model : HasInwardMotion c.V := by
   by_cases h1 : 0 ≤ c.k1 - c.h1 * (1 - c.s1)
   · by_cases h2 : 0 < c.k2 - c.h2 * (1 - c.s2)
     · exact c.regime5 h1 h2
@@ -1035,10 +1035,10 @@ a right or obtuse angle of the shadow triangle at the apex `v`).  Two quadrilate
 `Q1`, `Q2` of the 7-point set `V = Q1 ∪ Q2` meeting in the single vertex `v`; `e` the direction
 of the line of their planes; `p ∈ Q1`, `q ∈ Q2` the far ends (farthest from the other plane);
 the far ends and `v` at one depth along `e`, the angle `p v q` at least `π/2`, and no
-settling of the tie by `TieHT` (in particular both faces two-sided there).  Then `V` is locally Rupert:
+settling of the tie by `TieHT` (in particular both faces two-sided there).  Then `V` has an inward motion:
 the views of the face circle of `Q1` just beside the view along `p - v` have a unimodal rim with
 distinct depths, and no persistent horizontal double normal. -/
-theorem isLocallyRupert_of_obtuse_apex (V Q1 Q2 : Finset ℝ³) (hgen : NoThreeCollinear V) (v : ℝ³)
+theorem hasInwardMotion_of_obtuse_apex (V Q1 Q2 : Finset ℝ³) (hgen : NoThreeCollinear V) (v : ℝ³)
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hint : Q1 ∩ Q2 = {v}) (h1c : Q1.card = 4)
     (h2c : Q2.card = 4) (hcov : Q1 ∪ Q2 = V) (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ)
     (z1 : ∀ p ∈ Q1, f1 p = 0) (n1 : ∀ p ∈ V, p ∉ Q1 → f1 p < 0)
@@ -1049,7 +1049,7 @@ theorem isLocallyRupert_of_obtuse_apex (V Q1 Q2 : Finset ℝ³) (hgen : NoThreeC
     (p : ℝ³) (hp : p ∈ Q1) (q : ℝ³) (hq : q ∈ Q2) (hpq : p ≠ q)
     (hpm : ∀ p' ∈ Q1, f2 p ≤ f2 p') (hqm : ∀ q' ∈ Q2, f1 q ≤ f1 q')
     (hnot : ¬ TieHT Q1 Q2 v p q (fun x => ⟪x, e⟫))
-    (hobt : ⟪p, e⟫ = ⟪q, e⟫ ∧ ⟪v, e⟫ = ⟪p, e⟫ ∧ ⟪p - v, q - v⟫ ≤ 0) : IsLocallyRupert V := by
+    (hobt : ⟪p, e⟫ = ⟪q, e⟫ ∧ ⟪v, e⟫ = ⟪p, e⟫ ∧ ⟪p - v, q - v⟫ ≤ 0) : HasInwardMotion V := by
   classical
   have hv1 : v ∈ Q1 := (Finset.mem_inter.mp (hint ▸ Finset.mem_singleton_self v)).1
   have hv2 : v ∈ Q2 := (Finset.mem_inter.mp (hint ▸ Finset.mem_singleton_self v)).2
@@ -1318,7 +1318,7 @@ theorem isLocallyRupert_of_obtuse_apex (V Q1 Q2 : Finset ℝ³) (hgen : NoThreeC
     rw [hM1, hM2, hN1, hN2, hP, hB, hcv]
     simp only [or_assoc, or_comm, or_left_comm, or_self, or_self_left]
   rw [← hV]
-  exact c.isLocallyRupert_model
+  exact c.hasInwardMotion_model
 
 /-- **General position for Lemma T at the line of the planes of two facets, the triple tie
 settled including a right or obtuse apex**: as `TriGenTieT`, with one more way out at the far ends `p`, `q`:
@@ -1326,7 +1326,7 @@ settled including a right or obtuse apex**: as `TriGenTieT`, with one more way o
 triangle `(v, p, q)` at `v` at least `π/2` (`⟪p - v, q - v⟫ ≤ 0`).  By the obtuse-apex theorem this settles
 the case-(c) triple tie (both faces two-sided) of two quadrilateral faces covering the seven
 points: the views of the face circle of `Q1` beside the view along `p - v` have a unimodal
-rim with distinct depths, so `V` is Rupert (`isLocallyRupert_of_obtuse_apex`, by the slide theorem).  Segments
+rim with distinct depths, so `V` is Rupert (`hasInwardMotion_of_obtuse_apex`, by the slide theorem).  Segments
 parallel to the line are allowed between two middles of one face or two hidden vertices
 (`MidPair`); the form without any parallel segment is `TriGenTieON`.  What it excludes beyond
 such a segment: the triple tie with both faces two-sided and the shadow triangle acute at `v`
@@ -1343,9 +1343,9 @@ def TriGenTieO (V Q1 Q2 : Finset ℝ³) (v : ℝ³) : Prop :=
           (⟪p, e⟫ = ⟪q, e⟫ ∧ ⟪v, e⟫ = ⟪p, e⟫ ∧ ⟪p - v, q - v⟫ ≤ 0)
 
 /-- **Lemma T over a vertex, the triple tie settled including a right or obtuse apex, facet
-form**: as `isLocallyRupert_of_facets_vertex_tieT`,
+form**: as `hasInwardMotion_of_facets_vertex_tieT`,
 for two quadrilateral facets covering `V`, with `TriGenTieO`. -/
-theorem isLocallyRupert_of_facets_vertex_tieO (V : Finset ℝ³) (hgen : NoThreeCollinear V)
+theorem hasInwardMotion_of_facets_vertex_tieO (V : Finset ℝ³) (hgen : NoThreeCollinear V)
     (Q1 Q2 : Finset ℝ³) (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (h1f : IsFacet V Q1) (h2f : IsFacet V Q2)
     (v : ℝ³) (hint : Q1 ∩ Q2 = {v}) (h1c : Q1.card = 4) (h2c : Q2.card = 4)
     (hcov : Q1 ∪ Q2 = V) (hT : TriGenTieO V Q1 Q2 v)
@@ -1353,10 +1353,10 @@ theorem isLocallyRupert_of_facets_vertex_tieO (V : Finset ℝ³) (hgen : NoThree
       (∀ p ∈ Q1, f1 p = 0) → (∀ p ∈ V, p ∉ Q1 → f1 p < 0) →
       (∀ p ∈ Q2, f2 p = 0) → (∀ p ∈ V, p ∉ Q2 → f2 p < 0) →
       ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → f2 y / f2 xa + f1 y / f1 xb < 1)
-    (hsol : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) : IsLocallyRupert V := by
+    (hsol : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) : HasInwardMotion V := by
   classical
   by_cases hTT : TriGenTieT V Q1 Q2 v
-  · exact isLocallyRupert_of_facets_vertex_tieT V hgen Q1 Q2 h1V h2V h1f h2f v hint
+  · exact hasInwardMotion_of_facets_vertex_tieT V hgen Q1 Q2 h1V h2V h1f h2f v hint
       (Finset.exists_mem_ne (by omega : 1 < Q1.card) v)
       (Finset.exists_mem_ne (by omega : 1 < Q2.card) v) hTT hin hsol
   · unfold TriGenTieT at hTT
@@ -1366,7 +1366,7 @@ theorem isLocallyRupert_of_facets_vertex_tieO (V : Finset ℝ³) (hgen : NoThree
     obtain ⟨p, hp, q, hq, hpq, h1, h2, hnot⟩ := hneg hpar
     rcases hfar p hp q hq hpq h1 h2 with h | h
     · exact absurd h hnot
-    · exact isLocallyRupert_of_obtuse_apex V Q1 Q2 hgen v h1V h2V hint h1c h2c hcov f1 f2 z1 n1 z2 n2 e
+    · exact hasInwardMotion_of_obtuse_apex V Q1 Q2 hgen v h1V h2V hint h1c h2c hcov f1 f2 z1 n1 z2 n2 e
         he e1 e2 hpar p hp q hq hpq h1 h2 hnot h
 
 end Minimality

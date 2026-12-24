@@ -10,7 +10,7 @@ public import Minimality.RimCellStar
 
 Multi-view certificates:
 1. `isRupert_of_views_sos`: general multi-view SOS certificate over `PPRow` rows.
-2. `isLocallyRupert_of_flip`: rank-1 two-view flip (`w = -α • ρ₁ + β • ρ₂` with `α, β > 0`,
+2. `hasInwardMotion_of_flip`: rank-1 two-view flip (`w = -α • ρ₁ + β • ρ₂` with `α, β > 0`,
    `w ≠ 0`, `w` in the cone of `PPRow`s at `ρ₁`, `-w` in the cone of `PPRow`s at `ρ₂`).
 3. `tail_lam_neg_flip`: the tail `Lam < 0` two-view flip instance on `w = Y 3 - Y 0`
    with `(Y 6 - Y 0) + (Y 3 - Y 6) = w` at `ρ₁` and `(Y 0 - Y 6) + (Y 6 - Y 3) = -w` at `ρ₂`.
@@ -26,8 +26,8 @@ open Minimality Minimality.RimCell Minimality.T24.ResidueRows Minimality.TailRow
 if `w = -(α • ρ₁) + β • ρ₂` with `0 < α`, `0 < β`, `w ≠ 0`,
 `w` is a nonnegative combination of `PPRow` vectors at `ρ₁`, and
 `-w` is a nonnegative combination of `PPRow` vectors at `ρ₂`,
-then `Y.image (emb E)` is locally Rupert for every `E` with `0 < E.det`. -/
-private theorem isLocallyRupert_of_flip {ι₁ ι₂ : Type*}
+then `Y.image (emb E)` has an inward motion for every `E` with `0 < E.det`. -/
+private theorem hasInwardMotion_of_flip {ι₁ ι₂ : Type*}
     (s₁ : Finset ι₁) (a : ι₁ → Fin 3 → ℝ) (lam : ι₁ → ℝ)
     (s₂ : Finset ι₂) (b : ι₂ → Fin 3 → ℝ) (mu : ι₂ → ℝ)
     (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det) (Y : Finset (Fin 3 → ℝ))
@@ -38,7 +38,7 @@ private theorem isLocallyRupert_of_flip {ι₁ ι₂ : Type*}
     (ha_sum : w = ∑ i ∈ s₁, lam i • a i)
     (hrow₂ : ∀ j ∈ s₂, PPRow Y ρ₂ (b j)) (hmu : ∀ j ∈ s₂, 0 ≤ mu j)
     (hb_sum : -w = ∑ j ∈ s₂, mu j • b j) :
-    IsLocallyRupert (Y.image (emb E)) := by
+    HasInwardMotion (Y.image (emb E)) := by
   by_contra hnot
   let G : Matrix (Fin 3) (Fin 3) ℝ := Eᵀ * E
   have hG : Gᵀ = G := by simp [G, Matrix.transpose_mul]
@@ -47,14 +47,14 @@ private theorem isLocallyRupert_of_flip {ι₁ ι₂ : Type*}
     refine Finset.sum_nonneg fun i hi => mul_nonneg (hlam i hi) ?_
     by_contra hlt
     push Not at hlt
-    exact hnot (isLocallyRupert_of_PPRow E hE Y (hrow₁ i hi) hlt)
+    exact hnot (hasInwardMotion_of_PPRow E hE Y (hrow₁ i hi) hlt)
   have hpair₂ : (G *ᵥ w) ⬝ᵥ ρ₂ ≤ 0 := by
     have hneg : 0 ≤ (G *ᵥ (-w)) ⬝ᵥ ρ₂ := by
       rw [hb_sum, row_sum]
       refine Finset.sum_nonneg fun j hj => mul_nonneg (hmu j hj) ?_
       by_contra hlt
       push Not at hlt
-      exact hnot (isLocallyRupert_of_PPRow E hE Y (hrow₂ j hj) hlt)
+      exact hnot (hasInwardMotion_of_PPRow E hE Y (hrow₂ j hj) hlt)
     rw [Matrix.mulVec_neg, neg_dotProduct] at hneg
     linarith
   have hww_le : (G *ᵥ w) ⬝ᵥ w ≤ 0 := by
@@ -67,7 +67,7 @@ private theorem isLocallyRupert_of_flip {ι₁ ι₂ : Type*}
 /-- **Tail `Lam < 0` two-view flip instance**:
 with `w = Y 3 - Y 0 = -(α • ρ₁) + β • ρ₂` (`α, β > 0`), `PPRow`s at `ρ₁` for
 `Y 6 - Y 0` and `Y 3 - Y 6`, and `PPRow`s at `ρ₂` for `Y 0 - Y 6` and `Y 6 - Y 3`,
-concludes `IsLocallyRupert ((Finset.univ.image Y).image (emb E))`. -/
+concludes `HasInwardMotion ((Finset.univ.image Y).image (emb E))`. -/
 theorem tail_lam_neg_flip {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
     (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
     {ρ₁ ρ₂ : Fin 3 → ℝ} {α β : ℝ} (hα : 0 < α) (hβ : 0 < β)
@@ -76,9 +76,9 @@ theorem tail_lam_neg_flip {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y
     (h1b : PPRow (Finset.univ.image Y) ρ₁ (Y 3 - Y 6))
     (h2a : PPRow (Finset.univ.image Y) ρ₂ (Y 0 - Y 6))
     (h2b : PPRow (Finset.univ.image Y) ρ₂ (Y 6 - Y 3)) :
-    IsLocallyRupert ((Finset.univ.image Y).image (emb E)) := by
+    HasInwardMotion ((Finset.univ.image Y).image (emb E)) := by
   have hw_ne : Y 3 - Y 0 ≠ 0 := sub_ne_zero.mpr (ne_all H 3 0 (by decide))
-  refine isLocallyRupert_of_flip (Finset.univ : Finset (Fin 2)) ![Y 6 - Y 0, Y 3 - Y 6] ![1, 1]
+  refine hasInwardMotion_of_flip (Finset.univ : Finset (Fin 2)) ![Y 6 - Y 0, Y 3 - Y 6] ![1, 1]
     (Finset.univ : Finset (Fin 2)) ![Y 0 - Y 6, Y 6 - Y 3] ![1, 1]
     E hE (Finset.univ.image Y) hα hβ hw_ne hw_comb
     ?_ ?_ ?_ ?_ ?_ ?_

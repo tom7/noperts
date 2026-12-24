@@ -105,7 +105,7 @@ set_option maxHeartbeats 1000000 in
 theorem rec_III {L c y2 y6 xi ze b : ℝ} (hL : 0 < L) (hc : 0 < c) (hy6 : 0 < y6) (hy : y6 ≤ y2)
     (hxi : 0 < xi) (hze : 0 < ze) (hlo : y6 * xi + y2 * ze < b) (hhi : b < y2 * (1 - xi) + y6 * (1 - ze))
     (hb : y2 ≤ b) (hby : y6 < b) (hiii : b * (b - y6) ≤ ze * c * (c - ze * c)) :
-    IsLocallyRupert (univ.image (boxCfg L c y2 y6 xi ze b)) := by
+    HasInwardMotion (univ.image (boxCfg L c y2 y6 xi ze b)) := by
   have hsum : xi + ze < 1 := by
     by_contra hcon
     push Not at hcon

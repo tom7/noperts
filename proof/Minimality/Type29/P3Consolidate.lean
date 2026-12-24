@@ -30,7 +30,7 @@ def WallFarSNT (N : NF29 x) : Prop :=
   1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 → N.h2 ≤ -N.a2 →
         FarFails (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2
 
-theorem wallFarS_ofT (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1)
+theorem wallFarS_ofT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1)
     (hF : ¬ FarRegion.RegionFarNT N) (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) (hOS : OrdStrict.WallOrdSN N)
     (hM : WallMNT N) (hH4S : WallH4U.WallH4UN N) (hUS : WallH4U.WallUUN N) : WallFarSNT N := by
   intro hs hq hJ hm1 hck
@@ -56,7 +56,7 @@ theorem wallFarS_ofT (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : Stag
     exact hF ⟨⟨hs, ht, by linarith, hhk, hA.ha (by linarith) hhk, by linarith [hHM, mul_comm N.b0 N.h2], hck, h4', by linarith, hu⟩,
       hp.2, by linarith, by linarith, h1, fun _ => Or.inr ⟨hk, hc⟩, fun h => absurd h (not_le.2 o')⟩
 
-theorem wallK2S_ofT (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1)
+theorem wallK2S_ofT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1)
     (hA : ChamberHA.WallHAN N) (hOS : OrdStrict.WallOrdSN N) (hM : WallMNT N) (hH4S : WallH4U.WallH4UN N) (hUS : WallH4U.WallUUN N) (hFS : WallFarSNT N) (hCK : WallCKN N) :
     WallK2SNT N := by
   intro hs hq hJ hm1
@@ -82,7 +82,7 @@ def WallSZSNT (N : NF29 x) : Prop :=
   1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
         1 ≤ N.h2 → N.h2 * -N.a0 - N.h0 * -N.a2 < N.h0 * N.s
 
-theorem wallSZS_ofT (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1)
+theorem wallSZS_ofT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1)
     (hPl : ¬ PlanarRegion.RegionPlanarNT N) (hMH : ChamberMH.WallMHN N)
     (hA : ChamberHA.WallHAN N) (hOS : OrdStrict.WallOrdSN N) (hM : WallMNT N) (hH4S : WallH4U.WallH4UN N) (hUS : WallH4U.WallUUN N) (hCK : WallCKN N) (hK2S : WallK2SNT N) :
     WallSZSNT N := by

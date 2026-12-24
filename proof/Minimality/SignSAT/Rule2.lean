@@ -268,13 +268,13 @@ theorem rule_ctx {x : Fin 7 → ℝ³} (F : S0xFac Shape.nF fS x)
   have htp' : TopeEx F (bits mask) sg := tope_of_tpSem F (fun t h => (hon t h).1) hu htp
   exact ⟨⟨by omega⟩, h3, hinj, hcycOK, hu, s0xTope_of_data F hoff hon htp'⟩
 
-/-- **The core of the rule soundness**: all literals of the rule clause false gives a locally Rupert shape. -/
+/-- **The core of the rule soundness**: all literals of the rule clause false gives a shape with an inward motion. -/
 theorem rule_core {x : Fin 7 → ℝ³} (F : S0xFac Shape.nF fS x) (hx : Function.Injective x)
     (hG : GeoOK (geoF F)) (e pp mask sigp : Nat) (cyc : List Nat) (he : e < nV) (hmask : mask < 2 ^ Shape.nF - 1)
     (hsig : sigOK pp mask sigp = true) (hcyc : cycChk pp (patCyc.getD pp []) = true)
     (halt : ((patCyc.getD pp []).length == 3 || altChk (patCyc.getD pp []) cyc) = true)
     (hno : ∀ l ∈ ruleLits e pp mask sigp cyc, evalL (rho (geoF F)) l = false) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   set L := patCyc.getD pp [] with hL
   have hctx : ∀ l ∈ ctxLits e pp mask sigp, evalL (rho (geoF F)) l = false :=
     fun l hl => hno l (by simp only [ruleLits, List.mem_append]; exact Or.inl hl)
@@ -301,9 +301,9 @@ theorem rule_core {x : Fin 7 → ℝ³} (F : S0xFac Shape.nF fS x) (hx : Functio
       exact robUni_of_alt (geoF F) (geoF_x F) rfl hA hrf
   exact s0x_tope_rupert' F hx hinj h3 hcycOK hu ht hU
 
-/-- **A rule row that passes the check is true of the real data, if the shape is not locally Rupert.** -/
+/-- **A rule row that passes the check is true of the real data, if the shape has no inward motion.** -/
 theorem ruleOK_sound {x : Fin 7 → ℝ³} (F : S0xFac Shape.nF fS x) (hx : Function.Injective x)
-    (hNR : ¬ IsLocallyRupert (univ.image x)) (hG : GeoOK (geoF F)) {p : List Nat} {cl : List Lit}
+    (hNR : ¬ HasInwardMotion (univ.image x)) (hG : GeoOK (geoF F)) {p : List Nat} {cl : List Lit}
     (h : ruleOK p cl = true) : Holds (rho (geoF F)) cl := by
   by_contra hn
   apply hNR

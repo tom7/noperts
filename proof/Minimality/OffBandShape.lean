@@ -605,13 +605,13 @@ end vals
 
 /-! ### The two remaining named propositions and the reduction -/
 
-/-- Strict part (`E > 0`, i.e. `sigma542 F < 0`): the depth facts at `u = x 6 - x 3`, or `IsLocallyRupert`. -/
+/-- Strict part (`E > 0`, i.e. `sigma542 F < 0`): the depth facts at `u = x 6 - x 3`, or `HasInwardMotion`. -/
 def OffBandStrict : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
     CoreRestDomain x F s t → Tail x → ⟪F.N 0, x 3 - x 6⟫ < 0 → 0 ≤ Lam2 x →
       0 ≤ ⟪F.N 2, x 6 - x 3⟫ → 0 ≤ LamD (Yf x) → gdet (x ∘ pi24) < 0 →
       sigma542 F ≤ tau542 F → sigma542 F < 0 →
-      IsLocallyRupert (univ.image x) ∨
+      HasInwardMotion (univ.image x) ∨
         (⟪x 0, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫ ∧ ⟪x 4, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫ ∧
          ⟪x 5, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫ ∧ ⟪x 0, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫ ∧
          ⟪x 2, x 6 - x 3⟫ ≠ ⟪x 6, x 6 - x 3⟫)
@@ -621,7 +621,7 @@ def OffBandETie : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
     CoreRestDomain x F s t → Tail x → ⟪F.N 0, x 3 - x 6⟫ < 0 → 0 ≤ Lam2 x →
       0 ≤ ⟪F.N 2, x 6 - x 3⟫ → 0 ≤ LamD (Yf x) → gdet (x ∘ pi24) < 0 →
-      sigma542 F ≤ tau542 F → sigma542 F = 0 → IsLocallyRupert (univ.image x)
+      sigma542 F ≤ tau542 F → sigma542 F = 0 → HasInwardMotion (univ.image x)
 
 theorem offBandHalf_of2 (h1 : OffBandStrict) (h2 : OffBandETie) : OffBandHalf := by
   intro x F s t hdom hT hr hL hC hLD hg hsig
@@ -632,7 +632,7 @@ theorem offBandHalf_of2 (h1 : OffBandStrict) (h2 : OffBandETie) : OffBandHalf :=
   rcases lt_trichotomy (sigma542 F) 0 with hlt | heq | hgt
   · rcases h1 x F s t hdom hT hr hL hC hLD hg hsig hlt with hR | ⟨h02, h46, h52, h06, h26⟩
     · exact hR
-    · exact isLocallyRupert_view36_facts F (n2u_pos F hg) (parPair13_of F hs ht hx3 hlt hC)
+    · exact hasInwardMotion_view36_facts F (n2u_pos F hg) (parPair13_of F hs ht hx3 hlt hC)
         (parPair32_of F hs ht hx3 hlt) h26 h02 h46 h52 h06
   · exact h2 x F s t hdom hT hr hL hC hLD hg hsig heq
   · exact absurd (sigma_nonpos F hs ht hx3 C.hnf hsig) (not_le.2 hgt)

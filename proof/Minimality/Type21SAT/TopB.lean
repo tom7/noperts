@@ -69,8 +69,8 @@ private theorem rowsB_ok : ∀ ch ∈ rowsB, ∀ n ∈ ch, rowDB n = true := by
   · exact List.all_eq_true.mp bchunk5 n hn
   · exact List.all_eq_true.mp bchunk6 n hn
 
-/-- **Every row of core B is true of the real data** of a type 21 shape that is not locally Rupert with `D ∥ H`. -/
-private theorem rowsB_holds (F : S0xFac 8 S21 x) (hG : GeoOK (geoF F)) (hNR : ¬ IsLocallyRupert (univ.image x))
+/-- **Every row of core B is true of the real data** of a type 21 shape that has no inward motion with `D ∥ H`. -/
+private theorem rowsB_holds (F : S0xFac 8 S21 x) (hG : GeoOK (geoF F)) (hNR : ¬ HasInwardMotion (univ.image x))
     (hpar : ∃ r : ℝ, F.N 3 = r • F.N 7) :
     ∀ ch ∈ rowsB, ∀ n ∈ ch, Holds (rho (geoF F)) ((decRow n).2.2.map litOfB) := by
   intro ch hch n hn
@@ -116,10 +116,10 @@ private theorem code_of_holdsB (g : Geo) (n : Nat) (h : Holds (rho g) ((decRow n
   exact hev
 
 /-- **Top theorem for core B.**  If the numbered clauses of core B are unsatisfiable, every type 21 shape of the
-chirality of `S0` with `D ∥ H` (`N_D` a multiple of `N_H`) is locally Rupert. -/
+chirality of `S0` with `D ∥ H` (`N_D` a multiple of `N_H`) has an inward motion. -/
 private theorem caseB_of_unsat (hB : CoreUnsatB) (F : S0xFac 8 S21 x)
     (hchir : 0 < det3 (x 0 - x 2) (x 3 - x 2) (x 6 - x 2))
-    (hpar : ∃ r : ℝ, F.N 3 = r • F.N 7) : IsLocallyRupert (univ.image x) := by
+    (hpar : ∃ r : ℝ, F.N 3 = r • F.N 7) : HasInwardMotion (univ.image x) := by
   by_contra hNR
   have hG := geoOK_of F hchir
   refine hB (fun i => evalL (rho (geoF F)) (nmB i)) ?_
@@ -129,7 +129,7 @@ private theorem caseB_of_unsat (hB : CoreUnsatB) (F : S0xFac 8 S21 x)
 /-- Core B for `Facets21`. -/
 theorem caseB_of_unsat_T (hB : CoreUnsatB) (T : Facets21 x)
     (hchir : 0 < det3 (x 0 - x 2) (x 3 - x 2) (x 6 - x 2))
-    (hpar : ∃ r : ℝ, T.f046.N = r • T.f235.N) : IsLocallyRupert (univ.image x) :=
+    (hpar : ∃ r : ℝ, T.f046.N = r • T.f235.N) : HasInwardMotion (univ.image x) :=
   caseB_of_unsat hB (toS0xFac T) hchir hpar
 
 end Minimality.H21.SAT

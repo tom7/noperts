@@ -27,7 +27,7 @@ corners of the shadow, counterclockwise.  Call `⟪x i, n⟫` the *level* of the
 
 Then `V` is Rupert (`isRupert_of_wallView`): at the tilted view `n + ε w`, for a suitable direction
 `w` and all small `ε > 0`, the corner depths `level + ε ⟪x i, w⟫` are cyclically unimodal, and
-Theorem 7.3 applies (`isLocallyRupert_of_tilted_unimodal'`, which tolerates ties at the view itself).
+Theorem 7.3 applies (`hasInwardMotion_of_tilted_unimodal'`, which tolerates ties at the view itself).
 
 The wall facets of the usual setting (two parallel facets of `conv V` with normal `n`) are not used:
 the lemma speaks only about the rim levels along `n`.  With facets at levels `0` and `h`, every
@@ -340,7 +340,7 @@ theorem isRupert_of_wallView (V : Finset ℝ³) (n : ℝ³) (hn : n ≠ 0) {k : 
     intro ε i; rw [inner_add_right, real_inner_smul_right]
   let P : (ZMod k → ℝ) → Prop := fun z => ∀ i j : ZMod k,
     (⟪x i, n⟫ < ⟪x j, n⟫ ∨ (⟪x i, n⟫ = ⟪x j, n⟫ ∧ ⟪x i, w⟫ < ⟪x j, w⟫)) → z i < z j
-  refine IsLocallyRupert.isRupert <| isLocallyRupert_of_tilted_unimodal' V n w hn hk x hxV
+  refine HasInwardMotion.isRupert <| hasInwardMotion_of_tilted_unimodal' V n w hn hk x hxV
     (fun i j hj hj' => Or.inl (hcyc i j hj hj'))
     (fun y hy hyx i => Or.inl (hrest y hy hyx i)) P ?_ ?_ ?_ ?_
   · have : {z : ZMod k → ℝ | P z} = ⋂ i, ⋂ j, ⋂ (_ : (⟪x i, n⟫ < ⟪x j, n⟫ ∨

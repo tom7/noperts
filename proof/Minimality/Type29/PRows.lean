@@ -44,7 +44,7 @@ section geom
 variable {x : Fin 7 → ℝ³}
 
 /-- **The exchange of 3 and 4**, with three rows in each case. -/
-theorem exchange2 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x)
+theorem exchange2 (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x)
     (h1 : N.h0 < -N.a0) (h2 : N.h2 * N.b0 - N.h0 * N.b2 < N.a0 * N.b2 - N.a2 * N.b0) :
     (0 ≤ ⟪x 5 - x 6, x 3 - x 4⟫ ∧ ⟪x 0 - x 5, x 3 - x 4⟫ ≤ 0 ∧ ⟪x 0 - x 2, x 3 - x 4⟫ ≤ 0) ∨
     (⟪x 5 - x 6, x 3 - x 4⟫ ≤ 0 ∧ ⟪x 2 - x 0, x 3 - x 4⟫ ≤ 0 ∧ ⟪x 5 - x 0, x 3 - x 4⟫ ≤ 0) := by
@@ -137,7 +137,7 @@ theorem exchange2 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x)
       · rw [e1, e0]; linarith
 
 /-- The row of 1435 at `(a, 1 - b - h, 0)`, the common direction of 035 and 1456, for `a e ≤ n g`. -/
-theorem row_flat (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
+theorem row_flat (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (hk : h ≤ k) (hn : 0 < 1 - b - h)
     (hf : a * e ≤ (1 - b - h) * (1 + c - k)) (h7 : (s - 1) * (1 - b - h) < t * a) :
     0 ≤ ⟪x 3 - x 4, Y N a (1 - b - h) 0⟫ := by
@@ -166,7 +166,7 @@ theorem row_flat (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha2 : N.a2 < 
   · left; simp [sg1435, ffp]; linarith
 
 /-- `corner_false` with `q ≤ 0`. -/
-private theorem corner_false0 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
+private theorem corner_false0 (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (hs1 : 1 < s) (hn : 0 < 1 - b - h)
     (hq : a * (1 - k) - c * (1 - h) ≤ 0) (h7 : t * a ≤ (s - 1) * (1 - b - h)) : False := by
   have h1h : 0 < 1 - h := by linarith [H.hb]
@@ -210,7 +210,7 @@ private theorem corner_false0 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (
   exact absurd r (not_le.2 (sep N hOB L H le_rfl (by rw [f8]; linarith [H.hst]) (Or.inr (by rw [f8]; linarith [H.hst])) (by rw [f7, zero_mul])))
 
 /-- `caseA_neg` with `q ≤ 0`. -/
-theorem caseA_neg0 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
+theorem caseA_neg0 (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (hJ : a * (k - 1) < h * c) (hL : h < a) (hk : h ≤ k) (hs1 : 1 ≤ s)
     (hq : a * (1 - k) - c * (1 - h) ≤ 0) (h1 : h ≤ 1) (hD : (1 - b) * (1 + c - k) ≠ (a - h) * e)
     (hZh : (1 - b) * (1 + c - k) < (a - h) * e → h < k * a - h * c) (hF4 : k * b + h * e - k + h < k * a - h * c)
@@ -366,7 +366,7 @@ theorem caseA_neg0 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x
       rw [f7]; exact mul_nonneg (by linarith) hC
 
 /-- **Case A is impossible for `a (k - 1) < h c`.** -/
-theorem caseA_neg (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
+theorem caseA_neg (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (hJ : a * (k - 1) < h * c) (hL : h < a) (hk : h ≤ k) (hs1 : 1 ≤ s)
     (hq : a * (1 - k) - c * (1 - h) < 0) (h1 : h ≤ 1) (hD : (1 - b) * (1 + c - k) ≠ (a - h) * e)
     (hZh : (1 - b) * (1 + c - k) < (a - h) * e → h < k * a - h * c) (hF4 : k * b + h * e - k + h < k * a - h * c)
@@ -414,7 +414,7 @@ structure RegionW5 (a b h c e k s t : ℝ) : Prop where
 /-- `RegionW5` in the letters of the normal form. -/
 def RegionW5N (N : NF29 x) : Prop := RegionW5 (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t
 
-theorem w5_false (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (h1 : N.h0 ≤ 1) (R : RegionW5N N) : False := by
+theorem w5_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (h1 : N.h0 ≤ 1) (R : RegionW5N N) : False := by
   have L : Lt N (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
   have H := cvx_of N ha2 hb0
   have hc := exchange2 N hN hOB R.hL (by linarith [R.hM])
@@ -446,7 +446,7 @@ theorem w5_false (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x) 
 
 end geom
 
-theorem not_regionW5N_of {x : Fin 7 → ℝ³} {N : NF29 x} (hI : IsLocalNopert (univ.image x))
+theorem not_regionW5N_of {x : Fin 7 → ℝ³} {N : NF29 x} (hI : IsFirstOrderNopert (univ.image x))
     (hD : StageGDomain N) : ¬ RegionW5N N := fun R =>
   w5_false N hI hD.hOB hD.ha2 hD.hb0 (Minimality.SlabH0.h0_le_one N hI hD) R
 

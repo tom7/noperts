@@ -92,10 +92,10 @@ private theorem fin_val_add_one_of_lt {n : ℕ} (j : Fin (n + 1)) (hj : j.val < 
 `Q = V ∩ {z = h}` is in strictly convex position with distinct `x` and distinct
 `y`, `A`, `B` are its `x`-extremes, `V` lies in `z ≤ h`, and every point below
 the face other than `p` projects (along `y`) strictly inside the triangle
-`A B p`.  If `p` is deeper than `A` or `B` (larger `y`), then `V` is locally Rupert: the
+`A B p`.  If `p` is deeper than `A` or `B` (larger `y`), then `V` has an inward motion: the
 lower chain of `Q` followed by `p` is a unimodal silhouette at the views
 `ey + ε ez` (the eventual form of the tilted-silhouette criterion). -/
-theorem isLocallyRupert_edgeOn (V : Finset ℝ³) (h : ℝ) (A B p : ℝ³) (hV : ∀ y ∈ V, y 2 ≤ h)
+theorem hasInwardMotion_edgeOn (V : Finset ℝ³) (h : ℝ) (A B p : ℝ³) (hV : ∀ y ∈ V, y 2 ≤ h)
     (hconv : ConvPos ((V.filter fun y => y 2 = h).image proj_xy))
     (hxinj : Set.InjOn (fun y : ℝ³ => y 0) (V.filter fun y => y 2 = h))
     (hyinj : Set.InjOn (fun y : ℝ³ => y 1) (V.filter fun y => y 2 = h))
@@ -104,7 +104,7 @@ theorem isLocallyRupert_edgeOn (V : Finset ℝ³) (h : ℝ) (A B p : ℝ³) (hV 
     (hAB : A 0 < B 0) (hp : p ∈ V) (hph : p 2 < h)
     (hhid : ∀ y ∈ V, y 2 < h → y ≠ p →
       0 < det3 (p - B) (y - B) ey ∧ 0 < det3 (A - p) (y - p) ey)
-    (hpAB : A 1 < p 1 ∨ B 1 < p 1) : IsLocallyRupert V := by
+    (hpAB : A 1 < p 1 ∨ B 1 < p 1) : HasInwardMotion V := by
   classical
   set Q := V.filter fun y => y 2 = h with hQ
   set S := Q.image proj_xy with hS
@@ -386,7 +386,7 @@ theorem isLocallyRupert_edgeOn (V : Finset ℝ³) (h : ℝ) (A B p : ℝ³) (hV 
     · exfalso; have := hBmax' j hj' hj.2; have := hpmax hi.1 hi.2; linarith [this.2]
     · exact hj'.symm
   have hk : 3 ≤ n + 1 := by omega
-  refine isLocallyRupert_of_tilted_unimodal' (k := n + 1) V ey ez ey_ne_zero hk x hxV
+  refine hasInwardMotion_of_tilted_unimodal' (k := n + 1) V ey ez ey_ne_zero hk x hxV
     (fun i j hi hj => key i (x j) (hxV j) (hinjx.ne hi) (hinjx.ne hj))
     (fun y hy hyx i => key i y hy (hyx i) (hyx (i + 1)))
     (fun z => IsCyclicUnimodal z) isOpen_isCyclicUnimodal
@@ -417,9 +417,9 @@ theorem ConvPos.image_linear {S : Finset ℝ²} (hS : ConvPos S) (f : ℝ² →�
 coordinate along `u × ez`, scaled by `|u|`). -/
 def tval (u y : ℝ³) : ℝ := u 1 * y 0 - u 0 * y 1
 
-/-- **The edge-on lemma at any horizontal view `u`** (`isLocallyRupert_edgeOn` after a
+/-- **The edge-on lemma at any horizontal view `u`** (`hasInwardMotion_edgeOn` after a
 rotation about the vertical axis taking `u` to `ey`). -/
-theorem isLocallyRupert_edgeOn_dir (V : Finset ℝ³) (h : ℝ) (u A B p : ℝ³) (hu2 : u 2 = 0)
+theorem hasInwardMotion_edgeOn_dir (V : Finset ℝ³) (h : ℝ) (u A B p : ℝ³) (hu2 : u 2 = 0)
     (hu : u ≠ 0) (hV : ∀ y ∈ V, y 2 ≤ h)
     (hconv : ConvPos ((V.filter fun y => y 2 = h).image proj_xy))
     (hxinj : Set.InjOn (tval u) (V.filter fun y => y 2 = h))
@@ -430,7 +430,7 @@ theorem isLocallyRupert_edgeOn_dir (V : Finset ℝ³) (h : ℝ) (u A B p : ℝ³
     (hAB : tval u A < tval u B) (hp : p ∈ V) (hph : p 2 < h)
     (hhid : ∀ y ∈ V, y 2 < h → y ≠ p →
       0 < det3 (p - B) (y - B) u ∧ 0 < det3 (A - p) (y - p) u)
-    (hpAB : ⟪A, u⟫ < ⟪p, u⟫ ∨ ⟪B, u⟫ < ⟪p, u⟫) : IsLocallyRupert V := by
+    (hpAB : ⟪A, u⟫ < ⟪p, u⟫ ∨ ⟪B, u⟫ < ⟪p, u⟫) : HasInwardMotion V := by
   classical
   have hr2 : 0 < u 0 ^ 2 + u 1 ^ 2 := by
     by_contra hc; push Not at hc
@@ -476,7 +476,7 @@ theorem isLocallyRupert_edgeOn_dir (V : Finset ℝ³) (h : ℝ) (u A B p : ℝ³
     simp only [hf, hR, rotZ_apply, det3, cross, cc, ss]
     simp [PiLp.inner_apply, Fin.sum_univ_three, hu2]; field_simp; ring
   have hfsub : ∀ a b : ℝ³, f a - f b = f (a - b) := fun a b => (map_sub f a b).symm
-  apply isLocallyRupert_of_isLocallyRupert_image_rotation R hRSO V
+  apply hasInwardMotion_of_hasInwardMotion_image_rotation R hRSO V
   set V' := V.image f with hV'
   have hfilt : V'.filter (fun y => y 2 = h) = (V.filter fun y => y 2 = h).image f := by
     ext y; simp only [hV', mem_filter, mem_image]
@@ -509,7 +509,7 @@ theorem isLocallyRupert_edgeOn_dir (V : Finset ℝ³) (h : ℝ) (u A B p : ℝ³
   have hdivle : ∀ a b : ℝ, a ≤ b → a / r ≤ b / r := fun a b hab => div_le_div_of_nonneg_right hab hr0.le
   have hdivinj : ∀ a b : ℝ, a / r = b / r → a = b := fun a b hab => by
     field_simp at hab; exact hab
-  refine isLocallyRupert_edgeOn V' h (f A) (f B) (f p) ?_ ?_ ?_ ?_ (mem_image_of_mem _ hA) (by rw [hf2, hAh])
+  refine hasInwardMotion_edgeOn V' h (f A) (f B) (f p) ?_ ?_ ?_ ?_ (mem_image_of_mem _ hA) (by rw [hf2, hAh])
     (mem_image_of_mem _ hB) (by rw [hf2, hBh]) ?_ ?_ (by rw [hf0, hf0]; exact hdivlt _ _ hAB)
     (mem_image_of_mem _ hp) (by rw [hf2]; exact hph) ?_ ?_
   · intro y hy; obtain ⟨z, hz, rfl⟩ := hmemV' y hy; rw [hf2]; exact hV z hz
@@ -565,9 +565,9 @@ private theorem tval_neg (u y : ℝ³) : tval (-u) y = -tval u y := by simp [tva
 /-- **Case I at a given view.**  The face `Q = V ∩ {z = h}` (strictly convex
 position, `tval u` and `⟪·, u⟫` injective on it), two points `p`, `q` below
 it and no others; `q` lies on the line through `x = α a + β b + θ p` along `u`
-(`a ≠ b` in `Q`, `α, β > 0`, `α + β + θ = 1`).  Then `V` is locally Rupert, by the edge-on
+(`a ≠ b` in `Q`, `α, β > 0`, `α + β + θ = 1`).  Then `V` has an inward motion, by the edge-on
 lemma at `u` or at `-u`. -/
-private theorem isLocallyRupert_caseI_at (V : Finset ℝ³) (h : ℝ) (u p q a b : ℝ³) (hu2 : u 2 = 0) (hu : u ≠ 0)
+private theorem hasInwardMotion_caseI_at (V : Finset ℝ³) (h : ℝ) (u p q a b : ℝ³) (hu2 : u 2 = 0) (hu : u ≠ 0)
     (hV : ∀ y ∈ V, y 2 ≤ h)
     (hconv : ConvPos ((V.filter fun y => y 2 = h).image proj_xy))
     (hxinj : Set.InjOn (tval u) (V.filter fun y => y 2 = h))
@@ -576,7 +576,7 @@ private theorem isLocallyRupert_caseI_at (V : Finset ℝ³) (h : ℝ) (u p q a b
     (hrest : ∀ y ∈ V, y 2 < h → y = p ∨ y = q)
     (ha : a ∈ V) (hah : a 2 = h) (hb : b ∈ V) (hbh : b 2 = h) (hab : a ≠ b)
     {α β θ κ : ℝ} (hα : 0 < α) (hβ : 0 < β) (hsum : α + β + θ = 1)
-    (hqx : q = α • a + β • b + θ • p + κ • u) : IsLocallyRupert V := by
+    (hqx : q = α • a + β • b + θ • p + κ • u) : HasInwardMotion V := by
   classical
   set Q := V.filter fun y => y 2 = h with hQ
   have haQ : a ∈ Q := mem_filter.mpr ⟨ha, hah⟩
@@ -637,7 +637,7 @@ private theorem isLocallyRupert_caseI_at (V : Finset ℝ³) (h : ℝ) (u p q a b
   have hfilt : ∀ y ∈ V, y 2 < h → y ≠ p → y = q := fun y hy hyh hyp =>
     (hrest y hy hyh).resolve_left hyp
   by_cases hdeep : ⟪A, u⟫ < ⟪p, u⟫ ∨ ⟪B, u⟫ < ⟪p, u⟫
-  · refine isLocallyRupert_edgeOn_dir V h u A B p hu2 hu hV hconv hxinj hyinj hA hAh hB hBh
+  · refine hasInwardMotion_edgeOn_dir V h u A B p hu2 hu hV hconv hxinj hyinj hA hAh hB hBh
       (fun y hy hyh => hAmin y (mem_filter.mpr ⟨hy, hyh⟩))
       (fun y hy hyh => hBmax y (mem_filter.mpr ⟨hy, hyh⟩)) hAB hp hph ?_ hdeep
     intro y hy hyh hyp
@@ -648,7 +648,7 @@ private theorem isLocallyRupert_caseI_at (V : Finset ℝ³) (h : ℝ) (u p q a b
     have hne : ⟪A, u⟫ ≠ ⟪B, u⟫ := fun e => (ne_of_lt hAB) (by rw [hyinj hAQ hBQ e])
     have hneg : ∀ v w : ℝ³, det3 v w (-u) = -det3 v w u := fun v w => by
       simp [det3, inner_neg_right]
-    refine isLocallyRupert_edgeOn_dir V h (-u) B A p (by simp [hu2]) (neg_ne_zero.mpr hu) hV hconv
+    refine hasInwardMotion_edgeOn_dir V h (-u) B A p (by simp [hu2]) (neg_ne_zero.mpr hu) hV hconv
       (fun y hy z hz e => hxinj hy hz (by simp only [tval_neg] at e; linarith only [e]))
       (fun y hy z hz e => hyinj hy hz (by simp only [inner_neg_right] at e; linarith only [e]))
       hB hBh hA hAh
@@ -736,12 +736,12 @@ theorem det3_smul_right (v w x : ℝ³) (c : ℝ) : det3 v w (c • x) = c * det
 
 /-- **Case I**: the face `Q = V ∩ {z = h}` has at
 least three points, in strictly convex position; below it are exactly two
-points `p`, `q`, with `q` higher.  Then `V` is locally Rupert. -/
-theorem isLocallyRupert_caseI (V : Finset ℝ³) (h : ℝ) (p q : ℝ³) (hV : ∀ y ∈ V, y 2 ≤ h)
+points `p`, `q`, with `q` higher.  Then `V` has an inward motion. -/
+theorem hasInwardMotion_caseI (V : Finset ℝ³) (h : ℝ) (p q : ℝ³) (hV : ∀ y ∈ V, y 2 ≤ h)
     (hconv : ConvPos ((V.filter fun y => y 2 = h).image proj_xy))
     (hQ3 : 2 < (V.filter fun y => y 2 = h).card)
     (hp : p ∈ V) (hq : q ∈ V) (hpq : p 2 < q 2) (hqh : q 2 < h)
-    (hrest : ∀ y ∈ V, y 2 < h → y = p ∨ y = q) : IsLocallyRupert V := by
+    (hrest : ∀ y ∈ V, y 2 < h → y = p ∨ y = q) : HasInwardMotion V := by
   classical
   set Q := V.filter fun y => y 2 = h with hQ
   have hQV : ∀ y ∈ Q, y ∈ V ∧ y 2 = h := fun y hy => mem_filter.mp hy
@@ -873,7 +873,7 @@ theorem isLocallyRupert_caseI (V : Finset ℝ³) (h : ℝ) (p q : ℝ³) (hV : �
     rw [← hu, inner_sub_left, he', sub_self]
   have hqx : q = α • a + (1 - θ - α) • b + θ • p + (-1 : ℝ) • u := by
     rw [hu, hu0, hw]; ext i; simp; ring
-  exact isLocallyRupert_caseI_at V h u p q a b hu2 hune hV hconv hxinj hyinj hp (by linarith only [hpq, hqh]) hq
+  exact hasInwardMotion_caseI_at V h u p q a b hu2 hune hV hconv hxinj hyinj hp (by linarith only [hpq, hqh]) hq
     (by rintro rfl; linarith only [hpq]) hrest haV hah hbV hbh hab hα0 hβ0 (by ring) hqx
 
 /-- **The cycle lemma for a face seen edge-on (general tilt).**  The predicted
@@ -881,8 +881,8 @@ silhouette at `ey + ε v` is a sequence `e` of face points (`z = h`) followed by
 a point `p` below; the determinant tests of the tilt are hypotheses.  If no
 interior point of `e` is deeper than both its neighbours, `p` is deeper than
 one end of `e`, and distinct cycle points differ in depth or in `⟪·, v⟫`, then
-`V` is locally Rupert. -/
-theorem isLocallyRupert_cycle_edgeOn (V : Finset ℝ³) (v p : ℝ³) {m : ℕ} (hm : 2 ≤ m)
+`V` has an inward motion. -/
+theorem hasInwardMotion_cycle_edgeOn (V : Finset ℝ³) (v p : ℝ³) {m : ℕ} (hm : 2 ≤ m)
     (e : Fin m → ℝ³) (heV : ∀ i, e i ∈ V) (hp : p ∈ V) (hinj : Function.Injective
       (fun j : Fin (m + 1) => if hj : j.val < m then e ⟨j.val, hj⟩ else p))
     (hE : ∀ i : Fin m, ∀ hi : i.val + 1 < m, ∀ y ∈ V, y ≠ e i → y ≠ e ⟨i.val + 1, hi⟩ →
@@ -897,7 +897,7 @@ theorem isLocallyRupert_cycle_edgeOn (V : Finset ℝ³) (v p : ℝ³) {m : ℕ} 
       (if hj : j.val < m then e ⟨j.val, hj⟩ else p) 1 ≠
         (if hj : j'.val < m then e ⟨j'.val, hj⟩ else p) 1 ∨
       ⟪(if hj : j.val < m then e ⟨j.val, hj⟩ else p) -
-        (if hj : j'.val < m then e ⟨j'.val, hj⟩ else p), v⟫ ≠ 0) : IsLocallyRupert V := by
+        (if hj : j'.val < m then e ⟨j'.val, hj⟩ else p), v⟫ ≠ 0) : HasInwardMotion V := by
   classical
   set x : Fin (m + 1) → ℝ³ := fun j => if hj : j.val < m then e ⟨j.val, hj⟩ else p with hx
   have hxc : ∀ j : Fin (m + 1), ∀ hj : j.val < m, x j = e ⟨j.val, hj⟩ := fun j hj => by
@@ -1052,7 +1052,7 @@ theorem isLocallyRupert_cycle_edgeOn (V : Finset ℝ³) (v p : ℝ³) {m : ℕ} 
       have := hq1 j hj' hj.2; have := hq2 j hj' hi.1; linarith
     · exact hj'.symm
   have hk : 3 ≤ m + 1 := by omega
-  exact isLocallyRupert_of_tilted_unimodal' (k := m + 1) V ey v ey_ne_zero hk x hxV
+  exact hasInwardMotion_of_tilted_unimodal' (k := m + 1) V ey v ey_ne_zero hk x hxV
     (fun i j hi hj => key i (x j) (hxV j) (hinj.ne hi) (hinj.ne hj))
     (fun y hy hyx i => key i y hy (hyx i) (hyx (i + 1)))
     (fun z => IsCyclicUnimodal z) isOpen_isCyclicUnimodal
@@ -1204,14 +1204,14 @@ is directly behind `p`).  If `p` is deeper than the top point at one `x`-end
 of the face, the tilt `ey + ε v` with `v = (v₀, 0, 1)` for a suitable `v₀`
 shows the face's lower chain (with the top points at the ends) and `p`, hiding
 `q`; this is unimodal. -/
-private theorem isLocallyRupert_caseII_view (V : Finset ℝ³) (h : ℝ) (p q : ℝ³) {lam : ℝ} (hlam : 0 < lam)
+private theorem hasInwardMotion_caseII_view (V : Finset ℝ³) (h : ℝ) (p q : ℝ³) {lam : ℝ} (hlam : 0 < lam)
     (hV : ∀ y ∈ V, y 2 ≤ h)
     (hconv : ConvPos ((V.filter fun y => y 2 = h).image proj_xy))
     (hQ3 : 2 < (V.filter fun y => y 2 = h).card)
     (hp : p ∈ V) (hph : p 2 < h) (hq : q ∈ V) (hqp : q = p - lam • ey)
     (hrest : ∀ y ∈ V, y 2 < h → y = p ∨ y = q)
     (hdeep : (∀ y ∈ V, y 2 = h → (∀ z ∈ V, z 2 = h → y 0 ≤ z 0) → y 1 < p 1) ∨
-      (∀ y ∈ V, y 2 = h → (∀ z ∈ V, z 2 = h → z 0 ≤ y 0) → y 1 < p 1)) : IsLocallyRupert V := by
+      (∀ y ∈ V, y 2 = h → (∀ z ∈ V, z 2 = h → z 0 ≤ y 0) → y 1 < p 1)) : HasInwardMotion V := by
   classical
   set Q := V.filter fun y => y 2 = h with hQ
   set S := Q.image proj_xy with hS
@@ -1663,7 +1663,7 @@ private theorem isLocallyRupert_caseII_view (V : Finset ℝ³) (h : ℝ) (p q : 
     intro j; by_cases hj : j.val < m
     · simp only [hj, dite_true]; exact heV _
     · simp only [hj, dite_false]; exact hp
-  exact isLocallyRupert_cycle_edgeOn V v p (by omega) e heV hp hinj hE hEp hpE hconvex hdeep'
+  exact hasInwardMotion_cycle_edgeOn V v p (by omega) e heV hp hinj hE hEp hpE hconvex hdeep'
     (fun j j' hne => hsepV _ (hxV j) _ (hxV j') (hinj.ne hne))
 
 /-- **Two interior points `d` apart.**  If `d = Σ c y • y` with `Σ c = 0` and the
@@ -1874,8 +1874,8 @@ private theorem fallback_witness (aL aH bL bH C : ℝ²) {lam : ℝ} (hlam : 0 <
 
 /-- **The fallback of case II**: both `x`-ends of
 the face carry a point at least as deep as `p` and a point at most as deep as
-`q`.  Then the waist lemma (`isLocallyRupert_of_waist`) applies with the face as the waist. -/
-private theorem isLocallyRupert_caseII_fallback (V : Finset ℝ³) (h : ℝ) (p q : ℝ³) {lam : ℝ} (hlam : 0 < lam)
+`q`.  Then the waist lemma (`hasInwardMotion_of_waist`) applies with the face as the waist. -/
+private theorem hasInwardMotion_caseII_fallback (V : Finset ℝ³) (h : ℝ) (p q : ℝ³) {lam : ℝ} (hlam : 0 < lam)
     (hV : ∀ y ∈ V, y 2 ≤ h)
     (hconv : ConvPos ((V.filter fun y => y 2 = h).image proj_xy))
     (hQ5 : (V.filter fun y => y 2 = h).card = 5)
@@ -1884,7 +1884,7 @@ private theorem isLocallyRupert_caseII_fallback (V : Finset ℝ³) (h : ℝ) (p 
     (hAhi : ∃ y ∈ V, y 2 = h ∧ (∀ z ∈ V, z 2 = h → y 0 ≤ z 0) ∧ p 1 ≤ y 1)
     (hAlo : ∃ y ∈ V, y 2 = h ∧ (∀ z ∈ V, z 2 = h → y 0 ≤ z 0) ∧ y 1 ≤ q 1)
     (hBhi : ∃ y ∈ V, y 2 = h ∧ (∀ z ∈ V, z 2 = h → z 0 ≤ y 0) ∧ p 1 ≤ y 1)
-    (hBlo : ∃ y ∈ V, y 2 = h ∧ (∀ z ∈ V, z 2 = h → z 0 ≤ y 0) ∧ y 1 ≤ q 1) : IsLocallyRupert V := by
+    (hBlo : ∃ y ∈ V, y 2 = h ∧ (∀ z ∈ V, z 2 = h → z 0 ≤ y 0) ∧ y 1 ≤ q 1) : HasInwardMotion V := by
   classical
   set Q := V.filter fun y => y 2 = h with hQ
   have hQV : ∀ y ∈ Q, y ∈ V ∧ y 2 = h := fun y hy => mem_filter.mp hy
@@ -2004,7 +2004,7 @@ private theorem isLocallyRupert_caseII_fallback (V : Finset ℝ³) (h : ℝ) (p 
       · exact (hQV y hy).1
       · exact hp
       · exact hq
-  apply isLocallyRupert_of_isLocallyRupert_image_add t V
+  apply hasInwardMotion_of_hasInwardMotion_image_add t V
   have himg : V.image (fun x => t + x) =
       Q.image (fun x => t + x) ∪ ({t + p, t + q} : Finset ℝ³) := by
     rw [hVeq, image_union]; simp
@@ -2015,7 +2015,7 @@ private theorem isLocallyRupert_caseII_fallback (V : Finset ℝ³) (h : ℝ) (p 
   have hqh : q 2 < h := by rw [← hpq2]; exact hph
   have hproj : (Q.image fun x => t + x).image proj_xy = Q.image proj_xy := by
     rw [image_image]; congr 1; funext x; ext i; fin_cases i <;> simp [proj_xy, ht]
-  refine isLocallyRupert_of_waist _ _ ?_ (by rw [hproj]; exact ⟨w, hw1⟩) !₂[w 0 - q 0, w 1 - q 1, h - q 2]
+  refine hasInwardMotion_of_waist _ _ ?_ (by rw [hproj]; exact ⟨w, hw1⟩) !₂[w 0 - q 0, w 1 - q 1, h - q 2]
     (by simp; linarith only [hph, hpq2]) ?_
   · intro y hy; obtain ⟨x, hx, rfl⟩ := mem_image.mp hy; simp [ht, (hQV x hx).2]
   · rw [hproj]
@@ -2041,17 +2041,17 @@ private theorem rotZ180_apply (y : ℝ³) : (rotZ (-1) 0).toEuclideanLin y = !�
 /-- **Case II in the standard frame**: the face `z = h` has five points, and `p`,
 `q = p - λ ey` are the only points below it.  The view along `ey` (front `p`),
 the view along `-ey` (front `q`), or the fallback applies. -/
-private theorem isLocallyRupert_caseII_std (V : Finset ℝ³) (h : ℝ) (p q : ℝ³) {lam : ℝ} (hlam : 0 < lam)
+private theorem hasInwardMotion_caseII_std (V : Finset ℝ³) (h : ℝ) (p q : ℝ³) {lam : ℝ} (hlam : 0 < lam)
     (hV : ∀ y ∈ V, y 2 ≤ h)
     (hconv : ConvPos ((V.filter fun y => y 2 = h).image proj_xy))
     (hQ5 : (V.filter fun y => y 2 = h).card = 5)
     (hp : p ∈ V) (hph : p 2 < h) (hq : q ∈ V) (hqp : q = p - lam • ey)
-    (hrest : ∀ y ∈ V, y 2 < h → y = p ∨ y = q) : IsLocallyRupert V := by
+    (hrest : ∀ y ∈ V, y 2 < h → y = p ∨ y = q) : HasInwardMotion V := by
   classical
   have hQ3 : 2 < (V.filter fun y => y 2 = h).card := by omega
   by_cases hd1 : (∀ y ∈ V, y 2 = h → (∀ z ∈ V, z 2 = h → y 0 ≤ z 0) → y 1 < p 1) ∨
       (∀ y ∈ V, y 2 = h → (∀ z ∈ V, z 2 = h → z 0 ≤ y 0) → y 1 < p 1)
-  · exact isLocallyRupert_caseII_view V h p q hlam hV hconv hQ3 hp hph hq hqp hrest hd1
+  · exact hasInwardMotion_caseII_view V h p q hlam hV hconv hQ3 hp hph hq hqp hrest hd1
   -- the half turn about the vertical axis: `q` in front
   set R := rotZ (-1) 0 with hR
   have hRSO : R ∈ SO3 := rotZ_mem_SO3 (by norm_num)
@@ -2080,14 +2080,14 @@ private theorem isLocallyRupert_caseII_std (V : Finset ℝ³) (h : ℝ) (p q : �
     rw [hqp]; ext i; fin_cases i <;> simp [hf0, hf1, hf2, ey]
   by_cases hd2 : (∀ y ∈ V', y 2 = h → (∀ z ∈ V', z 2 = h → y 0 ≤ z 0) → y 1 < f q 1) ∨
       (∀ y ∈ V', y 2 = h → (∀ z ∈ V', z 2 = h → z 0 ≤ y 0) → y 1 < f q 1)
-  · apply isLocallyRupert_of_isLocallyRupert_image_rotation R hRSO V
+  · apply hasInwardMotion_of_hasInwardMotion_image_rotation R hRSO V
     have hconv' : ConvPos ((V'.filter fun y => y 2 = h).image proj_xy) := by
       rw [hfilt, Finset.image_image]
       have e : (proj_xy ∘ f) = (-LinearMap.id : ℝ² →ₗ[ℝ] ℝ²) ∘ proj_xy := by
         funext y; ext i; fin_cases i <;> simp [proj_xy, hf0, hf1]
       rw [e, ← Finset.image_image]
       exact hconv.image_linear _ (fun a b hab => by simpa using hab)
-    refine isLocallyRupert_caseII_view V' h (f q) (f p) hlam ?_ hconv' ?_ (mem_image_of_mem _ hq)
+    refine hasInwardMotion_caseII_view V' h (f q) (f p) hlam ?_ hconv' ?_ (mem_image_of_mem _ hq)
       (by rw [hf2, hqp]; simpa [ey] using hph) (mem_image_of_mem _ hp) hfp ?_ hd2
     · intro y hy; obtain ⟨z, hz, rfl⟩ := hmemV' y hy; rw [hf2]; exact hV z hz
     · rw [hfilt, card_image_of_injective _ hfinj]; exact hQ3
@@ -2103,7 +2103,7 @@ private theorem isLocallyRupert_caseII_std (V : Finset ℝ³) (h : ℝ) (p q : �
     obtain ⟨zA, hzA, rfl⟩ := hmemV' yA' hyA'
     obtain ⟨zB, hzB, rfl⟩ := hmemV' yB' hyB'
     rw [hf2] at hyA'h hyB'h
-    refine isLocallyRupert_caseII_fallback V h p q hlam hV hconv hQ5 hp hph hq hqp hrest
+    refine hasInwardMotion_caseII_fallback V h p q hlam hV hconv hQ5 hp hph hq hqp hrest
       ⟨yA, hyA, hyAh, hyAmin, hyA1⟩ ⟨zB, hzB, hyB'h, ?_, ?_⟩ ⟨yB, hyB, hyBh, hyBmax, hyB1⟩
       ⟨zA, hzA, hyA'h, ?_, ?_⟩
     · intro z hz hzh
@@ -2117,11 +2117,11 @@ private theorem isLocallyRupert_caseII_std (V : Finset ℝ³) (h : ℝ) (p q : �
 
 /-- **Case II**: the face `z = h` has five points, and `p ≠ q` at equal height
 are the only points below it. -/
-theorem isLocallyRupert_caseII (V : Finset ℝ³) (h : ℝ) (p q : ℝ³) (hV : ∀ y ∈ V, y 2 ≤ h)
+theorem hasInwardMotion_caseII (V : Finset ℝ³) (h : ℝ) (p q : ℝ³) (hV : ∀ y ∈ V, y 2 ≤ h)
     (hconv : ConvPos ((V.filter fun y => y 2 = h).image proj_xy))
     (hQ5 : (V.filter fun y => y 2 = h).card = 5)
     (hp : p ∈ V) (hph : p 2 < h) (hq : q ∈ V) (hpq : p ≠ q) (hz : p 2 = q 2)
-    (hrest : ∀ y ∈ V, y 2 < h → y = p ∨ y = q) : IsLocallyRupert V := by
+    (hrest : ∀ y ∈ V, y 2 < h → y = p ∨ y = q) : HasInwardMotion V := by
   classical
   set u := p - q with hu
   have hu2 : u 2 = 0 := by simp [hu, hz]
@@ -2187,7 +2187,7 @@ theorem isLocallyRupert_caseII (V : Finset ℝ³) (h : ℝ) (p q : ℝ³) (hV : 
       have e : (cc ^ 2 + ss ^ 2) * a 1 = (cc ^ 2 + ss ^ 2) * b 1 := by
         linear_combination -ss * h0 + cc * h1
       rwa [hcs, one_mul, one_mul] at e
-  apply isLocallyRupert_of_isLocallyRupert_image_rotation R hRSO V
+  apply hasInwardMotion_of_hasInwardMotion_image_rotation R hRSO V
   set V' := V.image f with hV'
   have hmemV' : ∀ y ∈ V', ∃ z ∈ V, f z = y := fun y hy => by
     obtain ⟨z, hz, rfl⟩ := mem_image.mp hy; exact ⟨z, hz, rfl⟩
@@ -2196,7 +2196,7 @@ theorem isLocallyRupert_caseII (V : Finset ℝ³) (h : ℝ) (p q : ℝ³) (hV : 
     constructor
     · rintro ⟨⟨z, hz, rfl⟩, hzh⟩; exact ⟨z, ⟨hz, by rwa [hf2] at hzh⟩, rfl⟩
     · rintro ⟨z, ⟨hz, hzh⟩, rfl⟩; exact ⟨⟨z, hz, rfl⟩, by rw [hf2]; exact hzh⟩
-  refine isLocallyRupert_caseII_std V' h (f p) (f q) hr0 ?_ ?_ ?_ (mem_image_of_mem _ hp)
+  refine hasInwardMotion_caseII_std V' h (f p) (f q) hr0 ?_ ?_ ?_ (mem_image_of_mem _ hp)
     (by rw [hf2]; exact hph) (mem_image_of_mem _ hq) hfu ?_
   · intro y hy; obtain ⟨z, hz, rfl⟩ := hmemV' y hy; rw [hf2]; exact hV z hz
   · rw [hfilt, Finset.image_image]
@@ -2212,10 +2212,10 @@ theorem isLocallyRupert_caseII (V : Finset ℝ³) (h : ℝ) (p q : ℝ³) (hV : 
 
 /-- **Theorem A for five face points, standard frame**: seven points, five of
 them on the face `z = h` in strictly convex position, the others below. -/
-private theorem isLocallyRupert_face5_std (V : Finset ℝ³) (h : ℝ) (hcard : V.card = 7)
+private theorem hasInwardMotion_face5_std (V : Finset ℝ³) (h : ℝ) (hcard : V.card = 7)
     (hV : ∀ y ∈ V, y 2 ≤ h)
     (hconv : ConvPos ((V.filter fun y => y 2 = h).image proj_xy))
-    (hQ5 : (V.filter fun y => y 2 = h).card = 5) : IsLocallyRupert V := by
+    (hQ5 : (V.filter fun y => y 2 = h).card = 5) : HasInwardMotion V := by
   classical
   have hsplit := card_filter_add_card_filter_not (s := V) (fun y : ℝ³ => y 2 = h)
   have hbelow2 : (V.filter fun y => ¬ y 2 = h).card = 2 := by omega
@@ -2232,9 +2232,9 @@ private theorem isLocallyRupert_face5_std (V : Finset ℝ³) (h : ℝ) (hcard : 
     rw [hpqe] at this; simpa using this
   have hQ3 : 2 < (V.filter fun y => y 2 = h).card := by omega
   rcases lt_trichotomy (p 2) (q 2) with hlt | heq | hgt
-  · exact isLocallyRupert_caseI V h p q hV hconv hQ3 hp hq hlt hqh hrest
-  · exact isLocallyRupert_caseII V h p q hV hconv hQ5 hp hph hq hpq heq hrest
-  · exact isLocallyRupert_caseI V h q p hV hconv hQ3 hq hp hgt hph
+  · exact hasInwardMotion_caseI V h p q hV hconv hQ3 hp hq hlt hqh hrest
+  · exact hasInwardMotion_caseII V h p q hV hconv hQ5 hp hph hq hpq heq hrest
+  · exact hasInwardMotion_caseI V h q p hV hconv hQ3 hq hp hgt hph
       (fun y hy hyh => (hrest y hy hyh).symm)
 
 /-- Points of a horizontal plane, none in the hull of the others, project to a
@@ -2279,10 +2279,10 @@ private theorem convPos_of_extreme_plane {P : Finset ℝ³} {h : ℝ} (hP : ∀ 
   rwa [hid] at hmem'
 
 /-- **Theorem A**: seven points with a solid hull,
-of which at least five, but not all, lie on a facet, are locally Rupert. -/
-theorem isLocallyRupert_of_card_seven_of_facet (V F : Finset ℝ³) (hcard : V.card = 7)
+of which at least five, but not all, lie on a facet, have an inward motion. -/
+theorem hasInwardMotion_of_card_seven_of_facet (V F : Finset ℝ³) (hcard : V.card = 7)
     (hint : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) (hFV : F ⊂ V) (hF : 5 ≤ F.card)
-    (hfacet : IsFacet V F) : IsLocallyRupert V := by
+    (hfacet : IsFacet V F) : HasInwardMotion V := by
   classical
   -- a point in the hull of the others: at most six vertices
   by_cases hext : ∃ x ∈ V, x ∈ convexHull ℝ ((V.erase x : Finset ℝ³) : Set ℝ³)
@@ -2293,7 +2293,7 @@ theorem isLocallyRupert_of_card_seven_of_facet (V F : Finset ℝ³) (hcard : V.c
       by_cases hyx : y = x
       · rw [hyx]; exact hxh
       · exact subset_convexHull ℝ _ (by simpa [hyx] using hy)
-    refine isLocallyRupert_of_convexHull_eq hhull (isLocallyRupert_of_card_le_six _ ?_ ?_)
+    refine hasInwardMotion_of_convexHull_eq hhull (hasInwardMotion_of_card_le_six _ ?_ ?_)
     · rw [card_erase_of_mem hx]; omega
     · rw [hhull]; exact hint
   push Not at hext
@@ -2319,7 +2319,7 @@ theorem isLocallyRupert_of_card_seven_of_facet (V F : Finset ℝ³) (hcard : V.c
   · have hVF : V.erase x0 = F := by
       apply (eq_of_subset_of_card_le (fun y hy => ?_) (by rw [card_erase_of_mem hx0V]; omega)).symm
       exact mem_erase.mpr ⟨fun e => hx0F (e ▸ hy), hFV.1 hy⟩
-    apply isLocallyRupert_of_pyramid V x0 hint
+    apply hasInwardMotion_of_pyramid V x0 hint
     rw [hVF]
     exact coplanar_of_plane hN0 hNF
   -- five on the facet: rotate its normal to `ez`
@@ -2332,7 +2332,7 @@ theorem isLocallyRupert_of_card_seven_of_facet (V F : Finset ℝ³) (hcard : V.c
     rw [hRN, real_inner_smul_left, real_inner_comm, inner_ez] at this
     rw [← this, hg]; field_simp
   set h := -f 0 / r with hh
-  apply isLocallyRupert_of_isLocallyRupert_image_rotation R hRSO V
+  apply hasInwardMotion_of_hasInwardMotion_image_rotation R hRSO V
   set V' := V.image g with hV'
   have hfilt : V'.filter (fun y => y 2 = h) = F.image g := by
     ext y; simp only [hV', mem_filter, mem_image]
@@ -2347,7 +2347,7 @@ theorem isLocallyRupert_of_card_seven_of_facet (V F : Finset ℝ³) (hcard : V.c
       linarith
     · rintro ⟨x, hx, rfl⟩
       exact ⟨⟨x, hFV.1 hx, rfl⟩, by rw [hz, hNF x hx]⟩
-  refine isLocallyRupert_face5_std V' h ?_ ?_ ?_ ?_
+  refine hasInwardMotion_face5_std V' h ?_ ?_ ?_ ?_
   · rw [hV', card_image_of_injective _ hginj, hcard]
   · intro y hy
     obtain ⟨x, hx, rfl⟩ := mem_image.mp hy
@@ -2377,8 +2377,8 @@ theorem isLocallyRupert_of_card_seven_of_facet (V F : Finset ℝ³) (hcard : V.c
   · rw [hfilt, card_image_of_injective _ hginj, hF5]
 
 /-- **Non-vacuity of Theorem A**: a pentagon in `z = 0` and two points below
-satisfy the hypotheses of `isLocallyRupert_of_card_seven_of_facet`. -/
-example : IsLocallyRupert ({!₂[2, 0, 0], !₂[1, 2, 0], !₂[-1, 2, 0], !₂[-2, 0, 0], !₂[0, -2, 0],
+satisfy the hypotheses of `hasInwardMotion_of_card_seven_of_facet`. -/
+example : HasInwardMotion ({!₂[2, 0, 0], !₂[1, 2, 0], !₂[-1, 2, 0], !₂[-2, 0, 0], !₂[0, -2, 0],
     !₂[0, 0, -1], !₂[1, 0, -2]} : Finset ℝ³) := by
   have hnd : [!₂[2, 0, 0], !₂[1, 2, 0], !₂[-1, 2, 0], !₂[-2, 0, 0], !₂[0, -2, 0],
       !₂[0, 0, -1], (!₂[1, 0, -2] : ℝ³)].Nodup := by
@@ -2390,7 +2390,7 @@ example : IsLocallyRupert ({!₂[2, 0, 0], !₂[1, 2, 0], !₂[-1, 2, 0], !₂[-
   have hF : ({!₂[2, 0, 0], !₂[1, 2, 0], !₂[-1, 2, 0], !₂[-2, 0, 0], !₂[0, -2, 0]} : Finset ℝ³) =
       [!₂[2, 0, 0], !₂[1, 2, 0], !₂[-1, 2, 0], !₂[-2, 0, 0], (!₂[0, -2, 0] : ℝ³)].toFinset := by
     simp
-  apply isLocallyRupert_of_card_seven_of_facet _
+  apply hasInwardMotion_of_card_seven_of_facet _
     {!₂[2, 0, 0], !₂[1, 2, 0], !₂[-1, 2, 0], !₂[-2, 0, 0], !₂[0, -2, 0]}
   · rw [hV, List.toFinset_card_of_nodup hnd]; rfl
   · -- a non-degenerate tetrahedron inside

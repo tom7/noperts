@@ -28,6 +28,6 @@ theorem closedCellQ4 : ClosedCellQ4 := by
   have hg' : Minimality.H21.CellLe F U Dn g' := ⟨hg'U, hg'Dn⟩
   have hd : diagPairs4 = Minimality.RimCell.diagPairs := rfl
   rw [hd] at hneg hpos
-  exact (Minimality.H21.isLocallyRupert_of_closedCell_q4 F hx hc hcyc ha hg hg' hneg hpos).isRupert
+  exact (Minimality.H21.hasInwardMotion_of_closedCell_q4 F hx hc hcyc ha hg hg' hneg hpos).isRupert
 
 end MinimalityExtra

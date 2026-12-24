@@ -87,7 +87,7 @@ structure WallHAN (N : NF29 x) : Prop where
   ha : -N.a0 * (1 - N.h2) ≤ -N.a2 * (1 - N.h0) → N.h0 < N.h2 → N.h0 < -N.a0
 
 /-- The edge cell `E02a`: the facet 346 at `x0` is not below its value at `x2`. -/
-theorem y2_le (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N) (hk : N.h0 < N.h2) :
+theorem y2_le (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (hk : N.h0 < N.h2) :
     N.t * (1 + -N.a2 - N.h2) - (N.s - 1) * -N.b2 ≤ N.t * -N.a0 + (N.s - 1) * N.b0 - N.t * N.h0 + N.t := by
   by_contra hY
   push Not at hY
@@ -95,7 +95,7 @@ theorem y2_le (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomai
   · rw [facing_eq, slk_1456, slk_1456]; exact mul_pos (stageG_D2pos N) (by simp; linarith)
   · rw [facing_eq, slk_346, slk_346]; exact mul_pos (stageG_D2pos N) (by simp; linarith)
 
-theorem wallHA_of (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N) (ht1 : N.t < 1)
+theorem wallHA_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (ht1 : N.t < 1)
     (hg : N.a2 + N.h2 ≤ 1) (hP : P1456N N) (hMH : ChamberMH.WallMHN N) : WallHAN N := by
   have h1 := Minimality.SlabH0.h0_le_one N hN hD
   have H := cvx_of N hD.ha2 hD.hb0
@@ -150,7 +150,7 @@ theorem wallHA_of (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGD
         have := mul_nonneg (show (0 : ℝ) ≤ N.s + N.t - 1 by linarith [H.hst]) (sub_nonneg.2 h')
         linear_combination this - N.s * hgz
       exact nonneg_of_mul_nonneg_right j hs1
-  refine hN.2 (Minimality.Gen.lexAny_isLocallyRupert (s0x_fac29 N.facets) N.inj ?_)
+  refine hN.2 (Minimality.Gen.lexAny_hasInwardMotion (s0x_fac29 N.facets) N.inj ?_)
   rcases hD.hOB.1.lt_or_eq with hUB | hUB
   · exact TiePar.par_lex N hD.hb0 H.hst hs hkh hX hV' hgz hbt hbe hUB
   · exact TiePar.par_closed N hD.hb0 H.hst hs ht1 hkh hX hV' hgz hbe hUB hD.hOB

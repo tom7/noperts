@@ -90,7 +90,7 @@ theorem sign_tr {a b c d : ℝ} (h : a * b = c * d) (hb : b < 0) (hc : 0 < c) :
 /-- **CSL at a `G`-orthogonal degree-3 corner `v`, over any facet list.**  `J, M, K` the corner neighbours (pairwise
 orthogonal edges), `tg` the triangular facet `v J M`, `te` a facet through `v, M, K` missing `J`, `tf` a facet
 through `v, J, K` missing `M`.  Every vertex off `te` other than `J` is strictly short of `J` along `v → J`, and some
-vertex `q` is beyond `M` along `v → M`: the polytope is locally Rupert. -/
+vertex `q` is beyond `M` along `v → M`: the polytope has an inward motion. -/
 theorem csl_corner (F : S0xFac m S x) (hx : Function.Injective x) (v J M K : Fin n) (tg te tf : Fin m)
     (hJv : J ≠ v) (hMv : M ≠ v) (hKv : K ≠ v)
     (hJM : ⟪x J - x v, x M - x v⟫ = 0) (hJK : ⟪x J - x v, x K - x v⟫ = 0)
@@ -100,7 +100,7 @@ theorem csl_corner (F : S0xFac m S x) (hx : Function.Injective x) (v J M K : Fin
     (htf : J ∈ S tf ∧ K ∈ S tf ∧ v ∈ S tf ∧ M ∉ S tf)
     (hNj : ∀ i : Fin n, i ∉ S te → i ≠ J → ⟪x i - x J, x J - x v⟫ < 0)
     (q : Fin n) (hOm : 0 < ⟪x q - x M, x M - x v⟫) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   obtain ⟨heN, hepar⟩ := edge_par F hx v J M K te hMv hKv hJK hJM hMK hte.1 hte.2.1 hte.2.2.1 hte.2.2.2
   have hMJ : ⟪x M - x v, x J - x v⟫ = 0 := by rw [real_inner_comm]; exact hJM
   obtain ⟨hfN, hfpar⟩ := edge_par F hx v M J K tf hJv hKv hMK hMJ hJK htf.1 htf.2.1 htf.2.2.1 htf.2.2.2
