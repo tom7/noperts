@@ -40,6 +40,7 @@ public import MinimalityExtra.PictureSymmetric
 public import MinimalityExtra.LimitRows
 public import MinimalityExtra.LocallyRupert
 public import MinimalityExtra.SymmetryLimit
+public import MinimalityExtra.RobustCriterion
 public import MinimalityExtra.SeptopertsNeedSymmetry
 public import MinimalityExtra.Stieltjes
 public import MinimalityExtra.QuadEdge
@@ -360,3 +361,13 @@ info: 'MinimalityExtra.septopertClassicNeedsItsSymmetry' depends on axioms: [pro
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.septopertClassicNeedsItsSymmetry
+/--
+info: 'MinimalityExtra.rigidNopertIsRobust' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.rigidNopertIsRobust
+/--
+info: 'MinimalityExtra.centralRigidNopertIsRobust' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.centralRigidNopertIsRobust

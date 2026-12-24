@@ -1934,6 +1934,47 @@ def RobustOddNopertHasNoSymmetry : Prop :=
     (∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin n → ℝ³, (∀ i, ‖w i - v i‖ < ε) → ¬ IsRupert (Finset.univ.image w)) →
     ∀ g : ℝ³ →ᵃⁱ[ℝ] ℝ³, Set.MapsTo g (Set.range v) (Set.range v) → g = AffineIsometry.id
 
+/-- **Rigid to first order at every view.** Start from two coincident copies seen along `u` and move one
+of them with the velocity field `x ↦ ω × x + τ`, `ω ≠ 0`. Then in some screen direction `m` (a direction
+orthogonal to `u`) every vertex that is extreme in the direction `m` moves strictly outward. At a
+special view several vertices can be extreme over one corner of the shadow, and all of them have to move
+outward. -/
+def RigidToFirstOrder {n : ℕ} (v : Fin n → ℝ³) : Prop :=
+  ∀ u ω τ : ℝ³, u ≠ 0 → ω ≠ 0 → ∃ m : ℝ³, ⟪m, u⟫ = 0 ∧
+    ∀ i, (∀ j, ⟪m, v j⟫ ≤ ⟪m, v i⟫) → 0 < ⟪m, cross ω (v i) + τ⟫
+
+/-- The shadow of the copy turned by `Ri` and shifted by `o` lies in the closed shadow of the copy turned
+by `Ro`. Unlike in a Rupert passage, the two outlines may touch. -/
+def ShadowFits {n : ℕ} (v : Fin n → ℝ³) (Ri : Matrix (Fin 3) (Fin 3) ℝ) (o : EuclideanSpace ℝ (Fin 2))
+    (Ro : Matrix (Fin 3) (Fin 3) ℝ) : Prop :=
+  ∀ i, o + proj_xy (Ri.toEuclideanLin (v i)) ∈
+    convexHull ℝ (Set.range fun j => proj_xy (Ro.toEuclideanLin (v j)))
+
+/-- **A criterion for robust Noperts.** Suppose that the points `v` are rigid to first order at every
+view, and that no shadow fits into a shadow, even with contact, except when the two copies have the same
+orientation. Then all point families close to `v` are Noperts. Both conditions are pointwise: compactness
+gives the uniform bounds.
+
+No solid is known that satisfies the hypotheses, and it is open whether a robust Nopert exists. The
+hypotheses exclude every symmetry (`MinimalityExtra.eq_id_of_rigid`). For solids with a central symmetry
+see `CentralRigidNopertIsRobust`. -/
+def RigidNopertIsRobust : Prop :=
+  ∀ (n : ℕ) (v : Fin n → ℝ³), RigidToFirstOrder v →
+    (∀ Ri ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ, ∀ Ro ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,
+      ∀ o, ShadowFits v Ri o Ro → Ri = Ro) →
+    ∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin n → ℝ³, (∀ i, ‖w i - v i‖ < ε) → ¬ IsRupert (Finset.univ.image w)
+
+/-- **The criterion for centrally symmetric solids.** If `v` is symmetric about the point `c`, each
+shadow also fits onto itself after a half-turn about the viewing direction. If this and the same
+orientation are the only ways to fit a shadow into a shadow, and `v` is rigid to first order at every
+view, then all point families close to `v` are Noperts, whether they are symmetric or not. No solid is
+known that satisfies the hypotheses. -/
+def CentralRigidNopertIsRobust : Prop :=
+  ∀ (n : ℕ) (v : Fin n → ℝ³) (c : ℝ³), (∀ i, ∃ j, v j = (2 : ℝ) • c - v i) → RigidToFirstOrder v →
+    (∀ Ri ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ, ∀ Ro ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,
+      ∀ o, ShadowFits v Ri o Ro → Ri = Ro ∨ Ri = !![-1, 0, 0; 0, -1, 0; 0, 0, 1] * Ro) →
+    ∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin n → ℝ³, (∀ i, ‖w i - v i‖ < ε) → ¬ IsRupert (Finset.univ.image w)
+
 /-- **The Septopert is a limit of Rupert shapes.** The points are the vertices of the Septopert with
 integer coordinates. The symmetry is the cyclic permutation of the coordinates. -/
 def SeptopertIsLimitOfRupert : Prop :=
