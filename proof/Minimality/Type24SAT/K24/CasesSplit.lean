@@ -16,7 +16,7 @@ public import MathlibSubset
 The quad facet `D = {0, 3, 4, 5}` (cyclic order `0 4 3 5`) has the opposite side pairs `x0 - x4`, `x3 - x5` and `x0 - x5`,
 `x3 - x4`.  The atoms `KD0435 = kv 3 3 16` and `KD0534 = kv 3 4 15` are `det3 (x0 - x4) (x3 - x5) (N_D)` and
 `det3 (x0 - x5) (x3 - x4) (N_D)`, `N_D = F.N 3` the normal of `D`; both vanish exactly when `D` is a parallelogram (`ParD`).
-`ParStr` is the hypothesis of `Par.isLocallyRupert_par`: `ParD`, and `E ∥ G` (`E:23 = 0`) or `C ∥ I` (`C:36 = 0`).  Its negation is
+`ParStr` is the hypothesis of `Par.hasInwardMotion_par`: `ParD`, and `E ∥ G` (`E:23 = 0`) or `C ∥ I` (`C:36 = 0`).  Its negation is
 the pair of clauses `clauseStrE`, `clauseStrC`.
 -/
 
@@ -71,7 +71,7 @@ open V W in
 def clauseNotP : List LitW :=
   [(true, base (kv 3 3 16)), (true, base (ng (kv 3 3 16))), (true, base (kv 3 4 15)), (true, base (ng (kv 3 4 15)))]
 
-/-- The parallel stratum closed by `Par.isLocallyRupert_par`: `D` a parallelogram, and `E:23 = 0` or `C:36 = 0`. -/
+/-- The parallel stratum closed by `Par.hasInwardMotion_par`: `D` a parallelogram, and `E:23 = 0` or `C:36 = 0`. -/
 def ParStr (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
   ParD x F ∧ (⟪F.N 4, x 2 - x 3⟫ = 0 ∨ ⟪F.N 2, x 3 - x 6⟫ = 0)
 

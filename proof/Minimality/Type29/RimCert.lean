@@ -73,7 +73,7 @@ lemma le_of_pert (A B : ℝ) (h : ∀ ε : ℝ, 0 < ε → A + ε * B ≤ 0) : A
     mul_le_mul_of_nonneg_left (neg_abs_le B) hε.le
   nlinarith [abs_nonneg B]
 
-private theorem strict0 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
+private theorem strict0 (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
     (L : Lt N a b h c e k s t) {v : Fin 3 → ℝ} (hv : ConeS (rimSgn 0) a b h c e k s t v) :
     ⟪x 1, Y N (v 0) (v 1) (v 2)⟫ ≤ ⟪x 0, Y N (v 0) (v 1) (v 2)⟫ ∧
     ⟪x 1, Y N (v 0) (v 1) (v 2)⟫ ≤ ⟪x 4, Y N (v 0) (v 1) (v 2)⟫ ∧
@@ -93,7 +93,7 @@ private theorem strict0 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hb0 : 
     (Up_of_p L (Or.inl f3)) (Dn_of_p L (Or.inl f4)) (Dn_of_p L (Or.inl f6)) (Up_of_p L (Or.inl f7))
     (Up_of_p L (Or.inl f8))
 
-private theorem strict1 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha2 : N.a2 < 0) {a b h c e k s t : ℝ}
+private theorem strict1 (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (ha2 : N.a2 < 0) {a b h c e k s t : ℝ}
     (L : Lt N a b h c e k s t) {v : Fin 3 → ℝ} (hv : ConeS (rimSgn 1) a b h c e k s t v) :
     ⟪x 2, Y N (v 0) (v 1) (v 2)⟫ ≤ ⟪x 1, Y N (v 0) (v 1) (v 2)⟫ ∧
     ⟪x 2, Y N (v 0) (v 1) (v 2)⟫ ≤ ⟪x 3, Y N (v 0) (v 1) (v 2)⟫ ∧
@@ -113,7 +113,7 @@ private theorem strict1 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha2 : 
     (Dn_of_p L (Or.inl f3)) (Up_of_p L (Or.inl f4)) (Up_of_p L (Or.inl f6)) (Up_of_p L (Or.inl f7))
     (Up_of_p L (Or.inl f8))
 
-private theorem strict2 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) {a b h c e k s t : ℝ}
+private theorem strict2 (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) {a b h c e k s t : ℝ}
     (L : Lt N a b h c e k s t) {v : Fin 3 → ℝ} (hv : ConeS (rimSgn 2) a b h c e k s t v) :
     ⟪x 1, Y N (v 0) (v 1) (v 2)⟫ ≤ ⟪x 4, Y N (v 0) (v 1) (v 2)⟫ ∧
     ⟪x 1, Y N (v 0) (v 1) (v 2)⟫ ≤ ⟪x 5, Y N (v 0) (v 1) (v 2)⟫ ∧
@@ -133,7 +133,7 @@ private theorem strict2 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) {a b h 
     (Dn_of_p L (Or.inl f3)) (Dn_of_p L (Or.inl f4)) (Dn_of_p L (Or.inl f6)) (Up_of_p L (Or.inl f7))
     (Up_of_p L (Or.inl f8))
 
-theorem strict_rows (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
+theorem strict_rows (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) (m : Fin 3) {v : Fin 3 → ℝ}
     (hv : ConeS (rimSgn m) a b h c e k s t v) (i : Fin 4) :
     ⟪x (rimPair m i).1, Y N (v 0) (v 1) (v 2)⟫ ≤ ⟪x (rimPair m i).2, Y N (v 0) (v 1) (v 2)⟫ := by
@@ -158,7 +158,7 @@ lemma Y_lin (N : NF29 x) (v I : Fin 3 → ℝ) (ε : ℝ) (p : Fin 7) :
       ⟪x p, Y N (v 0) (v 1) (v 2)⟫ + ε * ⟪x p, Y N (I 0) (I 1) (I 2)⟫ := by
   simp only [Y, inner_neg_right, inner_add_right, real_inner_smul_right]; ring
 
-theorem weak_rows (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
+theorem weak_rows (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) (m : Fin 3) {v I : Fin 3 → ℝ}
     (hI : ConeS (rimSgn m) a b h c e k s t I) (hv : ConeW (rimSgn m) a b h c e k s t v) (i : Fin 4) :
     ⟪x (rimPair m i).1, Y N (v 0) (v 1) (v 2)⟫ ≤ ⟪x (rimPair m i).2, Y N (v 0) (v 1) (v 2)⟫ := by

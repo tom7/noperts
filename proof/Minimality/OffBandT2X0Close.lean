@@ -211,7 +211,7 @@ theorem x0_close_all (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ)
     (hg' : gdet (x ∘ pi24) < 0) (hst : sigma542 F ≤ tau542 F) (hσ : sigma542 F = 0)
     (hτ0 : OffBandT2Wire.tauB (frameY x 1 0 2 6) s t = 0) (hn : ¬ T24.Q45HalfPred F)
     (hpa : frameY x 1 0 2 6 3 0 ≠ frameY x 1 0 2 6 4 0)
-    (hNR : ¬ IsLocallyRupert (univ.image x)) : False := by
+    (hNR : ¬ HasInwardMotion (univ.image x)) : False := by
   have hP := x0Pins_of_rows hdom hT hL hLD hg' hst hσ hτ0 hpa hNR
   rcases offBand4 hdom hT hL hLD hg' with hR | ⟨h02, -, -, h06⟩
   · exact hNR hR
@@ -228,7 +228,7 @@ theorem x0_close_all (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ)
     · exact (nz_pos hl0 hl1 he (Or.inr h)).le
   · rcases t2_rows hdom hT hL hLD hg' with hR | ⟨-, -, ⟨hR1, -, -, -⟩⟩
     · exact hNR hR
-    exact hNR (T24.EM.isLocallyRupert_of_lexAny F (e06_close hdom hT hg' hσ hτ0 hP hn hl1 hR1 h06))
+    exact hNR (T24.EM.hasInwardMotion_of_lexAny F (e06_close hdom hT hg' hσ hτ0 hP hn hl1 hR1 h06))
 
 end Bridge
 

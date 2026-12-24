@@ -34,7 +34,7 @@ inner product of `ℝ³`, i.e. at `K`'s own metric).
   (`planarQuad_fails4`); so with distinct depths the cycle is unimodal at every view
   (`planarQuad_unimodal`), and any crossing test with this rim certifies `K`
   (`isRupert_planarQuad`, through the 4-corner wrapper `isRupert_quadView`).
-* **Proposition 8.8 for two faces without a common vertex.**  `isLocallyRupert_of_chords`
+* **Proposition 8.8 for two faces without a common vertex.**  `hasInwardMotion_of_chords`
   needs no face structure; the determinant form is `isRupert_disjointFaces`.
 
 `Fails4` is the closed failure condition of a 4-corner rim (two interleaved pairs weakly

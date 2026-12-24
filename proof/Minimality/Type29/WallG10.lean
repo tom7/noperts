@@ -28,7 +28,7 @@ open Minimality.H29.WallG10
 
 set_option maxHeartbeats 1600000 in
 /-- For `k < 1` the parameters of the normal form satisfy the hypotheses of the region `10 ≤ g`. -/
-theorem parHyp_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsLocalNopert (univ.image x))
+theorem parHyp_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x))
     (hD : StageGDomain N) (ht : N.t < 1)
     (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) (hGN : WallA185.WallGNN N)
     (hOS : OrdStrict.WallOrdSN N) (hK2S : Consolidate.WallK2SNT N) (hM : WallM.WallMN1T N)
@@ -89,7 +89,7 @@ theorem parHyp_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsLocalNopert (univ.
      fld_hDG N hB hha hck hQ hτ, fld_hW18 N hB hk hha hck hCR⟩
 
 /-- **On the main side with `k < 1`, `g < 10`.** Otherwise the solid is a needle, and it has an inward motion. -/
-theorem wallG10_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsLocalNopert (univ.image x))
+theorem wallG10_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x))
     (hD : StageGDomain N) (ht : N.t < 1)
     (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) (hGN : WallA185.WallGNN N)
     (hOS : OrdStrict.WallOrdSN N) (hK2S : Consolidate.WallK2SNT N)
@@ -119,6 +119,6 @@ theorem wallG10_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsLocalNopert (univ
     NeedleMotion.needleRows_of_core N hCR hs1 hq hJ hm1ne hha (by linarith only [hz, hk, h1, hhk, H.hh]) hhk h1 H.he
       (hK2S hs1 hq hJ hm1ne).1 (hδ_of hs1 hq hJ hm1ne) (by linarith only [hgn1, H.ht]) ht
       (WallGN.CP_nonpos N hN hD.hOB LtN H hs1 hhk hha hHM hordS) hD.hOB.2.2
-  exact hN.2 (NeedleMotion.g10_needle_motion hR (hHyp hs1 hq hJ hm1ne hk) hz (hE01 hs1 hq)).isLocallyRupert
+  exact hN.2 (NeedleMotion.g10_needle_motion hR (hHyp hs1 hq hJ hm1ne hk) hz (hE01 hs1 hq))
 
 end Minimality.H29.WallG10T

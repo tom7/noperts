@@ -205,9 +205,9 @@ theorem hWDG_of {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (L :
   rwa [e] at h
 
 /-- **Class A closer** at the edge view `u = x3 - x6` (rim `0 1 2 3 4`, instances `TailK1cClose.mkJ 3 2`, `TailK1cClose.mkJ 4 2`). -/
-theorem isLocallyRupert_tailA {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
+theorem hasInwardMotion_tailA {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (C : TailCtx x F s t) (hA : ClassA x F) (L : ClassALits (Yf x)) :
-    IsLocallyRupert (Finset.univ.image x) := by
+    HasInwardMotion (Finset.univ.image x) := by
   have hE := frameE_det_ne_of_fac F
   have H : Facts (Yf x) s t := C.facts
   have hx := EdgeViewLink.inj_of_fac24 F
@@ -227,10 +227,10 @@ theorem isLocallyRupert_tailA {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s 
   by_contra hnot
   obtain ⟨E, hEp, hG, hnotE⟩ : ∃ E : Matrix (Fin 3) (Fin 3) ℝ, 0 < E.det ∧
       Eᵀ * E = (frameE x 1 0 2 6)ᵀ * frameE x 1 0 2 6 ∧
-      ¬ IsLocallyRupert ((Finset.univ.image (Yf x)).image (emb E)) := by
+      ¬ HasInwardMotion ((Finset.univ.image (Yf x)).image (emb E)) := by
     by_contra hcon
     push Not at hcon
-    exact hnot (isLocallyRupert_of_frame x 1 0 2 6 hE hcon)
+    exact hnot (hasInwardMotion_of_frame x 1 0 2 6 hE hcon)
   have rK := k02_gen_of_not_rupert H L.hDel hWDG hW L.h4 L.h5 L.hc E hEp hnotE
   have rP := Minimality.LamZeroRows.pstar36_ge_of_not_rupert H hW C.hq1 L.hXi L.hLam L.hOm1 E hEp hnotE
   have r5 := Minimality.TailRowsC.row5A_x01_of_not_rupert H hr1 hd5 L.hN E hEp hnotE

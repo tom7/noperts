@@ -8,13 +8,13 @@ public import Minimality.GenericLeaves
 /-!
 # Lemma Q4 on a closed cell gives a lex cell
 
-`H21.isLocallyRupert_of_closedCell_q4` (RimCellClosed.lean) finds a view in the OPEN cell where the 4-rim is robustly
-unimodal and concludes `IsRupert` through `isLocallyRupert_of_closedCell`.  That view is itself a lex cell (`d1 = d2 = 0`),
-so the same hypotheses give `Gen.LexAny F`.  Consequence: every leaf built on `isLocallyRupert_of_closedCell_q4` (the Q45
+`H21.hasInwardMotion_of_closedCell_q4` (RimCellClosed.lean) finds a view in the OPEN cell where the 4-rim is robustly
+unimodal and concludes `IsRupert` through `hasInwardMotion_of_closedCell`.  That view is itself a lex cell (`d1 = d2 = 0`),
+so the same hypotheses give `Gen.LexAny F`.  Consequence: every leaf built on `hasInwardMotion_of_closedCell_q4` (the Q45
 corner cells `q45_B1_cell` .. `q45_C2_cell`, BandTwo, Cell0234, OrthoView2, ...) is excluded by `¬ LexAny`, i.e. by
 `HoleLeaf`.
 
-`exists_mixed_cellAt` is the mixed-view step of `isLocallyRupert_of_closedCell_q4`.
+`exists_mixed_cellAt` is the mixed-view step of `hasInwardMotion_of_closedCell_q4`.
 -/
 
 set_option autoImplicit false
@@ -43,7 +43,7 @@ theorem lexAny_of_cellAt_robUni {k : ℕ} [NeZero k] (hk : 4 ≤ k) (F : S0xFac 
   exact this ⟨not_lt.mp hn.1.1, not_lt.mp hn.2.1.1, not_lt.mp hn.2.2.1.1, not_lt.mp hn.2.2.2.1⟩
 
 open Minimality.RimCell in
-/-- **Lemma Q4 on a closed cell, lex form**: the hypotheses of `isLocallyRupert_of_closedCell_q4` give `Gen.LexAny F`. -/
+/-- **Lemma Q4 on a closed cell, lex form**: the hypotheses of `hasInwardMotion_of_closedCell_q4` give `Gen.LexAny F`. -/
 theorem lexAny_of_closedCell_q4 (F : S0xFac m S x) (hx : Function.Injective x)
     {c : ZMod 4 → Fin n} (hc : Function.Injective c) {U Dn : Finset (Fin m)}
     (hcyc : S0xCycUD S c U Dn) {a g g' : ℝ³} (ha : CellAt F U Dn a)

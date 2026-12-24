@@ -13,7 +13,7 @@ The sector criterion in lexicographic form (`LexCell`): at a base view `u₀` an
 points whose first-order tilt tests (`TiltSign`) all pass and whose lexicographic depths `(⟪x i, u₀⟫, ⟪x i,
 v⟫)` are
 distinct with one peak.  It needs no hypothesis at `u₀` about horizontal double normals, and ties of the depths at
-`u₀` are broken by the tilt.  `isLocallyRupert_of_lexCell`: a lex cell makes the solid Rupert.
+`u₀` are broken by the tilt.  `hasInwardMotion_of_lexCell`: a lex cell makes the solid Rupert.
 -/
 
 open scoped RealInnerProductSpace Topology
@@ -115,10 +115,10 @@ private theorem LexQ_unimodal {k : ℕ} [NeZero k] (z w : ZMod k → ℝ) (hU : 
   ext i
   simp only [Finset.mem_filter, Finset.mem_univ, true_and, key]
 
-theorem isLocallyRupert_of_lexCell (V : Finset ℝ³) (u₀ v : ℝ³) (hu₀ : u₀ ≠ 0) {k : ℕ} [NeZero k]
-    (x : ZMod k → ℝ³) (h : LexCell V u₀ v x) : IsLocallyRupert V := by
+theorem hasInwardMotion_of_lexCell (V : Finset ℝ³) (u₀ v : ℝ³) (hu₀ : u₀ ≠ 0) {k : ℕ} [NeZero k]
+    (x : ZMod k → ℝ³) (h : LexCell V u₀ v x) : HasInwardMotion V := by
   obtain ⟨hk, hxV, hcyc, hrest, hU⟩ := h
-  refine isLocallyRupert_of_tilted_unimodal' V u₀ v hu₀ hk x hxV hcyc hrest
+  refine hasInwardMotion_of_tilted_unimodal' V u₀ v hu₀ hk x hxV hcyc hrest
     (LexQ (fun i => ⟪x i, u₀⟫) (fun i => ⟪x i, v⟫)) (LexQ_open _ _)
     (fun z' c hc hz => LexQ_scale _ _ z' c hc hz) ?_
     (fun z' hinj hQ => LexQ_unimodal _ _ hU z' hinj hQ)
@@ -138,8 +138,8 @@ theorem isLocallyRupert_of_lexCell (V : Finset ℝ³) (u₀ v : ℝ³) (hu₀ : 
     · exact (this i j hij).mono fun _ h _ => h
     · exact Eventually.of_forall fun _ h => absurd h hij
 
-theorem isLocallyRupert_of_hasLexCell (V : Finset ℝ³) (h : HasLexCell V) : IsLocallyRupert V := by
+theorem hasInwardMotion_of_hasLexCell (V : Finset ℝ³) (h : HasLexCell V) : HasInwardMotion V := by
   obtain ⟨u₀, hu₀, k, hk, x, v, hc⟩ := h
-  exact isLocallyRupert_of_lexCell V u₀ v hu₀ x hc
+  exact hasInwardMotion_of_lexCell V u₀ v hu₀ x hc
 
 end Minimality

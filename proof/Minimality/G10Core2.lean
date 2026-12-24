@@ -69,11 +69,11 @@ private theorem zt_le_of_zlw2_lt {ε t : ℝ} {i j : Fin 7} (h : zlw2 x ε t i <
 
 /-- Rim bridge `0-5-3-6` at `w7(t)`, `0 < t <= min(t4, t6)`: facets `025`, `235`, `046` that are edge-on are
 tilted by level 1 (`eps < 0`), `236` by level 2.  Hypotheses: `N3 > 0` and `z0 < z5` at `t`; conclusion
-locally Rupert unless the weak pattern II (`z3 <= z5` and `z3 <= z6`). -/
-theorem isLocallyRupert_rim0536_w7 (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) {ε t : ℝ} (hε : ε < 0)
+an inward motion unless the weak pattern II (`z3 <= z5` and `z3 <= z6`). -/
+theorem hasInwardMotion_rim0536_w7 (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) {ε t : ℝ} (hε : ε < 0)
     (ht0 : 0 < t) (ht4 : t ≤ t4 x) (ht6 : t ≤ t6 x) (hN3 : 0 < ⟪F.N 3, w7 x t⟫)
     (h05 : zt x t 0 < zt x t 5) (hII : ¬ (zt x t 3 ≤ zt x t 5 ∧ zt x t 3 ≤ zt x t 6)) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   have ht2 : t ≤ t2 x := le_trans ht4 (t4_le_t2 hC)
   have ht8 : t < t8 x := lt_of_le_of_lt ht6 (t6_lt_t8 F)
   have hN8 : 0 < ⟪F.N 8, w7 x t⟫ := w7_f8_pos F ht8

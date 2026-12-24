@@ -25,8 +25,8 @@ view on the face circle of 0345, rim 6 4 5 2, chord 4 → 5, middles 0, 3) use t
 * `q45_*_j0`: the four leaves without `hS3`, `hS4`, concluding `J0Chord` and `J0Extra` (the facet signs
   `J0Signs`, strictly unimodal rim depths, middle `0` below `max z4 z5` and `3` above `min z4 z5`, used by the tilt
   of Q45J0Tilt.lean) (the proofs are those of Q45J0.lean up to the far-vertex goals);
-* `isLocallyRupert_of_j0Chord`: `J0Chord` and `J0PairOff` (the far pair 2, 6 off the chord 4 5 in the segment sense of
-  `noPersistHDN_of_farPair_offChord`) give locally Rupert, with no tie hypothesis: on S3 (edge 26 parallel to 0345) the far
+* `hasInwardMotion_of_j0Chord`: `J0Chord` and `J0PairOff` (the far pair 2, 6 off the chord 4 5 in the segment sense of
+  `noPersistHDN_of_farPair_offChord`) give an inward motion, with no tie hypothesis: on S3 (edge 26 parallel to 0345) the far
   feature is the edge 26, elsewhere the farther vertex.
 -/
 
@@ -411,12 +411,12 @@ def J0PairOff {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   0 < ⟪F.N 3, cross (x 5 - x 4) (x 6 - x 4)⟫ * ⟪F.N 3, cross (x 5 - x 4) (x 2 - x 4)⟫ ∨
     0 < ⟪F.N 3, cross (x 2 - x 6) (x 4 - x 6)⟫ * ⟪F.N 3, cross (x 2 - x 6) (x 5 - x 6)⟫
 
-/-- **The J0 chord with a far pair.**  The J0 chord data and the far pair `6`, `2` off the chord give locally Rupert, with
-no hypothesis on `f3(x2)` vs `f3(x6)` (`isLocallyRupert_faceChord_fac_pair`, far pair = rim positions `0`, `3`). -/
-theorem isLocallyRupert_of_j0Chord {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {u : ℝ³} {ρ : ℝ} (h : J0Chord F u ρ)
-    (hoff : J0PairOff F) : IsLocallyRupert (univ.image x) := by
+/-- **The J0 chord with a far pair.**  The J0 chord data and the far pair `6`, `2` off the chord give an inward motion, with
+no hypothesis on `f3(x2)` vs `f3(x6)` (`hasInwardMotion_faceChord_fac_pair`, far pair = rim positions `0`, `3`). -/
+theorem hasInwardMotion_of_j0Chord {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {u : ℝ³} {ρ : ℝ} (h : J0Chord F u ρ)
+    (hoff : J0PairOff F) : HasInwardMotion (univ.image x) := by
   obtain ⟨hnu, hρ, hcyc, hin, hmid, hinj, hz⟩ := h
-  exact isLocallyRupert_faceChord_fac_pair F 3 hnu (k := 4) (by decide) (quad 6 4 5 2) (a := 1) (by decide) (by decide)
+  exact hasInwardMotion_faceChord_fac_pair F 3 hnu (k := 4) (by decide) (quad 6 4 5 2) (a := 1) (by decide) (by decide)
     hρ hcyc hin hmid hinj hz (w := 0) (w' := 3) (by decide) (by decide)
     (fun m h1 h2 h3 => absurd h3 (by revert m h1 h2; decide)) hoff
 

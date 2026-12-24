@@ -44,9 +44,9 @@ noncomputable def facAff532 {x : Fin 7 → ℝ³} (G : S0xFac 9 s0x_S24 x) (t : 
     simp only [vadd_eq_add, innerₛₗ_apply_apply]
     linarith
 
-/-- The mirror of a type-24 solid is locally Rupert or lies in `Hole24` (at some facet data). -/
+/-- The mirror of a type-24 solid has an inward motion or lies in `Hole24` (at some facet data). -/
 private theorem mirror_or_hole {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    IsLocallyRupert (univ.image (x ∘ pi24)) ∨ ∃ G : S0xFac 9 s0x_S24 (x ∘ pi24), Hole24 (x ∘ pi24) G := by
+    HasInwardMotion (univ.image (x ∘ pi24)) ∨ ∃ G : S0xFac 9 s0x_S24 (x ∘ pi24), Hole24 (x ∘ pi24) G := by
   have hh : ∀ t i, (i ∈ s0x_S24 t → facAff532 (sym24 F) t ((x ∘ pi24) i) = 0) ∧
       (i ∉ s0x_S24 t → facAff532 (sym24 F) t ((x ∘ pi24) i) < 0) :=
     fun t i => ⟨fun hi => (sym24 F).zero t i hi, fun hi => (sym24 F).neg t i hi⟩
@@ -57,20 +57,20 @@ private theorem mirror_or_hole {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   · exact Or.inr ⟨_, hH⟩
 
 theorem head_mirror_middle {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hdom : CoreRestDomain x F s t)
-    (hb : 1 < b3 (x ∘ pi24)) (hg : 0 ≤ gdet (x ∘ pi24)) : IsLocallyRupert (univ.image x) := by
+    (hb : 1 < b3 (x ∘ pi24)) (hg : 0 ≤ gdet (x ∘ pi24)) : HasInwardMotion (univ.image x) := by
   obtain ⟨hO, hH, _, _, hs, ht, hx3, _⟩ := hdom
   rcases mirror_or_hole F with hR | ⟨G, hG⟩
-  · exact isLocallyRupert_of_comp_pi24 hR
-  refine isLocallyRupert_of_comp_pi24 ?_
+  · exact hasInwardMotion_of_comp_pi24 hR
+  refine hasInwardMotion_of_comp_pi24 ?_
   have hO' : H24K.SAT.OB1 (x ∘ pi24) := (Minimality.T24.A19.ob1_comp_pi24 x).2 hO
   have hx3' : (x ∘ pi24) 3 - (x ∘ pi24) 0 = t • ((x ∘ pi24) 4 - (x ∘ pi24) 0)
       + s • ((x ∘ pi24) 5 - (x ∘ pi24) 0) := by
     simpa [pi24, add_comm] using hx3
   by_cases hL : Minimality.T24.Kenobi.LCTriAny G
-  · exact Minimality.T24.Kenobi.isLocallyRupert_of_LCTriAny G hL
+  · exact Minimality.T24.Kenobi.hasInwardMotion_of_LCTriAny G hL
   by_cases hF : Gen.FreeAny (x ∘ pi24)
-  · exact Gen.freeAny_isLocallyRupert hF
-  by_cases hRup : IsLocallyRupert (univ.image (x ∘ pi24))
+  · exact Gen.freeAny_hasInwardMotion hF
+  by_cases hRup : HasInwardMotion (univ.image (x ∘ pi24))
   · exact hRup
   · have hdom' : CoreRestDomain (x ∘ pi24) G t s := ⟨hO', hG, hL, hF, ht, hs, hx3', hRup⟩
     exact Minimality.MidG0SeamT1B.middle_rupert_8 (x := x ∘ pi24) (F := G) (s := t) (t := s)

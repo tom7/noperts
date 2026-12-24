@@ -37,7 +37,7 @@ variable {x : Fin 7 → ℝ³}
 
 /-- **The type-29 contradiction**: the root walls (and the closed regions packaged in `hC`) are inconsistent.
 Weakest form of `stageGOpen29Q75_proof`: only the hypotheses actually used. -/
-theorem stageG_false {x : Fin 7 → ℝ³} {N : NF29 x} (hI : IsLocalNopert (univ.image x)) (hD : StageGDomain N)
+theorem stageG_false {x : Fin 7 → ℝ³} {N : NF29 x} (hI : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N)
     (hC : ¬ StageGCells N) (h1 : N.h0 ≤ 1) (ht : N.t < 1) (hP2 : Planes.P356N N)
     (hWs : Chamber.WallsN N) (hWM : ChamberMH.WallMHN N) (hWA : ChamberHA.WallHAN N)
     (hWG : ChamberGA.WallGAN N) (hWJ : ChamberJ.WallJN N) (hQ1 : TieS1c.WallQ1N N)

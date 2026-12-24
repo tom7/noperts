@@ -40,7 +40,7 @@ section geom
 variable {x : Fin 7 → ℝ³}
 
 /-- **The edge 36**: `1 < s`, `a < h s`, `e < t k` never hold together.  `T` is convexity (`x6` against the facet 023). -/
-theorem edge36_false (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
+theorem edge36_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (ht1 : t < 1)
     (T : 0 < s * (b * (1 - k) + e * (1 - h)) + t * (a * (1 - k) - c * (1 - h)) + (a * e + b * c))
     (hs1 : 1 < s) (hsa : a < h * s) (hte : e < t * k) : False := by
@@ -130,7 +130,7 @@ theorem edge36_false (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6
 /-- The wall `Edge36N`: for `1 < s`, the edge 36 is not in the cone of 1435. -/
 def Edge36N (N : NF29 x) : Prop := 1 < N.s → -N.a0 < N.h0 * N.s → N.t * N.h2 ≤ -N.b2
 
-theorem edge36N_of (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hOB : OB6 x) (ht1 : N.t < 1) : Edge36N N := by
+theorem edge36N_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hOB : OB6 x) (ht1 : N.t < 1) : Edge36N N := by
   intro hs1 hsa
   by_contra hcon
   have L : Lt N (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩

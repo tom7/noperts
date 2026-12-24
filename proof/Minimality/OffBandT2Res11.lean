@@ -138,7 +138,7 @@ def OffBandT2Residual11 : Prop :=
           ⟪x 5, x 6 - x 3⟫ ≤ ⟪x 0, x 6 - x 3⟫)) →
       (OffBandT2Wire.tauB (frameY x 1 0 2 6) s t = 0 ∧
           (T24.Q45HalfPred F ∨ frameY x 1 0 2 6 3 0 = frameY x 1 0 2 6 4 0)) →
-      ¬ IsLocallyRupert (univ.image x) →
+      ¬ HasInwardMotion (univ.image x) →
       (CellA5 (shY (frameY x 1 0 2 6)) ∨ CellA8 (shY (frameY x 1 0 2 6)) ∨
           ∃ lam, CertOK9 (shY (frameY x 1 0 2 6)) lam)
 
@@ -152,7 +152,7 @@ theorem residual10_of_residual11 (h : OffBandT2Residual11) : OffBandT2Residual10
   by_cases h4 : F.f 4 (x 5) = F.f 4 (x 2)
   · have := kOm_zero_of_f4tie F C.hx3 C.ht hσ' h4
     linarith
-  · exact hNR (T24.EM.isLocallyRupert_of_lexAny F
+  · exact hNR (T24.EM.hasInwardMotion_of_lexAny F
       (lexAny_t2_q45' F C.hx3 hs1 C.ht hσ (lt_of_le_of_ne hb h4) h02 hR))
 
 end Res11

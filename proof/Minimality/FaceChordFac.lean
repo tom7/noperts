@@ -23,8 +23,8 @@ edge `r a → r (a + 1)` in facet `t`: the rim is strictly convex at `u` (`hcyc`
 the facet and off the rim is strictly inside (`hin`), every point of `S t` off the rim is a chord
 middle over `r a → r (a + 1)` (`hmid`), the rim depths are distinct (`hinj`) and unimodal or
 depth-separated (`hz`), the rim vertex `r w` minimizes `F.f t` on the rim (`hfar`), and its foot
-is off the chord (`hoff`). Then `x` is locally Rupert. -/
-theorem isLocallyRupert_faceChord_fac {N nf : ℕ} {S : Fin nf → Finset (Fin N)} {x : Fin N → ℝ³}
+is off the chord (`hoff`). Then `x` has an inward motion. -/
+theorem hasInwardMotion_faceChord_fac {N nf : ℕ} {S : Fin nf → Finset (Fin N)} {x : Fin N → ℝ³}
     (F : S0xFac nf S x) (t : Fin nf) {u : ℝ³} (hnu : ⟪F.N t, u⟫ = 0)
     {k : ℕ} [NeZero k] (hk : 3 ≤ k) (r : ZMod k → Fin N) {a : ZMod k}
     (hA : r a ∈ S t) (hB : r (a + 1) ∈ S t) {ρ : ℝ} (hρ : ρ ≠ 0)
@@ -40,7 +40,7 @@ theorem isLocallyRupert_faceChord_fac {N nf : ℕ} {S : Fin nf → Finset (Fin N
     (hoff : ⟪F.N t, cross (x (r (a + 1)) - x (r a)) (x (r w) - x (r a))⟫ ≠ 0 ∨
       ⟪x (r w) - x (r a), x (r (a + 1)) - x (r a)⟫ < 0 ∨
       ⟪x (r w) - x (r (a + 1)), x (r a) - x (r (a + 1))⟫ < 0) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   classical
   set n := F.N t with hn
   have Nsub : ∀ i j : Fin N, ⟪n, x i - x j⟫ = F.f t (x i) - F.f t (x j) := F.inner_sub t
@@ -74,7 +74,7 @@ theorem isLocallyRupert_faceChord_fac {N nf : ℕ} {S : Fin nf → Finset (Fin N
       linarith
     · have hlt := hfar m hm hmS
       linarith
-  refine isLocallyRupert_faceChord (M := M) hk (fun i => x (r i))
+  refine hasInwardMotion_faceChord (M := M) hk (fun i => x (r i))
     (fun i => mem_image_of_mem x (mem_univ _)) hle hA_inner hB_inner hnu hρ hcyc ?_ hM hinj hz hfar' hoff
   intro y hy hyM hyc i
   obtain ⟨q, -, rfl⟩ := mem_image.mp hy
@@ -86,7 +86,7 @@ theorem isLocallyRupert_faceChord_fac {N nf : ℕ} {S : Fin nf → Finset (Fin N
     exact ⟨q, mem_filter.mpr ⟨hqS, hq_not_r⟩, rfl⟩
   exact hin q hq_not_S hq_not_r i
 
-/-- The hypotheses of `isLocallyRupert_faceChord_fac` for facet `t`, packaged as one existential. -/
+/-- The hypotheses of `hasInwardMotion_faceChord_fac` for facet `t`, packaged as one existential. -/
 def FaceChordView {N nf : ℕ} {S : Fin nf → Finset (Fin N)} {x : Fin N → ℝ³}
     (F : S0xFac nf S x) (t : Fin nf) : Prop :=
   ∃ (u : ℝ³) (k : ℕ) (_ : NeZero k) (r : ZMod k → Fin N) (a w : ZMod k) (ρ : ℝ),
@@ -104,11 +104,11 @@ def FaceChordView {N nf : ℕ} {S : Fin nf → Finset (Fin N)} {x : Fin N → �
       ⟪x (r w) - x (r a), x (r (a + 1)) - x (r a)⟫ < 0 ∨
       ⟪x (r w) - x (r (a + 1)), x (r a) - x (r (a + 1))⟫ < 0)
 
-theorem isLocallyRupert_of_faceChordView {N nf : ℕ} {S : Fin nf → Finset (Fin N)} {x : Fin N → ℝ³}
-    (F : S0xFac nf S x) {t : Fin nf} (h : FaceChordView F t) : IsLocallyRupert (univ.image x) := by
+theorem hasInwardMotion_of_faceChordView {N nf : ℕ} {S : Fin nf → Finset (Fin N)} {x : Fin N → ℝ³}
+    (F : S0xFac nf S x) {t : Fin nf} (h : FaceChordView F t) : HasInwardMotion (univ.image x) := by
   rcases h with ⟨u, k, hne, r, a, w, ρ, hnu, hk, hA, hB, hρ, hcyc, hin, hmid, hinj, hz, hwS, hfar, hoff⟩
   have : NeZero k := hne
-  exact isLocallyRupert_faceChord_fac F t hnu hk r hA hB hρ hcyc hin hmid hinj hz hwS hfar hoff
+  exact hasInwardMotion_faceChord_fac F t hnu hk r hA hB hρ hcyc hin hmid hinj hz hwS hfar hoff
 
 end Minimality.FaceChord
 

@@ -44,6 +44,7 @@ public import MinimalityExtra.PictureSymmetric
 public import MinimalityExtra.LimitRows
 public import MinimalityExtra.LocallyRupert
 public import MinimalityExtra.LocallyRupertSeven
+public import MinimalityExtra.NearNonSimplicial
 public import MinimalityExtra.AcuteCorner
 public import MinimalityExtra.EdgeShadow
 public import MinimalityExtra.EdgeShadowLevel
@@ -137,7 +138,7 @@ theorem isCyclicUnimodal_iff {k : ℕ} [NeZero k] (z : ZMod k → ℝ) :
 theorem HasFirstOrderPassage.isRupert {V : Finset (EuclideanSpace ℝ (Fin 3))} (h : HasFirstOrderPassage V) :
     IsRupert V := by
   obtain ⟨w, ω, τ, hw, hc⟩ := h
-  exact (Minimality.isLocallyRupert_of_tiltCert V w hw ω τ fun y hy =>
+  exact (Minimality.hasInwardMotion_of_tiltCert V w hw ω τ fun y hy =>
     (tiltCert_iff V w ω τ y).1 (hc y hy)).isRupert
 
 section Core
@@ -385,6 +386,11 @@ info: 'MinimalityExtra.nonSimplicialSevenVerticesLocallyRupert' depends on axiom
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.nonSimplicialSevenVerticesLocallyRupert
+/--
+info: 'MinimalityExtra.nearNonSimplicialLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.nearNonSimplicialLocallyRupert
 /--
 info: 'MinimalityExtra.triangularShadowIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/

@@ -15,7 +15,7 @@ public import Minimality.Type24SAT.K24.OffOB1
 /-!
 # Type 24 Chamber Assembly (`Type24ChamberAssembly`)
 
-Reduces `Open24Rupert` to the core predicate `CoreRest`: off `OB1` by the SAT core (`T24.isLocallyRupert_offOB1`),
+Reduces `Open24Rupert` to the core predicate `CoreRest`: off `OB1` by the SAT core (`T24.hasInwardMotion_offOB1`),
 and on `OB1` after removing `LCTriAny F` and `Gen.FreeAny x`.
 
 `s, t > 0` with `x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)` come from the Lemma-M decomposition
@@ -32,13 +32,13 @@ open scoped RealInnerProductSpace
 open Finset Minimality Minimality.Frame Minimality.CoverOB1 Minimality.H21 Minimality.H24K.SAT
   Minimality.T24.SAT Minimality.T24.Stmt Minimality.T24.Kenobi
 
-/-- Every `OB1` hole point outside `LCTriAny` and `Gen.FreeAny` is locally Rupert (stated with `¬ IsLocallyRupert` among the
+/-- Every `OB1` hole point outside `LCTriAny` and `Gen.FreeAny` has an inward motion (stated with `¬ HasInwardMotion` among the
 hypotheses, so that the pieces, which conclude `False`, may use it). -/
 def CoreRest : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x),
     OB1 x → Hole24 x F → ¬ LCTriAny F → ¬ Gen.FreeAny x →
     ∀ s t : ℝ, 0 < s → 0 < t → x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0) →
-    ¬ IsLocallyRupert (univ.image x) → IsLocallyRupert (univ.image x)
+    ¬ HasInwardMotion (univ.image x) → HasInwardMotion (univ.image x)
 
 /-- Extract `frameGram x 1 0 2 6 a b ≤ 0` for `a ≠ b` from `H24K.SAT.OB1 x`. -/
 theorem frameGram_offdiag_nonpos_of_OB1 {x : Fin 7 → ℝ³} (hO : OB1 x) :
@@ -62,13 +62,13 @@ theorem open24Rupert_of_coreRest (h : CoreRest) : Open24Rupert := by
   let F := mkFac24 fs hh
   by_cases hO : H24K.SAT.OB1 x
   · by_cases hL : LCTriAny F
-    · exact isLocallyRupert_of_LCTriAny F hL
+    · exact hasInwardMotion_of_LCTriAny F hL
     by_cases hF : Gen.FreeAny x
-    · exact Gen.freeAny_isLocallyRupert hF
+    · exact Gen.freeAny_hasInwardMotion hF
     obtain ⟨s, t, hs, ht, _, hx3⟩ := Minimality.T24.RimFromSigns.lemmaM_quad_decomp F
-    by_cases hRup : IsLocallyRupert (univ.image x)
+    by_cases hRup : HasInwardMotion (univ.image x)
     · exact hRup
     · exact h x F hO hH hL hF s t hs ht hx3 hRup
-  exact Minimality.T24.isLocallyRupert_offOB1 F hO
+  exact Minimality.T24.hasInwardMotion_offOB1 F hO
 
 end Minimality.T24.ChamberAssembly

@@ -32,10 +32,10 @@ pairs of rim edges (`NoBadNormal`).  Two refinements, both used in type 08:
   and on the screen (`IsDepthSeparatedPair`).
 * `NoFeet`, `exists_pairDir_of_hdn'`, `NoBadNormalR`, `NoBadNormal.toR`,
   `NoBadNormalR.of_span`.
-* `isLocallyRupert_of_chordViewG`, `isLocallyRupert_of_chordViewG_or`: edge-on faces at a view from
+* `hasInwardMotion_of_chordViewG`, `hasInwardMotion_of_chordViewG_or`: edge-on faces at a view from
   determinant tests, with a unimodal rest or a depth-separated pair, double
   normals excluded through `pairDirs` and `NoFeet`.
-* `isLocallyRupert_of_slideG`: the slide with `NoBadNormalR`, unimodal along the slide or with a
+* `hasInwardMotion_of_slideG`: the slide with `NoBadNormalR`, unimodal along the slide or with a
   depth-separated pair (no distinct depths needed for the latter).
 * `UniOrSep` (strictly unimodal at `u₀`, or a depth-separated pair at `u₀`) and
   `isRupert_of_slide_uos`: the slide from the tests at `u₀` (as `isRupert_of_slide''`).
@@ -273,7 +273,7 @@ def NoBadNormalR {k : ℕ} [NeZero k] (x : ZMod k → ℝ³) (u₀ e : ℝ³) : 
 As `isRupert_of_chordView`, with distinct unimodal depths or a
 depth-separated pair (`DepthSepAt`), and double normals excluded through `pairDirs` and
 `NoFeet`. -/
-theorem isLocallyRupert_of_chordViewG (V M : Finset ℝ³) (u : ℝ³) (hu : u ≠ 0) {k : ℕ} [NeZero k]
+theorem hasInwardMotion_of_chordViewG (V M : Finset ℝ³) (u : ℝ³) (hu : u ≠ 0) {k : ℕ} [NeZero k]
     (x : ZMod k → ℝ³) (hxV : ∀ i, x i ∈ V) (hxM : ∀ i, x i ∉ M) (hk : 3 ≤ k)
     (hcyc : ∀ i j, j ≠ i → j ≠ i + 1 → 0 < det3 (x (i + 1) - x i) (x j - x i) u)
     (hrest : ∀ y ∈ V, y ∉ M → (∀ j, y ≠ x j) → ∀ i, 0 < det3 (x (i + 1) - x i) (y - x i) u)
@@ -281,7 +281,7 @@ theorem isLocallyRupert_of_chordViewG (V M : Finset ℝ³) (u : ℝ³) (hu : u �
     (hnd : ∀ i j, ¬ EdgesApart (fun m => ⟪x m, u⟫) i j → ∀ l ∈ pairDirs x i j,
       ⟪l, u⟫ ≠ 0 ∨ NoFeet x i j l)
     (hM : ∀ m ∈ M, ∃ i : ZMod k, ∃ s δ : ℝ, 0 < s ∧ s < 1 ∧ δ ≠ 0 ∧
-      m = x i + s • (x (i + 1) - x i) + δ • u) : IsLocallyRupert V := by
+      m = x i + s • (x (i + 1) - x i) + δ • u) : HasInwardMotion V := by
   classical
   obtain ⟨R, hR, r, hr, hRu⟩ := exists_rotation_to_ez_pos u hu
   have hp : IsCcwPolygon (fun i => proj_xy (R.toEuclideanLin (x i))) := by
@@ -306,13 +306,13 @@ theorem isLocallyRupert_of_chordViewG (V M : Finset ℝ³) (u : ℝ³) (hu : u �
     · exact h1 ((mul_eq_zero.mp hl0).resolve_left (inv_ne_zero hr.ne'))
     · exact hfeet h1
   rcases hshape with hz | ⟨a, c, hds⟩
-  · refine isLocallyRupert_of_chords_unimodal V M R hR hr hRu x hxV hxM hp hin ?_ hhdn hM
+  · refine hasInwardMotion_of_chords_unimodal V M R hR hr hRu x hxV hxM hp hin ?_ hhdn hM
     simp only [hdepth]; exact hz.smul (inv_pos.mpr hr)
-  · exact isLocallyRupert_of_chords_depthSeparated V M R hR hr hRu x hxV hxM hp hin
+  · exact hasInwardMotion_of_chords_depthSeparated V M R hR hr hRu x hxV hxM hp hin
       (isDepthSeparatedPair_of_depthSepAt hR hr hRu x hk hcyc hds) hhdn hM
 
-/-- **`isLocallyRupert_of_chordViewG` in either orientation** (all tests of the sign of `ρ`). -/
-theorem isLocallyRupert_of_chordViewG_or (V M : Finset ℝ³) (u : ℝ³) (hu : u ≠ 0) {k : ℕ}
+/-- **`hasInwardMotion_of_chordViewG` in either orientation** (all tests of the sign of `ρ`). -/
+theorem hasInwardMotion_of_chordViewG_or (V M : Finset ℝ³) (u : ℝ³) (hu : u ≠ 0) {k : ℕ}
     [NeZero k] (x : ZMod k → ℝ³) (hxV : ∀ i, x i ∈ V) (hxM : ∀ i, x i ∉ M) (hk : 3 ≤ k)
     (ρ : ℝ) (hρ : ρ ≠ 0)
     (hcyc : ∀ i j, j ≠ i → j ≠ i + 1 → 0 < ρ * det3 (x (i + 1) - x i) (x j - x i) u)
@@ -322,10 +322,10 @@ theorem isLocallyRupert_of_chordViewG_or (V M : Finset ℝ³) (u : ℝ³) (hu : 
     (hnd : ∀ i j, ¬ EdgesApart (fun m => ⟪x m, u⟫) i j → ∀ l ∈ pairDirs x i j,
       ⟪l, u⟫ ≠ 0 ∨ NoFeet x i j l)
     (hM : ∀ m ∈ M, ∃ i : ZMod k, ∃ s δ : ℝ, 0 < s ∧ s < 1 ∧ δ ≠ 0 ∧
-      m = x i + s • (x (i + 1) - x i) + δ • u) : IsLocallyRupert V := by
+      m = x i + s • (x (i + 1) - x i) + δ • u) : HasInwardMotion V := by
   classical
   rcases lt_or_gt_of_ne hρ with hn | hp
-  · refine isLocallyRupert_of_chordViewG V M (-u) (neg_ne_zero.mpr hu) x hxV hxM hk ?_ ?_ ?_ ?_ ?_
+  · refine hasInwardMotion_of_chordViewG V M (-u) (neg_ne_zero.mpr hu) x hxV hxM hk ?_ ?_ ?_ ?_ ?_
     · intro i j hi hj
       rw [det3_neg_right']; have := hcyc i j hi hj; nlinarith
     · intro y hy hyM hyx i
@@ -342,7 +342,7 @@ theorem isLocallyRupert_of_chordViewG_or (V M : Finset ℝ³) (u : ℝ³) (hu : 
     · intro m hm
       obtain ⟨i, s, δ, hs0, hs1, hδ, rfl⟩ := hM m hm
       exact ⟨i, s, -δ, hs0, hs1, neg_ne_zero.mpr hδ, by rw [neg_smul, smul_neg, neg_neg]⟩
-  · exact isLocallyRupert_of_chordViewG V M u hu x hxV hxM hk
+  · exact hasInwardMotion_of_chordViewG V M u hu x hxV hxM hk
       (fun i j hi hj => pos_of_mul_pos_right (hcyc i j hi hj) hp.le)
       (fun y hy hyM hyx i => pos_of_mul_pos_right (hrest y hy hyM hyx i) hp.le) hshape hnd hM
 
@@ -350,7 +350,7 @@ theorem isLocallyRupert_of_chordViewG_or (V M : Finset ℝ³) (u : ℝ³) (hu : 
 `isRupert_of_slide`, with `NoBadNormalR` (a double normal along a direction normal to the
 plane is excluded by its feet), and along the slide either unimodal distinct depths or a
 depth-separated pair. -/
-theorem isLocallyRupert_of_slideG (V M : Finset ℝ³) (u₀ e : ℝ³) (hu₀ : u₀ ≠ 0) {k : ℕ} [NeZero k]
+theorem hasInwardMotion_of_slideG (V M : Finset ℝ³) (u₀ e : ℝ³) (hu₀ : u₀ ≠ 0) {k : ℕ} [NeZero k]
     (x : ZMod k → ℝ³) (hxV : ∀ i, x i ∈ V) (hxM : ∀ i, x i ∉ M) (hxinj : Function.Injective x)
     (hk : 3 ≤ k) (ρ : ℝ) (hρ : ρ ≠ 0)
     (hev : ∀ᶠ t in 𝓝[>] (0 : ℝ),
@@ -362,7 +362,7 @@ theorem isLocallyRupert_of_slideG (V M : Finset ℝ³) (u₀ e : ℝ³) (hu₀ :
       ((Function.Injective (fun i => ⟪x i, u₀ + t • e⟫) →
           IsCyclicUnimodal (fun i => ⟪x i, u₀ + t • e⟫)) ∨
         ∃ a c : ZMod k, DepthSepAt x (u₀ + t • e) a c))
-    (hbad : NoBadNormalR x u₀ e) : IsLocallyRupert V := by
+    (hbad : NoBadNormalR x u₀ e) : HasInwardMotion V := by
   classical
   have hlin : ∀ l : ℝ³, ∀ t : ℝ, ⟪l, u₀ + t • e⟫ = ⟪l, u₀⟫ + t * ⟪l, e⟫ := by
     intro l t; rw [inner_add_right, real_inner_smul_right]
@@ -427,7 +427,7 @@ theorem isLocallyRupert_of_slideG (V M : Finset ℝ³) (u₀ e : ℝ³) (hu₀ :
   obtain ⟨t, ⟨⟨hcyc, hrest, hM, hz⟩, hu, hdi⟩, hnd⟩ :=
     ((hev.and (hne.and hinj)).and (eventually_all.mpr fun i => eventually_all.mpr
       fun j => hpair i j)).exists
-  refine isLocallyRupert_of_chordViewG_or V M (u₀ + t • e) hu x hxV hxM hk ρ hρ hcyc hrest ?_
+  refine hasInwardMotion_of_chordViewG_or V M (u₀ + t • e) hu x hxV hxM hk ρ hρ hcyc hrest ?_
     (fun i j hov => (hnd i j).resolve_left hov) hM
   rcases hz with hz | hds
   · refine Or.inl (hz fun i j hij => ?_)

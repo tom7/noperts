@@ -14,15 +14,15 @@ open cone `CellAt F U Dn` of views with strict facings.  Its closure is reached 
 * `S0xCycUD S c U Dn`: the cycle `c` is a silhouette of `U` (up) and `Dn` (down); decidable.
 * `silL_of_cell`: weak facings at `u₀` and strict facings at any `a` give lex silhouette data at
   `(u₀, a)` (the tilt is the cell point itself).
-* `isLocallyRupert_of_closedCell` (**closed-cell vertex leaf**): a nonempty cell, a point `u₀` of its
+* `hasInwardMotion_of_closedCell` (**closed-cell vertex leaf**): a nonempty cell, a point `u₀` of its
   closure (weak facings) and robustly unimodal rim depths at `u₀` (`RobUni`, ties allowed) give
-  locally Rupert.  `u₀` need not be an extreme ray, and facets edge-on at `u₀` may be any number (so two
+  an inward motion.  `u₀` need not be an extreme ray, and facets edge-on at `u₀` may be any number (so two
   parallel facets edge-on together are fine, unlike `s0x_lin_rupert`).
 * `robUni_four_iff`-style: for a 4-rim, `RobUni` is exactly "some diagonal form negative and some
   positive" (`robUni_four_of_mixed`).
-* `isLocallyRupert_of_closedCell_q4` (**Lemma Q4, Euclidean, no coplanarity hypothesis**): a nonempty cell
+* `hasInwardMotion_of_closedCell_q4` (**Lemma Q4, Euclidean, no coplanarity hypothesis**): a nonempty cell
   with a 4-rim, closure points `g`, `g'` with `D1` failing at `g` (a diagonal form `< 0`) and `D2`
-  failing at `g'` (a form `> 0`): locally Rupert.  The rim non-coplanarity (`hspan`) of
+  failing at `g'` (a form `> 0`): an inward motion.  The rim non-coplanarity (`hspan`) of
   `RimCell.isRupert_of_rimCell_coords` is not needed: a cell view where all four rim depths are equal
   is moved off by a tilt built from the rim triangle `c 0, c 1, c 2`.
 -/
@@ -97,17 +97,17 @@ private theorem not_robUni_const {k : ℕ} (hk : 4 ≤ k) (r : ℝ) : ¬ RobUni 
     ⟨le_rfl, le_rfl, le_rfl, le_rfl⟩
 
 /-- **Closed-cell vertex leaf.**  A nonempty cell (`a`), a point `u₀` of its closure and robustly
-unimodal rim depths at `u₀`: locally Rupert. -/
-theorem isLocallyRupert_of_closedCell {k : ℕ} [NeZero k] (hk : 4 ≤ k) (F : S0xFac m S x)
+unimodal rim depths at `u₀`: an inward motion. -/
+theorem hasInwardMotion_of_closedCell {k : ℕ} [NeZero k] (hk : 4 ≤ k) (F : S0xFac m S x)
     (hx : Function.Injective x) {c : ZMod k → Fin n} (hc : Function.Injective c)
     {U Dn : Finset (Fin m)} (hcyc : S0xCycUD S c U Dn) {a u₀ : ℝ³} (ha : CellAt F U Dn a)
     (hu : CellLe F U Dn u₀) (hR : RobUni (fun i => ⟪x (c i), u₀⟫)) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   obtain ⟨D⟩ := silL_of_cell F hcyc hu ha
   have hu0 : u₀ ≠ 0 := by
     rintro rfl
     exact not_robUni_const hk 0 (by simpa using hR)
-  exact s0x_sil_isLocallyRupert_lex (by omega) hx hc hu0 D hR
+  exact s0x_sil_hasInwardMotion_lex (by omega) hx hc hu0 D hR
 
 open Minimality.RimCell in
 /-- For a 4-cycle, a negative and a positive diagonal form give `RobUni`. -/
@@ -297,16 +297,16 @@ theorem exists_mixed_cellAt (F : S0xFac m S x) (hx : Function.Injective x)
 open Minimality.RimCell in
 /-- **Lemma Q4 on a closed cell (Euclidean, no coplanarity hypothesis).**  A nonempty cell with a
 4-rim, a closure point `g` where some diagonal form is negative (`D1` fails) and a closure point
-`g'` where some diagonal form is positive (`D2` fails): locally Rupert. -/
-theorem isLocallyRupert_of_closedCell_q4 (F : S0xFac m S x) (hx : Function.Injective x)
+`g'` where some diagonal form is positive (`D2` fails): an inward motion. -/
+theorem hasInwardMotion_of_closedCell_q4 (F : S0xFac m S x) (hx : Function.Injective x)
     {c : ZMod 4 → Fin n} (hc : Function.Injective c) {U Dn : Finset (Fin m)}
     (hcyc : S0xCycUD S c U Dn) {a g g' : ℝ³} (ha : CellAt F U Dn a)
     (hg : CellLe F U Dn g) (hg' : CellLe F U Dn g')
     (hn : ∃ p ∈ diagPairs, ⟪x (c p.1) - x (c p.2), g⟫ < 0)
     (hp : ∃ p ∈ diagPairs, 0 < ⟪x (c p.1) - x (c p.2), g'⟫) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   obtain ⟨u, hu, ⟨pn, hpn, hpnv⟩, ⟨pp, hpp, hppv⟩⟩ := exists_mixed_cellAt F hx hc hcyc ha hg hg' hn hp
-  refine isLocallyRupert_of_closedCell le_rfl F hx hc hcyc hu hu.cellLe (robUni_four_of_mixed ?_ ?_)
+  refine hasInwardMotion_of_closedCell le_rfl F hx hc hcyc hu hu.cellLe (robUni_four_of_mixed ?_ ?_)
   · exact ⟨pn, hpn, by rw [← inner_sub_left]; exact hpnv⟩
   · exact ⟨pp, hpp, by rw [← inner_sub_left]; exact hppv⟩
 

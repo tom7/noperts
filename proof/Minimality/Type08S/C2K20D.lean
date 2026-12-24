@@ -25,7 +25,7 @@ namespace C2
 
 theorem k20_prism3 (d n B1 B2 : ℝ³) {β γ z0 z1 z2 : ℝ} (h1 : ⟪n, B1⟫ = 0) (h2 : ⟪n, B2⟫ = 0)
     (hD : det3 B1 B2 n ≠ 0) (hz0 : 0 < z0) (hz1 : 0 < z1) (hz2 : 0 < z2) (hβγ : 1 < β + γ) :
-    IsLocallyRupert ({d, d + B1, d + B2, d + (β • B1 + γ • B2), d + z0 • n, d + B1 + z1 • n, d + B2 + z2 • n} :
+    HasInwardMotion ({d, d + B1, d + B2, d + (β • B1 + γ • B2), d + z0 • n, d + B1 + z1 • n, d + B2 + z2 • n} :
       Finset ℝ³) := by
   classical
   have hn0 : n ≠ 0 := by rintro rfl; simp [det3] at hD
@@ -46,8 +46,8 @@ theorem k20_prism3 (d n B1 B2 : ℝ³) {β γ z0 z1 z2 : ℝ} (h1 : ⟪n, B1⟫ 
   set e : ℝ² := β • b + γ • c
   have hlift : ∀ (q : ℝ²) (z : ℝ), liftPt q 0 + (z * lam) • ez = liftPt q (z * lam) := by
     intro q z; ext i; fin_cases i <;> simp [liftPt, ez]
-  apply isLocallyRupert_of_isLocallyRupert_image_rotation R hR
-  apply isLocallyRupert_of_isLocallyRupert_image_add (-L d)
+  apply hasInwardMotion_of_hasInwardMotion_image_rotation R hR
+  apply hasInwardMotion_of_hasInwardMotion_image_add (-L d)
   have himg : ((({d, d + B1, d + B2, d + (β • B1 + γ • B2), d + z0 • n, d + B1 + z1 • n,
       d + B2 + z2 • n} : Finset ℝ³).image L).image fun x => -L d + x) =
       {liftPt 0 0, liftPt b 0, liftPt c 0, liftPt e 0, liftPt 0 (z0 * lam), liftPt b (z1 * lam),

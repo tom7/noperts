@@ -76,7 +76,7 @@ theorem n0_neg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hr : 1 < Yf x 3 2
 /-- Piece III: double tail `gdet x < 0`, `gdet (x ∘ pi24) < 0`. -/
 private theorem piece3 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (hCR : CoreRestDomain x F s t) (hr : 1 < Yf x 3 2)
-    (hT : gdet x < 0) (hT' : gdet (x ∘ pi24) < 0) : IsLocallyRupert (univ.image x) := by
+    (hT : gdet x < 0) (hT' : gdet (x ∘ pi24) < 0) : HasInwardMotion (univ.image x) := by
   have C := tailCtx_of hCR hT
   by_cases hL : Lam2 x < 0
   · exact lam2_neg_close C hL
@@ -86,20 +86,20 @@ private theorem piece3 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ
 /-- Piece II: `gdet x < 0 ≤ gdet (x ∘ pi24)`, mirror middle. -/
 theorem piece2 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (hCR : CoreRestDomain x F s t) (hr : 1 < Yf x 3 2)
-    (hT' : 0 ≤ gdet (x ∘ pi24)) : IsLocallyRupert (univ.image x) :=
+    (hT' : 0 ≤ gdet (x ∘ pi24)) : HasInwardMotion (univ.image x) :=
   HeadMirrorMid.head_mirror_middle hCR
     (by rw [FootView012c.b3_pi24_eq_yf32 F]; exact hr) hT'
 
 /-- Piece I: `0 ≤ gdet x`, middle. -/
 theorem piece1 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (hCR : CoreRestDomain x F s t) (hq : 1 < Yf x 3 1)
-    (hT : 0 ≤ gdet x) : IsLocallyRupert (univ.image x) :=
+    (hT : 0 ≤ gdet x) : HasInwardMotion (univ.image x) :=
   MidG0SeamT1B.middle_rupert_8 (x := x) (F := F) (s := s) (t := t) ⟨hCR, hq⟩ hT midR6_closed
 
-/-- **Cell 3**: the CoreRest domain with `q = Yf x 3 1 > 1` and `r = Yf x 3 2 > 1` is locally Rupert. -/
+/-- **Cell 3**: the CoreRest domain with `q = Yf x 3 1 > 1` and `r = Yf x 3 2 > 1` has an inward motion. -/
 theorem cell3_rupert {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (hCR : CoreRestDomain x F s t) (hq : 1 < Yf x 3 1) (hr : 1 < Yf x 3 2) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   by_cases hT : gdet x < 0
   · by_cases hT' : gdet (x ∘ pi24) < 0
     · exact piece3 hCR hr hT hT'
@@ -110,7 +110,7 @@ theorem cell3_rupert {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
 theorem cell3_rupert_gen {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (hCR : CoreRestDomain x F s t)
     (h : (0 ≤ gdet x ∧ 1 < Yf x 3 1) ∨ (gdet x < 0 ∧ 1 < Yf x 3 2)) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   rcases h with ⟨hT, hq⟩ | ⟨hT, hr⟩
   · exact piece1 hCR hq hT
   · by_cases hT' : gdet (x ∘ pi24) < 0

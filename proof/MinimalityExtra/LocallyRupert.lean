@@ -19,7 +19,7 @@ namespace MinimalityExtra
 theorem locallyRupertIsRupert : LocallyRupertIsRupert := fun _ h => h.isRupert
 
 theorem atMostSixVerticesLocallyRupert : AtMostSixVerticesLocallyRupert :=
-  Minimality.isLocallyRupert_of_card_le_six
+  fun V hV hint => (Minimality.hasInwardMotion_of_card_le_six V hV hint).isLocallyRupert
 
 end MinimalityExtra
 

@@ -68,18 +68,18 @@ Lemma T and Corollary T1 use). -/
 def NoThreeCollinear (V : Finset ℝ³) : Prop :=
   ∀ p ∈ V, ∀ q ∈ V, ∀ r ∈ V, p ≠ q → p ≠ r → q ≠ r → ∀ c : ℝ, r - p ≠ c • (q - p)
 
-/-- Seven points with a solid hull, one of them in the hull of the others: locally Rupert
+/-- Seven points with a solid hull, one of them in the hull of the others: an inward motion
 (the hull is that of six points). -/
-theorem isLocallyRupert_of_mem_convexHull_erase {V : Finset ℝ³} (hV : V.card = 7)
+theorem hasInwardMotion_of_mem_convexHull_erase {V : Finset ℝ³} (hV : V.card = 7)
     (hsol : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) {x : ℝ³} (hx : x ∈ V)
-    (hxh : x ∈ convexHull ℝ ((V.erase x : Finset ℝ³) : Set ℝ³)) : IsLocallyRupert V := by
+    (hxh : x ∈ convexHull ℝ ((V.erase x : Finset ℝ³) : Set ℝ³)) : HasInwardMotion V := by
   have hhull : convexHull ℝ ((V.erase x : Finset ℝ³) : Set ℝ³) = convexHull ℝ (V : Set ℝ³) := by
     apply le_antisymm (convexHull_mono (by simp))
     refine convexHull_min (fun y hy => ?_) (convex_convexHull ℝ _)
     by_cases hyx : y = x
     · rw [hyx]; exact hxh
     · exact subset_convexHull ℝ _ (by simpa [hyx] using hy)
-  refine isLocallyRupert_of_convexHull_eq hhull (isLocallyRupert_of_card_le_six _ ?_ ?_)
+  refine hasInwardMotion_of_convexHull_eq hhull (hasInwardMotion_of_card_le_six _ ?_ ?_)
   · rw [Finset.card_erase_of_mem hx]; omega
   · rw [hhull]; exact hsol
 
@@ -117,14 +117,14 @@ theorem exists_mem_convexHull_erase_of_collinear {V : Finset ℝ³} {p q r : ℝ
     ext i; simp only [PiLp.add_apply, PiLp.smul_apply, PiLp.sub_apply, smul_eq_mul]
     field_simp; ring
 
-/-- In seven points with a solid hull that are not locally Rupert, no three are
+/-- In seven points with a solid hull that have no inward motion, no three are
 collinear. -/
-theorem noThreeCollinear_of_not_isLocallyRupert {V : Finset ℝ³} (hV : V.card = 7)
-    (hsol : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) (hR : ¬ IsLocallyRupert V) :
+theorem noThreeCollinear_of_not_hasInwardMotion {V : Finset ℝ³} (hV : V.card = 7)
+    (hsol : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) (hR : ¬ HasInwardMotion V) :
     NoThreeCollinear V := by
   intro p hp q hq r hr hpq hpr hqr c h
   obtain ⟨y, hy, hyh⟩ := exists_mem_convexHull_erase_of_collinear hp hq hr hpq hpr hqr h
-  exact hR (isLocallyRupert_of_mem_convexHull_erase hV hsol hy hyh)
+  exact hR (hasInwardMotion_of_mem_convexHull_erase hV hsol hy hyh)
 
 /-- General position for Lemma T at the line of the planes of two facets `Q1`,
 `Q2` (through `v`): no segment between points of `V` is parallel to the line,

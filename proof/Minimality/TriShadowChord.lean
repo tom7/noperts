@@ -23,7 +23,7 @@ open scoped RealInnerProductSpace
 
 set_option maxHeartbeats 4000000 in
 /-- **Lemma T in the oblique frame, general mixed tilt.** -/
-theorem isLocallyRupert_triShadow_tilt (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n : ℕ}
+theorem hasInwardMotion_triShadow_tilt (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n : ℕ}
     (hm : 1 ≤ m) (hn : 1 ≤ n) (s : ℝ) (hs : s = 1 ∨ s = -1) {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (ca cz cb dz : ℕ → ℝ)
     (hca0 : ca 0 = 0) (hcb0 : cb 0 = 0) (hdz0 : dz 0 = cz 0)
     (hca : ∀ l, l < m → ca l < ca (l + 1)) (hcb : ∀ l, l < n → cb l < cb (l + 1))
@@ -39,7 +39,7 @@ theorem isLocallyRupert_triShadow_tilt (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2
       (a = 0 → ∀ l, l < n → y ≠ oblPt O r1 r2 0 (cb (l + 1)) (dz (l + 1)) →
         y ≠ oblPt O r1 r2 0 (cb l) (dz l) →
         s * ((cb l - cb (l + 1)) * (z - dz (l + 1)) - (dz l - dz (l + 1)) * (b - cb (l + 1))) < 0))
-    (hAB : s * dz n < s * cz m) : IsLocallyRupert V := by
+    (hAB : s * dz n < s * cz m) : HasInwardMotion V := by
   have hNZ : NeZero (m + n + 1) := ⟨by omega⟩
   have hval : ∀ v : ℕ, v < m + n + 1 → ((v : ZMod (m + n + 1))).val = v := fun v hv => by
     rw [ZMod.val_natCast, Nat.mod_eq_of_lt hv]
@@ -277,7 +277,7 @@ theorem isLocallyRupert_triShadow_tilt (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2
       exact lt_max_iff.mp (hconvZ l h1 h2)
   have hez : (ez : ℝ³) ≠ 0 := by
     intro h; have := congrArg (fun x : ℝ³ => x 2) h; simp [ez] at this
-  exact isLocallyRupert_of_tilted_localMax V ez v hez (k := m + n + 1) (by omega) x hxV hcyc hrest s hs
+  exact hasInwardMotion_of_tilted_localMax V ez v hez (k := m + n + 1) (by omega) x hxV hcyc hrest s hs
     (TriSeq m (n) s) (isOpen_triSeq m (n) s) (fun z c hc hz => triSeq_smul hc hz)
     (by rw [show (fun i => ⟪x i, ez⟫) = Z from funext hdepth]; exact hT)
     (fun z hz => triSeq_localMax hm (by omega) hz)

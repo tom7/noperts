@@ -166,7 +166,7 @@ set_option maxHeartbeats 500000 in
 Also handles the case `p = 1, v > 1, B * (v - 1) ≥ j`: choosing `B` to avoid equality
 puts `J` strictly inside triangle `(I, F, V)` when `B * (v - 1) > j`, and keeps it a strict corner
 of `(I, F, J, V, T)` when `B * (v - 1) < j`. -/
-private theorem coplanar_quad_isLocallyRupert (V : Finset ℝ³) (o e1 e2 e3 : ℝ³) (Rlen so : ℝ)
+private theorem coplanar_quad_hasInwardMotion (V : Finset ℝ³) (o e1 e2 e3 : ℝ³) (Rlen so : ℝ)
     (hso : so * so = 1)
     (h11 : ⟪e1, e1⟫ = 1) (h22 : ⟪e2, e2⟫ = 1) (h33 : ⟪e3, e3⟫ = 1)
     (h12 : ⟪e1, e2⟫ = 0) (h13 : ⟪e1, e3⟫ = 0) (h23 : ⟪e2, e3⟫ = 0)
@@ -192,7 +192,7 @@ private theorem coplanar_quad_isLocallyRupert (V : Finset ℝ³) (o e1 e2 e3 : �
       y = o + Rlen • ((-u) • e1 + w • e2 + 0 • e3) ∨
       y = o + Rlen • (q • e1 + 0 • e2 + (-z') • e3) ∨
       y = o + Rlen • (ox • e1 + oy • e2 + oz • e3)) :
-    IsLocallyRupert V := by
+    HasInwardMotion V := by
   have hw : 0 < w := lt_of_lt_of_le hj hwj
   set pt : ℝ → ℝ → ℝ → ℝ³ := fun r l d => o + Rlen • (r • e1 + l • e2 + d • e3)
   set vec : ℝ → ℝ → ℝ → ℝ³ := fun r l d => r • e1 + l • e2 + d • e3
@@ -753,7 +753,7 @@ private theorem coplanar_quad_isLocallyRupert (V : Finset ℝ³) (o e1 e2 e3 : �
         filter_upwards [h] with ε hε; rw [hdet_n]; convert hε using 1; ring
       filter_upwards [t0, t1, t2, t3] with ε h0 h1 h2 h3
       exact htri_pt ε ox oy oz 1 0 0 v j 0 (-u) w 0 (by simpa [pt] using hJ) (by simpa [pt] using hV) (by simpa [pt] using hT) h0 h1 h2 h3
-  -- Combine all 7 vertices and invoke `isLocallyRupert_of_tiltCert`
+  -- Combine all 7 vertices and invoke `hasInwardMotion_of_tiltCert`
   obtain ⟨ε, hI', hT', ⟨hF', hJ', hV'⟩, hG', hO'⟩ :=
     (ev_I.and (ev_T.and (ev_FJV.and (ev_G.and ev_O)))).exists
   have hw_ne : so • vec ε (ε * B) 1 ≠ 0 := by
@@ -763,7 +763,7 @@ private theorem coplanar_quad_isLocallyRupert (V : Finset ℝ³) (o e1 e2 e3 : �
     have hdot : ⟪vec ε (ε * B) 1, e3⟫ = 0 := by rw [hvec0, inner_zero_left]
     simp only [vec, inner_add_left, real_inner_smul_left, h13, h23, h33] at hdot
     norm_num at hdot
-  refine isLocallyRupert_of_tiltCert V (so • vec ε (ε * B) 1) hw_ne (so • vec (-(ε * D)) (-1) (ε * L)) (mkTau ε) ?_
+  refine hasInwardMotion_of_tiltCert V (so • vec ε (ε * B) 1) hw_ne (so • vec (-(ε * D)) (-1) (ε * L)) (mkTau ε) ?_
   intro y hy
   rcases hV_eq y hy with rfl | rfl | rfl | rfl | rfl | rfl | rfl
   exacts [by simpa [pt] using hI', by simpa [pt] using hF', by simpa [pt] using hJ',
@@ -774,14 +774,14 @@ variable {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ}
 
 set_option maxHeartbeats 500000 in
 /-- `Transport.endgame` on the tie `t c = s e` with `0 < F0`. -/
-theorem endgame_tie (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
+theorem endgame_tie (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (hNn : 0 < t * (k * a - h * c) + (s - 1) * (k * b + h * e))
     (ht1 : t < 1) (hg : 0 < 1 + c - k) (hhk : h < k)
     (hL : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c)) (h23 : ⟪x 2 - x 3, QQ x h k⟫ < 0)
     (htie : t * c = s * e)
     (hF0 : 0 < s * (b * (1 - k) + e * (1 - h)) - (1 - t) * (a * (1 - k) - c * (1 - h))) : False := by
   have hn : ¬ LexAny29 (s0x_fac29 N.facets) :=
-    fun hX => hN.2 (Minimality.Gen.lexAny_isLocallyRupert (s0x_fac29 N.facets) N.inj hX)
+    fun hX => hN.2 (Minimality.Gen.lexAny_hasInwardMotion (s0x_fac29 N.facets) N.inj hX)
   have hh1 : h ≤ 1 := by rw [L.hh]; exact EdgeStrata.h0_le_one_of_noLex N ha2 hb0 hn
   have hsg : 0 < s + t - 1 := by linarith only [H.hst]
   have hK := H.x0F4
@@ -1216,7 +1216,7 @@ theorem endgame_tie (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 
       exact add_pos_of_pos_of_nonneg h1
         (mul_nonneg (add_pos (mul_pos H.hs H.hb) (mul_pos H.ha H.ht)).le (sub_nonneg.2 hry_le1))
     exact pos_of_mul_pos_right hpos hs_pos.le
-  -- Apply coplanar_quad_isLocallyRupert (split on k ≥ 1 vs k < 1)
+  -- Apply coplanar_quad_hasInwardMotion (split on k ≥ 1 vs k < 1)
   have hx1_m : x 1 ∈ univ.image x := mem_image_of_mem x (mem_univ _)
   have hx4_m : x 4 ∈ univ.image x := mem_image_of_mem x (mem_univ _)
   have hx5_m : x 5 ∈ univ.image x := mem_image_of_mem x (mem_univ _)
@@ -1240,7 +1240,7 @@ theorem endgame_tie (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 
   clear_value e1 e2 e3' Rlen so rx ry jj vv uu zy ro zO W X Y Z A O R
   by_cases hk1 : 1 ≤ k
   · -- k ≥ 1: use frame (e1, e2, e3') around x 1
-    exact hN.2 (coplanar_quad_isLocallyRupert (univ.image x) (x 1) e1 e2 e3' Rlen so
+    exact hN.2 (coplanar_quad_hasInwardMotion (univ.image x) (x 1) e1 e2 e3' Rlen so
       hso he11 he22 he33' he12 he13' he23' hc12' hc23' hc31' hRlen
       (u := uu) (v := vv) (w := k * jj) (j := jj)
       (p := ry) (q := rx) (z := zy) (z' := t * zy / s)
@@ -1294,7 +1294,7 @@ theorem endgame_tie (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 
     have r2' : x 2 = x 6 + Rlen • ((1 + uu) • (-e1) + (k * jj) • e2 + 0 • (-e3')) := by rw [h2_eq, hR_eq]; module
     have r4' : x 4 = x 6 + Rlen • ((1 - rx) • (-e1) + 0 • e2 + (t * zy / s) • (-e3')) := by rw [h4_eq, hR_eq]; module
     have r0' : x 0 = x 6 + Rlen • ((1 - ro) • (-e1) + (h * jj) • e2 + (-zO) • (-e3')) := by rw [h0_eq, hR_eq]; module
-    exact hN.2 (coplanar_quad_isLocallyRupert (univ.image x) (x 6) (-e1) e2 (-e3') Rlen so
+    exact hN.2 (coplanar_quad_hasInwardMotion (univ.image x) (x 6) (-e1) e2 (-e3') Rlen so
       hso hf11 he22 hf33 hf12 hf13 hf23 hfc12 hfc23 hfc31 hRlen
       (u := vv - 1) (v := 1 + uu) (w := jj) (j := k * jj)
       (p := 1 - rx) (q := 1 - ry) (z := t * zy / s) (z' := zy)
@@ -1329,7 +1329,7 @@ theorem endgame_tie (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 
         · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr r0')))))))
 
 /-- `Transport.endgame` without the disequality `t c ≠ s e` in its second guard. -/
-theorem endgame' (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
+theorem endgame' (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (hNn : 0 < t * (k * a - h * c) + (s - 1) * (k * b + h * e))
     (ht1 : t < 1) (hg : 0 < 1 + c - k) (hhk : h < k)
     (hL : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c)) (h23 : ⟪x 2 - x 3, QQ x h k⟫ < 0)
@@ -1343,7 +1343,7 @@ theorem endgame' (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x) 
     · exact endgame N hN hOB ha2 hb0 L H hNn ht1 hg hhk hL h23 (Or.inr ⟨htie, hF0⟩)
 
 /-- The exchange row `DQ ≥ 0` with no tie guard. -/
-theorem dq_nonneg (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
+theorem dq_nonneg (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (hNn : 0 < t * (k * a - h * c) + (s - 1) * (k * b + h * e))
     (ht1 : t < 1) (hg : 0 < 1 + c - k) (hhk : h < k)
     (hL : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c))

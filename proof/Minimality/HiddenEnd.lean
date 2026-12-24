@@ -12,7 +12,7 @@ The views are `u s = u₀ + s v₁ + s² v₂` (`tiltView`).  For a fixed motion
 determinant of a `TiltCert` at `u s` is a quadratic `A + s B + s² C` in `s`; it is positive for
 small `s > 0` when `(A, B, C)` is lexicographically positive (`LexPos3`).  So a lexicographic
 `TiltCert` (`LexTiltCert`) at every point gives `FreeAt` at all small `s` (`freeAt_of_lexTilt`),
-hence `IsLocallyRupert`.
+hence `HasInwardMotion`.
 
 The Hidden-End Lemma (`hel`, `hel_rupert`): at a corner `c` with ends `K, J, M`, `u₀ = k`,
 `v₁ = -(α j + β m)`, `v₂ = -(γ j + δ m)` with `(α, γ)` and `(β, δ)` lexicographically positive
@@ -121,12 +121,12 @@ private theorem freeAt_of_lexTilt {ι : Type*} [Finite ι] (x : ι → ℝ³) (V
   obtain ⟨i, rfl⟩ := hV y hy
   exact hs i
 
-theorem isLocallyRupert_of_lexTilt {n : ℕ} (x : Fin n → ℝ³) (i₀ : Fin n) (u v₁ v₂ ω τ : ℝ³)
-    (h : ∀ i, LexTiltCert (univ.image x) u v₁ v₂ ω τ (x i)) : IsLocallyRupert (univ.image x) := by
+theorem hasInwardMotion_of_lexTilt {n : ℕ} (x : Fin n → ℝ³) (i₀ : Fin n) (u v₁ v₂ ω τ : ℝ³)
+    (h : ∀ i, LexTiltCert (univ.image x) u v₁ v₂ ω τ (x i)) : HasInwardMotion (univ.image x) := by
   have hF := freeAt_of_lexTilt x (univ.image x)
     (fun y hy => by obtain ⟨i, -, rfl⟩ := mem_image.1 hy; exact ⟨i, rfl⟩) u v₁ v₂ ω τ h
   obtain ⟨s, hs, hs'⟩ := ((h i₀).eventually.and hF).exists
-  exact FreeAt.isLocallyRupert (TiltCert.ne_zero hs) hs'
+  exact FreeAt.hasInwardMotion (TiltCert.ne_zero hs) hs'
 
 /-! ### Row lemmas: from the limit system to lexicographic certificates -/
 
@@ -167,8 +167,8 @@ private theorem lexTilt_K (ω τ : ℝ³) (hD0 : 0 < hD x c K J M) (hαγ : LexP
 theorem hel_rupert (ω τ : ℝ³) (hD0 : 0 < hD x c K J M) (hαγ : LexPos2 α γ) (hβδ : LexPos2 β δ)
     (hcert : ∀ i, i ≠ K →
       LexTiltCert (univ.image x) (hk x c K) (hv₁ x c J M α β) (hv₂ x c J M γ δ) ω τ (x i)) :
-    IsLocallyRupert (univ.image x) :=
-  isLocallyRupert_of_lexTilt x K _ _ _ ω τ fun i => by
+    HasInwardMotion (univ.image x) :=
+  hasInwardMotion_of_lexTilt x K _ _ _ ω τ fun i => by
     by_cases hi : i = K
     · rw [hi]; exact lexTilt_K x c K J M α β γ δ ω τ hD0 hαγ hβδ
     · exact hcert i hi

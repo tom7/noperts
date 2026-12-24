@@ -287,13 +287,13 @@ private theorem c0234b' {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s
     (hM1 : 0 < M * (Y 4 0 + Y 4 2 - 1) - Y 4 1)
     (hM2 : 0 < (Matrix.of ![Y 3 - Y 2, Y 5 - Y 2, ![0, M, 1]]).det)
     (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
-    (hnot : ¬ IsLocallyRupert ((Finset.univ.image Y).image (emb E))) :
+    (hnot : ¬ HasInwardMotion ((Finset.univ.image Y).image (emb E))) :
     0 ≤ ((Eᵀ * E) *ᵥ (Y 3 - Y 4)) ⬝ᵥ ![Y 4 0 + Y 4 2 - 1, Y 4 1, 0] := by
   obtain ⟨hq₀, hρ⟩ := rho4_mem' H hA4 hc hAW h42 h52 M hM1 hM2 h41
   have hσ := sigma4_mem H hq₀
   by_contra hlt
   push Not at hlt
-  exact hnot (isLocallyRupert_of_conv_pair_closure (by norm_num : 3 ≤ 4) E hE (y0234 Y)
+  exact hnot (hasInwardMotion_of_conv_pair_closure (by norm_num : 3 ≤ 4) E hE (y0234 Y)
     (y_inj H) (Finset.univ.image Y) y_mem hρ hσ hlt)
 
 open Minimality.HeadRowsC0234 in
@@ -303,7 +303,7 @@ private theorem l8_Y' {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t
     (hdg : (Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det < 0)
     (hσ : sigB Y s t = 0) (hG : 0 ≤ gam46 Y)
     (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
-    (hnot : ¬ IsLocallyRupert ((Finset.univ.image Y).image (emb E))) :
+    (hnot : ¬ HasInwardMotion ((Finset.univ.image Y).image (emb E))) :
     0 ≤ ((Eᵀ * E) *ᵥ (Y 3 - Y 4)) ⬝ᵥ ![Y 4 0 + Y 4 2 - 1, Y 4 1, 0] := by
   obtain ⟨e30, e31, e32⟩ := x3coordsS H
   have hY0 := H.hY0; have hY1 := H.hY1; have hY2 := H.hY2; have hY6 := H.hY6
@@ -373,7 +373,7 @@ variable {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
 
 /-- **L8 row** on `T2` with `Gamma_46 ≥ 0`. -/
 theorem l8_of_T2' (hdom : CoreRestDomain x F s t) (hT : Tail x) (hg' : gdet (x ∘ pi24) < 0)
-    (hσ : sigma542 F = 0) (hG : 0 ≤ gam46 (frameY x 1 0 2 6)) (hR : ¬ IsLocallyRupert (univ.image x)) :
+    (hσ : sigma542 F = 0) (hG : 0 ≤ gam46 (frameY x 1 0 2 6)) (hR : ¬ HasInwardMotion (univ.image x)) :
     0 ≤ pr (Gm x) (frameY x 1 0 2 6 3 - frameY x 1 0 2 6 4)
       ![frameY x 1 0 2 6 4 0 + frameY x 1 0 2 6 4 2 - 1, frameY x 1 0 2 6 4 1, 0] := by
   have C := tailCtx_of hdom hT
@@ -500,19 +500,19 @@ private theorem sigS7_mem {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y
 /-- Row (label 7): conv-pair on the cycle 6352 with ray `rayS7` and cone vector `sigS7`. -/
 private theorem label7_of_not_rupert {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hx1 : 0 < s - 1) (hx2 : 0 < -(Y 4 0)*(Y 5 2)*s + (Y 4 0)*(Y 5 2) + (Y 4 2)*(Y 5 0)*s - (Y 4 2)*(Y 5 0) + (Y 5 2)*s + (Y 5 2)*t - (Y 5 2)) (hx3 : 0 < -(Y 4 0)*(Y 5 1)*s + (Y 4 0)*(Y 5 1) - (Y 4 0)*(Y 5 2)*s + (Y 4 0)*(Y 5 2) + (Y 4 0)*s - (Y 4 0) + (Y 4 1)*(Y 5 0)*s - (Y 4 1)*(Y 5 0) + (Y 4 2)*(Y 5 0)*s - (Y 4 2)*(Y 5 0) + (Y 5 0)*t + (Y 5 1)*s + (Y 5 1)*t - (Y 5 1) + (Y 5 2)*s + (Y 5 2)*t - (Y 5 2) - s - t + 1) (hx4 : 0 < (Y 4 0)*s - (Y 4 0) + (Y 4 1)*s - (Y 4 1) + (Y 4 2)*s - (Y 4 2) + (Y 5 0)*t + (Y 5 1)*t + (Y 5 2)*t - s - t + 1) (hx5 : 0 < (Y 4 0)*s - (Y 4 0) + (Y 5 0)*t - s - t + 1)
     (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
-    (hnot : ¬ IsLocallyRupert ((Finset.univ.image Y).image (emb E))) :
+    (hnot : ¬ HasInwardMotion ((Finset.univ.image Y).image (emb E))) :
     0 ≤ ((Eᵀ * E) *ᵥ sigS7 Y) ⬝ᵥ rayS7 Y := by
   obtain ⟨hq₀, hρ⟩ := rayS7_mem H hx1 hx2 hx3 hx4 hx5
   have hσ := sigS7_mem H  hq₀
   by_contra hlt
   push Not at hlt
-  exact hnot (isLocallyRupert_of_conv_pair_closure (by norm_num : 3 ≤ 4) E hE (yS7 Y)
+  exact hnot (hasInwardMotion_of_conv_pair_closure (by norm_num : 3 ≤ 4) E hE (yS7 Y)
     (yS7_inj H) (Finset.univ.image Y) yS7_mem hρ hσ hlt)
 
 theorem p4_pgt_Y {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hs1 : 1 < s)
     (hσ : sigB Y s t = 0) (hτ : 0 ≤ tauB Y s t) (hA4 : 1 < Y 4 0 + Y 4 2) (hpa : Y 4 0 < Y 3 0)
     (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
-    (hnot : ¬ IsLocallyRupert ((Finset.univ.image Y).image (emb E))) :
+    (hnot : ¬ HasInwardMotion ((Finset.univ.image Y).image (emb E))) :
     0 ≤ ((Eᵀ * E) *ᵥ sigS6 Y) ⬝ᵥ rayS6 Y := by
   obtain ⟨e30, e31, e32⟩ := x3coordsS H
   have hY0 := H.hY0; have hY1 := H.hY1; have hY2 := H.hY2; have hY6 := H.hY6
@@ -532,7 +532,7 @@ theorem p4_pgt_Y {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hs
 frame coordinate).  For `p < a` the row is `p4_Y`, for `p > a` it is `p4_pgt_Y`. -/
 def P4AtPa : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), CoreRestDomain x F s t → Tail x →
-    gdet (x ∘ pi24) < 0 → sigma542 F ≤ tau542 F → sigma542 F = 0 → ¬ IsLocallyRupert (univ.image x) →
+    gdet (x ∘ pi24) < 0 → sigma542 F ≤ tau542 F → sigma542 F = 0 → ¬ HasInwardMotion (univ.image x) →
     frameY x 1 0 2 6 3 0 = frameY x 1 0 2 6 4 0 →
     0 ≤ pr (Gm x) (sigS6 (frameY x 1 0 2 6)) (rayS6 (frameY x 1 0 2 6))
 
@@ -544,7 +544,7 @@ variable {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
 /-- L5 row on `Gamma_46 ≤ 0`: for `Gamma_46 = 0` from the L8 row (`f1 * R8 = (a+c-1) * R5`). -/
 private theorem l5_of_T2_le (hdom : CoreRestDomain x F s t) (hT : Tail x) (hL : 0 ≤ Lam2 x)
     (hg' : gdet (x ∘ pi24) < 0) (hσ : sigma542 F = 0) (hG : gam46 (frameY x 1 0 2 6) ≤ 0)
-    (hR : ¬ IsLocallyRupert (univ.image x)) :
+    (hR : ¬ HasInwardMotion (univ.image x)) :
     0 ≤ pr (Gm x) (sigS5 (frameY x 1 0 2 6)) (rayS5 (frameY x 1 0 2 6)) := by
   rcases hG.lt_or_eq with h | h
   · exact l5_of_T2 hdom hT hL hσ h hR
@@ -575,7 +575,7 @@ private theorem l5_of_T2_le (hdom : CoreRestDomain x F s t) (hT : Tail x) (hL : 
   linarith
 
 theorem p4_T2_free (hdom : CoreRestDomain x F s t) (hT : Tail x) (hg' : gdet (x ∘ pi24) < 0)
-    (hst : sigma542 F ≤ tau542 F) (hσ : sigma542 F = 0) (hR : ¬ IsLocallyRupert (univ.image x))
+    (hst : sigma542 F ≤ tau542 F) (hσ : sigma542 F = 0) (hR : ¬ HasInwardMotion (univ.image x))
     (hEq : P4AtPa) :
     0 ≤ pr (Gm x) (sigS6 (frameY x 1 0 2 6)) (rayS6 (frameY x 1 0 2 6)) := by
   have C := tailCtx_of hdom hT
@@ -593,7 +593,7 @@ theorem p4_T2_free (hdom : CoreRestDomain x F s t) (hT : Tail x) (hg' : gdet (x 
 theorem t2_all_rows' (hdom : CoreRestDomain x F s t) (hT : Tail x) (hL : 0 ≤ Lam2 x)
     (hLD : 0 ≤ LamD (Yf x)) (hg' : gdet (x ∘ pi24) < 0) (hst : sigma542 F ≤ tau542 F)
     (hσ : sigma542 F = 0) (hEq : P4AtPa) :
-    IsLocallyRupert (univ.image x) ∨
+    HasInwardMotion (univ.image x) ∨
       (RowsAD x ∧
         0 ≤ pr (Gm x) (frameY x 1 0 2 6 3 - frameY x 1 0 2 6 5)
           ![frameY x 1 0 2 6 5 0 + frameY x 1 0 2 6 5 1 - 1, 0, frameY x 1 0 2 6 5 2] ∧
@@ -603,7 +603,7 @@ theorem t2_all_rows' (hdom : CoreRestDomain x F s t) (hT : Tail x) (hL : 0 ≤ L
             0 ≤ pr (Gm x) (frameY x 1 0 2 6 3 - frameY x 1 0 2 6 4)
               ![frameY x 1 0 2 6 4 0 + frameY x 1 0 2 6 4 2 - 1, frameY x 1 0 2 6 4 1, 0]) ∧
         0 ≤ pr (Gm x) (sigS6 (frameY x 1 0 2 6)) (rayS6 (frameY x 1 0 2 6))) := by
-  by_cases hR : IsLocallyRupert (univ.image x)
+  by_cases hR : HasInwardMotion (univ.image x)
   · exact Or.inl hR
   right
   rcases t2_rows hdom hT hL hLD hg' with h | h

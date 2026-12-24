@@ -33,7 +33,7 @@ theorem isLocallyRupert_truncatedPrism {k : ℕ} [NeZero k] (p : ZMod k → ℝ�
     (κ := {q : ZMod k × ZMod k // q.1 ≠ q.2}) (fun i => p (i + 1) - p i)
     (fun i => hp.edge_ne_zero i) (fun q => p q.1.1 - p q.1.2)
     (fun q => sub_ne_zero.mpr (hp.injective.ne q.2))
-  refine Type08Sp.C2.k20_truncPrism_gen p hp h hh _ (fun j => ?_) (fun j => ?_) v hv1
+  refine HasInwardMotion.isLocallyRupert <| Type08Sp.C2.k20_truncPrism_gen p hp h hh _ (fun j => ?_) (fun j => ?_) v hv1
     (fun i j hij => hv2 ⟨(i, j), hij⟩) ?_
   · simp [truncatedPrism]
   · simp [truncatedPrism]

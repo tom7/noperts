@@ -12,7 +12,7 @@ Type 10 with `RightPrism10` is a right triangular prism `123`-`456` with an apex
 projection along the lateral edges lies strictly inside the triangle `123`.
 We prove it Rupert by the tilted-view certificates of
 Theorem 8.1 (`Minimality/RightPrism.lean`), adding one hidden point (the apex) to the
-prism: `isLocallyRupert_rightPrism_cap`.  Then `isLocallyRupert_type10_rightPrism` derives the hypotheses from
+prism: `hasInwardMotion_rightPrism_cap`.  Then `hasInwardMotion_type10_rightPrism` derives the hypotheses from
 `RealizesFaces x (sevenTypeFaces 9)`.
 -/
 
@@ -45,16 +45,16 @@ private theorem cert_hidden_bottom (V : Finset ℝ³) (v : ℝ²) (ω τ : ℝ³
 
 /-- **Theorem 8.1 with a hidden cap point**: a right prism over a strictly convex polygon,
 together with one point `y` (at any height) projecting strictly inside a triangle of polygon
-vertices, is locally Rupert. -/
-private theorem isLocallyRupert_rightPrism_cap {k : ℕ} [NeZero k] (p : ZMod k → ℝ²) (hp : IsCcwPolygon p) {h : ℝ}
+vertices, has an inward motion. -/
+private theorem hasInwardMotion_rightPrism_cap {k : ℕ} [NeZero k] (p : ZMod k → ℝ²) (hp : IsCcwPolygon p) {h : ℝ}
     (hh : 0 < h) (y : ℝ³) (i₁ i₂ i₃ : ZMod k)
     (hy0 : 0 < cross2 (p i₂ - p i₁) (p i₃ - p i₁))
     (hy1 : 0 < cross2 (p i₂ - p i₁) (proj_xy y - p i₁))
     (hy2 : 0 < cross2 (p i₃ - p i₂) (proj_xy y - p i₂))
     (hy3 : 0 < cross2 (p i₁ - p i₃) (proj_xy y - p i₃)) :
-    IsLocallyRupert (insert y (rightPrism p h)) := by
+    HasInwardMotion (insert y (rightPrism p h)) := by
   classical
-  refine isLocallyRupert_rightPrism_gen p hp hh _ (Finset.subset_insert _ _) fun v ω τ => ?_
+  refine hasInwardMotion_rightPrism_gen p hp hh _ (Finset.subset_insert _ _) fun v ω τ => ?_
   have hbot : ∀ i, liftPt (p i) 0 ∈ insert y (rightPrism p h) := fun i =>
     Finset.mem_insert_of_mem ((mem_rightPrism p h _).mpr (Or.inl ⟨i, rfl⟩))
   filter_upwards [cert_hidden_bottom (insert y (rightPrism p h)) v ω τ (hbot i₁) (hbot i₂)
@@ -80,13 +80,13 @@ private theorem det3_cramer_lin (g : ℝ³ →ₗ[ℝ] ℝ) (u v w z : ℝ³) :
 
 /-- A capped right translation prism over a triangle: the cap `y` projects (along `w`)
 strictly inside the triangle `ABC`, expressed by three signed determinants. -/
-private theorem isLocallyRupert_cap_translationPrism_right (A B C w y : ℝ³) (hw0 : w ≠ 0)
+private theorem hasInwardMotion_cap_translationPrism_right (A B C w y : ℝ³) (hw0 : w ≠ 0)
     (hB : ⟪w, B - A⟫ = 0) (hC : ⟪w, C - A⟫ = 0)
     (hD : det3 (B - A) (C - A) w ≠ 0)
     (h1 : 0 < det3 (B - A) (C - A) w * det3 (B - A) (y - A) w)
     (h2 : 0 < det3 (B - A) (C - A) w * det3 (y - A) (C - A) w)
     (h3 : 0 < det3 (B - A) (C - A) w * det3 ((C - A) - (B - A)) ((y - A) - (B - A)) w) :
-    IsLocallyRupert (insert y {A, B, C, A + w, B + w, C + w}) := by
+    HasInwardMotion (insert y {A, B, C, A + w, B + w, C + w}) := by
   classical
   obtain ⟨R, hR, lam, hlam, hRw⟩ := exists_rotation_to_ez_pos w hw0
   set L := R.toEuclideanLin
@@ -115,8 +115,8 @@ private theorem isLocallyRupert_cap_translationPrism_right (A B C w y : ℝ³) (
     have e2 : q - b = proj_xy (R.toEuclideanLin ((y - A) - (B - A))) := proj_rot_sub R _ _
     rw [e1, e2]
   -- move the prism to standard position
-  apply isLocallyRupert_of_isLocallyRupert_image_rotation R hR
-  apply isLocallyRupert_of_isLocallyRupert_image_add (-L A)
+  apply hasInwardMotion_of_hasInwardMotion_image_rotation R hR
+  apply hasInwardMotion_of_hasInwardMotion_image_add (-L A)
   set y0 : ℝ³ := -L A + L y with hy0
   have hy0L : y0 = L (y - A) := by rw [hy0, map_sub]; abel
   have hy0p : proj_xy y0 = q := by rw [hy0L]
@@ -158,7 +158,7 @@ private theorem isLocallyRupert_cap_translationPrism_right (A B C w y : ℝ³) (
   have k7 : cross2 (0 - c) (q - c) = cross2 q c := by simp [cross2]; ring
   rcases lt_or_gt_of_ne hbc with hneg | hpos
   · have hp : IsCcwPolygon (tri 0 c b) := isCcwPolygon_tri (by rw [k1]; linarith only [hneg])
-    have := isLocallyRupert_rightPrism_cap (tri 0 c b) hp hlam y0 0 1 2
+    have := hasInwardMotion_rightPrism_cap (tri 0 c b) hp hlam y0 0 1 2
       (by show 0 < cross2 (c - 0) (b - 0); rw [k1]; linarith only [hneg])
       (by rw [hy0p]; show 0 < cross2 (c - 0) (q - 0); rw [k2]; nlinarith only [hneg, s2])
       (by rw [hy0p]; show 0 < cross2 (b - c) (q - c); rw [k3]; nlinarith only [hneg, s3])
@@ -166,7 +166,7 @@ private theorem isLocallyRupert_cap_translationPrism_right (A B C w y : ℝ³) (
     rw [rightPrism_tri] at this
     rw [six_swap]; exact this
   · have hp : IsCcwPolygon (tri 0 b c) := isCcwPolygon_tri (by rw [k5]; exact hpos)
-    have := isLocallyRupert_rightPrism_cap (tri 0 b c) hp hlam y0 0 1 2
+    have := hasInwardMotion_rightPrism_cap (tri 0 b c) hp hlam y0 0 1 2
       (by show 0 < cross2 (b - 0) (c - 0); rw [k5]; exact hpos)
       (by rw [hy0p]; show 0 < cross2 (b - 0) (q - 0); rw [k6]; nlinarith only [hpos, s1])
       (by rw [hy0p]; show 0 < cross2 (c - b) (q - b); nlinarith only [hpos, s3])
@@ -207,13 +207,13 @@ private theorem t10_sign2 {D T ρ g : ℝ} (hρ : 0 < ρ) (hD : 0 < D * D) (h : 
 private theorem affine_linear_sub (φ : ℝ³ →ᵃ[ℝ] ℝ) (a b : ℝ³) : φ.linear (a - b) = φ a - φ b := by
   simpa using φ.linear_apply_vsub a b
 
-/-- **The capped right prism of type 10 is locally Rupert.**  The apex `x 0` lies strictly on the
+/-- **The capped right prism of type 10 has an inward motion.**  The apex `x 0` lies strictly on the
 inner side of the three lateral facets `1245`, `1346`, `2356`, so it projects (along the
 lateral edges) strictly inside the triangle `123`, and is hidden at the near-axis views of
 Theorem 8.1. -/
-theorem isLocallyRupert_type10_rightPrism (x : Fin 7 → ℝ³) (hx : Function.Injective x)
+theorem hasInwardMotion_type10_rightPrism (x : Fin 7 → ℝ³) (hx : Function.Injective x)
     (hP : RightPrism10 x) (hR : RealizesFaces x (sevenTypeFaces 9)) :
-    IsLocallyRupert (Finset.univ.image x) := by
+    HasInwardMotion (Finset.univ.image x) := by
   classical
   obtain ⟨hP1, hP2, hP3, hP4⟩ := hP
   obtain ⟨fA, hfA⟩ := hR {1, 2, 4, 5} (by decide)
@@ -325,7 +325,7 @@ theorem isLocallyRupert_type10_rightPrism (x : Fin 7 → ℝ³) (hx : Function.I
     have := t10_sign2 (T := det3 z v w + det3 u z w) hρ hD2
       (by rw [cr]; ring) (show fC y - fC A < -fC A by linarith)
     linarith
-  exact isLocallyRupert_cap_translationPrism_right A B C w y hw0 (by rw [real_inner_comm]; exact huw)
+  exact hasInwardMotion_cap_translationPrism_right A B C w y hw0 (by rw [real_inner_comm]; exact huw)
     (by rw [real_inner_comm]; exact hvw) hD e1 e2 e3
 
 end Minimality

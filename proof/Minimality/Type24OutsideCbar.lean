@@ -7,12 +7,12 @@ public import Minimality.Type24
 /-!
 # Outside `C̄` as one generic frame lemma
 
-`isLocallyRupert_outsideCbar_frame`: a simple vertex `o` with neighbours `pa pb pc` such that every other
-point lies in the oblique cone at `o` under the three side planes with ratios `wac wbc wab` is locally Rupert
+`hasInwardMotion_outsideCbar_frame`: a simple vertex `o` with neighbours `pa pb pc` such that every other
+point lies in the oblique cone at `o` under the three side planes with ratios `wac wbc wab` has an inward motion
 unless `wac, wbc, wab > 0` and `Δ = wac wbc wab − wac − wbc − wab − 2 ≥ 0`.  If some ratio is `≤ 0`
 the view `(1, ε, ε)` (weight 1 on that axis, `ε = 1/(2 + |wac| + |wbc| + |wab|)`) is the window view
-(`isLocallyRupert_obliqueView_frame`); otherwise `Δ < 0` and Lemma CV (`isLocallyRupert_cornerView_frame`) applies.
-`isLocallyRupert_type24_outside_Cbar''` is the type-24 corollary (same statement as
+(`hasInwardMotion_obliqueView_frame`); otherwise `Δ < 0` and Lemma CV (`hasInwardMotion_cornerView_frame`) applies.
+`hasInwardMotion_type24_outside_Cbar''` is the type-24 corollary (same statement as
 `isRupert_type24_outside_Cbar'`, one call).  Generic: no type-specific input.
 -/
 
@@ -24,14 +24,14 @@ namespace Minimality
 
 /-- **Outside `C̄` in one frame lemma**: the whole outside-`C̄` argument in one frame lemma (window + corner view), for any simple
 vertex `o` whose three neighbour pairs lie on side planes with shape ratios `wac wbc wab`. -/
-private theorem isLocallyRupert_outsideCbar_frame (V : Finset ℝ³) (o pa pb pc : ℝ³)
+private theorem hasInwardMotion_outsideCbar_frame (V : Finset ℝ³) (o pa pb pc : ℝ³)
     (ha : pa ∈ V) (hb : pb ∈ V) (hc : pc ∈ V)
     (hD : vol3 (pa - o) (pb - o) (pc - o) ≠ 0) {wac wbc wab : ℝ}
     (hC : ¬ (0 < wac ∧ 0 < wbc ∧ 0 < wab ∧ 0 ≤ wac * wbc * wab - wac - wbc - wab - 2))
     (hV : ∀ v ∈ V, v ≠ pa → v ≠ pb → v ≠ pc → v = o ∨ ∃ A B C : ℝ,
       v = o + A • (pa - o) + B • (pb - o) + C • (pc - o) ∧ 0 < A ∧ 0 < B ∧
       0 < C ∧ B + C - wbc * A ≤ 1 ∧ A + C - wac * B ≤ 1 ∧ A + B - wab * C ≤ 1) :
-    IsLocallyRupert V := by
+    HasInwardMotion V := by
   by_cases hω : wbc ≤ 0 ∨ wac ≤ 0 ∨ wab ≤ 0
   · -- window: weight 1 on the axis whose ratio is `≤ 0`, weight `ε` on the other two
     set ε := 1 / (2 + |wac| + |wbc| + |wab|) with hε
@@ -43,9 +43,9 @@ private theorem isLocallyRupert_outsideCbar_frame (V : Finset ℝ³) (o pa pb pc
     have key : ∀ {da db dc : ℝ}, 0 < da + db + dc → (∀ A B C : ℝ, 0 < A → 0 < B → 0 < C →
         B + C - wbc * A ≤ 1 → A + C - wac * B ≤ 1 → A + B - wab * C ≤ 1 →
         0 < A * (db + dc) + da * (1 - B - C) ∧ 0 < B * (da + dc) + db * (1 - A - C) ∧
-        0 < C * (da + db) + dc * (1 - A - B)) → 0 < da → 0 < db → 0 < dc → IsLocallyRupert V := by
+        0 < C * (da + db) + dc * (1 - A - B)) → 0 < da → 0 < db → 0 < dc → HasInwardMotion V := by
       intro da db dc hS hgen hda hdb hdc
-      refine isLocallyRupert_obliqueView_frame V o pa pb pc ha hb hc hD hS ?_
+      refine hasInwardMotion_obliqueView_frame V o pa pb pc ha hb hc hD hS ?_
       intro v hv h1 h2 h3
       rcases hV v hv h1 h2 h3 with rfl | ⟨A, B, C, rfl, hA, hB, hC', s1, s2, s3⟩
       · exact ⟨0, 0, 0, by simp, by linarith, by linarith, by linarith⟩
@@ -70,13 +70,13 @@ private theorem isLocallyRupert_outsideCbar_frame (V : Finset ℝ³) (o pa pb pc
     obtain ⟨h1, h2, h3⟩ := hω
     have hΔ : wac * wbc * wab - wac - wbc - wab - 2 < 0 := by
       by_contra hn; exact hC ⟨h2, h1, h3, not_lt.mp hn⟩
-    exact isLocallyRupert_cornerView_frame V o pa pb pc ha hb hc hD (by linarith) (by linarith)
+    exact hasInwardMotion_cornerView_frame V o pa pb pc ha hb hc hD (by linarith) (by linarith)
       (by linarith) hΔ hV
 
-/-- `isRupert_type24_outside_Cbar'` through the generic frame lemma `isLocallyRupert_outsideCbar_frame`. -/
-theorem isLocallyRupert_type24_outside_Cbar'' {x : Fin 7 → ℝ³} (T : Type24 x)
+/-- `isRupert_type24_outside_Cbar'` through the generic frame lemma `hasInwardMotion_outsideCbar_frame`. -/
+theorem hasInwardMotion_type24_outside_Cbar'' {x : Fin 7 → ℝ³} (T : Type24 x)
     (hC : ¬ (0 < omega3 x ∧ 0 < omega4 x ∧ 0 < omega5 x ∧ 0 ≤ Delta24 x)) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   have gen : ∀ v : Fin 7, v ≠ 0 → v ≠ 1 → v ≠ 2 → v ≠ 6 → ∃ A B C : ℝ,
       x v = x 1 + A • (x 0 - x 1) + B • (x 2 - x 1) + C • (x 6 - x 1) ∧ 0 < A ∧ 0 < B ∧
         0 < C ∧ B + C - omega3 x * A ≤ 1 ∧ A + C - omega4 x * B ≤ 1 ∧
@@ -84,7 +84,7 @@ theorem isLocallyRupert_type24_outside_Cbar'' {x : Fin 7 → ℝ³} (T : Type24 
     intro v h0 h1 h2 h6
     exact ⟨_, _, _, T.rep v, T.X0_pos (by simp [h1, h2, h6]), T.X2_pos (by simp [h0, h1, h6]),
       T.X6_pos (by simp [h0, h1, h2]), T.le236 v, T.le046 v, T.le025 v⟩
-  refine isLocallyRupert_outsideCbar_frame (univ.image x) (x 1) (x 0) (x 2) (x 6) (Type24.mem 0)
+  refine hasInwardMotion_outsideCbar_frame (univ.image x) (x 1) (x 0) (x 2) (x 6) (Type24.mem 0)
     (Type24.mem 2) (Type24.mem 6) T.det_ne (wac := omega4 x) (wbc := omega3 x) (wab := omega5 x)
     (fun h => hC ⟨h.2.1, h.1, h.2.2.1, by unfold Delta24; linarith [h.2.2.2]⟩) ?_
   intro v hv h0 h2 h6

@@ -13,7 +13,7 @@ public import Minimality.Type24SAT.K24.ParS
 * `rect_slide_left`, `rect_slide_right`: on `R` (`05 ⊥ 23`, `05 ⊥ 06`) the front vertices `1 2 6` all lie beyond
   the plane through `0` orthogonal to `04` as soon as `2` does, and all short of the plane through `4` as soon as
   `6` does.
-* `isLocallyRupert_eg_notR2`: the stratum `D` parallelogram, `E ∥ G` is locally Rupert outside the double-overhang piece
+* `hasInwardMotion_eg_notR2`: the stratum `D` parallelogram, `E ∥ G` has an inward motion outside the double-overhang piece
   `R'' = {05 ⊥ 23, 05 ⊥ 06, ⟪x 6 - x 0, x 2 - x 3⟫ ≥ 0, ⟪x 2 - x 0, x 4 - x 0⟫ ≤ 0 ≤ ⟪x 6 - x 4, x 4 - x 0⟫}`.
 -/
 
@@ -249,26 +249,26 @@ private theorem rect_slide_right (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 
       this, hb, k2, ha, h]
 
 /-- **The stratum `D` parallelogram, `E ∥ G`, outside the double overhang `R''`.**  `E ∥ G` enters only as
-`⟪N_E, x 2 - x 3⟫ = 0`.  Cases: off the wall `05 ⊥ 23` (`isLocallyRupert_eg_offWall`); on it, `s < 0`, `h < 0` or `h, s > 0`
-(`isLocallyRupert_eg_wall`); `h = 0 < s` (`isLocallyRupert_eg_h0`); `s = 0` without double overhang (`isLocallyRupert_eg_rect`). -/
-theorem isLocallyRupert_eg_notR2 (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
+`⟪N_E, x 2 - x 3⟫ = 0`.  Cases: off the wall `05 ⊥ 23` (`hasInwardMotion_eg_offWall`); on it, `s < 0`, `h < 0` or `h, s > 0`
+(`hasInwardMotion_eg_wall`); `h = 0 < s` (`hasInwardMotion_eg_h0`); `s = 0` without double overhang (`hasInwardMotion_eg_rect`). -/
+theorem hasInwardMotion_eg_notR2 (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
     (hE : ⟪F.N 4, x 2 - x 3⟫ = 0)
     (hR : ¬ (⟪x 5 - x 0, x 2 - x 3⟫ = 0 ∧ ⟪x 5 - x 0, x 6 - x 0⟫ = 0 ∧ 0 ≤ ⟪x 6 - x 0, x 2 - x 3⟫ ∧
       ⟪x 2 - x 0, x 4 - x 0⟫ ≤ 0 ∧ ⟪x 4 - x 0, x 4 - x 0⟫ ≤ ⟪x 6 - x 0, x 4 - x 0⟫)) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   by_cases hw : ⟪x 5 - x 0, x 2 - x 3⟫ = 0
   swap
-  · exact isLocallyRupert_eg_offWall F hP hE hw
+  · exact hasInwardMotion_eg_offWall F hP hE hw
   by_cases hW : ⟪x 5 - x 0, x 6 - x 0⟫ < 0 ∨ ⟪x 6 - x 0, x 2 - x 3⟫ < 0 ∨
       (0 < ⟪x 6 - x 0, x 2 - x 3⟫ ∧ 0 < ⟪x 5 - x 0, x 6 - x 0⟫)
-  · exact isLocallyRupert_eg_wall F hP hE hw hW
+  · exact hasInwardMotion_eg_wall F hP hE hw hW
   push Not at hW
   obtain ⟨hs0, hh0, hhs⟩ := hW
   rcases hs0.lt_or_eq with hs | hs
   · have hh : ⟪x 6 - x 0, x 2 - x 3⟫ = 0 := le_antisymm (not_lt.1 fun h => absurd (hhs h) (not_le.2 hs)) hh0
-    exact isLocallyRupert_eg_h0 F hP hE hh hs
+    exact hasInwardMotion_eg_h0 F hP hE hh hs
   · have hs' : ⟪x 5 - x 0, x 6 - x 0⟫ = 0 := hs.symm
-    refine isLocallyRupert_eg_rect F hP hE hw hs' ?_
+    refine hasInwardMotion_eg_rect F hP hE hw hs' ?_
     by_cases h2 : ⟪x 2 - x 0, x 4 - x 0⟫ ≤ 0
     · have h6 : ⟪x 6 - x 0, x 4 - x 0⟫ < ⟪x 4 - x 0, x 4 - x 0⟫ := by
         by_contra h6; push Not at h6; exact hR ⟨hw, hs', hh0, h2, h6⟩

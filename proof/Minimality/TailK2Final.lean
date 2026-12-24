@@ -108,11 +108,11 @@ theorem qq_pos_of_lam_nonneg {x : Fin 7 → ℝ³} {s t : ℝ} (H : Facts (Yf x)
 /-! ### (3) the `Lam < 0` branch -/
 
 /-- The two edge-on-face rows (`EO4`, `EO5`): `⟨x6 - x0, x4 - x0⟩ = 0 = ⟨x6 - x0, x5 - x0⟩` in the
-Gram form, valid for any `E` with `¬ IsLocallyRupert` (not landed in Lean; by `isLocallyRupert_or_pair_eq_zero`,
+Gram form, valid for any `E` with `¬ HasInwardMotion` (not landed in Lean; by `hasInwardMotion_or_pair_eq_zero`,
 hypotheses `t > 1`, `q > 1`, `g < 0`, `Lam < 0`). -/
 def EORows (x : Fin 7 → ℝ³) : Prop :=
   ∀ E : Matrix (Fin 3) (Fin 3) ℝ, 0 < E.det →
-    ¬ IsLocallyRupert ((Finset.univ.image (Yf x)).image (emb E)) →
+    ¬ HasInwardMotion ((Finset.univ.image (Yf x)).image (emb E)) →
     ((Eᵀ * E) *ᵥ (Yf x 0 - Yf x 6)) ⬝ᵥ (Yf x 4 - Yf x 0) = 0 ∧
     ((Eᵀ * E) *ᵥ (Yf x 0 - Yf x 6)) ⬝ᵥ (Yf x 5 - Yf x 0) = 0
 

@@ -92,7 +92,7 @@ section geom
 variable {x : Fin 7 → ℝ³}
 
 /-- **The plane of 1456**: `c ≤ k s` and `t c < s e` never hold together (for `a (1 - k) ≤ c (1 - h)`, `h < k`). -/
-theorem plane1456_false (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
+theorem plane1456_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (ht1 : t < 1) (h1 : h ≤ 1) (hg : k ≤ 1 + c)
     (hq : a * (1 - k) - c * (1 - h) ≤ 0) (hhk : h < k) (hks : c ≤ k * s) (hE : t * c < s * e) : False := by
   have hs := H.hs
@@ -170,7 +170,7 @@ theorem plane1456_false (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : 
   linarith [mul_pos (sub_pos.2 hy) h55]
 
 /-- **The plane of 356**: for `1 < s` the line 234/356 is not in the open cone of 1435. -/
-theorem plane356_false (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
+theorem plane356_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (ht1 : t < 1) (hg : k ≤ 1 + c) (hs1 : 1 < s)
     (A1 : a * (e * s + (1 + c - k) * (1 - t)) < h * (s * ((1 + c - k) + e))) (A4 : e * s + (1 + c - k) * (1 - t) < k * (s + t - 1)) : False := by
   have ha := H.ha
@@ -287,7 +287,7 @@ def P356N (N : NF29 x) : Prop :=
   1 < N.s → -N.a0 * (-N.b2 * N.s + (1 + -N.a2 - N.h2) * (1 - N.t)) < N.h0 * (N.s * ((1 + -N.a2 - N.h2) + -N.b2)) →
     N.h2 * (N.s + N.t - 1) ≤ -N.b2 * N.s + (1 + -N.a2 - N.h2) * (1 - N.t)
 
-theorem walls_of (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hOB : OB6 x) (ht1 : N.t < 1) (h1 : N.h0 ≤ 1)
+theorem walls_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hOB : OB6 x) (ht1 : N.t < 1) (h1 : N.h0 ≤ 1)
     (hg : N.a2 + N.h2 ≤ 1) : P1456N N ∧ P356N N := by
   have L : Lt N (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
   have H := cvx_of N ha2 hb0
@@ -299,11 +299,11 @@ theorem walls_of (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha2 : N.a2 < 
 
 end geom
 
-theorem p1456N_of {x : Fin 7 → ℝ³} {N : NF29 x} (hI : IsLocalNopert (univ.image x)) (hD : StageGDomain N)
+theorem p1456N_of {x : Fin 7 → ℝ³} {N : NF29 x} (hI : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N)
     (ht : N.t < 1) (ha : N.a2 + N.h2 ≤ 1) : P1456N N :=
   (walls_of N hI hD.ha2 hD.hb0 hD.hOB ht (Minimality.SlabH0.h0_le_one N hI hD) ha).1
 
-theorem p356N_of {x : Fin 7 → ℝ³} {N : NF29 x} (hI : IsLocalNopert (univ.image x)) (hD : StageGDomain N)
+theorem p356N_of {x : Fin 7 → ℝ³} {N : NF29 x} (hI : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N)
     (ht : N.t < 1) (ha : N.a2 + N.h2 ≤ 1) : P356N N :=
   (walls_of N hI hD.ha2 hD.hb0 hD.hOB ht (Minimality.SlabH0.h0_le_one N hI hD) ha).2
 

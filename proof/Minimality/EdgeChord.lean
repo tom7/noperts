@@ -11,7 +11,7 @@ public import Minimality.TriFacesChord
 The edge analogue of `TriFacetsChord.lean`: two facets `Q1`, `Q2` sharing the
 edge `v w`, viewed along it, with one point `yc` off both facets allowed on the
 far side of the shadow triangle (barycentric value `≤ 1`; every other off point
-`< 1`). From the frame lemma `isLocallyRupert_edge_frame_chord`.
+`< 1`). From the frame lemma `hasInwardMotion_edge_frame_chord`.
 
 This is the reading of Lemma T′ at a corner of the shadow triangle that carries
 a vertical edge: at the special
@@ -27,7 +27,7 @@ open scoped RealInnerProductSpace
 set_option maxHeartbeats 8000000 in
 /-- **Lemma T′ over an edge, in frame coordinates.** As `isRupert_edge_coords`,
 with one point `yc` off both faces allowed on the far side. -/
-theorem isLocallyRupert_edge_coords_chord (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q1 Q2 : Finset ℝ³)
+theorem hasInwardMotion_edge_coords_chord (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q1 Q2 : Finset ℝ³)
     (v w : ℝ³) (hvw : v 2 < w 2) (a b : ℝ³ → ℝ)
     (hy : ∀ p ∈ V, p = oblPt O r1 r2 (a p) (b p) (p 2))
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hint : Q1 ∩ Q2 = {v, w})
@@ -42,7 +42,7 @@ theorem isLocallyRupert_edge_coords_chord (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1
     (xa xb : ℝ³) (hxa : xa ∈ Q1) (hxb : xb ∈ Q2) (hxa2 : xa ∉ Q2) (hxb1 : xb ∉ Q1)
     (yc : ℝ³) (hycV : yc ∈ V) (hyc1 : yc ∉ Q1) (hyc2 : yc ∉ Q2)
     (hin : ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → y ≠ yc → a y / a xa + b y / b xb < 1)
-    (hyc : a yc / a xa + b yc / b xb ≤ 1) : IsLocallyRupert V := by
+    (hyc : a yc / a xa + b yc / b xb ≤ 1) : HasInwardMotion V := by
   classical
   have mem12 : ∀ p, p ∈ Q1 → p ∈ Q2 → p = v ∨ p = w := by
     intro p h1 h2
@@ -232,7 +232,7 @@ theorem isLocallyRupert_edge_coords_chord (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1
         · linear_combination hD
       rw [eA, eB]; conv_lhs => rw [hy yc hycV]
       exact key
-  refine isLocallyRupert_edge_frame_chord O r1 r2 hρ (fun x z => (x, z) ∈ S1) (fun x z => (x, z) ∈ S2)
+  refine hasInwardMotion_edge_frame_chord O r1 r2 hρ (fun x z => (x, z) ∈ S1) (fun x z => (x, z) ∈ S2)
     (zx := v 2) (zx' := w 2) hvw ⟨m0, ca0, cz0, U1⟩
     (chains1 (-1) v w (Or.inr rfl) (Or.inl ⟨rfl, rfl⟩) lo) ⟨n0, cb0, dz0, U2⟩
     (chains2 (-1) v w (Or.inr rfl) (Or.inl ⟨rfl, rfl⟩) lo) ?_ ?_
@@ -327,7 +327,7 @@ theorem isLocallyRupert_edge_coords_chord (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1
 
 set_option maxHeartbeats 4000000 in
 /-- **Lemma T′ over an edge, the edge vertical**, with `v` below `w`. -/
-private theorem isLocallyRupert_facets_edge_vertical_lt_chord (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) (hvw : v 2 < w 2)
+private theorem hasInwardMotion_facets_edge_vertical_lt_chord (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) (hvw : v 2 < w 2)
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hint : Q1 ∩ Q2 = {v, w}) (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ)
     (z1 : ∀ p ∈ Q1, f1 p = 0) (n1 : ∀ p ∈ V, p ∉ Q1 → f1 p < 0)
     (z2 : ∀ p ∈ Q2, f2 p = 0) (n2 : ∀ p ∈ V, p ∉ Q2 → f2 p < 0)
@@ -340,7 +340,7 @@ private theorem isLocallyRupert_facets_edge_vertical_lt_chord (V Q1 Q2 : Finset 
     (xa xb : ℝ³) (hxa : xa ∈ Q1) (hxb : xb ∈ Q2) (hxa2 : xa ∉ Q2) (hxb1 : xb ∉ Q1)
     (yc : ℝ³) (hycV : yc ∈ V) (hyc1 : yc ∉ Q1) (hyc2 : yc ∉ Q2)
     (hin : ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → y ≠ yc → f2 y / f2 xa + f1 y / f1 xb < 1)
-    (hyc : f2 yc / f2 xa + f1 yc / f1 xb ≤ 1) : IsLocallyRupert V := by
+    (hyc : f2 yc / f2 xa + f1 yc / f1 xb ≤ 1) : HasInwardMotion V := by
   classical
   have hvi : v ∈ Q1 ∩ Q2 := by rw [hint]; simp
   have hv1 := (Finset.mem_inter.mp hvi).1; have hv2 := (Finset.mem_inter.mp hvi).2
@@ -439,7 +439,7 @@ private theorem isLocallyRupert_facets_edge_vertical_lt_chord (V Q1 Q2 : Finset 
       rw [this]; linarith
     have swap : ∀ p q z, oblPt O r2 r1 q p z = oblPt O r1 r2 p q z := by
       intro p q z; ext j; fin_cases j <;> simp [oblPt] <;> ring
-    refine isLocallyRupert_edge_coords_chord O r2 r1 hpos' V Q2 Q1 v w hvw b a
+    refine hasInwardMotion_edge_coords_chord O r2 r1 hpos' V Q2 Q1 v w hvw b a
       (fun p _ => by rw [swap]; exact hy p) h2V h1V (by rw [Finset.inter_comm]; exact hint)
       ha2 ha2' hb1 hb1' ⟨p2, hp2, hp21⟩ ⟨p1, hp1, hp12⟩ hcol ?_ ?_
       (fun p hp q hq hpq h1 h2 => (hfar' q hq p hp (Ne.symm hpq) h2 h1).symm) xb xa hxb hxa hxb1 hxa2
@@ -451,13 +451,13 @@ private theorem isLocallyRupert_facets_edge_vertical_lt_chord (V Q1 Q2 : Finset 
     · intro p hp q hq e
       simp only [Prod.mk.injEq] at e
       exact hinjw hp hq (by simp only [Prod.mk.injEq]; exact ⟨e.2, e.1⟩)
-  · exact isLocallyRupert_edge_coords_chord O r1 r2 hpos V Q1 Q2 v w hvw a b (fun p _ => hy p) h1V h2V hint
+  · exact hasInwardMotion_edge_coords_chord O r1 r2 hpos V Q1 Q2 v w hvw a b (fun p _ => hy p) h1V h2V hint
       hb1 hb1' ha2 ha2' ⟨p1, hp1, hp12⟩ ⟨p2, hp2, hp21⟩ hcol hinjv hinjw hfar' xa xb hxa hxb hxa2 hxb1
       yc hycV hyc1 hyc2 (fun y hy h1 h2 hne => by rw [← conv]; exact hin y hy h1 h2 hne)
       (by rw [← conv]; exact hyc)
 
 /-- **Lemma T′ over an edge, the edge vertical.** -/
-theorem isLocallyRupert_facets_edge_vertical_chord (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) (_hvw : v ≠ w)
+theorem hasInwardMotion_facets_edge_vertical_chord (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) (_hvw : v ≠ w)
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hint : Q1 ∩ Q2 = {v, w}) (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ)
     (z1 : ∀ p ∈ Q1, f1 p = 0) (n1 : ∀ p ∈ V, p ∉ Q1 → f1 p < 0)
     (z2 : ∀ p ∈ Q2, f2 p = 0) (n2 : ∀ p ∈ V, p ∉ Q2 → f2 p < 0)
@@ -471,11 +471,11 @@ theorem isLocallyRupert_facets_edge_vertical_chord (V Q1 Q2 : Finset ℝ³) (v w
     (xa xb : ℝ³) (hxa : xa ∈ Q1) (hxb : xb ∈ Q2) (hxa2 : xa ∉ Q2) (hxb1 : xb ∉ Q1)
     (yc : ℝ³) (hycV : yc ∈ V) (hyc1 : yc ∉ Q1) (hyc2 : yc ∉ Q2)
     (hin : ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → y ≠ yc → f2 y / f2 xa + f1 y / f1 xb < 1)
-    (hyc : f2 yc / f2 xa + f1 yc / f1 xb ≤ 1) : IsLocallyRupert V := by
+    (hyc : f2 yc / f2 xa + f1 yc / f1 xb ≤ 1) : HasInwardMotion V := by
   have hvi : v ∈ Q1 ∩ Q2 := by rw [hint]; simp
   have hwi : w ∈ Q1 ∩ Q2 := by rw [hint]; simp
   rcases lt_or_gt_of_ne hvw2 with hlt | hgt
-  · exact isLocallyRupert_facets_edge_vertical_lt_chord V Q1 Q2 v w hlt h1V h2V hint f1 f2 z1 n1 z2 n2
+  · exact hasInwardMotion_facets_edge_vertical_lt_chord V Q1 Q2 v w hlt h1V h2V hint f1 f2 z1 n1 z2 n2
       e1 e2 hne1 hne2 hcol hpar hfarZ xa xb hxa hxb hxa2 hxb1 yc hycV hyc1 hyc2 hin hyc
   · -- the line through `w` is the same vertical line
     have hw : ∀ (f : ℝ³ →ᵃ[ℝ] ℝ), f v = 0 → f (v + ez) = 0 → f w = 0 → f (w + ez) = 0 := by
@@ -487,7 +487,7 @@ theorem isLocallyRupert_facets_edge_vertical_chord (V Q1 Q2 : Finset ℝ³) (v w
       rw [k2, hw0]; rw [k1, h0] at h1; linarith
     have hv1 := (Finset.mem_inter.mp hvi).1; have hv2 := (Finset.mem_inter.mp hvi).2
     have hw1 := (Finset.mem_inter.mp hwi).1; have hw2 := (Finset.mem_inter.mp hwi).2
-    refine isLocallyRupert_facets_edge_vertical_lt_chord V Q1 Q2 w v hgt h1V h2V
+    refine hasInwardMotion_facets_edge_vertical_lt_chord V Q1 Q2 w v hgt h1V h2V
       (by rw [Finset.pair_comm]; exact hint) f1 f2 z1 n1 z2 n2
       (hw f1 (z1 v hv1) e1 (z1 w hw1)) (hw f2 (z2 v hv2) e2 (z2 w hw2)) hne1 hne2 hcol
       (fun p hp q hq hpq h => hpar p hp q hq hpq (by rw [Finset.pair_comm v w]; exact h)) hfarZ
@@ -499,7 +499,7 @@ set_option maxHeartbeats 4000000 in
 `f2`) sharing the edge `v w`, viewed along it: as `isRupert_facets_edge`, except
 that one point `yc` off both facets may lie on the far side `xa xb` of the
 shadow triangle. -/
-theorem isLocallyRupert_facets_edge_chord (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) (hvw : v ≠ w)
+theorem hasInwardMotion_facets_edge_chord (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) (hvw : v ≠ w)
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hint : Q1 ∩ Q2 = {v, w}) (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ)
     (z1 : ∀ p ∈ Q1, f1 p = 0) (n1 : ∀ p ∈ V, p ∉ Q1 → f1 p < 0)
     (z2 : ∀ p ∈ Q2, f2 p = 0) (n2 : ∀ p ∈ V, p ∉ Q2 → f2 p < 0)
@@ -511,11 +511,11 @@ theorem isLocallyRupert_facets_edge_chord (V Q1 Q2 : Finset ℝ³) (v w : ℝ³)
     (xa xb : ℝ³) (hxa : xa ∈ Q1) (hxb : xb ∈ Q2) (hxa2 : xa ∉ Q2) (hxb1 : xb ∉ Q1)
     (yc : ℝ³) (hycV : yc ∈ V) (hyc1 : yc ∉ Q1) (hyc2 : yc ∉ Q2)
     (hin : ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → y ≠ yc → f2 y / f2 xa + f1 y / f1 xb < 1)
-    (hyc : f2 yc / f2 xa + f1 yc / f1 xb ≤ 1) : IsLocallyRupert V := by
+    (hyc : f2 yc / f2 xa + f1 yc / f1 xb ≤ 1) : HasInwardMotion V := by
   classical
   have he : w - v ≠ 0 := sub_ne_zero.mpr hvw.symm
   obtain ⟨R, hR, r, hr, hRe⟩ := exists_rotation_to_ez_pos (w - v) he
-  apply isLocallyRupert_of_isLocallyRupert_image_rotation R hR
+  apply hasInwardMotion_of_hasInwardMotion_image_rotation R hR
   set g := R.toEuclideanLin with hg
   set I := so3Isometry hR with hI
   have hgI : ∀ p, g p = I p := fun p => rfl
@@ -547,7 +547,7 @@ theorem isLocallyRupert_facets_edge_chord (V Q1 Q2 : Finset ℝ³) (v w : ℝ³)
     ⟨fun h => by obtain ⟨q, hq, e⟩ := Finset.mem_image.mp h; rwa [← hginj e], Finset.mem_image_of_mem g⟩
   have allg : ∀ (S : Finset ℝ³) (P : ℝ³ → Prop), (∀ p ∈ S, P (g p)) → ∀ q ∈ S.image g, P q := by
     intro S P h q hq; obtain ⟨p, hp, rfl⟩ := Finset.mem_image.mp hq; exact h p hp
-  refine isLocallyRupert_facets_edge_vertical_chord (V.image g) (Q1.image g) (Q2.image g) (g v) (g w)
+  refine hasInwardMotion_facets_edge_vertical_chord (V.image g) (Q1.image g) (Q2.image g) (g v) (g w)
     (fun h => hvw (hginj h))
     (Finset.image_subset_image h1V) (Finset.image_subset_image h2V)
     (by rw [← Finset.image_inter _ _ hginj, hint, Finset.image_insert, Finset.image_singleton]) F1 F2
@@ -606,7 +606,7 @@ set_option maxHeartbeats 4000000 in
 with an edge apex): as `isRupert_of_facets_edge`, except that one point
 `yc` off both facets may lie on the far side `xa xb` of the shadow triangle
 (barycentric value `≤ 1`); every other such point is strictly inside. -/
-theorem isLocallyRupert_of_facets_edge_chord (V : Finset ℝ³) (hgen : NoThreeCollinear V)
+theorem hasInwardMotion_of_facets_edge_chord (V : Finset ℝ³) (hgen : NoThreeCollinear V)
     (Q1 Q2 : Finset ℝ³) (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (h1f : IsFacet V Q1) (h2f : IsFacet V Q2)
     (v w : ℝ³) (hvw : v ≠ w) (hint : Q1 ∩ Q2 = {v, w})
     (hfarZ : EdgeFar V Q1 Q2 v w)
@@ -616,11 +616,11 @@ theorem isLocallyRupert_of_facets_edge_chord (V : Finset ℝ³) (hgen : NoThreeC
       (∀ p ∈ Q1, f1 p = 0) → (∀ p ∈ V, p ∉ Q1 → f1 p < 0) →
       (∀ p ∈ Q2, f2 p = 0) → (∀ p ∈ V, p ∉ Q2 → f2 p < 0) →
       (∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → y ≠ yc → f2 y / f2 xa + f1 y / f1 xb < 1) ∧
-      f2 yc / f2 xa + f1 yc / f1 xb ≤ 1) : IsLocallyRupert V := by
+      f2 yc / f2 xa + f1 yc / f1 xb ≤ 1) : HasInwardMotion V := by
   obtain ⟨f1, z1, n1⟩ := h1f
   obtain ⟨f2, z2, n2⟩ := h2f
   obtain ⟨hin', hyc⟩ := hin f1 f2 z1 n1 z2 n2
-  exact isLocallyRupert_facets_edge_chord V Q1 Q2 v w hvw h1V h2V hint f1 f2 z1 n1 z2 n2
+  exact hasInwardMotion_facets_edge_chord V Q1 Q2 v w hvw h1V h2V hint f1 f2 z1 n1 z2 n2
     ⟨xa, hxa, hxa2⟩ ⟨xb, hxb, hxb1⟩ hgen hfarZ.1 (hfarZ.2 f1 f2 z1 n1 z2 n2)
     xa xb hxa hxb hxa2 hxb1 yc hycV hyc1 hyc2 hin' hyc
 

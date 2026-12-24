@@ -276,9 +276,9 @@ theorem corner_core_rupert {n : ℕ} (x : Fin n → ℝ³) (c J M : Fin n) (L H 
     (hD : ∀ i, i ≠ c → i ≠ J → i ≠ M → 0 < x i 0)
     (hNj : ∀ i, i ≠ J → x i 1 < L)
     (hOm : ∃ q, H < x q 2) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   obtain ⟨s, hs⟩ := (corner_core x c J M L H hL hH hc hJ hM hQ hD hNj hOm).exists
-  exact FreeAt.isLocallyRupert (U_ne s) hs
+  exact FreeAt.hasInwardMotion (U_ne s) hs
 
 end Minimality.Split.Corner
 
@@ -290,7 +290,7 @@ open Finset
 
 namespace Minimality.Split.Corner
 open Minimality (pt pt_zero pt_one pt_two IsFrame orthoFrameMat orthoFrameMat_apply
-  isLocallyRupert_of_frame_image)
+  hasInwardMotion_of_frame_image)
 
 /-- **Corner Slide Lemma, Euclidean form.**  `c, J, M` the corner and two of its edge ends
 (`e = x J - x c ⟂ f = x M - x c`, both nonzero), `g ≠ 0` orthogonal to both (normal of the
@@ -305,7 +305,7 @@ theorem corner_euclid {n : ℕ} (x : Fin n → ℝ³) (c J M : Fin n) (e f g : �
     (hQ : ∀ i, 0 ≤ ⟪x i - x c, e⟫ ∧ 0 ≤ ⟪x i - x c, f⟫)
     (hNj : ∀ i, i ≠ J → ⟪x i - x c, e⟫ < ⟪e, e⟫)
     (hOm : ∃ q, ⟪f, f⟫ < ⟪x q - x c, f⟫) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   classical
   have hL : 0 < ‖e‖ := norm_pos_iff.2 he0
   have hH : 0 < ‖f‖ := norm_pos_iff.2 hf0
@@ -323,7 +323,7 @@ theorem corner_euclid {n : ℕ} (x : Fin n → ℝ³) (c J M : Fin n) (e f g : �
     · rw [hB, hC, real_inner_smul_left, real_inner_smul_right, hef]; ring
   set d : Fin n → ℝ³ := fun i => pt (‖g‖⁻¹ * ⟪x i - x c, g⟫) (‖e‖⁻¹ * ⟪x i - x c, e⟫)
     (‖f‖⁻¹ * ⟪x i - x c, f⟫) with hd
-  have hcR : IsLocallyRupert (univ.image d) := by
+  have hcR : HasInwardMotion (univ.image d) := by
     obtain ⟨q, hq⟩ := hOm
     refine corner_core_rupert d c J M ‖e‖ ‖f‖ hL hH ?_ ?_ ?_ ?_ ?_ ?_ ⟨q, ?_⟩
     · simp [hd]
@@ -344,7 +344,7 @@ theorem corner_euclid {n : ℕ} (x : Fin n → ℝ³) (c J M : Fin n) (e f g : �
       rw [inv_mul_lt_iff₀ hL]; nlinarith
     · simp only [hd, pt_two]
       rw [lt_inv_mul_iff₀ hH]; nlinarith
-  apply isLocallyRupert_of_frame_image (univ.image x) (v := x c) hFr
+  apply hasInwardMotion_of_frame_image (univ.image x) (v := x c) hFr
   rw [Finset.image_image]
   convert hcR using 2
   funext i

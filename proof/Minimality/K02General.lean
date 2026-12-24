@@ -198,16 +198,16 @@ private theorem k02G_sigma {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts 
     exact le_of_eq (by ring)
 
 /-- (B) `K02` row in general position (cycle `0 2 6 4`, ray `rhoG = n_H x n_C`, generator `x2 - x0`):
-`0 <= <(E^T E)(Y2 - Y0), rhoG>` under `not IsLocallyRupert`. -/
+`0 <= <(E^T E)(Y2 - Y0), rhoG>` under `not HasInwardMotion`. -/
 theorem k02_gen_of_not_rupert {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
     (hDel : 0 < DelG Y) (hWD : 0 < WDG Y) (hW : 0 < Y 3 1 + Y 3 2 - 1)
     (h4 : dD Y 4 ≤ dD Y 0) (h5 : dD Y 5 < dD Y 0) (hc : cK Y 6 < cK Y 3)
     (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
-    (hnot : ¬ IsLocallyRupert ((Finset.univ.image Y).image (emb E))) :
+    (hnot : ¬ HasInwardMotion ((Finset.univ.image Y).image (emb E))) :
     0 ≤ ((Eᵀ * E) *ᵥ (Y 2 - Y 0)) ⬝ᵥ rhoG Y := by
   by_contra hlt
   push Not at hlt
-  exact hnot (isLocallyRupert_of_conv_pair_closure (by norm_num : 3 ≤ 4) E hE _
+  exact hnot (hasInwardMotion_of_conv_pair_closure (by norm_num : 3 ≤ 4) E hE _
     (k02_inj_215 H) (Finset.univ.image Y) k02_mem_215 ((k02G_closure H hDel hWD hW h4 h5 hc).2)
     (k02G_sigma H hDel hWD hW h4 h5 hc) hlt)
 

@@ -7,7 +7,7 @@ public import Minimality.TriShadowMid
 /-!
 # Lemma T with a middle vertex tied with the first far end
 
-`isLocallyRupert_triShadow_mid` assumes the middle vertex `M` strictly below the far end `P` of the
+`hasInwardMotion_triShadow_mid` assumes the middle vertex `M` strictly below the far end `P` of the
 first chain.  When the two tie in depth (the rectangle case,
 `P` and `M` the tops of the two vertical far edges), the cycle is read with `M` as the last vertex
 of the first chain: `TriSeq (m + 1) n`.  This needs `P` above its chain predecessor, which holds
@@ -22,12 +22,12 @@ open scoped RealInnerProductSpace
 set_option maxHeartbeats 4000000 in
 /-- **Lemma T in the oblique frame, general mixed tilt, with a middle vertex tied with the first
 far end** (the rectangle case, first face a triangle).  As
-`isLocallyRupert_triShadow_mid`, but the middle vertex `M` is allowed to tie with, or even lie above,
+`hasInwardMotion_triShadow_mid`, but the middle vertex `M` is allowed to tie with, or even lie above,
 the far end `P` of the first chain: the cycle is then read as the chain `C1, M` followed by `C2`
 reversed, `P` being a vertex of the first (concave) chain, which needs `P` above its predecessor
 (`hPrev`, the sector in which the far end of the triangle is the top of the face).  Then the
 depths along the cycle satisfy `TriSeq (m + 1) n`, whatever the order of `s z_M` and `s z_P`. -/
-theorem isLocallyRupert_triShadow_midP (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n : ℕ}
+theorem hasInwardMotion_triShadow_midP (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n : ℕ}
     (hm : 1 ≤ m) (hn : 1 ≤ n) (s : ℝ) (hs : s = 1 ∨ s = -1) {α β : ℝ} (hα : 0 < α)
     (hβ : 0 < β) (ca cz cb dz : ℕ → ℝ)
     (hca0 : ca 0 = 0) (hcb0 : cb 0 = 0) (hdz0 : dz 0 = cz 0)
@@ -48,7 +48,7 @@ theorem isLocallyRupert_triShadow_midP (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2
       (a = 0 → ∀ l, l < n → y ≠ oblPt O r1 r2 0 (cb (l + 1)) (dz (l + 1)) →
         y ≠ oblPt O r1 r2 0 (cb l) (dz l) →
         s * ((cb l - cb (l + 1)) * (z - dz (l + 1)) - (dz l - dz (l + 1)) * (b - cb (l + 1))) < 0))
-    (hMQ : s * dz n < s * zM) (hPrev : s * cz (m - 1) < s * cz m) : IsLocallyRupert V := by
+    (hMQ : s * dz n < s * zM) (hPrev : s * cz (m - 1) < s * cz m) : HasInwardMotion V := by
   obtain ⟨Z, hZ1, hZM, hZ2, -, hconcZ, hconvZ, fin⟩ := triShadow_mid_core O r1 r2 hρ
     (K := m + 1 + n + 1) (by omega) hm hn s hs hα hβ ca cz cb dz hca0 hcb0 hdz0 hca hcb V aM bM zM
     hMV hM1 hM2 hC1V hC2V hVc

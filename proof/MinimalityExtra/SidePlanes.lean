@@ -256,7 +256,7 @@ theorem freeAt_of_direction {V : Finset ℝ³} {a u : ℝ³} (ha : a ∈ V) (H :
 
 theorem isLocallyRupert_of_freeAt {V : Finset ℝ³} {u : ℝ³} (hu : u ≠ 0) (h : FreeAt V u) : IsLocallyRupert V := by
   obtain ⟨ω, τ, hc⟩ := h
-  exact Minimality.isLocallyRupert_of_tiltCert V u hu ω τ fun v hv => (tiltCert_iff ..).1 (hc v hv)
+  exact (Minimality.hasInwardMotion_of_tiltCert V u hu ω τ fun v hv => (tiltCert_iff ..).1 (hc v hv)).isLocallyRupert
 
 theorem _root_.MinimalityExtra.capIsHidden : CapIsHidden := by
   rintro V a x y z w u f g h k ha H kx ky kz ka fw gw hw kw ⟨p, q, r, hp, hq, hr, rfl⟩ hfree

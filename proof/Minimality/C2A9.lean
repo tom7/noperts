@@ -147,7 +147,7 @@ theorem cell2_rupert_mod3 (hRes : C2Asm.C2ResK0 ∧ C2Asm.C2ResTieQ1 ∧ C2Asm.C
       CoreRestDomain x F s t → ¬ Minimality.T24.Z0.FacetCellF (sym24 F) → BoxL1a x F → BoxR1a x F →
       (LC126Fail x F ∨ LC126Tie x F) → G10DULeafAnte x F →
       (Yf x 3 1 ≤ 1 ∨ 1 < Yf x 5 0) → (Yf x 3 2 ≤ 1 ∨ 1 < Yf x 4 0) →
-      Yf x 3 1 ≤ 1 → 1 < Yf x 3 2 → IsLocallyRupert (univ.image x) :=
+      Yf x 3 1 ≤ 1 → 1 < Yf x 3 2 → HasInwardMotion (univ.image x) :=
   C2Asm.cell2_rupert_mod ⟨hRes.1, hRes.2.1, hRes.2.2, c2ResBEx_holds, c2ResBY9_holds⟩
 
 end Minimality.C2A9

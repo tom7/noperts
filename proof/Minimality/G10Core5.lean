@@ -79,7 +79,7 @@ private theorem inner_V012_nonneg {y : Fin 7 → ℝ³} (hM : 0 < M22_012 y) (hh
 
 /-- `grand_miracle_w7` with `h012 (x o pi24) 4 >= 1` (weak) and `t > 0` (only `t = 0` needed it strict). -/
 private theorem grand_miracle_w7_weak (F : S0xFac 9 s0x_S24 x) {s τ : ℝ} (hCR : CoreRestDomain x F s τ)
-    (hR : ¬ IsLocallyRupert (univ.image x)) (hL1 : BoxL1 x F) (hR1 : BoxR1 x F)
+    (hR : ¬ HasInwardMotion (univ.image x)) (hL1 : BoxL1 x F) (hR1 : BoxR1 x F)
     (hd : Yf x 5 0 ≤ 1) (h5 : 1 < h012 x 5) (h5' : 1 ≤ h012 (x ∘ pi24) 4)
     {t : ℝ} (ht0 : 0 < t) (ht1 : t ≤ omega3 x) : zt x t 0 < zt x t 5 := by
   have hCR' := G13Assembly2.coreRest_mirror hCR hR
@@ -145,16 +145,16 @@ private theorem grand_miracle_w7_weak (F : S0xFac 9 s0x_S24 x) {s τ : ℝ} (hCR
 
 /-! ### 2. The cells -/
 
-/-- Core: with `h5 > 1`, weak `h5' >= 1`: locally Rupert on `q > 1, d <= 1`. -/
+/-- Core: with `h5 > 1`, weak `h5' >= 1`: an inward motion on `q > 1, d <= 1`. -/
 theorem cell_core_weak (F : S0xFac 9 s0x_S24 x) {s τ : ℝ} (hCR : CoreRestDomain x F s τ)
     (hL1 : BoxL1 x F) (hR1 : BoxR1 x F) (hq : 1 < Yf x 3 1) (hd : Yf x 5 0 ≤ 1)
     (h5 : 1 < h012 x 5) (h5' : 1 ≤ h012 (x ∘ pi24) 4) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   by_contra hnot
   have hCb : CbarIn x := Minimality.ChainTails3.cbarIn_of_coreRestDomain hCR
   have hz := grand_miracle_w7_weak F hCR hnot hL1 hR1 hd h5 h5'
     (tstar_pos F hCb hq) (tstar_le_o3 hCb)
-  rcases isLocallyRupert_or_patII7' F hCb (noFC hCR) hq hz with h | h
+  rcases hasInwardMotion_or_patII7' F hCb (noFC hCR) hq hz with h | h
   · exact hnot h
   · exact patII7w_false_gen F (tstar_pos F hCb hq) (min_le_right _ _)
       (n3_w7_tstar_nonneg F hCb (noFC hCR)) hz.le (hpos_of_d_le_one F hCb hd) h

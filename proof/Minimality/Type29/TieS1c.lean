@@ -246,11 +246,11 @@ variable {x : Fin 7 → ℝ³}
 /-- **Wall Q1**: `q ≤ 0` at `s = 1`. -/
 def WallQ1N (N : NF29 x) : Prop := N.s = 1 → -N.a0 * (1 - N.h2) ≤ -N.a2 * (1 - N.h0)
 
-theorem wallQ1_of (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N) (hW : TieS1.WallS1N x N) (hW' : TieS1b.WallS1bN x N) : WallQ1N N := by
+theorem wallQ1_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (hW : TieS1.WallS1N x N) (hW' : TieS1b.WallS1bN x N) : WallQ1N N := by
   intro hs
   by_contra hq
   push Not at hq
-  have no : ¬ LexAny29 (s0x_fac29 N.facets) := fun h => hN.2 (Minimality.Gen.lexAny_isLocallyRupert _ N.inj h)
+  have no : ¬ LexAny29 (s0x_fac29 N.facets) := fun h => hN.2 (Minimality.Gen.lexAny_hasInwardMotion _ N.inj h)
   have h1 := Minimality.SlabH0.h0_le_one N hN hD
   have hq' : 0 < g5 N := by unfold g5; linarith
   obtain ⟨hL, hUB⟩ := hW hs hq

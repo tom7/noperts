@@ -19,6 +19,12 @@ theorem isLocallyRupert_neg (V : Finset ℝ³) (h : IsLocallyRupert (V.image Neg
   rwa [Finset.image_image, show ((fun x : ℝ³ => (-1 : ℝ) • x) ∘ Neg.neg) = id by
     funext x; simp, Finset.image_id] at this
 
+/-- A reflection preserves `HasInwardMotion` (point reflection = scaling by `-1`). -/
+theorem hasInwardMotion_neg (V : Finset ℝ³) (h : HasInwardMotion (V.image Neg.neg)) : HasInwardMotion V := by
+  have := hasInwardMotion_image_smul (-1) (by norm_num) _ h
+  rwa [Finset.image_image, show ((fun x : ℝ³ => (-1 : ℝ) • x) ∘ Neg.neg) = id by
+    funext x; simp, Finset.image_id] at this
+
 variable {n : ℕ}
 
 /-- The corner frame at vertex `v` with edge vectors to `p q r` as columns. -/
@@ -54,20 +60,20 @@ theorem frame_image (x : Fin n → ℝ³) (v p q r : Fin n) (hE : (frameE x v p 
   rw [Finset.image_image, Finset.image_image]
   exact (Finset.image_congr fun i _ => frame_eq x v p q r hE i)
 
-/-- **Frame reduction.**  A solid with a nondegenerate corner frame is locally Rupert as soon as every positively
-oriented frame map `E'` with the same Gram matrix makes the frame-coordinate polytope locally Rupert (a negative
+/-- **Frame reduction.**  A solid with a nondegenerate corner frame has an inward motion as soon as every positively
+oriented frame map `E'` with the same Gram matrix gives the frame-coordinate polytope an inward motion (a negative
 orientation is handled by the reflection `x ↦ -x`, which replaces `E` by `-E`). -/
-theorem isLocallyRupert_of_frame (x : Fin n → ℝ³) (v p q r : Fin n) (hE : (frameE x v p q r).det ≠ 0)
+theorem hasInwardMotion_of_frame (x : Fin n → ℝ³) (v p q r : Fin n) (hE : (frameE x v p q r).det ≠ 0)
     (h : ∀ E' : Matrix (Fin 3) (Fin 3) ℝ, 0 < E'.det →
       E'ᵀ * E' = (frameE x v p q r)ᵀ * frameE x v p q r →
-      IsLocallyRupert ((univ.image (frameY x v p q r)).image (emb E'))) :
-    IsLocallyRupert (univ.image x) := by
+      HasInwardMotion ((univ.image (frameY x v p q r)).image (emb E'))) :
+    HasInwardMotion (univ.image x) := by
   rcases lt_or_gt_of_ne hE with hneg | hpos
   · have hd : 0 < (-(frameE x v p q r)).det := by
       rw [Matrix.det_neg]; norm_num; linarith
     have h1 := h _ hd (by simp)
-    have h2 := isLocallyRupert_image_add (-x v) _ h1
-    refine isLocallyRupert_neg _ ?_
+    have h2 := hasInwardMotion_image_add (-x v) _ h1
+    refine hasInwardMotion_neg _ ?_
     convert h2 using 1
     simp only [Finset.image_image]
     refine Finset.image_congr fun i _ => ?_
@@ -76,7 +82,7 @@ theorem isLocallyRupert_of_frame (x : Fin n → ℝ³) (v p q r : Fin n) (hE : (
       unfold emb; rw [Matrix.neg_mulVec]; rfl
     simp only [Function.comp, this]
     rw [e]; abel
-  · have h2 := isLocallyRupert_image_add (x v) _ (h _ hpos rfl)
+  · have h2 := hasInwardMotion_image_add (x v) _ (h _ hpos rfl)
     rwa [← frame_image x v p q r hE] at h2
 
 end Minimality.Frame
