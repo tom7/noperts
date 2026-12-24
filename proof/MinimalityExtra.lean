@@ -2178,6 +2178,60 @@ def TetrahedronChainsExist : Prop :=
 
 end TetrahedronChain
 
+section AcuteCorner
+
+open scoped RealInnerProductSpace
+
+/-! ## A corner with an acute angle -/
+
+/-- **The acute corner theorem.** Look at a solid along the direction from its vertex `c` to a point `d`
+(usually the other end of an edge at `c`), and call this direction up. Suppose that
+
+- the shadow is a convex quadrilateral with the corners `c`, `p`, `q`, `r` in this order: The diagonals
+  `cq` and `pr` cross in the shadow. At the crossing `cq` is not below `pr`;
+- every other vertex projects into the interior of the shadow, or lies above `c` or above one of the sides
+  `cp`, `cr`, or lies below `q` or below one of the sides `pq`, `qr`. (If `d` is a vertex, it is above `c`.)
+
+If one of the angles `pcd`, `rcd` is acute, then the solid is locally Rupert.
+
+If `c` has degree 3, with the neighbors `p`, `r`, `d`, then `cq` is never below `pr`, since `cpr` is the
+plane of a face, and no vertex projects outside the two sides at `c`.
+
+The vertices `c = (7, 7, 7)`, `d = (7, 7, -7)`, `p = (-7, 7, 7)`, `q = (-4, -4, 3)`, `r = (7, -7, 7)` of the
+Septopert satisfy all conditions except the last one: Both angles are right angles. The Septopert is a
+Nopert, so "acute" cannot be weakened to "not obtuse".
+
+Why: Tilt the view a little, away from `q`. Then the rim is `c`, `p`, `q`, `r`, and every other
+vertex is strictly inside. The view has two peaks only if `c` and `q` are both above `p` and `r`, or both
+below. The acute angle excludes the first. If both angles are acute, then `q` is higher than the lower one
+of `p` and `r`, because `cq` passes above `pr` and `c` is lower than both. -/
+def AcuteCornerIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (c d p q r : ℝ³), c ∈ V → p ∈ V → q ∈ V → r ∈ V →
+    AffineIndependent ℝ ![c, p, r, d] →
+    (∃ y ∈ openSegment ℝ c q, ∃ t : ℝ, 0 ≤ t ∧ y - t • (d - c) ∈ openSegment ℝ p r) →
+    (∀ v ∈ V, v ≠ c → v ≠ p → v ≠ q → v ≠ r →
+      (∃ t : ℝ, v + t • (d - c) ∈ intrinsicInterior ℝ (convexHull ℝ {c, p, q, r})) ∨
+      (∃ t : ℝ, 0 < t ∧ v - t • (d - c) ∈ {c} ∪ openSegment ℝ c p ∪ openSegment ℝ c r) ∨
+      (∃ t : ℝ, 0 < t ∧ v + t • (d - c) ∈ {q} ∪ openSegment ℝ p q ∪ openSegment ℝ q r)) →
+    0 < ⟪p - c, d - c⟫ ∨ 0 < ⟪r - c, d - c⟫ →
+    IsLocallyRupert V
+
+/-- **A triangular shadow with hidden vertices.** Suppose that the shadow of a solid along the direction
+from `c` to `d` is the triangle `cpr`, and that every other vertex projects into its interior, or lies
+above `c` or above one of the sides `cp`, `cr`, or below the side `pr`. Then the solid is locally Rupert.
+There is no condition on the angles. In `TriangularShadowIsLocallyRupert` all other vertices project into
+the interior. -/
+def TriangularCornerIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (c d p r : ℝ³), c ∈ V → p ∈ V → r ∈ V →
+    AffineIndependent ℝ ![c, p, r, d] →
+    (∀ v ∈ V, v ≠ c → v ≠ p → v ≠ r →
+      (∃ t : ℝ, v + t • (d - c) ∈ intrinsicInterior ℝ (convexHull ℝ {c, p, r})) ∨
+      (∃ t : ℝ, 0 < t ∧ v - t • (d - c) ∈ {c} ∪ openSegment ℝ c p ∪ openSegment ℝ c r) ∨
+      (∃ t : ℝ, 0 < t ∧ v + t • (d - c) ∈ openSegment ℝ p r)) →
+    IsLocallyRupert V
+
+end AcuteCorner
+
 section SevenVertexTypes
 
 /-! There are five types of solids with seven vertices and only triangular faces. Two of them are
