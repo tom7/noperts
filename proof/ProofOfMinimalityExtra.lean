@@ -36,6 +36,7 @@ public import MinimalityExtra.FlatSolids
 public import MinimalityExtra.FlatRupert
 public import MinimalityExtra.FlatNoperts
 public import MinimalityExtra.SeptopertSmallTriangle
+public import MinimalityExtra.PlanesAtCap
 public import MinimalityExtra.NearSeptopert
 public import MinimalityExtra.Revolution
 public import MinimalityExtra.CompactFamily
@@ -1139,3 +1140,6 @@ info: 'MinimalityExtra.greatCircleIsNotRupert' depends on axioms: [propext, Clas
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.greatCircleIsNotRupert
+
+/-- info: 'MinimalityExtra.planesAtCapMeetHasTriangularShadow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms MinimalityExtra.planesAtCapMeetHasTriangularShadow

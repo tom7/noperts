@@ -3916,6 +3916,25 @@ def CapSidePlanesMeetHasTriangularShadow : Prop :=
     0 < k a → f a < 0 → g a < 0 → h a < 0 →
     f w = 0 → g w = 0 → h w = 0 → k w < 0 → HasTriangularShadow V
 
+/-- **The planes around a triangle at a cap, chosen freely.** As `CapSidePlanesMeetHasTriangularShadow`, but the plane at a side of the triangle
+`xyz` may also contain the cap `a`. So if `a` is a vertex with the three neighbors `x`, `y`, `z`, then at each side we may take the plane of
+either of the two faces there: the face at `a`, or the face beyond the side. If the three planes meet in a point `w` on the side of the other vertices, then
+the solid has a triangular shadow, and it is locally Rupert.
+
+The condition on each plane is that it does not contain `a`, or that it contains no vertex below the triangle. The plane of a triangular face `yza` is of the second kind.
+
+Why: Let the plane at the side `yz` contain `a`. Turn it a little about `yz`, so that `a` is strictly inside. The point where the three planes meet moves on the line
+through `x` and `w`, toward `x`, and stays below the triangle.
+
+In a nopert, such planes never meet below the triangle. This gives the signs of seven determinants of three normals at each vertex of
+degree three. -/
+def PlanesAtCapMeetHasTriangularShadow : Prop :=
+  ∀ (V : Finset ℝ³) (a x y z w : ℝ³) (f g h k : ℝ³ →ᵃ[ℝ] ℝ), AreSidePlanes V x y z f g h → a ∈ V →
+    k x = 0 → k y = 0 → k z = 0 → (∀ v ∈ V, v ≠ x → v ≠ y → v ≠ z → v ≠ a → k v < 0) → 0 < k a →
+    (f a < 0 ∨ ∀ v ∈ V, k v < 0 → f v < 0) → (g a < 0 ∨ ∀ v ∈ V, k v < 0 → g v < 0) →
+    (h a < 0 ∨ ∀ v ∈ V, k v < 0 → h v < 0) →
+    f w = 0 → g w = 0 → h w = 0 → k w < 0 → HasTriangularShadow V
+
 /-- **A cap that is always hidden.** Let the vertex `a` be on the positive side of the plane `k = 0` of the triangle
 `xyz`, and let supporting planes at the three sides of the triangle meet in a point `w` on the same side. Look in any
 direction `u` from `w` into the triangle. If the view `u` of the other vertices is free (`FreeAt`), then the view
