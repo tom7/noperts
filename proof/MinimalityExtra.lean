@@ -3835,6 +3835,53 @@ def ZigzagShadowIsNotFree : Prop :=
 
 end AnySlidingSides
 
+section Counterforces
+
+/-- A motion `(ω, τ)` gives the point `v` the velocity `ω × v + τ`. At the outline `r 0, r 1, …` of the shadow along `u`,
+it *opens weakly* if no end of a side moves to the outer side of the line of that side. The ends may move along the line, or stand still. -/
+def OpensWeakly {k : ℕ} (r : ZMod k → ℝ³) (u ω τ : ℝ³) : Prop :=
+  ∀ m, 0 ≤ det3 (r (m + 1) - r m) (cross ω (r m) + τ) u ∧ 0 ≤ det3 (r (m + 1) - r m) (cross ω (r (m + 1)) + τ) u
+
+/-- Put forces on the ends of the sides of the outline: At the side from `r m` to `r (m + 1)`, the force `c m` on `r m` and the force `d m`
+on `r (m + 1)`, both perpendicular to the side on the screen, and to the inside (`c m ≥ 0`, `d m ≥ 0`). A force is allowed only where the
+motion `(ω, τ)` does not move the end off the line of the side. The motion has *no counterforces* if such forces are in balance
+(the sum of the forces is zero, and the sum of the torques is zero) only if all of them are zero. -/
+def HasNoCounterforces {k : ℕ} [NeZero k] (r : ZMod k → ℝ³) (u ω τ : ℝ³) : Prop :=
+  ∀ c d : ZMod k → ℝ, (∀ m, 0 ≤ c m ∧ 0 ≤ d m) →
+    (∀ m, c m ≠ 0 → det3 (r (m + 1) - r m) (cross ω (r m) + τ) u = 0) →
+    (∀ m, d m ≠ 0 → det3 (r (m + 1) - r m) (cross ω (r (m + 1)) + τ) u = 0) →
+    ∑ m, (c m + d m) • cross u (r (m + 1) - r m) = 0 →
+    ∑ m, cross (c m • r m + d m • r (m + 1)) (cross u (r (m + 1) - r m)) = 0 → ∀ m, c m = 0 ∧ d m = 0
+
+/-- **A motion that opens the shadow weakly is often enough.** Let the shadow along `u` be a polygon with the corners `r 0, r 1, …`,
+counterclockwise, with all other vertices strictly inside. Suppose that in some motion no end of a side moves to the outer side of
+the line of that side. Some ends may move along the line, and some corners may stand still. If no forces at these ends are in balance
+(`HasNoCounterforces`), then the view is free, and so the solid is locally Rupert.
+
+A simple case: The conditions that an end stays on the line of its side are linear equations for the motion. If those that hold
+are linearly independent, then there are no counterforces. So one can look for a motion that keeps a few ends on their lines, and only has to
+check signs at the others. In `ShadowWithSlidingSidesIsFree`, four ends stay on their lines. With a corner that stands still and one
+neighbor that moves along the side between them, there are three equations, and one more can be chosen.
+
+Why: If there are no counterforces, then a second motion moves all these ends to the inner side (this is Gordan's
+theorem on linear inequalities). Add a small multiple of it to the first motion. -/
+def MotionWithoutCounterforcesIsFree : Prop :=
+  ∀ (V : Finset ℝ³) (k : ℕ) [NeZero k] (r : ZMod k → ℝ³) (u ω τ : ℝ³), (∀ m, r m ∈ V) →
+    (∀ m, IsStrictSide V (r m) (r (m + 1)) u) → OpensWeakly r u ω τ → HasNoCounterforces r u ω τ →
+    FreeAt V u ∧ IsLocallyRupert V
+
+/-- **A motion without counterforces next to a given view.** Tilt the view `u` a little toward `w`, and suppose that the shadow is then the polygon
+`r 0, r 1, …`, with all other vertices strictly inside. At `u` itself some vertices may be on the sides. If a motion opens the outline weakly at `u`
+and has no counterforces there, then the solid is locally Rupert. -/
+def MotionWithoutCounterforcesNextToAViewIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (k : ℕ) [NeZero k] (r : ZMod k → ℝ³) (u w ω τ : ℝ³), (∀ m, r m ∈ V) →
+    (∀ m, ∀ v ∈ V, v ≠ r m → v ≠ r (m + 1) →
+      0 < det3 (r (m + 1) - r m) (v - r m) u ∨
+        det3 (r (m + 1) - r m) (v - r m) u = 0 ∧ 0 < det3 (r (m + 1) - r m) (v - r m) w) →
+    OpensWeakly r u ω τ → HasNoCounterforces r u ω τ → IsLocallyRupert V
+
+end Counterforces
+
 section SevenVertexTypes
 
 /-! There are five types of solids with seven vertices and only triangular faces. Two of them are

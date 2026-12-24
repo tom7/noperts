@@ -38,6 +38,7 @@ public import MinimalityExtra.FlatNoperts
 public import MinimalityExtra.SeptopertSmallTriangle
 public import MinimalityExtra.PlanesAtCap
 public import MinimalityExtra.SlidingSides
+public import MinimalityExtra.Counterforces
 public import MinimalityExtra.Small10Far
 public import MinimalityExtra.RobustNopertsFrom10
 public import MinimalityExtra.ThreefoldEdge
@@ -1202,6 +1203,20 @@ info: 'MinimalityExtra.zigzagShadowIsNotFree' depends on axioms: [propext, Class
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.zigzagShadowIsNotFree
+
+/--
+info: 'MinimalityExtra.motionWithoutCounterforcesIsFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.motionWithoutCounterforcesIsFree
+
+/--
+info: 'MinimalityExtra.motionWithoutCounterforcesNextToAViewIsLocallyRupert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.motionWithoutCounterforcesNextToAViewIsLocallyRupert
 
 /--
 info: 'MinimalityExtra.slidingSideWithVerticesOverItIsLocallyRupert' depends on axioms: [propext,
