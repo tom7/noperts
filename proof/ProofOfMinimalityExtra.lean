@@ -32,6 +32,7 @@ public import MinimalityExtra.TorqueForms
 public import MinimalityExtra.TwoDisjointFaces
 public import MinimalityExtra.QuadrilateralTwoSides
 public import MinimalityExtra.LinearDepth
+public import MinimalityExtra.SmallNoperts
 public import MinimalityExtra.FreeCorners
 public import MinimalityExtra.SymmetricBipyramid
 public import MinimalityExtra.VertexOverBoundary
@@ -685,6 +686,17 @@ info: 'MinimalityExtra.rigidNopertIsRobust' depends on axioms: [propext, Classic
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.rigidNopertIsRobust
+
+/-- info: 'MinimalityExtra.small14_near' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms MinimalityExtra.small14_near
+/-- info: 'MinimalityExtra.rigid_small14' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms MinimalityExtra.rigid_small14
+/-- info: 'MinimalityExtra.nineFaces_near' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms MinimalityExtra.nineFaces_near
+/-- info: 'MinimalityExtra.small14IsRobustNopert_of_far' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms MinimalityExtra.small14IsRobustNopert_of_far
+/-- info: 'MinimalityExtra.nineFacesIsRobustNopert_of_far' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms MinimalityExtra.nineFacesIsRobustNopert_of_far
 
 /--
 info: 'MinimalityExtra.rigidNopertVerticesCanBeSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
