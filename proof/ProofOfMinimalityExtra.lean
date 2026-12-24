@@ -43,6 +43,7 @@ public import MinimalityExtra.RobustNopertsFrom10
 public import MinimalityExtra.ThreefoldEdge
 public import MinimalityExtra.ThreefoldFace
 public import MinimalityExtra.SymmetricNoperts
+public import MinimalityExtra.NearSeptopertOfTables
 public import MinimalityExtra.FamilyCubes
 public import MinimalityExtra.NearSeptopert
 public import MinimalityExtra.SeptopertRigid
@@ -1117,6 +1118,17 @@ info: 'MinimalityExtra.sevenVertexNopertFacesStayApart' depends on axioms: [prop
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.sevenVertexNopertFacesStayApart
+
+-- The Noperts near the Septopert, given its three tables (`checkSeptopertFar`, `checkSeptopertArcFit`, `checkSeptopertCapFit`).
+/-- info: 'MinimalityExtra.nopertsNearSeptopert_of_tables' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.nopertsNearSeptopert_of_tables
+
+-- The Noperts near the Septopert. The hypotheses say that a fit of the Septopert into itself has nearly equal orientations, and that
+-- the fits near the views of two regions are trivial.
+/-- info: 'MinimalityExtra.M7Near.nopertsNearSeptopert_of_reduction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.M7Near.nopertsNearSeptopert_of_reduction
+/-- info: 'MinimalityExtra.M7Near.near_or_cap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.M7Near.near_or_cap
 
 -- The Noperts near the SeptopertM18. The hypotheses are tables that compiled programs check
 -- (`checkSeptopertM18Far`, `checkSeptopertM18ArcFit`, `checkSeptopertM18CapFit`).

@@ -3,9 +3,7 @@ import SeptopertM18
 /-!
 # SeptopertM18 uses only the standard axioms
 
-SeptopertM18 cannot be imported together with the Septopert (both define
-`MatrixPose.mirrorTie`), so its check is in its own file; see `Tests/Axioms.lean`
-for the others.
+See `Tests/Axioms.lean` for the others.
 -/
 
 open Lean Elab Command in
