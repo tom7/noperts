@@ -10,6 +10,7 @@ public import MainTheorem
 public import Rupert.LocallyRupert
 public import Mathlib.Analysis.Convex.Intrinsic
 public import Mathlib.Analysis.Convex.Extreme
+public import Mathlib.Geometry.Euclidean.Angle.Unoriented.Affine
 public import Mathlib.LinearAlgebra.LinearIndependent.Basic
 public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 
@@ -2253,6 +2254,59 @@ def SeptopertM18IsLocallyUnique : Prop :=
       ∃ g : ℝ³ ≃ᵃⁱ[ℝ] ℝ³, ∀ (π : Equiv.Perm (Fin 3)) (i : Fin 7), ∃ j, ∀ k,
         g (w i) (π k) = g (w j) k
 
+/-- **Views along an arc where a solid with a three-fold axis is only just rigid.** The solid has the apex `0`, the neighbors
+`p 0`, `p 1`, `p 2` of the apex, at distance `1` and with the same product `g` for any two of them, and the three vertices
+`x p i + x p j + z p k`. The SeptopertM18 is similar to the one with `x = 64/81`, `z = 22/81`, `g = 0`; `x₀` and `z₀` can be these
+numbers, or others with the inequalities below.
+
+Look along `p 2 - t p 0` with `0 ≤ t ≤ z / x`, or nearly so. For `g ≤ 0` the angles at the apex are at least right angles. Then no
+shadow fits into this one after a small rotation, not even with contact, except in the trivial way. One number `δ` serves for all
+these views and for all solids of this kind close to the first one. To first order there is a motion that keeps the shadow inside.
+Along it one edge at the apex becomes more nearly perpendicular to the view, so its shadow gets longer, but it already spans the
+outline there, because the angle at the apex is not acute. -/
+def ThreefoldArcIsRigid : Prop :=
+  ∀ x₀ z₀ : ℝ, 1 / 2 < x₀ → x₀ < 1 → 0 < z₀ → z₀ < x₀ ^ 2 → x₀ * (1 - x₀) < z₀ * (x₀ + z₀) →
+    z₀ ^ 3 < (x₀ ^ 2 + z₀ ^ 2) * (1 - x₀) →
+    ∃ δ : ℝ, 0 < δ ∧ ∀ x z g t b : ℝ, |x - x₀| < δ → |z - z₀| < δ → -δ < g → g ≤ 0 →
+      -δ < t → t < z₀ / x₀ + δ → |b| < δ →
+      ∀ p : Fin 3 → ℝ³, (∀ i, ⟪p i, p i⟫ = 1) → (∀ i j, i ≠ j → ⟪p i, p j⟫ = g) →
+      ∀ Ri ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ, ∀ Ro ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,
+        proj_xy (Ro.toEuclideanLin (p 2 - t • p 0 - b • p 1)) = 0 → (∀ i j, |(Ri - Ro) i j| < δ) →
+        ∀ o, ShadowFits ![0, p 0, p 1, p 2, z • p 0 + x • p 1 + x • p 2, x • p 0 + z • p 1 + x • p 2,
+          x • p 0 + x • p 1 + z • p 2] Ri o Ro → Ri = Ro ∧ o = 0
+
+/-- **Views along a mirror normal of a solid with a three-fold axis.** The solid has the apex `0`, the neighbors `p 0`, `p 1`, `p 2` of the
+apex, at distance `1` and with the same product `g` for any two of them, and the three vertices `x p i + x p j + z p k`. It has a mirror that
+exchanges `p 0` and `p 2`. The SeptopertM18 is similar to the one with `x = 64/81`, `z = 22/81`, `g = 0`.
+
+Look along `p 0 - p 2`, or nearly so. Suppose that a shadow fits into this one after a small rotation, perhaps with contact. Then it is
+the same shadow, not shifted: Either the two rotations are equal, or the inner copy is the mirror image of the outer one. One number `δ`
+serves for all these views and for all solids of this kind close to the first one. The angles at the apex can be a little smaller or
+larger than right angles. -/
+def ThreefoldMirrorNormalIsRigid : Prop :=
+  ∀ x₀ z₀ : ℝ, 0 < z₀ → z₀ < x₀ → x₀ < 1 → 1 < 2 * x₀ + z₀ →
+    ∃ δ : ℝ, 0 < δ ∧ ∀ x z g : ℝ, |x - x₀| < δ → |z - z₀| < δ → |g| < δ →
+      ∀ p : Fin 3 → ℝ³, (∀ i, ⟪p i, p i⟫ = 1) → (∀ i j, i ≠ j → ⟪p i, p j⟫ = g) →
+      ∀ Ri ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ, ∀ Ro ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,
+        (∀ i, |proj_xy (Ro.toEuclideanLin (p 0 - p 2)) i| < δ) → (∀ i j, |(Ri - Ro) i j| < δ) →
+        ∀ o, ShadowFits ![0, p 0, p 1, p 2, z • p 0 + x • p 1 + x • p 2, x • p 0 + z • p 1 + x • p 2,
+          x • p 0 + x • p 1 + z • p 2] Ri o Ro →
+          o = 0 ∧ (Ri = Ro ∨ (proj_xy (Ri.toEuclideanLin (p 0)) = proj_xy (Ro.toEuclideanLin (p 2)) ∧
+            proj_xy (Ri.toEuclideanLin (p 1)) = proj_xy (Ro.toEuclideanLin (p 1)) ∧
+            proj_xy (Ri.toEuclideanLin (p 2)) = proj_xy (Ro.toEuclideanLin (p 0))))
+
+open scoped EuclideanGeometry in
+/-- **Near the SeptopertM18, symmetric solids with acute angles at the apex are locally Rupert.** Here the solid `w` is close to the SeptopertM18
+and has the symmetry of a triangular pyramid, as in `SeptopertM18IsLocallyUnique`. The three angles at the apex are then equal, and one of
+them is named. `PulledSeptopertM18IsLocallyRupert` is about the solids in which only the apex moves. -/
+def AcuteSolidsNearSeptopertM18AreLocallyRupert : Prop :=
+  ∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin 7 → ℝ³,
+    (∀ i, ‖w i - (![!₂[-18, 9, 9], !₂[9, -18, 9],
+      !₂[9, 9, -18], !₂[17, 3, 3], !₂[3, 17, 3],
+      !₂[3, 3, 17], !₂[-9, -9, -9]] : Fin 7 → ℝ³) i‖ < ε) →
+    (∃ g : ℝ³ ≃ᵃⁱ[ℝ] ℝ³, ∀ (π : Equiv.Perm (Fin 3)) (i : Fin 7), ∃ j, ∀ k, g (w i) (π k) = g (w j) k) →
+    ∠ (w 0) (w 6) (w 1) < Real.pi / 2 → IsLocallyRupert (Finset.univ.image w)
+
 /-- **Near the SeptopertM12, only solids with its symmetry can be Noperts.** Move the seven vertices of the
 SeptopertM12, all at once and in any directions, by less than some `ε > 0`. Then the new solid is Rupert, or it
 still has the symmetry of a triangular pyramid, in the sense of `SeptopertIsLocallyUnique`. No value of `ε` is
@@ -3302,6 +3356,90 @@ def QuadrilateralEdgeShadowIsLocallyRupert : Prop :=
     ¬ (⟪a - c, q - p⟫ = 0 ∧ ⟪b - c, q - p⟫ = 0) →
     IsLocallyRupert V
 
+/-- **An edge with two rising faces.** Let `p` be a vertex of a solid at which exactly four faces meet, and let these be the
+triangles `pqa`, `pac`, `pcb` and `pbq`. Call the direction from `p` to `q` up. Suppose that the faces beyond the sides `ac` and `bc` rise, that is, in the upward direction we
+move out of their planes. Then the solid is locally Rupert, with two possible exceptions:
+
+- both `a` and `b` are at least as high as `q` and `c`;
+- `a`, `b` and `c` have the same height.
+
+In the statement `α`, `β`, `γ`, `δ`, `ε`, `φ` are zero on the planes of the faces `pqa`, `pqb`, `pac`, `pbc` and of the faces beyond
+`ac` and `bc`, and negative inside. The last two may have any number of vertices, and any supporting planes will do.
+
+Why: Seen from above, `pqa` and `pqb` are edge-on, `pac` and `pbc` are hidden, and the faces beyond are visible. So the shadow is the
+quadrilateral `p`, `a`, `c`, `b`, and all other vertices project into its interior. The segment `ab` passes above the edge `pc`. If it
+passes below `qc`, it goes through the triangle `pqc`, and `QuadrilateralEdgeShadowIsLocallyRupert` applies. If it meets `qc` or passes
+above it, `QuadrilateralCornerIsLocallyRupert` applies, seen from `q` to `p`. -/
+def EdgeWithTwoRisingFacesIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (p q a b c : ℝ³) (α β γ δ ε φ : ℝ³ →ᵃ[ℝ] ℝ), p ∈ V → q ∈ V → a ∈ V → b ∈ V → c ∈ V →
+    [p, q, a, b, c].Nodup →
+    α p = 0 ∧ α q = 0 ∧ α a = 0 ∧ (∀ v ∈ V, v ≠ p → v ≠ q → v ≠ a → α v < 0) →
+    β p = 0 ∧ β q = 0 ∧ β b = 0 ∧ (∀ v ∈ V, v ≠ p → v ≠ q → v ≠ b → β v < 0) →
+    γ p = 0 ∧ γ a = 0 ∧ γ c = 0 ∧ (∀ v ∈ V, v ≠ p → v ≠ a → v ≠ c → γ v < 0) →
+    δ p = 0 ∧ δ b = 0 ∧ δ c = 0 ∧ (∀ v ∈ V, v ≠ p → v ≠ b → v ≠ c → δ v < 0) →
+    ε a = 0 ∧ ε c = 0 ∧ (∀ v ∈ V, ε v ≤ 0) ∧ ε p < ε q →
+    φ b = 0 ∧ φ c = 0 ∧ (∀ v ∈ V, φ v ≤ 0) ∧ φ p < φ q →
+    min ⟪a, q - p⟫ ⟪b, q - p⟫ < max ⟪q, q - p⟫ ⟪c, q - p⟫ →
+    ¬ (⟪a - c, q - p⟫ = 0 ∧ ⟪b - c, q - p⟫ = 0) →
+    IsLocallyRupert V
+
+/-- **An edge with a quadrilateral shadow.** Let `pqa` and `pqb` be the two faces at the edge `pq` of a solid. Call the direction from `p` to `q`
+up. Let `ac` and `cb` be two more edges, and suppose that at each of them one face falls and the other one rises. (A face rises if we
+move out of its plane when we go up.) Then the solid is locally Rupert, with three possible exceptions:
+
+- both `a` and `b` are at least as high as `q` and `c`;
+- both `a` and `b` are at most as high as `p` and `c`;
+- `a`, `b` and `c` have the same height.
+
+In the statement `α` and `β` are zero on the planes of `pqa` and `pqb` and negative inside. `γ` and `ε` belong to the falling and the rising
+face at `ac`, and `δ` and `φ` to those at `bc`. These four faces may have any number of vertices, and any number of faces may meet at `p` and `q`.
+
+Why: Seen from above, `pqa` and `pqb` are edge-on. A falling and a rising face with a common edge give a plane parallel to `pq`
+through this edge. So the shadow is the quadrilateral `p`, `a`, `c`, `b`, and all other vertices except `q` project into its interior. If `ab` passes through the
+triangle `pqc`, `QuadrilateralEdgeShadowIsLocallyRupert` applies. If it passes above `qc` or below `pc`,
+`QuadrilateralCornerIsLocallyRupert` applies, seen from `q` to `p` or from `p` to `q`.
+
+`EdgeWithTwoRisingFacesIsLocallyRupert` is the case where the falling faces are the triangles `pac` and `pcb`. Then `ab` passes above `pc`, and the second exception is
+impossible. -/
+def EdgeWithQuadrilateralShadowIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (p q a b c : ℝ³) (α β γ δ ε φ : ℝ³ →ᵃ[ℝ] ℝ), p ∈ V → q ∈ V → a ∈ V → b ∈ V → c ∈ V →
+    [p, q, a, b, c].Nodup →
+    α p = 0 ∧ α q = 0 ∧ α a = 0 ∧ (∀ v ∈ V, v ≠ p → v ≠ q → v ≠ a → α v < 0) →
+    β p = 0 ∧ β q = 0 ∧ β b = 0 ∧ (∀ v ∈ V, v ≠ p → v ≠ q → v ≠ b → β v < 0) →
+    γ a = 0 ∧ γ c = 0 ∧ γ q < γ p →
+    ε a = 0 ∧ ε c = 0 ∧ ε p < ε q →
+    (∀ v ∈ V, γ v ≤ 0 ∧ ε v ≤ 0 ∧ (γ v = 0 → ε v = 0 → v = a ∨ v = c)) →
+    δ b = 0 ∧ δ c = 0 ∧ δ q < δ p →
+    φ b = 0 ∧ φ c = 0 ∧ φ p < φ q →
+    (∀ v ∈ V, δ v ≤ 0 ∧ φ v ≤ 0 ∧ (δ v = 0 → φ v = 0 → v = b ∨ v = c)) →
+    min ⟪a, q - p⟫ ⟪b, q - p⟫ < max ⟪q, q - p⟫ ⟪c, q - p⟫ →
+    min ⟪p, q - p⟫ ⟪c, q - p⟫ < max ⟪a, q - p⟫ ⟪b, q - p⟫ →
+    ¬ (⟪a - c, q - p⟫ = 0 ∧ ⟪b - c, q - p⟫ = 0) →
+    IsLocallyRupert V
+
+/-- **A view next to a given view, with one hill.** Take a closed path `r 0, r 1, …` of at least four edges of a solid. At each edge let `F i` and
+`G i` be the outer normals of the two faces. Tilt the view `u` a little toward `v`, and suppose that `F i` is then visible and `G i` is hidden, for all `i`.
+So the path is the outline of the tilted view. If no two vertices of the path that are not neighbors are both peaks (at the view `u`, not lower than
+either neighbor), then the solid is locally Rupert.
+
+Only the outline of the tilted view and the heights at `u` itself are needed, so everything can be read off from signs. The main case is a
+view along an edge `pq`. The two faces at `pq` are edge-on, and there are tilts for all four choices of which of them are visible. So
+the corner of the outline can be `p`, or `q`, or both of them. The shadow may have any number of corners.
+
+Why: The outline and the strict inequalities between heights stay the same under small tilts, and a view whose outline has one peak has a small
+passage. -/
+def OneHillNextToAViewIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (u v : ℝ³) (k : ℕ) (r F G : ZMod k → ℝ³), u ≠ 0 → 4 ≤ k → Function.Injective r →
+    (∀ i, r i ∈ V ∧ ⟪F i, r (i + 1) - r i⟫ = 0 ∧ ⟪G i, r (i + 1) - r i⟫ = 0 ∧ 0 < det3 (F i) (G i) (r (i + 1) - r i)) →
+    (∀ i, ∀ w ∈ V, ⟪F i, w - r i⟫ ≤ 0 ∧ ⟪G i, w - r i⟫ ≤ 0 ∧
+      (⟪F i, w - r i⟫ = 0 → ⟪G i, w - r i⟫ = 0 → w = r i ∨ w = r (i + 1))) →
+    (∀ i, 0 < ⟪F i, u⟫ ∨ ⟪F i, u⟫ = 0 ∧ 0 < ⟪F i, v⟫) →
+    (∀ i, ⟪G i, u⟫ < 0 ∨ ⟪G i, u⟫ = 0 ∧ ⟪G i, v⟫ < 0) →
+    (∀ i j, j ≠ i → j ≠ i + 1 → i ≠ j + 1 →
+      ⟪r (i - 1), u⟫ ≤ ⟪r i, u⟫ → ⟪r (i + 1), u⟫ ≤ ⟪r i, u⟫ →
+      ⟪r (j - 1), u⟫ ≤ ⟪r j, u⟫ → ⟪r (j + 1), u⟫ ≤ ⟪r j, u⟫ → False) →
+    IsLocallyRupert V
+
 end Hinge
 
 section WidestPair
@@ -3683,6 +3821,19 @@ def TwoUnlevelTypesAreLocallyRupert : Prop :=
     ![{1, 5, 4}, {5, 1, 6, 7}, {4, 5, 2, 3}, {4, 3, 0}, {7, 6, 0, 3, 2}, {1, 4, 0, 6}, {5, 7, 2}] ∧
   UnlevelSolidsAreLocallyRupert (F := 7) (V := 9)
     ![{1, 5, 7}, {5, 1, 6, 8}, {7, 5, 2, 3, 4}, {4, 3, 0}, {8, 6, 0, 3, 2}, {1, 7, 4, 0, 6}, {5, 8, 2}]
+
+/-- **Bipyramids over a pentagon with an edge with two rising faces.** Take a solid with the faces of a bipyramid over a pentagon, with the
+ring `0, 1, 2, 3, 4` and the poles `5` and `6`, in general position and without vertices at the same height. If the faces `236` and `046`
+rise along the edge from `1` to `5`, then the solid is locally Rupert.
+
+Why: These are the faces beyond the sides `26` and `06` of the triangles at `1`, so by `EdgeWithTwoRisingFacesIsLocallyRupert` only the
+case is left where `0` and `2` are higher than `5` and `6`. For this case we have no short reason. As for
+`TwoUnlevelTypesAreLocallyRupert`, if no view close to some `n i × n j` is good, then the signs contradict each other. -/
+def BipyramidWithRisingFacesIsLocallyRupert : Prop :=
+  ∀ (p : Fin 7 → ℝ³) (a : Fin 10 → ℝ³ →ᵃ[ℝ] ℝ),
+    IsSolid ![{0, 1, 5}, {1, 2, 5}, {2, 3, 5}, {3, 4, 5}, {4, 0, 5}, {1, 0, 6}, {2, 1, 6}, {3, 2, 6}, {4, 3, 6}, {0, 4, 6}]
+      p a → InGeneralPosition a → HasNoLevelVertices p a →
+    a 7 (p 1) < a 7 (p 5) → a 9 (p 1) < a 9 (p 5) → IsLocallyRupert (univ.image p)
 
 end SolidTypes
 

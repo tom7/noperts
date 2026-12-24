@@ -33,6 +33,20 @@ public import MinimalityExtra.TwoDisjointFaces
 public import MinimalityExtra.QuadrilateralTwoSides
 public import MinimalityExtra.LinearDepth
 public import MinimalityExtra.FlatSolids
+public import MinimalityExtra.RisingFaces
+public import MinimalityExtra.SolidTypes.Type33
+public import MinimalityExtra.OneHill
+public import MinimalityExtra.ArcCapPlane
+public import MinimalityExtra.ArcCap
+public import MinimalityExtra.RigidAtView
+public import MinimalityExtra.MirrorView
+public import MinimalityExtra.MirrorCap
+public import MinimalityExtra.ThreefoldNear
+public import MinimalityExtra.ThreefoldShape
+public import MinimalityExtra.ThreefoldAcute
+public import MinimalityExtra.NearSeptopertM18Statements
+public import MinimalityExtra.NearSeptopertM18
+public import MinimalityExtra.SeptopertM18Rigid
 public import MinimalityExtra.SmallNoperts
 public import MinimalityExtra.FreeCorners
 public import MinimalityExtra.SymmetricBipyramid
@@ -939,6 +953,39 @@ info: 'MinimalityExtra.septopertM18IsLocallyUnique' depends on axioms: [propext,
 #guard_msgs in
 #print axioms MinimalityExtra.septopertM18IsLocallyUnique
 
+namespace MinimalityExtra
+
+theorem threefoldArcIsRigid : ThreefoldArcIsRigid := by
+  intro x₀ z₀ h1 h2 h3 h4 h5 h6
+  obtain ⟨δ, hδ, H⟩ := ArcCap.arc_cap h1 h2 h3 h4 h5 h6
+  exact ⟨δ, hδ, fun x z g t b a1 a2 a3 a4 a5 a6 a7 p hp hg Ri hRi Ro hRo hU hd o hf =>
+    H x z g t b a1 a2 a3 a4 a5 a6 a7 (p 0) (p 1) (p 2)
+      ⟨hp 0, hp 1, hp 2, hg 0 1 (by decide), hg 0 2 (by decide), hg 1 2 (by decide)⟩ Ri hRi Ro hRo hU hd o hf⟩
+
+theorem threefoldMirrorNormalIsRigid : ThreefoldMirrorNormalIsRigid := by
+  intro x₀ z₀ h1 h2 h3 h4
+  obtain ⟨δ, hδ, H⟩ := MirrorCap.mirror_cap h1 h2 h3 h4
+  exact ⟨δ, hδ, fun x z g a1 a2 a3 p hp hg Ri hRi Ro hRo hU hd o hf =>
+    H x z g a1 a2 a3 (p 0) (p 1) (p 2)
+      ⟨hp 0, hp 1, hp 2, hg 0 1 (by decide), hg 0 2 (by decide), hg 1 2 (by decide)⟩ Ri hRi Ro hRo hU hd o hf⟩
+
+end MinimalityExtra
+
+/-- info: 'MinimalityExtra.threefoldArcIsRigid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms MinimalityExtra.threefoldArcIsRigid
+/-- info: 'MinimalityExtra.threefoldMirrorNormalIsRigid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms MinimalityExtra.threefoldMirrorNormalIsRigid
+/-- info: 'MinimalityExtra.acuteSolidsNearSeptopertM18AreLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms MinimalityExtra.acuteSolidsNearSeptopertM18AreLocallyRupert
+/-- info: 'MinimalityExtra.nopertsNearSeptopertM18' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms MinimalityExtra.nopertsNearSeptopertM18
+/-- info: 'MinimalityExtra.septopertM18FamilyOfNoperts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms MinimalityExtra.septopertM18FamilyOfNoperts
+/-- info: 'MinimalityExtra.passagesOfPulledSeptopertM18Shrink' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms MinimalityExtra.passagesOfPulledSeptopertM18Shrink
+/-- info: 'M18Rigid.rigidAt_m18' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms M18Rigid.rigidAt_m18
+
 /--
 info: 'MinimalityExtra.septopertM12IsLocallyUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/
@@ -955,3 +1002,27 @@ info: 'MinimalityExtra.straightBipyramidIsLocallyRupert' depends on axioms: [pro
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.straightBipyramidIsLocallyRupert
+
+/--
+info: 'MinimalityExtra.edgeWithTwoRisingFacesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.edgeWithTwoRisingFacesIsLocallyRupert
+
+/--
+info: 'MinimalityExtra.bipyramidWithRisingFacesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.bipyramidWithRisingFacesIsLocallyRupert
+
+/--
+info: 'MinimalityExtra.edgeWithQuadrilateralShadowIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.edgeWithQuadrilateralShadowIsLocallyRupert
+
+/--
+info: 'MinimalityExtra.oneHillNextToAViewIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.oneHillNextToAViewIsLocallyRupert
