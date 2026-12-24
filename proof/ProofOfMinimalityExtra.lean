@@ -51,6 +51,7 @@ public import MinimalityExtra.CombinatorialCube
 public import MinimalityExtra.SidePlanes
 public import MinimalityExtra.TwistedSeptopert
 public import MinimalityExtra.SolidTypes
+public import MinimalityExtra.VertexSplitting
 public import MinimalityExtra.PlaneView
 public import MinimalityExtra.EdgeQuadShadow
 public import MinimalityExtra.Hinge
@@ -561,6 +562,17 @@ info: 'MinimalityExtra.rigidNopertIsRobust' depends on axioms: [propext, Classic
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.rigidNopertIsRobust
+
+/--
+info: 'MinimalityExtra.rigidNopertVerticesCanBeSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.rigidNopertVerticesCanBeSplit
+/--
+info: 'MinimalityExtra.rigidNopertGivesAllLargerNumbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.rigidNopertGivesAllLargerNumbers
 /--
 info: 'MinimalityExtra.centralRigidNopertIsRobust' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/
