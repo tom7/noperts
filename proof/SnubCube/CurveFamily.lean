@@ -1,6 +1,7 @@
 module
 
 public import SnubCube.CurveNopert
+public import Pipeline.Similar
 
 @[expose] public section
 
@@ -94,10 +95,6 @@ theorem forms_bound {w : ℝ} (h : Near w) : ∀ c ∈ forms,
   push_cast
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> constructor <;> linarith
 
-/-- Two finite sets are similar: a map that multiplies all distances by one positive number takes one onto the
-other. -/
-def Similar (A B : Finset ℝ³) : Prop :=
-  ∃ (f : ℝ³ → ℝ³) (s : ℝ), 0 < s ∧ (∀ x y, dist (f x) (f y) = s * dist x y) ∧ A.image f = B
 
 /-- The square of the least distance and of the largest distance, without the scale. -/
 noncomputable def lo2 (w : ℝ) : ℝ := 2 * (xx w ^ 2 + 1)
