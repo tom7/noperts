@@ -522,12 +522,13 @@ theorem cover_good_m7 {c : Cert} (hc : certCheck V fr m7Params c = true) {a b x 
 
 /-- **The arc cap**: with a checked certificate, no pose whose view lies in the polygon P and whose
 relative rotation is the Cayley rotation of w, |w·E₁|, |w·E₂|, |w·X| ≤ 3/46 (each apex coordinate at
-most 1/46), is Rupert, whatever the offset. -/
-theorem arc_not_rupert_m7 {c : Cert} (hc : certCheck V fr m7Params c = true) (hf : FrameOk fr)
+most 1/46), is Rupert, whatever the offset. For a strict frame the only fit with contact is w = 0. -/
+theorem arc_pose_m7 {c : Cert} (hc : certCheck V fr m7Params c = true) (hf : FrameOk fr)
     (p : MatrixPose) (hv : InPolygon fr p.view) (w : Fin 3 → ℝ)
     (hR : p.relativeRotation = cayleyMatrix (w 0) (w 1) (w 2))
     (h1 : |rdot w (kval fr.E1)| ≤ 3 / 46) (h2 : |rdot w (kval fr.E2)| ≤ 3 / 46)
-    (h3 : |rdot w (kval fr.X)| ≤ 3 / 46) : ¬ RupertPose p (hull V) := by
+    (h3 : |rdot w (kval fr.X)| ≤ 3 / 46) :
+    ¬ RupertPose p (hull V) ∧ (fr.strict = true → FitsWithin 0 p (hull V) → w = 0) := by
   have hn : ∀ {a : ℝ}, a = 9 → a ≠ 0 := fun h => by rw [h]; norm_num
   have dec : ∀ v : Fin 3 → ℝ, v = (rdot v (kval fr.E1) / 9) • kval fr.E1 + (rdot v (kval fr.E2) / 9) • kval fr.E2 +
       (rdot v (kval fr.X) / 9) • kval fr.X := by
@@ -558,32 +559,38 @@ theorem arc_not_rupert_m7 {c : Cert} (hc : certCheck V fr m7Params c = true) (hf
     (by rw [abs_div, abs_of_pos (by norm_num : (0 : ℝ) < 3)]; linarith)
     (by rw [abs_div, abs_of_pos (by norm_num : (0 : ℝ) < 3)]; linarith)
     (by rw [abs_div, abs_of_pos (by norm_num : (0 : ℝ) < 3)]; linarith)
-  refine (hG p (xx / 9) ?_ ?_).1
-  · conv_lhs => rw [dec p.view]
+  have hw : wR fr (rdot w (kval fr.E1) / 3) (rdot w (kval fr.E2) / 3) (rdot w (kval fr.X) / 3) = w := by
+    conv_rhs => rw [dec w]
+    funext i
+    simp only [wR, Pi.add_apply, Pi.smul_apply, smul_eq_mul, hf.k1, hf.k2, hf.k3, hf.w1, hf.w2, hf.w3]
+    ring
+  obtain ⟨g1, g2⟩ := hG p (xx / 9) (by
+    conv_lhs => rw [dec p.view]
     funext i
     simp only [uR, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
     field_simp
-    ring
-  · have hw : wR fr (rdot w (kval fr.E1) / 3) (rdot w (kval fr.E2) / 3) (rdot w (kval fr.X) / 3) = w := by
-      conv_rhs => rw [dec w]
-      funext i
-      simp only [wR, Pi.add_apply, Pi.smul_apply, smul_eq_mul, hf.k1, hf.k2, hf.k3, hf.w1, hf.w2, hf.w3]
-      ring
-    rw [hw]; exact hR
+    ring) (by rw [hw]; exact hR)
+  exact ⟨g1, fun hs hfit => hw ▸ g2 hs hfit⟩
 
 /-- The arc cap for a Cayley vector of Euclidean length at most 1/46 (what `CayleyNear` gives for a
 rotation within 1/46 of the identity). -/
-theorem arc_not_rupert_of_norm_m7 {c : Cert} (hc : certCheck V fr m7Params c = true) (hf : FrameOk fr)
+theorem arc_pose_of_norm_m7 {c : Cert} (hc : certCheck V fr m7Params c = true) (hf : FrameOk fr)
     (p : MatrixPose) (hv : InPolygon fr p.view) (w : Fin 3 → ℝ)
     (hR : p.relativeRotation = cayleyMatrix (w 0) (w 1) (w 2))
-    (hw : rdot w w ≤ (1 / 46) ^ 2) : ¬ RupertPose p (hull V) := by
+    (hw : rdot w w ≤ (1 / 46) ^ 2) :
+    ¬ RupertPose p (hull V) ∧ (fr.strict = true → FitsWithin 0 p (hull V) → w = 0) := by
   have hb : ∀ e : Fin 3 → ℝ, rdot e e = 9 → |rdot w e| ≤ 3 / 46 := by
     intro e he
     have h := rdot_sq_le w e
     rw [he] at h
     apply abs_le_of_sq_le_sq _ (by norm_num)
     nlinarith
-  exact arc_not_rupert_m7 hc hf p hv w hR (hb _ hf.n1) (hb _ hf.n2) (hb _ hf.nx)
+  exact arc_pose_m7 hc hf p hv w hR (hb _ hf.n1) (hb _ hf.n2) (hb _ hf.nx)
+
+theorem arc_not_rupert_of_norm_m7 {c : Cert} (hc : certCheck V fr m7Params c = true) (hf : FrameOk fr)
+    (p : MatrixPose) (hv : InPolygon fr p.view) (w : Fin 3 → ℝ)
+    (hR : p.relativeRotation = cayleyMatrix (w 0) (w 1) (w 2))
+    (hw : rdot w w ≤ (1 / 46) ^ 2) : ¬ RupertPose p (hull V) := (arc_pose_of_norm_m7 hc hf p hv w hR hw).1
 
 
 end real
