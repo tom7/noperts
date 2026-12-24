@@ -2276,6 +2276,77 @@ def TriangularCornerIsLocallyRupert : Prop :=
 
 end AcuteCorner
 
+section QuadrilateralShadow
+
+open scoped RealInnerProductSpace
+
+/-! ## Quadrilateral shadows -/
+
+/-- **In a quadrilateral shadow of a nopert, the depths alternate.** Suppose that the shadow of a solid along
+`u` is a convex quadrilateral with the corners `a`, `b`, `c`, `d` in this order, and that all other vertices project into
+its interior. The diagonals `ac` and `bd` cross in the shadow. Let `ac` be the one that passes above the
+other, or meets it. If the solid is not locally Rupert, then `a` and `c` are both higher than `b` and `d`. (Up is the
+direction `u`.)
+
+All inequalities are strict. So the only possible ties are between `a` and `c`, and between `b` and `d`. In
+particular the four corners do not lie in one plane.
+
+Why: Four different depths around a quadrilateral have two peaks only if one of the two opposite pairs is above the
+other pair, and a view whose rim has one peak has a small passage. Since the vertices inside are strictly inside, every
+small tilt of the view has the same rim. So if `a` is level with `b`, we may tilt the view and put `b` above `a`.
+The pair `a`, `c` is not below `b`, `d` after the tilt, since `ac` still passes above `bd`. -/
+def QuadrilateralShadowAlternates : Prop :=
+  ∀ (V : Finset ℝ³) (a b c d u : ℝ³), a ∈ V → b ∈ V → c ∈ V → d ∈ V →
+    AffineIndependent ℝ ![a, b, d, a + u] →
+    (∃ y ∈ openSegment ℝ a c, ∃ t : ℝ, 0 ≤ t ∧ y - t • u ∈ openSegment ℝ b d) →
+    (∀ v ∈ V, v ≠ a → v ≠ b → v ≠ c → v ≠ d →
+      ∃ t : ℝ, v + t • u ∈ intrinsicInterior ℝ (convexHull ℝ {a, b, c, d})) →
+    ¬ IsLocallyRupert V →
+    max ⟪b, u⟫ ⟪d, u⟫ < min ⟪a, u⟫ ⟪c, u⟫
+
+/-- **A quadrilateral shadow with vertices over two sides.** As in `QuadrilateralShadowAlternates`, but other vertices
+may project to the two sides at the corner `a`, or to `a` itself. This happens when we look along a line that is parallel
+to a face at the edge `ab` and to a face at the edge `ad`. We ask that the vertices over `ab` are all above this side or
+all below it (the sign of `σ`), and the same for `ad` (the sign of `τ`). Then the depths alternate too, but ties are
+possible: One of the pairs `a`, `c` and `b`, `d` is nowhere below the other pair.
+
+The Septopert shows that the ties cannot be excluded: For `a = (7, 7, 7)`, `b = (-7, 7, 7)`, `c = (-4, -4, 3)`,
+`d = (7, -7, 7)` and `u = (0, 0, -1)`, with the vertex `(7, 7, -7)` over `a`, the corners `a`, `b`, `d` are level.
+
+Why: Tilt the view a little so that the vertices over the two sides move inside. The two sides are not parallel, so there is
+such a tilt for all choices of the signs. If the depths do not alternate, then the tilted view has one peak. -/
+def QuadrilateralShadowWithTwoSides : Prop :=
+  ∀ (V : Finset ℝ³) (a b c d u : ℝ³) (σ τ : ℝ), a ∈ V → b ∈ V → c ∈ V → d ∈ V →
+    AffineIndependent ℝ ![a, b, d, a + u] →
+    (∃ y ∈ openSegment ℝ a c, ∃ t : ℝ, y - t • u ∈ openSegment ℝ b d) →
+    (∀ v ∈ V, v ≠ a → v ≠ b → v ≠ c → v ≠ d →
+      (∃ t : ℝ, v + t • u ∈ intrinsicInterior ℝ (convexHull ℝ {a, b, c, d})) ∨
+      (∃ t : ℝ, 0 < σ * t ∧ v + t • u ∈ openSegment ℝ a b) ∨
+      (∃ t : ℝ, 0 < τ * t ∧ v + t • u ∈ openSegment ℝ a d) ∨
+      (∃ t : ℝ, 0 < σ * t ∧ 0 < τ * t ∧ v + t • u = a)) →
+    ¬ IsLocallyRupert V →
+    max ⟪b, u⟫ ⟪d, u⟫ ≤ min ⟪a, u⟫ ⟪c, u⟫ ∨ max ⟪a, u⟫ ⟪c, u⟫ ≤ min ⟪b, u⟫ ⟪d, u⟫
+
+/-- **A quadrilateral shadow along an edge.** The conditions on the shadow are those of `AcuteCornerIsLocallyRupert`:
+We look from the vertex `c` to `d`, and call this direction up. The shadow is the quadrilateral `c`, `p`, `q`, `r`, and
+`cq` does not pass below `pr`. The other vertices project into the interior, or lie above the sides at `c` or below the
+sides at `q`. If one of `c`, `q` is lower than one of `p`, `r`, then the solid is locally Rupert.
+
+An acute angle `pcd` says that `c` is lower than `p`. So this contains the acute corner theorem, and it also
+compares `q` with `p` and `r`. -/
+def QuadrilateralCornerIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (c d p q r : ℝ³), c ∈ V → p ∈ V → q ∈ V → r ∈ V →
+    AffineIndependent ℝ ![c, p, r, d] →
+    (∃ y ∈ openSegment ℝ c q, ∃ t : ℝ, 0 ≤ t ∧ y - t • (d - c) ∈ openSegment ℝ p r) →
+    (∀ v ∈ V, v ≠ c → v ≠ p → v ≠ q → v ≠ r →
+      (∃ t : ℝ, v + t • (d - c) ∈ intrinsicInterior ℝ (convexHull ℝ {c, p, q, r})) ∨
+      (∃ t : ℝ, 0 < t ∧ v - t • (d - c) ∈ {c} ∪ openSegment ℝ c p ∪ openSegment ℝ c r) ∨
+      (∃ t : ℝ, 0 < t ∧ v + t • (d - c) ∈ {q} ∪ openSegment ℝ p q ∪ openSegment ℝ q r)) →
+    min ⟪c, d - c⟫ ⟪q, d - c⟫ < max ⟪p, d - c⟫ ⟪r, d - c⟫ →
+    IsLocallyRupert V
+
+end QuadrilateralShadow
+
 section EdgeShadow
 
 open scoped RealInnerProductSpace

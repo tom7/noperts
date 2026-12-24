@@ -44,6 +44,7 @@ public import MinimalityExtra.AcuteCorner
 public import MinimalityExtra.EdgeShadow
 public import MinimalityExtra.EdgeShadowLevel
 public import MinimalityExtra.PlaneView
+public import MinimalityExtra.QuadrilateralShadow
 public import MinimalityExtra.OnlyGlobal
 public import MinimalityExtra.StrictSeptOnlyGlobal
 public import MinimalityExtra.ThirdTurn
@@ -382,6 +383,21 @@ info: 'MinimalityExtra.triangularCornerIsLocallyRupert' depends on axioms: [prop
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.triangularCornerIsLocallyRupert
+/--
+info: 'MinimalityExtra.quadrilateralShadowAlternates' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.quadrilateralShadowAlternates
+/--
+info: 'MinimalityExtra.quadrilateralShadowWithTwoSides' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.quadrilateralShadowWithTwoSides
+/--
+info: 'MinimalityExtra.quadrilateralCornerIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.quadrilateralCornerIsLocallyRupert
 /--
 info: 'MinimalityExtra.triangularEdgeShadowIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/
