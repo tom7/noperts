@@ -115,6 +115,7 @@ public import MinimalityExtra.Small14Far
 public import MinimalityExtra.RobustNopertsFrom14
 public import MinimalityExtra.QuadrilateralShadow
 public import MinimalityExtra.LevelSide
+public import MinimalityExtra.TricappedNoperts
 public import MinimalityExtra.OnlyGlobal
 public import MinimalityExtra.OnlyLocal
 public import MinimalityExtra.StrictSeptOnlyGlobal
@@ -1337,3 +1338,13 @@ info: 'MinimalityExtra.levelSideWithHigherNeighborIsLocallyRupert' depends on ax
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.levelSideWithHigherNeighborIsLocallyRupert
+
+-- A tetrahedron with three caps that is not locally Rupert.
+/-- info: 'MinimalityExtra.fartherCapHasTriangularShadow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.fartherCapHasTriangularShadow
+/-- info: 'MinimalityExtra.tricappedNopertsSatisfy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedNopertsSatisfy
+/-- info: 'MinimalityExtra.degreeThreeVertexWithQuadrilateralShadowIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.degreeThreeVertexWithQuadrilateralShadowIsLocallyRupert
+/-- info: 'MinimalityExtra.anglesAtCapsOfTricappedNoperts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.anglesAtCapsOfTricappedNoperts

@@ -4392,6 +4392,98 @@ def PushOutwardStaysOutOfFreeZone : Prop :=
 
 end NeighborPlanes
 
+section TricappedNoperts
+
+/-! ## Caps near a hub
+
+Let `0123` be a tetrahedron with caps `4`, `5`, `6` on its three faces at the vertex `0`, the *hub*. The face `123` is the *base*. A cap
+is a vertex of degree 3. -/
+
+open scoped RealInnerProductSpace EuclideanGeometry
+
+/-- **A cap that is farther away than its neighbor.** Let `cpq` be a face of a solid, in the plane `k = 0`. Let `r` be a point below this
+face that is on the planes of the faces beyond the edges `cp` and `cq`. For example, `c` is a vertex with exactly three neighbors `p`, `q`, `r`.
+Let `f = 0` be a supporting plane at the edge `pq` that does not contain `c`. If `c` is farther from this plane than `r`, then the solid
+has a triangular shadow with the corners `c`, `p`, `q`, and it is locally Rupert.
+
+Why: The line from `c` through `r` comes nearer to the plane `f = 0` and meets it in a point `w`. So the solid lies in the tetrahedron `cpqw`
+(`FaceSidePlanesMeetHasTriangularShadow`). -/
+def FartherCapHasTriangularShadow : Prop :=
+  ∀ (V : Finset ℝ³) (c p q r : ℝ³) (f g h k : ℝ³ →ᵃ[ℝ] ℝ), AreSidePlanes V c p q f g h →
+    k c = 0 → k p = 0 → k q = 0 → (∀ v ∈ V, v ≠ c → v ≠ p → v ≠ q → k v < 0) →
+    g r = 0 → h r = 0 → k r < 0 → f c < f r → HasTriangularShadow V
+
+/-- **Two conditions on a tetrahedron with three caps.** Let `x 0`, …, `x 6` be the vertices of a tetrahedron `0123` with the caps `4` on `012`, `5` on `023`
+and `6` on `013`. Suppose that this solid is not locally Rupert, for example that it is a Nopert. (We do not know whether there is
+such a solid.) Then:
+
+* No cap is farther from the plane of the base `123` than the hub `0`.
+* Put a lamp at the hub. A cap that is nearer to the base than the hub throws a shadow on the plane of the base: the point where the ray from the hub
+  through the cap meets this plane. Together with the corners of the base, the shadows of the three caps are the corners of a hexagon, in the order `1`, `4`, `2`, `5`,
+  `3`, `6`. Take any side of this hexagon. It joins a corner of the base to the shadow of a cap next to it. Of all corners of the base, none is farther from
+  the line of this side than the shadow of the opposite cap. So the corner of the hexagon that is farthest from the side is the shadow of a cap (there may be a tie).
+
+In the statement a side is given by a corner `a` of the base and a cap `c` next to it, and `d` is the cap opposite to `a`. The point `y` is the shadow of `c`, and `z` that of `d`.
+The third cap does not need to have a shadow. No angles or lengths matter here: Both conditions are preserved by linear maps.
+
+Why: If one of the conditions fails, the solid has a triangular shadow. If the cap `5` is farther than the hub, the corners are `2`, `3` and `5`
+(`FartherCapHasTriangularShadow`). Otherwise look along the side of the hexagon. The planes of the base and of the
+face with the hub and this side are seen from the side. If a corner `b` of the base is farther away than the shadow of `d`, then the face with the hub,
+`b` and `d` leans outward there, and all vertices project into the triangle with the corners `0`, `a`, `b`, perhaps to its sides. Next to
+this view all the others are strictly inside (`PlanesAtCapMeetHasTriangularShadow`). -/
+def TricappedNopertsSatisfy : Prop :=
+  ∀ x : Fin 7 → ℝ³,
+    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ φ : ℝ³ →ᵃ[ℝ] ℝ, ∀ i, (i ∈ t → φ (x i) = 0) ∧ (i ∉ t → φ (x i) < 0)) →
+    ¬ IsLocallyRupert (Finset.univ.image x) →
+    let base := affineSpan ℝ {x 1, x 2, x 3}
+    (∀ c ∈ ({4, 5, 6} : Finset (Fin 7)), Metric.infDist (x c) base ≤ Metric.infDist (x 0) base) ∧
+    ∀ s ∈ ({(1, 4, 5), (1, 6, 5), (2, 4, 6), (2, 5, 6), (3, 5, 4), (3, 6, 4)} : Finset (Fin 7 × Fin 7 × Fin 7)),
+      let (a, c, d) := s
+      ∀ y ∈ base, ∀ z ∈ base, x c ∈ openSegment ℝ (x 0) y → x d ∈ openSegment ℝ (x 0) z →
+        ∀ b ∈ ({1, 2, 3} : Finset (Fin 7)),
+          Metric.infDist (x b) line[ℝ, x a, y] ≤ Metric.infDist z line[ℝ, x a, y]
+
+/-- **A vertex of degree 3 with a quadrilateral shadow.** Let `c` be a vertex of a solid with exactly three neighbors `d`, `p`, `r`. Look along the edge from `c` to `d`.
+Suppose that the shadow has at most four corners: `c`, `p`, `r` and perhaps one more vertex `q`, and that all other vertices except `d` project
+into its interior. If one of the angles `pcd` and `rcd` is acute, then the solid is locally Rupert.
+
+In the statement `l`, `m` and `n` are zero on the faces `cdp`, `cdr` and `cpr`. There is no condition on the position of `q`: It may project into the triangle
+`cpr`, or onto its side `pr`.
+
+Why: If `q` projects outside the triangle `cpr`, this is `AcuteCornerIsLocallyRupert`: The segment `cq` passes above `pr`, since `cpr` is a face. If `q` projects
+into the triangle, the shadow is a triangle (`TriangularCornerIsLocallyRupert`). If `q` is over the side `pr`, turn the view a little, so that `q` moves
+out of the triangle and `d` moves into it. The angle is still acute. -/
+def DegreeThreeVertexWithQuadrilateralShadowIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (c d p q r : ℝ³) (l m n : ℝ³ →ᵃ[ℝ] ℝ), c ∈ V → d ∈ V → p ∈ V → q ∈ V → r ∈ V →
+    (l c = 0 ∧ l d = 0 ∧ l p = 0 ∧ l q < 0 ∧ l r < 0) →
+    (m c = 0 ∧ m d = 0 ∧ m r = 0 ∧ m p < 0 ∧ m q < 0) →
+    (n c = 0 ∧ n p = 0 ∧ n r = 0 ∧ n d < 0 ∧ n q < 0) →
+    (∀ v ∈ V, v ≠ c → v ≠ d → v ≠ p → v ≠ q → v ≠ r →
+      ∃ t : ℝ, v + t • (d - c) ∈ intrinsicInterior ℝ (convexHull ℝ {c, p, q, r})) →
+    0 < ⟪p - c, d - c⟫ ∨ 0 < ⟪r - c, d - c⟫ → IsLocallyRupert V
+
+/-- **The nine angles at the caps.** Let `x 0`, …, `x 6` be the vertices of a tetrahedron `0123` with the caps `4` on `012`, `5` on `023` and `6` on `013`, and suppose that this
+solid is not locally Rupert. Look along the six edges from a cap to a corner of the base `123`. If each of these six shadows has at most four corners, and the vertices that are
+not corners are strictly inside (except for the other end of the edge), then none of the nine angles of the faces at the caps is acute.
+
+In the statement `c` is the cap, `d` the corner of the base, and `p`, `r` are the two other neighbors of `c`. For one cap, the two edges at this cap are enough.
+
+Why: `DegreeThreeVertexWithQuadrilateralShadowIsLocallyRupert`. Each edge gives the two angles at the cap next to it. -/
+def AnglesAtCapsOfTricappedNoperts : Prop :=
+  ∀ x : Fin 7 → ℝ³,
+    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ φ : ℝ³ →ᵃ[ℝ] ℝ, ∀ i, (i ∈ t → φ (x i) = 0) ∧ (i ∉ t → φ (x i) < 0)) →
+    ¬ IsLocallyRupert (Finset.univ.image x) →
+    (∀ s ∈ ({(4, 1, 0, 2), (4, 2, 0, 1), (5, 2, 0, 3), (5, 3, 0, 2), (6, 1, 0, 3), (6, 3, 0, 1)} : Finset (Fin 7 × Fin 7 × Fin 7 × Fin 7)),
+      let (c, d, p, r) := s
+      ∃ q ∉ ({c, d, p, r} : Finset (Fin 7)), ∀ i ∉ ({c, d, p, q, r} : Finset (Fin 7)),
+        ∃ t : ℝ, x i + t • (x d - x c) ∈ intrinsicInterior ℝ (convexHull ℝ {x c, x p, x q, x r})) →
+    ∀ s ∈ ({(0, 4, 1), (0, 4, 2), (1, 4, 2), (0, 5, 2), (0, 5, 3), (2, 5, 3), (0, 6, 1), (0, 6, 3), (1, 6, 3)} : Finset (Fin 7 × Fin 7 × Fin 7)),
+      Real.pi / 2 ≤ ∠ (x s.1) (x s.2.1) (x s.2.2)
+
+end TricappedNoperts
+
 section Stieltjes
 
 /-- **Stieltjes decomposition of symmetric positive definite matrices with nonpositive off-diagonals.**
