@@ -117,6 +117,7 @@ public import MinimalityExtra.QuadrilateralShadow
 public import MinimalityExtra.LevelSide
 public import MinimalityExtra.TricappedNoperts
 public import MinimalityExtra.SeptopertClassicRigid
+public import MinimalityExtra.MinkowskiSum
 public import MinimalityExtra.OddMove
 public import MinimalityExtra.Rhombicosidodecahedron
 public import MinimalityExtra.SeptopertNotIsolated
@@ -1377,3 +1378,9 @@ info: 'MinimalityExtra.levelSideWithHigherNeighborIsLocallyRupert' depends on ax
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.rhombicosidodecahedronIsNotIsolated
 /-- info: 'MinimalityExtra.SeptopertNotIsolated.hasNopertsNearby' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.SeptopertNotIsolated.hasNopertsNearby
+
+/--
+info: 'MinimalityExtra.minkowskiSumIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.minkowskiSumIsRupert

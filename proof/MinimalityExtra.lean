@@ -2075,6 +2075,33 @@ def DifferenceBodyIsRupert : Prop :=
 
 end DifferenceBody
 
+section MinkowskiSum
+
+open scoped Pointwise in
+/-- **Sums of solids that fit at the same rotations are Rupert.** Let the solid `D` have the hull
+`a • hull V + b • hull W`, a Minkowski sum, with `a ≠ 0`. Suppose that at the rotations `R` (inner) and `O` (outer)
+the solid `V` has a passage, and that the shadow of `W` fits into its own shadow at the same two rotations,
+possibly with contact. The two offsets may differ. Then `D` is Rupert. If there are such rotations, arbitrarily
+close to each other, with offsets arbitrarily close to zero, then `D` is locally Rupert.
+
+`W` need not be a solid: It can be a segment or a polygon. For `W = V`, `a = 1` and `b = -1` this is
+`DifferenceBodyIsRupert`. -/
+def MinkowskiSumIsRupert : Prop :=
+  ∀ (V W D : Finset ℝ³) (a b : ℝ), a ≠ 0 →
+    convexHull ℝ (D : Set ℝ³) = a • convexHull ℝ (V : Set ℝ³) + b • convexHull ℝ (W : Set ℝ³) →
+    let Fits (R O : Matrix (Fin 3) (Fin 3) ℝ) (o o' : EuclideanSpace ℝ (Fin 2)) : Prop :=
+      {o + proj_xy (R.toEuclideanLin p) | p ∈ convexHull ℝ (V : Set ℝ³)} ⊆
+          interior {proj_xy (O.toEuclideanLin p) | p ∈ convexHull ℝ (V : Set ℝ³)} ∧
+        {o' + proj_xy (R.toEuclideanLin p) | p ∈ convexHull ℝ (W : Set ℝ³)} ⊆
+          {proj_xy (O.toEuclideanLin p) | p ∈ convexHull ℝ (W : Set ℝ³)}
+    ((∃ R ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ, ∃ O ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,
+      ∃ o o', Fits R O o o') → IsRupert D) ∧
+    ((∀ ε : ℝ, 0 < ε → ∃ R ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,
+      ∃ O ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ, ∃ o o', (∀ i j, |(R - O) i j| < ε) ∧
+        ‖o‖ < ε ∧ ‖o'‖ < ε ∧ Fits R O o o') → IsLocallyRupert D)
+
+end MinkowskiSum
+
 section ConstantWidth
 
 /-- **A body of constant width is not Rupert.** Let `K` be a nonempty compact set whose width is the same
