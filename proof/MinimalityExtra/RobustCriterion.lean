@@ -517,12 +517,12 @@ theorem nonempty_of_fit {v : ι → ℝ³}
   · have := congrFun (congrFun h1 0) 0
     norm_num [halfTurn, Matrix.mul_apply, Fin.sum_univ_three] at this
 
-/-- A Rupert family has a passage in the sense of `Pass`. -/
-theorem exists_pass_of_isRupert [Fintype ι] [DecidableEq ℝ³] {w : ι → ℝ³}
-    (h : IsRupert (Finset.univ.image w)) :
-    ∃ Ri ∈ SO3, ∃ Ro ∈ SO3, ∃ o, Pass w Ri o Ro := by
-  obtain ⟨Ri, hRi, o, Ro, hRo, hsub⟩ := h
-  refine ⟨Ri, hRi, Ro, hRo, o, fun m hm i => ?_⟩
+/-- A pose of `IsRupert` is a passage in the sense of `Pass`. -/
+theorem pass_of_subset [Fintype ι] [DecidableEq ℝ³] {w : ι → ℝ³} {Ri Ro : M₃} {o : ℝ²}
+    (hsub : { o + proj_xy (Ri.toEuclideanLin p) | p ∈ convexHull ℝ ((Finset.univ.image w : Finset ℝ³) : Set ℝ³) } ⊆
+      interior { proj_xy (Ro.toEuclideanLin p) | p ∈ convexHull ℝ ((Finset.univ.image w : Finset ℝ³) : Set ℝ³) }) :
+    Pass w Ri o Ro := by
+  intro m hm i
   have hi := hsub ⟨w i, subset_convexHull ℝ _ (by simp), rfl⟩
   by_contra hcon
   push Not at hcon
@@ -546,6 +546,13 @@ theorem exists_pass_of_isRupert [Fintype ι] [DecidableEq ℝ³] {w : ι → ℝ
   rw [RupertStab.gL_apply, hpe, inner_add_right, inner_smul_right, real_inner_self_eq_norm_sq] at h1
   have : 0 < δ / 2 / ‖m‖ * ‖m‖ ^ 2 := by positivity
   linarith
+
+/-- A Rupert family has a passage in the sense of `Pass`. -/
+theorem exists_pass_of_isRupert [Fintype ι] [DecidableEq ℝ³] {w : ι → ℝ³}
+    (h : IsRupert (Finset.univ.image w)) :
+    ∃ Ri ∈ SO3, ∃ Ro ∈ SO3, ∃ o, Pass w Ri o Ro := by
+  obtain ⟨Ri, hRi, o, Ro, hRo, hsub⟩ := h
+  exact ⟨Ri, hRi, Ro, hRo, o, pass_of_subset hsub⟩
 
 /-! ## Stretching along an axis -/
 

@@ -1,13 +1,15 @@
 module
 
-public import MinimalityExtra.PlaneView
+public import MinimalityExtra.HubTilt
 
 /-!
 # An edge of a hub with an angle of at most 90 degrees
 
 Proof of `RightHubEdgeIsLocallyRupert` of `MinimalityExtra.lean`. With `a = x 1 - x 0` and `p = x 5 - x 0`, a
 vertex has three coordinates: along `a`, along the part `F a p` of `p` perpendicular to `a`, and the depth,
-along `a × p`. `wedge` uses the angle and `same_side` the faces at `0`. `pair` is about the edges `24` and `36`.
+along `a × p`. `wedge` uses the angle and `same_side` the faces at `0`. `adj` is about the edges `24` and `36`.
+`data` collects what is known about the coordinates and `views` about the shadows. The planar part of the proof
+is in `HubTilt.lean`.
 -/
 
 @[expose] public section
@@ -19,7 +21,7 @@ namespace MinimalityExtra
 
 namespace HubEdge
 
-open MinimalityExtra.PlaneView
+open MinimalityExtra.PlaneView HubRim HubTilt
 
 /-! ### Coordinates along `a`, along the part `F` of `p` perpendicular to `a`, and along `a × p` -/
 
@@ -142,80 +144,26 @@ theorem _root_.MinimalityExtra.IsOuterNormal.lt {t : Finset (Fin 7)} {m : ℝ³}
     (hi : i ∈ t) (hj : j ∉ t) : ⟪m, x j - x i⟫ < 0 := by
   rw [inner_sub_right]; linarith [(h i hi j).2 hj]
 
-/-- The shadow of `j` is inside the triangle of `0`, `1`, `k`. So `j` is not on the rim. -/
-theorem not_isSide {p : ℝ³} {j k : Fin 7} (hT : 0 < ⟪x 1 - x 0, x 1 - x 0⟫)
-    (hj0 : j ≠ 0) (hj1 : j ≠ 1) (hjk : j ≠ k)
-    (hfj : 0 < ⟪F (x 1 - x 0) p, x j - x 0⟫)
-    (h1 : 0 < ⟪x 1 - x 0, x j - x 0⟫ * ⟪F (x 1 - x 0) p, x k - x 0⟫ -
-      ⟪x 1 - x 0, x k - x 0⟫ * ⟪F (x 1 - x 0) p, x j - x 0⟫)
-    (h2 : ⟪x 1 - x 0, x j - x 0⟫ * ⟪F (x 1 - x 0) p, x k - x 0⟫ -
-      ⟪x 1 - x 0, x k - x 0⟫ * ⟪F (x 1 - x 0) p, x j - x 0⟫ < ⟪x 1 - x 0, x 1 - x 0⟫ *
-        (⟪F (x 1 - x 0) p, x k - x 0⟫ - ⟪F (x 1 - x 0) p, x j - x 0⟫)) (s : Fin 7) :
-    ¬ IsSide x (cross (x 1 - x 0) p) j s := by
-  intro hs
-  have hF1 : ⟪F (x 1 - x 0) p, x 1 - x 0⟫ = 0 := F_self _ _
-  generalize hA : x 1 - x 0 = A at *
-  have e : ∀ v, ⟪A, A⟫ * Minimality.det3 (x s - x j) (x v - x j) (cross A p) =
-      (⟪A, x s - x 0⟫ - ⟪A, x j - x 0⟫) * (⟪F A p, x v - x 0⟫ - ⟪F A p, x j - x 0⟫) -
-      (⟪F A p, x s - x 0⟫ - ⟪F A p, x j - x 0⟫) * (⟪A, x v - x 0⟫ - ⟪A, x j - x 0⟫) := by
-    intro v
-    rw [det_coord, ← inner_sub_right, ← inner_sub_right, ← inner_sub_right, ← inner_sub_right]
-    simp only [sub_sub_sub_cancel_right]
-  have nn : ∀ v, v ≠ j → 0 ≤ Minimality.det3 (x s - x j) (x v - x j) (cross A p) ∧
-      (v ≠ s → 0 < Minimality.det3 (x s - x j) (x v - x j) (cross A p)) := by
-    intro v hv
-    by_cases hvs : v = s
-    · refine ⟨?_, fun h => absurd hvs h⟩
-      rw [hvs, Minimality.det3_expand]; exact le_of_eq (by ring)
-    · exact ⟨(hs.2 v hv hvs).le, fun _ => hs.2 v hv hvs⟩
-  have e0 := e 0
-  have e1 := e 1
-  have ek := e k
-  rw [hA] at e1
-  simp only [sub_self, inner_zero_right] at e0
-  have n0 := nn 0 hj0.symm
-  have n1 := nn 1 hj1.symm
-  have nk := nn k hjk.symm
-  generalize Minimality.det3 (x s - x j) (x 0 - x j) (cross A p) = D0 at *
-  generalize Minimality.det3 (x s - x j) (x 1 - x j) (cross A p) = D1 at *
-  generalize Minimality.det3 (x s - x j) (x k - x j) (cross A p) = Dk at *
-  rw [hF1] at e1
-  generalize ⟪A, A⟫ = T at *
-  generalize ⟪A, x j - x 0⟫ = tj at *
-  generalize ⟪A, x k - x 0⟫ = tk at *
-  generalize ⟪F A p, x j - x 0⟫ = fj at *
-  generalize ⟪F A p, x k - x 0⟫ = fk at *
-  have sum : T * (T * fj * Dk + (tj * fk - tk * fj) * D1 +
-      (T * (fk - fj) - (tj * fk - tk * fj)) * D0) = 0 := by
-    linear_combination T * fj * ek + (tj * fk - tk * fj) * e1 +
-      (T * (fk - fj) - (tj * fk - tk * fj)) * e0
-  have sum' := (mul_eq_zero.1 sum).resolve_left hT.ne'
-  have w1 := mul_nonneg (mul_pos hT hfj).le nk.1
-  have w2 := mul_nonneg h1.le n1.1
-  have w3 := mul_nonneg (sub_pos.2 h2).le n0.1
-  by_cases h0s : (0 : Fin 7) = s
-  · have := mul_pos h1 (n1.2 (by rw [← h0s]; decide))
-    linarith
-  · have := mul_pos (sub_pos.2 h2) (n0.2 h0s)
-    linarith
+/-- If `N` is perpendicular to `y` and `z`, it is parallel to `y × z`. -/
+theorem det_normal {N y z : ℝ³} (h1 : ⟪N, y⟫ = 0) (h2 : ⟪N, z⟫ = 0) (u a : ℝ³) :
+    Minimality.det3 y z u * ⟪N, a⟫ = Minimality.det3 y z a * ⟪N, u⟫ := by
+  have : Minimality.det3 y z u * ⟪N, a⟫ - Minimality.det3 y z a * ⟪N, u⟫ =
+      ⟪N, z⟫ * Minimality.det3 y a u - ⟪N, y⟫ * Minimality.det3 z a u := by
+    simp only [Minimality.det3_expand, inner3]; ring
+  rw [h1, h2] at this
+  linarith
 
-/-- The edge from `j` to `k` is a side of the shadow, or one of `j`, `k` is not on the rim. -/
-theorem pair {p m N N' : ℝ³} {j k : Fin 7} (hT : 0 < ⟪x 1 - x 0, x 1 - x 0⟫)
-    (hC : 0 < ⟪cross (x 1 - x 0) p, cross (x 1 - x 0) p⟫)
-    (hj0 : j ≠ 0) (hj1 : j ≠ 1) (hk0 : k ≠ 0) (hk1 : k ≠ 1) (hjk : j ≠ k)
-    (hgen : ∀ a b c, a ≠ b → a ≠ c → b ≠ c →
-      Minimality.det3 (x b - x a) (x c - x a) (cross (x 1 - x 0) p) ≠ 0)
-    (hfj : 0 < ⟪F (x 1 - x 0) p, x j - x 0⟫) (hfk : 0 < ⟪F (x 1 - x 0) p, x k - x 0⟫)
-    (hm : IsOuterNormal x {0, 1, k} m) (hN : IsOuterNormal x {0, j, k} N)
-    (hN' : IsOuterNormal x {1, j, k} N') :
-    IsSide x (cross (x 1 - x 0) p) j k ∨ IsSide x (cross (x 1 - x 0) p) k j ∨
-      (∀ s, ¬ IsSide x (cross (x 1 - x 0) p) j s) ∨ (∀ s, ¬ IsSide x (cross (x 1 - x 0) p) k s) := by
-  obtain ⟨n, hn⟩ : ∃ n, n = cross (x 1 - x 0) p := ⟨_, rfl⟩
-  by_cases hopp : ⟪N, n⟫ * ⟪N', n⟫ < 0
+/-- In a generic view with `01` on the rim, the edge from `j` to `k` is a side of the shadow, or one of `j`,
+`k` is not on the rim. -/
+theorem adj {u m N N' : ℝ³} {j k : Fin 7} (hj0 : j ≠ 0) (hj1 : j ≠ 1) (hk0 : k ≠ 0) (hk1 : k ≠ 1) (hjk : j ≠ k)
+    (hgen : ∀ a b c, a ≠ b → a ≠ c → b ≠ c → Minimality.det3 (x b - x a) (x c - x a) u ≠ 0)
+    (h01 : IsSide x u 0 1) (hm : IsOuterNormal x {0, 1, k} m) (hN : IsOuterNormal x {0, j, k} N)
+    (hN' : IsOuterNormal x {1, j, k} N') : Adj (IsSide x u) j k := by
+  by_cases hopp : ⟪N, u⟫ * ⟪N', u⟫ < 0
   · -- one face at the edge is visible, the other one is hidden
-    obtain ⟨L, hL⟩ : ∃ L, L = ⟪N', n⟫ ^ 2 • N + (-(⟪N, n⟫ * ⟪N', n⟫)) • N' := ⟨_, rfl⟩
-    have hN'0 : ⟪N', n⟫ ≠ 0 := by intro h; simp [h] at hopp
-    have hLn : ⟪n, L⟫ = 0 := by
+    obtain ⟨L, hL⟩ : ∃ L, L = ⟪N', u⟫ ^ 2 • N + (-(⟪N, u⟫ * ⟪N', u⟫)) • N' := ⟨_, rfl⟩
+    have hN'0 : ⟪N', u⟫ ≠ 0 := by intro h; simp [h] at hopp
+    have hLn : ⟪u, L⟫ = 0 := by
       rw [real_inner_comm, hL, inner_add_left, real_inner_smul_left, real_inner_smul_left]; ring
     have hLk : ⟪x k - x j, L⟫ = 0 := by
       rw [real_inner_comm, hL, inner_add_left, real_inner_smul_left, real_inner_smul_left,
@@ -223,7 +171,7 @@ theorem pair {p m N N' : ℝ³} {j k : Fin 7} (hT : 0 < ⟪x 1 - x 0, x 1 - x 0�
     have hLv : ∀ v, v ≠ j → v ≠ k → ⟪L, x v - x j⟫ < 0 := by
       intro v h1 h2
       rw [hL, inner_add_left, real_inner_smul_left, real_inner_smul_left]
-      have p1 : 0 < ⟪N', n⟫ ^ 2 := by positivity
+      have p1 : 0 < ⟪N', u⟫ ^ 2 := by positivity
       have a1 : ⟪N, x v - x j⟫ ≤ 0 := by
         by_cases h : v = 0
         · exact (hN.eq (by simp) (by simp [h])).le
@@ -237,24 +185,22 @@ theorem pair {p m N N' : ℝ³} {j k : Fin 7} (hT : 0 < ⟪x 1 - x 0, x 1 - x 0�
         nlinarith [mul_nonpos_of_nonneg_of_nonpos p1.le a1, mul_neg_of_pos_of_neg (neg_pos.2 hopp) a3]
       · have a3 : ⟪N, x v - x j⟫ < 0 := hN.lt (by simp) (by simp [h, h1, h2])
         nlinarith [mul_neg_of_pos_of_neg p1 a3, mul_nonpos_of_nonneg_of_nonpos (neg_pos.2 hopp).le a2]
-    have same : ∀ v, v ≠ j → v ≠ k → 0 < Minimality.det3 (x k - x j) (x v - x j) n *
-        Minimality.det3 (x k - x j) (x 0 - x j) n := by
+    have same : ∀ v, v ≠ j → v ≠ k → 0 < Minimality.det3 (x k - x j) (x v - x j) u *
+        Minimality.det3 (x k - x j) (x 0 - x j) u := by
       intro v h1 h2
-      have h3 := det_swap_inner (x k - x j) (x v - x j) (x 0 - x j) n L hLn hLk
+      have h3 := det_swap_inner (x k - x j) (x v - x j) (x 0 - x j) u L hLn hLk
       have h4 := hLv v h1 h2
       have h5 := hLv 0 hj0.symm hk0.symm
       have h6 := hgen j k v hjk h1.symm h2.symm
-      rw [← hn] at h6
-      have h7 : 0 < Minimality.det3 (x k - x j) (x v - x j) n ^ 2 * ⟪L, x 0 - x j⟫ * ⟪L, x v - x j⟫ := by
+      have h7 : 0 < Minimality.det3 (x k - x j) (x v - x j) u ^ 2 * ⟪L, x 0 - x j⟫ * ⟪L, x v - x j⟫ := by
         rw [mul_assoc]; exact mul_pos (by positivity) (mul_pos_of_neg_of_neg h5 h4)
-      have h8 : Minimality.det3 (x k - x j) (x v - x j) n ^ 2 * ⟪L, x 0 - x j⟫ * ⟪L, x v - x j⟫ =
-          (Minimality.det3 (x k - x j) (x v - x j) n * Minimality.det3 (x k - x j) (x 0 - x j) n) *
+      have h8 : Minimality.det3 (x k - x j) (x v - x j) u ^ 2 * ⟪L, x 0 - x j⟫ * ⟪L, x v - x j⟫ =
+          (Minimality.det3 (x k - x j) (x v - x j) u * Minimality.det3 (x k - x j) (x 0 - x j) u) *
             ⟪L, x v - x j⟫ ^ 2 := by
-        linear_combination Minimality.det3 (x k - x j) (x v - x j) n * ⟪L, x v - x j⟫ * h3
+        linear_combination Minimality.det3 (x k - x j) (x v - x j) u * ⟪L, x v - x j⟫ * h3
       rw [h8] at h7
       exact pos_of_mul_pos_left h7 (sq_nonneg _)
-    rw [← hn]
-    rcases lt_or_ge 0 (Minimality.det3 (x k - x j) (x 0 - x j) n) with h | h
+    rcases lt_or_ge 0 (Minimality.det3 (x k - x j) (x 0 - x j) u) with h | h
     · exact Or.inl ⟨hjk, fun v h1 h2 => pos_of_mul_pos_left (same v h1 h2) h.le⟩
     · refine Or.inr (Or.inl ⟨hjk.symm, fun v h1 h2 => ?_⟩)
       rw [det3_flip]
@@ -262,175 +208,263 @@ theorem pair {p m N N' : ℝ³} {j k : Fin 7} (hT : 0 < ⟪x 1 - x 0, x 1 - x 0�
       linarith
   · -- both are visible or both are hidden
     right; right
-    have cm := inner_coord (x 1 - x 0) p m
-    have cN := inner_coord (x 1 - x 0) p N
-    have cN' := inner_coord (x 1 - x 0) p N'
-    have hF1 : ⟪F (x 1 - x 0) p, x 1 - x 0⟫ = 0 := F_self _ _
-    have hn1 : ⟪cross (x 1 - x 0) p, x 1 - x 0⟫ = 0 := by
-      simp [cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
-    have m1 : ⟪m, x 1 - x 0⟫ = 0 := hm.eq (by simp) (by simp)
-    have mk : ⟪m, x k - x 0⟫ = 0 := hm.eq (by simp) (by simp)
-    have mj : ⟪m, x j - x 0⟫ < 0 := hm.lt (by simp) (by simp [hj0, hj1, hjk])
-    have N1 : ⟪N, x 1 - x 0⟫ < 0 := hN.lt (by simp) (by simp [hj1.symm, hk1.symm])
-    have Nj : ⟪N, x j - x 0⟫ = 0 := hN.eq (by simp) (by simp)
-    have Nk : ⟪N, x k - x 0⟫ = 0 := hN.eq (by simp) (by simp)
-    have sub1 : ∀ v, ⟪N', x v - x 0⟫ = ⟪N', x v - x 1⟫ + ⟪N', x 1 - x 0⟫ := fun v => by
+    have a1 : ∀ v (y : ℝ³), ⟪y, x v - x 0⟫ = ⟪y, x v - x 1⟫ + ⟪y, x 1 - x 0⟫ := fun v y => by
       rw [← inner_add_right]; congr 1; abel
+    have N1 : ⟪N, x 1 - x 0⟫ < 0 := hN.lt (by simp) (by simp [hj1.symm, hk1.symm])
     have N1' : 0 < ⟪N', x 1 - x 0⟫ := by
       have := hN'.lt (i := 1) (j := 0) (by simp) (by simp [hj0.symm, hk0.symm])
       rw [← neg_sub, inner_neg_right] at this; linarith
-    have Nj' : ⟪N', x j - x 0⟫ = ⟪N', x 1 - x 0⟫ := by
-      rw [sub1, hN'.eq (by simp) (by simp), zero_add]
-    have Nk' : ⟪N', x k - x 0⟫ = ⟪N', x 1 - x 0⟫ := by
-      rw [sub1, hN'.eq (by simp) (by simp), zero_add]
-    have g0 := mul_ne_zero hT.ne' (hgen 0 j k hj0.symm hk0.symm hjk)
-    have g1 := mul_ne_zero hT.ne' (hgen 1 j k hj1.symm hk1.symm hjk)
-    rw [det_coord] at g0 g1
-    have s1 : ∀ v (y : ℝ³), ⟪y, x v - x 1⟫ = ⟪y, x v - x 0⟫ - ⟪y, x 1 - x 0⟫ := fun v y => by
-      rw [← inner_sub_right]; congr 1; abel
-    simp only [s1, hF1, sub_zero] at g1
-    have r1 := not_isSide (p := p) hT hj0 hj1 hjk hfj
-    have r2 := not_isSide (p := p) hT hk0 hk1 hjk.symm hfk
-    have cmk := cm (x k - x 0)
-    have cmj := cm (x j - x 0)
-    have cNj := cN (x j - x 0)
-    have cNk := cN (x k - x 0)
-    have cNj' := cN' (x j - x 0)
-    have cNk' := cN' (x k - x 0)
-    have cN1' := cN' (x 1 - x 0)
-    rw [mk, m1] at cmk
-    rw [m1] at cmj
-    rw [Nj] at cNj
-    rw [Nk] at cNk
-    rw [Nj'] at cNj'
-    rw [Nk'] at cNk'
-    rw [hn] at hopp
-    generalize ⟪cross (x 1 - x 0) p, cross (x 1 - x 0) p⟫ = C at *
-    generalize ⟪F (x 1 - x 0) p, x j - x 0⟫ = fj at *
-    generalize ⟪F (x 1 - x 0) p, x k - x 0⟫ = fk at *
-    generalize ⟪x 1 - x 0, x j - x 0⟫ = tj at *
-    generalize ⟪x 1 - x 0, x k - x 0⟫ = tk at *
-    generalize ⟪cross (x 1 - x 0) p, x j - x 0⟫ = hj at *
-    generalize ⟪cross (x 1 - x 0) p, x k - x 0⟫ = hk at *
-    generalize ⟪x 1 - x 0, x 1 - x 0⟫ = T at *
-    generalize ⟪m, cross (x 1 - x 0) p⟫ = m3 at *
-    generalize ⟪N, cross (x 1 - x 0) p⟫ = n3 at *
-    generalize ⟪N', cross (x 1 - x 0) p⟫ = n3' at *
-    generalize ⟪m, F (x 1 - x 0) p⟫ = m2 at *
-    generalize ⟪N, F (x 1 - x 0) p⟫ = n2 at *
-    generalize ⟪N', F (x 1 - x 0) p⟫ = n2' at *
-    generalize ⟪N, x 1 - x 0⟫ = n1 at *
-    generalize ⟪N', x 1 - x 0⟫ = n1' at *
-    generalize ⟪m, x j - x 0⟫ = mj' at *
-    -- the two faces at the edge meet the line of `0` and `1` on the two sides
-    have u1 : C * n1 * (tj * fk - tk * fj) = -(T * n3 * (hj * fk - hk * fj)) := by
-      linear_combination fj * cNk - fk * cNj
-    have u2 : C * n1' * (tj * fk - tk * fj - T * (fk - fj)) = -(T * n3' * (hj * fk - hk * fj)) := by
-      linear_combination fj * cNk' - fk * cNj'
-    have hH : hj * fk - hk * fj ≠ 0 := by
+    have u1 := det_normal (hN.eq (i := 0) (j := j) (by simp) (by simp))
+      (hN.eq (i := 0) (j := k) (by simp) (by simp)) u (x 1 - x 0)
+    have u2 := det_normal (hN'.eq (i := 1) (j := j) (by simp) (by simp))
+      (hN'.eq (i := 1) (j := k) (by simp) (by simp)) u (x 1 - x 0)
+    have e : Minimality.det3 (x j - x 1) (x k - x 1) (x 1 - x 0) =
+        Minimality.det3 (x j - x 0) (x k - x 0) (x 1 - x 0) := by
+      simp only [Minimality.det3_expand, PiLp.sub_apply]; ring
+    rw [e] at u2
+    have g0 := hgen 0 j k hj0.symm hk0.symm hjk
+    have g1 := hgen 1 j k hj1.symm hk1.symm hjk
+    have hH : Minimality.det3 (x j - x 0) (x k - x 0) (x 1 - x 0) ≠ 0 := by
       intro h
-      have : fk * (T * C * mj') = 0 := by linear_combination fk * cmj - fj * cmk + T * m3 * h
-      have := mul_neg_of_pos_of_neg (mul_pos hT hC) mj
-      nlinarith
-    have g1' : tj * fk - tk * fj - T * (fk - fj) ≠ 0 := by
-      intro h; exact g1 (by linear_combination h)
-    have g0' : tj * fk - tk * fj ≠ 0 := by
-      intro h; exact g0 (by linear_combination h)
-    have prod : (tj * fk - tk * fj) * (tj * fk - tk * fj - T * (fk - fj)) < 0 := by
-      have a1 : (C ^ 2 * (n1 * n1')) * ((tj * fk - tk * fj) * (tj * fk - tk * fj - T * (fk - fj))) =
-          T ^ 2 * (hj * fk - hk * fj) ^ 2 * (n3 * n3') := by
-        linear_combination C * n1' * (tj * fk - tk * fj - T * (fk - fj)) * u1 -
-          T * n3 * (hj * fk - hk * fj) * u2
-      have a2 : C ^ 2 * (n1 * n1') < 0 :=
-        mul_neg_of_pos_of_neg (by positivity) (mul_neg_of_neg_of_pos N1 N1')
-      have a3 : 0 ≤ T ^ 2 * (hj * fk - hk * fj) ^ 2 * (n3 * n3') :=
-        mul_nonneg (by positivity) (not_lt.1 hopp)
-      rw [← a1] at a3
-      exact lt_of_le_of_ne (nonpos_of_mul_nonneg_right a3 a2) (mul_ne_zero g0' g1')
+      have h1 := det_normal (hm.eq (i := 0) (j := 1) (by simp) (by simp))
+        (hm.eq (i := 0) (j := k) (by simp) (by simp)) u (x j - x 0)
+      have h2 : Minimality.det3 (x 1 - x 0) (x k - x 0) (x j - x 0) =
+          -Minimality.det3 (x j - x 0) (x k - x 0) (x 1 - x 0) := by
+        simp only [Minimality.det3_expand]; ring
+      rw [h2, h, neg_zero, zero_mul] at h1
+      exact mul_ne_zero (hgen 0 1 k (by decide) hk0.symm hk1.symm)
+        (hm.lt (i := 0) (j := j) (by simp) (by simp [hj0, hj1, hjk])).ne h1
+    have prod : Minimality.det3 (x j - x 0) (x k - x 0) u * Minimality.det3 (x j - x 1) (x k - x 1) u < 0 := by
+      refine lt_of_le_of_ne ?_ (mul_ne_zero g0 g1)
+      by_contra h
+      push Not at h
+      have h1 := mul_pos h (mul_pos (neg_pos.2 N1) N1')
+      have h2 := mul_nonneg (sq_nonneg (Minimality.det3 (x j - x 0) (x k - x 0) (x 1 - x 0))) (not_lt.1 hopp)
+      have h3 : Minimality.det3 (x j - x 0) (x k - x 0) u * Minimality.det3 (x j - x 1) (x k - x 1) u *
+          (-⟪N, x 1 - x 0⟫ * ⟪N', x 1 - x 0⟫) =
+          -(Minimality.det3 (x j - x 0) (x k - x 0) (x 1 - x 0) ^ 2 * (⟪N, u⟫ * ⟪N', u⟫)) := by
+        linear_combination -(Minimality.det3 (x j - x 1) (x k - x 1) u * ⟪N', x 1 - x 0⟫) * u1 -
+          Minimality.det3 (x j - x 0) (x k - x 0) (x 1 - x 0) * ⟪N, u⟫ * u2
+      linarith
+    have r : ∀ a b c : Fin 7, Minimality.det3 (x b - x a) (x c - x a) u =
+        -Minimality.det3 (x c - x a) (x b - x a) u := fun a b c => by
+      simp only [Minimality.det3_expand]; ring
     rcases mul_neg_iff.1 prod with ⟨h1, h2⟩ | ⟨h1, h2⟩
-    · exact Or.inl (r1 h1 (by linarith))
-    · exact Or.inr (r2 (by linarith) (by linarith))
+    · refine Or.inl fun s => not_isSide_of_inside (a := 0) (b := 1) (c := k) (h01.2 j hj0 hj1) ?_ ?_
+      · rw [r]; linarith
+      · rwa [det3_rotate]
+    · refine Or.inr fun s => not_isSide_of_inside (a := 0) (b := 1) (c := j) (h01.2 k hk0 hk1) h2 ?_ 
+      rw [det3_rotate, r]; linarith
 
-/-- Two labels that are neighbors on the rim, or not both on it. -/
-theorem exists_index {u : ℝ³} {k : ℕ} [NeZero k] {l : ZMod k → Fin 7}
-    (hinj : Function.Injective l) (hl : ∀ i, IsSide x u (l i) (l (i + 1))) {a b : Fin 7}
-    (h : IsSide x u a b ∨ IsSide x u b a ∨ (∀ s, ¬ IsSide x u a s) ∨ (∀ s, ¬ IsSide x u b s)) :
-    ∃ p, (p = 0 ∨ l p = a ∨ l p = b) ∧ ∀ i, l i = a ∨ l i = b → i = p ∨ i = p + 1 := by
-  by_cases ha : ∃ i, l i = a
-  · obtain ⟨i, hi⟩ := ha
-    by_cases hb : ∃ j, l j = b
-    · obtain ⟨j, hj⟩ := hb
-      rcases h with h | h | h | h
-      · refine ⟨i, Or.inr (Or.inl hi), ?_⟩
-        rintro s (hs | hs)
-        · exact Or.inl (hinj (hs.trans hi.symm))
-        · refine Or.inr (hinj (hs.trans ?_))
-          exact h.head_unique (hi ▸ hl i)
-      · refine ⟨j, Or.inr (Or.inr hj), ?_⟩
-        rintro s (hs | hs)
-        · refine Or.inr (hinj (hs.trans ?_))
-          exact h.head_unique (hj ▸ hl j)
-        · exact Or.inl (hinj (hs.trans hj.symm))
-      · exact absurd (hi ▸ hl i) (h _)
-      · exact absurd (hj ▸ hl j) (h _)
-    · refine ⟨i, Or.inr (Or.inl hi), ?_⟩
-      rintro s (hs | hs)
-      · exact Or.inl (hinj (hs.trans hi.symm))
-      · exact absurd ⟨s, hs⟩ hb
-  · by_cases hb : ∃ j, l j = b
-    · obtain ⟨j, hj⟩ := hb
-      refine ⟨j, Or.inr (Or.inr hj), ?_⟩
-      rintro s (hs | hs)
-      · exact absurd ⟨s, hs⟩ ha
-      · exact Or.inl (hinj (hs.trans hj.symm))
-    · refine ⟨0, Or.inl rfl, ?_⟩
-      rintro s (hs | hs)
-      · exact absurd ⟨s, hs⟩ ha
-      · exact absurd ⟨s, hs⟩ hb
+theorem lagrange (y z M : ℝ³) : ⟪y, y⟫ * ⟪M, z⟫ - ⟪y, z⟫ * ⟪M, y⟫ = Minimality.det3 y z (cross y M) := by
+  simp only [Minimality.det3_expand, inner3, (cross_apply y M).1, (cross_apply y M).2.1,
+    (cross_apply y M).2.2]
+  ring
+
+/-- No three vertices are collinear, since there are enough faces. -/
+theorem cross_ne_zero {F : Finset (Finset (Fin 7))} (hF : ∀ s ∈ F, ∃ M, IsOuterNormal x s M) {a b c : Fin 7}
+    (hab : x a ≠ x b) (hac : x a ≠ x c) (hbc : x b ≠ x c)
+    (h : (∃ s ∈ F, a ∈ s ∧ b ∈ s ∧ c ∉ s) ∨ (∃ s ∈ F, a ∈ s ∧ c ∈ s ∧ b ∉ s) ∨
+      (∃ s ∈ F, b ∈ s ∧ c ∈ s ∧ a ∉ s) ∨ ((∃ s ∈ F, a ∈ s ∧ b ∉ s ∧ c ∉ s) ∧
+        (∃ s ∈ F, b ∈ s ∧ a ∉ s ∧ c ∉ s) ∧ (∃ s ∈ F, c ∈ s ∧ a ∉ s ∧ b ∉ s))) :
+    Minimality.cross (x b - x a) (x c - x a) ≠ 0 := by
+  intro h0
+  have hY : 0 < ⟪x b - x a, x b - x a⟫ := real_inner_self_pos.2 (sub_ne_zero.2 hab.symm)
+  -- `x c - x a` is `r` times `x b - x a`
+  have key : ∀ M : ℝ³, ⟪x b - x a, x b - x a⟫ * ⟪M, x c - x a⟫ =
+      ⟪x b - x a, x c - x a⟫ * ⟪M, x b - x a⟫ := by
+    intro M
+    have e : ⟪x b - x a, x b - x a⟫ * ⟪M, x c - x a⟫ - ⟪x b - x a, x c - x a⟫ * ⟪M, x b - x a⟫ =
+        Minimality.det3 (x b - x a) (x c - x a) (cross (x b - x a) M) := lagrange _ _ _
+    rw [Minimality.det3, h0, inner_zero_left] at e
+    linarith
+  have sub : ∀ M : ℝ³, ⟪M, x c - x b⟫ = ⟪M, x c - x a⟫ - ⟪M, x b - x a⟫ := fun M => by
+    rw [← inner_sub_right]; congr 1; abel
+  have sub' : ∀ M : ℝ³, ∀ i j : Fin 7, ⟪M, x i - x j⟫ = -⟪M, x j - x i⟫ := fun M i j => by
+    rw [← inner_neg_right, neg_sub]
+  generalize ⟪x b - x a, x b - x a⟫ = Y at *
+  generalize ⟪x b - x a, x c - x a⟫ = r at *
+  rcases h with ⟨s, hs, h1, h2, h3⟩ | ⟨s, hs, h1, h2, h3⟩ | ⟨s, hs, h1, h2, h3⟩ |
+    ⟨⟨s, hs, h1, h2, h3⟩, ⟨s', hs', h1', h2', h3'⟩, ⟨s'', hs'', h1'', h2'', h3''⟩⟩
+  · obtain ⟨M, hM⟩ := hF s hs
+    have := key M
+    rw [hM.eq h1 h2, mul_zero] at this
+    exact (mul_neg_of_pos_of_neg hY (hM.lt h1 h3)).ne this
+  · obtain ⟨M, hM⟩ := hF s hs
+    have e := key M
+    rw [hM.eq h1 h2, mul_zero] at e
+    have hr : r = 0 := (mul_eq_zero.1 e.symm).resolve_right (hM.lt h1 h3).ne
+    have := key (x c - x a)
+    rw [hr, zero_mul] at this
+    exact mul_ne_zero hY.ne' (inner_self_ne_zero.2 (sub_ne_zero.2 hac.symm)) this
+  · obtain ⟨M, hM⟩ := hF s hs
+    have e := key M
+    have e1 := hM.eq h1 h2
+    have e2 := hM.lt h1 h3
+    rw [sub] at e1
+    rw [sub'] at e2
+    have hr : r = Y := by
+      have : (Y - r) * ⟪M, x b - x a⟫ = 0 := by linear_combination e - Y * e1
+      linarith [(mul_eq_zero.1 this).resolve_right (by intro h; linarith : ⟪M, x b - x a⟫ ≠ 0)]
+    have h4 : ⟪x c - x b, x c - x b⟫ = 0 := by
+      refine (mul_eq_zero.1 (?_ : Y * _ = 0)).resolve_left hY.ne'
+      have h5 := key (x c - x b)
+      rw [hr] at h5
+      rw [sub]; linear_combination h5
+    exact inner_self_ne_zero.2 (sub_ne_zero.2 hbc.symm) h4
+  · obtain ⟨M, hM⟩ := hF s hs
+    obtain ⟨M', hM'⟩ := hF s' hs'
+    obtain ⟨M'', hM''⟩ := hF s'' hs''
+    have a1 := hM.lt h1 h2
+    have a2 := hM.lt h1 h3
+    have b1 := hM'.lt h1' h2'
+    have b2 := hM'.lt h1' h3'
+    have c1 := hM''.lt h1'' h2''
+    have c2 := hM''.lt h1'' h3''
+    rw [sub'] at b1 c1 c2
+    rw [sub] at b2 c2
+    have r0 : 0 < r := by
+      by_contra hr
+      push Not at hr
+      linarith [key M, mul_neg_of_pos_of_neg hY a2, mul_nonneg_of_nonpos_of_nonpos hr a1.le]
+    have r1 : r < Y := by
+      by_contra hr
+      push Not at hr
+      linarith [key M', mul_lt_mul_of_pos_left (by linarith : ⟪M', x c - x a⟫ < ⟪M', x b - x a⟫) hY,
+        mul_le_mul_of_nonneg_right hr (by linarith : 0 ≤ ⟪M', x b - x a⟫)]
+    linarith [key M'', mul_lt_mul_of_pos_left (by linarith : ⟪M'', x b - x a⟫ < ⟪M'', x c - x a⟫) r0,
+      mul_lt_mul_of_pos_right r1 (by linarith : 0 < ⟪M'', x c - x a⟫)]
 
 end Pair
 
-theorem exists_third : ∀ i j : Fin 7, ∃ k, i ≠ k ∧ j ≠ k := by decide
+/-! ### The coordinates of the vertices -/
 
-theorem _root_.MinimalityExtra.rightHubEdgeIsLocallyRupert : RightHubEdgeIsLocallyRupert := by
-  intro x m m' hm hm' hang hf hgen
-  obtain ⟨N, hN⟩ := hf {0, 4, 2} (by simp)
-  obtain ⟨K, hK⟩ := hf {0, 2, 5} (by simp)
-  obtain ⟨K', hK'⟩ := hf {0, 5, 3} (by simp)
-  obtain ⟨N', hN'⟩ := hf {0, 3, 6} (by simp)
-  obtain ⟨Q, hQ⟩ := hf {1, 2, 4} (by simp)
-  obtain ⟨Q', hQ'⟩ := hf {1, 3, 6} (by simp)
-  simp only [det3_eq] at hgen
-  have hinj : Function.Injective x := by
-    intro i j hij
-    by_contra hne
-    obtain ⟨k, h1, h2⟩ := exists_third i j
-    refine hgen i j k hne h1 h2 ?_
-    rw [hij, Minimality.det3_expand]; simp
-  have hT : 0 < ⟪x 1 - x 0, x 1 - x 0⟫ :=
-    real_inner_self_pos.2 (sub_ne_zero.2 (hinj.ne (by decide)))
-  have hC0 : cross (x 1 - x 0) (x 5 - x 0) ≠ 0 := by
-    intro h
-    refine hgen 0 1 2 (by decide) (by decide) (by decide) ?_
-    rw [h, Minimality.det3_expand]; simp
-  have hC := real_inner_self_pos.2 hC0
-  have h5 : ⟪cross (x 1 - x 0) (x 5 - x 0), x 5 - x 0⟫ = 0 := by
-    simp [cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
-  have h1 : ⟪cross (x 1 - x 0) (x 5 - x 0), x 1 - x 0⟫ = 0 := by
-    simp [cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
+section Coord
+
+variable (x : Fin 7 → ℝ³)
+
+noncomputable def T : ℝ := ⟪x 1 - x 0, x 1 - x 0⟫
+
+noncomputable def C : ℝ := ⟪cross (x 1 - x 0) (x 5 - x 0), cross (x 1 - x 0) (x 5 - x 0)⟫
+
+noncomputable def t (v : Fin 7) : ℝ := ⟪x 1 - x 0, x v - x 0⟫
+
+noncomputable def f (v : Fin 7) : ℝ := ⟪F (x 1 - x 0) (x 5 - x 0), x v - x 0⟫
+
+noncomputable def h (v : Fin 7) : ℝ := ⟪cross (x 1 - x 0) (x 5 - x 0), x v - x 0⟫
+
+/-- The vector of a direction. -/
+noncomputable def vec (g : Dir) : ℝ³ := (g.p * C x) • (x 1 - x 0) + g.q • F (x 1 - x 0) (x 5 - x 0) +
+  (g.r * T x) • cross (x 1 - x 0) (x 5 - x 0)
+
+/-- The eight faces that are used. -/
+def hubFaces : Finset (Finset (Fin 7)) :=
+  {{0, 1, 4}, {0, 1, 6}, {0, 4, 2}, {0, 2, 5}, {0, 5, 3}, {0, 3, 6}, {1, 2, 4}, {1, 3, 6}}
+
+/-- The assumptions of `RightHubEdgeIsLocallyRupert`. -/
+def Hub : Prop := ∃ m m' : ℝ³, IsOuterNormal x {0, 1, 4} m ∧ IsOuterNormal x {0, 1, 6} m' ∧ ⟪m, m'⟫ ≤ 0 ∧
+  ∀ s ∈ hubFaces, ∃ l, IsOuterNormal x s l
+
+variable {x}
+
+theorem sub_t (a b : Fin 7) : ⟪x 1 - x 0, x b - x a⟫ = t x b - t x a := by
+  rw [t, t, ← inner_sub_right]; congr 1; abel
+
+theorem sub_f (a b : Fin 7) : ⟪F (x 1 - x 0) (x 5 - x 0), x b - x a⟫ = f x b - f x a := by
+  rw [f, f, ← inner_sub_right]; congr 1; abel
+
+theorem sub_h (a b : Fin 7) : ⟪cross (x 1 - x 0) (x 5 - x 0), x b - x a⟫ = h x b - h x a := by
+  rw [h, h, ← inner_sub_right]; congr 1; abel
+
+theorem det_a (a p y z : ℝ³) : ⟪cross a p, cross a p⟫ * Minimality.det3 y z a =
+    ⟪F a p, y⟫ * ⟪cross a p, z⟫ - ⟪cross a p, y⟫ * ⟪F a p, z⟫ := by
+  rw [Minimality.det3_expand, inner_F, inner_F]
+  simp only [inner3, (cross_apply a p).1, (cross_apply a p).2.1, (cross_apply a p).2.2]; ring
+
+theorem det_F (a p y z : ℝ³) : Minimality.det3 y z (F a p) =
+    ⟪cross a p, y⟫ * ⟪a, z⟫ - ⟪a, y⟫ * ⟪cross a p, z⟫ := by
+  rw [Minimality.det3_expand]
+  simp only [F, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul, inner3, (cross_apply a p).1,
+    (cross_apply a p).2.1, (cross_apply a p).2.2]; ring
+
+theorem det_vec (g : Dir) (a b v : Fin 7) :
+    Minimality.det3 (x b - x a) (x v - x a) (vec x g) = E (t x) (f x) (h x) g a b v := by
+  have h1 := det_a (x 1 - x 0) (x 5 - x 0) (x b - x a) (x v - x a)
+  have h2 := det_F (x 1 - x 0) (x 5 - x 0) (x b - x a) (x v - x a)
+  have h3 : T x * Minimality.det3 (x b - x a) (x v - x a) (cross (x 1 - x 0) (x 5 - x 0)) =
+      (t x b - t x a) * (f x v - f x a) - (f x b - f x a) * (t x v - t x a) := by
+    rw [← sub_t, ← sub_f, ← sub_f, ← sub_t]
+    exact det_coord (x 1 - x 0) (x 5 - x 0) (x b - x a) (x v - x a)
+  simp only [sub_t, sub_f, sub_h] at h1 h2
+  have e : Minimality.det3 (x b - x a) (x v - x a) (vec x g) =
+      g.p * (C x * Minimality.det3 (x b - x a) (x v - x a) (x 1 - x 0)) +
+      g.q * Minimality.det3 (x b - x a) (x v - x a) (F (x 1 - x 0) (x 5 - x 0)) +
+      g.r * (T x * Minimality.det3 (x b - x a) (x v - x a) (cross (x 1 - x 0) (x 5 - x 0))) := by
+    simp only [Minimality.det3, vec, inner_add_right, real_inner_smul_right]; ring
+  rw [e, C, h1, h2, h3]
+  simp only [HubTilt.E, K₁, K₂, J]
+
+theorem dep_vec (g : Dir) (i j : Fin 7) : ⟪x j - x i, vec x g⟫ =
+    dep (t x) (f x) (h x) (C x) (T x) g j - dep (t x) (f x) (h x) (C x) (T x) g i := by
+  rw [real_inner_comm]
+  simp only [vec, inner_add_left, real_inner_smul_left, sub_t, sub_f, sub_h, dep]
+  ring
+
+theorem Hub.inj (H : Hub x) {a b : Fin 7} (hab : a ≠ b) : x a ≠ x b := by
+  obtain ⟨-, -, -, -, -, hf⟩ := H
+  have : ∀ a b : Fin 7, a ≠ b → ∃ s ∈ hubFaces, a ∈ s ∧ b ∉ s ∨ b ∈ s ∧ a ∉ s := by decide
+  obtain ⟨s, hs, h⟩ := this a b hab
+  obtain ⟨M, hM⟩ := hf s hs
+  intro e
+  rcases h with ⟨h1, h2⟩ | ⟨h1, h2⟩
+  · have := hM.lt h1 h2
+    rw [e, sub_self, inner_zero_right] at this; exact lt_irrefl _ this
+  · have := hM.lt h1 h2
+    rw [e, sub_self, inner_zero_right] at this; exact lt_irrefl _ this
+
+/-- A face contains `a` and `b`, but not `c`. -/
+def Two (a b c : Fin 7) : Prop := ∃ s ∈ hubFaces, a ∈ s ∧ b ∈ s ∧ c ∉ s
+
+/-- A face contains `a`, but not `b` or `c`. -/
+def One (a b c : Fin 7) : Prop := ∃ s ∈ hubFaces, a ∈ s ∧ b ∉ s ∧ c ∉ s
+
+instance (a b c : Fin 7) : Decidable (Two a b c) := by unfold Two; infer_instance
+
+instance (a b c : Fin 7) : Decidable (One a b c) := by unfold One; infer_instance
+
+theorem Hub.cross_ne (H : Hub x) {a b c : Fin 7} (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) :
+    Minimality.cross (x b - x a) (x c - x a) ≠ 0 := by
+  refine cross_ne_zero H.choose_spec.choose_spec.2.2.2 (H.inj hab) (H.inj hac) (H.inj hbc) ?_
+  exact (by decide +kernel : ∀ a b c : Fin 7, a ≠ b → a ≠ c → b ≠ c →
+    Two a b c ∨ Two a c b ∨ Two b c a ∨ (One a b c ∧ One b a c ∧ One c a b)) a b c hab hac hbc
+
+theorem Hub.data (H : Hub x) : Data (t x) (f x) (h x) (C x) (T x) := by
+  have H' := H
+  obtain ⟨m, m', hm, hm', hang, hf⟩ := H'
+  obtain ⟨N, hN⟩ := hf {0, 4, 2} (by decide)
+  obtain ⟨K, hK⟩ := hf {0, 2, 5} (by decide)
+  obtain ⟨K', hK'⟩ := hf {0, 5, 3} (by decide)
+  obtain ⟨N', hN'⟩ := hf {0, 3, 6} (by decide)
+  have hT : 0 < T x := real_inner_self_pos.2 (sub_ne_zero.2 (H.inj (by decide)))
+  have hC : 0 < C x := by
+    refine real_inner_self_pos.2 fun h0 => H.cross_ne (a := 0) (b := 1) (c := 5) (by decide) (by decide) (by decide) ?_
+    exact h0
+  have h5 : h x 5 = 0 := by
+    simp [h, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
+  have h1 : h x 1 = 0 := by
+    simp [h, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
   have hTC := mul_pos hT hC
   -- coordinates of the normals
-  have facet0 : ∀ {t : Finset (Fin 7)} {M : ℝ³}, IsOuterNormal x t M → 0 ∈ t → ∀ v,
-      (v ∈ t → ⟪cross (x 1 - x 0) (x 5 - x 0), cross (x 1 - x 0) (x 5 - x 0)⟫ * ⟪M, x 1 - x 0⟫ *
-        ⟪x 1 - x 0, x v - x 0⟫ + ⟪M, F (x 1 - x 0) (x 5 - x 0)⟫ * ⟪F (x 1 - x 0) (x 5 - x 0), x v - x 0⟫ +
-        ⟪x 1 - x 0, x 1 - x 0⟫ * ⟪M, cross (x 1 - x 0) (x 5 - x 0)⟫ *
-          ⟪cross (x 1 - x 0) (x 5 - x 0), x v - x 0⟫ = 0) ∧
-      (v ∉ t → ⟪cross (x 1 - x 0) (x 5 - x 0), cross (x 1 - x 0) (x 5 - x 0)⟫ * ⟪M, x 1 - x 0⟫ *
-        ⟪x 1 - x 0, x v - x 0⟫ + ⟪M, F (x 1 - x 0) (x 5 - x 0)⟫ * ⟪F (x 1 - x 0) (x 5 - x 0), x v - x 0⟫ +
-        ⟪x 1 - x 0, x 1 - x 0⟫ * ⟪M, cross (x 1 - x 0) (x 5 - x 0)⟫ *
-          ⟪cross (x 1 - x 0) (x 5 - x 0), x v - x 0⟫ < 0) := by
-    intro t M hM h0 v
-    rw [← inner_coord]
+  have coord : ∀ (M : ℝ³) v, C x * ⟪M, x 1 - x 0⟫ * t x v + ⟪M, F (x 1 - x 0) (x 5 - x 0)⟫ * f x v +
+      T x * ⟪M, cross (x 1 - x 0) (x 5 - x 0)⟫ * h x v = T x * C x * ⟪M, x v - x 0⟫ :=
+    fun M v => (inner_coord (x 1 - x 0) (x 5 - x 0) M (x v - x 0)).symm
+  have facet0 : ∀ {s : Finset (Fin 7)} {M : ℝ³}, IsOuterNormal x s M → 0 ∈ s → ∀ v,
+      (v ∈ s → C x * ⟪M, x 1 - x 0⟫ * t x v + ⟪M, F (x 1 - x 0) (x 5 - x 0)⟫ * f x v +
+        T x * ⟪M, cross (x 1 - x 0) (x 5 - x 0)⟫ * h x v = 0) ∧
+      (v ∉ s → C x * ⟪M, x 1 - x 0⟫ * t x v + ⟪M, F (x 1 - x 0) (x 5 - x 0)⟫ * f x v +
+        T x * ⟪M, cross (x 1 - x 0) (x 5 - x 0)⟫ * h x v < 0) := by
+    intro s M hM h0 v
+    rw [coord]
     exact ⟨fun h => by rw [hM.eq h0 h, mul_zero], fun h => mul_neg_of_pos_of_neg hTC (hM.lt h0 h)⟩
   have m1 : ⟪m, x 1 - x 0⟫ = 0 := hm.eq (by simp) (by simp)
   have m1' : ⟪m', x 1 - x 0⟫ = 0 := hm'.eq (by simp) (by simp)
@@ -438,13 +472,14 @@ theorem _root_.MinimalityExtra.rightHubEdgeIsLocallyRupert : RightHubEdgeIsLocal
       ⟪M, F (x 1 - x 0) (x 5 - x 0)⟫ < 0 := by
     intro M e1 e2
     rw [real_inner_comm, inner_F, real_inner_comm M, real_inner_comm M, e1]
-    simpa using mul_neg_of_pos_of_neg hT e2
-  have mang : ⟪x 1 - x 0, x 1 - x 0⟫ * (⟪m, F (x 1 - x 0) (x 5 - x 0)⟫ *
-      ⟪m', F (x 1 - x 0) (x 5 - x 0)⟫) + (⟪x 1 - x 0, x 1 - x 0⟫ * ⟪m, cross (x 1 - x 0) (x 5 - x 0)⟫) *
-      (⟪x 1 - x 0, x 1 - x 0⟫ * ⟪m', cross (x 1 - x 0) (x 5 - x 0)⟫) ≤ 0 := by
+    rw [mul_zero, sub_zero]
+    exact mul_neg_of_pos_of_neg hT e2
+  have mang : T x * (⟪m, F (x 1 - x 0) (x 5 - x 0)⟫ * ⟪m', F (x 1 - x 0) (x 5 - x 0)⟫) +
+      (T x * ⟪m, cross (x 1 - x 0) (x 5 - x 0)⟫) * (T x * ⟪m', cross (x 1 - x 0) (x 5 - x 0)⟫) ≤ 0 := by
     have e := inner_coord (x 1 - x 0) (x 5 - x 0) m m'
     rw [m1, real_inner_comm m' (F _ _), real_inner_comm m' (cross _ _)] at e
     have h := mul_nonpos_of_nonneg_of_nonpos (mul_pos hT hTC).le hang
+    simp only [T, C] at h ⊢
     linear_combination h - ⟪x 1 - x 0, x 1 - x 0⟫ * e
   have w4 := (facet0 hm (by simp) 4).1 (by simp)
   have w4' := (facet0 hm' (by simp) 4).2 (by decide)
@@ -458,9 +493,8 @@ theorem _root_.MinimalityExtra.rightHubEdgeIsLocallyRupert : RightHubEdgeIsLocal
   have f2 := hfpos _ _ (wv 2 (by decide)) (wv' 2 (by decide))
   have f3 := hfpos _ _ (wv 3 (by decide)) (wv' 3 (by decide))
   have f5 := hfpos _ _ (wv 5 (by decide)) (wv' 5 (by decide))
-  have neg1 : ∀ {t : Finset (Fin 7)} {M : ℝ³}, IsOuterNormal x t M → 0 ∈ t → 1 ∉ t →
-      ⟪cross (x 1 - x 0) (x 5 - x 0), cross (x 1 - x 0) (x 5 - x 0)⟫ * ⟪M, x 1 - x 0⟫ < 0 :=
-    fun hM h0 h1 => mul_neg_of_pos_of_neg hC (hM.lt h0 h1)
+  have neg1 : ∀ {s : Finset (Fin 7)} {M : ℝ³}, IsOuterNormal x s M → 0 ∈ s → 1 ∉ s →
+      C x * ⟪M, x 1 - x 0⟫ < 0 := fun hM h0 h1 => mul_neg_of_pos_of_neg hC (hM.lt h0 h1)
   have s5 := (facet0 hN (by simp) 5).2 (by decide)
   have s5' := (facet0 hN' (by simp) 5).2 (by decide)
   have t5 := (facet0 hK (by simp) 5).1 (by simp)
@@ -474,128 +508,125 @@ theorem _root_.MinimalityExtra.rightHubEdgeIsLocallyRupert : RightHubEdgeIsLocal
     (neg1 hK' (by simp) (by decide)) ((facet0 hN' (by simp) 3).1 (by simp))
     ((facet0 hN' (by simp) 6).1 (by simp)) s5' ((facet0 hK' (by simp) 3).1 (by simp)) t5'
     ((facet0 hK' (by simp) 6).2 (by decide))
-  -- the edges `24` and `36`
-  have p24 := pair (j := 2) (k := 4) hT hC (by decide) (by decide) (by decide) (by decide) (by decide)
-    hgen f2 f4 hm (by convert hN using 1; decide) hQ
-  have p36 := pair (j := 3) (k := 6) hT hC (by decide) (by decide) (by decide) (by decide) (by decide)
-    hgen f3 f6 hm' hN' hQ'
-  -- the rim
-  have side : IsSide x (cross (x 1 - x 0) (x 5 - x 0)) 0 1 := by
-    refine ⟨by decide, fun v h0 h1' => ?_⟩
-    have hF1 : ⟪F (x 1 - x 0) (x 5 - x 0), x 1 - x 0⟫ = 0 := F_self _ _
-    have e := det_coord (x 1 - x 0) (x 5 - x 0) (x 1 - x 0) (x v - x 0)
-    rw [hF1, zero_mul, sub_zero] at e
-    have : Minimality.det3 (x 1 - x 0) (x v - x 0) (cross (x 1 - x 0) (x 5 - x 0)) =
-        ⟪F (x 1 - x 0) (x 5 - x 0), x v - x 0⟫ := mul_left_cancel₀ hT.ne' e
-    rw [this]
+  refine ⟨hT, hC, by simp [t], by simp [f], by simp [h], rfl, F_self _ _, h1, h5, ?_, h46, h42, h63, ?_, ?_⟩
+  · intro v hv0 hv1
     fin_cases v
-    · exact absurd rfl h0
-    · exact absurd rfl h1'
+    · exact absurd rfl hv0
+    · exact absurd rfl hv1
     exacts [f2, f3, f4, f5, f6]
-  obtain ⟨k, _, l, hk, hl, hsides, hl0⟩ := exists_rim hgen side (by simp)
-  obtain ⟨p, hp0, hp⟩ := exists_index hl hsides p24
-  obtain ⟨q, hq0, hq⟩ := exists_index hl hsides p36
-  generalize hnn : cross (x 1 - x 0) (x 5 - x 0) = n at *
-  have hd : ∀ v, ⟪n, x v⟫ = ⟪n, x v - x 0⟫ + ⟪n, x 0⟫ := fun v => by rw [inner_sub_right]; ring
-  have cases7 : ∀ v : Fin 7, v = 0 ∨ v = 1 ∨ v = 5 ∨ (v = 2 ∨ v = 4) ∨ (v = 3 ∨ v = 6) := by decide
-  have lev : ∀ v, v = 0 ∨ v = 1 ∨ v = 5 → ⟪n, x v⟫ = ⟪n, x 0⟫ := by
-    rintro v (rfl | rfl | rfl)
-    · rfl
-    · rw [hd 1, h1, zero_add]
-    · rw [hd 5, h5, zero_add]
-  have hrim : ∀ i, ∀ v ∈ univ.image x, v ≠ x (l i) → v ≠ x (l (i + 1)) →
-      0 < Minimality.det3 (x (l (i + 1)) - x (l i)) (v - x (l i)) n := by
-    intro i v hv h1 h2
-    obtain ⟨w, -, rfl⟩ := mem_image.1 hv
-    exact (hsides i).2 w (fun e => h1 (e ▸ rfl)) (fun e => h2 (e ▸ rfl))
-  have hcard : ∀ s : Finset (Fin 7), #s ≤ 3 → (∀ v, ⟪n, x v⟫ = ⟪n, x 0⟫ → v ∈ s) →
-      #{i | ⟪n, x (l i)⟫ = ⟪n, x 0⟫} ≤ 3 := by
-    intro s hs hv
-    refine le_trans (card_le_card_of_injOn l (fun i hi => hv _ ?_) hl.injOn) hs
-    simpa using hi
-  rcases mul_neg_iff.1 h46 with ⟨h4, h6⟩ | ⟨h4, h6⟩
-  · have h2 := pos_of_mul_pos_right h42 h4.le
-    have h3 := neg_of_mul_pos_right h63 h6.le
-    have up : ∀ v, v = 2 ∨ v = 4 → ⟪n, x 0⟫ < ⟪n, x v⟫ := by
-      rintro v (rfl | rfl)
-      · linarith [hd 2]
-      · linarith [hd 4]
-    have dn : ∀ v, v = 3 ∨ v = 6 → ⟪n, x v⟫ < ⟪n, x 0⟫ := by
-      rintro v (rfl | rfl)
-      · linarith [hd 3]
-      · linarith [hd 6]
-    refine (hasInwardMotion_of_planeView (c := ⟪n, x 0⟫) hk (hinj.comp hl)
-      (fun i => mem_image_of_mem x (mem_univ (l i))) hrim
-      (hcard {0, 1, 5} (by decide) fun v hv => ?_)
-      ⟨p, ?_, fun i hi h1 h2 => ?_⟩ ⟨q, fun i hi h1 h2 => ?_⟩).isLocallyRupert
-    · rcases cases7 v with rfl | rfl | rfl | h | h
-      · simp
-      · simp
-      · simp
-      · exact absurd hv (up v h).ne'
-      · exact absurd hv (dn v h).ne
-    · rcases hp0 with rfl | h
-      · exact (congrArg (fun v => ⟪n, x v⟫) hl0).ge
-      · exact (up _ h).le
-    · exfalso
-      have : l i = 2 ∨ l i = 4 := by
-        rcases cases7 (l i) with h | h | h | h | h
-        · exact absurd (lev _ (Or.inl h)) hi.ne'
-        · exact absurd (lev _ (Or.inr (Or.inl h))) hi.ne'
-        · exact absurd (lev _ (Or.inr (Or.inr h))) hi.ne'
-        · exact h
-        · exact absurd hi (dn _ h).not_gt
-      exact (hp i this).elim h1 h2
-    · exfalso
-      have : l i = 3 ∨ l i = 6 := by
-        rcases cases7 (l i) with h | h | h | h | h
-        · exact absurd (lev _ (Or.inl h)) hi.ne
-        · exact absurd (lev _ (Or.inr (Or.inl h))) hi.ne
-        · exact absurd (lev _ (Or.inr (Or.inr h))) hi.ne
-        · exact absurd hi (up _ h).not_gt
-        · exact h
-      exact (hq i this).elim h1 h2
-  · have h2 := neg_of_mul_pos_right h42 h4.le
-    have h3 := pos_of_mul_pos_right h63 h6.le
-    have up : ∀ v, v = 3 ∨ v = 6 → ⟪n, x 0⟫ < ⟪n, x v⟫ := by
-      rintro v (rfl | rfl)
-      · linarith [hd 3]
-      · linarith [hd 6]
-    have dn : ∀ v, v = 2 ∨ v = 4 → ⟪n, x v⟫ < ⟪n, x 0⟫ := by
-      rintro v (rfl | rfl)
-      · linarith [hd 2]
-      · linarith [hd 4]
-    refine (hasInwardMotion_of_planeView (c := ⟪n, x 0⟫) hk (hinj.comp hl)
-      (fun i => mem_image_of_mem x (mem_univ (l i))) hrim
-      (hcard {0, 1, 5} (by decide) fun v hv => ?_)
-      ⟨q, ?_, fun i hi h1 h2 => ?_⟩ ⟨p, fun i hi h1 h2 => ?_⟩).isLocallyRupert
-    · rcases cases7 v with rfl | rfl | rfl | h | h
-      · simp
-      · simp
-      · simp
-      · exact absurd hv (dn v h).ne
-      · exact absurd hv (up v h).ne'
-    · rcases hq0 with rfl | h
-      · exact (congrArg (fun v => ⟪n, x v⟫) hl0).ge
-      · exact (up _ h).le
-    · exfalso
-      have : l i = 3 ∨ l i = 6 := by
-        rcases cases7 (l i) with h | h | h | h | h
-        · exact absurd (lev _ (Or.inl h)) hi.ne'
-        · exact absurd (lev _ (Or.inr (Or.inl h))) hi.ne'
-        · exact absurd (lev _ (Or.inr (Or.inr h))) hi.ne'
-        · exact absurd hi (dn _ h).not_gt
-        · exact h
-      exact (hq i this).elim h1 h2
-    · exfalso
-      have : l i = 2 ∨ l i = 4 := by
-        rcases cases7 (l i) with h | h | h | h | h
-        · exact absurd (lev _ (Or.inl h)) hi.ne
-        · exact absurd (lev _ (Or.inr (Or.inl h))) hi.ne
-        · exact absurd (lev _ (Or.inr (Or.inr h))) hi.ne
-        · exact h
-        · exact absurd hi (up _ h).not_gt
-      exact (hp i this).elim h1 h2
+  · intro s hs
+    obtain ⟨M, hM⟩ := hf s hs
+    obtain ⟨i, hi⟩ : s.Nonempty := (by decide +kernel : ∀ s ∈ hubFaces, s.Nonempty) s hs
+    refine ⟨C x * ⟪M, x 1 - x 0⟫, ⟪M, F (x 1 - x 0) (x 5 - x 0)⟫,
+      T x * ⟪M, cross (x 1 - x 0) (x 5 - x 0)⟫, T x * C x * ⟪M, x i - x 0⟫, fun v => ?_⟩
+    rw [coord]
+    have e : ⟪M, x v - x 0⟫ = ⟪M, x v - x i⟫ + ⟪M, x i - x 0⟫ := by
+      rw [← inner_add_right]; congr 1; abel
+    refine ⟨fun hv => by rw [e, hM.eq hi hv, zero_add], fun hv => ?_⟩
+    exact mul_lt_mul_of_pos_left (by linarith [hM.lt hi hv]) hTC
+  · intro a b v hab hav hbv j0 k2 k1
+    refine H.cross_ne hab hav hbv ?_
+    have e1 := det_vec (x := x) ⟨1, 0, 0⟩ a b v
+    have e2 := det_vec (x := x) ⟨0, 1, 0⟩ a b v
+    have e3 := det_vec (x := x) ⟨0, 0, 1⟩ a b v
+    simp only [HubTilt.E, j0, k1, k2, vec, one_mul, zero_mul, zero_smul, add_zero, zero_add, one_smul, mul_zero,
+      Minimality.det3, real_inner_smul_right] at e1 e2 e3
+    have c1 := (mul_eq_zero.1 e1).resolve_left hC.ne'
+    have c3 := (mul_eq_zero.1 e3).resolve_left hT.ne'
+    generalize Minimality.cross (x b - x a) (x v - x a) = c at *
+    have := inner_coord (x 1 - x 0) (x 5 - x 0) c c
+    rw [c1, c3, e2] at this
+    simp only [mul_zero, zero_mul, add_zero] at this
+    exact inner_self_eq_zero.1 ((mul_eq_zero.1 this).resolve_left hTC.ne')
+
+theorem Hub.views (H : Hub x) :
+    Views (Minimality.HasInwardMotion (univ.image x)) (t x) (f x) (h x) (C x) (T x) := by
+  intro g₀ g₁ g₂
+  have hf := H.choose_spec.choose_spec.2.2.2
+  obtain ⟨u, hu⟩ := exists_generic (ι := (Fin 7 × Fin 7 × Fin 7) ⊕ (Fin 7 × Fin 7))
+    (Sum.elim (fun i => Minimality.cross (x i.2.1 - x i.1) (x i.2.2 - x i.1)) (fun i => x i.2 - x i.1))
+    (vec x g₀) (vec x g₁) (vec x g₂)
+  have hgen : ∀ a b c, a ≠ b → a ≠ c → b ≠ c → Minimality.det3 (x b - x a) (x c - x a) u ≠ 0 :=
+    fun a b c h1 h2 h3 => (hu (Sum.inl (a, b, c))).1 (H.cross_ne h1 h2 h3)
+  have hd : ∀ i j, ⟪x j - x i, u⟫ = ⟪x j, u⟫ - ⟪x i, u⟫ := fun i j => inner_sub_left _ _ _
+  refine ⟨IsSide x u, fun a b v => Minimality.det3 (x b - x a) (x v - x a) u, fun v => ⟪x v, u⟫, ?_, ?_, ?_,
+    hgen, fun a b => Iff.rfl, fun a b v => det3_flip _ _ _ _, fun a b c v s h1 h2 h3 =>
+    not_isSide_of_inside h1 h2 h3, fun a b h => exists_hill hgen h, fun h01 => ?_, fun h01 => ?_⟩
+  · intro a b v hl
+    refine (hu (Sum.inl (a, b, v))).2 ?_
+    simp only [← det_vec] at hl
+    exact hl
+  · intro i j hl
+    have := (hu (Sum.inr (i, j))).2 (by simp only [← dep_vec] at hl; exact hl)
+    simp only [Sum.elim_inr, hd] at this
+    exact sub_pos.1 this
+  · intro i j hij e
+    refine (hu (Sum.inr (i, j))).1 (sub_ne_zero.2 (H.inj hij).symm) ?_
+    simp only [Sum.elim_inr, hd]
+    exact sub_eq_zero.2 e.symm
+  · obtain ⟨m, hm⟩ := hf {0, 1, 4} (by decide)
+    obtain ⟨N, hN⟩ := hf {0, 2, 4} (by decide)
+    obtain ⟨N', hN'⟩ := hf {1, 2, 4} (by decide)
+    exact adj (by decide) (by decide) (by decide) (by decide) (by decide) hgen h01 hm hN hN'
+  · obtain ⟨m, hm⟩ := hf {0, 1, 6} (by decide)
+    obtain ⟨N, hN⟩ := hf {0, 3, 6} (by decide)
+    obtain ⟨N', hN'⟩ := hf {1, 3, 6} (by decide)
+    exact adj (by decide) (by decide) (by decide) (by decide) (by decide) hgen h01 hm hN hN'
+
+/-! ### Exchanging `2` with `3` and `4` with `6` -/
+
+theorem swap_swap : ∀ v, swap (swap v) = v := by decide
+
+theorem image_swap : univ.image (x ∘ swap) = univ.image x := by
+  ext y
+  simp only [mem_image, mem_univ, true_and, Function.comp]
+  exact ⟨fun ⟨i, hi⟩ => ⟨swap i, hi⟩, fun ⟨i, hi⟩ => ⟨swap i, by rw [swap_swap]; exact hi⟩⟩
+
+theorem _root_.MinimalityExtra.IsOuterNormal.swap {s : Finset (Fin 7)} {l : ℝ³}
+    (hl : IsOuterNormal x (s.image HubTilt.swap) l) : IsOuterNormal (x ∘ HubTilt.swap) s l := by
+  have hs : ∀ v, HubTilt.swap v ∈ s.image HubTilt.swap ↔ v ∈ s := fun v => by
+    refine ⟨fun hv => ?_, mem_image_of_mem _⟩
+    obtain ⟨w, hw, e⟩ := mem_image.1 hv
+    have := congrArg HubTilt.swap e
+    rw [swap_swap, swap_swap] at this
+    exact this ▸ hw
+  intro i hi j
+  have := hl (HubTilt.swap i) ((hs i).2 hi) (HubTilt.swap j)
+  rwa [hs] at this
+
+theorem Hub.swap (H : Hub x) : Hub (x ∘ HubTilt.swap) := by
+  obtain ⟨m, m', hm, hm', hang, hf⟩ := H
+  refine ⟨m', m, IsOuterNormal.swap ?_, IsOuterNormal.swap ?_, by rwa [real_inner_comm], fun s hs => ?_⟩
+  · convert hm' using 1; decide
+  · convert hm using 1; decide
+  · obtain ⟨l, hl⟩ := hf (s.image HubTilt.swap)
+      ((by decide +kernel : ∀ s ∈ hubFaces, s.image HubTilt.swap ∈ hubFaces) s hs)
+    exact ⟨l, hl.swap⟩
+
+theorem Hub.hasInwardMotion_up (H : Hub x) (h4 : 0 < h x 4) : Minimality.HasInwardMotion (univ.image x) := by
+  rcases sides H.data H.views h4 with h | Z
+  · exact h
+  rcases le_total (f x 2) (f x 3) with h | h
+  · exact ray H.data H.views Z h
+  · rw [← image_swap]
+    exact ray H.swap.data H.swap.views (Z.swap H.data) h
+
+theorem Hub.hasInwardMotion (H : Hub x) : Minimality.HasInwardMotion (univ.image x) := by
+  rcases mul_neg_iff.1 H.data.h46 with ⟨h4, -⟩ | ⟨-, h6⟩
+  · exact H.hasInwardMotion_up h4
+  · rw [← image_swap]
+    exact H.swap.hasInwardMotion_up h6
+
+end Coord
+
+theorem _root_.MinimalityExtra.rightHubEdgeIsLocallyRupert : RightHubEdgeIsLocallyRupert := by
+  intro x m m' hm hm' hang hf
+  refine (Hub.hasInwardMotion ⟨m, m', hm, hm', hang, fun s hs => ?_⟩).isLocallyRupert
+  simp only [hubFaces, mem_insert, mem_singleton] at hs
+  rcases hs with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact ⟨m, hm⟩
+  · exact ⟨m', hm'⟩
+  all_goals exact hf _ (by simp)
 
 end HubEdge
 

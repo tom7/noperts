@@ -1,6 +1,6 @@
 module
 
-public import MinimalityExtra.AcuteCorner
+public import MinimalityExtra.QuadrilateralShadow
 public import MinimalityExtra.Simplicial.Types
 
 @[expose] public section
@@ -12,7 +12,16 @@ A solid of type 34 is an octahedron with a cap `6` on the face `012`; the vertex
 octahedron is `k + 3`. The vertex `6` has degree 3. So the acute corner theorem applies: If the
 shadow along an edge `6k` is a quadrilateral with the corner `k + 3` opposite to `6`, and the solid is not
 locally Rupert, then this edge makes no acute angle with the two other edges at `6`. In the Septopert,
-all three angles at `6` are right angles.
+all three angles at `6` are right angles. Along `6k`, both `6` and `k + 3` are at least as high as the two other
+corners (`depths_apex_type34`).
+
+`depths_twoFaces` is about views parallel to two faces at a common vertex. For type 34 it applies to
+
+* the faces `015`, `026`, if the shadow is `0132`: `depths_twoFaces` with `0 1 3 2 5 6 4`;
+* the faces `045`, `016`, if the shadow is `0426`: with `0 4 2 6 5 1 3`;
+* the faces `015`, `024`, if the shadow is `0132`: with `0 1 3 2 5 4 6`;
+
+and to their images under the permutations of `0`, `1`, `2`.
 -/
 
 open scoped RealInnerProductSpace
@@ -52,12 +61,14 @@ theorem crossing_nonneg {c p q r u : ℝ³} (hu : 0 < det3 (p - c) (r - c) u)
     rw [← h2]; simp only [det3, real_inner_smul_right]
   exact (pos_of_mul_pos_left (h1 ▸ mul_pos hl hq) hu.le).le
 
-/-- **The angles at the apex of type 34.** If a solid of type 34 is not locally Rupert and its shadow
-along the edge `6k` is the quadrilateral of `ApexShadowIsQuadrilateral`, then this edge makes no acute angle
-with the other edges at `6`. -/
-theorem not_acute_type34 {x : Fin 7 → ℝ³} (h : OrientedFaces 4 x)
+/-- **The depths along an apex edge of type 34.** If a solid of type 34 is not locally Rupert and its shadow
+along the edge `6k` is the quadrilateral of `ApexShadowIsQuadrilateral`, then the corners `6` and `k + 3` are at
+least as high as the two others, where up is the direction from `6` to `k`. -/
+theorem depths_apex_type34 {x : Fin 7 → ℝ³} (h : OrientedFaces 4 x)
     (hN : ¬ IsLocallyRupert (univ.image x)) {k : Fin 3} (hS : ApexShadowIsQuadrilateral x k) :
-    ∀ i, i ≠ k → ⟪(![x 0, x 1, x 2] : Fin 3 → ℝ³) i - x 6, (![x 0, x 1, x 2] : Fin 3 → ℝ³) k - x 6⟫ ≤ 0 := by
+    ∀ i, i ≠ k → ⟪(![x 0, x 1, x 2] : Fin 3 → ℝ³) i, (![x 0, x 1, x 2] : Fin 3 → ℝ³) k - x 6⟫ ≤
+      min ⟪x 6, (![x 0, x 1, x 2] : Fin 3 → ℝ³) k - x 6⟫
+        ⟪(![x 3, x 4, x 5] : Fin 3 → ℝ³) k, (![x 0, x 1, x 2] : Fin 3 → ℝ³) k - x 6⟫ := by
   -- the determinants at the three faces of the apex
   have D1 : ∀ l, l ≠ 0 → l ≠ 6 → l ≠ 1 → 0 < det3 (x 1 - x 6) (x 0 - x 6) (x l - x 6) := by
     intro l h1 h2 h3
@@ -88,14 +99,14 @@ theorem not_acute_type34 {x : Fin 7 → ℝ³} (h : OrientedFaces 4 x)
         (∃ t : ℝ, x l + t • (x d - x 6) ∈ intrinsicInterior ℝ (convexHull ℝ {x 6, x p, x q, x r})) ∨
         (∃ t : ℝ, 0 < t ∧ x l + t • (x d - x 6) ∈
           {x q} ∪ openSegment ℝ (x p) (x q) ∪ openSegment ℝ (x q) (x r))) →
-      ⟪x p - x 6, x d - x 6⟫ ≤ 0 ∧ ⟪x r - x 6, x d - x 6⟫ ≤ 0 := by
+      ⟪x p, x d - x 6⟫ ≤ min ⟪x 6, x d - x 6⟫ ⟪x q, x d - x 6⟫ ∧
+        ⟪x r, x d - x 6⟫ ≤ min ⟪x 6, x d - x 6⟫ ⟪x q, x d - x 6⟫ := by
     intro d p q r s t hd hq hx hl hst
     by_contra hc
-    have hc' : 0 < ⟪x p - x 6, x d - x 6⟫ ∨ 0 < ⟪x r - x 6, x d - x 6⟫ := by
-      by_contra hn; exact hc (by simpa only [not_or, not_lt] using hn)
-    refine hN (AcuteCorner.hasInwardMotion_of_acuteCorner (mem_image_of_mem x (mem_univ 6))
+    simp only [le_min_iff, not_and_or, not_le] at hc
+    refine hN (AcuteCorner.hasInwardMotion_of_quadCorner (mem_image_of_mem x (mem_univ 6))
       (mem_image_of_mem x (mem_univ p)) (mem_image_of_mem x (mem_univ q))
-      (mem_image_of_mem x (mem_univ r)) hd.ne' (crossing_nonneg hd hq hx) ?_ hc').isLocallyRupert
+      (mem_image_of_mem x (mem_univ r)) hd.ne' (crossing_nonneg hd hq hx) ?_ (by tauto)).isLocallyRupert
     intro v hv v1 v2 v3 v4
     obtain ⟨l, -, rfl⟩ := mem_image.1 hv
     refine AcuteCorner.hidden_of_position ?_
@@ -124,6 +135,43 @@ theorem not_acute_type34 {x : Fin 7 → ℝ³} (h : OrientedFaces 4 x)
       (by rintro l (rfl | rfl); exacts [hb 0 (by decide), hb 1 (by decide)])
     intro i hi; fin_cases i
     exacts [this.2, this.1, absurd rfl hi]
+
+/-- **The angles at the apex of type 34.** In the same situation, the edge `6k` makes no acute angle with the
+other edges at `6`. -/
+theorem not_acute_type34 {x : Fin 7 → ℝ³} (h : OrientedFaces 4 x)
+    (hN : ¬ IsLocallyRupert (univ.image x)) {k : Fin 3} (hS : ApexShadowIsQuadrilateral x k) :
+    ∀ i, i ≠ k → ⟪(![x 0, x 1, x 2] : Fin 3 → ℝ³) i - x 6, (![x 0, x 1, x 2] : Fin 3 → ℝ³) k - x 6⟫ ≤ 0 := by
+  intro i hi
+  rw [inner_sub_left, sub_nonpos]
+  exact (depths_apex_type34 h hN hS i hi).trans (min_le_left _ _)
+
+/-- **A view parallel to two faces at a common vertex.** Let the shadow of seven points along `u` be the
+quadrilateral `c`, `p`, `q`, `r`. Let `s` project to the side `cp`, `s'` to the side `cr`, and the last point `e` into the
+interior. (So `u` is parallel to the planes `cps` and `crs'`.) If the points are not locally Rupert, then one of the pairs
+`c`, `q` and `p`, `r` is nowhere below the other pair in the direction `u`. -/
+theorem depths_twoFaces {x : Fin 7 → ℝ³} (hN : ¬ IsLocallyRupert (univ.image x)) (c p q r s s' e : Fin 7)
+    (hl : ∀ l, l = c ∨ l = p ∨ l = q ∨ l = r ∨ l = s ∨ l = s' ∨ l = e) {u : ℝ³}
+    (hi : AffineIndependent ℝ ![x c, x p, x r, x c + u])
+    (hx : ∃ y ∈ openSegment ℝ (x c) (x q), ∃ t : ℝ, y - t • u ∈ openSegment ℝ (x p) (x r))
+    (hs : ∃ t : ℝ, t ≠ 0 ∧ x s + t • u ∈ openSegment ℝ (x c) (x p))
+    (hs' : ∃ t : ℝ, t ≠ 0 ∧ x s' + t • u ∈ openSegment ℝ (x c) (x r))
+    (he : ∃ t : ℝ, x e + t • u ∈ intrinsicInterior ℝ (convexHull ℝ {x c, x p, x q, x r})) :
+    max ⟪x p, u⟫ ⟪x r, u⟫ ≤ min ⟪x c, u⟫ ⟪x q, u⟫ ∨ max ⟪x c, u⟫ ⟪x q, u⟫ ≤ min ⟪x p, u⟫ ⟪x r, u⟫ := by
+  obtain ⟨t, ht, hs⟩ := hs
+  obtain ⟨t', ht', hs'⟩ := hs'
+  have hm : ∀ l, x l ∈ univ.image x := fun l => mem_image_of_mem x (mem_univ l)
+  refine MinimalityExtra.quadrilateralShadowWithTwoSides _ (x c) (x p) (x q) (x r) u t t' (hm c) (hm p) (hm q)
+    (hm r) hi hx ?_ hN
+  intro v hv v1 v2 v3 v4
+  obtain ⟨l, -, rfl⟩ := mem_image.1 hv
+  rcases hl l with rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact absurd rfl v1
+  · exact absurd rfl v2
+  · exact absurd rfl v3
+  · exact absurd rfl v4
+  · exact .inr (.inl ⟨t, mul_self_pos.2 ht, hs⟩)
+  · exact .inr (.inr (.inl ⟨t', mul_self_pos.2 ht', hs'⟩))
+  · exact .inl he
 
 end Simplicial
 

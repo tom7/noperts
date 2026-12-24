@@ -2142,6 +2142,37 @@ def NonSimplicialSevenVerticesLocallyRupert : Prop :=
         {2, 3, 4}, {3, 4, 6}, {3, 5, 6}] →
       IsLocallyRupert vs
 
+/-- **Rigid solids have no local passages.** Let the points `v` be rigid to first order at every view. Then
+`v` is not locally Rupert, and the same is true for all point families close to `v`. (With no points at all,
+every pose counts as a passage.) -/
+def RigidIsNotLocallyRupert : Prop :=
+  ∀ (n : ℕ) (v : Fin n → ℝ³), 0 < n → RigidToFirstOrder v →
+    ∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin n → ℝ³, (∀ i, ‖w i - v i‖ < ε) → ¬ IsLocallyRupert (Finset.univ.image w)
+
+/-- **Only global passages, from symmetry.** Let the solid `v` be rigid to first order at every view, with a
+symmetry `g` that is neither the identity nor a point reflection. Then arbitrarily near `v` there are solids
+that are Rupert, but not locally Rupert. -/
+def SymmetricRigidHasOnlyGlobalNeighbors : Prop :=
+  ∀ (n : ℕ) (v : Fin n → ℝ³), (interior (convexHull ℝ (Set.range v))).Nonempty → RigidToFirstOrder v →
+    ∀ g : ℝ³ →ᵃⁱ[ℝ] ℝ³, Set.MapsTo g (Set.range v) (Set.range v) → g ≠ AffineIsometry.id →
+      (∀ c : ℝ³, ⇑g ≠ AffineEquiv.pointReflection ℝ c) →
+      ∀ ε : ℝ, 0 < ε → ∃ w : Fin n → ℝ³, (∀ i, ‖w i - v i‖ < ε) ∧
+        IsRupert (Finset.univ.image w) ∧ ¬ IsLocallyRupert (Finset.univ.image w)
+
+/-- **A rigid solid with seven vertices.** The seven points of `Strict7SeptIsRupert`, a solid near
+Septopert Classic without its symmetry, are rigid to first order at every view. -/
+def Strict7SeptIsRigid : Prop :=
+  RigidToFirstOrder (![!₂[-112/125, 157/500, 311/1000], !₂[157/500, -179/200, 39/125], !₂[63/200, 31/100, -897/1000], !₂[331/500, 47/1000, 11/200], !₂[1/25, 329/500, 29/500], !₂[11/250, 53/1000, 327/500], !₂[-477/1000, -487/1000, -123/250]] : Fin 7 → ℝ³)
+
+/-- **A solid with only global passages.** The solid of `Strict7SeptIsRupert` and all solids near it are
+Rupert, but not locally Rupert: They have passages, but none close to the trivial position, where both
+copies are turned the same way. Seven is the least number of vertices of such a solid
+(`AtMostSixVerticesLocallyRupert`). -/
+def Strict7SeptHasOnlyGlobalPassages : Prop :=
+  ∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin 7 → ℝ³,
+    (∀ i, ‖w i - (![!₂[-112/125, 157/500, 311/1000], !₂[157/500, -179/200, 39/125], !₂[63/200, 31/100, -897/1000], !₂[331/500, 47/1000, 11/200], !₂[1/25, 329/500, 29/500], !₂[11/250, 53/1000, 327/500], !₂[-477/1000, -487/1000, -123/250]] : Fin 7 → ℝ³) i‖ < ε) →
+    IsRupert (Finset.univ.image w) ∧ ¬ IsLocallyRupert (Finset.univ.image w)
+
 end LocallyRupert
 
 section TetrahedronChain
@@ -2245,6 +2276,77 @@ def TriangularCornerIsLocallyRupert : Prop :=
 
 end AcuteCorner
 
+section QuadrilateralShadow
+
+open scoped RealInnerProductSpace
+
+/-! ## Quadrilateral shadows -/
+
+/-- **In a quadrilateral shadow of a nopert, the depths alternate.** Suppose that the shadow of a solid along
+`u` is a convex quadrilateral with the corners `a`, `b`, `c`, `d` in this order, and that all other vertices project into
+its interior. The diagonals `ac` and `bd` cross in the shadow. Let `ac` be the one that passes above the
+other, or meets it. If the solid is not locally Rupert, then `a` and `c` are both higher than `b` and `d`. (Up is the
+direction `u`.)
+
+All inequalities are strict. So the only possible ties are between `a` and `c`, and between `b` and `d`. In
+particular the four corners do not lie in one plane.
+
+Why: Four different depths around a quadrilateral have two peaks only if one of the two opposite pairs is above the
+other pair, and a view whose rim has one peak has a small passage. Since the vertices inside are strictly inside, every
+small tilt of the view has the same rim. So if `a` is level with `b`, we may tilt the view and put `b` above `a`.
+The pair `a`, `c` is not below `b`, `d` after the tilt, since `ac` still passes above `bd`. -/
+def QuadrilateralShadowAlternates : Prop :=
+  ∀ (V : Finset ℝ³) (a b c d u : ℝ³), a ∈ V → b ∈ V → c ∈ V → d ∈ V →
+    AffineIndependent ℝ ![a, b, d, a + u] →
+    (∃ y ∈ openSegment ℝ a c, ∃ t : ℝ, 0 ≤ t ∧ y - t • u ∈ openSegment ℝ b d) →
+    (∀ v ∈ V, v ≠ a → v ≠ b → v ≠ c → v ≠ d →
+      ∃ t : ℝ, v + t • u ∈ intrinsicInterior ℝ (convexHull ℝ {a, b, c, d})) →
+    ¬ IsLocallyRupert V →
+    max ⟪b, u⟫ ⟪d, u⟫ < min ⟪a, u⟫ ⟪c, u⟫
+
+/-- **A quadrilateral shadow with vertices over two sides.** As in `QuadrilateralShadowAlternates`, but other vertices
+may project to the two sides at the corner `a`, or to `a` itself. This happens when we look along a line that is parallel
+to a face at the edge `ab` and to a face at the edge `ad`. We ask that the vertices over `ab` are all above this side or
+all below it (the sign of `σ`), and the same for `ad` (the sign of `τ`). Then the depths alternate too, but ties are
+possible: One of the pairs `a`, `c` and `b`, `d` is nowhere below the other pair.
+
+The Septopert shows that the ties cannot be excluded: For `a = (7, 7, 7)`, `b = (-7, 7, 7)`, `c = (-4, -4, 3)`,
+`d = (7, -7, 7)` and `u = (0, 0, -1)`, with the vertex `(7, 7, -7)` over `a`, the corners `a`, `b`, `d` are level.
+
+Why: Tilt the view a little so that the vertices over the two sides move inside. The two sides are not parallel, so there is
+such a tilt for all choices of the signs. If the depths do not alternate, then the tilted view has one peak. -/
+def QuadrilateralShadowWithTwoSides : Prop :=
+  ∀ (V : Finset ℝ³) (a b c d u : ℝ³) (σ τ : ℝ), a ∈ V → b ∈ V → c ∈ V → d ∈ V →
+    AffineIndependent ℝ ![a, b, d, a + u] →
+    (∃ y ∈ openSegment ℝ a c, ∃ t : ℝ, y - t • u ∈ openSegment ℝ b d) →
+    (∀ v ∈ V, v ≠ a → v ≠ b → v ≠ c → v ≠ d →
+      (∃ t : ℝ, v + t • u ∈ intrinsicInterior ℝ (convexHull ℝ {a, b, c, d})) ∨
+      (∃ t : ℝ, 0 < σ * t ∧ v + t • u ∈ openSegment ℝ a b) ∨
+      (∃ t : ℝ, 0 < τ * t ∧ v + t • u ∈ openSegment ℝ a d) ∨
+      (∃ t : ℝ, 0 < σ * t ∧ 0 < τ * t ∧ v + t • u = a)) →
+    ¬ IsLocallyRupert V →
+    max ⟪b, u⟫ ⟪d, u⟫ ≤ min ⟪a, u⟫ ⟪c, u⟫ ∨ max ⟪a, u⟫ ⟪c, u⟫ ≤ min ⟪b, u⟫ ⟪d, u⟫
+
+/-- **A quadrilateral shadow along an edge.** The conditions on the shadow are those of `AcuteCornerIsLocallyRupert`:
+We look from the vertex `c` to `d`, and call this direction up. The shadow is the quadrilateral `c`, `p`, `q`, `r`, and
+`cq` does not pass below `pr`. The other vertices project into the interior, or lie above the sides at `c` or below the
+sides at `q`. If one of `c`, `q` is lower than one of `p`, `r`, then the solid is locally Rupert.
+
+An acute angle `pcd` says that `c` is lower than `p`. So this contains the acute corner theorem, and it also
+compares `q` with `p` and `r`. -/
+def QuadrilateralCornerIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (c d p q r : ℝ³), c ∈ V → p ∈ V → q ∈ V → r ∈ V →
+    AffineIndependent ℝ ![c, p, r, d] →
+    (∃ y ∈ openSegment ℝ c q, ∃ t : ℝ, 0 ≤ t ∧ y - t • (d - c) ∈ openSegment ℝ p r) →
+    (∀ v ∈ V, v ≠ c → v ≠ p → v ≠ q → v ≠ r →
+      (∃ t : ℝ, v + t • (d - c) ∈ intrinsicInterior ℝ (convexHull ℝ {c, p, q, r})) ∨
+      (∃ t : ℝ, 0 < t ∧ v - t • (d - c) ∈ {c} ∪ openSegment ℝ c p ∪ openSegment ℝ c r) ∨
+      (∃ t : ℝ, 0 < t ∧ v + t • (d - c) ∈ {q} ∪ openSegment ℝ p q ∪ openSegment ℝ q r)) →
+    min ⟪c, d - c⟫ ⟪q, d - c⟫ < max ⟪p, d - c⟫ ⟪r, d - c⟫ →
+    IsLocallyRupert V
+
+end QuadrilateralShadow
+
 section EdgeShadow
 
 open scoped RealInnerProductSpace
@@ -2290,6 +2392,54 @@ def TwoFacesWithAllVerticesIsLocallyRupert : Prop :=
     (∀ a ∈ V, ∀ b ∈ V, (∀ v ∈ V, v ≠ a → ψ a < ψ v) → (∀ v ∈ V, v ≠ b → φ b < φ v) →
       ⟪b - a, q - p⟫ = 0 → ⟪p - a, b - a⟫ ≠ 0 ∧ ⟪p - b, b - a⟫ ≠ 0) →
     IsLocallyRupert V
+
+/-- The level position at the common edge `pq` of the faces `φ = 0` and `ψ = 0`: Each of the two faces has only one vertex
+farthest from the edge, `a` and `b`, and the line `ab` is normal to one of the two faces. -/
+def LevelException (V : Finset ℝ³) (φ ψ : ℝ³ →ᵃ[ℝ] ℝ) (p q : ℝ³) : Prop :=
+  ∃ a ∈ V, ∃ b ∈ V, (∀ v ∈ V, v ≠ a → ψ a < ψ v) ∧ (∀ v ∈ V, v ≠ b → φ b < φ v) ∧
+    ⟪b - a, q - p⟫ = 0 ∧ (⟪p - a, b - a⟫ = 0 ∨ ⟪p - b, b - a⟫ = 0)
+
+/-- **Two edges of a face.** Suppose that every vertex of a solid lies on one of three faces `χ = 0`, `φ = 0`, `ψ = 0`.
+(The affine functions are not positive on the solid.) The face `χ` has the edge `pq` in common with `φ`, and the edge `rs` in
+common with `ψ`. These edges are not parallel, and `q`, `p`, `s`, `r` is the order around the face `χ`: The segments `pr` and `qs`
+meet. The faces `φ` and `ψ` have a vertex `m` in common outside of `χ`, and `mq` is an edge of the face `φ`: Another
+supporting plane contains `m` and `q`, but not `p`. In the same way `n` is a common vertex, and `ns` is an edge of the face `ψ`.
+(`n = m` is allowed.)
+
+Then the shadow along `pq` or the shadow along `rs` is a triangle, and the solid is locally Rupert. The exception is the
+level position of `TwoFacesWithAllVerticesIsLocallyRupert`, at one of the two edges.
+
+An example is every solid with 8 vertices and the faces 157, 5162, 752, 304, 2603, 17406, 7234 in which the edges 16 and 47
+are not parallel (outside of the exception): Take `χ` = 17406, `φ` = 5162, `ψ` = 7234, `p`, `q` = 1, 6, `r`, `s` = 4, 7 and
+`m = n` = 2. -/
+def TwoEdgesOfAFaceIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (χ φ ψ : ℝ³ →ᵃ[ℝ] ℝ) (p q r s m n : ℝ³), ConvexIndependent ℝ ((↑) : V → ℝ³) →
+    p ∈ V → q ∈ V → r ∈ V → s ∈ V → m ∈ V → n ∈ V →
+    (∀ v ∈ V, χ v ≤ 0 ∧ φ v ≤ 0 ∧ ψ v ≤ 0 ∧ (χ v = 0 ∨ φ v = 0 ∨ ψ v = 0)) →
+    (χ p = 0 ∧ χ q = 0 ∧ φ p = 0 ∧ φ q = 0) → (χ r = 0 ∧ χ s = 0 ∧ ψ r = 0 ∧ ψ s = 0) →
+    φ r ≠ φ s → ψ p ≠ ψ q → (segment ℝ p r ∩ segment ℝ q s).Nonempty →
+    (φ m = 0 ∧ ψ m = 0 ∧ χ m < 0) → (φ n = 0 ∧ ψ n = 0 ∧ χ n < 0) →
+    (∃ α : ℝ³ →ᵃ[ℝ] ℝ, (∀ v ∈ V, α v ≤ 0) ∧ α m = 0 ∧ α q = 0 ∧ α p < 0) →
+    (∃ β : ℝ³ →ᵃ[ℝ] ℝ, (∀ v ∈ V, β v ≤ 0) ∧ β n = 0 ∧ β s = 0 ∧ β r < 0) →
+    ¬ LevelException V χ φ p q → ¬ LevelException V χ ψ r s → IsLocallyRupert V
+
+/-- **Two neighboring faces that contain all vertices but one.** Suppose that every vertex of a solid, except `w`, lies on
+one of two faces `φ = 0` and `ψ = 0` with a common edge `pq`. Suppose that `w` lies on a common face with `p` that does not
+contain `q`, and on one with `q` that does not contain `p`. (A supporting plane is enough in place of a face.) Then the
+solid is locally Rupert, if it is not in a special position: Each of the two faces has only one vertex farthest from the edge,
+`a` and `b`, and no two of `a`, `b`, `w` have the same height along `pq`.
+
+An example is every solid with 8 vertices and the faces 154, 51627, 457, 304, 2603, 1406, 7234 outside of these positions:
+Take the faces 51627 and 2603. The vertex `w` = 4 is on the face 7234 with `p` = 2, and on the face 1406 with `q` = 6. -/
+def TwoFacesWithAllVerticesButOneIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (φ ψ : ℝ³ →ᵃ[ℝ] ℝ) (p q a b w : ℝ³), ConvexIndependent ℝ ((↑) : V → ℝ³) →
+    p ∈ V → q ∈ V → a ∈ V → b ∈ V → w ∈ V → φ p = 0 → φ q = 0 → ψ p = 0 → ψ q = 0 →
+    (∀ v ∈ V, φ v ≤ 0 ∧ ψ v ≤ 0 ∧ (v ≠ w → φ v = 0 ∨ ψ v = 0)) → φ w < 0 → ψ w < 0 →
+    (φ a = 0 ∧ ψ a < 0 ∧ ∀ v ∈ V, v ≠ w → v ≠ a → ψ a < ψ v) →
+    (ψ b = 0 ∧ φ b < 0 ∧ ∀ v ∈ V, v ≠ w → v ≠ b → φ b < φ v) →
+    (∃ α : ℝ³ →ᵃ[ℝ] ℝ, (∀ v ∈ V, α v ≤ 0) ∧ α p = 0 ∧ α w = 0 ∧ α q < 0) →
+    (∃ β : ℝ³ →ᵃ[ℝ] ℝ, (∀ v ∈ V, β v ≤ 0) ∧ β q = 0 ∧ β w = 0 ∧ β p < 0) →
+    ⟪a, q - p⟫ ≠ ⟪b, q - p⟫ → ⟪a, q - p⟫ ≠ ⟪w, q - p⟫ → ⟪b, q - p⟫ ≠ ⟪w, q - p⟫ → IsLocallyRupert V
 
 end EdgeShadow
 
@@ -2337,27 +2487,83 @@ joined to all others, in the cyclic order `1, 4, 2, 5, 3, 6`, and the vertices `
 six triangles at `0` and the triangles `124` and `136` are faces. (An example is a tetrahedron `0123` with
 caps on the three faces at `0`. Nothing is assumed about the rest of the surface.) Let `m` and `m'` be the
 outer normals of the two faces at the edge `01`. If `⟪m, m'⟫ ≤ 0`, that is, if the dihedral angle at `01` is at
-most 90 degrees, the solid is locally Rupert. This is proved for solids in general position to the plane `E`
-through `0`, `1`, `5`: No three vertices are in a plane perpendicular to `E`.
+most 90 degrees, the solid is locally Rupert.
 
 `AcuteEdgeLemma` is about any solid, but it needs all vertices between the two planes perpendicular to
 the edge at its ends. There is no such condition here.
 
-Why: Look perpendicular to `E`. The vertices `2` and `4` are on one side of `E`, and `3` and `6` on the other
-one. The angle at `01` makes `01` a side of the shadow. The edge `24` is a side of the shadow too, or else the
-line through `2` and `4` separates `0` from `1` there, and then one of `2` and `4` is inside the triangle that
-the other one forms with `0` and `1`. So `2` and `4` are neighbors on the rim or not both on it. The same holds
-for `3` and `6`, and `PlaneViewIsLocallyRupert` applies. -/
+Why: Look perpendicular to the plane `E` through `0`, `1`, `5`. The vertices `2` and `4` are on one side of `E`,
+and `3` and `6` on the other one. The angle at `01` makes `01` a side of the shadow. The edge `24` is a side of
+the shadow too, or else the line through `2` and `4` separates `0` from `1` there, and then one of `2` and `4` is
+inside the triangle that the other one forms with `0` and `1`. So `2` and `4` are neighbors on the rim or not
+both on it. The same holds for `3` and `6`, so the view has one hill, up to the order of `0`, `1`, `5`, which a
+small tilt can choose (as in `PlaneViewIsLocallyRupert`).
+
+A tilt also changes the rim, if three vertices have collinear shadows or two have the same one. Some small
+tilt still works, with one exception: `2` and `3` can have the same shadow, a corner of the shadow. Then the
+edge `23` is perpendicular to `E`, and it can happen that no view near this one has one hill. In this case there
+is another view, along a direction in `E`, with `0` as the lowest corner of the rim and `23` as a side of it. -/
 def RightHubEdgeIsLocallyRupert : Prop :=
   ∀ (x : Fin 7 → ℝ³) (m m' : ℝ³), IsOuterNormal x {0, 1, 4} m → IsOuterNormal x {0, 1, 6} m' →
     ⟪m, m'⟫ ≤ 0 →
     (∀ t ∈ ({{0, 4, 2}, {0, 2, 5}, {0, 5, 3}, {0, 3, 6}, {1, 2, 4}, {1, 3, 6}} : Finset (Finset (Fin 7))),
       ∃ l, IsOuterNormal x t l) →
-    (∀ i j k, i ≠ j → i ≠ k → j ≠ k →
-      det3 (x j - x i) (x k - x i) (cross (x 1 - x 0) (x 5 - x 0)) ≠ 0) →
     IsLocallyRupert (univ.image x)
 
 end PlaneView
+
+section Hinge
+
+/-- **A solid with a hinge is locally Rupert.** Look at a solid along `u`, and turn it a little about a
+line, as a door turns on its hinge. The line passes through `p` and has the direction `a`; often it is the
+line through two vertices. Suppose that every vertex on the outline of the shadow moves strictly into the shadow,
+except the vertices on the hinge, which do not move. Then the solid is locally Rupert.
+
+A vertex `v` is on the outline if it is extreme in some screen direction `m`, and it moves strictly inward if its
+velocity `a × (v - p)` has a negative component along each such `m`. This also covers special positions: Several
+vertices can be extreme in the same direction, and several vertices can have the same shadow. Nothing is asked
+of the vertices inside the shadow, and the number of peaks of the rim does not matter. The other sense of the turn is
+the case `-a`. At least one vertex must be off the hinge.
+
+Why: Only the vertices on the hinge need help. After the turn by a small angle, tilt the solid by a much
+smaller angle, so that the shadow of the hinge gets shorter. If the hinge is not parallel to the screen, the tilt
+makes it steeper. If it is parallel, every tilt shortens its shadow, but only to second order. Then shift the solid
+such that each point of the hinge moves straight towards a fixed point inside the shadow. The
+other vertices are already strictly inside, and the tilt and the shift are too small to push them out again.
+
+A Nopert has no hinge at any view. In particular the Septopert has none. -/
+def HingeIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (u p a : ℝ³), u ≠ 0 → (∃ v ∈ V, cross a (v - p) ≠ 0) →
+    (∀ m : ℝ³, m ≠ 0 → ⟪m, u⟫ = 0 → ∀ v ∈ V, (∀ w ∈ V, ⟪m, w⟫ ≤ ⟪m, v⟫) →
+      cross a (v - p) = 0 ∨ ⟪m, cross a (v - p)⟫ < 0) →
+    IsLocallyRupert V
+
+/-- **A quadrilateral shadow along an edge.** Look at a solid along the direction from its vertex `p` to its
+vertex `q`. Suppose that
+
+- the shadow is a quadrilateral with the corners `p`, `a`, `c`, `b` in this order, and all other vertices except `q`
+  project into its interior;
+- the segment `ab` passes through the interior of the triangle `pqc`;
+- `a`, `b` and `c` do not all have the same height.
+
+Then the solid is locally Rupert. There is no condition on angles. An example is a tetrahedron `pqcb` with a cap
+`a` on the face `pqc`, and any other caps that project into the interior.
+
+Why: Tilt the view a little. Then either `p` or `q` is a corner of the shadow, and we may choose. The rim has two
+peaks only if one of the two pairs of opposite corners is above the other pair. At the crossing of `ab` with the
+triangle, the height is strictly between the lowest and the highest height of `p`, `q`, `c`. So `a` and `b` are not
+both below all three, and not both above all three. If both choices give two peaks, only equal heights of `a`, `b`, `c`
+are left. -/
+def QuadrilateralEdgeShadowIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (p q a b c : ℝ³), p ∈ V → q ∈ V → a ∈ V → b ∈ V → c ∈ V →
+    AffineIndependent ℝ ![p, a, b, q] →
+    (∃ y ∈ openSegment ℝ a b, y ∈ intrinsicInterior ℝ (convexHull ℝ {p, q, c})) →
+    (∀ v ∈ V, v ≠ p → v ≠ q → v ≠ a → v ≠ b → v ≠ c →
+      ∃ t : ℝ, v + t • (q - p) ∈ intrinsicInterior ℝ (convexHull ℝ {p, a, c, b})) →
+    ¬ (⟪a - c, q - p⟫ = 0 ∧ ⟪b - c, q - p⟫ = 0) →
+    IsLocallyRupert V
+
+end Hinge
 
 section SevenVertexTypes
 

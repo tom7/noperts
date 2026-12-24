@@ -10,16 +10,17 @@ public import Minimality.OctaTools
 /-!
 # The acute corner theorem
 
-Proofs of `AcuteCornerIsLocallyRupert` and `TriangularCornerIsLocallyRupert` of `MinimalityExtra.lean`.
+Proofs of `QuadrilateralCornerIsLocallyRupert`, `AcuteCornerIsLocallyRupert` and `TriangularCornerIsLocallyRupert` of
+`MinimalityExtra.lean`.
 
 Take the corner `c` as origin and `p - c`, `r - c`, `u` as a frame, where `u` is the view, and write
 `q - c = a (p - c) + b (r - c) + g u`. The view is tilted from `u` to `u + ε (c - q)`. Then the test of an edge
 of the rim against a vertex is a 3 by 3 determinant of coordinates (`tiltSign_coord`). It is positive at
-`u`, or zero there and positive to first order in `ε`. The depths at `u` satisfy `OnePeak`, which is an open
+`u`, or zero there and positive to first order in `ε`. The depths at `u` satisfy `NonAlt`, which is an open
 condition, so the tilted view is unimodal (`hasInwardMotion_of_quad`).
 
-`hasInwardMotion_of_quad` does not ask that `cq` passes above `pr`, only that `c` and `q` are not both
-below `p` and `r`.
+`hasInwardMotion_of_quad` does not ask that `cq` passes above `pr`. If it does, then `c` and `q` are not both
+below `p` and `r` (`exists_lower_of_crossing`).
 -/
 
 open scoped RealInnerProductSpace Topology
@@ -149,24 +150,14 @@ theorem hidden_of_position {c p q r u v : ℝ³}
   · exact ⟨0, 0, a, b, t, by simp, by simp, ha.le, hb.le, by linarith,
       by linear_combination (norm := module) -e, by simp [ha], by simp [hb], by simp [ht], by simp [ha]⟩
 
-/-- Depths around a 4-cycle without two peaks: `z 0` is not above both neighbors, and not both `z 0` and
-`z 2` are below them. -/
-def OnePeak (z : ZMod 4 → ℝ) : Prop :=
-  (z 0 < z 1 ∨ z 0 < z 3) ∧ (z 1 < z 0 ∨ z 3 < z 0 ∨ z 1 < z 2 ∨ z 3 < z 2)
+/-- The depths do not alternate around a 4-cycle: `z 0` and `z 2` are not both above (or level with) `z 1` and `z 3`,
+and not both below. -/
+def NonAlt (z : ZMod 4 → ℝ) : Prop :=
+  (z 0 < z 1 ∨ z 0 < z 3 ∨ z 2 < z 1 ∨ z 2 < z 3) ∧ (z 1 < z 0 ∨ z 3 < z 0 ∨ z 1 < z 2 ∨ z 3 < z 2)
 
-theorem OnePeak.isCyclicUnimodal {z : ZMod 4 → ℝ} (hinj : Function.Injective z) (h : OnePeak z) :
+theorem NonAlt.isCyclicUnimodal {z : ZMod 4 → ℝ} (hinj : Function.Injective z) (h : NonAlt z) :
     IsCyclicUnimodal z := by
   refine ⟨hinj, ?_⟩
-  have n12 : z 1 ≠ z 2 := hinj.ne (by decide)
-  have n32 : z 3 ≠ z 2 := hinj.ne (by decide)
-  have key : ∀ p : ZMod 4, (∀ i, (z (i - 1) < z i ∧ z (i + 1) < z i) ↔ i = p) →
-      (Finset.univ.filter (fun i : ZMod 4 => z (i - 1) < z i ∧ z (i + 1) < z i)).card = 1 := by
-    intro p hp
-    simp only [hp, Finset.filter_eq', Finset.mem_univ, ite_true, Finset.card_singleton]
-  have all : ∀ P : ZMod 4 → Prop, P 0 → P 1 → P 2 → P 3 → ∀ i, P i := by
-    intro P h0 h1 h2 h3 i
-    have : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 := by revert i; decide
-    rcases this with rfl | rfl | rfl | rfl <;> assumption
   have a0 : ((0 : ZMod 4) - 1) = 3 := by decide
   have a1 : ((1 : ZMod 4) - 1) = 0 := by decide
   have a2 : ((2 : ZMod 4) - 1) = 1 := by decide
@@ -175,58 +166,67 @@ theorem OnePeak.isCyclicUnimodal {z : ZMod 4 → ℝ} (hinj : Function.Injective
   have b1 : ((1 : ZMod 4) + 1) = 2 := by decide
   have b2 : ((2 : ZMod 4) + 1) = 3 := by decide
   have b3 : ((3 : ZMod 4) + 1) = 0 := by decide
+  rw [Finset.card_filter]
+  change ∑ i ∈ ({0, 1, 2, 3} : Finset (ZMod 4)), _ = 1
+  rw [Finset.sum_insert (by decide), Finset.sum_insert (by decide), Finset.sum_insert (by decide),
+    Finset.sum_singleton]
+  simp only [a0, a1, a2, a3, b0, b1, b2, b3]
   obtain ⟨h1, h2⟩ := h
-  by_cases c2 : z 1 < z 2 ∧ z 3 < z 2
-  · refine key 2 (all _ ?_ ?_ ?_ ?_) <;> simp only [a0, a1, a2, a3, b0, b1, b2, b3]
-    · exact iff_of_false (fun h => by rcases h1 with h1 | h1 <;> linarith) (by decide)
-    · exact iff_of_false (fun h => by linarith) (by decide)
-    · exact iff_of_true c2 trivial
-    · exact iff_of_false (fun h => by linarith) (by decide)
-  · by_cases c1 : z 1 < z 0 ∨ z 1 < z 2
-    · have h0 : z 0 < z 3 := by
-        rcases h1 with h1 | h1
-        · rcases c1 with c1 | c1
-          · linarith
-          · rcases lt_or_gt_of_ne n32 with h | h
-            · exact absurd ⟨c1, h⟩ c2
-            · linarith
-        · exact h1
-      have h3 : z 2 < z 3 := by
-        rcases lt_or_gt_of_ne n32 with h | h
-        · rcases lt_or_gt_of_ne n12 with h' | h'
-          · exact absurd ⟨h', h⟩ c2
-          · rcases c1 with c1 | c1 <;> linarith
-        · exact h
-      refine key 3 (all _ ?_ ?_ ?_ ?_) <;> simp only [a0, a1, a2, a3, b0, b1, b2, b3]
-      · exact iff_of_false (fun h => by linarith) (by decide)
-      · exact iff_of_false (fun h => by rcases c1 with c1 | c1 <;> linarith) (by decide)
-      · exact iff_of_false (fun h => by linarith) (by decide)
-      · exact iff_of_true ⟨h3, h0⟩ trivial
-    · have g0 : z 0 < z 1 := by
-        refine lt_of_le_of_ne (not_lt.1 fun h => c1 (.inl h)) (hinj.ne (by decide))
-      have g2 : z 2 < z 1 := lt_of_le_of_ne (not_lt.1 fun h => c1 (.inr h)) n12.symm
-      refine key 1 (all _ ?_ ?_ ?_ ?_) <;> simp only [a0, a1, a2, a3, b0, b1, b2, b3]
-      · exact iff_of_false (fun h => by linarith) (by decide)
-      · exact iff_of_true ⟨g0, g2⟩ trivial
-      · exact iff_of_false (fun h => by linarith) (by decide)
-      · exact iff_of_false (fun h => by
-          rcases h2 with h2 | h2 | h2 | h2 <;> linarith) (by decide)
+  rcases (hinj.ne (by decide : (0 : ZMod 4) ≠ 1)).lt_or_gt with e0 | e0 <;>
+  rcases (hinj.ne (by decide : (1 : ZMod 4) ≠ 2)).lt_or_gt with e1 | e1 <;>
+  rcases (hinj.ne (by decide : (2 : ZMod 4) ≠ 3)).lt_or_gt with e2 | e2 <;>
+  rcases (hinj.ne (by decide : (3 : ZMod 4) ≠ 0)).lt_or_gt with e3 | e3 <;>
+  first
+  | (exfalso; linarith)
+  | (exfalso; rcases h1 with h1 | h1 | h1 | h1 <;> linarith)
+  | (exfalso; rcases h2 with h2 | h2 | h2 | h2 <;> linarith)
+  | simp [e0, e1, e2, e3, e0.not_gt, e1.not_gt, e2.not_gt, e3.not_gt]
 
-theorem isOpen_onePeak : IsOpen {z | OnePeak z} := by
+theorem isOpen_nonAlt : IsOpen {z | NonAlt z} := by
   have h : ∀ i j : ZMod 4, IsOpen {z : ZMod 4 → ℝ | z i < z j} := fun i j =>
     isOpen_lt (continuous_apply i) (continuous_apply j)
-  exact ((h 0 1).union (h 0 3)).inter ((h 1 0).union ((h 3 0).union ((h 1 2).union (h 3 2))))
+  exact ((h 0 1).union ((h 0 3).union ((h 2 1).union (h 2 3)))).inter
+    ((h 1 0).union ((h 3 0).union ((h 1 2).union (h 3 2))))
 
-theorem OnePeak.smul {z : ZMod 4 → ℝ} {s : ℝ} (hs : 0 < s) (h : OnePeak z) : OnePeak fun i => s * z i := by
-  simpa only [OnePeak, mul_lt_mul_iff_right₀ hs] using h
+theorem NonAlt.smul {z : ZMod 4 → ℝ} {s : ℝ} (hs : 0 < s) (h : NonAlt z) : NonAlt fun i => s * z i := by
+  simpa only [NonAlt, mul_lt_mul_iff_right₀ hs] using h
 
-/-- The acute corner theorem for a positively oriented corner, in coordinates. The last condition says
-that `c` and `q` are not both below `p` and `r`. -/
+/-- If the segment `cq` passes above `pr` (by `T`), and `c`, `q` are not both above or level with `p` and `r`,
+then one of `p`, `r` is lower than one of `c`, `q`. -/
+theorem exists_lower_of_crossing {l' l m' m T c p q r : ℝ} (hl' : 0 < l') (hl : 0 < l) (hll : l' + l = 1)
+    (hm' : 0 < m') (hm : 0 < m) (hmm : m' + m = 1) (hT : 0 ≤ T)
+    (e : l' * c + l * q = m' * p + m * r + T) (h : c < p ∨ c < r ∨ q < p ∨ q < r) :
+    p < c ∨ r < c ∨ p < q ∨ r < q := by
+  by_contra hn
+  simp only [not_or, not_lt] at hn
+  obtain ⟨n1, n2, n3, n4⟩ := hn
+  have zero : ∀ {s x : ℝ}, 0 < s → 0 ≤ s * x → s * x ≤ 0 → x = 0 := fun hs h0 h1 =>
+    (mul_eq_zero.1 (le_antisymm h1 h0)).resolve_left hs.ne'
+  obtain rfl : l' = 1 - l := by linarith
+  obtain rfl : m' = 1 - m := by linarith
+  rcases le_total c q with hcq | hcq
+  · have k1 := mul_nonneg hm'.le (sub_nonneg.2 n3)
+    have k2 := mul_nonneg hm.le (sub_nonneg.2 n4)
+    have k3 := mul_nonneg hl'.le (sub_nonneg.2 hcq)
+    have z1 := zero hm' k1 (by linarith)
+    have z2 := zero hm k2 (by linarith)
+    have z3 := zero hl' k3 (by linarith)
+    rcases h with h | h | h | h <;> linarith
+  · have k1 := mul_nonneg hm'.le (sub_nonneg.2 n1)
+    have k2 := mul_nonneg hm.le (sub_nonneg.2 n2)
+    have k3 := mul_nonneg hl.le (sub_nonneg.2 hcq)
+    have z1 := zero hm' k1 (by linarith)
+    have z2 := zero hm k2 (by linarith)
+    have z3 := zero hl k3 (by linarith)
+    rcases h with h | h | h | h <;> linarith
+
+/-- The theorem for a positively oriented corner, in coordinates. The last two conditions say that `c` and
+`q` are not both above `p` and `r`, and not both below. -/
 theorem hasInwardMotion_of_quad {V : Finset ℝ³} {c p q r u : ℝ³} {a b g : ℝ} (hc : c ∈ V) (hp : p ∈ V)
     (hq : q ∈ V) (hr : r ∈ V) (hD : 0 < det3 (p - c) (r - c) u)
     (e : q - c = a • (p - c) + b • (r - c) + g • u) (ha : 0 < a) (hb : 0 < b) (hab : 1 < a + b)
     (hV : ∀ v ∈ V, v ≠ c → v ≠ p → v ≠ q → v ≠ r → Hidden c p q r u v)
-    (h1 : ⟪c, u⟫ < ⟪p, u⟫ ∨ ⟪c, u⟫ < ⟪r, u⟫)
+    (h1 : ⟪c, u⟫ < ⟪p, u⟫ ∨ ⟪c, u⟫ < ⟪r, u⟫ ∨ ⟪q, u⟫ < ⟪p, u⟫ ∨ ⟪q, u⟫ < ⟪r, u⟫)
     (h2 : ⟪p, u⟫ < ⟪c, u⟫ ∨ ⟪r, u⟫ < ⟪c, u⟫ ∨ ⟪p, u⟫ < ⟪q, u⟫ ∨ ⟪r, u⟫ < ⟪q, u⟫) : HasInwardMotion V := by
   have hu : u ≠ 0 := by rintro rfl; simp [det3] at hD
   set P := p - c with hP
@@ -261,7 +261,7 @@ theorem hasInwardMotion_of_quad {V : Finset ℝ³} {c p q r u : ℝ³} {a b g : 
   have cp : p - c = (1 : ℝ) • P + (0 : ℝ) • R + (0 : ℝ) • u := by rw [← hP]; module
   have cr : r - c = (0 : ℝ) • P + (1 : ℝ) • R + (0 : ℝ) • u := by rw [← hR]; module
   refine hasInwardMotion_of_tilted_unimodal V u (c - q) hu (k := 4) (by norm_num) ![c, p, q, r] ?_ ?_ ?_
-    OnePeak isOpen_onePeak (fun z s hs h => h.smul hs) ⟨h1, h2⟩ (fun z hz h => h.isCyclicUnimodal hz)
+    NonAlt isOpen_nonAlt (fun z s hs h => h.smul hs) ⟨h1, h2⟩ (fun z hz h => h.isCyclicUnimodal hz)
   · intro i; fin_cases i <;> assumption
   · intro i j hi hj
     have hcase : ∀ i j : ZMod 4, j ≠ i → j ≠ i + 1 →
@@ -335,48 +335,38 @@ theorem hasInwardMotion_of_quad {V : Finset ℝ³} {c p q r u : ℝ³} {a b g : 
         simp only [z1, z2, lt_irrefl, false_or] at a4
         exact .inr ⟨h.symm, by rw [z2]; linarith⟩
 
-/-- The acute corner theorem for a corner that spans space. -/
-theorem hasInwardMotion_of_acuteCorner {V : Finset ℝ³} {c p q r u : ℝ³} (hc : c ∈ V) (hp : p ∈ V)
+/-- If the diagonals `cq` and `pr` cross in the shadow along `u`, then `q` has these coordinates. -/
+theorem coord_of_crossing {c p q r u : ℝ³} {l' l t m' m : ℝ} (hl' : 0 < l') (hl : 0 < l) (hll : l' + l = 1)
+    (hmm : m' + m = 1) (e : m' • p + m • r = l' • c + l • q - t • u) :
+    q - c = (m' / l) • (p - c) + (m / l) • (r - c) + (t / l) • u ∧ 1 < m' / l + m / l := by
+  have e' : l • (q - c) = m' • (p - c) + m • (r - c) + t • u := by
+    rw [show l' = 1 - l by linarith, show m' = 1 - m by linarith] at e
+    rw [show m' = 1 - m by linarith]
+    linear_combination (norm := module) -e
+  refine ⟨?_, by rw [← add_div, hmm, one_lt_div hl]; linarith⟩
+  rw [← inv_smul_smul₀ hl.ne' (q - c), e']; module
+
+/-- The heights at the crossing. -/
+theorem height_of_crossing {c p q r u : ℝ³} {l' l t m' m : ℝ} (e : m' • p + m • r = l' • c + l • q - t • u)
+    (w : ℝ³) : l' * ⟪c, w⟫ + l * ⟪q, w⟫ = m' * ⟪p, w⟫ + m * ⟪r, w⟫ + t * ⟪u, w⟫ := by
+  have := congrArg (fun y => ⟪y, w⟫) e
+  simp only [inner_add_left, inner_sub_left, real_inner_smul_left] at this
+  linarith
+
+/-- The theorem for a corner that spans space. -/
+theorem hasInwardMotion_of_quadCorner {V : Finset ℝ³} {c p q r u : ℝ³} (hc : c ∈ V) (hp : p ∈ V)
     (hq : q ∈ V) (hr : r ∈ V) (hD : det3 (p - c) (r - c) u ≠ 0)
     (hx : ∃ y ∈ openSegment ℝ c q, ∃ t : ℝ, 0 ≤ t ∧ y - t • u ∈ openSegment ℝ p r)
     (hV : ∀ v ∈ V, v ≠ c → v ≠ p → v ≠ q → v ≠ r → Hidden c p q r u v)
-    (h : 0 < ⟪p - c, u⟫ ∨ 0 < ⟪r - c, u⟫) : HasInwardMotion V := by
+    (h1 : ⟪c, u⟫ < ⟪p, u⟫ ∨ ⟪c, u⟫ < ⟪r, u⟫ ∨ ⟪q, u⟫ < ⟪p, u⟫ ∨ ⟪q, u⟫ < ⟪r, u⟫) : HasInwardMotion V := by
   obtain ⟨_, ⟨l', l, hl', hl, hll, rfl⟩, t, ht, m', m, hm', hm, hmm, e⟩ := hx
-  have e' : l • (q - c) = m' • (p - c) + m • (r - c) + t • u := by
-    have h1 : l' = 1 - l := by linarith
-    have h2 : m' = 1 - m := by linarith
-    rw [h1, h2] at e; rw [h2]
-    linear_combination (norm := module) -e
-  have eq' : q - c = (m' / l) • (p - c) + (m / l) • (r - c) + (t / l) • u := by
-    rw [← inv_smul_smul₀ hl.ne' (q - c), e']; module
-  have hab : 1 < m' / l + m / l := by rw [← add_div, hmm, one_lt_div hl]; linarith
-  have hd : l * ⟪q - c, u⟫ = m' * ⟪p - c, u⟫ + m * ⟪r - c, u⟫ + t * ⟪u, u⟫ := by
-    rw [← real_inner_smul_left, e']; simp only [inner_add_left, real_inner_smul_left]
-  have h0 := mul_nonneg ht (real_inner_self_nonneg (x := u))
-  simp only [inner_sub_left] at h hd
-  have h1 : ⟪c, u⟫ < ⟪p, u⟫ ∨ ⟪c, u⟫ < ⟪r, u⟫ := h.imp sub_pos.1 sub_pos.1
-  have h2 : ⟪p, u⟫ < ⟪c, u⟫ ∨ ⟪r, u⟫ < ⟪c, u⟫ ∨ ⟪p, u⟫ < ⟪q, u⟫ ∨ ⟪r, u⟫ < ⟪q, u⟫ := by
-    by_contra hn
-    simp only [not_or, not_lt] at hn
-    obtain ⟨n1, n2, n3, n4⟩ := hn
-    -- `l (q - c) ≥ m' (p - c) + m (r - c) ≥ (q - c)` in depth, and `l < 1`
-    have k1 := mul_le_mul_of_nonneg_left n3 hm'.le
-    have k2 := mul_le_mul_of_nonneg_left n4 hm.le
-    have k3 : ⟪q, u⟫ - ⟪c, u⟫ ≤ l * (⟪q, u⟫ - ⟪c, u⟫) := by
-      have : m' * (⟪q, u⟫ - ⟪c, u⟫) + m * (⟪q, u⟫ - ⟪c, u⟫) = ⟪q, u⟫ - ⟪c, u⟫ := by
-        rw [← add_mul, hmm, one_mul]
-      linarith
-    have k4 : ⟪q, u⟫ - ⟪c, u⟫ ≤ 0 := by nlinarith
-    have k5 := mul_nonneg hm'.le (sub_nonneg.2 n1)
-    have k6 := mul_nonneg hm.le (sub_nonneg.2 n2)
-    have k7 := mul_nonpos_of_nonneg_of_nonpos hl.le k4
-    rcases h with h | h
-    · have := mul_pos hm' h; linarith
-    · have := mul_pos hm h; linarith
+  obtain ⟨eq', hab⟩ := coord_of_crossing hl' hl hll hmm e
+  have h2 := exists_lower_of_crossing hl' hl hll hm' hm hmm
+    (mul_nonneg ht (real_inner_self_nonneg (x := u))) (height_of_crossing e u) h1
   rcases lt_or_gt_of_ne hD with hD | hD
   · refine hasInwardMotion_of_quad (a := m / l) (b := m' / l) (g := t / l) hc hr hq hp ?_ ?_
       (by positivity) (by positivity) (by linarith)
-      (fun v hv v1 v2 v3 v4 => (hV v hv v1 v4 v3 v2).swap) h1.symm (by tauto)
+      (fun v hv v1 v2 v3 v4 => (hV v hv v1 v4 v3 v2).swap) (by tauto) (by tauto)
     · linarith [det3_swap (r - c) (p - c) u]
     · rw [eq']; abel
   · exact hasInwardMotion_of_quad hc hp hq hr hD eq' (by positivity) (by positivity) hab hV h1 h2
@@ -452,10 +442,20 @@ namespace MinimalityExtra
 
 open Minimality.AcuteCorner
 
+theorem quadrilateralCornerIsLocallyRupert : QuadrilateralCornerIsLocallyRupert := by
+  intro V c d p q r hc hp hq hr hi hx hV h
+  refine (hasInwardMotion_of_quadCorner hc hp hq hr (det3_ne_zero_of_affineIndependent hi) hx
+    (fun v hv v1 v2 v3 v4 => hidden_of_position (hV v hv v1 v2 v3 v4)) ?_).isLocallyRupert
+  simp only [min_lt_iff, lt_max_iff] at h
+  rcases h with (h | h) | h | h
+  exacts [.inl h, .inr (.inr (.inl h)), .inr (.inl h), .inr (.inr (.inr h))]
+
+/-- An acute angle at `c` says that `p` or `r` is higher than `c`. -/
 theorem acuteCornerIsLocallyRupert : AcuteCornerIsLocallyRupert := by
   intro V c d p q r hc hp hq hr hi hx hV h
-  exact (hasInwardMotion_of_acuteCorner hc hp hq hr (det3_ne_zero_of_affineIndependent hi) hx
-    (fun v hv v1 v2 v3 v4 => hidden_of_position (hV v hv v1 v2 v3 v4)) h).isLocallyRupert
+  refine quadrilateralCornerIsLocallyRupert V c d p q r hc hp hq hr hi hx hV ?_
+  simp only [inner_sub_left, sub_pos] at h
+  exact (min_le_left _ _).trans_lt (lt_max_iff.2 h)
 
 theorem triangularCornerIsLocallyRupert : TriangularCornerIsLocallyRupert := by
   intro V c d p r hc hp hr hi hV
