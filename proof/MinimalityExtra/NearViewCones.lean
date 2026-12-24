@@ -1,13 +1,16 @@
 module
 
 public import MinimalityExtra.NearCover
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-!
 # Cones of views that are left out of a near cover
 
 A near cover divides a chamber of views into triangles. Some triangles have no certificate, but lie in a cone of views that is treated in another way.
 `cone_of_capOk` is the test for such a triangle, and `mirrorG` is the cone around the mirror normal `(1, 0, -1)`.
+`NoFitOr` is the statement for a set of views, with the steps that divide the set.
 -/
 
 @[expose] public section
@@ -61,5 +64,32 @@ theorem cone_of_capOk {hs gs : List V3} {x a b c : V3} {i j k : ℕ} (h : capOk 
     have gc : (0 : ℝ) ≤ (dot g c : ℤ) := by exact_mod_cast gc
     rw [rdot_pt]
     positivity
+
+/-! ### Dividing a set of views -/
+
+/-- Every view in the half-spaces `hs` has no fit or satisfies `P`. -/
+def NoFitOr (D : Dat) (P : ℝ × ℝ × ℝ → Prop) (hs : List V3) : Prop :=
+  ∀ u : ℝ × ℝ × ℝ, u ≠ 0 → (∀ g ∈ hs, 0 ≤ rdot g u) → NoFit D u ∨ P u
+
+namespace NoFitOr
+
+variable {D : Dat} {P : ℝ × ℝ × ℝ → Prop} {hs : List V3}
+
+theorem of_good (h : Good D hs) : NoFitOr D P hs := fun u hu hg => .inl (h u hu hg)
+
+/-- A plane through the origin divides the views into two parts. -/
+theorem split (z : V3) (h₁ : NoFitOr D P (z :: hs)) (h₂ : NoFitOr D P (neg z :: hs)) : NoFitOr D P hs := by
+  intro u hu h
+  rcases le_total 0 (rdot z u) with hz | hz
+  · exact h₁ u hu (List.forall_mem_cons.mpr ⟨hz, h⟩)
+  · refine h₂ u hu (List.forall_mem_cons.mpr ⟨?_, h⟩)
+    have : rdot (neg z) u = -rdot z u := by simp only [rdot, neg]; push_cast; ring
+    rw [this]; linarith
+
+/-- A triangle in a cone, if `P` is the cone. -/
+theorem of_cone {x : V3} {gs : List V3} (i j k : ℕ) (a b c : V3) (h : capOk hs x gs i j k a b c = true) : NoFitOr D (Cone x gs) hs :=
+  fun _ hu hg => .inr (cone_of_capOk h hu hg)
+
+end NoFitOr
 
 end MinimalityExtra.NearCover

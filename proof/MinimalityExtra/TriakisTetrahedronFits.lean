@@ -15,7 +15,7 @@ The solid is `solid (11/20)`. If a shadow of it lies in a shadow of it, contact 
 * `CapFitHolds`: for the views of `InCap`, only `w = 0` with `|w| ≤ 1/91` gives a fit in the cell;
 * `NearFitHolds`: for the other views, only `w = 0` with `|w| ≤ 1/200` gives a fit.
 
-The last two are not proved here.
+The last two are not proved here. `TriakisNear.lean` proves `NearFitHolds`.
 -/
 
 @[expose] public section
