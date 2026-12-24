@@ -25,11 +25,11 @@ open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimal
   Minimality.ChainAssembly Minimality.ChainTails3 Minimality.ChainTails13
   Minimality.ViewA Minimality.G13ViewA Minimality.G13ViewA2 Minimality.G13Carbon Minimality.W7Circle
 
-/-- **Named open Prop (weak NoAlt):** at view A level 0 the 4-cycle `0,2,3,4` is not weakly alternating. -/
+/-- **Named Prop (weak NoAlt):** at view A level 0 the 4-cycle `0,2,3,4` is not weakly alternating. -/
 def G13WeakNoAlt (x : Fin 7 → ℝ³) : Prop :=
   ¬ (zA x 3 ≤ zA x 2 ∧ zA x 3 ≤ zA x 4 ∧ zA x 0 ≤ zA x 4)
 
-/-- **Named open Prop (no two maxima):** when `-N6` is lex positive at view A,
+/-- **Named Prop (no two maxima):** when `-N6` is lex positive at view A,
 vertex 4 is not a lex local max, and `z5` is not below both `z2`, `z3` lexicographically. -/
 def G13NoTwoMax5Hyp (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
   LPA x (-F.N 6) →

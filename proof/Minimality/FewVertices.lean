@@ -11,14 +11,14 @@ public import Mathlib.Analysis.Convex.Radon
 Proof, without combinatorial types (step 5 of `minimality.md`): replace `V`
 by a minimal subset with the same hull
 (`exists_hull_minimal`; every point is then outside the hull of the others).
-* If some point `E` has the others coplanar: a pyramid (`isRupert_of_pyramid`);
+* If some point `E` has the others coplanar: a pyramid (`hasInwardMotion_of_pyramid`);
   this covers all `≤ 4`-point sets.
 * Otherwise there are exactly 5 points, no 4 coplanar.  Radon's theorem
   (`radon_partition`) splits them into two parts with intersecting hulls; a
   `1 + 4` split contradicts minimality, so it is `2 + 3`: a segment `DE`
   meets a triangle `ABC`, in the relative interior because no 4 points are
-  coplanar (`det4`).  Then `isRupert_of_crossing` with the view `E - D`
-  (`isRupert_five`).
+  coplanar (`det4`).  Then `hasInwardMotion_of_crossing` with the view `E - D`
+  (`hasInwardMotion_five`).
 -/
 
 namespace Minimality
@@ -99,13 +99,13 @@ private theorem det4_eq_zero_of_meet {B C D E : ℝ³} {s γ : ℝ}
 
 /-- **Five points in general position** with a segment `DE` meeting the
 triangle `ABC` are Rupert. -/
-private theorem isRupert_five (V : Finset ℝ³) {A B C D E : ℝ³}
+private theorem hasInwardMotion_five (V : Finset ℝ³) {A B C D E : ℝ³}
     (hVsub : ∀ x ∈ V, x = A ∨ x = B ∨ x = C ∨ x = D ∨ x = E)
     (hA : A ∈ V) (hB : B ∈ V) (hC : C ∈ V) (hD : D ∈ V) (hE : E ∈ V)
     (hAB : A ≠ B) (hAC : A ≠ C) (hBC : B ≠ C)
     (hgen : ∀ x ∈ V, ¬ Coplanar ℝ ((V.erase x : Finset ℝ³) : Set ℝ³))
     {s : ℝ} (hX : D + s • (E - D) ∈ convexHull ℝ (({A, B, C} : Finset ℝ³) : Set ℝ³)) :
-    IsRupert V := by
+    HasInwardMotion V := by
   classical
   -- four of the points are never coplanar
   have hcop : ∀ x ∈ V, ∀ p q r t : ℝ³, (∀ y ∈ V, y ≠ x → y = p ∨ y = q ∨ y = r ∨ y = t) →
@@ -178,7 +178,7 @@ private theorem isRupert_five (V : Finset ℝ³) {A B C D E : ℝ³}
       apply det4_eq_zero_of_meet (γ := μ B)
       rw [← hμX, ← h0, zero_smul, add_zero, show μ A = 1 - μ B by linarith]
       module
-  refine isRupert_of_crossing V {A, B, C} (fun x hx => by
+  refine hasInwardMotion_of_crossing V {A, B, C} (fun x hx => by
       simp only [Finset.mem_insert, Finset.mem_singleton] at hx
       rcases hx with rfl | rfl | rfl <;> assumption)
     N c hWN (by simp) (by simp) (by simp) hind (E - D) hu₀ ?_
@@ -195,15 +195,15 @@ private theorem isRupert_five (V : Finset ℝ³) {A B C D E : ℝ³}
 
 /-- **Corollary 5.6.** Every convex polyhedron with at most five vertices is
 Rupert.  `V` need not consist of vertices only. -/
-theorem isRupert_of_card_le_five (V : Finset ℝ³) (hV : V.card ≤ 5)
-    (hint : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) : IsRupert V := by
+theorem hasInwardMotion_of_card_le_five (V : Finset ℝ³) (hV : V.card ≤ 5)
+    (hint : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) : HasInwardMotion V := by
   classical
   obtain ⟨V', hV'V, hhull, hmin⟩ := exists_hull_minimal V
   rw [← hhull] at hint
-  apply (isRupert_congr_hull hhull).mp
+  apply (hasInwardMotion_congr_hull hhull).mp
   by_cases hpyr : ∃ E ∈ V', Coplanar ℝ ((V'.erase E : Finset ℝ³) : Set ℝ³)
   · obtain ⟨E, -, hE⟩ := hpyr
-    exact isRupert_of_pyramid V' E hint hE
+    exact hasInwardMotion_of_pyramid V' E hint hE
   push Not at hpyr
   have hne : V'.Nonempty := by
     rcases V'.eq_empty_or_nonempty with h | h
@@ -280,7 +280,7 @@ theorem isRupert_of_card_le_five (V : Finset ℝ³) (hV : V.card ≤ 5)
   have hc₂ := hbig S₂ S₁ (by rw [Finset.union_comm]; exact hunion) hdisj.symm hX2 hX1
   -- the `2 + 3` split
   have key : ∀ T T' : Finset ℝ³, T.card = 2 → T'.card = 3 → T ∪ T' = V' →
-      X ∈ convexHull ℝ (T : Set ℝ³) → X ∈ convexHull ℝ (T' : Set ℝ³) → IsRupert V' := by
+      X ∈ convexHull ℝ (T : Set ℝ³) → X ∈ convexHull ℝ (T' : Set ℝ³) → HasInwardMotion V' := by
     intro T T' h2 h3 hTT' hXT hXT'
     obtain ⟨D, E, -, rfl⟩ := Finset.card_eq_two.mp h2
     obtain ⟨A, B, C, hAB, hAC, hBC, rfl⟩ := Finset.card_eq_three.mp h3
@@ -288,7 +288,8 @@ theorem isRupert_of_card_le_five (V : Finset ℝ³) (hV : V.card ≤ 5)
     obtain ⟨θ, -, rfl⟩ := hXT
     have hmem : ∀ x, x ∈ V' ↔ x = D ∨ x = E ∨ x = A ∨ x = B ∨ x = C := fun x => by
       rw [← hTT']; simp; tauto
-    refine isRupert_five V' (fun x hx => ?_) ((hmem A).mpr (by simp)) ((hmem B).mpr (by simp))
+    refine hasInwardMotion_five V' (fun x hx => ?_) ((hmem A).mpr (by simp))
+        ((hmem B).mpr (by simp))
       ((hmem C).mpr (by simp)) ((hmem D).mpr (by simp)) ((hmem E).mpr (by simp))
       hAB hAC hBC hpyr hXT'
     rcases (hmem x).mp hx with h | h | h | h | h <;> simp [h]

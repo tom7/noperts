@@ -8,7 +8,7 @@ public import Minimality.A91
 set_option autoImplicit false
 
 /-!
-# A99a: `p e < d q` and `d > p` on the Guard1bR4 leaf (Astra A93 sec. 1c)
+# A99a: `p e < d q` and `d > p` on the Guard1bR4 leaf
 -/
 
 namespace Minimality.A99
@@ -230,7 +230,7 @@ private theorem facet7_support (F : S0xFac 9 s0x_S24 x) :
   · linarith
   · linarith
 
-/-- `f < r` (Astra A93 1c, first paragraph). -/
+/-- `f < r`. -/
 theorem f_lt_r (c : Ctx F s t) : Yf x 5 2 < Yf x 3 2 := by
   have hp := A95.hp3 F
   have hq0 := yf31_pos F
@@ -374,7 +374,7 @@ theorem eq4_of_kj (c : Ctx F s t) (hkj : Gm x 1 2 = Gm x 0 2) :
 
 /-! ### ineq5 helpers (suffix 5) -/
 
-/-- the open convex region of views `T(q) = -A + q.1 B + q.2 C` (A91 `Omega`, without the upper bound on `q.2`). -/
+/-- the open convex region of views `T(q) = -A + q.1 B + q.2 C` (without an upper bound on `q.2`). -/
 noncomputable def Omega5 (F : S0xFac 9 s0x_S24 x) : Set (ℝ × ℝ) :=
   A91.Hneg (fun q => -q.1) ∩ A91.Hneg (fun q => -q.2) ∩
   A91.Hneg (fun q => ⟪F.N 2, A91.Tp x q⟫) ∩
@@ -531,7 +531,7 @@ private theorem sign5 (c : Ctx F s t) : ∀ q ∈ Omega5 F,
   · rw [h1] at h; simp at h
   · exact hL (closer5_pos c q hq h1 (by by_contra h2; push Not at h2; nlinarith))
 
-/-- no coincidence: `u . T` is not a nonzero multiple of `n6` (A91 `no_coincide`) -/
+/-- no coincidence: `u . T` is not a nonzero multiple of `n6` -/
 private theorem no_coincide5 (c : Ctx F s t) :
     ∀ k : ℝ, k ≠ 0 → ∃ q : ℝ × ℝ, ⟪x 3 - x 6, A91.Tp x q⟫ ≠ k * ⟪F.N 6, A91.Tp x q⟫ := by
   have hg : ¬ (0 < ⟪x 3 - x 2, x 3 - x 6⟫ ∨ Guard x) := fun h => h.elim (fun h => by linarith [c.huv]) c.hG
@@ -728,7 +728,7 @@ theorem nearP5 (c : Ctx F s t) (hk : Gm x 1 2 < Gm x 0 2) (ℓ : ℝ × ℝ → 
   exact ⟨(a + e, μ * e), qmem, by rw [hl]; dsimp only; linarith only [kg]⟩
 
 set_option maxHeartbeats 4000000 in
-/-- k > j: inequality (5), `p (g k + i j) <= q (i k + j X)` (A93 1c, open-sector LexAny + closure). -/
+/-- k > j: inequality (5), `p (g k + i j) <= q (i k + j X)` (open-sector LexAny + closure). -/
 theorem ineq5 (c : Ctx F s t) (hk : Gm x 1 2 < Gm x 0 2) :
     Yf x 3 0 * (Gm x 0 1 * Gm x 0 2 - Gm x 0 0 * Gm x 1 2) ≤
       Yf x 3 1 * (Gm x 0 1 * Gm x 1 2 - Gm x 0 2 * Gm x 1 1) := by
@@ -872,7 +872,7 @@ private theorem alg6 {g X Y i j k p q d e : ℝ} (g00 : 0 < g) (g11 : 0 < X) (g2
       mul_nonpos_of_nonneg_of_nonpos hT.le h, h6, hD, hd, hkdet, hT, h]
 
 set_option maxHeartbeats 4000000 in
-/-- k > j: strict inequality (6) given (5) and `n6 (T0) >= 0` (zero-depth line split, A93 1c). -/
+/-- k > j: strict inequality (6) given (5) and `n6 (T0) >= 0` (zero-depth line split). -/
 private theorem ineq6' (c : Ctx F s t) (hk : Gm x 1 2 < Gm x 0 2)
     (h5 : Yf x 3 0 * (Gm x 0 1 * Gm x 0 2 - Gm x 0 0 * Gm x 1 2) ≤
       Yf x 3 1 * (Gm x 0 1 * Gm x 1 2 - Gm x 0 2 * Gm x 1 1))
@@ -1089,7 +1089,7 @@ theorem Ctx.dp (c : Ctx F s t) : Yf x 3 0 < Yf x 5 0 := by
     · linarith
     · linarith
 
-/-! ### the A98-form statements -/
+/-! ### packaged statements -/
 
 theorem d_gt_p (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (hP5 : P5 x ≤ 0)

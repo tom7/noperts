@@ -7,14 +7,14 @@ public import Minimality.FewVertices
 /-!
 # Corollary 5.7: every bicapped tetrahedron is Rupert
 
-`isRupert_bicap_normalForm` is the computational core: in barycentric
+`hasInwardMotion_bicap_normalForm` is the computational core: in barycentric
 coordinates with respect to the tetrahedron `(A, B, C, T)`,
 `K₁ = (a₁, -β₁, c₁, t₁)` and `K₂ = (a₂, b₂, -γ₂, t₂)` with all eight letters
 positive, and convexity at the edge `AT` reads `β₁ γ₂ < c₁ b₂`.  Then
 `U_ACT ≠ ∅` when `γ₂ < b₂` and `U_ABT ≠ ∅` otherwise (by the convexity
 inequality, `γ₂ ≥ b₂` forces `β₁ < c₁`).
 
-`isRupert_bicappedTetrahedron` is the combinatorial statement: the six points
+`hasInwardMotion_bicappedTetrahedron` is the combinatorial statement: the six points
 have the eight facets `K₁AC, K₁CT, K₁TA, K₂AB, K₂BT, K₂TA, ABC, BCT`
 (`IsFacetTriangle`: a supporting plane through the three points with the
 other points strictly on one side).  It reduces to the normal form by
@@ -89,12 +89,13 @@ theorem exists_weights3 {A Q T v u : ℝ³} (hAQ : A ≠ Q) (hAT : A ≠ T) (hQT
 `K = (a, -β, q, t)` and `L = (a', p', -γ', t')` in barycentrics with respect
 to `(A, P, Q, T)`; if `βγ' < qp'` and `γ' < p'`, the plane `AQT` has an
 admissible view `X - P`. -/
-theorem isRupert_bicap_case (A P Q T : ℝ³) (hind : AffineIndependent ℝ ![A, P, Q, T])
+theorem hasInwardMotion_bicap_case (A P Q T : ℝ³) (hind : AffineIndependent ℝ ![A, P, Q, T])
     (a β q t a' p' γ' t' : ℝ) (ha : 0 < a) (hβ : 0 < β) (_hq : 0 < q) (ht : 0 < t)
     (ha' : 0 ≤ a') (hp' : 0 < p') (hγ' : 0 < γ') (ht' : 0 < t')
     (hs : a - β + q + t = 1) (hs' : a' + p' - γ' + t' = 1)
     (hconv : β * γ' < q * p') (hcase : γ' < p') :
-    IsRupert {A, P, Q, T, a • A - β • P + q • Q + t • T, a' • A + p' • P - γ' • Q + t' • T} := by
+    HasInwardMotion
+        {A, P, Q, T, a • A - β • P + q • Q + t • T, a' • A + p' • P - γ' • Q + t' • T} := by
   classical
   have hinj := hind.injective
   have hAQ : A ≠ Q := fun h => by have := @hinj 0 2 (by simp [h]); exact absurd this (by decide)
@@ -164,7 +165,7 @@ theorem isRupert_bicap_case (A P Q T : ℝ³) (hind : AffineIndependent ℝ ![A,
     apply hdet
     simp only [det4, ← hNdef, inner_sub_right]
     linarith
-  refine isRupert_of_crossing _ {A, Q, T} (by intro x hx; simp at hx ⊢; tauto) N c hWN
+  refine hasInwardMotion_of_crossing _ {A, Q, T} (by intro x hx; simp at hx ⊢; tauto) N c hWN
     (by simp) (by simp) (by simp) hindW (X - P) hu₀ ?_
   intro v hv hvW
   simp only [Finset.mem_insert, Finset.mem_singleton] at hv hvW
@@ -206,15 +207,15 @@ theorem affine_apply_comb4 (f : ℝ³ →ᵃ[ℝ] ℝ) {A B C T : ℝ³} {lA lB 
   linear_combination (-(f 0)) * h1
 
 /-- **Corollary 5.7, normal form.** -/
-theorem isRupert_bicap_normalForm (A B C T : ℝ³) (hind : AffineIndependent ℝ ![A, B, C, T])
+theorem hasInwardMotion_bicap_normalForm (A B C T : ℝ³) (hind : AffineIndependent ℝ ![A, B, C, T])
     (a₁ β₁ c₁ t₁ a₂ b₂ γ₂ t₂ : ℝ) (ha₁ : 0 < a₁) (hβ₁ : 0 < β₁) (hc₁ : 0 < c₁) (ht₁ : 0 < t₁)
     (ha₂ : 0 < a₂) (hb₂ : 0 < b₂) (hγ₂ : 0 < γ₂) (ht₂ : 0 < t₂)
     (hsum₁ : a₁ - β₁ + c₁ + t₁ = 1) (hsum₂ : a₂ + b₂ - γ₂ + t₂ = 1)
     (hAT : β₁ * γ₂ < c₁ * b₂) :
-    IsRupert {A, B, C, T, a₁ • A - β₁ • B + c₁ • C + t₁ • T,
+    HasInwardMotion {A, B, C, T, a₁ • A - β₁ • B + c₁ • C + t₁ • T,
       a₂ • A + b₂ • B - γ₂ • C + t₂ • T} := by
   by_cases hy : γ₂ < b₂
-  · exact isRupert_bicap_case A B C T hind a₁ β₁ c₁ t₁ a₂ b₂ γ₂ t₂ ha₁ hβ₁ hc₁ ht₁ ha₂.le hb₂
+  · exact hasInwardMotion_bicap_case A B C T hind a₁ β₁ c₁ t₁ a₂ b₂ γ₂ t₂ ha₁ hβ₁ hc₁ ht₁ ha₂.le hb₂
       hγ₂ ht₂ hsum₁ hsum₂ hAT hy
   · push Not at hy
     have hx : β₁ < c₁ := by
@@ -225,7 +226,8 @@ theorem isRupert_bicap_normalForm (A B C T : ℝ³) (hind : AffineIndependent �
       have := hind.comp_embedding (Equiv.swap (1 : Fin 4) 2).toEmbedding
       convert this using 1
       funext i; fin_cases i <;> rfl
-    have h := isRupert_bicap_case A C B T hind' a₂ γ₂ b₂ t₂ a₁ c₁ β₁ t₁ ha₂ hγ₂ hb₂ ht₂ ha₁.le hc₁
+    have h := hasInwardMotion_bicap_case A C B T hind' a₂ γ₂ b₂ t₂ a₁ c₁ β₁ t₁ ha₂ hγ₂ hb₂ ht₂
+        ha₁.le hc₁
       hβ₁ ht₁ (by linarith) (by linarith) (by linarith) hx
     have e1 : a₂ • A - γ₂ • C + b₂ • B + t₂ • T = a₂ • A + b₂ • B - γ₂ • C + t₂ • T := by module
     have e2 : a₁ • A + c₁ • C - β₁ • B + t₁ • T = a₁ • A - β₁ • B + c₁ • C + t₁ • T := by module
@@ -331,12 +333,17 @@ private theorem IsBicappedTetrahedron.exists_normalForm {A B C T K₁ K₂ : ℝ
   · rw [hK₂]; module
 
 /-- **Corollary 5.7.** Every bicapped tetrahedron is Rupert. -/
-theorem isRupert_bicappedTetrahedron {A B C T K₁ K₂ : ℝ³}
-    (h : IsBicappedTetrahedron A B C T K₁ K₂) : IsRupert {A, B, C, T, K₁, K₂} := by
+theorem hasInwardMotion_bicappedTetrahedron {A B C T K₁ K₂ : ℝ³}
+    (h : IsBicappedTetrahedron A B C T K₁ K₂) : HasInwardMotion {A, B, C, T, K₁, K₂} := by
   obtain ⟨a₁, β₁, c₁, t₁, a₂, b₂, γ₂, t₂, ha₁, hβ₁, hc₁, ht₁, ha₂, hb₂, hγ₂, ht₂,
     hs₁, hs₂, hAT, rfl, rfl⟩ := h.exists_normalForm
-  exact isRupert_bicap_normalForm A B C T h.affineIndependent a₁ β₁ c₁ t₁ a₂ b₂ γ₂ t₂
+  exact hasInwardMotion_bicap_normalForm A B C T h.affineIndependent a₁ β₁ c₁ t₁ a₂ b₂ γ₂ t₂
     ha₁ hβ₁ hc₁ ht₁ ha₂ hb₂ hγ₂ ht₂ hs₁ hs₂ hAT
+
+/-- `hasInwardMotion_bicappedTetrahedron`, as a passage. -/
+theorem isRupert_bicappedTetrahedron {A B C T K₁ K₂ : ℝ³}
+    (h : IsBicappedTetrahedron A B C T K₁ K₂) : IsRupert {A, B, C, T, K₁, K₂} :=
+  (hasInwardMotion_bicappedTetrahedron h).isRupert
 
 end Minimality
 

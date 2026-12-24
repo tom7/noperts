@@ -10,7 +10,7 @@ public import Minimality.LeafBUV
 set_option autoImplicit false
 
 /-!
-# LeafBUV10: the generic comparisons `k >= V i`, `k >= U j` on `UVCtx` (Astra A136 sec. 1b, (10))
+# LeafBUV10: the generic comparisons `k >= V i`, `k >= U j` on `UVCtx`
 
 View `T = V A - C` (with `A = x0 - x1, B = x2 - x1, C = x6 - x1`), lexicographic secondary direction
 `B - (U+1) A` (case `N6.T < 0`, rim `0125`) or `A + B` (case `N6.T >= 0`, rim `01234`).

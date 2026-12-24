@@ -9,7 +9,7 @@ public import Minimality.OffBandT2X0Final
 # Off-band tie T2: residual 12
 
 `OffBandT2Residual12` is `OffBandT2Residual11` with the `tauB = 0` (X = 0 edge) disjunct reduced by
-`OffBandT2X0Final.x0_close_final` (edge-02 view V1, edge-06 view, V5 view; s655-s665) to the single stratum
+`OffBandT2X0Final.x0_close_final` (edge-02 view V1, edge-06 view, V5 view) to the single stratum
 `Q45HalfPred ∧ branch 1 ∧ N_z < 0`.
 -/
 

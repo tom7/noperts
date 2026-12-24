@@ -13,7 +13,7 @@ Everything is stated with the triple product `det3 a b c = ⟪a × b, c⟫` at a
 view `w` (no rotation needed): for a rotation `R` with `R w = r e_z`, `r > 0`,
 `cross2 (P R a) (P R b) = det3 a b w / r`.
 
-* `isRupert_of_tiltCert`: Lemma 1 at the view `w` with *local certificates*:
+* `hasInwardMotion_of_tiltCert`: Lemma 1 at the view `w` with *local certificates*:
   every point is either a corner whose velocity points strictly into the
   angle formed with two other points, or lies strictly inside a triangle of
   three other points.
@@ -22,7 +22,7 @@ view `w` (no rotation needed): for a rotation `R` with `R w = r e_z`, `r > 0`,
 * `eventually_tilted_cycle` (Lemma 8.0, instance-wise): the sign facts
   `D0 ≥ 0`, `D0 = 0 ⇒ D1 > 0` for a predicted cycle give that cycle as the
   silhouette at `u0 + εv` for all small `ε > 0`, with (G1).
-* `isRupert_of_tilted_unimodal` (Corollary 8.0′): the same, with an open
+* `hasInwardMotion_of_tilted_unimodal` (Corollary 8.0′): the same, with an open
   condition on the limit depths that forces unimodality.
 -/
 
@@ -114,8 +114,8 @@ def TiltCert (V : Finset ℝ³) (w ω τ x : ℝ³) : Prop :=
       0 < det3 (c - b) (x - b) w ∧ 0 < det3 (a - c) (x - c) w)
 
 /-- **Lemma 1, frame-free, with local certificates.** -/
-theorem isRupert_of_tiltCert (V : Finset ℝ³) (w : ℝ³) (hw : w ≠ 0) (ω τ : ℝ³)
-    (h : ∀ x ∈ V, TiltCert V w ω τ x) : IsRupert V := by
+theorem hasInwardMotion_of_tiltCert (V : Finset ℝ³) (w : ℝ³) (hw : w ≠ 0) (ω τ : ℝ³)
+    (h : ∀ x ∈ V, TiltCert V w ω τ x) : HasInwardMotion V := by
   classical
   obtain ⟨R, hR, r, hr, hRw⟩ := exists_rotation_to_ez_pos w hw
   set P : ℝ³ → ℝ² := fun y => proj_xy (R.toEuclideanLin y) with hP
@@ -136,7 +136,8 @@ theorem isRupert_of_tiltCert (V : Finset ℝ³) (w : ℝ³) (hw : w ≠ 0) (ω �
   have hpos : ∀ {a b : ℝ³}, 0 < det3 a b w → 0 < cross2 (P a) (P b) :=
     fun h => cross2_proj_rot_pos hR hr hRw h
   have hsub : ∀ a b : ℝ³, P a - P b = P (a - b) := fun a b => proj_rot_sub R a b
-  refine isRupert_of_firstOrderInward_image V R hR (R.toEuclideanLin ω) (R.toEuclideanLin τ) ?_
+  refine hasInwardMotion_of_firstOrderInward_image V R hR (R.toEuclideanLin ω) (R.toEuclideanLin τ)
+      ?_
   intro x' hx'
   obtain ⟨x, hx, rfl⟩ := mem_image.mp hx'
   have hvel : screenVel (R.toEuclideanLin ω) (R.toEuclideanLin τ) (R.toEuclideanLin x) =
@@ -172,6 +173,11 @@ theorem isRupert_of_tiltCert (V : Finset ℝ³) (w : ℝ³) (hw : w ≠ 0) (ω �
     · rw [hsub, hsub]; exact hpos h2
     · rw [hsub, hsub]; exact hpos h3
 
+/-- `hasInwardMotion_of_tiltCert`, as a passage. -/
+theorem isRupert_of_tiltCert (V : Finset ℝ³) (w : ℝ³) (hw : w ≠ 0) (ω τ : ℝ³)
+    (h : ∀ x ∈ V, TiltCert V w ω τ x) : IsRupert V :=
+  (hasInwardMotion_of_tiltCert V w hw ω τ h).isRupert
+
 /-- The sign facts of Lemma 8.0 for one determinant test. -/
 def TiltSign (a b u₀ v : ℝ³) : Prop :=
   0 < det3 a b u₀ ∨ (det3 a b u₀ = 0 ∧ 0 < det3 a b v)
@@ -203,14 +209,14 @@ condition `Q` is only required at the tilted views `u₀ + εv` for all small
 `ε > 0` (this covers robust unimodality of the limit depths, and also
 depth ties at `u₀` broken lexicographically by the tilt, as used for weak quad
 edges in `Oct9Weak.lean`). -/
-theorem isRupert_of_tilted_unimodal' (V : Finset ℝ³) (u₀ v : ℝ³) (hu₀ : u₀ ≠ 0) {k : ℕ}
+theorem hasInwardMotion_of_tilted_unimodal' (V : Finset ℝ³) (u₀ v : ℝ³) (hu₀ : u₀ ≠ 0) {k : ℕ}
     [NeZero k] (hk : 3 ≤ k) (x : ZMod k → ℝ³) (hxV : ∀ i, x i ∈ V)
     (hcyc : ∀ i j, j ≠ i → j ≠ i + 1 → TiltSign (x (i + 1) - x i) (x j - x i) u₀ v)
     (hrest : ∀ y ∈ V, (∀ j, y ≠ x j) → ∀ i, TiltSign (x (i + 1) - x i) (y - x i) u₀ v)
     (Q : (ZMod k → ℝ) → Prop) (hQo : IsOpen {z | Q z})
     (hQs : ∀ z : ZMod k → ℝ, ∀ c : ℝ, 0 < c → Q z → Q (fun i => c * z i))
     (hQe : ∀ᶠ ε in 𝓝[>] (0 : ℝ), Q fun i => ⟪x i, u₀ + ε • v⟫)
-    (hQu : ∀ z, Function.Injective z → Q z → IsCyclicUnimodal z) : IsRupert V := by
+    (hQu : ∀ z, Function.Injective z → Q z → IsCyclicUnimodal z) : HasInwardMotion V := by
   classical
   have hne : ∀ᶠ ε in 𝓝[>] (0 : ℝ), u₀ + ε • v ≠ 0 := by
     have hc : Continuous fun ε : ℝ => u₀ + ε • v := by fun_prop
@@ -228,16 +234,43 @@ theorem isRupert_of_tilted_unimodal' (V : Finset ℝ³) (u₀ v : ℝ³) (hu₀ 
     have : r * (R.toEuclideanLin y) 2 = ⟪y, u₀ + ε • v⟫ := by
       rw [← inner_ez, ← real_inner_smul_right, ← hRw, inner_toEuclideanLin_SO3 hR]
     rw [← this]; field_simp
-  refine isRupert_of_open_unimodal V hR x hxV hinj hp ?_ Q hQo ?_ hQu
+  refine hasInwardMotion_of_open_unimodal V hR x hxV hinj hp ?_ Q hQo ?_ hQu
   · intro y hy hyx i
     simp only [proj_rot_sub]
     exact cross2_proj_rot_pos hR hr hRw (h2 y hy hyx i)
   · simp only [hdepth]
     exact hQs _ _ (inv_pos.mpr hr) hQε
 
+/-- `hasInwardMotion_of_tilted_unimodal'`, as a passage. -/
+theorem isRupert_of_tilted_unimodal' (V : Finset ℝ³) (u₀ v : ℝ³) (hu₀ : u₀ ≠ 0) {k : ℕ}
+    [NeZero k] (hk : 3 ≤ k) (x : ZMod k → ℝ³) (hxV : ∀ i, x i ∈ V)
+    (hcyc : ∀ i j, j ≠ i → j ≠ i + 1 → TiltSign (x (i + 1) - x i) (x j - x i) u₀ v)
+    (hrest : ∀ y ∈ V, (∀ j, y ≠ x j) → ∀ i, TiltSign (x (i + 1) - x i) (y - x i) u₀ v)
+    (Q : (ZMod k → ℝ) → Prop) (hQo : IsOpen {z | Q z})
+    (hQs : ∀ z : ZMod k → ℝ, ∀ c : ℝ, 0 < c → Q z → Q (fun i => c * z i))
+    (hQe : ∀ᶠ ε in 𝓝[>] (0 : ℝ), Q fun i => ⟪x i, u₀ + ε • v⟫)
+    (hQu : ∀ z, Function.Injective z → Q z → IsCyclicUnimodal z) : IsRupert V :=
+  (hasInwardMotion_of_tilted_unimodal' V u₀ v hu₀ hk x hxV hcyc hrest Q hQo hQs hQe hQu).isRupert
+
 /-- **Corollary 8.0′ (robust unimodality).**  In Lemma 8.0, if the limit depths
 `⟪x i, u₀⟫` satisfy an open, scale-invariant condition `Q` that forces cyclic
 unimodality once the depths are distinct, then `V` is Rupert. -/
+theorem hasInwardMotion_of_tilted_unimodal (V : Finset ℝ³) (u₀ v : ℝ³) (hu₀ : u₀ ≠ 0) {k : ℕ}
+    [NeZero k] (hk : 3 ≤ k) (x : ZMod k → ℝ³) (hxV : ∀ i, x i ∈ V)
+    (hcyc : ∀ i j, j ≠ i → j ≠ i + 1 → TiltSign (x (i + 1) - x i) (x j - x i) u₀ v)
+    (hrest : ∀ y ∈ V, (∀ j, y ≠ x j) → ∀ i, TiltSign (x (i + 1) - x i) (y - x i) u₀ v)
+    (Q : (ZMod k → ℝ) → Prop) (hQo : IsOpen {z | Q z})
+    (hQs : ∀ z : ZMod k → ℝ, ∀ c : ℝ, 0 < c → Q z → Q (fun i => c * z i))
+    (hQ : Q fun i => ⟪x i, u₀⟫)
+    (hQu : ∀ z, Function.Injective z → Q z → IsCyclicUnimodal z) : HasInwardMotion V := by
+  refine hasInwardMotion_of_tilted_unimodal' V u₀ v hu₀ hk x hxV hcyc hrest Q hQo hQs ?_ hQu
+  have hc : Continuous fun ε : ℝ => fun i => ⟪x i, u₀ + ε • v⟫ :=
+    continuous_pi fun i => by fun_prop
+  have h0 : (fun ε : ℝ => fun i => ⟪x i, u₀ + ε • v⟫) 0 ∈ {z | Q z} := by simpa using hQ
+  exact Eventually.filter_mono nhdsWithin_le_nhds
+    (hc.continuousAt.preimage_mem_nhds (hQo.mem_nhds h0))
+
+/-- `hasInwardMotion_of_tilted_unimodal`, as a passage. -/
 theorem isRupert_of_tilted_unimodal (V : Finset ℝ³) (u₀ v : ℝ³) (hu₀ : u₀ ≠ 0) {k : ℕ}
     [NeZero k] (hk : 3 ≤ k) (x : ZMod k → ℝ³) (hxV : ∀ i, x i ∈ V)
     (hcyc : ∀ i j, j ≠ i → j ≠ i + 1 → TiltSign (x (i + 1) - x i) (x j - x i) u₀ v)
@@ -245,13 +278,8 @@ theorem isRupert_of_tilted_unimodal (V : Finset ℝ³) (u₀ v : ℝ³) (hu₀ :
     (Q : (ZMod k → ℝ) → Prop) (hQo : IsOpen {z | Q z})
     (hQs : ∀ z : ZMod k → ℝ, ∀ c : ℝ, 0 < c → Q z → Q (fun i => c * z i))
     (hQ : Q fun i => ⟪x i, u₀⟫)
-    (hQu : ∀ z, Function.Injective z → Q z → IsCyclicUnimodal z) : IsRupert V := by
-  refine isRupert_of_tilted_unimodal' V u₀ v hu₀ hk x hxV hcyc hrest Q hQo hQs ?_ hQu
-  have hc : Continuous fun ε : ℝ => fun i => ⟪x i, u₀ + ε • v⟫ :=
-    continuous_pi fun i => by fun_prop
-  have h0 : (fun ε : ℝ => fun i => ⟪x i, u₀ + ε • v⟫) 0 ∈ {z | Q z} := by simpa using hQ
-  exact Eventually.filter_mono nhdsWithin_le_nhds
-    (hc.continuousAt.preimage_mem_nhds (hQo.mem_nhds h0))
+    (hQu : ∀ z, Function.Injective z → Q z → IsCyclicUnimodal z) : IsRupert V :=
+  (hasInwardMotion_of_tilted_unimodal V u₀ v hu₀ hk x hxV hcyc hrest Q hQo hQs hQ hQu).isRupert
 
 end Minimality
 

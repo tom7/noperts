@@ -81,7 +81,7 @@ theorem splitRim12536 (F : S0xFac 9 s0x_S24 x) (pat : Fin 9 → Bool)
 /-- Up facets `{5, 6, 7}`. -/
 def patA79 : Fin 9 → Bool := fun t => decide (t = 5 ∨ t = 6 ∨ t = 7)
 
-/-- **Astra A79 sec. 3**: view `W = -xs A + y B + f C`, rim `1-2-5-3-6`, base `12`, corner `6`,
+/-- View `W = -xs A + y B + f C`, rim `1-2-5-3-6`, base `12`, corner `6`,
 up `{5,6,7}`, down `{0,1,2,3,4,8}`, orientation `+1`, `dd = det3 A B C`. -/
 theorem split12536 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t) {xs y f : ℝ}
     (hx : 0 < xs) (hy : 0 < y) (hf : 0 < f) {W : ℝ³}

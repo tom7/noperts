@@ -12,12 +12,12 @@ public import Minimality.A8
 set_option autoImplicit false
 
 /-!
-# A103e: guard `k = j > 0` (Astra A106 sec. 1-2), scalar part
+# A103e: guard `k = j > 0`, scalar part
 -/
 
 namespace Minimality.A103e
 
-/-- A106 1b/2a: `f (y + j) < (1 + j) (d + e - 1)` from the orthogonal foot and the `n2` sign. -/
+/-- `f (y + j) < (1 + j) (d + e - 1)` from the orthogonal foot and the `n2` sign. -/
 private theorem footb_103e {p K m h f d e i j y : ℝ} (hp : 0 < p) (hK : 0 < K)
     (hmh : m + h = K) (hi : 0 ≤ i) (hj : 0 < j) (hy : 0 < y) (hf : 0 < f) (hM : 0 < d + e - 1)
     (ort : m * (1 + j) = p * (i - j) + h * (y + j)) (h5b : (p + m) * f ≤ h * (d + e - 1)) :
@@ -40,7 +40,7 @@ private theorem footb_103e {p K m h f d e i j y : ℝ} (hp : 0 < p) (hK : 0 < K)
   nlinarith [this]
 
 set_option maxHeartbeats 1000000 in
-/-- A106 1b (3)-(4): `r μ' < n - 1`. -/
+/-- `r μ' < n - 1`. -/
 theorem shape_103e {p q r a b c d e f s t m h μ ν : ℝ} (hp : 0 < p) (hr1 : r < 1) (hq1 : q ≤ 1)
     (hs : 0 < s) (ht : 0 < t) (hb : 0 < b) (hc : 0 < c) (hf : 0 < f) (ha : a < 1)
     (hm : 0 < m) (hh : 0 < h) (hmh : m + h = q + r - 1) (hμ : 0 ≤ μ) (hν : 0 ≤ ν) (hr0 : 0 < r)
@@ -87,7 +87,7 @@ theorem shape_103e {p q r a b c d e f s t m h μ ν : ℝ} (hp : 0 < p) (hr1 : r
   have := lt_of_mul_lt_mul_left fin2 hp.le
   nlinarith [this]
 
-/-- A106 1b (5): monotonicity of `φ` against the A20 bound. -/
+/-- Monotonicity of `φ` against the A20 bound. -/
 private theorem mono_103e {g i j p K δ μ : ℝ} (hW : 0 < g - i ^ 2) (hi : 0 ≤ i) (hj : 0 < j) (hp : 0 < p)
     (hμ : μ * (g - i ^ 2) = j * (1 + g + 2 * i)) (hδ : 0 ≤ δ)
     (hA : p * (g + i) ≤ (1 + i) * (K - δ)) :
@@ -125,7 +125,7 @@ def p5E (g i j y p q r d e f : ℝ) : ℝ :=
     e * (-(1 - q)) + (e * r + f * (-(1 - q))) * (-j) + f * r * y
 
 set_option maxHeartbeats 1000000 in
-/-- A106 1c (6): `Z > q`. -/
+/-- `Z > q`. -/
 private theorem Zgt_103e {g i j y p q r d e f δ K : ℝ} (hi : 0 ≤ i) (hj : 0 < j)
     (hY2 : 0 < y - j ^ 2) (hp0 : 0 < p) (hp1 : p < 1) (hq1 : q ≤ 1)
     (hr1 : r < 1) (hf0 : 0 < f) (hd0 : 0 < d) (heq : e ≤ q) (hK : K = q + r - 1)
@@ -173,7 +173,7 @@ private theorem Zgt_103e {g i j y p q r d e f δ K : ℝ} (hi : 0 ≤ i) (hj : 0
   linarith
 
 set_option maxHeartbeats 1000000 in
-/-- A106 1d: `e > q`. -/
+/-- `e > q`. -/
 private theorem egt_103e {g i j y p q r d e f u0 v0 : ℝ} (hg : 0 < g) (hy : 0 < y) (hi : 0 ≤ i) (hj : 0 < j)
     (hY2 : 0 < y - j ^ 2) (hΔ : 0 < g * y - j ^ 2) (hq0 : 0 < q) (hq1 : q ≤ 1)
     (he0 : 0 < e) (hu0 : u0 * (g * y - j ^ 2) = i * y + j ^ 2) (hv0 : v0 * (g * y - j ^ 2) = j * (g + i))
@@ -219,7 +219,7 @@ private theorem egt_103e {g i j y p q r d e f u0 v0 : ℝ} (hg : 0 < g) (hy : 0 
   linarith [mul_le_mul_of_nonneg_right hdd hN0, mul_pos he0 hmet,
     mul_le_mul_of_nonneg_right hFl hY2.le, mul_nonneg (sub_nonneg.2 hqe) hY2.le]
 
-/-- A106 2a (14): `M (1 + i - N_B) <= f (M - j f)`, `M = d + e - 1`. -/
+/-- `M (1 + i - N_B) <= f (M - j f)`, `M = d + e - 1`. -/
 private theorem h14_103e {i j y d e f NB : ℝ} (hj : 0 < j) (hy : 0 < y) (hM : 0 < d + e - 1) (hf : 0 < f)
     (hfa : f * (y + j) < (1 + j) * (d + e - 1))
     (h13 : (y + j) * (1 + i - NB) ≤ (1 + j) * (f * y - j * (d + e - 1))) :
@@ -234,7 +234,7 @@ private theorem h14_103e {i j y d e f NB : ℝ} (hj : 0 < j) (hy : 0 < y) (hM : 
   have := mul_pos (by linarith : 0 < y + j) (sub_pos.2 h)
   linarith
 
-/-- A106 2b (15): `d <= 1` -/
+/-- The case `d <= 1`. -/
 private theorem nb15_103e {i j d e f NB : ℝ} (hi : 0 ≤ i) (hj : 0 < j) (hf : 0 < f) (he : 0 < e)
     (hM : 0 < d + e - 1) (hd1 : d ≤ 1) (hNB : NB = e + (1 - d) * i - f * j)
     (h14 : (d + e - 1) * (1 + i - NB) ≤ f * ((d + e - 1) - j * f)) :
@@ -248,7 +248,7 @@ private theorem nb15_103e {i j d e f NB : ℝ} (hi : 0 ≤ i) (hj : 0 < j) (hf :
     rw [hNB]; nlinarith [mul_nonneg hf.le (mul_nonneg hi (sub_nonneg.2 hd1))]
   nlinarith [h2, h3]
 
-/-- A106 2b (16): `d > 1`, `f < 1` -/
+/-- The case `d > 1`, `f < 1`. -/
 private theorem nb16_103e {i j d e f NB : ℝ} (hi : 0 ≤ i) (hf : 0 < f) (he : 0 < e)
     (hM : 0 < d + e - 1) (hd1 : 1 < d) (hf1 : f < 1) (hNB : NB = e + (1 - d) * i - f * j)
     (h14 : (d + e - 1) * (1 + i - NB) ≤ f * ((d + e - 1) - j * f)) :
@@ -261,7 +261,7 @@ private theorem nb16_103e {i j d e f NB : ℝ} (hi : 0 ≤ i) (hf : 0 < f) (he :
   have h1 : 0 ≤ NB - f * (i + x) := by nlinarith [mul_nonneg hf.le (sub_nonneg.2 hf1.le), mul_nonneg hi hf.le]
   nlinarith [mul_nonneg (sub_nonneg.2 hd1.le) h1, mul_nonneg he.le (sub_nonneg.2 hu)]
 
-/-- A106 2c, `d <= 1` half: `(1 + i)(K - δ) < q (1 - U) N_B`. -/
+/-- The `d <= 1` half: `(1 + i)(K - δ) < q (1 - U) N_B`. -/
 theorem dle1_103f {i p q r d e f U V δ NB : ℝ} (hp0 : 0 < p) (hq0 : 0 < q) (hq1 : q ≤ 1) (hr1 : r < 1)
     (hV : 0 < V) (hf0 : 0 < f) (he0 : 0 < e) (hde : 1 < d + e) (hcap : 1 - d ≤ f)
     (hqe : q < e) (hf1 : f < 1) (hU1 : U < 1) (hi : 0 ≤ i)
@@ -311,7 +311,7 @@ theorem dle1_103f {i p q r d e f U V δ NB : ℝ} (hp0 : 0 < p) (hq0 : 0 < q) (h
   have s3 : (e + f) * ((1 + i) * (q + r - 1 - δ)) < (e + f) * (q * (1 - U) * NB) := by nlinarith [s1, s2]
   exact lt_of_mul_lt_mul_left s3 (by linarith)
 
-/-- A106 2c, `d > 1` half. -/
+/-- The `d > 1` half. -/
 theorem dgt1_103f {i p q r d e f U V δ NB : ℝ} (hp0 : 0 < p) (hq0 : 0 < q) (hr1 : r < 1)
     (hV : 0 < V) (hf0 : 0 < f) (he0 : 0 < e) (hd1 : 1 < d) (hi : 0 ≤ i)
     (inc5 : d + e * U + f * V = 1)
@@ -610,7 +610,7 @@ theorem cap2_kj (c : Ctx F s t) (hΔ : 0 < Gm x 0 0 * Gm x 2 2 - Gm x 0 2 ^ 2) :
 
 /-! ### small geometric facts -/
 
-/-- `a < 1` (A106 1a) -/
+/-- `a < 1` -/
 theorem a_lt_one_103f (c : Ctx F s t) (hp1 : Yf x 3 0 < 1) :
     Yf x 4 0 < 1 := by
   obtain ⟨e1, -, -⟩ := quad_103 c

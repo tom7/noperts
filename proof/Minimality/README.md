@@ -67,9 +67,16 @@ hold general lemmas and definitions; the module table lists them.
 ## Parts and numbered statements
 
 **L1. First order suffices** (step 1 of `minimality.md`; `FirstOrder.lean`)
-* Lemma 1 — `isRupert_of_firstOrderInward`: a strictly inward first-order
-  motion `(ω, τ)` gives a passage.  Frame-free form with local certificates:
-  `isRupert_of_tiltCert` (`Tilt.lean`).
+* Lemma 1 — `eventually_innerShadow_rotCurve_subset`: following a strictly
+  inward first-order motion `(ω, τ)` for any short time gives a passage.
+  Frame-free form with local certificates: `hasInwardMotion_of_tiltCert`
+  (`Tilt.lean`).
+* `HasInwardMotion V`: at some view there is such a motion.  The criteria of
+  L2–L10 are proved in this form, `hasInwardMotion_…`; where only a passage is
+  needed there is a corollary `isRupert_…`.  An inward motion gives passages
+  arbitrarily close to the trivial position
+  (`HasInwardMotion.exists_passages_near`), so solids with at most six
+  vertices are locally Rupert (`MinimalityExtra/LocallyRupert.lean`).
 
 **L2–L5. Planar silhouettes** (step 2)
 * L2, the screen motion of a plane — `screenVel_of_depth_eq`,
@@ -87,19 +94,19 @@ hold general lemmas and definitions; the module table lists them.
   relative interior of `conv W`, then `V` is Rupert.  Crossing form
   `isRupert_of_crossing`; the waist lemma `isRupert_of_waist` (`Pyramid.lean`).
 * Cor. 5.3 — `isRupert_of_pyramid`: pyramids.
-* Cor. 5.6 — `isRupert_of_card_le_five`: at most 5 vertices.
+* Cor. 5.6 — `hasInwardMotion_of_card_le_five`: at most 5 vertices.
 * Cor. 5.7 — `isRupert_bicappedTetrahedron`: bicapped tetrahedra (T7).
 
 **L6. The seven combinatorial types of 6-vertex polyhedra**
 
 | type | faces | description | Lean |
 |---|---|---|---|
-| T1 | 2 △ + 3 □ | triangular prism | `isRupert_frustum`, `isRupert_parallelPrism`, `isRupert_translationPrism_all`, `isRupert_of_all_partners` |
+| T1 | 2 △ + 3 □ | triangular prism | `hasInwardMotion_frustum`, `hasInwardMotion_parallelPrism`, `hasInwardMotion_translationPrism_all`, `hasInwardMotion_of_all_partners` |
 | T2 | 1 ⬠ + 5 △ | pentagonal pyramid | `isRupert_of_pyramid` |
 | T3 | 2 □ + 4 △ | tetragonal antiwedge | `IsT3`, `isRupert_T3` |
 | T4 | 1 □ + 6 △ | octahedron with two adjacent faces coplanar | `IsT4`, `isRupert_T4` |
 | T5 | 1 □ + 6 △ | square pyramid with a cap on one lateral face | `IsCappedSquarePyramid`, `isRupert_cappedSquarePyramid_all` |
-| T6 | 8 △ | octahedron | `IsOctahedron`, `isRupert_octahedron` |
+| T6 | 8 △ | octahedron | `IsOctahedron`, `hasInwardMotion_octahedron` |
 | T7 | 8 △ | bicapped tetrahedron | `IsBicappedTetrahedron`, `isRupert_bicappedTetrahedron` |
 
 The coplanar-silhouette theorem covers T2, T7, most of T1 and most of T5
@@ -114,7 +121,7 @@ The coplanar-silhouette theorem covers T2, T7, most of T1 and most of T5
 * Lemma 7.4 — `exists_badDir_of_hdn` (`BadViews.lean`): horizontal double
   normals occur only on finitely many great circles of views.
 * Theorem 7.5 — `isRupert_of_genericUnimodalView`.
-* Theorem 7.7 — `isRupert_translationPrism` (`Prism.lean`).
+* Theorem 7.7 — `hasInwardMotion_translationPrism` (`Prism.lean`).
 * Cor. 7.8 (Condition A) — `isRupert_octahedron_conditionA`.
 * Theorem 7.3 with ties (`RobustUnimodal.lean`, `RobustCert.lean`): the depths
   need only be robustly unimodal (`IsRobustUnimodal`).
@@ -124,30 +131,30 @@ The coplanar-silhouette theorem covers T2, T7, most of T1 and most of T5
 **L8. Tilting off degenerate views** (step 4; `Tilt.lean`)
 * Lemma 8.0 — the tests `TiltSign` for the silhouette at the views `u₀ + εv`;
   Cor. 8.0′ — `isRupert_of_tilted_unimodal`.
-* Theorem 8.1 — `isRupert_rightPrism` (`RightPrism.lean`); with Theorem 7.7,
-  `isRupert_translationPrism_all`.
+* Theorem 8.1 — `hasInwardMotion_rightPrism` (`RightPrism.lean`); with Theorem 7.7,
+  `hasInwardMotion_translationPrism_all`.
 * Theorems 8.2–8.4 — `isRupert_cappedSquarePyramid_all`, `isRupert_T4`,
   `isRupert_T3`.
 
 **L9. Octahedra** (step 5; overview in `OctahedronAll.lean`)
-* Theorem 9.9 — `isRupert_octahedron`: every convex octahedron (T6).
-* Lemma 9.3 — `isRupert_quad_edge`; Lemma 9.4 — `isRupert_of_touching_pair`;
-  planar equators `isRupert_planar_equator`.
+* Theorem 9.9 — `hasInwardMotion_octahedron`: every convex octahedron (T6).
+* Lemma 9.3 — `hasInwardMotion_quad_edge`; Lemma 9.4 — `hasInwardMotion_of_touching_pair`;
+  planar equators `hasInwardMotion_planar_equator`.
 * The Gale diagram (`Oct9Gale.lean`): Lemma 9.6 — `facet_lt_of_dep`;
   Lemma 9.8 — `arc_lemma`.
-* Octahedra in general position — `isRupert_octahedron_generic`.
-* Two parallel opposite faces — `isRupert_octahedron_parallel`, using
-  Lemma 9.11 — `isRupert_weak_edge`, and `isRupert_of_tilted_unimodal_σ`.
+* Octahedra in general position — `hasInwardMotion_octahedron_generic`.
+* Two parallel opposite faces — `hasInwardMotion_octahedron_parallel`, using
+  Lemma 9.11 — `hasInwardMotion_weak_edge`, and `isRupert_of_tilted_unimodal_σ`.
 
 **L10. The classification step** (step 5; `SixGale.lean`, `SixClass.lean`)
-* Theorem 10.0 — `isRupert_of_card_le_six`.
+* Theorem 10.0 — `hasInwardMotion_of_card_le_six`, `isRupert_of_card_le_six`.
 * Setting (S) — `Six V`: six points in convex position, no five coplanar.
 * Facets from the affine dependencies — `isFacetTriangle_of_gale`, `isFacet_quad_of_gale`,
   `affineIndependent_of_gale`.
 * Lemma 10.1 — `exists_split_of_no_partner`.
-* Prop. 10.2 — `isRupert_of_all_partners`.
-* Lemma 10.3 — `isRupert_split_coplanar`.
-* Theorem 10.4 — `NF.isRupert`.
+* Prop. 10.2 — `hasInwardMotion_of_all_partners`.
+* Lemma 10.3 — `hasInwardMotion_split_coplanar`.
+* Theorem 10.4 — `NF.hasInwardMotion`.
 
 **L11. Seven points with a face of five or six** (`FaceChain.lean`,
 `FaceFive.lean`; Theorem A)
@@ -200,15 +207,15 @@ and others) are not listed row by row.
 | module | part | key statements |
 |---|---|---|
 | `Basic` | setting | `IsInwardAt`, `IsDoubleNormalDir`, `screenVel`, `isRupert_iff_shadows` |
-| `FirstOrder` | L1 | `eventually_forall_mem_interior`, `eventually_innerShadow_subset`, `isRupert_of_firstOrderInward` |
+| `FirstOrder` | L1 | `eventually_forall_mem_interior`, `eventually_innerShadow_subset`, `HasInwardMotion`, `HasInwardMotion.exists_passages_near`, `HasInwardMotion.isRupert` |
 | `DoubleNormal` | L3, L4 | `exists_admissible_inward_field`, `isDoubleNormalDir_convexHull_cases`, `isDoubleNormalDir_proj_iff'` |
 | `Coplanar` | L2, L5 | `exists_motion_of_admissible`, `admissibleViews`, `exists_firstOrderInward_of_plane` |
 | `Pyramid` | waist lemma | `isRupert_of_waist` |
 | `Planes` | plane utilities | `exists_plane_of_coplanar`, `det4`, `sum_smul_mem_interior_convexHull` |
 | `Crossing` | Theorem 5, Cor. 5.3, 5.4 | `isRupert_of_crossing`, `isRupert_of_admissibleViews_nonempty`, `isRupert_of_pyramid` |
-| `FewVertices` | Cor. 5.6 | `isRupert_of_card_le_five` |
-| `BicappedTetrahedron` | Cor. 5.7 | `isRupert_bicap_normalForm`, `isRupert_bicappedTetrahedron` |
-| `SixVertices` | L6, coplanar cases | `isRupert_frustum`, `isRupert_parallelPrism`, `isRupert_cappedSquarePyramid` |
+| `FewVertices` | Cor. 5.6 | `hasInwardMotion_of_card_le_five` |
+| `BicappedTetrahedron` | Cor. 5.7 | `hasInwardMotion_bicap_normalForm`, `isRupert_bicappedTetrahedron` |
+| `SixVertices` | L6, coplanar cases | `hasInwardMotion_frustum`, `hasInwardMotion_parallelPrism`, `isRupert_cappedSquarePyramid` |
 | `CycSeq` | Theorem 7.3, Steps 1–4 | `forces_parallel` |
 | `Polygon` | corner API | `IsCcwPolygon`, `normalConeAt`, `normalCone_decomp` |
 | `Thm73` | Theorem 7.3, glue and Step 5 | `IsCyclicUnimodal`, `HasHorizontalDoubleNormal`, `IsCyclicUnimodal.noZig`, `IsCcwPolygon.hdn_of_parallel` |
@@ -216,24 +223,24 @@ and others) are not listed row by row.
 | `Perturb` | genericity | `IsCcwPolygon.mem_interior_iff`, `eventually_isCcwPolygon`, `exists_rotation_near_avoiding` |
 | `Unimodal` | Lemma 7.1, Theorems 7.3, 7.5 | `exists_forces_of_not_firstOrderInward`, `isRupert_of_genericUnimodalView` |
 | `Octahedron` | Cor. 7.8 | `IsOctahedron`, `isRupert_octahedron_conditionA` |
-| `Prism` | Theorem 7.7 | `isRupert_translationPrism` |
+| `Prism` | Theorem 7.7 | `hasInwardMotion_translationPrism` |
 | `Tilt` | Lemma 8.0, Cor. 8.0′ | `isRupert_of_tiltCert`, `isRupert_of_tilted_unimodal` |
-| `RightPrism` | Theorem 8.1 | `isRupert_rightPrism_gen`, `Type10RightPrism`, `isRupert_rightPrism`, `isRupert_translationPrism_all` |
+| `RightPrism` | Theorem 8.1 | `isRupert_rightPrism_gen`, `Type10RightPrism`, `hasInwardMotion_rightPrism`, `hasInwardMotion_translationPrism_all` |
 | `L8Shapes` | Theorem 8.2, tools | `cmb`, `det3_cmb`, `NWS4`, `isRupert_cappedSquarePyramid_all` |
 | `L8T4` | Theorem 8.3 | `IsT4`, `isRupert_T4` |
 | `L8T3` | Theorem 8.4 | `IsT3`, `isRupert_T3` |
 | `OctaTools` | L9 tools | `det3_expand`, `axis_edge_pos`, `IsOctahedron.perm₁₂` |
-| `Oct9Axis` | L9, axis views | `isRupert_planar_equator`, `isRupert_of_touching_pair` |
+| `Oct9Axis` | L9, axis views | `hasInwardMotion_planar_equator`, `hasInwardMotion_of_touching_pair` |
 | `Oct9Data` | L9, facets | `FacetFn`, `OctFacets` |
-| `Oct9Quad` | Lemma 9.3 | `isRupert_quad_edge` |
-| `Oct9Gale` | Gale diagram, general position | `IsDep`, `galeD`, `not_bad_of_dep`, `facet_lt_of_dep`, `GaleData`, `arc_lemma`, `isRupert_octahedron_generic` |
-| `Oct9Weak` | Lemma 9.11 | `isRupert_of_tilted_unimodal_σ`, `isRupert_weak_edge` |
-| `Oct9Par` | parallel faces | `isRupert_octahedron_parallel` |
-| `OctahedronAll` | Theorem 9.9 | `isRupert_octahedron` |
+| `Oct9Quad` | Lemma 9.3 | `hasInwardMotion_quad_edge` |
+| `Oct9Gale` | Gale diagram, general position | `IsDep`, `galeD`, `not_bad_of_dep`, `facet_lt_of_dep`, `GaleData`, `arc_lemma`, `hasInwardMotion_octahedron_generic` |
+| `Oct9Weak` | Lemma 9.11 | `isRupert_of_tilted_unimodal_σ`, `hasInwardMotion_weak_edge` |
+| `Oct9Par` | parallel faces | `hasInwardMotion_octahedron_parallel` |
+| `OctahedronAll` | Theorem 9.9 | `hasInwardMotion_octahedron` |
 | `Planar` | flat sets | `isRupert_of_coplanar_of_not_collinear`, `not_isRupert_of_collinear`, `isRupert_empty` |
 | `Witnesses` | non-vacuity | `witness_*`, `affineIndependent_of_det3` |
-| `SixGale` | Gale facts, Lemma 10.1, Prop. 10.2 | `IsDepOn`, `Six`, `GaleFrame`, `isFacetTriangle_of_gale`, `exists_split_of_no_partner`, `isRupert_of_all_partners` |
-| `SixClass` | Lemma 10.3, Theorems 10.4, 10.0 | `NF`, `NF.isRupert`, `isRupert_split_coplanar`, `isRupert_of_card_le_six` |
+| `SixGale` | Gale facts, Lemma 10.1, Prop. 10.2 | `IsDepOn`, `Six`, `GaleFrame`, `isFacetTriangle_of_gale`, `exists_split_of_no_partner`, `hasInwardMotion_of_all_partners` |
+| `SixClass` | Lemma 10.3, Theorems 10.4, 10.0 | `NF`, `NF.hasInwardMotion`, `hasInwardMotion_split_coplanar`, `isRupert_of_card_le_six` |
 | `FaceChain` | L11, the lower chain | `mem_convexHull_of_between`, `ConvPos`, `cross2_pos_of_consecutive'`, `exists_lowerChain'` |
 | `FaceFive` | L11, Theorem A | `isRupert_edgeOn_dir`, `isRupert_cycle_edgeOn`, `isRupert_caseI`, `isRupert_caseII`, `isRupert_of_card_seven_of_facet` |
 | `EdgeView` | L12: unimodality from a unique local extremum, tilt tests in oblique coordinates | `isCyclicUnimodal_of_localMin_unique`, `oblPt`, `tiltSign_obl`, `TiltOK` |

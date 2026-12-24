@@ -17,7 +17,7 @@ open Minimality.A65 Minimality.A66 Minimality.A70 Minimality.A80 Minimality.A81
 
 variable {x : Fin 7 → ℝ³}
 
-/-- W > 0 forces `a < 1` and `a < p` (Astra A81 sec. 1b), given `p < 1`, `K8 <= 0`, `d + f >= 1`, `p + r > 1`. -/
+/-- W > 0 forces `a < 1` and `a < p`, given `p < 1`, `K8 <= 0`, `d + f >= 1`, `p + r > 1`. -/
 theorem pureW {s t a d c f p r : ℝ} (hs : 0 < s) (ht : 0 < t) (hs1 : s < 1)
     (hp : p = 1 + s * (a - 1) + t * (d - 1)) (hr : r = s * c + t * f)
     (p0 : 0 < p) (c0 : 0 < c) (f0 : 0 < f) (hdf : 1 ≤ d + f) (hpr : 1 < p + r) (hr1 : r ≤ 1)

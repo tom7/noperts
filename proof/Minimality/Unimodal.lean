@@ -25,12 +25,12 @@ coordinate 2).
   forces in the normal cones of a strictly convex counterclockwise polygon,
   balanced as in (E1)–(E3), with cyclically unimodal distinct depths, force a
   horizontal double normal of the silhouette cycle.
-* `exists_firstOrderInward_of_unimodal`, `isRupert_of_unimodalView` (Theorem
+* `exists_firstOrderInward_of_unimodal`, `hasInwardMotion_of_unimodalView` (Theorem
   7.3 at an explicit view): a generic unimodal silhouette without horizontal
   double normal gives a passage.
-* `exists_badPlanes` (Lemma 7.4) and `isRupert_of_genericUnimodalView`
+* `exists_badPlanes` (Lemma 7.4) and `hasInwardMotion_of_genericUnimodalView`
   (Theorem 7.5): a generic unimodal view suffices.  The robust forms
-  `isRupert_of_eventually_unimodal` and `isRupert_of_open_unimodal` allow
+  `hasInwardMotion_of_eventually_unimodal` and `hasInwardMotion_of_open_unimodal` allow
   depth ties at the given view.
 * Theorem 7.7 and Corollary 7.8 are in `Prism.lean` and `Octahedron.lean`.
 
@@ -417,7 +417,8 @@ theorem exists_firstOrderInward_of_unimodal (V : Finset ℝ³) {k : ℕ} [NeZero
   · rw [← hred (fun v => cross2 (proj_xy v) (f v)) (fun v h => by simp [h, cross2])]; exact hE3
 
 /-- **Theorem 7.3, Rupert form, at the view of a rotation `R`.** -/
-theorem isRupert_of_unimodalView (V : Finset ℝ³) (R : Matrix (Fin 3) (Fin 3) ℝ) (hR : R ∈ SO3)
+theorem hasInwardMotion_of_unimodalView (V : Finset ℝ³) (R : Matrix (Fin 3) (Fin 3) ℝ)
+    (hR : R ∈ SO3)
     {k : ℕ} [NeZero k] (x : ZMod k → ℝ³) (hxV : ∀ i, x i ∈ V)
     (hp : IsCcwPolygon (fun i => proj_xy (R.toEuclideanLin (x i))))
     (hin : ∀ v ∈ V, (∀ i, v ≠ x i) → proj_xy (R.toEuclideanLin v) ∈
@@ -425,7 +426,7 @@ theorem isRupert_of_unimodalView (V : Finset ℝ³) (R : Matrix (Fin 3) (Fin 3) 
     (hz : IsCyclicUnimodal (fun i => (R.toEuclideanLin (x i)) 2))
     (hnd : ¬ HasHorizontalDoubleNormal (fun i => proj_xy (R.toEuclideanLin (x i)))
       (fun i => (R.toEuclideanLin (x i)) 2)) :
-    IsRupert V := by
+    HasInwardMotion V := by
   classical
   obtain ⟨ω, τ, h⟩ := exists_firstOrderInward_of_unimodal (V.image R.toEuclideanLin)
     (fun i => R.toEuclideanLin (x i)) (fun i => mem_image_of_mem _ (hxV i)) hp
@@ -434,13 +435,25 @@ theorem isRupert_of_unimodalView (V : Finset ℝ³) (R : Matrix (Fin 3) (Fin 3) 
       obtain ⟨v, hv, rfl⟩ := mem_image.mp hw
       exact hin v hv fun i h => hc i (by rw [h]))
     hz hnd
-  exact isRupert_of_firstOrderInward_image V R hR ω τ h
+  exact hasInwardMotion_of_firstOrderInward_image V R hR ω τ h
+
+/-- `hasInwardMotion_of_unimodalView`, as a passage. -/
+theorem isRupert_of_unimodalView (V : Finset ℝ³) (R : Matrix (Fin 3) (Fin 3) ℝ) (hR : R ∈ SO3)
+    {k : ℕ} [NeZero k] (x : ZMod k → ℝ³) (hxV : ∀ i, x i ∈ V)
+    (hp : IsCcwPolygon (fun i => proj_xy (R.toEuclideanLin (x i))))
+    (hin : ∀ v ∈ V, (∀ i, v ≠ x i) → proj_xy (R.toEuclideanLin v) ∈
+      interior (convexHull ℝ (Set.range fun i => proj_xy (R.toEuclideanLin (x i)))))
+    (hz : IsCyclicUnimodal (fun i => (R.toEuclideanLin (x i)) 2))
+    (hnd : ¬ HasHorizontalDoubleNormal (fun i => proj_xy (R.toEuclideanLin (x i)))
+      (fun i => (R.toEuclideanLin (x i)) 2)) :
+    IsRupert V :=
+  (hasInwardMotion_of_unimodalView V R hR x hxV hp hin hz hnd).isRupert
 
 /-- **Theorem 7.5, robust form.**  If every view near `R₀` (rotation or not)
 that avoids the great circles of a finite set `Λ₀` has the silhouette `x` with
 the other points inside and a unimodal silhouette, then `V` is Rupert.  (Used
 for Theorem 7.7 and Corollary 7.8, where `Λ₀` breaks depth ties.) -/
-theorem isRupert_of_eventually_unimodal (V : Finset ℝ³) {R₀ : Matrix (Fin 3) (Fin 3) ℝ}
+theorem hasInwardMotion_of_eventually_unimodal (V : Finset ℝ³) {R₀ : Matrix (Fin 3) (Fin 3) ℝ}
     (hR₀ : R₀ ∈ SO3) (Λ₀ : Finset ℝ³) (hΛ₀ : ∀ l ∈ Λ₀, l ≠ 0) {k : ℕ} [NeZero k]
     (x : ZMod k → ℝ³) (hxV : ∀ i, x i ∈ V)
     (h : ∀ᶠ R in 𝓝 R₀, (∀ l ∈ Λ₀, (R.toEuclideanLin l) 2 ≠ 0) →
@@ -448,7 +461,7 @@ theorem isRupert_of_eventually_unimodal (V : Finset ℝ³) {R₀ : Matrix (Fin 3
       (∀ v ∈ V, (∀ i, v ≠ x i) → proj_xy (R.toEuclideanLin v) ∈
         interior (convexHull ℝ (Set.range fun i => proj_xy (R.toEuclideanLin (x i))))) ∧
       IsCyclicUnimodal (fun i => (R.toEuclideanLin (x i)) 2)) :
-    IsRupert V := by
+    HasInwardMotion V := by
   classical
   obtain ⟨R, hRU, hR, hRΛ⟩ := exists_rotation_near_avoiding hR₀ (Λ₀ ∪ badDirs V)
     (fun l hl => by
@@ -456,7 +469,7 @@ theorem isRupert_of_eventually_unimodal (V : Finset ℝ³) {R₀ : Matrix (Fin 3
       · exact hΛ₀ l hl
       · exact ne_zero_of_mem_badDirs hl) h
   obtain ⟨hp, hin, hz⟩ := hRU fun l hl => hRΛ l (mem_union_left _ hl)
-  refine isRupert_of_unimodalView V R hR x hxV hp hin hz fun hdn => ?_
+  refine hasInwardMotion_of_unimodalView V R hR x hxV hp hin hz fun hdn => ?_
   obtain ⟨l, hl, hl0⟩ := exists_badDir_of_hdn V R hR x hxV hdn
   exact hRΛ l (mem_union_right _ hl) hl0
 
@@ -474,13 +487,13 @@ private theorem continuous_depth_toEuclideanLin (v : ℝ³) :
 /-- **Theorem 7.5 (unimodal view criterion).**  A generic view (strictly
 convex silhouette `x`, all other points inside, distinct corner depths) with a
 unimodal silhouette makes `V` Rupert. -/
-theorem isRupert_of_genericUnimodalView (V : Finset ℝ³) (R : Matrix (Fin 3) (Fin 3) ℝ)
+theorem hasInwardMotion_of_genericUnimodalView (V : Finset ℝ³) (R : Matrix (Fin 3) (Fin 3) ℝ)
     (hR : R ∈ SO3) {k : ℕ} [NeZero k] (x : ZMod k → ℝ³) (hxV : ∀ i, x i ∈ V)
     (hp : IsCcwPolygon (fun i => proj_xy (R.toEuclideanLin (x i))))
     (hin : ∀ v ∈ V, (∀ i, v ≠ x i) → proj_xy (R.toEuclideanLin v) ∈
       interior (convexHull ℝ (Set.range fun i => proj_xy (R.toEuclideanLin (x i)))))
     (hz : IsCyclicUnimodal (fun i => (R.toEuclideanLin (x i)) 2)) :
-    IsRupert V := by
+    HasInwardMotion V := by
   classical
   let P : Matrix (Fin 3) (Fin 3) ℝ → ZMod k → ℝ² := fun R' i => proj_xy (R'.toEuclideanLin (x i))
   let Z : Matrix (Fin 3) (Fin 3) ℝ → ZMod k → ℝ := fun R' i => (R'.toEuclideanLin (x i)) 2
@@ -490,7 +503,7 @@ theorem isRupert_of_genericUnimodalView (V : Finset ℝ³) (R : Matrix (Fin 3) (
     (continuous_depth_toEuclideanLin (x i)).continuousAt
   have hp' : IsCcwPolygon (P R) := hp
   have hz' : IsCyclicUnimodal (Z R) := hz
-  refine isRupert_of_eventually_unimodal V hR ∅ (by simp) x hxV ?_
+  refine hasInwardMotion_of_eventually_unimodal V hR ∅ (by simp) x hxV ?_
   have hin' : ∀ᶠ R' in 𝓝 R, ∀ v ∈ V, (∀ i, v ≠ x i) → proj_xy (R'.toEuclideanLin v) ∈
       interior (convexHull ℝ (Set.range (P R'))) := by
     refine (eventually_all_finset V).2 fun v hv => ?_
@@ -505,12 +518,22 @@ theorem isRupert_of_genericUnimodalView (V : Finset ℝ³) (R : Matrix (Fin 3) (
     with R' h1 h2 h3
   exact fun _ => ⟨h1, h2, h3⟩
 
+/-- `hasInwardMotion_of_genericUnimodalView`, as a passage. -/
+theorem isRupert_of_genericUnimodalView (V : Finset ℝ³) (R : Matrix (Fin 3) (Fin 3) ℝ)
+    (hR : R ∈ SO3) {k : ℕ} [NeZero k] (x : ZMod k → ℝ³) (hxV : ∀ i, x i ∈ V)
+    (hp : IsCcwPolygon (fun i => proj_xy (R.toEuclideanLin (x i))))
+    (hin : ∀ v ∈ V, (∀ i, v ≠ x i) → proj_xy (R.toEuclideanLin v) ∈
+      interior (convexHull ℝ (Set.range fun i => proj_xy (R.toEuclideanLin (x i)))))
+    (hz : IsCyclicUnimodal (fun i => (R.toEuclideanLin (x i)) 2)) :
+    IsRupert V :=
+  (hasInwardMotion_of_genericUnimodalView V R hR x hxV hp hin hz).isRupert
+
 /-- **Theorem 7.5, open-condition form.**  At the view of `R₀` the cycle `x`
 (distinct points of `V`) is a strictly convex counterclockwise silhouette, every
 other point of `V` is strictly left of every edge, and the corner depths satisfy
 an open condition `Q` which forces cyclic unimodality once the depths are
 distinct.  Then `V` is Rupert.  (Ties in depth at `R₀` are allowed.) -/
-theorem isRupert_of_open_unimodal (V : Finset ℝ³) {R₀ : Matrix (Fin 3) (Fin 3) ℝ}
+theorem hasInwardMotion_of_open_unimodal (V : Finset ℝ³) {R₀ : Matrix (Fin 3) (Fin 3) ℝ}
     (hR₀ : R₀ ∈ SO3) {k : ℕ} [NeZero k] (x : ZMod k → ℝ³) (hxV : ∀ i, x i ∈ V)
     (hxinj : Function.Injective x)
     (hp : IsCcwPolygon (fun i => proj_xy (R₀.toEuclideanLin (x i))))
@@ -519,7 +542,7 @@ theorem isRupert_of_open_unimodal (V : Finset ℝ³) {R₀ : Matrix (Fin 3) (Fin
         (proj_xy (R₀.toEuclideanLin v) - proj_xy (R₀.toEuclideanLin (x i))))
     (Q : (ZMod k → ℝ) → Prop) (hQo : IsOpen {z | Q z})
     (hQ : Q fun i => (R₀.toEuclideanLin (x i)) 2)
-    (hQu : ∀ z, Function.Injective z → Q z → IsCyclicUnimodal z) : IsRupert V := by
+    (hQu : ∀ z, Function.Injective z → Q z → IsCyclicUnimodal z) : HasInwardMotion V := by
   classical
   let P : Matrix (Fin 3) (Fin 3) ℝ → ZMod k → ℝ² := fun R' i => proj_xy (R'.toEuclideanLin (x i))
   let Z : Matrix (Fin 3) (Fin 3) ℝ → ZMod k → ℝ := fun R' i => (R'.toEuclideanLin (x i)) 2
@@ -533,7 +556,7 @@ theorem isRupert_of_open_unimodal (V : Finset ℝ³) {R₀ : Matrix (Fin 3) (Fin
     intro l hl
     obtain ⟨q, hq, rfl⟩ := mem_image.mp hl
     exact sub_ne_zero.mpr (hxinj.ne (mem_filter.mp hq).2)
-  refine isRupert_of_eventually_unimodal V hR₀ Λ₀ hΛ x hxV ?_
+  refine hasInwardMotion_of_eventually_unimodal V hR₀ Λ₀ hΛ x hxV ?_
   have hin' : ∀ᶠ R' in 𝓝 R₀, ∀ v ∈ V, (∀ i, v ≠ x i) →
       ∀ i, 0 < cross2 (P R' (i + 1) - P R' i) (proj_xy (R'.toEuclideanLin v) - P R' i) := by
     refine (eventually_all_finset V).2 fun v hv => ?_
@@ -552,6 +575,19 @@ theorem isRupert_of_open_unimodal (V : Finset ℝ³) {R₀ : Matrix (Fin 3) (Fin
     rw [map_sub, PiLp.sub_apply]
     exact sub_eq_zero.mpr hij
   exact ⟨h1, fun v hv hvx => h1.mem_interior_of_left (h2 v hv hvx), hQu _ hinj h3⟩
+
+/-- `hasInwardMotion_of_open_unimodal`, as a passage. -/
+theorem isRupert_of_open_unimodal (V : Finset ℝ³) {R₀ : Matrix (Fin 3) (Fin 3) ℝ}
+    (hR₀ : R₀ ∈ SO3) {k : ℕ} [NeZero k] (x : ZMod k → ℝ³) (hxV : ∀ i, x i ∈ V)
+    (hxinj : Function.Injective x)
+    (hp : IsCcwPolygon (fun i => proj_xy (R₀.toEuclideanLin (x i))))
+    (hin : ∀ v ∈ V, (∀ i, v ≠ x i) → ∀ i,
+      0 < cross2 (proj_xy (R₀.toEuclideanLin (x (i + 1))) - proj_xy (R₀.toEuclideanLin (x i)))
+        (proj_xy (R₀.toEuclideanLin v) - proj_xy (R₀.toEuclideanLin (x i))))
+    (Q : (ZMod k → ℝ) → Prop) (hQo : IsOpen {z | Q z})
+    (hQ : Q fun i => (R₀.toEuclideanLin (x i)) 2)
+    (hQu : ∀ z, Function.Injective z → Q z → IsCyclicUnimodal z) : IsRupert V :=
+  (hasInwardMotion_of_open_unimodal V hR₀ x hxV hxinj hp hin Q hQo hQ hQu).isRupert
 
 end Minimality
 

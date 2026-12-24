@@ -7,7 +7,7 @@ public import Minimality.A95
 set_option autoImplicit false
 
 /-!
-# A97: guard leaf -- tau > 0 and B5 > 0 closures (Astra A95 sec. 1-3)  -- SKELETON + fill
+# A97: guard leaf -- tau > 0 and B5 > 0 closures
 -/
 
 namespace Minimality.A97
@@ -22,7 +22,7 @@ open Minimality.A59 Minimality.A46 Minimality.A88 Minimality.A65 Minimality.A95 
 
 variable {x : Fin 7 → ℝ³}
 
-/-! ### (0) T facet signs without s < 1 (A95 sec. 1a (2)) and the copied A65 closers with `n8(T) > 0` -/
+/-! ### (0) T facet signs without s < 1 and the copied A65 closers with `n8(T) > 0` -/
 
 private theorem T_signs0 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (ht1 : t < 1) :
@@ -457,7 +457,7 @@ private theorem tau_n8_nonpos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRe
     · exact A65.ll3 T_z26 z62.symm (tie_E F)
     · exact ll_of_lt d63
 
-/-! ### (2) A93 transfer `K <= 0` and the simultaneous tie -/
+/-! ### (2) the transfer `K <= 0` and the simultaneous tie -/
 
 theorem ll_total97 (b d : ℝ³) {v w : Fin 7} (hne : x v ≠ x w) :
     LL x b d (x w - x v) v w ∨ LL x b d (x w - x v) w v := by
@@ -500,7 +500,7 @@ private theorem prsK_ok :
     pairsRU 5 [(0, 4), (0, 1), (4, 3), (3, 2), (1, 2)] = true ∧
     pairsRU 5 [(0, 4), (0, 1), (4, 3), (3, 2), (2, 1)] = true := by decide +kernel
 
-/-- A93 transfer (sec. 1b): `K = D5.S <= 0` where `D5 = x5 - x3`, `S = x2 - x0`, given `k >= j`. -/
+/-- Transfer inequality: `K = D5.S <= 0` where `D5 = x5 - x3`, `S = x2 - x0`, given `k >= j`. -/
 theorem K_nonpos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1)
     (hA : ¬ ⟪x 2, A20.a20View F⟫ < ⟪x 0, A20.a20View F⟫) (hJ : J8 F < 0)
@@ -770,7 +770,7 @@ private theorem n3B_neg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDoma
   linarith only [mul_pos hτ hA, mul_nonneg hβ.le h, mul_nonneg hγ.le hC, key, hτ, hA, hβ, h, hγ,
     hC]
 
-/-- facet-3 sign `U < V` in the `R = 0` case (A95 sec. 1b (4)). -/
+/-- facet-3 sign `U < V` in the `R = 0` case. -/
 private theorem UV_R0 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (ht1 : t < 1)
     (hτ : 0 < tau x) (h5 : ⟪x 5, Tv x⟫ = ⟪x 2, Tv x⟫) (hLE : 0 < ⟪x 6 - x 2, x 3 - x 0⟫)

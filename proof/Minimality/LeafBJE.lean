@@ -22,14 +22,14 @@ open Minimality.H24K.SAT (OB1)
 
 variable {x : Fin 7 → ℝ³}
 
-/-! ### scalars (Astra A135 sec. 1a): `E = B.N`, `D = C.N`, `D' = B.M`, `E' = C.M`, `N = x5 - x0`, `M = x4 - x0` -/
+/-! ### scalars: `E = B.N`, `D = C.N`, `D' = B.M`, `E' = C.M`, `N = x5 - x0`, `M = x4 - x0` -/
 
 noncomputable def EE (x : Fin 7 → ℝ³) : ℝ := ⟪x 2 - x 1, x 5 - x 0⟫
 noncomputable def DD (x : Fin 7 → ℝ³) : ℝ := ⟪x 6 - x 1, x 5 - x 0⟫
 noncomputable def DP (x : Fin 7 → ℝ³) : ℝ := ⟪x 2 - x 1, x 4 - x 0⟫
 noncomputable def EP (x : Fin 7 → ℝ³) : ℝ := ⟪x 6 - x 1, x 4 - x 0⟫
 
-/-- the inputs of (6) that come from other Parts: `E > 0`, `D < E` (`nu_pos`), `D' > 0`, `D' < E'`. -/
+/-- the inputs of the cut that come from other Parts: `E > 0`, `D < E` (`nu_pos`), `D' > 0`, `D' < E'`. -/
 def SixIn (x : Fin 7 → ℝ³) : Prop := 0 < EE x ∧ DD x < EE x ∧ 0 < DP x ∧ DP x < EP x
 
 /-! ### rims -/
@@ -45,9 +45,9 @@ end facets
 
 /-! ### the two rims -/
 
-/-! ### cut (6) -/
+/-! ### the cut -/
 
-/-! ### (10) -/
+/-! ### the cut inequality -/
 
 /-! ### reduction of Part 10 -/
 

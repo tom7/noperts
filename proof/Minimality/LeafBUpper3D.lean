@@ -24,7 +24,7 @@ theorem uv_le_one {U V a1 k1 a2 k2 : ℝ} (ha1 : 0 ≤ a1) (hk1 : 0 ≤ k1) (ha2
   refine ⟨?_, key.2⟩
   rw [hU]; nlinarith [mul_le_mul_of_nonneg_left key.2 hk1]
 
-/-- A138 (18a): `d u <= w1 (f - β)` from the Gram data (cap5v, cap4v, (10), uX = i + k v, vY = j + k u). -/
+/-- `d u <= w1 (f - β)` from the Gram data (cap5v, cap4v, uX = i + k v, vY = j + k u). -/
 private theorem step18a {u v X Y k i j g e f β d C5 w w1 ba c : ℝ} (hX : 0 < X) (hY : 0 < Y) (hg : 0 < g)
     (hk : 0 ≤ k) (hi : 0 ≤ i) (hj : 0 ≤ j) (hu : 0 ≤ u) (hv : 0 ≤ v)
     (hie : i = u * X - v * k) (hje : j = v * Y - u * k)
@@ -73,7 +73,7 @@ private theorem step18a {u v X Y k i j g e f β d C5 w w1 ba c : ℝ} (hX : 0 < 
     linarith
   exact le_of_mul_le_mul_right h6 (by linarith)
 
-/-- A138 (17): `θ > h/(p + δ h)` with δ = 1 - p, in cleared form. -/
+/-- `θ > h/(p + δ h)` with δ = 1 - p, in cleared form. -/
 private theorem step17 {p a b c h m q r n θ : ℝ} (hp : 0 < p) (hp1 : p < 1) (ha0 : 0 ≤ a) (hap : a < p)
     (hh0 : 0 < h) (hh1 : h < 1) (hm : 0 < m) (hr : r ≤ 1)
     (hn : n = p + (m + h)) (hq : q + r - 1 = m + h) (hn1 : h < p * (n - 1))
@@ -132,7 +132,7 @@ private theorem step17 {p a b c h m q r n θ : ℝ} (hp : 0 < p) (hp1 : p < 1) (
     linarith
   exact lt_of_mul_lt_mul_left hgoal hm.le
 
-/-- bookkeeping identities and the two inequalities (I), (II) of A138 3a, giving `p d g0 <= (r-h) ν + (h-l) J`. -/
+/-- bookkeeping identities and the two inequalities (I), (II), giving `p d g0 <= (r-h) ν + (h-l) J`. -/
 theorem step18b_pre {x y H0 u v g0 p w K n h q r σ β d f l ν J X Y k i j g μ A1 A5 E D F0 : ℝ}
     (hH0 : 0 < H0) (hp : 0 < p) (hσ : 0 ≤ σ) (hμw : μ ≤ w)
     (hy : y = 1 - x) (hX : X = x ^ 2 + H0) (hY : Y = y ^ 2 + H0) (hk : k = x * y - H0)
@@ -196,7 +196,7 @@ theorem T1_gt {p h n w1 : ℝ} (hp : 0 < p) (hh : 0 ≤ h) (hpw : p * w1 ≤ 1)
   have := lt_of_mul_lt_mul_left this hp.le
   linarith
 
-/-- A138 3a min-max of the two affine bounds. -/
+/-- Min-max of the two affine bounds. -/
 private theorem minmax {y β T1 h p r w1 : ℝ} (hp : 0 < p) (hp1 : p < 1) (hh : 0 < h) (hh1 : h < 1)
     (hT1 : 1 < T1) (hβ : 0 ≤ β) (hr0 : 0 < r) (hr1 : r ≤ 1) (hpw : 1 < p * (1 + w1))
     (F1 : T1 * y ≤ p * h * (1 - (1 + w1) * β) + β * r * T1)
@@ -245,7 +245,7 @@ private theorem minmax {y β T1 h p r w1 : ℝ} (hp : 0 < p) (hp1 : p < 1) (hh :
     · push Not at hy0
       linarith only [hy, mul_lt_mul_of_pos_left (by linarith : p + (1 - p) * h < T1) hy0]
 
-/-- The two affine bounds F1, F2 of A138 3a (cleared by T1). -/
+/-- The two affine bounds F1, F2 (cleared by T1). -/
 theorem affine_bounds {p h n w1 T1 f σ d β v u r lam y : ℝ} (hp : 0 < p) (hp1 : p < 1) (hh : 0 < h) (hhp : h < p)
     (hT1d : T1 = n - h * w1) (hT1 : 1 < T1) (hd : d = 1 - β) (hv : 0 ≤ v)
     (hσ : 0 ≤ σ) (hd0 : 0 ≤ d)
@@ -271,7 +271,7 @@ theorem affine_bounds {p h n w1 T1 f σ d β v u r lam y : ℝ} (hp : 0 < p) (hp
     have hh2 : T1 * (p * lam * d * v) = h * (d * v) := by linear_combination (d * v) * hlam
     nlinarith
 
-/-- A138 3a endgame: `R5 + d β g0 / ν < θ` for `d <= 1`. -/
+/-- Endgame: `R5 + d β g0 / ν < θ` for `d <= 1`. -/
 private theorem endgame {p h n K w1 T1 f σ d β v u r g0 ν θ : ℝ} (hp : 0 < p) (hp1 : p < 1) (hh : 0 < h) (hhp2 : h < p ^ 2)
     (hn : n = p + K) (hKw : K ≤ p * w1) (hpw1 : p * w1 ≤ 1) (hn1 : h < p * (n - 1))
     (hT1d : T1 = n - h * w1) (hd : d = 1 - β) (hβ : 0 ≤ β) (hd0 : 0 ≤ d) (hv : 0 ≤ v)
@@ -319,9 +319,9 @@ private theorem endgame {p h n K w1 T1 f σ d β v u r g0 ν θ : ℝ} (hp : 0 <
   exact lt_of_mul_lt_mul_left this hp.le
 
 
-/-! ### (18b) in general metric: scaling to `|B-C|^2 = 1` -/
+/-! ### General metric: scaling to `|B-C|^2 = 1` -/
 
-/-- `p d g0 <= r ν` (A138 (18)) for an unnormalized Gram data, via `step18b_pre` and `hl_le` at the scaled data. -/
+/-- `p d g0 <= r ν` for an unnormalized Gram data, via `step18b_pre` and `hl_le` at the scaled data. -/
 theorem h18b_S {X Y k i j g u v g0 e f d p w r h l σ ν E D F0 q n K C5 J : ℝ}
     (hH0 : 0 < X * Y - k ^ 2) (hS : 0 < X + Y + 2 * k)
     (hi : i = u * X - v * k) (hj : j = v * Y - u * k) (hg : g = g0 + u * i + v * j)
@@ -396,7 +396,7 @@ theorem h18b_S {X Y k i j g u v g0 e f d p w r h l σ ν E D F0 q n K C5 J : ℝ
 
 /-! ### pure scalar form for `d <= 1` -/
 
-/-- shape facts (11) of A138 2a for `d <= 1` (`W = αf - βc > 0`). -/
+/-- shape facts for `d <= 1` (`W = αf - βc > 0`). -/
 theorem shape_le1 {p K m h a b c d f r s t : ℝ} (hp : 0 < p) (hp1 : p < 1) (hm : 0 < m) (hh0 : 0 < h)
     (hs : 0 < s) (ht : 0 < t) (hα : 1 - a ≤ b) (hα0 : 0 < 1 - a) (hr1 : r ≤ 1)
     (hnb' : (p + K) * b ≤ m * (b + c - (1 - a))) (hmhK : m + h = K)
@@ -420,7 +420,7 @@ theorem shape_le1 {p K m h a b c d f r s t : ℝ} (hp : 0 < p) (hp1 : p < 1) (hm
   refine ⟨hαr, h11, hδ, ?_⟩
   nlinarith [mul_le_mul_of_nonneg_left hr1 hm.le]
 
-/-- `f < e` and `(p+m) f <= h e` from the foot row (A138 (11), `β >= 0`). -/
+/-- `f < e` and `(p+m) f <= h e` from the foot row (`β >= 0`). -/
 theorem mf_le1 {p K m h d e f : ℝ} (hm : 0 < m) (hh0 : 0 < h) (hf : 0 < f) (hd1 : d ≤ 1)
     (hmhK : m + h = K) (hhp : h < p) (hnf : (p + K) * f ≤ h * (e + f - (1 - d))) :
     (p + m) * f ≤ h * e ∧ f < e := by
@@ -431,7 +431,7 @@ theorem mf_le1 {p K m h d e f : ℝ} (hm : 0 < m) (hh0 : 0 < h) (hf : 0 < f) (hd
   by_contra hneg; push Not at hneg
   nlinarith [mul_le_mul_of_nonneg_left hneg hh0.le, mul_pos hm hf, mul_pos (sub_pos.2 hhp) hf]
 
-/-- (10) from the cleared row `h4a`. -/
+/-- The bound from the cleared row `h4a`. -/
 theorem a20_le1 {g X i j k w f C5 : ℝ} (hX : 0 < X) (hi : 0 ≤ i) (hf : 0 < f) (hw : 0 < w)
     (hJ : 0 < X + i - j + k) (hC5p : 0 < C5)
     (h4a : (1 + w) * f * (X + i - j + k) + C5 * (g + i) ≤ C5 * w * (X + i)) :
@@ -442,7 +442,7 @@ theorem a20_le1 {g X i j k w f C5 : ℝ} (hX : 0 < X) (hi : 0 ≤ i) (hf : 0 < f
   refine ⟨h2, fun hw1 => ?_⟩
   nlinarith [mul_nonneg hi (sub_nonneg.2 hw1.le), mul_pos hX (sub_pos.2 hw1)]
 
-/-- (10) in the `l` form. -/
+/-- The same bound in the `l` form. -/
 theorem a20l_le1 {p K w g i X j k f C5 l : ℝ} (hp : 0 < p) (hnK : p * (1 + w) = p + K) (hC5p : 0 < C5)
     (hl : l * C5 = (p + K) * f)
     (h4a : (1 + w) * f * (X + i - j + k) + C5 * (g + i) ≤ C5 * w * (X + i)) :
@@ -456,7 +456,7 @@ theorem a20l_le1 {p K w g i X j k f C5 l : ℝ} (hp : 0 < p) (hnK : p * (1 + w) 
   exact le_of_mul_le_mul_left h1 hC5p
 
 set_option maxHeartbeats 1600000 in
-/-- **the pure scalar form of `Upper3` for `d <= 1`** (A138 secs. 2-3a). -/
+/-- **the pure scalar form of `Upper3` for `d <= 1`**. -/
 theorem upper3_pure_le1 {g X Y i j k p q r a b c d e f s t w μ h m E D F0 : ℝ}
     (hE : E = e * X + (1 - d) * i - f * k) (hD : D = f * Y + (1 - d) * j - e * k)
     (hF : F0 = (1 - d) * g + e * i + f * j)
@@ -556,10 +556,8 @@ theorem upper3_pure_le1 {g X Y i j k p q r a b c d e f s t w μ h m E D F0 : ℝ
     have hC5p : 0 < C5 := by rw [hC5def]; linarith only [hQ, hd0]
     have hnf' : (p + K) * f ≤ h * C5 := by rw [hC5def]; exact hnf
     have hμK : p * μ < K := by have := mul_lt_mul_of_pos_left hwμ hp; linarith
-    -- (17)
     have h17 := Upper3D.step17 (n := p + K) (q := q) (r := r) (θ := θ) hp hp1 ha0.le hap hh0 hh1 hm hr1
       (by linarith) (by linarith) hn1 (by linarith only [hθ]) hnb' hpb hαr
-    -- (18a)
     obtain ⟨w1, hw1, hww1, hpw1⟩ : ∃ w1, 1 ≤ w1 ∧ w ≤ w1 ∧ p * w1 ≤ 1 := by
       refine ⟨max 1 w, le_max_left _ _, le_max_right _ _, ?_⟩
       have hpwK : p * w = K := by linarith
@@ -580,7 +578,6 @@ theorem upper3_pure_le1 {g X Y i j k p q r a b c d e f s t w μ h m E D F0 : ℝ
       (e := e) (f := f) (β := 1 - d) (d := d) (C5 := C5) (w := w) (w1 := w1) (ba := b - (1 - a)) (c := c)
       hX hY hg hk hi hj hu0 hv0 hu.symm hv.symm he hfb (by linarith) (by linarith) hbac hc0 c1f c1b ha20 hgXw
       hw1 hww1 hC5def (by rw [hC5A]; linarith [mul_nonneg hd0.le hv0])
-    -- (18b)
     obtain ⟨l, hl⟩ : ∃ l, l * C5 = (p + K) * f := ⟨(p + K) * f / C5, by field_simp⟩
     have a20l := a20l_le1 (g := g) (i := i) (X := X) (j := j) (k := k) (f := f) hp hnK hC5p hl (by rw [hC5def]; exact h4a)
     have hS' : h * (X + Y + 2 * k) = (p + K) * (X + k) - p * (X + i - j + k) := hh
@@ -732,7 +729,7 @@ theorem upper3_le1 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h
   · rw [hx51, Upper3S.inner_frame]; linarith
 
 
-/-- **`Upper3` on `PW`** (A138 (1)): both cases `d > 1` and `d <= 1`. -/
+/-- **`Upper3` on `PW`** : both cases `d > 1` and `d <= 1`. -/
 theorem upper3_all {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : PW x F s t) :
     E05.Upper3 x := by
   rcases lt_or_ge 1 (oblX0 x 5) with hd | hd

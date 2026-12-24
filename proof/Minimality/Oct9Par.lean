@@ -10,9 +10,9 @@ public import Minimality.Oct9Weak
 With normalized labels (`κ_A, κ_B, κ_C > 0`), `f = g_a + g_b + g_c = 0`
 means that the opposite faces `abc` and `a'b'c'` are parallel.  Each pair `W`
 gives two weak quad edges (with `f = 0`) that are not bad (same argument as in the
-generic case).  By `isRupert_weak_edge` each gives a passage
+generic case).  By `hasInwardMotion_weak_edge` each gives a passage
 unless it is touching or its lateral edge is parallel to the common normal;
-two touching edges give a passage by `isRupert_of_touching_pair`; and at most one edge of the
+two touching edges give a passage by `hasInwardMotion_of_touching_pair`; and at most one edge of the
 octahedron is parallel to the normal.
 -/
 
@@ -94,12 +94,12 @@ private theorem finset_perm_cba {a a' b b' c c' : ℝ³} :
 /-- **The pair `W = C` in the parallel case** (`U = A`): the weak edges
 `b → a` and `a' → b'` give a passage, or one of the lateral edges `c a'`,
 `b c'` is orthogonal to the bottom, resp. top, face. -/
-private theorem isRupert_pair_f0 {a a' b b' c c' : ℝ³} (h : IsOctahedron a a' b b' c c')
+private theorem hasInwardMotion_pair_f0 {a a' b b' c c' : ℝ³} (h : IsOctahedron a a' b b' c c')
     (G : GaleData a a' b b' c c') (hκa : 0 < galeD G.l G.m a a')
     (hκb : 0 < galeD G.l G.m b b') (hκc : 0 < galeD G.l G.m c c')
     (hf : G.l a + G.l b + G.l c = 0 ∧ G.m a + G.m b + G.m c = 0)
     (hU : 0 < galeD G.l G.m c a) :
-    IsRupert {a, a', b, b', c, c'} ∨ (⟪c - a', a - b⟫ = 0 ∧ ⟪c - a', c - a⟫ = 0) ∨
+    HasInwardMotion {a, a', b, b', c, c'} ∨ (⟪c - a', a - b⟫ = 0 ∧ ⟪c - a', c - a⟫ = 0) ∨
       (⟪c' - b, b' - a'⟫ = 0 ∧ ⟪c' - b, c' - b'⟫ = 0) := by
   obtain ⟨F⟩ := h.nonempty_octFacets
   have hl := G.hl; have hm := G.hm
@@ -155,7 +155,7 @@ private theorem isRupert_pair_f0 {a a' b b' c c' : ℝ³} (h : IsOctahedron a a'
     (F.perm₁₂).a'b'c'.hQ (F.perm₁₂).a'b'c'.hP (F.perm₁₂).a'b'c'.hR
   have hgood₁ := not_bad_of_dep (hl.galeD hm b').perm₁₂ (Ne.symm hnab) (self b')
     (by rw [anti]; linarith) (by rw [anti b b']; linarith) hb'a'.le hb'c.le hb'c'.le
-  have r₁ := isRupert_weak_edge F.perm₁₂ hq₁ (by rw [T1, T2]) (by rw [T1]) hgood₁
+  have r₁ := hasInwardMotion_weak_edge F.perm₁₂ hq₁ (by rw [T1, T2]) (by rw [T1]) hgood₁
   -- the edge `a' → b'` (poles `c'`, `c`; top face `a b c`)
   have hq₂ := facet_lt_of_dep (hl.galeD hm c).swap₁.swap₂.swap₃ (F.swap₁.swap₂.swap₃).a'b'c
     (by simp) (by simp) (F.swap₁.swap₂.swap₃).nodup (self c)
@@ -166,16 +166,16 @@ private theorem isRupert_pair_f0 {a a' b b' c c' : ℝ³} (h : IsOctahedron a a'
   have hgood₂ := not_bad_of_dep (L := fun t => galeD G.l G.m t a)
     (hl.galeD' hm a).swap₁.swap₂.swap₃ hnab' (self a) (by rw [anti]; linarith)
     (by rw [anti a a', anti a b']; linarith) (by rw [anti]; linarith) hc'a.le hU.le
-  have r₂ := isRupert_weak_edge F.swap₁.swap₂.swap₃ hq₂ (by rw [B1, B2]) (by rw [B2]) hgood₂
+  have r₂ := hasInwardMotion_weak_edge F.swap₁.swap₂.swap₃ hq₂ (by rw [B1, B2]) (by rw [B2]) hgood₂
   rcases r₁ with r₁ | t₁ | l₁
   · left
-    exact isRupert_congr_set r₁ finset_perm_bac
+    exact hasInwardMotion_congr_set r₁ finset_perm_bac
   · rcases r₂ with r₂ | t₂ | l₂
     · left; rwa [finset_perm_a'b'] at r₂
     · left
-      have := isRupert_of_touching_pair h.perm₂₃.perm₁₂.perm₂₃
+      have := hasInwardMotion_of_touching_pair h.perm₂₃.perm₁₂.perm₂₃
         (by rw [inner_sub_left]; linarith [t₁.1]) (by rw [inner_sub_left]; linarith [t₂.1])
-      exact isRupert_congr_set this finset_perm_cba
+      exact hasInwardMotion_congr_set this finset_perm_cba
     · right; right; exact l₂
   · right; left; exact l₁
 
@@ -190,12 +190,12 @@ private theorem finset_perm_cab {a a' b b' c c' : ℝ³} :
 
 /-- **The parallel case with `U = A` for the pair `C`**: all three pairs, and the count of
 lateral edges parallel to the normal. -/
-private theorem isRupert_octahedron_parallel_core {a a' b b' c c' : ℝ³}
+private theorem hasInwardMotion_octahedron_parallel_core {a a' b b' c c' : ℝ³}
     (h : IsOctahedron a a' b b' c c') (G : GaleData a a' b b' c c')
     (hκa : 0 < galeD G.l G.m a a') (hκb : 0 < galeD G.l G.m b b')
     (hκc : 0 < galeD G.l G.m c c')
     (hf : G.l a + G.l b + G.l c = 0 ∧ G.m a + G.m b + G.m c = 0)
-    (hU : 0 < galeD G.l G.m c a) : IsRupert {a, a', b, b', c, c'} := by
+    (hU : 0 < galeD G.l G.m c a) : HasInwardMotion {a, a', b, b', c, c'} := by
   obtain ⟨F⟩ := h.nonempty_octFacets
   have hl := G.hl; have hm := G.hm
   have anti := galeD_anti G.l G.m
@@ -209,11 +209,11 @@ private theorem isRupert_octahedron_parallel_core {a a' b b' c c' : ℝ³}
     exact pos_of_mul_neg_neg (by linarith) this
   have hbc0 : galeD G.l G.m b c ≠ 0 := hbc.ne'
   -- the three pairs
-  have PC := isRupert_pair_f0 h G hκa hκb hκc hf hU
-  have PA := isRupert_pair_f0 h.perm₁₂.perm₂₃ G.perm₁₂.perm₂₃ hκb hκc hκa
+  have PC := hasInwardMotion_pair_f0 h G hκa hκb hκc hf hU
+  have PA := hasInwardMotion_pair_f0 h.perm₁₂.perm₂₃ G.perm₁₂.perm₂₃ hκb hκc hκa
     ⟨by simp only [GaleData.perm₁₂, GaleData.perm₂₃]; linarith [hf.1],
      by simp only [GaleData.perm₁₂, GaleData.perm₂₃]; linarith [hf.2]⟩ hab
-  have PB := isRupert_pair_f0 h.perm₂₃.perm₁₂ G.perm₂₃.perm₁₂ hκc hκa hκb
+  have PB := hasInwardMotion_pair_f0 h.perm₂₃.perm₁₂ G.perm₂₃.perm₁₂ hκc hκa hκb
     ⟨by simp only [GaleData.perm₁₂, GaleData.perm₂₃]; linarith [hf.1],
      by simp only [GaleData.perm₁₂, GaleData.perm₂₃]; linarith [hf.2]⟩ hbc
   rw [finset_perm_bca] at PA
@@ -268,7 +268,7 @@ private theorem isRupert_octahedron_parallel_core {a a' b b' c c' : ℝ³}
     exact two_parallel_contra F.a'b'c.hN F.a'b'c.hP F.a'b'c.hR F.a'b'c.hQ
       (F.a'b'c.neg a (by simp) haa' hab'' hac') h1 hs h2
   -- each pair contributes one of them
-  have hC : IsRupert {a, a', b, b', c, c'} ∨ (∃ s : ℝ, c - a' = s • n) ∨
+  have hC : HasInwardMotion {a, a', b, b', c, c'} ∨ (∃ s : ℝ, c - a' = s • n) ∨
       (∃ s : ℝ, c' - b = s • n) := by
     rcases PC with R | ⟨h1, h2⟩ | ⟨h1, h2⟩
     · exact Or.inl R
@@ -276,7 +276,7 @@ private theorem isRupert_octahedron_parallel_core {a a' b b' c c' : ℝ³}
       simp only [inner_sub_left, inner_sub_right] at h1 ⊢; linarith
     · refine Or.inr (Or.inr (toN _ (topPerp _ h1 ?_)))
       simp only [inner_sub_left, inner_sub_right] at h1 h2 ⊢; linarith
-  have hA : IsRupert {a, a', b, b', c, c'} ∨ (∃ s : ℝ, a - b' = s • n) ∨
+  have hA : HasInwardMotion {a, a', b, b', c, c'} ∨ (∃ s : ℝ, a - b' = s • n) ∨
       (∃ s : ℝ, c - a' = s • n) := by
     rcases PA with R | ⟨h1, h2⟩ | ⟨h1, h2⟩
     · exact Or.inl R
@@ -287,7 +287,7 @@ private theorem isRupert_octahedron_parallel_core {a a' b b' c c' : ℝ³}
         simp only [inner_sub_left, inner_sub_right] at h1 h2 ⊢; linarith) (by
         simp only [inner_sub_left, inner_sub_right] at h1 h2 ⊢; linarith))
       exact Or.inr (Or.inr ⟨-s, by rw [neg_smul, ← hs]; abel⟩)
-  have hB : IsRupert {a, a', b, b', c, c'} ∨ (∃ s : ℝ, c' - b = s • n) ∨
+  have hB : HasInwardMotion {a, a', b, b', c, c'} ∨ (∃ s : ℝ, c' - b = s • n) ∨
       (∃ s : ℝ, a - b' = s • n) := by
     rcases PB with R | ⟨h1, h2⟩ | ⟨h1, h2⟩
     · exact Or.inl R
@@ -312,22 +312,23 @@ private theorem isRupert_octahedron_parallel_core {a a' b b' c c' : ℝ³}
     · exact (X12 s1 s2 x1 x2).elim
 
 /-- **Octahedra, case `f = 0`**. -/
-theorem isRupert_octahedron_parallel {a a' b b' c c' : ℝ³} (h : IsOctahedron a a' b b' c c')
+theorem hasInwardMotion_octahedron_parallel {a a' b b' c c' : ℝ³} (h : IsOctahedron a a' b b' c c')
     (G : GaleData a a' b b' c c') (hκa : 0 < galeD G.l G.m a a')
     (hκb : 0 < galeD G.l G.m b b') (hκc : 0 < galeD G.l G.m c c')
     (hf : G.l a + G.l b + G.l c = 0 ∧ G.m a + G.m b + G.m c = 0) :
-    IsRupert {a, a', b, b', c, c'} := by
+    HasInwardMotion {a, a', b, b', c, c'} := by
   obtain ⟨F⟩ := h.nonempty_octFacets
   obtain ⟨-, -, c3⟩ := pole_signs F.perm₂₃.perm₁₂ (G.hl.galeD G.hm c).perm₂₃.perm₁₂
     (galeD_self _ _ c) hκc.ne'
   rcases lt_or_gt_of_ne (show galeD G.l G.m c a ≠ 0 by intro h0; rw [h0, zero_mul] at c3; linarith)
     with hU | hU
   · have hb : 0 < galeD G.l G.m c b := pos_of_mul_neg_neg (by rwa [mul_comm] at c3) hU
-    refine isRupert_congr_set (isRupert_octahedron_parallel_core h.perm₁₂ G.perm₁₂ hκb hκa hκc
+    refine hasInwardMotion_congr_set
+        (hasInwardMotion_octahedron_parallel_core h.perm₁₂ G.perm₁₂ hκb hκa hκc
       ⟨?_, ?_⟩ hb) finset_perm_bac
     · simp only [GaleData.perm₁₂]; linarith [hf.1]
     · simp only [GaleData.perm₁₂]; linarith [hf.2]
-  · exact isRupert_octahedron_parallel_core h G hκa hκb hκc hf hU
+  · exact hasInwardMotion_octahedron_parallel_core h G hκa hκb hκc hf hU
 
 end Minimality
 

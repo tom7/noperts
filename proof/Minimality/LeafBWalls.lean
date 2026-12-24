@@ -14,7 +14,7 @@ public import Minimality.A61
 set_option autoImplicit false
 
 /-!
-# LeafBWalls: `Part11b_Walls` (Astra A136 sec. 3): the `U = 0` wall, shifted view `R = N + eta (B - A)`.
+# LeafBWalls: `Part11b_Walls`: the `U = 0` wall, shifted view `R = N + eta (B - A)`.
 -/
 
 namespace Minimality.LeafB

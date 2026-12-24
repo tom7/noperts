@@ -116,12 +116,12 @@ theorem isCyclicUnimodal_of_NWS4 {z : ZMod 4 → ℝ} (hinj : Function.Injective
   isCyclicUnimodal_four hinj ⟨h.1, h.2, hinj.ne (by decide), hinj.ne (by decide)⟩
 
 /-- Corollary 8.0′ for 4-cycles with the "not weakly separated" condition. -/
-theorem isRupert_of_tilted_NWS4 (V : Finset ℝ³) (u₀ v : ℝ³) (hu₀ : u₀ ≠ 0)
+theorem hasInwardMotion_of_tilted_NWS4 (V : Finset ℝ³) (u₀ v : ℝ³) (hu₀ : u₀ ≠ 0)
     (x : ZMod 4 → ℝ³) (hxV : ∀ i, x i ∈ V)
     (hcyc : ∀ i j, j ≠ i → j ≠ i + 1 → TiltSign (x (i + 1) - x i) (x j - x i) u₀ v)
     (hrest : ∀ y ∈ V, (∀ j, y ≠ x j) → ∀ i, TiltSign (x (i + 1) - x i) (y - x i) u₀ v)
-    (hQ : NWS4 fun i => ⟪x i, u₀⟫) : IsRupert V :=
-  isRupert_of_tilted_unimodal V u₀ v hu₀ (by norm_num) x hxV hcyc hrest NWS4 isOpen_NWS4
+    (hQ : NWS4 fun i => ⟪x i, u₀⟫) : HasInwardMotion V :=
+  hasInwardMotion_of_tilted_unimodal V u₀ v hu₀ (by norm_num) x hxV hcyc hrest NWS4 isOpen_NWS4
     (fun z c hc hz => hz.mul hc.ne') hQ (fun z hz hQ => isCyclicUnimodal_of_NWS4 hz hQ)
 
 theorem NWS4.affine {z : ZMod 4 → ℝ} (h : NWS4 z) (c : ℝ) {t : ℝ} (ht : t ≠ 0) :
@@ -142,10 +142,11 @@ theorem det3_pos_or_neg {Δ : ℝ} (h : Δ ≠ 0) : ∃ σ : ℝ, (σ = 1 ∨ σ
 
 /-- **T5 with `S₁S₄ ∥ S₂S₃`** (the L6 exceptions), in normal form:
 `S₄ = S₁ + k (S₃ - S₂)` and `K = a₁ E - β₁ S₃ + c₁ S₂ + t₁ S₁`. -/
-private theorem isRupert_T5_parallel {E S₁ S₂ S₃ : ℝ³} (hΔ : det3 (S₁ - E) (S₂ - E) (S₃ - E) ≠ 0)
+private theorem hasInwardMotion_T5_parallel {E S₁ S₂ S₃ : ℝ³}
+    (hΔ : det3 (S₁ - E) (S₂ - E) (S₃ - E) ≠ 0)
     {k a₁ β₁ c₁ t₁ : ℝ} (hk : 0 < k) (ha₁ : 0 < a₁) (hβ₁ : 0 < β₁)
     (ht₁ : 0 < t₁) (hs : a₁ - β₁ + c₁ + t₁ = 1) (hbc : β₁ < c₁) :
-    IsRupert {E, S₁, S₂, S₃, S₁ + k • (S₃ - S₂), a₁ • E - β₁ • S₃ + c₁ • S₂ + t₁ • S₁} := by
+    HasInwardMotion {E, S₁, S₂, S₃, S₁ + k • (S₃ - S₂), a₁ • E - β₁ • S₃ + c₁ • S₂ + t₁ • S₁} := by
   classical
   set f₁ := S₁ - E
   set f₂ := S₂ - E
@@ -204,7 +205,7 @@ private theorem isRupert_T5_parallel {E S₁ S₂ S₃ : ℝ³} (hΔ : det3 (S�
       convert this using 2 with i
       rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
         simp only [quad_0, quad_1, quad_2, quad_3, hdepth] <;> ring
-    refine isRupert_of_tilted_NWS4 V u₀ (σ • cmb f₁ f₂ f₃ (-1 / 2) 1 0) hu₀0
+    refine hasInwardMotion_of_tilted_NWS4 V u₀ (σ • cmb f₁ f₂ f₃ (-1 / 2) 1 0) hu₀0
       (quad (P 0 0 0) (P 1 (-k) k) (P 1 0 0) (P 0 1 0)) ?_ ?_ ?_ hQ
     · intro i; rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
         simp [hV, quad_0, quad_1, quad_2, quad_3]
@@ -245,7 +246,7 @@ private theorem isRupert_T5_parallel {E S₁ S₂ S₃ : ℝ³} (hΔ : det3 (S�
       convert this using 2 with i
       rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
         simp only [quad_0, quad_1, quad_2, quad_3, hdepth] <;> ring
-    refine isRupert_of_tilted_NWS4 V u₀ (σ • cmb f₁ f₂ f₃ (1 / 2) (-1) 0) hu₀0
+    refine hasInwardMotion_of_tilted_NWS4 V u₀ (σ • cmb f₁ f₂ f₃ (1 / 2) (-1) 0) hu₀0
       (quad (P 0 0 0) (P 1 0 0) (P 1 (-k) k) (P 0 0 1)) ?_ ?_ ?_ hQ
     · intro i; rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
         simp [hV, quad_0, quad_1, quad_2, quad_3]
@@ -277,10 +278,10 @@ private theorem isRupert_T5_parallel {E S₁ S₂ S₃ : ℝ³} (hΔ : det3 (S�
 
 /-- **Theorem 8.2.**  Every T5 (capped square pyramid) is Rupert, including the
 L6 exceptions `S₁S₄ ∥ S₂S₃`. -/
-theorem isRupert_cappedSquarePyramid_all {E S₁ S₂ S₃ S₄ K : ℝ³}
-    (h : IsCappedSquarePyramid E S₁ S₂ S₃ S₄ K) : IsRupert {E, S₁, S₂, S₃, S₄, K} := by
+theorem hasInwardMotion_cappedSquarePyramid_all {E S₁ S₂ S₃ S₄ K : ℝ³}
+    (h : IsCappedSquarePyramid E S₁ S₂ S₃ S₄ K) : HasInwardMotion {E, S₁, S₂, S₃, S₄, K} := by
   by_cases hpar : ∀ k : ℝ, S₄ - S₁ ≠ k • (S₃ - S₂)
-  · exact isRupert_cappedSquarePyramid h hpar
+  · exact hasInwardMotion_cappedSquarePyramid h hpar
   push Not at hpar
   obtain ⟨k, hk⟩ := hpar
   obtain ⟨a₁, β₁, c₁, t₁, b₂, γ₂, t₂, ha₁, hβ₁, hc₁, ht₁, hb₂, hγ₂, ht₂, hs₁, hs₂, hconv,
@@ -308,7 +309,12 @@ theorem isRupert_cappedSquarePyramid_all {E S₁ S₂ S₃ S₄ K : ℝ³}
   have hbc : β₁ < c₁ := by rw [hγ] at hconv; exact lt_of_mul_lt_mul_right hconv hb₂.le
   have hS' : S₄ = S₁ + b₂ • (S₃ - S₂) := by rw [← hk]; abel
   rw [hS', hK]
-  exact isRupert_T5_parallel hΔ hb₂ ha₁ hβ₁ ht₁ hs₁ hbc
+  exact hasInwardMotion_T5_parallel hΔ hb₂ ha₁ hβ₁ ht₁ hs₁ hbc
+
+/-- `hasInwardMotion_cappedSquarePyramid_all`, as a passage. -/
+theorem isRupert_cappedSquarePyramid_all {E S₁ S₂ S₃ S₄ K : ℝ³}
+    (h : IsCappedSquarePyramid E S₁ S₂ S₃ S₄ K) : IsRupert {E, S₁, S₂, S₃, S₄, K} :=
+  (hasInwardMotion_cappedSquarePyramid_all h).isRupert
 
 end Minimality
 

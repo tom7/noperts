@@ -11,7 +11,7 @@ public import Minimality.R236comp
 set_option autoImplicit false
 
 /-!
-# A88: Astra A87 sec. 2 -- guard failure forces the mirrored guard (and `r < 1`); `J6 < 0` closes
+# A88: guard failure forces the mirrored guard (and `r < 1`); `J6 < 0` closes
 -/
 
 namespace Minimality.A88
@@ -245,7 +245,7 @@ theorem r_lt_one (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F 
   rw [hL, inner_add_left, real_inner_smul_left, real_inner_smul_left] at hu
   linarith only [mul_nonneg hs.le hM, mul_pos ht hNu, hu, hs, hM, ht, hNu]
 
-/-! ### (3), (4) -/
+/-! ### further Guard1b reductions -/
 
 def Guard1bR2 : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), CoreRestDomain x F s t →

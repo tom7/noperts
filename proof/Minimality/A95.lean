@@ -8,7 +8,7 @@ public import Minimality.A90
 set_option autoImplicit false
 
 /-!
-# A95: guard leaf -- the 256-normal LexAny certificate (Astra A91 sec. 2-3b)  -- SKELETON
+# A95: guard leaf -- the 256-normal LexAny certificate
 
 `w0 x` is the oriented normal of plane 256: coordinate column `G^{-1} (h, 1, 1)`, `h = (1 - e - f)/d`
 (`(d,e,f) = Yf x 5`), i.e. `A.w0 = h`, `B.w0 = 1`, `C.w0 = 1` with `A = x0 - x1, B = x2 - x1, C = x6 - x1`.
@@ -29,7 +29,7 @@ variable {x : Fin 7 → ℝ³}
 
 /-! ### (1) w0 -/
 
-/-- Gram entries in the A91 dictionary: `g = Gm00, i = -Gm01, j = -Gm02, X = Gm11, k = -Gm12, Y = Gm22`. -/
+/-- Gram entries: `g = Gm00, i = -Gm01, j = -Gm02, X = Gm11, k = -Gm12, Y = Gm22`. -/
 noncomputable def detG (x : Fin 7 → ℝ³) : ℝ :=
   Gm x 0 0 * (Gm x 1 1 * Gm x 2 2 - Gm x 1 2 ^ 2) - Gm x 0 1 * (Gm x 0 1 * Gm x 2 2 - Gm x 1 2 * Gm x 0 2)
     + Gm x 0 2 * (Gm x 0 1 * Gm x 1 2 - Gm x 1 1 * Gm x 0 2)
@@ -50,7 +50,7 @@ noncomputable def cw0 (x : Fin 7 → ℝ³) : Fin 3 → ℝ := fun k =>
 noncomputable def w0 (x : Fin 7 → ℝ³) : ℝ³ :=
   cw0 x 0 • (x 0 - x 1) + cw0 x 1 • (x 2 - x 1) + cw0 x 2 • (x 6 - x 1)
 
-/-- `B5 = (1-e-f)(XY-k^2) + d[(Y+k) i + (X+k) j]`; `B5 > 0 iff x > 0` (A91 (8)) -/
+/-- `B5 = (1-e-f)(XY-k^2) + d[(Y+k) i + (X+k) j]`; `B5 > 0 iff x > 0` -/
 noncomputable def B5x (x : Fin 7 → ℝ³) : ℝ :=
   (1 - Yf x 5 1 - Yf x 5 2) * (Gm x 1 1 * Gm x 2 2 - Gm x 1 2 ^ 2) +
     Yf x 5 0 * ((Gm x 2 2 - Gm x 1 2) * (-Gm x 0 1) + (Gm x 1 1 - Gm x 1 2) * (-Gm x 0 2))
@@ -392,7 +392,7 @@ theorem pencil_signs (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain 
     rw [nT, nJ, w7]; simp only [z2, z6]
     linarith only [mul_pos hy0 (neg_pos.2 g0), hy0, g0]
 
-/-! ### (3) depths at `w0` (A91 2c, 3 (15)) -/
+/-! ### (3) depths at `w0` -/
 
 theorem w0_z60 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (ht1 : t < 1) :
@@ -455,7 +455,7 @@ theorem w0_z60 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s 
   linarith only [mul_nonneg hs.le (sub_nonneg.2 hn), mul_pos (sub_pos.2 ht1) (sub_pos.2 hh1), hP,
     hq3, i3, dA, hs, hn, ht1, hh1]
 
-/-- `z3 > z2` at `w0` (A91 (15), first line) -/
+/-- `z3 > z2` at `w0` -/
 theorem w0_z32 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t) :
     ⟪x 2, w0 x⟫ < ⟪x 3, w0 x⟫ := by
   have hd := hd5 F
@@ -503,7 +503,7 @@ theorem tie_E (F : S0xFac 9 s0x_S24 x) : ⟪x 2, x 6 - x 2⟫ < ⟪x 6, x 6 - x 
   have := real_inner_self_pos.2 (sub_ne_zero.2 (hx.ne (show (6 : Fin 7) ≠ 2 by decide)))
   rw [inner_sub_left] at this; linarith
 
-/-- level 2 of the tie `z5 = z2`: `(x5 - x2).J > 0` (A91 2b/2c; equivalent to `(x5-B).J > 0`) -/
+/-- level 2 of the tie `z5 = z2`: `(x5 - x2).J > 0` (equivalent to `(x5-B).J > 0`) -/
 theorem tie_J (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (hB5 : 0 < B5x x) :
     ⟪x 5, -Jv x⟫ < ⟪x 2, -Jv x⟫ := by

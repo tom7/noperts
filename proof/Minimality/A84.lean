@@ -7,7 +7,7 @@ public import Minimality.A81
 set_option autoImplicit false
 
 /-!
-# A84: the 126 caps on leaf b (Astra A81 sec. 1c)
+# A84: the 126 caps on leaf b
 
 On the leaf-b context with `tau <= 0` (CoreRestDomain, q, r <= 1, Residue236, s, t < 1) and `¬ LexAny`:
 `b + c >= 1 + a mu` and `e + f >= 1 + d mu`, `mu = [(Y + k) i + (X + k) j] / (X Y - k^2)`

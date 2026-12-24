@@ -10,14 +10,14 @@ set_option autoImplicit false
 
 namespace Minimality.LeafB.Upper3S
 
-/-- A138 (22): from `R5 >= th + B1 u`, `R5 <= h Z1`, `th > h + (1-h) t B1 / p` -/
+/-- From `R5 >= th + B1 u`, `R5 <= h Z1`, `th > h + (1-h) t B1 / p` -/
 private theorem step22 {p t h B1 u Z1 R5 θ : ℝ} (hp : 0 < p)
     (hθ : p * h + (1 - h) * t * B1 < p * θ)
     (hneg : θ + B1 * u ≤ R5) (h19 : R5 ≤ h * Z1) :
     B1 * ((1 - h) * t + p * u) < p * h * (Z1 - 1) := by
   nlinarith [mul_le_mul_of_nonneg_left hneg hp.le, mul_le_mul_of_nonneg_left h19 hp.le]
 
-/-- d>1, i<=j (A138 3b first branch) -/
+/-- d>1, i<=j (first branch) -/
 theorem case_le {p t h n B1 u Z1 R5 θ : ℝ} (hp : 0 < p) (hpn : p < n) (hn : 1 < n) (hh : 0 < h) (h1h : h < 1)
     (ht : 0 < t) (hB : 0 < B1) (hu : 0 ≤ u)
     (hθ : p * h + (1 - h) * t * B1 < p * θ)
@@ -91,7 +91,7 @@ private theorem case_gt2 {p t h n B1 u Z1 R5 θ K : ℝ} (hp : 0 < p) (hn : 1 < 
     nlinarith [mul_lt_mul_of_pos_left h20 hh, mul_lt_mul_of_pos_left h5 hB]
   linarith
 
-/-- A138 (19): `R5 <= h Z1` and `n Z1 <= C5` -/
+/-- `R5 <= h Z1` and `n Z1 <= C5` -/
 private theorem step19 {n x h f d v σ A1 J C5 R5 Z1 : ℝ} (hn : 0 < n) (hx : 0 < x) (hd : 0 ≤ d) (hv : 0 ≤ v)
     (hσ : 0 ≤ σ) (hhn : h < n) (hhx : h < n * x) (hJ : J = A1 * x - v) (hC5 : C5 = d * A1 + σ)
     (hR5 : R5 = f - d * v - σ) (hf : n * f ≤ h * C5) (hZ : n * x * Z1 = d * J) :
@@ -113,7 +113,7 @@ private theorem step19 {n x h f d v σ A1 J C5 R5 Z1 : ℝ} (hn : 0 < n) (hx : 0
       rw [e1, hJ, hC5]; nlinarith [mul_nonneg hd hv, mul_nonneg hx.le hσ]
     exact le_of_mul_le_mul_left this hx'
 
-/-- assembly of the `d > 1` contradiction (A138 3b): `R5 >= θ + B1 u` is impossible. -/
+/-- assembly of the `d > 1` contradiction: `R5 >= θ + B1 u` is impossible. -/
 theorem assemble_gt1 {p t h n B1 u Z1 R5 θ K m C5 e x J : ℝ} (hp : 0 < p) (hp1 : p < 1) (hpn : p < n) (hn : 1 < n)
     (hh : 0 < h) (h1h : h < 1) (ht : 0 < t) (hB : 0 < B1) (hu : 0 ≤ u) (hx : 0 < x)
     (hθ : p * h + (1 - h) * t * B1 < p * θ) (hneg : θ + B1 * u ≤ R5) (h19 : R5 ≤ h * Z1)
@@ -160,7 +160,7 @@ theorem exists_uv {X Y i j k μ : ℝ} (hX : 0 < X) (hY : 0 < Y) (hi : 0 ≤ i) 
   · exact div_nonneg (by positivity) H.le
   · rw [← add_div, div_eq_iff H.ne']; linear_combination (-1 : ℝ) * hμ
 
-/-- theta bound (A138 3b: `θ > h + (1-h) t B1 / p`), `pθ = p(1-b) - a(1-q)` -/
+/-- theta bound (`θ > h + (1-h) t B1 / p`), `pθ = p(1-b) - a(1-q)` -/
 theorem th_bound {p q r a b s t h m B1 d θ : ℝ} (ha0 : 0 < a) (hap : a < p) (hp1 : p < 1)
     (hs1 : s < 1) (hh1 : h < 1) (hr1 : r ≤ 1) (hB1 : B1 = d - 1)
     (hqp : p = 1 + s * (a - 1) + t * (d - 1)) (hmh : m + h = q + r - 1)
@@ -171,7 +171,7 @@ theorem th_bound {p q r a b s t h m B1 d θ : ℝ} (ha0 : 0 < a) (hap : a < p) (
   nlinarith [mul_pos (mul_pos (sub_pos.2 hh1) (sub_pos.2 hs1)) (sub_pos.2 (hap.trans hp1)),
     mul_nonneg ha0.le (sub_nonneg.2 hr1)]
 
-/-- (12): `p(n-1) > h + n t B1` -/
+/-- `p(n-1) > h + n t B1` -/
 private theorem lem12 {p n K h m s t a b c f r B1 : ℝ} (hp : 0 < p) (hh : 0 < h) (hm : 0 < m)
     (hn : n = p + K) (hmh : m + h = K) (hnb : n * b ≤ m * (b + c - (1 - a))) (hbα : 1 - a ≤ b)
     (hs : 0 < s) (ht : 0 < t) (hf : 0 < f) (hqp : p = 1 - s * (1 - a) + t * B1)
@@ -186,14 +186,14 @@ private theorem lem12 {p n K h m s t a b c f r B1 : ℝ} (hp : 0 < p) (hh : 0 < 
   rw [hsa] at hmr
   nlinarith [mul_le_mul_of_nonneg_left hr1 hm.le]
 
-/-- (20): `p (Z1 - 1) < n B1 (1 - t Z1)` -/
+/-- `p (Z1 - 1) < n B1 (1 - t Z1)` -/
 private theorem lem20 {p n K h t B1 Z1 : ℝ} (hh : 0 < h) (hK1 : K ≤ 1)
     (hZ : 0 < Z1) (hZb : (p * n - K * h) * Z1 < p + n * B1) (h12' : h + n * t * B1 < p * (n - 1)) :
     p * (Z1 - 1) < n * B1 * (1 - t * Z1) := by
   have h1 : p + n * t * B1 ≤ p * n - K * h := by nlinarith
   nlinarith [mul_le_mul_of_nonneg_right h1 hZ.le]
 
-/-- (Zbound): `(p n - K h) Z1 < p + n B1` (A138 3b, from (10), (9), (19)) -/
+/-- (Zbound): `(p n - K h) Z1 < p + n B1`  -/
 theorem lem_Zbound {p n K w h Z1 B1 C5 f e i j g X Y k Jh xh : ℝ} (hp : 0 < p) (hK : 0 < K)
     (hwK : p * w = K) (hn : n = p + K) (hB1 : 0 < B1) (hZ1 : 0 < Z1)
     (hC5def : C5 = e + f + B1) (he : 0 < e) (hf : 0 < f) (hnf : n * f ≤ h * C5)
@@ -249,7 +249,7 @@ theorem lem_Zbound {p n K w h Z1 B1 C5 f e i j g X Y k Jh xh : ℝ} (hp : 0 < p)
   have e3 : n * B1 = p * B1 + K * B1 := by rw [hn]; ring
   linarith [s6, e3]
 
-/-- (21): `u ν ≤ d g0` -/
+/-- `u ν ≤ d g0` -/
 private theorem lem21 {g X Y i j k e f d u v g0 E D F0 : ℝ}
     (hE : E = e * X + (1 - d) * i - f * k) (hD : D = f * Y + (1 - d) * j - e * k)
     (hF : F0 = (1 - d) * g + e * i + f * j)
@@ -272,7 +272,7 @@ private theorem lem21 {g X Y i j k e f d u v g0 E D F0 : ℝ}
     nlinarith [mul_le_mul_of_nonneg_left h2 hg0p]
   exact le_of_mul_le_mul_right h3 hYj
 
-/-- (23): `n h <= t (n e - m C5)` -/
+/-- `n h <= t (n e - m C5)` -/
 private theorem lem23 {p q r a b c d e f s t n h m : ℝ} (hs : 0 < s) (hr1 : r ≤ 1)
     (hqp : p = 1 + s * (a - 1) + t * (d - 1)) (hqq : q = s * b + t * e) (hqr : r = s * c + t * f)
     (hmh : m + h = q + r - 1) (hn : n = p + (q + r - 1)) (hnb : n * b ≤ m * (b + c - (1 - a))) (hn0 : 0 < n) :
@@ -284,7 +284,7 @@ private theorem lem23 {p q r a b c d e f s t n h m : ℝ} (hs : 0 < s) (hr1 : r 
   have h3 : n * m = m * (s * (b + c - (1 - a)) + t * (e + f - (1 - d))) := by rw [← hn']; ring
   nlinarith [mul_le_mul_of_nonneg_left hnb hs.le]
 
-/-- `m f < h e` for `d > 1` (A138 (11)) -/
+/-- `m f < h e` for `d > 1` -/
 theorem lem_mf {p q r a b d e f s t n h m B1 : ℝ} (hp : 0 < p) (ha0 : 0 < a) (hap : a < p) (hb : 0 < b)
     (hs1 : s < 1) (hh : 0 < h) (hm : 0 < m) (he : 0 < e) (hr1 : r ≤ 1)
     (hp1 : p < 1) (hB1p : 0 < B1) (hB1 : B1 = d - 1)
@@ -364,7 +364,7 @@ private theorem lem_case2 {p K h m u v μ X Y k i j n d σ C5 Z1 : ℝ}
   have h2 := nonneg_of_mul_nonneg_right this hxh
   linarith
 
-/-- `1 - a ≤ b` from the 012 cap (9) -/
+/-- `1 - a ≤ b` from the 012 cap -/
 theorem alpha_b {g X i j k a b c : ℝ} (hc0 : 0 < c) (hg : 0 < g) (hi : 0 ≤ i) (hj : 0 ≤ j) (hk : 0 ≤ k)
     (hX : 0 < X) (hgX : i ^ 2 < g * X)
     (c1b : c * ((X + i) * j + (g + i) * k) ≤ (b - (1 - a)) * (g * X - i ^ 2)) : 1 - a ≤ b := by
@@ -372,7 +372,7 @@ theorem alpha_b {g X i j k a b c : ℝ} (hc0 : 0 < c) (hg : 0 < g) (hi : 0 ≤ i
   by_contra hneg; push Not at hneg
   nlinarith [mul_pos (sub_pos.2 hneg) (sub_pos.2 hgX)]
 
-/-- the cap `(Y + j) F0 ≤ (g + j) D` from (9) -/
+/-- the cap `(Y + j) F0 ≤ (g + j) D` from the 012 cap -/
 theorem lem_cap {g Y j k e f d i D F0 : ℝ}
     (hD : D = f * Y + (1 - d) * j - e * k)
     (hF : F0 = (1 - d) * g + e * i + f * j)
@@ -381,7 +381,7 @@ theorem lem_cap {g Y j k e f d i D F0 : ℝ}
   rw [hF, hD]; nlinarith [c1f]
 
 set_option maxHeartbeats 1600000 in
-/-- **the pure scalar form of `Upper3` for `d > 1`** (A138 secs. 2-3b):
+/-- **the pure scalar form of `Upper3` for `d > 1`**:
 `T1 = z5 - z4 = N.N - M.N`, `T2 = z5 - z6`, `T3 = z5` at the view `N = x5 - x0`. -/
 theorem upper3_pure_gt1 {g X Y i j k p q r a b c d e f s t w μ h m E D F0 : ℝ}
     (hE : E = e * X + (1 - d) * i - f * k) (hD : D = f * Y + (1 - d) * j - e * k)

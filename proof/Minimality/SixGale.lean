@@ -20,7 +20,7 @@ not coplanar, no five coplanar.  Affine dependencies are functions
   from signs of `galeD`;
 * `exists_split_of_no_partner`: a point without an O-partner
   gives a 2+4 split (a dependency positive at exactly two points);
-* `isRupert_of_all_partners`: three O-pairs form a prism
+* `hasInwardMotion_of_all_partners`: three O-pairs form a prism
   (frustum, parallel or translation prism).
 -/
 
@@ -926,10 +926,11 @@ private theorem pair_mem {A A' F N : ℝ³} (h : ∀ x, (x = A ∨ x = A') ↔ (
   ⟨(h F).mpr (Or.inl rfl), (h N).mpr (Or.inr rfl)⟩
 
 /-- **Parallel prisms**: lateral edges `A' - A = w`, `B' - B = s_B w`, `C' - C = s_C w`. -/
-private theorem isRupert_parallel_of_shifts {V : Finset ℝ³} (hS : Six V) {A A' B B' C C' w : ℝ³}
+private theorem hasInwardMotion_parallel_of_shifts {V : Finset ℝ³} (hS : Six V)
+    {A A' B B' C C' w : ℝ³}
     (hV : V = {A, A', B, B', C, C'}) (hnd : [A, A', B, B', C, C'].Nodup) {sB sC : ℝ}
     (hsB : sB ≠ 0) (hsC : sC ≠ 0) (hA' : A' = A + w) (hB' : B' = B + sB • w)
-    (hC' : C' = C + sC • w) : IsRupert V := by
+    (hC' : C' = C + sC • w) : HasInwardMotion V := by
   have hnd' := hnd
   simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false, not_or,
     List.nodup_nil, and_true] at hnd'
@@ -967,17 +968,18 @@ private theorem isRupert_parallel_of_shifts {V : Finset ℝ³} (hS : Six V) {A A
   · obtain ⟨rfl, rfl⟩ := htr
     rw [one_smul] at hNB hNC
     rw [hV', hA', hNB, hNC]
-    exact isRupert_translationPrism_all A FB FC w hind
-  · have := isRupert_parallelPrism A FB FC w hind 1 σB σC one_pos hσB hσC
+    exact hasInwardMotion_translationPrism_all A FB FC w hind
+  · have := hasInwardMotion_parallelPrism A FB FC w hind 1 σB σC one_pos hσB hσC
       (fun h => htr ⟨h.1.symm, h.2 ▸ h.1.symm⟩)
     rwa [one_smul, ← hA', ← hNB, ← hNC, ← hV'] at this
 
 /-- **Frustums**: three lateral lines through `O`, `X' = O + r_X (X - O)`. -/
-private theorem isRupert_frustum_of_ratios {V : Finset ℝ³} (hS : Six V) {A A' B B' C C' O : ℝ³}
+private theorem hasInwardMotion_frustum_of_ratios {V : Finset ℝ³} (hS : Six V)
+    {A A' B B' C C' O : ℝ³}
     (hV : V = {A, A', B, B', C, C'}) (hnd : [A, A', B, B', C, C'].Nodup) {rA rB rC : ℝ}
     (hrA : 0 < rA) (hrB : 0 < rB) (hrC : 0 < rC) (hrA1 : rA ≠ 1) (hrB1 : rB ≠ 1) (hrC1 : rC ≠ 1)
     (hA' : A' = O + rA • (A - O)) (hB' : B' = O + rB • (B - O)) (hC' : C' = O + rC • (C - O)) :
-    IsRupert V := by
+    HasInwardMotion V := by
   have hnd' := hnd
   simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false, not_or,
     List.nodup_nil, and_true] at hnd'
@@ -1021,7 +1023,7 @@ private theorem isRupert_frustum_of_ratios {V : Finset ℝ³} (hS : Six V) {A A'
     · rw [hNB]; exact near FB β g2
     · rw [hNC]; exact near FC γ g3
   rw [hV', hNA, hNB, hNC]
-  exact isRupert_frustum FA FB FC O hind α β γ ⟨hα, hα1⟩ ⟨hβ, hβ1⟩ ⟨hγ, hγ1⟩
+  exact hasInwardMotion_frustum FA FB FC O hind α β γ ⟨hα, hα1⟩ ⟨hβ, hβ1⟩ ⟨hγ, hγ1⟩
 
 /-- Parallel lateral edges from one Gale dependency. -/
 private theorem parallel_rel {X X' Y Y' : ℝ³} {LX LY : ℝ}
@@ -1053,10 +1055,10 @@ private theorem frustum_rel {O X X' Y Y' : ℝ³} {x y LX LY : ℝ} (hO : (1 - x
   exact frustum_of_rel h2 hy
 
 /-- The prism case for named O-pairs. -/
-private theorem isRupert_prism_of_pairs {V : Finset ℝ³} (hS : Six V) {l m : ℝ³ → ℝ}
+private theorem hasInwardMotion_prism_of_pairs {V : Finset ℝ³} (hS : Six V) {l m : ℝ³ → ℝ}
     (hF : GaleFrame V l m) {A A' B B' C C' : ℝ³} (hV : V = {A, A', B, B', C, C'})
     (hnd : [A, A', B, B', C, C'].Nodup) (hA : IsOPair l m A A') (hB : IsOPair l m B B')
-    (hC : IsOPair l m C C') : IsRupert V := by
+    (hC : IsOPair l m C C') : HasInwardMotion V := by
   have hnd' := hnd
   simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false, not_or,
     List.nodup_nil, and_true] at hnd'
@@ -1122,7 +1124,7 @@ private theorem isRupert_prism_of_pairs {V : Finset ℝ³} (hS : Six V) {l m : �
       · linarith
     subst hc1
     simp only [one_smul] at vC' vB'
-    refine isRupert_parallel_of_shifts hS hV hnd (w := A' - A)
+    refine hasInwardMotion_parallel_of_shifts hS hV hnd (w := A' - A)
       (neg_ne_zero.mpr (div_ne_zero LA LB)) (neg_ne_zero.mpr (div_ne_zero JA JC))
       (by abel) (parallel_rel vC' LB) (parallel_rel vB' JC)
   · have ha1' : 1 - a ≠ 0 := sub_ne_zero.mpr (Ne.symm ha1)
@@ -1142,7 +1144,7 @@ private theorem isRupert_prism_of_pairs {V : Finset ℝ³} (hS : Six V) {l m : �
     have hA'' : A' = O + a⁻¹ • (A - O) := frustum_of_rel hO ha.ne'
     have hB'' : B' = O + b⁻¹ • (B - O) := frustum_rel hO sC' vC' LB hb.ne'
     have hC'' : C' = O + c⁻¹ • (C - O) := frustum_rel hO sB' vB' JC hc.ne'
-    refine isRupert_frustum_of_ratios hS hV hnd (inv_pos.mpr ha) (inv_pos.mpr hb)
+    refine hasInwardMotion_frustum_of_ratios hS hV hnd (inv_pos.mpr ha) (inv_pos.mpr hb)
       (inv_pos.mpr hc) ?_ ?_ ?_ hA'' hB'' hC''
     · intro h; apply ha1; rw [← inv_inv a, h, inv_one]
     · intro h; apply hb1; rw [← inv_inv b, h, inv_one, sub_self]
@@ -1150,10 +1152,10 @@ private theorem isRupert_prism_of_pairs {V : Finset ℝ³} (hS : Six V) {l m : �
 
 /-- If every point has an O-partner, `V` is a prism and
 Rupert. -/
-theorem isRupert_of_all_partners {V : Finset ℝ³} (hS : Six V) {l m : ℝ³ → ℝ}
-    (hF : GaleFrame V l m) (hall : ∀ i ∈ V, ∃ j ∈ V, IsOPair l m i j) : IsRupert V := by
+theorem hasInwardMotion_of_all_partners {V : Finset ℝ³} (hS : Six V) {l m : ℝ³ → ℝ}
+    (hF : GaleFrame V l m) (hall : ∀ i ∈ V, ∃ j ∈ V, IsOPair l m i j) : HasInwardMotion V := by
   obtain ⟨A, A', B, B', C, C', hV, hnd, hA, hB, hC⟩ := exists_three_pairs hS hF hall
-  exact isRupert_prism_of_pairs hS hF hV hnd hA hB hC
+  exact hasInwardMotion_prism_of_pairs hS hF hV hnd hA hB hC
 
 end Minimality
 

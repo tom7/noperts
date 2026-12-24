@@ -19,9 +19,9 @@ open Minimality.TailK2Close Minimality.CoverOB1 Minimality.FootView126 Minimalit
 
 variable {x : Fin 7 → ℝ³}
 
-/-- Astra's `h` (C-coefficient of the 236 foot vector `W0 = pA + mB + hC`). -/
+/-- `h`: the C-coefficient of the 236 foot vector `W0 = pA + mB + hC`. -/
 noncomputable abbrev hF (x : Fin 7 → ℝ³) : ℝ := WallEdges.hh x
-/-- Astra's `m`. -/
+/-- `m`: the B-coefficient of the foot vector `W0`. -/
 noncomputable abbrev mF (x : Fin 7 → ℝ³) : ℝ := WallEdges.mm x
 
 /-- foot tie `h (X+Y+2k) = n x - p J` with `n = p (1+w)`, unnormalised Gram:

@@ -12,7 +12,7 @@ public import Minimality.G10DUWire
 set_option autoImplicit false
 
 /-!
-# A100: leaf b, the weakened facet-025 normal certificate `Sig36` (Astra A97 sec. 1)
+# A100: leaf b, the weakened facet-025 normal certificate `Sig36`
 Layers: (1) generic tertiary direction, lex-sign dichotomies; (2) six rims 0125, 01625, 06125, 046125, 0625, 04625
 (`cnfRU` with all unknown depth orders as clauses); (3) the view `(N2, tilt)`; (4) geometry inputs and assembly.
 -/
@@ -141,7 +141,7 @@ theorem rm06125_ok : cnfRU 5 [[(1,0)], [(2,0)], [(0,3), (3,0)], [(0,4), (4,0)], 
 
 /-! ### (3) the view `(N2, tilt)` for `Sig36` -/
 
-/-! ### (4) geometry inputs from the leaf hypotheses (Astra A97 sec. 1a, 1b) -/
+/-! ### (4) geometry inputs from the leaf hypotheses -/
 
 def LeafHyp (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop :=
   T24.Corner.CoreRestDomain x F s t ∧ Yf x 3 1 ≤ 1 ∧ Yf x 3 2 ≤ 1 ∧ U36g.Residue236 F ∧ Res236K.P4 x ≤ 0 ∧
@@ -149,6 +149,6 @@ def LeafHyp (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop :=
     ¬ EdgeOrbitMirror.OrientA x s ∧ ¬ EdgeOrbitMirror.OrientB x t ∧
     oblX0 x 3 ≤ max (oblX0 x 4) (oblX0 x 5) ∧ oblX0 x 3 < 1 ∧ A65.tau x ≤ 0
 
-/-! ### (5) the reciprocal side (Astra A100 sec. 1) -/
+/-! ### (5) the reciprocal side -/
 
 end Minimality.A100

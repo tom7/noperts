@@ -1940,6 +1940,37 @@ def PictureSymmetricPoseNoPassage : Prop :=
 
 end EqualWidth
 
+section LocallyRupert
+
+/-- `vs` is *locally Rupert* if it has passages arbitrarily close to the trivial position, where
+both copies are turned the same way and nothing moves: For every `ε > 0` there is a passage whose
+inner and outer rotations differ by less than `ε` in every entry, and whose offset is shorter than
+`ε`. The trivial position itself is never a passage. The conditions are those of `IsRupert`, with
+the two bounds added. -/
+def IsLocallyRupert (vs : Finset ℝ³) : Prop :=
+  ∀ ε : ℝ, 0 < ε →
+    ∃ inner_rotation ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,
+    ∃ inner_offset : EuclideanSpace ℝ (Fin 2),
+    ∃ outer_rotation ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,
+    (∀ i j, |(inner_rotation - outer_rotation) i j| < ε) ∧ ‖inner_offset‖ < ε ∧
+    let hull := convexHull ℝ (vs : Set ℝ³)
+    let inner_shadow := { inner_offset + proj_xy (inner_rotation.toEuclideanLin p) | p ∈ hull }
+    let outer_shadow := { proj_xy (outer_rotation.toEuclideanLin p) | p ∈ hull }
+    inner_shadow ⊆ interior outer_shadow
+
+/-- A locally Rupert solid is Rupert. -/
+def LocallyRupertIsRupert : Prop :=
+  ∀ vs : Finset ℝ³, IsLocallyRupert vs → IsRupert vs
+
+/-- **Solids with at most six vertices are locally Rupert.** Every solid spanned by at most six
+points has passages arbitrarily close to the trivial position. This strengthens
+`NotExistsNonRupertPolyhedronBelowSizeSeven`, which asks for one passage. -/
+def AtMostSixVerticesLocallyRupert : Prop :=
+  ∀ vs : Finset ℝ³, vs.card ≤ 6 → (interior (convexHull ℝ (vs : Set ℝ³))).Nonempty →
+    IsLocallyRupert vs
+
+end LocallyRupert
+
 section Stieltjes
 
 /-- **Stieltjes decomposition of symmetric positive definite matrices with nonpositive off-diagonals.**

@@ -125,7 +125,7 @@ private theorem depth_rotX_mul (c s : ℝ) (R : Matrix (Fin 3) (Fin 3) ℝ) (v :
 vertical and pointing up), `Z` is strictly between `X` and `Y` in the first
 coordinate and above the line `XY`, and for small tilts `ε > 0` towards the
 second axis `Z` is deeper than `X` or `Y`.  Then the prism is Rupert. -/
-private theorem isRupert_prism_view {X Y Z w : ℝ³} {R₁ : Matrix (Fin 3) (Fin 3) ℝ} (hR₁ : R₁ ∈ SO3) {lam : ℝ} (hlam : 0 < lam)
+private theorem hasInwardMotion_prism_view {X Y Z w : ℝ³} {R₁ : Matrix (Fin 3) (Fin 3) ℝ} (hR₁ : R₁ ∈ SO3) {lam : ℝ} (hlam : 0 < lam)
     (hw : R₁.toEuclideanLin w = lam • ez)
     (h1 : (R₁.toEuclideanLin X) 0 < (R₁.toEuclideanLin Z) 0)
     (h2 : (R₁.toEuclideanLin Z) 0 < (R₁.toEuclideanLin Y) 0)
@@ -136,7 +136,7 @@ private theorem isRupert_prism_view {X Y Z w : ℝ³} {R₁ : Matrix (Fin 3) (Fi
         Real.sin ε * (R₁.toEuclideanLin X) 1 + Real.cos ε * (R₁.toEuclideanLin X) 2 ∨
       Real.sin ε * (R₁.toEuclideanLin Z) 1 + Real.cos ε * (R₁.toEuclideanLin Z) 2 <
         Real.sin ε * (R₁.toEuclideanLin Y) 1 + Real.cos ε * (R₁.toEuclideanLin Y) 2) :
-    IsRupert {X, Y, Z, X + w, Y + w, Z + w} := by
+    HasInwardMotion {X, Y, Z, X + w, Y + w, Z + w} := by
   classical
   have hw0 : (R₁.toEuclideanLin w) 0 = 0 := by rw [hw]; simp [ez]
   have hw1 : (R₁.toEuclideanLin w) 1 = 0 := by rw [hw]; simp [ez]
@@ -209,7 +209,8 @@ private theorem isRupert_prism_view {X Y Z w : ℝ³} {R₁ : Matrix (Fin 3) (Fi
     apply hpent.1.injective
     rw [← congrFun hPx i, ← congrFun hPx j]
     simp only [hij]
-  refine isRupert_of_open_unimodal V hR₀ (quint X (X + w) (Y + w) Y Z) hxV hinj ?_ ?_ PentaCond
+  refine hasInwardMotion_of_open_unimodal V hR₀ (quint X (X + w) (Y + w) Y Z) hxV hinj ?_ ?_
+      PentaCond
     isOpen_pentaCond ?_ (fun z hz hQ => isCyclicUnimodal_five hz hQ)
   · rw [hPx]; exact hpent.1
   · intro v hv hvx i
@@ -247,7 +248,8 @@ private theorem rotZ_mul_apply (c s : ℝ) (R : Matrix (Fin 3) (Fin 3) ℝ) (v :
 projection of `Z` strictly between those of `X` and `Y`, `Z` lies left of
 `XY`, and either `Z` is strictly below `X` or `Y` in depth, or `X, Z` have equal
 depth and `Z` is behind `X` across `a`.  Then the prism is Rupert. -/
-private theorem isRupert_prism_frame {X Y Z w : ℝ³} {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R ∈ SO3)
+private theorem hasInwardMotion_prism_frame {X Y Z w : ℝ³} {R : Matrix (Fin 3) (Fin 3) ℝ}
+    (hR : R ∈ SO3)
     {lam : ℝ} (hlam : 0 < lam) (hw : R.toEuclideanLin w = lam • ez) (a : ℝ²)
     (ha1 : 0 < ⟪a, proj_xy (R.toEuclideanLin Z) - proj_xy (R.toEuclideanLin X)⟫)
     (ha2 : 0 < ⟪a, proj_xy (R.toEuclideanLin Y) - proj_xy (R.toEuclideanLin Z)⟫)
@@ -257,7 +259,7 @@ private theorem isRupert_prism_frame {X Y Z w : ℝ³} {R : Matrix (Fin 3) (Fin 
         (R.toEuclideanLin Z) 2 < (R.toEuclideanLin Y) 2) ∨
       ((R.toEuclideanLin Z) 2 = (R.toEuclideanLin X) 2 ∧
         cross2 a (proj_xy (R.toEuclideanLin Z) - proj_xy (R.toEuclideanLin X)) < 0)) :
-    IsRupert {X, Y, Z, X + w, Y + w, Z + w} := by
+    HasInwardMotion {X, Y, Z, X + w, Y + w, Z + w} := by
   set na := Real.sqrt (a 0 ^ 2 + a 1 ^ 2) with hna
   have ha0 : a ≠ 0 := by rintro rfl; simp at ha1
   have hpos : 0 < a 0 ^ 2 + a 1 ^ 2 := by
@@ -286,7 +288,7 @@ private theorem isRupert_prism_frame {X Y Z w : ℝ³} {R : Matrix (Fin 3) (Fin 
   have hw' : R₁.toEuclideanLin w = lam • ez := by
     rw [hR₁def, rotZ_mul_apply, hw]
     ext i; fin_cases i <;> simp [ez]
-  refine isRupert_prism_view hR₁ hlam hw' ?_ ?_ ?_ ?_
+  refine hasInwardMotion_prism_view hR₁ hlam hw' ?_ ?_ ?_ ?_
   · rw [hc0, hc0]
     rw [inner_sub_right] at ha1
     exact div_lt_div_of_pos_right (by linarith) hna0
@@ -416,10 +418,10 @@ private theorem exists_dir_between_obtuse {e f : ℝ²} (h : 0 < cross2 e f) (ho
 /-- **Translation prisms, one vertex.**  For a labelling `X, Y, Z` of the
 triangle with `w` off its plane: if `Z` is strictly below `X` or `Y` along `w`,
 or `w ⟂ T` and the angle at `Z` is obtuse, the prism is Rupert. -/
-private theorem isRupert_prism_vertex {X Y Z w : ℝ³} (hD : ⟪cross (Y - X) (Z - X), w⟫ ≠ 0)
+private theorem hasInwardMotion_prism_vertex {X Y Z w : ℝ³} (hD : ⟪cross (Y - X) (Z - X), w⟫ ≠ 0)
     (hcase : (⟪w, Z⟫ < ⟪w, X⟫ ∨ ⟪w, Z⟫ < ⟪w, Y⟫) ∨
       (⟪w, Z⟫ = ⟪w, X⟫ ∧ ⟪w, Z⟫ = ⟪w, Y⟫ ∧ ⟪X - Z, Y - Z⟫ < 0)) :
-    IsRupert {X, Y, Z, X + w, Y + w, Z + w} := by
+    HasInwardMotion {X, Y, Z, X + w, Y + w, Z + w} := by
   have hw0 : w ≠ 0 := by rintro rfl; simp at hD
   obtain ⟨R, hR, lam, hlam, hRw⟩ := exists_rotation_to_ez_pos w hw0
   set p : ℝ³ → ℝ² := fun v => proj_xy (R.toEuclideanLin v) with hp
@@ -435,7 +437,7 @@ private theorem isRupert_prism_vertex {X Y Z w : ℝ³} (hD : ⟪cross (Y - X) (
   -- the oriented case
   have main : ∀ X Y : ℝ³, ((⟪w, Z⟫ < ⟪w, X⟫ ∨ ⟪w, Z⟫ < ⟪w, Y⟫) ∨
       (⟪w, Z⟫ = ⟪w, X⟫ ∧ ⟪w, Z⟫ = ⟪w, Y⟫ ∧ ⟪X - Z, Y - Z⟫ < 0)) →
-      0 < cross2 (p Y - p X) (p Z - p X) → IsRupert {X, Y, Z, X + w, Y + w, Z + w} := by
+      0 < cross2 (p Y - p X) (p Z - p X) → HasInwardMotion {X, Y, Z, X + w, Y + w, Z + w} := by
     intro X Y hc h3
     have hlt : ∀ U V, ⟪w, U⟫ < ⟪w, V⟫ → (R.toEuclideanLin U) 2 < (R.toEuclideanLin V) 2 :=
       fun U V h => by rw [← hdepth, ← hdepth] at h; exact lt_of_mul_lt_mul_left h hlam.le
@@ -443,7 +445,8 @@ private theorem isRupert_prism_vertex {X Y Z w : ℝ³} (hD : ⟪cross (Y - X) (
       fun U V h => by rw [← hdepth, ← hdepth] at h; exact mul_left_cancel₀ hlam.ne' h
     rcases hc with hc | ⟨hZX, hZY, hob⟩
     · obtain ⟨a, ha1, ha2⟩ := exists_dir_between h3
-      refine isRupert_prism_frame hR hlam hRw a ha1 (by rwa [sub_sub_sub_cancel_right] at ha2) h3
+      refine hasInwardMotion_prism_frame hR hlam hRw a ha1
+          (by rwa [sub_sub_sub_cancel_right] at ha2) h3
         (Or.inl ?_)
       rcases hc with hc | hc
       · exact Or.inl (hlt _ _ hc)
@@ -457,7 +460,8 @@ private theorem isRupert_prism_vertex {X Y Z w : ℝ³} (hD : ⟪cross (Y - X) (
           inner_toEuclideanLin_SO3 hR]
         exact hob
       obtain ⟨a, ha1, ha2, ha3⟩ := exists_dir_between_obtuse h3 hob'
-      exact isRupert_prism_frame hR hlam hRw a ha1 (by rwa [sub_sub_sub_cancel_right] at ha2) h3
+      exact hasInwardMotion_prism_frame hR hlam hRw a ha1 (by rwa [sub_sub_sub_cancel_right] at ha2)
+          h3
         (Or.inr ⟨heq _ _ hZX, ha3⟩)
   have hne : cross2 (p Y - p X) (p Z - p X) ≠ 0 := by
     intro h0; apply hD; rw [← hcr, h0, mul_zero]
@@ -478,10 +482,11 @@ private theorem isRupert_prism_vertex {X Y Z w : ℝ³} (hD : ⟪cross (Y - X) (
 `T = ABC` and `w` not parallel to its plane.  If `w` is not perpendicular to
 the plane of `T`, or `T` has an obtuse angle, `K` is Rupert.  (Right prisms over
 non-obtuse triangles remain open.) -/
-theorem isRupert_translationPrism (A B C w : ℝ³) (hind : AffineIndependent ℝ ![A, B, C, A + w])
+theorem hasInwardMotion_translationPrism (A B C w : ℝ³)
+    (hind : AffineIndependent ℝ ![A, B, C, A + w])
     (h : ⟪w, B - A⟫ ≠ 0 ∨ ⟪w, C - A⟫ ≠ 0 ∨ ⟪B - A, C - A⟫ < 0 ∨ ⟪A - B, C - B⟫ < 0 ∨
       ⟪A - C, B - C⟫ < 0) :
-    IsRupert {A, B, C, A + w, B + w, C + w} := by
+    HasInwardMotion {A, B, C, A + w, B + w, C + w} := by
   have hD : ⟪cross (B - A) (C - A), w⟫ ≠ 0 := by
     intro h0
     exact not_coplanar_of_affineIndependent hind
@@ -502,16 +507,16 @@ theorem isRupert_translationPrism (A B C w : ℝ³) (hind : AffineIndependent �
   by_cases ha : ⟪w, B⟫ - ⟪w, A⟫ ≠ 0 ∨ ⟪w, C⟫ - ⟪w, A⟫ ≠ 0
   · -- (a) `w` is not perpendicular to `T`: a lowest vertex
     by_cases hA : ⟪w, A⟫ < ⟪w, B⟫ ∨ ⟪w, A⟫ < ⟪w, C⟫
-    · rw [← sBCA]; exact isRupert_prism_vertex hBCA (Or.inl hA)
+    · rw [← sBCA]; exact hasInwardMotion_prism_vertex hBCA (Or.inl hA)
     push Not at hA
     rcases hA.1.lt_or_eq with hB | hB
-    · rw [← sACB]; exact isRupert_prism_vertex hACB (Or.inl (Or.inl hB))
+    · rw [← sACB]; exact hasInwardMotion_prism_vertex hACB (Or.inl (Or.inl hB))
     · have hC : ⟪w, C⟫ < ⟪w, A⟫ := by
         refine lt_of_le_of_ne hA.2 fun hC => ?_
         rcases ha with ha | ha
         · exact ha (by rw [hB]; ring)
         · exact ha (by rw [hC]; ring)
-      exact isRupert_prism_vertex hD (Or.inl (Or.inl hC))
+      exact hasInwardMotion_prism_vertex hD (Or.inl (Or.inl hC))
   · -- (b) `w ⟂ T` and an obtuse angle
     push Not at ha
     have hAB : ⟪w, A⟫ = ⟪w, B⟫ := by linarith [ha.1]
@@ -519,10 +524,10 @@ theorem isRupert_translationPrism (A B C w : ℝ³) (hind : AffineIndependent �
     rcases h with h | h | h | h | h
     · exact absurd ha.1 h
     · exact absurd ha.2 h
-    · rw [← sBCA]; exact isRupert_prism_vertex hBCA (Or.inr ⟨hAB, hAC, h⟩)
+    · rw [← sBCA]; exact hasInwardMotion_prism_vertex hBCA (Or.inr ⟨hAB, hAC, h⟩)
     · rw [← sACB]
-      exact isRupert_prism_vertex hACB (Or.inr ⟨hAB.symm, hAB.symm.trans hAC, h⟩)
-    · exact isRupert_prism_vertex hD (Or.inr ⟨hAC.symm, hAC.symm.trans hAB, h⟩)
+      exact hasInwardMotion_prism_vertex hACB (Or.inr ⟨hAB.symm, hAB.symm.trans hAC, h⟩)
+    · exact hasInwardMotion_prism_vertex hD (Or.inr ⟨hAC.symm, hAC.symm.trans hAB, h⟩)
 
 end Minimality
 

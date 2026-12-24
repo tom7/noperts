@@ -7,13 +7,13 @@ public import Minimality.Coplanar
 /-!
 # The waist lemma and the bipyramid theorem
 
-`isRupert_of_waist`: Theorem 5 when the silhouette plane is `z = 0`: the
+`hasInwardMotion_of_waist`: Theorem 5 when the silhouette plane is `z = 0`: the
 points of `Q` project, along an oblique direction `u₀`, into the interior of
 the waist polygon `conv (proj_xy P)`.  The proof tilts `u₀` to a nearby
 generic view (avoiding the finitely many bad planes `badNormals`), rotates it
 to the standard view, and applies `exists_firstOrderInward_of_plane` (L2, L3,
-L4) and L1.  `isRupert_bipyramid` is the case `Q = {D, E}`, `u₀ = E - D`.
-The frame-free form is `isRupert_of_crossing` (Crossing.lean).
+L4) and L1.  `hasInwardMotion_bipyramid` is the case `Q = {D, E}`, `u₀ = E - D`.
+The frame-free form is `hasInwardMotion_of_crossing` (Crossing.lean).
 -/
 
 namespace Minimality
@@ -163,12 +163,12 @@ private theorem exists_avoid_badNormals {P : Finset ℝ³} (hP : ∀ p ∈ P, p 
 `P` lies in `z = 0`, and along the oblique direction `u₀` every point of `Q`
 projects into the interior of the waist polygon `conv (proj_xy P)`.  Then
 `P ∪ Q` is Rupert (at a slightly tilted generic view). -/
-theorem isRupert_of_waist (P Q : Finset ℝ³) (hP : ∀ p ∈ P, p 2 = 0)
+theorem hasInwardMotion_of_waist (P Q : Finset ℝ³) (hP : ∀ p ∈ P, p 2 = 0)
     (hint : (interior (convexHull ℝ ((P.image proj_xy : Finset ℝ²) : Set ℝ²))).Nonempty)
     (u₀ : ℝ³) (hu₀ : u₀ 2 ≠ 0)
     (hQ : ∀ q ∈ Q, proj_xy (q - (q 2 / u₀ 2) • u₀) ∈
       interior (convexHull ℝ ((P.image proj_xy : Finset ℝ²) : Set ℝ²))) :
-    IsRupert (P ∪ Q) := by
+    HasInwardMotion (P ∪ Q) := by
   classical
   set V := P ∪ Q with hVdef
   set Fp := convexHull ℝ ((P.image proj_xy : Finset ℝ²) : Set ℝ²) with hFp
@@ -308,7 +308,16 @@ theorem isRupert_of_waist (P Q : Finset ℝ³) (hP : ∀ p ∈ P, p 2 = 0)
         real_inner_smul_right]
       exact mul_ne_zero (inv_ne_zero hr)
         (inner_ne_zero_of_badNormals hP u hgen_t _ hδ'))
-  exact isRupert_of_firstOrderInward_image V R hR ω τ hfo
+  exact hasInwardMotion_of_firstOrderInward_image V R hR ω τ hfo
+
+/-- `hasInwardMotion_of_waist`, as a passage. -/
+theorem isRupert_of_waist (P Q : Finset ℝ³) (hP : ∀ p ∈ P, p 2 = 0)
+    (hint : (interior (convexHull ℝ ((P.image proj_xy : Finset ℝ²) : Set ℝ²))).Nonempty)
+    (u₀ : ℝ³) (hu₀ : u₀ 2 ≠ 0)
+    (hQ : ∀ q ∈ Q, proj_xy (q - (q 2 / u₀ 2) • u₀) ∈
+      interior (convexHull ℝ ((P.image proj_xy : Finset ℝ²) : Set ℝ²))) :
+    IsRupert (P ∪ Q) :=
+  (hasInwardMotion_of_waist P Q hP hint u₀ hu₀ hQ).isRupert
 
 end Minimality
 

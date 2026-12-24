@@ -22,7 +22,7 @@ condition only concerns the points projecting to the boundary of `S`
 
 The rotation curve `R_s` is arbitrary as long as `R 0 = 1` and `R' 0 = [ω]×`
 entrywise (`eventually_innerShadow_subset`), e.g. `R_s = exp(s[ω]×)`; for the
-`IsRupert` corollary we use the Cayley curve
+passages themselves we use the Cayley curve
 `rotCurve ω s`, the rational rotation with Cayley vector `(s/2)ω`, which is in
 `SO(3)` for every `s` (same formula as `Noperts.cayleyMatrix`).
 -/
@@ -213,23 +213,184 @@ private theorem hasDerivAt_rotCurve (ω : ℝ³) (i j : Fin 3) :
   rw [hfun]
   exact h
 
-/-- **Lemma 1, Rupert form** (standard view): a strictly inward first-order
-motion makes `V` Rupert, with `R₁ = rotCurve ω s`, offset `s • Pτ`, `R₂ = 1`
-for small `s > 0`. -/
-theorem isRupert_of_firstOrderInward (V : Finset ℝ³) (ω τ : ℝ³)
-    (h : FirstOrderInward V ω τ) : IsRupert V := by
-  have hev := eventually_innerShadow_subset V ω τ h (rotCurve ω) (rotCurve_zero ω)
-    (hasDerivAt_rotCurve ω)
-  obtain ⟨s, hs⟩ := hev.exists
-  exact (isRupert_iff_shadows V).mpr
-    ⟨rotCurve ω s, cayley_mem_SO3 _, s • proj_xy τ, 1, one_mem _, hs⟩
+/-- **Lemma 1 along the Cayley curve** (standard view): a strictly inward first-order motion gives a
+passage with inner rotation `rotCurve ω s`, offset `s • Pτ` and outer rotation `1` for every small
+`s > 0`. -/
+theorem eventually_innerShadow_rotCurve_subset (V : Finset ℝ³) (ω τ : ℝ³)
+    (h : FirstOrderInward V ω τ) :
+    ∀ᶠ s in 𝓝[>] (0 : ℝ),
+      innerShadow (rotCurve ω s) (s • proj_xy τ) (convexHull ℝ (V : Set ℝ³)) ⊆
+        interior (outerShadow 1 (convexHull ℝ (V : Set ℝ³))) :=
+  eventually_innerShadow_subset V ω τ h (rotCurve ω) (rotCurve_zero ω) (hasDerivAt_rotCurve ω)
 
-/-- **Lemma 1, Rupert form** at the view of a rotation `Q`, i.e. view
+/-!
+### Solids with an inward motion
+
+`HasInwardMotion V` is the common conclusion of the first-order criteria: at some view there is a
+strictly inward first-order motion.  It depends only on the hull and is invariant under rigid
+motions, and it gives passages arbitrarily close to the trivial position
+(`HasInwardMotion.exists_passages_near`), in particular one passage (`HasInwardMotion.isRupert`).
+-/
+
+/-- `V` has a strictly inward first-order motion at the view of some rotation `Q`, i.e. in view
 direction `Qᵀ ez`. -/
+def HasInwardMotion (V : Finset ℝ³) : Prop :=
+  ∃ Q ∈ SO3, ∃ ω τ : ℝ³, FirstOrderInward (V.image (Matrix.toEuclideanLin Q)) ω τ
+
+/-- The shadow of a rotated hull. -/
+private theorem innerShadow_image (R Q : Matrix (Fin 3) (Fin 3) ℝ) (o : ℝ²) (V : Finset ℝ³) :
+    innerShadow R o (convexHull ℝ ((V.image Q.toEuclideanLin : Finset ℝ³) : Set ℝ³)) =
+      innerShadow (R * Q) o (convexHull ℝ (V : Set ℝ³)) := by
+  rw [Finset.coe_image, ← Q.toEuclideanLin.image_convexHull]
+  ext x
+  simp [innerShadow, Matrix.toLpLin_apply, Matrix.mulVec_mulVec]
+
+private theorem outerShadow_eq_innerShadow (R : Matrix (Fin 3) (Fin 3) ℝ) (S : Set ℝ³) :
+    outerShadow R S = innerShadow R 0 S := by
+  simp [outerShadow, innerShadow]
+
+/-- **Passages near the trivial position.** If `V` has an inward motion, there is one outer
+rotation `R₂` such that for every `ε > 0` some inner rotation, entrywise `ε`-close to `R₂`, and some
+offset shorter than `ε` give a passage. -/
+theorem HasInwardMotion.exists_passages_near {V : Finset ℝ³} (h : HasInwardMotion V) :
+    ∃ R₂ ∈ SO3, ∀ ε > (0 : ℝ), ∃ R₁ ∈ SO3, ∃ o : ℝ²,
+      (∀ i j, |R₁ i j - R₂ i j| < ε) ∧ ‖o‖ < ε ∧
+      innerShadow R₁ o (convexHull ℝ (V : Set ℝ³)) ⊆
+        interior (outerShadow R₂ (convexHull ℝ (V : Set ℝ³))) := by
+  obtain ⟨Q, hQ, ω, τ, hfo⟩ := h
+  refine ⟨Q, hQ, fun ε hε => ?_⟩
+  have hev := eventually_innerShadow_rotCurve_subset _ ω τ hfo
+  have hcurve : ∀ i j, ∀ᶠ s in 𝓝[>] (0 : ℝ), |(rotCurve ω s * Q) i j - Q i j| < ε := by
+    intro i j
+    have hc : ContinuousAt (fun s => |(rotCurve ω s * Q) i j - Q i j|) 0 := by
+      simp only [Matrix.mul_apply, Fin.sum_univ_three]
+      have hk := fun k => (hasDerivAt_rotCurve ω i k).continuousAt
+      exact ((((hk 0).mul_const _).add ((hk 1).mul_const _)).add ((hk 2).mul_const _)
+        |>.sub_const _).abs
+    exact nhdsWithin_le_nhds (hc.eventually_lt_const (by simpa [rotCurve_zero] using hε))
+  have hoff : ∀ᶠ s in 𝓝[>] (0 : ℝ), ‖s • proj_xy τ‖ < ε := by
+    have hc : ContinuousAt (fun s : ℝ => ‖s • proj_xy τ‖) 0 := by fun_prop
+    exact nhdsWithin_le_nhds (hc.eventually_lt_const (by simpa using hε))
+  obtain ⟨s, hs, hR, ho⟩ := (hev.and
+    ((eventually_all.mpr fun i => eventually_all.mpr (hcurve i)).and hoff)).exists
+  refine ⟨rotCurve ω s * Q, Submonoid.mul_mem _ (cayley_mem_SO3 _) hQ, s • proj_xy τ, hR, ho, ?_⟩
+  rwa [outerShadow_eq_innerShadow, innerShadow_image, innerShadow_image, one_mul,
+    ← outerShadow_eq_innerShadow] at hs
+
+/-- **Lemma 1, Rupert form**: a solid with an inward motion is Rupert. -/
+theorem HasInwardMotion.isRupert {V : Finset ℝ³} (h : HasInwardMotion V) : IsRupert V := by
+  obtain ⟨R₂, hR₂, hnear⟩ := h.exists_passages_near
+  obtain ⟨R₁, hR₁, o, -, -, hsub⟩ := hnear 1 one_pos
+  exact (isRupert_iff_shadows V).mpr ⟨R₁, hR₁, o, R₂, hR₂, hsub⟩
+
+/-- A strictly inward first-order motion at the view of a rotation `Q`. -/
+theorem hasInwardMotion_of_firstOrderInward_image (V : Finset ℝ³) (Q : Matrix (Fin 3) (Fin 3) ℝ)
+    (hQ : Q ∈ SO3) (ω τ : ℝ³) (h : FirstOrderInward (V.image Q.toEuclideanLin) ω τ) :
+    HasInwardMotion V :=
+  ⟨Q, hQ, ω, τ, h⟩
+
+/-- `hasInwardMotion_of_firstOrderInward_image`, as a passage. -/
 theorem isRupert_of_firstOrderInward_image (V : Finset ℝ³) (Q : Matrix (Fin 3) (Fin 3) ℝ)
     (hQ : Q ∈ SO3) (ω τ : ℝ³) (h : FirstOrderInward (V.image Q.toEuclideanLin) ω τ) :
     IsRupert V :=
-  isRupert_of_isRupert_image_rotation Q hQ V (isRupert_of_firstOrderInward _ ω τ h)
+  (hasInwardMotion_of_firstOrderInward_image V Q hQ ω τ h).isRupert
+
+/-- Having an inward motion is invariant under rotating the points. -/
+theorem hasInwardMotion_of_hasInwardMotion_image_rotation (R : Matrix (Fin 3) (Fin 3) ℝ)
+    (hR : R ∈ SO3) (V : Finset ℝ³) (h : HasInwardMotion (V.image R.toEuclideanLin)) :
+    HasInwardMotion V := by
+  obtain ⟨Q, hQ, ω, τ, hfo⟩ := h
+  refine ⟨Q * R, Submonoid.mul_mem _ hQ hR, ω, τ, ?_⟩
+  rwa [Finset.image_image, show (Q.toEuclideanLin ∘ R.toEuclideanLin) = (Q * R).toEuclideanLin by
+    funext p; simp [Matrix.toLpLin_apply, Matrix.mulVec_mulVec]] at hfo
+
+/-- A strictly inward direction stays strictly inward for a smaller step. -/
+private theorem step_mem_interior {S : Set ℝ²} (hS : Convex ℝ S) {p d : ℝ²} (hp : p ∈ S)
+    {ε δ : ℝ} (hin : p + ε • d ∈ interior S) (hδ : 0 < δ) (hle : δ ≤ ε) :
+    p + δ • d ∈ interior S := by
+  have hε : 0 < ε := hδ.trans_le hle
+  have h := hS.combo_self_interior_mem_interior hp hin
+    (sub_nonneg.mpr ((div_le_one hε).mpr hle)) (div_pos hδ hε) (sub_add_cancel 1 (δ / ε))
+  convert h using 1
+  rw [smul_add, smul_smul, div_mul_cancel₀ _ hε.ne', sub_smul, one_smul]
+  abel
+
+/-- A motion that is strictly inward at `V` is strictly inward at every point of `conv V`. -/
+theorem FirstOrderInward.isInwardAt_of_mem_convexHull {V : Finset ℝ³} {ω τ : ℝ³}
+    (h : FirstOrderInward V ω τ) {x : ℝ³} (hx : x ∈ convexHull ℝ (V : Set ℝ³)) :
+    IsInwardAt (proj_xy '' convexHull ℝ (V : Set ℝ³)) (proj_xy x) (screenVel ω τ x) := by
+  set S := proj_xy '' convexHull ℝ (V : Set ℝ³) with hSdef
+  have hS : Convex ℝ S := by
+    rw [hSdef, show (proj_xy : ℝ³ → ℝ²) = projL from rfl]
+    exact (convex_convexHull ℝ _).linear_image projL
+  -- one step length for all points of `V`
+  have hstep : ∀ᶠ ε in 𝓝[>] (0 : ℝ), ∀ v ∈ V, proj_xy v + ε • screenVel ω τ v ∈ interior S := by
+    rw [eventually_all_finset]
+    intro v hv
+    obtain ⟨ε, hε, hin⟩ := h v hv
+    filter_upwards [Ioo_mem_nhdsGT hε] with δ hδ
+    exact step_mem_interior hS ⟨v, subset_convexHull ℝ _ hv, rfl⟩ hin hδ.1 hδ.2.le
+  obtain ⟨ε, hε, hpos⟩ := (hstep.and self_mem_nhdsWithin).exists
+  refine ⟨ε, hpos, ?_⟩
+  -- the step is an affine map of the point
+  let L : ℝ³ →ₗ[ℝ] ℝ² := projL + ε • (projL ∘ₗ (crossMatrix ω).toEuclideanLin)
+  let f : ℝ³ →ᵃ[ℝ] ℝ² := (AffineEquiv.constVAdd ℝ ℝ² (ε • proj_xy τ)).toAffineMap.comp L.toAffineMap
+  have hf : ∀ y, f y = proj_xy y + ε • screenVel ω τ y := fun y => by
+    simp only [f, L, AffineMap.comp_apply, LinearMap.coe_toAffineMap, AffineEquiv.coe_toAffineMap,
+      AffineEquiv.constVAdd_apply, vadd_eq_add, LinearMap.add_apply, LinearMap.smul_apply,
+      LinearMap.comp_apply, projL_apply, screenVel, proj_xy_add', smul_add]
+    abel
+  have hsub : convexHull ℝ (V : Set ℝ³) ⊆ f ⁻¹' interior S :=
+    convexHull_min (fun v hv => by simpa [hf] using hε v hv) (hS.interior.affine_preimage f)
+  simpa [hf] using hsub hx
+
+/-- `HasInwardMotion V` depends only on `convexHull ℝ V`. -/
+theorem hasInwardMotion_congr_hull {V V' : Finset ℝ³}
+    (h : convexHull ℝ (V : Set ℝ³) = convexHull ℝ (V' : Set ℝ³)) :
+    HasInwardMotion V ↔ HasInwardMotion V' := by
+  suffices key : ∀ {V V' : Finset ℝ³}, convexHull ℝ (V : Set ℝ³) = convexHull ℝ (V' : Set ℝ³) →
+      HasInwardMotion V → HasInwardMotion V' from ⟨key h, key h.symm⟩
+  rintro V V' h ⟨Q, hQ, ω, τ, hfo⟩
+  have himg : convexHull ℝ ((V.image Q.toEuclideanLin : Finset ℝ³) : Set ℝ³) =
+      convexHull ℝ ((V'.image Q.toEuclideanLin : Finset ℝ³) : Set ℝ³) := by
+    rw [Finset.coe_image, Finset.coe_image, ← Q.toEuclideanLin.image_convexHull,
+      ← Q.toEuclideanLin.image_convexHull, h]
+  refine ⟨Q, hQ, ω, τ, fun v hv => ?_⟩
+  rw [← himg]
+  exact hfo.isInwardAt_of_mem_convexHull (himg ▸ subset_convexHull ℝ _ hv)
+
+/-- Having an inward motion is invariant under translating the points: the offset velocity changes
+by `-ω × Qc`. -/
+theorem hasInwardMotion_of_hasInwardMotion_image_add (c : ℝ³) (V : Finset ℝ³)
+    (h : HasInwardMotion (V.image (c + ·))) : HasInwardMotion V := by
+  obtain ⟨Q, hQ, ω, τ, hfo⟩ := h
+  set c' := Q.toEuclideanLin c with hc'
+  refine ⟨Q, hQ, ω, τ + (crossMatrix ω).toEuclideanLin c', fun y hy => ?_⟩
+  obtain ⟨v, hv, rfl⟩ := Finset.mem_image.mp hy
+  obtain ⟨ε, hε, hin⟩ := hfo (Q.toEuclideanLin (c + v))
+    (Finset.mem_image_of_mem _ (Finset.mem_image_of_mem _ hv))
+  refine ⟨ε, hε, ?_⟩
+  set S := proj_xy '' convexHull ℝ ((V.image Q.toEuclideanLin : Finset ℝ³) : Set ℝ³) with hSdef
+  -- the shadow of the translate is the translate of the shadow
+  have himg : proj_xy '' convexHull ℝ
+      (((V.image (c + ·)).image Q.toEuclideanLin : Finset ℝ³) : Set ℝ³) =
+        (Homeomorph.addRight (proj_xy c')) '' S := by
+    have hset : (((V.image (c + ·)).image Q.toEuclideanLin : Finset ℝ³) : Set ℝ³) =
+        (AffineEquiv.constVAdd ℝ ℝ³ c').toAffineMap '' (V.image Q.toEuclideanLin : Finset ℝ³) := by
+      simp only [Finset.coe_image, Set.image_image]
+      exact Set.image_congr fun x _ => by simp [hc']
+    rw [hset, ← AffineMap.image_convexHull, hSdef, Set.image_image, Set.image_image]
+    exact Set.image_congr fun x _ => by simp [proj_xy_add', add_comm]
+  rw [himg, ← (Homeomorph.addRight (proj_xy c')).image_interior] at hin
+  obtain ⟨q, hq, hqe⟩ := hin
+  have : q = proj_xy (Q.toEuclideanLin v) + ε • screenVel ω
+      (τ + (crossMatrix ω).toEuclideanLin c') (Q.toEuclideanLin v) := by
+    have hqe' : q + proj_xy c' = proj_xy (Q.toEuclideanLin (c + v)) +
+      ε • screenVel ω τ (Q.toEuclideanLin (c + v)) := hqe
+    rw [← add_right_cancel_iff (a := proj_xy c'), hqe']
+    simp only [screenVel, map_add, proj_xy_add', ← hc', smul_add]
+    abel
+  exact this ▸ hq
 
 end Minimality
 

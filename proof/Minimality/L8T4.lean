@@ -141,10 +141,10 @@ set_option maxHeartbeats 2000000 in
 `A K₁ T K₂`).  The views are `X - B` for `X` in the face `ACT` such that `K₁`
 and `K₂` project into the open side `AT` (an open segment of such `X`), tilted
 across that side. -/
-private theorem isRupert_T4_core {A B C T : ℝ³} (hΔ : det3 (B - A) (C - A) (T - A) ≠ 0)
+private theorem hasInwardMotion_T4_core {A B C T : ℝ³} (hΔ : det3 (B - A) (C - A) (T - A) ≠ 0)
     {c₁ t₁ γ₂ t₂ y : ℝ} (hc₁ : 0 < c₁) (ht₁ : 0 < t₁) (hγ₂ : 0 < γ₂) (ht₂ : 0 < t₂)
     (hy : 1 < y) (ha₁ : 0 < 1 + y * c₁ - c₁ - t₁) (ha₂ : 0 < 1 - y * γ₂ + γ₂ - t₂) :
-    IsRupert {A, B, C, T, A + cmb (B - A) (C - A) (T - A) (-(y * c₁)) c₁ t₁,
+    HasInwardMotion {A, B, C, T, A + cmb (B - A) (C - A) (T - A) (-(y * c₁)) c₁ t₁,
       A + cmb (B - A) (C - A) (T - A) (y * γ₂) (-γ₂) t₂} := by
   classical
   set f₁ := B - A
@@ -233,7 +233,7 @@ private theorem isRupert_T4_core {A B C T : ℝ³} (hΔ : det3 (B - A) (C - A) (
       convert this using 2 with i
       rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
         simp only [quad_0, quad_1, quad_2, quad_3, hdepth] <;> (try simp only [hdd]) <;> ring
-    refine isRupert_of_tilted_NWS4 V u₀ (σ • cmb f₁ f₂ f₃ 0 (-1) (1 / 2)) hu₀0
+    refine hasInwardMotion_of_tilted_NWS4 V u₀ (σ • cmb f₁ f₂ f₃ 0 (-1) (1 / 2)) hu₀0
       (quad (P 0 0 0) (P (y * γ₂) (-γ₂) t₂) (P 0 0 1) (P 0 1 0)) ?_ ?_ ?_ hQ
     · intro i; rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
         simp [hV, quad_0, quad_1, quad_2, quad_3]
@@ -268,7 +268,7 @@ private theorem isRupert_T4_core {A B C T : ℝ³} (hΔ : det3 (B - A) (C - A) (
       convert this using 2 with i
       rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
         simp only [quad_0, quad_1, quad_2, quad_3, hdepth] <;> (try simp only [hdd]) <;> ring
-    refine isRupert_of_tilted_NWS4 V u₀ (σ • cmb f₁ f₂ f₃ 0 1 (-1 / 2)) hu₀0
+    refine hasInwardMotion_of_tilted_NWS4 V u₀ (σ • cmb f₁ f₂ f₃ 0 1 (-1 / 2)) hu₀0
       (quad (P 0 0 0) (P (-(y * c₁)) c₁ t₁) (P 0 0 1) (P 0 1 0)) ?_ ?_ ?_ hQ
     · intro i; rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
         simp [hV, quad_0, quad_1, quad_2, quad_3]
@@ -319,10 +319,10 @@ private theorem t4eq_nws {p2 p3 s γ β t₁ t₂ : ℝ} (hs : 0 < s) (hγ : 0 <
 
 set_option maxHeartbeats 2000000 in
 /-- **T4, case `x = y = 1`**: the quad is parallel to `BC`; the view is `C - B`. -/
-private theorem isRupert_T4_eq {A B C T : ℝ³} (hΔ : det3 (B - A) (C - A) (T - A) ≠ 0)
+private theorem hasInwardMotion_T4_eq {A B C T : ℝ³} (hΔ : det3 (B - A) (C - A) (T - A) ≠ 0)
     {β t₁ γ t₂ : ℝ} (hβ : 0 < β) (ht₁ : 0 < t₁) (ht₁' : t₁ < 1) (hγ : 0 < γ) (ht₂ : 0 < t₂)
     (ht₂' : t₂ < 1) :
-    IsRupert {A, B, C, T, A + cmb (B - A) (C - A) (T - A) (-β) β t₁,
+    HasInwardMotion {A, B, C, T, A + cmb (B - A) (C - A) (T - A) (-β) β t₁,
       A + cmb (B - A) (C - A) (T - A) γ (-γ) t₂} := by
   classical
   set f₁ := B - A
@@ -369,7 +369,7 @@ private theorem isRupert_T4_eq {A B C T : ℝ³} (hΔ : det3 (B - A) (C - A) (T 
       convert this using 2 with i
       rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
         simp only [quad_0, quad_1, quad_2, quad_3, hdepth] <;> (try simp only [hdd]) <;> ring
-    refine isRupert_of_tilted_NWS4 V u₀ (σ • cmb f₁ f₂ f₃ 0 (-1) (1 / 2)) hu₀0
+    refine hasInwardMotion_of_tilted_NWS4 V u₀ (σ • cmb f₁ f₂ f₃ 0 (-1) (1 / 2)) hu₀0
       (quad (P 0 1 0) (P 0 0 0) (P γ (-γ) t₂) (P 0 0 1)) ?_ ?_ ?_ hQ
     · intro i; rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
         simp [hV, quad_0, quad_1, quad_2, quad_3]
@@ -404,7 +404,7 @@ private theorem isRupert_T4_eq {A B C T : ℝ³} (hΔ : det3 (B - A) (C - A) (T 
       convert this using 2 with i
       rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
         simp only [quad_0, quad_1, quad_2, quad_3, hdepth] <;> (try simp only [hdd]) <;> ring
-    refine isRupert_of_tilted_NWS4 V u₀ (σ • cmb f₁ f₂ f₃ 0 1 (-1 / 2)) hu₀0
+    refine hasInwardMotion_of_tilted_NWS4 V u₀ (σ • cmb f₁ f₂ f₃ 0 1 (-1 / 2)) hu₀0
       (quad (P 1 0 0) (P 0 0 0) (P (-β) β t₁) (P 0 0 1)) ?_ ?_ ?_ hQ
     · intro i; rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
         simp [hV, quad_0, quad_1, quad_2, quad_3]
@@ -435,8 +435,8 @@ private theorem isRupert_T4_eq {A B C T : ℝ³} (hΔ : det3 (B - A) (C - A) (T 
               (by simp only [detc]; clear * - hβ hγ ht₁ ht₂ h1 h2 Q1 Q2; linarith)
 
 /-- **Theorem 8.3.**  Every T4 is Rupert. -/
-theorem isRupert_T4 {A B C T K₁ K₂ : ℝ³} (h : IsT4 A B C T K₁ K₂) :
-    IsRupert {A, B, C, T, K₁, K₂} := by
+theorem hasInwardMotion_T4 {A B C T K₁ K₂ : ℝ³} (h : IsT4 A B C T K₁ K₂) :
+    HasInwardMotion {A, B, C, T, K₁, K₂} := by
   obtain ⟨a₁, β₁, c₁, t₁, a₂, b₂, γ₂, t₂, ha₁, hβ₁, hc₁, ht₁, ha₂, hb₂, hγ₂, ht₂, hs₁, hs₂,
     hcop, hK₁, hK₂⟩ := h.exists_normalForm
   have hΔ : det3 (B - A) (C - A) (T - A) ≠ 0 := by
@@ -454,12 +454,12 @@ theorem isRupert_T4 {A B C T K₁ K₂ : ℝ³} (h : IsT4 A B C T K₁ K₂) :
     have hby : b₂ = y * γ₂ := by
       simp only [y]; field_simp; linarith
     rw [eK₁, eK₂, hβy, hby]
-    exact isRupert_T4_core hΔ hc₁ ht₁ hγ₂ ht₂ hy (by nlinarith) (by nlinarith)
+    exact hasInwardMotion_T4_core hΔ hc₁ ht₁ hγ₂ ht₂ hy (by nlinarith) (by nlinarith)
   · -- `x = y = 1`
     subst hx
     have hb : b₂ = γ₂ := (mul_left_cancel₀ hc₁.ne' hcop).symm
     rw [eK₁, eK₂, hb]
-    exact isRupert_T4_eq hΔ hc₁ ht₁ (by linarith) hγ₂ ht₂ (by linarith)
+    exact hasInwardMotion_T4_eq hΔ hc₁ ht₁ (by linarith) hγ₂ ht₂ (by linarith)
   · -- `x > 1`: exchange `B ↔ C`, `K₁ ↔ K₂`
     have hΔ' : det3 (C - A) (B - A) (T - A) ≠ 0 := by
       intro h0; apply hΔ
@@ -479,10 +479,15 @@ theorem isRupert_T4 {A B C T K₁ K₂ : ℝ³} (h : IsT4 A B C T K₁ K₂) :
       rw [eK₂, ← hγy]; simp only [cmb]; module
     have e2 : K₁ = A + cmb (C - A) (B - A) (T - A) (y * β₁) (-β₁) t₁ := by
       rw [eK₁, ← hcy]; simp only [cmb]; module
-    have := isRupert_T4_core hΔ' hb₂ ht₂ hβ₁ ht₁ hy (by nlinarith) (by nlinarith)
+    have := hasInwardMotion_T4_core hΔ' hb₂ ht₂ hβ₁ ht₁ hy (by nlinarith) (by nlinarith)
     rw [← e1, ← e2] at this
     convert this using 1
     ext z; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
+
+/-- `hasInwardMotion_T4`, as a passage. -/
+theorem isRupert_T4 {A B C T K₁ K₂ : ℝ³} (h : IsT4 A B C T K₁ K₂) :
+    IsRupert {A, B, C, T, K₁, K₂} :=
+  (hasInwardMotion_T4 h).isRupert
 
 end Minimality
 

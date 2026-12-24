@@ -8,8 +8,8 @@ public import Minimality.A99
 set_option autoImplicit false
 
 /-!
-# A103a: oblique Gram entries vanish on the guard leaf with `p < 1` (Astra A102 sec. 1)
-`vpos_103` (1a), `i_zero_103` (1c); `k_zero_103` withdrawn (Astra A104 3a).
+# A103a: oblique Gram entries vanish on the guard leaf with `p < 1`
+`vpos_103`, `i_zero_103`.
 -/
 
 namespace Minimality.A103
@@ -273,7 +273,7 @@ namespace Minimality.A103c
 
 open Minimality.A103
 
-/-- Astra (8): both caps give `(p+m+h)(1-p) < m r + h q` (`K = m + h`). -/
+/-- Both caps give `(p+m+h)(1-p) < m r + h q` (`K = m + h`). -/
 theorem s1_103 {p q r m h a b c d e f s t : ℝ} (hp0 : 0 < p) (hm : 0 < m) (hh : 0 < h) (hs : 0 < s) (ht : 0 < t)
     (hb : 0 < b) (hf : 0 < f)
     (hab : 1 ≤ a + b) (hdf : 1 ≤ d + f)
@@ -295,7 +295,7 @@ theorem s1_103 {p q r m h a b c d e f s t : ℝ} (hp0 : 0 < p) (hm : 0 < m) (hh 
     hsc, hm, hte, hh]
 
 
-/-- Astra (5), cleared: `q(1-U) > (1+F)(K-δ)`, `K = q+r-1`. -/
+/-- Cleared form: `q(1-U) > (1+F)(K-δ)`, `K = q+r-1`. -/
 theorem ineq5_103 {p q r F β V U δ : ℝ} (hp : 0 < p) (hq : 0 < q) (hq1 : q ≤ 1) (hr : r < 1)
     (hV : 0 < V) (hF0 : 0 < F) (hF : β ≤ F) (hβ : β < 1) (hFq : q * F < 1)
     (hU : U = β - F * V) (hinc : p + q * U + r * V = 1)
@@ -893,7 +893,7 @@ theorem a20_raw_103 (c : Ctx F s t) (hk : Gm x 1 2 = 0) (hi : Gm x 0 1 = 0) (hj 
   rw [e02, eV, ipV_103, hk, hi, hj] at hA'
   linarith [hA']
 
-/-- Ctx + `p < 1` + diagonal metric + `B5 <= 0` is impossible (Astra A104 sec. 2). -/
+/-- Ctx + `p < 1` + diagonal metric + `B5 <= 0` is impossible. -/
 theorem diag_closed (c : Ctx F s t) (hp1 : Yf x 3 0 < 1) (hk : Gm x 1 2 = 0) (hi : Gm x 0 1 = 0)
     (hB5 : B5x x ≤ 0) : False := by
   obtain ⟨g11, g00, g01, g02, g12⟩ := a46_gram F c.hCR.1

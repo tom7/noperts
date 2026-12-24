@@ -4,7 +4,7 @@ public import MathlibSubset
 public import Minimality.A70
 
 /-!
-# A76: leaf b p < 1 -- the A65 `tau > 0` closer needs no `p >= 1` (pnear1, 12-17)
+# A76: leaf b p < 1 -- the A65 `tau > 0` closer needs no `p >= 1`
 
 `A65.tau_pos_closed` (CoreRestDomain, q, r <= 1, Residue236, s, t < 1, tau > 0, p <= max(a, d) -> SplitAny ∨ LexAny) has no
 `p >= 1` hypothesis, so the p < 1 remainder `A66.LeafBRestP1` reduces to `tau <= 0`.

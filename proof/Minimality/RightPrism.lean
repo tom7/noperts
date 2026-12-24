@@ -207,10 +207,11 @@ theorem rightPrism_tri (a b c : ℝ²) (h : ℝ) :
 /-- **Theorem 8.1, general form.**  The right prism `rightPrism p h` inside a larger finite set `V`
 is Rupert provided the extra points of `V` have tilt certificates at the chosen (generic) direction
 and spin, `hex`, whatever the direction `v` and the data `ω, τ` are. -/
-theorem isRupert_rightPrism_gen {k : ℕ} [NeZero k] (p : ZMod k → ℝ²) (hp : IsCcwPolygon p) {h : ℝ}
+theorem hasInwardMotion_rightPrism_gen {k : ℕ} [NeZero k] (p : ZMod k → ℝ²) (hp : IsCcwPolygon p)
+    {h : ℝ}
     (hh : 0 < h) (V : Finset ℝ³) (hV : rightPrism p h ⊆ V)
     (hex : ∀ (v : ℝ²) (ω τ : ℝ³), ∀ᶠ ε in 𝓝[>] (0 : ℝ), ∀ y ∈ V \ rightPrism p h,
-      TiltCert V (ez + ε • liftPt v 0) ω τ y) : IsRupert V := by
+      TiltCert V (ez + ε • liftPt v 0) ω τ y) : HasInwardMotion V := by
   classical
   have hk := hp.1
   -- a generic tilt direction
@@ -382,7 +383,7 @@ theorem isRupert_rightPrism_gen {k : ℕ} [NeZero k] (p : ZMod k → ℝ²) (hp 
       · nlinarith
       · nlinarith
   obtain ⟨ε, hε, hεy⟩ := ((eventually_all.2 key).and (hex v ω τ)).exists
-  refine isRupert_of_tiltCert _ (ez + ε • liftPt v 0) ?_ ω τ fun x hx => ?_
+  refine hasInwardMotion_of_tiltCert _ (ez + ε • liftPt v 0) ?_ ω τ fun x hx => ?_
   · intro h0
     have := congrArg (· 2) h0
     simp [ez, liftPt] at this
@@ -392,17 +393,25 @@ theorem isRupert_rightPrism_gen {k : ℕ} [NeZero k] (p : ZMod k → ℝ²) (hp 
       · exact (hε j).2
     · exact hεy x (Finset.mem_sdiff.mpr ⟨hx, hxp⟩)
 
+/-- `hasInwardMotion_rightPrism_gen`, as a passage. -/
+theorem isRupert_rightPrism_gen {k : ℕ} [NeZero k] (p : ZMod k → ℝ²) (hp : IsCcwPolygon p) {h : ℝ}
+    (hh : 0 < h) (V : Finset ℝ³) (hV : rightPrism p h ⊆ V)
+    (hex : ∀ (v : ℝ²) (ω τ : ℝ³), ∀ᶠ ε in 𝓝[>] (0 : ℝ), ∀ y ∈ V \ rightPrism p h,
+      TiltCert V (ez + ε • liftPt v 0) ω τ y) : IsRupert V :=
+  (hasInwardMotion_rightPrism_gen p hp hh V hV hex).isRupert
+
 /-- **Theorem 8.1.**  Every right prism over a strictly convex polygon is
 Rupert. -/
-theorem isRupert_rightPrism {k : ℕ} [NeZero k] (p : ZMod k → ℝ²) (hp : IsCcwPolygon p) {h : ℝ}
-    (hh : 0 < h) : IsRupert (rightPrism p h) :=
-  isRupert_rightPrism_gen p hp hh _ subset_rfl fun _ _ _ =>
+theorem hasInwardMotion_rightPrism {k : ℕ} [NeZero k] (p : ZMod k → ℝ²) (hp : IsCcwPolygon p)
+    {h : ℝ}
+    (hh : 0 < h) : HasInwardMotion (rightPrism p h) :=
+  hasInwardMotion_rightPrism_gen p hp hh _ subset_rfl fun _ _ _ =>
     Eventually.of_forall fun _ _y hy => absurd (Finset.mem_sdiff.mp hy).1 (Finset.mem_sdiff.mp hy).2
 
 /-- Right translation prisms over a triangle, in any position. -/
-private theorem isRupert_translationPrism_right (A B C w : ℝ³)
+private theorem hasInwardMotion_translationPrism_right (A B C w : ℝ³)
     (hind : AffineIndependent ℝ ![A, B, C, A + w]) (hB : ⟪w, B - A⟫ = 0) (hC : ⟪w, C - A⟫ = 0) :
-    IsRupert {A, B, C, A + w, B + w, C + w} := by
+    HasInwardMotion {A, B, C, A + w, B + w, C + w} := by
   classical
   have hD : det3 (B - A) (C - A) w ≠ 0 := by
     intro h0
@@ -426,8 +435,8 @@ private theorem isRupert_translationPrism_right (A B C w : ℝ³)
     intro q; ext i; fin_cases i <;> simp [liftPt, ez]
   have hcr : lam * cross2 b c = det3 (B - A) (C - A) w := cross2_proj_rot hR hRw _ _
   -- move the prism to standard position
-  apply isRupert_of_isRupert_image_rotation R hR
-  apply isRupert_of_isRupert_image_add (-L A)
+  apply hasInwardMotion_of_hasInwardMotion_image_rotation R hR
+  apply hasInwardMotion_of_hasInwardMotion_image_add (-L A)
   have himg : ((({A, B, C, A + w, B + w, C + w} : Finset ℝ³).image L).image
       fun x => -L A + x) = {liftPt 0 0, liftPt b 0, liftPt c 0, liftPt 0 lam, liftPt b lam,
         liftPt c lam} := by
@@ -448,24 +457,25 @@ private theorem isRupert_translationPrism_right (A B C w : ℝ³)
   · have hp : IsCcwPolygon (tri 0 c b) := isCcwPolygon_tri (by
       have : cross2 (c - 0) (b - 0) = -cross2 b c := by simp [cross2]; ring
       rw [this]; linarith)
-    have := isRupert_rightPrism (tri 0 c b) hp hlam
+    have := hasInwardMotion_rightPrism (tri 0 c b) hp hlam
     rw [rightPrism_tri] at this
     convert this using 1
     ext x; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
   · have hp : IsCcwPolygon (tri 0 b c) := isCcwPolygon_tri (by simpa using hpos)
-    have := isRupert_rightPrism (tri 0 b c) hp hlam
+    have := hasInwardMotion_rightPrism (tri 0 b c) hp hlam
     rwa [rightPrism_tri] at this
 
 /-- **Every translation prism over a triangle is Rupert** (Theorems 7.7 and
 8.1). -/
-theorem isRupert_translationPrism_all (A B C w : ℝ³)
-    (hind : AffineIndependent ℝ ![A, B, C, A + w]) : IsRupert {A, B, C, A + w, B + w, C + w} := by
+theorem hasInwardMotion_translationPrism_all (A B C w : ℝ³)
+    (hind : AffineIndependent ℝ ![A, B, C, A + w]) : HasInwardMotion
+      {A, B, C, A + w, B + w, C + w} := by
   by_cases h : ⟪w, B - A⟫ ≠ 0 ∨ ⟪w, C - A⟫ ≠ 0
   · rcases h with h | h
-    · exact isRupert_translationPrism A B C w hind (Or.inl h)
-    · exact isRupert_translationPrism A B C w hind (Or.inr (Or.inl h))
+    · exact hasInwardMotion_translationPrism A B C w hind (Or.inl h)
+    · exact hasInwardMotion_translationPrism A B C w hind (Or.inr (Or.inl h))
   · push Not at h
-    exact isRupert_translationPrism_right A B C w hind h.1 h.2
+    exact hasInwardMotion_translationPrism_right A B C w hind h.1 h.2
 
 end Minimality
 

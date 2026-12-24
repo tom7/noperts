@@ -18,7 +18,7 @@ open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimali
 
 variable {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
 
-/-- `a < p` on the positive-W context (A127 2a via `A85.pureW`). -/
+/-- `a < p` on the positive-W context (via `A85.pureW`). -/
 theorem pa_of (h : PW x F s t) : oblX0 x 4 < oblX0 x 3 := by
   have hCR := h.cr
   have Tt := M4.type24OfFac F
@@ -51,7 +51,7 @@ theorem pure_fr {s t a d c f p r : ℝ} (hp : p = 1 + s * (a - 1) + t * (d - 1))
     (p - a) * (r - f) - (d - p) * (c - r) = (s + t - 1) * ((1 - a) * f - (1 - d) * c) := by
   subst hp hr; ring
 
-/-- `f < r` (A127 2a: `(p-a)(r-f) = (d-p)(c-r) + (s+t-1) W`). -/
+/-- `f < r` (`(p-a)(r-f) = (d-p)(c-r) + (s+t-1) W`). -/
 theorem fr_of (h : PW x F s t) : oblX6 x 5 < oblX6 x 3 := by
   have hCR := h.cr
   have hs : 0 < s := hCR.2.2.2.2.1
@@ -79,7 +79,7 @@ theorem fac_frame (F : S0xFac 9 s0x_S24 x) (k : Fin 9) (v : Fin 7) :
   rw [← F.inner_sub, hrep' F v]
   exact A84.N_frame F k _ _ _
 
-/-- facet 2 `{0,2,5}`: `Δ + W > 0` where `Δ = c e - b f` (A127 2a, "strict 025 support at 4"). -/
+/-- facet 2 `{0,2,5}`: `Δ + W > 0` where `Δ = c e - b f` (strict 025 support at 4). -/
 theorem DW_pos (F : S0xFac 9 s0x_S24 x) :
     0 < (oblX6 x 4 * oblX2 x 5 - oblX2 x 4 * oblX6 x 5) +
       ((1 - oblX0 x 4) * oblX6 x 5 - (1 - oblX0 x 5) * oblX6 x 4) := by
@@ -168,7 +168,7 @@ private theorem K8m (h : PW x F s t) : oblX0 x 3 * (1 - oblX2 x 5) - oblX0 x 5 *
     (A61.obl_m F 3 3 rfl).2.2] at hK
   exact hK
 
-/-- `p < d` (A127 2a). -/
+/-- `p < d`. -/
 theorem dp_of (h : PW x F s t) : oblX0 x 3 < oblX0 x 5 := by
   have Tt := M4.type24OfFac F
   have p0 : 0 < oblX0 x 3 := Tt.X0_pos (v := 3) (by decide)
@@ -197,7 +197,7 @@ private theorem pure_h40 {s t a d c f p r : ℝ} (hp : p = 1 + s * (a - 1) + t *
     (p - a) * c - (1 - a) * (c - r) = t * ((1 - a) * f - (1 - d) * c) := by
   subst hp hr; ring
 
-/-- the shape guard `0 < c - (1 - a) z*` (A127: `(p-a) c - α (c-r) = t W > 0`) -/
+/-- the shape guard `0 < c - (1 - a) z*` (`(p-a) c - α (c-r) = t W > 0`) -/
 theorem h40c_pw (h : PW x F s t) : 0 < oblX6 x 4 - (1 - oblX0 x 4) * A61.zstar x := by
   have hCR := h.cr
   have hs : 0 < s := hCR.2.2.2.2.1
@@ -216,8 +216,8 @@ theorem h40c_pw (h : PW x F s t) : 0 < oblX6 x 4 - (1 - oblX0 x 4) * A61.zstar x
   linarith only [mul_nonneg (sub_pos.2 pa).le (neg_nonneg.2 hle), mul_pos ht hW, e, pa, hle, ht,
     hW]
 
-/-- the crossing view `T(z*)` (A61 (13)) does not have `x3` strictly deepest: `¬ Depth13`.  This is the
-source of Astra's (10) `Q0 <= Z J0` (`A61.closeA` + `noSplit_of_dom` + `¬LexAny`). -/
+/-- the crossing view `T(z*)` (see `A61`) does not have `x3` strictly deepest: `¬ Depth13`.  This is the
+source of the inequality `Q0 <= Z J0` (`A61.closeA` + `noSplit_of_dom` + `¬LexAny`). -/
 theorem notDepth13 (h : PW x F s t) : ¬ A61.Depth13 x := by
   have hCR := h.cr
   have hO := hCR.1
@@ -234,7 +234,7 @@ theorem notDepth13 (h : PW x F s t) : ¬ A61.Depth13 x := by
   · exact A48b.noSplit_of_dom F hCR h'
   · exact hLx h'
 
-/-- the remaining input of Part 4 (A127 2a `E > LB`, A131 sec. 3) -/
+/-- the remaining input of Part 4 (`E > LB`) -/
 def B2Pos : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), PW x F s t → 0 < B2 x
 
 /-- Part 4 from `B2Pos`: `f < r`, `p < d` proved here, `H5, H6 <= 0` by `P4b.part4b`. -/

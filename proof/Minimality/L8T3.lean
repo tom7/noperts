@@ -72,12 +72,12 @@ end tri
 
 /-- Corollary 8.0′ for a triangular silhouette (any distinct depths are
 unimodal). -/
-private theorem isRupert_of_tilted_three (V : Finset ℝ³) (u₀ v : ℝ³) (hu₀ : u₀ ≠ 0)
+private theorem hasInwardMotion_of_tilted_three (V : Finset ℝ³) (u₀ v : ℝ³) (hu₀ : u₀ ≠ 0)
     (x : ZMod 3 → ℝ³) (hxV : ∀ i, x i ∈ V)
     (hcyc : ∀ i j, j ≠ i → j ≠ i + 1 → TiltSign (x (i + 1) - x i) (x j - x i) u₀ v)
     (hrest : ∀ y ∈ V, (∀ j, y ≠ x j) → ∀ i, TiltSign (x (i + 1) - x i) (y - x i) u₀ v) :
-    IsRupert V :=
-  isRupert_of_tilted_unimodal V u₀ v hu₀ (le_refl _) x hxV hcyc hrest (fun _ => True)
+    HasInwardMotion V :=
+  hasInwardMotion_of_tilted_unimodal V u₀ v hu₀ (le_refl _) x hxV hcyc hrest (fun _ => True)
     (by simp) (fun _ _ _ _ => trivial) trivial (fun z hz _ => isCyclicUnimodal_three hz)
 
 /-- The robust condition of the 5-cycle `(A, B, B', C', A')` (case `BB' ∥ CC'`). -/
@@ -331,10 +331,10 @@ private theorem IsT3.exists_normalForm {A B C A' B' C' : ℝ³} (h : IsT3 A B C 
 
 set_option maxHeartbeats 4000000 in
 /-- **T3, case `(X, Y) = (A, B)`**: the silhouette is the face `ABC`. -/
-private theorem isRupert_T3_i {A B C C' : ℝ³} (hΔ : det3 (A - C) (B - C) (C' - C) ≠ 0)
+private theorem hasInwardMotion_T3_i {A B C C' : ℝ³} (hΔ : det3 (A - C) (B - C) (C' - C) ≠ 0)
     {α α' β β' : ℝ} (hα : 0 < α) (hα' : 0 < α') (hβ : 0 < β) (hβ' : 0 < β')
     (h1α : α < 1) (h1β : β < 1) :
-    IsRupert {A, B, C, C + cmb (A - C) (B - C) (C' - C) α 0 α',
+    HasInwardMotion {A, B, C, C + cmb (A - C) (B - C) (C' - C) α 0 α',
       C + cmb (A - C) (B - C) (C' - C) 0 β β', C'} := by
   classical
   set f₁ := A - C
@@ -370,7 +370,7 @@ private theorem isRupert_T3_i {A B C C' : ℝ³} (hΔ : det3 (A - C) (B - C) (C'
   replace h1α := sub_pos.mpr h1α
   replace h1β := sub_pos.mpr h1β
   have Pαβ := mul_pos hα' hβ
-  refine isRupert_of_tilted_three V u₀ (σ • cmb f₁ f₂ f₃ (-1 / 2) (-β / 2) (-β' / 2)) hu₀0
+  refine hasInwardMotion_of_tilted_three V u₀ (σ • cmb f₁ f₂ f₃ (-1 / 2) (-β / 2) (-β' / 2)) hu₀0
     (tri (P 1 0 0) (P 0 1 0) (P 0 0 0)) ?_ ?_ ?_
   · intro i; rcases zmod3_cases i with rfl | rfl | rfl <;>
       simp [hV, tri_0, tri_1, tri_2]
@@ -396,10 +396,10 @@ private theorem isRupert_T3_i {A B C C' : ℝ³} (hΔ : det3 (A - C) (B - C) (C'
 
 set_option maxHeartbeats 4000000 in
 /-- **T3, case `(X, Y) = (A', B')`**: the silhouette is the face `A'B'C'`. -/
-private theorem isRupert_T3_ii {A B C C' : ℝ³} (hΔ : det3 (A - C) (B - C) (C' - C) ≠ 0)
+private theorem hasInwardMotion_T3_ii {A B C C' : ℝ³} (hΔ : det3 (A - C) (B - C) (C' - C) ≠ 0)
     {α α' β β' : ℝ} (hα : 0 < α) (hβ : 0 < β)
     (h1α : 1 < α) (h1β : 1 < β) (haa : 1 < α + α') (hbb : 1 < β + β') :
-    IsRupert {A, B, C, C + cmb (A - C) (B - C) (C' - C) α 0 α',
+    HasInwardMotion {A, B, C, C + cmb (A - C) (B - C) (C' - C) α 0 α',
       C + cmb (A - C) (B - C) (C' - C) 0 β β', C'} := by
   classical
   set f₁ := A - C
@@ -437,7 +437,7 @@ private theorem isRupert_T3_ii {A B C C' : ℝ³} (hΔ : det3 (A - C) (B - C) (C
   have Q3 := mul_pos hα hβ
   have Q4 := mul_pos hβ (sub_pos.mpr haa)
   replace hbb := sub_pos.mpr hbb
-  refine isRupert_of_tilted_three V u₀ (σ • cmb f₁ f₂ f₃ (1 / 2) (β / 2) (β' / 2)) hu₀0
+  refine hasInwardMotion_of_tilted_three V u₀ (σ • cmb f₁ f₂ f₃ (1 / 2) (β / 2) (β' / 2)) hu₀0
     (tri (P α 0 α') (P 0 β β') (P 0 0 1)) ?_ ?_ ?_
   · intro i; rcases zmod3_cases i with rfl | rfl | rfl <;>
       simp [hV, tri_0, tri_1, tri_2]
@@ -464,10 +464,10 @@ private theorem isRupert_T3_ii {A B C C' : ℝ³} (hΔ : det3 (A - C) (B - C) (C
 
 set_option maxHeartbeats 4000000 in
 /-- **T3, case `(X, Y) = (A, B')`**: one of `LU`, `UU`, `LL` is robustly unimodal. -/
-private theorem isRupert_T3_iii {A B C C' : ℝ³} (hΔ : det3 (A - C) (B - C) (C' - C) ≠ 0)
+private theorem hasInwardMotion_T3_iii {A B C C' : ℝ³} (hΔ : det3 (A - C) (B - C) (C' - C) ≠ 0)
     {α α' β β' : ℝ} (hα : 0 < α) (hα' : 0 < α') (hβ : 0 < β) (hβ' : 0 < β')
     (h1α : α < 1) (h1β : 1 < β) (haa : 1 < α + α') (hbb : 1 < β + β') :
-    IsRupert {A, B, C, C + cmb (A - C) (B - C) (C' - C) α 0 α',
+    HasInwardMotion {A, B, C, C + cmb (A - C) (B - C) (C' - C) α 0 α',
       C + cmb (A - C) (B - C) (C' - C) 0 β β', C'} := by
   classical
   set f₁ := A - C
@@ -523,7 +523,7 @@ private theorem isRupert_T3_iii {A B C C' : ℝ³} (hΔ : det3 (A - C) (B - C) (
       convert this using 2 with i
       rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
         simp only [quad_0, quad_1, quad_2, quad_3, hdepth] <;> ring
-    refine isRupert_of_tilted_NWS4 V u₀ (σ • cmb f₁ f₂ f₃ 1 (-β / 2) (-β' / 2)) hu₀0 (quad (P 1 0 0) (P 0 β β') (P 0 0 1) (P 0 0 0)) ?_ ?_ ?_ hQ
+    refine hasInwardMotion_of_tilted_NWS4 V u₀ (σ • cmb f₁ f₂ f₃ 1 (-β / 2) (-β' / 2)) hu₀0 (quad (P 1 0 0) (P 0 β β') (P 0 0 1) (P 0 0 0)) ?_ ?_ ?_ hQ
     · intro i; rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
         simp [hV, quad_0, quad_1, quad_2, quad_3]
     · intro i j hi hj
@@ -556,7 +556,7 @@ private theorem isRupert_T3_iii {A B C C' : ℝ³} (hΔ : det3 (A - C) (B - C) (
       convert this using 2 with i
       rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
         simp only [quad_0, quad_1, quad_2, quad_3, hdepth] <;> ring
-    refine isRupert_of_tilted_NWS4 V u₀ (σ • cmb f₁ f₂ f₃ (1 / 2) (β / 2) (β' / 2)) hu₀0 (quad (P 1 0 0) (P 0 β β') (P 0 0 1) (P α 0 α')) ?_ ?_ ?_ hQ
+    refine hasInwardMotion_of_tilted_NWS4 V u₀ (σ • cmb f₁ f₂ f₃ (1 / 2) (β / 2) (β' / 2)) hu₀0 (quad (P 1 0 0) (P 0 β β') (P 0 0 1) (P α 0 α')) ?_ ?_ ?_ hQ
     · intro i; rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
         simp [hV, quad_0, quad_1, quad_2, quad_3]
     · intro i j hi hj
@@ -589,7 +589,7 @@ private theorem isRupert_T3_iii {A B C C' : ℝ³} (hΔ : det3 (A - C) (B - C) (
       convert this using 2 with i
       rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
         simp only [quad_0, quad_1, quad_2, quad_3, hdepth] <;> ring
-    refine isRupert_of_tilted_NWS4 V u₀ (σ • cmb f₁ f₂ f₃ (-1 / 2) (-β / 2) (-β' / 2)) hu₀0 (quad (P 1 0 0) (P 0 β β') (P 0 1 0) (P 0 0 0)) ?_ ?_ ?_ hQ
+    refine hasInwardMotion_of_tilted_NWS4 V u₀ (σ • cmb f₁ f₂ f₃ (-1 / 2) (-β / 2) (-β' / 2)) hu₀0 (quad (P 1 0 0) (P 0 β β') (P 0 1 0) (P 0 0 0)) ?_ ?_ ?_ hQ
     · intro i; rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
         simp [hV, quad_0, quad_1, quad_2, quad_3]
     · intro i j hi hj
@@ -619,10 +619,10 @@ private theorem isRupert_T3_iii {A B C C' : ℝ³} (hΔ : det3 (A - C) (B - C) (
 
 set_option maxHeartbeats 4000000 in
 /-- **T3, degenerate case `BB' ∥ CC'`**: `LL`, `LU`, or the 5-cycle `(A, B, B', C', A')`. -/
-private theorem isRupert_T3_b1 {A B C C' : ℝ³} (hΔ : det3 (A - C) (B - C) (C' - C) ≠ 0)
+private theorem hasInwardMotion_T3_b1 {A B C C' : ℝ³} (hΔ : det3 (A - C) (B - C) (C' - C) ≠ 0)
     {α α' β' : ℝ} (hα : 0 < α) (hα' : 0 < α') (hβ' : 0 < β')
     (h1α : α < 1) (haa : 1 < α + α') :
-    IsRupert {A, B, C, C + cmb (A - C) (B - C) (C' - C) α 0 α',
+    HasInwardMotion {A, B, C, C + cmb (A - C) (B - C) (C' - C) α 0 α',
       C + cmb (A - C) (B - C) (C' - C) 0 1 β', C'} := by
   classical
   set f₁ := A - C
@@ -672,7 +672,7 @@ private theorem isRupert_T3_b1 {A B C C' : ℝ³} (hΔ : det3 (A - C) (B - C) (C
       convert this using 2 with i
       rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
         simp only [quad_0, quad_1, quad_2, quad_3, hdepth] <;> ring
-    refine isRupert_of_tilted_NWS4 V u₀ (σ • cmb f₁ f₂ f₃ (-1 / 2) (-1 / 2) (-β' / 2)) hu₀0 (quad (P 1 0 0) (P 0 1 β') (P 0 1 0) (P 0 0 0)) ?_ ?_ ?_ hQ
+    refine hasInwardMotion_of_tilted_NWS4 V u₀ (σ • cmb f₁ f₂ f₃ (-1 / 2) (-1 / 2) (-β' / 2)) hu₀0 (quad (P 1 0 0) (P 0 1 β') (P 0 1 0) (P 0 0 0)) ?_ ?_ ?_ hQ
     · intro i; rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
         simp [hV, quad_0, quad_1, quad_2, quad_3]
     · intro i j hi hj
@@ -705,7 +705,7 @@ private theorem isRupert_T3_b1 {A B C C' : ℝ³} (hΔ : det3 (A - C) (B - C) (C
       convert this using 2 with i
       rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
         simp only [quad_0, quad_1, quad_2, quad_3, hdepth] <;> ring
-    refine isRupert_of_tilted_NWS4 V u₀ (σ • cmb f₁ f₂ f₃ (1 / 2) (-1) (-β')) hu₀0 (quad (P 1 0 0) (P 0 1 β') (P 0 0 1) (P 0 0 0)) ?_ ?_ ?_ hQ
+    refine hasInwardMotion_of_tilted_NWS4 V u₀ (σ • cmb f₁ f₂ f₃ (1 / 2) (-1) (-β')) hu₀0 (quad (P 1 0 0) (P 0 1 β') (P 0 0 1) (P 0 0 0)) ?_ ?_ ?_ hQ
     · intro i; rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
         simp [hV, quad_0, quad_1, quad_2, quad_3]
     · intro i j hi hj
@@ -738,7 +738,7 @@ private theorem isRupert_T3_b1 {A B C C' : ℝ³} (hΔ : det3 (A - C) (B - C) (C
       convert this using 3 <;> rename_i i <;>
         rcases zmod5_cases i with rfl | rfl | rfl | rfl | rfl <;>
         simp only [quint_0, quint_1, quint_2, quint_3, quint_4, hdepth] <;> ring
-    refine isRupert_of_tilted_unimodal V u₀ (σ • cmb f₁ f₂ f₃ (1 / 2) (1 / 2) (β' / 2)) hu₀0 (by norm_num)
+    refine hasInwardMotion_of_tilted_unimodal V u₀ (σ • cmb f₁ f₂ f₃ (1 / 2) (1 / 2) (β' / 2)) hu₀0 (by norm_num)
       (quint (P 1 0 0) (P 0 1 0) (P 0 1 β') (P 0 0 1) (P α 0 α')) ?_ ?_ ?_
       (fun z => Q5a z ∨ Q5a fun i => -z i) isOpen_Q5a (fun z c hc hz => Q5a_scale hc hz) hQ
       (fun z hz hQ => isCyclicUnimodal_Q5a hz hQ)
@@ -770,10 +770,10 @@ private theorem isRupert_T3_b1 {A B C C' : ℝ³} (hΔ : det3 (A - C) (B - C) (C
 
 set_option maxHeartbeats 4000000 in
 /-- **T3, degenerate case `AA' ∥ CC'`**: `LU`, `UU`, or the 5-cycle `(A, A', B', B, C)`. -/
-private theorem isRupert_T3_a1 {A B C C' : ℝ³} (hΔ : det3 (A - C) (B - C) (C' - C) ≠ 0)
+private theorem hasInwardMotion_T3_a1 {A B C C' : ℝ³} (hΔ : det3 (A - C) (B - C) (C' - C) ≠ 0)
     {α' β β' : ℝ} (hα' : 0 < α') (hβ : 0 < β) (hβ' : 0 < β')
     (h1β : 1 < β) (hbb : 1 < β + β') :
-    IsRupert {A, B, C, C + cmb (A - C) (B - C) (C' - C) 1 0 α',
+    HasInwardMotion {A, B, C, C + cmb (A - C) (B - C) (C' - C) 1 0 α',
       C + cmb (A - C) (B - C) (C' - C) 0 β β', C'} := by
   classical
   set f₁ := A - C
@@ -824,7 +824,7 @@ private theorem isRupert_T3_a1 {A B C C' : ℝ³} (hΔ : det3 (A - C) (B - C) (C
       convert this using 2 with i
       rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
         simp only [quad_0, quad_1, quad_2, quad_3, hdepth] <;> ring
-    refine isRupert_of_tilted_NWS4 V u₀ (σ • cmb f₁ f₂ f₃ 1 (-β / 2) (-β' / 2)) hu₀0 (quad (P 1 0 0) (P 0 β β') (P 0 0 1) (P 0 0 0)) ?_ ?_ ?_ hQ
+    refine hasInwardMotion_of_tilted_NWS4 V u₀ (σ • cmb f₁ f₂ f₃ 1 (-β / 2) (-β' / 2)) hu₀0 (quad (P 1 0 0) (P 0 β β') (P 0 0 1) (P 0 0 0)) ?_ ?_ ?_ hQ
     · intro i; rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
         simp [hV, quad_0, quad_1, quad_2, quad_3]
     · intro i j hi hj
@@ -857,7 +857,7 @@ private theorem isRupert_T3_a1 {A B C C' : ℝ³} (hΔ : det3 (A - C) (B - C) (C
       convert this using 2 with i
       rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
         simp only [quad_0, quad_1, quad_2, quad_3, hdepth] <;> ring
-    refine isRupert_of_tilted_NWS4 V u₀ (σ • cmb f₁ f₂ f₃ (1 / 2) (β / 2) (β' / 2)) hu₀0 (quad (P 1 0 0) (P 0 β β') (P 0 0 1) (P 1 0 α')) ?_ ?_ ?_ hQ
+    refine hasInwardMotion_of_tilted_NWS4 V u₀ (σ • cmb f₁ f₂ f₃ (1 / 2) (β / 2) (β' / 2)) hu₀0 (quad (P 1 0 0) (P 0 β β') (P 0 0 1) (P 1 0 α')) ?_ ?_ ?_ hQ
     · intro i; rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
         simp [hV, quad_0, quad_1, quad_2, quad_3]
     · intro i j hi hj
@@ -890,7 +890,7 @@ private theorem isRupert_T3_a1 {A B C C' : ℝ³} (hΔ : det3 (A - C) (B - C) (C
       convert this using 3 <;> rename_i i <;>
         rcases zmod5_cases i with rfl | rfl | rfl | rfl | rfl <;>
         simp only [quint_0, quint_1, quint_2, quint_3, quint_4, hdepth] <;> ring
-    refine isRupert_of_tilted_unimodal V u₀ (σ • cmb f₁ f₂ f₃ (-1 / 2) (-β / 2) (-β' / 2)) hu₀0 (by norm_num)
+    refine hasInwardMotion_of_tilted_unimodal V u₀ (σ • cmb f₁ f₂ f₃ (-1 / 2) (-β / 2) (-β' / 2)) hu₀0 (by norm_num)
       (quint (P 1 0 0) (P 1 0 α') (P 0 β β') (P 0 1 0) (P 0 0 0)) ?_ ?_ ?_
       (fun z => Q5b z ∨ Q5b fun i => -z i) isOpen_Q5b (fun z c hc hz => Q5b_scale hc hz) hQ
       (fun z hz hQ => isCyclicUnimodal_Q5b hz hQ)
@@ -921,8 +921,8 @@ private theorem isRupert_T3_a1 {A B C C' : ℝ³} (hΔ : det3 (A - C) (B - C) (C
             (by simp only [detc]; clear * - hα' hβ hβ' h1β hbb R1 R2 R3; linarith)
 
 /-- **Theorem 8.4.**  Every T3 is Rupert. -/
-theorem isRupert_T3 {A B C A' B' C' : ℝ³} (h : IsT3 A B C A' B' C') :
-    IsRupert {A, B, C, A', B', C'} := by
+theorem hasInwardMotion_T3 {A B C A' B' C' : ℝ³} (h : IsT3 A B C A' B' C') :
+    HasInwardMotion {A, B, C, A', B', C'} := by
   obtain ⟨α, α', β, β', hα, hα', hβ, hβ', haa, hbb, hbent, hA', hB'⟩ := h.exists_normalForm
   have hΔ : det3 (A - C) (B - C) (C' - C) ≠ 0 := by
     intro h0
@@ -933,18 +933,23 @@ theorem isRupert_T3 {A B C A' B' C' : ℝ³} (h : IsT3 A B C A' B' C') :
   rw [hA', hB']
   rcases lt_trichotomy α 1 with h1 | h1 | h1
   · rcases lt_trichotomy β 1 with h2 | h2 | h2
-    · exact isRupert_T3_i hΔ hα hα' hβ hβ' h1 h2
-    · subst h2; exact isRupert_T3_b1 hΔ hα hα' hβ' h1 haa
-    · exact isRupert_T3_iii hΔ hα hα' hβ hβ' h1 h2 haa hbb
+    · exact hasInwardMotion_T3_i hΔ hα hα' hβ hβ' h1 h2
+    · subst h2; exact hasInwardMotion_T3_b1 hΔ hα hα' hβ' h1 haa
+    · exact hasInwardMotion_T3_iii hΔ hα hα' hβ hβ' h1 h2 haa hbb
   · subst h1
     have h2 : 1 < β := by
       by_contra hc; push Not at hc
       nlinarith [mul_nonneg hα'.le (sub_nonneg.mpr hc)]
-    exact isRupert_T3_a1 hΔ hα' hβ hβ' h2 hbb
+    exact hasInwardMotion_T3_a1 hΔ hα' hβ hβ' h2 hbb
   · have h2 : 1 < β := by
       by_contra hc; push Not at hc
       nlinarith [mul_nonneg hα'.le (sub_nonneg.mpr hc), mul_pos hβ' (sub_pos.mpr h1)]
-    exact isRupert_T3_ii hΔ hα hβ h1 h2 haa hbb
+    exact hasInwardMotion_T3_ii hΔ hα hβ h1 h2 haa hbb
+
+/-- `hasInwardMotion_T3`, as a passage. -/
+theorem isRupert_T3 {A B C A' B' C' : ℝ³} (h : IsT3 A B C A' B' C') :
+    IsRupert {A, B, C, A', B', C'} :=
+  (hasInwardMotion_T3 h).isRupert
 
 end Minimality
 

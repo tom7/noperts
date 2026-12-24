@@ -22,7 +22,7 @@ open Minimality.TailK2Close Minimality.CoverOB1 Minimality.FootView126 Minimalit
 
 variable {x : Fin 7 → ℝ³}
 
-/-- Part 11c (A139 sec. 1): `U > 0`, `Dg4 > 0`, `Ng2 > P` contradicts `¬OrientA`. -/
+/-- Part 11c: `U > 0`, `Dg4 > 0`, `Ng2 > P` contradicts `¬OrientA`. -/
 theorem part11c_proof : Part11c_Open := by
   intro x F s t h hU hD4 hNP
   obtain ⟨hL, -, -, -, hVq⟩ := h

@@ -10,10 +10,10 @@ public import Minimality.LeafBFoot
 set_option autoImplicit false
 
 /-!
-# P11core: the shape-only scalar core of A136 secs. 1c-1f (double failure)
+# P11core: the shape-only scalar core of the double-failure case
 
-Pure-real lemmas; `Sh` carries the normalised shape data (A136 (12)); `core` is the multiplicative endpoint
-contradiction ((19), (20), (23), (24), then the product).
+Pure-real lemmas; `Sh` carries the normalised shape data; `core` is the multiplicative endpoint
+contradiction (several endpoint bounds, then their product).
 -/
 
 namespace Minimality.LeafB.P11core
@@ -99,7 +99,7 @@ theorem L_facts (h : Sh A0 B0 x y H4 H5 Q R Ga Gb W) {L : ℝ} (hL : L * Ga = (x
   by_contra hn; push Not at hn
   nlinarith [mul_le_mul_of_nonneg_right hn h1H.le]
 
-/-- the endpoint error bounds (17) -/
+/-- the endpoint error bounds -/
 theorem eps_facts (h : Sh A0 B0 x y H4 H5 Q R Ga Gb W) {M ε : ℝ}
     (hM : M * Gb = (y - B0) * (1 + H5)) (hε : ε * (1 + H5 - M) = W * x * M) :
     0 ≤ ε ∧ ε < 1 / 2 ∧ ε < 1 - x ∧ ε ≤ (1 + H4) * M := by
@@ -218,7 +218,7 @@ private theorem I1 (h : Sh A0 B0 x y H4 H5 Q R Ga Gb W) {L : ℝ} (hL : L * Ga =
   field_simp
   ring
 
-/-- (23)+(24) combined: the first endpoint envelope (20). -/
+/-- The first endpoint envelope. -/
 private theorem env (h : Sh A0 B0 x y H4 H5 Q R Ga Gb W) {L M ε g : ℝ} (hL : L * Ga = (x - A0) * (1 + H4))
     (hM : M * Gb = (y - B0) * (1 + H5)) (hε : ε * (1 + H5 - M) = W * x * M)
     (hg : (1 - ε) * g ≤ W - 1 - W * x) :

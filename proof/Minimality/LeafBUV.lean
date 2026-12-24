@@ -7,7 +7,7 @@ public import Minimality.LeafB
 set_option autoImplicit false
 
 /-!
-# LeafBUV: Part 11 (`U, V >= 0`) split into named Props (Astra A136)
+# LeafBUV: Part 11 (`U, V >= 0`) split into named Props
 
 `Part11_UV` follows from `Part11a_Double`, `Part11b_Walls`, `Part11c_Open`, `Part11d_Single`
 (`part11_of`).  All four are stated in one frame over the context `UVCtx` (the `A100.LeafHyp` data with the
@@ -22,7 +22,7 @@ open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimali
 
 variable {x : Fin 7 → ℝ³}
 
-/-! ### scalar names (Astra's `Dg4, Dg5, Ng2, Mg2, P`) -/
+/-! ### scalar names `Dg4, Dg5, Ng2, Mg2, P` -/
 
 /-- `Dg4 = (x4 - C).N = (x4 - x6).(x5 - x0)`. -/
 noncomputable def Dg4 (x : Fin 7 → ℝ³) : ℝ := ⟪x 4 - x 6, x 5 - x 0⟫
@@ -120,21 +120,21 @@ theorem uvctx_mirror {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : UVCtx x F s t) :
 
 /-! ### the four named Props -/
 
-/-- **(a) Double failure (A136 sec. 1)**: `Dg4 <= 0` and `Dg5 <= 0` is empty (all `w`, walls included). -/
+/-- **(a) Double failure**: `Dg4 <= 0` and `Dg5 <= 0` is empty (all `w`, walls included). -/
 def Part11a_Double : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), UVCtx x F s t → Dg4 x ≤ 0 → Dg5 x ≤ 0 → False
 
-/-- **(b) Walls (A136 sec. 3)**: `U = 0` (so `V > 0`), `Dg4 > 0` and `Ng2 > P` is empty (split view, rim 125346,
+/-- **(b) Walls**: `U = 0` (so `V > 0`), `Dg4 > 0` and `Ng2 > P` is empty (split view, rim 125346,
 secondary `-A`; the `c = r` parallel-edge case via the `EdgePlane` constructor).  The `V = 0` wall is the mirror. -/
 def Part11b_Walls : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), UVCtx x F s t → Uq F = 0 → 0 < Dg4 x → Pg x < Ng2 x → False
 
-/-- **(c) Open quadrant (A135 2a / A136 end of sec. 3)**: `U > 0`, `Dg4 > 0`, `Ng2 > P` is excluded by `OrientA`
+/-- **(c) Open quadrant**: `U > 0`, `Dg4 > 0`, `Ng2 > P` is excluded by `OrientA`
 (`¬OrientA` is a `LeafHyp` field).  The `V > 0` case is the mirror (`OrientB`). -/
 def Part11c_Open : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), UVCtx x F s t → 0 < Uq F → 0 < Dg4 x → Pg x < Ng2 x → False
 
-/-- **(d) Single failure (A136 sec. 2, OPEN)**: `Dg4 > 0`, `Dg5 <= 0`, `Ng2 <= P`.  The `Dg5 > 0, Dg4 <= 0, Mg2 <= P` case
+/-- **(d) Single failure**: `Dg4 > 0`, `Dg5 <= 0`, `Ng2 <= P`.  The `Dg5 > 0, Dg4 <= 0, Mg2 <= P` case
 is the mirror. -/
 def Part11d_Single : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), UVCtx x F s t → 0 < Dg4 x → Dg5 x ≤ 0 → Ng2 x ≤ Pg x → False

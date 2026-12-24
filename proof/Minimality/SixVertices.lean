@@ -8,17 +8,17 @@ public import Minimality.Crossing
 /-!
 # L6 (partial): six-vertex types covered by the coplanar-silhouette theorem
 
-All proved via `isRupert_of_crossing`:
-* T2, pentagonal pyramids: `isRupert_of_pyramid`.
-* T7, bicapped tetrahedra: `isRupert_bicappedTetrahedron`.
-* T1, triangular prisms whose lateral lines meet at a point (`isRupert_frustum`),
+All proved via `hasInwardMotion_of_crossing`:
+* T2, pentagonal pyramids: `hasInwardMotion_of_pyramid`.
+* T7, bicapped tetrahedra: `hasInwardMotion_bicappedTetrahedron`.
+* T1, triangular prisms whose lateral lines meet at a point (`hasInwardMotion_frustum`),
   and prisms with parallel lateral edges not all of the same length
-  (`isRupert_parallelPrism`, via `isRupert_prism_core`).  Translation prisms
+  (`hasInwardMotion_parallelPrism`, via `hasInwardMotion_prism_core`).  Translation prisms
   `T + [0, w]` are not covered here; see `Prism.lean` and `RightPrism.lean`.
 * T5, capped square pyramids, unless the base edges `S₁S₄` and `S₂S₃` next to
-  the capped base edge are parallel: `isRupert_cappedSquarePyramid`
+  the capped base edge are parallel: `hasInwardMotion_cappedSquarePyramid`
   (combinatorial, via `IsCappedSquarePyramid.exists_normalForm`) and
-  `isRupert_cappedSquarePyramid_normalForm` (barycentric normal form; the
+  `hasInwardMotion_cappedSquarePyramid_normalForm` (barycentric normal form; the
   plane `ES₁S₂` when `γ₂ < b₂`, the lateral face `ES₃S₄` when `γ₂ > b₂`).
 * T3, T4, T6 (octahedra) and the remaining T5 are not covered by this theorem;
   see `L8T3.lean`, `L8T4.lean`, `OctahedronAll.lean` and `L8Shapes.lean`.
@@ -35,9 +35,10 @@ three lateral lines meet at a point `O`: the
 small end is `A' = O + α (A - O)` etc. with `α, β, γ ∈ (0, 1)`, and `OABC` is
 a nondegenerate tetrahedron.  View from `O` through the centroid of the big
 end `ABC`. -/
-theorem isRupert_frustum (A B C O : ℝ³) (hind : AffineIndependent ℝ ![A, B, C, O]) (α β γ : ℝ)
+theorem hasInwardMotion_frustum (A B C O : ℝ³) (hind : AffineIndependent ℝ ![A, B, C, O])
+    (α β γ : ℝ)
     (hα : α ∈ Set.Ioo (0 : ℝ) 1) (hβ : β ∈ Set.Ioo (0 : ℝ) 1) (hγ : γ ∈ Set.Ioo (0 : ℝ) 1) :
-    IsRupert {A, B, C, O + α • (A - O), O + β • (B - O), O + γ • (C - O)} := by
+    HasInwardMotion {A, B, C, O + α • (A - O), O + β • (B - O), O + γ • (C - O)} := by
   classical
   obtain ⟨hα0, hα1⟩ := hα
   obtain ⟨hβ0, hβ1⟩ := hβ
@@ -70,7 +71,7 @@ theorem isRupert_frustum (A B C O : ℝ³) (hind : AffineIndependent ℝ ![A, B,
     rw [inner_sub_right, hNG]
     intro h0; apply hdet
     simp only [det4, ← hNdef, inner_sub_right]; linarith
-  refine isRupert_of_crossing _ {A, B, C} (by intro x hx; simp at hx ⊢; tauto) N c hWN
+  refine hasInwardMotion_of_crossing _ {A, B, C} (by intro x hx; simp at hx ⊢; tauto) N c hWN
     (by simp) (by simp) (by simp) hind3 (G - O) hu₀ ?_
   intro v hv hvW
   simp only [Finset.mem_insert, Finset.mem_singleton] at hv hvW
@@ -119,9 +120,9 @@ theorem cross_smul_right' (a : ℝ³) (k : ℝ) (w : ℝ³) : cross a (k • w) 
 
 /-- **Parallel prism, one quad face.**  The quad `A B B' A'` is admissible when
 the opposite lateral edge `CC'` is shorter than `BB'`. -/
-private theorem isRupert_prism_core (A B C w : ℝ³) (hdet : ⟪cross (B - A) w, C - A⟫ ≠ 0)
+private theorem hasInwardMotion_prism_core (A B C w : ℝ³) (hdet : ⟪cross (B - A) w, C - A⟫ ≠ 0)
     (sA sB sC : ℝ) (hA : 0 < sA) (hB : 0 < sB) (hC : 0 < sC) (hlt : sC < sB) :
-    IsRupert {A, B, C, A + sA • w, B + sB • w, C + sC • w} := by
+    HasInwardMotion {A, B, C, A + sA • w, B + sB • w, C + sC • w} := by
   classical
   set N := cross (B - A) w with hNdef
   set c := ⟪N, A⟫ with hc
@@ -179,7 +180,7 @@ private theorem isRupert_prism_core (A B C w : ℝ³) (hdet : ⟪cross (B - A) w
     rw [inner_sub_right, hNX]
     intro h0; apply hdet
     rw [inner_sub_right]; linarith
-  refine isRupert_of_crossing _ {A, B, A + sA • w, B + sB • w}
+  refine hasInwardMotion_of_crossing _ {A, B, A + sA • w, B + sB • w}
     (by intro x hx; simp at hx ⊢; tauto) N c hWN (by simp) (by simp) (by simp) hind3
     (X - C) hu₀ ?_
   intro v hv hvW
@@ -202,9 +203,9 @@ with parallel lateral edges `A' = A + s_A w` etc. (`s_A, s_B, s_C > 0`, `w`
 not parallel to the plane `ABC`), not a translation prism (the lengths are not
 all equal): view through a lateral quadrilateral whose opposite lateral edge is
 shorter than the longer of its two. -/
-theorem isRupert_parallelPrism (A B C w : ℝ³) (hind : AffineIndependent ℝ ![A, B, C, A + w])
+theorem hasInwardMotion_parallelPrism (A B C w : ℝ³) (hind : AffineIndependent ℝ ![A, B, C, A + w])
     (sA sB sC : ℝ) (hA : 0 < sA) (hB : 0 < sB) (hC : 0 < sC) (hne : ¬ (sA = sB ∧ sB = sC)) :
-    IsRupert {A, B, C, A + sA • w, B + sB • w, C + sC • w} := by
+    HasInwardMotion {A, B, C, A + sA • w, B + sB • w, C + sC • w} := by
   have hD0 : det4 A B C (A + w) ≠ 0 := fun h0 =>
     not_coplanar_of_affineIndependent hind (coplanar_of_det4_eq_zero h0)
   have hperm : ∀ P Q R : ℝ³, (P = A ∧ Q = B ∧ R = C) ∨ (P = B ∧ Q = A ∧ R = C) ∨
@@ -218,24 +219,25 @@ theorem isRupert_parallelPrism (A B C w : ℝ³) (hind : AffineIndependent ℝ !
     rcases h with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ <;>
       first | linear_combination h0 | linear_combination -h0
   have hset : ∀ {X : Finset ℝ³}, X = {A, B, C, A + sA • w, B + sB • w, C + sC • w} →
-      IsRupert X → IsRupert {A, B, C, A + sA • w, B + sB • w, C + sC • w} := by
+      HasInwardMotion X → HasInwardMotion {A, B, C, A + sA • w, B + sB • w, C + sC • w} := by
     intro X hX h; rwa [← hX]
   by_cases h1 : sC < sB
-  · exact isRupert_prism_core A B C w (hperm A B C (Or.inl ⟨rfl, rfl, rfl⟩)) sA sB sC hA hB hC h1
+  · exact hasInwardMotion_prism_core A B C w (hperm A B C (Or.inl ⟨rfl, rfl, rfl⟩)) sA sB sC hA hB
+      hC h1
   by_cases h2 : sC < sA
-  · refine hset ?_ (isRupert_prism_core B A C w
+  · refine hset ?_ (hasInwardMotion_prism_core B A C w
       (hperm B A C (Or.inr (Or.inl ⟨rfl, rfl, rfl⟩))) sB sA sC hB hA hC h2)
     ext x; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
   push Not at h1 h2
   by_cases h3 : sA < sC
-  · refine hset ?_ (isRupert_prism_core B C A w
+  · refine hset ?_ (hasInwardMotion_prism_core B C A w
       (hperm B C A (Or.inr (Or.inr (Or.inl ⟨rfl, rfl, rfl⟩)))) sB sC sA hB hC hA h3)
     ext x; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
   · have h4 : sB < sC := by
       rcases lt_or_eq_of_le h1 with h | h
       · exact h
       · exact absurd ⟨by linarith, h⟩ hne
-    refine hset ?_ (isRupert_prism_core A C B w
+    refine hset ?_ (hasInwardMotion_prism_core A C B w
       (hperm A C B (Or.inr (Or.inr (Or.inr ⟨rfl, rfl, rfl⟩)))) sA sC sB hA hC hB h4)
     ext x; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
 
@@ -244,13 +246,13 @@ theorem cross_self (a : ℝ³) : cross a a = 0 := by
 
 /-- **T5, the lateral face `E S₃ S₄`** (case `b₂ < γ₂`): project along
 `X - S₂` with `X` close to `S₃` on the face. -/
-private theorem isRupert_cappedSquarePyramid_lateral (A B C T : ℝ³)
+private theorem hasInwardMotion_cappedSquarePyramid_lateral (A B C T : ℝ³)
     (hind : AffineIndependent ℝ ![A, B, C, T])
     (a₁ β₁ c₁ t₁ b₂ γ₂ t₂ : ℝ) (ha₁ : 0 < a₁) (hβ₁ : 0 < β₁) (hc₁ : 0 < c₁) (ht₁ : 0 < t₁)
     (hb₂ : 0 < b₂) (hγ₂ : 0 < γ₂) (ht₂ : 0 < t₂)
     (hsum₁ : a₁ - β₁ + c₁ + t₁ = 1) (hsum₂ : b₂ - γ₂ + t₂ = 1)
     (hconv : β₁ * γ₂ < c₁ * b₂) (hlt : b₂ < γ₂) :
-    IsRupert {A, B, C, T, a₁ • A - β₁ • B + c₁ • C + t₁ • T, b₂ • B - γ₂ • C + t₂ • T} := by
+    HasInwardMotion {A, B, C, T, a₁ • A - β₁ • B + c₁ • C + t₁ • T, b₂ • B - γ₂ • C + t₂ • T} := by
   classical
   set S := b₂ • B - γ₂ • C + t₂ • T with hS
   set K := a₁ • A - β₁ • B + c₁ • C + t₁ • T with hK
@@ -324,7 +326,7 @@ private theorem isRupert_cappedSquarePyramid_lateral (A B C T : ℝ³)
     rw [inner_sub_right, hNX]
     intro h0; apply hNC0
     rw [inner_sub_right]; linarith
-  refine isRupert_of_crossing _ {A, B, S} (by intro x hx; simp at hx ⊢; tauto) N c hWN
+  refine hasInwardMotion_of_crossing _ {A, B, S} (by intro x hx; simp at hx ⊢; tauto) N c hWN
     (by simp) (by simp) (by simp) hindW (X - C) hu₀ ?_
   intro v hv hvW
   simp only [Finset.mem_insert, Finset.mem_singleton] at hv hvW
@@ -364,18 +366,20 @@ private theorem isRupert_cappedSquarePyramid_lateral (A B C T : ℝ³)
 `K = (a₁, -β₁, c₁, t₁)` and `S₄ = (0, b₂, -γ₂, t₂)` in barycentrics, convexity
 at `ES₁`: `β₁ γ₂ < c₁ b₂`.  If `γ₂ ≠ b₂` (i.e. `S₁S₄ ∦ S₂S₃`), the view
 through `ES₁S₂` (`γ₂ < b₂`) or through `ES₃S₄` (`γ₂ > b₂`) is admissible. -/
-private theorem isRupert_cappedSquarePyramid_normalForm (A B C T : ℝ³)
+private theorem hasInwardMotion_cappedSquarePyramid_normalForm (A B C T : ℝ³)
     (hind : AffineIndependent ℝ ![A, B, C, T])
     (a₁ β₁ c₁ t₁ b₂ γ₂ t₂ : ℝ) (ha₁ : 0 < a₁) (hβ₁ : 0 < β₁) (hc₁ : 0 < c₁) (ht₁ : 0 < t₁)
     (hb₂ : 0 < b₂) (hγ₂ : 0 < γ₂) (ht₂ : 0 < t₂)
     (hsum₁ : a₁ - β₁ + c₁ + t₁ = 1) (hsum₂ : b₂ - γ₂ + t₂ = 1)
     (hconv : β₁ * γ₂ < c₁ * b₂) (hpar : γ₂ ≠ b₂) :
-    IsRupert {A, B, C, T, a₁ • A - β₁ • B + c₁ • C + t₁ • T, b₂ • B - γ₂ • C + t₂ • T} := by
+    HasInwardMotion {A, B, C, T, a₁ • A - β₁ • B + c₁ • C + t₁ • T, b₂ • B - γ₂ • C + t₂ • T} := by
   rcases lt_or_gt_of_ne hpar with h | h
-  · have := isRupert_bicap_case A B C T hind a₁ β₁ c₁ t₁ 0 b₂ γ₂ t₂ ha₁ hβ₁ hc₁ ht₁ le_rfl hb₂
+  · have := hasInwardMotion_bicap_case A B C T hind a₁ β₁ c₁ t₁ 0 b₂ γ₂ t₂ ha₁ hβ₁ hc₁ ht₁ le_rfl
+      hb₂
       hγ₂ ht₂ hsum₁ (by linarith) hconv h
     simpa using this
-  · exact isRupert_cappedSquarePyramid_lateral A B C T hind a₁ β₁ c₁ t₁ b₂ γ₂ t₂ ha₁ hβ₁ hc₁ ht₁
+  · exact hasInwardMotion_cappedSquarePyramid_lateral A B C T hind a₁ β₁ c₁ t₁ b₂ γ₂ t₂ ha₁ hβ₁ hc₁
+      ht₁
       hb₂ hγ₂ ht₂ hsum₁ hsum₂ hconv h
 
 /-- `F ⊆ V` spans a facet of `conv V`: an affine functional vanishes on `F` and
@@ -505,9 +509,9 @@ theorem IsCappedSquarePyramid.exists_normalForm {E S₁ S₂ S₃ S₄ K : ℝ³
 
 /-- **T5, combinatorial form.**  A capped square pyramid is Rupert unless the two
 base edges `S₁S₄` and `S₂S₃` next to the capped base edge `S₁S₂` are parallel. -/
-theorem isRupert_cappedSquarePyramid {E S₁ S₂ S₃ S₄ K : ℝ³}
+theorem hasInwardMotion_cappedSquarePyramid {E S₁ S₂ S₃ S₄ K : ℝ³}
     (h : IsCappedSquarePyramid E S₁ S₂ S₃ S₄ K)
-    (hpar : ∀ k : ℝ, S₄ - S₁ ≠ k • (S₃ - S₂)) : IsRupert {E, S₁, S₂, S₃, S₄, K} := by
+    (hpar : ∀ k : ℝ, S₄ - S₁ ≠ k • (S₃ - S₂)) : HasInwardMotion {E, S₁, S₂, S₃, S₄, K} := by
   obtain ⟨a₁, β₁, c₁, t₁, b₂, γ₂, t₂, ha₁, hβ₁, hc₁, ht₁, hb₂, hγ₂, ht₂, hs₁, hs₂, hconv,
     hK, hS⟩ := h.exists_normalForm
   have hne : γ₂ ≠ b₂ := by
@@ -515,11 +519,17 @@ theorem isRupert_cappedSquarePyramid {E S₁ S₂ S₃ S₄ K : ℝ³}
     apply hpar b₂
     have ht : t₂ = 1 := by linarith
     rw [hS, he, ht]; module
-  have := isRupert_cappedSquarePyramid_normalForm E S₃ S₂ S₁ h.affineIndependent a₁ β₁ c₁ t₁
+  have := hasInwardMotion_cappedSquarePyramid_normalForm E S₃ S₂ S₁ h.affineIndependent a₁ β₁ c₁ t₁
     b₂ γ₂ t₂ ha₁ hβ₁ hc₁ ht₁ hb₂ hγ₂ ht₂ hs₁ hs₂ hconv hne
   rw [← hK, ← hS] at this
   convert this using 1
   ext x; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
+
+/-- `hasInwardMotion_cappedSquarePyramid`, as a passage. -/
+theorem isRupert_cappedSquarePyramid {E S₁ S₂ S₃ S₄ K : ℝ³}
+    (h : IsCappedSquarePyramid E S₁ S₂ S₃ S₄ K)
+    (hpar : ∀ k : ℝ, S₄ - S₁ ≠ k • (S₃ - S₂)) : IsRupert {E, S₁, S₂, S₃, S₄, K} :=
+  (hasInwardMotion_cappedSquarePyramid h hpar).isRupert
 
 end Minimality
 

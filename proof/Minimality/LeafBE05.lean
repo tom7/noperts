@@ -20,7 +20,7 @@ open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24
 
 variable {x : Fin 7 → ℝ³}
 
-/-- The three upper comparisons at `N = x5 - x0` (A138 (1)). -/
+/-- The three upper comparisons at `N = x5 - x0`. -/
 def Upper3 (x : Fin 7 → ℝ³) : Prop :=
   ⟪x 4 - x 0, x 5 - x 0⟫ < ⟪x 5 - x 0, x 5 - x 0⟫ ∧ 0 < ⟪x 5 - x 6, x 5 - x 0⟫ ∧
     0 < ⟪x 5 - x 1, x 5 - x 0⟫
@@ -650,7 +650,8 @@ end Dets
 private theorem inner_sub_dec (a b c N : ℝ³) : ⟪a - c, N⟫ = ⟪a - b, N⟫ + ⟪b - c, N⟫ := by
   rw [← inner_add_left]; congr 1; abel
 
-/-- A138 secs. 1b-1f.  Modulo the four determinant lemmas `det_A .. det_D` (OPEN). -/
+/-- The edge-05 split: `SplitAny` on `PW` with `H5 <= 0` and `Upper3`, using the determinant lemmas
+`det_A .. det_D`. -/
 theorem edge05_split (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : PW x F s t) (hH : H5 x ≤ 0)
     (hU : Upper3 x) : Gen.SplitAny F := by
   obtain ⟨hNP, h6, h1⟩ := hU

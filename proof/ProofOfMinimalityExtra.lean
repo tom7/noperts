@@ -38,6 +38,7 @@ public import MinimalityExtra.NoUnimodalOpen
 public import MinimalityExtra.SeptLimit
 public import MinimalityExtra.PictureSymmetric
 public import MinimalityExtra.LimitRows
+public import MinimalityExtra.LocallyRupert
 public import MinimalityExtra.Stieltjes
 public import MinimalityExtra.QuadEdge
 public import MinimalityExtra.AcuteEdge
@@ -317,3 +318,13 @@ info: 'MinimalityExtra.stieltjesDecomposition' depends on axioms: [propext, Clas
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.stieltjesDecomposition
+/--
+info: 'MinimalityExtra.locallyRupertIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.locallyRupertIsRupert
+/--
+info: 'MinimalityExtra.atMostSixVerticesLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.atMostSixVerticesLocallyRupert

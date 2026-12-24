@@ -9,7 +9,8 @@ public import Minimality.Oct9Quad
 
 Two affine dependencies `l`, `m` of the six vertices play the role of the
 Gale vectors `g_t = (-m t, l t)`; `galeD l m s t = det (g_s, g_t)` up to sign.
-Everything the proof that octahedra are Rupert (`isRupert_octahedron`) needs from the Gale diagram
+Everything the proof that octahedra are Rupert (`hasInwardMotion_octahedron`) needs from the Gale
+diagram
 follows by applying dependencies to facet functions (pole coordinates) and from
 the three-term Plücker relation (a `ring` identity).
 -/
@@ -347,10 +348,10 @@ private theorem GaleData.planar_of_kappa {a a' b b' c c' : ℝ³} (G : GaleData 
   rw [← hLdef] at e0 e1 e2 e3
   exact hne (G.indep α β h1 h2 e0 e2 e1 e3)
 
-theorem isRupert_of_kappa_zero {a a' b b' c c' : ℝ³} (h : IsOctahedron a a' b b' c c')
+theorem hasInwardMotion_of_kappa_zero {a a' b b' c c' : ℝ³} (h : IsOctahedron a a' b b' c c')
     (G : GaleData a a' b b' c c') (hκ : galeD G.l G.m a a' = 0) :
-    IsRupert {a, a', b, b', c, c'} :=
-  isRupert_planar_equator h (G.planar_of_kappa hκ)
+    HasInwardMotion {a, a', b, b', c, c'} :=
+  hasInwardMotion_planar_equator h (G.planar_of_kappa hκ)
 
 /-- A dependency that is `≤ 0` on the face opposite `abc` vanishes identically. -/
 private theorem dep_zero_of_face {a a' b b' c c' : ℝ³} (F : OctFacets a a' b b' c c') {D : ℝ³ → ℝ}
@@ -484,13 +485,14 @@ private theorem finset_perm_c'c {a a' b b' c c' : ℝ³} :
 /-- **The generic case** for a normalized labeling (`κ_A, κ_B, κ_C > 0`),
 the arc-lemma pair `W = C` and `U = A`: `b → a` and `a' → b'` are quad edges
 with poles `c'`, `c`, neither is bad (`not_bad_of_dep`), so one of
-them gives a passage (`isRupert_quad_edge`), or both are touching and `isRupert_of_touching_pair`
+them gives a passage (`hasInwardMotion_quad_edge`), or both are touching and
+`hasInwardMotion_of_touching_pair`
 applies. -/
-private theorem isRupert_gale_core {a a' b b' c c' : ℝ³} (h : IsOctahedron a a' b b' c c')
+private theorem hasInwardMotion_gale_core {a a' b b' c c' : ℝ³} (h : IsOctahedron a a' b b' c c')
     (G : GaleData a a' b b' c c') (hκa : 0 < galeD G.l G.m a a')
     (hκb : 0 < galeD G.l G.m b b') (hκc : 0 < galeD G.l G.m c c')
     (hfc : 0 < galeF G.l G.m a b c c) (hfc' : 0 < galeF G.l G.m a b c c')
-    (hU : 0 < galeD G.l G.m c a) : IsRupert {a, a', b, b', c, c'} := by
+    (hU : 0 < galeD G.l G.m c a) : HasInwardMotion {a, a', b, b', c, c'} := by
   obtain ⟨F⟩ := h.nonempty_octFacets
   have hl := G.hl; have hm := G.hm
   have anti := galeD_anti G.l G.m
@@ -553,15 +555,16 @@ private theorem isRupert_gale_core {a a' b b' c c' : ℝ³} (h : IsOctahedron a 
   by_cases ht₁ : ⟪c', a - b⟫ = ⟪c, a - b⟫ ∧ ⟪c, a - b⟫ = ⟪a', a - b⟫ ∧ ⟪a', a - b⟫ < ⟪a, a - b⟫
   · by_cases ht₂ : ⟪c', b' - a'⟫ = ⟪c, b' - a'⟫ ∧ ⟪c, b' - a'⟫ = ⟪b, b' - a'⟫ ∧
         ⟪b, b' - a'⟫ < ⟪b', b' - a'⟫
-    · have := isRupert_of_touching_pair h.perm₂₃.perm₁₂.perm₂₃.swap₁
+    · have := hasInwardMotion_of_touching_pair h.perm₂₃.perm₁₂.perm₂₃.swap₁
         (by rw [inner_sub_left]; linarith [ht₁.1]) (by rw [inner_sub_left]; linarith [ht₂.1])
       rwa [finset_perm_c'c] at this
-    · have := isRupert_quad_edge F.swap₁.swap₂.swap₃ hr₁ hr₂ hgood₂ ht₂
+    · have := hasInwardMotion_quad_edge F.swap₁.swap₂.swap₃ hr₁ hr₂ hgood₂ ht₂
       rwa [finset_perm_a'b'] at this
-  · have := isRupert_quad_edge F.perm₁₂.swap₃ hq₁ hq₂ hgood₁ ht₁
+  · have := hasInwardMotion_quad_edge F.perm₁₂.swap₃ hq₁ hq₂ hgood₁ ht₁
     rwa [finset_perm_ba] at this
 
-theorem isRupert_congr_set {s t : Finset ℝ³} (h : IsRupert s) (e : s = t) : IsRupert t := e ▸ h
+theorem hasInwardMotion_congr_set {s t : Finset ℝ³} (h : HasInwardMotion s) (e : s = t) :
+    HasInwardMotion t := e ▸ h
 
 theorem galeF_perm₁₂ (l m : ℝ³ → ℝ) (a b c t : ℝ³) : galeF l m b a c t = galeF l m a b c t := by
   simp only [galeF]; ring
@@ -570,45 +573,47 @@ theorem galeF_perm₂₃ (l m : ℝ³ → ℝ) (a b c t : ℝ³) : galeF l m a c
   simp only [galeF]; ring
 
 /-- The generic case with the arc-lemma pair `W = C` (either `U`). -/
-private theorem isRupert_gale_W {a a' b b' c c' : ℝ³} (h : IsOctahedron a a' b b' c c')
+private theorem hasInwardMotion_gale_W {a a' b b' c c' : ℝ³} (h : IsOctahedron a a' b b' c c')
     (G : GaleData a a' b b' c c') (hκa : 0 < galeD G.l G.m a a')
     (hκb : 0 < galeD G.l G.m b b') (hκc : 0 < galeD G.l G.m c c')
     (hfc : 0 < galeF G.l G.m a b c c) (hfc' : 0 < galeF G.l G.m a b c c') :
-    IsRupert {a, a', b, b', c, c'} := by
+    HasInwardMotion {a, a', b, b', c, c'} := by
   obtain ⟨F⟩ := h.nonempty_octFacets
   obtain ⟨-, -, c3⟩ := pole_signs F.perm₂₃.perm₁₂ (G.hl.galeD G.hm c).perm₂₃.perm₁₂
     (galeD_self _ _ c) hκc.ne'
   rcases lt_or_gt_of_ne (show galeD G.l G.m c a ≠ 0 by intro h0; rw [h0, zero_mul] at c3; linarith)
     with hU | hU
   · have hb : 0 < galeD G.l G.m c b := pos_of_mul_neg_neg (by rwa [mul_comm] at c3) hU
-    refine isRupert_congr_set (isRupert_gale_core h.perm₁₂ G.perm₁₂ hκb hκa hκc ?_ ?_ hb) ?_
+    refine hasInwardMotion_congr_set
+        (hasInwardMotion_gale_core h.perm₁₂ G.perm₁₂ hκb hκa hκc ?_ ?_ hb) ?_
     · simpa [GaleData.perm₁₂, galeF_perm₁₂] using hfc
     · simpa [GaleData.perm₁₂, galeF_perm₁₂] using hfc'
     · ext z; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
-  · exact isRupert_gale_core h G hκa hκb hκc hfc hfc' hU
+  · exact hasInwardMotion_gale_core h G hκa hκb hκc hfc hfc' hU
 
 /-- **Octahedra, generic case**: normalized labels (`κ > 0` on all
 three pairs) and `f = g_a + g_b + g_c ≠ 0`. -/
-theorem isRupert_octahedron_generic {a a' b b' c c' : ℝ³} (h : IsOctahedron a a' b b' c c')
+theorem hasInwardMotion_octahedron_generic {a a' b b' c c' : ℝ³} (h : IsOctahedron a a' b b' c c')
     (G : GaleData a a' b b' c c') (hκa : 0 < galeD G.l G.m a a')
     (hκb : 0 < galeD G.l G.m b b') (hκc : 0 < galeD G.l G.m c c')
     (hf : ¬(G.l a + G.l b + G.l c = 0 ∧ G.m a + G.m b + G.m c = 0)) :
-    IsRupert {a, a', b, b', c, c'} := by
+    HasInwardMotion {a, a', b, b', c, c'} := by
   obtain ⟨F⟩ := h.nonempty_octFacets
   rcases arc_lemma F G hκa.ne' hf with ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩
   · -- `W = A`: relabel `(b, c, a)`
-    refine isRupert_congr_set (isRupert_gale_W h.perm₁₂.perm₂₃ G.perm₁₂.perm₂₃ hκb hκc hκa ?_ ?_) ?_
+    refine hasInwardMotion_congr_set
+        (hasInwardMotion_gale_W h.perm₁₂.perm₂₃ G.perm₁₂.perm₂₃ hκb hκc hκa ?_ ?_) ?_
     · simpa [GaleData.perm₁₂, GaleData.perm₂₃, galeF_perm₁₂, galeF_perm₂₃, galeF] using
         (by simp only [galeF] at h1 ⊢; linarith : 0 < galeF G.l G.m b c a a)
     · simpa [GaleData.perm₁₂, GaleData.perm₂₃, galeF_perm₁₂, galeF_perm₂₃, galeF] using
         (by simp only [galeF] at h2 ⊢; linarith : 0 < galeF G.l G.m b c a a')
     · ext z; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
   · -- `W = B`: relabel `(a, c, b)`
-    refine isRupert_congr_set (isRupert_gale_W h.perm₂₃ G.perm₂₃ hκa hκc hκb ?_ ?_) ?_
+    refine hasInwardMotion_congr_set (hasInwardMotion_gale_W h.perm₂₃ G.perm₂₃ hκa hκc hκb ?_ ?_) ?_
     · simpa [GaleData.perm₂₃, galeF_perm₂₃] using h1
     · simpa [GaleData.perm₂₃, galeF_perm₂₃] using h2
     · ext z; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
-  · exact isRupert_gale_W h G hκa hκb hκc h1 h2
+  · exact hasInwardMotion_gale_W h G hκa hκb hκc h1 h2
 
 end Minimality
 

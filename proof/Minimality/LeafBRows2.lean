@@ -19,7 +19,7 @@ open Minimality.TailK2Close Minimality.CoverOB1 Minimality.FootView126 Minimalit
 
 variable {x : Fin 7 → ℝ³}
 
-/-- Astra's `n = p (1 + w) = p + K`. -/
+/-- `n = p (1 + w) = p + K`. -/
 noncomputable abbrev nF (x : Fin 7 → ℝ³) : ℝ := oblX0 x 3 * (1 + omega3 x)
 
 theorem n_eq (F : S0xFac 9 s0x_S24 x) : nF x = oblX0 x 3 + (oblX2 x 3 + oblX6 x 3 - 1) := by

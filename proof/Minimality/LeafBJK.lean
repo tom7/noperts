@@ -8,8 +8,8 @@ set_option autoImplicit false
 
 namespace Minimality.LeafB.JKCore
 
-/-- A148 (20) determinant estimate: `G0 Δ = Δ² (M0-μ)² + L det G`, hence `G0 ≥ Δ (M0-μ)²`
-for `Δ, det G > 0`.  `R0` is formula (17), `X = 1 - i`, `g = l - i`. -/
+/-- Determinant estimate: `G0 Δ = Δ² (M0-μ)² + L det G`, hence `G0 ≥ Δ (M0-μ)²`
+for `Δ, det G > 0`.  `R0` is as in `hR0`, `X = 1 - i`, `g = l - i`. -/
 theorem gram_identity {l i j k Y E B Δ μ R0 z G0 det : ℝ}
     (hΔ : Δ = (l - i) * (1 - i) - i ^ 2) (hμ : μ * Δ = j + l * k)
     (hR0 : R0 = E ^ 2 + l * B ^ 2 - i * (E - B) ^ 2 + 2 * j * B - 2 * k * E + Y)
@@ -28,7 +28,7 @@ private theorem eq25 {M0 D δ L : ℝ} (hL : 1 ≤ L) (hδ1 : δ ≤ 1) (hM : M0
     (hD : 0 ≤ D) : M0 + 1 ≤ L * (D + 1) := by
   subst hM; nlinarith only [hL, hD, hδ1,mul_nonneg (sub_nonneg.2 hL) hD, mul_nonneg (sub_nonneg.2 hδ1) (by linarith : (0:ℝ) ≤ L)]
 
-/-- A148 (24). -/
+/-- `(1+l)((1+l)E - l δ M0) < (l²+2l) A1 + B1`, with `A1 = M0(D+1)/(M0+1)`, `B1 = E(E+lB)/M0`. -/
 private theorem ineq24 {l E B M0 δ D A1 B1 : ℝ} (hl : 0 < l) (hB : 0 < B) (hB1 : B ≤ 1)
     (hδ : δ = 1 - B) (hM0 : M0 = E - B) (hD : D = E - l * δ) (hMl : l < M0)
     (hA1 : A1 = M0 * (D + 1) / (M0 + 1)) (hB1' : B1 = E * (E + l * B) / M0) :
@@ -57,7 +57,7 @@ private theorem ineq24 {l E B M0 δ D A1 B1 : ℝ} (hl : 0 < l) (hB : 0 < B) (hB
   linarith
 
 
-/-- A148 2b (18) square-free: from the one-variable quadratic bound (19) (with `V > 0`),
+/-- Square-free discriminant condition: from the one-variable quadratic bound (with `V > 0`),
 `T ≥ 0` and `T² ≥ 4 c0 Q G0 J z R0` for `T = W - c0 Q G0 - J z R0`. -/
 theorem sq_disc {c0 Q G0 J z R0 V W : ℝ} (hc : 0 < c0) (hQ : 0 < Q) (hG : 0 < G0)
     (hJ : 0 < J) (hz : 0 < z) (hR : 0 < R0) (hV : 0 < V)
@@ -86,7 +86,7 @@ theorem sq_disc {c0 Q G0 J z R0 V W : ℝ} (hc : 0 < c0) (hQ : 0 < Q) (hG : 0 < 
   have : 4 * (c0 * Q * G0) * (J * z * R0) * V ^ 2 ≤ T ^ 2 * V ^ 2 := by linarith
   exact le_of_mul_le_mul_right this hV2
 
-/-- A148 (28), second inequality. -/
+/-- `1+μ + (1+a0)(μ-a0)/M0 ≤ (1+μ)(M0-a0)/(M0-μ)`. -/
 private theorem key28 {a0 μ M0 : ℝ} (ha0 : 0 ≤ a0) (haμ : a0 ≤ μ) (hμM : μ < M0) :
     1 + μ + (1 + a0) * (μ - a0) / M0 ≤ (1 + μ) * (M0 - a0) / (M0 - μ) := by
   have hM0 : 0 < M0 := by linarith
@@ -102,7 +102,7 @@ private theorem key28 {a0 μ M0 : ℝ} (ha0 : 0 ≤ a0) (haμ : a0 ≤ μ) (hμM
     · positivity
   linarith
 
-/-- A148 (28)-(29): the second square, `B1 β1² ≥ J B1 (1+μ + (1+a0)(μ-a0)/M0)`, where
+/-- The second square: `B1 β1² ≥ J B1 (1+μ + (1+a0)(μ-a0)/M0)`, where
 `J B1 β1² = J (1+μ) E z / (M0-μ)`, `z = S - a0`, `S = E + l B ≥ M0`, `B1 = E S / M0`. -/
 theorem t2_bound {a0 μ M0 E S J B1 z : ℝ} (ha0 : 0 ≤ a0) (haμ : a0 ≤ μ) (hμM : μ < M0)
     (hE : 0 < E) (hS : M0 ≤ S) (hz : z = S - a0) (hB1 : B1 = E * S / M0) (hJ : J = 1 + a0) :
@@ -124,7 +124,7 @@ theorem t2_bound {a0 μ M0 E S J B1 z : ℝ} (ha0 : 0 ≤ a0) (haμ : a0 ≤ μ)
         exact mul_le_mul_of_nonneg_left h1 (mul_nonneg hJp (by linarith))
     _ = J * (1 + μ) * E * z / (M0 - μ) := by ring
 
-/-- A148 (27) after (28): the sum of the two squares and twice the cross term bound dominates
+/-- The sum of the two squares and twice the cross term bound dominates
 `(l²+2l) A1 + B1 + L j (M0+δ)`; `a0 = k - j`, `j + a0 ≤ μ`. -/
 private theorem core27 {l a0 j μ M0 δ A1 B1 Q J : ℝ} (hl : 0 < l) (ha0 : 0 ≤ a0) (hj : 0 ≤ j)
     (hjμ : j + a0 ≤ μ) (hQ : Q = l - a0) (hJ : J = 1 + a0) (hQ0 : 0 < Q)
@@ -203,10 +203,10 @@ private theorem core27 {l a0 j μ M0 δ A1 B1 Q J : ℝ} (hl : 0 < l) (ha0 : 0 �
   linarith
 
 set_option maxHeartbeats 1000000 in
-/-- A148 sec. 3 (j ≤ k): the discriminant test (18) in polynomial form.
+/-- The case `j ≤ k`: the discriminant test in polynomial form.
 Variables are the scaled ones (`X + i = 1`): `L = 1 + l`, `a0 = k - j ≥ 0`, `Q = l - a0`,
 `J = 1 + a0`, `δ = 1 - B`, `M0 = E - B`, `D = E - l δ`, `M1 = (M0 - μ)/(1 + μ)`.
-Premises: (21) (as `h21`), `c0 ≥ D + 1`, `Δ ≥ l D/(M0+1)`, (22), (23). -/
+Premises: `h21`, `c0 ≥ D + 1`, `Δ ≥ l D/(M0+1)`, `h22`, `h23`. -/
 private theorem jk_core {l i j k Y E B Δ μ R0 z G0 det c0 δ M0 D Q J : ℝ}
     (hl : 0 < l) (hi : 0 ≤ i) (hj : 0 ≤ j) (hjk : j ≤ k) (hB0 : 0 < B) (hB1 : B ≤ 1)
     (hk : k < l)
@@ -369,7 +369,7 @@ private theorem jk_core {l i j k Y E B Δ μ R0 z G0 det c0 δ M0 D Q J : ℝ}
     rw [e4] at hsq
     linarith only [hsq, hprod, hPUU]
 
-/-- The contradiction form (3d, with (19)): the one-variable bound `(c0 G0 + R0 V)(J z + Q V)
+/-- The contradiction form: the one-variable bound `(c0 G0 + R0 V)(J z + Q V)
 ≤ L (c0 z - R0) M1 D V`, `V > 0`, is impossible. -/
 theorem jk_false {l i j k Y E B Δ μ R0 z G0 det c0 δ M0 D Q J V : ℝ}
     (hl : 0 < l) (hi : 0 ≤ i) (hj : 0 ≤ j) (hjk : j ≤ k) (hB0 : 0 < B) (hB1 : B ≤ 1)
@@ -412,7 +412,7 @@ example : ∃ (l i j k Y E B Δ μ R0 z G0 det c0 δ M0 D Q J : ℝ),
     E * D ≤ R0 ∧ c0 * z - R0 ≤ (1 + l) * E - l * δ * M0 + j * (M0 + δ) :=
   ⟨1, 0, 0, 0, 1, 3, 1, 1, 0, 11, 4, 6, 1, 4, 0, 2, 3, 1, 1, by norm_num⟩
 
-/-! ## Cap-derived premises (A148 2c, 3a; A151 sec. 3; A150 2e) -/
+/-! ## Cap-derived premises -/
 
 /-- The combined cap-5 row (C5cap, scaled by `f`): `E[(Y+j)i+(g+j)k] ≤ δ(gY-j²)`, `g = l-i`,
 implies `i E Y + E g k ≤ δ g Y`. -/
@@ -443,7 +443,7 @@ private theorem l1cap {l i k Y E δ : ℝ} (hg : 0 < l - i) (hY : 0 < Y) (hk : 0
   have := iE_le hg hY hk hE row
   linarith only [this]
 
-/-- (20), first half: `c0 ≥ D + 1`. -/
+/-- First premise: `c0 ≥ D + 1`. -/
 theorem c0_ge_D1 {l i E B δ M0 D c0 : ℝ} (hδ : δ = 1 - B) (hM0 : M0 = E - B)
     (hD : D = E - l * δ) (hc0 : c0 = E + 1 - i * (M0 + 1)) (hl1 : i * (E + δ) ≤ l * δ) :
     D + 1 ≤ c0 := by
@@ -451,7 +451,7 @@ theorem c0_ge_D1 {l i E B δ M0 D c0 : ℝ} (hδ : δ = 1 - B) (hM0 : M0 = E - B
   have : E - B + 1 = E + δ := by rw [hδ]; ring
   rw [this]; linarith
 
-/-- (20), second half: `Δ ≥ l D/(M0+1)`. -/
+/-- Second premise: `Δ ≥ l D/(M0+1)`. -/
 theorem Delta_ge {l i E B δ M0 D Δ : ℝ} (hl : 0 < l) (hδ : δ = 1 - B) (hM0 : M0 = E - B)
     (hD : D = E - l * δ) (hΔ : Δ = (l - i) * (1 - i) - i ^ 2) (hM1 : 0 < M0 + 1)
     (hl1 : i * (E + δ) ≤ l * δ) : l * D / (M0 + 1) ≤ Δ := by
@@ -460,7 +460,7 @@ theorem Delta_ge {l i E B δ M0 D Δ : ℝ} (hl : 0 < l) (hδ : δ = 1 - B) (hM0
   rw [this, hD, hΔ]
   linarith only [mul_le_mul_of_nonneg_left hl1 (by linarith : (0 : ℝ) ≤ 1 + l)]
 
-/-- (22): `R0 ≥ E D`. -/
+/-- `R0 ≥ E D`. -/
 theorem R0_ge {l i j k Y E B δ M0 D R0 : ℝ} (hg : 0 < l - i) (hY : 0 < Y) (hi : 0 ≤ i)
     (hj : 0 ≤ j) (hk : 0 ≤ k) (hkl : k < l) (hB0 : 0 < B) (hB1 : B ≤ 1) (hE : 1 + l < E)
     (hδ : δ = 1 - B) (hM0 : M0 = E - B) (hD : D = E - l * δ)
@@ -498,7 +498,7 @@ theorem R0_ge {l i j k Y E B δ M0 D R0 : ℝ} (hg : 0 < l - i) (hY : 0 < Y) (hi
   subst hR0 hD hM0 hδ
   linarith only [mul_nonneg hl.le (sq_nonneg B), mul_nonneg hj hB0.le, hM2, hfin]
 
-/-- A151 3b: `Y ≥ kE + k i (M0+1)`. -/
+/-- `Y ≥ kE + k i (M0+1)`. -/
 theorem Y_ge {l i k Y E δ M0 : ℝ} (hg : 0 < l - i) (hY : 0 < Y) (hi : 0 ≤ i) (hk : 0 ≤ k)
     (hE : 1 + l < E) (hδ0 : 0 ≤ δ) (hδ1 : δ ≤ 1) (hM : M0 + 1 = E + δ)
     (row : i * E * Y + E * (l - i) * k ≤ δ * (l - i) * Y) : k * E + k * i * (M0 + 1) ≤ Y := by
@@ -520,7 +520,7 @@ theorem Y_ge {l i k Y E δ M0 : ℝ} (hg : 0 < l - i) (hY : 0 < Y) (hi : 0 ≤ i
   have := le_of_mul_le_mul_left this hg
   linarith
 
-/-- (23). -/
+/-- The bound `h23` on `c0 z - R0`, from the cap row. -/
 theorem h23_of_cap {l i j k Y E B δ M0 R0 z c0 : ℝ} (hl : 0 < l) (hi : 0 ≤ i) (hj : 0 ≤ j)
     (hk : 0 ≤ k) (hB0 : 0 < B) (hB1 : B ≤ 1) (hE : 1 + l < E)
     (hδ : δ = 1 - B) (hM0 : M0 = E - B)

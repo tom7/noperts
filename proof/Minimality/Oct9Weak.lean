@@ -9,12 +9,12 @@ public import Minimality.Oct9Gale
 
 When `f = 0`, the edge views of the generic case are *weak* quad edges: the face
 `x' y' p'` at the antipodal edge contains the view direction `u = y - x`.
-This file proves (`isRupert_weak_edge`) that such an edge gives a passage unless it is
+This file proves (`hasInwardMotion_weak_edge`) that such an edge gives a passage unless it is
 touching or its lateral edge `p y'` is parallel to the normal of the two
 parallel faces.
 
 Tools: the tilted-silhouette criterion with either orientation of the shadow
-(`isRupert_of_tilted_unimodal_σ`, by reversing the cycle), the unimodality of
+(`hasInwardMotion_of_tilted_unimodal_σ`, by reversing the cycle), the unimodality of
 two 5-cycles, and a four-vector identity for the tilt tests.
 -/
 
@@ -54,7 +54,7 @@ private theorem IsCyclicUnimodal.of_neg {k : ℕ} [NeZero k] {z : ZMod k → ℝ
         rw [e]; exact hj.1
 
 /-- **The tilted-silhouette criterion in either orientation** (with eventual `Q`). -/
-theorem isRupert_of_tilted_unimodal_σ (V : Finset ℝ³) (u₀ v : ℝ³) (hu₀ : u₀ ≠ 0) {k : ℕ}
+theorem hasInwardMotion_of_tilted_unimodal_σ (V : Finset ℝ³) (u₀ v : ℝ³) (hu₀ : u₀ ≠ 0) {k : ℕ}
     [NeZero k] (hk : 3 ≤ k) (x : ZMod k → ℝ³) (hxV : ∀ i, x i ∈ V) (σ : ℝ)
     (hσ : σ = 1 ∨ σ = -1)
     (hcyc : ∀ i j, j ≠ i → j ≠ i + 1 → TiltSignS σ (x (i + 1) - x i) (x j - x i) u₀ v)
@@ -62,9 +62,9 @@ theorem isRupert_of_tilted_unimodal_σ (V : Finset ℝ³) (u₀ v : ℝ³) (hu�
     (Q : (ZMod k → ℝ) → Prop) (hQo : IsOpen {z | Q z})
     (hQs : ∀ z : ZMod k → ℝ, ∀ c : ℝ, 0 < c → Q z → Q (fun i => c * z i))
     (hQe : ∀ᶠ ε in 𝓝[>] (0 : ℝ), Q fun i => ⟪x i, u₀ + ε • v⟫)
-    (hQu : ∀ z, Function.Injective z → Q z → IsCyclicUnimodal z) : IsRupert V := by
+    (hQu : ∀ z, Function.Injective z → Q z → IsCyclicUnimodal z) : HasInwardMotion V := by
   rcases hσ with rfl | rfl
-  · refine isRupert_of_tilted_unimodal' V u₀ v hu₀ hk x hxV ?_ ?_ Q hQo hQs hQe hQu
+  · refine hasInwardMotion_of_tilted_unimodal' V u₀ v hu₀ hk x hxV ?_ ?_ Q hQo hQs hQe hQu
     · intro i j hi hj; simpa [TiltSignS, TiltSign] using hcyc i j hi hj
     · intro y hy hyx i; simpa [TiltSignS, TiltSign] using hrest y hy hyx i
   · have key : ∀ i : ZMod k, ∀ w : ℝ³, ∀ u : ℝ³,
@@ -73,7 +73,8 @@ theorem isRupert_of_tilted_unimodal_σ (V : Finset ℝ³) (u₀ v : ℝ³) (hu�
       intro i w u
       have e : -(i + 1) + 1 = -i := by ring
       rw [e, det3_rev]
-    refine isRupert_of_tilted_unimodal' V u₀ v hu₀ hk (fun i => x (-i)) (fun i => hxV _) ?_ ?_
+    refine hasInwardMotion_of_tilted_unimodal' V u₀ v hu₀ hk (fun i => x (-i)) (fun i => hxV _) ?_
+        ?_
       (fun z => Q fun i => z (-i)) ?_ ?_ ?_ ?_
     · intro i j hi hj
       have h1 : -j ≠ -(i + 1) := by intro h; apply hj; simpa using congrArg Neg.neg h
@@ -104,6 +105,19 @@ theorem isRupert_of_tilted_unimodal_σ (V : Finset ℝ³) (u₀ v : ℝ³) (hu�
       have hinj : Function.Injective fun i => z (-i) := fun i j hij => by
         simpa using hz hij
       exact IsCyclicUnimodal.of_neg (hQu _ hinj hQ)
+
+/-- `hasInwardMotion_of_tilted_unimodal_σ`, as a passage. -/
+theorem isRupert_of_tilted_unimodal_σ (V : Finset ℝ³) (u₀ v : ℝ³) (hu₀ : u₀ ≠ 0) {k : ℕ}
+    [NeZero k] (hk : 3 ≤ k) (x : ZMod k → ℝ³) (hxV : ∀ i, x i ∈ V) (σ : ℝ)
+    (hσ : σ = 1 ∨ σ = -1)
+    (hcyc : ∀ i j, j ≠ i → j ≠ i + 1 → TiltSignS σ (x (i + 1) - x i) (x j - x i) u₀ v)
+    (hrest : ∀ y ∈ V, (∀ j, y ≠ x j) → ∀ i, TiltSignS σ (x (i + 1) - x i) (y - x i) u₀ v)
+    (Q : (ZMod k → ℝ) → Prop) (hQo : IsOpen {z | Q z})
+    (hQs : ∀ z : ZMod k → ℝ, ∀ c : ℝ, 0 < c → Q z → Q (fun i => c * z i))
+    (hQe : ∀ᶠ ε in 𝓝[>] (0 : ℝ), Q fun i => ⟪x i, u₀ + ε • v⟫)
+    (hQu : ∀ z, Function.Injective z → Q z → IsCyclicUnimodal z) : IsRupert V :=
+  (hasInwardMotion_of_tilted_unimodal_σ V u₀ v hu₀ hk x hxV σ hσ hcyc hrest Q hQo hQs hQe
+    hQu).isRupert
 
 private theorem isCyclicUnimodal_of_unique {k : ℕ} [NeZero k] {z : ZMod k → ℝ}
     (hinj : Function.Injective z) (m : ZMod k) (hm : z (m - 1) < z m ∧ z (m + 1) < z m)
@@ -438,14 +452,14 @@ private theorem weak_tau3 {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p'
 
 /-- **Weak quad edge, the 4-cycle `(y, p, y', p')`** (closing by `y`, lower chain on
 the top face), for a tilt `v` with the three sign conditions. -/
-private theorem isRupert_weak_cycle4 {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
+private theorem hasInwardMotion_weak_cycle4 {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
     (hq₁ : F.a'b'c.f x < F.a'b'c.f y) (hT : F.a'b'c'.f x = F.a'b'c'.f y) {σ : ℝ}
     (hσ : σ = 1 ∨ σ = -1) (hor : 0 < σ * det3 (p - y) (p' - y) (y - x)) (v : ℝ³)
     (t1 : 0 < σ * det3 (p - y) (x - y) v) (t2 : 0 < σ * det3 (y - p') (x - p') v)
     (t3 : 0 < σ * det3 (p' - y') (y - x) v)
     (hQ : ∀ᶠ ε in 𝓝[>] (0 : ℝ),
       NWS4 fun i => ⟪quad y p y' p' i, (y - x) + ε • v⟫) :
-    IsRupert {x, x', y, y', p, p'} := by
+    HasInwardMotion {x, x', y, y', p, p'} := by
   classical
   obtain ⟨E1, E2, E3, E4⟩ := weak_edge_tests F hq₁ hT hor
   have hnd := F.nodup
@@ -474,7 +488,7 @@ private theorem isRupert_weak_cycle4 {x x' y y' p p' : ℝ³} (F : OctFacets x x
   have z3 : det3 (p' - y') (x' - y') (y - x) = 0 :=
     weak_top_perp F hT (weak_top_N F).1 (weak_top_N F).2
   obtain ⟨a0, a1, a2, a3⟩ := zmod4_add_one
-  refine isRupert_of_tilted_unimodal_σ V (y - x) v hu (by norm_num) (quad y p y' p') ?_ σ hσ
+  refine hasInwardMotion_of_tilted_unimodal_σ V (y - x) v hu (by norm_num) (quad y p y' p') ?_ σ hσ
     ?_ ?_ NWS4 isOpen_NWS4 (fun z c hc hz => hz.mul hc.ne') hQ
     (fun z hz hQ => isCyclicUnimodal_of_NWS4 hz hQ)
   · intro i; rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
@@ -519,13 +533,13 @@ private theorem det3_self_left' (a b : ℝ³) : det3 a a b = 0 := by
 
 /-- **Weak quad edge, the 5-cycle `(x, p, y', x', p')`** (closing by `x`, upper chain
 on the top face). -/
-private theorem isRupert_weak_cycle5a {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
+private theorem hasInwardMotion_weak_cycle5a {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
     (hq₁ : F.a'b'c.f x < F.a'b'c.f y) (hT : F.a'b'c'.f x = F.a'b'c'.f y) {σ : ℝ}
     (hσ : σ = 1 ∨ σ = -1) (hor : 0 < σ * det3 (p - y) (p' - y) (y - x)) (v : ℝ³)
     (t1 : 0 < σ * det3 (p - x) (y - x) v) (t2 : 0 < σ * det3 (x - p') (y - p') v)
     (t3 : 0 < σ * det3 (x' - y') (p' - y') v)
     (hQ : ∀ᶠ ε in 𝓝[>] (0 : ℝ), WQ5a fun i => ⟪quint x p y' x' p' i, (y - x) + ε • v⟫) :
-    IsRupert {x, x', y, y', p, p'} := by
+    HasInwardMotion {x, x', y, y', p, p'} := by
   classical
   obtain ⟨E1, E2, E3, E4⟩ := weak_edge_tests F hq₁ hT hor
   have hnd := F.nodup
@@ -556,7 +570,7 @@ private theorem isRupert_weak_cycle5a {x x' y y' p p' : ℝ³} (F : OctFacets x 
   have S4 : ∀ w ∈ V, w ≠ p' → w ≠ y → w ≠ x → 0 < σ * det3 (x - p') (w - p') (y - x) :=
     fun w hw h1 h2 h3 => by rw [det3_shift_p']; exact E4 w hw h1 h2 h3
   obtain ⟨a0, a1, a2, a3, a4⟩ := zmod5_add_one
-  refine isRupert_of_tilted_unimodal_σ V (y - x) v hu (by norm_num) (quint x p y' x' p') ?_ σ
+  refine hasInwardMotion_of_tilted_unimodal_σ V (y - x) v hu (by norm_num) (quint x p y' x' p') ?_ σ
     hσ ?_ ?_ WQ5a isOpen_WQ5a (fun z c hc hz => hz.mul hc) hQ
     (fun z hz hQ => hQ.unimodal hz)
   · intro i; rcases zmod5_cases i with rfl | rfl | rfl | rfl | rfl <;>
@@ -600,7 +614,7 @@ private theorem isRupert_weak_cycle5a {x x' y y' p p' : ℝ³} (F : OctFacets x 
 
 /-- **Weak quad edge, the 5-cycle `(x, y, p, y', p')`** (the vertices over `q`
 in the order `x, y`; lower chain on the top face). -/
-private theorem isRupert_weak_cycle5b {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
+private theorem hasInwardMotion_weak_cycle5b {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
     (hq₁ : F.a'b'c.f x < F.a'b'c.f y) (hT : F.a'b'c'.f x = F.a'b'c'.f y) {σ : ℝ}
     (hσ : σ = 1 ∨ σ = -1) (hor : 0 < σ * det3 (p - y) (p' - y) (y - x)) (v : ℝ³)
     (t0p : 0 < σ * det3 (y - x) (p - x) v) (t0y' : 0 < σ * det3 (y - x) (y' - x) v)
@@ -608,7 +622,7 @@ private theorem isRupert_weak_cycle5b {x x' y y' p p' : ℝ³} (F : OctFacets x 
     (t1 : 0 < σ * det3 (p - y) (x - y) v) (t2 : 0 < σ * det3 (x - p') (y - p') v)
     (t3 : 0 < σ * det3 (p' - y') (y - x) v)
     (hQ : ∀ᶠ ε in 𝓝[>] (0 : ℝ), WQ5b fun i => ⟪quint x y p y' p' i, (y - x) + ε • v⟫) :
-    IsRupert {x, x', y, y', p, p'} := by
+    HasInwardMotion {x, x', y, y', p, p'} := by
   classical
   obtain ⟨E1, E2, E3, E4⟩ := weak_edge_tests F hq₁ hT hor
   have hnd := F.nodup
@@ -641,7 +655,7 @@ private theorem isRupert_weak_cycle5b {x x' y y' p p' : ℝ³} (F : OctFacets x 
   have S4 : ∀ w ∈ V, w ≠ p' → w ≠ y → w ≠ x → 0 < σ * det3 (x - p') (w - p') (y - x) :=
     fun w hw h1 h2 h3 => by rw [det3_shift_p']; exact E4 w hw h1 h2 h3
   obtain ⟨a0, a1, a2, a3, a4⟩ := zmod5_add_one
-  refine isRupert_of_tilted_unimodal_σ V (y - x) v hu (by norm_num) (quint x y p y' p') ?_ σ
+  refine hasInwardMotion_of_tilted_unimodal_σ V (y - x) v hu (by norm_num) (quint x y p y' p') ?_ σ
     hσ ?_ ?_ WQ5b isOpen_WQ5b (fun z c hc hz => hz.mul hc) hQ
     (fun z hz hQ => hQ.unimodal hz)
   · intro i; rcases zmod5_cases i with rfl | rfl | rfl | rfl | rfl <;>
@@ -762,12 +776,12 @@ set_option maxHeartbeats 1600000 in
 /-- A weak quad edge `x → y` (orientation `σ`): a passage,
 or the edge is touching, or its lateral edge `p y'` is orthogonal to `y - x`
 and to `p - y` (parallel to the normal of the faces `x y p ∥ x' y' p'`). -/
-private theorem isRupert_weak_edge_σ {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
+private theorem hasInwardMotion_weak_edge_σ {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
     (hq₁ : F.a'b'c.f x < F.a'b'c.f y) (hT : F.a'b'c'.f x = F.a'b'c'.f y)
     (hTp : F.a'b'c'.f p = F.a'b'c'.f y) {σ : ℝ} (hσ : σ = 1 ∨ σ = -1)
     (hor : 0 < σ * det3 (p - y) (p' - y) (y - x))
     (hgood : ¬ max ⟪y, y - x⟫ ⟪y', y - x⟫ ≤ min ⟪p, y - x⟫ ⟪p', y - x⟫) :
-    IsRupert {x, x', y, y', p, p'} ∨
+    HasInwardMotion {x, x', y, y', p, p'} ∨
       (⟪p, y - x⟫ = ⟪p', y - x⟫ ∧ ⟪p', y - x⟫ = ⟪y', y - x⟫ ∧ ⟪y', y - x⟫ < ⟪y, y - x⟫) ∨
       (⟪p - y', y - x⟫ = 0 ∧ ⟪p - y', p - y⟫ = 0) := by
   classical
@@ -803,7 +817,7 @@ private theorem isRupert_weak_edge_σ {x x' y y' p p' : ℝ³} (F : OctFacets x 
   by_cases hN : NWS4 (quad Y b c e)
   · -- Mixed: the 4-cycle `(y, p, y', p')`, tilt `y' - x`
     left
-    refine isRupert_weak_cycle4 F hq₁ hT hσ hor (y' - x) (by rw [det3_tilt_y]; exact e1y')
+    refine hasInwardMotion_weak_cycle4 F hq₁ hT hσ hor (y' - x) (by rw [det3_tilt_y]; exact e1y')
       (by rw [det3_tilt_p']; exact e4y') ?_ ?_
     · have : det3 (p' - y') (y - x) (y' - x) = det3 (p' - y') (x - y') (y - x) := by
         simp only [det3_expand, PiLp.sub_apply]; ring
@@ -864,7 +878,7 @@ private theorem isRupert_weak_edge_σ {x x' y y' p p' : ℝ³} (F : OctFacets x 
           σ * det3 (p' - y') (x - y') (y - x) * d + σ * det3 (x' - y') (x - y') (y - x) * e := by
         ring
       linarith
-    refine isRupert_weak_cycle5a F hq₁ hT hσ hor (x - y') (by rw [det3_tilt_x]; exact e1y')
+    refine hasInwardMotion_weak_cycle5a F hq₁ hT hσ hor (x - y') (by rw [det3_tilt_x]; exact e1y')
       (by rw [det3_tilt_x']; exact e4y') ?_ ?_
     · have e0 := weak_tau3 F hT (x - y')
       have i1 : det3 (p' - y') (y - x) (x - y') = -det3 (p' - y') (x - y') (y - x) := by
@@ -940,7 +954,7 @@ private theorem isRupert_weak_edge_σ {x x' y y' p p' : ℝ³} (F : OctFacets x 
       ((eventually_test (σ := 1) (A := -⟪p - y', p - y⟫) (B := ⟪p - y', y' - y⟫)
         (Or.inl (by linarith))).and
       (self_mem_nhdsWithin : ∀ᶠ η in 𝓝[>] (0 : ℝ), η ∈ Set.Ioi 0))))))))).exists
-    refine isRupert_weak_cycle5b F hq₁ hT hσ hor ((y - p) + η • (y' - y))
+    refine hasInwardMotion_weak_cycle5b F hq₁ hT hσ hor ((y - p) + η • (y' - y))
       (by rw [i0p]; exact c1) (by rw [i0y']; exact c2) (by rw [i0p']; exact c3)
       (by rw [i0x']; exact c4) (by rw [i1]; exact c1) (by rw [i2]; exact c5)
       (by rw [i3]; exact c6) ?_
@@ -991,7 +1005,7 @@ private theorem isRupert_weak_edge_σ {x x' y y' p p' : ℝ³} (F : OctFacets x 
       ((eventually_test (σ := 1) (A := ⟪p - y', p - y⟫) (B := ⟪p - y', y' - y⟫)
         (Or.inl (by linarith))).and
       (self_mem_nhdsWithin : ∀ᶠ η in 𝓝[>] (0 : ℝ), η ∈ Set.Ioi 0))))).exists
-    refine isRupert_weak_cycle4 F hq₁ hT hσ hor ((p - y) + η • (y' - y))
+    refine hasInwardMotion_weak_cycle4 F hq₁ hT hσ hor ((p - y) + η • (y' - y))
       (by rw [i1]; exact c1) (by rw [i2]; exact c2) (by rw [i3]; exact c3) ?_
     rw [one_mul, ← iq] at c4
     filter_upwards [eventually_depth_lt (a := y') (b := p) (v := (p - y) + η • (y' - y))
@@ -1003,16 +1017,16 @@ private theorem isRupert_weak_edge_σ {x x' y y' p p' : ℝ³} (F : OctFacets x 
 
 /-- A weak quad edge `x → y`: a passage, or the edge is
 touching, or its lateral edge `p y'` is orthogonal to `y - x` and `p - y`. -/
-theorem isRupert_weak_edge {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
+theorem hasInwardMotion_weak_edge {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
     (hq₁ : F.a'b'c.f x < F.a'b'c.f y) (hT : F.a'b'c'.f x = F.a'b'c'.f y)
     (hTp : F.a'b'c'.f p = F.a'b'c'.f y)
     (hgood : ¬ max ⟪y, y - x⟫ ⟪y', y - x⟫ ≤ min ⟪p, y - x⟫ ⟪p', y - x⟫) :
-    IsRupert {x, x', y, y', p, p'} ∨
+    HasInwardMotion {x, x', y, y', p, p'} ∨
       (⟪p, y - x⟫ = ⟪p', y - x⟫ ∧ ⟪p', y - x⟫ = ⟪y', y - x⟫ ∧ ⟪y', y - x⟫ < ⟪y, y - x⟫) ∨
       (⟪p - y', y - x⟫ = 0 ∧ ⟪p - y', p - y⟫ = 0) := by
   rcases lt_or_gt_of_ne (quad_orient_ne F) with h | h
-  · exact isRupert_weak_edge_σ F hq₁ hT hTp (σ := -1) (Or.inr rfl) (by linarith) hgood
-  · exact isRupert_weak_edge_σ F hq₁ hT hTp (σ := 1) (Or.inl rfl) (by linarith) hgood
+  · exact hasInwardMotion_weak_edge_σ F hq₁ hT hTp (σ := -1) (Or.inr rfl) (by linarith) hgood
+  · exact hasInwardMotion_weak_edge_σ F hq₁ hT hTp (σ := 1) (Or.inl rfl) (by linarith) hgood
 
 end Minimality
 

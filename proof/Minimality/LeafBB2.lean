@@ -16,7 +16,7 @@ open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimality.T24.HC Minimality.T24.Corner
   Minimality.TailK2Close Minimality.Res236K Minimality.CoverOB1 Minimality.C2E36
 
-/-! ### pure real core (A127 2a `E > LB`, A131 sec. 3) -/
+/-! ### pure real core (`E > LB`) -/
 
 /-- A-orthogonalization identities (`u X - v k = i`, `v Y - u k = j`) -/
 private theorem orth_F {g X Y i j k e f β u v : ℝ} (hu : u * X - v * k = i) (hv : v * Y - u * k = j) :
@@ -37,7 +37,7 @@ private theorem orth_S2 {g X i j k u v : ℝ} (hu : u * X - v * k = i) :
     g + X + 2 * i = (g - u * i - v * j) + (1 + (u + v)) * (X + i) - v * (X + i - j + k) := by
   linear_combination (-1 : ℝ) * hu
 
-/-- caps `(1)` (A127 1a), reusable for the mirror by renaming -/
+/-- caps, reusable for the mirror by renaming -/
 theorem cap_pair {g Y i j k e f β : ℝ} (hg : 0 < g) (hY : 0 < Y) (hgY : j ^ 2 < g * Y) (hi : 0 ≤ i)
     (hj : 0 ≤ j) (hk : 0 ≤ k) (he : 0 < e)
     (hc : e * ((Y + j) * i + (g + j) * k) ≤ (f - β) * (g * Y - j ^ 2)) :
@@ -73,7 +73,7 @@ private theorem F'_lt {F' D' w Xi gi : ℝ} (hXi : 0 < Xi) (hgw : gi < w * Xi) (
   linarith only [mul_pos hD (sub_pos.2 hgw), mul_nonneg hXi.le (sub_nonneg.2 hge), hc, hD, hgw,
     hXi, hge]
 
-/-- the `beta >= 0` bound `F <= (Q - 1 + beta w) E` (A131 (6)) -/
+/-- the `beta >= 0` bound `F <= (Q - 1 + beta w) E` -/
 theorem core_nonneg {w μ v f C5 J P g0 S2 E F ν Q β : ℝ}
     (hC5 : 0 < C5) (hw : 0 < 1 + w) (hwμ : μ < w) (hμ0 : 0 ≤ μ) (hv : 0 ≤ v)
     (hJ : 0 < J) (hf : 0 < f) (hβ : 0 ≤ β)
@@ -112,7 +112,7 @@ theorem core_nonneg {w μ v f C5 J P g0 S2 E F ν Q β : ℝ}
   have h6 : (Q + β * μ) * F ≤ (Q + β * μ) * ((Q - 1 + β * w) * E) := by linarith
   exact le_of_mul_le_mul_left h6 hQb
 
-/-- the `beta < 0` ending (A131 sec. 3): `E <= LB` is impossible -/
+/-- the `beta < 0` ending: `E <= LB` is impossible -/
 theorem core_neg {E LB LA LC J0 F g0 u v ν Q β f p δ : ℝ}
     (hP5 : Q * LB + f * J0 - β * LA ≤ E + F)
     (hF : F - (u + v) * E = -v * ν + β * g0)
@@ -144,7 +144,7 @@ private theorem quad_rows {g X Y i j k p q r a b c d e f s t : ℝ}
   subst hp hq hr
   refine ⟨by ring, by ring, by ring⟩
 
-/-- `P5 <= 0` in the form (6): `Q LB + f J0 - β LA <= E + F` -/
+/-- `P5 <= 0` in the form: `Q LB + f J0 - β LA <= E + F` -/
 private theorem p5_form {g X Y i j k p q r d e f : ℝ} :
     -p * ((1 - d) * g + e * i + f * j) + (q - 1) * (e * X + (1 - d) * i - f * k) +
       r * (f * Y + (1 - d) * j - e * k) =
@@ -182,7 +182,7 @@ private theorem EF_id {g X i j k d e f w : ℝ} :
       ((e + f - (1 - d)) * w * (X + i) - ((1 + w) * f * (X + i - j + k) + (e + f - (1 - d)) * (g + i))) =
     (1 + w) * ((e * X + (1 - d) * i - f * k) + ((1 - d) * g + e * i + f * j)) := by ring
 
-/-- **the pure scalar form of `B2 > 0`** (A127 2a `E > LB`, A131 sec. 3 (5)-(7)). -/
+/-- **the pure scalar form of `B2 > 0`** (`E > LB`). -/
 theorem B2_pure {g X Y i j k p q r a b c d e f s t w Z μ h : ℝ} {E D F E' D' F' LA LB LC : ℝ}
     (hE : E = e * X + (1 - d) * i - f * k) (hD : D = f * Y + (1 - d) * j - e * k)
     (hF : F = (1 - d) * g + e * i + f * j)
@@ -242,7 +242,7 @@ theorem B2_pure {g X Y i j k p q r a b c d e f s t w Z μ h : ℝ} {E D F E' D' 
   have hw0 : 0 < w := by linarith
   have hC5 : 0 < e + f - (1 - d) := by linarith [mul_nonneg hd0.le hμ0]
   have hC4 : 0 < b + c - (1 - a) := by linarith [mul_nonneg ha0.le hμ0]
-  -- caps (1)
+  -- caps
   obtain ⟨hDk, hFD⟩ := cap_pair (g := g) (Y := Y) (i := i) (j := j) (k := k) (e := e) (f := f)
     (β := 1 - d) hg hY hgY hi hj hk he c1f
   obtain ⟨hDk', hFD'⟩ := cap_pair (g := g) (Y := X) (i := j) (j := i) (k := k) (e := c) (f := b)

@@ -8,12 +8,12 @@ public import Minimality.Planes
 /-!
 # Theorem 5 in an arbitrary frame; pyramids (Cor. 5.3) and Cor. 5.4
 
-`isRupert_of_crossing` is the coplanar-silhouette theorem in the form used by
+`hasInwardMotion_of_crossing` is the coplanar-silhouette theorem in the form used by
 all corollaries: `W ⊆ V` lies on a plane `⟪N, x⟫ = c` and contains an
 affinely independent triple, `u₀` is not parallel to the plane, and the line
 through every other point of `V` in direction `u₀` meets the plane in a
 combination of `W` with all weights positive (a point of `relint (conv W)`).
-It is reduced to the waist lemma `isRupert_of_waist` by a rigid motion taking
+It is reduced to the waist lemma `hasInwardMotion_of_waist` by a rigid motion taking
 the plane to `z = 0`.
 -/
 
@@ -23,12 +23,12 @@ open scoped RealInnerProductSpace
 open Module
 
 /-- **Theorem 5, frame-free form.** -/
-theorem isRupert_of_crossing (V W : Finset ℝ³) (hWV : W ⊆ V) (N : ℝ³) (c : ℝ)
+theorem hasInwardMotion_of_crossing (V W : Finset ℝ³) (hWV : W ⊆ V) (N : ℝ³) (c : ℝ)
     (hWN : ∀ w ∈ W, ⟪N, w⟫ = c) {a b d : ℝ³} (ha : a ∈ W) (hb : b ∈ W) (hd : d ∈ W)
     (hind : AffineIndependent ℝ ![a, b, d]) (u₀ : ℝ³) (hu₀ : ⟪N, u₀⟫ ≠ 0)
     (hcross : ∀ v ∈ V, v ∉ W → ∃ t : ℝ, ∃ μ : ℝ³ → ℝ, (∀ w ∈ W, 0 < μ w) ∧
       ∑ w ∈ W, μ w = 1 ∧ v + t • u₀ = ∑ w ∈ W, μ w • w) :
-    IsRupert V := by
+    HasInwardMotion V := by
   classical
   have hN0 : N ≠ 0 := by rintro rfl; simp at hu₀
   obtain ⟨R, hR, n, hn, hRN⟩ := exists_rotation_to_ez N hN0
@@ -51,8 +51,8 @@ theorem isRupert_of_crossing (V W : Finset ℝ³) (hWV : W ⊆ V) (N : ℝ³) (c
     rw [hG, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, hez2, hz, hWN w hw, hk]
     ring
   -- reduce to the rigidly moved solid
-  apply isRupert_of_isRupert_image_rotation R hR
-  apply isRupert_of_isRupert_image_add (k • ez)
+  apply hasInwardMotion_of_hasInwardMotion_image_rotation R hR
+  apply hasInwardMotion_of_hasInwardMotion_image_add (k • ez)
   have hVimg : (V.image R.toEuclideanLin).image (fun x => k • ez + x) = V.image G := by
     rw [Finset.image_image]; congr 1
   rw [hVimg]
@@ -93,7 +93,7 @@ theorem isRupert_of_crossing (V W : Finset ℝ³) (hWV : W ⊆ V) (N : ℝ³) (c
     refine ⟨G (![a, b, d] i), Finset.mem_coe.mpr (Finset.mem_image_of_mem G ?_), rfl⟩
     fin_cases i <;> simp [ha, hb, hd]
   have hu₀' : (f u₀) 2 ≠ 0 := by rw [hz]; exact mul_ne_zero (inv_ne_zero hn) hu₀
-  refine isRupert_of_waist P Q hP hint (f u₀) hu₀' ?_
+  refine hasInwardMotion_of_waist P Q hP hint (f u₀) hu₀' ?_
   intro q hq
   obtain ⟨v, hv, rfl⟩ := Finset.mem_image.mp hq
   obtain ⟨hvV, hvW⟩ := Finset.mem_filter.mp hv
@@ -117,12 +117,21 @@ theorem isRupert_of_crossing (V W : Finset ℝ³) (hWV : W ⊆ V) (N : ℝ³) (c
     (by rwa [← Finset.image_image])
   rwa [← Finset.image_image] at this
 
+/-- `hasInwardMotion_of_crossing`, as a passage. -/
+theorem isRupert_of_crossing (V W : Finset ℝ³) (hWV : W ⊆ V) (N : ℝ³) (c : ℝ)
+    (hWN : ∀ w ∈ W, ⟪N, w⟫ = c) {a b d : ℝ³} (ha : a ∈ W) (hb : b ∈ W) (hd : d ∈ W)
+    (hind : AffineIndependent ℝ ![a, b, d]) (u₀ : ℝ³) (hu₀ : ⟪N, u₀⟫ ≠ 0)
+    (hcross : ∀ v ∈ V, v ∉ W → ∃ t : ℝ, ∃ μ : ℝ³ → ℝ, (∀ w ∈ W, 0 < μ w) ∧
+      ∑ w ∈ W, μ w = 1 ∧ v + t • u₀ = ∑ w ∈ W, μ w • w) :
+    IsRupert V :=
+  (hasInwardMotion_of_crossing V W hWV N c hWN ha hb hd hind u₀ hu₀ hcross).isRupert
+
 /-- **Corollary 5.3 (pyramids).** If all points of `V` but one are coplanar
 (and `conv V` is solid), `V` is Rupert. -/
-theorem isRupert_of_pyramid (V : Finset ℝ³) (E : ℝ³)
+theorem hasInwardMotion_of_pyramid (V : Finset ℝ³) (E : ℝ³)
     (hint : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty)
     (hplane : Coplanar ℝ ((V.erase E : Finset ℝ³) : Set ℝ³)) :
-    IsRupert V := by
+    HasInwardMotion V := by
   classical
   set W := V.erase E with hW
   have hVnc := not_coplanar_of_interior_nonempty hint
@@ -149,7 +158,7 @@ theorem isRupert_of_pyramid (V : Finset ℝ³) (E : ℝ³)
     simp only [C, inner_sum, real_inner_smul_right]
     rw [Finset.sum_congr rfl fun w hw => by rw [hNc w hw], Finset.sum_const, nsmul_eq_mul]
     field_simp
-  refine isRupert_of_crossing V W (Finset.erase_subset E V) N c hNc ha hb hd hind (C - E)
+  refine hasInwardMotion_of_crossing V W (Finset.erase_subset E V) N c hNc ha hb hd hind (C - E)
     (by rw [inner_sub_right, hNC]; exact sub_ne_zero.mpr (Ne.symm hEc)) ?_
   intro v hv hvW
   have hvE : v = E := by
@@ -157,6 +166,13 @@ theorem isRupert_of_pyramid (V : Finset ℝ³) (E : ℝ³)
   refine ⟨1, fun _ => 1 / (W.card : ℝ), fun _ _ => by positivity, ?_, ?_⟩
   · rw [Finset.sum_const, nsmul_eq_mul]; field_simp
   · rw [hvE, one_smul, add_sub_cancel]
+
+/-- `hasInwardMotion_of_pyramid`, as a passage. -/
+theorem isRupert_of_pyramid (V : Finset ℝ³) (E : ℝ³)
+    (hint : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty)
+    (hplane : Coplanar ℝ ((V.erase E : Finset ℝ³) : Set ℝ³)) :
+    IsRupert V :=
+  (hasInwardMotion_of_pyramid V E hint hplane).isRupert
 
 /-- A point of the relative interior of a polytope is a combination of all its
 points with positive weights. -/
@@ -220,9 +236,9 @@ private theorem exists_pos_weights_of_mem_intrinsicInterior (W : Finset ℝ³) {
 /-- **Theorem 5 (coplanar-silhouette theorem).**  If some subset `W ⊆ V`,
 not collinear, has an admissible view (`U_Π ≠ ∅` for `Π = affineSpan W`),
 then `V` is Rupert. -/
-theorem isRupert_of_admissibleViews_nonempty (V W : Finset ℝ³) (hWV : W ⊆ V)
+theorem hasInwardMotion_of_admissibleViews_nonempty (V W : Finset ℝ³) (hWV : W ⊆ V)
     (hW : ¬ Collinear ℝ (W : Set ℝ³)) (hU : (admissibleViews V W).Nonempty) :
-    IsRupert V := by
+    HasInwardMotion V := by
   classical
   obtain ⟨u, hu, hcross⟩ := hU
   rw [direction_affineSpan] at hu
@@ -253,11 +269,17 @@ theorem isRupert_of_admissibleViews_nonempty (V W : Finset ℝ³) (hWV : W ⊆ V
     rw [heq, Submodule.mem_orthogonal_singleton_iff_inner_right]
     exact h0
   obtain ⟨a, ha, b, hb, d, hd, hind⟩ := exists_affineIndependent_triple hW
-  refine isRupert_of_crossing V W hWV N c (fun w hw => hNc w hw) ha hb hd hind u hNu ?_
+  refine hasInwardMotion_of_crossing V W hWV N c (fun w hw => hNc w hw) ha hb hd hind u hNu ?_
   intro v hv hvW
   obtain ⟨t, ht⟩ := hcross v hv hvW
   obtain ⟨μ, hμ, hμ1, hx⟩ := exists_pos_weights_of_mem_intrinsicInterior W ht
   exact ⟨t, μ, hμ, hμ1, hx⟩
+
+/-- `hasInwardMotion_of_admissibleViews_nonempty`, as a passage. -/
+theorem isRupert_of_admissibleViews_nonempty (V W : Finset ℝ³) (hWV : W ⊆ V)
+    (hW : ¬ Collinear ℝ (W : Set ℝ³)) (hU : (admissibleViews V W).Nonempty) :
+    IsRupert V :=
+  (hasInwardMotion_of_admissibleViews_nonempty V W hWV hW hU).isRupert
 
 end Minimality
 

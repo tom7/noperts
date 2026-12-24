@@ -10,11 +10,11 @@ public import Minimality.OctaTools
 At the view along an axis `t' - t`, the equator `x y x' y'` is the silhouette
 and the poles are hidden (strict determinant tests).  So any depth condition
 that eventually holds at tilted views gives a passage
-(`isRupert_axis_tilted`).  Consequences:
-* `isRupert_axis_NWS`: the diagonals' depth intervals along the axis are not
+(`hasInwardMotion_axis_tilted`).  Consequences:
+* `hasInwardMotion_axis_NWS`: the diagonals' depth intervals along the axis are not
   weakly separated (Corollary 7.8, proved again with the tilt tests);
-* `isRupert_planar_equator`: a planar equator (Corollary 5.4 in L9);
-* `isRupert_of_touching_pair` (Lemma 9.4): two touching quad edges.
+* `hasInwardMotion_planar_equator`: a planar equator (Corollary 5.4 in L9);
+* `hasInwardMotion_of_touching_pair` (Lemma 9.4): two touching quad edges.
 -/
 
 namespace Minimality
@@ -65,10 +65,10 @@ theorem axis_tests {t t' x x' y y' : ℝ³} (h : IsOctahedron t t' x x' y y')
 
 /-- **Axis views with a tilt.**  If the depth condition `NWS4` on the equator
 holds at all small tilts `t' - t + εv`, the octahedron is Rupert. -/
-private theorem isRupert_axis_tilted {t t' x x' y y' : ℝ³} (h : IsOctahedron t t' x x' y y') (v : ℝ³)
+private theorem hasInwardMotion_axis_tilted {t t' x x' y y' : ℝ³} (h : IsOctahedron t t' x x' y y') (v : ℝ³)
     (hor : 0 < det3 (y - x) (x' - x) (t' - t))
     (hQ : ∀ᶠ ε in 𝓝[>] (0 : ℝ), NWS4 fun i => ⟪quad x y x' y' i, (t' - t) + ε • v⟫) :
-    IsRupert {t, t', x, x', y, y'} := by
+    HasInwardMotion {t, t', x, x', y, y'} := by
   classical
   obtain ⟨E1, E2, E3, E4⟩ := axis_tests h hor
   have hnd := h.nodup
@@ -78,7 +78,7 @@ private theorem isRupert_axis_tilted {t t' x x' y y' : ℝ³} (h : IsOctahedron 
     ⟨hx'y, hx'y'⟩, hyy', -⟩ := hnd
   have hu : t' - t ≠ 0 := sub_ne_zero.mpr (Ne.symm htt)
   obtain ⟨a0, a1, a2, a3⟩ := zmod4_add_one
-  refine isRupert_of_tilted_unimodal' _ (t' - t) v hu (by norm_num) (quad x y x' y') ?_ ?_ ?_
+  refine hasInwardMotion_of_tilted_unimodal' _ (t' - t) v hu (by norm_num) (quad x y x' y') ?_ ?_ ?_
     NWS4 isOpen_NWS4 (fun z c hc hz => hz.mul hc.ne') hQ
     (fun z hz hQ => isCyclicUnimodal_of_NWS4 hz hQ)
   · intro i; rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
@@ -144,9 +144,10 @@ theorem axis_orient_ne {t t' x x' y y' : ℝ³} (h : IsOctahedron t t' x x' y y'
   linarith
 
 /-- **Axis views with a tilt, either orientation.** -/
-private theorem isRupert_axis {t t' x x' y y' : ℝ³} (h : IsOctahedron t t' x x' y y') (v : ℝ³)
+private theorem hasInwardMotion_axis {t t' x x' y y' : ℝ³} (h : IsOctahedron t t' x x' y y')
+    (v : ℝ³)
     (hQ : ∀ᶠ ε in 𝓝[>] (0 : ℝ), NWS4 fun i => ⟪quad x y x' y' i, (t' - t) + ε • v⟫) :
-    IsRupert {t, t', x, x', y, y'} := by
+    HasInwardMotion {t, t', x, x', y, y'} := by
   rcases lt_or_gt_of_ne (axis_orient_ne h) with hneg | hpos
   · have hor' : 0 < det3 (y' - x) (x' - x) (t' - t) := by
       have h2 := (axis_tests h.swap₁ (by rw [← neg_sub t' t, det3_neg_right]; linarith)).2.2.2
@@ -165,18 +166,18 @@ private theorem isRupert_axis {t t' x x' y y' : ℝ³} (h : IsOctahedron t t' x 
           rcases zmod4_cases i with rfl | rfl | rfl | rfl <;> rfl)
       convert this using 1; funext i
       rcases zmod4_cases i with rfl | rfl | rfl | rfl <;> rfl
-    have := isRupert_axis_tilted h.swap₃ v hor' hQ'
+    have := hasInwardMotion_axis_tilted h.swap₃ v hor' hQ'
     convert this using 1
     ext z; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
-  · exact isRupert_axis_tilted h v hpos hQ
+  · exact hasInwardMotion_axis_tilted h v hpos hQ
 
 /-- **Corollary 7.8, via the axis view.**  If the depth intervals of
 the equator's diagonals along the axis are not weakly separated, the
 octahedron is Rupert. -/
-private theorem isRupert_axis_NWS {t t' x x' y y' : ℝ³} (h : IsOctahedron t t' x x' y y')
+private theorem hasInwardMotion_axis_NWS {t t' x x' y y' : ℝ³} (h : IsOctahedron t t' x x' y y')
     (hN : NWS4 (quad ⟪x, t' - t⟫ ⟪y, t' - t⟫ ⟪x', t' - t⟫ ⟪y', t' - t⟫)) :
-    IsRupert {t, t', x, x', y, y'} := by
-  refine isRupert_axis h 0 ?_
+    HasInwardMotion {t, t', x, x', y, y'} := by
+  refine hasInwardMotion_axis h 0 ?_
   filter_upwards with ε
   simp only [smul_zero, add_zero]
   convert hN using 1; funext i
@@ -215,8 +216,8 @@ private theorem det3_L_identity (x y x' y' w : ℝ³) :
   ring
 
 /-- **Planar equator** (Corollary 5.4 in L9). -/
-theorem isRupert_planar_equator {t t' x x' y y' : ℝ³} (h : IsOctahedron t t' x x' y y')
-    (hpl : det3 (y - x) (x' - x) (y' - x) = 0) : IsRupert {t, t', x, x', y, y'} := by
+theorem hasInwardMotion_planar_equator {t t' x x' y y' : ℝ³} (h : IsOctahedron t t' x x' y y')
+    (hpl : det3 (y - x) (x' - x) (y' - x) = 0) : HasInwardMotion {t, t', x, x', y, y'} := by
   have hnd := h.nodup
   simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false,
     not_or, List.nodup_nil, and_true] at hnd
@@ -269,7 +270,7 @@ theorem isRupert_planar_equator {t t' x x' y y' : ℝ³} (h : IsOctahedron t t' 
   have hw0 : ∀ᶠ ε in 𝓝[>] (0 : ℝ), w ε ≠ 0 := by
     have hc : Continuous w := by rw [hw]; fun_prop
     exact (hc.continuousAt.eventually_ne (by simpa [hw] using hu0)).filter_mono nhdsWithin_le_nhds
-  refine isRupert_axis h v ?_
+  refine hasInwardMotion_axis h v ?_
   filter_upwards [hS, hlev, hw0] with ε hε hl hw0ε
   -- the diagonals cross: `S₁ x + S₃ x' = S₂ y + S₄ y'`
   set S₁ := det3 (x' - y) (y' - y) (w ε)
@@ -316,8 +317,9 @@ theorem det3_eq_zero_of_perp {a b c d : ℝ³} (hd : d ≠ 0) (ha : ⟪a, d⟫ =
 
 /-- **Lemma 9.4 (two touching edges).**  If `p'- p` is perpendicular to `y - x`
 and to `x' - y'`, the octahedron is Rupert (axis `pp'`). -/
-theorem isRupert_of_touching_pair {p p' x x' y y' : ℝ³} (h : IsOctahedron p p' x x' y y')
-    (h₁ : ⟪p' - p, y - x⟫ = 0) (h₂ : ⟪p' - p, x' - y'⟫ = 0) : IsRupert {p, p', x, x', y, y'} := by
+theorem hasInwardMotion_of_touching_pair {p p' x x' y y' : ℝ³} (h : IsOctahedron p p' x x' y y')
+    (h₁ : ⟪p' - p, y - x⟫ = 0) (h₂ : ⟪p' - p, x' - y'⟫ = 0) : HasInwardMotion
+      {p, p', x, x', y, y'} := by
   have e₁ : ⟪x, p' - p⟫ = ⟪y, p' - p⟫ := by
     rw [inner_sub_right] at h₁; rw [real_inner_comm (p' - p) x, real_inner_comm (p' - p) y]; linarith
   have e₂ : ⟪x', p' - p⟫ = ⟪y', p' - p⟫ := by
@@ -326,11 +328,11 @@ theorem isRupert_of_touching_pair {p p' x x' y y' : ℝ³} (h : IsOctahedron p p
   · have hnd := h.nodup
     simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false, not_or] at hnd
     have hd : p' - p ≠ 0 := sub_ne_zero.mpr (Ne.symm hnd.1.1)
-    refine isRupert_planar_equator h (det3_eq_zero_of_perp hd ?_ ?_ ?_)
+    refine hasInwardMotion_planar_equator h (det3_eq_zero_of_perp hd ?_ ?_ ?_)
     · rw [inner_sub_left]; linarith
     · rw [inner_sub_left]; linarith
     · rw [inner_sub_left]; linarith
-  · refine isRupert_axis_NWS h ?_
+  · refine hasInwardMotion_axis_NWS h ?_
     simp only [NWS4, quad_0, quad_1, quad_2, quad_3]
     rw [← e₁, ← e₂]
     rcases lt_or_gt_of_ne hne with h3 | h3

@@ -11,14 +11,14 @@ public import Minimality.SixGale
 Step 5 of `minimality.md`.  After a 2+4 split (Lemma 10.1) with positive
 points `D, E` and the other four `W = {P, Q, R, S}`:
 * if `W` is coplanar, the segment `DE` crosses `relint conv W` (Lemma 10.3,
-  `isRupert_split_coplanar`);
+  `hasInwardMotion_split_coplanar`);
 * otherwise `D, E` have barycentric coordinates `β = l`, `γ = m` on `W`
   (`NF`), every point of `W` falls in one of the classes
   `I = (+,-)`, `I½ = (+,0)`, `II = (+,+)`, `II½ = (0,+)`, `III = (-,+)`, and the
   case table of Theorem 10.4 gives an octahedron, a bicapped tetrahedron, a
   T4, a T5 or a T3, each with its facets read off from Gale signs.
 
-`isRupert_of_card_le_six` assembles L5–L10.
+`hasInwardMotion_of_card_le_six` assembles L5–L10.
 -/
 
 namespace Minimality
@@ -132,7 +132,7 @@ private theorem nf_class {l m : ℝ³ → ℝ} {a b : ℝ} (ha : 0 < a) (hb : 0 
 /-- `(Q, R) = (I, III)`: an octahedron with opposite pairs `PQ`, `DE`, `RS`. -/
 private theorem NF.case_oct {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ → ℝ}
     (h : NF V D E P Q R S l m) (hP : 0 < l P ∧ m P < 0) (hQ : 0 < l Q ∧ m Q < 0) (hR : l R < 0 ∧ 0 < m R) (hS : l S < 0 ∧ 0 < m S) :
-    IsRupert V := by
+    HasInwardMotion V := by
   obtain ⟨six, eq, nodup, hl, hm, lD, mD, lE, mE, a, b, ha, hb, HP, HQ, HR, HS⟩ := h
   obtain ⟨hPl, hPm⟩ := hP
   obtain ⟨hQl, hQm⟩ := hQ
@@ -154,7 +154,7 @@ private theorem NF.case_oct {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ�
   have sSQ : galeD l m S Q < 0 := g_I_III ha hb HQ HS hQl hQm hSl hSm
   have hVs : V = {P, Q, D, E, R, S} := by rw [eq]; perm6
   rw [hVs] at six hl hm ⊢
-  exact isRupert_octahedron ⟨
+  exact hasInwardMotion_octahedron ⟨
     by nodup6,
     isFacetTriangle_of_gale (X := Q) (Y := E) (Z := S) six hl hm (by perm6) (by nodup6)
       (by rw [gWE]; linarith) (by rw [gEW]; linarith)
@@ -184,7 +184,7 @@ private theorem NF.case_oct {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ�
 /-- `(Q, R) = (II, II)`: a bicapped tetrahedron with caps `E`, `D`. -/
 private theorem NF.case_bicap₁ {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ → ℝ}
     (h : NF V D E P Q R S l m) (hP : 0 < l P ∧ m P < 0) (hQ : 0 < l Q ∧ 0 < m Q) (hR : 0 < l R ∧ 0 < m R) (hS : l S < 0 ∧ 0 < m S) :
-    IsRupert V := by
+    HasInwardMotion V := by
   obtain ⟨six, eq, nodup, hl, hm, lD, mD, lE, mE, a, b, ha, hb, HP, HQ, HR, HS⟩ := h
   obtain ⟨hPl, hPm⟩ := hP
   obtain ⟨hQl, hQm⟩ := hQ
@@ -207,7 +207,7 @@ private theorem NF.case_bicap₁ {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m :
   have sSR : galeD l m S R < 0 := by simp only [galeD]; nlinarith [hSl, hSm, hRl, hRm]
   have hVs : V = {Q, P, S, R, E, D} := by rw [eq]; perm6
   rw [hVs] at six hl hm ⊢
-  exact isRupert_bicappedTetrahedron ⟨
+  exact hasInwardMotion_bicappedTetrahedron ⟨
     by nodup6,
     affineIndependent_of_gale (X := E) (Y := D) six hl hm (by perm6) (by nodup6) (by norm_num [gED]),
     isFacetTriangle_of_gale (X := P) (Y := D) (Z := R) six hl hm (by perm6) (by nodup6)
@@ -238,7 +238,7 @@ private theorem NF.case_bicap₁ {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m :
 /-- `(Q, R) = (II, III)`: a bicapped tetrahedron with caps `E`, `P`. -/
 private theorem NF.case_bicap₂ {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ → ℝ}
     (h : NF V D E P Q R S l m) (hP : 0 < l P ∧ m P < 0) (hQ : 0 < l Q ∧ 0 < m Q) (hR : l R < 0 ∧ 0 < m R) (hS : l S < 0 ∧ 0 < m S) :
-    IsRupert V := by
+    HasInwardMotion V := by
   obtain ⟨six, eq, nodup, hl, hm, lD, mD, lE, mE, a, b, ha, hb, HP, HQ, HR, HS⟩ := h
   obtain ⟨hPl, hPm⟩ := hP
   obtain ⟨hQl, hQm⟩ := hQ
@@ -261,7 +261,7 @@ private theorem NF.case_bicap₂ {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m :
   have sSQ : galeD l m S Q < 0 := by simp only [galeD]; nlinarith [hSl, hSm, hQl, hQm]
   have hVs : V = {R, D, Q, S, E, P} := by rw [eq]; perm6
   rw [hVs] at six hl hm ⊢
-  exact isRupert_bicappedTetrahedron ⟨
+  exact hasInwardMotion_bicappedTetrahedron ⟨
     by nodup6,
     affineIndependent_of_gale (X := E) (Y := P) six hl hm (by perm6) (by nodup6) (by rw [gEW]; exact hPl.ne'),
     isFacetTriangle_of_gale (X := P) (Y := D) (Z := S) six hl hm (by perm6) (by nodup6)
@@ -292,7 +292,7 @@ private theorem NF.case_bicap₂ {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m :
 /-- `(Q, R) = (I½, III)`: a T4. -/
 private theorem NF.case_T4 {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ → ℝ}
     (h : NF V D E P Q R S l m) (hP : 0 < l P ∧ m P < 0) (hQ : 0 < l Q ∧ m Q = 0) (hR : l R < 0 ∧ 0 < m R) (hS : l S < 0 ∧ 0 < m S) :
-    IsRupert V := by
+    HasInwardMotion V := by
   obtain ⟨six, eq, nodup, hl, hm, lD, mD, lE, mE, a, b, ha, hb, HP, HQ, HR, HS⟩ := h
   obtain ⟨hPl, hPm⟩ := hP
   obtain ⟨hQl, hQm⟩ := hQ
@@ -314,7 +314,7 @@ private theorem NF.case_T4 {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³
   have sSQ : galeD l m S Q < 0 := by simp only [galeD]; nlinarith [hSl, hSm, hQl, hQm]
   have hVs : V = {R, D, Q, S, E, P} := by rw [eq]; perm6
   rw [hVs] at six hl hm ⊢
-  exact isRupert_T4 ⟨
+  exact hasInwardMotion_T4 ⟨
     by nodup6,
     affineIndependent_of_gale (X := E) (Y := P) six hl hm (by perm6) (by nodup6) (by rw [gEW]; exact hPl.ne'),
     isFacet_quad_of_gale (X := D) (Y := Q) six hl hm (by perm6) (by nodup6)
@@ -343,7 +343,7 @@ private theorem NF.case_T4 {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³
 /-- `(Q, R) = (I½, II)`: a T5 with apex `Q`. -/
 private theorem NF.case_T5 {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ → ℝ}
     (h : NF V D E P Q R S l m) (hP : 0 < l P ∧ m P < 0) (hQ : 0 < l Q ∧ m Q = 0) (hR : 0 < l R ∧ 0 < m R) (hS : l S < 0 ∧ 0 < m S) :
-    IsRupert V := by
+    HasInwardMotion V := by
   obtain ⟨six, eq, nodup, hl, hm, lD, mD, lE, mE, a, b, ha, hb, HP, HQ, HR, HS⟩ := h
   obtain ⟨hPl, hPm⟩ := hP
   obtain ⟨hQl, hQm⟩ := hQ
@@ -365,7 +365,7 @@ private theorem NF.case_T5 {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³
   have sSR : galeD l m S R < 0 := by simp only [galeD]; nlinarith [hSl, hSm, hRl, hRm]
   have hVs : V = {Q, P, R, E, S, D} := by rw [eq]; perm6
   rw [hVs] at six hl hm ⊢
-  exact isRupert_cappedSquarePyramid_all ⟨
+  exact hasInwardMotion_cappedSquarePyramid_all ⟨
     by nodup6,
     affineIndependent_of_gale (X := S) (Y := D) six hl hm (by perm6) (by nodup6) (by rw [gWD]; exact hSm.ne'),
     isFacet_quad_of_gale (X := D) (Y := Q) six hl hm (by perm6) (by nodup6)
@@ -394,7 +394,7 @@ private theorem NF.case_T5 {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³
 /-- `(Q, R) = (I½, II½)`: a T3. -/
 private theorem NF.case_T3 {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ → ℝ}
     (h : NF V D E P Q R S l m) (hP : 0 < l P ∧ m P < 0) (hQ : 0 < l Q ∧ m Q = 0) (hR : l R = 0 ∧ 0 < m R) (hS : l S < 0 ∧ 0 < m S) :
-    IsRupert V := by
+    HasInwardMotion V := by
   obtain ⟨six, eq, nodup, hl, hm, lD, mD, lE, mE, a, b, ha, hb, HP, HQ, HR, HS⟩ := h
   obtain ⟨hPl, hPm⟩ := hP
   obtain ⟨hQl, hQm⟩ := hQ
@@ -415,7 +415,7 @@ private theorem NF.case_T3 {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³
   have sSQ : galeD l m S Q < 0 := by simp only [galeD]; nlinarith [hSl, hSm, hQl, hQm]
   have hVs : V = {R, D, P, E, Q, S} := by rw [eq]; perm6
   rw [hVs] at six hl hm ⊢
-  exact isRupert_T3 ⟨
+  exact hasInwardMotion_T3 ⟨
     by nodup6,
     affineIndependent_of_gale (X := E) (Y := Q) six hl hm (by perm6) (by nodup6) (by rw [gEW]; exact hQl.ne'),
     isFacet_quad_of_gale (X := D) (Y := Q) six hl hm (by perm6) (by nodup6)
@@ -446,8 +446,8 @@ private theorem NF.mem {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ →
   rw [h.eq] at ht; simpa only [Finset.mem_insert, Finset.mem_singleton] using ht
 
 /-- **Theorem 10.4**, with `P ∈ I` and `S ∈ III`: the case table. -/
-private theorem NF.isRupert_core {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ → ℝ}
-    (h : NF V D E P Q R S l m) (hP : m P < 0) (hS : l S < 0) : IsRupert V := by
+private theorem NF.hasInwardMotion_core {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ → ℝ}
+    (h : NF V D E P Q R S l m) (hP : m P < 0) (hS : l S < 0) : HasInwardMotion V := by
   obtain ⟨a, b, ha, hb, HP, HQ, HR, HS⟩ := h.H
   have cP : 0 < l P ∧ m P < 0 := by
     refine ⟨?_, hP⟩
@@ -518,8 +518,8 @@ private theorem NF.isRupert_core {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m :
   · rcases hβ with h' | h' <;> linarith [hQ.1, hR.1]
 
 /-- **Theorem 10.4.** Every normal form is Rupert. -/
-theorem NF.isRupert {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ → ℝ}
-    (h : NF V D E P Q R S l m) : IsRupert V := by
+theorem NF.hasInwardMotion {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ → ℝ}
+    (h : NF V D E P Q R S l m) : HasInwardMotion V := by
   obtain ⟨a, b, ha, hb, HP, HQ, HR, HS⟩ := h.H
   have mD : D ∈ V := by rw [h.eq]; simp
   have mE : E ∈ V := by rw [h.eq]; simp
@@ -551,23 +551,23 @@ theorem NF.isRupert {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ → �
   rcases hm4 with h1 | h1 | h1 | h1 <;> rcases hl4 with h2 | h2 | h2 | h2
   -- `m P < 0`
   · exact absurd h2 (fun h2 => no P HP h1 h2)
-  · exact h.swapQR.swapRS.isRupert_core h1 h2
-  · exact h.swapRS.isRupert_core h1 h2
-  · exact h.isRupert_core h1 h2
+  · exact h.swapQR.swapRS.hasInwardMotion_core h1 h2
+  · exact h.swapRS.hasInwardMotion_core h1 h2
+  · exact h.hasInwardMotion_core h1 h2
   -- `m Q < 0`
-  · exact h.swapPQ.swapQR.swapRS.isRupert_core h1 h2
+  · exact h.swapPQ.swapQR.swapRS.hasInwardMotion_core h1 h2
   · exact absurd h2 (fun h2 => no Q HQ h1 h2)
-  · exact h.swapPQ.swapRS.isRupert_core h1 h2
-  · exact h.swapPQ.isRupert_core h1 h2
+  · exact h.swapPQ.swapRS.hasInwardMotion_core h1 h2
+  · exact h.swapPQ.hasInwardMotion_core h1 h2
   -- `m R < 0`
-  · exact h.swapQR.swapPQ.swapQR.swapRS.isRupert_core h1 h2
-  · exact h.swapQR.swapPQ.swapRS.isRupert_core h1 h2
+  · exact h.swapQR.swapPQ.swapQR.swapRS.hasInwardMotion_core h1 h2
+  · exact h.swapQR.swapPQ.swapRS.hasInwardMotion_core h1 h2
   · exact absurd h2 (fun h2 => no R HR h1 h2)
-  · exact h.swapQR.swapPQ.isRupert_core h1 h2
+  · exact h.swapQR.swapPQ.hasInwardMotion_core h1 h2
   -- `m S < 0`
-  · exact h.swapRS.swapQR.swapPQ.swapQR.swapRS.isRupert_core h1 h2
-  · exact h.swapRS.swapQR.swapPQ.swapRS.isRupert_core h1 h2
-  · exact h.swapRS.swapQR.swapPQ.isRupert_core h1 h2
+  · exact h.swapRS.swapQR.swapPQ.swapQR.swapRS.hasInwardMotion_core h1 h2
+  · exact h.swapRS.swapQR.swapPQ.swapRS.hasInwardMotion_core h1 h2
+  · exact h.swapRS.swapQR.swapPQ.hasInwardMotion_core h1 h2
   · exact absurd h2 (fun h2 => no S HS h1 h2)
 
 /-! ### The split -/
@@ -595,11 +595,11 @@ private theorem exists_four_of_card {W : Finset ℝ³} (h : W.card = 4) :
 
 /-- **Lemma 10.3.**  A split with coplanar `W`: the segment `DE` crosses
 `relint conv W`. -/
-theorem isRupert_split_coplanar {V : Finset ℝ³} (hS : Six V) {D E P Q R S : ℝ³}
+theorem hasInwardMotion_split_coplanar {V : Finset ℝ³} (hS : Six V) {D E P Q R S : ℝ³}
     (hV : V = {D, E, P, Q, R, S}) (hnd : [D, E, P, Q, R, S].Nodup) {μ : ℝ³ → ℝ}
     (hμ : IsDepOn V μ) (hD : 0 < μ D) (hE : 0 < μ E) (hP : μ P < 0) (hQ : μ Q < 0)
     (hR : μ R < 0) (hS' : μ S < 0) (hcop : Coplanar ℝ ({P, Q, R, S} : Set ℝ³)) :
-    IsRupert V := by
+    HasInwardMotion V := by
   classical
   have hnd' := hnd
   simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false, not_or,
@@ -649,7 +649,7 @@ theorem isRupert_split_coplanar {V : Finset ℝ³} (hS : Six V) {D E P Q R S : �
   have hind : AffineIndependent ℝ ![P, Q, R] :=
     affineIndependent_of_cross_ne_zero (hS.cross_ne_zero (mem P (by simp)) (mem Q (by simp))
       (mem R (by simp)) hPQ hPR hQR)
-  refine isRupert_of_crossing V {P, Q, R, S} (fun x hx => mem x (by simp at hx; tauto)) N c
+  refine hasInwardMotion_of_crossing V {P, Q, R, S} (fun x hx => mem x (by simp at hx; tauto)) N c
     (fun x hx => hNc x (by simpa using hx))
     (by simp) (by simp) (by simp) hind (E - D) hu ?_
   -- the crossing point `X = (μ_D D + μ_E E)/σ`
@@ -748,9 +748,9 @@ private theorem exists_NF_of_split {V : Finset ℝ³} (hS : Six V) {D E P Q R S 
   · rw [lS, mS]; linarith
 
 /-- Every 2+4 split gives a passage. -/
-theorem isRupert_of_split {V : Finset ℝ³} (hS : Six V) {D E : ℝ³} (hD : D ∈ V) (hE : E ∈ V)
+theorem hasInwardMotion_of_split {V : Finset ℝ³} (hS : Six V) {D E : ℝ³} (hD : D ∈ V) (hE : E ∈ V)
     (hDE : D ≠ E) {μ : ℝ³ → ℝ} (hμ : IsDepOn V μ) (hμD : 0 < μ D) (hμE : 0 < μ E)
-    (hμW : ∀ x ∈ V, x ≠ D → x ≠ E → μ x < 0) : IsRupert V := by
+    (hμW : ∀ x ∈ V, x ≠ D → x ≠ E → μ x < 0) : HasInwardMotion V := by
   classical
   have hW : ((V.erase D).erase E).card = 4 := by
     rw [Finset.card_erase_of_mem (Finset.mem_erase.mpr ⟨hDE.symm, hE⟩),
@@ -783,38 +783,43 @@ theorem isRupert_of_split {V : Finset ℝ³} (hS : Six V) {D E : ℝ³} (hD : D 
   have nR := hμW R hR hRD hRE
   have nS := hμW S hS' hSD hSE
   by_cases hcop : Coplanar ℝ ({P, Q, R, S} : Set ℝ³)
-  · exact isRupert_split_coplanar hS hV hnd hμ hμD hμE nP nQ nR nS hcop
+  · exact hasInwardMotion_split_coplanar hS hV hnd hμ hμD hμE nP nQ nR nS hcop
   · obtain ⟨l, m, h⟩ := exists_NF_of_split hS hV hnd hμ hμD hμE nP nQ nR nS hcop
-    exact h.isRupert
+    exact h.hasInwardMotion
 
 /-! ### Assembly -/
 
 /-- Setting (S) is Rupert. -/
-theorem Six.isRupert {V : Finset ℝ³} (hS : Six V) : IsRupert V := by
+theorem Six.hasInwardMotion {V : Finset ℝ³} (hS : Six V) : HasInwardMotion V := by
   obtain ⟨l, m, hF⟩ := hS.exists_galeFrame
   by_cases hall : ∀ i ∈ V, ∃ j ∈ V, IsOPair l m i j
-  · exact isRupert_of_all_partners hS hF hall
+  · exact hasInwardMotion_of_all_partners hS hF hall
   · push Not at hall
     obtain ⟨i, hi, hno⟩ := hall
     obtain ⟨D, hD, E, hE, hDE, μ, hμ, hμD, hμE, hμW⟩ := exists_split_of_no_partner hS hF hi hno
-    exact isRupert_of_split hS hD hE hDE hμ hμD hμE hμW
+    exact hasInwardMotion_of_split hS hD hE hDE hμ hμD hμE hμW
 
 /-- **Theorem 10.0.** Every convex polyhedron with at most six vertices is
 Rupert.  `V` need not consist of vertices only. -/
-theorem isRupert_of_card_le_six (V : Finset ℝ³) (hV : V.card ≤ 6)
-    (hint : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) : IsRupert V := by
+theorem hasInwardMotion_of_card_le_six (V : Finset ℝ³) (hV : V.card ≤ 6)
+    (hint : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) : HasInwardMotion V := by
   classical
   obtain ⟨V', hV'V, hhull, hmin⟩ := exists_hull_minimal V
   rw [← hhull] at hint
-  apply (isRupert_congr_hull hhull).mp
+  apply (hasInwardMotion_congr_hull hhull).mp
   have h1 := Finset.card_le_card hV'V
   by_cases h5 : V'.card ≤ 5
-  · exact isRupert_of_card_le_five V' h5 hint
+  · exact hasInwardMotion_of_card_le_five V' h5 hint
   by_cases hpyr : ∃ E ∈ V', Coplanar ℝ ((V'.erase E : Finset ℝ³) : Set ℝ³)
   · obtain ⟨E, -, hE⟩ := hpyr
-    exact isRupert_of_pyramid V' E hint hE
+    exact hasInwardMotion_of_pyramid V' E hint hE
   push Not at hpyr
-  exact Six.isRupert ⟨by omega, hmin, not_coplanar_of_interior_nonempty hint, hpyr⟩
+  exact Six.hasInwardMotion ⟨by omega, hmin, not_coplanar_of_interior_nonempty hint, hpyr⟩
+
+/-- `hasInwardMotion_of_card_le_six`, as a passage. -/
+theorem isRupert_of_card_le_six (V : Finset ℝ³) (hV : V.card ≤ 6)
+    (hint : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) : IsRupert V :=
+  (hasInwardMotion_of_card_le_six V hV hint).isRupert
 
 end Minimality
 

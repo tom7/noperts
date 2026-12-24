@@ -187,13 +187,13 @@ theorem quad_edge_lower {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
   linarith
 
 /-- **Lemma 9.3, oriented.** -/
-private theorem isRupert_quad_edge_core {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
+private theorem hasInwardMotion_quad_edge_core {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
     (hq₁ : F.a'b'c.f x < F.a'b'c.f y) (hq₂ : F.a'b'c'.f x < F.a'b'c'.f y)
     (hor : 0 < det3 (p - y) (p' - y) (y - x))
     (hgood : ¬ max ⟪y, y - x⟫ ⟪y', y - x⟫ ≤ min ⟪p, y - x⟫ ⟪p', y - x⟫)
     (htouch : ¬ (⟪p, y - x⟫ = ⟪p', y - x⟫ ∧ ⟪p', y - x⟫ = ⟪y', y - x⟫ ∧
       ⟪y', y - x⟫ < ⟪y, y - x⟫)) :
-    IsRupert {x, x', y, y', p, p'} := by
+    HasInwardMotion {x, x', y, y', p, p'} := by
   classical
   obtain ⟨E1, E2, E3, E4⟩ := quad_edge_tests F hq₁ hq₂ hor
   have hnd := F.nodup
@@ -215,7 +215,8 @@ private theorem isRupert_quad_edge_core {x x' y y' p p' : ℝ³} (F : OctFacets 
   obtain ⟨a0, a1, a2, a3⟩ := zmod4_add_one
   by_cases hN : NWS4 (quad ⟪y, u⟫ ⟪p, u⟫ ⟪y', u⟫ ⟪p', u⟫)
   · -- closing by `y` (tilt `y' - x`)
-    refine isRupert_of_tilted_unimodal V u (y' - x) hu (by norm_num) (quad y p y' p') ?_ ?_ ?_
+    refine hasInwardMotion_of_tilted_unimodal V u (y' - x) hu (by norm_num) (quad y p y' p') ?_ ?_
+        ?_
       NWS4 isOpen_NWS4 (fun z c hc hz => hz.mul hc.ne') ?_
       (fun z hz hQ => isCyclicUnimodal_of_NWS4 hz hQ)
     · intro i; rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
@@ -292,7 +293,8 @@ private theorem isRupert_quad_edge_core {x x' y y' p p' : ℝ³} (F : OctFacets 
       apply htouch
       refine ⟨by linarith, by linarith, ?_⟩
       rcases hgood with (h | h) | (h | h) <;> linarith
-    refine isRupert_of_tilted_unimodal V u (x - y') hu (by norm_num) (quad x p y' p') ?_ ?_ ?_
+    refine hasInwardMotion_of_tilted_unimodal V u (x - y') hu (by norm_num) (quad x p y' p') ?_ ?_
+        ?_
       NWS4 isOpen_NWS4 (fun z c hc hz => hz.mul hc.ne') ?_
       (fun z hz hQ => isCyclicUnimodal_of_NWS4 hz hQ)
     · intro i; rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
@@ -363,19 +365,19 @@ theorem quad_orient_ne {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p') :
 
 /-- **Lemma 9.3 (good quad edges).**  A quad edge `x → y` (`x'` hidden along
 `y - x`) that is neither bad nor touching gives a passage. -/
-theorem isRupert_quad_edge {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
+theorem hasInwardMotion_quad_edge {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
     (hq₁ : F.a'b'c.f x < F.a'b'c.f y) (hq₂ : F.a'b'c'.f x < F.a'b'c'.f y)
     (hgood : ¬ max ⟪y, y - x⟫ ⟪y', y - x⟫ ≤ min ⟪p, y - x⟫ ⟪p', y - x⟫)
     (htouch : ¬ (⟪p, y - x⟫ = ⟪p', y - x⟫ ∧ ⟪p', y - x⟫ = ⟪y', y - x⟫ ∧
       ⟪y', y - x⟫ < ⟪y, y - x⟫)) :
-    IsRupert {x, x', y, y', p, p'} := by
+    HasInwardMotion {x, x', y, y', p, p'} := by
   rcases lt_or_gt_of_ne (quad_orient_ne F) with hneg | hpos
-  · have := isRupert_quad_edge_core F.swap₃ hq₂ hq₁
+  · have := hasInwardMotion_quad_edge_core F.swap₃ hq₂ hq₁
       (by rw [det3_swap12]; linarith) (by rwa [min_comm]) (by
         rintro ⟨h1, h2, h3⟩; exact htouch ⟨h1.symm, by linarith, h3⟩)
     convert this using 1
     ext z; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
-  · exact isRupert_quad_edge_core F hq₁ hq₂ hpos hgood htouch
+  · exact hasInwardMotion_quad_edge_core F hq₁ hq₂ hpos hgood htouch
 
 end Minimality
 
