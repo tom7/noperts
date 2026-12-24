@@ -2393,6 +2393,54 @@ def TwoFacesWithAllVerticesIsLocallyRupert : Prop :=
       ⟪b - a, q - p⟫ = 0 → ⟪p - a, b - a⟫ ≠ 0 ∧ ⟪p - b, b - a⟫ ≠ 0) →
     IsLocallyRupert V
 
+/-- The level position at the common edge `pq` of the faces `φ = 0` and `ψ = 0`: Each of the two faces has only one vertex
+farthest from the edge, `a` and `b`, and the line `ab` is normal to one of the two faces. -/
+def LevelException (V : Finset ℝ³) (φ ψ : ℝ³ →ᵃ[ℝ] ℝ) (p q : ℝ³) : Prop :=
+  ∃ a ∈ V, ∃ b ∈ V, (∀ v ∈ V, v ≠ a → ψ a < ψ v) ∧ (∀ v ∈ V, v ≠ b → φ b < φ v) ∧
+    ⟪b - a, q - p⟫ = 0 ∧ (⟪p - a, b - a⟫ = 0 ∨ ⟪p - b, b - a⟫ = 0)
+
+/-- **Two edges of a face.** Suppose that every vertex of a solid lies on one of three faces `χ = 0`, `φ = 0`, `ψ = 0`.
+(The affine functions are not positive on the solid.) The face `χ` has the edge `pq` in common with `φ`, and the edge `rs` in
+common with `ψ`. These edges are not parallel, and `q`, `p`, `s`, `r` is the order around the face `χ`: The segments `pr` and `qs`
+meet. The faces `φ` and `ψ` have a vertex `m` in common outside of `χ`, and `mq` is an edge of the face `φ`: Another
+supporting plane contains `m` and `q`, but not `p`. In the same way `n` is a common vertex, and `ns` is an edge of the face `ψ`.
+(`n = m` is allowed.)
+
+Then the shadow along `pq` or the shadow along `rs` is a triangle, and the solid is locally Rupert. The exception is the
+level position of `TwoFacesWithAllVerticesIsLocallyRupert`, at one of the two edges.
+
+An example is every solid with 8 vertices and the faces 157, 5162, 752, 304, 2603, 17406, 7234 in which the edges 16 and 47
+are not parallel (outside of the exception): Take `χ` = 17406, `φ` = 5162, `ψ` = 7234, `p`, `q` = 1, 6, `r`, `s` = 4, 7 and
+`m = n` = 2. -/
+def TwoEdgesOfAFaceIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (χ φ ψ : ℝ³ →ᵃ[ℝ] ℝ) (p q r s m n : ℝ³), ConvexIndependent ℝ ((↑) : V → ℝ³) →
+    p ∈ V → q ∈ V → r ∈ V → s ∈ V → m ∈ V → n ∈ V →
+    (∀ v ∈ V, χ v ≤ 0 ∧ φ v ≤ 0 ∧ ψ v ≤ 0 ∧ (χ v = 0 ∨ φ v = 0 ∨ ψ v = 0)) →
+    (χ p = 0 ∧ χ q = 0 ∧ φ p = 0 ∧ φ q = 0) → (χ r = 0 ∧ χ s = 0 ∧ ψ r = 0 ∧ ψ s = 0) →
+    φ r ≠ φ s → ψ p ≠ ψ q → (segment ℝ p r ∩ segment ℝ q s).Nonempty →
+    (φ m = 0 ∧ ψ m = 0 ∧ χ m < 0) → (φ n = 0 ∧ ψ n = 0 ∧ χ n < 0) →
+    (∃ α : ℝ³ →ᵃ[ℝ] ℝ, (∀ v ∈ V, α v ≤ 0) ∧ α m = 0 ∧ α q = 0 ∧ α p < 0) →
+    (∃ β : ℝ³ →ᵃ[ℝ] ℝ, (∀ v ∈ V, β v ≤ 0) ∧ β n = 0 ∧ β s = 0 ∧ β r < 0) →
+    ¬ LevelException V χ φ p q → ¬ LevelException V χ ψ r s → IsLocallyRupert V
+
+/-- **Two neighboring faces that contain all vertices but one.** Suppose that every vertex of a solid, except `w`, lies on
+one of two faces `φ = 0` and `ψ = 0` with a common edge `pq`. Suppose that `w` lies on a common face with `p` that does not
+contain `q`, and on one with `q` that does not contain `p`. (A supporting plane is enough in place of a face.) Then the
+solid is locally Rupert, if it is not in a special position: Each of the two faces has only one vertex farthest from the edge,
+`a` and `b`, and no two of `a`, `b`, `w` have the same height along `pq`.
+
+An example is every solid with 8 vertices and the faces 154, 51627, 457, 304, 2603, 1406, 7234 outside of these positions:
+Take the faces 51627 and 2603. The vertex `w` = 4 is on the face 7234 with `p` = 2, and on the face 1406 with `q` = 6. -/
+def TwoFacesWithAllVerticesButOneIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (φ ψ : ℝ³ →ᵃ[ℝ] ℝ) (p q a b w : ℝ³), ConvexIndependent ℝ ((↑) : V → ℝ³) →
+    p ∈ V → q ∈ V → a ∈ V → b ∈ V → w ∈ V → φ p = 0 → φ q = 0 → ψ p = 0 → ψ q = 0 →
+    (∀ v ∈ V, φ v ≤ 0 ∧ ψ v ≤ 0 ∧ (v ≠ w → φ v = 0 ∨ ψ v = 0)) → φ w < 0 → ψ w < 0 →
+    (φ a = 0 ∧ ψ a < 0 ∧ ∀ v ∈ V, v ≠ w → v ≠ a → ψ a < ψ v) →
+    (ψ b = 0 ∧ φ b < 0 ∧ ∀ v ∈ V, v ≠ w → v ≠ b → φ b < φ v) →
+    (∃ α : ℝ³ →ᵃ[ℝ] ℝ, (∀ v ∈ V, α v ≤ 0) ∧ α p = 0 ∧ α w = 0 ∧ α q < 0) →
+    (∃ β : ℝ³ →ᵃ[ℝ] ℝ, (∀ v ∈ V, β v ≤ 0) ∧ β q = 0 ∧ β w = 0 ∧ β p < 0) →
+    ⟪a, q - p⟫ ≠ ⟪b, q - p⟫ → ⟪a, q - p⟫ ≠ ⟪w, q - p⟫ → ⟪b, q - p⟫ ≠ ⟪w, q - p⟫ → IsLocallyRupert V
+
 end EdgeShadow
 
 /-! ## The view perpendicular to a plane through vertices -/

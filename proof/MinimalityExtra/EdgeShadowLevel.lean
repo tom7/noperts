@@ -641,12 +641,63 @@ theorem LevelShadow.hasInwardMotion {V : Finset ℝ³} {p q a b : ℝ³} (h : Le
 
 /-! ### Two faces with all vertices -/
 
-/-- Every vertex is on one of two faces with a common edge `pq`. Then the farthest vertices `a` and `b`, the lowest ones if
-there are several, give a triangular shadow with no vertex below `ab`. -/
-theorem coords_of_twoFaces {V : Finset ℝ³} {φ ψ : ℝ³ →ᵃ[ℝ] ℝ} {p q a b : ℝ³} (hpq : p ≠ q)
+/-- The shadow along the edge at two faces `φ = 0` and `ψ = 0` is a triangle: `a` is on the first face, `b` is on the
+second one, and no vertex is beyond the line `ab` in the shadow. A vertex over this line is on one of the two faces. -/
+structure TriangularAt (V : Finset ℝ³) (φ ψ : ℝ³ →ᵃ[ℝ] ℝ) (a b : ℝ³) : Prop where
+  nonpos : ∀ v ∈ V, φ v ≤ 0 ∧ ψ v ≤ 0
+  φa : φ a = 0
+  ψa : ψ a < 0
+  ψb : ψ b = 0
+  φb : φ b < 0
+  le : ∀ v ∈ V, φ v * ψ a + ψ v * φ b ≤ φ b * ψ a
+  eq : ∀ v ∈ V, φ v * ψ a + ψ v * φ b = φ b * ψ a → φ v = 0 ∨ ψ v = 0
+
+namespace TriangularAt
+variable {V : Finset ℝ³} {φ ψ : ℝ³ →ᵃ[ℝ] ℝ} {a b : ℝ³}
+
+theorem amin (h : TriangularAt V φ ψ a b) : ∀ v ∈ V, ψ a ≤ ψ v := fun v hv => by
+  have h1 := mul_nonneg_of_nonpos_of_nonpos (h.nonpos v hv).1 h.ψa.le
+  have h2 := h.le v hv
+  by_contra hc
+  nlinarith [mul_pos_of_neg_of_neg (show ψ v - ψ a < 0 by linarith) h.φb]
+
+theorem bmin (h : TriangularAt V φ ψ a b) : ∀ v ∈ V, φ b ≤ φ v := fun v hv => by
+  have h1 := mul_nonneg_of_nonpos_of_nonpos (h.nonpos v hv).2 h.φb.le
+  have h2 := h.le v hv
+  by_contra hc
+  nlinarith [mul_pos_of_neg_of_neg (show φ v - φ b < 0 by linarith) h.ψa]
+
+theorem φ_zero (h : TriangularAt V φ ψ a b) : ∀ v ∈ V, ψ v = ψ a → φ v = 0 := fun v hv e => by
+  have h2 := h.le v hv
+  rw [e] at h2
+  refine le_antisymm (h.nonpos v hv).1 ?_
+  by_contra hc
+  nlinarith [mul_pos_of_neg_of_neg (not_le.1 hc) h.ψa]
+
+theorem ψ_zero (h : TriangularAt V φ ψ a b) : ∀ v ∈ V, φ v = φ b → ψ v = 0 := fun v hv e => by
+  have h2 := h.le v hv
+  rw [e] at h2
+  refine le_antisymm (h.nonpos v hv).2 ?_
+  by_contra hc
+  nlinarith [mul_pos_of_neg_of_neg (not_le.1 hc) h.φb]
+
+/-- Other farthest vertices do as well. -/
+theorem of_eq (h : TriangularAt V φ ψ a b) {a' b' : ℝ³} (ha : a' ∈ V) (hb : b' ∈ V) (ea : ψ a' = ψ a)
+    (eb : φ b' = φ b) : TriangularAt V φ ψ a' b' where
+  nonpos := h.nonpos
+  φa := h.φ_zero a' ha ea
+  ψa := ea ▸ h.ψa
+  ψb := h.ψ_zero b' hb eb
+  φb := eb ▸ h.φb
+  le v hv := by rw [ea, eb]; exact h.le v hv
+  eq v hv := by rw [ea, eb]; exact h.eq v hv
+
+end TriangularAt
+
+/-- If `a` and `b` are the lowest ones over their corners of the shadow, then no vertex is below `ab`. -/
+theorem TriangularAt.coords {V : Finset ℝ³} {φ ψ : ℝ³ →ᵃ[ℝ] ℝ} {p q a b : ℝ³} (hpq : p ≠ q)
     (φp : φ p = 0) (φq : φ q = 0) (ψp : ψ p = 0) (ψq : ψ q = 0)
-    (hV : ∀ v ∈ V, φ v ≤ 0 ∧ ψ v ≤ 0 ∧ (φ v = 0 ∨ ψ v = 0)) (ha : a ∈ V) (hb : b ∈ V)
-    (hψa : ψ a < 0) (hφb : φ b < 0) (amin : ∀ v ∈ V, ψ a ≤ ψ v) (bmin : ∀ v ∈ V, φ b ≤ φ v)
+    (hS : TriangularAt V φ ψ a b)
     (alow : ∀ v ∈ V, ψ v = ψ a → ⟪a, q - p⟫ ≤ ⟪v, q - p⟫)
     (blow : ∀ v ∈ V, φ v = φ b → ⟪b, q - p⟫ ≤ ⟪v, q - p⟫) :
     det3 (a - p) (b - p) (q - p) ≠ 0 ∧
@@ -662,8 +713,10 @@ theorem coords_of_twoFaces {V : Finset ℝ³} {φ ψ : ℝ³ →ᵃ[ℝ] ℝ} {p
     have := ψ.linear_apply_vsub v p
     simp only [vsub_eq_sub] at this
     rw [this, ψp, sub_zero]
-  have hφa : φ a = 0 := (hV a ha).2.2.resolve_right hψa.ne
-  have hψb : ψ b = 0 := (hV b hb).2.2.resolve_left hφb.ne
+  have hψa := hS.ψa
+  have hφb := hS.φb
+  have hφa := hS.φa
+  have hψb := hS.ψb
   have lφ : ∀ x y z : ℝ, φ.linear (x • (a - p) + y • (b - p) + z • (q - p)) = y * φ b := by
     intro x y z
     simp only [map_add, map_smul, ← hφ, hφa, φq, smul_eq_mul]; ring
@@ -689,7 +742,7 @@ theorem coords_of_twoFaces {V : Finset ℝ³} {φ ψ : ℝ³ →ᵃ[ℝ] ℝ} {p
     obtain ⟨x, y, z, h⟩ := exists_coords hD (v - p)
     have eφ : φ v = y * φ b := by rw [hφ, h, lφ]
     have eψ : ψ v = x * ψ a := by rw [hψ, h, lψ]
-    have y0 : y = 0 := (mul_eq_zero.1 (eφ.symm.trans ((hV v hv).2.2.resolve_right (by rw [hva]; exact hψa.ne)))).resolve_right
+    have y0 : y = 0 := (mul_eq_zero.1 (eφ.symm.trans (hS.φ_zero v hv hva))).resolve_right
       hφb.ne
     have x1 : x = 1 := by
       have : (x - 1) * ψ a = 0 := by linarith
@@ -703,7 +756,7 @@ theorem coords_of_twoFaces {V : Finset ℝ³} {φ ψ : ℝ³ →ᵃ[ℝ] ℝ} {p
     obtain ⟨x, y, z, h⟩ := exists_coords hD (v - p)
     have eφ : φ v = y * φ b := by rw [hφ, h, lφ]
     have eψ : ψ v = x * ψ a := by rw [hψ, h, lψ]
-    have x0 : x = 0 := (mul_eq_zero.1 (eψ.symm.trans ((hV v hv).2.2.resolve_left (by rw [hvb]; exact hφb.ne)))).resolve_right
+    have x0 : x = 0 := (mul_eq_zero.1 (eψ.symm.trans (hS.ψ_zero v hv hvb))).resolve_right
       hψa.ne
     have y1 : y = 1 := by
       have : (y - 1) * φ b = 0 := by linarith
@@ -716,10 +769,11 @@ theorem coords_of_twoFaces {V : Finset ℝ³} {φ ψ : ℝ³ →ᵃ[ℝ] ℝ} {p
   obtain ⟨x, y, z, h⟩ := exists_coords hD (v - p)
   have eφ : φ v = y * φ b := by rw [hφ, h, lφ]
   have eψ : ψ v = x * ψ a := by rw [hψ, h, lψ]
-  have hx0 : 0 ≤ x := by by_contra hc; nlinarith [(hV v hv).2.1]
-  have hy0 : 0 ≤ y := by by_contra hc; nlinarith [(hV v hv).1]
-  have hx1 : x ≤ 1 := by by_contra hc; nlinarith [amin v hv]
-  have hy1 : y ≤ 1 := by by_contra hc; nlinarith [bmin v hv]
+  have hx0 : 0 ≤ x := by by_contra hc; nlinarith [(hS.nonpos v hv).2]
+  have hy0 : 0 ≤ y := by by_contra hc; nlinarith [(hS.nonpos v hv).1]
+  have hpos := mul_pos_of_neg_of_neg hφb hψa
+  have hle := hS.le v hv
+  have heq := hS.eq v hv
   have hz : ∀ e : ℝ³, v - e = z • (q - p) → ⟪e, q - p⟫ ≤ ⟪v, q - p⟫ → 0 ≤ z := by
     intro e he hle
     have h1 : ⟪v - e, q - p⟫ = z * ⟪q - p, q - p⟫ := by rw [he, real_inner_smul_left]
@@ -727,12 +781,10 @@ theorem coords_of_twoFaces {V : Finset ℝ³} {φ ψ : ℝ³ →ᵃ[ℝ] ℝ} {p
     by_contra hc
     nlinarith
   refine ⟨x, y, z, h, hx0, hy0, ?_, fun hxy => ?_⟩
-  · rcases (hV v hv).2.2 with h0 | h0
-    · have : y = 0 := (mul_eq_zero.1 (eφ.symm.trans h0)).resolve_right hφb.ne
-      linarith
-    · have : x = 0 := (mul_eq_zero.1 (eψ.symm.trans h0)).resolve_right hψa.ne
-      linarith
-  · rcases (hV v hv).2.2 with h0 | h0
+  · rw [eφ, eψ] at hle
+    by_contra hc
+    nlinarith [mul_pos (show 0 < x + y - 1 by linarith) hpos]
+  · rcases heq (by rw [eφ, eψ]; linear_combination (φ b * ψ a) * hxy) with h0 | h0
     · have y0 : y = 0 := (mul_eq_zero.1 (eφ.symm.trans h0)).resolve_right hφb.ne
       have x1 : x = 1 := by linarith
       refine hz a ?_ (alow v hv (by rw [eψ, x1, one_mul]))
@@ -746,12 +798,12 @@ theorem coords_of_twoFaces {V : Finset ℝ³} {φ ψ : ℝ³ →ᵃ[ℝ] ℝ} {p
       calc v - b = (v - p) - (b - p) := by abel
         _ = _ := by rw [h]; module
 
-/-- **Two neighboring faces with all the vertices.** The only exception left: Each of the two faces has just one farthest
+/-- **A triangular shadow along the edge of two faces.** The only exception left: Each of the two faces has just one farthest
 vertex, `a` and `b`, and the line `ab` is normal to one of the faces. -/
-theorem hasInwardMotion_of_twoFaces {V : Finset ℝ³} {φ ψ : ℝ³ →ᵃ[ℝ] ℝ} {p q : ℝ³}
+theorem TriangularAt.hasInwardMotion {V : Finset ℝ³} {φ ψ : ℝ³ →ᵃ[ℝ] ℝ} {p q : ℝ³}
     (hci : ConvexIndependent ℝ ((↑) : V → ℝ³)) (hp : p ∈ V) (hq : q ∈ V) (hpq : p ≠ q)
     (φp : φ p = 0) (φq : φ q = 0) (ψp : ψ p = 0) (ψq : ψ q = 0)
-    (hV : ∀ v ∈ V, φ v ≤ 0 ∧ ψ v ≤ 0 ∧ (φ v = 0 ∨ ψ v = 0)) (hφ : ∃ v ∈ V, φ v ≠ 0) (hψ : ∃ v ∈ V, ψ v ≠ 0)
+    {a₀ b₀ : ℝ³} (ha₀ : a₀ ∈ V) (hb₀ : b₀ ∈ V) (hS₀ : TriangularAt V φ ψ a₀ b₀)
     (hex : ∀ a ∈ V, ∀ b ∈ V, (∀ v ∈ V, v ≠ a → ψ a < ψ v) → (∀ v ∈ V, v ≠ b → φ b < φ v) →
       ⟪b - a, q - p⟫ = 0 → ⟪p - a, b - a⟫ ≠ 0 ∧ ⟪p - b, b - a⟫ ≠ 0) :
     HasInwardMotion V := by
@@ -770,16 +822,10 @@ theorem hasInwardMotion_of_twoFaces {V : Finset ℝ³} {φ ψ : ℝ³ →ᵃ[ℝ
   obtain ⟨b, hb, bmin, blow⟩ := far φ (q - p)
   obtain ⟨a', ha', amin', ahigh⟩ := far ψ (p - q)
   obtain ⟨b', hb', bmin', bhigh⟩ := far φ (p - q)
-  have negψ : ∀ x ∈ V, (∀ v ∈ V, ψ x ≤ ψ v) → ψ x < 0 := fun x _ hx => by
-    obtain ⟨v, hv, h⟩ := hψ
-    exact (hx v hv).trans_lt (lt_of_le_of_ne (hV v hv).2.1 h)
-  have negφ : ∀ x ∈ V, (∀ v ∈ V, φ x ≤ φ v) → φ x < 0 := fun x _ hx => by
-    obtain ⟨v, hv, h⟩ := hφ
-    exact (hx v hv).trans_lt (lt_of_le_of_ne (hV v hv).1 h)
-  obtain ⟨hD, hc, oa, ob⟩ := coords_of_twoFaces hpq φp φq ψp ψq hV ha hb (negψ a ha amin) (negφ b hb bmin)
-    amin bmin alow blow
-  obtain ⟨hD', hc', oa', ob'⟩ := coords_of_twoFaces hpq.symm φq φp ψq ψp hV ha' hb' (negψ a' ha' amin')
-    (negφ b' hb' bmin') amin' bmin' ahigh bhigh
+  have hS := hS₀.of_eq ha hb (le_antisymm (amin a₀ ha₀) (hS₀.amin a ha)) (le_antisymm (bmin b₀ hb₀) (hS₀.bmin b hb))
+  have hS' := hS₀.of_eq ha' hb' (le_antisymm (amin' a₀ ha₀) (hS₀.amin a' ha')) (le_antisymm (bmin' b₀ hb₀) (hS₀.bmin b' hb'))
+  obtain ⟨hD, hc, oa, ob⟩ := hS.coords hpq φp φq ψp ψq alow blow
+  obtain ⟨hD', hc', oa', ob'⟩ := hS'.coords hpq.symm φq φp ψq ψp ahigh bhigh
   by_cases t : ⟪a - b, q - p⟫ = 0
   swap
   · exact hasInwardMotion_of_edgeShadow hp hq ha hb hD hline hc t
@@ -849,6 +895,28 @@ theorem hasInwardMotion_of_twoFaces {V : Finset ℝ³} {φ ψ : ℝ³ →ᵃ[ℝ
       constructor
       · rw [show q - a = (p - a) + (q - p) by abel, inner_add_left, hlev, add_zero]; exact k1
       · rw [show q - b = (p - b) + (q - p) by abel, inner_add_left, hlev, add_zero]; exact k2
+
+/-- **Two neighboring faces with all the vertices.** The only exception left: Each of the two faces has just one farthest
+vertex, `a` and `b`, and the line `ab` is normal to one of the faces. -/
+theorem hasInwardMotion_of_twoFaces {V : Finset ℝ³} {φ ψ : ℝ³ →ᵃ[ℝ] ℝ} {p q : ℝ³}
+    (hci : ConvexIndependent ℝ ((↑) : V → ℝ³)) (hp : p ∈ V) (hq : q ∈ V) (hpq : p ≠ q)
+    (φp : φ p = 0) (φq : φ q = 0) (ψp : ψ p = 0) (ψq : ψ q = 0)
+    (hV : ∀ v ∈ V, φ v ≤ 0 ∧ ψ v ≤ 0 ∧ (φ v = 0 ∨ ψ v = 0)) (hφ : ∃ v ∈ V, φ v ≠ 0) (hψ : ∃ v ∈ V, ψ v ≠ 0)
+    (hex : ∀ a ∈ V, ∀ b ∈ V, (∀ v ∈ V, v ≠ a → ψ a < ψ v) → (∀ v ∈ V, v ≠ b → φ b < φ v) →
+      ⟪b - a, q - p⟫ = 0 → ⟪p - a, b - a⟫ ≠ 0 ∧ ⟪p - b, b - a⟫ ≠ 0) :
+    HasInwardMotion V := by
+  obtain ⟨a, ha, amin⟩ := exists_min_image V ψ ⟨p, hp⟩
+  obtain ⟨b, hb, bmin⟩ := exists_min_image V φ ⟨p, hp⟩
+  obtain ⟨v, hv, h1⟩ := hφ
+  obtain ⟨u, hu, h2⟩ := hψ
+  have hψa : ψ a < 0 := (amin u hu).trans_lt (lt_of_le_of_ne (hV u hu).2.1 h2)
+  have hφb : φ b < 0 := (bmin v hv).trans_lt (lt_of_le_of_ne (hV v hv).1 h1)
+  refine TriangularAt.hasInwardMotion hci hp hq hpq φp φq ψp ψq ha hb
+    ⟨fun v hv => ⟨(hV v hv).1, (hV v hv).2.1⟩, (hV a ha).2.2.resolve_right hψa.ne, hψa,
+      (hV b hb).2.2.resolve_left hφb.ne, hφb, fun v hv => ?_, fun v hv _ => (hV v hv).2.2⟩ hex
+  rcases (hV v hv).2.2 with h | h <;> rw [h]
+  · nlinarith [mul_nonneg (sub_nonneg.2 (amin v hv)) (neg_nonneg.2 hφb.le)]
+  · nlinarith [mul_nonneg (sub_nonneg.2 (bmin v hv)) (neg_nonneg.2 hψa.le)]
 
 /-! ### The statements of `MinimalityExtra.lean` -/
 

@@ -43,6 +43,8 @@ public import MinimalityExtra.LocallyRupertSeven
 public import MinimalityExtra.AcuteCorner
 public import MinimalityExtra.EdgeShadow
 public import MinimalityExtra.EdgeShadowLevel
+public import MinimalityExtra.EdgeShadowTwoEdges
+public import MinimalityExtra.EdgeShadowOneOver
 public import MinimalityExtra.PlaneView
 public import MinimalityExtra.EdgeQuadShadow
 public import MinimalityExtra.Hinge
@@ -421,6 +423,18 @@ info: 'MinimalityExtra.twoFacesWithAllVerticesIsLocallyRupert' depends on axioms
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.twoFacesWithAllVerticesIsLocallyRupert
+/--
+info: 'MinimalityExtra.twoEdgesOfAFaceIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.twoEdgesOfAFaceIsLocallyRupert
+/--
+info: 'MinimalityExtra.twoFacesWithAllVerticesButOneIsLocallyRupert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.twoFacesWithAllVerticesButOneIsLocallyRupert
 /--
 info: 'MinimalityExtra.planeViewIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/
