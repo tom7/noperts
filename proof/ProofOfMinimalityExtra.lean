@@ -41,7 +41,7 @@ public import MinimalityExtra.CompactFamily
 public import MinimalityExtra.RisingFaces
 public import MinimalityExtra.SolidTypes.Type33
 public import MinimalityExtra.SolidTypes.Type33Outside8
-public import MinimalityExtra.SolidTypes.Type30Outside1
+public import MinimalityExtra.SolidTypes.Type30Open
 public import MinimalityExtra.OneHill
 public import MinimalityExtra.ArcCapPlane
 public import MinimalityExtra.ArcCap
@@ -1136,8 +1136,8 @@ info: 'MinimalityExtra.greatCircleIsNotRupert' depends on axioms: [propext, Clas
 #guard_msgs in
 #print axioms MinimalityExtra.greatCircleIsNotRupert
 
-/-- info: 'MinimalityExtra.tricappedOutsideCutBoxPatternIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedOutsideCutBoxPatternIsLocallyRupert
+/-- info: 'MinimalityExtra.tricappedWithOpenSignsIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithOpenSignsIsLocallyRupert
 
 /-- info: 'MinimalityExtra.bipyramidOutsideRoofPatternIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidOutsideRoofPatternIsLocallyRupert

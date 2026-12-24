@@ -10,7 +10,7 @@ public import MinimalityExtra.LevelCertLemmas
 
 set_option maxRecDepth 100000
 open Finset MinimalityExtra Minimality.SAT.Checker
-namespace Minimality.SignCert.T30Outside
+namespace Minimality.SignCert.T30
 
 /-- The type, with its edges. -/
 def type : CombType where
@@ -52,15 +52,8 @@ theorem isFaceSymmetry (t : Fin 6) : IsFaceSymmetry tricappedTetrahedron (symPer
 /-- The triple of faces to which the others are compared. -/
 abbrev ref : Fin 10 × Fin 10 × Fin 10 := (0, 1, 2)
 
-/-- The lists of the lemmas. The last one is the pattern. -/
-def cores : List (List (Fin 10 × Fin 10 × Fin 10 × Bool)) :=
-  [[(0, 1, 6, false)],
-   [(0, 8, 9, false)],
-   [(0, 7, 9, false), (5, 7, 9, true)],
-   [(0, 1, 7, true), (2, 4, 9, true), (5, 7, 9, true)],
-   cutBoxPattern]
-
-def core (k : ℕ) : List (Fin 10 × Fin 10 × Fin 10 × Bool) := cores.getD k []
+/-- The list with the number `k`. -/
+def core (k : ℕ) : List (Fin 10 × Fin 10 × Fin 10 × Bool) := tricappedOpenSigns.getD k []
 
 /-- The use of a lemma, by its number. -/
 def mk (d : Fin 6 × ℕ × Bool) : LemmaUse 10 := (sym d.1, core d.2.1, d.2.2)
@@ -96,18 +89,4 @@ theorem Known.next {m : ℕ} (K : Known m) (rules : List LevelRule) (uses : List
   simp only [List.all_eq_true, Bool.and_eq_true] at hu
   exact K.image (lt_of_blt (hu d hd).1) h d.1
 
-/-- The last step: the images of the list `m` are excluded by assumption. -/
-theorem Known.last {m : ℕ} (K : Known m) (rules : List LevelRule) (uses : List (Fin 6 × ℕ × Bool)) (hok : levelCertOK type rules = true)
-    (hu : (uses.all fun d => Nat.blt d.2.1 (m + 1) && (mk d).ok ref) = true)
-    (hun : ∀ ρ : ℕ → Bool, ¬ ∀ cl ∈ rules.map (LevelRule.clause type) ++ ((uses.map mk).map (LemmaUse.clause ref) ++ [].map (assumed ref true)),
-      SatCl ρ cl) {p : Fin 7 → ℝ³} {a : Fin 10 → ℝ³ →ᵃ[ℝ] ℝ} (h : Stuck tricappedTetrahedron p a)
-    (hp : ∀ t, ¬ ∀ x ∈ core m, TurnsAs (a ∘ sym t) ref x) : False := by
-  refine false_of_lemmaCert type rules ref (uses.map mk) [] true (by decide +kernel) (by decide) (by decide +kernel) hok (by decide +kernel)
-    (ok_of_all hu) rfl hun h (fun u hu' => ?_) (by simp)
-  obtain ⟨d, hd, rfl⟩ := List.mem_map.1 hu'
-  simp only [List.all_eq_true, Bool.and_eq_true] at hu
-  rcases Nat.lt_succ_iff_lt_or_eq.1 (lt_of_blt (hu d hd).1) with h1 | h1
-  · exact K.image h1 h d.1
-  · simpa only [mk, h1] using hp d.1
-
-end Minimality.SignCert.T30Outside
+end Minimality.SignCert.T30

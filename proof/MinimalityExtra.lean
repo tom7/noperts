@@ -3904,24 +3904,27 @@ def BipyramidOutsideRoofPatternIsLocallyRupert : Prop :=
 def tricappedTetrahedron : Fin 10 → Finset (Fin 7) :=
   ![{0, 1, 4}, {1, 2, 4}, {2, 0, 4}, {0, 3, 5}, {3, 1, 5}, {1, 0, 5}, {0, 2, 6}, {2, 3, 6}, {3, 0, 6}, {1, 3, 2}]
 
-/-- The signs of the pattern: `(i, j, k, true)` if the faces `i, j, k` turn like the faces `0, 1, 2` at the cap `4`, else
-`(i, j, k, false)`. The other triples of faces are free, or turn the same way in all solids of the type. -/
-def cutBoxPattern : List (Fin 10 × Fin 10 × Fin 10 × Bool) :=
-  [(0, 1, 6, true), (0, 2, 9, false), (0, 3, 4, true), (0, 3, 9, true), (0, 4, 8, false), (0, 6, 9, false), (0, 8, 9, true), (1, 2,
-   5, true), (1, 4, 7, true), (1, 5, 6, false), (2, 3, 7, false), (2, 3, 9, false), (2, 4, 5, false), (2, 4, 7, true), (2, 4, 9,
-   true), (2, 5, 9, true), (2, 7, 8, true), (2, 8, 9, false), (3, 5, 9, false), (3, 6, 7, true), (3, 6, 9, true), (4, 5, 8,
-   true), (4, 6, 7, false), (4, 6, 9, false), (5, 6, 9, false), (5, 8, 9, true), (6, 8, 9, false)]
+/-- Three lists of signs. `(i, j, k, true)` means that the faces `i, j, k` turn like the faces `0, 1, 2` at the cap `4`, and `(i, j, k, false)`
+that they turn the other way. -/
+def tricappedOpenSigns : List (List (Fin 10 × Fin 10 × Fin 10 × Bool)) :=
+  [[(0, 8, 9, false)],
+   [(0, 7, 9, false), (5, 7, 9, true)],
+   [(0, 1, 7, true), (1, 8, 9, true), (4, 5, 7, true)]]
 
-/-- **Tetrahedra with three caps outside the pattern of a box without a corner.** Take a solid with the faces of a tetrahedron with caps on
-three faces, in general position and without vertices at the same height. If no renumbering of the solid by a symmetry has all signs of
-`cutBoxPattern`, then the solid is locally Rupert.
+/-- **Tetrahedra with three caps and a short list of signs.** Take a solid with the faces of a tetrahedron with caps on three faces, in general
+position and without vertices at the same height. If all signs of one of the three lists in `tricappedOpenSigns` hold, perhaps after a renumbering of the
+solid by a symmetry, then the solid is locally Rupert.
 
-Why: If no view close to some `n i × n j` is good, then a few signs of determinants of three normals exclude each other, and so do their
-images under the 6 symmetries. These facts are proved one after another, each with the images of the earlier ones, and together they leave only
-the pattern. A typical solid with the pattern is close to a box without the corner opposite to the vertex `0`. -/
-def TricappedOutsideCutBoxPatternIsLocallyRupert : Prop :=
+What the lists mean:
+
+- The sign of the first list: the planes of the faces `014`, `036`, `132` around the triangle at the cap `5` meet on the side of the solid. Then there is
+  a triangular shadow (`CapSidePlanesMeetHasTriangularShadow`).
+- The two signs of the second list: seen along the edge `23`, the edge `01` is on the outline. The shadow is a quadrilateral with the corners
+  `0`, `1`, `6` and `23`.
+- For the third list we know no reason in words, only the certificate. -/
+def TricappedWithOpenSignsIsLocallyRupert : Prop :=
   ∀ (p : Fin 7 → ℝ³) (a : Fin 10 → ℝ³ →ᵃ[ℝ] ℝ), IsSolid tricappedTetrahedron p a → InGeneralPosition a → HasNoLevelVertices p a →
-    (∀ τ, IsFaceSymmetry tricappedTetrahedron τ → ∃ x ∈ cutBoxPattern, ¬ TurnsAs (a ∘ τ) (0, 1, 2) x) → IsLocallyRupert (univ.image p)
+    (∃ τ, IsFaceSymmetry tricappedTetrahedron τ ∧ ∃ l ∈ tricappedOpenSigns, ∀ x ∈ l, TurnsAs (a ∘ τ) (0, 1, 2) x) → IsLocallyRupert (univ.image p)
 
 end SolidTypes
 
