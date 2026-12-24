@@ -4,15 +4,17 @@ public import MinimalityExtra
 public import MinimalityExtra.SidePlanes
 
 /-!
-# A shadow with five sides that opens
+# A shadow with two sliding sides opens
 
-Proof of `FiveSidedShadowWithSlidingSidesIsFree` and of its two versions for views next to a given view.
+Proofs of `ShadowWithSlidingSidesIsFree`, `AnySlidingSidesNextToAViewIsLocallyRupert`, `ViewWithStationaryAreaIsNotFree` and
+`ZigzagShadowIsNotFree`, and of `FiveSidedShadowWithSlidingSidesIsFree` and its two versions for views next to a given view.
 
-The motion is a turn about the view, plus a velocity that is linear in the height, for which the lines `ab` and `de` slide
-along themselves (`exists_sliding`). Its velocity at any point is known from its components across these two lines, and
-these are the heights above the two planes at `ab` and `de` (`heightAboveSide`). So the conditions for the ends of the other
-three sides are inequalities between these heights. Two of them are not assumed, and `row_cd_at_d` and `row_bc_at_c`
-derive them, in coordinates on the screen along `ab` and across it.
+- `exists_sliding` is the motion for which two lines slide along themselves.
+- `freeAt_of_outline`: If a motion moves both ends of every side of the outline to the inner side, then the view is free. The other
+  vertices are strictly inside a triangle of corners, or at the crossing of two diagonals (`exists_triangle_or_crossing`). In the
+  second case the vertex must not move along one of the diagonals, and a small change of the motion avoids this.
+- `row_of_tiltCert`: Conversely, in a free view all corners move to the inner side of their sides.
+- `sidesCanSlide_of_five`: The conditions `HasSlidingSides` for five corners are a special case.
 -/
 
 @[expose] public section
@@ -24,12 +26,420 @@ namespace MinimalityExtra.SlidingSides
 
 /-- Prove a polynomial identity between inner products, cross products and determinants. -/
 local macro "coords" : tactic => `(tactic| (
-  simp only [heightAboveSide, det3, cross, PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial,
+  simp only [slidingVelocity, heightAboveSide, det3, cross, PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial,
     PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply, PiLp.neg_apply, smul_eq_mul, Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.cons_val]
   ring))
 
-/-! ## The two rows that follow from the others
+/-! ## The motion -/
+
+/-- A motion for which the lines `ab` and `cd` slide along themselves: Its velocity across `ab` at the point `v` is
+proportional to the height of `v` above the plane at `ab`, and the same for `cd`. -/
+theorem exists_sliding (a b c d u : ℝ³) (hK : det3 (b - a) (d - c) u ≠ 0) :
+    ∃ ω τ : ℝ³, ∀ v : ℝ³,
+      det3 (b - a) (cross ω v + τ) u = -(⟪u, d - c⟫ * heightAboveSide a b u v) ∧
+      det3 (d - c) (cross ω v + τ) u = -(⟪u, b - a⟫ * heightAboveSide c d u v) := by
+  have row : ∀ m ω τ v : ℝ³, det3 m (cross ω v + τ) u = ⟪ω, u⟫ * ⟪m, v⟫ - ⟪ω, m⟫ * ⟪u, v⟫ + det3 m τ u :=
+    fun m ω τ v => by coords
+  have height : ∀ p q v : ℝ³, heightAboveSide p q u v =
+      ⟪u, v - p⟫ * ⟪q - p, q - p⟫ - ⟪u, q - p⟫ * ⟪q - p, v - p⟫ := fun p q v => by coords
+  set m := b - a
+  set n := d - c
+  -- The turn has given inner products with `u`, `m`, `n`, and the shift has given components across `m` and `n`.
+  have turn : ∀ α β γ : ℝ, ∃ ω : ℝ³, ⟪ω, u⟫ = α ∧ ⟪ω, m⟫ = β ∧ ⟪ω, n⟫ = γ := fun α β γ => by
+    have e : ∀ x : ℝ³, ⟪(det3 m n u)⁻¹ • (α • cross m n + β • cross n u + γ • cross u m), x⟫ =
+        (det3 m n u)⁻¹ * (α * det3 m n x + β * det3 n u x + γ * det3 u m x) := fun x => by coords
+    have e1 : det3 n u u = 0 := by coords
+    have e2 : det3 u m u = 0 := by coords
+    have e3 : det3 m n m = 0 := by coords
+    have e4 : det3 n u m = det3 m n u := by coords
+    have e5 : det3 u m m = 0 := by coords
+    have e6 : det3 m n n = 0 := by coords
+    have e7 : det3 n u n = 0 := by coords
+    have e8 : det3 u m n = det3 m n u := by coords
+    refine ⟨_, (e u).trans ?_, (e m).trans ?_, (e n).trans ?_⟩
+    · rw [e1, e2]; field_simp; ring
+    · rw [e3, e4, e5]; field_simp; ring
+    · rw [e6, e7, e8]; field_simp; ring
+  have shift : ∀ α β : ℝ, ∃ τ : ℝ³, det3 m τ u = α ∧ det3 n τ u = β := fun α β => by
+    have e : ∀ x : ℝ³, det3 x ((det3 m n u)⁻¹ • (α • n - β • m)) u =
+        (det3 m n u)⁻¹ * (α * det3 x n u - β * det3 x m u) := fun x => by coords
+    have e1 : ∀ x : ℝ³, det3 x x u = 0 := fun x => by coords
+    have e2 : det3 n m u = -det3 m n u := by coords
+    refine ⟨_, (e m).trans ?_, (e n).trans ?_⟩
+    · rw [e1]; field_simp; ring
+    · rw [e1, e2]; field_simp; ring
+  obtain ⟨ω, h1, h2, h3⟩ := turn (⟪u, m⟫ * ⟪u, n⟫) (⟪u, n⟫ * ⟪m, m⟫) (⟪u, m⟫ * ⟪n, n⟫)
+  obtain ⟨τ, h4, h5⟩ := shift (⟪u, n⟫ * (⟪u, a⟫ * ⟪m, m⟫ - ⟪u, m⟫ * ⟪m, a⟫))
+    (⟪u, m⟫ * (⟪u, c⟫ * ⟪n, n⟫ - ⟪u, n⟫ * ⟪n, c⟫))
+  refine ⟨ω, τ, fun v => ⟨?_, ?_⟩⟩
+  · rw [row, h1, h2, h4, height, inner_sub_right u v a, inner_sub_right m v a]; ring
+  · rw [row, h1, h3, h5, height, inner_sub_right u v c, inner_sub_right n v c]; ring
+
+/-- If two sides can slide, then some motion moves both ends of every side to the inner side. -/
+theorem exists_motion {k : ℕ} [NeZero k] {r : ZMod k → ℝ³} {u : ℝ³} {i j : ZMod k} {σ : ℝ} (h : SidesCanSlide r u i j σ) :
+    ∃ ω τ : ℝ³, ∀ m, 0 < det3 (r (m + 1) - r m) (cross ω (r m) + τ) u ∧
+      0 < det3 (r (m + 1) - r m) (cross ω (r (m + 1)) + τ) u := by
+  obtain ⟨hK, hr⟩ := h
+  obtain ⟨ω, τ, hM⟩ := exists_sliding (r i) (r (i + 1)) (r j) (r (j + 1)) u hK
+  have zero1 : ∀ p q : ℝ³, heightAboveSide p q u p = 0 := fun p q => by coords
+  have zero2 : ∀ p q : ℝ³, heightAboveSide p q u q = 0 := fun p q => by coords
+  have plucker : ∀ m n w y : ℝ³, det3 m n u * det3 w y u = det3 w n u * det3 m y u - det3 w m u * det3 n y u :=
+    fun m n w y => by coords
+  have anti : ∀ x y : ℝ³, det3 x y u = -det3 y x u := fun x y => by coords
+  set m := r (i + 1) - r i with hm
+  set n := r (j + 1) - r j with hn
+  -- The velocity across any direction.
+  have vel : ∀ w v : ℝ³, det3 m n u * det3 w (cross ω v + τ) u =
+      -slidingVelocity (r i) (r (i + 1)) (r j) (r (j + 1)) u w v := fun w v => by
+    rw [plucker, (hM v).1, (hM v).2, slidingVelocity, ← hm, ← hn, anti m w]; ring
+  -- The shift.
+  have lin : ∀ (w v : ℝ³) (L : ℝ), det3 w (cross (L • -(σ * det3 m n u) • ω) v +
+      (L • -(σ * det3 m n u) • τ + det3 m n u • (n - m))) u =
+      L * -(σ * (det3 m n u * det3 w (cross ω v + τ) u)) + det3 m n u * det3 w (n - m) u := fun w v L => by
+    generalize det3 m n u = D
+    coords
+  have pos : 0 < det3 m n u * det3 m n u := mul_self_pos.2 hK
+  have s1 : det3 m (n - m) u = det3 m n u := by coords
+  have s2 : det3 n (n - m) u = det3 m n u := by coords
+  obtain ⟨L, hL⟩ := Minimality.Split.exists_large (ι := ZMod k × Bool)
+    (fun t => -(σ * (det3 m n u * det3 (r (t.1 + 1) - r t.1) (cross ω (r (if t.2 then t.1 + 1 else t.1)) + τ) u)))
+    (fun t => det3 m n u * det3 (r (t.1 + 1) - r t.1) (n - m) u) (by
+      rintro ⟨l, b⟩
+      by_cases hi : l = i
+      · subst hi
+        refine Or.inr ⟨?_, by simpa only [← hm, s1] using pos⟩
+        cases b <;> simp [← hm, (hM _).1, zero1, zero2]
+      by_cases hj : l = j
+      · subst hj
+        refine Or.inr ⟨?_, by simpa only [← hn, s2] using pos⟩
+        cases b <;> simp [← hn, (hM _).2, zero1, zero2]
+      refine Or.inl ?_
+      have := hr l hi hj
+      cases b
+      · simp only [vel, Bool.false_eq_true, ite_false]; linarith [this.1]
+      · simp only [vel, ite_true]; linarith [this.2])
+  refine ⟨L • -(σ * det3 m n u) • ω, L • -(σ * det3 m n u) • τ + det3 m n u • (n - m), fun l => ⟨?_, ?_⟩⟩
+  · rw [lin]; exact hL (l, false)
+  · rw [lin]; exact hL (l, true)
+
+/-! ## Points inside the outline -/
+
+/-- A closed polygon runs counterclockwise around a point: Then the point is strictly inside a triangle of three corners, or it is
+the crossing of two diagonals. The number `D i j` is the cross product of the directions from the point to the corners `i`, `j`. -/
+theorem exists_triangle_or_crossing {k : ℕ} [NeZero k] (p : ZMod k → ℝ³) (u : ℝ³)
+    (h : ∀ m, 0 < det3 (p m) (p (m + 1)) u) :
+    (∃ a b c, 0 < det3 (p a) (p b) u ∧ 0 < det3 (p b) (p c) u ∧ 0 < det3 (p c) (p a) u) ∨
+    ∃ a b c d, 0 < det3 (p a) (p b) u ∧ 0 < det3 (p b) (p c) u ∧ 0 < det3 (p c) (p d) u ∧ 0 < det3 (p d) (p a) u ∧
+      det3 (p a) (p c) u = 0 ∧ det3 (p b) (p d) u = 0 := by
+  have anti : ∀ x y : ℝ³, det3 x y u = -det3 y x u := fun x y => by coords
+  have pl : ∀ x y z w : ℝ³, det3 x y u * det3 z w u - det3 x z u * det3 y w u + det3 x w u * det3 y z u = 0 :=
+    fun x y z w => by coords
+  -- The first corner that is not less than half a turn after the corner `0`.
+  have hex : ∃ n : ℕ, 1 ≤ n ∧ det3 (p 0) (p (n : ZMod k)) u ≤ 0 :=
+    ⟨k, NeZero.one_le, by rw [ZMod.natCast_self]; exact le_of_eq (by coords)⟩
+  classical
+  obtain ⟨h1, h2⟩ := Nat.find_spec hex
+  have hmin := fun m => Nat.find_min (m := m) hex
+  generalize Nat.find hex = n at h1 h2 hmin
+  obtain ⟨n, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
+  have hn : n ≠ 0 := by
+    rintro rfl
+    have := h 0
+    simp only [zero_add, Nat.cast_one] at h2 this
+    linarith
+  have h3 : 0 < det3 (p 0) (p (n : ZMod k)) u := by
+    have := hmin n (by omega)
+    push Not at this
+    exact this (by omega)
+  rw [Nat.cast_succ] at h2
+  have h4 := h n
+  have h5 := h (n + 1)
+  rcases h2.lt_or_eq with h2 | h2
+  · exact Or.inl ⟨0, n, n + 1, h3, h4, by rw [anti]; linarith⟩
+  -- The corner `n + 1` is opposite to the corner `0`.
+  have h6 : 0 < det3 (p (n + 1 + 1)) (p 0) u := by
+    have := pl (p 0) (p n) (p (n + 1)) (p (n + 1 + 1))
+    rw [h2, zero_mul, sub_zero, anti (p 0) (p (n + 1 + 1))] at this
+    exact pos_of_mul_pos_left (by linarith [mul_pos h3 h5]) h4.le
+  rcases lt_trichotomy (det3 (p n) (p (n + 1 + 1)) u) 0 with h7 | h7 | h7
+  · exact Or.inl ⟨n, n + 1, n + 1 + 1, h4, h5, by rw [anti]; linarith⟩
+  · exact Or.inr ⟨0, n, n + 1, n + 1 + 1, h3, h4, h5, h6, h2, h7⟩
+  · exact Or.inl ⟨0, n, n + 1 + 1, h3, h7, h6⟩
+
+/-- For a small `ε > 0`, `α + ε β + ε² γ` is not zero, unless all three numbers are zero. -/
+theorem eventually_ne_zero (α β γ : ℝ) (h : ¬ (α = 0 ∧ β = 0 ∧ γ = 0)) :
+    ∀ᶠ ε : ℝ in 𝓝[>] 0, α + ε * (β + ε * γ) ≠ 0 := by
+  by_cases h1 : α = 0
+  · subst h1
+    by_cases h2 : β = 0
+    · subst h2
+      filter_upwards [self_mem_nhdsWithin] with ε hε
+      have hε : ε ≠ 0 := ne_of_gt hε
+      simp only [zero_add]
+      exact mul_ne_zero hε (mul_ne_zero hε (by simpa using h))
+    · have c : Continuous fun ε : ℝ => β + ε * γ := by fun_prop
+      have := (c.continuousAt (x := 0)).eventually_ne (y := 0) (by simpa using h2)
+      filter_upwards [self_mem_nhdsWithin, nhdsWithin_le_nhds this] with ε hε h3
+      rw [zero_add]
+      exact mul_ne_zero (ne_of_gt hε) h3
+  · have c : Continuous fun ε : ℝ => α + ε * (β + ε * γ) := by fun_prop
+    exact nhdsWithin_le_nhds ((c.continuousAt (x := 0)).eventually_ne (y := 0) (by simpa using h1))
+
+/-- If a motion moves both ends of every side of the outline to the inner side, then the view is free. -/
+theorem freeAt_of_outline {V : Finset ℝ³} {k : ℕ} [NeZero k] {r : ZMod k → ℝ³} {u ω τ : ℝ³} (hr : ∀ m, r m ∈ V)
+    (hs : ∀ m, IsStrictSide V (r m) (r (m + 1)) u) {i j : ZMod k} (hK : det3 (r (i + 1) - r i) (r (j + 1) - r j) u ≠ 0)
+    (hM : ∀ m, 0 < det3 (r (m + 1) - r m) (cross ω (r m) + τ) u ∧
+      0 < det3 (r (m + 1) - r m) (cross ω (r (m + 1)) + τ) u) : FreeAt V u := by
+  set p := r (i + 1) - r i with hp
+  set q := r (j + 1) - r j with hq
+  have anti : ∀ x y : ℝ³, det3 x y u = -det3 y x u := fun x y => by coords
+  -- Change the shift a little, so that no vertex moves along a line to another vertex.
+  have e : ∀ (ε : ℝ) (w v : ℝ³), det3 w (cross ω v + (τ + (ε • p + (ε * ε) • q))) u =
+      det3 w (cross ω v + τ) u + ε * (det3 w p u + ε * det3 w q u) := fun ε w v => by coords
+  have span : ∀ w z : ℝ³, det3 p q u * det3 w z u = det3 z q u * det3 w p u + det3 p z u * det3 w q u :=
+    fun w z => by coords
+  have ev1 : ∀ᶠ ε : ℝ in 𝓝[>] 0, ∀ m, 0 < det3 (r (m + 1) - r m) (cross ω (r m) + (τ + (ε • p + (ε * ε) • q))) u ∧
+      0 < det3 (r (m + 1) - r m) (cross ω (r (m + 1)) + (τ + (ε • p + (ε * ε) • q))) u := by
+    refine eventually_all.2 fun m => ?_
+    have key : ∀ v, 0 < det3 (r (m + 1) - r m) (cross ω v + τ) u → ∀ᶠ ε : ℝ in 𝓝[>] 0,
+        0 < det3 (r (m + 1) - r m) (cross ω v + (τ + (ε • p + (ε * ε) • q))) u := fun v hv => by
+      simp only [e]
+      have c : Continuous fun ε : ℝ => det3 (r (m + 1) - r m) (cross ω v + τ) u +
+        ε * (det3 (r (m + 1) - r m) p u + ε * det3 (r (m + 1) - r m) q u) := by fun_prop
+      exact nhdsWithin_le_nhds ((c.continuousAt (x := 0)).eventually_const_lt (by simpa using hv))
+    exact (key _ (hM m).1).and (key _ (hM m).2)
+  have ev2 : ∀ᶠ ε : ℝ in 𝓝[>] 0, ∀ x ∈ V, ∀ m, (∃ z, det3 (r m - x) z u ≠ 0) →
+      det3 (r m - x) (cross ω x + (τ + (ε • p + (ε * ε) • q))) u ≠ 0 := by
+    refine (Finset.eventually_all V).2 fun x _ => eventually_all.2 fun m => ?_
+    by_cases hz : ∃ z, det3 (r m - x) z u ≠ 0
+    · obtain ⟨z, hz⟩ := hz
+      simp only [e]
+      refine (eventually_ne_zero _ _ _ ?_).mono fun ε h _ => h
+      rintro ⟨-, h1, h2⟩
+      have := span (r m - x) z
+      rw [h1, h2, mul_zero, mul_zero, add_zero] at this
+      exact mul_ne_zero hK hz this
+    · exact Eventually.of_forall fun _ h => absurd h hz
+  obtain ⟨ε, hM', hne⟩ := (ev1.and ev2).exists
+  clear ev1 ev2 hM
+  generalize τ + (ε • p + (ε * ε) • q) = τ' at hM' hne
+  refine ⟨ω, τ', fun x hx => ?_⟩
+  by_cases hc : ∃ m, x = r m
+  · -- A corner.
+    obtain ⟨l, rfl⟩ := hc
+    obtain ⟨m, rfl⟩ : ∃ m, l = m + 1 := ⟨l - 1, by ring⟩
+    refine Or.inl ⟨r m, hr m, r (m + 1 + 1), hr _, ?_, (hM' (m + 1)).1, (hM' m).2⟩
+    have hne1 : ∀ m, r m ≠ r (m + 1) := fun m h0 => by
+      have := (hM' m).1
+      rw [← h0, sub_self] at this
+      have h1 : ∀ y : ℝ³, det3 0 y u = 0 := fun y => by simp [det3]
+      rw [h1] at this; exact this.false
+    refine hs (m + 1) _ (hr m) (hne1 m) fun h0 => ?_
+    -- If the outline goes back to the same corner, then it has only two corners.
+    have two : ∀ v ∈ V, v = r m ∨ v = r (m + 1) := fun v hv => by
+      by_contra h1
+      push Not at h1
+      have a1 := hs m v hv h1.1 h1.2
+      have a2 := hs (m + 1) v hv h1.2 (by rw [← h0]; exact h1.1)
+      rw [← h0] at a2
+      have : det3 (r m - r (m + 1)) (v - r (m + 1)) u = -det3 (r (m + 1) - r m) (v - r m) u := by coords
+      linarith
+    have par : ∀ l, ∃ t : ℝ, r (l + 1) - r l = t • (r (m + 1) - r m) := fun l => by
+      rcases two _ (hr l) with h1 | h1 <;> rcases two _ (hr (l + 1)) with h2 | h2 <;> rw [h1, h2]
+      · exact ⟨0, by simp⟩
+      · exact ⟨1, by simp⟩
+      · exact ⟨-1, by module⟩
+      · exact ⟨0, by simp⟩
+    obtain ⟨s, hs'⟩ := par i
+    obtain ⟨t, ht'⟩ := par j
+    refine hK ?_
+    rw [hp, hq, hs', ht']; coords
+  -- Another vertex, strictly inside.
+  push Not at hc
+  have hin : ∀ m, 0 < det3 (r m - x) (r (m + 1) - x) u := fun m => by
+    have := hs m x hx (hc _) (hc _)
+    have e1 : det3 (r m - x) (r (m + 1) - x) u = det3 (r (m + 1) - r m) (x - r m) u := by coords
+    rwa [e1]
+  rcases exists_triangle_or_crossing (fun m => r m - x) u hin with ⟨a, b, c, h1, h2, h3⟩ | ⟨a, b, c, d, h1, h2, h3, h4, h5, h6⟩
+  · have t : ∀ y z : ℝ³, det3 (z - y) (x - y) u = det3 (y - x) (z - x) u := fun y z => by coords
+    refine Or.inr ⟨r a, hr a, r b, hr b, r c, hr c, ?_, by rwa [t], by rwa [t], by rwa [t]⟩
+    have : det3 (r b - r a) (r c - r a) u =
+        det3 (r a - x) (r b - x) u + det3 (r b - x) (r c - x) u + det3 (r c - x) (r a - x) u := by coords
+    rw [this]; positivity
+  · -- The crossing of two diagonals: The vertex moves into one of the four sectors.
+    set M := cross ω x + τ'
+    have pl : ∀ y z w : ℝ³, det3 y M u * det3 z w u - det3 z M u * det3 y w u + det3 w M u * det3 y z u = 0 :=
+      fun y z w => by coords
+    have cone : ∀ y ∈ V, ∀ z ∈ V, 0 < det3 (y - x) (z - x) u → 0 < det3 (y - x) M u → det3 (z - x) M u < 0 →
+        TiltCert V u ω τ' x := fun y hy z hz g1 g2 g3 => by
+      refine Or.inl ⟨z, hz, y, hy, g1, g2, ?_⟩
+      have : det3 (x - z) M u = -det3 (z - x) M u := by coords
+      change 0 < det3 (x - z) M u
+      linarith
+    have k1 := pl (r a - x) (r b - x) (r c - x)
+    have k2 := pl (r b - x) (r c - x) (r d - x)
+    rw [h5, mul_zero, sub_zero] at k1
+    rw [h6, mul_zero, sub_zero] at k2
+    rcases lt_or_gt_of_ne (hne x hx a ⟨_, h1.ne'⟩) with ha | ha <;>
+      rcases lt_or_gt_of_ne (hne x hx b ⟨_, h2.ne'⟩) with hb | hb
+    · exact cone _ (hr d) _ (hr a) h4 (pos_of_mul_pos_left (by linarith [mul_pos (neg_pos.2 hb) h3]) h2.le) ha
+    · refine cone _ (hr c) _ (hr d) h3 (pos_of_mul_pos_left (by linarith [mul_pos (neg_pos.2 ha) h2]) h1.le) ?_
+      exact neg_pos.1 (pos_of_mul_pos_left (b := det3 (r b - x) (r c - x) u) (by linarith [mul_pos hb h3]) h2.le)
+    · exact cone _ (hr a) _ (hr b) h1 ha hb
+    · refine cone _ (hr b) _ (hr c) h2 hb ?_
+      exact neg_pos.1 (pos_of_mul_pos_left (b := det3 (r a - x) (r b - x) u) (by linarith [mul_pos ha h2]) h1.le)
+
+/-! ## Two sliding sides -/
+
+theorem _root_.MinimalityExtra.shadowWithSlidingSidesIsFree : ShadowWithSlidingSidesIsFree := by
+  intro V k r u i j σ hk hr hs h
+  have : NeZero k := ⟨hk⟩
+  have hu : u ≠ 0 := by rintro rfl; exact h.1 (by simp [det3])
+  obtain ⟨ω, τ, hM⟩ := exists_motion h
+  have hf := freeAt_of_outline hr hs h.1 hM
+  exact ⟨hf, SidePlanes.isLocallyRupert_of_freeAt hu hf⟩
+
+/-- If two sides can slide at a view, then they can slide at all views next to it. -/
+theorem eventually_sidesCanSlide {k : ℕ} [NeZero k] {r : ZMod k → ℝ³} {u : ℝ³} {i j : ZMod k} {σ : ℝ}
+    (h : SidesCanSlide r u i j σ) (w : ℝ³) : ∀ᶠ t : ℝ in 𝓝[>] 0, SidesCanSlide r (u + t • w) i j σ := by
+  have cu : Continuous fun t : ℝ => u + t • w := by fun_prop
+  have cd : ∀ x y : ℝ³, Continuous fun v : ℝ³ => det3 x y v := fun x y => by unfold det3; fun_prop
+  have cv : ∀ a b c d x v : ℝ³, Continuous fun y : ℝ³ => σ * slidingVelocity a b c d y x v := fun a b c d x v => by
+    have ch : ∀ p q : ℝ³, Continuous fun y : ℝ³ => heightAboveSide p q y v := fun p q => by
+      have : ∀ y : ℝ³, heightAboveSide p q y v = det3 y (q - p) (cross (v - p) (q - p)) := fun y => by coords
+      simp only [this]; unfold det3; fun_prop
+    have := ch a b
+    have := ch c d
+    have := cd (b - a) x
+    have := cd x (d - c)
+    unfold slidingVelocity; fun_prop
+  have h0 : SidesCanSlide r (u + (0 : ℝ) • w) i j σ := by rwa [zero_smul, add_zero]
+  refine ((((cd _ _).comp cu).continuousAt (x := 0)).eventually_ne h0.1).filter_mono nhdsWithin_le_nhds |>.and
+    (eventually_all.2 fun m => ?_)
+  by_cases h1 : m = i
+  · exact Eventually.of_forall fun _ h => absurd h1 h
+  by_cases h2 : m = j
+  · exact Eventually.of_forall fun _ _ h => absurd h2 h
+  have h3 := h0.2 m h1 h2
+  filter_upwards [nhdsWithin_le_nhds ((((cv _ _ _ _ _ _).comp cu).continuousAt (x := 0)).eventually_const_lt h3.1),
+    nhdsWithin_le_nhds ((((cv _ _ _ _ _ _).comp cu).continuousAt (x := 0)).eventually_const_lt h3.2)] with t t1 t2 _ _
+  exact ⟨t1, t2⟩
+
+/-- A side of the shadow along `u + t w`, for small `t > 0`. -/
+theorem eventually_isStrictSide {V : Finset ℝ³} {p q u w : ℝ³} (h : ∀ v ∈ V, v ≠ p → v ≠ q →
+      0 < det3 (q - p) (v - p) u ∨ det3 (q - p) (v - p) u = 0 ∧ 0 < det3 (q - p) (v - p) w) :
+    ∀ᶠ t : ℝ in 𝓝[>] 0, IsStrictSide V p q (u + t • w) := by
+  refine (Finset.eventually_all V).2 fun v hv => ?_
+  by_cases h1 : v = p
+  · exact Eventually.of_forall fun _ h => absurd h1 h
+  by_cases h2 : v = q
+  · exact Eventually.of_forall fun _ _ h => absurd h2 h
+  have e : ∀ t : ℝ, det3 (q - p) (v - p) (u + t • w) = det3 (q - p) (v - p) u + t * det3 (q - p) (v - p) w :=
+    fun t => by coords
+  rcases h v hv h1 h2 with h3 | ⟨h3, h4⟩
+  · have hcont : Continuous fun t : ℝ => det3 (q - p) (v - p) u + t * det3 (q - p) (v - p) w := by fun_prop
+    have := (hcont.continuousAt (x := 0)).eventually_const_lt (by simpa using h3)
+    filter_upwards [nhdsWithin_le_nhds this] with t ht _ _
+    rw [e]; exact ht
+  · filter_upwards [self_mem_nhdsWithin] with t ht _ _
+    rw [e, h3, zero_add]; exact mul_pos ht h4
+
+theorem _root_.MinimalityExtra.anySlidingSidesNextToAViewIsLocallyRupert : AnySlidingSidesNextToAViewIsLocallyRupert := by
+  intro V k r u w i j σ hk hr hs h
+  have : NeZero k := ⟨hk⟩
+  obtain ⟨t, t1, t2⟩ :=
+    ((eventually_all.2 fun m => eventually_isStrictSide (hs m)).and (eventually_sidesCanSlide h w)).exists
+  exact (shadowWithSlidingSidesIsFree V k r _ i j σ hk hr t1 t2).2
+
+/-! ## Stationary area -/
+
+/-- If all vertices are on one side of the line through `x` with the direction `w`, then in a free view `x` moves to this side,
+unless `w` is a point on the screen. -/
+theorem row_of_tiltCert {V : Finset ℝ³} {u ω τ x w : ℝ³} (h : TiltCert V u ω τ x) (hw : ∀ v ∈ V, 0 ≤ det3 w (v - x) u) :
+    0 < det3 w (cross ω x + τ) u ∨ ∀ z, det3 w z u = 0 := by
+  -- If two vertices in different directions from `x` are on the line, then `w` is a point on the screen.
+  have deg : ∀ y z : ℝ³, det3 y z u ≠ 0 → det3 w y u = 0 → det3 w z u = 0 → ∀ v, det3 w v u = 0 := fun y z g1 g2 g3 v => by
+    have : det3 y z u * det3 w v u = det3 v z u * det3 w y u + det3 y v u * det3 w z u := by coords
+    rw [g2, g3, mul_zero, mul_zero, add_zero] at this
+    exact (mul_eq_zero.1 this).resolve_left g1
+  rcases h with ⟨y, hy, z, hz, h1, h2, h3⟩ | ⟨a, ha, b, hb, c, hc, h1, h2, h3, h4⟩
+  · have e : det3 (z - x) (y - x) u * det3 w (cross ω x + τ) u =
+        det3 (x - y) (cross ω x + τ) u * det3 w (z - x) u + det3 (z - x) (cross ω x + τ) u * det3 w (y - x) u := by coords
+    have g1 := hw y hy
+    have g2 := hw z hz
+    rcases g1.lt_or_eq with g1 | g1
+    · exact Or.inl (pos_of_mul_pos_right (e ▸ by positivity) h1.le)
+    rcases g2.lt_or_eq with g2 | g2
+    · exact Or.inl (pos_of_mul_pos_right (e ▸ by positivity) h1.le)
+    exact Or.inr (deg _ _ h1.ne' g2.symm g1.symm)
+  · have e : det3 (c - b) (x - b) u * det3 w (a - x) u + det3 (a - c) (x - c) u * det3 w (b - x) u +
+        det3 (b - a) (x - a) u * det3 w (c - x) u = 0 := by coords
+    have g1 := mul_nonneg h3.le (hw a ha)
+    have g2 := mul_nonneg h4.le (hw b hb)
+    have g3 := mul_nonneg h2.le (hw c hc)
+    have k1 : det3 w (a - x) u = 0 := (mul_eq_zero.1 (by linarith)).resolve_left h3.ne'
+    have k2 : det3 w (b - x) u = 0 := (mul_eq_zero.1 (by linarith)).resolve_left h4.ne'
+    have : det3 (a - x) (b - x) u = det3 (b - a) (x - a) u := by coords
+    exact Or.inr (deg _ _ (this ▸ h2.ne') k1 k2)
+
+/-- A sum of differences around a closed path. -/
+theorem sum_shift {k : ℕ} [NeZero k] (f : ZMod k → ℝ) : ∑ m, f (m + 1) = ∑ m, f m :=
+  Equiv.sum_comp (Equiv.addRight (1 : ZMod k)) f
+
+/-- The general form: It is enough that the sum of the sides, each with the sum of the heights of its ends as weight, is zero. -/
+theorem not_freeAt_of_moment {V : Finset ℝ³} {k : ℕ} [NeZero k] {r : ZMod k → ℝ³} {u : ℝ³} (hr : ∀ m, r m ∈ V)
+    (hs : ∀ m, ∀ v ∈ V, 0 ≤ det3 (r (m + 1) - r m) (v - r m) u)
+    (hne : ∃ m, ∃ v ∈ V, 0 < det3 (r (m + 1) - r m) (v - r m) u)
+    (h : ∀ x : ℝ³, ∑ m, (⟪u, r m⟫ + ⟪u, r (m + 1)⟫) * (⟪x, r (m + 1)⟫ - ⟪x, r m⟫) = 0) : ¬ FreeAt V u := by
+  rintro ⟨ω, τ, hf⟩
+  have row : ∀ m, (0 < det3 (r (m + 1) - r m) (cross ω (r m) + τ) u ∨ ∀ z, det3 (r (m + 1) - r m) z u = 0) ∧
+      (0 < det3 (r (m + 1) - r m) (cross ω (r (m + 1)) + τ) u ∨ ∀ z, det3 (r (m + 1) - r m) z u = 0) := fun m => by
+    refine ⟨row_of_tiltCert (hf _ (hr m)) (hs m), row_of_tiltCert (hf _ (hr (m + 1))) fun v hv => ?_⟩
+    have : det3 (r (m + 1) - r m) (v - r (m + 1)) u = det3 (r (m + 1) - r m) (v - r m) u := by coords
+    rw [this]; exact hs m v hv
+  have e : ∀ m, det3 (r (m + 1) - r m) (cross ω (r m) + τ) u + det3 (r (m + 1) - r m) (cross ω (r (m + 1)) + τ) u =
+      ⟪ω, u⟫ * (⟪r (m + 1), r (m + 1)⟫ - ⟪r m, r m⟫) + 2 * (det3 (r (m + 1)) τ u - det3 (r m) τ u) -
+        (⟪u, r m⟫ + ⟪u, r (m + 1)⟫) * (⟪ω, r (m + 1)⟫ - ⟪ω, r m⟫) := fun m => by coords
+  have total : ∑ m, (det3 (r (m + 1) - r m) (cross ω (r m) + τ) u +
+      det3 (r (m + 1) - r m) (cross ω (r (m + 1)) + τ) u) = 0 := by
+    simp only [e]
+    rw [sum_sub_distrib, sum_add_distrib, ← mul_sum, ← mul_sum, sum_sub_distrib, sum_sub_distrib, h ω,
+      sum_shift fun m => ⟪r m, r m⟫, sum_shift fun m => det3 (r m) τ u]
+    ring
+  refine total.not_gt (sum_pos' (fun m _ => ?_) ?_)
+  · obtain ⟨h1 | h1, h2 | h2⟩ := row m
+    · positivity
+    · rw [h2, h2, add_zero]
+    · rw [h1, h1, add_zero]
+    · rw [h1, h1, add_zero]
+  · obtain ⟨m, v, -, hv⟩ := hne
+    have h3 : ¬ ∀ z, det3 (r (m + 1) - r m) z u = 0 := fun h0 => hv.ne' (h0 _)
+    exact ⟨m, mem_univ _, add_pos ((row m).1.resolve_right h3) ((row m).2.resolve_right h3)⟩
+
+theorem _root_.MinimalityExtra.viewWithStationaryAreaIsNotFree : ViewWithStationaryAreaIsNotFree := by
+  intro V k _ r u c hr hs hne h
+  refine not_freeAt_of_moment hr hs hne fun x => ?_
+  have e : ∀ m, (⟪u, r m⟫ + ⟪u, r (m + 1)⟫) * (⟪x, r (m + 1)⟫ - ⟪x, r m⟫) =
+      (⟪u, r (m + 1)⟫ * ⟪x, r (m + 1)⟫ - ⟪u, r m⟫ * ⟪x, r m⟫) + ⟪cross x u, cross (r m) (r (m + 1))⟫ * -1 :=
+    fun m => by coords
+  simp only [e]
+  rw [sum_add_distrib, sum_sub_distrib, sum_shift fun m => ⟪u, r m⟫ * ⟪x, r m⟫, sub_self, ← sum_mul, ← inner_sum, h]
+  coords
+
+theorem _root_.MinimalityExtra.zigzagShadowIsNotFree : ZigzagShadowIsNotFree := by
+  intro V k _ r u s hr hs hne h
+  refine not_freeAt_of_moment hr hs hne fun x => ?_
+  simp only [h]
+  rw [← mul_sum, sum_sub_distrib, sum_shift fun m => ⟪x, r m⟫, sub_self, mul_zero]
+
+/-! ## Five corners
+
+In `HasSlidingSides`, the sides `ab` and `de` can slide (`sidesCanSlide_of_five`). The conditions for the ends of the other three
+sides are inequalities between the heights above the two planes at `ab` and `de` (`heightAboveSide`). Two of them are not
+assumed, and `row_cd_at_d` and `row_bc_at_c` derive them, in coordinates on the screen along `ab` and across it. -/
+
+/-! ### The two rows that follow from the others
 
 Coordinates on the screen: `b` is the origin, the first axis is along `ab` (length `E`), the second is across it,
 and `N > 0` is the scale of the second. `g` is `e - d`, with height `k`. The heights of `a`, `c`, `b` above
@@ -105,7 +515,7 @@ theorem row_bc_at_c {E N p k s h gx gy dx dy qx qy P R : ℝ} (hE : 0 < E) (hN :
     · refine pos_of_mul_pos_right (a := dy - qy) ?_ hf.le
       linarith [mul_pos hqy hT, mul_nonneg (mul_pos (mul_pos hgy' hqf) hk).le h1]
 
-/-! ## The motion -/
+/-! ### Coordinates on the screen -/
 
 /-- The inner product on the screen, up to the factor `⟪u, u⟫`. -/
 noncomputable def scr (u x y : ℝ³) : ℝ := ⟪u, u⟫ * ⟪x, y⟫ - ⟪u, x⟫ * ⟪u, y⟫
@@ -142,82 +552,35 @@ theorem height_eq' (p q u v : ℝ³) : ⟪u, u⟫ * heightAboveSide p q u v =
   have h : v - p = (v - q) + (q - p) := by abel
   rw [height_eq, h]; simp only [scr, inner_add_right]; ring
 
-/-- There is a motion for which the lines `ab` and `de` slide along themselves: Its velocity across `ab` at the
-point `v` is proportional to the height of `v` above the plane at `ab`, and the same for `de`. -/
-theorem exists_sliding (a b d e u : ℝ³) (hK : det3 (e - d) (b - a) u ≠ 0) (h1 : ⟪u, b - a⟫ ≠ 0) (h2 : ⟪u, e - d⟫ ≠ 0) :
-    ∃ ω τ : ℝ³, ∀ v : ℝ³,
-      det3 (b - a) (cross ω v + τ) u = -(⟪u, u⟫ * heightAboveSide a b u v / ⟪u, b - a⟫) ∧
-      det3 (e - d) (cross ω v + τ) u = -(⟪u, u⟫ * heightAboveSide d e u v / ⟪u, e - d⟫) := by
-  -- The value of a row for the turn, the velocity `c` per unit of height, and the shift `τ`.
-  have row : ∀ m c τ v : ℝ³, det3 m (cross (u + cross u c) v + τ) u =
-      ⟪u, u⟫ * ⟪m, v⟫ - ⟪u, m⟫ * ⟪u, v⟫ + ⟪u, v⟫ * det3 m c u + det3 m τ u := fun m c τ v => by coords
-  have height : ∀ p q v : ℝ³, heightAboveSide p q u v =
-      ⟪u, v - p⟫ * ⟪q - p, q - p⟫ - ⟪u, q - p⟫ * ⟪q - p, v - p⟫ := fun p q v => by coords
-  have lin : ∀ m y z : ℝ³, ∀ α β : ℝ, det3 m (α • y + β • z) u = α * det3 m y u + β * det3 m z u :=
-    fun m y z α β => by coords
-  have self : ∀ m : ℝ³, det3 m m u = 0 := fun m => by coords
-  have anti : ∀ m n : ℝ³, det3 m n u = -det3 n m u := fun m n => by coords
-  -- Every pair of values of the two rows is taken.
-  have solve : ∀ α β : ℝ, ∃ y : ℝ³, det3 (b - a) y u = α ∧ det3 (e - d) y u = β := fun α β => by
-    refine ⟨(β / det3 (e - d) (b - a) u) • (b - a) + (-α / det3 (e - d) (b - a) u) • (e - d), ?_, ?_⟩
-    · rw [lin, self, anti (b - a) (e - d)]; field_simp; ring
-    · rw [lin, self]; field_simp; ring
-  obtain ⟨c, hc1, hc2⟩ := solve (⟪u, b - a⟫ - ⟪u, u⟫ * ⟪b - a, b - a⟫ / ⟪u, b - a⟫)
-    (⟪u, e - d⟫ - ⟪u, u⟫ * ⟪e - d, e - d⟫ / ⟪u, e - d⟫)
-  obtain ⟨τ, ht1, ht2⟩ := solve (⟪u, a⟫ * (⟪u, u⟫ * ⟪b - a, b - a⟫ / ⟪u, b - a⟫) - ⟪u, u⟫ * ⟪b - a, a⟫)
-    (⟪u, d⟫ * (⟪u, u⟫ * ⟪e - d, e - d⟫ / ⟪u, e - d⟫) - ⟪u, u⟫ * ⟪e - d, d⟫)
-  refine ⟨u + cross u c, τ, fun v => ⟨?_, ?_⟩⟩
-  · rw [row, hc1, ht1, height, inner_sub_right u v a, inner_sub_right (b - a) v a]
-    field_simp; ring
-  · rw [row, hc2, ht2, height, inner_sub_right u v d, inner_sub_right (e - d) v d]
-    field_simp; ring
+/-- The outline with five corners. -/
+def five (a b c d e : ℝ³) : ZMod 5 → ℝ³ := (![a, b, c, d, e] : Fin 5 → ℝ³)
 
-/-- The six rows of the sides `bc`, `cd`, `ea` are positive, and the four rows of the sides `ab` and `de` are zero. Then a
-small shift makes all rows positive. -/
-theorem exists_motion {a b c d e u : ℝ³} {σ : ℝ} (h : HasSlidingSides a b c d e u σ)
+theorem forall_five {P : ZMod 5 → Prop} (h0 : P 0) (h1 : P 1) (h2 : P 2) (h3 : P 3) (h4 : P 4) : ∀ m, P m := fun m => by
+  change Fin 5 at m
+  fin_cases m <;> assumption
+
+/-- The sides `ab` and `de` can slide: Of the six conditions at the sides `bc`, `cd`, `ea`, four are assumed. -/
+theorem sidesCanSlide_of_five {a b c d e u : ℝ³} {σ : ℝ} (h : HasSlidingSides a b c d e u σ)
     (hbc : 0 < det3 (b - a) (c - a) u) (hbd : 0 < det3 (b - a) (d - a) u) (hbe : 0 < det3 (b - a) (e - a) u)
     (hcd : 0 < det3 (c - b) (d - b) u) (hde : 0 < det3 (d - c) (e - c) u) (hda : 0 < det3 (e - d) (a - d) u) :
-    ∃ ω τ : ℝ³,
-      (0 < det3 (b - a) (cross ω a + τ) u ∧ 0 < det3 (b - a) (cross ω b + τ) u) ∧
-      (0 < det3 (c - b) (cross ω b + τ) u ∧ 0 < det3 (c - b) (cross ω c + τ) u) ∧
-      (0 < det3 (d - c) (cross ω c + τ) u ∧ 0 < det3 (d - c) (cross ω d + τ) u) ∧
-      (0 < det3 (e - d) (cross ω d + τ) u ∧ 0 < det3 (e - d) (cross ω e + τ) u) ∧
-      (0 < det3 (a - e) (cross ω e + τ) u ∧ 0 < det3 (a - e) (cross ω a + τ) u) := by
+    SidesCanSlide (five a b c d e) u 0 3 (-1) := by
   obtain ⟨hK, ⟨hp, hh, hs, hk⟩, hT3, hKa, hKD, hT1⟩ := h
   have hσ : σ ≠ 0 := by rintro rfl; simp at hp
   have hσ2 : 0 < σ ^ 2 := by positivity
   have hu : u ≠ 0 := by rintro rfl; simp at hp
   have hN : 0 < ⟪u, u⟫ := real_inner_self_pos.2 hu
   have hba : ⟪u, a - b⟫ = -⟪u, b - a⟫ := by rw [← inner_neg_right, neg_sub]
-  have hz1 : ⟪u, b - a⟫ ≠ 0 := by intro h0; rw [hba, h0] at hp; simp at hp
-  have hz2 : ⟪u, e - d⟫ ≠ 0 := by intro h0; rw [h0] at hk; simp at hk
-  obtain ⟨ω, τ, hM⟩ := exists_sliding a b d e u hK.ne' hz1 hz2
-  -- The product of the heights of `ab` and `de`, which is positive.
-  have hZ : 0 < ⟪u, a - b⟫ * ⟪u, e - d⟫ :=
-    pos_of_mul_pos_right (a := σ ^ 2) (by linarith [mul_pos hp hk]) hσ2.le
-  -- A row in terms of the two heights.
-  have plucker : ∀ w y : ℝ³, det3 (e - d) (b - a) u * det3 w y u =
-      det3 w (b - a) u * det3 (e - d) y u - det3 w (e - d) u * det3 (b - a) y u := fun w y => by coords
-  have rows : ∀ w v : ℝ³, 0 < det3 (b - a) w u * ⟪u, a - b⟫ * heightAboveSide d e u v -
-      det3 w (e - d) u * ⟪u, e - d⟫ * heightAboveSide a b u v → 0 < det3 w (cross ω v + τ) u := fun w v hv => by
-    refine pos_of_mul_pos_right (a := det3 (e - d) (b - a) u * (⟪u, a - b⟫ * ⟪u, e - d⟫)) ?_ (mul_pos hK hZ).le
-    have e1 := (hM v).1
-    have e2 := (hM v).2
-    have e3 : det3 w (b - a) u = -det3 (b - a) w u := by coords
-    have : det3 (e - d) (b - a) u * (⟪u, a - b⟫ * ⟪u, e - d⟫) * det3 w (cross ω v + τ) u = ⟪u, u⟫ *
-        (det3 (b - a) w u * ⟪u, a - b⟫ * heightAboveSide d e u v -
-          det3 w (e - d) u * ⟪u, e - d⟫ * heightAboveSide a b u v) := by
-      rw [mul_right_comm, plucker, e1, e2, e3, hba]; field_simp; ring
-    rw [this]; exact mul_pos hN hv
   -- The heights at the ends of the two sides are zero.
   have ha0 : heightAboveSide a b u a = 0 := by coords
   have hb0 : heightAboveSide a b u b = 0 := by coords
   have hd0 : heightAboveSide d e u d = 0 := by coords
   have he0 : heightAboveSide d e u e = 0 := by coords
   -- Multiply with `σ ^ 2`, to have all heights with the factor `σ`.
-  have rows' : ∀ w v : ℝ³, 0 < det3 (b - a) w u * (σ * ⟪u, a - b⟫) * (σ * heightAboveSide d e u v) -
-      det3 w (e - d) u * (σ * ⟪u, e - d⟫) * (σ * heightAboveSide a b u v) → 0 < det3 w (cross ω v + τ) u :=
-    fun w v hv => rows w v (pos_of_mul_pos_right (a := σ ^ 2) (by linarith) hσ2.le)
+  have rows : ∀ w v : ℝ³, 0 < det3 (b - a) w u * (σ * ⟪u, a - b⟫) * (σ * heightAboveSide d e u v) -
+      det3 w (e - d) u * (σ * ⟪u, e - d⟫) * (σ * heightAboveSide a b u v) → 0 < -1 * slidingVelocity a b d e u w v :=
+    fun w v hv => by
+    refine pos_of_mul_pos_right (a := σ ^ 2) ?_ hσ2.le
+    rw [hba] at hv; unfold slidingVelocity; linarith
   have s1 : det3 (b - a) (c - b) u = det3 (b - a) (c - a) u := by coords
   have s2 : det3 (b - a) (a - e) u = -det3 (b - a) (e - a) u := by coords
   have s3 : det3 (a - e) (e - d) u = -det3 (e - d) (a - d) u := by coords
@@ -264,8 +627,8 @@ theorem exists_motion {a b c d e u : ℝ³} {σ : ℝ} (h : HasSlidingSides a b 
     have g1 : 0 ≤ (scr u m (e - d) ^ 2 + ⟪u, u⟫ * det3 m (e - d) u ^ 2) * (σ * ⟪u, a - b⟫) := by positivity
     have g2 := mul_nonneg (mul_pos hk hE).le (not_lt.1 h0)
     linarith
-  have hcd' : 0 < det3 (d - c) (cross ω d + τ) u := by
-    refine rows' _ _ ?_
+  have hcd' : 0 < -1 * slidingVelocity a b d e u (d - c) d := by
+    refine rows _ _ ?_
     have r := row_cd_at_d hE hN hp hk hs hg hyd c1' (by linarith)
     have r1 : ⟪u, u⟫ * (σ * heightAboveSide a b u d) < 0 := by
       have : ⟪u, d - b⟫ = -⟪u, b - d⟫ := by rw [← inner_neg_right, neg_sub]
@@ -278,8 +641,8 @@ theorem exists_motion {a b c d e u : ℝ³} {σ : ℝ} (h : HasSlidingSides a b 
   have hdc : d - c = (d - b) - (c - b) := by abel
   have xdc : scr u m (d - c) = scr u m (d - b) - scr u m (c - b) := by rw [hdc]; simp only [scr, inner_sub_right]; ring
   have ydc : det3 m (d - c) u = det3 m (d - b) u - det3 m (c - b) u := by coords
-  have hbc' : 0 < det3 (c - b) (cross ω c + τ) u := by
-    refine rows' _ _ ?_
+  have hbc' : 0 < -1 * slidingVelocity a b d e u (c - b) c := by
+    refine rows _ _ ?_
     have t : 0 < det3 m (d - c) u * (σ * ⟪u, a - b⟫) * (σ * heightAboveSide d e u c) -
         det3 (d - c) (e - d) u * (σ * ⟪u, e - d⟫) * (σ * heightAboveSide a b u c) := by
       linarith [mul_pos hσ2 (sub_pos.2 hT1)]
@@ -299,119 +662,26 @@ theorem exists_motion {a b c d e u : ℝ³} {σ : ℝ} (h : HasSlidingSides a b 
     rw [← q3] at r
     refine pos_of_mul_pos_right (a := scr u m m * ⟪u, u⟫) ?_ hEN.le
     linarith
-  -- The six rows, and the shift.
-  obtain ⟨L, hL⟩ := Minimality.Split.exists_large
-    (![det3 (b - a) (cross ω a + τ) u, det3 (b - a) (cross ω b + τ) u, det3 (c - b) (cross ω b + τ) u,
-      det3 (c - b) (cross ω c + τ) u, det3 (d - c) (cross ω c + τ) u, det3 (d - c) (cross ω d + τ) u,
-      det3 (e - d) (cross ω d + τ) u, det3 (e - d) (cross ω e + τ) u, det3 (a - e) (cross ω e + τ) u,
-      det3 (a - e) (cross ω a + τ) u] : Fin 10 → ℝ)
-    (fun i => det3 ((![b - a, b - a, c - b, c - b, d - c, d - c, e - d, e - d, a - e, a - e] : Fin 10 → ℝ³) i)
-      ((b - a) - (e - d)) u) (by
-    have z1 : 0 < det3 (b - a) ((b - a) - (e - d)) u := by
-      have : det3 (b - a) ((b - a) - (e - d)) u = det3 (e - d) (b - a) u := by coords
-      rw [this]; exact hK
-    have z2 : 0 < det3 (e - d) ((b - a) - (e - d)) u := by
-      have : det3 (e - d) ((b - a) - (e - d)) u = det3 (e - d) (b - a) u := by coords
-      rw [this]; exact hK
-    have za := (hM a).1
-    have zb := (hM b).1
-    have zd := (hM d).2
-    have ze := (hM e).2
-    rw [ha0, mul_zero, zero_div, neg_zero] at za
-    rw [hb0, mul_zero, zero_div, neg_zero] at zb
-    rw [hd0, mul_zero, zero_div, neg_zero] at zd
-    rw [he0, mul_zero, zero_div, neg_zero] at ze
-    intro i
-    fin_cases i
-    · exact Or.inr ⟨za, z1⟩
-    · exact Or.inr ⟨zb, z1⟩
-    · refine Or.inl (rows' _ _ ?_)
-      rw [hb0, mul_zero, mul_zero, sub_zero]
-      exact mul_pos (mul_pos hyc hp) hT3
-    · exact Or.inl hbc'
-    · refine Or.inl (rows' _ _ ?_)
-      linarith [mul_pos hσ2 (sub_pos.2 hT1)]
-    · exact Or.inl hcd'
-    · exact Or.inr ⟨zd, z2⟩
-    · exact Or.inr ⟨ze, z2⟩
-    · refine Or.inl (rows' _ _ ?_)
-      rw [he0, mul_zero, mul_zero, zero_sub, s3]
-      linarith [mul_pos (mul_pos hda hk) hKD]
-    · refine Or.inl (rows' _ _ ?_)
-      rw [ha0, mul_zero, mul_zero, sub_zero, s2]
-      linarith [mul_pos (mul_pos hbe hp) (neg_pos.2 hKa)])
-  have add : ∀ w v : ℝ³, det3 w (cross (L • ω) v + (L • τ + ((b - a) - (e - d)))) u =
-      L * det3 w (cross ω v + τ) u + det3 w ((b - a) - (e - d)) u := fun w v => by coords
-  exact ⟨L • ω, L • τ + ((b - a) - (e - d)), by simp only [add]; exact
-    ⟨⟨hL 0, hL 1⟩, ⟨hL 2, hL 3⟩, ⟨hL 4, hL 5⟩, ⟨hL 6, hL 7⟩, hL 8, hL 9⟩⟩
-
-/-! ## Points in a pentagon -/
-
-/-- A point `x` that is strictly on the left of the five sides of a closed polygon is strictly inside a triangle of three of
-the corners. -/
-theorem exists_triangle {ι : Type*} (r : ι → ℝ³) (x u : ℝ³) (i₀ i₁ i₂ i₃ i₄ : ι)
-    (h01 : 0 < det3 (r i₁ - r i₀) (x - r i₀) u) (h12 : 0 < det3 (r i₂ - r i₁) (x - r i₁) u)
-    (h23 : 0 < det3 (r i₃ - r i₂) (x - r i₂) u) (h34 : 0 < det3 (r i₄ - r i₃) (x - r i₃) u)
-    (h40 : 0 < det3 (r i₀ - r i₄) (x - r i₄) u) :
-    ∃ i j k : ι, 0 < det3 (r j - r i) (r k - r i) u ∧ 0 < det3 (r j - r i) (x - r i) u ∧
-      0 < det3 (r k - r j) (x - r j) u ∧ 0 < det3 (r i - r k) (x - r k) u := by
-  set D : ι → ι → ℝ := fun i j => det3 (r j - r i) (x - r i) u with hD
-  have anti : ∀ i j, D i j = -D j i := fun i j => by simp only [hD]; coords
-  have pl : ∀ i j k l, D i j * D k l - D i k * D j l + D i l * D j k = 0 := fun i j k l => by simp only [hD]; coords
-  have tri : ∀ i j k, 0 < D i j → 0 < D j k → 0 < D k i → ∃ i j k : ι, 0 < det3 (r j - r i) (r k - r i) u ∧
-      0 < det3 (r j - r i) (x - r i) u ∧ 0 < det3 (r k - r j) (x - r j) u ∧
-      0 < det3 (r i - r k) (x - r k) u := fun i j k h1 h2 h3 => by
-    have : det3 (r j - r i) (r k - r i) u = D i j + D j k + D k i := by simp only [hD]; coords
-    exact ⟨i, j, k, by rw [this]; positivity, h1, h2, h3⟩
-  change 0 < D i₀ i₁ at h01
-  change 0 < D i₁ i₂ at h12
-  change 0 < D i₂ i₃ at h23
-  change 0 < D i₃ i₄ at h34
-  change 0 < D i₄ i₀ at h40
-  have a04 := anti i₀ i₄
-  have a02 := anti i₀ i₂
-  have a03 := anti i₀ i₃
-  have a14 := anti i₁ i₄
-  have a13 := anti i₁ i₃
-  have a24 := anti i₂ i₄
-  rcases lt_trichotomy (D i₀ i₂) 0 with h | h | h
-  · exact tri i₀ i₁ i₂ h01 h12 (by linarith)
-  · -- `x` is on the diagonal `02`.
-    have h30 : 0 < D i₃ i₀ := by
-      refine pos_of_mul_pos_right (a := D i₁ i₂) ?_ h12.le
-      have := pl i₀ i₁ i₂ i₃
-      rw [h, a03] at this; linarith [mul_pos h01 h23]
-    rcases lt_or_ge 0 (D i₁ i₃) with h13 | h13
-    · exact tri i₀ i₁ i₃ h01 h13 h30
-    · refine tri i₁ i₂ i₄ h12 ?_ ?_
-      · refine pos_of_mul_pos_right (a := D i₀ i₁) ?_ h01.le
-        have := pl i₀ i₁ i₂ i₄
-        rw [h, a04] at this; linarith [mul_pos h40 h12]
-      · refine pos_of_mul_pos_right (a := D i₃ i₀) ?_ h30.le
-        have := pl i₀ i₁ i₃ i₄
-        rw [a03, a04, a14] at this
-        linarith [mul_pos h01 h34, mul_nonneg h40.le (neg_nonneg.2 h13)]
-  · rcases lt_trichotomy (D i₀ i₃) 0 with h' | h' | h'
-    · exact tri i₀ i₂ i₃ h h23 (by linarith)
-    · -- `x` is on the diagonal `03`.
-      rcases lt_or_ge 0 (D i₂ i₄) with h24 | h24
-      · exact tri i₀ i₂ i₄ h h24 h40
-      · refine tri i₁ i₃ i₄ ?_ h34 ?_
-        · refine pos_of_mul_pos_right (a := D i₄ i₀) ?_ h40.le
-          have := pl i₀ i₁ i₃ i₄
-          rw [h', a04] at this; linarith [mul_pos h01 h34]
-        · refine pos_of_mul_pos_right (a := D i₀ i₂) ?_ h.le
-          have := pl i₀ i₁ i₂ i₄
-          rw [a04, a14] at this
-          linarith [mul_pos h40 h12, mul_nonneg h01.le (neg_nonneg.2 h24)]
-    · exact tri i₀ i₃ i₄ h' h34 h40
-
-/-! ## The theorems -/
+  have hb' : 0 < -1 * slidingVelocity a b d e u (c - b) b := by
+    refine rows _ _ ?_
+    rw [hb0, mul_zero, mul_zero, sub_zero]
+    exact mul_pos (mul_pos hyc hp) hT3
+  have hc' : 0 < -1 * slidingVelocity a b d e u (d - c) c := by
+    refine rows _ _ ?_
+    linarith [mul_pos hσ2 (sub_pos.2 hT1)]
+  have he' : 0 < -1 * slidingVelocity a b d e u (a - e) e := by
+    refine rows _ _ ?_
+    rw [he0, mul_zero, mul_zero, zero_sub, s3]
+    linarith [mul_pos (mul_pos hda hk) hKD]
+  have ha' : 0 < -1 * slidingVelocity a b d e u (a - e) a := by
+    refine rows _ _ ?_
+    rw [ha0, mul_zero, mul_zero, sub_zero, s2]
+    linarith [mul_pos (mul_pos hbe hp) (neg_pos.2 hKa)]
+  exact ⟨hg.ne, forall_five (fun h => absurd rfl h) (fun _ _ => ⟨hb', hbc'⟩) (fun _ _ => ⟨hc', hcd'⟩)
+    (fun _ h => absurd rfl h) (fun _ _ => ⟨he', ha'⟩)⟩
 
 theorem _root_.MinimalityExtra.fiveSidedShadowWithSlidingSidesIsFree : FiveSidedShadowWithSlidingSidesIsFree := by
   intro V a b c d e u σ ha hb hc hd he h1 h2 h3 h4 h5 h
-  have hu : u ≠ 0 := by rintro rfl; simpa using h.2.1.1
-  suffices hf : FreeAt V u from ⟨hf, SidePlanes.isLocallyRupert_of_freeAt hu hf⟩
   obtain ⟨hK, ⟨hp, hh, hs, hk⟩, hT3, hKa, hKD, hT1⟩ := id h
   -- The conditions imply that the five corners are different.
   have hab : a ≠ b := by rintro rfl; simp at hp
@@ -449,29 +719,10 @@ theorem _root_.MinimalityExtra.fiveSidedShadowWithSlidingSidesIsFree : FiveSided
     have hσ : σ ≠ 0 := by rintro rfl; simp at hp
     have e3 := mul_pos (by positivity : 0 < σ ^ 2) hT1
     linarith [mul_pos (mul_pos e2 hp) (neg_pos.2 hKa)]
-  obtain ⟨ω, τ, ⟨a1, b0⟩, ⟨b1, c0⟩, ⟨c1, d0⟩, ⟨d1, e0⟩, e1, a0⟩ := exists_motion h (h1 c hc hac.symm hbc.symm)
+  exact shadowWithSlidingSidesIsFree V 5 (five a b c d e) u 0 3 (-1) (by norm_num) (forall_five ha hb hc hd he)
+    (forall_five h1 h2 h3 h4 h5) (sidesCanSlide_of_five h (h1 c hc hac.symm hbc.symm)
     (h1 d hd had.symm hbd.symm) (h1 e he hae.symm hbe.symm) (h2 d hd hbd.symm hcd.symm) (h3 e he hce.symm hde.symm)
-    (h4 a ha had hae)
-  have turn : ∀ x y z : ℝ³, det3 (z - y) (x - y) u = det3 (y - x) (z - x) u := fun x y z => by coords
-  refine ⟨ω, τ, fun x hx => ?_⟩
-  by_cases xa : x = a
-  · subst xa
-    exact Or.inl ⟨e, he, b, hb, h1 e he hae.symm hbe.symm, a1, a0⟩
-  by_cases xb : x = b
-  · subst xb
-    exact Or.inl ⟨a, ha, c, hc, h2 a ha hab hac, b1, b0⟩
-  by_cases xc : x = c
-  · subst xc
-    exact Or.inl ⟨b, hb, d, hd, h3 b hb hbc hbd, c1, c0⟩
-  by_cases xd : x = d
-  · subst xd
-    exact Or.inl ⟨c, hc, e, he, h4 c hc hcd hce, d1, d0⟩
-  by_cases xe : x = e
-  · subst xe
-    exact Or.inl ⟨d, hd, a, ha, h5 d hd hde had.symm, e1, e0⟩
-  obtain ⟨i, j, k, t⟩ := exists_triangle (fun v : V => (v : ℝ³)) x u ⟨a, ha⟩ ⟨b, hb⟩ ⟨c, hc⟩ ⟨d, hd⟩ ⟨e, he⟩
-    (h1 x hx xa xb) (h2 x hx xb xc) (h3 x hx xc xd) (h4 x hx xd xe) (h5 x hx xe xa)
-  exact Or.inr ⟨i, i.2, j, j.2, k, k.2, t⟩
+    (h4 a ha had hae))
 
 /-- The conditions hold at all views next to a view where they hold. -/
 theorem eventually_hasSlidingSides {a b c d e u : ℝ³} {σ : ℝ} (h : HasSlidingSides a b c d e u σ) (w : ℝ³) :
@@ -499,22 +750,7 @@ theorem eventually_hasSlidingSides {a b c d e u : ℝ³} {σ : ℝ} (h : HasSlid
 theorem _root_.MinimalityExtra.slidingSidesNextToAViewIsLocallyRupert : SlidingSidesNextToAViewIsLocallyRupert := by
   intro V a b c d e u w σ ha hb hc hd he hside h
   have side : ∀ s ∈ [(a, b), (b, c), (c, d), (d, e), (e, a)], ∀ᶠ t : ℝ in 𝓝[>] 0, IsStrictSide V s.1 s.2 (u + t • w) :=
-    fun s hs => by
-    refine (Finset.eventually_all V).2 fun v hv => ?_
-    by_cases h1 : v = s.1
-    · exact Eventually.of_forall fun _ h => absurd h1 h
-    by_cases h2 : v = s.2
-    · exact Eventually.of_forall fun _ _ h => absurd h2 h
-    have e : ∀ t : ℝ, det3 (s.2 - s.1) (v - s.1) (u + t • w) =
-        det3 (s.2 - s.1) (v - s.1) u + t * det3 (s.2 - s.1) (v - s.1) w := fun t => by coords
-    rcases hside s hs v hv h1 h2 with h3 | ⟨h3, h4⟩
-    · have hcont : Continuous fun t : ℝ =>
-          det3 (s.2 - s.1) (v - s.1) u + t * det3 (s.2 - s.1) (v - s.1) w := by fun_prop
-      have := (hcont.continuousAt (x := 0)).eventually_const_lt (by simpa using h3)
-      filter_upwards [nhdsWithin_le_nhds this] with t ht _ _
-      rw [e]; exact ht
-    · filter_upwards [self_mem_nhdsWithin] with t ht _ _
-      rw [e, h3, zero_add]; exact mul_pos ht h4
+    fun s hs => eventually_isStrictSide (hside s hs)
   simp only [List.forall_mem_cons] at side
   obtain ⟨s1, s2, s3, s4, s5, -⟩ := side
   obtain ⟨t, t1, t2, t3, t4, t5, t6⟩ :=

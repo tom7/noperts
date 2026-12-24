@@ -3747,6 +3747,72 @@ def SlidingSideWithVerticesOverItIsLocallyRupert : Prop :=
 
 end SlidingSides
 
+section AnySlidingSides
+
+/-- Take the motion for which two lines `ab` and `cd` of the shadow along `u` both slide along themselves on the screen (a turn about
+`u`, plus a velocity on the screen that depends linearly on the height). This is the component of the velocity of the point `v` across
+the direction `w`. The motion is determined up to a factor (of either sign), and here it is scaled so that everything is a polynomial.
+The velocities of `v` across `ab` and across `cd` are the two heights (`heightAboveSide`), up to factors. -/
+noncomputable def slidingVelocity (a b c d u w v : ℝ³) : ℝ :=
+  det3 (b - a) w u * ⟪u, b - a⟫ * heightAboveSide c d u v + det3 w (d - c) u * ⟪u, d - c⟫ * heightAboveSide a b u v
+
+/-- Two sides of the outline `r 0, r 1, …`, from `r i` to `r (i + 1)` and from `r j` to `r (j + 1)`, *can slide*: They are not parallel
+on the screen, and in the motion for which both of them slide along themselves, both ends of every other side move to the inner side of
+the line of that side. Or both ends of every other side move to the outer side, and then the opposite motion will do. (This is the sign
+of `σ`.) The two sides may have a corner in common. -/
+def SidesCanSlide {k : ℕ} (r : ZMod k → ℝ³) (u : ℝ³) (i j : ZMod k) (σ : ℝ) : Prop :=
+  det3 (r (i + 1) - r i) (r (j + 1) - r j) u ≠ 0 ∧
+  ∀ m, m ≠ i → m ≠ j →
+    0 < σ * slidingVelocity (r i) (r (i + 1)) (r j) (r (j + 1)) u (r (m + 1) - r m) (r m) ∧
+    0 < σ * slidingVelocity (r i) (r (i + 1)) (r j) (r (j + 1)) u (r (m + 1) - r m) (r (m + 1))
+
+/-- **A shadow with two sliding sides opens.** Let the shadow along `u` be a polygon with the corners `r 0, r 1, …`, counterclockwise,
+with all other vertices strictly inside. If two of its sides can slide (`SidesCanSlide`), then the view is free, and so the solid is
+locally Rupert. The polygon may have any number of corners. In `FiveSidedShadowWithSlidingSidesIsFree` there are five, and the
+heights have one particular order.
+
+Why: Two lines on the screen slide along themselves, and all other sides open. Now add a small shift that moves the two sides to the
+inside as well. This is possible because they are not parallel. A side whose ends have the same height can only slide if it does
+not move at all; this is the case where the motion has no turn about `u`, and it is included for one of the two sides. -/
+def ShadowWithSlidingSidesIsFree : Prop :=
+  ∀ (V : Finset ℝ³) (k : ℕ) (r : ZMod k → ℝ³) (u : ℝ³) (i j : ZMod k) (σ : ℝ), k ≠ 0 → (∀ m, r m ∈ V) →
+    (∀ m, IsStrictSide V (r m) (r (m + 1)) u) → SidesCanSlide r u i j σ → FreeAt V u ∧ IsLocallyRupert V
+
+/-- **A view next to a given view, with two sliding sides.** Tilt the view `u` a little toward `w`, and suppose that the shadow is then
+the polygon `r 0, r 1, …`, with all other vertices strictly inside. At `u` itself some vertices may be on the sides, or two sides may be
+on one line. If two sides can slide at `u`, then the solid is locally Rupert. -/
+def AnySlidingSidesNextToAViewIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (k : ℕ) (r : ZMod k → ℝ³) (u w : ℝ³) (i j : ZMod k) (σ : ℝ), k ≠ 0 → (∀ m, r m ∈ V) →
+    (∀ m, ∀ v ∈ V, v ≠ r m → v ≠ r (m + 1) →
+      0 < det3 (r (m + 1) - r m) (v - r m) u ∨
+        det3 (r (m + 1) - r m) (v - r m) u = 0 ∧ 0 < det3 (r (m + 1) - r m) (v - r m) w) →
+    SidesCanSlide r u i j σ → IsLocallyRupert V
+
+/-- **Where the area of the shadow is stationary, the view is not free.** Let `r 0, r 1, …` be the outline of the shadow along `u`
+(other vertices may be on its sides), and suppose that the shadow is not contained in a line. Half the sum of the cross products
+`r m × r (m + 1)` is the area vector of the outline, a closed polygon in space. If it is parallel to `u`, then the view is not free.
+
+Why: The area of the shadow along a unit vector near `u` is the inner product with the area vector, so it is stationary at `u`. In
+a motion that moves all corners to the inside, the area would shrink at a positive rate. -/
+def ViewWithStationaryAreaIsNotFree : Prop :=
+  ∀ (V : Finset ℝ³) (k : ℕ) [NeZero k] (r : ZMod k → ℝ³) (u : ℝ³) (c : ℝ), (∀ m, r m ∈ V) →
+    (∀ m, ∀ v ∈ V, 0 ≤ det3 (r (m + 1) - r m) (v - r m) u) →
+    (∃ m, ∃ v ∈ V, 0 < det3 (r (m + 1) - r m) (v - r m) u) →
+    ∑ m, cross (r m) (r (m + 1)) = c • u → ¬ FreeAt V u
+
+/-- **A zigzag outline is not free.** Let `r 0, r 1, …` be the outline of the shadow along `u` (other vertices may be on its sides), and
+suppose that the shadow is not contained in a line. If the middles of all sides have the same height, then the view is not free. So
+the corners alternate between two heights, or all have the same height.
+
+Why: The area of the shadow is stationary (`ViewWithStationaryAreaIsNotFree`). -/
+def ZigzagShadowIsNotFree : Prop :=
+  ∀ (V : Finset ℝ³) (k : ℕ) [NeZero k] (r : ZMod k → ℝ³) (u : ℝ³) (s : ℝ), (∀ m, r m ∈ V) →
+    (∀ m, ∀ v ∈ V, 0 ≤ det3 (r (m + 1) - r m) (v - r m) u) →
+    (∃ m, ∃ v ∈ V, 0 < det3 (r (m + 1) - r m) (v - r m) u) →
+    (∀ m, ⟪u, r m⟫ + ⟪u, r (m + 1)⟫ = s) → ¬ FreeAt V u
+
+end AnySlidingSides
+
 section SevenVertexTypes
 
 /-! There are five types of solids with seven vertices and only triangular faces. Two of them are

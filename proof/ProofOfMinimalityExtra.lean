@@ -1179,6 +1179,30 @@ info: 'MinimalityExtra.slidingSidesNextToAViewIsLocallyRupert' depends on axioms
 #print axioms MinimalityExtra.slidingSidesNextToAViewIsLocallyRupert
 
 /--
+info: 'MinimalityExtra.shadowWithSlidingSidesIsFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.shadowWithSlidingSidesIsFree
+
+/--
+info: 'MinimalityExtra.anySlidingSidesNextToAViewIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.anySlidingSidesNextToAViewIsLocallyRupert
+
+/--
+info: 'MinimalityExtra.viewWithStationaryAreaIsNotFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.viewWithStationaryAreaIsNotFree
+
+/--
+info: 'MinimalityExtra.zigzagShadowIsNotFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.zigzagShadowIsNotFree
+
+/--
 info: 'MinimalityExtra.slidingSideWithVerticesOverItIsLocallyRupert' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
