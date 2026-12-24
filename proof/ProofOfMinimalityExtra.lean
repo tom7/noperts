@@ -37,6 +37,7 @@ public import MinimalityExtra.FlatRupert
 public import MinimalityExtra.FlatNoperts
 public import MinimalityExtra.SeptopertSmallTriangle
 public import MinimalityExtra.PlanesAtCap
+public import MinimalityExtra.SlidingSides
 public import MinimalityExtra.NearSeptopert
 public import MinimalityExtra.SeptopertRigid
 public import MinimalityExtra.Revolution
@@ -1146,3 +1147,23 @@ info: 'MinimalityExtra.greatCircleIsNotRupert' depends on axioms: [propext, Clas
 
 /-- info: 'MinimalityExtra.planesAtCapMeetHasTriangularShadow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms MinimalityExtra.planesAtCapMeetHasTriangularShadow
+
+/--
+info: 'MinimalityExtra.fiveSidedShadowWithSlidingSidesIsFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.fiveSidedShadowWithSlidingSidesIsFree
+
+/--
+info: 'MinimalityExtra.slidingSidesNextToAViewIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.slidingSidesNextToAViewIsLocallyRupert
+
+/--
+info: 'MinimalityExtra.slidingSideWithVerticesOverItIsLocallyRupert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.slidingSideWithVerticesOverItIsLocallyRupert

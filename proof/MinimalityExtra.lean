@@ -3609,6 +3609,70 @@ def LevelLineOfRimIsLocallyRupert : Prop :=
 
 end LevelLine
 
+section SlidingSides
+
+/-- The *side* `pq` of the shadow along `u`: All other points of `V` are strictly on the left of the line from `p`
+to `q`, seen from the side of `u`. -/
+def IsStrictSide (V : Finset ℝ³) (p q u : ℝ³) : Prop :=
+  ∀ v ∈ V, v ≠ p → v ≠ q → 0 < det3 (q - p) (v - p) u
+
+/-- The height of `v` above the plane through `p` and `q` that contains the direction perpendicular to `pq` and `u`,
+up to a positive factor. Here `u` is up. This is the least steep plane through `pq`. -/
+noncomputable def heightAboveSide (p q u v : ℝ³) : ℝ :=
+  ⟪cross u (q - p), cross (v - p) (q - p)⟫
+
+/-- The conditions of `FiveSidedShadowWithSlidingSidesIsFree` on the corners `a`, `b`, `c`, `d`, `e` of a shadow with five
+sides, counterclockwise, seen from the side of `u`. Take `u` as up if `σ` is positive, and as down if it is negative.
+- In the shadow, the direction from `a` to `b` is less than half a turn counterclockwise from the direction from `d` to `e`.
+- `a` and `c` are higher than `b`, and `b` is higher than `d`. Also, `e` is higher than `d`.
+- Through each of the lines `de` and `ab` take the plane that contains the horizontal direction perpendicular to the
+  line. Then `b` is above the plane at `de`, `a` is below the plane at `de`, and `e` is above the plane at `ab`.
+- The last inequality compares the heights of `c` above the two planes. In the motion for which the lines `ab` and
+  `de` slide along themselves, it says that `c` moves to the inner side of the line `cd`. -/
+def HasSlidingSides (a b c d e u : ℝ³) (σ : ℝ) : Prop :=
+  0 < det3 (e - d) (b - a) u ∧
+  (0 < σ * ⟪u, a - b⟫ ∧ 0 < σ * ⟪u, c - b⟫ ∧ 0 < σ * ⟪u, b - d⟫ ∧ 0 < σ * ⟪u, e - d⟫) ∧
+  0 < σ * heightAboveSide d e u b ∧ σ * heightAboveSide d e u a < 0 ∧ 0 < σ * heightAboveSide a b u e ∧
+  det3 (d - c) (e - d) u * ⟪u, e - d⟫ * heightAboveSide a b u c <
+    det3 (b - a) (d - c) u * ⟪u, a - b⟫ * heightAboveSide d e u c
+
+/-- **A shadow with five sides that opens.** Let the shadow along `u` be a pentagon `abcde`, with all other vertices
+strictly inside. If the strict inequalities `HasSlidingSides` hold, then the view is free, and so the solid is locally
+Rupert.
+
+Why: Turn the solid about `u`, and add a velocity on the screen that depends linearly on the height. There is exactly
+one such motion for which the lines `ab` and `de` both slide along themselves on the screen. The solid gets a small
+passage if each end of each side moves to the inner side of the (old) line of this side. For the sides `bc`, `cd` and `ea` these
+are six conditions. Four of them are in `HasSlidingSides`, and the other two (`c` at the side `bc`, and `d` at the side
+`cd`) follow. For `ab` and `de` the ends stay on the lines, and a small shift moves them to the inside. -/
+def FiveSidedShadowWithSlidingSidesIsFree : Prop :=
+  ∀ (V : Finset ℝ³) (a b c d e u : ℝ³) (σ : ℝ), a ∈ V → b ∈ V → c ∈ V → d ∈ V → e ∈ V →
+    IsStrictSide V a b u → IsStrictSide V b c u → IsStrictSide V c d u → IsStrictSide V d e u → IsStrictSide V e a u →
+    HasSlidingSides a b c d e u σ → FreeAt V u ∧ IsLocallyRupert V
+
+/-- **A view next to a given view, with five sides.** Tilt the view `u` a little toward `w`, and suppose that the shadow is
+then the pentagon `abcde`, with all other vertices strictly inside. At `u` itself some vertices may be on the sides. If the
+strict inequalities `HasSlidingSides` hold at `u`, then the solid is locally Rupert. -/
+def SlidingSidesNextToAViewIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (a b c d e u w : ℝ³) (σ : ℝ), a ∈ V → b ∈ V → c ∈ V → d ∈ V → e ∈ V →
+    (∀ s ∈ [(a, b), (b, c), (c, d), (d, e), (e, a)], ∀ v ∈ V, v ≠ s.1 → v ≠ s.2 →
+      0 < det3 (s.2 - s.1) (v - s.1) u ∨ det3 (s.2 - s.1) (v - s.1) u = 0 ∧ 0 < det3 (s.2 - s.1) (v - s.1) w) →
+    HasSlidingSides a b c d e u σ → IsLocallyRupert V
+
+/-- **A shadow with five sides, and vertices over a sliding side.** As `FiveSidedShadowWithSlidingSidesIsFree`, but now
+other vertices may project into the side `ab`, if all of them are above the edge `ab`, or all of them are below it. (This is
+the sign of `τ`.) Then the solid is locally Rupert.
+
+Why: Tilt the view about the line `ab`, so that these vertices move to the inside. -/
+def SlidingSideWithVerticesOverItIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (a b c d e u : ℝ³) (σ τ : ℝ), a ∈ V → b ∈ V → c ∈ V → d ∈ V → e ∈ V →
+    (∀ v ∈ V, v ≠ a → v ≠ b →
+      0 < det3 (b - a) (v - a) u ∨ ∃ t : ℝ, 0 < τ * t ∧ v + t • u ∈ openSegment ℝ a b) →
+    IsStrictSide V b c u → IsStrictSide V c d u → IsStrictSide V d e u → IsStrictSide V e a u →
+    HasSlidingSides a b c d e u σ → IsLocallyRupert V
+
+end SlidingSides
+
 section SevenVertexTypes
 
 /-! There are five types of solids with seven vertices and only triangular faces. Two of them are
