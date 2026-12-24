@@ -52,6 +52,8 @@ public import MinimalityExtra.SidePlanes
 public import MinimalityExtra.TwistedSeptopert
 public import MinimalityExtra.SolidTypes
 public import MinimalityExtra.VertexSplitting
+public import MinimalityExtra.ConstantWidth
+public import MinimalityExtra.RobustMargin
 public import MinimalityExtra.PlaneView
 public import MinimalityExtra.EdgeQuadShadow
 public import MinimalityExtra.Hinge
@@ -573,6 +575,37 @@ info: 'MinimalityExtra.rigidNopertGivesAllLargerNumbers' depends on axioms: [pro
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.rigidNopertGivesAllLargerNumbers
+
+/--
+info: 'MinimalityExtra.constantWidthIsNotRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.constantWidthIsNotRupert
+/--
+info: 'MinimalityExtra.constantWidthShadowsFitOnlyIfEqual' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.constantWidthShadowsFitOnlyIfEqual
+/--
+info: 'MinimalityExtra.marginOfNearbySolid' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.marginOfNearbySolid
+/--
+info: 'MinimalityExtra.inscribedPolytopesHaveMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.inscribedPolytopesHaveMargin
+/--
+info: 'MinimalityExtra.marginImpliesRigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.marginImpliesRigid
+/--
+info: 'MinimalityExtra.robustNopertsFromMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.robustNopertsFromMargin
 /--
 info: 'MinimalityExtra.centralRigidNopertIsRobust' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/

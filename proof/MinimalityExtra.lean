@@ -2060,6 +2060,92 @@ def RigidNopertWithAxisIsNotIsolated : Prop :=
     ∀ ε : ℝ, 0 < ε → ∃ w : Fin n → ℝ³, (∀ i, ‖w i - v i‖ < ε) ∧ ¬ IsRupert (Finset.univ.image w) ∧
       ¬ ∃ (r : ℝ) (f : ℝ³ →ᵃⁱ[ℝ] ℝ³), Set.range w = (fun x => r • f x) '' Set.range v
 
+section ConstantWidth
+
+/-- **A body of constant width is not Rupert.** Let `K` be a nonempty compact set whose width is the same
+in every direction (the width in the direction `u` is the length of the projection of `K` to a line along
+`u`). Then no shadow of `K`, turned and shifted in any way, lies in the interior of a shadow of `K`. The
+ball is an example, and there are many others. The condition on the shadows is the one of `IsRupert`, which
+has the convex hull of a finite set in place of `K`. `K` need not be convex.
+
+For convex bodies this is implied by Theorem 2 of I. F. D. de Oliveira, T. Khovanova and Y. Shpilman,
+"Lonely Solids", arXiv:2606.26135 (2026). -/
+def ConstantWidthIsNotRupert : Prop :=
+  ∀ (K : Set ℝ³) (d : ℝ), K.Nonempty → IsCompact K →
+    (∀ u : ℝ³, ‖u‖ = 1 → Metric.diam ((fun p => ⟪u, p⟫) '' K) = d) →
+    ∀ Ri ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ, ∀ o : EuclideanSpace ℝ (Fin 2),
+    ∀ Ro ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,
+      ¬ ({ o + proj_xy (Ri.toEuclideanLin p) | p ∈ K } ⊆
+        interior { proj_xy (Ro.toEuclideanLin p) | p ∈ K })
+
+/-- **Shadows of a convex body of constant width fit only if they are equal.** If a shifted shadow of `K`
+lies in a shadow of `K`, where the outlines may touch, then the two sets are equal. So the two shadows are
+translates of each other. -/
+def ConstantWidthShadowsFitOnlyIfEqual : Prop :=
+  ∀ (K : Set ℝ³) (d : ℝ), IsCompact K → Convex ℝ K →
+    (∀ u : ℝ³, ‖u‖ = 1 → Metric.diam ((fun p => ⟪u, p⟫) '' K) = d) →
+    ∀ Ri ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ, ∀ o : EuclideanSpace ℝ (Fin 2),
+    ∀ Ro ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,
+      { o + proj_xy (Ri.toEuclideanLin p) | p ∈ K } ⊆ { proj_xy (Ro.toEuclideanLin p) | p ∈ K } →
+      { o + proj_xy (Ri.toEuclideanLin p) | p ∈ K } = { proj_xy (Ro.toEuclideanLin p) | p ∈ K }
+
+end ConstantWidth
+
+section Margin
+
+/-- The solid `K` has the *margin* `c`: For any two rotations `Ri`, `Ro` and any shift `o` there is a
+direction `m` in the screen in which the inner shadow (turned by `Ri`, shifted by `o`) reaches farther than
+the outer shadow (turned by `Ro`), by at least `c` times the distance of the two rotations. This distance is
+the largest `‖Ri x - Ro x‖` over the unit vectors `x`. The point `p` is one that reaches farthest. For
+`c = 0` this says that no shadow is smaller than another in all directions. A margin `c > 0` is a uniform
+way of not being Rupert. For a polytope it is enough to look at the vertices. -/
+def HasMargin (K : Set ℝ³) (c : ℝ) : Prop :=
+  ∀ Ri ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ, ∀ Ro ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,
+  ∀ o : EuclideanSpace ℝ (Fin 2), ∃ m : EuclideanSpace ℝ (Fin 2), ‖m‖ = 1 ∧
+    ∃ p ∈ K, ∀ q ∈ K, ∀ x : ℝ³, ‖x‖ = 1 →
+      c * ‖Ri.toEuclideanLin x - Ro.toEuclideanLin x‖ ≤
+        ⟪m, o + proj_xy (Ri.toEuclideanLin p) - proj_xy (Ro.toEuclideanLin q)⟫
+
+/-- **The margin of a nearby solid.** Suppose that in every direction `u` the sets `K` and `P` have farthest
+points `x` and `y` with distance at most `δ`. If `K` has the margin `c ≥ δ`, then `P` has the margin
+`c - δ`. It is not enough that `K` and `P` are close as sets: `x` and `y` have to be close for the same
+`u`. -/
+def MarginOfNearbySolid : Prop :=
+  ∀ (K P : Set ℝ³) (c δ : ℝ), HasMargin K c → δ ≤ c →
+    (∀ u : ℝ³, u ≠ 0 → ∃ x ∈ K, ∃ y ∈ P, (∀ q ∈ K, ⟪u, q⟫ ≤ ⟪u, x⟫) ∧ (∀ q ∈ P, ⟪u, q⟫ ≤ ⟪u, y⟫) ∧
+      ‖x - y‖ ≤ δ) →
+    HasMargin P (c - δ)
+
+/-- **Inscribed polytopes keep the margin.** Let `K` be a strictly convex body with the margin `c`. For
+every `c' < c`, `c' ≥ 0`, and every large number `n` there are `n` points on the boundary of `K`, all of
+them vertices of their convex hull, with the margin `c'`. -/
+def InscribedPolytopesHaveMargin : Prop :=
+  ∀ (K : Set ℝ³) (c c' : ℝ), IsCompact K → StrictConvex ℝ K → HasMargin K c → 0 ≤ c' → c' < c →
+    ∃ N : ℕ, ∀ n ≥ N, ∃ v : Fin n → ℝ³, (∀ i, v i ∈ frontier K) ∧
+      (∀ i, v i ∉ convexHull ℝ (v '' {j | j ≠ i})) ∧ HasMargin (Set.range v) c'
+
+/-- **A margin gives the hypotheses of `RigidNopertIsRobust`.** If finitely many points have a margin
+`c > 0`, then they are rigid to first order at every view, and a shadow fits into a shadow, even with
+contact, only if the two copies have the same orientation. -/
+def MarginImpliesRigid : Prop :=
+  ∀ (n : ℕ) (v : Fin n → ℝ³) (c : ℝ), 0 < c → HasMargin (Set.range v) c →
+    RigidToFirstOrder v ∧
+    ∀ Ri ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ, ∀ Ro ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,
+      ∀ o, ShadowFits v Ri o Ro → Ri = Ro
+
+/-- **Robust Noperts from a body with a margin.** Suppose that some strictly convex body `K` has a margin
+`c > 0`. Then for every large number `n` there is a robust Nopert with `n` vertices: a solid, inscribed in
+`K`, that stays a Nopert under all small moves of its vertices. The existence of such a body `K` is a
+hypothesis here. -/
+def RobustNopertsFromMargin : Prop :=
+  ∀ (K : Set ℝ³) (c : ℝ), IsCompact K → StrictConvex ℝ K → 0 < c → HasMargin K c →
+    ∃ N : ℕ, ∀ n ≥ N, ∃ v : Fin n → ℝ³, (∀ i, v i ∈ frontier K) ∧
+      (∀ i, v i ∉ convexHull ℝ (v '' {j | j ≠ i})) ∧
+      (interior (convexHull ℝ (Set.range v))).Nonempty ∧
+      ∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin n → ℝ³, (∀ i, ‖w i - v i‖ < ε) → ¬ IsRupert (Finset.univ.image w)
+
+end Margin
+
 /-- **The Septopert is a limit of Rupert shapes.** The points are the vertices of the Septopert with
 integer coordinates. The symmetry is the cyclic permutation of the coordinates. -/
 def SeptopertIsLimitOfRupert : Prop :=
