@@ -45,6 +45,7 @@ public import MinimalityExtra.EdgeShadow
 public import MinimalityExtra.EdgeShadowLevel
 public import MinimalityExtra.EdgeShadowTwoEdges
 public import MinimalityExtra.EdgeShadowOneOver
+public import MinimalityExtra.CombinatorialCube
 public import MinimalityExtra.PlaneView
 public import MinimalityExtra.EdgeQuadShadow
 public import MinimalityExtra.Hinge
@@ -435,6 +436,11 @@ info: 'MinimalityExtra.twoFacesWithAllVerticesButOneIsLocallyRupert' depends on 
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.twoFacesWithAllVerticesButOneIsLocallyRupert
+/--
+info: 'MinimalityExtra.combinatorialCubeIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.combinatorialCubeIsLocallyRupert
 /--
 info: 'MinimalityExtra.planeViewIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/

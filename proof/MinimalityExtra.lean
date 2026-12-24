@@ -2647,6 +2647,41 @@ def SymmetricTricappedTetrahedronIsLocallyRupert : Prop :=
   ∀ (V : Finset ℝ³) (g : ℝ³ →ᵃⁱ[ℝ] ℝ³), IsTricappedTetrahedron V → (∀ v ∈ V, g v ∈ V) →
     (∃ v ∈ V, g v ≠ v) → IsLocallyRupert V
 
+section CombinatorialCube
+
+/-! ## Solids of the type of the cube -/
+
+/-- Eight points `v i j k` and six affine functions `a i`, `b j`, `c k` form a *combinatorial cube*: Each function
+is zero on the four points with its index and negative on the other four. So the solid has the vertices, edges and
+faces of a cube, and `a 0`, `a 1` belong to opposite faces, as do `b 0`, `b 1` and `c 0`, `c 1`. -/
+def IsCombinatorialCube (v : Fin 2 → Fin 2 → Fin 2 → ℝ³) (a b c : Fin 2 → ℝ³ →ᵃ[ℝ] ℝ) : Prop :=
+  ∀ i j k s, (i = s → a s (v i j k) = 0) ∧ (i ≠ s → a s (v i j k) < 0) ∧
+    (j = s → b s (v i j k) = 0) ∧ (j ≠ s → b s (v i j k) < 0) ∧
+    (k = s → c s (v i j k) = 0) ∧ (k ≠ s → c s (v i j k) < 0)
+
+/-- **A cube in general position is locally Rupert.** The solid has the combinatorial type of the cube. The
+position is general in two respects. The planes of two opposite faces and of any third face meet in one point (for
+three faces at a vertex this is always so). And no two edges are perpendicular, unless they belong to the same one
+of the three families of four edges (for these nothing is assumed).
+
+Why: Either some view shows exactly one face, which then is the whole shadow, or the planes of the faces lie as in
+a slightly perturbed cube, up to a mirror image. Then take three edges that form a path and have different
+directions. Close to one of these three directions there is a view with one hill. -/
+def CombinatorialCubeIsLocallyRupert : Prop :=
+  ∀ (v : Fin 2 → Fin 2 → Fin 2 → ℝ³) (a b c : Fin 2 → ℝ³ →ᵃ[ℝ] ℝ), IsCombinatorialCube v a b c →
+    (∀ s, LinearIndependent ℝ ![(a 0).linear, (a 1).linear, (b s).linear]) →
+    (∀ s, LinearIndependent ℝ ![(a 0).linear, (a 1).linear, (c s).linear]) →
+    (∀ s, LinearIndependent ℝ ![(b 0).linear, (b 1).linear, (a s).linear]) →
+    (∀ s, LinearIndependent ℝ ![(b 0).linear, (b 1).linear, (c s).linear]) →
+    (∀ s, LinearIndependent ℝ ![(c 0).linear, (c 1).linear, (a s).linear]) →
+    (∀ s, LinearIndependent ℝ ![(c 0).linear, (c 1).linear, (b s).linear]) →
+    (∀ j k i' k', ⟪v 1 j k - v 0 j k, v i' 1 k' - v i' 0 k'⟫ ≠ 0) →
+    (∀ j k i' j', ⟪v 1 j k - v 0 j k, v i' j' 1 - v i' j' 0⟫ ≠ 0) →
+    (∀ i k i' j', ⟪v i 1 k - v i 0 k, v i' j' 1 - v i' j' 0⟫ ≠ 0) →
+    IsLocallyRupert (univ.image fun e : Fin 2 × Fin 2 × Fin 2 => v e.1 e.2.1 e.2.2)
+
+end CombinatorialCube
+
 section Stieltjes
 
 /-- **Stieltjes decomposition of symmetric positive definite matrices with nonpositive off-diagonals.**
