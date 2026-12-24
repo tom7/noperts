@@ -47,19 +47,13 @@ theorem toR_vtx (i : Fin 7) : toR (vtx i) = m7 i := by
 /-- **The Septopert is rigid to first order at every view, with the rows of its sides**, except at the normals of its three mirrors and the views
 `q j - t (q i)`, `0 ≤ t ≤ 4 / 11`, for the directions `q i` of its edges at the apex. -/
 theorem hrig_m7 (u : ℝ³) (h0 : u ≠ 0) (h : ¬ Degenerate (4 / 11) edgesM7 u) : RigidWithSides (11 / 14) (2 / 7) edgesM7 u := by
-  have hr := (good h0).resolve_right (by exact_mod_cast h)
-  refine rigidWithSides_m7 fun ω τ hω => (hr ω τ hω).imp ?_ ?_
-  · rintro ⟨m, hm, H⟩
-    simp only [toR_vtx] at H
-    exact ⟨m, hm, H⟩
-  · rintro ⟨s, hs, hm, H⟩
-    rw [toR_vtx] at H
-    simp only [inner_toR] at hm H
-    simp only [sides, List.mem_cons, List.not_mem_nil, or_false] at hs
-    rcases hs with rfl | rfl | rfl
-    · refine ⟨0, ?_, ?_⟩ <;> simp [ip, low, Fin.sum_univ_three] at hm H ⊢ <;> linarith
-    · refine ⟨1, ?_, ?_⟩ <;> simp [ip, low, Fin.sum_univ_three] at hm H ⊢ <;> linarith
-    · refine ⟨2, ?_, ?_⟩ <;> simp [ip, low, Fin.sum_univ_three] at hm H ⊢ <;> linarith
+  have e : (fun i => toR (vtx i)) = m7 := funext toR_vtx
+  refine (e ▸ base_m7).rigidWithSides_of_rigid (fun s hs => ?_) ((good h0).resolve_right (by exact_mod_cast h))
+  simp only [sides, List.mem_cons, List.not_mem_nil, or_false] at hs
+  rcases hs with rfl | rfl | rfl
+  exacts [⟨0, by ext j; fin_cases j <;> norm_num [toR, sideNormal, edgesM7, Fin.sum_univ_three], rfl⟩,
+    ⟨1, by ext j; fin_cases j <;> norm_num [toR, sideNormal, edgesM7, Fin.sum_univ_three], rfl⟩,
+    ⟨2, by ext j; fin_cases j <;> norm_num [toR, sideNormal, edgesM7, Fin.sum_univ_three], rfl⟩]
 
 /-- `nopertsNearSeptopert_of` without the hypothesis of rigidity: only the contact fits of the Septopert are left. -/
 theorem nopertsNearSeptopert_of_fits

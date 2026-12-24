@@ -116,6 +116,7 @@ public import MinimalityExtra.RobustNopertsFrom14
 public import MinimalityExtra.QuadrilateralShadow
 public import MinimalityExtra.LevelSide
 public import MinimalityExtra.TricappedNoperts
+public import MinimalityExtra.M12Fits
 public import MinimalityExtra.NearSeptopertClassicOfTables
 public import MinimalityExtra.MinkowskiSum
 public import MinimalityExtra.OddMove
@@ -1409,3 +1410,18 @@ theorem MinimalityExtra.triakisTetrahedronIsLocallyRupertIff : MinimalityExtra.T
 /-- info: 'MinimalityExtra.triakisTetrahedronIsLocallyRupertIff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MinimalityExtra.triakisTetrahedronIsLocallyRupertIff
+
+-- The Noperts near the SeptopertM12, given its three tables (`checkSeptopertM12Far`, `checkSeptopertM12ArcFit`, `checkSeptopertM12CapFit`). The second
+-- theorem is the direction that needs no tables. The last one is the general theorem, for any solid of this kind.
+/-- info: 'MinimalityExtra.nopertsNearSeptopertM12_of_tables' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.nopertsNearSeptopertM12_of_tables
+/-- info: 'MinimalityExtra.nopertsNearSeptopertM12Satisfy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.nopertsNearSeptopertM12Satisfy
+/-- info: 'MinimalityExtra.passagesNearSeptopertM12AreLocal_of_tables' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.passagesNearSeptopertM12AreLocal_of_tables
+/-- info: 'M12Rigid.hrig_m12' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms M12Rigid.hrig_m12
+/-- info: 'MinimalityExtra.M12Near.near_or_cap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.M12Near.near_or_cap
+/-- info: 'ThreefoldNear.Base.exists_radius_walls' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms ThreefoldNear.Base.exists_radius_walls

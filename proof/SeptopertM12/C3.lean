@@ -1,40 +1,16 @@
 module
 
-public import Basic
+public import SeptopertM18.C3
 
 @[expose] public section
 
 /-!
 # The C3 rotations about (1,1,1)
 
-The cyclic coordinate permutations, as exact matrices. They live in their own
-file (importing only `Noperts.Basic`) so that the model layer
-(`SeptopertM12.SolidModel`) can use them without importing the
-mirror-tie and cell layers (`Group`, `Cell`), which import the certificate
-pipeline.
+The SeptopertM12 and the SeptopertM18 have the same symmetries, the permutations of the coordinates. So the definitions and theorems of
+`SeptopertM18.C3` are used here too, under their names in the namespace `SeptopertM12`.
 -/
 
 namespace SeptopertM12
-
-open scoped Matrix
-
-/-- (x,y,z) ↦ (y,z,x), k times. -/
-def c3Mat : Fin 3 → Matrix (Fin 3) (Fin 3) ℝ
-  | 0 => 1
-  | 1 => !![0, 1, 0; 0, 0, 1; 1, 0, 0]
-  | 2 => !![0, 0, 1; 1, 0, 0; 0, 1, 0]
-
-theorem c3Mat_mem (k : Fin 3) : c3Mat k ∈ SO3 := by
-  rw [Matrix.mem_specialOrthogonalGroup_iff, Matrix.mem_orthogonalGroup_iff]
-  refine ⟨?_, ?_⟩
-  · fin_cases k <;> ext i j <;> fin_cases i <;> fin_cases j <;>
-      simp [c3Mat, Matrix.mul_apply, Fin.sum_univ_three, Matrix.one_apply]
-  · fin_cases k <;> simp [c3Mat, Matrix.det_fin_three]
-
-noncomputable def c3SO3 (k : Fin 3) : SO3 := ⟨c3Mat k, c3Mat_mem k⟩
-
-theorem c3_mul_c3 (k k' : Fin 3) : c3Mat k * c3Mat k' = c3Mat (k + k') := by
-  fin_cases k <;> fin_cases k' <;> simp only <;> ext a b <;>
-    fin_cases a <;> fin_cases b <;> simp [c3Mat, Matrix.mul_apply, Fin.sum_univ_three, Matrix.one_apply]
-
+export SeptopertM18 (c3Mat c3Mat_mem c3SO3 c3_mul_c3)
 end SeptopertM12

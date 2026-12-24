@@ -20,6 +20,17 @@ checkers `checkSeptopertM12*` / `checkSeptopert{Arc,Axis,PCap}` take any one
 certificate file. Its output goes to
 `../../work/` (`--work DIR` moves it).
 
+## Fits with contact
+
+`rebuild-fit.sh [WORK] [THREADS]` makes the three tables which show that the
+SeptopertM12 fits into itself, even with contact, only trivially or nearly so:
+the far packs, the strict arc certificate and the strict mirror certificate. It
+then runs `checkSeptopertM12Far`, `checkSeptopertM12ArcFit` and
+`checkSeptopertM12CapFit` (`../../proof`) on them. The stages are in
+`../common/rebuild-fit.sh`; the balls of the far search are in `far-balls.txt`.
+Its output goes to `../../work/fit-septopert-m12/`. The certificates are made
+with the programs of [`../septopert/`](../septopert/).
+
 Build with `make` (after `../../get-cc-lib.sh`; see `../../BUILDING.md`):
 `make` builds the unit tests, `make test` runs them, `make all` builds every
 tool and test.

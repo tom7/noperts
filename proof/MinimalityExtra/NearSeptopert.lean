@@ -7,6 +7,7 @@ public import MinimalityExtra.ThreefoldAcute
 public import MinimalityExtra.TriangularShadow
 public import MinimalityExtra.SeptopertMirror
 public import MinimalityExtra.SideRow
+public import MinimalityExtra.RigidCover
 public import MinimalityExtra.ThreefoldShapeNear
 
 /-!
@@ -16,7 +17,9 @@ A solid near the Septopert without its symmetry is Rupert (`septopertIsLocallyUn
 (`Base.eventually_shape`), where `x - z` is the ratio of the sides of the triangles `w 3`, `w 4`, `w 5` and `w 0`, `w 1`, `w 2`. If the angles at the
 apex are acute, it is locally Rupert (`isLocallyRupert_cap`). If `x - z < 1 / 2`, its shadow along the axis is a triangle, and it is locally Rupert
 at any angle (`isLocallyRupert_cap_small`). Otherwise it is not Rupert (`no_pass_near_sides`). The last step has two hypotheses about the
-Septopert, `hfit` and `hrig`, and so has the theorem `nopertsNearSeptopert_of`.
+Septopert, `hfit` and `hrig`, and so has the theorem `nopertsNearSeptopert_of`. The argument is the same for every solid of this kind with right angles
+at the apex and `x - z ≥ 1 / 2`, so it is stated for such a solid (`Base.exists_radius_walls`). The SeptopertM12 is another one
+(`NearSeptopertM12.lean`).
 -/
 
 @[expose] public section
@@ -130,6 +133,147 @@ theorem isLocallyRupert_cap_small {a : ℝ³} {s x z g : ℝ} {p : Fin 3 → ℝ
       change a + s • (x • p 0 + x • p 1 + z • p 2) + _ • (p 0 + p 1 + p 2) = _ • (a + s • p 0) + _ • (a + s • p 1) + _ • (a + s • p 2)
       module
 
+/-! ## The solids near a given one with right angles at the apex
+
+In this section `v` is any solid with right angles at the apex and `x₀ - z₀ ≥ 1 / 2` (`Base`). The Septopert and the SeptopertM12 are examples, both
+with `x₀ - z₀ = 1 / 2`. -/
+
+section Walls
+
+variable {v : Fin 7 → ℝ³} {D : Fin 7 → Fin 7 → ℕ} {x₀ z₀ g₀ L : ℝ} {q : Fin 3 → ℝ³}
+
+/-- `RigidWithSides` for `cap x₀ z₀ q`, from the same statement for the points `v i` themselves. -/
+theorem Base.rigidWithSides (H : Base v D x₀ z₀ g₀ L q) {u : ℝ³} (h : ∀ ω τ : ℝ³, ω ≠ 0 →
+    (∃ m : ℝ³, ⟪m, u⟫ = 0 ∧ ∀ i, (∀ j, ⟪m, v j⟫ ≤ ⟪m, v i⟫) → 0 < ⟪m, MinimalityExtra.cross ω (v i) + τ⟫) ∨
+    ∃ k, ⟪sideNormal q k, u⟫ = 0 ∧ 0 < ⟪sideNormal q k, MinimalityExtra.cross ω (v (low k)) + τ⟫) : RigidWithSides x₀ z₀ q u := by
+  intro ω τ hω
+  have hL : 0 < L := by linarith [H.one_le]
+  have hv : ∀ y : ℝ³, MinimalityExtra.cross ω (v 6 + L • y) + (L • τ - MinimalityExtra.cross ω (v 6)) = L • (MinimalityExtra.cross ω y + τ) := by
+    intro y; ext j; fin_cases j <;> simp [MinimalityExtra.cross] <;> ring
+  have hlo : ∀ k, v (low k) = v 6 + L • sideVertex x₀ z₀ q k := by
+    intro k
+    have e : cap x₀ z₀ q (![4, 5, 6] k) = sideVertex x₀ z₀ q k := by
+      fin_cases k <;> simp [cap, capSolid, sideVertex, Fin.sum_univ_three] <;> module
+    rw [← e, ← H.eq]
+    fin_cases k <;> rfl
+  rcases h ω (L • τ - MinimalityExtra.cross ω (v 6)) hω with ⟨m, hm, K⟩ | ⟨k, hk, hk'⟩
+  · refine Or.inl ⟨m, hm, fun i hi => ?_⟩
+    have h1 := K (![6, 0, 1, 2, 3, 4, 5] i) fun j => by
+      obtain ⟨l, rfl⟩ := Base.idx_surj j
+      rw [H.eq, H.eq, inner_add_right, inner_add_right, real_inner_smul_right, real_inner_smul_right]
+      linarith [mul_le_mul_of_nonneg_left (hi l) hL.le]
+    rw [H.eq, hv, real_inner_smul_right] at h1
+    exact pos_of_mul_pos_right h1 hL.le
+  · rw [hlo, hv, real_inner_smul_right] at hk'
+    exact Or.inr ⟨k, hk, pos_of_mul_pos_right hk' hL.le⟩
+
+/-- `Base.rigidWithSides` for a solid with integer coordinates and side rows that were checked by `RigidCells`. -/
+theorem Base.rigidWithSides_of_rigid {vtx : Fin 7 → MinimalityExtra.NearCover.V3} {sd : List (MinimalityExtra.NearCover.V3 × Fin 7)}
+    (H : Base (fun i => RigidCells.toR (vtx i)) D x₀ z₀ g₀ L q) (hs : ∀ s ∈ sd, ∃ k, RigidCells.toR s.1 = sideNormal q k ∧ s.2 = low k) {u : ℝ³}
+    (h : RigidCells.Rigid vtx sd u) : RigidWithSides x₀ z₀ q u := by
+  refine H.rigidWithSides fun ω τ hω => (h ω τ hω).imp (fun h => h) ?_
+  rintro ⟨s, hs', h1, h2⟩
+  obtain ⟨k, e1, e2⟩ := hs s hs'
+  exact ⟨k, by rwa [← e1], by rwa [← e1, ← e2]⟩
+
+/-- The conditions of `NopertsNearSeptopert` on the angles and on the triangles. -/
+def AnglesAndTriangles (w : Fin 7 → ℝ³) : Prop :=
+  (Real.pi / 2 ≤ ∠ (w 0) (w 6) (w 1) ∧ Real.pi / 2 ≤ ∠ (w 1) (w 6) (w 2) ∧ Real.pi / 2 ≤ ∠ (w 2) (w 6) (w 0)) ∧
+      dist (w 0) (w 1) ≤ 2 * dist (w 3) (w 4)
+
+/-- The symmetric solids near `v`, with the two conditions in terms of the parameters. -/
+theorem Base.eventually_shape_walls (H : Base v D x₀ z₀ 0 L q) (hxz₀ : 1 / 2 ≤ x₀ - z₀) {ε : ℝ} (hε : 0 < ε) : ∀ᶠ w in 𝓝 v, Symm w → ∃ (x z g s : ℝ) (p : Fin 3 → ℝ³),
+    |x - x₀| < min ε (1 / 100) ∧ |z - z₀| < min ε (1 / 100) ∧ |g| < min ε (1 / 100) ∧ 0 < s ∧ Sym g p ∧
+      (∀ i, ‖p i - q i‖ < min ε (1 / 100)) ∧ (Finset.univ.image w = Finset.univ.image fun i => w 6 + s • cap x z p i) ∧
+      (AnglesAndTriangles w ↔ g ≤ 0 ∧ 1 / 2 ≤ x - z) := by
+  filter_upwards [H.eventually_shape (lt_min hε (by norm_num : (0 : ℝ) < 1 / 100))] with w h1 hs
+  obtain ⟨x, z, g, s, p, ex, ez, eg, hs0, hp, ep, hw, -⟩ := h1 hs
+  rw [sub_zero] at eg
+  refine ⟨x, z, g, s, p, ex, ez, eg, hs0, hp, ep, image_reindex hw, ?_⟩
+  have hx := abs_lt.1 (ex.trans_le (min_le_right _ _))
+  have hz := abs_lt.1 (ez.trans_le (min_le_right _ _))
+  have hg := abs_lt.1 (eg.trans_le (min_le_right _ _))
+  have E := hp.edges
+  have e0 : w 0 - w 6 = s • p 0 := by rw [sub_eq_iff_eq_add']; exact hw 1
+  have e1 : w 1 - w 6 = s • p 1 := by rw [sub_eq_iff_eq_add']; exact hw 2
+  have e2 : w 2 - w 6 = s • p 2 := by rw [sub_eq_iff_eq_add']; exact hw 3
+  have h20 : ⟪p 2, p 0⟫ = g := by rw [real_inner_comm]; exact E.h02
+  have hss : 0 < s * s := mul_pos hs0 hs0
+  have a1 : s * (s * g) ≤ 0 ↔ g ≤ 0 := by
+    rw [← mul_assoc]; exact ⟨fun h => by by_contra! h'; exact absurd h (not_le.2 (mul_pos hss h')), fun h => mul_nonpos_of_nonneg_of_nonpos hss.le h⟩
+  have d01 : w 0 - w 1 = s • (p 0 - p 1) := by rw [smul_sub, ← e0, ← e1]; abel
+  have d34 : w 3 - w 4 = (s * (x - z)) • (p 1 - p 0) := by
+    have f3 : w 3 = w 6 + s • (z • p 0 + x • p 1 + x • p 2) := hw 4
+    have f4 : w 4 = w 6 + s • (x • p 0 + z • p 1 + x • p 2) := hw 5
+    rw [f3, f4]; module
+  have hd : 0 < ‖p 0 - p 1‖ := by
+    rw [norm_pos_iff, ← inner_self_ne_zero (𝕜 := ℝ), inner_sub_left, inner_sub_right, inner_sub_right, E.h0, E.h1, E.h01, real_inner_comm, E.h01]
+    linarith
+  have a2 : dist (w 0) (w 1) ≤ 2 * dist (w 3) (w 4) ↔ 1 / 2 ≤ x - z := by
+    rw [dist_eq_norm, dist_eq_norm, d01, d34, norm_smul, norm_smul, norm_sub_rev (p 1), Real.norm_eq_abs, Real.norm_eq_abs, abs_of_pos hs0,
+      abs_of_pos (mul_pos hs0 (by linarith))]
+    have hsd := mul_pos hs0 hd
+    constructor
+    · intro h; by_contra! h'; nlinarith
+    · intro h; nlinarith
+  rw [AnglesAndTriangles, angle_iff, angle_iff, angle_iff, e0, e1, e2, a2]
+  simp only [real_inner_smul_left, real_inner_smul_right, E.h01, E.h12, h20, a1, and_self]
+
+/-- Near `v`, a solid that is not Rupert is symmetric and satisfies the two conditions, if this holds for the symmetry (`hU`). -/
+theorem Base.eventually_only_if (H : Base v D x₀ z₀ 0 L q) (hx1 : x₀ ≤ 9 / 10) (hz : 1 / 10 ≤ z₀) (hxz₀ : 1 / 2 ≤ x₀ - z₀)
+    (hU : ∃ δ : ℝ, 0 < δ ∧ ∀ w : Fin 7 → ℝ³, (∀ i, ‖w i - v i‖ < δ) → IsRupert (Finset.univ.image w) ∨ Symm w) :
+    ∀ᶠ w in 𝓝 v, ¬ IsRupert (Finset.univ.image w) → Symm w ∧ AnglesAndTriangles w := by
+  obtain ⟨δ, hδ, U⟩ := hU
+  have hU : ∀ᶠ w in 𝓝 v, IsRupert (Finset.univ.image w) ∨ Symm w := by
+    refine Metric.eventually_nhds_iff.2 ⟨δ, hδ, fun w hw => U w fun i => ?_⟩
+    have h1 := (dist_pi_lt_iff hδ).1 hw i
+    rwa [dist_eq_norm] at h1
+  filter_upwards [H.eventually_shape_walls hxz₀ one_pos, hU] with w h1 h3 hn
+  have hs := h3.resolve_left hn
+  obtain ⟨x, z, g, s, p, ex, ez, eg, hs0, hp, -, hw, hiff⟩ := h1 hs
+  have hx := abs_lt.1 (ex.trans_le (min_le_right _ _))
+  have hz := abs_lt.1 (ez.trans_le (min_le_right _ _))
+  have hg := abs_lt.1 (eg.trans_le (min_le_right _ _))
+  rw [hw] at hn
+  refine ⟨hs, hiff.2 ⟨?_, ?_⟩⟩
+  · by_contra! hg0
+    exact hn (isLocallyRupert_cap hs0 hp hg0 (by linarith) (by linarith) (by linarith) (by linarith) (by linarith)).isRupert
+  · by_contra! hxz
+    exact hn (isLocallyRupert_cap_small hs0 hp (by linarith) (by linarith) (by linarith) hxz).isRupert
+
+/-- Near `v`, a symmetric solid that satisfies the two conditions is not Rupert. -/
+theorem Base.eventually_if (H : Base v D x₀ z₀ 0 L q) (hx1 : x₀ < 1) (hz : 0 < z₀) (hzx : z₀ < x₀ ^ 2) (hxz₀ : 1 / 2 ≤ x₀ - z₀)
+    (hk : x₀ * (1 - x₀) < z₀ * (x₀ + z₀)) (hS : z₀ ^ 3 < (x₀ ^ 2 + z₀ ^ 2) * (1 - x₀))
+    (hfit : ∀ Ri ∈ SO3, ∀ Ro ∈ SO3, ∀ o : ℝ², (∀ i, o + sh Ri (cap x₀ z₀ q i) ∈ convexHull ℝ (Set.range fun j => sh Ro (cap x₀ z₀ q j))) →
+      ∃ π : Equiv.Perm (Fin 3), ∀ i, sh Ri (q i) = sh Ro (q (π i)))
+    (hrig : ∀ u, u ≠ 0 → ¬ Degenerate (z₀ / x₀) q u → RigidWithSides x₀ z₀ q u) :
+    ∀ᶠ w in 𝓝 v, Symm w ∧ AnglesAndTriangles w → ¬ IsRupert (Finset.univ.image w) := by
+  obtain ⟨ε, hε, N⟩ := no_pass_near_sides hx1 hz hzx hxz₀ hk hS H.sym hfit hrig
+  filter_upwards [H.eventually_shape_walls hxz₀ hε] with w h1
+  rintro ⟨hs, hc⟩ hR
+  obtain ⟨x, z, g, s, p, ex, ez, eg, hs0, hp, ep, hw, hiff⟩ := h1 hs
+  obtain ⟨hg0, hxz⟩ := hiff.1 hc
+  rw [hw] at hR
+  obtain ⟨Ri, hRi, Ro, hRo, o, hP⟩ := exists_pass_of_isRupert hR
+  exact N x z g p hxz (ex.trans_le (min_le_left _ _)) (ez.trans_le (min_le_left _ _)) (eg.trans_le (min_le_left _ _)) hg0 hp
+    (fun i => (ep i).trans_le (min_le_left _ _)) Ri hRi Ro hRo _ (Pass.unscale hs0 hP)
+
+/-- **The solids near `v` that are not Rupert** are those with the symmetry of a triangular pyramid that satisfy the two conditions. The hypotheses
+are facts about the single solid `v`: near it only symmetric solids can be Noperts (`hU`), its shadows fit into its closed shadows only in the trivial
+ways (`hfit`), and it is rigid to first order with the rows of the sides at all views except the mirror normals and the six arcs (`hrig`). -/
+theorem Base.exists_radius_walls (H : Base v D x₀ z₀ 0 L q) (hx1 : x₀ ≤ 9 / 10) (hz : 1 / 10 ≤ z₀) (hzx : z₀ < x₀ ^ 2) (hxz₀ : 1 / 2 ≤ x₀ - z₀)
+    (hk : x₀ * (1 - x₀) < z₀ * (x₀ + z₀)) (hS : z₀ ^ 3 < (x₀ ^ 2 + z₀ ^ 2) * (1 - x₀))
+    (hU : ∃ δ : ℝ, 0 < δ ∧ ∀ w : Fin 7 → ℝ³, (∀ i, ‖w i - v i‖ < δ) → IsRupert (Finset.univ.image w) ∨ Symm w)
+    (hfit : ∀ Ri ∈ SO3, ∀ Ro ∈ SO3, ∀ o : ℝ², (∀ i, o + sh Ri (cap x₀ z₀ q i) ∈ convexHull ℝ (Set.range fun j => sh Ro (cap x₀ z₀ q j))) →
+      ∃ π : Equiv.Perm (Fin 3), ∀ i, sh Ri (q i) = sh Ro (q (π i)))
+    (hrig : ∀ u, u ≠ 0 → ¬ Degenerate (z₀ / x₀) q u → RigidWithSides x₀ z₀ q u) :
+    ∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin 7 → ℝ³, (∀ i, ‖w i - v i‖ < ε) →
+      (¬ IsRupert (Finset.univ.image w) ↔ Symm w ∧ AnglesAndTriangles w) :=
+  Base.exists_radius_of_eventually <| ((H.eventually_only_if hx1 hz hxz₀ hU).and
+    (H.eventually_if (by linarith) (by linarith) hzx hxz₀ hk hS hfit hrig)).mono fun _ h => ⟨h.1, h.2⟩
+
+end Walls
+
 /-! ## The Septopert -/
 
 /-- The Septopert. -/
@@ -176,117 +320,6 @@ theorem base_m7 : Base m7 sqdM7 (11 / 14) (2 / 7) 0 14 edgesM7 where
   sym := sym_edgesM7
   eq := m7_eq
 
-/-- `hrig` in integer coordinates: rigidity with the rows of the sides, for the points of the Septopert itself. The direction of the side opposite to the
-vertex `k` is `3 e_k - (1, 1, 1)`, and the vertex at this side is `m7 (low k)`. -/
-theorem rigidWithSides_m7 {u : ℝ³} (h : ∀ ω τ : ℝ³, ω ≠ 0 →
-    (∃ m : ℝ³, ⟪m, u⟫ = 0 ∧ ∀ i, (∀ j, ⟪m, m7 j⟫ ≤ ⟪m, m7 i⟫) → 0 < ⟪m, MinimalityExtra.cross ω (m7 i) + τ⟫) ∨
-    ∃ k, 3 * u k = u 0 + u 1 + u 2 ∧
-      0 < 3 * (MinimalityExtra.cross ω (m7 (low k)) + τ) k - ∑ j, (MinimalityExtra.cross ω (m7 (low k)) + τ) j) :
-    RigidWithSides (11 / 14) (2 / 7) edgesM7 u := by
-  intro ω τ hω
-  have hv : ∀ y : ℝ³, MinimalityExtra.cross ω (m7 6 + (14 : ℝ) • y) + ((14 : ℝ) • τ - MinimalityExtra.cross ω (m7 6)) =
-      (14 : ℝ) • (MinimalityExtra.cross ω y + τ) := by
-    intro y; ext j; fin_cases j <;> simp [MinimalityExtra.cross] <;> ring
-  have hlo : ∀ k, m7 (low k) = m7 6 + (14 : ℝ) • sideVertex (11 / 14) (2 / 7) edgesM7 k := by
-    intro k; ext j; fin_cases k <;> fin_cases j <;> simp [m7, low, sideVertex, edgesM7, Fin.sum_univ_three] <;> norm_num
-  have hno : ∀ k (y : ℝ³), ⟪sideNormal edgesM7 k, y⟫ = 3 * y k - (y 0 + y 1 + y 2) := by
-    intro k y; rw [inner3]; fin_cases k <;> simp [sideNormal, edgesM7, Fin.sum_univ_three] <;> ring
-  rcases h ω ((14 : ℝ) • τ - MinimalityExtra.cross ω (m7 6)) hω with ⟨m, hm, H⟩ | ⟨k, hk, hk'⟩
-  · refine Or.inl ⟨m, hm, fun i hi => ?_⟩
-    have h1 := H (![6, 0, 1, 2, 3, 4, 5] i) fun j => by
-      have hs : ∀ j : Fin 7, ∃ i : Fin 7, ![(6 : Fin 7), 0, 1, 2, 3, 4, 5] i = j := by decide
-      obtain ⟨l, rfl⟩ := hs j
-      rw [m7_eq, m7_eq, inner_add_right, inner_add_right, real_inner_smul_right, real_inner_smul_right]
-      linarith [hi l]
-    rw [m7_eq, hv, real_inner_smul_right] at h1
-    linarith
-  · refine Or.inr ⟨k, by rw [hno]; linarith, ?_⟩
-    rw [hlo, hv, Fin.sum_univ_three] at hk'
-    rw [hno]
-    simp only [PiLp.smul_apply, smul_eq_mul] at hk'
-    linarith
-
-/-- The conditions of `NopertsNearSeptopert` on the angles and on the triangles. -/
-def AnglesAndTriangles (w : Fin 7 → ℝ³) : Prop :=
-  (Real.pi / 2 ≤ ∠ (w 0) (w 6) (w 1) ∧ Real.pi / 2 ≤ ∠ (w 1) (w 6) (w 2) ∧ Real.pi / 2 ≤ ∠ (w 2) (w 6) (w 0)) ∧
-      dist (w 0) (w 1) ≤ 2 * dist (w 3) (w 4)
-
-/-- The symmetric solids near the Septopert, with the two conditions in terms of the parameters. -/
-theorem eventually_shape_m7 {ε : ℝ} (hε : 0 < ε) : ∀ᶠ w in 𝓝 m7, Symm w → ∃ (x z g s : ℝ) (p : Fin 3 → ℝ³),
-    |x - 11 / 14| < min ε (1 / 100) ∧ |z - 2 / 7| < min ε (1 / 100) ∧ |g| < min ε (1 / 100) ∧ 0 < s ∧ Sym g p ∧
-      (∀ i, ‖p i - edgesM7 i‖ < min ε (1 / 100)) ∧ (Finset.univ.image w = Finset.univ.image fun i => w 6 + s • cap x z p i) ∧
-      (AnglesAndTriangles w ↔ g ≤ 0 ∧ 1 / 2 ≤ x - z) := by
-  filter_upwards [base_m7.eventually_shape (lt_min hε (by norm_num : (0 : ℝ) < 1 / 100))] with w h1 hs
-  obtain ⟨x, z, g, s, p, ex, ez, eg, hs0, hp, ep, hw, -⟩ := h1 hs
-  rw [sub_zero] at eg
-  refine ⟨x, z, g, s, p, ex, ez, eg, hs0, hp, ep, image_reindex hw, ?_⟩
-  have hx := abs_lt.1 (ex.trans_le (min_le_right _ _))
-  have hz := abs_lt.1 (ez.trans_le (min_le_right _ _))
-  have hg := abs_lt.1 (eg.trans_le (min_le_right _ _))
-  have E := hp.edges
-  have e0 : w 0 - w 6 = s • p 0 := by rw [sub_eq_iff_eq_add']; exact hw 1
-  have e1 : w 1 - w 6 = s • p 1 := by rw [sub_eq_iff_eq_add']; exact hw 2
-  have e2 : w 2 - w 6 = s • p 2 := by rw [sub_eq_iff_eq_add']; exact hw 3
-  have h20 : ⟪p 2, p 0⟫ = g := by rw [real_inner_comm]; exact E.h02
-  have hss : 0 < s * s := mul_pos hs0 hs0
-  have a1 : s * (s * g) ≤ 0 ↔ g ≤ 0 := by
-    rw [← mul_assoc]; exact ⟨fun h => by by_contra! h'; exact absurd h (not_le.2 (mul_pos hss h')), fun h => mul_nonpos_of_nonneg_of_nonpos hss.le h⟩
-  have d01 : w 0 - w 1 = s • (p 0 - p 1) := by rw [smul_sub, ← e0, ← e1]; abel
-  have d34 : w 3 - w 4 = (s * (x - z)) • (p 1 - p 0) := by
-    have f3 : w 3 = w 6 + s • (z • p 0 + x • p 1 + x • p 2) := hw 4
-    have f4 : w 4 = w 6 + s • (x • p 0 + z • p 1 + x • p 2) := hw 5
-    rw [f3, f4]; module
-  have hd : 0 < ‖p 0 - p 1‖ := by
-    rw [norm_pos_iff, ← inner_self_ne_zero (𝕜 := ℝ), inner_sub_left, inner_sub_right, inner_sub_right, E.h0, E.h1, E.h01, real_inner_comm, E.h01]
-    linarith
-  have a2 : dist (w 0) (w 1) ≤ 2 * dist (w 3) (w 4) ↔ 1 / 2 ≤ x - z := by
-    rw [dist_eq_norm, dist_eq_norm, d01, d34, norm_smul, norm_smul, norm_sub_rev (p 1), Real.norm_eq_abs, Real.norm_eq_abs, abs_of_pos hs0,
-      abs_of_pos (mul_pos hs0 (by linarith))]
-    have hsd := mul_pos hs0 hd
-    constructor
-    · intro h; by_contra! h'; nlinarith
-    · intro h; nlinarith
-  rw [AnglesAndTriangles, angle_iff, angle_iff, angle_iff, e0, e1, e2, a2]
-  simp only [real_inner_smul_left, real_inner_smul_right, E.h01, E.h12, h20, a1, and_self]
-
-/-- Near the Septopert, a solid that is not Rupert is symmetric and satisfies the two conditions. This direction has no hypotheses. -/
-theorem eventually_only_if_m7 : ∀ᶠ w in 𝓝 m7, ¬ IsRupert (Finset.univ.image w) → Symm w ∧ AnglesAndTriangles w := by
-  obtain ⟨δ, hδ, U⟩ := septopertIsLocallyUnique
-  have hU : ∀ᶠ w in 𝓝 m7, IsRupert (Finset.univ.image w) ∨ Symm w := by
-    refine Metric.eventually_nhds_iff.2 ⟨δ, hδ, fun w hw => U w fun i => ?_⟩
-    have h1 := (dist_pi_lt_iff hδ).1 hw i
-    rwa [dist_eq_norm] at h1
-  filter_upwards [eventually_shape_m7 one_pos, hU] with w h1 h3 hn
-  have hs := h3.resolve_left hn
-  obtain ⟨x, z, g, s, p, ex, ez, eg, hs0, hp, -, hw, hiff⟩ := h1 hs
-  have hx := abs_lt.1 (ex.trans_le (min_le_right _ _))
-  have hz := abs_lt.1 (ez.trans_le (min_le_right _ _))
-  have hg := abs_lt.1 (eg.trans_le (min_le_right _ _))
-  rw [hw] at hn
-  refine ⟨hs, hiff.2 ⟨?_, ?_⟩⟩
-  · by_contra! hg0
-    exact hn (isLocallyRupert_cap hs0 hp hg0 (by linarith) (by linarith) (by linarith) (by linarith) (by linarith)).isRupert
-  · by_contra! hxz
-    exact hn (isLocallyRupert_cap_small hs0 hp (by linarith) (by linarith) (by linarith) hxz).isRupert
-
-/-- Near the Septopert, a symmetric solid that satisfies the two conditions is not Rupert. -/
-theorem eventually_if_m7
-    (hfit : ∀ Ri ∈ SO3, ∀ Ro ∈ SO3, ∀ o : ℝ², (∀ i, o + sh Ri (cap (11 / 14) (2 / 7) edgesM7 i) ∈
-      convexHull ℝ (Set.range fun j => sh Ro (cap (11 / 14) (2 / 7) edgesM7 j))) →
-      ∃ π : Equiv.Perm (Fin 3), ∀ i, sh Ri (edgesM7 i) = sh Ro (edgesM7 (π i)))
-    (hrig : ∀ u, u ≠ 0 → ¬ Degenerate (4 / 11) edgesM7 u → RigidWithSides (11 / 14) (2 / 7) edgesM7 u) :
-    ∀ᶠ w in 𝓝 m7, Symm w ∧ AnglesAndTriangles w → ¬ IsRupert (Finset.univ.image w) := by
-  obtain ⟨ε, hε, H⟩ := no_pass_near_sides (x₀ := 11 / 14) (z₀ := 2 / 7) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    (by norm_num) sym_edgesM7 hfit (by rw [show (2 / 7 : ℝ) / (11 / 14) = 4 / 11 by norm_num]; exact hrig)
-  filter_upwards [eventually_shape_m7 hε] with w h1
-  rintro ⟨hs, hc⟩ hR
-  obtain ⟨x, z, g, s, p, ex, ez, eg, hs0, hp, ep, hw, hiff⟩ := h1 hs
-  obtain ⟨hg0, hxz⟩ := hiff.1 hc
-  rw [hw] at hR
-  obtain ⟨Ri, hRi, Ro, hRo, o, hP⟩ := exists_pass_of_isRupert hR
-  exact H x z g p hxz (ex.trans_le (min_le_left _ _)) (ez.trans_le (min_le_left _ _)) (eg.trans_le (min_le_left _ _)) hg0 hp
-    (fun i => (ep i).trans_le (min_le_left _ _)) Ri hRi Ro hRo _ (Pass.unscale hs0 hP)
-
 end ThreefoldNear
 
 namespace MinimalityExtra
@@ -301,9 +334,10 @@ theorem nopertsNearSeptopert_of
       ∃ π : Equiv.Perm (Fin 3), ∀ i, sh Ri (edgesM7 i) = sh Ro (edgesM7 (π i)))
     (hrig : ∀ u, u ≠ 0 → ¬ Degenerate (4 / 11) edgesM7 u → RigidWithSides (11 / 14) (2 / 7) edgesM7 u) :
     NopertsNearSeptopert :=
-  Base.exists_radius_of_eventually <| (eventually_only_if_m7.and (eventually_if_m7 hfit hrig)).mono fun _ h => ⟨h.1, h.2⟩
+  base_m7.exists_radius_walls (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) septopertIsLocallyUnique hfit
+    (by rw [show (2 / 7 : ℝ) / (11 / 14) = 4 / 11 by norm_num]; exact hrig)
 
 theorem nopertsNearSeptopertSatisfy : NopertsNearSeptopertSatisfy :=
-  Base.exists_radius_of_eventually eventually_only_if_m7
+  Base.exists_radius_of_eventually (base_m7.eventually_only_if (by norm_num) (by norm_num) (by norm_num) septopertIsLocallyUnique)
 
 end MinimalityExtra
