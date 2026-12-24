@@ -14,8 +14,8 @@ public import MinimalityExtra.DoubleDescription
 * `Q10.pos_sound`: the test of a polynomial.
 * `Served.of_check`: if a tree passes the test on a cone, every displacement `-oddD a b ≠ 0` of the cone opens all solids
   of the cube.  At a leaf the motions of the rays are added.
-* `Served.neg`: the mirror image of a passage serves the opposite displacement, so a tree for a half space is enough
-  (`oddServed_of_cubeOK`).
+* `oddServed_of_cubeOK`: by `Served.neg` (the mirror image of a passage serves the opposite displacement) a tree for a
+  half space is enough.
 -/
 
 @[expose] public section
@@ -546,59 +546,6 @@ theorem Served.of_check {M : Mem} {x : Fin 6 → ℝ} (h0 : x ≠ 0) {t : Fin 3 
 
 /-! ## The opposite displacement -/
 
-theorem det3_mirror (a b c : ℝ³) : det3 ((permMat ps12).toEuclideanLin a) ((permMat ps12).toEuclideanLin b)
-    ((permMat ps12).toEuclideanLin c) = -det3 a b c := by
-  simp only [det3, cross, PiLp.inner_apply, Fin.sum_univ_three, permMat_apply]
-  simp [ps12]
-  ring
-
-theorem leftOf_mirror {X : Fin 7 → ℝ³} (hX : ∀ j, (permMat ps12).toEuclideanLin (X j) = X (ss12 j)) {w v : ℝ³}
-    {c a b : Fin 7} (h : LeftOf X w v c a b) :
-    LeftOf X ((permMat ps12).toEuclideanLin w) ((permMat ps12).toEuclideanLin v) (ss12 c) (ss12 b) (ss12 a) := by
-  unfold LeftOf at h ⊢
-  rw [← hX, ← hX, ← hX, ← map_sub, ← map_sub, det3_mirror, det3_mirror]
-  have e1 : -det3 (X a - X b) (X c - X b) w = det3 (X b - X a) (X c - X a) w := by
-    simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
-  have e2 : -det3 (X a - X b) v w = det3 (X b - X a) v w := by
-    simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
-  rw [e1, e2]
-  exact h.imp_right fun h => ⟨h.1.symm.imp (congrArg ss12) (congrArg ss12), h.2⟩
-
-/-- The mirror image of a passage for an odd displacement is a passage for the opposite one. -/
-theorem Served.neg {X : Fin 7 → ℝ³} (hX : X ∈ Fam) {a b : ℝ³} (h : Served X (-oddD a b)) : Served X (oddD a b) := by
-  obtain ⟨w, T, ω, τ, hw, h⟩ := h
-  have hX' : ∀ j, (permMat ps12).toEuclideanLin (X j) = X (ss12 j) := by
-    obtain ⟨p, q, r, s, l, rfl⟩ := hX
-    exact fam_sym12 p q r s l
-  have hs : ∀ j, ss12 (ss12 j) = j := by decide
-  refine ⟨(permMat ps12).toEuclideanLin w, fun i => ![ss12 (T (ss12 i) 0), ss12 (T (ss12 i) 2), ss12 (T (ss12 i) 1)],
-    -(permMat ps12).toEuclideanLin ω, (permMat ps12).toEuclideanLin τ, fun e => hw ?_, fun i => ?_⟩
-  · have e' : ∀ k, (permMat ps12).toEuclideanLin w k = 0 := fun k => by rw [e]; rfl
-    simp only [permMat_apply] at e'
-    ext k
-    fin_cases k
-    · exact e' 0
-    · exact e' 2
-    · exact e' 1
-  · have hv : openVel (permMat ps12) ss12 X (oddD a b) (-(permMat ps12).toEuclideanLin ω)
-        ((permMat ps12).toEuclideanLin τ) i =
-        (permMat ps12).toEuclideanLin (openVel (permMat ps12) ss12 X (-oddD a b) ω τ (ss12 i)) := by
-      obtain ⟨p, q, r, s, l, rfl⟩ := hX
-      ext k
-      simp only [openVel, PiLp.sub_apply, PiLp.add_apply, permMat_apply]
-      fin_cases i <;> fin_cases k <;> simp [ps12, ss12, oddD, fam, cross, permMat_apply] <;> ring
-    rw [hv]
-    obtain ⟨h0, h1, h2, h3⟩ := h (ss12 i)
-    rw [hs] at h1 h2 h3
-    refine ⟨?_, leftOf_mirror hX' h3, leftOf_mirror hX' h2, leftOf_mirror hX' h1⟩
-    simp only [Matrix.cons_val]
-    rw [← hX', ← hX', ← hX', ← map_sub, ← map_sub, det3_mirror]
-    have e : ∀ x y z u : ℝ³, -det3 (z - x) (y - x) u = det3 (y - x) (z - x) u := by
-      intro x y z u
-      simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
-    rw [e]
-    exact h0
-
 /-- If a tree passes the test, then every mirror-odd displacement opens every solid of the cube. -/
 theorem oddServed_of_cubeOK {c : I3} {u : V6} {T : FTree} (h : cubeOK c u T = true) {t : Fin 3 → ℝ}
     (ht : ∀ i, |t i| ≤ 1) : OddServed ((member c).pt t) := by
@@ -606,7 +553,6 @@ theorem oddServed_of_cubeOK {c : I3} {u : V6} {T : FTree} (h : cubeOK c u T = tr
     intro x h0 hu
     obtain ⟨h1, h2⟩ := clip_spec (S := .rows []) trivial u
     exact Served.of_check h0 ht h h1 (h2 x (fun _ h => absurd h List.not_mem_nil) hu)
-  have hX : (member c).pt t ∈ Fam := ⟨_, _, _, _, _, (member c).pt_eq t⟩
   intro a b hab
   let x : Fin 6 → ℝ := ![a 0, a 1, a 2, b 0, b 1, b 2]
   have ha : velA x = a := by ext k; fin_cases k <;> rfl
@@ -620,7 +566,10 @@ theorem oddServed_of_cubeOK {c : I3} {u : V6} {T : FTree} (h : cubeOK c u T = tr
     rw [e] at ha hb
     exact hab.elim (fun h => h (ha.symm.trans e1)) fun h => h (hb.symm.trans e2)
   rcases le_total 0 (u.form x) with hu | hu
-  · exact Served.neg hX (by simpa only [ha, hb] using main x hx hu)
+  · have h1 := (main x hx hu).neg fun j => by
+      rw [(member c).pt_eq t]
+      exact fam_sym12 _ _ _ _ _ j
+    rwa [neg_neg, ha, hb] at h1
   · have := main (-x) (neg_ne_zero.mpr hx) (by rw [map_neg]; linarith)
     rw [ha', hb'] at this
     have e : -oddD (-a) (-b) = oddD a b := by

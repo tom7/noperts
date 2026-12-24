@@ -3,7 +3,7 @@ module
 public import MathlibSubset
 public import MinimalityExtra.M12MirrorData
 -- Not used here: it keeps a build from running this kernel check (5 GB) together with those for M18.
-import MinimalityExtra.M18MirrorImage
+import MinimalityExtra.M18MirrorTree
 
 /-!
 # The test of the cover for the SeptopertM12: tree

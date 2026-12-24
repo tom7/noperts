@@ -4,7 +4,6 @@ public import MathlibSubset
 public import MinimalityExtra
 public import MinimalityExtra.SeptopertUnique
 public import MinimalityExtra.ClassicMirrorTree
-public import MinimalityExtra.ClassicMirrorImage
 
 /-!
 # Near Septopert Classic only its symmetric family can be Noperts
@@ -18,7 +17,7 @@ in a ball, it holds, with half the radius, for the balls around all solids near 
 @[expose] public section
 
 theorem NearSept.Classic.oddServed : NearSept.OddServed (SymReq.pts SymReq.classic) :=
-  oddServed_of_check ⟨-940638, 327651, 703968, 47788, -514207, rfl⟩ check_tree check_mirror
+  oddServed_of_check ⟨-940638, 327651, 703968, 47788, -514207, rfl⟩ check_tree
 
 namespace MinimalityExtra
 

@@ -4,7 +4,6 @@ public import MathlibSubset
 public import MinimalityExtra
 public import MinimalityExtra.SeptopertUnique
 public import MinimalityExtra.M12MirrorTree
-public import MinimalityExtra.M12MirrorImage
 
 /-!
 # Near the SeptopertM12 only its symmetric family can be Noperts
@@ -17,7 +16,7 @@ the infinitesimal rigid motions, opens a passage near the pose reflected by this
 @[expose] public section
 
 theorem NearSept.M12.oddServed : NearSept.OddServed (SymReq.pts NearSept.M12.points) :=
-  oddServed_of_check ⟨-11, 7, 12, 3, -5, rfl⟩ check_tree check_mirror
+  oddServed_of_check ⟨-11, 7, 12, 3, -5, rfl⟩ check_tree
 
 namespace MinimalityExtra
 

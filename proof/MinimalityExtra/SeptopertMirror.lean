@@ -10,7 +10,7 @@ public import MinimalityExtra.SeptopertUnique
 
 `oddServed`: every displacement of the vertices that is odd under a mirror of the Septopert, except the
 infinitesimal rigid motions, opens a passage near the pose reflected by this mirror.  The proof is the test
-of the tree in `SeptopertMirrorData.lean` and of its mirror image, in integer arithmetic.  With
+of the tree in `SeptopertMirrorData.lean`, in integer arithmetic.  With
 `SeptopertUnique.lean` this gives `septopertIsLocallyUnique`.
 -/
 
@@ -20,7 +20,7 @@ namespace NearSept
 open SymReq
 
 theorem oddServed : OddServed (pts septopert) :=
-  oddServed_of_check ⟨-7, 7, 3, -4, 7, rfl⟩ (u := H) (t := tree) (by decide +kernel) (by decide +kernel)
+  oddServed_of_check ⟨-7, 7, 3, -4, 7, rfl⟩ (u := H) (t := tree) (by decide +kernel)
 
 end NearSept
 

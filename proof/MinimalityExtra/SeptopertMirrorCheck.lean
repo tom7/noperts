@@ -15,8 +15,8 @@ all `(a, b)` along hyperplanes into cones.  At a leaf one view and one motion th
 positive on the cone; for each row the leaf has nonnegative multipliers that write it as a combination of the
 inequalities of the cone.  `check` tests all this in integers, and `served_of_check` is its soundness.
 
-The displacement served at `(a, b)` is `-oddD a b`.  `Tree.mirror` is the image of the tree under the mirror:
-it serves the opposite displacements, so a tree for a half space and its mirror image are enough.
+The displacement served at `(a, b)` is `-oddD a b`.  The mirror image of a passage serves the opposite
+displacement (`Served.neg`), so a tree for a half space is enough.
 -/
 
 @[expose] public section
@@ -365,33 +365,30 @@ theorem served_of_check (hP : ∃ p r s u h, P = famZ p r s u h) {a b : ℝ³} (
     · exact hK k hk
   | .leaf .., _, h, hK => leaf_served hP h hK
 
-/-! ## The mirror image of a tree -/
+/-! ## A half space is enough -/
 
-/-- The triangle seen in the mirror: vertices exchanged, orientation reversed. -/
-def Catch.mirror : Catch → Catch
-  | inner a b c => inner (ss12 c) (ss12 b) (ss12 a)
-  | corner a b l l' => corner (ss12 b) (ss12 a) l' l
-
-/-- The mirror image of a tree, for the opposite displacements.  (Nothing has to be proved about it: `check`
-is run on the result.) -/
-def Tree.mirror : Tree → Tree
-  | cut u s t => cut u.neg s.mirror t.mirror
-  | empty l => empty l
-  | pos D B t => pos (-D) B t.mirror
-  | leaf w q o₀ o₁ o₂ t₀ t₁ t₂ C => leaf ⟨w.x, w.z, w.y⟩ q o₀ o₂ o₁ t₀.neg t₂.neg t₁.neg
-      ([0, 2, 1, 3, 5, 4, 6].map fun i => ((C[i]?).getD (.inner 0 0 0)).mirror)
-
-/-- A tree for the half space `0 ≤ u`, together with its mirror image, serves all odd displacements. -/
-theorem oddServed_of_check (hP : ∃ p r s u h, P = famZ p r s u h) {u : F6} {t : Tree} (h : check P t [(u, false)] = true)
-    (h' : check P t.mirror [(u.neg, false)] = true) : OddServed (pts P) := by
+/-- A tree for a half space `0 ≤ u` serves all odd displacements. -/
+theorem oddServed_of_check (hP : ∃ p r s u h, P = famZ p r s u h) {u : F6} {t : Tree}
+    (h : check P t [(u, false)] = true) : OddServed (pts P) := by
   intro a b h0
-  have hn : -oddD (-a) (-b) = oddD a b := by
-    funext j; ext k
-    fin_cases j <;> fin_cases k <;> simp [oddD]
-  have h0' : -a ≠ 0 ∨ -b ≠ 0 := by simpa using h0
-  rw [← hn]
-  rcases le_total 0 (u.ev (-a) (-b)) with hu | hu
-  · exact served_of_check hP h0' h (by simpa [Holds] using hu)
-  · exact served_of_check hP h0' h' (by simpa [Holds, F6.ev_neg] using hu)
+  have hX : ∀ j, (permMat ps12).toEuclideanLin (pts P j) = pts P (ss12 j) := by
+    obtain ⟨p, r, s, v, l, rfl⟩ := hP
+    intro j
+    ext k
+    rw [permMat_apply]
+    fin_cases j <;> fin_cases k <;> simp [pts, toR, famZ, ps12, ss12]
+  rcases le_total 0 (u.ev a b) with hu | hu
+  · have h1 := (served_of_check hP h0 h (by simpa [Holds] using hu)).neg hX
+    rwa [neg_neg] at h1
+  · have hu' : 0 ≤ u.ev (-a) (-b) := by
+      have e : u.ev (-a) (-b) = -u.ev a b := by
+        simp [F6.ev]
+        ring
+      linarith
+    have h1 := served_of_check hP (a := -a) (b := -b) (by simpa using h0) h (by simpa [Holds] using hu')
+    have e : -oddD (-a) (-b) = oddD a b := by
+      funext j; ext k
+      fin_cases j <;> fin_cases k <;> simp [oddD]
+    rwa [e] at h1
 
 end NearSept
