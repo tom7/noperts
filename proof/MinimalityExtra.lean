@@ -2916,6 +2916,57 @@ def TwoSidesOfAQuadrilateralShadowIsLocallyRupert : Prop :=
     (∀ x ∈ V, ∀ y ∈ V, φ x = 0 → ψ y = 0 → (α x = 0 ∧ α y = 0) ∨ (β x = 0 ∧ β y = 0) → ⟪y, d⟫ < ⟪x, d⟫) →
     IsLocallyRupert V
 
+/-- The shadows of `v` and `w` along `u` lie on one side of the shadow of `V` (or in one corner): A line on the screen through both
+has the whole shadow on one side. Here `m` is a normal of this line. -/
+def IsOverOneSide (V : Finset ℝ³) (u v w : ℝ³) : Prop :=
+  ∃ m : ℝ³, m ≠ 0 ∧ ⟪m, u⟫ = 0 ∧ ⟪m, v⟫ = ⟪m, w⟫ ∧ ∀ x ∈ V, ⟪m, x⟫ ≤ ⟪m, v⟫
+
+/-- **Depths that go up and down like a linear function on the screen.** Look at a solid along `u`, and let `l` be a
+direction on the screen. Suppose that along each side of the shadow the depth `⟪u, x⟫` and the
+coordinate `⟪l, x⟫` change in the same sense. Then the solid is locally Rupert. A side along which both change by the same amount is
+allowed, too, also if this amount is zero.
+
+Why: A linear function on a convex polygon has one hill when we go around the boundary. So the depths have one hill. The condition
+survives a small change of the view, and so ties do not matter.
+
+There is nothing to check for vertices whose shadow is inside of the shadow of the solid. -/
+def DepthsLikeALinearFunctionIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (u l : ℝ³), ConvexIndependent ℝ ((↑) : V → ℝ³) → 3 ≤ V.card → u ≠ 0 → ⟪l, u⟫ = 0 →
+    (∀ v ∈ V, ∀ w ∈ V, v ≠ w → IsOverOneSide V u v w →
+      ⟪u, w - v⟫ = ⟪l, w - v⟫ ∨ 0 < ⟪l, w - v⟫ * ⟪u, w - v⟫) →
+    IsLocallyRupert V
+
+/-- **Two parallel faces, seen at an angle.** The vertices of a solid lie in the parallel planes `⟪n, x⟫ = 0` and `⟪n, x⟫ = 1`. Look along a
+direction `u` with `⟪n, u⟫ > 0`. A *bridge* is a side of the shadow from a vertex `g` of the first plane to a vertex `f` of the
+second one. If at every bridge `⟪u, f - g⟫` is negative or greater than `⟪u, u⟫ / ⟪n, u⟫`, then the solid is locally Rupert.
+There is no condition on the other sides, and none if there is no bridge. Vertices outside of the two planes are allowed if their
+shadows are strictly inside.
+
+For `n = (0, 0, 1 / h)` and `u = (-w, h)` the condition says that the horizontal vector from `g` to `f` has a product with `w` that is
+greater than `h ^ 2` or less than `-‖w‖ ^ 2`.
+
+Why: Let `l = u - (⟪u, u⟫ / ⟪n, u⟫) n`. This is a direction on the screen, and on each of the planes `⟪l, x⟫` and `⟪u, x⟫` differ by a constant.
+At a bridge they change in the same sense by assumption. So this is a case of `DepthsLikeALinearFunctionIsLocallyRupert`. -/
+def TwoParallelFacesAtAnAngleIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (n u : ℝ³), ConvexIndependent ℝ ((↑) : V → ℝ³) → 3 ≤ V.card → 0 < ⟪n, u⟫ →
+    (∀ v ∈ V, ⟪n, v⟫ = 0 ∨ ⟪n, v⟫ = 1 ∨ v ∈ interior {x : ℝ³ | ∃ t : ℝ, x + t • u ∈ convexHull ℝ (V : Set ℝ³)}) →
+    (∀ g ∈ V, ∀ f ∈ V, ⟪n, g⟫ = 0 → ⟪n, f⟫ = 1 → IsOverOneSide V u g f →
+      ⟪u, f - g⟫ < 0 ∨ ⟪u, u⟫ < ⟪n, u⟫ * ⟪u, f - g⟫) →
+    IsLocallyRupert V
+
+/-- **A face that hides the rest.** Suppose that along some direction `d` all vertices that are not on the face `⟪n, x⟫ = c` project to the inside
+of this face. Then the solid is locally Rupert.
+
+Examples are all pyramids, all pyramids cut off parallel to the base, and more generally all solids with the vertices on two parallel faces
+such that a translate of one face is in the inside of the other.
+
+Why: Choose `d` not perpendicular to the face. The outline is a plane polygon, seen at an angle. So the depth is a linear function on the screen. -/
+def FaceThatHidesTheRestIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (n d : ℝ³) (c : ℝ), ConvexIndependent ℝ ((↑) : V → ℝ³) → 3 ≤ V.card → ⟪n, d⟫ ≠ 0 →
+    (∀ v ∈ V, ⟪n, v⟫ = c ∨
+      v ∈ interior {x : ℝ³ | ∃ t : ℝ, x + t • d ∈ convexHull ℝ {y : ℝ³ | y ∈ V ∧ ⟪n, y⟫ = c}}) →
+    IsLocallyRupert V
+
 /-- **Some vertices with the same shadow are enough.** Look at a solid `V` along `d`. Let `W` be a set of vertices with the same shadow. If the
 view `d` of `W` is free, then `V` has a free view close to `d`, and `V` is locally Rupert.
 
