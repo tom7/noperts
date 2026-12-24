@@ -2142,6 +2142,37 @@ def NonSimplicialSevenVerticesLocallyRupert : Prop :=
         {2, 3, 4}, {3, 4, 6}, {3, 5, 6}] →
       IsLocallyRupert vs
 
+/-- **Rigid solids have no local passages.** Let the points `v` be rigid to first order at every view. Then
+`v` is not locally Rupert, and the same is true for all point families close to `v`. (With no points at all,
+every pose counts as a passage.) -/
+def RigidIsNotLocallyRupert : Prop :=
+  ∀ (n : ℕ) (v : Fin n → ℝ³), 0 < n → RigidToFirstOrder v →
+    ∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin n → ℝ³, (∀ i, ‖w i - v i‖ < ε) → ¬ IsLocallyRupert (Finset.univ.image w)
+
+/-- **Only global passages, from symmetry.** Let the solid `v` be rigid to first order at every view, with a
+symmetry `g` that is neither the identity nor a point reflection. Then arbitrarily near `v` there are solids
+that are Rupert, but not locally Rupert. -/
+def SymmetricRigidHasOnlyGlobalNeighbors : Prop :=
+  ∀ (n : ℕ) (v : Fin n → ℝ³), (interior (convexHull ℝ (Set.range v))).Nonempty → RigidToFirstOrder v →
+    ∀ g : ℝ³ →ᵃⁱ[ℝ] ℝ³, Set.MapsTo g (Set.range v) (Set.range v) → g ≠ AffineIsometry.id →
+      (∀ c : ℝ³, ⇑g ≠ AffineEquiv.pointReflection ℝ c) →
+      ∀ ε : ℝ, 0 < ε → ∃ w : Fin n → ℝ³, (∀ i, ‖w i - v i‖ < ε) ∧
+        IsRupert (Finset.univ.image w) ∧ ¬ IsLocallyRupert (Finset.univ.image w)
+
+/-- **A rigid solid with seven vertices.** The seven points of `Strict7SeptIsRupert`, a solid near
+Septopert Classic without its symmetry, are rigid to first order at every view. -/
+def Strict7SeptIsRigid : Prop :=
+  RigidToFirstOrder (![!₂[-112/125, 157/500, 311/1000], !₂[157/500, -179/200, 39/125], !₂[63/200, 31/100, -897/1000], !₂[331/500, 47/1000, 11/200], !₂[1/25, 329/500, 29/500], !₂[11/250, 53/1000, 327/500], !₂[-477/1000, -487/1000, -123/250]] : Fin 7 → ℝ³)
+
+/-- **A solid with only global passages.** The solid of `Strict7SeptIsRupert` and all solids near it are
+Rupert, but not locally Rupert: They have passages, but none close to the trivial position, where both
+copies are turned the same way. Seven is the least number of vertices of such a solid
+(`AtMostSixVerticesLocallyRupert`). -/
+def Strict7SeptHasOnlyGlobalPassages : Prop :=
+  ∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin 7 → ℝ³,
+    (∀ i, ‖w i - (![!₂[-112/125, 157/500, 311/1000], !₂[157/500, -179/200, 39/125], !₂[63/200, 31/100, -897/1000], !₂[331/500, 47/1000, 11/200], !₂[1/25, 329/500, 29/500], !₂[11/250, 53/1000, 327/500], !₂[-477/1000, -487/1000, -123/250]] : Fin 7 → ℝ³) i‖ < ε) →
+    IsRupert (Finset.univ.image w) ∧ ¬ IsLocallyRupert (Finset.univ.image w)
+
 end LocallyRupert
 
 section TetrahedronChain
