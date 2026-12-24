@@ -26,6 +26,13 @@
 // Usage: capcert-septopert.exe [--model septopert-model.txt] [--mu0 1/64]
 //          [--max_depth 30] [--threads 60] [--try 24]
 //          [--only kind:side:axis:sign,...] [--double] [--strong_scale S] [--ratio_z Z] [--export FILE]
+//          [--strict]
+//
+// --strict asks every leaf for P > 0 away from the blow-up faces, not just
+// P >= 0. Such a certificate also excludes fits with contact: a fit of the
+// closed shadow into the closed shadow (Lean: CapFitHolds, checkSeptopertCapFit).
+// The other solids with this symmetry are given by --model. mirror-cap.exe makes
+// sides 1 and 3 from the trees of sides 0 and 2.
 
 #include <algorithm>
 #include <array>
@@ -706,6 +713,8 @@ std::vector<PolyT<T>> WitnessPolys(const Problem<T> &pr, const ChartT<T> &ch, bo
   return out;
 }
 
+bool g_strict = false;  // --strict
+
 struct Stats { std::atomic<int64_t> ok{0}, pruned{0}, failed{0}; };
 
 struct Certifier {
@@ -856,6 +865,20 @@ struct Certifier {
           for (int i = 0; i < NV; i++) qb[i] = {DyadicRat(box[i].first), DyadicRat(box[i].second)};
           ok = !(ExactBernsteinLower(GetK(sc[r].second)[j], qb) < Q(0));
         }
+        // --strict: P must be positive at every corner of the box with mu > 0
+        // and, for the cone charts, t > 0 (variable 2), so P > 0 wherever these
+        // are positive. (Where one of them vanishes, the rotation is trivial.)
+        if (ds[j].c.empty() && g_strict) ok = false;
+        for (int m = 0; g_strict && ok && lb <= 0 && m < (1 << NV); m++) {
+          std::array<std::pair<Q, Q>, NV> corner;
+          bool skip = false;
+          for (int i = 0; i < NV; i++) {
+            const double x = (m >> i & 1) ? box[i].second : box[i].first;
+            corner[i] = {DyadicRat(x), DyadicRat(x)};
+            if ((i == 0 || (Cone() && i == 2)) && x <= 0) skip = true;
+          }
+          if (!skip && !(Q(0) < ExactBernsteinLower(GetK(sc[r].second)[j], corner))) ok = false;
+        }
         if (!ok) { all = false; break; }
       }
       if (all) { stats->ok++; *out += 'L' + std::to_string(sc[r].second) + ','; return true; }
@@ -918,6 +941,7 @@ int main(int argc, char **argv) {
     else if (a == "--aniso") aniso = true;
     else if (a == "--only") only = next();
     else if (a == "--double") exact = false;
+    else if (a == "--strict") g_strict = true;
     else if (a == "--no_mix") mix = false;
     else if (a == "--strong_scale") strong_scale = std::stod(next());
     else if (a == "--debug_box") debug_box = next();
@@ -947,6 +971,7 @@ int main(int argc, char **argv) {
     else if (a == "--tie_kp") tie_kp = std::stoi(next());
     else LOG(FATAL) << "unknown argument " << a;
   }
+  CHECK(exact || !g_strict) << "--strict needs exact arithmetic";
   Setup st;
   LoadSolid(&st);
   st.mu0 = mu0.ToDouble();

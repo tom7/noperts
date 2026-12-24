@@ -1,11 +1,11 @@
 // capcert-m12: capcert-neo (search/septopert-m18) generalized to M12 (septopert-model.txt), --solid m12 (default) or m18.
-// Notes: nopert229/out/bottleneck/neo/h12cap/REPORT.txt. M12 constants: t* = 4/19, arc end 5/14,
+// M12 constants: t* = 4/19, arc end 5/14,
 // flex (4-5t)/14 (A-E) and (4-14t)/5 (A-v4), blend (14-5)/14 v0 + 5/14 v5.
 // Original header (M18):
 // capcert-neo: cap and arc-cap certificates for the solid M18 (septopert-model.txt)
 // near U = (2,2,-1)/3 and along the sub-arc u(phi) = sin phi (1,-2,-2)/3 + cos phi U,
 // 0 < tan phi <= 11/32. Generalizes capcert-septopert.cc (same Bernstein box
-// subdivision); notes: nopert229/out/bottleneck/neo/capwork/REPORT.md.
+// subdivision).
 //
 // Apex frame (all vectors length 3): E1 = (-1,2,2), E2 = (2,-1,2), X = (2,2,-1).
 // View u = X - a E1 - b E2 (tilt (a,b)). Cayley vector w = (wx E1 + wy E2 + wz X)/3,
@@ -26,6 +26,11 @@
 //                w = (m1/2)(1,f(t),t) + (m2/2)(0,1,0) + m3 (0,0,1) in apex coordinates,
 //                m1 = nu t s1, m2 = nu^2 t s2, m3 = nu^2 t^2 s3; --tmid: the mid chart at tan phi = 17/86.
 // The final run is capwork/all.sh (arguments in REPORT.md).
+//
+// --strict asks every leaf for polynomials that are positive away from the
+// blow-up faces (not only >= 0), so that the certificate also excludes fits with
+// contact (Lean: ArcFitHolds, check<Solid>ArcFit). --strict_coeffs is the form
+// that looks only at the Bernstein coefficients (used for the U cap).
 
 #include <algorithm>
 #include <array>
@@ -297,6 +302,7 @@ struct Solid {
 };
 std::string g_frame = "apex";
 Q g_e1scale{1}, g_e2scale{1};
+bool g_strict = false, g_strict_coeffs = false;  // --strict, --strict_coeffs
 std::string g_w3;  // frame P: override W3 ("x,y,z" rationals)
 int g_m3t = 2;
 bool g_fpolar = false;  // wedge P: full polar charts on the faces al = +-1 (replaces Fe/cone)
@@ -561,7 +567,9 @@ void AddWedgeCharts(const Solid &so, const Params &pr, std::vector<Chart> *out) 
     }
     c.box = box;
     c.div = {0};  // only variables >= 0 on the chart: nu, p1 unless p1 is the signed r of the mid chart, the cone radius
-    if (!pr.tmid) c.div.push_back(1);
+    // p1 = 0 means w = 0 only if t also starts at 0, so only then may a strict
+    // leaf vanish on that face.
+    if (!pr.tmid && !(g_strict && pr.tlo != Q(0))) c.div.push_back(1);
     if (cone) c.div.push_back(2);
     if (inner) {
       const double r0 = pr.Zc, r1 = pr.R2c, r2 = pr.R3c;
@@ -977,6 +985,36 @@ struct Certifier {
     st.exact_calls++;
     return !(ExactBernsteinLower(d.exact, box) < Q(0));  // every accepted bound is exact over Q
   }
+  // The strict form of NonNeg (--strict). Either all Bernstein coefficients of
+  // d are positive, or they are >= 0 and d > 0 at every corner of the box at
+  // which all blow-up variables (ch.div) are positive. Then d > 0 at every point
+  // of the box with positive blow-up variables: the smallest face that holds the
+  // point has such a corner, and the value there has positive weight.
+  // --strict_coeffs allows only the first case.
+  bool StrictlyPositive(const Dense &d, const Box &box) {
+    if (d.c.empty()) return false;
+    if (Positive(d, box)) return true;
+    if (g_strict_coeffs || !NonNeg(d, box)) return false;
+    // First a screen in doubles, then exact arithmetic.
+    for (int pass = 0; pass < 2; pass++) {
+      for (int m = 0; m < (1 << NV); m++) {
+        Box corner;
+        bool skip = false;
+        for (int i = 0; i < NV; i++) {
+          const double x = (m >> i & 1) ? box[i].second : box[i].first;
+          corner[i] = {x, x};
+          for (int k : ch.div) if (k == i && x <= 0) skip = true;
+        }
+        if (skip) continue;
+        if (pass == 0) {
+          if (BernsteinLowerD(d, corner) < 1e-12) return false;
+        } else if (!(Q(0) < ExactBernsteinLower(d.exact, corner))) {
+          return false;
+        }
+      }
+    }
+    return true;
+  }
   bool Positive(const Dense &d, const Box &box) {
     if (d.c.empty()) return false;
     const double lb = BernsteinLowerD(d, box);
@@ -1119,7 +1157,7 @@ struct Certifier {
             auto D = TupD(wi, ii, j);
             printf("      j %d %d %d  i %d %d %d worst-pt %.3g  bern %.3g\n", j[0], j[1], j[2], ii[0], ii[1], ii[2], std::get<0>(combos[r]), BernsteinLowerD(*D, box));
           }
-          if (NonNeg(*TupD(wi, ii, j), box)) {
+          if (g_strict ? StrictlyPositive(*TupD(wi, ii, j), box) : NonNeg(*TupD(wi, ii, j), box)) {
             tupres[{j[0], j[1], j[2]}] = {ii[0], ii[1], ii[2]};
             if (g_leaflog) {
               char buf[80];
@@ -1349,6 +1387,8 @@ int main(int argc, char **argv) {
     else if (a == "--faillog") g_faillog = fopen(next().c_str(), "w");
     else if (a == "--double") g_exact = false;
     else if (a == "--exact") g_exact = true;
+    else if (a == "--strict") g_strict = true;
+    else if (a == "--strict_coeffs") g_strict = g_strict_coeffs = true;
     else if (a == "--max_depth") max_depth = std::stoi(next());
     else if (a == "--max_fail") max_fail = std::stoll(next());
     else if (a == "--threads") threads = std::stoi(next());

@@ -1,0 +1,11 @@
+# The balls of the far search of the fits (rebuild-fit.sh; Lean:
+# Septopert.SolutionTree.farBalls). "cap r^2" starts a ball |w| <= r around the
+# trivial rotation; its pieces give the views.
+# Ball 0: |w| <= 1/200, views with (2, 2, -1).u > 0 (holds on the whole chamber).
+cap 1/40000
+piece 2 2 -1
+# Ball 1: |w| <= 1/46, views of code triangle 1, the cone of (2, 1, 0),
+# (1, 1, 1), (1, 1, 0). Next to the plane of face 024 the search at 1/200 does
+# not end.
+cap 1/2116
+piece 1 1 1 0 0 1 -1 2 -1 1 -1 0

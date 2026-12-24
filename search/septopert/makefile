@@ -29,6 +29,7 @@ s5d: search5d.exe pack5d.exe scoreboard5d.exe
 # capcert-m12: the arc, axis and P cap certificates (rebuild.sh stages arccert,
 # axiscert, pcapcert; --solid m7|m12).
 # capcert-neo: the earlier arc cap tool (M18 constants), kept for reference.
+# mirror-cap: completes a strict cap certificate by reflection (rebuild-fit.sh).
 dfwhere.exe : dfwhere.o rigidity-margin.o $(OBJECTS_CORE) $(OBJECTS)
 
 .PHONY : qtube s5d

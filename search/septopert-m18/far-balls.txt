@@ -1,0 +1,4 @@
+# The ball of the far search of the fits (rebuild-fit.sh): |w| <= 1/200, for
+# the views with (2, 2, -1).u > 0 (holds on the whole chamber).
+cap 1/40000
+piece 2 2 -1
