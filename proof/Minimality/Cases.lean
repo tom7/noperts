@@ -3,7 +3,6 @@ module
 public import MathlibSubset
 public import Minimality.SpecialTypes
 public import Minimality.Type21Ridge
-public import Minimality.VtxConf
 public import Minimality.Type25
 public import Minimality.Type26
 public import Minimality.Type29Faces

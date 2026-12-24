@@ -1,7 +1,7 @@
 module
 
 public import MathlibSubset
-public import Minimality.Type20Bridge
+public import Minimality.SilS0XC
 public import Minimality.OctaTools
 
 @[expose] public section

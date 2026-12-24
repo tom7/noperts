@@ -3,7 +3,6 @@ module
 public import MathlibSubset
 public import Minimality.LamZeroRows
 public import Minimality.TailK1aClose
-public import Minimality.TailK1bClosed
 public import Minimality.TailK1cClose
 public import Minimality.TailK2Wire
 

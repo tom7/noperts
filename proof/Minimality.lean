@@ -289,71 +289,6 @@ theorem facet_card_le_four_of_isNopert (V F : Finset ℝ³) (h : IsNopert V) (hV
   push Not at hlt
   exact h.2 (isRupert_of_card_seven_of_facet V F hV h.1 hFV hlt hfacet)
 
-/-- **A nopert with 7 points in general position has at most three quadrilateral
-faces** (Theorem B of the notes: four quadrilateral facets force the face
-structure called type 02, which is Rupert by a slightly tilted view along the
-edge where two of the quadrilaterals meet). General position
-(`Minimality.GenPos`): no two segments between the points are parallel or
-orthogonal. The special positions are proved on paper (FEWER-FACES-PROOFS.md
-§4) except several simultaneous depth ties, and not yet formalized. -/
-theorem not_four_quad_facets_of_isNopert (V : Finset ℝ³) (h : IsNopert V) (hV : V.card = 7)
-    (hgen : Minimality.GenPos V) (Q : Fin 4 → Finset ℝ³) (hQV : ∀ k, Q k ⊆ V)
-    (hQc : ∀ k, (Q k).card = 4) (hQf : ∀ k, Minimality.IsFacet V (Q k))
-    (hQi : Function.Injective Q) : False :=
-  h.2 (Minimality.isRupert_of_four_quad_facets_solid V hV
-    ((not_coplanar_iff_interior_convexHull_nonempty _).mp h.1) hgen Q hQV hQc hQf hQi)
-
-/-- **No two quadrilateral facets sharing one vertex** (Corollary T1 of the
-triangle-shadow lemma, `FEWER-FACES-PROOFS.md` §7; types 02, 07, 14, 18):
-a 7-point nopert has no two quadrilateral facets meeting in a single vertex,
-given general position at the line of their planes: `Minimality.TriGenTieT` (no
-segment parallel to it, and the two far vertices at different depths along it,
-or their tie settled by a top or bottom vertex, or by the robust form (the shared
-vertex off the tied depth), or, at the triple tie with the shared vertex, settled
-by Theorem 24.5 of `FEWER-FACES-PROOFS.md` §24: a face one-sided (its other
-vertices all on one side of the tied depth) or the shadow triangle obtuse at a far
-vertex; weaker than `Minimality.TriGenTieR` and `Minimality.TriGenFar`), or
-`Minimality.TriGenFarP` (segments parallel to it allowed, the far vertices at
-different depths, except that a tie is allowed when exactly one face has a vertical far edge
-(`Minimality.FarDepthOKT`, Proposition 23.19 (1)); when both faces have a vertical far edge,
-any tie is allowed except the full rectangle (tops tied and bottoms tied), the tilt sector being
-chosen by the depths of the tops, else of the bottoms, `isRupert_vertex_frame_par'`; the
-rectangle is allowed too when one face is a triangle (Proposition 24.12), or when both faces are
-quadrilaterals and the shared vertex is not at a far depth with all vertices of both faces on
-one side of it (`Minimality.RectOK`): then the four mixed sectors, or else one of the two
-non-mixed arcs `(−, +, −)`, `(+, −, +)` of Proposition 24.12 (`Minimality.vertex_core_nm`),
-works). Besides a parallel segment, the
-only position excluded is the triple tie with both faces two-sided and both far
-angles of the shadow triangle acute or right (case (c) of Theorem 24.5). -/
-theorem not_two_quad_facets_vertex_of_isNopert (V : Finset ℝ³) (h : IsNopert V)
-    (hV : V.card = 7) (Q1 Q2 : Finset ℝ³) (h1V : Q1 ⊆ V)
-    (h2V : Q2 ⊆ V) (h1c : Q1.card = 4) (h2c : Q2.card = 4) (h1f : Minimality.IsFacet V Q1)
-    (h2f : Minimality.IsFacet V Q2) (v : ℝ³) (hint : Q1 ∩ Q2 = {v})
-    (hT : Minimality.TriGenTieT V Q1 Q2 v ∨ Minimality.TriGenFarP V Q1 Q2 v) : False := by
-  classical
-  have hsol := (not_coplanar_iff_interior_convexHull_nonempty _).mp h.1
-  -- the two quadrilaterals cover all seven points
-  have hcov : Q1 ∪ Q2 = V := by
-    refine Finset.eq_of_subset_of_card_le (Finset.union_subset h1V h2V) ?_
-    rw [hV, Finset.card_union, hint, h1c, h2c, Finset.card_singleton]
-  have hv1 : v ∈ Q1 := (Finset.mem_inter.mp (hint ▸ Finset.mem_singleton_self v)).1
-  have hv2 : v ∈ Q2 := (Finset.mem_inter.mp (hint ▸ Finset.mem_singleton_self v)).2
-  obtain ⟨xa, hxa, hxav⟩ := Finset.exists_mem_ne (by omega : 1 < Q1.card) v
-  obtain ⟨xb, hxb, hxbv⟩ := Finset.exists_mem_ne (by omega : 1 < Q2.card) v
-  have hin : ∃ xa ∈ Q1, ∃ xb ∈ Q2, xa ≠ v ∧ xb ≠ v ∧ ∀ f1 f2 : ℝ³ →ᵃ[ℝ] ℝ,
-      (∀ p ∈ Q1, f1 p = 0) → (∀ p ∈ V, p ∉ Q1 → f1 p < 0) →
-      (∀ p ∈ Q2, f2 p = 0) → (∀ p ∈ V, p ∉ Q2 → f2 p < 0) →
-      ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → f2 y / f2 xa + f1 y / f1 xb < 1 :=
-    ⟨xa, hxa, xb, hxb, hxav, hxbv, fun _ _ _ _ _ _ y hy hy1 hy2 => by
-      rw [← hcov, Finset.mem_union] at hy
-      exact absurd hy (by tauto)⟩
-  have hgen := Minimality.noThreeCollinear_of_not_isRupert hV hsol h.2
-  rcases hT with hT | hT
-  · exact h.2 (Minimality.isRupert_of_facets_vertex_tieT V hgen Q1 Q2 h1V h2V h1f h2f v hint
-      ⟨xa, hxa, hxav⟩ ⟨xb, hxb, hxbv⟩ hT hin hsol)
-  · exact h.2 (Minimality.isRupert_of_facets_vertex_par V hgen Q1 Q2 h1V h2V h1f h2f v hint
-      ⟨xa, hxa, hxav⟩ ⟨xb, hxb, hxbv⟩ hT hin)
-
 /-- **No two quadrilateral facets sharing one vertex, with a right or obtuse apex settled**
 (Corollary T1 of the triangle-shadow lemma, `FEWER-FACES-PROOFS.md` §7, with Theorems 24.5 and
 24.8 of §24; types 02, 07, 14, 18): as `not_two_quad_facets_vertex_of_isNopert`, with
@@ -395,79 +330,6 @@ theorem not_two_quad_facets_vertex_obtuse_of_isNopert (V : Finset ℝ³) (h : Is
   · exact h.2 (Minimality.isRupert_of_facets_vertex_par V hgen Q1 Q2 h1V h2V h1f h2f v hint
       ⟨xa, hxa, hxav⟩ ⟨xb, hxb, hxbv⟩ hT hin)
 
-/-- **Lemma T at a vertex** (`FEWER-FACES-PROOFS.md` §7): in a nopert with no three
-points collinear, two facets meeting in a single vertex `v`, with general
-position at the line of their planes (`Minimality.TriGenTieT`: no segment
-parallel to it, distinct depths along it at the two far ends, or a tie settled
-by a top or bottom vertex or by the robust form, or the triple tie with the
-shared vertex settled by Theorem 24.5 (a face one-sided or a far angle obtuse);
-weaker than `Minimality.TriGenTieR` and `Minimality.TriGenFar`; or `Minimality.TriGenFarP`:
-parallel segments allowed, distinct far depths unless exactly one face has a vertical far edge),
-never have every other point strictly inside the shadow triangle of `v` and two further points
-`xa`, `xb` of the facets. The interior condition is barycentric, stated with any
-facet functionals `f1`, `f2` (it does not depend on their scaling). -/
-theorem not_facets_vertex_triShadow_of_isNopert (V : Finset ℝ³) (h : IsNopert V)
-    (hgen : Minimality.NoThreeCollinear V) (Q1 Q2 : Finset ℝ³) (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V)
-    (h1c : 1 < Q1.card) (h2c : 1 < Q2.card) (h1f : Minimality.IsFacet V Q1)
-    (h2f : Minimality.IsFacet V Q2) (v : ℝ³) (hint : Q1 ∩ Q2 = {v})
-    (hT : Minimality.TriGenTieT V Q1 Q2 v ∨ Minimality.TriGenFarP V Q1 Q2 v)
-    (hin : ∃ xa ∈ Q1, ∃ xb ∈ Q2, xa ≠ v ∧ xb ≠ v ∧ ∀ f1 f2 : ℝ³ →ᵃ[ℝ] ℝ,
-      (∀ p ∈ Q1, f1 p = 0) → (∀ p ∈ V, p ∉ Q1 → f1 p < 0) →
-      (∀ p ∈ Q2, f2 p = 0) → (∀ p ∈ V, p ∉ Q2 → f2 p < 0) →
-      ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → f2 y / f2 xa + f1 y / f1 xb < 1) : False := by
-  rcases hT with hT | hT
-  · exact h.2 (Minimality.isRupert_of_facets_vertex_tieT V hgen Q1 Q2 h1V h2V h1f h2f v hint
-      (Finset.exists_mem_ne h1c v) (Finset.exists_mem_ne h2c v) hT hin
-      ((not_coplanar_iff_interior_convexHull_nonempty _).mp h.1))
-  · exact h.2 (Minimality.isRupert_of_facets_vertex_par V hgen Q1 Q2 h1V h2V h1f h2f v hint
-      (Finset.exists_mem_ne h1c v) (Finset.exists_mem_ne h2c v) hT hin)
-
-/-- **Lemma T over an edge** (`FEWER-FACES-PROOFS.md` §7): in a nopert with no three
-points collinear, two facets sharing exactly the edge `v w`, with general
-position along it (`Minimality.EdgeTieR`: no other segment parallel to it except between
-two middles of one face or two hidden vertices, distinct depths along it at the two far
-ends, or a tie settled by a top or bottom vertex or with no right angle at the
-far ends (Lemma T at the tie, robust form); weaker than `Minimality.EdgeFar`;
-or `Minimality.EdgeFarP`: segments parallel to it allowed, distinct far depths unless
-exactly one face has a vertical far edge), never have every other point strictly inside
-the shadow triangle of the edge and two further points `xa ∈ Q1 \ Q2`, `xb ∈ Q2 \ Q1`
-(barycentric form with any facet functionals `f1`, `f2`). -/
-theorem not_facets_edge_triShadow_of_isNopert (V : Finset ℝ³) (h : IsNopert V)
-    (hgen : Minimality.NoThreeCollinear V) (Q1 Q2 : Finset ℝ³) (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V)
-    (h1f : Minimality.IsFacet V Q1) (h2f : Minimality.IsFacet V Q2) (v w : ℝ³) (hvw : v ≠ w)
-    (hint : Q1 ∩ Q2 = {v, w})
-    (hZ : Minimality.EdgeTieR V Q1 Q2 v w ∨ Minimality.EdgeFarP V Q1 Q2 v w)
-    (hin : ∃ xa ∈ Q1, ∃ xb ∈ Q2, xa ∉ Q2 ∧ xb ∉ Q1 ∧ ∀ f1 f2 : ℝ³ →ᵃ[ℝ] ℝ,
-      (∀ p ∈ Q1, f1 p = 0) → (∀ p ∈ V, p ∉ Q1 → f1 p < 0) →
-      (∀ p ∈ Q2, f2 p = 0) → (∀ p ∈ V, p ∉ Q2 → f2 p < 0) →
-      ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → f2 y / f2 xa + f1 y / f1 xb < 1) : False := by
-  obtain ⟨xa, hxa, xb, hxb, hxa2, hxb1, hin'⟩ := hin
-  rcases hZ with hZ | hZ
-  · exact h.2 (Minimality.isRupert_of_facets_edge_tieR V hgen Q1 Q2 h1V h2V h1f h2f v w hvw hint
-      ⟨xa, hxa, hxa2⟩ ⟨xb, hxb, hxb1⟩ hZ ⟨xa, hxa, xb, hxb, hxa2, hxb1, hin'⟩
-      ((not_coplanar_iff_interior_convexHull_nonempty _).mp h.1))
-  · exact h.2 (Minimality.isRupert_of_facets_edge_par V hgen Q1 Q2 h1V h2V h1f h2f v w hvw hint
-      ⟨xa, hxa, hxa2⟩ ⟨xb, hxb, hxb1⟩ hZ ⟨xa, hxa, xb, hxb, hxa2, hxb1, hin'⟩)
-
-/-- **Lemma T over an edge with a triangle face** (Lemma T at the tie): as
-`not_facets_edge_triShadow_of_isNopert`, but when `Q1` or `Q2` is a triangle
-the only general position needed is `Minimality.EdgePar` (no other segment
-parallel to the edge, except between two middles of one face or two hidden vertices:
-Proposition 23.19 (2), (3)): the triangle settles any tie of the far ends. -/
-theorem not_facets_edge_tri_triShadow_of_isNopert (V : Finset ℝ³) (h : IsNopert V)
-    (hgen : Minimality.NoThreeCollinear V) (Q1 Q2 : Finset ℝ³) (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V)
-    (h1f : Minimality.IsFacet V Q1) (h2f : Minimality.IsFacet V Q2) (v w : ℝ³) (hvw : v ≠ w)
-    (hint : Q1 ∩ Q2 = {v, w}) (hcard : Q1.card = 3 ∨ Q2.card = 3)
-    (hZ : Minimality.EdgePar V Q1 Q2 v w)
-    (hin : ∃ xa ∈ Q1, ∃ xb ∈ Q2, xa ∉ Q2 ∧ xb ∉ Q1 ∧ ∀ f1 f2 : ℝ³ →ᵃ[ℝ] ℝ,
-      (∀ p ∈ Q1, f1 p = 0) → (∀ p ∈ V, p ∉ Q1 → f1 p < 0) →
-      (∀ p ∈ Q2, f2 p = 0) → (∀ p ∈ V, p ∉ Q2 → f2 p < 0) →
-      ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → f2 y / f2 xa + f1 y / f1 xb < 1) : False := by
-  obtain ⟨xa, hxa, xb, hxb, hxa2, hxb1, hin'⟩ := hin
-  exact h.2 (Minimality.isRupert_of_facets_edge_tri V hgen Q1 Q2 h1V h2V h1f h2f v w hvw hint
-    ⟨xa, hxa, hxa2⟩ ⟨xb, hxb, hxb1⟩ hcard hZ ⟨xa, hxa, xb, hxb, hxa2, hxb1, hin'⟩
-    ((not_coplanar_iff_interior_convexHull_nonempty _).mp h.1))
-
 /-- **Flat polygons are Rupert.**  Points in a plane, not all on one line, are
 Rupert, whatever their number: hold one copy face-on and pass the other
 through it edge-on. -/
@@ -495,8 +357,6 @@ theorem isRupert_iff_of_card_le_six (V : Finset ℝ³) (hV : V.card ≤ 6) :
     · by_cases hpl : Coplanar ℝ (V : Set ℝ³)
       · exact isRupert_of_coplanar_of_not_collinear V hpl hcol
       · exact isRupert_of_card_le_six V hV hpl
-
-
 
 /-! ### Every 7-vertex nopert is simplicial: the case split
 
@@ -548,26 +408,6 @@ theorem not_isNopert_of_realizes_big_face {x : Fin 7 → ℝ³} (hx : Function.I
 closes the generic case; `spec` is the special-position case. -/
 theorem byGen1 {P : Prop} (key : P → False) (spec : ¬ P → False) : False :=
   (Classical.em P).elim key spec
-
-theorem byGen2 {P Q : Prop} (key : P → Q → False) (spec : ¬ (P ∧ Q) → False) : False :=
-  byGen1 (fun h : P ∧ Q => key h.1 h.2) spec
-
-theorem byGen3 {P Q R : Prop} (key : P → Q → R → False) (spec : ¬ (P ∧ Q ∧ R) → False) :
-    False :=
-  byGen1 (fun h : P ∧ Q ∧ R => key h.1 h.2.1 h.2.2) spec
-
-theorem byGen4 {P Q R S : Prop} (key : P → Q → R → S → False)
-    (spec : ¬ (P ∧ Q ∧ R ∧ S) → False) : False :=
-  byGen1 (fun h : P ∧ Q ∧ R ∧ S => key h.1 h.2.1 h.2.2.1 h.2.2.2) spec
-
-theorem byGen5 {P Q R S T : Prop} (key : P → Q → R → S → T → False)
-    (spec : ¬ (P ∧ Q ∧ R ∧ S ∧ T) → False) : False :=
-  byGen1 (fun h : P ∧ Q ∧ R ∧ S ∧ T => key h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2) spec
-
-theorem byGen7 {P Q R S T U W : Prop} (key : P → Q → R → S → T → U → W → False)
-    (spec : ¬ (P ∧ Q ∧ R ∧ S ∧ T ∧ U ∧ W) → False) : False :=
-  byGen1 (fun h : P ∧ Q ∧ R ∧ S ∧ T ∧ U ∧ W =>
-    key h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2.1 h.2.2.2.2.2.1 h.2.2.2.2.2.2) spec
 
 /-- Cor. T1 for a realized type: two quadrilateral faces `q1`, `q2` meeting only in `v`, under
 general position `TriGenTieO` (the triple tie settled by Theorems 24.5 and 24.8, including a
@@ -686,22 +526,6 @@ theorem quadPairPar18 {x : Fin 7 → ℝ³} (hx : Function.Injective x)
   · exact (quadPair hx hN hR {0, 3, 5, 6} {1, 2, 4, 5} 5 (by decide) (by decide)
       (by decide) (by decide) (by decide) (Or.inr h)).elim
   · exact (Minimality.not_quadTripleRect_type18 hx hgen hR h).elim
-
-/-- Theorem B (`not_four_quad_facets_of_isNopert`) for a realized type with four quadrilateral
-faces: in `Minimality.GenPos` the points are not a nopert. -/
-theorem fourQuad {x : Fin 7 → ℝ³} (hx : Function.Injective x)
-    (hN : IsNopert (Finset.univ.image x)) {fs : List (Finset (Fin 7))}
-    (hR : Minimality.RealizesFaces x fs) (q : Fin 4 → Finset (Fin 7)) (hq : ∀ k, q k ∈ fs)
-    (hc : ∀ k, (q k).card = 4) (hi : Function.Injective q) :
-    Minimality.GenPos (Finset.univ.image x) → False := by
-  classical
-  intro hg
-  have hV : (Finset.univ.image x).card = 7 := by rw [Finset.card_image_of_injective _ hx]; simp
-  exact not_four_quad_facets_of_isNopert _ hN hV hg (fun k => (q k).image x)
-    (fun k => Finset.image_subset_image (Finset.subset_univ _))
-    (fun k => by rw [Finset.card_image_of_injective _ hx, hc k])
-    (fun k => Minimality.isFacet_of_realizesFaces hR (hq k))
-    ((Finset.image_injective hx).comp hi)
 
 /-- Theorem 5 on the faces of a realized type: if some face has an admissible view, the
 points are Rupert. Used to narrow the special-position branches of the case split. -/

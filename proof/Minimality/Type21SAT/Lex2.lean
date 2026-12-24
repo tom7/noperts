@@ -1,7 +1,7 @@
 module
 
 public import MathlibSubset
-public import Minimality.Type20SilA
+public import Minimality.SilS0XC
 import Mathlib.Topology.GDelta.MetrizableSpace
 
 @[expose] public section

@@ -2,7 +2,7 @@ module
 
 public import MathlibSubset
 public import Minimality.SeamT1Pos
-public import Minimality.TailK1cClose2
+public import Minimality.TailK1cClose
 public import Minimality.TailK2Wire
 
 @[expose] public section
@@ -21,7 +21,7 @@ open Finset Matrix Minimality Minimality.TailK1Facts Minimality.H21 Minimality.R
   Minimality.MidAssembly Minimality.TailK2Wire
   Minimality.SeamRoute2 Minimality.MidG0SeamS Minimality.EdgeTieBridge Minimality.EdgeViewLink
   Minimality.SeamGeView32 Minimality.EdgeTieBridge.SeamInst Minimality.RowC01234N
-  Minimality.TailK1cClose Minimality.TailK1cClose2 Minimality.SeamT1Pos
+  Minimality.TailK1cClose Minimality.SeamT1Pos
 
 /-! ### Part 1: generic first-order transfer at `u = x3 - x6`, `d = x1 - x6` -/
 

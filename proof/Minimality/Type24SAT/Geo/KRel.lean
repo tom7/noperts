@@ -1,7 +1,6 @@
 module
 
 public import MathlibSubset
-public import Minimality.Type20Bridge
 public import Minimality.Type24SAT.Facets24
 public import Minimality.Type24SAT.Geo.Row
 

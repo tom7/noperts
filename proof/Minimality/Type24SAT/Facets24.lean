@@ -1,6 +1,5 @@
 module
 
-public import Minimality.Type24SAT.Sem24
 public import Minimality.SilS0XC
 
 @[expose] public section

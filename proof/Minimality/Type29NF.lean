@@ -2,7 +2,6 @@ module
 
 public import Minimality.Type29
 public import Minimality.Type16NF
-public import Minimality.Type16Cover
 
 @[expose] public section
 

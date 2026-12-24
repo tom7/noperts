@@ -2,7 +2,6 @@ module
 
 public import Minimality.ZModLemmas
 public import Minimality.CaseC18Vertex
-public import Minimality.CaseC20Bridge
 public import Minimality.DepthSepTorque
 public import Minimality.SlideDS
 
@@ -172,7 +171,7 @@ end Minimality
 
 namespace Minimality.CaseC18
 
-open Finset Filter Minimality.CaseC09 Minimality.CaseC20
+open Finset Filter Minimality.CaseC09
 open scoped RealInnerProductSpace Topology
 
 namespace Frame7
@@ -188,11 +187,6 @@ end pent
 
 namespace Shape18
 variable (S : Shape18)
-
-/-- The slide direction on `Δ = 014`'s circle: `m1+ - xb`, in frame coordinates.  This sign shows `v`
-and hides `xa`: for the edge `[m1+, v]` and the corner `m1-` the test is
-`Dc (v - m1+) (m1- - m1+) eD = (hp tm + tp hm)` (> 0), and for `xa` it is `hp > 0`. -/
-def eD : C3 := ⟨S.tp, -1, S.hp⟩
 
 end Shape18
 

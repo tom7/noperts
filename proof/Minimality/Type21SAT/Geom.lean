@@ -35,37 +35,6 @@ def TopeEx (F : S0xFac m S x) (M sg : Fin m → Bool) : Prop :=
   ∃ v : ℝ³, ∀ t, M t = true →
     (sg t = true → 0 < ⟪F.N t, v⟫) ∧ (sg t = false → ⟪F.N t, v⟫ < 0)
 
-/-- **Lemma Tilt, as the rule rows use it.**  At a view `u` whose facings are strict off the mask `M`
-(up if `pp` says up) and zero on `M` (where `pp` is the tilt sign `sg`), with a tope `sg` on `M`, with
-at least one strict facing (so `u != 0`), and a cycle that is a silhouette of `pp` with robustly
-unimodal depths, the point set is Rupert. -/
-theorem rule_leaf {k : ℕ} [NeZero k] (F : S0xFac m S x) (hx : Function.Injective x)
-    {c : ZMod k → Fin n} {pp M sg : Fin m → Bool} {u : ℝ³} (hc : Function.Injective c)
-    (hk : 3 ≤ k) (hcyc : S0xCycOK S c pp)
-    (hoff : ∀ t, M t = false → (pp t = true → 0 < ⟪F.N t, u⟫) ∧ (pp t = false → ⟪F.N t, u⟫ < 0))
-    (hon : ∀ t, M t = true → ⟪F.N t, u⟫ = 0 ∧ pp t = sg t)
-    (hstrict : ∃ t, M t = false) (ht : TopeEx F M sg)
-    (hU : RobUni (fun a : ZMod k => ⟪x (c a), u⟫)) : IsRupert (univ.image x) := by
-  obtain ⟨v, hv⟩ := ht
-  obtain ⟨t0, ht0⟩ := hstrict
-  have hu : u ≠ 0 := by
-    intro h0
-    have := hoff t0 ht0
-    cases hp : pp t0 <;> simp [hp, h0] at this
-  refine s0x_tope_rupert F hx v hc hk hcyc hu ?_ hU
-  intro t
-  by_cases hM : M t = true
-  · obtain ⟨h0, hps⟩ := hon t hM
-    obtain ⟨h1, h2⟩ := hv t hM
-    refine ⟨fun hp => ?_, fun hp => ?_⟩
-    · have : sg t = true := hps ▸ hp
-      exact Or.inr ⟨h0, h1 this⟩
-    · have : sg t = false := hps ▸ hp
-      exact Or.inr ⟨by rw [h0]; ring, by linarith [h2 this]⟩
-  · have hM' : M t = false := by simpa using hM
-    obtain ⟨h1, h2⟩ := hoff t hM'
-    exact ⟨fun hp => Or.inl (h1 hp), fun hp => Or.inl (by linarith [h2 hp])⟩
-
 /-- **Witness lemma, general form.**  If `(a, b)` has the lexicographic signs `sg` on the facets of `M`,
 then `a + delta b` has them strictly for small `delta > 0`: the tope exists. -/
 private theorem tope_of_lex2 (F : S0xFac m S x) (M sg : Fin m → Bool) (a b : ℝ³)

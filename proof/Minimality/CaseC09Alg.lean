@@ -54,19 +54,8 @@ variable (S : Shape09)
 
 /-- `k- = (1 - s-) h- / (1 - t-)`. -/
 noncomputable def km : ℝ := (1 - S.sm) * S.hm / (1 - S.tm)
-noncomputable def ap : ℝ := S.hp / S.tp
-noncomputable def bp : ℝ := S.hp / (1 - S.tp)
-noncomputable def am : ℝ := S.hm / S.tm
-noncomputable def bm : ℝ := S.hm / (1 - S.tm)
-noncomputable def dp : ℝ := S.kp / (1 - S.sp)
-noncomputable def A1 : ℝ := S.ap + S.am
 
 /-! ### The three failing hypotheses of "27.34 fails" in closed form -/
-
-/-- 27.57: `f1 = f(m1+) = (1 - t+)(b+ + b-)`. -/
-noncomputable def f1 : ℝ := (1 - S.tp) * (S.bp + S.bm)
-/-- 27.57: `f2 = f(m2+) = (1 - s+)(d+ + b-)`. -/
-noncomputable def f2 : ℝ := (1 - S.sp) * (S.dp + S.bm)
 
 /-! ### Theorem 27.48: the rim comparisons and the contradiction of the two failures -/
 

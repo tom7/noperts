@@ -1,6 +1,7 @@
 module
 
-public import Minimality.RimCert
+public import Mathlib.Analysis.Convex.KreinMilman
+public import Minimality.RobustEdge
 public import Minimality.Type16
 
 @[expose] public section

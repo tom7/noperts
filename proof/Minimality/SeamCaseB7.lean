@@ -21,21 +21,6 @@ open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Min
 
 /-! ### 1. The exact identity for `m60` -/
 
-structure Pk (D : P1Data) : Prop where
-  hs : 1 < D.s
-  hβ : 0 < D.β
-  hα : 0 < D.α
-  ht : 1 < D.t
-  he : 0 < D.e
-  hq1 : 0 < D.q1
-  hdl : 0 < D.dl
-  hdd : 0 < D.d0 - D.dl
-  hc6 : 0 < D.c6
-  hc6' : D.c6 = D.dl * (1 - D.s * D.β)
-  hKe : 0 < sKe D
-  hL0 : 0 ≤ D.L0
-  hL2 : D.L2 ≤ 0
-
 /-! ### 2. Sign facts for the multipliers -/
 
 /-! ### 3. Frame layer -/

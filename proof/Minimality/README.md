@@ -158,8 +158,7 @@ The coplanar-silhouette theorem covers T2, T7, most of T1 and most of T5
 
 **L12. The view along an edge between two quadrilaterals** (`EdgeView.lean`,
 `QuadFacets.lean`; Theorems B, B′ of `FEWER-FACES-PROOFS.md` §4–5)
-* Theorem B — `isRupert_type02`; at the entry point,
-  `not_four_quad_facets_of_isNopert` (general position).
+* Theorem B — `isRupert_type02`.
 * The tilt tests in oblique coordinates (`tiltSign_obl`) and the frame
   theorems of `EdgeView.lean` are shared by both.
 
@@ -168,9 +167,7 @@ The coplanar-silhouette theorem covers T2, T7, most of T1 and most of T5
 * Lemma T and its variants over an edge or at a vertex, with mixed tilts
   (Lemma T′) and at ties: `isRupert_triShadow_gen`, `TieSeg`,
   `TriGenFar`; the module table has the layers.
-* At the entry point: `not_two_quad_facets_vertex_of_isNopert`,
-  `not_facets_vertex_triShadow_of_isNopert`,
-  `not_facets_edge_triShadow_of_isNopert`.
+* At the entry point: `not_two_quad_facets_vertex_obtuse_of_isNopert`.
 * The per-type theorems by Lemma T are `isRupert_type10` and its siblings
   (`Type*.lean`), with `not_type10_of_isNopert_sv` and its siblings in
   `Cases.lean`.  The `_sv` statements ask general position only off the

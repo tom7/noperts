@@ -1,6 +1,7 @@
 module
 
-public import Minimality.LimitRim
+public import Mathlib.Analysis.Convex.KreinMilman
+public import Minimality.RobustCert
 
 @[expose] public section
 
@@ -121,15 +122,6 @@ theorem IsRobustUnimodal.not_weak_peaks {k : ℕ} {z : ZMod k → ℝ} (hz : IsR
 /-! ### Two triangles seen edge-on: the tilt exists (Proposition 22.2 for triangles) -/
 
 /-! ### (G1) at a view: invariance and the sides of the rim -/
-
-/-- **No two points over one point, except `e₁, e₂`** (the axle of an edge view; `e₁ = e₂`
-for a vertex view, where it says that no segment is parallel to the view). -/
-def ParOnly (V : Finset ℝ³) (u e₁ e₂ : ℝ³) : Prop :=
-  ∀ y ∈ V, ∀ y' ∈ V, y ≠ y' → cross (y' - y) u = 0 → (y = e₁ ∧ y' = e₂) ∨ (y = e₂ ∧ y' = e₁)
-
-/-- **No two points over one point** at the view `u` (no segment parallel to `u`). -/
-def NoParAt (V : Finset ℝ³) (u : ℝ³) : Prop :=
-  ∀ y ∈ V, ∀ y' ∈ V, y ≠ y' → cross (y' - y) u ≠ 0
 
 end Minimality
 

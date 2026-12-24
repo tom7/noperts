@@ -17,8 +17,6 @@ open Finset Filter Minimality Minimality.RimCell Minimality.T24.ResidueRows Mini
 
 /-- `cK Y i`: signed volume of the tetrahedron `0 2 5 i` (normal `n = (Y2-Y0) x (Y5-Y0)` applied to `Yi-Y0`). -/
 def cK (Y : Fin 7 → Fin 3 → ℝ) (i : Fin 7) : ℝ := (Matrix.of ![Y 2 - Y 0, Y 5 - Y 0, Y i - Y 0]).det
-/-- `mK Y i`: signed volume of the tetrahedron `6 4 3 i`. -/
-def mK (Y : Fin 7 → Fin 3 → ℝ) (i : Fin 7) : ℝ := (Matrix.of ![Y 4 - Y 6, Y 3 - Y 6, Y i - Y 6]).det
 
 set_option hygiene false in
 macro "gprep" : tactic => `(tactic| (

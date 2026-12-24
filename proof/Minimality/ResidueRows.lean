@@ -15,9 +15,6 @@ open Finset Minimality Minimality.RimCell Minimality.Frame Minimality.CoverOB1
 
 namespace Minimality.T24.ResidueRows
 
-/-- the hexagon `0 4 6 2 3 5` -/
-def c6 : ZMod 6 → Fin 7 := ![0, 4, 6, 2, 3, 5]
-
 /-- The metric-free facts on the frame points `Y = frameY x 1 0 2 6` of a type-24 shape
 (all consequences of `S0xFac 9 s0x_S24`, `hx3`, `s,t > 0`; each one is a tree lemma). -/
 structure Facts (Y : Fin 7 → Fin 3 → ℝ) (s t : ℝ) : Prop where

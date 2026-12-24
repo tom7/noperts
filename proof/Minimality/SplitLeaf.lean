@@ -2,7 +2,6 @@ module
 
 public import MathlibSubset
 public import Minimality.SplitRows
-public import Minimality.Type20Bridge
 public import Minimality.Type21SAT.Lex2
 
 /-!

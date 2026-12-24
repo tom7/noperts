@@ -54,10 +54,6 @@ private theorem ev_pos_sq {f g : ℝ → ℝ} (hg : Continuous g) (h0 : 0 < g 0)
 
 /-! ### The certificate -/
 
-/-- The view. -/
-noncomputable def U (s : ℝ) : ℝ³ := pt s 1 (s ^ 3)
-/-- The angular velocity: rotation about the edge line plus `s` times rotation about `n_F`. -/
-noncomputable def Om (s : ℝ) : ℝ³ := pt 1 0 s
 /-- The translation. -/
 noncomputable def Tau (L s : ℝ) : ℝ³ := pt (s ^ 2 * L / 2) 0 (-(s ^ 3))
 

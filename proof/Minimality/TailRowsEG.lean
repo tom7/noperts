@@ -20,7 +20,6 @@ def dF (Y : Fin 7 → Fin 3 → ℝ) (k : Fin 7) : ℝ :=
 def dBk (Y : Fin 7 → Fin 3 → ℝ) (k : Fin 7) : ℝ :=
   (Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y k - Y 0]).det
 def A4 (Y : Fin 7 → Fin 3 → ℝ) : ℝ := Y 4 0 + Y 4 2 - 1
-def e0d (Y : Fin 7 → Fin 3 → ℝ) : ℝ := (Matrix.of ![Y 6 - Y 4, Y 0 - Y 4, Y 6 - Y 3]).det
 
 def cr3 (u v : Fin 3 → ℝ) : Fin 3 → ℝ :=
   ![u 1 * v 2 - u 2 * v 1, u 2 * v 0 - u 0 * v 2, u 0 * v 1 - u 1 * v 0]

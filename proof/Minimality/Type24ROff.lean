@@ -4,7 +4,6 @@ public import MathlibSubset
 public import Minimality.M4Sym24
 public import Minimality.GenQuad
 public import Minimality.Type29.Hole
-public import Minimality.TentApex
 public import Minimality.Type24OutsideCbar
 
 @[expose] public section

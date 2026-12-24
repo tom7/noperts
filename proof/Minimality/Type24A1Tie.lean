@@ -1,7 +1,6 @@
 module
 
 public import Minimality.SilS0XC
-public import Minimality.TentApex
 public import Minimality.Type24OutsideCbar
 public import Minimality.M4Sym24
 public import Minimality.Type29.Hole

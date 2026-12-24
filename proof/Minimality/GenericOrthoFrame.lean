@@ -3,7 +3,6 @@ module
 public import MathlibSubset
 public import Minimality.LexCell
 public import Minimality.SplitRows
-public import Minimality.Type20Bridge
 public import Minimality.Type24SAT.Facets24
 
 /-!

@@ -30,14 +30,6 @@ open Minimality.TailK2Close (Yf Gm Gm_symm Gm_pd Delta_ne60)
 
 /-! ### Frame level: `z3 < z4` (hD0 form) and `z1 < z6` at the view `u' = x4 - x3` -/
 
-/-- `Pq = q a - p b`. -/
-noncomputable def Pqf (P3 P4 : Fin 3 → ℝ) : ℝ := P3 1 * P4 0 - P3 0 * P4 1
-/-- `a1 = det (x4 - x0, x5 - x0, x1 - x0)`. -/
-noncomputable def a1f (P4 P5 : Fin 3 → ℝ) : ℝ := dt (P4 - e0) (P5 - e0) ((![0, 0, 0] : Fin 3 → ℝ) - e0)
-/-- `LE = (a6 - a1)(-D0) + lam Pq A1`. -/
-noncomputable def LEf (P3 P4 P5 : Fin 3 → ℝ) (s t : ℝ) : ℝ :=
-  (a6f P4 P5 - a1f P4 P5) * (-D0f P3 P4 P5 s t) + lamf P3 P4 * Pqf P3 P4 * A1f P3 P4 P5
-
 macro "fe2" : tactic => `(tactic| simp only [Pqf, a1f, LEf, dt, wf, lamf, d4f, Wf, vAf, kWf, Sf, A1f,
   D0f, a6f, e0, e2, e6, Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
   Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val])

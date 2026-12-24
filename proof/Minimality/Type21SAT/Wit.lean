@@ -87,7 +87,6 @@ theorem tpSem_witness0 (F : S0xFac m S x) (u d : ℝ³) (M sg : Fin m → Bool) 
       (sg t = true → 0 < eps * ⟪F.N t, d⟫) ∧ (sg t = false → eps * ⟪F.N t, d⟫ < 0)) :
     TpSem F u M sg := tpSem_of_tope F u (witness0 F M sg d eps hs)
 
-
 /-- Reversing the tilt complements the sign vector (the encoder stores `Tp` with the lowest facet down). -/
 private theorem TopeEx.compl (F : S0xFac m S x) {M sg : Fin m → Bool} (h : TopeEx F M sg) :
     TopeEx F M (fun t => !sg t) := by
@@ -121,22 +120,6 @@ theorem tope_single (F : S0xFac m S x) (M sg : Fin m → Bool) (t0 : Fin m)
     exact ⟨fun h => absurd h (by simp), fun _ => by linarith⟩
   · simp only [ite_true]
     exact ⟨fun _ => hpos, fun h => absurd h (by simp)⟩
-
-/-- **The rule, ready for the row soundness.**  State, `TpSem` and a robust cycle give Rupert. -/
-theorem rule_leaf' {k : ℕ} [NeZero k] (F : S0xFac m S x) (hx : Function.Injective x)
-    {c : ZMod k → Fin n} {pp M sg : Fin m → Bool} {u : ℝ³} (hc : Function.Injective c)
-    (hk : 3 ≤ k) (hcyc : S0xCycOK S c pp)
-    (hoff : ∀ t, M t = false → (pp t = true → 0 < ⟪F.N t, u⟫) ∧ (pp t = false → ⟪F.N t, u⟫ < 0))
-    (hon : ∀ t, M t = true → ⟪F.N t, u⟫ = 0 ∧ pp t = sg t)
-    (hstrict : ∃ t, M t = false) (ht : TpSem F u M sg)
-    (hU : RobUni (fun a : ZMod k => ⟪x (c a), u⟫)) : IsRupert (univ.image x) := by
-  obtain ⟨t0, ht0⟩ := hstrict
-  have hu : u ≠ 0 := by
-    intro h0
-    have := hoff t0 ht0
-    cases hp : pp t0 <;> simp [hp, h0] at this
-  exact rule_leaf F hx hc hk hcyc hoff hon ⟨t0, ht0⟩
-    (tope_of_tpSem F (fun t h => (hon t h).1) hu ht) hU
 
 end Minimality.H21
 

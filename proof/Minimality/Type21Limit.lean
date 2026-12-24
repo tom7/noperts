@@ -2,7 +2,14 @@ module
 
 public import MathlibSubset
 public import Minimality.Type21Lemmas
-public import Minimality.Generic.LimitSeq
+public import Minimality.Type16Limit
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.RingTheory.RegularLocalRing.Defs
 public import Minimality.Sector
 public import Minimality.CaseC18Vertex
 public import Minimality.Type29K4
@@ -99,10 +106,6 @@ noncomputable def Facets21.ofAffine (x : Fin 7 → ℝ³) (hx : Function.Injecti
 /-! ### From a certificate to Rupertness -/
 
 /-! ### Normal-form shapes from parameters -/
-
-/-- The determinant of three coordinate vectors over a commutative ring. -/
-def dR {R : Type*} [CommRing R] (a b c : Fin 3 → R) : R :=
-  a 0 * (b 1 * c 2 - b 2 * c 1) - a 1 * (b 0 * c 2 - b 2 * c 0) + a 2 * (b 0 * c 1 - b 1 * c 0)
 
 /-- The index condition of `NoPlaneParallel`. -/
 def pp21 (τ : Fin 7 × Fin 7 × Fin 7 × Fin 7 × Fin 7) : Prop :=

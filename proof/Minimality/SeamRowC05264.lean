@@ -33,26 +33,9 @@ def sigS (Y : Fin 7 → Fin 3 → ℝ) : Fin 3 → ℝ :=
   ![Y 4 0 * (Y 5 0 + Y 5 1 + Y 5 2 - 1),
     (Y 5 0 + Y 5 1 - 1) * (Y 4 1 + Y 4 2 - 1) - Y 4 0 * Y 5 2,
     Y 5 2 * (Y 4 0 + Y 4 1 + Y 4 2 - 1)]
-/-- `M = a (1 - e - f) + d (b + c - 1)`. -/
-def MM (Y : Fin 7 → Fin 3 → ℝ) : ℝ := Y 4 0 * (1 - Y 5 1 - Y 5 2) + Y 5 0 * (Y 4 1 + Y 4 2 - 1)
 /-- interior direction used on the two vanishing cell determinants -/
 def dirS (Y : Fin 7 → Fin 3 → ℝ) : Fin 3 → ℝ :=
   (FF Y 0 + FF Y 1) • (Y 2 - Y 1) + FF Y 1 • (Y 0 - Y 1)
-
-theorem e3 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
-    Y 3 0 = 1 + s * (Y 4 0 - 1) + t * (Y 5 0 - 1) ∧ Y 3 1 = s * Y 4 1 + t * Y 5 1 ∧
-      Y 3 2 = s * Y 4 2 + t * Y 5 2 := by
-  have h := H.hx3
-  refine ⟨?_, ?_, ?_⟩
-  · have := congrFun h 0
-    simp only [Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul, H.hY0] at this
-    simp at this; linarith
-  · have := congrFun h 1
-    simp only [Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul, H.hY0] at this
-    simp at this; linarith
-  · have := congrFun h 2
-    simp only [Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul, H.hY0] at this
-    simp at this; linarith
 
 set_option hygiene false in
 macro "dexp" : tactic => `(tactic| simp only [FF, DD, rhoS, sigS, MM, dirS, Matrix.det_fin_three,

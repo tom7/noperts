@@ -1,7 +1,6 @@
 module
 public import Minimality.SlideE
 public import Minimality.Sector
-public import Minimality.EdgeConf
 
 @[expose] public section
 

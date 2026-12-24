@@ -650,24 +650,6 @@ theorem TieH.map {Q1 Q2 : Finset ℝ³} {v p q : ℝ³} {h h' : ℝ³ → ℝ} (
     obtain ⟨x, hx, rfl⟩ := Finset.mem_image.mp hy
     rw [hh, hh]; exact lt (hv x hx (fun e => hyc (by rw [e])))
 
-/-- General position for Lemma T at the line of the planes of two facets, with
-the tie allowed: no segment parallel to the line, and at the far ends `TieH`
-(far depths distinct, or a far end or the shared vertex a strict top or bottom
-of its face). Weaker than `TriGenFar` (`TriGenFar.tie`). -/
-def TriGenTie (V Q1 Q2 : Finset ℝ³) (v : ℝ³) : Prop :=
-  ∀ f1 f2 : ℝ³ →ᵃ[ℝ] ℝ, (∀ p ∈ Q1, f1 p = 0) → (∀ p ∈ V, p ∉ Q1 → f1 p < 0) →
-    (∀ p ∈ Q2, f2 p = 0) → (∀ p ∈ V, p ∉ Q2 → f2 p < 0) →
-    ∀ e : ℝ³, e ≠ 0 → f1 (v + e) = 0 → f2 (v + e) = 0 →
-      (∀ p ∈ V, ∀ q ∈ V, p ≠ q → ∀ c : ℝ, q - p ≠ c • e) ∧
-      ∀ p ∈ Q1, ∀ q ∈ Q2, p ≠ q → (∀ p' ∈ Q1, f2 p ≤ f2 p') → (∀ q' ∈ Q2, f1 q ≤ f1 q') →
-        TieH Q1 Q2 v p q (fun x => ⟪x, e⟫)
-
-theorem TriGenFar.tie {V Q1 Q2 : Finset ℝ³} {v : ℝ³} (h : TriGenFar V Q1 Q2 v) :
-    TriGenTie V Q1 Q2 v := by
-  intro f1 f2 z1 n1 z2 n2 e he e1 e2
-  obtain ⟨hpar, hfar⟩ := h f1 f2 z1 n1 z2 n2 e he e1 e2
-  exact ⟨hpar, fun p hp q hq hpq h1 h2 => Or.inl (hfar p hp q hq hpq h1 h2)⟩
-
 /-- Three heights, the first two different: one of the first two is the strict
 top or bottom of the three. -/
 private theorem three_heights {hv hp hw : ℝ} (h : hv ≠ hp) :
@@ -724,40 +706,6 @@ theorem MidPair.map [DecidableEq ℝ³] {Q1 Q2 : Finset ℝ³} {far1 far2 far1' 
       fun f => np (h2 p hp f), fun f => nq (h2 q hq f)⟩)
   · exact Or.inr (Or.inr ⟨fun h => a ((mem _ _).mp h), fun h => b ((mem _ _).mp h),
       fun h => c ((mem _ _).mp h), fun h => d ((mem _ _).mp h)⟩)
-
-/-- The former general position `TriGenTriN`, kept for reference: as `TriGenTri`, with no segment
-at all parallel to the line of the planes.  `TriGenTriN.weaken` gives `TriGenTri`; `TriGenTriN.tie`
-gives `TriGenTie`. -/
-def TriGenTriN (V Q1 Q2 : Finset ℝ³) (v : ℝ³) : Prop :=
-  ∀ f1 f2 : ℝ³ →ᵃ[ℝ] ℝ, (∀ p ∈ Q1, f1 p = 0) → (∀ p ∈ V, p ∉ Q1 → f1 p < 0) →
-    (∀ p ∈ Q2, f2 p = 0) → (∀ p ∈ V, p ∉ Q2 → f2 p < 0) →
-    ∀ e : ℝ³, e ≠ 0 → f1 (v + e) = 0 → f2 (v + e) = 0 →
-      (∀ p ∈ V, ∀ q ∈ V, p ≠ q → ∀ c : ℝ, q - p ≠ c • e) ∧
-      ∀ p ∈ Q1, ∀ q ∈ Q2, p ≠ q → (∀ p' ∈ Q1, f2 p ≤ f2 p') → (∀ q' ∈ Q2, f1 q ≤ f1 q') →
-        ⟪p, e⟫ ≠ ⟪q, e⟫ ∨ ⟪p, e⟫ ≠ ⟪v, e⟫
-
-/-- General position for Lemma T when one face is a triangle: **segments parallel to the line of
-the planes allowed between two middles of one face, or two hidden vertices** (`MidPair`;
-FEWER-FACES-PROOFS.md Proposition 23.19 (2), (3): such a pair changes no corner and no chain
-extreme), and the far ends do not tie with each other and with the shared vertex at once (a
-coincidence of codimension 2).  With a triangle face this gives `TriGenTieR` (`TriGenTri.tieR`
-in `TieFrame`).  The earlier form, with no parallel segment at all, is `TriGenTriN`. -/
-def TriGenTri (V Q1 Q2 : Finset ℝ³) (v : ℝ³) : Prop :=
-  ∀ f1 f2 : ℝ³ →ᵃ[ℝ] ℝ, (∀ p ∈ Q1, f1 p = 0) → (∀ p ∈ V, p ∉ Q1 → f1 p < 0) →
-    (∀ p ∈ Q2, f2 p = 0) → (∀ p ∈ V, p ∉ Q2 → f2 p < 0) →
-    ∀ e : ℝ³, e ≠ 0 → f1 (v + e) = 0 → f2 (v + e) = 0 →
-      (∀ p ∈ V, ∀ q ∈ V, p ≠ q → ∀ c : ℝ, q - p = c • e →
-        MidPair Q1 Q2 (fun p => ∀ p' ∈ Q1, f2 p ≤ f2 p') (fun q => ∀ q' ∈ Q2, f1 q ≤ f1 q')
-          p q) ∧
-      ∀ p ∈ Q1, ∀ q ∈ Q2, p ≠ q → (∀ p' ∈ Q1, f2 p ≤ f2 p') → (∀ q' ∈ Q2, f1 q ≤ f1 q') →
-        ⟪p, e⟫ ≠ ⟪q, e⟫ ∨ ⟪p, e⟫ ≠ ⟪v, e⟫
-
-/-- No parallel segment at all gives `TriGenTri`. -/
-private theorem TriGenTriN.weaken {V Q1 Q2 : Finset ℝ³} {v : ℝ³} (h : TriGenTriN V Q1 Q2 v) :
-    TriGenTri V Q1 Q2 v := by
-  intro f1 f2 z1 n1 z2 n2 e he e1 e2
-  obtain ⟨hpar, hfar⟩ := h f1 f2 z1 n1 z2 n2 e he e1 e2
-  exact ⟨fun p hp q hq hpq c hc => absurd hc (hpar p hp q hq hpq c), hfar⟩
 
 /-- A triangle `{v, p, w}` (`v`, `p` given, distinct): its points are `v`, `p` and
 one more. -/
@@ -818,38 +766,6 @@ theorem exists_strict_top_of_tri {Q1 Q2 : Finset ℝ³} {v p q e : ℝ³}
       · exact absurd rfl hxv
       · exact hst.1
       · exact hst.2
-
-/-- **The far-end condition from a triangle face**: `TriGenTri` (whatever it allows of parallel
-segments) gives `TieH` at the far ends. -/
-theorem TriGenTri.far {V Q1 Q2 : Finset ℝ³} {v : ℝ³}
-    (hint : Q1 ∩ Q2 = {v}) (hcard : Q1.card = 3 ∨ Q2.card = 3) (h : TriGenTri V Q1 Q2 v) :
-    ∀ f1 f2 : ℝ³ →ᵃ[ℝ] ℝ, (∀ p ∈ Q1, f1 p = 0) → (∀ p ∈ V, p ∉ Q1 → f1 p < 0) →
-    (∀ p ∈ Q2, f2 p = 0) → (∀ p ∈ V, p ∉ Q2 → f2 p < 0) →
-    ∀ e : ℝ³, e ≠ 0 → f1 (v + e) = 0 → f2 (v + e) = 0 →
-      ∀ p ∈ Q1, ∀ q ∈ Q2, p ≠ q → (∀ p' ∈ Q1, f2 p ≤ f2 p') → (∀ q' ∈ Q2, f1 q ≤ f1 q') →
-        TieH Q1 Q2 v p q (fun x => ⟪x, e⟫) := by
-  intro f1 f2 z1 n1 z2 n2 e he e1 e2
-  obtain ⟨-, hfar⟩ := h f1 f2 z1 n1 z2 n2 e he e1 e2
-  intro p hp q hq hpq hpm hqm
-  have hv1 : v ∈ Q1 := (Finset.mem_inter.mp (hint ▸ Finset.mem_singleton_self v)).1
-  have hv2 : v ∈ Q2 := (Finset.mem_inter.mp (hint ▸ Finset.mem_singleton_self v)).2
-  have only : ∀ x ∈ Q1, x ∈ Q2 → x = v := by
-    intro x h1 h2
-    have : x ∈ Q1 ∩ Q2 := Finset.mem_inter.mpr ⟨h1, h2⟩
-    rwa [hint, Finset.mem_singleton] at this
-  rcases hfar p hp q hq hpq hpm hqm with hne | hpv
-  · exact Or.inl hne
-  by_cases ht : ⟪p, e⟫ = ⟪q, e⟫
-  swap
-  · exact Or.inl ht
-  right
-  exact exists_strict_top_of_tri hcard hv1 hv2 hp hq ht hpv
-
-theorem TriGenTriN.tie {V Q1 Q2 : Finset ℝ³} {v : ℝ³}
-    (hint : Q1 ∩ Q2 = {v}) (hcard : Q1.card = 3 ∨ Q2.card = 3) (h : TriGenTriN V Q1 Q2 v) :
-    TriGenTie V Q1 Q2 v := fun f1 f2 z1 n1 z2 n2 e he e1 e2 =>
-  ⟨(h f1 f2 z1 n1 z2 n2 e he e1 e2).1,
-    TriGenTri.far hint hcard h.weaken f1 f2 z1 n1 z2 n2 e he e1 e2⟩
 
 set_option maxHeartbeats 4000000 in
 /-- The core of `isRupert_edge_frame_tie` in the mixed sectors, for given chains and a
@@ -1132,19 +1048,6 @@ theorem TieHE.map {Q1 Q2 : Finset ℝ³} {v w p q : ℝ³} {h h' : ℝ³ → ℝ
     rcases hu with rfl | rfl
     · exact Or.inl rfl
     · exact Or.inr rfl
-
-/-- General position for Lemma T along an edge with the tie allowed: no other
-segment parallel to the edge, and `TieHE` at the far ends. Weaker than `EdgeFar`
-(`EdgeFar.tie`). -/
-def EdgeTie (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) : Prop :=
-  (∀ p ∈ V, ∀ q ∈ V, p ≠ q → ({p, q} : Finset ℝ³) ≠ {v, w} → ∀ c : ℝ, q - p ≠ c • (w - v)) ∧
-  ∀ f1 f2 : ℝ³ →ᵃ[ℝ] ℝ, (∀ p ∈ Q1, f1 p = 0) → (∀ p ∈ V, p ∉ Q1 → f1 p < 0) →
-    (∀ p ∈ Q2, f2 p = 0) → (∀ p ∈ V, p ∉ Q2 → f2 p < 0) →
-    ∀ p ∈ Q1, ∀ q ∈ Q2, p ≠ q → (∀ p' ∈ Q1, f2 p ≤ f2 p') → (∀ q' ∈ Q2, f1 q ≤ f1 q') →
-      TieHE Q1 Q2 v w p q (fun x => ⟪x, w - v⟫)
-
-theorem EdgeFar.tie {V Q1 Q2 : Finset ℝ³} {v w : ℝ³} (h : EdgeFar V Q1 Q2 v w) : EdgeTie V Q1 Q2 v w :=
-  ⟨h.1, fun f1 f2 z1 n1 z2 n2 p hp q hq hpq h1 h2 => Or.inl (h.2 f1 f2 z1 n1 z2 n2 p hp q hq hpq h1 h2)⟩
 
 /-- A triangle face `{v, w, p}` through the edge `v w` settles the tie: of three
 heights with `h v ≠ h w`, `v` or `w` is the strict top or bottom. -/

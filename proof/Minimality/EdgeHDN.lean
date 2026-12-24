@@ -1,6 +1,7 @@
 module
 
-public import Minimality.LimitRim
+public import Mathlib.Analysis.Convex.KreinMilman
+public import Minimality.RobustCert
 
 @[expose] public section
 

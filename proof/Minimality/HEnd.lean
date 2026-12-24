@@ -11,19 +11,6 @@ open Filter
 
 /-! ### Coordinates: points and affine functions -/
 
-/-- A point in the horizontal-end frame `(x, y, z)`. -/
-structure V3 where
-  x : ℝ
-  y : ℝ
-  z : ℝ
-
-/-- An affine function `a x + b y + c z + d`. -/
-structure Fc where
-  a : ℝ
-  b : ℝ
-  c : ℝ
-  d : ℝ
-
 /-- A cyclic sequence in which every index except `t` has a larger neighbour is unimodal
 (given distinct values). -/
 theorem isCyclicUnimodal_of_top {k : ℕ} [NeZero k] (hk : 2 ≤ k) {z : ZMod k → ℝ}

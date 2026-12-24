@@ -320,22 +320,6 @@ theorem isRupert_edgePair_robust {v w a b c : ℝ³} (V : Finset ℝ³)
 
 /-! ### General position up to single ties -/
 
-/-- **At most one tie at the view `u`**: two pairs of distinct points of `V` with equal depths
-along `u` are the same pair. -/
-def OneTieAt (V : Finset ℝ³) (u : ℝ³) : Prop :=
-  ∀ s ∈ V, ∀ t ∈ V, ∀ s' ∈ V, ∀ t' ∈ V, s ≠ t → s' ≠ t' → ⟪s, u⟫ = ⟪t, u⟫ →
-    ⟪s', u⟫ = ⟪t', u⟫ → (s = s' ∧ t = t') ∨ (s = t' ∧ t = s')
-
-/-- **General position up to single ties** (the replacement of `GenPos` in the tie-tolerant
-entry theorems): no two segments between points of `V` are parallel (the first clause of
-`GenPos`), and at the view along each segment at most one pair of points has equal depths
-(`GenPos` asks for none).  Both failures are of codimension 2: a segment parallel to another,
-or a segment orthogonal to two others. -/
-structure GenPosTie (V : Finset ℝ³) : Prop where
-  par : ∀ a ∈ V, ∀ b ∈ V, ∀ c ∈ V, ∀ d ∈ V, a ≠ b → c ≠ d → ({a, b} : Finset ℝ³) ≠ {c, d} →
-    ∀ t : ℝ, b - a ≠ t • (d - c)
-  tie : ∀ v ∈ V, ∀ w ∈ V, v ≠ w → OneTieAt V (w - v)
-
 /-! ### Robust unimodality by perturbation (Lemma 18.4 (α) for an explicit family) -/
 
 end Minimality

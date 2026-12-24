@@ -94,9 +94,6 @@ end Frame18
 namespace Frame18
 variable {x : Fin 7 → ℝ³} (F : Frame18 x)
 
-/-- The depth of the point `j` along the view of `T_A` (`m1+ - xa`). -/
-noncomputable def dA (j : Fin 7) : ℝ := F.toFrame7.GG (F.toFrame7.ptC j) ⟨F.S.tp - 1, 0, F.S.hp⟩
-
 end Frame18
 
 namespace Frame18

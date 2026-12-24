@@ -1,7 +1,6 @@
 module
 
 public import Minimality.Type21Lemmas
-public import Minimality.RimCert
 public import Minimality.Type29K4
 
 @[expose] public section
