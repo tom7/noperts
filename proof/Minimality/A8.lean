@@ -39,7 +39,6 @@ public import Minimality.TailK2Wire
 public import Minimality.TailClassALits
 public import Minimality.TailTies
 public import Minimality.Type24Chamber
-public import Minimality.TriView246
 public import Minimality.Type24ViewCell
 public import Minimality.RCell24
 public import Minimality.ViewP

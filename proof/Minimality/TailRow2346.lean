@@ -20,7 +20,6 @@ def dA1 (Y : Fin 7 → Fin 3 → ℝ) : ℝ := (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0
 def dA2 (Y : Fin 7 → Fin 3 → ℝ) : ℝ := (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 2 - Y 0]).det
 def dA6 (Y : Fin 7 → Fin 3 → ℝ) : ℝ := (Matrix.of ![Y 4 - Y 0, Y 5 - Y 0, Y 6 - Y 0]).det
 def dB2 (Y : Fin 7 → Fin 3 → ℝ) : ℝ := (Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 2 - Y 0]).det
-def dg (Y : Fin 7 → Fin 3 → ℝ) : ℝ := (Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det
 def dD4 (Y : Fin 7 → Fin 3 → ℝ) : ℝ := (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 4 - Y 2]).det
 
 set_option hygiene false in

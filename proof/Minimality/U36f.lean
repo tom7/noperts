@@ -28,13 +28,6 @@ namespace Minimality.U36f
 
 variable {x : Fin 7 → ℝ³}
 
-def r2605 : ZMod 4 → Fin 7 := ![2, 6, 0, 5]
-
-theorem r2605_inj : Function.Injective r2605 := by decide
-
-theorem r2605_path : S0xPathUD s0x_S24 r2605 {1, 2, 5} {3, 4, 6} := by
-  unfold S0xPathUD; decide
-
 theorem inner_V236 (F : S0xFac 9 s0x_S24 x) (t : Fin 9) :
     ⟪F.N t, footVec (x 2) (x 6) (x 3)⟫ =
       (F.f t (x 2) - F.f t (x 3)) - footLam (x 2) (x 6) (x 3) * (F.f t (x 2) - F.f t (x 6)) := by

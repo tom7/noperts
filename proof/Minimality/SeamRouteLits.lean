@@ -1,7 +1,6 @@
 module
 public import Minimality.SeamInstances
 public import Minimality.MidG0SeamS
-public import Minimality.SeamView53
 
 @[expose] public section
 
@@ -14,7 +13,7 @@ open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Min
   Minimality.MidQuad2 Minimality.T24.SAT Minimality.LexCell Minimality.MidAssembly
   Minimality.MidTiltFix Minimality.MidTwoView Minimality.MidG0 Minimality.MidG0Seam
   Minimality.MidG0SeamR Minimality.T24 Minimality.T24.TailHinge Minimality.Frame Minimality.T24.M4
-  Minimality.MidG0SeamS Minimality.Seam295 Minimality.Seam297 Minimality.EdgeTieBridge
+  Minimality.MidG0SeamS Minimality.EdgeTieBridge
   Minimality.EdgeTieBridge.SeamInst
 
 /-- Orientation of the corner frame: `det E = det3 (x0-x1) (x2-x1) (x6-x1)`. -/

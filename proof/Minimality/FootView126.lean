@@ -91,35 +91,6 @@ theorem v126_pos_of_ob1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hO : OB1
     exact div_nonneg (by nlinarith) hM00.le
   exact ⟨hA, hB, hM00, hmu⟩
 
-theorem h126_eq {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (hM : M00_126 x ≠ 0) (i : Fin 7) :
-    h126 x i = (Yf x i 1 + Yf x i 2) - Yf x i 0 * mu126 x := by
-  have hE := frameE_det_ne_of_fac F
-  have hi : x i - x 1 = emb (frameE x 1 0 2 6) (Yf x i) := by
-    rw [sub_eq_iff_eq_add']
-    exact frame_eq x 1 0 2 6 hE i
-  have hV : V126 x = emb (frameE x 1 0 2 6) ![0, A126 x, B126 x] := by
-    rw [V126, emb_frameE_eq]
-    simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
-  have hG : (frameE x 1 0 2 6)ᵀ * frameE x 1 0 2 6 = Gm x := by
-    ext a b
-    simp [Gm, frameGram, Matrix.mul_apply, Fin.sum_univ_three, frameE, PiLp.inner_apply]
-    ring
-  rw [h126, hi, hV, inner_emb, hG]
-  simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_three, Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.cons_val]
-  have hs01 : Gm x 1 0 = Gm x 0 1 := by
-    simpa [Gm] using (congr_fun (congr_fun (Minimality.TailK2Close.Gm_symm x) 1) 0).symm
-  have hs02 : Gm x 2 0 = Gm x 0 2 := by
-    simpa [Gm] using (congr_fun (congr_fun (Minimality.TailK2Close.Gm_symm x) 2) 0).symm
-  have hs12 : Gm x 2 1 = Gm x 1 2 := by
-    simpa [Gm] using (congr_fun (congr_fun (Minimality.TailK2Close.Gm_symm x) 2) 1).symm
-  rw [hs01, hs02, hs12]
-  unfold mu126 A126 B126 M00_126 at *
-  have hM' : Gm x 2 2 * Gm x 1 1 - Gm x 1 2 ^ 2 ≠ 0 := by rw [mul_comm]; exact hM
-  field_simp [hM, hM']
-  ring
-
 private theorem h126_260 {x : Fin 7 → ℝ³} (_F : S0xFac 9 s0x_S24 x) (hM : M00_126 x ≠ 0) :
     h126 x 2 = 1 ∧ h126 x 6 = 1 ∧ h126 x 0 = -mu126 x := by
   have h2 : h126 x 2 = 1 := by

@@ -1,7 +1,7 @@
 module
 
 public import Minimality.EdgeChords
-public import Minimality.QuadFacets
+public import Minimality.EdgeView
 
 @[expose] public section
 

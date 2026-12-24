@@ -155,8 +155,8 @@ The coplanar-silhouette theorem covers T2, T7, most of T1 and most of T5
 * `exists_lowerChain'`, `cross2_pos_of_consecutive'`, `isRupert_edgeOn_dir`,
   `isRupert_cycle_edgeOn`, `isRupert_caseI`, `isRupert_caseII`.
 
-**L12. The view along an edge between two quadrilaterals** (`EdgeView.lean`,
-`QuadFacets.lean`; Theorems B, B′ of `FEWER-FACES-PROOFS.md` §4–5)
+**L12. The view along an edge between two quadrilaterals** (`EdgeView.lean`;
+Theorems B, B′ of `FEWER-FACES-PROOFS.md` §4–5)
 * Theorem B — `isRupert_type02`.
 * The tilt tests in oblique coordinates (`tiltSign_obl`) and the frame
   theorems of `EdgeView.lean` are shared by both.
@@ -235,7 +235,6 @@ and others) are not listed row by row.
 | `FaceChain` | L11, the lower chain | `mem_convexHull_of_between`, `ConvPos`, `cross2_pos_of_consecutive'`, `exists_lowerChain'` |
 | `FaceFive` | L11, Theorem A | `isRupert_edgeOn_dir`, `isRupert_cycle_edgeOn`, `isRupert_caseI`, `isRupert_caseII`, `isRupert_of_card_seven_of_facet` |
 | `EdgeView` | L12, Theorems B, B′ (types 02, 05, general position) | `cycles02_A1B6`, `tiltSign_obl`, `isRupert_type02_frame`, `sheets_on_chord`, `isRupert_type02` |
-| `QuadFacets` | L12, four quadrilateral facets | `card_inter_le_two_of_facets`, `quad_facets_classify`, `quadSidesOK_of_facets`, `isRupert_of_four_quad_facets` |
 | `TriShadow` | L13, Lemma T (triangle shadow), oblique frame | `tri_localMax_unique`, `oblPt_inj`, `isRupert_of_tilted_localMax`, `TriSeq` |
 | `TriShadow2` | L13, coordinate definitions for Lemma T over an edge (two vertices over the apex) | — |
 | `TriShadowChord` | L13, Lemma T′: a mixed tilt with the far-side test as `TiltOK`; a point on the far side hidden by the tilt | `isRupert_triShadow_tilt`, `chord_tiltOK` |

@@ -176,7 +176,6 @@ public import Minimality.OffBandShape
 public import Minimality.HeadLeafR
 public import Minimality.TailTauPos
 public import Minimality.OffBandT2Cert
-public import Minimality.TriView246
 public import Minimality.Type24SAT.K24.CornerOB1
 public import Minimality.TailK2Wire
 public import Minimality.Type24Chamber
@@ -403,11 +402,6 @@ theorem not_isNopert_of_realizes_big_face {x : Fin 7 → ℝ³} (hx : Function.I
     omega
   have := facet_card_le_four_of_isNopert _ _ h hV hsub (Minimality.isFacet_of_realizesFaces hR hf)
   omega
-
-/-- Split on general position: a per-type theorem with `n` general-position hypotheses
-closes the generic case; `spec` is the special-position case. -/
-theorem byGen1 {P : Prop} (key : P → False) (spec : ¬ P → False) : False :=
-  (Classical.em P).elim key spec
 
 /-- Cor. T1 for a realized type: two quadrilateral faces `q1`, `q2` meeting only in `v`, under
 general position `TriGenTieO` (the triple tie settled by Theorems 24.5 and 24.8, including a

@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Convex.KreinMilman
 public import Mathlib.GroupTheory.CosetCover
-public import Minimality.QuadFacets
+public import Minimality.EdgeView
 
 @[expose] public section
 

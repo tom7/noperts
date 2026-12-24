@@ -151,107 +151,7 @@ theorem n8_V236 (F : S0xFac 9 s0x_S24 x) (h1 : footLam (x 2) (x 6) (x 3) < 1) :
 
 /-! ### the four quadrants -/
 
-def rim260 : ZMod 3 → Fin 7 := ![2, 6, 0]
-def rim2640 : ZMod 4 → Fin 7 := ![2, 6, 4, 0]
-def rim26405 : ZMod 5 → Fin 7 := ![2, 6, 4, 0, 5]
-
-private theorem rim260_inj : Function.Injective rim260 := by decide
-private theorem rim2640_inj : Function.Injective rim2640 := by decide
-private theorem rim26405_inj : Function.Injective rim26405 := by decide
-
-private theorem rim260_path : S0xPathUD s0x_S24 rim260 {0, 1, 5} {2, 4} := by unfold S0xPathUD; decide
-private theorem rim2640_path : S0xPathUD s0x_S24 rim2640 {0, 4, 5} {2, 3, 8} := by unfold S0xPathUD; decide
-private theorem rim26405_path : S0xPathUD s0x_S24 rim26405 {2, 4, 5} {3, 6, 8} := by unfold S0xPathUD; decide
-
-private theorem unimodal_two (z : ZMod 2 → ℝ) (hinj : Function.Injective z) : IsCyclicUnimodal z := by
-  have h01 : z 0 ≠ z 1 := fun h => absurd (hinj h) (by decide)
-  by_cases h : z 1 < z 0
-  · refine isCyclicUnimodal_of_top (le_refl 2) hinj 0 ?_
-    intro i hi
-    fin_cases i
-    · exact absurd rfl hi
-    · left; exact h
-  · have h' : z 0 < z 1 := lt_of_le_of_ne (not_lt.1 h) h01
-    refine isCyclicUnimodal_of_top (le_refl 2) hinj 1 ?_
-    intro i hi
-    fin_cases i
-    · left; exact h'
-    · exact absurd rfl hi
-
 variable {F : S0xFac 9 s0x_S24 x}
-
-/-- Quadrant 1: `N2 < 0, N4 < 0`, 3-rim `2 - 6 - 0`. -/
-theorem q1_close (hS : Sig6 F) (h2 : ⟪F.N 2, footVec (x 2) (x 6) (x 3)⟫ < 0)
-    (h4 : ⟪F.N 4, footVec (x 2) (x 6) (x 3)⟫ < 0)
-    (n60 : ⟪x 6, footVec (x 2) (x 6) (x 3)⟫ ≠ ⟪x 0, footVec (x 2) (x 6) (x 3)⟫) : LCTriAny F := by
-  obtain ⟨s0, s1, s5, s3, s6, s8⟩ := hS
-  have hx := Minimality.H24.SAT.inj_of_fac F
-  have cell : CellAt F {0, 1, 5} {2, 4} (footVec (x 2) (x 6) (x 3)) := by
-    refine ⟨fun t ht => ?_, fun t ht => ?_⟩
-    · simp only [Finset.mem_insert, Finset.mem_singleton] at ht
-      rcases ht with rfl | rfl | rfl <;> assumption
-    · simp only [Finset.mem_insert, Finset.mem_singleton] at ht
-      rcases ht with rfl | rfl <;> assumption
-  have hdist : Function.Injective (skipAt (m := 2) (fun i => ⟪x (rim260 i), footVec (x 2) (x 6) (x 3)⟫) 0) := by
-    intro i j hij
-    fin_cases i <;> fin_cases j <;> first
-      | rfl
-      | exact absurd hij n60 | exact absurd hij.symm n60
-  exact ⟨7, 2, 6, 3, by decide, by decide, by decide,
-    lcRows_of_cell F (f := 7) (by decide) (by decide) (by decide) (N := 2) (by norm_num) rim260 rim260_inj rfl rfl
-      (by decide) rim260_path cell (hfac_of_tri F (by decide)) (unimodal_two _ hdist)⟩
-
-/-- Quadrant 2: `N2 > 0, N4 < 0`, 4-rim `2 - 6 - 0 - 5` (`U36f`). -/
-theorem q2_close (hS : Sig6 F) (h2 : 0 < ⟪F.N 2, footVec (x 2) (x 6) (x 3)⟫)
-    (h4 : ⟪F.N 4, footVec (x 2) (x 6) (x 3)⟫ < 0)
-    (n60 : ⟪x 6, footVec (x 2) (x 6) (x 3)⟫ ≠ ⟪x 0, footVec (x 2) (x 6) (x 3)⟫)
-    (n65 : ⟪x 6, footVec (x 2) (x 6) (x 3)⟫ ≠ ⟪x 5, footVec (x 2) (x 6) (x 3)⟫)
-    (n05 : ⟪x 0, footVec (x 2) (x 6) (x 3)⟫ ≠ ⟪x 5, footVec (x 2) (x 6) (x 3)⟫) : LCTriAny F := by
-  obtain ⟨s0, s1, s5, s3, s6, s8⟩ := hS
-  have hx := Minimality.H24.SAT.inj_of_fac F
-  have cell : CellAt F {1, 2, 5} {3, 4, 6} (footVec (x 2) (x 6) (x 3)) := by
-    refine ⟨fun t ht => ?_, fun t ht => ?_⟩
-    · simp only [Finset.mem_insert, Finset.mem_singleton] at ht
-      rcases ht with rfl | rfl | rfl <;> assumption
-    · simp only [Finset.mem_insert, Finset.mem_singleton] at ht
-      rcases ht with rfl | rfl | rfl <;> assumption
-  have hdist : Function.Injective
-      (skipAt (m := 3) (fun i => ⟪x (U36f.r2605 i), footVec (x 2) (x 6) (x 3)⟫) 0) := by
-    intro i j hij
-    fin_cases i <;> fin_cases j <;> first
-      | rfl
-      | exact absurd hij n60 | exact absurd hij.symm n60
-      | exact absurd hij n65 | exact absurd hij.symm n65
-      | exact absurd hij n05 | exact absurd hij.symm n05
-  exact ⟨7, 2, 6, 3, by decide, by decide, by decide,
-    lcRows_of_cell_four F (f := 7) (by decide) (by decide) (by decide) U36f.r2605 U36f.r2605_inj rfl rfl
-      (by decide) U36f.r2605_path cell (hfac_of_tri F (by decide)) hdist⟩
-
-/-- Quadrant 3: `N2 < 0, N4 > 0`, 4-rim `2 - 6 - 4 - 0`. -/
-theorem q3_close (hS : Sig6 F) (h2 : ⟪F.N 2, footVec (x 2) (x 6) (x 3)⟫ < 0)
-    (h4 : 0 < ⟪F.N 4, footVec (x 2) (x 6) (x 3)⟫)
-    (n64 : ⟪x 6, footVec (x 2) (x 6) (x 3)⟫ ≠ ⟪x 4, footVec (x 2) (x 6) (x 3)⟫)
-    (n60 : ⟪x 6, footVec (x 2) (x 6) (x 3)⟫ ≠ ⟪x 0, footVec (x 2) (x 6) (x 3)⟫)
-    (n40 : ⟪x 4, footVec (x 2) (x 6) (x 3)⟫ ≠ ⟪x 0, footVec (x 2) (x 6) (x 3)⟫) : LCTriAny F := by
-  obtain ⟨s0, s1, s5, s3, s6, s8⟩ := hS
-  have hx := Minimality.H24.SAT.inj_of_fac F
-  have cell : CellAt F {0, 4, 5} {2, 3, 8} (footVec (x 2) (x 6) (x 3)) := by
-    refine ⟨fun t ht => ?_, fun t ht => ?_⟩
-    · simp only [Finset.mem_insert, Finset.mem_singleton] at ht
-      rcases ht with rfl | rfl | rfl <;> assumption
-    · simp only [Finset.mem_insert, Finset.mem_singleton] at ht
-      rcases ht with rfl | rfl | rfl <;> assumption
-  have hdist : Function.Injective
-      (skipAt (m := 3) (fun i => ⟪x (rim2640 i), footVec (x 2) (x 6) (x 3)⟫) 0) := by
-    intro i j hij
-    fin_cases i <;> fin_cases j <;> first
-      | rfl
-      | exact absurd hij n64 | exact absurd hij.symm n64
-      | exact absurd hij n60 | exact absurd hij.symm n60
-      | exact absurd hij n40 | exact absurd hij.symm n40
-  exact ⟨7, 2, 6, 3, by decide, by decide, by decide,
-    lcRows_of_cell_four F (f := 7) (by decide) (by decide) (by decide) rim2640 rim2640_inj rfl rfl
-      (by decide) rim2640_path cell (hfac_of_tri F (by decide)) hdist⟩
 
 /-- The depth alternation of the 5-rim `6, 4, 0, 5` at `V236`. -/
 def Alt236 (x : Fin 7 → ℝ³) : Prop :=
@@ -260,76 +160,10 @@ def Alt236 (x : Fin 7 → ℝ³) : Prop :=
     max ⟪x 6, footVec (x 2) (x 6) (x 3)⟫ ⟪x 0, footVec (x 2) (x 6) (x 3)⟫ <
       min ⟪x 4, footVec (x 2) (x 6) (x 3)⟫ ⟪x 5, footVec (x 2) (x 6) (x 3)⟫
 
-/-- Quadrant 4: `N2 > 0, N4 > 0`, 5-rim `2 - 6 - 4 - 0 - 5`, depths not alternating. -/
-theorem q4_close (hS : Sig6 F) (h2 : 0 < ⟪F.N 2, footVec (x 2) (x 6) (x 3)⟫)
-    (h4 : 0 < ⟪F.N 4, footVec (x 2) (x 6) (x 3)⟫)
-    (n64 : ⟪x 6, footVec (x 2) (x 6) (x 3)⟫ ≠ ⟪x 4, footVec (x 2) (x 6) (x 3)⟫)
-    (n60 : ⟪x 6, footVec (x 2) (x 6) (x 3)⟫ ≠ ⟪x 0, footVec (x 2) (x 6) (x 3)⟫)
-    (n65 : ⟪x 6, footVec (x 2) (x 6) (x 3)⟫ ≠ ⟪x 5, footVec (x 2) (x 6) (x 3)⟫)
-    (n40 : ⟪x 4, footVec (x 2) (x 6) (x 3)⟫ ≠ ⟪x 0, footVec (x 2) (x 6) (x 3)⟫)
-    (n45 : ⟪x 4, footVec (x 2) (x 6) (x 3)⟫ ≠ ⟪x 5, footVec (x 2) (x 6) (x 3)⟫)
-    (n05 : ⟪x 0, footVec (x 2) (x 6) (x 3)⟫ ≠ ⟪x 5, footVec (x 2) (x 6) (x 3)⟫)
-    (hA : ¬ Alt236 x) : LCTriAny F := by
-  obtain ⟨s0, s1, s5, s3, s6, s8⟩ := hS
-  have hx := Minimality.H24.SAT.inj_of_fac F
-  have cell : CellAt F {2, 4, 5} {3, 6, 8} (footVec (x 2) (x 6) (x 3)) := by
-    refine ⟨fun t ht => ?_, fun t ht => ?_⟩
-    · simp only [Finset.mem_insert, Finset.mem_singleton] at ht
-      rcases ht with rfl | rfl | rfl <;> assumption
-    · simp only [Finset.mem_insert, Finset.mem_singleton] at ht
-      rcases ht with rfl | rfl | rfl <;> assumption
-  set V := footVec (x 2) (x 6) (x 3) with hV
-  set z : ZMod 4 → ℝ := skipAt (m := 4) (fun i => ⟪x (rim26405 i), V⟫) 0 with hz
-  have e0 : z 0 = ⟪x 6, V⟫ := rfl
-  have e1 : z 1 = ⟪x 4, V⟫ := rfl
-  have e2 : z 2 = ⟪x 0, V⟫ := rfl
-  have e3 : z 3 = ⟪x 5, V⟫ := rfl
-  have hdist : Function.Injective z := by
-    intro i j hij
-    fin_cases i <;> fin_cases j <;> first
-      | rfl
-      | (exfalso; first
-          | exact n64 hij | exact n64 hij.symm | exact n60 hij | exact n60 hij.symm
-          | exact n65 hij | exact n65 hij.symm | exact n40 hij | exact n40 hij.symm
-          | exact n45 hij | exact n45 hij.symm | exact n05 hij | exact n05 hij.symm)
-  have hU : IsCyclicUnimodal z := by
-    refine RimCell.isCyclicUnimodal_four z hdist ?_ ?_
-    · rw [e0, e1, e2, e3]
-      by_contra hc
-      push Not at hc
-      obtain ⟨c1, c2, c3, c4⟩ := hc
-      have l1 : ⟪x 4, V⟫ < ⟪x 6, V⟫ := lt_of_le_of_ne c1 n64.symm
-      have l2 : ⟪x 5, V⟫ < ⟪x 6, V⟫ := lt_of_le_of_ne c2 n65.symm
-      have l3 : ⟪x 4, V⟫ < ⟪x 0, V⟫ := lt_of_le_of_ne c3 n40
-      have l4 : ⟪x 5, V⟫ < ⟪x 0, V⟫ := lt_of_le_of_ne c4 n05.symm
-      exact hA (Or.inl (max_lt (lt_min l1 l3) (lt_min l2 l4)))
-    · rw [e0, e1, e2, e3]
-      by_contra hc
-      push Not at hc
-      obtain ⟨c1, c2, c3, c4⟩ := hc
-      have l1 : ⟪x 6, V⟫ < ⟪x 4, V⟫ := lt_of_le_of_ne c1 n64
-      have l2 : ⟪x 6, V⟫ < ⟪x 5, V⟫ := lt_of_le_of_ne c2 n65
-      have l3 : ⟪x 0, V⟫ < ⟪x 4, V⟫ := lt_of_le_of_ne c3 n40.symm
-      have l4 : ⟪x 0, V⟫ < ⟪x 5, V⟫ := lt_of_le_of_ne c4 n05
-      exact hA (Or.inr (max_lt (lt_min l1 l2) (lt_min l3 l4)))
-  exact ⟨7, 2, 6, 3, by decide, by decide, by decide,
-    lcRows_of_cell F (f := 7) (by decide) (by decide) (by decide) (N := 4) (by norm_num) rim26405 rim26405_inj
-      rfl rfl (by decide) rim26405_path cell (hfac_of_tri F (by decide)) hU⟩
-
 /-! ### the residue and the slice theorem -/
 
 /-- **`Residue236`**: `N2 > 0 ∧ N4 > 0` at `V236` and the depths of the rim `6, 4, 0, 5` alternate. -/
 def Residue236 (F : S0xFac 9 s0x_S24 x) : Prop :=
   0 < ⟪F.N 2, footVec (x 2) (x 6) (x 3)⟫ ∧ 0 < ⟪F.N 4, footVec (x 2) (x 6) (x 3)⟫ ∧ Alt236 x
-
-/-- Sign / depth distinctness at `V236` (codimension-one ties, excluded). -/
-def Nondeg236 (F : S0xFac 9 s0x_S24 x) : Prop :=
-  ⟪F.N 2, footVec (x 2) (x 6) (x 3)⟫ ≠ 0 ∧ ⟪F.N 4, footVec (x 2) (x 6) (x 3)⟫ ≠ 0 ∧
-  ⟪x 6, footVec (x 2) (x 6) (x 3)⟫ ≠ ⟪x 4, footVec (x 2) (x 6) (x 3)⟫ ∧
-  ⟪x 6, footVec (x 2) (x 6) (x 3)⟫ ≠ ⟪x 0, footVec (x 2) (x 6) (x 3)⟫ ∧
-  ⟪x 6, footVec (x 2) (x 6) (x 3)⟫ ≠ ⟪x 5, footVec (x 2) (x 6) (x 3)⟫ ∧
-  ⟪x 4, footVec (x 2) (x 6) (x 3)⟫ ≠ ⟪x 0, footVec (x 2) (x 6) (x 3)⟫ ∧
-  ⟪x 4, footVec (x 2) (x 6) (x 3)⟫ ≠ ⟪x 5, footVec (x 2) (x 6) (x 3)⟫ ∧
-  ⟪x 0, footVec (x 2) (x 6) (x 3)⟫ ≠ ⟪x 5, footVec (x 2) (x 6) (x 3)⟫
 
 end Minimality.U36g

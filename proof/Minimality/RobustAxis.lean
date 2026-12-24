@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.GroupTheory.CosetCover
-public import Minimality.QuadFacets
+public import Minimality.EdgeView
 public import Minimality.RobustUnimodal
 
 @[expose] public section

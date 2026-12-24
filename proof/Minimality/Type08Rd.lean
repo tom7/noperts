@@ -1,6 +1,5 @@
 module
 
-public import Minimality.QuadFacets
 public import Minimality.SlideDS
 
 @[expose] public section

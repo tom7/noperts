@@ -52,14 +52,6 @@ theorem lexAny_of_lexView {m n k : ℕ} [NeZero k] {S : Fin m → Finset (Fin n)
     (hrob : RobUni (fun i => ⟪x (c i), b⟫)) : Gen.LexAny F :=
   ⟨k, inferInstance, c, U, Dn, b, d1, d2, hk, hc, hcyc, hU, hD, robUniLex_of_robUni_first hrob⟩
 
-/-- Concrete-tilt form (generic `lexAny_of_cellAt_robUni`): a strict cell at one view `w` with `RobUni` depths. -/
-theorem lexAny_of_cellAt_robUni' {m n k : ℕ} [NeZero k] {S : Fin m → Finset (Fin n)} {x : Fin n → ℝ³}
-    (F : S0xFac m S x) (hk : 4 ≤ k) {c : ZMod k → Fin n} (hc : Function.Injective c)
-    {U Dn : Finset (Fin m)} (hcyc : S0xCycUD S c U Dn) {w : ℝ³} (hcell : CellAt F U Dn w)
-    (hrob : RobUni (fun i => ⟪x (c i), w⟫)) : Gen.LexAny F :=
-  lexAny_of_lexView F hk hc hcyc w w w (fun t ht => Or.inl (hcell.1 t ht))
-    (fun t ht => Or.inl (neg_pos.mpr (hcell.2 t ht))) hrob
-
 /-! ## The type-24 frame form -/
 
 variable {x : Fin 7 → ℝ³}
@@ -84,7 +76,6 @@ theorem inner_capView_split (y : ℝ³) (A B C : ℝ) :
 facets `0`, `7` are edge-on at `b`.  Rim `0 2 6 4`, depths `969/1000, 923/1000, 0, 193903/200000`. -/
 
 section example_sat
-
 
 def cV : ZMod 4 → Fin 7 := ![0, 2, 6, 4]
 

@@ -1,7 +1,7 @@
 module
 
 public import MathlibSubset
-public import Minimality.QuadFacets
+public import Minimality.EdgeView
 public import Minimality.RimCellView
 public import Mathlib.MeasureTheory.Constructions.Pi
 public import Mathlib.MeasureTheory.Measure.Haar.OfBasis

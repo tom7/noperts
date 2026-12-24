@@ -1,7 +1,7 @@
 module
 
 public import Minimality.RobustUnimodal
-public import Minimality.QuadFacets
+public import Minimality.EdgeView
 public import Minimality.Type08Cases
 
 @[expose] public section
