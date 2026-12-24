@@ -67,6 +67,7 @@ public import MinimalityExtra.EdgeQuadShadow
 public import MinimalityExtra.Hinge
 public import MinimalityExtra.ScreenAxis
 public import MinimalityExtra.LevelLine
+public import MinimalityExtra.OnlyLocalM18
 public import MinimalityExtra.QuadrilateralShadow
 public import MinimalityExtra.OnlyGlobal
 public import MinimalityExtra.OnlyLocal
@@ -835,3 +836,11 @@ info: 'MinimalityExtra.fiveTypesAreLocallyRupert' depends on axioms: [propext, C
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.fiveTypesAreLocallyRupert
+
+/--
+info: 'MinimalityExtra.OnlyLocalM18.shadowFits_septopertM18_of_farTables' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.OnlyLocalM18.shadowFits_septopertM18_of_farTables
