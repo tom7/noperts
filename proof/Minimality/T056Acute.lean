@@ -6,9 +6,9 @@ public import Minimality.MidQuad2
 @[expose] public section
 
 /-!
-# Middle piece triple tie `T056`, acute part (HT148)
+# Middle piece triple tie `T056`, acute part
 
-Formalizes Section 4 of `t056_REPORT145.md`:
+Contents:
 * `isRupert_mid_tilt0536`: `LexCell.isRupert_of_lexCell` instance on the quad rim `![0, 5, 3, 6]`
   with base direction `x 3 - x 2`, first-order tilt `l • (x 5 - x 2) + (x 6 - x 2)` (`l > 0`),
   `U = {3, 4, 8}`, `Dn = {0, 1, 2, 5, 6, 7}`, and `robUniLex_four_of_mixed`.
@@ -25,7 +25,7 @@ open scoped RealInnerProductSpace Topology
 open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt
   Minimality.MidQuad Minimality.MidQuad2 Minimality.T24.SAT Minimality.LexCell
 
-/-- **HT148 (`isRupert_mid_tilt0536`)**: `LexCell.isRupert_of_lexCell` on rim `![0, 5, 3, 6]`. -/
+/-- **`isRupert_mid_tilt0536`**: `LexCell.isRupert_of_lexCell` on rim `![0, 5, 3, 6]`. -/
 theorem isRupert_mid_tilt0536 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hB : ⟪F.N 1, x 3 - x 2⟫ < 0)
     (hE : 0 < ⟪F.N 4, x 3 - x 2⟫)
@@ -85,7 +85,7 @@ theorem isRupert_mid_tilt0536 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
       · exact ⟨(2, 1), by decide, by simpa [cQuad23, b, d1] using h53⟩
       · exact ⟨(2, 3), by decide, by simpa [cQuad23, b, d1] using h63⟩
 
-/-- **HT148 (`isRupert_T056_acute`)**: closes the acute part of `T056` (`⟪x 2 - x 5, x 5 - x 0⟫ < 0`
+/-- **`isRupert_T056_acute`**: closes the acute part of `T056` (`⟪x 2 - x 5, x 5 - x 0⟫ < 0`
 or `⟪x 2 - x 6, x 6 - x 0⟫ < 0`) by choosing `l > 0` in `isRupert_mid_tilt0536`. -/
 theorem isRupert_T056_acute {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hB : ⟪F.N 1, x 3 - x 2⟫ < 0)
@@ -155,7 +155,7 @@ theorem isRupert_T056_acute {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     · exact Or.inr ⟨by simpa [u] using sub_eq_zero.mpr he6, Or.inl hdiff⟩
     · exact Or.inl (sub_pos.mpr (by simpa [u, he6] using hlt3))
 
-/-- **HT148 (`isRupert_T056_acute_of_facts`)**: discharges `0 < ⟪x 3 - x 0, x 3 - x 2⟫`
+/-- **`isRupert_T056_acute_of_facts`**: discharges `0 < ⟪x 3 - x 0, x 3 - x 2⟫`
 from `hs, ht, hx3` via `MidQuad2.hpierce_of_facts`. -/
 theorem isRupert_T056_acute_of_facts {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     {s t : ℝ} (hs : 0 < s) (ht : 0 < t)

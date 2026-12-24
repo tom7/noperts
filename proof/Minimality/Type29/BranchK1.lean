@@ -5,7 +5,7 @@ public import Minimality.Type29.Far
 public import Minimality.Type29.Wall14N
 
 /-!
-# Type 29: Complete closure of `k ≥ 1 ∧ X.Y ≥ 0` (`A186` §2, `HT486a` (c))
+# Type 29: Complete closure of `k ≥ 1 ∧ X.Y ≥ 0`
 
 On the main side off `tc = se` and `m1 = 0`, using `PerpV.wallPerpV_of`,
 `Far.row_R`, `Wall14N.rowW`, `Consolidate.WallK2SN`, and `Consolidate.WallSZSN`,
@@ -39,7 +39,7 @@ def WallBranchK1NT (N : NF29 x) : Prop :=
   1 ≤ N.h2 →
     ⟪x 4 - x 1, x 5 - x 1⟫ < 0
 
-/-- Pure scalar contradiction of Astra `A186` §2, equations `(13)–(15)`. -/
+/-- Pure scalar contradiction for this branch. -/
 private theorem scalar_kge1_contra
     (ha : 0 < a) (hb : 0 < b) (hh : 0 < h) (he : 0 < e) (hk1 : 1 ≤ k)
     (hha : h < a) (hg : 0 < 1 + c - k)

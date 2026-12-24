@@ -7,13 +7,13 @@ public import Minimality.Type29.PerpV
 public import Minimality.Type29.WallM
 
 /-!
-# Type 29: the A203 reduced inputs `TailInputs` from the metric rows (k < 1)
+# Type 29: the reduced inputs `TailInputs` from the metric rows (k < 1)
 
-Part (a), pure scalar.  Atoms (Astra A202/A203 notation): `m = g l`, `l = h/(a-h)`, `n = 1-k`, `d = k-m`,
+Part (a), pure scalar.  Atoms: `m = g l`, `l = h/(a-h)`, `n = 1-k`, `d = k-m`,
 `D = k-m+l`, `S = 1+l`, `δ = h τ`, `B0 = 1-δ+f`, `H0 = 1-δ+hf`, `K0 = k(1-δ)+hf`; metric ratios
 `T = w/B0`, `v = B0 w/M`, `y = M/N`, `j = N/M = 1/y`, `ζ = x/w`, `α = L/M - 1`.
 
-* `chain`: the A202 §1b chain (2)-(15) and A203 §1a comparisons, from the ratio rows `R1`-`R10`.
+* `chain`: the chain of comparisons behind `TailInputs`, from the ratio rows `R1`-`R10`.
 * `tail_of_explicit`: repackaging with `θ = m/k`, `z = l/m` as `ThetaTails.TailInputs`.
 -/
 
@@ -26,7 +26,7 @@ namespace Minimality.H29.TailInputsOf
 open Minimality.H29.ThetaTails
 
 set_option maxHeartbeats 500000 in
-/-- The A202 §1b / A203 §1a chain on ratio rows. -/
+/-- The chain of comparisons on ratio rows. -/
 private theorem chain {k m l h τ f r T v y j ζ α : ℝ}
     (hh : 0 < h) (hhk : h < k) (hk1 : k < 1) (hl : 0 < l) (hlm : l < m) (hmk : m < k)
     (hf : 0 < f) (hτ : 0 < τ) (hr0 : 0 < r) (hr1 : r < 1)
@@ -422,7 +422,7 @@ private theorem tail_of_explicit {k m l h T v y ζ r : ℝ}
 /-! ## From the raw metric rows (Gram entries over `YY`) to `TailInputs`
 
 Metric atoms (all divided by `YY`): `x = F.Y`, `w = R.Y`, `N = F.F`, `M = F.R`, `L = R.R` with
-`F = (X + fY)/l`, `R = Z - X`.  `B = 1 - hτ + f` is `B0`.  The rows are the A202 §1a metric inputs. -/
+`F = (X + fY)/l`, `R = Z - X`.  `B = 1 - hτ + f` is `B0`.  The rows are the metric inputs. -/
 
 private theorem tail_raw {k m l h τ f r J μ x w N M L : ℝ}
     (hh : 0 < h) (hhk : h < k) (hk1 : k < 1) (hl : 0 < l) (hlm : l < m) (hmk : m < k)
@@ -655,7 +655,7 @@ private lemma ti_norm {A B YY : ℝ} (hY : 0 < YY) (h : A * YY ≤ B * YY) : A �
 variable {x : Fin 7 → ℝ³}
 
 set_option maxHeartbeats 8000000 in
-/-- **`tailInputs_ofT`**: on the main side, off both ties, with `1 < s` and `k < 1`, the A203 §1a reduced inputs
+/-- **`tailInputs_ofT`**: on the main side, off both ties, with `1 < s` and `k < 1`, the reduced inputs
 hold with `θ = g l / k`, `z = 1/g` (`g = 1+c-k`, `l = h/(a-h)`), `r = (s-1) l`. -/
 theorem tailInputs_ofT (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
     (ht : N.t < 1)
@@ -701,7 +701,7 @@ theorem tailInputs_ofT (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGD
   have hba : b < a := by
     have : k * b < k * a := by linarith [mul_pos H.hh H.he, mul_pos H.hh H.hc]
     exact lt_of_mul_lt_mul_left this H.hk.le
-  -- Astra scalars
+  -- Scalars
   have hah : 0 < a - h := by linarith
   obtain ⟨l, hl⟩ : ∃ l, l = h / (a - h) := ⟨_, rfl⟩
   obtain ⟨f, hf⟩ : ∃ f, f = e / (1 + c - k) := ⟨_, rfl⟩

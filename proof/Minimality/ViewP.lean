@@ -9,7 +9,7 @@ public import Minimality.ViewA
 set_option linter.unusedSimpArgs false
 
 /-!
-# ViewP — Orientation-corrected `Circle236Lex` / `Circle236TieLex`, exact `uViewP` facings, and `BoxL2`/`BoxR2` (`HT262`)
+# ViewP — Orientation-corrected `Circle236Lex` / `Circle236TieLex`, exact `uViewP` facings, and `BoxL2`/`BoxR2`
 
 1. Orientation-corrected instantiations (`orientSign x := if 0 < (frameE x 1 0 2 6).det then 1 else -1`)
    for `c236:flip_f4-e+` (`isRupert_of_c236_flip_f4_mp_oriented`), `c236:tie_26+e+`, and `c012:flip_f7+e-`.

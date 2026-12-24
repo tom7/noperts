@@ -5,7 +5,7 @@ public import Minimality.C2A9
 @[expose] public section
 
 /-!
-# The `k3 = 0` corner of Cell 2 (`C2ResK0`), reduced to a residual Prop (Astra A7 sec. 3, A9 sec. 3)
+# The `k3 = 0` corner of Cell 2 (`C2ResK0`), reduced to a residual Prop
 
 `k = <N_0345, b'>`, `H = b' = bE9 x`, `u = <x3 - x0, x2 - x0>`.
 * crown alternative at `H` (tilt `vT`, `0345` up since `2/o + Z > 0`); crown B dies as for `k > 0`
@@ -282,9 +282,9 @@ theorem f_lt_r (F : S0xFac 9 s0x_S24 x) (hr : 1 < oblX6 x 3) (hk : ⟪F.N 3, C2E
 
 /-! ### (e): `z1 < z0`, `z3 <= z0` at `w = x2 - x6` -/
 
-/-! ### (c): `u = 0`, edge view `w = x5 - x0` (A7 sec. 3, last part) -/
+/-! ### (c): `u = 0`, edge view `w = x5 - x0` -/
 
-/-! ### `q = 1` with `z6 <= z3` at `E` falls into (e) (A9: the `delta = 1` metric) -/
+/-! ### `q = 1` with `z6 <= z3` at `E` falls into (e) (the `delta = 1` metric) -/
 
 theorem cs_strict (u v : ℝ³) (hu : 0 < ⟪u, u⟫) (hne : ⟪u, u⟫ • v - ⟪u, v⟫ • u ≠ 0) :
     0 < ⟪u, u⟫ * ⟪v, v⟫ - ⟪u, v⟫ ^ 2 := by

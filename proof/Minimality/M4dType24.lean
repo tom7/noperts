@@ -6,9 +6,9 @@ public import Minimality.M4bType24
 public import Minimality.M4Type24
 
 /-!
-# Type 24 — Refereed A10 Lemmas (Task CE)
+# Type 24 — `U*`, edge `25` and `u27` lemmas
 
-Formalizes the referee-verified lemmas from `A10-REFEREE.md`:
+Contents:
 - `ustar_facings`, `splitAny24_Ustar`, `isRupert_of_Ustar`, and `splitAny24_Ustar_twin` (`U*-Split`);
 - `e25_bound`, `e25_w05`, and `e25b` (edge `25` U-bounds);
 - `u27_bound` and `z5_gt_z4_w05` (the sign-fixed Farkas lemma);

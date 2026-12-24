@@ -8,8 +8,11 @@ public import Minimality.Type24ViewGen
 /-!
 # Type24Kenobi
 
-Kenobi skeleton for type 24 OB1. A generic level-chord letter at the foot of the apex of a facet (LCRows, isRupert_of_LCRows, LC4 form lcRows_of_four), LCTriAny (some facet, chord, apex satisfies the letter), instances LC046_06 / LC012_02 / LC025_02 / LC235_23 (facet indices 4, 0, 2, 6 of s0x_S24), the named residue KenobiOpen, kenobi (OB1 hole points are Rupert given KenobiOpen) and open24Rupert_of_kenobi (type 24 open statement reduced to KenobiOpen). Design: nopert229 notes/OB1-CLOSURE-DESIGN.md, OB1-FACECHORD-PLAN.md.
--/
+The Kenobi reduction for type 24 OB1. A generic level-chord letter at the foot of the apex of a facet (LCRows,
+isRupert_of_LCRows, LC4 form lcRows_of_four), LCTriAny (some facet, chord, apex satisfies the letter),
+instances LC046_06 / LC012_02 / LC025_02 / LC235_23 (facet indices 4, 0, 2, 6 of s0x_S24), the named residue
+KenobiOpen, kenobi (OB1 hole points are Rupert given KenobiOpen) and open24Rupert_of_kenobi (type 24 open
+statement reduced to KenobiOpen). -/
 
 @[expose] public section
 

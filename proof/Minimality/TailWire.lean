@@ -9,10 +9,10 @@ public import Minimality.RDispatch24
 set_option autoImplicit false
 
 /-!
-# Tail Wiring (`TailWire.lean`, HT143)
+# Tail Wiring (`TailWire.lean`)
 
 Wires the coherent tail split (`tail_split`) and supporting facet-sign / `b3` / `g = 0` lemmas:
-* **W5**: `gap36_of_D32_nonpos`, `tail_split` (from `wire130_Wire130.lean`).
+* **W5**: `gap36_of_D32_nonpos`, `tail_split`.
 * **W1**: `a4c4_gt_one`: `CbarIn x → 1 < Y 4 0 + Y 4 2`.
 * **W2**: `tail_b3_of_g`: `CbarIn x → g ≤ 0 → 1 < Y 3 1`.
 * **W3**: `facB_iff`, `facE_iff`, `facE_eq_zero_iff`, `facC_iff`, `facA_iff` (facet functionals as

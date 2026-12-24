@@ -26,11 +26,11 @@ variable {x : Fin 7 → ℝ³}
 
 
 
-/-! ## `T . W > 0` from `M . W <= 0` (Astra A39 section 1) -/
+/-! ## `T . W > 0` from `M . W <= 0` -/
 
 
 
-/-! ## the weak-`D` form of `A36.fac6_pure` (Astra 2c) -/
+/-! ## the weak-`D` form of `A36.fac6_pure` -/
 
 set_option maxHeartbeats 1000000 in
 

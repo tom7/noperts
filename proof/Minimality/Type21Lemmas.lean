@@ -6,15 +6,15 @@ public import Minimality.Type08Lemmas
 @[expose] public section
 
 /-!
-# Type 21: the setting of §9 (`FEWER-FACES-PROOFS.md` §9)
+# Type 21: the setting
 
-Labels of §9 with `a, a', b, b', c, c', d = 0, 3, 4, 5, 1, 6, 2`: the octahedron
+Labels of the type-21 argument, with `a, a', b, b', c, c', d = 0, 3, 4, 5, 1, 6, 2`: the octahedron
 `O6 = K − 2` has the opposite pairs `(0, 3)`, `(4, 5)`, `(1, 6)`
 (`F : OctFacets a a' b b' c c'`; its faces `014, 046, 015, 056, 134, 346, 135, 356` are
 `abc, abc', ab'c, ab'c', a'bc, a'bc', a'b'c, a'b'c'`), and the cap `2` lies on the
 planes `056` and `346` (so on their line `ℓ` through `6`), strictly beyond `356` and
 strictly beneath the other five faces (`IsCap21`).  Then `K = conv (O6 ∪ {2})` has the
-faces `014, 015, 0256, 046, 134, 135, 2346, 235`, and conversely (§9.0).
+faces `014, 015, 0256, 046, 134, 135, 2346, 235`, and conversely.
 
 * The quadrilaterals: `IsCap21.coords` (`0256`: `2 = 0 + α (5 − 0) + β (6 − 0)` with
   `α, β > 0`, `α + β > 1`); `2346` is the same statement for the symmetry
@@ -28,7 +28,7 @@ faces `014, 015, 0256, 046, 134, 135, 2346, 235`, and conversely (§9.0).
 * A label-free hiddenness (`HiddenAt`: the image of a point lies strictly inside every
   supporting line of the shadow through two vertices) and its consequence at a quad
   edge (`quadHidden_of_hiddenAt`), for Lemma 2 (a).
-* **Lemma 1 (a) of §9** — `IsCap21.not_hidden_04`: at the view along `04` the cap is never
+* **Lemma 1 (a) of the type-21 argument** — `IsCap21.not_hidden_04`: at the view along `04` the cap is never
   hidden (it lies strictly beyond the silhouette edge `56` or `36`;
   `not_hiddenAt_of_combo`).  The general rim statement of Lemma 1 and its part (b) are not
   formalized; Lemma 3 uses the facet inequalities of the quad edge instead.

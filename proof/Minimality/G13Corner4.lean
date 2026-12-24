@@ -8,7 +8,7 @@ public import Minimality.BoxV012
 set_option linter.unusedSimpArgs false
 
 /-!
-# G13Corner4: formalization of Carbon A380 (hand): the RH4 slice reduction and the V025 identities
+# G13Corner4: the RH4 slice reduction and the V025 identities
 -/
 
 namespace Minimality.G13Corner4Proof
@@ -69,7 +69,7 @@ private theorem neg_n0_eq_smul (F : S0xFac 9 s0x_S24 x) (hO : OB1 x)
       ring
   exact ⟨κ, hκpos, sub_eq_zero.mp hw⟩
 
-/-- **A380 (2a), first line.**  With `g02 = g12 = 0`: `⟨N7, -N0⟩ > 0` strictly. -/
+/-- With `g02 = g12 = 0`: `⟨N7, -N0⟩ > 0` strictly. -/
 private theorem n7_n0_pos (F : S0xFac 9 s0x_S24 x) (hO : OB1 x)
     (hg02 : Gm x 0 2 = 0) (hg12 : Gm x 1 2 = 0) : 0 < ⟪F.N 7, -F.N 0⟫ := by
   obtain ⟨κ, hκ, hN⟩ := neg_n0_eq_smul F hO hg02 hg12
@@ -210,7 +210,7 @@ private theorem boxL2g_np (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDo
   obtain ⟨h4lt, hcr⟩ := r_gt_c_pure hc hr h31 h34s hid
   exact ⟨h31, h34s, h4lt, h64, hcr⟩
 /-- `BoxL2` analysis for an arbitrary lex-positive `N7` at the flipped view, giving `h4 < 1` for
-large `τ` (A380 (2a): the kill of `N7.V012 = 0` on RH4). -/
+large `τ` (the kill of `N7.V012 = 0` on RH4). -/
 private theorem boxL2g_h4lt (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hR : ¬ IsRupert (univ.image x)) (hN4 : ⟪F.N 4, V012 x⟫ < 0) (hN6 : 0 < ⟪F.N 6, V012 x⟫)
     (h7 : ∀ᶠ τ : ℝ in atTop,
@@ -238,7 +238,7 @@ private theorem boxL2g_h4lt (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRest
 
 /-! ### 3. The RH4 kills -/
 
-/-- **A380 (2a): kill of `N7.V012 = 0` on RH4.**  `⟨N7,-N0⟩ > 0` makes `N7` lex-positive at `v1p τ`
+/-- **Kill of `N7.V012 = 0` on RH4.**  `⟨N7,-N0⟩ > 0` makes `N7` lex-positive at `v1p τ`
 for large `τ`, and the `BoxL2` rims force `h4 < 1`. -/
 private theorem rh4_n7_ne_zero (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hR : ¬ IsRupert (univ.image x)) (hg02 : Gm x 0 2 = 0) (hg12 : Gm x 1 2 = 0)
@@ -255,7 +255,7 @@ private theorem rh4_n7_ne_zero (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreR
   have := boxL2g_h4lt F hCR hR hN4 hN6 e7
   linarith
 
-/-- **A380 (2a): kill of `N3.V012 ≤ 0` on RH4** (with `N7 < 0`, `h3 > 1`): rim `0-2-3-5` at `v1t`
+/-- **Kill of `N3.V012 ≤ 0` on RH4** (with `N7 < 0`, `h3 > 1`): rim `0-2-3-5` at `v1t`
 (`z0 < z2 < z3`; for `N3 = 0` a small `τ`). -/
 private theorem rh4_n3_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hR : ¬ IsRupert (univ.image x)) (hN7 : ⟪F.N 7, V012 x⟫ < 0) (hh3 : 1 < h012 x 3) :
@@ -287,7 +287,7 @@ private theorem uni0534 {α : Type*} [LinearOrder α] (f : ZMod 5 → α) (h01 :
   · exact uniC5_of f 3 (by cl) (by cl) (by cl) (by cl) (by cl)
   · exact uniC5_of f 2 (by cl) (by cl) (by cl) (by cl) (by cl)
 
-/-- **A380 (2a): kill of `N8.V012 < 0` on RH4** (with `N4, N7 < 0`, `N3 > 0`, `h4 = 1 < h3, h5`):
+/-- **Kill of `N8.V012 < 0` on RH4** (with `N4, N7 < 0`, `N3 > 0`, `h4 = 1 < h3, h5`):
 rims `0-2-3-4` / `0-2-5-3-4` at `v1t τ` for large `τ` (`z0 < z2 < z4 < min(z3, z5)`). -/
 private theorem rh4_n8_nonneg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hR : ¬ IsRupert (univ.image x)) (hN4 : ⟪F.N 4, V012 x⟫ < 0) (hN7 : ⟪F.N 7, V012 x⟫ < 0)
@@ -331,7 +331,7 @@ private theorem rh4_n8_nonneg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRe
         (fun e => absurd (hzinj _ _ e) (by decide)))
   · exact absurd (zv_zero hd h6.1 h6.2.1 h6.2.2) (n6_ne F)
 
-/-- **The RH4 slice (A380 (2a)).** -/
+/-- **The RH4 slice.** -/
 def RH4Slice (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
   Yf x 4 0 + Yf x 4 1 = 1 ∧ Gm x 0 2 = 0 ∧ Gm x 1 2 = 0 ∧ ⟪F.N 4, V012 x⟫ < 0 ∧
     ⟪F.N 7, V012 x⟫ < 0 ∧ 0 < ⟪F.N 3, V012 x⟫ ∧ 0 ≤ ⟪F.N 8, V012 x⟫
@@ -635,9 +635,9 @@ private theorem boxL2_view (F : S0xFac 9 s0x_S24 x) (hFC : ¬ FacetCellF F) (u v
 
 /-! ### 8. RN7 at `V025`: closure under explicit conditions, and the residue `RN7m13` -/
 
-/-- **A380 (1a), corrected.**  On RN7 with `⟨N7,-N0⟩ > 0`: at the lex view `(V025, v1, v2)`,
-`v1 = (x0 - x2) + N0`, the `BoxL2` rims close unless `⟨N4, V025⟩ ≥ 0`, or `z6 ≥ z2` (**not** automatic:
-A380 omits this), or the `m13` / `m28` rims survive (`z4 < z0`, resp. `z4 > z3`, at `V025`). -/
+/-- On RN7 with `⟨N7,-N0⟩ > 0`: at the lex view `(V025, v1, v2)`,
+`v1 = (x0 - x2) + N0`, the `BoxL2` rims close unless `⟨N4, V025⟩ ≥ 0`, or `z6 ≥ z2` (**not** automatic),
+or the `m13` / `m28` rims survive (`z4 < z0`, resp. `z4 > z3`, at `V025`). -/
 private theorem rn7_closed_W (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hRN : RN7 x F) (hb7 : 0 < ⟪F.N 7, -F.N 0⟫) (h4W : ⟪F.N 4, V025v x F⟫ < 0)
     (hz62 : 0 < ⟪x 2 - x 6, V025v x F⟫) (hz40 : 0 < ⟪x 4 - x 0, V025v x F⟫)
@@ -718,7 +718,7 @@ private theorem rn7_closed_W (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRes
     unfold LPv LexPos3 at h'
     rcases h' with h' | ⟨h', _⟩ <;> linarith
 
-/-- **`RN7m13`**: what remains of `RN7` after the `V025` closure of A380 (1a). -/
+/-- **`RN7m13`**: what remains of `RN7` after the `V025` closure of `RN7`. -/
 def RN7m13 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
   RN7 x F ∧ ¬ (0 < ⟪F.N 7, -F.N 0⟫ ∧ ⟪F.N 4, V025v x F⟫ < 0 ∧ 0 < ⟪x 2 - x 6, V025v x F⟫ ∧
     0 < ⟪x 4 - x 0, V025v x F⟫ ∧ ⟪x 4 - x 3, V025v x F⟫ < 0)

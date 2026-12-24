@@ -28,7 +28,7 @@ theorem noThreeCollinear_seven (x : Fin 7 → ℝ³) (h : IsNopert (Finset.univ.
   Minimality.noThreeCollinear_of_not_isRupert (by rw [Finset.card_image_of_injective _ hx]; simp)
     ((not_coplanar_iff_interior_convexHull_nonempty _).mp h.1) h.2
 
-/-- **Type 25** (Theorem K of `FEWER-FACES-PROOFS.md` §7): a nopert does not have
+/-- **Type 25**: a nopert does not have
 seven points labelled so that `0246` (a quadrilateral), `013`, `136`, `056`,
 `035`, `014` and `126` are facets (given by functionals negative off them);
 general position here is `Minimality.EdgePar` along `13` (no other segment
@@ -36,8 +36,8 @@ parallel to it) and `Minimality.TriGenPar` at the lines of the planes of `013`
 and `0246` and of `013` and `056`. At the edge view
 a triangle face settles any tie of the far ends, and at a view whose hypothesis
 is `Minimality.TriGenPar` (it has a triangle face) any tie of the far ends is
-allowed, the triple tie with the shared vertex included (Lemma T at the tie and
-Theorem 24.5 (a), (b): the triangle face is one-sided). -/
+allowed, the triple tie with the shared vertex included (Lemma T at the tie; the
+triangle face is one-sided). -/
 theorem not_type25_of_isNopert (x : Fin 7 → ℝ³) (h : IsNopert (Finset.univ.image x))
     (hx : Function.Injective x)
     (fA fD fF fG fH fE fI : ℝ³ →ᵃ[ℝ] ℝ)
@@ -70,7 +70,7 @@ theorem not_type25_of_isNopert (x : Fin 7 → ℝ³) (h : IsNopert (Finset.univ.
     ((not_coplanar_iff_interior_convexHull_nonempty _).mp h.1)
     fA fD fF fG fH fE fI hA hD hF hG hH hE hI hZ1 hT1 hT2)
 
-/-- **Type 26** (Theorem L of `FEWER-FACES-PROOFS.md` §7): a nopert does not have
+/-- **Type 26**: a nopert does not have
 seven points labelled so that `0246` (a quadrilateral), `034`, `235`, `136`,
 `013`, `016`, `245` and `345` are facets (given by functionals negative off
 them); general position here is `Minimality.EdgePar` along `04` (no other
@@ -78,8 +78,8 @@ segment parallel to it) and `Minimality.TriGenPar` at the lines of the planes of
 `0246` and `235` and of `0246` and `136`. At the edge view
 a triangle face settles any tie of the far ends, and at a view whose hypothesis
 is `Minimality.TriGenPar` (it has a triangle face) any tie of the far ends is
-allowed, the triple tie with the shared vertex included (Lemma T at the tie and
-Theorem 24.5 (a), (b): the triangle face is one-sided). -/
+allowed, the triple tie with the shared vertex included (Lemma T at the tie; the
+triangle face is one-sided). -/
 theorem not_type26_of_isNopert (x : Fin 7 → ℝ³) (h : IsNopert (Finset.univ.image x))
     (hx : Function.Injective x)
     (fA fT fG fH fU fW fY fZ : ℝ³ →ᵃ[ℝ] ℝ)
@@ -116,16 +116,15 @@ theorem not_type26_of_isNopert (x : Fin 7 → ℝ³) (h : IsNopert (Finset.univ.
 
 /-! ### The special value of Lemma T′ settled (types 05, 10, 12, 13, 17, 19, 22, 23, 27, 28)
 
-Each of these types is decided by a number `s` (`FEWER-FACES-PROOFS.md` §7, Theorems E–O and
-type 05). At `s = 1` three faces are edge-on in one view, and the statements above ask a
+Each of these types is decided by a number `s`. At `s = 1` three faces are edge-on in one view, and the
+statements above ask a
 condition there that excludes a single tie (`EdgeFar` along the forced parallel edge for
 05, 10, 13, 17, 19, 23, 27; `TriGenFar` for 12, 22, 28), on top of their general position at
 the views that coincide there. The statements below ask their general position only off
 `s = 1`, and nothing at `s = 1`: every tie, and any segment parallel to the view, is settled
-by a reading of Lemma T′ at one of the three corners (`FEWER-FACES-PROOFS.md` Theorems 23.18
-and 24.13) or, at the triple tie of the three corners, by the level triangle in the sector
-tilts at the view (Proposition 26.8, Lemma 24.14 with Corollary 24.15;
-`Minimality/SpecialValue.lean`, `Minimality/SpecialTriple.lean`). Types 17, 19, 28 take one
+by a reading of Lemma T′ at one of the three corners or, at the triple tie of the three corners, by the
+level triangle in the sector
+tilts at the view (`Minimality/SpecialValue.lean`, `Minimality/SpecialTriple.lean`). Types 17, 19, 28 take one
 more facet (`036`, `026`, `016`), which shows that the tied corners do not span a face. They
 imply the statements above. -/
 

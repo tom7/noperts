@@ -8,7 +8,7 @@ public import Minimality.TriShadowNM
 /-!
 # The non-mixed tilt arcs from chains (both faces with a vertical far edge)
 
-FEWER-FACES-PROOFS.md Proposition 24.12, arcs `(−, +, −)` and `(+, −, +)`.  The frame theorem
+The arcs `(−, +, −)` and `(+, −, +)`.  The frame theorem
 `isRupert_triShadow_nm` for chains `ChainOKc` of both faces with the same sign `s`, the far
 vertical of each face carrying exactly two points, the apex strictly above one of its two chain
 neighbours (`s z_apex > s z_{C1 1}` or `> s z_{C2 1}`).  The tests of the three far-side edges
@@ -86,7 +86,7 @@ private theorem tiltOK_nm_chordQ {s α β A B zM1 zM2 zQ : ℝ} (hα : 0 < α) (
 
 
 set_option maxHeartbeats 4000000 in
-/-- **Lemma T over a vertex, the non-mixed arcs, from chains** (Proposition 24.12, the arcs
+/-- **Lemma T over a vertex, the non-mixed arcs, from chains** (the arcs
 `(−, +, −)` for `s = 1` and `(+, −, +)` for `s = -1`): both faces with a vertical far edge carrying
 exactly two points of the face (`hcard1`, `hcard2`), the tilt `s (r1 + r2)`, and the apex strictly
 above one of its two chain neighbours (`hapex`, in the sense of `s z`). -/

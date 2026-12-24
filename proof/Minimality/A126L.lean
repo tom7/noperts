@@ -13,7 +13,7 @@ def ipn (g i j k y a0 a1 a2 b0 b1 b2 : ℝ) : ℝ :=
   a0 * b0 * g - (a0 * b1 + a1 * b0) * i - (a0 * b2 + a2 * b0) * j + a1 * b1
     - (a1 * b2 + a2 * b1) * k + a2 * b2 * y
 
-/-- the identity behind A117 (6) -/
+/-- the identity behind the bound on `Z` below -/
 private theorem idZ (g i j k y p q r δ : ℝ) :
     (1 - r) * ((r * y - p * g + (1 - q) * (k - i) + (r - p) * j) - q)
       + ipn g i j k y (p - 1) q r p q (r - 1)
@@ -24,7 +24,7 @@ private theorem idZ (g i j k y p q r δ : ℝ) :
   unfold ipn; ring
 
 set_option maxHeartbeats 1000000 in
-/-- A117 (7): `Z > q` when `e <= q` -/
+/-- `Z > q` when `e <= q` -/
 private theorem Z117 {g i j k y p q r d e f δ μ : ℝ} (hi : 0 ≤ i) (hj : 0 ≤ j) (hjk : j < k)
     (hW : 0 < g - i ^ 2) (hY : 0 < y - k ^ 2) (hp0 : 0 < p) (hp1 : p < 1) (hq1 : q ≤ 1)
     (hr0 : 0 < r) (hr1 : r < 1) (hf0 : 0 < f) (hd0 : 0 < d) (heq : e ≤ q)
@@ -90,7 +90,7 @@ private theorem Z117 {g i j k y p q r d e f δ μ : ℝ} (hi : 0 ≤ i) (hj : 0 
   linarith
 
 set_option maxHeartbeats 1000000 in
-/-- A117 (10): `e(1+u0) <= d`, `d λ <= e v0` when `e <= q` -/
+/-- `e(1+u0) <= d`, `d λ <= e v0` when `e <= q` -/
 theorem E10_117 {g i j k y p q r d e f u0 v0 : ℝ} (hg : 0 < g) (hi : 0 ≤ i) (hj : 0 ≤ j) (hjk : j < k)
     (hY : 0 < y - k ^ 2) (hΔ : 0 < g * y - j ^ 2) (hq0 : 0 < q) (hq1 : q ≤ 1) (he0 : 0 < e)
     (heq : e ≤ q)
@@ -130,7 +130,7 @@ theorem E10_117 {g i j k y p q r d e f u0 v0 : ℝ} (hg : 0 < g) (hi : 0 ≤ i) 
   have h1 : e + f - 1 ≤ e * v0 := by linarith
   linarith [mul_le_mul_of_nonneg_right h1 hY.le]
 
-/-- A117 (15): first rim cut (12), the expanded failed guard, (1) and (5) bound `1 - j0` above. -/
+/-- The first rim cut, the expanded failed guard and the scalar rows bound `1 - j0` above. -/
 private theorem A117L_bound15 {g i j0 k y p q r : ℝ} (hk : 0 < k) (hj1 : j0 ≤ 1)
     (hp : 0 < p) (hr1 : r < 1) (hq : 0 < q) (hb : 0 < q - p * i)
     (h1 : p * (g * k + i * (j0 * k)) ≤ q * (i * k + j0 * k))
@@ -155,7 +155,7 @@ private theorem A117L_bound15 {g i j0 k y p q r : ℝ} (hk : 0 < k) (hj1 : j0 �
   nlinarith [s5, mul_pos hb (sub_pos.2 hr1), mul_pos hq hp]
 
 set_option maxHeartbeats 1000000 in
-/-- A117 (16): the cap-derived bounds (10), (13) and A108 bound `1 - j0` below. -/
+/-- The cap-derived bounds and the `A108` inequality bound `1 - j0` below. -/
 private theorem A117L_bound16 {g i j0 k y p q r d e u0 v0 lam gam P : ℝ} (hk : 0 < k) (hi : 0 ≤ i)
     (hj0 : 0 ≤ j0) (hg : 0 < g) (hp : 0 < p) (hr : 0 < r) (hb : 0 < q - p * i)
     (hy : k ^ 2 < y) (he : 0 < e) (hu0 : 0 ≤ u0)
@@ -213,7 +213,7 @@ private theorem A117L_bound16 {g i j0 k y p q r d e u0 v0 lam gam P : ℝ} (hk :
     linarith only [t6, this]
   linarith only [lt_of_mul_lt_mul_right t7 hgi'.le]
 
-/-- the three view cuts as a pure-real consequence: `(11)`, `(12)`, `(13)` of A117 sec. 2a -/
+/-- the three view cuts as a pure-real consequence -/
 theorem cuts_scalar {i k A0 C0 I8 : ℝ} (hi : 0 ≤ i) (hk : 0 < k) (hI0 : 0 < I8)
     (hA0 : 0 < A0) (hZ : A0 < C0)
     (V1 : ∀ x0 : ℝ, 0 < x0 → x0 < I8 → i < k * x0 → False)
@@ -255,7 +255,7 @@ theorem cuts_scalar {i k A0 C0 I8 : ℝ} (hi : 0 ≤ i) (hk : 0 < k) (hI0 : 0 < 
         linarith [mul_lt_mul_of_pos_left h1 hk]
 
 
-/-- A117 sec. 2b: (15) and (16) contradict each other since `r < p + q`. -/
+/-- The upper and lower bounds on `1 - j0` contradict each other since `r < p + q`. -/
 private theorem A117L_contra {j0 p q r i b0 : ℝ} (hr : 0 < r) (hpq : r < p + q) (hb : 0 < b0) (hi : 0 ≤ i) (hp : 0 < p)
     (hq : 0 < q) (h15 : (1 - j0) * ((p + q) * b0) < p * q * (1 + i))
     (h16 : (1 - j0) * (r * b0) > p * q * (1 + i)) : False := by
@@ -292,7 +292,7 @@ private theorem h5_117 {g i j k p q r μ : ℝ} (hi : 0 ≤ i) (hW : 0 < g - i ^
   have a2 := mul_lt_mul_of_pos_left hsh hb
   linarith only [a1, a2]
 
-/-- `b0 > 0` from the A20 slack -/
+/-- `b0 > 0` from the slack -/
 private theorem hb_117 {g i j k p q r δ : ℝ} (hi : 0 ≤ i) (hjk : j < k) (hW : 0 < g - i ^ 2) (hp0 : 0 < p)
     (hr1 : r < 1) (hδ0 : 0 < δ)
     (hA : p * (g + i) ≤ (1 + i) * ((q + r - 1) - δ) - (k - j) * δ) : 0 < q - p * i := by
@@ -394,7 +394,7 @@ private theorem final117 {g i j k y p q r d e f δ μ u0 v0 I8 : ℝ}
 
 
 set_option maxHeartbeats 4000000 in
-/-- Astra A126 secs. 1-2: at `q = e = 1`, the scalar rows give `i < k` and the depth comparison `z5 > z2`. -/
+/-- At `q = e = 1`, the scalar rows give `i < k` and the depth comparison `z5 > z2`. -/
 private theorem scal126 {g i j k y p q r d e f δ μ u0 v0 V U : ℝ}
     (hg : 0 < g) (hi : 0 ≤ i) (hj : 0 ≤ j) (hjk : j < k)
     (hW : 0 < g - i ^ 2) (hY : 0 < y - k ^ 2) (hΔ : 0 < g * y - j ^ 2)
@@ -684,7 +684,7 @@ theorem i8_117 (c : Ctx F s t) :
     linarith [F.neg 8 0 (by decide)]
   exact lt_of_mul_lt_mul_right this C8.le
 
-/-- the three view implications of A117 sec. 2a in raw Gram form -/
+/-- the three view implications in raw Gram form -/
 private theorem views117 (c : Ctx F s t) (hp1 : Yf x 3 0 < 1) (hK : 1 < Yf x 3 1 + Yf x 3 2)
     (hqe : Yf x 5 1 ≤ Yf x 3 1) (he1 : Yf x 5 1 < 1) :
     ∃ I8 : ℝ, 1 - Yf x 3 2 < Yf x 3 0 * I8 ∧ 0 < I8 ∧ I8 < 1 ∧
@@ -858,7 +858,7 @@ private theorem lex126 (c : Ctx F s t) (hK : 1 < Yf x 3 1 + Yf x 3 2) (hV0 : 0 <
        Or.inl (by simp only [c25061, Nat.cast_ofNat, Nat.cast_zero, Matrix.cons_val]; linarith),
        Or.inl (by simp only [c25061, Nat.cast_zero, Nat.cast_one, Matrix.cons_val]; linarith)⟩ (by decide)
 set_option maxHeartbeats 8000000 in
-/-- the guard `e <= q` (Astra A126 + A117): `e < 1` by the reflected-strip views, `e = q = 1` by the
+/-- the guard `e <= q`: `e < 1` by the reflected-strip views, `e = q = 1` by the
 five-cycle `2-5-0-6-1` of the view `(VA - C, -x5)` (`i < k`). -/
 theorem guard_eq_le_117 (c : Ctx F s t) (hp1 : Yf x 3 0 < 1) (hkk : Gm x 1 2 < Gm x 0 2)
     (hB5 : B5x x ≤ 0) (hqe : Yf x 5 1 ≤ Yf x 3 1)

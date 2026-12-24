@@ -5,7 +5,7 @@ public import Minimality.Type29.WallA28
 public import Minimality.Type29.WallK1Boot
 
 /-!
-# Type 29: Root-wiring wrapper `wallK1_of` (`HT505b`, Astra `A198` §2)
+# Type 29: Root-wiring wrapper `wallK1_of`
 
 Proves `WallK1.WallK1N N` (i.e. `N.h2 < 1` on the main side, off the two ties)
 from the root-level hypotheses, connecting `WallQuadRow.wallQuadRow_of`,
@@ -28,7 +28,7 @@ open Minimality.H29.Transport Minimality.SVC Minimality.SVCC Minimality.LexCell
 
 namespace Minimality.H29.WallK1
 
-/-- **`WallK1NT`** (`HT505a`, `A198` §2): on the main side, off the two ties, `N.h2 < 1`. -/
+/-- **`WallK1NT`**: on the main side, off the two ties, `N.h2 < 1`. -/
 def WallK1NT {x : Fin 7 → ℝ³} (N : NF29 x) : Prop :=
   1 < N.s →
   -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 →
@@ -1057,7 +1057,7 @@ private lemma k1w_close {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (image
     hfar_proj hmov_proj hOAP_proj hXP_b hΔ_lt1 hT_pos hz_lb_b hv_le
 
 set_option maxHeartbeats 3000000 in
-/-- **`wallK1_ofT`** (`HT505b`, `A198` §2): proves `WallK1.WallK1NT N` (i.e. `N.h2 < 1`
+/-- **`wallK1_ofT`**: proves `WallK1.WallK1NT N` (i.e. `N.h2 < 1`
     on the main side, off the two ties) from root-level hypotheses ONLY, without the tie guard
     `t c ≠ s e`. -/
 theorem wallK1_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x))
@@ -1118,7 +1118,7 @@ theorem wallK1_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image
   have hh_lt1 : h < 1 := by
     have h1 : 0 ≤ a * (k - 1) := mul_nonneg H.ha.le (by linarith only [hk_ge])
     nlinarith only [hAK', h1, H.hk]
-  -- Scaled A198 letters
+  -- Scaled letters
   set g := g_of c k
   set ε := eps_of s
   set u := u_of c k s

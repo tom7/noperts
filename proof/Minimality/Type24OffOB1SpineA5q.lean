@@ -5,9 +5,8 @@ public import Minimality.Type24WallFoot126
 public import Minimality.TieMerge
 
 /-!
-# Type 24 off-`OB1`: the adjacent-S2 leftover of the A5 / S3 sliver (job S2ADJ)
+# Type 24 off-`OB1`: the adjacent-S2 leftover of the A5 / S3 sliver
 
-nopert229 notes/SPINEA5-SPEC.md, section S2ADJ.
 * `pair45_false`; `adj26_tiltOK` (pair 26 gives `J0TiltOK`; one-valley 5-cycle lemmas over a linear order);
 * `adj64_shrink`; `s2adj_resJ0aF`, `s2adj_resJ0cF`, `s2adj_J0`: the J0a / J0c residue gives `LexAny ∨ J64RA64w ∨ J64RA52`;
 * `J64RA64w x` is the antecedent of `J64IL F`, `J64RA52 x` that of `J64IL (sym24 F)` (`J64RA52_iff`), so nothing new is

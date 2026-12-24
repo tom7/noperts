@@ -7,8 +7,7 @@ public import Minimality.Type10
 /-!
 # The forced parallel edge at the special value
 
-Proposition 23.16 of `FEWER-FACES-PROOFS.md` (the referee's two-line argument):
-for the types 05, 10, 13, 17, 19, 23 and 27, where the dichotomy of two views
+For the types 05, 10, 13, 17, 19, 23 and 27, where the dichotomy of two views
 (`Type*.lean`) is decided by a number `s`, the special value `s = 1` puts three
 vertices of one face on a line of the screen. So that face plane contains the
 view direction, and an edge of the type is parallel to the line of the planes of
@@ -25,9 +24,9 @@ the vertex view where Lemma T′ applies:
 | 27 | `025`, `046` at `0` | `25` |
 
 Hence `TriGenFar` fails there (its first conjunct: no segment parallel to the
-line), and the clause "`s = 1 → TriGenFar`" of the earlier statements of these
-types excluded the whole hypersurface `s = 1`, of codimension 1. The statements
-now ask for `EdgeFar` along the parallel edge at `s = 1` instead (Lemma T′ over
+line), so a clause "`s = 1 → TriGenFar`" would exclude the whole hypersurface
+`s = 1`, of codimension 1. One asks for `EdgeFar` along the parallel edge at
+`s = 1` instead (Lemma T′ over
 that edge, `EdgeChord.lean`), a condition of codimension 2 together with `s = 1`.
 
 The theorems below record the parallel edge as an equality of a facet functional

@@ -3,7 +3,7 @@ module
 public import Minimality.ChainTails4
 
 /-!
-# ChainTails5 — Algebraic narrowing of `ChainTailG12_12a_rem'` (`HT238`)
+# ChainTails5 — Algebraic narrowing of `ChainTailG12_12a_rem'`
 
 Proves:
 1. `c2_025_eq_c1_pi24`: `c2_025 x = c1_025 (x ∘ pi24)`.

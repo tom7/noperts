@@ -8,7 +8,7 @@ public import Minimality.TriShadowMid
 # Lemma T with a middle vertex tied with the first far end
 
 `isRupert_triShadow_mid` assumes the middle vertex `M` strictly below the far end `P` of the
-first chain.  When the two tie in depth (the rectangle of FEWER-FACES-PROOFS.md Proposition 24.12,
+first chain.  When the two tie in depth (the rectangle case,
 `P` and `M` the tops of the two vertical far edges), the cycle is read with `M` as the last vertex
 of the first chain: `TriSeq (m + 1) n`.  This needs `P` above its chain predecessor, which holds
 for a triangle face, the case treated here.
@@ -21,7 +21,7 @@ open scoped RealInnerProductSpace
 
 set_option maxHeartbeats 4000000 in
 /-- **Lemma T in the oblique frame, general mixed tilt, with a middle vertex tied with the first
-far end** (the rectangle of FEWER-FACES-PROOFS.md Proposition 24.12, first face a triangle).  As
+far end** (the rectangle case, first face a triangle).  As
 `isRupert_triShadow_mid`, but the middle vertex `M` is allowed to tie with, or even lie above,
 the far end `P` of the first chain: the cycle is then read as the chain `C1, M` followed by `C2`
 reversed, `P` being a vertex of the first (concave) chain, which needs `P` above its predecessor

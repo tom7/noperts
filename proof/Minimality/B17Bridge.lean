@@ -255,7 +255,7 @@ open Minimality.Crown38 Minimality.B17Bridge
 
 variable {x : Fin 7 → ℝ³}
 
-/-- **H38** (Astra A39): the crown facts of `Crown38.CrownFacts` plus the WEAK box row `D >= 0`,
+/-- **H38**: the crown facts of `Crown38.CrownFacts` plus the WEAK box row `D >= 0`,
 `w (X + i) <= g + i` (`X = Gm 1 1`, `i = -Gm 0 1`, `g = Gm 0 0`; `RN7` is the equality case). -/
 structure H38Facts (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop extends CrownFacts x F s t where
   hD : omega3 x * (Gm x 1 1 - Gm x 0 1) ≤ Gm x 0 0 - Gm x 0 1

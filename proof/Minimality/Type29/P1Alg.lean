@@ -7,11 +7,11 @@ public import Minimality.TailClassALits
 public import Minimality.TailK2Closed
 
 /-!
-# Type 29, piece P1 (`q = 0`): the algebraic contradiction of Astra A205 section 3c
+# Type 29, piece P1 (`q = 0`): the algebraic contradiction
 
 Frame `X = x4 - x1`, `Y = x5 - x1`, `P = x3 - x4`; `V = g X + e Y` (`g = 1 + c - k`).  The rows
 (13) `(A - X) D ≤ 0`, `(O - A) P ≥ 0`, `D Q ≥ 0`, (14) `a Z Y ≤ b Y Y`, (12) `(O - Z) Y ≤ 0`, `Y T ≤ 0`,
-`Y P > 0`, `D Y < 0` are incompatible at `q = 0` when `g > 1` (A205 (15)-(21), without division).
+`Y P > 0`, `D Y < 0` are incompatible at `q = 0` when `g > 1` (proved without division).
 -/
 
 @[expose] public section
@@ -22,7 +22,7 @@ open scoped RealInnerProductSpace
 
 namespace Minimality.H29.P1A205
 
-/-- The scalar core of A205 section 3c, in the Gram entries of the frame `(X, Y, P)`. -/
+/-- The scalar core of the contradiction, in the Gram entries of the frame `(X, Y, P)`. -/
 theorem alg3c_core {a b h c e k xx xy xp yy yp pp : ℝ}
     (hq0 : a * (1 - k) = c * (1 - h)) (hh : 0 < h) (hhk : h < k) (hk1 : k < 1) (hha : h < a)
     (he : 0 ≤ e) (hck : k < c)

@@ -10,7 +10,7 @@ public import Minimality.TripleTie
 /-!
 # Type 26 is Rupert
 
-Theorem L of `FEWER-FACES-PROOFS.md` §7, by the algebraic method of
+By the algebraic method of
 `Type10.lean`. Faces `A = 0246` (a quadrilateral) and the triangles `013, 016,
 034, 136, 235, 236, 245, 345`; the relabelling `0 ↔ 4, 1 ↔ 5, 2 ↔ 6` is an
 automorphism. View `P` along the edge `04` (faces `A`, `T = 034`) with the far

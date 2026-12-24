@@ -6,7 +6,7 @@ public import Minimality.RimCellClosed
 public import Minimality.RDispatch24
 
 /-!
-# Belt cells `A` and `A_i` at the hidden-cap corner (Carbon A76 Theorem 2.1)
+# Belt cells `A` and `A_i` at the hidden-cap corner
 
 At every `CbarIn` type-24 point the cell `A` (rim `0.1.2.3.4`) contains the view `capView x ε 1 (-1)` for small
 `ε > 0` when `nB ≥ nC`, and the cell `A_i` (rim `0.1.6.3.5`) contains `capView x ε (-1) 1` when `nC ≥ nB`.

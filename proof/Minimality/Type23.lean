@@ -12,7 +12,7 @@ public import Minimality.TripleTie
 /-!
 # Type 23 is Rupert
 
-Theorem J of `FEWER-FACES-PROOFS.md` §7, by the algebraic method of
+Theorem J, by the algebraic method of
 `Type10.lean`, with three views: `P` along the edge `04` (faces `014`,
 `A = 0345`), `Q1` along the line of the planes of `014` and `156` (through
 `x1`), `Q2` along the line of the planes of `A` and `125` (through `x5`). If `P`
@@ -21,8 +21,7 @@ fails at `2`, the frame `x5; x1, x2, x4` and `fD x6 < 0` give `Q2`.
 At the tie (`x6` on the far side in `P`) the plane of `156` is parallel to `04`
 (`ParallelEdge.lean`), and `P` works by Lemma T′ over the edge
 (`isRupert_of_facets_edge_chord`), `x2` being strictly inside (frame
-`x1; x4, x5, x6`), given `EdgeFar` along `04` there (`FEWER-FACES-PROOFS.md` §23,
-item (ii)).
+`x1; x4, x5, x6`), given `EdgeFar` along `04` there.
 -/
 
 namespace Minimality

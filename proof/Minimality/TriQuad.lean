@@ -9,7 +9,7 @@ public import Minimality.SixClass
 /-!
 # Lemma T for two quadrilaterals sharing a vertex
 
-Corollary T1 of `FEWER-FACES-PROOFS.md` §7 for two quadrilateral facets that
+Corollary T1 of Lemma T, for two quadrilateral facets that
 meet in one vertex and contain all seven points (types 02, 07, 09, 14, 18, 20).
 This file works in the oblique frame of `TriShadow.lean`: each quadrilateral is
 a convex quadrilateral in its `(t, z)`-plane with the apex at `t = 0`, and its

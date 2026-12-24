@@ -3,7 +3,7 @@ module
 public import MathlibSubset
 public import Minimality.ThinBox
 
-/-! # Needle box lemma (nopert229 notes/OB1-NEEDLE-BOX.md section 1, parts (A) and (B))
+/-! # Needle box lemma, parts (A) and (B)
 
 (A) `boxApplies_of_needlePose`: the inner box in the frame `e`, `n = (d - λ a)/√(1+λ²)` and four
 positive-combination corners give `BoxApplies` (direct instance).

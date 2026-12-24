@@ -5,12 +5,11 @@ public import Minimality.A584
 public import Minimality.R16Lex
 
 /-!
-# A585: `Ax.m` rows `#2` (`z5 < z6`) and `#3` (`z5 < z4`) at `u4 = x4 - x0` on the R16 tie slice (Carbon A585)
+# A585: `Ax.m` rows `#2` (`z5 < z6`) and `#3` (`z5 < z4`) at `u4 = x4 - x0` on the R16 tie slice
 
-Carbon A585 Theorems 1 and 2: at the tie `h12 = h02`, subtracting `(1 - a) * hole5` cancels the `h01` term, and
+At the tie `h12 = h02`, subtracting `(1 - a) * hole5` cancels the `h01` term, and
 the R16 facet sign `⟪N8, V126⟫ < 0` (in the form `(-w8)(G22 + h02) > (a q - b p)(G11 + h02)`) pays for the `G11` term.
-What is left is a sum of nonnegative terms under five shape signs (`ShapeA585`, SAMPLED: they hold on every exact
-slice point tested, see the report).
+What is left is a sum of nonnegative terms under five shape signs (`A585Shape`, assumed as a hypothesis).
 
 * `row2_core`, `row3_core` (pure): the two certificates (`linear_combination`).
 * `aqbp_pos`: `a q - b p > 0` for every type-24 facet structure (copy of the argument in the non-module
@@ -20,10 +19,9 @@ slice point tested, see the report).
 * `sig6neg_rupert'''`: `A584.sig6neg_rupert''` with `hsplit` reduced to `LC016Rows F ∨ z2(u4) < z5(u4)` (row `#1`),
   under the named shape hypothesis `A585Shape x`.
 
-Status (exact BigRat, a585.cc): `A585Shape` holds on all 137 + 973 exact slice points (min S3' 0.092,
-S3_h01 0.059); it FAILS at 4 exact points that pass every slice filter except `¬Res635` (S3' on all 4, S2' on 1;
-rows #2/#3 still hold there).  The remainder `LC016Rows F ∨ z2(u4) < z5(u4)` is FALSE at 2 exact slice points
-(a585t/h1fail.raw, e < 1; other LC letters L235/L236/L025 exist there), so `hsplit` is not dischargeable as is.
+Status: `A585Shape` is not derived here; it holds at the exact slice points that were tested, but it can fail
+if `¬Res635` is dropped.  The remainder `LC016Rows F ∨ z2(u4) < z5(u4)` is FALSE at some exact slice points,
+so `hsplit` is not dischargeable as is.
 -/
 
 @[expose] public section
@@ -38,7 +36,7 @@ open Minimality.T24.Kenobi Minimality.Cell2LC Minimality.H24K.SAT Minimality.AxM
 
 /-! ### Pure certificates -/
 
-/-- **Row `#2` certificate (Carbon A585 Theorem 1).**  `G01 = -h01`, `G02 = -h02`, `G12 = -h12` are the signed
+/-- **Row `#2` certificate.**  `G01 = -h01`, `G02 = -h02`, `G12 = -h12` are the signed
 frame inner products, `g_i = ⟪e_i, x4 - x0⟫`, `Z = z6(u4) - z5(u4)`, `n1 = ⟪N8, x2 - x1⟫`, `k = -f8(x1)`,
 `D = a q - b p`, `W = -w8 = p (1 - c) - a (1 - r)`. -/
 theorem row2_core {a b c d e f o3 G00 G11 G22 G01 G02 G12 n1 k D W g0 g1 g2 Z : ℝ}
@@ -73,7 +71,7 @@ theorem row2_core {a b c d e f o3 G00 G11 G22 G01 G02 G12 n1 k D W g0 g1 g2 Z : 
   have : 0 < k * D * Z := by rw [key]; linarith
   exact pos_of_mul_pos_right this (mul_pos hk hD).le
 
-/-- **Row `#3` certificate (Carbon A585 Theorem 2)**, with `μ ≥ max(0, b (e - b))`; `Z = z4(u4) - z5(u4)`. -/
+/-- **Row `#3` certificate**, with `μ ≥ max(0, b (e - b))`; `Z = z4(u4) - z5(u4)`. -/
 theorem row3_core {a b c d e f o3 G00 G11 G22 G01 G02 G12 n1 k D W g0 g1 g2 Z μ : ℝ}
     (hk : 0 < k) (hD : 0 < D) (hnk : D * n1 = -W * k) (ha : a < 1) (hb : 0 ≤ b)
     (hG00 : 0 < G00) (hG11 : 0 ≤ G11) (hG22 : 0 ≤ G22) (h01 : G01 ≤ 0) (h02 : G02 ≤ 0) (htie : G02 = G12)

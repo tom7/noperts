@@ -5,8 +5,7 @@ public import Minimality.Type24Cell
 /-!
 # Type 24: the wall line of facet `126` (generic wall lemmas and the pentagon `cellP`)
 
-Formalizes (and referees) L2-L4 of nopert229 notes/TRISTAR-PLAN.md section 4 (background: FABLE-TRI-REPLY.md
-section 1).  Corner frame at vertex `1`: `e_a = x 0 - x 1`, `e_b = x 2 - x 1`, `e_c = x 6 - x 1`,
+Corner frame at vertex `1`: `e_a = x 0 - x 1`, `e_b = x 2 - x 1`, `e_c = x 6 - x 1`,
 `capView x ca cb cc = ca e_a + cb e_b + cc e_c`, depths `z_v = ⟪x v - x 1, w⟫`.
 
 * Facet values on every cone view (`cap_f0`, `cap_f1`, `cap_f2`, `cap_f4`, `cap_f5`, `cap_f7`).
@@ -16,14 +15,9 @@ section 1).  Corner frame at vertex `1`: `e_a = x 0 - x 1`, `e_b = x 2 - x 1`, `
   On the line `126` vanishes, `012`, `016` are back, `236` is front, `025` is front iff `cc < 1/ω5`, `046` is front
   iff `cc > ω4`; `0345`, `235`, `346` are hypotheses.  The foot is `r26 = (g_b - G_bc) / (g_c - G_bc)`
   (`wall126_z2_sub_z6`: `z2 - z6 = (g_c - G_bc) (r26 - cc)`).
-* **Pentagon `cellP`** (rim `0.4.6.2.5`, the generic part of WF2): `robUni_window5` (a 5-rim with an
+* **Pentagon `cellP`** (rim `0.4.6.2.5`): `robUni_window5` (a 5-rim with an
   axis pair `1, 2` / `3, 2` ordered and a low vertex `0` below one rim neighbour is `RobUni`), `cellAtP_lexAny`
   (open-cell certificate), `wallP_lexAny` (on the wall line at any `cc` in the window).
-* Pruned 11-27 pass 3 (see TOOLBOX-LEAN): L2 = CW2 (`cellAt0264_lexAny`, `cellW2_0526_lexAny`, `cellW2_0264_lexAny`,
-  `wallFoot126_above/below`), the window-foot lemmas WF2 / WF0 (`windowFoot126_lexAny(_of_tie)`, `cellAtC_lexAny`,
-  `wallC_lexAny`, `windowFoot016_lexAny(_of_tie)`, `windowFoot012_lexAny`), the region Props `CW2Above`, `CW2Below`,
-  `WF2At`, `WF0At` with their `_twin` versions and `HoleLeaf` forms.  Kept: the facet-value lemmas, `wall126_*`,
-  `robUni_window5`, `robUni_of_rotate`, `cellAtP_lexAny`, `wallP_lexAny`.
 * Generic: `robUni_window5`, `robUni_of_rotate` (`RobUni` is rotation invariant).
 -/
 

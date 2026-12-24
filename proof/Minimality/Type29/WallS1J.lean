@@ -6,7 +6,7 @@ public import Minimality.Type29.TieKC
 public import Minimality.Type29.WallJTie
 
 /-!
-# Type 29: the wall `J ≤ 0` for `s < 1` (piece P2b of the off-main audit, 12-21)
+# Type 29: the wall `J ≤ 0` for `s < 1` (piece P2b of the cases off the main side)
 
 Letters `a = -a0, b = b0, h = h0, c = -a2, e = -b2, k = h2, s, t`; `J = a (k - 1) - h c`, `K = k a - h c`, `H = k b + h e`,
 `M = a e + b c`, `Nj = t K + (s - 1) H`, `L = s H - (1 - t) K`, `F0 = t (a - h - c + k) + (s - 1) (b + e)`.

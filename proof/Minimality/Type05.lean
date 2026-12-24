@@ -22,8 +22,7 @@ are `1 + γ5 c` (`P`) and `1 + γ3 c` (`Q`), with `γ3 < 0 < γ5` (faces `234`,
 At `c = 0` the planes of `0123` and `0145` both contain the line of `P`, so the
 edge `01` is parallel to it (`ParallelEdge.lean`), and the view along `01` has
 `x6` on its far side (its value there is `1 + c`): Lemma T′ over the edge
-(`isRupert_of_facets_edge_chord`), given `EdgeFar` along `01` there
-(`FEWER-FACES-PROOFS.md` §23, item (ii)).
+(`isRupert_of_facets_edge_chord`), given `EdgeFar` along `01` there.
 -/
 
 namespace Minimality

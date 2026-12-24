@@ -5,9 +5,9 @@ public import Minimality.Type24OffOB1SpineA5t
 public import Minimality.Type24OffOB1SpineA5q
 
 /-!
-# Type 24 off-`OB1`, A5 / S3: the adjacent S2 pairs of `J0b` / `J0d` (job S2ADJ-BD)
+# Type 24 off-`OB1`, A5 / S3: the adjacent S2 pairs of `J0b` / `J0d`
 
-nopert229 notes/SPINEA5-SPEC.md, section S2ADJ.  The leftover `Q45S2AdjJ0 x (x3 - x4) (x4 - x0)` of `spa5b_resJ0bF`
+The leftover `Q45S2AdjJ0 x (x3 - x4) (x4 - x0)` of `spa5b_resJ0bF`
 (and its `pi24` mirror for `J0d`, `spa5d_resJ0dF'`) goes to `LexAny ∨ J64RA64w ∨ J64RA52`, the antecedents of `J64IL`
 and its mirror, as `s2adj_J0` does for `J0a` / `J0c`.  Pairs `64`, `45`, `52` transfer from the `J0a` lemmas through
 `perpB`; pair `26` needs the new pure lex lemma `adj26_pureB` (five-cycle lemmas `five_*_lin`), since `s > 1` on `J0b`.

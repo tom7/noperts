@@ -18,8 +18,8 @@ vertical companion of the first face's far end is strictly inside the shadow whe
 `B α < A β` (`tiltOK_farComp2`); the two cannot both hold, which is why a single sector
 needed one face with a unique far end.
 
-When both faces have a vertical far edge, the paper (FEWER-FACES-PROOFS.md Proposition 24.12,
-and Proposition 23.19 (1)–(3)) takes the sector in which one of the vertical edges is a cycle
+When both faces have a vertical far edge, the proof
+takes the sector in which one of the vertical edges is a cycle
 edge: the cycle is `C1, M, C2 reversed` with the middle vertex `M` the other end of the vertical
 far edge of the second face (`A β < B α`, `M` above `Q` for `s = 1`) or of the first face
 (`B α < A β`, `M` below `P` for `s = 1`).  `isRupert_triShadow_mid` is the frame theorem; this
@@ -182,7 +182,7 @@ set_option maxHeartbeats 4000000 in
 other end `T` of the second face's vertical far edge, above the far end `Q` of the chain
 (`s z_Q < s z_T`) and below `P` (`s z_T < s z_P`), or else not below `P` (a tie, as in the
 rectangle) with `P` above its chain predecessor (`hP`, second form: the last vertex of the chain
-of a triangle; Proposition 24.12).  The first face's vertical companion of `P` is strictly inside
+of a triangle).  The first face's vertical companion of `P` is strictly inside
 the shadow (`tiltOK_farComp1`). -/
 private theorem vertex_core_tail2 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
     {z0 : ℝ} (s : ℝ) (hs : s = 1 ∨ s = -1) {m n : ℕ} {ca cz cb dz : ℕ → ℝ}
@@ -242,9 +242,8 @@ set_option maxHeartbeats 4000000 in
 /-- **Both far ends have vertical companions, sector `B α < A β`**: the middle vertex is the
 other end `T` of the first face's vertical far edge, below `P` (`s z_T < s z_P`) and above the
 far end `Q` of the second chain (`s z_Q < s z_T`), or else not above `Q` (a tie, as in the
-rectangle) with `Q` below its chain predecessor (the last vertex of the chain of a triangle;
-Proposition 24.12).  The second face's vertical companion of `Q` is strictly inside the shadow
-(`tiltOK_farComp2`). -/
+rectangle) with `Q` below its chain predecessor (the last vertex of the chain of a triangle).  The second
+face's vertical companion of `Q` is strictly inside the shadow (`tiltOK_farComp2`). -/
 private theorem vertex_core_tail1 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
     {z0 : ℝ} (s : ℝ) (hs : s = 1 ∨ s = -1) {m n : ℕ} {ca cz cb dz : ℕ → ℝ}
     (C1 : ChainOKc Q1 z0 s m ca cz) (C2 : ChainOKc Q2 z0 (-s) n cb dz)
@@ -552,9 +551,8 @@ private theorem ChainOKc.two_ends {Q : ℝ → ℝ → Prop} {z0 z0' : ℝ} {m m
 /-- The far depths of the two faces leave room for a tilt: they are not all equal.  The four
 ways the hypotheses of the frames guarantee it: all four depths different from the top-top and
 top-bottom comparisons; exactly one face with a vertical far edge (its two ends differ), the
-other face's far end then free to tie with either of them (FEWER-FACES-PROOFS.md Proposition
-23.19 (1)); or both faces with a vertical far edge and not the rectangle (tops or bottoms
-differ; Proposition 23.19, last bullet). -/
+other face's far end then free to tie with either of them; or both faces with a vertical far edge and not the
+rectangle (tops or bottoms differ). -/
 private theorem hfar_of_sep {cz cz' dz dz' : ℝ} {R : Prop} (t1 : cz' ≤ cz) (t2 : dz' ≤ dz)
     (h : (cz ≠ dz ∧ cz ≠ dz') ∨ (cz' < cz ∧ dz' = dz) ∨ (cz' = cz ∧ dz' < dz) ∨
       (cz' < cz ∧ dz' < dz ∧ R)) :
@@ -623,7 +621,7 @@ theorem AtMost4.of_card_le {S : Finset (ℝ × ℝ)} (h : S.card ≤ 4) :
 
 /-- **A chain of a triangle has no middle**: if the vertical over the far end of a chain carries
 a second point and the face has at most three points, the chain is the single segment from the
-apex to the far end (FEWER-FACES-PROOFS.md Proposition 24.12: the chains of a triangle face have
+apex to the far end (the chains of a triangle face have
 no middles). -/
 private theorem ChainOKc.m_eq_one {Q : ℝ → ℝ → Prop} {z0 s : ℝ} {m : ℕ} {ca cz : ℕ → ℝ}
     (C : ChainOKc Q z0 s m ca cz) (h3 : AtMost3 Q) {c : ℝ} (hc : Q (ca m) c) (hne : c ≠ cz m) :
@@ -713,22 +711,22 @@ private theorem ChainOKc.one_of_atMost4 {Q : ℝ → ℝ → Prop} {z0 : ℝ} {m
 
 set_option maxHeartbeats 4000000 in
 /-- **Lemma T over a vertex, far companions allowed, from chains, with no unique-far-end
-condition** (FEWER-FACES-PROOFS.md Proposition 24.12 and Proposition 23.19 (1)–(3)).  As
+condition**.  As
 `isRupert_vertex_frame_par` without `hone`, provided at most two points of a face lie on a
 vertical (`hcard`) and the far depths of the faces do not tie, except that a tie is allowed when
-exactly one face has a vertical far edge (`hsep`; Proposition 23.19 (1): the far edge then
+exactly one face has a vertical far edge (`hsep`: the far edge then
 decides the sector, whatever the tied depth).  When both faces have a vertical far edge, the
 four tilts are chosen by the depths: if the tops differ, `s = 1` with the second face's top as
 middle vertex when it lies below the first face's top, else `s = -1` with the first face's top
 as middle vertex; if the tops tie, the same with the bottoms (`s = 1`, the first face's bottom
 as middle vertex, when the second face's bottom is lower; else `s = -1`, the second face's
-bottom).  The full rectangle (tops and bottoms both tied) is excluded (Proposition 23.19, last
-bullet; `hsep`'s fourth alternative) unless one face has at most three points (`TRI`,
+bottom).  The full rectangle (tops and bottoms both tied) is excluded
+(`hsep`'s fourth alternative) unless one face has at most three points (`TRI`,
 `AtMost3`): its chains have no middle (`ChainOKc.m_eq_one`), so its far end, or the apex when it
 is above the face, is the strict top or bottom, and the cycle with the middle vertex tied with a
 far end, read as part of the chain of the triangle (`vertex_core_mid`, with
 `isRupert_triShadow_midP` or the second form of `isRupert_triShadow_mid`), is unimodal whatever
-the tie-break (Proposition 24.12). -/
+the tie-break. -/
 theorem isRupert_vertex_frame_par' (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
     {z0 : ℝ}
     (hU1 : ∃ m ca cz, ChainOKc Q1 z0 1 m ca cz) (hL1 : ∃ m ca cz, ChainOKc Q1 z0 (-1) m ca cz)
@@ -890,7 +888,7 @@ theorem isRupert_vertex_frame_par' (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q
         have := hin m0 ca0 cz0 n0 cb0 dz0 U1 U2
         rw [ea1]; exact this
 
-  · -- the rectangle (tops tied, bottoms tied): Proposition 24.12.  Four mixed sectors, each
+  · -- the rectangle (tops tied, bottoms tied).  Four mixed sectors, each
     -- needing the last step of one chain to rise or fall suitably; if all four fail, the
     -- non-mixed arcs `(−, +, −)`, `(+, −, +)` (`vertex_core_nm`).
     have sec1 : cz0 (m0 - 1) < cz0 m0 → IsRupert V := fun hR => by

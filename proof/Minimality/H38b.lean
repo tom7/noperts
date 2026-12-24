@@ -25,12 +25,12 @@ namespace Minimality.H38b
 
 variable {x : Fin 7 → ℝ³}
 
-/-! ## weak-box pure lemmas (Astra A39 section 2b) -/
+/-! ## weak-box pure lemmas -/
 
 
 
 
-/-! ## `Surv48` on `H38Facts` (Astra A39 section 3) -/
+/-! ## `Surv48` on `H38Facts` -/
 
 set_option maxHeartbeats 800000 in
 /-- scalar core: `S . E < 0`, i.e. `p D + (r - 1) chi > 0`, with the weak box. -/
@@ -255,7 +255,7 @@ private theorem redD_split_w (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts
 /-! ## `SubC` and the reduction (10) on `H38Facts` -/
 
 
-/-- A30 (10) on `H38Facts` without the `chi` disjunct (`SubA` is replaced by `f2H_neg`). -/
+/-- The `ResOpen38` closer on `H38Facts` without the `chi` disjunct (`SubA` is replaced by `f2H_neg`). -/
 private theorem open38_reduce_w (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (hO : Open38 x) :
     1 ≤ R5 x ∨
       (Yf x 3 1 = 1 ∧ Yf x 5 1 < 1 ∧ omega3 x < 1 ∧ gI x ≤ gK x ∧ Fv F 6 (Hh x) ≤ 0) ∨

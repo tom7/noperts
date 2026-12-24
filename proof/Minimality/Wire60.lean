@@ -10,7 +10,7 @@ public import Minimality.B17E5
 set_option autoImplicit false
 
 /-!
-# wire60: the type-24 root `A8.Open58Small` wired down to named leaf Props (Tom 12-17)
+# wire60: the type-24 root `A8.Open58Small` wired down to named leaf Props
 
 Split (every leaf below is a `def ... : Prop`; `open58Small_of_wire` is proved from them):
 

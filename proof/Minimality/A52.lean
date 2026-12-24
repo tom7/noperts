@@ -26,10 +26,10 @@ open Minimality.A33Rows Minimality.A34 Minimality.A35 Minimality.A36 Minimality.
 open Minimality.NSCrown Minimality.NSCrown2 Minimality.H38 Minimality.A36b Minimality.H38b Minimality.A41j
 open Minimality.A42ge Minimality.A48
 
-/-! # Astra A52: the parallel-edge stratum `ParRes` is empty
+/-! # A52: the parallel-edge stratum `ParRes` is empty
 
-On `PgCtx` with `x4 - x5 = lam (x6 - x2)`, `lam > 0`: the common metric data (sec. 1), the two
-unimodal views along `J = x6 - x2` (sec. 2) and the two splits at corner 3 (sec. 3). -/
+On `PgCtx` with `x4 - x5 = lam (x6 - x2)`, `lam > 0`: the common metric data, the two
+unimodal views along `J = x6 - x2` and the two splits at corner 3. -/
 
 namespace Minimality.A52
 
@@ -57,7 +57,7 @@ theorem cs_strict (y J Q : ℝ³) (hJ : 0 < ⟪J, J⟫) (hQJ : ⟪Q, J⟫ = 0) (
   have := pos_of_mul_pos_right hpos hJ.le
   linarith
 
-/-- sec. 1 / 1a, the scalar core: `m = z0 > 0`, `m < lam L`, `z2 <= 0`, `k = h m <= lam L`,
+/-- The scalar core: `m = z0 > 0`, `m < lam L`, `z2 <= 0`, `k = h m <= lam L`,
 `z4 < z6` and `y.N L = -m y.J`. -/
 private theorem core {L m yJ yN nn S s lam h n8J n8N : ℝ} (hL : 0 < L) (hS : 0 < S) (hs : 0 < s)
     (hlam : 0 < lam) (hh : 0 < h)
@@ -100,7 +100,7 @@ private theorem core {L m yJ yN nn S s lam h n8J n8N : ℝ} (hL : 0 < L) (hS : 0
     linarith
   exact ⟨hm, hmL, hyJ, hkL, h64, hyNL⟩
 
-/-- sec. 2a: the tie `k = lam L` (`x3 - x4` is a positive multiple of `Z`). -/
+/-- The tie `k = lam L` (`x3 - x4` is a positive multiple of `Z`). -/
 theorem tieK {L m yJ yN nn S s lam h : ℝ} (hS : 0 < S) (hs : 0 < s) (hm : 0 < m) (hh : 0 < h)
     (ZJ : (S + h) * m = s * lam * L) (Zy : (S + h) * yN + s * lam * yJ = 0)
     (ZN : s * lam * m < (S + h) * nn) (hk : h * m = lam * L) :
@@ -117,7 +117,7 @@ theorem tieK {L m yJ yN nn S s lam h : ℝ} (hS : 0 < S) (hs : 0 < s) (hm : 0 < 
     rw [hid]; exact mul_pos hS (by linarith)
   exact pos_of_mul_pos_right this (by linarith)
 
-/-- sec. 3c: the comparison `(x3 - x1).y < 0` at the simultaneous tie. -/
+/-- The comparison `(x3 - x1).y < 0` at the simultaneous tie. -/
 theorem tieM {L m yJ yN yy p r a : ℝ} (hL : 0 < L) (hp : 0 < p) (hr : 0 < r) (hcs : yJ ^ 2 < yy * L)
     (e1 : yN * L = -m * yJ) (eJ : (1 + r) * (m - yJ) = r * L)
     (ey : (p + r) * a = -(1 + r) * yN - (1 + r) * yy - r * yJ) : a < 0 := by
@@ -247,7 +247,7 @@ private theorem facM (F : S0xFac 9 s0x_S24 x) {b d1 d2 : ℝ³} (h0 : ⟪F.N 0, 
   · exact Or.inr ⟨by simp [patM, h7], Or.inl (by simp [patM]; linarith)⟩
   · exact Or.inl (by simp [patM]; linarith)
 
-/-! ## sec. 1: the vector form of `x3 - x5` and the signs (2) -/
+/-! ## the vector form of `x3 - x5` and the signs -/
 
 private theorem e3_of (F : S0xFac 9 s0x_S24 x) {s t lam : ℝ} (C : PgCtx x F s t)
     (e4 : x 4 - x 5 = lam • (x 6 - x 2)) :
@@ -310,7 +310,7 @@ theorem n8_closer (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) {Z : ℝ³} (h
     · exact llG (v := 6) (w := 3) (Or.inl h63)
     · exact llG (v := 5) (w := 3) (Or.inl huZ)
 
-/-- sec. 1, Orth235 branch (`y.N = 0`): `h = k/m` and the data (4). -/
+/-- Orth235 branch (`y.N = 0`): `h = k/m` and the common metric data. -/
 theorem zdata_orth (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t) {lam : ℝ} (hlam : 0 < lam)
     (e4 : x 4 - x 5 = lam • (x 6 - x 2)) (h0 : ⟪x 2 - x 5, x 5 - x 0⟫ = 0) :
     ∃ h : ℝ, 0 < h ∧ ⟪x 2 - x 5, (x 3 - x 5) + h • (x 5 - x 0)⟫ = 0 ∧
@@ -392,7 +392,7 @@ theorem zdata_orth (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t) {lam
     linarith only [uN', mul_nonneg (sub_nonneg.2 ht1) hnn0.le]
   · rw [real_inner_comm]; exact hDN
 
-/-- sec. 1: the data (3), (4) on both branches. -/
+/-- The common metric data on both branches. -/
 private theorem zdata (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t) {lam : ℝ} (hlam : 0 < lam)
     (e4 : x 4 - x 5 = lam • (x 6 - x 2)) :
     ∃ h : ℝ, 0 < h ∧ ⟪x 2 - x 5, (x 3 - x 5) + h • (x 5 - x 0)⟫ = 0 ∧
@@ -409,7 +409,7 @@ private theorem zdata (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t) {
     rw [show x 6 - x 2 = -(x 2 - x 6) by abel, inner_neg_left, hT, neg_zero]
   · exact zdata_orth F C hlam e4 h0.symm
 
-/-! ## sec. 2 and 3: the views along `J` and the splits -/
+/-! ## the views along `J` and the splits -/
 
 set_option maxHeartbeats 1000000 in
 theorem final (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t) {lam : ℝ} (hlam : 0 < lam)
@@ -756,7 +756,7 @@ theorem final (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t) {lam : �
       · exact llG (v := 2) (w := 3) (Or.inl (by rw [dJ32, hk]; linarith only [mul_pos hh hm, hyJ, hh, hm]))
       · exact l34
 
-/-- **A52**: the parallel-edge stratum is empty on `PgCtx`. -/
+/-- The parallel-edge stratum is empty on `PgCtx`. -/
 theorem parRes : A48.ParRes := by
   intro x F s t C hP
   obtain ⟨lam, hlam, e4⟩ := hP

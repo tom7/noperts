@@ -31,7 +31,7 @@ theorem z6u_core {g Y j k p q r w : ℝ} (hY : 0 < Y) (hj : 0 ≤ j) (hk : 0 ≤
   have := mul_pos hp h1
   nlinarith [mul_nonneg (sub_nonneg.2 hq) (add_nonneg hY.le hk)]
 
-/-- (18) of Astra A27 sec. 4: `z6(u) > 0` at `u = x3 - x2` (z relative to `x1`), from the fourth hole row,
+/-- `z6(u) > 0` at `u = x3 - x2` (z relative to `x1`), from the fourth hole row,
 `q ≤ 1` and `OB1`. -/
 theorem z6u_pos (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hR : LC126Red.HoleRows x) (hq : oblX2 x 3 ≤ 1) :
     0 < ⟪x 6 - x 1, x 3 - x 2⟫ := by

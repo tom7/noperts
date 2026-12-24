@@ -9,8 +9,8 @@ public import Minimality.TieRobust
 
 At a right angle of the far triangle at `a` the far system's determinant
 (`hdet` of `tie_core`) vanishes at the untilted view, so Cramer's rule on the
-far ends fails. The force argument (`FEWER-FACES-PROOFS.md`, "Addendum: right
-angles") instead takes torques about `b`, which removes `κ3, κ2`:
+far ends fails. The force argument at a right
+angle instead takes torques about `b`, which removes `κ3, κ2`:
 
 * steps (A)-(D) of `tie_core` are unchanged: the mass `μ` on `J` and `π3`
   are `O(δ ν)`;

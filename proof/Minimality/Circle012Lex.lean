@@ -10,7 +10,7 @@ import Mathlib.Topology.GDelta.MetrizableSpace
 set_option linter.unusedSimpArgs false
 
 /-!
-# Circle012Lex — Circle-012/016 family facings & 3-level event lex-view bridge (HT255)
+# Circle012Lex — Circle-012/016 family facings & 3-level event lex-view bridge
 
 1. **Circle-012 family `w012 lam eps = ![lam, 1, eps]`** in `frameY x 1 0 2 6` (and `016`-circle
    mirror `w016 lam eps = ![lam, eps, 1]`):
@@ -155,7 +155,7 @@ private theorem lexPos3_eventually_inner_lt {y₁ y₂ u₀ v₁ v₂ : ℝ³}
         rw [heq, zero_add]; exact mul_pos hε h2
       linarith [hdiff δ ε]
 
-/-- **3-level exact lex-view bridge (HT255):**
+/-- **3-level exact lex-view bridge:**
 A rim cycle `r : ZMod k → ℝ³` (`k ≥ 3`) with `LexPos3` on every rim-edge determinant along
 `(u₀, v₁, v₂)` and strict 3-level lex unimodality of depths along `(u₀, v₁, v₂)` certifies `IsRupert V`
 via `Minimality.isRupert_of_tilted_unimodal'`. -/

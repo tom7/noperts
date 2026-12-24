@@ -6,7 +6,7 @@ public import Minimality.Type29.WallCK
 public import Minimality.Type29.WallFar
 
 /-!
-# Type 29: T3 (`h = k = 1`) (`HT468c`, `A177.txt` §2)
+# Type 29: T3 (`h = k = 1`)
 
 One lemma per step:
 * `step1`: from `(-v, Q, 0)` on `1235` and `(-v, -D, -Q)` on `021465` (`v = a • P - b • D`),
@@ -19,8 +19,6 @@ One lemma per step:
 * `step3_s1` (`s = 1`, `⟪U, D⟫ = 0`, `1 < a`): closes via `(-D, Q - λ • P, 0)` with `λ = (1 + a) / 2` on `0143`.
 * `step3_gt` (`1 < s`, `⟪U, D⟫ = 0`, `s < a`): closes via `(-U, B, C)` on `02465`, `021465`, or `01465`.
 * `tieHK_lex`: combines all steps into the full T3 theorem.
-
-Note: `Minimality.Type29.Far` is imported directly (same workaround as `Type29.TieKC` / `Type29.TieS1c`).
 -/
 
 @[expose] public section
@@ -1371,10 +1369,10 @@ private theorem step3_gt (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets))
             | exact Or.inr ⟨by rw [neg_eq_zero]; exact z8U, Or.inl (neg_pos.2 n8B)⟩)
         hUU hU0 hU1 hU4 hU5 hB_64 hB_56
 
-/-- **T3 (`h = k = 1`) theorem (`A177.txt` §2)**:
+/-- **T3 (`h = k = 1`) theorem**:
     combines `step1`, `step2a`, `step2b`, `step3_le`, `step3_s1`, `step3_gt`.
-    Note: `A177.txt` line 338 falsely claims `OB6` implies `⟪U, P⟫ = 0` when `s > 1, ⟪U, D⟫ = 0`
-    (in reality both `⟪U, B⟫ ≤ 0` and `⟪U, C⟫ ≤ 0` give `⟪U, P⟫ ≥ 0`), so `hUP` is taken
+    Note: `OB6` does not imply `⟪U, P⟫ = 0` when `s > 1, ⟪U, D⟫ = 0`
+    (both `⟪U, B⟫ ≤ 0` and `⟪U, C⟫ ≤ 0` only give `⟪U, P⟫ ≥ 0`), so `hUP` is taken
     explicitly as a hypothesis for the `1 < s < a` branch. -/
 theorem tieHK_lex (N : NF29 x) (hOB : OB6 x)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)

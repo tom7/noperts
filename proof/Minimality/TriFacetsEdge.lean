@@ -12,8 +12,7 @@ public import Minimality.TriBridge
 The edge analogue of `TriFacets.lean`: two facets `Q1`, `Q2` of `V` sharing the
 edge `v w`, viewed along it.  If every point off both facets projects strictly
 inside the triangle of the edge's shadow point and the far points of the two
-facets, `V` is Rupert (the edge views of Theorems E–L of
-`FEWER-FACES-PROOFS.md` §7).  The chains come from `exists_chainOK_edge`.
+facets, `V` is Rupert (the edge views of Theorems E–L).  The chains come from `exists_chainOK_edge`.
 -/
 
 namespace Minimality

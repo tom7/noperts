@@ -8,9 +8,9 @@ public import Minimality.Type24HoleAtlas
 public import Minimality.MonoCorner
 
 /-!
-# Type 24: cell certificates (generic form of the named-view cover, task CELL24, 2026-11-27)
+# Type 24: cell certificates (generic form of the named-view cover)
 
-Design: nopert229 notes/GENREV-NAMEDCOVER.md items 1, 2, 4, 5.  The 21 named certificates of `Type24NamedCover`
+The 21 named certificates of `Type24NamedCover`
 are certificates on open cells of the 9-facet arrangement (2-parameter families = charts of cells, 1-parameter
 families = walls).  Here a cell is data, and there is one generic theorem per leaf kind.
 
@@ -26,14 +26,14 @@ families = walls).  Here a cell is data, and there is one generic theorem per le
 * `CellCoverResidue L x F`, `CellCoverEmpty L` (the open Prop), `hole24_cellCoverResidue`,
   `not_hole24_of_cellCoverEmpty` (with `OSpec.OpenSpecialW`), `openOB1_of_cellCoverEmpty`, `cellCoverEmpty_mono`.
 * The list `cells24`: the 7 named cells (C = w_C, D = w_D, D6 = w_D6, A2, B2 = T_2, A0, B0 = interior T_0), the
-  4-rim wall cells `0.5.2.6` (C', vertices 1, 3, 4 hidden; closes sBa_298), `0.2.3.6`, `0.5.3.6`, and the pentagon
+  4-rim wall cells `0.5.2.6` (C', vertices 1, 3, 4 hidden), `0.2.3.6`, `0.5.3.6`, and the pentagon
   `0.4.6.2.5` (vertices 1, 3 hidden).  The `π_24` twins are the `Sym.sym24 F` side of the residue.
-* Hidden vertices (CELL24B): `link_winding` (any vertex, any number of incident facets: if the facets around `v`
+* Hidden vertices: `link_winding` (any vertex, any number of incident facets: if the facets around `v`
   have one strict sign at `w`, the projected link edges `x (p i) - x v` turn strictly one way; one chain link may
   fail, e.g. inside a quad facet), `hidden_of_link5` / `hidden_of_link3` (triangle extraction), `hidden_two`
   (vertex 2, degree 5), `hidden_three` (vertex 3, degree 4: its link `5.2.6.4` extended by the opposite vertex `0`
   of the quad `0345` is a 5-cycle, so no genericity condition is needed).
-* `Hid` proved for all 11 cells of `cells24` (C, D, D6, A0, B0, `0.2.3.6` earlier; A2, B2, `0.5.3.6`, C', P here).
+* `Hid` proved for all 11 cells of `cells24` (C, D, D6, A0, B0, `0.2.3.6`, A2, B2, `0.5.3.6`, C', P).
 * Wall persistence, the named cover as a sub-cover (`cellCoverEmpty_of_namedCoverEmpty`) and the `OpenSpecialR`
   chain: Type24CellWall.lean.
 -/

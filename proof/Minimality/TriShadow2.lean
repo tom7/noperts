@@ -7,7 +7,7 @@ public import Minimality.TriShadow
 /-!
 # The triangle-shadow lemma over an edge
 
-Lemma T of `FEWER-FACES-PROOFS.md` §7 when two vertices lie over the apex: an
+Lemma T when two vertices lie over the apex: an
 edge of `K` parallel to the view (an edge view, as in Theorems E–L).  The cycle
 of the tilt `-s r1 + s r2` is `C1` from the apex vertex `C1 0` out along the first
 ray to `A`, then `C2` reversed from `B` in along the second ray to the other apex

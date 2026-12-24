@@ -11,7 +11,7 @@ public import Minimality.TripleTie
 /-!
 # Type 28 is Rupert
 
-Theorem O of `FEWER-FACES-PROOFS.md` §7, by the algebraic method of
+By the algebraic method of
 `Type10.lean`. Faces `A = 0245` (a quadrilateral), `D = 036`, `G = 146`,
 `H = 023`, `F = 015`, `M = 145` (and others). View `P` along the line of the
 planes of `A` and `G` (through `x4`), view `Q` along that of `A` and `D` (through

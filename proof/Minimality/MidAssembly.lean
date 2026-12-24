@@ -53,8 +53,8 @@ def MidAcute (x : Fin 7 → ℝ³) : Prop :=
 def MidG0Open : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
   MidShape x F s t → gdet x = 0 → IsRupert (univ.image x)
 
-/-- `T056` with both angles `x0-x5-x2`, `x0-x6-x2` non-acute (t056/REPORT145.md, sections 0 and 4).
-Plug-in signature for HT153: exactly this, or the F-level form
+/-- `T056` with both angles `x0-x5-x2`, `x0-x6-x2` non-acute.
+`midT056ObtuseOpen` proves it; the F-level form is
 `(F) (hs ht hx3) (hB : <N1,x3-x2> < 0) (hE : 0 < <N4,x3-x2>) (hT5 hT6) (hL : not acute) : IsRupert`. -/
 def MidT056ObtuseOpen : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
   MidShape x F s t → 0 < gdet x → MidT056 x → ¬ MidAcute x → IsRupert (univ.image x)
@@ -83,7 +83,7 @@ theorem mid_hE0 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hg : gdet x = 0)
   have : x 3 - x 2 = -(x 2 - x 3) := by abel
   rw [this, inner_neg_right, h, neg_zero]
 
-/-- The obtuse triple tie at `g > 0` (Hydrogen HT156). -/
+/-- The obtuse triple tie at `g > 0`. -/
 theorem midT056ObtuseOpen : MidT056ObtuseOpen := by
   intro x F s t ⟨hdom, hb⟩ hg hT ha
   obtain ⟨_, _, _, _, hs, ht, hx3, _⟩ := hdom

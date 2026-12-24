@@ -552,7 +552,7 @@ theorem copl_T0 (F : S0xFac 9 s0x_S24 x) {Z : ℝ³} (C : CoplData x F Z)
     field_simp
   · rw [hNT]; exact hT1
 
-/-- the residual branch of the positive sweep: the endpoint with `n8(Z) = 0` (Astra sec. 2). -/
+/-- the residual branch of the positive sweep: the endpoint with `n8(Z) = 0`. -/
 def N8Zero (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
   ∃ h : ℝ, 0 < h ∧ 0 < ⟪x 5 - x 0, (x 3 - x 5) + h • (x 5 - x 0)⟫ ∧
     ⟪F.N 3, (x 3 - x 5) + h • (x 5 - x 0)⟫ = 0 ∧ ⟪x 2 - x 5, (x 3 - x 5) + h • (x 5 - x 0)⟫ = 0 ∧
@@ -574,17 +574,17 @@ theorem copl_par_pg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t)
     · exact Or.inl (copl_splitP F CD hg)
   · exact Or.inr (Or.inr ⟨h, hh, hN, h3, hy, hT, hD, h80.symm⟩)
 
-/-! ## the hand items still open, as named Props, and the leaves -/
+/-! ## the remaining items, as named Props, and the leaves -/
 
-/-- sec. 2 (NOT proved here): the `n8(Z) = 0` endpoint of the positive branch closes by a split. -/
+/-- (NOT proved here): the `n8(Z) = 0` endpoint of the positive branch closes by a split. -/
 def N8ZeroSplit : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), PgCtx x F s t →
   0 < ⟪x 2 - x 5, x 5 - x 0⟫ → N8Zero x F → Gen.SplitAny F
 
-/-- sec. 3 (NOT proved here): `Orth235` closes by a split or is the parallel edge. -/
+/-- (NOT proved here): `Orth235` closes by a split or is the parallel edge. -/
 def OrthSplitPar : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), PgCtx x F s t →
   Orth235 x F → Gen.SplitAny F ∨ ParEdge x
 
-/-- Astra's residue (13)-(16) (NOT proved here, open): the parallel-edge stratum is empty. -/
+/-- (NOT proved here): the parallel-edge stratum is empty. -/
 def ParRes : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), PgCtx x F s t →
   ParEdge x → False
 

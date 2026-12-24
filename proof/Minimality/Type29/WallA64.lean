@@ -4,12 +4,12 @@ public import MathlibSubset
 public import Minimality.Type29.Transport
 
 /-!
-# Type 29: Finite cutoff `a < 64` (`WallA64N`, Astra `A193` §1–§2, `HT498a`)
+# Type 29: Finite cutoff `a < 64` (`WallA64N`)
 
 On the main side, off the two ties, `64 ≤ a` implies Rupert via the explicit
 needle gap `(23)` with NO fitted box constants and NO hypothesis on `R`.
 
-Split into committed steps:
+The steps:
 1. Scalar estimates `a64_basic`, `a64_scale`, `a64_ratio_lt`, `a64_ratio_ge`,
    `a64_excursion_lt`, `a64_excursion_ge`, and the tangent-line gap `a64_gap` `(23)`.
 2. `WallA64LtN` / `wallA64Lt_of` (`k < 1` half — needs no `WallAKN`).
@@ -30,9 +30,9 @@ open Minimality.H29.Transport Minimality.SVC Minimality.SVCC Minimality.LexCell
 
 namespace Minimality.H29.WallA64
 
-/-! ## Step 1: Scalar estimates (`A193` §1a–§1e and §2a, §2c) -/
+/-! ## Step 1: Scalar estimates -/
 
-/-- **`a64_basic`** (`A193` §1a `(6)–(9)`): basic Gram estimates in the `(s - 1)`-rescaled frame. -/
+/-- **`a64_basic`**: basic Gram estimates in the `(s - 1)`-rescaled frame. -/
 theorem a64_basic {a b h c e k s t nu v w x_ N D L : ℝ}
     (ha : 0 < a) (hb : 0 < b) (he : 0 < e) (hh : 0 < h) (hk : 0 < k)
     (hs1 : 1 < s) (ht1 : t < 1)

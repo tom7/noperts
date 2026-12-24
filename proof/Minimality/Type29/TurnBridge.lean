@@ -6,10 +6,10 @@ public import Minimality.Type29.StageGCells
 @[expose] public section
 
 /-!
-# t29W2: DiagElim, the H29GenResid -> TurnCone bridge, and lemma L1
+# DiagElim, the H29GenResid -> TurnCone bridge, and lemma L1
 
 1. `diagElim`: positive combination of Gram rows with zero diagonal and positive off-diagonal sums, plus
-   OB-signs, forces the three off-diagonal Gram entries to vanish (t29S1 sec. 3).
+   OB-signs, forces the three off-diagonal Gram entries to vanish.
 2. `turnCone_row` (signed TurnCone in `ℝ³`, any orientation `σ`), base-view helpers `convR3_of_edge`,
    `convR3_four`, `weak_of_conv`; bridges `h29g_seg_row` / `h29g_lin_row`: under `H29GenResid`, an enabled
    mask (Good + facings) at a leaf view gives `0 ≤ ⟪w, view⟫` for every `w` weakly in the rim's turn cone.
@@ -383,7 +383,7 @@ private theorem l1_row2 (N : NF29 x) (hres : H29GenResid N.facets) (hS : 0 < S N
   exact h29g_seg_row_self N.facets hres good13 (fac13 N) (by norm_num) k13 _ c13 (-N.D)
     hp (zmod5_forall f0 f1 f2 f3 f4)
 
-/-- The AXB identity of L1 (t29S1 sec. 3). -/
+/-- The AXB identity of L1. -/
 private theorem l1_identity (N : NF29 x) :
     S N * (⟪x 4 - x 3, x 5 - x 1⟫ + ⟪x 6 - x 4, x 3 - x 1⟫) =
       S N * ⟪x 4 - x 6, x 5 - x 6⟫ + (1 - N.t) * ⟪x 3 - x 6, x 4 - x 6⟫ +
@@ -416,7 +416,7 @@ theorem l1_cell (N : NF29 x) (hC : CellL1 N) (hres : H29GenResid N.facets) (hOB 
 
 end Minimality.H29.W2
 
-/-! ### L1 ray turns from K1a (Sonnet t29W3): `W0 = t V - F4 S`, `W4 = (1 - s) V - F5 S` -/
+/-! ### L1 ray turns from K1a: `W0 = t V - F4 S`, `W4 = (1 - s) V - F5 S` -/
 
 namespace Minimality.H29.W2
 open StageG

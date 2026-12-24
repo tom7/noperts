@@ -6,7 +6,7 @@ public import Minimality.GenericLeaves
 @[expose] public section
 
 /-!
-# Lemma Q4 on a closed cell gives a lex cell (job OSPEC2, nopert229 notes/OPENSPECIAL-STRATEGY.md)
+# Lemma Q4 on a closed cell gives a lex cell
 
 `H21.isRupert_of_closedCell_q4` (RimCellClosed.lean) finds a view in the OPEN cell where the 4-rim is robustly
 unimodal and concludes `IsRupert` through `isRupert_of_closedCell`.  That view is itself a lex cell (`d1 = d2 = 0`),
@@ -14,8 +14,7 @@ so the same hypotheses give `Gen.LexAny F`.  Consequence: every leaf built on `i
 corner cells `q45_B1_cell` .. `q45_C2_cell`, BandTwo, Cell0234, OrthoView2, ...) is excluded by `¬ LexAny`, i.e. by
 `HoleLeaf`.
 
-`exists_mixed_cellAt` is the mixed-view step of `isRupert_of_closedCell_q4` (copied; dedup candidate: that proof
-could call this lemma).
+`exists_mixed_cellAt` is the mixed-view step of `isRupert_of_closedCell_q4`.
 -/
 
 set_option autoImplicit false

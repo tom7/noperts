@@ -5,9 +5,9 @@ public import Minimality.SVC
 @[expose] public section
 
 /-!
-# SVC cells: generic layer (Job SVCCELLS)
+# SVC cells: generic layer
 
-Helpers so that a sign-closed SIGCHECK cell becomes an instance of `SVC.single_view_closure`
+Helpers so that a sign-closed cell becomes an instance of `SVC.single_view_closure`
 with data only:
 * `exists_dep`: a nonzero affine dependency on any 5 (or more) points;
 * `facet_pair`, `facet_zero`: facet relations with weights known to vanish allowed;

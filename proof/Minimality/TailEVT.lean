@@ -9,7 +9,7 @@ public import Minimality.EdgeViewLink
 set_option autoImplicit false
 
 /-!
-# HT137: Tail Closed by EV-Tilt (`T36`, `T32`) + EV-Tilt / Rim View with a Middle
+# Tail Closed by EV-Tilt (`T36`, `T32`) + EV-Tilt / Rim View with a Middle
 
 ## Part 1: Tail Instances (`T36`, `T32`)
 On the type-24 facet structure `T24.SAT.s0x_S24` with rim `cLink3 := ![0, 4, 6, 2, 5]` (link of

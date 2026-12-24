@@ -6,9 +6,9 @@ public import Minimality.Type29.Far
 public import Minimality.Type29.Wall14N
 
 /-!
-# Type 29: Packaged `CoreRows` theorem (`HT486g`)
+# Type 29: Packaged `CoreRows` theorem
 
-Packages the 11 core metric inequalities of Astra `A186` §3 (and `HT486e`/`HT486f`)
+Packages 11 core metric inequalities
 as a single N-level theorem `coreRows_of` returning their conjunction under `Q58` / `Q60`
 antecedents (main side, off both ties `tc = se` and `m1 = 0`):
 
@@ -41,7 +41,7 @@ namespace Minimality.H29.CoreRows
 
 variable {x : Fin 7 → ℝ³}
 
-/-- **`CoreRowsNT`**: conjunction of the 11 core rows of Astra `A186` §3 on the main side
+/-- **`CoreRowsNT`**: conjunction of the 11 core rows on the main side
     off both ties `tc = se` and `m1 = 0`. -/
 def CoreRowsNT (N : NF29 x) : Prop :=
   1 < N.s →

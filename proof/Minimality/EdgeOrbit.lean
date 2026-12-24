@@ -8,11 +8,11 @@ public import Minimality.A584
 set_option autoImplicit false
 
 /-!
-# Edge-05 orbit (Astra A20 sec. 2, A23 sec. 2): rim `1-2-5-3-4-6`, view `N = x5 - x0`, tilt `x1 - x0`
+# Edge-05 orbit: rim `1-2-5-3-4-6`, view `N = x5 - x0`, tilt `x1 - x0`
 
 * facet signs at `(N, x1 - x0)` (one lemma per facet);
 * `lexAny_edge_B`, `lexAny_edge_A` (the two LexAny branches), `splitAny_edge` (edge `1-2`, corner `4`);
-* `edge_orbit_any`: `E ≤ z4` or `E > z4` dichotomy, with the A20 (8) enlargement.
+* `edge_orbit_any`: `E ≤ z4` or `E > z4` dichotomy, with the enlargement `z5 > z4 ∨ z5 > z2`.
 -/
 
 open scoped RealInnerProductSpace
@@ -336,7 +336,7 @@ theorem splitAny_edge (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht : 0 
     facingOK F ht hs1 hM hd hω he hf, by decide, by decide,
     splitRows_edge F hs ht hs1 hM hf hV hFV hd d2 d5 d3 d6 d1⟩
 
-/-- **(2)+(3), the A20 section 2 dichotomy** with the (8) enlargement `z5 > z4 ∨ z5 > z2`.
+/-- **The dichotomy** with the enlargement `z5 > z4 ∨ z5 > z2`.
 Depth region: `z2 > z1`, `z6 > z1`, `z4 > z6`, `z4 > z0`. -/
 theorem edge_orbit_any (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht : 0 < t) (hs1 : s < 1)
     (hst : 0 < s + t - 1)
@@ -363,6 +363,6 @@ theorem edge_orbit_any (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht : 0
       nlinarith [mul_nonneg hs.le (sub_nonneg.2 hc), mul_pos hst (sub_pos.2 z50)]
     exact Or.inl (lexAny_edge_A F ht hs1 hM hd hω he hf hE h25 h53 hB h64)
 
-/-! ### A23 orientation rule (11), pure form -/
+/-! ### Orientation rule, pure form -/
 
 end Minimality.EdgeOrbit

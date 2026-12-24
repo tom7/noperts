@@ -5,7 +5,7 @@ public import Minimality.FaceChordFac
 @[expose] public section
 
 /-!
-# The face-chord leaf with a far PAIR (job OSPEC3, nopert229 notes/OPENSPECIAL-STRATEGY.md)
+# The face-chord leaf with a far PAIR
 
 `isRupert_faceChord` (FaceChordLeaf.lean) needs a strict farthest rim vertex `w` from the face (Lemma H,
 `noPersistHDN_of_far_offChord`): the only possible persistent double normal along the slide is along the face

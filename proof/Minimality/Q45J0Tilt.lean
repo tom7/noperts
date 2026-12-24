@@ -15,7 +15,7 @@ open Filter Finset
 open Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT
 
 /-!
-# The J0 view tilted off the 0345 circle: a lex cell (job OSPEC4, nopert229 notes/OPENSPECIAL-STRATEGY.md)
+# The J0 view tilted off the 0345 circle: a lex cell
 
 At a J0 view `u` (on the face circle of `0345`, rim `6 4 5 2`, chord `4 → 5`, middles `0`, `3` on opposite sides of
 the chord) tilt off the circle: `w = u + η σ N3` with `η > 0` small.  The face `0345` turns up (`σ = 1`) or down
@@ -403,7 +403,7 @@ theorem lexAny_of_j0Chord_s4 (F : S0xFac 9 s0x_S24 x) {u : ℝ³} {ρ : ℝ} (hc
     (hS4 : Q45S4LocusJ0 F) : Gen.LexAny F :=
   lexAny_of_j0S4 F hc.1 hx hS4
 
-/-! ### The tilt in the 3-level lex order (job OSPEC5): no S2 hypothesis
+/-! ### The tilt in the 3-level lex order: no S2 hypothesis
 
 At a weak core's view `u = B + ε D` (reading the lex order at `(B, D)`; adjacent rim pairs may TIE at `u` when they
 are orthogonal to `B` and `D`) tilt by `η σ N3`.  For small `η` the rim depths at `u + η σ N3` are ordered by the

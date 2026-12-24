@@ -7,7 +7,7 @@ public import Minimality.A97
 set_option autoImplicit false
 
 /-!
-# A99b: the `p >= 1` branch of the guard leaf (Astra A95 sec. 3c), via `tau > 0`
+# A99b: the `p >= 1` branch of the guard leaf, via `tau > 0`
 -/
 
 namespace Minimality.A99b

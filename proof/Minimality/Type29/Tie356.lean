@@ -3,7 +3,7 @@ module
 public import Minimality.Type29.OrdStrict
 
 /-!
-# Type 29: `356` tie `(1 - t) * (1 + c) + s * e = s * k` (`HT479a`)
+# Type 29: `356` tie `(1 - t) * (1 + c) + s * e = s * k`
 
 Proves that for any `NF29 x` with `OB6 x`, `¬ LexAny29`, `k * a < h * (1 + c)` (the negation of
 `WallH4N`), and the exact `356` tie `(1 - t) * (1 + c) + s * e = s * k` (with the standard
@@ -73,7 +73,7 @@ private lemma inner_N_neg (N : NF29 x) (L : Lt N a b h c e k s t) (v0 v1 v2 : �
   · simp [slk_346, ffp, ha', hb', hh', hc', he', hk', hs', ht']; ring
   · simp [slk_356, ffp, ha', hb', hh', hc', he', hk', hs', ht']; ring
 
-/-- **HT479a**: On the exact `356` tie `(1 - t) * (1 + c) + s * e = s * k`, `h * (1 + c) ≤ k * a`
+/-- On the exact `356` tie `(1 - t) * (1 + c) + s * e = s * k`, `h * (1 + c) ≤ k * a`
     holds under `OB6` and `¬ LexAny29` (removing the tie exception from `WallH4N`). -/
 theorem tie356_h4_le (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (hOB : OB6 x)
     (L : Lt N a b h c e k s t)
@@ -325,7 +325,7 @@ open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.TieKC Minimality
 open Minimality.H29.WallE01 Minimality.H29.OrdStrict
 variable {x : Fin 7 → ℝ³}
 
-/-- **Wall H4 without the 356 tie** (12-20; view and Lean by Hydrogen, HT479a): `h (1 + c) ≤ k a` on the main side off `t c = s e`
+/-- **Wall H4 without the 356 tie**: `h (1 + c) ≤ k a` on the main side off `t c = s e`
 only. -/
 def WallH4SN (N : NF29 x) : Prop :=
   1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 → N.t * -N.a2 ≠ N.s * -N.b2 →

@@ -6,10 +6,10 @@ public import Minimality.OffBandTies
 @[expose] public section
 
 /-!
-# s589: T2 low half (`OffBandTies.OffBandETieLow`) -- algebra of Carbon A291, guards of L5, `s > 1`
+# T2 low half (`OffBandTies.OffBandETieLow`) -- algebra, guards of L5, `s > 1`
 
 Frame `x1 = 0, x0 = E0, x2 = E1, x6 = E2, x3 = (p,q,r), x4 = (a,b,c), x5 = (d,e,f)`,
-`x3 - x0 = s (x4 - x0) + t (x5 - x0)`.  Named quantities (A291):
+`x3 - x0 = s (x4 - x0) + t (x5 - x0)`.  Named quantities:
 `X = (e-1)(a+c-1) - b(d+f)`, `Yv = (c-1)(d+e-1) - f(a+b)`, `sig = (s-1) X + t Yv` (= sigma542 up to a
 positive factor), `f1 = d r - f p`, `be = r(1-e) - f(1-q)`, `g6 = p(e-1) - d(q-1)`, `d5 = f1 - g6`,
 `g8 = a(1-r) - p(1-c)`, `d4 = a q - b p - g8`, `Gam = b f1 + (a+c-1) be` (Gamma_46).
@@ -31,7 +31,7 @@ open Finset Minimality Minimality.RimCell Minimality.T24 Minimality.T24.ResidueR
   Minimality.TailEVT Minimality.OffBandView36 Minimality.OffBandDepths Minimality.OffBandShape
   Minimality.OffBandTies
 
-/-! ## (1) A291 identities (all ring) -/
+/-! ## (1) identities (all ring) -/
 
 section ids
 variable (a b c d e f s t : ℝ)
@@ -88,7 +88,7 @@ theorem c_gt_one_of_gam {a b c d e f s t : ℝ} (ha : 0 < a) (hf : 0 < f) (hac :
   linarith only [h, mul_nonneg hg8.le hG, mul_nonneg (mul_nonneg hf1.le (sub_nonneg.2 hn)) h4.le,
     mul_pos hac (mul_pos hf hd4)]
 
-/-! ## (4) The five raw L5 guards of S585 from `Gamma_46 < 0` (A291 3A via facet pairs) -/
+/-! ## (4) The five raw L5 guards of S585 from `Gamma_46 < 0` (via facet pairs) -/
 
 section l5
 variable {a b c d e f s t : ℝ}

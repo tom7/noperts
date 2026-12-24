@@ -167,7 +167,7 @@ theorem ik_h38 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hF : H38Facts x F s t) (hO 
 private theorem ipx' (v : Fin 7) (y : ℝ³) : ⟪x v, y⟫ = ⟪x v - x 1, y⟫ + ⟪x 1, y⟫ := by
   rw [inner_sub_left]; ring
 
-/-! ## sec. 2: `k = 0`, `j > 0` (view `B, -A, -C`) -/
+/-! ## `k = 0`, `j > 0` (view `B, -A, -C`) -/
 
 theorem k0_lexAny (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t)
     (hk : gK x = 0) (hj : 0 < gJ x) (heq : Yf x 5 1 < Yf x 3 1) (hik : gI x ≤ gK x) :
@@ -269,13 +269,13 @@ theorem k0_lexAny (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t)
 
 /-! ## the residues and the wrapper -/
 
-/-- Astra's double tie (8) at `t = 1` on a `PltLeft` point: `D . u = 0` and `v . u = 0`, with `u = x3 - x5`,
-`v = x3 - x4`, `D = x4 - x6`.  The extra necessary rows `v.D <= 0`, `v.A <= 0` of the A49 text are hand claims and are
+/-- The double tie at `t = 1` on a `PltLeft` point: `D . u = 0` and `v . u = 0`, with `u = x3 - x5`,
+`v = x3 - x4`, `D = x4 - x6`.  The extra necessary rows `v.D <= 0`, `v.A <= 0` are not proved here and are
 NOT part of this predicate (adding them would weaken the residue). -/
 def DoubleTie8 (x : Fin 7 → ℝ³) : Prop :=
   ⟪x 4 - x 6, x 3 - x 5⟫ = 0 ∧ ⟪x 3 - x 4, x 3 - x 5⟫ = 0
 
-/-- Section 1 of A49 (hand, NOT formalized here): on `PltLeft`, `t >= 1` forces `t = 1` and the double tie (8). -/
+/-- On `PltLeft`, `t >= 1` forces `t = 1` and the double tie (proved in `Minimality.A49s1`). -/
 def Sec1Claim : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), PltLeft x F s t → 1 ≤ t → t = 1 ∧ DoubleTie8 x
 
@@ -288,8 +288,7 @@ def ResDiag : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), PltLeft x F s t → t < 1 →
     gI x = 0 → gJ x = 0 → gK x = 0 → False
 
-/-- Residue R3: `t < 1`, `k > 0` (then `i > 0` by the A44 cut and `j >= kL > 0` by (9); the rows (10), (11) of A49
-section 3 are necessary conditions there, not used). -/
+/-- Residue R3: `t < 1`, `k > 0` (then `i > 0` and `j >= kL > 0`). -/
 def ResPos : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), PltLeft x F s t → t < 1 → 0 < gK x → False
 

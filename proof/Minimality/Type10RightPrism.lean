@@ -9,8 +9,8 @@ public import Minimality.Type10Prism
 # Type 10: the capped right prism is Rupert
 
 Type 10 with `RightPrism10` is a right triangular prism `123`-`456` with an apex `0` whose
-projection along the lateral edges lies strictly inside the triangle `123`
-(`FEWER-FACES-PROOFS.md` §31).  We prove it Rupert by the tilted-view certificates of
+projection along the lateral edges lies strictly inside the triangle `123`.
+We prove it Rupert by the tilted-view certificates of
 Theorem 8.1 (`Minimality/RightPrism.lean`), adding one hidden point (the apex) to the
 prism: `isRupert_rightPrism_cap`.  Then `isRupert_type10_rightPrism` derives the hypotheses from
 `RealizesFaces x (sevenTypeFaces 9)`.

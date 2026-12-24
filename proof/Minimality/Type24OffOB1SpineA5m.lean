@@ -4,10 +4,10 @@ public import MathlibSubset
 public import Minimality.Type24ViewGen
 
 /-!
-# Type 24 off-`OB1`: the S3 sliver of the J0a locus, part m (job SPINEA5R-B)
+# Type 24 off-`OB1`: the S3 sliver of the J0a locus, part m
 
-nopert229 notes/SPINEA5-SPEC.md, section SPINEA5R.  The two-view cover of A5 / S3, abstract in the level-1 vector `MD`
-(in the spec `MD = det3(e4, e5, e6) • ((x2 - x6) × N3)`):
+The two-view cover of A5 / S3, abstract in the level-1 vector `MD`
+(in `SpineA5n`, `MD = det3(e4, e5, e6) • ((x2 - x6) × N3)`):
 * `spa5r_Dp_of_letters`: view `D' = (MD, -N3, -w)` from the letter record `LettersDp` (six rims);
 * `spa5r_D_of_letters`: view `D = (MD, -w, N3)` from `LettersD` (four rims), used on the gate `Tq = be ∧ w4 ≤ 0`;
 * `spa5r_cover`: either record on its side of an arbitrary gate `B` gives `Gen.LexAny F`.

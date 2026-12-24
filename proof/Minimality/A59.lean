@@ -10,18 +10,18 @@ public import Minimality.R236comp
 set_option autoImplicit false
 
 /-!
-# A59: Astra A59 sec. 1 / A60 sec. 1 -- the second split orbit at the K1 rim `0-1-2-3-4`
+# A59: the second split orbit at the K1 rim `0-1-2-3-4`
 
 Lex view `(u, D, A)` (`u = x3 - x6`, `D = x2 - x6`, `A = x0 - x1`), i.e. `T = u + ε D` tilted by `A`; up facets
 `{0,2,3,6}`, down `{1,4,5,7,8}`, rim `0-1-2-3-4` (`WallEdges.cT4`, `A54.patT4`).
 
-* `j8a` (A59 1a, `z3 > z2`): base `34`, corner `2`; rows from the Binet-Cauchy identity with the two facets `3, 8`
+* `j8a` (`z3 > z2`): base `34`, corner `2`; rows from the Binet-Cauchy identity with the two facets `3, 8`
   through edge `34`: the row signs are the signs of `n8(e)`.  Needs `J8 < 0` (`⟪N8, B⟫ < 0`), `P4 <= 0`,
   `z0 < z2` at `u`.  NO depth guard on `x3 - x0`.
-* `j8b` (A59 1b, `z3 <= z2`): base `12`, corner `3`; rows in the frame `A, B, C` (`det3 e B w = (α γ' - γ α') σ0`).
+* `j8b` (`z3 <= z2`): base `12`, corner `3`; rows in the frame `A, B, C` (`det3 e B w = (α γ' - γ α') σ0`).
   Needs `K8 > 0`, `c p > (1 - a)(1 - r)` and the depth guards `z0 < z3`, `z1 < z3` at `u`.
-  The guard `z1 < z3` is NOT in A59/A60 (their (2) lists only `z2 > z1, z2 > z0, z0 >= z4, z3 > z0`, but the row of
-  edge `01` at its end `1` needs it); it is the named gap `Guard1b`.
+  The row of edge `01` at its end `1` needs the guard `z1 < z3` (it does not follow from
+  `z2 > z1, z2 > z0, z0 >= z4, z3 > z0`); it is the named gap `Guard1b`.
 * `j8_split` / `j8_split_mirror`: the bare Res236W context.
 * `leafB_of`: leaf b from `Guard1b` and the remainder `LeafBRest` (`0 <= J8`, `0 <= J8'`).
 -/
@@ -130,7 +130,7 @@ private theorem fac_lex (F : S0xFac 9 s0x_S24 x) (hr : oblX6 x 3 ≤ 1) (hω3 : 
   · simpa [A54.patT4] using L7
   · simpa [A54.patT4] using L8
 
-/-! ## A59 1a: `z3 > z2`, base `34`, corner `2` -/
+/-! ## `j8a`: `z3 > z2`, base `34`, corner `2` -/
 
 /-- Binet-Cauchy for the edge `34` (facets `3, 8`). -/
 private theorem det_a (F : S0xFac 9 s0x_S24 x) (e w : ℝ³) (hw : ⟪F.N 8, w⟫ = 0) :
@@ -144,7 +144,7 @@ private theorem det_a (F : S0xFac 9 s0x_S24 x) (e w : ℝ³) (hw : ⟪F.N 8, w�
   rw [a8, a3, hw] at h
   linear_combination -h
 
-/-- **A59 1a.** -/
+/-- **The case `z3 > z2`.** -/
 theorem j8a (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hω3 : 0 < omega3 x) (hω5 : 0 < omega5 x)
     (hr : oblX6 x 3 ≤ 1)
     (hrow : 0 ≤ -⟪x 0 - x 1, x 0 - x 1⟫ + omega3 x * ⟪x 2 - x 1, x 2 - x 1⟫ +
@@ -214,12 +214,12 @@ theorem j8a (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hω3 : 0 < omega3 x) (hω5 : 
       (Or.inl (by rw [inner_sub_left]; linarith)) (rowA _ _ ?_)
     rw [F.inner_sub, F.zero 8 4 (by decide)]; linarith
 
-/-! ## A59 1b: `z3 <= z2`, base `12`, corner `3` -/
+/-! ## `j8b`: `z3 <= z2`, base `12`, corner `3` -/
 
-/-- `K8 = p (1 - c) - a (1 - r)` (Astra; `L8 J8 = -K8`). -/
+/-- `K8 = p (1 - c) - a (1 - r)` (`L8 J8 = -K8`). -/
 noncomputable def K8 (x : Fin 7 → ℝ³) : ℝ := oblX0 x 3 * (1 - oblX6 x 4) - oblX0 x 4 * (1 - oblX6 x 3)
 
-/-- **A59 1b.** -/
+/-- **The case `z3 <= z2`.** -/
 theorem j8b (F : S0xFac 9 s0x_S24 x) (hω3 : 0 < omega3 x) (hω5 : 0 < omega5 x)
     (hr : oblX6 x 3 ≤ 1) (hK : 0 < K8 x)
     (h40 : (1 - oblX0 x 4) * (1 - oblX6 x 3) < oblX6 x 4 * oblX0 x 3) (hP4 : P4 x ≤ 0)
@@ -287,11 +287,11 @@ theorem j8b (F : S0xFac 9 s0x_S24 x) (hω3 : 0 < omega3 x) (hω5 : 0 < omega5 x)
   · exact row_of (dep := x 4 - x 3) _ (-1) (Or.inl (by rw [inner_sub_left]; linarith)) R40
   · exact row_of (dep := x 0 - x 3) _ (-1) (Or.inl (by rw [inner_sub_left]; linarith)) R40
 
-/-! ## Satisfiable instance (A59 sec. 2, scalar shadow of `j8a`'s hypotheses)
+/-! ## Satisfiable instance (scalar shadow of `j8a`'s hypotheses)
 
 Frame `x1 = 0`, `A, B, C` with Gram `diag(.9, 1, 1)`, `x3 = (.806, .97, .97)`, `x4 = (.9, .1, .9)`: `K8 > 0` (so `J8 < 0`),
 `P4 = -.00254 <= 0`, `u . v > 0` (case 1a), `z2 - z0 = (B - A) . u > 0`, `r <= 1`, `w = .94/.806 > 0`, hole row
-`-g + w X + (w - 1) i >= 0`.  (Not a CoreRestDomain point, Astra A59 sec. 2.) -/
+`-g + w X + (w - 1) i >= 0`.  (Not a CoreRestDomain point.) -/
 
 /-! ## The bare Res236W context -/
 
@@ -362,7 +362,7 @@ theorem h40_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s 
   · linarith only [mul_nonneg (sub_nonneg.2 ha) (sub_nonneg.2 hr'), mul_pos hc hp, ha, hr', hc, hp]
   · linarith only [mul_pos (show 0 < oblX6 x 4 - (1 - oblX0 x 4) by linarith) hp, mul_nonneg (sub_nonneg.2 ha.le) (show 0 ≤ oblX0 x 3 - (1 - oblX6 x 3) by linarith), hac, hp, ha, hpr]
 
-/-- The A59 1b depth guards at `u` (both open, see `Guard1b`). -/
+/-- The `j8b` depth guards at `u` (both open, see `Guard1b`). -/
 def Guard (x : Fin 7 → ℝ³) : Prop :=
   ⟪x 0, x 3 - x 6⟫ < ⟪x 3, x 3 - x 6⟫ ∧ ⟪x 1, x 3 - x 6⟫ < ⟪x 3, x 3 - x 6⟫
 
@@ -391,9 +391,9 @@ theorem j8_split_mirror (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDoma
   obtain ⟨-, y31, y32⟩ := G13Q.yf_pi24_swapQ F 3 3 rfl
   exact j8_split (Sym.sym24 F) hCR' (by rw [y31]; exact hr) (by rw [y32]; exact hq) hA hP5 hJ hg
 
-/-! ## A60 1a: `0 <= J8` forces `s < 1` (and the mirror `t < 1`) -/
+/-! ## `0 <= J8` forces `s < 1` (and the mirror `t < 1`) -/
 
-/-- **A60 (2)**: `J8 >= 0` gives `s < 1` (`(1 - s)(p + r - 1) - t (p f - (1 - d)(1 - r)) = -s K8 >= 0`). -/
+/-- `J8 >= 0` gives `s < 1` (`(1 - s)(p + r - 1) - t (p f - (1 - d)(1 - r)) = -s K8 >= 0`). -/
 theorem s_lt_one (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hJ : 0 ≤ J8 F) : s < 1 := by
   have hk : 0 < -F.f 8 (x 1) := neg_pos.2 (F.neg 8 1 (by decide))
@@ -433,7 +433,7 @@ theorem s_lt_one (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F 
   linarith only [mul_nonneg (sub_nonneg.2 hs1) (show 0 ≤ Yf x 3 0 + Yf x 3 2 - 1 by linarith),
     mul_pos ht hpos, mul_nonneg hs.le (neg_nonneg.2 hK), hpr, hE, hs1, ht, hpos, hs, hK]
 
-/-- **A60, mirror**: `J8' >= 0` gives `t < 1`. -/
+/-- **Mirror**: `J8' >= 0` gives `t < 1`. -/
 theorem t_lt_one' (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hJ : 0 ≤ J8 (Sym.sym24 F)) : t < 1 := by
   have hCR' := G13Assembly2.coreRest_mirror hCR (G10DUWire.notRupert_of_coreRest hCR)
@@ -447,7 +447,7 @@ def LeafB : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), CoreRestDomain x F s t →
     Yf x 3 1 ≤ 1 → Yf x 3 2 ≤ 1 → U36g.Residue236 F → P4 x ≤ 0 → P5 x ≤ 0 → False
 
-/-- **The remainder** (Astra A60): both `J` coefficients nonnegative. -/
+/-- **The remainder**: both `J` coefficients nonnegative. -/
 def LeafBRest : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), CoreRestDomain x F s t →
     Yf x 3 1 ≤ 1 → Yf x 3 2 ≤ 1 → U36g.Residue236 F → P4 x ≤ 0 → P5 x ≤ 0 →

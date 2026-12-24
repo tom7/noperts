@@ -3,12 +3,12 @@ module
 public import Minimality.Type29.Transport
 
 /-!
-# Type 29: the Transport endgame on the tie `t c = s e` (Astra A206 sections 1-2)
+# Type 29: the Transport endgame on the tie `t c = s e`
 
 `endgame_tie`: the hypotheses of `Transport.endgame` with its guard `hii` replaced by
 `t c = s e ∧ 0 < F0` give a contradiction (a first-order free view near the equal-depth
 view of x1, x2, x3, x6).  `endgame'` combines it with `Transport.endgame`, and `dq_nonneg`
-is the unguarded exchange row `DQ ≥ 0` (A206 (12)).
+is the unguarded exchange row `DQ ≥ 0`.
 -/
 
 @[expose] public section
@@ -162,8 +162,8 @@ private lemma expand_in_frame {e1 e2 e3 : ℝ³} {so : ℝ}
   exact sub_eq_zero.1 hu0
 
 set_option maxHeartbeats 500000 in
-/-- A206 section 2 in an orthonormal frame `(e1, e2, e3)` (orientation `so ∈ {1, -1}`) scaled by `Rlen > 0` around `o`.
-Also handles the referee's gap at `p = 1, v > 1, B * (v - 1) ≥ j`: choosing `B` to avoid equality
+/-- The tie case in an orthonormal frame `(e1, e2, e3)` (orientation `so ∈ {1, -1}`) scaled by `Rlen > 0` around `o`.
+Also handles the case `p = 1, v > 1, B * (v - 1) ≥ j`: choosing `B` to avoid equality
 puts `J` strictly inside triangle `(I, F, V)` when `B * (v - 1) > j`, and keeps it a strict corner
 of `(I, F, J, V, T)` when `B * (v - 1) < j`. -/
 private theorem coplanar_quad_isRupert (V : Finset ℝ³) (o e1 e2 e3 : ℝ³) (Rlen so : ℝ)
@@ -214,7 +214,7 @@ private theorem coplanar_quad_isRupert (V : Finset ℝ³) (o e1 e2 e3 : ℝ³) (
     rw [hsm, real_inner_smul_left]
   set c0 : ℝ := 1 / 2
   have hc0 : c0 = 1 / 2 := rfl
-  -- Parameter selection for A206 §§2b-2c, also ensuring B * (v - 1) ≠ j (for the p = 1 hull split)
+  -- Parameter selection, also ensuring B * (v - 1) ≠ j (for the p = 1 hull split)
   have hparams : ∃ L B D E f : ℝ,
       0 < L ∧ 0 < B ∧ 0 < D ∧ 0 < E ∧
       B ≤ L ∧
@@ -512,7 +512,7 @@ private theorem coplanar_quad_isRupert (V : Finset ℝ³) (o e1 e2 e3 : ℝ³) (
         (D := z * E + B * z * f) (Or.inr (Or.inl ⟨rfl, hB1⟩))
       filter_upwards [hexact] with ε hε; dsimp only [vel]; rw [hdet_n]; convert hε using 1; dsimp only [δ]; ring
     by_cases href : p = 1 ∧ B * (v - 1) > j
-    · -- Referee gap case: J is strictly inside triangle (I, F, V); F is corner (I, V), V is corner (F, T)
+    · -- Case: J is strictly inside triangle (I, F, V); F is corner (I, V), V is corner (F, T)
       obtain ⟨hp_eq, hBv⟩ := href
       have hv1 : 1 < v := by
         by_contra hle; push Not at hle
@@ -773,7 +773,7 @@ private theorem coplanar_quad_isRupert (V : Finset ℝ³) (o e1 e2 e3 : ℝ³) (
 variable {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ}
 
 set_option maxHeartbeats 500000 in
-/-- A206 sections 1-2: `Transport.endgame` on the tie `t c = s e` with `0 < F0`. -/
+/-- `Transport.endgame` on the tie `t c = s e` with `0 < F0`. -/
 theorem endgame_tie (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (hNn : 0 < t * (k * a - h * c) + (s - 1) * (k * b + h * e))
     (ht1 : t < 1) (hg : 0 < 1 + c - k) (hhk : h < k)
@@ -955,7 +955,7 @@ theorem endgame_tie (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (h
   have hWlen : 0 < Real.sqrt ⟪W, W⟫ := Real.sqrt_pos.2 hW2_pos
   set Wlen := Real.sqrt ⟪W, W⟫
   have hWlen2 : Wlen ^ 2 = ⟪W, W⟫ := Real.sq_sqrt hW2_pos.le
-  -- Weak inequalities u ≥ 0, v ≥ 1 (A206 (5))
+  -- Weak inequalities u ≥ 0, v ≥ 1
   set uu := m - k * vv
   have hDR : x 2 - x 3 = (-(vv + uu)) • R + (k - 1) • W := by
     have : x 2 - x 3 = A - Z := by simp only [A, Z]; module
@@ -1189,7 +1189,7 @@ theorem endgame_tie (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (h
   have hO_exp : O = Rlen • (ro • e1 + (h * jj) • e2 + zO • e3') := by
     rw [rO, hX_exp, hY_exp, hZ_exp]; simp only [ro, zO]; module
   have hzO_pos : 0 < zO := mul_pos (by have := H.ha; have := H.hb; have := H.ht; have := H.hs; positivity) hzy
-  -- Strict interiority of O in IJVT (A206 §1a)
+  -- Strict interiority of O in IJVT
   have hO_12 : 0 < k * ro + h * uu := by
     have hQR_exp : ⟪R, QQ x h k⟫ = (k * ro + h * uu) * ⟪R, R⟫ := by
       rw [rQ, hO_exp, hA_exp, hR_e1]
@@ -1342,7 +1342,7 @@ theorem endgame' (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 
     · exact endgame_tie N hN hOB ha2 hb0 L H hNn ht1 hg hhk hL h23 htie hF0
     · exact endgame N hN hOB ha2 hb0 L H hNn ht1 hg hhk hL h23 (Or.inr ⟨htie, hF0⟩)
 
-/-- A206 (12): the exchange row `DQ ≥ 0` with no tie guard. -/
+/-- The exchange row `DQ ≥ 0` with no tie guard. -/
 theorem dq_nonneg (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (hNn : 0 < t * (k * a - h * c) + (s - 1) * (k * b + h * e))
     (ht1 : t < 1) (hg : 0 < 1 + c - k) (hhk : h < k)

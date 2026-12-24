@@ -48,7 +48,7 @@ public import Minimality.ViewP
 set_option autoImplicit false
 
 /-!
-# A8 (Astra, w727/astraA8.md) section 1: the G11b branch is empty on `CoreRestDomain`
+# A8: the G11b branch is empty on `CoreRestDomain`
 
 * `crown_le`: for `r = oblX6 x 3 ≤ 1`, the 4-rim `0-2-6-4` depths at `u = capView x 1 ω3 0` are a crown
   (copy of `Cell1Wire.e9p_fail` for `r < 1`; the new endpoint `r = 1` is the lex view `x3 - x6, x3 - x2, x2 - x0`
@@ -146,7 +146,7 @@ private theorem b_eq_pu (F : S0xFac 9 s0x_S24 x) (hr : oblX6 x 3 = 1) :
   rw [capView, smul_add, smul_add, smul_smul, smul_smul, hw, T.rep 3, hr]
   module
 
-/-- **The endpoint `r = 1`** (A8 §1): the crown at `u`, from the lex view `(x3 - x6, x3 - x2, x2 - x0)` on the
+/-- **The endpoint `r = 1`**: the crown at `u`, from the lex view `(x3 - x6, x3 - x2, x2 - x0)` on the
 4-rim `cV = 0-2-6-4` with up set `{2,3,6,7,8}` and down set `{0,1,4,5}`. -/
 private theorem crown_eq (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) (h3 : 0 < omega3 x)
     (hr : oblX6 x 3 = 1) :
@@ -240,7 +240,7 @@ theorem crown_le (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) (h3 : 0 < omega
   · exact crown_lt F hL h3 h34 h
   · exact crown_eq F hL h3 h
 
-/-- **No `z2, z4 ≤ z6` crown at `u`** (A8 §1; OB1 and CbarIn only, any `r`). -/
+/-- **No `z2, z4 ≤ z6` crown at `u`** (OB1 and CbarIn only, any `r`). -/
 theorem not_crown26 (F : S0xFac 9 s0x_S24 x) (hO : H24K.SAT.OB1 x) (h3 : 0 < omega3 x)
     (h34 : 1 < omega3 x * omega4 x)
     (h26 : ⟪x 2, capView x 1 (omega3 x) 0⟫ ≤ ⟪x 6, capView x 1 (omega3 x) 0⟫)
@@ -309,7 +309,7 @@ theorem yf32_eq (F : S0xFac 9 s0x_S24 x) : Yf x 3 2 = oblX6 x 3 := by
   have hob := T24.TailCerts.frameY_eq_obl (T24.TailCerts.frameE_det_ne_of_fac F) 3
   simp [Yf, hob]
 
-/-- **A8 (1)**: `CoreRestDomain`, `r ≤ 1` ⟹ `z0 ≤ z2` at `u` and `z0 ≤ z4`. -/
+/-- `CoreRestDomain`, `r ≤ 1` ⟹ `z0 ≤ z2` at `u` and `z0 ≤ z4`. -/
 theorem z0_le_of_r_le {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hr : Yf x 3 2 ≤ 1) :
     ⟪x 0, capView x 1 (omega3 x) 0⟫ ≤ ⟪x 2, capView x 1 (omega3 x) 0⟫ ∧
@@ -322,7 +322,7 @@ theorem z0_le_of_r_le {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain
   · exact (not_crown26 F hCR.1 hC.1 h34 h.2.1 h.2.2.2).elim
   · exact ⟨h.1, h.2.1⟩
 
-/-- **A8**: `CoreRestDomain`, `r ≤ 1` ⟹ `⟪N7, V012⟫ ≤ 0` (endpoint `r = 1` included). -/
+/-- `CoreRestDomain`, `r ≤ 1` ⟹ `⟪N7, V012⟫ ≤ 0` (endpoint `r = 1` included). -/
 theorem n7V_nonpos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hr : Yf x 3 2 ≤ 1) : ⟪F.N 7, V012 x⟫ ≤ 0 :=
   (C2CrownA.n7_V012_nonpos_iff F).2 (z0_le_of_r_le hCR hr).1
@@ -335,7 +335,7 @@ theorem r_gt_of_n7_pos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomai
 
 /-! ### Package (2): `C → r ≤ 1 → L1 ∧ 1 ≤ h4 ∧ 1 < h3 ∧ 1 < h5` -/
 
-/-- **A8**: `CoreRestDomain` ⟹ `⟪N4, V012⟫ ≤ 0` (via `G13b1` and `G13Tie.here2`; no `G13Hyp`). -/
+/-- `CoreRestDomain` ⟹ `⟪N4, V012⟫ ≤ 0` (via `G13b1` and `G13Tie.here2`; no `G13Hyp`). -/
 theorem n4V_nonpos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t) :
     ⟪F.N 4, V012 x⟫ ≤ 0 := by
   by_contra h
@@ -352,7 +352,7 @@ theorem boxL1_of_r_le {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain
     (hr : Yf x 3 2 ≤ 1) : BoxL1 x F :=
   ⟨n4V_nonpos hCR, n7V_nonpos hCR hr⟩
 
-/-- **A8**: `CoreRestDomain`, `r ≤ 1` ⟹ `1 ≤ h4` (strict `N7` sign: `BoxV012Proof.h4_ge_one`; tie `N7·V = 0`:
+/-- `CoreRestDomain`, `r ≤ 1` ⟹ `1 ≤ h4` (strict `N7` sign: `BoxV012Proof.h4_ge_one`; tie `N7·V = 0`:
 `V = A u` and `z0 ≤ z4`). -/
 private theorem h4_ge_one_of_r_le {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hr : Yf x 3 2 ≤ 1) : 1 ≤ h012 x 4 := by
@@ -390,7 +390,7 @@ private theorem h4_ge_one_of_r_le {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : Co
       simp only [inner_sub_left]; linarith [hz.2]
     rw [le_div_iff₀ hMpos]; linarith
 
-/-- **A8 package (2)**: `C → r ≤ 1 → L1 ∧ 1 ≤ h4 ∧ 1 < h3 ∧ 1 < h5`. -/
+/-- **The package `pkg2`**: `C → r ≤ 1 → L1 ∧ 1 ≤ h4 ∧ 1 < h3 ∧ 1 < h5`. -/
 theorem pkg2 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hr : Yf x 3 2 ≤ 1) :
     BoxL1 x F ∧ 1 ≤ h012 x 4 ∧ 1 < h012 x 3 ∧ 1 < h012 x 5 := by
@@ -398,7 +398,7 @@ theorem pkg2 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
   have h3 := BoxV012Proof.h3_gt_one F hCR h4
   exact ⟨boxL1_of_r_le hCR hr, h4, h3, G10Corner.h5_gt_one_of_h3 F hCR h3.le⟩
 
-/-! ### A8 §2: G10 -/
+/-! ### G10 -/
 
 section G10
 open Minimality.FootView126 Minimality.FootView025 Minimality.G10Core5 Minimality.ChainTails3
@@ -446,7 +446,7 @@ private theorem leafAnte_left {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRe
   · exact Or.inr (Or.inr (Or.inl h4))
   · exact Or.inl h4
 
-/-- **A8 (3)**: `G10DULeafAnte` follows from `CoreRestDomain` alone. -/
+/-- `G10DULeafAnte` follows from `CoreRestDomain` alone. -/
 theorem leafAnte_of_coreRest {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t) :
     G10DULeafAnte x F := by
   have hC := cbarIn_of_coreRestDomain hCR
@@ -462,14 +462,14 @@ theorem leafAnte_of_coreRest {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRes
     rw [MirrorSym.s5_mirror F] at L
     exact Or.inr ⟨h4, L.2⟩
 
-/-- **A8 (3) package**: `C → ¬FacetCellF F' ∧ (LC126Fail ∨ LC126Tie) ∧ G10DULeafAnte`. -/
+/-- **Package**: `C → ¬FacetCellF F' ∧ (LC126Fail ∨ LC126Tie) ∧ G10DULeafAnte`. -/
 theorem pkg3 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t) :
     ¬ Minimality.T24.Z0.FacetCellF (sym24 F) ∧ (LC126Fail x F ∨ LC126Tie x F) ∧ G10DULeafAnte x F := by
   have hCR' := coreRest_mirror hCR (G10DUWire.notRupert_of_coreRest hCR)
   refine ⟨hCR'.2.1.1.2.1, ?_, leafAnte_of_coreRest hCR⟩
   exact (lc126_or_fail_core hCR.1 hCR.2.2.2.2.1 hCR.2.2.2.2.2.1 hCR.2.2.2.2.2.2.1).resolve_left hCR.2.2.1
 
-/-- **A8 (4) core**: `C, L1a, R1a, r > 1, a ≤ 1` ⟹ `RN7`. -/
+/-- **Core**: `C, L1a, R1a, r > 1, a ≤ 1` ⟹ `RN7`. -/
 theorem rn7_of_rem {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hL : BoxL1a x F) (hRa : BoxR1a x F) (hr : 1 < Yf x 3 2) (ha : Yf x 4 0 ≤ 1) :
     G13Corner3Proof.RN7 x F := by
@@ -501,14 +501,14 @@ def P10Rem2Small : Prop :=
 
 end G10
 
-/-! ### A8 §3: G12 -/
+/-! ### G12 -/
 
 section G12
 open Minimality.G13Assembly2 Minimality.ChainTails3
 
 end G12
 
-/-! ### A8 §3: G13 -/
+/-! ### G13 -/
 
 section G13
 open Minimality.G13Assembly2 Minimality.FootView126 Minimality.ChainTails3 Minimality.ChainTails4
@@ -548,7 +548,7 @@ private theorem g13Hyp_of {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDo
     · exact absurd h (not_le.2 h4)
     · exact h
 
-/-- **A8 §3 (G13, left)**: `C ∧ L1b` ⟹ `H4 ≤ 0`, `LC012Tie`, `B1LCorner8`, and `G13Hyp`. -/
+/-- **G13, left**: `C ∧ L1b` ⟹ `H4 ≤ 0`, `LC012Tie`, `B1LCorner8`, and `G13Hyp`. -/
 private theorem g13_of_L1b {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t) (hL : BoxL1b x F) :
     G13Hyp x F s t ∧ H4_num x ≤ 0 ∧ LC012Tie x F ∧ G13Corner8Proof.B1LCorner8 x F := by
   have hR := G10DUWire.notRupert_of_coreRest hCR
@@ -575,7 +575,7 @@ end G13
 
 /-! ### The sufficient statement in small form -/
 
-/-! ### A8 §2 box simplification: `L1a ↔ N7·V ≤ 0 ∧ a + b > 1` on `C` -/
+/-! ### Box simplification: `L1a ↔ N7·V ≤ 0 ∧ a + b > 1` on `C` -/
 
 section Box
 open Minimality.ChainTails3
@@ -626,7 +626,7 @@ private theorem de_gt_one (F : S0xFac 9 s0x_S24 x) (hC : T24.CbarIn x) : 1 < Yf 
   have := (div_pos_iff_of_pos_right hf).1 h5
   linarith
 
-/-- **A8 §2**: on `CoreRestDomain`, `BoxL1a ↔ ⟪N7, V012⟫ ≤ 0 ∧ a + b > 1`. -/
+/-- On `CoreRestDomain`, `BoxL1a ↔ ⟪N7, V012⟫ ≤ 0 ∧ a + b > 1`. -/
 theorem boxL1a_iff {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t) :
     BoxL1a x F ↔ ⟪F.N 7, V012 x⟫ ≤ 0 ∧ 1 < Yf x 4 0 + Yf x 4 1 := by
   constructor
@@ -643,7 +643,7 @@ theorem boxL1a_iff {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x 
 
 end Box
 
-/-! ### A8 (5): `C ∧ L1b → (r > 1 ∧ RN7) ∨ (r ≤ 1 ∧ FlatL)` -/
+/-! ### `C ∧ L1b → (r > 1 ∧ RN7) ∨ (r ≤ 1 ∧ FlatL)` -/
 
 section Flat
 open Minimality.G13Assembly2 Minimality.G10Core5
@@ -670,7 +670,7 @@ private theorem rn7_or_slice {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRes
   · exact Or.inl h.1.1.1
   · exact Or.inr h.1.1
 
-/-- **A8 (5)**. -/
+/-- `C ∧ L1b → (r > 1 ∧ RN7) ∨ (r ≤ 1 ∧ FlatL)`. -/
 theorem flat5 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t) (hL : BoxL1b x F) :
     (1 < Yf x 3 2 ∧ G13Corner3Proof.RN7 x F) ∨ (Yf x 3 2 ≤ 1 ∧ FlatL x) := by
   have hR := G10DUWire.notRupert_of_coreRest hCR
@@ -708,23 +708,23 @@ theorem flat5 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t
 
 end Flat
 
-/-! ### A8 §4: sign cuts -/
+/-! ### Sign cuts -/
 
 section Cuts
 
-/-- **A8 §4**: `C ∧ q > 1 ⟹ gdet x < 0` (`Cell3.piece1`). -/
+/-- `C ∧ q > 1 ⟹ gdet x < 0` (`Cell3.piece1`). -/
 private theorem gdet_neg_of_q {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : 1 < Yf x 3 1) : MidAssembly.gdet x < 0 := by
   by_contra h
   exact G10DUWire.notRupert_of_coreRest hCR (Cell3.piece1 hCR hq (not_lt.1 h))
 
-/-- **A8 §4**: `C ∧ r > 1 ⟹ gdet (x ∘ pi24) < 0` (`Cell3.piece2`). -/
+/-- `C ∧ r > 1 ⟹ gdet (x ∘ pi24) < 0` (`Cell3.piece2`). -/
 theorem gdet'_neg_of_r {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hr : 1 < Yf x 3 2) : MidAssembly.gdet (x ∘ pi24) < 0 := by
   by_contra h
   exact G10DUWire.notRupert_of_coreRest hCR (Cell3.piece2 hCR hr (not_lt.1 h))
 
-/-- **A8 §4**: `λ = LamD (Yf) ≥ 0` on all of `CoreRestDomain` (`TailLam2Neg.tail_lam_neg_rupert'`). -/
+/-- `λ = LamD (Yf) ≥ 0` on all of `CoreRestDomain` (`TailLam2Neg.tail_lam_neg_rupert'`). -/
 theorem lamD_nonneg {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t) :
     0 ≤ TailFlipFacet.LamD (frameY x 1 0 2 6) := by
   by_contra h
@@ -733,11 +733,11 @@ theorem lamD_nonneg {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x
 
 end Cuts
 
-/-! ### A8 §4: tail restrictions for `q > 1`, `r < 1` -/
+/-! ### Tail restrictions for `q > 1`, `r < 1` -/
 
 section Tail
 
-/-- **A8 §4**: on `C`, `q > 1`, `r < 1`: `D ≥ 0`, `D = 0 → p ≤ a`, and not cell K2 (`¬ (J > 0 ∧ K > 0)`),
+/-- On `C`, `q > 1`, `r < 1`: `D ≥ 0`, `D = 0 → p ≤ a`, and not cell K2 (`¬ (J > 0 ∧ K > 0)`),
 with `D = a(1 - r) - p(1 - c)` and `J = r a - p c`. -/
 theorem tail_cuts {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : 1 < Yf x 3 1) (hr : Yf x 3 2 < 1) :
@@ -760,7 +760,7 @@ theorem tail_cuts {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F
 
 end Tail
 
-/-! ### A8 §3: a common closed subregion of the three G12 cells -/
+/-! ### A common closed subregion of the three G12 cells -/
 
 section G12Sub
 

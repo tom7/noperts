@@ -7,7 +7,7 @@ public import Minimality.G13TieC
 set_option linter.unusedSimpArgs false
 
 /-!
-# G13Corner: formalization of Carbon A370 (flipped view `v1'(t) = (x0 - x2) - t N0`, facet cells, narrowed corner)
+# G13Corner: flipped view `v1'(t) = (x0 - x2) - t N0`, facet cells, narrowed corner)
 -/
 
 namespace Minimality.G13CornerProof
@@ -330,7 +330,8 @@ theorem v012_rim0264 (F : S0xFac 9 s0x_S24 x) (u v1 v2 : ℝ³) (hu : u ≠ 0)
 
 /-! ### 6. Closing lemmas at the flipped view -/
 
-/-- **F-0235 / Case 1A (A370).**  At the flipped view `(V012, v1'(τ), v2'(τ))`, `N7` and `N3` lex-negative give `IsRupert`
+/-- **F-0235 / Case 1A.**  At the flipped view `(V012, v1'(τ), v2'(τ))`, `N7` and `N3` lex-negative give
+`IsRupert`
 (rim `0-2-3-5` is strictly unimodal by `z2 < z0` and the strict `L2`; if `N6` is lex-negative, facet 2 is a facet cell). -/
 theorem flip_close (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t) {τ : ℝ} (hτ : 0 < τ)
     (hN7 : LexPos3 (-⟪F.N 7, V012 x⟫) (-⟪F.N 7, v1p F τ⟫) (-⟪F.N 7, v2p F τ⟫))
@@ -530,7 +531,7 @@ theorem facet2_false {F : S0xFac 9 s0x_S24 x} (hFC : ¬ FacetCellF F) {u v1 v2 :
   simp only [Finset.mem_insert, Finset.mem_singleton] at hs
   rcases hs with rfl | rfl | rfl <;> assumption
 
-/-- `N3.V = 0` and `⟨N3, -N0⟩ = 0` (A370 Case 1B, third subcase). -/
+/-- `N3.V = 0` and `⟨N3, -N0⟩ = 0` (Case 1B, third subcase). -/
 private theorem n3zero_b0 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hN4 : ⟪F.N 4, V012 x⟫ < 0) (hh4 : h012 x 4 < 1) (hK : K7 x F)
     (h3 : ⟪F.N 3, V012 x⟫ = 0) (hb : ⟪F.N 3, -F.N 0⟫ = 0) : IsRupert (univ.image x) := by
@@ -572,7 +573,7 @@ private theorem n3zero_b0 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDo
     · obtain ⟨τ, h7, hτ⟩ := (ev7p.and gt0).exists
       exact flip_pos_close F hCR' hτ (fN4 _ _) h7 (hpp τ) (Or.inl h6) hh3 hh4
 
-/-- `N3.V = 0` sub-corner of the `K7` closure (A370 Case 1B). -/
+/-- `N3.V = 0` sub-corner of the `K7` closure (Case 1B). -/
 private theorem n3zero_closed (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hN4 : ⟪F.N 4, V012 x⟫ < 0) (hh4 : h012 x 4 < 1) (hK : K7 x F)
     (h3 : ⟪F.N 3, V012 x⟫ = 0) : IsRupert (univ.image x) := by
@@ -593,7 +594,7 @@ private theorem n3zero_closed (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRe
     obtain ⟨τ, h7, he, hτ⟩ := (ev7t.and (e.and gt0)).exists
     exact stepA_lex F hCR' hτ (fN4 _ _) h7 (Or.inr ⟨h3, Or.inl (by rw [inner_v1t_gen]; exact he)⟩) hh4
 
-/-- **Closed corner (A370 Sec. 1 + Case (a) of Sec. 2).**  `N4.V < 0`, `h4 < 1` and `K7`
+/-- **Closed corner.**  `N4.V < 0`, `h4 < 1` and `K7`
 (`N7.V < 0`, or `N7.V = 0` with `⟨N7, -N0⟩ < 0`): `IsRupert`, for every sign of `N3.V`. -/
 theorem corner_k7_closed (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hN4 : ⟪F.N 4, V012 x⟫ < 0) (hh4 : h012 x 4 < 1) (hK : K7 x F) : IsRupert (univ.image x) := by
@@ -610,7 +611,7 @@ theorem corner_k7_closed (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDom
   · obtain ⟨τ, h7, hτ⟩ := (ev7t.and gt0).exists
     exact stepA_lex F hCR' hτ (fN4 _ _) h7 (Or.inl h3) hh4
 
-/-! ### 9. The `N7.V = 0` corner (A370 Sec. 2), `⟨N7, -N0⟩ ≥ 0` -/
+/-! ### 9. The `N7.V = 0` corner, `⟨N7, -N0⟩ ≥ 0` -/
 
 theorem small_pos : ∀ᶠ τ : ℝ in nhdsWithin 0 (Set.Ioi 0), 0 < τ := self_mem_nhdsWithin
 

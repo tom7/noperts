@@ -6,7 +6,7 @@ public import Minimality.SplitLeaf
 public import Minimality.GenericLeaves
 
 /-!
-# EV (Hydrogen Task EV, from Carbon A71 Theorem 1.1): a non-degenerate SplitRows view carries an Edge-Plane certificate (Carbon A71 Theorem 1.1)
+# A non-degenerate SplitRows view carries an Edge-Plane certificate
 
 Proves `epRows_of_splitRows`: under `SplitRows X w a c σ`, `hD : ⟪X (a + 1) - X a, w⟫ ≠ 0`,
 `hnd : ⟪levelPoint X w a c - X c, X (a + 1) - X a⟫ ≠ 0`, and
@@ -28,7 +28,7 @@ def EPRows {k : ℕ} (X : ZMod k → ℝ³) (w : ℝ³) (a : ZMod k) (s α μ : 
   ∀ i j : ZMod k, i ≠ a → (j = i ∨ j = i + 1) →
     0 < (α + μ * ⟪X j - X a, w⟫) * det3 (X (i + 1) - X i) (X (a + 1) - X a) w + s * edgePlaneSpin X w a i j
 
-/-- **A71 Theorem 1.1.**  A non-degenerate `SplitRows` view carries an Edge-Plane certificate
+/-- A non-degenerate `SplitRows` view carries an Edge-Plane certificate
 at the same `w` and base edge `a`. -/
 private theorem epRows_of_splitRows {k : ℕ} [NeZero k] (hk : 3 ≤ k) (X : ZMod k → ℝ³) (w : ℝ³)
     (a c : ZMod k) (σ : ℝ)

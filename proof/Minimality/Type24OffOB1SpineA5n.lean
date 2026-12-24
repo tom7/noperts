@@ -6,9 +6,9 @@ public import Minimality.Type24OffOB1SpineA5j
 public import Minimality.Type24OffOB1SpineA5m
 
 /-!
-# Type 24 off-`OB1`: the S3 sliver of the J0a locus, part n (job SPINEA5R-A)
+# Type 24 off-`OB1`: the S3 sliver of the J0a locus, part n
 
-nopert229 notes/SPINEA5-SPEC.md, section SPINEA5R.  The letters of the two-view cover of SpineA5m, with
+The letters of the two-view cover of SpineA5m, with
 `MD = spa5r_MD = det3(e4, e5, e6) • ((x2 - x6) × N3)`:
 * identities `spa5r_par1`, `spa5r_facet_id` (facet signs along `MD` as 2 × 2 determinants in `span(w, N3)`);
 * facet signs `spa5r_N0_pos`, `spa5r_N2_pos`, `spa5r_N7_neg`, `spa5r_N8_neg`, `spa5r_N5_iff`, selectors `spa5r_N1_eq`,

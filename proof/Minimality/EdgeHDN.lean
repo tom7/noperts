@@ -6,7 +6,7 @@ public import Minimality.RobustCert
 @[expose] public section
 
 /-!
-# Horizontal double normals perpendicular to a face (`FEWER-FACES-PROOFS.md` §22.0, §22.3)
+# Horizontal double normals perpendicular to a face
 
 A slide along `F_a`'s circle fails only for a double normal of the rim in space perpendicular to
 `F_a` (`NoPersistHDN`).  Its ends are extremal for the face functional: one end lies on the side
@@ -132,7 +132,7 @@ private theorem far_end {k : ℕ} (hk : 2 ≤ k) (R : ZMod k → ℝ³) (hRinj :
     · rw [e3, e4, segment_symm] at hP; exact hP
     · exact absurd (e3.trans e4.symm) hne
 
-/-- **The classification of a rim double normal perpendicular to a face** (§22.0, class
+/-- **The classification of a rim double normal perpendicular to a face** (class
 `H_a`).  Let `R` be an injective cycle in `V` whose vertices on the face `⟪N, ·⟫ = κ` are among
 `v, a` (all of `V` lies weakly below), with `v` a vertex, and whose vertices other than `c, b`
 lie strictly above `min (⟪N, c⟫, ⟪N, b⟫)` (`c`, `b` vertices).  A rim double normal

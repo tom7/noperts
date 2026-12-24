@@ -11,7 +11,7 @@ public import Minimality.Cell2Corner
 @[expose] public section
 
 /-!
-# K1 switch (Astra A7 sec. 1): the strict K1 corner `<N_0345, b'> < 0` gives `LexAny`
+# K1 switch: the strict K1 corner `<N_0345, b'> < 0` gives `LexAny`
 
 View in the plane of the quad `0345`: `W0 = c (x5 - x0) - f (x4 - x0)` (parallel to `012`), tilted by
 `δ (x5 - x0)`.  At `w = W0 + δ (x5 - x0)` (small `δ > 0`) the facet signs are `025, 235 > 0`, `0345 = 0`, all
@@ -197,7 +197,7 @@ theorem r_decomp (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hdec : x 3 - x 0 = s • 
   · linarith only [h']
   · linarith
 
-/-- **K1 switch (Astra A7 sec. 1).**  `ω3 > 0`, the strict K1 corner `<N_0345, b'> < 0`, `f ≤ r` (NoCell row)
+/-- **K1 switch.**  `ω3 > 0`, the strict K1 corner `<N_0345, b'> < 0`, `f ≤ r` (NoCell row)
 and `c < r`: `LexAny`. -/
 theorem k1_switch (F : S0xFac 9 s0x_S24 x) (hω : 0 < omega3 x) (hk : ⟪F.N 3, C2E9.bE9 x⟫ < 0)
     (hfr : oblX6 x 5 ≤ oblX6 x 3) (hcr : oblX6 x 4 < oblX6 x 3) : Gen.LexAny F := by
@@ -324,7 +324,7 @@ theorem k1_switch_hl (F : S0xFac 9 s0x_S24 x) (h : HoleLeaf x F) (hr : 1 < oblX6
     (hk : ⟪F.N 3, C2E9.bE9 x⟫ < 0) (hfr : oblX6 x 5 ≤ oblX6 x 3) (hcr : oblX6 x 4 < oblX6 x 3) : False :=
   h.2.2.2.1 (k1_switch_r F hr hk hfr hcr)
 
-/-! ### A7 sec. 2: crown (B) at `b'` with `z0 <= z1` and `c > r` (the K3 argument) -/
+/-! ### Crown (B) at `b'` with `z0 <= z1` and `c > r` (the K3 argument) -/
 
 /-- algebraic core: `z3 - z4 = (p - a) z0 + (q - b) z2 + (r - c) z6 > 0`. -/
 private theorem core_B_z0 {p q r a b c o z0 z2 z6 : ℝ} (ho : 0 < o) (hop : o * p = q + r - 1)
@@ -347,7 +347,7 @@ private theorem core_B_z0 {p q r a b c o z0 z2 z6 : ℝ} (ho : 0 < o) (hop : o *
   by_contra hn; push Not at hn
   linarith only [mul_nonpos_of_nonneg_of_nonpos ho.le (sub_nonpos.2 hn), hpos, ho, hn]
 
-/-- **Crown (B) at `b'` with `z0 <= z1`, `c > r` (A7 sec. 2).**  `ω3 > 0`, `b <= q` (NoCell), `c > r`,
+/-- **Crown (B) at `b'` with `z0 <= z1`, `c > r`.**  `ω3 > 0`, `b <= q` (NoCell), `c > r`,
 `z6 <= z1` (OB1), `z0 <= z1`, and one of `z0 < z1`, `b < q`, `z6 < z1`: `z4 < z3`, so no crown (B). -/
 theorem z4_lt_z3_of_z0_nonpos (F : S0xFac 9 s0x_S24 x) (hω : 0 < omega3 x)
     (hbq : oblX2 x 4 ≤ oblX2 x 3) (hcr : oblX6 x 3 < oblX6 x 4)

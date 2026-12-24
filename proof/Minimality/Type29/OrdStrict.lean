@@ -3,9 +3,9 @@ module
 public import Minimality.Type29.WallE01
 
 /-!
-# Type 29: strict order wall `(1 - t) K < s κ` (`HT478a`, `A181.txt`)
+# Type 29: strict order wall `(1 - t) K < s κ`
 
-Proves the three pieces of `A181.txt` with zero exceptions (including `m1 = 0` and `s = 1`):
+Proves the three pieces of the wall with zero exceptions (including `m1 = 0` and `s = 1`):
 * `ordTie_off_m1_false`: at the tie `s * κ = (1 - t) * K` with `m1 ≠ 0`, `exchange2`'s case B
   collapses to weak case A via `K * (z5 - z6) = s * (k - h) * (z0 - z5) + s * h * (z0 - z2)`,
   and `PRows.caseA_neg` closes both branches.
@@ -33,7 +33,7 @@ open Minimality.H29.Edge34 Minimality.H29.Exchange Minimality.H29.PRows
 section geom
 variable {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ}
 
-/-- Exact `A181.txt` (3) identity: `g * (K - κ) = (g + e) * (K - h) + k * m1`. -/
+/-- Exact identity: `g * (K - κ) = (g + e) * (K - h) + k * m1`. -/
 private lemma kappa_gap_id (a b h c e k : ℝ) :
     (1 + c - k) * ((k * a - h * c) - (k * b + h * e - k + h)) =
       (1 + c - k + e) * ((k * a - h * c) - h) + k * ((1 - b) * (1 + c - k) - (a - h) * e) := by
@@ -44,7 +44,7 @@ private lemma tie_K_sub_kap {K kap s t : ℝ} (htie : s * kap = (1 - t) * K) :
     s * (K - kap) = (s + t - 1) * K := by
   linarith only [htie]
 
-/-- **A181.txt (1)**: at the order tie `s * κ = (1 - t) * K`, `s • Y N K (-κ) 0 = K • (x 5 - x 6)`,
+/-- At the order tie `s * κ = (1 - t) * K`, `s • Y N K (-κ) 0 = K • (x 5 - x 6)`,
     and therefore `K * (z5 - z6) = s * (k - h) * (z0 - z5) + s * h * (z0 - z2)`. -/
 private lemma tie_depth_id (N : NF29 x) (L : Lt N a b h c e k s t)
     (htie : s * (k * b + h * e - k + h) = (1 - t) * (k * a - h * c)) :
@@ -76,7 +76,7 @@ private lemma tie_depth_id (N : NF29 x) (L : Lt N a b h c e k s t)
   simp only [conj_trivial] at hdot
   linarith only [hdot]
 
-/-- **HT478a (1) (`A181.txt` §1)**: at the order tie `s * κ = (1 - t) * K` with `m1 ≠ 0`,
+/-- At the order tie `s * κ = (1 - t) * K` with `m1 ≠ 0`,
     `exchange2`'s case B implies weak case A via `tie_depth_id`, so `PRows.caseA_neg` closes both. -/
 private theorem ordTie_off_m1_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
     (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
@@ -134,7 +134,7 @@ private theorem ordTie_off_m1_false (N : NF29 x) (hN : IsNopert (univ.image x)) 
       exact ⟨zC.ge, z05.le, z02.le⟩
   exact caseA_neg N hN hOB ha2 hb0 L H hJ hL hk_lt.le hs1 hq h1 hm1_ne hZh hF4 hA.1 hA.2.1 hA.2.2
 
-/-- **HT478a (2) (`A181.txt` §2)**: when `m1 = 0` and `κ < K`, case A of `exchange2` is impossible
+/-- When `m1 = 0` and `κ < K`, case A of `exchange2` is impossible
     via the open 0143 cone around `V = x 0 - x 5 = Y N a (1 - b) (-h)` tilted by
     `D = x 4 - x 5 = Y N (-1) 1 0`. -/
 theorem m1_eq_zero_caseA_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
@@ -312,7 +312,7 @@ theorem m1_eq_zero_caseA_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB 
   have hεPD : ε * ⟪P, Y N (-1) 1 0⟫ < 0 := mul_neg_of_pos_of_neg hε hPD_neg
   linarith only [h_row, hPV_le, hεPD]
 
-/-- **HT478a (2b) (`A181.txt` §2)**: when `m1 = 0`, the weak order inequality `s * κ ≤ (1 - t) * K`
+/-- When `m1 = 0`, the weak order inequality `s * κ ≤ (1 - t) * K`
     is impossible (both the tie and the strict inequality are ruled out). -/
 private theorem m1_eq_zero_ordLe_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
     (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
@@ -377,7 +377,7 @@ private theorem m1_eq_zero_ordLe_false (N : NF29 x) (hN : IsNopert (univ.image x
         exact (mul_eq_zero.mp this).resolve_left (mul_pos H.hs (sub_pos.2 hk_lt)).ne'
       exact m1_eq_zero_caseA_false N hN hOB ha2 hb0 L H hJ hL hm1 hF4 zC.ge z05.le
 
-/-- **HT478a (`A181.txt`)**: the order tie `s * κ = (1 - t) * K` is impossible on the main side,
+/-- The order tie `s * κ = (1 - t) * K` is impossible on the main side,
     with NO exception for `m1 = 0` or `s = 1`. -/
 private theorem ordTie_false (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
     (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
@@ -403,7 +403,7 @@ open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.TieKC Minimality
 open Minimality.H29.WallE01
 variable {x : Fin 7 → ℝ³}
 
-/-- **Strict order wall** (Astra A181; Lean by Hydrogen, HT478a): `(1 - t) K < s κ` on the main side, with no exception at
+/-- **Strict order wall**: `(1 - t) K < s κ` on the main side, with no exception at
 `m = 1`; this closes the order tie. -/
 def WallOrdSN (N : NF29 x) : Prop :=
   1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →

@@ -8,18 +8,18 @@ public import Minimality.TriFacetsChord
 @[expose] public section
 
 /-!
-# Frames for the special value of Lemma T′ (`FEWER-FACES-PROOFS.md` §23, §24)
+# Frames for the special value of Lemma T′
 
 At the special value of the types 05, 10, 13, 17, 19, 23, 27 the common view has a
 triangle shadow with three edge-on faces, and one corner carries a vertical edge.
-Theorem 23.18 reads Lemma T′ at each corner. This file has the frame and coordinate
+One reads Lemma T′ at each corner (`SpecialValue.lean`). This file has the frame and coordinate
 lemmas for those readings:
 
 - `isRupert_edge_coords_mode_chord`: Lemma T′ over an edge with the far ends tied, when
   the far end of the first face is its strict top (or bottom), with points on the far
   side (the core `edge_core_gen_chord` is in `TriFacesChord.lean`);
 - `vertex_core_parc`, `isRupert_vertex_coords_parc`: Lemma T′ at a vertex with a vertical
-  edge over a far corner (the Extension of §7 in the mixed sectors where the vertical
+  edge over a far corner (an extension of Lemma T′ to the mixed sectors where the vertical
   edge's other end is hidden), points on the far side on the side that the tilt hides.
 -/
 
@@ -363,7 +363,7 @@ end of `Q1` shown by its chain of sign `s` (the top in `s z` of its vertical), `
 of `Q2` for the sign `-s`, and `s z_xb < s z_xa`. Vertical companions are allowed at the
 far ends (hidden by the tilt ratio, whose side is `σ`), and points off both faces may lie
 on the far side when they are on the side `σ` of the segment `xa xb`. This is the
-Extension of Lemma T′ (`FEWER-FACES-PROOFS.md` §7, corrected in §23) in the mixed
+Extension of Lemma T′ in the mixed
 sectors where the vertical edge shows one end. -/
 theorem isRupert_vertex_coords_parc (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q1 Q2 : Finset ℝ³)
     (v : ℝ³) (a b : ℝ³ → ℝ) (hy : ∀ p ∈ V, p = oblPt O r1 r2 (a p) (b p) (p 2))

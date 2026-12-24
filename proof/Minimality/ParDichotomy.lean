@@ -7,7 +7,7 @@ public import Minimality.Type10
 /-!
 # `TriGenPar` or `TriGenFarP` for a pair of facets one of which is a triangle
 
-FEWER-FACES-PROOFS.md Proposition 23.19 (2), (3) and Proposition 24.12.  For two facets `Q1`,
+For two facets `Q1`,
 `Q2` of `V` meeting in the vertex `v`, with no three points of `V` collinear and one of the two
 facets a triangle, **one of the two general positions `TriGenPar`, `TriGenFarP` always holds**:
 
@@ -334,9 +334,8 @@ private theorem par_core {V Q1 Q2 : Finset ℝ³} {v : ℝ³} (hgen : NoThreeCol
   · show p 2 = q 2
     linarith
 
-/-- **`TriGenPar` or `TriGenFarP` for a pair of facets with a triangle** (FEWER-FACES-PROOFS.md
-Proposition 23.19 (2), (3) and Proposition 24.12): for two facets `Q1`, `Q2` of `V`, no three
-points of `V` collinear, meeting in `v`, one of them a triangle, either no segment parallel to the
+/-- **`TriGenPar` or `TriGenFarP` for a pair of facets with a triangle**: for two facets `Q1`, `Q2` of `V`, no
+three points of `V` collinear, meeting in `v`, one of them a triangle, either no segment parallel to the
 line of the planes is a vertical far edge (`TriGenPar`: every parallel segment is a `MidPair`),
 or some facet has a vertical far edge at the view and `TriGenFarP` holds. -/
 theorem triGenPar_or_farP {V Q1 Q2 : Finset ℝ³} {v : ℝ³} (hgen : NoThreeCollinear V)
@@ -379,8 +378,8 @@ theorem triGenPar_or_farP {V Q1 Q2 : Finset ℝ³} {v : ℝ³} (hgen : NoThreeCo
   · exact par_core hgen h2V h1V (by rw [Finset.inter_comm]; exact hint) (by omega) h1 hw1 hw1Q
       f1 z1 n1 g2 g1 y2 m2 y1 m1 he' e2' e1' ⟨q0, hq0, hf0', hu0'⟩ hpQ hqQ hpq fp fq
 
-/-- **The residual position of two quadrilaterals** (FEWER-FACES-PROOFS.md Proposition 24.12 and
-Theorem 24.5 (a)).  At a view `e` along the line of the planes of the facets `Q1`, `Q2` (functionals
+/-- **The residual position of two quadrilaterals.**  At a view `e` along the line of the planes of the facets
+`Q1`, `Q2` (functionals
 `f1`, `f2`) the far ends of `Q1` include two points `p`, `p'` at different depths (a vertical far
 edge: minimizers of `f2` over `Q1`), those of `Q2` two points `q`, `q'`, and the depths tie
 crosswise (`p ~ q`, `p' ~ q'`, the rectangle); and the shared vertex `v` has the depth of a far
@@ -644,8 +643,8 @@ private theorem edgeDich_core {V Qa Qb : Finset ℝ³} {v w : ℝ³} (hgen : NoT
     · intro q' hq' g'
       rw [tri_far_unique (V := V) hvw hb' h3 hb'B hb'A (hbV hb'B) ga zga nga hq' hq0 g' g0]
 
-/-- **`EdgePar` or `EdgeFarP` along an edge shared by two facets one of which is a triangle**
-(FEWER-FACES-PROOFS.md Proposition 23.19 (1)–(3)).  A segment parallel to the edge that is not a
+/-- **`EdgePar` or `EdgeFarP` along an edge shared by two facets one of which is a triangle**.
+A segment parallel to the edge that is not a
 `MidPair` is a vertical far edge of one facet; the triangle has a unique far end, so the far
 depths are then `FarDepthOK` (a tie has the triangle's single far end on one side and a vertical
 far edge on the other).  No residual remains. -/

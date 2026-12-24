@@ -468,7 +468,7 @@ theorem tcaseS (F : S0xFac 9 s0x_S24 x) (h2 : 0 < ⟪F.N 2, Vv x⟫)
     rcases ht with rfl | rfl | rfl | rfl
     exacts [lp_neg t0, lp_neg t1, lp_neg hN4T, lp_neg t5]
 
-/-- **`ExcW` is empty** (Astra A28 sec. 1). -/
+/-- **`ExcW` is empty**. -/
 theorem excW_closed : Tie236.ExcW := by
   intro x F s t hCR hq hr hR h2 h4 hE
   have hO : OB1 x := hCR.1

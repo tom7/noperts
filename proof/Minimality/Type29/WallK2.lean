@@ -3,18 +3,18 @@ module
 public import Minimality.Type29.TieHK
 
 /-!
-# Type 29: pure-algebra walls from `FarFails` (`HT471a`, `A179.txt` §1)
+# Type 29: pure-algebra walls from `FarFails`
 
 On the main cell with `FarFails` (`WallFar.FarFails`), proves in the original letters
 `(a b h c e k s t : ℝ)`:
-* `eK_lt_geh`: `e * K < (g + e) * h` (i.e. `R * Z < 1` in `A179.txt` (1)).
+* `eK_lt_geh`: `e * K < (g + e) * h` (i.e. `R * Z < 1`).
 * `far_h_lt_K`: `h < K` (i.e. `Z > 1`).
-* `far_k_a_h_K_gt_h_al`: `k < 1 → h * al < k * (a - h) * K` (i.e. `k * D * Z > L`, `A179.txt` (5)).
+* `far_k_a_h_K_gt_h_al`: `k < 1 → h * al < k * (a - h) * K` (i.e. `k * D * Z > L`).
 * `far_H_lt_K`: `k < 1 → H < K`.
 * `far_c_lt_a`: `k < 1 → c < a`.
 * `far_H_lt_K_and_c_lt_a`: combines the two.
 
-Internally uses `A179.txt` §1's exact normalization `(A, D, Z, L, R, B, d, m, Y)`.
+Internally uses the exact normalization `(A, D, Z, L, R, B, d, m, Y)`.
 Every proof is pure real algebra.
 -/
 
@@ -25,7 +25,7 @@ set_option autoImplicit false
 namespace Minimality.H29.Coverage2
 
 /-- From `strict ORD`, `m1 > 0`, `t < 1`, `s > 0`, `g > 0`, `k > 0`, `K > 0`,
-    we have `e * K < (g + e) * h` (i.e. `R * Z < 1` in `A179.txt` §1).
+    we have `e * K < (g + e) * h` (i.e. `R * Z < 1`).
     Notice `u ≥ 0`, `s > 1`, `hs ≤ a`, and `tg > (s - 1)e` are NOT needed. -/
 theorem eK_lt_geh {a b h c e k s t : ℝ}
     (hK : 0 < k * a - h * c) (hg : 0 < 1 + c - k) (hk : 0 < k)
@@ -51,7 +51,7 @@ theorem eK_lt_geh {a b h c e k s t : ℝ}
 section norm
 variable {a b h c e k : ℝ}
 
-/-- `A179.txt` (2): normalized `FarFails` for `k < 1`. -/
+/-- Normalized `FarFails` for `k < 1`. -/
 private lemma norm_F1
     (hh : 0 < h) (he : 0 < e) (hk : 0 < k) (_hk1 : k < 1)
     (hck : k ≤ c) (hha : h < a) (hal : 0 < h * c + a * (1 - k))
@@ -91,7 +91,7 @@ private lemma norm_F1
     linarith only [hF1]
   exact le_of_mul_le_mul_right h_le h_den
 
-/-- `A179.txt` (4): for `k < 1`, `(g * Z - L) * m > -L * R * (Z - 1) / k`. -/
+/-- For `k < 1`, `(g * Z - L) * m > -L * R * (Z - 1) / k`. -/
 private lemma norm_eq4
     (hh : 0 < h) (he : 0 < e) (hk : 0 < k) (hk1 : k < 1)
     (hck : k ≤ c) (hha : h < a)
@@ -147,7 +147,7 @@ private lemma norm_eq4
 
 end norm
 
-/-- **`A179.txt` §1 (i)**: on `FarFails`, `h < K = k * a - h * c` (i.e. `Z > 1`). -/
+/-- On `FarFails`, `h < K = k * a - h * c` (i.e. `Z > 1`). -/
 theorem far_h_lt_K {a b h c e k : ℝ}
     (hb : 0 < b) (hh : 0 < h) (he : 0 < e) (hk : 0 < k)
     (hck : k ≤ c) (hhk : h < k) (hha : h < a)
@@ -200,8 +200,8 @@ theorem far_h_lt_K {a b h c e k : ℝ}
       rw [mul_comm _ (a - h)] at hf
       exact absurd hf (not_le.2 (mul_lt_mul_of_pos_left hgt hD))
 
-/-- **`A179.txt` §1 (ii)**: on `FarFails` with `k < 1`, `h * al < k * (a - h) * K`
-    (i.e. `k * D * Z > L`, `A179.txt` (5)). -/
+/-- On `FarFails` with `k < 1`, `h * al < k * (a - h) * K`
+    (i.e. `k * D * Z > L`). -/
 theorem far_k_a_h_K_gt_h_al {a b h c e k : ℝ}
     (hb : 0 < b) (hh : 0 < h) (he : 0 < e) (hk : 0 < k) (hk1 : k < 1)
     (hck : k ≤ c) (hha : h < a)
@@ -275,7 +275,7 @@ theorem far_k_a_h_K_gt_h_al {a b h c e k : ℝ}
   field_simp [hh.ne'] at hmul
   nlinarith only [hmul]
 
-/-- **`A179.txt` §1 (iii-a)**: on `FarFails` with `k < 1`, `H < K` (i.e. `k * b + h * e < k * a - h * c`). -/
+/-- On `FarFails` with `k < 1`, `H < K` (i.e. `k * b + h * e < k * a - h * c`). -/
 private theorem far_H_lt_K {a b h c e k : ℝ}
     (hb : 0 < b) (hh : 0 < h) (hc : 0 < c) (he : 0 < e) (hk : 0 < k) (hk1 : k < 1)
     (hck : k ≤ c) (hha : h < a)
@@ -329,7 +329,7 @@ private theorem far_H_lt_K {a b h c e k : ℝ}
     exact mul_lt_mul_of_pos_left hY_lt hh
   exact lt_of_mul_lt_mul_left hfinal h1R.le
 
-/-- **`A179.txt` §1 (iii-b)**: on `FarFails` with `k < 1` and `e * K < (g + e) * h`, `c < a`. -/
+/-- On `FarFails` with `k < 1` and `e * K < (g + e) * h`, `c < a`. -/
 private theorem far_c_lt_a {a b h c e k : ℝ}
     (hb : 0 < b) (hh : 0 < h) (hc : 0 < c) (he : 0 < e) (hk : 0 < k) (hk1 : k < 1)
     (hck : k ≤ c) (hha : h < a)
@@ -459,7 +459,7 @@ private theorem far_c_lt_a {a b h c e k : ℝ}
     exact lt_of_mul_lt_mul_left hgoal h1R.le
   exact (div_lt_div_iff_of_pos_right hh).mp hgoal'
 
-/-- Combined statement of **`A179.txt` §1 (iii)**: `k < 1 → H < K ∧ c < a`. -/
+/-- Combined statement: `k < 1 → H < K ∧ c < a`. -/
 theorem far_H_lt_K_and_c_lt_a {a b h c e k : ℝ}
     (hb : 0 < b) (hh : 0 < h) (hc : 0 < c) (he : 0 < e) (hk : 0 < k) (hk1 : k < 1)
     (hck : k ≤ c) (hha : h < a)

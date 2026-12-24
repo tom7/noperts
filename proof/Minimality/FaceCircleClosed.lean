@@ -9,11 +9,11 @@ public import Minimality.Type21Ridge
 /-!
 # Two small bridge lemmas of the closed-cell route
 
-* `H21.isRupert_faceCircleClosed` (Lemma A of `TREE2-IDEAS-FABLE.md` section 1.1): a facet `f` whose
+* `H21.isRupert_faceCircleClosed`: a facet `f` whose
   normal is perpendicular to `u₀`, all other facings strict at `u₀`, and robustly unimodal rim
   depths at `u₀` give Rupert.  The cell next to `u₀` on the side of `f` is nonempty (tilt along
   `±N f`), so `isRupert_of_closedCell` applies.  No hypothesis on horizontal double normals.
-* `noPersistHDN_of_far_offChord` (Lemma H, section 2.2): if the farthest rim vertex `w` from a
+* `noPersistHDN_of_far_offChord` (Lemma H): if the farthest rim vertex `w` from a
   face (strictly) has its foot off the chord `[A, B]` (three literals), the rim has no persistent
   double normal.
 -/

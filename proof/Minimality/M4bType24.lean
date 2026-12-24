@@ -3,9 +3,9 @@ module
 public import Minimality.M4Type24
 
 /-!
-# Type 24 — V31, V30, Diagonal Corollary, and E05-P5 (Task CB)
+# Type 24 — V31, V30, Diagonal Corollary, and E05-P5
 
-Formalizes the referee-verified lemmas from `A7-REFEREE.md`:
+Contents:
 - `v31_bound` (V31) and `v30_bound` (V30), including gap fixes G1 (all three
   violating quadruples in the 5-rim) and G2 (the exact `b5 z3 + (b3 - b5) z0 - b3 z5` identity).
 - `diag_of_bc_zero` (when `⟪x 2 - x 1, x 6 - x 1⟫ = 0`, `¬ LexAny F` forces

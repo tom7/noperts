@@ -13,21 +13,21 @@ public import Minimality.Type24CoverOB1
 @[expose] public section
 
 /-!
-# s567: Carbon A286, the off-band depth facts at view `x 6 - x 3`
+# The off-band depth facts at view `x 6 - x 3`
 
-Formalizes A286 (`fable160/w567/A286.md`): the four STRICT depth facts
+The four STRICT depth facts
 `z0 < z2`, `z4 < z6`, `z5 < z2`, `z0 < z6` (`z i = ⟪x i, x 6 - x 3⟫`) on the off-band half, from
 the conv-pair rows `A, C, R1, P36, R6 ≥ 0` (not Rupert), OB1 and positive definiteness.
 
-* Identities (A286 §1-5, all `ring`): `idS1`, `idS2`, `idF06` (remark of §2), `idI2`, `idI3`,
-  `idI4a`, `idI4b`, `idOm1` (A286 §6 (2)).
+* Identities (all `ring`): `idS1`, `idS2`, `idF06`, `idI2`, `idI3`,
+  `idI4a`, `idI4b`, `idOm1`.
 * Rows with no side guards: `R1, P36` at `0 ≤ LamD` (LamZeroRows), `R6` (new: `r6_of_not_rupert_of_Q`),
   `A, C` by the `pi24` mirror (`R1, P36` of `x ∘ pi24`, using `0 ≤ Lam2 x`).
 * `sigma542 F < 0`, `sigma ≤ tau`, `⟪N0, x3 - x6⟫ < 0`, `0 ≤ ⟪N2, x6 - x3⟫` are NOT used.
-* `z2 ≠ z6` is not a consequence (A286 §6 remark): `OffBandStrict` is reduced to the tie Prop
+* `z2 ≠ z6` is not a consequence: `OffBandStrict` is reduced to the tie Prop
   `OffBandTie26` (`offBandStrict_of_tie26`).
 
-Satisfiability (A286 §7, P_test): `Y4 = (5/4, 1/8, 3/4)`, `Y5 = (1, 1, 1/8)`, `s = 2`, `t = 5/4`,
+Satisfiability (test point): `Y4 = (5/4, 1/8, 3/4)`, `Y5 = (1, 1, 1/8)`, `s = 2`, `t = 5/4`,
 `Y3 = (3/2, 3/2, 53/32)`, metric `G = [[8,-1,-1],[-1,2,-1],[-1,-1,2]]`: every hypothesis of the
 algebraic lemmas holds strictly there (rows `A = 225/32`, `C = 10359/1024`, `R1 = 225/32`,
 `P36 = 11394/1024`, `R6 = 112023/8192`, `K_A = 189/64 > 0`, `LamD = 2394/2048`, `Lam2 = 9/16`).
@@ -65,7 +65,7 @@ def rho4 (Y : Fin 7 → Fin 3 → ℝ) : Fin 3 → ℝ :=
     Y 4 1 * (Y 3 0 + (Y 3 1 + Y 3 2 - 1)),
     (Y 3 1 + Y 3 2 - 1) * (Y 4 0 + Y 4 2 - 1) - Y 3 0 * Y 4 1]
 
-/-! ### (1) The identities of A286 (referee: `ring`) -/
+/-! ### (1) The identities (all `ring`) -/
 
 section ids
 variable {Y : Fin 7 → Fin 3 → ℝ} {p q r a b c d e f : ℝ}
@@ -96,7 +96,7 @@ private theorem idS2 :
   idtac
 
 include hY0 hY2 hY6 hY3 hs in
-/-- **(F06)** (A286 §2 remark): `W P1 (z6 - z0) = q(q-1) A + q C + (r-1) P1 R1 - q d0 (p G02 + W G12)`. -/
+/-- **(F06)**: `W P1 (z6 - z0) = q(q-1) A + q C + (r-1) P1 R1 - q d0 (p G02 + W G12)`. -/
 private theorem idF06 :
     (q + r - 1) * (p + q - 1) * pr G (Y 6 - Y 3) (Y 6 - Y 0) =
       q * (q - 1) * pr G (Y 0 - Y 2) (rA Y) + q * pr G (Y 3 - Y 2) (rA Y)
@@ -504,7 +504,7 @@ end bridge
 
 /-! ### The x-level theorem (general form) and the restated `OffBandStrict` -/
 
-/-- **General form** (A286): on `CoreRestDomain ∩ Tail` with `0 ≤ Lam2`, `0 ≤ LamD`, `g' < 0`:
+/-- **General form**: on `CoreRestDomain ∩ Tail` with `0 ≤ Lam2`, `0 ≤ LamD`, `g' < 0`:
 Rupert, or the four strict depth facts at `u = x 6 - x 3`. -/
 theorem offBand4 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (hdom : CoreRestDomain x F s t) (hT : Tail x) (hL : 0 ≤ Lam2 x) (hLD : 0 ≤ LamD (Yf x))

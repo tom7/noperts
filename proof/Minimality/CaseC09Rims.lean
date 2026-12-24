@@ -5,7 +5,7 @@ public import Minimality.CaseC09Cross
 @[expose] public section
 
 /-!
-# Type 09, acute case (c): Theorem 27.48 in the frame (`FEWER-FACES-PROOFS.md` §27, continued (4))
+# Type 09, acute case (c): the pair of crossing tests `P09` in the frame
 
 The pair `P09 = (T1, T2)`:
 
@@ -20,7 +20,7 @@ Under `t- < s-` the two conditions cover everything (`t48_contra`, i.e. the two 
 inequalities sum to `A12 (t- - s-) ≥ 0`), so one of the tests is unimodal:
 `Frame09.rupert_of_27_48`.  Then `Frame09.isRupert_caseC` combines this with
 `rupert_or_27_48'`.  The special positions (`CaseC09Special`, `isRupert_of_not_special`) and the
-sector tests that remove most of them (§34.4.2) are in `Minimality/CaseC09Special.lean` and `CaseC09TS.lean`.
+sector tests that remove most of them are in `Minimality/CaseC09Special.lean` and `CaseC09TS.lean`.
 -/
 
 namespace Minimality.CaseC09

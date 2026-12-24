@@ -963,7 +963,7 @@ end stmts7
 
 /-- `R5`: the normalized `126` height of `5`. -/
 noncomputable def R5 (x : Fin 7 → ℝ³) : ℝ := Yf x 5 1 + Yf x 5 2 - Yf x 5 0 * muG x
-/-- `chi = X + i + k - j` (Astra A31 (4), corrected). -/
+/-- `chi = X + i + k - j`. -/
 noncomputable def chi (x : Fin 7 → ℝ³) : ℝ := gX x + gI x + gK x - gJ x
 /-- `K` and `L`: the `x6`- and `x0`-coefficients of the normalized facet-`6` covector `n6 = (L, 1, K)`. -/
 noncomputable def Kc (F : S0xFac 9 s0x_S24 x) : ℝ := (F.f 6 (x 6) - F.f 6 (x 1)) / (-F.f 6 (x 1))
@@ -1039,7 +1039,7 @@ section reduce
 variable (F : S0xFac 9 s0x_S24 x)
 include F
 
-/-- (A) the `F2` exception: `F2(H) >= 0` forces `chi < 0` (Astra (5), corrected `chi`). -/
+/-- (A) the `F2` exception: `F2(H) >= 0` forces `chi < 0`. -/
 def SubA (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
   ∀ {s t : ℝ}, B17Facts x F s t → R5 x < 1 → 0 ≤ Fv F 2 (Hh x) → chi x < 0
 

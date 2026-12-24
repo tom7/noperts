@@ -9,7 +9,7 @@ public import Minimality.G13TieProof
 set_option linter.unusedSimpArgs false
 
 /-!
-# G13TieC: formalization of Carbon A369 (view `V012`, `v1(t) = (x2 - x0) - t N0`, `v2 = V012 x v1`)
+# G13TieC: view `V012`, `v1(t) = (x2 - x0) - t N0`, `v2 = V012 x v1`)
 -/
 
 namespace Minimality.G13TieCProof
@@ -391,7 +391,8 @@ theorem v012_rim6 (F : S0xFac 9 s0x_S24 x) (u v1 v2 : ℝ³) (hu : u ≠ 0)
 
 /-! ### 5a. `a341_g1_c_gt_one` with weak `N8.V ≤ 0` -/
 
-/-- `[A341 G1]` with `⟪N8, V012⟫ ≤ 0` (the proof of `a341_g1_c_gt_one` goes through with the weak hypothesis). -/
+/-- `a341_g1_c_gt_one` with `⟪N8, V012⟫ ≤ 0` (the proof of `a341_g1_c_gt_one` goes through with the weak
+hypothesis). -/
 private theorem a341_g1_c_gt_one_w {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (ht : 0 < t)
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hbq : Yf x 4 1 ≤ Yf x 3 1) (hO : OB1 x)
@@ -627,7 +628,7 @@ private theorem stepB_rupert (F : S0xFac 9 s0x_S24 x) (B : TCBase F) (hb : G13b1
     exact v012_rim6 F _ _ _ B.hVne fN0 hN6 hN8 fN1 fN2 fN3 fN4 hu6
   · exact absurd (zv_zero hd h.1 h.2.1 h.2.2) (n6_ne F)
 
-/-- **Step B (A369).** With `N8` lex-negative at `(V012, v1t τ, v2t τ)` and the level-1 conditions
+/-- **Step B.** With `N8` lex-negative at `(V012, v1t τ, v2t τ)` and the level-1 conditions
 `hc1, hc2, hc3`, either `IsRupert` or `h3 < 1 ∧ h3 < h4`. -/
 theorem stepB_claims (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hb : G13b1 x F) {τ : ℝ} (hτ : 0 < τ)
@@ -807,7 +808,7 @@ theorem g13TieC_core (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain 
         · rw [inner_neg_right, real_inner_comm, B.hP0, neg_zero]
       exact n8_ne F (zv_zero hdet h hz.2 hz.1)
 
-/-! ### 8. Rims for `N4 < 0` (case 2A / 2C of A369) -/
+/-! ### 8. Rims for `N4 < 0` (cases 2A / 2C) -/
 
 theorem v012_rim21 (F : S0xFac 9 s0x_S24 x) (u v1 v2 : ℝ³) (hu : u ≠ 0)
     (hN0 : LexPos3 (-⟪F.N 0, u⟫) (-⟪F.N 0, v1⟫) (-⟪F.N 0, v2⟫))
@@ -1148,7 +1149,7 @@ private theorem stepA_rupert (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRes
     · exact absurd (zv_zero hd h6.1 h6.2.1 h6.2.2) (n6_ne F)
   · exact absurd (zv_zero hd h8.1 h8.2.1 h8.2.2) (n8_ne F)
 
-/-- **Case 2C (A369, HT294's R1 tie).** `N4.V012 = 0`, `N7.V012 ≤ 0`, `h4 < 1`: `IsRupert`
+/-- **Case 2C (the R1 tie).** `N4.V012 = 0`, `N7.V012 ≤ 0`, `h4 < 1`: `IsRupert`
 (view with SMALL `τ`; `N3.V012 > 0` by `l1_n3_pos`, `N7.V012 < 0` from `p34`). -/
 theorem case2C (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hN4 : ⟪F.N 4, V012 x⟫ = 0) (hN7 : ⟪F.N 7, V012 x⟫ ≤ 0) (hh4 : h012 x 4 < 1) :

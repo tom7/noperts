@@ -3,7 +3,7 @@ module
 public import Minimality.Type29.TwoMask
 
 /-!
-# Type29.TwoMaskII: Astra A163 sec. 1e (Cell II, t < 1) as abstract lemmas
+# Type29.TwoMaskII: Cell II (t < 1) as abstract lemmas
 -/
 
 @[expose] public section
@@ -25,7 +25,7 @@ theorem sign13 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   linarith only [mul_nonneg (sub_nonneg.2 ht.le) (neg_nonneg.2 h4),
     mul_nonneg ht0 (neg_nonneg.2 h5), ht, h4, ht0, h5]
 
-/-- Depth algebra of sec. 1e on the rim `1235` (all depths unnormalized, `n = |X|²`):
+/-- Depth algebra of Cell II on the rim `1235` (all depths unnormalized, `n = |X|²`):
 if the 4-cycle `[0,z,l,u]` fails RobUni, `l ≥ s n + t u` (14), then `1 - s - t u > 0` in the
 sense `0 < (1-s) n - t u`. -/
 theorem cellII_depth (a c e k s t d n u l z : ℝ)
@@ -90,7 +90,7 @@ theorem cellII_depth (a c e k s t d n u l z : ℝ)
     subst hu' hl'
     nlinarith only [hq, hn, h14]
 
-/-- **Cell II, abstract** (Astra A163 sec. 1e): from the core hypotheses, `⟪U,X⟫ ≥ 0` (13),
+/-- **Cell II, abstract**: from the core hypotheses, `⟪U,X⟫ ≥ 0` (13),
 the rim `1235` failure `[0,⟪Z,X⟫,⟪L,X⟫,⟪Y,X⟫]` and the guard (17), conclude RobUni at linCH. -/
 theorem cellII {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (X Y O L Z U B4 V : E) (a c e k s t d r R b A0 A1 A2 : ℝ)

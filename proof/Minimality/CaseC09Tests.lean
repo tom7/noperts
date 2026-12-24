@@ -7,7 +7,7 @@ import Mathlib.Analysis.InnerProductSpace.Dual
 @[expose] public section
 
 /-!
-# Type 09, acute case (c): the tests (`FEWER-FACES-PROOFS.md` §27, continued (4))
+# Type 09, acute case (c): the tests
 
 The tilt test `ST` and the type `C3` of frame coordinates are here, with `CaseC18.Frame7`, an
 arbitrary frame of the seven points; `Frame09.toFrame7` is the frame of type 09.

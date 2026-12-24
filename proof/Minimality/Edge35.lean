@@ -7,7 +7,7 @@ public import Minimality.Edge02
 set_option autoImplicit false
 
 /-!
-# edge35: Carbon A630 edge 3-5 view `u = x3 - x5`, tilt `x6 - x1`
+# edge35: the edge 3-5 view `u = x3 - x5`, tilt `x6 - x1`
 -/
 
 open scoped RealInnerProductSpace

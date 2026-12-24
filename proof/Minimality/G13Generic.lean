@@ -29,7 +29,7 @@ open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimal
 def G13WeakNoAlt (x : Fin 7 → ℝ³) : Prop :=
   ¬ (zA x 3 ≤ zA x 2 ∧ zA x 3 ≤ zA x 4 ∧ zA x 0 ≤ zA x 4)
 
-/-- **Named open Prop (no two maxima, hypotheses of A349):** when `-N6` is lex positive at view A,
+/-- **Named open Prop (no two maxima):** when `-N6` is lex positive at view A,
 vertex 4 is not a lex local max, and `z5` is not below both `z2`, `z3` lexicographically. -/
 def G13NoTwoMax5Hyp (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
   LPA x (-F.N 6) →

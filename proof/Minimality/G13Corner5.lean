@@ -11,7 +11,7 @@ public import Minimality.TailFacetTieE04
 set_option linter.unusedSimpArgs false
 
 /-!
-# G13Corner5: formalization of Carbon A385 (hand): Half A of `RN7m13` at the flipped tiebreak
+# G13Corner5: Half A of `RN7m13` at the flipped tiebreak
 -/
 
 namespace Minimality.G13Corner5Proof
@@ -59,7 +59,7 @@ private theorem uniQ3 {α : Type*} [LinearOrder α] (f : ZMod 5 → α) (hf : Fu
 
 /-! ### 2. The view lemma -/
 
-/-- **`BoxL2` at the increasing view (A385 (1a)).**  With `N0` lex-negative, `N2`, `N3`, `N7`
+/-- **`BoxL2` at the increasing view.**  With `N0` lex-negative, `N2`, `N3`, `N7`
 lex-positive, `N4`, `N5` lex-negative and `z0 < z2 < z6`, `z0 < z4 < z3`: `IsRupert`. -/
 theorem boxA_view (F : S0xFac 9 s0x_S24 x) (u v1 v2 : ℝ³) (hu : u ≠ 0)
     (hd : Minimality.det3 u v1 v2 ≠ 0)
@@ -86,7 +86,7 @@ theorem boxA_view (F : S0xFac 9 s0x_S24 x) (u v1 v2 : ℝ³) (hu : u ≠ 0)
 
 /-! ### 3. Half A of `RN7m13` -/
 
-/-- **A385 Half A.**  On RN7 with `⟨N7,-N0⟩ > 0`, `⟨N4,W⟩ < 0`, `⟨N3,W⟩ > 0`, `z2 < z6`
+/-- **Half A.**  On RN7 with `⟨N7,-N0⟩ > 0`, `⟨N4,W⟩ < 0`, `⟨N3,W⟩ > 0`, `z2 < z6`
 (`⟨x2-x6,W⟩ < 0`, strict), `z0 < z4 < z3` at `W = V025`: the lex view `(W, v1, v2)`,
 `v1 = (x2 - x0) + N0` (so `z0 < z2`), is Rupert on the rims `0-2-6-4` / `0-2-6-3-4`. -/
 private theorem rn7_closed_A (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
@@ -157,7 +157,7 @@ private theorem rn7_closed_A (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRes
     (LPv_iff_lt _ _ _ _ _).1 (Or.inl (by rw [show x 3 - x 4 = -(x 4 - x 3) by abel, inner_neg_left]; linarith))
   exact boxA_view F W v1w _ hu hd fN0 fN2 fN4 fN5 fN7 fN3 o02 o26 o04 o43
 
-/-! ### 4. The circle-236 view on the RH4 slice (A385 section 2) -/
+/-! ### 4. The circle-236 view on the RH4 slice -/
 
 private theorem w7g (u : ℝ³) (t : ℝ) :
     ⟪u, w7 x t⟫ = ⟪u, x 0 - x 1⟫ + t * ⟪u, x 2 - x 1⟫ + (omega3 x - t) * ⟪u, x 6 - x 1⟫ := by
@@ -208,7 +208,7 @@ private theorem zt4_eq (F : S0xFac 9 s0x_S24 x) (t : ℝ) :
 
 private theorem zt1_eq (t : ℝ) : zt x t 1 = 0 := by simp [zt]
 
-/-- **The automatic inequalities (A385 section 2).**  On the `g02 = g12 = 0`, `N7 < 0` slice, for every
+/-- **The automatic inequalities.**  On the `g02 = g12 = 0`, `N7 < 0` slice, for every
 `t > omega3`: `0 = z1 < z2`, `z0 < z2`, `z4 < z2` (the last with `a + b <= 1`). -/
 private theorem rh4_z_facts (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hg02 : Gm x 0 2 = 0) (hg12 : Gm x 1 2 = 0)
     (hN7 : ⟪F.N 7, V012 x⟫ < 0) (hab : Yf x 4 0 + Yf x 4 1 ≤ 1) {t : ℝ} (ht : omega3 x < t) :
@@ -300,7 +300,7 @@ private theorem cyc01234r : S0xCycUD s0x_S24 c01234r {0, 2, 3, 6} {1, 4, 5, 7, 8
 private theorem lt0_of_zt {t : ℝ} {a c : Fin 7} (h : zt x t a < zt x t c) : ⟪x a, w7 x t⟫ < ⟪x c, w7 x t⟫ := by
   unfold zt at h; rw [inner_sub_left, inner_sub_left] at h; linarith
 
-/-- **A385 section 2 closer (strict form).**  On the `g02 = g12 = 0`, `N7 < 0` slice, the lex view
+/-- **Closer of the circle-236 view (strict form).**  On the `g02 = g12 = 0`, `N7 < 0` slice, the lex view
 `(w7 t, eps (x2 - x6), -(E1 + E2))` is Rupert on the rim `0-1-2-3-4` as soon as `t > max(o3, t8)`,
 `N3 . w7 t > 0`, `z2 <= z3`, and `0` is not a peak (`z0 < z1`, or `z0 < z4`, or `z0 = z4` broken by
 `eps`). -/
@@ -373,7 +373,7 @@ private theorem rh4_w7_close (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hC : CbarIn 
     exact T24.ViewGen.robUniLex_of_cnf _ [[(1, 2)], [(4, 3)], [(0, 1), (0, 4)], [(2, 3), (3, 2)]]
       ⟨l12, l43, l0, l23⟩ (by decide)
 
-/-- **The good set on the RH4 slice (A385 `t32` / `t04` views).** -/
+/-- **The good set on the RH4 slice (`t32` / `t04` views).** -/
 def RH4Good (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
   ∃ t ε : ℝ, ε ≠ 0 ∧ omega3 x < t ∧ t8 x < t ∧ 0 < ⟪F.N 3, w7 x t⟫ ∧ zt x t 2 ≤ zt x t 3 ∧
     (zt x t 0 < 0 ∨ zt x t 0 < zt x t 4 ∨ (zt x t 0 = zt x t 4 ∧ ε * ⟪x 0 - x 4, x 2 - x 6⟫ < 0))
@@ -389,7 +389,7 @@ def RH4Rem (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop := RH4Slice x F
 
 /-! ### 5. The corner `B1LCorner5` and the assembly -/
 
-/-- **`RN7m13_5`**: what remains of `RN7m13` after Half A (A385 (1a)). -/
+/-- **`RN7m13_5`**: what remains of `RN7m13` after Half A. -/
 def RN7m13_5 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
   RN7m13 x F ∧ ¬ (0 < ⟪F.N 7, -F.N 0⟫ ∧ ⟪F.N 4, V025v x F⟫ < 0 ∧ 0 < ⟪F.N 3, V025v x F⟫ ∧
     ⟪x 2 - x 6, V025v x F⟫ < 0 ∧ 0 < ⟪x 4 - x 0, V025v x F⟫ ∧ ⟪x 4 - x 3, V025v x F⟫ < 0)

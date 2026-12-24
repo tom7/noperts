@@ -13,13 +13,13 @@ set_option autoImplicit false
 set_option maxHeartbeats 4000000
 
 /-!
-# HT134: Reducing `depthZ46A` / `depthM40` Row Bundles to `h235` + `tail_b3`
+# Reducing `depthZ46A` / `depthM40` Row Bundles to `h235` + `tail_b3`
 
 1. `strictCA_extra_of_two` & `depthZ46A'`: reduces `StrictCA_extra Y` (13 rows) to `Facts Y s t`,
    `hD : det[Y0-Y5, Y2-Y5, Y4-Y6] < 0`, and `h235 : det[Y2-Y3, Y5-Y3, Y4-Y6] < 0`.
 2. `strictCM_extra_of_literals` & `depthM40'`: reduces `StrictCM_extra Y` (25 rows) to
    `Facts Y s t`, `hg < 0`, `hc2 < 0`, `ht1 : 1 < t`, and `h235`.
-3. `tail_b3` & `tail_b3_iff`: from `HG1-EXACT`, `Facts` gives `0 < Y 4 1` (`p41`) and
+3. `tail_b3` & `tail_b3_iff`: `Facts` gives `0 < Y 4 1` (`p41`) and
    `0 < Y 3 0 + Y 3 2` (`p30 + p32`), so `g ≤ 0 → (1 < Y 3 1 ↔ 1 < Y 4 0 + Y 4 2)`, and
    `1 < Y 4 0 + Y 4 2 → g ≤ 0 → 1 < Y 3 1`.
 -/
@@ -35,7 +35,7 @@ namespace Minimality.T24.ResidueRows
 
 /-! ### 2. `strictCM_extra_of_literals` and `depthM40'` -/
 
-/-! ### 3. `tail_b3` Lemma (`HG1-EXACT` + `Facts`) -/
+/-! ### 3. `tail_b3` Lemma (from `Facts`) -/
 
 /-- Weakest `Facts`-only form of `tail_b3`:
 from `Facts`, `0 < Y 4 1` (`H.p41`) and `0 < Y 3 0 + Y 3 2` (`H.p30 + H.p32`), so whenever

@@ -10,7 +10,7 @@ public import Minimality.TripleTie
 /-!
 # Type 25 is Rupert
 
-Theorem K of `FEWER-FACES-PROOFS.md` §7, by the algebraic method of
+By the algebraic method of
 `Type10.lean`, with three views: `P` along the edge `13` (faces `013`, `136`),
 `Q1` along the line of the planes of `013` and `A = 0246`, `Q2` along that of
 `013` and `056` (both through `x0`). In the frame `x1; x0, x3, x6` the edge view

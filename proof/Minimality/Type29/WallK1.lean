@@ -5,13 +5,13 @@ public import Minimality.Type29.WallNeedle
 public import Minimality.Type29.WallQuadRow
 
 /-!
-# Type 29: Complete closure of the `1 ≤ k` branch (`WallK1N`, Astra `A198` §2, `HT505a` step 2)
+# Type 29: Complete closure of the `1 ≤ k` branch (`WallK1N`)
 
 On the main side, off the two ties, `1 ≤ k` is impossible:
 1. Exact Bernstein certificates (`k1_poly25`, `k1_gap_lo`, `k1_gap_hi`, `k1_gap`, `k1_smallR_gap`).
-2. Scalar reductions `k1_eps_lt_01` (`A198` §2a: `ε < 1 / 10`) and
-   `k1_bootstrap` (`A198` §2b `(30)`: `ε < 0.042`, `22.4 < a`, `R < 2.2`, `1 ≤ k < 1.031`, `0.944 < a * ε`).
-3. Direct needle passage `wallK1_of : ... → WallK1N N` (`A198` §2c, via `WallNeedle.boxApplies_of_needle_gram`).
+2. Scalar reductions `k1_eps_lt_01` (`ε < 1 / 10`) and
+   `k1_bootstrap` (`(30)`: `ε < 0.042`, `22.4 < a`, `R < 2.2`, `1 ≤ k < 1.031`, `0.944 < a * ε`).
+3. Direct needle passage `wallK1_of : ... → WallK1N N` (via `WallNeedle.boxApplies_of_needle_gram`).
 
 -/
 
@@ -28,7 +28,7 @@ open Minimality.H29.Transport Minimality.SVC Minimality.SVCC Minimality.LexCell
 
 namespace Minimality.H29.WallK1
 
-/-! ## Step 1: Exact Bernstein basis certificates (`A198` §2a `(25)` and §2c) -/
+/-! ## Step 1: Exact Bernstein basis certificates -/
 
 /-- Exact degree-3 Bernstein proof of `(d0(l) + l)(d0(l) + 2l)² < 4 l (1 + l)` on `[0.0514, 1/3]`. -/
 private lemma k1_poly25 {l : ℝ} (hl1 : (514 : ℝ) / 10000 ≤ l) (hl2 : l ≤ (1 : ℝ) / 3) :
@@ -135,7 +135,7 @@ private lemma sqrt_bound_k1_hi {l : ℝ} (hl1 : (135 : ℝ) / 100 ≤ l) (hl2 : 
     rwa [div_le_iff₀ hd_pos]
   exact Real.sqrt_le_iff.mpr ⟨hr_nn, hdiv⟩
 
-/-- **`k1_gap`** (`A198` §2c): strict needle gap on `0.957 ≤ l ≤ 2.2` (`R ≥ 1.1`). -/
+/-- **`k1_gap`**: strict needle gap on `0.957 ≤ l ≤ 2.2` (`R ≥ 1.1`). -/
 private theorem k1_gap {l : ℝ} (hl1 : (957 : ℝ) / 1000 ≤ l) (hl2 : l ≤ (22 : ℝ) / 10) :
     (1031 : ℝ) / 1000 * √((1042 : ℝ) / 1000 / ((1042 : ℝ) / 1000 + (1031 : ℝ) / 1000 * l ^ 2)) +
       (217 : ℝ) / 1000 * (l + (91 : ℝ) / 1000) < 1 := by
@@ -145,7 +145,7 @@ private theorem k1_gap {l : ℝ} (hl1 : (957 : ℝ) / 1000 ≤ l) (hl2 : l ≤ (
   · have hb := sqrt_bound_k1_hi hhi.le hl2
     nlinarith only [hb, hhi, hl2]
 
-/-- **`k1_smallR_gap`** (`A198` §2c): strict needle gap for `R < 1.1`. -/
+/-- **`k1_smallR_gap`**: strict needle gap for `R < 1.1`. -/
 private theorem k1_smallR_gap :
     (1031 : ℝ) / 1000 * √(1 - 1 / ((1105 : ℝ) / 1000)) +
       (217 : ℝ) / 1000 * ((1031 : ℝ) / 1000 * ((11 : ℝ) / 10) + (91 : ℝ) / 1000) / ((916 : ℝ) / 1000) < 1 := by
@@ -153,7 +153,7 @@ private theorem k1_smallR_gap :
     Real.sqrt_le_iff.mpr ⟨by norm_num, by norm_num⟩
   nlinarith only [hsq]
 
-/-! ## Step 2: Two-endpoint elimination `(13)` and `(14)` (`A198` §1d) -/
+/-! ## Step 2: Two-endpoint elimination `(13)` and `(14)` -/
 
 /-- Convexity of `(a * z + b)^2 / (1 + e * z)` for `z ∈ [lo, hi]` (`1 + e * lo > 0`):
     if `L(z) ≤ (max 0 (c0 - c1 * z))^2 / (d * (1 + e * z))` for an affine `L`,
@@ -243,7 +243,7 @@ private lemma endpoint_lo_of_pospart_sq_div {lo hi z c0 c1 e d A B : ℝ}
     rw [← hL_lin]; exact (mul_le_mul_of_nonneg_left h_at_z hD.le).trans htitu
   nlinarith only [hcomb, h_at_hi, hw1_pos, hw2]
 
-/-- Endpoint elimination **`(13)`** (`A198` §1d) for `1 ≤ k`:
+/-- Endpoint elimination **`(13)`** for `1 ≤ k`:
     uses `endpoint_lo_of_pospart_sq_div` at `ζ ∈ [1/R, j]` to deduce `(13)` at `ζ = 1/R` and `j0`. -/
 lemma k1_eq13 {a h ε R C u k n H Hk M w x N0 D0 j0 : ℝ}
     (ha : 0 < a) (hh : 0 < h) (hε : 0 < ε) (hR : 1 < R) (hC : 0 < C) (hu : u = C + ε)
@@ -377,7 +377,7 @@ lemma k1_eq13 {a h ε R C u k n H Hk M w x N0 D0 j0 : ℝ}
     linarith only [hprod]
   linarith only [h1, hcross, h2]
 
-/-- **`k1_lambda_lb`** (`A198` §2a `(17)`):
+/-- **`k1_lambda_lb`**:
     `Λ = Hk * T * j0 / (H * (u * j0 + n)) ≥ Hk / (k * H) ≥ R / (R + ε)`. -/
 lemma k1_lambda_lb {h f R ε k u n Δ T H Hk j0 : ℝ}
     (hh : 0 < h) (hf : 0 < f) (hR : 1 < R) (hε : 0 < ε)
@@ -455,7 +455,7 @@ lemma k1_lambda_lb {h f R ε k u n Δ T H Hk j0 : ℝ}
     have hmul2 : Hk * (H * (u * j0 + n)) ≤ Hk * (H * (k * T * j0)) := mul_le_mul_of_nonneg_left hmul hHk_pos.le
     linarith only [hmul2]
 
-/-- **`k1_eps_lt_01`** (`A198` §2a `(18)–(26)`):
+/-- **`k1_eps_lt_01`**:
     Forces `ε < 1 / 10` on `1 ≤ k` purely from scalar inequalities and `(18)`. -/
 theorem k1_eps_lt_01 {h f R ε k u Δ T b1 : ℝ}
     (hh : 0 < h) (hf : 0 < f) (hR : 1 < R) (hε : 0 < ε)
@@ -619,7 +619,7 @@ theorem k1_eps_lt_01 {h f R ε k u Δ T b1 : ℝ}
       dsimp only [d]; rw [hT]; field_simp [hR_pos.ne']
     have hL : (1 - b1) / R = 1 / R - q := by dsimp only [q]; ring
     have hRr : (ε + T / (1 + l)) / R = l + (1 - d) / (1 + l) := by dsimp only [l]; rw [add_div, hT_div]
-    -- Wait: A198 (24) says q ≥ d - l - (1 - d)/(1 + l)!
+    -- Goal: q ≥ d - l - (1 - d)/(1 + l).
     -- Because k * T ≥ Δ - b1 (since k * R - u = Δ => k * (R - Δ) ≥ Δ - b1)?
     -- Wait: k * T - (Δ - b1) = k * (R - Δ) - Δ + b1 = (k - 1) * Δ + (k * R - 2 * Δ + b1)
     -- Simpler: T = R - Δ, so k * T ≥ k * (1 - Δ) + k * (R - 1) ≥ (1 - Δ) + (Δ - b1) = 1 - b1!
@@ -751,9 +751,9 @@ theorem k1_eps_lt_01 {h f R ε k u Δ T b1 : ℝ}
         exact h1.trans_lt (k1_poly25 hl_bg.le hl_lt_third.le)
     nlinarith only [h23, h25, hq_nn, hl_pos]
 
-/-! ## Step 3: Strengthened endpoint elimination `(14)` and bootstrap `(27)–(30)` (`A198` §1d, §2b) -/
+/-! ## Step 3: Strengthened endpoint elimination `(14)` and bootstrap `(27)–(30)` -/
 
-/-- Endpoint elimination **`(14)`** (`A198` §1d) on `1 ≤ k`:
+/-- Endpoint elimination **`(14)`** on `1 ≤ k`:
     using the affine-weakened lower bound from `(3)` and `(8)`, eliminates `ζ ∈ [1/R, j]`
     to conclude `4 R (R + ε) S p0 (k - C j0) Hk T ≤ M (M + ε)^2 H (u j0 + n)`. -/
 lemma k1_eq14 {a h ε R C u k n H Hk M S p0 w x N0 D0 j0 : ℝ}
@@ -951,7 +951,7 @@ lemma k1_eq14 {a h ε R C u k n H Hk M S p0 w x N0 D0 j0 : ℝ}
     linarith only [mul_nonneg hcoeff hsub]
   linarith only [h1, hcross, h2]
 
-/-- Monotonicity step for **`(29)`** (`A198` §2b):
+/-- Monotonicity step for **`(29)`**:
     if `0 < ε0 ≤ ε ≤ 1/10`, then `(29)` implies `ε < ε0` whenever the endpoint check holds at `ε0`. -/
 lemma k1_eq29_step {ε ε0 cA cL cR : ℝ}
     (hε0 : 0 < ε0) (hε_hi : ε ≤ (1 : ℝ) / 10)
@@ -989,7 +989,7 @@ lemma k1_eq29_step {ε ε0 cA cL cR : ℝ}
     linarith only [h2', h3']
   linarith only [h1, h29]
 
-/-! ## Step 4: `WallK1N` and `wallK1_of` (`A198` §2c) -/
+/-! ## Step 4: `WallK1N` and `wallK1_of` -/
 
 private lemma of_mu_from_ck (I : Fin 7 → ℝ) {a l w y ε lam1 lam_WN u_g c_k N_ D_ N_WN D_WN : ℝ}
     (hIub : ∀ i, I i ≤ (1 / u_g) * (c_k * y + ε + lam1 / a))
@@ -1829,7 +1829,7 @@ private lemma k1_cs {B H : ℝ³} {Y : ℝ} (hN : 0 < ⟪B, B⟫ / Y) :
   rw [sub_nonneg, div_le_iff₀ hN]; linarith only [h1]
 
 set_option maxHeartbeats 800000 in
-/-- Direct needle passage on the bootstrap band `(30)` (`A198` §2c):
+/-- Direct needle passage on the bootstrap band `(30)`:
     `boxApplies_of_needle_gram` with `lam = (1 + ε) / u`, `ρ_lo = 0.975`, and `k1_gap` / `k1_smallR_gap`. -/
 theorem k1_needle_close {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x))
     {a b h c e k s t : ℝ} (hLt : Lt N a b h c e k s t)

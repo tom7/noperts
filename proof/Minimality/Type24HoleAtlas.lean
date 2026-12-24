@@ -16,7 +16,7 @@ This file collects, in one place, (A) the implication lattice between the generi
 Every atlas fact is obtained by running the leaf's own cell data through a generic leaf (`LexAny`, `AnyFaceChord`,
 `SplitAny`), which `Hole24` excludes (`hole24_leaves`).  The hole supplies `CbarIn x` and injectivity of `x`
 (`inj_of_fac`); `OB1`, `Delta24 > 0`, `b3 < 1` and the other region hypotheses of the leaves are kept as explicit
-hypotheses (they are not consequences of `Hole24`).  See nopert229 notes/TYPE24-HOLE-ATLAS.md.
+hypotheses (they are not consequences of `Hole24`).
 
 Later atlas modules: `Type24HoleAtlasEP` / `Type24HoleAtlasEPRev` (contrapositives of the Edge-Plane arrows, 5-rim
 classification) and `Type24HoleAtlasNC` (the named-view certificates: arrows "certificate => generic leaf", the bundle

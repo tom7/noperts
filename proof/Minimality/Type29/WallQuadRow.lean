@@ -4,7 +4,7 @@ public import MathlibSubset
 public import Minimality.Type29.WallA185
 
 /-!
-# Type 29: Quadrilateral row `R* * D0 ≤ L0` (`WallQuadRowN`, Astra `A198` §1b `(3)`, `HT505a` step 1)
+# Type 29: Quadrilateral row `R* * D0 ≤ L0` (`WallQuadRowN`, row `(3)`)
 
 At the `035 / 234` boundary view `YDG` of the `1435` quadrilateral cone (`Type29.Arc6.rows_DG`),
 with `F = (s - 1) X + E Y`, `P = Z - X`, `g = 1 + c - k`, `ε = 1 / (s - 1)`, `u = g * ε`,
@@ -45,7 +45,7 @@ noncomputable def Rstar_of (a b h c e k s : ℝ) : ℝ :=
   (R_of a h s * (1 + f_of c e k) + eps_of s * tau_of a b h c e k) /
     (1 + f_of c e k - tau_of a b h c e k)
 
-/-- The `N`-level quadrilateral row `(3)` (`HT505a` step 1). -/
+/-- The `N`-level quadrilateral row `(3)`. -/
 def WallQuadRowNT {x : Fin 7 → ℝ³} (N : NF29 x) : Prop :=
   1 < N.s →
   -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 →
@@ -58,7 +58,7 @@ def WallQuadRowNT {x : Fin 7 → ℝ³} (N : NF29 x) : Prop :=
     Rstar_of (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s * ⟪F, P⟫ ≤ ⟪P, P⟫
 
 /-- Exact facing identities proving `vDG3 > 0`, `ffp[0,1,2,4] < 0`, `ffp[7,8] > 0`,
-and `YDG = vDG3 • (R* • F - P)` (Astra `A198` §1b). -/
+and `YDG = vDG3 • (R* • F - P)`. -/
 theorem wallQuadRow_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x))
     (hD : StageGDomain N) (ht : N.t < 1)
     (hA : ChamberHA.WallHAN N)

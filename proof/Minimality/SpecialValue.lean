@@ -7,7 +7,7 @@ public import Minimality.SpecialTriple
 @[expose] public section
 
 /-!
-# The special value of Lemma T′ (`FEWER-FACES-PROOFS.md` 23.18, 24.13, 24.15, 26.8)
+# The special value of Lemma T′
 
 At the special value of the types 05, 10, 13, 17, 19, 23, 27 three faces are edge-on in
 one view: `Q1`, `Q2` share the edge `v w`, which is parallel to the view, and the third
@@ -17,15 +17,15 @@ the far side of the shadow triangle. Each corner gives a reading of Lemma T′:
 - the corner of `v w` (Lemma T′ over the edge, `EdgeChord.lean`), which works unless the
   far ends `xa`, `xb` tie;
 - the corners `xa`, `xb` (Lemma T′ at a vertex with the vertical edge `v w` over a far
-  corner, the Extension of §7 as corrected in §23), whose mixed sectors are
+  corner, an extension of Lemma T′), whose mixed sectors are
   `isRupert_vertex_coords_parc` (one end of `v w` hidden);
 - at a tie of the far ends, Lemma T′ over the edge still works when `xa` is the strict top
   or bottom of `Q1` (`isRupert_edge_coords_mode_chord`).
 
 `isRupert_special_coords` combines them: if every face has at most one vertex besides
 its corners, one reading works unless the far ends tie with an end of `v w` (the triple
-tie); so two ties that are not a triple are settled (24.13), and any single tie (23.18).
-The triple tie is Proposition 26.8: if a middle of `Q1` or `Q2` lies on the near side of
+tie); so two ties that are not a triple are settled, and any single tie.
+At the triple tie: if a middle of `Q1` or `Q2` lies on the near side of
 the tied end, a reading at a far corner still works; otherwise the three corners form a
 bare level triangle in the sector tilts at the view (`isRupert_levelTri_frame`,
 `SpecialTriple.lean`), unless `G`'s middle is on the same side as all the others, which
@@ -33,7 +33,7 @@ would make the three tied corners span a face (`SpecLevel`, from a second facet 
 the far corners, `specLevel_of_facet`). So nothing is excluded at the special value.
 
 For three single corners (types 12, 22, 28, `isRupert_special3`) the readings at two
-corners settle everything but the triple tie, which is Lemma 24.14 with Corollary 24.15:
+corners settle everything but the triple tie, which is settled by
 the bare level triangle at a corner where two faces of one sign meet, or a two-sided face
 shown in the sector chosen by the angle at its far corner (`Tri3Level`, from a second
 facet through an edge of the level triangle, `tri3Level_of_facet`).
@@ -71,7 +71,7 @@ private theorem oblPt_sub_smul (O r1 r2 : ℝ²) {a1 b1 z1 a2 b2 z2 a3 b3 z3 t :
   · linear_combination hz
 
 /-- **The level face at the triple tie of the special value** (the hypothesis that settles
-it, Proposition 26.8): if an end `u` of the vertical edge `v w` is at the depth `h` of the far
+it): if an end `u` of the vertical edge `v w` is at the depth `h` of the far
 ends `xa`, `xb`, and the faces `Q1`, `Q2` through the edge each have a vertex besides the edge
 and their far end, then their other vertices and those of `G` are not all strictly on one side
 of that depth. (At the index level this follows from a second facet through `xa xb`,
@@ -133,13 +133,13 @@ theorem SpecLevel.map {Q1 Q2 G : Finset ℝ³} {v w xa xb : ℝ³} {h h' : ℝ³
       (fun e => b (hg e))))
 
 set_option maxHeartbeats 16000000 in
-/-- **The special value of Lemma T′ in frame coordinates** (Theorems 23.18 and 24.13). In
+/-- **The special value of Lemma T′ in frame coordinates.** In
 the oblique frame of the edge view (`isRupert_edge_coords_chord`, normalized so that the
 far ends are `xa = (1, 0)`, `xb = (0, 1)`), the third face `G = {xa, xb, g}` lies on the
 far side `a + b = 1` and every other point strictly inside; `Q1`, `Q2` have at most one
 vertex besides `v`, `w` and their far end. Then `V` is Rupert, given `SpecLevel` at the
 triple tie (the far ends and an end of the edge at one depth): there a reading at a far
-corner works, or the level triangle (Proposition 26.8). -/
+corner works, or the level triangle. -/
 theorem isRupert_special_coords (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q1 Q2 G : Finset ℝ³)
     (v w : ℝ³) (hvw : v 2 < w 2) (a b : ℝ³ → ℝ)
     (hy : ∀ p ∈ V, p = oblPt O r1 r2 (a p) (b p) (p 2))
@@ -398,7 +398,7 @@ theorem isRupert_special_coords (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q1
     intro y hy h1 hG
     refine ⟨hb1' y (h2V hy) h1, ?_⟩
     have := hG1' y (h2V hy) hG; rw [ha2 y hy] at this; linarith
-  -- the triple tie (Proposition 26.8)
+  -- the triple tie
   have hgc : g 2 ≠ c := by
     intro h; apply hgline; rw [← hne, h]; ring
   have hvV := h1V hv1
@@ -783,15 +783,14 @@ theorem isRupert_special_vertical (V Q1 Q2 G : Finset ℝ³) (v w : ℝ³) (hvw2
       hlev.swapEnds
 
 set_option maxHeartbeats 8000000 in
-/-- **The special value of Lemma T′** (`FEWER-FACES-PROOFS.md` Theorems 23.18, 24.13 and
-Proposition 26.8, facet form). Three facets: `Q1`, `Q2` (functionals `f1`, `f2`) share
+/-- **The special value of Lemma T′, facet form.** Three facets: `Q1`, `Q2` (functionals `f1`, `f2`) share
 exactly the edge `v w`,
 and the plane of the third, `G = {xa, xb, g}` (functional `fG`), is parallel to that edge
 (`fG w = fG v`, the special value), with `G ∩ Q1 = {xa}`, `G ∩ Q2 = {xb}`. Each of `Q1`,
 `Q2` has at most one vertex besides `v`, `w` and `xa` (resp. `xb`), and no segment of `V`
 other than `v w` is parallel to `v w`. Then `V` is Rupert, with any ties, given `SpecLevel`
 along `w - v` (at the triple tie the three tied corners do not leave all other face points
-strictly on one side; Proposition 26.8). -/
+strictly on one side). -/
 theorem isRupert_special (V Q1 Q2 G : Finset ℝ³) (v w : ℝ³) (hvw : v ≠ w)
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hGV : G ⊆ V) (hint : Q1 ∩ Q2 = {v, w})
     (f1 f2 fG : ℝ³ →ᵃ[ℝ] ℝ)
@@ -953,7 +952,7 @@ def SpecFacet (x : Fin 7 → ℝ³) (A B C : Finset (Fin 7)) (i0 i1 ia ib ig : F
         i1 ∉ D ∧ ig ∉ D ∧ ir ∈ D ∧ ir ∉ C ∧
         ((ir ∈ A ∧ ir ≠ i0 ∧ ir ≠ i1 ∧ ir ≠ ia) ∨ (ir ∈ B ∧ ir ≠ i0 ∧ ir ≠ i1 ∧ ir ≠ ib))
 
-/-- **The level face is not a face** (the face-lattice step of Proposition 26.8): from
+/-- **The level face is not a face** (the face-lattice step at the triple tie): from
 `SpecFacet`, `SpecLevel` holds for every depth direction `e`. With a second facet `D` through
 the far ends, `C` and `D` are the two facets of the edge `ia ib`; if `ig ∈ C` and the middle
 `ir ∈ D` were strictly on one side of the level plane through `u`, `xa`, `xb`, so would be
@@ -1004,7 +1003,7 @@ theorem specLevel_of_facet (x : Fin 7 → ℝ³) (hx : Function.Injective x) (A 
 facets `A`, `B` through the edge `i0 i1`, the triangle `C = {ia, ib, ig}` with `fC` equal at
 `i0`, `i1`, at most one more vertex `j1` of `A` and `j2` of `B`, and the three faces
 separating every pair of labels but `i0`, `i1` (decidable), and `SpecFacet` (a face without
-middle, or a second facet through `ia ib`). Rupert, with any ties (23.18, 24.13, 26.8). -/
+middle, or a second facet through `ia ib`). Rupert, with any ties. -/
 theorem isRupert_special_index (x : Fin 7 → ℝ³) (hx : Function.Injective x)
     (hgen : NoThreeCollinear (univ.image x)) (A B C : Finset (Fin 7)) (fA fB fC : ℝ³ →ᵃ[ℝ] ℝ)
     (hA : ∀ i, (i ∈ A → fA (x i) = 0) ∧ (i ∉ A → fA (x i) < 0))
@@ -1065,11 +1064,11 @@ theorem isRupert_special_index (x : Fin 7 → ℝ³) (hx : Function.Injective x)
 At the special value of types 12, 22, 28 the three edge-on faces meet in single vertices
 at the corners of the shadow triangle. The reading of Lemma T′ at the apex `v` works
 unless the far corners `xa`, `xb` tie, the reading at `xa` unless `v` and `xb` tie; so
-only the triple tie is left (Theorem 23.18 with 24.13). It is settled by Lemma 24.14 and
-Corollary 24.15 (`Tri3Level`). -/
+only the triple tie is left. It is settled by the level triangle
+(`Tri3Level`). -/
 
 /-- **The level faces at the triple tie with three single corners** (the hypothesis that
-settles it, Lemma 24.14 with Corollary 24.15): at the depth `h` of the three corners, for
+settles it): at the depth `h` of the three corners, for
 either side `σ`, (i) the points of the three faces other than the corners are not all strictly
 on the side `σ`; (ii) if those of `Q2` and `G` are, `Q1` has no points strictly on both sides;
 (iii) likewise with `Q1` and `Q2` exchanged. (At the index level this follows from a second
@@ -1168,7 +1167,7 @@ set_option maxHeartbeats 16000000 in
 /-- **The special value with three single corners, in frame coordinates.** As
 `isRupert_special_coords`, with the apex a single vertex `v` and `Q2` having at most one
 vertex besides `v` and `xb` (or `Q1` besides `v` and `xa`), and each at most two. Rupert,
-given `Tri3Level` at the triple tie of `v`, `xa`, `xb` (Lemma 24.14: the bare level
+given `Tri3Level` at the triple tie of `v`, `xa`, `xb` (the bare level
 triangle at a corner where two faces of one sign meet, or a two-sided face shown in the
 sector chosen by the angle at its far corner). No condition on segments parallel to the
 view. -/
@@ -1445,7 +1444,7 @@ theorem isRupert_special3_coords (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q
         have := hσD y hy1 hy2 hyG
         rw [one_mul]; exact this
       · left; linarith [hb1' y hy' hy1]
-  -- the triple tie (Lemma 24.14, Corollary 24.15)
+  -- the triple tie
   have triple : xa 2 = v 2 → xb 2 = v 2 → IsRupert V := by
     intro exa exb
     have hGQ2 : ∀ p ∈ G, p ∈ Q2 → p = xb := fun p h1 h2 => by
@@ -1785,9 +1784,8 @@ theorem isRupert_special3_vertical (V Q1 Q2 G : Finset ℝ³) (v : ℝ³)
       k1 k2 k3 k4 hQ1n hQ2n hlev
 
 set_option maxHeartbeats 8000000 in
-/-- **The special value with three single corners** (`FEWER-FACES-PROOFS.md` Theorems 23.18,
-24.13 and Corollary 24.15 for types 12, 22, 28, facet form). Facets `Q1`, `Q2` (functionals
-`f1`, `f2`) meet in the single vertex `v`; the third facet `G` is the triangle `xa xb g` with
+/-- **The special value with three single corners** (types 12, 22, 28, facet form). Facets `Q1`, `Q2`
+(functionals `f1`, `f2`) meet in the single vertex `v`; the third facet `G` is the triangle `xa xb g` with
 `xa ∈ Q1`, `xb ∈ Q2`, and `g` has barycentric value 1 in the view along the line of the
 planes of `Q1`, `Q2` (Lemma T′'s special value); `Q2` has at most one vertex besides `v`,
 `xb` (or `Q1` besides `v`, `xa`), and each at most two. Then `V` is Rupert, with any ties,
@@ -1930,8 +1928,8 @@ def Tri3Facet (x : Fin 7 → ℝ³) (A B C : Finset (Fin 7)) (iv ia ib ig : Fin 
         ig ∉ D ∧ ir ∈ D ∧ ir ∉ C ∧ ir ∈ B ∧ ir ≠ iv ∧ ir ≠ ib
 
 set_option maxHeartbeats 4000000 in
-/-- **The level faces at the triple tie** (the face-lattice steps of Lemma 24.14 and
-Corollary 24.15): from `Tri3Facet`, `Tri3Level` holds for every depth direction `e`. Through
+/-- **The level faces at the triple tie** (the face-lattice steps): from `Tri3Facet`, `Tri3Level` holds for
+every depth direction `e`. Through
 the edge `iv ia`: if all face points were strictly on one side, the facets `A`, `D` would put
 `ib` there too (`wedge_pos`), and `A` is one-sided (`sameSide_of_facet`). Through the edge
 `ia ib`: if the middles of `B` and `C` were strictly on one side, the facets `C`, `D` would
@@ -2037,7 +2035,7 @@ theorem tri3Level_of_facet (x : Fin 7 → ℝ³) (hx : Function.Injective x) (A 
 /-- **`isRupert_special3` for seven labelled points**: facets `A`, `B` meeting in `iv`, the
 triangle `C = {ia, ib, ig}` with `ig` at barycentric value 1 in the view of `A`, `B`, at most
 one more vertex `j` of `B`, at most two `k1`, `k2` of `A`, and `Tri3Facet` (a second facet
-through an edge of the level triangle). Rupert, with any ties (23.18, 24.13, 24.15). -/
+through an edge of the level triangle). Rupert, with any ties. -/
 theorem isRupert_special3_index (x : Fin 7 → ℝ³) (hx : Function.Injective x)
     (hgen : NoThreeCollinear (univ.image x)) (A B C : Finset (Fin 7)) (fA fB fC : ℝ³ →ᵃ[ℝ] ℝ)
     (hA : ∀ i, (i ∈ A → fA (x i) = 0) ∧ (i ∉ A → fA (x i) < 0))

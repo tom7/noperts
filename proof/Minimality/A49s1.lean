@@ -22,7 +22,7 @@ open Minimality.A41j
 open Minimality.A42lt Minimality.Split38 Minimality.A49
 
 /-!
-# Astra A49 sec. 1: `PltLeft ∧ t ≥ 1 → t = 1 ∧ DoubleTie8`
+# A49s1: `PltLeft ∧ t ≥ 1 → t = 1 ∧ DoubleTie8`
 
 View 1 (rim `0-1-6-3-5`, up `{0,2,5,6,7}`) at `W = -R + η u` (`η = f8(x2) / f8(x5)`, common tangent of facets 6
 and 8), tilt `T = x2 - x6`: survivor `u . W ≤ 0`.  Since `W` is parallel to `Z = -D + μ S` (`μ = n6(D) / n6(S)`),
@@ -36,7 +36,8 @@ namespace Minimality.A49s1
 
 variable {x : Fin 7 → ℝ³}
 
-/-- The part of `PltLeft` that sec. 1 uses (`RedA`, `a < 1`, `1 < D4H`, `0 < Fv F 3 (Hh x)` are not needed). -/
+/-- The part of `PltLeft` that this file uses (`RedA`, `a < 1`, `1 < D4H`, `0 < Fv F 3 (Hh x)` are not
+needed). -/
 def Sec1Ctx (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop :=
   H38Facts x F s t ∧ Open38 x ∧ Yf x 3 0 < Yf x 5 0 ∧ 0 ≤ ⟪F.N 8, x 2 - x 0⟫
 
@@ -441,7 +442,7 @@ theorem gram_facts (h : Sec1Ctx x F s t) :
         (by linarith) (by linarith)
     exact mp_pos hw hi hk hb he hPP0 hmir' hPP hk2 hk12 hNP
 
-/-- `f8(x5) < f8(x2)` (A49 (1)). -/
+/-- `f8(x5) < f8(x2)`. -/
 private theorem n8y (h : Sec1Ctx x F s t) : F.f 8 (x 5) < F.f 8 (x 2) := by
   have hF := h.1
   have hr := h38_hr hF
@@ -461,7 +462,7 @@ private theorem n8y (h : Sec1Ctx x F s t) : F.f 8 (x 5) < F.f 8 (x 2) := by
     (by linarith)
   linarith
 
-/-- `f6(x6) < f6(x4)` (A49 (5), `λ > 0`) and `f6(x1) < f6(x0)` (`L > 0`). -/
+/-- `f6(x6) < f6(x4)` (`λ > 0`) and `f6(x1) < f6(x0)` (`L > 0`). -/
 private theorem lam6 (h : Sec1Ctx x F s t) : F.f 6 (x 6) < F.f 6 (x 4) ∧ F.f 6 (x 1) < F.f 6 (x 0) := by
   have hF := h.1
   have hr := h38_hr hF
@@ -501,7 +502,7 @@ private theorem lam6 (h : Sec1Ctx x F s t) : F.f 6 (x 6) < F.f 6 (x 4) ∧ F.f 6
     (by linarith)
   exact ⟨by linarith, by linarith⟩
 
-/-- `C . u > 0` for `t ≥ 1` (A49 1d). -/
+/-- `C . u > 0` for `t ≥ 1`. -/
 private theorem cu_pos (h : Sec1Ctx x F s t) (ht : 1 ≤ t) : 0 < ⟪x 6 - x 1, x 3 - x 5⟫ := by
   have hF := h.1
   have hCR := h38_dom hF
@@ -723,7 +724,7 @@ theorem uW_nonpos (h : Sec1Ctx x F s t) : ⟪x 3 - x 5, Wv F⟫ ≤ 0 := by
     refine ll_sub ?_
     rw [show x 5 - x 3 = -(x 3 - x 5) by abel, inner_neg_left]; linarith
 
-/-- `u . Z ≤ 0`, i.e. A49 (6): `(1 - μ) D.u ≥ μ v.u`, and `0 < μ < 1`. -/
+/-- `u . Z ≤ 0`, i.e. `(1 - μ) D.u ≥ μ v.u`, and `0 < μ < 1`. -/
 private theorem uZ (h : Sec1Ctx x F s t) :
     0 < mu F ∧ mu F < 1 ∧ (1 - mu F) * ⟪x 4 - x 6, x 3 - x 5⟫ ≥ mu F * ⟪x 3 - x 4, x 3 - x 5⟫ := by
   have hW := uW_nonpos F h
@@ -892,7 +893,7 @@ private theorem view2' (h : Sec1Ctx x F s t) (ht : 1 < t) (hCu : 0 < ⟪x 6 - x 
 
 end view2
 
-/-- **A49 sec. 1**: on `Sec1Ctx` (so on `PltLeft`), `t ≥ 1` forces `t = 1` and the double tie (8). -/
+/-- On `Sec1Ctx` (so on `PltLeft`), `t ≥ 1` forces `t = 1` and the double tie `DoubleTie8`. -/
 private theorem sec1 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : Sec1Ctx x F s t) (ht : 1 ≤ t) :
     t = 1 ∧ DoubleTie8 x := by
   have hW := uW_nonpos F h

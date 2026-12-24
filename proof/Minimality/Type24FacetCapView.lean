@@ -8,8 +8,7 @@ public import Minimality.Sym24Transport
 # Type24FacetCapView
 
 Type-24 `LexAny` / `SplitAny` leaves at lex views whose base is a FACET-INTERSECTION direction (two
-non-adjacent facets, here `012 ∩ 0345` and its `π₂₄` mirror `016 ∩ 0345`), not a polytope edge
-(Carbon A162 RANK 1, refereed in nopert229 notes/OB1-A162-REFEREE.md).
+non-adjacent facets, here `012 ∩ 0345` and its `π₂₄` mirror `016 ∩ 0345`), not a polytope edge.
 
 * Generic templates: `lexInst_splitAny` (`splitAny24_of_lex3'` with sign tables at an ARBITRARY lex view
   `(b, d1, d2)`; `edgeInst_splitAny` is the case `b = s1 (x a' - x v)`, ...), `lexAny_four` (4-rim
@@ -18,8 +17,8 @@ non-adjacent facets, here `012 ∩ 0345` and its `π₂₄` mirror `016 ∩ 0345
   up on `126`, `346`, with `⟪x 0 - x 1, b⟫ < 0` and `⟪x 4 - x 6, b⟫ < 0` gives `LexAny` on the rim
   `0 1 6 4` (tie-break `x 0 - x 6`).
 * V1: `capB x F = -nQ1 (x 0 - x 1) + nQ0 (x 2 - x 1)` (`nQi = ⟪N_0345, frame vector i⟫`, frame
-  `x 0 - x 1, x 2 - x 1, x 6 - x 1`; Carbon's `b_1 = (-nQ1, nQ0, 0)`), spanning `012 ∩ 0345`.
-  `lexAny_V1` (Carbon's theorem: metric rows (a), (c) only) and `splitAny_V1` (label `0164/01/6-`).
+  `x 0 - x 1, x 2 - x 1, x 6 - x 1`; in coordinates `(-nQ1, nQ0, 0)`), spanning `012 ∩ 0345`.
+  `lexAny_V1` (metric rows (a), (c) only) and `splitAny_V1` (label `0164/01/6-`).
 * V2: `capB2`, the mirror (`016 ∩ 0345`, rim `0 1 2 5`, label `0125/01/2+`): `lexAny_V2`,
   `splitAny_V2`, derived from V1 by `Sym.sym24`.
 -/

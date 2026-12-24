@@ -7,7 +7,7 @@ public import Minimality.G13Corner7
 set_option linter.unusedSimpArgs false
 
 /-!
-# G13Corner8 (Carbon A390)
+# G13Corner8: the mirror view `W'` and the denominator-free view `w35` on RH4
 -/
 
 namespace Minimality.G13Corner8Proof
@@ -187,9 +187,9 @@ private theorem letterOK_of_W (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRe
       i ≠ j → ⟪x i - x j, V025v x F⟫ ≠ 0) : LetterOK x F :=
   letterOK_of_letter025 (letter025_of_W F hCR hh5 hn1 hn3 hn4 hn6 hn7 hn8 hdist)
 
-/-! ### 4. The mirror `W'` (A390 section 1) -/
+/-! ### 4. The mirror `W'` -/
 
-/-- **`MirrorW`**: the checkable mirror signs of A390 section 1 (in the `sym24` labels of the mirror point;
+/-- **`MirrorW`**: the checkable mirror signs (in the `sym24` labels of the mirror point;
 `x`-labels: `N0.W' < 0, N2.W' < 0, N3.W' > 0, N7.W' > 0, N8.W' > 0` and `N6.W' > 0`, or `N6.W' < 0` with the
 alternating quad failing; depths `z6, z3, z5, z4, z2` pairwise distinct at `W'`). -/
 def MirrorW (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
@@ -226,6 +226,6 @@ theorem b1l_closed8 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x
     exact hc ⟨h7, h⟩
   exact h7.2.2 (letterOK_mirror_of_W F hCR hR hM)
 
-/-! ### 6. RH4: the denominator-free view `w35` (A390 section 2) -/
+/-! ### 6. RH4: the denominator-free view `w35` -/
 
 end Minimality.G13Corner8Proof

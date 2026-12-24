@@ -7,7 +7,7 @@ public import Minimality.TriShadow
 /-!
 # Lemma T for the two non-mixed tilt arcs (both vertical far edges)
 
-FEWER-FACES-PROOFS.md Proposition 24.12: the two arcs `(−, +, −)` and `(+, −, +)` of Theorem 24.1.
+The two non-mixed tilt arcs `(−, +, −)` and `(+, −, +)`.
 In the oblique frame of Lemma T (view `ez`, shadow triangle `O, O + A r1, O + B r2`) the tilt is
 `s (α r1 + β r2)` with `α, β > 0`, `s = ±1`: it points into the shadow (`s = 1`) or out of it
 (`s = -1`) across both rays, so both chains have the same sign `s` (upper for `s = 1`, lower for
@@ -187,14 +187,12 @@ noncomputable def triZN (m n : ℕ) (cz dz : ℕ → ℝ) (zM1 zM2 : ℝ) (v : �
   else dz (m + n + 3 - v)
 
 set_option maxHeartbeats 4000000 in
-/-- **Lemma T in the oblique frame, the non-mixed tilt arcs** (FEWER-FACES-PROOFS.md
-Proposition 24.12, the arcs `(−, +, −)` for `s = 1` and `(+, −, +)` for `s = -1`).  Both chains
-carry the sign `s`; the tilt is `s (α r1 + β r2)`.  The cycle is `C1 0, …, C1 m, M1, M2, C2 n,
-…, C2 1`, with `M1` over the far end `A` of the first chain below `P = C1 m` (`s z_{M1} < s z_P`)
-and `M2` over the far end of the second chain below `Q = C2 n`.  The tests of the three far-side
-edges are the hypotheses `TiltOK` of `hVc`.  The depths have at most one local minimum of
-`s z` (at `M1` or `M2`) provided the apex is strictly above one of its two neighbours
-(`hapex`). -/
+/-- **Lemma T in the oblique frame, the non-mixed tilt arcs** (the arcs `(−, +, −)` for `s = 1` and `(+, −,
++)` for `s = -1`).  Both chains carry the sign `s`; the tilt is `s (α r1 + β r2)`.  The cycle is `C1 0, …, C1
+m, M1, M2, C2 n, …, C2 1`, with `M1` over the far end `A` of the first chain below `P = C1 m` (`s z_{M1} < s
+z_P`) and `M2` over the far end of the second chain below `Q = C2 n`.  The tests of the three far-side edges
+are the hypotheses `TiltOK` of `hVc`.  The depths have at most one local minimum of `s z` (at `M1` or `M2`)
+provided the apex is strictly above one of its two neighbours (`hapex`). -/
 theorem isRupert_triShadow_nm (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n : ℕ}
     (hm : 1 ≤ m) (hn : 1 ≤ n) (s : ℝ) (hs : s = 1 ∨ s = -1) {α β : ℝ} (hα : 0 < α)
     (hβ : 0 < β) (ca cz cb dz : ℕ → ℝ)

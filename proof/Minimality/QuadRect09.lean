@@ -7,9 +7,9 @@ public import Minimality.Type29Faces
 @[expose] public section
 
 /-!
-# Theorem 09.Q: `QuadTripleRect` at the quadrilaterals of type 09 is Rupert
+# `QuadTripleRect` at the quadrilaterals of type 09 is Rupert
 
-FEWER-FACES-PROOFS.md §39.5.  Plan:
+Plan:
 
 * Group A: `QuadTripleRect` (+ no three collinear, two quadrilaterals covering `V`) gives a
   *prism shape*: `V = {v, v+A, v+A+l e, v+αA+z1 e, v+B, v+B+l e, v+βB+z2 e}` with `A, B ⊥ e`,
@@ -34,7 +34,7 @@ noncomputable def quadRectStd (a b : ℝ²) (lam α β z1 z2 : ℝ) : Finset ℝ
   exact {liftPt 0 0, liftPt a 0, liftPt a lam, liftPt (α • a) z1,
     liftPt b 0, liftPt b lam, liftPt (β • b) z2}
 
-/-- The limit problem of §39.5 for the near-axis view `ez + ε liftPt dv 0`: the first-order motion
+/-- The limit problem for the near-axis view `ez + ε liftPt dv 0`: the first-order motion
 `(ω, τ)` (screen velocity `vel q z = proj_xy (ω × liftPt q z + τ) = t + ω₂ J q + z a`) satisfies
 the strict inequalities at the five shadow vertices `0, a, a+lam e, b+lam e, b` of the pentagon
 `(0, a, a+lam e, b+lam e, b)` (ccw) in the form of the certificates `cert_flat`, `cert_up`,

@@ -12,7 +12,7 @@ public import Minimality.TripleTie
 /-!
 # Type 17 is Rupert
 
-Theorem H of `FEWER-FACES-PROOFS.md` §7, by the algebraic method of
+Theorem H, by the algebraic method of
 `Type10.lean`: faces `A = 0246`, `B = 2345` (quadrilaterals), `D = 136`,
 `E = 034`; with `s = fB x0 / fB x6 + fD x0 / fD x4`, the view along the line
 of the planes of `D` and `B` (through `x3`) has a triangle shadow if `s < 1`

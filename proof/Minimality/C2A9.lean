@@ -5,7 +5,7 @@ public import Minimality.Cell2Asm
 @[expose] public section
 
 /-!
-# Astra A9 sec. 1: both crown-B residues of Cell 2 are empty (shape identities)
+# Both crown-B residues of Cell 2 are empty (shape identities)
 
 Oblique coordinates at origin `x1`: `x3 = (p,q,r)`, `x4 = (a,b,c)`; `f_i` = facet-`0345` values,
 `A = -f1`, `B = f2 - f1`, `C = f6 - f1`; `k = A + o B`, `o p = q + r - 1`; `P5 = p S` the `236` slack at `x4`.
@@ -152,7 +152,7 @@ theorem cell2_rupert_mod3 (hRes : C2Asm.C2ResK0 ∧ C2Asm.C2ResTieQ1 ∧ C2Asm.C
 
 end Minimality.C2A9
 
-/-! # Astra A9 sec. 2b: the two depth rows of the edge-36 closer (12) at `v = x3 - x6`, pure algebra
+/-! # The two depth rows of the edge-36 closer at `v = x3 - x6`, pure algebra
 
 Gram entries of `e0 = x0 - x1`, `e2 = x2 - x1`, `e6 = x6 - x1`; tie `G00 = G01 + o (G11 - G01)`; `T = z0(H)`,
 `A = G11 - G01`, `P1 = -z6(H) = rho T`, `P2 = delta A`, `Q = (1+o) T A R` (Schur complement, `R = <F,F>`).

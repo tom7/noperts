@@ -6,10 +6,10 @@ public import Minimality.Type29.PerpRim
 public import Minimality.Type29.TieHK
 
 /-!
-# Type 29: Complete closure of the `h = k = 1` tie (`A185` §1 / `HT484a` (b))
+# Type 29: Complete closure of the `h = k = 1` tie
 
 Finishes the single remaining branch `1 < s < a, U.Y = 0, U.X ≠ 0` of `TieHK.tieHK_lex`
-using the two lex views from `A185` §1:
+using two lex views:
 
 1. `j < 0`: `(-Y, -X, Z)` on rim `051463` (6-cycle, `U = {0, 1, 2, 4, 6, 7}`, `Dn = {3, 5, 8}`).
 2. `j = 0`: `(-v, Z - Y, Z)` on rim `1235` (4-cycle, `U = {0, 1, 2, 3}`, `Dn = {4, 5, 6, 7, 8}`).
@@ -46,7 +46,7 @@ private lemma key_not_rev {q q2 q3 u v : ℝ³}
     exact Or.inl h2
   exact not_lt_of_ge hle hlt
 
-/-- **Rim `051463`** (`A185` §1, `j < 0`): outward signs `U = {0,1,2,4,6,7}`, `Dn = {3,5,8}`,
+/-- **Rim `051463`** (`j < 0`): outward signs `U = {0,1,2,4,6,7}`, `Dn = {3,5,8}`,
     and negated depths `z5 < z1`, `z5 < z6`, `z0 < z3 = z6`, `z3 < z6` at `q2`,
     plus either `z1 < z4` or `z6 < z4`. -/
 private theorem rim051463 (N : NF29 x) {q q2 q3 : ℝ³}
@@ -119,7 +119,7 @@ private theorem rim051463 (N : NF29 x) {q q2 q3 : ℝ³}
       | linarith
       | (rcases z4 with h4 | h4 <;> linarith)
 
-/-- **Rim `1235`** (`A185` §1, `j = 0`): outward signs `U = {0,1,2,3}`, `Dn = {4,5,6,7,8}`,
+/-- **Rim `1235`** (`j = 0`): outward signs `U = {0,1,2,3}`, `Dn = {4,5,6,7,8}`,
     and negated depths `z3 < z1 = z2 = z5`, `z5 < z1` at `q2`. -/
 private theorem rim1235 (N : NF29 x) {q q2 q3 : ℝ³}
     (f0 : 0 < ⟪(s0x_fac29 N.facets).N 0, q⟫)
@@ -169,7 +169,7 @@ private theorem rim1235 (N : NF29 x) {q q2 q3 : ℝ³}
     | exact key_not_rev z51 z51' m2
     | linarith
 
-/-- **Missing `1 < s < a, U.Y = 0, U.X ≠ 0` case of `TieHK.tieHK_lex`** (`A185` §1). -/
+/-- **Missing `1 < s < a, U.Y = 0, U.X ≠ 0` case of `TieHK.tieHK_lex`**. -/
 private theorem tieHK_gt_lex (N : NF29 x) (hOB : OB6 x)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (hh1 : h = 1) (hk1 : k = 1) (ht1 : t < 1)

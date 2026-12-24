@@ -59,7 +59,7 @@ def MinimalNopert : Prop :=
 
 /--
 Every 7-vertex nopert is simplicial (all triangular faces).
-(Still open!)
+Proved as `anySevenVertexNopertIsSimplicial` in `Minimality.lean`.
 -/
 def AnySevenVertexNopertIsSimplicial : Prop :=
    ∀ vs : Finset ℝ³,

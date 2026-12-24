@@ -488,7 +488,7 @@ theorem isRupert_facets_vertex_chord (V Q1 Q2 : Finset ℝ³) (v : ℝ³)
       (fun e => hne (by rw [e]))
 
 set_option maxHeartbeats 4000000 in
-/-- **Lemma T′ over a vertex, facet form** (`FEWER-FACES-PROOFS.md`, Lemma T′):
+/-- **Lemma T′ over a vertex, facet form**:
 as `isRupert_of_facets_vertex`, except that one point `yc` off both facets may
 lie on the far side `xa xb` of the shadow triangle (barycentric value `≤ 1`);
 every other such point is strictly inside. -/

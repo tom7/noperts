@@ -8,7 +8,7 @@ public import Minimality.Type29.Edge34B
 
 `v = F3 x F6` (the common direction of the facets 035 and 234) gives the row `⟪v, x3 - x4⟫ ≤ 0` of the rim 1435; `v' = F3 x F7` (035 and 346) gives the row `0 ≤ ⟪-v', x1 - x4⟫`.
 
-* Case B: `w = (k - h) v - v_z (x2 - x0)` is horizontal (`F5 · w = 0`), as in Type29/Edge34.lean (Hydrogen).
+* Case B: `w = (k - h) v - v_z (x2 - x0)` is horizontal (`F5 · w = 0`), as in Type29/Edge34.lean.
 * Case A: `w = h v - v_z (x0 - x5)` is horizontal, with `F7 · w` of the wrong sign.  With `B = x4 - x6`, `C = x5 - x6`, the second row gives `0 ≤ (1 - t) ⟪B, B⟫ + t ⟪B, C⟫`, because `-v'` is a positive combination of
   `x3 - x6` and `B`, and `(s + t - 1) (x1 - x4) = (1 - t) B + t C`.  This bounds the one term of the wrong sign: `caseA_row14`.
 -/

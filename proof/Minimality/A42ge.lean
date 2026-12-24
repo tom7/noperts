@@ -72,7 +72,7 @@ theorem n5_u (F : S0xFac 9 s0x_S24 x) :
 theorem n5_N (F : S0xFac 9 s0x_S24 x) :
     ⟪F.N 5, x 5 - x 0⟫ = (Yf x 5 0 - 1) * F.f 5 (x 0) := n5_F5_eq F
 
-/-- The context of the generalized `p >= d` sweep (Astra A42 sec. 2): facts, `Open38`, `q = 1`,
+/-- The context of the generalized `p >= d` sweep: facts, `Open38`, `q = 1`,
 `t >= 1`, `N.P = 0` (i.e. `b3 = b2`), `d >= 1` (`n5(N) <= 0`), `d <= p` (`n5(u) <= 0`), `(p,d) != (1,1)`. -/
 structure PgCtx (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop where
   hF : H38Facts x F s t
@@ -84,13 +84,13 @@ structure PgCtx (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Pro
   hu5 : ⟪F.N 5, x 3 - x 5⟫ ≤ 0
   hstr : ⟪F.N 5, x 3 - x 5⟫ < 0 ∨ ⟪F.N 5, x 5 - x 0⟫ < 0
 
-/-! ## the three hand items (Astra A42 sec. 2b, 2c) -/
+/-! ## the three remaining items -/
 
-/-- sec. 2c: `B* = y.N = 0` gives `Orth235`. -/
+/-- `B* = y.N = 0` gives `Orth235`. -/
 def PgOrth : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), PgCtx x F s t →
   ⟪x 2 - x 5, x 5 - x 0⟫ = 0 → Orth235 x F
 
-/-- sec. 2b: `B* > 0` gives `y.u < 0`. -/
+/-- `B* > 0` gives `y.u < 0`. -/
 def PgYu : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), PgCtx x F s t →
   0 < ⟪x 2 - x 5, x 5 - x 0⟫ → ⟪x 2 - x 5, x 3 - x 5⟫ < 0
 
@@ -183,12 +183,12 @@ theorem sweep_endpoint_h (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) (hS : S
 
 /-! ## (2) the `p >= d` part of `H38Res4` -/
 
-/-- Astra A42 sec. 1-2 context: `H38Res4` with `d <= p`, `(p,d) != (1,1)` gives `PgCtx`
-(`q = 1`, `t >= 1`, `b3 = b2`, `d >= 1`; (1), (2) of the note).  Proved for `RedC2` above. -/
+/-- The sweep context: `H38Res4` with `d <= p`, `(p,d) != (1,1)` gives `PgCtx`
+(`q = 1`, `t >= 1`, `b3 = b2`, `d >= 1`).  Proved for `RedC2` above. -/
 def PgCtxOf : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), H38Res4 x F s t →
   Yf x 5 0 ≤ Yf x 3 0 → ¬ (Yf x 3 0 = 1 ∧ Yf x 5 0 = 1) → PgCtx x F s t
 
-/-- Astra A42 sec. 2a: the simultaneous coordinate tie `p = d = 1`. -/
+/-- The simultaneous coordinate tie `p = d = 1`. -/
 def Pg2a : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), H38Res4 x F s t →
   Yf x 3 0 = 1 → Yf x 5 0 = 1 → Orth235 x F ∨ Copl2456 x ∨ Perp34_256 x
 

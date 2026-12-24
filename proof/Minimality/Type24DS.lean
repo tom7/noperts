@@ -7,22 +7,21 @@ public import Minimality.RobustCert
 @[expose] public section
 
 /-!
-# Type 24 at every metric: the planar quad rim, Lemma Y and DS side-safety (§20, continued (3))
+# Type 24 at every metric: the planar quad rim, Lemma Y and DS side-safety
 
-`FEWER-FACES-PROOFS.md` §20, continued (3) (subagent cu14, refereed 2026-10-22, scratch
-`referee_cu14/`), at `K`'s own metric (the depth at a view `d` is `⟪·, d⟫`).
+All at `K`'s own metric (the depth at a view `d` is `⟪·, d⟫`).
 
-* **Corollary 20.19 (the planar quad rim)** (`planarRim_coeffs`, `QuadTest.not_fails4_planar`,
+* **The planar quad rim** (`planarRim_coeffs`, `QuadTest.not_fails4_planar`,
   `QuadTest'.isRupert_planar`, `Face16.det3_eq_zero`; for type 24
   `isRupert_type24_planarQuad`): a crossing test whose rim is the planar quad `(0, 4, 3, 5)` (the
   face `0345`) never fails, at any metric and in both octants, off the ties of its rim and its
   horizontal double normals.  The coefficients `x 3 = x 0 + s (x 4 − x 0) + t (x 5 − x 0)` with
   `s, t > 0`, `s + t > 1` are read off the rim (Cramer's rule at the view; the four determinant
   tests of the rim give `t`, `s` and `s + t − 1` times the same positive determinant); then
-  Lemma 17.4's argument (`planarQuad_fails4`) applies.  One affine certificate, no metric
+  the argument of Lemma Q (`planarQuad_fails4`) applies.  One affine certificate, no metric
   hypothesis.
-* **Lemma 20.18 (Lemma Y, the single region)**: cu14's core (`Cu14.P1`, `Cu14.P2`,
-  `Cu14.lemmaY`, moved here verbatim from an earlier standalone file), its general form
+* **Lemma Y (the single region)**: the core (`Cu14.P1`, `Cu14.P2`,
+  `Cu14.lemmaY`), its general form
   (`lemmaY_core`: arbitrary labels `P, Q, R`, a view `σ e_p + τ e_q` with `σ, τ > 0`), and the
   Rupert form (`isRupert_lemmaY`): on the region `R_k = {h_pq > 0, h_pr ≤ 0, h_qr ≤ 0}`, if the
   cap edges `E_P`, `E_Q` have the five-corner rims `(1, Q, s, r_P, R)`, `(1, P, s, r_Q, R)` and
@@ -31,30 +30,30 @@ public import Minimality.RobustCert
   `E_P`, `E_Q` (excluded by their rim data).  The instance that matters, `k = bc`
   (`isRupert_lemmaY_bc`: `θ = 126/046` at the view `e_b + ω4 e_c`, rim `(6, 4, 3, 2)`), and its
   mirror (`isRupert_lemmaY_bc'`: `θ = 126/025` at `ω5 e_b + e_c`, rim `(2, 5, 3, 6)`).
-* **DS side-safety (Theorems 20.16, 20.17)**: a cap edge is DS-good (`DSGood`) if its rim depths
+* **DS side-safety**: a cap edge is DS-good (`DSGood`) if its rim depths
   are unimodal or a parallel pair of its rim (`ParPairAt`, the affine half of `DepthSepAt`) is
   depth-separated (`DepthSepZ`, the depth half); *DS-safe on a quadrant* (`DSSafeQ`) if it is
   DS-good for every column `(g > 0, h_y ∈ Qy, h_w ∈ Qw)` with distinct rim depths (X-only
   depths).  Rupert form `isRupert_capEdge_dsSafe`.  For type 24: `Type24.DSSafeE2`, `_E6`, `_E0`,
-  the regions `R_S` by sign patterns (`RegSign`, `Type24.DSRegion`), Theorem 20.17
-  (`Type24.DSRegionsCovered`, `isRupert_type24_dsRegions`) and Theorem 20.16
+  the regions `R_S` by sign patterns (`RegSign`, `Type24.DSRegion`), the region theorem
+  (`Type24.DSRegionsCovered`, `isRupert_type24_dsRegions`) and the side theorem
   (`Type24.DSSideCovered`, `isRupert_type24_dsSide`; it is the case `DSSideCovered.regions`;
   old side-safety gives it, `SideCovered.ds`).
 * **The acute side by uniform statements** (`Type24.AcuteCovered`, `isRupert_type24_acute`): a
-  planar-quad test (20.19), or every region by a DS-safe cap edge (20.17), `R_bc` possibly by
-  Lemma 20.18 (`Type24.LemmaYbc`, `isRupert_type24_lemmaYbc`).
+  planar-quad test, or every region by a DS-safe cap edge, `R_bc` possibly by
+  Lemma Y (`Type24.LemmaYbc`, `isRupert_type24_lemmaYbc`).
 
-Not formalized: Lemma 20.15 (the DS sink; DS-safety is a hypothesis, as `SideSafe` is), the
-LPs and cell enumerations that decide DS-safety for given classes, Lemma 20.18 on `R_ab`, `R_ac`
-as named instances (the general `isRupert_lemmaY` covers them), Proposition 20.20 and its
+Not formalized: the DS sink lemma ( DS-safety is a hypothesis, as `SideSafe` is), the
+LPs and cell enumerations that decide DS-safety for given classes, Lemma Y on `R_ab`, `R_ac`
+as named instances (the general `isRupert_lemmaY` covers them), the statement and
 per-class certificates, the class counts.
 -/
 
-/-! ### cu14's core (Lemma 20.18 in the coordinates of the `bc` instance) -/
+/-! ### The core of Lemma Y, in the coordinates of the `bc` instance -/
 
 /-
-cu14 (2026-10-22): the two linear arguments of Lemma Y (type 24, the region R_bc = {c_bc > 0, c_ab, c_ac ≤ 0}),
-stated on Gram entries and depth values.  Moved verbatim from an earlier standalone file.
+The two linear arguments of Lemma Y (type 24, the region R_bc = {c_bc > 0, c_ab, c_ac ≤ 0}),
+stated on Gram entries and depth values. 
 
 Notation: X3 = (a3, b3, c3), X4 = (a4, b4, c4), X5 = (a5, b5, c5) (oblique coordinates at the cap 1).  Along the cap
 edge 12 (view e_b) the depth of v is Zb v = a_v hab + b_v gb + c_v hbc; along 16 (view e_c) it is
@@ -77,9 +76,9 @@ namespace Minimality
 open Finset
 open scoped RealInnerProductSpace
 
-/-! ### Corollary 20.19: a rim that is a planar quad never fails -/
+/-! ### A rim that is a planar quad never fails -/
 
-/-! ### Lemma 20.18 (Lemma Y): the single region -/
+/-! ### Lemma Y: the single region -/
 
 section LemmaY
 
@@ -87,7 +86,7 @@ variable {x : Fin 7 → ℝ³} {P Q R : Fin 7} {Xp Xq Xr : Fin 7 → ℝ}
 
 end LemmaY
 
-/-! ### DS side-safety (Theorems 20.16, 20.17) -/
+/-! ### DS side-safety -/
 
 /-- **The parallel-pair geometry of a depth-separated pair** (the first half of `DepthSepAt`):
 for the rim edge `e = [p a, p (a + 1)]`, the corner `p c` is strictly the farthest from the line of
@@ -111,7 +110,7 @@ namespace Type24
 
 end Type24
 
-/-! ### The DS form of Conjecture A by uniform statements (20.17, 20.18, 20.19) -/
+/-! ### The acute side, DS form, by uniform statements -/
 
 namespace Type24
 

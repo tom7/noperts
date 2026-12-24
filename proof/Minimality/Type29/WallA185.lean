@@ -9,7 +9,7 @@ public import Minimality.Type29.ChamberGA
 public import Minimality.Type29.SlabH0
 
 /-!
-# Type 29: N-level walls from Astra `A185` (`HT484b`)
+# Type 29: N-level walls on the main side
 
 Provides the three N-level walls matching the `Consolidate.wallSZS_of` /
 `WallM1K.wallM1K_of` convention for wiring into `WallM1K.StageGOpen29Q57`:
@@ -60,7 +60,7 @@ def Wall14NN (N : NF29 x) : Prop :=
     (N.h2 * N.s - -N.a2) * (1 - N.t) * (-N.a0 - N.h0) * (N.t * (1 + -N.a2 - N.h2) - (N.s - 1) * -N.b2) <
       N.s * (N.t * (-N.a2 - N.h2) - (N.s - 1) * -N.b2) * (-N.b2 * (-N.a0 - N.h0) - N.h0 * N.t * (1 + -N.a2 - N.h2))
 
-/-- Helper: derive the common `A185` §2 sign bundle from `Q57` antecedents. -/
+/-- Helper: derive the common sign bundle from `Q57` antecedents. -/
 private theorem main_bundle (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
     (ht : N.t < 1)
     (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) (hGA : ChamberGA.WallGAN N)

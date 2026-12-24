@@ -7,7 +7,7 @@ public import Minimality.EdgeView
 /-!
 # The triangle-shadow lemma (Lemma T)
 
-Lemma T of `FEWER-FACES-PROOFS.md` §7, in the oblique frame of `EdgeView.lean`:
+Lemma T, in the oblique frame of `EdgeView.lean`:
 the view is `ez`, the limit shadow is the triangle `O, O + A r1, O + B r2`, a
 single vertex (the apex, oblique coordinates `(0, 0)`) lies over `O`, and every
 other vertex lies on the two rays or strictly inside the triangle.  The tilt

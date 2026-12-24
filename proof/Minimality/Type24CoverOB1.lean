@@ -17,7 +17,6 @@ certificate: nonnegative weights with `∑ α C + ∑ μ M (e ·) - ∑ λ Lc` i
 `ob1_frame_cover`: the same at the Gram matrix of a corner frame of `x` (`frameGram`); `inner_frameGram`
 turns every Euclidean depth row `⟪x i - x j, x k - x l⟫` into `⟨frameGram, outerM ..⟩`, and
 `pivLeaf_frame` is the one-row PIV leaf for a pivot triple in frame coordinates.
-Design note: nopert229 notes/OB1-COVER-LEAN.md.
 -/
 
 set_option autoImplicit false

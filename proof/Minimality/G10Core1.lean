@@ -8,10 +8,8 @@ public import Minimality.W6Views
 set_option linter.unusedSimpArgs false
 
 /-!
-# G10Core1: formalization of Carbon A379 (hand) -- facet signs along `w6`, G1 has no (1,3) peaks,
-the u8 -> w6(0) bridge, the grand-miracle `z5(0) > z0(0)`, and the G1 / F7A cell theorem.
-
-Scratch file (module).
+# G10Core1: facet signs along `w6`, G1 has no (1,3) peaks,
+the u8 -> w6(0) bridge, the inequality `z5(0) > z0(0)`, and the G1 / F7A cell theorem.
 -/
 
 namespace Minimality.G10Core1
@@ -49,13 +47,13 @@ theorem yf5_2_pos' (F : S0xFac 9 s0x_S24 x) : 0 < Yf x 5 2 := by
   rw [show Yf x 5 2 = oblX6 x 5 by simp [Yf, hob]]
   exact (Minimality.T24.M4.type24OfFac F).X6_pos (v := 5) (by decide)
 
-/-! ### 1. Facet signs along `w6(u)` (A379 sec. 1) -/
+/-! ### 1. Facet signs along `w6(u)` -/
 
 /-! ### 2. THEOREM-G1-NO-13-PEAKS -/
 
 /-! ### 3. The bridge `u8 -> w6(0)` -/
 
-/-! ### 4. GRAND-MIRACLE-W60 -/
+/-! ### 4. The inequality `z5 > z0` at `w6(0)` -/
 
 /-- `BoxL1`'s `N7` half in shape form: `N7 . V012 <= 0` gives `B <= o3 A`. -/
 theorem box_n7 (F : S0xFac 9 s0x_S24 x) (h : ⟪F.N 7, V012 x⟫ ≤ 0) :

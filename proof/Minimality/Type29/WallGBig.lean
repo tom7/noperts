@@ -8,7 +8,7 @@ public import Minimality.Type29.Consolidate
 /-!
 # Type 29: on the main side, off ties, `k < 1` forces `1 + c - k > 10`
 
-Astra A203 + A204 (the theta tails and the window), from the root walls via
+By the theta tails and the window, from the root walls via
 `TailInputsOf.tailInputs_of` and `ThetaTails.tail_false` (`z = 1/g`).
 -/
 

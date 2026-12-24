@@ -4,12 +4,12 @@ public import Minimality.R16Lex
 /-!
 # A581: fixed lex views at `x2 - x6` (R13, conditional) and `x0 - x6` (R16 tie, `σ6 > 0`)
 
-Referee of Carbon A581 (w727/a581t).  Proved here:
+Proved here:
 * `n3_up_of_r13`: `R13`'s `n3 < 0`, `n4 > 0` + `a ≤ 1` + `ω4 > 0` ⇒ facet `0345` up at `x2 - x6` (metric-free).
 * `lexAny_x26_A` / `lexAny_x26_B`: the two tilts `±(x0 - x1)` at `u = x2 - x6` (rims `0-1-2-3-4`, `0-1-6-3-4`),
   closing when `z0 < z1 < z2 ∧ (z4 < z0 ∨ z4 < z3 < z2)` resp. `z6 < z1 < z0 ∧ (z0 < z4 ∨ z6 < z3 < z4)`.
-  `r13_lexAny_A`: the `h01 > h02` consumer form.  CONDITIONAL on the `z4` comparison: the census
-  (w727/a581t) has exact R13 points where it fails.
+  `r13_lexAny_A`: the `h01 > h02` consumer form.  CONDITIONAL on the `z4` comparison: there are exact
+  R13 points where it fails.
 * `lexAny_x06_sig6`: view `x0 - x6`, tilt `x2 - x1` (rim `0-1-2-3-4`) closes every point with `235` up at `x0 - x6`,
   `h12 < h01`, `r ≤ 1`, `q < 1`, `p + q ≥ 1` and the hole rows (no `R16` / tie bit used).  On the R16 tie residue it
   closes the `σ6 > 0` points only; the two `¬ Res635` points have `σ6 < 0`.

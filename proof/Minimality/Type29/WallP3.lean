@@ -15,7 +15,7 @@ public import Minimality.Type29.WallTau
 public import Minimality.Type29.WallG10
 
 /-!
-# Type 29: piece P3 (the tie `t c = s e` on the main side) by the guard-free replay (Astra A206 section 3)
+# Type 29: piece P3 (the tie `t c = s e` on the main side) by the guard-free replay
 
 The main-side chain (`WallFarS`, `WallK2S`, `WallSZS`, `PerpV`, `CoreRows`, `BranchK1`, `WallAK`, `WallA28`,
 `WallTau`, `WallQuadRow`, `TailInputs`, `G10`, `GBig`, `K1Wrap`) replayed with the guard `t c ≠ s e` deleted:

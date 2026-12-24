@@ -9,7 +9,6 @@ Letters as in `Type29.FarRegion`; `V = g X + e Y`, `D = (k - 1) P - V`.  Suppose
 * The view orthogonal to `Y` (if `0 < ⟪X, Y⟫`), or `-X` (if not), then bounds `⟪Y, Y⟫` from above through the far pentagon, `⟪V, V⟫ ≤ k ⟪V, P⟫` for `1 ≤ k` (`Far.row_R`; `Far.row_D` for `k < 1`).
 * The corner `⟪B, C⟫ ≤ 0` with `0 ≤ ⟪D, Q⟫` and `⟪Y, T⟫ ≤ 0` bounds `⟪Y, Y⟫` from below (`bc_low`).
 For `1 ≤ k` the two bounds contradict each other under two short inequalities (`MoveGe`).
-The moving view beyond `x5 - x6` is an idea of Astra (A175, section 2).
 -/
 
 @[expose] public section

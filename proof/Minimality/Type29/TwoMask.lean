@@ -3,7 +3,7 @@ module
 public import Minimality.SilS0XA
 
 /-!
-# Type29.TwoMask: abstract algebraic core of Astra A163 sec. 1f (two-mask Stage G)
+# Type29.TwoMask: abstract algebraic core of the two-mask Stage G
 -/
 
 @[expose] public section
@@ -41,7 +41,7 @@ theorem robUni4_iff (a0 a1 a2 a3 : ℝ) :
     · exact h1 ⟨e4, e3, e2, e1⟩
     · exact h2 ⟨e4, e3, e2, e1⟩
 
-/-- **Core lemma (Astra A163 sec. 1f)**: the 4-cycle `[⟪O,V⟫, 0, ⟪X,V⟫, ⟪L,V⟫]` is `RobUni`
+/-- **Core lemma**: the 4-cycle `[⟪O,V⟫, 0, ⟪X,V⟫, ⟪L,V⟫]` is `RobUni`
 whenever `⟪X,V⟫ > 0`. -/
 theorem core_robUni {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (X O L U B4 V : E) (r R b A0 A1 A2 : ℝ)

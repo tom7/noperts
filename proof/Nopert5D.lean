@@ -16,8 +16,6 @@ The suspected counterexample: two equilateral triangles of circumradius 1 in
 orthogonal planes, a distance `h < 1/2` apart along the fifth axis. Floating
 point sampling (not a proof) found no view with an inward motion. Whether this
 simplex has a passage with a large rotation is open.
-
-See `nopert229/simplex-dims/`.
 -/
 
 @[expose] public section

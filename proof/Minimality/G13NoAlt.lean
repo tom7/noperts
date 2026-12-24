@@ -8,7 +8,7 @@ public import Minimality.G13TieC
 set_option linter.unusedSimpArgs false
 
 /-!
-# G13NoAlt: A371 sec. 1, weak NoAlt at view A on `b1` (except the sliver `r < c ∧ 0 ≤ zA0 ∧ q ≤ 1`)
+# G13NoAlt: weak NoAlt at view A on `b1` (except the sliver `r < c ∧ 0 ≤ zA0 ∧ q ≤ 1`)
 -/
 
 namespace Minimality.G13NoAlt
@@ -28,7 +28,7 @@ variable {x : Fin 7 → ℝ³}
 
 /-! ### Pure real lemmas -/
 
-/-- `[ID-CE-GT-BF]`: `c e > b f` from the facet-046 side of `x5` and the facet-025 side of `x4`. -/
+/-- `c e > b f` from the facet-046 side of `x5` and the facet-025 side of `x4`. -/
 theorem ce_gt_bf_pure {a b c d e f o4 o5 : ℝ} (hb : 0 < b) (hc : 0 < c) (hf : 0 < f) (ho4 : 0 < o4)
     (e4 : a + c - o4 * b = 1) (e5 : d + e - o5 * f = 1)
     (l046_5 : d + f - o4 * e < 1) (l025_4 : a + b - o5 * c < 1) : b * f < c * e := by
@@ -96,7 +96,7 @@ private theorem idH {a b c d e f p q r s t : ℝ}
     c * (p + q - 1) - r * (a + b - 1) = t * (c * (d + e - 1) - f * (a + b - 1)) := by
   subst hp hq hr; ring
 
-/-- **A371 sec. 1, pure:** the three view-A inequalities `W3 ≤ W2`, `W3 ≤ W4`, `W0 ≤ W4` are
+/-- **Weak NoAlt, pure:** the three view-A inequalities `W3 ≤ W2`, `W3 ≤ W4`, `W0 ≤ W4` are
 impossible (`Wi = zA_i - zA_1`), except possibly on the sliver `r < c ∧ 0 ≤ W0 ∧ q ≤ 1`. -/
 private theorem weakNoAlt_pure {a b c d e f p q r s t o4 o5 W0 W2 W6 : ℝ}
     (hs : 0 < s) (ht : 0 < t) (hb : 0 < b) (hc0 : 0 < c) (hf : 0 < f) (ho4 : 0 < o4)
@@ -228,7 +228,7 @@ private theorem aq_gt_pb {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (hch : Chamber24 x
   exact aq_gt_pb_pure (A := F.f 8 (x 0) - F.f 8 (x 1)) (B := F.f 8 (x 2) - F.f 8 (x 1))
     (k := -F.f 8 (x 1)) (by linarith) (by linarith) (by linarith) (by linarith) h7
 
-/-- **A371 sec. 1, frame form.**  On `b1` with `c > 1`, weak NoAlt at view A holds except on the sliver
+/-- **Weak NoAlt, frame form.**  On `b1` with `c > 1`, weak NoAlt at view A holds except on the sliver
 `r < c ∧ 0 ≤ ⟪x0 - x1, uA⟫ ∧ q ≤ 1`. -/
 theorem weakNoAlt_of_b1 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hb : G13b1 x F) (hc : 1 < Yf x 4 2)

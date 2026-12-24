@@ -11,9 +11,8 @@ set_option autoImplicit false
 set_option maxHeartbeats 1000000
 
 /-!
-# S369: not `FacetCellF` as explicit inequalities (type 24)
+# Not `FacetCellF` as explicit inequalities (type 24)
 
-Module header (converted on landing, 12-11).
 `V3`: plain triples.  `exists_w`: division-free three-normal lemma.  `nc_X`: one lemma per triangle facet.
 Bridge: `S0xFac` -> frame data (`oblX0, oblX2, oblX6`).
 -/
@@ -637,7 +636,7 @@ def L2 (C : Cfg) : ℝ := (C.q - 1) * (C.d - 1) - C.p * C.e
 def L1p (C : Cfg) : ℝ := C.p * C.b - C.q * (C.a - 1)
 def L2p (C : Cfg) : ℝ := (C.r - 1) * (C.a - 1) - C.p * C.c
 
-/-- the positivity facts on a type 24 frame shape (all are fields of `Facts`, see the report). -/
+/-- the positivity facts on a type 24 frame shape (all are fields of `Facts`). -/
 structure Pos (C : Cfg) : Prop where
   hs : 0 < C.s
   ht : 0 < C.t
@@ -1147,7 +1146,7 @@ example : Pos (⟨9/4, 1, 9/4, 7/4, 2, 3/2, 7/4, 3/2⟩ : Cfg) := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
     norm_num [gG6, gF4, gH6, gD4, Cfg.p]
 
-/-! ### Quad facet `G = {0,3,4,5}`: Carbon A277 collapses and `QuadCond` -/
+/-! ### Quad facet `G = {0,3,4,5}`: determinant collapses and `QuadCond` -/
 
 private theorem no_w4 (F : S0xFac 9 s0x_S24 x) {k n1 n2 n3 n4 : Fin 9} (hnb : nb k = {n1, n2, n3, n4})
     (h : ¬ FacetCellF F) :
@@ -1161,7 +1160,7 @@ private theorem no_w4 (F : S0xFac 9 s0x_S24 x) {k n1 n2 n3 n4 : Fin 9} (hnb : nb
   simp only [Finset.mem_insert, Finset.mem_singleton] at hs
   rcases hs with rfl | rfl | rfl | rfl <;> assumption
 
-/-- Explicit Motzkin disjunction for quad facet `G` with neighbor determinants collapsed via Carbon A277. -/
+/-- Explicit Motzkin disjunction for quad facet `G` with neighbor determinants collapsed. -/
 def QuadCond (C : Cfg) : Prop :=
   QuadMotzkin (NfG C) (NfE C) (NfI C) (NfH C) (NfF C)
 

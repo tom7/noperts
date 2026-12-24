@@ -6,11 +6,11 @@ public import Minimality.SilS0XA
 @[expose] public section
 
 /-!
-# The turn-cone lemma (Astra A165 secs. 1b-1c), type-agnostic
+# The turn-cone lemma, type-agnostic
 
 Setting (the `RimCell` conventions of `Minimality/RimCellConv.lean`): a rim is `y : ZMod k → Fin 3 → ℝ`,
 `omega u x z = det (x, z, u)`, and `convSet y = {u | ∀ i, 0 < omega u (y (i+1) - y i) (y (i+2) - y i)}` is
-Astra's open turn cone `P_R` (`omega u (e_i) (e_i + e_{i+1}) = τ_{i+1}(u)`).  A depth covector is any
+the open turn cone `P_R` (`omega u (e_i) (e_i + e_{i+1}) = τ_{i+1}(u)`).  A depth covector is any
 `η : Fin 3 → ℝ`, the depths are `η ⬝ᵥ y i` (with a metric `G`, `η = G v`).
 
 * `ConvAlong y u`: every cyclically ordered triple of the rim turns strictly left along `u` (the projected rim is a
@@ -179,7 +179,7 @@ theorem robUni_of_mem_convSet {k : ℕ} [NeZero k] (hk : 3 ≤ k) (y : ZMod k �
 
 /-! ## Lemma C -/
 
-/-- **Lemma C (A165 (2)).**  Base view `p`, `v` weakly in `P_R` with `0 < η ⬝ᵥ v`, and `RobUni` failing on the
+/-- **Lemma C.**  Base view `p`, `v` weakly in `P_R` with `0 < η ⬝ᵥ v`, and `RobUni` failing on the
 depths `η ⬝ᵥ y i`: then `η` is nonnegative on the weak turn cone. -/
 theorem turnCone_nonneg {k : ℕ} [NeZero k] (hk : 3 ≤ k) (y : ZMod k → Fin 3 → ℝ)
     {p v w η : Fin 3 → ℝ} (hp : ConvAlong y p) (hv : WeakTurn y v) (hηv : 0 < η ⬝ᵥ v)
@@ -231,7 +231,7 @@ private theorem eventually_pos_sub (A B : ℝ) (hA : 0 < A) : ∀ᶠ δ in 𝓝[
   have h0 : (0 : ℝ) < (fun δ : ℝ => A - δ * B) 0 := by simpa using hA
   exact nhdsWithin_le_nhds ((hc.tendsto 0).eventually (lt_mem_nhds h0))
 
-/-- **Lemma C, strict form (A165 (3)).**  A strict alternating quartet gives `0 < η ⬝ᵥ w` for every nonzero `w`
+/-- **Lemma C, strict form.**  A strict alternating quartet gives `0 < η ⬝ᵥ w` for every nonzero `w`
 weakly in `P_R`. -/
 theorem turnCone_pos {k : ℕ} [NeZero k] (hk : 3 ≤ k) (y : ZMod k → Fin 3 → ℝ)
     {p v w η : Fin 3 → ℝ} (hp : ConvAlong y p) (hv : WeakTurn y v) (hηv : 0 < η ⬝ᵥ v)

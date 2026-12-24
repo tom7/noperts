@@ -6,9 +6,9 @@ public import Minimality.Type16
 @[expose] public section
 
 /-!
-# Type 24 outside `C̄` (§15)
+# Type 24 outside `C̄`
 
-`FEWER-FACES-PROOFS.md` §15.  Type 24 has the faces `012, 016, 126` (the cap `1`, of degree
+Type 24 has the faces `012, 016, 126` (the cap `1`, of degree
 3, with neighbours `0, 2, 6`), the side faces `236, 046, 025`, the quadrilateral `0345`, and
 `235, 346`.  The proofs here use only the three cap faces and the three side faces
 (`Type24`).
@@ -17,8 +17,8 @@ public import Minimality.Type16
 X0 (x 0 − x 1) + X2 (x 2 − x 1) + X6 (x 6 − x 1)` (`Type24.rep`; the frame determinant
 `det24` is nonzero, `Type24.det_ne`).  The cap faces make `X0, X2, X6 > 0` at `3, 4, 5`.
 The side face `G_xc` through the axis vertices `x, c`, with apex `g` and third axis vertex
-`y`, is the plane `X_x + X_c − ω_xc X_y = 1`, `ω_xc = (X_x(g) + X_c(g) − 1) / X_y(g)`, as in
-§15.0: `omega3` (`236`), `omega4` (`046`), `omega5` (`025`); every point satisfies
+`y`, is the plane `X_x + X_c − ω_xc X_y = 1`, `ω_xc = (X_x(g) + X_c(g) − 1) / X_y(g)`, as
+follows: `omega3` (`236`), `omega4` (`046`), `omega5` (`025`); every point satisfies
 `X_x + X_c − ω_xc X_y ≤ 1`, strictly off the face (`Type24.side236` and relatives: the face
 functional is `f(x 1) (1 − (X_x + X_c − ω X_y))`).  `Δ = ω3 ω4 ω5 − ω3 − ω4 − ω5 − 2`
 (`Delta24`); so all `ω > 0` with `Δ ≥ 0` force every product above 1
@@ -30,13 +30,12 @@ functional is `f(x 1) (1 − (X_x + X_c − ω X_y))`).  `Δ = ω3 ω4 ω5 − �
   as silhouette with every other vertex strictly inside (`isRupert_obliqueView_frame`: any view
   coefficients with positive sum and the three inside conditions).  Metric-free: no depth
   condition, no horizontal double normal.
-* The window triangle (Theorem 15.4) and Corollary 15.8 are now one generic frame lemma,
+* The window triangle is covered by one generic frame lemma,
   `Minimality.isRupert_outsideCbar_frame` with the type-24 corollary
-  `isRupert_type24_outside_Cbar''` (Type24OutsideCbar.lean); the window frame, `exists_window_t`,
-  `window6 / 2 / 0`, `isRupert_type24_corner` and `isRupert_type24_outside_Cbar'` were deleted (pass 2, 11-24).
+  `isRupert_type24_outside_Cbar''` (Type24OutsideCbar.lean).
   `sideView` and the views `view0 / view2 / view6` are still used by Type24Corner.
 
-Not formalized here: Lemma 15.2 at ties, §§15.4–15.5 (crossing certificates near the corner,
+Not formalized here: the ties, and the crossing certificates near the corner (
 region `C̄`; the `C̄` region itself is the hole of `Minimality.T24.Hole24`).
 -/
 
@@ -83,7 +82,7 @@ theorem vol3_mul_inner (N1 N2 N3 e1 e2 e3 : ℝ³) :
   simp only [vol3, PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial]
   ring
 
-/-! ### The side crossings in a frame (Lemma 15.5, Theorem 15.7) -/
+/-! ### The side crossings in a frame -/
 
 /-! ### Type 24 -/
 
@@ -97,7 +96,7 @@ private theorem Face16.mem_iff {x : Fin 7 → ℝ³} {S : Finset (Fin 7)} (F : F
   · intro hj; by_contra hi
     have := F.neg i hi; rw [h, F.zero j hj] at this; exact lt_irrefl _ this
 
-/-- **Type 24**, the faces used in §15: the cap faces `012`, `016`, `126` at the vertex `1`
+/-- **Type 24**, the faces used here: the cap faces `012`, `016`, `126` at the vertex `1`
 and the side faces `236`, `046`, `025` (the quadrilateral `0345` and the faces `235`, `346`
 are not needed), each given by an affine function vanishing on it and negative at the
 other points. -/
@@ -359,7 +358,7 @@ theorem fin7_cases (i : Fin 7) :
     i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 ∨ i = 5 ∨ i = 6 := by
   fin_cases i <;> simp
 
-/-! ### Theorem 15.7, case B: the three side crossings -/
+/-! ### Case B: the three side crossings -/
 
 /-- Generic oblique-view frame lemma (the window frame's `key`, factored for any view coefficients
 `da, db, dc` with `0 < da + db + dc`). -/

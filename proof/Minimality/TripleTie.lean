@@ -7,17 +7,17 @@ public import Minimality.BadViews
 @[expose] public section
 
 /-!
-# The triple tie at a vertex view (`FEWER-FACES-PROOFS.md` §24, Theorem 24.5)
+# The triple tie at a vertex view
 
 At the view along the line of two face planes `F1`, `F2` meeting in the single
 vertex `v`, the shadow is the triangle `(p, a, b)` and the far vertices `xa`,
-`xb` may tie with each other and with `v` (the triple tie). Theorem 24.5 decides
+`xb` may tie with each other and with `v` (the triple tie). The theorems here decide
 first-order passages there through sector tilts, breaking the ties
 lexicographically by the tilt:
 
 - if a face is one-sided (its other vertices all strictly on one side of the
   tied depth), a sector tilt hides that face and some tilt is unimodal (cases
-  (a) and (b) of 24.5, any angle of the shadow triangle);
+  (a) and (b), any angle of the shadow triangle);
 - if the shadow triangle has an obtuse angle at a far vertex, the mixed sector
   is unimodal near the corresponding end ray (case (c)).
 
@@ -241,7 +241,7 @@ def OneSidedF (Q : ℝ → ℝ → Prop) (z0 A : ℝ) : Prop :=
   ∃ σ : ℝ, (σ = 1 ∨ σ = -1) ∧
     ∀ a z, Q a z → ¬ (a = 0 ∧ z = z0) → ¬ (a = A ∧ z = z0) → σ * z < σ * z0
 
-/-- **The settled triple tie** (Theorem 24.5): the far ends `(A, zA)`, `(B, zB)` tie
+/-- **The settled triple tie**: the far ends `(A, zA)`, `(B, zB)` tie
 with the apex depth `z0`, and a face is one-sided (cases (a), (b)) or the shadow
 triangle `(O, O + A r1, O + B r2)` is obtuse at a far corner (case (c)). -/
 def TripleF (Q1 Q2 : ℝ → ℝ → Prop) (z0 : ℝ) (r1 r2 : ℝ²) (A zA B zB : ℝ) : Prop :=
@@ -282,7 +282,7 @@ theorem normSq_pos_of_cross2 {r1 r2 : ℝ²} (h : 0 < cross2 r1 r2) :
     simp [cross2, a0, a1] at h
 
 set_option maxHeartbeats 4000000 in
-/-- **Theorem 24.5 in the frame** (`FEWER-FACES-PROOFS.md` §24): the setting of
+/-- **The settled triple tie in the frame**: the setting of
 `isRupert_vertex_frame_tie` at the triple tie (both far ends at the apex depth),
 with a one-sided face or a far corner of the shadow triangle obtuse
 (`TripleF`): `V` is Rupert. A one-sided face is hidden by a sector tilt and the
@@ -471,7 +471,7 @@ theorem isRupert_vertex_frame_triple (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
 
 /-- **Lemma T at a vertex from chains, the triple tie allowed.** As
 `isRupert_vertex_frame_tieR`, with a fourth way out at the far ends: the settled
-triple tie (`TripleF`, Theorem 24.5). The robust way out (the far ends tied, the
+triple tie (`TripleF`). The robust way out (the far ends tied, the
 apex off their depth) is asked only under a flag `Rb`, which supplies the solid
 `V`. -/
 theorem isRupert_vertex_frame_tieW {Rb : Prop} (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
@@ -520,10 +520,10 @@ every other point strictly on one side of the height of `v`. -/
 def OneSided (Q : Finset ℝ³) (v p : ℝ³) (h : ℝ³ → ℝ) : Prop :=
   ∃ σ : ℝ, (σ = 1 ∨ σ = -1) ∧ ∀ x ∈ Q, x ≠ v → x ≠ p → σ * h x < σ * h v
 
-/-- **The tie condition with the triple tie settled** (Theorem 24.5): `TieHR`, or the
+/-- **The tie condition with the triple tie settled**: `TieHR`, or the
 far ends and the shared vertex at one height with a one-sided face or an obtuse
 angle of the triangle `(v, p, q)` at `p` or at `q`. Fails only at the triple tie
-with both faces two-sided and both far angles at most right (case (c) of 24.5 with
+with both faces two-sided and both far angles at most right (case (c) with
 acute or right far angles). -/
 def TieHT (Q1 Q2 : Finset ℝ³) (v p q : ℝ³) (h : ℝ³ → ℝ) : Prop :=
   TieHR Q1 Q2 v p q h ∨ (h p = h q ∧ h v = h p ∧
@@ -819,7 +819,7 @@ private theorem isRupert_vertex_coords_tieW {Rb : Prop} (O r1 r2 : ℝ²) (hρ :
     · right; right; left
       simp only at hpq2 hvp
       exact ⟨hRb, by rw [← e2, ← f2]; exact hpq2, by rw [← e2]; exact hvp⟩
-    · -- the triple tie (Theorem 24.5)
+    · -- the triple tie
       right; right; right
       simp only at hpq2 hvp
       have hap : 0 < a p := by rw [e1]; exact C1.far_pos
@@ -845,8 +845,8 @@ private theorem isRupert_vertex_coords_tieW {Rb : Prop} (O r1 r2 : ℝ²) (hρ :
 
 /-- General position at the line of the planes of two facets with the far
 condition `TieHW Rb` (the lifting form), **segments parallel to the line allowed between two
-middles of one face, or two hidden vertices** (`MidPair`; FEWER-FACES-PROOFS.md Proposition
-23.19 (2), (3): such a pair changes no corner and no chain extreme).  The earlier form, with no parallel segment at all, is
+middles of one face, or two hidden vertices** (`MidPair`: such a pair changes no corner and
+no chain extreme).  The form with no parallel segment at all is
 `TriGenTieWN`. -/
 def TriGenTieW (Rb : Prop) (V Q1 Q2 : Finset ℝ³) (v : ℝ³) : Prop :=
   ∀ f1 f2 : ℝ³ →ᵃ[ℝ] ℝ, (∀ p ∈ Q1, f1 p = 0) → (∀ p ∈ V, p ∉ Q1 → f1 p < 0) →
@@ -859,13 +859,12 @@ def TriGenTieW (Rb : Prop) (V Q1 Q2 : Finset ℝ³) (v : ℝ³) : Prop :=
         TieHW Rb Q1 Q2 v p q (fun x => ⟪x, e⟫)
 
 /-- **General position for Lemma T at the line of the planes of two facets, the
-triple tie settled** (Theorem 24.5): as `TriGenTieR`, with `TieHT` at the far
+triple tie settled**: as `TriGenTieR`, with `TieHT` at the far
 ends (and, as there, segments parallel to the line allowed between two middles of one face or
-two hidden vertices: Proposition 23.19 (2), (3), and for the triple tie Theorem 24.5, where such
-a pair changes nothing). What it excludes beyond a parallel segment of that kind: the far ends and the shared
-vertex at one depth along the line, both faces two-sided there, and the shadow
-triangle neither obtuse at `p` nor at `q` (case (c) of 24.5 with both far
-angles acute or right). -/
+two hidden vertices, where such a pair changes nothing, also at the triple tie). What it excludes beyond a
+parallel segment of that kind: the far ends and the shared vertex at one depth along the line, both faces
+two-sided there, and the shadow triangle neither obtuse at `p` nor at `q` (case (c) with both far angles acute
+or right). -/
 def TriGenTieT (V Q1 Q2 : Finset ℝ³) (v : ℝ³) : Prop :=
   ∀ f1 f2 : ℝ³ →ᵃ[ℝ] ℝ, (∀ p ∈ Q1, f1 p = 0) → (∀ p ∈ V, p ∉ Q1 → f1 p < 0) →
     (∀ p ∈ Q2, f2 p = 0) → (∀ p ∈ V, p ∉ Q2 → f2 p < 0) →
@@ -1109,7 +1108,7 @@ private theorem isRupert_facets_vertex_tieW {Rb : Prop} (V Q1 Q2 : Finset ℝ³)
     exact h y hy (fun h => hy1 ((memg Q1 y).mpr h)) (fun h => hy2 ((memg Q2 y).mpr h))
 
 set_option maxHeartbeats 4000000 in
-/-- **Lemma T over a vertex at the tie, facet form** (`FEWER-FACES-PROOFS.md` §7): two facets
+/-- **Lemma T over a vertex at the tie, facet form**: two facets
 `Q1`, `Q2` of `V` (no three points collinear) meeting in the single vertex `v`,
 with `TriGenFar` at the line of their planes, and every point off both facets
 inside the shadow triangle of `v`, `xa ∈ Q1`, `xb ∈ Q2` (stated with any facet
@@ -1177,7 +1176,7 @@ private theorem isRupert_of_facets_vertex_tieW {Rb : Prop} (V : Finset ℝ³) (h
 
 set_option maxHeartbeats 4000000 in
 /-- **Lemma T over a vertex, the triple tie settled, facet form**: as
-`isRupert_of_facets_vertex_tieR`, with `TriGenTieT` (Theorem 24.5 at the triple tie). -/
+`isRupert_of_facets_vertex_tieR`, with `TriGenTieT` (which settles the triple tie). -/
 theorem isRupert_of_facets_vertex_tieT (V : Finset ℝ³) (hgen : NoThreeCollinear V)
     (Q1 Q2 : Finset ℝ³) (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (h1f : IsFacet V Q1) (h2f : IsFacet V Q2)
     (v : ℝ³) (hint : Q1 ∩ Q2 = {v}) (hne1 : ∃ p ∈ Q1, p ≠ v) (hne2 : ∃ p ∈ Q2, p ≠ v)
@@ -1277,7 +1276,7 @@ theorem oneSided_tri {V Q : Finset ℝ³} (hgen : NoThreeCollinear V) (hQV : Q �
 /-- General position for Lemma T when one face is a triangle: only the segments parallel to the
 line of the two planes matter (a triangle face settles every tie of the far ends, the triple tie
 included: `TriGenPar.tieS`), and **such a segment is allowed between two middles of one face, or
-two hidden vertices** (`MidPair`; FEWER-FACES-PROOFS.md Proposition 23.19 (2), (3): such a pair
+two hidden vertices** (`MidPair`: such a pair
 changes no corner and no chain extreme).  A parallel segment with an endpoint at a far end, or
 joining a face vertex to a hidden one, is still excluded.  The earlier form, with no parallel
 segment at all, is `TriGenParN`. -/
@@ -1290,9 +1289,9 @@ def TriGenPar (V Q1 Q2 : Finset ℝ³) (v : ℝ³) : Prop :=
 
 set_option maxHeartbeats 4000000 in
 /-- **A triangle face settles every tie at the far ends** (Lemma T at the tie, and
-Theorem 24.5 (a), (b) at the triple tie): with no three points collinear, `TriGenPar`
+cases (a), (b) of the triple tie): with no three points collinear, `TriGenPar`
 gives the far condition `TieHW False` (no robust way out needed, so no solid), and the parallel
-clause of `TriGenTieW` as it stands (middle and hidden pairs, Proposition 23.19 (2), (3)). -/
+clause of `TriGenTieW` as it stands (middle and hidden pairs). -/
 theorem TriGenPar.tieS {V Q1 Q2 : Finset ℝ³} {v : ℝ³} (hgen : NoThreeCollinear V)
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hint : Q1 ∩ Q2 = {v}) (hcard : Q1.card = 3 ∨ Q2.card = 3)
     (h : TriGenPar V Q1 Q2 v) : TriGenTieW False V Q1 Q2 v := by

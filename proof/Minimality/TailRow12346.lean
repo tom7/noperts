@@ -5,10 +5,9 @@ public import Minimality.TailRowsE
 @[expose] public section
 
 /-!
-# Tail Rim `(1, 2, 3, 4, 6)` Conv-Pair Fact (`TailRow12346.lean`, HT163)
+# Tail Rim `(1, 2, 3, 4, 6)` Conv-Pair Fact (`TailRow12346.lean`)
 
-Formalizes Carbon A223 Fact (a) (`carbon_A223a.txt`):
-on the 5-cycle `y = ![Y 1, Y 2, Y 3, Y 4, Y 6]` with ray `ρ = Y 0 - Y 6` (`![1, 0, -1]`)
+The fact: on the 5-cycle `y = ![Y 1, Y 2, Y 3, Y 4, Y 6]` with ray `ρ = Y 0 - Y 6` (`![1, 0, -1]`)
 and `σ = ![0, a - p - (a * q - b * p), c * p - a * r]`:
 - Under `Facts Y s t`, tail `g < 0`, `CbarIn` piece `0 < a + c - 1`, and strict `(C1)`
   `0 < (Matrix.of ![Y 3 - Y 2, Y 5 - Y 2, Y 0 - Y 6]).det` (`d0 - (-c6) - s * a6 > 0`),
@@ -70,7 +69,7 @@ private theorem rho_mem_closure_cellSet {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ
   have hmg : 0 < -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det := neg_pos.mpr hg
   have hmb2 : 0 < -(Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 2 - Y 0]).det := neg_pos.mpr H.b2
   have hmc6 : 0 < -(Matrix.of ![Y 2 - Y 0, Y 5 - Y 0, Y 6 - Y 0]).det := neg_pos.mpr H.c6
-  -- Verify `E23v5 = d0 - (-c6) - s * a6` identity from Carbon A223a:
+  -- Verify `E23v5 = d0 - (-c6) - s * a6` identity:
   have hE23v5_id : (Matrix.of ![Y 3 - Y 2, Y 5 - Y 2, Y 0 - Y 6]).det =
       (Matrix.of ![Y 3 - Y 2, Y 6 - Y 2, Y 0 - Y 2]).det -
         (-(Matrix.of ![Y 2 - Y 0, Y 5 - Y 0, Y 6 - Y 0]).det) -
@@ -340,7 +339,7 @@ private theorem sigma_mem_closure_convSet {Y : Fin 7 → Fin 3 → ℝ} {s t : �
         Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, H.hY1, H.hY2, H.hY6]; ring
     rw [h]
 
-/-- **HT163 (`t12346_of_not_rupert`)**:
+/-- **`t12346_of_not_rupert`**:
 on the tail rim cycle `(Y 1, Y 2, Y 3, Y 4, Y 6)`, under `Facts Y s t`, tail `g < 0`,
 `CbarIn` piece `0 < a + c - 1`, strict `(C1)` (`E23v5 > 0`), and cutting literals
 `(S1) p ≤ a`, `(S2) c * p ≤ a * r`, `(S3) 0 ≤ a * (q - 1) + p * (1 - b)`,

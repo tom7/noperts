@@ -17,8 +17,8 @@ still strictly inside the tilted shadow when it is on the chain's side
 (`s * (z - cz m) < 0`) and the tilt `(-s α, s β)` of
 `isRupert_triShadow2_tilt` leans toward the second face (`ca m * β < cb n * α`);
 likewise at the second face's far end with the opposite ratio. Both at once
-is Corollary T1's rectangle exception (FEWER-FACES-PROOFS.md §7); it is handled by the other
-sector of the tilt (`ParallelFarMid.lean`). See FEWER-FACES.md §11, step (ii).
+is Corollary T1's rectangle exception; it is handled by the other
+sector of the tilt (`ParallelFarMid.lean`).
 -/
 
 namespace Minimality

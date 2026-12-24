@@ -5,10 +5,10 @@ public import Minimality.SlideDS
 @[expose] public section
 
 /-!
-# Slides with the persistent double normal only (`FEWER-FACES-PROOFS.md` §22.3, §22.6 (a))
+# Slides with the persistent double normal only
 
 `isRupert_of_slideG` (Lemma C) excludes every *bad direction* normal to the plane of the face
-circle, with feet on the two edges (`NoBadNormalR`).  Lemma 22.3 needs less: along the circle a
+circle, with feet on the two edges (`NoBadNormalR`).  The slide argument needs less: along the circle a
 horizontal double normal of the slid rim along a direction `l` normal to the circle's plane is
 a double normal of the rim *in space*: a point `Y'` of one edge and `Y` of another with
 `Y' − Y ∥ l`, `Y'` maximal and `Y` minimal for `⟪Y' − Y, ·⟫` over the rim.  That condition does
@@ -16,7 +16,7 @@ not depend on the view on the circle (the screen inner product of a horizontal v
 inner product in space), so it holds along the whole circle or nowhere.  This file states the
 slide with exactly that exclusion (`NoPersistHDN`).
 
-* `exists_pairDir_of_hdnE`: Lemma 7.4 by edges with extremal feet.
+* `exists_pairDir_of_hdnE`: `exists_pairDir_of_hdn'` by edges with extremal feet.
 * `NoPersistHDN x u₀ e`: no double normal of the cycle in space perpendicular to `u₀` and `e`.
 * `isRupert_of_slideP`: the slide along `u₀ + t e` (`t → 0⁺`) from the tests at `u₀`
   (`SlideTest`, a vertex may poke out), distinct depths at `u₀`, a strictly unimodal rim or a
@@ -28,7 +28,7 @@ namespace Minimality
 open scoped RealInnerProductSpace Topology
 open Finset Filter
 
-/-- **Lemma 7.4 by edges, with extremal feet.**  As `exists_pairDir_of_hdn'`; moreover the
+/-- **Pair direction by edges, with extremal feet.**  As `exists_pairDir_of_hdn'`; moreover the
 feet `Y ∈ [x i, x (i+1)]`, `Y' ∈ [x j, x (j+1)]` with `Y' − Y = r l` (`r ≠ 0`) are extremal:
 `Y'` maximizes and `Y` minimizes `⟪Y' − Y, ·⟫` over the vertices of the cycle. -/
 theorem exists_pairDir_of_hdnE {k : ℕ} [NeZero k] (R : Matrix (Fin 3) (Fin 3) ℝ) (hR : R ∈ SO3)
@@ -151,7 +151,7 @@ def NoPersistHDN {k : ℕ} (x : ZMod k → ℝ³) (u₀ e : ℝ³) : Prop :=
     Y' ≠ Y → ⟪Y' - Y, u₀⟫ = 0 → ⟪Y' - Y, e⟫ = 0 →
       ¬ ∀ m, ⟪Y' - Y, x m - Y'⟫ ≤ 0 ∧ ⟪Y - Y', x m - Y⟫ ≤ 0
 
-/-- **The slide with the persistent double normal only** (Lemmas 22.3, 22.4, 22.6 (a)).
+/-- **The slide with the persistent double normal only.**
 Variant `isRupert_of_slideP_uos'` with injectivity required only in the unimodal branch;
 the depth-separated branch (`DepthSepAt`) does not require injective rim depths at `u₀`. -/
 theorem isRupert_of_slideP_uos' (V M : Finset ℝ³) (u₀ e : ℝ³) (hu₀ : u₀ ≠ 0) {k : ℕ} [NeZero k]
@@ -295,7 +295,7 @@ theorem isRupert_of_slideP_uos' (V M : Finset ℝ³) (u₀ e : ℝ³) (hu₀ : u
   · exact key (-1) (Or.inr rfl) (by nlinarith)
   · exact key 1 (Or.inl rfl) (by linarith)
 
-/-- **The slide with the persistent double normal only** (Lemmas 22.3, 22.4, 22.6 (a)).  Along
+/-- **The slide with the persistent double normal only.**  Along
 the views `u₀ + t e` (`t → 0⁺`): the cycle's own tests and every other point's tests hold
 strictly at `u₀` or vanish there with a positive derivative along `e` (`SlideTest`), the
 middles `M` lie over edges for small `t`, the depths at `u₀` are distinct, and the rim is

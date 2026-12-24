@@ -15,8 +15,8 @@ public import Minimality.Type24SAT.K24.OffOB1
 /-!
 # Type 24 Chamber Assembly (`Type24ChamberAssembly`)
 
-Reduces `Open24Rupert` to the core predicate `CoreRest`: off `OB1` by the SAT core (`T24.isRupert_offOB1`), and on `OB1` after removing `LCTriAny F` and `Gen.FreeAny x`.  (The former tail / collar / moat region theorems were not used by
-the proof of `CoreRest` and are gone, 2026-12-23.)
+Reduces `Open24Rupert` to the core predicate `CoreRest`: off `OB1` by the SAT core (`T24.isRupert_offOB1`),
+and on `OB1` after removing `LCTriAny F` and `Gen.FreeAny x`.
 
 `s, t > 0` with `x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)` come from the Lemma-M decomposition
 (`RimFromSigns.lemmaM_quad_decomp`).

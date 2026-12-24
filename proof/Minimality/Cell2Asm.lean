@@ -19,14 +19,14 @@ Context `C2Ctx`: the `G10DUOpenSym` hypotheses, Cell 2 (`q <= 1 < r`, `a > 1`), 
 (`gdet x < 0` is `Cell3.cell3_rupert_gen`'s second disjunct, `gdet (x ∘ pi24) >= 0` is `Cell3.piece2`).
 All depths `z_i = <x_i, b'>` at `b' = bE9 x`; `k = <N_0345, b'>`.
 
-* `k < 0`: `K1Switch.k1_switch_hl`, with `f <= r` (NoCell row) and `c < r` (new: `c_lt_r_of_k1`, Astra A7
-  sec. 1: `c >= r` at the quad-plane view `W0` gives a facet cell `346`).
+* `k < 0`: `K1Switch.k1_switch_hl`, with `f <= r` (NoCell row) and `c < r` (`c_lt_r_of_k1`:
+  `c >= r` at the quad-plane view `W0` gives a facet cell `346`).
 * `k = 0`: open (`C2ResK0`).
 * `k > 0`: `C2E9.e9p0234_fail_r` gives crown A or crown B on the rim `0-2-3-4`.
   * crown A: `z0 > z1` (else `crownA_false_of_z0_nonpos`), so `Cell2TieRes` (`tieRes_of_crownA`, no `c <= r`
     and no `q < 1`); then `C2Up025.cell2_tie_E5` (no `c <= r`) unless `E5Res` fails (`C2ResTieE5`) or `q = 1`
     (`C2ResTieQ1`).
-  * crown B: `c <= r` impossible (new: `crownB_false_cle`, Astra A7 sec. 2 `r A - c v = -P U`, no `q < 1`,
+  * crown B: `c <= r` impossible (`crownB_false_cle`: `r A - c v = -P U`, no `q < 1`,
     no `z0 > z1`); `c > r ∧ z0 <= z1` by `K1Switch.z4_lt_z3_of_z0_nonpos` except the codim-3 exception
     `z0 = z1, b = q, z6 = z1` (`C2ResBEx`); `c > r ∧ z0 > z1`: `y9 >= 0` impossible (`crownB_false_y9'`, `q <= 1`),
     `y9 < 0` forces `q < 1`, then the `1b` rows close (`crownB_false_1b`), else `C2ResBY9`.
@@ -82,7 +82,7 @@ private theorem pd_b (F : S0xFac 9 s0x_S24 x) (ho : 0 < omega3 x) :
   by_contra hn; push Not at hn
   nlinarith [mul_nonpos_of_nonneg_of_nonpos hg.le hn]
 
-/-! ### K1: `c < r` from no facet cell (Astra A7 sec. 1) -/
+/-! ### K1: `c < r` from no facet cell -/
 
 /-- On the strict K1 corner, `r <= c` gives a facet cell `346` (index 8) at `W0 + ε (x6 - x0)`. -/
 theorem c_lt_r_of_k1 (F : S0xFac 9 s0x_S24 x) (hk : ⟪F.N 3, C2E9.bE9 x⟫ < 0)
@@ -170,7 +170,7 @@ private theorem cle_core {p q r a b c f1 f2 f6 Z0 Z2 Z6 o : ℝ}
   rw [key] at h1
   linarith only [mul_pos hP hU, h1, hP, hU]
 
-/-- **Crown B is impossible when `c <= r`** (Astra A7 sec. 2: `r A - c v = -P U`, `P = c q - b r > 0`,
+/-- **Crown B is impossible when `c <= r`** (`r A - c v = -P U`, `P = c q - b r > 0`,
 `U > 0`); needs only `ω3 > 0` and `k >= 0` (no `q < 1`, no `z0 > z1`, no OB1). -/
 theorem crownB_false_cle (F : S0xFac 9 s0x_S24 x) (ho : 0 < omega3 x) (hk : 0 ≤ ⟪F.N 3, C2E9.bE9 x⟫)
     (hcr : oblX6 x 4 ≤ oblX6 x 3) :
@@ -277,7 +277,7 @@ def C2ResTieE5 : Prop :=
     0 < ⟪F.N 3, C2E9.bE9 x⟫ → C2CrownA.Cell2TieRes x → oblX2 x 3 < 1 → ¬ C2Up025.E5Res x F →
     IsRupert (univ.image x)
 
-/-- Open corner 4: crown B, `c > r`, the codim-3 exception `z0 = z1, b = q, z6 = z1` (Astra A7 (2)). -/
+/-- Open corner 4: crown B, `c > r`, the codim-3 exception `z0 = z1, b = q, z6 = z1`. -/
 def C2ResBEx : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), C2Ctx x F s t →
     0 < ⟪F.N 3, C2E9.bE9 x⟫ → CrownB x → oblX6 x 3 < oblX6 x 4 →

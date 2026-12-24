@@ -8,8 +8,6 @@ public import Minimality.Type24SAT.K24.Par2546
 /-!
 # Type 24: a facet cell closes the case (Lemma Z0 at the solid's own apex)
 
-Source: `nopert229/notes/Z0-WIRING.md`, `TENT-GENERALIZE.md` item 2 (Z0 at the own apex).
-
 If some facet `t` of the nine facets of type 24 has a view `u` with `t` facing the viewer and every facet across
 an edge of `t` facing away, then the silhouette of the solid in direction `u` is the boundary of the facet `t`
 (a planar convex polygon: a triangle, or the quadrilateral `G`), its depths are robustly unimodal, and the

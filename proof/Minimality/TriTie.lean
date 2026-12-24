@@ -9,7 +9,7 @@ public import Minimality.TriFacetsEdge
 /-!
 # Lemma T at the tie
 
-"Lemma T at the tie" of `FEWER-FACES-PROOFS.md` §7: at the view along the line
+"Lemma T at the tie": at the view along the line
 of two face planes, the far ends `xa`, `xb` of the shadow triangle may have the
 same depth, and some tilt is still unimodal when (b) the lowest vertex of a
 face's chain is the shared vertex or its far end, or (c) the same with the
@@ -461,8 +461,8 @@ private theorem ChainOK.fall_of_apex_top {Q : ℝ → ℝ → Prop} {z0 s : ℝ}
 `Q1`, `Q2` (oblique `(t, z)` coordinates on the two rays, apex `(0, z0)`, far
 ends `(A, zA)`, `(B, zB)`): for a sign `s`, the far end `A` is the strict top of
 `Q1` in `s z`, or `B` the strict bottom of `Q2`, or the apex the strict top of
-`Q1` or of `Q2`. With `s = ±1` these are cases (b) and (c) of
-`FEWER-FACES-PROOFS.md` (lowest or highest vertex at a far end or at the shared
+`Q1` or of `Q2`. With `s = ±1` these are the cases (b) and (c) of
+Lemma T at the tie (lowest or highest vertex at a far end or at the shared
 vertex). -/
 def VTie (Q1 Q2 : ℝ → ℝ → Prop) (z0 A zA B zB : ℝ) : Prop :=
   ∃ s : ℝ, (s = 1 ∨ s = -1) ∧
@@ -663,13 +663,11 @@ private theorem three_heights {hv hp hw : ℝ} (h : hv ≠ hp) :
     · exact ⟨1, Or.inl rfl, Or.inr ⟨by linarith, by linarith⟩⟩
     · exact ⟨-1, Or.inr rfl, Or.inl ⟨by linarith, by linarith⟩⟩
 
-/-- **A pair of middles of one face, or a pair of hidden vertices** (FEWER-FACES-PROOFS.md §5
-(2), (3), Proposition 23.19 (2), (3), (3)): `p`, `q` are two vertices of the first face, neither of
-them a far end of it (`far1`); or two vertices of the second face, neither a far end of it
-(`far2`); or two vertices outside both faces.  Used for the segments parallel to the view line
-that a general position hypothesis at a tie may allow: such a pair changes no corner and no
-chain extreme (a hidden pair is only constrained by lying in the shadow triangle), so the
-robust Lemma T at the tie still applies. -/
+/-- **A pair of middles of one face, or a pair of hidden vertices**: `p`, `q` are two vertices of the first
+face, neither of them a far end of it (`far1`); or two vertices of the second face, neither a far end of it
+(`far2`); or two vertices outside both faces.  Used for the segments parallel to the view line that a general
+position hypothesis at a tie may allow: such a pair changes no corner and no chain extreme (a hidden pair is
+only constrained by lying in the shadow triangle), so the robust Lemma T at the tie still applies. -/
 def MidPair (Q1 Q2 : Finset ℝ³) (far1 far2 : ℝ³ → Prop) (p q : ℝ³) : Prop :=
   (p ∈ Q1 ∧ q ∈ Q1 ∧ ¬ far1 p ∧ ¬ far1 q) ∨ (p ∈ Q2 ∧ q ∈ Q2 ∧ ¬ far2 p ∧ ¬ far2 q) ∨
     (p ∉ Q1 ∧ p ∉ Q2 ∧ q ∉ Q1 ∧ q ∉ Q2)
@@ -1114,10 +1112,10 @@ def EdgeParN (V : Finset ℝ³) (v w : ℝ³) : Prop :=
 
 /-- General position along an edge `v w` of two faces `Q1`, `Q2` of which one is a triangle: **a
 segment of `V` other than `v w` parallel to the edge is allowed between two middles of one face,
-or two hidden vertices** (`MidPair`; FEWER-FACES-PROOFS.md Proposition 23.19 (2), (3); the edge
+or two hidden vertices** (`MidPair`; the edge
 itself is not counted).  A parallel segment with an endpoint at a far end, or joining a face
-vertex to a hidden one, is still excluded.  The earlier form, with no other parallel segment at
-all, is `EdgeParN` (`EdgeParN.weaken`); it gives `EdgeTieR` over a triangle face
+vertex to a hidden one, is still excluded.  The form with no other parallel segment at
+all is `EdgeParN` (`EdgeParN.weaken`); it gives `EdgeTieR` over a triangle face
 (`edgeTieR_of_tri`). -/
 def EdgePar (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) : Prop :=
   ∀ f1 f2 : ℝ³ →ᵃ[ℝ] ℝ, (∀ p ∈ Q1, f1 p = 0) → (∀ p ∈ V, p ∉ Q1 → f1 p < 0) →

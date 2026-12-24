@@ -5,7 +5,7 @@ public import Minimality.Type29.PerpRim
 public import Minimality.Type29.Transport
 
 /-!
-# Type 29: `m1 = 0` wiring lemmas for `PlanarRegion.planar_false` (`HT480d`)
+# Type 29: `m1 = 0` wiring lemmas for `PlanarRegion.planar_false`
 
 Proves the exact three pieces where `PlanarRegion.planar_false`
 (`Type29/PlanarRegion.lean`) references `R.hm : 0 < m1`, generalized to `m1 = 0`:

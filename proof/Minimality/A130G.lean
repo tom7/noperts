@@ -12,8 +12,8 @@ set_option autoImplicit false
 # Guard leaf closed (`A103e.GuardRes7`)
 
 The remaining guard branch `k > j` (`Gm x 1 2 < Gm x 0 2`): strict A108 comparison `A108L.a108_kj`
-(Astra A108, split on rim 12536), then `e <= q` by `A117N.guard_eq_le_117` (Astra A117 sec. 2, and A126 for
-the special position `e = q = 1`) and `q < e` by `A120Q.guard_q_lt_e_closed` (F1 closer, Astra A119/A120).
+(split on rim 12536), then `e <= q` by `A117N.guard_eq_le_117` (including the special position
+`e = q = 1`) and `q < e` by `A120Q.guard_q_lt_e_closed` (F1 closer).
 `k >= j` holds on the guard by `A97.kj_of_guard`; `k = j` and `i = j = 0` are excluded by `GuardRes7`'s hypotheses.
 -/
 
@@ -29,7 +29,7 @@ open Minimality.A59 Minimality.A46 Minimality.A88 Minimality.A65 Minimality.A95 
 open Minimality.A97 Minimality.A66 Minimality.A99
 open Minimality.A103 Minimality.A103c Minimality.A103e
 
-/-- The guard leaf `A103e.GuardRes7` holds (Astra A108, A117, A119, A120, A126). -/
+/-- The guard leaf `A103e.GuardRes7` holds. -/
 theorem guardRes7_closed : Minimality.A103e.GuardRes7 := by
   intro x F s t hCR hq hr hR hP5 e3 e4 hP4 hJ huv oA oB hJ' ht1 hr1 hG hB hτ hp1 _hk hkj _hij
   have c : Ctx F s t := ⟨hCR, hq, hr, hR, hP5, e3, e4, hP4, hJ, huv, oA, oB, hJ', ht1, hr1, hG⟩

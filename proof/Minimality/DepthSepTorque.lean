@@ -7,7 +7,7 @@ public import Minimality.DepthSeparated
 /-!
 # Theorem D with torque
 
-FEWER-FACES-PROOFS.md §8.10, Theorem D: at a depth-separated parallel pair
+Theorem D: at a depth-separated parallel pair
 `(e, c)` the cone of balanced corner forces is a single ray, so the view is free
 iff that ray's torque `(p_c − q)·d_e` is nonzero (`q` the point of `e` at depth
 `z_c`), i.e. unless the pair's own segment is a horizontal double normal.
@@ -24,11 +24,11 @@ iff that ray's torque `(p_c − q)·d_e` is nonzero (`q` the point of `e` at dep
 * `no_balanced_zeroTorque_of_depthSeparated`: `pairTorque ≠ 0` kills every balanced
   zero-torque system.
 * `hasHorizontalDoubleNormal_of_pairTorque_eq_zero`: the converse.
-* `exists_firstOrderInward_of_forces_zero`: the Lemma 7.1 glue with the criterion
+* `exists_firstOrderInward_of_forces_zero`: the first-order glue lemma with the criterion
   "every balanced zero-torque system vanishes" (no HDN hypothesis on the whole rim).
 * `exists_firstOrderInward_of_depthSeparated_torque`, `..._image_..._torque`,
-  `isRupert_of_chords_depthSeparated_torque`: torque forms of the Theorem 8.10
-  glue (standard view, rotated view, Proposition 8.8).
+  `isRupert_of_chords_depthSeparated_torque`: torque forms of the depth-separation
+  glue (standard view, rotated view, chords).
 -/
 
 namespace Minimality
@@ -344,7 +344,7 @@ theorem no_balanced_zeroTorque_of_depthSeparated {z : ZMod k → ℝ}
   · subst h3; rw [hfb, hb0]; simp
   exact hsupp i h1 h2 h3
 
-/-- **Lemma 7.1 glue, zero-system form.**  As `exists_firstOrderInward_of_forces_hdn`, but
+/-- **First-order glue lemma, zero-system form.**  As `exists_firstOrderInward_of_forces_hdn`, but
 the criterion is directly that every balanced zero-torque system of corner forces
 in the normal cones vanishes (no horizontal-double-normal hypothesis). -/
 theorem exists_firstOrderInward_of_forces_zero (V : Finset ℝ³) {k : ℕ} [NeZero k]
@@ -392,7 +392,7 @@ theorem exists_firstOrderInward_of_forces_zero (V : Finset ℝ³) {k : ℕ} [NeZ
   · obtain ⟨i, rfl⟩ := hc; exact hf₀ (hall i)
   · push Not at hc; exact hf₀ (hzero v₀ hv₀ hc)
 
-/-- **Theorem 8.10 with torque, standard view.** -/
+/-- **Depth separation with torque, standard view.** -/
 theorem exists_firstOrderInward_of_depthSeparated_torque (V : Finset ℝ³) {k : ℕ} [NeZero k]
     (x : ZMod k → ℝ³) (hxV : ∀ i, x i ∈ V) (hp : IsCcwPolygon (fun i => proj_xy (x i)))
     (hin : ∀ v ∈ V, (∀ i, v ≠ x i) →
@@ -404,7 +404,7 @@ theorem exists_firstOrderInward_of_depthSeparated_torque (V : Finset ℝ³) {k :
   exists_firstOrderInward_of_forces_zero V x hxV hp hin
     (fun _f hf h1 h2 h3 => no_balanced_zeroTorque_of_depthSeparated hp hds hint hτ hf h1 h2 h3)
 
-/-- **Theorem 8.10 with torque, rotated view.**  As
+/-- **Depth separation with torque, rotated view.**  As
 `exists_firstOrderInward_image_of_depthSeparated` with `¬HasHorizontalDoubleNormal`
 replaced by the pair's torque being nonzero (and the interior condition). -/
 theorem exists_firstOrderInward_image_of_depthSeparated_torque (V : Finset ℝ³)
@@ -427,8 +427,8 @@ theorem exists_firstOrderInward_image_of_depthSeparated_torque (V : Finset ℝ³
       exact hin v hv fun i h => hc i (by rw [h]))
     hds hint hτ
 
-/-- **Proposition 8.8 with a depth-separated `K′` and the torque hypothesis**
-(the form Lemma 22.4 / 27.41 Step 4 needs): as `isRupert_of_chords_depthSeparated`
+/-- **The chord criterion with a depth-separated `K′` and the torque hypothesis**:
+as `isRupert_of_chords_depthSeparated`
 with `¬HasHorizontalDoubleNormal` replaced by `pairTorque ≠ 0` and `PairInterior`. -/
 theorem isRupert_of_chords_depthSeparated_torque (V M : Finset ℝ³)
     (R : Matrix (Fin 3) (Fin 3) ℝ)

@@ -3,7 +3,7 @@ module
 public import Minimality.Type29.StageGCells
 
 /-!
-# T29L5: two one-leaf cells (CellIII, CellIV) for Stage G
+# Type 29: two one-leaf cells (CellIII, CellIV) for Stage G
 
 CellIII: line view `V = M2 B + D2 C` (parallel to facets 1456 and 234), rim 1435, `H29GLinLeaf 5 6`.
 CellIV: segment view `x5 - x6` (rim 1235), `H29GSegLeaf 5 6 capSegment1235Pattern`.
@@ -101,7 +101,7 @@ theorem robUni4_neg (a0 a1 a2 a3 : ℝ) (h : RobUni (tmZ4 a0 a1 a2 a3)) :
 
 namespace StageGL5
 
-/-- `g = 1 - a2 - h2` (Astra's `1+c-k`). -/
+/-- `g = 1 - a2 - h2` (`1+c-k`). -/
 def gH (N : NF29 x) : ℝ := 1 - N.a2 - N.h2
 /-- `M2 = (1-t) g + s e`, `e = -b2`. -/
 def M2A (N : NF29 x) : ℝ := (1 - N.t) * gH N + N.s * (-N.b2)

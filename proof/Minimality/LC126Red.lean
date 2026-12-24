@@ -9,7 +9,7 @@ public import Minimality.W6Views
 # LC126Red: `LC126Fail` on Cell 1 with `a, d ≤ 1` reduces to the pinch (+ named residues)
 
 * `no7`: facet signs `(D, D, D)` on `025, 0345, 046` at `V126` are impossible when `a, d ≤ 1`
-  (Carbon A578/A579 identities (Id I), (Id II), division-free).
+  (identities (Id I), (Id II), division-free).
 * `mu_le_o3`: `mu126 ≤ ω3` from OB1 + PD + hole rows `0, 1, 4, 5` + `a, d ≤ 1` (wires `Mu126O3`).
 * `lcf_core`: pure branch elimination of the 10 `LC126Fail` rims.
 * `lc126_red`: `LC126Fail x F → pinch ∨ R13 ∨ R14 ∨ R15 ∨ R16` (`#7`, `#9`-`#12` killed).
@@ -17,8 +17,8 @@ public import Minimality.W6Views
 
 The residues are not killable from these hypotheses alone: exact rational frame witnesses
 (type-24 facet signs, OB1, PD, `CbarIn`, `a, d < 1`, `q, r < 1`, all 8 rows of `Rows9pa`/`Rows9a`,
-`L3a`) land in `#13`, `#14`, `#15`, `#16` with the pinch failing (w727/lc126red/WITNESSES.txt).
-Satisfiability of `lc126_red` itself: the same witnesses (and the census `#8` points).
+`L3a`) land in `#13`, `#14`, `#15`, `#16` with the pinch failing.
+Satisfiability of `lc126_red` itself: the same witnesses (and sampled `#8` points).
 -/
 
 @[expose] public section

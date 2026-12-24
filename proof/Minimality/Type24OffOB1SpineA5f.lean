@@ -3,11 +3,11 @@ public import MathlibSubset
 public import Minimality.Type24ViewGen
 
 /-!
-# Type 24 off-`OB1`: the S3 sliver of the J0a locus, part f (job SPINEA5I)
+# Type 24 off-`OB1`: the S3 sliver of the J0a locus, part f
 
-nopert229 notes/SPINEA5-SPEC.md, section SPINEA5I.  The hypothesis `ZP : ⟪x 5 - x 1, d⟫ > 0` of `spa5_v1_up_geom`
-is FALSE on locus points (SPINEA5H); it is replaced by the depth letters `w : z6 < z2` and `B : z0 < z5`
-(`d = x 3 - x 6`, `z v = ⟪x v, d⟫`), both SAMPLED (4415 / 4415 exact locus points), not yet derived.
+The hypothesis `ZP : ⟪x 5 - x 1, d⟫ > 0` of `spa5_v1_up_geom`
+is FALSE on some locus points; it is replaced by the depth letters `w : z6 < z2` and `B : z0 < z5`
+(`d = x 3 - x 6`, `z v = ⟪x v, d⟫`), both taken as hypotheses (not derived here).
 * `spa5_Q` (pure real, Lemma Q): facet signs at `x 1` (faces 0, 3, 7), `s > 0`, `w`, `B`:
   `z0 ≤ z1 → z1 < z2 ∨ z3 < z2`;
 * `spa5_N02_Q`, `spa5_N24_Q`: the V1 rim clauses N02, N24 (under `L_up`) from Lemma Q;

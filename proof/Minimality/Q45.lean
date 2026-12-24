@@ -25,7 +25,7 @@ open Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimalit
 namespace Minimality.T24.Q45
 
 /-!
-# Task AH: Local Q45 Dispatcher
+# Local Q45 Dispatcher
 
 This module formalizes:
 1. `Q45Special`: The disjunction of the negations of all special-position locus
@@ -48,8 +48,8 @@ def Q45S3Locus {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
 
 /-- Weakest a-hypothesis predicate for the Q45 branches:
 Each branch receives only the normal sign at the specific view(s) it inspects.
-Matches Carbon's Q45-Half predicate (CARBON-RESPONSES.md A19 Rank 4) on K+ and K-,
-and specifies both signs at the flat ridge kJ = 0 for interior ray perturbation. -/
+On K+ and K- it asks for these signs,
+and it specifies both signs at the flat ridge kJ = 0 for interior ray perturbation. -/
 def Q45HalfHyp {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop :=
   (det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6) * det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) < 0 →
     ((s ≤ 1 → ⟪F.N 5, x 5 - x 0⟫ < 0) ∧ (1 < s → ⟪F.N 5, x 3 - x 4⟫ < 0))) ∧

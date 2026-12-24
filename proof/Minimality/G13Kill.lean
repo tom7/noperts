@@ -18,7 +18,7 @@ open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimal
   Minimality.G13ViewA Minimality.G13ViewA2 Minimality.ChainTails13
   Minimality.ChainTails3 Minimality.G13Carbon Minimality.G13Generic Minimality.W7Circle
 
-/-- **A361 master lemma** (pure real). -/
+/-- **Master lemma** (pure real): `h5 < 1` and `h5 < h3` cannot both hold. -/
 private theorem no_h5_lt_h3_of_fr {a b c d e f s t r o5 h3 h4 h5 mu : ℝ}
     (hs : 0 < s) (hf : 0 < f) (hr : r = s * c + t * f) (hfr : f ≤ r)
     (he5 : d + e - o5 * f = 1) (hl : a + b - o5 * c < 1)
@@ -73,7 +73,7 @@ private theorem x0_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (v : Fin 7
   rw [show Yf x v 0 = oblX0 x v by simp [Yf, hob]]
   exact (Minimality.T24.M4.type24OfFac F).X0_pos (v := v) (by rcases hv with rfl | rfl | rfl <;> decide)
 
-/-- A361 item 4. -/
+/-- `BoxL1b` with `LC012Fail` is impossible. -/
 private theorem boxL1b_fail_false {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (ht : 0 < t)
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hO : OB1 x) (hC : Minimality.T24.CbarIn x) (hL1b : BoxL1b x F) (hnT : ¬ LC012Tie x F)
@@ -149,7 +149,7 @@ private theorem boxL1b_fail_false {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     · exact absurd (hN8 ⟨g.2.1, g.2.2.1⟩) (not_lt.mpr hN8p.le)
   · exact False.elim (not_lt.mpr hL1.1 h.2.1)
   · exact False.elim (not_lt.mpr hL1.2 h.2.2.2.1)
-/-- A361 item 4 from `CoreRestDomain`. -/
+/-- `BoxL1b` with `LC012Fail` is impossible, from `CoreRestDomain`. -/
 theorem boxL1b_fail_false_of_core {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hCR : CoreRestDomain x F s t) (hL1b : BoxL1b x F) (hnT : ¬ LC012Tie x F)
     (hF : LC012Fail x F) : False := by

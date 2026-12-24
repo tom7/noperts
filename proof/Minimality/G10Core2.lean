@@ -10,10 +10,8 @@ public import Minimality.W6Views
 set_option linter.unusedSimpArgs false
 
 /-!
-# G10Core2: formalization of Carbon A381 (hand) -- `G1FailN4` replaced by the view `w7(min(t4, t6))`
-on circle 236, the [GRAND-MIRACLE-W7] and [MIRACLE-U8-Q-GT-E].
-
-Scratch file (module).
+# G10Core2: `G1FailN4` replaced by the view `w7(min(t4, t6))`
+on circle 236, and two depth inequalities (sections 2 and 6).
 -/
 
 namespace Minimality.G10Core2
@@ -33,7 +31,7 @@ variable {x : Fin 7 → ℝ³}
 
 /-! ### 1. `w6(0) = p * w7(t6)` and `N4 . w6(0) <= 0 <-> t4 <= t6` -/
 
-/-! ### 2. [GRAND-MIRACLE-W7] -/
+/-! ### 2. The depth inequality at `w7` -/
 
 private theorem det3_rev' (p q : ℝ³) (u v : ℝ³) :
     Minimality.det3 (p - q) u v = -Minimality.det3 (q - p) u v := by
@@ -165,7 +163,7 @@ theorem tstar_pos (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) (hq : 1 < Yf x 3 1) :
 theorem tstar_le_o3 (hC : CbarIn x) : tstar x ≤ omega3 x :=
   le_trans (min_le_left _ _) (le_trans (t4_le_t2 hC) (t2_lt_o3 hC).le)
 
-/-! ### 5. `N3 . w7(t4)` in frame coordinates (correction to A381: `N3 > 0` is NOT free for `t4 < t6`) -/
+/-! ### 5. `N3 . w7(t4)` in frame coordinates (`N3 > 0` is NOT free for `t4 < t6`) -/
 
 private theorem n3_t4_real {h f2 f6 a b c o3 o4 T : ℝ} (hT : T * (1 + o4) = 1 + o3)
     (ho4 : o4 * b = a + c - 1) (R4 : h = a * h + b * (f2 + h) + c * (f6 + h)) :
@@ -195,7 +193,7 @@ theorem n3_w7_t4_mul (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) :
   have key := n3_t4_real (h := 0 - F.f 3 (x 1)) (f2 := F.f 3 (x 2)) (f6 := F.f 3 (x 6)) hT ho4 R4
   linear_combination key
 
-/-! ### 6. [MIRACLE-U8-Q-GT-E] -/
+/-! ### 6. The case `q > e` at `u8` -/
 
 /-! ### 7. The cell theorems -/
 

@@ -13,9 +13,9 @@ import Mathlib.Analysis.InnerProductSpace.Dual
 set_option autoImplicit false
 
 /-!
-# A65: Astra A65 sec. 2 -- the replacement view closes the `p >= 1` part of `A61.LeafBRest'` (SKELETON)
+# A65: the replacement view closes the `p >= 1` part of `A61.LeafBRest'`
 
-Frame (A65 sec. 1): `A = x0 - x1`, `B = x2 - x1`, `C = x6 - x1`, `D = B - C = x2 - x6`;
+Frame: `A = x0 - x1`, `B = x2 - x1`, `C = x6 - x1`, `D = B - C = x2 - x6`;
 `(p,q,r)`, `(a,b,c)`, `(d,e,f)` = `oblX0/oblX2/oblX6` of `x3, x4, x5`; `M = x4 - x0`, `N = x5 - x0`,
 `L = x3 - x0 = s M + t N` (`CoreRestDomain`), `w = omega3 x`.  Facets (`s0x_S24`):
 `0:012 1:016 2:025 3:0345 4:046 5:126 6:235 7:236 8:346`.  A comparison `i < j` of vertex labels is
@@ -23,14 +23,14 @@ Frame (A65 sec. 1): `A = x0 - x1`, `B = x2 - x1`, `C = x6 - x1`, `D = B - C = x2
 
 * `rho = -M.D > 0`, `nu = N.D > 0` (`A46b.rho_pos`, `A46b.nu_pos` with `HB.hB_of_core`);
   replacement view `Tv = nu M + rho N` (`Tv . D = 0`), `tau = nu (a - 1) + rho (d - 1)` = its `A` coordinate.
-* 2a (6): `n0,n1,n2,n4 < 0`, `n3 = 0`, `n6,n7,n8 > 0`, `n5 = tau * f5(x0)`; `z2 = z6`, `z0 < z4`, `z0 < z5`
+* 2a: `n0,n1,n2,n4 < 0`, `n3 = 0`, `n6,n7,n8 > 0`, `n5 = tau * f5(x0)`; `z2 = z6`, `z0 < z4`, `z0 < z5`
   (orthogonal decomposition in the frame `D, W, F.N 7`, `O38SubC.orth3_inner`; `W = -footVec x2 x6 x3`).
 * 2b: lex views `(Tv, R, x4 - x6)` with a tilt `R` (`tilt`): rims `rimP = 0-5-2-6-4` (`n3(R) > 0`),
   `rimN = 3-5-2-6-4` (`n3(R) < 0`), and at `a = d = 1` the six-rim `rim6 = 1-2-5-3-4-6`.
 * 2c: simultaneous tie `z4 = z5 = z2 = z6`: `SplitAny` (rim `rimP`, base `05`, corner `2`) or `a = d > 1`.
-* 2d: `tau <= 0`, `p >= 1`, `a < 1 < d`: `A61.closeA` with A65 (8) (`h40c_of_WB`) and `K >= 0`.
+* 2d: `tau <= 0`, `p >= 1`, `a < 1 < d`: `A61.closeA` with `h40c_of_WB` and `K >= 0`.
 * 2e: `a = d = 1`: strict cases by 2b / `rim6`; simultaneous tie by `b0, f0` (spin case `EdgePlaneAny`).
-  The single-equality subcase (`SingleEq`) is NOT proved (A65 2e [hypothesis]) and is kept in `LeafBRest''`.
+  The single-equality subcase (`SingleEq`) is NOT proved in this file and is kept in `LeafBRest''`.
 -/
 
 namespace Minimality.A65
@@ -45,7 +45,7 @@ variable {x : Fin 7 → ℝ³}
 
 /-! ## Definitions -/
 
-/-- `rho = -M . D` (A65 sec. 2). -/
+/-- `rho = -M . D`. -/
 noncomputable def rho (x : Fin 7 → ℝ³) : ℝ := -⟪x 4 - x 0, x 2 - x 6⟫
 /-- `nu = N . D`. -/
 noncomputable def nu (x : Fin 7 → ℝ³) : ℝ := ⟪x 5 - x 0, x 2 - x 6⟫
@@ -53,16 +53,16 @@ noncomputable def nu (x : Fin 7 → ℝ³) : ℝ := ⟪x 5 - x 0, x 2 - x 6⟫
 noncomputable def Tv (x : Fin 7 → ℝ³) : ℝ³ := nu x • (x 4 - x 0) + rho x • (x 5 - x 0)
 /-- `tau = nu (a - 1) + rho (d - 1)`, the `A` coordinate of `Tv`. -/
 noncomputable def tau (x : Fin 7 → ℝ³) : ℝ := nu x * (oblX0 x 4 - 1) + rho x * (oblX0 x 5 - 1)
-/-- Astra's `W = v + λ D = -footVec x2 x6 x3` (`W . D = 0`, `n7(W) = 0`). -/
+/-- `W = v + λ D = -footVec x2 x6 x3` (`W . D = 0`, `n7(W) = 0`). -/
 noncomputable def Wv (x : Fin 7 → ℝ³) : ℝ³ := -footVec (x 2) (x 6) (x 3)
 
-/-- The `a = d = 1` single-equality subcase of A65 2e (both orientations): left OPEN. -/
+/-- The `a = d = 1` single-equality subcase (both orientations): left OPEN here. -/
 def SingleEq (x : Fin 7 → ℝ³) : Prop :=
   oblX0 x 4 = 1 ∧ oblX0 x 5 = 1 ∧
     ((⟪x 4, Tv x⟫ = ⟪x 2, Tv x⟫ ∧ ⟪x 2, Tv x⟫ < ⟪x 5, Tv x⟫) ∨
       (⟪x 5, Tv x⟫ = ⟪x 2, Tv x⟫ ∧ ⟪x 2, Tv x⟫ < ⟪x 4, Tv x⟫))
 
-/-- `A61.LeafBRest'` restricted to what A65 sec. 2 leaves open: `p < 1` or `SingleEq x`. -/
+/-- `A61.LeafBRest'` restricted to what this file leaves open: `p < 1` or `SingleEq x`. -/
 def LeafBRest'' : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), CoreRestDomain x F s t →
     Yf x 3 1 ≤ 1 → Yf x 3 2 ≤ 1 → U36g.Residue236 F → P4 x ≤ 0 → P5 x ≤ 0 →
@@ -538,7 +538,7 @@ theorem close_tie5 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x 
     · exact ll_of_lt h53
     · exact ll_25 h52 t25 h
 
-/-- A65 2b: `tau > 0` and not the simultaneous tie `z4 = z5 = H` give `LexAny`.
+/-- Step 2b: `tau > 0` and not the simultaneous tie `z4 = z5 = H` give `LexAny`.
 Cases on `z4` vs `H` and `z5` vs `H`; tilts from `tilt` with `e3 = ±1`, `eD = ±1`;
 `n5(T) < 0` from `n5_T` and `F.neg 5 0`. -/
 private theorem tau_pos_generic (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
@@ -658,7 +658,7 @@ private theorem simTie_hH (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDo
     mul_nonneg (show 0 ≤ oblX0 x 3 + oblX2 x 3 + oblX6 x 3 - 1 by linarith) (neg_nonneg.2 h),
     hTW, hp, hh, hqr, h]
 
-/-- The case `U = V` of A65 2c: `a = d > 1`. -/
+/-- The case `U = V` of step 2c: `a = d > 1`. -/
 private theorem simTie_UV (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (hs1 : s < 1) (ht1 : t < 1)
     (hτ : 0 < tau x) (h4 : ⟪x 4, Tv x⟫ = ⟪x 2, Tv x⟫) (h5 : ⟪x 5, Tv x⟫ = ⟪x 2, Tv x⟫)
@@ -1240,8 +1240,9 @@ private theorem simTie_gt (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDo
   · left
     exact simTie_split' F hCR hq hr hR hs1 ht1 hτ h4 h5 hUV R hR3 c1 c2 c3
 
-/-- **A65 2c.**  `tau > 0`, `z4 = z5 = z2 = z6 = H`: `SplitAny` or `LexAny`, unless `a = d > 1` (case `U = V`).
-`U`, `V` are `⟪F.N 3, B⟫`, `⟪F.N 3, C⟫` (positive multiples of Astra's `U`, `V`; `n3(A) > 0` scale). -/
+/-- **Step 2c.**  `tau > 0`, `z4 = z5 = z2 = z6 = H`: `SplitAny` or `LexAny`, unless `a = d > 1` (case
+`U = V`).
+`U`, `V` are `⟪F.N 3, B⟫`, `⟪F.N 3, C⟫` (positive multiples, `n3(A) > 0` scale). -/
 theorem simTie (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (hs1 : s < 1) (ht1 : t < 1)
     (hτ : 0 < tau x) (h4 : ⟪x 4, Tv x⟫ = ⟪x 2, Tv x⟫) (h5 : ⟪x 5, Tv x⟫ = ⟪x 2, Tv x⟫) :
@@ -1274,7 +1275,7 @@ theorem simTie (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s 
     · exact Or.inl h
     · exact Or.inr (Or.inl h)
 
-/-- **A65 (5).**  `tau > 0` and `p <= max(a, d)` close: `SplitAny ∨ LexAny`. -/
+/-- `tau > 0` and `p <= max(a, d)` close: `SplitAny ∨ LexAny`. -/
 theorem tau_pos_closed (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (hs1 : s < 1) (ht1 : t < 1)
     (hτ : 0 < tau x) (hm : oblX0 x 3 ≤ max (oblX0 x 4) (oblX0 x 5)) : Gen.SplitAny F ∨ Gen.LexAny F := by
@@ -1588,9 +1589,9 @@ theorem ad1_H_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F
   by_contra h; push Not at h
   linarith only [mul_nonneg hsum.le (sub_nonneg.2 h), hTT, e0, hsum, h]
 
-/-- A65 2e, both upper depths strict: six-rim `1-2-5-3-4-6`, `n3(R) < 0` (so `n5` up, `ad1_n35`):
+/-- Step 2e, both upper depths strict: six-rim `1-2-5-3-4-6`, `n3(R) < 0` (so `n5` up, `ad1_n35`):
 `1<2<5`, `1<6<4`, `3 > min(4, 5)` (`depth3`).  Lex view `(T, R, x4 - x6)`.
-General form: `n5` up at `(T, R)` (also covers `tau < 0`, A65 sec. 3 last paragraph, given `H > 0`). -/
+General form: `n5` up at `(T, R)` (also covers `tau < 0`, given `H > 0`). -/
 theorem close_six (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (hs1 : s < 1) (ht1 : t < 1)
     (R : ℝ³) (h3 : ⟪F.N 3, R⟫ < 0)
@@ -1662,8 +1663,9 @@ theorem ad1_T (F : S0xFac 9 s0x_S24 x) (ha : oblX0 x 4 = 1) (hd : oblX0 x 5 = 1)
       (nu x * oblX6 x 4 + rho x * oblX6 x 5) • (x 6 - x 1) := by
   unfold Tv; rw [ad1_M F ha, ad1_N F hd]; module
 
-/-- **[OPEN, named]** the residual simultaneous tie of A65 2e: `a = d = 1`, `z4 = z5 = H` at `Tv`, with
-`b0 >= 0` (`(x4 - x6) . D >= 0`) and `f0 >= 0` (`(x5 - x2) . D <= 0`), `D = x2 - x6`.  Hand proof: Astra A65 2e + A66 sec. 1
+/-- **[named]** the residual simultaneous tie of step 2e: `a = d = 1`, `z4 = z5 = H` at `Tv`, with
+`b0 >= 0` (`(x4 - x6) . D >= 0`) and `f0 >= 0` (`(x5 - x2) . D <= 0`), `D = x2 - x6`.  It is proved in
+`Minimality.A66`
 (view `N - eps A`, rim `rim6`, base 12, corner 4: `SplitAny` when `c > r`, `EdgePlaneAny` when `c = r`). -/
 def SimTieAD1Res : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), CoreRestDomain x F s t →
@@ -1673,7 +1675,7 @@ def SimTieAD1Res : Prop :=
     0 ≤ ⟪x 4 - x 6, x 2 - x 6⟫ → ⟪x 5 - x 2, x 2 - x 6⟫ ≤ 0 →
     Gen.SplitAny F ∨ Gen.LexAny F ∨ Gen.EdgePlaneAny x
 
-/-- **A65 2e, simultaneous tie** `a = d = 1`, `z4 = z5 = H`.  PARTIAL: `b0 < 0` and `f0 < 0` are closed
+/-- **Step 2e, simultaneous tie** `a = d = 1`, `z4 = z5 = H`.  PARTIAL: `b0 < 0` and `f0 < 0` are closed
 (`close_low4`, `close_low5`); the residual case `b0, f0 >= 0` (`0 <= u + b`, `u + e <= 1`) is the named Prop `SimTieAD1Res`.
 Here `A' = (n3(A)/|n3|^2) n3 = A - u B - v C` is the component of `A` orthogonal to `B, C`
 (`ad1_UV`: `n3 ⊥ B, C`), `x4 - x6 = A' + (u + b) D`, `x5 - x2 = A' + (u + e - 1) D`. -/
@@ -1796,7 +1798,7 @@ private theorem simTie_ad1 (hT : SimTieAD1Res) (F : S0xFac 9 s0x_S24 x) {s t : �
   · rw [e52, inner_add_left, real_inner_smul_left, hApD]
     nlinarith only [not_lt.1 hf0, hf0, hDD]
 
-/-- **A65 2e (proved part).**  `a = d = 1`, not `SingleEq`: `SplitAny ∨ LexAny ∨ EdgePlaneAny`.
+/-- **Step 2e (the part proved here).**  `a = d = 1`, not `SingleEq`: `SplitAny ∨ LexAny ∨ EdgePlaneAny`.
 Cases: `z4 < H` (`close_low4`, `n3(R) > 0`, `D.R > 0`, `n5(R) < 0` by `ad1_n35`), `z5 < H` (`close_low5`),
 `z4, z5 > H` (`close_six`, `ad1_H_pos`), `z4 = z5 = H` (`simTie_ad1`); the remaining `z4 = H < z5`,
 `z5 = H < z4` are `SingleEq x`. -/
@@ -1849,7 +1851,7 @@ theorem ad1_closed (hT : SimTieAD1Res) (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR
 
 /-! ## The leaf -/
 
-/-- **A65 sec. 2**: the `p >= 1` part of `A61.LeafBRest'` is closed, except the `a = d = 1` single-equality
+/-- The `p >= 1` part of `A61.LeafBRest'` is closed, except the `a = d = 1` single-equality
 subcase (`SingleEq`). -/
 theorem leafBRest'_of (hT : SimTieAD1Res) (h : LeafBRest'') : A61.LeafBRest' := by
   intro x F s t hCR hq hr hR hP4 hP5 hJ hJ' hs1 ht1 hA hB hm

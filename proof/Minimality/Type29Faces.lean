@@ -14,7 +14,7 @@ public import Minimality.Sector
 @[expose] public section
 
 /-!
-# Type 29: the nine facets of the normal form (`FEWER-FACES-PROOFS.md` §21.0, §22, §28)
+# Type 29: the nine facets of the normal form
 
 The faces of a type-29 point set are `012, 015, 023, 035, 124, 1456, 234, 346, 356`
 (`sevenTypeFaces 28`).  For a normal form `N : NF29 x` each facet function is the orientation

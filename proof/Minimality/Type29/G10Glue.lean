@@ -873,7 +873,7 @@ theorem close_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x
   have hqnE : qn = w - xp := by
     have : ⟪Y - X, P⟫ = ⟪Y, P⟫ - ⟪X, P⟫ := inner_sub_left _ _ _
     rw [hqnd, this, hYP, hXP]; field_simp
-  -- Astra-side quantities
+  -- Frame quantities
   have hF : (1 / Pa.l) • (X + Pa.f • Y) = (1 / Pa.l) • X + (Pa.f / Pa.l) • Y + (0 : ℝ) • P := by
     module
   have hlN : Pa.l ^ 2 * Pa.N = xx + 2 * Pa.f * nu + Pa.f ^ 2 := by

@@ -7,7 +7,7 @@ public import Minimality.Type29.Edge34
 
 Same method as Type29/Edge34.lean, with `v = (a (s - 1), t (a - h), -h (s - 1))`, the common direction of the facets 015 and 346.  For `1 < s`, `D3 > 0`, `D4 < 0`:
 
-* case A is impossible: `(s - 1) (x0 - x5) + v = (0, -D4, 0)` (found by Hydrogen);
+* case A is impossible: `(s - 1) (x0 - x5) + v = (0, -D4, 0)`;
 * case B is impossible when `G > 0`: `h (s - 1) (x2 - x0) + (k - h) v` is horizontal, and `G > 0` puts it behind the facet 356.
 -/
 

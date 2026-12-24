@@ -5,7 +5,7 @@ public import Minimality.Type29.PlanarRegion
 public import Minimality.Type29.Tie356
 
 /-!
-# Type 29: the walls of 12-20 without the exceptions of the 356 tie and the order tie
+# Type 29: the walls without the exceptions of the 356 tie and the order tie
 
 `WallH4SN` (h4 also on the 356 tie) and `WallOrdSN` (the strict order wall) remove the antecedents
 `(1 - t)(1 + c) + s e ≠ s k` and `(1 - t) K ≠ s κ` from the later walls: `u ≥ 0`, FarFails, the consequences of FarFails, `e < c`

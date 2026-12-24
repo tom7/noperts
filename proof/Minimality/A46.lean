@@ -9,7 +9,7 @@ public import Minimality.Edge02
 set_option autoImplicit false
 
 /-!
-# A46: Astra A46 on `Res236W` (Cell 1), sections 1 and 2 (hand proofs formalized)
+# A46: `Res236W` (Cell 1), the Gram exceptions and the tie-safe closer
 
 1. the Gram exceptions `j > X+i+k`, `i > Y+j+k` are impossible (A8.pkg2 caps + HoleRows), so
    `N2.V126 < 0 ∧ N4.V126 < 0` (`n2n4_neg`);

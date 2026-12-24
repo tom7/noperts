@@ -11,7 +11,7 @@ public import Minimality.TripleTie
 /-!
 # Type 12 is Rupert
 
-Theorem M of `FEWER-FACES-PROOFS.md` §7, by the algebraic method of
+Theorem M, by the algebraic method of
 `Type10.lean`. Faces `A = 0135`, `B = 0346` (quadrilaterals), `D = 024`,
 `G = 236`, `J = 246` (and others). View `P` along the line of the planes of `A`
 and `D` (through `x0`), view `Q` along that of `D` and `G` (through `x2`). In the

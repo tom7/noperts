@@ -26,9 +26,9 @@ namespace Minimality.PgYuP
 
 variable {x : Fin 7 → ℝ³}
 
-/-! ## named residues (hand facts of Astra A42 sec. 1a, 2b not yet in Lean) -/
+/-! ## named residues (hypotheses, stated as `Prop`s) -/
 
-/-- sec. 1a (3): `M.T < 0`, `M = x4 - x0`, `T = x2 - x6`. -/
+/-- `M.T < 0`, `M = x4 - x0`, `T = x2 - x6`. -/
 def PgMT : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), A42ge.PgCtx x F s t →
   ⟪x 4 - x 0, x 2 - x 6⟫ < 0
 
@@ -37,12 +37,12 @@ def PgDTTie : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : 
   0 < ⟪x 2 - x 5, x 5 - x 0⟫ → 0 ≤ ⟪x 2 - x 5, x 3 - x 5⟫ → ⟪F.N 5, x 3 - x 5⟫ < 0 →
   ⟪x 4 - x 6, x 3 - x 5⟫ = 0 → ⟪x 2 - x 6, x 3 - x 5⟫ = 0 → Gen.LexAny F
 
-/-- the case `p = d` (`n5(u) = 0`, facet 5 tangent too) of sec. 2b. -/
+/-- the case `p = d` (`n5(u) = 0`, facet 5 tangent too). -/
 def PgEq5 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), A42ge.PgCtx x F s t → 1 < t →
   0 < ⟪x 2 - x 5, x 5 - x 0⟫ → 0 ≤ ⟪x 2 - x 5, x 3 - x 5⟫ → ⟪F.N 5, x 3 - x 5⟫ = 0 →
   0 ≤ ⟪x 4 - x 6, x 3 - x 5⟫ → 0 ≤ ⟪x 2 - x 6, x 3 - x 5⟫ → Gen.LexAny F
 
-/-! ## `R.u > 0` (sec. 1a (6)) from the mirror rows -/
+/-! ## `R.u > 0` from the mirror rows -/
 
 theorem r2_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : A42ge.PgCtx x F s t) : 0 < ⟪x 3 - x 2, x 3 - x 5⟫ := by
   have hCR := h38_dom C.hF

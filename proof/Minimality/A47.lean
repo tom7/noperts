@@ -12,14 +12,14 @@ open Minimality
 
 namespace Minimality.A47
 
-/-! # Astra A47 sec. 1-3 (the `[proved]` parts), abstract form
+/-! # A47: the wall lemmas, abstract form
 
 Everything is stated for a general real inner product space `V` or for plain reals, except the last
 theorems that mention `Copl2456`, `LexAny`, `FacetCellF` (these live on `x : Fin 7 → ℝ³`). -/
 
 /-! ## (1) wall coordinates: `chi, psi > 0`, shape constraints (6), (7) -/
 
-/-- Core of `chi, psi > 0` (A47 sec. 1b): from `h012(3) > 1` (that is `r mu < p + q - 1`), `q <= 1`,
+/-- Core of `chi, psi > 0`: from `h012(3) > 1` (that is `r mu < p + q - 1`), `q <= 1`,
 `w p = q + r - 1`, the diagonal cap row `g + i <= w (X + i)`, one gets `j < X + i`. -/
 private theorem j_lt_Xi {g X i j k p q r w μ : ℝ} (hg : 0 < g) (hd : i ^ 2 < g * X) (hX : 0 < X)
     (hi : 0 ≤ i) (hj : 0 ≤ j) (hk : 0 ≤ k) (hp : 0 < p) (hw : 0 < w)
@@ -46,10 +46,10 @@ private theorem j_lt_Xi {g X i j k p q r w μ : ℝ} (hg : 0 < g) (hd : i ^ 2 < 
   by_contra hcon; push Not at hcon
   linarith only [mul_le_mul_of_nonneg_left hcon hw.le, hi, hdiag, h6, hcon, hw]
 
-/-- **chi, psi > 0 on the N2 wall** (A47 sec. 1b), in the Gram coordinates `g, X, Y, i, j, k`:
+/-- **chi, psi > 0 on the N2 wall**, in the Gram coordinates `g, X, Y, i, j, k`:
 `chi = X + k + i - j > 0` and `psi = Y + k + j - i > 0`, from both A8 packages (`h012(3) > 1` and its
 mirror) and the two diagonal cap rows.  Pure real arithmetic; the abstract hypotheses are exactly the
-A8.pkg2 row `h012(3) > 1`, `q, r <= 1`, `w = (q+r-1)/p > 0`. -/
+`A8.pkg2` row `h012(3) > 1`, `q, r <= 1`, `w = (q+r-1)/p > 0`. -/
 theorem chi_psi_pos {g X Y i j k p q r w μ μ' : ℝ} (hg : 0 < g) (hX : 0 < X) (hY : 0 < Y)
     (hdX : i ^ 2 < g * X) (hdY : j ^ 2 < g * Y)
     (hi : 0 ≤ i) (hj : 0 ≤ j) (hk : 0 ≤ k) (hp : 0 < p) (hw : 0 < w)
@@ -171,7 +171,7 @@ def Bad (c e Q' S y : ℝ) : Prop := 0 < c - y * e ∧ Q' - y * S < 0
 
 /-! ## (2b) the covering requirements (11) and their consequences (2c) -/
 
-/-- The three requirements (11) on the wall leaf (Astra A47 2b): both sides are good below
+/-- The three requirements on the wall leaf: both sides are good below
 `min(p, y*)`; both are bad on `(y*, p)` if `y* < p`; the union is dense on `(max(p, y*), ∞)`. -/
 structure Cover11 (B5 B4 : ℝ → Prop) (p ys : ℝ) : Prop where
   avoid : ∀ y, 0 < y → y < p → y < ys → ¬ B5 y ∧ ¬ B4 y

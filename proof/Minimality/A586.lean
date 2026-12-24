@@ -4,12 +4,12 @@ public import Minimality.A583
 public import Minimality.Cell2Tie
 
 /-!
-# A586: four of the five `OpenA583` conjuncts (Carbon A586, w727/A586.md), referee version
+# A586: four of the five `OpenA583` conjuncts
 
-* `a586_n3_neg` (1a): `⟪N3, V025⟫ < 0` from `d ≤ 1`, `⟪N5, V025⟫ > 0`, OB1.
-* `a586_n7_pos` (1b): `0 < ⟪N7, V025⟫` from `⟪N4, V025⟫ < 0`, `⟪N1, V025⟫ > 0`, `CbarIn`.
-* `a586_not_double` (5): `¬ (h3 = 1 ∧ h6 = 1)`.
-* `a586_tie46` (4): `h4 = h6` tie-break, from `PD`, `F1 > 0`, `α < 0`, `c > 1`, `B + δ > 0`.
+* `a586_n3_neg`: `⟪N3, V025⟫ < 0` from `d ≤ 1`, `⟪N5, V025⟫ > 0`, OB1.
+* `a586_n7_pos`: `0 < ⟪N7, V025⟫` from `⟪N4, V025⟫ < 0`, `⟪N1, V025⟫ > 0`, `CbarIn`.
+* `a586_not_double`: `¬ (h3 = 1 ∧ h6 = 1)`.
+* `a586_tie46`: `h4 = h6` tie-break, from `PD`, `F1 > 0`, `α < 0`, `c > 1`, `B + δ > 0`.
 -/
 
 @[expose] public section

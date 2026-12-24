@@ -8,7 +8,7 @@ public import Minimality.ChainTails3
 set_option autoImplicit false
 
 /-!
-# A72: the wall split keys K6 and K5 in general row form (Astra A72 sec. 2b-2e)
+# A72: the wall split keys K6 and K5 in general row form
 
 Frame `x1 = 0`, `A = x0 - x1`, `B = x2 - x1`, `C = x6 - x1`, `dd = det3 A B C`.
 View: `R = -xs A + y B + f C` (`xs, y, f > 0`) on facet 046 (`n4(R) = 0`), then the tilt `-A`

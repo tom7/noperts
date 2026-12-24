@@ -8,7 +8,7 @@ public import Minimality.Type24ChamberAssembly
 public import Minimality.Type24CornerOpen
 
 /-!
-# HT231 (`A318` G14): Geometric Chain Assembly over `CoreRestDomain`
+# Geometric chain assembly over `CoreRestDomain`
 
 Defines the geometric box predicates (`BoxL1`, `BoxL2`, `BoxL3`, `BoxL1a`, `BoxL1b`, and `pi24` mirrors
 `BoxR1`, `BoxR2`, `BoxR3`, `BoxR1a`, `BoxR1b`) and the named `CoreRestDomain`-restricted tail/glue
@@ -33,7 +33,7 @@ open Minimality.FootView126 Minimality.FootView025
 
 namespace Minimality.ChainAssembly
 
-/-! ### 1. Geometric box predicates (`A318` Section 2) -/
+/-! ### 1. Geometric box predicates -/
 
 /-- Closed box `cl(L1)`: `n_4 · V ≤ 0 ∧ n_7 · V ≤ 0`. -/
 @[expose] public def BoxL1 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
@@ -71,7 +71,7 @@ namespace Minimality.ChainAssembly
 @[expose] public def BoxR1b (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
   BoxL1b (x ∘ pi24) (sym24 F)
 
-/-! ### 2. Named glue & hypothesis tail `Prop`s (`A318` / `A320`) -/
+/-! ### 2. Named glue & hypothesis tail `Prop`s -/
 
 private theorem yf_pi24_4_eq {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     Yf (x ∘ pi24) 4 0 = Yf x 5 0 ∧ Yf (x ∘ pi24) 4 1 = Yf x 5 2 ∧
@@ -101,7 +101,7 @@ private theorem yf_pi24_4_eq {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     simpa [Matrix.mulVec_mulVec, Matrix.nonsing_inv_mul _ hu, Matrix.one_mulVec] using hinv
   exact ⟨congrFun hzu 0, congrFun hzu 2, congrFun hzu 1⟩
 
-/-- **A318 `[G12a]` (`016`-UP at `V025 x`):**
+/-- **`[G12a]` (`016`-UP at `V025 x`):**
 From `OB1 x`, `OB1 (x ∘ pi24)`, `0 < Yf x 5 2`, and `BoxR1 x F` (`⟪(sym24 F).N 4, V012 (x ∘ pi24)⟫ ≤ 0`),
 `016` (`F.N 1`) is strictly UP at `V025 x`. -/
 public theorem g9_016_up {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)

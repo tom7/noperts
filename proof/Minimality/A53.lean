@@ -9,11 +9,11 @@ public import Minimality.A50d
 set_option autoImplicit false
 
 /-!
-# Astra A53: `A49.ResPos` (`PltLeft`, `t < 1`, `k > 0`)
+# A53: `A49.ResPos` (`PltLeft`, `t < 1`, `k > 0`)
 
-Pure scalar part (A53 sec. 2, 3) first (`scalarCore`); then the A50 sec. 2 cuts in general metric (`cutB_core`, `cutS_core`,
+Pure scalar part first (`scalarCore`); then the cuts in general metric (`cutB_core`, `cutS_core`,
 from `A50d.splitMH` / `A50d.lex01234`), the facet-235 endpoint cut `cutQ`, and the wiring `resPos`.
-Notation (A53): `A = x0-x1, B = x2-x1, C = x6-x1`; `x3 = (p,q,r)`, `x4 = (a,b,c)`, `x5 = (d,e,f)`;
+Notation: `A = x0-x1, B = x2-x1, C = x6-x1`; `x3 = (p,q,r)`, `x4 = (a,b,c)`, `x5 = (d,e,f)`;
 Gram `g, i, j, k, X, Y`; projected `lam = i/X, nu = k/X, gp = g - lam i, Yp = Y - nu k, jp = j + lam k`,
 `G0 = gp/Yp, rho = jp/Yp`; `Fd = f/d`, `eta = f/(d+e-1)`.
 -/
@@ -24,7 +24,7 @@ open Minimality.A49s1 (Gq)
 
 /-! ## pure algebra -/
 
-/-- A53 (1): `aq > bp`, `D = c - 1 > 0`, `eta (a+b) < D`. -/
+/-- `aq > bp`, `D = c - 1 > 0`, `eta (a+b) < D`. -/
 private theorem st1 {p q r a b c w I J eta : ℝ} (hp : 0 < p) (hq : 0 < q) (hr : 1 < r) (ha : 0 < a) (hb : 0 < b)
     (hwp : w * p = q + r - 1) (e8a : I * p + J * q = 1 - r) (e8b : I * a + J * b = 1 - c)
     (hJ1 : J < 1) (hJI : I ≤ J) (h7 : b + c - 1 < w * a) (heta : eta * (p + q) < r - 1) :
@@ -47,13 +47,13 @@ private theorem st1 {p q r a b c w I J eta : ℝ} (hp : 0 < p) (hq : 0 < q) (hr 
     nlinarith [mul_lt_mul_of_pos_left heta (add_pos ha hb)]
   exact lt_of_mul_lt_mul_right this (add_pos hp hq).le
 
-/-- the orthogonal projection perpendicular to `B` (A53 sec. 2). -/
+/-- the orthogonal projection perpendicular to `B`. -/
 private theorem gq_proj (g i j k X Y lam nu a0 a1 a2 b0 b1 b2 : ℝ) (hl : lam * X = i) (hn : nu * X = k) :
     Gq g i j k X Y a0 a1 a2 b0 b1 b2 = (g - lam * i) * a0 * b0 - (j + lam * k) * (a0 * b2 + a2 * b0) +
       (Y - nu * k) * a2 * b2 + X * (a1 - lam * a0 - nu * a2) * (b1 - lam * b0 - nu * b2) := by
   subst hl hn; unfold Gq; ring
 
-/-- `mu = lam + (1 + nu) rho` (A53 sec. 2). -/
+/-- `mu = lam + (1 + nu) rho`. -/
 private theorem mu_eq53 {i j k X Y lam nu rho Yp jp mu : ℝ} (hl : lam * X = i) (hn : nu * X = k)
     (hYp : Yp = Y - nu * k) (hjp : jp = j + lam * k) (hrho : jp = rho * Yp) (hX : 0 < X) (hYp0 : 0 < Yp)
     (hmu : mu * (X * Y - k ^ 2) = i * (Y + k) + j * (X + k)) : mu = lam + (1 + nu) * rho := by
@@ -65,7 +65,7 @@ private theorem mu_eq53 {i j k X Y lam nu rho Yp jp mu : ℝ} (hl : lam * X = i)
   have hp : 0 < X * (Y - nu * (nu * X)) := mul_pos hX hYp0
   exact mul_right_cancel₀ hp.ne' (e2.trans e.symm)
 
-/-- A53 (6) from A50 (16) in projected form `c (rho + z) <= a (G0 + z rho)`, `z >= 1`. -/
+/-- From the cut at `xB` (`cutB_core`), in projected form `c (rho + z) <= a (G0 + z rho)`, `z >= 1`. -/
 private theorem proj6 {a c G0 rho z : ℝ} (ha : 0 < a) (hz : 1 ≤ z) (hrho : 0 ≤ rho) (hG : rho ^ 2 < G0)
     (h4 : c * (rho + z) ≤ a * (G0 + z * rho)) : c + (c - a) * rho ≤ a * G0 := by
   have hpos : 0 < rho + z := by linarith
@@ -76,13 +76,13 @@ private theorem proj6 {a c G0 rho z : ℝ} (ha : 0 < a) (hz : 1 ≤ z) (hrho : 0
   have := le_of_mul_le_mul_right key hpos
   nlinarith
 
-/-- A53 (5): `w >= c / a` from (16) and `P . Z(xB) >= 0`. -/
+/-- `w >= c / a` from the cut at `xB` and `P . Z(xB) >= 0`. -/
 private theorem w_ge {a c w G0 rho z : ℝ} (hpz : 0 < rho + z) (h4 : c * (rho + z) ≤ a * (G0 + z * rho))
     (hPZ : G0 + z * rho ≤ w * (rho + z)) (ha : 0 < a) : c ≤ a * w := by
   have : c * (rho + z) ≤ a * w * (rho + z) := by nlinarith [mul_le_mul_of_nonneg_left hPZ ha.le]
   exact le_of_mul_le_mul_right this hpz
 
-/-- A53 (7): `L + lam + rho <= F < eta`. -/
+/-- `L + lam + rho <= F < eta`. -/
 private theorem f_bds {d e f L K lam nu rho mu Fd eta : ℝ} (hd : 0 < d) (hf : 0 < f) (hK : 0 ≤ K) (hnu : 0 ≤ nu)
     (hrho : 0 ≤ rho) (hRA : 1 ≤ e + f - d * mu) (hmu : mu = lam + (1 + nu) * rho) (E5 : L * d + K * f = 1 - e)
     (hFd : Fd * d = f) (heta : eta * (d + e - 1) = f) (he1 : e < 1) (hde : 0 < d + e - 1) :
@@ -98,7 +98,7 @@ private theorem f_bds {d e f L K lam nu rho mu Fd eta : ℝ} (hd : 0 < d) (hf : 
     have : Fd * d < eta * d := by nlinarith
     exact lt_of_mul_lt_mul_right this hd.le
 
-/-- A53 (8), first part: `c nu <= a (eta - rho)^2` (from the facet-235 endpoint (9)). -/
+/-- `c nu <= a (eta - rho)^2` (from the facet-235 endpoint cut). -/
 private theorem nu_bd {a b c L K lam nu rho G0 Fd eta : ℝ} (ha : 0 < a) (ha1 : a < 1) (hb : 0 < b)
     (hK : 0 ≤ K) (hnu : 0 ≤ nu) (hrho : 0 ≤ rho) (hLl : 0 < L + lam)
     (h6 : c + (c - a) * rho ≤ a * G0) (hF : L + lam + rho ≤ Fd) (hFe : Fd < eta) (hE : eta * (a + b) < c - 1)
@@ -120,7 +120,7 @@ private theorem nu_bd {a b c L K lam nu rho G0 Fd eta : ℝ} (ha : 0 < a) (ha1 :
     nlinarith [mul_le_mul_of_nonneg_right h0 (by linarith : (0:ℝ) ≤ Fd - rho)]
   nlinarith [mul_le_mul_of_nonneg_left hC ha.le, mul_nonneg (by linarith : (0:ℝ) ≤ c) hK]
 
-/-- A53 (8), second part: `k / Y <= (a/c) min(1, eta^2)`, and `X <= Y + j`, `j <= rho Y`. -/
+/-- `k / Y <= (a/c) min(1, eta^2)`, and `X <= Y + j`, `j <= rho Y`. -/
 private theorem kY_bd {a c g i j k X Y w lam nu rho eta Yp jp : ℝ} (ha : 0 < a) (hw : c ≤ a * w) (hac : a < c)
     (hi : 0 ≤ i) (hj : 0 ≤ j) (hk : 0 ≤ k)
     (hm1 : w * (X + i) ≤ g + i) (hm2 : g + j ≤ w * (Y + j)) (hPP : 0 ≤ g - w * i - w * j - w ^ 2 * k)
@@ -157,7 +157,7 @@ private theorem kY_bd {a c g i j k X Y w lam nu rho eta Yp jp : ℝ} (ha : 0 < a
       nlinarith [mul_le_mul_of_nonneg_left hpoly (mul_nonneg ha.le hYpos)]
     linarith
 
-/-- the slope cut (A50 (11)) multiplied by `b`: A53 before (11). -/
+/-- the slope cut multiplied by `b`. -/
 private theorem slope_est {a b c i j k X Y l rho eta : ℝ} (ha : 0 < a) (hb : 0 < b) (hb1 : b < 1) (hc1 : 1 < c)
     (hY : 0 < Y) (hk : 0 ≤ k) (hik : i ≤ k) (hlb : l * b = a + c - 1)
     (hslope : l * (c * Y - a * j) ≤ a * i + c * k + (1 - b) * (X - l * k))
@@ -177,7 +177,7 @@ private theorem slope_est {a b c i j k X Y l rho eta : ℝ} (ha : 0 < a) (hb : 0
   nlinarith [mul_lt_mul_of_pos_left hj' (mul_pos hM0 ha), mul_le_mul_of_nonneg_left hj'.le
     (mul_pos hb (by linarith : (0:ℝ) < 1 - b)).le, mul_le_mul_of_nonneg_left hik (mul_pos hb ha).le]
 
-/-- A53 (12) case analysis: pure. -/
+/-- Case analysis: pure. -/
 private theorem shape10_core {a b D E0 : ℝ} (ha : 0 < a) (ha1 : a < 1) (hb : 0 < b) (hb1 : b < 1) (hD : 0 < D)
     (hE : E0 * (a + b) = D)
     (H1 : (a + D) * (1 + b * E0) < b * (1 - b) * (1 + E0) + 2 * a * b * E0)
@@ -203,7 +203,7 @@ private theorem shape10_core {a b D E0 : ℝ} (ha : 0 < a) (ha1 : a < 1) (hb : 0
         rw [← hE]; nlinarith [mul_pos (mul_pos ha ha) hE0]
       nlinarith [mul_pos ha hD]
 
-/-- `X - l k > 0` from `B . u > 0` (A50 2b). -/
+/-- `X - l k > 0` from `B . u > 0`. -/
 private theorem xlk_pos {i k X l al be ga : ℝ} (hal : 0 < al) (hbe : 0 < be) (hk : 0 ≤ k) (hik : i ≤ k)
     (hBu : 0 < al * i + be * X - ga * k) (h4u : al + l * be < ga) : 0 < X - l * k := by
   have : al * i + be * X - ga * k ≤ be * (X - l * k) := by
@@ -211,7 +211,7 @@ private theorem xlk_pos {i k X l al be ga : ℝ} (hal : 0 < al) (hbe : 0 < be) (
   have h := lt_of_lt_of_le hBu this
   by_contra hc; push Not at hc; nlinarith [mul_nonneg hbe.le (neg_nonneg.2 (sub_nonpos.2 hc))]
 
-/-- A53 (3): `xB < x6` (`B . Z(x6) >= B . u / alpha > 0`). -/
+/-- `xB < x6` (`B . Z(x6) >= B . u / alpha > 0`). -/
 private theorem xb_lt {i k X l al be ga L K x6 xB : ℝ} (hal : 0 < al) (hk : 0 ≤ k) (hK : 0 ≤ K) (hl : 0 < l)
     (hBu : 0 < al * i + be * X - ga * k) (h6u : be = L * al - K * ga) (h4u : al + l * be < ga)
     (hx6 : x6 * (1 + l * K) = L - K) (hXl : 0 < X - l * k) (hxB : xB * (X - l * k) = k - i) : xB < x6 := by
@@ -261,7 +261,7 @@ private theorem pz_pure {g i j k X Y w a b c l L K x6 xB : ℝ} (hb : 0 < b) (hl
   · have : xB = 0 := le_antisymm (hz ▸ hxB) hxB0
     subst this; simpa using hPH
 
-/-- A53 (14): `a tau > c alpha / gamma`, from `W . u <= 0` in projected form. -/
+/-- `a tau > c alpha / gamma`, from `W . u <= 0` in projected form. -/
 private theorem s14 {a c al ga tau xW lam nu Bu Au Cu gp jp G0 rho Yp : ℝ} (ha : 0 < a) (hc : 0 < c) (hal : 0 < al)
     (hag : al < ga) (hYp : 0 < Yp) (hrho : 0 ≤ rho) (hlam : 0 ≤ lam) (hnu : 0 ≤ nu) (hBu : 0 < Bu)
     (htau : 0 < tau) (hxW : 0 < xW) (h6 : c + (c - a) * rho ≤ a * G0)
@@ -281,7 +281,7 @@ private theorem s14 {a c al ga tau xW lam nu Bu Au Cu gp jp G0 rho Yp : ℝ} (ha
   have : c * al * (al * rho + ga) < a * tau * ga * (al * rho + ga) := by nlinarith
   exact lt_of_mul_lt_mul_right this hpos.le
 
-/-- A53 (15): `1 < a + a tau + b theta`. -/
+/-- `1 < a + a tau + b theta`. -/
 private theorem s15 {a b c d e f p q r s t tau θ : ℝ} (ha : 0 < a) (hc : 0 < c) (hf : 0 < f)
     (hs : 0 < s) (ht1 : t < 1) (htau : 0 < tau)
     (hx0 : p - 1 = s * (a - 1) + t * (d - 1)) (hx1 : q = s * b + t * e) (hx2 : r = s * c + t * f)
@@ -299,7 +299,7 @@ private theorem s15 {a b c d e f p q r s t tau θ : ℝ} (ha : 0 < a) (hc : 0 < 
   have := lt_of_mul_lt_mul_left h2 (mul_pos hs hc).le
   linarith
 
-/-- A53 sec. 3, `J <= 0`. -/
+/-- The case `J <= 0`. -/
 private theorem fin_le {a b c tau xW J θ : ℝ} (ha : 0 < a) (hb : 0 < b) (hM0 : a + c - 1 < 1 - b) (hxW : 0 < xW)
     (hJ : J ≤ 0) (h13 : a * tau = (c - 1) + (b + a * xW) * J) (hθ1 : θ < 1)
     (h15 : 1 < a + a * tau + b * θ) : False := by
@@ -307,7 +307,7 @@ private theorem fin_le {a b c tau xW J θ : ℝ} (ha : 0 < a) (hb : 0 < b) (hM0 
   nlinarith [mul_lt_mul_of_pos_left hθ1 hb]
 
 set_option maxHeartbeats 1600000 in
-/-- A53 (16), the `J > 0` shape bounds. -/
+/-- The `J > 0` shape bounds. -/
 private theorem jpos16 {p q r a b c w I J eta Y k : ℝ} (hp : 0 < p) (hq : 0 < q) (ha : 0 < a) (hb : 0 < b)
     (hc1 : 1 < c) (hwp : w * p = q + r - 1) (e8a : I * p + J * q = 1 - r) (e8b : I * a + J * b = 1 - c)
     (hJ0 : 0 < J) (hJ1 : J < 1) (hw : c ≤ a * w) (hbp : b * p < a * q) (hr : 1 < r)
@@ -384,7 +384,7 @@ private theorem jpos16 {p q r a b c w I J eta Y k : ℝ} (hp : 0 < p) (hq : 0 < 
     exact lt_of_mul_lt_mul_right h3 (by linarith)
   exact ⟨j4, j1, j8, j9, j10⟩
 
-/-- `Y' > 15 Y / 16` (A53 before (17)). -/
+/-- `Y' > 15 Y / 16`. -/
 private theorem yp_bd {a c k nu eta Y Yp : ℝ} (ha : 0 < a) (hac : a < c) (hnu : 0 ≤ nu) (hY : 0 < Y)
     (heta0 : 0 ≤ eta) (heta : eta < 1 / 4) (hYp : Yp = Y - nu * k) (hnb : c * nu ≤ a * eta ^ 2)
     (hkY : c * k ≤ a * eta ^ 2 * Y) : 15 * Y < 16 * Yp := by
@@ -398,7 +398,7 @@ private theorem yp_bd {a c k nu eta Y Yp : ℝ} (ha : 0 < a) (hac : a < c) (hnu 
     exact lt_of_mul_lt_mul_left this hc.le
   rw [hYp]; nlinarith [mul_le_mul_of_nonneg_left h2.le hnu, mul_lt_mul_of_pos_right h1 hY]
 
-/-- A53 (17): `theta <= 16 D / 15` (`d < 1`). -/
+/-- `theta <= 16 D / 15` (`d < 1`). -/
 private theorem theta17 {a c d e f g i j k w eta Y Yp gp D : ℝ} (ha : 0 < a) (hc : 0 < c) (hd1 : d < 1) (he : 0 < e)
     (hi : 0 ≤ i) (hj : 0 ≤ j) (hk : 0 ≤ k) (hw0 : 0 < w) (hY : 0 < Y)
     (hNP : 0 ≤ (d - 1) * (g - w * j) - e * (i + w * k) + f * (w * Y - j))
@@ -419,7 +419,7 @@ private theorem theta17 {a c d e f g i j k w eta Y Yp gp D : ℝ} (ha : 0 < a) (
   have : (c * Y) * (15 * (1 - d)) < (c * Y) * (16 * D * e) := by nlinarith
   exact lt_of_mul_lt_mul_left this (mul_pos hc hY).le
 
-/-- A53 sec. 3, `J > 0`: the final contradiction (13)-(18). -/
+/-- The case `J > 0`: the final contradiction. -/
 private theorem fin_gt {a b c tau xW L K J θ : ℝ} (ha : 0 < a) (hb : 0 < b) (htau : 0 < tau)
     (hxW : xW = L + K * tau) (hLD : L < c - 1) (hK : 0 ≤ K) (hKL : K < L)
     (h13 : a * tau = (c - 1) + (b + a * xW) * J) (hJ0 : 0 < J) (hJb : J * (c - b) < c - 1)
@@ -444,7 +444,8 @@ private theorem fin_gt {a b c tau xW L K J θ : ℝ} (ha : 0 < a) (hb : 0 < b) (
     nlinarith [mul_nonneg (mul_nonneg hD.le hJ0.le) (mul_nonneg hb.le hθ0)]
   nlinarith
 
-/-- (11) -> (12) input: `M0 (1 + b E0) < b B0 (1 + E0) + 2 a b Φ` from the slope estimate and `c k <= a Φ Y`. -/
+/-- Input of the case analysis: `M0 (1 + b E0) < b B0 (1 + E0) + 2 a b Φ` from the slope estimate and
+`c k <= a Φ Y`. -/
 private theorem h12_slope {a b c k Y eta E0 Φ : ℝ} (ha : 0 < a) (hb : 0 < b) (hb1 : b < 1) (hc1 : 1 < c) (hac : a < c)
     (hY : 0 < Y) (hk : 0 ≤ k) (hE : E0 * (a + b) = c - 1) (hη : eta ≤ E0)
     (hsl : ((a + c - 1) * (c - a * eta) - b * (1 - b) * (1 + eta)) * Y < b * (a + c) * k)
@@ -473,7 +474,7 @@ private theorem le0_of_mul {X φ : ℝ} (hφ : 0 < φ) (h : X * φ ≤ 0) : X �
 private theorem nn_of_mul {X φ : ℝ} (hφ : 0 < φ) (h : 0 ≤ X * φ) : 0 ≤ X := by
   by_contra hc; push Not at hc; linarith [mul_neg_of_neg_of_pos hc hφ]
 
-/-- the projected Gram facts (A53 sec. 2 setup). -/
+/-- the projected Gram facts. -/
 private theorem proj_setup {g i j k X Y lam nu gp Yp jp : ℝ} (hX : 0 < X) (hS : 0 < X * Y - k ^ 2)
     (hD : 0 < g * (X * Y - k ^ 2) - Y * i ^ 2 - 2 * i * j * k - X * j ^ 2)
     (hlam : lam * X = i) (hnu : nu * X = k) (hgp : gp = g - lam * i) (hYp : Yp = Y - nu * k)
@@ -494,8 +495,9 @@ private theorem div_eq {u v : ℝ} (hv : 0 < v) : ∃ w : ℝ, w = u / v ∧ w *
   ⟨u / v, rfl, div_mul_cancel₀ u hv.ne'⟩
 
 set_option maxHeartbeats 4000000 in
-/-- **The scalar core of A53**: all inputs in frame coordinates; the four cuts are A50 (16) at `xB` (`hcB`), the
-slope cut A50 (11) (`hcS`), the facet-235 endpoint A53 (9) (`hcQ`) and the A49 intersection cut `W . u <= 0` (`hcW`). -/
+/-- **The scalar core of A53**: all inputs in frame coordinates; the four cuts are the cut at `xB` (`hcB`),
+the
+slope cut (`hcS`), the facet-235 endpoint (`hcQ`) and the intersection cut `W . u <= 0` (`hcW`). -/
 theorem scalarCore {p q r a b c d e f s t w l L K I J g i j k X Y mu eta h xB : ℝ}
     (hp : 0 < p) (hq : 0 < q) (hr : 1 < r) (ha : 0 < a) (ha1 : a < 1) (hb : 0 < b) (hc : 0 < c)
     (hd : 0 < d) (he : 0 < e) (hf : 0 < f) (hs : 0 < s) (ht1 : t < 1)
@@ -738,7 +740,7 @@ namespace Minimality.A53
 
 variable {x : Fin 7 → ℝ³}
 
-/-! ## the A50 sec. 2 cuts in general metric (`12346` split at `Z(z)`, `01234` view at `Z(y)`) -/
+/-! ## the cuts in general metric (`12346` split at `Z(z)`, `01234` view at `Z(y)`) -/
 
 /-- a point just right of `a` where a linear function positive at `a` stays positive -/
 private theorem pick {V0 V1 a b : ℝ} (hab : a < b) (hV : 0 < V0 + V1 * a) :
@@ -755,7 +757,7 @@ private theorem pick {V0 V1 a b : ℝ} (hab : a < b) (hV : 0 < V0 + V1 * a) :
     have := mul_le_mul_of_nonpos_left hδ2 h.le
     linarith
 
-/-- The conditions of the `12346` split at `Z(z)`, `xB < z`, `z (1 + l K) <= L - K` (A50 2a/2c, A53 (3)). -/
+/-- The conditions of the `12346` split at `Z(z)`, `xB < z`, `z (1 + l K) <= L - K`. -/
 private theorem zconds {p q r a b c s t d e f l L K I J g i j k X Y z : ℝ}
     (hp : 0 < p) (hq0 : 0 < q) (hq1 : q < 1) (hr : 1 < r) (ha : 0 < a) (ha1 : a < 1) (hb : 0 < b)
     (hs : 0 < s) (ht1 : t < 1)
@@ -904,7 +906,7 @@ theorem pickL {V0 V1 a b : ℝ} (hab : a < b) (hV : 0 < V0 + V1 * b) :
   obtain ⟨z, h1, h2, h3⟩ := pick (V0 := V0) (V1 := -V1) (a := -b) (b := -a) (by linarith) (by linarith)
   exact ⟨-z, by linarith, by linarith, by linarith⟩
 
-/-- the pencil endpoints (A53 (3), first part): `X - l k > 0` and `xB < x6`. -/
+/-- the pencil endpoints: `X - l k > 0` and `xB < x6`. -/
 private theorem pencil {p q r d e f l L K g i j k X Y : ℝ} (hal : p < d) (hbe : e < q) (hk : 0 ≤ k) (hik : i ≤ k)
     (hK : 0 ≤ K) (hl : 0 < l) (hBu : 0 < Gq g i j k X Y 0 1 0 (p - d) (q - e) (r - f))
     (h4u : (d - p) + l * (q - e) < r - f) (E3 : L * p + K * r = 1 - q) (E5 : L * d + K * f = 1 - e) :
@@ -917,7 +919,7 @@ private theorem pencil {p q r d e f l L K g i j k X Y : ℝ} (hal : p < d) (hbe 
   have h6u : q - e = L * (d - p) - K * (r - f) := by linear_combination E3 - E5
   exact ⟨hXl, x6, hx6, xb_lt (sub_pos.2 hal) hk hK hl hBu' h6u h4u hx6 hXl hxB'⟩
 
-/-- A50 2b in scalar form: if the slope `(x4 - x2) . T` were positive while `(x4 - x2) . Z6 <= 0`, a view `Z(y)`,
+/-- In scalar form: if the slope `(x4 - x2) . T` were positive while `(x4 - x2) . Z6 <= 0`, a view `Z(y)`,
 `-1/l < y < xR < 0`, has the `01234` depth chain. -/
 theorem slope_pure {g i j k X Y p q r a b c w l x6 : ℝ} (hw : 0 < w) (hl : 0 < l) (hwl : 1 < w * l)
     (hp : 0 < p) (hq1 : q < 1) (hr : 0 < r) (ha1 : a < 1) (hb : 0 < b) (hk : 0 < k) (hi : 0 ≤ i)
@@ -1048,7 +1050,7 @@ theorem lexZy (F : S0xFac 9 s0x_S24 x) (hnl : ¬ Gen.LexAny F) {s t : ℝ} (hF :
     have : ⟪x 2 - x 1, A50d.Zl x y⟫ < 0 := by rw [cvB, A50d.cvZl, gram_cv]; exact dB
     rw [inner_sub_left] at this; linarith
 
-/-- **A50 (16) / A53 (4)**: `(x4 - x2) . Z(xB) <= 0`; a strict violation persists just right of `xB`, where the
+/-- **The cut at `xB`**: `(x4 - x2) . Z(xB) <= 0`; a strict violation persists just right of `xB`, where the
 `12346` split at `Z(z)` has all four depth rows strict. -/
 theorem cutB_core (F : S0xFac 9 s0x_S24 x) (hns : ¬ Gen.SplitAny F)
     {p q r a b c s t d e f w l L K I J g i j k X Y : ℝ}
@@ -1086,8 +1088,8 @@ theorem cutB_core (F : S0xFac 9 s0x_S24 x) (hns : ¬ Gen.SplitAny F)
   subst ep eq' er ea eb ec ew el eL eK eg ei ej ek eX eY
   exact splitZ F hns ha1 hq1 hw hb (by linarith) hφ6 hf0 hf6 hf4 hlb hz0 hzb hz6' hk23 hk34 dB dR hVz d6
 
-/-- **A50 (10)**: the slope cut `(x4 - x2) . T <= 0`, from the `12346` split at `Z6` (A50 (9)) and the `01234`
-view just left of the zero `xR` of `R . Z` (A50 (15)). -/
+/-- **The slope cut** `(x4 - x2) . T <= 0`, from the `12346` split at `Z6` and the `01234`
+view just left of the zero `xR` of `R . Z`. -/
 theorem cutS_core (F : S0xFac 9 s0x_S24 x) (hns : ¬ Gen.SplitAny F) (hnl : ¬ Gen.LexAny F)
     {p q r a b c s t d e f w l L K I J g i j k X Y : ℝ} (hF : H38Facts x F s t)
     (hJI8 : 0 ≤ ⟪F.N 8, x 2 - x 0⟫)
@@ -1132,7 +1134,7 @@ theorem cutS_core (F : S0xFac 9 s0x_S24 x) (hns : ¬ Gen.SplitAny F) (hnl : ¬ G
 
 /-! ## the geometric survivor cuts (named) -/
 
-/-- A53 (9) (A44 (11)/(12)): the facet-235 endpoint `y . Q <= 0`, `y = x2 - x5`, `Q` the column
+/-- The facet-235 endpoint `y . Q <= 0`, `y = x2 - x5`, `Q` the column
 `(-(X K + k), L k - i K, X L + i)` (`B . Q = n6(Q) = 0`); a violation is closed by the view `(Q, R, N)`, rim `06125`. -/
 def CutQ : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), PltLeft x F s t → t < 1 →
   Yf x 3 1 < 1 → 0 < gK x →
@@ -1146,7 +1148,7 @@ private theorem eq0_of_mul {X φ : ℝ} (hφ : 0 < φ) (h : X * φ = 0) : X = 0 
   · exact h
   · exact absurd h hφ.ne'
 
-/-! ## the facet-235 endpoint cut (A53 (9)): view `(Q, R, N)`, rim `06125` -/
+/-! ## the facet-235 endpoint cut: view `(Q, R, N)`, rim `06125` -/
 
 def c06125q : ZMod 5 → Fin 7 := ![0, 6, 1, 2, 5]
 private theorem c06125q_inj : Function.Injective c06125q := by decide
@@ -1175,7 +1177,7 @@ private theorem gq_prop (g i j k X Y a0 a1 a2 v0 v1 v2 Q0 Q1 σ : ℝ) (h0 : σ 
   unfold Gq; linear_combination (a0 * g - a1 * i - a2 * j) * h0 + (-(a0 * i) + a1 * X - a2 * k) * h1
 
 set_option maxHeartbeats 1600000 in
-/-- **A53 (9)**: the facet-235 endpoint cut.  If `y . Q > 0`, the view `Qv = u + hB R` (`B . Qv = 0`,
+/-- **The facet-235 endpoint cut.**  If `y . Q > 0`, the view `Qv = u + hB R` (`B . Qv = 0`,
 `Qv ∥ Q`) with tilts `R`, `N` has up set `{3,4,5,6,7,8}`, rim `06125`, chain `5 < 2 < 1 < 6`. -/
 theorem cutQ : CutQ := by
   intro x F s t h ht hq hk
@@ -1352,8 +1354,8 @@ theorem cutQ : CutQ := by
   exact cl06125 F _ _ _ f3 f4 f5 f6 f7 f8 g0 g1 g2 l52 l21 l16
 
 set_option maxHeartbeats 4000000 in
-/-- **A49.ResPos** (A53): `scalarCore` fed with the cuts `cutB_core` (A50 (16)), `cutS_core` (A50 (10)),
-`cutQ` (A53 (9)) and `W . u <= 0` (`A49s1.uW_nonpos`). -/
+/-- **A49.ResPos**: `scalarCore` fed with the cuts `cutB_core`, `cutS_core`,
+`cutQ` and `W . u <= 0` (`A49s1.uW_nonpos`). -/
 theorem resPos : A49.ResPos := by
   intro x F s t h ht hk
   have hF := h.1
@@ -1526,7 +1528,7 @@ theorem resPos : A49.ResPos := by
   rw [cvB, vS4 F 3 5, gram_cv] at hBu
   have v42 : x 4 - x 2 = capView x (Yf x 4 0) (Yf x 4 1 - 1) (Yf x 4 2) := by
     have := vS3 F 4 2 0 1 0 cvB; simpa using this
-  -- the two A50 cuts
+  -- the two cuts
   have hns := A48b.noSplit_of_dom F hCR
   have hnl := h38_hnl hF
   have hwl : 1 < omega3 x * omega4 x :=

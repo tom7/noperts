@@ -7,18 +7,18 @@ public import Minimality.OffBandT2T1
 /-!
 # A583: `R13` / `R14` on `CoreRestDomain` via a lex view at `V025`
 
-Referee of Carbon A583 (w727/a583t; exact census w727/a581t/np_m0.txt, 13,843 R13-oriented points).
-* `n4_v025_neg` (Theorem 1, Fact 1): `⟪N4, V025⟫ < 0` from `R13`'s `n3 < 0`, `n4 > 0` at `V126`, `OB1`, `CbarIn`,
+* `n4_v025_neg`: `⟪N4, V025⟫ < 0` from `R13`'s `n3 < 0`, `n4 > 0` at `V126`, `OB1`, `CbarIn`,
   Lemma M, `a, d ≤ 1`, `q, r ≤ 1`, `d + f > 1`, hole rows `2, 3`, and `M1` only when `K = o4 o5 - o5 - 2 ≤ 0`
-  (pure core `n4_f1_pos`: Carbon's two certificates, with `≤` where Carbon had `<`).
-* `fact3` / `fact3'` (Lemma 3): `h025 4 ≤ 1` (or `s ≤ 1`) ⇒ `h3 < h4 ∨ h3 < 0`.  NOTE: `h025 4 ≤ 1` is NOT a fact of
-  `R13`: it fails on 8,341 of the 13,843 census points.
-* `lexAny_v025` (Theorem 2, simplified): view `V025`, tilt `x0 - x2` (`x2 - x0` on one `D, D` branch), second tilt
-  `x1 - x0`: `LexAny` from the `V025` census signs, the `V025` facts with closed guards, and no double tie
+  (pure core `n4_f1_pos`: two certificates).
+* `fact3` / `fact3'`: `h025 4 ≤ 1` (or `s ≤ 1`) ⇒ `h3 < h4 ∨ h3 < 0`.  NOTE: `h025 4 ≤ 1` is NOT a fact of
+  `R13`: it fails at many exact R13 points.
+* `lexAny_v025`: view `V025`, tilt `x0 - x2` (`x2 - x0` on one `D, D` branch), second tilt
+  `x1 - x0`: `LexAny` from the `V025` signs, the `V025` facts with closed guards, and no double tie
   `h3 = h6 = 1`.  No `LC025Tie` / `LC025Fail` case split is needed (ties included).  `n8_nondeg`: the lex sign of `346`
   is never zero.
 * `r13_false`, `r14_false`, `lc126_red_core'`: on `CoreRestDomain`, `R13` and `R14` are empty modulo `RegionA583`
-  (region bits) and `OpenA583` (`N3 < 0`, `N7 > 0` at `V025`, the facts, the double tie): SAMPLED, not proved.
+  (region bits) and `OpenA583` (`N3 < 0`, `N7 > 0` at `V025`, the facts, the double tie), which are
+  hypotheses here.
 -/
 
 @[expose] public section

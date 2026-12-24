@@ -6,7 +6,7 @@ public import Minimality.Type29.PlanarS
 # Type 29: the wall of the edge cell E01
 
 The edge cell `E01` is never live for a Nopert (`EdgeStrata.no_edge_cell_live_of_nopert`).  On the main side its facing of 234 at
-`x0 - x1` is `-e (a - h) - g b < 0`, so its facing of 356 there is `≥ 0`: `(1 - t) a ≤ s (b + h)` (A180 (3), `U ≤ m`).
+`x0 - x1` is `-e (a - h) - g b < 0`, so its facing of 356 there is `≥ 0`: `(1 - t) a ≤ s (b + h)`.
 -/
 
 @[expose] public section
@@ -25,7 +25,7 @@ namespace Minimality.H29.WallE01
 
 variable {x : Fin 7 → ℝ³}
 
-/-- **Wall E01** (12-20): `(1 - t) a ≤ s (b + h)` on the main side. -/
+/-- **Wall E01**: `(1 - t) a ≤ s (b + h)` on the main side. -/
 def WallE01N (N : NF29 x) : Prop :=
   1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → (1 - N.t) * -N.a0 ≤ N.s * (N.b0 + N.h0)
 

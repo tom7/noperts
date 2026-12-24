@@ -142,7 +142,7 @@ private theorem lp_of_nonneg_pos {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 < b) : Lex
 /-- **1a (the generalized C-A cut).**  On the common crown, `K <= L` (`n6.(x6 - x0) <= 0`, i.e.
 `f6 x6 <= f6 x0`) forces `i <= k` (`B.(C-A) <= 0`).  View `(x6 - x0, -(x2 - x1))`, rim `01234`,
 up `{1,4,5,7,8}`. Crown inputs in the form used by `NSCrown2` (`R.H >= 0` is `CrownA.2.1`).  Extra
-input `hl`: `n4(B) < 0` (Astra's `l > 0`). -/
+input `hl`: `n4(B) < 0` (that is `l > 0`). -/
 theorem ca_cut (F : S0xFac 9 s0x_S24 x) {p q r w : ℝ}
     (hO : OB1 x) (hinj : Function.Injective x) (hw : 0 < w) (hp : 0 < p) (hr : 0 < r) (hq : q ≤ 1)
     (hwp : w * p = q + r - 1)

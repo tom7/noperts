@@ -11,10 +11,10 @@ public import Minimality.Type29.Tie356
 public import Minimality.Type29.WallA185
 
 /-!
-# Type 29, piece P1 (`q = 0`) closed by Astra A205 section 3
+# Type 29, piece P1 (`q = 0`) closed uniformly
 
-`openP1_full`: on `q = a (1 - k) - c (1 - h) = 0` the chamber (1) of A205 holds (section 1a), the exchange
-row `DQ ≥ 0` holds (`EndgameTie.dq_nonneg`), hence `m1 > 0` (A205 2c), and the rows (12) (`row12_0`),
+`openP1_full`: on `q = a (1 - k) - c (1 - h) = 0` the chamber conditions (1) hold, the exchange
+row `DQ ≥ 0` holds (`EndgameTie.dq_nonneg`), hence `m1 > 0`, and the rows (12) (`row12_0`),
 (13) (`Far.row_D`), (14) (`perpV0`), `(O - A) P ≥ 0` (`caseB0_rows`) contradict (`alg3c`).
 Replaces `WallP1.openP1_of` (no case split on `t c = s e`, `m1 = 0`, `RegionP1A/B`).
 -/
@@ -34,7 +34,7 @@ namespace Minimality.H29.P1A205
 
 variable {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ}
 
-/-- A205 section 3c in the frame `X = x4 - x1`, `Y = x5 - x1`, `P = x3 - x4`. -/
+/-- The algebraic contradiction in the frame `X = x4 - x1`, `Y = x5 - x1`, `P = x3 - x4`. -/
 private theorem alg3c (X Y P : ℝ³)
     (hq0 : a * (1 - k) = c * (1 - h)) (hh : 0 < h) (hhk : h < k) (hk1 : k < 1) (hha : h < a)
     (he : 0 ≤ e) (hck : k < c)
@@ -91,7 +91,7 @@ private theorem frT (x : Fin 7 → ℝ³) :
   unfold TT
   rw [show x 3 - x 1 = (x 3 - x 4) + (x 4 - x 1) by abel]; module
 
-/-- **Row (13)** (A205 3b): `(A - X) D ≤ 0`, via `Far.row_D`. -/
+/-- **Row (13)**: `(A - X) D ≤ 0`, via `Far.row_D`. -/
 private theorem row13_0 (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (hg : 0 < 1 + c - k) (hJ : a * (k - 1) - h * c < 0) (hk1 : k < 1) (hs1 : 1 < s)
     (hKh : h ≤ k * a - h * c) (hm1 : 0 < (1 + c - k) * (1 - b) - e * (a - h))
@@ -147,7 +147,7 @@ private theorem row13_0 (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a 
   have := Far.row_D N hN L hg hJ hk1 hBD hCD hED
   linarith
 
-/-- **Piece P1 closed** (`q = 0`), A205 section 3.  Root walls: `WallsN`, `WallMHN`, `WallHAN`, `WallHKCN` (as in
+/-- **Piece P1 closed** (`q = 0`).  Root walls: `WallsN`, `WallMHN`, `WallHAN`, `WallHKCN` (as in
 `openP1_of`), `WallGAN` (`c > k`, `h s ≤ a`), `P356N` (`K ≥ h`, `u ≥ 0`), `¬ StageGCells` (the cell III of the
 strict order). -/
 theorem openP1_full (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1)
@@ -186,7 +186,7 @@ theorem openP1_full (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDoma
     have := hD.hV
     unfold NF29.V at this
     linarith
-  -- K ≥ h (A205 1a; the tie branch of `WallH4U.wallH4U_of`, which uses no strict q)
+  -- K ≥ h (the tie branch of `WallH4U.wallH4U_of`, which uses no strict q)
   have h4 : N.h0 * (1 + -N.a2) ≤ N.h2 * -N.a0 := by
     by_cases hb : N.b0 < 1
     · have hE : ¬ Minimality.EdgeTie.LiveE24a2 N := (Minimality.EdgeStrata.no_edge_cell_live_of_nopert N hN hD).2.2.2.2.1
@@ -248,7 +248,7 @@ theorem openP1_full (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDoma
   have hNn : 0 < t * (k * a - h * c) + (s - 1) * (k * b + h * e) :=
     add_pos (mul_pos H.ht H.x0F4) (mul_pos (sub_pos.2 hs) (add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he)))
   have hDQ := EndgameTie.dq_nonneg N hN hD.hOB hD.ha2 hD.hb0 L H hNn ht hg hhk hL hF0
-  -- m1 > 0 (A205 2c)
+  -- m1 > 0
   have hm1 : 0 < (1 + c - k) * (1 - b) - e * (a - h) := by
     by_contra hm
     push Not at hm

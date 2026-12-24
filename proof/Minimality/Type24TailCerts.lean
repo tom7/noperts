@@ -5,7 +5,7 @@ public import Minimality.Type24ViewGen
 public import Minimality.Type24CoverK836Cell
 
 /-!
-# Type24TailCerts (`OB1-TAIL-ASYM.md` sec. 8, `LAB9-SYM.txt`)
+# Type24TailCerts
 
 Proves `halign` for EVERY `x` on the tail region `T`, and all `IDZERO`, `FORCED+`, and
 `T`-forced `PivValid` literals for `T286` (support 240, choices `01, 11, 21`) and `T287`

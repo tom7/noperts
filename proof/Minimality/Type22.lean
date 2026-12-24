@@ -11,7 +11,7 @@ public import Minimality.TripleTie
 /-!
 # Type 22 is Rupert
 
-Theorem N of `FEWER-FACES-PROOFS.md` §7, by the algebraic method of
+Theorem N, by the algebraic method of
 `Type10.lean`. Faces `A = 0134` (a quadrilateral), `D = 125`, `G = 246`,
 `N = 146`, `I = 256` (and others). View `P` along the line of the planes of `D`
 and `G` (through `x2`), view `Q` along that of `A` and `G` (through `x4`). In the

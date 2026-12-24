@@ -29,7 +29,6 @@ Let `G` be a real `n × n` matrix with a scaling vector `v` (`v_a (G v)_a = 1`, 
   `isRupert_corner_homothety_twin`: the same with the hypothesis read on the twin solid (same
   frame coordinates, Gram matrix `G̃`).
 
-Sources: Fable (MO, NF; CORNER-SO-IDEAS-FABLE §2), Gemini (LH; CORNER-SO-IDEAS-GEMINI, Wiles 1).
 -/
 
 @[expose] public section

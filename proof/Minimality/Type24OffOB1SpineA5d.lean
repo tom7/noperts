@@ -4,9 +4,9 @@ public import MathlibSubset
 public import Minimality.Type24ViewGen
 
 /-!
-# Type 24 off-`OB1`: the S3 sliver of the J0a locus, part d (job SPINEA5D)
+# Type 24 off-`OB1`: the S3 sliver of the J0a locus, part d
 
-nopert229 notes/SPINEA5-SPEC.md, section SPINEA5D.  With `e4 = x 4 - x 0`, `e5 = x 5 - x 0`, `p = x 6 - x 0`,
+With `e4 = x 4 - x 0`, `e5 = x 5 - x 0`, `p = x 6 - x 0`,
 `x 2 - x 6 = α e4 + β e5`, `g = ⟪e4,e4⟫`, `c = ⟪e4,e5⟫`, `q = ⟪e5,e5⟫`, `a = ⟪e4,p⟫`, `b = ⟪e5,p⟫`:
 * `spa5_u_gt_one`, `spa5_U1`, `spa5_z43`: the pure real lemmas;
 * `spa5_decomp`: `p = u e4 + v e5 + h N3` (inner product form) and the two crossing triple products;

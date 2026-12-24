@@ -2,7 +2,7 @@ module
 public import Minimality.A590
 
 /-!
-# A601: `RegionA583` discharged on `R13` / `R14` (Carbon A601, w727/A601.md)
+# A601: `RegionA583` discharged on `R13` / `R14`
 
 * `df_ge_one`: on `CoreRestDomain` with `q ≤ 1`, the mirror's `A8.pkg2` (via `A590.core_facts`) gives `1 ≤ d + f`.
 * With weak `1 ≤ d + f`: `l1a_w`, `l1b_w`, `l1b'_w`; `K = o4 o5 - o5 - 2 ≥ o3 > 0`, so `M1` is never needed.
@@ -126,7 +126,7 @@ theorem df_ge_one {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F
   have H : Facts (Yf x) s t := facts_of_fac F hCR.2.2.2.2.1 hCR.2.2.2.2.2.1 hCR.2.2.2.2.2.2.1
   linarith only [mul_nonneg H.p51.le hM0, hP2, hM0]
 
-/-! ### A601 (c): `A593.fdl_pure` with weak `l1a` / `l1b` (audit only; not used by the `K` route) -/
+/-! ### (c): `fdl_pure` with weak `l1a` / `l1b` (audit only; not used by the `K` route) -/
 
 private theorem fdl_pure_w {d e f o3 o4 o5 mu dl B : ℝ} (ho5 : 0 < o5) (hf : 0 < f) (hd : 0 < d) (hB : 0 < B)
     (h35 : 1 < o3 * o5) (h1a : o3 * o5 ≤ o5 + 1) (h1b : o3 + o5 + 2 ≤ o4 * o5)

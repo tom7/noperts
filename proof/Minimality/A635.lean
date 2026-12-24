@@ -8,7 +8,7 @@ public import Minimality.Res236K
 set_option autoImplicit false
 
 /-!
-# A635: exact general-G identities at `V126` on `Res236W` (Carbon A635, checked in Lean)
+# A635: exact general-G identities at `V126` on `Res236W` (checked in Lean)
 
 Notation: `G = Gm x`, `X = G11, Y = G22, i = -G01, j = -G02, k = -G12`, `M00 = X Y - k^2`,
 `V126 = capView (0, Y+k, X+k)`, `P0 = capView (M00, iY+jk, ik+Xj)` (so `G P0 = det G * e0`).

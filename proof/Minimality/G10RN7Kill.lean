@@ -9,7 +9,7 @@ public import Minimality.G13Corner8
 set_option linter.unusedSimpArgs false
 
 /-!
-# G10RN7Kill: shrinking `G10RN7Rem2` (Carbon A407)
+# G10RN7Kill: shrinking `G10RN7Rem2`
 
 On `RN7`: `h012 5 > 1`, so `V025 = r • V025v`, `r < 0`; `N7.V025 <= 0`, which kills the six `LC025Fail`
 patterns with `0 < N7.V025`; `N1, N5 > 0` at `V025` are automatic; pattern `#11` splits in two branches and

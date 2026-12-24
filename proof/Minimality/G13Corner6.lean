@@ -7,7 +7,7 @@ public import Minimality.G13Corner5
 set_option linter.unusedSimpArgs false
 
 /-!
-# G13Corner6: formalization of Carbon A387 (hand): the `<x2-x6, W> = 0` tie of `RN7m13_5`, the circle-236
+# G13Corner6: the `<x2-x6, W> = 0` tie of `RN7m13_5`, the circle-236
 view at `z2 = z6` (`t26`) on `RN7m13` half B and `RH4Rem`, and the corner `B1LCorner6`.
 -/
 
@@ -65,7 +65,7 @@ private theorem du_bb (a b : ℝ³) :
 private theorem cross_zero_left' (n : ℝ³) : Minimality.cross 0 n = 0 := by
   ext i; fin_cases i <;> simp [Minimality.cross]
 
-/-- **Four sign patterns (A387 section 0).**  For independent `a, b` and `N != 0` there is `v` with
+/-- **Four sign patterns.**  For independent `a, b` and `N != 0` there is `v` with
 `<N, v> > 0` and `<a, v>`, `<b, v>` of the same strict sign.  (`N` need not lie in `span(a, b)^perp`.) -/
 private theorem exists_v1 (a b N : ℝ³) (hc : Minimality.cross a b ≠ 0) (hN : N ≠ 0) :
     ∃ v : ℝ³, 0 < ⟪N, v⟫ ∧ ((0 < ⟪a, v⟫ ∧ 0 < ⟪b, v⟫) ∨ (⟪a, v⟫ < 0 ∧ ⟪b, v⟫ < 0)) := by
@@ -174,7 +174,7 @@ private theorem boxA_view_dec (F : S0xFac 9 s0x_S24 x) (u v1 v2 : ℝ³) (hu : u
 
 /-! ### 3. The tie `<x2 - x6, W> = 0` of `RN7m13_5` -/
 
-/-- **A387 section 0.**  The tie `<x2 - x6, W> = 0` (with `<x2 - x0, W> = 0 = <N2, W>`) is closed: choose
+/-- The tie `<x2 - x6, W> = 0` (with `<x2 - x0, W> = 0 = <N2, W>`) is closed: choose
 `v1` with `<N2, v1> > 0` and `<x2 - x0, v1>`, `<x6 - x2, v1>` of the same strict sign, and use the
 rims `0-2-6-4` / `0-2-6-3-4` at `(W, v1, W x v1)`. -/
 private theorem rn7_closed_tie (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
@@ -254,7 +254,7 @@ private theorem rn7_closed_tie (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreR
         Or.inl (by rw [show x 2 - x 6 = -(x 6 - x 2) by abel, inner_neg_left]; linarith)⟩)
     exact boxA_view_dec F W v1 _ hu hd fN0 fN2 fN4 fN5 fN7 fN3 o20 o62 o04
 
-/-! ### 4. The circle-236 view at `z2 = z6` (A387 section 1 / 2a) -/
+/-! ### 4. The circle-236 view at `z2 = z6` -/
 
 /-- Peak-free cycle conclusion in the form used by the `W7Mid` rim lemmas. -/
 def HUni {k : ℕ} {α : Type*} [LinearOrder α] (f : ZMod k → α) : Prop :=
@@ -354,7 +354,7 @@ private theorem zlw_26_lt (F : S0xFac 9 s0x_S24 x) {t : ℝ} (hz : zt x t 2 = zt
   · apply zlw_eq0_lt1 hz
     linarith
 
-/-- **Left regime (rim `0-6-2-5`), A387 section 1.**  `0 < t < t4`, `z2 = z6`, `z0 != z5`: Rupert, with
+/-- **Left regime (rim `0-6-2-5`).**  `0 < t < t4`, `z2 = z6`, `z0 != z5`: Rupert, with
 no further depth inequality. -/
 private theorem t26_left (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) {t : ℝ} (h0 : 0 < t) (h6 : t6 x < t)
     (h4 : t < t4 x) (h8 : t < t8 x) (hz : zt x t 2 = zt x t 6) (hne : zt x t 0 ≠ zt x t 5) :
@@ -405,7 +405,7 @@ private theorem t26_mid (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) {t : ℝ} (h4 :
   · exact isRupert_rim04625 F hC h4 h6 h2 h8
       (huni5_II _ (hinj (-1) (by norm_num)) u2 (zlw_lt_of_zt_lt (-1) t b) (zlw_lt_of_zt_lt (-1) t a))
 
-/-- **The `t26` good set (A387 sections 1, 2a).**  A circle parameter `t` in the window
+/-- **The `t26` good set.**  A circle parameter `t` in the window
 `(max(0, t6), min(t8, o3))` with `z2 = z6`, and the rim condition of the regime of `t`. -/
 def T26Good (x : Fin 7 → ℝ³) : Prop :=
   ∃ t : ℝ, 0 < t ∧ t6 x < t ∧ t < t8 x ∧ t < omega3 x ∧ zt x t 2 = zt x t 6 ∧
@@ -433,7 +433,7 @@ def RN7TieClosed (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
 def RN7m13_6 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
   RN7m13_5 x F ∧ ¬ RN7TieClosed x F ∧ ¬ T26Good x
 
-/-- **`RH4Rem6`**: `RH4Rem` minus the `t26` good set (view R1 of A387 section 2a). -/
+/-- **`RH4Rem6`**: `RH4Rem` minus the `t26` good set (view R1). -/
 def RH4Rem6 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop := RH4Rem x F ∧ ¬ T26Good x
 
 /-- **`B1LCorner6`**: `RN7m13_6 ∨ RH4Rem6`. -/

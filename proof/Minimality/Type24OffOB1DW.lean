@@ -15,9 +15,9 @@ open Finset
 open Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.Stmt Minimality.T24.Q45 Minimality.T24.A19
 
 /-!
-# Type 24 off `OB1`: horizontal views on the double wall (job OSPEC20)
+# Type 24 off `OB1`: horizontal views on the double wall
 
-nopert229 notes/OPENSPECIAL-STRATEGY.md section 2h.  On the double wall `a4 = a5 = 1` the faces `126` (`a = 0`) and
+On the double wall `a4 = a5 = 1` the faces `126` (`a = 0`) and
 `0345` (`a = 1`) are parallel, and every direction `m = α e4 + β e5` (`e4 = x 4 - x 0`, `e5 = x 5 - x 0`) is
 horizontal.  For `α, β > 0` (and `0 < s, t < 1 < s + t`) every facet sign of the views `(m, N3, N3)` and
 `(-m, N3, N3)` is derived: `012 016 025 046` are down at `m` at level 1 (through `0`), `235 236 346` up (`dw_n6`,

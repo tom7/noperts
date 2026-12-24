@@ -8,7 +8,7 @@ public import Minimality.G13Corner
 set_option linter.unusedSimpArgs false
 
 /-!
-# G13Corner3: formalization of Carbon A373 (identities at `N7.V012 = 0`, the `h4 = 1` branch, the
+# G13Corner3: identities at `N7.V012 = 0`, the `h4 = 1` branch, the
 two-subcase corner `B1LCorner3 = (R-N7) ∨ (R-H4)`)
 -/
 
@@ -236,7 +236,7 @@ private theorem stepB_rupert_lx (F : S0xFac 9 s0x_S24 x) (B : TCBase F) (h7n : �
     exact v012_rim6 F _ _ _ B.hVne fN0 hN6 hN8 fN1 fN2 fN3 fN4 hu6
   · exact absurd (zv_zero hd h.1 h.2.1 h.2.2) (n6_ne F)
 
-/-- **Step B (A369).** With `N8` lex-negative at `(V012, v1t τ, v2t τ)` and the level-1 conditions
+/-- **Step B.** With `N8` lex-negative at `(V012, v1t τ, v2t τ)` and the level-1 conditions
 `hc1, hc2, hc3`, either `IsRupert` or `h3 < 1 ∧ h3 < h4`. -/
 private theorem stepB_claims_lx (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (h4n : 0 ≤ ⟪F.N 4, V012 x⟫) (h7n : ⟪F.N 7, V012 x⟫ < 0) {τ : ℝ} (hτ : 0 < τ)
@@ -498,7 +498,7 @@ private theorem n4_n0_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDo
   have hk4 : 0 < -F.f 4 (x 1) := neg_pos.mpr (F.neg 4 1 (by decide))
   nlinarith [mul_pos hκpos hk4]
 
-/-- **The `N4.V012 = 0 ∧ h4 = 1` kill (A373 sec. 3).** -/
+/-- **The `N4.V012 = 0 ∧ h4 = 1` kill.** -/
 private theorem h4one_n4zero_closed (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hN4 : ⟪F.N 4, V012 x⟫ = 0) (hN7 : ⟪F.N 7, V012 x⟫ ≤ 0)
     (hg02 : Gm x 0 2 = 0) (hg12 : Gm x 1 2 = 0) (hh3 : 1 < h012 x 3) :
@@ -542,7 +542,7 @@ def RH4 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
   Yf x 4 0 + Yf x 4 1 = 1 ∧ Gm x 0 2 = 0 ∧ Gm x 1 2 = 0 ∧ ⟪F.N 4, V012 x⟫ < 0 ∧
     ⟪F.N 7, V012 x⟫ ≤ 0
 
-/-- **`B1LCorner3`**: what remains of `B1LCorner2` after A373. -/
+/-- **`B1LCorner3`**: what remains of `B1LCorner2` after the identities above. -/
 def B1LCorner3 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop := RN7 x F ∨ RH4 x F
 
 theorem b1l_closed3 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)

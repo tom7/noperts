@@ -5,9 +5,8 @@ public import Minimality.Type24OffOB1SpineA5n
 public import Minimality.Type24OffOB1SpineA5r
 
 /-!
-# Type 24 off-`OB1`: the J0b S3 cell, reversed-chain side (job J0BS3-A)
+# Type 24 off-`OB1`: the J0b S3 cell, reversed-chain side
 
-nopert229 notes/SPINEA5-SPEC.md, sections J0BS3, J0BS3-L.
 * `JbCtx`, `spa5b_ctx`, `spa5b_frame1`, `spa5b_Tq_geom`, facet lemmas `spa5b_N*`: the J0b frame (no J0a hypothesis);
 * `jb_L6`, `jb_L8`, `jb_L9`, `spa5b_chain`; `spa5b_S3r`: the S3r cell (`G < 0`) via `spa5b_Dm_of_letters`;
 * `spa5b_cell`: `ResJ0bT` off adjacent S2, split on `G < 0`; still takes `c1 < 1` and the S3f letter records.

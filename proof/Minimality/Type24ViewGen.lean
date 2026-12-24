@@ -4,7 +4,7 @@ public import MathlibSubset
 public import Minimality.Type24OffOB1DW
 
 /-!
-# Type24ViewGen: a generic off-`OB1` view lemma (job VIEWGEN, nopert229 notes/GENREV-OFFOB1.md, refactors 1, 2)
+# Type24ViewGen: a generic off-`OB1` view lemma
 
 Layer A (type-free rim certificate):
 * `robUniLex_of_cnf`: `RobUniLex z` for any cycle length `k` from strict lex pairs `z i < z j` given in CNF

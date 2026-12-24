@@ -6,7 +6,7 @@ public import Minimality.M4Type24
 /-!
 # Type24Chamber
 
-Type 24 OB1 chamber shape facts: six strict a3<om4 b3 style facts, ChamR real shadow, four Delta facts (nopert229 OB1-INEQ-MINING CHAMBER FACTS).
+Type 24 OB1 chamber shape facts: six strict a3<om4 b3 style facts, ChamR real shadow, four Delta facts.
 -/
 
 @[expose] public section

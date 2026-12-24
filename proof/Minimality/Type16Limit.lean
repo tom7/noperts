@@ -6,7 +6,7 @@ public import Minimality.Type16NF
 @[expose] public section
 
 /-!
-# Type 16 outside the HDN set and codimension 2 (`FEWER-FACES-PROOFS.md` §18.6 step 2, §19.8)
+# Type 16 outside the HDN set and codimension 2
 
 Every type-16 shape `K` is a limit of shapes `K_n` off the affine special positions of the cover
 (the sign conditions `Gen`, `R1`, `R2`; all polynomials in the seven normal-form parameters),

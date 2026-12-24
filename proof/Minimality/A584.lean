@@ -3,11 +3,11 @@ module
 public import Minimality.AxM
 
 /-!
-# A584: `Q* > 0` on the R16 tie slice (Carbon A584 Theorem 1) and the `Ax.m` row reductions (A584 Part 2A)
+# A584: `Q* > 0` on the R16 tie slice and the `Ax.m` row reductions
 
 * `qs_core` (pure): Lemma M (`p - 1 = s (a - 1) + t (d - 1)`, `q = s b + t e`, `r = s c + t f`), `t < 1`, facet `046`
   at `x5` (`d + f - ω4 e < 1`, `a + c - 1 = ω4 b`, `ω4 ≥ 0`), `q ≤ 1`, the tie depths `B p < A q`,
-  `A (e - q) ≤ B (d - p)` (`z3 < 0 ≤ z5 - z3` at `x0 - x2`) and `σ6 < 0` in Carbon's form
+  `A (e - q) ≤ B (d - p)` (`z3 < 0 ≤ z5 - z3` at `x0 - x2`) and `σ6 < 0` in the form
   `(p + r)(1 - e) < (d + f)(1 - q)` give `Q* = (1 - a) e - b (1 - d) > 0`.
 * `qs_pos`: the same from `S0xFac` (`σ6 = ⟪N6, x0 - x6⟫ < 0`; the facet `235` shape sign `p f - r d < 0` converts it).
 * `z21_u4_pos`, `z10_u4_nonpos`, `z53_u4`: rows `#0` and `#4` of `AxmRows` follow from `#1`, `#3`.
@@ -59,7 +59,7 @@ theorem step2_core {p q r a b c d e f s t o4 : ℝ} (ht1 : t < 1) (ho4 : 0 ≤ o
   rw [he4] at id
   nlinarith
 
-/-- **Theorem 1 (Carbon A584), pure core.**  `Q* = (1 - a) e - b (1 - d) > 0`. -/
+/-- **Pure core.**  `Q* = (1 - a) e - b (1 - d) > 0`. -/
 theorem qs_core {p q r a b c d e f s t o4 A B : ℝ} (hs : 0 ≤ s) (hp : 0 ≤ p) (hA : 0 < A) (hB : 0 < B)
     (ht1 : t < 1) (ho4 : 0 ≤ o4) (he4 : a + c - 1 = o4 * b) (hw5 : d + f - o4 * e < 1)
     (hM0 : p - 1 = s * (a - 1) + t * (d - 1)) (hM1 : q = s * b + t * e) (hM2 : r = s * c + t * f)

@@ -230,7 +230,7 @@ theorem orth_of_yu0 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t)
     rw [e, smul_smul, inv_mul_cancel₀ (by linarith), one_smul]
   exact orth235_of_w F C.hF C.hO (inv_pos.2 (by linarith)) hQ
 
-/-! ## (3) `PgOrth`, modulo the two sign contradictions of Astra 2c -/
+/-! ## (3) `PgOrth`, modulo the two sign contradictions -/
 
 /-- `y.N = 0`, `y.u < 0` is impossible (needs `T.N > 0` and rule 8 for all `h`). -/
 def OrthNeg : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), PgCtx x F s t →
@@ -247,7 +247,7 @@ theorem pgOrth_of (hn : OrthNeg) (hp : OrthPos) : A42ge.PgOrth := by
   · exact orth_of_yu0 F C hyN h
   · exact (hp x F s t C hyN h).elim
 
-/-! ## (2') Astra A45 sec. 2: `p = d` forces `T.u < 0` -/
+/-! ## (2') `p = d` forces `T.u < 0` -/
 
 set_option maxHeartbeats 1600000 in
 theorem eq5_scalar (w p e f g i j k X Y H L K : ℝ) (hw : 0 < w) (hp : 1 ≤ p) (he : 0 < e) (he1 : e < 1)
@@ -432,7 +432,7 @@ theorem Tneg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t)
   simp only [inner_add_right, real_inner_smul_right, eBB, eCC, eBC, eCB]
   linarith only [hsc]
 
-/-- (2) `PgEq5` (Astra A45 sec. 2): at `p = d` the supplied `T.u >= 0` is contradictory.  The hypotheses
+/-- (2) `PgEq5`: at `p = d` the supplied `T.u >= 0` is contradictory.  The hypotheses
 `1 < t`, `0 < y.N`, `0 <= y.u`, `D.u >= 0` are not used. -/
 theorem pgEq5 : PgYuP.PgEq5 := by
   intro x F s t C _ht _hB _hy h5 _hD hT

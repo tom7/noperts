@@ -6,7 +6,7 @@ public import Minimality.Type29K4
 @[expose] public section
 
 /-!
-# Type 29 from its facets: the normal form (`FEWER-FACES-PROOFS.md` §21.0, Lemma 21.1)
+# Type 29 from its facets: the normal form
 
 A type-29 point set (`IsCap29` over the octahedron `O = K − 6` with its facets `F`) has a normal
 form (`IsCap29.toNF29`): the frame `x 1; x 4 − x 1, x 5 − x 1, x 1 − x 3` is a basis

@@ -18,7 +18,7 @@ import Mathlib.Topology.GDelta.MetrizableSpace
 @[expose] public section
 
 /-!
-# Type 21 outside the HDN set and codimension 2 (`FEWER-FACES-PROOFS.md` §18.6 step 2)
+# Type 21 outside the HDN set and codimension 2
 
 Every type-21 shape `K` is a limit of shapes `K_n` off the affine special positions of the tier
 cover (`NoPlaneParallel`, the parallel clause of `GenPosTie`, the five planar equators, the far
@@ -32,7 +32,7 @@ double normal.
   `2; 0, 3, 6` (`Facets21.det_ne`), each facet function a multiple of a determinant
   (`Face16.eq_det`, `Facets21.exists_kappa`).
 * `isRupert_of_rimCert`, `isRupert_type21_facets`: a rim certificate at a view without
-  horizontal double normal gives Rupertness; Theorem 16.26 with the explicit special positions of
+  horizontal double normal gives Rupertness, with the explicit special positions of
   `not_type21_of_isNopert`, re-derived from the certificate form.
 * Normal-form shapes (`co21`, `nfShape21`, `Facets21.eq_nfShape`: `2 = 0`, `0 = e₁`, `3 = e₂`,
   `6 = e₃`, `5 = (p, 0, q)`, `4 = (0, r, s)`, `1 = (t, v, w)`), the special positions as one

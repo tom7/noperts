@@ -844,7 +844,7 @@ theorem mA3 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 3, -(x 0 - x 1)⟫ < 0 := by
   have := F.neg 3 1 (by decide)
   linarith
 
-/-- **`b2 > 0` on the crown** (Astra A32 sec. 1b), in the form `LexAny ∨ b2 > 0`:
+/-- **`b2 > 0` on the crown**, in the form `LexAny ∨ b2 > 0`:
 `CoreRestDomain`, `RN7`, `r > 1`, `a <= 1`, `d > 1`. -/
 theorem b2_lex {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hRN : G13Corner3Proof.RN7 x F) (hr : 1 < Yf x 3 2) (ha : Yf x 4 0 ≤ 1) (hd : 1 < Yf x 5 0) :
@@ -923,7 +923,7 @@ theorem b2_pos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s 
     0 < ⟪x 5 - x 0, x 2 - x 0⟫ :=
   (b2_lex hCR hRN hr ha hd).resolve_left hCR.2.1.1.2.2.2.1
 
-/-! ## (J) the `W` rows when `b2 > 0` (Astra A32 sec. 1c) -/
+/-! ## (J) the `W` rows when `b2 > 0` -/
 
 theorem w_rows_of_b2 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hRN : G13Corner3Proof.RN7 x F) (hr : 1 < Yf x 3 2) (hb2 : 0 < ⟪x 5 - x 0, x 2 - x 0⟫) :

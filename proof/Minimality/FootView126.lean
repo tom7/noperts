@@ -11,7 +11,7 @@ Proves:
 2. `lcTriAny_of_v126_cyc`: generic `LCRows F 5 2 6 1` (`LCTriAny F`) closer from any
    `S0xCycUD` rim (`k ≥ 3`) with `c 0 = 2`, `c 1 = 6`, `∀ i, c i ≠ 1`, and
    `IsCyclicUnimodal (skipAt ... 0)`.
-3. All 16 realizable rims of `LC126_26` (`c260`..`c263405`) and A314's 4 ring identities
+3. All 16 realizable rims of `LC126_26` (`c260`..`c263405`) and 4 ring identities
    `C1`–`C4` killing all 16/16 unrealizable masks (zero `FacetCellF` needed).
 4. `lc126_or_fail_core`: `OB1 x → 0 < s → 0 < t → hx3 → LCTriAny F ∨ LC126Fail x F ∨ LC126Tie x F`.
 5. `lc012_or_fail_core`: `OB1 x → 0 < s → 0 < t → hx3 → ¬ FacetCellF F → LCTriAny F ∨ Gen.LexAny F ∨ LC012Fail x F ∨ LC012Tie x F`.
@@ -656,7 +656,7 @@ private theorem lcTriAny_of_v126_cyc {N : ℕ} (hN : 2 ≤ N) [NeZero N]
     rw [ZMod.natCast_zmod_val] at hbase
     exact hstep i hi hbase q hq1 hq2
 
-/-! ### 3. The 16 realizable rims of `LC126_26` and A314's 4 ring identities `C1`–`C4` -/
+/-! ### 3. The 16 realizable rims of `LC126_26` and 4 ring identities `C1`–`C4` -/
 
 private def r260    : ZMod 3 → Fin 7 := ![2, 6, 0]
 private def r263    : ZMod 3 → Fin 7 := ![2, 6, 3]
@@ -754,7 +754,7 @@ private theorem not_altQuad_m126 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) 
   · rw [inner_m126_lt_iff F hM] at h1 h2 h3 h4; exact hno (Or.inl ⟨h1, h2, h3, h4⟩)
   · rw [inner_m126_lt_iff F hM] at h1 h2 h3 h4; exact hno (Or.inr ⟨h1, h2, h3, h4⟩)
 
-/-! #### A314 Identities C1, C2, C3 (I4), C4 -/
+/-! #### Identities C1, C2, C3 (I4), C4 -/
 
 private theorem c1_126_contra {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     {s t : ℝ} (H : Facts (Yf x) s t) (hB : 0 < B126 x)
@@ -1155,7 +1155,7 @@ private theorem run6_126 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (by change ¬ AltQuad126 ⟪x (c 1), footVec (x 2) (x 6) (x 1)⟫ ⟪x (c 3), footVec (x 2) (x 6) (x 1)⟫ ⟪x (c 4), footVec (x 2) (x 6) (x 1)⟫ ⟪x (c 5), footVec (x 2) (x 6) (x 1)⟫; exact not_altQuad_m126 F hMpos h1345)
     (by change ¬ AltQuad126 ⟪x (c 2), footVec (x 2) (x 6) (x 1)⟫ ⟪x (c 3), footVec (x 2) (x 6) (x 1)⟫ ⟪x (c 4), footVec (x 2) (x 6) (x 1)⟫ ⟪x (c 5), footVec (x 2) (x 6) (x 1)⟫; exact not_altQuad_m126 F hMpos h2345)
 
-/-- **HT228 (`LC126_26` core bridge):**
+/-- **`LC126_26` core bridge:**
 Every `[OB1]` + `[ChamR]` (`s, t > 0`) point either closes by `LC126_26` (`LCTriAny F`),
 hits `LC126Fail x F` (explicit 10 failing rims `#7`–`#16`), or hits `LC126Tie x F`.
 (Zero `FacetCellF` or `Gen.LexAny` needed.) -/
@@ -1342,7 +1342,7 @@ theorem lc126_or_fail_core
           (fun q hq hq5 => by fin_cases q <;> dsimp only at hq hq5 <;> first | exact absurd rfl hq5 | exact absurd hq (by decide) | exact h0V | exact h1V)
           (fun i hi => by fin_cases i <;> first | exact absurd rfl hi | decide) -- #1 (U,U,U,U,U)
 
-/-- **HT228 part (c) (`LC012_02` on all of `CoreRestDomain`):**
+/-- **`LC012_02` on all of `CoreRestDomain`:**
 Every `[OB1]`, `[ChamR]` (`s, t > 0`), `¬ FacetCellF F` point satisfies
 `LCTriAny F ∨ Gen.LexAny F ∨ LC012Fail x F ∨ LC012Tie x F`. -/
 theorem lc012_or_fail_core

@@ -11,9 +11,9 @@ public import Minimality.SilS0XD
 @[expose] public section
 
 /-!
-# Type 24, region A2 (`band > 1`): confirmed chain pieces (`A33-REFEREE`)
+# Type 24, region A2 (`band > 1`): chain pieces
 
-Formalizes the referee-confirmed pieces of Carbon A33 in `Minimality.T24.A20`:
+The pieces, in `Minimality.T24.A20`:
 1. `w63_syzygy`: `(omega3 x + 1) • (x 3 - x 6) + (1 - oblX6 x 3) • u27 x = muStar • u07 x`;
 2. `u07_alphaBound_id`, `z2_w63_eq`, `w63_z2gtz0_id`: the `U07-AlphaBound` and `W63-Z2gtZ0`
    Gram-coordinate identities (with `al = -⟪x 0 - x 1, x 2 - x 1⟫`, `ga = -⟪x 2 - x 1, x 6 - x 1⟫`);

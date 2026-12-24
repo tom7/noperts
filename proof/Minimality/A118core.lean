@@ -8,8 +8,9 @@ set_option autoImplicit false
 
 namespace Minimality.A118
 
-/-- Scalar hypotheses of Astra A118 sec. 1 (σ = 1-θ, η = 1-lam, `l = p L`, B = Rσ+κθ, S = R+dθ).
-Note that `l` appears only through `0 < l < 1`, `lam ≤ l` and (1); no formula for `L` is used. -/
+/-- Scalar hypotheses of the `A118` argument (σ = 1-θ, η = 1-lam, `l = p L`, B = Rσ+κθ, S = R+dθ).
+Note that `l` appears only through `0 < l < 1`, `lam ≤ l` and the inequality `h1`; no formula for `L` is
+used. -/
 structure Core (p m h κ u R lam θ d Q R0 l : ℝ) : Prop where
   hp : 0 < p
   hl0 : 0 < lam

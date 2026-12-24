@@ -31,10 +31,10 @@ noncomputable def D4H (x : Fin 7 → ℝ³) : ℝ := Yf x 4 0 * Hh x + Yf x 4 1 
 def PltRes (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
   Orth235 x F ∨ (RedA x ∧ Yf x 4 0 < 1 ∧ 0 ≤ ⟪F.N 8, x 2 - x 0⟫ ∧ 1 < D4H x ∧ 0 < Fv F 3 (Hh x))
 
-/-- (4a) `p < d => a < 1` (Astra A42 1b). -/
+/-- `p < d => a < 1`. -/
 def PltA (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop :=
   H38Res4 x F s t → Yf x 3 0 < Yf x 5 0 → Yf x 4 0 < 1
-/-- the one open part of (4a): `p < d`, `t < 1` (view `M` tilted by `A`, rim `0625`, A42 1b). -/
+/-- the one open part of `p < d => a < 1`: `p < d`, `t < 1` (view `M` tilted by `A`, rim `0625`). -/
 def PltALt1 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop :=
   H38Res4 x F s t → Yf x 3 0 < Yf x 5 0 → t < 1 → Yf x 4 0 < 1
 /-- (4b) `p < d => J >= I`. -/
@@ -43,12 +43,12 @@ def PltJ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop :=
 /-- (4c) `p < d => D4(H) > 1`. -/
 def PltD4 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop :=
   H38Res4 x F s t → Yf x 3 0 < Yf x 5 0 → 1 < D4H x
-/-- the common 256 lemma (Astra A42 1c). -/
+/-- the common 256 lemma. -/
 def Lem256 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop :=
   H38Facts x F s t → Open38 x → Yf x 4 0 ≤ 1 → 1 < D4H x → Fv F 3 (Hh x) ≤ 0 → Orth235 x F
 
 
-/-- `a < 1` for `t >= 1` (A42 1b first two branches). -/
+/-- `a < 1` for `t >= 1`. -/
 theorem a_lt_one_of_t (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (hO : Open38 x)
     (hpd : Yf x 3 0 < Yf x 5 0) (ht : 1 ≤ t) : Yf x 4 0 < 1 := by
   rcases (h38_hq hF).lt_or_eq with hq | hq
@@ -61,7 +61,7 @@ theorem a_lt_one_of_t (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s 
     · have hd1 : 1 ≤ Yf x 5 0 := h.2.2.1
       nlinarith [mul_nonneg (sub_nonneg.2 ht) (sub_nonneg.2 hd1)]
 
-/-- `e <= q` and, off `HighQ1`, `f <= r` (A42 (1)). -/
+/-- `e <= q` and, off `HighQ1`, `f <= r`. -/
 theorem eq_fr (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (hO : Open38 x) :
     Yf x 5 1 < Yf x 3 1 ∧ (Yf x 3 1 < 1 ∨ HighQ1 x F t) ∧ (Yf x 3 1 < 1 → Yf x 5 2 < Yf x 3 2) := by
   rcases high38_reduce_h38 hF hO with h | h | h
@@ -69,7 +69,7 @@ theorem eq_fr (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (hO :
   · exact ⟨h.2.2.2.1, Or.inl h.1, fun _ => h.2.2.2.2.1⟩
   · exact ⟨by rw [h.1]; exact h.2.1, Or.inr h, fun hq => absurd h.1 hq.ne⟩
 
-/-- `J >= I` from `p < d`, `e <= q`, `f <= r` (A42 1b, the J row). -/
+/-- `J >= I` from `p < d`, `e <= q`, `f <= r` (the J row). -/
 theorem j_ge_core (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t)
     (hpd : Yf x 3 0 < Yf x 5 0) (hβ : Yf x 5 1 ≤ Yf x 3 1) (hγ : Yf x 5 2 ≤ Yf x 3 2) :
     0 ≤ ⟪F.N 8, x 2 - x 0⟫ := by
@@ -126,7 +126,7 @@ theorem n4u_yf_h42 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) 
   by_contra hc; push Not at hc
   nlinarith [mul_pos (neg_pos.2 this) (neg_pos.2 hc)]
 
-/-- `f < r` on `p < d` (A42 (1)). -/
+/-- `f < r` on `p < d`. -/
 theorem f_lt_r_a42 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (hO : Open38 x)
     (hpd : Yf x 3 0 < Yf x 5 0) : Yf x 5 2 < Yf x 3 2 := by
   obtain ⟨hβ, -, hγ⟩ := eq_fr F hF hO

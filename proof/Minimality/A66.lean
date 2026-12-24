@@ -7,16 +7,16 @@ public import Minimality.A65
 set_option autoImplicit false
 
 /-!
-# A66: the two `a = d = 1` strata of root v90 leaf b (SKELETON, drafter pass)
+# A66: the two `a = d = 1` strata left open by `A65`
 
 Frame as in `A65`: `A = x0 - x1`, `B = x2 - x1`, `C = x6 - x1`, `D = B - C = x2 - x6`, `M = x4 - x0`,
 `N = x5 - x0`; coordinates `(p,q,r)`, `(a,b,c)`, `(d,e,f)` = `oblX0/oblX2/oblX6` of `x3, x4, x5`.
 At `a = d = 1`: `M = b B + c C`, `N = e B + f C` (`A65.ad1_M/N`), `p = 1`, `n3 ⊥ B, C` (`A65.ad1_UV`).
 
-* (1) `simTieAD1Res : A65.SimTieAD1Res` (Astra A65 2e, simultaneous tie): `b0 > 0` -> view `N - eps A`, rim
+* (1) `simTieAD1Res : A65.SimTieAD1Res` (the simultaneous tie): `b0 > 0` -> view `N - eps A`, rim
   `rim6 = 1-2-5-3-4-6`, base 12, corner 4 (`split_N` when `c > r`, `ep_N` when `c = r`); `f0 > 0` -> mirror view
   `M - eps A`, rim `rimM = 1-6-4-3-5-2`, base 16, corner 5 (`split_M` / `ep_M`); `b0 = f0 = 0` impossible (HoleRows).
-* (2) `singleEq_closed` (Astra A66 sec. 1): `z4 = H < z5`: `b0 ≠ 0` -> tilt + six-rim (`close_six_tie4`);
+* (2) `singleEq_closed`: `z4 = H < z5`: `b0 ≠ 0` -> tilt + six-rim (`close_six_tie4`);
   `b0 = 0` -> reflected edge `M` (`split_M` when `e > q`, `ep_M` when `e = q`).  Mirror `z5 = H < z4` likewise with `N`.
 * `leafBRest''_of : LeafBRestP1 -> A65.LeafBRest''`.
 -/
@@ -576,7 +576,7 @@ private theorem ad1_quad (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDom
   exact ⟨Q1, Q2⟩
 
 /-- `a = d = 1`: `A = A' + u B + v C` with `A' ⊥ B, C` (copy of the construction in `A65.simTie_ad1`;
-Astra's `u0 = -u`, `v0 = -v`). -/
+with `u0 = -u`, `v0 = -v`). -/
 private theorem ad1_decomp (F : S0xFac 9 s0x_S24 x) (ha : oblX0 x 4 = 1) (hd : oblX0 x 5 = 1) :
     ∃ (Ap : ℝ³) (u v : ℝ), ⟪Ap, x 2 - x 1⟫ = 0 ∧ ⟪Ap, x 6 - x 1⟫ = 0 ∧
       x 0 - x 1 = Ap + u • (x 2 - x 1) + v • (x 6 - x 1) := by
@@ -691,7 +691,7 @@ private theorem holeRows_MN (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRest
     simp only [real_inner_comm (x 0 - x 1) (x 2 - x 1), real_inner_comm (x 0 - x 1) (x 6 - x 1)] at r5 ⊢
     linarith only [r5]
 
-/-! ## Six-rim closers with one lex tie (A65 2e, `b0 ≠ 0`) -/
+/-! ## Six-rim closers with one lex tie (`b0 ≠ 0`) -/
 
 /-- `close_six` with `z4 = H` broken by the tilt `R` (`(x4 - x6).R > 0`). -/
 private theorem close_six_tie4 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
@@ -966,7 +966,7 @@ theorem split_N (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s
   · exact Minimality.A50.row_mk3 _ _ _ _ dd (-1) dep1 det61
 
 /-- `c = r`: edge 34 is parallel to `B` (`x4 - x3 = (b - q) B`), its split row vanishes for every view.
-EdgePlane spin at base 12 (A65 2e last paragraph): threshold between `max(z6, z4, 0)` and `min(z5, z2, z3)`, spin
+EdgePlane spin at base 12: threshold between `max(z6, z4, 0)` and `min(z5, z2, z3)`, spin
 contribution `E.(xj - x1 - (zj / z2) B)`, equal at both ends of 34 and nonzero after a generic perturbation. -/
 private theorem ep_N (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hJ : 0 ≤ A59.J8 F)
@@ -1264,8 +1264,8 @@ theorem split_M (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s
   · exact Minimality.A50.row_mk3 _ _ _ _ (-dd) (-1) dep2 det21
   · exact Minimality.A50.row_mk3 _ _ _ _ (-dd) (-1) dep1 det21
 
-/-- `e = q`: edge 35 parallel to `C` (`x5 - x3 = (f - r) C`).  EdgePlane spin at base 16 (A66 1c): threshold between
-`max(z1, z2, z5)` and `min(z4, z6, z3)`, contribution `E.(xj - x1 - (zj / z6) C)` (8). -/
+/-- `e = q`: edge 35 parallel to `C` (`x5 - x3 = (f - r) C`).  EdgePlane spin at base 16: threshold between
+`max(z1, z2, z5)` and `min(z4, z6, z3)`, contribution `E.(xj - x1 - (zj / z6) C)`. -/
 private theorem ep_M (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t) (ht1 : t < 1)
     (ha : oblX0 x 4 = 1) (hd : oblX0 x 5 = 1)
     (z6 : ⟪x 5, x 4 - x 0⟫ < ⟪x 6, x 4 - x 0⟫) (z4 : ⟪x 5, x 4 - x 0⟫ < ⟪x 4, x 4 - x 0⟫)
@@ -1571,7 +1571,7 @@ private theorem ad1_eb (F : S0xFac 9 s0x_S24 x) (ha : oblX0 x 4 = 1) (hd : oblX0
   by_contra h; push Not at h
   nlinarith [mul_nonneg (sub_nonneg.2 h) (add_pos he hf).le]
 
-/-- `b0 > 0` (A65 2e): view `N`. -/
+/-- `b0 > 0`: view `N`. -/
 private theorem simTie_b0pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (hJ : 0 ≤ A59.J8 F)
     (hs1 : s < 1) (ht1 : t < 1) (ha : oblX0 x 4 = 1) (hd : oblX0 x 5 = 1)
@@ -1818,7 +1818,7 @@ private theorem b0_alg (u v b c e f w X Y ab ac bc : ℝ) (hb : 0 < b) (hf : 0 <
   subst hi0 hk0
   linarith only [mul_pos (by linarith : 0 < -u) hX, hb, h, gAB, hX]
 
-/-- `z4 = H < z5` (A65 2e + A66 sec. 1). -/
+/-- `z4 = H < z5`. -/
 private theorem singleEq4 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (hP4 : P4 x ≤ 0)
     (hJ' : 0 ≤ A59.J8 (Sym.sym24 F)) (hs1 : s < 1) (ht1 : t < 1)
@@ -1841,7 +1841,7 @@ private theorem singleEq4 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDo
   have e46 := ad1_e46 F ha hAdec huv4
   have hApR := ad1_hApR F ha hApB hApC hAdec
   by_cases hb0 : u + oblX2 x 4 = 0
-  · -- reflected edge `M` (A66 sec. 1): `x4 - x6 = A'`, so `z4(M) = z6(M)`
+  · -- reflected edge `M`: `x4 - x6 = A'`, so `z4(M) = z6(M)`
     have hδ := ad1_delta F ha hd hApB hApC hAdec hH 5 hd h5
     obtain ⟨w, hw, hw1, r2, r5⟩ := holeRows_MN F hCR hq hr ha hd
     have r2o := r2
@@ -1956,7 +1956,7 @@ private theorem singleEq4 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDo
     rcases hqe.lt_or_eq with h | h
     · exact Or.inl (split_M F hCR ht1 ha hd hz6 hz4 hz3 hz2 hz1 hbq h)
     · exact Or.inr (Or.inr (ep_M F hCR ht1 ha hd hz6 hz4 hz3 hz2 hz1 hbq h))
-  · -- tilt (A65 2e): `n3(R) < 0`, `D.R = (|A'|^2 + 1) / b0`, so `(x4 - x6).R = -|A'|^2 + b0 D.R = 1`
+  · -- tilt: `n3(R) < 0`, `D.R = (|A'|^2 + 1) / b0`, so `(x4 - x6).R = -|A'|^2 + b0 D.R = 1`
     obtain ⟨R, r1, r2, hRf⟩ := A65.tilt F hρ (-1) ((⟪Ap, Ap⟫ + 1) / (u + oblX2 x 4))
     have h3 : ⟪F.N 3, R⟫ < 0 := by rw [r1]; linarith
     have key : 0 < ⟪x 4 - x 6, R⟫ := by
@@ -1992,7 +1992,7 @@ private theorem singleEq5 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDo
   have e52 := ad1_e52 F hd hAdec huv5
   have hApR := ad1_hApR F ha hApB hApC hAdec
   by_cases hf0 : u + oblX2 x 5 - 1 = 0
-  · -- reflected edge `N` (mirror of A66 sec. 1): `x5 - x2 = A'`, so `z5(N) = z2(N)`
+  · -- reflected edge `N` (mirror of edge `M`): `x5 - x2 = A'`, so `z5(N) = z2(N)`
     have hδ := ad1_delta F ha hd hApB hApC hAdec hH 4 ha h4
     obtain ⟨w, hw, hw1, r2, r5⟩ := holeRows_MN F hCR hq hr ha hd
     have r5o := r5

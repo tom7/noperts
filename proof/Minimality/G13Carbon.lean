@@ -9,7 +9,7 @@ public import Minimality.G13ViewA2
 set_option linter.unusedSimpArgs false
 
 /-!
-# G13Carbon: formalization of Carbon A347 / A348 / A349 (type-24 piece G13)
+# G13Carbon: the type-24 piece G13
 -/
 
 namespace Minimality.G13Carbon
@@ -94,7 +94,7 @@ private theorem x0_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (v : Fin 7
   rw [show Yf x v 0 = oblX0 x v by simp [Yf, hob]]
   exact (Minimality.T24.M4.type24OfFac F).X0_pos (v := v) (by rcases hv with rfl | rfl | rfl <;> decide)
 
-/-! ### 1. A349 -/
+/-! ### 1. The local-maximum test at vertex 4 -/
 
 private theorem lpa_x4_x5 {x : Fin 7 → ℝ³} {s t : ℝ} (ht : 0 < t) (hst : 1 < s + t)
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
@@ -107,7 +107,7 @@ private theorem lpa_x4_x5 {x : Fin 7 → ℝ³} {s t : ℝ} (ht : 0 < t) (hst : 
   have := LPv_smul (inv_pos.mpr ht) h
   rwa [smul_smul, inv_mul_cancel₀ ht.ne', one_smul] at this
 
-/-- **A349 (lex form).**  `z0 < z2`, decomposition, `1 < s + t`, `t > 0`; vertex 4 is not a local max of
+/-- **Lex form.**  `z0 < z2`, decomposition, `1 < s + t`, `t > 0`; vertex 4 is not a local max of
 `z4 > z5, z4 > z0, z4 > z3` (at least one fails), and `z5 > z2 ∨ z5 > z3` fails not both. -/
 theorem a349_noTwoMax5 {x : Fin 7 → ℝ³} {s t : ℝ} (ht : 0 < t) (hst : 1 < s + t)
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
@@ -150,11 +150,9 @@ theorem a349_noTwoMax5 {x : Fin 7 → ℝ³} {s t : ℝ} (ht : 0 < t) (hst : 1 <
     | exact (n4 hi).elim | exact (n4 hj).elim
     | exact (n13 ⟨hi.2, hj.1⟩).elim | exact (n13 ⟨hj.2, hi.1⟩).elim
 
-/-! ### 2. A347 -/
+/-! ### 3. m3 (disjunct 7 of `LC012Fail`) -/
 
-/-! ### 3. A348 section 2: m3 (disjunct 7 of `LC012Fail`) -/
-
-/-! ### 4. A348 section 1: generic `BoxL1b` -/
+/-! ### 4. Generic `BoxL1b` -/
 
 /-- Pure-real core of `N8.V < 0` on `BoxL1`: `(A, B)` in the cone spanned by the endpoint vectors
 `(p, O3)` and `(O4, b)`, where `N8` evaluates to `(r - 1) f8(x2) < 0` and `(c - 1) f8(x0) < 0`. -/

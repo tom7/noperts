@@ -9,9 +9,9 @@ public import Minimality.SixVertices
 
 A convex polyhedron with 7 vertices has one of 34 combinatorial types: 5 simplicial
 (all 10 faces triangles) and 29 with a face of 4 or more vertices
-(`FEWER-FACES.md` §3; enumerated exactly by `enum7`, matching OEIS A049337).
-`sevenTypeFaces k` lists the faces of type `k + 1` in the gallery labelling of
-`FEWER-FACES.md` §4 (the labelling the per-type theorems of `Minimality/Cases.lean`
+(enumerated exactly, matching OEIS A049337).
+`sevenTypeFaces k` lists the faces of type `k + 1` in a fixed gallery labelling
+(the labelling the per-type theorems of `Minimality/Cases.lean`
 use), computed as the convex hulls of the realizations
 of a gallery of exact realizations, one per type (not part of this repository). The 29 lists are pairwise
 non-isomorphic (2, 8, 11, 8 types with 6, 7, 8, 9 faces).

@@ -10,11 +10,11 @@ public import Minimality.Type29.WallS1J
 # Type 29: the final assembly of the open statement `WallQ75.StageGOpen29Q75`
 
 A case split through the root walls:
-* `q > 0` is excluded (`WallsN.hq`, `WallQ1N`); `q = 0` is piece P1, closed uniformly by `P1A205.openP1_full` (Astra A205 section 3, using `EndgameTie.dq_nonneg`);
+* `q > 0` is excluded (`WallsN.hq`, `WallQ1N`); `q = 0` is piece P1, closed uniformly by `P1A205.openP1_full` (using `EndgameTie.dq_nonneg`);
 * `J >= 0`: `s < 1` is closed by `WallS1J.openP2b_of`; `s >= 1` leaves only the tie `t c = s e` (`WallJN`), closed by `WallJTieN`;
-* `J < 0` forces `s > 1` (`WallsN.hs`); the tie `t c = s e` is piece P3, closed by `P3R.openP3_full` (the main-side walls without the tie guard, via `EndgameTie.dq_nonneg`, Astra A206 section 3);
+* `J < 0` forces `s > 1` (`WallsN.hs`); the tie `t c = s e` is piece P3, closed by `P3R.openP3_full` (the main-side walls without the tie guard, via `EndgameTie.dq_nonneg`);
   the tie `m1 = 0` is closed by `WallM1KN` (`k >= 1`) and `WallM1LowN` (`k < 1`);
-* main side, off ties: `k >= 1` by `WallK1N`; `k < 1` by `WallGBigN` (`g > 10`) against A202's wall `g < 10` (`WallG10N`).
+* main side, off ties: `k >= 1` by `WallK1N`; `k < 1` by `WallGBigN` (`g > 10`) against the wall `g < 10` (`WallG10N`).
 -/
 
 @[expose] public section

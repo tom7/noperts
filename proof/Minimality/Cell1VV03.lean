@@ -9,16 +9,18 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# The `-VV03` vertex view on type 24 (Carbon A573, corrected tilt), 2026-12-16
+# The `-VV03` vertex view on type 24
 
 Frame `x1 = 0`, `e0 = x0 - x1`, `e2 = x2 - x1`, `e6 = x6 - x1`; `x3 = (p,q,r)`, `x4 = (a,b,c)`, `x5 = (d,e,f)` in
 `oblX0/oblX2/oblX6` coordinates; `v0 = c e - b f` (`D45`), `vy = (1-d) c - (1-a) f`.  The view
 `b = capView x (-vy) v0 0` lies in the planes of facets `012` and `0345`.  With the lex tilt
 `d1 = capView x 1 0 0`, `d2 = capView x 0 0 (-1)` the facets of the 4-cycle `0 1 6 4` have the signs
 `012 +, 0345 +, 126 +, 346 +, 016 -, 046 -` as soon as `vy > 0` and `r < c` (everything else comes from the facet
-witness).  (Carbon's tilt `d1 = capView x 0 0 (-1)` alone gives `0345` the sign of `-vz`, so it fails when `vz > 0`.)
+witness).  (The tilt `d1 = capView x 0 0 (-1)` alone gives `0345` the sign of `-vz`, so it fails when
+`vz > 0`.)
 Hence at a hole point the depths at `b` along `0 1 6 4` are NOT robustly unimodal: `vv03_not_robUni`.
-Failure rows: `vv03_fail_rows` (given `z0 < z1`): `z6 ≤ z1`, `z0 ≤ z4`, `z6 ≤ z4` (the last is Carbon's `VV03_FAIL`).
+Failure rows: `vv03_fail_rows` (given `z0 < z1`): `z6 ≤ z1`, `z0 ≤ z4`, `z6 ≤ z4` (the last is the condition
+`VV03_FAIL`).
 -/
 
 open scoped RealInnerProductSpace

@@ -6,7 +6,7 @@ public import Minimality.U36
 @[expose] public section
 
 /-!
-# Leaf e (`C2K0.C2ResK0R`) closed by `U36.e23_lexAny` (Carbon A626 sec. 1)
+# Leaf e (`C2K0.C2ResK0R`) closed by `U36.e23_lexAny`
 
 Pure-real core (`core_raw`), inner-product frame lemma (`frame_core`), and the wiring.
 -/

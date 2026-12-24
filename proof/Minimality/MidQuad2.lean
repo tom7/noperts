@@ -26,7 +26,7 @@ open Finset Filter Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeT
 
 /-! ### Part A: Piercing from `Facts` -/
 
-/-- **HT146 Part A (determinant form)**: the five piercing determinant signs follow from `Facts Y s t`. -/
+/-- **Piercing, determinant form**: the five piercing determinant signs follow from `Facts Y s t`. -/
 theorem pierce_of_facts {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
     0 < (Matrix.of ![Y 2 - Y 0, Y 3 - Y 0, Y 5 - Y 0]).det ∧
     (Matrix.of ![Y 2 - Y 0, Y 3 - Y 0, Y 6 - Y 0]).det < 0 ∧
@@ -108,7 +108,7 @@ private theorem pierce_affine_of_det {Y : Fin 7 → Fin 3 → ℝ}
     have hdiv := congrArg (· / S) hnum
     simpa [add_div, div_mul_eq_mul_div] using hdiv
 
-/-- **HT146 Part A (`hpierce` on `x`)**: from `F : S0xFac 9 s0x_S24 x` and `hs, ht, hx3`,
+/-- **`hpierce` on `x`**: from `F : S0xFac 9 s0x_S24 x` and `hs, ht, hx3`,
 produces the `hpierce` hypothesis of `isRupert_mid_quad`. -/
 theorem hpierce_of_facts {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hs : 0 < s) (ht : 0 < t)

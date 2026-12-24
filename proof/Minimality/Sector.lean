@@ -6,23 +6,23 @@ public import Minimality.RobustCert
 @[expose] public section
 
 /-!
-# Two realizing circles: no horizontal-double-normal exception (`FEWER-FACES-PROOFS.md` §22.2)
+# Two realizing circles: no horizontal-double-normal exception
 
 At a view `u₀` where a labelled rim `X` of `K` is only weakly convex (points of `K` over its
-sides: middles of the two faces seen edge-on, the other axle end), Proposition 22.2 tilts the
+sides: middles of the two faces seen edge-on, the other axle end), one tilts the
 view to `u₀ + εd` for `d` in an open cone in which every such point is hidden.  The silhouette
-of `K` itself is then `X`, with depths `z + ε⟨d, ·⟩`, and Theorem 7.5 (one generic view with a
-unimodal silhouette, `isRupert_of_open_unimodal` through `isRupert_of_tilted_unimodal'`) makes
+of `K` itself is then `X`, with depths `z + ε⟨d, ·⟩`, and the open-unimodality criterion (one generic view
+with a unimodal silhouette, `isRupert_of_open_unimodal` through `isRupert_of_tilted_unimodal'`) makes
 `K` Rupert, whatever the horizontal double normals and the ties of `X` at `u₀`: robust
 unimodality at `u₀` is an open condition on the order of the tilted depths.
 
 * `IsRobustUnimodal.isCyclicUnimodal_of_order`: a sequence with distinct entries that keeps
-  every strict comparison of a robustly unimodal sequence is unimodal (§18.0: "every small
-  perturbation with distinct entries is unimodal"); `IsRobustUnimodal.not_weak_peaks` is the
+  every strict comparison of a robustly unimodal sequence is unimodal (every small
+  perturbation with distinct entries is unimodal); `IsRobustUnimodal.not_weak_peaks` is the
   core (no weak two-peak pattern).
 * `TiltHides`: every point of `V` over a side line of `X` at `u₀`, other than the side's ends,
   lies strictly inside along the tilt `d`.
-* **`isRupert_of_tiltHides`** (Proposition 22.2, general form): `X` in `V`, injective, every
+* **`isRupert_of_tiltHides`** (general form): `X` in `V`, injective, every
   point weakly left of every side at `u₀`, `TiltHides`, robustly unimodal depths at `u₀`; then
   `V` is Rupert.  No horizontal-double-normal hypothesis.
 * **`isRupert_of_tendsto_rimCert_or`**: the limit lemma (`isRupert_of_tendsto_rimCert`) with
@@ -115,11 +115,11 @@ theorem IsRobustUnimodal.not_weak_peaks {k : ℕ} {z : ZMod k → ℝ} (hz : IsR
     exact triple 0 c n (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
       h1.symm h2
 
-/-! ### Proposition 22.2: a tilt that hides the side points -/
+/-! ### A tilt that hides the side points -/
 
 /-! ### The limit lemma with the tilt alternative -/
 
-/-! ### Two triangles seen edge-on: the tilt exists (Proposition 22.2 for triangles) -/
+/-! ### Two triangles seen edge-on: the tilt exists -/
 
 /-! ### (G1) at a view: invariance and the sides of the rim -/
 

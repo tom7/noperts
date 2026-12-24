@@ -375,7 +375,7 @@ theorem q3_lex (F : S0xFac 9 s0x_S24 x) (hS : U36g.Sig6 F) (h2 : ⟪F.N 2, Vv x�
       (facU_of F _ _ _ _ (by intro t ht; simp only [Finset.mem_insert, Finset.mem_singleton] at ht; rcases ht with rfl | rfl | rfl | rfl <;> assumption))
       (facD_of F _ _ _ _ (by intro t ht h7; simp only [Finset.mem_insert, Finset.mem_singleton] at ht; rcases ht with rfl | rfl | rfl | rfl | rfl <;> first | exact absurd rfl h7 | assumption) (by rw [n7_V F]; simp) (n7_pos F)) hok
 
-/-! ## the depth inequalities (3), (4) of Astra A24 sec. 2 -/
+/-! ## the depth inequalities -/
 
 private theorem i3_core {zz O P z3 R p q r α β γ f1 f0 : ℝ}
     (hD : z3 < P) (hz3 : z3 - zz = p * (O - zz) + (q + r) * (P - zz))
@@ -497,7 +497,7 @@ theorem i4_of (F : S0xFac 9 s0x_S24 x) (hS : U36g.Sig6 F) {s t : ℝ} (hs : 0 < 
   linarith only [mul_nonneg hs.le (sub_nonneg.2 hR), mul_nonneg ht.le (sub_nonneg.2 hS'), hPO, h3,
     hz, hs, hR, ht, hS']
 
-/-! ## both facet signs negative is impossible (Astra A24 sec. 2) -/
+/-! ## both facet signs negative is impossible -/
 
 theorem n2_eq (F : S0xFac 9 s0x_S24 x) :
     ⟪F.N 2, Vv x⟫ = F.f 2 (x 1) * (oblX0 x 3 + (oblX2 x 3 - 1 + footLam (x 2) (x 6) (x 3)) -
@@ -712,7 +712,7 @@ private theorem wallB_close (F : S0xFac 9 s0x_S24 x) (hS : U36g.Sig6 F) (hN4 : �
           · exact ll62 F
           · exact h) (by decide)
 
-/-- **Wall `N2 = 0`, `N4 >= 0`, view `(V236, x0 - x2, x6 - x2)`** (Astra A24: `O > P`, `(x0 - x2).E < 0`):
+/-- **Wall `N2 = 0`, `N4 >= 0`, view `(V236, x0 - x2, x6 - x2)`** (`O > P`, `(x0 - x2).E < 0`):
 rim `2 - 6 - 4 - 0` with `6 < 2` at level 2 and `2 < 0` by depth. -/
 private theorem wallC_close (F : S0xFac 9 s0x_S24 x) (hS : U36g.Sig6 F) (hN2 : ⟪F.N 2, Vv x⟫ = 0)
     (hN4 : 0 ≤ ⟪F.N 4, Vv x⟫) (hPO : ⟪x 2, Vv x⟫ < ⟪x 0, Vv x⟫)
@@ -817,7 +817,7 @@ private theorem wallD_close (F : S0xFac 9 s0x_S24 x) (hS : U36g.Sig6 F) (hN4 : �
 
 /-! ## the residues and the leaf -/
 
-/-- Residue 1 (`Q4`, the exceptional depth coincidence of Astra A24 sec. 2): `N2, N4 > 0` at `V236`, the depths
+/-- Residue 1 (`Q4`, the exceptional depth coincidence): `N2, N4 > 0` at `V236`, the depths
 of the rim do not alternate, `O < P` and `max (R, S) = O` (`O = z0, P = z2 = z6, R = z4, S = z5`). -/
 def ExcW : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), CoreRestDomain x F s t → Yf x 3 1 ≤ 1 → Yf x 3 2 ≤ 1 →

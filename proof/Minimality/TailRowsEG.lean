@@ -27,7 +27,7 @@ def dotp (u v : Fin 3 → ℝ) : ℝ := u 0 * v 0 + u 1 * v 1 + u 2 * v 2
 def nE (Y : Fin 7 → Fin 3 → ℝ) : Fin 3 → ℝ := cr3 (Y 3 - Y 2) (Y 5 - Y 2)
 def nG (Y : Fin 7 → Fin 3 → ℝ) : Fin 3 → ℝ := cr3 (Y 4 - Y 0) (Y 6 - Y 0)
 
-/-- The common ray `rho = n_E x n_G` of the two tail rows (Carbon A236 (3), (4)). -/
+/-- The common ray `rho = n_E x n_G` of the two tail rows. -/
 def rho3 (Y : Fin 7 → Fin 3 → ℝ) : Fin 3 → ℝ :=
   ![(-dBk Y 2) * dF Y 1 - A4 Y * dF Y 6, Y 4 1 * (dF Y 0 - dF Y 6),
     A4 Y * dF Y 0 - (-dBk Y 2) * dF Y 1]

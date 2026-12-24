@@ -11,8 +11,8 @@ set_option maxHeartbeats 4000000
 set_option maxRecDepth 8000
 
 /-!
-# S225: middle-seam conv-pair fact on the 5-cycle `y = (Y 0, Y 5, Y 2, Y 6, Y 4)`
-Carbon A226 part (b): `rho = (0, d5 - F1, F1)`, `sigma = N462 x N250`.
+# Middle-seam conv-pair fact on the 5-cycle `y = (Y 0, Y 5, Y 2, Y 6, Y 4)`
+Here `rho = (0, d5 - F1, F1)`, `sigma = N462 x N250`.
 -/
 
 namespace Minimality.SeamRowC05264

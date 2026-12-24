@@ -14,8 +14,6 @@ Letters `a = -a0`, `b = b0`, `h = h0`, `c = -a2`, `e = -b2`, `k = h2`; `U = x3 -
 * At `W = C - l B`, `0 < l < L / N`, only the facet 1456 is edge-on, and the rims 12365 and 12364 are available.  If both fail, then (`moving`):
   `x3 < x2` gives `x3 ≤ x6` and `x1 ≤ x2`;  `x2 < x3` gives `x6 ≤ x3` and `x2 ≤ x1`.
 * `x2 - x3` changes sign on the segment (`rowsC` at `C`, the rim 1235).  At the zero, `x1`, `x2`, `x3`, `x6` are equally deep, which is impossible if `t c ≠ s e` (`endgame`).
-
-The proof is due to Astra (A173 and A174, 12-20).
 -/
 
 @[expose] public section

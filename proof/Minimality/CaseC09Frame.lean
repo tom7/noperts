@@ -229,8 +229,8 @@ end Alg
 
 /-! ### The frame -/
 
-/-- **The normal-form frame of type 09's case (c)** (FEWER-FACES-PROOFS.md §27, continued (2) §0;
-labels `(v, xa, m1+, m1-, xb, m2+, m2-) = (0, 3, 1, 4, 5, 2, 6)`): the basis
+/-- **The normal-form frame of type 09's case (c)** (labels `(v, xa, m1+, m1-, xb, m2+, m2-) = (0, 3, 1, 4,
+5, 2, 6)`): the basis
 `u₁ = x 3 - x 0`, `u₂ = x 5 - x 0`, `e` (the direction of the line of the planes of the faces
 `0134`, `0256`) of `ℝ³`, in which the seven points are `x 0 = 0`, `x 3 = (1, 0, 0)`,
 `x 5 = (0, 1, 0)`, `x 1 = (t+, 0, h+)`, `x 4 = (t-, 0, -h-)`, `x 2 = (0, s+, k+)`,
@@ -238,7 +238,7 @@ labels `(v, xa, m1+, m1-, xb, m2+, m2-) = (0, 3, 1, 4, 5, 2, 6)`): the basis
 determined one), and the Euclidean metric is the Gram matrix of `(u₁, u₂, e)`:
 `G = diag(A, g)`, `A = [[A11, A12], [A12, A22]]` with `0 < A12 ≤ min (A11, A22)`
 (`CaseC18.Frame7.inner_frame` for `toFrame7`).  The strict `A12 < A11`, `A12 < A22` (acute far angles) is *not* given by
-`¬TriGenTieO`: a right far angle is allowed by `TieHT` (the paper's codimension-3 item). -/
+`¬TriGenTieO`: a right far angle is allowed by `TieHT` (a codimension-3 case). -/
 structure Frame09 (x : Fin 7 → ℝ³) where
   e : ℝ³
   S : Shape09

@@ -8,7 +8,7 @@ public import Minimality.A49s1
 set_option autoImplicit false
 
 /-!
-# A58: Astra A58 sec. 1 -- `P4 > 0 -> LexAny`, `P5 > 0 -> LexAny` on the bare Res236W context
+# A58: `P4 > 0 -> LexAny`, `P5 > 0 -> LexAny` on the bare Res236W context
 
 The K1 closer `Res236K.k1_lexAny` needs the guard `N3 . T4 >= 0`.  When `N3 . T4 < 0` the view
 `R = H u + F D` (`u = x3 - x6`, `D = x2 - x6`, `F = n3(u) = -f3(x6)`, `H = f3(x6) - f3(x2)`), i.e. the
@@ -93,7 +93,7 @@ theorem k1v_lexAny (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hω3 : 0 < omega3 x) (
     · exact ll_of_lt h43
     · exact ll_of_lt h04
 
-/-- **Astra A58 (3)**: the strict depth row `4 < 3` at any `V` with `n3(V) = n7(V) = 0`, `M . V > 0` and
+/-- The strict depth row `4 < 3` at any `V` with `n3(V) = n7(V) = 0`, `M . V > 0` and
 `V . D > 0`, given `h4 = n7(M) > 0`, `h5 = n7(N) >= 0`, `M . D <= 0 < N . D` (`M = x4 - x0`, `N = x5 - x0`,
 `D = x2 - x6`), `t > 0`. -/
 private theorem depth43 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (ht : 0 < t)
@@ -149,7 +149,7 @@ private theorem depth43 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (ht : 0 < t)
   have := pos_of_mul_pos_right this h4.le
   rw [inner_sub_left] at this; linarith
 
-/-- **K1 closer without the facet-3 guard** (Astra A58 sec. 1): `P4 > 0`, `N3 . T4 < 0` give `LexAny`
+/-- **K1 closer without the facet-3 guard**: `P4 > 0`, `N3 . T4 < 0` give `LexAny`
 at the view `R = H u + F D` (`F = -f3(x6)`, `H = f3(x6) - f3(x2)`). -/
 theorem k1x_lexAny (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hω3 : 0 < omega3 x) (hω5 : 0 < omega5 x)
     (hr : oblX6 x 3 ≤ 1)
@@ -236,7 +236,7 @@ theorem hD4 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
   · rw [e1, ← hlam]; nlinarith
   · rw [e2, ← hlam]; nlinarith
 
-/-- **A58 (4), K1 side**: on the bare Res236W context, `P4 > 0` gives `LexAny`. -/
+/-- **K1 side**: on the bare Res236W context, `P4 > 0` gives `LexAny`. -/
 theorem p4_lexAny (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (hP : 0 < P4 x) : Gen.LexAny F := by
   have hC := ChainTails3.cbarIn_of_coreRestDomain hCR
@@ -255,7 +255,7 @@ theorem p4_lexAny (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F
     exact k1x_lexAny F hCR.1 hC.1 hC.2.2.1 hr' (R236comp.hrow_K1 F hCR hq hr) hCR.2.2.2.2.2.1
       hCR.2.2.2.2.2.2.1 hμ hν hP h3 (hD4 F hCR hq hr).1 hB4 hB5.le
 
-/-- **A58 (4), K2 side**: on the bare Res236W context, `P5 > 0` gives `LexAny`. -/
+/-- **K2 side**: on the bare Res236W context, `P5 > 0` gives `LexAny`. -/
 theorem p5_lexAny (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (hP : 0 < P5 x) : Gen.LexAny F := by
   have hC := ChainTails3.cbarIn_of_coreRestDomain hCR
@@ -276,7 +276,7 @@ theorem p5_lexAny (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F
     exact k2x_lexAny F hCR.1 hC.1 hC.2.1 hq' (R236comp.hrow_K2 F hCR hq hr) hCR.2.2.2.2.1 hs' hμ hν hP h3
       (hD4 F hCR hq hr).2 hB5 hB4.le
 
-/-- **A58 (5)**: on the bare Res236W context both edge products are nonpositive. -/
+/-- On the bare Res236W context both edge products are nonpositive. -/
 theorem p4p5_nonpos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) : P4 x ≤ 0 ∧ P5 x ≤ 0 := by
   have hL : ¬ Gen.LexAny F := hCR.2.1.1.2.2.2.1

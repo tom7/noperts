@@ -11,12 +11,12 @@ public import Minimality.OffBandShape
 set_option autoImplicit false
 
 /-!
-# A11 (Astra, w727/astraA11.md) section 3: the single missing crown lemma and its payoff
+# A11: the single missing crown lemma and its payoff
 
 * `CrownARgt1Empty`: crown A at `b' = bE9 x` is impossible on `CoreRestDomain` with `q ≤ 1 < r`, `κ ≥ 0`,
   `N2·(x6 - x3) > 0` (OPEN; a named Prop).  `CrownARgt1Strict`: the same with `z2 < z0` (milestone).
 * `crown_data_of_rgt1`: `C ∧ r > 1 ⟹ q ≤ 1 ∧ κ ≥ 0 ∧ N2·(x6 - x3) > 0 ∧ CrownA ∧ (N7·V > 0 → z2 < z0)`
-  (A11 (1) and §3: `L2` by the `N7` sign, `L1a` by the `p + q > 1` crown-B exclusion, `L1b` by `A8.flat5` + `RN7`).
+  (`L2` by the `N7` sign, `L1a` by the `p + q > 1` crown-B exclusion, `L1b` by `A8.flat5` + `RN7`).
 * `coreRest_qr_le`: `CrownARgt1Empty ⟹ C ⟹ q ≤ 1 ∧ r ≤ 1`.
 * `boxR2_false`, `p12_of_strict`: `CrownARgt1Strict ⟹` all three P12 conjuncts.
 * `c2Res_of_empty`: `CrownARgt1Empty ⟹ C2ResK0R ∧ C2ResTieQ1 ∧ C2ResTieE5`, `P10Rem2Small`.
@@ -36,13 +36,13 @@ variable {x : Fin 7 → ℝ³}
 
 /-! ### The named open statement -/
 
-/-- **A11 §3 (open)**: crown A on `C`, `q ≤ 1 < r`, `κ ≥ 0`, `N2·(x6 - x3) > 0` is empty. -/
+/-- **Named statement (open here)**: crown A on `C`, `q ≤ 1 < r`, `κ ≥ 0`, `N2·(x6 - x3) > 0` is empty. -/
 def CrownARgt1Empty : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), CoreRestDomain x F s t →
     Yf x 3 1 ≤ 1 → 1 < Yf x 3 2 → 0 ≤ ⟪F.N 3, C2E9.bE9 x⟫ → 0 < ⟪F.N 2, x 6 - x 3⟫ →
     C2Asm.CrownA x → False
 
-/-- **A11 §3 milestone (open)**: `CrownARgt1Empty` restricted to `z2 < z0`. -/
+/-- **Milestone (open here)**: `CrownARgt1Empty` restricted to `z2 < z0`. -/
 def CrownARgt1Strict : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), CoreRestDomain x F s t →
     Yf x 3 1 ≤ 1 → 1 < Yf x 3 2 → 0 ≤ ⟪F.N 3, C2E9.bE9 x⟫ → 0 < ⟪F.N 2, x 6 - x 3⟫ →
@@ -112,9 +112,9 @@ private theorem crownA_of_rn7 (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hRN : G13Co
   simp only [inner_sub_left] at i3' i4'
   exact ⟨by linarith only [hz02, i3', i4'], by linarith only [hz02, i3', i4'], by linarith only [hz02, i3', i4'], by linarith only [hz02, i3', i4']⟩
 
-/-! ### A11 (1) and §3: every `r > 1` point of `C` is in the common crown -/
+/-! ### Every `r > 1` point of `C` is in the common crown -/
 
-/-- **A11 (1) + §3**: `C ∧ r > 1 ⟹ q ≤ 1 ∧ κ ≥ 0 ∧ N2·(x6 - x3) > 0 ∧ CrownA ∧ (L2 sign → z2 < z0)`. -/
+/-- `C ∧ r > 1 ⟹ q ≤ 1 ∧ κ ≥ 0 ∧ N2·(x6 - x3) > 0 ∧ CrownA ∧ (L2 sign → z2 < z0)`. -/
 theorem crown_data_of_rgt1 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hr : 1 < Yf x 3 2) :
     Yf x 3 1 ≤ 1 ∧ 0 ≤ ⟪F.N 3, C2E9.bE9 x⟫ ∧ 0 < ⟪F.N 2, x 6 - x 3⟫ ∧ C2Asm.CrownA x ∧
@@ -166,7 +166,7 @@ private theorem coreRest_r_le (hE : CrownARgt1Empty) {F : S0xFac 9 s0x_S24 x} {s
   obtain ⟨hq, hk, h2, hA, -⟩ := crown_data_of_rgt1 hCR hr
   exact hE x F s t hCR hq hr hk h2 hA
 
-/-- **A11 §3 payoff (a)**. -/
+/-- **Payoff (a) of `CrownARgt1Empty`**. -/
 theorem coreRest_qr_le (hE : CrownARgt1Empty) {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (hCR : CoreRestDomain x F s t) : Yf x 3 1 ≤ 1 ∧ Yf x 3 2 ≤ 1 := by
   refine ⟨?_, coreRest_r_le hE hCR⟩
@@ -187,7 +187,7 @@ theorem boxL2_false (hS : CrownARgt1Strict) {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
 
 /-! ### What remains: the `q, r ≤ 1` parts of `P10Small`, `P13MixLSmall`, `P13TieTieSmall` -/
 
-/-! ## Job 2 (A11 §1a-§1b): the Cell-2 compositions -/
+/-! ## The Cell-2 compositions -/
 
 theorem strict_iff_boxL2 : CrownARgt1Strict ↔
     ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), CoreRestDomain x F s t → ¬ BoxL2 x F := by
@@ -199,7 +199,7 @@ theorem strict_iff_boxL2 : CrownARgt1Strict ↔
     by_contra h7
     exact absurd ((C2CrownA.n7_V012_nonpos_iff F).1 (not_lt.1 h7)) (not_le.2 h20)
 
-/-- **A11 (2)**: `C ∧ r > 1 ∧ L1a ⟹ z0 = z2, z4 ≤ z0 ≤ z3, z4 < z3, z1 < z0, z6 < z1` at `bE9` (`κ = 0` included). -/
+/-- `C ∧ r > 1 ∧ L1a ⟹ z0 = z2, z4 ≤ z0 ≤ z3, z4 < z3, z1 < z0, z6 < z1` at `bE9` (`κ = 0` included). -/
 theorem tie_rows_of_L1a {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hr : 1 < Yf x 3 2) (hL : BoxL1a x F) :
     ⟪x 0, C2E9.bE9 x⟫ = ⟪x 2, C2E9.bE9 x⟫ ∧ ⟪x 4, C2E9.bE9 x⟫ ≤ ⟪x 0, C2E9.bE9 x⟫ ∧
@@ -218,7 +218,7 @@ theorem tie_rows_of_L1a {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDoma
   exact ⟨htie, hA.2.2.1, h03, C2CrownA.tie_z4_lt_z3 F htie hA.2.2.1 h03 hz0, by linarith,
     C2CrownA.tie_z6_lt F htie hA.2.2.1 (C2CrownA.ab_of_boxL1a F hL) hz0⟩
 
-/-- Algebraic core of the `q = 1` endpoint of `z6 < z2` at `e = x2 - x0` (A11 §1b): weak inequality from the tie
+/-- Algebraic core of the `q = 1` endpoint of `z6 < z2` at `e = x2 - x0`: weak inequality from the tie
 and `z0 ≤ z3`; equality forces `G01 = G12 = 0`, `G02 = -G11`, `G00 = ω G11`, and then the mirror tie-04 row
 `⟪x5 - x0, x3 - x2⟫ = 0` contradicts the Cauchy-Schwarz bound for `e0, e6`. -/
 private theorem z62_alg_q1 (e0 e2 e6 : ℝ³) (p q r w d e f : ℝ) (hq1 : q = 1) (hp : 0 < p) (hf : 0 < f) (hw0 : 0 < w)
@@ -318,7 +318,7 @@ private theorem z6_lt_z2_e_q1 (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hq : oblX2 
     rw [e5, e3, inner_sub_left]
     linarith
 
-/-- **A11 §1b endpoint**: on `C` with `q = 1`, the tie and `z0 ≤ z3` at `bE9` give `z6 < z2` at `e = x2 - x0`
+/-- **Endpoint `q = 1`**: on `C` with `q = 1`, the tie and `z0 ≤ z3` at `bE9` give `z6 < z2` at `e = x2 - x0`
 (the mirror `TailFacetTieWeak` endpoint supplies the tie-04 row; no `r > 1`, no `p + q > 1`). -/
 private theorem z6_lt_z2_e_q1' {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t) (hq : oblX2 x 3 = 1)
     (htie : ⟪x 0, C2E9.bE9 x⟫ = ⟪x 2, C2E9.bE9 x⟫) (h03 : ⟪x 0, C2E9.bE9 x⟫ ≤ ⟪x 3, C2E9.bE9 x⟫) :
@@ -336,7 +336,7 @@ private theorem z6_lt_z2_e_q1' {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreR
     exact hL' (TailFacetTieWeak.c3eq1_closed_weak (sym24 F) hC' hc3' h16 (fun h => hne h.1))
   exact z6_lt_z2_e_q1 F hCR.1 hq htie h03 h04
 
-/-- **A11 (3)**: `z3(E) < z6(E) < z2(E)` on `C`, `r > 1`, `q ≤ 1`, `p + q > 1`, tie, `z0 ≤ z3`. -/
+/-- `z3(E) < z6(E) < z2(E)` on `C`, `r > 1`, `q ≤ 1`, `p + q > 1`, tie, `z0 ≤ z3`. -/
 theorem tie_e_rows {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t) (hr : 1 < oblX6 x 3)
     (hq : oblX2 x 3 ≤ 1) (hpq : 1 < oblX0 x 3 + oblX2 x 3)
     (htie : ⟪x 0, C2E9.bE9 x⟫ = ⟪x 2, C2E9.bE9 x⟫) (h03 : ⟪x 0, C2E9.bE9 x⟫ ≤ ⟪x 3, C2E9.bE9 x⟫) :
@@ -350,7 +350,7 @@ theorem tie_e_rows {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x 
       mul_neg_of_pos_of_neg (by linarith) (by linarith)
     linarith
 
-/-- **A11 §1b**: on the tie slice of `C`, `E5Res` is impossible (`q = 1` included). -/
+/-- On the tie slice of `C`, `E5Res` is impossible (`q = 1` included). -/
 theorem not_e5Res {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t) (hr : 1 < oblX6 x 3)
     (hq : oblX2 x 3 ≤ 1) (hpq : 1 < oblX0 x 3 + oblX2 x 3)
     (htie : ⟪x 0, C2E9.bE9 x⟫ = ⟪x 2, C2E9.bE9 x⟫) (h03 : ⟪x 0, C2E9.bE9 x⟫ ≤ ⟪x 3, C2E9.bE9 x⟫) :
@@ -371,7 +371,7 @@ def C2ResTie : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), C2Asm.C2Ctx x F s t →
     0 < ⟪F.N 3, C2E9.bE9 x⟫ → C2CrownA.Cell2TieRes x → IsRupert (univ.image x)
 
-/-- **A11 §1b absorption**: `C2ResTieQ1 ∧ C2ResTieE5 ↔ C2ResTie`. -/
+/-- **Absorption**: `C2ResTieQ1 ∧ C2ResTieE5 ↔ C2ResTie`. -/
 theorem c2ResTie_iff : C2ResTie ↔ C2Asm.C2ResTieQ1 ∧ C2Asm.C2ResTieE5 := by
   constructor
   · intro h
@@ -386,7 +386,7 @@ theorem c2ResTie_iff : C2ResTie ↔ C2Asm.C2ResTieQ1 ∧ C2Asm.C2ResTieE5 := by
     · exact h2 x F s t C hk hres hq1 hE
     · exact h1 x F s t C hk hres hq1
 
-/-! ## Job 2 (A11 §1c): `C ∧ L1a ∧ r > 1 ⟹ RN7` with the strict beta sign -/
+/-! ## `C ∧ L1a ∧ r > 1 ⟹ RN7` with the strict beta sign -/
 
 /-- On the tie `z0 = z2` at `bE9`, `V012 = A • bE9` (`A = G11 - G01`). -/
 private theorem v012_eq_of_tie (htie : ⟪x 0, C2E9.bE9 x⟫ = ⟪x 2, C2E9.bE9 x⟫) :
@@ -419,7 +419,7 @@ private theorem h3_ge_of_tie (F : S0xFac 9 s0x_S24 x) (hO : OB1 x)
     simp only [inner_sub_left]; linarith
   linarith
 
-/-- **A11 (4)**: `C ∧ L1a ∧ r > 1 ⟹ RN7 ∧ N7·(-N0) > 0` (no bound on `a`, `c`, `d`; `κ = 0` included). -/
+/-- `C ∧ L1a ∧ r > 1 ⟹ RN7 ∧ N7·(-N0) > 0` (no bound on `a`, `c`, `d`; `κ = 0` included). -/
 theorem rn7_of_L1a {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hr : 1 < Yf x 3 2) (hL : BoxL1a x F) :
     G13Corner3Proof.RN7 x F ∧ 0 < ⟪F.N 7, -F.N 0⟫ := by
@@ -465,18 +465,18 @@ theorem rn7_of_L1a {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x 
   · exact h
   · exact absurd h.2.2.2.2.2.2.1 (not_le.2 hr)
 
-/-! ## Job 2 (A11 §2d endpoint): `r = 1` is impossible on `C ∧ L1b` -/
+/-! ## The endpoint: `r = 1` is impossible on `C ∧ L1b` -/
 
-/-! ## Job 2 (A11 §1c): the Cell-2 residues inherit `Surv4` -/
+/-! ## The Cell-2 residues inherit `Surv4` -/
 
-/-- **A11 §1c**: `C ∧ L1a ∧ R1a ∧ r > 1 ⟹ Surv4` (no `a ≤ 1`). -/
+/-- `C ∧ L1a ∧ R1a ∧ r > 1 ⟹ Surv4` (no `a ≤ 1`). -/
 theorem surv4_of_L1a {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hr : 1 < Yf x 3 2) (hL : BoxL1a x F) (hR : BoxR1a x F) : G11bN3Close.Surv4 x F := by
   have hRN := (rn7_of_L1a hCR hr hL).1
   exact G11bN3Close.surv4_of_surv F hCR hRN (G10RN7Kill.surv_of_not_letterOK F hCR hR hRN
     (fun h => G10DUWire.notRupert_of_coreRest hCR (G13Corner7Proof.rupert_of_letterOK hCR h)))
 
-/-- **A11 test 1/2**: every `C2Ctx` point (in particular the antecedents of `C2ResK0R`, `C2ResTieQ1`, `C2ResTieE5`)
+/-- Every `C2Ctx` point (in particular the antecedents of `C2ResK0R`, `C2ResTieQ1`, `C2ResTieE5`)
 satisfies `RN7`, `N7·(-N0) > 0`, `Surv4` and `¬ E5Res`. -/
 theorem c2Ctx_facts {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (C : C2Asm.C2Ctx x F s t) :
     G13Corner3Proof.RN7 x F ∧ 0 < ⟪F.N 7, -F.N 0⟫ ∧ G11bN3Close.Surv4 x F ∧ ¬ C2Up025.E5Res x F := by
@@ -491,7 +491,7 @@ theorem c2Ctx_facts {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (C : C2Asm.C2Ctx x F s 
   obtain ⟨hRN, hb⟩ := rn7_of_L1a hCR hr hL
   exact ⟨hRN, hb, surv4_of_L1a hCR hr hL C.2.2.2.1, not_e5Res hCR hr' hq hpq htie h03⟩
 
-/-! ## Job 2 (A11 §2b, test 3): `p + q > 1` from `r ≤ 1`, and both on `q, r ≤ 1` -/
+/-! ## `p + q > 1` from `r ≤ 1`, and both on `q, r ≤ 1` -/
 
 /-- `C ∧ r ≤ 1 ⟹ p + q > 1` (`h3 > 1` from `A8.pkg2`, `h3 = p + q - r μ`, `μ ≥ 0`). -/
 private theorem pq_gt_of_r_le {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
@@ -505,7 +505,7 @@ private theorem pq_gt_of_r_le {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRe
   have hr0 : 0 < Yf x 3 2 := by rw [y32]; exact (T24.M4.type24OfFac F).X6_pos (v := 3) (by decide)
   linarith only [mul_nonneg hr0.le hmu, h3, hr0, hmu]
 
-/-- **A11 test 3**: `C ∧ q, r ≤ 1 ⟹ p + q > 1 ∧ p + r > 1`. -/
+/-- `C ∧ q, r ≤ 1 ⟹ p + q > 1 ∧ p + r > 1`. -/
 theorem pq_pr_gt {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) : 1 < Yf x 3 0 + Yf x 3 1 ∧ 1 < Yf x 3 0 + Yf x 3 2 := by
   refine ⟨pq_gt_of_r_le hCR hr, ?_⟩

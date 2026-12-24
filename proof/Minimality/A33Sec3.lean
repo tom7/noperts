@@ -435,7 +435,7 @@ theorem closerB (F : S0xFac 9 s0x_S24 x)
     · exact Or.inl hy
 
 
-/-! ## 5. `W` facts (A33 (9)-(12)) -/
+/-! ## 5. `W` facts -/
 
 theorem yu_real {Ee b f W2 uE uW uN uy NW : ℝ} (hE : 0 < Ee) (hb0 : 0 < b) (hb1 : b < Ee)
     (hf : 0 < f) (hW : 0 < W2) (hNW : NW = f * W2)
@@ -495,7 +495,7 @@ theorem n4u_nonneg {s t : ℝ} (hF : B17Facts x F s t) (ht : t ≤ 1) : 0 ≤ �
     nv' F 4 5 0, F.zero 4 4 (by decide), F.zero 4 0 (by decide)]
   nlinarith [F.neg 4 5 (by decide)]
 
-/-- A33 (11), (12): for `t ≤ 1`, `y.u ≥ 0` (`y = x2 - x5`, `u = x3 - x5`), with equality only if `t = 1`
+/-- For `t ≤ 1`, `y.u ≥ 0` (`y = x2 - x5`, `u = x3 - x5`), with equality only if `t = 1`
 and `M.N = M.E = 0`. -/
 theorem yu_main {s t : ℝ} (hF : B17Facts x F s t) (hO : Open38 x) (ht : t ≤ 1) :
     0 ≤ ⟪x 2 - x 5, x 3 - x 5⟫ ∧ (⟪x 2 - x 5, x 3 - x 5⟫ = 0 →
@@ -593,9 +593,9 @@ theorem yu_main {s t : ℝ} (hF : B17Facts x F s t) (hO : Open38 x) (ht : t ≤ 
 end wfacts
 
 
-/-! ## 6. the common edge-35 reduction (A33 section 3) -/
+/-! ## 6. the common edge-35 reduction -/
 
-/-- The proved part of Astra's `Common38Rest`:  `t > 1`; or `t = 1`, `M.N = M.E = 0`; or `t ≤ 1`, `y.u > 0` and
+/-- The proved part of `Common38Rest`:  `t > 1`; or `t = 1`, `M.N = M.E = 0`; or `t ≤ 1`, `y.u > 0` and
 one of the three sign cases `C` (`p ≥ d`, `q < e`), `D` (`p < d`, `q > e`), `E` (`p < d`, `q = e = 1`), which
 are NOT closed here (cases A and B are). -/
 def A33Res (x : Fin 7 → ℝ³) (t : ℝ) : Prop :=
@@ -651,7 +651,7 @@ end assembly
 
 /-! ## 7. composition with `O38SubC.open38_reduce_full` and `A33Rows.rows` -/
 
-/-- the four disjuncts of `O38SubC.open38_reduce_full` (A30 (10)). -/
+/-- the four disjuncts of `O38SubC.open38_reduce_full`. -/
 def RedA (x : Fin 7 → ℝ³) : Prop := 1 ≤ R5 x
 def RedB (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop := chi x < 0 ∧ 0 ≤ Fv F 2 (Hh x)
 def RedC (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
@@ -680,7 +680,7 @@ theorem redC_E_false (F : S0xFac 9 s0x_S24 x) {t : ℝ} (hR : RedC x F) (hA : A3
   rw [(yf_obl F 5).2.1] at he
   linarith
 
-/-- The intersected residue: (the `A33` disjunction) ∧ (the `A30 (10)` disjunction) with the two
+/-- The intersected residue: (the `A33` disjunction) ∧ (the `open38_reduce_full` disjunction) with the two
 contradictory pairs `(C, RedC)`, `(E, RedC)` removed, on `B17Facts`, `Open38` and the rows `b3 ≤ b2`,
 `b6 ≤ b2`. -/
 def Open38Res (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop :=

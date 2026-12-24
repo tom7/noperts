@@ -4,9 +4,9 @@ public import Minimality.ChainTails2
 public import Minimality.M4Type24
 
 /-!
-# ChainTails3 — `CbarIn` consequences (`A324`) and narrowed remainders (`HT235`)
+# ChainTails3 — `CbarIn` consequences and narrowed remainders
 
-Formalizes `A324` (`CbarIn` on `Hole24`, `r3_empty`, `omega_prod_gt_one` consequences)
+Proves the consequences of `CbarIn` on `Hole24` (`r3_empty`, `omega_prod_gt_one`)
 and strictly narrows `ChainTailG10DU`, `ChainTailG11b`, and `ChainTailG13` into
 `ChainTailG10DU_rem`, `ChainTailG11b_rem`, and `ChainTailG13_rem`.
 -/
@@ -80,7 +80,7 @@ private theorem omega_eq_yf {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   · simp [omega4, Yf, hob4]
   · simp [omega5, Yf, hob5]
 
-/-! ### 1. `CbarIn` on `Hole24`, `r3_empty`, and `omega_prod_gt_one` consequences (`A324`) -/
+/-! ### 1. `CbarIn` on `Hole24`, `r3_empty`, and `omega_prod_gt_one` consequences -/
 
 /-- `CoreRestDomain` provides `CbarIn x`. -/
 public theorem cbarIn_of_coreRestDomain {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
@@ -143,7 +143,7 @@ public theorem O4O5_gt_bf {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   M22_012 x * (Yf x 4 0 + Yf x 4 1 - 1) -
     Yf x 4 2 * ((Gm x 1 1 - Gm x 0 1) * (-Gm x 0 2) + (Gm x 0 0 - Gm x 0 1) * (-Gm x 1 2))
 
-/-- **`[A324 R3_EMPTY]`:** On `OB1 x` and `CbarIn x` (with `F : S0xFac 9 s0x_S24 x`),
+/-- **`[R3_EMPTY]`:** On `OB1 x` and `CbarIn x` (with `F : S0xFac 9 s0x_S24 x`),
 `S5_num x < 0 ∧ S4'_num x < 0 ∧ S3''_num x < 0` (`mu > o5 ∧ mu' > o4 ∧ mu'' > o3`) is impossible. -/
 public theorem r3_empty {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hO : OB1 x) (hC : Minimality.T24.CbarIn x) :
@@ -174,9 +174,9 @@ public theorem r3_empty {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     ring
   linarith
 
-/-! ### 2. `LC126` Quad `(U, U)` is empty on `CbarIn` (`HT235` (3)) -/
+/-! ### 2. `LC126` Quad `(U, U)` is empty on `CbarIn` -/
 
-/-- **`[A324]` `LC126` Quad `(U, U)` empty:**
+/-- **`LC126` Quad `(U, U)` empty:**
 On `OB1 x ∧ CbarIn x` (with `F : S0xFac 9 s0x_S24 x`), `0 < ⟪F.N 2, V126 x⟫ ∧ 0 < ⟪F.N 4, V126 x⟫`
 is impossible (even without `LC126Fail`). -/
 public theorem lc126_uu_empty {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)

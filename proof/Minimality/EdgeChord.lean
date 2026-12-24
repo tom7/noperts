@@ -14,7 +14,7 @@ far side of the shadow triangle (barycentric value `≤ 1`; every other off poin
 `< 1`). From the frame lemma `isRupert_edge_frame_chord`.
 
 This is the reading of Lemma T′ at a corner of the shadow triangle that carries
-a vertical edge (`FEWER-FACES-PROOFS.md` §23, Theorem 23.18): at the special
+a vertical edge: at the special
 value of types 05, 10, 13, 17, 19, 23, 27, the forced edge parallel to the view
 line is the apex of such a reading (`Type*.lean`).
 -/
@@ -602,8 +602,8 @@ theorem isRupert_facets_edge_chord (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) (hvw :
       (fun e => hne (by rw [e]))
 
 set_option maxHeartbeats 4000000 in
-/-- **Lemma T′ over an edge, facet form** (`FEWER-FACES-PROOFS.md`, Lemma T′
-with an edge apex, §23): as `isRupert_of_facets_edge`, except that one point
+/-- **Lemma T′ over an edge, facet form** (Lemma T′
+with an edge apex): as `isRupert_of_facets_edge`, except that one point
 `yc` off both facets may lie on the far side `xa xb` of the shadow triangle
 (barycentric value `≤ 1`); every other such point is strictly inside. -/
 theorem isRupert_of_facets_edge_chord (V : Finset ℝ³) (hgen : NoThreeCollinear V)

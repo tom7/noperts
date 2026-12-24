@@ -3,7 +3,7 @@ module
 public import Minimality.ChainTails3
 
 /-!
-# ChainTails4 — Narrowing `ChainTailG12_12a`, `ChainTailG12_12b`, and `ChainTailG11b_rem` (`HT236`)
+# ChainTails4 — Narrowing `ChainTailG12_12a`, `ChainTailG12_12b`, and `ChainTailG11b_rem`
 
 Applies `G12a` (`g9_016_up`), `G4` (`G4_ob1_016_or_012_up`), `G6 / MO1` (`G6_mo1_geom`),
 `G9a` (`g9a_126_up_at_V5`, `g9a_126_up_at_V4`), and `G0c` (`G0c_lc025_or_fail`, `G0c_lc046_or_fail`)
@@ -76,13 +76,13 @@ public theorem v025_026_contra {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s
     · linarith [h.2.1]
   · exact hntie hTie
 
-/-! ### 1. Narrowing `ChainTailG12_12a` (`HT236` (1)) -/
+/-! ### 1. Narrowing `ChainTailG12_12a` -/
 
-/-! ### 2. Narrowing `ChainTailG12_12b` (`HT236` (2)) -/
+/-! ### 2. Narrowing `ChainTailG12_12b` -/
 
-/-! ### 3. Narrowing `ChainTailG11b_rem` (`HT236` (3)) -/
+/-! ### 3. Narrowing `ChainTailG11b_rem` -/
 
-/-! ### 4. `A325` `G13_DUAL`, `BoxL3_F7_neg`, and `HT237` leaf reductions (`ChainTailG10DU_leaf`, `ChainTailG13_leaf`) -/
+/-! ### 4. `G13_DUAL`, `BoxL3_F7_neg`, and leaf reductions (`ChainTailG10DU_leaf`, `ChainTailG13_leaf`) -/
 
 private theorem yf_p32' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : 0 < Yf x 3 2 := by
   have hE := Minimality.T24.TailCerts.frameE_det_ne_of_fac F
@@ -104,7 +104,7 @@ private theorem hid_c1_alg (g00 g11 g22 u01 u02 u12 d e f : ℝ) :
       w2G g00 g11 u01 u02 u12 := by
   dsimp only [w0G, w1G, w2G, detG3]; ring
 
-/-- **`[A325 G13_DUAL]`:** On `OB1 x` and `CbarIn x`, `S5_num x ≤ 0` (`mu ≥ o5`) unconditionally
+/-- **`[G13_DUAL]`:** On `OB1 x` and `CbarIn x`, `S5_num x ≤ 0` (`mu ≥ o5`) unconditionally
 forces `H3_num x < 0`, `H4_num x < 0`, and `0 < c1_025 x` (`H_5(x6) < 1`). -/
 public theorem g13_dual {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hO : OB1 x) (hC : Minimality.T24.CbarIn x) (hs5 : S5_num x ≤ 0) :

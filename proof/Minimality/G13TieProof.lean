@@ -9,7 +9,7 @@ public import Minimality.G13ViewA2
 set_option linter.unusedSimpArgs false
 
 /-!
-# G13TieProof: formalization of Carbon A368 (V012 lex views at the G13 ties)
+# G13TieProof: V012 lex views at the G13 ties
 -/
 
 namespace Minimality.G13TieProof
@@ -78,7 +78,7 @@ theorem x6_pos' (F : S0xFac 9 s0x_S24 x) (v : Fin 7) (hv : v = 3 ∨ v = 4 ∨ v
 
 /-! ### 1. Lemma L1 -/
 
-/-- **L1 (A368).** `0 ≤ N4.V012 → 0 < N3.V012` (OB1 only). -/
+/-- **L1.** `0 ≤ N4.V012 → 0 < N3.V012` (OB1 only). -/
 theorem l1_n3_pos (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (h4 : 0 ≤ ⟪F.N 4, V012 x⟫) :
     0 < ⟪F.N 3, V012 x⟫ := by
   obtain ⟨hA, hB, _, _⟩ := v012_pos_of_ob1 F hO
@@ -127,7 +127,7 @@ private theorem l2_pure {d e f o5 p q r h3 h5 mu : ℝ} (hf : 0 < f) (hfr : f �
     have : 0 < f * (h5 - h3) := by linarith
     exact sub_pos.mp ((mul_pos_iff_of_pos_left hf).mp this)
 
-/-- **L2 (A368), frame form.** `h2 < h5 ∨ h3 < h5`, strictly. -/
+/-- **L2, frame form.** `h2 < h5 ∨ h3 < h5`, strictly. -/
 theorem l2_strict (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hMne : M22_012 x ≠ 0)
     (hch : Chamber24 x s t) (hfr : Yf x 5 2 ≤ Yf x 3 2) :
     h012 x 2 < h012 x 5 ∨ h012 x 3 < h012 x 5 := by
@@ -291,7 +291,7 @@ theorem v012_rim5 (F : S0xFac 9 s0x_S24 x) (u v1 v2 : ℝ³) (hu : u ≠ 0)
     · exact hN8
     · exact hN4
 
-/-! ### 5. Case 1 of A368 with `N8.V012 > 0` -/
+/-! ### 5. Case 1 with `N8.V012 > 0` -/
 
 theorem inner_diff_h (hMne : M22_012 x ≠ 0) (i j : Fin 7) :
     ⟪x j - x i, V012 x⟫ = M22_012 x * (h012 x j - h012 x i) := by

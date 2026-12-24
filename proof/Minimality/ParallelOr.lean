@@ -15,7 +15,6 @@ the parallel-tolerant one (`TriGenFarP`, `EdgeFarP`: distinct far depths, or a t
 one face has a vertical far edge). A segment parallel
 to the view line then matters only together with a far tie that is not settled by a vertical
 far edge on exactly one face (codimension 3).
-FEWER-FACES.md §11.
 -/
 
 namespace Minimality
@@ -37,7 +36,7 @@ theorem isRupert_of_facets_edge_tieR_or (V : Finset ℝ³) (hgen : NoThreeCollin
 
 /-- **Lemma T over an edge with a triangle face, either general position**
 (`EdgePar`: no other segment parallel to the edge, except between two middles of one face or two
-hidden vertices, Proposition 23.19 (2), (3); or `EdgeFarP`). -/
+hidden vertices; or `EdgeFarP`). -/
 theorem isRupert_of_facets_edge_tri_or (V : Finset ℝ³) (hgen : NoThreeCollinear V)
     (Q1 Q2 : Finset ℝ³) (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (h1f : IsFacet V Q1) (h2f : IsFacet V Q2)
     (v w : ℝ³) (hvw : v ≠ w) (hint : Q1 ∩ Q2 = {v, w})

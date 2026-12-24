@@ -5,16 +5,16 @@ public import Minimality.Type29.PerpRim
 public import Minimality.Type29.Transport
 
 /-!
-# Type 29: Quadratic wall `Wall14N` on `c ≤ k * s` (`A185` §3 / `HT484a` (c))
+# Type 29: Quadratic wall `Wall14N` on `c ≤ k * s`
 
 On the main side with `c ≤ k * s`:
 1. `rowW` (self-contained reproof of `MoveRegion.rowW`, matching `Type29/MoveRegion.lean`).
-2. `XY_neg`    : `⟪x 4 - x 1, x 5 - x 1⟫ < 0` (`A185` (10)).
-3. `AX_nonpos` : `⟪x 2 - x 1, x 4 - x 1⟫ ≤ 0` (`A185` (11)).
+2. `XY_neg`    : `⟪x 4 - x 1, x 5 - x 1⟫ < 0`.
+3. `AX_nonpos` : `⟪x 2 - x 1, x 4 - x 1⟫ ≤ 0`.
 4. `wall14`    : `0 < e * (a - h) - h * t * (1 + c - k)` and
                  `(k * s - c) * (1 - t) * (a - h) * (t * (1 + c - k) - (s - 1) * e) <
-                  s * (t * (c - k) - (s - 1) * e) * (e * (a - h) - h * t * (1 + c - k))` (`A185` (14)).
-5. `wall16`    : `A0 > D0 ∧ (A0 - D0)^2 > 4 * D0` (`A185` (16), eliminating `e` completely).
+                  s * (t * (c - k) - (s - 1) * e) * (e * (a - h) - h * t * (1 + c - k))`.
+5. `wall16`    : `A0 > D0 ∧ (A0 - D0)^2 > 4 * D0` (eliminating `e` completely).
 
 -/
 
@@ -255,7 +255,7 @@ theorem rowW (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k s
   · exact k2 ε h0 l2
   · exact k3 ε h0 l3
 
-/-- **`X.Y < 0`** on `c ≤ k * s` (`A185` (10)). -/
+/-- **`X.Y < 0`** on `c ≤ k * s`. -/
 private theorem XY_neg (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k s t)
     (H : Cvx a b h c e k s t) (hs : 1 < s) (hg : 0 < 1 + c - k) (h1 : h ≤ 1)
     (hq : a * (1 - k) - c * (1 - h) ≤ 0) (hL : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c))
@@ -337,7 +337,7 @@ private theorem XY_neg (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b
   linarith
 
 set_option maxHeartbeats 800000 in
-/-- **`Wall14N`**: on `c ≤ k * s`, `e(a - h) - htg > 0` and the quadratic wall `(14)` holds (`A185` (14)). -/
+/-- **`Wall14N`**: on `c ≤ k * s`, `e(a - h) - htg > 0` and the quadratic wall `(14)` holds. -/
 theorem wall14 (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k s t)
     (H : Cvx a b h c e k s t) (hs : 1 < s) (ht1 : t < 1) (hg : 0 < 1 + c - k) (h1 : h ≤ 1)
     (hah : h < a) (hhs : h * s < a) (hq : a * (1 - k) - c * (1 - h) ≤ 0)

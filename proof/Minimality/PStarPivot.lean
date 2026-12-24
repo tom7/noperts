@@ -6,9 +6,9 @@ public import Minimality.ResidueRows
 @[expose] public section
 
 /-!
-# Tail Pivot Fact `P*` (`PStarPivot.lean`, HT154)
+# Tail Pivot Fact `P*` (`PStarPivot.lean`)
 
-Formalizes Section 1–2 of `fable160_REPORT166.md` (`pstar_of_not_rupert`):
+`pstar_of_not_rupert`:
 from `Facts Y s t`, `0 < Y 3 1 + Y 3 2 - 1` (`w > 0`), `1 < Y 3 1`, `Xi > 0`, `Lam > 0`, `Om1 > 0`,
 `0 < E.det`, and `¬ IsRupert ((Finset.univ.image Y).image (emb E))`, concludes
 `0 ≤ ((Eᵀ * E) *ᵥ (Y 0 - Y 6)) ⬝ᵥ ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1]`.

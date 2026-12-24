@@ -27,9 +27,9 @@ variable {x : Fin 7 → ℝ³}
 def FCtx (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop :=
   C2Asm.C2Ctx x F s t ∧ 0 < ⟪F.N 3, C2E9.bE9 x⟫ ∧ C2CrownA.Cell2TieRes x ∧ A38.FEnd x F t
 
-/-! ## the remaining hand-proved items, one small Prop each (Astra A41 sec. 2-3d) -/
+/-! ## the remaining items, one small Prop each -/
 
-/-- sec. 2a (4): Open38, `B* = y.N = b2 - b5 >= 0`. -/
+/-- Open38, `B* = y.N = b2 - b5 >= 0`. -/
 def SwOpen38 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), FCtx x F s t →
   0 ≤ ⟪x 2 - x 5, x 5 - x 0⟫
 
@@ -57,7 +57,7 @@ theorem sweep_depth (F : S0xFac 9 s0x_S24 x) (hNP : ⟪x 5 - x 0, x 3 - x 2⟫ =
       rw [inner_add_right, real_inner_smul_right]; nlinarith [mul_pos hh N0]
     rw [inner_sub_left] at this; linarith
 
-/-! ## sec. 2: `d >= 1` (`SwD1`), via the A37 closers `ca_cut`, `pview_q1` on the `C2Ctx` data -/
+/-! ## `d >= 1` (`SwD1`), via the closers `ca_cut`, `pview_q1` on the `C2Ctx` data -/
 
 theorem n2P_neg' (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t) :
     ⟪F.N 2, (x 0 - x 1) + omega3 x • (x 6 - x 1)⟫ < 0 := by

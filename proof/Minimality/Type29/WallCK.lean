@@ -25,7 +25,7 @@ open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.RimH Minimality.
 
 section scalar
 
-/-- **`w9_of_ck`** (Hydrogen HT469c'): on `c < k` with `s e ≤ t c` and `bt > 0` the region W9 holds.  Key identities:
+/-- **`w9_of_ck`**: on `c < k` with `s e ≤ t c` and `bt > 0` the region W9 holds.  Key identities:
 `t c (s H + t Z - M) = (t c - s e)(b (s k - c) + t Z) + e (s b + t a)(s k - c)` and
 `s g0 = x0F8 ((s - 1) M + t Z) + a (s + t - 1)(s H + t Z - M)`. -/
 theorem w9_of_ck {a b h c e k s t : ℝ}

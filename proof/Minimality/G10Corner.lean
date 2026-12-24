@@ -8,10 +8,10 @@ public import Minimality.G13Corner3
 set_option linter.unusedSimpArgs false
 
 /-!
-# G10Corner: Carbon A376 sec. 2 (hand), formalized: the `G10DUN7Corner` reduction.
+# G10Corner: the `G10DUN7Corner` reduction.
 
 On `BoxL1a`, `¬ K7` is `N7.V012 = 0 ∧ 0 ≤ ⟨N7, -N0⟩` (`corner_n7zero`).  Everything outside two residues closes:
-`RN7` (G13Corner3, the A376 residue (N7-A)) and `N7B` (the A376 residue (N7-B)).
+`RN7` (G13Corner3, the residue (N7-A)) and `N7B` (the residue (N7-B)).
 -/
 
 namespace Minimality.G10Corner
@@ -224,7 +224,7 @@ private theorem corner_n4_neg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRe
   · exact h
   · exact absurd h7 (n7_ne_of_n4 F (chamber24_of_hole hCR) hCR.1 h)
 
-/-- At `N7.V012 = 0`, `r ≤ 1` forces `N3.V012 > 0` (A376 `[ID-N3-AT-N7ZERO]`). -/
+/-- At `N7.V012 = 0`, `r ≤ 1` forces `N3.V012 > 0`. -/
 private theorem n3_pos_of_r_le_one (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hch : Chamber24 x s t) (hO : OB1 x)
     (h7 : ⟪F.N 7, V012 x⟫ = 0) (hr1 : Yf x 3 2 ≤ 1) : 0 < ⟪F.N 3, V012 x⟫ := by
   have hp := hch.cham.pa3
@@ -238,7 +238,7 @@ private theorem n3_pos_of_r_le_one (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hch : C
   by_contra h; push Not at h
   nlinarith [mul_nonpos_of_nonneg_of_nonpos hp.le h]
 
-/-- At `N7.V012 = 0`: `0 ≤ N8.V012` forces `r ≤ 1` (A376 `[ID-N8-AT-N7ZERO]`). -/
+/-- At `N7.V012 = 0`: `0 ≤ N8.V012` forces `r ≤ 1`. -/
 private theorem r_le_one_of_n8_nonneg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hch : Chamber24 x s t) (hO : OB1 x)
     (h7 : ⟪F.N 7, V012 x⟫ = 0) (h8 : 0 ≤ ⟪F.N 8, V012 x⟫) : Yf x 3 2 ≤ 1 := by
   have hp := hch.cham.pa3
@@ -321,13 +321,13 @@ private theorem beta_zero_n8_neg_closed (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hC
 
 /-! ### 5. The residue `(N7-B)` and the corner theorem -/
 
-/-- **(N7-B)** of A376 sec. 2b, with `h5 > 1` (the A376 `N6 > 0`, `N3 > 0` are automatic there). -/
+/-- **(N7-B)**, with `h5 > 1` (`N6 > 0`, `N3 > 0` are automatic there). -/
 def N7B (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
   ⟪F.N 4, V012 x⟫ < 0 ∧ ⟪F.N 7, V012 x⟫ = 0 ∧ ⟪F.N 7, -F.N 0⟫ = 0 ∧ 0 < ⟪F.N 3, V012 x⟫ ∧
     0 < ⟪F.N 6, V012 x⟫ ∧ 0 ≤ ⟪F.N 8, V012 x⟫ ∧ Yf x 3 2 ≤ 1 ∧ 1 < h012 x 3 ∧ 1 ≤ h012 x 4 ∧
     1 < h012 x 5
 
-/-- **Corner reduction (A376 sec. 2).**  On `BoxL1a`, either `IsRupert`, or `K7`, or one of the two residues. -/
+/-- **Corner reduction.**  On `BoxL1a`, either `IsRupert`, or `K7`, or one of the two residues. -/
 theorem corner_status (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hL : BoxL1a x F) : IsRupert (univ.image x) ∨ K7 x F ∨ RN7 x F ∨ N7B x F := by
   by_cases hK : K7 x F

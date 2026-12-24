@@ -10,7 +10,7 @@ public import Minimality.Type29.Transport
 Letters as in `Type29.Transport`; `J = a (k - 1) - h c`, `N = t (k a - h c) + (s - 1) (k b + h e)` (positive for `1 ≤ s`).
 Suppose `0 ≤ J`.  The rim 0143 is available at `D = x2 - x3` itself (`rowsD`): `z0 ≤ z1`, `z4 ≤ z1`, `z4 ≤ z3` there.  With
 `b Q = H (x0 - x1) + h (M - H) (x4 - x1) - h H (x3 - x4)` this gives `⟪D, Q⟫ < 0` (`belowJ`), and `Transport.endgame` closes the shape if `0 < L`.
-If `L ≤ 0`, the rim 1235 is available at `Q` (`rowsQ`) and gives `0 ≤ ⟪D, Q⟫`.  The proof is due to Astra (A175, 12-20).
+If `L ≤ 0`, the rim 1235 is available at `Q` (`rowsQ`) and gives `0 ≤ ⟪D, Q⟫`.
 -/
 
 @[expose] public section

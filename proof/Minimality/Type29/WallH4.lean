@@ -26,7 +26,7 @@ open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.EdgeTie Minimality.H
 
 section scalar
 
-/-- **`h4_or_tie`** (Hydrogen HT469a): pure real algebra from `b < 1`, `h < a`, `1 < s + t`, `V < 0`,
+/-- **`h4_or_tie`**: pure real algebra from `b < 1`, `h < a`, `1 < s + t`, `V < 0`,
     `E24a2`, and `P356N`.
     Two one-line identities drive the proof when `a * k < h * (1 + c)`:
     1. `h * (n * (1 + c) + a * (k - e)) = a * (-V) + (h * (1 + c) - a * k) * (1 + a - b - h) > 0`,

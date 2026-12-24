@@ -7,7 +7,7 @@ public import Minimality.Type29.Consolidate
 
 For `b ≥ 1` the class inequality `h (1 + c + e) < k (1 + a - b)` gives `h (1 + c) < k a` at once; for `b < 1`,
 `WallH4.h4_or_tie` gives h4 or the 356 tie, and the 356 tie has h4 by `Tie356.tie356_h4_le`.  So the antecedent
-`t c ≠ s e` of `WallH4SN` (which came only from `ChamberB`'s `b < 1`) is not needed (observation of Astra A182).
+`t c ≠ s e` of `WallH4SN` (which came only from `ChamberB`'s `b < 1`) is not needed.
 -/
 
 @[expose] public section
@@ -28,12 +28,12 @@ namespace Minimality.H29.WallH4U
 
 variable {x : Fin 7 → ℝ³}
 
-/-- **Wall h4 without exceptions** (12-20): `h (1 + c) ≤ k a` on the main side. -/
+/-- **Wall h4 without exceptions**: `h (1 + c) ≤ k a` on the main side. -/
 def WallH4UN (N : NF29 x) : Prop :=
   1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
     N.h0 * (1 + -N.a2) ≤ N.h2 * -N.a0
 
-/-- **Wall `u ≥ 0` without exceptions** (12-20). -/
+/-- **Wall `u ≥ 0` without exceptions**. -/
 def WallUUN (N : NF29 x) : Prop :=
   1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
     0 ≤ (1 - N.t) * (-N.a0 * (1 + -N.a2 - N.h2)) + N.s * (-N.b2 * (-N.a0 - N.h0) - N.h0 * (1 + -N.a2 - N.h2))

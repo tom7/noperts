@@ -13,7 +13,7 @@ public import Minimality.TriShadowChord
 point `(ac, bc, zc)` on the chord of the far side, off the segment `A B` (in the
 plane of the far-side face it lies above or below `A B`). The tilt
 `(-s α, s β)` hides it behind the edge `A B`, with `α / β` chosen from the side
-it lies on (Lemma T′ of `FEWER-FACES-PROOFS.md` §7 when the far-side face is a
+it lies on (Lemma T′ when the far-side face is a
 triangle).
 -/
 

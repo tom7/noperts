@@ -12,7 +12,7 @@ public import Minimality.OffBandDepths
 set_option autoImplicit false
 
 /-!
-# The `V025 / N7` and `V025 / N5` general-`G` identities (Carbon A616–A617)
+# The `V025 / N7` and `V025 / N5` general-`G` identities
 
 Proves in Lean's exact conventions (`FootView025.V025`, outward normals `F.N`, `F.f`):
 - `(I2)` `⟪F.N 7, V025 x⟫ = (-F.f 7 (x 1)) * Yf x 5 2 * (-H025 x)`

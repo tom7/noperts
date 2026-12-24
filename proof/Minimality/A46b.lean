@@ -7,7 +7,7 @@ public import Minimality.A46
 set_option autoImplicit false
 
 /-!
-# A46b: Astra A46 secs. 2-3, the tangent view to `0345` on `Res236W` (case `N3.V126 >= 0`)
+# A46b: the tangent view to `0345` on `Res236W` (case `N3.V126 >= 0`)
 -/
 
 namespace Minimality.A46b
@@ -22,7 +22,7 @@ variable {x : Fin 7 → ℝ³}
 
 /-! ### 1. the four rims `2-1-6-[4]-3-[5]` (facet 5 up) -/
 
-/-! ### 2. the transverse signs `nu, rho > 0` (A46 (5), (6)) -/
+/-! ### 2. the transverse signs `nu, rho > 0` -/
 
 private theorem cap_e20 (x : Fin 7 → ℝ³) : x 2 - x 0 = capView x (-1) 1 0 := by simp only [capView]; module
 private theorem cap_e26 (x : Fin 7 → ℝ³) : x 2 - x 6 = capView x 0 1 (-1) := by simp only [capView]; module
@@ -59,7 +59,7 @@ theorem psi_eq (x : Fin 7 → ℝ³) :
     ⟪x 6 - x 0, x 2 - x 6⟫ = Gm x 1 2 - Gm x 2 2 - Gm x 0 1 + Gm x 0 2 := by
   rw [cap_e60, cap_e26, inner_cap_cap]; ring
 
-/-- `nu = (x5 - x0) . (x2 - x6) > 0` (Astra (5), (6)); uses `N7.(x5 - x0) > 0` (named hypothesis). -/
+/-- `nu = (x5 - x0) . (x2 - x6) > 0`; uses `N7.(x5 - x0) > 0` (named hypothesis). -/
 theorem nu_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F)
     (hB5 : 0 < ⟪F.N 7, x 5 - x 0⟫) : 0 < ⟪x 5 - x 0, x 2 - x 6⟫ := by

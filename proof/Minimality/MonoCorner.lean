@@ -6,11 +6,11 @@ public import Minimality.Type24SAT.Facets24
 public import Minimality.Sym24Transport
 
 /-!
-# Monotone corners give `RobUni` (Carbon A58 Lemma 1.1(a), generalised)
+# Monotone corners give `RobUni` (generalised form)
 
 * `robUni_of_monoCorners`: for `k ≥ 4`, if at least `k - 3` rim vertices are strictly monotone,
   the depths satisfy `RobUni`.
-* Hydrogen Task EB (2026-11-24).  Use: a pointwise RobUni test by corner signs g_v < 0 (A58 Theorem 1.2).
+* Use: a pointwise RobUni test by corner signs g_v < 0.
 -/
 
 set_option autoImplicit false
@@ -132,7 +132,7 @@ private theorem path_turn_dec {w : ℕ → ℝ} {n : ℕ} (hn : 2 ≤ n) (hle : 
 /-! ### Main theorem `robUni_of_monoCorners` -/
 
 set_option maxHeartbeats 1000000 in
-/-- **APPROVED.**  Monotone corners give `RobUni` (A58 Lemma 1.1(a) for k = 5, generalised; checked exactly over
+/-- Monotone corners give `RobUni` (checked exactly over
 all weak orders for k = 4..7, 0 failures): if at least `k - 3` rim vertices `v` are strictly monotone
 (the two incident edges have the same strict sign), the depths are `RobUni`. -/
 theorem robUni_of_monoCorners {k : ℕ} [NeZero k] (hk : 4 ≤ k) {z : ZMod k → ℝ} (S : Finset (ZMod k))

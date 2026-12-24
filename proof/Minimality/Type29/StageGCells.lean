@@ -7,14 +7,14 @@ public import Minimality.Oct9Par
 public import Minimality.CornerHomothety
 
 /-!
-# T29W1: Stage G cells I/II (Astra A163 sec. 1) wired to the generic type-29 leaves
+# Type 29: Stage G cells I/II wired to the generic type-29 leaves
 
-Shape quantities (Astra's `a,b,c,e,h,k` = `-a0, b0, -a2, -b2, h0, h2`), the two cells as Props
+Shape quantities (`a,b,c,e,h,k` = `-a0, b0, -a2, -b2, h0, h2`), the two cells as Props
 on `NF29`, the geometric corollaries `cellI_leaf` / `cellII_leaf` (seg14 OR linCH), and
 `not_cells_of_chamber29Remaining` (the cells are empty inside `Chamber29Remaining`, hence inside
 `CapSandwichHole29`).
 
-Correction to A163 (8)-(10): the `L` coefficient is `A₂ = b r + t h J₄` (not `b r`), and
+In the identities behind the cells the `L` coefficient is `A₂ = b r + t h J₄` (not `b r`), and
 `A₀ + A₁ - A₂ = M P₀ + t J₄ - (b r + t h J₄) = J₄ P₀ > 0`.
 -/
 
@@ -32,7 +32,7 @@ namespace Minimality.H29
 
 variable {x : Fin 7 → ℝ³}
 
-/-! ### Shape quantities (A163 sec. 1a) in `NF29` coordinates -/
+/-! ### Shape quantities in `NF29` coordinates -/
 
 namespace StageG
 
@@ -67,18 +67,18 @@ def r (N : NF29 x) : ℝ := J4 N - R N
 /-- `B* = aD₂+(Q-a)P₀`. -/
 def Bst (N : NF29 x) : ℝ := -N.a0 * D2 N + (Q N + N.a0) * P0 N
 
-/-- The linCH view `V = r U + R B₄`, `U = x3-x6`, `B₄ = x4-x6` (A163 (4)). -/
+/-- The linCH view `V = r U + R B₄`, `U = x3-x6`, `B₄ = x4-x6`. -/
 noncomputable def V (N : NF29 x) : ℝ³ := r N • (x 3 - x 6) + R N • (x 4 - x 6)
 
 end StageG
 
 open StageG
 
-/-- **Cell I** (A163 sec. 1a, plus `D₂ < P₀`, which A163 derives from the residual list). -/
+/-- **Cell I** (including `D₂ < P₀`). -/
 def CellI (N : NF29 x) : Prop :=
   -N.a0 < d N ∧ 0 < g4 N ∧ 1 < N.t ∧ R N < J4 N ∧ 0 < Bst N ∧ D2 N < P0 N
 
-/-- **Cell II** (A163 sec. 1a with the corrected guard (17)). -/
+/-- **Cell II**. -/
 def CellII (N : NF29 x) : Prop :=
   -N.a0 < d N ∧ 0 < g4 N ∧ N.t < 1 ∧ R N < J4 N ∧ 0 < Bst N ∧ D2 N < P0 N ∧
     (N.s < 1 ∨ (-N.a2 ≤ N.h2 ∧ ¬ (N.s = 1 ∧ -N.a2 = N.h2)))
@@ -317,7 +317,7 @@ theorem stageG_pos (N : NF29 x) (hb0 : 0 < N.b0) :
 
 /-! ### The vector identities -/
 
-/-- `S X = (t-1) B₄ - t B₅` (A163 (1)). -/
+/-- `S X = (t-1) B₄ - t B₅`. -/
 private theorem stageG_S_smul_X (N : NF29 x) :
     S N • (x 4 - x 1) = (N.t - 1) • (x 4 - x 6) - N.t • (x 5 - x 6) := by
   unfold S; nf29_vec N
@@ -327,14 +327,14 @@ private theorem stageG_X_eq (N : NF29 x) :
   have hS : S N ≠ 0 := by unfold S; linarith [N.hst]
   rw [← stageG_S_smul_X, smul_smul, one_div, inv_mul_cancel₀ hS, one_smul]
 
-/-- A163 (8), corrected: `-b V = M P₀ X + t J₄ O - (b r + t h J₄) L`. -/
+/-- Identity: `-b V = M P₀ X + t J₄ O - (b r + t h J₄) L`. -/
 private theorem stageG_hrel (N : NF29 x) :
     -N.b0 • V N = (M N * P0 N) • (x 4 - x 1) + (N.t * J4 N) • (x 0 - x 1) -
       (N.b0 * r N + N.t * N.h0 * J4 N) • (x 3 - x 1) := by
   unfold V r J4 R M g4 g5 P0 d S
   nf29_vec N
 
-/-- A163 (10), corrected: `A₀ + A₁ - A₂ = J₄ P₀`. -/
+/-- Identity: `A₀ + A₁ - A₂ = J₄ P₀`. -/
 private theorem stageG_id10 (N : NF29 x) :
     M N * P0 N + N.t * J4 N - (N.b0 * r N + N.t * N.h0 * J4 N) = J4 N * P0 N := by
   unfold r J4 R M g4 g5 P0 d S; ring

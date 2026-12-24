@@ -16,7 +16,7 @@ of the two new cycle edges are hypotheses (`TiltOK`), discharged by `TiltFarMid.
 
 With `s z_Q < s z_M < s z_P` the sequence of depths along the cycle has one local maximum of
 `s z`, on the first chain (the unimodality criterion of `tri_localMax_unique`).  This is the
-sign-vector case analysis of FEWER-FACES-PROOFS.md Proposition 24.12 (the sectors
+sign-vector case analysis (the sectors
 `(−, −, +)` etc. in which one vertical edge is a cycle edge) in the frame of Lemma T.
 -/
 
@@ -344,7 +344,7 @@ set_option maxHeartbeats 4000000 in
 `M → C2 n` replace the far edge: their tests are the hypotheses `TiltOK` of `hVc`.  The
 depths satisfy `s z_M < s z_P` and either `s z_Q < s z_M`, or `s z_Q` below its chain predecessor
 `s dz (n - 1)` (then `M` and `Q` may tie in depth, as in the rectangle of
-FEWER-FACES-PROOFS.md Proposition 24.12: the unimodality criterion only needs `Q` not to be a
+two vertical far edges: the unimodality criterion only needs `Q` not to be a
 local maximum). -/
 theorem isRupert_triShadow_mid (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n : ℕ}
     (hm : 1 ≤ m) (hn : 1 ≤ n) (s : ℝ) (hs : s = 1 ∨ s = -1) {α β : ℝ} (hα : 0 < α)

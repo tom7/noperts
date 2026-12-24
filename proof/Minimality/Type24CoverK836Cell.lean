@@ -6,8 +6,8 @@ public import Minimality.Type24CoverOB1
 /-!
 # Type24CoverK836Cell
 
-First shape-cell theorem (a semialgebraic set of shapes) in circuit form around `k00836`
-(`OB1-K836-CELL-SPEC.md`).
+First shape-cell theorem (a semialgebraic set of shapes) in circuit form around the single shape
+of `k836_rupert`.
 
 Replaces the single-shape hypothesis `frameY x 1 0 2 6 = Yd` of `k836_rupert` by `K836Cell Y`,
 a conjunction of:

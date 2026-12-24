@@ -5,10 +5,10 @@ public import Minimality.A8
 public import Minimality.FootView012
 
 /-!
-# A590: `A8.pkg2` discharges most of `A586.OpenA583Rest` (Carbon A590, w727/A590.md)
+# A590: `A8.pkg2` discharges most of `A586.OpenA583Rest`
 
 Pure algebra: `pdM`, `thm1`, `thm1b`, `thm2`.  Geometry: `core_facts`, `alpha_neg`, `h4_lt_one`, `h4_lt_h6`,
-`bd_pos`.  Remainder `Rem590` (SAMPLED).
+`bd_pos`.  Remainder `Rem590` (a named hypothesis).
 -/
 
 @[expose] public section

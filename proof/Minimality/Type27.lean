@@ -12,7 +12,7 @@ public import Minimality.TripleTie
 /-!
 # Type 27 is Rupert
 
-Theorem I of `FEWER-FACES-PROOFS.md` §7, by the algebraic method of
+By the algebraic method of
 `Type10.lean`, with three views: `P` along the edge `25` (faces `025`, `B = 2356`),
 `Q1` along the line of the planes of `016` and `B` (through `x6`), `Q2` along the
 line of the planes of `025` and `046` (through `x0`). In the affine frame
@@ -22,7 +22,7 @@ if it fails at `1` then `fE x2 / fE x5 ≥ 1`, which gives `Q1`; if it fails at
 At the tie (`x4` on the far side in `P`), `fG x2 / fG x5 = 1`: the plane of `046`
 is parallel to `25` (`ParallelEdge.lean`), and `P` works by Lemma T′ over the
 edge (`isRupert_of_facets_edge_chord`), `x1` being strictly inside, given
-`EdgeFar` along `25` there (`FEWER-FACES-PROOFS.md` §23, item (ii)).
+`EdgeFar` along `25` there.
 -/
 
 namespace Minimality

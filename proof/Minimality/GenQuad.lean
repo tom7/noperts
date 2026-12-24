@@ -8,7 +8,7 @@ public import Minimality.Type24Corner
 /-!
 # Quadruple-clause form of `RobUniLex`
 
-From nopert229 out/bottleneck/p29/sat/k1c/GEN29-REVIEW.md (R1). On a `k`-rim at a view `b`, every alternating
+On a `k`-rim at a view `b`, every alternating
 quadruple of rim vertices has two crossing diagonals; the diagonal in front along `b` (`FrontOf`, a sign check of four
 `det3` values: `frontOf_of_det`) can never carry a double peak (`lexClause_of_frontOf`), and the other one fails only
 on the metric set `M_Q` (`lexClause_of_notM`). `clauses_of_sorted` (all `k`) and `clauses_four` / `clauses_five` /

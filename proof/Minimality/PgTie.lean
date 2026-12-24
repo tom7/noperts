@@ -29,7 +29,7 @@ open Minimality.A42ge
 
 variable {x : Fin 7 → ℝ³}
 
-/-- facet-8 algebra at the tie: `n8(N) < 0` and `v . V > 0` (`V = (s/(s-1)) v`, Astra A41 3d). -/
+/-- facet-8 algebra at the tie: `n8(N) < 0` and `v . V > 0` (`V = (s/(s-1)) v`). -/
 theorem tie_n8 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t) {h : ℝ} (hh : 0 < h)
     (h8 : ⟪F.N 8, (x 3 - x 5) + h • (x 5 - x 0)⟫ = 0) :
     ⟪F.N 8, x 5 - x 0⟫ < 0 ∧ 0 < ⟪x 3 - x 4, (x 3 - x 5) + h • (x 5 - x 0)⟫ := by

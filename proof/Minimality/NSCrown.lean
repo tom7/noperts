@@ -41,7 +41,7 @@ theorem ns38_iff_open38 : NS38 x ↔ Open38 x := by
   simp only [inner_sub_left]
   constructor <;> rintro ⟨h1, h2⟩ <;> constructor <;> linarith
 
-/-- `NS38` is the same pair of inequalities as `open38_of` produces (Astra: "exactly Open38"). -/
+/-- `NS38` is the same pair of inequalities as `open38_of` produces (exactly `Open38`). -/
 theorem ns38_of_open38 (h : Open38 x) : NS38 x := ns38_iff_open38.2 h
 
 /-! ## (2) rows from the caps -/
@@ -162,7 +162,7 @@ theorem h8_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
   · exact lp_neg (h1 h)
   · exact lp_tie (by rw [h3 h, neg_zero]) (neg_pos.2 hE)
 
-/-- **crown_reduce, `d <= 1`** (needs `h7 : n7.N > 0`, the `b2`/`W` input of Astra sec. 1).
+/-- **crown_reduce, `d <= 1`** (needs `h7 : n7.N > 0`, the `b2`/`W` input).
 `s > 1 → NS38`; `s <= 1 → NS38 ∨ NS46`. -/
 theorem crown_reduce_le {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hRN : G13Corner3Proof.RN7 x F) (hr : 1 < Yf x 3 2) (hd : Yf x 5 0 ≤ 1)
@@ -188,7 +188,7 @@ theorem crown_reduce_le {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDoma
       push Not at h46
       simp only [inner_sub_left] at h46; linarith
 
-/-! ## `d > 1`: reduction conditional on `b2 > 0` and `n7.N > 0` (Astra sec. 1b, not formalized) -/
+/-! ## `d > 1`: reduction conditional on `b2 > 0` and `n7.N > 0` (not formalized) -/
 
 theorem crown_reduce_gt {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hRN : G13Corner3Proof.RN7 x F) (hr : 1 < Yf x 3 2) (hd : 1 < Yf x 5 0)

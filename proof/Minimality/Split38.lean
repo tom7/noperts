@@ -29,8 +29,8 @@ namespace Minimality.Split38
 
 variable {x : Fin 7 → ℝ³}
 
-/-- The `p < d` leftover of the (38) residue after `A42lt`, `PltALt1`, `Lem256`, `A43` (Astra A42 1b; A44 calls it the
-region of `StrictMix44`). -/
+/-- The `p < d` leftover of the (38) residue after `A42lt`, `PltALt1`, `Lem256`, `A43` (the region of
+`StrictMix44`). -/
 def PltLeft (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop :=
   H38Facts x F s t ∧ Open38 x ∧ Yf x 3 0 < Yf x 5 0 ∧
     RedA x ∧ Yf x 4 0 < 1 ∧ 0 ≤ ⟪F.N 8, x 2 - x 0⟫ ∧ 1 < D4H x ∧ 0 < Fv F 3 (Hh x)

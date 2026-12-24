@@ -7,7 +7,7 @@ public import Minimality.GenQuad
 /-!
 # Single-view closure (SVC), type-free
 
-Spec: nopert229 notes/GENERALIZE-1122B.md section 1. Fix a view `w`, a point list `P`
+Fix a view `w`, a point list `P`
 (indices of the rim vertices) and a list of rims around `w` (cycles with up/down facets and a
 tilt signature for the facets edge-on at `w`). A strict depth order of `P` at `w` is excluded if
 it violates a forced pair, or separates the positive from the negative support of a signed

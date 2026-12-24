@@ -8,12 +8,12 @@ public import Minimality.Type24HoleReduce
 /-!
 # The type-24 hole as one open problem
 
-Companion of nopert229 notes/TYPE24-HOLE-STATEMENT.md.  The open problem (closed 2026-12-18) is stated as `def ... : Prop` (statements, nothing proved).  `Hole24`, `HoleLeaf`,
+The type-24 problem is stated here as `def ... : Prop` (statements, nothing proved).  `Hole24`, `HoleLeaf`,
 are defined in Type24HoleReduce.lean.
 
 Markers used in the docstrings:
 * [PROVED] kernel-checked here (or a re-export of a tree theorem).
-* [OPEN]   the open problem itself or a piece of it: a `def ... : Prop` that nobody can prove yet.
+* [OPEN]   the problem itself or a piece of it: a `def ... : Prop`, not proved in this file.
 * [CONJECTURE] stronger than what the main theorem needs, supported by data only.
 
 Sections:

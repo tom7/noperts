@@ -14,7 +14,7 @@ public import Minimality.Type24SAT.Facets24
 /-!
 # Edge-view tilts with the torque route (Lemma EV-Tilt) and the back diagonal (Lemma BD)
 
-**Theorem 8.10 on a cell, torque form (type-free).**
+**Depth separation on a cell, torque form (type-free).**
 * `cell_rim_dets`: at a view `u` of an open rim cell (`CellAt F U Dn u`, rim `c` with
   `S0xCycUD`), all rim determinants `det3 (x (c (i+1)) - x (c i)) (x q - x (c i)) u`, `q` off the
   edge, have one common strict sign.
@@ -25,7 +25,7 @@ public import Minimality.Type24SAT.Facets24
   `W` not orthogonal to `u₀` or to `d`.
 
 **Lemma EV-Tilt** (edge view `u₀ = x J - x p` of a polyhedron edge `pJ = F₁ ∩ F₂`, `v₁ ∈ F₂ \ F₁`,
-`v₂ ∉ F₂` (Carbon: `v₂ ∈ F₁ \ F₂`; `v₂ ∈ F₁` is never used), tilt
+`v₂ ∉ F₂` (one may take `v₂ ∈ F₁ \ F₂`; `v₂ ∈ F₁` is never used), tilt
 `d λ = λ (x v₁ - x p) + (x v₂ - x p)`, `λ > 0`):
 * `evTilt_back₁`, `evTilt_back₂`: `F₁` and `F₂` are strictly back along `d λ` (no Cauchy-Schwarz
   hypothesis on the two normals).
@@ -33,7 +33,7 @@ public import Minimality.Type24SAT.Facets24
   three is zero (only the two facet normals are used, no collinearity hypothesis).
 * `Wv_ne_zero_of_parPairAt`: the torque vector of a parallel pair is nonzero.
 * `exists_tilt_Wv_ne`: so some `λ ∈ {1, 2}` has `⟪W, u₀⟫ ≠ 0 ∨ ⟪W, d λ⟫ ≠ 0`.
-* `isRupert_edgeView_link_torque` (**edge-view 8.10 leaf in the link chamber, no `NoHDNRim`, no
+* `isRupert_edgeView_link_torque` (**edge-view depth-separation leaf in the link chamber, no `NoHDNRim`, no
   foot, no torque hypothesis**): a rim cell whose facets other than `F₁`, `F₂` face strictly at `u₀`
   (up facets up, down facets down), and a parallel pair of the rim at `u₀` that the depths at `u₀`
   separate: Rupert.
@@ -60,7 +60,7 @@ open Minimality Minimality.H21 Minimality.RimCell
 
 variable {n m : ℕ} {S : Fin m → Finset (Fin n)} {x : Fin n → ℝ³}
 
-/-! ### Theorem 8.10 on a rim cell, torque form -/
+/-! ### Depth separation on a rim cell, torque form -/
 
 /-- At a view of an open rim cell all rim determinants (edge `i`, a vertex `q` off the edge) have
 one common strict sign. -/
@@ -83,7 +83,7 @@ theorem cell_rim_dets {k : ℕ} [NeZero k] (hk : 3 ≤ k) (F : S0xFac m S x)
   · right; intro i q h0 h1
     rw [h21b_det_eq D i (μ i) (hd i) q u]; exact mul_neg_of_neg_of_pos (hn i) (hQ i q h0 h1)
 
-/-- **Theorem 8.10 at a cell view, torque form.**  A rim cell (`S0xCycUD`), a view `u` in the open
+/-- **Depth separation at a cell view, torque form.**  A rim cell (`S0xCycUD`), a view `u` in the open
 cell, a depth-separated pair `(a, b)` of the rim at `u` whose torque vector is not orthogonal to `u`:
 Rupert.  Either orientation of the rim. -/
 theorem isRupert_of_cellAt_depthSep_torque (F : S0xFac m S x) (hx : Function.Injective x)
@@ -139,7 +139,7 @@ theorem ev_cellAt_tilt (F : S0xFac m S x) {U Dn : Finset (Fin m)} {u₀ d : ℝ�
         exact mul_neg_of_pos_of_neg hε h1
   exact hev
 
-/-- **Theorem 8.10 along a tilt, torque form.**  The tilt `u₀ + ε d` is eventually in the open rim
+/-- **Depth separation along a tilt, torque form.**  The tilt `u₀ + ε d` is eventually in the open rim
 cell and the pair is eventually depth-separated; the torque vector is not orthogonal to `u₀` or
 to `d`. -/
 theorem isRupert_of_cellTilt_depthSep_torque (F : S0xFac m S x) (hx : Function.Injective x)
@@ -156,7 +156,7 @@ theorem isRupert_of_cellTilt_depthSep_torque (F : S0xFac m S x) (hx : Function.I
 /-! ### Lemma EV-Tilt -/
 
 /-- `F₁` (through `p`, not `v₁`) is strictly back along `λ (x v₁ - x p) + (x v₂ - x p)`, `λ > 0`,
-for any vertex `v₂` (Carbon takes `v₂ ∈ F₁`; not needed). -/
+for any vertex `v₂` (`v₂ ∈ F₁` is not needed). -/
 theorem evTilt_back₁ (F : S0xFac m S x) {t : Fin m} {p v₁ : Fin n} (hp : p ∈ S t)
     (hv₁ : v₁ ∉ S t) (v₂ : Fin n) {l : ℝ} (hl : 0 < l) :
     ⟪F.N t, l • (x v₁ - x p) + (x v₂ - x p)⟫ < 0 := by

@@ -5,7 +5,7 @@ public import Minimality.MidG0
 @[expose] public section
 
 /-!
-# s181: the `g = 0` seam `z5 = z0` (scratch, not in the tree)
+# The `g = 0` seam `z5 = z0`
 
 At `u = x3 - x2` (`g = 0`) the facets `G = 235`, `H = 236`, `E = 046` are edge-on; the tilt picks
 the sector.  Three rims at `u` with general tilts:
@@ -318,8 +318,8 @@ private theorem seam_P {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   · simpa [cPent32, h5] using h40
   · simpa [cPent32, h5] using h60
 
-/-- **s181 residue (off `T056`)**: the seam where every `u`-tilt fails (EXACT census: the `u` family
-fails on exactly these samples). -/
+/-- **Seam residue (off `T056`)**: the seam where every `u`-tilt fails (in exact sampling,
+the `u` family fails on exactly these samples). -/
 def MidG0SeamR : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
   MidShape x F s t → gdet x = 0 → ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫ →
   ⟪x 6, x 3 - x 2⟫ < ⟪x 0, x 3 - x 2⟫ →
@@ -333,7 +333,7 @@ def MidG0SeamT056 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (
   MidShape x F s t → gdet x = 0 → ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫ →
   ⟪x 6, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫ → IsRupert (univ.image x)
 
-/-- **HT156b**: `MidG0SeamT056` discharged via `MidT056ObtusePlug` (when `0 ≤ L2`) and
+/-- `MidG0SeamT056` discharged via `MidT056ObtusePlug` (when `0 ≤ L2`) and
 `isRupert_rim0536` at `l • (x 5 - x 2) + (x 6 - x 2)` for small `l > 0` (when `L2 < 0`). -/
 theorem midG0SeamT056 : MidG0SeamT056 := by
   intro x F s t hM hg h5 h6
@@ -432,7 +432,7 @@ theorem midG0SeamT056 : MidG0SeamT056 := by
     · simpa [cQuad23] using h06
     · simpa [cQuad23] using h63
 
-/-- **s181**: `MidG0Seam` from the residue `MidG0SeamR` and the `T056` part. -/
+/-- `MidG0Seam` from the residue `MidG0SeamR` and the `T056` part. -/
 private theorem midG0Seam_of (oR : MidG0SeamR) (oT : MidG0SeamT056) : MidG0Seam := by
   intro x F s t hM hg h5 h6
   rcases h6.lt_or_eq with h60 | h60

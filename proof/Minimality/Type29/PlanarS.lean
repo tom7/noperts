@@ -3,7 +3,7 @@ module
 public import Minimality.Type29.WallK2
 
 /-!
-# Type 29: `k ≥ 1 → s > Z = K / h` via `RegionPlanar` (`HT473b`, `A180.txt` §1)
+# Type 29: `k ≥ 1 → s > Z = K / h` via `RegionPlanar`
 
 Pure real-algebra proof that on the main cell with `k ≥ 1`, `Z = K / h > 1`,
 and `s ≤ Z`, both strict inequalities `pos` and `neg` of
@@ -11,10 +11,9 @@ and `s ≤ Z`, both strict inequalities `pos` and `neg` of
 * `pos_of_kge1_sleZ`: the `pos` field of `RegionPlanar`.
 * `neg_of_kge1_sleZ`: the `neg` field of `RegionPlanar`.
 
-Uses the exact `(z, w)` coordinates of `A180.txt` §1 (5)–(8).
-Note: in (6) we prove the sharp bound `k * A * (c * z / A + (1 - k) * w) - c * (z - w) ≥ k * L * p`
-directly by splitting on the sign of `c - k * A * (k - 1)`, avoiding the typo
-`c * (k - 1) * z + L * w` in `A180.txt` line 154.
+Uses exact `(z, w)` coordinates.
+For the negative strip we prove the sharp bound `k * A * (c * z / A + (1 - k) * w) - c * (z - w) ≥ k * L * p`
+directly by splitting on the sign of `c - k * A * (k - 1)`.
 -/
 
 @[expose] public section
@@ -25,7 +24,7 @@ namespace Minimality.H29.PlanarS
 
 section helpers
 
-/-- Positive-strip identity `A180.txt` (5) in normalized `(z, w)` coordinates. -/
+/-- Positive-strip identity in normalized `(z, w)` coordinates. -/
 private lemma pos_margin_eq {a b h c e k ν v g A Z R B d m N z w : ℝ}
     (ha : a ≠ 0) (hh : h ≠ 0) (hg : g ≠ 0) (hge : g + e ≠ 0)
     (hg_def : g = 1 + c - k) (hA_def : A = a / h) (hZ_def : Z = (k * a - h * c) / h)
@@ -40,7 +39,7 @@ private lemma pos_margin_eq {a b h c e k ν v g A Z R B d m N z w : ℝ}
   field_simp [ha, hh, hg, hge]
   ring
 
-/-- Extra negative-strip term identity (`A180.txt` §1). -/
+/-- Extra negative-strip term identity. -/
 private lemma neg_extra_eq {a h c e k ν v g A L R z w : ℝ}
     (ha : a ≠ 0) (hh : h ≠ 0) (hge : g + e ≠ 0)
     (hg_def : g = 1 + c - k) (hA_def : A = a / h) (hL_def : L = (h * c + a * (1 - k)) / h)
@@ -223,7 +222,7 @@ private lemma convex_pos_3 {u1 u2 u3 v1 v2 v3 : ℝ}
   have z3 : u3 = 0 := (mul_eq_zero.mp h3).resolve_right hv3.ne'
   linarith only [hsum, z1, z2, z3]
 
-/-- Negative-tip formula `A180.txt` (7) multiplied by `L`. -/
+/-- Negative-tip formula multiplied by `L`. -/
 private lemma neg_tip_eq {a h c k g A Z L B R d m N p : ℝ}
     (ha : a ≠ 0) (hh : h ≠ 0)
     (hg_def : g = 1 + c - k) (hA_def : A = a / h) (hZ_def : Z = (k * a - h * c) / h)
@@ -295,7 +294,7 @@ private lemma tri_pos {M : ℝ → ℝ → ℝ} {c0 c1 c2 z w q p lam w2 low : �
 
 end helpers
 
-/-- **HT473b (`A180.txt` §1)**: on `k ≥ 1`, `Z = K / h > 1`, and `s ≤ Z`,
+/-- On `k ≥ 1`, `Z = K / h > 1`, and `s ≤ Z`,
     the **`pos`** field of `RegionPlanar` holds unconditionally. -/
 theorem pos_of_kge1_sleZ {a b h c e k s t : ℝ}
     (hh : 0 < h) (hc : 0 < c) (he : 0 < e) (hk1 : 1 ≤ k)
@@ -380,7 +379,7 @@ theorem pos_of_kge1_sleZ {a b h c e k s t : ℝ}
     pos_of_mul_pos_left (by rw [heq]; exact hmargin_pos) hfac_pos.le
   linarith only [horig_pos]
 
-/-- **HT473b (`A180.txt` §1)**: on `k ≥ 1`, `Z = K / h > 1`, and `s ≤ Z`,
+/-- On `k ≥ 1`, `Z = K / h > 1`, and `s ≤ Z`,
     the **`neg`** field of `RegionPlanar` holds unconditionally. -/
 theorem neg_of_kge1_sleZ {a b h c e k s t : ℝ}
     (hb : 0 < b) (hh : 0 < h) (hc : 0 < c) (he : 0 < e) (hk1 : 1 ≤ k)
@@ -483,7 +482,7 @@ theorem neg_of_kge1_sleZ {a b h c e k s t : ℝ}
           c * (d + A * R - (j + s * R)) * (N - A * R) := by rw [hM]; ring
     rw [h2]
     exact lt_of_lt_of_le (mul_pos hkLp (sub_pos.2 hAR_lt_N)) h1
-  -- Vertex 3: tip (p, p) via A180.txt (7)–(8)
+  -- Vertex 3: tip (p, p) via the negative-tip formula
   have hV3 : 0 < M p p := by
     rw [hM, neg_tip_eq (B := B) ha.ne' hh.ne' hg_def hA_def hZ_def hL_def hm_def hN_def]
     have h_cd_lt : c * d < (c / (k * A)) * L * p := by

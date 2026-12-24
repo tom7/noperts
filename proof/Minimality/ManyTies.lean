@@ -7,12 +7,12 @@ public import Minimality.EdgeView
 @[expose] public section
 
 /-!
-# Several ties at metric-free certificates (`FEWER-FACES-PROOFS.md` §24.2, Theorem 24.3)
+# Several ties at metric-free certificates
 
 The limit route (`LimitRim.lean`, `LimitCert.lean`) breaks ties of the limit depths by approaching
-`K` from both sides of one tie (Lemma 18.4, Corollary 18.5).  Theorem 24.3 allows any number of
+`K` from both sides of one tie (`LimitRim.lean`, `LimitCert.lean`).  This file allows any number of
 ties: the ties of a labelled rim at the view `u` are broken by a *tilt* `d ⊥ u`, and a tilt is a
-metric perturbation (Lemma 24.2), so a certificate that is unimodal at every metric near `G`
+metric perturbation (`exists_symm_clm`), so a certificate that is unimodal at every metric near `G`
 (*metric-free*) is unimodal at the tilted depths.
 
 How the metrics enter.  The Lean `IsRupert` is Euclidean, so the metric `G' = I + δH` enters only
@@ -22,17 +22,17 @@ the hypothesis "for `w` near `u`, if `i ↦ ⟪X i, w⟫` is injective then it i
 For two tests the same metric serves both views, so the pair `(w, w') = (G' u, G' u')` is
 *coupled*, `⟪w, u'⟫ = ⟪u, w'⟫`; this is the only constraint, and (for `u, u'` independent) every
 coupled pair near `(u, u')` is of the form `(G' u, G' u')` with `G'` symmetric near `I`
-(`exists_symm_clm`, Lemma 24.2).
+(`exists_symm_clm`).
 
-* `isCyclicUnimodal_comp`: unimodality passes to cyclic subsequences (7.3 Step 3).
-* `isRupert_of_tilted_unimodal_freq`: Corollary 8.0′ with the depth condition only for
+* `isCyclicUnimodal_comp`: unimodality passes to cyclic subsequences.
+* `isRupert_of_tilted_unimodal_freq`: the tilted-unimodal criterion with the depth condition only for
   frequently many small tilts.
 * `TiltTest`: a test (view `u`, labelled rim `X`, silhouette = cyclic subsequence `X ∘ σ`, open
   cone `Θ` of realizing tilts).
-* **`isRupert_of_tiltTest_metricFree`** (24.3 (a), single test): any number of ties.
-* **`isRupert_of_tiltTests_metricFree`** (24.3, two tests, depth form).
-* `exists_symm_clm` (24.2): a symmetric `H` with prescribed `H u`, `H u'`.
-* **`isRupert_of_tiltTests_metric`** (24.3, two tests, metric form).
+* **`isRupert_of_tiltTest_metricFree`** (single test): any number of ties.
+* **`isRupert_of_tiltTests_metricFree`** (two tests, depth form).
+* `exists_symm_clm`: a symmetric `H` with prescribed `H u`, `H u'`.
+* **`isRupert_of_tiltTests_metric`** (two tests, metric form).
 -/
 
 namespace Minimality
@@ -42,7 +42,7 @@ open Finset Filter
 
 /-! ### Cyclic subsequences and scaling -/
 
-/-! ### Corollary 8.0′ with a frequent depth condition -/
+/-! ### The tilted-unimodal criterion with a frequent depth condition -/
 
 /-! ### Genericity -/
 
@@ -85,11 +85,11 @@ theorem exists_avoid_kernels {E : Type*} [AddCommGroup E] [Module ℝ E] [Topolo
 
 /-! ### Tilt tests -/
 
-/-! ### Theorem 24.3 (a): a single test -/
+/-! ### A single test -/
 
-/-! ### Theorem 24.3: two tests -/
+/-! ### Two tests -/
 
-/-! ### Lemma 24.2: a tilt is a metric perturbation -/
+/-! ### A tilt is a metric perturbation -/
 
 end Minimality
 

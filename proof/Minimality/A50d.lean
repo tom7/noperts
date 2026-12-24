@@ -27,7 +27,7 @@ namespace Minimality.A50d
 
 variable {x : Fin 7 → ℝ³}
 
-/-! Pure scalar steps of Astra A50 sec. 3 (diagonal Gram `i = j = k = 0`).
+/-! Pure scalar steps of the diagonal case (diagonal Gram `i = j = k = 0`).
 Coordinates: `x3 = (p,q,r)`, `x4 = (a,b,c)`, `x5 = (d,e,f)` in the frame `A, B, C` at `x1`; Gram `diag(g, X, Y)`. -/
 
 /-- `d < 1` from `R.N <= 0`, `RedA` (`e + f >= 1`), `X <= Y`. -/
@@ -49,7 +49,7 @@ private theorem d_lt1 {p q r d e f g X Y : ℝ} (hp : 0 < p) (hg : 0 < g) (hX : 
     linarith
   linarith only [hRN, h1, h2]
 
-/-- (17): `r - 1 > 1 - q`. -/
+/-- `r - 1 > 1 - q`. -/
 private theorem r17 {p q r d e f m : ℝ} (hp : 0 < p) (hm : 0 < m) (hd : d < 1) (heq : e < q)
     (hq : q < 1) (hef : 1 ≤ e + f) (hmf : f * m = d + e - 1) (hmr : p + q < m * (r - 1)) : 1 - q < r - 1 := by
   by_contra h; push Not at h
@@ -60,7 +60,7 @@ private theorem r17 {p q r d e f m : ℝ} (hp : 0 < p) (hm : 0 < m) (hd : d < 1)
   have h4 : m * (1 - e) * (1 - q) < e * (1 - q) := by linarith only [mul_lt_mul_of_pos_right h1 (sub_pos.2 hq), h1, hq]
   nlinarith only [heq, h3, h4, hp, hq]
 
-/-- (18): from the slope `(b - 1) X + l c Y <= 0` and `X <= Y`. -/
+/-- From the slope `(b - 1) X + l c Y <= 0` and `X <= Y`. -/
 private theorem b18 {a b c l X Y : ℝ} (hb : 0 < b) (hc : 0 < c) (hl : 0 < l) (hX : 0 < X) (hXY : X ≤ Y)
     (hlb : l * b = a + c - 1) (hsl : (b - 1) * X + l * c * Y ≤ 0) :
     b < 1 ∧ c * (a + c - 1) ≤ b * (1 - b) := by
@@ -88,7 +88,7 @@ private theorem qb {a b c q r s t e f : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 <
     nlinarith only [mul_le_mul_of_nonneg_left h' hc.le, h18, h', hc, ha, hb, hb1]
   nlinarith only [hcq, hb, h17, h, hd0, hc]
 
-/-- (21) in multiplied form: `e a τ > e (1 - a) - b (1 - d)`, with `α = d - p`, `β = q - e`, `γ = r - f`. -/
+/-- In multiplied form: `e a τ > e (1 - a) - b (1 - d)`, with `α = d - p`, `β = q - e`, `γ = r - f`. -/
 private theorem tau21 {a b c d e f g X Y s t τ xW α β γ : ℝ} (hs : 0 < s) (ht1 : t < 1) (he : 0 < e) (hd : d < 1)
     (hg : 0 < g) (hX : 0 < X) (hY : 0 < Y) (hτ : 0 < τ) (hxW : 0 < xW) (hf : 0 < f)
     (hαe : α = s * (1 - a) - (1 - t) * (1 - d)) (hβe : β = s * b - (1 - t) * e)
@@ -127,7 +127,7 @@ theorem end_Jneg {a b c d e τ xW J : ℝ} (ha : 0 < a) (hb : 0 < b) (hb1 : b < 
   have h6 : 1 - a - (c - 1) < b := lt_of_mul_lt_mul_left h5 he.le
   linarith
 
-/-- `2 c d0 <= c - b` from (18). -/
+/-- `2 c d0 <= c - b` from the slope bound. -/
 private theorem cd0 {a b c : ℝ} (ha : 0 < a) (hb : 0 < b) (hb1 : b < 1) (hc : 1 < c)
     (h18 : c * (a + c - 1) ≤ b * (1 - b)) : 2 * c * (c - 1) ≤ c - b := by
   have h1 : c * (c - 1) ≤ b * (1 - b) := by nlinarith
@@ -249,7 +249,7 @@ theorem end_Jpos {p q r a b c d e f g Y w m τ xW i8 J : ℝ}
   linarith only [hk', hm0, hQh, sq_nonneg (b - 2 / 3)]
 
 
-/-- facet-8 endpoint of the `01234` sweep: `-l a8 - b8 > 0` (`n8(Z(-1/l)) > 0`, A50 sec. 2b). -/
+/-- facet-8 endpoint of the `01234` sweep: `-l a8 - b8 > 0` (`n8(Z(-1/l)) > 0`). -/
 theorem n8_end {p q r w l a8 b8 o8 : ℝ} (hp : 0 < p) (hq : 0 < q) (hr : 1 < r) (hl : 0 < l) (ho : 0 < o8)
     (hwl : 1 < w * l) (hwp : w * p = q + r - 1) (h83 : p * a8 + q * b8 + r * o8 = o8)
     (hJI : a8 ≤ b8) (hJ1 : b8 < o8) : 0 < -(l * a8) - b8 := by
@@ -265,7 +265,7 @@ theorem n8_end {p q r w l a8 b8 o8 : ℝ} (hp : 0 < p) (hq : 0 < q) (hr : 1 < r)
     have h2 : l * a8 < -(w * l * b8) := by linarith only [mul_lt_mul_of_pos_left h1 hl, h1, hl]
     linarith only [mul_lt_mul_of_pos_right hwl hb, h2, hwl, hb]
 
-/-- heights of the `12346` split at `Z6` (A50 (8) at `Z6`): the facet-4/6 identities. -/
+/-- heights of the `12346` split at `Z6`: the facet-4/6 identities. -/
 theorem z6_k34 {a b c p q r o4 b4 o6 a6 c6 f64 f43 : ℝ} (hb : 0 < b) (ho4 : 0 < o4) (hc6 : 0 ≤ c6)
     (h64 : f64 < 0) (h43 : f43 < 0)
     (E44 : o4 * (a + c - 1) + b * b4 = 0) (F3 : p * a6 + q * o6 + r * c6 = o6)
@@ -297,7 +297,7 @@ theorem z6_k23 {a b c p q r o4 b4 o6 a6 c6 : ℝ} (hb : 0 < b) (ho4 : 0 < o4) (h
 
 /-! ## views -/
 
-/-- `T = B + l C` (A50 sec. 2) -/
+/-- `T = B + l C` -/
 noncomputable def TvD (x : Fin 7 → ℝ³) : ℝ³ := (x 2 - x 1) + omega4 x • (x 6 - x 1)
 /-- `α M + β H`, `M = x4 - x0`, `H = x6 - x0` -/
 noncomputable def Zmh (x : Fin 7 → ℝ³) (α β : ℝ) : ℝ³ := α • (x 4 - x 0) + β • (x 6 - x 0)
@@ -369,7 +369,7 @@ theorem nT4 : ⟪F.N 4, TvD x⟫ = 0 := by
 
 set_option maxHeartbeats 1600000 in
 /-- **Split on rim `12346` at the view `α (x4 - x0) + β (x6 - x0)`**, lex tilts `x1 - x0`, `T`.  Metric-free
-except for the four depth rows, which are hypotheses.  Covers A50 sec. 2a (`Z6`) and 2c (`Z(x)`, `0 <= x <= x6`). -/
+except for the four depth rows, which are hypotheses.  Covers `Z6` and `Z(x)`, `0 <= x <= x6`. -/
 theorem splitMH (ha : Yf x 4 0 < 1) (hq : Yf x 3 1 < 1) (hL : F.f 6 (x 1) < F.f 6 (x 0))
     (hw : 0 < omega3 x) {α β : ℝ} (hα : 0 ≤ α) (hβ : 0 ≤ β) (hαβ : 0 < α + β)
     (h6 : α * (F.f 6 (x 4) - F.f 6 (x 0)) + β * (F.f 6 (x 6) - F.f 6 (x 0)) ≤ 0)
@@ -534,7 +534,7 @@ private theorem cl01234 (F : S0xFac 9 s0x_S24 x) (b d e : ℝ³)
     exacts [l04, l43, l32, l21]
 
 set_option maxHeartbeats 1600000 in
-/-- **The `01234` view on the far side of facet `046`** (A50 sec. 2b): at `Z(y) = H + y T`, `-1/l < y < 0`, lex tilts
+/-- **The `01234` view on the far side of facet `046`**: at `Z(y) = H + y T`, `-1/l < y < 0`, lex tilts
 `-T`, `A`; the four depth comparisons `0 < 4 < 3 < 2 < 1` are hypotheses. -/
 theorem lex01234 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (ha : Yf x 4 0 < 1)
     (hKL : F.f 6 (x 6) < F.f 6 (x 0)) (hL : F.f 6 (x 1) < F.f 6 (x 0)) (hJI : 0 ≤ ⟪F.N 8, x 2 - x 0⟫)
@@ -634,10 +634,10 @@ theorem lex01234 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t) (h
     linarith
   exact cl01234 F _ _ _ f1 f4 f5 f7 f8 g0 g2 g3 g6 l04 l43 l32 l21
 
-/-! ## the diagonal closure (A50 sec. 3) -/
+/-! ## the diagonal closure -/
 
 set_option maxHeartbeats 8000000 in
-/-- **A49 residue R2 (`t < 1`, `i = j = k = 0`) is empty** (Astra A50 sec. 3). -/
+/-- **A49 residue R2 (`t < 1`, `i = j = k = 0`) is empty**. -/
 theorem resDiag_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : PltLeft x F s t) (ht1 : t < 1)
     (hi : gI x = 0) (hj : gJ x = 0) (hk : gK x = 0) : False := by
   have hF := h.1
@@ -907,7 +907,7 @@ theorem resDiag_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : PltLeft x F s t) (h
   have h19w : Yf x 4 2 ≤ omega3 x * Yf x 4 0 := by
     have : Yf x 4 2 * gY x ≤ omega3 x * Yf x 4 0 * gY x := by linarith [mul_le_mul_of_nonneg_left hgY ha0.le]
     exact le_of_mul_le_mul_right this hY
-  -- the A49 intersection `W`
+  -- the intersection `W`
   obtain ⟨hη0, hη1⟩ := A49s1.eta_bds F hctx
   have hWu := A49s1.uW_nonpos F hctx
   have cvW : A49s1.Wv F = capView x (-Yf x 3 0 + A49s1.eta F * (Yf x 3 0 - Yf x 5 0))

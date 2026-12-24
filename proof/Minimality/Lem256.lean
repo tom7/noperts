@@ -288,7 +288,7 @@ theorem li_N2N3 : LinearIndependent ℝ ![F.N 2, F.N 3] := by
   · exact h'
   · exact absurd h' (N_ne_zero F 3)
 
-/-- `Z(H) = c0 M + κ N + δ E` with `c0, κ > 0`, `δ ≥ 0` (A42 1c). -/
+/-- `Z(H) = c0 M + κ N + δ E` with `c0, κ > 0`, `δ ≥ 0`. -/
 private theorem Zdec {s t : ℝ} (hF : H38Facts x F s t) (hO : Open38 x) (h3 : Fv F 3 (Hh x) ≤ 0) :
     ∃ c0 κ δ : ℝ, 0 < c0 ∧ 0 < κ ∧ 0 ≤ δ ∧
       Zv x (Hh x) = c0 • (x 4 - x 0) + κ • (x 5 - x 0) + δ • (x 2 - x 0) := by
@@ -485,7 +485,7 @@ theorem lem256_core (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t)
       · exact hnl (lr5 F _ T V (by memtac) (by memtac) l23 l64)
       · exact hfc (facetCell_lex F _ T V u7 d5 d6 d8)
 
-/-- **the common 256 lemma** (Astra A42 sec. 1c). -/
+/-- **the common 256 lemma**. -/
 theorem lem256 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} : A42lt.Lem256 x F s t :=
   fun hF hO ha hD h3 => lem256_core F hF hO ha hD h3
 

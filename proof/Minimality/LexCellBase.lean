@@ -9,11 +9,11 @@ public import Minimality.Tilt
 /-!
 # The lexicographic cell certificate
 
-Theorem 24.1 in lexicographic form (`LexCell`): at a base view `u₀` and a tilt `v`, a cycle `x` of the points whose
-first-order tilt tests (`TiltSign`, Lemma 8.0) all pass and whose lexicographic depths `(⟪x i, u₀⟫, ⟪x i, v⟫)` are
+The sector criterion in lexicographic form (`LexCell`): at a base view `u₀` and a tilt `v`, a cycle `x` of the
+points whose first-order tilt tests (`TiltSign`) all pass and whose lexicographic depths `(⟪x i, u₀⟫, ⟪x i,
+v⟫)` are
 distinct with one peak.  It needs no hypothesis at `u₀` about horizontal double normals, and ties of the depths at
 `u₀` are broken by the tilt.  `isRupert_of_lexCell`: a lex cell makes the solid Rupert.
-(The generic part of the former type 08 chain, 2026-12-23.)
 -/
 
 open scoped RealInnerProductSpace Topology
@@ -32,7 +32,7 @@ noncomputable def LexUni {k : ℕ} [NeZero k] (z w : ZMod k → ℝ) : Prop :=
       LexLt (z (i + 1), w (i + 1)) (z i, w i))).card = 1
 
 /-- **Lex cell** at the base view `u₀` with tilt `v`: the cycle `x` (points of `V`) passes every first-order tilt test
-of Lemma 8.0 (convex, ccw, every other point strictly inside, for all small `ε > 0` at `u₀ + ε v`), and its
+(convex, ccw, every other point strictly inside, for all small `ε > 0` at `u₀ + ε v`), and its
 lexicographic depths are cyclically unimodal. -/
 def LexCell (V : Finset ℝ³) (u₀ v : ℝ³) {k : ℕ} [NeZero k] (x : ZMod k → ℝ³) : Prop :=
   3 ≤ k ∧ (∀ i, x i ∈ V) ∧

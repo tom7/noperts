@@ -9,10 +9,10 @@ public import Minimality.Sym24Transport
 set_option autoImplicit false
 
 /-!
-# A20 first orbit: the 025/236 intersection view `(U, E1, 0)` and its mirror (Astra A20 sec. 1)
+# A20 first orbit: the 025/236 intersection view `(U, E1, 0)` and its mirror
 
 `a20Lam F = f2(x3)/f2(x6)`, `a20View F = (x3 - x2) + a20Lam • (x2 - x6)` (direction of `x3` minus the point of
-the edge `26` whose... ) is the point `pU` of A20 sec. 1a: `N2 . V = 0`, `N7 . V = 0`.
+the edge `26` whose... ) is the point `pU`: `N2 . V = 0`, `N7 . V = 0`.
 -/
 
 open scoped RealInnerProductSpace
@@ -158,7 +158,7 @@ private theorem a20Rim_inj : Function.Injective a20Rim := by decide
 private theorem a20Rim_cyc : S0xCycUD s0x_S24 a20Rim {2, 3, 6, 7, 8} {0, 1, 4, 5} := by decide +kernel
 
 /-- **A20 first orbit.**  Facings `N2, N4 > 0` at `V236`, `omega3 > 0`, `r <= 1`, OB1 and the hole rows
-(for `1 - q < lam`), and the single endpoint comparison (3) `y2 < y0` at the view give `Gen.LexAny F`
+(for `1 - q < lam`), and the single endpoint comparison `y2 < y0` at the view give `Gen.LexAny F`
 (lex view `(U, E1, 0)`, rim `0-2-6-4`). -/
 theorem a20_lexAny (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hR : LC126Red.HoleRows x)
     (hr : oblX6 x 3 ≤ 1) (hω : 0 < omega3 x)

@@ -10,24 +10,24 @@ public import Minimality.Octahedron
 @[expose] public section
 
 /-!
-# The triple tie with a right or obtuse apex (`FEWER-FACES-PROOFS.md` §24, Theorem 24.8)
+# The triple tie with a right or obtuse apex
 
-Case (c) of Theorem 24.5 (the triple tie of two quadrilateral faces `F1`, `F2` meeting only in the
+Case (c) of the triple tie (the triple tie of two quadrilateral faces `F1`, `F2` meeting only in the
 vertex `v`, both faces two-sided) is not settled by a sector tilt when the shadow triangle `T` has
-acute far angles.  **Theorem 24.8** settles it when the angle of `T` at `v` is at least `π/2`
+acute far angles.  **The obtuse-apex theorem** settles it when the angle of `T` at `v` is at least `π/2`
 (`b ≤ 0` below), by sliding along the face circle of `F1` instead of tilting: the horizontal view
 along `a = p - v` has `F1` edge-on with chord ends `M±` (the middles of `F1`), the points `v`, `p`
 chord middles, and the rim a cyclic subsequence of `(M+, M-, N-, B, N+)` with depths
 `(t1, t2, s2 b, b, s1 b)` (in units of `⟪a, a⟫`); for `b < 0` the cycle has one maximum and one
 minimum, for `b = 0` the same holds at small tilts of the right side, and the slide theorem
-(`isRupert_of_slideG`, Theorem 18.1) applies.
+(`isRupert_of_slideG`) applies.
 
-* `CObt`: the Euclidean model of §24.3 (an orthogonal frame `A, N, E` at the apex `v`, the seven
-  points with the coordinates of the paper); `CObt.isRupert_model` is Theorem 24.8 for it, in the
+* `CObt`: the Euclidean model (an orthogonal frame `A, N, E` at the apex `v`, the seven
+  points in explicit coordinates); `CObt.isRupert_model` is the obtuse-apex theorem for it, in the
   four regimes (`regime5`, `regime4a`, `regime4b`, `regime3`) according to which of the middles
   `N±` of `F2` are corners of the rim at the horizontal view.  The tie `N+` on the edge `M+ B`
   is a corner after the slide and `N-` on the edge `M- B` is not: `SlideTest` with the derivative.
-* `CObt.noBad`: no persistent horizontal double normal (`NoBadNormalR`).  The paper's exceptional
+* `CObt.noBad`: no persistent horizontal double normal (`NoBadNormalR`).  The exceptional
   case (the orthogonal foot on the plane of `F1` of `B`, `N+` or `N-` on the open diagonal
   `M+ M-`) never occurs for `b ≤ 0`, because the feet have depth `≤ 0` along `a` and the diagonal
   has depth `> 0`; the remaining bad directions are excluded by `CObt.key` (the feet of the
@@ -63,7 +63,7 @@ private theorem det3_coord (A N E : ℝ³) (a1 b1 c1 a2 b2 c2 a3 b3 c3 : ℝ) :
   simp
   ring
 
-/-- **The case-(c) shape at the apex** (§24.3, Euclidean model): `v` the apex, `A = p - v`
+/-- **The case-(c) shape at the apex** (Euclidean model): `v` the apex, `A = p - v`
 (the far end `p` of the face `F1`), `E` the line direction (`F1` and `F2` contain the line
 `v + R E`), `N` the part of `q - v` perpendicular to `A` and `E`.  The seven points are
 `v`, `p = v + A`, `M± ` (the middles of `F1`), `B = q`, `N±` (the middles of `F2`); in the
@@ -588,7 +588,7 @@ private theorem rim_ne_p {P : ℝ³} (h : c.IsRim P) : P ≠ c.pP := by
     linarith only [this.1, this.2.1, this.2.2, g1, g2, s1, s2]
 
 /-- **The slide along `F1`'s circle for a rim cycle through the chord** (the shared core of
-the four regimes of Theorem 24.8): a cycle `x` of rim corners with `x 0 = M+`, `x 1 = M-`,
+the four regimes of the obtuse-apex theorem): a cycle `x` of rim corners with `x 0 = M+`, `x 1 = M-`,
 strictly convex at the horizontal view along `A` (or with zero test and positive derivative
 along `E`), all the other points of `V` off `v`, `p` strictly inside (or on the boundary with
 positive derivative), and distinct unimodal depths along the slide, makes `V` Rupert.  The
@@ -953,10 +953,10 @@ private theorem regime3 (hc1 : c.k1 - c.h1 * (1 - c.s1) < 0) (hc2 : c.k2 - c.h2 
   · filter_upwards with t hinj
     exact isCyclicUnimodal_three hinj
 
-/-- **The shape theorem** (Theorem 24.8 of `FEWER-FACES-PROOFS.md`, Euclidean model): the
+/-- **The shape theorem** (the obtuse-apex theorem, Euclidean model): the
 seven points `v`, `p`, `M±`, `B`, `N±` of a case-(c) shape with `⟨a, b⟩ ≤ 0` (the angle of
 the shadow triangle at the apex `v` at least `π/2`, `b ≤ 0`) form a Rupert polyhedron.  There is
-no exceptional set: the persistent double normals of the paper do not occur, since the far
+no exceptional set: persistent double normals do not occur, since the far
 corners `B`, `N±` all have depth `≤ 0` along `A` and the chord `M+ M-` has depth `> 0`. -/
 private theorem isRupert_model : IsRupert c.V := by
   by_cases h1 : 0 ≤ c.k1 - c.h1 * (1 - c.s1)
@@ -1030,7 +1030,7 @@ private theorem card4_eq {a b c d : ℝ³} (hab : a ≠ b) (hac : a ≠ c) (had 
   · simp [hab, hac, had]
 
 set_option maxHeartbeats 4000000 in
-/-- **Theorem 24.8 in facet form** (`FEWER-FACES-PROOFS.md` §24, case (c) of the triple tie with
+/-- **The obtuse-apex theorem in facet form** (case (c) of the triple tie with
 a right or obtuse angle of the shadow triangle at the apex `v`).  Two quadrilateral facets
 `Q1`, `Q2` of the 7-point set `V = Q1 ∪ Q2` meeting in the single vertex `v`; `e` the direction
 of the line of their planes; `p ∈ Q1`, `q ∈ Q2` the far ends (farthest from the other plane);
@@ -1321,15 +1321,14 @@ theorem isRupert_of_obtuse_apex (V Q1 Q2 : Finset ℝ³) (hgen : NoThreeCollinea
   exact c.isRupert_model
 
 /-- **General position for Lemma T at the line of the planes of two facets, the triple tie
-settled including a right or obtuse apex** (Theorems 24.5 and 24.8 of
-`FEWER-FACES-PROOFS.md` §24): as `TriGenTieT`, with one more way out at the far ends `p`, `q`:
+settled including a right or obtuse apex**: as `TriGenTieT`, with one more way out at the far ends `p`, `q`:
 `p`, `q` and the shared vertex `v` at one depth along the line, and the angle of the shadow
-triangle `(v, p, q)` at `v` at least `π/2` (`⟪p - v, q - v⟫ ≤ 0`).  By Theorem 24.8 this settles
+triangle `(v, p, q)` at `v` at least `π/2` (`⟪p - v, q - v⟫ ≤ 0`).  By the obtuse-apex theorem this settles
 the case-(c) triple tie (both faces two-sided) of two quadrilateral faces covering the seven
 points: the views of the face circle of `Q1` beside the view along `p - v` have a unimodal
-rim with distinct depths, so `V` is Rupert by Theorem 18.1 (`isRupert_of_obtuse_apex`).  Segments
+rim with distinct depths, so `V` is Rupert (`isRupert_of_obtuse_apex`, by the slide theorem).  Segments
 parallel to the line are allowed between two middles of one face or two hidden vertices
-(`MidPair`; Proposition 23.19 (2), (3)); the earlier form without any parallel segment is `TriGenTieON`.  What it excludes beyond
+(`MidPair`); the form without any parallel segment is `TriGenTieON`.  What it excludes beyond
 such a segment: the triple tie with both faces two-sided and the shadow triangle acute at `v`
 and neither obtuse at `p` nor at `q`. -/
 def TriGenTieO (V Q1 Q2 : Finset ℝ³) (v : ℝ³) : Prop :=
@@ -1344,7 +1343,7 @@ def TriGenTieO (V Q1 Q2 : Finset ℝ³) (v : ℝ³) : Prop :=
           (⟪p, e⟫ = ⟪q, e⟫ ∧ ⟪v, e⟫ = ⟪p, e⟫ ∧ ⟪p - v, q - v⟫ ≤ 0)
 
 /-- **Lemma T over a vertex, the triple tie settled including a right or obtuse apex, facet
-form** (Theorems 24.5 and 24.8 of `FEWER-FACES-PROOFS.md`): as `isRupert_of_facets_vertex_tieT`,
+form**: as `isRupert_of_facets_vertex_tieT`,
 for two quadrilateral facets covering `V`, with `TriGenTieO`. -/
 theorem isRupert_of_facets_vertex_tieO (V : Finset ℝ³) (hgen : NoThreeCollinear V)
     (Q1 Q2 : Finset ℝ³) (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (h1f : IsFacet V Q1) (h2f : IsFacet V Q2)

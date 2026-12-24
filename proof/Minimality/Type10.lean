@@ -12,7 +12,7 @@ public import Minimality.EdgeChord
 /-!
 # Type 10 (the capped frustum) is Rupert
 
-Theorem E of `FEWER-FACES-PROOFS.md` §7, by its algebraic proof: with the
+Theorem E, by its algebraic proof: with the
 facet functionals `fA, fB, fC, fD` of `1245, 1346, 2356, 023` and
 `s = fB x0 / fB x2 + fA x0 / fA x3`, the view along the edge `14` has a
 triangle shadow if `s < 1` (Lemma T over an edge), and the view along the line
@@ -21,7 +21,7 @@ by a Cramer identity for `x6` in the frame `x4; x0, x2, x3`.
 At `s = 1` the edge `14` is parallel to the line of the second view (the plane
 of `023` is parallel to it, `ParallelEdge.lean`), and the view along `14` has
 `x0` on its far side: Lemma T′ over the edge (`isRupert_of_facets_edge_chord`),
-given `EdgeFar` along `14` there (`FEWER-FACES-PROOFS.md` §23, item (ii)).
+given `EdgeFar` along `14` there.
 
 The first part of the file is general: Cramer's rule applied to affine
 functionals, and the ratio of two affine functionals vanishing on the same

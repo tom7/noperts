@@ -7,7 +7,7 @@ public import Minimality.A66
 set_option autoImplicit false
 
 /-!
-# A70: the shifted-edge split `R = -xs A + y B + f C` (Astra A69 sec. 3), general in `(xs, y, f)`
+# A70: the shifted-edge split `R = -xs A + y B + f C`, general in `(xs, y, f)`
 
 Frame `x1 = 0`, `A = x0 - x1`, `B = x2 - x1`, `C = x6 - x1`, rim `1-2-5-3-4-6` (`A66.rim6`), base `12`, corner `4`,
 up facets `5, 6, 7, 8`, down facets `0, 1, 2, 3, 4`.  Same rows as `A66.split_N`, but a single (non-lex) view.
@@ -33,7 +33,7 @@ theorem z0_neg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s 
     real_inner_smul_right]
   nlinarith [mul_pos hx h00, mul_nonneg hy (neg_nonneg.2 h01), mul_nonneg hf (neg_nonneg.2 h02)]
 
-/-- `z3 > z4` from `z5 > z4`, `z4 > z1`, `z0 < z1`-side: Astra's identity
+/-- `z3 > z4` from `z5 > z4`, `z4 > z1`, `z0 < z1`-side: the identity
 `z3 - z4 = t (z5 - z4) + (s + t - 1)(z4 - z0)`. -/
 theorem z3_gt_z4 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t) (R : ℝ³)
     (h0 : ⟪x 0 - x 1, R⟫ < 0) (h41 : 0 < ⟪x 4 - x 1, R⟫) (h54 : 0 < ⟪x 5 - x 4, R⟫) :

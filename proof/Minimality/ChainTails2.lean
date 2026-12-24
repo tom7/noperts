@@ -3,14 +3,14 @@ module
 public import Minimality.ChainAssembly
 
 /-!
-# HT234 (`A323`): `G9a` Glue Elimination (`coreRest_of_tails'`) and `ChainTailG13` (`G13.1-G13.4`)
+# `G9a` Glue Elimination (`coreRest_of_tails'`) and `ChainTailG13` (`G13.1-G13.4`)
 
-Imports `Minimality.ChainTails` (leaving `Minimality.lean` and existing files untouched):
-1. Proves `A323` `G9a (a)` and `G9a (b)` geometrically (`g9a_126_up_at_V5`, `g9a_126_up_at_V4`,
+Imports `Minimality.ChainTails`:
+1. Proves `G9a (a)` and `G9a (b)` geometrically (`g9a_126_up_at_V5`, `g9a_126_up_at_V4`,
    `g9a_quad_DD`), showing `ChainGlueG9_126_N5up` holds verbatim on `LC126` Quad `(D, D)` and
    restructures `coreRest_of_tails'` so ONLY tail `Prop`s remain (`ChainTailG10DU`, `ChainTailG11`,
    `ChainTailG12`, `ChainTailG13`), with zero glue `Prop`s.
-2. Formalizes `A323` Sec. 2 (`G13.1`, `G13.2`, `G13.4`) for `ChainTailG13` and splits off the
+2. Proves `G13.1`, `G13.2`, `G13.4` for `ChainTailG13` and splits off the
    remaining small-`o_i` / `S''3 ≥ 0` sliver as `ChainTailG13_rem`.
 -/
 
@@ -64,9 +64,9 @@ private theorem O3_pos' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : Min
     rw [h0, h1, h2]; exact hC.1
   exact (div_pos_iff.mp ho3).resolve_right (fun ⟨_, h⟩ => by linarith) |>.1
 
-/-! ### 1. `A323` `G9a (a), (b)` and glue-free `coreRest_of_tails'` -/
+/-! ### 1. `G9a (a), (b)` and glue-free `coreRest_of_tails'` -/
 
-/-- **A323 `[G9a (a)]` (`F''2 ≤ 0 → 126` strictly UP at `V_5`):**
+/-- **`[G9a (a)]` (`F''2 ≤ 0 → 126` strictly UP at `V_5`):**
 Under `OB1 x`, `CbarIn x`, `0 < Yf x 5 2`, and `⟪F.N 2, V126 x⟫ ≤ 0`, `0 < ⟪F.N 5, V025 x⟫`. -/
 public theorem g9a_126_up_at_V5 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hO : OB1 x) (hC : Minimality.T24.CbarIn x) (hf : 0 < Yf x 5 2)
@@ -126,9 +126,9 @@ public theorem g9a_126_up_at_V5 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   rw [hN5]
   exact mul_pos (neg_pos.mpr (F.neg 5 0 (by decide))) hsum_pos
 
-/-! ### 2. `ChainTailG13` (`A323` Sec. 2: `G13.1`, `G13.2`, `G13.4`) -/
+/-! ### 2. `ChainTailG13` (`G13.1`, `G13.2`, `G13.4`) -/
 
-/-- **A323 `[G13.4]` (`R-III` cleared-denominator bound from `MuReciprocal`):**
+/-- **`[G13.4]` (`R-III` cleared-denominator bound from `MuReciprocal`):**
 When `S5 < 0`, `S'4 < 0`, and `S''3 < 0` (`mu > o5, mu' > o4, mu'' > o3`),
 `O3*O4*O5 < O3*b*f + O4*p*f + O5*p*b + 2*p*b*f`. -/
 public theorem g13_4_r3 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)

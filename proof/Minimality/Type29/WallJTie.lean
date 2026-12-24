@@ -7,7 +7,7 @@ public import Minimality.Type29.PerpRim
 public import Minimality.Type29.RimV
 
 /-!
-# Type 29: the wall `J < 0` on the tie `t c = s e` (piece P2a of the off-main audit, 12-21)
+# Type 29: the wall `J < 0` on the tie `t c = s e` (piece P2a of the cases off the main side)
 
 Letters `a = -a0, b = b0, h = h0, c = -a2, e = -b2, k = h2, s, t`; `J = a (k - 1) - h c`, `K = k a - h c`, `H = k b + h e`,
 `L = s H - (1 - t) K`.  For `1 ≤ s`, `0 ≤ J` and `t c = s e` (write `c = s m`, `e = t m`):

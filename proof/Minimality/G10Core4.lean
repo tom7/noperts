@@ -7,14 +7,12 @@ public import Minimality.G10Core3
 set_option linter.unusedSimpArgs false
 
 /-!
-# G10Core4: formalization of Carbon A386 (hand): `PatII7w` is impossible on the cell `q > 1, d <= 1`.
+# G10Core4: `PatII7w` is impossible on the cell `q > 1, d <= 1`.
 
 * `ultimate_miracle_decomp` : `w7(t) = a5 (x3 - x5) + a6 (x3 - x6) + a0 (x5 - x0)` (existence, via linear
   independence of the triple, triangular pairing with `N7, N3, N6`) plus the three pairing equations.
 * `patII7w_false_gen` : the identity `a5 (z3 - z5) + a6 (z3 - z6) = <w,w> + (-a0)(z5 - z0)` and the contradiction.
 * `cell_w7_star_false`, `cell_w7_star_mirror_false`, `g10du_summary2`.
-
-Scratch file (module).
 -/
 
 namespace Minimality.G10Core4
@@ -115,7 +113,7 @@ private theorem n7_x5_sub_x0 (F : S0xFac 9 s0x_S24 x) :
   rw [F.zero 7 6 (by decide)] at h
   linear_combination (Yf x 5 0 - 1) * h
 
-/-- **[ULTIMATE-MIRACLE-PATII7W] (A386, strengthened: `a5, -a0 >= 0` suffice).**  For `t > 0` with
+/-- **Weak pattern II fails at `w7(t)`** (`a5, -a0 >= 0` suffice).  For `t > 0` with
 `N3 . w7(t) >= 0`, `t <= t6`, `z0 <= z5` at `w7(t)` and `o3 (1 - d) + e + f >= 0`: weak pattern II fails
 at `w7(t)`. -/
 theorem patII7w_false_gen (F : S0xFac 9 s0x_S24 x) {t : ℝ} (ht0 : 0 < t) (ht6 : t ≤ t6 x)

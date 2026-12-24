@@ -5,14 +5,14 @@ public import Minimality.Type29.TieS1b
 public import Minimality.Type29.WallOrd
 
 /-!
-# Type 29: T2' (`h = 1`, `s = 1`, `U ⊥ base`, `a ≤ 1`, `⟪x 0 - x 6, x 4 - x 6⟫ = 0`) (`HT468b`, `A177.txt` §3)
+# Type 29: T2' (`h = 1`, `s = 1`, `U ⊥ base`, `a ≤ 1`, `⟪x 0 - x 6, x 4 - x 6⟫ = 0`)
 
 Single lex view `(-W, Q, 0)` where `W = P - u • D`, `u = b / a`, on rim `1235`
 (`U = {0, 1, 2, 3}`, `Dn = {4, 5, 6, 7, 8}`).
 Depths at `W`: `z1 = z5 = 0`, `z2 = (k - c) * ⟪W, W⟫ > 0`, `z3 = ⟪W, W⟫ > 0`,
 so only the adjacent vertices `2` and `3` can peak.
 
-Comparison with `TieS1b.wallS1b_of` (in `trees/Type29/TieS1b.lean`):
+Comparison with `TieS1b.wallS1b_of` (in `Type29/TieS1b.lean`):
 * `TieS1.WallS1N` provides `a ≤ h` and `⟪U, B⟫ = 0`.
 * `TieS1b.wallS1b_of` proves `h = 1` and `⟪U, C⟫ = 0`, and internally derives
   `z0 : ⟪x 0 - x 6, x 6 - x 4⟫ = 0`, though `WallS1bN` does not currently export `z0`.
@@ -66,7 +66,7 @@ private lemma inner_N_neg (N : NF29 x) (L : Lt N a b h c e k s t) (v0 v1 v2 : �
   · simp [slk_346, ffp, ha', hb', hh', hc', he', hk', hs', ht']; ring
   · simp [slk_356, ffp, ha', hb', hh', hc', he', hk', hs', ht']; ring
 
-/-- **T2' (`A177.txt` §3)**: on `h = 1`, `s = 1`, `a ≤ 1`, `0 < q`, `⟪U, B⟫ = ⟪U, C⟫ = 0`,
+/-- **T2'**: on `h = 1`, `s = 1`, `a ≤ 1`, `0 < q`, `⟪U, B⟫ = ⟪U, C⟫ = 0`,
     and `⟪x 0 - x 6, x 4 - x 6⟫ = 0`, the view `(-W, Q, 0)` with `W = P - (b / a) • D`
     gives rim `1235` and proves `LexAny29 (s0x_fac29 N.facets)`. -/
 private theorem tieS1c_lex (N : NF29 x) (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)

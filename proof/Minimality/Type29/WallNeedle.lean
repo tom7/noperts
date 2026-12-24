@@ -5,13 +5,13 @@ public import Minimality.NeedleBox
 public import Minimality.Type29.Transport
 
 /-!
-# Type 29: Parametric needle region `WallNeedleN` (Astra `A191`, `HT492a` retarget)
+# Type 29: Parametric needle region `WallNeedleN`
 
-Formalizes Astra `A191` with NO fitted decimal constants:
+A needle region with NO fitted decimal constants:
 `Φ = 1 - K √(1 - 1/(C L₀)) - μ₀ E₀ / ρ₀ > 0`, equivalently the rational
 test (18): `1 - A₀ - B₁ > 0 ∧ (1 - A₀ - B₁)² > 4 A₀ B₁`.
 
-Split into three committed steps:
+The three steps:
 1. Letter definitions, `Guards` (3), and `needle_scalar` (7)–(12).
 2. `inner_rect` (14)–(15), `outer_tri` (16)–(17), and `boxApplies_of_needle_gram`.
 3. `WallNeedleN` and `wallNeedle_of`.
@@ -31,7 +31,7 @@ open Minimality.H29.Transport Minimality.SVC Minimality.SVCC Minimality.LexCell
 
 namespace Minimality.H29.WallNeedle
 
-/-! ## Letter definitions (`A191` §1–§2) -/
+/-! ## Letter definitions -/
 
 noncomputable def g_of (c k : ℝ) : ℝ := 1 + c - k
 noncomputable def f_of (c k : ℝ) : ℝ := 1 / g_of c k
@@ -40,7 +40,7 @@ noncomputable def m_of (a h c k : ℝ) : ℝ := (a - h) / g_of c k
 noncomputable def S_of (c k s : ℝ) : ℝ := s / g_of c k
 noncomputable def δ_of (a b h c e k : ℝ) : ℝ := 1 - b - m_of a h c k * e
 
-/-- The seven `I_i(x, w, y)` evaluations for `i : Fin 7` (`A191` §2b). -/
+/-- The seven `I_i(x, w, y)` evaluations for `i : Fin 7`. -/
 noncomputable def Ival (a b h c e k s t lam x w y : ℝ) (i : Fin 7) : ℝ :=
   let f := f_of c k; let l := l_of c k; let m := m_of a h c k
   let S := S_of c k s; let δ := δ_of a b h c e k
@@ -80,8 +80,7 @@ private lemma needle_coord {B H Y : ℝ³} {YY Nn Dn lam p q r : ℝ} (hYY : YY 
 set_option maxHeartbeats 400000 in
 /-- **Generalized parametric `boxApplies_of_needle_gram`**:
     Same as `WallBox.boxApplies_of_gram`, except the outer apex `Y` is allowed
-    to project OUTSIDE `[0, √p]` (with extent `E = E_fac * √p`), directly
-    matching Astra `A191` §2c–§2d. -/
+    to project OUTSIDE `[0, √p]` (with extent `E = E_fac * √p`). -/
 theorem boxApplies_of_needle_gram {x : Fin 7 → ℝ³} (N : NF29 x)
     {a b h c e k s t lam μ_fac w_fac ρ_lo E_fac : ℝ}
     (hLt : Lt N a b h c e k s t)
@@ -465,10 +464,10 @@ theorem boxApplies_of_needle_gram {x : Fin 7 → ℝ³} (N : NF29 x)
     ⟪u_vec, x 4⟫ ρ m_out E_out hρ_pos
     htu rfl htF hmu hml hmF hgap
 
-/-! ## Step 3: N-level wall `WallNeedleN` and `wallNeedle_of` (`A191` §2d) -/
+/-! ## Step 3: N-level wall `WallNeedleN` and `wallNeedle_of` -/
 
-/-! ## Unconditional wall `WallNeedle2N` via `guards_of_walls` (`A192` §1, `HT494a`) -/
+/-! ## Unconditional wall `WallNeedle2N` via `guards_of_walls` -/
 
-/-! ## `HT496a`: discharging `1 ≤ k → t < M * e` via `BranchK1.WallBranchK1N` -/
+/-! ## Discharging `1 ≤ k → t < M * e` via `BranchK1.WallBranchK1N` -/
 
 end Minimality.H29.WallNeedle

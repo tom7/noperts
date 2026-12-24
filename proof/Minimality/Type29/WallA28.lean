@@ -6,13 +6,13 @@ public import Minimality.Type29.WallAK
 public import Minimality.Type29.WallNeedle
 
 /-!
-# Type 29: Finite cutoff `a < 28` (`WallA28N`, Astra `A194` §1, `HT498a RETARGET`)
+# Type 29: Finite cutoff `a < 28` (`WallA28N`)
 
-Lowers the finite cutoff from `a < 64` (`WallA64`) to **`a < 28`** on BOTH sides
+Improves the cutoff `a < 64` of `WallA64` to **`a < 28`** on BOTH sides
 of `k = 1`, with NO fitted box and NO hypothesis on `R`, using the fixed tilt
 `λ₀ = 1 + ε` and the additional row `A.Cc ≥ 0` (`CoreRowsN` conj. 7).
 
-Split into committed steps:
+The steps:
 1. Scalar gap proofs (`a28_gap_smallR`, `a28_gap_lt`, `a28_gap_ge`) using exact
    degree-4 Bernstein identities (zero derivatives, zero `ConvexOn`), plus the
    scalar rate lemmas (`a28_scale`, `a28_rate_lt`, `a28_rate_ge`,
@@ -35,7 +35,7 @@ open Minimality.H29.Transport Minimality.SVC Minimality.SVCC Minimality.LexCell
 
 namespace Minimality.H29.WallA28
 
-/-! ## Step 1: Gap lemmas via exact degree-4 Bernstein certificates (`A194` §1e) -/
+/-! ## Step 1: Gap lemmas via exact degree-4 Bernstein certificates -/
 
 /-- Helper: if `(l² + b) * L² - b ≥ 0` and `0 ≤ L` and `0 < b`, then `√(b / (l² + b)) ≤ L`. -/
 private lemma sqrt_div_le_of_quad {l b L : ℝ} (hb : 0 < b) (hL : 0 ≤ L)
@@ -63,7 +63,7 @@ private lemma sqrt_bound_a28_hi {l : ℝ} (hl1 : (28 : ℝ) / 10 ≤ l) (hl2 : l
   · -- Note: rhs becomes negative only when l > 3.7525, impossible since l ≤ 3.274!
     exfalso; dsimp only [rhs] at hr; linarith only [hl2, hr]
 
-/-- **`a28_gap_smallR`** (`A194` §1e): when `R < 1.12`, `W/√p + μ E₀/(ρ√p) < 1`. -/
+/-- **`a28_gap_smallR`**: when `R < 1.12`, `W/√p + μ E₀/(ρ√p) < 1`. -/
 private lemma a28_gap_smallR {l : ℝ} (hl : l ≤ (112 : ℝ) / 100) :
     (1038 : ℝ) / 1000 * √(1 - 1 / ((113 : ℝ) / 100)) +
       (112 : ℝ) / 100 * ((194 : ℝ) / 1000) * ((1038 : ℝ) / 1000 * l + (201 : ℝ) / 1000) < 1 := by
@@ -71,7 +71,7 @@ private lemma a28_gap_smallR {l : ℝ} (hl : l ≤ (112 : ℝ) / 100) :
     refine Real.sqrt_le_iff.mpr ⟨by norm_num, by norm_num⟩
   linarith only [hs, hl]
 
-/-- **`a28_gap_lt`** (`A194` §1e, `k < 1`): strict gap on `0.945 ≤ l ≤ 3.274` with `K = 1`. -/
+/-- **`a28_gap_lt`** (`k < 1`): strict gap on `0.945 ≤ l ≤ 3.274` with `K = 1`. -/
 private theorem a28_gap_lt {l : ℝ} (hl1 : (945 : ℝ) / 1000 ≤ l) (hl2 : l ≤ (3274 : ℝ) / 1000) :
     (l ≤ (12 : ℝ) / 10 →
       √(((1341 : ℝ) / 1000) / (l ^ 2 + (1341 : ℝ) / 1000)) +
@@ -121,7 +121,7 @@ private theorem a28_gap_lt {l : ℝ} (hl1 : (945 : ℝ) / 1000 ≤ l) (hl2 : l �
     have hsb := sqrt_bound_a28_hi hlo hl2
     linarith only [hsb, hlo]
 
-/-- **`a28_gap_ge`** (`A194` §1e, `k ≥ 1`): strict gap on `0.945 ≤ l ≤ 3.274` with `K = 1.038`. -/
+/-- **`a28_gap_ge`** (`k ≥ 1`): strict gap on `0.945 ≤ l ≤ 3.274` with `K = 1.038`. -/
 private theorem a28_gap_ge {l : ℝ} (hl1 : (945 : ℝ) / 1000 ≤ l) (hl2 : l ≤ (3274 : ℝ) / 1000) :
     (l ≤ (12 : ℝ) / 10 →
       (1038 : ℝ) / 1000 * √(((1095 : ℝ) / 1000) / (l ^ 2 + (1095 : ℝ) / 1000)) +
@@ -171,9 +171,9 @@ private theorem a28_gap_ge {l : ℝ} (hl1 : (945 : ℝ) / 1000 ≤ l) (hl2 : l �
     have hsb := sqrt_bound_a28_hi hlo hl2
     linarith only [hsb, hlo]
 
-/-! ## Step 2: Scalar scale, rate, and excursion lemmas (`A194` §1b–§1c) -/
+/-! ## Step 2: Scalar scale, rate, and excursion lemmas -/
 
-/-- **`a28_scale`** (`A194` §1b `(11)–(13)`): for `28 ≤ a`, forces
+/-- **`a28_scale`**: for `28 ≤ a`, forces
     `ε < 0.079`, `r - h < 1.12`, `r < 2.12`, `δ < 0.089`, `D > 0.893 w`,
     `z - v > 0.835`, `z - v ≥ (a - 1 - ε) w`, and `(a - 1 - ε)(1 - δ) ≥ (24.5 / 28) a`. -/
 private theorem a28_scale {a b h c e k s t nu v w x_ D : ℝ}
@@ -327,7 +327,7 @@ private theorem a28_scale {a b h c e k s t nu v w x_ D : ℝ}
     exact mul_le_mul_of_nonneg_right h3 ha_pos.le
   exact ⟨hr_h, hε_lt, hrh_lt, hr_lt, hδ_lt, hD_lb, hzv_gt, hzv_ge_aw, hdenom, hv_ub_a, hw_ub, hb_le1, hz_le_1d⟩
 
-/-- **`a28_delta_improved`** (`A194` `(9)`): sharp `δ ≤ ε (r - h)` from `(O - Y).P ≥ 0`, `Z.V ≤ 0`, `N ≤ w`. -/
+/-- **`a28_delta_improved`**: sharp `δ ≤ ε (r - h)` from `(O - Y).P ≥ 0`, `Z.V ≤ 0`, `N ≤ w`. -/
 private lemma a28_delta_improved {h r R ε δ w x_ N D L : ℝ}
     (hh : 0 < h) (hR1 : 1 < R) (hr_eq : r = h * R) (hε_pos : 0 < ε)
     (hw_pos : 0 < w) (hN_le_w : N ≤ w) (hN_le_D : N ≤ D) (hRx : w ≤ R * x_)
@@ -344,7 +344,7 @@ private lemma a28_delta_improved {h r R ε δ w x_ N D L : ℝ}
   have hr : h * (ε * (R - 1)) = ε * (r - h) := by rw [hr_eq]; ring
   linarith only [h6, hr]
 
-/-- **`a28_rate_lt`** (`A194` §1c `(15)–(19)`): on `k < 1` at `28 ≤ a`,
+/-- **`a28_rate_lt`**: on `k < 1` at `28 ≤ a`,
     `k R - C < 1.21`, `R < 3.26`, and `0.884 < k`. -/
 private theorem a28_rate_lt {a h r R C k ε δ v w N D : ℝ}
     (ha28 : 28 ≤ a) (hh : 0 < h) (hh1 : h ≤ 1) (hk : 0 < k) (hk1 : k < 1)
@@ -503,7 +503,7 @@ private theorem a28_rate_lt {a h r R C k ε δ v w N D : ℝ}
     nlinarith only [h1, hR_326, hR1]
   exact ⟨hkR_C, hR_326, hk_gt884⟩
 
-/-- **`a28_rate_ge`** (`A194` §1c `(19)`): on `k ≥ 1` at `28 ≤ a`, `k < 1.038` and `R < 3.26`. -/
+/-- **`a28_rate_ge`**: on `k ≥ 1` at `28 ≤ a`, `k < 1.038` and `R < 3.26`. -/
 private theorem a28_rate_ge {a h r u k ε E δ : ℝ}
     (ha28 : 28 ≤ a) (hh : 0 < h) (hk1 : 1 ≤ k)
     (hε_pos : 0 < ε) (hε_lt : ε < (79 : ℝ) / 1000)
@@ -552,7 +552,7 @@ private theorem a28_rate_ge {a h r u k ε E δ : ℝ}
       linarith only [hR_ub1, h1, h2]
   exact ⟨hk_lt, hR_lt⟩
 
-/-- **`a28_excursion_ge`** (`A194` §1c `(20)`): on `k ≥ 1`, `C - k y < 0.011`. -/
+/-- **`a28_excursion_ge`**: on `k ≥ 1`, `C - k y < 0.011`. -/
 private theorem a28_excursion_ge {a u C k ε y w D N : ℝ}
     (ha28 : 28 ≤ a) (hk1 : 1 ≤ k) (hk_lt : k < (1038 : ℝ) / 1000) (hε_pos : 0 < ε) (hC_eq : C = u - ε)
     (hw_pos : 0 < w) (hw_ub : w ≤ 1 / a) (hD_lb : (893 : ℝ) / 1000 * w < D)
@@ -597,7 +597,7 @@ private theorem a28_excursion_ge {a u C k ε y w D N : ℝ}
       linarith only [h4, h5, hD_lb]
     linarith only [h2, h3, hC_eq, hε_pos]
 
-/-- **`a28_excursion_lt`** (`A194` §1c `(20)–(23)`): on `k < 1` at `28 ≤ a`, `C - k y < 0.079`. -/
+/-- **`a28_excursion_lt`**: on `k < 1` at `28 ≤ a`, `C - k y < 0.079`. -/
 private theorem a28_excursion_lt {a h r R C u k ε δ y w x_ N D L : ℝ}
     (ha28 : 28 ≤ a) (hh : 0 < h) (hh1 : h ≤ 1)
     (hk_gt : (884 : ℝ) / 1000 < k) (hk1 : k < 1) (hhk : h < k)
@@ -707,7 +707,7 @@ private theorem a28_excursion_lt {a h r R C u k ε δ y w x_ N D L : ℝ}
         field_simp [hD_pos.ne']
       linarith only [h2, hl, hr]
     have huy : k < u / y := (lt_div_iff₀ hy_pos).mpr hu_gt_ky
-    -- Direct proof of A194 (23):
+    -- Direct proof:
     have h23 : u - k * y ≤ (28 / a) *
         ((131 : ℝ) / 100 * ((923 : ℝ) / 1000) * (r + (752 : ℝ) / 1000) / ((245 : ℝ) / 10) +
           (114 : ℝ) / 10000) := by
@@ -776,7 +776,7 @@ private theorem a28_excursion_lt {a h r R C u k ε δ y w x_ N D L : ℝ}
         (by have := mul_le_mul_of_nonneg_right h28a (by norm_num : (0 : ℝ) ≤ 79 / 1000)
             linarith only [this])
 
-/-! ## Step 3: `a28_needle_close`, `WallA28N`, and `wallA28_of` (`A194` §1d–§1e) -/
+/-! ## Step 3: `a28_needle_close`, `WallA28N`, and `wallA28_of` -/
 
 set_option linter.unusedVariables false in
 set_option maxHeartbeats 1000000 in
@@ -1526,7 +1526,7 @@ private lemma a28n_bigR (x : Fin 7 → ℝ³) {a : ℝ} (h c e : ℝ) {k : ℝ} 
           exact finish (by positivity) le_rfl (hQ_hi hl28.le) hE_1 hgap'
 
 set_option maxHeartbeats 1200000 in
-/-- Shared needle closer for `A194` §1d–§1e with fixed tilt `λ₀ = 1 + ε` and
+/-- Shared needle closer with fixed tilt `λ₀ = 1 + ε` and
     projected transverse scale `l = y √(N / w)`. -/
 private theorem a28_needle_close {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x))
     {a b h c e k s t nu v w x_ Nn Dn Ln pn qn : ℝ}
@@ -1700,14 +1700,14 @@ private theorem a28_needle_close {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNope
   have hx_old : x_old = u * x_ := by
     dsimp only [x_old, u, ε]; rw [hx_def]; dsimp only [E, u, ε]
     field_simp [(by linarith only [hs1] : s - 1 ≠ 0), hg_pos.ne']
-  -- Inner width bound μ_fac = (K * l + c0) / √a (A194 (25))
+  -- Inner width bound μ_fac = (K * l + c0) / √a
   set μ_fac := (K * l + c0) / √a
   have hμ_bd : √(Dn_old / (Dn_old / Nn_old + lam ^ 2 * Dn_old)) * WallNeedle.Δ_of a b h c e k s t lam x_old w (Dn_old / Nn_old) ≤ μ_fac :=
     a28n_mu x b c e ha28 hh_pos hs1 hw_def hNn_pos hDn_pos hN_le_w hw_pos hw_ub hv_ub hx_pos hUY_raw
       hK_def hcase ha_pos h1mv_pos hK_lo hd_nn hε_lt hR1 hYT hkR_lt_u1 hx_def hE_lt1 hδ_nn hJ_pos
       hz_le_1d hexc hr_h hε_pos hg_pos hu_pos hC_pos hlam0_pos hy_ge1 hy_le_R hy_pos hy_le_Ky hKy_ge
       hAy_lb hl_pos hDn_old hy_old hx_old
-  -- Outer ρ lower bound: ρ_lo = 1 / (0.194 * √a) (A194 (29))
+  -- Outer ρ lower bound: ρ_lo = 1 / (0.194 * √a)
   set ρ_lo := 1 / ((194 : ℝ) / 1000 * √a)
   have hρlo_pos : 0 < ρ_lo := by positivity
   have hρ_bd : ρ_lo ≤ √(⟪Y_v - X - (⟪Y_v - X, P⟫ / ⟪P, P⟫) • P, Y_v - X - (⟪Y_v - X, P⟫ / ⟪P, P⟫) • P⟫ / YY) :=
@@ -1751,7 +1751,7 @@ private theorem a28_needle_close {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNope
     a28n_Q x b c e s nu x_ hk_pos hhk hNn_pos hDn_pos hN_le_D hw_pos hw_ub hK_def hd_nn hLn_pos
       hL_le_p hε_lt hR1 hR_lt hRD_le_L hL_le_Rstar hδ_nn hz_le_1d hOA_sc hexc hε_pos hu_pos h1ε_pos
       hy_le_R hy_pos hAy_lb hl_sq hl_pos hl_le_y hl_lt hNn_old hDn_old
-  -- Branch on R < 1.12 vs R ≥ 1.12 (A194 §1e)
+  -- Branch on R < 1.12 vs R ≥ 1.12
   by_cases hR112 : R < (112 : ℝ) / 100
   exact a28n_smallR x a h c e s nu w hNn_pos hDn_pos hpn_pos hN_le_D hK_def hcase hK_lo hL_le_p
     hqp_pos hε_lt hR1 hL_le_Rstar hε_pos hu_pos hy_ge1 hy_le_R hl_pos hl_le_y hNn_old hDn_old hqp_ub
@@ -1890,7 +1890,7 @@ private lemma of_W18_x {a c h k ε g u r δ x_ w zv L Nn Dn : ℝ}
     have := mul_le_mul_of_nonneg_left hzv_ge_aw hcoeff; linarith only [this]
   exact le_trans (le_trans h2' h1') (mul_le_mul_of_nonneg_right hden_ub hdrop_nn)
 
-/-- **`WallA28NT`** (`HT498a RETARGET`, `A194` §1): on the main side, off ties, `-N.a0 < 28`. -/
+/-- **`WallA28NT`**: on the main side, off ties, `-N.a0 < 28`. -/
 def WallA28NT {x : Fin 7 → ℝ³} (N : NF29 x) : Prop :=
   1 < N.s →
   -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 →
@@ -2537,7 +2537,7 @@ private lemma a28w_one_le_k {x : Fin 7 → ℝ³} {N : NF29 x} (hAK : WallAK.Wal
       (Or.inr ⟨hk1, hk_lt.le, rfl, rfl⟩)
 
 set_option maxHeartbeats 1200000 in
-/-- **`wallA28_ofT`** (`HT498a RETARGET`, `A194` §1): on the main side, off ties, `-N.a0 < 28`
+/-- **`wallA28_ofT`**: on the main side, off ties, `-N.a0 < 28`
     on BOTH sides of `k = 1`, without the tie guard `t c ≠ s e`. Uses `WallA64.a64_basic`,
     `a28_scale`, `a28_rate_lt`/`ge`, `a28_excursion_lt`/`ge`, `a28_needle_close`, `WallAKNT`. -/
 theorem wallA28_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)

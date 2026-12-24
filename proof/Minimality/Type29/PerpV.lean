@@ -7,7 +7,7 @@ public import Minimality.Type29.EndgameTie
 public import Minimality.Type29.WallGN
 
 /-!
-# Type 29: Perpendicular rows `(4)`, `(5)`, `(7)` from Astra `A186` §1 (`HT486a` (b))
+# Type 29: Perpendicular rows `(4)`, `(5)`, `(7)`
 
 For any main-side Type 29 Nopert off `tc = se` and `m1 = 0`, let
 `YY = ⟪Y, Y⟫`, `z = ⟪O, Y⟫ / YY`, `V = (1 / h) • (O - z • Y)` (so `V.Y = 0`).
@@ -40,7 +40,7 @@ namespace Minimality.H29.PerpV
 
 variable {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ}
 
-/-- **`WallPerpVNT`**: equations `(4)`, `(5)`, `(7)` of Astra `A186` §1. -/
+/-- **`WallPerpVNT`**: the perpendicular rows `(4)`, `(5)`, `(7)`. -/
 def WallPerpVNT (N : NF29 x) : Prop :=
   1 < N.s →
   -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 →
@@ -771,7 +771,7 @@ private lemma perpV_v_le
   exact hvl
 
 set_option maxHeartbeats 1600000 in
-/-- Core proof of equations `(4)`, `(5)`, `(7)` of Astra `A186` §1, with `DQ ≥ 0` and `h e < k (1 - b)`
+/-- Core proof of the perpendicular rows `(4)`, `(5)`, `(7)`, with `DQ ≥ 0` and `h e < k (1 - b)`
     as hypotheses; used by `perpV`, `perpVT` and `PerpV0.perpV0`. -/
 theorem perpV_core (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
@@ -949,7 +949,7 @@ theorem perpV_core (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
       h1mz_pos hE_eq heq7 hZV
   exact ⟨hXV_neg, heq7, hZV, hvl⟩
 
-/-- Core proof of equations `(4)`, `(5)`, `(7)` of Astra `A186` §1. -/
+/-- Core proof of the perpendicular rows `(4)`, `(5)`, `(7)`. -/
 private theorem perpVT (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (hs : 1 < s) (ht : t < 1) (hh1 : h ≤ 1) (hhk : h < k) (hha : h < a)

@@ -9,7 +9,7 @@ public import Minimality.ChainTails13
 set_option linter.unusedSimpArgs false
 
 /-!
-# ChainTails16 — G10DU `¬S₂` discharge of `ChainTails15` Props (`HT268`)
+# ChainTails16 — G10DU `¬S₂` discharge of `ChainTails15` Props
 
 1. **General edge-normal determinant sign lemma (`det3_edge_normals_iff`):**
    For any `F : S0xFac 9 s0x_S24 x`, adjacent facets `a, b : Fin 9` sharing edge `(i, j)`,

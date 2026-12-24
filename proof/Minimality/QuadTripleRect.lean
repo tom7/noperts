@@ -8,7 +8,7 @@ public import Minimality.ParDichotomy
 /-!
 # No rectangle of two vertical far edges at two quadrilaterals of types 07 and 14
 
-(`FEWER-FACES-PROOFS.md` Proposition 24.12 and Theorem 24.5 (a).)  The residual position
+The residual position
 `Minimality.QuadTripleRect` of two quadrilaterals `Q1 = {v, P, a1, a2}`, `Q2 = {v, Q, b1, b2}`
 (`P`, `Q` opposite `v`): a rectangle of two vertical far edges `a a'` (of `Q1`) and `b b'` (of `Q2`)
 with `a`, `b` at the depth of `v` and every vertex on one side of it.  In the frame `(a - v, b - v,

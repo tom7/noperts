@@ -67,7 +67,7 @@ triangle).  The data are those of the Edge-Plane Lemma (`Minimality.Split.freeAt
 `a` with `⟪x (lab (a+1)) - x (lab a), w⟫ ≠ 0` and parameters `(s, α, μ)` such that every row (every other edge `i`
 at each of its two ends `j`) is positive.  Such a view is first-order free.
 
-Census (FREECERT 11-25, FACENORM24.md): at points of the hidden-cap cone with no Lex / Split / face-chord leaf,
+Observed in sampling: at points of the hidden-cap cone with no Lex / Split / face-chord leaf,
 free views exist and ALL are Edge-Plane views.  Every `SplitRows` view tested was also an Edge-Plane view (1624 of
 1624 on a C-covered sample).  CONJECTURE (not proved): `SplitAny F → EdgePlaneAny x`, i.e. this leaf subsumes
 `SplitAny`. -/

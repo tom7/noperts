@@ -5,9 +5,9 @@ public import Minimality.Type24OffOB1SpineA5o
 public import Minimality.Type24OffOB1SpineA5s
 
 /-!
-# Type 24 off-`OB1`, A5 / S3, `J0b`: the forward chain `S3f` and the closed cell (job J0BS3-C)
+# Type 24 off-`OB1`, A5 / S3, `J0b`: the forward chain `S3f` and the closed cell
 
-nopert229 notes/SPINEA5-SPEC.md, sections J0BS3 / J0BS3-L.  `jb_c1_lt` derives `c1 < 1` (from `spa5p_c1_le` and the
+`jb_c1_lt` derives `c1 < 1` (from `spa5p_c1_le` and the
 frame letters `b1`, `b4`); `spa5b_G_ne` excludes the gate tie `G = 0` under `J0MidLex`; `spa5b_S3f` closes the side
 `G > 0` through `spa5r_cover` (views `D'` / `D`, the `Tq = be ∧ w4 ≤ 0` branch via `mu = 0`, `lam ∈ (0,1)`).
 * `spa5b_cell'`: `ResJ0bT` with `¬ Q45S2AdjJ0` gives `Gen.LexAny F` (no remaining letter hypotheses);

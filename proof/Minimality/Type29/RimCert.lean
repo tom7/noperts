@@ -9,7 +9,6 @@ public import Minimality.Type29.Arc6
 four zero views; the sum of the twelve rows (in the corner frame `U, B, C`) has diagonal coefficients `>= 0` (one `> 0`)
 and off-diagonal coefficients `<= 0`.  `rim_cert_false`: a Nopert with OB6 has no such certificate.
 One view per row is enough: the rows are linear in the view and the cones are convex, so several rows of one kind add up to one.
-The statement is satisfiable: nopert229 tools/stage29/RimCertExample.lean has explicit witnesses (kept out of the build, about a minute).
 -/
 
 @[expose] public section

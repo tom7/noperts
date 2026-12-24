@@ -7,13 +7,13 @@ public import Minimality.G10Core4
 set_option linter.unusedSimpArgs false
 
 /-!
-# G10Core5: Carbon A388 secs. 0-2 (hand), formalized.
+# G10Core5: both cells close with only `K7`
 
 * `h5_gt_one_of_K7`: `1 < h012 x 5` from `K7` (L2 strict), no `S5_num`, no `h4 <> 1`.
 * `grand_miracle_w7_weak`: `grand_miracle_w7` with `h5'` weakened to `1 <= h012 (x o pi24) 4`, `t > 0`.
 * `cell_x_rupert`, `cell_mirror_rupert`: both cells close with only `K7 x`, `K7 (x o pi24)` (no `S5_num`/`S4'_num`,
   no `h4 <> 1`, no `G10DUH4One`).
-* `cell_dgt1_rupert` (A388 sec. 2).
+* `cell_dgt1_rupert`.
 * `G10DUOpenSym`, `chainTailG10DU_leaf2_of_sym`.
 -/
 

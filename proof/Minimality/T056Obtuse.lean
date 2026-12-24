@@ -6,9 +6,9 @@ public import Minimality.ResidueRows
 @[expose] public section
 
 /-!
-# Middle piece triple tie `T056`, obtuse part (`T056Obtuse.lean`, HT153)
+# Middle piece triple tie `T056`, obtuse part (`T056Obtuse.lean`)
 
-Formalizes the obtuse remainder of `T056` (`t056_s162_REPORT.md` §4 + `t056_s165_REPORT.md` §3):
+The obtuse remainder of `T056`:
 * Facet-sign derivations from `F : S0xFac 9 s0x_S24 x` and identities `E1..E3` for
   `b56 = x 6 - x 5` and `b* = x 6 - P` (`P = x 0 + α₂ (x 5 - x 0) + β₂ (x 6 - x 0) = x 2 - γ₂ u`).
 * `isRupert_T056_view56p` (`T1A`: `b = x 6 - x 5`, `d1 = u`, `d2 = 0`, rims `![0, 4, 3, 2]` / `![0, 4, 3, 2, 1]`).
@@ -123,7 +123,7 @@ private lemma bStar_H_e5 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
 
 /-! ## Route T2' (`β₂ > 1`): triangle rim `![2, 5, 3]` -/
 
-/-- **HT153 (`isRupert_T056_bStar_gt`)**: for `β₂ > 1`, `b* = x 6 - P` with tilt `-(x 5 - x 0)`
+/-- **`isRupert_T056_bStar_gt`**: for `β₂ > 1`, `b* = x 6 - P` with tilt `-(x 5 - x 0)`
 closes via the triangle rim `![2, 5, 3]` (`U = {0,1,2,3,4,5,7,8}`, `Dn = {6}`) directly from
 `F`, `E1..E3`, and the middle `u`-signs (`⟪F.N 5, u⟫ < 0`, `⟪F.N 6, u⟫ = ⟪F.N 7, u⟫ = 0`,
 `0 < ⟪F.N 8, u⟫`). -/
@@ -205,7 +205,7 @@ private theorem isRupert_T056_bStar_gt {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S
 
 /-! ## Route T2' (`β₂ < 1`): rims `![0, 4, 3, 2]` / `![0, 4, 3, 2, 1]` -/
 
-/-- **HT153 (`isRupert_T056_bStar_lt`)**: for `0 < β₂ < 1`, `b* = x 6 - P` with tilt `d1 = -u`,
+/-- **`isRupert_T056_bStar_lt`**: for `0 < β₂ < 1`, `b* = x 6 - P` with tilt `d1 = -u`,
 `d2 = x 5 - x 0`. Derives `B, C, D, E, F, G, H, I` signs from `F` + `E1..E3` and dispatches `A`. -/
 private theorem isRupert_T056_bStar_lt {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     {al2 be2 ga2 : ℝ} {P : ℝ³}
@@ -291,7 +291,7 @@ private theorem isRupert_T056_bStar_lt {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S
 
 /-! ## Route T2' (`β₂ = 1`): `(b*, +e6, -u)`, rim `![0, 2, 3, 4]` -/
 
-/-- **HT153 (`isRupert_T056_bStar_eq1`)**: boundary `β₂ = 1`, using `(b*, x 6 - x 0, -(x 3 - x 2))`
+/-- **`isRupert_T056_bStar_eq1`**: boundary `β₂ = 1`, using `(b*, x 6 - x 0, -(x 3 - x 2))`
 with rim `![0, 2, 3, 4]` (`U = {0, 1, 4, 5, 7, 8}`, `Dn = {2, 3, 6}`). -/
 private theorem isRupert_T056_bStar_eq1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     {al2 ga2 : ℝ} {P : ℝ³}
@@ -352,7 +352,7 @@ private theorem isRupert_T056_bStar_eq1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_
 
 /-! ## Combined T056 obtuse dispatcher -/
 
-/-- **HT153 (`isRupert_T056_obtuse`)**: closes the obtuse remainder of `T056` by dispatching
+/-- **`isRupert_T056_obtuse`**: closes the obtuse remainder of `T056` by dispatching
 to `T1A` (`56 + u`), `T1B` (`56 - u`), or `T2'` (`β₂ < 1 / = 1 / > 1`). -/
 theorem isRupert_T056_obtuse {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     {al2 be2 ga2 : ℝ} {P : ℝ³}

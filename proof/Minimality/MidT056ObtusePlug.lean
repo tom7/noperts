@@ -6,7 +6,7 @@ public import Minimality.MidQuad2
 @[expose] public section
 
 /-!
-# Plugging `T056Obtuse` into `MidAssembly` (HT156)
+# Plugging `T056Obtuse` into `MidAssembly`
 
 Derives `al2, be2, ga2, P` and all three `RobUniLex` hypotheses of
 `T056Obtuse.isRupert_T056_obtuse` directly from `Facts`, `1 < b3`, `0 < gdet`,

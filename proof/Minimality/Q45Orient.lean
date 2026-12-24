@@ -15,14 +15,14 @@ open Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24.TheoremP Minima
 namespace Minimality.T24.Q45
 
 /-!
-# Q45 Rim Orientation, Kappa Signs, and Corner Middles (Task AC)
+# Q45 Rim Orientation, Kappa Signs, and Corner Middles
 
 This module formalizes:
 1. **AC1 (`rimOrient`)**: Frame-free rim orientation (Lemma S0).
    If vertex 1 is strictly inside the rim edge `x 2 -> x 6` with orientation `ρ`,
    then `ρ * Ω * ⟪F.N 5, u⟫ < 0`, where `Ω = det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1)`.
 2. **AC2**: Plane-side determinant facts with `Ω`, rim `κ` rewrite lemmas,
-   and signed relations `Ω * κ` for all six rims of section 2.3.
+   and signed relations `Ω * κ` for all six rims.
 3. **AC3**: Corner middle decompositions and eventual filter bounds in `𝓝[>] 0`
    for B1, Bs1, B2 and their mirrors C1, Ct1, C2.
 -/

@@ -62,7 +62,7 @@ theorem rs36_cs (F : S0xFac 9 s0x_S24 x) :
 theorem rs36_tilt (u M N : ℝ³) (l : ℝ) : ⟪u, -M - l • N⟫ = -⟪u, M⟫ - l * ⟪u, N⟫ := by
   rw [inner_sub_right, inner_neg_right, real_inner_smul_right]
 
-/-- the tilt parameter `lam` of Astra's witness. -/
+/-- the tilt parameter `lam` of the witness. -/
 theorem exists_lam {s t b4 b5 M2 : ℝ} (hs : 1 < s) (ht : 0 < t) (hb5 : 0 < b5) (hM2 : 0 < M2)
     (hcs : b4 ^ 2 < M2 * b5) (hb3 : 0 < s * b4 + t * b5) :
     ∃ l : ℝ, 0 < l ∧ -b4 < l * b5 ∧ l * (s - 1) < t ∧ 0 < M2 + l * b4 := by

@@ -5,24 +5,24 @@ public import Minimality.TripleTie
 @[expose] public section
 
 /-!
-# The triple tie at the special value of Lemma T′ (`FEWER-FACES-PROOFS.md` 24.14, 24.15, 26.8)
+# The triple tie at the special value of Lemma T′
 
 At the special value of Lemma T′ three faces are edge-on in one view `u0` and the shadow is
 a triangle. When the three corners are at one depth (the triple tie), the readings of
-Lemma T′ at the corners (`SpecialValue.lean`) can all fail; the paper closes this case by
-the sector criterion (Theorem 24.1) at `u0`, the ties broken lexicographically by the tilt.
+Lemma T′ at the corners (`SpecialValue.lean`) can all fail; this case is closed by
+the sector criterion at `u0`, the ties broken lexicographically by the tilt.
 In Lean this is `isRupert_triShadow_lex` (`TripleTie.lean`) with explicit chains:
 
 - `isRupert_levelTri_frame`: the *bare level triangle*. Both chains at the apex are single
   edges, every other point of the two apex sides lies strictly on the hidden side (a
   vertical companion over the apex included), every other point of the far side strictly
   on the other side. The cycle is the triangle of the three corners, whose lexicographic
-  values are distinct for a suitable tilt (Proposition 26.8, second case; Lemma 24.14 (α)).
+  values are distinct for a suitable tilt.
 - `isRupert_levelTri_mid_frame`: the face on side 1 is two-sided with one middle on each
-  side of the level chord, side 2 is bare, the far side hidden (Lemma 24.14 (β)): the
+  side of the level chord, side 2 is bare, the far side hidden: the
   sector is chosen by the angle of the shadow at the far corner of side 1.
 
-The face-lattice facts of the paper ("the three corners do not span a face", the signs of
+The face-lattice facts needed ("the three corners do not span a face", the signs of
 one-sided faces) come from one determinant identity: three affine functionals vanishing on a
 common line have `det [fᵢ(rⱼ)] = 0` (`det3_affine_zero`), whence `wedge_pos` (two facets
 through an edge and a third plane through it) and `sameSide_of_facet`.
@@ -174,8 +174,8 @@ private theorem gram_ne_of_cross2 {r1 r2 : ℝ²} (hρ : 0 < cross2 r1 r2) :
   linarith
 
 set_option maxHeartbeats 4000000 in
-/-- **The bare level triangle** (Theorem 24.1 at a triple tie; Proposition 26.8, Lemma 24.14
-(α)). In the oblique frame `(O, r1, r2)` the apex `(0, 0, c)` and the far corners `(1, 0, c)`,
+/-- **The bare level triangle** (the sector criterion at a triple tie). In the oblique frame `(O, r1, r2)` the
+apex `(0, 0, c)` and the far corners `(1, 0, c)`,
 `(0, 1, c)` are in `V`, at one depth `c`. Every other point of `V` lies in the shadow
 triangle: strictly inside, or on a side at the apex (`a = 0` or `b = 0`, `a + b < 1`; a
 vertical companion over the apex included) strictly on the side `s (z - c) < 0`, or strictly
@@ -272,7 +272,7 @@ theorem isRupert_levelTri_frame (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V : 
 /-! ### A two-sided face at the apex -/
 
 set_option maxHeartbeats 8000000 in
-/-- **The level triangle with a shown middle on side 1** (Lemma 24.14 (β), the frame). As
+/-- **The level triangle with a shown middle on side 1** (the frame). As
 `isRupert_levelTri_frame`, but the side `b = 0` shows the chain apex, `M = (am, 0, zm)`,
 `(1, 0, c)` (the middle `M` strictly on the side `s (z - c) > 0`), every other point of it
 strictly inside the side and strictly on the side `s (z - c) < 0`; the points inside the side
@@ -385,7 +385,7 @@ theorem isRupert_levelTri_mid_frame (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (
     · exact Or.inr ⟨trivial, Or.inr ⟨trivial, by simpa using h⟩⟩
 
 set_option maxHeartbeats 8000000 in
-/-- **Lemma 24.14 (β) in the frame.** The three corners at depth `c`; the side `b = 0` is a
+/-- **The two-sided level triangle in the frame.** The three corners at depth `c`; the side `b = 0` is a
 two-sided face with exactly one point `(ap, 0, zp)` above and one `(an, 0, zn)` below the
 level chord; the points inside the side `a = 0` are strictly on the side `t (z - c) > 0`, the
 far points strictly inside the far side on the other side `t (z - c) < 0`. Then `V` is
@@ -555,7 +555,7 @@ theorem isRupert_levelTri_faces (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V F1
   exact Or.inr (Or.inr (Or.inr (Or.inl ⟨h3' y hy' y3, Or.inl ⟨ha2' y hy' y2, hb1' y hy' y1⟩⟩)))
 
 set_option maxHeartbeats 4000000 in
-/-- **Lemma 24.14 (β), faces as point sets.** As `isRupert_levelTri_faces`, but `F1` is
+/-- **The two-sided level triangle, faces as point sets.** As `isRupert_levelTri_faces`, but `F1` is
 two-sided: its vertices besides the corners are one point `mp` strictly above and one `mn`
 strictly below the level `c`; the other points of `F2` are strictly on the side
 `t (z - c) > 0`, those of `F3` strictly on the other side. -/

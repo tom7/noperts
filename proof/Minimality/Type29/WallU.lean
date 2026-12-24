@@ -25,7 +25,7 @@ open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.TieKC Minimality
 section scalar
 variable {a b h c e k s t : ℝ}
 
-/-- `u ≥ 0` from `h (1 + c) ≤ k a` and the plane wall `P356N` (Hydrogen, HT469b):
+/-- `u ≥ 0` from `h (1 + c) ≤ k a` and the plane wall `P356N`:
 `h s (g + e) - a P + (a - h)(P - k (s + t - 1)) = (s + t - 1)(h (1 + c) - k a)`, `P = e s + g (1 - t)`. -/
 theorem u_of_h4 (hah : h < a) (hst : 1 < s + t) (h4 : h * (1 + c) ≤ k * a)
     (hP : a * (e * s + (1 + c - k) * (1 - t)) < h * s * ((1 + c - k) + e) → k * (s + t - 1) ≤ e * s + (1 + c - k) * (1 - t)) :

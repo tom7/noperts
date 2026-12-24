@@ -5,16 +5,16 @@ public import Minimality.Sector
 @[expose] public section
 
 /-!
-# One realizing circle: the slide of `K_v` (`FEWER-FACES-PROOFS.md` §22.1, §22.3)
+# One realizing circle: the slide of `K_v`
 
 In an `EdgeConf` whose closing is realized on `F_a`'s circle (`RealB`: the middles of `F_b` lie
 on `w`'s side of the chord `b v`), the views `u + t h (v − a)` (`t → 0⁺`) stay in `F_a`'s plane:
 `F_a` stays edge-on with `w` and its middles over the open side `(v, a)`, and the middles of
-`F_b` are hidden at first order (Lemma 22.1).  With distinct depths and `K_v` unimodal at `u`,
+`F_b` are hidden at first order.  With distinct depths and `K_v` unimodal at `u`,
 the set is Rupert unless the rim has a double normal in space perpendicular to `F_a`
-(`NoPersistHDN`, Lemma 22.3: only class `H_a` is left).
+(`NoPersistHDN`: only class `H_a` is left).
 
-* `EdgeConf.isRupert_slideA` (Lemma 22.3).
+* `EdgeConf.isRupert_slideA` (the slide criterion).
 * `strictUnimodal_of_cyclic`, `EdgeConf.strict_of_NWS4`: unimodality forms.
 -/
 

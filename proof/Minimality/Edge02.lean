@@ -12,7 +12,7 @@ public import Minimality.WallU36
 @[expose] public section
 
 /-!
-# edge02: closers at the edge-0-2 view `E = x2 - x0` (Carbon A629) and the `e23` gate on `B17Facts` (A628)
+# edge02: closers at the edge-0-2 view `E = x2 - x0` and the `e23` gate on `B17Facts`
 
 Rims (all with tilt `x6 - x0` (= "+C") or `x0 - x6` (= "-C"), both metric-free on the `025`, `012`, `346` facets):
 * rim 1 `1-2-5-3-6`, rim 3 `1-2-5-3-4-6`: view `(E, x6 - x0, 0)`;
@@ -107,7 +107,7 @@ variable (F : S0xFac 9 s0x_S24 x)
 include F
 
 /-- `z6(x3 - x2) > 0` (z relative to `x1`) from the mirror row (19) `g + j <= w (Y + j)`, `PD`, `q <= 1`
-(A628 Lemma 1; `WallU36.z6u_pos` with the `HoleRows` row replaced by the mirror row). -/
+(as `WallU36.z6u_pos` with the `HoleRows` row replaced by the mirror row). -/
 theorem z6u_pos_of_row (hO : OB1 x) (hq : oblX2 x 3 ≤ 1)
     (hrow : ⟪x 0 - x 1, x 0 - x 1⟫ - ⟪x 0 - x 1, x 6 - x 1⟫ ≤
       omega3 x * (⟪x 6 - x 1, x 6 - x 1⟫ - ⟪x 0 - x 1, x 6 - x 1⟫)) :
@@ -151,7 +151,7 @@ theorem z6u_pos_of_row (hO : OB1 x) (hq : oblX2 x 3 ≤ 1)
     hY (by linarith only [hO.2.1, hcs', hrow]) (by linarith only [hO.2.2, hcs', hrow]) hp hq hw (by linarith only [hcs', hrow]) (by linarith only [hcs', hrow])
   linarith only [this]
 
-/-- **A628 Lemma 2** (identity): `b3 - b2 = p N.(A + w C) + (1 - q)(b6 - b2)` with `N = x5 - x0`, `A = x0 - x1`,
+/-- **Identity:** `b3 - b2 = p N.(A + w C) + (1 - q)(b6 - b2)` with `N = x5 - x0`, `A = x0 - x1`,
 `C = x6 - x1`, `b_k = N.(x_k - x0)`. -/
 theorem b3_sub_b2_eq :
     ⟪x 5 - x 0, x 3 - x 2⟫ = oblX0 x 3 * ⟪x 5 - x 0, (x 0 - x 1) + omega3 x • (x 6 - x 1)⟫ +

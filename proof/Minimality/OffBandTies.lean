@@ -7,13 +7,13 @@ public import Minimality.LeafB24b
 @[expose] public section
 
 /-!
-# s574: Carbon A288, the off-band ties `z2 = z6` (T1) and `sigma542 = 0` (T2)
+# The off-band ties `z2 = z6` (T1) and `sigma542 = 0` (T2)
 
 * `isRupert_view36_tie32`: at view `u₀ = x 6 - x 3` with `z5, z0, z4 < z6 = z2`, a parallel pair
   `(3, 2)` of the rim `0 4 6 2 5` along the tilts `c (x 4 - x 3) + (x 2 - x 3)` (`c > 0`) gives
   Rupert: the tilt with `c = l μ` (`l ∈ {1, 2}`, `μ` small) puts `u₀ + ε d` in the open cell
   `ULink3 / DLink3` (facets 7, 8 back), breaks the tie (`⟪x 2 - x 6, d⟫ > 0`) and keeps the torque
-  nonzero.  (A288 §1 uses `b₁ = x 2 - x 6`; `x 2 - x 3 = b₁ + u₀` gives the same views.)
+  nonzero.  (One may also use `b₁ = x 2 - x 6`; `x 2 - x 3 = b₁ + u₀` gives the same views.)
 * T1: `offBandTie26_proof : OffBandDepths.OffBandTie26` (ALL of `z2 = z6`, not only the low part).
 * T2 (`sigma542 = 0`): both parallel pairs `(1, 3)`, `(3, 2)` are degenerate at `u₀` (vertex 5,
   resp. 4, is level with the corner: `x 6 - x 4`, `x 2 - x 5`, `u₀` are all parallel to facet 8).
@@ -107,7 +107,7 @@ private theorem dsz13 (u : ℝ³) (hz4 : ⟪x 4, u⟫ < ⟪x 2, u⟫) (hz0 : ⟪
   · interval_cases s; push_cast
     · simpa only [show cLink3 (3 + 4) = 6 by decide, show cLink3 3 = 2 by decide] using hz6
 
-/-! ### The engine: Theorem 8.10 along the tilt `c (x 4 - x 3) + (x 2 - x 3)` -/
+/-! ### The engine: the tilted-view criterion along the tilt `c (x 4 - x 3) + (x 2 - x 3)` -/
 
 /-- View `u₀ = x 6 - x 3`, rim `0 4 6 2 5`, tilt `d c = c (x 4 - x 3) + (x 2 - x 3)` (`c > 0`): the up
 facets `1 2 4 5` strictly up at `u₀`, `3 6` strictly down, `7 8` edge-on and back along `d c`.
@@ -158,7 +158,7 @@ private theorem engine (hC : 0 < ⟪F.N 2, x 6 - x 3⟫) {μ : ℝ} (hμ : 0 < �
       refine ⟨?_, evTilt_back₂ F (t := 8) (p := 3) (v₂ := 2) (by decide) 4 (by decide) hlμ.le⟩
       rw [F.inner_sub, F.zero 8 6 (by decide), F.zero 8 3 (by decide)]; simp
 
-/-- **The tie `z2 = z6` at view `x 6 - x 3`** (A288 §1): pair `(3, 2)` along the tilt. -/
+/-- **The tie `z2 = z6` at view `x 6 - x 3`**: pair `(3, 2)` along the tilt. -/
 private theorem isRupert_view36_tie32 (hC : 0 < ⟪F.N 2, x 6 - x 3⟫)
     (hpp : ∀ c : ℝ, 0 < c → ∀ᶠ ε in 𝓝[>] (0 : ℝ), ParPairAt (fun i => x (cLink3 i))
       (x 6 - x 3 + ε • (c • (x 4 - x 3) + (x 2 - x 3))) 3 2)
@@ -408,9 +408,9 @@ end tie
 /-- The open piece of T2: `sigma = 0`, `x 2` NOT deeper behind facet `046` than `x 5`
 (`F.f 4 (x 5) ≤ F.f 4 (x 2)`, i.e. `b ≤ 1`), the four strict depth facts at `x 6 - x 3`, and one
 of the three depth patterns that the lex cell of `lexAny_view36` does not close.
-Satisfiability (EXACT frame data + SAMPLED metric): all 344 T2 shapes of s569
-(`fable160/w569/t2_shapes.txt`, e.g. `F2_11717`) have `sigma = 0` and `b ≤ 1` exactly (b = 0.854 at
-`F2_11717`); s569 found OB1 + PD Grams meeting the OffBandDepths rows (hence the depth facts) before
+Satisfiability (EXACT frame data + SAMPLED metric): all 344 sampled T2 shapes
+(e.g. `F2_11717`) have `sigma = 0` and `b ≤ 1` exactly (b = 0.854 at
+`F2_11717`); sampling found OB1 + PD Grams meeting the OffBandDepths rows (hence the depth facts) before
 its conv-pair pool rows were added. -/
 def OffBandETieLow : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
@@ -461,7 +461,7 @@ private theorem view36_cases {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC 
     · exact Or.inr (Or.inl ⟨(rk552_lt_iff zf 2 1).2 a1, (rk552_lt_iff zf 1 4).2 a2⟩)
     · exact Or.inr (Or.inr (Or.inl ⟨(rk552_lt_iff zf 3 4).2 a3, (rk552_lt_iff zf 4 1).2 a4⟩))
 
-/-- **T2, closed half** (A288 §2): `sigma = 0` and `F.f 4 (x 2) < F.f 4 (x 5)`. -/
+/-- **T2, closed half**: `sigma = 0` and `F.f 4 (x 2) < F.f 4 (x 5)`. -/
 private theorem offBandETie_hi {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (hdom : CoreRestDomain x F s t) (hT : Tail x) (hL : 0 ≤ Lam2 x) (hLD : 0 ≤ LamD (Yf x))
     (hg' : gdet (x ∘ pi24) < 0) (hσ : sigma542 F = 0) (hb : F.f 4 (x 2) < F.f 4 (x 5)) :

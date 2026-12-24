@@ -8,7 +8,7 @@ public import Minimality.G13Final
 set_option linter.unusedSimpArgs false
 
 /-!
-# BoxV012: formalization of Carbon A374 secs. 1-2 (V012-lex consequences of `¬ IsRupert` on `BoxL2`, `BoxL1a`)
+# BoxV012: V012-lex consequences of `¬ IsRupert` on `BoxL2`, `BoxL1a`
 -/
 
 namespace Minimality.BoxV012Proof
@@ -521,7 +521,7 @@ private theorem lpv_pos_of {u v1 v2 w : ℝ³} (h : 0 < ⟪w, u⟫) : LPv u v1 v
 private theorem lpv_neg_of {u v1 v2 w : ℝ³} (h : ⟪w, u⟫ < 0) : LPv u v1 v2 (-w) :=
   Or.inl (by rw [inner_neg_left]; linarith)
 
-/-- **A374 Sec. 1 (conclusion), `BoxL2`.** -/
+/-- **Conclusion for `BoxL2`.** -/
 def BoxL2V012 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
   ⟪F.N 4, V012 x⟫ < 0 ∧ 0 < ⟪F.N 6, V012 x⟫ ∧
   ¬ (0 < ⟪F.N 3, V012 x⟫ ∧ 0 < ⟪F.N 8, V012 x⟫) ∧
@@ -566,7 +566,7 @@ theorem boxL2_v012 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x 
     have := boxL2_np F hCR' hR hb hτ hτc (lpv_neg_of a) (lpv_pos_of b)
     exact ⟨this.1, this.2.1, this.2.2.2.1, this.2.2.2.2⟩
 
-/-! ### 5. `BoxL1` (A374 Sec. 2) -/
+/-! ### 5. `BoxL1` -/
 
 theorem h4_ge_one (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hR : ¬ IsRupert (univ.image x)) (hN4 : ⟪F.N 4, V012 x⟫ ≤ 0) (hK : K7 x F) :

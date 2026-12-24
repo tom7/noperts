@@ -5,7 +5,10 @@ public import Minimality.LevelCorner
 /-!
 # LevelCorner2
 
-Level Corner Slide Lemma with several level points (LCSL2): every point other than J is short of J or level with it, off the floor wall and no steeper than W (slope condition). Window exists_window2 for a finite family (e large, eventually atTop per level point). Normal form level_core2_param / level_core2 / level_core2_rupert, Euclidean form level_corner_euclid2. Spec: nopert229 notes RISK-OFFOB1-1201.md section K0: c1 = 1 BY GENERAL LEMMAS (2026-12-03).
+Level Corner Slide Lemma with several level points (LCSL2): every point other than J is short of J or level
+with it, off the floor wall and no steeper than W (slope condition). Window exists_window2 for a finite
+family (e large, eventually atTop per level point). Normal form level_core2_param / level_core2 /
+level_core2_rupert, Euclidean form level_corner_euclid2.
 -/
 
 @[expose] public section

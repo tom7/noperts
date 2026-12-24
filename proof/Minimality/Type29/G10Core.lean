@@ -3,9 +3,9 @@ module
 public import MathlibSubset
 
 /-!
-# A202 needle: the pure-real setting (YY = 1 normalisation)
+# The `g < 10` needle: the pure-real setting (YY = 1 normalisation)
 
-Astra's frame (A202 1a): Y.Y = 1, F = (X + fY)/l, P = Z - X.  The free reals are
+The frame: Y.Y = 1, F = (X + fY)/l, P = Z - X.  The free reals are
 `h k l g f r J δ` (letters) and the Gram entries `N M L x w` of (F, P, Y):
 N = F.F, M = F.P, L = P.P, x = F.Y, w = P.Y.  Coordinates of the points in (F, P, Y):
 X = (l,0,-f), Z = (l,1,-f), A = (-q,k,-f), O = (-h,h,1-δ), Q = (l+r,0,J-f), Y = (0,0,1);
@@ -94,7 +94,7 @@ def Yv (_P : Par) : Fin 3 → ℝ := ![0, 0, 1]
 def Pv (_P : Par) : Fin 3 → ℝ := ![0, 1, 0]
 def Vv : Fin 3 → ℝ := ![-1, 1, P.x - P.w]
 
-/-- The scalar inputs and metric inputs of A202 1a (with the DG row and tau < 1+f). -/
+/-- The scalar inputs and metric inputs (with the DG row and tau < 1+f). -/
 structure Hyp (P : Par) : Prop where
   hh0 : 0 < P.h
   hhk : P.h < P.k

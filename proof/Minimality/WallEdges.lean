@@ -1100,7 +1100,7 @@ private theorem lemma10 (H : WallH x F) {s t : ℝ} (ht : 0 < t)
 
 /-! ## the reduction of `WallN2Rest` to the edge residue -/
 
-/-- The extra hypotheses (12) of Astra A28 sec. 4 (all in physical inner products):
+/-- The extra edge hypotheses (all in physical inner products):
 `n4(W) < 0 or delta = 0`, `R < P`, `S < P`, `chi > 0`, `P5 <= 0`, `P4 <= 0 or (mu < 0 and G4 <= 0)`. -/
 def EdgeHyp (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
   (0 < ⟪F.N 4, Tie236.Vv x⟫ ∨ ⟪x 2, Tie236.Vv x⟫ = ⟪x 0, Tie236.Vv x⟫) ∧
@@ -1167,7 +1167,7 @@ theorem wall2_core (H : WallH x F) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
       · exact Or.inr ⟨e1, e2, e3, hχp, hP5, Or.inr ⟨hμ, not_lt.1 hG⟩⟩
   · exact Or.inr ⟨e1, e2, e3, hχp, hP5, Or.inl (not_lt.1 hP4)⟩
 
-/-- **WallN2Edges** (Astra A28 (12)): the wall residue with the extra hypotheses `EdgeHyp`. -/
+/-- **WallN2Edges**: the wall residue with the extra hypotheses `EdgeHyp`. -/
 def WallN2Edges : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), CoreRestDomain x F s t → Yf x 3 1 ≤ 1 →
     Yf x 3 2 ≤ 1 → ¬ U36g.Residue236 F → ⟪F.N 2, Tie236.Vv x⟫ = 0 → 0 ≤ ⟪F.N 4, Tie236.Vv x⟫ →

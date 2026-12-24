@@ -6,9 +6,9 @@ public import Minimality.RimCellStar
 @[expose] public section
 
 /-!
-# View-Certificate SOS and Two-View Flip (`ViewSOS.lean`, HT164)
+# View-Certificate SOS and Two-View Flip (`ViewSOS.lean`)
 
-Formalizes Sections 3 and 4 of `fable213_REPORT213.md`:
+Multi-view certificates:
 1. `isRupert_of_views_sos`: general multi-view SOS certificate over `PPRow` rows.
 2. `isRupert_of_flip`: rank-1 two-view flip (`w = -α • ρ₁ + β • ρ₂` with `α, β > 0`,
    `w ≠ 0`, `w` in the cone of `PPRow`s at `ρ₁`, `-w` in the cone of `PPRow`s at `ρ₂`).
@@ -22,7 +22,7 @@ open Finset Matrix
 open scoped RealInnerProductSpace
 open Minimality Minimality.RimCell Minimality.T24.ResidueRows Minimality.TailRowsE
 
-/-- **Rank-1 two-view flip** (`fable213_REPORT213.md`, §3–4):
+/-- **Rank-1 two-view flip**:
 if `w = -(α • ρ₁) + β • ρ₂` with `0 < α`, `0 < β`, `w ≠ 0`,
 `w` is a nonnegative combination of `PPRow` vectors at `ρ₁`, and
 `-w` is a nonnegative combination of `PPRow` vectors at `ρ₂`,
@@ -64,7 +64,7 @@ private theorem isRupert_of_flip {ι₁ ι₂ : Type*}
   have hww_pos := pairing_pos E hE hw
   linarith
 
-/-- **Tail `Lam < 0` two-view flip instance** (`fable213_REPORT213.md`, §3):
+/-- **Tail `Lam < 0` two-view flip instance**:
 with `w = Y 3 - Y 0 = -(α • ρ₁) + β • ρ₂` (`α, β > 0`), `PPRow`s at `ρ₁` for
 `Y 6 - Y 0` and `Y 3 - Y 6`, and `PPRow`s at `ρ₂` for `Y 0 - Y 6` and `Y 6 - Y 3`,
 concludes `IsRupert ((Finset.univ.image Y).image (emb E))`. -/

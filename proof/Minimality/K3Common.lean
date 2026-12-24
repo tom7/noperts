@@ -11,7 +11,7 @@ public import Minimality.G13Corner3
 set_option autoImplicit false
 
 /-!
-# k3common: common K3 theorem for the Cell-1 residue and the crown (Astra A29 secs. 1-3)
+# k3common: common K3 theorem for the Cell-1 residue and the crown
 -/
 
 open scoped RealInnerProductSpace
@@ -29,7 +29,7 @@ variable {x : Fin 7 → ℝ³}
 
 /-! ## `n2 > 0` forces `n4 < 0` -/
 
-/-! ## `n7(Z) > 0` from a foot vector `W` (Astra (2)) -/
+/-! ## `n7(Z) > 0` from a foot vector `W` -/
 
 /-! ## `n0, n1 < 0` from `n5 < 0` -/
 
@@ -129,8 +129,8 @@ theorem rn7_chi (F : S0xFac 9 s0x_S24 x) (hRN : G13Corner3Proof.RN7 x F)
     (fun v h0 h1 h2 => eq_zero_of_inner3 (det3_e026_ne F) h0 h1 h2) (-F.f 7 (x 1)) (omega3 x)
     (-F.f 0 (x 6)) hκ (by linarith) (by rw [nA]) nB nC z0A z0B z0C hR1 hm hRN.2.2.1
 
-/-! ## Fourth key `N5 ∩ N6` (Astra A29 sec. 3) -/
+/-! ## Fourth key `N5 ∩ N6` -/
 
-/-! ## Crown K1 four-rim closer (Astra A29 sec. 2) -/
+/-! ## Crown K1 four-rim closer -/
 
 end Minimality.K3Common

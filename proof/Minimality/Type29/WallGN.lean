@@ -7,13 +7,13 @@ public import Minimality.Type29.PerpRim
 public import Minimality.Type29.Transport
 
 /-!
-# Type 29: Strict corner signs `U.C < 0`, `G > 0`, `U.Y ≥ 0`, `U.B < 0`, `a > hs` (`A185` §2 / `HT484a`)
+# Type 29: Strict corner signs `U.C < 0`, `G > 0`, `U.Y ≥ 0`, `U.B < 0`, `a > hs`
 
 Proves on the main side (with **no** `t * c = s * e` or `m1 = 0` exception):
 
 1. `CP_nonpos` : `⟪x 5 - x 6, x 3 - x 4⟫ ≤ 0` (from `PRows.exchange2` + `(1 - t) * K < s * κ`).
 2. `UC_neg`    : `⟪x 3 - x 6, x 5 - x 6⟫ < 0` (via the new lex view `(-C, U, B)` on rim `12364`).
-3. `G_pos`     : `0 < t * (c - k) - (s - 1) * e` (**WallGN**, closing shelved `A3`).
+3. `G_pos`     : `0 < t * (c - k) - (s - 1) * e` (**WallGN**).
 4. `wallGN_signs` : `Y.P > 0`, `C.Y > 0`, `D.Y < 0`, `U.Y ≥ 0`, `U.B < 0`, `a > h * s`.
 
 -/
@@ -100,7 +100,7 @@ private theorem rim12364 (N : NF29 x) {q q2 q3 : ℝ³}
       | (have h' := key_base m3; simp at h'; linarith only [z14, z46, h', z21, z63])
       | (simp at m1 m2 m3 m4; exact key_not_rev z46 z46' m4)
 
-/-- **`C.P ≤ 0`** (`A185` (4)), via `PRows.exchange2` + `(1 - t) * K < s * κ`. -/
+/-- **`C.P ≤ 0`**, via `PRows.exchange2` + `(1 - t) * K < s * κ`. -/
 theorem CP_nonpos (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (hs1 : 1 < s)
@@ -159,7 +159,7 @@ theorem CP_nonpos (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
     nlinarith only [this, hordS, hipY_pos]
   · exact hcp
 
-/-- **`U.C < 0`** (`A185` (6)), via the lex view `(-C, U, B)` on rim `12364`. -/
+/-- **`U.C < 0`**, via the lex view `(-C, U, B)` on rim `12364`. -/
 theorem UC_neg (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
     (hZ : ¬ Z29 x) (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (ht1 : t < 1) (hg : 0 < 1 + c - k)
@@ -238,7 +238,7 @@ theorem UC_neg (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
   · have : ⟪x 3 - x 6, -(x 5 - x 6)⟫ = 0 := by rw [inner_neg_right, hUC, neg_zero]
     rw [inner_sub_left] at this; linarith
 
-/-- **`WallGN`: `G = t(c - k) - (s - 1)e > 0`** (`A185` (7)), closing shelved `A3`. -/
+/-- **`WallGN`: `G = t(c - k) - (s - 1)e > 0`**. -/
 theorem G_pos (N : NF29 x) (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (ht1 : t < 1) (hck : k ≤ c)
     (hBC : ⟪x 4 - x 6, x 5 - x 6⟫ ≤ 0)
@@ -506,7 +506,7 @@ namespace Minimality.H29.WallGN
 
 variable {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ}
 
-/-- **`Y.P > 0`, `C.Y > 0`, `D.Y < 0`, `U.Y ≥ 0`, `U.B < 0`, `a > h * s`** (`A185` (8)).
+/-- **`Y.P > 0`, `C.Y > 0`, `D.Y < 0`, `U.Y ≥ 0`, `U.B < 0`, `a > h * s`**.
     Works for all `m1` (both `m1 > 0` via `rowsT'` and `m1 ≤ 0` via `rowsT`). -/
 theorem wallGN_signs (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
     (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)

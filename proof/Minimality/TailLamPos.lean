@@ -5,9 +5,9 @@ public import Minimality.PStarPivot
 @[expose] public section
 
 /-!
-# Tail `Lam > 0` Conv-Pair Facts `R2`, `R3` (`TailLamPos.lean`, HT158)
+# Tail `Lam > 0` Conv-Pair Facts `R2`, `R3` (`TailLamPos.lean`)
 
-Formalizes `fable160_DESIGN182.md` §2 and `fable160_REPORT189.md` §1–3:
+The facts proved here:
 * **`r2_of_not_rupert`** (and **`r2_of_tr024`**):
   `0 ≤ ((Eᵀ * E) *ᵥ (Y 0 - Y 5)) ⬝ᵥ ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1]`
   using `RimCell.isRupert_of_conv_pair_closure` on `y = ![Y 0, Y 5, Y 3, Y 6]`,
@@ -498,7 +498,7 @@ theorem rho4_mem_closure_cellSet {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : 
     exact hdet_nonneg i w' hvi hvi1
   exact ⟨hy_inj, ⟨_, hq₀⟩, hρ_mem⟩
 
-/-- **HT161(b) (`r4_of_not_rupert_of_Q`)**:
+/-- **`r4_of_not_rupert_of_Q`**:
 `0 ≤ ((Eᵀ * E) *ᵥ (Y 0 - Y 6)) ⬝ᵥ ρ₄` (same cell side as `R3`, `σ = Y 0 - Y 6` conv side as `P*`). -/
 theorem r4_of_not_rupert_of_Q {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
     (hw : 0 < Y 3 1 + Y 3 2 - 1)

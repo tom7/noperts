@@ -9,7 +9,7 @@ public import Minimality.M4Sym24
 /-!
 # Type24TieFighterAxis
 
-Project TIE Fighter (OB1-TIE-FIGHTER.md, OB1-EDGE-STRIP.md): axis-edge split certificates on the cube-corner stratum T3.  With the three ties at x 1, the lex view along a tied edge x c - x 1 (an axis of the cube frame) has metric-free depth signs (a positive multiple of one cube coordinate) and metric-free facet pattern (2x2 crosses times the frame determinant), so a split certificate whose rows and facet signs hold as shape inequalities gives Gen.SplitAny for every metric with the ties (tieFighter_T3_axisSplit); 8 named instances cover the most frequent certificates (axis certificates exist on 273 / 400 random T3 shapes).
+Axis-edge split certificates on the cube-corner stratum T3.  With the three ties at x 1, the lex view along a tied edge x c - x 1 (an axis of the cube frame) has metric-free depth signs (a positive multiple of one cube coordinate) and metric-free facet pattern (2x2 crosses times the frame determinant), so a split certificate whose rows and facet signs hold as shape inequalities gives Gen.SplitAny for every metric with the ties (tieFighter_T3_axisSplit); 8 named instances cover the most frequent certificates (axis certificates exist on 273 / 400 random T3 shapes).
 -/
 
 @[expose] public section

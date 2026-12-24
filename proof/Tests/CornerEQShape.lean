@@ -4,17 +4,15 @@ import Minimality.CornerEQCert
 /-!
 # A concrete type 24 shape closed by an EQ certificate (pipeline test)
 
-Shape 253 of the type 24 OOO census (`nopert229/out/bottleneck/p4/sat/stratsat`, T-EQ1; seed 777):
+A randomly sampled type 24 shape:
 `Y = {X0, ..., X6}` with `X0 = (1,0,0)`, `X1 = 0`, `X2 = (0,1,0)`, `X6 = (0,0,1)` and
 `X3, X4, X5` rational (denominators `2^24`, `2^10`, `2^12`).  The certificate has two EQ leaves,
 both on the rim `(2 6 4 3 5)` (indices into `Y`, counterclockwise as in `cellSet`):
 * leaf 0: `ρ`, `σ` extreme rays of the closed cell and of the closed cone `Conv(R)`,
   key `26435|034,035,046,345|C:256,346`;
 * leaf 1: key `26435|025,034,035,345|C:235,256`.
-The C++ literal is `c.G > 0 ⟺ ρᵀ G σ < 0`, `S = ∑ λ_i c_i`; Lean `certMatrix` is
-`S_ab = -∑ λ_i (σ_a ρ_b + σ_b ρ_a)/2` (so the C++ off-diagonal coefficient is `2 S_ab`).  The data
-(`ρ`, `σ` scaled to integer rays, `λ`, an interior point `q₀` of the open cell) come from
-`teq1_export.exe 253`, which re-verifies them in exact rational arithmetic.
+Lean `certMatrix` is `S_ab = -∑ λ_i (σ_a ρ_b + σ_b ρ_a)/2`.  The data (`ρ`, `σ` scaled to integer
+rays, `λ`, an interior point `q₀` of the open cell) were computed outside Lean in exact rational arithmetic.
 
 `CornerEQShape.rupert`: for this `Y`, every `E` with `det E > 0` and obtuse Gram matrix `Eᵀ E`
 (off-diagonal entries `≤ 0`) makes `E Y` Rupert.

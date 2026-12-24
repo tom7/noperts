@@ -8,13 +8,13 @@ public import Minimality.LCCell
 @[expose] public section
 
 /-!
-# a607t: the sixth closer `L236` for `Hsplit9` (Carbon A607)
+# The sixth closer `L236` for `Hsplit9`
 
 View `V236 = footVec (x 2) (x 6) (x 3) = (x2 - x3) - λ (x2 - x6)` (chord `2 - 6`, apex `3`), 4-rim `2 - 6 - 0 - 5`
 (`S0xPathUD s0x_S24 r2605 {1, 2, 5} {3, 4, 6}`: only six facet signs).
 * `n1_V236 .. n6_V236`: the facet signs as 1D conditions on `λ` (`126` up unconditionally; `235` down iff `0 < λ`).
 * `L236Rows`, `l236_close`: the letter from the 1D conditions.
-* `one_sub_q_lt_lam`: `1 - q < λ` on the R16 tie slice from `HoleRows.4`, `OB1`, `σ`-free (A607 (ii)).
+* `one_sub_q_lt_lam`: `1 - q < λ` on the R16 tie slice from `HoleRows.4`, `OB1`, `σ`-free.
 * `Hsplit10 := Hsplit9 ∨ L236Rows`, `sig6neg_rupert10`.
 -/
 
@@ -70,7 +70,7 @@ theorem n6_V236 (F : S0xFac 9 s0x_S24 x) (h0 : 0 < footLam (x 2) (x 6) (x 3)) :
 
 /-! ### the letter -/
 
-/-! ### `1 - q < λ` on the tie slice (A607 (ii)) -/
+/-! ### `1 - q < λ` on the tie slice -/
 
 theorem holeRow4_frame (hR : LC126Red.HoleRows x) :
     0 ≤ -⟪x 0 - x 1, x 0 - x 1⟫ + omega3 x * ⟪x 6 - x 1, x 6 - x 1⟫ + (omega3 x - 1) * -⟪x 0 - x 1, x 6 - x 1⟫ := by

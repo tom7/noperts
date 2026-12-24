@@ -12,7 +12,7 @@ public import Minimality.TriShadow
 that a point on the open far side (on the chord) is allowed when the tilt hides
 it behind the edge `A B`: the second-order term of `TiltOK` there is
 `s (A β - B α) (z - z_line)`, and `α / β` can be chosen to make it positive.
-This is the case of Lemma T′ (`FEWER-FACES-PROOFS.md` §7) where the far-side
+This is the case of Lemma T′ where the far-side
 face's other vertices all lie on one side of the segment `A B`.
 -/
 

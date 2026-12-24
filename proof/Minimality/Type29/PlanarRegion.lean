@@ -58,7 +58,7 @@ private theorem planar (ha : 0 < a) (hh : 0 < h) (hc : 0 < c) (hk : 0 < k) (hg :
     linarith [pos ν v hν.le (by linarith) UY YT, mul_le_mul_of_nonneg_left s1 haa.le]
   · linarith [neg ν v hν UY YT, mul_le_mul_of_nonneg_left (S2 hν) haa.le]
 
-/-- `RegionPlanarT` with `m1 ≥ 0` (the case `m1 = 0` uses Hydrogen's `TieM1Wire` lemmas, HT480d). -/
+/-- `RegionPlanarT` with `m1 ≥ 0` (the case `m1 = 0` uses the `TieM1Wire` lemmas). -/
 structure RegionPlanar0T (a b h c e k s t : ℝ) : Prop extends GuardT a b h c e k s t where
   hL : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c)
   hm : 0 ≤ (1 + c - k) * (1 - b) - e * (a - h)

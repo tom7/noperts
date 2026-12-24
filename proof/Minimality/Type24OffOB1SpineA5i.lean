@@ -4,13 +4,14 @@ public import MathlibSubset
 public import Minimality.Type24ViewGen
 
 /-!
-# Type 24 off-`OB1`: the S3 sliver of the J0a locus, part i (job SPINEA5M)
+# Type 24 off-`OB1`: the S3 sliver of the J0a locus, part i
 
-nopert229 notes/SPINEA5-SPEC.md, section SPINEA5M item 3.  The branch where V1 fails (`¬ L`), without `sepA`:
+The branch where V1 fails (`¬ L`), without `sepA`:
 the view V3a is a lex cell (rim `3 4 6 2` for `t > 1`, `2 5 3 4 6` for `t < 1`).
 * pure lemmas `spa5m_cross` (segments `[4,5]` and `[6,2]` meet), `spa5m_F235`, `spa5m_F235_comb`, `spa5m_N7`,
   the 5-cycle clause table `spa5m_five`, `spa5m_robUni4/5`;
-* `spa5_v3a_notL_geom`: `Gen.LexAny F` on that branch.  Hypotheses not yet derived: `t ≠ 1`, the strict not-L atom,
+* `spa5_v3a_notL_geom`: `Gen.LexAny F` on that branch.  Further hypotheses of this lemma:
+  `t ≠ 1`, the strict not-L atom,
   not-sepA in plane letters, `126` up along `x0 - x4`, and (for `t < 1`) the crossing of `[6,2]` and `[4,5]`.
 -/
 

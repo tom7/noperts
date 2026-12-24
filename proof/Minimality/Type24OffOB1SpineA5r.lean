@@ -6,9 +6,9 @@ public import Minimality.TieMerge
 public import Minimality.Type24ViewGen
 
 /-!
-# Type 24 off-`OB1`: the J0b S3 cover from letter records (job J0BS3-B)
+# Type 24 off-`OB1`: the J0b S3 cover from letter records
 
-nopert229 notes/SPINEA5-SPEC.md, section J0BS3.  Gate `G` (reversed chain, `z2 < z6` along `x3 - x4`):
+Gate `G` (reversed chain, `z2 < z6` along `x3 - x4`):
 * `LettersDm`, `spa5b_Dm_of_letters`: view `Dm = (MD, x2 - x6, N3)`, selectors 012 / 025, rims 2536, 02635, 012635;
 * `spa5b_cover`: `G` -> `LettersDm`, `¬G` -> `LettersDp` / `LettersD` via `spa5r_cover`.
 Abstract in `MD`; the letters are supplied by the J0b letter lemmas.

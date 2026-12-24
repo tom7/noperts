@@ -7,15 +7,13 @@ public import Minimality.Type29.WallHKClose
 public import Minimality.Type29.BranchK1
 
 /-!
-# Type 29: the `k ≥ 1` lex wall `WallAKN` (`HT494b`, Astra `A192` §1a)
+# Type 29: the `k ≥ 1` lex wall `WallAKN`
 
 On the main side, off the two ties, with `1 ≤ k` (and `nu < 0`, `X.V < 0`):
 - First proves metric row `(5)`: `p₀ ≥ (-q₀)(-ν)` (hence `0 < p₀`), by contradiction
   with the moving lex views `(W, -Y, Z)` on rim `05642` (when `z₂ ≤ z₄`) and
   `(W, -Y, -Z)` on rim `05142` (when `z₂ > z₄`), where `W = X + r Y`, `r = -ν > 0`.
 - Then deduces the purely letter wall `(10)`: `a (k - 1) < k (1 - h)`.
-
-Follows `Type29/WallXLex.lean` (`rim` + `exists_sep` + `lexKey` + `LexAny29`).
 -/
 
 @[expose] public section
@@ -33,7 +31,7 @@ namespace Minimality.H29.WallAK
 
 variable {x : Fin 7 → ℝ³}
 
-/-- **Wall `WallAKNT`** (`A192` §1a `(10)`): on the main side, off ties, `1 ≤ k` implies
+/-- **Wall `WallAKNT`**: on the main side, off ties, `1 ≤ k` implies
     `0 < b(1 - k) + e(1 - h)` and `a(k - 1) < k(1 - h)`. -/
 def WallAKNT (N : NF29 x) : Prop :=
   1 < N.s →
@@ -55,7 +53,7 @@ private theorem lexKey_lt_of {q q2 q3 u v : ℝ³} (h1 : ⟪u, q⟫ ≤ ⟪v, q�
     rw [Prod.Lex.lt_iff]
     exact Or.inl (h2 h)
 
-/-- **Rim `05642`** (`A192` §1a, `z₂ ≤ z₄`):
+/-- **Rim `05642`** (`z₂ ≤ z₄`):
     outward signs `- - + + - 0 + + +` with `f5'' < 0` (`U = {2, 3, 6, 7, 8}`, `Dn = {0, 1, 4, 5}`),
     depths `0 < 5 < 6` and `2 < 4 < 6` (with `2 < 4` strict at level 2 if tied). -/
 private theorem rim05642 (N : NF29 x) {q q2 q3 : ℝ³}
@@ -124,7 +122,7 @@ private theorem rim05642 (N : NF29 x) {q q2 q3 : ℝ³}
       | exact absurd k46 (not_lt.2 m2)
       | exact absurd z24 (not_lt.2 m4)
 
-/-- **Rim `05142`** (`A192` §1a, `z₂ > z₄`):
+/-- **Rim `05142`** (`z₂ > z₄`):
     outward signs `- - + + - 0 + + +` with `f5'' > 0` (`U = {2, 3, 5, 6, 7, 8}`, `Dn = {0, 1, 4}`),
     depths `0 < 5 < 1 < 4 < 2` (with `5 < 1` settled by `q2 = -Y`). -/
 private theorem rim05142 (N : NF29 x) {q q2 q3 : ℝ³}
@@ -194,7 +192,7 @@ private theorem rim05142 (N : NF29 x) {q q2 q3 : ℝ³}
       | exact absurd k54 (not_lt.2 m3)
 
 set_option maxHeartbeats 400000 in
-/-- **`wallAK_ofT`** (`A192` §1a `(5)–(10)`): proves `WallAKNT` on `1 ≤ k` using
+/-- **`wallAK_ofT`**: proves `WallAKNT` on `1 ≤ k` using
     `CoreRows.CoreRowsNT`, `PerpV.WallPerpVNT` (for `X.V < 0`), `WallA185.WallGNN`
     (for `a > h * s` and `c > k`), and `OrdStrict` (for `κ > 0`). -/
 theorem wallAK_ofT (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)

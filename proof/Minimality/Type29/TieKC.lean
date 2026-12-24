@@ -4,7 +4,7 @@ public import MathlibSubset
 public import Minimality.Type29.ChamberHA
 
 /-!
-# Type 29: the tie `k = 1 + c`, `s < 1`, `h ≤ 1`, `h < a` (`HT468a`, `A177.txt` §1)
+# Type 29: the tie `k = 1 + c`, `s < 1`, `h ≤ 1`, `h < a`
 
 Given `k = 1 + c`, `s < 1`, `h ≤ 1`, `h < a`, `Cvx`, and the three equal depths from
 `Minimality.H29.edgeTieResid` (`ah1`):
@@ -13,10 +13,6 @@ proves `LexAny29 (s0x_fac29 N.facets)` using two 3-level lex views (no `OB6` nee
 * `⟪x 2 - x 4, x 4 - x 1⟫ < 0`: view `(-D, -P, -Q)` on rim `05642` (adjacent minima `5, 6`).
 * `0 ≤ ⟪x 2 - x 4, x 4 - x 1⟫`: view `(-W, Q, 0)` where `W = P - r • D`,
   `r = ⟪P, D⟫ / ⟪D, D⟫`, on rim `1235` or `12365` (adjacent minima `2, 3`).
-
-Note: `Minimality.Type29.Far` is imported directly (since `Type29.FarRegion`, `Type29.MoveRegion`,
-and `Type29.PlanarRegion` transitively depend on `Type29.ChamberJ`, which does not compile against
-`ht456-work`'s older `ChamberMH.WallMHN`).
 -/
 
 @[expose] public section
@@ -65,7 +61,7 @@ private lemma inner_N_neg (N : NF29 x) (L : Lt N a b h c e k s t) (v0 v1 v2 : �
   · simp [slk_346, ffp, ha', hb', hh', hc', he', hk', hs', ht']; ring
   · simp [slk_356, ffp, ha', hb', hh', hc', he', hk', hs', ht']; ring
 
-/-- **T4 (`A177.txt` §1)**: on `k = 1 + c`, `s < 1`, `h ≤ 1`, `h < a`, with the equal-depth
+/-- **T4**: on `k = 1 + c`, `s < 1`, `h ≤ 1`, `h < a`, with the equal-depth
     conclusion of `edgeTieResid.ah1`, `LexAny29 (s0x_fac29 N.facets)` holds. -/
 theorem tieKC_lex (N : NF29 x) (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (hkc : k = 1 + c) (hs1 : s < 1) (hh1 : h ≤ 1) (hah : h < a)

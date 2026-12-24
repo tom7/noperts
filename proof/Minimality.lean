@@ -237,7 +237,7 @@ modules (see `Minimality/README.md` for an overview).
   facet containing 5 or more of them, so its faces are triangles and
   quadrilaterals. This follows from `isRupert_of_card_seven_of_facet`: seven
   points with a solid hull, at least five (but not all) of them on a facet, are
-  Rupert (Theorem A of the notes; `Minimality/FaceFive.lean`).
+  Rupert (Theorem A; `Minimality/FaceFive.lean`).
 * For flat point sets the answer is known for any number of points: points in
   a plane, not all on one line, are Rupert
   (`isRupert_of_coplanar_of_not_collinear`), while points on one line are not
@@ -289,18 +289,18 @@ theorem facet_card_le_four_of_isNopert (V F : Finset ℝ³) (h : IsNopert V) (hV
   exact h.2 (isRupert_of_card_seven_of_facet V F hV h.1 hFV hlt hfacet)
 
 /-- **No two quadrilateral facets sharing one vertex, with a right or obtuse apex settled**
-(Corollary T1 of the triangle-shadow lemma, `FEWER-FACES-PROOFS.md` §7, with Theorems 24.5 and
-24.8 of §24; types 02, 07, 14, 18): a 7-point nopert has no two quadrilateral facets meeting in a
+(Corollary T1 of the triangle-shadow lemma; types 02, 07, 14, 18): a 7-point nopert has no two quadrilateral
+facets meeting in a
 single vertex, under general position at the line of their planes (`Minimality.TriGenTieO` or
 `Minimality.TriGenFarP`). In addition to everything that `Minimality.TriGenTieT` allows, the triple tie of case (c) (the far vertices and the shared vertex at one
 depth along the line of the planes, both faces two-sided) is settled when the angle of the
-shadow triangle at the shared vertex is at least `π/2` (Theorem 24.8: the views of the face circle
+shadow triangle at the shared vertex is at least `π/2` (the views of the face circle
 of one quadrilateral beside the view along its far edge have a unimodal rim with distinct
 depths and no persistent horizontal double normal, so the polyhedron is Rupert by the slide
-theorem 18.1). The only position still excluded besides a parallel segment (other than between two middles of one
+theorem). The only position still excluded besides a parallel segment (other than between two middles of one
 face or two hidden vertices) is the triple tie
 with both faces two-sided and all three angles of the shadow triangle acute or right
-(case (c) of Theorem 24.5 with acute T, or a right angle at a far vertex). -/
+(with an acute shadow triangle, or a right angle at a far vertex). -/
 theorem not_two_quad_facets_vertex_obtuse_of_isNopert (V : Finset ℝ³) (h : IsNopert V)
     (hV : V.card = 7) (Q1 Q2 : Finset ℝ³) (h1V : Q1 ⊆ V)
     (h2V : Q2 ⊆ V) (h1c : Q1.card = 4) (h2c : Q2.card = 4) (h1f : Minimality.IsFacet V Q1)
@@ -373,8 +373,8 @@ Where the hard types are closed (each proof is complete):
 * Types 13, 19 (`Minimality.not_edgeRect_type13`, `…type19`), 07, 14 (`QuadTripleRect`), 10
   (`Minimality.type10_rightPrism`) and the other triangle-pair types (`Minimality.triGenPar_or_farP_idx`,
   `Minimality.edgePar_or_farP_idx`): residual special positions refuted from the facets.
-* Types 02, 18: normal-form frames (`Minimality/Type02*.lean`, `CaseC18*.lean`,
-  PROOFS §§27, 34-40) with their special positions.
+* Types 02, 18: normal-form frames (`Minimality/Type02*.lean`, `CaseC18*.lean`)
+  with their special positions.
 * Type 08: one sign-matrix SAT core (`Minimality.H08.SAT.isRupert_type08`), and the right prisms over a
   quadrilateral by `Minimality.Type08Sp.C2.k20_prism3`.
 * Type 16: one sign-matrix SAT core (`Minimality.H16.SAT.core16One`), and by hand the solids it leaves out
@@ -404,11 +404,11 @@ theorem not_isNopert_of_realizes_big_face {x : Fin 7 → ℝ³} (hx : Function.I
   omega
 
 /-- Cor. T1 for a realized type: two quadrilateral faces `q1`, `q2` meeting only in `v`, under
-general position `TriGenTieO` (the triple tie settled by Theorems 24.5 and 24.8, including a
+general position `TriGenTieO` (the triple tie settled, including a
 right or obtuse apex of the shadow triangle) or `TriGenFarP` (segments parallel to the line
 allowed; for two quadrilaterals also the rectangle of two vertical far edges, tops tied and
 bottoms tied, unless the shared vertex is at a far depth with both faces on one side of it:
-Proposition 24.12, `Minimality.RectOK`). -/
+`Minimality.RectOK`). -/
 theorem quadPair {x : Fin 7 → ℝ³} (hx : Function.Injective x)
     (hN : IsNopert (Finset.univ.image x)) {fs : List (Finset (Fin 7))}
     (hR : Minimality.RealizesFaces x fs) (q1 q2 : Finset (Fin 7)) (v : Fin 7)
@@ -428,15 +428,14 @@ theorem quadPair {x : Fin 7 → ℝ³} (hx : Function.Injective x)
 /-- Cor. T1 for the types 07 and 14 under the weaker general position `TriGenPar` (no segment
 parallel to the line of the two planes) or `TriGenFarP`: case (c) of the triple tie does not occur
 at the quadrilaterals `0256`, `1234` of type 07 (`Minimality.triGenTieO_type07`) and `0235`,
-`1456` of type 14 (`Minimality.triGenTieO_type14`), by Lemma 23.0 (a) of
-`FEWER-FACES-PROOFS.md`, so `TriGenPar` gives `TriGenTieO`. For two quadrilaterals one of
-`TriGenPar`, `TriGenFarP` and the residual position `Minimality.QuadTripleRect` always holds
+`1456` of type 14 (`Minimality.triGenTieO_type14`), so `TriGenPar` gives `TriGenTieO`. For two quadrilaterals
+one of `TriGenPar`, `TriGenFarP` and the residual position `Minimality.QuadTripleRect` always holds
 (`Minimality.triGenPar_or_farP_quad_idx`: a vertical far edge is allowed, and the rectangle of two
-of them too, Proposition 24.12), so the general position of the type is `¬ QuadTripleRect` (which holds,
+of them too), so the general position of the type is `¬ QuadTripleRect` (which holds,
 `Minimality.not_quadTripleRect_type07`, `…type14`): the
 rectangle of two vertical far edges (tops tied, bottoms tied) with the shared vertex at a tied far
 depth and every vertex of both faces on one side of it (the triple tie with both faces one-sided
-and a vertical far edge at each far corner; by Lemma 24.14 (α′) a first-order tilt works there
+and a vertical far edge at each far corner; a first-order tilt works there
 only for an obtuse apex). -/
 theorem quadPairPar07 {x : Fin 7 → ℝ³} (hx : Function.Injective x)
     (hN : IsNopert (Finset.univ.image x)) {fs : List (Finset (Fin 7))}
@@ -600,7 +599,7 @@ private theorem type24_coreRest : Minimality.T24.ChamberAssembly.CoreRest := by
     Minimality.LeafE.c2ResK0R_closed hTie hRem
     Minimality.Axis24.rgt1Empty_mixRB hML hTT
 
-/-- **Type 24 is closed** (12-18): no 7-point Nopert realizes the faces of type 24 (general and special
+/-- **Type 24 is closed**: no 7-point Nopert realizes the faces of type 24 (general and special
 positions).  Off the obtuse corner `OB1`: one SAT core (`T24.isRupert_offOB1`).  On `OB1`: region lemmas leave
 `Minimality.T24.Hole24` (`T24.type24_rupert_or_hole`), which `type24_coreRest` closes; its last leaf is leaf b
 (`LeafB.Final.leafBRestP1T_proof'`). -/
@@ -661,16 +660,15 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
     -- the sector theorems in Frame7 coordinates: `Type02A` (acute, generic rims), `Type02B` (acute,
     -- vertical far edges), `Type02R` and `Type02FN`/`Type02FNB` (right far angle at `x3`, Lemma FN),
     -- `Type02X` (exceptional sets X1, X2), `Type02V12` (both far edges vertical) and the assembly
-    -- `Type02Assemble.lean` (`type02_false`). The paper proof (two drafts, Lean-verified, not refereed) is not
-    -- published.
+    -- `Type02Assemble.lean` (`type02_false`).
     have hQ := quadPairPar02 hx hN rfl hR
     exact Minimality.CaseC18.type02_false hx hN hR hQ
   · exact big {0, 2, 3, 4, 5, 6} (by decide) (by decide) (by decide)  -- type 03: Theorem A
   · exact big {1, 2, 3, 5, 6} (by decide) (by decide) (by decide)  -- type 04: Theorem A
   · -- type 05: `not_type05_of_isNopert_sv`; its general position (2 hypotheses) is asked off the
-    -- special value of Lemma T′ (settled there, 26.8). Both views pair a quadrilateral with the
+    -- special value of Lemma T′ (settled there). Both views pair a quadrilateral with the
     -- triangle `246`, so `TriGenPar` or `TriGenFarP` always holds (`triGenPar_or_farP_idx`:
-    -- a vertical far edge is allowed, the full rectangle too, Proposition 24.12): closed, no
+    -- a vertical far edge is allowed, the full rectangle too): closed, no
     -- special position is left
     obtain ⟨fA, hfA⟩ := hR {0, 1, 2, 3} (by decide)
     obtain ⟨fB, hfB⟩ := hR {0, 1, 4, 5} (by decide)
@@ -685,7 +683,7 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))
   · exact big {1, 2, 4, 5, 6} (by decide) (by decide) (by decide)  -- type 06: Theorem A
   · -- type 07: Cor. T1 at the quadrilaterals 0256, 1234 (sharing vertex 2); case (c) of the
-    -- triple tie does not occur (Lemma 23.0 (a)), so only `TriGenPar` (no segment parallel to the
+    -- triple tie does not occur, so only `TriGenPar` (no segment parallel to the
     -- line of the two planes) or `TriGenFarP` is needed, and one of them holds unless
     -- `QuadTripleRect` (`triGenPar_or_farP_quad_idx`). That residual position (a rectangle of two
     -- vertical far edges whose far corner is tied with the shared vertex, both faces one-sided)
@@ -707,12 +705,12 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
     -- rectangles force a right triangular prism (`Minimality.type10_rightPrism`: lateral edges
     -- `14`, `25`, `36` equal vectors, triangle `123` orthogonal to them), and a capped right
     -- prism is Rupert (`Minimality.isRupert_type10_rightPrism`: the apex is hidden at the
-    -- near-axis views of Theorem 8.1): closed
+    -- near-axis views): closed
     have hP : Minimality.RightPrism10 x := Minimality.type10_rightPrism x hN hx hR
     exact (hN.2 (Minimality.isRupert_type10_rightPrism x hx hP hR)).elim
   · exact big {0, 2, 3, 4, 6} (by decide) (by decide) (by decide)  -- type 11: Theorem A
   · -- type 12: `not_type12_of_isNopert_sv`; its general position (2 hypotheses) is asked off the
-    -- special value of Lemma T′ (settled there, 24.15). Both views have a triangle (`024`), so
+    -- special value of Lemma T′ (settled there). Both views have a triangle (`024`), so
     -- `TriGenPar` or `TriGenFarP` always holds (`triGenPar_or_farP_idx`): closed
     obtain ⟨fA, hfA⟩ := hR {0, 1, 3, 5} (by decide)
     obtain ⟨fB, hfB⟩ := hR {0, 3, 4, 6} (by decide)
@@ -726,7 +724,7 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
       (fun _ => Minimality.triGenPar_or_farP_idx hx hgen {0, 2, 4} {2, 3, 6} 2
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))
   · -- type 13: `not_type13_of_isNopert_sv`; its general position (2 hypotheses) is asked off the
-    -- special value of Lemma T′ (settled there, 26.8). The vertex view has the triangle `123`
+    -- special value of Lemma T′ (settled there). The vertex view has the triangle `123`
     -- (`triGenPar_or_farP_idx`); at the edge `45` of the quadrilaterals `0145`, `2456`,
     -- `EdgeTieR` or `EdgeFarP` holds (`edgeTieR_or_farP_rect_idx`) unless the edge rectangle,
     -- which makes `0, 1, 2, 6` a parallelogram, contradicting the facet `126`
@@ -743,7 +741,7 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
       h.resolve_right (Minimality.not_edgeRect_type13 hx fG hfG)
     exact not_type13_of_isNopert_sv x hN hx fA fB fD fG hfA hfB hfD hfG (fun _ => hE) (fun _ => hT)
   · -- type 14: Cor. T1 at the quadrilaterals 0235, 1456 (sharing vertex 5); case (c) of the
-    -- triple tie does not occur (Lemma 23.0 (a)), so only `TriGenPar` or `TriGenFarP` is needed,
+    -- triple tie does not occur, so only `TriGenPar` or `TriGenFarP` is needed,
     -- and one of them holds unless `QuadTripleRect`, which is refuted from the facets of the type
     -- (`not_quadTripleRect_type14`): closed
     have hgen := noThreeCollinear_seven x hN hx
@@ -763,7 +761,7 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
     exact (hN.2 (Minimality.H16.SAT.isRupert_type16
       (Minimality.H16U.h16w_mkType16 hx fA fB fC fD fE fF fG fH hfA hfB hfC hfD hfE hfF hfG hfH))).elim
   · -- type 17: `not_type17_of_isNopert_sv`; its general position (2 hypotheses) is asked off the
-    -- special value of Lemma T′ (settled there, 26.8). Both views have the triangle `136`, so
+    -- special value of Lemma T′ (settled there). Both views have the triangle `136`, so
     -- `TriGenPar` or `TriGenFarP` always holds (`triGenPar_or_farP_idx`): closed
     obtain ⟨fA, hfA⟩ := hR {0, 2, 4, 6} (by decide)
     obtain ⟨fB, hfB⟩ := hR {2, 3, 4, 5} (by decide)
@@ -779,29 +777,27 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
   · -- type 18: Cor. T1 at the quadrilaterals 0356, 1245 (sharing vertex 5). `quadPairPar18` (as
     -- `quadPairPar02`, with `QuadTripleRect` refuted from the facets) is exactly the acute case-(c)
     -- triple tie at 0356, 1245 (`TriGenPar` but not `TriGenTieO`, vertex 5), closed by the
-    -- normal-form frame `frame18` and `Frame18.isRupert_of_not_special'` (Theorem 27.59: the edge
-    -- crossings 27.32 and its Z-image, 27.31, the families A and A^Z, Theorem 5 with W = F2, and the
+    -- normal-form frame `frame18` and `Frame18.isRupert_of_not_special'` (the edge
+    -- crossings and their Z-images, the families A and A^Z, the case W = F2, and the
     -- vertex crossings V, V^Z at their own views with the pair partner T_A), off the special
-    -- positions `CaseC18Special' x` (PROOFS section 36, `CaseC18M.lean`; Theorems M, M', R, Lemma LV
-    -- at the view `m1-`, with Theorems 1-4 of section 35 in `CaseC18Sp.lean`): the codim-3 residual
+    -- positions `CaseC18Special' x` (`CaseC18M.lean`, with the view `m1-`,
+    -- and `CaseC18Sp.lean`): the codim-3 residual
     -- of R1' (`A12 = A11`, `b+ ≤ a-`, `b- ≤ a+`, not `c+ < a+ ∧ c- < a-`, `D2p ≤ 0`, and for each
     -- side `a∓ = b±` or the tie `g a∓ d∓ = A11 ∧ A22 a∓ ≥ A11 c∓`), the codim-2 set `L_M'`
     -- (`d+ = A1 t+`, `g a- d- = A12`, `A11 t+ - g a- h+ > A12`, `A12 c- ≤ A22 a- ≤ A12 d+`, with
     -- `A1 t- ≤ d-`, `a± < c±`) and its Z-image, and the codim-4 corners `a- = b+ = c-`,
     -- `A12 = A22`, `g a- d- = A12`, `A11 t+ - g a- h+ < A12` and its Z-image. The other
     -- equalities (`a∓ = b±`, `a± = c±`, `d± = A1 t±`, `D2 = 0`, the right angles) are no longer
-    -- special. (PROOFS section 37 reduced the paper's special set further, to the codim-7 family
-    -- E; PROOFS sections 37-38 then close every position of `CaseC18Special'`: Theorems E, E1, E2,
-    -- W, C, R' and F, and E* by the first-order bridge, `CaseC18Fo`/`CaseC18E`, assembled as
-    -- `CaseC18Special'.isRupert`.)  The chain is `CaseC18Sp` (PROOFS 35),
-    -- `CaseC18M` (PROOFS 36) and `CaseC18E` (PROOFS 37-38).
+    -- special. Every position of `CaseC18Special'` is closed (the last ones by the first-order
+    -- bridge, `CaseC18Fo`/`CaseC18E`), assembled as `CaseC18Special'.isRupert`.
+    -- The chain is `CaseC18Sp`, `CaseC18M` and `CaseC18E`.
     have hQ := quadPairPar18 hx hN rfl hR
     by_cases hrest : Minimality.CaseC18.CaseC18Special' x
     · exact hN.2 (Minimality.CaseC18.CaseC18Special'.isRupert hrest)
     · obtain ⟨F⟩ := Minimality.CaseC18.frame18 hx (noThreeCollinear_seven x hN hx) hR hQ.1 hQ.2
       exact hN.2 (F.isRupert_of_not_special' hx hrest)
   · -- type 19: `not_type19_of_isNopert_sv`; its general position (2 hypotheses) is asked off the
-    -- special value of Lemma T′ (settled there, 26.8). The vertex view has the triangle `046`
+    -- special value of Lemma T′ (settled there). The vertex view has the triangle `046`
     -- (`triGenPar_or_farP_idx`); at the edge `35` of the quadrilaterals `0235`, `1356`,
     -- `EdgeTieR` or `EdgeFarP` holds (`edgeTieR_or_farP_rect_idx`) unless the edge rectangle,
     -- which makes `0, 2, 1, 6` a parallelogram, contradicting the facet `026`
@@ -826,7 +822,7 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
     -- cover is a kernel-checked LRAT proof (SAT/Checker, `check_sound`).
     exact hN.2 (Minimality.H21.SAT.type21_isRupert x hR)
   · -- type 22: `not_type22_of_isNopert_sv`; its general position (2 hypotheses) is asked off the
-    -- special value of Lemma T′ (settled there, 24.15). Both views have the triangle `246`, so
+    -- special value of Lemma T′ (settled there). Both views have the triangle `246`, so
     -- `TriGenPar` or `TriGenFarP` always holds (`triGenPar_or_farP_idx`): closed
     obtain ⟨fA, hfA⟩ := hR {0, 1, 3, 4} (by decide)
     obtain ⟨fD, hfD⟩ := hR {1, 2, 5} (by decide)
@@ -840,7 +836,7 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
       (fun _ => Minimality.triGenPar_or_farP_idx hx hgen {0, 1, 3, 4} {2, 4, 6} 4
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))
   · -- type 23: `not_type23_of_isNopert_sv`; its general position (3 hypotheses) is asked off the
-    -- special value of Lemma T′ (settled there, 26.8). The edge view `04` has the triangle `014`
+    -- special value of Lemma T′ (settled there). The edge view `04` has the triangle `014`
     -- (`edgePar_or_farP_idx`: `EdgePar` or `EdgeFarP` always holds) and both vertex views have a
     -- triangle (`triGenPar_or_farP_idx`): closed, no special position is left
     obtain ⟨fA, hfA⟩ := hR {0, 3, 4, 5} (by decide)
@@ -856,7 +852,7 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)))
       (fun _ => (Minimality.triGenPar_or_farP_idx hx hgen {0, 3, 4, 5} {1, 2, 5} 5
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)))
-  · -- type 24: closed (`not_type24_closed`, 12-18)
+  · -- type 24: closed (`not_type24_closed`)
     exact not_type24_closed hN hR
   · -- type 25: `not_type25_of_isNopert`; its general position (3 hypotheses) holds always: the
     -- edge view `13` has two triangles (`edgePar_or_farP_idx`), the vertex views a triangle
@@ -896,7 +892,7 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
       (Minimality.triGenPar_or_farP_idx hx hgen {0, 2, 4, 6} {1, 3, 6} 6
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))
   · -- type 27: `not_type27_of_isNopert_sv`; its general position (3 hypotheses) is asked off the
-    -- special value of Lemma T′ (settled there, 26.8). The edge view `25` has the triangle `025`
+    -- special value of Lemma T′ (settled there). The edge view `25` has the triangle `025`
     -- (`edgePar_or_farP_idx`) and both vertex views a triangle (`triGenPar_or_farP_idx`): closed,
     -- no special position is left
     obtain ⟨fB, hfB⟩ := hR {2, 3, 5, 6} (by decide)
@@ -915,7 +911,7 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
       (fun _ => (Minimality.triGenPar_or_farP_idx hx hgen {0, 2, 5} {0, 4, 6} 0
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)))
   · -- type 28: `not_type28_of_isNopert_sv`; its general position (2 hypotheses) is asked off the
-    -- special value of Lemma T′ (settled there, 24.15). Both views pair the quadrilateral `0245`
+    -- special value of Lemma T′ (settled there). Both views pair the quadrilateral `0245`
     -- with a triangle, so `TriGenPar` or `TriGenFarP` always holds (`triGenPar_or_farP_idx`):
     -- closed
     obtain ⟨fA, hfA⟩ := hR {0, 2, 4, 5} (by decide)
@@ -931,7 +927,7 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))
       (fun _ => Minimality.triGenPar_or_farP_idx hx hgen {0, 2, 4, 5} {0, 3, 6} 0
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))
-  · -- type 29: the octahedron `O = K − 6` with the cap `6` (`Minimality.type29_cap`) has the normal form `N` (Lemma 21.1).
+  · -- type 29: the octahedron `O = K − 6` with the cap `6` (`Minimality.type29_cap`) has the normal form `N`.
     -- Class K1 on the obtuse corner `OB6` (all three face angles at vertex 6 non-acute), off the stratum `Z` where they are
     -- right, is `Minimality.H29.type29_K1_OB6_false`; everything else is one SAT core and the Slide Lemma
     -- (`Minimality/Type29/KSAT/OneFinal.lean`)

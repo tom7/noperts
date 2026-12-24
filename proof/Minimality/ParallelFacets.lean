@@ -8,7 +8,7 @@ public import Minimality.TriFacetsEdge
 /-!
 # The facet bridge for Lemma T with segments parallel to the view line
 
-Step (ii) of removing the parallel-segment condition (FEWER-FACES.md §11):
+A step of removing the parallel-segment condition:
 the coordinates layer of `TriFacets.lean` with the chains of
 `exists_chainOKc` and the frame `isRupert_vertex_frame_par`.
 -/
@@ -18,16 +18,15 @@ namespace Minimality
 open Finset
 open scoped RealInnerProductSpace
 
-/-- **The far-depth condition of Lemma T with parallel segments** (FEWER-FACES-PROOFS.md
-Proposition 23.19, Proposition 24.12).  `far1` (`far2`) selects the far points of the first
-(second) face, `d` is the depth along the view line.  A far end of one face may tie in depth with
+/-- **The far-depth condition of Lemma T with parallel segments.**  `far1` (`far2`) selects the far points of
+the first (second) face, `d` is the depth along the view line.  A far end of one face may tie in depth with
 a far end of the other in three ways:
 - exactly one of the two faces has a vertical far edge (a second far point at another depth): by
-  §7's strengthening of Lemma T a unimodal mixed tilt then exists for all depths, the sector
-  chosen by comparing the depth of the tied end with the far edge (Proposition 23.19 (1));
+  a strengthening of Lemma T a unimodal mixed tilt then exists for all depths, the sector
+  chosen by comparing the depth of the tied end with the far edge;
 - both faces have a vertical far edge, but the tie is single: not every far end of one face ties
   with a far end of the other, i.e. the far depths do not form the *rectangle*
-  `z(ya) = z(yb), z(ya′) = z(yb′)` (Proposition 23.19, last bullet).  Then the tops differ or
+  `z(ya) = z(yb), z(ya′) = z(yb′)`.  Then the tops differ or
   the bottoms differ, and one of the four sectors of `isRupert_vertex_frame_par'` works.
 When neither face has a second far point, the ends must not tie.  (The two other far ends of
 the third conjunct are required to differ as points, as for the tied pair.) -/
@@ -114,25 +113,23 @@ theorem FarDepthOK.map {Q1 Q2 : Finset ℝ³} {far1 far2 far1' far2' : ℝ³ →
       (fun e' => nxy (by rw [e'])) (mul_left_cancel₀ hc e)
 
 /-- **When the full rectangle is allowed.**  Both faces have a vertical far edge, the tops tie and
-the bottoms tie (the rectangle `z(ya) = z(yb)`, `z(ya′) = z(yb′)` of FEWER-FACES-PROOFS.md
-Proposition 23.19, last bullet).  Then one of the four mixed sectors of
+the bottoms tie (the rectangle `z(ya) = z(yb)`, `z(ya′) = z(yb′)`).  Then one of the four mixed sectors of
 `isRupert_vertex_frame_par'` works if the last step of one of the four chains rises or falls
-suitably, and otherwise one of the two non-mixed arcs of Proposition 24.12 works
+suitably, and otherwise one of the two non-mixed arcs works
 (`vertex_core_nm`).  This is guaranteed in two situations:
 - one of the faces is a triangle (`Q1.card = 3 ∨ Q2.card = 3`): its chains have no middle;
 - both faces are quadrilaterals (at most one middle each), and the shared vertex `w` is not tied
   with a far end unless the faces have vertices strictly on both sides of its depth.  The
   non-mixed arc needs `w` strictly on one side of the tied depths; a tie of `w` with a far end
-  with all vertices of both faces on one side of it is the triple tie of Theorem 24.5 (a), with
+  with all vertices of both faces on one side of it is the triple tie with both faces one-sided, with
   a vertical far edge over each far corner, which these arcs do not settle. -/
 def RectOK (Q1 Q2 : Finset ℝ³) (far1 far2 : ℝ³ → Prop) (d : ℝ³ → ℝ) : Prop :=
   Q1.card = 3 ∨ Q2.card = 3 ∨ (Q1.card = 4 ∧ Q2.card = 4 ∧
     ∀ w ∈ Q1 ∩ Q2, ((∃ p ∈ Q1, far1 p ∧ d p = d w) ∨ (∃ q ∈ Q2, far2 q ∧ d q = d w)) →
       (∃ x ∈ Q1 ∪ Q2, d x < d w) ∧ (∃ x ∈ Q1 ∪ Q2, d w < d x))
 
-/-- **The far-depth condition when the rectangle is allowed** (FEWER-FACES-PROOFS.md
-Proposition 23.19, Proposition 24.12).  As `FarDepthOK`, but the full rectangle (both faces with
-a vertical far edge, tops tied and bottoms tied) is also allowed when `RectOK` holds: one of the
+/-- **The far-depth condition when the rectangle is allowed.**  As `FarDepthOK`, but the full rectangle (both
+faces with a vertical far edge, tops tied and bottoms tied) is also allowed when `RectOK` holds: one of the
 faces is a triangle, or both are quadrilaterals and the shared vertex avoids the far depths. -/
 def FarDepthOKT (Q1 Q2 : Finset ℝ³) (far1 far2 : ℝ³ → Prop) (d : ℝ³ → ℝ) : Prop :=
   ∀ p ∈ Q1, ∀ q ∈ Q2, p ≠ q → far1 p → far2 q → d p = d q →
@@ -421,8 +418,8 @@ set_option maxHeartbeats 4000000 in
 line allowed, with the far-depth condition `FarDepthOKT`.** As
 `isRupert_vertex_coords` without the injectivity of `(a, b)` (two vertices may lie on one line
 parallel to the view, anywhere on a face).  When both faces have a vertical far edge the tilt
-sector is chosen by the depths of the far ends, tops or bottoms (`isRupert_vertex_frame_par'`,
-FEWER-FACES-PROOFS.md Proposition 23.19); only the full rectangle is excluded. -/
+sector is chosen by the depths of the far ends, tops or bottoms (`isRupert_vertex_frame_par'`); only the full
+rectangle is excluded. -/
 private theorem isRupert_vertex_coords_par' (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q1 Q2 : Finset ℝ³)
     (v : ℝ³) (a b : ℝ³ → ℝ) (hy : ∀ p ∈ V, p = oblPt O r1 r2 (a p) (b p) (p 2))
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hint : Q1 ∩ Q2 = {v})
@@ -919,14 +916,13 @@ private theorem isRupert_facets_vertex_par' (V Q1 Q2 : Finset ℝ³) (v : ℝ³)
 vertical far edge** (`FarDepthOKT`).  The far ends of the two faces (the points of each facet where
 the other's functional is least) have distinct depths along the line, except that a tie is
 allowed when exactly one of the two faces has a second far point (a segment inside it parallel to
-the line, at the far end): FEWER-FACES-PROOFS.md Proposition 23.19 (1), by §7's strengthening of
-Lemma T, whose sector is chosen by comparing the tied depth with the far edge.  When both faces
+the line, at the far end): then a strengthening of
+Lemma T applies, whose sector is chosen by comparing the tied depth with the far edge.  When both faces
 have a vertical far edge, every tie is allowed except the full rectangle (tops tied and bottoms
-tied, Proposition 23.19, last bullet), **which is also allowed when one of the two faces is a
-triangle** (Proposition 24.12: a triangle's chains have no middle, so its far end or the shared
+tied), **which is also allowed when one of the two faces is a
+triangle** (a triangle's chains have no middle, so its far end or the shared
 vertex is the strict top or bottom of the face, and one of the four mixed sectors works,
-`isRupert_vertex_frame_par'`; `FarDepthOKT`).  The earlier versions asked distinct depths
-throughout (`TriGenFarPD`) and in addition a unique far end on one face (`TriGenFarPU`). -/
+`isRupert_vertex_frame_par'`; `FarDepthOKT`). -/
 def TriGenFarP (V Q1 Q2 : Finset ℝ³) (v : ℝ³) : Prop :=
   ∀ f1 f2 : ℝ³ →ᵃ[ℝ] ℝ, (∀ p ∈ Q1, f1 p = 0) → (∀ p ∈ V, p ∉ Q1 → f1 p < 0) →
     (∀ p ∈ Q2, f2 p = 0) → (∀ p ∈ V, p ∉ Q2 → f2 p < 0) →
@@ -1521,11 +1517,9 @@ private theorem isRupert_facets_edge_par' (V Q1 Q2 : Finset ℝ³) (v w : ℝ³)
 /-- General position for Lemma T along an edge, **segments parallel to the edge allowed, and a tie
 of far depths when exactly one face has a vertical far edge** (`FarDepthOK`; see `TriGenFarP`).
 Far depths along the edge are distinct, except that a tie is allowed when exactly one of the two
-faces has a second far point (a segment inside it parallel to the edge): FEWER-FACES-PROOFS.md
-Proposition 23.19 (1).  When both faces have a vertical far edge, every tie is allowed except
-the full rectangle (tops tied and bottoms tied; Proposition 23.19, last bullet; the rectangle
-is open on paper at edge views).  The earlier versions asked distinct depths throughout (`EdgeFarPD`) and in
-addition a unique far end on one face (`EdgeFarPU`). -/
+faces has a second far point (a segment inside it parallel to the edge).  When both faces have a vertical far
+edge, every tie is allowed except the full rectangle (tops tied and bottoms tied; the rectangle
+is not settled at edge views). -/
 def EdgeFarP (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) : Prop :=
   ∀ f1 f2 : ℝ³ →ᵃ[ℝ] ℝ, (∀ p ∈ Q1, f1 p = 0) → (∀ p ∈ V, p ∉ Q1 → f1 p < 0) →
     (∀ p ∈ Q2, f2 p = 0) → (∀ p ∈ V, p ∉ Q2 → f2 p < 0) →

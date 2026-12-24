@@ -8,7 +8,7 @@ public import Minimality.SevenTypes
 /-!
 # Case (c) of the triple tie does not occur in types 07 and 14
 
-(`FEWER-FACES-PROOFS.md` §23, Lemma 23.0 and Theorem 24.5.)  Two quadrilateral faces `Q1`,
+Two quadrilateral faces `Q1`,
 `Q2` meeting in `v`, seen along the line `v + ℝ e` of their planes, with far ends `p`, `q` at
 the depth of `v` (the triple tie).  In the frame `(p - v, q - v, e)` every point of `Q1` is
 `v + λ (p - v) + t e` and every point of `Q2` is `v + μ (q - v) + s e`, with `0 < λ, μ < 1`
@@ -17,7 +17,7 @@ for the middles.  A face of the type through `v` and `p` (a triangle) makes `Q1`
 middle of `Q1` and a middle of `Q2` (not through `v`) forces their depths to have one sign
 (`TieFrame.cross_pos`): the segment between them would cross the depth of `v` inside the
 shadow triangle, at an interior point of the triangle `v p q` of the hull.  Two such facets
-through one middle of `Q1` make `Q2` one-sided.  This is the statement of Lemma 23.0 that the
+through one middle of `Q1` make `Q2` one-sided.  This is the statement that the
 far ends are joined by an edge (the opposite vertices `6, 3` resp. `3, 1` of types 07, 14 are
 not adjacent), in the form used.
 
@@ -139,7 +139,7 @@ theorem TieFrame.aff {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {v p q e : ℝ³} (F : TieF
   rw [hp, hq, he] at h1
   linarith only [h1]
 
-/-- **Two middles at the depth of `v` crossing** (Lemma 23.0, case (c)): a facet through a middle
+/-- **Two middles at the depth of `v` crossing** (case (c) of the triple tie): a facet through a middle
 `a` of `Q1` and a middle `b` of `Q2`, not through `v`, forces the depths of `a` and `b`
 relative to `v` to have the same sign.  Otherwise the segment `a b` crosses the depth of `v`
 at an interior point of the triangle `v p q` of the hull. -/
@@ -220,14 +220,13 @@ private theorem TieFrame.oneSided_left {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {v p q e 
     · have : t2 < 0 := by by_contra hc; push Not at hc; nlinarith only [h2, B, hd, hc]
       nlinarith only [u2, hee, this]
 
-/-- **No case (c) at two quadrilaterals with the facets of types 07 and 14** (Lemma 23.0 and
-Theorem 24.5): `Q1 = {v, P, a1, a2}` and `Q2 = {v, Q, b1, b2}` meet only in `v`, `P` is opposite
-`v` in `Q1` (so `a1`, `a2` are its neighbours) and `Q` is opposite `v` in `Q2`.  Given the
-triangle facets through `v` and each neighbour (`Ta1`, `Ta2`, `Tb1`, `Tb2`: zero at both, negative
-at the other two points of the quadrilateral) and two facets avoiding `v` through `a1` and
-`b1`, resp. `a1` and `b2` (`C1`, `C2`), `TriGenPar` gives `TriGenTieO`: at the triple tie of any
-far ends, `Q1` or `Q2` is one-sided (`TieHT`).  The opposite far ends `P`, `Q` are excluded by
-the two facets `C1`, `C2` (`TieFrame.cross_pos`), a far end next to `v` by the triangle. -/
+/-- **No case (c) at two quadrilaterals with the facets of types 07 and 14**: `Q1 = {v, P, a1, a2}` and `Q2 =
+{v, Q, b1, b2}` meet only in `v`, `P` is opposite `v` in `Q1` (so `a1`, `a2` are its neighbours) and `Q` is
+opposite `v` in `Q2`.  Given the triangle facets through `v` and each neighbour (`Ta1`, `Ta2`, `Tb1`, `Tb2`:
+zero at both, negative at the other two points of the quadrilateral) and two facets avoiding `v` through `a1`
+and `b1`, resp. `a1` and `b2` (`C1`, `C2`), `TriGenPar` gives `TriGenTieO`: at the triple tie of any far ends,
+`Q1` or `Q2` is one-sided (`TieHT`).  The opposite far ends `P`, `Q` are excluded by the two facets `C1`, `C2`
+(`TieFrame.cross_pos`), a far end next to `v` by the triangle. -/
 private theorem triGenTieO_of_quads {V Q1 Q2 : Finset ℝ³} {v P a1 a2 Q b1 b2 : ℝ³}
     (hQ1 : ∀ y, y ∈ Q1 ↔ y = v ∨ y = P ∨ y = a1 ∨ y = a2)
     (hQ2 : ∀ y, y ∈ Q2 ↔ y = v ∨ y = Q ∨ y = b1 ∨ y = b2)
@@ -429,8 +428,8 @@ private theorem triGenTieO_of_realizes {x : Fin 7 → ℝ³} (hx : Function.Inje
   · obtain ⟨F, hF, h1, h2, h3⟩ := C2; exact crs F hF v a1 b2 P Q h1 h2 h3
 
 /-- **Type 07** (`0256`, `1234` at vertex `2`; `6`, `3` opposite `2`, `0`, `5` and `1`, `4` its
-neighbours): `TriGenPar` gives `TriGenTieO`.  Case (c) of the triple tie does not occur (Lemma 23.0
-(a): the opposite vertices `6`, `3` are not adjacent): the facets `013` and `0346` through `0` and
+neighbours): `TriGenPar` gives `TriGenTieO`.  Case (c) of the triple tie does not occur (the
+opposite vertices `6`, `3` are not adjacent): the facets `013` and `0346` through `0` and
 `1`, resp. `4`, make `1234` one-sided at the triple tie of `6`, `3`. -/
 theorem triGenTieO_type07 {x : Fin 7 → ℝ³} (hx : Function.Injective x)
     (hR : RealizesFaces x (sevenTypeFaces 6)) :
@@ -442,8 +441,8 @@ theorem triGenTieO_type07 {x : Fin 7 → ℝ³} (hx : Function.Injective x)
     (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
 
 /-- **Type 14** (`0235`, `1456` at vertex `5`; `3`, `1` opposite `5`, `0`, `2` and `4`, `6` its
-neighbours): `TriGenPar` gives `TriGenTieO`.  Case (c) of the triple tie does not occur (Lemma 23.0
-(a): the opposite vertices `3`, `1` are not adjacent): the facets `014` and `016` through `0` and
+neighbours): `TriGenPar` gives `TriGenTieO`.  Case (c) of the triple tie does not occur (the
+opposite vertices `3`, `1` are not adjacent): the facets `014` and `016` through `0` and
 `4`, resp. `6`, make `1456` one-sided at the triple tie of `3`, `1`. -/
 theorem triGenTieO_type14 {x : Fin 7 → ℝ³} (hx : Function.Injective x)
     (hR : RealizesFaces x (sevenTypeFaces 13)) :

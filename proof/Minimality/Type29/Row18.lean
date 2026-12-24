@@ -5,7 +5,7 @@ public import Minimality.Type29.ChamberGA
 public import Minimality.Type29.WallGN
 
 /-!
-# Type 29: Row `(18)` from Astra `A186` §3 (`HT486a` (a))
+# Type 29: Row `(18)`
 
 For `k < 1` on the main side, let `p = b(1-k) + e(1-h)`, `q = a(1-k) - c(1-h) < 0`,
 `λ = p / (-q) > 0`, `W = X + λ • Y`.  Using the lex view `(W, -Z, 0)` on rims
@@ -161,7 +161,7 @@ private theorem rim03415 (N : NF29 x) {q q2 q3 : ℝ³}
       linarith
 
 set_option maxHeartbeats 400000 in
-/-- Core letter-level proof of row `(18)` (`A186` §3). -/
+/-- Core letter-level proof of row `(18)`. -/
 private theorem row18 (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (hs : 1 < s) (ht : t < 1) (hh1 : h ≤ 1) (hk1 : k < 1) (hg : 0 < 1 + c - k)

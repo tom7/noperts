@@ -11,7 +11,7 @@ public import Minimality.TailK2Close
 set_option autoImplicit false
 
 /-!
-# b17f5: first lemmas of the BoxL2 cover (Astra cascade B17)
+# b17f5: first lemmas of the BoxL2 cover
 
 * `f5_sectorA_lexAny`, `f5_lexAny`: the lex view `(x5 - x0, x4 - x0, x2 - x0)`, rim `2-5-3-6`, positive facets
   `{6, 7}`, negative `{2, 3, 5, 8}`.
@@ -112,7 +112,7 @@ theorem n5_F5_neg_iff (F : S0xFac 9 s0x_S24 x) : ⟪F.N 5, x 5 - x 0⟫ < 0 ↔ 
 
 /-! ## (3) strict rows at `E` -/
 
-/-- The algebra of A17 (47), in Gram entries. -/
+/-- An algebraic implication, in Gram entries. -/
 theorem rows_alg (a b c g k p q r w d e f : ℝ) (hp : 0 < p) (hr : 1 < r) (hq : q ≤ 1) (hw : 0 < w)
     (hwp : w * p = q + r - 1) (hb : b ≤ 0) (hk : k ≤ 0) (hc : 0 < c) (hD : w * (c - b) < a - b)
     (hT : 0 ≤ p * (a + w * b) + (q - 1) * (b + w * c) + r * (g + w * k))

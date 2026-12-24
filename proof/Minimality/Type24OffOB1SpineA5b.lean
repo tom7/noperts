@@ -6,9 +6,8 @@ public import Minimality.Type24NxSign
 public import Minimality.Type24OffOB1Res
 
 /-!
-# Type 24 off-`OB1`: the S3 sliver of the J0a locus, part b (job SPINEA5B)
+# Type 24 off-`OB1`: the S3 sliver of the J0a locus, part b
 
-nopert229 notes/SPINEA5-SPEC.md, section SPINEA5B, items I1-I4 and `Cut_S3_a'`.
 With `e4 = x 4 - x 0`, `e5 = x 5 - x 0`, `x 2 - x 6 = α e4 + β e5`:
 * `spa5_kJ`  : `kJ = (α + β) · det3 e4 e5 (x 6 - x 0)`;
 * `spa5_Om_D_pos` : `Ω · det3 e4 e5 (x 6 - x 0) > 0` (any `F : S0xFac`);

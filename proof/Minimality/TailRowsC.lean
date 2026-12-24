@@ -25,7 +25,7 @@ noncomputable def eD (Y : Fin 7 → Fin 3 → ℝ) (k : Fin 7) : ℝ :=
 def rho3a (Y : Fin 7 → Fin 3 → ℝ) : Fin 3 → ℝ := ![Y 3 0, Y 3 1 + Y 3 2 - 1, 0]
 /-- ray of (3b): `n_012 x n_H = (a2 - a1, a1, 0)` -/
 noncomputable def rho3b (Y : Fin 7 → Fin 3 → ℝ) : Fin 3 → ℝ := ![aD Y 2 - aD Y 1, aD Y 1, 0]
-/-- ray of (5B), (6): `n_G x n_D`, Carbon's formula -/
+/-- ray of (5B), (6): `n_G x n_D` -/
 noncomputable def rho5B (Y : Fin 7 → Fin 3 → ℝ) : Fin 3 → ℝ :=
   ![-dF Y 1 * (aD Y 6 - aD Y 1) - (dF Y 6 - dF Y 1) * (aD Y 2 - aD Y 1),
     (dF Y 6 - dF Y 1) * (-aD Y 1) - (dF Y 0 - dF Y 1) * (aD Y 6 - aD Y 1),

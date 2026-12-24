@@ -6,13 +6,14 @@ public import Minimality.Type24OffOB1SpineA5b
 public import Minimality.Type24OffOB1SpineA5d
 
 /-!
-# Type 24 off-`OB1`: the S3 sliver of the J0a locus, part j (job SPINEA5N)
+# Type 24 off-`OB1`: the S3 sliver of the J0a locus, part j
 
-nopert229 notes/SPINEA5-SPEC.md, sections SPINEA5M / SPINEA5N.  The not-L branch split by the sign of
+The not-L branch split by the sign of
 `T = ⟪x 1 - x 0, x 2 - x 6⟫`: view `E = (x2 - x6, -N3, x0 - x4)` (rim `0 1 6 3 5`) for `T < 0`, its mirror `Em`
 (rim `0 1 2 3 4`) for `T > 0`.
 * derived letters `spa5n_C5`, `spa5n_w65/w34/w20(_geom)`, the dihedral letters `spa5n_N126_geom`, `spa5n_N236_geom`;
-* cells `spa5_E_cell`, `spa5_Em_cell`.  Hypotheses not yet derived: strict `wB > 0`, `c1 ≤ 1` in the x1 frame,
+* cells `spa5_E_cell`, `spa5_Em_cell`.  Further hypotheses of the cells:
+  strict `wB > 0`, `c1 ≤ 1` in the x1 frame,
   the in-plane crossing (N3-offset form), and for `Em` the letter `0 < ⟪x 2 - x 1, x 5 - x 0⟫`.
 -/
 

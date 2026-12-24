@@ -10,20 +10,20 @@ public import Minimality.A59
 set_option autoImplicit false
 
 /-!
-# A61: Astra A61 sec. 2 -- the finite K1 shift along the 236 pencil (SKELETON, sorries)
+# A61: the finite K1 shift along the 236 pencil
 
 Frame `A = x0 - x1`, `B = x2 - x1`, `C = x6 - x1`, `D = x2 - x6 = B - C`; `(p,q,r)`, `(a,b,c)` = obl coordinates of
 `x3`, `x4`; `ω = omega3 x` (`q + r - ω p = 1`, `M4.eq3`); `h = (1 - r)/p`.
 
 * 236 pencil `T(Z) = A + (ω + Z) B - Z C = Vk x (1/p) (Z - h)` (`TZ`, `TZ_cap`).
-* crossing `zstar = (c - r)/(p - a)`; `zstar - h = -K8/(p (p - a)) >= 0` when `J8 >= 0` (A61 (14)).
+* crossing `zstar = (c - r)/(p - a)`; `zstar - h = -K8/(p (p - a)) >= 0` when `J8 >= 0`.
 * `shift_closer`: lex view `(T(Z), D, A)`, facet pattern `A54.patT4` (up `{0,2,3,6}`, down `{1,4,5,7,8}`), rim `0-1-2-3-4`:
   - `z2 >lex z3`: split, rim `WallEdges.cT4`, base `34` (edge index 3), corner `2`, `σ = det3 A B C`;
   - `z3 <lex z2`, `z1 <lex z3`: split, base `12` (edge index 1), corner `3`, `σ = -det3 A B C` (as `A59.j8b`);
   - `z3 <lex z2`, `z3 <=lex z1`: `LexAny` via `B17.gen_closer` on `k1Rim`, pairs `(4,0),(0,1),(1,2),(4,3),(3,2)`.
-* **Sign issue in A61 sec. 2c** (A62 sec. 1a): the "starting depth" `(x3 - x0) . v > 0` was derived with
-  `- (1 - q) Z2`, but `(x3 - x0) . v = (p - 1) Z0 + q Z2 + r Z6` with `Z2 <= 0` (the A60 1b slip, `A59.Guard1b`).
-  Repair (Astra A62 1a): `W = -footVec x2 x6 x3` (`W . D = 0`), `L = x3 - x0`, `K = L . D`, `λ = footLam`:
+* **The starting depth.**  `(x3 - x0) . v = (p - 1) Z0 + q Z2 + r Z6` with `Z2 <= 0`, so its sign is not
+  automatic (compare `A59.Guard1b`).  It is obtained as follows: `W = -footVec x2 x6 x3` (`W . D = 0`),
+  `L = x3 - x0`, `K = L . D`, `λ = footLam`:
   `L . W = s M.W + t N.W > 0` (`R236comp.rs_pos`, Residue236), `L . u = L . W + (1 - λ) K`, `L . v = L . W - λ K`,
   `1 - q < λ < r <= 1` (`U36g.lam_bounds`).  So `K >= 0 -> L.u > 0 -> Depth13 x` and
   `K <= 0 -> L.v > 0 -> Depth13 (x ∘ pi24)` (`start_LW`, `Lu_pos`, `Lv_pos`, `depth13_of_start`).
@@ -45,10 +45,10 @@ variable {x : Fin 7 → ℝ³}
 noncomputable def TZ (x : Fin 7 → ℝ³) (Z : ℝ) : ℝ³ :=
   A58.Vk x (1 / oblX0 x 3) (Z - (1 - oblX6 x 3) / oblX0 x 3)
 
-/-- The determinant crossing `z* = (c - r)/(p - a)` (A61 2a). -/
+/-- The determinant crossing `z* = (c - r)/(p - a)`. -/
 noncomputable def zstar (x : Fin 7 → ℝ³) : ℝ := (oblX6 x 4 - oblX6 x 3) / (oblX0 x 3 - oblX0 x 4)
 
-/-- A61 (13), divided by `p (p - a) > 0`: the depth row `z0 < z3` at the crossing view. -/
+/-- The crossing inequality divided by `p (p - a) > 0`: the depth row `z0 < z3` at the crossing view. -/
 def Depth13 (x : Fin 7 → ℝ³) : Prop := 0 < ⟪x 3 - x 0, TZ x (zstar x)⟫
 
 /-! ## Pure helpers -/
@@ -204,7 +204,7 @@ private theorem g8_pos (F : S0xFac 9 s0x_S24 x) : 0 < 1 - oblX2 x 4 - oblX6 x 4 
   by_contra hG; push Not at hG
   nlinarith [mul_nonneg_of_nonpos_of_nonpos h1.le hG]
 
-/-- A61 (16): `(p - a) n3(T(Z)) = -G8 n3(B)` at the crossing (`n3(x4 - x3) = 0`: `F.zero 3 3/4`). -/
+/-- `(p - a) n3(T(Z)) = -G8 n3(B)` at the crossing (`n3(x4 - x3) = 0`: `F.zero 3 3/4`). -/
 private theorem n3_TZ (F : S0xFac 9 s0x_S24 x) (Z : ℝ)
     (hcross : (oblX0 x 3 - oblX0 x 4) * Z = oblX6 x 4 - oblX6 x 3) :
     (oblX0 x 3 - oblX0 x 4) * ⟪F.N 3, TZ x Z⟫ =
@@ -229,7 +229,7 @@ theorem k8_nonpos (F : S0xFac 9 s0x_S24 x) (hJ : 0 ≤ A59.J8 F) : A59.K8 x ≤ 
   unfold A59.K8
   by_contra h; push Not at h; nlinarith [mul_pos h hk]
 
-/-- A61 (14): `p (p - a) (z* - h) = -K8 >= 0`, so `h <= z*`; also `r <= c`. -/
+/-- `p (p - a) (z* - h) = -K8 >= 0`, so `h <= z*`; also `r <= c`. -/
 private theorem zstar_ge (F : S0xFac 9 s0x_S24 x) (hJ : 0 ≤ A59.J8 F) (hpa : oblX0 x 4 < oblX0 x 3) :
     (1 - oblX6 x 3) / oblX0 x 3 ≤ zstar x := by
   have hp : 0 < oblX0 x 3 := (M4.type24OfFac F).X0_pos (v := 3) (by decide)
@@ -251,11 +251,11 @@ theorem r_le_c (F : S0xFac 9 s0x_S24 x) (hJ : 0 ≤ A59.J8 F) (hpa : oblX0 x 4 <
   have h3 := zstar_cross (x := x) hpa
   nlinarith [mul_nonneg (sub_pos.2 hpa).le h2]
 
-/-! ## The finite-shift closer (A61 2b) -/
+/-! ## The finite-shift closer -/
 
 /-- **The finite-shift closer.**  Lex view `(T(Z), D, A)` with `h <= Z`, `Z` the crossing of `[34, B, T]`.
 Hypotheses beyond the K1 data: `n3(T(Z)) > 0`, `[40, B, T(Z)] = c - (1 - a) Z > 0`, and the depth rows
-`z0 <lex z2`, `z4 <lex z0`, `z0 <lex z3` (A61 (18)), `(x2 - x3) . D > 0`. -/
+`z0 <lex z2`, `z4 <lex z0`, `z0 <lex z3`, `(x2 - x3) . D > 0`. -/
 theorem shift_closer (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hω3 : 0 < omega3 x) (hω5 : 0 < omega5 x)
     (hr : oblX6 x 3 ≤ 1)
     (hrow : 0 ≤ -⟪x 0 - x 1, x 0 - x 1⟫ + omega3 x * ⟪x 2 - x 1, x 2 - x 1⟫ +
@@ -473,7 +473,7 @@ theorem shift_closer (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hω3 : 0 < omega3 x)
 
 /-! ## The bare context, one orientation -/
 
-/-- **Orientation closer**: the A61 (13) closer on the bare `Res236W` context at `Z = z*`. -/
+/-- **Orientation closer**: the finite-shift closer on the bare `Res236W` context at `Z = z*`. -/
 theorem closeA (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1)
     (hA : ¬ ⟪x 2, A20.a20View F⟫ < ⟪x 0, A20.a20View F⟫)
@@ -536,7 +536,7 @@ theorem depth13_of_start (F : S0xFac 9 s0x_S24 x) (hJ : 0 ≤ A59.J8 F) (hpa : o
   rw [inner_TZ]
   nlinarith [mul_pos (one_div_pos.2 hp) hu, mul_nonneg (sub_nonneg.2 hZ) hK]
 
-/-! ## A62 1a: the repaired starting depth -/
+/-! ## the starting depth -/
 
 /-- `L . W > 0`, `W = -footVec x2 x6 x3`: `L = s M + t N` and `M . W, N . W > 0` (`R236comp.rs_pos`). -/
 theorem start_LW (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
@@ -549,7 +549,7 @@ theorem start_LW (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F 
   rw [hCR.2.2.2.2.2.2.1, inner_add_left, real_inner_smul_left, real_inner_smul_left]
   nlinarith [mul_neg_of_pos_of_neg hs h4, mul_neg_of_pos_of_neg ht h5]
 
-/-- A62 (1): `L . u = L . W + (1 - λ) K` (`u = W + (1 - λ) D`, `footVec_eq`), `λ < r <= 1`. -/
+/-- `L . u = L . W + (1 - λ) K` (`u = W + (1 - λ) D`, `footVec_eq`), `λ < r <= 1`. -/
 theorem Lu_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F)
     (hK : 0 ≤ ⟪x 3 - x 0, x 2 - x 6⟫) : 0 < ⟪x 3 - x 0, x 3 - x 6⟫ := by
@@ -561,7 +561,7 @@ theorem Lu_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s 
   rw [e, inner_add_right, inner_neg_right, real_inner_smul_right]
   nlinarith [start_LW F hCR hR, mul_nonneg (show 0 ≤ 1 - footLam (x 2) (x 6) (x 3) by linarith) hK]
 
-/-- A62 (1): `L . v = L . W - λ K`, `λ > 1 - q >= 0`. -/
+/-- `L . v = L . W - λ K`, `λ > 1 - q >= 0`. -/
 theorem Lv_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F)
     (hK : ⟪x 3 - x 0, x 2 - x 6⟫ ≤ 0) : 0 < ⟪x 3 - x 0, x 3 - x 2⟫ := by
@@ -584,9 +584,9 @@ theorem obl_m (F : S0xFac 9 s0x_S24 x) (u v : Fin 7) (huv : (x ∘ Sym.pi24) u =
   exact ⟨b.1.symm.trans (a.1.trans c.1), b.2.1.symm.trans (a.2.1.trans c.2.2),
     b.2.2.symm.trans (a.2.2.trans c.2.1)⟩
 
-/-! ## A61 2c: `p > max(a, d)` -/
+/-! ## `p > max(a, d)` -/
 
-/-- **A61 2c** (with the A62 1a depth repair): `p > max(a, d)` closes the leaf in either orientation. -/
+/-- `p > max(a, d)` closes the leaf in either orientation. -/
 theorem pgt_closed (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) (hP4 : P4 x ≤ 0) (hP5 : P5 x ≤ 0)
     (hJ : 0 ≤ A59.J8 F) (hJ' : 0 ≤ A59.J8 (Sym.sym24 F)) (hs1 : s < 1) (ht1 : t < 1)
@@ -685,7 +685,7 @@ theorem pgt_closed (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x 
         (oblX2 x 5 * oblX0 x 4 - oblX2 x 4 * oblX0 x 5) * hnA
     by_contra h; push Not at h
     linarith [mul_nonneg h hΔ.le, mul_pos hκ WC]
-  -- (f) A62 1a: choose the orientation by the sign of `K = (x3 - x0) . D`
+  -- (f) choose the orientation by the sign of `K = (x3 - x0) . D`
   have hdep : Depth13 x ∨ Depth13 (x ∘ Sym.pi24) := by
     rcases le_total 0 ⟪x 3 - x 0, x 2 - x 6⟫ with hK | hK
     · exact Or.inl (depth13_of_start F hJ hpa hK (Lu_pos F hCR hq hr hR hK))
@@ -737,7 +737,7 @@ theorem leafBRest_of (h : LeafBRest') : A59.LeafBRest := by
     have hpd : oblX0 x 5 < oblX0 x 3 := lt_of_le_of_lt (le_max_right _ _) hm
     exact pgt_closed F hCR hq hr hR hP4 hP5 hJ hJ' hs1 ht1 hpa hpd
 
-/-! ## Satisfiable instance (A61 3c, `g = 14/75`): scalar shadow of `pgt_closed`'s region
+/-! ## Satisfiable instance (`g = 14/75`): scalar shadow of `pgt_closed`'s region
 
 `a = d = 1.05 > 1`, `p = 1.09 > max(a, d)`, `s = t = .9`, `b = f = .04`, `c = e = .94`, `q = r = .882`:
 quad rows, `w > 0`, `K8 = p (1 - c) - a (1 - r) < 0` (so `J8 >= 0`), `c >= r`, `G8 > 0`, `s, t < 1 < s + t`. -/

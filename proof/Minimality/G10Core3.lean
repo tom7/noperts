@@ -7,15 +7,13 @@ public import Minimality.G10Core2
 set_option linter.unusedSimpArgs false
 
 /-!
-# G10Core3: formalization of Carbon A384 (hand) secs. 1 and 3.
+# G10Core3: the cell of the view `w7` without `hN3`, and its `pi24` mirror
 
 1. `cell_w7_star'` : `cell_w7_star` without the hypothesis `hN3` (`N3 . w7(t4) > 0` when `t4 < t6`):
    `N3 . w7(t4) < 0` contradicts `not FacetCellF F` at facet 8; `N3 . w7(t4) = 0` closes by the rim `0-5-3-6`
    at the lex view `(w7(t4), E0, E1)`.
 2. The `pi24` mirror cell for the SECOND disjunct of `G10DUCore` (`S4'_num > 0`, `r > 1`, `a <= 1`).
 3. Summary theorem with the open cells named as Props.
-
-Scratch file (module).
 -/
 
 namespace Minimality.G10Core3

@@ -12,20 +12,19 @@ open Filter Finset
 open Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT Minimality.T24.RimFromSigns
 
 /-!
-# The J0 face chords with a far EDGE (job OSPEC3, nopert229 notes/OPENSPECIAL-STRATEGY.md)
+# The J0 face chords with a far EDGE
 
 The four codim-1 face-chord leaves of the Q45 dispatcher (`q45_Kplus_s_le_one` .. `q45_Kminus_t_gt_one`, Q45J0.lean:
 view on the face circle of 0345, rim 6 4 5 2, chord 4 → 5, middles 0, 3) use their far-vertex hypotheses `hS3`
 (`f3(x2) ≠ f3(x6)`) and `hS4` (foot of the farther vertex off the chord) only for Lemma H.  Here:
 
 * `J0Chord F u ρ`: the rest of the face-chord data at `u` (everything except the far vertex);
-* `q45_*_j0w` (OSPEC4): the four cores with only the ADJACENT rim pairs off the S2 locus (`hS2a`; opposite corners
+* `q45_*_j0w`: the four cores with only the ADJACENT rim pairs off the S2 locus (`hS2a`; opposite corners
   may tie, `unimodal_quad_Kplus_adj`, `strictUnimodal_four_of_adj`), concluding `⟪N3, u⟫ = 0`, `J0Extra`, `u = B + ε D`
   and the lex order at `(B, D)` read at `u`, and, under the full `hS2`, `J0Chord`; `s2_opp_of` (an S2 pair off the adjacent ones is `4 2` or `6 5`);
-* `q45_*_j0`: the four leaves without `hS3`, `hS4`, concluding `J0Chord` and `J0Extra` (OSPEC4: the facet signs
+* `q45_*_j0`: the four leaves without `hS3`, `hS4`, concluding `J0Chord` and `J0Extra` (the facet signs
   `J0Signs`, strictly unimodal rim depths, middle `0` below `max z4 z5` and `3` above `min z4 z5`, used by the tilt
-  of Q45J0Tilt.lean) (the proofs are those of Q45J0.lean up to the far-vertex goals; DEDUP TODO: at the next rebuild
-  of Q45J0 make `q45_*` corollaries of these);
+  of Q45J0Tilt.lean) (the proofs are those of Q45J0.lean up to the far-vertex goals);
 * `isRupert_of_j0Chord`: `J0Chord` and `J0PairOff` (the far pair 2, 6 off the chord 4 5 in the segment sense of
   `noPersistHDN_of_farPair_offChord`) give Rupert, with no tie hypothesis: on S3 (edge 26 parallel to 0345) the far
   feature is the edge 26, elsewhere the farther vertex.
@@ -47,7 +46,7 @@ def J0Chord {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (u : ℝ³) (ρ : ℝ
   UniOrSep (fun i : ZMod 4 => x (quad 6 4 5 2 i)) u
 
 /-- The rim tests of the J0 face chord at `u` (`J0Chord` without the rim-depth conditions): `u` on the face circle
-of facet `3`, the rim tests of `6 4 5 2`, the middles `0`, `3` over the chord `4 5` (job OSPEC7). -/
+of facet `3`, the rim tests of `6 4 5 2`, the middles `0`, `3` over the chord `4 5`. -/
 def J0Tests {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (u : ℝ³) (ρ : ℝ) : Prop :=
   ⟪F.N 3, u⟫ = 0 ∧ ρ ≠ 0 ∧
   (∀ i j : ZMod 4, j ≠ i → j ≠ i + 1 →
@@ -66,13 +65,13 @@ private theorem J0Chord.of_tests {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} 
 def J0Signs {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (u : ℝ³) : Prop :=
   ⟪F.N 2, u⟫ < 0 ∧ ⟪F.N 4, u⟫ < 0 ∧ ⟪F.N 5, u⟫ < 0 ∧ 0 < ⟪F.N 6, u⟫ ∧ 0 < ⟪F.N 7, u⟫ ∧ 0 < ⟪F.N 8, u⟫
 
-/-- What the J0 cores know at their view besides `J0Chord` (job OSPEC4): the facet signs, strictly unimodal rim
+/-- What the J0 cores know at their view besides `J0Chord`: the facet signs, strictly unimodal rim
 depths, and the depth sides of the middles (`0` has offset `δ < 0`, `3` has `δ > 0`). -/
 def J0Extra {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (u : ℝ³) : Prop :=
   J0Signs F u ∧ StrictUnimodal (fun i => ⟪quad (x 6) (x 4) (x 5) (x 2) i, u⟫) ∧
     ⟪x 0, u⟫ < max ⟪x 4, u⟫ ⟪x 5, u⟫ ∧ min ⟪x 4, u⟫ ⟪x 5, u⟫ < ⟪x 3, u⟫
 
-/-- `J0Extra` with the strict unimodality only under adjacent-distinct rim depths (job OSPEC5: the cores
+/-- `J0Extra` with the strict unimodality only under adjacent-distinct rim depths (the cores
 `q45_*_j0ww` have no S2 hypothesis, so an adjacent rim pair may tie at the view). -/
 def J0ExtraW {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (u : ℝ³) : Prop :=
   J0Signs F u ∧ ((∀ i : ZMod 4, ⟪quad (x 6) (x 4) (x 5) (x 2) i, u⟫ ≠ ⟪quad (x 6) (x 4) (x 5) (x 2) (i + 1), u⟫) →
@@ -421,7 +420,7 @@ theorem isRupert_of_j0Chord {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {u : 
     hρ hcyc hin hmid hinj hz (w := 0) (w' := 3) (by decide) (by decide)
     (fun m h1 h2 h3 => absurd h3 (by revert m h1 h2; decide)) hoff
 
-/-! ### The J0 chord with a depth-separated pair (job OSPEC7)
+/-! ### The J0 chord with a depth-separated pair
 
 On an ADJACENT S2 pair (`5 2` or `6 4` orthogonal to the face plane) the two rim vertices tie at every view of the
 face circle near the core base, so `J0Chord` (injective rim depths) fails.  The depth-separated branch of the slide

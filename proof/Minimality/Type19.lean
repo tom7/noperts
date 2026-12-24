@@ -12,7 +12,7 @@ public import Minimality.EdgeChord
 /-!
 # Type 19 is Rupert
 
-Theorem F of `FEWER-FACES-PROOFS.md` §7, by the algebraic method of
+Theorem F, by the algebraic method of
 `Type10.lean`: faces `A = 0235`, `B = 1356` (quadrilaterals), `D = 046`,
 `G = 346`; with `s = fB x4 / fB x0 + fA x4 / fA x6`, the view along the edge
 `35` has a triangle shadow if `s < 1`, and the view along the line of the
@@ -22,7 +22,7 @@ the frame `x3; x0, x4, x6` gives
 At `s = 1` the edge `35` is parallel to the line of the second view (the plane
 of `046` is parallel to it, `ParallelEdge.lean`), and the view along `35` has
 `x4` on its far side: Lemma T′ over the edge (`isRupert_of_facets_edge_chord`),
-given `EdgeFar` along `35` there (`FEWER-FACES-PROOFS.md` §23, item (ii)).
+given `EdgeFar` along `35` there.
 -/
 
 namespace Minimality

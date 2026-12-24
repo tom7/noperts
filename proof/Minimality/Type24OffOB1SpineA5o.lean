@@ -3,14 +3,15 @@ module
 public import Minimality.Type24OffOB1SpineA5n
 
 /-!
-# Type 24 off-`OB1`: wiring the A5 / S3 cell into the J0a residue (job SPA5-WIRE)
+# Type 24 off-`OB1`: wiring the A5 / S3 cell into the J0a residue
 
 * `spa5w_letters`: from `ResJ0aT` and `¬Q45S2AdjJ0`, S3, the plane decomposition of `x 2 - x 6`, the frame of `x 1` and
   the N3-offset crossing;
 * `spa5w_cell`: `spa5r_cell` with those derived;
 * `spa5w_resJ0aU`, `spa5w_resJ0aF`: the J0a residue (with `hdec ht hst` from `Q45ResWF`, corner signs `h4 h5`,
-  `0 < omega3 x`) gives `Q45S2AdjJ0 x e5 e4 ∨ Gen.LexAny F`; the S2adj case is left to its own job.
-The J0c mirror is not wired yet (no `pi24` transports for the J0 letters; `Q45S4LocusJ0` is not `pi24`-symmetric).
+  `0 < omega3 x`) gives `Q45S2AdjJ0 x e5 e4 ∨ Gen.LexAny F`; the S2adj case is not treated here.
+The J0c mirror is not treated here
+(no `pi24` transports for the J0 letters; `Q45S4LocusJ0` is not `pi24`-symmetric).
 -/
 
 @[expose] public section

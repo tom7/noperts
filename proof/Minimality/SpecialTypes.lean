@@ -19,17 +19,15 @@ public import Minimality.Type28
 
 Each of these types is decided by a number `s` (the value of an off point in a view of
 Lemma T, `Type*.lean`). At `s = 1` three faces are edge-on in one view, one corner of the
-shadow triangle carries a vertical edge, and the earlier statements asked `EdgeFar` along
-that edge (Lemma T′ over the edge), which excluded a tie of the two other corners, while
-their general position at the coinciding vertex views (`TriGenFarP`) excluded the ties
-with the ends of the edge. Here `isRupert_special_index` (`FEWER-FACES-PROOFS.md`
-Theorems 23.18 and 24.13: a reading of Lemma T′ at some corner; Proposition 26.8 at the
-triple tie: the level triangle in the sector tilts at the view, the faces' sides being
+shadow triangle carries a vertical edge. Asking `EdgeFar` along that edge (Lemma T′ over
+the edge) would exclude a tie of the two other corners, and asking general position at the
+coinciding vertex views (`TriGenFarP`) would exclude the ties with the ends of the edge.
+Here `isRupert_special_index` (a reading of Lemma T′ at some corner; at the triple tie:
+the level triangle in the sector tilts at the view, the faces' sides being
 constrained by a second facet through the far corners, `SpecFacet`) settles every tie at
-`s = 1`, with no condition on parallel segments. So each theorem below asks the general
-position of the earlier statement only off `s = 1`, and nothing at `s = 1`; types 17 and 19
-take the second facet (`036`, `026`) as one more hypothesis. The earlier statements imply
-these.
+`s = 1`, with no condition on parallel segments. So each theorem below asks its general
+position only off `s = 1`, and nothing at `s = 1`; types 17 and 19 take the second facet
+(`036`, `026`) as one more hypothesis.
 
 | type | `s = 1` | edge `v w` | third face | far corners |
 |---|---|---|---|---|
@@ -42,10 +40,10 @@ these.
 | 27 | `fG x2 / fG x5` | `25` | `046` | `0`, `6` |
 
 Types 12, 22, 28 (the second half of the file) have no forced vertical edge: at `s = 1` the
-three corners are single vertices, the earlier statements asked `TriGenFar` at the view
-(excluding a tie of two far corners and any segment parallel to the view), and
-`isRupert_special3_index` settles every tie, the triple tie of the three corners by Lemma
-24.14 and Corollary 24.15 (`Tri3Facet`: a second facet through an edge of the level triangle,
+three corners are single vertices; asking `TriGenFar` at the view would exclude a tie of
+two far corners and any segment parallel to the view. Instead
+`isRupert_special3_index` settles every tie, the triple tie of the three corners by the
+level triangle (`Tri3Facet`: a second facet through an edge of the level triangle,
 `0346` for 12, `146` for 22, and `016` for 28, one more hypothesis there), again with no
 condition on parallel segments.
 

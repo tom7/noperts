@@ -23,7 +23,7 @@ open Minimality.A33Rows Minimality.A34 Minimality.A35 Minimality.A36 Minimality.
 open Minimality.NSCrown Minimality.NSCrown2 Minimality.H38 Minimality.A36b Minimality.H38b Minimality.A41j
 open Minimality.A42ge Minimality.A48
 
-/-! # A48c: Astra A48 sec. 2 (the `n8(Z) = 0` endpoint) and sec. 3 (`Orth235`) -/
+/-! # A48c: the `n8(Z) = 0` endpoint and `Orth235` -/
 
 namespace Minimality.A48c
 
@@ -65,7 +65,7 @@ private theorem odec {a b c : ℝ³} (hab : ⟪a, b⟫ = 0) (hac : ⟪a, c⟫ = 
   · simp only [inner_sub_left, inner_add_left, real_inner_smul_left, hac, hbc]
     rw [div_mul_cancel₀ _ hc.ne']; ring
 
-/-! ## sec. 2: the rim `5 2 6 3` closer with facets 3 and 8 tangent at `Z` -/
+/-! ## the rim `5 2 6 3` closer with facets 3 and 8 tangent at `Z` -/
 
 /-- generalization of `A52.n8_closer`: lex view `(Z, d1, d2)`, facets 3 and 8 resolved down by the lex
 tail, rim `5 2 6 3` unimodal. -/
@@ -104,7 +104,7 @@ private theorem closer5263 (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) {Z d1
     · exact A52.llG (v := 5) (w := 3) (Or.inl h53)
 
 set_option maxHeartbeats 1000000 in
-/-- sec. 2 core (also used in sec. 3c): at a direction `Z` in the planes of facets 3 and 8 with
+/-- Endpoint core (also used for `Orth235`): at a direction `Z` in the planes of facets 3 and 8 with
 `y.Z = T.Z = 0`, `D.Z <= 0`, the lex view `(Z, J_N Q3 - J_3 Np, J)` (`J = x6 - x2`, `Np` the
 projection of `N` to `Z^perp`) closes the rim `5 2 6 3`, provided `D.T > 0` or `n3(T) >= 0`. -/
 private theorem n8core (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) {Z : ℝ³} (hSZ : SweepSigns F Z)
@@ -219,7 +219,7 @@ private theorem n8core (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) {Z : ℝ�
       inner_sub_left, yZ, JZ]
     linarith
 
-/-- sec. 2 on the positive branch when `D.T > 0` or `n3(T) >= 0`: the endpoint is empty. -/
+/-- The endpoint on the positive branch when `D.T > 0` or `n3(T) >= 0`: the endpoint is empty. -/
 private theorem n8zero_close (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t)
     (hpos : 0 < ⟪x 2 - x 5, x 5 - x 0⟫) (hZ : N8Zero x F)
     (hDT : 0 < ⟪x 4 - x 6, x 2 - x 6⟫ ∨ 0 ≤ ⟪F.N 3, x 2 - x 6⟫) : False := by
@@ -246,7 +246,7 @@ private theorem n8zero_close (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F
   · exact Or.inl h1
   · exact Or.inr ⟨h1, dn_pos48 F C hpos⟩
 
-/-! ## sec. 2, the foot view `D0` (case `n3(T) < 0`) -/
+/-! ## the foot view `D0` (case `n3(T) < 0`) -/
 
 theorem lp1 {a b c : ℝ} (h : 0 < a) : LexPos3 a b c := Or.inl h
 theorem lp2 {a b c : ℝ} (h0 : a = 0) (h : 0 < b) : LexPos3 a b c := Or.inr ⟨h0, Or.inl h⟩
@@ -418,7 +418,7 @@ private theorem nD0 (F : S0xFac 9 s0x_S24 x) (k : Fin 9) (δ : ℝ) :
   have e4 := f_expand F k 4
   linear_combination (1 - δ) * e4 + δ * e3
 
-/-- `n6(D) > 0` (Astra A48 sec. 2: `n6(D) = b + L [a - (c-1)/w]`, with facet 7 for `a w > c - 1`). -/
+/-- `n6(D) > 0` (`n6(D) = b + L [a - (c-1)/w]`, with facet 7 for `a w > c - 1`). -/
 private theorem n6D_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t) :
     0 < ⟪F.N 6, x 4 - x 6⟫ := by
   obtain ⟨hK, hLp, hKL⟩ := pg_LK F C
@@ -502,7 +502,7 @@ private theorem f7_d (F : S0xFac 9 s0x_S24 x) :
   · linarith
 
 set_option maxHeartbeats 1000000 in
-/-- the depth `1 < 0` at the foot view when `n0(D0) >= 0` (Astra A48 sec. 2: `p beta < alpha` from facets
+/-- the depth `1 < 0` at the foot view when `n0(D0) >= 0` (`p beta < alpha` from facets
 7 and 8, then the crown `R.b' >= 0` and `OB1`). -/
 theorem AD0_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t) (δ : ℝ) (h0 : 0 ≤ δ)
     (h1 : δ < 1) (hn0 : 0 ≤ ⟪F.N 0, (x 4 - x 6) + δ • (x 3 - x 4)⟫)
@@ -603,7 +603,7 @@ theorem AD0_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s t) (δ : �
   linarith only [s3, mul_nonneg_of_nonpos_of_nonpos γn (neg_nonpos.2 hj)]
 
 set_option maxHeartbeats 2000000 in
-/-- **sec. 2, the foot argument**: on the `n8(Z) = 0` endpoint, `D.T > 0`.  Proof: `Z` is a positive
+/-- **The foot argument**: on the `n8(Z) = 0` endpoint, `D.T > 0`.  Proof: `Z` is a positive
 multiple of `v = x3 - x4`; with `D0 = D + delta v` the foot of `6` on the line `34`, `D.T = |D0|^2 - R.D0`;
 if `R.D0 > 0` the view `D0` (lex-perturbed) closes the rim `0 2 3 4`, `0 5 2 3 4` or `0 1 2 3 4`.
 The facet-6 sign is `n6D_pos`; on `n0(D0) >= 0` facet 2 is up (`n2D0_pos`) and `1 < 0` (`AD0_pos`). -/
@@ -816,7 +816,7 @@ private theorem n8zero_dt (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : PgCtx x F s 
       rw [show x 4 - x 3 = -(x 3 - x 4) by abel, inner_neg_left, inner_neg_right, neg_neg, fM, vD0]
       linarith
 
-/-! ## sec. 3: frame coordinates -/
+/-! ## `Orth235`: frame coordinates -/
 
 /-- a frame combination. -/
 def cb (y u N : ℝ³) (p : ℝ × ℝ × ℝ) : ℝ³ := p.1 • y + p.2.1 • u + p.2.2 • N
@@ -937,7 +937,7 @@ private theorem facOf (F : S0xFac 9 s0x_S24 x) (pat : Fin 9 → Bool) (b d1 d2 :
   · simp only [Bool.false_eq_true, ↓reduceIte]; exact hD t h
   · simp only [↓reduceIte]; exact hU t h
 
-/-! ## sec. 3: cycles -/
+/-! ## `Orth235`: cycles -/
 
 def c35 : ZMod 5 → Fin 7 := ![3, 5, 2, 6, 4]
 def pat35 : Fin 9 → Bool := fun t => decide (t = 6 ∨ t = 7 ∨ t = 8)
@@ -964,10 +964,10 @@ private theorem rows4 : ∀ i j : ZMod 5, i ≠ 4 → (j = i ∨ j = i + 1) → 
     (i = 0 ∧ j = 0) ∨ (i = 0 ∧ j = 1) ∨ (i = 1 ∧ j = 1) ∨ (i = 2 ∧ j = 3) ∨ (i = 3 ∧ j = 3) ∨
       (i = 3 ∧ j = 4) := rows4F
 
-/-! ## sec. 3: the coordinates on `Orth235` -/
+/-! ## the coordinates on `Orth235` -/
 
 /-- `Orth235` coordinates relative to `x5` in the orthogonal frame `y = x2-x5`, `u = x3-x5`,
-`N = x5-x0`: `4 = (0, a2, a3)`, `6 = (g1, g2, g3)` (Astra: `a2 = H`, `a3 = -J0`, `g1 = F`, `g2 = K0`,
+`N = x5-x0`: `4 = (0, a2, a3)`, `6 = (g1, g2, g3)` (also written: `a2 = H`, `a3 = -J0`, `g1 = F`, `g2 = K0`,
 `g3 = -L0`). -/
 structure OC (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (P : Fin 7 → ℝ × ℝ × ℝ)
     (a2 a3 g1 g2 g3 u3 : ℝ) : Prop where
@@ -1090,7 +1090,7 @@ private theorem ocOf (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hF : H38Facts x F s t
     have : 0 < ⟪x 6 - x 5, x 2 - x 5⟫ := by nlinarith
     exact div_pos this hY
 
-/-! ## sec. 3: the views -/
+/-! ## `Orth235`: the views -/
 
 macro "lexl" : tactic => `(tactic| first
   | exact lp1 (by linarith)
@@ -1363,7 +1363,7 @@ private theorem OC.splitV4 (O : OC x F P a2 a3 g1 g2 g3 u3) (hF1 : g1 = 1) {h0 :
     · show RowC _ _ _ _ _ _ _ (P 5 - P 6) (P 5 - P 2) (P 0 - P 5)
       simp only [O.P0, O.P2, O.P5, O.P6]; rowt
 
-/-- **sec. 3** on the frame: a split, or the parallel edge (`LexAny` excluded). -/
+/-- **`Orth235`** on the frame: a split, or the parallel edge (`LexAny` excluded). -/
 private theorem OC.main (O : OC x F P a2 a3 g1 g2 g3 u3) (hL : ¬ Gen.LexAny F) :
     Gen.SplitAny F ∨ A48.ParEdge x := by
   have yN := O.yN; have yu := O.yu; have hY := O.hY; have hU := O.hU; have hN := O.hN
@@ -1439,7 +1439,7 @@ private theorem OC.main (O : OC x F P a2 a3 g1 g2 g3 u3) (hL : ¬ Gen.LexAny F) 
       rw [e4, show x 6 - x 2 = (x 6 - x 5) - (x 2 - x 5) by abel, e6, ← hF1']
       conv_lhs => rw [ea2, ea3]
       module
-  · -- facet 8 tangent at `Z0`: the sec. 2 view (`n3(T) = 0`)
+  · -- facet 8 tangent at `Z0`: the endpoint view (`n3(T) = 0`)
     exfalso
     have h8N : ⟪F.N 8, x 5 - x 0⟫ < 0 := by
       have : h0 * ⟪F.N 8, x 5 - x 0⟫ < 0 := by linarith
@@ -1456,13 +1456,13 @@ private theorem OC.main (O : OC x F P a2 a3 g1 g2 g3 u3) (hL : ¬ Gen.LexAny F) 
 
 end views
 
-/-- **A48 sec. 3**: `OrthSplitParW` holds. -/
+/-- `OrthSplitParW` holds. -/
 theorem orthSplitParW : A48b.OrthSplitParW := by
   intro x F s t hF hO hOr
   obtain ⟨P, a2, a3, g1, g2, g3, u3, O⟩ := ocOf F hF hO hOr
   exact O.main (h38_hnl hF)
 
-/-- **Astra A48 sec. 2, `N8ZeroSplit`**: unconditional (the foot argument gives `D.T > 0`). -/
+/-- **`N8ZeroSplit`**: unconditional (the foot argument gives `D.T > 0`). -/
 theorem n8ZeroSplit : A48.N8ZeroSplit := by
   intro x F s t C hpos hZ
   exact (n8zero_close F C hpos hZ (Or.inl (n8zero_dt F C hpos hZ))).elim

@@ -9,7 +9,7 @@ public import Minimality.B17S5
 set_option autoImplicit false
 
 /-!
-# res236k: closers K1, K2, K3 for the leaf `Wire60.Res236W` (Astra A27 secs. 1-3)
+# res236k: closers K1, K2, K3 for the leaf `Wire60.Res236W`
 -/
 
 open scoped RealInnerProductSpace
@@ -96,7 +96,7 @@ private theorem inner_cap2 (F : S0xFac 9 s0x_S24 x) (ca cb cc : ℝ) :
 noncomputable def mu4 (x : Fin 7 → ℝ³) : ℝ := -⟪x 4 - x 0, x 2 - x 6⟫
 /-- `P4 = M . (x3 - x6)`. -/
 noncomputable def P4 (x : Fin 7 → ℝ³) : ℝ := ⟪x 4 - x 0, x 3 - x 6⟫
-/-- The K1 view `T4 = mu (x3 - x6) + P4 D` (`= mu W + R D` of Astra's (2)). -/
+/-- The K1 view `T4 = mu (x3 - x6) + P4 D` (`= mu W + R D`). -/
 noncomputable def T4 (x : Fin 7 → ℝ³) : ℝ³ := mu4 x • (x 3 - x 6) + P4 x • (x 2 - x 6)
 /-- `Delta = N . T4`, `N = x5 - x0`. -/
 noncomputable def Delta4 (x : Fin 7 → ℝ³) : ℝ := ⟪x 5 - x 0, T4 x⟫
@@ -251,7 +251,7 @@ def k1Rim : ZMod 5 → Fin 7 := ![0, 1, 2, 3, 4]
 theorem k1Rim_inj : Function.Injective k1Rim := by decide
 theorem k1Rim_cyc : S0xCycUD s0x_S24 k1Rim {0, 2, 3, 6} {1, 4, 5, 7, 8} := by decide +kernel
 
-/-- **K1 closer** (Astra (6)): `mu >= 0`, `P4 > 0`, `n3(T4) >= 0`, `Delta > 0` give `Gen.LexAny F`
+/-- **K1 closer**: `mu >= 0`, `P4 > 0`, `n3(T4) >= 0`, `Delta > 0` give `Gen.LexAny F`
 (rim `0-1-2-3-4`, lex view `(T4, x3 - x6, x0 - x1)`). -/
 theorem k1_lexAny (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hω3 : 0 < omega3 x) (hω5 : 0 < omega5 x)
     (hr : oblX6 x 3 ≤ 1)
@@ -324,16 +324,16 @@ theorem k1_lexAny (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hω3 : 0 < omega3 x) (h
 /-! ## K2 (mirror of K1 under `pi24`) -/
 
 open Minimality.T24.Sym in
-/-- `nu = N . D`, `D = x2 - x6` (Astra's `nu`), as `- N . (x6 - x2)`. -/
+/-- `nu = N . D`, `D = x2 - x6`, as `- N . (x6 - x2)`. -/
 noncomputable def mu5 (x : Fin 7 → ℝ³) : ℝ := -⟪x 5 - x 0, x 6 - x 2⟫
 /-- `P5 = N . (x3 - x2)`. -/
 noncomputable def P5 (x : Fin 7 → ℝ³) : ℝ := ⟪x 5 - x 0, x 3 - x 2⟫
-/-- The K2 view `T5 = nu (x3 - x2) + P5 (x6 - x2)` (Astra: `nu W - S D`). -/
+/-- The K2 view `T5 = nu (x3 - x2) + P5 (x6 - x2)` (`nu W - S D`). -/
 noncomputable def T5 (x : Fin 7 → ℝ³) : ℝ³ := mu5 x • (x 3 - x 2) + P5 x • (x 6 - x 2)
 /-- `Delta = M . T5`, `M = x4 - x0`. -/
 noncomputable def Delta5 (x : Fin 7 → ℝ³) : ℝ := ⟪x 4 - x 0, T5 x⟫
 
-/-- **K2 closer** (Astra (7)): `nu >= 0`, `P5 > 0`, `n3(T5) >= 0`, `Delta > 0` give `Gen.LexAny F`
+/-- **K2 closer**: `nu >= 0`, `P5 > 0`, `n3(T5) >= 0`, `Delta > 0` give `Gen.LexAny F`
 (mirror of `k1_lexAny`; rim `0-1-6-3-5`). -/
 theorem k2_lexAny (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hω3 : 0 < omega3 x) (hω4 : 0 < omega4 x)
     (hq : oblX2 x 3 ≤ 1)

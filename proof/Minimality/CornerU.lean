@@ -12,7 +12,7 @@ open Filter
 namespace Minimality.T24.Q45
 
 /-!
-# Generic Corner Swap Lemma (`cornerU`, Q45 Plan Item 6)
+# Generic Corner Swap Lemma (`cornerU`)
 
 This module provides the generic swap lemma `cornerU` and its mirror for quad rims along an affine
 arc of views `u(ε) = b + ε • d` for `ε ∈ 𝓝[>] 0`.
@@ -45,18 +45,19 @@ Under a global view negation `u ↦ -u`:
 - The depth values negate: `z(i) ↦ -z(i)`, which swaps "high" and "low".
 
 Consequently:
-- In the doc frame ($u_{\text{doc}} \approx e_5 - \varepsilon e_4$, $\rho_{\text{doc}} = +1$):
-  - Corner $B_1$ (rim 6402) has $\kappa < 0$, so $\rho_{\text{doc}} \kappa < 0$.
+- In the negated-view convention ($u_{\text{neg}} \approx e_5 - \varepsilon e_4$, $\rho_{\text{neg}} = +1$):
+  - Corner $B_1$ (rim 6402) has $\kappa < 0$, so $\rho_{\text{neg}} \kappa < 0$.
     Lemma K forbids $\{0, 2\}$ high ($\{6, 0\}$ high). At base $e_5$, $\{1, 3\}$ high fails strictly.
     Thus $B_1$ uses `cornerU`.
-- In our frame ($u = -u_{\text{doc}} \approx -e_5 + \varepsilon e_4$, $\rho_{\text{our}} = -1$):
+- In the frame used here ($u = -u_{\text{neg}} \approx -e_5 + \varepsilon e_4$, $\rho_{\text{our}} = -1$):
   - Corner $B_1$ (rim 6402) has $\rho_{\text{our}} \kappa > 0$.
-    Lemma K (`diagCross_not_low`) forbids $\{0, 2\}$ low ($\{6, 0\}$ low, corresponding to high in doc).
+    Lemma K (`diagCross_not_low`) forbids $\{0, 2\}$ low ($\{6, 0\}$ low, corresponding to high in the
+    negated-view convention).
     At base $-e_5$, $\{0, 2\}$ high fails strictly (`min z0 z2 < max z1 z3`).
     Thus $B_1$ in our frame uses `cornerU_mirror`.
 - Both `cornerU` and `cornerU_mirror` are stated frame-free with explicit $\rho, \kappa, b, d$.
 
-## Carbon's Theorem Ch4 (4-Rim Chamber Propagation, A22 Rank 1)
+## 4-Rim Chamber Propagation
 
 On any open 4-rim chamber `(t_L, t_R)` with fixed strictly convex 4-rim `p` and `ρ * κ ≠ 0`,
 failing cyclic unimodality across the chamber is equivalent to failing at both endpoints:

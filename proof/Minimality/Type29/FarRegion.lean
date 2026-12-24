@@ -15,7 +15,6 @@ Suppose `0 ≤ ⟪D, Q⟫` (otherwise `Transport.endgame` closes the shape).  In
 * `⟪Y, T⟫ ≤ 0` bounds `-⟪Y, D⟫` from below, and `0 ≤ ⟪D, Q⟫` bounds `-⟪X, D⟫` from below.
 * The exchange at `P` (`PRows.exchange2`) has two cases.  Either `κ/K ≤ ⟪X, P⟫ ≤ (1 - t)/s` and `⟪P, T⟫` is small, or `(1 - t)/s ≤ ⟪X, P⟫ ≤ κ/K` and it is large; so the shape decides the case.
 * So one inequality in the shape gives `0 < ⟪x2 - x4, D⟫` (`k < 1`) or `0 < ⟪x2 - x4, R⟫` (`1 ≤ k`), and the side conditions of the pentagon 20564 at the far end of the plane of 234 (`Far.row_D`, `Far.row_R`) follow.
-The proof is Astra's (A176, section 1), simplified with the third row of `exchange2`.
 -/
 
 @[expose] public section
@@ -36,7 +35,7 @@ open Minimality.H29.ChamberJ
 section scalar
 variable {a b h c e k s t : ℝ}
 
-/-- `RegionFarT` with `m1 ≥ 0` (at `m1 = 0` the rows of `TieM1Wire`, Hydrogen HT480d/f). -/
+/-- `RegionFarT` with `m1 ≥ 0` (at `m1 = 0` the rows of `TieM1Wire`). -/
 structure RegionFar0T (a b h c e k s t : ℝ) : Prop extends GuardT a b h c e k s t where
   hL : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c)
   hm : 0 ≤ (1 + c - k) * (1 - b) - e * (a - h)

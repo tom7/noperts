@@ -10,7 +10,7 @@ public import Minimality.HeadAltitude
 set_option linter.unusedSimpArgs false
 
 /-!
-# G13Final: Carbon A372 (`r > c` on `b1`, slivers empty, `G13NoTwoMax5Hyp`)
+# G13Final: `r > c` on `b1`, slivers empty, `G13NoTwoMax5Hyp`
 -/
 
 namespace Minimality.G13FinalProof
@@ -109,9 +109,9 @@ private theorem h3h34_core (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestD
         · rw [inner_neg_right, real_inner_comm, B.hP0, neg_zero]
       exact n8_ne F (zv_zero hdet h hz.2 hz.1)
 
-/-! ### 2. Claim 1b (THEOREM-R-GT-C), pure and frame -/
+/-! ### 2. Claim 1b (`r > c`), pure and frame -/
 
-/-- **THEOREM-R-GT-C, pure.** `h3 < 1`, `h3 < h4`, `D = c (h3 - 1) - r (h4 - 1) > 0` give `h4 < 1`, `c < r`. -/
+/-- **`r > c`, pure.** `h3 < 1`, `h3 < h4`, `D = c (h3 - 1) - r (h4 - 1) > 0` give `h4 < 1`, `c < r`. -/
 theorem r_gt_c_pure {c r h3 h4 : ℝ} (hc : 0 < c) (hr : 0 < r) (h31 : h3 < 1) (h34 : h3 < h4)
     (hD : 0 < c * (h3 - 1) - r * (h4 - 1)) : h4 < 1 ∧ c < r := by
   have h4lt : h4 < 1 := by
@@ -147,7 +147,7 @@ private theorem r_gt_c_of_b1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRes
 
 /-! ### 4. NoTwoMax5 -/
 
-/-- Case I of A371 sec. 1 without the hypothesis `W3 ≤ W2` (needs `c ≤ r`). -/
+/-- Case I of the weak NoAlt argument at view A without the hypothesis `W3 ≤ W2` (needs `c ≤ r`). -/
 private theorem caseI_pure {a b c d e f p q r s t o4 o5 W0 W2 W6 : ℝ}
     (ht : 0 < t) (hb : 0 < b) (hc0 : 0 < c) (hf : 0 < f) (ho4 : 0 < o4)
     (e4 : a + c - o4 * b = 1) (e5 : d + e - o5 * f = 1)
@@ -180,7 +180,7 @@ private theorem caseI_pure {a b c d e f p q r s t o4 o5 W0 W2 W6 : ℝ}
       (mul_nonneg (mul_pos hc0 hD1).le (neg_nonneg.mpr hW0)))
     linarith
 
-/-- **A372 conjunct 2, pure.** -/
+/-- **No two maxima (second conjunct), pure.** -/
 private theorem twoMax_pure {d e f p q r o4 W0 W2 W6 : ℝ} (hf : 0 < f) (ho4 : 0 < o4) (hfr : f ≤ r)
     (hΔ : 0 < d * r - p * f)
     (hS : o4 * (f * (q - 1) - r * (e - 1)) + (d * r - p * f) ≤ 0)

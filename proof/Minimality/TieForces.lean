@@ -16,7 +16,7 @@ public import Minimality.Basic
 # Lemma T at the tie, robust form: the scalar core
 
 The force argument of "Lemma T at the tie, robust form"
-(`FEWER-FACES-PROOFS.md` §7) after every force is written on its corner's
+after every force is written on its corner's
 generators (`force_mem_cone`) and the equilibrium equations are dotted with
 fixed test vectors. Weights `l j ≥ 0` sit on the generators `j ∈ J` of the
 corners above the tie (the shared vertex and the chain corners), and

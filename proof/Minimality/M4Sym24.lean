@@ -4,7 +4,7 @@ public import Minimality.Sym24Transport
 public import Minimality.M4bType24
 
 /-!
-# Type 24 — `(2 6)(4 5)` Frame Transport & Twin Check (Task CC)
+# Type 24 — `(2 6)(4 5)` Frame Transport & Twin Check
 
 Transport lemmas for Type 24 frame coordinates (`det24`, `oblX0`, `oblX2`, `oblX6`,
 `omega3`, `omega4`, `omega5`, `Delta24`, `CbarIn`), facet-value / quantity transport

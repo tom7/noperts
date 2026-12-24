@@ -19,7 +19,7 @@ namespace Minimality.A41f
 
 variable {x : Fin 7 → ℝ³}
 
-/-! ## (1) the 0345 sweep rim closers (Astra A41 sec. 3a, test B) -/
+/-! ## (1) the 0345 sweep rim closers -/
 
 def swA : ZMod 4 → Fin 7 := ![2, 5, 3, 6]
 def swB : ZMod 5 → Fin 7 := ![2, 5, 3, 4, 6]
@@ -165,7 +165,7 @@ theorem li38 (F : S0xFac 9 s0x_S24 x) : LinearIndependent ℝ ![F.N 3, F.N 8] :=
   · exact h
   · exact absurd h a6.ne
 
-/-- the signs of the sweep directions `V_h = u + h N` (sec. 3a). -/
+/-- the signs of the sweep directions `V_h = u + h N`. -/
 def SweepSigns (F : S0xFac 9 s0x_S24 x) (V : ℝ³) : Prop :=
   ⟪F.N 0, V⟫ < 0 ∧ ⟪F.N 1, V⟫ < 0 ∧ ⟪F.N 2, V⟫ < 0 ∧ ⟪F.N 4, V⟫ < 0 ∧ ⟪F.N 5, V⟫ < 0 ∧
     ⟪F.N 3, V⟫ = 0 ∧ 0 < ⟪F.N 6, V⟫ ∧ 0 < ⟪F.N 7, V⟫
@@ -232,7 +232,7 @@ theorem rule9 (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) (V : ℝ³) (hS : 
     rw [inner_sub_left] at hn
     exact hL (sweepC F V d d g0 g1 g2 g4 g5 f3 u6 u7 (lp_pos h8) h05' h52 (Or.inl (ll_of_lt (by linarith))))
 
-/-! ## (1c) the endpoint of the sweep (sec. 3d), pure real algebra -/
+/-! ## (1c) the endpoint of the sweep, pure real algebra -/
 
 theorem aff_nonneg_of_small (c k δ : ℝ) (hδ : 0 < δ) (H : ∀ h : ℝ, 0 < h → h < δ → 0 ≤ c + k * h) :
     0 ≤ c := by
@@ -299,9 +299,10 @@ def Copl2456 (x : Fin 7 → ℝ³) : Prop :=
 def Perp34_256 (x : Fin 7 → ℝ³) : Prop :=
   ⟪x 3 - x 4, x 2 - x 5⟫ = 0 ∧ ⟪x 3 - x 4, x 2 - x 6⟫ = 0
 
-/-- The hand-proved facts of the sweep (Astra A41 sec. 2-3c, NOT formalized here): along
-`V_h = u + h N`, `u = x3 - x5`, `N = x5 - x0`, the signs of 3a, the depths `0 < 5 < 3`, `B* > 0`,
-`y.u < 0`, `N.u >= 0`, and the facet-8 tie input of (13). -/
+/-- The facts of the sweep, collected as hypotheses (not proved in this declaration): along
+`V_h = u + h N`, `u = x3 - x5`, `N = x5 - x0`, the signs of the sweep directions, the depths `0 < 5 < 3`,
+`B* > 0`,
+`y.u < 0`, `N.u >= 0`, and the facet-8 tie input. -/
 def SweepFacts (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
   (∀ h : ℝ, 0 < h → SweepSigns F ((x 3 - x 5) + h • (x 5 - x 0))) ∧
   (∀ h : ℝ, 0 < h → ⟪x 5, (x 3 - x 5) + h • (x 5 - x 0)⟫ < ⟪x 3, (x 3 - x 5) + h • (x 5 - x 0)⟫) ∧

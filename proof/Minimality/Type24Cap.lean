@@ -7,41 +7,41 @@ public import Minimality.Type24
 @[expose] public section
 
 /-!
-# Type 24 near the cube corner: the cap-edge crossings and the planar quad (§17)
+# Type 24 near the cube corner: the cap-edge crossings and the planar quad
 
-`FEWER-FACES-PROOFS.md` §17 and its addendum, the statements that hold at every metric (here: the
+The statements that hold at every metric (here: the
 inner product of `ℝ³`, i.e. at `K`'s own metric).
 
-* **Lemma C (Theorem 17.10, the cap-edge dichotomy).**  At the view `u = x_x − x_1` along a cap
+* **Lemma C (the cap-edge dichotomy).**  At the view `u = x_x − x_1` along a cap
   edge, the closing `K_1` has the rim `(1, y, R, w)`; the depth of a point with oblique
   coordinates `(X_x, X_y, X_w)` at `1` is `⟪x 1, u⟫ + X_x ‖u‖² + X_y ⟪e_y, u⟫ + X_w ⟪e_w, u⟫`.
   Along the far path, each step keeps the sign of `ΔX_x` while
   `|ΔX_y ⟪e_y, u⟫ + ΔX_w ⟪e_w, u⟫| < ‖u‖² |ΔX_x|` (`capStep_pos`, `capStep_neg`), which holds when
   both cosines at `1` are below `δ` and `δ (L_y |ΔX_y| + L_w |ΔX_w|) ≤ L_x |ΔX_x|` for every step
   (`capStep_of_cos`: `δ_x` is the largest such `δ`).  If the far path has no interior local
-  minimum of `X_x` (17.9's `(H-cap)`), the depths along it rise and then fall (`exists_arch`), and
+  minimum of `X_x` (the hypothesis `(H-cap)`), the depths along it rise and then fall (`exists_arch`), and
   the cycle is unimodal as soon as `1` is not a local maximum, i.e. `⟪e_y, u⟫ > 0` or
   `⟪e_w, u⟫ > 0` (`isCyclicUnimodal_of_arch`).  The frame form is `capEdge_unimodal`, the Rupert
   form (Theorem 8.9 with Theorem 7.3, the axis vertex a double over `1`) `isRupert_capEdge`.
   For type 24, with the rim data `CapRim` (`isRupert_capEdge_frame`): `isRupert_type24_E2`,
   `isRupert_type24_E6` and the dichotomy
   `isRupert_type24_capEdge` (`E_2` or `E_6` certifies `K` unless all three inner products at `1`
-  are `≤ 0`).  17.9's `(H-cap)` from "3 is the middle corner" and the planar quad
+  are `≤ 0`).  `(H-cap)` from "3 is the middle corner" and the planar quad
   (`noInteriorMin_of_mid3`, `Type24.hcap2`, `Type24.hcap6`).
-* **Lemma Q and Remark Q′ (17.4, 17.19).**  If `c = y + s (a − y) + t (b − y)` with `s, t > 0`,
+* **Lemma Q and Remark Q′.**  If `c = y + s (a − y) + t (b − y)` with `s, t > 0`,
   `s + t > 1` (the planar quad `(y, a, c, b)` with `c` opposite `y`), the diagonals of the 4-cycle
   `(y, a, c, b)` are never weakly depth-separated, unless all four depths are equal
   (`planarQuad_fails4`); so with distinct depths the cycle is unimodal at every view
   (`planarQuad_unimodal`), and any crossing test with this rim certifies `K`
   (`isRupert_planarQuad`, through the 4-corner wrapper `isRupert_quadView`).
-* **Lemma 17.15 (Proposition 8.8 for two faces without a common vertex).**  `isRupert_of_chords`
+* **Proposition 8.8 for two faces without a common vertex.**  `isRupert_of_chords`
   needs no face structure; the determinant form is `isRupert_disjointFaces`.
 
 `Fails4` is the closed failure condition of a 4-corner rim (two interleaved pairs weakly
 depth-separated); `DepthSep` (strict) implies it.
 
-Not formalized: the geometric half of 17.9 (that `K_1`'s rim is `(1, y, R, w)` with `R ⊂ {3, 4,
-5}` and `3` in the middle when `|R| = 3`; taken as hypotheses), the third cap edge, Theorem 17.12's
+Not formalized: the geometric half of `(H-cap)` (that `K_1`'s rim is `(1, y, R, w)` with `R ⊂ {3, 4,
+5}` and `3` in the middle when `|R| = 3`; taken as hypotheses), the third cap edge, the
 neighbourhoods `N_I` beyond the cap edges.
 -/
 
@@ -80,9 +80,9 @@ theorem oblX6_two : oblX6 x 2 = 0 := by
 
 end Type24
 
-/-! ### Lemma Q and Remark Q′: the planar quad (17.4, 17.19) -/
+/-! ### Lemma Q and Remark Q′: the planar quad -/
 
-/-! ### Lemma 17.15: Proposition 8.8 for two faces without a common vertex -/
+/-! ### Proposition 8.8 for two faces without a common vertex -/
 
 end Minimality
 

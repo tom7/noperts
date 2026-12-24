@@ -3,9 +3,9 @@ module
 public import MathlibSubset
 
 /-!
-# Type 29: the theta tails (Astra A203 section 1), scalar interface
+# Type 29: the theta tails, scalar interface
 
-A203 section 1a "reduced inputs", transcribed literally.  Free scalars: k, θ, z (the window coordinates of A204),
+The reduced inputs.  Free scalars: k, θ, z (the window coordinates),
 h, T, v, y, ζ, r (metric ratios).  The tails: θ ≤ 2/5 and 13/20 ≤ θ (with 1/10 ≤ z) contradict `TailInputs`.
 -/
 
@@ -31,7 +31,7 @@ def H (k θ z h : ℝ) : ℝ := h + l k θ z
 def G (k θ z h : ℝ) : ℝ := m k θ * S k θ z - (1 - d k θ) * H k θ z h
 def K (k θ z h y : ℝ) : ℝ := S k θ z + H k θ z h * (1 / y - 1)
 
-/-- A203 section 1a: the domain and the reduced comparisons (1)-(5), with `p = T v`, `η = ζ - 1`. -/
+/-- The reduced inputs: the domain and the reduced comparisons (1)-(5), with `p = T v`, `η = ζ - 1`. -/
 structure TailInputs (k θ z h T v y ζ r : ℝ) : Prop where
   hh : 0 < h
   hhk : h < k

@@ -4,9 +4,9 @@ public import Minimality.QuadRect09
 
 @[expose] public section
 
-/-! Scratch (sp02): `QuadTripleRect` at the quadrilaterals `0235`, `1246` (vertex `2`) of type 02 is Rupert:
-Theorem 09.Q (PROOFS §39.5) uses only `Q1 ∩ Q2 = {v}`, `Q1 ∪ Q2 = V`, four points each and no three
-collinear, so `prismShape_of_quadTripleRect` and `isRupert_prismShape` apply verbatim. -/
+/-! `QuadTripleRect` at the quadrilaterals `0235`, `1246` (vertex `2`) of type 02 is Rupert:
+the proof for type 09 (`QuadRect09.lean`) uses only `Q1 ∩ Q2 = {v}`, `Q1 ∪ Q2 = V`, four points each and no
+three collinear, so `prismShape_of_quadTripleRect` and `isRupert_prismShape` apply verbatim. -/
 
 namespace Minimality
 

@@ -1043,10 +1043,10 @@ theorem TieHER.map {Q1 Q2 : Finset ℝ³} {v w p q : ℝ³} {h h' : ℝ³ → �
 `EdgeTie`, with `TieHER` at the far ends (a tie of the far ends suffices), **and segments
 parallel to the edge allowed between two middles of one face, or between two hidden vertices**
 (`MidPair`: a middle is not a far end of its face; a hidden vertex lies off both faces; the
-edge itself is not counted).  By FEWER-FACES-PROOFS.md Proposition 23.19 (2), (3) such a pair
+edge itself is not counted).  Such a pair
 changes no corner and no chain extreme, so the robust Lemma T at the tie still holds.  A
 segment parallel to the edge with an endpoint at a far end, or joining a face vertex to a
-hidden one, is still excluded.  Codimension 2 for any two faces.  The earlier version, with no other
+hidden one, is still excluded.  Codimension 2 for any two faces.  The version with no other
 parallel segment at all, is `EdgeTieRN`. -/
 def EdgeTieR (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) : Prop :=
   ∀ f1 f2 : ℝ³ →ᵃ[ℝ] ℝ, (∀ p ∈ Q1, f1 p = 0) → (∀ p ∈ V, p ∉ Q1 → f1 p < 0) →
@@ -1616,7 +1616,7 @@ private theorem isRupert_facets_edge_tieR (V Q1 Q2 : Finset ℝ³) (v w : ℝ³)
     exact h y hy (fun h => hy1 ((memg Q1 y).mpr h)) (fun h => hy2 ((memg Q2 y).mpr h))
 
 set_option maxHeartbeats 4000000 in
-/-- **Lemma T over an edge at the tie, facet form** (`FEWER-FACES-PROOFS.md` §7): two
+/-- **Lemma T over an edge at the tie, facet form**: two
 facets `Q1`, `Q2` of `V` (no three points collinear) sharing exactly the edge
 `v w`, general position along it (`EdgeFar`), and every point off both
 facets inside the shadow triangle of the edge and some `xa ∈ Q1 \ Q2`,
@@ -1645,7 +1645,7 @@ theorem isRupert_of_facets_edge_tieR (V : Finset ℝ³) (hgen : NoThreeCollinear
 
 /-- **Lemma T at the tie over an edge with a triangle face, middle and hidden parallels
 allowed**: `EdgePar` gives `EdgeTieR` (the triangle settles any tie of the far ends: `TieHE`;
-the parallel clause is the same, FEWER-FACES-PROOFS.md Proposition 23.19 (2), (3)). -/
+the parallel clause is the same). -/
 private theorem edgeTieR_of_tri {V Q1 Q2 : Finset ℝ³} {v w : ℝ³} (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V)
     (hv1 : v ∈ Q1) (hw1 : w ∈ Q1) (hv2 : v ∈ Q2) (hw2 : w ∈ Q2) (hvw : v ≠ w)
     (h12 : ∃ x ∈ Q1, x ∉ Q2) (h21 : ∃ x ∈ Q2, x ∉ Q1) (hcard : Q1.card = 3 ∨ Q2.card = 3)
@@ -1658,7 +1658,7 @@ private theorem edgeTieR_of_tri {V Q1 Q2 : Finset ℝ³} {v w : ℝ³} (h1V : Q1
 /-- **Lemma T over an edge with a triangle face, facet form**: as `isRupert_of_facets_edge_tieR`,
 with `EdgeTieR` replaced by `EdgePar` (no far-depth condition) when `Q1` or `Q2` is a triangle.
 Segments parallel to the edge are allowed between two middles of one face or two hidden
-vertices (`MidPair`; FEWER-FACES-PROOFS.md Proposition 23.19 (2), (3)).  The earlier version, with
+vertices (`MidPair`).  The stronger hypothesis, with
 no other parallel segment at all, is `isRupert_of_facets_edge_triN`. -/
 theorem isRupert_of_facets_edge_tri (V : Finset ℝ³) (hgen : NoThreeCollinear V)
     (Q1 Q2 : Finset ℝ³) (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (h1f : IsFacet V Q1) (h2f : IsFacet V Q2)
