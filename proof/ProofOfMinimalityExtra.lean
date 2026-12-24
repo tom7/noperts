@@ -39,6 +39,7 @@ public import MinimalityExtra.SeptLimit
 public import MinimalityExtra.PictureSymmetric
 public import MinimalityExtra.LimitRows
 public import MinimalityExtra.LocallyRupert
+public import MinimalityExtra.LocallyRupertSeven
 public import MinimalityExtra.SymmetryLimit
 public import MinimalityExtra.RobustCriterion
 public import MinimalityExtra.SeptopertsNeedSymmetry
@@ -331,6 +332,11 @@ info: 'MinimalityExtra.atMostSixVerticesLocallyRupert' depends on axioms: [prope
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.atMostSixVerticesLocallyRupert
+/--
+info: 'MinimalityExtra.nonSimplicialSevenVerticesLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.nonSimplicialSevenVerticesLocallyRupert
 /--
 info: 'MinimalityExtra.symmetricIsLimitOfRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/
