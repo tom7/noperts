@@ -2803,6 +2803,62 @@ def HingeIsLocallyRupert : Prop :=
       cross a (v - p) = 0 ∨ ⟪m, cross a (v - p)⟫ < 0) →
     IsLocallyRupert V
 
+/-- **A turn about an axis parallel to the screen.** Look at a solid along `u`. The direction `n` is a direction on the
+screen, and we call it up. Turn the solid a little about the line through `o` with the direction `n`. Then no vertex moves up or
+down on the screen, and a vertex moves sideways if its depth is not the depth of `o`. Suppose that every vertex on the
+outline moves strictly into the shadow, except
+
+- the vertex `o`, if `o` is a vertex. It does not move;
+- the lowest and the highest vertices, for the horizontal support lines. They move along these lines.
+
+For the second kind, there are two lists: `A` for the bottom and `B` for the top. Every lowest vertex is in `A`, or some point
+of the solid is straight in front of it (seen from the side of `u`). Every highest vertex is in `B`, or some point of the solid is straight behind it.
+Suppose that no point of the hull of `A` is straight below or above a point of the hull of `B`. Then the solid is locally Rupert.
+
+Why: Tilt the view a little, such that we see the solid from slightly above. Then a lowest vertex with a point in front of it is not
+on the outline any more, and neither is a highest vertex with a point behind it. The hulls of `A` and `B` can be
+separated by a plane that contains the direction `n`. So there is a second small motion (a tilt of the solid and a turn on the screen) that
+moves `A` up and `B` down. Together with a shift, it also moves `o` into the shadow. Add it to the turn with a small factor.
+
+The other sense of the turn is the case `-n`. If `n` is not orthogonal to `u`, then the second kind of exception does not
+occur, and the statement is still true. One can take all lowest vertices for `A` and all highest
+vertices for `B`; then nothing has to be hidden. -/
+def ScreenAxisIsLocallyRupert : Prop :=
+  ∀ (V A B : Finset ℝ³) (u n o : ℝ³), u ≠ 0 → (∃ v ∈ V, ∃ w ∈ V, ⟪n, v⟫ ≠ ⟪n, w⟫) →
+    (∀ m : ℝ³, ⟪m, u⟫ = 0 → (∀ c : ℝ, m ≠ c • n) → ∀ v ∈ V, (∀ w ∈ V, ⟪m, w⟫ ≤ ⟪m, v⟫) →
+      v = o ∨ ⟪m, cross n (v - o)⟫ < 0) →
+    (∀ v ∈ V, (∀ w ∈ V, ⟪n, v⟫ ≤ ⟪n, w⟫) →
+      v ∈ A ∨ (v ≠ o ∧ ∃ t : ℝ, 0 < t ∧ v + t • u ∈ convexHull ℝ (V : Set ℝ³))) →
+    (∀ v ∈ V, (∀ w ∈ V, ⟪n, w⟫ ≤ ⟪n, v⟫) →
+      v ∈ B ∨ (v ≠ o ∧ ∃ t : ℝ, 0 < t ∧ v - t • u ∈ convexHull ℝ (V : Set ℝ³))) →
+    (∀ x ∈ convexHull ℝ (A : Set ℝ³), ∀ y ∈ convexHull ℝ (B : Set ℝ³), ∀ t : ℝ, x + t • n ≠ y) →
+    IsLocallyRupert V
+
+/-- **The axis of a face.** Let `T` be the only vertex farthest from the plane of a face, and let `n` be the normal of the
+face on the side of `T`. Look along a direction `u` parallel to the face, so that the face is seen from the side. Turn the solid
+about the line through `T` with the direction `n`. Suppose that every vertex on the outline except `T` moves strictly into the shadow; for the
+vertices of the face, only the support lines that are not in the plane of the face count. In other words: On one of the two
+chains of the outline from the face to `T`, all vertices are deeper than `T`, and on the other chain, all are less deep.
+The sign of `σ` is the sense of the turn, so it says which chain is the deeper one.
+
+Let `C` be a set of vertices of the face, such that every other vertex of the face has a point of the solid straight in front of it.
+If the foot of the perpendicular from `T` to the plane of the face is not in the hull of `C`, then the solid is locally Rupert.
+
+If `pq` is an edge of the face and the other vertices of the face are behind it, then we can take `C = {p, q}`, and
+the only exception is that the foot is on the segment `pq`. If the foot is not in the face, then we can take all
+vertices of the face, and nothing has to be hidden.
+
+Why: This is the case of `ScreenAxisIsLocallyRupert` with one highest vertex. The axis is usually not a line through two
+vertices, so this is not a hinge as in `HingeIsLocallyRupert`. -/
+def FaceAxisIsLocallyRupert : Prop :=
+  ∀ (V C : Finset ℝ³) (u n T : ℝ³) (σ : ℝ), u ≠ 0 → T ∈ V → (∀ v ∈ V, v ≠ T → ⟪n, v⟫ < ⟪n, T⟫) →
+    (∀ m : ℝ³, ⟪m, u⟫ = 0 → (∀ c : ℝ, m ≠ c • n) → ∀ v ∈ V, (∀ w ∈ V, ⟪m, w⟫ ≤ ⟪m, v⟫) →
+      v = T ∨ σ * ⟪m, cross n (v - T)⟫ < 0) →
+    (∀ v ∈ V, (∀ w ∈ V, ⟪n, v⟫ ≤ ⟪n, w⟫) →
+      v ∈ C ∨ ∃ t : ℝ, 0 < t ∧ v + t • u ∈ convexHull ℝ (V : Set ℝ³)) →
+    (∀ t : ℝ, T + t • n ∉ convexHull ℝ (C : Set ℝ³)) →
+    IsLocallyRupert V
+
 /-- **A quadrilateral shadow along an edge.** Look at a solid along the direction from its vertex `p` to its
 vertex `q`. Suppose that
 

@@ -57,6 +57,7 @@ public import MinimalityExtra.RobustMargin
 public import MinimalityExtra.PlaneView
 public import MinimalityExtra.EdgeQuadShadow
 public import MinimalityExtra.Hinge
+public import MinimalityExtra.ScreenAxis
 public import MinimalityExtra.QuadrilateralShadow
 public import MinimalityExtra.OnlyGlobal
 public import MinimalityExtra.OnlyLocal
@@ -417,6 +418,16 @@ info: 'MinimalityExtra.hingeIsLocallyRupert' depends on axioms: [propext, Classi
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.hingeIsLocallyRupert
+/--
+info: 'MinimalityExtra.screenAxisIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.screenAxisIsLocallyRupert
+/--
+info: 'MinimalityExtra.faceAxisIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.faceAxisIsLocallyRupert
 
 /--
 info: 'MinimalityExtra.quadrilateralEdgeShadowIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
