@@ -13,7 +13,7 @@ Septopert Classic has slightly obtuse angles at its apex, and its small triangle
 Septopert (`NopertsNearSeptopert`), there is no condition on the angles or on the triangles.
 
 The two hypotheses `hfit` and `hrig` are statements about the single solid Septopert Classic. `hrig` is proved in `SeptopertClassicRigid.lean`;
-`hfit` follows from three facts in `ClassicFits.lean`; one of them, about poses close to the trivial one, is not proved yet.
+`hfit` follows from two tables that are checked by compiled programs (`ClassicFits.lean`).
 -/
 
 @[expose] public section
@@ -108,6 +108,20 @@ namespace MinimalityExtra
 
 open ThreefoldNear Robust
 
+/-- **The Noperts near Septopert Classic.** Move the seven vertices of Septopert Classic, all at once and in any directions, by less than some
+`ε > 0`. Then the new solid is not Rupert exactly if it still has the symmetry of a triangular pyramid, in the sense of `SeptopertIsLocallyUnique`.
+The Septopert lies on the boundary of two more conditions (`NopertsNearSeptopert`). At Septopert Classic both hold with room to spare: its angles
+at the apex are a little larger than right angles, and the sides of its small triangle are a little longer than half the sides of the large one. So
+nothing more is needed here, and the Noperts near Septopert Classic form a family with three parameters, up to similarity. No value of `ε` is given.
+(A solid close enough to Septopert Classic is not flat, so "not Rupert" means that it is a Nopert.) -/
+def NopertsNearSeptopertClassic : Prop :=
+  ∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin 7 → ℝ³,
+    (∀ i, ‖w i - (![!₂[-940638, 327651, 327651], !₂[327651, -940638, 327651],
+      !₂[327651, 327651, -940638], !₂[703968, 47788, 47788], !₂[47788, 703968, 47788],
+      !₂[47788, 47788, 703968], !₂[-514207, -514207, -514207]] : Fin 7 → ℝ³) i‖ < ε) →
+    (¬ IsRupert (Finset.univ.image w) ↔
+      ∃ g : ℝ³ ≃ᵃⁱ[ℝ] ℝ³, ∀ (π : Equiv.Perm (Fin 3)) (i : Fin 7), ∃ j, ∀ k, g (w i) (π k) = g (w j) k)
+
 /-- **The Noperts near Septopert Classic**, from two facts about Septopert Classic alone: its shadows fit into its closed shadows only in the trivial
 ways, and it is rigid to first order at all views except the normals of its three mirrors. Then a solid close to Septopert Classic is a Nopert exactly
 if it has the symmetry of a triangular pyramid. -/
@@ -115,9 +129,7 @@ theorem nopertsNearSeptopertClassic_of
     (hfit : ∀ Ri ∈ SO3, ∀ Ro ∈ SO3, ∀ o : ℝ², (∀ i, o + sh Ri (classic i) ∈ convexHull ℝ (Set.range fun j => sh Ro (classic j))) →
       ∃ π : Equiv.Perm (Fin 3), ∀ i, sh Ri (classic (up i) - classic 6) = sh Ro (classic (up (π i)) - classic 6))
     (hrig : ∀ u, u ≠ 0 → (¬ ∃ i j, i ≠ j ∧ ∃ c : ℝ, u = c • (classic (up i) - classic (up j))) → RigidAt classic u) :
-    ∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin 7 → ℝ³, (∀ i, ‖w i - classic i‖ < ε) →
-      (¬ IsRupert (Finset.univ.image w) ↔
-        ∃ g : ℝ³ ≃ᵃⁱ[ℝ] ℝ³, ∀ (π : Equiv.Perm (Fin 3)) (i : Fin 7), ∃ j, ∀ k, g (w i) (π k) = g (w j) k) := by
+    NopertsNearSeptopertClassic := by
   obtain ⟨δ, hδ, U⟩ := septopertClassicIsLocallyUnique
   obtain ⟨ε, hε, N⟩ := Base.exists_radius_of_eventually
     (base_classic.eventually_not_isRupert (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) hfit hrig)

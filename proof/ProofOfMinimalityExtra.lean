@@ -1366,10 +1366,11 @@ info: 'MinimalityExtra.levelSideWithHigherNeighborIsLocallyRupert' depends on ax
 #guard_msgs in #print axioms ThreefoldNear.Base.eventually_not_isRupert
 /-- info: 'ClassicRigid.hrig_classic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms ClassicRigid.hrig_classic
--- Two of the three hypotheses are checked by programs (`checkSeptopertClassicFar`, `checkSeptopertClassicCapFit`). The third one,
--- `ClassicNear.NearHolds`, is not proved yet.
+-- Both hypotheses are checked by programs (`checkSeptopertClassicFar`, `checkSeptopertClassicCapFit`).
 /-- info: 'MinimalityExtra.nopertsNearSeptopertClassic_of_tables' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.nopertsNearSeptopertClassic_of_tables
+/-- info: 'MinimalityExtra.ClassicNear.near_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ClassicNear.near_holds
 
 -- Centrally symmetric noperts with an odd move are not isolated; the rhombicosidodecahedron; the Septopert.
 /-- info: 'MinimalityExtra.nopertWithOddMoveIsNotIsolated' depends on axioms: [propext, Classical.choice, Quot.sound] -/

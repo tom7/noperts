@@ -1,24 +1,25 @@
 module
 
 public import MinimalityExtra.SeptopertClassicRigid
-public import MinimalityExtra.NearCover
+public import MinimalityExtra.ClassicNear
 public import SeptopertClassic.FarTree
 public import SeptopertClassic.CapFit
 public import Pipeline.SymmetryDistance
 import MinimalityExtra.PassageSymmetry
 
 /-!
-# Septopert Classic fits into itself only in the trivial poses, given three facts
+# Septopert Classic fits into itself only in the trivial poses, given two checked tables
 
 `fits_trivial`: if a shadow of Septopert Classic lies in a shadow of Septopert Classic, even with contact, then the two poses differ by a symmetry: the
-shadows of the three edges at the apex are the same, up to a permutation. The three hypotheses are:
+shadows of the three edges at the apex are the same, up to a permutation. The two hypotheses are:
 
 * `FarTablesValid` (checked by the program `checkSeptopertClassicFar`): every fit is equivalent to one with `|w| ≤ 1 / 700`, or to one with the view in the
   cap at the mirror normal and with `|w| ≤ 1 / 91`, where `w` is the Cayley vector of the relative rotation;
-* `NearHolds`: outside this cap no `w` with `0 < |w| ≤ 1 / 700` gives a fit;
 * `CapFitHolds` (checked by the program `checkSeptopertClassicCapFit`): in this cap no `w` with `0 < |w| ≤ 1 / 91` gives a fit.
 
-For the Septopert and the SeptopertM18 there is a fourth fact, about an arc of dangerous views. Septopert Classic has no such arc.
+The rest is proved in full: outside this cap no `w` with `0 < |w| ≤ 1 / 700` gives a fit (`near_holds`).
+
+For the Septopert and the SeptopertM18 there is a third table, about an arc of dangerous views. Septopert Classic has no such arc.
 -/
 
 @[expose] public section
@@ -30,12 +31,6 @@ open Robust (sh sh_eq)
 
 /-- The vertices, as a set. -/
 abbrev V7 : Set ℝ³ := Set.range fun i : Fin 7 => toR3 (vertexQ i)
-
-/-- **The near part**: a fit whose view lies in the chamber and whose relative rotation has a Cayley vector `w` with `|w| ≤ 1 / 700` has `w = 0`, or its view
-lies in the cap at the mirror normal. -/
-def NearHolds : Prop :=
-  ∀ q : MatrixPose, FitsWithin 0 q solid → InC3vViewDomain q.view → ∀ w : Fin 3 → ℝ, q.relativeRotation = cayleyMatrix (w 0) (w 1) (w 2) →
-    w 0 ^ 2 + w 1 ^ 2 + w 2 ^ 2 ≤ (1 / 700) ^ 2 → w = 0 ∨ InCapView q.view
 
 theorem view_ne_zero (q : MatrixPose) : ¬ (q.view 0 = 0 ∧ q.view 1 = 0 ∧ q.view 2 = 0) := by
   rintro ⟨h0, h1, h2⟩
@@ -64,14 +59,14 @@ theorem eq_zero_of_cap (hC : CapFitHolds) {q : MatrixPose} (hq : FitsWithin 0 q 
     nlinarith [sq_nonneg (w 0), sq_nonneg (w 1), sq_nonneg (w 2), sq_nonneg (w 0 + w 2), sq_nonneg (w 0 - w 2)]
 
 /-- **Every fit of the solid is a trivial pose**, up to a symmetry of the solid. -/
-theorem nearTrivial_zero (hF : FarTablesValid) (hN : NearHolds) (hC : CapFitHolds) {p : MatrixPose} (hfit : FitsWithin 0 p solid) :
+theorem nearTrivial_zero (hF : FarTablesValid) (hC : CapFitHolds) {p : MatrixPose} (hfit : FitsWithin 0 p solid) :
     NearTrivial V7 0 p.innerRot.val p.outerRot.val := by
   obtain ⟨q, w, hq, hdom, hcell, hR, hw, hback⟩ := exists_reduced_fit hF 0 p hfit
   refine hback ?_
   have h0 : w = 0 := by
     rcases hw with ⟨⟨h1, h2⟩, hw⟩ | hw
     · exact eq_zero_of_cap hC hq (inCapView_of_le hdom h1 h2) hcell hR hw
-    · rcases hN q hq hdom w hR hw with h | h
+    · rcases near_holds q hq hdom w hR hw with h | h
       · exact h
       · exact eq_zero_of_cap hC hq h hcell hR (hw.trans (by norm_num))
   have hO : q.outerRot.val * q.outerRot.valᵀ = 1 := (mem_orthogonalGroup_iff (Fin 3) ℝ).mp q.outerRot.property.1
@@ -160,8 +155,8 @@ theorem symmetry_vertices {g : Matrix (Fin 3) (Fin 3) ℝ} (hg : IsLinearSymmetr
   have hfi : Function.Injective f := fun i j hij => he (hinj (by simp only [hf, hij]))
   exact ⟨Equiv.ofBijective f (Finite.injective_iff_bijective.mp hfi), fun i => by rw [map_sub, hf, h6]; rfl⟩
 
-/-- **Septopert Classic fits into itself only in the trivial poses** (`hfit` of `nopertsNearSeptopertClassic_of`), given the three facts. -/
-theorem fits_trivial (hF : FarTablesValid) (hN : NearHolds) (hC : CapFitHolds) :
+/-- **Septopert Classic fits into itself only in the trivial poses** (`hfit` of `nopertsNearSeptopertClassic_of`), given the two tables. -/
+theorem fits_trivial (hF : FarTablesValid) (hC : CapFitHolds) :
     ∀ Ri ∈ specialOrthogonalGroup (Fin 3) ℝ, ∀ Ro ∈ specialOrthogonalGroup (Fin 3) ℝ, ∀ o : ℝ²,
       (∀ i, o + sh Ri (classic i) ∈ convexHull ℝ (Set.range fun j => sh Ro (classic j))) →
       ∃ π : Equiv.Perm (Fin 3), ∀ i, sh Ri (classic (up i) - classic 6) = sh Ro (classic (up (π i)) - classic 6) := by
@@ -180,7 +175,7 @@ theorem fits_trivial (hF : FarTablesValid) (hN : NearHolds) (hC : CapFitHolds) :
       rfl
     · change _ + sh Ri _ = (1 / 1048576 : ℝ) • (o + sh Ri (classic i))
       rw [e, _root_.ArcCap.sh_smul_right, smul_add]
-  obtain ⟨g, hg, hn⟩ := nearTrivial_zero hF hN hC (fitsWithin_of_shadowFits hRi hRo hS)
+  obtain ⟨g, hg, hn⟩ := nearTrivial_zero hF hC (fitsWithin_of_shadowFits hRi hRo hS)
   have hE : Ri = screenSign g.det * Ro * g := by
     rw [← sub_eq_zero]
     refine Matrix.ext_of_mulVec_single fun j => ?_

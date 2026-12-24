@@ -75,9 +75,7 @@ open ThreefoldNear Robust
 theorem nopertsNearSeptopertClassic_of_fits
     (hfit : ∀ Ri ∈ SO3, ∀ Ro ∈ SO3, ∀ o : ℝ², (∀ i, o + sh Ri (classic i) ∈ convexHull ℝ (Set.range fun j => sh Ro (classic j))) →
       ∃ π : Equiv.Perm (Fin 3), ∀ i, sh Ri (classic (up i) - classic 6) = sh Ro (classic (up (π i)) - classic 6)) :
-    ∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin 7 → ℝ³, (∀ i, ‖w i - classic i‖ < ε) →
-      (¬ IsRupert (Finset.univ.image w) ↔
-        ∃ g : ℝ³ ≃ᵃⁱ[ℝ] ℝ³, ∀ (π : Equiv.Perm (Fin 3)) (i : Fin 7), ∃ j, ∀ k, g (w i) (π k) = g (w j) k) :=
+    NopertsNearSeptopertClassic :=
   nopertsNearSeptopertClassic_of hfit ClassicRigid.hrig_classic
 
 end MinimalityExtra
