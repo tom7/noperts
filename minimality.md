@@ -5,6 +5,9 @@ Every convex polyhedron with 6 or fewer vertices is Rupert, and the
 achieve a tight bound: 7 is the smallest number of vertices for any
 Nopert.
 
+We also know something about the shape of a Nopert with 7 vertices: It
+is simplicial, meaning that all of its faces are triangles.
+
 The minimality theorem is a **Lean proof**: every step is checked by
 Lean's kernel and it depends only on the standard axioms (`propext`,
 `Classical.choice`, `Quot.sound`).
@@ -42,78 +45,52 @@ through a copy of itself):
 - a nopert with exactly 7 points has no face containing 5 or more of them,
   so its faces are triangles and quadrilaterals
   (`facet_card_le_four_of_isNopert`, from `isRupert_of_card_seven_of_facet`).
-- a nopert with exactly 7 points in general position (no two segments
-  between its points parallel or orthogonal) has at most three
-  quadrilateral faces (`not_four_quad_facets_of_isNopert`): four
-  quadrilateral faces force one face structure, which is Rupert by a
-  slightly tilted view along the edge where two of the quadrilaterals meet.
-- a nopert with exactly 7 points in general position has no two
-  quadrilateral faces that meet in a single point
-  (`not_two_quad_facets_vertex_of_isNopert`): Viewed along the line where
-  the planes of the two faces cross, the shadow is a triangle, and a
-  slightly tilted view has a silhouette with one deepest and one
-  shallowest point, which gives a passage. (This also needs general
-  position at that line: no segment parallel to it, and the two far
-  corners of the triangle at different depths.)
-- more generally, in a nopert in general position, two faces of any size
-  that meet in a single point never leave all the other points strictly
-  inside the triangle shadow of that view
-  (`not_facets_vertex_triShadow_of_isNopert`): The triangle has a corner at
-  the shared point and one at the far end of each face, and the same tilted
-  view gives a passage. The same holds for two faces that share an edge,
-  viewed along that edge (`not_facets_edge_triShadow_of_isNopert`). Here
-  general position at the line only asks that no segment be parallel to it
-  and that the far corners of the triangle lie at different depths; other
-  points may share depths.
-- a nopert in general position is not a capped triangular frustum (three
-  quadrilateral sides, a triangular base, a three-sided cap; type 10 of the
-  notes) (`not_type10_of_isNopert`): One of two such views always works, and
-  a single number built from the face planes says which. The same
-  argument excludes type 19 (two quadrilaterals sharing an edge, six
-  triangles; `not_type19_of_isNopert`) and type 13 (another such
-  arrangement; `not_type13_of_isNopert`) and type 17
-  (`not_type17_of_isNopert`), and type 27 (one quadrilateral, eight
-  triangles; three views; `not_type27_of_isNopert`) and type 23
-  (`not_type23_of_isNopert`), type 25 (`not_type25_of_isNopert`) and
-  type 26 (`not_type26_of_isNopert`), and type 12 (two quadrilaterals
-  sharing an edge, a cone from one vertex over them;
-  `not_type12_of_isNopert`), type 22 (`not_type22_of_isNopert`) and
-  type 28 (`not_type28_of_isNopert`), and type 05 (three quadrilaterals;
-  `not_type05_of_isNopert`). So every face structure on seven points that
-  the notes prove Rupert (27 of the 29 non-simplicial ones, with types 08, 16 and 21) is now excluded
-  in Lean, in general position. Except in
-  `not_four_quad_facets_of_isNopert` (type 02 also follows from the
-  two-quadrilateral theorem), general position means only: at each view
-  used, no segment parallel to the view line and the two far corners of the
-  triangle at different depths (other segments may be parallel or
-  orthogonal, other depths may tie; no three of the seven points are
-  collinear anyway, since the middle one would lie in the hull of the other
-  six, `noThreeCollinear_of_not_isRupert`). At most views that have a
-  triangle face even the far corners may tie, unless they also tie with
-  the shared corner (`TriGenTri`; Lemma T at the tie,
-  `Minimality/TriTie.lean`). At a view along an edge with a triangle face
-  through it, no far-depth condition is needed at all (`EdgePar`). In fact
-  any tie of the far corners is harmless unless something else coincides
-  too: if the shared corner is not at the same depth (over an edge this is
-  automatic), a slightly tilted view is first-order free, though not
-  unimodal ("Lemma T at the tie, robust form", `TriGenTieR`, `EdgeTieR`;
-  `Minimality/TieForces.lean`, `TieRobust.lean`, `TieFrame.lean`, and
-  `TieRight.lean` when the shadow triangle has a right angle at a far
-  corner). So for
-  all 24 types the hypotheses fail only on coincidences of codimension 2:
-  two independent equalities at once. The proofs also cover the special position
-  where the deciding number is
-  zero: Then either another view still works, or one point lies on the far
-  side of the triangle shadow, and a view tilted to match that side still
-  gives a passage (`isRupert_of_facets_vertex_chord`).
 
-Status of the full question (2026-12-18): Is every 7-vertex Nopert simplicial
-(all faces triangles)?  The skeleton `anySevenVertexNopertIsSimplicial` in
-`proof/Minimality.lean` splits it into the 29 non-simplicial face structures.
-Twenty-eight of them are now closed in Lean in every position, special
-positions included; the last was type 24 (`not_type24_closed`, closed on
-2026-12-18).  One `sorry` remains: type 29, near an obtuse
-corner of its octahedron (`type29_remaining_false`).
+## Seven-vertex Noperts are simplicial
+
+The statement, in [`proof/MainTheorem.lean`](proof/MainTheorem.lean):
+
+```lean
+def AnySevenVertexNopertIsSimplicial : Prop :=
+   ∀ vs : Finset ℝ³,
+     vs.card ≤ 7 →
+     (interior (convexHull ℝ (vs : Set ℝ³))).Nonempty →
+     ¬ IsRupert vs →
+     ∀ face : Set ℝ³,
+       IsExtreme ℝ (convexHull ℝ (vs : Set ℝ³)) face ∧ (affineSpan ℝ face).finDim = 2 ∧ Convex ℝ face →
+       (face.extremePoints ℝ).ncard = 3
+```
+
+It is proved by `anySevenVertexNopertIsSimplicial` in
+[`proof/Minimality.lean`](proof/Minimality.lean). This is also a Lean
+proof, with the same three axioms.
+
+The proof supposes that there is a face that is not a triangle. A
+classification, checked in Lean's kernel, shows that the points can then
+be labeled as one of 29 non-simplicial face structures ("types"). Each
+type is shown to be Rupert, in every position, special positions
+included:
+
+- Types 01, 03, 04, 06, 11 and 15 have a face with 5 or more vertices
+  (see above).
+- Types 05, 10, 12, 13, 17, 19, 22, 23 and 25–28 have direct passages:
+  Some view has a triangle for its shadow, and a slightly tilted view
+  gives a passage. The special positions where this fails are ruled out
+  using the faces of the type.
+- Types 07 and 14 (two quadrilaterals sharing a vertex) are similar, with
+  one remaining rectangle position ruled out using the faces.
+- Types 08, 09, 16, 20, 21 and 29, and type 24 away from the obtuse
+  corner of its parameter space, use SAT: The signs of certain
+  determinants at a view are boolean variables, and an unsatisfiable core
+  shows that some view gives a passage. The unsatisfiability proofs (LRAT)
+  are checked in the kernel. Types 08 and 16 also need separate arguments
+  for some solids that the core leaves out (for type 08, the right prisms
+  over a quadrilateral).
+- The obtuse corners of types 24 and 29, and types 02 and 18, have proofs
+  by hand.
+
+See [`proof/Minimality/README.md`](proof/Minimality/README.md) for the
+map from types to Lean files.
 
 ## How it is proved
 
@@ -177,4 +154,5 @@ A bit more detail:
    planar silhouette (2) exists with the face as the plane.
 
 No classification of polyhedra by face structure is assumed; everything is
-derived from the coordinates.
+derived from the coordinates. (This includes the 29 types above: The
+classification is itself proved in Lean.)

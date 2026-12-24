@@ -24,8 +24,8 @@ page with its statement, trust model and reproduction steps:
   exact cap certificate over ℚ(t));
 - [nopert231.md](nopert231.md): candidate #231, a 20-vertex nopert with
   fivefold symmetry (a Lean verification backed by certificate data);
-- [minimality.md](minimality.md): every nopert has at least 7 vertices (a
-  Lean proof).
+- [minimality.md](minimality.md): every nopert has at least 7 vertices,
+  and every 7-vertex nopert is simplicial (Lean proofs).
 
 ## Layout
 
@@ -169,7 +169,7 @@ page with its statement, trust model and reproduction steps:
 ## Requirements
 
 - Linux
-- elan (the toolchain is pinned in `proof/lean-toolchain`, v4.34.1, with Mathlib v4.34.1)
+- elan (the toolchain is pinned in `proof/lean-toolchain`, v4.36.0, with Mathlib v4.36.0)
 - for `search/`: clang, GMP, svn, python3 (python3 regenerates Lean data
   files in the model stages: the SeptopertM18's and Septopert Classic's view covers with
   `proof/scripts/emit_septopert_view_cover.py`, the other solids' data with
