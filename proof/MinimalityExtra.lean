@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.Convex.Independent
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Data.Fintype.Basic
@@ -1977,6 +1978,50 @@ def CentralRigidNopertIsRobust : Prop :=
       ∀ o, ShadowFits v Ri o Ro → Ri = Ro ∨ Ri = !![-1, 0, 0; 0, -1, 0; 0, 0, 1] * Ro) →
     ∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin n → ℝ³, (∀ i, ‖w i - v i‖ < ε) → ¬ IsRupert (Finset.univ.image w)
 
+/-- **Noperts that stay Noperts while they keep their rotations.** A solid with a rotation symmetry is a
+limit of Rupert solids (`SymmetricIsLimitOfRupert`), so it is not robust under all small moves. It can be
+robust under the moves that keep its rotations. Let `H` be a set of rotations (for example all rotation
+symmetries of `v`). Suppose that `v` is rigid to first order at every view, and that a shadow fits into a
+shadow, even with contact, only if the inner copy is the outer copy turned by some `h` in `H` first, or,
+for a centrally symmetric `v`, this followed by the half-turn about the viewing direction. Then every
+point family `w` close to `v` that is symmetric under `H` is a Nopert. The axes of `w` may be shifted: each
+`h` need only map the points of `w` to themselves after a translation. No central symmetry of `w` is
+required.
+
+`H` need not be finite or a group. If `v` itself is not symmetric under `H`, there is no such `w` close to
+`v`. With `H = {1}` this contains `RigidNopertIsRobust` and `CentralRigidNopertIsRobust`. Rigidity excludes
+mirror symmetries (`RigidHasNoMirror`). No solid has been proved to satisfy the hypotheses. -/
+def RigidNopertIsRobustInClass : Prop :=
+  ∀ (n : ℕ) (v : Fin n → ℝ³) (H : Set (Matrix (Fin 3) (Fin 3) ℝ)), 0 < n → RigidToFirstOrder v →
+    (∀ Ri ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ, ∀ Ro ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,
+      ∀ o, ShadowFits v Ri o Ro → ∃ h ∈ H, Ri = Ro * h ∨
+        (∃ c : ℝ³, ∀ i, ∃ j, v j = (2 : ℝ) • c - v i) ∧ Ri = !![-1, 0, 0; 0, -1, 0; 0, 0, 1] * Ro * h) →
+    ∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin n → ℝ³, (∀ i, ‖w i - v i‖ < ε) →
+      (∀ h ∈ H, ∃ b : ℝ³, Set.MapsTo (fun x => h.toEuclideanLin x + b) (Set.range w) (Set.range w)) →
+      ¬ IsRupert (Finset.univ.image w)
+
+/-- **A mirror symmetry excludes rigidity.** Look along the normal `m` of the mirror plane through `c`.
+Each corner of the shadow then lies under two mirror images (or one point of the plane), and a rotation
+about an axis in the mirror plane moves them in opposite directions. -/
+def RigidHasNoMirror : Prop :=
+  ∀ (n : ℕ) (v : Fin n → ℝ³) (c m : ℝ³), 0 < n → ‖m‖ = 1 →
+    (∀ i, ∃ j, v j = v i - (2 * ⟪m, v i - c⟫) • m) → ¬ RigidToFirstOrder v
+
+/-- **Such a Nopert is not isolated.** Suppose that the solid `v` satisfies the hypotheses of
+`RigidNopertIsRobustInClass` for a set `H` of rotation symmetries of `v` with a common axis direction `e`.
+Then there are Noperts arbitrarily close to `v` that are not similar to `v`: stretch `v` along `e`. -/
+def RigidNopertWithAxisIsNotIsolated : Prop :=
+  ∀ (n : ℕ) (v : Fin n → ℝ³) (H : Set (Matrix (Fin 3) (Fin 3) ℝ)) (e : ℝ³), e ≠ 0 →
+    (interior (convexHull ℝ (Set.range v))).Nonempty →
+    (∀ h ∈ H, h ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ ∧ h.toEuclideanLin e = e ∧
+      ∃ b : ℝ³, Set.MapsTo (fun x => h.toEuclideanLin x + b) (Set.range v) (Set.range v)) →
+    RigidToFirstOrder v →
+    (∀ Ri ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ, ∀ Ro ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,
+      ∀ o, ShadowFits v Ri o Ro → ∃ h ∈ H, Ri = Ro * h ∨
+        (∃ c : ℝ³, ∀ i, ∃ j, v j = (2 : ℝ) • c - v i) ∧ Ri = !![-1, 0, 0; 0, -1, 0; 0, 0, 1] * Ro * h) →
+    ∀ ε : ℝ, 0 < ε → ∃ w : Fin n → ℝ³, (∀ i, ‖w i - v i‖ < ε) ∧ ¬ IsRupert (Finset.univ.image w) ∧
+      ¬ ∃ (r : ℝ) (f : ℝ³ →ᵃⁱ[ℝ] ℝ³), Set.range w = (fun x => r • f x) '' Set.range v
+
 /-- **The Septopert is a limit of Rupert shapes.** The points are the vertices of the Septopert with
 integer coordinates. The symmetry is the cyclic permutation of the coordinates. -/
 def SeptopertIsLimitOfRupert : Prop :=
@@ -2132,6 +2177,19 @@ def TetrahedronChainsExist : Prop :=
   ∀ n : ℕ, 4 ≤ n → ∃ x : ℕ → ℝ³, IsTetrahedronChain n x fun k => {0, 1, k + 2, k + 3}
 
 end TetrahedronChain
+
+/-- **A mirror with three vertices in it.** Three vertices of a solid with 7 vertices lie in the plane
+`⟪n, ·⟫ = h`, and the reflection in this plane swaps the other four in two pairs. If one of the pairs
+is joined by a segment through the interior of the solid, then the solid is locally Rupert. This
+applies to every mirror of a tetrahedron with three capped faces, and to the mirrors of a pentagonal
+bipyramid through its two apexes. In an octahedron with a capped face both pairs are edges, and the
+Septopert is an example, so the condition on the pair cannot be dropped. -/
+def MirrorWithThreeVerticesIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (n : ℝ³) (h : ℝ), ConvexIndependent ℝ x → ‖n‖ = 1 →
+    ⟪n, x 0⟫ = h → ⟪n, x 1⟫ = h → ⟪n, x 2⟫ = h →
+    x 4 = x 3 - (2 * (⟪n, x 3⟫ - h)) • n → x 6 = x 5 - (2 * (⟪n, x 5⟫ - h)) • n →
+    midpoint ℝ (x 5) (x 6) ∈ interior (convexHull ℝ (Set.range x)) →
+    IsLocallyRupert (Finset.univ.image x)
 
 section Stieltjes
 

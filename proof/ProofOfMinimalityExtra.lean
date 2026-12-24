@@ -41,6 +41,7 @@ public import MinimalityExtra.LimitRows
 public import MinimalityExtra.LocallyRupert
 public import MinimalityExtra.LocallyRupertSeven
 public import MinimalityExtra.TetrahedronChain
+public import MinimalityExtra.MirrorSolid
 public import MinimalityExtra.SymmetryLimit
 public import MinimalityExtra.RobustCriterion
 public import MinimalityExtra.SeptopertsNeedSymmetry
@@ -359,6 +360,12 @@ info: 'MinimalityExtra.tetrahedronChainsExist' depends on axioms: [propext, Clas
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.tetrahedronChainsExist
+
+/--
+info: 'MinimalityExtra.mirrorWithThreeVerticesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.mirrorWithThreeVerticesIsLocallyRupert
 /--
 info: 'MinimalityExtra.symmetricIsLimitOfRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/
@@ -399,3 +406,21 @@ info: 'MinimalityExtra.centralRigidNopertIsRobust' depends on axioms: [propext, 
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.centralRigidNopertIsRobust
+
+/--
+info: 'MinimalityExtra.rigidNopertIsRobustInClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.rigidNopertIsRobustInClass
+
+/--
+info: 'MinimalityExtra.rigidHasNoMirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.rigidHasNoMirror
+
+/--
+info: 'MinimalityExtra.rigidNopertWithAxisIsNotIsolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.rigidNopertWithAxisIsNotIsolated
