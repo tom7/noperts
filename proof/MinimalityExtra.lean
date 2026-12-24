@@ -1892,9 +1892,9 @@ def ExistsOpenFamilyWithoutUnimodalView : Prop :=
 /-- **Septopert Classic is a limit of Rupert shapes.** Take the seven points of Septopert Classic,
 with the exact integer coordinates of `septopert-classic.md` (the scale is `2^20` times that of the
 main development). Every neighborhood of them contains seven different points that are Rupert. So
-Septopert Classic is not in the interior of the set of Noperts. (Nothing is claimed here about the
-other proved members of the family, the Septopert (M7) and SeptopertM18.) The nearby shapes move the last vertex in
-the first coordinate. -/
+Septopert Classic is not in the interior of the set of Noperts. The nearby shapes move the last
+vertex in the first coordinate. See `SymmetricIsLimitOfRupert` for all symmetric solids and
+`SeptopertClassicNeedsItsSymmetry` for all moves of one vertex. -/
 def SeptopertClassicIsLimitOfRupert : Prop :=
   ∀ ε : ℝ, 0 < ε → ∃ x : Fin 7 → ℝ³,
     (∀ i j, |x i j - (![!₂[-940638, 327651, 327651], !₂[327651, -940638, 327651],
@@ -1904,6 +1904,65 @@ def SeptopertClassicIsLimitOfRupert : Prop :=
       !₂[327651, 327651, -940638], !₂[703968, 47788, 47788], !₂[47788, 703968, 47788],
       !₂[47788, 47788, 703968], !₂[-514207, -514207, -514207]] ∧
     IsRupert (Finset.univ.image x)
+
+/-- **A symmetric solid is a limit of Rupert solids.** Let the points `v 0, ..., v (n - 1)` span a
+solid, and let `g` be an isometry of space that maps each of them to one of them. If `g` is neither
+the identity nor a point reflection, then arbitrarily small moves of the points give a Rupert set.
+So a Nopert with a rotation, mirror or rotary reflection symmetry is not in the interior of the set of
+Noperts with its number of vertices. The method says nothing about point reflections. -/
+def SymmetricIsLimitOfRupert : Prop :=
+  ∀ (n : ℕ) (v : Fin n → ℝ³), (interior (convexHull ℝ (Set.range v))).Nonempty →
+    ∀ g : ℝ³ →ᵃⁱ[ℝ] ℝ³, Set.MapsTo g (Set.range v) (Set.range v) → g ≠ AffineIsometry.id →
+      (∀ c : ℝ³, ⇑g ≠ AffineEquiv.pointReflection ℝ c) →
+      ∀ ε : ℝ, 0 < ε → ∃ w : Fin n → ℝ³, (∀ i, ‖w i - v i‖ < ε) ∧ IsRupert (Finset.univ.image w)
+
+/-- **A robust Nopert has at most a central symmetry.** If a solid stays a Nopert under all small moves
+of its vertices, then every isometry that maps its vertex set to itself is the identity or a point
+reflection. -/
+def RobustNopertSymmetry : Prop :=
+  ∀ (n : ℕ) (v : Fin n → ℝ³), (interior (convexHull ℝ (Set.range v))).Nonempty →
+    (∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin n → ℝ³, (∀ i, ‖w i - v i‖ < ε) → ¬ IsRupert (Finset.univ.image w)) →
+    ∀ g : ℝ³ →ᵃⁱ[ℝ] ℝ³, Set.MapsTo g (Set.range v) (Set.range v) →
+      g = AffineIsometry.id ∨ ∃ c : ℝ³, ⇑g = AffineEquiv.pointReflection ℝ c
+
+/-- **A robust Nopert with an odd number of vertices has no symmetry.** A point reflection pairs the
+vertices, so with an odd number of them (for example seven) one vertex would be the center, which is
+impossible for points in convex position. -/
+def RobustOddNopertHasNoSymmetry : Prop :=
+  ∀ (n : ℕ) (v : Fin n → ℝ³), Odd n → (∀ i, v i ∉ convexHull ℝ (v '' {j | j ≠ i})) →
+    (interior (convexHull ℝ (Set.range v))).Nonempty →
+    (∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin n → ℝ³, (∀ i, ‖w i - v i‖ < ε) → ¬ IsRupert (Finset.univ.image w)) →
+    ∀ g : ℝ³ →ᵃⁱ[ℝ] ℝ³, Set.MapsTo g (Set.range v) (Set.range v) → g = AffineIsometry.id
+
+/-- **The Septopert is a limit of Rupert shapes.** The points are the vertices of the Septopert with
+integer coordinates. The symmetry is the cyclic permutation of the coordinates. -/
+def SeptopertIsLimitOfRupert : Prop :=
+  ∀ ε : ℝ, 0 < ε → ∃ w : Fin 7 → ℝ³,
+    (∀ i, ‖w i - (![!₂[-7, 7, 7], !₂[7, -7, 7], !₂[7, 7, -7], !₂[3, -4, -4], !₂[-4, 3, -4],
+      !₂[-4, -4, 3], !₂[7, 7, 7]] : Fin 7 → ℝ³) i‖ < ε) ∧
+    IsRupert (Finset.univ.image w)
+
+/-- **Every small move of one vertex is Rupert, unless it keeps the symmetry.** The solid `v` has seven
+vertices and vertex 6 lies on the axis `(1, 1, 1)`. There is one radius `r > 0` for all vertices and all
+directions: Move one vertex to any other point at distance less than `r`, not along the axis if it is
+vertex 6. Then the new solid is Rupert. -/
+def OneVertexMovesAreRupert (v : Fin 7 → ℝ³) : Prop :=
+  ∃ r > 0, ∀ (i : Fin 7) (p : ℝ³), dist p (v i) < r → p ≠ v i →
+    (i = 6 → ¬∃ c : ℝ, p = !₂[c, c, c]) → IsRupert (Finset.univ.image (Function.update v i p))
+
+/-- **The Septopert needs its symmetry.** The Septopert has the symmetry of a triangular pyramid (the
+permutations of the three coordinates). A small move of one vertex keeps the symmetry only if it moves
+the apex along the axis; every other small move of one vertex gives a Rupert solid. -/
+def SeptopertNeedsItsSymmetry : Prop :=
+  OneVertexMovesAreRupert ![!₂[-7, 7, 7], !₂[7, -7, 7], !₂[7, 7, -7], !₂[3, -4, -4], !₂[-4, 3, -4],
+    !₂[-4, -4, 3], !₂[7, 7, 7]]
+
+/-- **Septopert Classic needs its symmetry**, in the same sense. This strengthens
+`SeptopertClassicIsLimitOfRupert`, which moves one vertex in one direction. -/
+def SeptopertClassicNeedsItsSymmetry : Prop :=
+  OneVertexMovesAreRupert ![!₂[-940638, 327651, 327651], !₂[327651, -940638, 327651],
+    !₂[327651, 327651, -940638], !₂[703968, 47788, 47788], !₂[47788, 703968, 47788],
+    !₂[47788, 47788, 703968], !₂[-514207, -514207, -514207]]
 
 section EqualWidth
 

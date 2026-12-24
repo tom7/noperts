@@ -39,6 +39,8 @@ public import MinimalityExtra.SeptLimit
 public import MinimalityExtra.PictureSymmetric
 public import MinimalityExtra.LimitRows
 public import MinimalityExtra.LocallyRupert
+public import MinimalityExtra.SymmetryLimit
+public import MinimalityExtra.SeptopertsNeedSymmetry
 public import MinimalityExtra.Stieltjes
 public import MinimalityExtra.QuadEdge
 public import MinimalityExtra.AcuteEdge
@@ -328,3 +330,33 @@ info: 'MinimalityExtra.atMostSixVerticesLocallyRupert' depends on axioms: [prope
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.atMostSixVerticesLocallyRupert
+/--
+info: 'MinimalityExtra.symmetricIsLimitOfRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.symmetricIsLimitOfRupert
+/--
+info: 'MinimalityExtra.robustNopertSymmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.robustNopertSymmetry
+/--
+info: 'MinimalityExtra.robustOddNopertHasNoSymmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.robustOddNopertHasNoSymmetry
+/--
+info: 'MinimalityExtra.septopertIsLimitOfRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.septopertIsLimitOfRupert
+/--
+info: 'MinimalityExtra.septopertNeedsItsSymmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.septopertNeedsItsSymmetry
+/--
+info: 'MinimalityExtra.septopertClassicNeedsItsSymmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.septopertClassicNeedsItsSymmetry
