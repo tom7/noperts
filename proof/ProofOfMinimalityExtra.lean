@@ -43,6 +43,7 @@ public import MinimalityExtra.Small10Far
 public import MinimalityExtra.RobustNopertsFrom10
 public import MinimalityExtra.ThreefoldEdge
 public import MinimalityExtra.ThreefoldFace
+public import MinimalityExtra.FamilyDomain
 public import MinimalityExtra.SymmetricNoperts
 public import MinimalityExtra.NearSeptopertOfTables
 public import MinimalityExtra.FamilyCubes
@@ -1284,3 +1285,14 @@ info: 'MinimalityExtra.NineFacesFar.existsNopertWithNineFaces_of_farTables' depe
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.NineFacesFar.existsNopertWithNineFaces_of_farTables
+
+/-- info: 'MinimalityExtra.symmetricNopertsLieInCubes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms MinimalityExtra.symmetricNopertsLieInCubes
+
+-- One `ε` for all symmetric Noperts with the faces of the Septopert. The hypothesis `NearSept.Cube.CubeTablesValid` is checked by the native
+-- program `checkSeptopertFamilyCubes`.
+/--
+info: 'MinimalityExtra.symmetricNopertsAreLocallyUnique_of_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.symmetricNopertsAreLocallyUnique_of_tables

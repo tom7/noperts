@@ -2411,6 +2411,45 @@ def SymmetricNopertsSatisfy : Prop :=
       (∀ n : ℝ³, ⟪n, p 1 - a⟫ = 0 → ⟪n, p 2 - a⟫ = 0 → 0 < ⟪n, p 0 - a⟫ → ⟪n, q 2 - a⟫ < ⟪n, p 0 - a⟫) ∧
       0 < ⟪q 1 - p 0, midpoint ℝ (p 0) (p 1) - a⟫
 
+open scoped RealInnerProductSpace in
+/-- **A symmetric solid with the faces of the Septopert.** The solid has an apex `a`, three vertices `p 0`, `p 1`, `p 2` next to it, and three
+more vertices `q 0`, `q 1`, `q 2`, with `q k` opposite to `p k`. It has the symmetry of a triangular pyramid, and its faces are those of the
+Septopert. These are the hypotheses of `SymmetricNopertsSatisfy`, which explains them. -/
+structure IsSymmetricSeptopertType (a : ℝ³) (p q : Fin 3 → ℝ³) : Prop where
+  symmetry : ∀ π : Equiv.Perm (Fin 3), ∃ g : ℝ³ ≃ᵃⁱ[ℝ] ℝ³, g a = a ∧ ∀ k, g (p k) = p (π k) ∧ g (q k) = q (π k)
+  face_app : ∃ n : ℝ³, ⟪n, p 0 - a⟫ = 0 ∧ ⟪n, p 1 - a⟫ = 0 ∧ ⟪n, p 2 - a⟫ < 0 ∧ ∀ k, ⟪n, q k - a⟫ < 0
+  face_ppq : ∃ n : ℝ³, ⟪n, p 1 - p 0⟫ = 0 ∧ ⟪n, q 2 - p 0⟫ = 0 ∧ ⟪n, a - p 0⟫ < 0 ∧ ⟪n, p 2 - p 0⟫ < 0 ∧
+    ⟪n, q 0 - p 0⟫ < 0 ∧ ⟪n, q 1 - p 0⟫ < 0
+  face_qqq : ∃ n : ℝ³, ⟪n, q 1 - q 0⟫ = 0 ∧ ⟪n, q 2 - q 0⟫ = 0 ∧ ⟪n, a - q 0⟫ < 0 ∧ ∀ k, ⟪n, p k - q 0⟫ < 0
+
+/-- **Every symmetric Nopert with the faces of the Septopert is similar to a solid of the 49 cubes.** These cubes are a small region in the
+three-parameter family of all such solids (`septopertFamilyMember`), and Septopert Classic is a corner of some of them. So the search for
+these Noperts can stop there. The theorem says more: Outside the cubes, every symmetric solid of this kind is locally Rupert. It is not claimed
+that the solids in the cubes are Noperts.
+
+Why: A solid of this kind that is not locally Rupert satisfies the five conditions of `SymmetricNopertsSatisfy`, and one more for every view in
+the plane of a face at the apex (`ThreefoldNear.isLocallyRupert_cap_face`). A tree with 1144 leaves cuts the space of the three parameters into
+boxes. In each box, one of these conditions fails everywhere, or the whole box is in the cubes. -/
+def SymmetricNopertsLieInCubes : Prop :=
+  ∀ (a : ℝ³) (p q : Fin 3 → ℝ³), IsSymmetricSeptopertType a p q → ¬ IsLocallyRupert {a, p 0, p 1, p 2, q 0, q 1, q 2} →
+    ∃ c ∈ septopertFamilyCubes, ∃ t : Fin 3 → ℝ, (|t 0 - c.1| ≤ 16 ∧ |t 1 - c.2.1| ≤ 16 ∧ |t 2 - c.2.2| ≤ 16) ∧
+      ∃ (s : ℝ) (g : ℝ³ ≃ᵃⁱ[ℝ] ℝ³), 0 < s ∧
+        ∀ i, (![p 0, p 1, p 2, q 0, q 1, q 2, a] : Fin 7 → ℝ³) i = g (s • septopertFamilyMember t i)
+
+/-- **Near every symmetric Nopert with the faces of the Septopert, only solids with the same kind of symmetry can be Noperts.** There is one
+number `ε > 0` for all these Noperts: Take any of them, and move its seven vertices, all at once and in any directions, by less than `ε` times
+the length of the edge from `p 0` to `p 1`. Then the new solid is Rupert, or it still has the symmetry of a triangular pyramid, in the sense of
+`SeptopertIsLocallyUnique`. No value of `ε` is given. The solid at the start only has to be not locally Rupert, so this holds in particular
+for every Nopert.
+
+This is `SeptopertFamilyIsLocallyUnique`, for the region where all these Noperts are (`SymmetricNopertsLieInCubes`). -/
+def SymmetricNopertsAreLocallyUnique : Prop :=
+  ∃ ε : ℝ, 0 < ε ∧ ∀ (a : ℝ³) (p q : Fin 3 → ℝ³), IsSymmetricSeptopertType a p q →
+    ¬ IsLocallyRupert {a, p 0, p 1, p 2, q 0, q 1, q 2} →
+    ∀ w : Fin 7 → ℝ³, (∀ i, ‖w i - (![p 0, p 1, p 2, q 0, q 1, q 2, a] : Fin 7 → ℝ³) i‖ < ε * dist (p 0) (p 1)) →
+      IsRupert (Finset.univ.image w) ∨
+        ∃ g : ℝ³ ≃ᵃⁱ[ℝ] ℝ³, ∀ (π : Equiv.Perm (Fin 3)) (i : Fin 7), ∃ j, ∀ k, g (w i) (π k) = g (w j) k
+
 /-- **Near the SeptopertM12, only solids with its symmetry can be Noperts.** Move the seven vertices of the
 SeptopertM12, all at once and in any directions, by less than some `ε > 0`. Then the new solid is Rupert, or it
 still has the symmetry of a triangular pyramid, in the sense of `SeptopertIsLocallyUnique`. No value of `ε` is
