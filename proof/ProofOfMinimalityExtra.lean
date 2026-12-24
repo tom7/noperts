@@ -77,6 +77,7 @@ public import MinimalityExtra.StrictSeptOnlyGlobal
 public import MinimalityExtra.ThirdTurn
 public import MinimalityExtra.SymmetricTricapped
 public import MinimalityExtra.SeptopertMirror
+public import MinimalityExtra.ClassicUnique
 public import MinimalityExtra.HubEdge
 public import MinimalityExtra.TetrahedronChain
 public import MinimalityExtra.SevenVertexTypes
@@ -857,3 +858,9 @@ info: 'MinimalityExtra.eightFacesNotLocallyRupert' depends on axioms: [propext, 
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.eightFacesNotLocallyRupert
+
+/--
+info: 'MinimalityExtra.septopertClassicIsLocallyUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.septopertClassicIsLocallyUnique

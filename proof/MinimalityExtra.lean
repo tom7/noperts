@@ -2222,6 +2222,21 @@ def SeptopertIsLocallyUnique : Prop :=
       ∃ g : ℝ³ ≃ᵃⁱ[ℝ] ℝ³, ∀ (π : Equiv.Perm (Fin 3)) (i : Fin 7), ∃ j, ∀ k,
         g (w i) (π k) = g (w j) k
 
+/-- **Near Septopert Classic, only solids with its symmetry can be Noperts.** Move the seven vertices of
+Septopert Classic, all at once and in any directions, by less than some `ε > 0`. Then the new solid is Rupert,
+or it still has the symmetry of a triangular pyramid, in the sense of `SeptopertIsLocallyUnique`. No value of
+`ε` is given. The same then holds, with half of this `ε`, around every solid within `ε / 2` of Septopert Classic,
+in particular around the members of the symmetric family there. See `SeptopertClassicNeedsItsSymmetry` for
+moves of one vertex. -/
+def SeptopertClassicIsLocallyUnique : Prop :=
+  ∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin 7 → ℝ³,
+    (∀ i, ‖w i - (![!₂[-940638, 327651, 327651], !₂[327651, -940638, 327651],
+      !₂[327651, 327651, -940638], !₂[703968, 47788, 47788], !₂[47788, 703968, 47788],
+      !₂[47788, 47788, 703968], !₂[-514207, -514207, -514207]] : Fin 7 → ℝ³) i‖ < ε) →
+    IsRupert (Finset.univ.image w) ∨
+      ∃ g : ℝ³ ≃ᵃⁱ[ℝ] ℝ³, ∀ (π : Equiv.Perm (Fin 3)) (i : Fin 7), ∃ j, ∀ k,
+        g (w i) (π k) = g (w j) k
+
 section EqualWidth
 
 /-- **No passage with equal widths.** If the inner and outer shadows of a nonempty convex body have

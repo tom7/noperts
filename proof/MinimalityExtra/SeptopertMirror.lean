@@ -17,9 +17,10 @@ of the tree in `SeptopertMirrorData.lean` and of its mirror image, in integer ar
 @[expose] public section
 
 namespace NearSept
+open SymReq
 
-theorem oddServed : OddServed :=
-  oddServed_of_check (u := H) (t := tree) (by decide +kernel) (by decide +kernel)
+theorem oddServed : OddServed (pts septopert) :=
+  oddServed_of_check ⟨-7, 7, 3, -4, 7, rfl⟩ (u := H) (t := tree) (by decide +kernel) (by decide +kernel)
 
 end NearSept
 
