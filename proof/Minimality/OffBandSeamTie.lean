@@ -13,7 +13,7 @@ open scoped RealInnerProductSpace
 open Minimality Minimality.T24 Minimality.T24.SAT Minimality.MidAssembly Minimality.OffBandWlog Minimality.T24.Sym
 
 /-- On the seam `g' = 0` the mirror is a middle point (`b3' > 1`, `g' ≥ 0`). -/
-theorem offBandSeamTie_of (hS : OpenSeven.SeamT1GeNeg') : OffBandSeamTie := by
+theorem offBandSeamTie_closed : OffBandSeamTie := by
   intro x F s t hdom hT hr hL hC hLD hg
   rcases mirror_dom' hdom with hR | ⟨G, _, hd⟩
   · exact hR
@@ -22,6 +22,6 @@ theorem offBandSeamTie_of (hS : OpenSeven.SeamT1GeNeg') : OffBandSeamTie := by
     TailWire.tail_b3_of_g G hH.1.1 hs ht hx3 (by
       have : gdet (x ∘ pi24) ≤ 0 := hg.le
       exact this)
-  exact HeadMirrorMid.head_mirror_middle hS hdom hb hg.ge
+  exact HeadMirrorMid.head_mirror_middle hdom hb hg.ge
 
 end Minimality.OffBandSeamTie

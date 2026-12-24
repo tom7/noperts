@@ -13,15 +13,8 @@ public import Minimality.Cases
 
 /-! # sp02 Lean, group I: assembly of type 02 from the sector theorems (proved from the sector theorems of Type02A, B, R, X, FNB, V12).
 
-`Frame02.isRupert` : every case-(c) frame is Rupert; `type02_false` : the form for the skeleton, replacing the
-type-02 case of the skeleton in `Minimality.lean` (closed):
-
-```
-    have hQ := quadPairPar02 hx hN rfl hR
-    exact byGen1 (type02_edge34_byGen'' …) (fun _ => byGen1 (fourQuad …) (fun _ => byThm5Faces hx hN _ h3 (fun _ =>
-      Minimality.CaseC18.type02_false hx hN hR hQ)))
-```
-(the earlier `byGen1` wrappers could also be dropped: `type02_false` needs none of their hypotheses). -/
+`Frame02.isRupert` : every case-(c) frame is Rupert; `type02_false` : the form used by the type-02 case of
+`Minimality.lean`. -/
 
 namespace Minimality.CaseC18
 open Finset Filter Minimality.CaseC09

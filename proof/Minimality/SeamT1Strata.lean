@@ -29,7 +29,7 @@ open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Min
   Minimality.SeamT1NegS Minimality.T24.SeamCarve Minimality.T24.Corner Minimality.T24.Stmt
   Minimality.MidG0SeamT1 Minimality.MidG0SeamT1B Minimality.SeamT1Wire
 
-private theorem isRupert_seam_t1_s_one {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+theorem isRupert_seam_t1_s_one {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hs1 : s = 1) (ht : t = 1) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hg : gdet x = 0) : IsRupert (Finset.univ.image x) := by
   subst hs1 ht
@@ -47,13 +47,6 @@ private theorem isRupert_seam_t1_s_one {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S
       ⟪x 6 - x 0, x 4 - x 0⟫ = ⟪x 4 - x 0, x 4 - x 0⟫)
   · exact T24.Par.isRupert_box_of_facets F hP hE hR.1 hR.2.1 hR.2.2.2.1 hR.2.2.2.2
   · exact T24.Par.isRupert_eg_par4 F hP hE hR
-
-theorem seamT1SOne_proof : SeamT1SOne := by
-  intro x F s t ctx hs1 _
-  obtain ⟨_, _, _, _, hs, ht0, hx3, _⟩ := id ctx.hM.1
-  have ht : t = 1 := t_eq_one F hs ht0 hx3 ctx.hg ctx.hγ
-  exact isRupert_seam_t1_s_one F hs1 ht hx3 ctx.hg
-
 
 /-! ### identities (I1)-(I3) -/
 
@@ -338,7 +331,7 @@ private theorem core_gt' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : �
 
 /-! ### wrappers (both orientations) -/
 
-private theorem isRupert_seam_t1_s_gt_one' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+theorem isRupert_seam_t1_s_gt_one' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hs1 : 1 < s) (ht : t = 1) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hg : gdet x = 0)
     (h5 : ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫)
@@ -442,44 +435,5 @@ private theorem isRupert_seam_t1_s_lt_one_AltB'' {x : Fin 7 → ℝ³} (F : S0xF
     · rw [hY]; exact hap
   · exact core_lt_AltB' F hs1 hs0 ht hx3 hg hpos R hκ hAB hcr hap
 
-/-! ### the four deliverables -/
-
-theorem seamT1AeqB_proof : SeamT1AeqB := by
-  intro x F s t ctx hs1 hcr hκ hAB
-  obtain ⟨_, _, _, _, hs, ht0, hx3, _⟩ := id ctx.hM.1
-  have ht : t = 1 := t_eq_one F hs ht0 hx3 ctx.hg ctx.hγ
-  exact isRupert_seam_t1_s_lt_one_AgeB F hs hs1 ht hx3 ctx.hg ctx.h5 ctx.ha5 ctx.ha56
-    ctx.h40 ctx.h40' (fun B A C => (hκ B A C).le) (fun B A C => (hAB B A C).ge) hcr ctx.hS
-
-/-- Residue: `t = 1`, `s < 1`, `¬ c < r`, `kappa = 0`. -/
-def SeamT1GeZero : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), T1Ctx x F s t → s < 1 →
-    ¬ (frameY x 1 0 2 6 4 2 < frameY x 1 0 2 6 3 2) →
-    (∀ B A : ℝ, Coord x B A s t → 1 - A - s * B = 0) → IsRupert (univ.image x)
-
-theorem seamT1KappaZero_of (h : SeamT1GeZero) : SeamT1KappaZero := by
-  intro x F s t ctx hκ
-  obtain ⟨_, _, _, _, hs, ht0, hx3, _⟩ := id ctx.hM.1
-  have ht : t = 1 := t_eq_one F hs ht0 hx3 ctx.hg ctx.hγ
-  obtain ⟨B0, A0, C0, hB0, hA0, hA1⟩ := seam_base0 F hs ht0 hx3 ctx.hg
-  have hDv := Dv_ne F hs ht0 hx3
-  have U : ∀ {B A : ℝ}, Coord x B A s t → B = B0 ∧ A = A0 := fun C => coord_unique hDv C C0
-  have key : ∀ (P : ℝ → ℝ → Prop), P B0 A0 → ∀ B A : ℝ, Coord x B A s t → P B A := by
-    intro P hP B A C; obtain ⟨rfl, rfl⟩ := U C; exact hP
-  have hk0 : 1 - A0 - s * B0 = 0 := hκ B0 A0 C0
-  have hκ' : ∀ B A : ℝ, Coord x B A s t → 1 - A - s * B ≤ 0 :=
-    fun B A C => (hκ B A C).le
-  rcases lt_trichotomy s 1 with hs1 | hs1 | hs1
-  · by_cases hcr : frameY x 1 0 2 6 4 2 < frameY x 1 0 2 6 3 2
-    · rcases lt_or_ge A0 B0 with hab | hab
-      · exact isRupert_seam_t1_s_lt_one_AltB'' F hs hs1 ht hx3 ctx.hg ctx.h5 ctx.ha5 ctx.ha56
-          ctx.h40 ctx.h40' hκ' (key (fun B A => A < B) hab) hcr ctx.hS
-      · exact isRupert_seam_t1_s_lt_one_AgeB F hs hs1 ht hx3 ctx.hg ctx.h5 ctx.ha5 ctx.ha56
-          ctx.h40 ctx.h40' hκ' (key (fun B A => B ≤ A) hab) hcr ctx.hS
-    · exact h x F s t ctx hs1 hcr hκ
-  · subst hs1
-    exact isRupert_seam_t1_s_one F rfl ht hx3 ctx.hg
-  · exact isRupert_seam_t1_s_gt_one' F hs1 ht hx3 ctx.hg ctx.h5 ctx.ha5 ctx.ha56 ctx.h40
-      ctx.h40' ctx.h43 hκ' ctx.hS
 
 end Minimality.SeamT1Strata

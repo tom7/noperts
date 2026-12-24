@@ -16,11 +16,11 @@ open Minimality.WallEdges Minimality.A47 Minimality.A54
 
 namespace Minimality.A57
 
-/-! # Astra A57 sec. 1: the V > U endpoint split on the N2 wall (base 16, corner 5)
+/-! # A57: the tangent line and the caps on the N2 wall
 
 The tangent line `T_τ = r0(τ) W - A2 + τ E` (A57 (4)), `r0(τ) = (n3(A2) - τ n3(E)) / n3(W)`,
-has `n3(T_τ) = 0`.  `enSplit`: at a parameter `0 < τ < 1` with the listed scalar facts the lex view
-`(T_τ, -N3)` gives the split with rim `1-6-4-3-5-2`, base `16`, corner `5`. -/
+has `n3(T_τ) = 0`.  The file has the identities of its facet values and of the endpoint `d0 = enD0 x`, the cap
+`en_capR` (A57 (10)) and the reflected cap `en_refCap`; none of them needs the sign of `V - U`. -/
 
 variable {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x}
 
@@ -925,12 +925,6 @@ private theorem en_θd : th x * enD0 x ≤ hh x := by
 
 end metric
 
-/-- what is left of `A54.ResB` outside the strict tangent residue (`V > U`, `i >= j`, `λ > θ`) -/
-def ResRefl : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), N2Hyp x F s t →
-  Cover11 (B5 x) (B4 x) (pp x) (ys F) →
-  Residue12 (QQ x) (dlt x) (PP x) (pp x) (ys F) (D5 x) (lam x) (e5 x) (D4 x) (1 - lam x) (e4 x) →
-  ¬ StrictTan x F → False
-
 set_option maxHeartbeats 1000000 in
 open Minimality.FootView012 in
 /-- the A57 cap (10): `R(1+μ) <= p+m-hμ`, with `μ >= 0`, `-B·C <= μ B·B` (A8 package (2): `h012(x4) >= 1`) -/
@@ -1691,26 +1685,5 @@ theorem en_refCap {s t : ℝ} (h : N2Hyp x F s t) (hRup : ¬ IsRupert (Finset.un
   by_contra hc; push Not at hc
   linarith only [mul_neg_of_pos_of_neg hF5 (by linarith : pp x + hh x - mm x * enMu' x - enU x * (1 + enMu' x) < 0),
     hc, h4, key, hF5]
-
-/-- **main result**: modulo the reflected residue `ResRefl` (non-strict tangent cases), every
-`A54.ResB` point is Rupert. -/
-theorem resB_rupert (hR : ResRefl) (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ)
-    (h : N2Hyp x F s t) (hC : Cover11 (B5 x) (B4 x) (pp x) (ys F))
-    (h12 : Residue12 (QQ x) (dlt x) (PP x) (pp x) (ys F) (D5 x) (lam x) (e5 x) (D4 x) (1 - lam x) (e4 x)) :
-    IsRupert (Finset.univ.image x) := by
-  by_contra hRup
-  by_cases hS : StrictTan x F
-  · have h7x := en7c_loc h hS (en_refCap h hRup)
-    have hF : 0 < enFF F (enD0 x) (enXe x) := by
-      rcases lt_or_ge (enX6 x) 1 with hx | hx
-      · exact en_F0_lt h hC hS hx
-      · rw [show enXe x = 1 from min_eq_left hx]; exact en_F1 h7x enEq_proof h hC hS
-    exact en_false h hC hS ⟨hF, en_θd h hS, en_d1 h hS, en_cap h hS⟩
-  · exact hR x F s t h hC h12 hS
-
-/-- Root form: `ResRefl` closes `A54.ResB` (an `N2Hyp` point lies in `CoreRestDomain`, which excludes `IsRupert`). -/
-theorem resB_of_refl (hR : ResRefl) : ResB := by
-  intro x F s t h hC h12
-  exact G10DUWire.notRupert_of_coreRest h.1 (resB_rupert hR x F s t h hC h12)
 
 end Minimality.A57

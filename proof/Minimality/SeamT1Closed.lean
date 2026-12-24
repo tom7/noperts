@@ -194,7 +194,22 @@ private theorem isRupert_t1_s_lt_one {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24
       neg_neg, i40]
     nlinarith only [n4, he]
 
-theorem seamT1GeNeg'_proof : OpenSeven.SeamT1GeNeg' :=
-  fun _ _ _ _ ctx hs1 _ _ => isRupert_t1_s_lt_one ctx hs1
+/-- The seam stratum `T1` (`t = 1`) closes: `s < 1` by one view (`isRupert_t1_s_lt_one`), `s = 1` by symmetry,
+`s > 1` by the sign of `kappa = 1 - A - s B`. -/
+theorem seamT1R6'_closed : SeamT1R6' := by
+  intro x F s t ctx
+  rcases lt_or_ge s 1 with hs1 | hs1
+  · exact isRupert_t1_s_lt_one ctx hs1
+  obtain ⟨_, _, _, _, hs, ht0, hx3, _⟩ := id ctx.hM.1
+  have ht : t = 1 := t_eq_one F hs ht0 hx3 ctx.hg ctx.hγ
+  rcases hs1.eq_or_lt with hs1 | hs1
+  · exact SeamT1Strata.isRupert_seam_t1_s_one F hs1.symm ht hx3 ctx.hg
+  obtain ⟨B0, A0, C0, -, -, -⟩ := seam_base0 F hs ht0 hx3 ctx.hg
+  have key : ∀ {B A : ℝ}, Coord x B A s t → 1 - A - s * B = 1 - A0 - s * B0 := fun C => by
+    obtain ⟨rfl, rfl⟩ := coord_unique (Dv_ne F hs ht0 hx3) C C0; rfl
+  rcases lt_or_ge 0 (1 - A0 - s * B0) with hk | hk
+  · exact pos_any F hs ht hx3 ctx.hg ctx.h60 ctx.h5 (fun B A C => by rw [key C]; exact hk)
+  · exact SeamT1Strata.isRupert_seam_t1_s_gt_one' F hs1 ht hx3 ctx.hg ctx.h5 ctx.ha5 ctx.ha56 ctx.h40
+      ctx.h40' ctx.h43 (fun B A C => by rw [key C]; exact hk) ctx.hS
 
 end Minimality.SeamT1Closed

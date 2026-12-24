@@ -527,56 +527,15 @@ theorem quadPairPar18 {x : Fin 7 → ℝ³} (hx : Function.Injective x)
       (by decide) (by decide) (by decide) (Or.inr h)).elim
   · exact (Minimality.not_quadTripleRect_type18 hx hgen hR h).elim
 
-/-- Theorem 5 on the faces of a realized type: if some face has an admissible view, the
-points are Rupert. Used to narrow the special-position branches of the case split. -/
-theorem byThm5Faces {x : Fin 7 → ℝ³} (hx : Function.Injective x)
-    (hN : IsNopert (Finset.univ.image x)) (fs : List (Finset (Fin 7)))
-    (hfs : ∀ f ∈ fs, 3 ≤ f.card)
-    (rest : (∀ f ∈ fs, ¬ (Minimality.admissibleViews (Finset.univ.image x) (f.image x)).Nonempty) → False) :
-    False := by
-  classical
-  by_cases hex : ∃ f ∈ fs, (Minimality.admissibleViews (Finset.univ.image x) (f.image x)).Nonempty
-  · obtain ⟨f, hf, hU⟩ := hex
-    have hV : (Finset.univ.image x).card = 7 := by
-      rw [Finset.card_image_of_injective _ hx]; simp
-    have hsol : (interior (convexHull ℝ ((Finset.univ.image x : Finset ℝ³) : Set ℝ³))).Nonempty :=
-      (not_coplanar_iff_interior_convexHull_nonempty _).mp hN.1
-    have h3 := Minimality.noThreeCollinear_of_not_isRupert hV hsol hN.2
-    have hcol : ¬ Collinear ℝ ((f.image x : Finset ℝ³) : Set ℝ³) := by
-      intro hc
-      obtain ⟨a, ha, b, hb, c, hc', hab, hac, hbc⟩ := (Finset.two_lt_card (s := f)).mp (by have := hfs f hf; omega)
-      have hmem : ∀ i ∈ f, x i ∈ ((f.image x : Finset ℝ³) : Set ℝ³) := fun i hi => by
-        simp only [Finset.coe_image]; exact ⟨i, hi, rfl⟩
-      obtain ⟨v, hv⟩ := (collinear_iff_of_mem (hmem a ha)).mp hc
-      obtain ⟨s, hs⟩ := hv _ (hmem b hb)
-      obtain ⟨t, ht⟩ := hv _ (hmem c hc')
-      have hs0 : s ≠ 0 := by
-        rintro rfl
-        have e : x b = x a := by simpa using hs
-        exact hab (hx e).symm
-      refine h3 (x a) ?_ (x b) ?_ (x c) ?_ (fun h => hab (hx h)) (fun h => hac (hx h))
-        (fun h => hbc (hx h)) (t / s) ?_
-      · simp
-      · simp
-      · simp
-      · rw [ht, hs]
-        simp only [vadd_eq_add]
-        rw [add_sub_cancel_right, add_sub_cancel_right, smul_smul, div_mul_cancel₀ _ hs0]
-    exact Minimality.isRupert_of_admissibleViews_nonempty _ _
-      (Finset.image_subset_image (Finset.subset_univ _)) hcol hU |> hN.2
-  · push Not at hex
-    exact rest (fun f hf => by simpa [Set.not_nonempty_iff_eq_empty] using hex f hf)
-
 /-- `CoreRest` (every `OB1` hole point outside `LCTriAny` and `Gen.FreeAny` is Rupert) from the leaves
 (`Wire60.coreRest_of_wire`, `B17Asm`, `Axis24`). -/
 private theorem type24_coreRest : Minimality.T24.ChamberAssembly.CoreRest := by
   have hZ2 := Minimality.A96.z2Nonpos
   have hP1 := Minimality.A76.leafBRestP1_of Minimality.LeafB.Final.leafBRestP1T_proof'
-  have hRR := Minimality.A75.resRefl_of (Minimality.A87.resRefl2_of (Minimality.A91.resRefl3_of' (Minimality.A90.resRefl4_of (Minimality.A92.resRefl5_of (Minimality.A101.resRefl6_of (Minimality.A113L.resRefl7_of (Minimality.A114L.resRefl8_of Minimality.A114n.resRefl9_closed)))) hZ2)))
+  have hRB := Minimality.A75.resB_of (Minimality.A87.resRefl2_of (Minimality.A91.resRefl3_of' (Minimality.A90.resRefl4_of (Minimality.A92.resRefl5_of (Minimality.A101.resRefl6_of (Minimality.A113L.resRefl7_of (Minimality.A114L.resRefl8_of Minimality.A114n.resRefl9_closed)))) hZ2)))
   have hAD1 := Minimality.A66.simTieAD1Res
   have hLBR'' := Minimality.A66.leafBRest''_of hP1
   have hLBR' := Minimality.A65.leafBRest'_of hAD1 hLBR''
-  have hRB := Minimality.A57.resB_of_refl hRR
   have hLBR := Minimality.A61.leafBRest_of hLBR'
   have hRP := Minimality.A78.leafB_of' (Minimality.A88.guard1bR_of (Minimality.A95.guard1bR2_of (Minimality.A97.guard1bR3_of (Minimality.A99b.guard1bR4_of Minimality.A99.d_gt_p_leaf (Minimality.A103c.guard1bR5_of (Minimality.A103e.guardRes6_of Minimality.A130G.guardRes7_closed)))))) hLBR
   have hN8 := Minimality.A48c.n8ZeroSplit
@@ -641,10 +600,9 @@ private theorem type24_coreRest : Minimality.T24.ChamberAssembly.CoreRest := by
   have h6 := fun x F s t => Minimality.ResS37.resS37_of (hS37 x F s t)
   have h3 := fun x F s t => Minimality.B17Bridge.resGt_of_open38 (h38 x F s t)
   have h4 := fun x F s t => Minimality.B17Bridge.resLt_of_open38 (h38 x F s t)
-  exact Minimality.Wire60.coreRest_of_wire (Minimality.Tie236.tie236W_of Minimality.ExcWProof.excW_closed
+  exact Minimality.Wire60.coreRest_of_wire (Minimality.Tie236.offRes236W_of Minimality.ExcWProof.excW_closed
       (Minimality.WallEdges.wallN2Rest_of_edges hW2) (Minimality.WallEdges.wallN4Rest_of_edges hW4)) hR
-    (Minimality.B17Asm.strictNoT246_of_b17 h1 h2 h3 h4 Minimality.ResS36.resS36_closed h6)
-    (Minimality.B17Asm.strictT246Bad_of_b17 h1 h2 h3 h4 Minimality.ResS36.resS36_closed h6)
+    (Minimality.B17Asm.strict_of_b17 h1 h2 h3 h4 Minimality.ResS36.resS36_closed h6)
     Minimality.LeafE.c2ResK0R_closed hTie hRem
     Minimality.Axis24.rgt1Empty_mixRB hML hTT
 
@@ -700,8 +658,6 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
     Minimality.exists_sevenType _ h7 hvert F hFV.subset (by omega) hfacet
   have big : ∀ f ∈ Minimality.sevenTypeFaces k, 5 ≤ f.card → f.card < 7 → False :=
     fun f hf h5 h7' => not_isNopert_of_realizes_big_face hx hN hR hf h5 h7'
-  have h3 : ∀ k : Fin 29, ∀ f ∈ Minimality.sevenTypeFaces k, 3 ≤ f.card := by decide +kernel
-  have h3 := h3 k
   fin_cases k
   · exact big {1, 2, 4, 5, 6} (by decide) (by decide) (by decide)  -- type 01: Theorem A
   · -- type 02: closed. `quadPairPar02` (Cor. T1 at the quadrilaterals 0235, 1246, sharing
@@ -846,12 +802,10 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
     -- `CaseC18Special'.isRupert`.)  The chain is `CaseC18Sp` (PROOFS 35),
     -- `CaseC18M` (PROOFS 36) and `CaseC18E` (PROOFS 37-38).
     have hQ := quadPairPar18 hx hN rfl hR
-    exact byGen1 (quadPair hx hN hR {0, 3, 5, 6} {1, 2, 4, 5} 5 (by decide) (by decide) (by decide) (by decide)
-      (by decide)) (fun _ => byThm5Faces hx hN _ h3 (fun _ => by
-        by_cases hrest : Minimality.CaseC18.CaseC18Special' x
-        · exact hN.2 (Minimality.CaseC18.CaseC18Special'.isRupert hrest)
-        · obtain ⟨F⟩ := Minimality.CaseC18.frame18 hx (noThreeCollinear_seven x hN hx) hR hQ.1 hQ.2
-          exact hN.2 (F.isRupert_of_not_special' hx hrest)))
+    by_cases hrest : Minimality.CaseC18.CaseC18Special' x
+    · exact hN.2 (Minimality.CaseC18.CaseC18Special'.isRupert hrest)
+    · obtain ⟨F⟩ := Minimality.CaseC18.frame18 hx (noThreeCollinear_seven x hN hx) hR hQ.1 hQ.2
+      exact hN.2 (F.isRupert_of_not_special' hx hrest)
   · -- type 19: `not_type19_of_isNopert_sv`; its general position (2 hypotheses) is asked off the
     -- special value of Lemma T′ (settled there, 26.8). The vertex view has the triangle `046`
     -- (`triGenPar_or_farP_idx`); at the edge `35` of the quadrilaterals `0235`, `1356`,

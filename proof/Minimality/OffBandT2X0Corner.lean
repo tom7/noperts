@@ -13,7 +13,7 @@ On the pinned X = 0 family (`X0Pins`: `u = x5 - x2 ⟂ α = x4 - x0, β = x5 - x
 x4 and x5) the vertices x4 and x5 are Euclidean cube corners.  The Corner Slide Lemma closes `lam < 1` (corner 4,
 J = 3, M = 6, depth `x0 - x4`, witness 2) and `lam > 1` (corner 5, J = 3, M = 2, depth `x0 - x5`, witness 6); the
 Level Corner Slide Lemma closes `lam = 1` (corner 4, J = 6, M = 0, depth `x3 - x4`, level point 2, wall point 5).
-The metric scale `|u|` never enters.  Consequently `OffBandT2Residual13` holds.
+The metric scale `|u|` never enters.  Consequently `OffBandT2Residual12` holds.
 -/
 
 set_option autoImplicit false
@@ -303,13 +303,13 @@ private theorem x0_rupert (hd1 : lam = 1 → 1 < d) : IsRupert (univ.image x) :=
 
 end X0
 
-/-! ## Wiring: `OffBandT2Residual13` holds -/
+/-! ## Wiring: `OffBandT2Residual12` holds -/
 
 section Wire
 open Minimality Minimality.H21 Minimality.T24.SAT Minimality.OffBandT2Res8
 
-theorem residual13_holds : OffBandT2Res13.OffBandT2Residual13 := by
-  intro x F s t hdom hT _ hL _ hLD hg' hst hσ _ _ _ _ _ hτ _ _ hNz _ _ hNR
+theorem residual12_holds : OffBandT2Res12.OffBandT2Residual12 := by
+  intro x F s t hdom hT _ hL _ hLD hg' hst hσ _ _ _ _ _ hτ _ _ hNz hNR
   exfalso
   apply hNR
   obtain ⟨hs1, ht1, hl0, hd, he, hf, -, -, hv, h1⟩ := x0_data hdom hT hg' hσ hτ

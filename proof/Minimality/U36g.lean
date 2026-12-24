@@ -8,15 +8,13 @@ public import Minimality.U36f
 @[expose] public section
 
 /-!
-# a609t: ONE view `V236` for the whole `sigma6 < 0` tie slice, modulo one residue (Carbon A609)
+# The view `V236` at `q, r ≤ 1`: the foot coefficient, the facet signs, `Residue236`
 
 `V236 = footVec (x 2) (x 6) (x 3)`, `lam = footLam (x 2) (x 6) (x 3)`.
-* `lam_lt_r`: `lam < r = oblX6 x 3` (ring identity + `HoleRows.0` + PD; `Y` cancels).
-* `sig6_V236`: the six unconditional facet signs `N0, N1, N5 > 0`, `N3, N6, N8 < 0`.
-* `q1_close .. q4_close`: the four `(N2, N4)` quadrants, rims `![2,6,0]`, `![2,6,0,5]`, `![2,6,4,0]`,
-  `![2,6,4,0,5]` (quadrants 1-3: pairwise distinct depths; quadrant 4: the depths do not alternate).
-* `Residue236 F` (`N2 > 0, N4 > 0`, depths of `6, 4, 0, 5` alternate), `Nondeg236 F` (sign / depth distinctness).
-* `sig6neg_rupert11`.
+* `lam_core_gen`, `lam_bounds`: `1 - q < lam < r = oblX6 x 3` (ring identity + `HoleRows.0` + PD; `Y` cancels).
+* `Sig6 F`: the six facet signs `N0, N1, N5 > 0`, `N3, N6, N8 < 0` at `V236`.
+* `Residue236 F`: `N2 > 0, N4 > 0` and the depths of `6, 4, 0, 5` alternate.  `Tie236.offRes236W_of` closes
+  everything else.
 -/
 
 set_option autoImplicit false

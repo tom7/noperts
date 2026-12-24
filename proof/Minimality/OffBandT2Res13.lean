@@ -5,16 +5,11 @@ public import Minimality.OffBandT2Res12
 @[expose] public section
 
 /-!
-# s674: triangle-normal views V234 and V356 on the X = 0 piece of T2 (`OffBandT2Residual12`)
+# The pinned `X = 0` frame of the off-band tie T2: Gram evaluation and vector forms
 
 Pinned X = 0 frame: `α = x4 - x0`, `β = x5 - x0`, `u = x5 - x2` with `u ⟂ α, β`, `⟪α, x3 - x4⟫ = 0`,
 `⟪β, x3 - x5⟫ = 0` (`X0Pins`), `x4 - x6 = lam u`, `A = |α|²`, `R = |u|²`, `S = s + t - 1`.
-
-* V234: level 0 = `frT = S A u - t R α` (a Euclidean normal of plane 234, i.e. orthogonal to `x3 - x2`, `x4 - x2`),
-  level 1 = `x0 - x1`; rim `2 3 4 6`.  Letters: `d S A < t (lam d - 1) R` (facet 126 up) and the facet-236 letter
-  `0 < S² A + t (t - lam (t - 1)) R`.
-* V356: level 0 = `frS = lam R t (t-1) β - (s-1) S A u` (normal of plane 356), level 1 = `x1 - x0`; rim `2 5 3 6`.
-  Letter: `d (s-1) S A < lam t (d-1)(t-1) R` (facet 126 down); the facet-236 letter follows from branch 1.
+`OffBandT2X0Corner` closes the whole piece with cube corners at `x4` and `x5`.
 -/
 
 set_option autoImplicit false
@@ -588,42 +583,6 @@ private theorem lexAny_of_tri356 (hdom : CoreRestDomain x F s t) (hT : Tail x) (
   refine tri356_core F hs1 ht1 hl0 hd0 he hf hv h1 hx3 hP rfl rfl ?_ hbr
   refine lt_of_mul_lt_mul_left ?_ hd0.le
   linear_combination hρ
-
-/-- The off-band tie T2, open only on `tauB = 0 ∧ Q45HalfPred ∧ branch 1 ∧ N_z < 0` with neither V234
-(facet 126 up and the facet-236 letter) nor V356 (facet 126 down) applicable. -/
-def OffBandT2Residual13 : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-    CoreRestDomain x F s t → Tail x → ⟪F.N 0, x 3 - x 6⟫ < 0 → 0 ≤ Lam2 x →
-      0 ≤ ⟪F.N 2, x 6 - x 3⟫ → 0 ≤ LamD (Yf x) → gdet (x ∘ pi24) < 0 →
-      sigma542 F ≤ tau542 F → sigma542 F = 0 → F.f 4 (x 5) ≤ F.f 4 (x 2) →
-      ⟪x 0, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫ → ⟪x 4, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫ →
-      ⟪x 5, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫ → ⟪x 0, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫ →
-      OffBandT2Wire.tauB (frameY x 1 0 2 6) s t = 0 → T24.Q45HalfPred F →
-      (⟪x 4, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫ ∧ ⟪x 2, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫) →
-      Minimality.OffBandT2Res8.NzY (frameY x 1 0 2 6) < 0 →
-      ¬ (frameY x 1 0 2 6 5 0 * (s + t - 1) * ⟪x 4 - x 0, x 4 - x 0⟫ <
-          t * (frameY x 1 0 2 6 4 0 - 1) * ⟪x 5 - x 2, x 5 - x 2⟫ ∧
-        0 < frameY x 1 0 2 6 5 0 * (s + t - 1) ^ 2 * ⟪x 4 - x 0, x 4 - x 0⟫ +
-          t * (frameY x 1 0 2 6 5 0 * t - frameY x 1 0 2 6 4 0 * (t - 1)) * ⟪x 5 - x 2, x 5 - x 2⟫) →
-      frameY x 1 0 2 6 4 0 * t * (frameY x 1 0 2 6 5 0 - 1) * (t - 1) * ⟪x 5 - x 2, x 5 - x 2⟫ ≤
-        frameY x 1 0 2 6 5 0 ^ 2 * (s - 1) * (s + t - 1) * ⟪x 4 - x 0, x 4 - x 0⟫ →
-      ¬ IsRupert (univ.image x) →
-      (CellA5 (shY (frameY x 1 0 2 6)) ∨ CellA8 (shY (frameY x 1 0 2 6)) ∨
-          ∃ lam, CertOK9 (shY (frameY x 1 0 2 6)) lam)
-
-theorem residual12_of_residual13 (h : OffBandT2Residual13) : OffBandT2Res12.OffBandT2Residual12 := by
-  intro x F s t hdom hT h0 hL hC hLD hg' hst hσ hb h02 h46 h52 h06 hτ hq hpat hNz hNR
-  by_cases c1 : frameY x 1 0 2 6 5 0 * (s + t - 1) * ⟪x 4 - x 0, x 4 - x 0⟫ <
-        t * (frameY x 1 0 2 6 4 0 - 1) * ⟪x 5 - x 2, x 5 - x 2⟫ ∧
-      0 < frameY x 1 0 2 6 5 0 * (s + t - 1) ^ 2 * ⟪x 4 - x 0, x 4 - x 0⟫ +
-        t * (frameY x 1 0 2 6 5 0 * t - frameY x 1 0 2 6 4 0 * (t - 1)) * ⟪x 5 - x 2, x 5 - x 2⟫
-  · exact (hNR (T24.EM.isRupert_of_lexAny F
-      (lexAny_of_tri234 hdom hT hL hLD hg' hst hσ hτ hNR c1.1 c1.2))).elim
-  by_cases c2 : frameY x 1 0 2 6 5 0 ^ 2 * (s - 1) * (s + t - 1) * ⟪x 4 - x 0, x 4 - x 0⟫ <
-      frameY x 1 0 2 6 4 0 * t * (frameY x 1 0 2 6 5 0 - 1) * (t - 1) * ⟪x 5 - x 2, x 5 - x 2⟫
-  · exact (hNR (T24.EM.isRupert_of_lexAny F
-      (lexAny_of_tri356 hdom hT hL hLD hg' hst hσ hτ hNR hpat.2 c2))).elim
-  exact h x F s t hdom hT h0 hL hC hLD hg' hst hσ hb h02 h46 h52 h06 hτ hq hpat hNz c1 (not_lt.1 c2) hNR
 
 end Wire
 

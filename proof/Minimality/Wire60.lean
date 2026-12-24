@@ -18,12 +18,9 @@ Split (every leaf below is a `def ... : Prop`; `open58Small_of_wire` is proved f
 * Cell 1 (`q, r ≤ 1`, box `B` = `L1a ∧ R1a` / `L1b ∧ R1a` / `L1b ∧ R1b`; on `q, r ≤ 1` these are
   `a + b > 1 ∧ d + f > 1` / `FlatL ∧ d + f > 1` / `FlatL ∧ FlatR`, `boxes_qr`): `HoleRows` holds on all of
   `C ∧ q, r ≤ 1` (`holeRows_of_qr`: rows 0, 1 are `A8.z0_le_of_r_le`, rows 4, 5 its mirror), then
-  `Residue236` -> A20 endpoint (3) / mirror (4) -> leaf `Res236W`;  `¬ Residue236 ∧ Nondeg236` -> `U36g` with
-  `r ≤ 1` (`sig6neg_rupert11_le`: `r < 1` is not needed);  `¬ Residue236 ∧ ¬ Nondeg236` -> leaf `Tie236W`.
+  `Residue236` -> A20 endpoint (3) / mirror (4) -> leaf `Res236W`;  `¬ Residue236` -> leaf `OffRes236W`.
   No boundary leaf `q = 1` / `r = 1` remains.
-* Crown (`C ∧ q ≤ 1 < r`): strict `z2 < z0` (= `BoxL2`) -> B17 F5 sector A -> `T246B.t246m_close` -> leaves
-  `CrownStrictNoT246` (its hypotheses fail), `CrownStrictT246Bad` (one of its 11 bad sign patterns), both with the
-  B17E5 survivors (48), (35);
+* Crown (`C ∧ q ≤ 1 < r`): strict `z2 < z0` (= `BoxL2`) -> leaf `A11.CrownARgt1Strict`;
   non-strict (`z0 = z2`, = `BoxL1`) -> `BoxR1` (from `q ≤ 1`) -> four box corners (`CrownNS`); on `L1a ∧ R1a ∧ a > 1`
   the Cell-2 assembly `C2A9.cell2_rupert_mod3` with the existing leaves `C2K0.C2ResK0R`, `A11.C2ResTie`.
 -/
@@ -65,18 +62,6 @@ theorem sig6_V236_le (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hR : LC126Red.HoleRo
   have c3 : footLam (x 2) (x 6) (x 3) < 1 := by linarith
   exact ⟨U36g.n0_V236 F c2, U36f.n1_V236 F c1, U36f.n5_V236 F, U36f.n3_V236 F c0 c3, U36f.n6_V236 F c0,
     U36g.n8_V236 F c3⟩
-
-/-- `U36g.sig6neg_rupert11` with `r ≤ 1`. -/
-theorem sig6neg_rupert11_le (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hR : LC126Red.HoleRows x)
-    (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hnd : U36g.Nondeg236 F) (hres : ¬ U36g.Residue236 F) :
-    LCTriAny F := by
-  have hS := sig6_V236_le F hO hR (by rw [← yq F]; exact hq) (by rw [← yr F]; exact hr)
-  obtain ⟨d2, d4, n64, n60, n65, n40, n45, n05⟩ := hnd
-  rcases lt_or_gt_of_ne d2 with h2 | h2 <;> rcases lt_or_gt_of_ne d4 with h4 | h4
-  · exact U36g.q1_close hS h2 h4 n60
-  · exact U36g.q3_close hS h2 h4 n64 n60 n40
-  · exact U36g.q2_close hS h2 h4 n60 n65 n05
-  · exact U36g.q4_close hS h2 h4 n64 n60 n65 n40 n45 n05 (fun hA => hres ⟨h2, h4, hA⟩)
 
 /-! ### `HoleRows` on all of `C ∧ q, r ≤ 1` (no `Cell1Wire`): rows 0, 1 are `z0 ≤ z2`, `z0 ≤ z4` at `b'`
 (`A8.z0_le_of_r_le`), rows 4, 5 the same at the mirror. -/
@@ -146,10 +131,10 @@ theorem holeRows_of_qr {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomai
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) : LC126Red.HoleRows x :=
   holeRows_of F hCR.1 (ChainTails3.cbarIn_of_coreRestDomain hCR) hCR.2.1.1.2.2.2.1 hq hr
 
-/-- **Leaf**: the ties at `V236` outside `Residue236`, `q, r ≤ 1`. -/
-def Tie236W (B : BoxP) : Prop :=
+/-- **Leaf**: everything outside `Residue236`, `q, r ≤ 1`. -/
+def OffRes236W (B : BoxP) : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), CoreRestDomain x F s t → B x F →
-    Yf x 3 1 ≤ 1 → Yf x 3 2 ≤ 1 → ¬ U36g.Residue236 F → ¬ U36g.Nondeg236 F → False
+    Yf x 3 1 ≤ 1 → Yf x 3 2 ≤ 1 → ¬ U36g.Residue236 F → False
 
 /-- **Leaf**: `Residue236` with both A20 endpoints failing, `q, r ≤ 1`. -/
 def Res236W (B : BoxP) : Prop :=
@@ -159,7 +144,7 @@ def Res236W (B : BoxP) : Prop :=
     ¬ ⟪x 6, A20Mirror.a20ViewMirror F⟫ < ⟪x 0, A20Mirror.a20ViewMirror F⟫ → False
 
 /-- **Cell 1 for a box `B`**: `C ∧ B ∧ q, r ≤ 1` is empty given the two leaves. -/
-private theorem cell1_of (B : BoxP) (hT : Tie236W B) (hRes : Res236W B) {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
+private theorem cell1_of (B : BoxP) (hT : OffRes236W B) (hRes : Res236W B) {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (hCR : CoreRestDomain x F s t) (hB : B x F) (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) : False := by
   have hHR := holeRows_of_qr hCR hq hr
   have hO : OB1 x := hCR.1
@@ -173,28 +158,9 @@ private theorem cell1_of (B : BoxP) (hT : Tie236W B) (hRes : Res236W B) {F : S0x
     by_cases e4 : ⟪x 6, A20Mirror.a20ViewMirror F⟫ < ⟪x 0, A20Mirror.a20ViewMirror F⟫
     · exact hLx (A20Mirror.a20_lexAny_mirror' F hO hHR hq' ho hR.1 hR.2.1 e4)
     exact hRes x F s t hCR hB hq hr hR e3 e4
-  · by_cases hnd : U36g.Nondeg236 F
-    · exact hCR.2.2.1 (sig6neg_rupert11_le F hO hHR hq hr hnd hR)
-    · exact hT x F s t hCR hB hq hr hR hnd
+  · exact hT x F s t hCR hB hq hr hR
 
 /-! ## Crown leaves (`C ∧ q ≤ 1 < r`) -/
-
-/-- B17 F5 sector A at `F5 = x5 - x0`: `N5, N8 < 0 < N7` and `RobUni` of the rim `2-5-3-6`. -/
-def F5SectorA (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
-  ⟪F.N 5, x 5 - x 0⟫ < 0 ∧ ⟪F.N 8, x 5 - x 0⟫ < 0 ∧ 0 < ⟪F.N 7, x 5 - x 0⟫ ∧
-    RobUni (fun i : ZMod 4 => ⟪x (![2, 5, 3, 6] i), x 5 - x 0⟫)
-
-/-- Intermediate (split further by `T246B`): the strict crown (`z2 < z0`, i.e. `BoxL2`) outside B17 F5 sector A. -/
-def CrownStrictNoF5 : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), CoreRestDomain x F s t →
-    Yf x 3 1 ≤ 1 → 1 < Yf x 3 2 → 0 ≤ ⟪F.N 3, C2E9.bE9 x⟫ → 0 < ⟪F.N 2, x 6 - x 3⟫ →
-    ⟪x 2, C2E9.bE9 x⟫ < ⟪x 0, C2E9.bE9 x⟫ → C2Asm.CrownA x → ¬ F5SectorA x F → False
-
-/-- The hypotheses of `T246B.t246m_close` beyond `OB1`, `CbarIn`, `BoxL2` (view `bM x`, normal of plane `256`). -/
-def T246Cond (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
-  FootView126.h126 x 5 < 1 ∧ -Gm x 0 2 ≤ Gm x 1 1 - Gm x 0 1 - Gm x 1 2 ∧ ⟪F.N 6, T246B.bM x⟫ < 0 ∧
-    ⟪x 4 - x 6, T246B.bM x⟫ ≠ 0 ∧ ⟪F.N 2, T246B.bM x⟫ ≠ 0 ∧ ⟪F.N 3, T246B.bM x⟫ ≠ 0 ∧
-    ⟪F.N 4, T246B.bM x⟫ ≠ 0 ∧ ⟪F.N 8, T246B.bM x⟫ ≠ 0
 
 /-- B17 survivor (48) of the E5 split (`B17.b17_e5`, holds on all of `C ∧ BoxL2`). -/
 def Surv48 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
@@ -203,20 +169,6 @@ def Surv48 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
 /-- B17 survivor (35) of the V36 edge view (`B17.b17_v36`, holds on all of `C ∧ BoxL2`). -/
 def Surv35 (x : Fin 7 → ℝ³) : Prop :=
   0 ≤ ⟪x 4 - x 0, x 3 - x 6⟫ ∨ ⟪x 4 - x 0, x 3 - x 6⟫ ≤ ⟪x 6 - x 0, x 3 - x 6⟫
-
-/-- **Leaf**: strict crown, F5 sector A fails, the `T246B` hypotheses fail (B17 survivors (48), (35)). -/
-def CrownStrictNoT246 : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), CoreRestDomain x F s t →
-    Yf x 3 1 ≤ 1 → 1 < Yf x 3 2 → 0 ≤ ⟪F.N 3, C2E9.bE9 x⟫ → 0 < ⟪F.N 2, x 6 - x 3⟫ →
-    ⟪x 2, C2E9.bE9 x⟫ < ⟪x 0, C2E9.bE9 x⟫ → C2Asm.CrownA x → ¬ F5SectorA x F → ¬ T246Cond x F → Surv48 x F →
-    Surv35 x → False
-
-/-- **Leaf**: strict crown, F5 sector A fails, `T246B` applies but lands in one of the 11 bad sign patterns. -/
-def CrownStrictT246Bad : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), CoreRestDomain x F s t →
-    Yf x 3 1 ≤ 1 → 1 < Yf x 3 2 → 0 ≤ ⟪F.N 3, C2E9.bE9 x⟫ → 0 < ⟪F.N 2, x 6 - x 3⟫ →
-    ⟪x 2, C2E9.bE9 x⟫ < ⟪x 0, C2E9.bE9 x⟫ → C2Asm.CrownA x → ¬ F5SectorA x F → T246Cond x F →
-    T246M.T246mBad (sym24 F) (T246B.bM x) → Surv48 x F → Surv35 x → False
 
 /-- **Leaf family**: the non-strict crown (`¬ z2 < z0`) inside a box corner `B`. -/
 def CrownNS (B : BoxP) : Prop :=
@@ -233,30 +185,6 @@ def Rem2B : BoxP := fun x F => BoxL1a x F ∧ BoxR1a x F ∧ Yf x 4 0 ≤ 1
 def MixRB : BoxP := fun x F => BoxL1a x F ∧ BoxR1b x F
 
 /-! ## Crown wiring -/
-
-private theorem strict_of_noF5 (h : CrownStrictNoF5) : A11.CrownARgt1Strict := by
-  intro x F s t hCR hq hr hk h2 h20 hA
-  by_cases hF : F5SectorA x F
-  · exact hCR.2.1.1.2.2.2.1 (B17.f5_sectorA_lexAny F hF.1 hF.2.1 hF.2.2.1 hF.2.2.2)
-  · exact h x F s t hCR hq hr hk h2 h20 hA hF
-
-/-- The strict crown is `BoxL2`. -/
-private theorem boxL2_of_strict {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (h20 : ⟪x 2, C2E9.bE9 x⟫ < ⟪x 0, C2E9.bE9 x⟫) : BoxL2 x F :=
-  ⟨A8.n4V_nonpos hCR, lt_of_not_ge fun h => absurd ((C2CrownA.n7_V012_nonpos_iff F).1 h) (not_le.2 h20)⟩
-
-private theorem noF5_of (hN : CrownStrictNoT246) (hB : CrownStrictT246Bad) : CrownStrictNoF5 := by
-  intro x F s t hCR hq hr hk h2 h20 hA hF
-  have hb := boxL2_of_strict hCR h20
-  have s48 : Surv48 x F := B17.b17_e5 hCR hb
-  have s35 : Surv35 x := B17.b17_v36 hCR hb
-  by_cases hT : T246Cond x F
-  · obtain ⟨hh, hj, f6, t4, n2, n3, n4, n8⟩ := hT
-    rcases T246B.t246m_close F hCR.1 (ChainTails3.cbarIn_of_coreRestDomain hCR) hb
-      hh hj f6 t4 n2 n3 n4 n8 with hL | hBad
-    · exact hCR.2.1.1.2.2.2.1 (Sym.lexAny_sym F hL)
-    · exact hB x F s t hCR hq hr hk h2 h20 hA hF ⟨hh, hj, f6, t4, n2, n3, n4, n8⟩ hBad s48 s35
-  · exact hN x F s t hCR hq hr hk h2 h20 hA hF hT s48 s35
 
 private theorem empty_of_strict_nonstrict (hS : A11.CrownARgt1Strict) (hN : CrownARgt1NonStrict) :
     A11.CrownARgt1Empty := by
@@ -345,13 +273,12 @@ private theorem crownNS_tt_iff : CrownNS TTB ↔ RGt1Empty TTB := crownNS_iff TT
 
 /-- **The type-24 root without the box split of `q, r ≤ 1`**: `CoreRest` from the two Cell-1 leaves and the crown
 leaves.  The crown leaves give `r ≤ 1`, hence (at the mirror) `q ≤ 1` (`A11.coreRest_qr_le`), and `cell1_of` closes. -/
-theorem coreRest_of_wire (hT : Tie236W (fun _ _ => True)) (hR : Res236W (fun _ _ => True))
-    (hSN : CrownStrictNoT246) (hSB : CrownStrictT246Bad)
-    (hK0 : C2K0.C2ResK0R) (hTie : A11.C2ResTie) (hRem : A8.P10Rem2Small) (hMR : RGt1Empty MixRB)
+theorem coreRest_of_wire (hT : OffRes236W (fun _ _ => True)) (hR : Res236W (fun _ _ => True))
+    (hS : A11.CrownARgt1Strict) (hK0 : C2K0.C2ResK0R) (hTie : A11.C2ResTie) (hRem : A8.P10Rem2Small) (hMR : RGt1Empty MixRB)
     (hML : RGt1Empty MixB) (hTT : RGt1Empty TTB) : T24.ChamberAssembly.CoreRest := by
   intro x F hO hH hL hF s t hs ht hx3 hnR
   have hCR : CoreRestDomain x F s t := ⟨hO, hH, hL, hF, hs, ht, hx3, hnR⟩
-  have hE := empty_of_strict_nonstrict (strict_of_noF5 (noF5_of hSN hSB))
+  have hE := empty_of_strict_nonstrict hS
     (nonstrict_of hK0 hTie (crownNS_rem2_iff.2 hRem) (crownNS_mixR_iff.2 hMR) (crownNS_mixL_iff.2 hML)
       (crownNS_tt_iff.2 hTT))
   obtain ⟨hq, hr⟩ := A11.coreRest_qr_le hE hCR

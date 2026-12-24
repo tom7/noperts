@@ -840,8 +840,10 @@ def WallN4Rest : Prop :=
       LL x (Vv x) (x 2 - x 6) (-F.N 7) 0 5) →
     ¬ (⟪x 2, Vv x⟫ < ⟪x 0, Vv x⟫ ∧ ⟪x 2 - x 6, x 0 - x 6⟫ < 0) → False
 
-theorem tie236W_of (hE : ExcW) (hW2 : WallN2Rest) (hW4 : WallN4Rest) : Wire60.Tie236W (fun _ _ => True) := by
-  intro x F s t hCR _ hq hr hR _
+/-- The view `V236` closes every point outside `Residue236` except the three residues above. -/
+theorem offRes236W_of (hE : ExcW) (hW2 : WallN2Rest) (hW4 : WallN4Rest) :
+    Wire60.OffRes236W (fun _ _ => True) := by
+  intro x F s t hCR _ hq hr hR
   have hO : OB1 x := hCR.1
   have hHR := Wire60.holeRows_of_qr hCR hq hr
   have hS : U36g.Sig6 F :=

@@ -92,7 +92,7 @@ theorem t_eq_one {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
   have := (mul_eq_zero.1 h0).resolve_right (Dv_ne F hs ht hx3)
   linarith
 
-/-! ### (1) the full-binder gap -/
+/-! ### (1) the statement -/
 
 /-- All binders of `MidG0SeamR6'` at `γ = 0` (as passed by `seamCRupert_of_gaps`). -/
 structure T1Ctx (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop where
@@ -118,30 +118,11 @@ structure T1Ctx (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Pro
 def SeamT1R6' : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), T1Ctx x F s t → IsRupert (univ.image x)
 
-/-! ### (2) the four residue Props -/
 
-def SeamT1KappaZero : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), T1Ctx x F s t →
-    (∀ B A : ℝ, Coord x B A s t → 1 - A - s * B = 0) → IsRupert (univ.image x)
+/-! ### (2) positive `kappa` -/
 
-def SeamT1SOne : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), T1Ctx x F s t → s = 1 →
-    (∀ B A : ℝ, Coord x B A s t → 1 - A - s * B < 0) → IsRupert (univ.image x)
-
-def SeamT1GeNeg : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), T1Ctx x F s t → s < 1 →
-    ¬ (frameY x 1 0 2 6 4 2 < frameY x 1 0 2 6 3 2) →
-    (∀ B A : ℝ, Coord x B A s t → 1 - A - s * B < 0) → IsRupert (univ.image x)
-
-def SeamT1AeqB : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), T1Ctx x F s t → s < 1 →
-    frameY x 1 0 2 6 4 2 < frameY x 1 0 2 6 3 2 →
-    (∀ B A : ℝ, Coord x B A s t → 1 - A - s * B < 0) →
-    (∀ B A : ℝ, Coord x B A s t → A = B) → IsRupert (univ.image x)
-
-/-! ### (3) assembly -/
-
-private theorem pos_any {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+/-- `kappa > 0` closes the seam at `t = 1`, in both orientations. -/
+theorem pos_any {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hs : 0 < s) (ht : t = 1) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hg : gdet x = 0) (h60 : ⟪x 6, x 3 - x 2⟫ < ⟪x 0, x 3 - x 2⟫)
     (h5 : ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫)
@@ -163,34 +144,5 @@ private theorem pos_any {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : �
     · intro B A C; exact hκ B A (coord_neg C)
   · exact isRupert_seam_t1_kappa_pos F hs ht hx3 hg hpos h60 h5 hκ
 
-theorem seamT1R6'_of_res (h0 : SeamT1KappaZero) (h1 : SeamT1SOne) (h2 : SeamT1GeNeg)
-    (h3 : SeamT1AeqB) : SeamT1R6' := by
-  intro x F s t ctx
-  obtain ⟨_, _, _, _, hs, ht0, hx3, _⟩ := id ctx.hM.1
-  have ht : t = 1 := t_eq_one F hs ht0 hx3 ctx.hg ctx.hγ
-  obtain ⟨B0, A0, C0, hB0, hA0, hA1⟩ := seam_base0 F hs ht0 hx3 ctx.hg
-  have hDv := Dv_ne F hs ht0 hx3
-  have U : ∀ {B A : ℝ}, Coord x B A s t → B = B0 ∧ A = A0 := fun C => coord_unique hDv C C0
-  have key : ∀ (P : ℝ → ℝ → Prop), P B0 A0 → ∀ B A : ℝ, Coord x B A s t → P B A := by
-    intro P hP B A C; obtain ⟨rfl, rfl⟩ := U C; exact hP
-  rcases lt_trichotomy 0 (1 - A0 - s * B0) with hk | hk | hk
-  · exact pos_any F hs ht hx3 ctx.hg ctx.h60 ctx.h5
-      (key (fun B A => 0 < 1 - A - s * B) hk)
-  · exact h0 x F s t ctx (key (fun B A => 1 - A - s * B = 0) hk.symm)
-  · have hκ := key (fun B A => 1 - A - s * B < 0) hk
-    rcases lt_trichotomy s 1 with hs1 | hs1 | hs1
-    · by_cases hcr : frameY x 1 0 2 6 4 2 < frameY x 1 0 2 6 3 2
-      · rcases lt_trichotomy A0 B0 with hab | hab | hab
-        · exact isRupert_seam_t1_s_lt_one_AltB' F hs hs1 ht hx3 ctx.hg ctx.h5 ctx.ha5 ctx.ha56
-            ctx.h40 ctx.h40' hκ (key (fun B A => A < B) hab) hcr ctx.hS
-        · exact h3 x F s t ctx hs1 hcr hκ (key (fun B A => A = B) hab)
-        · exact isRupert_seam_t1_s_lt_one_AgtB' F hs hs1 ht hx3 ctx.hg ctx.h5 ctx.ha5 ctx.ha56
-            ctx.h40 ctx.h40' hκ (key (fun B A => B < A) hab) hcr ctx.hS
-      · exact h2 x F s t ctx hs1 hcr hκ
-    · exact h1 x F s t ctx hs1 hκ
-    · exact isRupert_seam_t1_s_gt_one F hs1 ht hx3 ctx.hg ctx.h5 ctx.ha5 ctx.ha56 ctx.h40
-        ctx.h40' ctx.h43 hκ ctx.hS
-
-/-! ### (4) core and wire -/
 
 end Minimality.SeamT1Wire

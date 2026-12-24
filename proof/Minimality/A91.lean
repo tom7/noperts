@@ -9,8 +9,8 @@ set_option autoImplicit false
 /-!
 # A91: the transition lemma for the wall branch `1 <= s`, `V > U`, `t < 1` (Astra A82 sec. 2b)
 
-Target: `z6_pos91` (`0 < z6(T(L0))`, the only consequence of `Trans15` that `wall_s_ge` uses) from `¬ LexAny`,
-and `wall_s_ge'` (A89's `wall_s_ge` with `z6_pos91` instead of `Trans15`).
+Target: `z6_pos91` (`0 < z6(T(L0))`) from `¬ LexAny`,
+and the wall branch `1 <= s` (`wall_s_ge'`).
 Route: views `T(X,Y) = -A + X B + Y C` on the plane `n2 = 0`; region `Omega`; `n6 * B3 >= 0` there (two closers);
 the affine sign lemma `g_nonneg` (proved below); the limit to `P = (j/k, 0)`; algebra to (15).
 -/
@@ -830,7 +830,7 @@ theorem z6_pos91 (c : Ctx x F s t) (_ht : t < 1) (hs1 : 1 ≤ s)
   simp only [Set.mem_ofPred_eq] at this
   linarith
 
-/-- **the wall branch `1 <= s`**, with `z6_pos91` in place of `Trans15`. -/
+/-- **the wall branch `1 <= s`**. -/
 theorem wall_s_ge' (c : Ctx x F s t) (ht : t < 1) (hs1 : 1 ≤ s) : Gen.SplitAny F := by
   have a := scalarsG c
   by_cases hg : 0 < ⟪x 3 - x 2, x 3 - x 6⟫ ∨ A59.Guard x
@@ -851,16 +851,16 @@ theorem wall_s_ge' (c : Ctx x F s t) (ht : t < 1) (hs1 : 1 ≤ s) : Gen.SplitAny
     · exact (Tdet36A F).2 (by obtain ⟨h1, -⟩ := L0_facts a.1 a.2.1 a.2.2.2 hG; simp only [sdOf] at h1 ⊢; unfold WallEdges.hh at h1; linarith)
 
 
-/-- `A89.resRefl3_of` without `A89.Trans15`: the `s >= 1` branch is `wall_s_ge'` (z6 > 0 from ¬LexAny). -/
+/-- `ResRefl4` closes `ResRefl3`: the `s >= 1` branch is `wall_s_ge'` (z6 > 0 from ¬LexAny). -/
 theorem resRefl3_of' (h4 : A89.ResRefl4) : A87.ResRefl3 := by
-  intro x F s t hN hC h12 hS hd hχ hor
+  intro x F s t hN hC h12 hd hχ hor
   by_cases hV : 0 < ⟪F.N 3, x 6 - x 2⟫
   · by_cases ht : t < 1
     · rcases hor with h | h | h
       · linarith
       · exact A48b.noSplit_of_dom F hN.1 (wall_s_ge' ⟨hN, hC, h12, hd, hχ, hV⟩ ht h)
       · linarith
-    · exact h4 x F s t hN hC h12 hS hd hχ (Or.inr (not_lt.1 ht))
-  · exact h4 x F s t hN hC h12 hS hd hχ (Or.inl (not_lt.1 hV))
+    · exact h4 x F s t hN hC h12 hd hχ (Or.inr (not_lt.1 ht))
+  · exact h4 x F s t hN hC h12 hd hχ (Or.inl (not_lt.1 hV))
 
 end Minimality.A91

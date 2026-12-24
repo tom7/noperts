@@ -44,9 +44,7 @@ def Open24Rupert : Prop :=
     (hh : ∀ t i, (i ∈ s0x_S24 t → fs t (x i) = 0) ∧ (i ∉ s0x_S24 t → fs t (x i) < 0)),
     Hole24 x (mkFac24 fs hh) → IsRupert (univ.image x)
 
-/-- [PROVED] What the main theorem's type-24 case needs: from the Rupert form, a hole point is not a nopert.
-(In `Minimality.lean` the type-24 case also has "no face has an admissible view" (`byThm5Faces`) and injectivity of
-`x` as hypotheses; an attempt may use them, this statement does not need them.) -/
+/-- [PROVED] What the main theorem's type-24 case needs: from the Rupert form, a hole point is not a nopert. -/
 theorem main_of_open24Rupert (h : Open24Rupert) {x : Fin 7 → ℝ³} {fs : Fin 9 → ℝ³ →ᵃ[ℝ] ℝ}
     {hh : ∀ t i, (i ∈ s0x_S24 t → fs t (x i) = 0) ∧ (i ∉ s0x_S24 t → fs t (x i) < 0)}
     (hN : IsNopert (univ.image x)) (hH : Hole24 x (mkFac24 fs hh)) : False :=

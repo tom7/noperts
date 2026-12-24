@@ -483,15 +483,17 @@ theorem wall_delta_nonneg {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : A54.N2Hyp x 
 /-! ## (4) the reduced leaf -/
 
 open Minimality.A54 Minimality.A57 Minimality.A47 in
-/-- The residue left after A75: `delta = 0` and `chi <= H` (the triangle `026` non-obtuse and normal to `V`). -/
+/-- The residue of `A54.ResB` left after A75: `delta = 0` and `chi <= H` (the triangle `026` non-obtuse and
+normal to `V`). -/
 def ResRefl2 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), N2Hyp x F s t →
   Cover11 (B5 x) (B4 x) (pp x) (ys F) →
   Residue12 (QQ x) (WallEdges.dlt x) (PP x) (pp x) (ys F) (D5 x) (WallEdges.lam x) (e5 x) (D4 x) (1 - WallEdges.lam x) (e4 x) →
-  ¬ StrictTan x F → ⟪x 0, Tie236.Vv x⟫ = ⟪x 2, Tie236.Vv x⟫ →
+  ⟪x 0, Tie236.Vv x⟫ = ⟪x 2, Tie236.Vv x⟫ →
   WallEdges.chi x ≤ ⟪x 0 - x 2, x 0 - x 2⟫ → False
 
-theorem resRefl_of (h : ResRefl2) : A57.ResRefl := by
-  intro x F s t hN hC h12 hS
+/-- `ResRefl2` closes the N2 wall leaf `A54.ResB`. -/
+theorem resB_of (h : ResRefl2) : A54.ResB := by
+  intro x F s t hN hC h12
   have hCR := hN.1
   by_cases hd : ⟪x 2, Tie236.Vv x⟫ < ⟪x 0, Tie236.Vv x⟫
   · exact A48b.noSplit_of_dom F hCR (wall_deltaPos hN hd)
@@ -500,6 +502,6 @@ theorem resRefl_of (h : ResRefl2) : A57.ResRefl := by
     · rcases wall_delta0_chiGt hN hd0 hχ with hs | hl
       · exact A48b.noSplit_of_dom F hCR hs
       · exact hCR.2.1.1.2.2.2.1 hl
-    · exact h x F s t hN hC h12 hS hd0 (not_lt.1 hχ)
+    · exact h x F s t hN hC h12 hd0 (not_lt.1 hχ)
 
 end Minimality.A75

@@ -7,7 +7,7 @@ public import Minimality.FootView126
 @[expose] public section
 
 /-!
-# t246b: bridge `T246M.t246m_lexAny` to the concrete t246.m view on `BoxL2 ∧ h126(5) < 1`
+# The covector `bM` of the plane `246`
 
 `bM x` is the covector with `⟪x 0 - x 1, b⟫ = e + f - 1`, `⟪x 2 - x 1, b⟫ = ⟪x 6 - x 1, b⟫ = -d`
 (`(d, e, f) = Yf x 5`), i.e. `b = Σ coef_a E_a` with `G coef = (e+f-1, -d, -d)`.

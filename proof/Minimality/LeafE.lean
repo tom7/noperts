@@ -149,7 +149,7 @@ theorem frame_core (e0 e2 e6 : ℝ³) (p q r o : ℝ) (ho : 0 < o) (hr : 1 < r) 
   linear_combination (-(p * ⟪e0, e0⟫ + (q - 1) * ⟪e0, e2⟫ + r * ⟪e0, e6⟫)) * hpo + (-q) * horth
 
 theorem c2ResK0R_closed : C2K0.C2ResK0R := by
-  intro x F s t C hk htie h30 hu hN8 hE
+  intro x F s t C hk htie h30
   obtain ⟨hCR, -, -, hR, -, -, hq, hr, -, -, -⟩ := id C
   obtain ⟨-, y31, y32⟩ := TailK1aClose.yf_obl F 3
   have hq' : oblX2 x 3 ≤ 1 := by rw [← y31]; exact hq

@@ -6,13 +6,13 @@ public import Minimality.Type24ViewGen
 @[expose] public section
 
 /-!
-# s174: the `g = 0` middle piece below `z0` (scratch, not in the tree)
+# The `g = 0` middle piece below `z0`
 
 At `g = 0` (`⟪N4, u⟫ = 0`, `u = x3 - x2`), `z_i = ⟪x_i, u⟫`:
-* `z0 < z5` or `z0 < z6`: view A (`isRupert_mid_g0_up`, s173).
+* `z0 < z5` or `z0 < z6`: view A (`isRupert_mid_g0_up`).
 * `z5 < z0`, `z6 ≤ z0`: view P = `(u, x2 - x0, 0)` on the pentagon rim `![0,5,2,6,4]`
   (`U = {D,G,H,I}`, `Dn = {A,B,C,E,F}`) when `z5 < z4`, else view A (`z3 < z5`).
-* left: the seam `z5 = z0` (`z6 ≤ z0`); view A closes its part `⟪x5 - x0, x2 - x0⟫ < 0`.
+* the seam `z5 = z0` (`z6 ≤ z0`) is `MidG0Seam`; `MidG0Seam.lean` treats it.
 -/
 
 set_option autoImplicit false
@@ -197,119 +197,12 @@ private theorem isRupert_mid_g0_down {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24
     · exact ⟨(2, 1), by decide, Or.inl (by simpa [cQuad23] using sub_pos.mpr h35)⟩
     · exact ⟨(0, 1), by decide, Or.inl (by simpa [cQuad23] using sub_pos.mpr h5)⟩
 
-/-- Seam part: `z5 = z0` and `⟪x5 - x0, x2 - x0⟫ < 0` close by view A (second key breaks the tie). -/
-private theorem isRupert_mid_g0_seamA {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
-    (hs : 0 < s) (ht : 0 < t) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hB : ⟪F.N 1, x 3 - x 2⟫ < 0) (hE0 : ⟪F.N 4, x 3 - x 2⟫ = 0)
-    (h5 : ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫) (hw : ⟪x 5 - x 0, x 2 - x 0⟫ < 0) :
-    IsRupert (univ.image x) := by
-  obtain ⟨a0, a2, a3, m5, m6, ha0, ha2, ha3, hm5, hm6, hasum, hmsum, heq⟩ :=
-    hpierce_of_facts F hs ht hx3
-  have hdot := congrArg (fun v => ⟪v, x 3 - x 2⟫) heq
-  simp only [inner_add_left, real_inner_smul_left] at hdot
-  have h23 : ⟪x 2, x 3 - x 2⟫ < ⟪x 3, x 3 - x 2⟫ := by
-    have hne : x 3 - x 2 ≠ 0 := sub_ne_zero.mpr (fun h =>
-      absurd (EdgeViewLink.inj_of_fac24 F (a₁ := 3) (a₂ := 2) h) (by decide))
-    have hpos : 0 < ⟪x 3 - x 2, x 3 - x 2⟫ := real_inner_self_pos.mpr hne
-    rw [inner_sub_left] at hpos; linarith
-  obtain ⟨L1, -⟩ := mid_firstkey ha0 ha2 ha3 hm5 hm6 hasum hmsum hdot h23
-  have hw' : ⟪x 0, x 0 - x 2⟫ < ⟪x 5, x 0 - x 2⟫ := by
-    have e : ⟪x 5 - x 0, x 2 - x 0⟫ = ⟪x 0, x 0 - x 2⟫ - ⟪x 5, x 0 - x 2⟫ := by
-      rw [← neg_sub (x 0) (x 2), inner_neg_right, inner_sub_left]; ring
-    linarith
-  refine isRupert_mid_viewA_g0 F hB hE0 (LexCell.robUniLex_four_of_mixed ?_ ?_)
-  · refine ⟨(0, 1), by decide, Or.inr ⟨?_, Or.inl ?_⟩⟩
-    · simp [cQuad23, h5]
-    · simpa [cQuad23] using sub_pos.mpr hw'
-  · rcases L1 with h | h | h | h
-    · exact ⟨(2, 1), by decide, Or.inl (by simpa [cQuad23] using sub_pos.mpr h)⟩
-    · exact ⟨(2, 3), by decide, Or.inl (by simpa [cQuad23] using sub_pos.mpr h)⟩
-    · exact absurd h (by rw [h5]; exact lt_irrefl _)
-    · exact ⟨(0, 3), by decide, Or.inl (by simpa [cQuad23] using sub_pos.mpr h)⟩
-
-/-- View A'': `LexCell` on rim `![0,5,3,6]` at `(x3 - x2, x6 - x2, x5 - x2)` (`g = 0`; `H` edge-on
-to second order, down at third; `E` up and `G` down at second order). -/
-private theorem isRupert_mid_viewA2_g0 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (hB : ⟪F.N 1, x 3 - x 2⟫ < 0) (hE0 : ⟪F.N 4, x 3 - x 2⟫ = 0)
-    (hR : RobUniLex (fun i => (⟪x (cQuad23 i), x 3 - x 2⟫, ⟪x (cQuad23 i), x 6 - x 2⟫,
-      ⟪x (cQuad23 i), x 5 - x 2⟫))) :
-    IsRupert (univ.image x) := by
-  let U0 : Finset (Fin 9) := {3, 4, 8}
-  let Dn0 : Finset (Fin 9) := {0, 1, 2, 5, 6, 7}
-  have hcyc : S0xCycUD s0x_S24 cQuad23 U0 Dn0 := by decide
-  refine LexCell.isRupert_of_lexCell (by norm_num : 4 ≤ 4) F
-    (EdgeViewLink.inj_of_fac24 F) inj_cQuad23 hcyc (x 3 - x 2) (x 6 - x 2) (x 5 - x 2) ?_ ?_ hR
-  · intro t ht
-    simp only [U0, Finset.mem_insert, Finset.mem_singleton] at ht
-    rcases ht with rfl | rfl | rfl
-    · refine Or.inl ?_
-      rw [F.inner_sub, F.zero 3 3 (by decide), zero_sub]
-      exact neg_pos.mpr (F.neg 3 2 (by decide))
-    · refine Or.inr ⟨hE0, Or.inl ?_⟩
-      rw [F.inner_sub, F.zero 4 6 (by decide), zero_sub]
-      exact neg_pos.mpr (F.neg 4 2 (by decide))
-    · refine Or.inl ?_
-      rw [F.inner_sub, F.zero 8 3 (by decide), zero_sub]
-      exact neg_pos.mpr (F.neg 8 2 (by decide))
-  · intro t ht
-    simp only [Dn0, Finset.mem_insert, Finset.mem_singleton] at ht
-    rcases ht with rfl | rfl | rfl | rfl | rfl | rfl
-    · refine Or.inl ?_
-      rw [← inner_neg_right, neg_sub, F.inner_sub, F.zero 0 2 (by decide), zero_sub]
-      exact neg_pos.mpr (F.neg 0 3 (by decide))
-    · exact Or.inl (neg_pos.mpr hB)
-    · refine Or.inl ?_
-      rw [← inner_neg_right, neg_sub, F.inner_sub, F.zero 2 2 (by decide), zero_sub]
-      exact neg_pos.mpr (F.neg 2 3 (by decide))
-    · refine Or.inl ?_
-      rw [← inner_neg_right, neg_sub, F.inner_sub, F.zero 5 2 (by decide), zero_sub]
-      exact neg_pos.mpr (F.neg 5 3 (by decide))
-    · refine Or.inr ⟨?_, Or.inl ?_⟩
-      · rw [F.inner_sub, F.zero 6 3 (by decide), F.zero 6 2 (by decide), sub_zero, neg_zero]
-      · rw [F.inner_sub, F.zero 6 2 (by decide), sub_zero]
-        exact neg_pos.mpr (F.neg 6 6 (by decide))
-    · refine Or.inr ⟨?_, Or.inr ⟨?_, ?_⟩⟩
-      · rw [F.inner_sub, F.zero 7 3 (by decide), F.zero 7 2 (by decide), sub_zero, neg_zero]
-      · rw [F.inner_sub, F.zero 7 6 (by decide), F.zero 7 2 (by decide), sub_zero, neg_zero]
-      · rw [F.inner_sub, F.zero 7 2 (by decide), sub_zero]
-        exact neg_pos.mpr (F.neg 7 5 (by decide))
-
-/-- Seam part: `z5 = z0` and `⟪x5 - x0, x6 - x2⟫ > 0` close by view A''. -/
-private theorem isRupert_mid_g0_seamA2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
-    (hs : 0 < s) (ht : 0 < t) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hB : ⟪F.N 1, x 3 - x 2⟫ < 0) (hE0 : ⟪F.N 4, x 3 - x 2⟫ = 0)
-    (h5 : ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫) (hw : 0 < ⟪x 5 - x 0, x 6 - x 2⟫) :
-    IsRupert (univ.image x) := by
-  obtain ⟨a0, a2, a3, m5, m6, ha0, ha2, ha3, hm5, hm6, hasum, hmsum, heq⟩ :=
-    hpierce_of_facts F hs ht hx3
-  have hdot := congrArg (fun v => ⟪v, x 3 - x 2⟫) heq
-  simp only [inner_add_left, real_inner_smul_left] at hdot
-  have h23 : ⟪x 2, x 3 - x 2⟫ < ⟪x 3, x 3 - x 2⟫ := by
-    have hne : x 3 - x 2 ≠ 0 := sub_ne_zero.mpr (fun h =>
-      absurd (EdgeViewLink.inj_of_fac24 F (a₁ := 3) (a₂ := 2) h) (by decide))
-    have hpos : 0 < ⟪x 3 - x 2, x 3 - x 2⟫ := real_inner_self_pos.mpr hne
-    rw [inner_sub_left] at hpos; linarith
-  obtain ⟨L1, -⟩ := mid_firstkey ha0 ha2 ha3 hm5 hm6 hasum hmsum hdot h23
-  have hw' : ⟪x 0, x 6 - x 2⟫ < ⟪x 5, x 6 - x 2⟫ := by
-    rw [inner_sub_left] at hw; linarith
-  refine isRupert_mid_viewA2_g0 F hB hE0 (LexCell.robUniLex_four_of_mixed ?_ ?_)
-  · refine ⟨(0, 1), by decide, Or.inr ⟨?_, Or.inl ?_⟩⟩
-    · simp [cQuad23, h5]
-    · simpa [cQuad23] using sub_pos.mpr hw'
-  · rcases L1 with h | h | h | h
-    · exact ⟨(2, 1), by decide, Or.inl (by simpa [cQuad23] using sub_pos.mpr h)⟩
-    · exact ⟨(2, 3), by decide, Or.inl (by simpa [cQuad23] using sub_pos.mpr h)⟩
-    · exact absurd h (by rw [h5]; exact lt_irrefl _)
-    · exact ⟨(0, 3), by decide, Or.inl (by simpa [cQuad23] using sub_pos.mpr h)⟩
-
-/-- The `g = 0` residue after s174: the seam `z5 = z0` (`z6 ≤ z0`) with `⟪x5 - x0, x2 - x0⟫ ≥ 0`
-and `⟪x5 - x0, x6 - x2⟫ ≤ 0`. -/
+/-- The seam `z5 = z0` (`z6 ≤ z0`) at `g = 0`. -/
 def MidG0Seam : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
   MidShape x F s t → gdet x = 0 → ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫ →
-  ⟪x 6, x 3 - x 2⟫ ≤ ⟪x 0, x 3 - x 2⟫ → 0 ≤ ⟪x 5 - x 0, x 2 - x 0⟫ →
-  ⟪x 5 - x 0, x 6 - x 2⟫ ≤ 0 → IsRupert (univ.image x)
+  ⟪x 6, x 3 - x 2⟫ ≤ ⟪x 0, x 3 - x 2⟫ → IsRupert (univ.image x)
 
-/-- Every middle shape at `g = 0` is Rupert, given the seam residue (no tie / `G0Side` split). -/
+/-- Every middle shape at `g = 0` is Rupert, given the seam residue. -/
 private theorem isRupert_mid_g0 (oS : MidG0Seam) {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (hM : MidShape x F s t) (hg : gdet x = 0) : IsRupert (univ.image x) := by
   have hM' := hM
@@ -323,14 +216,10 @@ private theorem isRupert_mid_g0 (oS : MidG0Seam) {x : Fin 7 → ℝ³} {F : S0xF
   obtain ⟨h5, h6⟩ := hup
   rcases h5.lt_or_eq with h5 | h5
   · exact isRupert_mid_g0_down F hs ht hx3 hB hE0 h5 h6
-  · by_cases hw : ⟪x 5 - x 0, x 2 - x 0⟫ < 0
-    · exact isRupert_mid_g0_seamA F hs ht hx3 hB hE0 h5 hw
-    · by_cases hw2 : 0 < ⟪x 5 - x 0, x 6 - x 2⟫
-      · exact isRupert_mid_g0_seamA2 F hs ht hx3 hB hE0 h5 hw2
-      · exact oS x F s t hM' hg h5 h6 (not_lt.mp hw) (not_lt.mp hw2)
+  · exact oS x F s t hM' hg h5 h6
 
 private theorem midG0Open_of_seam (oS : MidG0Seam) : MidG0Open :=
-  fun _ _ _ _ hM hg _ => isRupert_mid_g0 oS hM hg
+  fun _ _ _ _ hM hg => isRupert_mid_g0 oS hM hg
 
 /-- The middle piece with `MidG0Open` reduced to the seam `MidG0Seam`. -/
 theorem middle_rupert_3 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}

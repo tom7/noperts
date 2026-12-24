@@ -232,20 +232,6 @@ private theorem isRupert_mid_notT056 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24
     · exact hBv (Or.inr h')
     · exact hA (Or.inr h')
 
-private theorem midTieOpen_s173 : MidTieOpen := by
-  intro x F s t hM hg _ hT
-  obtain ⟨hdom, hb⟩ := hM
-  obtain ⟨_, _, _, _, hs, ht, hx3, _⟩ := hdom
-  exact isRupert_mid_notT056 F hs ht hx3 (mid_hB F hb) (mid_hE F hg) hT
-
-private theorem midS12ZeroOpen_s173 : MidS12ZeroOpen := by
-  intro x F s t hM hg hd _ _
-  obtain ⟨hdom, hb⟩ := hM
-  obtain ⟨_, _, _, _, hs, ht, hx3, _⟩ := hdom
-  refine isRupert_mid_notT056 F hs ht hx3 (mid_hB F hb) (mid_hE F hg) ?_
-  rintro ⟨h5, -⟩
-  exact hd 5 (by decide) 0 (by decide) (by decide) (by decide) (by decide) h5
-
 /-- **s173, g = 0 half**: at `g = 0`, view A closes whenever `z0 < z5` or `z0 < z6`. -/
 theorem isRupert_mid_g0_up {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hs : 0 < s) (ht : 0 < t) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
@@ -281,12 +267,22 @@ open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt
   Minimality.MidQuad Minimality.MidQuad2 Minimality.T24.SAT Minimality.LexCell
   Minimality.MidAssembly
 
-/-- The middle piece with the tie and `sig1 = sig2 = 0` strata discharged by the two views
-`(u, ±(x0 - x2))`: open only at `g = 0` (residue) and the obtuse triple tie. -/
+/-- The middle piece, given the seam `g = 0` and the obtuse triple tie.  For `g > 0` the two views
+`(u, ±(x0 - x2))` close every shape outside the triple tie `T056`, ties and generic depths alike. -/
 theorem middle_rupert_2 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (hM : MidShape x F s t) (hg : 0 ≤ gdet x)
     (o0 : MidG0Open) (oO : MidT056ObtuseOpen) :
-    IsRupert (univ.image x) :=
-  middle_rupert hM hg o0 oO midTieOpen_s173 midS12ZeroOpen_s173
+    IsRupert (univ.image x) := by
+  have hM' := hM
+  obtain ⟨⟨_, _, _, _, hs, ht, hx3, _⟩, hb⟩ := hM
+  rcases hg.eq_or_lt with hg0 | hgp
+  · exact o0 x F s t hM' hg0.symm
+  have hB := mid_hB F hb
+  have hE := mid_hE F hgp
+  by_cases hT : MidT056 x
+  · by_cases ha : MidAcute x
+    · exact T056Acute.isRupert_T056_acute_of_facts F hs ht hx3 hB hE hT.1 hT.2 ha
+    · exact oO x F s t hM' hgp hT ha
+  · exact isRupert_mid_notT056 F hs ht hx3 hB hE hT
 
 end Minimality.MidTwoView

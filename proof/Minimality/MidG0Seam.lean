@@ -328,16 +328,15 @@ def MidG0SeamR : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t
   ⟪x 0, x 3 - x 2⟫ ≤ ⟪x 3, x 3 - x 2⟫ → ⟪x 0, x 3 - x 2⟫ ≤ ⟪x 4, x 3 - x 2⟫ →
   IsRupert (univ.image x)
 
-/-- The `T056` part of the seam at `g = 0` (`z5 = z6 = z0`), with the s174 seam literals. -/
+/-- The `T056` part of the seam at `g = 0` (`z5 = z6 = z0`). -/
 def MidG0SeamT056 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
   MidShape x F s t → gdet x = 0 → ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫ →
-  ⟪x 6, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫ → 0 ≤ ⟪x 5 - x 0, x 2 - x 0⟫ →
-  ⟪x 5 - x 0, x 6 - x 2⟫ ≤ 0 → IsRupert (univ.image x)
+  ⟪x 6, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫ → IsRupert (univ.image x)
 
 /-- **HT156b**: `MidG0SeamT056` discharged via `MidT056ObtusePlug` (when `0 ≤ L2`) and
 `isRupert_rim0536` at `l • (x 5 - x 2) + (x 6 - x 2)` for small `l > 0` (when `L2 < 0`). -/
 theorem midG0SeamT056 : MidG0SeamT056 := by
-  intro x F s t hM hg h5 h6 _hw1 _hw2
+  intro x F s t hM hg h5 h6
   obtain ⟨hdom, hb⟩ := hM
   obtain ⟨_, _, _, _, hs, ht, hx3, _⟩ := hdom
   have hT5 : ⟪x 5 - x 0, x 3 - x 2⟫ = 0 := by rw [inner_sub_left]; exact sub_eq_zero.mpr h5
@@ -435,10 +434,10 @@ theorem midG0SeamT056 : MidG0SeamT056 := by
 
 /-- **s181**: `MidG0Seam` from the residue `MidG0SeamR` and the `T056` part. -/
 private theorem midG0Seam_of (oR : MidG0SeamR) (oT : MidG0SeamT056) : MidG0Seam := by
-  intro x F s t hM hg h5 h6 hw1 hw2
+  intro x F s t hM hg h5 h6
   rcases h6.lt_or_eq with h60 | h60
   swap
-  · exact oT x F s t hM hg h5 h60 hw1 hw2
+  · exact oT x F s t hM hg h5 h60
   have hM' := hM
   obtain ⟨hdom, hb⟩ := hM
   obtain ⟨_, _, _, _, hs, ht, hx3, _⟩ := hdom

@@ -37,16 +37,4 @@ def TailClassBOffBandOpen : Prop :=
     CoreRestDomain x F s t → Tail x → ⟪F.N 0, x 3 - x 6⟫ < 0 → 0 ≤ Lam2 x →
       0 ≤ ⟪F.N 2, x 6 - x 3⟫ → IsRupert (univ.image x)
 
-/-- `SeamT1GeNeg` with `kappa <= 0`. -/
-def SeamT1GeNeg' : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), T1Ctx x F s t → s < 1 →
-    ¬ (frameY x 1 0 2 6 4 2 < frameY x 1 0 2 6 3 2) →
-    (∀ B A : ℝ, Coord x B A s t → 1 - A - s * B ≤ 0) → IsRupert (univ.image x)
-
-theorem seamCells_of (h : SeamT1GeNeg') :
-    SeamT1KappaZero ∧ SeamT1SOne ∧ SeamT1GeNeg ∧ SeamT1AeqB :=
-  ⟨seamT1KappaZero_of (fun x F s t c h1 h2 hk => h x F s t c h1 h2 (fun B A C => (hk B A C).le)),
-    seamT1SOne_proof, fun x F s t c h1 h2 hk => h x F s t c h1 h2 (fun B A C => (hk B A C).le),
-    seamT1AeqB_proof⟩
-
 end Minimality.OpenSeven

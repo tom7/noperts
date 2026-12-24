@@ -266,7 +266,7 @@ theorem sc6_of (c : Ctx x F s t) : Sc6 (sdOf x) := by
     linarith only [mul_pos (mul_pos hae2 he) (sub_pos.2 hth1)]
 
 open Minimality.WallEdges in
-/-- `θ d0 <= h` (A57 `en_θd` without `StrictTan`: only `δ = 0`, `P > 0` and the OB1 signs) -/
+/-- `θ d0 <= h` (from `δ = 0`, `P > 0` and the OB1 signs) -/
 theorem sc_θd (c : Ctx x F s t) : th x * enD0 x ≤ WallEdges.hh x := by
   have W := A54.wd_of A54.psiPos c.N
   have hl : 0 < enL0 x := by

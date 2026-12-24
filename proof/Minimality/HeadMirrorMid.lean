@@ -1,5 +1,5 @@
 module
-public import Minimality.OpenSeven
+public import Minimality.SeamT1Closed
 public import Minimality.TailMirror
 public import Minimality.MidQuad2
 public import Minimality.TailSplit
@@ -58,8 +58,7 @@ private theorem mirror_or_hole {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   · exact Or.inl hR
   · exact Or.inr ⟨_, hH⟩
 
-theorem head_mirror_middle (hSeam : OpenSeven.SeamT1GeNeg') {x : Fin 7 → ℝ³}
-    {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hdom : CoreRestDomain x F s t)
+theorem head_mirror_middle {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hdom : CoreRestDomain x F s t)
     (hb : 1 < b3 (x ∘ pi24)) (hg : 0 ≤ gdet (x ∘ pi24)) : IsRupert (univ.image x) := by
   obtain ⟨hO, hH, _, _, hs, ht, hx3, _⟩ := hdom
   rcases mirror_or_hole F with hR | ⟨G, hG⟩
@@ -76,10 +75,7 @@ theorem head_mirror_middle (hSeam : OpenSeven.SeamT1GeNeg') {x : Fin 7 → ℝ³
   by_cases hRup : IsRupert (univ.image (x ∘ pi24))
   · exact hRup
   · have hdom' : CoreRestDomain (x ∘ pi24) G t s := ⟨hO', hG, hL, hF, ht, hs, hx3', hRup⟩
-    have h1 := hSeam
     exact Minimality.MidG0SeamT1B.middle_rupert_8 (x := x ∘ pi24) (F := G) (s := t) (t := s)
-      ⟨hdom', hb⟩ hg (Minimality.HeadOpen.midR6_of_T1'
-        (seamT1R6'_of_res (OpenSeven.seamCells_of h1).1 (OpenSeven.seamCells_of h1).2.1
-          (OpenSeven.seamCells_of h1).2.2.1 (OpenSeven.seamCells_of h1).2.2.2))
+      ⟨hdom', hb⟩ hg (Minimality.HeadOpen.midR6_of_T1' SeamT1Closed.seamT1R6'_closed)
 
 end Minimality.HeadMirrorMid

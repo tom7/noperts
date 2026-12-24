@@ -23,7 +23,7 @@ leaves `B17Facts` and one of the named residue cases
 * `ResS36` : `1 < d`, `1 < s`, `b3 = b6`,
 * `ResS37` : `1 < d`, `s < 1`, `b4 = b6`.
 (Stratum P0 does not occur: `b17_p012` already gives `n8.V012 < 0`.)
-`strict_of_b17` : the six residue Props `⟹ A11.CrownARgt1Strict`, and the two Wire60 strict-crown leaves.
+`strict_of_b17` : the six residue Props `⟹ A11.CrownARgt1Strict`, the strict-crown leaf of `Wire60`.
 -/
 
 open scoped RealInnerProductSpace
@@ -179,27 +179,5 @@ theorem strict_of_b17
   · rcases hc with e | ⟨hne, a, b, c, d, e, o⟩
     · exact h6 x F s t hF hd h5' hs h8 e
     · exact h4 x F s t hF hd h5' hs h8 hne a b c d e o
-
-theorem strictNoT246_of_b17
-    (h1 : ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), ResD1 x F s t)
-    (h2 : ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), ResS1 x F s t)
-    (h3 : ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), ResGt x F s t)
-    (h4 : ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), ResLt x F s t)
-    (h5 : ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), ResS36 x F s t)
-    (h6 : ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), ResS37 x F s t) :
-    Wire60.CrownStrictNoT246 :=
-  fun x F s t hCR hq hr hk h2' h20 hA _ _ _ _ =>
-    strict_of_b17 h1 h2 h3 h4 h5 h6 x F s t hCR hq hr hk h2' h20 hA
-
-theorem strictT246Bad_of_b17
-    (h1 : ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), ResD1 x F s t)
-    (h2 : ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), ResS1 x F s t)
-    (h3 : ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), ResGt x F s t)
-    (h4 : ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), ResLt x F s t)
-    (h5 : ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), ResS36 x F s t)
-    (h6 : ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), ResS37 x F s t) :
-    Wire60.CrownStrictT246Bad :=
-  fun x F s t hCR hq hr hk h2' h20 hA _ _ _ _ _ =>
-    strict_of_b17 h1 h2 h3 h4 h5 h6 x F s t hCR hq hr hk h2' h20 hA
 
 end Minimality.B17Asm

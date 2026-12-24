@@ -6,19 +6,10 @@ import Mathlib.Topology.GDelta.MetrizableSpace
 @[expose] public section
 
 /-!
-# Middle Piece Fixes (`MidTiltFix.lean`, HT151)
+# Middle piece at `g = 0`: the pentagon rim at view `32`
 
-1. **Discharges `S1Tilt` and `S2Tilt` from `Facts`** (`s1Tilt_of_facts`, `s2Tilt_of_facts`),
-   closing `MidS1ZeroOpen` and `MidS2ZeroOpen` from `MidAssembly.lean` without extra
-   first-order tilt hypotheses (`isRupert_mid_quad_s1_zero_of_facts`,
-   `isRupert_mid_quad_s2_zero_of_facts`).
-2. **Fixes the vacuous `g = 0` leaf (`isRupert_mid_quad_g0_fixed`)**:
-   At `g = 0` (`⟪F.N 4, x 3 - x 2⟫ = 0`), facet `E = 4 = {0, 4, 6}` is turned UP at
-   view `23` (`cQuad23 = ![0, 5, 3, 6]`, choosing `l > 0` large enough) AND turned UP at
-   view `32` on the pentagon rim `cPent32 = ![0, 5, 2, 6, 4]` (`U32' = {0, 1, 2, 4, 5}`,
-   `Dn32' = {3, 6, 7, 8}`, automatic for `l = 1, 2`). The two views cover all depth
-   orders of `{0, 5, 6, 2, 3, 4}` not excluded by `hpierce1` (`{5, 6} | {0, 2, 3}`) and
-   `hpierce2` (`{2, 4} | {0, 3, 6}`).
+At `g = 0` (`⟪F.N 4, x 3 - x 2⟫ = 0`), with facet `E = 4 = {0, 4, 6}` turned up, the rim at view `32` is the pentagon
+`cPent32 = ![0, 5, 2, 6, 4]`.
 -/
 
 set_option autoImplicit false

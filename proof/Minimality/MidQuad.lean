@@ -8,16 +8,10 @@ import Mathlib.Topology.GDelta.MetrizableSpace
 set_option autoImplicit false
 
 /-!
-# Middle Piece: Edge View `23 / 32` Quad Rule & Piercing (`MidQuad.lean`, HT145)
+# Middle piece: the rims of the edge view `23 / 32`
 
-For `F : S0xFac 9 s0x_S24 x` with `hB' : ⟪F.N 1, x 3 - x 2⟫ < 0` (`b₃ > 1`, facet `B` down at
-`x 3 - x 2`) and `hE' : 0 < ⟪F.N 4, x 3 - x 2⟫` (`g > 0`, facet `E` up at `x 3 - x 2`):
-* **Part A**: `isRupert_mid_23` and `isRupert_mid_32` (`isRupert_edgeView_link_torque` instances on
-  the 4-cycles `cQuad23 = ![0, 5, 3, 6]` and `cQuad32 = ![0, 5, 2, 6]` for any valid pair `(a, b)`).
-* **Part B**: `isRupert_mid_quad`: if `hs1 : det3 (x 5 - x 0) (x 6 - x 3) (x 3 - x 2) ≠ 0`,
-  `hs2 : det3 (x 3 - x 5) (x 0 - x 6) (x 3 - x 2) ≠ 0`, `hpierce` (segment `[x 5, x 6]` pierces
-  triangle `[x 0, x 2, x 3]`), and `hdist` (all 9 depth differences `⟪x i - x j, x 3 - x 2⟫` for
-  `i, j ∈ {0, 5, 6, 2, 3}`, `{i, j} ≠ {2, 3}` are nonzero), then `IsRupert (univ.image x)`.
+The 4-cycles `cQuad23 = ![0, 5, 3, 6]` (view `x 3 - x 2`) and `cQuad32 = ![0, 5, 2, 6]` (view `x 2 - x 3`), the facets
+that are up at view `23`, and the two facet-sign lemmas.  The views themselves are in `MidTwoView`.
 -/
 
 namespace Minimality.MidQuad

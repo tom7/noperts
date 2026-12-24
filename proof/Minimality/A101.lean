@@ -5725,7 +5725,7 @@ the n6/n8 facings at `M` do not: re-derive from the quad relation, as in `wallM_
 theorem scD2_101b (c : Ctx2b101b x F s t) : ScD (sdOf x) := scD_of_2_101b c
 
 open Minimality.WallEdges in
-/-- `θ d0 <= h` (A57 `en_θd` without `StrictTan`: only `δ = 0`, `P > 0` and the OB1 signs) -/
+/-- `θ d0 <= h` (from `δ = 0`, `P > 0` and the OB1 signs) -/
 theorem sc_θd_101b (c : Ctx2b101b x F s t) : th x * enD0 x ≤ WallEdges.hh x := by
   have W := A54.wd_of A54.psiPos c.N
   have hl : 0 < enL0 x := by
@@ -8813,7 +8813,7 @@ private theorem vu_split (c : WCtx x F s t) (hs : s < 1) (ht : t < 1) (ha : oblX
 /-! ## Assembly -/
 
 theorem resRefl6_of (h : ResRefl7) : A92.ResRefl6 := by
-  intro x F s t hN hC h12 hS hd hχ hV hor
+  intro x F s t hN hC h12 hd hχ hV hor
   have c : WCtx x F s t := ⟨hN, hC, h12, hd, hχ, hV⟩
   suffices hsp : Gen.SplitAny F from A48b.noSplit_of_dom F hN.1 hsp
   by_cases hs : 1 ≤ s

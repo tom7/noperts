@@ -6,16 +6,11 @@ public import Minimality.ResidueRows
 @[expose] public section
 
 /-!
-# Middle piece loose ends (HT146): piercing from `Facts`, `σ₁ = 0` / `σ₂ = 0`, and `g = 0`
+# Middle piece: the segment `[x 5, x 6]` pierces the triangle `[x 0, x 2, x 3]`
 
-* **Part A (`pierce_of_facts`, `hpierce_of_facts`)**: derives the 5 piercing determinant signs
-  `o(0,2,3,5) > 0`, `o(0,2,3,6) < 0`, `o(5,6,0,2) < 0`, `o(5,6,2,3) < 0`, `o(5,6,3,0) < 0`
-  from `Facts Y s t`, and produces the positive affine piercing weights `(a0, a2, a3, m5, m6)`
-  on `x` via Cramer's rule and `frameY`.
-* **Part B (`isRupert_mid_quad_s1_zero`, `isRupert_mid_quad_s2_zero`)**: parallel-side strata
-  `hs1 = 0` or `hs2 = 0` via eventual `ParPairAt` along the tilt `d_l` (`l = 1, 2`).
-* **Part C (`isRupert_mid_quad_g0`)**: `g = 0` (`⟪F.N 4, x 3 - x 2⟫ = 0`) with facet `E` turned up
-  by the tilt for `l = 1, 2` at views `23` and `32`.
+`pierce_of_facts`, `hpierce_of_facts`: the five piercing determinant signs `o(0,2,3,5) > 0`, `o(0,2,3,6) < 0`,
+`o(5,6,0,2) < 0`, `o(5,6,2,3) < 0`, `o(5,6,3,0) < 0` from `Facts Y s t`, and the positive affine piercing weights
+`(a0, a2, a3, m5, m6)` on `x` by Cramer's rule and `frameY`.
 -/
 
 namespace Minimality.MidQuad2

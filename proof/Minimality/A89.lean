@@ -702,11 +702,11 @@ theorem z6_of_trans15 (c : Ctx x F s t)
   exact z6_alg a1 a2 a4 hG (p_sigma_le_u c) h15
 
 /-- **The wall remainder** after A89: `V <= U` or `t >= 1` (the `s >= 1` branch with `V > U`, `t < 1` is
-`wall_s_ge`, modulo the transition lemma `Trans15`). -/
+`A91.wall_s_ge'`). -/
 def ResRefl4 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), N2Hyp x F s t →
   Cover11 (B5 x) (B4 x) (pp x) (ys F) →
   Residue12 (QQ x) (WallEdges.dlt x) (PP x) (pp x) (ys F) (D5 x) (WallEdges.lam x) (e5 x) (D4 x) (1 - WallEdges.lam x) (e4 x) →
-  ¬ StrictTan x F → ⟪x 0, Tie236.Vv x⟫ = ⟪x 2, Tie236.Vv x⟫ →
+  ⟪x 0, Tie236.Vv x⟫ = ⟪x 2, Tie236.Vv x⟫ →
   WallEdges.chi x ≤ ⟪x 0 - x 2, x 0 - x 2⟫ →
   (⟪F.N 3, x 6 - x 2⟫ ≤ 0 ∨ 1 ≤ t) → False
 

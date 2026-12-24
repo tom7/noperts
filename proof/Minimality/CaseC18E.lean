@@ -3710,8 +3710,8 @@ theorem rimF_lamP (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
     · exact F.rimFDP_rupert heq h22 hg hc hb hl hlW hW hx hz
     · exact F.rimFBP_rupert heq h22 hg hc hb hl hlW hW hx hz
 
-/-- **`thmF_rest3`**: the rims with `m2+` shown (`oW < 0`), rims A+, B+, C+, D+. -/
-theorem thmF_rest3 (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
+/-- The rims with `m2+` shown (`oW < 0`), rims A+, B+, C+, D+. -/
+theorem thmF_neg (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
     (hg : F.gg * F.S.ap * F.S.dp = F.a11) (hc : F.a11 * F.S.cp ≤ F.a22 * F.S.ap)
     (hb : F.S.bp ≤ F.S.am) (h : F.oW < 0) :
     IsRupert (Finset.univ.image x) := by
@@ -3734,12 +3734,16 @@ theorem thmF_rest3 (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
   · exact F.rimF_lamP heq h22 hg hc hb hl1 hl1W h (le_or_gt _ _) hz
   · exact F.rimF_lamP heq h22 hg hc hb H2.lam_pos H2.lam_lt h (le_or_gt _ _) (Or.inr hz)
 
-theorem thmF_rest (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
+/-- **Theorem F** (`A12 = A11 < A22`, `TF+`: `g a+ d+ = A11`, `A22 a+ ≥ A11 c+`, and `b+ ≤ a-`):
+the view `u' = (-(β + D), D, b+ β)` (`A11 = 1`: `β = A22/A11 - 1`, `g` replaced by `gg/a11`,
+`D = 1 - t+ + g h+ b+`), face `(m1+, xa, xb)` edge-on, `xa` hidden; the rims are the upper chain
+`v → [m2+] → m1+ → xb` and a lower chain `xb → (m1-, m2- in some order) → v`. -/
+theorem thmF (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
     (hg : F.gg * F.S.ap * F.S.dp = F.a11) (hc : F.a11 * F.S.cp ≤ F.a22 * F.S.ap)
     (hb : F.S.bp ≤ F.S.am) :
     IsRupert (Finset.univ.image x) := by
   by_cases hW : F.oW < 0
-  · exact F.thmF_rest3 heq h22 hg hc hb hW
+  · exact F.thmF_neg heq h22 hg hc hb hW
   · have hW0 : 0 ≤ F.oW := not_lt.1 hW
     have hnum : 0 < F.S.bp * (1 - F.S.tp) * F.S.sp + F.S.tp * F.S.kp := by
       have := F.S.tp_lt
@@ -3765,17 +3769,6 @@ theorem thmF_rest (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
       have hw2 : 0 ≤ Ot F.fRho F.S.bp (pU F.S.tp F.S.bp) pV (pW F.S.sp F.S.kp) := hw
       exact F.rimF_lam heq h22 hg hb hl2 hl2W hw2 (le_or_gt _ _) (Or.inr hz)
 
-/-- **Theorem F** (`A12 = A11 < A22`, `TF+`: `g a+ d+ = A11`, `A22 a+ ≥ A11 c+`, and `b+ ≤ a-`):
-the view `u' = (-(β + D), D, b+ β)` (`A11 = 1`: `β = A22/A11 - 1`, `g` replaced by `gg/a11`,
-`D = 1 - t+ + g h+ b+`), face `(m1+, xa, xb)` edge-on, `xa` hidden; the rims are the upper chain
-`v → [m2+] → m1+ → xb` and a lower chain `xb → (m1-, m2- in some order) → v`. -/
-theorem thmF (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
-    (hg : F.gg * F.S.ap * F.S.dp = F.a11) (hc : F.a11 * F.S.cp ≤ F.a22 * F.S.ap)
-    (hb : F.S.bp ≤ F.S.am) : IsRupert (Finset.univ.image x) := by
-  by_cases hA : 0 < F.oN1 ∧ 0 < F.oN2 ∧ 0 < F.oW
-  · exact F.rimFA_rupert heq h22 hg hb hA.1 hA.2.1 hA.2.2
-  · exact F.thmF_rest heq h22 hg hc hb
-
 theorem thmFz (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
     (hg : F.gg * F.S.am * F.S.dm = F.a11) (hc : F.a11 * F.S.cm ≤ F.a22 * F.S.am)
     (hb : F.S.bm ≤ F.S.ap) : IsRupert (Finset.univ.image x) := by
@@ -3784,12 +3777,10 @@ theorem thmFz (heq : F.a12 = F.a11) (h22 : F.a11 < F.a22)
   exact rupert_of_z (F.zFrame.thmF heq h22 hg' hc hb)
 
 /-- The first disjunct of `CaseC18Special'` (the R1' residual) is Rupert. -/
-theorem isRupert_of_D1 (heq : F.a12 = F.a11) (n1 : F.S.bp ≤ F.S.am) (n2 : F.S.bm ≤ F.S.ap)
+theorem isRupert_of_D1 (heq : F.a12 = F.a11) (n2 : F.S.bm ≤ F.S.ap)
     (A : F.S.am = F.S.bp ∨ (F.gg * F.S.am * F.S.dm = F.a11 ∧ F.a22 * F.S.am ≥ F.a11 * F.S.cm)) :
     IsRupert (Finset.univ.image x) := by
   have h22 := F.a11_lt_a22_of_eq heq
-  by_cases hTp : F.gg * F.S.ap * F.S.dp = F.a11 ∧ F.a22 * F.S.ap ≥ F.a11 * F.S.cp
-  · exact F.thmF heq h22 hTp.1 hTp.2 n1
   by_cases hTm : F.gg * F.S.am * F.S.dm = F.a11 ∧ F.a22 * F.S.am ≥ F.a11 * F.S.cm
   · exact F.thmFz heq h22 hTm.1 hTm.2 n2
   have hA : F.S.am = F.S.bp := A.resolve_right hTm
@@ -4467,8 +4458,8 @@ skeleton `Minimality.lean` (`by_cases hrest : CaseC18Special' x`, first branch):
 theorem CaseC18Special'.isRupert {x : Fin 7 → ℝ³} (h : CaseC18Special' x) :
     IsRupert (Finset.univ.image x) := by
   obtain ⟨F, h1 | h2 | h3 | h4 | h5⟩ := h
-  · obtain ⟨heq, n1, n2, -, -, A, -⟩ := h1
-    exact F.isRupert_of_D1 heq n1 n2 A
+  · obtain ⟨heq, -, n2, -, -, A, -⟩ := h1
+    exact F.isRupert_of_D1 heq n2 A
   · exact F.LMp_isRupert h2
   · have h3' : F.zFrame.LMp := by
       unfold Frame18.LMp

@@ -43,9 +43,7 @@ open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.MidAssembly 
 
 /-- The middle seam premise `MidG0SeamR6`, closed. -/
 theorem midR6_closed : MidG0SeamR.MidG0SeamR6 := by
-  have hCells := OpenSeven.seamCells_of SeamT1Closed.seamT1GeNeg'_proof
-  exact HeadOpen.midR6_of_T1'
-    (SeamT1Wire.seamT1R6'_of_res hCells.1 hCells.2.1 hCells.2.2.1 hCells.2.2.2)
+  exact HeadOpen.midR6_of_T1' SeamT1Closed.seamT1R6'_closed
 
 /-- `OffBandHalf`, closed via the T2 residual chain. -/
 theorem offBandHalf_closed : OffBandWlog.OffBandHalf :=
@@ -59,14 +57,13 @@ theorem offBandHalf_closed : OffBandWlog.OffBandHalf :=
     (OffBandT2Res10.residual9_of_residual10
     (OffBandT2Res11.residual10_of_residual11
     (OffBandT2Res12.residual11_of_residual12
-    (OffBandT2Res13.residual12_of_residual13
-      OffBandT2X0Corner.residual13_holds))))))))))
+    OffBandT2X0Corner.residual12_holds)))))))))
 
 /-- `TailClassBOffBandOpen`, closed. -/
 theorem tailClassBOffBand_closed : OpenSeven.TailClassBOffBandOpen :=
   OffBandWlog.offBand_of_L
     (OffBandWlog.offBandL_of offBandHalf_closed
-      (OffBandSeamTie.offBandSeamTie_of SeamT1Closed.seamT1GeNeg'_proof))
+      OffBandSeamTie.offBandSeamTie_closed)
 
 /-- Facet 012 sign: `⟪N0, x3 - x6⟫ < 0` when `r > 1`. -/
 theorem n0_neg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hr : 1 < Yf x 3 2) :
@@ -90,7 +87,7 @@ private theorem piece3 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ
 theorem piece2 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (hCR : CoreRestDomain x F s t) (hr : 1 < Yf x 3 2)
     (hT' : 0 ≤ gdet (x ∘ pi24)) : IsRupert (univ.image x) :=
-  HeadMirrorMid.head_mirror_middle SeamT1Closed.seamT1GeNeg'_proof hCR
+  HeadMirrorMid.head_mirror_middle hCR
     (by rw [FootView012c.b3_pi24_eq_yf32 F]; exact hr) hT'
 
 /-- Piece I: `0 ≤ gdet x`, middle. -/

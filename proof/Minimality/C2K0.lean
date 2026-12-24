@@ -7,20 +7,12 @@ public import Minimality.C2A9
 /-!
 # The `k3 = 0` corner of Cell 2 (`C2ResK0`), reduced to a residual Prop (Astra A7 sec. 3, A9 sec. 3)
 
-`k = <N_0345, b'>`, `H = b' = bE9 x`, `E = x2 - x0`, `u = <x3 - x0, E>` (`= r A0 (delta + oZ)`, same sign).
+`k = <N_0345, b'>`, `H = b' = bE9 x`, `u = <x3 - x0, x2 - x0>`.
 * crown alternative at `H` (tilt `vT`, `0345` up since `2/o + Z > 0`); crown B dies as for `k > 0`
   (`C2A9.shape_1b` needs only `k >= 0`); crown A gives `z0 = z2 = T > z1`, `z4 <= T <= z3`.
 * (d) `z3 > T`: lex view `H`, tilts `x2 - x6`, `x1 - x6`, rim `0-1-2-3-5`.  Hence the triple tie `z3 = T`.
-* key identity at `k = 0`: `o (r <x5 - x0, v> - f <x3 - x0, v>) = (r e - f q) <H, v>` (and `key4` for `x4`);
-  gives `re > fq`, `f < r`, `c < r`.
-* (a) `u < 0`: view `H` tilted by `Bn e2 + Dd e6` (`B = Bn/Dd` in `(oZ, -delta)`), rim `0-2-6-3-5`.
-* (b) `u > 0`, `346` down at `E`, `z3 < z6` at `E`: edge view `E`, rims P1 / P2 of C2Up025; `z3 < z6` at `E` holds
-  for `q < 1`; at `q = 1`, `z6 <= z3` at `E` forces `h01 = h12 = 0`, `h02 = G22` (A9's `delta = 1`) and (e) (`q1_e`).
-* (c) `u = 0`: edge view `w = x5 - x0` (`025`, quad tangent): `u4 > 0` tilt up (rims `0-2-6-4` / `0-2-6-3-4`),
-  `u4 <= 0` lex tilt down (rims `2-5-3-6` / `2-5-3-4-6`), either `346` sign.
-* (e) `z1 < z0` and `z3 <= z0` at `x2 - x6` (A9: `h02 > h01`, `J0 >= 0`): lex view `x2 - x6`, tilt `x1 - x0`,
-  rim `0-1-6-3-5`.
-Residual `C2ResK0R`: triple tie, `u > 0`, `346` not down at `E`, not (e).
+* key identity at `k = 0`: `o (r <x5 - x0, v> - f <x3 - x0, v>) = (r e - f q) <H, v>`; gives `f < r`.
+Residual `C2ResK0R`: the triple tie, closed in `LeafE` for every sign of `u`.
 -/
 
 set_option autoImplicit false
@@ -1116,15 +1108,11 @@ private theorem z3_lt_z6_E_of_q (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hr : 1 < 
 
 /-! ### Assembly -/
 
-/-- **The residual of the `k = 0` corner**: triple tie at `H`, `u = <x3 - x0, x2 - x0> > 0` (A7 `delta + oZ > 0`),
-`346` not down at `E = x2 - x0` (A7 `n8.E >= 0`), not (e) (`z1 < z0`, `z3 <= z0` at `x2 - x6`). -/
+/-- **The residual of the `k = 0` corner**: the triple tie `z0 = z2 = z3` at `H`. -/
 def C2ResK0R : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), C2Asm.C2Ctx x F s t →
     ⟪F.N 3, C2E9.bE9 x⟫ = 0 → ⟪x 0, C2E9.bE9 x⟫ = ⟪x 2, C2E9.bE9 x⟫ →
     ⟪x 3, C2E9.bE9 x⟫ = ⟪x 0, C2E9.bE9 x⟫ →
-    0 < ⟪x 3 - x 0, x 2 - x 0⟫ →
-    0 ≤ ⟪F.N 8, x 2 - x 0⟫ →
-    ¬ (⟪x 1, x 2 - x 6⟫ < ⟪x 0, x 2 - x 6⟫ ∧ ⟪x 3, x 2 - x 6⟫ ≤ ⟪x 0, x 2 - x 6⟫) →
     IsRupert (univ.image x)
 
 theorem c2ResK0_of_R (hR : C2ResK0R) : C2Asm.C2ResK0 := by
@@ -1151,46 +1139,6 @@ theorem c2ResK0_of_R (hR : C2ResK0R) : C2Asm.C2ResK0 := by
     rcases h03.lt_or_eq with h | h
     · exact (hLx (d_close F hr' hk htie hz0 h40 h)).elim
     · exact h.symm
-  have hab := C2CrownA.ab_of_boxL1a F hB
-  have h61 := C2CrownA.tie_z6_lt F htie h40 hab hz0
-  have h43 := C2CrownA.tie_z4_lt_z3 F htie h40 h03 hz0
-  obtain ⟨s', t', hs', ht', hq4⟩ := quad_depth F
-  have q := hq4 (C2E9.bE9 x)
-  have h35 : ⟪x 3, C2E9.bE9 x⟫ < ⟪x 5, C2E9.bE9 x⟫ := by
-    by_contra hc; push Not at hc
-    linarith only [mul_pos hs' (by linarith : (0 : ℝ) < ⟪x 0, C2E9.bE9 x⟫ - ⟪x 4, C2E9.bE9 x⟫),
-      mul_nonneg ht'.le (by linarith : (0 : ℝ) ≤ ⟪x 0, C2E9.bE9 x⟫ - ⟪x 5, C2E9.bE9 x⟫), h30,
-      h43, h03, q, hs', ht', hc]
-  -- (e)
-  by_cases hE : ⟪x 1, x 2 - x 6⟫ < ⟪x 0, x 2 - x 6⟫ ∧ ⟪x 3, x 2 - x 6⟫ ≤ ⟪x 0, x 2 - x 6⟫
-  · exact (hLx (e_close F hO hr' hk (by linarith) hE.1 hE.2)).elim
-  -- (a)
-  rcases lt_or_ge ⟪x 3 - x 0, x 2 - x 0⟫ 0 with hu | hu
-  · exact (hLx (a_close F hO hr' hk htie (by linarith) h35 hu)).elim
-  rcases hu.lt_or_eq with hu' | hu'
-  · -- (b)
-    refine hR x F s t C hk htie h30 hu' ?_ hE
-    by_contra h8; push Not at h8
-    by_cases h36 : ⟪x 3, x 2 - x 0⟫ < ⟪x 6, x 2 - x 0⟫
-    · exact hLx (b_close F hO h8 h36 (z5_lt_z3_E F hr' hk htie hu'))
-    rcases hq'.lt_or_eq with hq1 | hq1
-    · exact h36 (z3_lt_z6_E_of_q F hO hr' hq1 hpq htie h03)
-    · exact hE (q1_e F hO hr' hq1 htie h30 (not_lt.1 h36))
-  -- (c)
-  obtain ⟨-, -, -, -, -, -, -, -, ha', -, -⟩ := id C
-  obtain ⟨y40, -, -⟩ := TailK1aClose.yf_obl F 4
-  have ha : 1 < oblX0 x 4 := by rw [← y40]; exact ha'
-  obtain ⟨c20, c05, c43, c63, c64, c4E⟩ := c_depths F hr' hq' hk htie h30 hu'.symm
-  by_cases h40 : ⟪x 4, x 5 - x 0⟫ ≤ ⟪x 0, x 5 - x 0⟫
-  · exact (hLx (c_down F hr' hk ha c20 c05 c43 c63 h40 (c64 h40))).elim
-  push Not at h40
-  by_cases h8 : ⟪F.N 8, x 5 - x 0⟫ ≠ 0 ∨ ⟪F.N 8, (x 0 - x 2) + (x 0 - x 1) + (0 : ℝ) • (x 0 - x 4)⟫ ≠ 0
-  · exact (hLx (c_up F hO hr' hk ha htie c20 c63 h40 c4E 0 le_rfl h8)).elim
-  · push Not at h8
-    refine (hLx (c_up F hO hr' hk ha htie c20 c63 h40 c4E 1 zero_le_one (Or.inr ?_))).elim
-    have e := h8.2
-    rw [inner_add_right, real_inner_smul_right, zero_mul, add_zero] at e
-    rw [inner_add_right, real_inner_smul_right, one_mul, e, zero_add, ← F.hN, F.zero 8 4 (by decide), sub_zero]
-    exact (F.neg 8 0 (by decide)).ne
+  exact hR x F s t C hk htie h30
 
 end Minimality.C2K0

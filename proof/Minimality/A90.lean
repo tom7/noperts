@@ -1206,16 +1206,16 @@ theorem wall_t_ge (hZ : Z2Nonpos) (c : Ctx x F s t) (h1t : 1 ≤ t) : Gen.SplitA
 def ResRefl5 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), N2Hyp x F s t →
   Cover11 (B5 x) (B4 x) (pp x) (ys F) →
   Residue12 (QQ x) (WallEdges.dlt x) (PP x) (pp x) (ys F) (D5 x) (WallEdges.lam x) (e5 x) (D4 x) (1 - WallEdges.lam x) (e4 x) →
-  ¬ StrictTan x F → ⟪x 0, Tie236.Vv x⟫ = ⟪x 2, Tie236.Vv x⟫ →
+  ⟪x 0, Tie236.Vv x⟫ = ⟪x 2, Tie236.Vv x⟫ →
   WallEdges.chi x ≤ ⟪x 0 - x 2, x 0 - x 2⟫ →
   ⟪F.N 3, x 6 - x 2⟫ ≤ 0 → False
 
 theorem resRefl4_of (h : ResRefl5) (hZ : Z2Nonpos) : A89.ResRefl4 := by
-  intro x F s t hN hC h12 hS hd hχ hor
+  intro x F s t hN hC h12 hd hχ hor
   by_cases hV : 0 < ⟪F.N 3, x 6 - x 2⟫
   · rcases hor with h' | h'
     · linarith
     · exact A48b.noSplit_of_dom F hN.1 (wall_t_ge hZ ⟨hN, hC, h12, hd, hχ, hV⟩ h')
-  · exact h x F s t hN hC h12 hS hd hχ (not_lt.1 hV)
+  · exact h x F s t hN hC h12 hd hχ (not_lt.1 hV)
 
 end Minimality.A90
