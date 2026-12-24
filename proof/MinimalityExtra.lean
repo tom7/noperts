@@ -2818,8 +2818,9 @@ def PulledSeptopertM18IsLocallyRupert : Prop :=
 within `ε` of the trivial poses. Then for all small `h > 0` the pulled Septopert is locally Rupert, and all its passages
 are within `ε` of its trivial poses.
 
-The hypothesis is stronger than "the Septopert is a Nopert", which excludes only fits without contact. It is not
-proved for small `ε`. -/
+The hypothesis is stronger than "the Septopert is a Nopert", which excludes only fits without contact. It holds for
+every `ε > 0`, given three tables that compiled programs check: `shadowFitsOnlyNearSymmetry_m7_of_tables`. See
+`PassagesOfPulledSeptopertShrink`. -/
 def PulledSeptopertHasOnlyLocalPassages : Prop :=
   ∀ ε : ℝ, ShadowFitsOnlyNearSymmetry (septopertPulled 0) ε →
     ∃ h₀ : ℝ, 0 < h₀ ∧ ∀ h : ℝ, 0 < h → h < h₀ →

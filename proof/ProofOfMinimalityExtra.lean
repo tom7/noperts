@@ -46,6 +46,8 @@ public import MinimalityExtra.ThreefoldFace
 public import MinimalityExtra.FamilyDomain
 public import MinimalityExtra.SymmetricNoperts
 public import MinimalityExtra.NearSeptopertOfTables
+public import MinimalityExtra.NearbyPassages
+public import MinimalityExtra.NearSeptopertPassages
 public import MinimalityExtra.FamilyCubes
 public import MinimalityExtra.NearSeptopert
 public import MinimalityExtra.SeptopertRigid
@@ -1296,3 +1298,20 @@ info: 'MinimalityExtra.symmetricNopertsAreLocallyUnique_of_tables' depends on ax
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.symmetricNopertsAreLocallyUnique_of_tables
+
+-- Passages of all solids near a given solid.
+/-- info: 'MinimalityExtra.fitsOfNearbySolids' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.fitsOfNearbySolids
+/-- info: 'MinimalityExtra.passagesNearSymmetries' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.passagesNearSymmetries
+/-- info: 'MinimalityExtra.fitsNearSymmetryBoundNearbySolids' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.fitsNearSymmetryBoundNearbySolids
+
+-- The passages of the solids near the Septopert and the SeptopertM18, given their tables (`checkSeptopertFar`, `checkSeptopertArcFit`,
+-- `checkSeptopertCapFit`, and the same for the SeptopertM18).
+/-- info: 'MinimalityExtra.passagesOfPulledSeptopertShrink_of_tables' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.passagesOfPulledSeptopertShrink_of_tables
+/-- info: 'MinimalityExtra.passagesNearSeptopertAreLocal_of_tables' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.passagesNearSeptopertAreLocal_of_tables
+/-- info: 'MinimalityExtra.passagesNearSeptopertM18AreLocal_of_tables' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.passagesNearSeptopertM18AreLocal_of_tables

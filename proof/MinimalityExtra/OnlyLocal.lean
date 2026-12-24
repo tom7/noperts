@@ -2,16 +2,15 @@ module
 
 public import MinimalityExtra
 public import MinimalityExtra.PassageSymmetry
-public import MinimalityExtra.RobustCriterion
+public import MinimalityExtra.NearbyPassages
 public import MinimalityExtra.AcuteCorner
 public import MinimalityExtra.TriangularShadow
 
 /-!
 # Solids with only local passages
 
-Compactness: The poses in which a shadow of `v` fits into a closed shadow of `v` form a closed set, also
-when `v` varies, and the offset of a fit is bounded. So the fits of families near `v` stay in any
-open set that contains all fits of `v` (`Robust.eventually_fits_mem`).
+Compactness: If the fits of `v` into itself are close to the trivial poses, then so are the fits of all families near `v`
+(`NearbyPassages.lean`).
 
 Example: A solid with a third turn and mirrors, made of the points `k - A e_i`, `k + E + B e_i` and the apex
 `k - a` (numbers stand for multiples of `(1, 1, 1)`). The edges from the apex to `k - A e_i` make acute angles if
@@ -26,138 +25,20 @@ Example: A solid with a third turn and mirrors, made of the points `k - A e_i`, 
 open Filter Topology
 open scoped RealInnerProductSpace Matrix
 
-namespace Robust
-
-local notation "M₃" => Matrix (Fin 3) (Fin 3) ℝ
-
-attribute [local instance] Matrix.normedAddCommGroup Matrix.normedSpace
-
-variable {ι : Type*}
-
-/-! ## Compactness -/
-
-/-- In each screen direction the outer shadow reaches at least as far as each inner point. -/
-def Fit (w : ι → ℝ³) (p : M₃ × ℝ² × M₃) : Prop :=
-  ∀ m : ℝ², ∀ i, ∃ j, ⟪m, p.2.1 + sh p.1 (w i)⟫ ≤ ⟪m, sh p.2.2 (w j)⟫
-
-theorem Fit.mem_convexHull [Finite ι] {w : ι → ℝ³} {p : M₃ × ℝ² × M₃} (h : Fit w p) (i : ι) :
-    p.2.1 + sh p.1 (w i) ∈ convexHull ℝ (Set.range fun j => sh p.2.2 (w j)) := by
-  by_contra hi
-  obtain ⟨m, hm⟩ := exists_separating hi
-  obtain ⟨j, hj⟩ := h m i
-  exact (hm j).not_ge hj
-
-theorem fit_of_mem_convexHull {w : ι → ℝ³} {p : M₃ × ℝ² × M₃}
-    (h : ∀ i, p.2.1 + sh p.1 (w i) ∈ convexHull ℝ (Set.range fun j => sh p.2.2 (w j))) : Fit w p := by
-  intro m i
-  by_contra hcon
-  push Not at hcon
-  have hle : convexHull ℝ (Set.range fun j => sh p.2.2 (w j)) ⊆
-      {y | ⟪m, y⟫ < ⟪m, p.2.1 + sh p.1 (w i)⟫} := by
-    refine convexHull_min ?_ (convex_halfSpace_lt (innerₗ ℝ² m).isLinear _)
-    rintro _ ⟨j, rfl⟩
-    exact hcon j
-  have h1 : ⟪m, p.2.1 + sh p.1 (w i)⟫ < ⟪m, p.2.1 + sh p.1 (w i)⟫ := hle (h i)
-  exact lt_irrefl _ h1
-
-theorem Pass.fit {w : ι → ℝ³} {Ri Ro : M₃} {o : ℝ²} (h : Pass w Ri o Ro) : Fit w (Ri, o, Ro) := by
-  intro m i
-  by_cases hm : m = 0
-  · exact ⟨i, by simp [hm]⟩
-  · obtain ⟨j, hj⟩ := h m hm i
-    exact ⟨j, hj.le⟩
-
-theorem Fit.norm_offset_le [Nonempty ι] {w : ι → ℝ³} {p : M₃ × ℝ² × M₃} (h : Fit w p)
-    (hRi : p.1 ∈ SO3) (hRo : p.2.2 ∈ SO3) {C : ℝ} (hC : ∀ i, ‖w i‖ ≤ C) : ‖p.2.1‖ ≤ 2 * C := by
-  obtain ⟨j, hj⟩ := h p.2.1 (Classical.arbitrary ι)
-  rw [inner_add_right, real_inner_self_eq_norm_sq] at hj
-  have h1 := (norm_sh_le hRi (w (Classical.arbitrary ι))).trans (hC _)
-  have h2 := (norm_sh_le hRo (w j)).trans (hC _)
-  have h3 := neg_le_of_abs_le (abs_real_inner_le_norm p.2.1 (sh p.1 (w (Classical.arbitrary ι))))
-  have h4 := real_inner_le_norm p.2.1 (sh p.2.2 (w j))
-  have h5 := mul_le_mul_of_nonneg_left h1 (norm_nonneg p.2.1)
-  have h6 := mul_le_mul_of_nonneg_left h2 (norm_nonneg p.2.1)
-  by_contra hcon
-  push Not at hcon
-  have hC0 : 0 ≤ C := (norm_nonneg _).trans (hC (Classical.arbitrary ι))
-  nlinarith [mul_lt_mul_of_pos_left hcon (show 0 < ‖p.2.1‖ by linarith)]
-
-theorem isClosed_fit_aux (m : ℝ²) (i j : ι) : IsClosed {z : (ι → ℝ³) × (M₃ × ℝ² × M₃) |
-    ⟪m, z.2.2.1 + sh z.2.1 (z.1 i)⟫ ≤ ⟪m, sh z.2.2.2 (z.1 j)⟫} := by
-  have c1 : Continuous fun z : (ι → ℝ³) × (M₃ × ℝ² × M₃) => (z.2.1, z.1 i) := by fun_prop
-  have c2 : Continuous fun z : (ι → ℝ³) × (M₃ × ℝ² × M₃) => (z.2.2.2, z.1 j) := by fun_prop
-  have c3 : Continuous fun z : (ι → ℝ³) × (M₃ × ℝ² × M₃) => z.2.2.1 := by fun_prop
-  have d1 := continuous_sh.comp c1
-  have d2 := continuous_sh.comp c2
-  exact isClosed_le (continuous_const.inner (c3.add d1)) (continuous_const.inner d2)
-
-theorem isClosed_fit [Finite ι] : IsClosed {z : (ι → ℝ³) × (M₃ × ℝ² × M₃) | Fit z.1 z.2} := by
-  have e : {z : (ι → ℝ³) × (M₃ × ℝ² × M₃) | Fit z.1 z.2} = ⋂ m : ℝ², ⋂ i, ⋃ j,
-      {z | ⟪m, z.2.2.1 + sh z.2.1 (z.1 i)⟫ ≤ ⟪m, sh z.2.2.2 (z.1 j)⟫} := by
-    ext z
-    simp only [Set.mem_iInter, Set.mem_iUnion]
-    exact Iff.rfl
-  rw [e]
-  exact isClosed_iInter fun m => isClosed_iInter fun i => isClosed_iUnion_of_finite fun j =>
-    isClosed_fit_aux m i j
-
-/-- **Compactness.** If an open set `U` of poses contains all fits of `v`, it contains all fits of all
-families near `v`. -/
-theorem eventually_fits_mem [Fintype ι] {v : ι → ℝ³} {U : Set (M₃ × ℝ² × M₃)} (hU : IsOpen U)
-    (h : ∀ p : M₃ × ℝ² × M₃, p.1 ∈ SO3 → p.2.2 ∈ SO3 → Fit v p → p ∈ U) :
-    ∀ᶠ w in 𝓝 v, ∀ p : M₃ × ℝ² × M₃, p.1 ∈ SO3 → p.2.2 ∈ SO3 → Fit w p → p ∈ U := by
-  rcases isEmpty_or_nonempty ι with hι | hι
-  · exact Eventually.of_forall fun w p h1 h2 _ => h p h1 h2 fun _ i => isEmptyElim i
-  obtain ⟨C, hC⟩ : ∃ C, C = 1 + ∑ j, ‖v j‖ := ⟨_, rfl⟩
-  have hK : IsCompact ((SO3 : Set M₃) ×ˢ (Metric.closedBall (0 : ℝ²) (2 * C) ×ˢ (SO3 : Set M₃))) :=
-    isCompact_SO3.prod ((isCompact_closedBall _ _).prod isCompact_SO3)
-  have key : ∀ᶠ w in 𝓝 v, ∀ p ∈ (SO3 : Set M₃) ×ˢ (Metric.closedBall (0 : ℝ²) (2 * C) ×ˢ (SO3 : Set M₃)),
-      Fit w p → p ∈ U := by
-    refine hK.eventually_forall_of_forall_eventually fun p hp => ?_
-    by_cases hpU : p ∈ U
-    · filter_upwards [(hU.preimage continuous_snd).mem_nhds (x := (v, p)) hpU] with z hz _
-      exact hz
-    · have hn : ¬ Fit v p := fun hf => hpU (h p hp.1 hp.2.2 hf)
-      filter_upwards [isClosed_fit.isOpen_compl.mem_nhds (x := (v, p)) hn] with z hz hf
-      exact absurd hf hz
-  have hb : ∀ᶠ w in 𝓝 v, ∀ i, ‖w i‖ ≤ C := by
-    rw [eventually_all]
-    intro i
-    have h1 : ‖v i‖ < C := by
-      have := Finset.single_le_sum (f := fun j => ‖v j‖) (fun j _ => norm_nonneg _) (Finset.mem_univ i)
-      linarith
-    exact (((continuous_apply i).norm.tendsto v).eventually (gt_mem_nhds h1)).mono fun _ h => h.le
-  filter_upwards [key, hb] with w hw hwb p h1 h2 hf
-  exact hw p ⟨h1, mem_closedBall_zero_iff.mpr (hf.norm_offset_le h1 h2 hwb), h2⟩ hf
-
-end Robust
-
 namespace MinimalityExtra
 
 theorem fitsNearSymmetryBoundPassages : FitsNearSymmetryBoundPassages := by
   intro n v ε h Ri hRi o Ro hRo hsub
-  exact h Ri hRi Ro hRo o (Robust.pass_of_subset hsub).fit.mem_convexHull
+  refine h Ri hRi Ro hRo o (fitsItself_hull_iff.1 ?_)
+  rw [Finset.coe_image, Finset.coe_univ, Set.image_univ] at hsub
+  exact hsub.trans interior_subset
 
 theorem fitsNearSymmetryIsStable : FitsNearSymmetryIsStable := by
   intro n v ε h
-  let S : Set (Matrix (Fin 3) (Fin 3) ℝ) := {g | g ∈ Matrix.orthogonalGroup (Fin 3) ℝ ∧
-    ∃ b : ℝ³, Set.MapsTo (fun x => g.toEuclideanLin x + b) (Set.range v) (Set.range v)}
-  let U : Set (Matrix (Fin 3) (Fin 3) ℝ × ℝ² × Matrix (Fin 3) (Fin 3) ℝ) :=
-    ⋃ g ∈ S, ⋂ i, ⋂ j, {p | |(p.1 - Matrix.diagonal ![1, 1, g.det] * p.2.2 * g) i j| < ε}
-  have hU : IsOpen U := by
-    refine isOpen_biUnion fun g _ => isOpen_iInter_of_finite fun i => isOpen_iInter_of_finite fun j => ?_
-    refine isOpen_lt (continuous_abs.comp (Continuous.matrix_elem ?_ i j)) continuous_const
-    exact continuous_fst.sub ((continuous_const.matrix_mul
-      (continuous_snd.comp continuous_snd)).matrix_mul continuous_const)
-  have hv := Robust.eventually_fits_mem hU (v := v) fun p h1 h2 hf => by
-    obtain ⟨g, hg, hs, hd⟩ := h p.1 h1 p.2.2 h2 p.2.1 hf.mem_convexHull
-    exact Set.mem_biUnion (show g ∈ S from ⟨hg, hs⟩) (Set.mem_iInter₂.mpr hd)
-  obtain ⟨δ, hδ, hball⟩ := Metric.eventually_nhds_iff.mp hv
+  obtain ⟨δ, hδ, H⟩ := fitsNearSymmetryBoundNearbySolids n v ε h
   refine ⟨δ, hδ, fun w hw hs Ri hRi Ro hRo o hf => ?_⟩
-  have hd : dist w v < δ := (dist_pi_lt_iff hδ).mpr fun i => by rw [dist_eq_norm]; exact hw i
-  obtain ⟨g, hg, hgd⟩ := Set.mem_iUnion₂.mp
-    (hball hd (Ri, o, Ro) hRi hRo (Robust.fit_of_mem_convexHull hf))
-  exact ⟨g, hg.1, hs g hg.1 hg.2, Set.mem_iInter₂.mp hgd⟩
+  obtain ⟨g, hg, hb, hd⟩ := H _ (areWithin_hull hw) Ri hRi Ro hRo o (fitsItself_hull_iff.2 hf)
+  exact ⟨g, hg, hs g hg hb, hd⟩
 
 /-! ## Pulling out the apex keeps the symmetries -/
 

@@ -216,42 +216,45 @@ theorem family_inj {a c d a' c' d' : ℝ} (h : Near (septopertM18Family a c d)) 
     · linarith
   exact ⟨by linarith, by linarith, hd⟩
 
-/-! ## Fits of the SeptopertM18 -/
+/-! ## Fits of symmetric solids -/
 
-/-- If `hfit` holds, then every fit of the SeptopertM18 is a trivial pose. -/
-theorem shadowFitsOnlyNearSymmetry_m18
-    (hfit : ∀ Ri ∈ SO3, ∀ Ro ∈ SO3, ∀ o : ℝ², (∀ i, o + sh Ri (cap (64 / 81) (22 / 81) edgesM18 i) ∈
-      convexHull ℝ (Set.range fun j => sh Ro (cap (64 / 81) (22 / 81) edgesM18 j))) →
-      ∃ π : Equiv.Perm (Fin 3), ∀ i, sh Ri (edgesM18 i) = sh Ro (edgesM18 (π i))) {ε : ℝ} (hε : 0 < ε) :
-    ShadowFitsOnlyNearSymmetry (septopertM18Pulled 0) ε := by
+/-- Let `v` be a copy of a solid `cap x z p` with angles of at least 90 degrees at the apex. If all fits of this solid permute the shadows of the three
+edges at the apex, then every fit of `v` is a trivial pose. -/
+theorem shadowFitsOnlyNearSymmetry_of_cap {v : Fin 7 → ℝ³} {a : ℝ³} {s x z g : ℝ} {p : Fin 3 → ℝ³} (hs0 : s ≠ 0) (hg : -(1 / 10) ≤ g)
+    (hg0 : g ≤ 0) (hp : Sym g p) (eI : ∀ i, v (![6, 0, 1, 2, 3, 4, 5] i) = a + s • cap x z p i)
+    (hfit : ∀ Ri ∈ SO3, ∀ Ro ∈ SO3, ∀ o : ℝ², (∀ i, o + sh Ri (cap x z p i) ∈ convexHull ℝ (Set.range fun j => sh Ro (cap x z p j))) →
+      ∃ π : Equiv.Perm (Fin 3), ∀ i, sh Ri (p i) = sh Ro (p (π i))) {ε : ℝ} (hε : 0 < ε) :
+    ShadowFitsOnlyNearSymmetry v ε := by
   intro Ri hRi Ro hRo o hf
-  let a : ℝ³ := !₂[-9 / 32, -9 / 32, -9 / 32]
-  let u : Fin 7 → ℝ³ := cap (64 / 81) (22 / 81) edgesM18
-  have eI : ∀ i, septopertM18Pulled 0 (![6, 0, 1, 2, 3, 4, 5] i) = a + (27 / 32 : ℝ) • u i := septopertM18_eq
+  let u : Fin 7 → ℝ³ := cap x z p
+  change ∀ i, v (![6, 0, 1, 2, 3, 4, 5] i) = a + s • u i at eI
+  have hsi : s⁻¹ * s = 1 := inv_mul_cancel₀ hs0
   have hs : ∀ j : Fin 7, ∃ i : Fin 7, ![(6 : Fin 7), 0, 1, 2, 3, 4, 5] i = j := by decide
   -- the fit of the scaled solid
-  have hF : ∀ i, (32 / 27 : ℝ) • (o + sh Ri a - sh Ro a) + sh Ri (u i) ∈ convexHull ℝ (Set.range fun j => sh Ro (u j)) := by
+  have hF : ∀ i, s⁻¹ • (o + sh Ri a - sh Ro a) + sh Ri (u i) ∈ convexHull ℝ (Set.range fun j => sh Ro (u j)) := by
     intro i
-    let L : ℝ² →ᵃ[ℝ] ℝ² := (32 / 27 : ℝ) • (AffineMap.id ℝ ℝ² - AffineMap.const ℝ ℝ² (sh Ro a))
-    have hL : ∀ y, L y = (32 / 27 : ℝ) • (y - sh Ro a) := fun y => rfl
-    have h1 : L (o + sh Ri (septopertM18Pulled 0 (![6, 0, 1, 2, 3, 4, 5] i))) ∈
-        L '' convexHull ℝ (Set.range fun j => sh Ro (septopertM18Pulled 0 j)) := Set.mem_image_of_mem _ (hf _)
+    let L : ℝ² →ᵃ[ℝ] ℝ² := s⁻¹ • (AffineMap.id ℝ ℝ² - AffineMap.const ℝ ℝ² (sh Ro a))
+    have hL : ∀ y, L y = s⁻¹ • (y - sh Ro a) := fun y => rfl
+    have h1 : L (o + sh Ri (v (![6, 0, 1, 2, 3, 4, 5] i))) ∈
+        L '' convexHull ℝ (Set.range fun j => sh Ro (v j)) := Set.mem_image_of_mem _ (hf _)
     rw [AffineMap.image_convexHull, hL, eI, ArcCap.sh_add_right, sh_smul_right] at h1
-    have h2 : (32 / 27 : ℝ) • (o + (sh Ri a + (27 / 32 : ℝ) • sh Ri (u i)) - sh Ro a) =
-        (32 / 27 : ℝ) • (o + sh Ri a - sh Ro a) + sh Ri (u i) := by module
+    have h2 : s⁻¹ • (o + (sh Ri a + s • sh Ri (u i)) - sh Ro a) =
+        s⁻¹ • (o + sh Ri a - sh Ro a) + sh Ri (u i) := by
+      linear_combination (norm := module) hsi • sh Ri (u i)
     rw [h2] at h1
     refine convexHull_mono ?_ h1
     rintro _ ⟨_, ⟨j, rfl⟩, rfl⟩
     obtain ⟨k, rfl⟩ := hs j
     refine ⟨k, ?_⟩
     simp only
-    rw [hL, eI, ArcCap.sh_add_right, sh_smul_right]; module
+    rw [hL, eI, ArcCap.sh_add_right, sh_smul_right]
+    linear_combination (norm := module) (-hsi) • sh Ro (u k)
   obtain ⟨π, hπ⟩ := hfit Ri hRi Ro hRo _ hF
-  obtain ⟨G, hG, hGp⟩ := exists_orth (g := 0) (by norm_num) sym_edgesM18 (sym_edgesM18.perm π)
+  obtain ⟨G, hG, hGp⟩ := exists_orth (abs_le.2 ⟨by linarith, by linarith⟩) hp (hp.perm π)
   refine ⟨G, hG, ⟨a - G.toEuclideanLin a, ?_⟩, fun i j => ?_⟩
   · rintro _ ⟨j, rfl⟩
     obtain ⟨i, rfl⟩ := hs j
-    obtain ⟨k, hk⟩ := cap_perm (64 / 81) (22 / 81) edgesM18 π i
+    obtain ⟨k, hk⟩ := cap_perm x z p π i
     refine ⟨![6, 0, 1, 2, 3, 4, 5] k, ?_⟩
     simp only
     have h1 : G.toEuclideanLin (u i) = u k := by
@@ -261,15 +264,23 @@ theorem shadowFitsOnlyNearSymmetry_m18
       rw [Matrix.transpose_transpose]; exact MinimalityExtra.orth_iff' hG)
     have hQ := MinimalityExtra.new_rot hG' hRo
     rw [Matrix.det_transpose, Matrix.transpose_transpose] at hQ
-    have hsh : ∀ i, sh Ri (edgesM18 i) = sh (Matrix.diagonal ![1, 1, G.det] * Ro * G) (edgesM18 i) := by
+    have hsh : ∀ i, sh Ri (p i) = sh (Matrix.diagonal ![1, 1, G.det] * Ro * G) (p i) := by
       intro i
       rw [hπ, Matrix.mul_assoc]
       refine Eq.trans ?_ (MinimalityExtra.proj_diag _ _ _).symm
       rw [MinimalityExtra.tel_mul, hGp]; rfl
-    have E := sym_edgesM18.edges
-    have hR := eq_of_sh_eq (by norm_num) le_rfl E.h0 E.h1 E.h2 E.h01 E.h02 E.h12 hRi hQ (hsh 0) (hsh 1) (hsh 2)
+    have E := hp.edges
+    have hR := eq_of_sh_eq hg hg0 E.h0 E.h1 E.h2 E.h01 E.h02 E.h12 hRi hQ (hsh 0) (hsh 1) (hsh 2)
     rw [← hR, sub_self]
     simpa using hε
+
+/-- If `hfit` holds, then every fit of the SeptopertM18 is a trivial pose. -/
+theorem shadowFitsOnlyNearSymmetry_m18
+    (hfit : ∀ Ri ∈ SO3, ∀ Ro ∈ SO3, ∀ o : ℝ², (∀ i, o + sh Ri (cap (64 / 81) (22 / 81) edgesM18 i) ∈
+      convexHull ℝ (Set.range fun j => sh Ro (cap (64 / 81) (22 / 81) edgesM18 j))) →
+      ∃ π : Equiv.Perm (Fin 3), ∀ i, sh Ri (edgesM18 i) = sh Ro (edgesM18 (π i))) {ε : ℝ} (hε : 0 < ε) :
+    ShadowFitsOnlyNearSymmetry (septopertM18Pulled 0) ε :=
+  shadowFitsOnlyNearSymmetry_of_cap (by norm_num) (by norm_num) le_rfl sym_edgesM18 septopertM18_eq hfit hε
 
 end ThreefoldNear
 
