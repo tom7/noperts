@@ -109,7 +109,7 @@ theorem part1_proof : Part1_Division := by
 
 /-! ### `r < 1` on `PW` (A128 (9)): `P4 = p (w D' - F') > 0` at `r = 1` -/
 
-open A81 A86 in
+open A81 in
 theorem pa_lt {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : PW x F s t) : oblX0 x 4 < oblX0 x 3 := by
   have hCR := h.cr
   have Tt := M4.type24OfFac F

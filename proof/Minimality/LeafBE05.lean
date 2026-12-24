@@ -433,7 +433,7 @@ private theorem D3 (F : S0xFac 9 s0x_S24 x) (i j k l m n : Fin 7) :
 theorem c_gt_alpha {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : PW x F s t) : 1 - oblX0 x 4 < oblX6 x 4 := by
   obtain ⟨hp, ha, hb, hc, hf, hd⟩ := posFacts F
   obtain ⟨hm, hh, -, -⟩ := A84.lam_range F h.cr h.q1 h.r1
-  have hnb : nF x * oblX2 x 4 < mF x * (oblX2 x 4 + oblX6 x 4 - (1 - oblX0 x 4)) := foot_nb F h
+  have hnb : nF x * oblX2 x 4 ≤ mF x * (oblX2 x 4 + oblX6 x 4 - (1 - oblX0 x 4)) := foot_nb F h
   have hmh := m_add_h (x := x)
   have hn := n_eq (x := x) F
   have hnm : 0 < nF x - mF x := by rw [hn]; linarith

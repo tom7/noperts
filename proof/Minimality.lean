@@ -72,35 +72,21 @@ public import Minimality.SwOpen
 public import Minimality.A48b
 public import Minimality.A52
 public import Minimality.A53
-public import Minimality.A54
 public import Minimality.A58
 public import Minimality.A48c
 public import Minimality.A59
 public import Minimality.A61
-public import Minimality.A57
 public import Minimality.A65
 public import Minimality.A66
-public import Minimality.A75
 public import Minimality.A76
 public import Minimality.A78
-public import Minimality.A87
 public import Minimality.A88
-public import Minimality.A89
-public import Minimality.A90
-public import Minimality.A91
-public import Minimality.A92
 public import Minimality.A95
 public import Minimality.A97
-public import Minimality.A96
 public import Minimality.A99
 public import Minimality.A99b
-public import Minimality.A100
 public import Minimality.A103
 public import Minimality.A103e
-public import Minimality.A101
-public import Minimality.A113L
-public import Minimality.A114L
-public import Minimality.A114n
 public import Minimality.A130G
 public import Minimality.LeafB
 public import Minimality.LeafBE05
@@ -463,9 +449,7 @@ theorem quadPairPar14 {x : Fin 7 → ℝ³} (hx : Function.Injective x)
 /-- `CoreRest` (every `OB1` hole point outside `LCTriAny` and `Gen.FreeAny` is Rupert) from the leaves
 (`Wire60.coreRest_of_wire`, `B17Asm`, `Axis24`). -/
 private theorem type24_coreRest : Minimality.T24.ChamberAssembly.CoreRest := by
-  have hZ2 := Minimality.A96.z2Nonpos
   have hP1 := Minimality.A76.leafBRestP1_of Minimality.LeafB.Final.leafBRestP1T_proof'
-  have hRB := Minimality.A75.resB_of (Minimality.A87.resRefl2_of (Minimality.A91.resRefl3_of' (Minimality.A90.resRefl4_of (Minimality.A92.resRefl5_of (Minimality.A101.resRefl6_of (Minimality.A113L.resRefl7_of (Minimality.A114L.resRefl8_of Minimality.A114n.resRefl9_closed)))) hZ2)))
   have hAD1 := Minimality.A66.simTieAD1Res
   have hLBR'' := Minimality.A66.leafBRest''_of hP1
   have hLBR' := Minimality.A65.leafBRest'_of hAD1 hLBR''
@@ -474,7 +458,6 @@ private theorem type24_coreRest : Minimality.T24.ChamberAssembly.CoreRest := by
   have hN8 := Minimality.A48c.n8ZeroSplit
   have hOW := Minimality.A48c.orthSplitParW
   have hR := Minimality.A58.res236W_of_P (fun _ _ => True) hRP
-  obtain ⟨hW2, hW4⟩ := Minimality.A54.walls_of hRB
   have hLt := Minimality.A49.pltLeft_of Minimality.A49s1.sec1Claim Minimality.A50.resDoubleTie
     Minimality.A50d.resDiag Minimality.A53.resPos
   have hPR := Minimality.A52.parRes
@@ -534,7 +517,7 @@ private theorem type24_coreRest : Minimality.T24.ChamberAssembly.CoreRest := by
   have h3 := fun x F s t => Minimality.B17Bridge.resGt_of_open38 (h38 x F s t)
   have h4 := fun x F s t => Minimality.B17Bridge.resLt_of_open38 (h38 x F s t)
   exact Minimality.Wire60.coreRest_of_wire (Minimality.Tie236.offRes236W_of Minimality.ExcWProof.excW_closed
-      (Minimality.WallEdges.wallN2Rest_of_edges hW2) (Minimality.WallEdges.wallN4Rest_of_edges hW4)) hR
+      Minimality.WallEdges.wallN2Rest_closed Minimality.WallEdges.wallN4Rest_closed) hR
     (Minimality.B17Asm.strict_of_b17 h1 h2 h3 h4 Minimality.ResS36.resS36_closed h6)
     Minimality.LeafE.c2ResK0R_closed hTie hRem
     Minimality.Axis24.rgt1Empty_mixRB hML hTT

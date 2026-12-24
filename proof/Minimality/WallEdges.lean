@@ -683,15 +683,6 @@ private theorem phi4_2 (F : S0xFac 9 s0x_S24 x) : F.f 4 (x 2) = (1 + omega4 x) *
   apply mul_left_cancel₀ hb.ne'
   linear_combination (-1 : ℝ) * h + F.f 4 (x 1) * e4
 
-private theorem phi2_6 (F : S0xFac 9 s0x_S24 x) : F.f 2 (x 6) = (1 + omega5 x) * F.f 2 (x 1) := by
-  have T := Minimality.T24.M4.type24OfFac F
-  have hc : 0 < oblX6 x 5 := T.X6_pos (v := 5) (by decide)
-  have e5 := Minimality.T24.M4.eq5 F
-  have h := lcFval F 2 5
-  rw [F.zero 2 5 (by decide), F.zero 2 0 (by decide), F.zero 2 2 (by decide)] at h
-  apply mul_left_cancel₀ hc.ne'
-  linear_combination (-1 : ℝ) * h + F.f 2 (x 1) * e5
-
 theorem nU4 (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) (hq : oblX2 x 3 ≤ 1) : 0 < ⟪F.N 4, x 3 - x 2⟫ := by
   have T := Minimality.T24.M4.type24OfFac F
   have hr : 0 < oblX6 x 3 := T.X6_pos (v := 3) (by decide)
@@ -703,27 +694,6 @@ theorem nU4 (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) (hq : oblX2 x 3 ≤ 1) : 0 
   have hl := hC.2.1
   linarith only [mul_pos hp (neg_pos.2 f1), mul_pos hr (neg_pos.2 f1),
     mul_nonneg (sub_nonneg.2 hq) (mul_pos hl (neg_pos.2 f1)).le, hp, f1, hr, hq, hl]
-
-private theorem nU'0 (F : S0xFac 9 s0x_S24 x) (hr : oblX6 x 3 ≤ 1) : 0 ≤ ⟪F.N 0, x 3 - x 6⟫ := by
-  have e := lcFval F 0 3
-  rw [F.zero 0 0 (by decide), F.zero 0 1 (by decide), F.zero 0 2 (by decide)] at e
-  rw [F.inner_sub, e]
-  linarith only [mul_nonneg (sub_nonneg.2 hr) (neg_nonneg.2 (F.neg 0 6 (by decide)).le), hr]
-
-private theorem nU'2 (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) (hr : oblX6 x 3 ≤ 1) : 0 < ⟪F.N 2, x 3 - x 6⟫ := by
-  have T := Minimality.T24.M4.type24OfFac F
-  have hp : 0 < oblX0 x 3 := T.X0_pos (by decide)
-  have hq : 0 < oblX2 x 3 := T.X2_pos (v := 3) (by decide)
-  have e := lcFval F 2 3
-  rw [F.zero 2 0 (by decide), F.zero 2 2 (by decide)] at e
-  rw [F.inner_sub, e, phi2_6 F]
-  have f1 := F.neg 2 1 (by decide)
-  have hv := hC.2.2.1
-  linarith only [mul_pos hp (neg_pos.2 f1), mul_pos hq (neg_pos.2 f1),
-    mul_nonneg (sub_nonneg.2 hr) (mul_pos hv (neg_pos.2 f1)).le, hp, f1, hq, hr, hv]
-
-private theorem nU'8 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 8, x 3 - x 6⟫ = 0 := by
-  rw [F.inner_sub, F.zero 8 3 (by decide), F.zero 8 6 (by decide)]; ring
 
 /-! ## edge closers -/
 
@@ -741,13 +711,6 @@ private theorem closer_edge_m (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hR : LC126R
       (Minimality.A20Mirror.holeRows_comp_pi24 F hR)
       (by rw [Minimality.A20Mirror.oblX2_pi24_3]; exact hr) hP hG)
 
-private theorem z2u'_pos (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hR : LC126Red.HoleRows x) (hr : oblX6 x 3 ≤ 1) :
-    0 < ⟪x 2 - x 1, x 3 - x 6⟫ := by
-  have := WallU36.z6u_pos (Minimality.T24.Sym.sym24 F) (Minimality.A20Mirror.ob1_comp_pi24 hO)
-    (Minimality.A20Mirror.holeRows_comp_pi24 F hR)
-    (by rw [Minimality.A20Mirror.oblX2_pi24_3]; exact hr)
-  exact this
-
 theorem C6E_pos (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) : 0 < ⟪x 6 - x 1, x 6 - x 2⟫ := by
   have hx := Minimality.H24.SAT.inj_of_fac F
   have h1 : 0 < ⟪x 6 - x 1, x 6 - x 1⟫ := real_inner_self_pos.2 (sub_ne_zero.2 (hx.ne (by decide)))
@@ -757,14 +720,6 @@ theorem C6E_pos (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) : 0 < ⟪x 6 - x 1, x 6 - 
   rw [real_inner_comm] at this
   linarith
 
-theorem C2E_neg (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) : ⟪x 2 - x 1, x 6 - x 2⟫ < 0 := by
-  have hx := Minimality.H24.SAT.inj_of_fac F
-  have h1 : 0 < ⟪x 2 - x 1, x 2 - x 1⟫ := real_inner_self_pos.2 (sub_ne_zero.2 (hx.ne (by decide)))
-  have e : x 6 - x 2 = (x 6 - x 1) - (x 2 - x 1) := by abel
-  rw [e, inner_sub_right]
-  have := hO.2.2
-  linarith
-
 /-! ## the tilted views -/
 
 def cT5 : ZMod 5 → Fin 7 := ![0, 1, 6, 3, 5]
@@ -772,7 +727,6 @@ def cT4 : ZMod 5 → Fin 7 := ![0, 1, 2, 3, 4]
 theorem cT5_inj : Function.Injective cT5 := by decide
 theorem cT4_inj : Function.Injective cT4 := by decide
 theorem hcycT5 : S0xCycUD s0x_S24 cT5 {1, 3, 4, 8} {0, 2, 5, 6, 7} := by decide +kernel
-theorem hcycT4 : S0xCycUD s0x_S24 cT4 {0, 2, 3, 6} {1, 4, 5, 7, 8} := by decide +kernel
 
 theorem n7negA' (H : WallH x F) : 0 < -⟪F.N 7, x 0 - x 1⟫ := by
   have := n7_negA F H.hC.1
@@ -856,81 +810,6 @@ private theorem closer_T5 (H : WallH x F) {s t : ℝ} (hs : 0 < s)
         · exact l05
         · exact l53) (by decide)
 
-private theorem closer_T4 (H : WallH x F) {s t : ℝ} (ht : 0 < t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (μ A : ℝ)
-    (hμe : μ = ⟪x 4 - x 0, x 6 - x 2⟫) (hAe : A = ⟪x 4 - x 0, Wv x⟫)
-    (hμ : 0 ≤ μ) (hA : 0 < A) (hP : 0 < A - (1 - lam x) * μ)
-    (hn3 : ⟪F.N 3, x 6 - x 2⟫ < 0) (hNT : 0 < ⟪x 5 - x 0, μ • Wv x + (-A) • (x 6 - x 2)⟫) :
-    Gen.LexAny F := by
-  have hS := H.hS
-  have hU2 : μ • Wv x + (-A) • (x 6 - x 2) =
-      μ • (x 3 - x 6) + (-(A - (1 - lam x) * μ)) • (x 6 - x 2) := by
-    unfold Wv; module
-  have f1 : ∀ t : Fin 9, ⟪F.N t, μ • Wv x + (-A) • (x 6 - x 2)⟫ =
-      μ * ⟪F.N t, Wv x⟫ + (-A) * ⟪F.N t, x 6 - x 2⟫ := by
-    intro t; simp only [inner_add_right, real_inner_smul_right]
-  have f2 : ∀ t : Fin 9, ⟪F.N t, μ • Wv x + (-A) • (x 6 - x 2)⟫ =
-      μ * ⟪F.N t, x 3 - x 6⟫ + (-(A - (1 - lam x) * μ)) * ⟪F.N t, x 6 - x 2⟫ := by
-    intro t; rw [hU2]; simp only [inner_add_right, real_inner_smul_right]
-  have hU : ∀ t ∈ ({0, 2, 3, 6} : Finset (Fin 9)),
-      LexPos3 ⟪F.N t, μ • Wv x + (-A) • (x 6 - x 2)⟫ ⟪F.N t, Wv x⟫ ⟪F.N t, x 0 - x 1⟫ := by
-    intro t ht
-    simp only [Finset.mem_insert, Finset.mem_singleton] at ht
-    rcases ht with rfl | rfl | rfl | rfl
-    · refine lp_pos ?_
-      rw [f2]; linarith only [mul_nonneg hμ (nU'0 F H.hr), mul_pos hP (neg_pos.2 (nE0 F)), hμ, hP]
-    · refine lp_pos ?_
-      rw [f2]; linarith only [mul_nonneg hμ (nU'2 F H.hC H.hr).le, mul_pos hP (neg_pos.2 (Tie236.n2_E F)), hμ, hP]
-    · refine lp_pos ?_
-      rw [f1]; linarith only [mul_nonneg hμ (nW3 F hS).le, mul_pos hA (neg_pos.2 hn3), hμ, hA, hn3]
-    · refine lp_pos ?_
-      rw [f1]; linarith only [mul_nonneg hμ (nW6 F hS).le, mul_pos hA (neg_pos.2 (nE6 F)), hμ, hA]
-  have h4w := nW4_le F H.h4
-  have hD : ∀ t ∈ ({1, 4, 5, 7, 8} : Finset (Fin 9)),
-      LexPos3 (-⟪F.N t, μ • Wv x + (-A) • (x 6 - x 2)⟫) (-⟪F.N t, Wv x⟫) (-⟪F.N t, x 0 - x 1⟫) := by
-    intro t ht
-    simp only [Finset.mem_insert, Finset.mem_singleton] at ht
-    rcases ht with rfl | rfl | rfl | rfl | rfl
-    · refine lp_neg ?_
-      rw [f1]; linarith only [mul_nonneg hμ (neg_nonneg.2 (nW1 F hS).le), mul_pos hA (nE1 F), hμ, hA]
-    · refine lp_neg ?_
-      rw [f1]; linarith only [mul_nonneg hμ (neg_nonneg.2 h4w), mul_pos hA (Tie236.n4_E F), hμ, h4w, hA]
-    · refine fd_of ?_ ?_
-      · rw [f1, nE5 F]; linarith only [mul_nonneg hμ (neg_nonneg.2 (nW5 F hS).le), hμ]
-      · intro h0
-        exact nW5 F hS
-    · exact lp_tie2 (by rw [f1, nW7 F, Tie236.n7_E F]; ring) (by rw [nW7 F]; simp) (n7negA' H)
-    · refine lp_neg ?_
-      rw [f2, nU'8 F]; linarith only [mul_pos hP (nE8 F), hP]
-  have hz2 : 0 < ⟪x 2 - x 1, μ • Wv x + (-A) • (x 6 - x 2)⟫ := by
-    have hz2' := z2u'_pos F H.hO H.hR H.hr
-    have hE := C2E_neg F H.hO
-    rw [hU2]; simp only [inner_add_right, real_inner_smul_right]
-    linarith only [mul_nonneg hμ hz2'.le, mul_pos hP (neg_pos.2 hE), hμ, hz2', hP, hE]
-  have hz04 : ⟪x 4 - x 0, μ • Wv x + (-A) • (x 6 - x 2)⟫ = 0 := by
-    simp only [inner_add_right, real_inner_smul_right]
-    rw [← hAe, ← hμe]; ring
-  have hz43 : 0 < ⟪x 3 - x 4, μ • Wv x + (-A) • (x 6 - x 2)⟫ := by
-    have : x 3 - x 4 = (s - 1) • (x 4 - x 0) + t • (x 5 - x 0) := by
-      calc x 3 - x 4 = (x 3 - x 0) - (x 4 - x 0) := by abel
-        _ = _ := by rw [hx3]; module
-    rw [this, inner_add_left, real_inner_smul_left, real_inner_smul_left, hz04]
-    linarith only [mul_pos ht hNT, ht, hNT]
-  have l12 : LL x (μ • Wv x + (-A) • (x 6 - x 2)) (Wv x) (x 0 - x 1) 1 2 := by
-    refine ll_of_lt ?_; rw [inner_sub_left] at hz2; linarith
-  have l04 : LL x (μ • Wv x + (-A) • (x 6 - x 2)) (Wv x) (x 0 - x 1) 0 4 := by
-    refine ll_of_eq_lt ?_ ?_
-    · rw [inner_sub_left] at hz04; linarith
-    · rw [hAe] at hA; rw [inner_sub_left] at hA; linarith
-  have l43 : LL x (μ • Wv x + (-A) • (x 6 - x 2)) (Wv x) (x 0 - x 1) 4 3 := by
-    refine ll_of_lt ?_; rw [inner_sub_left] at hz43; linarith
-  exact gen_closer F cT4 (by norm_num) cT4_inj _ _ hcycT4 _ _ _ hU hD [(1, 2), (0, 4), (4, 3)]
-    (by intro p hp; simp only [List.mem_cons, List.mem_nil_iff, or_false] at hp
-        rcases hp with rfl | rfl | rfl
-        · exact l12
-        · exact l04
-        · exact l43) (by decide)
-
 /-! ## the algebra of (11), (7), and the case `mu < 0` -/
 
 private theorem core5 {F5 L5 Q D lam y : ℝ} (hL : 0 < L5) (hB : 0 < 1 - L5) (hFB : F5 ≤ 1 - L5)
@@ -942,18 +821,6 @@ private theorem core5 {F5 L5 Q D lam y : ℝ} (hL : 0 < L5) (hB : 0 < 1 - L5) (h
       h, hFB, hQ]
   linarith only [mul_pos hL (sub_pos.2 hy), mul_nonneg (by linarith : 0 ≤ 1 - L5 - F5) hQ.le,
     mul_pos (pow_pos hl 2) hD, hFB, hG, hL, hy, hQ, hl, hD]
-
-private theorem core4 {F4 L4 K4 Q D eta y : ℝ} (hF : 0 < F4) (hL : 0 < L4) (hFB : F4 ≤ 1 - L4) (hK : 0 ≤ K4)
-    (hQ : 0 < Q) (hD : 0 < D) (he : 0 < eta) (hP : 0 < F4 * Q - K4 * eta * D - (1 - L4) * y)
-    (hG : (1 - F4) * Q + eta ^ 2 * D + K4 * eta * D - L4 * y ≤ 0) : False := by
-  have hB : 0 < 1 - L4 := by linarith
-  have hy : y < Q := by
-    by_contra h; push Not at h
-    linarith only [mul_nonneg hB.le (sub_nonneg.2 h), mul_nonneg (sub_nonneg.2 hFB) hQ.le,
-      mul_nonneg (mul_nonneg hK he.le) hD.le, hP, hB, h, hFB, hQ, hK, he, hD]
-  linarith only [mul_pos hL (sub_pos.2 hy), mul_nonneg (by linarith : 0 ≤ 1 - L4 - F4) hQ.le,
-    mul_pos (pow_pos he 2) hD, mul_nonneg (mul_nonneg hK he.le) hD.le, hFB, hG, hL, hy, hQ, he, hD,
-    hK]
 
 private theorem P5_simple (x : Fin 7 → ℝ³) :
     ⟪x 5 - x 0, x 3 - x 2⟫ = ⟪x 5 - x 0, Wv x⟫ - lam x * (-⟪x 5 - x 0, x 6 - x 2⟫) := by
@@ -995,16 +862,6 @@ private theorem F4_lt (H : WallH x F) (hn3 : 0 ≤ ⟪F.N 3, x 6 - x 2⟫) : F4 
     rw [wa]; linarith only [mul_nonneg (sub_pos.2 H.lam1).le hn3, sp, hn3]
   linarith only [mul_le_mul_of_nonneg_left h1 hF4.le, mul_pos (sub_pos.2 h') hb, mul_nonneg hK hn3,
     id, h1, hF4, h', hb, hK, hn3]
-
-private theorem n3E_neg (H : WallH x F) (hP : 0 < ⟪x 4 - x 0, x 3 - x 6⟫) (hG : ⟪x 3 - x 4, x 3 - x 6⟫ ≤ 0) :
-    ⟪F.N 3, x 6 - x 2⟫ < 0 := by
-  by_contra hn; push Not at hn
-  have hFB := F4_lt H hn
-  rw [P4_simple, A4_eq F H.hO H.hR, mu_eq F H.hO H.hR] at hP
-  rw [G4_eq F H.hO H.hR] at hG
-  exact core4 (y := (1 - lam x) * (⟪x 6 - x 2, x 6 - x 2⟫ - chi x) - dlt x) (F4_pos F H.hO H.hR H.hC)
-    (L4_pos F H.hO H.hR) hFB (K4_nonneg F H.hO H.hR H.hC H.h4) H.Qp (D_pos F) (sub_pos.2 H.lam1)
-    (by linarith [hP]) (by linarith [hG])
 
 private theorem mu_neg_closes (H : WallH x F) (hn3 : 0 < ⟪F.N 3, x 6 - x 2⟫) (hδ : 0 ≤ dlt x)
     (hχ0 : 0 ≤ chi x) (hA4 : 0 < ⟪x 4 - x 0, Wv x⟫) (hμ : ⟪x 4 - x 0, x 6 - x 2⟫ < 0) :
@@ -1082,38 +939,16 @@ private theorem lemma9 (H : WallH x F) {s t : ℝ} (hs : 0 < s)
     obtain ⟨h1, h2⟩ := mu_neg_closes H hn3 hδ hχ hA4 hμ
     exact closer_edge_m F H.hO H.hR H.hr h1 h2
 
-private theorem lemma10 (H : WallH x F) {s t : ℝ} (ht : 0 < t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hδ : 0 ≤ dlt x) (hχ : 0 ≤ chi x)
-    (hRP : ⟪x 4, Tie236.Vv x⟫ ≤ ⟪x 2, Tie236.Vv x⟫) (hP4 : 0 < ⟪x 4 - x 0, x 3 - x 6⟫)
-    (hμ : 0 ≤ ⟪x 4 - x 0, x 6 - x 2⟫) : Gen.LexAny F := by
-  have hA5 := A5_pos H hδ
-  have hA4 := A4_pos H hδ hRP
-  by_cases hG : 0 < ⟪x 3 - x 4, x 3 - x 6⟫
-  · exact closer_edge_m F H.hO H.hR H.hr hP4 hG
-  have hn3 := n3E_neg H hP4 (not_lt.1 hG)
-  refine closer_T4 H ht hx3 _ _ rfl rfl hμ hA4 ?_ hn3 ?_
-  · rw [P4_simple] at hP4; exact hP4
-  · simp only [inner_add_right, real_inner_smul_right]
-    have := nu_pos_pair H hχ hA4 hA5 hμ
-    have hν := nu_eq F H.hhp H.hwall
-    linarith only [this, hν]
+/-! ## the depths on the walls, and the walls inside `Residue236` -/
 
-/-! ## the reduction of `WallN2Rest` to the edge residue -/
-
-/-- The extra edge hypotheses (all in physical inner products):
-`n4(W) < 0 or delta = 0`, `R < P`, `S < P`, `chi > 0`, `P5 <= 0`, `P4 <= 0 or (mu < 0 and G4 <= 0)`. -/
-def EdgeHyp (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
-  (0 < ⟪F.N 4, Tie236.Vv x⟫ ∨ ⟪x 2, Tie236.Vv x⟫ = ⟪x 0, Tie236.Vv x⟫) ∧
-  ⟪x 4, Tie236.Vv x⟫ < ⟪x 2, Tie236.Vv x⟫ ∧ ⟪x 5, Tie236.Vv x⟫ < ⟪x 2, Tie236.Vv x⟫ ∧
-  0 < ⟪x 6 - x 2, x 0 - x 2⟫ ∧ ⟪x 5 - x 0, x 3 - x 2⟫ ≤ 0 ∧
-  (⟪x 4 - x 0, x 3 - x 6⟫ ≤ 0 ∨ (⟪x 4 - x 0, x 6 - x 2⟫ < 0 ∧ ⟪x 3 - x 4, x 3 - x 6⟫ ≤ 0))
-
-theorem wall2_core (H : WallH x F) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
+/-- On the wall `N2 = 0` (`N4 >= 0`), where the views of `Tie236` do not close: either a lex view closes, or
+`x4` and `x5` lie strictly below the level of `x2` and `x6` at `V236`. -/
+theorem wall2_depths (H : WallH x F) {s t : ℝ} (hs : 0 < s)
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hh : ¬(LL x (Tie236.Vv x) (x 6 - x 2) (-F.N 7) 0 2 ∨ LL x (Tie236.Vv x) (x 6 - x 2) (-F.N 7) 6 4 ∨
       LL x (Tie236.Vv x) (x 6 - x 2) (-F.N 7) 0 4))
     (hc : ¬(⟪x 2, Tie236.Vv x⟫ < ⟪x 0, Tie236.Vv x⟫ ∧ ⟪x 6 - x 2, x 0 - x 2⟫ < 0)) :
-    Gen.LexAny F ∨ EdgeHyp x F := by
+    Gen.LexAny F ∨ (⟪x 4, Tie236.Vv x⟫ < ⟪x 2, Tie236.Vv x⟫ ∧ ⟪x 5, Tie236.Vv x⟫ < ⟪x 2, Tie236.Vv x⟫) := by
   have hS := H.hS
   have hx := Minimality.H24.SAT.inj_of_fac F
   have e26 : ⟪x 2, Tie236.Vv x⟫ = ⟪x 6, Tie236.Vv x⟫ := footVec_tie (hx.ne (by decide))
@@ -1138,75 +973,29 @@ theorem wall2_core (H : WallH x F) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
     rw [P5_simple, nu_eq F H.hhp H.hwall, h0]
     simpa using A5_pos H hδ
   have hχp : 0 < chi x := lt_of_le_of_ne hχ (Ne.symm h0)
-  have key : Gen.LexAny F ∨ ((0 < ⟪F.N 4, Tie236.Vv x⟫ ∨ ⟪x 2, Tie236.Vv x⟫ = ⟪x 0, Tie236.Vv x⟫) ∧
-      ⟪x 4, Tie236.Vv x⟫ < ⟪x 2, Tie236.Vv x⟫ ∧ ⟪x 5, Tie236.Vv x⟫ < ⟪x 2, Tie236.Vv x⟫) := by
-    rcases hδ.lt_or_eq with hpos | hz
-    · have hPO : ⟪x 2, Tie236.Vv x⟫ < ⟪x 0, Tie236.Vv x⟫ := by rw [hdlt] at hpos; linarith
-      rcases H.h4.lt_or_eq with h4s | h4z
-      · by_cases hSP : ⟪x 2, Tie236.Vv x⟫ ≤ ⟪x 5, Tie236.Vv x⟫
-        · left; exact closer_C2 H h4s hpos hχ hRP hSP
-        · push Not at hSP
-          rcases hRP.lt_or_eq with hlt | heq
-          · right; exact ⟨Or.inl h4s, hlt, hSP⟩
-          · left; exact closer_C3 H h4s hpos hχp heq hSP
-      · left; exact closer_V_negA F hS H.hC.1 H.h2 h4z.symm hPO
-    · have hz' : ⟪x 0, Tie236.Vv x⟫ ≤ ⟪x 2, Tie236.Vv x⟫ := by rw [hdlt] at hz; linarith
-      obtain ⟨a, b⟩ := Tie236.i3_of F hS hz'
-      right; exact ⟨Or.inr (by rw [hdlt] at hz; linarith), a, b⟩
-  rcases key with hL | ⟨e1, e2, e3⟩
-  · exact Or.inl hL
-  by_cases hP5 : 0 < ⟪x 5 - x 0, x 3 - x 2⟫
-  · exact Or.inl (lemma9 H hs hx3 hδ hχ hRP hP5)
-  push Not at hP5
-  by_cases hP4 : 0 < ⟪x 4 - x 0, x 3 - x 6⟫
-  · by_cases hμ : 0 ≤ ⟪x 4 - x 0, x 6 - x 2⟫
-    · exact Or.inl (lemma10 H ht hx3 hδ hχ hRP hP4 hμ)
-    · push Not at hμ
-      by_cases hG : 0 < ⟪x 3 - x 4, x 3 - x 6⟫
-      · exact Or.inl (closer_edge_m F H.hO H.hR H.hr hP4 hG)
-      · exact Or.inr ⟨e1, e2, e3, hχp, hP5, Or.inr ⟨hμ, not_lt.1 hG⟩⟩
-  · exact Or.inr ⟨e1, e2, e3, hχp, hP5, Or.inl (not_lt.1 hP4)⟩
+  rcases hδ.lt_or_eq with hpos | hz
+  · have hPO : ⟪x 2, Tie236.Vv x⟫ < ⟪x 0, Tie236.Vv x⟫ := by rw [hdlt] at hpos; linarith
+    rcases H.h4.lt_or_eq with h4s | h4z
+    · by_cases hSP : ⟪x 2, Tie236.Vv x⟫ ≤ ⟪x 5, Tie236.Vv x⟫
+      · left; exact closer_C2 H h4s hpos hχ hRP hSP
+      · push Not at hSP
+        rcases hRP.lt_or_eq with hlt | heq
+        · right; exact ⟨hlt, hSP⟩
+        · left; exact closer_C3 H h4s hpos hχp heq hSP
+    · left; exact closer_V_negA F hS H.hC.1 H.h2 h4z.symm hPO
+  · have hz' : ⟪x 0, Tie236.Vv x⟫ ≤ ⟪x 2, Tie236.Vv x⟫ := by rw [hdlt] at hz; linarith
+    obtain ⟨a, b⟩ := Tie236.i3_of F hS hz'
+    right; exact ⟨a, b⟩
 
-/-- **WallN2Edges**: the wall residue with the extra hypotheses `EdgeHyp`. -/
-def WallN2Edges : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), CoreRestDomain x F s t → Yf x 3 1 ≤ 1 →
-    Yf x 3 2 ≤ 1 → ¬ U36g.Residue236 F → ⟪F.N 2, Tie236.Vv x⟫ = 0 → 0 ≤ ⟪F.N 4, Tie236.Vv x⟫ →
-    ¬ (LL x (Tie236.Vv x) (x 6 - x 2) (-F.N 7) 0 2 ∨ LL x (Tie236.Vv x) (x 6 - x 2) (-F.N 7) 6 4 ∨
-      LL x (Tie236.Vv x) (x 6 - x 2) (-F.N 7) 0 4) →
-    ¬ (⟪x 2, Tie236.Vv x⟫ < ⟪x 0, Tie236.Vv x⟫ ∧ ⟪x 6 - x 2, x 0 - x 2⟫ < 0) →
-    EdgeHyp x F → False
-
-theorem wallN2Rest_of_edges (h : WallN2Edges) : Tie236.WallN2Rest := by
-  intro x F s t hCR hq hr hR h2 h4 hh hc
-  have hO : OB1 x := hCR.1
-  have hLx : ¬ Gen.LexAny F := hCR.2.1.1.2.2.2.1
-  have hHR := Wire60.holeRows_of_qr hCR hq hr
-  have hq' : oblX2 x 3 ≤ 1 := by rw [← Wire60.yq F]; exact hq
-  have hr' : oblX6 x 3 ≤ 1 := by rw [← Wire60.yr F]; exact hr
-  have hC : CbarIn x := ChainTails3.cbarIn_of_coreRestDomain hCR
-  have hs : 0 < s := hCR.2.2.2.2.1
-  have ht : 0 < t := hCR.2.2.2.2.2.1
-  have hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0) := hCR.2.2.2.2.2.2.1
-  rcases wall2_core (F := F) ⟨hO, hHR, hC, hq', hr', h2, h4⟩ hs ht hx3 hh hc with hL | he
-  · exact hLx hL
-  · exact h x F s t hCR hq hr hR h2 h4 hh hc he
-
-/-! ## the mirror -/
-
-def EdgeHyp4 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
-  (0 < ⟪F.N 2, Tie236.Vv x⟫ ∨ ⟪x 6, Tie236.Vv x⟫ = ⟪x 0, Tie236.Vv x⟫) ∧
-  ⟪x 5, Tie236.Vv x⟫ < ⟪x 6, Tie236.Vv x⟫ ∧ ⟪x 4, Tie236.Vv x⟫ < ⟪x 6, Tie236.Vv x⟫ ∧
-  0 < ⟪x 2 - x 6, x 0 - x 6⟫ ∧ ⟪x 4 - x 0, x 3 - x 6⟫ ≤ 0 ∧
-  (⟪x 5 - x 0, x 3 - x 2⟫ ≤ 0 ∨ (⟪x 5 - x 0, x 2 - x 6⟫ < 0 ∧ ⟪x 3 - x 5, x 3 - x 2⟫ ≤ 0))
-
-private theorem wall4_core (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hR : LC126Red.HoleRows x) (hC : CbarIn x)
+/-- The mirror statement on the wall `N4 = 0`. -/
+private theorem wall4_depths (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hR : LC126Red.HoleRows x) (hC : CbarIn x)
     (hq : oblX2 x 3 ≤ 1) (hr : oblX6 x 3 ≤ 1) (h4 : ⟪F.N 4, Tie236.Vv x⟫ = 0)
-    (h2 : 0 ≤ ⟪F.N 2, Tie236.Vv x⟫) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
+    (h2 : 0 ≤ ⟪F.N 2, Tie236.Vv x⟫) {s t : ℝ} (ht : 0 < t)
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hh : ¬(LL x (Tie236.Vv x) (x 2 - x 6) (-F.N 7) 2 5 ∨ LL x (Tie236.Vv x) (x 2 - x 6) (-F.N 7) 0 6 ∨
       LL x (Tie236.Vv x) (x 2 - x 6) (-F.N 7) 0 5))
     (hc : ¬(⟪x 2, Tie236.Vv x⟫ < ⟪x 0, Tie236.Vv x⟫ ∧ ⟪x 2 - x 6, x 0 - x 6⟫ < 0)) :
-    Gen.LexAny F ∨ EdgeHyp4 x F := by
+    Gen.LexAny F ∨ (⟪x 4, Tie236.Vv x⟫ < ⟪x 6, Tie236.Vv x⟫ ∧ ⟪x 5, Tie236.Vv x⟫ < ⟪x 6, Tie236.Vv x⟫) := by
   have hx := Minimality.H24.SAT.inj_of_fac F
   have e26 : ⟪x 2, Tie236.Vv x⟫ = ⟪x 6, Tie236.Vv x⟫ := footVec_tie (hx.ne (by decide))
   have hV : Tie236.Vv (x ∘ Minimality.T24.Sym.pi24) = Tie236.Vv x :=
@@ -1246,23 +1035,23 @@ private theorem wall4_core (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hR : LC126Red.
     rintro ⟨a, b⟩
     rw [hV] at a
     exact hc ⟨by rw [e26]; exact a, b⟩
-  rcases wall2_core H' ht hs hx3' hh' hc' with hL | e
+  rcases wall2_depths H' ht hx3' hh' hc' with hL | e
   · exact Or.inl (Minimality.T24.Sym.lexAny_sym F hL)
-  · right
-    rw [EdgeHyp] at e
-    rw [hV] at e
-    exact e
+  · rw [hV] at e
+    exact Or.inr ⟨e.2, e.1⟩
 
-def WallN4Edges : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), CoreRestDomain x F s t → Yf x 3 1 ≤ 1 →
-    Yf x 3 2 ≤ 1 → ¬ U36g.Residue236 F → ⟪F.N 4, Tie236.Vv x⟫ = 0 → 0 ≤ ⟪F.N 2, Tie236.Vv x⟫ →
-    ¬ (LL x (Tie236.Vv x) (x 2 - x 6) (-F.N 7) 2 5 ∨ LL x (Tie236.Vv x) (x 2 - x 6) (-F.N 7) 0 6 ∨
-      LL x (Tie236.Vv x) (x 2 - x 6) (-F.N 7) 0 5) →
-    ¬ (⟪x 2, Tie236.Vv x⟫ < ⟪x 0, Tie236.Vv x⟫ ∧ ⟪x 2 - x 6, x 0 - x 6⟫ < 0) →
-    EdgeHyp4 x F → False
+/-- The two depth conditions of the walls put a point with `N2, N4 >= 0` into `Residue236`. -/
+private theorem residue236_of_depths (F : S0xFac 9 s0x_S24 x) (h2 : 0 ≤ ⟪F.N 2, Tie236.Vv x⟫)
+    (h4 : 0 ≤ ⟪F.N 4, Tie236.Vv x⟫) (h0 : ⟪x 2, Tie236.Vv x⟫ ≤ ⟪x 0, Tie236.Vv x⟫)
+    (e4 : ⟪x 4, Tie236.Vv x⟫ < ⟪x 2, Tie236.Vv x⟫) (e5 : ⟪x 5, Tie236.Vv x⟫ < ⟪x 2, Tie236.Vv x⟫) :
+    U36g.Residue236 F := by
+  have hx := Minimality.H24.SAT.inj_of_fac F
+  have e26 : ⟪x 2, Tie236.Vv x⟫ = ⟪x 6, Tie236.Vv x⟫ := footVec_tie (hx.ne (by decide))
+  exact ⟨h2, h4, Or.inl (max_lt (lt_min (e26 ▸ e4) (e4.trans_le h0)) (lt_min (e26 ▸ e5) (e5.trans_le h0)))⟩
 
-theorem wallN4Rest_of_edges (h : WallN4Edges) : Tie236.WallN4Rest := by
-  intro x F s t hCR hq hr hR h4 h2 hh hc
+/-- The wall `N2 = 0` has no point outside `Residue236` that the views of `Tie236` leave open. -/
+theorem wallN2Rest_closed : Tie236.WallN2Rest := by
+  intro x F s t hCR hq hr hR h2 h4 hh hc
   have hO : OB1 x := hCR.1
   have hLx : ¬ Gen.LexAny F := hCR.2.1.1.2.2.2.1
   have hHR := Wire60.holeRows_of_qr hCR hq hr
@@ -1270,9 +1059,27 @@ theorem wallN4Rest_of_edges (h : WallN4Edges) : Tie236.WallN4Rest := by
   have hr' : oblX6 x 3 ≤ 1 := by rw [← Wire60.yr F]; exact hr
   have hC : CbarIn x := ChainTails3.cbarIn_of_coreRestDomain hCR
   have hs : 0 < s := hCR.2.2.2.2.1
+  have hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0) := hCR.2.2.2.2.2.2.1
+  rcases wall2_depths (F := F) ⟨hO, hHR, hC, hq', hr', h2, h4⟩ hs hx3 hh hc with hL | ⟨e4, e5⟩
+  · exact hLx hL
+  · exact hR (residue236_of_depths F h2.ge h4 (not_lt.1 fun h => hh (Or.inl (ll_of_lt h))) e4 e5)
+
+/-- The mirror wall `N4 = 0` has no such point either. -/
+theorem wallN4Rest_closed : Tie236.WallN4Rest := by
+  intro x F s t hCR hq hr hR h4 h2 hh hc
+  have hO : OB1 x := hCR.1
+  have hLx : ¬ Gen.LexAny F := hCR.2.1.1.2.2.2.1
+  have hHR := Wire60.holeRows_of_qr hCR hq hr
+  have hq' : oblX2 x 3 ≤ 1 := by rw [← Wire60.yq F]; exact hq
+  have hr' : oblX6 x 3 ≤ 1 := by rw [← Wire60.yr F]; exact hr
+  have hC : CbarIn x := ChainTails3.cbarIn_of_coreRestDomain hCR
   have ht : 0 < t := hCR.2.2.2.2.2.1
   have hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0) := hCR.2.2.2.2.2.2.1
-  rcases wall4_core F hO hHR hC hq' hr' h4 h2 hs ht hx3 hh hc with hL | he
+  rcases wall4_depths F hO hHR hC hq' hr' h4 h2 ht hx3 hh hc with hL | ⟨e4, e5⟩
   · exact hLx hL
-  · exact h x F s t hCR hq hr hR h4 h2 hh hc he
+  · have hx := Minimality.H24.SAT.inj_of_fac F
+    have e26 : ⟪x 2, Tie236.Vv x⟫ = ⟪x 6, Tie236.Vv x⟫ := footVec_tie (hx.ne (by decide))
+    exact hR (residue236_of_depths F h2 h4.ge (e26 ▸ not_lt.1 fun h => hh (Or.inr (Or.inl (ll_of_lt h))))
+      (e26 ▸ e4) (e26 ▸ e5))
+
 end Minimality.WallEdges

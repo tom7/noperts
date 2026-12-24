@@ -208,7 +208,7 @@ theorem B2_pure {g X Y i j k p q r a b c d e f s t w Z μ h : ℝ} {E D F E' D' 
     (hJ : 0 < X + i - j + k) (hJ2 : 0 < Y + j - i + k) (hQβw : 0 < e + f + (1 - d) * w)
     (hν : 0 < E - D)
     (hh : h * (X + Y + 2 * k) = p * (1 + w) * (X + k) - p * (X + i - j + k))
-    (hnf : p * (1 + w) * f < h * (e + f - (1 - d)))
+    (hnf : p * (1 + w) * f ≤ h * (e + f - (1 - d)))
     (htau : 0 ≤ (1 - a) * (E - D) + (1 - d) * (E' - D'))
     (hP5 : -p * F + (q - 1) * E + r * D ≤ 0)
     (hdep : LA + w * LB ≤ Z * (LC - LB)) : LB < E := by
@@ -301,7 +301,7 @@ theorem B2_pure {g X Y i j k p q r a b c d e f s t w Z μ h : ℝ} {E D F E' D' 
   · have hσ : 0 < X + Y + 2 * k := by linarith
     have hpw : 0 < p * (1 + w) := mul_pos hp0 (by linarith)
     have hνJ : 0 < (E - D) - (1 - d) * (X + i - j + k) := by
-      have a1 := mul_lt_mul_of_pos_right hnf hσ
+      have a1 := mul_le_mul_of_nonneg_right hnf hσ.le
       have a2 : h * (e + f - (1 - d)) * (X + Y + 2 * k) =
           (e + f - (1 - d)) * (p * (1 + w) * (X + k) - p * (X + i - j + k)) := by
         linear_combination (e + f - (1 - d)) * hh

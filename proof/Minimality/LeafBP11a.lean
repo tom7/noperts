@@ -40,7 +40,7 @@ structure Sh (A0 B0 x y H4 H5 Q R Ga Gb W : ℝ) : Prop where
   hv : y - (1 - y) * H5 ≤ Q
   hxA : A0 ≤ x
   hyB : B0 ≤ y
-  hxy : (x + y) * W < W - 1
+  hxy : (x + y) * W ≤ W - 1
 
 variable {A0 B0 x y H4 H5 Q R Ga Gb W : ℝ}
 
@@ -140,7 +140,7 @@ theorem eps_facts (h : Sh A0 B0 x y H4 H5 Q R Ga Gb W) {M ε : ℝ}
           linarith only [mul_nonneg h.hQ0.le (by linarith : (0:ℝ) ≤ 1 - y), h.hyB]
         linarith only [mul_le_mul_of_nonneg_left this hGa.le]
       linarith only [this, h.hGa]
-    linarith only [congrArg ((1 - y) * ·) e1, h2, mul_pos (by linarith only [h.hxy] : 0 < W * (1 - y) - 1 - W * x) hA1]
+    linarith only [congrArg ((1 - y) * ·) e1, h2, mul_nonneg (by linarith only [h.hxy] : 0 ≤ W * (1 - y) - 1 - W * x) hA1.le]
   -- (b)
   have kb : ε * (1 - A0) * (1 + H5) ≤ (1 - R) * M := by
     have h1 : ε * (1 - A0) * ((1 + H5) * (1 - y)) ≤ (1 - R) * M * (1 - y) := by
@@ -181,23 +181,23 @@ theorem eps_facts (h : Sh A0 B0 x y H4 H5 Q R Ga Gb W) {M ε : ℝ}
     linarith
   refine ⟨he0, ?_, e3, e4⟩
   -- ε < 1/2
-  have hWb : W * ((1 - x) * (1 - B0)) ≤ (1 - B0) + (1 - x) := by
-    have K : W * ((1 - A0) * (1 - B0)) ≤ (1 - B0) + (1 - A0) := by
+  have hWb : W * ((1 - x) * (1 - B0)) < (1 - B0) + (1 - x) := by
+    have K : W * ((1 - A0) * (1 - B0)) < (1 - B0) + (1 - A0) := by
       rw [h.hW]; linarith only [mul_pos h.hR0 hB1, mul_pos h.hQ0 hA1]
     have hxa : 1 - x ≤ 1 - A0 := by linarith [h.hxA]
     have hxp : 0 < 1 - x := by linarith
-    apply le_of_mul_le_mul_left _ hA1
-    linarith only [mul_le_mul_of_nonneg_left K hxp.le, mul_nonneg hB1.le (sub_nonneg.2 hxa)]
+    apply lt_of_mul_lt_mul_left _ hA1.le
+    linarith only [mul_lt_mul_of_pos_left K hxp, mul_nonneg hB1.le (sub_nonneg.2 hxa)]
   have hη : 2 * (y - B0) < 1 - B0 := by
     by_contra hn; push Not at hn
     have hxp : 0 < 1 - x := by linarith
-    have h1 : 1 < ((1 - B0) / 2 - x) * W := by
+    have h1 : 1 ≤ ((1 - B0) / 2 - x) * W := by
       linarith only [h.hxy, mul_le_mul_of_nonneg_right hn (by linarith : (0:ℝ) ≤ W)]
     have h2 : 0 < (1 - B0) / 2 - x := by
       by_contra hc; push Not at hc
       linarith only [h1, mul_nonneg (neg_nonneg.2 hc) (by linarith : (0:ℝ) ≤ W)]
-    have t1 := mul_lt_mul_of_pos_right h1 (mul_pos hxp hB1)
-    have t2 := mul_le_mul_of_nonneg_left hWb h2.le
+    have t1 := mul_le_mul_of_nonneg_right h1 (mul_pos hxp hB1).le
+    have t2 := mul_lt_mul_of_pos_left hWb h2
     linarith only [t1, t2, mul_nonneg hxp.le hx0, mul_nonneg hB1.le h.hB0, mul_nonneg hB1.le hx0]
   by_contra hn; push Not at hn
   have := mul_le_mul_of_nonneg_right hn hB1.le
@@ -459,8 +459,8 @@ structure Raw (g X Y i j k a b c d e f p q r U V w m h : ℝ) : Prop where
   hm : 0 < m
   hh : 0 < h
   hmh : m + h = p * w
-  hnb : p * (1 + w) * b < m * (b + c - (1 - a))
-  hnf : p * (1 + w) * f < h * (e + f - (1 - d))
+  hnb : p * (1 + w) * b ≤ m * (b + c - (1 - a))
+  hnf : p * (1 + w) * f ≤ h * (e + f - (1 - d))
   h5a : b + c - (1 - a) < a * (1 + w)
   h5b : e + f - (1 - d) < d * (1 + w)
   h6a : (b + c - (1 - a)) * (g + j) ≤ (b + c - (1 - a)) * w * (Y + j) - (1 + w) * b * (Y + j - i + k)
@@ -614,15 +614,15 @@ theorem double_false {g X Y i j k a b c d e f p q r U V w m h E D F E' D' F' : �
   have hU1' : 0 < 1 - U := sub_pos.2 R.hU1
   have hV1' : 0 < 1 - V := sub_pos.2 R.hV1
   have hn : 0 < p * (1 + w) := mul_pos R.hp hw1
-  have hxy : (b / (b + c - (1 - a)) + f / (e + f - (1 - d))) * (1 + w) < (1 + w) - 1 := by
-    have t1 : b / (b + c - (1 - a)) < m / (p * (1 + w)) :=
-      (div_lt_div_iff₀ hC4 hn).2 (by linarith only [R.hnb])
-    have t2 : f / (e + f - (1 - d)) < h / (p * (1 + w)) :=
-      (div_lt_div_iff₀ hC5 hn).2 (by linarith only [R.hnf])
+  have hxy : (b / (b + c - (1 - a)) + f / (e + f - (1 - d))) * (1 + w) ≤ (1 + w) - 1 := by
+    have t1 : b / (b + c - (1 - a)) ≤ m / (p * (1 + w)) :=
+      (div_le_div_iff₀ hC4 hn).2 (by linarith only [R.hnb])
+    have t2 : f / (e + f - (1 - d)) ≤ h / (p * (1 + w)) :=
+      (div_le_div_iff₀ hC5 hn).2 (by linarith only [R.hnf])
     have t3 : m / (p * (1 + w)) + h / (p * (1 + w)) = w / (1 + w) := by
       rw [← add_div, R.hmh]; field_simp
-    have t4 : b / (b + c - (1 - a)) + f / (e + f - (1 - d)) < w / (1 + w) := by linarith
-    have := (lt_div_iff₀ hw1).1 t4
+    have t4 : b / (b + c - (1 - a)) + f / (e + f - (1 - d)) ≤ w / (1 + w) := by linarith
+    have := (le_div_iff₀ hw1).1 t4
     linarith
   have hSh : Sh (V / (1 - U)) (U / (1 - V)) (b / (b + c - (1 - a))) (f / (e + f - (1 - d)))
       ((b + c - 1) / a) ((e + f - 1) / d) ((1 - q) / p) ((1 - r) / p) ((1 - V) / (1 - U))
@@ -749,10 +749,10 @@ open Minimality.TailK2Close Minimality.CoverOB1 Minimality.FootView126 Minimalit
 
 variable {x : Fin 7 → ℝ³}
 
-/-- foot row `n f < h C5` with `n = p (1 + w)`, `C5 = e + f - (1 - d)`. -/
+/-- foot row `n f <= h C5` with `n = p (1 + w)`, `C5 = e + f - (1 - d)`. -/
 theorem br_nf (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t) (hq1 : Yf x 3 1 ≤ 1) (hr1 : Yf x 3 2 ≤ 1)
     (hR : U36g.Residue236 F) :
-    oblX0 x 3 * (1 + omega3 x) * oblX6 x 5 <
+    oblX0 x 3 * (1 + omega3 x) * oblX6 x 5 ≤
       WallEdges.hh x * (oblX2 x 5 + oblX6 x 5 - (1 - oblX0 x 5)) := by
   have hpw := omega3_mul_X0 F
   have Tt := M4.type24OfFac F
@@ -776,16 +776,16 @@ theorem br_nf (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t
     have hm := Rows.m_add_h (x := x)
     linear_combination (WallEdges.hh x) * E2 + (κ * oblX6 x 5) * hpw - (κ * oblX6 x 5) * hm
   have : κ * (oblX0 x 3 * (1 + omega3 x) * oblX6 x 5 -
-      WallEdges.hh x * (oblX2 x 5 + oblX6 x 5 - (1 - oblX0 x 5))) < 0 := by
-    rw [key]; exact mul_neg_of_pos_of_neg hf hW
-  have := (mul_neg_iff.1 this).resolve_right (fun h' => absurd h'.1 (not_lt.2 hκp.le))
-  linarith [this.2]
+      WallEdges.hh x * (oblX2 x 5 + oblX6 x 5 - (1 - oblX0 x 5))) ≤ 0 := by
+    rw [key]; exact mul_nonpos_of_nonneg_of_nonpos hf.le hW
+  have := nonpos_of_mul_nonpos_right this hκp
+  linarith [this]
 
-/-- foot row `n b < m C4` with `C4 = b + c - (1 - a)`. -/
+/-- foot row `n b <= m C4` with `C4 = b + c - (1 - a)`. -/
 
 theorem br_nb (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t) (hq1 : Yf x 3 1 ≤ 1) (hr1 : Yf x 3 2 ≤ 1)
     (hR : U36g.Residue236 F) :
-    oblX0 x 3 * (1 + omega3 x) * oblX2 x 4 <
+    oblX0 x 3 * (1 + omega3 x) * oblX2 x 4 ≤
       WallEdges.mm x * (oblX2 x 4 + oblX6 x 4 - (1 - oblX0 x 4)) := by
   have hpw := omega3_mul_X0 F
   have Tt := M4.type24OfFac F
@@ -809,10 +809,10 @@ theorem br_nb (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t
     have hm := Rows.m_add_h (x := x)
     linear_combination (WallEdges.mm x) * E2 + (κ * oblX2 x 4) * hpw - (κ * oblX2 x 4) * hm
   have : κ * (oblX0 x 3 * (1 + omega3 x) * oblX2 x 4 -
-      WallEdges.mm x * (oblX2 x 4 + oblX6 x 4 - (1 - oblX0 x 4))) < 0 := by
-    rw [key]; exact mul_neg_of_pos_of_neg hb (by linarith)
-  have := (mul_neg_iff.1 this).resolve_right (fun h' => absurd h'.1 (not_lt.2 hκp.le))
-  linarith [this.2]
+      WallEdges.mm x * (oblX2 x 4 + oblX6 x 4 - (1 - oblX0 x 4))) ≤ 0 := by
+    rw [key]; exact mul_nonpos_of_nonneg_of_nonpos hb.le (by linarith)
+  have := nonpos_of_mul_nonpos_right this hκp
+  linarith [this]
 
 
 

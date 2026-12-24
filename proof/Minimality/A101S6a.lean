@@ -14,58 +14,12 @@ open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimali
   Minimality.T24.Kenobi Minimality.LexCell Minimality.H24K.SAT Minimality.B17 Minimality.Res236K
 open Minimality.TailK2Close Minimality.CoverOB1 Minimality.FootView126 Minimality.T24.TailCerts
   Minimality.T24.Corner Minimality.Frame Minimality.FootView012 Minimality.A635 Minimality.T24.ViewGen
-open Minimality.A65 Minimality.A66 Minimality.A70 Minimality.A72 Minimality.A80 Minimality.A81
+open Minimality.A65 Minimality.A66 Minimality.A70 Minimality.A80 Minimality.A81
 open Minimality.A85 Minimality.A91
 
 variable {x : Fin 7 → ℝ³}
 
-/-- lex version of `A91.robUniLex_four` -/
-private theorem robUniLex_four3_101q (z : ZMod 4 → ℝ × ℝ × ℝ) (h1 : LexLt3 (z 3) (z 0)) (h2 : LexLt3 (z 0) (z 1))
-    (h3 : LexLt3 (z 3) (z 2)) : RobUniLex z := by
-  have hK : ∀ i j, Kk4 i j → LexLt3 (z i) (z j) := by
-    intro i j h
-    rcases h with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-    · exact h1
-    · exact h2
-    · exact lexLt3_trans h1 h2
-    · exact h3
-  intro B b c d' hb hbc hcd hd
-  have := table4 B b (by omega) c (by omega) d' hd hb hbc hcd
-  rcases this with h | h | h | h
-  · exact Or.inl (hK _ _ h)
-  · exact Or.inr (Or.inl (hK _ _ h))
-  · exact Or.inr (Or.inr (Or.inl (hK _ _ h)))
-  · exact Or.inr (Or.inr (Or.inr (hK _ _ h)))
-
-def rim6321_101q : ZMod 4 → Fin 7 := ![6, 3, 2, 1]
-private theorem rim6321_inj_101q : Function.Injective rim6321_101q := by decide
-
-/-- Lex `LexAny` leaf on rim `6-3-2-1` (= `1-6-3-2` rotated, minimum `1`): lex levels `b, d1, d2`,
-up `{5,7}`, down the rest; depths `1 < 6 < 3`, `1 < 2` lexicographically. -/
-theorem lexAny6321_101q (F : S0xFac 9 s0x_S24 x) (b d1 d2 : ℝ³)
-    (n5 : LexPos3 ⟪F.N 5, b⟫ ⟪F.N 5, d1⟫ ⟪F.N 5, d2⟫) (n7 : LexPos3 ⟪F.N 7, b⟫ ⟪F.N 7, d1⟫ ⟪F.N 7, d2⟫)
-    (hD : ∀ t ∈ ({0, 1, 2, 3, 4, 6, 8} : Finset (Fin 9)),
-      LexPos3 (-⟪F.N t, b⟫) (-⟪F.N t, d1⟫) (-⟪F.N t, d2⟫))
-    (d16 : LexLt3 (⟪x 1, b⟫, ⟪x 1, d1⟫, ⟪x 1, d2⟫) (⟪x 6, b⟫, ⟪x 6, d1⟫, ⟪x 6, d2⟫))
-    (d63 : LexLt3 (⟪x 6, b⟫, ⟪x 6, d1⟫, ⟪x 6, d2⟫) (⟪x 3, b⟫, ⟪x 3, d1⟫, ⟪x 3, d2⟫))
-    (d12 : LexLt3 (⟪x 1, b⟫, ⟪x 1, d1⟫, ⟪x 1, d2⟫) (⟪x 2, b⟫, ⟪x 2, d1⟫, ⟪x 2, d2⟫)) :
-    Gen.LexAny F := by
-  refine ⟨4, inferInstance, rim6321_101q, {5, 7}, {0, 1, 2, 3, 4, 6, 8}, b, d1, d2, by norm_num,
-    rim6321_inj_101q, by decide, ?_, hD, ?_⟩
-  · intro t ht
-    simp only [Finset.mem_insert, Finset.mem_singleton] at ht
-    rcases ht with rfl | rfl
-    · exact n5
-    · exact n7
-  · refine robUniLex_four3_101q _ ?_ ?_ ?_
-    · exact d16
-    · exact d63
-    · exact d12
-
-
-
-open Minimality.A86 in
-/-- Three-level lex form of `A86.shiftSplitLex12536` (base `12`, corner `6`, rim `1-2-5-3-6`): levels `R, S, U`. -/
+/-- Split at a three-level lex view (base `12`, corner `6`, rim `1-2-5-3-6`): levels `R, S, U`. -/
 theorem split12536L3_101q (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t) {xs y f : ℝ}
     (hx : 0 < xs) (hy : 0 < y) (hf : 0 < f) {R : ℝ³}
     (hR : R = -xs • (x 0 - x 1) + y • (x 2 - x 1) + f • (x 6 - x 1)) (S U : ℝ³)
@@ -121,6 +75,5 @@ theorem split12536L3_101q (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDo
   · exact ⟨1, (by simpa only [e3, e4, one_mul] using z3), (by simpa only [s2, e2, s0, e0, mul_one] using g53)⟩
   · exact ⟨1, (by simpa only [e3, e4, one_mul] using z3), (by simpa only [s3, e3, s0, e0, mul_one] using g36)⟩
   · exact ⟨-1, (by apply lex_cong z1 <;> simp only [e0, e4, inner_sub_left] <;> ring), Or.inl (by show 0 < _ * -1 * det3 (x 1 - x 6) (x 2 - x 1) R; linarith)⟩
-
 
 end Minimality.A101q

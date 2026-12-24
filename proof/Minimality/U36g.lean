@@ -13,8 +13,8 @@ public import Minimality.U36f
 `V236 = footVec (x 2) (x 6) (x 3)`, `lam = footLam (x 2) (x 6) (x 3)`.
 * `lam_core_gen`, `lam_bounds`: `1 - q < lam < r = oblX6 x 3` (ring identity + `HoleRows.0` + PD; `Y` cancels).
 * `Sig6 F`: the six facet signs `N0, N1, N5 > 0`, `N3, N6, N8 < 0` at `V236`.
-* `Residue236 F`: `N2 > 0, N4 > 0` and the depths of `6, 4, 0, 5` alternate.  `Tie236.offRes236W_of` closes
-  everything else.
+* `Residue236 F`: `N2 >= 0, N4 >= 0` and the depths of `6, 4, 0, 5` alternate.  It contains its walls `N2 = 0` and
+  `N4 = 0`.  `Tie236.offRes236W_of` and `WallEdges` close everything else.
 -/
 
 set_option autoImplicit false
@@ -162,8 +162,8 @@ def Alt236 (x : Fin 7 → ℝ³) : Prop :=
 
 /-! ### the residue and the slice theorem -/
 
-/-- **`Residue236`**: `N2 > 0 ∧ N4 > 0` at `V236` and the depths of the rim `6, 4, 0, 5` alternate. -/
+/-- **`Residue236`**: `N2 >= 0 ∧ N4 >= 0` at `V236` and the depths of the rim `6, 4, 0, 5` alternate (strictly). -/
 def Residue236 (F : S0xFac 9 s0x_S24 x) : Prop :=
-  0 < ⟪F.N 2, footVec (x 2) (x 6) (x 3)⟫ ∧ 0 < ⟪F.N 4, footVec (x 2) (x 6) (x 3)⟫ ∧ Alt236 x
+  0 ≤ ⟪F.N 2, footVec (x 2) (x 6) (x 3)⟫ ∧ 0 ≤ ⟪F.N 4, footVec (x 2) (x 6) (x 3)⟫ ∧ Alt236 x
 
 end Minimality.U36g

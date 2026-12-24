@@ -22,7 +22,7 @@ open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimali
   Minimality.T24.Kenobi Minimality.LexCell Minimality.H24K.SAT Minimality.B17 Minimality.Res236K
 open Minimality.TailK2Close Minimality.CoverOB1 Minimality.FootView126 Minimality.T24.TailCerts
   Minimality.T24.Corner Minimality.Frame Minimality.FootView012 Minimality.A635 Minimality.T24.ViewGen
-open Minimality.A65 Minimality.A66 Minimality.A70 Minimality.A72 Minimality.A80
+open Minimality.A65 Minimality.A66 Minimality.A70 Minimality.A80
 
 variable {x : Fin 7 → ℝ³}
 
@@ -80,8 +80,8 @@ private theorem n1_frame (F : S0xFac 9 s0x_S24 x) (α β γ : ℝ) :
 /-- Facet signs at `W0`. -/
 theorem W_signs (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) (hR : U36g.Residue236 F) :
-    ⟪F.N 0, A65.Wv x⟫ < 0 ∧ ⟪F.N 1, A65.Wv x⟫ < 0 ∧ ⟪F.N 2, A65.Wv x⟫ < 0 ∧
-      0 < ⟪F.N 3, A65.Wv x⟫ ∧ ⟪F.N 4, A65.Wv x⟫ < 0 ∧ ⟪F.N 5, A65.Wv x⟫ < 0 ∧
+    ⟪F.N 0, A65.Wv x⟫ < 0 ∧ ⟪F.N 1, A65.Wv x⟫ < 0 ∧ ⟪F.N 2, A65.Wv x⟫ ≤ 0 ∧
+      0 < ⟪F.N 3, A65.Wv x⟫ ∧ ⟪F.N 4, A65.Wv x⟫ ≤ 0 ∧ ⟪F.N 5, A65.Wv x⟫ < 0 ∧
       0 < ⟪F.N 6, A65.Wv x⟫ ∧ ⟪F.N 7, A65.Wv x⟫ = 0 ∧ 0 < ⟪F.N 8, A65.Wv x⟫ := by
   obtain ⟨hm, hh, hl0, hl1⟩ := lam_range F hCR hq hr
   have Tt := M4.type24OfFac F
@@ -151,9 +151,9 @@ private theorem V_signs (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDoma
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> rw [Vc_inner]
   · linarith only [mul_pos p0 (neg_pos.2 t0), mul_nonneg ha (neg_nonneg.2 w0.le), p0, t0, ha, w0]
   · linarith only [mul_pos p0 (neg_pos.2 t1), mul_nonneg ha (neg_nonneg.2 w1.le), p0, t1, ha, w1]
-  · linarith only [mul_pos p0 (neg_pos.2 t2), mul_nonneg ha (neg_nonneg.2 w2.le), p0, t2, ha, w2]
+  · linarith only [mul_pos p0 (neg_pos.2 t2), mul_nonneg ha (neg_nonneg.2 w2), p0, t2, ha, w2]
   · rw [t3]; linarith only [mul_nonneg ha w3.le, ha, w3]
-  · linarith only [mul_pos p0 (neg_pos.2 t4), mul_nonneg ha (neg_nonneg.2 w4.le), p0, t4, ha, w4]
+  · linarith only [mul_pos p0 (neg_pos.2 t4), mul_nonneg ha (neg_nonneg.2 w4), p0, t4, ha, w4]
   · rw [n5T, n5W]; ring
   · linarith only [mul_pos p0 t6, mul_nonneg ha w6.le, p0, t6, ha, w6]
   · rw [w7]; linarith only [mul_pos p0 t7, p0, t7]

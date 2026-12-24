@@ -277,21 +277,21 @@ open Minimality.A103
 theorem s1_103 {p q r m h a b c d e f s t : ℝ} (hp0 : 0 < p) (hm : 0 < m) (hh : 0 < h) (hs : 0 < s) (ht : 0 < t)
     (hb : 0 < b) (hf : 0 < f)
     (hab : 1 ≤ a + b) (hdf : 1 ≤ d + f)
-    (h5a : (p + h) * b < m * (a + c - 1)) (h5b : (p + m) * f < h * (d + e - 1))
+    (h5a : (p + h) * b ≤ m * (a + c - 1)) (h5b : (p + m) * f ≤ h * (d + e - 1))
     (e1 : 1 - p = s * (1 - a) + t * (1 - d)) (e2 : q = s * b + t * e) (e3 : r = s * c + t * f) :
     (p + m + h) * (1 - p) < m * r + h * q := by
-  have hn1 : (p + m + h) * (1 - a) < m * c := by
+  have hn1 : (p + m + h) * (1 - a) ≤ m * c := by
     linarith only [mul_le_mul_of_nonneg_left (by linarith : 1 - a ≤ b) (by linarith : 0 ≤ p + h),
       hab, hp0, hh, h5a]
-  have hn2 : (p + m + h) * (1 - d) < h * e := by
+  have hn2 : (p + m + h) * (1 - d) ≤ h * e := by
     linarith only [mul_le_mul_of_nonneg_left (by linarith : 1 - d ≤ f) (by linarith : 0 ≤ p + m),
       hdf, hp0, hm, h5b]
-  have key : (p + m + h) * (1 - p) < s * (m * c) + t * (h * e) := by
+  have key : (p + m + h) * (1 - p) ≤ s * (m * c) + t * (h * e) := by
     rw [e1]
-    linarith only [mul_lt_mul_of_pos_left hn1 hs, mul_lt_mul_of_pos_left hn2 ht, hn1, hs, hn2, ht]
-  have hsc : s * c ≤ r := by rw [e3]; linarith only [mul_pos ht hf, ht, hf]
-  have hte : t * e ≤ q := by rw [e2]; linarith only [mul_pos hs hb, hs, hb]
-  linarith only [mul_le_mul_of_nonneg_left hsc hm.le, mul_le_mul_of_nonneg_left hte hh.le, key,
+    linarith only [mul_le_mul_of_nonneg_left hn1 hs.le, mul_le_mul_of_nonneg_left hn2 ht.le, hn1, hs, hn2, ht]
+  have hsc : s * c < r := by rw [e3]; linarith only [mul_pos ht hf, ht, hf]
+  have hte : t * e < q := by rw [e2]; linarith only [mul_pos hs hb, hs, hb]
+  linarith only [mul_lt_mul_of_pos_left hsc hm, mul_lt_mul_of_pos_left hte hh, key,
     hsc, hm, hte, hh]
 
 
@@ -359,7 +359,7 @@ theorem e_gt_103 {g y p q r d e f s t a b c h δ : ℝ} (hg : 0 < g) (hy : 0 < y
     (hde : 1 < d + e) (hdf : 1 ≤ d + f) (hB5 : 1 ≤ e + f)
     (hs : 0 < s) (ht : 0 < t) (hb : 0 < b) (hab : 1 ≤ a + b)
     (hh : 0 < h) (hK : q + r - 1 = (1 + y) * h)
-    (h5a : (p + h) * b < y * h * (a + c - 1)) (h5b : (p + y * h) * f < h * (d + e - 1))
+    (h5a : (p + h) * b ≤ y * h * (a + c - 1)) (h5b : (p + y * h) * f ≤ h * (d + e - 1))
     (e1 : 1 - p = s * (1 - a) + t * (1 - d)) (e2 : q = s * b + t * e) (e3 : r = s * c + t * f)
     (hδ : δ * (d + e + f - 1) = (p + (q + r - 1)) * f) (hpgδ : p * g ≤ q + r - 1 - δ)
     (h6a : q ^ 2 ≤ r * (1 - r) * y + p * (1 - p) * g)
@@ -771,30 +771,30 @@ theorem quad_103 (c : Ctx F s t) :
   · show frameY x 1 0 2 6 3 2 = _; linarith
 
 theorem foot4_pure {A p m h b a c β : ℝ} (hA : 0 < A) (E : b * β = -A * (a + c - 1))
-    (hs : p * A + m * β + h * A < 0) (hb : 0 < b) : (p + h) * b < m * (a + c - 1) := by
+    (hs : p * A + m * β + h * A ≤ 0) (hb : 0 < b) : (p + h) * b ≤ m * (a + c - 1) := by
   have h1 : A * ((p + h) * b - m * (a + c - 1)) = b * (p * A + m * β + h * A) := by
     linear_combination (-m) * E
-  have h2 : A * ((p + h) * b - m * (a + c - 1)) < 0 := by
-    rw [h1]; exact mul_neg_of_pos_of_neg hb hs
-  have := (neg_of_mul_neg_right h2 hA.le)
+  have h2 : A * ((p + h) * b - m * (a + c - 1)) ≤ 0 := by
+    rw [h1]; exact mul_nonpos_of_nonneg_of_nonpos hb.le hs
+  have := (nonpos_of_mul_nonpos_right h2 hA)
   linarith
 
 theorem foot2_pure {A p m h f d e γ : ℝ} (hA : 0 < A) (E : f * γ = -A * (d + e - 1))
-    (hs : p * A + m * A + h * γ < 0) (hf : 0 < f) : (p + m) * f < h * (d + e - 1) := by
+    (hs : p * A + m * A + h * γ ≤ 0) (hf : 0 < f) : (p + m) * f ≤ h * (d + e - 1) := by
   have h1 : A * ((p + m) * f - h * (d + e - 1)) = f * (p * A + m * A + h * γ) := by
     linear_combination (-h) * E
-  have h2 : A * ((p + m) * f - h * (d + e - 1)) < 0 := by
-    rw [h1]; exact mul_neg_of_pos_of_neg hf hs
-  have := (neg_of_mul_neg_right h2 hA.le)
+  have h2 : A * ((p + m) * f - h * (d + e - 1)) ≤ 0 := by
+    rw [h1]; exact mul_nonpos_of_nonneg_of_nonpos hf.le hs
+  have := (nonpos_of_mul_nonpos_right h2 hA)
   linarith
 
-/-- the foot `W = (p, m, h)` of `x3` on the line `BC`: positivity, perpendicularity, and the two strict
+/-- the foot `W = (p, m, h)` of `x3` on the line `BC`: positivity, perpendicularity, and the two weak
 foot-facet signs (`n4`, `n2`) in coordinates. -/
 theorem foot_103 (c : Ctx F s t) (hk : Gm x 1 2 = 0) (hi : Gm x 0 1 = 0) (hj : Gm x 0 2 = 0) :
     ∃ m h : ℝ, 0 < m ∧ 0 < h ∧ m * Gm x 1 1 = h * Gm x 2 2 ∧
       m + h = Yf x 3 1 + Yf x 3 2 - 1 ∧
-      (Yf x 3 0 + h) * Yf x 4 1 < m * (Yf x 4 0 + Yf x 4 2 - 1) ∧
-      (Yf x 3 0 + m) * Yf x 5 2 < h * (Yf x 5 0 + Yf x 5 1 - 1) := by
+      (Yf x 3 0 + h) * Yf x 4 1 ≤ m * (Yf x 4 0 + Yf x 4 2 - 1) ∧
+      (Yf x 3 0 + m) * Yf x 5 2 ≤ h * (Yf x 5 0 + Yf x 5 1 - 1) := by
   obtain ⟨hm, hh, -, -⟩ := Minimality.A84.lam_range F c.hCR c.hq c.hr
   obtain ⟨-, -, w2, -, w4, -, -, -, -⟩ := Minimality.A84.W_signs F c.hCR c.hq c.hr c.hR
   rw [Minimality.A84.Wv_eq, WallEdges.Wv_rep F, Minimality.A84.N_frame] at w2 w4

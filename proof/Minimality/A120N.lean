@@ -19,10 +19,10 @@ def ipn (g i j k y a0 a1 a2 b0 b1 b2 : ℝ) : ℝ :=
 private theorem footk {p K m h f d e i j k y : ℝ} (hp : 0 < p) (hK : 0 < K)
     (hmh : m + h = K) (hi : 0 ≤ i) (hjk : j ≤ k) (hk0 : 0 ≤ k) (hy : 0 < y) (hf : 0 < f)
     (hM : 0 < d + e - 1)
-    (ort : m * (1 + k) = p * (i - j) + h * (y + k)) (h5b : (p + m) * f < h * (d + e - 1)) :
+    (ort : m * (1 + k) = p * (i - j) + h * (y + k)) (h5b : (p + m) * f ≤ h * (d + e - 1)) :
     f * (y + k) < (1 + k) * (d + e - 1) := by
   have hn : 0 < p + K := by linarith
-  have h1 : (p + K) * f < h * ((d + e - 1) + f) := by
+  have h1 : (p + K) * f ≤ h * ((d + e - 1) + f) := by
     have : p + K = p + m + h := by linarith
     rw [this]; nlinarith
   have hN : h * (1 + y + 2 * k) = K * (1 + k) - p * (i - j) := by
@@ -32,7 +32,7 @@ private theorem footk {p K m h f d e i j k y : ℝ} (hp : 0 < p) (hK : 0 < K)
   have hMf : 0 < (d + e - 1) + f := by linarith
   have hy2 : 0 < 1 + y + 2 * k := by linarith
   have h3 : (p + K) * f * (1 + y + 2 * k) < (p + K) * (((d + e - 1) + f) * (1 + k)) := by
-    nlinarith [mul_lt_mul_of_pos_right h1 hy2, mul_lt_mul_of_pos_left h2 hMf]
+    nlinarith [mul_le_mul_of_nonneg_right h1 hy2.le, mul_lt_mul_of_pos_left h2 hMf]
   have h4 : (p + K) * (f * (1 + y + 2 * k)) < (p + K) * (((d + e - 1) + f) * (1 + k)) := by
     nlinarith [h3]
   have := lt_of_mul_lt_mul_left h4 hn.le
@@ -282,7 +282,7 @@ private theorem hE_scalar {g i j k y p q r d e f U V δ m h μ : ℝ}
     (hp0 : 0 < p) (hq0 : 0 < q) (hq1 : q ≤ 1) (hr0 : 0 < r) (hr1 : r < 1)
     (hf0 : 0 < f) (hfr : f < r) (hd0 : 0 < d) (he0 : 0 < e) (hde : 1 < d + e) (hqe : q < e)
     (hm : 0 < m) (hh : 0 < h) (hmh : m + h = q + r - 1)
-    (ort : m * (1 + k) = p * (i - j) + h * (y + k)) (h5b : (p + m) * f < h * (d + e - 1))
+    (ort : m * (1 + k) = p * (i - j) + h * (y + k)) (h5b : (p + m) * f ≤ h * (d + e - 1))
     (hA : p * (g + i) ≤ (1 + i) * ((q + r - 1) - δ) - (k - j) * δ)
     (hδ : δ * (d + e + f - 1) = (p + (q + r - 1)) * f)
     (hB5 : (1 - e - f) * (y - k ^ 2) + d * ((y + k) * i + (1 + k) * j) ≤ 0)
@@ -304,12 +304,12 @@ private theorem hE_scalar {g i j k y p q r d e f U V δ m h μ : ℝ}
   have hδ0 : 0 < δ := by
     have : 0 < δ * (d + e + f - 1) := by rw [hδ]; exact mul_pos (by linarith) hf0
     exact pos_of_mul_pos_left this hD.le
-  have hδh : δ < h := by
-    have : δ * (d + e + f - 1) < h * (d + e + f - 1) := by
+  have hδh : δ ≤ h := by
+    have : δ * (d + e + f - 1) ≤ h * (d + e + f - 1) := by
       rw [hδ]
       have : (p + (q + r - 1)) * f = (p + m) * f + h * f := by rw [← hmh]; ring
       rw [this]; linarith
-    exact lt_of_mul_lt_mul_right this hD.le
+    exact le_of_mul_le_mul_right this hD
   have hδr : δ < r := by linarith
   have hgi : 0 < g + i := by linarith [sq_nonneg i]
   have hA' : p * (g + i) ≤ (1 + i) * ((q + r - 1) - δ) := by

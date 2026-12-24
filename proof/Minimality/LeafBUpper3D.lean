@@ -78,7 +78,7 @@ private theorem step17 {p a b c h m q r n θ : ℝ} (hp : 0 < p) (hp1 : p < 1) (
     (hh0 : 0 < h) (hh1 : h < 1) (hm : 0 < m) (hr : r ≤ 1)
     (hn : n = p + (m + h)) (hq : q + r - 1 = m + h) (hn1 : h < p * (n - 1))
     (hθ : p * θ = p - p * b - a * (1 - q))
-    (hnb : n * b < m * (b + c - (1 - a))) (hpb : p * b < m * a)
+    (hnb : n * b ≤ m * (b + c - (1 - a))) (hpb : p * b < m * a)
     (hαr : (1 - p) * c < (1 - a) * r) :
     h < θ * (p + (1 - p) * h) := by
   obtain ⟨z, hz⟩ : ∃ z, z = (p - a) / p := ⟨_, rfl⟩
@@ -97,12 +97,12 @@ private theorem step17 {p a b c h m q r n θ : ℝ} (hp : 0 < p) (hp1 : p < 1) (
   have hθge : h + (1 - h) * z + L4 ≤ θ := by
     have : 0 ≤ (1 - z) * (q - h - m) := mul_nonneg (by linarith) (by linarith)
     rw [hθ', hb]; linarith only [this]
-  have hmc : m + m * h * (1 - z) - (p + h) * L4 < m * c := by
+  have hmc : m + m * h * (1 - z) - (p + h) * L4 ≤ m * c := by
     rw [hn, hb, ha] at hnb; linarith
   have hc1 : (1 - p) * c < (1 - p) + p * z := by
     linarith only [hαr, mul_le_mul_of_nonneg_left hr (by linarith : (0:ℝ) ≤ 1 - a), hpz]
   have hA : m * (1 - p) * h < m * ((p + (1 - p) * h) * z) + (1 - p) * (p + h) * L4 := by
-    have := mul_lt_mul_of_pos_left hmc (by linarith : (0:ℝ) < 1 - p)
+    have := mul_le_mul_of_nonneg_left hmc (by linarith : (0:ℝ) ≤ 1 - p)
     linarith only [this, mul_lt_mul_of_pos_left hc1 hm]
   have hkey : (1 - h) * (1 - p) * (p + h) ≤ (1 - p) * n * (p + (1 - p) * h) := by
     have : (1 - h) * (p + h) ≤ n * (p + (1 - p) * h) := by
@@ -159,7 +159,7 @@ theorem hl_le {p n h x J v d σ f C5 K μ A1 l ν : ℝ}
     (hn : n = p + K) (hh : h = n * x - p * J) (hJ : J = A1 * x - v) (hA1 : A1 = 1 + μ)
     (hC5 : C5 = d * A1 + σ) (hl : l * C5 = n * f) (hν : ν = J + d * v + σ * x - f)
     (hJ0 : 0 < J) (hv : 0 ≤ v) (hd0 : 0 ≤ d) (hd1 : d ≤ 1) (hσ : 0 ≤ σ) (hf : 0 ≤ f)
-    (hnf : n * f < h * C5) (hhx : h < n * x) (hK1 : K ≤ 1) (hμ : 0 ≤ μ) (hp : 0 < p) (hn1 : 1 ≤ n)
+    (hnf : n * f ≤ h * C5) (hhx : h < n * x) (hK1 : K ≤ 1) (hμ : 0 ≤ μ) (hp : 0 < p) (hn1 : 1 ≤ n)
     (hC0 : 0 < C5) (hh0 : 0 < h) :
     (h - l) * J ≤ h * ν := by
   have hx1 : x * A1 = J + v := by rw [hJ]; ring
@@ -178,7 +178,7 @@ theorem hl_le {p n h x J v d σ f C5 K μ A1 l ν : ℝ}
   have hdv : 0 ≤ d * v := mul_nonneg hd0 hv
   have key : f * (h * C5 - n * J) ≤ h * C5 * (d * v + σ * x) := by
     have k1 := mul_le_mul_of_nonneg_left hq1 hf
-    have k2 := mul_le_mul_of_nonneg_left hnf.le hdv
+    have k2 := mul_le_mul_of_nonneg_left hnf hdv
     have k3 := mul_le_mul_of_nonneg_left hfx.le (mul_nonneg hh0.le hσ)
     nlinarith
   have hfin : 0 ≤ C5 * (h * ν - (h - l) * J) := by
@@ -199,7 +199,7 @@ theorem T1_gt {p h n w1 : ℝ} (hp : 0 < p) (hh : 0 ≤ h) (hpw : p * w1 ≤ 1)
 /-- A138 3a min-max of the two affine bounds. -/
 private theorem minmax {y β T1 h p r w1 : ℝ} (hp : 0 < p) (hp1 : p < 1) (hh : 0 < h) (hh1 : h < 1)
     (hT1 : 1 < T1) (hβ : 0 ≤ β) (hr0 : 0 < r) (hr1 : r ≤ 1) (hpw : 1 < p * (1 + w1))
-    (F1 : T1 * y < p * h * (1 - (1 + w1) * β) + β * r * T1)
+    (F1 : T1 * y ≤ p * h * (1 - (1 + w1) * β) + β * r * T1)
     (F2 : T1 * y < h * (1 - (1 + w1) * β)) :
     y * (p + (1 - p) * h) < p * h := by
   have hpd : 0 < p + (1 - p) * h := by have := mul_pos (sub_pos.2 hp1) hh; linarith
@@ -211,7 +211,7 @@ private theorem minmax {y β T1 h p r w1 : ℝ} (hp : 0 < p) (hp1 : p < 1) (hh :
     have a1 : 0 < h * (1 + w1) := by
       have : 0 < 1 + w1 := pos_of_mul_pos_right (zero_lt_one.trans hpw) hp.le
       positivity
-    have c1 := mul_le_mul_of_nonneg_left F1.le a1.le
+    have c1 := mul_le_mul_of_nonneg_left F1 a1.le
     have c2 := mul_le_mul_of_nonneg_left F2.le a2
     have hcomb : T1 * y * (h * (1 + w1) + (r * T1 - p * h * (1 + w1))) ≤ h * (r * T1) := by
       linarith only [c1, c2]
@@ -239,7 +239,7 @@ private theorem minmax {y β T1 h p r w1 : ℝ} (hp : 0 < p) (hp1 : p < 1) (hh :
       linarith only [this, mul_lt_mul_of_pos_left hcr hh]
     exact lt_of_mul_lt_mul_right this hD2p.le
   · push Not at hA
-    have hy : T1 * y < p * h := by linarith only [F1, mul_nonneg hβ (sub_nonneg.2 hA.le)]
+    have hy : T1 * y ≤ p * h := by linarith only [F1, mul_nonneg hβ (sub_nonneg.2 hA.le)]
     by_cases hy0 : y ≤ 0
     · exact (mul_nonpos_of_nonpos_of_nonneg hy0 hpd.le).trans_lt hph
     · push Not at hy0
@@ -249,19 +249,19 @@ private theorem minmax {y β T1 h p r w1 : ℝ} (hp : 0 < p) (hp1 : p < 1) (hh :
 theorem affine_bounds {p h n w1 T1 f σ d β v u r lam y : ℝ} (hp : 0 < p) (hp1 : p < 1) (hh : 0 < h) (hhp : h < p)
     (hT1d : T1 = n - h * w1) (hT1 : 1 < T1) (hd : d = 1 - β) (hv : 0 ≤ v)
     (hσ : 0 ≤ σ) (hd0 : 0 ≤ d)
-    (hnf : n * f < h * (d * (1 + u + v) + σ)) (h18a : d * u ≤ w1 * (f - β))
+    (hnf : n * f ≤ h * (d * (1 + u + v) + σ)) (h18a : d * u ≤ w1 * (f - β))
     (h11 : β * r < (1 - p) * f) (hlam : lam * (p * T1) = h)
     (hy : y = p * (f - σ - lam * d * v) + β * r) :
-    T1 * y < p * h * (1 - (1 + w1) * β) + β * r * T1 ∧ T1 * y < h * (1 - (1 + w1) * β) := by
+    T1 * y ≤ p * h * (1 - (1 + w1) * β) + β * r * T1 ∧ T1 * y < h * (1 - (1 + w1) * β) := by
   have hT0 : 0 < T1 := by linarith
   have hdv : 0 ≤ d * v := mul_nonneg hd0 hv
-  have hTf : T1 * f < h * (1 - (1 + w1) * β + d * v + σ) := by
+  have hTf : T1 * f ≤ h * (1 - (1 + w1) * β + d * v + σ) := by
     have := mul_le_mul_of_nonneg_left h18a hh.le
     rw [hT1d]; rw [hd] at hnf this ⊢; nlinarith
   have hTy : T1 * y = p * (T1 * f) - p * T1 * σ - h * (d * v) + β * r * T1 := by
     rw [hy]; linear_combination (-(d * v)) * hlam
   constructor
-  · have e1 := mul_lt_mul_of_pos_left hTf hp
+  · have e1 := mul_le_mul_of_nonneg_left hTf hp.le
     have t1 := mul_nonneg (mul_nonneg hh.le hdv) (sub_nonneg.2 hp1.le)
     have t2 := mul_nonneg (mul_nonneg hp.le hσ) (sub_nonneg.2 (by linarith : h ≤ T1))
     rw [hTy]; nlinarith
@@ -276,7 +276,7 @@ private theorem endgame {p h n K w1 T1 f σ d β v u r g0 ν θ : ℝ} (hp : 0 <
     (hn : n = p + K) (hKw : K ≤ p * w1) (hpw1 : p * w1 ≤ 1) (hn1 : h < p * (n - 1))
     (hT1d : T1 = n - h * w1) (hd : d = 1 - β) (hβ : 0 ≤ β) (hd0 : 0 ≤ d) (hv : 0 ≤ v)
     (hσ : 0 ≤ σ) (hr0 : 0 < r) (hr1 : r ≤ 1) (hν : 0 < ν)
-    (hnf : n * f < h * (d * (1 + u + v) + σ)) (h18a : d * u ≤ w1 * (f - β))
+    (hnf : n * f ≤ h * (d * (1 + u + v) + σ)) (h18a : d * u ≤ w1 * (f - β))
     (h18b : p * d * g0 ≤ r * ν) (h11 : β * r < (1 - p) * f)
     (h17 : h < θ * (p + (1 - p) * h)) :
     f - d * v - σ + d * β * g0 / ν < θ := by
@@ -335,7 +335,7 @@ theorem h18b_S {X Y k i j g u v g0 e f d p w r h l σ ν E D F0 q n K C5 J : ℝ
     (a20 : p * (g + i) ≤ p * w * (X + i) - l * J)
     (P5 : -p * F0 + (q - 1) * E + r * D ≤ 0)
     (hC5 : C5 = d * (1 + (u + v)) + σ) (hl : l * C5 = n * f)
-    (hnf : n * f < h * C5) (hd0 : 0 ≤ d) (hd1 : d ≤ 1) (hf : 0 ≤ f) (hK1 : K ≤ 1) (hn1 : 1 ≤ n)
+    (hnf : n * f ≤ h * C5) (hd0 : 0 ≤ d) (hd1 : d ≤ 1) (hf : 0 ≤ f) (hK1 : K ≤ 1) (hn1 : 1 ≤ n)
     (hC0 : 0 < C5) (hh0 : 0 < h) :
     p * d * g0 ≤ r * ν := by
   obtain ⟨S, hSd⟩ : ∃ S, S = X + Y + 2 * k := ⟨_, rfl⟩
@@ -399,13 +399,13 @@ theorem h18b_S {X Y k i j g u v g0 e f d p w r h l σ ν E D F0 q n K C5 J : ℝ
 /-- shape facts (11) of A138 2a for `d <= 1` (`W = αf - βc > 0`). -/
 theorem shape_le1 {p K m h a b c d f r s t : ℝ} (hp : 0 < p) (hp1 : p < 1) (hm : 0 < m) (hh0 : 0 < h)
     (hs : 0 < s) (ht : 0 < t) (hα : 1 - a ≤ b) (hα0 : 0 < 1 - a) (hr1 : r ≤ 1)
-    (hnb' : (p + K) * b < m * (b + c - (1 - a))) (hmhK : m + h = K)
+    (hnb' : (p + K) * b ≤ m * (b + c - (1 - a))) (hmhK : m + h = K)
     (hW : 0 < (1 - a) * f - (1 - d) * c)
     (hqp : p = 1 + s * (a - 1) + t * (d - 1)) (hqr : r = s * c + t * f) :
     (1 - p) * c < (1 - a) * r ∧ (1 - d) * r < (1 - p) * f ∧ (1 - p) * (p + K) < m * r ∧
       h < p * ((p + K) - 1) := by
   have hnm : 0 < p + K - m := by linarith
-  have hc : (p + K) * (1 - a) < m * c := by
+  have hc : (p + K) * (1 - a) ≤ m * c := by
     nlinarith [mul_le_mul_of_nonneg_left hα hnm.le]
   have e1 : (1 - a) * r - (1 - p) * c = t * ((1 - a) * f - (1 - d) * c) := by
     linear_combination (1 - a) * hqr + c * hqp
@@ -415,18 +415,18 @@ theorem shape_le1 {p K m h a b c d f r s t : ℝ} (hp : 0 < p) (hp1 : p < 1) (hm
   have h11 : (1 - d) * r < (1 - p) * f := by linarith [mul_pos hs hW]
   have hδ : (1 - p) * (p + K) < m * r := by
     have h1 : (1 - a) * ((1 - p) * (p + K)) < (1 - a) * (m * r) := by
-      nlinarith [mul_lt_mul_of_pos_left hc (sub_pos.2 hp1), mul_lt_mul_of_pos_left hαr hm]
+      nlinarith [mul_le_mul_of_nonneg_left hc (sub_pos.2 hp1).le, mul_lt_mul_of_pos_left hαr hm]
     exact lt_of_mul_lt_mul_left h1 hα0.le
   refine ⟨hαr, h11, hδ, ?_⟩
   nlinarith [mul_le_mul_of_nonneg_left hr1 hm.le]
 
-/-- `f < e` and `(p+m) f < h e` from the foot row (A138 (11), `β >= 0`). -/
+/-- `f < e` and `(p+m) f <= h e` from the foot row (A138 (11), `β >= 0`). -/
 theorem mf_le1 {p K m h d e f : ℝ} (hm : 0 < m) (hh0 : 0 < h) (hf : 0 < f) (hd1 : d ≤ 1)
-    (hmhK : m + h = K) (hhp : h < p) (hnf : (p + K) * f < h * (e + f - (1 - d))) :
-    (p + m) * f < h * e ∧ f < e := by
+    (hmhK : m + h = K) (hhp : h < p) (hnf : (p + K) * f ≤ h * (e + f - (1 - d))) :
+    (p + m) * f ≤ h * e ∧ f < e := by
   have hKf : K * f = m * f + h * f := by rw [← hmhK]; ring
   have hβ : 0 ≤ 1 - d := by linarith
-  have h1 : (p + m) * f < h * e := by nlinarith [mul_nonneg hh0.le hβ]
+  have h1 : (p + m) * f ≤ h * e := by nlinarith [mul_nonneg hh0.le hβ]
   refine ⟨h1, ?_⟩
   by_contra hneg; push Not at hneg
   nlinarith [mul_le_mul_of_nonneg_left hneg hh0.le, mul_pos hm hf, mul_pos (sub_pos.2 hhp) hf]
@@ -476,8 +476,8 @@ theorem upper3_pure_le1 {g X Y i j k p q r a b c d e f s t w μ h m E D F0 : ℝ
       (e + f - (1 - d)) * w * (X + i))
     (hJ : 0 < X + i - j + k) (hν : 0 < E - D) (hE0 : 0 < E)
     (hh : h * (X + Y + 2 * k) = p * (1 + w) * (X + k) - p * (X + i - j + k))
-    (hnf : p * (1 + w) * f < h * (e + f - (1 - d)))
-    (hnb : p * (1 + w) * b < m * (b + c - (1 - a)))
+    (hnf : p * (1 + w) * f ≤ h * (e + f - (1 - d)))
+    (hnb : p * (1 + w) * b ≤ m * (b + c - (1 - a)))
     (hm : 0 < m) (hh0 : 0 < h) (hh1 : h < 1) (hmh : m + h = q + r - 1) (hpb : p * b < m * a)
     (hG4 : 0 < 1 + a * w - b - c) (hP5 : -p * F0 + (q - 1) * E + r * D ≤ 0)
     (hwK : p * w = q + r - 1) (hN2 : 0 < -(d - 1) * F0 + e * E + f * D) :
@@ -506,7 +506,7 @@ theorem upper3_pure_le1 {g X Y i j k p q r a b c d e f s t w μ h m E D F0 : ℝ
   have hYj : 0 < Y + j := by linarith
   have hα : 1 - a ≤ b := Upper3S.alpha_b (by linarith) hg hi hj hk hX hgX c1b
   have hα0 : 0 < 1 - a := by linarith
-  have hnb' : (p + K) * b < m * (b + c - (1 - a)) := hnb
+  have hnb' : (p + K) * b ≤ m * (b + c - (1 - a)) := hnb
   obtain ⟨hαr, h11, hδ, hn1⟩ := shape_le1 hp hp1 hm hh0 hs ht hα hα0 hr1 hnb' hmhK hW hqp hqr
   have hhp2 : h < p ^ 2 := by linarith only [hn1, mul_nonneg hp.le (sub_nonneg.2 hK1)]
   have hhp : h < p := by linarith only [hhp2, mul_pos hp (sub_pos.2 hp1)]
@@ -554,7 +554,7 @@ theorem upper3_pure_le1 {g X Y i j k p q r a b c d e f s t w μ h m E D F0 : ℝ
     obtain ⟨C5, hC5def⟩ : ∃ C5, C5 = e + f - (1 - d) := ⟨_, rfl⟩
     have hC5A : C5 = d * (1 + (u + v)) + σ := by rw [hC5def, hσdef]; ring
     have hC5p : 0 < C5 := by rw [hC5def]; linarith only [hQ, hd0]
-    have hnf' : (p + K) * f < h * C5 := by rw [hC5def]; exact hnf
+    have hnf' : (p + K) * f ≤ h * C5 := by rw [hC5def]; exact hnf
     have hμK : p * μ < K := by have := mul_lt_mul_of_pos_left hwμ hp; linarith
     -- (17)
     have h17 := Upper3D.step17 (n := p + K) (q := q) (r := r) (θ := θ) hp hp1 ha0.le hap hh0 hh1 hm hr1

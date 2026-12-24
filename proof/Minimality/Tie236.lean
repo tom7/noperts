@@ -880,7 +880,7 @@ theorem offRes236W_of (hE : ExcW) (hW2 : WallN2Rest) (hW4 : WallN4Rest) :
     by_cases hc : ⟪x 2, Vv x⟫ < ⟪x 0, Vv x⟫ ∧ ⟪x 2 - x 6, x 0 - x 6⟫ < 0
     · exact hLx (wallD_close F hS h4 h2.le hc.1 hc.2)
     exact hW4 x F s t hCR hq hr hR h4 h2.le hh hc
-  · exact hLx (q4_lex F hS h2 h4 (fun hA => hR ⟨h2, h4, hA⟩) (i3_of F hS) (i4_of F hS hs ht hx3)
+  · exact hLx (q4_lex F hS h2 h4 (fun hA => hR ⟨h2.le, h4.le, hA⟩) (i3_of F hS) (i4_of F hS hs ht hx3)
       (fun hE' => hE x F s t hCR hq hr hR h2 h4 hE'))
 
 /-! ## instance checks of the pure lemmas (hypotheses jointly satisfiable) -/

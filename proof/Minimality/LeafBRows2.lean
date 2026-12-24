@@ -77,7 +77,7 @@ theorem posFacts (F : S0xFac 9 s0x_S24 x) :
 theorem row_pb (h : PW x F s t) : oblX0 x 3 * oblX2 x 4 < mF x * oblX0 x 4 := by
   obtain ⟨hp, ha, hb, hc, hf, hd⟩ := posFacts F
   obtain ⟨hm, hh, -, -⟩ := A84.lam_range F h.cr h.q1 h.r1
-  have hnb : nF x * oblX2 x 4 < mF x * (oblX2 x 4 + oblX6 x 4 - (1 - oblX0 x 4)) := foot_nb F h
+  have hnb : nF x * oblX2 x 4 ≤ mF x * (oblX2 x 4 + oblX6 x 4 - (1 - oblX0 x 4)) := foot_nb F h
   have hs7 := supp7 F 4 (by decide)
   have hn := n_eq (x := x) F
   have hnp : 0 < nF x := by rw [hn]; linarith only [m_add_h (x := x), show 0 < oblX0 x 3 + (mF x + hF x) by linarith, hh, hm, hp]
@@ -89,7 +89,7 @@ theorem row_pb (h : PW x F s t) : oblX0 x 3 * oblX2 x 4 < mF x * oblX0 x 4 := by
     have : 0 < nF x * oblX2 x 4 := mul_pos hnp hb
     linarith
   have key : 0 < nF x * (mF x * oblX0 x 4 - oblX0 x 3 * oblX2 x 4) := by
-    linarith only [mul_pos hm (sub_pos.2 hC4), mul_pos hp (sub_pos.2 hnb)]
+    linarith only [mul_pos hm (sub_pos.2 hC4), mul_nonneg hp.le (sub_nonneg.2 hnb)]
   by_contra hc; push Not at hc
   linarith only [mul_nonneg hnp.le (sub_nonneg.2 hc), key]
 
@@ -107,7 +107,7 @@ theorem row_dn (h : PW x F s t) : (1 - oblX0 x 3) * nF x < mF x * oblX6 x 3 := b
   have ht : 0 < t := h.cr.2.2.2.2.2.1
   have hr' : oblX6 x 3 ≤ 1 := by rw [← Wire60.yr F]; exact h.r1
   have hab := alpha_le_b h.cr h.r1
-  have hnb : nF x * oblX2 x 4 < mF x * (oblX2 x 4 + oblX6 x 4 - (1 - oblX0 x 4)) := foot_nb F h
+  have hnb : nF x * oblX2 x 4 ≤ mF x * (oblX2 x 4 + oblX6 x 4 - (1 - oblX0 x 4)) := foot_nb F h
   have hmh := m_add_h (x := x)
   have hn := n_eq (x := x) F
   have hpa := pa_lt h
@@ -115,7 +115,7 @@ theorem row_dn (h : PW x F s t) : (1 - oblX0 x 3) * nF x < mF x * oblX6 x 3 := b
   have hδ : 0 < 1 - oblX0 x 3 := by linarith only [h.p1]
   have hW : 0 < (1 - oblX0 x 4) * oblX6 x 5 - (1 - oblX0 x 5) * oblX6 x 4 := h.W
   -- `m c > n α`
-  have h1 : mF x * oblX6 x 4 > nF x * (1 - oblX0 x 4) := by
+  have h1 : mF x * oblX6 x 4 ≥ nF x * (1 - oblX0 x 4) := by
     have hnm : 0 < nF x - mF x := by rw [hn]; linarith only [ha, hh, hmh, hpa]
     linarith only [mul_le_mul_of_nonneg_left hab hnm.le, hnb]
   -- `α r - δ c = t W`
@@ -125,7 +125,7 @@ theorem row_dn (h : PW x F s t) : (1 - oblX0 x 3) * nF x < mF x * oblX6 x 3 := b
       rw [hp3, hr3]; ring
     linarith only [mul_pos ht hW, e]
   have h3 : (1 - oblX0 x 4) * ((1 - oblX0 x 3) * nF x - mF x * oblX6 x 3) < 0 := by
-    linarith only [mul_lt_mul_of_pos_left h1 hδ, mul_lt_mul_of_pos_left h2 hm]
+    linarith only [mul_le_mul_of_nonneg_left h1 hδ.le, mul_lt_mul_of_pos_left h2 hm]
   have := (mul_neg_iff.1 h3).resolve_right (fun h' => absurd h'.1 (not_lt.2 hα.le))
   linarith only [this.2]
 

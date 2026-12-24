@@ -89,7 +89,7 @@ theorem nu_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s 
   have hVc := footVec_cap F
   have hperp7 : ⟪F.N 7, footVec (x 2) (x 6) (x 3)⟫ = 0 :=
     footVec_perp (kfacet_perp F (by decide) (by decide)) (kfacet_perp F (by decide) (by decide))
-  have hn2V : 0 < ⟪F.N 2, footVec (x 2) (x 6) (x 3)⟫ := hR.1
+  have hn2V : 0 ≤ ⟪F.N 2, footVec (x 2) (x 6) (x 3)⟫ := hR.1
   set lam := footLam (x 2) (x 6) (x 3) with hlam
   set V := footVec (x 2) (x 6) (x 3) with hV
   have hVD : ⟪V, x 2 - x 6⟫ = 0 := by
@@ -125,14 +125,14 @@ theorem nu_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s 
   have hf26 : F.f 2 (x 6) < 0 := F.neg 2 6 (by decide)
   have h2 := congrArg (fun v : ℝ³ => ⟪F.N 2, v⟫) hid
   simp only [inner_add_right, real_inner_smul_right, inner_neg_right, n2N, n2A, n2D] at h2
-  have hK5p : 0 < K5 := by
+  have hK5p : 0 ≤ K5 := by
     by_contra h
     push Not at h
-    linarith only [mul_pos hF5p hn2V, mul_nonneg (neg_nonneg.2 h) (neg_pos.2 hf26).le, h2, hF5p,
+    linarith only [mul_nonneg hF5p.le hn2V, mul_pos (neg_pos.2 h) (neg_pos.2 hf26), h2, hF5p,
       hn2V, h, hf26]
   rw [hid]
   simp only [inner_add_left, real_inner_smul_left, inner_neg_left, hVD]
-  linarith only [mul_pos hB5p hχ, mul_pos hK5p hDD, hB5p, hχ, hK5p, hDD]
+  linarith only [mul_pos hB5p hχ, mul_nonneg hK5p hDD.le, hB5p, hχ, hK5p, hDD]
 
 /-- `rho = -(x4 - x0) . (x2 - x6) > 0` (mirror of `nu_pos`); uses `N7.(x4 - x0) > 0`. -/
 theorem rho_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
@@ -164,7 +164,7 @@ theorem rho_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s
   have hVc := footVec_cap F
   have hperp7 : ⟪F.N 7, footVec (x 2) (x 6) (x 3)⟫ = 0 :=
     footVec_perp (kfacet_perp F (by decide) (by decide)) (kfacet_perp F (by decide) (by decide))
-  have hn4V : 0 < ⟪F.N 4, footVec (x 2) (x 6) (x 3)⟫ := hR.2.1
+  have hn4V : 0 ≤ ⟪F.N 4, footVec (x 2) (x 6) (x 3)⟫ := hR.2.1
   set lam := footLam (x 2) (x 6) (x 3) with hlam
   set V := footVec (x 2) (x 6) (x 3) with hV
   have hVD : ⟪V, x 2 - x 6⟫ = 0 := by
@@ -200,13 +200,13 @@ theorem rho_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s
   have hf42 : F.f 4 (x 2) < 0 := F.neg 4 2 (by decide)
   have h4 := congrArg (fun v : ℝ³ => ⟪F.N 4, v⟫) hid
   simp only [inner_add_right, real_inner_smul_right, inner_neg_right, n4M, n4C, n4D] at h4
-  have hK4n : K4 < 0 := by
+  have hK4n : K4 ≤ 0 := by
     by_contra h
     push Not at h
-    linarith only [mul_pos hF4p hn4V, mul_nonneg h (neg_pos.2 hf42).le, h4, hF4p, hn4V, h, hf42]
+    linarith only [mul_nonneg hF4p.le hn4V, mul_pos h (neg_pos.2 hf42), h4, hF4p, hn4V, h, hf42]
   rw [hid]
   simp only [inner_add_left, real_inner_smul_left, inner_neg_left, hVD]
-  linarith only [mul_pos hB4p (neg_pos.2 hψ), mul_pos (neg_pos.2 hK4n) hDD, hB4p, hψ, hK4n, hDD]
+  linarith only [mul_pos hB4p (neg_pos.2 hψ), mul_nonneg (neg_nonneg.2 hK4n) hDD.le, hB4p, hψ, hK4n, hDD]
 
 /-! ### 3. the tangent view `T = nu M + rho N` and the ordered closer -/
 

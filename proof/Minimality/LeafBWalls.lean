@@ -24,7 +24,7 @@ open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimali
   Minimality.T24.Kenobi Minimality.LexCell Minimality.H24K.SAT Minimality.B17 Minimality.Res236K
 open Minimality.TailK2Close Minimality.CoverOB1 Minimality.FootView126 Minimality.T24.TailCerts
   Minimality.T24.Corner Minimality.Frame Minimality.FootView012 Minimality.A635 Minimality.T24.ViewGen
-open Minimality.A65 Minimality.A66 Minimality.A70 Minimality.A72 Minimality.A80
+open Minimality.A65 Minimality.A66 Minimality.A70 Minimality.A80
 
 variable {x : Fin 7 → ℝ³}
 

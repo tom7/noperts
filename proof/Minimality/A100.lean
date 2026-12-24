@@ -1,9 +1,8 @@
 module
 
 public import Minimality.A97
-public import Minimality.A86
 public import Minimality.O38Pencil
-public import Minimality.A92
+public import Minimality.A90
 public import Minimality.A76
 public import Minimality.G13Assembly2
 public import Minimality.G10DUWire
@@ -150,6 +149,6 @@ def LeafHyp (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop :=
     ¬ EdgeOrbitMirror.OrientA x s ∧ ¬ EdgeOrbitMirror.OrientB x t ∧
     oblX0 x 3 ≤ max (oblX0 x 4) (oblX0 x 5) ∧ oblX0 x 3 < 1 ∧ A65.tau x ≤ 0
 
-/-! ### (5) the reciprocal side (A86.recipSplitWJ, Astra A100 sec. 1) -/
+/-! ### (5) the reciprocal side (Astra A100 sec. 1) -/
 
 end Minimality.A100

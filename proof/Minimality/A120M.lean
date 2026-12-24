@@ -38,8 +38,8 @@ structure Sc120 (g i j k y p q r d e f s t a b c m h U V δ μ u0 v0 : ℝ) : Pr
   hh : 0 < h
   hmh : m + h = q + r - 1
   ort : m * (1 + k) = p * (i - j) + h * (y + k)
-  h5a : (p + h) * b < m * (a + c - 1)
-  h5b : (p + m) * f < h * (d + e - 1)
+  h5a : (p + h) * b ≤ m * (a + c - 1)
+  h5b : (p + m) * f ≤ h * (d + e - 1)
   e1 : 1 - p = s * (1 - a) + t * (1 - d)
   e2 : q = s * b + t * e
   e3 : r = s * c + t * f
@@ -91,15 +91,15 @@ private theorem basic : 0 < g ∧ 0 < y ∧ 0 < k ∧ 0 < d + e + f - 1 ∧ 0 < 
   · have : 0 ≤ μ * (g - i ^ 2) := by rw [S.hμ]; positivity
     exact nonneg_of_mul_nonneg_left this hW
 
-/-- (T2) `δ < h` (the second foot sign) -/
-private theorem delta_lt_h : δ < h := by
+/-- (T2) `δ <= h` (the second foot sign) -/
+private theorem delta_lt_h : δ ≤ h := by
   obtain ⟨hg, hy, hk, hD, hK, hδ0, -⟩ := basic S
   have h1 := S.h5b
   have h2 := S.hδ
   have hm := S.hmh
-  have : δ * (d + e + f - 1) < h * (d + e + f - 1) := by
+  have : δ * (d + e + f - 1) ≤ h * (d + e + f - 1) := by
     nlinarith only [S.hf0, S.hp0, h1, h2, hm]
-  exact lt_of_mul_lt_mul_right this hD.le
+  exact le_of_mul_le_mul_right this hD
 
 /-- `p i < K`, `0 < q - p i` -/
 private theorem pi_lt : p * i < q + r - 1 ∧ 0 < q - p * i := by
@@ -137,7 +137,7 @@ private theorem shape120 : (p + h) * μ * r + h * (1 - q) < p * (p + m + h - 1) 
   have cap1 := S.cap1; have cap2 := S.cap2; have h5a := S.h5a; have h5b := S.h5b
   have e1 := S.e1; have e2 := S.e2; have e3 := S.e3
   have hn : 0 < p + m + h := by linarith
-  have k1 : (p + m + h) * (1 - a) < (m - (p + h) * μ) * c := by
+  have k1 : (p + m + h) * (1 - a) ≤ (m - (p + h) * μ) * c := by
     linarith only [mul_le_mul_of_nonneg_left cap1 (by linarith : 0 ≤ p + h), hp, hh, h5a,
       cap1]
   have br1 : 0 < m - (p + h) * μ := by
@@ -145,15 +145,15 @@ private theorem shape120 : (p + h) * μ * r + h * (1 - q) < p * (p + m + h - 1) 
     push Not at hc'
     have : (m - (p + h) * μ) * c ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hc' hc.le
     linarith [mul_pos hn (sub_pos.2 ha)]
-  have k2 : (p + m + h) * (1 - d) < (h - (p + m) * (u0 + v0)) * e := by
+  have k2 : (p + m + h) * (1 - d) ≤ (h - (p + m) * (u0 + v0)) * e := by
     linarith [mul_le_mul_of_nonneg_left cap2 (by linarith : 0 ≤ p + m)]
-  have T1 := mul_lt_mul_of_pos_left k1 hs
-  have T2 := mul_lt_mul_of_pos_left k2 ht
+  have T1 := mul_le_mul_of_nonneg_left k1 hs.le
+  have T2 := mul_le_mul_of_nonneg_left k2 ht.le
   have E0 : (p + m + h) * (1 - p) = s * ((p + m + h) * (1 - a)) + t * ((p + m + h) * (1 - d)) := by
     linear_combination (p + m + h) * e1
   have hsc : s * c = r - t * f := by linarith
   have hte : t * e = q - s * b := by linarith
-  have E : (p + m + h) * (1 - p) < (m - (p + h) * μ) * (r - t * f) + (h - (p + m) * (u0 + v0)) * (q - s * b) := by
+  have E : (p + m + h) * (1 - p) ≤ (m - (p + h) * μ) * (r - t * f) + (h - (p + m) * (u0 + v0)) * (q - s * b) := by
     rw [← hsc, ← hte]; linarith [T1, T2, E0]
   have t1 : 0 < m * (1 - r) := mul_pos hm (by linarith)
   have t3 : 0 < (m - (p + h) * μ) * (t * f) := mul_pos br1 (mul_pos ht hf)
@@ -213,7 +213,7 @@ private theorem c0_facts (c0 : ℝ) (hc0 : c0 * (q - p * i) = r * k) :
   have h2 : (p + δ) * μ * r ≤ (p + h) * μ * r := by
     have : 0 ≤ μ * r := mul_nonneg hμ0 hr0.le
     nlinarith only [hδh, this]
-  have h3 : δ * (1 - q) ≤ h * (1 - q) := mul_le_mul_of_nonneg_right hδh.le (by linarith)
+  have h3 : δ * (1 - q) ≤ h * (1 - q) := mul_le_mul_of_nonneg_right hδh (by linarith)
   have h4 : (p + δ) * ((p + q) * c0) ≤ (p + δ) * (μ * r) := mul_le_mul_of_nonneg_left h1 (by linarith)
   have h5 : (p + δ) * ((p + (q + r - 1)) * c0) ≤ (p + δ) * ((p + q) * c0) :=
     mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hn hc00.le) (by linarith)

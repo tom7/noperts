@@ -162,8 +162,8 @@ theorem a20View_sym24 (F : S0xFac 9 s0x_S24 x) :
 /-- **`a20_lexAny_mirror'`** with all hypotheses stated at the original point `(x, F)`. -/
 theorem a20_lexAny_mirror' (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hR : LC126Red.HoleRows x)
     (hq : oblX2 x 3 ≤ 1) (hω : 0 < omega3 x)
-    (h2 : 0 < ⟪F.N 2, footVec (x 2) (x 6) (x 3)⟫)
-    (h4 : 0 < ⟪F.N 4, footVec (x 2) (x 6) (x 3)⟫)
+    (h2 : 0 ≤ ⟪F.N 2, footVec (x 2) (x 6) (x 3)⟫)
+    (h4 : 0 ≤ ⟪F.N 4, footVec (x 2) (x 6) (x 3)⟫)
     (h3 : ⟪x 6, a20ViewMirror F⟫ < ⟪x 0, a20ViewMirror F⟫) :
     Gen.LexAny F := by
   have hx := Minimality.H24.SAT.inj_of_fac F

@@ -20,10 +20,10 @@ namespace Minimality.A103e
 /-- A106 1b/2a: `f (y + j) < (1 + j) (d + e - 1)` from the orthogonal foot and the `n2` sign. -/
 private theorem footb_103e {p K m h f d e i j y : ℝ} (hp : 0 < p) (hK : 0 < K)
     (hmh : m + h = K) (hi : 0 ≤ i) (hj : 0 < j) (hy : 0 < y) (hf : 0 < f) (hM : 0 < d + e - 1)
-    (ort : m * (1 + j) = p * (i - j) + h * (y + j)) (h5b : (p + m) * f < h * (d + e - 1)) :
+    (ort : m * (1 + j) = p * (i - j) + h * (y + j)) (h5b : (p + m) * f ≤ h * (d + e - 1)) :
     f * (y + j) < (1 + j) * (d + e - 1) := by
   have hn : 0 < p + K := by linarith
-  have h1 : (p + K) * f < h * ((d + e - 1) + f) := by
+  have h1 : (p + K) * f ≤ h * ((d + e - 1) + f) := by
     have : p + K = p + m + h := by linarith
     rw [this]; nlinarith
   have hN : h * (1 + y + 2 * j) = K * (1 + j) - p * (i - j) := by
@@ -33,7 +33,7 @@ private theorem footb_103e {p K m h f d e i j y : ℝ} (hp : 0 < p) (hK : 0 < K)
   have hMf : 0 < (d + e - 1) + f := by linarith
   have hy2 : 0 < 1 + y + 2 * j := by linarith
   have h3 : (p + K) * f * (1 + y + 2 * j) < (p + K) * (((d + e - 1) + f) * (1 + j)) := by
-    nlinarith [mul_lt_mul_of_pos_right h1 hy2, mul_lt_mul_of_pos_left h2 hMf]
+    nlinarith [mul_le_mul_of_nonneg_right h1 hy2.le, mul_lt_mul_of_pos_left h2 hMf]
   have h4 : (p + K) * (f * (1 + y + 2 * j)) < (p + K) * (((d + e - 1) + f) * (1 + j)) := by
     nlinarith [h3]
   have := lt_of_mul_lt_mul_left h4 hn.le
@@ -45,26 +45,26 @@ theorem shape_103e {p q r a b c d e f s t m h μ ν : ℝ} (hp : 0 < p) (hr1 : r
     (hs : 0 < s) (ht : 0 < t) (hb : 0 < b) (hc : 0 < c) (hf : 0 < f) (ha : a < 1)
     (hm : 0 < m) (hh : 0 < h) (hmh : m + h = q + r - 1) (hμ : 0 ≤ μ) (hν : 0 ≤ ν) (hr0 : 0 < r)
     (cap1 : 1 - a + c * μ ≤ b) (cap2 : 1 - d + e * ν ≤ f) (he : 0 < e)
-    (h5a : (p + h) * b < m * (a + c - 1)) (h5b : (p + m) * f < h * (d + e - 1))
+    (h5a : (p + h) * b ≤ m * (a + c - 1)) (h5b : (p + m) * f ≤ h * (d + e - 1))
     (e1 : 1 - p = s * (1 - a) + t * (1 - d)) (e2 : q = s * b + t * e) (e3 : r = s * c + t * f) :
     r * μ < p + (q + r - 1) - 1 := by
   have hn : 0 < p + m + h := by linarith
-  have k1 : (p + m + h) * (1 - a) < (m - (p + h) * μ) * c := by
+  have k1 : (p + m + h) * (1 - a) ≤ (m - (p + h) * μ) * c := by
     linarith [mul_le_mul_of_nonneg_left cap1 (by linarith : 0 ≤ p + h)]
   have br1 : 0 < m - (p + h) * μ := by
     by_contra hc'
     push Not at hc'
     have : (m - (p + h) * μ) * c ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hc' hc.le
     nlinarith [mul_pos hn (sub_pos.2 ha)]
-  have k2 : (p + m + h) * (1 - d) < (h - (p + m) * ν) * e := by
+  have k2 : (p + m + h) * (1 - d) ≤ (h - (p + m) * ν) * e := by
     linarith [mul_le_mul_of_nonneg_left cap2 (by linarith : 0 ≤ p + m)]
-  have T1 := mul_lt_mul_of_pos_left k1 hs
-  have T2 := mul_lt_mul_of_pos_left k2 ht
+  have T1 := mul_le_mul_of_nonneg_left k1 hs.le
+  have T2 := mul_le_mul_of_nonneg_left k2 ht.le
   have E0 : (p + m + h) * (1 - p) = s * ((p + m + h) * (1 - a)) + t * ((p + m + h) * (1 - d)) := by
     linear_combination (p + m + h) * e1
   have hsc : s * c = r - t * f := by linarith
   have hte : t * e = q - s * b := by linarith
-  have E : (p + m + h) * (1 - p) < (m - (p + h) * μ) * (r - t * f) + (h - (p + m) * ν) * (q - s * b) := by
+  have E : (p + m + h) * (1 - p) ≤ (m - (p + h) * μ) * (r - t * f) + (h - (p + m) * ν) * (q - s * b) := by
     rw [← hsc, ← hte]; linarith [T1, T2, E0]
   have t1 : 0 < m * (1 - r) := mul_pos hm (by linarith)
   have t2 : 0 ≤ h * (1 - q) := mul_nonneg hh.le (by linarith)
@@ -343,7 +343,7 @@ theorem qe_103f {g i j y p q r d e f s t a b c m h δ μ u0 v0 : ℝ}
     (hs : 0 < s) (ht : 0 < t) (hb : 0 < b) (hc : 0 < c) (ha : a < 1)
     (hm : 0 < m) (hh : 0 < h) (hmh : m + h = q + r - 1)
     (ort : m * (1 + j) = p * (i - j) + h * (y + j))
-    (h5a : (p + h) * b < m * (a + c - 1)) (h5b : (p + m) * f < h * (d + e - 1))
+    (h5a : (p + h) * b ≤ m * (a + c - 1)) (h5b : (p + m) * f ≤ h * (d + e - 1))
     (e1 : 1 - p = s * (1 - a) + t * (1 - d)) (e2 : q = s * b + t * e) (e3 : r = s * c + t * f)
     (cap1 : 1 - a + c * μ ≤ b) (hμ : μ * (g - i ^ 2) = j * (1 + g + 2 * i))
     (cap2 : 1 - d + e * (u0 + v0) ≤ f) (hu0 : u0 * (g * y - j ^ 2) = i * y + j ^ 2)
@@ -451,7 +451,7 @@ private theorem scalar_103f {g i j y p q r d e f s t a b c m h U V δ μ u0 v0 :
     (hs : 0 < s) (ht : 0 < t) (hb : 0 < b) (hc : 0 < c) (ha : a < 1)
     (hm : 0 < m) (hh : 0 < h) (hmh : m + h = q + r - 1)
     (ort : m * (1 + j) = p * (i - j) + h * (y + j))
-    (h5a : (p + h) * b < m * (a + c - 1)) (h5b : (p + m) * f < h * (d + e - 1))
+    (h5a : (p + h) * b ≤ m * (a + c - 1)) (h5b : (p + m) * f ≤ h * (d + e - 1))
     (e1 : 1 - p = s * (1 - a) + t * (1 - d)) (e2 : q = s * b + t * e) (e3 : r = s * c + t * f)
     (cap1 : 1 - a + c * μ ≤ b) (hμ : μ * (g - i ^ 2) = j * (1 + g + 2 * i))
     (cap2 : 1 - d + e * (u0 + v0) ≤ f) (hu0 : u0 * (g * y - j ^ 2) = i * y + j ^ 2)
@@ -536,8 +536,8 @@ theorem foot_kj (c : Ctx F s t) :
     ∃ m h : ℝ, 0 < m ∧ 0 < h ∧
       -(Yf x 3 0) * Gm x 0 1 + Yf x 3 0 * Gm x 0 2 - m * Gm x 1 1 + (m - h) * Gm x 1 2 + h * Gm x 2 2 = 0 ∧
       m + h = Yf x 3 1 + Yf x 3 2 - 1 ∧
-      (Yf x 3 0 + h) * Yf x 4 1 < m * (Yf x 4 0 + Yf x 4 2 - 1) ∧
-      (Yf x 3 0 + m) * Yf x 5 2 < h * (Yf x 5 0 + Yf x 5 1 - 1) := by
+      (Yf x 3 0 + h) * Yf x 4 1 ≤ m * (Yf x 4 0 + Yf x 4 2 - 1) ∧
+      (Yf x 3 0 + m) * Yf x 5 2 ≤ h * (Yf x 5 0 + Yf x 5 1 - 1) := by
   obtain ⟨hm, hh, -, -⟩ := Minimality.A84.lam_range F c.hCR c.hq c.hr
   obtain ⟨-, -, w2, -, w4, -, -, -, -⟩ := Minimality.A84.W_signs F c.hCR c.hq c.hr c.hR
   rw [Minimality.A84.Wv_eq, WallEdges.Wv_rep F, Minimality.A84.N_frame] at w2 w4
@@ -575,7 +575,7 @@ theorem foot_kj (c : Ctx F s t) :
       (f := Yf x 5 2) (d := Yf x 5 0) (e := Yf x 5 1) (γ := F.f 2 (x 6) - F.f 2 (x 1))
       (by linarith) (by linarith [E]) (by rw [hp3] at w2; linarith [w2]) (yf52_pos F)
 
-/-- the reflected cap (mirror construction of `A57.en_refCap`) -/
+/-- the reflected cap -/
 theorem cap2_kj (c : Ctx F s t) (hΔ : 0 < Gm x 0 0 * Gm x 2 2 - Gm x 0 2 ^ 2) :
     ∃ μ' : ℝ, μ' * (Gm x 0 0 * Gm x 2 2 - Gm x 0 2 ^ 2) =
         (Gm x 2 2 - Gm x 0 2) * (-Gm x 0 1) + (Gm x 0 0 - Gm x 0 2) * (-Gm x 1 2) ∧

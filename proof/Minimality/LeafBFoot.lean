@@ -54,9 +54,9 @@ theorem foot_h (F : S0xFac 9 s0x_S24 x) :
 theorem m_add_h : mF x + hF x = oblX2 x 3 + oblX6 x 3 - 1 := by
   unfold mF hF WallEdges.mm WallEdges.hh; ring
 
-/-- foot row `n f < h C5` with `n = p (1 + w)`, `C5 = e + f - (1 - d)`. -/
+/-- foot row `n f <= h C5` with `n = p (1 + w)`, `C5 = e + f - (1 - d)`. -/
 theorem foot_nf (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : PW x F s t) :
-    oblX0 x 3 * (1 + omega3 x) * oblX6 x 5 <
+    oblX0 x 3 * (1 + omega3 x) * oblX6 x 5 ≤
       hF x * (oblX2 x 5 + oblX6 x 5 - (1 - oblX0 x 5)) := by
   have hCR := h.cr
   have hpw := omega3_mul_X0 F
@@ -81,14 +81,14 @@ theorem foot_nf (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : PW x F s t) :
     have hm := m_add_h (x := x)
     linear_combination (hF x) * E2 + (κ * oblX6 x 5) * hpw - (κ * oblX6 x 5) * hm
   have : κ * (oblX0 x 3 * (1 + omega3 x) * oblX6 x 5 -
-      hF x * (oblX2 x 5 + oblX6 x 5 - (1 - oblX0 x 5))) < 0 := by
-    rw [key]; exact mul_neg_of_pos_of_neg hf hW
-  have := (mul_neg_iff.1 this).resolve_right (fun h' => absurd h'.1 (not_lt.2 hκp.le))
-  linarith [this.2]
+      hF x * (oblX2 x 5 + oblX6 x 5 - (1 - oblX0 x 5))) ≤ 0 := by
+    rw [key]; exact mul_nonpos_of_nonneg_of_nonpos hf.le hW
+  have := nonpos_of_mul_nonpos_right this hκp
+  linarith [this]
 
-/-- foot row `n b < m C4` with `C4 = b + c - (1 - a)`. -/
+/-- foot row `n b <= m C4` with `C4 = b + c - (1 - a)`. -/
 theorem foot_nb (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : PW x F s t) :
-    oblX0 x 3 * (1 + omega3 x) * oblX2 x 4 <
+    oblX0 x 3 * (1 + omega3 x) * oblX2 x 4 ≤
       mF x * (oblX2 x 4 + oblX6 x 4 - (1 - oblX0 x 4)) := by
   have hCR := h.cr
   have hpw := omega3_mul_X0 F
@@ -113,9 +113,9 @@ theorem foot_nb (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : PW x F s t) :
     have hm := m_add_h (x := x)
     linear_combination (mF x) * E2 + (κ * oblX2 x 4) * hpw - (κ * oblX2 x 4) * hm
   have : κ * (oblX0 x 3 * (1 + omega3 x) * oblX2 x 4 -
-      mF x * (oblX2 x 4 + oblX6 x 4 - (1 - oblX0 x 4))) < 0 := by
-    rw [key]; exact mul_neg_of_pos_of_neg hb (by linarith)
-  have := (mul_neg_iff.1 this).resolve_right (fun h' => absurd h'.1 (not_lt.2 hκp.le))
-  linarith [this.2]
+      mF x * (oblX2 x 4 + oblX6 x 4 - (1 - oblX0 x 4))) ≤ 0 := by
+    rw [key]; exact mul_nonpos_of_nonneg_of_nonpos hb.le (by linarith)
+  have := nonpos_of_mul_nonpos_right this hκp
+  linarith [this]
 
 end Minimality.LeafB.Rows
