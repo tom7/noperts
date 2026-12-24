@@ -2096,6 +2096,53 @@ def NonSimplicialSevenVerticesLocallyRupert : Prop :=
 
 end LocallyRupert
 
+section TetrahedronChain
+
+/-- `V` *has a triangular shadow* if in some direction `u` its shadow is a triangle: The corners are the
+images of three points `a`, `b`, `c` of `V`, and all the other points project strictly inside. These
+are the hypotheses of `TriangleShadowIsRupert`. No angle or length occurs in them, so every linear
+image of `V` has a triangular shadow too. -/
+def HasTriangularShadow (V : Finset ℝ³) : Prop :=
+  ∃ a ∈ V, ∃ b ∈ V, ∃ c ∈ V, ∃ u : ℝ³, AffineIndependent ℝ ![a, b, c] ∧
+    u ∉ (affineSpan ℝ ({a, b, c} : Set ℝ³)).direction ∧
+    ∀ v ∈ V, v ≠ a → v ≠ b → v ≠ c →
+      ∃ t : ℝ, v + t • u ∈ intrinsicInterior ℝ (convexHull ℝ ({a, b, c} : Set ℝ³))
+
+/-- A solid with a triangular shadow is locally Rupert. This strengthens `TriangleShadowIsRupert`. -/
+def TriangularShadowIsLocallyRupert : Prop :=
+  ∀ V : Finset ℝ³, HasTriangularShadow V → IsLocallyRupert V
+
+/-- The points `x 0, …, x (n - 1)` are the vertices of a *chain of tetrahedra* `T 0, …, T (n - 4)`,
+glued one after another along triangles. A tetrahedron is given by the numbers of its four corners.
+The first is `0123`. The next one after `T k` keeps three corners of `T k`, among them the newest
+one, `k + 3`, and its fourth corner is the new vertex `k + 4`. The faces of the solid are the
+triangles that belong to exactly one tetrahedron of the chain: For each of them some affine function
+is zero at its corners and negative at the other vertices. (The terms of `x` and `T` beyond these
+ranges play no role.) -/
+def IsTetrahedronChain (n : ℕ) (x : ℕ → ℝ³) (T : ℕ → Finset ℕ) : Prop :=
+  4 ≤ n ∧ T 0 = {0, 1, 2, 3} ∧
+    (∀ k, k + 4 < n → ∃ d ∈ T k, d ≠ k + 3 ∧ T (k + 1) = insert (k + 4) ((T k).erase d)) ∧
+    ∀ t : Finset ℕ, t.card = 3 → (∃! k, k + 4 ≤ n ∧ t ⊆ T k) →
+      ∃ φ : ℝ³ →ᵃ[ℝ] ℝ, ∀ i < n, (i ∈ t → φ (x i) = 0) ∧ (i ∉ t → φ (x i) < 0)
+
+/-- **A chain of tetrahedra has a triangular shadow**, for any number of vertices and any position of
+them. -/
+def TetrahedronChainHasTriangularShadow : Prop :=
+  ∀ (n : ℕ) (x : ℕ → ℝ³) (T : ℕ → Finset ℕ), IsTetrahedronChain n x T →
+    HasTriangularShadow ((range n).image x)
+
+/-- **A chain of tetrahedra is locally Rupert**, and so Rupert (`LocallyRupertIsRupert`). -/
+def TetrahedronChainIsLocallyRupert : Prop :=
+  ∀ (n : ℕ) (x : ℕ → ℝ³) (T : ℕ → Finset ℕ), IsTetrahedronChain n x T →
+    IsLocallyRupert ((range n).image x)
+
+/-- Chains with any number `n ≥ 4` of vertices exist. An example has its vertices on the curve
+`(s, s², s³)`, and its tetrahedra are `0 1 (k+2) (k+3)`: They all share the edge `01`. -/
+def TetrahedronChainsExist : Prop :=
+  ∀ n : ℕ, 4 ≤ n → ∃ x : ℕ → ℝ³, IsTetrahedronChain n x fun k => {0, 1, k + 2, k + 3}
+
+end TetrahedronChain
+
 section Stieltjes
 
 /-- **Stieltjes decomposition of symmetric positive definite matrices with nonpositive off-diagonals.**

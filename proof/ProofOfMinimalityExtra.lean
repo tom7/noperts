@@ -40,6 +40,7 @@ public import MinimalityExtra.PictureSymmetric
 public import MinimalityExtra.LimitRows
 public import MinimalityExtra.LocallyRupert
 public import MinimalityExtra.LocallyRupertSeven
+public import MinimalityExtra.TetrahedronChain
 public import MinimalityExtra.SymmetryLimit
 public import MinimalityExtra.RobustCriterion
 public import MinimalityExtra.SeptopertsNeedSymmetry
@@ -337,6 +338,26 @@ info: 'MinimalityExtra.nonSimplicialSevenVerticesLocallyRupert' depends on axiom
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.nonSimplicialSevenVerticesLocallyRupert
+/--
+info: 'MinimalityExtra.triangularShadowIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.triangularShadowIsLocallyRupert
+/--
+info: 'MinimalityExtra.tetrahedronChainHasTriangularShadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.tetrahedronChainHasTriangularShadow
+/--
+info: 'MinimalityExtra.tetrahedronChainIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.tetrahedronChainIsLocallyRupert
+/--
+info: 'MinimalityExtra.tetrahedronChainsExist' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.tetrahedronChainsExist
 /--
 info: 'MinimalityExtra.symmetricIsLimitOfRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/
