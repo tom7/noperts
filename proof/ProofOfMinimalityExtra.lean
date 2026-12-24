@@ -51,6 +51,7 @@ public import MinimalityExtra.EdgeQuadShadow
 public import MinimalityExtra.Hinge
 public import MinimalityExtra.QuadrilateralShadow
 public import MinimalityExtra.OnlyGlobal
+public import MinimalityExtra.OnlyLocal
 public import MinimalityExtra.StrictSeptOnlyGlobal
 public import MinimalityExtra.ThirdTurn
 public import MinimalityExtra.SymmetricTricapped
@@ -563,3 +564,34 @@ info: 'MinimalityExtra.rigidNopertWithAxisIsNotIsolated' depends on axioms: [pro
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.rigidNopertWithAxisIsNotIsolated
+
+/--
+info: 'MinimalityExtra.fitsNearSymmetryBoundPassages' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.fitsNearSymmetryBoundPassages
+/--
+info: 'MinimalityExtra.fitsNearSymmetryIsStable' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.fitsNearSymmetryIsStable
+/--
+info: 'MinimalityExtra.pulledSeptopertIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.pulledSeptopertIsLocallyRupert
+/--
+info: 'MinimalityExtra.pulledSeptopertM18IsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.pulledSeptopertM18IsLocallyRupert
+/--
+info: 'MinimalityExtra.pulledSeptopertHasOnlyLocalPassages' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.pulledSeptopertHasOnlyLocalPassages
+/--
+info: 'MinimalityExtra.pulledSeptopertM18HasOnlyLocalPassages' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.pulledSeptopertM18HasOnlyLocalPassages

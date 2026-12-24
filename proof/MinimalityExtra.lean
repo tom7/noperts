@@ -2276,6 +2276,103 @@ def TriangularCornerIsLocallyRupert : Prop :=
 
 end AcuteCorner
 
+section OnlyLocalPassages
+
+/-! ## Solids with only local passages
+
+The aim is a Rupert solid all of whose passages are close to a trivial pose, where the inner copy lies in the hole
+"as it was", up to a symmetry of the solid. Such solids are looked for next to a Nopert `v` with a mirror symmetry:
+Change `v` a little, keeping its symmetries, so that it becomes locally Rupert. By compactness its passages
+are close to the poses in which a shadow of `v` fits into a closed shadow of `v`. -/
+
+/-- The inner rotation `Ri` differs in every entry by less than `ε` from a *trivial pose* over the outer rotation
+`Ro`: First apply a symmetry of the solid `v`, with linear part `g`, then `Ro`. In a trivial pose the two shadows are
+equal up to a shift.
+
+Mirror symmetries have to be included. If `g` is a reflection, then `Ro * g` is not a rotation, but the
+reflection `diag(1, 1, -1)` in the screen plane does not change the shadow, and `diag(1, 1, -1) * Ro * g` is a rotation.
+So these are poses with equal shadows as well. They are in general far from `Ri = Ro`: If the view is at the angle `θ`
+to the normal of the mirror, then the two copies differ by a rotation by `2 θ`. Passages next to them cannot be
+avoided: If a solid has a mirror symmetry, then a passage near `Ri = Ro` gives another one near the mirror pose, with
+the same outer rotation (`PassageSymmetry`). -/
+def IsNearSymmetryPose {n : ℕ} (v : Fin n → ℝ³) (ε : ℝ) (Ri Ro : Matrix (Fin 3) (Fin 3) ℝ) : Prop :=
+  ∃ g ∈ Matrix.orthogonalGroup (Fin 3) ℝ,
+    (∃ b : ℝ³, Set.MapsTo (fun x => g.toEuclideanLin x + b) (Set.range v) (Set.range v)) ∧
+    ∀ i j, |(Ri - Matrix.diagonal ![1, 1, g.det] * Ro * g) i j| < ε
+
+/-- Every passage of `v` is within `ε` of a trivial pose. (The passages are those of `IsRupert`. If there are none,
+this is true.) -/
+def HasOnlyPassagesNearSymmetry {n : ℕ} (v : Fin n → ℝ³) (ε : ℝ) : Prop :=
+  ∀ Ri ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ, ∀ o : EuclideanSpace ℝ (Fin 2),
+    ∀ Ro ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,
+    { o + proj_xy (Ri.toEuclideanLin p) | p ∈ convexHull ℝ ((Finset.univ.image v : Finset ℝ³) : Set ℝ³) } ⊆
+      interior { proj_xy (Ro.toEuclideanLin p) | p ∈ convexHull ℝ ((Finset.univ.image v : Finset ℝ³) : Set ℝ³) } →
+    IsNearSymmetryPose v ε Ri Ro
+
+/-- Every pose in which a shadow of `v` fits into a closed shadow of `v` is within `ε` of a trivial pose. The
+trivial poses are such fits themselves, and so are all passages. -/
+def ShadowFitsOnlyNearSymmetry {n : ℕ} (v : Fin n → ℝ³) (ε : ℝ) : Prop :=
+  ∀ Ri ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ, ∀ Ro ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,
+    ∀ o, ShadowFits v Ri o Ro → IsNearSymmetryPose v ε Ri Ro
+
+/-- Passages are fits, so a bound for all fits is one for all passages. -/
+def FitsNearSymmetryBoundPassages : Prop :=
+  ∀ (n : ℕ) (v : Fin n → ℝ³) (ε : ℝ), ShadowFitsOnlyNearSymmetry v ε → HasOnlyPassagesNearSymmetry v ε
+
+/-- **Compactness.** If the shadows of `v` fit into closed shadows of `v` only within `ε` of the trivial poses, then
+the same is true, with the same `ε`, for all point families `w` close to `v` that keep the symmetries of `v`. The
+symmetries of `w` may have shifted axes: only the linear parts have to be the same. -/
+def FitsNearSymmetryIsStable : Prop :=
+  ∀ (n : ℕ) (v : Fin n → ℝ³) (ε : ℝ), ShadowFitsOnlyNearSymmetry v ε →
+    ∃ δ : ℝ, 0 < δ ∧ ∀ w : Fin n → ℝ³, (∀ i, ‖w i - v i‖ < δ) →
+      (∀ g ∈ Matrix.orthogonalGroup (Fin 3) ℝ,
+        (∃ b : ℝ³, Set.MapsTo (fun x => g.toEuclideanLin x + b) (Set.range v) (Set.range v)) →
+        ∃ b : ℝ³, Set.MapsTo (fun x => g.toEuclideanLin x + b) (Set.range w) (Set.range w)) →
+      ShadowFitsOnlyNearSymmetry w ε
+
+/-- The Septopert with integer coordinates, with the vertex `(7, 7, 7)` moved to `(7 + h, 7 + h, 7 + h)`. -/
+noncomputable def septopertPulled (h : ℝ) : Fin 7 → ℝ³ :=
+  ![!₂[-7, 7, 7], !₂[7, -7, 7], !₂[7, 7, -7], !₂[3, -4, -4], !₂[-4, 3, -4], !₂[-4, -4, 3],
+    !₂[7 + h, 7 + h, 7 + h]]
+
+/-- The solid SeptopertM18, with the vertex `(-9/32, -9/32, -9/32)` moved outward along the axis by `h` in each
+coordinate. -/
+noncomputable def septopertM18Pulled (h : ℝ) : Fin 7 → ℝ³ :=
+  ![!₂[-9/16, 9/32, 9/32], !₂[9/32, -9/16, 9/32], !₂[9/32, 9/32, -9/16], !₂[17/32, 3/32, 3/32],
+    !₂[3/32, 17/32, 3/32], !₂[3/32, 3/32, 17/32], !₂[-9/32 - h, -9/32 - h, -9/32 - h]]
+
+/-- **Pulling out the right-angled corner of the Septopert.** The three edges at the vertex `(7, 7, 7)` of the
+Septopert are perpendicular. If this vertex is pulled out along the axis, by any amount, the angles become
+acute and the solid is locally Rupert (`AcuteCornerIsLocallyRupert`). -/
+def PulledSeptopertIsLocallyRupert : Prop :=
+  ∀ h : ℝ, 0 < h → IsLocallyRupert (Finset.univ.image (septopertPulled h))
+
+/-- The same for the SeptopertM18. (The bound `6` is many times the size of the solid. For `h > 99/16` the
+position conditions of the acute corner theorem fail.) -/
+def PulledSeptopertM18IsLocallyRupert : Prop :=
+  ∀ h : ℝ, 0 < h → h ≤ 6 → IsLocallyRupert (Finset.univ.image (septopertM18Pulled h))
+
+/-- **Only local passages, conditional.** Suppose that the shadows of the Septopert fit into its closed shadows only
+within `ε` of the trivial poses. Then for all small `h > 0` the pulled Septopert is locally Rupert, and all its passages
+are within `ε` of its trivial poses.
+
+The hypothesis is stronger than "the Septopert is a Nopert", which excludes only fits without contact. It is not
+proved for small `ε`. -/
+def PulledSeptopertHasOnlyLocalPassages : Prop :=
+  ∀ ε : ℝ, ShadowFitsOnlyNearSymmetry (septopertPulled 0) ε →
+    ∃ h₀ : ℝ, 0 < h₀ ∧ ∀ h : ℝ, 0 < h → h < h₀ →
+      IsLocallyRupert (Finset.univ.image (septopertPulled h)) ∧
+      HasOnlyPassagesNearSymmetry (septopertPulled h) ε
+
+/-- The same for the SeptopertM18. -/
+def PulledSeptopertM18HasOnlyLocalPassages : Prop :=
+  ∀ ε : ℝ, ShadowFitsOnlyNearSymmetry (septopertM18Pulled 0) ε →
+    ∃ h₀ : ℝ, 0 < h₀ ∧ ∀ h : ℝ, 0 < h → h < h₀ →
+      IsLocallyRupert (Finset.univ.image (septopertM18Pulled h)) ∧
+      HasOnlyPassagesNearSymmetry (septopertM18Pulled h) ε
+
+end OnlyLocalPassages
+
 section QuadrilateralShadow
 
 open scoped RealInnerProductSpace
