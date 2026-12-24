@@ -46,6 +46,7 @@ public import MinimalityExtra.EdgeShadowLevel
 public import MinimalityExtra.EdgeShadowTwoEdges
 public import MinimalityExtra.EdgeShadowOneOver
 public import MinimalityExtra.CombinatorialCube
+public import MinimalityExtra.SidePlanes
 public import MinimalityExtra.PlaneView
 public import MinimalityExtra.EdgeQuadShadow
 public import MinimalityExtra.Hinge
@@ -595,3 +596,51 @@ info: 'MinimalityExtra.pulledSeptopertM18HasOnlyLocalPassages' depends on axioms
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.pulledSeptopertM18HasOnlyLocalPassages
+
+/--
+info: 'MinimalityExtra.faceSidePlanesMeetHasTriangularShadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.faceSidePlanesMeetHasTriangularShadow
+
+/--
+info: 'MinimalityExtra.capSidePlanesMeetHasTriangularShadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.capSidePlanesMeetHasTriangularShadow
+
+/--
+info: 'MinimalityExtra.capIsHidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.capIsHidden
+
+/--
+info: 'MinimalityExtra.nopertFaceSidePlanes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.nopertFaceSidePlanes
+
+/--
+info: 'MinimalityExtra.nopertDegreeThreeVertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.nopertDegreeThreeVertex
+
+/--
+info: 'MinimalityExtra.capsOfSevenVertexNoperts' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.capsOfSevenVertexNoperts
+
+/--
+info: 'MinimalityExtra.newVertexInFreeZoneIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.newVertexInFreeZoneIsLocallyRupert
+
+/--
+info: 'MinimalityExtra.pushOutwardStaysOutOfFreeZone' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.pushOutwardStaysOutOfFreeZone

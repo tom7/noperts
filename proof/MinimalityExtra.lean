@@ -2772,6 +2772,123 @@ def CombinatorialCubeIsLocallyRupert : Prop :=
 
 end CombinatorialCube
 
+section NeighborPlanes
+
+/-! ## The three planes around a triangle
+
+Let `x`, `y`, `z` be three vertices of a solid that are joined by edges, and take a supporting plane at each side
+of the triangle, for example the plane of a face there. The three planes usually have one common point `w`. The
+question is on which side of the triangle it lies. If it is on the side of the solid, then the solid has a
+triangular shadow. So for a nopert it is always on the other side, or the planes have no common point. -/
+
+/-- The planes `f = 0`, `g = 0`, `h = 0` support `V` at the sides `yz`, `zx`, `xy` of the triangle `xyz`, and none of
+them is the plane of the triangle. -/
+def AreSidePlanes (V : Finset ℝ³) (x y z : ℝ³) (f g h : ℝ³ →ᵃ[ℝ] ℝ) : Prop :=
+  x ∈ V ∧ y ∈ V ∧ z ∈ V ∧ (∀ v ∈ V, f v ≤ 0 ∧ g v ≤ 0 ∧ h v ≤ 0) ∧
+    (f x < 0 ∧ f y = 0 ∧ f z = 0) ∧ (g x = 0 ∧ g y < 0 ∧ g z = 0) ∧ (h x = 0 ∧ h y = 0 ∧ h z < 0)
+
+/-- **The planes around a face.** Let `xyz` be a face in the plane `k = 0`. If supporting planes at its three
+sides meet in a point `w` on the side of the solid, then the solid has a triangular shadow. An example is a
+tetrahedron, where `w` is the fourth vertex.
+
+Why: The solid lies in the tetrahedron `xyzw`. Look from `w` through a point inside `xyz`. -/
+def FaceSidePlanesMeetHasTriangularShadow : Prop :=
+  ∀ (V : Finset ℝ³) (x y z w : ℝ³) (f g h k : ℝ³ →ᵃ[ℝ] ℝ), AreSidePlanes V x y z f g h →
+    k x = 0 → k y = 0 → k z = 0 → (∀ v ∈ V, v ≠ x → v ≠ y → v ≠ z → k v < 0) →
+    f w = 0 → g w = 0 → h w = 0 → k w < 0 → HasTriangularShadow V
+
+/-- **The planes around a cap.** Let all vertices except `x`, `y`, `z` and `a` be on one side of the plane `k = 0`
+of the triangle `xyz`, and `a` on the other side. If supporting planes at the three sides of the triangle do not
+contain `a` and meet in a point `w` on the side of the other vertices, then the solid has a triangular shadow. An
+example is a bipyramid over a triangle, where `w` is the other apex.
+
+Why: Without `a`, the solid lies in the tetrahedron `xyzw`. The segment from `w` to `a` passes through the interior of
+the triangle `xyz`. So in the direction of this segment all vertices project into the triangle. -/
+def CapSidePlanesMeetHasTriangularShadow : Prop :=
+  ∀ (V : Finset ℝ³) (a x y z w : ℝ³) (f g h k : ℝ³ →ᵃ[ℝ] ℝ), AreSidePlanes V x y z f g h →
+    k x = 0 → k y = 0 → k z = 0 → (∀ v ∈ V, v ≠ x → v ≠ y → v ≠ z → v ≠ a → k v < 0) →
+    0 < k a → f a < 0 → g a < 0 → h a < 0 →
+    f w = 0 → g w = 0 → h w = 0 → k w < 0 → HasTriangularShadow V
+
+/-- **A cap that is always hidden.** Let the vertex `a` be on the positive side of the plane `k = 0` of the triangle
+`xyz`, and let supporting planes at the three sides of the triangle meet in a point `w` on the same side. Look in any
+direction `u` from `w` into the triangle. If the view `u` of the other vertices is free (`FreeAt`), then the view
+`u` of the solid is free with the same motion, and so the solid is locally Rupert. The directions do not depend
+on `a`.
+
+Why: `a` lies in the tetrahedron `xyzw`, so it projects strictly into the triangle `xyz`. -/
+def CapIsHidden : Prop :=
+  ∀ (V : Finset ℝ³) (a x y z w u : ℝ³) (f g h k : ℝ³ →ᵃ[ℝ] ℝ), a ∈ V → AreSidePlanes V x y z f g h →
+    k x = 0 → k y = 0 → k z = 0 → 0 < k a → f w = 0 → g w = 0 → h w = 0 → 0 < k w →
+    (∃ p q r : ℝ, 0 < p ∧ 0 < q ∧ 0 < r ∧ u = p • (x - w) + q • (y - w) + r • (z - w)) →
+    FreeAt (V.erase a) u → FreeAt V u ∧ IsLocallyRupert V
+
+/-- **The triangular faces of a nopert.** Let `xyz` be a face, in the plane `k = 0`, of a solid that is not locally
+Rupert. If supporting planes at the three sides of the face have a common point, then it is outside, on the other
+side of the face. So the neighboring faces open towards the solid, or they have a common direction. -/
+def NopertFaceSidePlanes : Prop :=
+  ∀ (V : Finset ℝ³) (x y z w : ℝ³) (f g h k : ℝ³ →ᵃ[ℝ] ℝ),
+    (interior (convexHull ℝ (V : Set ℝ³))).Nonempty → ¬ IsLocallyRupert V → AreSidePlanes V x y z f g h →
+    k x = 0 → k y = 0 → k z = 0 → (∀ v ∈ V, v ≠ x → v ≠ y → v ≠ z → k v < 0) →
+    f w = 0 → g w = 0 → h w = 0 → 0 < k w
+
+/-- **The vertices of degree 3 of a nopert.** Let `a` be a vertex with only three faces `ayz`, `azx`, `axy`, in the
+planes `l = 0`, `m = 0`, `n = 0`, of a solid that is not locally Rupert. Take supporting planes at `yz`, `zx`, `xy`
+that do not contain `a`, for example the planes of the other faces there. If they have a common point `w`, then it
+is on the same side of the plane `k = 0` through `x`, `y`, `z` as `a`. So `a` lies in the tetrahedron `xyzw`, and
+`CapIsHidden` applies.
+
+In the Septopert `a` is the apex, and the three planes are parallel to the axis. So they have no common point. -/
+def NopertDegreeThreeVertex : Prop :=
+  ∀ (V : Finset ℝ³) (a x y z w : ℝ³) (l m n f g h k : ℝ³ →ᵃ[ℝ] ℝ),
+    ConvexIndependent ℝ ((↑) : V → ℝ³) → ¬ IsLocallyRupert V → a ∈ V → AreSidePlanes V x y z f g h →
+    (l a = 0 ∧ l y = 0 ∧ l z = 0 ∧ ∀ v ∈ V, v ≠ a → v ≠ y → v ≠ z → l v < 0) →
+    (m a = 0 ∧ m z = 0 ∧ m x = 0 ∧ ∀ v ∈ V, v ≠ a → v ≠ z → v ≠ x → m v < 0) →
+    (n a = 0 ∧ n x = 0 ∧ n y = 0 ∧ ∀ v ∈ V, v ≠ a → v ≠ x → v ≠ y → n v < 0) →
+    f a < 0 → g a < 0 → h a < 0 → k x = 0 → k y = 0 → k z = 0 → 0 < k a →
+    f w = 0 → g w = 0 → h w = 0 → 0 < k w
+
+/-- The vertex `x a` is a cap on the triangle `x p`, `x q`, `x r`. The faces at the sides of the triangle are the
+triangles with the further corners `x s₁`, `x s₂`, `x s₃`. If their planes have a common point, then it is on the same
+side of the triangle as the cap. -/
+def CapOpensInward (x : Fin 7 → ℝ³) (a p q r s₁ s₂ s₃ : Fin 7) : Prop :=
+  ∃ f g h k : ℝ³ →ᵃ[ℝ] ℝ,
+    (∀ i, (i ∈ ({q, r, s₁} : Finset (Fin 7)) → f (x i) = 0) ∧ (i ∉ ({q, r, s₁} : Finset (Fin 7)) → f (x i) < 0)) ∧
+    (∀ i, (i ∈ ({r, p, s₂} : Finset (Fin 7)) → g (x i) = 0) ∧ (i ∉ ({r, p, s₂} : Finset (Fin 7)) → g (x i) < 0)) ∧
+    (∀ i, (i ∈ ({p, q, s₃} : Finset (Fin 7)) → h (x i) = 0) ∧ (i ∉ ({p, q, s₃} : Finset (Fin 7)) → h (x i) < 0)) ∧
+    (∀ i, (i ∈ ({p, q, r} : Finset (Fin 7)) → k (x i) = 0) ∧ (i ∉ ({a, p, q, r} : Finset (Fin 7)) → k (x i) < 0)) ∧
+    0 < k (x a) ∧ ∀ w, f w = 0 → g w = 0 → h w = 0 → 0 < k w
+
+/-- **The caps of a nopert with seven vertices.** In an octahedron with a capped face that is not locally Rupert, the
+three faces around the capped triangle open towards the solid, or have a common direction (`CapOpensInward`). In a
+tetrahedron with three capped faces that is not locally Rupert this holds at all three caps. The vertices are
+numbered as in `IsCappedOctahedron` and `IsTricappedTetrahedron`. -/
+def CapsOfSevenVertexNoperts : Prop :=
+  ∀ V : Finset ℝ³, ¬ IsLocallyRupert V →
+    (IsCappedOctahedron V → ∃ x : Fin 7 → ℝ³, Function.Injective x ∧ univ.image x = V ∧
+      CapOpensInward x 6 0 1 2 3 4 5) ∧
+    (IsTricappedTetrahedron V → ∃ x : Fin 7 → ℝ³, Function.Injective x ∧ univ.image x = V ∧
+      CapOpensInward x 4 0 1 2 3 5 6 ∧ CapOpensInward x 5 0 2 3 1 6 4 ∧ CapOpensInward x 6 0 1 3 2 5 4)
+
+/-- The *free zone* of `P`: the points that are strictly inside the shadow of the solid `P` at some free view. -/
+def freeZone (P : Finset ℝ³) : Set ℝ³ :=
+  {v | ∃ u, FreeAt P u ∧ ∃ s : ℝ, v + s • u ∈ interior (convexHull ℝ (P : Set ℝ³))}
+
+/-- A solid with a new vertex in its free zone is locally Rupert: The new vertex is hidden at a free view. -/
+def NewVertexInFreeZoneIsLocallyRupert : Prop :=
+  ∀ (P : Finset ℝ³) (v : ℝ³), v ∈ freeZone P → IsLocallyRupert (insert v P)
+
+/-- **Pushing a vertex outward.** If the point `v` is not in the free zone of `P`, then it does not get there when it is
+pushed away from a point `p` of the solid. So the free zone is star-shaped.
+
+Why: `v` lies between `p` and the new place. In the shadow, a point between a point of a convex set and an interior
+point is an interior point. -/
+def PushOutwardStaysOutOfFreeZone : Prop :=
+  ∀ (P : Finset ℝ³) (p v : ℝ³) (t : ℝ), p ∈ convexHull ℝ (P : Set ℝ³) → v ∉ freeZone P → 1 ≤ t →
+    p + t • (v - p) ∉ freeZone P
+
+end NeighborPlanes
+
 section Stieltjes
 
 /-- **Stieltjes decomposition of symmetric positive definite matrices with nonpositive off-diagonals.**
