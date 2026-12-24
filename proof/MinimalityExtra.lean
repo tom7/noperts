@@ -2461,6 +2461,59 @@ def RightHubEdgeIsLocallyRupert : Prop :=
 
 end PlaneView
 
+section Hinge
+
+/-- **A solid with a hinge is locally Rupert.** Look at a solid along `u`, and turn it a little about a
+line, as a door turns on its hinge. The line passes through `p` and has the direction `a`; often it is the
+line through two vertices. Suppose that every vertex on the outline of the shadow moves strictly into the shadow,
+except the vertices on the hinge, which do not move. Then the solid is locally Rupert.
+
+A vertex `v` is on the outline if it is extreme in some screen direction `m`, and it moves strictly inward if its
+velocity `a × (v - p)` has a negative component along each such `m`. This also covers special positions: Several
+vertices can be extreme in the same direction, and several vertices can have the same shadow. Nothing is asked
+of the vertices inside the shadow, and the number of peaks of the rim does not matter. The other sense of the turn is
+the case `-a`. At least one vertex must be off the hinge.
+
+Why: Only the vertices on the hinge need help. After the turn by a small angle, tilt the solid by a much
+smaller angle, so that the shadow of the hinge gets shorter. If the hinge is not parallel to the screen, the tilt
+makes it steeper. If it is parallel, every tilt shortens its shadow, but only to second order. Then shift the solid
+such that each point of the hinge moves straight towards a fixed point inside the shadow. The
+other vertices are already strictly inside, and the tilt and the shift are too small to push them out again.
+
+A Nopert has no hinge at any view. In particular the Septopert has none. -/
+def HingeIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (u p a : ℝ³), u ≠ 0 → (∃ v ∈ V, cross a (v - p) ≠ 0) →
+    (∀ m : ℝ³, m ≠ 0 → ⟪m, u⟫ = 0 → ∀ v ∈ V, (∀ w ∈ V, ⟪m, w⟫ ≤ ⟪m, v⟫) →
+      cross a (v - p) = 0 ∨ ⟪m, cross a (v - p)⟫ < 0) →
+    IsLocallyRupert V
+
+/-- **A quadrilateral shadow along an edge.** Look at a solid along the direction from its vertex `p` to its
+vertex `q`. Suppose that
+
+- the shadow is a quadrilateral with the corners `p`, `a`, `c`, `b` in this order, and all other vertices except `q`
+  project into its interior;
+- the segment `ab` passes through the interior of the triangle `pqc`;
+- `a`, `b` and `c` do not all have the same height.
+
+Then the solid is locally Rupert. There is no condition on angles. An example is a tetrahedron `pqcb` with a cap
+`a` on the face `pqc`, and any other caps that project into the interior.
+
+Why: Tilt the view a little. Then either `p` or `q` is a corner of the shadow, and we may choose. The rim has two
+peaks only if one of the two pairs of opposite corners is above the other pair. At the crossing of `ab` with the
+triangle, the height is strictly between the lowest and the highest height of `p`, `q`, `c`. So `a` and `b` are not
+both below all three, and not both above all three. If both choices give two peaks, only equal heights of `a`, `b`, `c`
+are left. -/
+def QuadrilateralEdgeShadowIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (p q a b c : ℝ³), p ∈ V → q ∈ V → a ∈ V → b ∈ V → c ∈ V →
+    AffineIndependent ℝ ![p, a, b, q] →
+    (∃ y ∈ openSegment ℝ a b, y ∈ intrinsicInterior ℝ (convexHull ℝ {p, q, c})) →
+    (∀ v ∈ V, v ≠ p → v ≠ q → v ≠ a → v ≠ b → v ≠ c →
+      ∃ t : ℝ, v + t • (q - p) ∈ intrinsicInterior ℝ (convexHull ℝ {p, a, c, b})) →
+    ¬ (⟪a - c, q - p⟫ = 0 ∧ ⟪b - c, q - p⟫ = 0) →
+    IsLocallyRupert V
+
+end Hinge
+
 section SevenVertexTypes
 
 /-! There are five types of solids with seven vertices and only triangular faces. Two of them are
