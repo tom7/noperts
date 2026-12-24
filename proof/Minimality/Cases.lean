@@ -10,14 +10,12 @@ public import Minimality.Type29Faces
 /-!
 # The non-simplicial 7-vertex types, case by case
 
-One theorem per combinatorial type (gallery labels of `FEWER-FACES.md` §4; face lists in
-`Minimality/SevenTypes.lean`): a nopert does not have seven points labelled `x 0, …, x 6`
+One theorem per combinatorial type (face lists in `Minimality/SevenTypes.lean`): a nopert does not have seven points labelled `x 0, …, x 6`
 realizing the type's faces, under the general-position hypotheses stated with each theorem.
-The `_sv` versions settle the special value of Lemma T′ and ask the least. Types 02, 07, 09,
-14, 18, 20 are covered by `not_two_quad_facets_vertex_of_isNopert` and types 01, 03, 04, 06,
-11, 15 by `facet_card_le_four_of_isNopert` (both in `Minimality.lean`). Types 08, 16, 21
-are proved outside codimension 2; types 24 and 29 are open (partial results:
-`not_type24_outside_Cbar_of_isNopert`; type 29's classes K3, K4 in `Minimality/Type29.lean`).
+The `_sv` versions settle the special value of Lemma T′ and ask the least. The other types are
+closed elsewhere: 02, 07, 14 and 18 start from `not_two_quad_facets_vertex_obtuse_of_isNopert`, and
+01, 03, 04, 06, 11 and 15 use `facet_card_le_four_of_isNopert` (both in `Minimality.lean`); 08, 09,
+16, 20, 21, 24 and 29 rest on sign-matrix SAT cores, with hand proofs of what the cores leave out.
 `Minimality.lean` combines them in `anySevenVertexNopertIsSimplicial`.
 -/
 
@@ -131,7 +129,7 @@ tilts at the view (Proposition 26.8, Lemma 24.14 with Corollary 24.15;
 more facet (`036`, `026`, `016`), which shows that the tied corners do not span a face. They
 imply the statements above. -/
 
-/-- **Type 05, the special value settled**: as `not_type05_of_isNopert`, with
+/-- **Type 05, the special value settled**: a nopert does not have the faces of type 05, with
 `Minimality.TriGenPar` (or `Minimality.TriGenFarP`) at the two views asked only where the
 deciding number `fG x5 / fG x0 + fA x5 / fA x4` is not 1, and nothing asked where it is 1. -/
 theorem not_type05_of_isNopert_sv (x : Fin 7 → ℝ³) (h : IsNopert (Finset.univ.image x))
@@ -160,7 +158,7 @@ theorem not_type05_of_isNopert_sv (x : Fin 7 → ℝ³) (h : IsNopert (Finset.un
   h.2 (Minimality.isRupert_type05_sv x hx (noThreeCollinear_seven x h hx)
     fA fB fG fK fH hA hB hG hK hH hT1 hT2)
 
-/-- **Type 10, the special value settled**: as `not_type10_of_isNopert`, its general position
+/-- **Type 10, the special value settled**: a nopert does not have the faces of type 10. General position is
 asked only where `fB x0 / fB x2 + fA x0 / fA x3` is not 1, and nothing asked where it is 1. -/
 theorem not_type10_of_isNopert_sv (x : Fin 7 → ℝ³) (h : IsNopert (Finset.univ.image x))
     (hx : Function.Injective x)
@@ -187,7 +185,7 @@ theorem not_type10_of_isNopert_sv (x : Fin 7 → ℝ³) (h : IsNopert (Finset.un
     ((not_coplanar_iff_interior_convexHull_nonempty _).mp h.1)
     fA fB fC fD hA hB hC hD hZ1 hT2)
 
-/-- **Type 13, the special value settled**: as `not_type13_of_isNopert`, its general position
+/-- **Type 13, the special value settled**: a nopert does not have the faces of type 13. General position is
 asked only where `fB x3 / fB x1 + fA x3 / fA x2` is not 1, and nothing asked where it is 1. -/
 theorem not_type13_of_isNopert_sv (x : Fin 7 → ℝ³) (h : IsNopert (Finset.univ.image x))
     (hx : Function.Injective x)
@@ -214,7 +212,7 @@ theorem not_type13_of_isNopert_sv (x : Fin 7 → ℝ³) (h : IsNopert (Finset.un
     ((not_coplanar_iff_interior_convexHull_nonempty _).mp h.1)
     fA fB fD fG hA hB hD hG hZ1 hT2)
 
-/-- **Type 17, the special value settled**: as `not_type17_of_isNopert`, its general position
+/-- **Type 17, the special value settled**: a nopert does not have the faces of type 17. General position is
 asked only where `fB x0 / fB x6 + fD x0 / fD x4` is not 1, and nothing asked where it is 1;
 `036` is one more facet. -/
 theorem not_type17_of_isNopert_sv (x : Fin 7 → ℝ³) (h : IsNopert (Finset.univ.image x))
@@ -243,7 +241,7 @@ theorem not_type17_of_isNopert_sv (x : Fin 7 → ℝ³) (h : IsNopert (Finset.un
   h.2 (Minimality.isRupert_type17_sv x hx (noThreeCollinear_seven x h hx)
     fA fB fD fE fF hA hB hD hE hF hT1 hT2)
 
-/-- **Type 19, the special value settled**: as `not_type19_of_isNopert`, its general position
+/-- **Type 19, the special value settled**: a nopert does not have the faces of type 19. General position is
 asked only where `fB x4 / fB x0 + fA x4 / fA x6` is not 1, and nothing asked where it is 1;
 `026` is one more facet. -/
 theorem not_type19_of_isNopert_sv (x : Fin 7 → ℝ³) (h : IsNopert (Finset.univ.image x))
@@ -273,7 +271,7 @@ theorem not_type19_of_isNopert_sv (x : Fin 7 → ℝ³) (h : IsNopert (Finset.un
     ((not_coplanar_iff_interior_convexHull_nonempty _).mp h.1)
     fA fB fD fG fE hA hB hD hG hE hZ1 hT2)
 
-/-- **Type 23, the special value settled**: as `not_type23_of_isNopert`, its general position
+/-- **Type 23, the special value settled**: a nopert does not have the faces of type 23. General position is
 asked only where `fA x6 / fA x1 + fD x6 / fD x5` is not 1, and nothing asked where it is 1. -/
 theorem not_type23_of_isNopert_sv (x : Fin 7 → ℝ³) (h : IsNopert (Finset.univ.image x))
     (hx : Function.Injective x)
@@ -306,7 +304,7 @@ theorem not_type23_of_isNopert_sv (x : Fin 7 → ℝ³) (h : IsNopert (Finset.un
     ((not_coplanar_iff_interior_convexHull_nonempty _).mp h.1)
     fA fD fE fH fK hA hD hE hH hK hZ1 hT1 hT2)
 
-/-- **Type 27, the special value settled**: as `not_type27_of_isNopert`, its general position
+/-- **Type 27, the special value settled**: a nopert does not have the faces of type 27. General position is
 asked only where `fG x2 / fG x5` is not 1, and nothing asked where it is 1. -/
 theorem not_type27_of_isNopert_sv (x : Fin 7 → ℝ³) (h : IsNopert (Finset.univ.image x))
     (hx : Function.Injective x)
@@ -343,7 +341,7 @@ theorem not_type27_of_isNopert_sv (x : Fin 7 → ℝ³) (h : IsNopert (Finset.un
     ((not_coplanar_iff_interior_convexHull_nonempty _).mp h.1)
     fB fD fE fG fH fI fJ hB hD hE hG hH hI hJ hZ1 hT1 hT2)
 
-/-- **Type 12, the special value settled**: as `not_type12_of_isNopert`, its general position
+/-- **Type 12, the special value settled**: a nopert does not have the faces of type 12. General position is
 asked only where `fD x6 / fD x3 + fA x6 / fA x2` is not 1, and nothing asked where it is 1. -/
 theorem not_type12_of_isNopert_sv (x : Fin 7 → ℝ³) (h : IsNopert (Finset.univ.image x))
     (hx : Function.Injective x)
@@ -371,7 +369,7 @@ theorem not_type12_of_isNopert_sv (x : Fin 7 → ℝ³) (h : IsNopert (Finset.un
   h.2 (Minimality.isRupert_type12_sv x hx (noThreeCollinear_seven x h hx)
     fA fB fD fG fJ hA hB hD hG hJ hT1 hT2)
 
-/-- **Type 22, the special value settled**: as `not_type22_of_isNopert`, its general position
+/-- **Type 22, the special value settled**: a nopert does not have the faces of type 22. General position is
 asked only where `fG x5 / fG x1 + fA x5 / fA x2` is not 1, and nothing asked where it is 1. -/
 theorem not_type22_of_isNopert_sv (x : Fin 7 → ℝ³) (h : IsNopert (Finset.univ.image x))
     (hx : Function.Injective x)
@@ -399,7 +397,7 @@ theorem not_type22_of_isNopert_sv (x : Fin 7 → ℝ³) (h : IsNopert (Finset.un
   h.2 (Minimality.isRupert_type22_sv x hx (noThreeCollinear_seven x h hx)
     fA fD fG fN fI hA hD hG hN hI hT1 hT2)
 
-/-- **Type 28, the special value settled**: as `not_type28_of_isNopert`, its general position
+/-- **Type 28, the special value settled**: a nopert does not have the faces of type 28. General position is
 asked only where `fG x3 / fG x0 + fA x3 / fA x6` is not 1, and nothing asked where it is 1;
 `016` is one more facet. -/
 theorem not_type28_of_isNopert_sv (x : Fin 7 → ℝ³) (h : IsNopert (Finset.univ.image x))

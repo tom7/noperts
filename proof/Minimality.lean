@@ -291,9 +291,9 @@ theorem facet_card_le_four_of_isNopert (V F : Finset ℝ³) (h : IsNopert V) (hV
 
 /-- **No two quadrilateral facets sharing one vertex, with a right or obtuse apex settled**
 (Corollary T1 of the triangle-shadow lemma, `FEWER-FACES-PROOFS.md` §7, with Theorems 24.5 and
-24.8 of §24; types 02, 07, 14, 18): as `not_two_quad_facets_vertex_of_isNopert`, with
-`Minimality.TriGenTieO` in place of `Minimality.TriGenTieT`. In addition to everything that
-`TriGenTieT` allows, the triple tie of case (c) (the far vertices and the shared vertex at one
+24.8 of §24; types 02, 07, 14, 18): a 7-point nopert has no two quadrilateral facets meeting in a
+single vertex, under general position at the line of their planes (`Minimality.TriGenTieO` or
+`Minimality.TriGenFarP`). In addition to everything that `Minimality.TriGenTieT` allows, the triple tie of case (c) (the far vertices and the shared vertex at one
 depth along the line of the planes, both faces two-sided) is settled when the angle of the
 shadow triangle at the shared vertex is at least `π/2` (Theorem 24.8: the views of the face circle
 of one quadrilateral beside the view along its far edge have a unimodal rim with distinct
@@ -369,7 +369,7 @@ the 29 non-simplicial types (`Minimality.exists_sevenType`, `Minimality/Classify
 certificate checked in the kernel). Each type's theorem in `Minimality/Cases.lean` closes it under
 general-position hypotheses (`byGen1`, …); the special positions are closed below, type by type.
 
-Where the hard types are closed (each proof is complete; the notes named are in nopert229):
+Where the hard types are closed (each proof is complete):
 * Types 01, 03, 04, 06, 11, 15: Theorem A.
 * Types 13, 19 (`Minimality.not_edgeRect_type13`, `…type19`), 07, 14 (`QuadTripleRect`), 10
   (`Minimality.type10_rightPrism`) and the other triangle-pair types (`Minimality.triGenPar_or_farP_idx`,
@@ -381,12 +381,12 @@ Where the hard types are closed (each proof is complete; the notes named are in 
 * Type 16: one sign-matrix SAT core (`Minimality.H16.SAT.core16One`), and by hand the solids it leaves out
   (the Slide Lemma and split leaves, `Minimality.H16.SAT.isRupert_PL_le`).
 * Types 09, 20 and 21: the sign-matrix SAT route, with no position left out.
-* Type 24 (12-18): `not_type24_closed`; closed off the obtuse corner `OB1` by one sign-matrix SAT core
+* Type 24: `not_type24_closed`; closed off the obtuse corner `OB1` by one sign-matrix SAT core
   (`Minimality.T24.isRupert_offOB1`), and on `OB1` by the chain of `type24_coreRest`, ending in
-  `Minimality.LeafB.Final.leafBRestP1T_proof'` (notes LEAF-B-OUTLINE.md, TYPE24-CASE-STUDY.md).
-* Type 29 (12-21): one SAT core and the Slide Lemma (`Minimality/Type29/KSAT/OneFinal.lean`), except
+  `Minimality.LeafB.Final.leafBRestP1T_proof'`.
+* Type 29: one SAT core and the Slide Lemma (`Minimality/Type29/KSAT/OneFinal.lean`), except
   class K1 on the obtuse corner `OB6`: the flat assembly `Minimality.H29.type29_K1_OB6_false`
-  (`Minimality/Type29/Main.lean`, ending in `Minimality.H29.Final.stageG_false`; notes TYPE29-CASE-STUDY.md). -/
+  (`Minimality/Type29/Main.lean`, ending in `Minimality.H29.Final.stageG_false`). -/
 
 /-- A realized type with a face of 5 or 6 vertices is not a nopert (Theorem A). -/
 theorem not_isNopert_of_realizes_big_face {x : Fin 7 → ℝ³} (hx : Function.Injective x)
@@ -706,8 +706,7 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
   · exact big {1, 2, 4, 5, 6} (by decide) (by decide) (by decide)  -- type 01: Theorem A
   · -- type 02: closed. `quadPairPar02` (Cor. T1 at the quadrilaterals 0235, 1246, sharing
     -- vertex 2) leaves the acute case-(c) triple tie (`TriGenPar` but not `TriGenTieO`, vertex 2) or
-    -- `QuadTripleRect` there; neither needs any other general position (no `Type02EdgeGen''`, no
-    -- `GenPos`). `QuadTripleRect` is `Minimality.isRupert_of_quadTripleRect02` (`QuadRect02.lean`); the
+    -- `QuadTripleRect` there; neither needs any other general position. `QuadTripleRect` is `Minimality.isRupert_of_quadTripleRect02` (`QuadRect02.lean`); the
     -- triple tie gives the normal-form frame `Frame02` (`Type02Frame.lean`, `frame02`), which is Rupert by
     -- the sector theorems in Frame7 coordinates: `Type02A` (acute, generic rims), `Type02B` (acute,
     -- vertical far edges), `Type02R` and `Type02FN`/`Type02FNB` (right far angle at `x3`, Lemma FN),
@@ -830,7 +829,7 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
   · -- type 18: Cor. T1 at the quadrilaterals 0356, 1245 (sharing vertex 5). `quadPairPar18` (as
     -- `quadPairPar02`, with `QuadTripleRect` refuted from the facets) is exactly the acute case-(c)
     -- triple tie at 0356, 1245 (`TriGenPar` but not `TriGenTieO`, vertex 5), closed by the
-    -- normal-form frame `frame18` and `Frame18.isRupert_of_not_special` (Theorem 27.59: the edge
+    -- normal-form frame `frame18` and `Frame18.isRupert_of_not_special'` (Theorem 27.59: the edge
     -- crossings 27.32 and its Z-image, 27.31, the families A and A^Z, Theorem 5 with W = F2, and the
     -- vertex crossings V, V^Z at their own views with the pair partner T_A), off the special
     -- positions `CaseC18Special' x` (PROOFS section 36, `CaseC18M.lean`; Theorems M, M', R, Lemma LV
@@ -844,9 +843,7 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
     -- special. (PROOFS section 37 reduced the paper's special set further, to the codim-7 family
     -- E; PROOFS sections 37-38 then close every position of `CaseC18Special'`: Theorems E, E1, E2,
     -- W, C, R' and F, and E* by the first-order bridge, `CaseC18Fo`/`CaseC18E`, assembled as
-    -- `CaseC18Special'.isRupert`.)  The old section 35 assembly (V's own view slid along
-    -- F1's circle, `CaseC18VSlide`/`CaseC18Step4`/`CaseC18Level`) is no longer used by the type-18
-    -- proof. Type 18 is thus fully closed: the chain is `CaseC18Sp` (PROOFS 35),
+    -- `CaseC18Special'.isRupert`.)  The chain is `CaseC18Sp` (PROOFS 35),
     -- `CaseC18M` (PROOFS 36) and `CaseC18E` (PROOFS 37-38).
     have hQ := quadPairPar18 hx hN rfl hR
     exact byGen1 (quadPair hx hN hR {0, 3, 5, 6} {1, 2, 4, 5} 5 (by decide) (by decide) (by decide) (by decide)
