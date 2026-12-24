@@ -328,10 +328,10 @@ theorem level_core_rupert {n : ℕ} (x : Fin n → ℝ³) (c J M P W : Fin n) (L
     (hD : ∀ i, i ≠ c → i ≠ J → i ≠ M → 0 < x i 0)
     (hP1 : x P 1 = L) (hP2 : 0 < x P 2) (hNj : ∀ i, i ≠ J → i ≠ P → x i 1 < L)
     (hW1 : x W 1 = 0) (hW2 : H < x W 2) (hWu : ∀ i, i ≠ W → x i 1 = 0 → x i 2 ≤ H) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   obtain ⟨s, hs⟩ :=
     (level_core x c J M P W L H hL hH hc hJ hM hQ hD hP1 hP2 hNj hW1 hW2 hWu).exists
-  exact FreeAt.isRupert (U_ne s) hs
+  exact FreeAt.isLocallyRupert (U_ne s) hs
 
 end Minimality.Split.LevelCorner
 
@@ -340,7 +340,7 @@ end Minimality.Split.LevelCorner
 
 namespace Minimality.Split.LevelCorner
 open Minimality (pt pt_zero pt_one pt_two IsFrame orthoFrameMat orthoFrameMat_apply
-  isRupert_of_frame_image)
+  isLocallyRupert_of_frame_image)
 
 /-- **Level Corner Slide Lemma, Euclidean form.**  `c, J, M` the corner and two of its edge ends
 (`e = x J - x c ⟂ f = x M - x c`, both nonzero), `g ≠ 0` orthogonal to both (normal of the face
@@ -360,7 +360,7 @@ theorem level_corner_euclid {n : ℕ} (x : Fin n → ℝ³) (c J M P W : Fin n) 
     (hNj : ∀ i, i ≠ J → i ≠ P → ⟪x i - x c, e⟫ < ⟪e, e⟫)
     (hWe : ⟪x W - x c, e⟫ = 0) (hWf : ⟪f, f⟫ < ⟪x W - x c, f⟫)
     (hWu : ∀ i, i ≠ W → ⟪x i - x c, e⟫ = 0 → ⟪x i - x c, f⟫ ≤ ⟪f, f⟫) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   classical
   have hL : 0 < ‖e‖ := norm_pos_iff.2 he0
   have hH : 0 < ‖f‖ := norm_pos_iff.2 hf0
@@ -378,7 +378,7 @@ theorem level_corner_euclid {n : ℕ} (x : Fin n → ℝ³) (c J M P W : Fin n) 
     · rw [hB, hC, real_inner_smul_left, real_inner_smul_right, hef]; ring
   set d : Fin n → ℝ³ := fun i => pt (‖g‖⁻¹ * ⟪x i - x c, g⟫) (‖e‖⁻¹ * ⟪x i - x c, e⟫)
     (‖f‖⁻¹ * ⟪x i - x c, f⟫) with hd
-  have hcR : IsRupert (univ.image d) := by
+  have hcR : IsLocallyRupert (univ.image d) := by
     refine level_core_rupert d c J M P W ‖e‖ ‖f‖ hL hH ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
     · simp [hd]
     · simp only [hd, he, hee, heg, hef, mul_zero]
@@ -412,7 +412,7 @@ theorem level_corner_euclid {n : ℕ} (x : Fin n → ℝ³) (c J M P W : Fin n) 
       have := hWu i hi h0'
       rw [hff] at this
       rw [inv_mul_le_iff₀ hH]; linarith only [this]
-  apply isRupert_of_frame_image (univ.image x) (v := x c) hFr
+  apply isLocallyRupert_of_frame_image (univ.image x) (v := x c) hFr
   rw [Finset.image_image]
   convert hcR using 2
   funext i

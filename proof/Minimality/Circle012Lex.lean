@@ -19,7 +19,7 @@ set_option linter.unusedSimpArgs false
      with `1 / omega3 x < omega4 x` from `ChainTails3.omega34_gt_one`.
    - Exact mirror flip formulas on `016` (`236` at `1 / omega3 x`, `025` at `omega5 x`,
      `1 / omega3 x < omega5 x` from `ChainTails3.omega35_gt_one`).
-2. **Exact 3-level lex-view bridge (`isRupert_of_lex3_unimodal`)** via `Tilt.isRupert_of_tilted_unimodal'`,
+2. **Exact 3-level lex-view bridge (`isRupert_of_lex3_unimodal`)** via `Tilt.isLocallyRupert_of_tilted_unimodal'`,
    plus instantiation `isRupert_of_c012_flip_f2_mm` for `c012:flip_f2-e-`
    (`u₀ = x 2 - x 0`, `v₁ = (x 0 - x 1) + (x 2 - x 1)`, `v₂ = x 1 - x 6`).
 -/
@@ -158,7 +158,7 @@ private theorem lexPos3_eventually_inner_lt {y₁ y₂ u₀ v₁ v₂ : ℝ³}
 /-- **3-level exact lex-view bridge:**
 A rim cycle `r : ZMod k → ℝ³` (`k ≥ 3`) with `LexPos3` on every rim-edge determinant along
 `(u₀, v₁, v₂)` and strict 3-level lex unimodality of depths along `(u₀, v₁, v₂)` certifies `IsRupert V`
-via `Minimality.isRupert_of_tilted_unimodal'`. -/
+via `Minimality.isLocallyRupert_of_tilted_unimodal'`. -/
 theorem isRupert_of_lex3_unimodal (V : Finset ℝ³) (u₀ v₁ v₂ : ℝ³) (hu₀ : u₀ ≠ 0)
     {k : ℕ} [NeZero k] (hk : 3 ≤ k) (r : ZMod k → ℝ³) (hrV : ∀ i, r i ∈ V)
     (hcyc : ∀ i j : ZMod k, j ≠ i → j ≠ i + 1 →
@@ -205,7 +205,7 @@ theorem isRupert_of_lex3_unimodal (V : Finset ℝ³) (u₀ v₁ v₂ : ℝ³) (h
     exact (eventually_all.2 hδ).mono fun ε hε => ⟨p, fun i hi => hε i hi⟩
   obtain ⟨δ, hδ_ne, hδ_cyc, hδ_rest, hδ_uni⟩ :=
     (hne.and (hev_cyc.and (hev_rest.and hev_uni))).exists
-  exact Minimality.isRupert_of_tilted_unimodal' V (u₀ + δ • v₁) v₂ hδ_ne hk r hrV
+  exact IsLocallyRupert.isRupert <| Minimality.isLocallyRupert_of_tilted_unimodal' V (u₀ + δ • v₁) v₂ hδ_ne hk r hrV
     hδ_cyc hδ_rest StrictUnimodalQ strictUnimodalQ_isOpen strictUnimodalQ_scale
     hδ_uni (fun z hinj hz => strictUnimodalQ_isCyclicUnimodal hk z hinj hz)
 

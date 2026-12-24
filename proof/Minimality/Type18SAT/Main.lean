@@ -12,8 +12,8 @@ public import Minimality.Type18SAT.Proof
 # Type 18: every solid with the faces of type 18 is Rupert
 
 One sign-matrix SAT core on the shared bridge (`Minimality.SignSAT`) covers every position at which its class clauses hold; at the
-others `x` is in the stratum of `Tower.lean`, which `isRupert_of_clause` closes by hand.  So no position is left out.  The two
-chiralities are mirror images (`isRupert_of_coreK`).
+others `x` is in the stratum of `Tower.lean`, which `isLocallyRupert_of_clause` closes by hand.  So no position is left out.  The two
+chiralities are mirror images (`isLocallyRupert_of_coreK`).
 -/
 
 set_option maxRecDepth 100000
@@ -55,8 +55,8 @@ private theorem rows_ok : ∀ ch ∈ rowsCore, ∀ n ∈ ch, rowSK [] [towerClau
   · exact List.all_eq_true.mp chk16 n hn
   · exact List.all_eq_true.mp chk17 n hn
 
-/-- **Type 18: every realizing solid is Rupert**, with no hypothesis on its position. -/
-theorem isRupert_type18 {x : Fin 7 → ℝ³} (hR : RealizesFaces x (sevenTypeFaces 17)) : IsRupert (Finset.univ.image x) :=
-  isRupert_of_coreK coreUnsat rows_ok chain_ok chir_free isRupert_of_clause (by decide) hR
+/-- **Type 18: every realizing solid is locally Rupert**, with no hypothesis on its position. -/
+theorem isLocallyRupert_type18 {x : Fin 7 → ℝ³} (hR : RealizesFaces x (sevenTypeFaces 17)) : IsLocallyRupert (Finset.univ.image x) :=
+  isLocallyRupert_of_coreK coreUnsat rows_ok chain_ok chir_free isLocallyRupert_of_clause (by decide) hR
 
 end Minimality.H18.SAT

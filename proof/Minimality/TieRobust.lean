@@ -69,7 +69,7 @@ theorem inner_gen_right (v d x : ℝ³) (ε : ℝ) :
     ⟪cross d (tw v ε), x⟫ = ⟪cross d ez, x⟫ + ε * ⟪cross d v, x⟫ := by
   rw [cross_tw_right, inner_add_left, real_inner_smul_left]
 
-/-- A force system at the view `w` (`isRupert_of_no_forces`). -/
+/-- A force system at the view `w` (`isLocallyRupert_of_no_forces`). -/
 def IsForceSys (V : Finset ℝ³) (w : ℝ³) (F : ℝ³ → ℝ³) : Prop :=
   (∀ v ∈ V, ⟪F v, w⟫ = 0) ∧ (∀ v ∈ V, ∀ y ∈ V, ⟪F v, y - v⟫ ≤ 0) ∧
     ∑ v ∈ V, F v = 0 ∧ ∑ v ∈ V, ⟪v, w⟫ • F v = 0 ∧ ∑ v ∈ V, ⟪cross v (F v), w⟫ = 0
@@ -522,9 +522,9 @@ theorem tw_ne_zero (v : ℝ³) (ε : ℝ) (h : v 2 = 0) : tw v ε ≠ 0 := by
   have := congrArg (fun x : ℝ³ => x 2) e
   simp [tw, ez, h] at this
 
-/-- **Lemma T at the tie, robust form (Rupert).** Under the hypotheses of
-`tie_no_forces`, with a horizontal tilt `v` and `V` a solid, `V` is Rupert. -/
-theorem isRupert_of_tie (V X : Finset ℝ³) (v a b a0 b1 m p : ℝ³) (nb0 nb1 : ℝ³ → ℝ³)
+/-- **Lemma T at the tie, robust form (locally Rupert).** Under the hypotheses of
+`tie_no_forces`, with a horizontal tilt `v` and `V` a solid, `V` is locally Rupert. -/
+theorem isLocallyRupert_of_tie (V X : Finset ℝ³) (v a b a0 b1 m p : ℝ³) (nb0 nb1 : ℝ³ → ℝ³)
     (hsol : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) (hv : v 2 = 0)
     (hXV : X ⊆ V) (ha : a ∈ V) (hb : b ∈ V) (hab : a ≠ b) (haX : a ∉ X) (hbX : b ∉ X)
     (ha0 : a0 ∈ V) (hb1 : b1 ∈ V) (hnb0 : ∀ y ∈ X, nb0 y ∈ V) (hnb1 : ∀ y ∈ X, nb1 y ∈ V)
@@ -539,10 +539,10 @@ theorem isRupert_of_tie (V X : Finset ℝ³) (v a b a0 b1 m p : ℝ³) (nb0 nb1 
     (hp : ∀ j ∈ X ×ˢ (univ : Finset Bool), 0 ≤ ⟪tgen nb0 nb1 ez j, p⟫)
     (hpa : ⟪cross ez (a0 - a), p⟫ = 0) (hp3 : ⟪cross (b - a) ez, p⟫ < 0)
     (hdet : farDet (cross ez (a0 - a)) (cross (b - a) ez) (cross (b1 - b) ez) a b ez ≠ 0) :
-    IsRupert V := by
+    IsLocallyRupert V := by
   obtain ⟨ε, hε⟩ := (tie_no_forces V X v a b a0 b1 m p nb0 nb1 hXV ha hb hab haX hbX ha0 hb1
     hnb0 hnb1 htie σ hD hXz hconvX hconva hconvb hin hm hp hpa hp3 hdet).exists
-  exact isRupert_of_no_forces V hsol (tw v ε) (tw_ne_zero v ε hv)
+  exact isLocallyRupert_of_no_forces V hsol (tw v ε) (tw_ne_zero v ε hv)
     fun F h1 h2 h3 h4 h5 => hε F ⟨h1, h2, h3, h4, h5⟩
 
 /-- **A point inside a polygon carries no force.** If `y` projects (along
@@ -592,10 +592,10 @@ theorem force_eq_zero_of_left {k : ℕ} [NeZero k] (hk : 3 ≤ k) (x : ZMod k �
 set_option maxHeartbeats 4000000 in
 /-- **Lemma T at the tie, robust form, from a tilted cycle.** The predicted
 silhouette `x` at the tilts `e_z + ε v` (the tests of Lemma 8.0, as in
-`isRupert_of_tilted_localMax`), with the tied far ends `x ia`, `x (ia + 1)` and
+`isLocallyRupert_of_tilted_localMax`), with the tied far ends `x ia`, `x (ia + 1)` and
 every other cycle vertex above the tie; the limit conditions on the cycle's
-edge normals at `ε = 0`. Then `V` is Rupert. -/
-theorem isRupert_of_tilted_tie (V : Finset ℝ³) (hsol : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty)
+edge normals at `ε = 0`. Then `V` is locally Rupert. -/
+theorem isLocallyRupert_of_tilted_tie (V : Finset ℝ³) (hsol : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty)
     (v : ℝ³) (hv : v 2 = 0) {k : ℕ} [NeZero k] (hk : 3 ≤ k) (x : ZMod k → ℝ³)
     (hx : Function.Injective x) (hxV : ∀ i, x i ∈ V)
     (hcyc : ∀ i j, j ≠ i → j ≠ i + 1 → TiltSign (x (i + 1) - x i) (x j - x i) ez v)
@@ -612,7 +612,7 @@ theorem isRupert_of_tilted_tie (V : Finset ℝ³) (hsol : (interior (convexHull 
     (hp3 : ⟪cross (x (ia + 1) - x ia) ez, p⟫ < 0)
     (hdet : farDet (cross ez (x (ia - 1) - x ia)) (cross (x (ia + 1) - x ia) ez)
       (cross (x (ia + 1 + 1) - x (ia + 1)) ez) (x ia) (x (ia + 1)) ez ≠ 0) :
-    IsRupert V := by
+    IsLocallyRupert V := by
   classical
   have hk1 : (1 : ZMod k) ≠ 0 := by
     intro h; have := congrArg ZMod.val h
@@ -659,7 +659,7 @@ theorem isRupert_of_tilted_tie (V : Finset ℝ³) (hsol : (interior (convexHull 
     · exact (eventually_all.2 fun i => (hrest y hy hc i).eventually).mono fun ε h _ i => by
         simpa [tw] using h i
     · exact Eventually.of_forall fun ε h => absurd h hc
-  refine isRupert_of_tie V X v (x ia) (x (ia + 1)) (x (ia - 1)) (x (ia + 1 + 1)) m p nb0 nb1 hsol hv
+  refine isLocallyRupert_of_tie V X v (x ia) (x (ia + 1)) (x (ia - 1)) (x (ia + 1 + 1)) m p nb0 nb1 hsol hv
     ?_ (hxV _) (hxV _) (fun h => hne3 ia (hx h).symm) ?_ ?_ (hxV _) (hxV _)
     (fun y _ => hxV _) (fun y _ => hxV _) htie σ hD ?_ ?_ ?_ ?_ ?_ ?_ ?_ hpa hp3 hdet
   · intro y hy; obtain ⟨i, -, -, rfl⟩ := (memX y).mp hy; exact hxV i
@@ -749,12 +749,12 @@ private theorem tiltSign_mirY {a b c v : ℝ³} (h : TiltSign (b - a) (c - a) ez
   rw [mirY_ez] at e0
   rwa [e0, e v]
 
-theorem isRupert_of_mirY (V : Finset ℝ³) (h : IsRupert (V.image mirY)) : IsRupert V := by
+theorem isLocallyRupert_of_mirY (V : Finset ℝ³) (h : IsLocallyRupert (V.image mirY)) : IsLocallyRupert V := by
   have hM : Matrix.diagonal ![(1 : ℝ), -1, 1] ∈ Matrix.orthogonalGroup (Fin 3) ℝ := by
     rw [Matrix.mem_orthogonalGroup_iff, Matrix.diagonal_transpose, Matrix.diagonal_mul_diagonal,
       ← Matrix.diagonal_one]
     congr 1; ext i; fin_cases i <;> simp
-  have := Noperts.Pipeline.isRupert_image_similarity 0 1 one_pos _ hM _ h
+  have := isLocallyRupert_image_similarity 0 1 one_ne_zero _ hM _ h
   rwa [Finset.image_image, show ((fun x => (0 : ℝ³) + (1 : ℝ) • (Matrix.diagonal ![(1 : ℝ), -1, 1]).toEuclideanLin x) ∘
       mirY) = id by
     funext x; ext i
@@ -797,8 +797,8 @@ theorem mirrored_cycle (V : Finset ℝ³) (v : ℝ³) {k : ℕ} [NeZero k] (x : 
     simp only [x', sub_sub_cancel, h]
 
 /-- **Lemma T at the tie, robust form, from a tilted cycle, mirrored**
-(`⟪x ia - x (ia + 1), v⟫ > 0`): `isRupert_of_tilted_tie` on the mirrored cycle. -/
-theorem isRupert_of_tilted_tie_neg (V : Finset ℝ³) (hsol : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty)
+(`⟪x ia - x (ia + 1), v⟫ > 0`): `isLocallyRupert_of_tilted_tie` on the mirrored cycle. -/
+theorem isLocallyRupert_of_tilted_tie_neg (V : Finset ℝ³) (hsol : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty)
     (v : ℝ³) (hv : v 2 = 0) {k : ℕ} [NeZero k] (hk : 3 ≤ k) (x : ZMod k → ℝ³)
     (hx : Function.Injective x) (hxV : ∀ i, x i ∈ V)
     (hcyc : ∀ i j, j ≠ i → j ≠ i + 1 → TiltSign (x (i + 1) - x i) (x j - x i) ez v)
@@ -815,7 +815,7 @@ theorem isRupert_of_tilted_tie_neg (V : Finset ℝ³) (hsol : (interior (convexH
     (hp3 : ⟪cross (x (ia + 1) - x ia) ez, p⟫ < 0)
     (hdet : farDet (cross (x (ia + 1 + 1) - x (ia + 1)) ez) (cross (x (ia + 1) - x ia) ez)
       (cross ez (x (ia - 1) - x ia)) (x (ia + 1)) (x ia) ez ≠ 0) :
-    IsRupert V := by
+    IsLocallyRupert V := by
   -- `x' i = mirY (x (2 ia + 1 - i))`
   obtain ⟨c, hc⟩ : ∃ c, c = ia + ia + 1 := ⟨_, rfl⟩
   obtain ⟨hx', hxV', hcyc', hrest'⟩ := mirrored_cycle V v x hx hxV hcyc hrest c
@@ -836,7 +836,7 @@ theorem isRupert_of_tilted_tie_neg (V : Finset ℝ³) (hsol : (interior (convexH
     rw [mirY_sub, cross_mirY_ez, inner_mirY]
   have bwm : ∀ a b : ℝ³, ⟪cross ez (mirY a - mirY b), mirY m⟫ = ⟪cross (a - b) ez, m⟫ := fun a b => by
     rw [mirY_sub, cross_ez_mirY, inner_mirY]
-  refine isRupert_of_mirY V (isRupert_of_tilted_tie (V.image mirY) (interior_mirY V hsol) (mirY v)
+  refine isLocallyRupert_of_mirY V (isLocallyRupert_of_tilted_tie (V.image mirY) (interior_mirY V hsol) (mirY v)
     (by simpa using hv) hk _ hx' hxV' hcyc' hrest' ia (mirY m) (mirY p) ?_ σ ?_ ?_ ?_ ?_ ?_ ?_ ?_)
   · simp only [e0, e1, mirY_2]; exact htie.symm
   · simp only [e0, e1, mirY_sub, inner_mirY]; exact hD

@@ -107,7 +107,7 @@ theorem isRupert_of_closedCell {k : ℕ} [NeZero k] (hk : 4 ≤ k) (F : S0xFac m
   have hu0 : u₀ ≠ 0 := by
     rintro rfl
     exact not_robUni_const hk 0 (by simpa using hR)
-  exact s0x_sil_isRupert_lex (by omega) hx hc hu0 D hR
+  exact (s0x_sil_isLocallyRupert_lex (by omega) hx hc hu0 D hR).isRupert
 
 open Minimality.RimCell in
 /-- For a 4-cycle, a negative and a positive diagonal form give `RobUni`. -/

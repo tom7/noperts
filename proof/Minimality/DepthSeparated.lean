@@ -28,7 +28,7 @@ first end of `e`) and `B = a + 1, …, c − 1`.  The pair is *depth-separated*
 * `isRupert_of_depthSeparatedView` (Rupert form, as `isRupert_of_unimodalView`)
   and the certificate form `exists_tiltCert_of_depthSeparated` (as
   `exists_tiltCert_of_unimodal`), with the crossing corollaries
-  `isRupert_of_chords_depthSeparated` (Proposition 8.8) and
+  `isLocallyRupert_of_chords_depthSeparated` (Proposition 8.8) and
   `isRupert_of_edgeChords_depthSeparated` (Theorem 8.9).
 
 The paper asks `−n_e ∈ int N_c`, which makes the cone of balanced systems the
@@ -338,8 +338,8 @@ middles at the view `u₀` (`R u₀ = r e_z`, `r > 0`), each over a silhouette e
 `0 < s < 1`, `δ ≠ 0`.  If the silhouette of `K′` at `u₀` is the strictly
 convex counterclockwise polygon `x` (every other point of `K′` strictly inside)
 with a depth-separated parallel pair and no horizontal double normal, then `V`
-is Rupert. -/
-theorem isRupert_of_chords_depthSeparated (V M : Finset ℝ³) (R : Matrix (Fin 3) (Fin 3) ℝ)
+is locally Rupert. -/
+theorem isLocallyRupert_of_chords_depthSeparated (V M : Finset ℝ³) (R : Matrix (Fin 3) (Fin 3) ℝ)
     (hR : R ∈ SO3) {u₀ : ℝ³} {r : ℝ} (hr : 0 < r) (hRu : R.toEuclideanLin u₀ = r • ez)
     {k : ℕ} [NeZero k] (x : ZMod k → ℝ³) (hxV : ∀ i, x i ∈ V) (hxM : ∀ i, x i ∉ M)
     (hp : IsCcwPolygon (fun i => proj_xy (R.toEuclideanLin (x i))))
@@ -350,9 +350,9 @@ theorem isRupert_of_chords_depthSeparated (V M : Finset ℝ³) (R : Matrix (Fin 
     (hnd : ¬ HasHorizontalDoubleNormal (fun i => proj_xy (R.toEuclideanLin (x i)))
       (fun i => (R.toEuclideanLin (x i)) 2))
     (hM : ∀ m ∈ M, ∃ i : ZMod k, ∃ s δ : ℝ, 0 < s ∧ s < 1 ∧ δ ≠ 0 ∧
-      m = x i + s • (x (i + 1) - x i) + δ • u₀) : IsRupert V := by
+      m = x i + s • (x (i + 1) - x i) + δ • u₀) : IsLocallyRupert V := by
   classical
-  exact isRupert_of_chords_of_firstOrderInward V M R hR hr hRu x hxV hxM hp hin
+  exact isLocallyRupert_of_chords_of_firstOrderInward V M R hR hr hRu x hxV hxM hp hin
     (exists_firstOrderInward_image_of_depthSeparated (V \ M) R x
       (fun i => mem_sdiff.mpr ⟨hxV i, hxM i⟩) hp
       (fun v hv hvx => hin v (mem_sdiff.mp hv).1 (mem_sdiff.mp hv).2 hvx) hds hnd) hM

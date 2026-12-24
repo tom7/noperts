@@ -15,7 +15,7 @@ other points (the *middles*) project into the open chord. A middle `m` is
 segment `[a, b]` over it by a depth offset `δ ≠ 0`. If the polytope without
 its middles is first-order free at `u₀` (here: local certificates `TiltCert` at
 `u₀` for every other point, with the chord ends moving strictly to the inner side
-of their chord), then the whole point set is Rupert (`isRupert_of_chords`).
+of their chord), then the whole point set is Rupert (`isLocallyRupert_of_chords`).
 
 The proof tilts the view to `u₀ + ε v`. A middle with `δ · det3 (b − a) u₀ v > 0`
 falls strictly inside the triangle `a b r` (`r` any point strictly on the inner
@@ -210,10 +210,10 @@ theorem exists_tilt_chords {ι : Type*} (I : Finset ι) (u₀ ω τ : ℝ³) (a 
 middles at the view `u₀` (each over a chord `[a, b]` with a depth offset
 `δ ≠ 0`, `ChordMiddle`), and suppose every other point has a local certificate
 of strict inward motion at `u₀` under `(ω, τ)` (the polytope without its middles
-is first-order free there). Then `V` is Rupert. -/
-theorem isRupert_of_chords (V M : Finset ℝ³) (u₀ ω τ : ℝ³) (hu₀ : u₀ ≠ 0)
+is first-order free there). Then `V` is locally Rupert. -/
+theorem isLocallyRupert_of_chords (V M : Finset ℝ³) (u₀ ω τ : ℝ³) (hu₀ : u₀ ≠ 0)
     (hK : ∀ x ∈ V, x ∉ M → TiltCert V u₀ ω τ x)
-    (hM : ∀ m ∈ M, ChordMiddle V u₀ ω τ m) : IsRupert V := by
+    (hM : ∀ m ∈ M, ChordMiddle V u₀ ω τ m) : IsLocallyRupert V := by
   classical
   choose! a ha b hb r hr s δ hs0 hs1 hδ hm hrin hva hvb using hM
   have hn : ∀ m ∈ M, cross (b m - a m) u₀ ≠ 0 := by
@@ -235,7 +235,7 @@ theorem isRupert_of_chords (V M : Finset ℝ³) (u₀ ω τ : ℝ³) (hu₀ : u�
     have := hc.continuousAt.eventually (isOpen_ne.mem_nhds (show u₀ + (0 : ℝ) • v ≠ 0 by simpa using hu₀))
     exact this.filter_mono nhdsWithin_le_nhds
   obtain ⟨ε, hε, hall⟩ := (hne.and ((eventually_all_finset V).mpr hcert)).exists
-  exact isRupert_of_tiltCert V (u₀ + ε • v) hε ω τ hall
+  exact isLocallyRupert_of_tiltCert V (u₀ + ε • v) hε ω τ hall
 
 end Minimality
 

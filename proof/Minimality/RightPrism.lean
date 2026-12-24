@@ -394,11 +394,11 @@ theorem hasInwardMotion_rightPrism_gen {k : ℕ} [NeZero k] (p : ZMod k → ℝ�
     · exact hεy x (Finset.mem_sdiff.mpr ⟨hx, hxp⟩)
 
 /-- `hasInwardMotion_rightPrism_gen`, as a passage. -/
-theorem isRupert_rightPrism_gen {k : ℕ} [NeZero k] (p : ZMod k → ℝ²) (hp : IsCcwPolygon p) {h : ℝ}
+theorem isLocallyRupert_rightPrism_gen {k : ℕ} [NeZero k] (p : ZMod k → ℝ²) (hp : IsCcwPolygon p) {h : ℝ}
     (hh : 0 < h) (V : Finset ℝ³) (hV : rightPrism p h ⊆ V)
     (hex : ∀ (v : ℝ²) (ω τ : ℝ³), ∀ᶠ ε in 𝓝[>] (0 : ℝ), ∀ y ∈ V \ rightPrism p h,
-      TiltCert V (ez + ε • liftPt v 0) ω τ y) : IsRupert V :=
-  (hasInwardMotion_rightPrism_gen p hp hh V hV hex).isRupert
+      TiltCert V (ez + ε • liftPt v 0) ω τ y) : IsLocallyRupert V :=
+  (hasInwardMotion_rightPrism_gen p hp hh V hV hex).isLocallyRupert
 
 /-- **Theorem 8.1.**  Every right prism over a strictly convex polygon is
 Rupert. -/

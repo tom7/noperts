@@ -126,7 +126,7 @@ theorem isRupert_of_lexTilt {n : ℕ} (x : Fin n → ℝ³) (i₀ : Fin n) (u v�
   have hF := freeAt_of_lexTilt x (univ.image x)
     (fun y hy => by obtain ⟨i, -, rfl⟩ := mem_image.1 hy; exact ⟨i, rfl⟩) u v₁ v₂ ω τ h
   obtain ⟨s, hs, hs'⟩ := ((h i₀).eventually.and hF).exists
-  exact FreeAt.isRupert (TiltCert.ne_zero hs) hs'
+  exact (FreeAt.isLocallyRupert (TiltCert.ne_zero hs) hs').isRupert
 
 /-! ### Row lemmas: from the limit system to lexicographic certificates -/
 

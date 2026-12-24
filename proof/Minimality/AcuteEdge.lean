@@ -25,7 +25,7 @@ proved from `ael_euclid` here. Uses
 * `ael_euclid` : sign-fact form in any Euclidean position: supporting normals
   `nF`, `nF'` of two planes through `a`, `b` with `⟪nF, nF'⟫ < 0`, the slab T-signs (weak at `a`,
   strict at `b`), only `a`, `b` on both planes, a point strictly below `nF`'s plane ⇒ `IsRupert`.
-  Reduction to `ael_core'` by an orthonormal frame (`isRupert_of_frame_image`).
+  Reduction to `ael_core'` by an orthonormal frame (`isLocallyRupert_of_frame_image`).
   `ael_euclid_strict`: the lemma as stated (strict slab at both ends).
 * `ael_cross`: `nF = σ (x b - x a) × (x f - x a)`, `nF' = σ' (x b - x a) × (x g - x a)`: facet
   structure as chirotope signs `det3`, (A) as one sign of a Gram expression.
@@ -39,7 +39,7 @@ open Finset Filter
 
 namespace Minimality.Split.AcuteEdge
 open Minimality.Split
-open Minimality (pt pt_zero pt_one pt_two cross IsFrame orthoFrameMat orthoFrameMat_apply isRupert_of_frame_image)
+open Minimality (pt pt_zero pt_one pt_two cross IsFrame orthoFrameMat orthoFrameMat_apply isLocallyRupert_of_frame_image)
 
 /-! ### Small-parameter tools -/
 
@@ -203,9 +203,9 @@ private theorem ael_core'_rupert {n : ℕ} (x : Fin n → ℝ³) (a b : Fin n) (
     (hS : ∀ i, i ≠ a → i ≠ b → 0 ≤ x i 0 ∧ x i 0 < L)
     (hD : ∀ i, i ≠ a → i ≠ b → 0 < x i 1)
     (hF : ∀ i, x i 2 ≤ 0) (hq : ∃ q, x q 2 < 0) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   obtain ⟨s, hs⟩ := (ael_core' x a b L hL ha hb hS hD hF hq).exists
-  exact FreeAt.isRupert (U'_ne s) hs
+  exact FreeAt.isLocallyRupert (U'_ne s) hs
 
 /-! ### Any Euclidean position: sign facts -/
 
@@ -226,7 +226,7 @@ theorem ael_euclid {n : ℕ} (x : Fin n → ℝ³) (a b : Fin n) (nF nF' : ℝ³
     (hSa : ∀ i, i ≠ a → i ≠ b → 0 ≤ ⟪x i - x a, x b - x a⟫)
     (hSb : ∀ i, i ≠ a → i ≠ b → 0 < ⟪x i - x b, x a - x b⟫)
     (hE : ∀ i, i ≠ a → i ≠ b → ⟪nF, x i - x a⟫ < 0 ∨ ⟪nF', x i - x a⟫ < 0) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   classical
   obtain ⟨q, hq⟩ := hq
   set e := x b - x a with he_def
@@ -277,7 +277,7 @@ theorem ael_euclid {n : ℕ} (x : Fin n → ℝ³) (a b : Fin n) (nF nF' : ℝ³
   have hnW : 0 < ‖W‖ := norm_pos_iff.2 hW0
   have hnN : 0 < ‖nF‖ := norm_pos_iff.2 hnF
   have hee : ⟪e, e⟫ = ‖e‖ ^ 2 := real_inner_self_eq_norm_sq e
-  have hcR : IsRupert (univ.image c) := by
+  have hcR : IsLocallyRupert (univ.image c) := by
     refine ael_core'_rupert c a b ‖e‖ hne ?_ ?_ ?_ ?_ ?_ ⟨q, ?_⟩
     · simp [hc_def]
     · simp only [hc_def, ← he_def, hS_def, hT_def, hN_def, real_inner_smul_right, heW, hen, hee]
@@ -302,7 +302,7 @@ theorem ael_euclid {n : ℕ} (x : Fin n → ℝ³) (a b : Fin n) (nF nF' : ℝ³
       exact mul_nonpos_of_nonneg_of_nonpos (inv_nonneg.2 hnN.le) (hF i)
     · simp only [hc_def, pt_two, hN_def, real_inner_smul_right]
       exact mul_neg_of_pos_of_neg (inv_pos.2 hnN) (by rwa [real_inner_comm] at hq)
-  apply isRupert_of_frame_image (univ.image x) (v := x a) hFr
+  apply isLocallyRupert_of_frame_image (univ.image x) (v := x a) hFr
   rw [Finset.image_image]
   convert hcR using 2
   funext i

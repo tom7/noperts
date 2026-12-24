@@ -33,9 +33,9 @@ def rowSKc (U : List LitW) (Cs : List (List LitW)) (fam : Nat) (p : List Nat) (c
 def rowSK (U : List LitW) (Cs : List (List LitW)) (chunks : List (List W)) (n : Nat) : Bool :=
   rowSKc U Cs (SATRow.decRow n).1 (SATRow.decRow n).2.1 ((SATRow.decRow n).2.2.map (litOfCW chunks))
 
-/-- A checked row holds under `rhoW` of every non-Rupert shape of the type, given the class literals `U` and the class clauses `Cs`. -/
+/-- A checked row holds under `rhoW` of every shape of the type that is not locally Rupert, given the class literals `U` and the class clauses `Cs`. -/
 private theorem rowSKc_holds (U : List LitW) (Cs : List (List LitW)) (F : S0xFac Shape.nF fS x) (hx : Function.Injective x)
-    (hNR : ¬ IsRupert (univ.image x)) (hG : GeoOK (geoF F)) (hU : ∀ l ∈ U, evalW (rhoW (geoF F)) l = true)
+    (hNR : ¬ IsLocallyRupert (univ.image x)) (hG : GeoOK (geoF F)) (hU : ∀ l ∈ U, evalW (rhoW (geoF F)) l = true)
     (hC : ∀ C ∈ Cs, HoldsW (rhoW (geoF F)) C)
     {fam : Nat} {p : List Nat} {cl : List LitW} (h : rowSKc U Cs fam p cl = true) : HoldsW (rhoW (geoF F)) cl := by
   unfold rowSKc at h
@@ -47,11 +47,11 @@ private theorem rowSKc_holds (U : List LitW) (Cs : List (List LitW)) (F : S0xFac
 
 /-- **Top theorem for a core with class clauses.**  If the numbered clauses are unsatisfiable and every packed
 row passes `rowSK`, every shape of the type with `GeoOK` whose real data satisfy the class literals `U` and
-the class clauses `Cs` is Rupert. -/
+the class clauses `Cs` is locally Rupert. -/
 theorem caseSK_of_unsat (chunks : List (List W)) (rows : List (List Nat)) (U : List LitW) (Cs : List (List LitW))
     (hA : CoreUnsat rows) (hall : ∀ ch ∈ rows, ∀ n ∈ ch, rowSK U Cs chunks n = true)
     (F : S0xFac Shape.nF fS x) (hG : GeoOK (geoF F))
-    (hU : ∀ l ∈ U, evalW (rhoW (geoF F)) l = true) (hC : ∀ C ∈ Cs, HoldsW (rhoW (geoF F)) C) : IsRupert (univ.image x) := by
+    (hU : ∀ l ∈ U, evalW (rhoW (geoF F)) l = true) (hC : ∀ C ∈ Cs, HoldsW (rhoW (geoF F)) C) : IsLocallyRupert (univ.image x) := by
   by_contra hNR
   refine hA (fun i => evalW (rhoW (geoF F)) (nmOfW chunks i)) ?_
   intro ch hch n hn

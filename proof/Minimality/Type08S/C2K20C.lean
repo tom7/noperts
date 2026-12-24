@@ -75,7 +75,7 @@ private theorem k20_pick_v (o s t e : ℝ²) (hccw : 0 < cross2 (s - o) (t - o))
 
 theorem k20_triExt (o s t e : ℝ²) {h0 h1 h2 : ℝ} (hh0 : 0 < h0) (hh1 : 0 < h1) (hh2 : 0 < h2)
     (hccw : 0 < cross2 (s - o) (t - o)) (hE : 0 < cross2 (e - s) (t - e)) :
-    IsRupert ({liftPt o 0, liftPt s 0, liftPt t 0, liftPt e 0, liftPt o h0, liftPt s h1, liftPt t h2} :
+    IsLocallyRupert ({liftPt o 0, liftPt s 0, liftPt t 0, liftPt e 0, liftPt o h0, liftPt s h1, liftPt t h2} :
       Finset ℝ³) := by
   classical
   obtain ⟨v, hv1, hv2, he1, he2⟩ := k20_pick_v o s t e hccw hE

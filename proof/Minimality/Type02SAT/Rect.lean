@@ -32,13 +32,13 @@ def RectPos (x : Fin 7 → ℝ³) : Prop :=
 /-- The symmetry `(0 1)(3 4)(5 6)` of type 02. -/
 def sw : Equiv.Perm (Fin 7) := Equiv.swap 0 1 * Equiv.swap 3 4 * Equiv.swap 5 6
 
-/-- **The rectangle positions are Rupert**: `x` is the corner wedge of `Frame7.wedge_rupert`. -/
-theorem isRupert_of_rectPos (hx : Function.Injective x) {nB nC nD nF : ℝ³}
+/-- **The rectangle positions are locally Rupert**: `x` is the corner wedge of `Frame7.wedge_rupert`. -/
+theorem isLocallyRupert_of_rectPos (hx : Function.Injective x) {nB nC nD nF : ℝ³}
     (hB : ∀ i ∈ ({1, 4} : Finset (Fin 7)), ⟪nB, x i - x 0⟫ = 0) (hB3 : ⟪nB, x 3 - x 0⟫ = 0) (hB0 : nB ≠ 0)
     (hC : ∀ i ∈ ({0, 3, 5} : Finset (Fin 7)), ⟪nC, x i - x 2⟫ = 0) (hC0 : nC ≠ 0)
     (hD : ∀ i ∈ ({1, 4, 6} : Finset (Fin 7)), ⟪nD, x i - x 2⟫ = 0) (hD0 : ⟪nD, x 0 - x 2⟫ < 0) (hD5 : ⟪nD, x 5 - x 2⟫ < 0)
     (hF : ∀ i ∈ ({4, 5, 6} : Finset (Fin 7)), ⟪nF, x i - x 3⟫ = 0) (hF0 : nF ≠ 0)
-    (h : RectPos x) : IsRupert (univ.image x) := by
+    (h : RectPos x) : IsLocallyRupert (univ.image x) := by
   obtain ⟨h1, h2, h3, h4, h5, h6, h7⟩ := h
   have C0 := hC 0 (by decide); have C3' := hC 3 (by decide); have C5 := hC 5 (by decide)
   have B1 := hB 1 (by decide); have B4 := hB 4 (by decide)
@@ -192,9 +192,9 @@ theorem rectClause'_iff (F : S0xFac Shape.nF fS x) : ¬ HoldsW (rhoW (geoF F)) r
   rw [n 4 3, n 1 0, n 6 5]
   simp only [inner_neg_left, inner_neg_right, neg_eq_zero]
 
-/-- **Both strata of the core are Rupert.** -/
-theorem isRupert_of_clause (F : S0xFac Shape.nF fS x) :
-    ∀ C ∈ [rectClause, rectClause'], ¬ HoldsW (rhoW (geoF F)) C → IsRupert (univ.image x) := by
+/-- **Both strata of the core are locally Rupert.** -/
+theorem isLocallyRupert_of_clause (F : S0xFac Shape.nF fS x) :
+    ∀ C ∈ [rectClause, rectClause'], ¬ HoldsW (rhoW (geoF F)) C → IsLocallyRupert (univ.image x) := by
   intro C hC h
   have hx := inj_of_fac F
   have n0 : ∀ (t : Fin 6) (a b : Fin 7), a ∉ f02 t → b ∈ f02 t → F.N t ≠ 0 := by
@@ -202,7 +202,7 @@ theorem isRupert_of_clause (F : S0xFac Shape.nF fS x) :
     have := fn F t ha hb
     rw [h0, inner_zero_left] at this; exact lt_irrefl _ this
   rcases List.mem_cons.1 hC with rfl | hC
-  · refine isRupert_of_rectPos hx (nB := F.N 1) (nC := F.N 2) (nD := F.N 3) (nF := F.N 5) ?_ (fz F 1 (by decide) (by decide))
+  · refine isLocallyRupert_of_rectPos hx (nB := F.N 1) (nC := F.N 2) (nD := F.N 3) (nF := F.N 5) ?_ (fz F 1 (by decide) (by decide))
       (n0 1 2 0 (by decide) (by decide)) ?_ (n0 2 1 0 (by decide) (by decide)) ?_ (fn F 3 (by decide) (by decide))
       (fn F 3 (by decide) (by decide)) ?_ (n0 5 0 3 (by decide) (by decide)) ((rectClause_iff F).1 h)
     · exact fun i hi => fz F 1 ((by decide : ∀ i ∈ ({1, 4} : Finset (Fin 7)), i ∈ f02 1) i hi) (by decide)
@@ -212,7 +212,7 @@ theorem isRupert_of_clause (F : S0xFac Shape.nF fS x) :
   · obtain rfl := List.mem_singleton.1 hC
     have e : univ.image x = univ.image (x ∘ sw) := by rw [← Finset.image_image, Finset.image_univ_equiv]
     rw [e]
-    refine isRupert_of_rectPos (hx.comp sw.injective) (nB := F.N 1) (nC := F.N 3) (nD := F.N 2) (nF := F.N 5) ?_
+    refine isLocallyRupert_of_rectPos (hx.comp sw.injective) (nB := F.N 1) (nC := F.N 3) (nD := F.N 2) (nF := F.N 5) ?_
       (fz F 1 (a := sw 3) (b := sw 0) (by decide) (by decide)) (n0 1 2 0 (by decide) (by decide)) ?_
       (n0 3 0 1 (by decide) (by decide)) ?_ (fn F 2 (a := sw 0) (b := sw 2) (by decide) (by decide))
       (fn F 2 (a := sw 5) (b := sw 2) (by decide) (by decide)) ?_ (n0 5 0 3 (by decide) (by decide)) ((rectClause'_iff F).1 h)

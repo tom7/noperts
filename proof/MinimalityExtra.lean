@@ -6,6 +6,7 @@ public import Mathlib.Data.Fintype.Basic
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.LinearAlgebra.CrossProduct
 public import MainTheorem
+public import Rupert.LocallyRupert
 public import Mathlib.Analysis.Convex.Intrinsic
 public import Mathlib.Analysis.Convex.Extreme
 public import Mathlib.LinearAlgebra.LinearIndependent.Basic
@@ -16,7 +17,8 @@ public import Mathlib.LinearAlgebra.LinearIndependent.Basic
 `MainTheorem.lean` defines the Rupert property and states the target
 `AnySevenVertexNopertIsSimplicial`: Every 7-vertex Nopert has only triangular faces. This file
 collects results found along the way that are of interest on their own. Each is a `def ... : Prop`
-in the style of `MainTheorem.lean`, using only Mathlib and that file. The proofs are in
+in the style of `MainTheorem.lean`, using only Mathlib, that file and the definition of
+locally Rupert solids (`Rupert/LocallyRupert.lean`). The proofs are in
 `MinimalityExtra/`, tied together in `ProofOfMinimalityExtra.lean`.
 
 ## Terms
@@ -2042,21 +2044,9 @@ end EqualWidth
 
 section LocallyRupert
 
-/-- `vs` is *locally Rupert* if it has passages arbitrarily close to the trivial position, where
-both copies are turned the same way and nothing moves: For every `ε > 0` there is a passage whose
-inner and outer rotations differ by less than `ε` in every entry, and whose offset is shorter than
-`ε`. The trivial position itself is never a passage. The conditions are those of `IsRupert`, with
-the two bounds added. -/
-def IsLocallyRupert (vs : Finset ℝ³) : Prop :=
-  ∀ ε : ℝ, 0 < ε →
-    ∃ inner_rotation ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,
-    ∃ inner_offset : EuclideanSpace ℝ (Fin 2),
-    ∃ outer_rotation ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,
-    (∀ i j, |(inner_rotation - outer_rotation) i j| < ε) ∧ ‖inner_offset‖ < ε ∧
-    let hull := convexHull ℝ (vs : Set ℝ³)
-    let inner_shadow := { inner_offset + proj_xy (inner_rotation.toEuclideanLin p) | p ∈ hull }
-    let outer_shadow := { proj_xy (outer_rotation.toEuclideanLin p) | p ∈ hull }
-    inner_shadow ⊆ interior outer_shadow
+/-! A solid is locally Rupert (`IsLocallyRupert`, `Rupert/LocallyRupert.lean`) if it has passages arbitrarily
+close to the trivial position: For every `ε > 0` the entries of the inner and outer rotations may
+be required to differ by less than `ε`, and the offset to be shorter than `ε`. -/
 
 /-- A locally Rupert solid is Rupert. -/
 def LocallyRupertIsRupert : Prop :=

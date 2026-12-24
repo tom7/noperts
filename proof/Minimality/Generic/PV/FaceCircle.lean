@@ -8,7 +8,7 @@ public import Minimality.Oct9Weak
 
 
 /-! Task 4: the one-face rim lemma (Corollary FC), frame-free, with an orientation sign `σ`
-(`σ = 1`: counterclockwise as in `isRupert_of_tilted_unimodal'`; `σ = -1`: the pair view of
+(`σ = 1`: counterclockwise as in `isLocallyRupert_of_tilted_unimodal'`; `σ = -1`: the pair view of
 Lemma PV, see PVOrient.lean). -/
 
 namespace Minimality
@@ -114,7 +114,7 @@ edge-on); `v` is the tilt (`⟪n,v⟫ ≠ 0`; its sign selects lower/upper chain
 * depths: `hinj` and cyclic unimodality `hCU` of the depth cycle at `u₀`.  (By Lemma SK this is the
   unimodality of the skeleton `(A, lo/hi, B, R)`, see `isRupert_faceCircle_skeleton`.)
 
-Specializing `R = {p}` recovers `isRupert_edgeOn_dir`; Lemma PV uses this with `R` = bridge,
+Specializing `R = {p}` recovers `isLocallyRupert_edgeOn_dir`; Lemma PV uses this with `R` = bridge,
 second chain, bridge. -/
 theorem isRupert_faceCircle (V : Finset ℝ³) (n u₀ v : ℝ³) (h σ : ℝ) (hσ : σ = 1 ∨ σ = -1)
     (hn : n ≠ 0) (hu₀ : u₀ ≠ 0) (hu : ⟪n, u₀⟫ = 0) (hV : ∀ y ∈ V, ⟪n, y⟫ ≤ h)

@@ -10,7 +10,7 @@ public import Minimality.SlideDS
 * `pt a b c`: a point of `ℝ³` by its coordinates.
 * `IsFrame S T N`: an orthonormal frame, of either orientation; `orthoFrameMat` is the matrix with
   rows `S`, `T`, `N`.
-* `isRupert_of_frame_image`: Rupertness transported back from the frame coordinates
+* `isLocallyRupert_of_frame_image`: Rupertness transported back from the frame coordinates
   `x ↦ (⟪x − v, S⟫, ⟪x − v, T⟫, ⟪x − v, N⟫)`.
 -/
 
@@ -59,10 +59,10 @@ theorem IsFrame.mul_transpose {S T N : ℝ³} (h : IsFrame S T N) :
     first | linear_combination h1 | linear_combination h2 | linear_combination h3 |
       linear_combination h4 | linear_combination h5 | linear_combination h6
 
-/-- Rupert-ness transported back from the frame coordinates `x ↦ (⟪x − v, S⟫, ⟪x − v, T⟫,
+/-- Local Rupertness transported back from the frame coordinates `x ↦ (⟪x − v, S⟫, ⟪x − v, T⟫,
 ⟪x − v, N⟫)` (an isometry, possibly orientation-reversing). -/
-theorem isRupert_of_frame_image (V : Finset ℝ³) {v S T N : ℝ³} (hF : IsFrame S T N)
-    (h : IsRupert (V.image fun x => (orthoFrameMat S T N).toEuclideanLin (x - v))) : IsRupert V := by
+theorem isLocallyRupert_of_frame_image (V : Finset ℝ³) {v S T N : ℝ³} (hF : IsFrame S T N)
+    (h : IsLocallyRupert (V.image fun x => (orthoFrameMat S T N).toEuclideanLin (x - v))) : IsLocallyRupert V := by
   classical
   set A := orthoFrameMat S T N
   have hA : A ∈ Matrix.orthogonalGroup (Fin 3) ℝ :=
@@ -70,7 +70,7 @@ theorem isRupert_of_frame_image (V : Finset ℝ³) {v S T N : ℝ³} (hF : IsFra
   have hAA : Aᵀ * A = 1 := (Matrix.mem_orthogonalGroup_iff' (Fin 3) ℝ).mp hA
   have hAt : Aᵀ ∈ Matrix.orthogonalGroup (Fin 3) ℝ := by
     rw [Matrix.mem_orthogonalGroup_iff, Matrix.transpose_transpose]; exact hAA
-  have := Noperts.Pipeline.isRupert_image_similarity v 1 one_pos Aᵀ hAt _ h
+  have := isLocallyRupert_image_similarity v 1 one_ne_zero Aᵀ hAt _ h
   rw [Finset.image_image] at this
   have hcomp : ((fun x => v + (1 : ℝ) • Aᵀ.toEuclideanLin x) ∘
       fun x => A.toEuclideanLin (x - v)) = id := by

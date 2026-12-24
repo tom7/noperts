@@ -91,7 +91,8 @@ theorem isCyclicUnimodal_iff {k : ℕ} [NeZero k] (z : ZMod k → ℝ) :
 theorem HasFirstOrderPassage.isRupert {V : Finset (EuclideanSpace ℝ (Fin 3))} (h : HasFirstOrderPassage V) :
     IsRupert V := by
   obtain ⟨w, ω, τ, hw, hc⟩ := h
-  exact Minimality.isRupert_of_tiltCert V w hw ω τ fun y hy => (tiltCert_iff V w ω τ y).1 (hc y hy)
+  exact (Minimality.isLocallyRupert_of_tiltCert V w hw ω τ fun y hy =>
+    (tiltCert_iff V w ω τ y).1 (hc y hy)).isRupert
 
 section Core
 open scoped RealInnerProductSpace

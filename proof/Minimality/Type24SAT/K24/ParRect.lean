@@ -149,7 +149,7 @@ theorem isRupert_eg_rect (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
   have hn0 : -F.N 3 ≠ 0 := by
     have := nn24 F 3
     intro h; rw [neg_eq_zero] at h; rw [h, inner_zero_left] at this; exact lt_irrefl 0 this
-  refine Minimality.Split.Slide.slide_walls x 0 4 5 3 6 2 (x 4 - x 0) g (-F.N 3)
+  refine IsLocallyRupert.isRupert <| Minimality.Split.Slide.slide_walls x 0 4 5 3 6 2 (x 4 - x 0) g (-F.N 3)
     (fun i => ⟪x i - x 0, x 4 - x 0⟫) (fun i => ⟪x i - x 0, -F.N 3⟫) (fun i => ⟪x i - x 0, g⟫)
     (fun i => rfl) (fun i => rfl) (fun i => rfl) rfl rfl (by rw [hP, hg]; abel)
     (fun h => absurd (hx (sub_eq_zero.1 h)) (by decide))

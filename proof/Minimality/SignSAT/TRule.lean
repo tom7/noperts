@@ -306,14 +306,14 @@ theorem tie_ctx {x : Fin 7 → ℝ³} (F : S0xFac Shape.nF fS x) (hG : GeoOK (ge
     exact absurd this (by simp)
   exact ⟨hne, h3, hinj, hcycOK, hZ, tie_hfac F hG hp hZ hno⟩
 
-/-- **The core of the tie rule soundness**: all literals of the tie rule clause false gives a Rupert shape
+/-- **The core of the tie rule soundness**: all literals of the tie rule clause false gives a locally Rupert shape
 (`tie_ctx`, the rim by `tfail`, then `s0x_lex2_rupert`). -/
 theorem tie_core {x : Fin 7 → ℝ³} (F : S0xFac Shape.nF fS x) (hx : Function.Injective x) (hG : GeoOK (geoF F))
     {t f sd pp zs1 : Nat} {cyc : List Nat} (hp : tieParOK t f sd pp zs1)
     (hcyc : cycChk pp (patCyc.getD pp []) = true)
     (halt : ((patCyc.getD pp []).length == 3 || altChk (patCyc.getD pp []) cyc) = true)
     (hno : ∀ l ∈ tieLits t f sd pp zs1 cyc, evalW (rhoW (geoF F)) l = false) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   obtain ⟨hne, h3, hinj, hcycOK, hZ, hfac⟩ :=
     tie_ctx F hG hp hcyc (fun l hl => hno l (mem_tieLits_ctx hl))
   have hune : wf (geoF F) t f ≠ 0 := hZ
@@ -334,9 +334,9 @@ theorem tie_core {x : Fin 7 → ℝ³} (F : S0xFac Shape.nF fS x) (hx : Function
       exact robUniL_of_altT (geoF F) (geoF_x F) hA hZ hrf
   exact s0x_lex2_rupert F hx hinj h3 hcycOK hune hfac hU
 
-/-- **A tie rule row that passes the check is true of the real data, if the shape is not Rupert.** -/
+/-- **A tie rule row that passes the check is true of the real data, if the shape is not locally Rupert.** -/
 theorem tieOK_sound {x : Fin 7 → ℝ³} (F : S0xFac Shape.nF fS x) (hx : Function.Injective x)
-    (hNR : ¬ IsRupert (univ.image x)) (hG : GeoOK (geoF F)) {t f sd pp zs1 : Nat} {cl : List LitW}
+    (hNR : ¬ IsLocallyRupert (univ.image x)) (hG : GeoOK (geoF F)) {t f sd pp zs1 : Nat} {cl : List LitW}
     (h : tieOK t f sd pp zs1 cl = true) : HoldsW (rhoW (geoF F)) cl := by
   by_contra hn
   apply hNR

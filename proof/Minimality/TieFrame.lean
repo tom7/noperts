@@ -9,13 +9,13 @@ public import Minimality.ParallelFar
 /-!
 # Lemma T at the tie, robust form: the oblique frame
 
-The robust tie (`isRupert_of_tilted_tie`) in the oblique frame of
-`isRupert_triShadow_gen`: apex `O`, far ends `a = O + A r1`, `b = O + B r2`,
+The robust tie (`isLocallyRupert_of_tilted_tie`) in the oblique frame of
+`isLocallyRupert_triShadow_gen`: apex `O`, far ends `a = O + A r1`, `b = O + B r2`,
 `ρ = cross2 r1 r2 > 0`. Corner generators are positive multiples of `-J r1`
 (side 1) or `J r2` (side 2); the test vectors are `m = -(r1 + r2)` and
 `p = -r1` (`-r2` mirrored); the far determinant is `λ μ ρ A (r1 · (b - a))`
 (mirrored `λ μ ρ B (r2 · (a - b))`), zero exactly at a right angle, where
-`isRupert_of_tilted_tie_right` (torques about the other far end) takes over.
+`isLocallyRupert_of_tilted_tie_right` (torques about the other far end) takes over.
 -/
 
 namespace Minimality
@@ -99,13 +99,13 @@ private theorem det2_obl_neg (O r1 r2 : ℝ²) (A A0 B c z0 : ℝ) :
 
 set_option maxHeartbeats 16000000 in
 /-- **Lemma T at the tie, robust form, in the oblique frame.** The setting of
-`isRupert_triShadow_gen` in a same-sign sector (`t = -s`), at a tie of the far
+`isLocallyRupert_triShadow_gen` in a same-sign sector (`t = -s`), at a tie of the far
 depths (`cz m = dz n`), with every other corner strictly on the `s` side of
-the tie, and a tilt `(α, β)` with `⟪b - a, α r1 + β r2⟫ ≠ 0`: `V` is Rupert
+the tie, and a tilt `(α, β)` with `⟪b - a, α r1 + β r2⟫ ≠ 0`: `V` is locally Rupert
 (first-order free, though not unimodal). If the matching angle (at `a` if
 positive, at `b` if negative) is right, the far determinant vanishes and
-`isRupert_of_tilted_tie_right` takes over. -/
-theorem isRupert_triShadow_robust (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n : ℕ}
+`isLocallyRupert_of_tilted_tie_right` takes over. -/
+theorem isLocallyRupert_triShadow_robust (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n : ℕ}
     (hm : 1 ≤ m) (hn : 1 ≤ n) (s : ℝ) (hs : s = 1 ∨ s = -1) (t : ℝ) (ht : t = 1 ∨ t = -1) {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (ca cz cb dz : ℕ → ℝ)
     (hca0 : ca 0 = 0) (hcb0 : cb 0 = 0) (hdz0 : dz 0 = cz 0)
     (hca : ∀ l, l < m → ca l < ca (l + 1)) (hcb : ∀ l, l < n → cb l < cb (l + 1))
@@ -126,7 +126,7 @@ theorem isRupert_triShadow_robust (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m 
     (hz2 : ∀ k, 0 < k → k < n → 0 < s * (dz k - cz m))
     (hcase : 0 < ⟪oblPt 0 r1 r2 (-ca m) (cb n) 0, oblPt 0 r1 r2 α β 0⟫ ∨
       ⟪oblPt 0 r1 r2 (-ca m) (cb n) 0, oblPt 0 r1 r2 α β 0⟫ < 0) :
-    IsRupert V := by
+    IsLocallyRupert V := by
   have hNZ : NeZero (m + n + 1) := ⟨by omega⟩
   have hval : ∀ v : ℕ, v < m + n + 1 → ((v : ZMod (m + n + 1))).val = v := fun v hv => by
     rw [ZMod.val_natCast, Nat.mod_eq_of_lt hv]
@@ -372,7 +372,7 @@ theorem isRupert_triShadow_robust (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m 
   have hBn := hcbm0 n hn le_rfl
   rcases hcase with hDp | hDn
   · by_cases hang : r1 0 * (cb n * r2 0 - ca m * r1 0) + r1 1 * (cb n * r2 1 - ca m * r1 1) ≠ 0
-    · refine isRupert_of_tilted_tie V hsol v hv0 (by omega) x hxinj hxV hcyc hrest (m : ZMod (m + n + 1))
+    · refine isLocallyRupert_of_tilted_tie V hsol v hv0 (by omega) x hxinj hxV hcyc hrest (m : ZMod (m + n + 1))
         mv (oblPt 0 r1 r2 (-1) 0 0) (by rw [xa, xb]; simp [oblPt]) s (by rw [hD' s rfl]; exact hDp)
         hXz' hmC ?_ ?_ ?_ ?_
       · intro i h1 h2
@@ -392,7 +392,7 @@ theorem isRupert_triShadow_robust (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m 
         exact mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero hA0.ne' hB0.ne') hρ'.ne') hAm.ne') hang
     -- a right angle at `a`
     push Not at hang
-    refine isRupert_of_tilted_tie_right V hsol v hv0 (by omega) x hxinj hxV hcyc hrest
+    refine isLocallyRupert_of_tilted_tie_right V hsol v hv0 (by omega) x hxinj hxV hcyc hrest
       (m : ZMod (m + n + 1)) mv (oblPt 0 r1 r2 (-1) 0 0) (by rw [xa, xb]; simp [oblPt]) s hs
       (by rw [hD' s rfl]; exact hDp) hXz' hmC ?_ ?_ ?_ ?_ ?_ ?_
     · intro i h1 h2
@@ -438,7 +438,7 @@ theorem isRupert_triShadow_robust (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m 
     · rw [xa, xb, xb1, det2_obl]
       exact mul_ne_zero (mul_ne_zero hAm.ne' hB0.ne') hρ'.ne'
   · by_cases hang : r2 0 * (ca m * r1 0 - cb n * r2 0) + r2 1 * (ca m * r1 1 - cb n * r2 1) ≠ 0
-    · refine isRupert_of_tilted_tie_neg V hsol v hv0 (by omega) x hxinj hxV hcyc hrest (m : ZMod (m + n + 1))
+    · refine isLocallyRupert_of_tilted_tie_neg V hsol v hv0 (by omega) x hxinj hxV hcyc hrest (m : ZMod (m + n + 1))
         mv (oblPt 0 r1 r2 0 (-1) 0) (by rw [xa, xb]; simp [oblPt]) s ?_ ?_ hmC ?_ ?_ ?_ ?_
       · have := hD' s rfl
         have e : s * ⟪x (m : ZMod (m + n + 1)) - x ((m : ZMod (m + n + 1)) + 1), v⟫ =
@@ -466,7 +466,7 @@ theorem isRupert_triShadow_robust (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m 
         exact mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero hA0.ne' hB0.ne') hρ'.ne') hBn.ne') hang
     -- a right angle at `b`
     push Not at hang
-    refine isRupert_of_tilted_tie_right_neg V hsol v hv0 (by omega) x hxinj hxV hcyc hrest
+    refine isLocallyRupert_of_tilted_tie_right_neg V hsol v hv0 (by omega) x hxinj hxV hcyc hrest
       (m : ZMod (m + n + 1)) mv (oblPt 0 r1 r2 0 (-1) 0) (by rw [xa, xb]; simp [oblPt]) s hs ?_ ?_
       hmC ?_ ?_ ?_ ?_ ?_ ?_
     · have := hD' s rfl
@@ -587,9 +587,9 @@ private theorem exists_tie_tilt' (r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (A B :
 
 set_option maxHeartbeats 8000000 in
 /-- **Lemma T at the tie, robust form, from chains.** The setting of
-`isRupert_vertex_frame_tie` with the far depths tied and the apex off the tie
-depth: `V` (a solid) is Rupert. -/
-private theorem isRupert_vertex_frame_robust (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
+`isLocallyRupert_vertex_frame_tie` with the far depths tied and the apex off the tie
+depth: `V` (a solid) is locally Rupert. -/
+private theorem isLocallyRupert_vertex_frame_robust (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
     {z0 : ℝ}
     (hU1 : ∃ m ca cz, ChainOK Q1 z0 1 m ca cz) (hL1 : ∃ m ca cz, ChainOK Q1 z0 (-1) m ca cz)
     (hU2 : ∃ m ca cz, ChainOK Q2 z0 1 m ca cz) (hL2 : ∃ m ca cz, ChainOK Q2 z0 (-1) m ca cz)
@@ -604,7 +604,7 @@ private theorem isRupert_vertex_frame_robust (O r1 r2 : ℝ²) (hρ : 0 < cross2
     (hsol : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty)
     (hrob : ∀ m ca cz n cb dz, ChainOK Q1 z0 1 m ca cz → ChainOK Q2 z0 1 n cb dz →
       cz m = dz n ∧ z0 ≠ cz m) :
-    IsRupert V := by
+    IsLocallyRupert V := by
   obtain ⟨m0, ca0, cz0, U1⟩ := hU1
   obtain ⟨n0, cb0, dz0, U2⟩ := hU2
   obtain ⟨m1, ca1, cz1, L1⟩ := hL1
@@ -680,7 +680,7 @@ private theorem isRupert_vertex_frame_robust (O r1 r2 : ℝ²) (hρ : 0 < cross2
     simp only [min_eq_right h0.le] at hc
     rw [htie]; linarith only [hc]
   obtain ⟨α, β, hα, hβ, hcase⟩ := exists_tie_tilt' r1 r2 hρ (ca m) (cb n) hB0
-  refine isRupert_triShadow_robust O r1 r2 hρ C1.one_le C2.one_le s hs t ht hα hβ ca cz cb dz
+  refine isLocallyRupert_triShadow_robust O r1 r2 hρ C1.one_le C2.one_le s hs t ht hα hβ ca cz cb dz
     c10.1 c20.1 (by rw [c10.2, c20.2]) C1.inc C2.inc V (fun l hl => hV1 _ _ (C1.mem l hl))
     (fun l hl => hV2 _ _ (C2.mem l hl)) ?_ rfl hsol htie hz1 hz2 hcase
   intro y hy
@@ -701,9 +701,9 @@ private theorem isRupert_vertex_frame_robust (O r1 r2 : ℝ²) (hρ : 0 < cross2
     rw [e1.1, e2.1]; exact hin m0 ca0 cz0 n0 cb0 dz0 U1 U2
 
 /-- **Lemma T at a vertex from chains, the tie allowed, robust.** As
-`isRupert_vertex_frame_tie`, with a third way out at the tie: the apex off the
-tie depth (`isRupert_vertex_frame_robust`; `V` a solid). -/
-theorem isRupert_vertex_frame_tieR (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
+`isLocallyRupert_vertex_frame_tie`, with a third way out at the tie: the apex off the
+tie depth (`isLocallyRupert_vertex_frame_robust`; `V` a solid). -/
+theorem isLocallyRupert_vertex_frame_tieR (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
     {z0 : ℝ}
     (hU1 : ∃ m ca cz, ChainOK Q1 z0 1 m ca cz) (hL1 : ∃ m ca cz, ChainOK Q1 z0 (-1) m ca cz)
     (hU2 : ∃ m ca cz, ChainOK Q2 z0 1 m ca cz) (hL2 : ∃ m ca cz, ChainOK Q2 z0 (-1) m ca cz)
@@ -719,23 +719,23 @@ theorem isRupert_vertex_frame_tieR (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q
     (hfarT : ∀ m ca cz n cb dz, ChainOK Q1 z0 1 m ca cz → ChainOK Q2 z0 1 n cb dz →
       cz m ≠ dz n ∨ VTie Q1 Q2 z0 (ca m) (cz m) (cb n) (dz n) ∨
       (cz m = dz n ∧ z0 ≠ cz m)) :
-    IsRupert V := by
+    IsLocallyRupert V := by
   obtain ⟨m0, ca0, cz0, U1⟩ := hU1
   obtain ⟨n0, cb0, dz0, U2⟩ := hU2
   rcases hfarT m0 ca0 cz0 n0 cb0 dz0 U1 U2 with h | h | h
-  · refine isRupert_vertex_frame_tie O r1 r2 hρ Q1 Q2 ⟨m0, ca0, cz0, U1⟩ hL1 ⟨n0, cb0, dz0, U2⟩ hL2
+  · refine isLocallyRupert_vertex_frame_tie O r1 r2 hρ Q1 Q2 ⟨m0, ca0, cz0, U1⟩ hL1 ⟨n0, cb0, dz0, U2⟩ hL2
       hap1 hap2 hpos1 hpos2 V hV1 hV2 hVc fun m ca cz n cb dz C1 C2 => Or.inl ?_
     rw [(C1.far_eq U1).2, (C2.far_eq U2).2]; exact h
-  · refine isRupert_vertex_frame_tie O r1 r2 hρ Q1 Q2 ⟨m0, ca0, cz0, U1⟩ hL1 ⟨n0, cb0, dz0, U2⟩ hL2
+  · refine isLocallyRupert_vertex_frame_tie O r1 r2 hρ Q1 Q2 ⟨m0, ca0, cz0, U1⟩ hL1 ⟨n0, cb0, dz0, U2⟩ hL2
       hap1 hap2 hpos1 hpos2 V hV1 hV2 hVc fun m ca cz n cb dz C1 C2 => Or.inr ?_
     rw [(C1.far_eq U1).1, (C1.far_eq U1).2, (C2.far_eq U2).1, (C2.far_eq U2).2]; exact h
-  · refine isRupert_vertex_frame_robust O r1 r2 hρ Q1 Q2 ⟨m0, ca0, cz0, U1⟩ hL1 ⟨n0, cb0, dz0, U2⟩ hL2
+  · refine isLocallyRupert_vertex_frame_robust O r1 r2 hρ Q1 Q2 ⟨m0, ca0, cz0, U1⟩ hL1 ⟨n0, cb0, dz0, U2⟩ hL2
       hap1 hap2 hpos1 hpos2 V hV1 hV2 hVc hsol fun m ca cz n cb dz C1 C2 => ?_
     rw [(C1.far_eq U1).2, (C2.far_eq U2).2]; exact h
 
 /-- The tie condition with the robust way out: `TieH`, or the far ends tied
 with the shared vertex off their height (a right angle of the shadow triangle
-at a far end is allowed: `isRupert_of_tilted_tie_right`). -/
+at a far end is allowed: `isLocallyRupert_of_tilted_tie_right`). -/
 def TieHR (Q1 Q2 : Finset ℝ³) (v p q : ℝ³) (h : ℝ³ → ℝ) : Prop :=
   TieH Q1 Q2 v p q h ∨ (h p = h q ∧ h v ≠ h p)
 
@@ -843,7 +843,7 @@ theorem interior_convexHull_image_rot {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R �
 set_option maxHeartbeats 4000000 in
 /-- The robust tie over an edge, same-sign sector: both chains start at the apex
 vertex `z1s` (strictly beyond the tied far depth in `s z`), the other apex
-vertex `z2s` hidden (`isRupert_triShadow_robust`). -/
+vertex `z2s` hidden (`isLocallyRupert_triShadow_robust`). -/
 theorem edge_robust_core (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
     (s : ℝ) (hs : s = 1 ∨ s = -1) {z1s z2s : ℝ} (hap : s * z2s < s * z1s)
     {m n : ℕ} {ca cz cb dz : ℕ → ℝ}
@@ -857,7 +857,7 @@ theorem edge_robust_core (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ
     (hVc : ∀ y ∈ V, ∃ a b z, y = oblPt O r1 r2 a b z ∧
       ((b = 0 ∧ Q1 a z) ∨ (a = 0 ∧ Q2 b z) ∨ (0 < a ∧ 0 < b ∧ a * cb n + b * ca m < ca m * cb n)))
     (hsol : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) :
-    IsRupert V := by
+    IsLocallyRupert V := by
   have hA0 := C1.far_pos
   have hB0 := C2.far_pos
   have c10 := C1.start; have c20 := C2.start
@@ -913,7 +913,7 @@ theorem edge_robust_core (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ
     simp only [min_eq_right h0.le] at hc
     rw [htie]; linarith only [hc]
   obtain ⟨α, β, hα, hβ, hcase⟩ := exists_tie_tilt' r1 r2 hρ (ca m) (cb n) C2.far_pos
-  refine isRupert_triShadow_robust O r1 r2 hρ C1.one_le C2.one_le s hs (-s) hns hα hβ ca cz
+  refine isLocallyRupert_triShadow_robust O r1 r2 hρ C1.one_le C2.one_le s hs (-s) hns hα hβ ca cz
     cb dz c10.1 c20.1 (by rw [c10.2, c20.2]) C1.inc C2.inc V (fun l hl => hV1 _ _ (C1.mem l hl))
     (fun l hl => hV2 _ _ (C2.mem l hl)) ?_ rfl hsol htie hz1 hz2 hcase
   intro y hy
@@ -934,9 +934,9 @@ theorem edge_robust_core (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ
 
 set_option maxHeartbeats 4000000 in
 /-- **Lemma T at the tie over an edge, robust form, from chains.** The setting of
-`isRupert_edge_frame_tie` with the far depths tied: the apex vertex strictly
+`isLocallyRupert_edge_frame_tie` with the far depths tied: the apex vertex strictly
 beyond the tied depth (one of the two always is) starts both chains (`edge_robust_core`); `V` a solid. -/
-private theorem isRupert_edge_frame_robust (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
+private theorem isLocallyRupert_edge_frame_robust (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
     {zx zx' : ℝ} (hxx : zx < zx')
     (hU1 : ∃ m ca cz, ChainOK Q1 zx' 1 m ca cz) (hL1 : ∃ m ca cz, ChainOK Q1 zx (-1) m ca cz)
     (hU2 : ∃ m ca cz, ChainOK Q2 zx' 1 m ca cz) (hL2 : ∃ m ca cz, ChainOK Q2 zx (-1) m ca cz)
@@ -952,7 +952,7 @@ private theorem isRupert_edge_frame_robust (O r1 r2 : ℝ²) (hρ : 0 < cross2 r
     (hsol : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty)
     (hrob : ∀ m ca cz n cb dz, ChainOK Q1 zx' 1 m ca cz → ChainOK Q2 zx' 1 n cb dz →
       cz m = dz n) :
-    IsRupert V := by
+    IsLocallyRupert V := by
   obtain ⟨m0, ca0, cz0, U1⟩ := hU1
   obtain ⟨n0, cb0, dz0, U2⟩ := hU2
   obtain ⟨m1, ca1, cz1, L1⟩ := hL1
@@ -982,7 +982,7 @@ private theorem isRupert_edge_frame_robust (O r1 r2 : ℝ²) (hρ : 0 < cross2 r
       (conv eU1.1 eU2.1) hsol
 
 /-- **Lemma T over an edge from chains, the tie allowed, robust.** -/
-theorem isRupert_edge_frame_tieR (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
+theorem isLocallyRupert_edge_frame_tieR (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
     {zx zx' : ℝ} (hxx : zx < zx')
     (hU1 : ∃ m ca cz, ChainOK Q1 zx' 1 m ca cz) (hL1 : ∃ m ca cz, ChainOK Q1 zx (-1) m ca cz)
     (hU2 : ∃ m ca cz, ChainOK Q2 zx' 1 m ca cz) (hL2 : ∃ m ca cz, ChainOK Q2 zx (-1) m ca cz)
@@ -999,22 +999,22 @@ theorem isRupert_edge_frame_tieR (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 
     (hfarT : ∀ m ca cz n cb dz, ChainOK Q1 zx' 1 m ca cz → ChainOK Q2 zx' 1 n cb dz →
       cz m ≠ dz n ∨ ETie Q1 Q2 zx zx' (ca m) (cz m) (cb n) (dz n) ∨
       cz m = dz n) :
-    IsRupert V := by
+    IsLocallyRupert V := by
   obtain ⟨m0, ca0, cz0, U1⟩ := hU1
   obtain ⟨n0, cb0, dz0, U2⟩ := hU2
   rcases hfarT m0 ca0 cz0 n0 cb0 dz0 U1 U2 with h | h | h
-  · refine isRupert_edge_frame_tie O r1 r2 hρ Q1 Q2 hxx ⟨m0, ca0, cz0, U1⟩ hL1 ⟨n0, cb0, dz0, U2⟩ hL2
+  · refine isLocallyRupert_edge_frame_tie O r1 r2 hρ Q1 Q2 hxx ⟨m0, ca0, cz0, U1⟩ hL1 ⟨n0, cb0, dz0, U2⟩ hL2
       hap1 hap2 hQ1x hQ1x' hQ2x hQ2x' hpos1 hpos2 V hV1 hV2 hVc fun m ca cz n cb dz C1 C2 => Or.inl ?_
     rw [(C1.far_eq U1).2, (C2.far_eq U2).2]; exact h
-  · refine isRupert_edge_frame_tie O r1 r2 hρ Q1 Q2 hxx ⟨m0, ca0, cz0, U1⟩ hL1 ⟨n0, cb0, dz0, U2⟩ hL2
+  · refine isLocallyRupert_edge_frame_tie O r1 r2 hρ Q1 Q2 hxx ⟨m0, ca0, cz0, U1⟩ hL1 ⟨n0, cb0, dz0, U2⟩ hL2
       hap1 hap2 hQ1x hQ1x' hQ2x hQ2x' hpos1 hpos2 V hV1 hV2 hVc fun m ca cz n cb dz C1 C2 => Or.inr ?_
     rw [(C1.far_eq U1).1, (C1.far_eq U1).2, (C2.far_eq U2).1, (C2.far_eq U2).2]; exact h
-  · refine isRupert_edge_frame_robust O r1 r2 hρ Q1 Q2 hxx ⟨m0, ca0, cz0, U1⟩ hL1 ⟨n0, cb0, dz0, U2⟩ hL2
+  · refine isLocallyRupert_edge_frame_robust O r1 r2 hρ Q1 Q2 hxx ⟨m0, ca0, cz0, U1⟩ hL1 ⟨n0, cb0, dz0, U2⟩ hL2
       hap1 hap2 hQ1x hQ1x' hQ2x hQ2x' hpos1 hpos2 V hV1 hV2 hVc hsol fun m ca cz n cb dz C1 C2 => ?_
     rw [(C1.far_eq U1).2, (C2.far_eq U2).2]; exact h
 
 /-- The edge tie condition with the robust way out: `TieHE`, or the far ends
-tied (a right angle at a far end is allowed: `isRupert_of_tilted_tie_right`). -/
+tied (a right angle at a far end is allowed: `isLocallyRupert_of_tilted_tie_right`). -/
 def TieHER (Q1 Q2 : Finset ℝ³) (v w p q : ℝ³) (h : ℝ³ → ℝ) : Prop :=
   TieHE Q1 Q2 v w p q h ∨ h p = h q
 
@@ -1060,7 +1060,7 @@ set_option maxHeartbeats 4000000 in
 /-- **Lemma T over an edge, in frame coordinates.**  The points of `V` are
 `oblPt O r1 r2 (a p) (b p) (p 2)`; `Q1` lies on the ray `b = 0`, `Q2` on `a = 0`,
 they share the vertical edge `v w`, every other point at `a, b > 0`. -/
-private theorem isRupert_edge_coords_tieR (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q1 Q2 : Finset ℝ³)
+private theorem isLocallyRupert_edge_coords_tieR (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q1 Q2 : Finset ℝ³)
     (v w : ℝ³) (hvw : v 2 < w 2) (a b : ℝ³ → ℝ)
     (hy : ∀ p ∈ V, p = oblPt O r1 r2 (a p) (b p) (p 2))
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hint : Q1 ∩ Q2 = {v, w})
@@ -1074,7 +1074,7 @@ private theorem isRupert_edge_coords_tieR (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1
       TieHER Q1 Q2 v w p q (fun x => x 2))
     (hin : ∃ xa ∈ Q1, ∃ xb ∈ Q2, xa ∉ Q2 ∧ xb ∉ Q1 ∧
       ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → a y / a xa + b y / b xb < 1)
-    (hsol : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) : IsRupert V := by
+    (hsol : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) : IsLocallyRupert V := by
   classical
   have mem12 : ∀ p, p ∈ Q1 → p ∈ Q2 → p = v ∨ p = w := by
     intro p h1 h2
@@ -1232,7 +1232,7 @@ private theorem isRupert_edge_coords_tieR (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1
   have up : (1 : ℝ) * v 2 < 1 * w 2 := by linarith only [hvw]
   have lo : (-1 : ℝ) * w 2 < -1 * v 2 := by linarith only [hvw]
   obtain ⟨xa, hxa, xb, hxb, hxa2, hxb1, hin'⟩ := hin
-  refine isRupert_edge_frame_tieR O r1 r2 hρ (fun x z => (x, z) ∈ S1) (fun x z => (x, z) ∈ S2)
+  refine isLocallyRupert_edge_frame_tieR O r1 r2 hρ (fun x z => (x, z) ∈ S1) (fun x z => (x, z) ∈ S2)
     (zx := v 2) (zx' := w 2) hvw
     (chains1 1 w v (Or.inl rfl) (Or.inr ⟨rfl, rfl⟩) up)
     (chains1 (-1) v w (Or.inr rfl) (Or.inl ⟨rfl, rfl⟩) lo)
@@ -1350,7 +1350,7 @@ private theorem isRupert_edge_coords_tieR (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1
 
 set_option maxHeartbeats 4000000 in
 /-- **Lemma T over an edge, the edge vertical**, with `v` below `w`. -/
-private theorem isRupert_facets_edge_vertical_lt_tieR (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) (hvw : v 2 < w 2)
+private theorem isLocallyRupert_facets_edge_vertical_lt_tieR (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) (hvw : v 2 < w 2)
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hint : Q1 ∩ Q2 = {v, w}) (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ)
     (z1 : ∀ p ∈ Q1, f1 p = 0) (n1 : ∀ p ∈ V, p ∉ Q1 → f1 p < 0)
     (z2 : ∀ p ∈ Q2, f2 p = 0) (n2 : ∀ p ∈ V, p ∉ Q2 → f2 p < 0)
@@ -1363,7 +1363,7 @@ private theorem isRupert_facets_edge_vertical_lt_tieR (V Q1 Q2 : Finset ℝ³) (
       TieHER Q1 Q2 v w p q (fun x => x 2))
     (hin : ∃ xa ∈ Q1, ∃ xb ∈ Q2, xa ∉ Q2 ∧ xb ∉ Q1 ∧
       ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → f2 y / f2 xa + f1 y / f1 xb < 1)
-    (hsol : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) : IsRupert V := by
+    (hsol : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) : IsLocallyRupert V := by
   classical
   have hvi : v ∈ Q1 ∩ Q2 := by rw [hint]; simp
   have hv1 := (Finset.mem_inter.mp hvi).1; have hv2 := (Finset.mem_inter.mp hvi).2
@@ -1458,7 +1458,7 @@ private theorem isRupert_facets_edge_vertical_lt_tieR (V Q1 Q2 : Finset ℝ³) (
       rw [this]; linarith only [hneg]
     have swap : ∀ p q z, oblPt O r2 r1 q p z = oblPt O r1 r2 p q z := by
       intro p q z; ext j; fin_cases j <;> simp [oblPt] <;> ring
-    refine isRupert_edge_coords_tieR O r2 r1 hpos' V Q2 Q1 v w hvw b a
+    refine isLocallyRupert_edge_coords_tieR O r2 r1 hpos' V Q2 Q1 v w hvw b a
       (fun p _ => by rw [swap]; exact hy p) h2V h1V (by rw [Finset.inter_comm]; exact hint)
       ha2 ha2' hb1 hb1' ⟨p2, hp2, hp21⟩ ⟨p1, hp1, hp12⟩ hcol ?_
       (fun p hp q hq hpq h1 h2 => (hfar' q hq p hp (Ne.symm hpq) h2 h1).swap) ?_ hsol
@@ -1467,11 +1467,11 @@ private theorem isRupert_facets_edge_vertical_lt_tieR (V Q1 Q2 : Finset ℝ³) (
     · obtain ⟨xa, hxa, xb, hxb, hxa2, hxb1, h⟩ := hin'
       exact ⟨xb, hxb, xa, hxa, hxb1, hxa2, fun y hy hy2 hy1 => by
         rw [add_comm]; exact h y hy hy1 hy2⟩
-  · exact isRupert_edge_coords_tieR O r1 r2 hpos V Q1 Q2 v w hvw a b (fun p _ => hy p) h1V h2V hint
+  · exact isLocallyRupert_edge_coords_tieR O r1 r2 hpos V Q1 Q2 v w hvw a b (fun p _ => hy p) h1V h2V hint
       hb1 hb1' ha2 ha2' ⟨p1, hp1, hp12⟩ ⟨p2, hp2, hp21⟩ hcol hmid hfar' hin' hsol
 
 /-- **Lemma T over an edge, the edge vertical.** -/
-private theorem isRupert_facets_edge_vertical_tieR (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) 
+private theorem isLocallyRupert_facets_edge_vertical_tieR (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) 
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hint : Q1 ∩ Q2 = {v, w}) (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ)
     (z1 : ∀ p ∈ Q1, f1 p = 0) (n1 : ∀ p ∈ V, p ∉ Q1 → f1 p < 0)
     (z2 : ∀ p ∈ Q2, f2 p = 0) (n2 : ∀ p ∈ V, p ∉ Q2 → f2 p < 0)
@@ -1485,13 +1485,13 @@ private theorem isRupert_facets_edge_vertical_tieR (V Q1 Q2 : Finset ℝ³) (v w
       TieHER Q1 Q2 v w p q (fun x => x 2))
     (hin : ∃ xa ∈ Q1, ∃ xb ∈ Q2, xa ∉ Q2 ∧ xb ∉ Q1 ∧
       ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → f2 y / f2 xa + f1 y / f1 xb < 1)
-    (hsol : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) : IsRupert V := by
+    (hsol : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) : IsLocallyRupert V := by
   have hvi : v ∈ Q1 ∩ Q2 := by rw [hint]; simp
   have hwi : w ∈ Q1 ∩ Q2 := by rw [hint]; simp
   have hvV : v ∈ V := h1V (Finset.mem_inter.mp hvi).1
   have hwV : w ∈ V := h1V (Finset.mem_inter.mp hwi).1
   rcases lt_or_gt_of_ne hvw2 with hlt | hgt
-  · exact isRupert_facets_edge_vertical_lt_tieR V Q1 Q2 v w hlt h1V h2V hint f1 f2 z1 n1 z2 n2 e1 e2
+  · exact isLocallyRupert_facets_edge_vertical_lt_tieR V Q1 Q2 v w hlt h1V h2V hint f1 f2 z1 n1 z2 n2 e1 e2
       hne1 hne2 hcol hpar hfarZ hin hsol
   · -- the line through `w` is the same vertical line
     have hw : ∀ (f : ℝ³ →ᵃ[ℝ] ℝ), f v = 0 → f (v + ez) = 0 → f w = 0 → f (w + ez) = 0 := by
@@ -1503,7 +1503,7 @@ private theorem isRupert_facets_edge_vertical_tieR (V Q1 Q2 : Finset ℝ³) (v w
       rw [k2, hw0]; rw [k1, h0] at h1; linarith only [h1]
     have hv1 := (Finset.mem_inter.mp hvi).1; have hv2 := (Finset.mem_inter.mp hvi).2
     have hw1 := (Finset.mem_inter.mp hwi).1; have hw2 := (Finset.mem_inter.mp hwi).2
-    refine isRupert_facets_edge_vertical_lt_tieR V Q1 Q2 w v hgt h1V h2V
+    refine isLocallyRupert_facets_edge_vertical_lt_tieR V Q1 Q2 w v hgt h1V h2V
       (by rw [Finset.pair_comm]; exact hint) f1 f2 z1 n1 z2 n2
       (hw f1 (z1 v hv1) e1 (z1 w hw1)) (hw f2 (z2 v hv2) e2 (z2 w hw2)) hne1 hne2 hcol
       (fun p hp q hq hpq h e0 e1' => hpar p hp q hq hpq (by rw [Finset.pair_comm v w]; exact h) e0 e1')
@@ -1515,7 +1515,7 @@ sharing the edge `v w`, viewed along it: no three points collinear, no other
 segment parallel to it, distinct far depths along it, and every point off both
 facets inside the shadow triangle of the edge and some `xa ∈ Q1 \ Q2`,
 `xb ∈ Q2 \ Q1`. -/
-private theorem isRupert_facets_edge_tieR (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) (hvw : v ≠ w)
+private theorem isLocallyRupert_facets_edge_tieR (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) (hvw : v ≠ w)
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hint : Q1 ∩ Q2 = {v, w}) (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ)
     (z1 : ∀ p ∈ Q1, f1 p = 0) (n1 : ∀ p ∈ V, p ∉ Q1 → f1 p < 0)
     (z2 : ∀ p ∈ Q2, f2 p = 0) (n2 : ∀ p ∈ V, p ∉ Q2 → f2 p < 0)
@@ -1527,11 +1527,11 @@ private theorem isRupert_facets_edge_tieR (V Q1 Q2 : Finset ℝ³) (v w : ℝ³)
       TieHER Q1 Q2 v w p q (fun x => ⟪x, w - v⟫))
     (hin : ∃ xa ∈ Q1, ∃ xb ∈ Q2, xa ∉ Q2 ∧ xb ∉ Q1 ∧
       ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → f2 y / f2 xa + f1 y / f1 xb < 1)
-    (hsol : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) : IsRupert V := by
+    (hsol : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) : IsLocallyRupert V := by
   classical
   have he : w - v ≠ 0 := sub_ne_zero.mpr hvw.symm
   obtain ⟨R, hR, r, hr, hRe⟩ := exists_rotation_to_ez_pos (w - v) he
-  apply isRupert_of_isRupert_image_rotation R hR
+  apply isLocallyRupert_of_isLocallyRupert_image_rotation R hR
   set g := R.toEuclideanLin with hg
   set I := so3Isometry hR with hI
   have hgI : ∀ p, g p = I p := fun p => rfl
@@ -1563,7 +1563,7 @@ private theorem isRupert_facets_edge_tieR (V Q1 Q2 : Finset ℝ³) (v w : ℝ³)
     ⟨fun h => by obtain ⟨q, hq, e⟩ := Finset.mem_image.mp h; rwa [← hginj e], Finset.mem_image_of_mem g⟩
   have allg : ∀ (S : Finset ℝ³) (P : ℝ³ → Prop), (∀ p ∈ S, P (g p)) → ∀ q ∈ S.image g, P q := by
     intro S P h q hq; obtain ⟨p, hp, rfl⟩ := Finset.mem_image.mp hq; exact h p hp
-  refine isRupert_facets_edge_vertical_tieR (V.image g) (Q1.image g) (Q2.image g) (g v) (g w)
+  refine isLocallyRupert_facets_edge_vertical_tieR (V.image g) (Q1.image g) (Q2.image g) (g v) (g w)
     (Finset.image_subset_image h1V) (Finset.image_subset_image h2V)
     (by rw [← Finset.image_inter _ _ hginj, hint, Finset.image_insert, Finset.image_singleton]) F1 F2
     (allg Q1 _ (fun p hp => by rw [tF1]; exact z1 p hp))
@@ -1620,8 +1620,8 @@ set_option maxHeartbeats 4000000 in
 facets `Q1`, `Q2` of `V` (no three points collinear) sharing exactly the edge
 `v w`, general position along it (`EdgeFar`), and every point off both
 facets inside the shadow triangle of the edge and some `xa ∈ Q1 \ Q2`,
-`xb ∈ Q2 \ Q1` (stated with any facet functionals `f1`, `f2`): Rupert. -/
-theorem isRupert_of_facets_edge_tieR (V : Finset ℝ³) (hgen : NoThreeCollinear V)
+`xb ∈ Q2 \ Q1` (stated with any facet functionals `f1`, `f2`): locally Rupert. -/
+theorem isLocallyRupert_of_facets_edge_tieR (V : Finset ℝ³) (hgen : NoThreeCollinear V)
     (Q1 Q2 : Finset ℝ³) (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (h1f : IsFacet V Q1) (h2f : IsFacet V Q2)
     (v w : ℝ³) (hvw : v ≠ w) (hint : Q1 ∩ Q2 = {v, w})
     (hne1 : ∃ p ∈ Q1, p ∉ Q2) (hne2 : ∃ p ∈ Q2, p ∉ Q1)
@@ -1630,7 +1630,7 @@ theorem isRupert_of_facets_edge_tieR (V : Finset ℝ³) (hgen : NoThreeCollinear
       (∀ p ∈ Q1, f1 p = 0) → (∀ p ∈ V, p ∉ Q1 → f1 p < 0) →
       (∀ p ∈ Q2, f2 p = 0) → (∀ p ∈ V, p ∉ Q2 → f2 p < 0) →
       ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → f2 y / f2 xa + f1 y / f1 xb < 1)
-    (hsol : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) : IsRupert V := by
+    (hsol : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) : IsLocallyRupert V := by
   classical
   have hvi : v ∈ Q1 ∩ Q2 := by rw [hint]; simp
   have hwi : w ∈ Q1 ∩ Q2 := by rw [hint]; simp
@@ -1640,7 +1640,7 @@ theorem isRupert_of_facets_edge_tieR (V : Finset ℝ³) (hgen : NoThreeCollinear
   obtain ⟨f2, z2, n2⟩ := h2f
   obtain ⟨xa, hxa, xb, hxb, hxa2, hxb1, hin'⟩ := hin
   obtain ⟨hpar, hfar⟩ := hfarZ f1 f2 z1 n1 z2 n2
-  exact isRupert_facets_edge_tieR V Q1 Q2 v w hvw h1V h2V hint f1 f2 z1 n1 z2 n2 hne1 hne2 hgen
+  exact isLocallyRupert_facets_edge_tieR V Q1 Q2 v w hvw h1V h2V hint f1 f2 z1 n1 z2 n2 hne1 hne2 hgen
     hpar hfar ⟨xa, hxa, xb, hxb, hxa2, hxb1, hin' f1 f2 z1 n1 z2 n2⟩ hsol
 
 /-- **Lemma T at the tie over an edge with a triangle face, middle and hidden parallels
@@ -1655,12 +1655,12 @@ private theorem edgeTieR_of_tri {V Q1 Q2 : Finset ℝ³} {v w : ℝ³} (h1V : Q1
       Or.inl (edgeTieHE_of_tri h1V h2V hv1 hw1 hv2 hw2 hvw h12 h21 hcard f1 f2 z1 n1 z2 n2
         p hp q hq hpq h1 h2)⟩
 
-/-- **Lemma T over an edge with a triangle face, facet form**: as `isRupert_of_facets_edge_tieR`,
+/-- **Lemma T over an edge with a triangle face, facet form**: as `isLocallyRupert_of_facets_edge_tieR`,
 with `EdgeTieR` replaced by `EdgePar` (no far-depth condition) when `Q1` or `Q2` is a triangle.
 Segments parallel to the edge are allowed between two middles of one face or two hidden
 vertices (`MidPair`).  The stronger hypothesis, with
 no other parallel segment at all, is `isRupert_of_facets_edge_triN`. -/
-theorem isRupert_of_facets_edge_tri (V : Finset ℝ³) (hgen : NoThreeCollinear V)
+theorem isLocallyRupert_of_facets_edge_tri (V : Finset ℝ³) (hgen : NoThreeCollinear V)
     (Q1 Q2 : Finset ℝ³) (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (h1f : IsFacet V Q1) (h2f : IsFacet V Q2)
     (v w : ℝ³) (hvw : v ≠ w) (hint : Q1 ∩ Q2 = {v, w})
     (hne1 : ∃ p ∈ Q1, p ∉ Q2) (hne2 : ∃ p ∈ Q2, p ∉ Q1)
@@ -1669,10 +1669,10 @@ theorem isRupert_of_facets_edge_tri (V : Finset ℝ³) (hgen : NoThreeCollinear 
       (∀ p ∈ Q1, f1 p = 0) → (∀ p ∈ V, p ∉ Q1 → f1 p < 0) →
       (∀ p ∈ Q2, f2 p = 0) → (∀ p ∈ V, p ∉ Q2 → f2 p < 0) →
       ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → f2 y / f2 xa + f1 y / f1 xb < 1)
-    (hsol : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) : IsRupert V := by
+    (hsol : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) : IsLocallyRupert V := by
   have hvi : v ∈ Q1 ∩ Q2 := by rw [hint]; simp
   have hwi : w ∈ Q1 ∩ Q2 := by rw [hint]; simp
-  exact isRupert_of_facets_edge_tieR V hgen Q1 Q2 h1V h2V h1f h2f v w hvw hint hne1 hne2
+  exact isLocallyRupert_of_facets_edge_tieR V hgen Q1 Q2 h1V h2V h1f h2f v w hvw hint hne1 hne2
     (edgeTieR_of_tri h1V h2V (Finset.mem_inter.mp hvi).1 (Finset.mem_inter.mp hwi).1
       (Finset.mem_inter.mp hvi).2 (Finset.mem_inter.mp hwi).2 hvw hne1 hne2 hcard hpar) hin hsol
 

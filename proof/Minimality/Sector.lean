@@ -12,7 +12,7 @@ At a view `u₀` where a labelled rim `X` of `K` is only weakly convex (points o
 sides: middles of the two faces seen edge-on, the other axle end), one tilts the
 view to `u₀ + εd` for `d` in an open cone in which every such point is hidden.  The silhouette
 of `K` itself is then `X`, with depths `z + ε⟨d, ·⟩`, and the open-unimodality criterion (one generic view
-with a unimodal silhouette, `isRupert_of_open_unimodal` through `isRupert_of_tilted_unimodal'`) makes
+with a unimodal silhouette, `isRupert_of_open_unimodal` through `isLocallyRupert_of_tilted_unimodal'`) makes
 `K` Rupert, whatever the horizontal double normals and the ties of `X` at `u₀`: robust
 unimodality at `u₀` is an open condition on the order of the tilted depths.
 

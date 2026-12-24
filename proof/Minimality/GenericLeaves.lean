@@ -59,7 +59,7 @@ theorem splitAny_isRupert {m n : ℕ} {S : Fin m → Finset (Fin n)} {x : Fin n 
     (h : SplitAny F) : IsRupert (univ.image x) := by
   rcases h with ⟨k, hne, c, pat, u, v, a, cc, σ, hk, hc, hcyc, hfac, hca, hca1, hrows⟩
   have := hne
-  exact split_tope_rupert F hx (noBetween_of_fac F hsep) v hc hk hcyc hfac a cc σ hca hca1 hrows
+  exact (split_tope_rupert F hx (noBetween_of_fac F hsep) v hc hk hcyc hfac a cc σ hca hca1 hrows).isRupert
 
 /-- **Generic Edge-Plane view** (`k ≥ 3`) of a point family `x : Fin n → ℝ³` (any solid `univ.image x`; no
 facet data is needed, the rim `lab` is a strict rim of the view `w` with every other point hidden in a projected
@@ -80,7 +80,7 @@ def EdgePlaneAny {n : ℕ} (x : Fin n → ℝ³) : Prop :=
           Split.det3 (x (lab (i + 1)) - x (lab i)) (x (lab (a + 1)) - x (lab a)) w +
         s * Split.edgePlaneSpin (fun i => x (lab i)) w a i j
 
-/-- Every generic Edge-Plane view yields `IsRupert` (`FreeAt.isRupert`; `w ≠ 0` follows from the edge condition
+/-- Every generic Edge-Plane view yields `IsRupert` (`FreeAt.isLocallyRupert`; `w ≠ 0` follows from the edge condition
 `hD`).  No injectivity of `x`, no facets. -/
 theorem edgePlaneAny_isRupert {n : ℕ} {x : Fin n → ℝ³} (h : EdgePlaneAny x) :
     IsRupert (univ.image x) := by
@@ -88,6 +88,6 @@ theorem edgePlaneAny_isRupert {n : ℕ} {x : Fin n → ℝ³} (h : EdgePlaneAny 
   have hw : w ≠ 0 := by
     rintro rfl
     simp at hD
-  exact FreeAt.isRupert hw (freeAt_of_edgePlane hk x w lab hinj hrim hhid a s α μ hD hrows)
+  exact (FreeAt.isLocallyRupert hw (freeAt_of_edgePlane hk x w lab hinj hrim hhid a s α μ hD hrows)).isRupert
 
 end Minimality.Gen

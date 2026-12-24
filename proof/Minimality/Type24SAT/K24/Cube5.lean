@@ -128,7 +128,7 @@ theorem csl5_level (F : S0xFac 9 s0x_S24 x) (hx : Function.Injective x)
       linear_combination this - c1 * e1
     have := neg_of_mul_neg_left e3 (mul_pos gg nf).le
     linarith
-  refine Minimality.Split.LevelCorner.level_corner_euclid2 x 5 2 3 6 4 (x 2 - x 5) (x 3 - x 5) (x 0 - x 5)
+  refine IsLocallyRupert.isRupert <| Minimality.Split.LevelCorner.level_corner_euclid2 x 5 2 3 6 4 (x 2 - x 5) (x 3 - x 5) (x 0 - x 5)
     rfl rfl (ne 2 5 (by decide)) (ne 3 5 (by decide)) (ne 0 5 (by decide)) h23 h02 h03 ?_
     (fun i => ⟨e0 i, f0 i⟩) (lev 6 h6) (fp 6 (by decide)) ?_ h4e ?_ ?_
   · intro i h5 h2 h3

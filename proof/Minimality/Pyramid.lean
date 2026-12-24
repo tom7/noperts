@@ -311,13 +311,13 @@ theorem hasInwardMotion_of_waist (P Q : Finset ℝ³) (hP : ∀ p ∈ P, p 2 = 0
   exact hasInwardMotion_of_firstOrderInward_image V R hR ω τ hfo
 
 /-- `hasInwardMotion_of_waist`, as a passage. -/
-theorem isRupert_of_waist (P Q : Finset ℝ³) (hP : ∀ p ∈ P, p 2 = 0)
+theorem isLocallyRupert_of_waist (P Q : Finset ℝ³) (hP : ∀ p ∈ P, p 2 = 0)
     (hint : (interior (convexHull ℝ ((P.image proj_xy : Finset ℝ²) : Set ℝ²))).Nonempty)
     (u₀ : ℝ³) (hu₀ : u₀ 2 ≠ 0)
     (hQ : ∀ q ∈ Q, proj_xy (q - (q 2 / u₀ 2) • u₀) ∈
       interior (convexHull ℝ ((P.image proj_xy : Finset ℝ²) : Set ℝ²))) :
-    IsRupert (P ∪ Q) :=
-  (hasInwardMotion_of_waist P Q hP hint u₀ hu₀ hQ).isRupert
+    IsLocallyRupert (P ∪ Q) :=
+  (hasInwardMotion_of_waist P Q hP hint u₀ hu₀ hQ).isLocallyRupert
 
 end Minimality
 

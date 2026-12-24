@@ -141,9 +141,9 @@ def rowWc (U : List LitW) (fam : Nat) (p : List Nat) (cl : List LitW) : Bool :=
   (fam == 39 && chk39 (p.getD 1 0) (p.getD 2 0) (p.getD 3 0) (tfailVarOf cl (p.getD 1 0) (p.getD 2 0) (p.getD 3 0)) cl)
   )))))))))))))))
 
-/-- **A checked row holds** under `rhoW` of every non-Rupert shape of the type, given the class literals `U`. -/
+/-- **A checked row holds** under `rhoW` of every shape of the type that is not locally Rupert, given the class literals `U`. -/
 theorem rowWc_holds (U : List LitW) (F : S0xFac Shape.nF fS x) (hx : Function.Injective x)
-    (hNR : ¬ IsRupert (univ.image x)) (hG : GeoOK (geoF F)) (hU : ∀ l ∈ U, evalW (rhoW (geoF F)) l = true)
+    (hNR : ¬ IsLocallyRupert (univ.image x)) (hG : GeoOK (geoF F)) (hU : ∀ l ∈ U, evalW (rhoW (geoF F)) l = true)
     {fam : Nat} {p : List Nat} {cl : List LitW} (h : rowWc U fam p cl = true) : HoldsW (rhoW (geoF F)) cl := by
   unfold rowWc at h
   simp only [Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq] at h

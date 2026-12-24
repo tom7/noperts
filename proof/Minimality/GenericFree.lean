@@ -23,7 +23,7 @@ def FreeAny {n : ℕ} (x : Fin n → ℝ³) : Prop :=
 theorem freeAny_isRupert {n : ℕ} {x : Fin n → ℝ³} (h : FreeAny x) :
     IsRupert (univ.image x) := by
   obtain ⟨w, hw, hf⟩ := h
-  exact FreeAt.isRupert hw hf
+  exact (FreeAt.isLocallyRupert hw hf).isRupert
 
 /-- Every generic Edge-Plane view is a free view. -/
 theorem freeAny_of_edgePlaneAny {n : ℕ} {x : Fin n → ℝ³} (h : EdgePlaneAny x) : FreeAny x := by

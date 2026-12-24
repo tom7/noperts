@@ -12,7 +12,7 @@ public import Minimality.SevenTypes
 Type 10 has the faces `012`, `013`, `023`, `1245`, `1346`, `2356`, `456`: an apex `0` over the
 triangle `123` of a prism `123`-`456`.  The face set is invariant under the simultaneous cyclic
 relabelling `ρ` (`1 → 2 → 3 → 1`, `4 → 5 → 6 → 4`, `0` fixed).  The edge `14` of the
-quadrilaterals `1245`, `1346` is the only place where `not_type10_of_isNopert_sv` leaves a
+quadrilaterals `1245`, `1346` is the only place where `not_type10_of_isLocalNopert_sv` leaves a
 special position (the edge rectangle `EdgeRect`); applying the same result to `x ∘ ρ`, `x ∘ ρ²`
 gives the edge rectangles at `25` and `36` as well.  Together they force a **right prism**
 (`RightPrism10`): the lateral edges `14`, `25`, `36` are translates of one vector `e`, and the
@@ -36,7 +36,7 @@ def RightPrism10 (x : Fin 7 → ℝ³) : Prop :=
     ⟪x 2 - x 1, x 4 - x 1⟫ = 0 ∧ ⟪x 3 - x 1, x 4 - x 1⟫ = 0
 
 /-- Type 10 is closed except for the edge rectangle at `14`. -/
-private theorem type10_edgeRect (x : Fin 7 → ℝ³) (hN : IsNopert (Finset.univ.image x))
+private theorem type10_edgeRect (x : Fin 7 → ℝ³) (hN : IsLocalNopert (Finset.univ.image x))
     (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 9)) :
     EdgeRect (Finset.univ.image x) (({1, 2, 4, 5} : Finset (Fin 7)).image x)
       (({1, 3, 4, 6} : Finset (Fin 7)).image x) (x 1) (x 4) := by
@@ -51,15 +51,15 @@ private theorem type10_edgeRect (x : Fin 7 → ℝ³) (hN : IsNopert (Finset.uni
     (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
   rcases edgeTieR_or_farP_rect_idx hx hgen {1, 2, 4, 5} {1, 3, 4, 6} 1 4
     (by decide) (by decide) (by decide) (by decide) with hE | hE | hE
-  · exact not_type10_of_isNopert_sv x hN hx fA fB fC fD hfA hfB hfC hfD (fun _ => Or.inl hE)
+  · exact not_type10_of_isLocalNopert_sv x hN hx fA fB fC fD hfA hfB hfC hfD (fun _ => Or.inl hE)
       (fun _ => hT)
-  · exact not_type10_of_isNopert_sv x hN hx fA fB fC fD hfA hfB hfC hfD (fun _ => Or.inr hE)
+  · exact not_type10_of_isLocalNopert_sv x hN hx fA fB fC fD hfA hfB hfC hfD (fun _ => Or.inr hE)
       (fun _ => hT)
   · exact hE' hE
 
 /-- The consequences of the edge rectangle at `14`: the far edges `25`, `36` are equal vectors,
 and `2`, `3` are at the same depth along the edge `14`. -/
-private theorem type10_rect_facts (x : Fin 7 → ℝ³) (hN : IsNopert (Finset.univ.image x))
+private theorem type10_rect_facts (x : Fin 7 → ℝ³) (hN : IsLocalNopert (Finset.univ.image x))
     (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 9)) :
     x 5 - x 2 = x 6 - x 3 ∧ ⟪x 2, x 4 - x 1⟫ = ⟪x 3, x 4 - x 1⟫ := by
   classical
@@ -102,22 +102,22 @@ private theorem realizes_comp_ρ10 {x : Fin 7 → ℝ³} (hR : RealizesFaces x (
     · exact fun h => Finset.mem_image_of_mem _ h
   exact ⟨fun h => (hφ (ρ10 i)).1 (hiff.2 h), fun h => (hφ (ρ10 i)).2 (fun h' => h (hiff.1 h'))⟩
 
-private theorem isNopert_comp_ρ10 {x : Fin 7 → ℝ³} (hN : IsNopert (Finset.univ.image x)) :
-    IsNopert (Finset.univ.image (x ∘ ρ10)) := by
+private theorem isLocalNopert_comp_ρ10 {x : Fin 7 → ℝ³} (hN : IsLocalNopert (Finset.univ.image x)) :
+    IsLocalNopert (Finset.univ.image (x ∘ ρ10)) := by
   rw [← Finset.image_image, ρ10_surj]
   exact hN
 
 /-- **Type 10 is a right prism**: the three edge rectangles (at `14`, and via the cyclic
 relabelling at `25`, `36`) force `x4 - x1 = x5 - x2 = x6 - x3` and the triangle `123`
 orthogonal to this vector. -/
-theorem type10_rightPrism (x : Fin 7 → ℝ³) (hN : IsNopert (Finset.univ.image x))
+theorem type10_rightPrism (x : Fin 7 → ℝ³) (hN : IsLocalNopert (Finset.univ.image x))
     (hx : Function.Injective x) (hR : RealizesFaces x (sevenTypeFaces 9)) :
     RightPrism10 x := by
   have h0 := type10_rect_facts x hN hx hR
-  have hN1 := isNopert_comp_ρ10 hN
+  have hN1 := isLocalNopert_comp_ρ10 hN
   have hx1 : Function.Injective (x ∘ ρ10) := hx.comp ρ10_inj
   have h1 := type10_rect_facts (x ∘ ρ10) hN1 hx1 (realizes_comp_ρ10 hR)
-  have hN2 := isNopert_comp_ρ10 hN1
+  have hN2 := isLocalNopert_comp_ρ10 hN1
   have hx2 : Function.Injective (x ∘ ρ10 ∘ ρ10) := hx1.comp ρ10_inj
   have h2 := type10_rect_facts (x ∘ ρ10 ∘ ρ10) hN2 hx2 (realizes_comp_ρ10 (realizes_comp_ρ10 hR))
   obtain ⟨a0, b0⟩ := h0

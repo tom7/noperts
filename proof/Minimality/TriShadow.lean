@@ -136,7 +136,7 @@ theorem oblPt_inj {O r1 r2 : ℝ²} (hρ : 0 < cross2 r1 r2) {a b z a' b' z' : �
 /-- The tilted unimodality criterion with an open condition on the depths that
 forces a single strict local maximum of `s z`; the depths along the cycle need
 not be distinct. -/
-theorem isRupert_of_tilted_localMax (V : Finset ℝ³) (u₀ v : ℝ³) (hu₀ : u₀ ≠ 0) {k : ℕ}
+theorem isLocallyRupert_of_tilted_localMax (V : Finset ℝ³) (u₀ v : ℝ³) (hu₀ : u₀ ≠ 0) {k : ℕ}
     [NeZero k] (hk : 3 ≤ k) (x : ZMod k → ℝ³) (hxV : ∀ i, x i ∈ V)
     (hcyc : ∀ i j, j ≠ i → j ≠ i + 1 → TiltSign (x (i + 1) - x i) (x j - x i) u₀ v)
     (hrest : ∀ y ∈ V, (∀ j, y ≠ x j) → ∀ i, TiltSign (x (i + 1) - x i) (y - x i) u₀ v)
@@ -145,8 +145,8 @@ theorem isRupert_of_tilted_localMax (V : Finset ℝ³) (u₀ v : ℝ³) (hu₀ :
     (hPs : ∀ z : ZMod k → ℝ, ∀ c : ℝ, 0 < c → P z → P (fun i => c * z i))
     (hP0 : P fun i => ⟪x i, u₀⟫)
     (hPu : ∀ z, P z → ∀ a b : ZMod k, s * z (a - 1) < s * z a → s * z (a + 1) < s * z a →
-      s * z (b - 1) < s * z b → s * z (b + 1) < s * z b → a = b) : IsRupert V := by
-  refine isRupert_of_tilted_unimodal' V u₀ v hu₀ hk x hxV hcyc hrest P hPo hPs ?_ ?_
+      s * z (b - 1) < s * z b → s * z (b + 1) < s * z b → a = b) : IsLocallyRupert V := by
+  refine isLocallyRupert_of_tilted_unimodal' V u₀ v hu₀ hk x hxV hcyc hrest P hPo hPs ?_ ?_
   · have hc : Continuous fun ε : ℝ => fun i => ⟪x i, u₀ + ε • v⟫ := by fun_prop
     have := hc.continuousAt (x := 0) |>.preimage_mem_nhds (hPo.mem_nhds (by simpa using hP0))
     exact nhdsWithin_le_nhds this
