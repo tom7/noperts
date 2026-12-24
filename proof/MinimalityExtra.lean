@@ -2706,6 +2706,59 @@ def ThreeFacesWithAllVerticesIsLocallyRupert : Prop :=
     (∀ v ∈ V, (∀ i, φ i v ≤ 0) ∧ ∃ i, φ i v = 0) → HasSide V φ 1 → HasSide V φ (-1) →
     (∃ o, ∀ i, φ i o = 0) → (∀ i, ¬ TwoFacesAreLevel V (φ i) (φ (i + 1))) → IsLocallyRupert V
 
+/-- The side from `c i k` to `c i (k + 1)` of the face `i` is also a side of the face `j`, in the opposite direction. The two faces do not
+have the next vertices in common. -/
+def OppositeSides {m : ℕ} (φ : Fin m → ℝ³ →ᵃ[ℝ] ℝ) {n : Fin m → ℕ} (c : ∀ i, ZMod (n i) → ℝ³)
+    (i : Fin m) (k : ZMod (n i)) (j : Fin m) (l : ZMod (n j)) : Prop :=
+  c j l = c i (k + 1) ∧ c j (l + 1) = c i k ∧ φ j (c i (k + 2)) ≠ 0 ∧ φ i (c j (l + 2)) ≠ 0
+
+/-- **The faces of a solid, all with the same sense of rotation.** The face `i` is in the plane `φ i = 0`, and `c i` lists its vertices in the
+order around the face. Each side of a face is a side of another face, in the opposite direction. One can go from each face to each other one
+over common sides. (This is what one can read off from a list of faces such as 1754, 716, 4523, 430, 3260, 1406, 5762.) -/
+structure FaceCycles (V : Finset ℝ³) {m : ℕ} (φ : Fin m → ℝ³ →ᵃ[ℝ] ℝ) {n : Fin m → ℕ}
+    (c : ∀ i, ZMod (n i) → ℝ³) : Prop where
+  nonpos : ∀ i, ∀ v ∈ V, φ i v ≤ 0
+  face : ∀ i k, c i k ∈ V ∧ φ i (c i k) = 0
+  side_ne : ∀ i k, c i k ≠ c i (k + 1)
+  side : ∀ i k, ∃ j l, OppositeSides φ c i k j l
+  connected : ∀ i j, Relation.ReflTransGen (fun i j => ∃ k l, OppositeSides φ c i k j l) i j
+
+/-- The cycle of the face `f` has a side that leads from the face `g` to the face `h`. -/
+def HasSideFromTo {m : ℕ} (φ : Fin m → ℝ³ →ᵃ[ℝ] ℝ) {n : Fin m → ℕ} (c : ∀ i, ZMod (n i) → ℝ³) (f g h : Fin m) : Prop :=
+  ∃ k, φ g (c f k) = 0 ∧ φ h (c f k) ≠ 0 ∧ φ h (c f (k + 1)) = 0 ∧ φ g (c f (k + 1)) ≠ 0
+
+/-- The planes of the three faces are parallel to a line, and three common vertices, one for each two of the faces, have the same height
+along this line. -/
+def ThreeFacesAreLevel (V : Finset ℝ³) (φ : ZMod 3 → ℝ³ →ᵃ[ℝ] ℝ) : Prop :=
+  ∃ d : ℝ³, d ≠ 0 ∧ (∀ i, (φ i).linear d = 0) ∧ ∃ (x : ZMod 3 → ℝ³) (h : ℝ),
+    ∀ i, x i ∈ V ∧ φ (i + 1) (x i) = 0 ∧ φ (i + 2) (x i) = 0 ∧ ⟪x i, d⟫ = h
+
+/-- **Three faces around a prism.** The planes of three faces of a solid are parallel to a line, and each two of the faces have a common
+vertex. Suppose that on each side of a plane through three such vertices, one of the three faces has no vertices (`HasSide`). Then the solid is
+locally Rupert, unless three common vertices are level. The other vertices of the solid need not be on the three faces.
+
+Why: Along the line, the shadow is the triangle between the three planes. The face without vertices on one side is one side of this triangle, and no vertex is
+below it. So this is the case of `TriangularEdgeShadowIsLocallyRupert`. -/
+def ThreeParallelFacesIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (φ : ZMod 3 → ℝ³ →ᵃ[ℝ] ℝ), ConvexIndependent ℝ ((↑) : V → ℝ³) →
+    (∀ v ∈ V, ∀ i, φ i v ≤ 0) → HasSide V φ 1 → HasSide V φ (-1) →
+    (∃ d : ℝ³, d ≠ 0 ∧ ∀ i, (φ i).linear d = 0) → ¬ ThreeFacesAreLevel V φ → IsLocallyRupert V
+
+/-- **Three faces that contain all vertices, by the list of faces.** The faces of a solid are given by their vertices, all in the same sense of
+rotation (`FaceCycles`; it does not matter which sense). Three of the faces, `a 0`, `a 1`, `a 2`, contain all vertices, and
+each two of them have a vertex in common that is not on the third. One of the three has a side that leads from the next face to the one after it,
+and one of the three has a side that leads the other way. Then the solid is locally Rupert, except if two of the
+three faces are level, or if their planes are parallel to a line and three common vertices are level.
+
+In the solid with the faces 1754, 716, 4523, 430, 3260, 1406, 5762 take `a` = 4523, 1406, 5762. The side 45 of `a 0` leads from
+`a 1` to `a 2`. The side 62 of `a 2` leads from `a 1` to `a 0`, which is the other way. -/
+def ThreeFacesWithSidesIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (m : ℕ) (φ : Fin m → ℝ³ →ᵃ[ℝ] ℝ) (n : Fin m → ℕ) (c : ∀ i, ZMod (n i) → ℝ³) (a : ZMod 3 → Fin m),
+    ConvexIndependent ℝ ((↑) : V → ℝ³) → FaceCycles V φ c → (∀ v ∈ V, ∃ i, φ (a i) v = 0) →
+    (∀ i, ∃ x ∈ V, φ (a i) x ≠ 0 ∧ φ (a (i + 1)) x = 0 ∧ φ (a (i + 2)) x = 0) →
+    (∃ i, HasSideFromTo φ c (a i) (a (i + 1)) (a (i + 2))) → (∃ i, HasSideFromTo φ c (a i) (a (i + 2)) (a (i + 1))) →
+    (∀ i, ¬ TwoFacesAreLevel V (φ (a i)) (φ (a (i + 1)))) → ¬ ThreeFacesAreLevel V (fun i => φ (a i)) → IsLocallyRupert V
+
 end EdgeShadow
 
 /-! ## The view perpendicular to a plane through vertices -/

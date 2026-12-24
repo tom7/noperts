@@ -46,6 +46,7 @@ public import MinimalityExtra.EdgeShadowLevel
 public import MinimalityExtra.EdgeShadowTwoEdges
 public import MinimalityExtra.EdgeShadowOneOver
 public import MinimalityExtra.EdgeShadowVertex
+public import MinimalityExtra.EdgeShadowSides
 public import MinimalityExtra.HalfTurnBipyramid
 public import MinimalityExtra.CombinatorialCube
 public import MinimalityExtra.SidePlanes
@@ -466,6 +467,16 @@ info: 'MinimalityExtra.threeFacesWithAllVerticesIsLocallyRupert' depends on axio
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.threeFacesWithAllVerticesIsLocallyRupert
+/--
+info: 'MinimalityExtra.threeParallelFacesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.threeParallelFacesIsLocallyRupert
+/--
+info: 'MinimalityExtra.threeFacesWithSidesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.threeFacesWithSidesIsLocallyRupert
 /--
 info: 'MinimalityExtra.combinatorialCubeIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/
