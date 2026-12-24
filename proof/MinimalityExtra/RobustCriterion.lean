@@ -21,6 +21,10 @@ all vertices of `v` that are extreme along `m` move strictly outward, this is fa
 
 For a centrally symmetric `v` the limit pose can also be the half-turn about the viewing direction.  Then
 the same argument applies to the differences `w k i - w k j`, whose limit is `v` doubled.
+
+If the limit pose has `Ri = Ro * h` with a rotation `h` and every `w k` is symmetric under `h`, the inner
+copies can be turned back by `h` without changing their shadows (`Pass.turn_back`), and the limit pose
+becomes `Ri = Ro`.  This gives Noperts that are robust under all small moves that keep the rotations.
 -/
 
 @[expose] public section
@@ -344,6 +348,43 @@ theorem Rigid.sub {v : ι → ℝ³} (h : Rigid v) {c : ℝ³} (hc : ∀ i, ∃ 
   rw [key, inner_add_right]
   exact add_pos (H i hi) (H j' hj)
 
+/-! ## Symmetric families -/
+
+theorem transpose_mem {M : M₃} (hM : M ∈ SO3) : Mᵀ ∈ SO3 := by
+  have h := transpose_mul_self_of_mem hM
+  rw [Matrix.mem_specialOrthogonalGroup_iff, Matrix.mem_orthogonalGroup_iff]
+  refine ⟨by simpa [Matrix.star_eq_conjTranspose] using h, ?_⟩
+  rw [Matrix.det_transpose]
+  exact (Matrix.mem_specialOrthogonalGroup_iff.mp hM).2
+
+theorem mul_transpose_self_of_mem {M : M₃} (hM : M ∈ SO3) : M * Mᵀ = 1 :=
+  mul_eq_one_comm.mp (transpose_mul_self_of_mem hM)
+
+theorem sh_add_right (M : M₃) (x y : ℝ³) : sh M (x + y) = sh M x + sh M y := by
+  ext i; fin_cases i <;> simp [sh_eq] <;> ring
+
+/-- If `x ↦ h x + b` maps the points of `w` to points of `w`, the inner copy may first be turned back
+by `h`. -/
+theorem Pass.turn_back [Finite ι] {w : ι → ℝ³} {Ri Ro h : M₃} {o : ℝ²} (hp : Pass w Ri o Ro)
+    (hh : h ∈ SO3) {b : ℝ³}
+    (hb : Set.MapsTo (fun x => h.toEuclideanLin x + b) (Set.range w) (Set.range w)) :
+    Pass w (Ri * hᵀ) (o - sh (Ri * hᵀ) b) Ro := by
+  have hinj : Function.Injective fun x : ℝ³ => h.toEuclideanLin x + b := by
+    intro x y hxy
+    have h1 := congrArg hᵀ.toEuclideanLin (add_right_cancel hxy)
+    rw [← MinimalityExtra.tel_mul, ← MinimalityExtra.tel_mul, transpose_mul_self_of_mem hh] at h1
+    simpa using h1
+  have hsurj := (((Set.finite_range w).injOn_iff_bijOn_of_mapsTo hb).mp hinj.injOn).surjOn
+  intro m hm i
+  obtain ⟨_, ⟨k, rfl⟩, hk⟩ := hsurj ⟨i, rfl⟩
+  obtain ⟨j, hj⟩ := hp m hm k
+  refine ⟨j, lt_of_eq_of_lt (congrArg (fun y => ⟪m, y⟫) ?_) hj⟩
+  have h2 : sh (Ri * hᵀ) (h.toEuclideanLin (w k)) = sh Ri (w k) := by
+    rw [sh, ← MinimalityExtra.tel_mul, Matrix.mul_assoc, transpose_mul_self_of_mem hh, Matrix.mul_one,
+      sh]
+  rw [← hk, sh_add_right, h2]
+  abel
+
 /-! ## Compactness -/
 
 theorem exists_separating [Finite ι] {f : ι → ℝ²} {y : ℝ²} (h : y ∉ convexHull ℝ (Set.range f)) :
@@ -375,36 +416,25 @@ theorem Pass.norm_offset_le [Nonempty ι] {w : ι → ℝ³} {Ri Ro : M₃} {o :
   push Not at hcon
   nlinarith [mul_lt_mul_of_pos_left hcon hpos]
 
-/-- The common form of the two criteria. -/
-theorem exists_radius [Fintype ι] {v : ι → ℝ³} (h : Rigid v)
+/-- The common form of the criteria: `H` is a set of rotations, and the families `w` are symmetric under
+each of them. -/
+theorem exists_radius [Fintype ι] [Nonempty ι] {v : ι → ℝ³} (h : Rigid v) {H : Set M₃}
     (hfit : ∀ Ri ∈ SO3, ∀ Ro ∈ SO3, ∀ o : ℝ²,
       (∀ i, o + sh Ri (v i) ∈ convexHull ℝ (Set.range fun j => sh Ro (v j))) →
-        Ri = Ro ∨ (∃ c : ℝ³, ∀ i, ∃ j, v j = (2 : ℝ) • c - v i) ∧ Ri = halfTurn * Ro) :
+        ∃ g ∈ H, Ri = Ro * g ∨
+          (∃ c : ℝ³, ∀ i, ∃ j, v j = (2 : ℝ) • c - v i) ∧ Ri = halfTurn * Ro * g) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ w : ι → ℝ³, (∀ i, ‖w i - v i‖ < ε) →
+      (∀ g ∈ H, ∃ b : ℝ³, Set.MapsTo (fun x => g.toEuclideanLin x + b) (Set.range w) (Set.range w)) →
       ∀ Ri ∈ SO3, ∀ Ro ∈ SO3, ∀ o, ¬ Pass w Ri o Ro := by
-  -- with no points at all, every pose fits
-  have hι : Nonempty ι := by
-    by_contra hι
-    rw [not_nonempty_iff] at hι
-    have hX : (!![1, 0, 0; 0, -1, 0; 0, 0, -1] : M₃) ∈ SO3 := by
-      rw [Matrix.mem_specialOrthogonalGroup_iff, Matrix.mem_orthogonalGroup_iff]
-      constructor
-      · ext i j
-        fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three]
-      · simp [Matrix.det_fin_three]
-    rcases hfit 1 (one_mem _) _ hX 0 (fun i => hι.elim i) with h1 | ⟨-, h1⟩
-    · have := congrFun (congrFun h1 1) 1
-      norm_num at this
-    · have := congrFun (congrFun h1 0) 0
-      norm_num [halfTurn, Matrix.mul_apply, Fin.sum_univ_three] at this
   by_contra hcon
   have key : ∀ k : ℕ, ∃ w : ι → ℝ³, (∀ i, ‖w i - v i‖ < 1 / ((k : ℝ) + 1)) ∧
+      (∀ g ∈ H, ∃ b : ℝ³, Set.MapsTo (fun x => g.toEuclideanLin x + b) (Set.range w) (Set.range w)) ∧
       ∃ Ri ∈ SO3, ∃ Ro ∈ SO3, ∃ o, Pass w Ri o Ro := by
     intro k
     by_contra hk
-    exact hcon ⟨1 / ((k : ℝ) + 1), by positivity, fun w hw Ri hRi Ro hRo o hp =>
-      hk ⟨w, hw, Ri, hRi, Ro, hRo, o, hp⟩⟩
-  choose w hw Ri hRi Ro hRo o hp using key
+    exact hcon ⟨1 / ((k : ℝ) + 1), by positivity, fun w hw hs Ri hRi Ro hRo o hp =>
+      hk ⟨w, hw, hs, Ri, hRi, Ro, hRo, o, hp⟩⟩
+  choose w hw hs Ri hRi Ro hRo o hp using key
   have lw : ∀ i, Tendsto (fun k => w k i) atTop (𝓝 (v i)) := fun i =>
     tendsto_iff_norm_sub_tendsto_zero.mpr
       (squeeze_zero (fun _ => norm_nonneg _) (fun k => (hw k i).le) tendsto_one_div_add_atTop_nhds_zero_nat)
@@ -443,13 +473,49 @@ theorem exists_radius [Fintype ι] {v : ι → ℝ³} (h : Rigid v)
     obtain ⟨k, hk⟩ := hev.exists
     obtain ⟨j, hj⟩ := hp (φ k) m hm0 i
     exact lt_asymm hj (hk j)
-  rcases hfit A hA R hR o₀ hfits with rfl | ⟨⟨c, hc⟩, rfl⟩
-  · refine h.no_limit lw' (fun k => hRi (φ k)) (fun k => hRo (φ k)) ?_ (fun k => hp (φ k))
-    simpa using lA.sub lR
+  -- turn the inner copies back by the rotation `g` of the limit pose
+  obtain ⟨g, hgH, hg⟩ := hfit A hA R hR o₀ hfits
+  have hgS : g ∈ SO3 := by
+    rcases hg with hg | ⟨-, hg⟩
+    · have : g = Rᵀ * A := by
+        rw [hg, ← Matrix.mul_assoc, transpose_mul_self_of_mem hR, Matrix.one_mul]
+      rw [this]; exact mul_mem (transpose_mem hR) hA
+    · have hTR := mul_mem halfTurn_mem hR
+      have : g = (halfTurn * R)ᵀ * A := by
+        rw [hg, ← Matrix.mul_assoc, transpose_mul_self_of_mem hTR, Matrix.one_mul]
+      rw [this]; exact mul_mem (transpose_mem hTR) hA
+  choose b hb using fun k => hs k g hgH
+  have hp' := fun k => (hp (φ k)).turn_back hgS (hb (φ k))
+  have hRi' : ∀ k, Ri (φ k) * gᵀ ∈ SO3 := fun k => mul_mem (hRi (φ k)) (transpose_mem hgS)
+  have lA' : Tendsto (fun k => Ri (φ k) * gᵀ) atTop (𝓝 (A * gᵀ)) := lA.mul tendsto_const_nhds
+  rcases hg with rfl | ⟨⟨c, hc⟩, rfl⟩
+  · refine h.no_limit lw' hRi' (fun k => hRo (φ k)) ?_ hp'
+    have := lA'.sub lR
+    rwa [Matrix.mul_assoc, mul_transpose_self_of_mem hgS, Matrix.mul_one, sub_self] at this
   · refine (h.sub hc).no_limit (fun p => (lw' p.1).sub (lw' p.2))
-      (fun k => mul_mem halfTurn_mem (hRi (φ k))) (fun k => hRo (φ k)) ?_ (fun k => (hp (φ k)).sub)
-    have := ((tendsto_const_nhds (x := halfTurn)).mul lA).sub lR
-    rwa [← Matrix.mul_assoc, halfTurn_mul_self, Matrix.one_mul, sub_self] at this
+      (fun k => mul_mem halfTurn_mem (hRi' k)) (fun k => hRo (φ k)) ?_ (fun k => (hp' k).sub)
+    have := ((tendsto_const_nhds (x := halfTurn)).mul lA').sub lR
+    rwa [Matrix.mul_assoc (halfTurn * R), mul_transpose_self_of_mem hgS, Matrix.mul_one,
+      ← Matrix.mul_assoc, halfTurn_mul_self, Matrix.one_mul, sub_self] at this
+
+/-- If every pose with a fit is one of the poses of the criteria with `H = {1}`, there is a point. -/
+theorem nonempty_of_fit {v : ι → ℝ³}
+    (hfit : ∀ Ri ∈ SO3, ∀ Ro ∈ SO3, ∀ o : ℝ²,
+      (∀ i, o + sh Ri (v i) ∈ convexHull ℝ (Set.range fun j => sh Ro (v j))) →
+        Ri = Ro ∨ Ri = halfTurn * Ro) : Nonempty ι := by
+  by_contra hι
+  rw [not_nonempty_iff] at hι
+  have hX : (!![1, 0, 0; 0, -1, 0; 0, 0, -1] : M₃) ∈ SO3 := by
+    rw [Matrix.mem_specialOrthogonalGroup_iff, Matrix.mem_orthogonalGroup_iff]
+    constructor
+    · ext i j
+      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three]
+    · simp [Matrix.det_fin_three]
+  rcases hfit 1 (one_mem _) _ hX 0 (fun i => hι.elim i) with h1 | h1
+  · have := congrFun (congrFun h1 1) 1
+    norm_num at this
+  · have := congrFun (congrFun h1 0) 0
+    norm_num [halfTurn, Matrix.mul_apply, Fin.sum_univ_three] at this
 
 /-- A Rupert family has a passage in the sense of `Pass`. -/
 theorem exists_pass_of_isRupert [Fintype ι] [DecidableEq ℝ³] {w : ι → ℝ³}
@@ -481,25 +547,262 @@ theorem exists_pass_of_isRupert [Fintype ι] [DecidableEq ℝ³] {w : ι → ℝ
   have : 0 < δ / 2 / ‖m‖ * ‖m‖ ^ 2 := by positivity
   linarith
 
+/-! ## Stretching along an axis -/
+
+/-- Stretch along `e`. -/
+noncomputable def stretch (e : ℝ³) (t : ℝ) (x : ℝ³) : ℝ³ := x + (t * ⟪e, x⟫) • e
+
+theorem stretch_sub (e : ℝ³) (t : ℝ) (x y : ℝ³) :
+    stretch e t x - stretch e t y = stretch e t (x - y) := by
+  simp only [stretch, inner_sub_right, mul_sub, sub_smul]; abel
+
+theorem norm_stretch_sq (e : ℝ³) (t : ℝ) (x : ℝ³) :
+    ‖stretch e t x‖ ^ 2 = ‖x‖ ^ 2 + (2 * t + t ^ 2 * ‖e‖ ^ 2) * ⟪e, x⟫ ^ 2 := by
+  rw [stretch, norm_add_sq_real, inner_smul_right, real_inner_comm, norm_smul, mul_pow, Real.norm_eq_abs,
+    sq_abs]
+  ring
+
+/-- A stretch along `e` commutes with a rotation about `e`. -/
+theorem stretch_rotation {e : ℝ³} {h : M₃} (hh : h ∈ SO3) (he : h.toEuclideanLin e = e) (t : ℝ)
+    (x b : ℝ³) :
+    h.toEuclideanLin (stretch e t x) + stretch e t b = stretch e t (h.toEuclideanLin x + b) := by
+  have h1 : ⟪e, h.toEuclideanLin x⟫ = ⟪e, x⟫ := by
+    conv_lhs => rw [← he]
+    rw [← inner_transpose, ← MinimalityExtra.tel_mul, transpose_mul_self_of_mem hh]; simp
+  simp only [stretch, map_add, map_smul, he, inner_add_right, h1, mul_add, add_smul]
+  abel
+
+theorem eq_zero_of_inner_const {v : ι → ℝ³} (hv : (interior (convexHull ℝ (Set.range v))).Nonempty)
+    {a : ℝ³} {c : ℝ} (h : ∀ i, ⟪a, v i⟫ = c) : a = 0 := by
+  by_contra ha
+  obtain ⟨z, hz⟩ := hv
+  have hle : ∀ p ∈ convexHull ℝ (Set.range v), ⟪a, p⟫ = c := by
+    intro p hp
+    refine convexHull_min (t := {p | ⟪a, p⟫ = c}) ?_ ?_ hp
+    · rintro _ ⟨i, rfl⟩; exact h i
+    · exact convex_hyperplane (innerₗ ℝ³ a).isLinear _
+  obtain ⟨δ, hδ, hball⟩ := Metric.isOpen_iff.mp isOpen_interior _ hz
+  have hpos := norm_pos_iff.mpr ha
+  have hmem : z + (δ / 2 / ‖a‖) • a ∈ Metric.ball z δ := by
+    rw [mem_ball_iff_norm, add_sub_cancel_left, norm_smul, Real.norm_of_nonneg (by positivity),
+      div_mul_cancel₀ _ hpos.ne']
+    linarith
+  have h1 := hle _ (interior_subset (hball hmem))
+  rw [inner_add_right, inner_smul_right, real_inner_self_eq_norm_sq, hle z (interior_subset hz)] at h1
+  have : 0 < δ / 2 / ‖a‖ * ‖a‖ ^ 2 := by positivity
+  linarith
+
+theorem exists_orthogonal {e : ℝ³} (he : e ≠ 0) : ∃ f : ℝ³, f ≠ 0 ∧ ⟪e, f⟫ = 0 := by
+  by_contra hcon
+  push Not at hcon
+  have a1 : (!₂[e 1, -e 0, 0] : ℝ³) = 0 := by
+    by_contra h; exact hcon _ h (by rw [inner3]; simp; ring)
+  have a2 : (!₂[e 2, 0, -e 0] : ℝ³) = 0 := by
+    by_contra h; exact hcon _ h (by rw [inner3]; simp; ring)
+  have b1 : e 1 = 0 := by simpa using congrArg (fun x : ℝ³ => x 0) a1
+  have b0 : e 0 = 0 := by simpa using congrArg (fun x : ℝ³ => x 1) a1
+  have b2 : e 2 = 0 := by simpa using congrArg (fun x : ℝ³ => x 0) a2
+  exact he (by ext i; fin_cases i <;> simp [b0, b1, b2])
+
+/-- Two differences of points of a solid make different angles with `e`. -/
+theorem exists_two_slopes {v : ι → ℝ³} (hv : (interior (convexHull ℝ (Set.range v))).Nonempty)
+    {e : ℝ³} (he : e ≠ 0) :
+    ∃ i j k l, ⟪e, v i - v j⟫ ^ 2 * ‖v k - v l‖ ^ 2 ≠ ⟪e, v k - v l⟫ ^ 2 * ‖v i - v j‖ ^ 2 := by
+  by_contra hcon
+  push Not at hcon
+  obtain ⟨k, l, hkl⟩ : ∃ k l, v k ≠ v l := by
+    by_contra h
+    push Not at h
+    obtain ⟨z, hz⟩ := hv
+    obtain ⟨_, l, rfl⟩ := convexHull_nonempty_iff.mp ⟨z, interior_subset hz⟩
+    exact he (eq_zero_of_inner_const ⟨z, hz⟩ (c := ⟪e, v l⟫) fun i => by rw [h i l])
+  obtain ⟨P, hP⟩ : ∃ P, P = ‖v k - v l‖ ^ 2 := ⟨_, rfl⟩
+  obtain ⟨K, hK⟩ : ∃ K, K = ⟪e, v k - v l⟫ ^ 2 := ⟨_, rfl⟩
+  have hPpos : 0 < P := by
+    rw [hP]; exact pow_pos (norm_pos_iff.mpr (sub_ne_zero.mpr hkl)) 2
+  have hq : ∀ i j, P * ⟪e, v i - v j⟫ ^ 2 = K * ⟪v i - v j, v i - v j⟫ := fun i j => by
+    rw [real_inner_self_eq_norm_sq, hP, hK]; linarith [hcon i j k l]
+  -- the polar form vanishes on the differences from `v l`
+  have hpol : ∀ i j, P * ⟪e, v i - v l⟫ * ⟪e, v j - v l⟫ = K * ⟪v i - v l, v j - v l⟫ := by
+    intro i j
+    have h1 := hq i l
+    have h2 := hq j l
+    have h3 := hq i j
+    simp only [inner_sub_left, inner_sub_right] at h1 h2 h3 ⊢
+    rw [real_inner_comm (v i) (v l), real_inner_comm (v j) (v l)] at *
+    rw [real_inner_comm (v i) (v j)] at *
+    linarith
+  have hvec : ∀ j, (P * ⟪e, v j - v l⟫) • e - K • (v j - v l) = 0 := fun j =>
+    eq_zero_of_inner_const hv (c := ⟪(P * ⟪e, v j - v l⟫) • e - K • (v j - v l), v l⟫) fun i => by
+      rw [← sub_eq_zero, ← inner_sub_right, inner_sub_left, real_inner_smul_left, real_inner_smul_left,
+        real_inner_comm (v i - v l) (v j - v l)]
+      linarith [hpol i j]
+  have hall : ∀ f : ℝ³, (P * ⟪e, f⟫) • e - K • f = 0 := fun f =>
+    eq_zero_of_inner_const hv (c := ⟪(P * ⟪e, f⟫) • e - K • f, v l⟫) fun j => by
+      have h1 := congrArg (fun x => ⟪x, f⟫) (hvec j)
+      simp only [inner_zero_left, inner_sub_left (_ • _), real_inner_smul_left] at h1
+      rw [← sub_eq_zero, ← inner_sub_right, inner_sub_left, real_inner_smul_left, real_inner_smul_left,
+        real_inner_comm (v j - v l) f]
+      linarith
+  obtain ⟨f, hf, hef⟩ := exists_orthogonal he
+  have h1 := hall f
+  rw [hef, mul_zero, zero_smul, zero_sub, neg_eq_zero] at h1
+  have hK0 : K = 0 := (smul_eq_zero.mp h1).resolve_right hf
+  have h2 := hall e
+  rw [hK0, zero_smul, sub_zero, real_inner_self_eq_norm_sq] at h2
+  have : 0 < P * ‖e‖ ^ 2 := mul_pos hPpos (pow_pos (norm_pos_iff.mpr he) 2)
+  exact (smul_eq_zero.mp h2).elim this.ne' he
+
+/-- Some arbitrarily small stretch of a solid is not similar to it. -/
+theorem exists_stretch_not_similar [Finite ι] {v : ι → ℝ³}
+    (hv : (interior (convexHull ℝ (Set.range v))).Nonempty) {e : ℝ³} (he : e ≠ 0) {δ : ℝ} (hδ : 0 < δ) :
+    ∃ t ∈ Set.Ioo 0 δ, ¬ ∃ (r : ℝ) (f : ℝ³ →ᵃⁱ[ℝ] ℝ³),
+      Set.range (fun i => stretch e t (v i)) = (fun x => r • f x) '' Set.range v := by
+  obtain ⟨i, j, k, l, hne⟩ := exists_two_slopes hv he
+  let s : ℝ → ℝ := fun t => 2 * t + t ^ 2 * ‖e‖ ^ 2
+  have hQ : 0 < ‖v k - v l‖ ^ 2 := by
+    refine pow_pos (norm_pos_iff.mpr fun h => hne ?_) 2
+    rw [h]; simp
+  have hden : ∀ t : ℝ, 0 < t → 0 < ‖v k - v l‖ ^ 2 + s t * ⟪e, v k - v l⟫ ^ 2 := fun t ht => by
+    have : 0 ≤ s t * ⟪e, v k - v l⟫ ^ 2 := by simp only [s]; positivity
+    linarith
+  let g : ℝ → ℝ := fun t => (‖v i - v j‖ ^ 2 + s t * ⟪e, v i - v j⟫ ^ 2) /
+    (‖v k - v l‖ ^ 2 + s t * ⟪e, v k - v l⟫ ^ 2)
+  have hinj : Set.InjOn g (Set.Ioo 0 δ) := by
+    intro a ha b hb hab
+    have h1 := (div_eq_div_iff (hden a ha.1).ne' (hden b hb.1).ne').mp hab
+    have h2 : (a - b) * (2 + (a + b) * ‖e‖ ^ 2) *
+        (⟪e, v i - v j⟫ ^ 2 * ‖v k - v l‖ ^ 2 - ⟪e, v k - v l⟫ ^ 2 * ‖v i - v j‖ ^ 2) = 0 := by
+      simp only [s] at h1
+      linear_combination h1
+    have h3 : 0 < 2 + (a + b) * ‖e‖ ^ 2 := by
+      have := mul_nonneg (add_pos ha.1 hb.1).le (sq_nonneg ‖e‖)
+      linarith
+    rcases mul_eq_zero.mp h2 with h4 | h4
+    · exact sub_eq_zero.mp ((mul_eq_zero.mp h4).resolve_right h3.ne')
+    · exact absurd (sub_eq_zero.mp h4) hne
+  -- a similar family has the same ratios of distances, and there are finitely many of these
+  let F : Set ℝ := Set.range fun a : (ι × ι) × (ι × ι) =>
+    ‖v a.1.1 - v a.1.2‖ ^ 2 / ‖v a.2.1 - v a.2.2‖ ^ 2
+  obtain ⟨_, ⟨t, ht, rfl⟩, htF⟩ :=
+    ((Set.Ioo_infinite hδ).image hinj).exists_notMem_finite (Set.finite_range _ : F.Finite)
+  refine ⟨t, ht, ?_⟩
+  rintro ⟨r, f, hrf⟩
+  have hx : ∀ a, ∃ b, r • f (v b) = stretch e t (v a) := by
+    intro a
+    obtain ⟨_, ⟨b, rfl⟩, hb⟩ := hrf.subset ⟨a, rfl⟩
+    exact ⟨b, hb⟩
+  choose σ hσ using hx
+  have hd : ∀ a b, ‖v a - v b‖ ^ 2 + s t * ⟪e, v a - v b⟫ ^ 2 = r ^ 2 * ‖v (σ a) - v (σ b)‖ ^ 2 := by
+    intro a b
+    rw [← norm_stretch_sq, ← stretch_sub, ← hσ, ← hσ, ← smul_sub, norm_smul, mul_pow, Real.norm_eq_abs,
+      sq_abs, ← dist_eq_norm (f _), f.dist_map, dist_eq_norm]
+  have hr : r ^ 2 ≠ 0 := by
+    intro h0
+    have := hden t ht.1
+    rw [hd, h0, zero_mul] at this
+    exact lt_irrefl _ this
+  refine htF ⟨((σ i, σ j), (σ k, σ l)), ?_⟩
+  simp only [g]
+  rw [hd, hd, mul_div_mul_left _ _ hr]
+
 end Robust
 
 namespace MinimalityExtra
 
-theorem rigidNopertIsRobust : RigidNopertIsRobust := by
-  intro n v h hfit
-  obtain ⟨ε, hε, H⟩ := Robust.exists_radius (v := v) h
-    (fun Ri hRi Ro hRo o ho => Or.inl (hfit Ri hRi Ro hRo o ho))
-  refine ⟨ε, hε, fun w hw hR => ?_⟩
+theorem rigidNopertIsRobustInClass : RigidNopertIsRobustInClass := by
+  intro n v H hn h hfit
+  have : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
+  obtain ⟨ε, hε, K⟩ := Robust.exists_radius (v := v) h hfit
+  refine ⟨ε, hε, fun w hw hs hR => ?_⟩
   obtain ⟨Ri, hRi, Ro, hRo, o, hp⟩ := Robust.exists_pass_of_isRupert hR
-  exact H w hw Ri hRi Ro hRo o hp
+  exact K w hw hs Ri hRi Ro hRo o hp
 
-theorem centralRigidNopertIsRobust : CentralRigidNopertIsRobust := by
-  intro n v c hc h hfit
-  obtain ⟨ε, hε, H⟩ := Robust.exists_radius (v := v) h
-    (fun Ri hRi Ro hRo o ho => (hfit Ri hRi Ro hRo o ho).imp_right fun h => ⟨⟨c, hc⟩, h⟩)
-  refine ⟨ε, hε, fun w hw hR => ?_⟩
-  obtain ⟨Ri, hRi, Ro, hRo, o, hp⟩ := Robust.exists_pass_of_isRupert hR
-  exact H w hw Ri hRi Ro hRo o hp
+/-- The case `H = {1}`: no symmetry is asked of `w`. -/
+theorem robust_of_rigid {n : ℕ} {v : Fin n → ℝ³} (h : RigidToFirstOrder v)
+    (hfit : ∀ Ri ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,
+      ∀ Ro ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ, ∀ o, ShadowFits v Ri o Ro →
+        Ri = Ro ∨ (∃ c : ℝ³, ∀ i, ∃ j, v j = (2 : ℝ) • c - v i) ∧ Ri = Robust.halfTurn * Ro) :
+    ∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin n → ℝ³, (∀ i, ‖w i - v i‖ < ε) → ¬ IsRupert (Finset.univ.image w) := by
+  obtain ⟨i⟩ := Robust.nonempty_of_fit (v := v) fun Ri hRi Ro hRo o ho =>
+    (hfit Ri hRi Ro hRo o ho).imp_right And.right
+  obtain ⟨ε, hε, K⟩ := rigidNopertIsRobustInClass n v {1} i.pos h fun Ri hRi Ro hRo o ho =>
+    ⟨1, rfl, by
+      rw [Matrix.mul_one, Matrix.mul_one]; exact hfit Ri hRi Ro hRo o ho⟩
+  refine ⟨ε, hε, fun w hw => K w hw ?_⟩
+  rintro _ rfl
+  exact ⟨0, fun x hx => by simpa using hx⟩
+
+theorem rigidNopertIsRobust : RigidNopertIsRobust := fun _ _ h hfit =>
+  robust_of_rigid h fun Ri hRi Ro hRo o ho => Or.inl (hfit Ri hRi Ro hRo o ho)
+
+theorem centralRigidNopertIsRobust : CentralRigidNopertIsRobust := fun _ _ c hc h hfit =>
+  robust_of_rigid h fun Ri hRi Ro hRo o ho => (hfit Ri hRi Ro hRo o ho).imp_right fun h => ⟨⟨c, hc⟩, h⟩
+
+theorem rigidHasNoMirror : RigidHasNoMirror := by
+  intro n v c m hn hm hs h
+  have : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
+  have hm0 : m ≠ 0 := by rintro rfl; simp at hm
+  obtain ⟨ω, hω, hmω⟩ := Robust.exists_orthogonal hm0
+  obtain ⟨a, ha, H⟩ := h m ω (-cross ω c) hm0 hω
+  obtain ⟨i, hi⟩ := Finite.exists_max fun j => ⟪a, v j⟫
+  obtain ⟨j, hj⟩ := hs i
+  have hij : ⟪a, v j⟫ = ⟪a, v i⟫ := by
+    rw [hj, inner_sub_right, inner_smul_right, ha, mul_zero, sub_zero]
+  have h1 := H i hi
+  have h2 := H j (fun k => hij ▸ hi k)
+  -- the point `y = v i + v j - 2 c` lies in the plane of `a` and `ω`
+  have hy : ⟪m, v i + v j - (2 : ℝ) • c⟫ = 0 := by
+    have e : v i + v j - (2 : ℝ) • c = (2 : ℝ) • (v i - c) - (2 * ⟪m, v i - c⟫) • m := by
+      rw [hj]; module
+    rw [e, inner_sub_right, inner_smul_right, inner_smul_right, real_inner_self_eq_norm_sq, hm]
+    ring
+  have hsum : 0 < ⟪a, cross ω (v i + v j - (2 : ℝ) • c)⟫ := by
+    have e : cross ω (v i + v j - (2 : ℝ) • c) =
+        (cross ω (v i) + -cross ω c) + (cross ω (v j) + -cross ω c) := by
+      ext k; fin_cases k <;> simp [cross] <;> ring
+    rw [e, inner_add_right]; exact add_pos h1 h2
+  generalize v i + v j - (2 : ℝ) • c = y at hy hsum
+  have hD : ∀ k, m k * ⟪a, cross ω y⟫ = 0 := by
+    rw [Robust.inner3] at ha hmω hy
+    intro k
+    rw [Robust.inner3]
+    fin_cases k <;> simp [cross, -mul_eq_zero]
+    · linear_combination (ω 1 * y 2 - ω 2 * y 1) * ha + (y 1 * a 2 - y 2 * a 1) * hmω +
+        (a 1 * ω 2 - a 2 * ω 1) * hy
+    · linear_combination (ω 2 * y 0 - ω 0 * y 2) * ha + (y 2 * a 0 - y 0 * a 2) * hmω +
+        (a 2 * ω 0 - a 0 * ω 2) * hy
+    · linear_combination (ω 0 * y 1 - ω 1 * y 0) * ha + (y 0 * a 1 - y 1 * a 0) * hmω +
+        (a 0 * ω 1 - a 1 * ω 0) * hy
+  exact hm0 (by ext k; exact (mul_eq_zero.mp (hD k)).resolve_right hsum.ne')
+
+theorem rigidNopertWithAxisIsNotIsolated : RigidNopertWithAxisIsNotIsolated := by
+  intro n v H e he hv hH h hfit ε hε
+  have hn : 0 < n := by
+    obtain ⟨z, hz⟩ := hv
+    obtain ⟨_, i, -⟩ := convexHull_nonempty_iff.mp ⟨z, interior_subset hz⟩
+    exact i.pos
+  obtain ⟨ε', hε', K⟩ := rigidNopertIsRobustInClass n v H hn h hfit
+  obtain ⟨C, hC⟩ : ∃ C, C = 1 + ∑ i, ‖⟪e, v i⟫ • e‖ := ⟨_, rfl⟩
+  have hC0 : 0 < C := by rw [hC]; positivity
+  obtain ⟨t, ht, hsim⟩ := Robust.exists_stretch_not_similar hv he (div_pos (lt_min hε hε') hC0)
+  have hnear : ∀ i, ‖Robust.stretch e t (v i) - v i‖ < min ε ε' := by
+    intro i
+    have h1 := Finset.single_le_sum (f := fun j => ‖⟪e, v j⟫ • e‖) (fun j _ => norm_nonneg _)
+      (Finset.mem_univ i)
+    have h2 : ‖⟪e, v i⟫ • e‖ ≤ C := by linarith
+    rw [Robust.stretch, add_sub_cancel_left, mul_smul, norm_smul, Real.norm_of_nonneg ht.1.le]
+    exact (mul_le_mul_of_nonneg_left h2 ht.1.le).trans_lt ((lt_div_iff₀ hC0).mp ht.2)
+  refine ⟨fun i => Robust.stretch e t (v i), fun i => (hnear i).trans_le (min_le_left _ _),
+    K _ (fun i => (hnear i).trans_le (min_le_right _ _)) ?_, hsim⟩
+  intro g hg
+  obtain ⟨hgS, hge, b, hb⟩ := hH g hg
+  refine ⟨Robust.stretch e t b, ?_⟩
+  rintro _ ⟨i, rfl⟩
+  obtain ⟨j, hj⟩ := hb ⟨i, rfl⟩
+  refine ⟨j, ?_⟩
+  simp only at hj ⊢
+  rw [Robust.stretch_rotation hgS hge, hj]
 
 /-- The hypotheses of `RigidNopertIsRobust` exclude every symmetry of a solid.  A symmetry other than a
 point reflection would make it a limit of Rupert solids (`SymmetricIsLimitOfRupert`), and with a point

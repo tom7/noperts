@@ -303,7 +303,7 @@ theorem core29One_of_unsat (chunks : List (List W)) (rows : List (List Nat)) (hA
     (hall : ∀ ch ∈ rows, ∀ n ∈ ch, rowSK unitsOne clausesOne chunks n = true) : Core29One := by
   intro x F hc h0 hK hS
   by_contra hNR
-  exact hNR (caseSK_of_unsat chunks rows unitsOne clausesOne hA hall F (geoOK_of F hc) (unitsOne_true F h0)
+  exact hNR (IsLocallyRupert.isRupert <| caseSK_of_unsat chunks rows unitsOne clausesOne hA hall F (geoOK_of F hc) (unitsOne_true F h0)
     (clausesOne_true F hNR hK hS))
 
 end Minimality.H29K.SAT

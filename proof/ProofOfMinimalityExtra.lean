@@ -40,7 +40,10 @@ public import MinimalityExtra.PictureSymmetric
 public import MinimalityExtra.LimitRows
 public import MinimalityExtra.LocallyRupert
 public import MinimalityExtra.LocallyRupertSeven
+public import MinimalityExtra.AcuteCorner
 public import MinimalityExtra.TetrahedronChain
+public import MinimalityExtra.SevenVertexTypes
+public import MinimalityExtra.MirrorSolid
 public import MinimalityExtra.SymmetryLimit
 public import MinimalityExtra.RobustCriterion
 public import MinimalityExtra.SeptopertsNeedSymmetry
@@ -91,7 +94,8 @@ theorem isCyclicUnimodal_iff {k : ℕ} [NeZero k] (z : ZMod k → ℝ) :
 theorem HasFirstOrderPassage.isRupert {V : Finset (EuclideanSpace ℝ (Fin 3))} (h : HasFirstOrderPassage V) :
     IsRupert V := by
   obtain ⟨w, ω, τ, hw, hc⟩ := h
-  exact Minimality.isRupert_of_tiltCert V w hw ω τ fun y hy => (tiltCert_iff V w ω τ y).1 (hc y hy)
+  exact (Minimality.isLocallyRupert_of_tiltCert V w hw ω τ fun y hy =>
+    (tiltCert_iff V w ω τ y).1 (hc y hy)).isRupert
 
 section Core
 open scoped RealInnerProductSpace
@@ -358,6 +362,33 @@ info: 'MinimalityExtra.tetrahedronChainsExist' depends on axioms: [propext, Clas
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.tetrahedronChainsExist
+
+/--
+info: 'MinimalityExtra.acuteCornerIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.acuteCornerIsLocallyRupert
+/--
+info: 'MinimalityExtra.triangularCornerIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.triangularCornerIsLocallyRupert
+/--
+info: 'MinimalityExtra.sevenVertexNopertTypes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.sevenVertexNopertTypes
+/--
+info: 'MinimalityExtra.sevenVertexLocalNopertTypes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.sevenVertexLocalNopertTypes
+
+/--
+info: 'MinimalityExtra.mirrorWithThreeVerticesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.mirrorWithThreeVerticesIsLocallyRupert
 /--
 info: 'MinimalityExtra.symmetricIsLimitOfRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/
@@ -398,3 +429,21 @@ info: 'MinimalityExtra.centralRigidNopertIsRobust' depends on axioms: [propext, 
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.centralRigidNopertIsRobust
+
+/--
+info: 'MinimalityExtra.rigidNopertIsRobustInClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.rigidNopertIsRobustInClass
+
+/--
+info: 'MinimalityExtra.rigidHasNoMirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.rigidHasNoMirror
+
+/--
+info: 'MinimalityExtra.rigidNopertWithAxisIsNotIsolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.rigidNopertWithAxisIsNotIsolated

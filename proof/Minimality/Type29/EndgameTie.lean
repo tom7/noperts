@@ -753,7 +753,7 @@ private theorem coplanar_quad_isRupert (V : Finset ℝ³) (o e1 e2 e3 : ℝ³) (
         filter_upwards [h] with ε hε; rw [hdet_n]; convert hε using 1; ring
       filter_upwards [t0, t1, t2, t3] with ε h0 h1 h2 h3
       exact htri_pt ε ox oy oz 1 0 0 v j 0 (-u) w 0 (by simpa [pt] using hJ) (by simpa [pt] using hV) (by simpa [pt] using hT) h0 h1 h2 h3
-  -- Combine all 7 vertices and invoke `isRupert_of_tiltCert`
+  -- Combine all 7 vertices and invoke `isLocallyRupert_of_tiltCert`
   obtain ⟨ε, hI', hT', ⟨hF', hJ', hV'⟩, hG', hO'⟩ :=
     (ev_I.and (ev_T.and (ev_FJV.and (ev_G.and ev_O)))).exists
   have hw_ne : so • vec ε (ε * B) 1 ≠ 0 := by
@@ -763,7 +763,7 @@ private theorem coplanar_quad_isRupert (V : Finset ℝ³) (o e1 e2 e3 : ℝ³) (
     have hdot : ⟪vec ε (ε * B) 1, e3⟫ = 0 := by rw [hvec0, inner_zero_left]
     simp only [vec, inner_add_left, real_inner_smul_left, h13, h23, h33] at hdot
     norm_num at hdot
-  refine isRupert_of_tiltCert V (so • vec ε (ε * B) 1) hw_ne (so • vec (-(ε * D)) (-1) (ε * L)) (mkTau ε) ?_
+  refine IsLocallyRupert.isRupert <| isLocallyRupert_of_tiltCert V (so • vec ε (ε * B) 1) hw_ne (so • vec (-(ε * D)) (-1) (ε * L)) (mkTau ε) ?_
   intro y hy
   rcases hV_eq y hy with rfl | rfl | rfl | rfl | rfl | rfl | rfl
   exacts [by simpa [pt] using hI', by simpa [pt] using hF', by simpa [pt] using hJ',

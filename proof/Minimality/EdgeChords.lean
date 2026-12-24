@@ -427,7 +427,7 @@ theorem isRupert_of_edgeChords (V M : Finset ℝ³) (u₀ ω τ v w A B : ℝ³)
     have hc : Continuous fun ε : ℝ => u₀ + ε • d := by fun_prop
     exact (hc.continuousAt.eventually_ne (by simpa using hu₀)).filter_mono nhdsWithin_le_nhds
   obtain ⟨ε, hε, hall⟩ := (hne.and hd).exists
-  exact isRupert_of_tiltCert V (u₀ + ε • d) hε ω τ hall
+  exact (isLocallyRupert_of_tiltCert V (u₀ + ε • d) hε ω τ hall).isRupert
 
 end Minimality
 

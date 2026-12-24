@@ -817,9 +817,9 @@ theorem hasInwardMotion_of_card_le_six (V : Finset ℝ³) (hV : V.card ≤ 6)
   exact Six.hasInwardMotion ⟨by omega, hmin, not_coplanar_of_interior_nonempty hint, hpyr⟩
 
 /-- `hasInwardMotion_of_card_le_six`, as a passage. -/
-theorem isRupert_of_card_le_six (V : Finset ℝ³) (hV : V.card ≤ 6)
-    (hint : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) : IsRupert V :=
-  (hasInwardMotion_of_card_le_six V hV hint).isRupert
+theorem isLocallyRupert_of_card_le_six (V : Finset ℝ³) (hV : V.card ≤ 6)
+    (hint : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) : IsLocallyRupert V :=
+  (hasInwardMotion_of_card_le_six V hV hint).isLocallyRupert
 
 end Minimality
 

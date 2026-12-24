@@ -20,9 +20,9 @@ attribute [local instance] Minimality.H21.SAT.shape Minimality.H21.SAT.ruleData
 namespace Minimality.H21.SAT
 open Minimality.H29.SAT
 
-theorem type21_isRupert (x : Fin 7 → EuclideanSpace ℝ (Fin 3))
+theorem type21_isLocallyRupert (x : Fin 7 → EuclideanSpace ℝ (Fin 3))
     (hR : Minimality.RealizesFaces x (Minimality.sevenTypeFaces 20)) :
-    IsRupert (Finset.univ.image x) :=
+    IsLocallyRupert (Finset.univ.image x) :=
   type21_of_unsat coreUnsatA coreUnsatB x hR
 
 end Minimality.H21.SAT

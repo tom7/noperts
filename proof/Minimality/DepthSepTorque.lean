@@ -428,7 +428,7 @@ theorem exists_firstOrderInward_image_of_depthSeparated_torque (V : Finset ℝ³
     hds hint hτ
 
 /-- **The chord criterion with a depth-separated `K′` and the torque hypothesis**:
-as `isRupert_of_chords_depthSeparated`
+as `isLocallyRupert_of_chords_depthSeparated`
 with `¬HasHorizontalDoubleNormal` replaced by `pairTorque ≠ 0` and `PairInterior`. -/
 theorem isRupert_of_chords_depthSeparated_torque (V M : Finset ℝ³)
     (R : Matrix (Fin 3) (Fin 3) ℝ)
@@ -445,7 +445,7 @@ theorem isRupert_of_chords_depthSeparated_torque (V M : Finset ℝ³)
     (hM : ∀ m ∈ M, ∃ i : ZMod k, ∃ s δ : ℝ, 0 < s ∧ s < 1 ∧ δ ≠ 0 ∧
       m = x i + s • (x (i + 1) - x i) + δ • u₀) : IsRupert V := by
   classical
-  exact isRupert_of_chords_of_firstOrderInward V M R hR hr hRu x hxV hxM hp hin
+  exact IsLocallyRupert.isRupert <| isLocallyRupert_of_chords_of_firstOrderInward V M R hR hr hRu x hxV hxM hp hin
     (exists_firstOrderInward_image_of_depthSeparated_torque (V \ M) R x
       (fun i => mem_sdiff.mpr ⟨hxV i, hxM i⟩) hp
       (fun v hv hvx => hin v (mem_sdiff.mp hv).1 (mem_sdiff.mp hv).2 hvx) hds hint hτ) hM

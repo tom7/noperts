@@ -44,7 +44,7 @@ private theorem leg_smul {a b n v : ℝ³} (hD : det3 a b n ≠ 0) (ha : ⟪n, a
     · exact h
   exact sub_eq_zero.mp (inner_self_eq_zero.mp h0)
 
-/-- **A right prism over the quadrilateral `d p e q`** with legs at `d`, `p`, `q` is Rupert.  `N`, `NC`, `NB` are normals of the
+/-- **A right prism over the quadrilateral `d p e q`** with legs at `d`, `p`, `q` is locally Rupert.  `N`, `NC`, `NB` are normals of the
 facets that hold the base, the side `d p`, and the side `p e`. -/
 theorem prism_rupert {d p q e a b c N NC NB : ℝ³} (h0 : det3 (p - d) (q - d) (a - d) ≠ 0)
     (n1 : ⟪N, p - d⟫ = 0) (n2 : ⟪N, q - d⟫ = 0) (n3 : ⟪N, e - d⟫ = 0)
@@ -52,7 +52,7 @@ theorem prism_rupert {d p q e a b c N NC NB : ℝ³} (h0 : det3 (p - d) (q - d) 
     (c1 : ⟪NC, p - d⟫ = 0) (c2 : ⟪NC, q - d⟫ < 0) (c3 : ⟪NC, e - d⟫ < 0)
     (b1 : ⟪NB, e - p⟫ = 0) (b2 : ⟪NB, d - p⟫ < 0) (b3 : ⟪NB, q - p⟫ < 0)
     (a1 : ⟪p - d, a - d⟫ = 0) (a2 : ⟪q - d, a - d⟫ = 0) (p1 : ⟪p - d, b - p⟫ = 0) (p2 : ⟪q - d, b - p⟫ = 0)
-    (q1 : ⟪p - d, c - q⟫ = 0) (q2 : ⟪q - d, c - q⟫ = 0) : IsRupert ({d, p, q, e, a, b, c} : Finset ℝ³) := by
+    (q1 : ⟪p - d, c - q⟫ = 0) (q2 : ⟪q - d, c - q⟫ = 0) : IsLocallyRupert ({d, p, q, e, a, b, c} : Finset ℝ³) := by
   have hN : ⟪N, N⟫ ≠ 0 := fun h => by rw [inner_self_eq_zero.mp h] at l1; simp at l1
   have hNp : 0 < ⟪N, N⟫ := lt_of_le_of_ne real_inner_self_nonneg (Ne.symm hN)
   have hD : det3 (p - d) (q - d) N ≠ 0 := fun h => h0 (by
@@ -122,7 +122,7 @@ private theorem prismAt_rupert (F : S0xFac 7 f08 x) {p q e a b c : Fin 7} (A C B
     (h0 : det3 (x p - x 2) (x q - x 2) (x a - x 2) ≠ 0) (h : PrismAt x p q a b c)
     (hA : 2 ∈ f08 A ∧ p ∈ f08 A ∧ q ∈ f08 A ∧ e ∈ f08 A ∧ a ∉ f08 A ∧ b ∉ f08 A ∧ c ∉ f08 A)
     (hC : 2 ∈ f08 C ∧ p ∈ f08 C ∧ q ∉ f08 C ∧ e ∉ f08 C) (hB : p ∈ f08 B ∧ e ∈ f08 B ∧ 2 ∉ f08 B ∧ q ∉ f08 B)
-    (hu : (univ : Finset (Fin 7)) = {2, p, q, e, a, b, c}) : IsRupert (univ.image x) := by
+    (hu : (univ : Finset (Fin 7)) = {2, p, q, e, a, b, c}) : IsLocallyRupert (univ.image x) := by
   have z : ∀ {t i j : Fin 7}, i ∈ f08 t → j ∈ f08 t → ⟪F.N t, x i - x j⟫ = 0 := fun {t i j} hi hj => by
     rw [← F.hN, F.zero t i hi, F.zero t j hj, sub_self]
   have n : ∀ {t i j : Fin 7}, i ∉ f08 t → j ∈ f08 t → ⟪F.N t, x i - x j⟫ < 0 := fun {t i j} hi hj => by
@@ -136,9 +136,9 @@ private theorem prismAt_rupert (F : S0xFac 7 f08 x) {p q e a b c : Fin 7} (A C B
   rw [hu]
   simpa [Finset.image_insert] using this
 
-/-- **A type 08 solid that is a right prism over one of its quadrilaterals is Rupert.** -/
-theorem isRupert_of_prism (F : S0xFac 7 f08 x) (hD : det3 (x 0 - x 2) (x 5 - x 2) (x 3 - x 2) ≠ 0)
-    (h : ¬ NotPrism x) : IsRupert (univ.image x) := by
+/-- **A type 08 solid that is a right prism over one of its quadrilaterals is locally Rupert.** -/
+theorem isLocallyRupert_of_prism (F : S0xFac 7 f08 x) (hD : det3 (x 0 - x 2) (x 5 - x 2) (x 3 - x 2) ≠ 0)
+    (h : ¬ NotPrism x) : IsLocallyRupert (univ.image x) := by
   have s1 : ∀ u v w : ℝ³, det3 u v w = -det3 u w v := fun u v w => by simp only [det3_expand]; ring
   have s2 : ∀ u v w : ℝ³, det3 u v w = -det3 w v u := fun u v w => by simp only [det3_expand]; ring
   unfold NotPrism at h

@@ -139,7 +139,7 @@ abbrev PSig := Fin 35 → Option SignType
 def Ext (P : PSig) (σ : Fin 35 → SignType) : Prop := ∀ i s, P i = some s → σ i = s
 
 /-- Extending by the value of `σ` at `v`. -/
-private theorem Ext.update {P : PSig} {σ : Fin 35 → SignType} (h : Ext P σ) (v : Fin 35) :
+theorem Ext.update {P : PSig} {σ : Fin 35 → SignType} (h : Ext P σ) (v : Fin 35) :
     Ext (Function.update P v (some (σ v))) σ := by
   intro i s hi
   by_cases hiv : i = v
@@ -161,7 +161,7 @@ def dfd (P : PSig) (a b c d : Fin 7) : Bool := (psg P a b c d).isSome
 def pv (P : PSig) (a b c d : Fin 7) : SignType := (psg P a b c d).getD .zero
 
 /-- A decided sign of a partial vector is the sign of every extension. -/
-private theorem fsg_of_dfd {P : PSig} {σ : Fin 35 → SignType} (h : Ext P σ) {a b c d : Fin 7}
+theorem fsg_of_dfd {P : PSig} {σ : Fin 35 → SignType} (h : Ext P σ) {a b c d : Fin 7}
     (hd : dfd P a b c d = true) : fsg σ a b c d = pv P a b c d := by
   unfold dfd at hd
   unfold pv fsg
@@ -343,7 +343,7 @@ def check : Cert → PSig → Bool
 
 /-! ### Soundness -/
 
-private theorem injB_spec {h : Fin 7 → Fin 7} (hb : injB h = true) : Function.Injective h := by
+theorem injB_spec {h : Fin 7 → Fin 7} (hb : injB h = true) : Function.Injective h := by
   intro i j hij
   simp only [injB, List.all_eq_true, List.mem_finRange, true_implies, Bool.or_eq_true,
     bne_iff_ne, ne_eq, beq_iff_eq] at hb
@@ -410,6 +410,31 @@ private theorem faceB_sound {P : PSig} {σ : Fin 35 → SignType} (hE : Ext P σ
   | [t0, t1, t2], hb, hsub =>
     exact ⟨t0, t1, t2, hsub (by simp), hsub (by simp), hsub (by simp), faceT_sound hE hb⟩
 
+/-- A Grassmann–Plücker leaf refutes every extension that satisfies the relations. -/
+theorem gpLeaf_sound {P : PSig} {σ : Fin 35 → SignType} (hE : Ext P σ)
+    (hσ : ∀ x y a b c d, gpV σ x y a b c d = false) {x y a b c d : Fin 7} :
+    ¬ gpLeaf P x y a b c d = true := by
+  intro hc
+  simp only [gpLeaf, Bool.and_eq_true] at hc
+  obtain ⟨⟨⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩, h6⟩, hv⟩ := hc
+  have := hσ x y a b c d
+  rw [gpV, fsg_of_dfd hE h1, fsg_of_dfd hE h2, fsg_of_dfd hE h3, fsg_of_dfd hE h4,
+    fsg_of_dfd hE h5, fsg_of_dfd hE h6, hv] at this
+  exact absurd this (by decide)
+
+/-- A leaf with a point in a tetrahedron refutes every extension in convex position. -/
+theorem tetLeaf_sound {P : PSig} {σ : Fin 35 → SignType} (hE : Ext P σ)
+    (hσ : ∀ v a b c d : Fin 7, v ≠ a → v ≠ b → v ≠ c → v ≠ d →
+      tetV (fsg σ a b c d) (fsg σ v b c d) (fsg σ a v c d) (fsg σ a b v d) (fsg σ a b c v) = false)
+    {v a b c d : Fin 7} : ¬ tetLeaf P v a b c d = true := by
+  intro hc
+  simp only [tetLeaf, Bool.and_eq_true, bne_iff_ne, ne_eq] at hc
+  obtain ⟨⟨⟨⟨⟨⟨⟨⟨⟨ha, hb⟩, hc'⟩, hd⟩, h1⟩, h2⟩, h3⟩, h4⟩, h5⟩, hv⟩ := hc
+  have := hσ v a b c d ha hb hc' hd
+  rw [fsg_of_dfd hE h1, fsg_of_dfd hE h2, fsg_of_dfd hE h3, fsg_of_dfd hE h4,
+    fsg_of_dfd hE h5, hv] at this
+  exact absurd this (by decide)
+
 /-- **Soundness of the checker.** -/
 theorem check_sound : ∀ (c : Cert) (P : PSig), check c P = true →
     ∀ σ, Ext P σ → Hyps σ → Good σ
@@ -421,20 +446,8 @@ theorem check_sound : ∀ (c : Cert) (P : PSig), check c P = true →
     | neg => rw [hv] at hE'; exact check_sound n _ hn σ hE' hH
     | zero => rw [hv] at hE'; exact check_sound z _ hz σ hE' hH
     | pos => rw [hv] at hE'; exact check_sound p _ hp σ hE' hH
-  | .gp x y a b c d, P, hc, σ, hE, hH => by
-    simp only [check, gpLeaf, Bool.and_eq_true] at hc
-    obtain ⟨⟨⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩, h6⟩, hv⟩ := hc
-    have := hH.gp x y a b c d
-    rw [gpV, fsg_of_dfd hE h1, fsg_of_dfd hE h2, fsg_of_dfd hE h3, fsg_of_dfd hE h4,
-      fsg_of_dfd hE h5, fsg_of_dfd hE h6, hv] at this
-    exact absurd this (by decide)
-  | .tet v a b c d, P, hc, σ, hE, hH => by
-    simp only [check, tetLeaf, Bool.and_eq_true, bne_iff_ne, ne_eq] at hc
-    obtain ⟨⟨⟨⟨⟨⟨⟨⟨⟨ha, hb⟩, hc'⟩, hd⟩, h1⟩, h2⟩, h3⟩, h4⟩, h5⟩, hv⟩ := hc
-    have := hH.tet v a b c d ha hb hc' hd
-    rw [fsg_of_dfd hE h1, fsg_of_dfd hE h2, fsg_of_dfd hE h3, fsg_of_dfd hE h4,
-      fsg_of_dfd hE h5, hv] at this
-    exact absurd this (by decide)
+  | .gp .., _, hc, _, hE, hH => (gpLeaf_sound hE hH.gp hc).elim
+  | .tet .., _, hc, _, hE, hH => (tetLeaf_sound hE hH.tet hc).elim
   | .q0, P, hc, σ, hE, hH => by
     simp only [check, q0Leaf, Bool.and_eq_true, bne_iff_ne, ne_eq] at hc
     have := hH.q0

@@ -92,7 +92,7 @@ private theorem corner_coords {n : ℕ} (x : Fin n → ℝ³) (c J M : Fin n) (g
   have hE := real_inner_self_pos.2 he0
   have hF := real_inner_self_pos.2 hf0
   have C := fun i => coord_inner (hx i) hef heg hfg
-  refine Minimality.Split.Corner.corner_euclid x c J M _ _ g rfl rfl he0 hf0 hg0 hef heg hfg ?_ ?_ ?_ ?_
+  refine IsLocallyRupert.isRupert <| Minimality.Split.Corner.corner_euclid x c J M _ _ g rfl rfl he0 hf0 hg0 hef heg hfg ?_ ?_ ?_ ?_
   · intro i h1 h2 h3; exact tr_pos (hk i) hG (C i).1 (hD i h1 h2 h3)
   · intro i
     exact ⟨tr_nonneg (hk i) hE (C i).2.1 (hQ i).1, tr_nonneg (hk i) hF (C i).2.2 (hQ i).2⟩
@@ -114,7 +114,7 @@ private theorem level_coords {n : ℕ} (x : Fin n → ℝ³) (c J M P W : Fin n)
   have hE := real_inner_self_pos.2 he0
   have hF := real_inner_self_pos.2 hf0
   have C := fun i => coord_inner (hx i) hef heg hfg
-  refine Minimality.Split.LevelCorner.level_corner_euclid x c J M P W _ _ g rfl rfl he0 hf0 hg0 hef heg hfg
+  refine IsLocallyRupert.isRupert <| Minimality.Split.LevelCorner.level_corner_euclid x c J M P W _ _ g rfl rfl he0 hf0 hg0 hef heg hfg
     ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
   · intro i h1 h2 h3; exact tr_pos (hk i) hG (C i).1 (hD i h1 h2 h3)
   · intro i

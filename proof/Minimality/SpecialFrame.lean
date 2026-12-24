@@ -15,10 +15,10 @@ triangle shadow with three edge-on faces, and one corner carries a vertical edge
 One reads Lemma T′ at each corner (`SpecialValue.lean`). This file has the frame and coordinate
 lemmas for those readings:
 
-- `isRupert_edge_coords_mode_chord`: Lemma T′ over an edge with the far ends tied, when
+- `isLocallyRupert_edge_coords_mode_chord`: Lemma T′ over an edge with the far ends tied, when
   the far end of the first face is its strict top (or bottom), with points on the far
   side (the core `edge_core_gen_chord` is in `TriFacesChord.lean`);
-- `vertex_core_parc`, `isRupert_vertex_coords_parc`: Lemma T′ at a vertex with a vertical
+- `vertex_core_parc`, `isLocallyRupert_vertex_coords_parc`: Lemma T′ at a vertex with a vertical
   edge over a far corner (an extension of Lemma T′ to the mixed sectors where the vertical
   edge's other end is hidden), points on the far side on the side that the tilt hides.
 -/
@@ -29,13 +29,13 @@ open Finset Filter Topology
 open scoped RealInnerProductSpace
 
 set_option maxHeartbeats 8000000 in
-/-- **Lemma T′ over an edge, the tie allowed, in frame coordinates** (`isRupert_edge_coords_chord`
+/-- **Lemma T′ over an edge, the tie allowed, in frame coordinates** (`isLocallyRupert_edge_coords_chord`
 with the far ends allowed to tie): `s z_xb < s z_xa`, or the far end `xa` of `Q1` is its
 strict top in `s z` (so the chain of `Q1` rises to it, the mode "`C1` rises" of
 `isRupert_triShadow2_gen`); and
 every point off both faces is strictly inside the shadow triangle or on its far side,
 there on the side `σ` of the segment `xa xb` (one tilt ratio hides them all). -/
-theorem isRupert_edge_coords_mode_chord (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q1 Q2 : Finset ℝ³)
+theorem isLocallyRupert_edge_coords_mode_chord (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q1 Q2 : Finset ℝ³)
     (v w : ℝ³) (hvw : v 2 < w 2) (a b : ℝ³ → ℝ)
     (hy : ∀ p ∈ V, p = oblPt O r1 r2 (a p) (b p) (p 2))
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hint : Q1 ∩ Q2 = {v, w})
@@ -52,7 +52,7 @@ theorem isRupert_edge_coords_mode_chord (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r
     (σ : ℝ) (hσ : σ = 1 ∨ σ = -1)
     (hin : ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → a y / a xa + b y / b xb < 1 ∨
       (a y / a xa + b y / b xb = 1 ∧ 0 < σ * s * (b xb * (y 2 - xa 2) - b y * (xb 2 - xa 2)))) :
-    IsRupert V := by
+    IsLocallyRupert V := by
   have mem12 : ∀ p, p ∈ Q1 → p ∈ Q2 → p = v ∨ p = w := by
     intro p h1 h2
     have : p ∈ Q1 ∩ Q2 := Finset.mem_inter.mpr ⟨h1, h2⟩
@@ -290,7 +290,7 @@ theorem vertex_core_parc (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ
       ((b = 0 ∧ Q1 a z) ∨ (a = 0 ∧ Q2 b z) ∨ (0 < a ∧ 0 < b ∧ a * cb n + b * ca m < ca m * cb n) ∨
         (0 < a ∧ 0 < b ∧ a * cb n + b * ca m = ca m * cb n ∧
           0 < s * (ca m * β - cb n * α) * (cb n * (z - cz m) - b * (dz n - cz m))))) :
-    IsRupert V := by
+    IsLocallyRupert V := by
   have hA0 := C1.far_pos
   have hB0 := C2.far_pos
   have c10 := C1.start; have c20 := C2.start
@@ -335,7 +335,7 @@ theorem vertex_core_parc (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ
     · left; subst eb
       have hz : z ≠ dz n := fun e => by rw [e] at hc; simp at hc
       exact tiltOK_farComp2 (by linarith) (hr2 z hq hz)
-  refine isRupert_triShadow_tilt O r1 r2 hρ C1.one_le C2.one_le s hs hα hβ ca cz cb dz c10.1 c20.1
+  refine isLocallyRupert_triShadow_tilt O r1 r2 hρ C1.one_le C2.one_le s hs hα hβ ca cz cb dz c10.1 c20.1
     (by rw [c10.2, c20.2]) C1.inc C2.inc V (fun l hl => hV1 _ _ (C1.mem l hl))
     (fun l hl => hV2 _ _ (C2.mem l hl)) ?_ hAB
   intro y hy
@@ -365,7 +365,7 @@ far ends (hidden by the tilt ratio, whose side is `σ`), and points off both fac
 on the far side when they are on the side `σ` of the segment `xa xb`. This is the
 Extension of Lemma T′ in the mixed
 sectors where the vertical edge shows one end. -/
-theorem isRupert_vertex_coords_parc (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q1 Q2 : Finset ℝ³)
+theorem isLocallyRupert_vertex_coords_parc (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q1 Q2 : Finset ℝ³)
     (v : ℝ³) (a b : ℝ³ → ℝ) (hy : ∀ p ∈ V, p = oblPt O r1 r2 (a p) (b p) (p 2))
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hint : Q1 ∩ Q2 = {v})
     (hb1 : ∀ p ∈ Q1, b p = 0) (hb1' : ∀ p ∈ V, p ∉ Q1 → 0 < b p)
@@ -382,7 +382,7 @@ theorem isRupert_vertex_coords_parc (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (
     (hc2 : (∃ q ∈ Q2, b q = b xb ∧ q ≠ xb) → σ = 1)
     (hin : ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → a y / a xa + b y / b xb < 1 ∨
       (a y / a xa + b y / b xb = 1 ∧ 0 < σ * s * (b xb * (y 2 - xa 2) - b y * (xb 2 - xa 2)))) :
-    IsRupert V := by
+    IsLocallyRupert V := by
   classical
   have hv1 : v ∈ Q1 := (Finset.mem_inter.mp (hint ▸ Finset.mem_singleton_self v)).1
   have hv2 : v ∈ Q2 := (Finset.mem_inter.mp (hint ▸ Finset.mem_singleton_self v)).2

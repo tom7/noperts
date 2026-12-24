@@ -18,21 +18,21 @@ the far side of the shadow triangle. Each corner gives a reading of Lemma T′:
   far ends `xa`, `xb` tie;
 - the corners `xa`, `xb` (Lemma T′ at a vertex with the vertical edge `v w` over a far
   corner, an extension of Lemma T′), whose mixed sectors are
-  `isRupert_vertex_coords_parc` (one end of `v w` hidden);
+  `isLocallyRupert_vertex_coords_parc` (one end of `v w` hidden);
 - at a tie of the far ends, Lemma T′ over the edge still works when `xa` is the strict top
-  or bottom of `Q1` (`isRupert_edge_coords_mode_chord`).
+  or bottom of `Q1` (`isLocallyRupert_edge_coords_mode_chord`).
 
-`isRupert_special_coords` combines them: if every face has at most one vertex besides
+`isLocallyRupert_special_coords` combines them: if every face has at most one vertex besides
 its corners, one reading works unless the far ends tie with an end of `v w` (the triple
 tie); so two ties that are not a triple are settled, and any single tie.
 At the triple tie: if a middle of `Q1` or `Q2` lies on the near side of
 the tied end, a reading at a far corner still works; otherwise the three corners form a
-bare level triangle in the sector tilts at the view (`isRupert_levelTri_frame`,
+bare level triangle in the sector tilts at the view (`isLocallyRupert_levelTri_frame`,
 `SpecialTriple.lean`), unless `G`'s middle is on the same side as all the others, which
 would make the three tied corners span a face (`SpecLevel`, from a second facet through
 the far corners, `specLevel_of_facet`). So nothing is excluded at the special value.
 
-For three single corners (types 12, 22, 28, `isRupert_special3`) the readings at two
+For three single corners (types 12, 22, 28, `isLocallyRupert_special3`) the readings at two
 corners settle everything but the triple tie, which is settled by
 the bare level triangle at a corner where two faces of one sign meet, or a two-sided face
 shown in the sector chosen by the angle at its far corner (`Tri3Level`, from a second
@@ -134,13 +134,13 @@ theorem SpecLevel.map {Q1 Q2 G : Finset ℝ³} {v w xa xb : ℝ³} {h h' : ℝ³
 
 set_option maxHeartbeats 16000000 in
 /-- **The special value of Lemma T′ in frame coordinates.** In
-the oblique frame of the edge view (`isRupert_edge_coords_chord`, normalized so that the
+the oblique frame of the edge view (`isLocallyRupert_edge_coords_chord`, normalized so that the
 far ends are `xa = (1, 0)`, `xb = (0, 1)`), the third face `G = {xa, xb, g}` lies on the
 far side `a + b = 1` and every other point strictly inside; `Q1`, `Q2` have at most one
-vertex besides `v`, `w` and their far end. Then `V` is Rupert, given `SpecLevel` at the
+vertex besides `v`, `w` and their far end. Then `V` is locally Rupert, given `SpecLevel` at the
 triple tie (the far ends and an end of the edge at one depth): there a reading at a far
 corner works, or the level triangle. -/
-theorem isRupert_special_coords (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q1 Q2 G : Finset ℝ³)
+theorem isLocallyRupert_special_coords (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q1 Q2 G : Finset ℝ³)
     (v w : ℝ³) (hvw : v 2 < w 2) (a b : ℝ³ → ℝ)
     (hy : ∀ p ∈ V, p = oblPt O r1 r2 (a p) (b p) (p 2))
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hGV : G ⊆ V) (hint : Q1 ∩ Q2 = {v, w})
@@ -155,7 +155,7 @@ theorem isRupert_special_coords (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q1
     (hGm : ∀ p ∈ G, p = xa ∨ p = xb ∨ p = g)
     (hQ1m : ∀ p ∈ Q1, p = v ∨ p = w ∨ p = xa ∨ p = m1)
     (hQ2m : ∀ p ∈ Q2, p = v ∨ p = w ∨ p = xb ∨ p = m2)
-    (hlev : SpecLevel Q1 Q2 G v w xa xb (fun p => p 2)) : IsRupert V := by
+    (hlev : SpecLevel Q1 Q2 G v w xa xb (fun p => p 2)) : IsLocallyRupert V := by
   classical
   have mem12 : ∀ p, p ∈ Q1 → p ∈ Q2 → p = v ∨ p = w := by
     intro p h1 h2
@@ -216,9 +216,9 @@ theorem isRupert_special_coords (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q1
       (by rw [hag, hAx, haxb]; ring) (by rw [hbxa, hBx]; ring) (by linarith)
     rw [← hy g hgV, ← hy xa hxaV, ← hy xb hxbV] at key
     exact key
-  -- the reading at the edge (`isRupert_edge_coords_mode_chord`), for a sign `s` and a mode
+  -- the reading at the edge (`isLocallyRupert_edge_coords_mode_chord`), for a sign `s` and a mode
   have edgeR : ∀ s : ℝ, (s = 1 ∨ s = -1) →
-      (s * xb 2 < s * xa 2 ∨ ∀ p ∈ Q1, p ≠ xa → s * p 2 < s * xa 2) → IsRupert V := by
+      (s * xb 2 < s * xa 2 ∨ ∀ p ∈ Q1, p ≠ xa → s * p 2 < s * xa 2) → IsLocallyRupert V := by
     intro s hs hmode
     set D := g 2 - xa 2 - b g * (xb 2 - xa 2) with hD
     obtain ⟨σ, hσ, hσD⟩ : ∃ σ : ℝ, (σ = 1 ∨ σ = -1) ∧ 0 < σ * s * D := by
@@ -226,7 +226,7 @@ theorem isRupert_special_coords (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q1
       rcases lt_or_gt_of_ne hsD with h | h
       · exact ⟨-1, Or.inr rfl, by linarith only [h]⟩
       · exact ⟨1, Or.inl rfl, by linarith only [h]⟩
-    refine isRupert_edge_coords_mode_chord O r1 r2 hρ V Q1 Q2 v w hvw a b hy h1V h2V hint hb1 hb1'
+    refine isLocallyRupert_edge_coords_mode_chord O r1 r2 hρ V Q1 Q2 v w hvw a b hy h1V h2V hint hb1 hb1'
       ha2 ha2' ⟨xa, hxa, hxa2⟩ ⟨xb, hxb, hxb1⟩ hcol hinjv hinjw xa xb hxa hxb hxa2 hxb1 ?_ ?_ s hs
       hmode σ hσ ?_
     · intro p hp
@@ -263,13 +263,13 @@ theorem isRupert_special_coords (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q1
   set c := xa 2 with hc
   -- the reading at the corner `xa` (apex `xa`, faces `G` and `Q1`, `v w` over a far corner)
   have R2 : ∀ (s : ℝ) (u : ℝ³), (s = 1 ∧ u = v ∨ s = -1 ∧ u = w) → s * u 2 < s * c →
-      (∀ y ∈ Q2, y ∉ Q1 → y ∉ G → 0 < s * ((y 2 - c) - (1 - b y) * (u 2 - c))) → IsRupert V := by
+      (∀ y ∈ Q2, y ∉ Q1 → y ∉ G → 0 < s * ((y 2 - c) - (1 - b y) * (u 2 - c))) → IsLocallyRupert V := by
     intro s u hsu hAB hside
     have hs : s = 1 ∨ s = -1 := by rcases hsu with ⟨h, -⟩ | ⟨h, -⟩ <;> simp [h]
     have hu1 : u ∈ Q1 := by rcases hsu with ⟨-, rfl⟩ | ⟨-, rfl⟩ <;> assumption
     have hau : a u = 0 := by rcases hsu with ⟨-, rfl⟩ | ⟨-, rfl⟩ <;> assumption
     have hbu : b u = 0 := by rcases hsu with ⟨-, rfl⟩ | ⟨-, rfl⟩ <;> assumption
-    refine isRupert_vertex_coords_parc (O + r1) (r2 - r1) (-r1) (by rw [cross2_R2]; exact hρ) V G Q1
+    refine isLocallyRupert_vertex_coords_parc (O + r1) (r2 - r1) (-r1) (by rw [cross2_R2]; exact hρ) V G Q1
       xa b (fun p => 1 - a p - b p) (fun p hp => by rw [oblPt_R2]; exact hy p hp) hGV h1V hGQ1
       (fun p hp => by have := hG1 p hp; show 1 - a p - b p = 0; linarith)
       (fun p hp hpG => by have := hG1' p hp hpG; show 0 < 1 - a p - b p; linarith) hb1 hb1'
@@ -320,13 +320,13 @@ theorem isRupert_special_coords (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q1
       · left; linarith [ha2' y hy' hy2]
   -- the reading at the corner `xb` (apex `xb`, faces `Q2` and `G`)
   have R3 : ∀ (s : ℝ) (u : ℝ³), (s = 1 ∧ u = w ∨ s = -1 ∧ u = v) → s * c < s * u 2 →
-      (∀ y ∈ Q1, y ∉ Q2 → y ∉ G → s * ((y 2 - u 2) - a y * (c - u 2)) < 0) → IsRupert V := by
+      (∀ y ∈ Q1, y ∉ Q2 → y ∉ G → s * ((y 2 - u 2) - a y * (c - u 2)) < 0) → IsLocallyRupert V := by
     intro s u hsu hAB hside
     have hs : s = 1 ∨ s = -1 := by rcases hsu with ⟨h, -⟩ | ⟨h, -⟩ <;> simp [h]
     have hu2 : u ∈ Q2 := by rcases hsu with ⟨-, rfl⟩ | ⟨-, rfl⟩ <;> assumption
     have hau : a u = 0 := by rcases hsu with ⟨-, rfl⟩ | ⟨-, rfl⟩ <;> assumption
     have hbu : b u = 0 := by rcases hsu with ⟨-, rfl⟩ | ⟨-, rfl⟩ <;> assumption
-    refine isRupert_vertex_coords_parc (O + r2) (-r2) (r1 - r2) (by rw [cross2_R3]; exact hρ) V Q2 G
+    refine isLocallyRupert_vertex_coords_parc (O + r2) (-r2) (r1 - r2) (by rw [cross2_R3]; exact hρ) V Q2 G
       xb (fun p => 1 - a p - b p) a (fun p hp => by rw [oblPt_R3]; exact hy p hp) h2V hGV hQ2G
       ha2 ha2' (fun p hp => by have := hG1 p hp; show 1 - a p - b p = 0; linarith)
       (fun p hp hpG => by have := hG1' p hp hpG; show 0 < 1 - a p - b p; linarith)
@@ -407,14 +407,14 @@ theorem isRupert_special_coords (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q1
   -- the level triangle at an end `u` of the edge, the other end and the middles hidden
   have level : ∀ (u u' : ℝ³) (s : ℝ), (u = v ∧ u' = w ∨ u = w ∧ u' = v) → (s = 1 ∨ s = -1) →
       u 2 = c → s * (u' 2 - c) < 0 → s * (m1 2 - c) < 0 → s * (m2 2 - c) < 0 →
-      0 < s * (g 2 - c) → IsRupert V := by
+      0 < s * (g 2 - c) → IsLocallyRupert V := by
     intro u u' s huu hs hu hu' hm1 hm2 hg
     have hau : a u = 0 ∧ b u = 0 := by
       rcases huu with ⟨rfl, -⟩ | ⟨rfl, -⟩ <;> exact ⟨by assumption, by assumption⟩
     have hau' : a u' = 0 ∧ b u' = 0 := by
       rcases huu with ⟨-, rfl⟩ | ⟨-, rfl⟩ <;> exact ⟨by assumption, by assumption⟩
     have huV : u ∈ V := by rcases huu with ⟨rfl, -⟩ | ⟨rfl, -⟩ <;> assumption
-    refine isRupert_levelTri_frame O r1 r2 hρ V c s hs ?_ ?_ ?_ (fun y hy' => ?_)
+    refine isLocallyRupert_levelTri_frame O r1 r2 hρ V c s hs ?_ ?_ ?_ (fun y hy' => ?_)
     · have := hy u huV; rw [hau.1, hau.2, hu] at this; rw [← this]; exact huV
     · have := hy xa hxaV; rw [hAx, hbxa] at this; rw [← this]; exact hxaV
     · have := hy xb hxbV; rw [haxb, hBx, ← hne] at this; rw [← this]; exact hxbV
@@ -580,7 +580,7 @@ set_option maxHeartbeats 8000000 in
 /-- **The special value, the edge vertical**, with `v` below `w`: the faces `Q1`, `Q2`
 (functionals `f1`, `f2`) contain the vertical line through `v`, and the plane of the third
 face `G` is parallel to the edge `v w` (`fG w = fG v`). -/
-private theorem isRupert_special_vertical_lt (V Q1 Q2 G : Finset ℝ³) (v w : ℝ³) (hvw : v 2 < w 2)
+private theorem isLocallyRupert_special_vertical_lt (V Q1 Q2 G : Finset ℝ³) (v w : ℝ³) (hvw : v 2 < w 2)
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hGV : G ⊆ V) (hint : Q1 ∩ Q2 = {v, w})
     (f1 f2 fG : ℝ³ →ᵃ[ℝ] ℝ)
     (z1 : ∀ p ∈ Q1, f1 p = 0) (n1 : ∀ p ∈ V, p ∉ Q1 → f1 p < 0)
@@ -594,7 +594,7 @@ private theorem isRupert_special_vertical_lt (V Q1 Q2 G : Finset ℝ³) (v w : �
     (hGm : ∀ p ∈ G, p = xa ∨ p = xb ∨ p = g)
     (hQ1m : ∀ p ∈ Q1, p = v ∨ p = w ∨ p = xa ∨ p = m1)
     (hQ2m : ∀ p ∈ Q2, p = v ∨ p = w ∨ p = xb ∨ p = m2)
-    (hlev : SpecLevel Q1 Q2 G v w xa xb (fun p => p 2)) : IsRupert V := by
+    (hlev : SpecLevel Q1 Q2 G v w xa xb (fun p => p 2)) : IsLocallyRupert V := by
   classical
   have hvi : v ∈ Q1 ∩ Q2 := by rw [hint]; simp
   have hwi : w ∈ Q1 ∩ Q2 := by rw [hint]; simp
@@ -725,7 +725,7 @@ private theorem isRupert_special_vertical_lt (V Q1 Q2 G : Finset ℝ³) (v w : �
       rw [this]; linarith
     have swap : ∀ p q z, oblPt O r2 r1 q p z = oblPt O r1 r2 p q z := by
       intro p q z; ext j; fin_cases j <;> simp [oblPt] <;> ring
-    refine isRupert_special_coords O r2 r1 hpos' V Q2 Q1 G v w hvw b a
+    refine isLocallyRupert_special_coords O r2 r1 hpos' V Q2 Q1 G v w hvw b a
       (fun p _ => by rw [swap]; exact hy p) h2V h1V hGV (by rw [Finset.inter_comm]; exact hint)
       ha2 ha2' hb1 hb1' (fun p hp => by rw [add_comm]; exact hG1 p hp)
       (fun p hp hpG => by rw [add_comm]; exact hG1' p hp hpG) hcol ?_ ?_ xb xa g m2 m1 hxb hxa hxbG
@@ -738,12 +738,12 @@ private theorem isRupert_special_vertical_lt (V Q1 Q2 G : Finset ℝ³) (v w : �
       simp only [Prod.mk.injEq] at e
       exact (hinj w (by simp)) hp hq (by simp only [Prod.mk.injEq]; exact ⟨e.2, e.1⟩)
     · exact hlev.swap
-  · exact isRupert_special_coords O r1 r2 hpos V Q1 Q2 G v w hvw a b (fun p _ => hy p) h1V h2V hGV
+  · exact isLocallyRupert_special_coords O r1 r2 hpos V Q1 Q2 G v w hvw a b (fun p _ => hy p) h1V h2V hGV
       hint hb1 hb1' ha2 ha2' hG1 hG1' hcol (hinj v (by simp)) (hinj w (by simp)) xa xb g m1 m2
       hxa hxb hxaG hxbG hgG hxa2 hxb1 hg1 hg2 hGm hQ1m hQ2m hlev
 
 /-- **The special value, the edge vertical** (either end of the edge below). -/
-theorem isRupert_special_vertical (V Q1 Q2 G : Finset ℝ³) (v w : ℝ³) (hvw2 : v 2 ≠ w 2)
+theorem isLocallyRupert_special_vertical (V Q1 Q2 G : Finset ℝ³) (v w : ℝ³) (hvw2 : v 2 ≠ w 2)
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hGV : G ⊆ V) (hint : Q1 ∩ Q2 = {v, w})
     (f1 f2 fG : ℝ³ →ᵃ[ℝ] ℝ)
     (z1 : ∀ p ∈ Q1, f1 p = 0) (n1 : ∀ p ∈ V, p ∉ Q1 → f1 p < 0)
@@ -757,11 +757,11 @@ theorem isRupert_special_vertical (V Q1 Q2 G : Finset ℝ³) (v w : ℝ³) (hvw2
     (hGm : ∀ p ∈ G, p = xa ∨ p = xb ∨ p = g)
     (hQ1m : ∀ p ∈ Q1, p = v ∨ p = w ∨ p = xa ∨ p = m1)
     (hQ2m : ∀ p ∈ Q2, p = v ∨ p = w ∨ p = xb ∨ p = m2)
-    (hlev : SpecLevel Q1 Q2 G v w xa xb (fun p => p 2)) : IsRupert V := by
+    (hlev : SpecLevel Q1 Q2 G v w xa xb (fun p => p 2)) : IsLocallyRupert V := by
   have hvi : v ∈ Q1 ∩ Q2 := by rw [hint]; simp
   have hwi : w ∈ Q1 ∩ Q2 := by rw [hint]; simp
   rcases lt_or_gt_of_ne hvw2 with hlt | hgt
-  · exact isRupert_special_vertical_lt V Q1 Q2 G v w hlt h1V h2V hGV hint f1 f2 fG z1 n1 z2 n2 zG nG
+  · exact isLocallyRupert_special_vertical_lt V Q1 Q2 G v w hlt h1V h2V hGV hint f1 f2 fG z1 n1 z2 n2 zG nG
       e1 e2 hspec hcol hpar xa xb g m1 m2 hxa hxb hxaG hxbG hgG hxa2 hxb1 hg1 hg2 hGm hQ1m hQ2m hlev
   · -- the line through `w` is the same vertical line
     have hw : ∀ (f : ℝ³ →ᵃ[ℝ] ℝ), f v = 0 → f (v + ez) = 0 → f w = 0 → f (w + ez) = 0 := by
@@ -773,7 +773,7 @@ theorem isRupert_special_vertical (V Q1 Q2 G : Finset ℝ³) (v w : ℝ³) (hvw2
       rw [k2, hw0]; rw [k1, h0] at h1; linarith
     have hv1 := (Finset.mem_inter.mp hvi).1; have hv2 := (Finset.mem_inter.mp hvi).2
     have hw1 := (Finset.mem_inter.mp hwi).1; have hw2 := (Finset.mem_inter.mp hwi).2
-    refine isRupert_special_vertical_lt V Q1 Q2 G w v hgt h1V h2V hGV
+    refine isLocallyRupert_special_vertical_lt V Q1 Q2 G w v hgt h1V h2V hGV
       (by rw [Finset.pair_comm]; exact hint) f1 f2 fG z1 n1 z2 n2 zG nG
       (hw f1 (z1 v hv1) e1 (z1 w hw1)) (hw f2 (z2 v hv2) e2 (z2 w hw2)) hspec.symm hcol
       (fun p hp q hq hpq h => hpar p hp q hq hpq (by rw [Finset.pair_comm v w]; exact h))
@@ -788,10 +788,10 @@ exactly the edge `v w`,
 and the plane of the third, `G = {xa, xb, g}` (functional `fG`), is parallel to that edge
 (`fG w = fG v`, the special value), with `G ∩ Q1 = {xa}`, `G ∩ Q2 = {xb}`. Each of `Q1`,
 `Q2` has at most one vertex besides `v`, `w` and `xa` (resp. `xb`), and no segment of `V`
-other than `v w` is parallel to `v w`. Then `V` is Rupert, with any ties, given `SpecLevel`
+other than `v w` is parallel to `v w`. Then `V` is locally Rupert, with any ties, given `SpecLevel`
 along `w - v` (at the triple tie the three tied corners do not leave all other face points
 strictly on one side). -/
-theorem isRupert_special (V Q1 Q2 G : Finset ℝ³) (v w : ℝ³) (hvw : v ≠ w)
+theorem isLocallyRupert_special (V Q1 Q2 G : Finset ℝ³) (v w : ℝ³) (hvw : v ≠ w)
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hGV : G ⊆ V) (hint : Q1 ∩ Q2 = {v, w})
     (f1 f2 fG : ℝ³ →ᵃ[ℝ] ℝ)
     (z1 : ∀ p ∈ Q1, f1 p = 0) (n1 : ∀ p ∈ V, p ∉ Q1 → f1 p < 0)
@@ -804,11 +804,11 @@ theorem isRupert_special (V Q1 Q2 G : Finset ℝ³) (v w : ℝ³) (hvw : v ≠ w
     (hGm : ∀ p ∈ G, p = xa ∨ p = xb ∨ p = g)
     (hQ1m : ∀ p ∈ Q1, p = v ∨ p = w ∨ p = xa ∨ p = m1)
     (hQ2m : ∀ p ∈ Q2, p = v ∨ p = w ∨ p = xb ∨ p = m2)
-    (hlev : SpecLevel Q1 Q2 G v w xa xb (fun p => ⟪p, w - v⟫)) : IsRupert V := by
+    (hlev : SpecLevel Q1 Q2 G v w xa xb (fun p => ⟪p, w - v⟫)) : IsLocallyRupert V := by
   classical
   have he : w - v ≠ 0 := sub_ne_zero.mpr hvw.symm
   obtain ⟨R, hR, r, hr, hRe⟩ := exists_rotation_to_ez_pos (w - v) he
-  apply isRupert_of_isRupert_image_rotation R hR
+  apply isLocallyRupert_of_isLocallyRupert_image_rotation R hR
   set gr := R.toEuclideanLin with hgr
   set I := so3Isometry hR with hI
   have hgI : ∀ p, gr p = I p := fun p => rfl
@@ -845,7 +845,7 @@ theorem isRupert_special (V Q1 Q2 G : Finset ℝ³) (v w : ℝ³) (hvw : v ≠ w
     intro S P h q hq; obtain ⟨p, hp, rfl⟩ := Finset.mem_image.mp hq; exact h p hp
   have hdiv : ∀ p q : ℝ³, ⟪p, w - v⟫ / r = ⟪q, w - v⟫ / r → ⟪p, w - v⟫ = ⟪q, w - v⟫ := by
     intro p q h; field_simp at h; exact h
-  refine isRupert_special_vertical (V.image gr) (Q1.image gr) (Q2.image gr) (G.image gr) (gr v) (gr w)
+  refine isLocallyRupert_special_vertical (V.image gr) (Q1.image gr) (Q2.image gr) (G.image gr) (gr v) (gr w)
     ?_ (Finset.image_subset_image h1V) (Finset.image_subset_image h2V)
     (Finset.image_subset_image hGV)
     (by rw [← Finset.image_inter _ _ hginj, hint, Finset.image_insert, Finset.image_singleton])
@@ -999,12 +999,12 @@ theorem specLevel_of_facet (x : Fin 7 → ℝ³) (hx : Function.Injective x) (A 
   rw [e1, sub_self, mul_zero] at key
   exact lt_irrefl _ key
 
-/-- **The special value for seven labelled points** (`isRupert_special` with `edgePar_of_cover`):
+/-- **The special value for seven labelled points** (`isLocallyRupert_special` with `edgePar_of_cover`):
 facets `A`, `B` through the edge `i0 i1`, the triangle `C = {ia, ib, ig}` with `fC` equal at
 `i0`, `i1`, at most one more vertex `j1` of `A` and `j2` of `B`, and the three faces
 separating every pair of labels but `i0`, `i1` (decidable), and `SpecFacet` (a face without
-middle, or a second facet through `ia ib`). Rupert, with any ties. -/
-theorem isRupert_special_index (x : Fin 7 → ℝ³) (hx : Function.Injective x)
+middle, or a second facet through `ia ib`). locally Rupert, with any ties. -/
+theorem isLocallyRupert_special_index (x : Fin 7 → ℝ³) (hx : Function.Injective x)
     (hgen : NoThreeCollinear (univ.image x)) (A B C : Finset (Fin 7)) (fA fB fC : ℝ³ →ᵃ[ℝ] ℝ)
     (hA : ∀ i, (i ∈ A → fA (x i) = 0) ∧ (i ∉ A → fA (x i) < 0))
     (hB : ∀ i, (i ∈ B → fB (x i) = 0) ∧ (i ∉ B → fB (x i) < 0))
@@ -1016,7 +1016,7 @@ theorem isRupert_special_index (x : Fin 7 → ℝ³) (hx : Function.Injective x)
     (hBm : ∀ i ∈ B, i = i0 ∨ i = i1 ∨ i = ib ∨ i = j2)
     (hsep : ∀ i j : Fin 7, i ≠ j → (i ∈ A ↔ j ∈ A) → (i ∈ B ↔ j ∈ B) → (i ∈ C ↔ j ∈ C) →
       (i = i0 ∧ j = i1) ∨ (i = i1 ∧ j = i0))
-    (hF : SpecFacet x A B C i0 i1 ia ib ig) : IsRupert (univ.image x) := by
+    (hF : SpecFacet x A B C i0 i1 ia ib ig) : IsLocallyRupert (univ.image x) := by
   classical
   have memQ : ∀ (P : Finset (Fin 7)) i, x i ∈ P.image x ↔ i ∈ P := fun P i => hx.mem_finset_image
   have sub : ∀ P : Finset (Fin 7), P.image x ⊆ univ.image x := fun P =>
@@ -1026,7 +1026,7 @@ theorem isRupert_special_index (x : Fin 7 → ℝ³) (hx : Function.Injective x)
     have h1 : i1 ∈ A ∩ B := by rw [hAB]; simp
     exact ⟨(Finset.mem_inter.mp h0).1, (Finset.mem_inter.mp h1).1, (Finset.mem_inter.mp h0).2,
       (Finset.mem_inter.mp h1).2⟩
-  refine isRupert_special (univ.image x) (A.image x) (B.image x) (C.image x) (x i0) (x i1)
+  refine isLocallyRupert_special (univ.image x) (A.image x) (B.image x) (C.image x) (x i0) (x i1)
     (fun h => h01 (hx h)) (sub A) (sub B) (sub C)
     (by rw [← Finset.image_inter A B hx, hAB, Finset.image_insert, Finset.image_singleton])
     fA fB fC (facet_zero_of_index hA) (facet_neg_of_index hA) (facet_zero_of_index hB)
@@ -1165,13 +1165,13 @@ private theorem two_middles {Q : Finset ℝ³} {x y n1 n2 mp mn : ℝ³} {c : �
 
 set_option maxHeartbeats 16000000 in
 /-- **The special value with three single corners, in frame coordinates.** As
-`isRupert_special_coords`, with the apex a single vertex `v` and `Q2` having at most one
-vertex besides `v` and `xb` (or `Q1` besides `v` and `xa`), and each at most two. Rupert,
+`isLocallyRupert_special_coords`, with the apex a single vertex `v` and `Q2` having at most one
+vertex besides `v` and `xb` (or `Q1` besides `v` and `xa`), and each at most two. locally Rupert,
 given `Tri3Level` at the triple tie of `v`, `xa`, `xb` (the bare level
 triangle at a corner where two faces of one sign meet, or a two-sided face shown in the
 sector chosen by the angle at its far corner). No condition on segments parallel to the
 view. -/
-theorem isRupert_special3_coords (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q1 Q2 G : Finset ℝ³)
+theorem isLocallyRupert_special3_coords (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q1 Q2 G : Finset ℝ³)
     (v : ℝ³) (a b : ℝ³ → ℝ) (hy : ∀ p ∈ V, p = oblPt O r1 r2 (a p) (b p) (p 2))
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hGV : G ⊆ V) (hint : Q1 ∩ Q2 = {v})
     (hb1 : ∀ p ∈ Q1, b p = 0) (hb1' : ∀ p ∈ V, p ∉ Q1 → 0 < b p)
@@ -1184,7 +1184,7 @@ theorem isRupert_special3_coords (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q
     (hQm : (∀ p ∈ Q2, p = v ∨ p = xb ∨ p = m2) ∨ (∀ p ∈ Q1, p = v ∨ p = xa ∨ p = m2))
     (n1 n2 n3 n4 : ℝ³) (hQ1n : ∀ p ∈ Q1, p = v ∨ p = xa ∨ p = n1 ∨ p = n2)
     (hQ2n : ∀ p ∈ Q2, p = v ∨ p = xb ∨ p = n3 ∨ p = n4)
-    (hlev : Tri3Level Q1 Q2 G v xa xb (fun p => p 2)) : IsRupert V := by
+    (hlev : Tri3Level Q1 Q2 G v xa xb (fun p => p 2)) : IsLocallyRupert V := by
   classical
   have hv1 : v ∈ Q1 := (Finset.mem_inter.mp (hint ▸ Finset.mem_singleton_self v)).1
   have hv2 : v ∈ Q2 := (Finset.mem_inter.mp (hint ▸ Finset.mem_singleton_self v)).2
@@ -1266,7 +1266,7 @@ theorem isRupert_special3_coords (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q
     rw [← hy g hgV, ← hy xa hxaV, ← hy xb hxbV] at key
     exact key
   -- the reading at the apex `v`
-  have readX : ∀ s : ℝ, (s = 1 ∨ s = -1) → s * xb 2 < s * xa 2 → IsRupert V := by
+  have readX : ∀ s : ℝ, (s = 1 ∨ s = -1) → s * xb 2 < s * xa 2 → IsLocallyRupert V := by
     intro s hs hAB
     obtain ⟨σ, hσ, hσD⟩ : ∃ σ : ℝ, (σ = 1 ∨ σ = -1) ∧
         0 < σ * s * (g 2 - xa 2 - b g * (xb 2 - xa 2)) := by
@@ -1275,7 +1275,7 @@ theorem isRupert_special3_coords (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q
       rcases lt_or_gt_of_ne hsD with h | h
       · exact ⟨-1, Or.inr rfl, by linarith only [h]⟩
       · exact ⟨1, Or.inl rfl, by linarith only [h]⟩
-    refine isRupert_vertex_coords_parc O r1 r2 hρ V Q1 Q2 v a b hy h1V h2V hint hb1 hb1' ha2 ha2'
+    refine isLocallyRupert_vertex_coords_parc O r1 r2 hρ V Q1 Q2 v a b hy h1V h2V hint hb1 hb1' ha2 ha2'
       ⟨xa, hxa, hxav⟩ ⟨xb, hxb, hxbv⟩ hcol s hs xa xb hxa hxb ?_ ?_
       (fun p hp hpa hpx => absurd (onlyxa p hp hpa) hpx)
       (fun q hq hqb hqx => absurd (onlyxb q hq hqb) hqx) hAB σ hσ
@@ -1306,7 +1306,7 @@ theorem isRupert_special3_coords (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q
       · exact Or.inl (hG1' y hy' hyG)
   -- the reading at the far corner `xa` (apex `xa`, faces `G` and `Q1`, far face `Q2`)
   have readY : (∀ p ∈ Q2, p = v ∨ p = xb ∨ p = m2) → ∀ s : ℝ, (s = 1 ∨ s = -1) →
-      s * v 2 < s * xb 2 → IsRupert V := by
+      s * v 2 < s * xb 2 → IsLocallyRupert V := by
     intro hQ2m s hs hAB
     -- the side of the middle of `Q2`
     obtain ⟨σ, hσ, hσD⟩ : ∃ σ : ℝ, (σ = 1 ∨ σ = -1) ∧ ∀ y ∈ Q2, y ∉ Q1 → y ∉ G →
@@ -1339,7 +1339,7 @@ theorem isRupert_special3_coords (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q
         · exact h1 hv1
         · exact hG hxbG
         · exact hm ⟨hy, h1, hG⟩
-    refine isRupert_vertex_coords_parc (O + r1) (r2 - r1) (-r1) (by rw [cross2_R2]; exact hρ) V G Q1
+    refine isLocallyRupert_vertex_coords_parc (O + r1) (r2 - r1) (-r1) (by rw [cross2_R2]; exact hρ) V G Q1
       xa b (fun p => 1 - a p - b p) (fun p hp => by rw [oblPt_R2]; exact hy p hp) hGV h1V hGQ1
       (fun p hp => by have := hG1 p hp; show 1 - a p - b p = 0; linarith)
       (fun p hp hpG => by have := hG1' p hp hpG; show 0 < 1 - a p - b p; linarith) hb1 hb1'
@@ -1373,7 +1373,7 @@ theorem isRupert_special3_coords (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q
       · left; linarith [ha2' y hy' hy2]
   -- the reading at the far corner `xb` (apex `xb`, faces `Q2` and `G`, far face `Q1`)
   have readZ : (∀ p ∈ Q1, p = v ∨ p = xa ∨ p = m2) → ∀ s : ℝ, (s = 1 ∨ s = -1) →
-      s * xa 2 < s * v 2 → IsRupert V := by
+      s * xa 2 < s * v 2 → IsLocallyRupert V := by
     intro hQ1m s hs hAB
     obtain ⟨σ, hσ, hσD⟩ : ∃ σ : ℝ, (σ = 1 ∨ σ = -1) ∧ ∀ y ∈ Q1, y ∉ Q2 → y ∉ G →
         0 < σ * s * ((y 2 - v 2) - a y * (xa 2 - v 2)) := by
@@ -1415,7 +1415,7 @@ theorem isRupert_special3_coords (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q
       intro p hp hpb
       have hp1 : p ∈ Q1 := by by_contra h; linarith [hb1' p (h2V hp) h]
       exact only p hp1 hp
-    refine isRupert_vertex_coords_parc (O + r2) (-r2) (r1 - r2) (by rw [cross2_R3]; exact hρ) V Q2 G
+    refine isLocallyRupert_vertex_coords_parc (O + r2) (-r2) (r1 - r2) (by rw [cross2_R3]; exact hρ) V Q2 G
       xb (fun p => 1 - a p - b p) a (fun p hp => by rw [oblPt_R3]; exact hy p hp) h2V hGV hQ2G
       ha2 ha2' (fun p hp => by have := hG1 p hp; show 1 - a p - b p = 0; linarith)
       (fun p hp hpG => by have := hG1' p hp hpG; show 0 < 1 - a p - b p; linarith)
@@ -1445,7 +1445,7 @@ theorem isRupert_special3_coords (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q
         rw [one_mul]; exact this
       · left; linarith [hb1' y hy' hy1]
   -- the triple tie
-  have triple : xa 2 = v 2 → xb 2 = v 2 → IsRupert V := by
+  have triple : xa 2 = v 2 → xb 2 = v 2 → IsLocallyRupert V := by
     intro exa exb
     have hGQ2 : ∀ p ∈ G, p ∈ Q2 → p = xb := fun p h1 h2 => by
       have : p ∈ Q2 ∩ G := Finset.mem_inter.mpr ⟨h2, h1⟩
@@ -1535,7 +1535,7 @@ theorem isRupert_special3_coords (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q
           rw [h1] at S1 <;> rw [h2] at S2
         · exact (L1 S1 S2 SG).elim
         · -- `Q1`, `G` on the side `τ`: the level triangle at `xa`
-          refine isRupert_levelTri_faces (O + r1) (r2 - r1) (-r1) (by rw [cross2_R2]; exact hρ) V
+          refine isLocallyRupert_levelTri_faces (O + r1) (r2 - r1) (-r1) (by rw [cross2_R2]; exact hρ) V
             G Q1 Q2 b (fun p => 1 - a p - b p) fa hGV h1V zG pG hb1 hb1'
             (fun p hp => by show b p + (1 - a p - b p) = 1; rw [ha2 p hp]; ring)
             (fun p hp h2 => by show b p + (1 - a p - b p) < 1; linarith [ha2' p hp h2])
@@ -1544,7 +1544,7 @@ theorem isRupert_special3_coords (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q
             (fun p hp a b => by have := S1 p hp b a; rw [neg_mul]; linarith)
             (fun p hp a b => S2 p hp b a)
         · -- `Q2`, `G` on the side `τ`: the level triangle at `xb`
-          refine isRupert_levelTri_faces (O + r2) (-r2) (r1 - r2) (by rw [cross2_R3]; exact hρ) V
+          refine isLocallyRupert_levelTri_faces (O + r2) (-r2) (r1 - r2) (by rw [cross2_R3]; exact hρ) V
             Q2 G Q1 (fun p => 1 - a p - b p) a fb h2V hGV ha2 ha2' zG pG
             (fun p hp => by show (1 - a p - b p) + a p = 1; rw [hb1 p hp]; ring)
             (fun p hp h1 => by show (1 - a p - b p) + a p < 1; linarith [hb1' p hp h1])
@@ -1554,7 +1554,7 @@ theorem isRupert_special3_coords (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q
             (fun p hp a b => by have := SG p hp b a; rw [neg_mul]; linarith)
             (fun p hp a b => S1 p hp a b)
         · -- `Q1`, `Q2` on the side `-τ`: the level triangle at `v`
-          refine isRupert_levelTri_faces O r1 r2 hρ V Q1 Q2 G a b hy h1V h2V hb1 hb1' ha2 ha2'
+          refine isLocallyRupert_levelTri_faces O r1 r2 hρ V Q1 Q2 G a b hy h1V h2V hb1 hb1' ha2 ha2'
             hG1 hG1' v xa xb ⟨hv1, hv2⟩ ⟨hxa, hxaG⟩ ⟨hxb, hxbG⟩ only (fun p h1 hG => hGQ1 p hG h1)
             (fun p h2 hG => hGQ2 p hG h2) (v 2) τ hτ rfl exa exb
             (fun p hp a b => by have := S1 p hp a b; rw [neg_mul] at this; linarith)
@@ -1567,7 +1567,7 @@ theorem isRupert_special3_coords (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q
         subst hσ
         obtain ⟨mp, hmp, hzp⟩ := P2
         obtain ⟨mn, hmn, hzn⟩ := N2
-        refine isRupert_levelTri_two_faces (O + r2) (-r2) (r1 - r2) (by rw [cross2_R3]; exact hρ) V
+        refine isLocallyRupert_levelTri_two_faces (O + r2) (-r2) (r1 - r2) (by rw [cross2_R3]; exact hρ) V
           Q2 G Q1 (fun p => 1 - a p - b p) a fb h2V hGV ha2 ha2' zG pG
           (fun p hp => by show (1 - a p - b p) + a p = 1; rw [hb1 p hp]; ring)
           (fun p hp h1 => by show (1 - a p - b p) + a p < 1; linarith [hb1' p hp h1])
@@ -1590,7 +1590,7 @@ theorem isRupert_special3_coords (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q
         subst hσ
         obtain ⟨mp, hmp, hzp⟩ := P1
         obtain ⟨mn, hmn, hzn⟩ := N1
-        refine isRupert_levelTri_two_faces O r1 r2 hρ V Q1 Q2 G a b hy h1V h2V hb1 hb1' ha2 ha2'
+        refine isLocallyRupert_levelTri_two_faces O r1 r2 hρ V Q1 Q2 G a b hy h1V h2V hb1 hb1' ha2 ha2'
           hG1 hG1' v xa xb ⟨hv1, hv2⟩ ⟨hxa, hxaG⟩ ⟨hxb, hxbG⟩ only (fun p h1 hG => hGQ1 p hG h1)
           (fun p h2 hG => hGQ2 p hG h2) (v 2) (-τ) hnτ rfl exa exb mp mn hmp hmn hzp hzn
           (two_middles hQ1n rfl exa hmp hmn hzp hzn) S2
@@ -1621,7 +1621,7 @@ set_option maxHeartbeats 8000000 in
 /-- **The special value with three single corners, the planes vertical.** `Q1`, `Q2`
 (functionals `f1`, `f2`) contain the vertical line through `v`, and the third face `G`
 contains `xa`, `xb` and the point `g` whose barycentric value in the view is 1. -/
-theorem isRupert_special3_vertical (V Q1 Q2 G : Finset ℝ³) (v : ℝ³)
+theorem isLocallyRupert_special3_vertical (V Q1 Q2 G : Finset ℝ³) (v : ℝ³)
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hGV : G ⊆ V) (hint : Q1 ∩ Q2 = {v})
     (f1 f2 fG : ℝ³ →ᵃ[ℝ] ℝ)
     (z1 : ∀ p ∈ Q1, f1 p = 0) (n1 : ∀ p ∈ V, p ∉ Q1 → f1 p < 0)
@@ -1636,7 +1636,7 @@ theorem isRupert_special3_vertical (V Q1 Q2 G : Finset ℝ³) (v : ℝ³)
     (k1 k2 k3 k4 : ℝ³) (hQ1n : ∀ p ∈ Q1, p = v ∨ p = xa ∨ p = k1 ∨ p = k2)
     (hQ2n : ∀ p ∈ Q2, p = v ∨ p = xb ∨ p = k3 ∨ p = k4)
     (hgb : f2 g / f2 xa + f1 g / f1 xb = 1)
-    (hlev : Tri3Level Q1 Q2 G v xa xb (fun p => p 2)) : IsRupert V := by
+    (hlev : Tri3Level Q1 Q2 G v xa xb (fun p => p 2)) : IsLocallyRupert V := by
   classical
   have hv1 : v ∈ Q1 := (Finset.mem_inter.mp (hint ▸ Finset.mem_singleton_self v)).1
   have hv2 : v ∈ Q2 := (Finset.mem_inter.mp (hint ▸ Finset.mem_singleton_self v)).2
@@ -1773,13 +1773,13 @@ theorem isRupert_special3_vertical (V Q1 Q2 G : Finset ℝ³) (v : ℝ³)
       rw [this]; linarith
     have swap : ∀ p q z, oblPt O r2 r1 q p z = oblPt O r1 r2 p q z := by
       intro p q z; ext j; fin_cases j <;> simp [oblPt] <;> ring
-    exact isRupert_special3_coords O r2 r1 hpos' V Q2 Q1 G v b a
+    exact isLocallyRupert_special3_coords O r2 r1 hpos' V Q2 Q1 G v b a
       (fun p _ => by rw [swap]; exact hy p) h2V h1V hGV (by rw [Finset.inter_comm]; exact hint)
       ha2 ha2' hb1 hb1' (fun p hp => by rw [add_comm]; exact hG1 p hp)
       (fun p hp hpG => by rw [add_comm]; exact hG1' p hp hpG) hcol xb xa g m hxb hxa hxbG hxaG hgG
       hg2 hg1 (fun p hp => by rcases hGm p hp with h | h | h <;> simp [h]) hQm.symm
       k3 k4 k1 k2 hQ2n hQ1n hlev.swap
-  · exact isRupert_special3_coords O r1 r2 hpos V Q1 Q2 G v a b (fun p _ => hy p) h1V h2V hGV
+  · exact isLocallyRupert_special3_coords O r1 r2 hpos V Q1 Q2 G v a b (fun p _ => hy p) h1V h2V hGV
       hint hb1 hb1' ha2 ha2' hG1 hG1' hcol xa xb g m hxa hxb hxaG hxbG hgG hg1 hg2 hGm hQm
       k1 k2 k3 k4 hQ1n hQ2n hlev
 
@@ -1788,10 +1788,10 @@ set_option maxHeartbeats 8000000 in
 (functionals `f1`, `f2`) meet in the single vertex `v`; the third facet `G` is the triangle `xa xb g` with
 `xa ∈ Q1`, `xb ∈ Q2`, and `g` has barycentric value 1 in the view along the line of the
 planes of `Q1`, `Q2` (Lemma T′'s special value); `Q2` has at most one vertex besides `v`,
-`xb` (or `Q1` besides `v`, `xa`), and each at most two. Then `V` is Rupert, with any ties,
+`xb` (or `Q1` besides `v`, `xa`), and each at most two. Then `V` is locally Rupert, with any ties,
 given `Tri3Level` for every depth direction. No condition on segments parallel to the
 view. -/
-theorem isRupert_special3 (V Q1 Q2 G : Finset ℝ³) (v : ℝ³)
+theorem isLocallyRupert_special3 (V Q1 Q2 G : Finset ℝ³) (v : ℝ³)
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hGV : G ⊆ V) (hint : Q1 ∩ Q2 = {v})
     (f1 f2 fG : ℝ³ →ᵃ[ℝ] ℝ)
     (z1 : ∀ p ∈ Q1, f1 p = 0) (n1 : ∀ p ∈ V, p ∉ Q1 → f1 p < 0)
@@ -1805,7 +1805,7 @@ theorem isRupert_special3 (V Q1 Q2 G : Finset ℝ³) (v : ℝ³)
     (k1 k2 k3 k4 : ℝ³) (hQ1n : ∀ p ∈ Q1, p = v ∨ p = xa ∨ p = k1 ∨ p = k2)
     (hQ2n : ∀ p ∈ Q2, p = v ∨ p = xb ∨ p = k3 ∨ p = k4)
     (hgb : f2 g / f2 xa + f1 g / f1 xb = 1)
-    (hlev : ∀ e : ℝ³, Tri3Level Q1 Q2 G v xa xb (fun p => ⟪p, e⟫)) : IsRupert V := by
+    (hlev : ∀ e : ℝ³, Tri3Level Q1 Q2 G v xa xb (fun p => ⟪p, e⟫)) : IsLocallyRupert V := by
   classical
   have hv1 : v ∈ Q1 := (Finset.mem_inter.mp (hint ▸ Finset.mem_singleton_self v)).1
   have hv2 : v ∈ Q2 := (Finset.mem_inter.mp (hint ▸ Finset.mem_singleton_self v)).2
@@ -1852,7 +1852,7 @@ theorem isRupert_special3 (V Q1 Q2 G : Finset ℝ³) (v : ℝ³)
     nlinarith only [key, hn1, hn2]
   -- rotate the line to the vertical
   obtain ⟨R, hR, r, hr, hRe⟩ := exists_rotation_to_ez_pos e hne
-  apply isRupert_of_isRupert_image_rotation R hR
+  apply isLocallyRupert_of_isLocallyRupert_image_rotation R hR
   set gr := R.toEuclideanLin with hgr
   set I := so3Isometry hR with hI
   have hgI : ∀ p, gr p = I p := fun p => rfl
@@ -1883,7 +1883,7 @@ theorem isRupert_special3 (V Q1 Q2 G : Finset ℝ³) (v : ℝ³)
       Finset.mem_image_of_mem gr⟩
   have allg : ∀ (S : Finset ℝ³) (P : ℝ³ → Prop), (∀ p ∈ S, P (gr p)) → ∀ q ∈ S.image gr, P q := by
     intro S P h q hq; obtain ⟨p, hp, rfl⟩ := Finset.mem_image.mp hq; exact h p hp
-  refine isRupert_special3_vertical (V.image gr) (Q1.image gr) (Q2.image gr) (G.image gr) (gr v)
+  refine isLocallyRupert_special3_vertical (V.image gr) (Q1.image gr) (Q2.image gr) (G.image gr) (gr v)
     (Finset.image_subset_image h1V) (Finset.image_subset_image h2V)
     (Finset.image_subset_image hGV)
     (by rw [← Finset.image_inter _ _ hginj, hint, Finset.image_singleton]) F1 F2 FG
@@ -2032,11 +2032,11 @@ theorem tri3Level_of_facet (x : Fin 7 → ℝ³) (hx : Function.Injective x) (A 
       simp only [hh] at key this; linarith
     exact ⟨fun _ c2 cG => noBC c2 cG, fun c2 cG _ _ => noBC c2 cG, fun _ _ => notTwo2⟩
 
-/-- **`isRupert_special3` for seven labelled points**: facets `A`, `B` meeting in `iv`, the
+/-- **`isLocallyRupert_special3` for seven labelled points**: facets `A`, `B` meeting in `iv`, the
 triangle `C = {ia, ib, ig}` with `ig` at barycentric value 1 in the view of `A`, `B`, at most
 one more vertex `j` of `B`, at most two `k1`, `k2` of `A`, and `Tri3Facet` (a second facet
-through an edge of the level triangle). Rupert, with any ties. -/
-theorem isRupert_special3_index (x : Fin 7 → ℝ³) (hx : Function.Injective x)
+through an edge of the level triangle). locally Rupert, with any ties. -/
+theorem isLocallyRupert_special3_index (x : Fin 7 → ℝ³) (hx : Function.Injective x)
     (hgen : NoThreeCollinear (univ.image x)) (A B C : Finset (Fin 7)) (fA fB fC : ℝ³ →ᵃ[ℝ] ℝ)
     (hA : ∀ i, (i ∈ A → fA (x i) = 0) ∧ (i ∉ A → fA (x i) < 0))
     (hB : ∀ i, (i ∈ B → fB (x i) = 0) ∧ (i ∉ B → fB (x i) < 0))
@@ -2047,12 +2047,12 @@ theorem isRupert_special3_index (x : Fin 7 → ℝ³) (hx : Function.Injective x
     (hm : ∀ i ∈ B, i = iv ∨ i = ib ∨ i = j) (k1 k2 : Fin 7)
     (hAk : ∀ i ∈ A, i = iv ∨ i = ia ∨ i = k1 ∨ i = k2)
     (hgb : fB (x ig) / fB (x ia) + fA (x ig) / fA (x ib) = 1)
-    (hF : Tri3Facet x A B C iv ia ib ig) : IsRupert (univ.image x) := by
+    (hF : Tri3Facet x A B C iv ia ib ig) : IsLocallyRupert (univ.image x) := by
   classical
   have memQ : ∀ (P : Finset (Fin 7)) i, x i ∈ P.image x ↔ i ∈ P := fun P i => hx.mem_finset_image
   have sub : ∀ P : Finset (Fin 7), P.image x ⊆ univ.image x := fun P =>
     Finset.image_subset_image (Finset.subset_univ P)
-  refine isRupert_special3 (univ.image x) (A.image x) (B.image x) (C.image x) (x iv) (sub A) (sub B)
+  refine isLocallyRupert_special3 (univ.image x) (A.image x) (B.image x) (C.image x) (x iv) (sub A) (sub B)
     (sub C) (by rw [← Finset.image_inter A B hx, hAB, Finset.image_singleton])
     fA fB fC (facet_zero_of_index hA) (facet_neg_of_index hA) (facet_zero_of_index hB)
     (facet_neg_of_index hB) (facet_zero_of_index hC) (facet_neg_of_index hC) hgen

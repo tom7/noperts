@@ -105,7 +105,7 @@ theorem _root_.MinimalityExtra.HasTriangularShadow.hasInwardMotion {V : Finset â
     rw [hco]; exact hin v hv hvW.1 hvW.2.1 hvW.2.2
 
 theorem _root_.MinimalityExtra.triangularShadowIsLocallyRupert : MinimalityExtra.TriangularShadowIsLocallyRupert := fun _ h =>
-  MinimalityExtra.isLocallyRupert_of_hasInwardMotion h.hasInwardMotion
+  h.hasInwardMotion.isLocallyRupert
 
 /-! ### Three planes through one direction -/
 

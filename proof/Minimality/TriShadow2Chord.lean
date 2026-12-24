@@ -10,8 +10,8 @@ public import Minimality.TriShadow2
 `isRupert_triShadow2` with the tilt `-s α r1 + s β r2` (`α, β > 0`) and the
 far-side test given as `TiltOK` (see `TriShadowChord.lean`).
 
-`isRupert_triShadow2_gen_tilt` allows the far ends to tie, with three modes in place of
-`s z_B < s z_A`; `isRupert_triShadow2_tilt` (here) and `isRupert_triShadow2_gen`
+`isLocallyRupert_triShadow2_gen_tilt` allows the far ends to tie, with three modes in place of
+`s z_B < s z_A`; `isLocallyRupert_triShadow2_tilt` (here) and `isRupert_triShadow2_gen`
 (`TriTie.lean`) are its special cases. It rests on one sequence fact
 (`localMax_unique_of_run`): if every position of a cyclic sequence outside a run has a
 strictly larger neighbour, and the run has no interior local minimum, the local maximum
@@ -162,8 +162,8 @@ theorem runSeq_localMax {K L c : ℕ} [NeZero K] {s : ℝ} {z : ZMod K → ℝ}
     (fun l h1 h2 => min_lt_iff.mpr ((h.2 l (Finset.mem_Ioo.mpr ⟨by omega, h2⟩)).imp id id))
 
 set_option maxHeartbeats 4000000 in
-/-- **Lemma T over an edge, general mixed tilt, the tie allowed.** As `isRupert_triShadow2_tilt` with the modes of `isRupert_triShadow2_gen` in place of `s z_B < s z_A`. -/
-theorem isRupert_triShadow2_gen_tilt (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n : ℕ}
+/-- **Lemma T over an edge, general mixed tilt, the tie allowed.** As `isLocallyRupert_triShadow2_tilt` with the modes of `isRupert_triShadow2_gen` in place of `s z_B < s z_A`. -/
+theorem isLocallyRupert_triShadow2_gen_tilt (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n : ℕ}
     (hm : 1 ≤ m) (hn : 1 ≤ n) (s : ℝ) (hs : s = 1 ∨ s = -1) {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (ca cz cb dz : ℕ → ℝ)
     (hca0 : ca 0 = 0) (hcb0 : cb 0 = 0) (hap : s * dz 0 < s * cz 0)
     (hca : ∀ l, l < m → ca l < ca (l + 1)) (hcb : ∀ l, l < n → cb l < cb (l + 1))
@@ -181,7 +181,7 @@ theorem isRupert_triShadow2_gen_tilt (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) 
         y ≠ oblPt O r1 r2 0 (cb l) (dz l) →
         s * ((cb l - cb (l + 1)) * (z - dz (l + 1)) - (dz l - dz (l + 1)) * (b - cb (l + 1))) < 0))
     (hmode : s * dz n < s * cz m ∨ (∀ l, l < m → s * cz l < s * cz (l + 1)) ∨
-      (∀ j, j < n → s * dz (j + 1) < s * dz j)) : IsRupert V := by
+      (∀ j, j < n → s * dz (j + 1) < s * dz j)) : IsLocallyRupert V := by
   have hNZ : NeZero (m + n + 2) := ⟨by omega⟩
   have hval : ∀ v : ℕ, v < m + n + 2 → ((v : ZMod (m + n + 2))).val = v := fun v hv => by
     rw [ZMod.val_natCast, Nat.mod_eq_of_lt hv]
@@ -453,14 +453,14 @@ theorem isRupert_triShadow2_gen_tilt (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) 
         simp only [zero_add]
         exact min_lt_iff.mp (hconcZ l (by omega) h2)
   obtain ⟨L, c, -, hR⟩ := hrun
-  exact isRupert_of_tilted_localMax V ez v hez (k := m + n + 2) (by omega) x hxV hcyc hrest s hs
+  exact isLocallyRupert_of_tilted_localMax V ez v hez (k := m + n + 2) (by omega) x hxV hcyc hrest s hs
     (RunSeq (m + n + 2) L c s) (isOpen_runSeq _ _ _ s) (fun z k hk hz => runSeq_smul hk hz)
     (by rw [show (fun i => ⟪x i, ez⟫) = Z from funext hdepth]; exact hR)
     (fun z hz => runSeq_localMax hz)
 
 set_option maxHeartbeats 4000000 in
 /-- **Lemma T over an edge, general mixed tilt.** -/
-theorem isRupert_triShadow2_tilt (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n : ℕ}
+theorem isLocallyRupert_triShadow2_tilt (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n : ℕ}
     (hm : 1 ≤ m) (hn : 1 ≤ n) (s : ℝ) (hs : s = 1 ∨ s = -1) {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (ca cz cb dz : ℕ → ℝ)
     (hca0 : ca 0 = 0) (hcb0 : cb 0 = 0) (hap : s * dz 0 < s * cz 0)
     (hca : ∀ l, l < m → ca l < ca (l + 1)) (hcb : ∀ l, l < n → cb l < cb (l + 1))
@@ -477,8 +477,8 @@ theorem isRupert_triShadow2_tilt (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n
       (a = 0 → ∀ l, l < n → y ≠ oblPt O r1 r2 0 (cb (l + 1)) (dz (l + 1)) →
         y ≠ oblPt O r1 r2 0 (cb l) (dz l) →
         s * ((cb l - cb (l + 1)) * (z - dz (l + 1)) - (dz l - dz (l + 1)) * (b - cb (l + 1))) < 0))
-    (hAB : s * dz n < s * cz m) : IsRupert V := by
-  exact isRupert_triShadow2_gen_tilt O r1 r2 hρ hm hn s hs hα hβ ca cz cb dz hca0 hcb0 hap hca hcb V
+    (hAB : s * dz n < s * cz m) : IsLocallyRupert V := by
+  exact isLocallyRupert_triShadow2_gen_tilt O r1 r2 hρ hm hn s hs hα hβ ca cz cb dz hca0 hcb0 hap hca hcb V
     hC1V hC2V hVc (Or.inl hAB)
 
 end Minimality

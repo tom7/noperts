@@ -83,7 +83,7 @@ theorem slx_isRupert (t : ℝ) (h0 : 0 < t) (h1 : t < 1) : IsRupert (univ.image 
     have := congrArg (fun v : ℝ³ => v 1) h
     simp [SLW] at this
     linarith
-  exact Minimality.isRupert_of_tiltCert _ (SLW t) hw ω τ fun y hy => sl_tiltCert _ _ _ _ _ (hc y hy)
+  exact (Minimality.isLocallyRupert_of_tiltCert _ (SLW t) hw ω τ fun y hy => sl_tiltCert _ _ _ _ _ (hc y hy)).isRupert
 
 theorem septopertClassicIsLimitOfRupert : SeptopertClassicIsLimitOfRupert := by
   intro ε hε

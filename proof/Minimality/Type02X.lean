@@ -232,9 +232,9 @@ private theorem vel_xy (h12 : G.a12 = 0) (wx wy tx ty : ℝ) (p : C3) :
     ring
 
 set_option maxHeartbeats 1600000 in
-/-- **The corner wedge** in the frame `diag(a, b, gg)`: the corner wedge is Rupert. -/
+/-- **The corner wedge** in the frame `diag(a, b, gg)`: the corner wedge is locally Rupert. -/
 theorem wedge_rupert (ρ : ℝ) (hρ : 0 < ρ) (hρ1 : ρ < 1) (h12 : G.a12 = 0)
-    (hpt : G.ptC = wpts ρ) : IsRupert (Finset.univ.image x) := by
+    (hpt : G.ptC = wpts ρ) : IsLocallyRupert (Finset.univ.image x) := by
   have ha : 0 < G.a11 := by
     have h := G.GG_self_pos ⟨1, 0, 0⟩ (Or.inl one_ne_zero)
     simpa [GG, Gf] using h

@@ -168,11 +168,11 @@ theorem hasInwardMotion_of_pyramid (V : Finset ℝ³) (E : ℝ³)
   · rw [hvE, one_smul, add_sub_cancel]
 
 /-- `hasInwardMotion_of_pyramid`, as a passage. -/
-theorem isRupert_of_pyramid (V : Finset ℝ³) (E : ℝ³)
+theorem isLocallyRupert_of_pyramid (V : Finset ℝ³) (E : ℝ³)
     (hint : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty)
     (hplane : Coplanar ℝ ((V.erase E : Finset ℝ³) : Set ℝ³)) :
-    IsRupert V :=
-  (hasInwardMotion_of_pyramid V E hint hplane).isRupert
+    IsLocallyRupert V :=
+  (hasInwardMotion_of_pyramid V E hint hplane).isLocallyRupert
 
 /-- A point of the relative interior of a polytope is a combination of all its
 points with positive weights. -/

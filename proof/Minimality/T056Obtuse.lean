@@ -13,7 +13,7 @@ The obtuse remainder of `T056`:
   `b56 = x 6 - x 5` and `b* = x 6 - P` (`P = x 0 + α₂ (x 5 - x 0) + β₂ (x 6 - x 0) = x 2 - γ₂ u`).
 * `isRupert_T056_view56p` (`T1A`: `b = x 6 - x 5`, `d1 = u`, `d2 = 0`, rims `![0, 4, 3, 2]` / `![0, 4, 3, 2, 1]`).
 * `isRupert_T056_view56m` (`T1B`: `b = x 6 - x 5`, `d1 = -u`, `d2 = 0`, rims `![0, 4, 3, 2]` / `![0, 4, 3, 2, 1]`).
-* `isRupert_T056_bStar_gt` (`β₂ > 1`: `b*`, `d1 = -u`, `d2 = -(x 5 - x 0)`, triangle rim `![2, 5, 3]` via `silL_of_cell` + `s0x_sil_isRupert_lex`).
+* `isRupert_T056_bStar_gt` (`β₂ > 1`: `b*`, `d1 = -u`, `d2 = -(x 5 - x 0)`, triangle rim `![2, 5, 3]` via `silL_of_cell` + `s0x_sil_isLocallyRupert_lex`).
 * `isRupert_T056_bStar_lt` (`β₂ < 1`: `b*`, `d1 = -u`, `d2 = x 5 - x 0`, rims `![0, 4, 3, 2]` / `![0, 4, 3, 2, 1]`).
 * `isRupert_T056_bStar_eq1` (`β₂ = 1`: `b*`, `d1 = x 6 - x 0`, `d2 = -u`, rim `![0, 2, 3, 4]`).
 * `isRupert_T056_obtuse`: combined dispatcher over `T1A`, `T1B`, and `β₂ < 1 / = 1 / > 1`.
@@ -201,7 +201,7 @@ private theorem isRupert_T056_bStar_gt {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S
   have hR : RobUni (fun i : ZMod 3 => ⟪x (c253 i), b + ε • d1 + ε ^ 2 • d2⟫) := by
     intro B b' c' d' hb' hbc' hcd' hd'
     omega
-  exact s0x_sil_isRupert_lex (by norm_num : 3 ≤ 3) hx inj_c253 hne D hR
+  exact (s0x_sil_isLocallyRupert_lex (by norm_num : 3 ≤ 3) hx inj_c253 hne D hR).isRupert
 
 /-! ## Route T2' (`β₂ < 1`): rims `![0, 4, 3, 2]` / `![0, 4, 3, 2, 1]` -/
 

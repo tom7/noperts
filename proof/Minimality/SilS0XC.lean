@@ -175,7 +175,7 @@ theorem s0x_seg_rupert {k : ℕ} [NeZero k] (F : S0xFac m S x) (hx : Function.In
         fun h => Or.inl (by rw [hu]; linarith [l2 h])⟩
   obtain ⟨D⟩ := s0x_silL (k := k) F hcyc hfac
   have hu0 : x s.j - x s.i ≠ 0 := fun h => hij (hx (sub_eq_zero.1 h)).symm
-  exact s0x_sil_isRupert_lex hk hx hc hu0 D hU
+  exact (s0x_sil_isLocallyRupert_lex hk hx hc hu0 D hU).isRupert
 
 /-! ### Line views -/
 
@@ -239,7 +239,7 @@ theorem s0x_lin_rupert {k : ℕ} [NeZero k] (F : S0xFac m S x) (hx : Function.In
     obtain ⟨a, b⟩ := hstr t htX htY
     exact ⟨fun h => Or.inl (a h), fun h => Or.inl (by linarith [b h])⟩
   obtain ⟨D⟩ := s0x_silL (k := k) F hcyc hfac
-  exact s0x_sil_isRupert_lex hk hx hc hu0 D hU
+  exact (s0x_sil_isLocallyRupert_lex hk hx hc hu0 D hU).isRupert
 
 end H21
 end Minimality

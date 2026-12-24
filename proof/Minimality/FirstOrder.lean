@@ -1,6 +1,7 @@
 module
 
 public import Minimality.Basic
+public import Rupert.Local
 public import Mathlib.Analysis.Calculus.Deriv.Inv
 public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.Analysis.Calculus.Deriv.Mul
@@ -277,11 +278,17 @@ theorem HasInwardMotion.exists_passages_near {V : Finset ℝ³} (h : HasInwardMo
   rwa [outerShadow_eq_innerShadow, innerShadow_image, innerShadow_image, one_mul,
     ← outerShadow_eq_innerShadow] at hs
 
-/-- **Lemma 1, Rupert form**: a solid with an inward motion is Rupert. -/
-theorem HasInwardMotion.isRupert {V : Finset ℝ³} (h : HasInwardMotion V) : IsRupert V := by
+/-- **Lemma 1, Rupert form**: a solid with an inward motion is locally Rupert. -/
+theorem HasInwardMotion.isLocallyRupert {V : Finset ℝ³} (h : HasInwardMotion V) :
+    IsLocallyRupert V := by
   obtain ⟨R₂, hR₂, hnear⟩ := h.exists_passages_near
-  obtain ⟨R₁, hR₁, o, -, -, hsub⟩ := hnear 1 one_pos
-  exact (isRupert_iff_shadows V).mpr ⟨R₁, hR₁, o, R₂, hR₂, hsub⟩
+  intro ε hε
+  obtain ⟨R₁, hR₁, o, hR, ho, hsub⟩ := hnear ε hε
+  exact ⟨R₁, hR₁, o, R₂, hR₂, hR, ho, hsub⟩
+
+/-- A solid with an inward motion is Rupert. -/
+theorem HasInwardMotion.isRupert {V : Finset ℝ³} (h : HasInwardMotion V) : IsRupert V :=
+  h.isLocallyRupert.isRupert
 
 /-- A strictly inward first-order motion at the view of a rotation `Q`. -/
 theorem hasInwardMotion_of_firstOrderInward_image (V : Finset ℝ³) (Q : Matrix (Fin 3) (Fin 3) ℝ)
@@ -290,10 +297,10 @@ theorem hasInwardMotion_of_firstOrderInward_image (V : Finset ℝ³) (Q : Matrix
   ⟨Q, hQ, ω, τ, h⟩
 
 /-- `hasInwardMotion_of_firstOrderInward_image`, as a passage. -/
-theorem isRupert_of_firstOrderInward_image (V : Finset ℝ³) (Q : Matrix (Fin 3) (Fin 3) ℝ)
+theorem isLocallyRupert_of_firstOrderInward_image (V : Finset ℝ³) (Q : Matrix (Fin 3) (Fin 3) ℝ)
     (hQ : Q ∈ SO3) (ω τ : ℝ³) (h : FirstOrderInward (V.image Q.toEuclideanLin) ω τ) :
-    IsRupert V :=
-  (hasInwardMotion_of_firstOrderInward_image V Q hQ ω τ h).isRupert
+    IsLocallyRupert V :=
+  (hasInwardMotion_of_firstOrderInward_image V Q hQ ω τ h).isLocallyRupert
 
 /-- Having an inward motion is invariant under rotating the points. -/
 theorem hasInwardMotion_of_hasInwardMotion_image_rotation (R : Matrix (Fin 3) (Fin 3) ℝ)

@@ -1,11 +1,13 @@
 module
 
+public import Mathlib.Analysis.Convex.Independent
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Data.Fintype.Basic
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.LinearAlgebra.CrossProduct
 public import MainTheorem
+public import Rupert.LocallyRupert
 public import Mathlib.Analysis.Convex.Intrinsic
 public import Mathlib.Analysis.Convex.Extreme
 public import Mathlib.LinearAlgebra.LinearIndependent.Basic
@@ -16,7 +18,8 @@ public import Mathlib.LinearAlgebra.LinearIndependent.Basic
 `MainTheorem.lean` defines the Rupert property and states the target
 `AnySevenVertexNopertIsSimplicial`: Every 7-vertex Nopert has only triangular faces. This file
 collects results found along the way that are of interest on their own. Each is a `def ... : Prop`
-in the style of `MainTheorem.lean`, using only Mathlib and that file. The proofs are in
+in the style of `MainTheorem.lean`, using only Mathlib, that file and the definition of
+locally Rupert solids (`Rupert/LocallyRupert.lean`). The proofs are in
 `MinimalityExtra/`, tied together in `ProofOfMinimalityExtra.lean`.
 
 ## Terms
@@ -1975,6 +1978,50 @@ def CentralRigidNopertIsRobust : Prop :=
       ∀ o, ShadowFits v Ri o Ro → Ri = Ro ∨ Ri = !![-1, 0, 0; 0, -1, 0; 0, 0, 1] * Ro) →
     ∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin n → ℝ³, (∀ i, ‖w i - v i‖ < ε) → ¬ IsRupert (Finset.univ.image w)
 
+/-- **Noperts that stay Noperts while they keep their rotations.** A solid with a rotation symmetry is a
+limit of Rupert solids (`SymmetricIsLimitOfRupert`), so it is not robust under all small moves. It can be
+robust under the moves that keep its rotations. Let `H` be a set of rotations (for example all rotation
+symmetries of `v`). Suppose that `v` is rigid to first order at every view, and that a shadow fits into a
+shadow, even with contact, only if the inner copy is the outer copy turned by some `h` in `H` first, or,
+for a centrally symmetric `v`, this followed by the half-turn about the viewing direction. Then every
+point family `w` close to `v` that is symmetric under `H` is a Nopert. The axes of `w` may be shifted: each
+`h` need only map the points of `w` to themselves after a translation. No central symmetry of `w` is
+required.
+
+`H` need not be finite or a group. If `v` itself is not symmetric under `H`, there is no such `w` close to
+`v`. With `H = {1}` this contains `RigidNopertIsRobust` and `CentralRigidNopertIsRobust`. Rigidity excludes
+mirror symmetries (`RigidHasNoMirror`). No solid has been proved to satisfy the hypotheses. -/
+def RigidNopertIsRobustInClass : Prop :=
+  ∀ (n : ℕ) (v : Fin n → ℝ³) (H : Set (Matrix (Fin 3) (Fin 3) ℝ)), 0 < n → RigidToFirstOrder v →
+    (∀ Ri ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ, ∀ Ro ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,
+      ∀ o, ShadowFits v Ri o Ro → ∃ h ∈ H, Ri = Ro * h ∨
+        (∃ c : ℝ³, ∀ i, ∃ j, v j = (2 : ℝ) • c - v i) ∧ Ri = !![-1, 0, 0; 0, -1, 0; 0, 0, 1] * Ro * h) →
+    ∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin n → ℝ³, (∀ i, ‖w i - v i‖ < ε) →
+      (∀ h ∈ H, ∃ b : ℝ³, Set.MapsTo (fun x => h.toEuclideanLin x + b) (Set.range w) (Set.range w)) →
+      ¬ IsRupert (Finset.univ.image w)
+
+/-- **A mirror symmetry excludes rigidity.** Look along the normal `m` of the mirror plane through `c`.
+Each corner of the shadow then lies under two mirror images (or one point of the plane), and a rotation
+about an axis in the mirror plane moves them in opposite directions. -/
+def RigidHasNoMirror : Prop :=
+  ∀ (n : ℕ) (v : Fin n → ℝ³) (c m : ℝ³), 0 < n → ‖m‖ = 1 →
+    (∀ i, ∃ j, v j = v i - (2 * ⟪m, v i - c⟫) • m) → ¬ RigidToFirstOrder v
+
+/-- **Such a Nopert is not isolated.** Suppose that the solid `v` satisfies the hypotheses of
+`RigidNopertIsRobustInClass` for a set `H` of rotation symmetries of `v` with a common axis direction `e`.
+Then there are Noperts arbitrarily close to `v` that are not similar to `v`: stretch `v` along `e`. -/
+def RigidNopertWithAxisIsNotIsolated : Prop :=
+  ∀ (n : ℕ) (v : Fin n → ℝ³) (H : Set (Matrix (Fin 3) (Fin 3) ℝ)) (e : ℝ³), e ≠ 0 →
+    (interior (convexHull ℝ (Set.range v))).Nonempty →
+    (∀ h ∈ H, h ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ ∧ h.toEuclideanLin e = e ∧
+      ∃ b : ℝ³, Set.MapsTo (fun x => h.toEuclideanLin x + b) (Set.range v) (Set.range v)) →
+    RigidToFirstOrder v →
+    (∀ Ri ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ, ∀ Ro ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,
+      ∀ o, ShadowFits v Ri o Ro → ∃ h ∈ H, Ri = Ro * h ∨
+        (∃ c : ℝ³, ∀ i, ∃ j, v j = (2 : ℝ) • c - v i) ∧ Ri = !![-1, 0, 0; 0, -1, 0; 0, 0, 1] * Ro * h) →
+    ∀ ε : ℝ, 0 < ε → ∃ w : Fin n → ℝ³, (∀ i, ‖w i - v i‖ < ε) ∧ ¬ IsRupert (Finset.univ.image w) ∧
+      ¬ ∃ (r : ℝ) (f : ℝ³ →ᵃⁱ[ℝ] ℝ³), Set.range w = (fun x => r • f x) '' Set.range v
+
 /-- **The Septopert is a limit of Rupert shapes.** The points are the vertices of the Septopert with
 integer coordinates. The symmetry is the cyclic permutation of the coordinates. -/
 def SeptopertIsLimitOfRupert : Prop :=
@@ -2042,21 +2089,9 @@ end EqualWidth
 
 section LocallyRupert
 
-/-- `vs` is *locally Rupert* if it has passages arbitrarily close to the trivial position, where
-both copies are turned the same way and nothing moves: For every `ε > 0` there is a passage whose
-inner and outer rotations differ by less than `ε` in every entry, and whose offset is shorter than
-`ε`. The trivial position itself is never a passage. The conditions are those of `IsRupert`, with
-the two bounds added. -/
-def IsLocallyRupert (vs : Finset ℝ³) : Prop :=
-  ∀ ε : ℝ, 0 < ε →
-    ∃ inner_rotation ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,
-    ∃ inner_offset : EuclideanSpace ℝ (Fin 2),
-    ∃ outer_rotation ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,
-    (∀ i j, |(inner_rotation - outer_rotation) i j| < ε) ∧ ‖inner_offset‖ < ε ∧
-    let hull := convexHull ℝ (vs : Set ℝ³)
-    let inner_shadow := { inner_offset + proj_xy (inner_rotation.toEuclideanLin p) | p ∈ hull }
-    let outer_shadow := { proj_xy (outer_rotation.toEuclideanLin p) | p ∈ hull }
-    inner_shadow ⊆ interior outer_shadow
+/-! A solid is locally Rupert (`IsLocallyRupert`, `Rupert/LocallyRupert.lean`) if it has passages arbitrarily
+close to the trivial position: For every `ε > 0` the entries of the inner and outer rotations may
+be required to differ by less than `ε`, and the offset to be shorter than `ε`. -/
 
 /-- A locally Rupert solid is Rupert. -/
 def LocallyRupertIsRupert : Prop :=
@@ -2142,6 +2177,121 @@ def TetrahedronChainsExist : Prop :=
   ∀ n : ℕ, 4 ≤ n → ∃ x : ℕ → ℝ³, IsTetrahedronChain n x fun k => {0, 1, k + 2, k + 3}
 
 end TetrahedronChain
+
+section AcuteCorner
+
+open scoped RealInnerProductSpace
+
+/-! ## A corner with an acute angle -/
+
+/-- **The acute corner theorem.** Look at a solid along the direction from its vertex `c` to a point `d`
+(usually the other end of an edge at `c`), and call this direction up. Suppose that
+
+- the shadow is a convex quadrilateral with the corners `c`, `p`, `q`, `r` in this order: The diagonals
+  `cq` and `pr` cross in the shadow. At the crossing `cq` is not below `pr`;
+- every other vertex projects into the interior of the shadow, or lies above `c` or above one of the sides
+  `cp`, `cr`, or lies below `q` or below one of the sides `pq`, `qr`. (If `d` is a vertex, it is above `c`.)
+
+If one of the angles `pcd`, `rcd` is acute, then the solid is locally Rupert.
+
+If `c` has degree 3, with the neighbors `p`, `r`, `d`, then `cq` is never below `pr`, since `cpr` is the
+plane of a face, and no vertex projects outside the two sides at `c`.
+
+The vertices `c = (7, 7, 7)`, `d = (7, 7, -7)`, `p = (-7, 7, 7)`, `q = (-4, -4, 3)`, `r = (7, -7, 7)` of the
+Septopert satisfy all conditions except the last one: Both angles are right angles. The Septopert is a
+Nopert, so "acute" cannot be weakened to "not obtuse".
+
+Why: Tilt the view a little, away from `q`. Then the rim is `c`, `p`, `q`, `r`, and every other
+vertex is strictly inside. The view has two peaks only if `c` and `q` are both above `p` and `r`, or both
+below. The acute angle excludes the first. If both angles are acute, then `q` is higher than the lower one
+of `p` and `r`, because `cq` passes above `pr` and `c` is lower than both. -/
+def AcuteCornerIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (c d p q r : ℝ³), c ∈ V → p ∈ V → q ∈ V → r ∈ V →
+    AffineIndependent ℝ ![c, p, r, d] →
+    (∃ y ∈ openSegment ℝ c q, ∃ t : ℝ, 0 ≤ t ∧ y - t • (d - c) ∈ openSegment ℝ p r) →
+    (∀ v ∈ V, v ≠ c → v ≠ p → v ≠ q → v ≠ r →
+      (∃ t : ℝ, v + t • (d - c) ∈ intrinsicInterior ℝ (convexHull ℝ {c, p, q, r})) ∨
+      (∃ t : ℝ, 0 < t ∧ v - t • (d - c) ∈ {c} ∪ openSegment ℝ c p ∪ openSegment ℝ c r) ∨
+      (∃ t : ℝ, 0 < t ∧ v + t • (d - c) ∈ {q} ∪ openSegment ℝ p q ∪ openSegment ℝ q r)) →
+    0 < ⟪p - c, d - c⟫ ∨ 0 < ⟪r - c, d - c⟫ →
+    IsLocallyRupert V
+
+/-- **A triangular shadow with hidden vertices.** Suppose that the shadow of a solid along the direction
+from `c` to `d` is the triangle `cpr`, and that every other vertex projects into its interior, or lies
+above `c` or above one of the sides `cp`, `cr`, or below the side `pr`. Then the solid is locally Rupert.
+There is no condition on the angles. In `TriangularShadowIsLocallyRupert` all other vertices project into
+the interior. -/
+def TriangularCornerIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (c d p r : ℝ³), c ∈ V → p ∈ V → r ∈ V →
+    AffineIndependent ℝ ![c, p, r, d] →
+    (∀ v ∈ V, v ≠ c → v ≠ p → v ≠ r →
+      (∃ t : ℝ, v + t • (d - c) ∈ intrinsicInterior ℝ (convexHull ℝ {c, p, r})) ∨
+      (∃ t : ℝ, 0 < t ∧ v - t • (d - c) ∈ {c} ∪ openSegment ℝ c p ∪ openSegment ℝ c r) ∨
+      (∃ t : ℝ, 0 < t ∧ v + t • (d - c) ∈ openSegment ℝ p r)) →
+    IsLocallyRupert V
+
+end AcuteCorner
+
+section SevenVertexTypes
+
+/-! There are five types of solids with seven vertices and only triangular faces. Two of them are
+chains of tetrahedra, so these solids are locally Rupert. The other three are defined here. The ten
+listed triangles are all the faces, since each of their edges belongs to two of them. -/
+
+/-- `vs` is the set of vertices of a tetrahedron `0123` with a cap on three of its faces: `4` on
+`012`, `5` on `023` and `6` on `013`. The degrees of the vertices are 6, 5, 5, 5, 3, 3, 3. -/
+def IsTricappedTetrahedron (vs : Finset ℝ³) : Prop :=
+  HasFaces vs [{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3},
+    {1, 2, 4}, {1, 3, 6}, {2, 3, 5}]
+
+/-- `vs` is the set of vertices of a bipyramid over a pentagon `01234` with the apexes `5` and `6`.
+The pentagon does not have to be flat. The degrees of the vertices are 4, 4, 4, 4, 4, 5, 5. -/
+def IsPentagonalBipyramid (vs : Finset ℝ³) : Prop :=
+  HasFaces vs [{0, 1, 5}, {1, 2, 5}, {2, 3, 5}, {3, 4, 5}, {0, 4, 5}, {0, 1, 6}, {1, 2, 6},
+    {2, 3, 6}, {3, 4, 6}, {0, 4, 6}]
+
+/-- `vs` is the set of vertices of an octahedron with a cap `6` on its face `012`. The opposite pairs
+of the octahedron are `03`, `14` and `25`. The degrees of the vertices are 5, 5, 5, 4, 4, 4, 3. The
+Septopert has this type. -/
+def IsCappedOctahedron (vs : Finset ℝ³) : Prop :=
+  HasFaces vs [{0, 1, 6}, {1, 2, 6}, {0, 2, 6}, {0, 1, 5}, {1, 2, 3}, {0, 2, 4}, {0, 4, 5},
+    {1, 3, 5}, {2, 3, 4}, {3, 4, 5}]
+
+/-- **A Nopert with seven vertices has one of three types.** A solid spanned by at most seven points
+that is not Rupert is a tetrahedron with three caps, a bipyramid over a pentagon, or an octahedron
+with one cap. This strengthens `AnySevenVertexNopertIsSimplicial`. The Septopert is an example of
+the third type. We do not know if there are Noperts of the first two types. -/
+def SevenVertexNopertTypes : Prop :=
+  ∀ vs : Finset ℝ³, vs.card ≤ 7 → (interior (convexHull ℝ (vs : Set ℝ³))).Nonempty →
+    ¬ IsRupert vs →
+    IsTricappedTetrahedron vs ∨ IsPentagonalBipyramid vs ∨ IsCappedOctahedron vs
+
+/-- **A solid with at most seven vertices that is not locally Rupert has one of five types**: the
+three types of `SevenVertexNopertTypes`, or one of the two exceptions in
+`NonSimplicialSevenVerticesLocallyRupert`. -/
+def SevenVertexLocalNopertTypes : Prop :=
+  ∀ vs : Finset ℝ³, vs.card ≤ 7 → (interior (convexHull ℝ (vs : Set ℝ³))).Nonempty →
+    ¬ IsLocallyRupert vs →
+    IsTricappedTetrahedron vs ∨ IsPentagonalBipyramid vs ∨ IsCappedOctahedron vs ∨
+      HasFaces vs [{0, 1, 2}, {0, 1, 6}, {0, 2, 5}, {0, 3, 4, 5}, {0, 4, 6}, {1, 2, 6},
+        {2, 3, 5}, {2, 3, 6}, {3, 4, 6}] ∨
+      HasFaces vs [{0, 1, 2}, {0, 1, 5}, {0, 2, 3}, {0, 3, 5}, {1, 2, 4}, {1, 4, 5, 6},
+        {2, 3, 4}, {3, 4, 6}, {3, 5, 6}]
+
+end SevenVertexTypes
+
+/-- **A mirror with three vertices in it.** Three vertices of a solid with 7 vertices lie in the plane
+`⟪n, ·⟫ = h`, and the reflection in this plane swaps the other four in two pairs. If one of the pairs
+is joined by a segment through the interior of the solid, then the solid is locally Rupert. This
+applies to every mirror of a tetrahedron with three capped faces, and to the mirrors of a pentagonal
+bipyramid through its two apexes. In an octahedron with a capped face both pairs are edges, and the
+Septopert is an example, so the condition on the pair cannot be dropped. -/
+def MirrorWithThreeVerticesIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (n : ℝ³) (h : ℝ), ConvexIndependent ℝ x → ‖n‖ = 1 →
+    ⟪n, x 0⟫ = h → ⟪n, x 1⟫ = h → ⟪n, x 2⟫ = h →
+    x 4 = x 3 - (2 * (⟪n, x 3⟫ - h)) • n → x 6 = x 5 - (2 * (⟪n, x 5⟫ - h)) • n →
+    midpoint ℝ (x 5) (x 6) ∈ interior (convexHull ℝ (Set.range x)) →
+    IsLocallyRupert (Finset.univ.image x)
 
 section Stieltjes
 

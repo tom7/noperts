@@ -42,7 +42,7 @@ theorem triangle_false (N : NF29 x) (hN : IsNopert (univ.image x)) (f : Fin 9) (
     have hp := h.1 f (by simp)
     rw [he, inner_zero_right] at hp
     exact lt_irrefl 0 hp
-  exact hN.2 (s0x_sil_isRupert_lex le_rfl N.inj hinj hq D (by intro _ b c d hb hbc hcd hd; omega))
+  exact hN.2 (IsLocallyRupert.isRupert <| s0x_sil_isLocallyRupert_lex le_rfl N.inj hinj hq D (by intro _ b c d hb hbc hcd hd; omega))
 
 /-- The same at a view `v` of the closed cell, with a direction `d` into the open cell, in coordinates. -/
 theorem triangle_false' (N : NF29 x) (hN : IsNopert (univ.image x)) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t)

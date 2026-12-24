@@ -222,7 +222,7 @@ theorem eg_leaf_k3 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (L : List (Fin
     (hD : ∀ t ∈ Dn, 0 < ⟪F.N t, F.N 4⟫) : IsRupert (univ.image x) := by
   obtain ⟨D⟩ := silL24 F hcyc hU hD
   have hu : -F.N 4 ≠ 0 := neg_ne_zero.2 (fun h => by have := nn24 F 4; rw [h] at this; simp at this)
-  exact s0x_sil_isRupert_lex (by norm_num) (Minimality.H24.SAT.inj_of_fac F) hc hu D (robUni_three _)
+  exact (s0x_sil_isLocallyRupert_lex (by norm_num) (Minimality.H24.SAT.inj_of_fac F) hc hu D (robUni_three _)).isRupert
 
 set_option hygiene false in
 /-- Prove `hU` / `hD` of a leaf from the facing hypotheses in context. -/

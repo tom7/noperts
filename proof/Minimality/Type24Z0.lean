@@ -55,7 +55,7 @@ private theorem rupert_of_tri (F : S0xFac 9 s0x_S24 x) {t : Fin 9} (ht : t ≠ 3
     rintro rfl
     have := ha.1 t (by simp)
     simp at this
-  exact s0x_sil_isRupert_lex (by norm_num) (Minimality.H24.SAT.inj_of_fac F) (rim3_inj t ht) hu0 D
+  exact IsLocallyRupert.isRupert <| s0x_sil_isLocallyRupert_lex (by norm_num) (Minimality.H24.SAT.inj_of_fac F) (rim3_inj t ht) hu0 D
     (Minimality.H24K.SAT.robUni_three _)
 
 /-- Planar quadrilateral, case 1: `z1, z3 <= z0, z2`. -/

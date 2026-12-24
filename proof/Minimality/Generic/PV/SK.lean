@@ -5,7 +5,7 @@ public import Minimality.Thm73
 @[expose] public section
 
 /-! Lemma SK (skeleton): deleting a cycle entry strictly between its neighbours preserves
-cyclic unimodality (`Minimality.IsCyclicUnimodal`, the predicate of `isRupert_of_tilted_unimodal'`). -/
+cyclic unimodality (`Minimality.IsCyclicUnimodal`, the predicate of `isLocallyRupert_of_tilted_unimodal'`). -/
 
 namespace Minimality
 open Finset

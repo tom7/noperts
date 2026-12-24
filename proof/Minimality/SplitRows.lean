@@ -19,7 +19,7 @@ lemma here under its old name.
   strict rim with hidden points in triangles gives `FreeAt` (Propeller Lemma, row form).
 * `splitRows_of_isDepthSeparatedAt`: a split antipodal level pair gives split rows.
 * `freeAt_of_pivot`: rotation about a line through a corner keeping both of its edges.
-* `FreeAt.isRupert`: a free nonzero view gives `IsRupert` (via `Minimality.isRupert_of_tiltCert`).
+* `FreeAt.isLocallyRupert`: a free nonzero view gives `IsRupert` (via `Minimality.isLocallyRupert_of_tiltCert`).
 -/
 
 @[expose] public section
@@ -681,9 +681,9 @@ private theorem tiltCert_iff (V : Finset ℝ³) (w ω τ y : ℝ³) :
     TiltCert V w ω τ y ↔ Minimality.TiltCert V w ω τ y := by
   simp only [TiltCert, Minimality.TiltCert, det3_eq_minimality]
 
-/-- A free nonzero view gives a Rupert passage (`MinimalityExtra.FreeAt.isRupert`). -/
-theorem FreeAt.isRupert {V : Finset ℝ³} {w : ℝ³} (hw : w ≠ 0) (h : FreeAt V w) : IsRupert V := by
+/-- A free nonzero view gives passages near the trivial position (`MinimalityExtra.FreeAt.isLocallyRupert`). -/
+theorem FreeAt.isLocallyRupert {V : Finset ℝ³} {w : ℝ³} (hw : w ≠ 0) (h : FreeAt V w) : IsLocallyRupert V := by
   obtain ⟨ω, τ, hc⟩ := h
-  exact Minimality.isRupert_of_tiltCert V w hw ω τ fun y hy => (tiltCert_iff V w ω τ y).1 (hc y hy)
+  exact Minimality.isLocallyRupert_of_tiltCert V w hw ω τ fun y hy => (tiltCert_iff V w ω τ y).1 (hc y hy)
 
 end Minimality.Split

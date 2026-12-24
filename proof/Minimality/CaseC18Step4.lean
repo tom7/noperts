@@ -122,10 +122,10 @@ private theorem pairInterior_of_depthSepAt {R : Matrix (Fin 3) (Fin 3) ℝ} (hR 
   exact ⟨key _ hc1, key _ hc2⟩
 
 /-- **Middles over chords at a view, depth-separated with nonzero torque** (no `pairDirs`/`NoFeet`
-hypothesis: `isRupert_of_chordViewG` with the `DepthSepAt` branch and `hnd` replaced by the torque).
+hypothesis: `isLocallyRupert_of_chordViewG` with the `DepthSepAt` branch and `hnd` replaced by the torque).
 Proof: `exists_rotation_to_ez_pos`, `isDepthSeparatedPair_of_depthSepAt`, `pairInterior_of_depthSepAt`
 (above), `pairTorque_rot_eq` (above), `isRupert_of_chords_depthSeparated_torque`; the first five
-hypotheses are those of `isRupert_of_chordViewG`. -/
+hypotheses are those of `isLocallyRupert_of_chordViewG`. -/
 theorem isRupert_of_chordView_torque (V M : Finset ℝ³) (u : ℝ³) (hu : u ≠ 0) {k : ℕ} [NeZero k]
     (x : ZMod k → ℝ³) (hxV : ∀ i, x i ∈ V) (hxM : ∀ i, x i ∉ M) (hk : 3 ≤ k)
     (hcyc : ∀ i j, j ≠ i → j ≠ i + 1 → 0 < det3 (x (i + 1) - x i) (x j - x i) u)

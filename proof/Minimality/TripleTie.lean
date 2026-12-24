@@ -21,9 +21,9 @@ lexicographically by the tilt:
 - if the shadow triangle has an obtuse angle at a far vertex, the mixed sector
   is unimodal near the corresponding end ray (case (c)).
 
-`isRupert_triShadow_lex` is `isRupert_triShadow_gen` with the run hypotheses
+`isLocallyRupert_triShadow_lex` is `isLocallyRupert_triShadow_gen` with the run hypotheses
 asked only lexicographically (`LexS`: the depth, then the tilt). The frame
-theorem `isRupert_vertex_frame_triple` picks the sector and the tilt; the rest
+theorem `isLocallyRupert_vertex_frame_triple` picks the sector and the tilt; the rest
 lifts it, as for `TriGenTieR`, to `TriGenTieT` (`TieHT`: the robust tie
 condition, or the triple tie with a one-sided face or an obtuse far angle). With
 a triangle face the triple tie is always settled (`TriGenPar.tieT`: only no
@@ -57,14 +57,14 @@ theorem exists_small_pos {f0 f1 : ℝ} (h : 0 < f0) : ∃ ε : ℝ, 0 < ε ∧ 0
   linarith
 
 set_option maxHeartbeats 4000000 in
-/-- **Lemma T at the triple tie, lexicographic runs.** As `isRupert_triShadow_gen`
+/-- **Lemma T at the triple tie, lexicographic runs.** As `isLocallyRupert_triShadow_gen`
 (tilt `(-t α, s β)`, so the tilt values along the rays are `P = ⟪r1, d⟫`,
 `Q = ⟪r2, d⟫`), with one of three run modes asked only lexicographically
 (`LexS`: the depth, then the tilt value): the run is `C1` and `B` is below `A`
 (or, with no `C2` corner, below the apex); or `C1` is a single edge and the run
 is `C2` reversed with the apex (`t = -s`), `A` below a neighbour; or `C1` is a
 single edge, the run is apex, `A`, `B` (`t = s`), `A` not the lowest. -/
-theorem isRupert_triShadow_lex (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n : ℕ}
+theorem isLocallyRupert_triShadow_lex (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n : ℕ}
     (hm : 1 ≤ m) (hn : 1 ≤ n) (s : ℝ) (hs : s = 1 ∨ s = -1) (t : ℝ) (ht : t = 1 ∨ t = -1) {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (ca cz cb dz : ℕ → ℝ)
     (hca0 : ca 0 = 0) (hcb0 : cb 0 = 0) (hdz0 : dz 0 = cz 0)
     (hca : ∀ l, l < m → ca l < ca (l + 1)) (hcb : ∀ l, l < n → cb l < cb (l + 1))
@@ -87,7 +87,7 @@ theorem isRupert_triShadow_lex (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n :
         (n = 1 ∧ LexS s (dz n) (cb n * Q) (cz 0) 0))) ∨
       (m = 1 ∧ t = -s ∧ (LexS s (cz m) (ca m * P) (cz 0) 0 ∨ LexS s (cz m) (ca m * P) (dz n) (cb n * Q))) ∨
       (m = 1 ∧ t = s ∧ (LexS s (cz 0) 0 (cz m) (ca m * P) ∨ LexS s (dz n) (cb n * Q) (cz m) (ca m * P)))) :
-    IsRupert V := by
+    IsLocallyRupert V := by
   refine triShadow_core O r1 r2 hρ hm hn s hs t ht hα hβ ca cz cb dz hca0 hcb0 hdz0 hca hcb V hC1V hC2V hVc ?_
   intro v hv x Z hx hZ hval hxV hcyc hrest hdepth hZ1 hZ2 hZk hconcZ hconvZ hw hez
   -- the tilt values
@@ -217,7 +217,7 @@ theorem isRupert_triShadow_lex (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n :
     intro ε i
     rw [inner_add_right, real_inner_smul_right, hdepth, hdv]
     simp only [hZ]; ring
-  refine isRupert_of_tilted_unimodal' V ez v hez (k := m + n + 1) (by omega) x hxV hcyc hrest
+  refine isLocallyRupert_of_tilted_unimodal' V ez v hez (k := m + n + 1) (by omega) x hxV hcyc hrest
     (RunSeq (m + n + 1) L c s) (isOpen_runSeq _ _ _ s) (fun z k hk hz => runSeq_smul hk hz) ?_ ?_
   · filter_upwards [hR] with ε hε
     have e : (fun i => ⟪x i, ez + ε • v⟫) = fun i => (Z i + ε * W i) + ε * c0 :=
@@ -283,12 +283,12 @@ theorem normSq_pos_of_cross2 {r1 r2 : ℝ²} (h : 0 < cross2 r1 r2) :
 
 set_option maxHeartbeats 4000000 in
 /-- **The settled triple tie in the frame**: the setting of
-`isRupert_vertex_frame_tie` at the triple tie (both far ends at the apex depth),
+`isLocallyRupert_vertex_frame_tie` at the triple tie (both far ends at the apex depth),
 with a one-sided face or a far corner of the shadow triangle obtuse
-(`TripleF`): `V` is Rupert. A one-sided face is hidden by a sector tilt and the
+(`TripleF`): `V` is locally Rupert. A one-sided face is hidden by a sector tilt and the
 other face's chain is chosen by the angle at the apex side; an obtuse far
 corner makes the mixed sector unimodal near the matching end ray. -/
-theorem isRupert_vertex_frame_triple (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
+theorem isLocallyRupert_vertex_frame_triple (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
     (Q1 Q2 : ℝ → ℝ → Prop) {z0 : ℝ} {m0 n0 : ℕ} {ca0 cz0 cb0 dz0 : ℕ → ℝ}
     (U1 : ChainOK Q1 z0 1 m0 ca0 cz0) (hL1 : ∃ m ca cz, ChainOK Q1 z0 (-1) m ca cz)
     (U2 : ChainOK Q2 z0 1 n0 cb0 dz0) (hL2 : ∃ m ca cz, ChainOK Q2 z0 (-1) m ca cz)
@@ -301,7 +301,7 @@ theorem isRupert_vertex_frame_triple (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
         ∀ m ca cz n cb dz, ChainOK Q1 z0 1 m ca cz → ChainOK Q2 z0 1 n cb dz →
           a * cb n + b * ca m < ca m * cb n)))
     (htri : TripleF Q1 Q2 z0 r1 r2 (ca0 m0) (cz0 m0) (cb0 n0) (dz0 n0)) :
-    IsRupert V := by
+    IsLocallyRupert V := by
   obtain ⟨m1, ca1, cz1, L1⟩ := hL1
   obtain ⟨n1, cb1, dz1, L2⟩ := hL2
   obtain ⟨hzA, hzB, hok⟩ := htri
@@ -320,7 +320,7 @@ theorem isRupert_vertex_frame_triple (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
           LexS s (cz m) (ca m * Pt) (dz n) (cb n * Qt))) ∨
         (m = 1 ∧ t = s ∧ (LexS s (cz 0) 0 (cz m) (ca m * Pt) ∨
           LexS s (dz n) (cb n * Qt) (cz m) (ca m * Pt)))) →
-      ca m = ca0 m0 → cb n = cb0 n0 → IsRupert V := by
+      ca m = ca0 m0 → cb n = cb0 n0 → IsLocallyRupert V := by
     intro s hs t ht α β hα hβ Pt Qt hPt hQt m n ca cz cb dz C1 C2 hmode ea eb
     have hA0 := C1.far_pos
     have hB0 := C2.far_pos
@@ -353,7 +353,7 @@ theorem isRupert_vertex_frame_triple (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
       rw [e]; exact this
     have q20 : Q2 0 z0 := by rw [← c20.2, ← c20.1]; exact C2.mem 0 (Nat.zero_le _)
     have q10 : Q1 0 z0 := by rw [← c10.2, ← c10.1]; exact C1.mem 0 (Nat.zero_le _)
-    refine isRupert_triShadow_lex O r1 r2 hρ C1.one_le C2.one_le s hs t ht hα hβ ca cz cb dz
+    refine isLocallyRupert_triShadow_lex O r1 r2 hρ C1.one_le C2.one_le s hs t ht hα hβ ca cz cb dz
       c10.1 c20.1 (by rw [c10.2, c20.2]) C1.inc C2.inc V (fun l hl => hV1 _ _ (C1.mem l hl))
       (fun l hl => hV2 _ _ (C2.mem l hl)) ?_ Pt Qt hPt hQt hmode
     intro y hy
@@ -470,11 +470,11 @@ theorem isRupert_vertex_frame_triple (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
     nlinarith
 
 /-- **Lemma T at a vertex from chains, the triple tie allowed.** As
-`isRupert_vertex_frame_tieR`, with a fourth way out at the far ends: the settled
+`isLocallyRupert_vertex_frame_tieR`, with a fourth way out at the far ends: the settled
 triple tie (`TripleF`). The robust way out (the far ends tied, the
 apex off their depth) is asked only under a flag `Rb`, which supplies the solid
 `V`. -/
-theorem isRupert_vertex_frame_tieW {Rb : Prop} (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
+theorem isLocallyRupert_vertex_frame_tieW {Rb : Prop} (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
     (Q1 Q2 : ℝ → ℝ → Prop) {z0 : ℝ}
     (hU1 : ∃ m ca cz, ChainOK Q1 z0 1 m ca cz) (hL1 : ∃ m ca cz, ChainOK Q1 z0 (-1) m ca cz)
     (hU2 : ∃ m ca cz, ChainOK Q2 z0 1 m ca cz) (hL2 : ∃ m ca cz, ChainOK Q2 z0 (-1) m ca cz)
@@ -490,7 +490,7 @@ theorem isRupert_vertex_frame_tieW {Rb : Prop} (O r1 r2 : ℝ²) (hρ : 0 < cros
     (hfarT : ∀ m ca cz n cb dz, ChainOK Q1 z0 1 m ca cz → ChainOK Q2 z0 1 n cb dz →
       cz m ≠ dz n ∨ VTie Q1 Q2 z0 (ca m) (cz m) (cb n) (dz n) ∨
       (Rb ∧ cz m = dz n ∧ z0 ≠ cz m) ∨ TripleF Q1 Q2 z0 r1 r2 (ca m) (cz m) (cb n) (dz n)) :
-    IsRupert V := by
+    IsLocallyRupert V := by
   obtain ⟨m0, ca0, cz0, U1⟩ := hU1
   obtain ⟨n0, cb0, dz0, U2⟩ := hU2
   have far : ∀ m ca cz n cb dz, ChainOK Q1 z0 1 m ca cz → ChainOK Q2 z0 1 n cb dz →
@@ -498,19 +498,19 @@ theorem isRupert_vertex_frame_tieW {Rb : Prop} (O r1 r2 : ℝ²) (hρ : 0 < cros
     fun m ca cz n cb dz C1 C2 => ⟨(C1.far_eq U1).1, (C1.far_eq U1).2, (C2.far_eq U2).1,
       (C2.far_eq U2).2⟩
   rcases hfarT m0 ca0 cz0 n0 cb0 dz0 U1 U2 with h | h | ⟨hRb, h⟩ | h
-  · refine isRupert_vertex_frame_tie O r1 r2 hρ Q1 Q2 ⟨m0, ca0, cz0, U1⟩ hL1 ⟨n0, cb0, dz0, U2⟩ hL2
+  · refine isLocallyRupert_vertex_frame_tie O r1 r2 hρ Q1 Q2 ⟨m0, ca0, cz0, U1⟩ hL1 ⟨n0, cb0, dz0, U2⟩ hL2
       hap1 hap2 hpos1 hpos2 V hV1 hV2 hVc fun m ca cz n cb dz C1 C2 => ?_
     obtain ⟨e1, e2, e3, e4⟩ := far m ca cz n cb dz C1 C2
     rw [e2, e4]; exact Or.inl h
-  · refine isRupert_vertex_frame_tie O r1 r2 hρ Q1 Q2 ⟨m0, ca0, cz0, U1⟩ hL1 ⟨n0, cb0, dz0, U2⟩ hL2
+  · refine isLocallyRupert_vertex_frame_tie O r1 r2 hρ Q1 Q2 ⟨m0, ca0, cz0, U1⟩ hL1 ⟨n0, cb0, dz0, U2⟩ hL2
       hap1 hap2 hpos1 hpos2 V hV1 hV2 hVc fun m ca cz n cb dz C1 C2 => ?_
     obtain ⟨e1, e2, e3, e4⟩ := far m ca cz n cb dz C1 C2
     rw [e1, e2, e3, e4]; exact Or.inr h
-  · refine isRupert_vertex_frame_tieR O r1 r2 hρ Q1 Q2 ⟨m0, ca0, cz0, U1⟩ hL1 ⟨n0, cb0, dz0, U2⟩ hL2
+  · refine isLocallyRupert_vertex_frame_tieR O r1 r2 hρ Q1 Q2 ⟨m0, ca0, cz0, U1⟩ hL1 ⟨n0, cb0, dz0, U2⟩ hL2
       hap1 hap2 hpos1 hpos2 V hV1 hV2 hVc (hsol hRb) fun m ca cz n cb dz C1 C2 => ?_
     obtain ⟨e1, e2, e3, e4⟩ := far m ca cz n cb dz C1 C2
     rw [e2, e4]; exact Or.inr (Or.inr h)
-  · exact isRupert_vertex_frame_triple O r1 r2 hρ Q1 Q2 U1 hL1 U2 hL2 hap1 hap2 hpos1 hpos2 V
+  · exact isLocallyRupert_vertex_frame_triple O r1 r2 hρ Q1 Q2 U1 hL1 U2 hL2 hap1 hap2 hpos1 hpos2 V
       hV1 hV2 hVc h
 
 /-! ### Faces as point sets -/
@@ -598,7 +598,7 @@ set_option maxHeartbeats 4000000 in
 the shared vertex is a strict top or bottom of its face (`VTie`).  The points of `V` are
 `oblPt O r1 r2 (a p) (b p) (p 2)`; `Q1` lies on the ray `b = 0`, `Q2` on `a = 0`,
 every other point at `a, b > 0`. -/
-private theorem isRupert_vertex_coords_tieW {Rb : Prop} (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q1 Q2 : Finset ℝ³)
+private theorem isLocallyRupert_vertex_coords_tieW {Rb : Prop} (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q1 Q2 : Finset ℝ³)
     (v : ℝ³) (a b : ℝ³ → ℝ) (hy : ∀ p ∈ V, p = oblPt O r1 r2 (a p) (b p) (p 2))
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hint : Q1 ∩ Q2 = {v})
     (hb1 : ∀ p ∈ Q1, b p = 0) (hb1' : ∀ p ∈ V, p ∉ Q1 → 0 < b p)
@@ -611,7 +611,7 @@ private theorem isRupert_vertex_coords_tieW {Rb : Prop} (O r1 r2 : ℝ²) (hρ :
       TieHW Rb Q1 Q2 v p q (fun x => x 2))
     (hin : ∃ xa ∈ Q1, ∃ xb ∈ Q2, xa ≠ v ∧ xb ≠ v ∧
       ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → a y / a xa + b y / b xb < 1)
-    (hsol : Rb → (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) : IsRupert V := by
+    (hsol : Rb → (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) : IsLocallyRupert V := by
   classical
   have hv1 : v ∈ Q1 := (Finset.mem_inter.mp (hint ▸ Finset.mem_singleton_self v)).1
   have hv2 : v ∈ Q2 := (Finset.mem_inter.mp (hint ▸ Finset.mem_singleton_self v)).2
@@ -718,7 +718,7 @@ private theorem isRupert_vertex_coords_tieW {Rb : Prop} (O r1 r2 : ℝ²) (hρ :
         · exact absurd hp' hp'2
     · exact hs
   obtain ⟨xa, hxa, xb, hxb, hxav, hxbv, hin'⟩ := hin
-  refine isRupert_vertex_frame_tieW O r1 r2 hρ (fun x z => (x, z) ∈ S1) (fun x z => (x, z) ∈ S2)
+  refine isLocallyRupert_vertex_frame_tieW O r1 r2 hρ (fun x z => (x, z) ∈ S1) (fun x z => (x, z) ∈ S2)
     (z0 := v 2) (chains1 1 (Or.inl rfl)) (chains1 (-1) (Or.inr rfl)) (chains2 1 (Or.inl rfl))
     (chains2 (-1) (Or.inr rfl)) ?_ ?_ ?_ ?_ V ?_ ?_ ?_ hsol ?_
   · intro z h
@@ -885,7 +885,7 @@ set_option maxHeartbeats 4000000 in
 /-- **Lemma T over a vertex at the tie, the planes vertical.**  `Q1`, `Q2` are facets
 (functionals `f1`, `f2`) meeting in `v`, both planes containing the vertical line
 through `v`. -/
-private theorem isRupert_facets_vertex_vertical_tieW {Rb : Prop} (V Q1 Q2 : Finset ℝ³) (v : ℝ³)
+private theorem isLocallyRupert_facets_vertex_vertical_tieW {Rb : Prop} (V Q1 Q2 : Finset ℝ³) (v : ℝ³)
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hint : Q1 ∩ Q2 = {v}) (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ)
     (z1 : ∀ p ∈ Q1, f1 p = 0) (n1 : ∀ p ∈ V, p ∉ Q1 → f1 p < 0)
     (z2 : ∀ p ∈ Q2, f2 p = 0) (n2 : ∀ p ∈ V, p ∉ Q2 → f2 p < 0)
@@ -898,7 +898,7 @@ private theorem isRupert_facets_vertex_vertical_tieW {Rb : Prop} (V Q1 Q2 : Fins
       TieHW Rb Q1 Q2 v p q (fun x => x 2))
     (hin : ∃ xa ∈ Q1, ∃ xb ∈ Q2, xa ≠ v ∧ xb ≠ v ∧
       ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → f2 y / f2 xa + f1 y / f1 xb < 1)
-    (hsol : Rb → (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) : IsRupert V := by
+    (hsol : Rb → (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) : IsLocallyRupert V := by
   classical
   have hv1 : v ∈ Q1 := (Finset.mem_inter.mp (hint ▸ Finset.mem_singleton_self v)).1
   have hv2 : v ∈ Q2 := (Finset.mem_inter.mp (hint ▸ Finset.mem_singleton_self v)).2
@@ -999,7 +999,7 @@ private theorem isRupert_facets_vertex_vertical_tieW {Rb : Prop} (V Q1 Q2 : Fins
       rw [this]; linarith
     have swap : ∀ p q z, oblPt O r2 r1 q p z = oblPt O r1 r2 p q z := by
       intro p q z; ext j; fin_cases j <;> simp [oblPt] <;> ring
-    refine isRupert_vertex_coords_tieW O r2 r1 hpos' V Q2 Q1 v b a (fun p _ => by rw [swap]; exact hy p)
+    refine isLocallyRupert_vertex_coords_tieW O r2 r1 hpos' V Q2 Q1 v b a (fun p _ => by rw [swap]; exact hy p)
       h2V h1V (by rw [Finset.inter_comm]; exact hint) ha2 ha2' hb1 hb1' ⟨p2, hp2, hp2v⟩
       ⟨p1, hp1, hp1v⟩ hcol ?_
       (fun p hp q hq hpq h1 h2 => (hfar' q hq p hp (Ne.symm hpq) h2 h1).swap) ?_ hsol
@@ -1008,7 +1008,7 @@ private theorem isRupert_facets_vertex_vertical_tieW {Rb : Prop} (V Q1 Q2 : Fins
     · obtain ⟨xa, hxa, xb, hxb, hxav, hxbv, h⟩ := hin'
       exact ⟨xb, hxb, xa, hxa, hxbv, hxav, fun y hy hy2 hy1 => by
         rw [add_comm]; exact h y hy hy1 hy2⟩
-  · exact isRupert_vertex_coords_tieW O r1 r2 hpos V Q1 Q2 v a b (fun p _ => hy p) h1V h2V hint
+  · exact isLocallyRupert_vertex_coords_tieW O r1 r2 hpos V Q1 Q2 v a b (fun p _ => hy p) h1V h2V hint
       hb1 hb1' ha2 ha2' ⟨p1, hp1, hp1v⟩ ⟨p2, hp2, hp2v⟩ hcol hmid hfar' hin' hsol
 
 set_option maxHeartbeats 4000000 in
@@ -1018,7 +1018,7 @@ collinear, no segment parallel to `e`, distinct depths along `e` at the far ends
 (the point of `Q1` where `f2` is least, that of `Q2` where `f1` is least), and
 every point off both facets inside the shadow triangle of `v` and some `xa ∈
 Q1`, `xb ∈ Q2`. -/
-private theorem isRupert_facets_vertex_tieW {Rb : Prop} (V Q1 Q2 : Finset ℝ³) (v : ℝ³)
+private theorem isLocallyRupert_facets_vertex_tieW {Rb : Prop} (V Q1 Q2 : Finset ℝ³) (v : ℝ³)
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hint : Q1 ∩ Q2 = {v}) (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ)
     (z1 : ∀ p ∈ Q1, f1 p = 0) (n1 : ∀ p ∈ V, p ∉ Q1 → f1 p < 0)
     (z2 : ∀ p ∈ Q2, f2 p = 0) (n2 : ∀ p ∈ V, p ∉ Q2 → f2 p < 0)
@@ -1031,10 +1031,10 @@ private theorem isRupert_facets_vertex_tieW {Rb : Prop} (V Q1 Q2 : Finset ℝ³)
       TieHW Rb Q1 Q2 v p q (fun x => ⟪x, e⟫))
     (hin : ∃ xa ∈ Q1, ∃ xb ∈ Q2, xa ≠ v ∧ xb ≠ v ∧
       ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → f2 y / f2 xa + f1 y / f1 xb < 1)
-    (hsol : Rb → (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) : IsRupert V := by
+    (hsol : Rb → (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) : IsLocallyRupert V := by
   classical
   obtain ⟨R, hR, r, hr, hRe⟩ := exists_rotation_to_ez_pos e he
-  apply isRupert_of_isRupert_image_rotation R hR
+  apply isLocallyRupert_of_isLocallyRupert_image_rotation R hR
   set g := R.toEuclideanLin with hg
   set I := so3Isometry hR with hI
   have hgI : ∀ p, g p = I p := fun p => rfl
@@ -1064,7 +1064,7 @@ private theorem isRupert_facets_vertex_tieW {Rb : Prop} (V Q1 Q2 : Finset ℝ³)
     ⟨fun h => by obtain ⟨q, hq, e⟩ := Finset.mem_image.mp h; rwa [← hginj e], Finset.mem_image_of_mem g⟩
   have allg : ∀ (S : Finset ℝ³) (P : ℝ³ → Prop), (∀ p ∈ S, P (g p)) → ∀ q ∈ S.image g, P q := by
     intro S P h q hq; obtain ⟨p, hp, rfl⟩ := Finset.mem_image.mp hq; exact h p hp
-  refine isRupert_facets_vertex_vertical_tieW (V.image g) (Q1.image g) (Q2.image g) (g v)
+  refine isLocallyRupert_facets_vertex_vertical_tieW (V.image g) (Q1.image g) (Q2.image g) (g v)
     (Finset.image_subset_image h1V) (Finset.image_subset_image h2V)
     (by rw [← Finset.image_inter _ _ hginj, hint, Finset.image_singleton]) F1 F2
     (allg Q1 _ (fun p hp => by rw [tF1]; exact z1 p hp))
@@ -1112,8 +1112,8 @@ set_option maxHeartbeats 4000000 in
 `Q1`, `Q2` of `V` (no three points collinear) meeting in the single vertex `v`,
 with `TriGenFar` at the line of their planes, and every point off both facets
 inside the shadow triangle of `v`, `xa ∈ Q1`, `xb ∈ Q2` (stated with any facet
-functionals `f1`, `f2`): Rupert. -/
-private theorem isRupert_of_facets_vertex_tieW {Rb : Prop} (V : Finset ℝ³) (hgen : NoThreeCollinear V)
+functionals `f1`, `f2`): locally Rupert. -/
+private theorem isLocallyRupert_of_facets_vertex_tieW {Rb : Prop} (V : Finset ℝ³) (hgen : NoThreeCollinear V)
     (Q1 Q2 : Finset ℝ³) (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (h1f : IsFacet V Q1) (h2f : IsFacet V Q2)
     (v : ℝ³) (hint : Q1 ∩ Q2 = {v}) (hne1 : ∃ p ∈ Q1, p ≠ v) (hne2 : ∃ p ∈ Q2, p ≠ v)
     (hT : TriGenTieW Rb V Q1 Q2 v)
@@ -1121,7 +1121,7 @@ private theorem isRupert_of_facets_vertex_tieW {Rb : Prop} (V : Finset ℝ³) (h
       (∀ p ∈ Q1, f1 p = 0) → (∀ p ∈ V, p ∉ Q1 → f1 p < 0) →
       (∀ p ∈ Q2, f2 p = 0) → (∀ p ∈ V, p ∉ Q2 → f2 p < 0) →
       ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → f2 y / f2 xa + f1 y / f1 xb < 1)
-    (hsol : Rb → (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) : IsRupert V := by
+    (hsol : Rb → (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) : IsLocallyRupert V := by
   classical
   have hv1 : v ∈ Q1 := (Finset.mem_inter.mp (hint ▸ Finset.mem_singleton_self v)).1
   have hv2 : v ∈ Q2 := (Finset.mem_inter.mp (hint ▸ Finset.mem_singleton_self v)).2
@@ -1169,7 +1169,7 @@ private theorem isRupert_of_facets_vertex_tieW {Rb : Prop} (V : Finset ℝ³) (h
     nlinarith
   obtain ⟨hpar, hfarZ⟩ := hT f1 f2 z1 n1 z2 n2 e hne e1 e2
   obtain ⟨xa, hxa, xb, hxb, hxav, hxbv, hin'⟩ := hin
-  refine isRupert_facets_vertex_tieW V Q1 Q2 v h1V h2V hint f1 f2 z1 n1 z2 n2 e hne e1 e2
+  refine isLocallyRupert_facets_vertex_tieW V Q1 Q2 v h1V h2V hint f1 f2 z1 n1 z2 n2 e hne e1 e2
     ⟨p1, hp1, hp1v⟩ ⟨p2, hp2, hp2v⟩ ?_ hpar hfarZ
     ⟨xa, hxa, xb, hxb, hxav, hxbv, hin' f1 f2 z1 n1 z2 n2⟩ hsol
   exact hgen
@@ -1177,7 +1177,7 @@ private theorem isRupert_of_facets_vertex_tieW {Rb : Prop} (V : Finset ℝ³) (h
 set_option maxHeartbeats 4000000 in
 /-- **Lemma T over a vertex, the triple tie settled, facet form**: as
 `isRupert_of_facets_vertex_tieR`, with `TriGenTieT` (which settles the triple tie). -/
-theorem isRupert_of_facets_vertex_tieT (V : Finset ℝ³) (hgen : NoThreeCollinear V)
+theorem isLocallyRupert_of_facets_vertex_tieT (V : Finset ℝ³) (hgen : NoThreeCollinear V)
     (Q1 Q2 : Finset ℝ³) (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (h1f : IsFacet V Q1) (h2f : IsFacet V Q2)
     (v : ℝ³) (hint : Q1 ∩ Q2 = {v}) (hne1 : ∃ p ∈ Q1, p ≠ v) (hne2 : ∃ p ∈ Q2, p ≠ v)
     (hT : TriGenTieT V Q1 Q2 v)
@@ -1185,8 +1185,8 @@ theorem isRupert_of_facets_vertex_tieT (V : Finset ℝ³) (hgen : NoThreeColline
       (∀ p ∈ Q1, f1 p = 0) → (∀ p ∈ V, p ∉ Q1 → f1 p < 0) →
       (∀ p ∈ Q2, f2 p = 0) → (∀ p ∈ V, p ∉ Q2 → f2 p < 0) →
       ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → f2 y / f2 xa + f1 y / f1 xb < 1)
-    (hsol : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) : IsRupert V :=
-  isRupert_of_facets_vertex_tieW V hgen Q1 Q2 h1V h2V h1f h2f v hint hne1 hne2 hT.toW hin
+    (hsol : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) : IsLocallyRupert V :=
+  isLocallyRupert_of_facets_vertex_tieW V hgen Q1 Q2 h1V h2V h1f h2f v hint hne1 hne2 hT.toW hin
     (fun _ => hsol)
 
 /-! ### A triangle face settles the triple tie -/
@@ -1346,18 +1346,18 @@ theorem TriGenPar.tieS {V Q1 Q2 : Finset ℝ³} {v : ℝ³} (hgen : NoThreeColli
 /-- **Lemma T over a vertex with a triangle face, either general position** (as
 `isRupert_of_facets_vertex_tie_or`, with `TriGenPar.tieS`): `TriGenTieW False` (from
 `TriGenPar`) or `TriGenFarP`. No solid is needed. -/
-theorem isRupert_of_facets_vertex_tieS_or (V : Finset ℝ³) (hgen : NoThreeCollinear V)
+theorem isLocallyRupert_of_facets_vertex_tieS_or (V : Finset ℝ³) (hgen : NoThreeCollinear V)
     (Q1 Q2 : Finset ℝ³) (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (h1f : IsFacet V Q1) (h2f : IsFacet V Q2)
     (v : ℝ³) (hint : Q1 ∩ Q2 = {v}) (hne1 : ∃ p ∈ Q1, p ≠ v) (hne2 : ∃ p ∈ Q2, p ≠ v)
     (hT : TriGenTieW False V Q1 Q2 v ∨ TriGenFarP V Q1 Q2 v)
     (hin : ∃ xa ∈ Q1, ∃ xb ∈ Q2, xa ≠ v ∧ xb ≠ v ∧ ∀ f1 f2 : ℝ³ →ᵃ[ℝ] ℝ,
       (∀ p ∈ Q1, f1 p = 0) → (∀ p ∈ V, p ∉ Q1 → f1 p < 0) →
       (∀ p ∈ Q2, f2 p = 0) → (∀ p ∈ V, p ∉ Q2 → f2 p < 0) →
-      ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → f2 y / f2 xa + f1 y / f1 xb < 1) : IsRupert V := by
+      ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → f2 y / f2 xa + f1 y / f1 xb < 1) : IsLocallyRupert V := by
   rcases hT with hT | hT
-  · exact isRupert_of_facets_vertex_tieW V hgen Q1 Q2 h1V h2V h1f h2f v hint hne1 hne2 hT hin
+  · exact isLocallyRupert_of_facets_vertex_tieW V hgen Q1 Q2 h1V h2V h1f h2f v hint hne1 hne2 hT hin
       False.elim
-  · exact isRupert_of_facets_vertex_par V hgen Q1 Q2 h1V h2V h1f h2f v hint hne1 hne2 hT hin
+  · exact isLocallyRupert_of_facets_vertex_par V hgen Q1 Q2 h1V h2V h1f h2f v hint hne1 hne2 hT hin
 
 end Minimality
 

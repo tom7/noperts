@@ -21,7 +21,7 @@ the frame `x3; x0, x4, x6` gives
 `fD x1 / fD x3 + fA x1 / fA x6 = 1 + ρ (s - 1)` with `ρ < 0` (from `B`, `G`).
 At `s = 1` the edge `35` is parallel to the line of the second view (the plane
 of `046` is parallel to it, `ParallelEdge.lean`), and the view along `35` has
-`x4` on its far side: Lemma T′ over the edge (`isRupert_of_facets_edge_chord`),
+`x4` on its far side: Lemma T′ over the edge (`isLocallyRupert_of_facets_edge_chord`),
 given `EdgeFar` along `35` there.
 -/
 
@@ -37,12 +37,12 @@ local notation "dec_rfl" => of_decide_eq_true rfl
 set_option maxHeartbeats 4000000 in
 /-- **Theorem F (type 19).** Seven labelled points, no three collinear, with facets
 `0235`, `1356` (quadrilaterals), `046`, `346`, given by functionals negative off
-them, are Rupert, given no other segment parallel to `35` and a settled tie of
+them, are locally Rupert, given no other segment parallel to `35` and a settled tie of
 the far depths there, or at a tie no right angle at the far ends (`EdgeTieR`)
 and `TriGenPar` at the line of the planes of `0235` and `046` (at the special
 value where the deciding number is 1, `EdgeFar` along `35` instead, for Lemma T′
 over that edge). -/
-theorem isRupert_type19 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
+theorem isLocallyRupert_type19 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
     (hgen : NoThreeCollinear (univ.image x))
     (hsol : (interior (convexHull ℝ ((univ.image x : Finset ℝ³) : Set ℝ³))).Nonempty)
     (fA fB fD fG : ℝ³ →ᵃ[ℝ] ℝ)
@@ -65,7 +65,7 @@ theorem isRupert_type19 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
       (fB (x 4) / fB (x 0) + fA (x 4) / fA (x 6) = 1 →
         EdgeFar (univ.image x) (({0, 2, 3, 5} : Finset (Fin 7)).image x)
           (({1, 3, 5, 6} : Finset (Fin 7)).image x) (x 3) (x 5))) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   classical
   set V := univ.image x with hV
   have hxV : ∀ i, x i ∈ V := fun i => Finset.mem_image_of_mem x (Finset.mem_univ i)
@@ -89,7 +89,7 @@ theorem isRupert_type19 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
   have sub : ∀ P : Finset (Fin 7), P.image x ⊆ V := fun P => Finset.image_subset_image (Finset.subset_univ P)
   rcases lt_or_ge (fB (x 4) / fB (x 0) + fA (x 4) / fA (x 6)) 1 with hlt | hgt
   · -- the view along the edge `35`
-    refine isRupert_of_facets_edge_tieR_or V hgen QA QB (sub _) (sub _) (isFacet_of_index x _ fA hA)
+    refine isLocallyRupert_of_facets_edge_tieR_or V hgen QA QB (sub _) (sub _) (isFacet_of_index x _ fA hA)
       (isFacet_of_index x _ fB hB) (x 3) (x 5) (hx.ne dec_rfl) ?_
       ⟨x 0, (memQ _ 0).mpr dec_rfl, mt (memQ _ _).mp dec_rfl⟩
       ⟨x 6, (memQ _ 6).mpr dec_rfl, mt (memQ _ _).mp dec_rfl⟩ hZ1 ?_ hsol
@@ -164,7 +164,7 @@ theorem isRupert_type19 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
       simp
     rcases hgt.lt_or_eq with hgt' | hgeq
     · -- `s > 1`: the point off both planes strictly inside; Lemma T (the tie allowed)
-      refine isRupert_of_facets_vertex_tieS_or V hgen QA QD (sub _) (sub _)
+      refine isLocallyRupert_of_facets_vertex_tieS_or V hgen QA QD (sub _) (sub _)
         (isFacet_of_index x _ fA hA) (isFacet_of_index x _ fD hD) (x 0) hiv
         ⟨x 3, (memQ _ 3).mpr dec_rfl, hx.ne dec_rfl⟩
         ⟨x 6, (memQ _ 6).mpr dec_rfl, hx.ne dec_rfl⟩
@@ -193,7 +193,7 @@ theorem isRupert_type19 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
       rw [e1, e2]
       rw [hk]; linarith only [mul_neg_of_neg_of_pos hρ (sub_pos.mpr hgt')]
     · -- `s = 1`: the view along the edge `35` has `x4` on its far side; Lemma T′ over the edge
-      refine isRupert_of_facets_edge_chord V hgen QA QB (sub _) (sub _) (isFacet_of_index x _ fA hA)
+      refine isLocallyRupert_of_facets_edge_chord V hgen QA QB (sub _) (sub _) (isFacet_of_index x _ fA hA)
         (isFacet_of_index x _ fB hB) (x 3) (x 5) (hx.ne dec_rfl) ?_
         (hT2.2 hgeq.symm) (x 0) (x 6) ((memQ _ 0).mpr dec_rfl) ((memQ _ 6).mpr dec_rfl)
         (mt (memQ _ _).mp dec_rfl) (mt (memQ _ _).mp dec_rfl) (x 4) (hxV 4) (mt

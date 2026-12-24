@@ -11,7 +11,7 @@ public import Minimality.Type09SAT.Proof
 # Type 09: every solid with the faces of type 09 is Rupert
 
 One sign-matrix SAT core on the shared bridge (`Minimality.SignSAT`) covers the whole type: it has no class clause, so no
-position is excluded and nothing is left for a proof by hand.  The two chiralities are mirror images (`isRupert_of_core`).
+position is excluded and nothing is left for a proof by hand.  The two chiralities are mirror images (`isLocallyRupert_of_core`).
 -/
 
 set_option maxRecDepth 100000
@@ -41,8 +41,8 @@ private theorem rows_ok : ∀ ch ∈ rowsCore, ∀ n ∈ ch, rowW chunksCore n =
   · exact List.all_eq_true.mp chk4 n hn
   · exact List.all_eq_true.mp chk5 n hn
 
-/-- **Type 09: every realizing solid is Rupert**, with no hypothesis on its position. -/
-theorem isRupert_type09 {x : Fin 7 → ℝ³} (hR : RealizesFaces x (sevenTypeFaces 8)) : IsRupert (Finset.univ.image x) :=
-  isRupert_of_core coreUnsat rows_ok chain_ok chir_free (by decide) hR
+/-- **Type 09: every realizing solid is locally Rupert**, with no hypothesis on its position. -/
+theorem isLocallyRupert_type09 {x : Fin 7 → ℝ³} (hR : RealizesFaces x (sevenTypeFaces 8)) : IsLocallyRupert (Finset.univ.image x) :=
+  isLocallyRupert_of_core coreUnsat rows_ok chain_ok chir_free (by decide) hR
 
 end Minimality.H09.SAT

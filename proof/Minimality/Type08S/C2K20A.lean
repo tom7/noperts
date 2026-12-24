@@ -9,7 +9,7 @@ public import Minimality.RightPrism
 # K20 / A: Theorem 8.1 generalized ("truncated right prism plus base points")
 
 The bottom polygon `p` (ccw, `z = 0`) with a top point `liftPt (p j) (hz j)` above every vertex at its own height
-`hz j > 0` (the tops need not be coplanar), inside a larger set `V`.  Same motion as `isRupert_rightPrism_gen`
+`hz j > 0` (the tops need not be coplanar), inside a larger set `V`.  Same motion as `isLocallyRupert_rightPrism_gen`
 (view `e_z + ε v`, spin `ψ` about the axis, tilt `κ`, translation `- λ v`), but `v` is given (generic for `p`) and
 the extra points need certificates only for the motion actually used (`λ` large, any `κ`).  The four local
 certificates are re-proved with arbitrary heights of the neighbours.

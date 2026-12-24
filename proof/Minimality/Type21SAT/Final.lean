@@ -53,9 +53,9 @@ private theorem facets_of_realizes3 (hR : RealizesFaces x (sevenTypeFaces 20)) :
 
 
 /-- **Case B, both chiralities.**  If the numbered clauses of core B are unsatisfiable, every shape with `Facets21 x` and
-`D ∥ H` is Rupert (the other chirality by the reflection). -/
+`D ∥ H` is locally Rupert (the other chirality by the reflection). -/
 private theorem caseB_all (hB : CoreUnsatB) {x : Fin 7 → ℝ³} (T : Facets21 x)
-    (hpar : ∃ r : ℝ, T.f046.N = r • T.f235.N) : IsRupert (univ.image x) := by
+    (hpar : ∃ r : ℝ, T.f046.N = r • T.f235.N) : IsLocallyRupert (univ.image x) := by
   by_cases hc : 0 < det3 (x 0 - x 2) (x 3 - x 2) (x 6 - x 2)
   · exact caseB_of_unsat_T hB T hc hpar
   · have hne := T.det_ne
@@ -63,16 +63,16 @@ private theorem caseB_all (hB : CoreUnsatB) {x : Fin 7 → ℝ³} (T : Facets21 
       lt_of_le_of_ne (not_lt.mp hc) hne
     have hc' : 0 < det3 (mir (x 0) - mir (x 2)) (mir (x 3) - mir (x 2)) (mir (x 6) - mir (x 2)) := by
       rw [chir_mir]; linarith
-    refine isRupert_of_mir (caseB_of_unsat_T hB T.mir' hc' ?_)
+    refine isLocallyRupert_of_mir (caseB_of_unsat_T hB T.mir' hc' ?_)
     obtain ⟨r, hr⟩ := hpar
     refine ⟨r, ?_⟩
     have h : mir (T.f046.N) = r • mir (T.f235.N) := by rw [hr]; ext i; fin_cases i <;> simp [mir]
     exact h
 
 /-- **Top theorem.**  If the numbered clauses of the cores A and B are unsatisfiable, every shape realizing the faces
-of type 21 (`sevenTypeFaces 20`) is Rupert.  No genericity hypothesis. -/
+of type 21 (`sevenTypeFaces 20`) is locally Rupert.  No genericity hypothesis. -/
 theorem type21_of_unsat (hA : CoreUnsatA) (hB : CoreUnsatB) (x : Fin 7 → ℝ³)
-    (hR : RealizesFaces x (sevenTypeFaces 20)) : IsRupert (univ.image x) := by
+    (hR : RealizesFaces x (sevenTypeFaces 20)) : IsLocallyRupert (univ.image x) := by
   obtain ⟨T⟩ := facets_of_realizes3 hR
   by_cases hpar : ∃ r : ℝ, T.f046.N = r • T.f235.N
   · exact caseB_all hB T hpar

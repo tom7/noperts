@@ -7,7 +7,7 @@ public import Minimality.Type08SAT.ChkEIGHT
 @[expose] public section
 
 /-!
-# Type 08: `CoreUnsat rowsEIGHT` from the kernel-checked LRAT proof, and `isRupert_type08`
+# Type 08: `CoreUnsat rowsEIGHT` from the kernel-checked LRAT proof, and `isLocallyRupert_type08`
 -/
 
 set_option maxRecDepth 100000
@@ -33,7 +33,7 @@ private theorem coreUnsatEIGHT : Minimality.SignSAT.CoreUnsat rowsEIGHT := by
 
 end Minimality.H08K.SAT
 
-/-- **Type 08: every solid with these seven facets is Rupert**: the SAT core, the mirror image, and the prism lemma. -/
-theorem Minimality.H08.SAT.isRupert_type08 {x : Fin 7 → ℝ³} (F : Minimality.H21.S0xFac 7 Minimality.H08.SAT.f08 x) :
-    IsRupert (Finset.univ.image x) :=
-  Minimality.H08.SAT.isRupert_of_core08 (Minimality.H08K.SAT.rupert_of_core_dataEIGHT Minimality.H08K.SAT.coreUnsatEIGHT) F
+/-- **Type 08: every solid with these seven facets is locally Rupert**: the SAT core, the mirror image, and the prism lemma. -/
+theorem Minimality.H08.SAT.isLocallyRupert_type08 {x : Fin 7 → ℝ³} (F : Minimality.H21.S0xFac 7 Minimality.H08.SAT.f08 x) :
+    IsLocallyRupert (Finset.univ.image x) :=
+  Minimality.H08.SAT.isLocallyRupert_of_core08 (Minimality.H08K.SAT.rupert_of_core_dataEIGHT Minimality.H08K.SAT.coreUnsatEIGHT) F

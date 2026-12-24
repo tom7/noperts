@@ -10,7 +10,7 @@ public import Minimality.TriFacetsEdge
 
 A step of removing the parallel-segment condition:
 the coordinates layer of `TriFacets.lean` with the chains of
-`exists_chainOKc` and the frame `isRupert_vertex_frame_par`.
+`exists_chainOKc` and the frame `isLocallyRupert_vertex_frame_par`.
 -/
 
 namespace Minimality
@@ -27,7 +27,7 @@ a far end of the other in three ways:
 - both faces have a vertical far edge, but the tie is single: not every far end of one face ties
   with a far end of the other, i.e. the far depths do not form the *rectangle*
   `z(ya) = z(yb), z(ya′) = z(yb′)`.  Then the tops differ or
-  the bottoms differ, and one of the four sectors of `isRupert_vertex_frame_par'` works.
+  the bottoms differ, and one of the four sectors of `isLocallyRupert_vertex_frame_par'` works.
 When neither face has a second far point, the ends must not tie.  (The two other far ends of
 the third conjunct are required to differ as points, as for the tied pair.) -/
 def FarDepthOK (Q1 Q2 : Finset ℝ³) (far1 far2 : ℝ³ → Prop) (d : ℝ³ → ℝ) : Prop :=
@@ -114,7 +114,7 @@ theorem FarDepthOK.map {Q1 Q2 : Finset ℝ³} {far1 far2 far1' far2' : ℝ³ →
 
 /-- **When the full rectangle is allowed.**  Both faces have a vertical far edge, the tops tie and
 the bottoms tie (the rectangle `z(ya) = z(yb)`, `z(ya′) = z(yb′)`).  Then one of the four mixed sectors of
-`isRupert_vertex_frame_par'` works if the last step of one of the four chains rises or falls
+`isLocallyRupert_vertex_frame_par'` works if the last step of one of the four chains rises or falls
 suitably, and otherwise one of the two non-mixed arcs works
 (`vertex_core_nm`).  This is guaranteed in two situations:
 - one of the faces is a triangle (`Q1.card = 3 ∨ Q2.card = 3`): its chains have no middle;
@@ -418,9 +418,9 @@ set_option maxHeartbeats 4000000 in
 line allowed, with the far-depth condition `FarDepthOKT`.** As
 `isRupert_vertex_coords` without the injectivity of `(a, b)` (two vertices may lie on one line
 parallel to the view, anywhere on a face).  When both faces have a vertical far edge the tilt
-sector is chosen by the depths of the far ends, tops or bottoms (`isRupert_vertex_frame_par'`); only the full
+sector is chosen by the depths of the far ends, tops or bottoms (`isLocallyRupert_vertex_frame_par'`); only the full
 rectangle is excluded. -/
-private theorem isRupert_vertex_coords_par' (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q1 Q2 : Finset ℝ³)
+private theorem isLocallyRupert_vertex_coords_par' (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q1 Q2 : Finset ℝ³)
     (v : ℝ³) (a b : ℝ³ → ℝ) (hy : ∀ p ∈ V, p = oblPt O r1 r2 (a p) (b p) (p 2))
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hint : Q1 ∩ Q2 = {v})
     (hb1 : ∀ p ∈ Q1, b p = 0) (hb1' : ∀ p ∈ V, p ∉ Q1 → 0 < b p)
@@ -430,7 +430,7 @@ private theorem isRupert_vertex_coords_par' (O r1 r2 : ℝ²) (hρ : 0 < cross2 
     (hfarZ : FarDepthOKT Q1 Q2 (fun p => ∀ p' ∈ Q1, a p' ≤ a p) (fun q => ∀ q' ∈ Q2, b q' ≤ b q)
       (fun p => p 2))
     (hin : ∃ xa ∈ Q1, ∃ xb ∈ Q2, xa ≠ v ∧ xb ≠ v ∧
-      ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → a y / a xa + b y / b xb < 1) : IsRupert V := by
+      ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → a y / a xa + b y / b xb < 1) : IsLocallyRupert V := by
   classical
   have hv1 : v ∈ Q1 := (Finset.mem_inter.mp (hint ▸ Finset.mem_singleton_self v)).1
   have hv2 : v ∈ Q2 := (Finset.mem_inter.mp (hint ▸ Finset.mem_singleton_self v)).2
@@ -577,7 +577,7 @@ private theorem isRupert_vertex_coords_par' (O r1 r2 : ℝ²) (hρ : 0 < cross2 
         exact hcol u1 (h2V hu1) u2 (h2V hu2) u3 (h2V hu3) (d n12 f1 f2) (d n13 f1 f3)
           (d n23 f2 f3) c)
     exact this (by unfold orient2; ring)
-  refine isRupert_vertex_frame_par' O r1 r2 hρ (fun x z => (x, z) ∈ S1) (fun x z => (x, z) ∈ S2)
+  refine isLocallyRupert_vertex_frame_par' O r1 r2 hρ (fun x z => (x, z) ∈ S1) (fun x z => (x, z) ∈ S2)
     (z0 := v 2) (chains1 1 (Or.inl rfl)) (chains1 (-1) (Or.inr rfl)) (chains2 1 (Or.inl rfl))
     (chains2 (-1) (Or.inr rfl)) ?_ ?_ ?_ ?_ hcard1 hcard2
     (TRI := RectOK Q1 Q2 (fun p => ∀ p' ∈ Q1, a p' ≤ a p) (fun q => ∀ q' ∈ Q2, b q' ≤ b q)
@@ -714,8 +714,8 @@ private theorem isRupert_vertex_coords_par' (O r1 r2 : ℝ²) (hρ : 0 < cross2 
 set_option maxHeartbeats 4000000 in
 /-- **Lemma T over a vertex, the planes vertical, segments parallel to the
 view line allowed** (as `isRupert_facets_vertex_vertical` without `hpar`), with no
-unique-far-end condition (`isRupert_vertex_coords_par'`). -/
-private theorem isRupert_facets_vertex_vertical_par' (V Q1 Q2 : Finset ℝ³) (v : ℝ³)
+unique-far-end condition (`isLocallyRupert_vertex_coords_par'`). -/
+private theorem isLocallyRupert_facets_vertex_vertical_par' (V Q1 Q2 : Finset ℝ³) (v : ℝ³)
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hint : Q1 ∩ Q2 = {v}) (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ)
     (z1 : ∀ p ∈ Q1, f1 p = 0) (n1 : ∀ p ∈ V, p ∉ Q1 → f1 p < 0)
     (z2 : ∀ p ∈ Q2, f2 p = 0) (n2 : ∀ p ∈ V, p ∉ Q2 → f2 p < 0)
@@ -725,7 +725,7 @@ private theorem isRupert_facets_vertex_vertical_par' (V Q1 Q2 : Finset ℝ³) (v
     (hfarZ : FarDepthOKT Q1 Q2 (fun p => ∀ p' ∈ Q1, f2 p ≤ f2 p') (fun q => ∀ q' ∈ Q2, f1 q ≤ f1 q')
       (fun p => p 2))
     (hin : ∃ xa ∈ Q1, ∃ xb ∈ Q2, xa ≠ v ∧ xb ≠ v ∧
-      ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → f2 y / f2 xa + f1 y / f1 xb < 1) : IsRupert V := by
+      ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → f2 y / f2 xa + f1 y / f1 xb < 1) : IsLocallyRupert V := by
   classical
   have hv1 : v ∈ Q1 := (Finset.mem_inter.mp (hint ▸ Finset.mem_singleton_self v)).1
   have hv2 : v ∈ Q2 := (Finset.mem_inter.mp (hint ▸ Finset.mem_singleton_self v)).2
@@ -818,20 +818,20 @@ private theorem isRupert_facets_vertex_vertical_par' (V Q1 Q2 : Finset ℝ³) (v
       rw [this]; linarith
     have swap : ∀ p q z, oblPt O r2 r1 q p z = oblPt O r1 r2 p q z := by
       intro p q z; ext j; fin_cases j <;> simp [oblPt] <;> ring
-    refine isRupert_vertex_coords_par' O r2 r1 hpos' V Q2 Q1 v b a (fun p _ => by rw [swap]; exact hy p)
+    refine isLocallyRupert_vertex_coords_par' O r2 r1 hpos' V Q2 Q1 v b a (fun p _ => by rw [swap]; exact hy p)
       h2V h1V (by rw [Finset.inter_comm]; exact hint) ha2 ha2' hb1 hb1' ⟨p2, hp2, hp2v⟩
       ⟨p1, hp1, hp1v⟩ hcol
       hfar'.symm ?_
     · obtain ⟨xa, hxa, xb, hxb, hxav, hxbv, h⟩ := hin'
       exact ⟨xb, hxb, xa, hxa, hxbv, hxav, fun y hy hy2 hy1 => by
         rw [add_comm]; exact h y hy hy1 hy2⟩
-  · exact isRupert_vertex_coords_par' O r1 r2 hpos V Q1 Q2 v a b (fun p _ => hy p) h1V h2V hint
+  · exact isLocallyRupert_vertex_coords_par' O r1 r2 hpos V Q1 Q2 v a b (fun p _ => hy p) h1V h2V hint
       hb1 hb1' ha2 ha2' ⟨p1, hp1, hp1v⟩ ⟨p2, hp2, hp2v⟩ hcol hfar' hin'
 
 set_option maxHeartbeats 4000000 in
 /-- **Lemma T over a vertex, any frame, segments parallel to the view line
 allowed** (as `isRupert_facets_vertex` without `hpar`), with no unique-far-end condition. -/
-private theorem isRupert_facets_vertex_par' (V Q1 Q2 : Finset ℝ³) (v : ℝ³)
+private theorem isLocallyRupert_facets_vertex_par' (V Q1 Q2 : Finset ℝ³) (v : ℝ³)
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hint : Q1 ∩ Q2 = {v}) (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ)
     (z1 : ∀ p ∈ Q1, f1 p = 0) (n1 : ∀ p ∈ V, p ∉ Q1 → f1 p < 0)
     (z2 : ∀ p ∈ Q2, f2 p = 0) (n2 : ∀ p ∈ V, p ∉ Q2 → f2 p < 0)
@@ -841,10 +841,10 @@ private theorem isRupert_facets_vertex_par' (V Q1 Q2 : Finset ℝ³) (v : ℝ³)
     (hfarZ : FarDepthOKT Q1 Q2 (fun p => ∀ p' ∈ Q1, f2 p ≤ f2 p') (fun q => ∀ q' ∈ Q2, f1 q ≤ f1 q')
       (fun p => ⟪p, e⟫))
     (hin : ∃ xa ∈ Q1, ∃ xb ∈ Q2, xa ≠ v ∧ xb ≠ v ∧
-      ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → f2 y / f2 xa + f1 y / f1 xb < 1) : IsRupert V := by
+      ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → f2 y / f2 xa + f1 y / f1 xb < 1) : IsLocallyRupert V := by
   classical
   obtain ⟨R, hR, r, hr, hRe⟩ := exists_rotation_to_ez_pos e he
-  apply isRupert_of_isRupert_image_rotation R hR
+  apply isLocallyRupert_of_isLocallyRupert_image_rotation R hR
   set g := R.toEuclideanLin with hg
   set I := so3Isometry hR with hI
   have hgI : ∀ p, g p = I p := fun p => rfl
@@ -874,7 +874,7 @@ private theorem isRupert_facets_vertex_par' (V Q1 Q2 : Finset ℝ³) (v : ℝ³)
     ⟨fun h => by obtain ⟨q, hq, e⟩ := Finset.mem_image.mp h; rwa [← hginj e], Finset.mem_image_of_mem g⟩
   have allg : ∀ (S : Finset ℝ³) (P : ℝ³ → Prop), (∀ p ∈ S, P (g p)) → ∀ q ∈ S.image g, P q := by
     intro S P h q hq; obtain ⟨p, hp, rfl⟩ := Finset.mem_image.mp hq; exact h p hp
-  refine isRupert_facets_vertex_vertical_par' (V.image g) (Q1.image g) (Q2.image g) (g v)
+  refine isLocallyRupert_facets_vertex_vertical_par' (V.image g) (Q1.image g) (Q2.image g) (g v)
     (Finset.image_subset_image h1V) (Finset.image_subset_image h2V)
     (by rw [← Finset.image_inter _ _ hginj, hint, Finset.image_singleton]) F1 F2
     (allg Q1 _ (fun p hp => by rw [tF1]; exact z1 p hp))
@@ -922,7 +922,7 @@ have a vertical far edge, every tie is allowed except the full rectangle (tops t
 tied), **which is also allowed when one of the two faces is a
 triangle** (a triangle's chains have no middle, so its far end or the shared
 vertex is the strict top or bottom of the face, and one of the four mixed sectors works,
-`isRupert_vertex_frame_par'`; `FarDepthOKT`). -/
+`isLocallyRupert_vertex_frame_par'`; `FarDepthOKT`). -/
 def TriGenFarP (V Q1 Q2 : Finset ℝ³) (v : ℝ³) : Prop :=
   ∀ f1 f2 : ℝ³ →ᵃ[ℝ] ℝ, (∀ p ∈ Q1, f1 p = 0) → (∀ p ∈ V, p ∉ Q1 → f1 p < 0) →
     (∀ p ∈ Q2, f2 p = 0) → (∀ p ∈ V, p ∉ Q2 → f2 p < 0) →
@@ -933,14 +933,14 @@ def TriGenFarP (V Q1 Q2 : Finset ℝ³) (v : ℝ³) : Prop :=
 set_option maxHeartbeats 4000000 in
 /-- **Lemma T over a vertex, facet form, segments parallel to the view line
 allowed** (`TriGenFarP` in place of `TriGenFar`; no unique-far-end condition). -/
-theorem isRupert_of_facets_vertex_par (V : Finset ℝ³) (hgen : NoThreeCollinear V)
+theorem isLocallyRupert_of_facets_vertex_par (V : Finset ℝ³) (hgen : NoThreeCollinear V)
     (Q1 Q2 : Finset ℝ³) (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (h1f : IsFacet V Q1) (h2f : IsFacet V Q2)
     (v : ℝ³) (hint : Q1 ∩ Q2 = {v}) (hne1 : ∃ p ∈ Q1, p ≠ v) (hne2 : ∃ p ∈ Q2, p ≠ v)
     (hT : TriGenFarP V Q1 Q2 v)
     (hin : ∃ xa ∈ Q1, ∃ xb ∈ Q2, xa ≠ v ∧ xb ≠ v ∧ ∀ f1 f2 : ℝ³ →ᵃ[ℝ] ℝ,
       (∀ p ∈ Q1, f1 p = 0) → (∀ p ∈ V, p ∉ Q1 → f1 p < 0) →
       (∀ p ∈ Q2, f2 p = 0) → (∀ p ∈ V, p ∉ Q2 → f2 p < 0) →
-      ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → f2 y / f2 xa + f1 y / f1 xb < 1) : IsRupert V := by
+      ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → f2 y / f2 xa + f1 y / f1 xb < 1) : IsLocallyRupert V := by
   classical
   have hv1 : v ∈ Q1 := (Finset.mem_inter.mp (hint ▸ Finset.mem_singleton_self v)).1
   have hv2 : v ∈ Q2 := (Finset.mem_inter.mp (hint ▸ Finset.mem_singleton_self v)).2
@@ -988,7 +988,7 @@ theorem isRupert_of_facets_vertex_par (V : Finset ℝ³) (hgen : NoThreeCollinea
     nlinarith
   have hfarZ := hT f1 f2 z1 n1 z2 n2 e hne e1 e2
   obtain ⟨xa, hxa, xb, hxb, hxav, hxbv, hin'⟩ := hin
-  refine isRupert_facets_vertex_par' V Q1 Q2 v h1V h2V hint f1 f2 z1 n1 z2 n2 e hne e1 e2
+  refine isLocallyRupert_facets_vertex_par' V Q1 Q2 v h1V h2V hint f1 f2 z1 n1 z2 n2 e hne e1 e2
     ⟨p1, hp1, hp1v⟩ ⟨p2, hp2, hp2v⟩ ?_ hfarZ
     ⟨xa, hxa, xb, hxb, hxav, hxbv, hin' f1 f2 z1 n1 z2 n2⟩
   exact hgen
@@ -996,8 +996,8 @@ theorem isRupert_of_facets_vertex_par (V : Finset ℝ³) (hgen : NoThreeCollinea
 set_option maxHeartbeats 4000000 in
 /-- **Lemma T over an edge in coordinates, segments parallel to the view line
 allowed** (as `isRupert_edge_coords` without the injectivity hypotheses), with no
-unique-far-end condition (`isRupert_edge_frame_par'`). -/
-private theorem isRupert_edge_coords_par' (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q1 Q2 : Finset ℝ³)
+unique-far-end condition (`isLocallyRupert_edge_frame_par'`). -/
+private theorem isLocallyRupert_edge_coords_par' (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q1 Q2 : Finset ℝ³)
     (v w : ℝ³) (hvw : v 2 < w 2) (a b : ℝ³ → ℝ)
     (hy : ∀ p ∈ V, p = oblPt O r1 r2 (a p) (b p) (p 2))
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hint : Q1 ∩ Q2 = {v, w})
@@ -1008,7 +1008,7 @@ private theorem isRupert_edge_coords_par' (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1
     (hfarZ : FarDepthOK Q1 Q2 (fun p => ∀ p' ∈ Q1, a p' ≤ a p) (fun q => ∀ q' ∈ Q2, b q' ≤ b q)
       (fun p => p 2))
     (hin : ∃ xa ∈ Q1, ∃ xb ∈ Q2, xa ∉ Q2 ∧ xb ∉ Q1 ∧
-      ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → a y / a xa + b y / b xb < 1) : IsRupert V := by
+      ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → a y / a xa + b y / b xb < 1) : IsLocallyRupert V := by
   classical
   have mem12 : ∀ p, p ∈ Q1 → p ∈ Q2 → p = v ∨ p = w := by
     intro p h1 h2
@@ -1174,7 +1174,7 @@ private theorem isRupert_edge_coords_par' (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1
           (d n23 f2 f3) c)
     exact this (by unfold orient2; ring)
   obtain ⟨xa, hxa, xb, hxb, hxa2, hxb1, hin'⟩ := hin
-  refine isRupert_edge_frame_par' O r1 r2 hρ (fun x z => (x, z) ∈ S1) (fun x z => (x, z) ∈ S2)
+  refine isLocallyRupert_edge_frame_par' O r1 r2 hρ (fun x z => (x, z) ∈ S1) (fun x z => (x, z) ∈ S2)
     (zx := v 2) (zx' := w 2) hvw
     (chains1 1 w v (Or.inl rfl) (Or.inr ⟨rfl, rfl⟩) up)
     (chains1 (-1) v w (Or.inr rfl) (Or.inl ⟨rfl, rfl⟩) lo)
@@ -1280,7 +1280,7 @@ set_option maxHeartbeats 4000000 in
 /-- **Lemma T over an edge, the edge vertical (`v` below `w`), segments parallel
 to it allowed** (as `isRupert_facets_edge_vertical_lt` without `hpar`), with no
 unique-far-end condition. -/
-private theorem isRupert_facets_edge_vertical_lt_par' (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) (hvw : v 2 < w 2)
+private theorem isLocallyRupert_facets_edge_vertical_lt_par' (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) (hvw : v 2 < w 2)
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hint : Q1 ∩ Q2 = {v, w}) (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ)
     (z1 : ∀ p ∈ Q1, f1 p = 0) (n1 : ∀ p ∈ V, p ∉ Q1 → f1 p < 0)
     (z2 : ∀ p ∈ Q2, f2 p = 0) (n2 : ∀ p ∈ V, p ∉ Q2 → f2 p < 0)
@@ -1290,7 +1290,7 @@ private theorem isRupert_facets_edge_vertical_lt_par' (V Q1 Q2 : Finset ℝ³) (
     (hfarZ : FarDepthOK Q1 Q2 (fun p => ∀ p' ∈ Q1, f2 p ≤ f2 p') (fun q => ∀ q' ∈ Q2, f1 q ≤ f1 q')
       (fun p => p 2))
     (hin : ∃ xa ∈ Q1, ∃ xb ∈ Q2, xa ∉ Q2 ∧ xb ∉ Q1 ∧
-      ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → f2 y / f2 xa + f1 y / f1 xb < 1) : IsRupert V := by
+      ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → f2 y / f2 xa + f1 y / f1 xb < 1) : IsLocallyRupert V := by
   classical
   have hvi : v ∈ Q1 ∩ Q2 := by rw [hint]; simp
   have hv1 := (Finset.mem_inter.mp hvi).1; have hv2 := (Finset.mem_inter.mp hvi).2
@@ -1377,19 +1377,19 @@ private theorem isRupert_facets_edge_vertical_lt_par' (V Q1 Q2 : Finset ℝ³) (
       rw [this]; linarith
     have swap : ∀ p q z, oblPt O r2 r1 q p z = oblPt O r1 r2 p q z := by
       intro p q z; ext j; fin_cases j <;> simp [oblPt] <;> ring
-    refine isRupert_edge_coords_par' O r2 r1 hpos' V Q2 Q1 v w hvw b a
+    refine isLocallyRupert_edge_coords_par' O r2 r1 hpos' V Q2 Q1 v w hvw b a
       (fun p _ => by rw [swap]; exact hy p) h2V h1V (by rw [Finset.inter_comm]; exact hint)
       ha2 ha2' hb1 hb1' ⟨p2, hp2, hp21⟩ ⟨p1, hp1, hp12⟩ hcol
       hfar'.symm ?_
     · obtain ⟨xa, hxa, xb, hxb, hxa2, hxb1, h⟩ := hin'
       exact ⟨xb, hxb, xa, hxa, hxb1, hxa2, fun y hy hy2 hy1 => by
         rw [add_comm]; exact h y hy hy1 hy2⟩
-  · exact isRupert_edge_coords_par' O r1 r2 hpos V Q1 Q2 v w hvw a b (fun p _ => hy p) h1V h2V hint
+  · exact isLocallyRupert_edge_coords_par' O r1 r2 hpos V Q1 Q2 v w hvw a b (fun p _ => hy p) h1V h2V hint
       hb1 hb1' ha2 ha2' ⟨p1, hp1, hp12⟩ ⟨p2, hp2, hp21⟩ hcol hfar' hin'
 
 /-- **Lemma T over an edge, the edge vertical, segments parallel to it
 allowed, with no unique-far-end condition.** -/
-private theorem isRupert_facets_edge_vertical_par' (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) 
+private theorem isLocallyRupert_facets_edge_vertical_par' (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) 
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hint : Q1 ∩ Q2 = {v, w}) (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ)
     (z1 : ∀ p ∈ Q1, f1 p = 0) (n1 : ∀ p ∈ V, p ∉ Q1 → f1 p < 0)
     (z2 : ∀ p ∈ Q2, f2 p = 0) (n2 : ∀ p ∈ V, p ∉ Q2 → f2 p < 0)
@@ -1400,13 +1400,13 @@ private theorem isRupert_facets_edge_vertical_par' (V Q1 Q2 : Finset ℝ³) (v w
     (hfarZ : FarDepthOK Q1 Q2 (fun p => ∀ p' ∈ Q1, f2 p ≤ f2 p') (fun q => ∀ q' ∈ Q2, f1 q ≤ f1 q')
       (fun p => p 2))
     (hin : ∃ xa ∈ Q1, ∃ xb ∈ Q2, xa ∉ Q2 ∧ xb ∉ Q1 ∧
-      ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → f2 y / f2 xa + f1 y / f1 xb < 1) : IsRupert V := by
+      ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → f2 y / f2 xa + f1 y / f1 xb < 1) : IsLocallyRupert V := by
   have hvi : v ∈ Q1 ∩ Q2 := by rw [hint]; simp
   have hwi : w ∈ Q1 ∩ Q2 := by rw [hint]; simp
   have hvV : v ∈ V := h1V (Finset.mem_inter.mp hvi).1
   have hwV : w ∈ V := h1V (Finset.mem_inter.mp hwi).1
   rcases lt_or_gt_of_ne hvw2 with hlt | hgt
-  · exact isRupert_facets_edge_vertical_lt_par' V Q1 Q2 v w hlt h1V h2V hint f1 f2 z1 n1 z2 n2 e1 e2
+  · exact isLocallyRupert_facets_edge_vertical_lt_par' V Q1 Q2 v w hlt h1V h2V hint f1 f2 z1 n1 z2 n2 e1 e2
       hne1 hne2 hcol hfarZ hin
   · -- the line through `w` is the same vertical line
     have hw : ∀ (f : ℝ³ →ᵃ[ℝ] ℝ), f v = 0 → f (v + ez) = 0 → f w = 0 → f (w + ez) = 0 := by
@@ -1418,7 +1418,7 @@ private theorem isRupert_facets_edge_vertical_par' (V Q1 Q2 : Finset ℝ³) (v w
       rw [k2, hw0]; rw [k1, h0] at h1; linarith
     have hv1 := (Finset.mem_inter.mp hvi).1; have hv2 := (Finset.mem_inter.mp hvi).2
     have hw1 := (Finset.mem_inter.mp hwi).1; have hw2 := (Finset.mem_inter.mp hwi).2
-    refine isRupert_facets_edge_vertical_lt_par' V Q1 Q2 w v hgt h1V h2V
+    refine isLocallyRupert_facets_edge_vertical_lt_par' V Q1 Q2 w v hgt h1V h2V
       (by rw [Finset.pair_comm]; exact hint) f1 f2 z1 n1 z2 n2
       (hw f1 (z1 v hv1) e1 (z1 w hw1)) (hw f2 (z2 v hv2) e2 (z2 w hw2)) hne1 hne2 hcol
       hfarZ hin
@@ -1426,7 +1426,7 @@ private theorem isRupert_facets_edge_vertical_par' (V Q1 Q2 : Finset ℝ³) (v w
 set_option maxHeartbeats 4000000 in
 /-- **Lemma T over an edge, any frame, segments parallel to the edge allowed**
 (as `isRupert_facets_edge` without `hpar`), with no unique-far-end condition. -/
-private theorem isRupert_facets_edge_par' (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) (hvw : v ≠ w)
+private theorem isLocallyRupert_facets_edge_par' (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) (hvw : v ≠ w)
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hint : Q1 ∩ Q2 = {v, w}) (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ)
     (z1 : ∀ p ∈ Q1, f1 p = 0) (n1 : ∀ p ∈ V, p ∉ Q1 → f1 p < 0)
     (z2 : ∀ p ∈ Q2, f2 p = 0) (n2 : ∀ p ∈ V, p ∉ Q2 → f2 p < 0)
@@ -1435,11 +1435,11 @@ private theorem isRupert_facets_edge_par' (V Q1 Q2 : Finset ℝ³) (v w : ℝ³)
     (hfarZ : FarDepthOK Q1 Q2 (fun p => ∀ p' ∈ Q1, f2 p ≤ f2 p') (fun q => ∀ q' ∈ Q2, f1 q ≤ f1 q')
       (fun p => ⟪p, w - v⟫))
     (hin : ∃ xa ∈ Q1, ∃ xb ∈ Q2, xa ∉ Q2 ∧ xb ∉ Q1 ∧
-      ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → f2 y / f2 xa + f1 y / f1 xb < 1) : IsRupert V := by
+      ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → f2 y / f2 xa + f1 y / f1 xb < 1) : IsLocallyRupert V := by
   classical
   have he : w - v ≠ 0 := sub_ne_zero.mpr hvw.symm
   obtain ⟨R, hR, r, hr, hRe⟩ := exists_rotation_to_ez_pos (w - v) he
-  apply isRupert_of_isRupert_image_rotation R hR
+  apply isLocallyRupert_of_isLocallyRupert_image_rotation R hR
   set g := R.toEuclideanLin with hg
   set I := so3Isometry hR with hI
   have hgI : ∀ p, g p = I p := fun p => rfl
@@ -1471,7 +1471,7 @@ private theorem isRupert_facets_edge_par' (V Q1 Q2 : Finset ℝ³) (v w : ℝ³)
     ⟨fun h => by obtain ⟨q, hq, e⟩ := Finset.mem_image.mp h; rwa [← hginj e], Finset.mem_image_of_mem g⟩
   have allg : ∀ (S : Finset ℝ³) (P : ℝ³ → Prop), (∀ p ∈ S, P (g p)) → ∀ q ∈ S.image g, P q := by
     intro S P h q hq; obtain ⟨p, hp, rfl⟩ := Finset.mem_image.mp hq; exact h p hp
-  refine isRupert_facets_edge_vertical_par' (V.image g) (Q1.image g) (Q2.image g) (g v) (g w)
+  refine isLocallyRupert_facets_edge_vertical_par' (V.image g) (Q1.image g) (Q2.image g) (g v) (g w)
     (Finset.image_subset_image h1V) (Finset.image_subset_image h2V)
     (by rw [← Finset.image_inter _ _ hginj, hint, Finset.image_insert, Finset.image_singleton]) F1 F2
     (allg Q1 _ (fun p hp => by rw [tF1]; exact z1 p hp))
@@ -1529,7 +1529,7 @@ def EdgeFarP (V Q1 Q2 : Finset ℝ³) (v w : ℝ³) : Prop :=
 set_option maxHeartbeats 4000000 in
 /-- **Lemma T over an edge, facet form, segments parallel to the edge
 allowed** (`EdgeFarP` in place of `EdgeFar`; no unique-far-end condition). -/
-theorem isRupert_of_facets_edge_par (V : Finset ℝ³) (hgen : NoThreeCollinear V)
+theorem isLocallyRupert_of_facets_edge_par (V : Finset ℝ³) (hgen : NoThreeCollinear V)
     (Q1 Q2 : Finset ℝ³) (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (h1f : IsFacet V Q1) (h2f : IsFacet V Q2)
     (v w : ℝ³) (hvw : v ≠ w) (hint : Q1 ∩ Q2 = {v, w})
     (hne1 : ∃ p ∈ Q1, p ∉ Q2) (hne2 : ∃ p ∈ Q2, p ∉ Q1)
@@ -1537,13 +1537,13 @@ theorem isRupert_of_facets_edge_par (V : Finset ℝ³) (hgen : NoThreeCollinear 
     (hin : ∃ xa ∈ Q1, ∃ xb ∈ Q2, xa ∉ Q2 ∧ xb ∉ Q1 ∧ ∀ f1 f2 : ℝ³ →ᵃ[ℝ] ℝ,
       (∀ p ∈ Q1, f1 p = 0) → (∀ p ∈ V, p ∉ Q1 → f1 p < 0) →
       (∀ p ∈ Q2, f2 p = 0) → (∀ p ∈ V, p ∉ Q2 → f2 p < 0) →
-      ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → f2 y / f2 xa + f1 y / f1 xb < 1) : IsRupert V := by
+      ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → f2 y / f2 xa + f1 y / f1 xb < 1) : IsLocallyRupert V := by
   classical
   obtain ⟨f1, z1, n1⟩ := h1f
   obtain ⟨f2, z2, n2⟩ := h2f
   obtain ⟨xa, hxa, xb, hxb, hxa2, hxb1, hin'⟩ := hin
   have hfar := hfarZ f1 f2 z1 n1 z2 n2
-  exact isRupert_facets_edge_par' V Q1 Q2 v w hvw h1V h2V hint f1 f2 z1 n1 z2 n2 hne1 hne2 hgen
+  exact isLocallyRupert_facets_edge_par' V Q1 Q2 v w hvw h1V h2V hint f1 f2 z1 n1 z2 n2 hne1 hne2 hgen
     hfar ⟨xa, hxa, xb, hxb, hxa2, hxb1, hin' f1 f2 z1 n1 z2 n2⟩
 
 end Minimality

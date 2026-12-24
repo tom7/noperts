@@ -8,9 +8,9 @@ public import Minimality.TriShadowMid
 /-!
 # Lemma T over an edge with a middle vertex on the far side
 
-`isRupert_triShadow_mid` over an edge: the apex carries two vertices `C1 0` and `C2 0`, and
+`isLocallyRupert_triShadow_mid` over an edge: the apex carries two vertices `C1 0` and `C2 0`, and
 the cycle is `C1, M, C2 reversed`, closed by the vertical edge from `C2 0` up to `C1 0`
-(`isRupert_triShadow2_tilt` with the extra vertex `M` between the two far ends).
+(`isLocallyRupert_triShadow2_tilt` with the extra vertex `M` between the two far ends).
 -/
 
 namespace Minimality
@@ -31,8 +31,8 @@ noncomputable def triZ2M (m n : ℕ) (cz dz : ℕ → ℝ) (zM : ℝ) (v : ℕ) 
 
 set_option maxHeartbeats 4000000 in
 /-- **Lemma T over an edge, general mixed tilt, with a middle vertex.**  As
-`isRupert_triShadow_mid`, with two vertices over the apex (`s z(C2 0) < s z(C1 0)`). -/
-theorem isRupert_triShadow2_mid (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n : ℕ}
+`isLocallyRupert_triShadow_mid`, with two vertices over the apex (`s z(C2 0) < s z(C1 0)`). -/
+theorem isLocallyRupert_triShadow2_mid (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n : ℕ}
     (hm : 1 ≤ m) (hn : 1 ≤ n) (s : ℝ) (hs : s = 1 ∨ s = -1) {α β : ℝ} (hα : 0 < α)
     (hβ : 0 < β) (ca cz cb dz : ℕ → ℝ)
     (hca0 : ca 0 = 0) (hcb0 : cb 0 = 0) (hap : s * dz 0 < s * cz 0)
@@ -54,7 +54,7 @@ theorem isRupert_triShadow2_mid (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n 
       (a = 0 → ∀ l, l < n → y ≠ oblPt O r1 r2 0 (cb (l + 1)) (dz (l + 1)) →
         y ≠ oblPt O r1 r2 0 (cb l) (dz l) →
         s * ((cb l - cb (l + 1)) * (z - dz (l + 1)) - (dz l - dz (l + 1)) * (b - cb (l + 1))) < 0))
-    (hPM : s * zM < s * cz m) (hMQ : s * dz n < s * zM) : IsRupert V := by
+    (hPM : s * zM < s * cz m) (hMQ : s * dz n < s * zM) : IsLocallyRupert V := by
   have hNZ : NeZero (m + n + 3) := ⟨by omega⟩
   have hval : ∀ v : ℕ, v < m + n + 3 → ((v : ZMod (m + n + 3))).val = v := fun v hv => by
     rw [ZMod.val_natCast, Nat.mod_eq_of_lt hv]
@@ -333,7 +333,7 @@ theorem isRupert_triShadow2_mid (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n 
       exact lt_max_iff.mp (hconvZ l h1 h2)
   have hez : (ez : ℝ³) ≠ 0 := by
     intro h; have := congrArg (fun x : ℝ³ => x 2) h; simp [ez] at this
-  exact isRupert_of_tilted_localMax V ez v hez (k := m + n + 3) (by omega) x hxV hcyc hrest s hs
+  exact isLocallyRupert_of_tilted_localMax V ez v hez (k := m + n + 3) (by omega) x hxV hcyc hrest s hs
     (TriSeq m (n + 2) s) (isOpen_triSeq m (n + 2) s) (fun z c hc hz => triSeq_smul hc hz)
     (by rw [show (fun i => ⟪x i, ez⟫) = Z from funext hdepth]; exact hT)
     (fun z hz => triSeq_localMax hm (by omega) hz)

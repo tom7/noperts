@@ -12,7 +12,7 @@ public import Minimality.TriBridge
 `isRupert_vertex_coords` with one off point `yc` allowed on the far side: its
 barycentric value is `≤ 1` (all others `< 1`). If it is `< 1` for the far ends
 the old argument applies; if it is `= 1`, `yc` lies on the chord and, not being
-collinear with the far points, is hidden by the tilt (`isRupert_vertex_frame_chord`).
+collinear with the far points, is hidden by the tilt (`isLocallyRupert_vertex_frame_chord`).
 -/
 
 namespace Minimality
@@ -22,7 +22,7 @@ open scoped RealInnerProductSpace
 
 set_option maxHeartbeats 8000000 in
 /-- **Lemma T′ over a vertex, in frame coordinates.** -/
-theorem isRupert_vertex_coords_chord (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q1 Q2 : Finset ℝ³)
+theorem isLocallyRupert_vertex_coords_chord (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V Q1 Q2 : Finset ℝ³)
     (v : ℝ³) (a b : ℝ³ → ℝ) (hy : ∀ p ∈ V, p = oblPt O r1 r2 (a p) (b p) (p 2))
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hint : Q1 ∩ Q2 = {v})
     (hb1 : ∀ p ∈ Q1, b p = 0) (hb1' : ∀ p ∈ V, p ∉ Q1 → 0 < b p)
@@ -35,7 +35,7 @@ theorem isRupert_vertex_coords_chord (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) 
     (xa xb : ℝ³) (hxa : xa ∈ Q1) (hxb : xb ∈ Q2) (hxav : xa ≠ v) (hxbv : xb ≠ v)
     (yc : ℝ³) (hycV : yc ∈ V) (hyc1 : yc ∉ Q1) (hyc2 : yc ∉ Q2)
     (hin' : ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → y ≠ yc → a y / a xa + b y / b xb < 1)
-    (hyc : a yc / a xa + b yc / b xb ≤ 1) : IsRupert V := by
+    (hyc : a yc / a xa + b yc / b xb ≤ 1) : IsLocallyRupert V := by
   classical
   have hv1 : v ∈ Q1 := (Finset.mem_inter.mp (hint ▸ Finset.mem_singleton_self v)).1
   have hv2 : v ∈ Q2 := (Finset.mem_inter.mp (hint ▸ Finset.mem_singleton_self v)).2
@@ -185,7 +185,7 @@ theorem isRupert_vertex_coords_chord (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) 
         · linear_combination hD
       rw [eA, eB]; conv_lhs => rw [hy yc hycV]
       exact key
-  refine isRupert_vertex_frame_chord O r1 r2 hρ (fun x z => (x, z) ∈ S1) (fun x z => (x, z) ∈ S2)
+  refine isLocallyRupert_vertex_frame_chord O r1 r2 hρ (fun x z => (x, z) ∈ S1) (fun x z => (x, z) ∈ S2)
     (z0 := v 2) ⟨m0, ca0, cz0, U1⟩ (chains1 (-1) (Or.inr rfl)) ⟨n0, cb0, dz0, U2⟩
     (chains2 (-1) (Or.inr rfl)) ?_ ?_ ?_ ?_ ac bc zc hac hbc ?_ V ?_ ?_ ?_ ?_
   · intro z h
@@ -272,7 +272,7 @@ theorem isRupert_vertex_coords_chord (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) 
 
 set_option maxHeartbeats 4000000 in
 /-- **Lemma T′ over a vertex, the planes vertical.** -/
-theorem isRupert_facets_vertex_vertical_chord (V Q1 Q2 : Finset ℝ³) (v : ℝ³)
+theorem isLocallyRupert_facets_vertex_vertical_chord (V Q1 Q2 : Finset ℝ³) (v : ℝ³)
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hint : Q1 ∩ Q2 = {v}) (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ)
     (z1 : ∀ p ∈ Q1, f1 p = 0) (n1 : ∀ p ∈ V, p ∉ Q1 → f1 p < 0)
     (z2 : ∀ p ∈ Q2, f2 p = 0) (n2 : ∀ p ∈ V, p ∉ Q2 → f2 p < 0)
@@ -285,7 +285,7 @@ theorem isRupert_facets_vertex_vertical_chord (V Q1 Q2 : Finset ℝ³) (v : ℝ�
     (xa xb : ℝ³) (hxa : xa ∈ Q1) (hxb : xb ∈ Q2) (hxav : xa ≠ v) (hxbv : xb ≠ v)
     (yc : ℝ³) (hycV : yc ∈ V) (hyc1 : yc ∉ Q1) (hyc2 : yc ∉ Q2)
     (hin : ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → y ≠ yc → f2 y / f2 xa + f1 y / f1 xb < 1)
-    (hyc : f2 yc / f2 xa + f1 yc / f1 xb ≤ 1) : IsRupert V := by
+    (hyc : f2 yc / f2 xa + f1 yc / f1 xb ≤ 1) : IsLocallyRupert V := by
   classical
   have hv1 : v ∈ Q1 := (Finset.mem_inter.mp (hint ▸ Finset.mem_singleton_self v)).1
   have hv2 : v ∈ Q2 := (Finset.mem_inter.mp (hint ▸ Finset.mem_singleton_self v)).2
@@ -379,7 +379,7 @@ theorem isRupert_facets_vertex_vertical_chord (V Q1 Q2 : Finset ℝ³) (v : ℝ�
       rw [this]; linarith
     have swap : ∀ p q z, oblPt O r2 r1 q p z = oblPt O r1 r2 p q z := by
       intro p q z; ext j; fin_cases j <;> simp [oblPt] <;> ring
-    refine isRupert_vertex_coords_chord O r2 r1 hpos' V Q2 Q1 v b a
+    refine isLocallyRupert_vertex_coords_chord O r2 r1 hpos' V Q2 Q1 v b a
       (fun p _ => by rw [swap]; exact hy p)
       h2V h1V (by rw [Finset.inter_comm]; exact hint) ha2 ha2' hb1 hb1' ⟨p2, hp2, hp2v⟩
       ⟨p1, hp1, hp1v⟩ hcol ?_
@@ -389,14 +389,14 @@ theorem isRupert_facets_vertex_vertical_chord (V Q1 Q2 : Finset ℝ³) (v : ℝ�
     intro p hp q hq e
     simp only [Prod.mk.injEq] at e
     exact hinj hp hq (by simp only [Prod.mk.injEq]; exact ⟨e.2, e.1⟩)
-  · exact isRupert_vertex_coords_chord O r1 r2 hpos V Q1 Q2 v a b (fun p _ => hy p) h1V h2V hint
+  · exact isLocallyRupert_vertex_coords_chord O r1 r2 hpos V Q1 Q2 v a b (fun p _ => hy p) h1V h2V hint
       hb1 hb1' ha2 ha2' ⟨p1, hp1, hp1v⟩ ⟨p2, hp2, hp2v⟩ hcol hinj hfar' xa xb hxa hxb hxav hxbv
       yc hycV hyc1 hyc2 (fun y hy h1 h2 hne => by rw [← conv]; exact hin y hy h1 h2 hne)
       (by rw [← conv]; exact hyc)
 
 set_option maxHeartbeats 4000000 in
 /-- **Lemma T′ over a vertex**, any position of the two planes. -/
-theorem isRupert_facets_vertex_chord (V Q1 Q2 : Finset ℝ³) (v : ℝ³)
+theorem isLocallyRupert_facets_vertex_chord (V Q1 Q2 : Finset ℝ³) (v : ℝ³)
     (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (hint : Q1 ∩ Q2 = {v}) (f1 f2 : ℝ³ →ᵃ[ℝ] ℝ)
     (z1 : ∀ p ∈ Q1, f1 p = 0) (n1 : ∀ p ∈ V, p ∉ Q1 → f1 p < 0)
     (z2 : ∀ p ∈ Q2, f2 p = 0) (n2 : ∀ p ∈ V, p ∉ Q2 → f2 p < 0)
@@ -409,10 +409,10 @@ theorem isRupert_facets_vertex_chord (V Q1 Q2 : Finset ℝ³) (v : ℝ³)
     (xa xb : ℝ³) (hxa : xa ∈ Q1) (hxb : xb ∈ Q2) (hxav : xa ≠ v) (hxbv : xb ≠ v)
     (yc : ℝ³) (hycV : yc ∈ V) (hyc1 : yc ∉ Q1) (hyc2 : yc ∉ Q2)
     (hin : ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → y ≠ yc → f2 y / f2 xa + f1 y / f1 xb < 1)
-    (hyc : f2 yc / f2 xa + f1 yc / f1 xb ≤ 1) : IsRupert V := by
+    (hyc : f2 yc / f2 xa + f1 yc / f1 xb ≤ 1) : IsLocallyRupert V := by
   classical
   obtain ⟨R, hR, r, hr, hRe⟩ := exists_rotation_to_ez_pos e he
-  apply isRupert_of_isRupert_image_rotation R hR
+  apply isLocallyRupert_of_isLocallyRupert_image_rotation R hR
   set g := R.toEuclideanLin with hg
   set I := so3Isometry hR with hI
   have hgI : ∀ p, g p = I p := fun p => rfl
@@ -442,7 +442,7 @@ theorem isRupert_facets_vertex_chord (V Q1 Q2 : Finset ℝ³) (v : ℝ³)
     ⟨fun h => by obtain ⟨q, hq, e⟩ := Finset.mem_image.mp h; rwa [← hginj e], Finset.mem_image_of_mem g⟩
   have allg : ∀ (S : Finset ℝ³) (P : ℝ³ → Prop), (∀ p ∈ S, P (g p)) → ∀ q ∈ S.image g, P q := by
     intro S P h q hq; obtain ⟨p, hp, rfl⟩ := Finset.mem_image.mp hq; exact h p hp
-  refine isRupert_facets_vertex_vertical_chord (V.image g) (Q1.image g) (Q2.image g) (g v)
+  refine isLocallyRupert_facets_vertex_vertical_chord (V.image g) (Q1.image g) (Q2.image g) (g v)
     (Finset.image_subset_image h1V) (Finset.image_subset_image h2V)
     (by rw [← Finset.image_inter _ _ hginj, hint, Finset.image_singleton]) F1 F2
     (allg Q1 _ (fun p hp => by rw [tF1]; exact z1 p hp))
@@ -492,7 +492,7 @@ set_option maxHeartbeats 4000000 in
 as `isRupert_of_facets_vertex`, except that one point `yc` off both facets may
 lie on the far side `xa xb` of the shadow triangle (barycentric value `≤ 1`);
 every other such point is strictly inside. -/
-theorem isRupert_of_facets_vertex_chord (V : Finset ℝ³) (hgen : NoThreeCollinear V)
+theorem isLocallyRupert_of_facets_vertex_chord (V : Finset ℝ³) (hgen : NoThreeCollinear V)
     (Q1 Q2 : Finset ℝ³) (h1V : Q1 ⊆ V) (h2V : Q2 ⊆ V) (h1f : IsFacet V Q1) (h2f : IsFacet V Q2)
     (v : ℝ³) (hint : Q1 ∩ Q2 = {v}) (hne1 : ∃ p ∈ Q1, p ≠ v) (hne2 : ∃ p ∈ Q2, p ≠ v)
     (hT : TriGenFar V Q1 Q2 v)
@@ -502,7 +502,7 @@ theorem isRupert_of_facets_vertex_chord (V : Finset ℝ³) (hgen : NoThreeCollin
       (∀ p ∈ Q1, f1 p = 0) → (∀ p ∈ V, p ∉ Q1 → f1 p < 0) →
       (∀ p ∈ Q2, f2 p = 0) → (∀ p ∈ V, p ∉ Q2 → f2 p < 0) →
       (∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → y ≠ yc → f2 y / f2 xa + f1 y / f1 xb < 1) ∧
-      f2 yc / f2 xa + f1 yc / f1 xb ≤ 1) : IsRupert V := by
+      f2 yc / f2 xa + f1 yc / f1 xb ≤ 1) : IsLocallyRupert V := by
   classical
   have hv1 : v ∈ Q1 := (Finset.mem_inter.mp (hint ▸ Finset.mem_singleton_self v)).1
   have hv2 : v ∈ Q2 := (Finset.mem_inter.mp (hint ▸ Finset.mem_singleton_self v)).2
@@ -550,7 +550,7 @@ theorem isRupert_of_facets_vertex_chord (V : Finset ℝ³) (hgen : NoThreeCollin
     nlinarith only [key, hn1, hn2]
   obtain ⟨hpar, hfarZ⟩ := hT f1 f2 z1 n1 z2 n2 e hne e1 e2
   obtain ⟨hin', hyc⟩ := hin f1 f2 z1 n1 z2 n2
-  refine isRupert_facets_vertex_chord V Q1 Q2 v h1V h2V hint f1 f2 z1 n1 z2 n2 e hne e1 e2
+  refine isLocallyRupert_facets_vertex_chord V Q1 Q2 v h1V h2V hint f1 f2 z1 n1 z2 n2 e hne e1 e2
     ⟨p1, hp1, hp1v⟩ ⟨p2, hp2, hp2v⟩ ?_ hpar hfarZ xa xb hxa hxb hxav hxbv yc hycV hyc1 hyc2 hin' hyc
   exact hgen
 

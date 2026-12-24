@@ -18,7 +18,7 @@ planes of `A` and `G` (through `x4`), view `Q` along that of `A` and `D` (throug
 `x0`). In the frame `x0; x4, x6, x2`, with `c = fD x2 / fD x4 + fG x2 / fG x0 - 1`,
 the values are `1 + γ3 c` (`P`) and `1 + γ1 c` (`Q`), with `γ1 < 0 < γ3`.
 At `c = 0` the only point `x3` off both planes of `P` is on the far side, and
-`P` works by Lemma T′ (`isRupert_of_facets_vertex_chord`).
+`P` works by Lemma T′ (`isLocallyRupert_of_facets_vertex_chord`).
 -/
 
 namespace Minimality
@@ -33,9 +33,9 @@ local notation "dec_rfl" => of_decide_eq_true rfl
 set_option maxHeartbeats 8000000 in
 /-- **Theorem O (type 28).** Seven labelled points, no three collinear, with facets
 `0245` (a quadrilateral), `036`, `146`, `023`, `015`, `145`, given by
-functionals negative off them, are Rupert, given `TriGenFar` at the lines of the
+functionals negative off them, are locally Rupert, given `TriGenFar` at the lines of the
 planes of `0245` and `146` and of `0245` and `036`. -/
-theorem isRupert_type28 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
+theorem isLocallyRupert_type28 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
     (hgen : NoThreeCollinear (univ.image x)) (fA fD fG fH fF fM : ℝ³ →ᵃ[ℝ] ℝ)
     (hA : ∀ i, (i ∈ ({0, 2, 4, 5} : Finset (Fin 7)) → fA (x i) = 0) ∧
       (i ∉ ({0, 2, 4, 5} : Finset (Fin 7)) → fA (x i) < 0))
@@ -60,7 +60,7 @@ theorem isRupert_type28 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
       (({0, 3, 6} : Finset (Fin 7)).image x) (x 0) ∨
       TriGenFarP (univ.image x) (({0, 2, 4, 5} : Finset (Fin 7)).image x)
       (({0, 3, 6} : Finset (Fin 7)).image x) (x 0)) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   classical
   set V := univ.image x with hV
   have hxV : ∀ i, x i ∈ V := fun i => Finset.mem_image_of_mem x (Finset.mem_univ i)
@@ -179,7 +179,7 @@ theorem isRupert_type28 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
   rcases le_or_gt c 0 with hcl | hcg
   · rcases hcl.lt_or_eq with hlt | heq
     · -- `c < 0`: the plain view, the tie allowed
-      refine isRupert_of_facets_vertex_tieS_or V hgen QA QG (sub _) (sub _)
+      refine isLocallyRupert_of_facets_vertex_tieS_or V hgen QA QG (sub _) (sub _)
         (isFacet_of_index x _ fA hA) (isFacet_of_index x _ fG hG) (x 4) hiP
         ⟨x 0, (memQ _ 0).mpr dec_rfl, hx.ne dec_rfl⟩
         ⟨x 6, (memQ _ 6).mpr dec_rfl, hx.ne dec_rfl⟩
@@ -208,7 +208,7 @@ theorem isRupert_type28 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
       rw [e1', e2', hP]
       nlinarith only [hγ3, hlt]
     · -- `c = 0`: Lemma T′ (`x3` on the far side)
-      refine isRupert_of_facets_vertex_chord V hgen QA QG (sub _) (sub _)
+      refine isLocallyRupert_of_facets_vertex_chord V hgen QA QG (sub _) (sub _)
         (isFacet_of_index x _ fA hA) (isFacet_of_index x _ fG hG) (x 4) hiP
         ⟨x 0, (memQ _ 0).mpr dec_rfl, hx.ne dec_rfl⟩
         ⟨x 6, (memQ _ 6).mpr dec_rfl, hx.ne dec_rfl⟩ (hT1.2 (by rw [hP, heq]; ring)) (x 0) (x 6)
@@ -239,7 +239,7 @@ theorem isRupert_type28 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
     have hivhT2 : QA ∩ QD = {x 0} := by
       rw [inter, show ({0, 2, 4, 5} ∩ {0, 3, 6} : Finset (Fin 7)) = {0} by decide]
       simp
-    refine isRupert_of_facets_vertex_tieS_or V hgen QA QD (sub _) (sub _) (isFacet_of_index x _ fA hA)
+    refine isLocallyRupert_of_facets_vertex_tieS_or V hgen QA QD (sub _) (sub _) (isFacet_of_index x _ fA hA)
       (isFacet_of_index x _ fD hD) (x 0) hivhT2
       ⟨x 4, (memQ _ 4).mpr dec_rfl, hx.ne dec_rfl⟩
       ⟨x 6, (memQ _ 6).mpr dec_rfl, hx.ne dec_rfl⟩

@@ -57,7 +57,7 @@ private theorem D_perm (y : Fin 7 → ℝ³) (p : (Fin 4 × Fin 4 × Fin 4 × Fi
   first | (simp [tget, D, det4_eq]; done) | (simp [tget, D, det4_eq]; ring)
 
 /-- The determinant of a tuple is `±` that of its sorted 4-set, `0` at a repeated point. -/
-private theorem D_lookup (y : Fin 7 → ℝ³) (a b c d : Fin 7) :
+theorem D_lookup (y : Fin 7 → ℝ³) (a b c d : Fin 7) :
     D y a b c d = ((lookup a b c d).2 : ℝ) *
       D y (quad (lookup a b c d).1).1 (quad (lookup a b c d).1).2.1
         (quad (lookup a b c d).1).2.2.1 (quad (lookup a b c d).1).2.2.2 := by
@@ -79,7 +79,7 @@ noncomputable def nu (y : Fin 7 → ℝ³) : SignType := SignType.sign (D y 0 1 
 noncomputable def sig (y : Fin 7 → ℝ³) (i : Fin 35) : SignType :=
   nu y * SignType.sign (D y (quad i).1 (quad i).2.1 (quad i).2.2.1 (quad i).2.2.2)
 
-private theorem sign_coe_signType (e : SignType) : SignType.sign (e : ℝ) = e := by
+theorem sign_coe_signType (e : SignType) : SignType.sign (e : ℝ) = e := by
   cases e <;> simp
 
 /-- The sign of any 4-tuple under `sig y` is `ν` times the sign of its determinant. -/
@@ -92,12 +92,6 @@ private theorem mul_self_of_ne_zero {n : SignType} (hn : n ≠ 0) : n * n = 1 :=
 
 private theorem mul_mul_cancel {n : SignType} (hn : n ≠ 0) (a b : SignType) : n * a * (n * b) = a * b := by
   cases n <;> cases a <;> cases b <;> first | decide | exact (hn rfl).elim
-
-private theorem mul_cancel_left' {n : SignType} (hn : n ≠ 0) {a b : SignType} (h : n * a = n * b) :
-    a = b := by
-  have := congrArg (n * ·) h
-  simp only [← mul_assoc, mul_self_of_ne_zero hn, one_mul] at this
-  exact this
 
 /-! ### Polynomial identities -/
 
@@ -147,7 +141,7 @@ private theorem sign_trich (u : ℝ) : (u < 0 ∧ SignType.sign u = -1) ∨ (u =
   · exact Or.inr (Or.inr ⟨h, sign_pos h⟩)
 
 /-- The signs of three reals with sum `0`. -/
-private theorem viol3_sum {u v w : ℝ} (h : u + v + w = 0) :
+theorem viol3_sum {u v w : ℝ} (h : u + v + w = 0) :
     viol3 (SignType.sign u) (SignType.sign v) (SignType.sign w) = false := by
   rcases sign_trich u with ⟨hu, su⟩ | ⟨hu, su⟩ | ⟨hu, su⟩ <;>
   rcases sign_trich v with ⟨hv, sv⟩ | ⟨hv, sv⟩ | ⟨hv, sv⟩ <;>
@@ -190,6 +184,22 @@ theorem Geo.comp {y : Fin 7 → ℝ³} (hG : Geo y) {h : Fin 7 → Fin 7} (hh : 
     rw [← Finset.image_image]
     exact hG.hull (h v) (S.image h) (fun hm => hv (hh.mem_finset_image.mp hm))
 
+/-- An affine function that vanishes at three points not on a line is a multiple of `D`. -/
+theorem exists_eq_mul_D {y : Fin 7 → ℝ³} {a b c : Fin 7} (φ : ℝ³ →ᵃ[ℝ] ℝ)
+    (hn : cross (y b - y a) (y c - y a) ≠ 0) (ha : φ (y a) = 0) (hb : φ (y b) = 0)
+    (hc : φ (y c) = 0) : ∃ t : ℝ, ∀ z, φ (y z) = t * D y a b c z := by
+  obtain ⟨L, hL⟩ := exists_normal_of_affine φ
+  set n := cross (y b - y a) (y c - y a)
+  have hnn : ⟪n, n⟫ ≠ 0 := (real_inner_self_pos.mpr hn).ne'
+  have hu : ⟪L, y b - y a⟫ = 0 := by rw [← hL, hb, ha, sub_zero]
+  have hv : ⟪L, y c - y a⟫ = 0 := by rw [← hL, hc, ha, sub_zero]
+  refine ⟨⟪L, n⟫ / ⟪n, n⟫, fun z => ?_⟩
+  have hz : φ (y z) = ⟪L, y z - y a⟫ := by rw [← hL, ha, sub_zero]
+  have := lagrange L (y b - y a) (y c - y a) (y z - y a)
+  rw [hu, hv, zero_mul, zero_mul, sub_zero] at this
+  rw [hz, D, det4, div_mul_eq_mul_div, eq_div_iff hnn]
+  linarith
+
 /-- The facet `{0,1,2,3}` in signs: for a triple `abc` of it, `det4 (a,b,c,·)` vanishes on the
 facet and has one nonzero sign at the other points. -/
 private theorem facet_det4 {y : Fin 7 → ℝ³} (hG : Geo y) {a b c : Fin 7} (ha : a.val < 4)
@@ -197,39 +207,22 @@ private theorem facet_det4 {y : Fin 7 → ℝ³} (hG : Geo y) {a b c : Fin 7} (h
     ∃ s : SignType, s ≠ 0 ∧ (∀ l : Fin 7, 4 ≤ l.val → SignType.sign (D y a b c l) = s) ∧
       ∀ d : Fin 7, d.val < 4 → D y a b c d = 0 := by
   obtain ⟨φ, hφ⟩ := hG.facet
-  obtain ⟨L, hL⟩ := exists_normal_of_affine φ
-  set n := cross (y b - y a) (y c - y a) with hn
-  have hn0 : n ≠ 0 := hG.ncol a b c hab hac hbc
-  have hnn : 0 < ⟪n, n⟫ := real_inner_self_pos.mpr hn0
-  have hu : ⟪L, y b - y a⟫ = 0 := by rw [← hL, (hφ b).1 hb, (hφ a).1 ha, sub_zero]
-  have hv : ⟪L, y c - y a⟫ = 0 := by rw [← hL, (hφ c).1 hc, (hφ a).1 ha, sub_zero]
-  -- `φ · |n|² = ⟪L, n⟫ · det4 (a, b, c, ·)`
-  have key : ∀ z : Fin 7, φ (y z) * ⟪n, n⟫ = ⟪L, n⟫ * D y a b c z := by
-    intro z
-    have hz : φ (y z) = ⟪L, y z - y a⟫ := by rw [← hL, (hφ a).1 ha, sub_zero]
-    have := lagrange L (y b - y a) (y c - y a) (y z - y a)
-    rw [hu, hv, zero_mul, zero_mul, sub_zero] at this
-    rw [hz, D, det4, ← hn]
-    linarith
-  have h4 : (4 : Fin 7).val = 4 := rfl
-  have hLn : ⟪L, n⟫ ≠ 0 := by
-    intro h0
-    have := key 4
-    rw [h0, zero_mul] at this
-    have h1 := (hφ 4).2 (by rw [h4])
-    nlinarith
-  refine ⟨-SignType.sign ⟪L, n⟫, ?_, fun l hl => ?_, fun d hd => ?_⟩
-  · simpa using hLn
-  · have hk := key l
-    have hlt : ⟪L, n⟫ * D y a b c l < 0 := by
-      rw [← hk]; exact mul_neg_of_neg_of_pos ((hφ l).2 hl) hnn
-    rcases sign_trich ⟪L, n⟫ with ⟨h1, s1⟩ | ⟨h1, s1⟩ | ⟨h1, s1⟩
+  obtain ⟨t, ht⟩ := exists_eq_mul_D φ (hG.ncol a b c hab hac hbc) ((hφ a).1 ha) ((hφ b).1 hb)
+    ((hφ c).1 hc)
+  have ht0 : t ≠ 0 := by
+    rintro rfl
+    have h1 := (hφ 4).2 (by decide)
+    rw [ht, zero_mul] at h1
+    exact lt_irrefl _ h1
+  refine ⟨-SignType.sign t, by simpa using ht0, fun l hl => ?_, fun d hd => ?_⟩
+  · have hlt : t * D y a b c l < 0 := by rw [← ht]; exact (hφ l).2 hl
+    rcases sign_trich t with ⟨h1, s1⟩ | ⟨h1, -⟩ | ⟨h1, s1⟩
     · rw [s1, sign_pos (pos_of_mul_neg_right hlt h1.le)]; decide
-    · exact absurd h1 hLn
+    · exact absurd h1 ht0
     · rw [s1, sign_neg (neg_of_mul_neg_right hlt h1.le)]
-  · have hk := key d
-    rw [(hφ d).1 hd, zero_mul] at hk
-    exact (mul_eq_zero.mp hk.symm).resolve_left hLn
+  · have hk := (hφ d).1 hd
+    rw [ht] at hk
+    exact (mul_eq_zero.mp hk).resolve_left ht0
 
 private theorem nu_ne_zero {y : Fin 7 → ℝ³} (hG : Geo y) : nu y ≠ 0 := by
   obtain ⟨s, hs, hl, -⟩ := facet_det4 hG (a := 0) (b := 1) (c := 2) (by decide) (by decide)
@@ -245,32 +238,17 @@ private theorem gp_of_geo (y : Fin 7 → ℝ³) (hn : nu y ≠ 0) (x z a b c d :
   simp only [gpV, fsg_sig, mul_mul_cancel hn, ← sign_mul, ← Left.sign_neg]
   exact viol3_sum (det4_gp y x z a b c d)
 
-/-- Convex position in sign form: no point in a tetrahedron of four others (Cramer). -/
-private theorem tet_of_geo {y : Fin 7 → ℝ³} (hG : Geo y) (v a b c d : Fin 7) (hva : v ≠ a) (hvb : v ≠ b)
-    (hvc : v ≠ c) (hvd : v ≠ d) :
-    tetV (fsg (sig y) a b c d) (fsg (sig y) v b c d) (fsg (sig y) a v c d) (fsg (sig y) a b v d)
-      (fsg (sig y) a b c v) = false := by
-  have hn := nu_ne_zero hG
-  by_contra hne
-  rw [Bool.not_eq_false] at hne
-  simp only [tetV, fsg_sig, Bool.and_eq_true, bne_iff_ne, ne_eq, Bool.or_eq_true, beq_iff_eq] at hne
-  obtain ⟨⟨⟨⟨h0, h1⟩, h2⟩, h3⟩, h4⟩ := hne
+/-- If the signs say so, the point `v` lies in the tetrahedron `abcd` (Cramer). -/
+theorem mem_convexHull_of_tetV {y : Fin 7 → ℝ³} {v a b c d : Fin 7}
+    (h : tetV (SignType.sign (D y a b c d)) (SignType.sign (D y v b c d))
+      (SignType.sign (D y a v c d)) (SignType.sign (D y a b v d))
+      (SignType.sign (D y a b c v)) = true) :
+    y v ∈ convexHull ℝ {y a, y b, y c, y d} := by
+  simp only [tetV, Bool.and_eq_true, bne_iff_ne, ne_eq, Bool.or_eq_true, beq_iff_eq] at h
+  obtain ⟨⟨⟨⟨h0, h1⟩, h2⟩, h3⟩, h4⟩ := h
   -- the weights are nonnegative
   set D0 := D y a b c d
-  have hD0 : D0 ≠ 0 := by
-    intro h; apply h0; rw [h, sign_zero, mul_zero]; rfl
-  have hw : ∀ u : ℝ, (nu y * SignType.sign u = 0 ∨
-      nu y * SignType.sign u = nu y * SignType.sign D0) → 0 ≤ u / D0 := by
-    intro u hu
-    refine div_nonneg_of_sign hD0 ?_
-    rcases hu with hu | hu
-    · left
-      rcases mul_eq_zero.mp hu with h | h
-      · exact absurd h hn
-      · exact h
-    · exact Or.inr (mul_cancel_left' hn hu)
-  -- `y v` is in the hull of `y a, y b, y c, y d`
-  apply hG.hull v {a, b, c, d} (by simp [hva, hvb, hvc, hvd])
+  have hD0 : D0 ≠ 0 := fun h => h0 (by rw [h, sign_zero]; rfl)
   have hsum := det4_sum y v a b c d
   have hpt : y v = ∑ i : Fin 4, (![D y v b c d / D0, D y a v c d / D0, D y a b v d / D0,
       D y a b c v / D0] i) • (![y a, y b, y c, y d] i) := by
@@ -283,16 +261,30 @@ private theorem tet_of_geo {y : Fin 7 → ℝ³} (hG : Geo y) (v a b c d : Fin 7
   rw [hpt]
   refine (convex_convexHull ℝ _).sum_mem (fun i _ => ?_) ?_ (fun i _ => ?_)
   · fin_cases i
-    · exact hw _ h1
-    · exact hw _ h2
-    · exact hw _ h3
-    · exact hw _ h4
+    · exact div_nonneg_of_sign hD0 h1
+    · exact div_nonneg_of_sign hD0 h2
+    · exact div_nonneg_of_sign hD0 h3
+    · exact div_nonneg_of_sign hD0 h4
   · simp only [Fin.sum_univ_four, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_two, Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons]
     field_simp
     linarith
   · apply subset_convexHull
     fin_cases i <;> simp
+
+private theorem tetV_mul (n : SignType) (hn : n ≠ 0) (s l₁ l₂ l₃ l₄ : SignType) :
+    tetV (n * s) (n * l₁) (n * l₂) (n * l₃) (n * l₄) = tetV s l₁ l₂ l₃ l₄ := by
+  revert n s l₁ l₂ l₃ l₄; decide
+
+/-- Convex position in sign form: no point in a tetrahedron of four others. -/
+private theorem tet_of_geo {y : Fin 7 → ℝ³} (hG : Geo y) (v a b c d : Fin 7) (hva : v ≠ a) (hvb : v ≠ b)
+    (hvc : v ≠ c) (hvd : v ≠ d) :
+    tetV (fsg (sig y) a b c d) (fsg (sig y) v b c d) (fsg (sig y) a v c d) (fsg (sig y) a b v d)
+      (fsg (sig y) a b c v) = false := by
+  by_contra hne
+  simp only [fsg_sig, tetV_mul _ (nu_ne_zero hG), Bool.not_eq_false] at hne
+  exact hG.hull v {a, b, c, d} (by simp [hva, hvb, hvc, hvd])
+    (by simpa [Finset.coe_image, Set.image_insert_eq] using mem_convexHull_of_tetV hne)
 
 /-- The facet `{0,1,2,3}` in sign form. -/
 private theorem q1_of_geo {y : Fin 7 → ℝ³} (hG : Geo y) (a b c l m : Fin 7) (ha : a.val < 4)
@@ -410,21 +402,23 @@ the faces of a relabelled type. -/
 private theorem allGood (σ : Fin 35 → SignType) (h : Hyps σ) : Good σ :=
   check_sound cert _ cert_ok σ (fun _ _ h => by simp at h) h
 
-/-- Label the points so that the facet `F` gets the labels `0, 1, 2, 3`. -/
-private theorem exists_labelling (V F : Finset ℝ³) (hV : V.card = 7) (hFV : F ⊆ V) (hF : F.card = 4) :
+/-- Label the points so that the points of `F` come first. -/
+theorem exists_labelling (V F : Finset ℝ³) (hV : V.card = 7) (hFV : F ⊆ V) :
     ∃ x : Fin 7 → ℝ³, Function.Injective x ∧ Finset.univ.image x = V ∧
-      ∀ i, (x i ∈ F ↔ i.val < 4) := by
+      ∀ i, (x i ∈ F ↔ i.val < F.card) := by
   classical
   set L := F.toList ++ (V \ F).toList with hLdef
   have hlen : L.length = 7 := by
     rw [hLdef, List.length_append, Finset.length_toList, Finset.length_toList,
-      Finset.card_sdiff_of_subset hFV, hV, hF]
+      Finset.card_sdiff_of_subset hFV, hV]
+    have := Finset.card_le_card hFV
+    omega
   have hnd : L.Nodup := by
     rw [hLdef, List.nodup_append]
     refine ⟨Finset.nodup_toList _, Finset.nodup_toList _, fun a ha b hb hab => ?_⟩
     rw [Finset.mem_toList] at ha hb
     exact (Finset.mem_sdiff.mp hb).2 (hab ▸ ha)
-  have hF4 : F.toList.length = 4 := by rw [Finset.length_toList, hF]
+  have hF4 : F.toList.length = F.card := Finset.length_toList F
   refine ⟨fun i => L[i.val]'(by omega), fun i j hij => Fin.ext ((hnd.getElem_inj_iff).mp hij),
     ?_, fun i => ?_⟩
   · refine Finset.eq_of_subset_of_card_le (fun p hp => ?_) ?_
@@ -437,7 +431,7 @@ private theorem exists_labelling (V F : Finset ℝ³) (hV : V.card = 7) (hFV : F
       · exact (Finset.mem_sdiff.mp hm).1
     · rw [hV, Finset.card_image_of_injective _
         (fun i j hij => Fin.ext ((hnd.getElem_inj_iff).mp hij)), Finset.card_univ, Fintype.card_fin]
-  · by_cases hi : i.val < 4
+  · by_cases hi : i.val < F.card
     · simp only [hi, iff_true]
       have := List.getElem_append_left (as := F.toList) (bs := (V \ F).toList)
         (h := by omega) (i := i.val) (h' := by rw [← hLdef]; omega)
@@ -452,7 +446,7 @@ private theorem exists_labelling (V F : Finset ℝ³) (hV : V.card = 7) (hFV : F
       simp only [← hLdef] at this
       rw [this]
       have hm := List.getElem_mem (l := (V \ F).toList) (n := i.val - F.toList.length)
-        (by simp only [Finset.length_toList, Finset.card_sdiff_of_subset hFV, hV, hF]; omega)
+        (by simp only [Finset.length_toList, Finset.card_sdiff_of_subset hFV, hV]; omega)
       rw [Finset.mem_toList] at hm
       exact (Finset.mem_sdiff.mp hm).2
 
@@ -472,7 +466,8 @@ theorem exists_sevenType (V : Finset ℝ³) (hV : V.card = 7)
     ∃ k : Fin 29, ∃ x : Fin 7 → ℝ³, Function.Injective x ∧ Finset.univ.image x = V ∧
       RealizesFaces x (sevenTypeFaces k) := by
   classical
-  obtain ⟨x, hx, hxV, hxF⟩ := exists_labelling V F hV hFV hF
+  obtain ⟨x, hx, hxV, hxF⟩ := exists_labelling V F hV hFV
+  rw [hF] at hxF
   have hmem : ∀ i, x i ∈ V := fun i => hxV ▸ Finset.mem_image_of_mem x (Finset.mem_univ i)
   have hG : Geo x := by
     refine ⟨hx, ?_, ?_, ?_⟩

@@ -59,7 +59,7 @@ theorem type26_core (x : Fin 7 → ℝ³) (hx : Function.Injective x)
       (({2, 3, 5} : Finset (Fin 7)).image x) (x 2) ∨
       TriGenFarP (univ.image x) (({0, 2, 4, 6} : Finset (Fin 7)).image x)
       (({2, 3, 5} : Finset (Fin 7)).image x) (x 2)) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   classical
   set V := univ.image x with hV
   have hxV : ∀ i, x i ∈ V := fun i => Finset.mem_image_of_mem x (Finset.mem_univ i)
@@ -141,7 +141,7 @@ theorem type26_core (x : Fin 7 → ℝ³) (hx : Function.Injective x)
     linarith
   rcases lt_or_ge (fT (x 5) / fT (x 2) + fA (x 5) / fA (x 3)) 1 with h5lt | h5gt
   · -- the view `P` along the edge `04`
-    refine isRupert_of_facets_edge_tri_or V hgen QA QT (sub _) (sub _) (isFacet_of_index x _ fA hA)
+    refine isLocallyRupert_of_facets_edge_tri_or V hgen QA QT (sub _) (sub _) (isFacet_of_index x _ fA hA)
       (isFacet_of_index x _ fT hT) (x 0) (x 4) (hx.ne dec_rfl) ?_
       ⟨x 2, (memQ _ 2).mpr dec_rfl, mt (memQ _ _).mp dec_rfl⟩
       ⟨x 3, (memQ _ 3).mpr dec_rfl, mt (memQ _ _).mp dec_rfl⟩
@@ -219,7 +219,7 @@ theorem type26_core (x : Fin 7 → ℝ³) (hx : Function.Injective x)
     have hivhT2 : QA ∩ QG = {x 2} := by
       rw [inter, show ({0, 2, 4, 6} ∩ {2, 3, 5} : Finset (Fin 7)) = {2} by decide]
       simp
-    refine isRupert_of_facets_vertex_tieS_or V hgen QA QG (sub _) (sub _) (isFacet_of_index x _ fA hA)
+    refine isLocallyRupert_of_facets_vertex_tieS_or V hgen QA QG (sub _) (sub _) (isFacet_of_index x _ fA hA)
       (isFacet_of_index x _ fG hG) (x 2) hivhT2
       ⟨x 4, (memQ _ 4).mpr dec_rfl, hx.ne dec_rfl⟩
       ⟨x 3, (memQ _ 3).mpr dec_rfl, hx.ne dec_rfl⟩
@@ -255,10 +255,10 @@ theorem type26_core (x : Fin 7 → ℝ³) (hx : Function.Injective x)
 set_option maxHeartbeats 8000000 in
 /-- **Theorem L (type 26).** Seven labelled points, no three collinear, with facets
 `0246` (a quadrilateral), `034`, `235`, `136`, `013`, `016`, `245`, `345`, given
-by functionals negative off them, are Rupert, given no other segment parallel to
+by functionals negative off them, are locally Rupert, given no other segment parallel to
 `04` (`EdgePar`) and `TriGenPar` at the lines of the planes of `0246` and `235`
 and of `0246` and `136`. -/
-theorem isRupert_type26 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
+theorem isLocallyRupert_type26 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
     (hgen : NoThreeCollinear (univ.image x))
     (hsol : (interior (convexHull ℝ ((univ.image x : Finset ℝ³) : Set ℝ³))).Nonempty) (fA fT fG fH fU fW fY fZ : ℝ³ →ᵃ[ℝ] ℝ)
     (hA : ∀ i, (i ∈ ({0, 2, 4, 6} : Finset (Fin 7)) → fA (x i) = 0) ∧
@@ -288,7 +288,7 @@ theorem isRupert_type26 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
       (({1, 3, 6} : Finset (Fin 7)).image x) (x 6) ∨
       TriGenFarP (univ.image x) (({0, 2, 4, 6} : Finset (Fin 7)).image x)
       (({1, 3, 6} : Finset (Fin 7)).image x) (x 6)) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   classical
   by_cases hc : fT (x 6) / fT (x 2) ≤ 1
   · exact type26_core x hx hgen hsol fA fT fG fH fU fW fY hA hT hG hH hU hW hY hc hZ1 hT2

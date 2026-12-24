@@ -30,7 +30,7 @@ variable {x : Fin 7 → ℝ³}
 /-- **The statement of the core.** -/
 def Core08 : Prop :=
   ∀ {x : Fin 7 → ℝ³} (_ : S0xFac 7 f08 x), 0 < det3 (x 0 - x 2) (x 5 - x 2) (x 3 - x 2) → NotPrism x →
-    IsRupert (univ.image x)
+    IsLocallyRupert (univ.image x)
 
 /-- Both signs of a `T` atom in a false clause: the product is zero. -/
 theorem inner_zero_of_not {g : Geo} {C : List LitW} (hc : ¬ HoldsW (rhoW g) C) {e f : Nat}
@@ -72,14 +72,14 @@ private theorem chir_ne (F : S0xFac 7 f08 x) : det3 (x 0 - x 2) (x 5 - x 2) (x 3
   apply this
   linarith
 
-/-- **Every type 08 solid is Rupert**, from the core. -/
-theorem isRupert_of_core08 (hC : Core08) (F : S0xFac 7 f08 x) : IsRupert (univ.image x) := by
+/-- **Every type 08 solid is locally Rupert**, from the core. -/
+theorem isLocallyRupert_of_core08 (hC : Core08) (F : S0xFac 7 f08 x) : IsLocallyRupert (univ.image x) := by
   have hD := chir_ne F
   by_cases hP : NotPrism x
   · rcases lt_or_gt_of_ne hD with hn | hp
-    · refine isRupert_of_mir (hC (mirFac F) ?_ (notPrism_mir hP))
+    · refine isLocallyRupert_of_mir (hC (mirFac F) ?_ (notPrism_mir hP))
       rw [← mir_sub, ← mir_sub, ← mir_sub, mir_det3]; exact neg_pos.2 hn
     · exact hC F hp hP
-  · exact isRupert_of_prism F hD hP
+  · exact isLocallyRupert_of_prism F hD hP
 
 end Minimality.H08.SAT

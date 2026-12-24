@@ -18,7 +18,7 @@ namespace MinimalityExtra
 /-- Proof of `AcuteEdgeLemma`. -/
 theorem acuteEdgeLemma : AcuteEdgeLemma := by
   intro n x a b nF nF' hF hFb hF' hF'b hA hq hSa hSb hE
-  exact Minimality.Split.AcuteEdge.ael_euclid x a b nF nF' hF hFb hF' hF'b hA hq hSa hSb hE
+  exact (Minimality.Split.AcuteEdge.ael_euclid x a b nF nF' hF hFb hF' hF'b hA hq hSa hSb hE).isRupert
 
 end MinimalityExtra
 

@@ -207,11 +207,14 @@ modules (see `Minimality/README.md` for an overview).
 * `seven_le_card_of_isNopert`: every nopert has at least 7 points. This
   follows from `isRupert_of_card_le_six`: every solid convex polyhedron
   given by at most 6 points is Rupert.
-* `facet_card_le_four_of_isNopert`: a nopert with exactly 7 points has no
+* `IsLocallyRupert` (`Rupert/Local.lean`): the solid has passages arbitrarily close to the trivial
+  position. This is stronger than being Rupert, so a nopert is also a *local nopert*
+  (`IsLocalNopert`), a solid that is not locally Rupert.
+* `facet_card_le_four_of_isLocalNopert`: a local nopert with exactly 7 points has no
   facet containing 5 or more of them, so its faces are triangles and
-  quadrilaterals. This follows from `isRupert_of_card_seven_of_facet`: seven
+  quadrilaterals. This follows from `isLocallyRupert_of_card_seven_of_facet`: seven
   points with a solid hull, at least five (but not all) of them on a facet, are
-  Rupert (Theorem A; `Minimality/FaceFive.lean`).
+  locally Rupert (Theorem A; `Minimality/FaceFive.lean`).
 * For flat point sets the answer is known for any number of points: points in
   a plane, not all on one line, are Rupert
   (`isRupert_of_coplanar_of_not_collinear`), while points on one line are not
@@ -235,8 +238,8 @@ More precisely: at most 6 points of `ℝ³`, not all in one plane, have a Rupert
 convex hull. (The points need not all be vertices of the hull.) -/
 theorem isRupert_of_card_le_six (V : Finset ℝ³) (hV : V.card ≤ 6)
     (hsolid : ¬ Coplanar ℝ (V : Set ℝ³)) : IsRupert V :=
-  Minimality.isRupert_of_card_le_six V hV
-    ((not_coplanar_iff_interior_convexHull_nonempty _).mp hsolid)
+  (Minimality.isLocallyRupert_of_card_le_six V hV
+    ((not_coplanar_iff_interior_convexHull_nonempty _).mp hsolid)).isRupert
 
 /-- **Every nopert has at least 7 points** (hence at least 7 vertices: its
 vertex set has the same convex hull, so is a nopert too). -/
@@ -244,38 +247,38 @@ theorem seven_le_card_of_isNopert (V : Finset ℝ³) (h : IsNopert V) : 7 ≤ V.
   by_contra hlt
   exact h.2 (isRupert_of_card_le_six V (by omega) h.1)
 
-/-- **Seven points with a large facet are Rupert.**  Seven points of `ℝ³`, not
+/-- **Seven points with a large facet are locally Rupert.**  Seven points of `ℝ³`, not
 all in one plane, of which at least five but not all lie on a facet of their
-convex hull, are Rupert. (`Minimality.IsFacet V F`: some affine function
+convex hull, are locally Rupert. (`Minimality.IsFacet V F`: some affine function
 vanishes on `F` and is negative at the other points of `V`.) -/
-theorem isRupert_of_card_seven_of_facet (V F : Finset ℝ³) (hV : V.card = 7)
+theorem isLocallyRupert_of_card_seven_of_facet (V F : Finset ℝ³) (hV : V.card = 7)
     (hsolid : ¬ Coplanar ℝ (V : Set ℝ³)) (hFV : F ⊂ V) (hF : 5 ≤ F.card)
-    (hfacet : Minimality.IsFacet V F) : IsRupert V :=
-  Minimality.isRupert_of_card_seven_of_facet V F hV
+    (hfacet : Minimality.IsFacet V F) : IsLocallyRupert V :=
+  Minimality.isLocallyRupert_of_card_seven_of_facet V F hV
     ((not_coplanar_iff_interior_convexHull_nonempty _).mp hsolid) hFV hF hfacet
 
-/-- **A nopert with 7 points has only triangles and quadrilaterals as faces**: no
+/-- **A local nopert with 7 points has only triangles and quadrilaterals as faces**: no
 facet of its hull contains 5 or more of its points. -/
-theorem facet_card_le_four_of_isNopert (V F : Finset ℝ³) (h : IsNopert V) (hV : V.card = 7)
+theorem facet_card_le_four_of_isLocalNopert (V F : Finset ℝ³) (h : IsLocalNopert V) (hV : V.card = 7)
     (hFV : F ⊂ V) (hfacet : Minimality.IsFacet V F) : F.card ≤ 4 := by
   by_contra hlt
   push Not at hlt
-  exact h.2 (isRupert_of_card_seven_of_facet V F hV h.1 hFV hlt hfacet)
+  exact h.2 (isLocallyRupert_of_card_seven_of_facet V F hV h.1 hFV hlt hfacet)
 
 /-- **No two quadrilateral facets sharing one vertex, with a right or obtuse apex settled**
-(Corollary T1 of the triangle-shadow lemma; types 07, 14): a 7-point nopert has no two quadrilateral
+(Corollary T1 of the triangle-shadow lemma; types 07, 14): a 7-point local nopert has no two quadrilateral
 facets meeting in a
 single vertex, under general position at the line of their planes (`Minimality.TriGenTieO` or
 `Minimality.TriGenFarP`). In addition to everything that `Minimality.TriGenTieT` allows, the triple tie of case (c) (the far vertices and the shared vertex at one
 depth along the line of the planes, both faces two-sided) is settled when the angle of the
 shadow triangle at the shared vertex is at least `π/2` (the views of the face circle
 of one quadrilateral beside the view along its far edge have a unimodal rim with distinct
-depths and no persistent horizontal double normal, so the polyhedron is Rupert by the slide
+depths and no persistent horizontal double normal, so the polyhedron is locally Rupert by the slide
 theorem). The only position still excluded besides a parallel segment (other than between two middles of one
 face or two hidden vertices) is the triple tie
 with both faces two-sided and all three angles of the shadow triangle acute or right
 (with an acute shadow triangle, or a right angle at a far vertex). -/
-theorem not_two_quad_facets_vertex_obtuse_of_isNopert (V : Finset ℝ³) (h : IsNopert V)
+theorem not_two_quad_facets_vertex_obtuse_of_isLocalNopert (V : Finset ℝ³) (h : IsLocalNopert V)
     (hV : V.card = 7) (Q1 Q2 : Finset ℝ³) (h1V : Q1 ⊆ V)
     (h2V : Q2 ⊆ V) (h1c : Q1.card = 4) (h2c : Q2.card = 4) (h1f : Minimality.IsFacet V Q1)
     (h2f : Minimality.IsFacet V Q2) (v : ℝ³) (hint : Q1 ∩ Q2 = {v})
@@ -296,11 +299,11 @@ theorem not_two_quad_facets_vertex_obtuse_of_isNopert (V : Finset ℝ³) (h : Is
     ⟨xa, hxa, xb, hxb, hxav, hxbv, fun _ _ _ _ _ _ y hy hy1 hy2 => by
       rw [← hcov, Finset.mem_union] at hy
       exact absurd hy (by tauto)⟩
-  have hgen := Minimality.noThreeCollinear_of_not_isRupert hV hsol h.2
+  have hgen := Minimality.noThreeCollinear_of_not_isLocallyRupert hV hsol h.2
   rcases hT with hT | hT
-  · exact h.2 (Minimality.isRupert_of_facets_vertex_tieO V hgen Q1 Q2 h1V h2V h1f h2f v hint
+  · exact h.2 (Minimality.isLocallyRupert_of_facets_vertex_tieO V hgen Q1 Q2 h1V h2V h1f h2f v hint
       h1c h2c hcov hT hin hsol)
-  · exact h.2 (Minimality.isRupert_of_facets_vertex_par V hgen Q1 Q2 h1V h2V h1f h2f v hint
+  · exact h.2 (Minimality.isLocallyRupert_of_facets_vertex_par V hgen Q1 Q2 h1V h2V h1f h2f v hint
       ⟨xa, hxa, hxav⟩ ⟨xb, hxb, hxbv⟩ hT hin)
 
 /-- **Flat polygons are Rupert.**  Points in a plane, not all on one line, are
@@ -334,9 +337,10 @@ theorem isRupert_iff_of_card_le_six (V : Finset ℝ³) (hV : V.card ≤ 6) :
 /-! ### Every 7-vertex nopert is simplicial: the case split
 
 `anySevenVertexNopertIsSimplicial` proves `AnySevenVertexNopertIsSimplicial` (`MainTheorem.lean`)
-down to the combinatorial types. General steps: at most 6 points (`isRupert_of_card_le_six`), a
-point inside the hull of the others (`isRupert_of_mem_convexHull_erase`), faces of 5 or more
-vertices (Theorem A, `facet_card_le_four_of_isNopert`), a 2-dimensional extreme face is a facet
+down to the combinatorial types. For all types except 24 and 29 the solid is even locally Rupert
+(`type24_or_type29_of_not_isLocallyRupert`). General steps: at most 6 points (`Minimality.isLocallyRupert_of_card_le_six`), a
+point inside the hull of the others (`isLocallyRupert_of_mem_convexHull_erase`), faces of 5 or more
+vertices (Theorem A, `facet_card_le_four_of_isLocalNopert`), a 2-dimensional extreme face is a facet
 (`Minimality.exists_facet_of_isExtreme`, `Minimality/FaceBridge.lean`), and the classification into
 the 29 non-simplicial types (`Minimality.exists_sevenType`, `Minimality/Classify.lean`: a sign-vector
 certificate checked in the kernel). Each type's theorem in `Minimality/Cases.lean` closes it under
@@ -347,14 +351,14 @@ Where the hard types are closed (each proof is complete):
 * Types 13, 19 (`Minimality.not_edgeRect_type13`, `…type19`), 07, 14 (`QuadTripleRect`), 10
   (`Minimality.type10_rightPrism`) and the other triangle-pair types (`Minimality.triGenPar_or_farP_idx`,
   `Minimality.edgePar_or_farP_idx`): residual special positions refuted from the facets.
-* Type 02: one sign-matrix SAT core (`Minimality.H02.SAT.isRupert_type02`), and by hand the rectangle positions
-  that it leaves out (`Minimality.H02.SAT.isRupert_of_rectPos`, the corner wedge).
-* Type 18: one sign-matrix SAT core (`Minimality.H18.SAT.isRupert_type18`), and by hand the tower positions that
-  it leaves out (`Minimality.H18.SAT.isRupert_of_towerPos`, Theorem E*).
-* Type 08: one sign-matrix SAT core (`Minimality.H08.SAT.isRupert_type08`), and the right prisms over a
+* Type 02: one sign-matrix SAT core (`Minimality.H02.SAT.isLocallyRupert_type02`), and by hand the rectangle positions
+  that it leaves out (`Minimality.H02.SAT.isLocallyRupert_of_rectPos`, the corner wedge).
+* Type 18: one sign-matrix SAT core (`Minimality.H18.SAT.isLocallyRupert_type18`), and by hand the tower positions that
+  it leaves out (`Minimality.H18.SAT.isLocallyRupert_of_towerPos`, Theorem E*).
+* Type 08: one sign-matrix SAT core (`Minimality.H08.SAT.isLocallyRupert_type08`), and the right prisms over a
   quadrilateral by `Minimality.Type08Sp.C2.k20_prism3`.
 * Type 16: one sign-matrix SAT core (`Minimality.H16.SAT.core16One`), and by hand the solids it leaves out
-  (the Slide Lemma and split leaves, `Minimality.H16.SAT.isRupert_PL_le`).
+  (the Slide Lemma and split leaves, `Minimality.H16.SAT.isLocallyRupert_PL_le`).
 * Types 09, 20 and 21: the sign-matrix SAT route, with no position left out.
 * Type 24: `not_type24_closed`; closed off the obtuse corner `OB1` by one sign-matrix SAT core
   (`Minimality.T24.isRupert_offOB1`), and on `OB1` by the chain of `type24_coreRest`, ending in
@@ -363,9 +367,9 @@ Where the hard types are closed (each proof is complete):
   class K1 on the obtuse corner `OB6`: the flat assembly `Minimality.H29.type29_K1_OB6_false`
   (`Minimality/Type29/Main.lean`, ending in `Minimality.H29.Final.stageG_false`). -/
 
-/-- A realized type with a face of 5 or 6 vertices is not a nopert (Theorem A). -/
-theorem not_isNopert_of_realizes_big_face {x : Fin 7 → ℝ³} (hx : Function.Injective x)
-    (h : IsNopert (Finset.univ.image x)) {fs : List (Finset (Fin 7))}
+/-- A realized type with a face of 5 or 6 vertices is not a local nopert (Theorem A). -/
+theorem not_isLocalNopert_of_realizes_big_face {x : Fin 7 → ℝ³} (hx : Function.Injective x)
+    (h : IsLocalNopert (Finset.univ.image x)) {fs : List (Finset (Fin 7))}
     (hR : Minimality.RealizesFaces x fs) {f : Finset (Fin 7)} (hf : f ∈ fs) (h5 : 5 ≤ f.card)
     (h7 : f.card < 7) : False := by
   classical
@@ -376,7 +380,7 @@ theorem not_isNopert_of_realizes_big_face {x : Fin 7 → ℝ³} (hx : Function.I
     intro heq
     have := congrArg Finset.card heq
     omega
-  have := facet_card_le_four_of_isNopert _ _ h hV hsub (Minimality.isFacet_of_realizesFaces hR hf)
+  have := facet_card_le_four_of_isLocalNopert _ _ h hV hsub (Minimality.isFacet_of_realizesFaces hR hf)
   omega
 
 /-- Cor. T1 for a realized type: two quadrilateral faces `q1`, `q2` meeting only in `v`, under
@@ -386,7 +390,7 @@ allowed; for two quadrilaterals also the rectangle of two vertical far edges, to
 bottoms tied, unless the shared vertex is at a far depth with both faces on one side of it:
 `Minimality.RectOK`). -/
 theorem quadPair {x : Fin 7 → ℝ³} (hx : Function.Injective x)
-    (hN : IsNopert (Finset.univ.image x)) {fs : List (Finset (Fin 7))}
+    (hN : IsLocalNopert (Finset.univ.image x)) {fs : List (Finset (Fin 7))}
     (hR : Minimality.RealizesFaces x fs) (q1 q2 : Finset (Fin 7)) (v : Fin 7)
     (h1 : q1 ∈ fs) (h2 : q2 ∈ fs) (hc1 : q1.card = 4) (hc2 : q2.card = 4)
     (hint : q1 ∩ q2 = {v}) :
@@ -395,7 +399,7 @@ theorem quadPair {x : Fin 7 → ℝ³} (hx : Function.Injective x)
   classical
   intro hT
   have hV : (Finset.univ.image x).card = 7 := by rw [Finset.card_image_of_injective _ hx]; simp
-  refine not_two_quad_facets_vertex_obtuse_of_isNopert _ hN hV (q1.image x) (q2.image x)
+  refine not_two_quad_facets_vertex_obtuse_of_isLocalNopert _ hN hV (q1.image x) (q2.image x)
     (Finset.image_subset_image (Finset.subset_univ _)) (Finset.image_subset_image (Finset.subset_univ _))
     (by rw [Finset.card_image_of_injective _ hx, hc1]) (by rw [Finset.card_image_of_injective _ hx, hc2])
     (Minimality.isFacet_of_realizesFaces hR h1) (Minimality.isFacet_of_realizesFaces hR h2) (x v) ?_ hT
@@ -414,7 +418,7 @@ depth and every vertex of both faces on one side of it (the triple tie with both
 and a vertical far edge at each far corner; a first-order tilt works there
 only for an obtuse apex). -/
 theorem quadPairPar07 {x : Fin 7 → ℝ³} (hx : Function.Injective x)
-    (hN : IsNopert (Finset.univ.image x)) {fs : List (Finset (Fin 7))}
+    (hN : IsLocalNopert (Finset.univ.image x)) {fs : List (Finset (Fin 7))}
     (hfs : fs = Minimality.sevenTypeFaces 6) (hR : Minimality.RealizesFaces x fs) :
     ¬ Minimality.QuadTripleRect (Finset.univ.image x) (({0, 2, 5, 6} : Finset (Fin 7)).image x)
       (({1, 2, 3, 4} : Finset (Fin 7)).image x) (x 2) → False := by
@@ -431,7 +435,7 @@ theorem quadPairPar07 {x : Fin 7 → ℝ³} (hx : Function.Injective x)
 
 /-- Type 14 of `quadPairPar07`: the quadrilaterals `0235`, `1456` at vertex `5`. -/
 theorem quadPairPar14 {x : Fin 7 → ℝ³} (hx : Function.Injective x)
-    (hN : IsNopert (Finset.univ.image x)) {fs : List (Finset (Fin 7))}
+    (hN : IsLocalNopert (Finset.univ.image x)) {fs : List (Finset (Fin 7))}
     (hfs : fs = Minimality.sevenTypeFaces 13) (hR : Minimality.RealizesFaces x fs) :
     ¬ Minimality.QuadTripleRect (Finset.univ.image x) (({0, 2, 3, 5} : Finset (Fin 7)).image x)
       (({1, 4, 5, 6} : Finset (Fin 7)).image x) (x 5) → False := by
@@ -544,18 +548,16 @@ theorem not_type24_closed {x : Fin 7 → ℝ³}
   · exact Minimality.T24.Stmt.main_of_open24Rupert
       (Minimality.T24.ChamberAssembly.open24Rupert_of_coreRest type24_coreRest) hN hHole
 
-/-- **Type 08 is closed**: no 7-point Nopert realizes the faces of type 08 (general and special positions). -/
+/-- **Type 08 is closed**: no 7-point local nopert realizes the faces of type 08 (general and special positions). -/
 theorem not_type08_closed {x : Fin 7 → ℝ³} (_hx : Function.Injective x)
-    (hN : IsNopert (Finset.univ.image x))
+    (hN : IsLocalNopert (Finset.univ.image x))
     (hR : Minimality.RealizesFaces x (Minimality.sevenTypeFaces 7)) : False :=
-  hN.2 (Minimality.H08.SAT.isRupert_of_realizes08 hR)
+  hN.2 (Minimality.H08.SAT.isLocallyRupert_of_realizes08 hR)
 
-/-- **A nopert with at most 7 points and a non-triangular face has type 24 or 29.** The case split
-into the 29 non-simplicial types (section comment above), except for the two hardest ones. No
-passage of a solid is used for these 27 types other than those given by a strictly inward
-first-order motion; `MinimalityExtra/LocallyRupertSeven.lean` uses this. -/
-theorem type24_or_type29_of_not_isRupert (V : Finset ℝ³) (hcard : V.card ≤ 7)
-    (hsol : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) (hnR : ¬ IsRupert V) (face : Set ℝ³)
+/-- **A local nopert with at most 7 points and a non-triangular face has type 24 or 29.** The case split
+into the 29 non-simplicial types (section comment above), except for the two hardest ones. -/
+theorem type24_or_type29_of_not_isLocallyRupert (V : Finset ℝ³) (hcard : V.card ≤ 7)
+    (hsol : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) (hnR : ¬ IsLocallyRupert V) (face : Set ℝ³)
     (hface : IsExtreme ℝ (convexHull ℝ (V : Set ℝ³)) face ∧ (affineSpan ℝ face).finDim = 2 ∧
       Convex ℝ face)
     (hne : (face.extremePoints ℝ).ncard ≠ 3) :
@@ -564,24 +566,24 @@ theorem type24_or_type29_of_not_isRupert (V : Finset ℝ³) (hcard : V.card ≤ 
         Minimality.RealizesFaces x (Minimality.sevenTypeFaces 28)) := by
   classical
   obtain ⟨hext, hdim, hconv⟩ := hface
-  -- at most six points are Rupert
+  -- at most six points are locally Rupert
   have h7 : V.card = 7 := by
     by_contra hne
-    exact hnR (Minimality.isRupert_of_card_le_six V (by omega) hsol)
+    exact hnR (Minimality.isLocallyRupert_of_card_le_six V (by omega) hsol)
   -- a point in the hull of the others leaves six points
   have hvert : ∀ v ∈ V, v ∉ convexHull ℝ ((V.erase v : Finset ℝ³) : Set ℝ³) :=
-    fun v hv hin => hnR (Minimality.isRupert_of_mem_convexHull_erase h7 hsol hv hin)
-  have hN : IsNopert V := (isNopert_iff V).2 ⟨hsol, hnR⟩
+    fun v hv hin => hnR (Minimality.isLocallyRupert_of_mem_convexHull_erase h7 hsol hv hin)
+  have hN : IsLocalNopert V := (isLocalNopert_iff V).2 ⟨hsol, hnR⟩
   -- the face is a facet `F` with at least 3 and (Theorem A) at most 4 points
   obtain ⟨F, hFV, hF3, hfacet, hFext⟩ :=
     Minimality.exists_facet_of_isExtreme V hsol hvert face hext hdim hconv
   rw [hFext, Set.ncard_coe_finset] at hne
-  have hF4 : F.card ≤ 4 := facet_card_le_four_of_isNopert V F hN h7 hFV hfacet
+  have hF4 : F.card ≤ 4 := facet_card_le_four_of_isLocalNopert V F hN h7 hFV hfacet
   -- a quadrilateral facet: label the points by one of the 29 types
   obtain ⟨k, x, hx, rfl, hR⟩ :=
     Minimality.exists_sevenType _ h7 hvert F hFV.subset (by omega) hfacet
   have big : ∀ f ∈ Minimality.sevenTypeFaces k, 5 ≤ f.card → f.card < 7 → False :=
-    fun f hf h5 h7' => not_isNopert_of_realizes_big_face hx hN hR hf h5 h7'
+    fun f hf h5 h7' => not_isLocalNopert_of_realizes_big_face hx hN hR hf h5 h7'
   by_cases h24 : k = 23
   · exact ⟨x, hx, rfl, Or.inl (h24 ▸ hR)⟩
   by_cases h29 : k = 28
@@ -589,10 +591,10 @@ theorem type24_or_type29_of_not_isRupert (V : Finset ℝ³) (hcard : V.card ≤ 
   exfalso
   fin_cases k
   · exact big {1, 2, 4, 5, 6} (by decide) (by decide) (by decide)  -- type 01: Theorem A
-  · exact hN.2 (Minimality.H02.SAT.isRupert_type02 hR)  -- type 02: one SAT core, and the corner wedge by hand
+  · exact hN.2 (Minimality.H02.SAT.isLocallyRupert_type02 hR)  -- type 02: one SAT core, and the corner wedge by hand
   · exact big {0, 2, 3, 4, 5, 6} (by decide) (by decide) (by decide)  -- type 03: Theorem A
   · exact big {1, 2, 3, 5, 6} (by decide) (by decide) (by decide)  -- type 04: Theorem A
-  · -- type 05: `not_type05_of_isNopert_sv`; its general position (2 hypotheses) is asked off the
+  · -- type 05: `not_type05_of_isLocalNopert_sv`; its general position (2 hypotheses) is asked off the
     -- special value of Lemma T′ (settled there). Both views pair a quadrilateral with the
     -- triangle `246`, so `TriGenPar` or `TriGenFarP` always holds (`triGenPar_or_farP_idx`:
     -- a vertical far edge is allowed, the full rectangle too): closed, no
@@ -603,7 +605,7 @@ theorem type24_or_type29_of_not_isRupert (V : Finset ℝ³) (hcard : V.card ≤ 
     obtain ⟨fK, hfK⟩ := hR {4, 5, 6} (by decide)
     obtain ⟨fH, hfH⟩ := hR {2, 3, 4} (by decide)
     have hgen := noThreeCollinear_seven x hN hx
-    exact not_type05_of_isNopert_sv x hN hx fA fB fG fK fH hfA hfB hfG hfK hfH
+    exact not_type05_of_isLocalNopert_sv x hN hx fA fB fG fK fH hfA hfB hfG hfK hfH
       (fun _ => Minimality.triGenPar_or_farP_idx hx hgen {0, 1, 2, 3} {2, 4, 6} 2
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))
       (fun _ => Minimality.triGenPar_or_farP_idx hx hgen {0, 1, 4, 5} {2, 4, 6} 4
@@ -623,20 +625,20 @@ theorem type24_or_type29_of_not_isRupert (V : Finset ℝ³) (hcard : V.card ≤ 
      quadrilateral (`Type08SAT/LinkEIGHT.lean`), the prism lemma for the others (`Type08SAT/Prism08.lean`) -/
      exact not_type08_closed hx hN hR
 
-  · -- type 09: closed by the sign-matrix SAT route (`Minimality.H09.SAT.isRupert_type09`, Type09SAT/):
+  · -- type 09: closed by the sign-matrix SAT route (`Minimality.H09.SAT.isLocallyRupert_type09`, Type09SAT/):
     -- one core for every solid with these faces, with no general-position hypothesis.
-    exact hN.2 (Minimality.H09.SAT.isRupert_type09 hR)
-  · -- type 10: `not_type10_of_isNopert_sv` closes everything except the edge rectangle at the
+    exact hN.2 (Minimality.H09.SAT.isLocallyRupert_type09 hR)
+  · -- type 10: `not_type10_of_isLocalNopert_sv` closes everything except the edge rectangle at the
     -- edge `14` (`Minimality.type10_edgeRect`). The face set is invariant under the cyclic
     -- relabelling `ρ10` (`1 → 2 → 3`, `4 → 5 → 6`), so the same holds at `25`, `36`; the three
     -- rectangles force a right triangular prism (`Minimality.type10_rightPrism`: lateral edges
     -- `14`, `25`, `36` equal vectors, triangle `123` orthogonal to them), and a capped right
-    -- prism is Rupert (`Minimality.isRupert_type10_rightPrism`: the apex is hidden at the
+    -- prism is locally Rupert (`Minimality.isLocallyRupert_type10_rightPrism`: the apex is hidden at the
     -- near-axis views): closed
     have hP : Minimality.RightPrism10 x := Minimality.type10_rightPrism x hN hx hR
-    exact (hN.2 (Minimality.isRupert_type10_rightPrism x hx hP hR)).elim
+    exact (hN.2 (Minimality.isLocallyRupert_type10_rightPrism x hx hP hR)).elim
   · exact big {0, 2, 3, 4, 6} (by decide) (by decide) (by decide)  -- type 11: Theorem A
-  · -- type 12: `not_type12_of_isNopert_sv`; its general position (2 hypotheses) is asked off the
+  · -- type 12: `not_type12_of_isLocalNopert_sv`; its general position (2 hypotheses) is asked off the
     -- special value of Lemma T′ (settled there). Both views have a triangle (`024`), so
     -- `TriGenPar` or `TriGenFarP` always holds (`triGenPar_or_farP_idx`): closed
     obtain ⟨fA, hfA⟩ := hR {0, 1, 3, 5} (by decide)
@@ -645,12 +647,12 @@ theorem type24_or_type29_of_not_isRupert (V : Finset ℝ³) (hcard : V.card ≤ 
     obtain ⟨fG, hfG⟩ := hR {2, 3, 6} (by decide)
     obtain ⟨fJ, hfJ⟩ := hR {2, 4, 6} (by decide)
     have hgen := noThreeCollinear_seven x hN hx
-    exact not_type12_of_isNopert_sv x hN hx fA fB fD fG fJ hfA hfB hfD hfG hfJ
+    exact not_type12_of_isLocalNopert_sv x hN hx fA fB fD fG fJ hfA hfB hfD hfG hfJ
       (fun _ => Minimality.triGenPar_or_farP_idx hx hgen {0, 1, 3, 5} {0, 2, 4} 0
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))
       (fun _ => Minimality.triGenPar_or_farP_idx hx hgen {0, 2, 4} {2, 3, 6} 2
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))
-  · -- type 13: `not_type13_of_isNopert_sv`; its general position (2 hypotheses) is asked off the
+  · -- type 13: `not_type13_of_isLocalNopert_sv`; its general position (2 hypotheses) is asked off the
     -- special value of Lemma T′ (settled there). The vertex view has the triangle `123`
     -- (`triGenPar_or_farP_idx`); at the edge `45` of the quadrilaterals `0145`, `2456`,
     -- `EdgeTieR` or `EdgeFarP` holds (`edgeTieR_or_farP_rect_idx`) unless the edge rectangle,
@@ -666,7 +668,7 @@ theorem type24_or_type29_of_not_isRupert (V : Finset ℝ³) (hcard : V.card ≤ 
     have hE : _ ∨ _ := (Minimality.edgeTieR_or_farP_rect_idx hx hgen {0, 1, 4, 5} {2, 4, 5, 6} 4 5
       (by decide) (by decide) (by decide) (by decide)).imp_right fun h =>
       h.resolve_right (Minimality.not_edgeRect_type13 hx fG hfG)
-    exact not_type13_of_isNopert_sv x hN hx fA fB fD fG hfA hfB hfD hfG (fun _ => hE) (fun _ => hT)
+    exact not_type13_of_isLocalNopert_sv x hN hx fA fB fD fG hfA hfB hfD hfG (fun _ => hE) (fun _ => hT)
   · -- type 14: Cor. T1 at the quadrilaterals 0235, 1456 (sharing vertex 5); case (c) of the
     -- triple tie does not occur, so only `TriGenPar` or `TriGenFarP` is needed,
     -- and one of them holds unless `QuadTripleRect`, which is refuted from the facets of the type
@@ -685,9 +687,9 @@ theorem type24_or_type29_of_not_isRupert (V : Finset ℝ³) (hcard : V.card ≤ 
     obtain ⟨fF, hfF⟩ := hR {1, 4, 5} (by decide)
     obtain ⟨fG, hfG⟩ := hR {1, 4, 6} (by decide)
     obtain ⟨fH, hfH⟩ := hR {2, 4, 5} (by decide)
-    exact (hN.2 (Minimality.H16.SAT.isRupert_type16
+    exact (hN.2 (Minimality.H16.SAT.isLocallyRupert_type16
       (Minimality.H16U.h16w_mkType16 hx fA fB fC fD fE fF fG fH hfA hfB hfC hfD hfE hfF hfG hfH))).elim
-  · -- type 17: `not_type17_of_isNopert_sv`; its general position (2 hypotheses) is asked off the
+  · -- type 17: `not_type17_of_isLocalNopert_sv`; its general position (2 hypotheses) is asked off the
     -- special value of Lemma T′ (settled there). Both views have the triangle `136`, so
     -- `TriGenPar` or `TriGenFarP` always holds (`triGenPar_or_farP_idx`): closed
     obtain ⟨fA, hfA⟩ := hR {0, 2, 4, 6} (by decide)
@@ -696,13 +698,13 @@ theorem type24_or_type29_of_not_isRupert (V : Finset ℝ³) (hcard : V.card ≤ 
     obtain ⟨fE, hfE⟩ := hR {0, 3, 4} (by decide)
     obtain ⟨fF, hfF⟩ := hR {0, 3, 6} (by decide)
     have hgen := noThreeCollinear_seven x hN hx
-    exact not_type17_of_isNopert_sv x hN hx fA fB fD fE fF hfA hfB hfD hfE hfF
+    exact not_type17_of_isLocalNopert_sv x hN hx fA fB fD fE fF hfA hfB hfD hfE hfF
       (fun _ => Minimality.triGenPar_or_farP_idx hx hgen {1, 3, 6} {2, 3, 4, 5} 3
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))
       (fun _ => Minimality.triGenPar_or_farP_idx hx hgen {0, 2, 4, 6} {1, 3, 6} 6
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))
-  · exact hN.2 (Minimality.H18.SAT.isRupert_type18 hR)  -- type 18: one SAT core, and Theorem E* by hand
-  · -- type 19: `not_type19_of_isNopert_sv`; its general position (2 hypotheses) is asked off the
+  · exact hN.2 (Minimality.H18.SAT.isLocallyRupert_type18 hR)  -- type 18: one SAT core, and Theorem E* by hand
+  · -- type 19: `not_type19_of_isLocalNopert_sv`; its general position (2 hypotheses) is asked off the
     -- special value of Lemma T′ (settled there). The vertex view has the triangle `046`
     -- (`triGenPar_or_farP_idx`); at the edge `35` of the quadrilaterals `0235`, `1356`,
     -- `EdgeTieR` or `EdgeFarP` holds (`edgeTieR_or_farP_rect_idx`) unless the edge rectangle,
@@ -719,15 +721,15 @@ theorem type24_or_type29_of_not_isRupert (V : Finset ℝ³) (hcard : V.card ≤ 
     have hE : _ ∨ _ := (Minimality.edgeTieR_or_farP_rect_idx hx hgen {0, 2, 3, 5} {1, 3, 5, 6} 3 5
       (by decide) (by decide) (by decide) (by decide)).imp_right fun h =>
       h.resolve_right (Minimality.not_edgeRect_type19 hx fE hfE)
-    exact not_type19_of_isNopert_sv x hN hx fA fB fD fG fE hfA hfB hfD hfG hfE (fun _ => hE) (fun _ => hT)
-  · -- type 20: closed by the sign-matrix SAT route (`Minimality.H20.SAT.isRupert_type20`, Type20SAT/):
+    exact not_type19_of_isLocalNopert_sv x hN hx fA fB fD fG fE hfA hfB hfD hfG hfE (fun _ => hE) (fun _ => hT)
+  · -- type 20: closed by the sign-matrix SAT route (`Minimality.H20.SAT.isLocallyRupert_type20`, Type20SAT/):
     -- one core for every solid with these faces, with no general-position hypothesis.
-    exact hN.2 (Minimality.H20.SAT.isRupert_type20 hR)
-  · -- type 21: closed by the sign-matrix SAT route (`Minimality.H21.SAT.type21_isRupert`, Type21SAT/):
-    -- every shape realizing the faces of type 21 is Rupert, with no general-position hypothesis. The sign
+    exact hN.2 (Minimality.H20.SAT.isLocallyRupert_type20 hR)
+  · -- type 21: closed by the sign-matrix SAT route (`Minimality.H21.SAT.type21_isLocallyRupert`, Type21SAT/):
+    -- every shape realizing the faces of type 21 is locally Rupert, with no general-position hypothesis. The sign
     -- cover is a kernel-checked LRAT proof (SAT/Checker, `check_sound`).
-    exact hN.2 (Minimality.H21.SAT.type21_isRupert x hR)
-  · -- type 22: `not_type22_of_isNopert_sv`; its general position (2 hypotheses) is asked off the
+    exact hN.2 (Minimality.H21.SAT.type21_isLocallyRupert x hR)
+  · -- type 22: `not_type22_of_isLocalNopert_sv`; its general position (2 hypotheses) is asked off the
     -- special value of Lemma T′ (settled there). Both views have the triangle `246`, so
     -- `TriGenPar` or `TriGenFarP` always holds (`triGenPar_or_farP_idx`): closed
     obtain ⟨fA, hfA⟩ := hR {0, 1, 3, 4} (by decide)
@@ -736,12 +738,12 @@ theorem type24_or_type29_of_not_isRupert (V : Finset ℝ³) (hcard : V.card ≤ 
     obtain ⟨fN, hfN⟩ := hR {1, 4, 6} (by decide)
     obtain ⟨fI, hfI⟩ := hR {2, 5, 6} (by decide)
     have hgen := noThreeCollinear_seven x hN hx
-    exact not_type22_of_isNopert_sv x hN hx fA fD fG fN fI hfA hfD hfG hfN hfI
+    exact not_type22_of_isLocalNopert_sv x hN hx fA fD fG fN fI hfA hfD hfG hfN hfI
       (fun _ => Minimality.triGenPar_or_farP_idx hx hgen {1, 2, 5} {2, 4, 6} 2
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))
       (fun _ => Minimality.triGenPar_or_farP_idx hx hgen {0, 1, 3, 4} {2, 4, 6} 4
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))
-  · -- type 23: `not_type23_of_isNopert_sv`; its general position (3 hypotheses) is asked off the
+  · -- type 23: `not_type23_of_isLocalNopert_sv`; its general position (3 hypotheses) is asked off the
     -- special value of Lemma T′ (settled there). The edge view `04` has the triangle `014`
     -- (`edgePar_or_farP_idx`: `EdgePar` or `EdgeFarP` always holds) and both vertex views have a
     -- triangle (`triGenPar_or_farP_idx`): closed, no special position is left
@@ -751,7 +753,7 @@ theorem type24_or_type29_of_not_isRupert (V : Finset ℝ³) (hcard : V.card ≤ 
     obtain ⟨fH, hfH⟩ := hR {1, 5, 6} (by decide)
     obtain ⟨fK, hfK⟩ := hR {4, 5, 6} (by decide)
     have hgen := noThreeCollinear_seven x hN hx
-    exact not_type23_of_isNopert_sv x hN hx fA fD fE fH fK hfA hfD hfE hfH hfK
+    exact not_type23_of_isLocalNopert_sv x hN hx fA fD fE fH fK hfA hfD hfE hfH hfK
       (fun _ => (Minimality.edgePar_or_farP_idx hx hgen {0, 1, 4} {0, 3, 4, 5} 0 4
         (by decide) (by decide) (by decide) (by decide) (by decide)))
       (fun _ => (Minimality.triGenPar_or_farP_idx hx hgen {0, 1, 4} {1, 5, 6} 1
@@ -759,7 +761,7 @@ theorem type24_or_type29_of_not_isRupert (V : Finset ℝ³) (hcard : V.card ≤ 
       (fun _ => (Minimality.triGenPar_or_farP_idx hx hgen {0, 3, 4, 5} {1, 2, 5} 5
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)))
   · exact h24 rfl  -- type 24
-  · -- type 25: `not_type25_of_isNopert`; its general position (3 hypotheses) holds always: the
+  · -- type 25: `not_type25_of_isLocalNopert`; its general position (3 hypotheses) holds always: the
     -- edge view `13` has two triangles (`edgePar_or_farP_idx`), the vertex views a triangle
     -- (`triGenPar_or_farP_idx`): closed, no special position is left
     obtain ⟨fA, hfA⟩ := hR {0, 2, 4, 6} (by decide)
@@ -770,14 +772,14 @@ theorem type24_or_type29_of_not_isRupert (V : Finset ℝ³) (hcard : V.card ≤ 
     obtain ⟨fE, hfE⟩ := hR {0, 1, 4} (by decide)
     obtain ⟨fI, hfI⟩ := hR {1, 2, 6} (by decide)
     have hgen := noThreeCollinear_seven x hN hx
-    exact not_type25_of_isNopert x hN hx fA fD fF fG fH fE fI hfA hfD hfF hfG hfH hfE hfI
+    exact not_type25_of_isLocalNopert x hN hx fA fD fF fG fH fE fI hfA hfD hfF hfG hfH hfE hfI
       (Minimality.edgePar_or_farP_idx hx hgen {0, 1, 3} {1, 3, 6} 1 3
         (by decide) (by decide) (by decide) (by decide) (by decide))
       (Minimality.triGenPar_or_farP_idx hx hgen {0, 1, 3} {0, 2, 4, 6} 0
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))
       (Minimality.triGenPar_or_farP_idx hx hgen {0, 1, 3} {0, 5, 6} 0
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))
-  · -- type 26: `not_type26_of_isNopert`; its general position (3 hypotheses) holds always: the
+  · -- type 26: `not_type26_of_isLocalNopert`; its general position (3 hypotheses) holds always: the
     -- edge view `04` has the triangle `034` (`edgePar_or_farP_idx`), the vertex views a triangle
     -- (`triGenPar_or_farP_idx`): closed, no special position is left
     obtain ⟨fA, hfA⟩ := hR {0, 2, 4, 6} (by decide)
@@ -789,14 +791,14 @@ theorem type24_or_type29_of_not_isRupert (V : Finset ℝ³) (hcard : V.card ≤ 
     obtain ⟨fY, hfY⟩ := hR {2, 4, 5} (by decide)
     obtain ⟨fZ, hfZ⟩ := hR {3, 4, 5} (by decide)
     have hgen := noThreeCollinear_seven x hN hx
-    exact not_type26_of_isNopert x hN hx fA fT fG fH fU fW fY fZ hfA hfT hfG hfH hfU hfW hfY hfZ
+    exact not_type26_of_isLocalNopert x hN hx fA fT fG fH fU fW fY fZ hfA hfT hfG hfH hfU hfW hfY hfZ
       (Minimality.edgePar_or_farP_idx hx hgen {0, 2, 4, 6} {0, 3, 4} 0 4
         (by decide) (by decide) (by decide) (by decide) (by decide))
       (Minimality.triGenPar_or_farP_idx hx hgen {0, 2, 4, 6} {2, 3, 5} 2
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))
       (Minimality.triGenPar_or_farP_idx hx hgen {0, 2, 4, 6} {1, 3, 6} 6
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))
-  · -- type 27: `not_type27_of_isNopert_sv`; its general position (3 hypotheses) is asked off the
+  · -- type 27: `not_type27_of_isLocalNopert_sv`; its general position (3 hypotheses) is asked off the
     -- special value of Lemma T′ (settled there). The edge view `25` has the triangle `025`
     -- (`edgePar_or_farP_idx`) and both vertex views a triangle (`triGenPar_or_farP_idx`): closed,
     -- no special position is left
@@ -808,14 +810,14 @@ theorem type24_or_type29_of_not_isRupert (V : Finset ℝ³) (hcard : V.card ≤ 
     obtain ⟨fI, hfI⟩ := hR {0, 1, 2} (by decide)
     obtain ⟨fJ, hfJ⟩ := hR {4, 5, 6} (by decide)
     have hgen := noThreeCollinear_seven x hN hx
-    exact not_type27_of_isNopert_sv x hN hx fB fD fE fG fH fI fJ hfB hfD hfE hfG hfH hfI hfJ
+    exact not_type27_of_isLocalNopert_sv x hN hx fB fD fE fG fH fI fJ hfB hfD hfE hfG hfH hfI hfJ
       (fun _ => (Minimality.edgePar_or_farP_idx hx hgen {0, 2, 5} {2, 3, 5, 6} 2 5
         (by decide) (by decide) (by decide) (by decide) (by decide)))
       (fun _ => (Minimality.triGenPar_or_farP_idx hx hgen {0, 1, 6} {2, 3, 5, 6} 6
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)))
       (fun _ => (Minimality.triGenPar_or_farP_idx hx hgen {0, 2, 5} {0, 4, 6} 0
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)))
-  · -- type 28: `not_type28_of_isNopert_sv`; its general position (2 hypotheses) is asked off the
+  · -- type 28: `not_type28_of_isLocalNopert_sv`; its general position (2 hypotheses) is asked off the
     -- special value of Lemma T′ (settled there). Both views pair the quadrilateral `0245`
     -- with a triangle, so `TriGenPar` or `TriGenFarP` always holds (`triGenPar_or_farP_idx`):
     -- closed
@@ -827,21 +829,21 @@ theorem type24_or_type29_of_not_isRupert (V : Finset ℝ³) (hcard : V.card ≤ 
     obtain ⟨fM, hfM⟩ := hR {1, 4, 5} (by decide)
     obtain ⟨fE, hfE⟩ := hR {0, 1, 6} (by decide)
     have hgen := noThreeCollinear_seven x hN hx
-    exact not_type28_of_isNopert_sv x hN hx fA fD fG fH fF fM fE hfA hfD hfG hfH hfF hfM hfE
+    exact not_type28_of_isLocalNopert_sv x hN hx fA fD fG fH fF fM fE hfA hfD hfG hfH hfF hfM hfE
       (fun _ => Minimality.triGenPar_or_farP_idx hx hgen {0, 2, 4, 5} {1, 4, 6} 4
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))
       (fun _ => Minimality.triGenPar_or_farP_idx hx hgen {0, 2, 4, 5} {0, 3, 6} 0
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))
   · exact h29 rfl  -- type 29
 
-/-- **Every 7-vertex nopert is simplicial**: `type24_or_type29_of_not_isRupert`, and types 24
+/-- **Every 7-vertex nopert is simplicial**: `type24_or_type29_of_not_isLocallyRupert`, and types 24
 and 29. -/
 theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := by
   classical
   intro V hcard hsol hnR face hface
   by_contra hne
   obtain ⟨x, hx, rfl, hR | hR⟩ :=
-    type24_or_type29_of_not_isRupert V hcard hsol hnR face hface hne
+    type24_or_type29_of_not_isLocallyRupert V hcard hsol (fun h => hnR h.isRupert) face hface hne
   · -- type 24: closed (`not_type24_closed`)
     exact not_type24_closed ((isNopert_iff _).2 ⟨hsol, hnR⟩) hR
   · -- type 29: the octahedron `O = K − 6` with the cap `6` (`Minimality.type29_cap`) has the normal form `N`.
@@ -850,8 +852,8 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
     -- (`Minimality/Type29/KSAT/OneFinal.lean`)
     have hvert : ∀ v ∈ Finset.univ.image x,
         v ∉ convexHull ℝ (((Finset.univ.image x).erase v : Finset ℝ³) : Set ℝ³) := fun v hv hin =>
-      hnR (Minimality.isRupert_of_mem_convexHull_erase
-        (by rw [Finset.card_image_of_injective _ hx]; simp) hsol hv hin)
+      hnR (Minimality.isLocallyRupert_of_mem_convexHull_erase
+        (by rw [Finset.card_image_of_injective _ hx]; simp) hsol hv hin).isRupert
     obtain ⟨F, hd⟩ := Minimality.type29_cap hx hvert hR
     exact Minimality.H29K.SAT.type29_false (Minimality.IsCap29.toNF29 hx F hd)
       ((isNopert_iff _).2 ⟨hsol, hnR⟩) hnR

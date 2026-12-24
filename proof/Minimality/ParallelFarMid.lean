@@ -11,7 +11,7 @@ public import Minimality.TriShadow2Mid
 /-!
 # Both faces with a vertical far edge: the four sectors
 
-The tilt `(-s α, s β)` of `isRupert_triShadow_tilt` has two sectors for each `s`, according to
+The tilt `(-s α, s β)` of `isLocallyRupert_triShadow_tilt` has two sectors for each `s`, according to
 the sign of `A β - B α` (the tilt is parallel to the far edge `A B` when it is zero).  A
 vertical companion of the first face's far end is strictly inside the shadow when
 `A β < B α` (`tiltOK_farComp1`), and a vertical companion of the second face's far end when
@@ -22,7 +22,7 @@ When both faces have a vertical far edge, the proof
 takes the sector in which one of the vertical edges is a cycle
 edge: the cycle is `C1, M, C2 reversed` with the middle vertex `M` the other end of the vertical
 far edge of the second face (`A β < B α`, `M` above `Q` for `s = 1`) or of the first face
-(`B α < A β`, `M` below `P` for `s = 1`).  `isRupert_triShadow_mid` is the frame theorem; this
+(`B α < A β`, `M` below `P` for `s = 1`).  `isLocallyRupert_triShadow_mid` is the frame theorem; this
 file gives the `TiltOK` tests of the two new cycle edges.
 -/
 
@@ -88,7 +88,7 @@ private theorem tiltOK_farComp1' {s A B zp zq zy α β : ℝ} (hc : 0 < s * (zy 
 
 set_option maxHeartbeats 4000000 in
 /-- **Lemma T over a vertex, cycle with a middle vertex, from the tests.**  As
-`vertex_core_par`, for the cycle `C1, M, C2 reversed` of `isRupert_triShadow_mid`: the tests of
+`vertex_core_par`, for the cycle `C1, M, C2 reversed` of `isLocallyRupert_triShadow_mid`: the tests of
 the points of each face and of the interior points against the two edges `P → M`, `M → Q` are
 the hypotheses `f1`, `f2`, `f3`. -/
 private theorem vertex_core_mid (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
@@ -126,7 +126,7 @@ private theorem vertex_core_mid (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q
       (TiltOK aM bM zM 0 (cb n) (dz n) a b z (-s * α) (s * β) ∨
         oblPt O r1 r2 a b z = oblPt O r1 r2 aM bM zM ∨ oblPt O r1 r2 a b z
           = oblPt O r1 r2 0 (cb n) (dz n))) :
-    IsRupert V := by
+    IsLocallyRupert V := by
   have c10 := C1.start; have c20 := C2.start
   have side1 : ∀ a z, Q1 a z → ∀ l, l < m → oblPt O r1 r2 a 0 z ≠ oblPt O r1 r2 (ca l) 0 (cz l) →
       oblPt O r1 r2 a 0 z ≠ oblPt O r1 r2 (ca (l + 1)) 0 (cz (l + 1)) →
@@ -170,10 +170,10 @@ private theorem vertex_core_mid (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q
     · exact ⟨a, b, z, rfl, ha.le, hb.le, (f3 a b z ha hb hin).1, (f3 a b z ha hb hin).2,
         fun h => absurd h hb.ne', fun h => absurd h ha.ne'⟩
   rcases hmode with ⟨hPM, hMQ⟩ | ⟨hMQ, hPrev⟩
-  · exact isRupert_triShadow_mid O r1 r2 hρ C1.one_le C2.one_le s hs hα hβ ca cz cb dz c10.1
+  · exact isLocallyRupert_triShadow_mid O r1 r2 hρ C1.one_le C2.one_le s hs hα hβ ca cz cb dz c10.1
       c20.1 (by rw [c10.2, c20.2]) C1.inc C2.inc V aM bM zM hMV hM1 hM2
       (fun l hl => hV1 _ _ (C1.mem l hl)) (fun l hl => hV2 _ _ (C2.mem l hl)) hVc' hPM hMQ
-  · exact isRupert_triShadow_midP O r1 r2 hρ C1.one_le C2.one_le s hs hα hβ ca cz cb dz c10.1
+  · exact isLocallyRupert_triShadow_midP O r1 r2 hρ C1.one_le C2.one_le s hs hα hβ ca cz cb dz c10.1
       c20.1 (by rw [c10.2, c20.2]) C1.inc C2.inc V aM bM zM hMV hM1 hM2
       (fun l hl => hV1 _ _ (C1.mem l hl)) (fun l hl => hV2 _ _ (C2.mem l hl)) hVc' hMQ hPrev
 
@@ -196,7 +196,7 @@ private theorem vertex_core_tail2 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1
     (hV1 : ∀ a z, Q1 a z → oblPt O r1 r2 a 0 z ∈ V) (hV2 : ∀ b z, Q2 b z → oblPt O r1 r2 0 b z ∈ V)
     (hVc : ∀ y ∈ V, ∃ a b z, y = oblPt O r1 r2 a b z ∧
       ((b = 0 ∧ Q1 a z) ∨ (a = 0 ∧ Q2 b z) ∨ (0 < a ∧ 0 < b ∧ a * cb n + b * ca m < ca m * cb n))) :
-    IsRupert V := by
+    IsLocallyRupert V := by
   have hA0 := C1.far_pos
   have hB0 := C2.far_pos
   have hne : zT ≠ dz n := fun e => by rw [e] at hMQ; exact lt_irrefl _ hMQ
@@ -257,7 +257,7 @@ private theorem vertex_core_tail1 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1
     (hV1 : ∀ a z, Q1 a z → oblPt O r1 r2 a 0 z ∈ V) (hV2 : ∀ b z, Q2 b z → oblPt O r1 r2 0 b z ∈ V)
     (hVc : ∀ y ∈ V, ∃ a b z, y = oblPt O r1 r2 a b z ∧
       ((b = 0 ∧ Q1 a z) ∨ (a = 0 ∧ Q2 b z) ∨ (0 < a ∧ 0 < b ∧ a * cb n + b * ca m < ca m * cb n))) :
-    IsRupert V := by
+    IsLocallyRupert V := by
   have hA0 := C1.far_pos
   have hB0 := C2.far_pos
   have hne : zT ≠ cz m := fun e => by rw [e] at hPM; exact lt_irrefl _ hPM
@@ -300,7 +300,7 @@ private theorem vertex_core_tail1 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1
       Or.inl (far_tiltOK hin)⟩
 set_option maxHeartbeats 4000000 in
 /-- **Lemma T over an edge, cycle with a middle vertex, from the tests** (as `vertex_core_mid`
-for `edge_core_par` and `isRupert_triShadow2_mid`). -/
+for `edge_core_par` and `isLocallyRupert_triShadow2_mid`). -/
 private theorem edge_core_mid (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
     (s : ℝ) (hs : s = 1 ∨ s = -1) {z1s z2s : ℝ} (hap : s * z2s < s * z1s) {m n : ℕ}
     {ca cz cb dz : ℕ → ℝ}
@@ -337,7 +337,7 @@ private theorem edge_core_mid (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 
       (TiltOK aM bM zM 0 (cb n) (dz n) a b z (-s * α) (s * β) ∨
         oblPt O r1 r2 a b z = oblPt O r1 r2 aM bM zM ∨ oblPt O r1 r2 a b z
           = oblPt O r1 r2 0 (cb n) (dz n))) :
-    IsRupert V := by
+    IsLocallyRupert V := by
   have c10 := C1.start; have c20 := C2.start
   have side1 : ∀ a z, Q1 a z → ∀ l, l < m → oblPt O r1 r2 a 0 z ≠ oblPt O r1 r2 (ca l) 0 (cz l) →
       oblPt O r1 r2 a 0 z ≠ oblPt O r1 r2 (ca (l + 1)) 0 (cz (l + 1)) →
@@ -368,7 +368,7 @@ private theorem edge_core_mid (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 
     intro z h; rcases hap1 z h with rfl | rfl
     · exact hQ2z1
     · exact (by rw [← c20.2, ← c20.1]; exact C2.mem 0 (Nat.zero_le _))
-  refine isRupert_triShadow2_mid O r1 r2 hρ C1.one_le C2.one_le s hs hα hβ ca cz cb dz c10.1 c20.1
+  refine isLocallyRupert_triShadow2_mid O r1 r2 hρ C1.one_le C2.one_le s hs hα hβ ca cz cb dz c10.1 c20.1
     (by rw [c10.2, c20.2]; exact hap) C1.inc C2.inc V aM bM zM hMV hM1 hM2
     (fun l hl => hV1 _ _ (C1.mem l hl)) (fun l hl => hV2 _ _ (C2.mem l hl)) ?_ hPM hMQ
   intro y hy
@@ -405,7 +405,7 @@ private theorem edge_core_tail2 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q
     (hV1 : ∀ a z, Q1 a z → oblPt O r1 r2 a 0 z ∈ V) (hV2 : ∀ b z, Q2 b z → oblPt O r1 r2 0 b z ∈ V)
     (hVc : ∀ y ∈ V, ∃ a b z, y = oblPt O r1 r2 a b z ∧
       ((b = 0 ∧ Q1 a z) ∨ (a = 0 ∧ Q2 b z) ∨ (0 < a ∧ 0 < b ∧ a * cb n + b * ca m < ca m * cb n))) :
-    IsRupert V := by
+    IsLocallyRupert V := by
   have hA0 := C1.far_pos
   have hB0 := C2.far_pos
   have hne : zT ≠ dz n := fun e => by rw [e] at hMQ; exact lt_irrefl _ hMQ
@@ -467,7 +467,7 @@ private theorem edge_core_tail1 (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q
     (hV1 : ∀ a z, Q1 a z → oblPt O r1 r2 a 0 z ∈ V) (hV2 : ∀ b z, Q2 b z → oblPt O r1 r2 0 b z ∈ V)
     (hVc : ∀ y ∈ V, ∃ a b z, y = oblPt O r1 r2 a b z ∧
       ((b = 0 ∧ Q1 a z) ∨ (a = 0 ∧ Q2 b z) ∨ (0 < a ∧ 0 < b ∧ a * cb n + b * ca m < ca m * cb n))) :
-    IsRupert V := by
+    IsLocallyRupert V := by
   have hA0 := C1.far_pos
   have hB0 := C2.far_pos
   have hne : zT ≠ cz m := fun e => by rw [e] at hPM; exact lt_irrefl _ hPM
@@ -712,7 +712,7 @@ private theorem ChainOKc.one_of_atMost4 {Q : ℝ → ℝ → Prop} {z0 : ℝ} {m
 set_option maxHeartbeats 4000000 in
 /-- **Lemma T over a vertex, far companions allowed, from chains, with no unique-far-end
 condition**.  As
-`isRupert_vertex_frame_par` without `hone`, provided at most two points of a face lie on a
+`isLocallyRupert_vertex_frame_par` without `hone`, provided at most two points of a face lie on a
 vertical (`hcard`) and the far depths of the faces do not tie, except that a tie is allowed when
 exactly one face has a vertical far edge (`hsep`: the far edge then
 decides the sector, whatever the tied depth).  When both faces have a vertical far edge, the
@@ -725,9 +725,9 @@ bottom).  The full rectangle (tops and bottoms both tied) is excluded
 `AtMost3`): its chains have no middle (`ChainOKc.m_eq_one`), so its far end, or the apex when it
 is above the face, is the strict top or bottom, and the cycle with the middle vertex tied with a
 far end, read as part of the chain of the triangle (`vertex_core_mid`, with
-`isRupert_triShadow_midP` or the second form of `isRupert_triShadow_mid`), is unimodal whatever
+`isLocallyRupert_triShadow_midP` or the second form of `isLocallyRupert_triShadow_mid`), is unimodal whatever
 the tie-break. -/
-theorem isRupert_vertex_frame_par' (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
+theorem isLocallyRupert_vertex_frame_par' (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
     {z0 : ℝ}
     (hU1 : ∃ m ca cz, ChainOKc Q1 z0 1 m ca cz) (hL1 : ∃ m ca cz, ChainOKc Q1 z0 (-1) m ca cz)
     (hU2 : ∃ m ca cz, ChainOKc Q2 z0 1 m ca cz) (hL2 : ∃ m ca cz, ChainOKc Q2 z0 (-1) m ca cz)
@@ -751,10 +751,10 @@ theorem isRupert_vertex_frame_par' (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q
       ((b = 0 ∧ Q1 a z) ∨ (a = 0 ∧ Q2 b z) ∨ (0 < a ∧ 0 < b ∧
         ∀ m ca cz n cb dz, ChainOKc Q1 z0 1 m ca cz → ChainOKc Q2 z0 1 n cb dz →
           a * cb n + b * ca m < ca m * cb n))) :
-    IsRupert V := by
+    IsLocallyRupert V := by
   by_cases hone : (∀ m ca cz, ChainOKc Q1 z0 1 m ca cz → ∀ z, Q1 (ca m) z → z = cz m) ∨
       (∀ n cb dz, ChainOKc Q2 z0 1 n cb dz → ∀ z, Q2 (cb n) z → z = dz n)
-  · refine isRupert_vertex_frame_par O r1 r2 hρ Q1 Q2 hU1 hL1 hU2 hL2 hap1 hap2 hpos1 hpos2 hone
+  · refine isLocallyRupert_vertex_frame_par O r1 r2 hρ Q1 Q2 hU1 hL1 hU2 hL2 hap1 hap2 hpos1 hpos2 hone
       ?_ V hV1 hV2 hVc
     intro m ca cz m' ca' cz' n cb dz n' cb' dz' U1 L1 U2 L2
     exact hfar_of_sep (U1.low_le_up L1) (U2.low_le_up L2)
@@ -891,7 +891,7 @@ theorem isRupert_vertex_frame_par' (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q
   · -- the rectangle (tops tied, bottoms tied).  Four mixed sectors, each
     -- needing the last step of one chain to rise or fall suitably; if all four fail, the
     -- non-mixed arcs `(−, +, −)`, `(+, −, +)` (`vertex_core_nm`).
-    have sec1 : cz0 (m0 - 1) < cz0 m0 → IsRupert V := fun hR => by
+    have sec1 : cz0 (m0 - 1) < cz0 m0 → IsLocallyRupert V := fun hR => by
       -- `s = 1`, the middle vertex the second face's top, `P` above its chain predecessor
       have hA0 := U1.far_pos
       have hB0 := L2.far_pos
@@ -917,7 +917,7 @@ theorem isRupert_vertex_frame_par' (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q
         · right; right; refine ⟨ha, hb, ?_⟩
           have := hin m0 ca0 cz0 n0 cb0 dz0 U1 U2
           rw [ea2]; exact this
-    have sec4 : cz1 m1 < cz1 (m1 - 1) → IsRupert V := fun hR => by
+    have sec4 : cz1 m1 < cz1 (m1 - 1) → IsLocallyRupert V := fun hR => by
       -- `s = -1`, the middle vertex the second face's bottom, `P` below its chain predecessor
       have hA0 := L1.far_pos
       have hB0 := U2.far_pos
@@ -942,7 +942,7 @@ theorem isRupert_vertex_frame_par' (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q
         · right; right; refine ⟨ha, hb, ?_⟩
           have := hin m0 ca0 cz0 n0 cb0 dz0 U1 U2
           rw [ea1]; exact this
-    have sec2 : dz1 n1 < dz1 (n1 - 1) → IsRupert V := fun hR => by
+    have sec2 : dz1 n1 < dz1 (n1 - 1) → IsLocallyRupert V := fun hR => by
       -- `s = 1`, the middle vertex the first face's bottom, `Q` below its chain predecessor
       have hA0 := U1.far_pos
       have hB0 := L2.far_pos
@@ -967,7 +967,7 @@ theorem isRupert_vertex_frame_par' (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q
         · right; right; refine ⟨ha, hb, ?_⟩
           have := hin m0 ca0 cz0 n0 cb0 dz0 U1 U2
           rw [ea2]; exact this
-    have sec3 : dz0 (n0 - 1) < dz0 n0 → IsRupert V := fun hR => by
+    have sec3 : dz0 (n0 - 1) < dz0 n0 → IsLocallyRupert V := fun hR => by
       -- `s = -1`, the middle vertex the first face's top, `Q` above its chain predecessor
       have hA0 := L1.far_pos
       have hB0 := U2.far_pos
@@ -1098,9 +1098,9 @@ theorem isRupert_vertex_frame_par' (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q
 
 set_option maxHeartbeats 4000000 in
 /-- **Lemma T over an edge, far companions allowed, from chains, with no unique-far-end
-condition** (as `isRupert_vertex_frame_par'`; upper chains start at the top apex vertex, lower
+condition** (as `isLocallyRupert_vertex_frame_par'`; upper chains start at the top apex vertex, lower
 chains at the bottom one). -/
-theorem isRupert_edge_frame_par' (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
+theorem isLocallyRupert_edge_frame_par' (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
     {zx zx' : ℝ} (hxx : zx < zx')
     (hU1 : ∃ m ca cz, ChainOKc Q1 zx' 1 m ca cz) (hL1 : ∃ m ca cz, ChainOKc Q1 zx (-1) m ca cz)
     (hU2 : ∃ m ca cz, ChainOKc Q2 zx' 1 m ca cz) (hL2 : ∃ m ca cz, ChainOKc Q2 zx (-1) m ca cz)
@@ -1120,10 +1120,10 @@ theorem isRupert_edge_frame_par' (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 
       ((b = 0 ∧ Q1 a z) ∨ (a = 0 ∧ Q2 b z) ∨ (0 < a ∧ 0 < b ∧
         ∀ m ca cz n cb dz, ChainOKc Q1 zx' 1 m ca cz → ChainOKc Q2 zx' 1 n cb dz →
           a * cb n + b * ca m < ca m * cb n))) :
-    IsRupert V := by
+    IsLocallyRupert V := by
   by_cases hone : (∀ m ca cz, ChainOKc Q1 zx' 1 m ca cz → ∀ z, Q1 (ca m) z → z = cz m) ∨
       (∀ n cb dz, ChainOKc Q2 zx' 1 n cb dz → ∀ z, Q2 (cb n) z → z = dz n)
-  · refine isRupert_edge_frame_par O r1 r2 hρ Q1 Q2 hxx hU1 hL1 hU2 hL2 hap1 hap2 hQ1x hQ1x'
+  · refine isLocallyRupert_edge_frame_par O r1 r2 hρ Q1 Q2 hxx hU1 hL1 hU2 hL2 hap1 hap2 hQ1x hQ1x'
       hQ2x hQ2x' hpos1 hpos2 hone ?_ V hV1 hV2 hVc
     intro m ca cz m' ca' cz' n cb dz n' cb' dz' U1 L1 U2 L2
     exact hfar_of_sep (U1.low_le_up L1) (U2.low_le_up L2)

@@ -33,9 +33,9 @@ local notation "dec_rfl" => of_decide_eq_true rfl
 set_option maxHeartbeats 8000000 in
 /-- **Theorem M (type 12).** Seven labelled points, no three collinear, with facets
 `0135`, `0346` (quadrilaterals), `024`, `236`, `246`, given by functionals
-negative off them, are Rupert, given `TriGenFar` at the lines of the planes of
+negative off them, are locally Rupert, given `TriGenFar` at the lines of the planes of
 `0135` and `024` and of `024` and `236`. -/
-theorem isRupert_type12 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
+theorem isLocallyRupert_type12 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
     (hgen : NoThreeCollinear (univ.image x)) (fA fB fD fG fJ : ℝ³ →ᵃ[ℝ] ℝ)
     (hA : ∀ i, (i ∈ ({0, 1, 3, 5} : Finset (Fin 7)) → fA (x i) = 0) ∧
       (i ∉ ({0, 1, 3, 5} : Finset (Fin 7)) → fA (x i) < 0))
@@ -58,7 +58,7 @@ theorem isRupert_type12 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
       (({2, 3, 6} : Finset (Fin 7)).image x) (x 2) ∨
       TriGenFarP (univ.image x) (({0, 2, 4} : Finset (Fin 7)).image x)
       (({2, 3, 6} : Finset (Fin 7)).image x) (x 2)) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   classical
   set V := univ.image x with hV
   have hxV : ∀ i, x i ∈ V := fun i => Finset.mem_image_of_mem x (Finset.mem_univ i)
@@ -164,7 +164,7 @@ theorem isRupert_type12 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
   rcases le_or_gt c 0 with hcl | hcg
   · rcases hcl.lt_or_eq with hlt | heq
     · -- the view `P` along the planes of `0135` and `024`, `c < 0` (the tie allowed)
-      refine isRupert_of_facets_vertex_tieS_or V hgen QA QD (sub _) (sub _)
+      refine isLocallyRupert_of_facets_vertex_tieS_or V hgen QA QD (sub _) (sub _)
         (isFacet_of_index x _ fA hA) (isFacet_of_index x _ fD hD) (x 0) hiP
         ⟨x 3, (memQ _ 3).mpr dec_rfl, hx.ne dec_rfl⟩
         ⟨x 2, (memQ _ 2).mpr dec_rfl, hx.ne dec_rfl⟩
@@ -193,7 +193,7 @@ theorem isRupert_type12 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
       rw [e1', e2', hP]
       nlinarith only [hγ6, hlt]
     · -- `c = 0`: the view `P` by Lemma T′ (`x6` on the far side)
-      refine isRupert_of_facets_vertex_chord V hgen QA QD (sub _) (sub _)
+      refine isLocallyRupert_of_facets_vertex_chord V hgen QA QD (sub _) (sub _)
         (isFacet_of_index x _ fA hA) (isFacet_of_index x _ fD hD) (x 0) hiP
         ⟨x 3, (memQ _ 3).mpr dec_rfl, hx.ne dec_rfl⟩
         ⟨x 2, (memQ _ 2).mpr dec_rfl, hx.ne dec_rfl⟩
@@ -225,7 +225,7 @@ theorem isRupert_type12 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
     have hivhT2 : QD ∩ QG = {x 2} := by
       rw [inter, show ({0, 2, 4} ∩ {2, 3, 6} : Finset (Fin 7)) = {2} by decide]
       simp
-    refine isRupert_of_facets_vertex_tieS_or V hgen QD QG (sub _) (sub _) (isFacet_of_index x _ fD hD)
+    refine isLocallyRupert_of_facets_vertex_tieS_or V hgen QD QG (sub _) (sub _) (isFacet_of_index x _ fD hD)
       (isFacet_of_index x _ fG hG) (x 2) hivhT2
       ⟨x 0, (memQ _ 0).mpr dec_rfl, hx.ne dec_rfl⟩
       ⟨x 3, (memQ _ 3).mpr dec_rfl, hx.ne dec_rfl⟩

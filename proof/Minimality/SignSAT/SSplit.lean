@@ -98,9 +98,9 @@ def split0OK (e pp mask : Nat) (cl : List LitW) : Bool :=
     cycChk pp cyc && coversW cl (splitLits0 e pp mask sigp cyc)
 
 /-- **Soundness of family 40, kind 0**: a menu split rule row that passes the check is true of the real data, if the shape is
-not Rupert. -/
+not locally Rupert. -/
 theorem split0OK_sound {x : Fin 7 → ℝ³} (F : S0xFac Shape.nF fS x) (hx : Function.Injective x)
-    (hNR : ¬ IsRupert (univ.image x)) (hG : GeoOK (geoF F)) {e pp mask : Nat} {cl : List LitW}
+    (hNR : ¬ IsLocallyRupert (univ.image x)) (hG : GeoOK (geoF F)) {e pp mask : Nat} {cl : List LitW}
     (h : split0OK e pp mask cl = true) : HoldsW (rhoW (geoF F)) cl := by
   by_contra hn
   apply hNR
@@ -136,9 +136,9 @@ def split1OK (t f sd pp zs1 : Nat) (cl : List LitW) : Bool :=
     coversW cl (splitLits1 t f sd pp zs1 cyc)
 
 /-- **Soundness of family 40, kind 1**: a tie split rule row that passes the check is true of the real data, if the shape is
-not Rupert. -/
+not locally Rupert. -/
 theorem split1OK_sound {x : Fin 7 → ℝ³} (F : S0xFac Shape.nF fS x) (hx : Function.Injective x)
-    (hNR : ¬ IsRupert (univ.image x)) (hG : GeoOK (geoF F)) {t f sd pp zs1 : Nat} {cl : List LitW}
+    (hNR : ¬ IsLocallyRupert (univ.image x)) (hG : GeoOK (geoF F)) {t f sd pp zs1 : Nat} {cl : List LitW}
     (h : split1OK t f sd pp zs1 cl = true) : HoldsW (rhoW (geoF F)) cl := by
   by_contra hn
   apply hNR

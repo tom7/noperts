@@ -12,7 +12,7 @@ At an edge view `u₀` of an edge crossing, a depth tie or a horizontal double n
 of the named reduced polygon `K_v` blocks Theorem 7.3.  The addendum moves the view
 along the great circle of one face `F` through the crossing: at the views
 `u₀ + t e` (`e` in `F`'s plane) `F` projects onto a segment, its other vertices are
-*middles* over that segment, and Proposition 8.8 with one face (`isRupert_of_chords`)
+*middles* over that segment, and Proposition 8.8 with one face (`isLocallyRupert_of_chords`)
 applies to the rest.  Along the circle, depths and horizontal double normals change:
 
 * two rim corners tie only at isolated `t`, unless their difference is normal to `F`;

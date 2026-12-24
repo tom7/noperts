@@ -109,7 +109,7 @@ theorem csl_corner (F : S0xFac m S x) (hx : Function.Injective x) (v J M K : Fin
   have hgJ : J ∈ S tg := (hg J).2 (Or.inl rfl)
   have hgM : M ∈ S tg := (hg M).2 (Or.inr (Or.inl rfl))
   have hgv : v ∈ S tg := (hg v).2 (Or.inr (Or.inr rfl))
-  refine Minimality.Split.Corner.corner_euclid x v J M (x J - x v) (x M - x v) (-F.N tg) rfl rfl
+  refine IsLocallyRupert.isRupert <| Minimality.Split.Corner.corner_euclid x v J M (x J - x v) (x M - x v) (-F.N tg) rfl rfl
     (sub_ne_of_ne hx hJv) (sub_ne_of_ne hx hMv) ?_ hJM ?_ ?_ ?_ ?_ ?_ ⟨q, ?_⟩
   · intro h
     have := fac_neg F hKg hgv

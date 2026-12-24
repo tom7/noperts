@@ -69,6 +69,6 @@ private theorem coreUnsatALL : CoreUnsat rowsALL := by
 theorem coreAll24 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hchir : det3 (x 1 - x 0) (x 2 - x 0) (x 6 - x 0) < 0)
     (hO : ¬ OB1 x) : IsRupert (univ.image x) := by
   by_contra hR
-  exact hR (caseSK_of_unsat chunksALL rowsALL [] clausesAll coreUnsatALL allOKALL F (H24.SAT.geoOK_of F hchir) (by simp) (clausesAll_true F hO hR))
+  exact hR (IsLocallyRupert.isRupert <| caseSK_of_unsat chunksALL rowsALL [] clausesAll coreUnsatALL allOKALL F (H24.SAT.geoOK_of F hchir) (by simp) (clausesAll_true F hO hR))
 
 end Minimality.H24K.SAT

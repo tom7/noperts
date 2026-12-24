@@ -122,10 +122,10 @@ theorem s0x_sil_cell_lex (hk : 3 ≤ k) (hx : Function.Injective x) (hc : Functi
   let ⟨v', y, _, h⟩ := s0x_sil_cell_lex_rim hk hx hc D hU
   ⟨k, inferInstance, y, v', h⟩
 
-theorem s0x_sil_isRupert_lex (hk : 3 ≤ k) (hx : Function.Injective x) (hc : Function.Injective c)
+theorem s0x_sil_isLocallyRupert_lex (hk : 3 ≤ k) (hx : Function.Injective x) (hc : Function.Injective c)
     (hu : u₀ ≠ 0) (D : h21b_SilDataL k x c u₀ v) (hU : RobUni (fun i => ⟪x (c i), u₀⟫)) :
-    IsRupert (univ.image x) :=
-  isRupert_of_hasLexCell _ ⟨u₀, hu, s0x_sil_cell_lex hk hx hc D hU⟩
+    IsLocallyRupert (univ.image x) :=
+  isLocallyRupert_of_hasLexCell _ ⟨u₀, hu, s0x_sil_cell_lex hk hx hc D hU⟩
 
 /-! ### Tilts with prescribed edge-on facings -/
 

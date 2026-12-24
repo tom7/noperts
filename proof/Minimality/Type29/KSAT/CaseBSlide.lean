@@ -155,7 +155,7 @@ theorem isRupert_Z1_caseB_slide (N : NF29 x) (hZ : N.s = 1 ∧ N.t = 1 ∧ N.a0 
   have v15 : x 1 - x 5 = -N.E₂ := by rw [N.x1, N.x5]; simp only [nfP]; module
   have e21 : ⟪N.E₂, N.E₁⟫ = 0 := by rw [real_inner_comm]; exact e12
   have nk : ‖N.E₁‖ ^ 2 = k := by rw [← real_inner_self_eq_norm_sq]; exact ek
-  refine Minimality.Split.Slide.slide_walls x 1 5 4 6 0 3 N.E₂ N.E₁ W (fun i => ⟪x i - x 1, N.E₂⟫)
+  refine IsLocallyRupert.isRupert <| Minimality.Split.Slide.slide_walls x 1 5 4 6 0 3 N.E₂ N.E₁ W (fun i => ⟪x i - x 1, N.E₂⟫)
     (fun i => ⟪x i - x 1, W⟫) (fun i => ⟪x i - x 1, N.E₁⟫) (fun _ => rfl) (fun _ => rfl)
     (fun _ => rfl) v51 v41 v61 hE20 hE10 hW0 e21 w2 w1 ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
   · intro i h1 h2 h3 h4; fin_cases i <;> simp [tY] at h1 h2 h3 h4 ⊢ <;> cb_close

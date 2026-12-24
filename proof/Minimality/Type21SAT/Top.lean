@@ -118,9 +118,9 @@ private theorem rowsA_ok : ∀ ch ∈ rowsA, ∀ n ∈ ch, rowD n = true ∧ rul
   · exact ⟨List.all_eq_true.mp chunk12 n hn, List.all_eq_true.mp rchunk12 n hn⟩
   · exact ⟨List.all_eq_true.mp chunk13 n hn, List.all_eq_true.mp rchunk13 n hn⟩
 
-/-- **Every row of core A is true of the real data** of a non-Rupert type 21 shape (of the chirality of `S0`,
+/-- **Every row of core A is true of the real data** of a type 21 shape that is not locally Rupert (of the chirality of `S0`,
 off `D ∥ H`). -/
-private theorem rowsA_holds (F : S0xFac 8 S21 x) (hG : GeoOK (geoF F)) (hNR : ¬ IsRupert (univ.image x))
+private theorem rowsA_holds (F : S0xFac 8 S21 x) (hG : GeoOK (geoF F)) (hNR : ¬ IsLocallyRupert (univ.image x))
     (hDH : ¬ (⟪F.N 3, x 2 - x 3⟫ = 0 ∧ ⟪F.N 3, x 2 - x 5⟫ = 0)) :
     ∀ ch ∈ rowsA, ∀ n ∈ ch, Holds (rho (geoF F)) ((decRow n).2.2.map litOfA) := by
   intro ch hch n hn
@@ -160,10 +160,10 @@ private theorem code_of_holds (g : Geo) (n : Nat) (h : Holds (rho g) ((decRow n)
   exact hev
 
 /-- **Top theorem for core A.**  If the numbered clauses of core A are unsatisfiable, every type 21 shape of the chirality
-of `S0` with `D` not parallel to `H` (`not (<N_D, x2 - x3> = 0 and <N_D, x2 - x5> = 0)`) is Rupert. -/
+of `S0` with `D` not parallel to `H` (`not (<N_D, x2 - x3> = 0 and <N_D, x2 - x5> = 0)`) is locally Rupert. -/
 theorem caseA_of_unsat (hA : CoreUnsatA) (F : S0xFac 8 S21 x)
     (hchir : 0 < det3 (x 0 - x 2) (x 3 - x 2) (x 6 - x 2))
-    (hDH : ¬ (⟪F.N 3, x 2 - x 3⟫ = 0 ∧ ⟪F.N 3, x 2 - x 5⟫ = 0)) : IsRupert (univ.image x) := by
+    (hDH : ¬ (⟪F.N 3, x 2 - x 3⟫ = 0 ∧ ⟪F.N 3, x 2 - x 5⟫ = 0)) : IsLocallyRupert (univ.image x) := by
   by_contra hNR
   have hG := geoOK_of F hchir
   refine hA (fun i => evalL (rho (geoF F)) (nmA i)) ?_

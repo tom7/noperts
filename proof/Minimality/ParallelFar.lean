@@ -15,7 +15,7 @@ vertex `(ca m, 0, z)` of that face on the same vertical (a segment parallel
 to the view line) lies on the far edge's line at the untilted view. It is
 still strictly inside the tilted shadow when it is on the chain's side
 (`s * (z - cz m) < 0`) and the tilt `(-s α, s β)` of
-`isRupert_triShadow2_tilt` leans toward the second face (`ca m * β < cb n * α`);
+`isLocallyRupert_triShadow2_tilt` leans toward the second face (`ca m * β < cb n * α`);
 likewise at the second face's far end with the opposite ratio. Both at once
 is Corollary T1's rectangle exception; it is handled by the other
 sector of the tilt (`ParallelFarMid.lean`).
@@ -183,7 +183,7 @@ theorem vertex_core_par (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ 
     (hV1 : ∀ a z, Q1 a z → oblPt O r1 r2 a 0 z ∈ V) (hV2 : ∀ b z, Q2 b z → oblPt O r1 r2 0 b z ∈ V)
     (hVc : ∀ y ∈ V, ∃ a b z, y = oblPt O r1 r2 a b z ∧
       ((b = 0 ∧ Q1 a z) ∨ (a = 0 ∧ Q2 b z) ∨ (0 < a ∧ 0 < b ∧ a * cb n + b * ca m < ca m * cb n))) :
-    IsRupert V := by
+    IsLocallyRupert V := by
   have hA0 := C1.far_pos
   have hB0 := C2.far_pos
   have c10 := C1.start; have c20 := C2.start
@@ -228,7 +228,7 @@ theorem vertex_core_par (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ 
     · left; subst eb
       have hz : z ≠ dz n := fun e => by rw [e] at hc; simp at hc
       exact tiltOK_farComp2 (by linarith) (hr2 z hq hz)
-  refine isRupert_triShadow_tilt O r1 r2 hρ C1.one_le C2.one_le s hs hα hβ ca cz cb dz c10.1 c20.1
+  refine isLocallyRupert_triShadow_tilt O r1 r2 hρ C1.one_le C2.one_le s hs hα hβ ca cz cb dz c10.1 c20.1
     (by rw [c10.2, c20.2]) C1.inc C2.inc V (fun l hl => hV1 _ _ (C1.mem l hl))
     (fun l hl => hV2 _ _ (C2.mem l hl)) ?_ hAB
   intro y hy
@@ -279,11 +279,11 @@ set_option maxHeartbeats 4000000 in
 /-- **Lemma T over a vertex, far companions allowed, from chains.** As
 `isRupert_vertex_frame`, for chains that may have vertical companions at
 their far ends (`ChainOKc`), provided one of the two faces has a single
-point of largest `a` (else the rectangle exception, treated in `isRupert_vertex_frame_par'`)
+point of largest `a` (else the rectangle exception, treated in `isLocallyRupert_vertex_frame_par'`)
 and the far depths are
 not all tied (`hfar`: the top of one face's far vertical is above the
 bottom of the other's, in one of the two orders). -/
-theorem isRupert_vertex_frame_par (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
+theorem isLocallyRupert_vertex_frame_par (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
     {z0 : ℝ}
     (hU1 : ∃ m ca cz, ChainOKc Q1 z0 1 m ca cz) (hL1 : ∃ m ca cz, ChainOKc Q1 z0 (-1) m ca cz)
     (hU2 : ∃ m ca cz, ChainOKc Q2 z0 1 m ca cz) (hL2 : ∃ m ca cz, ChainOKc Q2 z0 (-1) m ca cz)
@@ -300,7 +300,7 @@ theorem isRupert_vertex_frame_par (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1
       ((b = 0 ∧ Q1 a z) ∨ (a = 0 ∧ Q2 b z) ∨ (0 < a ∧ 0 < b ∧
         ∀ m ca cz n cb dz, ChainOKc Q1 z0 1 m ca cz → ChainOKc Q2 z0 1 n cb dz →
           a * cb n + b * ca m < ca m * cb n))) :
-    IsRupert V := by
+    IsLocallyRupert V := by
   obtain ⟨m0, ca0, cz0, U1⟩ := hU1
   obtain ⟨n0, cb0, dz0, U2⟩ := hU2
   obtain ⟨m1, ca1, cz1, L1⟩ := hL1
@@ -308,7 +308,7 @@ theorem isRupert_vertex_frame_par (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1
   -- the core for chains `C1` (sign `s`), `C2` (sign `-s`)
   have core : ∀ (s : ℝ), (s = 1 ∨ s = -1) → ∀ {m n : ℕ} {ca cz cb dz : ℕ → ℝ},
       ChainOKc Q1 z0 s m ca cz → ChainOKc Q2 z0 (-s) n cb dz → s * dz n < s * cz m →
-      IsRupert V := by
+      IsLocallyRupert V := by
     intro s hs m n ca cz cb dz C1 C2 hAB
     have ea := C1.far_a_eq U1
     have eb := C2.far_a_eq U2
@@ -361,7 +361,7 @@ theorem edge_core_par (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ �
     (hV1 : ∀ a z, Q1 a z → oblPt O r1 r2 a 0 z ∈ V) (hV2 : ∀ b z, Q2 b z → oblPt O r1 r2 0 b z ∈ V)
     (hVc : ∀ y ∈ V, ∃ a b z, y = oblPt O r1 r2 a b z ∧
       ((b = 0 ∧ Q1 a z) ∨ (a = 0 ∧ Q2 b z) ∨ (0 < a ∧ 0 < b ∧ a * cb n + b * ca m < ca m * cb n))) :
-    IsRupert V := by
+    IsLocallyRupert V := by
   have hA0 := C1.far_pos
   have hB0 := C2.far_pos
   have c10 := C1.start; have c20 := C2.start
@@ -416,7 +416,7 @@ theorem edge_core_par (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ �
     · left; subst eb
       have hz : z ≠ dz n := fun e => by rw [e] at hc; simp at hc
       exact tiltOK_farComp2 (by linarith) (hr2 z hq hz)
-  refine isRupert_triShadow2_tilt O r1 r2 hρ C1.one_le C2.one_le s hs hα hβ ca cz cb dz c10.1 c20.1
+  refine isLocallyRupert_triShadow2_tilt O r1 r2 hρ C1.one_le C2.one_le s hs hα hβ ca cz cb dz c10.1 c20.1
     (by rw [c10.2, c20.2]; exact hap) C1.inc C2.inc V (fun l hl => hV1 _ _ (C1.mem l hl))
     (fun l hl => hV2 _ _ (C2.mem l hl)) ?_ hAB
   intro y hy
@@ -441,7 +441,7 @@ set_option maxHeartbeats 4000000 in
 /-- **Lemma T over an edge, far companions allowed, from chains** (as
 `isRupert_edge_frame`; upper chains start at the top apex vertex, lower
 chains at the bottom one). -/
-theorem isRupert_edge_frame_par (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
+theorem isLocallyRupert_edge_frame_par (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
     {zx zx' : ℝ} (hxx : zx < zx')
     (hU1 : ∃ m ca cz, ChainOKc Q1 zx' 1 m ca cz) (hL1 : ∃ m ca cz, ChainOKc Q1 zx (-1) m ca cz)
     (hU2 : ∃ m ca cz, ChainOKc Q2 zx' 1 m ca cz) (hL2 : ∃ m ca cz, ChainOKc Q2 zx (-1) m ca cz)
@@ -459,7 +459,7 @@ theorem isRupert_edge_frame_par (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q
       ((b = 0 ∧ Q1 a z) ∨ (a = 0 ∧ Q2 b z) ∨ (0 < a ∧ 0 < b ∧
         ∀ m ca cz n cb dz, ChainOKc Q1 zx' 1 m ca cz → ChainOKc Q2 zx' 1 n cb dz →
           a * cb n + b * ca m < ca m * cb n))) :
-    IsRupert V := by
+    IsLocallyRupert V := by
   obtain ⟨m0, ca0, cz0, U1⟩ := hU1
   obtain ⟨n0, cb0, dz0, U2⟩ := hU2
   obtain ⟨m1, ca1, cz1, L1⟩ := hL1
@@ -468,7 +468,7 @@ theorem isRupert_edge_frame_par (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q
       (∀ z, Q1 0 z → z = z1s ∨ z = z2s) → (∀ z, Q2 0 z → z = z1s ∨ z = z2s) →
       Q1 0 z2s → Q2 0 z1s → ∀ {m n : ℕ} {ca cz cb dz : ℕ → ℝ},
       ChainOKc Q1 z1s s m ca cz → ChainOKc Q2 z2s (-s) n cb dz → s * dz n < s * cz m →
-      IsRupert V := by
+      IsLocallyRupert V := by
     intro s hs z1s z2s hap h1 h2 q12 q21 m n ca cz cb dz C1 C2 hAB
     have ea := C1.far_a_eq U1
     have eb := C2.far_a_eq U2
