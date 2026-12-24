@@ -1,0 +1,46 @@
+import SeptopertClassic.FarTree
+import SeptopertClassic.NativeExecutable
+import SeptopertClassic.PackedSolutionTree
+
+/-!
+Native executable that checks the far trees of Septopert Classic and, if they are all valid, constructs a proof of `FarTablesValid`: Septopert Classic fits
+into itself, even with contact, only near its trivial poses.
+
+Usage:
+  checkSeptopertClassicFar <directory>
+    Checks all four chart tables. On success it prints
+      instantiated: FarTablesValid (Septopert Classic fits into itself only near the trivial poses)
+  checkSeptopertClassicFar chart <directory> <chart>
+    Checks one chart's table.
+
+The directory holds `c<C>/t<T>.pack` (chart C = 0..3, code T = 0..21), in the format of `constructSeptopertClassic`. A cap row has the number of a ball of
+`farBalls`: 0 for `|w| ≤ 1/91` and the views in the cap at the mirror normal, 1 for `|w| ≤ 1/700` and all views.
+The data is untrusted. Set `LEAN_NUM_THREADS` to use fewer threads.
+-/
+
+open Noperts.Pipeline
+open SeptopertClassic
+open SeptopertClassic.SolutionTree
+open SeptopertClassic.NativeExecutable
+
+/-- Read the packs of a chart as bytes and index them. The rows are decoded on demand. -/
+def loadFarChart (directory : String) (chart : CayleyAtlas.ChartIndex) :
+    IO {table : SymmetricFar.Table // table.chart = chart} := do
+  let codes := ViewCover.codeTriangles.size
+  let mut packs : Array PackedSolutionTree.LazyPack := #[]
+  for t in [0:codes] do
+    packs := packs.push
+      (PackedSolutionTree.LazyPack.index chart (← IO.FS.readBinFile s!"{directory}/c{chart.val}/t{t}.pack"))
+  let table := PackedSolutionTree.decodeCodeTablesLazy chart #[] packs
+  log s!"chart {chart}: {codes} packs, {table.size} rows"
+  pure ⟨table.far, rfl⟩
+
+def main (args : List String) : IO Unit := do
+  match args with
+  | ["chart", d, c] =>
+      let _ ← SymmetricFar.checkChart 0 ViewCover.codeTriangles farBalls (loadFarChart d) (Fin.ofNat 4 c.toNat!)
+      log "valid"
+  | [d] =>
+      let _result : PLift FarTablesValid ← SymmetricFar.checkFarTables 0 ViewCover.codeTriangles farBalls (loadFarChart d)
+      IO.println "instantiated: FarTablesValid (Septopert Classic fits into itself only near the trivial poses)"
+  | _ => throw (IO.userError "usage: checkSeptopertClassicFar <directory> | chart <directory> <chart>")
