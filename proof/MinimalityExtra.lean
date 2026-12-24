@@ -2531,6 +2531,57 @@ def TwoFacesWithAllVerticesButOneIsLocallyRupert : Prop :=
     (⟪a, q - p⟫ = ⟪w, q - p⟫ → ⟪w - a, a - p⟫ ≠ 0) → (⟪b, q - p⟫ = ⟪w, q - p⟫ → ⟪w - b, b - p⟫ ≠ 0) →
     IsLocallyRupert V
 
+/-- The level position of two faces `φ = 0` and `ψ = 0`: All common vertices of the two faces, and all vertices
+farthest from one of the two planes, have the same height along the line where the planes meet (its direction is `d`). -/
+def TwoFacesAreLevel (V : Finset ℝ³) (φ ψ : ℝ³ →ᵃ[ℝ] ℝ) : Prop :=
+  ∃ d : ℝ³, d ≠ 0 ∧ φ.linear d = 0 ∧ ψ.linear d = 0 ∧ ∃ h : ℝ, ∀ v ∈ V,
+    (φ v = 0 ∧ ψ v = 0) ∨ (∀ u ∈ V, φ v ≤ φ u) ∨ (∀ u ∈ V, ψ v ≤ ψ u) → ⟪v, d⟫ = h
+
+/-- **Two faces with a common vertex that contain all vertices.** Suppose that every vertex of a solid lies on one of two
+faces, and that the two faces have a vertex `c` in common. Then the solid is locally Rupert. The exception is a position of
+codimension 2: The vertex `c` and the vertices farthest from the two faces have the same height along the line where the planes
+of the faces meet.
+
+Why: Look along this line. Both faces are seen from the side, so the shadow is a triangle, and this is the case of
+`TwoFacesWithAllVerticesIsLocallyRupert`. (If the faces have an edge in common, then there is no exception.) Here the line is
+usually not an edge of the solid.
+
+An example is every solid with 8 vertices and the faces 154, 516, 4523, 430, 3270, 14076, 5672 outside of the exception: Take the
+faces 4523 and 14076 with the vertex 4. -/
+def TwoFacesWithACommonVertexIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (φ ψ : ℝ³ →ᵃ[ℝ] ℝ) (c : ℝ³), ConvexIndependent ℝ ((↑) : V → ℝ³) →
+    c ∈ V → φ c = 0 → ψ c = 0 →
+    (∀ v ∈ V, φ v ≤ 0 ∧ ψ v ≤ 0 ∧ (φ v = 0 ∨ ψ v = 0)) → (∃ v ∈ V, φ v ≠ 0) → (∃ v ∈ V, ψ v ≠ 0) →
+    ¬ TwoFacesAreLevel V φ ψ → IsLocallyRupert V
+
+/-- The three faces `φ₀ = 0`, `φ₁ = 0`, `φ₂ = 0` have a side of sign `σ`: Each two of them have a common vertex, `x i` on the
+faces `i + 1` and `i + 2`, and one of the three faces has no vertex on one side of the plane through the three points `x i`. The sign `σ`
+says which side this is. -/
+def HasSide (V : Finset ℝ³) (φ : ZMod 3 → ℝ³ →ᵃ[ℝ] ℝ) (σ : ℝ) : Prop :=
+  ∃ x : ZMod 3 → ℝ³, (∀ i, x i ∈ V ∧ φ i (x i) < 0 ∧ φ (i + 1) (x i) = 0 ∧ φ (i + 2) (x i) = 0) ∧
+    ∃ i, ∀ v ∈ V, φ i v = 0 →
+      0 ≤ σ * Matrix.det (Matrix.of ![(x 1 - x 0 : ℝ³).ofLp, (x 2 - x 0 : ℝ³).ofLp, (v - x 0 : ℝ³).ofLp])
+
+/-- **Three faces that meet in pairs and contain all vertices.** Suppose that every vertex of a solid lies on one of three
+faces, and that each two of the faces have a common vertex. Connect three such common vertices by chords of the three faces. The chords form a
+closed curve on the surface. Suppose that on each of the two sides of the curve, one of the three faces has no vertices. (For the two
+sides, the common vertices may be chosen differently.) Then the solid is locally Rupert, outside of two kinds of special positions: The planes
+of the three faces have no common point, or two of the faces are level (`TwoFacesAreLevel`).
+
+Why: The planes meet in a point `o`, and the solid is in a cone with the apex `o` and three sides. The common vertices are on the three edges
+of this cone. Take the side of the curve that is away from `o`, and a face with no vertices there. Look along the line of
+the other two planes. These two faces are seen from the side, and the vertices of the first face are in the triangle between them. So the
+shadow is a triangle.
+
+The condition says: One of the faces has an edge from a common vertex with the second face to one with the third face, and one of the faces has such an
+edge in the other sense of rotation. An example is every solid with 8 vertices and the faces 1754, 716, 4523, 430, 3260, 1406, 5762 outside
+of these positions: Take the faces 4523, 1406, 5762. The edge 45 of 4523 leads from 1406 to 5762, and the edge 62 of 5762
+leads from 1406 to 4523. -/
+def ThreeFacesWithAllVerticesIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (φ : ZMod 3 → ℝ³ →ᵃ[ℝ] ℝ), ConvexIndependent ℝ ((↑) : V → ℝ³) →
+    (∀ v ∈ V, (∀ i, φ i v ≤ 0) ∧ ∃ i, φ i v = 0) → HasSide V φ 1 → HasSide V φ (-1) →
+    (∃ o, ∀ i, φ i o = 0) → (∀ i, ¬ TwoFacesAreLevel V (φ i) (φ (i + 1))) → IsLocallyRupert V
+
 end EdgeShadow
 
 /-! ## The view perpendicular to a plane through vertices -/
@@ -2736,6 +2787,20 @@ three vertices in them (`MirrorWithThreeVerticesIsLocallyRupert`), and two of th
 def SymmetricTricappedTetrahedronIsLocallyRupert : Prop :=
   ∀ (V : Finset ℝ³) (g : ℝ³ →ᵃⁱ[ℝ] ℝ³), IsTricappedTetrahedron V → (∀ v ∈ V, g v ∈ V) →
     (∃ v ∈ V, g v ≠ v) → IsLocallyRupert V
+
+/-- **A pentagonal bipyramid with a half-turn is locally Rupert.** The half-turn about the line through `c` in the
+direction `n` maps the vertices to each other. The two apexes are not required to have a special position, and the pentagon need not be
+flat. Reflections are a different case; see `MirrorWithThreeVerticesIsLocallyRupert`.
+
+Why: The axis goes through one vertex `v` of the pentagon and the midpoint of the opposite edge. The other vertices form three
+pairs. Project them along the axis. If one point of each pair can be chosen such that the three directions form acute angles, then a small turn
+about the axis moves all pairs inward in some view perpendicular to the axis, and a much smaller tilt lowers `v`. Otherwise,
+one of four views perpendicular to the axis has one hill, or the lengths and angles satisfy four inequalities. In that case one of
+these views has one hill: the view in which `v` and a vertex of the upper pair are both over the axis, the view along an edge from the
+lowest pair to the middle one, or the view perpendicular to a plane through this edge and a vertex of the upper pair. -/
+def BipyramidWithHalfTurnIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (c n : ℝ³), IsPentagonalBipyramid V → ‖n‖ = 1 →
+    (∀ v ∈ V, (2 : ℝ) • (c + ⟪n, v - c⟫ • n) - v ∈ V) → IsLocallyRupert V
 
 section CombinatorialCube
 

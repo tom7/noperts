@@ -45,6 +45,8 @@ public import MinimalityExtra.EdgeShadow
 public import MinimalityExtra.EdgeShadowLevel
 public import MinimalityExtra.EdgeShadowTwoEdges
 public import MinimalityExtra.EdgeShadowOneOver
+public import MinimalityExtra.EdgeShadowVertex
+public import MinimalityExtra.HalfTurnBipyramid
 public import MinimalityExtra.CombinatorialCube
 public import MinimalityExtra.SidePlanes
 public import MinimalityExtra.PlaneView
@@ -439,6 +441,16 @@ info: 'MinimalityExtra.twoFacesWithAllVerticesButOneIsLocallyRupert' depends on 
 #guard_msgs in
 #print axioms MinimalityExtra.twoFacesWithAllVerticesButOneIsLocallyRupert
 /--
+info: 'MinimalityExtra.twoFacesWithACommonVertexIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.twoFacesWithACommonVertexIsLocallyRupert
+/--
+info: 'MinimalityExtra.threeFacesWithAllVerticesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.threeFacesWithAllVerticesIsLocallyRupert
+/--
 info: 'MinimalityExtra.combinatorialCubeIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs in
@@ -482,6 +494,11 @@ info: 'MinimalityExtra.symmetricTricappedTetrahedronIsLocallyRupert' depends on 
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.symmetricTricappedTetrahedronIsLocallyRupert
+/--
+info: 'MinimalityExtra.bipyramidWithHalfTurnIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.bipyramidWithHalfTurnIsLocallyRupert
 /--
 info: 'MinimalityExtra.rigidIsNotLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/
