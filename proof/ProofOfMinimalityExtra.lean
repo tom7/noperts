@@ -33,6 +33,9 @@ public import MinimalityExtra.TwoDisjointFaces
 public import MinimalityExtra.QuadrilateralTwoSides
 public import MinimalityExtra.LinearDepth
 public import MinimalityExtra.FlatSolids
+public import MinimalityExtra.FlatRupert
+public import MinimalityExtra.Revolution
+public import MinimalityExtra.CompactFamily
 public import MinimalityExtra.RisingFaces
 public import MinimalityExtra.SolidTypes.Type33
 public import MinimalityExtra.OneHill
@@ -1042,3 +1045,45 @@ info: 'MinimalityExtra.Small14Far.small14IsRobustNopert_of_farTables' depends on
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.Small14Far.small14IsRobustNopert_of_farTables
+
+/--
+info: 'MinimalityExtra.flatSolidIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.flatSolidIsRupert
+
+/--
+info: 'MinimalityExtra.limitOfNopertsIsSolid' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.limitOfNopertsIsSolid
+
+/--
+info: 'MinimalityExtra.revolutionIsNotRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.revolutionIsNotRupert
+
+/--
+info: 'MinimalityExtra.coinIsNotRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.coinIsNotRupert
+
+/--
+info: 'MinimalityExtra.nopertsAreCompact' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.nopertsAreCompact
+
+/--
+info: 'MinimalityExtra.sevenVertexNopertVerticesStayApart' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.sevenVertexNopertVerticesStayApart
+
+/--
+info: 'MinimalityExtra.sevenVertexNopertFacesStayApart' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.sevenVertexNopertFacesStayApart

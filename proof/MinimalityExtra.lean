@@ -3996,4 +3996,88 @@ def StieltjesDecomposition : Prop :=
 
 end Stieltjes
 
+section FlatSolids
+
+/-- **Flat solids are Rupert.** For each number of vertices there is a number `c > 0` such that every solid whose width
+is less than `c` times its diameter is Rupert. Here `c = 1 / (132 (n³ + 1)² (n² + 1)²)` for `n` vertices: The solid is
+between two planes with the distance `w`, orthogonal to the unit vector `u`, and two of its vertices, `x` and `y`,
+have a distance greater than `w / c`. Needles are included. The number `c` is far from the best one.
+
+Compare `FlatSolidIsLocallyRupert`: That theorem has a much larger number, and gives a passage close to the trivial
+one, but does not allow short steep edges. A number that does not depend on `n` does not exist for convex bodies in
+place of polytopes, see `CoinIsNotRupert`. -/
+def FlatSolidIsRupert : Prop :=
+  ∀ (V : Finset ℝ³) (u : ℝ³) (b w : ℝ) (x y : ℝ³), (interior (convexHull ℝ (V : Set ℝ³))).Nonempty → ‖u‖ = 1 →
+    (∀ v ∈ V, b ≤ ⟪u, v⟫ ∧ ⟪u, v⟫ ≤ b + w) → x ∈ V → y ∈ V →
+    132 * ((V.card : ℝ) ^ 3 + 1) ^ 2 * ((V.card : ℝ) ^ 2 + 1) ^ 2 * w < ‖x - y‖ → IsRupert V
+
+/-- **A limit of noperts is solid or a point.** Let `v k` be solids with at most `n` vertices that are not Rupert, and
+suppose that the vertices converge to the points `w i`. If these are not all the same point, their convex hull has an
+interior. So the noperts with `n` vertices and the diameter `1` stay away from the flat solids. -/
+def LimitOfNopertsIsSolid : Prop :=
+  ∀ (n : ℕ) (v : ℕ → Fin n → ℝ³) (w : Fin n → ℝ³),
+    (∀ k, (interior (convexHull ℝ (Set.range (v k)))).Nonempty ∧ ¬ IsRupert (Finset.univ.image (v k))) →
+    Filter.Tendsto v Filter.atTop (nhds w) → ∀ i j, w i ≠ w j → (interior (convexHull ℝ (Set.range w))).Nonempty
+
+/-- **Solids of revolution that are not Rupert.** Let `K` be a nonempty compact set whose width in the direction `u`
+depends only on `|u 2|`, as for a solid of revolution about the third axis: It is `F |u 2|`. Suppose that `F` is
+largest at `s₀`, and is not less than `F 0` between `0` and `s₀`. Then no shadow of `K`, turned and shifted in any
+way, lies in the interior of a shadow of `K`. -/
+def RevolutionIsNotRupert : Prop :=
+  ∀ (K : Set ℝ³) (F : ℝ → ℝ) (s₀ : ℝ), K.Nonempty → IsCompact K → 0 ≤ s₀ →
+    (∀ u : ℝ³, ‖u‖ = 1 → Metric.diam ((fun p => ⟪u, p⟫) '' K) = F |u 2|) →
+    (∀ s, 0 ≤ s → s ≤ 1 → F s ≤ F s₀) → (∀ s, 0 ≤ s → s ≤ s₀ → F 0 ≤ F s) →
+    ∀ Ri ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ, ∀ o : EuclideanSpace ℝ (Fin 2),
+    ∀ Ro ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,
+      ¬ ({ o + proj_xy (Ri.toEuclideanLin p) | p ∈ K } ⊆
+        interior { proj_xy (Ro.toEuclideanLin p) | p ∈ K })
+
+/-- The round cylinder about the third axis with the radius `1` and the height `2 a`. For a small `a` it is a coin. -/
+def roundCylinder (a : ℝ) : Set ℝ³ := {p | p 0 ^ 2 + p 1 ^ 2 ≤ 1 ∧ |p 2| ≤ a}
+
+/-- **A coin is not Rupert.** No round cylinder is Rupert. The height `2 a` may be as small as one likes. So `FlatSolidIsRupert` with a number that does not depend on `n` is false for convex bodies. -/
+def CoinIsNotRupert : Prop :=
+  ∀ a : ℝ, 0 ≤ a →
+    ∀ Ri ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ, ∀ o : EuclideanSpace ℝ (Fin 2),
+    ∀ Ro ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,
+      ¬ ({ o + proj_xy (Ri.toEuclideanLin p) | p ∈ roundCylinder a } ⊆
+        interior { proj_xy (Ro.toEuclideanLin p) | p ∈ roundCylinder a })
+
+/-- The noperts spanned by `n` points, up to position and size: The first point is the origin, the diameter is `1`, the
+hull of the points has an interior, and it is not Rupert. Points may coincide or lie in the hull of the others, so
+noperts with fewer than `n` vertices are included. -/
+def nopertsOfDiameterOne (n : ℕ) [NeZero n] : Set (Fin n → ℝ³) :=
+  {v | v 0 = 0 ∧ Metric.diam (Set.range v) = 1 ∧ (interior (convexHull ℝ (Set.range v))).Nonempty ∧
+    ¬ IsRupert (Finset.univ.image v)}
+
+/-- **The noperts with at most `n` vertices form a compact family.** Each sequence of noperts spanned by `n` points,
+scaled to the diameter `1`, has a subsequence that converges to a nopert. The limit is a solid, since flat solids are
+Rupert (`LimitOfNopertsIsSolid`), and it is not Rupert, since being Rupert is an open condition. For `n ≤ 6` the family
+is empty. The limit can have fewer vertices than the members of the sequence, if several points converge to one point
+or a point converges to a point in the hull of the others; `RigidNopertVerticesCanBeSplit` gives such sequences, if a
+nopert with its hypotheses exists. For `n = 7` this is impossible (`SevenVertexNopertVerticesStayApart`). -/
+def NopertsAreCompact : Prop :=
+  ∀ (n : ℕ) [NeZero n], IsCompact (nopertsOfDiameterOne n)
+
+/-- **The vertices of a nopert with seven vertices stay apart.** There is a number `d > 0` such that in every nopert
+spanned by seven points, each of the points has at least the distance `d` times the diameter from the hull of the
+other six. So the seven points are the vertices of the nopert, and a limit of such noperts (of the diameter `1`) again
+has seven vertices. -/
+def SevenVertexNopertVerticesStayApart : Prop :=
+  ∃ d : ℝ, 0 < d ∧ ∀ v : Fin 7 → ℝ³, (interior (convexHull ℝ (Set.range v))).Nonempty →
+    ¬ IsRupert (Finset.univ.image v) →
+    ∀ i, ∀ p ∈ convexHull ℝ (v '' {i}ᶜ), d * Metric.diam (Set.range v) ≤ dist (v i) p
+
+/-- **The faces of a nopert with seven vertices stay apart.** There is a number `d > 0` such that in every nopert
+spanned by seven points, at most three of the points are closer to a supporting plane `⟪n, x⟫ = b` than `d` times the
+diameter. So the nopert has only triangular faces (`AnySevenVertexNopertIsSimplicial`), and two faces with a common
+edge stay away from a common plane: A limit of such noperts (of the diameter `1`) again has only triangular faces. -/
+def SevenVertexNopertFacesStayApart : Prop :=
+  ∃ d : ℝ, 0 < d ∧ ∀ v : Fin 7 → ℝ³, (interior (convexHull ℝ (Set.range v))).Nonempty →
+    ¬ IsRupert (Finset.univ.image v) →
+    ∀ (n : ℝ³) (b : ℝ), ‖n‖ = 1 → (∀ i, ⟪n, v i⟫ ≤ b) →
+      (Finset.univ.filter fun i => b - d * Metric.diam (Set.range v) < ⟪n, v i⟫).card ≤ 3
+
+end FlatSolids
+
 end MinimalityExtra
