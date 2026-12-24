@@ -3,7 +3,7 @@ defaultTargets = ["Noperts", "SeptopertClassic", "SeptopertM18", "ChippedM18", "
   "MinimalityExtra", "ProofOfMinimalityExtra",
   "NopertND",
   "DeltoidalHexecontahedron", "PentagonalHexecontahedron", "SnubDodecahedron", "SnubCube", "Nopert231",
-  "constructSeptopertClassic", "checkSeptopertClassicCap", "checkSeptopertM12Far", "checkSeptopertM12ArcFit", "checkSeptopertM12CapFit", "checkSeptopertClassicCapFit", "checkSeptopertClassicFar", "constructSeptopertM18", "checkSeptopertM18Cap", "checkSeptopertM18Arc", "checkSeptopertM18ArcFit", "checkSeptopertM18CapFit", "checkSeptopertM18Far", "checkSeptopertFar", "checkSeptopertArcFit", "checkSeptopertCapFit", "checkNineFacesFar", "checkSmall14Far", "checkSmall9Far", "checkSeptopertFamilyCubes", "constructChippedM18", "checkChippedM18Cap", "checkChippedM18Arc", "checkSeptopertM12Arc", "checkSeptopertM12Axis", "checkSeptopertM12PCap", "constructSeptopertM12", "checkSeptopertArc", "checkSeptopertAxis", "checkSeptopertPCap", "constructSeptopert", "constructDeltoidalHexecontahedron",
+  "constructSeptopertClassic", "checkSeptopertClassicCap", "TriakisTetrahedron", "checkTriakisTetrahedronFar", "checkSeptopertM12Far", "checkSeptopertM12ArcFit", "checkSeptopertM12CapFit", "checkSeptopertClassicCapFit", "checkSeptopertClassicFar", "constructSeptopertM18", "checkSeptopertM18Cap", "checkSeptopertM18Arc", "checkSeptopertM18ArcFit", "checkSeptopertM18CapFit", "checkSeptopertM18Far", "checkSeptopertFar", "checkSeptopertArcFit", "checkSeptopertCapFit", "checkNineFacesFar", "checkSmall14Far", "checkSmall9Far", "checkSeptopertFamilyCubes", "constructChippedM18", "checkChippedM18Cap", "checkChippedM18Arc", "checkSeptopertM12Arc", "checkSeptopertM12Axis", "checkSeptopertM12PCap", "constructSeptopertM12", "checkSeptopertArc", "checkSeptopertAxis", "checkSeptopertPCap", "constructSeptopert", "constructDeltoidalHexecontahedron",
   "constructPentagonalHexecontahedron", "constructSnubDodecahedron", "constructSnubCube",
   "checkSnubCubeCap", "checkSnubCubeCurveCap", "constructNopert231",
   "SeptopertFamily", "checkSeptopertFamily", "SeptopertShell", "SeptopertShellNative",
@@ -65,6 +65,10 @@ globs = ["SeptopertM18", "SeptopertM18.+"]
 [[lean_lib]]
 name = "Minimality"
 globs = ["Minimality", "Minimality.+"]
+
+[[lean_lib]]
+name = "TriakisTetrahedron"
+globs = ["TriakisTetrahedron.+"]
 
 [[lean_lib]]
 name = "SeptopertM12"
@@ -198,6 +202,11 @@ buildType = "release"
 [[lean_exe]]
 name = "checkSeptopertArcFit"
 root = "checkSeptopertArcFit"
+buildType = "release"
+
+[[lean_exe]]
+name = "checkTriakisTetrahedronFar"
+root = "checkTriakisTetrahedronFar"
 buildType = "release"
 
 [[lean_exe]]

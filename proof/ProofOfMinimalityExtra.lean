@@ -120,6 +120,7 @@ public import MinimalityExtra.M12Fits
 public import MinimalityExtra.NearSeptopertClassicOfTables
 public import MinimalityExtra.MinkowskiSum
 public import MinimalityExtra.OddMove
+public import MinimalityExtra.TriakisTetrahedronFamily
 public import MinimalityExtra.TriakisTetrahedronRigid
 public import MinimalityExtra.Rhombicosidodecahedron
 public import MinimalityExtra.SeptopertNotIsolated
@@ -1425,3 +1426,9 @@ theorem MinimalityExtra.triakisTetrahedronIsLocallyRupertIff : MinimalityExtra.T
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.M12Near.near_or_cap
 /-- info: 'ThreefoldNear.Base.exists_radius_walls' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms ThreefoldNear.Base.exists_radius_walls
+
+-- All triakis tetrahedra close to the one with `a = 11/20` are Noperts, given three facts about that solid. A program checks the first one
+-- (`checkTriakisTetrahedronFar`); there is no Lean checker for the other two yet.
+/-- info: 'TriakisTetrahedron.family_of_farTables' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TriakisTetrahedron.family_of_farTables
