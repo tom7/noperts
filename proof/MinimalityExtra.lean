@@ -3845,6 +3845,46 @@ def BipyramidWithRisingFacesIsLocallyRupert : Prop :=
       p a → InGeneralPosition a → HasNoLevelVertices p a →
     a 7 (p 1) < a 7 (p 5) → a 9 (p 1) < a 9 (p 5) → IsLocallyRupert (univ.image p)
 
+/-- The determinant of the gradients of three of the affine functions. -/
+noncomputable def gradientDet {F : ℕ} (a : Fin F → ℝ³ →ᵃ[ℝ] ℝ) (i j k : Fin F) : ℝ :=
+  Matrix.det (Matrix.of fun r s : Fin 3 => (a (![i, j, k] r)).linear (EuclideanSpace.single s 1))
+
+/-- The triple `i, j, k` of faces turns like the triple `r` (if `s` is true), or the other way (if `s` is false). This does not change
+if the solid is replaced by a mirror image. -/
+def TurnsAs {F : ℕ} (a : Fin F → ℝ³ →ᵃ[ℝ] ℝ) (r : Fin F × Fin F × Fin F) (x : Fin F × Fin F × Fin F × Bool) : Prop :=
+  0 < (if x.2.2.2 then 1 else -1) * gradientDet a x.1 x.2.1 x.2.2.1 * gradientDet a r.1 r.2.1 r.2.2
+
+/-- A renumbering of the faces that comes from a renumbering of the vertices. -/
+def IsFaceSymmetry {F V : ℕ} (I : Fin F → Finset (Fin V)) (τ : Equiv.Perm (Fin F)) : Prop :=
+  ∃ σ : Equiv.Perm (Fin V), ∀ f, I (τ f) = (I f).image σ
+
+/-- The faces of a bipyramid over the pentagon `0, 1, 2, 3, 4` with the poles `5` and `6`. -/
+def pentagonBipyramid : Fin 10 → Finset (Fin 7) :=
+  ![{0, 1, 5}, {1, 2, 5}, {2, 3, 5}, {3, 4, 5}, {4, 0, 5}, {1, 0, 6}, {2, 1, 6}, {3, 2, 6}, {4, 3, 6}, {0, 4, 6}]
+
+/-- The signs of the roof pattern: `(i, j, k, true)` if the faces `i, j, k` turn like the faces `0, 1, 2` at the pole `5`, else
+`(i, j, k, false)`. The other triples of faces are free, or turn the same way in all solids of the type. -/
+def roofPattern : List (Fin 10 × Fin 10 × Fin 10 × Bool) :=
+  [(0, 1, 7, false), (0, 1, 8, false), (0, 1, 9, false), (0, 2, 6, false), (0, 2, 7, false), (0, 2, 8, false), (0, 3, 5, true), (0,
+   3, 6, false), (0, 3, 7, false), (0, 3, 9, true), (0, 4, 8, true), (0, 5, 7, true), (0, 5, 8, true), (0, 6, 7, false), (0, 6,
+   8, false), (0, 6, 9, false), (0, 7, 8, false), (0, 7, 9, false), (0, 8, 9, false), (1, 2, 8, false), (1, 3, 6, false), (1, 3,
+   7, false), (1, 4, 5, true), (1, 4, 8, true), (1, 4, 9, true), (1, 5, 7, true), (1, 5, 8, true), (1, 5, 9, true), (1, 6, 8,
+   false), (1, 6, 9, false), (1, 7, 8, false), (1, 7, 9, false), (1, 8, 9, false), (2, 3, 9, false), (2, 4, 7, false), (2, 4, 8,
+   false), (2, 4, 9, false), (2, 5, 6, true), (2, 5, 7, true), (2, 6, 8, true), (2, 7, 9, true), (2, 8, 9, true), (3, 4, 7,
+   false), (3, 5, 9, false), (3, 6, 7, true), (3, 7, 9, true), (4, 5, 8, false), (4, 7, 8, true), (4, 7, 9, true)]
+
+/-- **Bipyramids over a pentagon outside the roof pattern.** Take a solid with the faces of a bipyramid over a pentagon, in general position and
+without vertices at the same height. If no renumbering of the solid by a symmetry of the bipyramid has all signs of `roofPattern`, then the solid is
+locally Rupert.
+
+Why: If no view close to some `n i × n j` is good, then a few signs of determinants of three normals exclude each other, and so do their
+images under the 20 symmetries. These facts are proved one after another, each with the images of the earlier ones, and together they leave only
+the pattern. In a typical solid with the pattern the
+vertex `1` is close to the pole `6`, and `0, 5, 2, 6` is nearly a parallelogram, with the edge `34` over it like the ridge of a roof. -/
+def BipyramidOutsideRoofPatternIsLocallyRupert : Prop :=
+  ∀ (p : Fin 7 → ℝ³) (a : Fin 10 → ℝ³ →ᵃ[ℝ] ℝ), IsSolid pentagonBipyramid p a → InGeneralPosition a → HasNoLevelVertices p a →
+    (∀ τ, IsFaceSymmetry pentagonBipyramid τ → ∃ x ∈ roofPattern, ¬ TurnsAs (a ∘ τ) (0, 1, 2) x) → IsLocallyRupert (univ.image p)
+
 end SolidTypes
 
 section NeighborPlanes
