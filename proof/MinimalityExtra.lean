@@ -2136,13 +2136,28 @@ def MarginImpliesRigid : Prop :=
 /-- **Robust Noperts from a body with a margin.** Suppose that some strictly convex body `K` has a margin
 `c > 0`. Then for every large number `n` there is a robust Nopert with `n` vertices: a solid, inscribed in
 `K`, that stays a Nopert under all small moves of its vertices. The existence of such a body `K` is a
-hypothesis here. -/
+hypothesis here; see `BodyWithMarginExists`. -/
 def RobustNopertsFromMargin : Prop :=
   ∀ (K : Set ℝ³) (c : ℝ), IsCompact K → StrictConvex ℝ K → 0 < c → HasMargin K c →
     ∃ N : ℕ, ∀ n ≥ N, ∃ v : Fin n → ℝ³, (∀ i, v i ∈ frontier K) ∧
       (∀ i, v i ∉ convexHull ℝ (v '' {j | j ≠ i})) ∧
       (interior (convexHull ℝ (Set.range v))).Nonempty ∧
       ∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin n → ℝ³, (∀ i, ‖w i - v i‖ < ε) → ¬ IsRupert (Finset.univ.image w)
+
+/-- **A body with a margin exists.** Some strictly convex body has a positive margin. The proof finds a body
+of constant width near the ball. It gives no explicit body. -/
+def BodyWithMarginExists : Prop :=
+  ∃ (K : Set ℝ³) (c : ℝ), IsCompact K ∧ StrictConvex ℝ K ∧ 0 < c ∧ HasMargin K c
+
+/-- **Robust Noperts exist.** For every large number `n` there is a solid with `n` vertices that is not
+Rupert and stays so under all small moves of its vertices: Any points `w i` at distance less than `ε` from the
+points `v i` are again the `n` vertices of a solid, and this solid is not Rupert. The proof gives no explicit
+number `N` and no explicit solid. -/
+def RobustNopertsExist : Prop :=
+  ∃ N : ℕ, ∀ n ≥ N, ∃ v : Fin n → ℝ³, ∃ ε : ℝ, 0 < ε ∧
+    ∀ w : Fin n → ℝ³, (∀ i, ‖w i - v i‖ < ε) →
+      (∀ i, w i ∉ convexHull ℝ (w '' {j | j ≠ i})) ∧
+      (interior (convexHull ℝ (Set.range w))).Nonempty ∧ ¬ IsRupert (Finset.univ.image w)
 
 end Margin
 

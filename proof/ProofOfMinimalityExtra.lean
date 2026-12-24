@@ -55,6 +55,7 @@ public import MinimalityExtra.SolidTypes
 public import MinimalityExtra.VertexSplitting
 public import MinimalityExtra.ConstantWidth
 public import MinimalityExtra.RobustMargin
+public import MinimalityExtra.RobustNopertsExist
 public import MinimalityExtra.PlaneView
 public import MinimalityExtra.EdgeQuadShadow
 public import MinimalityExtra.Hinge
@@ -628,6 +629,16 @@ info: 'MinimalityExtra.robustNopertsFromMargin' depends on axioms: [propext, Cla
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.robustNopertsFromMargin
+/--
+info: 'MinimalityExtra.bodyWithMarginExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.bodyWithMarginExists
+/--
+info: 'MinimalityExtra.robustNopertsExist' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.robustNopertsExist
 /--
 info: 'MinimalityExtra.centralRigidNopertIsRobust' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/
