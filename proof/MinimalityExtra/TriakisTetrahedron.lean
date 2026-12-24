@@ -21,7 +21,7 @@ vertices do not lie in a line and not in a plane orthogonal to the view, then th
 For `1/√3 < a < 1` there is an inward motion at a view next to `(1,1,0)`, the normal of a mirror, so the solid is locally Rupert
 (`isLocallyRupert_of_gt`). For `1/3 < a < 1/√3` the condition at the normal of a mirror holds (`rigidAlong`). So for `1/2 ≤ a < 1/√3` the solid is not
 locally Rupert if the views `(x,y,z)` with `0 ≤ z ≤ y ≤ x` and `(1 - a)(x - y) ≤ 2 a z`, other than the normal, are rigid
-(`not_isLocallyRupert_of_views`). This last condition is not proved here, and nothing is decided at `a = 1/√3`.
+(`not_isLocallyRupert_of_views`). This last condition is proved in `TriakisTetrahedronRigid.lean`, and nothing is decided at `a = 1/√3`.
 -/
 
 @[expose] public section

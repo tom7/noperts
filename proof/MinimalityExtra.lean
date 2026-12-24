@@ -2104,15 +2104,16 @@ end MinkowskiSum
 
 section TriakisTetrahedra
 
-/-- **A tetrahedron with low or high pyramids on its faces is locally Rupert.** The points `p = (1,1,1), (1,-1,-1), (-1,1,-1), (-1,-1,1)` span a
-regular tetrahedron, and `-a p` are the tops of pyramids on its faces. For `1/3 < a < 1` this is a triakis tetrahedron, and `a = 1` would be the cube.
+/-- **Which triakis tetrahedra are locally Rupert.** The points `p = (1,1,1), (1,-1,-1), (-1,1,-1), (-1,-1,1)` span a regular tetrahedron, and
+`-a p` are the tops of pyramids on its faces. For `1/3 < a < 1` this is a triakis tetrahedron, and `a = 1` would be the cube.
 
 If `a < 1/2`, then the shadow along `(1,1,1)` is a triangle. If `a > 1/√3`, then there is a motion at a view next to `(1,1,0)`, the normal of a mirror,
-that makes the shadow narrower and higher. Nothing is said here about `1/2 ≤ a ≤ 1/√3`; the two end points are not decided either. -/
-def LowOrHighTriakisTetrahedronIsLocallyRupert : Prop :=
-  ∀ a : ℝ, (-1 < a ∧ a < 1 / 2) ∨ (1 / √3 < a ∧ a < 1) →
-    IsLocallyRupert (Finset.univ.image (![!₂[1, 1, 1], !₂[1, -1, -1], !₂[-1, 1, -1], !₂[-1, -1, 1],
-      !₂[-a, -a, -a], !₂[-a, a, a], !₂[a, -a, a], !₂[a, a, -a]] : Fin 8 → EuclideanSpace ℝ (Fin 3)))
+that makes the shadow narrower and higher. In between the solid is not locally Rupert: all views are rigid to first order, except the normals of the
+mirrors, and there a second argument applies. The two end points `1/2` and `1/√3` are not decided. -/
+def TriakisTetrahedronIsLocallyRupertIff : Prop :=
+  ∀ a : ℝ, -1 < a → a < 1 → a ≠ 1 / 2 → a ≠ 1 / √3 →
+    (IsLocallyRupert (Finset.univ.image (![!₂[1, 1, 1], !₂[1, -1, -1], !₂[-1, 1, -1], !₂[-1, -1, 1],
+      !₂[-a, -a, -a], !₂[-a, a, a], !₂[a, -a, a], !₂[a, a, -a]] : Fin 8 → EuclideanSpace ℝ (Fin 3))) ↔ a < 1 / 2 ∨ 1 / √3 < a)
 
 end TriakisTetrahedra
 
