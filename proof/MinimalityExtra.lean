@@ -2237,6 +2237,42 @@ def SeptopertClassicIsLocallyUnique : Prop :=
       ∃ g : ℝ³ ≃ᵃⁱ[ℝ] ℝ³, ∀ (π : Equiv.Perm (Fin 3)) (i : Fin 7), ∃ j, ∀ k,
         g (w i) (π k) = g (w j) k
 
+/-- The solids with the symmetry of the Septopert have, up to similarity, three parameters. This is a chart of
+that family near Septopert Classic, which is `p = 0` (with its coordinates multiplied by 100): The points are the
+permutations of `(a, b, b)` and of `(c, d, d)`, and `(h, h, h)`, where `a, b, c, d, h` are affine functions of `p`. -/
+noncomputable def septopertFamilyMember (p : Fin 3 → ℝ) : Fin 7 → ℝ³ :=
+  let a := -94063800 + 17512 * p 0
+  let b := 32765100 + 1029 * p 0 + 15463 * p 1
+  let c := 70396800 + 9724 * p 0 - 14470 * p 1 + 13044 * p 2
+  let d := 4778800 - 5437 * p 0 - 7481 * p 1 - 14137 * p 2
+  let h := -51420700 - 18421 * p 0 - 1495 * p 1 + 15230 * p 2
+  ![!₂[a, b, b], !₂[b, a, b], !₂[b, b, a], !₂[c, d, d], !₂[d, c, d], !₂[d, d, c], !₂[h, h, h]]
+
+/-- The centers of 49 cubes with side 32 in the space of the parameters `p` of `septopertFamilyMember`. -/
+def septopertFamilyCubes : List (ℤ × ℤ × ℤ) := [
+  (-80, -16, -48), (-80, -16, -16), (-80, 16, -48), (-80, 16, -16), (-48, -16, -48), (-48, -16, -16),
+  (-48, -16, 16), (-48, 16, -48), (-48, 16, -16), (-48, 16, 16), (-48, 48, -48), (-48, 48, -16),
+  (-16, -16, -80), (-16, -16, -48), (-16, -16, -16), (-16, -16, 16), (-16, -16, 48), (-16, 16, -80),
+  (-16, 16, -48), (-16, 16, -16), (-16, 16, 16), (-16, 48, -48), (-16, 48, -16), (-16, 48, 16),
+  (-16, 80, -48), (-16, 80, -16), (16, -48, 16), (16, -48, 48), (16, -48, 80), (16, -16, -48),
+  (16, -16, -16), (16, -16, 16), (16, -16, 48), (16, -16, 80), (16, 16, -48), (16, 16, -16),
+  (16, 16, 16), (16, 16, 48), (16, 48, -16), (16, 48, 16), (48, -48, 16), (48, -48, 48),
+  (48, -48, 80), (48, -16, 16), (48, -16, 48), (48, -16, 80), (48, 16, 16), (48, 16, 48),
+  (80, -48, 80)]
+
+/-- **Near a whole region of the Septopert's family, only solids with this symmetry can be Noperts.** The region
+is the union of 49 cubes of the family, with Septopert Classic at a corner of some of them. There is one `ε > 0` for
+the whole region: Move the seven vertices of any solid of the region, all at once and in any directions, by less than
+`ε`. Then the new solid is Rupert, or it still has the symmetry of a triangular pyramid, in the sense of
+`SeptopertIsLocallyUnique`. No value of `ε` is given, and it is not claimed that the solids of the region are Noperts. -/
+def SeptopertFamilyIsLocallyUnique : Prop :=
+  ∃ ε : ℝ, 0 < ε ∧ ∀ c ∈ septopertFamilyCubes, ∀ p : Fin 3 → ℝ,
+    |p 0 - c.1| ≤ 16 ∧ |p 1 - c.2.1| ≤ 16 ∧ |p 2 - c.2.2| ≤ 16 →
+    ∀ w : Fin 7 → ℝ³, (∀ i, ‖w i - septopertFamilyMember p i‖ < ε) →
+      IsRupert (Finset.univ.image w) ∨
+        ∃ g : ℝ³ ≃ᵃⁱ[ℝ] ℝ³, ∀ (π : Equiv.Perm (Fin 3)) (i : Fin 7), ∃ j, ∀ k,
+          g (w i) (π k) = g (w j) k
+
 /-- **Near the SeptopertM18, only solids with its symmetry can be Noperts.** Move the seven vertices of the
 SeptopertM18, all at once and in any directions, by less than some `ε > 0`. Then the new solid is Rupert, or it
 still has the symmetry of a triangular pyramid, in the sense of `SeptopertIsLocallyUnique`. No value of `ε` is
