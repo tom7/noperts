@@ -1934,6 +1934,47 @@ def RobustOddNopertHasNoSymmetry : Prop :=
     (∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin n → ℝ³, (∀ i, ‖w i - v i‖ < ε) → ¬ IsRupert (Finset.univ.image w)) →
     ∀ g : ℝ³ →ᵃⁱ[ℝ] ℝ³, Set.MapsTo g (Set.range v) (Set.range v) → g = AffineIsometry.id
 
+/-- **Rigid to first order at every view.** Start from two coincident copies seen along `u` and move one
+of them with the velocity field `x ↦ ω × x + τ`, `ω ≠ 0`. Then in some screen direction `m` (a direction
+orthogonal to `u`) every vertex that is extreme in the direction `m` moves strictly outward. At a
+special view several vertices can be extreme over one corner of the shadow, and all of them have to move
+outward. -/
+def RigidToFirstOrder {n : ℕ} (v : Fin n → ℝ³) : Prop :=
+  ∀ u ω τ : ℝ³, u ≠ 0 → ω ≠ 0 → ∃ m : ℝ³, ⟪m, u⟫ = 0 ∧
+    ∀ i, (∀ j, ⟪m, v j⟫ ≤ ⟪m, v i⟫) → 0 < ⟪m, cross ω (v i) + τ⟫
+
+/-- The shadow of the copy turned by `Ri` and shifted by `o` lies in the closed shadow of the copy turned
+by `Ro`. Unlike in a Rupert passage, the two outlines may touch. -/
+def ShadowFits {n : ℕ} (v : Fin n → ℝ³) (Ri : Matrix (Fin 3) (Fin 3) ℝ) (o : EuclideanSpace ℝ (Fin 2))
+    (Ro : Matrix (Fin 3) (Fin 3) ℝ) : Prop :=
+  ∀ i, o + proj_xy (Ri.toEuclideanLin (v i)) ∈
+    convexHull ℝ (Set.range fun j => proj_xy (Ro.toEuclideanLin (v j)))
+
+/-- **A criterion for robust Noperts.** Suppose that the points `v` are rigid to first order at every
+view, and that no shadow fits into a shadow, even with contact, except when the two copies have the same
+orientation. Then all point families close to `v` are Noperts. Both conditions are pointwise: compactness
+gives the uniform bounds.
+
+No solid is known that satisfies the hypotheses, and it is open whether a robust Nopert exists. The
+hypotheses exclude every symmetry (`MinimalityExtra.eq_id_of_rigid`). For solids with a central symmetry
+see `CentralRigidNopertIsRobust`. -/
+def RigidNopertIsRobust : Prop :=
+  ∀ (n : ℕ) (v : Fin n → ℝ³), RigidToFirstOrder v →
+    (∀ Ri ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ, ∀ Ro ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,
+      ∀ o, ShadowFits v Ri o Ro → Ri = Ro) →
+    ∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin n → ℝ³, (∀ i, ‖w i - v i‖ < ε) → ¬ IsRupert (Finset.univ.image w)
+
+/-- **The criterion for centrally symmetric solids.** If `v` is symmetric about the point `c`, each
+shadow also fits onto itself after a half-turn about the viewing direction. If this and the same
+orientation are the only ways to fit a shadow into a shadow, and `v` is rigid to first order at every
+view, then all point families close to `v` are Noperts, whether they are symmetric or not. No solid is
+known that satisfies the hypotheses. -/
+def CentralRigidNopertIsRobust : Prop :=
+  ∀ (n : ℕ) (v : Fin n → ℝ³) (c : ℝ³), (∀ i, ∃ j, v j = (2 : ℝ) • c - v i) → RigidToFirstOrder v →
+    (∀ Ri ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ, ∀ Ro ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,
+      ∀ o, ShadowFits v Ri o Ro → Ri = Ro ∨ Ri = !![-1, 0, 0; 0, -1, 0; 0, 0, 1] * Ro) →
+    ∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin n → ℝ³, (∀ i, ‖w i - v i‖ < ε) → ¬ IsRupert (Finset.univ.image w)
+
 /-- **The Septopert is a limit of Rupert shapes.** The points are the vertices of the Septopert with
 integer coordinates. The symmetry is the cyclic permutation of the coordinates. -/
 def SeptopertIsLimitOfRupert : Prop :=
@@ -2027,6 +2068,31 @@ points has passages arbitrarily close to the trivial position. This strengthens
 def AtMostSixVerticesLocallyRupert : Prop :=
   ∀ vs : Finset ℝ³, vs.card ≤ 6 → (interior (convexHull ℝ (vs : Set ℝ³))).Nonempty →
     IsLocallyRupert vs
+
+/-- The points `vs` can be numbered by `0, …, 6` so that every set of numbers in `fs` belongs to a face:
+Some affine function is zero at the points of the set and negative at the others. -/
+def HasFaces (vs : Finset ℝ³) (fs : List (Finset (Fin 7))) : Prop :=
+  ∃ x : Fin 7 → ℝ³, Function.Injective x ∧ Finset.univ.image x = vs ∧
+    ∀ f ∈ fs, ∃ φ : ℝ³ →ᵃ[ℝ] ℝ, ∀ i, (i ∈ f → φ (x i) = 0) ∧ (i ∉ f → φ (x i) < 0)
+
+/-- **Non-simplicial solids with seven vertices are locally Rupert, with two possible exceptions.**
+A solid spanned by at most seven points that has a face with more than three corners, and is not of
+type 24 or type 29 (the two lists of faces), has passages arbitrarily close to the trivial position.
+An example is the pyramid over a hexagon. The faces are described as in
+`AnySevenVertexNopertIsSimplicial`. Solids of types 24 and 29 are Rupert as well, but for them the
+proof uses passages that do not come from a first-order motion, and we do not know if they are all
+locally Rupert. -/
+def NonSimplicialSevenVerticesLocallyRupert : Prop :=
+  ∀ vs : Finset ℝ³, vs.card ≤ 7 → (interior (convexHull ℝ (vs : Set ℝ³))).Nonempty →
+    ∀ face : Set ℝ³,
+      IsExtreme ℝ (convexHull ℝ (vs : Set ℝ³)) face ∧ (affineSpan ℝ face).finDim = 2 ∧
+        Convex ℝ face →
+      (face.extremePoints ℝ).ncard ≠ 3 →
+      ¬ HasFaces vs [{0, 1, 2}, {0, 1, 6}, {0, 2, 5}, {0, 3, 4, 5}, {0, 4, 6}, {1, 2, 6},
+        {2, 3, 5}, {2, 3, 6}, {3, 4, 6}] →
+      ¬ HasFaces vs [{0, 1, 2}, {0, 1, 5}, {0, 2, 3}, {0, 3, 5}, {1, 2, 4}, {1, 4, 5, 6},
+        {2, 3, 4}, {3, 4, 6}, {3, 5, 6}] →
+      IsLocallyRupert vs
 
 end LocallyRupert
 

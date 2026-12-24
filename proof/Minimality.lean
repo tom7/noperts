@@ -550,11 +550,20 @@ theorem not_type08_closed {x : Fin 7 → ℝ³} (_hx : Function.Injective x)
     (hR : Minimality.RealizesFaces x (Minimality.sevenTypeFaces 7)) : False :=
   hN.2 (Minimality.H08.SAT.isRupert_of_realizes08 hR)
 
-/-- **Every 7-vertex nopert is simplicial**: the case split into the 29 non-simplicial types
-(section comment above). -/
-theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := by
+/-- **A nopert with at most 7 points and a non-triangular face has type 24 or 29.** The case split
+into the 29 non-simplicial types (section comment above), except for the two hardest ones. No
+passage of a solid is used for these 27 types other than those given by a strictly inward
+first-order motion; `MinimalityExtra/LocallyRupertSeven.lean` uses this. -/
+theorem type24_or_type29_of_not_isRupert (V : Finset ℝ³) (hcard : V.card ≤ 7)
+    (hsol : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) (hnR : ¬ IsRupert V) (face : Set ℝ³)
+    (hface : IsExtreme ℝ (convexHull ℝ (V : Set ℝ³)) face ∧ (affineSpan ℝ face).finDim = 2 ∧
+      Convex ℝ face)
+    (hne : (face.extremePoints ℝ).ncard ≠ 3) :
+    ∃ x : Fin 7 → ℝ³, Function.Injective x ∧ Finset.univ.image x = V ∧
+      (Minimality.RealizesFaces x (Minimality.sevenTypeFaces 23) ∨
+        Minimality.RealizesFaces x (Minimality.sevenTypeFaces 28)) := by
   classical
-  intro V hcard hsol hnR face ⟨hext, hdim, hconv⟩
+  obtain ⟨hext, hdim, hconv⟩ := hface
   -- at most six points are Rupert
   have h7 : V.card = 7 := by
     by_contra hne
@@ -566,14 +575,18 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
   -- the face is a facet `F` with at least 3 and (Theorem A) at most 4 points
   obtain ⟨F, hFV, hF3, hfacet, hFext⟩ :=
     Minimality.exists_facet_of_isExtreme V hsol hvert face hext hdim hconv
-  rw [hFext, Set.ncard_coe_finset]
+  rw [hFext, Set.ncard_coe_finset] at hne
   have hF4 : F.card ≤ 4 := facet_card_le_four_of_isNopert V F hN h7 hFV hfacet
-  by_contra hne
   -- a quadrilateral facet: label the points by one of the 29 types
   obtain ⟨k, x, hx, rfl, hR⟩ :=
     Minimality.exists_sevenType _ h7 hvert F hFV.subset (by omega) hfacet
   have big : ∀ f ∈ Minimality.sevenTypeFaces k, 5 ≤ f.card → f.card < 7 → False :=
     fun f hf h5 h7' => not_isNopert_of_realizes_big_face hx hN hR hf h5 h7'
+  by_cases h24 : k = 23
+  · exact ⟨x, hx, rfl, Or.inl (h24 ▸ hR)⟩
+  by_cases h29 : k = 28
+  · exact ⟨x, hx, rfl, Or.inr (h29 ▸ hR)⟩
+  exfalso
   fin_cases k
   · exact big {1, 2, 4, 5, 6} (by decide) (by decide) (by decide)  -- type 01: Theorem A
   · exact hN.2 (Minimality.H02.SAT.isRupert_type02 hR)  -- type 02: one SAT core, and the corner wedge by hand
@@ -745,8 +758,7 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)))
       (fun _ => (Minimality.triGenPar_or_farP_idx hx hgen {0, 3, 4, 5} {1, 2, 5} 5
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)))
-  · -- type 24: closed (`not_type24_closed`)
-    exact not_type24_closed hN hR
+  · exact h24 rfl  -- type 24
   · -- type 25: `not_type25_of_isNopert`; its general position (3 hypotheses) holds always: the
     -- edge view `13` has two triangles (`edgePar_or_farP_idx`), the vertex views a triangle
     -- (`triGenPar_or_farP_idx`): closed, no special position is left
@@ -820,12 +832,29 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))
       (fun _ => Minimality.triGenPar_or_farP_idx hx hgen {0, 2, 4, 5} {0, 3, 6} 0
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))
+  · exact h29 rfl  -- type 29
+
+/-- **Every 7-vertex nopert is simplicial**: `type24_or_type29_of_not_isRupert`, and types 24
+and 29. -/
+theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := by
+  classical
+  intro V hcard hsol hnR face hface
+  by_contra hne
+  obtain ⟨x, hx, rfl, hR | hR⟩ :=
+    type24_or_type29_of_not_isRupert V hcard hsol hnR face hface hne
+  · -- type 24: closed (`not_type24_closed`)
+    exact not_type24_closed ((isNopert_iff _).2 ⟨hsol, hnR⟩) hR
   · -- type 29: the octahedron `O = K − 6` with the cap `6` (`Minimality.type29_cap`) has the normal form `N`.
     -- Class K1 on the obtuse corner `OB6` (all three face angles at vertex 6 non-acute), off the stratum `Z` where they are
     -- right, is `Minimality.H29.type29_K1_OB6_false`; everything else is one SAT core and the Slide Lemma
     -- (`Minimality/Type29/KSAT/OneFinal.lean`)
+    have hvert : ∀ v ∈ Finset.univ.image x,
+        v ∉ convexHull ℝ (((Finset.univ.image x).erase v : Finset ℝ³) : Set ℝ³) := fun v hv hin =>
+      hnR (Minimality.isRupert_of_mem_convexHull_erase
+        (by rw [Finset.card_image_of_injective _ hx]; simp) hsol hv hin)
     obtain ⟨F, hd⟩ := Minimality.type29_cap hx hvert hR
-    exact Minimality.H29K.SAT.type29_false (Minimality.IsCap29.toNF29 hx F hd) hN hnR
+    exact Minimality.H29K.SAT.type29_false (Minimality.IsCap29.toNF29 hx F hd)
+      ((isNopert_iff _).2 ⟨hsol, hnR⟩) hnR
 
 end
 

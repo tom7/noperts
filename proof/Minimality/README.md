@@ -77,6 +77,10 @@ hold general lemmas and definitions; the module table lists them.
   arbitrarily close to the trivial position
   (`HasInwardMotion.exists_passages_near`), so solids with at most six
   vertices are locally Rupert (`MinimalityExtra/LocallyRupert.lean`).
+  The 27 non-simplicial 7-vertex types other than 24 and 29 are locally Rupert
+  too (`MinimalityExtra/LocallyRupertSeven.lean`): the proof for `IsRupert`
+  (`type24_or_type29_of_not_isRupert` in `Minimality.lean`) is replayed there
+  with `HasInwardMotion` in its place.
 
 **L2–L5. Planar silhouettes** (step 2)
 * L2, the screen motion of a plane — `screenVel_of_depth_eq`,
