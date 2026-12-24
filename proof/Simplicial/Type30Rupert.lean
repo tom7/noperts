@@ -1,9 +1,8 @@
 module
 
-public import MinimalityExtra.Simplicial.Type30Hub
+public import Simplicial.LocalNopert
 public import MinimalityExtra.SymmetricTricapped
 public import MainTheorem
-public import Rupert.Local
 
 @[expose] public section
 
@@ -12,47 +11,29 @@ public import Rupert.Local
 
 The solids of type 30 are combinatorially a tetrahedron `0123` with caps on three of its faces.
 `isRupert_type30` is proved from `isRupert_type30_open`, which is stated here and not proved. It is
-the case where the three dihedral angles at the edges `01`, `02`, `03` are larger than 90 degrees
-and there is no symmetry.
+the case of a solid that is not locally Rupert, with what is known about such solids.
 -/
 
-open scoped RealInnerProductSpace
 open Finset MinimalityExtra
 
 namespace Simplicial
 
-/-- A solid of type 30 is a tetrahedron with three capped faces. -/
-theorem OrientedFaces.isTricappedTetrahedron {x : Fin 7 → ℝ³} (h : OrientedFaces 0 x) :
-    IsTricappedTetrahedron (univ.image x) := by
-  refine ⟨x, fun i j hij => ?_, rfl, fun f hf => ?_⟩
-  · by_contra hne
-    obtain ⟨g, hg, hi, hj⟩ := (by decide +kernel : ∀ i j : Fin 7, i ≠ j → ∃ g ∈ faces 0,
-      (i = g.1 ∨ i = g.2.1 ∨ i = g.2.2) ∧ ¬ (j = g.1 ∨ j = g.2.1 ∨ j = g.2.2)) i j hne
-    obtain ⟨φ, hφ⟩ := h.exists_affine hg
-    have h1 := (hφ i).1 hi
-    have h2 := (hφ j).2 hj
-    rw [← hij, h1] at h2
-    exact lt_irrefl _ h2
-  · obtain ⟨g, hg, hfg⟩ := (by decide +kernel : ∀ f ∈ ([{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5},
-      {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}] : List (Finset (Fin 7))),
-      ∃ g ∈ faces 0, ∀ i, i ∈ f ↔ i = g.1 ∨ i = g.2.1 ∨ i = g.2.2) f hf
-    obtain ⟨φ, hφ⟩ := h.exists_affine hg
-    exact ⟨φ, fun i => ⟨fun hi => (hφ i).1 ((hfg i).1 hi), fun hi => (hφ i).2 (mt (hfg i).2 hi)⟩⟩
+/-- **Open**: a solid of type 30 is Rupert, even if it is not locally Rupert.
 
-/-- **Open**: a solid of type 30 is Rupert if the dihedral angles at the edges `01`, `02`, `03` are
-larger than 90 degrees (the outer normals `m`, `m'` of the two faces at the edge have positive
-inner product) and every isometry that preserves the vertices fixes them all.
+The hypotheses after `h` follow from `¬ IsLocallyRupert` (see `isRupert_type30`). They say that no view has a level
+line, that the depths alternate in quadrilateral shadows, that there is no symmetry, and that the faces around each
+cap open towards the solid. One more consequence is that the dihedral angles at the edges `01`, `02`, `03` are larger
+than 90 degrees (`isLocallyRupert_type30`).
 
-The hypotheses can be satisfied together. For the points
-`(0,2,31), (62,-1,-2), (-32,-52,-1), (-31,49,2), (10,-19,11), (-22,0,12), (11,18,12)`
-the normal form holds, the three inner products of the cross-product normals are
-932455, 1061952 and 746761, and the 21 distances are pairwise different, so there is no symmetry
-(checked in integer arithmetic, not in Lean). -/
+No solid is known that satisfies all hypotheses, and no contradiction between them is known. If they contradict
+each other, then every solid of type 30 is locally Rupert, and this is what we expect.
+
+The last two hypotheses and the condition on the angles hold together for the points
+`(-2,7,23), (70,-2,4), (-25,-53,2), (-32,48,8), (11,-27,16), (-27,-3,13), (6,20,20)`: The normal form holds, and the 21
+distances are pairwise different (checked in integer arithmetic, not in Lean). This is not a candidate for a nopert. -/
 theorem isRupert_type30_open {x : Fin 7 → ℝ³} (h : OrientedFaces 0 x)
-    (hang : ∀ e a b : Fin 7, (e, a, b) ∈ ({(1, 4, 6), (2, 5, 4), (3, 6, 5)} : Finset (Fin 7 × Fin 7 × Fin 7)) →
-      ∀ m m' : ℝ³, IsOuterNormal x {0, e, a} m → IsOuterNormal x {0, e, b} m' → 0 < ⟪m, m'⟫)
-    (hsym : ∀ g : ℝ³ →ᵃⁱ[ℝ] ℝ³, (∀ v ∈ univ.image x, g v ∈ univ.image x) →
-      ∀ v ∈ univ.image x, g v = v) :
+    (hN : IsLocalNopert (univ.image x)) (hsym : HasNoSymmetry (univ.image x))
+    (hcaps : CapOpensInward x 4 0 1 2 3 5 6 ∧ CapOpensInward x 5 0 2 3 1 6 4 ∧ CapOpensInward x 6 0 1 3 2 5 4) :
     IsRupert (univ.image x) := by
   /- OPEN.
   Also known: A SAT search over sign patterns, with the menu of views that settles most non-simplicial types,
@@ -65,21 +46,16 @@ theorem isRupert_type30_open {x : Fin 7 → ℝ³} (h : OrientedFaces 0 x)
 
 /-- Every solid of type 30 is Rupert (from the open case `isRupert_type30_open`). -/
 theorem isRupert_type30 {x : Fin 7 → ℝ³} (h : OrientedFaces 0 x) :
-    IsRupert (Finset.univ.image x) := by
-  classical
-  -- an angle of at most 90 degrees at the hub
-  by_cases ha : ∃ e a b : Fin 7, (e, a, b) ∈ ({(1, 4, 6), (2, 5, 4), (3, 6, 5)} : Finset (Fin 7 × Fin 7 × Fin 7)) ∧
-      ∃ m m' : ℝ³, IsOuterNormal x {0, e, a} m ∧ IsOuterNormal x {0, e, b} m' ∧ ⟪m, m'⟫ ≤ 0
-  · obtain ⟨e, a, b, he, m, m', hm, hm', hang⟩ := ha
-    exact (isLocallyRupert_type30 (Or.inl h) he hm hm' hang).isRupert
-  -- a symmetry that moves a vertex
-  by_cases hs : ∃ g : ℝ³ →ᵃⁱ[ℝ] ℝ³, (∀ v ∈ univ.image x, g v ∈ univ.image x) ∧ ∃ v ∈ univ.image x, g v ≠ v
-  · obtain ⟨g, hg, hne⟩ := hs
-    exact (symmetricTricappedTetrahedronIsLocallyRupert _ g h.isTricappedTetrahedron hg hne).isRupert
-  refine isRupert_type30_open h (fun e a b he m m' hm hm' => ?_) (fun g hg v hv => ?_)
-  · exact lt_of_not_ge fun hle => ha ⟨e, a, b, he, m, m', hm, hm', hle⟩
-  · by_contra hne
-    exact hs ⟨g, hg, v, hv, hne⟩
+    IsRupert (univ.image x) := by
+  by_cases hN : IsLocallyRupert (univ.image x)
+  · exact hN.isRupert
+  have hT : IsTricappedTetrahedron (univ.image x) := h.hasFaces (by decide +kernel)
+  refine isRupert_type30_open h (isLocalNopert_iff.2 hN) (fun g hg v hv => ?_)
+    ⟨h.capOpensInward hN _ _ _ _ _ _ _ (by decide) (by decide +kernel),
+      h.capOpensInward hN _ _ _ _ _ _ _ (by decide) (by decide +kernel),
+      h.capOpensInward hN _ _ _ _ _ _ _ (by decide) (by decide +kernel)⟩
+  by_contra hne
+  exact hN (symmetricTricappedTetrahedronIsLocallyRupert _ g hT hg ⟨v, hv, hne⟩)
 
 end Simplicial
 
