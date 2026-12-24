@@ -3124,6 +3124,73 @@ def QuadrilateralEdgeShadowIsLocallyRupert : Prop :=
 
 end Hinge
 
+section LevelLine
+
+/-- **A level line from a vertex to the opposite edge.** Look at a solid along `u`. A corner `T` of the
+outline is opposite to an edge `rs` of the outline: No vertex is farther from the line `rs` on the screen.
+Suppose that the points of the outline on one side, between `T` and `r`, are all deeper than `T`, and those on
+the other side, between `T` and `s`, are all less deep (or the other way around; this is the sign of `σ`). In
+other words, the plane parallel to the screen through `T` meets the outline only in `T` and in one inner point
+of `rs`. Then the solid is locally Rupert.
+
+Why: Turn the solid a little about the axis through `T` that is parallel to the screen and perpendicular to
+`rs`. On the screen, each point moves parallel to `rs`, and the speed is its depth relative to `T`. So the two
+sides of the outline move in opposite directions. With the right sense of the turn, both move towards the
+axis, that is, into the shadow. Only `T`, which stays, and the edge `rs`, which slides along itself, are not
+strictly inside. A second, much smaller motion moves both of them into the shadow. It exists unless the axis
+meets the edge `rs`, and then the axis misses the edge after a small change of `u`.
+
+The hypotheses are signs of determinants, one vertex at a time:
+
+- `s`, `r`, `T` turn counterclockwise on the screen.
+- No vertex is beyond the line `rs`. If another vertex is over this line, then the line is in front of it
+  (seen from the side of `u`).
+- No vertex is farther from the line `rs` than `T`. If another one is equally far, then the line through `T`
+  parallel to `rs` is behind it or contains it.
+- Each vertex except `T` is of one of three kinds. It is strictly inside the shadow (not extreme in any
+  direction of the screen); or it is strictly on the right of the line `sT`, and on the first side of the
+  level of `T`; or it is strictly on the left of the line `rT`, and on the second side of this level.
+
+The conditions about ties hide the other vertices after a small tilt of the view. If they hold with front and
+back exchanged, use `-u`, and exchange `r` and `s`. Several vertices may have the same shadow, if they are not
+over `T`. `LevelLineOfRimIsLocallyRupert` is the version for a list of the corners of the outline.
+
+This contains the case of `FaceAxisIsLocallyRupert` where an edge `rs` of the face is in front of the other
+vertices of the face, and where the depth of `T` is strictly between those of `r` and `s`. The exception there
+is not needed here. -/
+def LevelLineIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (u r s T : ℝ³) (σ : ℝ), r ∈ V → s ∈ V → T ∈ V → 0 < det3 (r - s) (T - s) u →
+    (∀ v ∈ V, 0 ≤ det3 (r - s) (v - s) u ∧
+      (det3 (r - s) (v - s) u = 0 → ∃ t c : ℝ, 0 ≤ t ∧ v + t • u = s + c • (r - s))) →
+    (∀ v ∈ V, det3 (r - s) (v - T) u ≤ 0 ∧
+      (det3 (r - s) (v - T) u = 0 → ∃ t c : ℝ, 0 ≤ t ∧ v - t • u = T + c • (r - s))) →
+    (∀ v ∈ V, v = T ∨ (∀ m : ℝ³, m ≠ 0 → ⟪m, u⟫ = 0 → ∃ w ∈ V, ⟪m, v⟫ < ⟪m, w⟫) ∨
+      (0 < det3 (v - s) (T - s) u ∧ 0 < σ * ⟪u, v - T⟫) ∨
+      (0 < det3 (T - r) (v - r) u ∧ σ * ⟪u, v - T⟫ < 0)) →
+    IsLocallyRupert V
+
+/-- **A level line, read off the outline.** Let `y 0, …, y (k - 1)` be the corners of the shadow along `u`,
+counterclockwise, with all other vertices strictly inside. Suppose that the corners `y 1, …, y a` are on one
+side of the level of `y 0` (less deep or deeper), and `y (a + 1), …, y (k - 1)` are on the other side, with at
+least one corner on each side. Suppose also that neither of the two neighbors of `y 0` is farther than `y 0`
+from the line through `y a` and `y (a + 1)`. Then the solid is locally Rupert.
+
+There is no exception: The neighbors may be equally far, and the axis of the turn may meet the edge.
+
+Why: This is `LevelLineIsLocallyRupert` with `T = y 0`, `s = y a` and `r = y (a + 1)`. Since the outline is
+convex, a corner next to which nothing is farther from the line is a farthest corner. -/
+def LevelLineOfRimIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (u : ℝ³) (σ : ℝ) (k a : ℕ) (y : ℕ → ℝ³), 1 ≤ a → a + 1 < k → y k = y 0 →
+    (∀ i < k, y i ∈ V) → (∀ i < k, ∀ j < k, y i = y j → i = j) →
+    (∀ i < k, ∀ v ∈ V, v ≠ y i → v ≠ y (i + 1) → 0 < det3 (y (i + 1) - y i) (v - y i) u) →
+    (∀ i, 1 ≤ i → i ≤ a → σ * ⟪u, y i - y 0⟫ < 0) →
+    (∀ i, a < i → i < k → 0 < σ * ⟪u, y i - y 0⟫) →
+    det3 (y (a + 1) - y a) (y 1 - y 0) u ≤ 0 →
+    det3 (y (a + 1) - y a) (y (k - 1) - y 0) u ≤ 0 →
+    IsLocallyRupert V
+
+end LevelLine
+
 section SevenVertexTypes
 
 /-! There are five types of solids with seven vertices and only triangular faces. Two of them are

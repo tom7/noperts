@@ -66,6 +66,7 @@ public import MinimalityExtra.PlaneView
 public import MinimalityExtra.EdgeQuadShadow
 public import MinimalityExtra.Hinge
 public import MinimalityExtra.ScreenAxis
+public import MinimalityExtra.LevelLine
 public import MinimalityExtra.QuadrilateralShadow
 public import MinimalityExtra.OnlyGlobal
 public import MinimalityExtra.OnlyLocal
@@ -436,6 +437,16 @@ info: 'MinimalityExtra.faceAxisIsLocallyRupert' depends on axioms: [propext, Cla
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.faceAxisIsLocallyRupert
+/--
+info: 'MinimalityExtra.levelLineIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.levelLineIsLocallyRupert
+/--
+info: 'MinimalityExtra.levelLineOfRimIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.levelLineOfRimIsLocallyRupert
 
 /--
 info: 'MinimalityExtra.quadrilateralEdgeShadowIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
