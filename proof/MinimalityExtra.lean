@@ -2306,6 +2306,21 @@ def AcuteSolidsNearSeptopertM18AreLocallyRupert : Prop :=
     (∃ g : ℝ³ ≃ᵃⁱ[ℝ] ℝ³, ∀ (π : Equiv.Perm (Fin 3)) (i : Fin 7), ∃ j, ∀ k, g (w i) (π k) = g (w j) k) →
     ∠ (w 0) (w 6) (w 1) < Real.pi / 2 → IsLocallyRupert (Finset.univ.image w)
 
+open scoped EuclideanGeometry in
+/-- **Near the Septopert, the symmetry and right angles at the apex are not enough.** Arbitrarily close to the Septopert there
+are locally Rupert solids `w` that still have the symmetry of a triangular pyramid and three right angles at the apex. This is
+different from the SeptopertM18, near which all such solids are Noperts. The reason is the shadow along the axis: That of
+the Septopert is a triangle with three other vertices at the midpoints of its sides. When these three move inward by any
+amount, only the corners of the triangle remain on the outline, and `TriangularShadowIsLocallyRupert` applies. -/
+def SymmetricLocallyRupertSolidsNearSeptopert : Prop :=
+  ∀ ε : ℝ, 0 < ε → ∃ w : Fin 7 → ℝ³,
+    (∀ i, ‖w i - (![!₂[-7, 7, 7], !₂[7, -7, 7],
+      !₂[7, 7, -7], !₂[3, -4, -4], !₂[-4, 3, -4],
+      !₂[-4, -4, 3], !₂[7, 7, 7]] : Fin 7 → ℝ³) i‖ < ε) ∧
+    (∀ (π : Equiv.Perm (Fin 3)) (i : Fin 7), ∃ j, ∀ k, w i (π k) = w j k) ∧
+    ∠ (w 0) (w 6) (w 1) = Real.pi / 2 ∧ ∠ (w 1) (w 6) (w 2) = Real.pi / 2 ∧
+    ∠ (w 2) (w 6) (w 0) = Real.pi / 2 ∧ IsLocallyRupert (Finset.univ.image w)
+
 /-- **Near the SeptopertM12, only solids with its symmetry can be Noperts.** Move the seven vertices of the
 SeptopertM12, all at once and in any directions, by less than some `ε > 0`. Then the new solid is Rupert, or it
 still has the symmetry of a triangular pyramid, in the sense of `SeptopertIsLocallyUnique`. No value of `ε` is
