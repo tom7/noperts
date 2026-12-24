@@ -79,18 +79,13 @@ theorem extreme_of_row {n₁ n₂ c P q : V3} {u : ℝ × ℝ × ℝ} (h₁ : do
 
 variable {n : ℕ} {v : Fin n → ℝ³}
 
-/-- A fit, written in the frame of the outer copy: `u` is the view and `T` the shift. -/
+/-- A fit, written in the frame of the outer copy: the third row of `Ro` is the view, and `T` is the shift. -/
 theorem frame_of_shadowFits {Ro R : Matrix (Fin 3) (Fin 3) ℝ} {o : EuclideanSpace ℝ (Fin 2)}
     (hRo : Ro ∈ specialOrthogonalGroup (Fin 3) ℝ) (h : ShadowFits v (Ro * R) o Ro) :
-    ∃ u T : Fin 3 → ℝ, u ≠ 0 ∧ ∀ m : Fin 3 → ℝ, m ⬝ᵥ u = 0 → ∀ i : Fin n, ∀ b : ℝ, (∀ j, m ⬝ᵥ (v j).ofLp ≤ b) →
+    ∃ T : Fin 3 → ℝ, ∀ m : Fin 3 → ℝ, m ⬝ᵥ Ro 2 = 0 → ∀ i : Fin n, ∀ b : ℝ, (∀ j, m ⬝ᵥ (v j).ofLp ≤ b) →
       m ⬝ᵥ (R *ᵥ (v i).ofLp + T) ≤ b := by
   have hO : Roᵀ * Ro = 1 := (mem_orthogonalGroup_iff' (Fin 3) ℝ).mp hRo.1
-  have hO' : Ro * Roᵀ = 1 := (mem_orthogonalGroup_iff (Fin 3) ℝ).mp hRo.1
-  refine ⟨Ro 2, fun j => Ro 0 j * o 0 + Ro 1 j * o 1, ?_, ?_⟩
-  · intro h0
-    have := congrFun (congrFun hO' 2) 2
-    rw [Matrix.mul_apply] at this
-    simp [h0] at this
+  refine ⟨fun j => Ro 0 j * o 0 + Ro 1 j * o 1, ?_⟩
   intro m hm i b hb
   -- the screen direction that belongs to `m`
   have key : ∀ y : Fin 3 → ℝ, (Ro *ᵥ m) 0 * (Ro *ᵥ y) 0 + (Ro *ᵥ m) 1 * (Ro *ᵥ y) 1 = m ⬝ᵥ y := by
@@ -125,27 +120,22 @@ theorem cayley_mulVec (x y z : ℝ) (p : Fin 3 → ℝ) : (1 + x ^ 2 + y ^ 2 + z
   ext i
   fin_cases i <;> simp [cayleyMatrix, cayleyDenom, dotProduct, Fin.sum_univ_three] <;> field_simp <;> ring
 
-/-- **No fit near the trivial poses**, given the test for the views `u` with `u₃ ≥ 0`. -/
-theorem cayley_eq_zero_of_shadowFits {D : Dat} {L : ℕ} {vs : List V3} (hv : Scaled v L vs) (hrows : rowsOk D.tab vs = true)
-    (hg : Good D [(0, 0, 1)]) {Ro : Matrix (Fin 3) (Fin 3) ℝ} (hRo : Ro ∈ specialOrthogonalGroup (Fin 3) ℝ) {x y z : ℝ}
-    (hx : (D.R : ℝ) ^ 2 * (x ^ 2 + y ^ 2 + z ^ 2) ≤ 1) {o : EuclideanSpace ℝ (Fin 2)}
+/-- **No fit near the trivial poses, for one view.** `w` is the view, that is, the third row of `Ro`, or its opposite. -/
+theorem cayley_eq_zero_of_noFit {D : Dat} {L : ℕ} {vs : List V3} (hv : Scaled v L vs) (hrows : rowsOk D.tab vs = true)
+    {Ro : Matrix (Fin 3) (Fin 3) ℝ} (hRo : Ro ∈ specialOrthogonalGroup (Fin 3) ℝ) {w : Fin 3 → ℝ} (hw : w = Ro 2 ∨ w = -Ro 2)
+    (hg : NoFit D (w 0, w 1, w 2)) {x y z : ℝ} (hx : (D.R : ℝ) ^ 2 * (x ^ 2 + y ^ 2 + z ^ 2) ≤ 1) {o : EuclideanSpace ℝ (Fin 2)}
     (h : ShadowFits v (Ro * cayleyMatrix x y z) o Ro) : x = 0 ∧ y = 0 ∧ z = 0 := by
   by_contra hne
   obtain ⟨hL, hlen, hv⟩ := hv
   have hL' : (0 : ℝ) < L := by exact_mod_cast hL
-  obtain ⟨u, T, hu, hfit⟩ := frame_of_shadowFits hRo h
-  -- the same for the opposite view
-  obtain ⟨w, hw, hw3, hfit⟩ : ∃ w : Fin 3 → ℝ, w ≠ 0 ∧ 0 ≤ w 2 ∧ ∀ m : Fin 3 → ℝ, m ⬝ᵥ w = 0 → ∀ i : Fin n, ∀ b : ℝ,
+  obtain ⟨T, hfit⟩ := frame_of_shadowFits hRo h
+  replace hfit : ∀ m : Fin 3 → ℝ, m ⬝ᵥ w = 0 → ∀ i : Fin n, ∀ b : ℝ,
       (∀ j, m ⬝ᵥ (v j).ofLp ≤ b) → m ⬝ᵥ (cayleyMatrix x y z *ᵥ (v i).ofLp + T) ≤ b := by
-    rcases le_total 0 (u 2) with h2 | h2
-    · exact ⟨u, hu, h2, hfit⟩
-    · exact ⟨-u, neg_ne_zero.mpr hu, by simpa using h2, fun m hm => hfit m (by simpa using hm)⟩
-  have hw' : (w 0, w 1, w 2) ≠ 0 := by
-    intro h0
-    simp only [Prod.mk_eq_zero] at h0
-    exact hw (by ext i; fin_cases i; exacts [h0.1, h0.2.1, h0.2.2])
+    rcases hw with rfl | rfl
+    · exact hfit
+    · exact fun m hm => hfit m (by simpa using hm)
   have hd : 0 < 1 + x ^ 2 + y ^ 2 + z ^ 2 := by positivity
-  refine hg (w 0, w 1, w 2) hw' (by simpa [rdot] using hw3) (x, y, z)
+  refine hg (x, y, z)
     (L * (1 + x ^ 2 + y ^ 2 + z ^ 2) / 2 * T 0, L * (1 + x ^ 2 + y ^ 2 + z ^ 2) / 2 * T 1, L * (1 + x ^ 2 + y ^ 2 + z ^ 2) / 2 * T 2)
     (by simpa using hne) hx ?_
   intro r hr h₁ h₂
@@ -185,6 +175,27 @@ theorem cayley_eq_zero_of_shadowFits {D : Dat} {L : ℕ} {vs : List V3} (hv : Sc
   refine le_of_eq_of_le ?_ hf'
   linear_combination (-(L : ℝ) * (r.c.2.1 * w 2 - r.c.2.2 * w 1)) * c0 - (L * (r.c.2.2 * w 0 - r.c.1 * w 2)) * c1 -
     (L * (r.c.1 * w 1 - r.c.2.1 * w 0)) * c2
+
+/-- **No fit near the trivial poses**, given the test for the views `u` with `u₃ ≥ 0`. -/
+theorem cayley_eq_zero_of_shadowFits {D : Dat} {L : ℕ} {vs : List V3} (hv : Scaled v L vs) (hrows : rowsOk D.tab vs = true)
+    (hg : Good D [(0, 0, 1)]) {Ro : Matrix (Fin 3) (Fin 3) ℝ} (hRo : Ro ∈ specialOrthogonalGroup (Fin 3) ℝ) {x y z : ℝ}
+    (hx : (D.R : ℝ) ^ 2 * (x ^ 2 + y ^ 2 + z ^ 2) ≤ 1) {o : EuclideanSpace ℝ (Fin 2)}
+    (h : ShadowFits v (Ro * cayleyMatrix x y z) o Ro) : x = 0 ∧ y = 0 ∧ z = 0 := by
+  obtain ⟨w, hw, h2⟩ : ∃ w : Fin 3 → ℝ, (w = Ro 2 ∨ w = -Ro 2) ∧ 0 ≤ w 2 := by
+    rcases le_total 0 (Ro 2 2) with h2 | h2
+    · exact ⟨_, .inl rfl, h2⟩
+    · exact ⟨_, .inr rfl, by simpa using h2⟩
+  refine cayley_eq_zero_of_noFit hv hrows hRo hw (hg _ ?_ (by simpa [rdot] using h2)) hx h
+  intro h0
+  simp only [Prod.mk_eq_zero] at h0
+  have h1 : Ro 2 = 0 := by
+    have : w = 0 := by ext i; fin_cases i; exacts [h0.1, h0.2.1, h0.2.2]
+    rcases hw with rfl | rfl
+    · exact this
+    · exact neg_eq_zero.mp this
+  have := congrFun (congrFun ((mem_orthogonalGroup_iff (Fin 3) ℝ).mp hRo.1) 2) 2
+  rw [Matrix.mul_apply] at this
+  simp [h1] at this
 
 /-- The same for two rotations. The trace of a rotation by the angle `θ` is `1 + 2 cos θ`, so the hypothesis says `tan (θ / 2) ≤ 1 / D.R`
 for the angle `θ` of the relative rotation. -/

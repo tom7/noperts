@@ -49,6 +49,7 @@ public import MinimalityExtra.ThreefoldShape
 public import MinimalityExtra.ThreefoldAcute
 public import MinimalityExtra.NearSeptopertM18Statements
 public import MinimalityExtra.NearSeptopertM18
+public import MinimalityExtra.NearSeptopertM18OfTables
 public import MinimalityExtra.SeptopertM18Rigid
 public import MinimalityExtra.SmallNoperts
 public import MinimalityExtra.FreeCorners
@@ -1095,3 +1096,12 @@ info: 'MinimalityExtra.sevenVertexNopertFacesStayApart' depends on axioms: [prop
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.sevenVertexNopertFacesStayApart
+
+-- The Noperts near the SeptopertM18. The hypotheses are tables that compiled programs check
+-- (`checkSeptopertM18Far`, `checkSeptopertM18ArcFit`, `checkSeptopertM18CapFit`).
+/-- info: 'MinimalityExtra.nopertsNearSeptopertM18_of_tables' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.nopertsNearSeptopertM18_of_tables
+/-- info: 'MinimalityExtra.septopertM18FamilyOfNoperts_of_tables' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.septopertM18FamilyOfNoperts_of_tables
+/-- info: 'MinimalityExtra.passagesOfPulledSeptopertM18Shrink_of_tables' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.passagesOfPulledSeptopertM18Shrink_of_tables

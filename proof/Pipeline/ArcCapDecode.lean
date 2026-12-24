@@ -37,14 +37,14 @@ def items (req : List ChartId) (V : Array (KCap.KVec K)) (fr : Frame K) (pr : Pa
       (t.frontier 20 (rootBox pr id)).map fun e => (id, cd, e.1, e.2)
     | none => []).toArray
 
-def itemOk (V : Array (KCap.KVec K)) (pr : Params) (it : ChartId × ChartData K × KTree × Box) : Bool :=
-  it.2.2.1.check (fun l b => l.checkBy V (red it.1) it.2.1 b) (coneOk pr it.1) it.2.2.2
+def itemOk (V : Array (KCap.KVec K)) (fr : Frame K) (pr : Params) (it : ChartId × ChartData K × KTree × Box) : Bool :=
+  it.2.2.1.check (leafOk V fr it.1 it.2.1) (coneOk pr it.1) it.2.2.2
 
 def certCheckParOn (req : List ChartId) (V : Array (KCap.KVec K)) (fr : Frame K) (pr : Params) (c : Cert) : Bool :=
   let its := items req V fr pr c
   req.all (fun id => (entry c id).isSome) &&
     ParallelBool.allParB (fun i => match its[i]? with
-      | some it => itemOk V pr it
+      | some it => itemOk V fr pr it
       | none => true) its.size 512
 
 def certCheckPar (V : Array (KCap.KVec K)) (fr : Frame K) (pr : Params) (c : Cert) : Bool :=

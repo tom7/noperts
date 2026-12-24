@@ -208,7 +208,7 @@ theorem square_not_rupert {pr : Params} {c : Cert} {n1 n2 nx r : ℝ} (hp : pr.O
       rw [abs_div, abs_neg, abs_mul, abs_of_pos hf.px, abs_of_pos (mul_pos hf.p2 hx0), div_le_iff₀ (mul_pos hf.p2 hx0)]
       linarith)
     (rb _ _ hf.p1 hf.e1 hr1) (rb _ _ hf.p2 hf.e2 hr2) rbz
-  refine hG p (xx / nx) ?_ ?_
+  refine (hG p (xx / nx) ?_ ?_).1
   · conv_lhs => rw [dec p.view]
     funext i
     simp only [uR, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
