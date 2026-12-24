@@ -7,7 +7,7 @@ public import Minimality.Type24CollarA2S
 @[expose] public section
 
 /-!
-# OffBandT2Signs (s631): identities I1-I7, J1-J4 of w626 / w629 and the sign lemmas built on them (T2, off band)
+# OffBandT2Signs: identities I1-I7, J1-J4 and the sign lemmas built on them (T2, off band)
 -/
 
 set_option autoImplicit false
@@ -308,6 +308,5 @@ theorem pa_le_of_notQ45hyp {s t : ℝ} (F : S0xFac 9 s0x_S24 x) (hE : (frameE x 
 
 end X
 
-/-! ## Non-vacuity of the Facts-level hypotheses: see report -/
 
 end Minimality.OffBandT2Signs

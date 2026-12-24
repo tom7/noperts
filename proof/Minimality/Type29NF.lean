@@ -8,14 +8,14 @@ public import Minimality.Type16NF
 /-!
 # Type 29: normal coordinates
 
-Lemma 21.1: an affine map fixing the plane `H = aff(1, 4, 5)` puts `1 = (0, 0, 0)`,
+An affine map fixing the plane `H = aff(1, 4, 5)` puts `1 = (0, 0, 0)`,
 `4 = (1, 0, 0)`, `5 = (0, 1, 0)`, `3 = (0, 0, −1)`, `0 = (a0, b0, −h0)`, `2 = (a2, b2, −h2)` and
 the cap `6 = (s, t, 0)`.  Rupertness is not affine-invariant, so the frame is kept, as for
 type 16 (`Type16NF.lean`): `x i = nfP o E₁ E₂ E₃ α β γ` with `o = x 1`, `E₁ = x 4 − x 1`,
 `E₂ = x 5 − x 1`, `E₃ = x 1 − x 3`; every orientation test is a polynomial in the eight
 coordinates times `det3 E₁ E₂ E₃` (`det3_nfV`), and depths are inner products (every metric).
 
-* `NF29`: the normal form with the inequalities of Lemma 21.1 (`O = K − 6` an octahedron with
+* `NF29`: the normal form with its inequalities (`O = K − 6` an octahedron with
   the faces `012, 015, 023, 035, 124, 145, 234, 345`) and of the region `Π` (`K` of type 29).
 * `NF29.sigma`: the normal form of `x ∘ σ`, `σ = (0 2)(4 5)`:
   `(a0, b0, h0, a2, b2, h2, s, t) ↦ (b2, a2, h2, b0, a0, h0, t, s)`.
@@ -28,7 +28,7 @@ namespace Minimality
 open scoped RealInnerProductSpace
 open Finset
 
-/-- **The normal form of type 29** (§21.0, Lemma 21.1) in the frame `o; E₁, E₂, E₃`:
+/-- **The normal form of type 29** in the frame `o; E₁, E₂, E₃`:
 `x 1 = o`, `x 4 = o + E₁`, `x 5 = o + E₂`, `x 3 = o − E₃`, `x 0 = (a0, b0, −h0)`,
 `x 2 = (a2, b2, −h2)`, `x 6 = (s, t, 0)`.  The octahedron inequalities (`O = K − 6` with the
 opposite pairs `(0, 4)`, `(1, 3)`, `(2, 5)`): `h0, h2 > 0`, `a0 < 0`, `b2 < 0`, `0` and `2`

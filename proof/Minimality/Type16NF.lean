@@ -9,20 +9,20 @@ public import Minimality.Type16
 /-!
 # Type 16: the normal form
 
-The affine normal form of §19.0: `3 = 0`, `0 = e₁`, `5 = e₂`, `6 = e₃`, `2 = (a, b, 0)`,
+The affine normal form: `3 = 0`, `0 = e₁`, `5 = e₂`, `6 = e₃`, `2 = (a, b, 0)`,
 `1 = (0, g, d)`, `4 = (p, q, r)`.  Rupertness is not affine-invariant, so the frame is kept:
 `nfP o E₁ E₂ E₃ α β γ = o + α E₁ + β E₂ + γ E₃` with `o = x 3`, `E₁ = x 0 − x 3`,
 `E₂ = x 5 − x 3`, `E₃ = x 6 − x 3`.  Every orientation test of the cover is a determinant of
 differences of such points, hence the determinant of the coefficients times
-`D = det3 E₁ E₂ E₃` (`det3_nfV`); depths are inner products, kept as they are (the paper's
-"every metric").
+`D = det3 E₁ E₂ E₃` (`det3_nfV`); depths are inner products, kept as they are (every
+metric).
 
-* `NF16`: the normal form with the type inequalities of the table of §19.0 (all strict).
+* `NF16`: the normal form with the type inequalities (all strict).
 * `Type16.toNF`: every type-16 point set (`Type16`) has a normal form; each inequality is the
   sign of one facet function at one vertex.
 * `NF16.sigma`: the normal form of `x ∘ σ`, `σ = (06)(12)` (`x ↔ z`,
   `(a, b, g, d, p, q, r) ↦ (d, g, b, a, r, q, p)`).
-* **R1 and R2** (`NF16.R1`, `NF16.R2`; §19.0): the two never hold together
+* **R1 and R2** (`NF16.R1`, `NF16.R2`): the two never hold together
   (`NF16.not_R1_R2`: `(p + r) [B125] + a r R1 + d p R2 = 0`).
 -/
 
@@ -74,10 +74,10 @@ theorem affine_nfP {f : ℝ³ → ℝ} {N : ℝ³} (hf : ∀ y z, f y - f z = �
 
 /-! ### The normal form -/
 
-/-- **The normal form of type 16** (§19.0) in the frame `o; E₁, E₂, E₃` (`D ≠ 0`):
+/-- **The normal form of type 16** in the frame `o; E₁, E₂, E₃` (`D ≠ 0`):
 `x 3 = o`, `x 0 = o + E₁`, `x 5 = o + E₂`, `x 6 = o + E₃`, `x 2 = (a, b, 0)`,
 `x 1 = (0, g, d)`, `x 4 = (p, q, r)`, with the type inequalities (each strict).  The names
-follow the table of §19.0: `t046_5` is "5 beneath 046", and so on. -/
+are of the form: `t046_5` is "5 beneath 046", and so on. -/
 structure NF16 (x : Fin 7 → ℝ³) where
   o : ℝ³
   E₁ : ℝ³
@@ -299,7 +299,7 @@ theorem Type16.det_ne {x : Fin 7 → ℝ³} (T : Type16 x) :
   simp only [sub_zero, mul_zero, sub_self, zero_mul, add_zero]
   exact this
 
-/-- **Every type-16 point set has a normal form** (§19.0).  The frame is `x 3; x 0 − x 3,
+/-- **Every type-16 point set has a normal form**.  The frame is `x 3; x 0 − x 3,
 x 5 − x 3, x 6 − x 3` (a basis, `Type16.det_ne`); the coordinates of `x 2`, `x 1`, `x 4` are
 Cramer ratios, `x 2`, `x 1` lie on the planes of `0235`, `1356`, and each type inequality is the
 sign of a facet function at a vertex (`Type16.nf_core`). -/
@@ -342,7 +342,7 @@ pairs) or at the view `−u` (single rims). -/
 
 /-! ### Tools for the certificates -/
 
-/-! ### Certificates (§18.2): named views and rim certificates -/
+/-! ### Certificates: named views and rim certificates -/
 
 /-! ### The certificates of the cover, by family -/
 

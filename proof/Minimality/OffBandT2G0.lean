@@ -6,7 +6,7 @@ public import Minimality.OffBandT2Cert
 @[expose] public section
 
 /-!
-# s609: the G0 linear basis cell of the off-band tie T2
+# The G0 linear basis cell of the off-band tie T2
 
 Rows `A 0, D1 1, D4 2, M4 3, L2 4, L5 5, L8 6, P4 7`; `G0 = {A, L2, Lab, P4}`, tight `(m00, m22, m12)`,
 sign `-1`; `Lab = L5` (`Γ46 ≤ 0`, columns `0 4 5 7`) or `L8` (`Γ46 > 0`, columns `0 4 6 7`).

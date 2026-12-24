@@ -8,45 +8,23 @@ public import Minimality.RobustCert
 @[expose] public section
 
 /-!
-# Lemma E with ties, and general position up to single ties
+# Lemma E with ties
 
-Lemma E (`edgePair_not_both`, `EdgePair.lean`) says that at an edge crossing along `v w` whose
-closings have the 4-corner rims `(v, a, c, b)`, `(w, a, c, b)`, with `[a b c v] [a b c w] ≤ 0`,
-the two rims are not both depth-separated, so with distinct depths one closing is unimodal.
-Here ties are allowed: unless the three far depths are equal, one rim has diagonals that are
-not even *weakly* separated (`edgePair_nws`), hence is robustly unimodal (§18.0), whatever its
-other ties (`edgePair_robust`; Lemma 18.4 for edge pairs, with a stronger conclusion).  The
-proof is the depth chain of Lemma E: over the crossing of the diagonals, `d_v ≤ e ≤ d_w` in
-depth, with `e` strictly inside `[a, b]` and `d_v`, `d_w` strictly inside `[v, c]`, `[w, c]`
-(the diagonals of a strictly convex quadrilateral cross at interior points, `segMeet_strict`).
-So `(v, a, c, b)` can fail only with `{a, b}` weakly above `{v, c}`, `(w, a, c, b)` only with
-`{w, c}` weakly above `{a, b}`, and both give `a = c = b` (`edgePair_nws_core`).
+At an edge crossing along `v w` whose closings have the 4-corner rims `(v, a, c, b)`,
+`(w, a, c, b)`, with `[a b c v] [a b c w] ≤ 0`, ties are allowed: unless the three far depths are
+equal, one rim has diagonals that are not even *weakly* separated (`edgePair_nws`), hence is
+robustly unimodal, whatever its other ties.  The proof is the depth chain of Lemma E: over the
+crossing of the diagonals, `d_v ≤ e ≤ d_w` in depth, with `e` strictly inside `[a, b]` and `d_v`,
+`d_w` strictly inside `[v, c]`, `[w, c]` (the diagonals of a strictly convex quadrilateral cross at
+interior points, `segMeet_strict`).  So `(v, a, c, b)` can fail only with `{a, b}` weakly above
+`{v, c}`, `(w, a, c, b)` only with `{w, c}` weakly above `{a, b}`, and both give `a = c = b`
+(`edgePair_nws_core`).
 
 * `NWS4.isRobustUnimodal`: a 4-cycle whose diagonals are not weakly separated is robustly
   unimodal, whatever its ties.
-* **Lemma E with ties**: `edgePair_nws_core`, `edgePair_nws`, `edgePair_robust`; the Rupert forms
-  `isRupert_quad_rim_int_robust`, `isRupert_edgePair_closing_nws`, **`isRupert_edgePair_robust`**
-  (Corollary 14.1: only `¬ (z_a = z_c = z_b)`), `isRupert_edgeTri_robust` (a triangle closing:
-  only `¬ (z_v = z_a = z_b)`), `isRupert_quad_uniform_nws`, `isRupert_edgePair_uniform_robust`
-  (with the uniform tilt of Lemma 16.27).
-* **The octahedral quads of tiers Q and H with ties** (Lemma 9.3 / Lemma 2 of §12):
-  `nws4_closing_x_tie`, `isRupert_quad_edge_lift_core_tie`, `isRupert_quad_edge_lift_tie`: the
-  closing of Lemma 9.3 is `NWS4`, so the only depth condition left is that the far ends are not
-  both at the depth of `y'` (two ties).
-* `nws4_of_planar_quad_tie`: a planar 4-corner rim is `NWS4` unless three corners are at one
-  depth.
-* **General position up to single ties**: `OneTieAt V u` (at most one tied pair at the view
-  `u`), `GenPosTie V` (no two segments parallel, and `OneTieAt` at the view along each segment;
-  both failures have codimension 2), `GenPos.genPosTie`, `GenPosTie.ne_smul`,
-  `GenPosTie.noTriple`, `GenPosTie.touch_oct`, `OneTieAt.rim`.
-* **Robust unimodality by perturbation** (Lemma 18.4 (α) for an explicit family):
-  `isRobustUnimodal_of_perturb`: a rim with at most one tied pair is robustly unimodal if it is
-  unimodal with distinct depths and, along some direction separating the tied pair, every small
-  perturbation with distinct depths is unimodal (used for the five-corner rim of type 21's
-  `Y`, `type21_Y_robust`); `isRobustUnimodal_of_nhds`: the same from an open criterion (a
-  condition holding near the sequence that makes every distinct sequence unimodal; the
-  pentagons of type 16's `Ω`); `IsRobustUnimodal.neg`, `eventually_lt_near`,
-  `eventually_entry_lt`, `OneTieAt.rim5`.
+* **Lemma E with ties**: `edgePair_nws_core`, `edgePair_nws`; the Rupert forms
+  `isRupert_edgePair_closing_nws` (one closing) and **`isRupert_edgePair_robust`**
+  (only `¬ (z_a = z_c = z_b)`).
 -/
 
 namespace Minimality
@@ -159,7 +137,7 @@ private theorem between_of_param {x y t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) :
   · right; right; constructor <;> ring
   · right; left; constructor <;> nlinarith
 
-/-- **Lemma E with ties** (§14 with §18.4).  An edge crossing along `v w` (view `u = w − v`)
+/-- **Lemma E with ties**.  An edge crossing along `v w` (view `u = w − v`)
 whose shadow is the strictly convex counterclockwise quadrilateral `(q, P a, P c, P b)`
 (`q₁`–`q₄`), with `v`, `w` weakly on opposite sides of the plane `abc` (Lemma E (iii), or a
 planar closing).  Unless the three far depths are equal, one of the rims `(v, a, c, b)`,
@@ -203,10 +181,9 @@ theorem edgePair_nws {v w a b c : ℝ³}
   · nlinarith [mul_nonneg hμ0 huu.le]
   · rw [hw]; nlinarith [mul_nonneg (show 0 ≤ 1 - s - μ by linarith) huu.le]
 
-/-! ### Corollary 14.1 with ties -/
+/-! ### The Rupert form with ties -/
 
-/-- **A 4-corner edge-view rim with ties** (`isRupert_quad_rim_int` with Theorem 18.3): as
-there, with robustly unimodal depths in place of distinct depths and `NWS4`. -/
+/-- **A 4-corner edge-view rim with ties** with robustly unimodal depths. -/
 private theorem isRupert_quad_rim_int_robust (V M : Finset ℝ³) (u : ℝ³) (hu : u ≠ 0) {w y y' A B : ℝ³}
     (h : ℝ) (hh : h ≠ 0) (hw : w = y - h • u) (hwV : w ∈ V) (hyV : y ∈ V) (hy'V : y' ∈ V)
     (hAV : A ∈ V) (hBV : B ∈ V) (hyM : y ∉ M) (hAM : A ∉ M) (hy'M : y' ∉ M) (hBM : B ∉ M)
@@ -240,8 +217,8 @@ private theorem isRupert_quad_rim_int_robust (V M : Finset ℝ³) (u : ℝ³) (h
   · rw [zmod4_zero_add_one, zmod4_zero_sub_one]
     simpa only [quad_0, quad_1, quad_3] using hM
 
-/-- **One closing with ties** (`isRupert_edgePair_closing` with `NWS4` in place of distinct
-depths and non-separated diagonals). -/
+/-- **One closing with ties** (the rim satisfies `NWS4`, so distinct depths are
+not needed). -/
 theorem isRupert_edgePair_closing_nws (V M : Finset ℝ³) {u y o a b c : ℝ³} {h : ℝ}
     (hh : h ≠ 0) (ho : o = y - h • u) (hu : u ≠ 0) (hoV : o ∈ V) (hyV : y ∈ V) (haV : a ∈ V)
     (hbV : b ∈ V) (hcV : c ∈ V) (hyM : y ∉ M) (haM : a ∉ M) (hbM : b ∉ M) (hcM : c ∉ M)
@@ -262,9 +239,8 @@ theorem isRupert_edgePair_closing_nws (V M : Finset ℝ³) {u y o a b c : ℝ³}
     (by rw [i2]; exact q₄) q₂ (by rw [i4]; exact q₁) q₃ (by rw [i6]; exact q₂) q₄
     (by rw [i8]; exact q₃) hrest hN.isRobustUnimodal hM hnd
 
-/-- **Corollary 14.1 with ties** (`isRupert_edgePair` with Lemma E with ties): as
-`isRupert_edgePair`, with the distinct depths on both rims replaced by "the three far depths
-are not all equal". -/
+/-- **The edge pair with ties** (by Lemma E with ties): distinct depths on the rims are replaced by
+"the three far depths are not all equal". -/
 theorem isRupert_edgePair_robust {v w a b c : ℝ³} (V : Finset ℝ³)
     (hvV : v ∈ V) (hwV : w ∈ V) (haV : a ∈ V) (hbV : b ∈ V) (hcV : c ∈ V)
     (q₁ : 0 < det3 (a - v) (c - v) (w - v)) (q₂ : 0 < det3 (c - a) (b - a) (w - v))
@@ -314,13 +290,13 @@ theorem isRupert_edgePair_robust {v w a b c : ℝ³} (V : Finset ℝ³)
     · intro m hm
       exact (mem_filter.mp hm).2.1.edgeMiddle_w
 
-/-! ### Lemma 9.3 / Lemma 2 of §12 with ties (the octahedral quads of tiers Q and H) -/
+/-! ### The octahedral quad edges with ties -/
 
-/-! ### Corollary 14.1 with the uniform tilt and ties -/
+/-! ### The uniform tilt with ties -/
 
 /-! ### General position up to single ties -/
 
-/-! ### Robust unimodality by perturbation (Lemma 18.4 (α) for an explicit family) -/
+/-! ### Robust unimodality by perturbation -/
 
 end Minimality
 

@@ -5,11 +5,9 @@ public import Mathlib.Data.ZMod.Basic
 @[expose] public section
 
 /-!
-# Cyclic index lemmas for `ZMod 4`, `ZMod 5`, `ZMod 6`
+# Cyclic index lemmas for `ZMod 4` and `ZMod 5`
 
-The successor / predecessor tables and the case split of `ZMod k` for k = 4, 5, 6, stated once
-(they were re-proved in L8Shapes, Prism, HEnd, CaseC18Step4, CaseC18M, Type02X, Type02V12,
-Type16UE and Type16V2Pop).
+The successor / predecessor tables and the case split of `ZMod k` for k = 4, 5, stated once.
 -/
 
 namespace Minimality

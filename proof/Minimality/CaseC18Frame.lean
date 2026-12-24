@@ -6,12 +6,11 @@ public import Minimality.CaseC18Alg
 @[expose] public section
 
 /-!
-# Type 18, acute case (c): the normal-form frame (`FEWER-FACES-PROOFS.md` §27, continued (2) §0)
+# Type 18, acute case (c): the normal-form frame
 
 Labels `(v, xa, m1+, m1-, xb, m2+, m2-) = (5, 3, 0, 6, 4, 1, 2)` of the faces
-`014, 015, 034, 0356, 1245, 246, 256, 346`.  `TriGenPar ∧ ¬TriGenTieO` at the quadrilaterals
-`0356`, `1245` (vertex `5`) give the frame `Frame18 x`: the basis `u₁ = x 3 - x 5`,
-`u₂ = x 4 - x 5`, `e` in which the points are `x 5 = 0`, `x 3 = (1, 0, 0)`, `x 4 = (0, 1, 0)`,
+`014, 015, 034, 0356, 1245, 246, 256, 346`.  In the frame `Frame18 x`, with basis `u₁ = x 3 - x 5`,
+`u₂ = x 4 - x 5`, `e`, the points are `x 5 = 0`, `x 3 = (1, 0, 0)`, `x 4 = (0, 1, 0)`,
 `x 0 = (t+, 0, h+)`, `x 6 = (t-, 0, -h-)`, `x 1 = (0, s+, k+)`, `x 2 = (0, s-, -k-)`, and the
 Euclidean metric is `diag(A, g)`.
 -/

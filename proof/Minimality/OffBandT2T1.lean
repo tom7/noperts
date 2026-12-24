@@ -5,7 +5,7 @@ public import Minimality.OffBandT2Signs
 @[expose] public section
 
 /-!
-# s636: closed-form 9-row certificate for the off-band tie T2 at `t = 1` (w634)
+# Closed-form 9-row certificate for the off-band tie T2 at `t = 1`
 -/
 
 set_option autoImplicit false

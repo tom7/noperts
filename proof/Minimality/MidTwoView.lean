@@ -5,7 +5,7 @@ public import Minimality.MidAssembly
 @[expose] public section
 
 /-!
-# s173: the two-view closer of the middle piece (scratch, not in the tree)
+# The two-view closer of the middle piece
 
 View A: base `u = x3 - x2`, tilt `x0 - x2`, rim `![0,5,3,6]`, U = {3,4,8}, Dn = {0,1,2,5,6,7}.
 View B: base `u`, tilt `x2 - x0`, rim `![0,5,2,6]`, U = {3,4,6,7,8}, Dn = {0,1,2,5}.
@@ -181,7 +181,7 @@ theorem mid_firstkey {z0 z2 z3 z5 z6 a0 a2 a3 m5 m6 : ℝ}
     · nlinarith [mul_le_mul_of_nonneg_left h3 hm5.le, mul_le_mul_of_nonneg_left h4 hm6.le,
         mul_le_mul_of_nonneg_left h ha0.le, mul_lt_mul_of_pos_left h23 ha3]
 
-/-- **s173**: every middle shape with `g > 0` off `T056` is Rupert (views A / B). -/
+/-- Every middle shape with `g > 0` off `T056` is Rupert (views A / B). -/
 private theorem isRupert_mid_notT056 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hs : 0 < s) (ht : 0 < t) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hB : ⟪F.N 1, x 3 - x 2⟫ < 0) (hE : 0 < ⟪F.N 4, x 3 - x 2⟫)
@@ -232,7 +232,7 @@ private theorem isRupert_mid_notT056 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24
     · exact hBv (Or.inr h')
     · exact hA (Or.inr h')
 
-/-- **s173, g = 0 half**: at `g = 0`, view A closes whenever `z0 < z5` or `z0 < z6`. -/
+/-- **The `g = 0` half**: at `g = 0`, view A closes whenever `z0 < z5` or `z0 < z6`. -/
 theorem isRupert_mid_g0_up {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hs : 0 < s) (ht : 0 < t) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hB : ⟪F.N 1, x 3 - x 2⟫ < 0) (hE0 : ⟪F.N 4, x 3 - x 2⟫ = 0)

@@ -11,7 +11,7 @@ public import Minimality.OffBandT2Free
 @[expose] public section
 
 /-!
-# s654: the X = 0 edge of T2 (`tauB = 0`) by the edge-02 view V1
+# The X = 0 edge of T2 (`tauB = 0`) by the edge-02 view V1
 
 On `tauB = 0` (with `sigma = 0`): `x4 - x6 = lam (x5 - x2)`.  With the four pins
 (`X0Pins`: `u ⟂ α, β`, `<α, x3 - x4> = 0`, `<β, x3 - x5> = 0`, `α = x4 - x0`, `β = x5 - x0`, `u = x5 - x2`)

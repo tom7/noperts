@@ -75,7 +75,7 @@ theorem inner_N_V025 (F : S0xFac 9 s0x_S24 x) (t : Fin 9) :
 
 /-! ## 1. pure algebra -/
 
-/-- `H025 > 0`: `(1+T) n7.W >= (T - w)(m - Q) > 0` (A17 sec. 3), cleared. -/
+/-- `H025 > 0`: `(1+T) n7.W >= (T - w)(m - Q) > 0`, cleared. -/
 private theorem H025_alg (A B C p q r w m : ℝ) (hr : 1 < r) (hq : q ≤ 1) (hw : 0 < w)
     (hwp : w * p = q + r - 1) (hD : 0 < B - w * A) (hrC : r * (C - A) ≤ p * (B - w * A))
     (hwm : 1 < w * m) :
@@ -128,7 +128,7 @@ private theorem w1_alg (A B C m w : ℝ) (hAB : 0 < A + B) (hw : 0 < w) (hwm : 1
   push Not at hn
   nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ 1 + w) (neg_nonneg.2 hn)]
 
-/-- the crown bound `r (C - A) <= p D` (A17 (47)), pure algebra. -/
+/-- the crown bound `r (C - A) <= p D`, pure algebra. -/
 private theorem rC_alg (a b c g k p q r w : ℝ) (hp : 0 < p) (hr : 1 < r) (hq : q ≤ 1) (hw : 0 < w)
     (hwp : w * p = q + r - 1) (hb : b ≤ 0) (hk : k ≤ 0) (hc : 0 < c)
     (hT : 0 ≤ p * (a + w * b) + (q - 1) * (b + w * c) + r * (g + w * k)) :
@@ -367,7 +367,7 @@ noncomputable def P17 (x : Fin 7 → ℝ³) : ℝ := (o5_of x - rho17 x) * Z17 x
 noncomputable def S17 (x : Fin 7 → ℝ³) : ℝ := R17 x - rho17 x * P17 x
 noncomputable def Q17 (x : Fin 7 → ℝ³) : ℝ := (Yf x 3 0 + Yf x 3 1 - 1) / Yf x 3 2
 noncomputable def N17 (x : Fin 7 → ℝ³) : ℝ := (Yf x 4 0 + Yf x 4 1 - 1) / Yf x 4 2
-/-- `W` normalised to last frame coordinate `1` (A17's `W`). -/
+/-- `W` normalised to last frame coordinate `1`. -/
 noncomputable def Wn (x : Fin 7 → ℝ³) : ℝ³ := (Yf x 5 2 * (A025 x + B025 x))⁻¹ • -V025 x
 
 private theorem gm10 (x : Fin 7 → ℝ³) : Gm x 1 0 = Gm x 0 1 := by

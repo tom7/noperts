@@ -5,18 +5,17 @@ public import Minimality.Oct9Par
 @[expose] public section
 
 /-!
-# Theorem 9.9: every convex octahedron is Rupert
+# Every convex octahedron is Rupert
 
-Part L9 of the proof (octahedra are the hardest case of step 5 of
-`minimality.md`).  For every octahedron the proof finds an edge view with the
+Octahedra are the hardest case of step 5 of
+`minimality.md`.  For every octahedron the proof finds an edge view with the
 antipodal vertex hidden (a *quad edge*) whose tilted silhouette is robustly
-unimodal (Lemma 9.3, `Oct9Quad.lean`), or two touching edges seen along an
-axis (Lemma 9.4), or a planar equator (both in `Oct9Axis.lean`).  The right
-pair of edges is found in the Gale diagram (`Oct9Gale.lean`, §9.5), with the
+unimodal (`isRupert_quad_edge`, `Oct9Quad.lean`), or two touching edges seen along an
+axis (`isRupert_of_touching_pair`), or a planar equator (both in `Oct9Axis.lean`).  The right
+pair of edges is found in the Gale diagram (`Oct9Gale.lean`), with the
 case of two parallel opposite faces treated separately (`Oct9Par.lean`,
-`Oct9Weak.lean`, §9.6).  Everything is reduced to the frame-free Lemma 8.0 /
-Corollary 8.0′ of `Tilt.lean`.  The numbered statements are listed in
-`README.md`.
+`Oct9Weak.lean`).  Everything is reduced to the frame-free tilted-silhouette criterion
+of `Tilt.lean`.
 -/
 
 namespace Minimality
@@ -77,7 +76,7 @@ private theorem isRupert_octahedron_nonplanar {a a' b b' c c' : ℝ³} (h : IsOc
         (by simp only [GaleData.swap₃]; rw [anti]; linarith))
   · exact isRupert_octahedron_normalized h G ha hb hc
 
-/-- **Theorem 9.9.**  Every convex octahedron is Rupert. -/
+/-- Every convex octahedron is Rupert. -/
 theorem isRupert_octahedron {a a' b b' c c' : ℝ³} (h : IsOctahedron a a' b b' c c') :
     IsRupert {a, a', b, b', c, c'} := by
   obtain ⟨G⟩ := h.nonempty_galeData

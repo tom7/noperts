@@ -5,17 +5,14 @@ public import Minimality.OffBandDepths
 @[expose] public section
 
 /-!
-# s596: the final algebraic certificate of `OffBandETieLow` (T2), Gram-matrix form
+# The final algebraic certificate of `OffBandETieLow` (T2), Gram-matrix form
 
 Frame `Y`: `x1 = 0, x0 = E0, x2 = E1, x6 = E2`, `x3 = (p,q,r)`, `x4 = (a,b,c)`, `x5 = (d,e,f)`,
-`W = q + r - 1`.  The eight F8 rows (s581) are `pr G (t2S i) (t2R i) ≥ 0`.
+`W = q + r - 1`.  The eight rows are `pr G (t2S i) (t2R i) ≥ 0`.
 
 * `gform_neg` : root-free dual-cone closer (`κ`, `u` witness).
-* `dualOK_neg` : Theorem D closer (`ObtuseDual`, exact pairwise form, with `Real.sqrt`).
-* `t2_close` : any nonnegative combination of the rows whose Gram coefficients are `ObDualOK`
-  contradicts OB1 + PD.
-* `plane_z` : A289 `plane_pd_closer` (z = 0 plane, A + label row), cells `cellA5`, `cellA8`.
-* `t2_certificate` : rows + (CellA5 ∨ CellA8 ∨ a ObDualOK combination) → False.
+* `dualOK_neg` : the `ObtuseDual` closer (exact pairwise form, with `Real.sqrt`).
+* `plane_z` : the plane closer (z = 0 plane, A + label row), cells `cellA5`, `cellA8`.
 -/
 
 set_option autoImplicit false
@@ -156,13 +153,13 @@ def t2R (x : Sh) : Fin 8 → Fin 3 → ℝ :=
     ![x.d * x.r - x.f * x.p, x.e * x.r - x.f * x.q + x.f - x.r, 0],
     ![x.a + x.c - 1, x.b, 0], ![x.p - x.a, x.q - x.b, x.r - x.c]]
 
-/-- `Γ46 = b f1 + (a + c - 1) be` (A291 §3A): `Γ46 ≤ 0` gives label 5, `Γ46 > 0` label 8. -/
+/-- `Γ46 = b f1 + (a + c - 1) be`: `Γ46 ≤ 0` gives label 5, `Γ46 > 0` label 8. -/
 def gam (x : Sh) : ℝ :=
   x.b * (x.d * x.r - x.f * x.p) + (x.a + x.c - 1) * (x.r * (1 - x.e) - x.f * (1 - x.q))
 
-/-! ### A289 `plane_pd_closer` (z = 0 plane) and the two natural cells -/
+/-! ### The plane closer (z = 0 plane) and the two natural cells -/
 
-/-- A289 §1A (indices 1 ↔ 2 swapped): `A = <(1,-1,0), (p,W,0)>`, `T = <(-dx,dz,dy), (u,v,0)>`. -/
+/-- The plane identity: `A = <(1,-1,0), (p,W,0)>`, `T = <(-dx,dz,dy), (u,v,0)>`. -/
 private theorem plane_id (hs : ∀ i j, G i j = G j i) (p W u v dx dy dz : ℝ) :
     (W ^ 2 * (dx * u) + p ^ 2 * (dz * v)) * pr G ![1, -1, 0] ![p, W, 0]
       + p * W * (W + p) * pr G ![-dx, dz, dy] ![u, v, 0]
@@ -211,7 +208,7 @@ def CellA5 (x : Sh) : Prop :=
 def CellA8 (x : Sh) : Prop :=
   0 < gam x ∧ 0 < (x.q + x.r - 1) * (x.a - x.p) * (x.a + x.c - 1) - x.p * x.b * (x.q - x.b)
 
-/-- T2 scalar facts used by the two natural cells (all T2 facts, see report). -/
+/-- T2 scalar facts used by the two natural cells. -/
 structure T2F (x : Sh) : Prop where
   hp : 0 < x.p
   hW : 0 < x.q + x.r - 1

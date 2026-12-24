@@ -12,7 +12,7 @@ set_option autoImplicit false
 # R236hb: pieces of the two open inputs `hB`, `hK3` of `A46b.res236W_of`
 * `hB`: `N7.(x_v - x0) = kappa * (b + c + w (1 - a))` exactly; the convex-combination identity
   `s N7.(x4-x0) + t N7.(x5-x0) = N7.(x3-x0) > 0` (so at least one of the two is positive);
-  the exact residual gap is stated in the report, not proved here.
+  the remaining gap is not proved here.
 * `hK3`: the K3-holds branch composed from `K3Common.k3_cell1` with the residual sign guards named.
 -/
 

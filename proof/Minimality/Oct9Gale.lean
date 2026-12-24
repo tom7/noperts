@@ -5,12 +5,12 @@ public import Minimality.Oct9Quad
 @[expose] public section
 
 /-!
-# The Gale diagram of an octahedron, as dependencies (L9 §9.4)
+# The Gale diagram of an octahedron, as dependencies
 
 Two affine dependencies `l`, `m` of the six vertices play the role of the
 Gale vectors `g_t = (-m t, l t)`; `galeD l m s t = det (g_s, g_t)` up to sign.
-Everything the proof of Theorem 9.9 needs from the Gale diagram follows by
-applying dependencies to facet functions (pole coordinates, Lemma 9.6) and from
+Everything the proof that octahedra are Rupert (`isRupert_octahedron`) needs from the Gale diagram
+follows by applying dependencies to facet functions (pole coordinates) and from
 the three-term Plücker relation (a `ring` identity).
 -/
 
@@ -174,7 +174,7 @@ theorem not_bad_of_dep {x x' y y' p p' : ℝ³} {L : ℝ³ → ℝ} (hL : IsDep 
     mul_le_mul_of_nonpos_left hy'M hy', mul_le_mul_of_nonpos_left hyM hxy',
     mul_neg_of_neg_of_pos hx hn]
 
-/-- **Lemma 9.6 (one facet).**  A dependency `μ` vanishing at `p'`, applied to
+/-- **Pole coordinates (one facet).**  A dependency `μ` vanishing at `p'`, applied to
 the facet `x' y' p`, compares the two other values. -/
 theorem facet_lt_of_dep {x x' y y' p p' : ℝ³} {L : ℝ³ → ℝ} (hL : IsDep x x' y y' p p' L)
     {V : Finset ℝ³} (G : FacetFn V x' y' p) (hxV : x ∈ V) (hyV : y ∈ V)
@@ -415,7 +415,7 @@ theorem galeF_eq (l m : ℝ³ → ℝ) (a b c t : ℝ³) :
     galeF l m a b c t = galeD l m t a + galeD l m t b + galeD l m t c := by
   simp only [galeF, galeD]; ring
 
-/-- **Lemma 9.8 (arc lemma)**, for `f = g_a + g_b + g_c ≠ 0`. -/
+/-- **The arc lemma**, for `f = g_a + g_b + g_c ≠ 0`. -/
 theorem arc_lemma {a a' b b' c c' : ℝ³} (F : OctFacets a a' b b' c c')
     (G : GaleData a a' b b' c c') (hκ : galeD G.l G.m a a' ≠ 0)
     (hf : ¬(G.l a + G.l b + G.l c = 0 ∧ G.m a + G.m b + G.m c = 0)) :
@@ -481,10 +481,11 @@ private theorem finset_perm_c'c {a a' b b' c c' : ℝ³} :
     ({c', c, b, b', a, a'} : Finset ℝ³) = {a, a', b, b', c, c'} := by
   ext z; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
 
-/-- **The generic case (§9.5)** for a normalized labeling (`κ_A, κ_B, κ_C > 0`),
+/-- **The generic case** for a normalized labeling (`κ_A, κ_B, κ_C > 0`),
 the arc-lemma pair `W = C` and `U = A`: `b → a` and `a' → b'` are quad edges
-(Lemma 9.6) with poles `c'`, `c`, neither is bad (`not_bad_of_dep`), so one of
-them gives a passage by Lemma 9.3, or both are touching and Lemma 9.4 applies. -/
+with poles `c'`, `c`, neither is bad (`not_bad_of_dep`), so one of
+them gives a passage (`isRupert_quad_edge`), or both are touching and `isRupert_of_touching_pair`
+applies. -/
 private theorem isRupert_gale_core {a a' b b' c c' : ℝ³} (h : IsOctahedron a a' b b' c c')
     (G : GaleData a a' b b' c c') (hκa : 0 < galeD G.l G.m a a')
     (hκb : 0 < galeD G.l G.m b b') (hκc : 0 < galeD G.l G.m c c')
@@ -586,7 +587,7 @@ private theorem isRupert_gale_W {a a' b b' c c' : ℝ³} (h : IsOctahedron a a' 
     · ext z; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
   · exact isRupert_gale_core h G hκa hκb hκc hfc hfc' hU
 
-/-- **Theorem 9.9, generic case** (§9.5): normalized labels (`κ > 0` on all
+/-- **Octahedra, generic case**: normalized labels (`κ > 0` on all
 three pairs) and `f = g_a + g_b + g_c ≠ 0`. -/
 theorem isRupert_octahedron_generic {a a' b b' c c' : ℝ³} (h : IsOctahedron a a' b b' c c')
     (G : GaleData a a' b b' c c') (hκa : 0 < galeD G.l G.m a a')

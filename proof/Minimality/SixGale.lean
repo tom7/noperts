@@ -7,7 +7,7 @@ public import Minimality.Witnesses
 @[expose] public section
 
 /-!
-# Six points in convex position: dependencies, Gale signs, splits, prisms (L10)
+# Six points in convex position: dependencies, Gale signs, splits, prisms
 
 Part of step 5 of `minimality.md`.  Setting (S) (`Six V`): six points, none in
 the hull of the others,
@@ -15,12 +15,12 @@ not coplanar, no five coplanar.  Affine dependencies are functions
 `ℝ³ → ℝ` (`IsDepOn V l`); two of them, `l` and `m`, give the Gale vectors
 `(l t, m t)` and the determinants `galeD l m s t`.
 
-* §10.1: the vertex lemma, no three collinear points, no three parallel Gale
+* Basics: the vertex lemma, no three collinear points, no three parallel Gale
   vectors, and facets (triangles, quadrilaterals) and independent tetrahedra
   from signs of `galeD`;
-* Lemma 10.1 (`exists_split_of_no_partner`): a point without an O-partner
+* `exists_split_of_no_partner`: a point without an O-partner
   gives a 2+4 split (a dependency positive at exactly two points);
-* Proposition 10.2 (`isRupert_of_all_partners`): three O-pairs form a prism
+* `isRupert_of_all_partners`: three O-pairs form a prism
   (frustum, parallel or translation prism).
 -/
 
@@ -98,7 +98,7 @@ private theorem IsDepOn.nu {V : Finset ℝ³} {l m : ℝ³ → ℝ} (hl : IsDepO
   convert this using 2 with t
   ring
 
-/-! ### §10.1 (a)–(d) -/
+/-! ### Vertices, collinearity and Gale vectors -/
 
 /-- **(a) Vertex lemma.**  No dependency is negative at exactly one point and
 nonnegative elsewhere. -/
@@ -444,7 +444,7 @@ private theorem GaleFrame.no_three_parallel {V : Finset ℝ³} {l m : ℝ³ → 
   exact hS.no_three_zeros (hF.hl.galeD hF.hm s) (hF.exists_galeD_ne hs) hs ht hu hst hsu htu
     (galeD_self l m s) h1 h2
 
-/-! ### §10.1 (e): facets from Gale signs -/
+/-! ### Facets from Gale signs -/
 
 private theorem affOf_apply' (n x : ℝ³) (c : ℝ) : affOf n c x = ⟪n, x⟫ + c := rfl
 
@@ -649,7 +649,7 @@ theorem affineIndependent_of_gale {V : Finset ℝ³} (hS : Six V) {l m : ℝ³ �
     rw [galeD_anti]; exact neg_ne_zero.mpr h
   exact hS.plane_contra hV hN gA gB gC gT gX gY
 
-/-! ### Lemma 10.1: a 2+4 split -/
+/-! ### A 2+4 split -/
 
 /-- `s, t` are an O-pair: antiparallel Gale vectors. -/
 def IsOPair (l m : ℝ³ → ℝ) (s t : ℝ³) : Prop :=
@@ -698,7 +698,7 @@ private theorem exists_split_of_perturb {V : Finset ℝ³} {M ν : ℝ³ → ℝ
     · exact (hδ x hx).2 h
     · rw [h, zero_add]; exact mul_neg_of_pos_of_neg hδ0 (hνZ x hx h)
 
-/-- **Lemma 10.1.** A point without an O-partner gives a 2+4 split. -/
+/-- A point without an O-partner gives a 2+4 split. -/
 theorem exists_split_of_no_partner {V : Finset ℝ³} (hS : Six V) {l m : ℝ³ → ℝ}
     (hF : GaleFrame V l m) {i : ℝ³} (hi : i ∈ V) (hno : ∀ j ∈ V, ¬ IsOPair l m i j) :
     ∃ D ∈ V, ∃ E ∈ V, D ≠ E ∧ ∃ μ : ℝ³ → ℝ, IsDepOn V μ ∧ 0 < μ D ∧ 0 < μ E ∧
@@ -791,7 +791,7 @@ theorem exists_split_of_no_partner {V : Finset ℝ³} (hS : Six V) {l m : ℝ³ 
       ext t; simp only [Finset.mem_filter, neg_pos]
     rw [this]; exact h2
 
-/-! ### Proposition 10.2: prisms -/
+/-! ### Prisms -/
 
 theorem IsOPair.symm {l m : ℝ³ → ℝ} {s t : ℝ³} (h : IsOPair l m s t) : IsOPair l m t s := by
   obtain ⟨h1, h2, h3⟩ := h
@@ -1052,7 +1052,7 @@ private theorem frustum_rel {O X X' Y Y' : ℝ³} {x y LX LY : ℝ} (hO : (1 - x
     exact smul_right_injective _ hLY h1
   exact frustum_of_rel h2 hy
 
-/-- **Proposition 10.2** for named O-pairs. -/
+/-- The prism case for named O-pairs. -/
 private theorem isRupert_prism_of_pairs {V : Finset ℝ³} (hS : Six V) {l m : ℝ³ → ℝ}
     (hF : GaleFrame V l m) {A A' B B' C C' : ℝ³} (hV : V = {A, A', B, B', C, C'})
     (hnd : [A, A', B, B', C, C'].Nodup) (hA : IsOPair l m A A') (hB : IsOPair l m B B')
@@ -1148,7 +1148,7 @@ private theorem isRupert_prism_of_pairs {V : Finset ℝ³} (hS : Six V) {l m : �
     · intro h; apply hb1; rw [← inv_inv b, h, inv_one, sub_self]
     · intro h; apply hc1; rw [← inv_inv c, h, inv_one, sub_self]
 
-/-- **Proposition 10.2.** If every point has an O-partner, `V` is a prism and
+/-- If every point has an O-partner, `V` is a prism and
 Rupert. -/
 theorem isRupert_of_all_partners {V : Finset ℝ³} (hS : Six V) {l m : ℝ³ → ℝ}
     (hF : GaleFrame V l m) (hall : ∀ i ∈ V, ∃ j ∈ V, IsOPair l m i j) : IsRupert V := by

@@ -5,17 +5,17 @@ public import Minimality.Oct9Gale
 @[expose] public section
 
 /-!
-# Weak quad edges (§9.6 of L9: Lemma 9.11)
+# Weak quad edges
 
-When `f = 0`, the edge views chosen in §9.5 are *weak* quad edges: the face
+When `f = 0`, the edge views of the generic case are *weak* quad edges: the face
 `x' y' p'` at the antipodal edge contains the view direction `u = y - x`.
-This file proves Lemma 9.11 for such an edge: it gives a passage unless it is
+This file proves (`isRupert_weak_edge`) that such an edge gives a passage unless it is
 touching or its lateral edge `p y'` is parallel to the normal of the two
 parallel faces.
 
-Tools: Lemma 8.0 / Corollary 8.0′ with either orientation of the shadow
+Tools: the tilted-silhouette criterion with either orientation of the shadow
 (`isRupert_of_tilted_unimodal_σ`, by reversing the cycle), the unimodality of
-the two 5-cycles of Lemma 9.11, and a four-vector identity for the tilt tests.
+two 5-cycles, and a four-vector identity for the tilt tests.
 -/
 
 namespace Minimality
@@ -53,7 +53,7 @@ private theorem IsCyclicUnimodal.of_neg {k : ℕ} [NeZero k] {z : ZMod k → ℝ
       · have e : -j + 1 = -(j - 1) := by ring
         rw [e]; exact hj.1
 
-/-- **Corollary 8.0′ in either orientation** (with eventual `Q`). -/
+/-- **The tilted-silhouette criterion in either orientation** (with eventual `Q`). -/
 theorem isRupert_of_tilted_unimodal_σ (V : Finset ℝ³) (u₀ v : ℝ³) (hu₀ : u₀ ≠ 0) {k : ℕ}
     [NeZero k] (hk : 3 ≤ k) (x : ZMod k → ℝ³) (hxV : ∀ i, x i ∈ V) (σ : ℝ)
     (hσ : σ = 1 ∨ σ = -1)
@@ -122,10 +122,10 @@ private theorem zmod5_table (i : ZMod 5) :
     (i = 4 ∧ i - 1 = 3 ∧ i + 1 = 0) := by
   revert i; decide
 
-/-- The 5-cycle `(x, p, y', x', p')` of Lemma 9.11 (`b < c`, `e < d`, `a < max(b, e)`). -/
+/-- The 5-cycle `(x, p, y', x', p')` of the weak quad edge (`b < c`, `e < d`, `a < max(b, e)`). -/
 def WQ5a (z : ZMod 5 → ℝ) : Prop := z 1 < z 2 ∧ z 4 < z 3 ∧ (z 0 < z 1 ∨ z 0 < z 4)
 
-/-- The 5-cycle `(x, y, p, y', p')` of Lemma 9.11 (the tie with `ω < t₂`). -/
+/-- The 5-cycle `(x, y, p, y', p')` of the weak quad edge (the tie with `ω < t₂`). -/
 def WQ5b (z : ZMod 5 → ℝ) : Prop := z 0 < z 1 ∧ z 2 < z 1 ∧ z 3 < z 2 ∧ z 4 < z 3
 
 private theorem isOpen_WQ5a : IsOpen {z : ZMod 5 → ℝ | WQ5a z} := by
@@ -436,7 +436,7 @@ private theorem weak_tau3 {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p'
   rw [e1, e2, e3, e4] at h4
   linarith
 
-/-- **Lemma 9.11, the 4-cycle `(y, p, y', p')`** (closing by `y`, lower chain on
+/-- **Weak quad edge, the 4-cycle `(y, p, y', p')`** (closing by `y`, lower chain on
 the top face), for a tilt `v` with the three sign conditions. -/
 private theorem isRupert_weak_cycle4 {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
     (hq₁ : F.a'b'c.f x < F.a'b'c.f y) (hT : F.a'b'c'.f x = F.a'b'c'.f y) {σ : ℝ}
@@ -517,7 +517,7 @@ private theorem isRupert_weak_cycle4 {x x' y y' p p' : ℝ³} (F : OctFacets x x
 private theorem det3_self_left' (a b : ℝ³) : det3 a a b = 0 := by
   simp only [det3_expand]; ring
 
-/-- **Lemma 9.11, the 5-cycle `(x, p, y', x', p')`** (closing by `x`, upper chain
+/-- **Weak quad edge, the 5-cycle `(x, p, y', x', p')`** (closing by `x`, upper chain
 on the top face). -/
 private theorem isRupert_weak_cycle5a {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
     (hq₁ : F.a'b'c.f x < F.a'b'c.f y) (hT : F.a'b'c'.f x = F.a'b'c'.f y) {σ : ℝ}
@@ -598,7 +598,7 @@ private theorem isRupert_weak_cycle5a {x x' y y' p p' : ℝ³} (F : OctFacets x 
     · exact absurd h h1
     · exact absurd h h4
 
-/-- **Lemma 9.11, the 5-cycle `(x, y, p, y', p')`** (the vertices over `q`
+/-- **Weak quad edge, the 5-cycle `(x, y, p, y', p')`** (the vertices over `q`
 in the order `x, y`; lower chain on the top face). -/
 private theorem isRupert_weak_cycle5b {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
     (hq₁ : F.a'b'c.f x < F.a'b'c.f y) (hT : F.a'b'c'.f x = F.a'b'c'.f y) {σ : ℝ}
@@ -759,7 +759,7 @@ private theorem eventually_test {σ A B : ℝ} (h : 0 < σ * A ∨ (A = 0 ∧ 0 
   filter_upwards [this] with η hη; linarith [hη]
 
 set_option maxHeartbeats 1600000 in
-/-- **Lemma 9.11** for a weak quad edge `x → y` (orientation `σ`): a passage,
+/-- A weak quad edge `x → y` (orientation `σ`): a passage,
 or the edge is touching, or its lateral edge `p y'` is orthogonal to `y - x`
 and to `p - y` (parallel to the normal of the faces `x y p ∥ x' y' p'`). -/
 private theorem isRupert_weak_edge_σ {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
@@ -1001,7 +1001,7 @@ private theorem isRupert_weak_edge_σ {x x' y y' p p' : ℝ³} (F : OctFacets x 
     simp only [NWS4, quad_0, quad_1, quad_2, quad_3]
     exact ⟨Or.inr (Or.inr (Or.inl h1)), Or.inr (Or.inl h2)⟩
 
-/-- **Lemma 9.11** for a weak quad edge `x → y`: a passage, or the edge is
+/-- A weak quad edge `x → y`: a passage, or the edge is
 touching, or its lateral edge `p y'` is orthogonal to `y - x` and `p - y`. -/
 theorem isRupert_weak_edge {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
     (hq₁ : F.a'b'c.f x < F.a'b'c.f y) (hT : F.a'b'c'.f x = F.a'b'c'.f y)

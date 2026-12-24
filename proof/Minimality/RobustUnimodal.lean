@@ -5,12 +5,12 @@ public import Minimality.Unimodal
 @[expose] public section
 
 /-!
-# Theorem 7.3 with ties: robustly unimodal rims
+# The unimodal-silhouette criterion with ties: robustly unimodal rims
 
-Theorem 7.3 (`hasHorizontalDoubleNormal_of_forces`) asks for *distinct* cyclically unimodal
-corner depths.  Theorem 18.3 allows ties, as long as the depths are *robustly unimodal*: every
+`hasHorizontalDoubleNormal_of_forces` asks for *distinct* cyclically unimodal
+corner depths.  Here ties are allowed, as long as the depths are *robustly unimodal*: every
 sufficiently small perturbation with distinct entries is unimodal.  For a cyclic sequence this
-means (§18.0):
+means:
 * (R1) no two weak peaks: no positions `a, b, c, d` in cyclic order with `z a, z c` strictly
   above `z b, z d` (every superlevel set is a cyclic interval);
 * (R2) no three equal entries;
@@ -21,15 +21,15 @@ or the reverse), not only for adjacent `a, c`.  Under (R1) and (R2) the two form
 equivalent (the entries between `a` and `c` would be a third equal entry), and this form is
 closed under cyclic subsequences, which is what the force argument needs: the depths of the
 forced corners form a cyclic subsequence of the rim.  For a triangle (R2) excludes the level
-triangle, whose rim always has a horizontal double normal (§18.3); this is the only place where
-`IsRobustUnimodal` is stronger than the paper's notion.
+triangle, whose rim always has a horizontal double normal; this is the only place where
+`IsRobustUnimodal` is stronger than the notion above.
 
 * `IsCyclicUnimodal.isRobustUnimodal`: distinct unimodal depths are robustly unimodal;
   `isRobustUnimodal_three`: a triangle with not all depths equal;
-  `isRobustUnimodal_of_single_tie` (the core of Lemma 18.4 (α)): a rim with exactly one tied
+  `isRobustUnimodal_of_single_tie`: a rim with exactly one tied
   pair that is robustly unimodal after breaking the tie either way;
-  `isRobustUnimodal_of_tendsto`, `isRobustUnimodal_of_tendsto_single_tie`: limits (Lemma 18.2
-  (b) at the limit's own metric, and 18.4 (α));
+  `isRobustUnimodal_of_tendsto`, `isRobustUnimodal_of_tendsto_single_tie`: limits (at the limit's
+  own metric);
   `IsCcwPolygon.isRobustUnimodal_affine`: planar rims (a nonconstant affine depth on a
   strictly convex polygon).
 * `CycBetween`, `IsRobustUnimodal.comp`: robust unimodality passes to cyclic subsequences;
@@ -37,11 +37,11 @@ triangle, whose rim always has a horizontal double normal (§18.3); this is the 
   strictly convex polygon in cyclic order are in counterclockwise order.
 * (`deg_lemma_weak`, `forces_parallel_weak`: Steps 2–4 with weakly monotone runs, now in
   `CycSeq.lean`.)
-* `hasHorizontalDoubleNormal_of_forces_robust` (**Theorem 18.3**, polygon form): balanced corner
+* `hasHorizontalDoubleNormal_of_forces_robust` (polygon form): balanced corner
   forces on a strictly convex polygon with robustly unimodal depths give a horizontal double
   normal.
 * `exists_firstOrderInward_of_robustUnimodal`, `isRupert_of_robustUnimodalView`: the explicit
-  view forms, as for Theorem 7.3.
+  view forms, as for `hasHorizontalDoubleNormal_of_forces`.
 -/
 
 namespace Minimality
@@ -51,7 +51,7 @@ open Finset
 
 /-! ### Robust unimodality -/
 
-/-- **Robust unimodality** of a cyclic sequence (§18.0, (R1)–(R3)).  Positions
+/-- **Robust unimodality** of a cyclic sequence ((R1)–(R3)).  Positions
 `B + a, B + b, B + c, B + d` with `a < b < c < d < k` are four distinct positions in cyclic
 order. -/
 structure IsRobustUnimodal {k : ℕ} (z : ZMod k → ℝ) : Prop where
@@ -190,9 +190,9 @@ theorem IsCcwPolygon.cross2_pos_of_cycBetween {k : ℕ} [NeZero k] {p : ZMod k �
   have := hp.cross2_fan_pos i h.1 h.2 (ZMod.val_lt _)
   simpa only [ZMod.natCast_zmod_val, add_sub_cancel] using this
 
-/-! ### Theorem 18.3 -/
+/-! ### The force argument with ties -/
 
-/-- **Theorem 18.3 (Theorem 7.3 (⇒) with ties), polygon form.**  Forces in the normal cones of a
+/-- **The force argument with ties, polygon form.**  Forces in the normal cones of a
 strictly convex counterclockwise polygon, not all zero, with zero sum, zero depth moment and zero
 torque, at robustly unimodal depths, force a horizontal double normal. -/
 theorem hasHorizontalDoubleNormal_of_forces_robust {k : ℕ} [NeZero k] (p : ZMod k → ℝ²)
@@ -321,7 +321,7 @@ theorem hasHorizontalDoubleNormal_of_forces_robust {k : ℕ} [NeZero k] (p : ZMo
     rw [this, smul_smul, mul_div_cancel₀ _ he2.ne']
   · simp only [real_inner_self_eq_norm_sq, div_self he2.ne']; exact one_pos
 
-/-- **Theorem 18.3 at an explicit standard view.**  The silhouette is the cycle `x`, every
+/-- **Robustly unimodal depths at an explicit standard view.**  The silhouette is the cycle `x`, every
 other point of `V` projects into the interior of the shadow, the corner depths are robustly
 unimodal (ties allowed), and there is no horizontal double normal.  Then some first-order motion
 is strictly inward. -/

@@ -45,7 +45,7 @@ theorem b0_pos {g i j k X Y d e f B0 B1 B2 mu h : ℝ}
     rw [key]; exact mul_pos hM (by linarith)
   exact pos_of_mul_pos_right this hdet.le
 
-/-- Instance (A605 sec. 3: `G = diag(2,1,2)`, `(d,e,f) = (9/10,3/5,1/10)`). -/
+/-- Instance (`G = diag(2,1,2)`, `(d,e,f) = (9/10,3/5,1/10)`). -/
 example : (0 : ℝ) < 3 / 20 :=
   b0_pos (g := 2) (i := 0) (j := 0) (k := 0) (X := 1) (Y := 2) (d := 9 / 10) (e := 3 / 5)
     (f := 1 / 10) (B0 := 3 / 20) (B1 := 9 / 10) (B2 := 9 / 20) (mu := 0) (h := 7 / 10)

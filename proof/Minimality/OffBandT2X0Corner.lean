@@ -7,7 +7,7 @@ public import Minimality.LevelCorner
 @[expose] public section
 
 /-!
-# s682: the X = 0 stratum of the off-band tie T2 is Rupert (cube corners at x4 / x5)
+# The X = 0 stratum of the off-band tie T2 is Rupert (cube corners at x4 / x5)
 
 On the pinned X = 0 family (`X0Pins`: `u = x5 - x2 ⟂ α = x4 - x0, β = x5 - x0`, right angles of the quad 0435 at
 x4 and x5) the vertices x4 and x5 are Euclidean cube corners.  The Corner Slide Lemma closes `lam < 1` (corner 4,

@@ -8,9 +8,9 @@ public import Minimality.RimBridge24
 set_option linter.unusedSimpArgs false
 
 /-!
-# W6Views: the named views F7(-,-), F3(-,-), F8(-,-) on the facet-235 circle (A364 sec. 1)
+# W6Views: the named views F7(-,-), F3(-,-), F8(-,-) on the facet-235 circle
 
-Scratch file.  View `(w6 x u, x 1 - x 3, x 6 - x 1)`: level 1 `x1 - x3` puts every facet of `{235, 236, 346, 0345}`
+View `(w6 x u, x 1 - x 3, x 6 - x 1)`: level 1 `x1 - x3` puts every facet of `{235, 236, 346, 0345}`
 (all contain `x3`, none contains `x1`) strictly DOWN, so the two facets that are edge-on at `w6 x u` can both be
 tilted down.
 -/

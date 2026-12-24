@@ -9,7 +9,7 @@ public import Minimality.Type24OffOB1Res
 @[expose] public section
 
 /-!
-# s643: the Q45-Half branch of `OffBandT2Residual5` reduced to two codim-2 pieces
+# The Q45-Half branch of `OffBandT2Residual5` reduced to two codim-2 pieces
 
 On T2 with `tauB > 0`: `kOm < 0` and `1 < s`, so only the `K+, 1 < s` arm of the Q45 dispatcher is live
 (`ha34 := ⟪N5, x3 - x4⟫ < 0` from `Q45HalfPred`).  Its exits:

@@ -7,7 +7,7 @@ public import Minimality.Type24ViewCell
 @[expose] public section
 
 /-!
-# s660: the f4 tie of T2 (`x2 - x5 = be (x6 - x4)`) by the view `(fr0, x3 - x0, x3 - x0)`
+# The f4 tie of T2 (`x2 - x5 = be (x6 - x4)`) by the view `(fr0, x3 - x0, x3 - x0)`
 
 `fr0 = -f0(x6) (x4 - x0) + f0(x4) (x6 - x0)` is the line of the planes `012` and `046` (facets 0 and 4 edge-on).
 On the parallel stratum every facet sign of `fr0` is forced (`be > 0` from facet 3, `f0 x4 < f0 x6` from facet 0

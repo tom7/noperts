@@ -111,7 +111,7 @@ or (Q4) of the argument with denominators cleared. -/
 
 /-! ### The cycle core of Theorem B (type 02)
 
-Labels as in §4: the edge 34 (`z3 < z4`), the quads 0134 and 3456 seen edge-on
+Labels: the edge 34 (`z3 < z4`), the quads 0134 and 3456 seen edge-on
 with oblique coordinates `t0, t1` (on the first ray) and `t5, t6` (on the
 second), vertex 2 at `(s2, u2)`; (Q3) and (Q4) with denominators cleared. The
 far vertices are `A ∈ {0, 1}` and `B ∈ {5, 6}`. In `W` the cycle is
@@ -124,7 +124,7 @@ unique local maximum. Indices are `Fin k` (definitionally `ZMod k`). -/
 The view is `ez`; the shadow of a point is `O + a r1 + b r2` in oblique
 coordinates on the two rays `r1`, `r2` (with `cross2 r1 r2 > 0`), and its depth
 is `z`. The tilt is `v = α r1 + β r2` (horizontal). Then the determinant tests
-of Lemma 8.0 are explicit polynomials in `(a, b, z)`. -/
+of `isRupert_of_tilted_unimodal` are explicit polynomials in `(a, b, z)`. -/
 
 /-- The point with oblique shadow coordinates `(a, b)` and depth `z`. -/
 noncomputable def oblPt (O r1 r2 : ℝ²) (a b z : ℝ) : ℝ³ :=
@@ -229,7 +229,7 @@ theorem isCyclicUnimodal_of_localMax_unique {k : ℕ} [NeZero k] (hk : 2 ≤ k) 
 /-! ### The frame theorem for type 02, one shape and wedge at a time
 
 The cycle is listed counterclockwise (`cross2 r1 r2 > 0`); in `W` the tilt is
-`r1 + r2`, in `-W` it is `-(r1 + r2)`. Each test of Lemma 8.0 is one of the six
+`r1 + r2`, in `-W` it is `-(r1 + r2)`. Each tilt test is one of the six
 kinds above. -/
 
 /-! ### From the facets to the frame
@@ -269,7 +269,7 @@ theorem cramer2 (u r1 r2 : ℝ²) (hρ : cross2 r1 r2 ≠ 0) :
 
 /-! ### The cycle core of Theorem B′ (type 05, view along edge 12)
 
-Labels as in §5: the edge 12 (`z1 < z2`), the quads 1032 and 6512 seen edge-on
+Labels: the edge 12 (`z1 < z2`), the quads 1032 and 6512 seen edge-on
 (`t0, t3` on the first ray, `t5, t6` on the second), vertex 4 at `(s4, u4)`.
 (P) is the plane of 0145 through 1; at the top vertex 2 there is no second
 plane, only the concave upper sheet over the triangles 234 and 246 (C), used

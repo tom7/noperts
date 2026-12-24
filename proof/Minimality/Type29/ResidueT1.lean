@@ -678,6 +678,6 @@ theorem not_cellT1Slab_all (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.
     (hb0 : 0 < N.b0) (hOB : OB6 x) (hZ : ¬ Z29 x) : ¬ CellT1Slab N :=
   fun hC => residueT1_false N hN ha2 hb0 hOB hZ hC (residueT1_of_cellT1Slab N hN hb0 hOB hC)
 
-/-! ### Non-vacuity (the 11 fields of `ShapeT1` only; the full 24 conditions are checked in the report) -/
+/-! ### Non-vacuity (the 11 fields of `ShapeT1` only) -/
 
 end Minimality.H29

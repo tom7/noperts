@@ -6,24 +6,27 @@ public import Minimality.CaseC18Frame
 
 @[expose] public section
 
-/-! # sp02 Lean, group F: the normal-form frame of type 02's case (c) 
+/-!
+# Type 02, case (c): the normal-form frame
 
-Template: `frame09` (CaseC09Frame.lean), `Frame18`/`Frame18.toFrame7` (CaseC18Frame/Bridge).
 Type 02 is type 09 with the relabelling `0->2, 3->3, 5->4, 1->0, 4->5, 2->1, 6->6` and the two triangles
 `123`, `235` merged into the quadrilateral `0134` (so the cap relations are the *planarity* equalities
-`hp/(1-tp) = kp/(1-sp)`, `hm/(1-tm) = km/(1-sm)` instead of type 09's roof inequality).  Frame (paper sp02 §1):
+`hp/(1-tp) = kp/(1-sp)`, `hm/(1-tm) = km/(1-sm)` instead of type 09's roof inequality).  Frame:
 vertex `v = x 2`, far ends `x 3 = v + u1`, `x 4 = v + u2`, `L = R e`;
-`x 0 = v + tp u1 + hp e`, `x 5 = v + tm u1 - hm e` (face `0235`), `x 1 = v + sp u2 + kp e`, `x 6 = v + sm u2 - km e`
-(face `1246`); caps `0134` (up) and `3456` (down). -/
+`x 0 = v + tp u1 + hp e`, `x 5 = v + tm u1 - hm e` (face `0235`), `x 1 = v + sp u2 + kp e`,
+`x 6 = v + sm u2 - km e` (face `1246`); caps `0134` (up) and `3456` (down).
+
+* `Shape02`: the parameters of the shape.
+* `Frame02 x`: the frame of seven points `x` realizing such a shape.
+* `isRupert_image_comp_perm`: relabelling the points does not change the point set.
+-/
 
 namespace Minimality.CaseC18
 
 open Finset Filter Minimality.CaseC09
 open scoped RealInnerProductSpace Topology
 
-/-- The parameters of a type-02 shape in case (c).  PROVISIONAL field list: whoever proves `frame02`
-may add fields that the realization gives for free and the sector tests need (e.g. the chord
-condition `2 ∉ conv{0,1,5,6}` in real form). -/
+/-- The parameters of a type-02 shape in case (c). -/
 structure Shape02 where
   tp : ℝ
   tm : ℝ
@@ -52,7 +55,7 @@ structure Shape02 where
 
 /-- **The frame of case (c) at `0235`, `1246` (vertex `2`)** (cf. `Frame18`, `Frame09`):
 `A12 > 0` is the acute angle at `v`, `A12 ≤ A11`, `A12 ≤ A22` the non-obtuse far angles
-(a right far angle is allowed: it is the paper's Theorem 02.R). -/
+(a right far angle is allowed). -/
 structure Frame02 (x : Fin 7 → ℝ³) where
   e : ℝ³
   S : Shape02

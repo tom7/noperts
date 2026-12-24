@@ -3,8 +3,8 @@ module
 public import MathlibSubset
 
 /-!
-# Type 29 window scalar exclusion (A204, section 1a)
-Plain transcription of A204 section 1a.  See STATEMENT.md.
+# Type 29 window scalar exclusion
+Definitions of the window scalars and the lemmas of the exclusion.
 -/
 
 @[expose] public section
@@ -37,7 +37,7 @@ def sig1 (k θ z : ℝ) : ℝ :=
   if z ≤ 1 / 2 then (U θ + 2 * θ * z) ^ 2 / 4
   else (1 + (2 * z - 1) * (1 - n k * θ * z / (k * (1 + θ * z)))) ^ 2 / 4
 def sig2 (θ z : ℝ) : ℝ := (U θ + 2 * θ * z) ^ 2 / 4
-/-- A204 (8): the piecewise Wall18 bounds on `n / z` for `k ≥ .62` (section 2). -/
+/-- (8): the piecewise Wall18 bounds on `n / z` for `k ≥ .62`. -/
 def Bounds8 (k z : ℝ) : Prop :=
   (1 / 10 ≤ z → z ≤ 1 / 5 → n k < 44 / 100 * z) ∧
   (1 / 5 ≤ z → z ≤ 1 / 2 → n k < 46 / 100 * z) ∧
@@ -128,7 +128,7 @@ lemma G_le {k θ z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ0 : 2 / 5 < θ)
   linarith
 
 set_option maxHeartbeats 800000 in
-/-- Core algebra of section 1c. -/
+/-- The core algebra of the window exclusion. -/
 private lemma core_alg (n k θ z U P S Y G T : ℝ) (hk : 0 < k) (hθ : 0 < θ) (hz : 0 < z)
     (hn : 0 < n) (hU : 0 < U) (hP : 0 < P) (hS : 1 ≤ S) (hz1 : z < 1)
     (hY : 0 < Y) (hT : 0 < T) (hG : 0 < G)
@@ -215,7 +215,7 @@ private lemma core_alg (n k θ z U P S Y G T : ℝ) (hk : 0 < k) (hθ : 0 < θ) 
     by_contra hc; push Not at hc
     exact absurd h8 (not_lt.2 (mul_nonneg h9.le (sub_nonneg.2 hc)))
 
-/-- Wall18 consequences (A204 section 1c, (7) and the `F₀` inequality). -/
+/-- Wall18 consequences ((7) and the `F₀` inequality). -/
 lemma wall18_facts {k θ z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ0 : 2 / 5 < θ)
     (hθ1 : θ < 13 / 20) (hz0 : 1 / 10 ≤ z) (hz1 : z < 1)
     (hG : 0 < G k θ z)

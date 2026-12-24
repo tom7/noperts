@@ -8,7 +8,7 @@ public import Minimality.TailQ45Loci
 @[expose] public section
 
 /-!
-# s638: the off-band tie T2 closed off the edge `X = 0` (and off the Q45-Half branch)
+# The off-band tie T2 closed off the edge `X = 0` (and off the Q45-Half branch)
 
 * `atomsW_core` / `atomsW_Y`: on T2 with `t < 1`, the shape is `shp a b c d (e-1) f w` with `w = t / X`, and every
   atom of `OffBandT2C625.Atoms` except `Z0 < 0` holds (`AtomsW`).

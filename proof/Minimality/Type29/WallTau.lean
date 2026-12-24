@@ -8,7 +8,7 @@ public import Minimality.Type29.Consolidate
 public import Minimality.Type29.OrdStrict
 
 /-!
-# Type 29: `tau < 1 + f` on the main side with `k < 1` (`WallTauN`, A199 section 1c, referee item G1)
+# Type 29: `tau < 1 + f` on the main side with `k < 1` (`WallTauN`)
 
 Suppose `vDG3 ≤ 0`.  Along the view `W(u) = (a-h) (g X + e Y) - u P` (`X = x4-x1`, `Y = x5-x1`,
 `P = x3-x4`, `g = 1+c-k`, `0 < u < h g`), the nine facets of the `1435` quadrilateral row

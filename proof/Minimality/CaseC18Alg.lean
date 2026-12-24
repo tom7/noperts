@@ -5,9 +5,9 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 @[expose] public section
 
 /-!
-# Type 18, acute case (c): the shape parameters (`FEWER-FACES-PROOFS.md` §27, continued (4))
+# Type 18, acute case (c): the shape parameters
 
-The normal form of §27, continued (2) §0 for type 18, labels
+The normal form for type 18, labels
 `(v, xa, m1+, m1-, xb, m2+, m2-) = (5, 3, 0, 6, 4, 1, 2)`:
 `v = 0`, `xa = e₁`, `xb = e₂`, `m1± = (t±, 0, ±h±)`, `m2± = (0, s±, ±k±)`, with the slopes
 `a± = h±/t±`, `b± = h±/(1 - t±)`, `c± = k±/s±`, `d± = k±/(1 - s±)`,

@@ -10,7 +10,7 @@ public import Minimality.B17E5
 set_option autoImplicit false
 
 /-!
-# wire60: the type-24 root `A8.Open58Small` wired down to named leaf Props
+# Wire60: the type-24 root `A8.Open58Small` wired down to named leaf Props
 
 Split (every leaf below is a `def ... : Prop`; `open58Small_of_wire` is proved from them):
 
@@ -225,7 +225,7 @@ private theorem nonstrict_of (hK0 : C2K0.C2ResK0R) (hTie : A11.C2ResTie) (hRem :
 
 /-! ## The reduction theorem -/
 
-/-! ## Equivalent forms of the leaves (for the report) -/
+/-! ## Equivalent forms of the leaves -/
 
 /-- On `C ∧ r ≤ 1`: `BoxL1b ↔ FlatL` (`a + b = 1`, `G02 = G12 = 0`), a special position. -/
 private theorem boxL1b_iff_flatL {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)

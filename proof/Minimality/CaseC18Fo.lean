@@ -9,8 +9,6 @@ public import Minimality.FirstOrder
 /-!
 # Type 18, acute case (c): the first-order (spin) bridge in frame coordinates
 
-All PROVED.  Paper: `FEWER-FACES-PROOFS.md` "## 38."
-
 `isRupert_of_tiltCert` (`Tilt.lean`) is Lemma 1 in the *frame-free local-certificate form*: for
 each vertex either a corner whose velocity points into the (convex) angle it makes with two other
 vertices, or a vertex strictly inside a triangle of three others, all read as determinants
@@ -104,8 +102,8 @@ def FoCert (σ : ℝ) (u ωc m : C3) (j : Fin 7) : Prop :=
 
 /-- **The bridge, fixed view.**  A frame vector `u ≠ 0`, `σ = ±1`, a motion `(ωc, m)` (spin
 `ω = fvC ωc`, translation `fvC m` at the base point) and a local certificate at every vertex
-give a passage.  Proof: `isRupert_of_tiltCert` with `w = ε • fvC u` (`ε = sign (σ κ)` as in
-`rupert_rim`), `ω = ε' • fvC ωc`, `τ = fvC m - cross ω base`; `det3_fvC`, `cross_fvC`. -/
+give a passage.  Proof: `isRupert_of_tiltCert` with `w = ε • fvC u` (`ε = sign (σ κ)`),
+`ω = ε' • fvC ωc`, `τ = fvC m - cross ω base`; `det3_fvC`, `cross_fvC`. -/
 theorem rupert_of_foCert (σ : ℝ) (u ωc m : C3)
     (hu : u.x ≠ 0 ∨ u.y ≠ 0 ∨ u.z ≠ 0) (h : ∀ j, F.FoCert σ u ωc m j) :
     IsRupert (Finset.univ.image x) := by
@@ -182,8 +180,6 @@ theorem rupert_of_foCert_eventually (σ : ℝ) (u d ωc m : C3)
       exact (this.filter_mono nhdsWithin_le_nhds).mono fun ε h => Or.inr (Or.inr h)
   obtain ⟨ε, hε, hne'⟩ := (h.and hne).exists
   exact F.rupert_of_foCert σ _ ωc m hne' hε
-
-/-! ### Group F2: rescaling `e` -/
 
 end Frame7
 

@@ -8,12 +8,12 @@ public import Minimality.OffBandDepths
 @[expose] public section
 
 /-!
-# s662: the edge-06 view closes the X = 0 edge of T2 for `lam >= 1` (REPORT659)
+# The edge-06 view closes the X = 0 edge of T2 for `lam >= 1`
 
 Letters of `lexAny_of_e06` (lex view `(x6 - x0, x3 - x0, x4 - x0)`, `z_i = ⟪x i, x6 - x0⟫`):
-* F235 (L659a, metric-free): `s (f6 x6 - f6 x0) = (t - 1)(f6 x0 - f6 x2)`;
-* E3 (L659b, any metric): `q ⟪x2 - x3, x6 - x0⟫ = R1 + (q - 1)(z6 - z0)` (`z` at view `x6 - x3`);
-* E2 (L659c, X = 0 + pins): `t W ⟪x1 - x2, x6 - x0⟫ = |α|²(f t + (d+f)(s-1)) + t lam (1 - d + (lam-1) f)|u|²`;
+* F235 (metric-free): `s (f6 x6 - f6 x0) = (t - 1)(f6 x0 - f6 x2)`;
+* E3 (any metric): `q ⟪x2 - x3, x6 - x0⟫ = R1 + (q - 1)(z6 - z0)` (`z` at view `x6 - x3`);
+* E2 (X = 0 + pins): `t W ⟪x1 - x2, x6 - x0⟫ = |α|²(f t + (d+f)(s-1)) + t lam (1 - d + (lam-1) f)|u|²`;
 * h46: `⟪x6 - x4, x6 - x0⟫ = lam² |u|²`.
 Merge `x0_close_all`: `lam < 1` by V1 (`nz_pos`), `lam >= 1` by edge-06.
 -/
@@ -29,7 +29,7 @@ namespace Minimality.OffBandT2X0Close
 
 section Abs
 
-/-- (L659c, abstract) `α = x4 - x0`, `β = x5 - x0`, `u = x5 - x2`; left vector `W (x1 - x2)`,
+/-- (E2, abstract) `α = x4 - x0`, `β = x5 - x0`, `u = x5 - x2`; left vector `W (x1 - x2)`,
 right vector `x6 - x0 = α - lam u`. -/
 private theorem e06_E2_abs {α β u : ℝ³} {s t lam d f : ℝ} (P1 : ⟪u, α⟫ = 0) (P2 : ⟪u, β⟫ = 0)
     (P3 : (s - 1) * ⟪α, α⟫ + t * ⟪α, β⟫ = 0) :
@@ -51,7 +51,7 @@ section Pts
 open Minimality Minimality.H21 Minimality.T24.SAT Minimality.OffBandT2Res8 Minimality.OffBandT2Edge06
 variable {x : Fin 7 → ℝ³}
 
-/-- (L659a) `F235`: facet 6 (235) is down along `x6 - x0` (metric-free; any `lam`). -/
+/-- `F235`: facet 6 (235) is down along `x6 - x0` (metric-free; any `lam`). -/
 private theorem e06_f235_X0 (F : S0xFac 9 s0x_S24 x) {s t lam : ℝ} (hs : 0 < s) (ht : 1 < t)
     (h6 : x 4 - x 6 = lam • (x 5 - x 2))
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) : F.f 6 (x 6) < F.f 6 (x 0) := by
@@ -76,7 +76,7 @@ private theorem e06_f235_X0 (F : S0xFac 9 s0x_S24 x) {s t lam : ℝ} (hs : 0 < s
     by_contra hc; push Not at hc; nlinarith [mul_nonneg hs.le hc]
   linarith
 
-/-- (L659c) the E2 identity at point level. -/
+/-- The E2 identity at point level. -/
 private theorem e06_E2_X0 {s t lam d e f : ℝ} (h6 : x 4 - x 6 = lam • (x 5 - x 2))
     (h1 : (d + e + f - 1) • (x 1 - x 0) =
       f • (x 4 - x 0) + (e - 1) • (x 5 - x 0) - (e + lam * f) • (x 5 - x 2))
@@ -159,7 +159,7 @@ open Minimality.OffBandT2Cert Minimality.OffBandT2Res4 Minimality.OffBandT2Signs
 
 variable {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
 
-/-- (L659b, frame form) `q ⟪x2 - x3, x6 - x0⟫ = R1 + (q - 1) ⟪x6 - x0, x6 - x3⟫`, any metric. -/
+/-- (E3, frame form) `q ⟪x2 - x3, x6 - x0⟫ = R1 + (q - 1) ⟪x6 - x0, x6 - x3⟫`, any metric. -/
 private theorem e06_E3 (F : S0xFac 9 s0x_S24 x) (H : Facts (frameY x 1 0 2 6) s t) :
     frameY x 1 0 2 6 3 1 * ⟪x 2 - x 3, x 6 - x 0⟫ =
       pr (Gm x) (frameY x 1 0 2 6 0 - frameY x 1 0 2 6 6) (rho1 (frameY x 1 0 2 6)) +

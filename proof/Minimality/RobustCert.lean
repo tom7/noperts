@@ -7,27 +7,15 @@ public import Minimality.Type08Cases
 @[expose] public section
 
 /-!
-# Theorem 18.3 in the certificate forms: rims with ties
+# Rims with ties, in certificate form
 
-Every consumer of Theorem 7.3 in `UnimodalCert.lean`, `UniformTilt.lean`, `Type08Cases.lean` and
-`OctAxis.lean` with `IsCyclicUnimodal` (distinct unimodal corner depths) replaced by
-`IsRobustUnimodal` (ties allowed: weakly unimodal, no three equal, no level edge inside a run).
-The proofs are those of the distinct-depth forms with Theorem 18.3
-(`exists_firstOrderInward_of_robustUnimodal`) in place of Theorem 7.3.
+`IsCyclicUnimodal` (distinct unimodal corner depths) replaced by `IsRobustUnimodal` (ties allowed:
+weakly unimodal, no three equal, no level edge inside a run), using
+`exists_firstOrderInward_of_robustUnimodal`.
 
-* `exists_tiltCert_of_robustUnimodal`: the certificate form;
-* `isRupert_of_chords_robustUnimodal`, `isRupert_of_edgeChords_robustUnimodal`: Propositions
-  8.8 and 8.9 with ties;
-* `isRupert_of_edgeChords_uniform_robustUnimodal` (Lemma 16.27) and
-  **`isRupert_of_uniform_doubles_robustUnimodal`** (Theorem 18.1 in its tie form, §18.3:
-  "Theorem 18.1 holds with robustly unimodal in place of distinct and unimodal");
-* the determinant-test forms `isRupert_of_edgeView_robust`, `isRupert_of_vertexView_robust`,
-  `isRupert_of_edgeView_uniform_robust`.
-
-Sources of robust unimodality: `IsCyclicUnimodal.isRobustUnimodal`, `isRobustUnimodal_three`
-(triangle rims), `IsCcwPolygon.isRobustUnimodal_affine` (planar rims), and the limit forms
-`isRobustUnimodal_of_tendsto`, `isRobustUnimodal_of_tendsto_single_tie`, and the limit lemma
-(`LimitCert.lean`).
+* `IsRobustUnimodal.smul`: invariance under positive scaling;
+* `isRupert_of_edgeChords_robustUnimodal`: the edge crossing with a robustly unimodal rim;
+* `isRupert_of_edgeView_robust`: its determinant-test form.
 -/
 
 namespace Minimality
@@ -45,7 +33,7 @@ theorem IsRobustUnimodal.smul {k : ℕ} {z : ZMod k → ℝ} (hz : IsRobustUnimo
     have := hz.noLevelRun B a b c' d hab hbc hcd hdk (mul_left_cancel₀ hc.ne' e)
     simp only [mul_lt_mul_iff_right₀ hc]; exact this
 
-/-- **Theorem 18.3 at a rotated view.**  The rotated form of
+/-- **Robustly unimodal depths at a rotated view.**  The rotated form of
 `exists_firstOrderInward_of_robustUnimodal`: the points are given before rotating. -/
 private theorem exists_firstOrderInward_image_of_robustUnimodal (V : Finset ℝ³)
     (R : Matrix (Fin 3) (Fin 3) ℝ)
@@ -66,9 +54,9 @@ private theorem exists_firstOrderInward_image_of_robustUnimodal (V : Finset ℝ�
       exact hin v hv fun i h => hc i (by rw [h]))
     hz hnd
 
-/-- **Theorem 8.9 with a robustly unimodal `K_v`.**  As
+/-- **The edge crossing with a robustly unimodal `K_v`.**  As
 `isRupert_of_edgeChords_of_firstOrderInward`, with `K_v` robustly unimodal at `u₀` and
-without horizontal double normal (Theorem 18.3). -/
+without horizontal double normal. -/
 theorem isRupert_of_edgeChords_robustUnimodal (V M : Finset ℝ³) (R : Matrix (Fin 3) (Fin 3) ℝ)
     (hR : R ∈ SO3) {u₀ : ℝ³} {r : ℝ} (hr : 0 < r) (hRu : R.toEuclideanLin u₀ = r • ez)
     {k : ℕ} [NeZero k] (x : ZMod k → ℝ³) (i₀ : ZMod k) (w : ℝ³) (h : ℝ) (hwV : w ∈ V)
@@ -88,7 +76,7 @@ theorem isRupert_of_edgeChords_robustUnimodal (V M : Finset ℝ³) (R : Matrix (
         obtain ⟨hvw, hv'⟩ := mem_erase.mp hv
         exact hin v (mem_sdiff.mp hv').1 (mem_sdiff.mp hv').2 hvw hvx) hz hnd) hM
 
-/-- **Theorem 8.9 with a robustly unimodal `K_v`, at an edge view given by determinant
+/-- **The edge crossing with a robustly unimodal `K_v`, at an edge view given by determinant
 tests.**  Two faces share the edge `v w` (`v = x i₀`, `w = v − h u₀`); the cycle `x`
 passes all determinant tests at `u₀` (strictly convex, counterclockwise), every
 other point except the middles `M` and `w` is strictly inside, the depths

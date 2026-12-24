@@ -6,9 +6,9 @@ public import Mathlib.GroupTheory.CosetCover
 @[expose] public section
 
 /-!
-# Faces seen edge-on cost nothing: Proposition 8.8 (the flat-corner lemma)
+# Faces seen edge-on cost nothing (the flat-corner lemma)
 
-Proposition 8.8. At a view `u₀` along some faces' planes,
+At a view `u₀` along some faces' planes,
 each face projects to a segment (its *chord*, between two points `a`, `b`); its
 other points (the *middles*) project into the open chord. A middle `m` is
 `a + s (b − a) + δ u₀` with `0 < s < 1`: it differs from the point of the 3D
@@ -25,7 +25,7 @@ affine in the point: this determinant is the chord ends' values interpolated,
 plus `δ · det3 (b − a) (ω × u₀) u₀` (`det3_vel_middle`). The tilt
 `v = ω × u₀ + η v′` (`v′` off finitely many planes, `η` small) exposes exactly
 the middles for which that extra term is `≥ 0` (`exists_tilt_chords`). This
-replaces the paper's choice of quadrant, and needs no face structure: any set of
+needs no choice of quadrant and no face structure: any set of
 middles over chords works.
 -/
 
@@ -206,7 +206,7 @@ theorem exists_tilt_chords {ι : Type*} (I : Finset ι) (u₀ ω τ : ℝ³) (a 
   obtain ⟨η, hη⟩ := ((eventually_all_finset I).mpr key).exists
   exact ⟨g + η • v', hη⟩
 
-/-- **Proposition 8.8 (faces seen edge-on cost nothing).** Let `M ⊆ V` be the
+/-- **Faces seen edge-on cost nothing.** Let `M ⊆ V` be the
 middles at the view `u₀` (each over a chord `[a, b]` with a depth offset
 `δ ≠ 0`, `ChordMiddle`), and suppose every other point has a local certificate
 of strict inward motion at `u₀` under `(ω, τ)` (the polytope without its middles

@@ -13,7 +13,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 4000000
 
 /-!
-# s603: head altitude closer `AltA12t` (wall 126, rim `0 4 6 2 5`), REPORT601 Lean spec
+# Head altitude closer `AltA12t` (wall 126, rim `0 4 6 2 5`)
 
 View `B = β (x2 - x1) + γ (x6 - x1)` with `β = G22 - G12`, `γ = G11 - G12` (`G = Gm x`): it lies on
 the facet-126 wall and `⟪x2 - x1, B⟫ = ⟪x6 - x1, B⟫ = D12`.  Depths (relative to `x1`):

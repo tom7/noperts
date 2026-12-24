@@ -6,7 +6,7 @@ public import Minimality.OffBandDepths
 @[expose] public section
 
 /-!
-# s583: certificate-independent rows of the T2 low half (`OffBandETieLow`)
+# Certificate-independent rows of the T2 low half (`OffBandETieLow`)
 
 * `fin_low` (finite check), `low_of_view36`: at `u = x 6 - x 3`, on the four strict depth facts,
   Rupert or `z4, z5 ≤ z0`.
@@ -14,11 +14,7 @@ public import Minimality.OffBandDepths
   `D1..D4` (`z4, z5 ≤ z0` at `x 6 - x 3`, `z'4, z'5 ≤ z'0` at `x 2 - x 3`), all as
   `0 ≤ pr (Gm x) _ _` in the frame `frameY x 1 0 2 6`.
 
-Satisfiability (EXACT frame data, SAMPLED metric): the hypotheses are those of
-`OffBandDepths.offBand4`; the T2 shapes of s569 (`fable160/w569/t2_shapes.txt`, e.g. `F2_11717`)
-satisfy `CoreRestDomain`, Tail, `0 ≤ Lam2`, `0 ≤ LamD`, `g' < 0`.
-
-Lint: the T2 hypotheses `⟪N0, x3 - x6⟫ < 0`, `0 ≤ ⟪N2, x6 - x3⟫`, `sigma542 ≤ tau542`,
+The T2 hypotheses `⟪N0, x3 - x6⟫ < 0`, `0 ≤ ⟪N2, x6 - x3⟫`, `sigma542 ≤ tau542`,
 `sigma542 = 0`, `F.f 4 (x 5) ≤ F.f 4 (x 2)`, and the four strict facts and depth patterns are NOT
 needed (the strict facts come from `offBand4`; `0 ≤ ⟪N2, x6-x3⟫` only gave `g' ≤ 0`, and `g' < 0`
 is a hypothesis here).

@@ -4,7 +4,7 @@ public import MathlibSubset
 public import Minimality.Type29.Edge34
 
 /-!
-# Type 29: the pentagon `20564` at the far end of the line of `234` (A175, sections 2c and 2e)
+# Type 29: the pentagon `20564` at the far end of the line of `234`
 
 Setting: `Lt N a b h c e k s t`, `Cvx a b h c e k s t`, `t < 1`, `1 < s`, `0 < g = 1 + c - k`,
 `q = a * (1 - k) - c * (1 - h) ≤ 0`, `J = a * (k - 1) - h * c < 0`.
@@ -100,7 +100,7 @@ private lemma inner_N_Y (N : NF29 x) (L : Lt N a b h c e k s t) (v0 v1 v2 : ℝ)
   · simp [slk_346, ffp, ha', hb', hh', hc', he', hk', hs', ht']; ring
   · simp [slk_356, ffp, ha', hb', hh', hc', he', hk', hs', ht']; ring
 
-/-- **Row D (`A175.txt` §2e, `k < 1`)**: at `D = x 2 - x 3`, if `0 < ⟪B, D⟫`, `0 < ⟪C, D⟫`,
+/-- **Row D (`k < 1`)**: at `D = x 2 - x 3`, if `0 < ⟪B, D⟫`, `0 < ⟪C, D⟫`,
     and `0 < ⟪x 0 - x 5, D⟫`, then `⟪x 2 - x 4, D⟫ ≤ 0`. -/
 theorem row_D (N : NF29 x) (hN : IsNopert (univ.image x))
     (L : Lt N a b h c e k s t) (hg : 0 < 1 + c - k)
@@ -150,7 +150,7 @@ theorem row_D (N : NF29 x) (hN : IsNopert (univ.image x))
         | exact Or.inl (neg_pos.2 n8))
     hBD hCD h05D h24
 
-/-- **Row R (`A175.txt` §§2c, 2e, `1 ≤ k`)**: at `Rn = -((1 + c - k) • (x 4 - x 1) + e • (x 5 - x 1))`
+/-- **Row R (`1 ≤ k`)**: at `Rn = -((1 + c - k) • (x 4 - x 1) + e • (x 5 - x 1))`
     (a positive multiple of `R`), if `0 < ⟪B, Rn⟫`, `0 < ⟪C, Rn⟫`, and `0 < ⟪x 0 - x 5, Rn⟫`,
     then `⟪x 2 - x 4, Rn⟫ ≤ 0`. At `k = 1`, form `023` vanishes and `-P = x 4 - x 3` decides it. -/
 theorem row_R (N : NF29 x) (hN : IsNopert (univ.image x))

@@ -5,12 +5,12 @@ public import Minimality.Type29.ThetaHigh
 public import Minimality.Type29.WindowFinal
 
 /-!
-# Type 29: the theta-tail inputs imply the hypotheses of the A204 window scalar exclusion
+# Type 29: the theta-tail inputs imply the hypotheses of the window scalar exclusion
 
-`window_false_of_tail`: the reduced inputs `TailInputs` (A203 1a) with `2/5 < θ < 13/20`, `1/10 ≤ z`
+`window_false_of_tail`: the reduced inputs `TailInputs` with `2/5 < θ < 13/20`, `1/10 ≤ z`
 are inconsistent.  We derive all hypotheses of `WindowScalar.window_scalar_false`
-(`Y < 1`, `G > 0`, (1)-(4) of A204 1a) from `TailInputs` (A204 1a: `Y`, `T`, `G` are the `Ylo`, `Tcap`,
-`Gcap` of A203 section 3; the inequalities are transported along `Ylo ≤ y`, `T ≤ Tcap`, `Elo ≤ E`).
+(`Y < 1`, `G > 0`, (1)-(4)) from `TailInputs` (`Y`, `T`, `G` are its `Ylo`, `Tcap`, `Gcap`;
+the inequalities are transported along `Ylo ≤ y`, `T ≤ Tcap`, `Elo ≤ E`).
 -/
 
 @[expose] public section
@@ -21,7 +21,7 @@ namespace Minimality.H29.WindowOfTail
 
 open Minimality.H29
 
-/-! ### The Wall18 comparison (A203 section 3, (18)) in abstract atoms -/
+/-! ### The Wall18 comparison (18) in abstract atoms -/
 
 set_option maxHeartbeats 1000000 in
 private lemma wall18_abs (k θ z T v y ζ n m l d P D S H G K A0 : ℝ)
@@ -262,7 +262,7 @@ private theorem v_bound {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v
       mul_le_mul_of_nonneg_left e3 hS2.le]
   exact le_of_mul_le_mul_right e4 hA
 
-/-- `v (1-(1-y)T) ≤ l + y`: A203 section 3, the bound on `v` (monotone in `r ≤ y`). -/
+/-- `v (1-(1-y)T) ≤ l + y`: the bound on `v` (monotone in `r ≤ y`). -/
 private theorem v_y_bound {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ r) :
     v*(1-(1-y)*T) ≤ k*θ*z + y := by
   have hv2 := v_bound I

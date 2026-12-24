@@ -3,7 +3,7 @@ module
 public import Minimality.Type29.ThetaTails
 
 /-!
-# Type 29: the high-theta tail (A203 section 1b, 1d)
+# Type 29: the high-theta tail
 -/
 
 @[expose] public section
@@ -14,7 +14,7 @@ namespace Minimality.H29.ThetaTails
 
 noncomputable section
 
-/-- A203 1b: the two moving bounds (6), (7) in cleared form, for any `sg` with
+/-- The two moving bounds (6), (7) in cleared form, for any `sg` with
 `(1+(2z-1)θζ)² ≤ 4 sg`. -/
 theorem moving {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ r) (sg : ℝ)
     (hsg : (1 + (2*z-1)*θ*ζ)^2 ≤ 4*sg) :
@@ -87,7 +87,7 @@ theorem moving {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ r) 
     have e7 : (θ*(1+k*θ*z+z)*(y-θ*(1-z)))*z ≤ (sg*y)*z := by linarith [e5, e6]
     exact le_of_mul_le_mul_right e7 hz0
 
-/-- A203 (8) and (9), cleared: `(1-k)·E < k z (1-θ)(1+θz)` with
+/-- (8) and (9), cleared: `(1-k)·E < k z (1-θ)(1+θz)` with
 `E = U(1-z)+θz+kθzP`. -/
 private theorem wall9 {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ r) :
     (1-k)*((1-θ)*(1-z)+θ*z+k*θ*z*(1-θ+θ*z)) < k*z*(1-θ)*(1+θ*z) := by
@@ -189,7 +189,7 @@ private theorem wall9 {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y
   rw [hB] at X8
   linarith [X8]
 
-/-- `n < z` (A203 1b), from `wall9`. -/
+/-- `n < z`, from `wall9`. -/
 theorem n_lt_z {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ r) : 1 - k < z := by
   have h9 := wall9 I
   have hk0 : 0 < k := I.hh.trans I.hhk
@@ -214,7 +214,7 @@ theorem n_lt_z {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ r) 
     linarith only [mul_nonneg hUθ.le (sub_nonneg.2 hb), h9, a, hUθ, hb]
   linarith only [hc, b]
 
-/-- A203 (11): `t1/z < 1/(1+z/2)` in the form `(1-k)(1+z/2) < kz`. -/
+/-- (11): `t1/z < 1/(1+z/2)` in the form `(1-k)(1+z/2) < kz`. -/
 private theorem tail11 {k θ z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ : 13/20 ≤ θ) (hθ1 : θ < 1)
     (hz0 : 0 < z) (hz1 : z < 1)
     (h9 : (1-k)*((1-θ)*(1-z)+θ*z+k*θ*z*(1-θ+θ*z)) < k*z*(1-θ)*(1+θ*z)) :
@@ -247,7 +247,7 @@ private theorem tail11 {k θ z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ : 13/20 �
   by_contra hc; push Not at hc
   linarith only [h9, mul_le_mul_of_nonneg_left e4 hn0.le, mul_nonneg hUθ.le (sub_nonneg.2 hc)]
 
-/-- A203 (12), cleared (multiplied by `θ`), with `t = t1 k`. -/
+/-- (12), cleared (multiplied by `θ`), with `t = t1 k`. -/
 theorem far {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ r) :
     θ*(θ - (1-k)*z) ≤ (θ + t1 k*(1-θ) - (1-k)*z*θ)*y := by
   have hθ0 := I.hθ0
@@ -372,7 +372,7 @@ private theorem caseB {θ z n q y s : ℝ} (hθ : 13/20 ≤ θ) (hθ1 : θ < 1) 
   linarith only [a1, a2, hmul, hpoly]
 
 set_option maxHeartbeats 450000 in
-/-- A203 section 1d: the high-θ tail, `13/20 ≤ θ`, `1/10 ≤ z`, contradicts `TailInputs`. -/
+/-- The high-θ tail, `13/20 ≤ θ`, `1/10 ≤ z`, contradicts `TailInputs`. -/
 theorem high_false {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ r)
     (hθ : 13/20 ≤ θ) (hz : 1/10 ≤ z) : False := by
   have hk0 : 0 < k := I.hh.trans I.hhk

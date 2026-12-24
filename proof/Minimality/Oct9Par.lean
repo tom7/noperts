@@ -5,14 +5,14 @@ public import Minimality.Oct9Weak
 @[expose] public section
 
 /-!
-# Theorem 9.9, the parallel case `f = 0` (§9.6 of L9)
+# Octahedra, the parallel case `f = 0`
 
 With normalized labels (`κ_A, κ_B, κ_C > 0`), `f = g_a + g_b + g_c = 0`
 means that the opposite faces `abc` and `a'b'c'` are parallel.  Each pair `W`
-gives two weak quad edges (Lemma 9.6 with `f = 0`) that are not bad (same
-argument as §9.5).  By Lemma 9.11 (`isRupert_weak_edge`) each gives a passage
+gives two weak quad edges (with `f = 0`) that are not bad (same argument as in the
+generic case).  By `isRupert_weak_edge` each gives a passage
 unless it is touching or its lateral edge is parallel to the common normal;
-two touching edges give a passage by Lemma 9.4; and at most one edge of the
+two touching edges give a passage by `isRupert_of_touching_pair`; and at most one edge of the
 octahedron is parallel to the normal.
 -/
 
@@ -188,7 +188,7 @@ private theorem finset_perm_cab {a a' b b' c c' : ℝ³} :
     ({c, c', a, a', b, b'} : Finset ℝ³) = {a, a', b, b', c, c'} := by
   ext z; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
 
-/-- **§9.6 with `U = A` for the pair `C`**: all three pairs, and the count of
+/-- **The parallel case with `U = A` for the pair `C`**: all three pairs, and the count of
 lateral edges parallel to the normal. -/
 private theorem isRupert_octahedron_parallel_core {a a' b b' c c' : ℝ³}
     (h : IsOctahedron a a' b b' c c') (G : GaleData a a' b b' c c')
@@ -311,7 +311,7 @@ private theorem isRupert_octahedron_parallel_core {a a' b b' c c' : ℝ³}
     · exact (X23 s2 s3 x2 x3).elim
     · exact (X12 s1 s2 x1 x2).elim
 
-/-- **Theorem 9.9, case `f = 0`** (§9.6). -/
+/-- **Octahedra, case `f = 0`**. -/
 theorem isRupert_octahedron_parallel {a a' b b' c c' : ℝ³} (h : IsOctahedron a a' b b' c c')
     (G : GaleData a a' b b' c c') (hκa : 0 < galeD G.l G.m a a')
     (hκb : 0 < galeD G.l G.m b b') (hκc : 0 < galeD G.l G.m c c')

@@ -25,7 +25,7 @@ variable {x : Fin 7 → ℝ³}
 private theorem vol3_self' (a b : ℝ³) : vol3 a b a = 0 := by
   simp only [vol3]; ring
 
-/-! ## (A) the rim `0625` closer (A38 sec. 2) -/
+/-! ## (A) the rim `0625` closer -/
 
 def rimM0625 : ZMod 4 → Fin 7 := ![0, 6, 2, 5]
 private theorem rimM0625_inj : Function.Injective rimM0625 := by decide
@@ -83,7 +83,7 @@ theorem rd_pf_yf' : 0 < Yf x 3 2 * Yf x 5 0 - Yf x 3 0 * Yf x 5 2 := by
   have := rd_pf_pos F
   rw [(yf_obl F 3).1, (yf_obl F 3).2.2, (yf_obl F 5).1, (yf_obl F 5).2.2]; exact this
 
-/-- `K >= 0` on `q < 1` (A38 2c). -/
+/-- `K >= 0` on `q < 1`. -/
 theorem K_nonneg' (hCR : CoreRestDomain x F s t) (hr : 1 < Yf x 3 2) (hq : Yf x 3 1 < 1) :
     0 ≤ Kc F := by
   obtain ⟨e1, e2⟩ := Kc_eqs F
@@ -138,12 +138,12 @@ end common
 
 /-! ## (C) the residue `FEnd` and the reduction -/
 
-/-- A38 3a (the rows derived here): `q = 1`, `t >= 1`, `e < 1`, `N.P = 0` (`b3 = b2`), `L > 0 > K`, `L = -w K`. -/
+/-- The residue `FEnd`: `q = 1`, `t >= 1`, `e < 1`, `N.P = 0` (`b3 = b2`), `L > 0 > K`, `L = -w K`. -/
 def FEnd (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (t : ℝ) : Prop :=
   Yf x 3 1 = 1 ∧ 1 ≤ t ∧ Yf x 5 1 < 1 ∧ ⟪x 5 - x 0, x 3 - x 2⟫ = 0 ∧
     Kc F < 0 ∧ 0 < Lc F ∧ Lc F = -(omega3 x) * Kc F
 
-/-- the `t < 1` part of leaf f (A38 sec. 1a + 2: hand proof, NOT formalized here). -/
+/-- the `t < 1` part of leaf f, stated as a Prop (not proved in this file). -/
 def TLt1Closed : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), C2Asm.C2Ctx x F s t →
     0 < ⟪F.N 3, C2E9.bE9 x⟫ → C2CrownA.Cell2TieRes x → t < 1 → False
@@ -205,7 +205,7 @@ theorem fend_of (C : C2Asm.C2Ctx x F s t) (hq1 : Yf x 3 1 = 1)
 
 end red
 
-/-- **Reduction of leaf f** (A38): modulo the hand-proved `t < 1` closure and the emptiness of `FEnd`,
+/-- **Reduction of leaf f**: modulo the `t < 1` closure (`TLt1Closed`) and the emptiness of `FEnd`,
 `C2ResTie` holds.  The `q < 1`, `t >= 1` part is proved here (`q_lt1_t_ge1`). -/
 theorem c2ResTie_of (hT : TLt1Closed) (hF : FEndEmpty) : A11.C2ResTie := by
   intro x F s t C hk hres

@@ -22,7 +22,7 @@ namespace Minimality.A38b
 
 variable {x : Fin 7 → ℝ³}
 
-/-! ## A. `b2 > 0` on the crown for `a > 1` (A38 sec. 1a) -/
+/-! ## A. `b2 > 0` on the crown for `a > 1` -/
 
 theorem inner_EE (x : Fin 7 → ℝ³) : ⟪x 2 - x 0, x 2 - x 0⟫ = A025 x + B025 x := by
   rw [show x 2 - x 0 = (-1 : ℝ) • (x 0 - x 1) + (1 : ℝ) • (x 2 - x 1) + (0 : ℝ) • (x 6 - x 1) by module,
@@ -145,7 +145,7 @@ private theorem exists_h (α β w : ℝ) (hα : 0 < α) (hw : 0 < w) (h : 0 < α
   · rw [div_lt_iff₀ hα] at h3; linarith
   · rw [lt_div_iff₀ hw] at h2; linarith
 
-/-- the tilt `d = B + h A`, `0 < h < 1/w`, with `n2, n3 > 0` and `E . d > 0` (A38 sec. 1a, `b2 = 0`). -/
+/-- the tilt `d = B + h A`, `0 < h < 1/w`, with `n2, n3 > 0` and `E . d > 0` (the case `b2 = 0`). -/
 theorem exists_tiltB {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hRN : G13Corner3Proof.RN7 x F) (hk3 : 0 < ⟪F.N 3, bE9 x⟫) :
     ∃ d : ℝ³, 0 < ⟪F.N 2, d⟫ ∧ 0 < ⟪F.N 3, d⟫ ∧ ⟪x 0, d⟫ < ⟪x 2, d⟫ := by
@@ -177,7 +177,7 @@ theorem exists_tiltB {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain 
     rw [inner_sub_left] at e
     linarith
 
-/-- **`b2 > 0` on the crown (A38 sec. 1a)**: `LexAny ∨ b2 > 0`; no hypothesis on `a` or `d`,
+/-- **`b2 > 0` on the crown**: `LexAny ∨ b2 > 0`; no hypothesis on `a` or `d`,
 but `n3 . bE9 > 0`. -/
 theorem b2_lex_gen {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hRN : G13Corner3Proof.RN7 x F) (hr : 1 < Yf x 3 2) (hk3 : 0 < ⟪F.N 3, bE9 x⟫) :
@@ -404,7 +404,7 @@ example : pairsRU 4 [(3, 0), (0, 1)] = true := by decide
 example : pairsRU 4 [(2, 1), (3, 2)] = true := by decide
 example : pairsRU 5 [(2, 1), (3, 2), (4, 0)] = true := by decide
 
-/-! ## C. `d <= 1`: `(C - A) . M > 0` (A38 sec. 2b, (7)) -/
+/-! ## C. `d <= 1`: `(C - A) . M > 0` -/
 
 theorem pure_2b (w g G01 G02 G11 G12 G22 a b c d e f m : ℝ) (hw : 0 < w)
     (h01 : G01 ≤ 0) (h02 : G02 ≤ 0) (h12 : G12 ≤ 0)
@@ -497,7 +497,7 @@ theorem ll3_tie {b d e : ℝ³} {v w : Fin 7} (h0 : ⟪x v, b⟫ = ⟪x w, b⟫)
     (h2 : ⟪x v, e⟫ < ⟪x w, e⟫) : LL x b d e v w :=
   Or.inr ⟨by simpa [sub_eq_zero] using h0.symm, Or.inr ⟨by simpa [sub_eq_zero] using h1.symm, by simpa using h2⟩⟩
 
-/-! ## D. `d > 1`, `b4 <= 0`: the `N` view (A38 sec. 2a) -/
+/-! ## D. `d > 1`, `b4 <= 0`: the `N` view -/
 
 theorem close_N {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hRN : G13Corner3Proof.RN7 x F) (hr : 1 < Yf x 3 2) (hb2 : 0 < ⟪x 5 - x 0, x 2 - x 0⟫)

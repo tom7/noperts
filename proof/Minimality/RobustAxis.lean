@@ -7,23 +7,16 @@ public import Minimality.RobustUnimodal
 @[expose] public section
 
 /-!
-# The octahedral axis test with depth ties (Theorem 18.3 for triangle and 4-corner rims)
+# Ties on a 4-corner rim
 
-The vertex-crossing test of Theorem 13.7 (`isRupert_axisTest_core`, `OctAxis.lean`) has a
-triangle rim `a' b b'` or a quadrilateral rim `a' b a b'`.  It asked for distinct depths of the
-four corners.  With Theorem 18.3 (`isRupert_of_vertexView_robust`) ties are allowed as long as
-the rim stays robustly unimodal (§18.0, §18.4):
-* a triangle is robustly unimodal unless its three depths are equal
-  (`isRobustUnimodal_three`);
-* a quadrilateral whose diagonals are not depth-separated is robustly unimodal unless three
-  depths are equal or a level edge lies inside a monotone run (`isRobustUnimodal_quad`).
+A quadrilateral rim whose diagonals are not depth-separated is robustly unimodal unless three
+depths are equal or a level edge lies inside a monotone run.
 
 `QuadTie z₀ z₁ z₂ z₃` collects these two exclusions for the 4-cycle `z₀ z₁ z₂ z₃`; it is
-implied by distinct depths (`QuadTie.of_nodup`).  Allowed: a tie between opposite corners, a
-level edge at the top or the bottom, and any tie between two corners of the triangle rim.
+implied by distinct depths.  Allowed: a tie between opposite corners, and a level edge at the top
+or the bottom.
 
-* `isRupert_axisTest_core_robust`, `isRupert_axisTest_robust`: the forms of
-  `isRupert_axisTest_core`, `isRupert_axisTest` with `QuadTie` in place of distinct depths.
+* `isRobustUnimodal_quad`: non-separated diagonals and `QuadTie` give robust unimodality.
 -/
 
 namespace Minimality

@@ -9,30 +9,32 @@ public import Minimality.DepthSeparated
 # Sliding along a face circle: depth-separated pairs and persistent double normals
 
 `Slide.lean` slides the view along a face circle with a rim that is unimodal along the
-slide (Theorem 7.3), and excludes horizontal double normals through the bad directions of
+slide (`hasHorizontalDoubleNormal_of_forces`), and excludes horizontal double
+normals through the bad directions of
 pairs of rim edges (`NoBadNormal`).  Two refinements, both used in type 08:
 
 * **Depth-separated pairs (Lemma H (c)).**  The five-corner rim `K_v ∪ {m}` of Lemma H may
-  be two-peaked but have a depth-separated parallel pair `(e, x)`; then Theorem 8.10 replaces
-  Theorem 7.3.  The pair is stated in space at the view `u` (`DepthSepAt`), orientation-free
+  be two-peaked but have a depth-separated parallel pair `(e, x)`; then the depth-separated criterion
+  (`hasHorizontalDoubleNormal_of_forces_depthSeparated`) replaces the
+  unimodal one.  The pair is stated in space at the view `u` (`DepthSepAt`), orientation-free
   and strict, so a pair at the edge view `u₀` persists along the slide
   (`eventually_depthSepAt`).
 * **Persistent double normals (Lemma X).**  A bad direction `l` of a pair of rim edges that
   is normal to the face (both edges parallel to it, say) only matters if a horizontal double
   normal along `l` can occur at all: a point `Y'` of one edge minus a point `Y` of the other
-  is a nonzero multiple of `l` (the feet of the double normal lie on the edges).  Lemma 7.4 by
-  edges gives these feet (`exists_pairDir_of_hdn'`), and `NoBadNormalR` asks, for each bad
+  is a nonzero multiple of `l` (the feet of the double normal lie on the edges).  The bad directions by
+  edges give these feet (`exists_pairDir_of_hdn'`), and `NoBadNormalR` asks, for each bad
   direction normal to the face, only that there are none (`NoFeet`).  For two edges parallel
-  to the face this is exactly the paper's "the double normal persists along the circle": the
+  to the face this says that "the double normal persists along the circle": the
   feet exist iff the orthogonal projections of the two edges onto the face meet.
 
 * `DepthSepAt`, `DepthSepAt.neg`, `isDepthSeparatedPair_of_depthSepAt`: the pair in space
   and on the screen (`IsDepthSeparatedPair`).
 * `NoFeet`, `exists_pairDir_of_hdn'`, `NoBadNormalR`, `NoBadNormal.toR`,
   `NoBadNormalR.of_span`.
-* `isRupert_of_chordViewG`, `isRupert_of_chordViewG_or`: Proposition 8.8 at a view from
-  determinant tests, with a unimodal rest (Theorem 7.3) or a depth-separated pair (Theorem
-  8.10), double normals excluded through `pairDirs` and `NoFeet`.
+* `isRupert_of_chordViewG`, `isRupert_of_chordViewG_or`: edge-on faces at a view from
+  determinant tests, with a unimodal rest or a depth-separated pair, double
+  normals excluded through `pairDirs` and `NoFeet`.
 * `isRupert_of_slideG`: the slide with `NoBadNormalR`, unimodal along the slide or with a
   depth-separated pair (no distinct depths needed for the latter).
 * `UniOrSep` (strictly unimodal at `u₀`, or a depth-separated pair at `u₀`) and
@@ -46,7 +48,7 @@ open Finset Filter
 
 /-! ### Depth-separated pairs in space -/
 
-/-- **A depth-separated parallel pair at the view `u`, in space** (Theorem 8.10, strict
+/-- **A depth-separated parallel pair at the view `u`, in space** (strict
 form).  For the edge `e = [x a, x (a + 1)]` of the cycle `x`, the vertex `x c` is strictly
 the farthest from the line of `e` on the screen (every other vertex `x j` gives
 `det3 e (x j − x c) u` of the sign opposite to `det3 e (x c − x a) u`; this is
@@ -145,7 +147,7 @@ theorem isDepthSeparatedPair_of_depthSepAt {R : Matrix (Fin 3) (Fin 3) ℝ} (hR 
     · exact Or.inr ⟨fun s hs hs' => mul_lt_mul_of_pos_left (h1 s hs hs') hri,
         fun s hs hs' => mul_lt_mul_of_pos_left (h2 s hs hs') hri⟩
 
-/-! ### Lemma 7.4 by edges, with the feet of the double normal -/
+/-! ### Bad directions by edges, with the feet of the double normal -/
 
 /-- **No feet along `l`**: no point of the edge `j` minus a point of the edge `i` is a
 nonzero multiple of `l`.  For a direction `l` normal to a plane and two edges parallel to
@@ -155,7 +157,7 @@ def NoFeet {k : ℕ} [NeZero k] (x : ZMod k → ℝ³) (i j : ZMod k) (l : ℝ³
   ¬ ∃ Y ∈ segment ℝ (x i) (x (i + 1)), ∃ Y' ∈ segment ℝ (x j) (x (j + 1)), ∃ r : ℝ,
     r ≠ 0 ∧ Y' - Y = r • l
 
-/-- **Lemma 7.4 by edges, with feet.**  As `exists_pairDir_of_hdn`; moreover the double
+/-- **Bad directions by edges, with feet.**  As `exists_pairDir_of_hdn`; moreover the double
 normal runs along the bad direction `l`: a point of the edge `j` minus a point of the edge
 `i` is a nonzero multiple of `l` (`¬ NoFeet`). -/
 theorem exists_pairDir_of_hdn' {k : ℕ} [NeZero k] (R : Matrix (Fin 3) (Fin 3) ℝ) (hR : R ∈ SO3)
@@ -265,11 +267,11 @@ def NoBadNormalR {k : ℕ} [NeZero k] (x : ZMod k → ℝ³) (u₀ e : ℝ³) : 
   ∀ i j, ¬ EdgesApart (fun m => ⟪x m, u₀⟫) i j → ∀ l ∈ pairDirs x i j,
     ⟪l, u₀⟫ ≠ 0 ∨ ⟪l, e⟫ ≠ 0 ∨ NoFeet x i j l
 
-/-! ### Proposition 8.8 at a view and along a slide -/
+/-! ### Edge-on faces at a view and along a slide -/
 
-/-- **Proposition 8.8 at a view given by determinant tests, unimodal or depth-separated.**
-As `isRupert_of_chordView`, with Theorem 7.3 (distinct unimodal depths) or Theorem 8.10 (a
-depth-separated pair, `DepthSepAt`), and double normals excluded through `pairDirs` and
+/-- **Edge-on faces at a view given by determinant tests, unimodal or depth-separated.**
+As `isRupert_of_chordView`, with distinct unimodal depths or a
+depth-separated pair (`DepthSepAt`), and double normals excluded through `pairDirs` and
 `NoFeet`. -/
 theorem isRupert_of_chordViewG (V M : Finset ℝ³) (u : ℝ³) (hu : u ≠ 0) {k : ℕ} [NeZero k]
     (x : ZMod k → ℝ³) (hxV : ∀ i, x i ∈ V) (hxM : ∀ i, x i ∉ M) (hk : 3 ≤ k)
@@ -473,8 +475,8 @@ theorem eventually_depthSepAt {k : ℕ} [NeZero k] {x : ZMod k → ℝ³} {u₀ 
   · exact Or.inr ⟨fun s hs hs' => ht _ _ (h1 s hs hs'), fun s hs hs' => ht _ _ (h2 s hs hs')⟩
 
 /-- **The rim condition of the slides of Lemma H**: at the edge view `u₀` the rim is
-strictly unimodal (Theorem 7.3 along the slide), or it has a depth-separated pair
-(Theorem 8.10 along the slide; Lemma H (c)). -/
+strictly unimodal along the slide, or it has a depth-separated pair
+along the slide (Lemma H (c)). -/
 def UniOrSep {k : ℕ} [NeZero k] (x : ZMod k → ℝ³) (u : ℝ³) : Prop :=
   StrictUnimodal (fun i => ⟪x i, u⟫) ∨ ∃ a c : ZMod k, DepthSepAt x u a c
 

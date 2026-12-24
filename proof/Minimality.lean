@@ -54,7 +54,6 @@ public import Minimality.DepthSepTorque
 public import Minimality.Type02SAT.Main
 public import Minimality.Type02Frame
 public import Minimality.Type02X
-public import Minimality.Type02V12
 public import Minimality.Type29.GA
 public import Minimality.A33Rows
 public import Minimality.B2Pos

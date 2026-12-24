@@ -9,7 +9,7 @@ public import Minimality.Type29Faces
 # S0X-D: demonstration, a type-29 edge-view leaf through the type-free interface
 
 Facets of type 29 (Lean order) `A..I = 012 015 023 035 124 1456 234 346 356` as an `S0xFac`.
-Leaf `s05:1235[BvDv]` (SIL/packages.md §2.4): view `x 5 - x 0`; `B = 015`, `D = 035` edge-on and
+Leaf `s05:1235[BvDv]` is used here: view `x 5 - x 0`; `B = 015`, `D = 035` edge-on and
 tilted down; `A−, C−` (through 0), `F+, I+` (through 5) forced; literals `E+ G+ H+`; cycle `1 2 3 5`
 (edges 12 E/A, 23 G/C, 35 I/D, 51 F/B); depths `RobUni` (or `Uni`, via `s0x_robUni_of_uni`).
 -/

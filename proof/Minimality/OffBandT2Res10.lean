@@ -5,7 +5,7 @@ public import Minimality.OffBandT2Res9
 @[expose] public section
 
 /-!
-# s663: the B piece of the f4 tie (`rim_f4tie`, `lexAny_f4tie_B`) and `OffBandT2Residual10`
+# The B piece of the f4 tie (`rim_f4tie`, `lexAny_f4tie_B`) and `OffBandT2Residual10`
 -/
 
 set_option autoImplicit false

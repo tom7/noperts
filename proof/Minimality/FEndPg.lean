@@ -54,7 +54,7 @@ theorem pgCtx_of_fctx (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : A41f2.FCtx x F s
     rw [n5_u F]; exact mul_neg_of_pos_of_neg hpd hf5
   exact ⟨hF, hO, hq1, ht1, hNP, hN5, hu5.le, Or.inl hu5⟩
 
-/-- leaf f, `FEnd`: the three strata, modulo the single sign `B* >= 0` (A41 sec. 2a (4)). -/
+/-- leaf f, `FEnd`: the three strata, modulo the single sign `B* >= 0`. -/
 theorem fend_strata_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (C : A41f2.FCtx x F s t)
     (hB : 0 ≤ ⟪x 2 - x 5, x 5 - x 0⟫) : Orth235 x F ∨ Copl2456 x ∨ Perp34_256 x :=
   PgAsm.pge_sweep' F (pgCtx_of_fctx F C hB)

@@ -10,12 +10,9 @@ public import Minimality.TailFlipFacet
 @[expose] public section
 
 /-!
-# s678: Farkas converse, edge view E04, and the reduced `w63` tie Prop
+# A lexicographic comparison
 
-1. `sector_of_perp`, `farkas2`: two-generator Farkas / Gordan converse in any real inner product space;
-   `cone_of_no_sector`: its instance at `(-N0, N8, x4 - x0)` (converse of `no_sector_of_cone`).
-2. `e04_rim` (L6a): edge view `(x4 - x0, x1 - x0, x2 - x0)` on the cone stratum with `al > 0`.
-3. `TailFacetTieW63Open''`, `W63Open'_of`.
+`lexLt3_or_of_ne`: two distinct lex triples are strictly comparable.
 -/
 
 set_option autoImplicit false

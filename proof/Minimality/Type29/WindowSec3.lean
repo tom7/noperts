@@ -3,8 +3,8 @@ module
 public import Minimality.Type29.WindowScalar
 
 /-!
-# A204 section 3 (moving contradiction for k ≥ .62)
-Reductions (from (3), (4) of A204) are proved; the pure-real inequalities are
+# The moving contradiction for k ≥ .62
+Reductions (from (3), (4) of the window exclusion) are proved; the pure-real inequalities are
 separate lemmas, all proved.
 -/
 

@@ -3,7 +3,7 @@ module
 public import Minimality.Type29.ThetaTails
 
 /-!
-# Type 29: the low-theta tail (A203 section 1b (6), 1c)
+# Type 29: the low-theta tail
 -/
 
 @[expose] public section
@@ -15,7 +15,7 @@ namespace Minimality.H29.ThetaTails
 noncomputable section
 
 set_option maxHeartbeats 2000000 in
-/-- A203 (6), with `Σ` replaced by any `sg` dominating `Q^2/4`. -/
+/-- (6), with `Σ` replaced by any `sg` dominating `Q^2/4`. -/
 private theorem six {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ r) (sg : ℝ)
     (hsg : (1 + (2 * z - 1) * θ * ζ) ^ 2 / 4 ≤ sg) :
     y ≤ θ * (1 - z) + k * P θ z * sg / (S k θ z + z) := by
@@ -94,7 +94,7 @@ private theorem six {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y �
     rw [le_div_iff₀ (by positivity)]; exact h9
   linarith
 
-/-- A203 (10) for any `θ ≤ 2/5`: `n < 4/9`. -/
+/-- (10) for any `θ ≤ 2/5`: `n < 4/9`. -/
 private theorem ten {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ r) (hθ : θ ≤ 2 / 5) :
     5 / 9 < k := by
   have hk0 : 0 < k := lt_trans I.hh I.hhk
@@ -188,7 +188,7 @@ private theorem aux_fin {n z θ S P : ℝ} (hθ0 : 0 < θ) (hθ1 : θ < 1) (hz0 
   linarith only [h3, h4, h5]
 
 set_option maxHeartbeats 0 in
-/-- A203 `n < z` (from the Wall18 comparison (8)). -/
+/-- `n < z` (from the Wall18 comparison (8)). -/
 private theorem n_lt_z {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ r) : 1 - k < z := by
   have hk0 : 0 < k := lt_trans I.hh I.hhk
   have hz0 := I.hz0

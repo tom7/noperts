@@ -6,11 +6,11 @@ public import Minimality.OffBandT2Pa
 @[expose] public section
 
 /-!
-# s615: the ninth T2 row N5 and the 9-row certificate
+# The ninth T2 row N5 and the 9-row certificate
 
 `N5 := 0 ≤ <x0 - x4, x5 - x2>_G`, a conv-pair row on the rim `y0234 = [x0, x2, x3, x4]` at the closure ray
 `rho5 = x5 - x2` (on the tie `sigma542 = 0`, a vertex ray of the c0234 cell: planes (0,2,5), (2,3,5) and the tie).
-The two shape facts `F1 = c(e-1) - b f > 0`, `F2 = det(x4-x3, x1-x3, x5-x2) > 0` are proved here (s616 identities
+The two shape facts `F1 = c(e-1) - b f > 0`, `F2 = det(x4-x3, x1-x3, x5-x2) > 0` are proved here (identities
 `(a+b+c-1) F1 = b a2 + c X`, `(a+b+c-1) F2 = a2 (a t + b (s+t-1)) + c sigma`).  The perturbation direction for the
 closure is `x5 - x4` (positive on all six rows that can vanish at `rho5`).
 -/
@@ -25,7 +25,7 @@ namespace Minimality.OffBandT2Res4
 open scoped Topology Matrix
 open Finset Filter Minimality Minimality.RimCell Minimality.T24.ResidueRows Minimality.TailRowsE
 
-/-! ## (1) The shape facts F1, F2 (s616) -/
+/-! ## (1) The shape facts F1, F2 -/
 
 theorem f1_pos_T2 {a b c d e f : ℝ} (hb : 0 < b) (hc : 0 < c) (hac : 1 ≤ a + c)
     (ha2 : 0 < c*(d+e-1) - f*(a+b-1)) (hX : 0 ≤ (e-1)*(a+c-1) - b*(d+f)) :

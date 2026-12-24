@@ -11,19 +11,11 @@ public import Minimality.SlideDS
 @[expose] public section
 
 /-!
-# Type 18: `V` on the hyperplane `ClassH`, Theorem 27.41 Step 4 (stage M6)
+# Type 18: the torque of a depth-separated pair at a view
 
-The summary and the open special position are in the comment at the end.
-
-Setting.  Labels `(v, xa, m1+, m1-, xb, m2+, m2-) = (5, 3, 0, 6, 4, 1, 2)`.  On `ClassH` the
-perpendicular from `xb` to the line `m1+ m1-` is horizontal at `uV`, so `F1`'s circle has a persistent
-double normal.  Step 4 slides along `Δ = 014`'s circle instead: `u_η = uV + η eD`,
-`eD = m1+ - xb` (the sign that shows `v`, hides `xa`).  `m2+` is `Δ`'s middle, hidden, exactly:
-`m2+ = (1 - s') m1+ + s' xb - u_η`, `s' = sp - η`.  The rim of `conv(V - {m2+})` at `u_η` is
-`(m1+, v, m1-, m2-, xb)` (rim `N4`, `D2p < 0`) or `(m1+, v, m1-, xb)` (rim `Nt`, `D2p > 0`).
-At `η = 0` the antipodal corner `xb` and the edge `e` of the chain `m1+, v, m1-` that crosses the
-level of `xb` form a depth-separated pair; by `isRupert_of_chordView_torque` it suffices that the
-torque of this pair is nonzero for small `η`.
+`torque3` is the torque, in space, of the parallel pair formed by an edge and a corner of a cycle of points
+at a view.  `isRupert_of_chordView_torque`: at a view where the points off the cycle are middles over chords
+and the pair is depth-separated, a nonzero torque gives a passage.
 -/
 
 namespace Minimality
@@ -129,11 +121,11 @@ private theorem pairInterior_of_depthSepAt {R : Matrix (Fin 3) (Fin 3) ℝ} (hR 
     linarith
   exact ⟨key _ hc1, key _ hc2⟩
 
-/-- **Proposition 8.8 at a view, depth-separated with nonzero torque** (no `pairDirs`/`NoFeet`
+/-- **Middles over chords at a view, depth-separated with nonzero torque** (no `pairDirs`/`NoFeet`
 hypothesis: `isRupert_of_chordViewG` with the `DepthSepAt` branch and `hnd` replaced by the torque).
 Proof: `exists_rotation_to_ez_pos`, `isDepthSeparatedPair_of_depthSepAt`, `pairInterior_of_depthSepAt`
-(below), `pairTorque_rot_eq` (below), `isRupert_of_chords_depthSeparated_torque`; the first five
-hypotheses are those of `isRupert_of_chordViewG` (~80 lines of copy). -/
+(above), `pairTorque_rot_eq` (above), `isRupert_of_chords_depthSeparated_torque`; the first five
+hypotheses are those of `isRupert_of_chordViewG`. -/
 theorem isRupert_of_chordView_torque (V M : Finset ℝ³) (u : ℝ³) (hu : u ≠ 0) {k : ℕ} [NeZero k]
     (x : ZMod k → ℝ³) (hxV : ∀ i, x i ∈ V) (hxM : ∀ i, x i ∉ M) (hk : 3 ≤ k)
     (hcyc : ∀ i j, j ≠ i → j ≠ i + 1 → 0 < det3 (x (i + 1) - x i) (x j - x i) u)
@@ -170,8 +162,6 @@ theorem isRupert_of_chordView_torque (V M : Finset ℝ³) (u : ℝ³) (hu : u �
 
 end Minimality
 
-/-! ### Frame form of the view theorem -/
-
 namespace Minimality.CaseC18
 
 open Finset Filter Minimality.CaseC09
@@ -181,8 +171,6 @@ namespace Frame7
 variable {x : Fin 7 → ℝ³} (F : Frame7 x)
 
 end Frame7
-
-/-! ### Type 18: the slide on `Δ`'s circle -/
 
 section pent
 variable {α : Type*} (c0 c1 c2 c3 c4 : α)
@@ -216,43 +204,8 @@ end Frame7
 namespace Frame18
 variable {x : Fin 7 → ℝ³} (F : Frame18 x)
 
-/-! The triangle rim `Nt` (`D2p > 0`): on `Δ`'s circle the rim of `conv(V - {m2+})` is the
-4-cycle `(m1+, v, m1-, xb) = (0, 5, 6, 4)`; `m2-` (vertex 2) and `xa` (vertex 3) are interior. -/
-
 end Frame18
 
 end Minimality.CaseC18
-
-/-!
-## Summary
-
-Paper: FEWER-FACES-PROOFS.md Theorem 27.41 Step 4 (~16932), Lemma 22.4, Theorem D.
-
-* Generic: `torque3` (the pair's torque in space), `pairTorque_rot_eq`, `pairInterior_of_depthSepAt`,
-  `eventually_torque3_ne_zero`, `isRupert_of_chordView_torque` (Proposition 8.8 at a view with a
-  depth-separated pair of nonzero torque; no hypothesis on other double normals).
-* `Frame7.rupert_vertex_torque`: the frame form (`rupert_vertex_or_rim` with `DepthSepAt` and the
-  torque instead of robust unimodality and `NoHDNRim`), `depthSepAt_of_frame`, `torque3_frame`.
-* The slide is `u_η = uV + η eD`, `eD = m1+ - xb` (it shows `v`, hides `xa`; `m2+` is hidden exactly,
-  `mid_m2p_D`).  Tests: `N4D_cyc_ev`/`N4D_rest_ev` (pentagon `(m1+, v, m1-, m2-, xb)`),
-  `NtD_cyc_ev`/`NtD_rest_ev` (4-cycle `(m1+, v, m1-, xb)`); at `η = 0` exactly the tests with `v` (or `xa`)
-  collinear with the chord vanish, with derivative `hp tm + tp hm`, `hm tp + tm hp`, `hp`, `hm`.
-* `classH_depth_trichotomy`: on `ClassH`, `(hp + hm)(dV 0 - dV 4) = hp B`, `(hp + hm)(dV 4 - dV 6) = hm B`
-  with `B = A11 tp (1 - sp)(tp - tm) + g (hp + hm)(hp (1 - sp) - kp)`.  `N4D_pair`/`NtD_pair`: the pair
-  (`c = xb`; `e = [m1+, v]` if `B > 0`, `e = [v, m1-]` if `B < 0`) is depth-separated at `uV` and its torque
-  satisfies `torque * G(D, uV) = -a12 g hp tp kp` resp. `-a12 g hm Vp` (an identity; `ClassH` is used only
-  for the depth order).  `z(m2-)` vs `z(xb)` comes from `vN4_A` and `hB`.
-* `vN4_classH_rupert`, `vNt_classH_rupert`, `Vside_classH`.  The final `CaseC18Special'` and
-  `Frame18.isRupert_of_not_special'` are in `CaseC18M.lean` (the section 35 versions were removed).
-
-## The level chord
-
-`ClassH` with `dV 0 = dV 6` (the chord `m1+ m1-` level at `uV`, hence also `xb`): there `xb` is not
-strictly between `m1+` and `m1-`, `DepthSepAt` fails at `η = 0`.  For the 4-cycle rim `hA ∧ hB` exclude
-it.  For the triangle rim this slide cannot remove it (the depths split at first order by
-`G(·, eD)`, `G(m1- - xb, eD) = a11 tm tp - a12 (tm + tp) + a22 - g hm hp`, and `xb` need not lie between).
-It is closed by Theorem LC in `CaseC18Level.lean` (`vNt_level_rupert`, a tilt along `F1`'s circle plus
-`e_y`), which gives `Vside_classH_any` without the `hlev` hypothesis.
--/
 
 end

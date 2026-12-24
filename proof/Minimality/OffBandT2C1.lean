@@ -7,7 +7,7 @@ public import Minimality.OffBandT2Assemble
 @[expose] public section
 
 /-!
-# s619: cell C1 of the 9-row T2 certificate (closed form, s618)
+# Cell C1 of the 9-row T2 certificate (closed form)
 
 On the tie `tie = det(x4-x3, x6-x3, x2-x5) = 0` (`= -sigma542`) the four rows `D1, Lab, P4, N5`
 combine to the rank-one form `hd5 * L * <e0, x3 - x4>_G`, with `L = c X` (`gam > 0`, label L8)
@@ -207,12 +207,12 @@ theorem certOK9_C1_Y {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
   have hF1 : 0 < F1c (shY Y) := (f12_Y H hs1 hσ hτ hA4).2.1
   exact certOK9_C1 _ hx H.p42 H.p52 hpa hhd5 hB4 hT1 hF1 hL (by rw [htie, hσ, neg_zero])
 
-/-! ## (6) The owed fact `X > 0` on `gam > 0`: true for `t ≤ 1`, false in general
+/-! ## (6) `X > 0` on `gam > 0`: true for `t ≤ 1`, false in general
 
 Identity (no hypotheses): `d gam = a f (t-1) E - (c d s + f (t-1)) X + f (t-1) Y'` with
 `E = d+e+f-1`, `Y' = (c-1)(d+e-1) - f(a+b)` (so `sigma = (s-1) X + t Y'`, `E = a2 - Y'`).  On
 `X = 0` the tie forces `Y' = 0`, hence `d gam = a f (t-1) a2`: `gam > 0` needs `t > 1`.  The exact
-T2-locus shape (sampled: gam > 0 forces t > 1 on all 3999 gam > 0 census shapes) `a = 93/100, b = 39153/92800, c = 1393/928, d = 116/125, e = 1421/1000, f = 1/2,
-s = 773/200, t = 2423/1000` has `X = Y' = 0`, `gam > 0` (s619 report). -/
+T2-locus shape `a = 93/100, b = 39153/92800, c = 1393/928, d = 116/125, e = 1421/1000, f = 1/2,
+s = 773/200, t = 2423/1000` has `X = Y' = 0`, `gam > 0`. -/
 
 end Minimality.OffBandT2C1

@@ -67,7 +67,7 @@ theorem hpa (a b c d E f w : ℝ) : pp a b c d E f w - a = w * Z0 a b c d E f :=
 theorem hqb (a b c d E f w : ℝ) : qq a b c d E f w - b = w * Z1 a b c d E f := by simp only [qq]; ring
 theorem hrc (a b c d E f w : ℝ) : rr a b c d E f w - c = w * Z2 a b c d E f := by simp only [rr]; ring
 
-/-! ## s632: structured proof of the parametric identity.
+/-! ## Structured proof of the parametric identity.
 The s-vectors of D4, M4, L2 lie in span(A, B), A = x4 - x0, B = x5 - x0, and Z = P A + X B.  So the identity splits
 into the vector identities U_A = P V + mu B, U_B = X V - mu A (`cf_split`), and after removing the common atom
 factors these reduce to five moderate scalar identities RA1, RA0, RB2, RB1, RB0 (degree <= 14). -/

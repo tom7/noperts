@@ -4,9 +4,9 @@ public import Minimality.Type29.ThetaWindow
 public import Minimality.Type29.WindowOfTail
 
 /-!
-# Type 29: the reduced inputs of A203 section 1a are contradictory for `1/10 ≤ z`
+# Type 29: the reduced inputs `TailInputs` are contradictory for `1/10 ≤ z`
 
-Combines the theta tails (A203 section 1) with the window exclusion (A204).
+Combines the theta tails with the window exclusion.
 -/
 
 @[expose] public section

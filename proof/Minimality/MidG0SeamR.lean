@@ -5,7 +5,7 @@ public import Minimality.MidG0Seam
 @[expose] public section
 
 /-!
-# s186: the edge-06 view on `MidG0SeamR` (scratch, not in the tree)
+# The edge-06 view on `MidG0SeamR`
 
 View `b = x0 - x6` (edge `06 = B ∩ E`).  Facet signs are fixed by the combinatorics: `A, C, D` up
 (`6` off them), `F, H, I` down (`0` off them), `B, E` edge-on, `G` up iff `γ = ⟪N_G, x6 - x0⟫ < 0`.
@@ -187,7 +187,7 @@ private theorem seam6_down (hγ : ⟪F.N 6, x 6 - x 0⟫ ≤ 0)
       · exact Or.inr (lexEqLt_s181 (by simpa [c01234] using h.symm) (by simpa [c01234] using t12))
 end
 
-/-- **s186 residue (edge-06 view fails)**: `MidG0SeamR` with `h2 ≤ h1`, `h4 ≤ h3`, `h4 ≤ h0` at
+/-- **Residue (edge-06 view fails)**: `MidG0SeamR` with `h2 ≤ h1`, `h4 ≤ h3`, `h4 ≤ h0` at
 `b = x0 - x6` (`h_i = ⟪x_i, x0 - x6⟫`). -/
 def MidG0SeamR6 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
   MidShape x F s t → gdet x = 0 → ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫ →
@@ -198,7 +198,7 @@ def MidG0SeamR6 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s 
   ⟪x 2, x 0 - x 6⟫ ≤ ⟪x 1, x 0 - x 6⟫ → ⟪x 4, x 0 - x 6⟫ ≤ ⟪x 3, x 0 - x 6⟫ →
   ⟪x 4, x 0 - x 6⟫ ≤ ⟪x 0, x 0 - x 6⟫ → IsRupert (univ.image x)
 
-/-- **s186 special position `γ = 0`** (`G ∥ E`) with `h1 < h2`: tilt `x0 - x2` puts `G` down. -/
+/-- **Special position `γ = 0`** (`G ∥ E`) with `h1 < h2`: tilt `x0 - x2` puts `G` down. -/
 def MidG0SeamRG0 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
   MidShape x F s t → gdet x = 0 → ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫ →
   ⟪x 6, x 3 - x 2⟫ < ⟪x 0, x 3 - x 2⟫ →
@@ -207,7 +207,7 @@ def MidG0SeamRG0 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s
   ⟪x 0, x 3 - x 2⟫ ≤ ⟪x 3, x 3 - x 2⟫ → ⟪x 0, x 3 - x 2⟫ ≤ ⟪x 4, x 3 - x 2⟫ →
   ⟪x 1, x 0 - x 6⟫ < ⟪x 2, x 0 - x 6⟫ → IsRupert (univ.image x)
 
-/-- **s186**: `MidG0SeamR` from the edge-06 residue and the `γ = 0` slice. -/
+/-- `MidG0SeamR` from the edge-06 residue and the `γ = 0` slice. -/
 private theorem midG0SeamR_of (oR6 : MidG0SeamR6) (oG0 : MidG0SeamRG0) : MidG0SeamR := by
   intro x F s t hM hg h5 h60 hγ hε ha5 ha0 h30 h40
   obtain ⟨⟨⟨hO02, hO06, _⟩, _⟩, _⟩ := id hM

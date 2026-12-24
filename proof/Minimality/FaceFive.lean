@@ -88,13 +88,13 @@ private theorem fin_val_add_one_of_lt {n : ℕ} (j : Fin (n + 1)) (hj : j.val < 
   · exact absurd (h ▸ hj) (by simp)
   · rfl
 
-/-- **The edge-on lemma** (standard frame; §2B).  The face
+/-- **The edge-on lemma** (standard frame).  The face
 `Q = V ∩ {z = h}` is in strictly convex position with distinct `x` and distinct
 `y`, `A`, `B` are its `x`-extremes, `V` lies in `z ≤ h`, and every point below
 the face other than `p` projects (along `y`) strictly inside the triangle
 `A B p`.  If `p` is deeper than `A` or `B` (larger `y`), then `V` is Rupert: the
 lower chain of `Q` followed by `p` is a unimodal silhouette at the views
-`ey + ε ez` (Cor. 8.0′, eventual form). -/
+`ey + ε ez` (the eventual form of the tilted-silhouette criterion). -/
 theorem isRupert_edgeOn (V : Finset ℝ³) (h : ℝ) (A B p : ℝ³) (hV : ∀ y ∈ V, y 2 ≤ h)
     (hconv : ConvPos ((V.filter fun y => y 2 = h).image proj_xy))
     (hxinj : Set.InjOn (fun y : ℝ³ => y 0) (V.filter fun y => y 2 = h))
@@ -734,7 +734,7 @@ private theorem ConvPos.cross2_ne {S : Finset ℝ²} (hS : ConvPos S) {a b c : �
 theorem det3_smul_right (v w x : ℝ³) (c : ℝ) : det3 v w (c • x) = c * det3 v w x := by
   simp [det3, real_inner_smul_right]
 
-/-- **Case I** (§2B): the face `Q = V ∩ {z = h}` has at
+/-- **Case I**: the face `Q = V ∩ {z = h}` has at
 least three points, in strictly convex position; below it are exactly two
 points `p`, `q`, with `q` higher.  Then `V` is Rupert. -/
 theorem isRupert_caseI (V : Finset ℝ³) (h : ℝ) (p q : ℝ³) (hV : ∀ y ∈ V, y 2 ≤ h)
@@ -878,7 +878,7 @@ theorem isRupert_caseI (V : Finset ℝ³) (h : ℝ) (p q : ℝ³) (hV : ∀ y �
 
 /-- **The cycle lemma for a face seen edge-on (general tilt).**  The predicted
 silhouette at `ey + ε v` is a sequence `e` of face points (`z = h`) followed by
-a point `p` below; the determinant tests of Lemma 8.0 are hypotheses.  If no
+a point `p` below; the determinant tests of the tilt are hypotheses.  If no
 interior point of `e` is deeper than both its neighbours, `p` is deeper than
 one end of `e`, and distinct cycle points differ in depth or in `⟪·, v⟫`, then
 `V` is Rupert. -/
@@ -1872,9 +1872,9 @@ private theorem fallback_witness (aL aH bL bH C : ℝ²) {lam : ℝ} (hlam : 0 <
       have : (1 - ε) * (αA + αB) ≤ (1 - ε) * 1 := mul_le_mul_of_nonneg_left (by linarith only [hαA1, hαB1]) (by linarith only [hε1])
       linarith only [hε0, this]
 
-/-- **The fallback of case II** (§2B): both `x`-ends of
+/-- **The fallback of case II**: both `x`-ends of
 the face carry a point at least as deep as `p` and a point at most as deep as
-`q`.  Then Theorem 5 (the waist lemma) applies with the face as the waist. -/
+`q`.  Then the waist lemma (`isRupert_of_waist`) applies with the face as the waist. -/
 private theorem isRupert_caseII_fallback (V : Finset ℝ³) (h : ℝ) (p q : ℝ³) {lam : ℝ} (hlam : 0 < lam)
     (hV : ∀ y ∈ V, y 2 ≤ h)
     (hconv : ConvPos ((V.filter fun y => y 2 = h).image proj_xy))
@@ -2285,7 +2285,7 @@ private theorem convPos_of_extreme_plane {P : Finset ℝ³} {h : ℝ} (hP : ∀ 
     · rintro ⟨hx, hxw⟩; exact ⟨x, ⟨hx, hxw⟩, hLp x hx⟩
   rwa [hid] at hmem'
 
-/-- **Theorem A** (§2): seven points with a solid hull,
+/-- **Theorem A**: seven points with a solid hull,
 of which at least five, but not all, lie on a facet, are Rupert. -/
 theorem isRupert_of_card_seven_of_facet (V F : Finset ℝ³) (hcard : V.card = 7)
     (hint : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) (hFV : F ⊂ V) (hF : 5 ≤ F.card)

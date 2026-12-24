@@ -11,26 +11,16 @@ public import Minimality.Generic.PV.FaceCircle
 
 On the circle of a face `F` (views `u₀` in `F`'s plane, `F` edge-on), take the view `u₀` where
 the two chord ends `A = x 0`, `B = x 1` have equal depth.  On the side of the circle where the rest
-of `F` is hidden, the rim is `A, B ++ R` (the closed corner cycle `Γ` of Lemma W′, the rim of
-`conv (V \ F⁰)`), with the rim edge `A → B` an edge of `F`.  If the cycle with the chord merged into
-one entry (`skipAt z 0`: `A` deleted, `B` carrying the common level) is strictly unimodal, then a
-tilt that leaves the plane on the hidden side and moves along the circle in the direction that
-continues the step `x (-1) → A` gives a strictly unimodal rim, so `V` is Rupert.  This is the
-level-chord lemma LC of k1c/M4PROOF.md §1.1 (both cases (i), (ii) of its proof are the one
-condition of Lemma TA's core `isCyclicUnimodal_of_tieMerge`).
+of `F` is hidden, the rim is `A, B ++ R`, with the rim edge `A → B` an edge of `F`.  If the cycle with
+the chord merged into one entry (`skipAt z 0`: `A` deleted, `B` carrying the common level) is strictly
+unimodal, then a tilt that leaves the plane on the hidden side and moves along the circle in the
+direction that continues the step `x (-1) → A` gives a strictly unimodal rim, so `V` is Rupert.  The
+core is `isCyclicUnimodal_of_tieMerge`.
 
 * `isRupert_levelChord'`: tilt form (any tilt `v`; rows `TiltSignS σ` at `(u₀, v)`, the chain edge
   `A → B` by `tiltSignS_edge`).
 * `isRupert_levelChord`: rows strict at `u₀` (`u₀` is not an event of the rim `A, B ++ R`), the
   other points of `F`'s plane strictly on one side of `AB`; the tilt is constructed.
-* `isRupert_levelChord_four`: Corollary LC4, a 4-rim at the chord-tie view: distinct merged
-  values suffice.
-* `CU_levelChord_iff` (combinatorial form, Lemma W′ vocabulary): at regular views next to the tie,
-  with both chord ends in the gap of `R` of the common level `ζ`, the closed corner cycle
-  `a :: c :: R` is unimodal iff `ζ :: R` is and the ends are not ordered against the step through
-  the chord (when `ζ` is a peak or valley of `ζ :: R`, both orders work).  Helpers:
-  `CU_cons_iff_of_gap` (moving the head within its gap), `not_CU_bad` (the wrong order: two peaks).
-* `levelChord_works`: with Lemma W′, the circle works there when `lo` or `hi` is an end (a triangle).
 
 Not here: the converse of the geometric statement, and chord ties of longer chains (a quad `F`
 whose chord ends are not adjacent in `F`), where the tie is not adjacent on the rim.
@@ -139,7 +129,7 @@ theorem isRupert_levelChord' (V : Finset ℝ³) (n u₀ v : ℝ³) (h σ : ℝ) 
   · rintro z hz ⟨h1, h2⟩
     exact isCyclicUnimodal_of_tieMerge hN hU hz h1 h2
 
-/-- **Lemma LC (level chord, M4PROOF §1.1).**  The set-up of `isRupert_levelChord'` with all
+/-- **Lemma LC (level chord).**  The set-up of `isRupert_levelChord'` with all
 rows strict at `u₀` (the rim `A, B ++ R` is strictly convex at the chord-tie view and every other
 point is strictly inside: `u₀` is not an event) and the other points of `F`'s plane strictly on one
 side of the edge `AB` (sign `s`).  If the chord ends have equal depth at `u₀` and the cycle with the

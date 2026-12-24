@@ -8,18 +8,11 @@ public import Minimality.CaseC18Fo
 @[expose] public section
 
 /-!
-# Type 18, acute case (c): PROOFS sections 37-38 (Theorems E, E2, W, C, R', F and E*)
+# Type 18, acute case (c): Theorem E*
 
-All theorems are PROVED, and so is the final assembly `CaseC18Special'.isRupert`:
-type 18 has no special position left.
-Paper: `FEWER-FACES-PROOFS.md` "## 37." (Theorems E, E1, E2, W, C, R', F) and "## 38." (E*);
-the referee's fixes at the top of each section override the text.
-
-Order of the case split on `CaseC18Special' x` (see `CaseC18Special'.isRupert` at the end):
-* disjunct 1 (R1' residual): `thmF` (TF+), `thmFz` (TF-), else `thmRp`;
-* disjunct 2 (`L_M'`): `thmE1` (`c- < d+`), `thmE2` (`c- = d+`, `s+ + s- != 1`), `thmW`
-  (`Q`, off `E_W`), `thmEstar` (`E_W`);  disjunct 3: the same on `F.zFrame`;
-* disjunct 4 (corner `Z`-image): `thmC` on `F.zFrame`;  disjunct 5 (corner): `thmC`.
+`Frame7.rupert_of_EFam`: every frame in the normalised family `EFam` is Rupert, by a first-order motion
+with spin (`eStar_cert`, with the velocity lemma `lemmaD`; the bridge is `rupert_of_foCert_eventually`).
+`Type18SAT/Tower.lean` applies this to the positions that the SAT core of type 18 leaves out.
 -/
 
 namespace Minimality.CaseC18
@@ -32,17 +25,10 @@ open scoped RealInnerProductSpace Topology
 local macro "nlin " "[" ts:term,* "]" : tactic =>
   `(tactic| first | linarith [$ts,*] | nlinarith only [$ts,*] | nlinarith [$ts,*])
 
-/-! ### Group E-C support: pure-real lemmas for Theorem C (robust patterns, rim `(v,m2-,m1-,xa,m1+,m2+)`
-at the view `u1`, tilt `(0,0,-1)`; `hp = a tp`, `hm = a (1-tm)`, `kp = a sp` are the corner relations) -/
-
 namespace Shape18
 variable (S : Shape18)
 
 end Shape18
-
-/-! ### Group E-F: Theorem F (view `u' = (-(β+D), D, b+ β)`, normalised by `1/D`; PROOFS 37.4) -/
-
-/-! ### Group E-F2: rims B, C, D and the lexicographic tilt `d = (-1,-1,-λ)` -/
 
 structure FPar (tp tm hm sp kp sm km ρ b lam : ℝ) : Prop where
   tp_pos : 0 < tp
@@ -103,12 +89,6 @@ variable {tp tm hm sp kp sm km ρ b lam : ℝ}
 
 end
 
-/-! ### Group E-F3: the rims with `m2+` shown (`oW < 0`): A+, B+, C+, D+ (PROOFS 37.4)
-
-The rims `V M B U W`, `V N B U W`, `V M N B U W`, `V N M B U W` (`m2+` inserted after `m1+`); strict `oW < 0`
-is the orientation of `(U, W, V)`.  New fixed-sign triples: `lx_UWV, lx_VAW, lx_UWA, lx_UWN, lx_MUW`
-(all from `sp (1+ρ) < tp`, a consequence of `oW < 0` and the roof). -/
-
 section
 variable {tp tm hm sp kp sm km ρ b lam : ℝ}
 
@@ -117,37 +97,9 @@ end
 namespace Frame18
 variable {x : Fin 7 → ℝ³} (F : Frame18 x)
 
-/-! ### Group E-defs: the sets `L_M'`, `Q`, `E_W` and small facts -/
-
-/-! ### Group E-A: Theorem E and Corollaries E1, E2 (edge view `m1+ - xb`; PROOFS 37.1)
-
-View `u1 = m1+ - xb = (tp, -1, hp)` in frame coordinates, screen `(x + tp y, z + hp y)`, `σ = +1`
-(`Dc a b u1 = cross2 (π a) (π b)`, checked by expansion).  Tilts `d = (d1, 0, d3)`;
-`D1a = -hp d1 - (1 - tp) d3`, `D1b = -(1-sp)((dp - hp) d1 + tp d3)` (`dp - hp` is `d+ - h+`).
-Sector `Q_H = {D1a > 0, D1b > 0}`: rim `(v, m1-, xa, m1+, m2+) = (5, 6, 3, 0, 1)`, `xb` (4) and `m2-`
-(2) hidden.  Robust pattern: new `robust_cycH` (`0 < a1 < a2`, `a4 < a3`).  Referee fix 4: robust
-route (`rupert_rim_rob`), not fixed tilts. -/
-
-/-! ### Group E-W: Theorem W (view `W = m2- - v`; PROOFS 37.2)
-
-On `Q`: `k+ = k-`, F2 is a parallelogram.  View `W = (0, sm, -km)`, screen `(x, z + dp y)`
-(`dp = km/sm`), `Dc a b W = - sm * cross2`, so `σ = -1`.  Sector W1: tilt `d = (-δx, 0, -δy)`, `δ =
-(1, -am - 1)`, rim `(m2-, m1-, xa, m1+, m2+, v) = (2,6,3,0,1,5)`; sector W2: `δ = (-1, 0)`, rim
-`(xb, m2-, m1-, xa, m1+, m2+) = (4,2,6,3,0,1)`.  The doubles `{v,m2-}`, `{m2+,xb}` are the
-level edges of the depth cycles (robust patterns, new 6-cycle lemmas). -/
-
-/-! ### Group E-C: Theorem C, the corners (PROOFS 37.3)
-
-Stated in the form of the fifth disjunct (`a+ = b- = c+`, `A12 = A22`, `g a+ d+ = A12`), the
-paper's Z-image: view `u1 = m1+ - xb` of Group E-A, sector `Q_H`, rim `(v, [m2-], m1-, xa, m1+,
-m2+)`; `m2-` is a corner iff `c- > A1 t+`, strictly inside iff `<`, on the side iff `=`
-(choose the tilt, both rims robust).  The fourth disjunct is `F.zFrame`. -/
-
-/-! ### Group E-R: the R1' residual, Theorems R' and F (PROOFS 37.4) -/
-
 end Frame18
 
-/-! ### Group E-star: Theorem E* (PROOFS 38), the family E, first-order motion with spin
+/-! ### Theorem E*: the family E, first-order motion with spin
 
 The Frame7-level core: the normalised family `K(t+, t-, γ)` (`h = 1`, `z`-coordinates `±1`) with
 Gram `lam * [[1, p, 0], [p, p T, 0], [0, 0, γ]]`, `T = t+ + t-`, `p = γ T / (t+ t-)`.  The view is
@@ -306,7 +258,7 @@ private theorem Dc_Wbd {tp tm : ℝ} (htp : 0 < tp) (htm : 0 < tm) (b : C3) (η 
   simp only [Dc, Frame7.screenW]; field_simp; ring
 
 /-- **Lemma D** (velocities at `W`): for all `c ∈ ℝ²`, `a ∈ ℝ` there is a spin `ωc` with
-`π(crossC ωc p) = ζ(p) c + a K J π(p)` for every frame point `p`.  Proof (PROOFS 38.3): spin `a`
+`π(crossC ωc p) = ζ(p) c + a K J π(p)` for every frame point `p`.  Proof: spin `a`
 about `W` gives `μ K J π`, `μ = -t- / (T - p)` (two explicit products `W × e1`, `W × e3`, then
 `e1, e3, W` is a basis); and for `σ ⟂_G W` the map `σ ↦ π(Ω_σ W)` is injective hence onto `ℝ²`.
 In Lean: solve the linear system for `ωc` explicitly (Cramer) and check by `field_simp; ring`. -/
@@ -359,11 +311,11 @@ theorem lemmaD {tp tm γ lam : ℝ} (h : EFam F tp tm γ lam) (c : ℝ × ℝ) (
 
 /-- **Theorem E\* (core, normalised).**  There is a motion `(ωc, m)` and a tilt `d` such that
 for all small `ε > 0` every vertex has a local certificate at the view `W + ε d`
-(`σ = -1`).  Certificate (PROOFS 38.3): `a = (T-1)/(Tκ)`, `τ = (τ1, -1)`, `τ1 = a T/t- + s`,
+(`σ = -1`).  Certificate: `a = (T-1)/(Tκ)`, `τ = (τ1, -1)`, `τ1 = a T/t- + s`,
 `c = (s - τ1, 1)`, `σ0 = ε1 = s` (so `c = (-a d+, 1)` does not depend on `s`), `η = τ1/2`,
-`d = (-η, 0, 1)`; the velocity table of 38.3 gives the 12 corner rows + the 4 triangle rows; each
+`d = (-η, 0, 1)`; the velocities give the 12 corner rows + the 4 triangle rows; each
 test is `A + ε B` with `A > 0`, or `A = 0 ∧ B > 0` (edges through `W` itself: `v → m2-`, and for
-`xb` the sides `m1+ → m2+`, `m2+ → v`), and the table rows C1-C5 are positive for small `s`
+`xb` the sides `m1+ → m2+`, `m2+ → v`), and the remaining rows are positive for small `s`
 by F1-F3 (pick `s` by `eventually_pos_affine`, then `ε`). -/
 theorem eStar_cert {tp tm γ lam : ℝ} (h : EFam F tp tm γ lam) :
     ∃ ωc m d : C3, ∀ᶠ ε in 𝓝[>] (0 : ℝ),
@@ -667,8 +619,6 @@ namespace Frame18
 variable {x : Fin 7 → ℝ³} (F : Frame18 x)
 
 end Frame18
-
-/-! ### Final assembly: no special set is left in type 18 -/
 
 end Minimality.CaseC18
 

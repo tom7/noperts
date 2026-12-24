@@ -7,14 +7,12 @@ public import Minimality.TailK2Closed
 @[expose] public section
 
 /-!
-# s671: `c3 = 1` with `w63` depth ties (scratch)
+# `c3 = 1` with `w63` depth ties
 
 1. `ob1_6_1`, `h16_of_ob1`: at `c3 = 1` the identity (OB1-6-1)
    `z1 - z6 = -p ⟪x6 - x1, x0 - x1⟫ - q ⟪x6 - x1, x2 - x1⟫` and `z6 ≤ z1` under `OB1`.
 2. `no_cones`: four weak depth cones at `w = x3 - x6` are empty on `{CbarIn, c3 = 1, z6 ≤ z1}`.
 3. `c3eq1_closed_weak` (L1): no genericity; only the tie-04 configuration is excluded.
-4. `c3eq1_tie04_sector` (L2): tie-04 configuration at the lex view `(w, d1, x4 - x2)`.
-5. `TailFacetTieW63Open'`, `tailFacetTie_of'`, `W63Open_of` (reductions).
 -/
 
 set_option autoImplicit false
@@ -742,9 +740,5 @@ theorem c3eq1_closed_weak {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : C
         rfl rfl rfl rfl h2345.2)
       (lexClause_of_cl false r (hK _ _) (a := 2) (b := 3) (c := 5) (d := 4)
         rfl rfl rfl rfl h2345.1)
-
-/-! ### (L2) `c3eq1_tie04_sector`: the tie-04 configuration at the lex view `(w, d1, x4 - x2)` -/
-
-/-! ### (4) Reductions of the `w63` tie Prop -/
 
 end Minimality.TailFacetTieWeak

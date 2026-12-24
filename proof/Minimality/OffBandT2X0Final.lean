@@ -8,7 +8,7 @@ public import Minimality.Type24ViewCell
 @[expose] public section
 
 /-!
-# s665: the X = 0 edge of T2 without `p ≠ a`, and its `Q45HalfPred` part by the view V5
+# The X = 0 edge of T2 without `p ≠ a`, and its `Q45HalfPred` part by the view V5
 
 (B) `x0Pins_of_rows'`: the pins without `hpa` (row P4 at `p = a` from `OffBandT2Pa.p4AtPa`);
 `x0_close_all'` = `x0_close_all` without `hpa`.

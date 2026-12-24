@@ -16,7 +16,7 @@ open Minimality.H29.WallK1
 
 namespace Minimality.H29.WallK1Wrap
 
-/-- Derives `(29)` from `(28)` (`A198` §2b): minimizes over `b1 ∈ [0, Δ]` by log-concavity,
+/-- Derives `(29)` from `(28)`: minimizes over `b1 ∈ [0, Δ]` by log-concavity,
     rules out `b1 = Δ`, and weakens `Δ → 1` at `b1 = 0`. -/
 private lemma k1_eq29_of_eq28 {ε k R Δ b1 cA cL cR : ℝ}
     (hε_pos : 0 < ε) (hε_lt01 : ε < (1 : ℝ) / 10) (hk : 1 ≤ k)
@@ -159,7 +159,7 @@ private lemma k1_eq29_of_eq28 {ε k R Δ b1 cA cL cR : ℝ}
     have h3 : (Δ + 2 * ε) ^ 2 < ((12 : ℝ) / 10) ^ 2 := by nlinarith only [hΔ_lt1, hε_lt01, hΔ_pos, hε_pos]
     nlinarith only [h2, h3, hcAL_lb, hε_pos]
 
-/-- Pure-scalar bootstrap `(30)` (`A198` §2b): extracted from `wallK1_of` so no `NF29`/`Euc(3)`
+/-- Pure-scalar bootstrap `(30)`: extracted from `wallK1_of` so no `NF29`/`Euc(3)`
     context slows down `nlinarith`. -/
 lemma k1_boot_band {a h ε R k Δ b1 f δ J : ℝ}
     (ha_pos : 0 < a) (ha_lt28 : a < 28) (hh_pos : 0 < h)

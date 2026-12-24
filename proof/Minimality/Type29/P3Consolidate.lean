@@ -7,7 +7,7 @@ public import Minimality.Type29.P3Regions
 # Type 29, P3 replay: the consolidated far / K2 / SZ walls without the tie guard `t c ≠ s e`
 
 Copies of `Consolidate.wallFarS_ofT`, `wallK2S_ofT`, `wallSZS_ofT` with inputs `WallH4UN`, `WallUUN` (in place of
-`WallH4SN`, `WallUSN`), `WallMNT`, `¬ RegionFarNT`, `¬ RegionPlanarNT` (A206 section 3).
+`WallH4SN`, `WallUSN`), `WallMNT`, `¬ RegionFarNT`, `¬ RegionPlanarNT`.
 -/
 
 @[expose] public section

@@ -8,7 +8,7 @@ public import Minimality.Type24ViewGen
 @[expose] public section
 
 /-!
-# s652: the two Q45 pieces of `OffBandT2Residual6` off the facet-4 tie
+# The two Q45 pieces of `OffBandT2Residual6` off the facet-4 tie
 
 On T2 (`sigma = f8 x2 - f8 x5 = 0`) the edge `x2 - x5` lies in the plane of facet 8 = `346`:
 `x2 - x5 = al (x3 - x4) + be (x6 - x4)` with `be > 0`, `al + be > 0` and `al < 0 ↔ f4 x5 < f4 x2` (`t2_decomp`,

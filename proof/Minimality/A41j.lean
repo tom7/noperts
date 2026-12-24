@@ -23,7 +23,7 @@ namespace Minimality.A41j
 
 variable {x : Fin 7 → ℝ³}
 
-/-- `a < 1` from `CoreRestDomain`, `r > 1`, `q < 1`, `t >= 1` (A41 sec. 1a); no `C2Ctx` needed. -/
+/-- `a < 1` from `CoreRestDomain`, `r > 1`, `q < 1`, `t >= 1`; no `C2Ctx` needed. -/
 theorem a_lt_one (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hr : 1 < Yf x 3 2) (hq : Yf x 3 1 < 1) (ht1 : 1 ≤ t) : Yf x 4 0 < 1 := by
   have hs : 0 < s := hCR.2.2.2.2.1

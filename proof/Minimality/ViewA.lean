@@ -112,7 +112,7 @@ theorem f4_relA {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
 theorem N0_u0 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : ⟪F.N 0, uViewA x⟫ = 0 := by
   rw [uA_inner, z F 0 0 (by decide), z F 0 1 (by decide), z F 0 2 (by decide)]; ring
 
-/-- level 2: `<N0, E2> = f0(x6) < 0` (the report's `-1` is this up to positive scaling). -/
+/-- level 2: `<N0, E2> = f0(x6) < 0` (`-1` up to positive scaling). -/
 theorem N0_v2 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     ⟪F.N 0, v2A x⟫ = F.f 0 (x 6) ∧ F.f 0 (x 6) < 0 := by
   rw [v2A_inner, z F 0 1 (by decide)]
@@ -135,7 +135,7 @@ theorem N4_u0 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : ⟪F.N 4, uViewA 
   rw [uA_inner, z F 4 0 (by decide)]
   linear_combination f4_relA F
 
-/-- `<N4, v1> = f4(x1) (1 + omega4^2)`, negative; (normalised `-b (1 + omega4^2)` in the report). -/
+/-- `<N4, v1> = f4(x1) (1 + omega4^2)`, negative; (normalised: `-b (1 + omega4^2)`). -/
 theorem N4_v1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     ⟪F.N 4, v1A x⟫ = F.f 4 (x 1) * (1 + omega4 x ^ 2) ∧ ⟪F.N 4, v1A x⟫ < 0 := by
   have h := f4_relA F

@@ -6,46 +6,22 @@ public import Minimality.EdgeView
 @[expose] public section
 
 /-!
-# Edge pairs: Lemma E (§14)
+# Edge pairs: Lemma E
 
-Lemma E, in Euclidean form (as the angle lemma in `OctAxis.lean`): the usual "at
-every metric" becomes a statement about the inner product of `ℝ³`, which is one metric, so
-the depth along the view `u = w − v` is `⟪·, u⟫`.
+Lemma E concerns an edge crossing along the edge `v w`, seen along `u = w − v`.  The two closings
+`K_v` (keep `v`, drop `w`) and `K_w` have the 4-corner rims `(v, a, c, b)` and `(w, a, c, b)`, with one
+far path `a, c, b`.  It is stated in Euclidean form: the metric is the inner product of `ℝ³`, so the
+depth along the view `u` is `⟪·, u⟫`.
 
-The setting: an edge crossing (Theorem 8.9) along the edge `v w`, view `u = w − v`.  The two
-closings `K_v` (keep `v`, drop `w`) and `K_w` have the 4-corner rims `(v, a, c, b)` and
-`(w, a, c, b)` (counterclockwise at `u`: the four triple tests `q₁`–`q₄`), with one far path
-`a, c, b`.  A 4-corner rim with distinct depths is unimodal unless its diagonals are
-depth-separated (`DepthSep`, `overlap4_of_not_depthSep`).
+* `edgePair_param`: over the crossing of the diagonals, `e − d_v = μ u` with `0 ≤ μ ≤ 1 − s`, if `v`
+  and `w` lie weakly on opposite sides of the plane `abc`: the two closings can fail only in opposite
+  directions.
+* `EdgeHidden`, `EdgeMid`: a point strictly inside the 4-corner shadow, and a middle of the edge
+  crossing; `EdgeMid.edgeMiddle_v`, `EdgeMid.edgeMiddle_w`: a middle is a middle of either closing.
+* `det3_vw_both`, `det3_vw_right`, `det3_vw_left`, `EdgeHidden.shift`: screen tests along `u = w − v`
+  do not distinguish `v` from `w`.
 
-* **Lemma E** (`edgePair_not_both`, `edgePair_unimodal`): if `v` and `w` lie weakly on
-  opposite sides of the plane `abc`, i.e. `[a b c v] [a b c w] ≤ 0` (the paper's (iii) is the
-  strict case; equality is the planar closing), the two rims are not both depth-separated,
-  so `K_v` or `K_w` is unimodal (with distinct depths).  The parameter form
-  (`edgePair_param`, the remark on `l_v ≥ 0 ≥ l_w`): over the crossing `m` of the diagonals,
-  `e − d_v = λ u` with `0 ≤ λ ≤ 1 − s`.
-* **(ii) ⟺ (iii)** (`edgePair_tri_iff`): the segment `[a, b]` meets the closed triangle
-  `(v, w, c)` (`SegMeetsTri`) iff `[a b c v] [a b c w] ≤ 0`.
-* **The converse at the level of depth functionals** (`edgePair_converse`): if
-  `[a b c v] [a b c w] > 0`, some linear functional `φ` with `φ(u) > 0` depth-separates both
-  rims.  (The paper adds distinct depths, an open set of such `φ`, and the metric with
-  `G u = φ` of §13.0; those are not formalized.)
-* **Corollary 14.1 (Rupert)** (`isRupert_edgePair`): with the shadow `(q, a, c, b)` strictly
-  convex, every other point a middle over a side at `q` (`EdgeMid`) or strictly inside
-  (`EdgeHidden`), distinct depths on both rims and no horizontal double normal at `u` for
-  either closing, `K` is Rupert (Theorem 8.9 with Theorem 7.3, through
-  `isRupert_quad_rim_int`).  The closing used is `isRupert_edgePair_closing`.
-* **The wedge argument** (`wedge_sep`) and **Proposition 14.3 (E06)**: for every type-16
-  point set, `0` and `6` lie strictly on opposite sides of the plane `345`
-  (`type16_sep06`); so at the view along `06`, if `1` and `2` are strictly inside the
-  4-corner shadow `(0, 4, 5, 3)` (or `(0, 3, 5, 4)`), the pair `K − 6`, `K − 0` certifies `K`
-  (`isRupert_type16_06`).
-* **Triangle closings** (Corollary 14.1, `isRupert_edgeTri`; Proposition 14.3 with `5`
-  hidden, `isRupert_type16_06_tri`): a triangle rim with distinct depths is unimodal.
-
-Not formalized: Lemma E′ and Proposition 14.2 (statements about all metrics), the metric
-part of the converse (distinct depths and `G u = φ`), Lemma V, Corollary V1 and
-Observation 14.4.
+The form of Lemma E with ties, and the resulting Rupert statement, are in `RobustEdge.lean`.
 -/
 
 namespace Minimality
@@ -110,7 +86,7 @@ theorem edgePair_param {v w a b c : ℝ³} {s t μ : ℝ} (hs1 : s ≤ 1)
 
 /-! ### The converse, at the level of depth functionals -/
 
-/-! ### Corollary 14.1: the Rupert form -/
+/-! ### The Rupert form -/
 
 /-- A point strictly inside the 4-corner shadow `(v, a, c, b)` at the view `u` (strictly left
 of its four sides). -/
@@ -118,7 +94,7 @@ def EdgeHidden (u v a c b z : ℝ³) : Prop :=
   0 < det3 (a - v) (z - v) u ∧ 0 < det3 (c - a) (z - a) u ∧ 0 < det3 (b - c) (z - c) u ∧
     0 < det3 (v - b) (z - b) u
 
-/-- A *middle* of the edge crossing along `v w` (Theorem 8.9), on a face at `v w` with far end
+/-- A *middle* of the edge crossing along `v w` (`isRupert_of_edgeChords`), on a face at `v w` with far end
 `a` or `b`: over the side `q a` (or `b q`) of the shadow, on the chain from `v` (below the
 chord from `v`, along `u = w − v`) or from `w` (above the chord from `w`). -/
 def EdgeMid (v w a b m : ℝ³) : Prop :=
@@ -164,9 +140,9 @@ theorem EdgeHidden.shift {v w a c b z : ℝ³} (h : EdgeHidden (w - v) v a c b z
   obtain ⟨h1, h2, h3, h4⟩ := h
   exact ⟨by rw [det3_vw_both]; exact h1, h2, h3, by rw [det3_vw_left]; exact h4⟩
 
-/-! ### The wedge argument and Proposition 14.3 (type 16, the edge `06`) -/
+/-! ### The wedge argument (type 16, the edge `06`) -/
 
-/-! ### Triangle closings (Corollary 14.1, Proposition 14.3 with `5` hidden) -/
+/-! ### Triangle closings -/
 
 end Minimality
 

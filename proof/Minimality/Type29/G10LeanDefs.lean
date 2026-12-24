@@ -5,9 +5,9 @@ public import Minimality.Type29.G10Core
 public import Minimality.Type29.Transport
 
 /-!
-# Type 29: `WallG10N` skeleton (A202 section 2).  Lean-side glue.
+# Type 29: `WallG10N`, the parameters read off the normal form
 
-`parOf N` is the real-parameter record of A202 1a read off the Lean frame:
+`parOf N` is the real-parameter record read off the Lean frame:
 Y = x5-x1, X = x4-x1, P = x3-x4, YY = <Y,Y>, a = -a0, b = b0, h = h0, c = -a2, e = -b2, k = h2,
 g = 1+c-k, l = h/(a-h), f = e/g, r = (s-1) l, J = t-(s-1) f, δ = 1-b-(a-h) f,
 F = (1/l)(X + f Y), N = <F,F>/YY, M = <F,P>/YY, L = <P,P>/YY, x = <F,Y>/YY, w = <P,Y>/YY.
@@ -44,7 +44,7 @@ end Minimality.H29.WallG10
 
 namespace Minimality.H29.WallG10T
 
-/-- The branch hypotheses (A202 1a, main side, off both ties). -/
+/-- The branch hypotheses (main side, off both ties). -/
 def Branch {x : Fin 7 → ℝ³} (N : NF29 x) : Prop :=
   1 < N.s ∧ -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 ∧ -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 ∧
   (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2

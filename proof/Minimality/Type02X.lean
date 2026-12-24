@@ -7,7 +7,13 @@ public import Minimality.Type02Frame
 
 @[expose] public section
 
-/-! # sp02 Lean, group X (and W): exceptional sets X1, X2 (scratch) -/
+/-!
+# Type 02: the corner wedge
+
+In the frame `diag(a, b, gg)` of seven points with `a12 = 0` (a right angle), the corner wedge
+`(x0 - x2, x4 - x3, x5 - x2)` is Rupert: `Frame7.wedge_rupert`.  The rows of the tilt tests are
+`wrow0`, `wrow1`, `wrow2`, `wrow4`, `wrow5`, `wrow6` and `wtri`.
+-/
 
 namespace Minimality.CaseC18
 open Finset Filter Minimality.CaseC09
@@ -17,29 +23,21 @@ section sext
 variable {α : Type*} (p0 p1 p2 p3 p4 p5 : α)
 end sext
 
-/-! ### X1: rim `(4,6,5,2,0,1)` at the edge view `02`, lexicographic depth predicate. -/
-
 set_option hygiene false in
 macro "stx1" : tactic => `(tactic| first
   | (left; linarith [hk, (mul_pos hk ht), (mul_pos hk ha1), (mul_pos hk ha5), (mul_pos hk ha6), (mul_pos (mul_pos hk ht) ht), (mul_pos (mul_pos hk ht) ha1), (mul_pos (mul_pos hk ht) ha5), (mul_pos (mul_pos hk ht) ha6), (mul_pos (mul_pos hk ha1) ha1), (mul_pos (mul_pos hk ha1) ha5), (mul_pos (mul_pos hk ha1) ha6), (mul_pos (mul_pos hk ha5) ha5), (mul_pos (mul_pos hk ha5) ha6), (mul_pos (mul_pos hk ha6) ha6), (mul_pos (mul_pos (mul_pos hk ht) ht) ht), (mul_pos (mul_pos (mul_pos hk ht) ht) ha1), (mul_pos (mul_pos (mul_pos hk ht) ht) ha5), (mul_pos (mul_pos (mul_pos hk ht) ht) ha6), (mul_pos (mul_pos (mul_pos hk ht) ha1) ha1), (mul_pos (mul_pos (mul_pos hk ht) ha1) ha5), (mul_pos (mul_pos (mul_pos hk ht) ha1) ha6), (mul_pos (mul_pos (mul_pos hk ht) ha5) ha5), (mul_pos (mul_pos (mul_pos hk ht) ha5) ha6), (mul_pos (mul_pos (mul_pos hk ht) ha6) ha6), (mul_pos (mul_pos (mul_pos hk ha1) ha1) ha1), (mul_pos (mul_pos (mul_pos hk ha1) ha1) ha5), (mul_pos (mul_pos (mul_pos hk ha1) ha1) ha6), (mul_pos (mul_pos (mul_pos hk ha1) ha5) ha5), (mul_pos (mul_pos (mul_pos hk ha1) ha5) ha6), (mul_pos (mul_pos (mul_pos hk ha1) ha6) ha6), (mul_pos (mul_pos (mul_pos hk ha5) ha5) ha5), (mul_pos (mul_pos (mul_pos hk ha5) ha5) ha6), (mul_pos (mul_pos (mul_pos hk ha5) ha6) ha6), (mul_pos (mul_pos (mul_pos hk ha6) ha6) ha6), (mul_pos hk hδ), (mul_pos (mul_pos hk hδ) ht), (mul_pos (mul_pos hk hδ) ha1), (mul_pos (mul_pos hk hδ) ha5), (mul_pos (mul_pos hk hδ) ha6), (mul_pos (mul_pos (mul_pos hk hδ) ht) ht), (mul_pos (mul_pos (mul_pos hk hδ) ht) ha1), (mul_pos (mul_pos (mul_pos hk hδ) ht) ha5), (mul_pos (mul_pos (mul_pos hk hδ) ht) ha6), (mul_pos (mul_pos (mul_pos hk hδ) ha1) ha1), (mul_pos (mul_pos (mul_pos hk hδ) ha1) ha5), (mul_pos (mul_pos (mul_pos hk hδ) ha1) ha6), (mul_pos (mul_pos (mul_pos hk hδ) ha5) ha5), (mul_pos (mul_pos (mul_pos hk hδ) ha5) ha6), (mul_pos (mul_pos (mul_pos hk hδ) ha6) ha6), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ht) ht) ht), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ht) ht) ha1), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ht) ht) ha5), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ht) ht) ha6), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ht) ha1) ha1), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ht) ha1) ha5), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ht) ha1) ha6), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ht) ha5) ha5), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ht) ha5) ha6), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ht) ha6) ha6), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ha1) ha1) ha1), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ha1) ha1) ha5), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ha1) ha1) ha6), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ha1) ha5) ha5), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ha1) ha5) ha6), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ha1) ha6) ha6), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ha5) ha5) ha5), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ha5) ha5) ha6), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ha5) ha6) ha6), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ha6) ha6) ha6)])
   | (right; refine ⟨by ring, ?_⟩; linarith [hk, (mul_pos hk ht), (mul_pos hk ha1), (mul_pos hk ha5), (mul_pos hk ha6), (mul_pos (mul_pos hk ht) ht), (mul_pos (mul_pos hk ht) ha1), (mul_pos (mul_pos hk ht) ha5), (mul_pos (mul_pos hk ht) ha6), (mul_pos (mul_pos hk ha1) ha1), (mul_pos (mul_pos hk ha1) ha5), (mul_pos (mul_pos hk ha1) ha6), (mul_pos (mul_pos hk ha5) ha5), (mul_pos (mul_pos hk ha5) ha6), (mul_pos (mul_pos hk ha6) ha6), (mul_pos (mul_pos (mul_pos hk ht) ht) ht), (mul_pos (mul_pos (mul_pos hk ht) ht) ha1), (mul_pos (mul_pos (mul_pos hk ht) ht) ha5), (mul_pos (mul_pos (mul_pos hk ht) ht) ha6), (mul_pos (mul_pos (mul_pos hk ht) ha1) ha1), (mul_pos (mul_pos (mul_pos hk ht) ha1) ha5), (mul_pos (mul_pos (mul_pos hk ht) ha1) ha6), (mul_pos (mul_pos (mul_pos hk ht) ha5) ha5), (mul_pos (mul_pos (mul_pos hk ht) ha5) ha6), (mul_pos (mul_pos (mul_pos hk ht) ha6) ha6), (mul_pos (mul_pos (mul_pos hk ha1) ha1) ha1), (mul_pos (mul_pos (mul_pos hk ha1) ha1) ha5), (mul_pos (mul_pos (mul_pos hk ha1) ha1) ha6), (mul_pos (mul_pos (mul_pos hk ha1) ha5) ha5), (mul_pos (mul_pos (mul_pos hk ha1) ha5) ha6), (mul_pos (mul_pos (mul_pos hk ha1) ha6) ha6), (mul_pos (mul_pos (mul_pos hk ha5) ha5) ha5), (mul_pos (mul_pos (mul_pos hk ha5) ha5) ha6), (mul_pos (mul_pos (mul_pos hk ha5) ha6) ha6), (mul_pos (mul_pos (mul_pos hk ha6) ha6) ha6), (mul_pos hk hδ), (mul_pos (mul_pos hk hδ) ht), (mul_pos (mul_pos hk hδ) ha1), (mul_pos (mul_pos hk hδ) ha5), (mul_pos (mul_pos hk hδ) ha6), (mul_pos (mul_pos (mul_pos hk hδ) ht) ht), (mul_pos (mul_pos (mul_pos hk hδ) ht) ha1), (mul_pos (mul_pos (mul_pos hk hδ) ht) ha5), (mul_pos (mul_pos (mul_pos hk hδ) ht) ha6), (mul_pos (mul_pos (mul_pos hk hδ) ha1) ha1), (mul_pos (mul_pos (mul_pos hk hδ) ha1) ha5), (mul_pos (mul_pos (mul_pos hk hδ) ha1) ha6), (mul_pos (mul_pos (mul_pos hk hδ) ha5) ha5), (mul_pos (mul_pos (mul_pos hk hδ) ha5) ha6), (mul_pos (mul_pos (mul_pos hk hδ) ha6) ha6), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ht) ht) ht), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ht) ht) ha1), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ht) ht) ha5), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ht) ht) ha6), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ht) ha1) ha1), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ht) ha1) ha5), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ht) ha1) ha6), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ht) ha5) ha5), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ht) ha5) ha6), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ht) ha6) ha6), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ha1) ha1) ha1), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ha1) ha1) ha5), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ha1) ha1) ha6), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ha1) ha5) ha5), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ha1) ha5) ha6), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ha1) ha6) ha6), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ha5) ha5) ha5), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ha5) ha5) ha6), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ha5) ha6) ha6), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ha6) ha6) ha6)])
   | linarith [hk, (mul_pos hk ht), (mul_pos hk ha1), (mul_pos hk ha5), (mul_pos hk ha6), (mul_pos (mul_pos hk ht) ht), (mul_pos (mul_pos hk ht) ha1), (mul_pos (mul_pos hk ht) ha5), (mul_pos (mul_pos hk ht) ha6), (mul_pos (mul_pos hk ha1) ha1), (mul_pos (mul_pos hk ha1) ha5), (mul_pos (mul_pos hk ha1) ha6), (mul_pos (mul_pos hk ha5) ha5), (mul_pos (mul_pos hk ha5) ha6), (mul_pos (mul_pos hk ha6) ha6), (mul_pos (mul_pos (mul_pos hk ht) ht) ht), (mul_pos (mul_pos (mul_pos hk ht) ht) ha1), (mul_pos (mul_pos (mul_pos hk ht) ht) ha5), (mul_pos (mul_pos (mul_pos hk ht) ht) ha6), (mul_pos (mul_pos (mul_pos hk ht) ha1) ha1), (mul_pos (mul_pos (mul_pos hk ht) ha1) ha5), (mul_pos (mul_pos (mul_pos hk ht) ha1) ha6), (mul_pos (mul_pos (mul_pos hk ht) ha5) ha5), (mul_pos (mul_pos (mul_pos hk ht) ha5) ha6), (mul_pos (mul_pos (mul_pos hk ht) ha6) ha6), (mul_pos (mul_pos (mul_pos hk ha1) ha1) ha1), (mul_pos (mul_pos (mul_pos hk ha1) ha1) ha5), (mul_pos (mul_pos (mul_pos hk ha1) ha1) ha6), (mul_pos (mul_pos (mul_pos hk ha1) ha5) ha5), (mul_pos (mul_pos (mul_pos hk ha1) ha5) ha6), (mul_pos (mul_pos (mul_pos hk ha1) ha6) ha6), (mul_pos (mul_pos (mul_pos hk ha5) ha5) ha5), (mul_pos (mul_pos (mul_pos hk ha5) ha5) ha6), (mul_pos (mul_pos (mul_pos hk ha5) ha6) ha6), (mul_pos (mul_pos (mul_pos hk ha6) ha6) ha6), (mul_pos hk hδ), (mul_pos (mul_pos hk hδ) ht), (mul_pos (mul_pos hk hδ) ha1), (mul_pos (mul_pos hk hδ) ha5), (mul_pos (mul_pos hk hδ) ha6), (mul_pos (mul_pos (mul_pos hk hδ) ht) ht), (mul_pos (mul_pos (mul_pos hk hδ) ht) ha1), (mul_pos (mul_pos (mul_pos hk hδ) ht) ha5), (mul_pos (mul_pos (mul_pos hk hδ) ht) ha6), (mul_pos (mul_pos (mul_pos hk hδ) ha1) ha1), (mul_pos (mul_pos (mul_pos hk hδ) ha1) ha5), (mul_pos (mul_pos (mul_pos hk hδ) ha1) ha6), (mul_pos (mul_pos (mul_pos hk hδ) ha5) ha5), (mul_pos (mul_pos (mul_pos hk hδ) ha5) ha6), (mul_pos (mul_pos (mul_pos hk hδ) ha6) ha6), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ht) ht) ht), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ht) ht) ha1), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ht) ht) ha5), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ht) ht) ha6), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ht) ha1) ha1), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ht) ha1) ha5), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ht) ha1) ha6), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ht) ha5) ha5), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ht) ha5) ha6), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ht) ha6) ha6), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ha1) ha1) ha1), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ha1) ha1) ha5), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ha1) ha1) ha6), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ha1) ha5) ha5), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ha1) ha5) ha6), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ha1) ha6) ha6), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ha5) ha5) ha5), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ha5) ha5) ha6), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ha5) ha6) ha6), (mul_pos (mul_pos (mul_pos (mul_pos hk hδ) ha6) ha6) ha6)])
 
-/-! ### Metric facts from `F1Rect` and `A12 = A11` -/
-
 namespace Frame02
 variable {x : Fin 7 → ℝ³} (F : Frame02 x)
 
 end Frame02
 
-/-! ### X1: the depth condition and the theorem -/
-
 namespace Frame02
 variable {x : Fin 7 → ℝ³} (F : Frame02 x)
 
 end Frame02
-
-/-! ### X2 (obtuse): rim `(3,5,6,4)` at the edge view `03`, robust depth cycle. -/
 
 set_option hygiene false in
 macro "stx2" : tactic => `(tactic| first
@@ -57,7 +55,7 @@ variable {x : Fin 7 → ℝ³} (F : Frame02 x)
 
 end Frame02
 
-/-! ### W: the corner wedge (Theorem 02.W of sp02b), frame form -/
+/-! ### W: the corner wedge, frame form -/
 
 /-- the wedge in the frame `(x0 - x2, x4 - x3, x5 - x2)` -/
 noncomputable def wpts (ρ : ℝ) : Fin 7 → C3 :=
@@ -234,7 +232,7 @@ private theorem vel_xy (h12 : G.a12 = 0) (wx wy tx ty : ℝ) (p : C3) :
     ring
 
 set_option maxHeartbeats 1600000 in
-/-- **Theorem 02.W** in the frame `diag(a, b, gg)`: the corner wedge is Rupert. -/
+/-- **The corner wedge** in the frame `diag(a, b, gg)`: the corner wedge is Rupert. -/
 theorem wedge_rupert (ρ : ℝ) (hρ : 0 < ρ) (hρ1 : ρ < 1) (h12 : G.a12 = 0)
     (hpt : G.ptC = wpts ρ) : IsRupert (Finset.univ.image x) := by
   have ha : 0 < G.a11 := by

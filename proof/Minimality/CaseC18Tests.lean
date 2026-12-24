@@ -6,12 +6,10 @@ public import Minimality.CaseC18Frame
 @[expose] public section
 
 /-!
-# Type 18, acute case (c): the crossing tests at the shape's own metric
-(`FEWER-FACES-PROOFS.md` §27, continued (2) and (4))
+# Type 18, acute case (c): lengths in the frame
 
-Each test is a rim cycle of the seven points with a view `u` and a tilt `v` in frame coordinates,
-the determinant tests `ST` (generated, one lemma per cycle / hidden point), and the open depth
-condition at the frame's metric `diag(A, g)`.
+The squared length `a11 = ‖u₁‖²` and the inner product `a12 = ⟪u₁, u₂⟫` of a `Frame18`, and the case split
+on `Fin 7`.
 -/
 
 namespace Minimality.CaseC18
@@ -63,8 +61,6 @@ namespace Frame18
 variable {x : Fin 7 → ℝ³} (F : Frame18 x)
 
 end Frame18
-/-! ### Theorem 5 with `W = F2` (27.17; type 18) -/
-
 namespace Frame18
 variable {x : Fin 7 → ℝ³} (F : Frame18 x)
 
