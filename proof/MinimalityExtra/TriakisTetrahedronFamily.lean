@@ -35,7 +35,7 @@ theorem rigidAt_views {a : ℝ} (h0 : 1 / 2 < a) (h1 : 3 * a ^ 2 < 1) (x y z : �
     exact hM ⟨by linarith [(div_eq_zero_iff.1 g1).resolve_right (by linarith)], g2⟩
 
 /-- **The triakis tetrahedra with `a` close to `11/20` are Noperts, and no two of them are similar.** `FarTablesValid` is checked by the program
-`checkTriakisTetrahedronFar`. `CapFitHolds` has a certificate too, but this is not connected to Lean. -/
+`checkTriakisTetrahedronFar`, and `CapFitHolds` by `checkTriakisTetrahedronCapFit`. -/
 theorem family_of_farTables (hF : FarTablesValid) (hC : CapFitHolds) :
     ∃ ε : ℝ, 0 < ε ∧ (∀ a, |a - 11 / 20| < ε → IsNopert (Finset.univ.image (solid a))) ∧
       ∀ a b, |a - 11 / 20| < ε → |b - 11 / 20| < ε → (∃ σ : Equiv.Perm (Fin 8), Similar (solid a) (solid b ∘ σ)) → a = b :=

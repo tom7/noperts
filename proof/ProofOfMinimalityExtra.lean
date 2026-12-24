@@ -1428,11 +1428,22 @@ theorem MinimalityExtra.triakisTetrahedronIsLocallyRupertIff : MinimalityExtra.T
 /-- info: 'ThreefoldNear.Base.exists_radius_walls' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms ThreefoldNear.Base.exists_radius_walls
 
--- All triakis tetrahedra close to the one with `a = 11/20` are Noperts, given two facts about that solid. A program checks the first one
--- (`checkTriakisTetrahedronFar`); there is no Lean checker for the second (`CapFitHolds`) yet.
+-- All triakis tetrahedra close to the one with `a = 11/20` are Noperts, given two facts about that solid. Programs check them:
+-- `checkTriakisTetrahedronFar` (`FarTablesValid`) and `checkTriakisTetrahedronCapFit` (`CapFitHolds`).
 /-- info: 'MinimalityExtra.TriakisNear.near_fit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MinimalityExtra.TriakisNear.near_fit
 /-- info: 'TriakisTetrahedron.family_of_farTables' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TriakisTetrahedron.family_of_farTables
+
+theorem TriakisTetrahedron.triakisTetrahedraAreNoperts_of_tables (hF : TriakisTetrahedron.Model.FarTablesValid) (hC : TriakisTetrahedron.CapFitHolds) :
+    MinimalityExtra.TriakisTetrahedraAreNoperts := by
+  obtain ⟨ε, hε, h1, h2⟩ := TriakisTetrahedron.family_of_farTables hF hC
+  refine ⟨ε, hε, fun a ha => ⟨fun h => (h1 a ha).1 ?_, (h1 a ha).2⟩, h2⟩
+  rw [Finset.coe_image, Finset.coe_univ, Set.image_univ]
+  exact h
+
+/-- info: 'TriakisTetrahedron.triakisTetrahedraAreNoperts_of_tables' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TriakisTetrahedron.triakisTetrahedraAreNoperts_of_tables

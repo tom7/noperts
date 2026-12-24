@@ -1,7 +1,7 @@
 module
 
 public import MinimalityExtra.TriakisTetrahedronNear
-public import TriakisTetrahedron.FarTree
+public import TriakisTetrahedron.CapFit
 import MinimalityExtra.PassageSymmetry
 
 /-!
@@ -12,10 +12,10 @@ The solid is `solid (11/20)`. If a shadow of it lies in a shadow of it, contact 
 
 * `FarTablesValid` (checked by the program `checkTriakisTetrahedronFar`): every fit is equivalent to one with `|w| ≤ 1/200`, or to one with the view close to
   the normal of a mirror (`InCap`) and with `|w| ≤ 1/91`, where `w` is the Cayley vector of the relative rotation;
-* `CapFitHolds`: for the views of `InCap`, only `w = 0` with `|w| ≤ 1/91` gives a fit in the cell;
+* `CapFitHolds` (checked by the program `checkTriakisTetrahedronCapFit`): for the views of `InCap`, only `w = 0` with `|w| ≤ 1/91` gives a fit in the cell;
 * `NearFitHolds`: for the other views, only `w = 0` with `|w| ≤ 1/200` gives a fit.
 
-The last two are not proved here. `TriakisNear.lean` proves `NearFitHolds`.
+`TriakisNear.lean` proves `NearFitHolds`.
 -/
 
 @[expose] public section
@@ -26,11 +26,6 @@ namespace TriakisTetrahedron
 
 open Noperts TriakisTetrahedron.Model Noperts.Pipeline Noperts.Pipeline.GroupFar MinimalityExtra Matrix
 open Robust (sh)
-
-/-- Close to the normal of a mirror, the identity is the only small relative rotation in the cell that gives a fit. -/
-def CapFitHolds : Prop :=
-  ∀ q : MatrixPose, FitsWithin 0 q (convexHull ℝ points) → chamber.Mem q.view → InCap q.view → InCell tetrahedral q.view q.relativeRotation →
-    ∀ w : Fin 3 → ℝ, q.relativeRotation = cayleyMatrix (w 0) (w 1) (w 2) → w 0 ^ 2 + w 1 ^ 2 + w 2 ^ 2 ≤ (1 / 91) ^ 2 → w = 0
 
 /-- For the other views, the identity is the only relative rotation with `|w| ≤ 1/200` that gives a fit. -/
 def NearFitHolds : Prop :=
