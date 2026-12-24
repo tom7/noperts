@@ -18,11 +18,11 @@ Goal: every nopert with at most seven points is similar to a member of the Septo
 
 `Minimality.lean` proves that such a nopert has only triangular faces.
 `IsNopert.exists_simplicialType` (`Simplicial/Nopert.lean`) proves that it then has one of the
-five types 30 to 34 of `Simplicial/Types.lean`. What remains is stated, one file per type, and is
-OPEN (`sorry`):
+five types 30 to 34 of `Simplicial/Types.lean`. Types 31 and 32 are proved: every such solid has a
+triangular shadow (`Simplicial/TriangularShadow.lean`). What remains is stated, one file per type, and
+is OPEN (`sorry`):
 
-* `isRupert_type30`, `isRupert_type31`, `isRupert_type32`, `isRupert_type33`: every solid of these
-  types is Rupert;
+* `isRupert_type30`, `isRupert_type33`: every solid of these types is Rupert;
 * `inFamily_type34`: a nopert of type 34 is in the family.
 
 `nearSeptopert`, also open, is a milestone for type 34. The goal implies it
@@ -97,8 +97,8 @@ theorem nearSeptopert_of_goal (h : Goal) : NearSeptopert := by
 end Simplicial
 
 /-- **The goal**, from the open statements: every nopert with at most seven points is similar to a
-member of the Septopert family. The proof has no `sorry` of its own but uses the five of
-`Simplicial/Type30Rupert.lean` to `Simplicial/Type34Nopert.lean`. -/
+member of the Septopert family. The proof has no `sorry` of its own but uses the three of
+`Simplicial/Type30Rupert.lean`, `Type33Rupert.lean` and `Type34Nopert.lean`. -/
 theorem isNopert_card_seven_inFamily : Simplicial.Goal :=
   Simplicial.goal_of_types (fun _ => Simplicial.isRupert_type30)
     (fun _ => Simplicial.isRupert_type31) (fun _ => Simplicial.isRupert_type32)
