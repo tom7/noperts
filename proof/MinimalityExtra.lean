@@ -2439,24 +2439,27 @@ joined to all others, in the cyclic order `1, 4, 2, 5, 3, 6`, and the vertices `
 six triangles at `0` and the triangles `124` and `136` are faces. (An example is a tetrahedron `0123` with
 caps on the three faces at `0`. Nothing is assumed about the rest of the surface.) Let `m` and `m'` be the
 outer normals of the two faces at the edge `01`. If `⟪m, m'⟫ ≤ 0`, that is, if the dihedral angle at `01` is at
-most 90 degrees, the solid is locally Rupert. This is proved for solids in general position to the plane `E`
-through `0`, `1`, `5`: No three vertices are in a plane perpendicular to `E`.
+most 90 degrees, the solid is locally Rupert.
 
 `AcuteEdgeLemma` is about any solid, but it needs all vertices between the two planes perpendicular to
 the edge at its ends. There is no such condition here.
 
-Why: Look perpendicular to `E`. The vertices `2` and `4` are on one side of `E`, and `3` and `6` on the other
-one. The angle at `01` makes `01` a side of the shadow. The edge `24` is a side of the shadow too, or else the
-line through `2` and `4` separates `0` from `1` there, and then one of `2` and `4` is inside the triangle that
-the other one forms with `0` and `1`. So `2` and `4` are neighbors on the rim or not both on it. The same holds
-for `3` and `6`, and `PlaneViewIsLocallyRupert` applies. -/
+Why: Look perpendicular to the plane `E` through `0`, `1`, `5`. The vertices `2` and `4` are on one side of `E`,
+and `3` and `6` on the other one. The angle at `01` makes `01` a side of the shadow. The edge `24` is a side of
+the shadow too, or else the line through `2` and `4` separates `0` from `1` there, and then one of `2` and `4` is
+inside the triangle that the other one forms with `0` and `1`. So `2` and `4` are neighbors on the rim or not
+both on it. The same holds for `3` and `6`, so the view has one hill, up to the order of `0`, `1`, `5`, which a
+small tilt can choose (as in `PlaneViewIsLocallyRupert`).
+
+A tilt also changes the rim, if three vertices have collinear shadows or two have the same one. Some small
+tilt still works, with one exception: `2` and `3` can have the same shadow, a corner of the shadow. Then the
+edge `23` is perpendicular to `E`, and it can happen that no view near this one has one hill. In this case there
+is another view, along a direction in `E`, with `0` as the lowest corner of the rim and `23` as a side of it. -/
 def RightHubEdgeIsLocallyRupert : Prop :=
   ∀ (x : Fin 7 → ℝ³) (m m' : ℝ³), IsOuterNormal x {0, 1, 4} m → IsOuterNormal x {0, 1, 6} m' →
     ⟪m, m'⟫ ≤ 0 →
     (∀ t ∈ ({{0, 4, 2}, {0, 2, 5}, {0, 5, 3}, {0, 3, 6}, {1, 2, 4}, {1, 3, 6}} : Finset (Finset (Fin 7))),
       ∃ l, IsOuterNormal x t l) →
-    (∀ i j k, i ≠ j → i ≠ k → j ≠ k →
-      det3 (x j - x i) (x k - x i) (cross (x 1 - x 0) (x 5 - x 0)) ≠ 0) →
     IsLocallyRupert (univ.image x)
 
 end PlaneView
