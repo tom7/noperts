@@ -3279,6 +3279,84 @@ def TwoParallelFacesAtAnAngleIsLocallyRupert : Prop :=
       ⟪u, f - g⟫ < 0 ∨ ⟪u, u⟫ < ⟪n, u⟫ * ⟪u, f - g⟫) →
     IsLocallyRupert V
 
+/-- The width of a finite set of points in the direction `m` (times the length of `m`): the greatest difference of the values `⟪m, x⟫`. -/
+noncomputable def widthAlong (F : Finset ℝ³) (m : ℝ³) : ℝ :=
+  ⨆ t : F × F, ⟪m, (t.1 : ℝ³) - t.2⟫
+
+/-- The *end* of a finite set of points in the direction `m`: the convex hull of the points at which `⟪m, x⟫` is greatest. For the vertices of
+a polygon, and `m` in its plane, this is a vertex or an edge. -/
+def endToward (F : Finset ℝ³) (m : ℝ³) : Set ℝ³ :=
+  convexHull ℝ {x | x ∈ F ∧ ∀ v ∈ F, ⟪m, v⟫ ≤ ⟪m, x⟫}
+
+/-- **Two parallel faces seen from the side: two chords on two sides of a plane.** All vertices of a solid are in the parallel planes
+`⟪n, x⟫ = a` (these are `F`) and `⟪n, x⟫ = b` (these are `G`). We look along the direction `d = cross n l`, which is parallel to these planes, so
+that both faces are seen from the side. The direction `l` points to the right on the screen. Take a point of `F` over the right end `p` and one over the left end `q`,
+and points `r` and `s` of `G` in the same way. They can be vertices or points on an edge. Suppose that
+
+- both right points are deeper than both left points (`t` is a depth in between), and
+- a plane perpendicular to the two faces separates `p`, `q` from `r`, `s`.
+
+Then the solid is locally Rupert.
+
+Why: The four points have the same shadow as the solid, and so it is enough to move them inward (`FreeViewOfSomeVerticesIsEnough`). Turn the solid
+quickly about an axis perpendicular to the faces, at the depth `t`. This moves the right side to the left and the left side to the right, and keeps
+all heights. Add a slow rotation about a line of the separating plane that is parallel to the faces. It moves the points on one side of this plane down and those on the other side up. -/
+def ChordsOnTwoSidesOfAPlaneIsLocallyRupert : Prop :=
+  ∀ (F G : Finset ℝ³) (n l m p q r s : ℝ³) (a b c t : ℝ), a ≠ b →
+    (∀ x ∈ F, ⟪n, x⟫ = a) → (∀ x ∈ G, ⟪n, x⟫ = b) → ⟪n, l⟫ = 0 → ⟪l, q⟫ < ⟪l, p⟫ → ⟪l, s⟫ < ⟪l, r⟫ →
+    p ∈ convexHull ℝ (F : Set ℝ³) → q ∈ convexHull ℝ (F : Set ℝ³) →
+    r ∈ convexHull ℝ (G : Set ℝ³) → s ∈ convexHull ℝ (G : Set ℝ³) →
+    (∀ x ∈ F, ⟪l, q⟫ ≤ ⟪l, x⟫ ∧ ⟪l, x⟫ ≤ ⟪l, p⟫) → (∀ x ∈ G, ⟪l, s⟫ ≤ ⟪l, x⟫ ∧ ⟪l, x⟫ ≤ ⟪l, r⟫) →
+    t < ⟪cross n l, p⟫ → t < ⟪cross n l, r⟫ → ⟪cross n l, q⟫ < t → ⟪cross n l, s⟫ < t →
+    ⟪m, n⟫ = 0 → c < ⟪m, p⟫ → c < ⟪m, q⟫ → ⟪m, r⟫ < c → ⟪m, s⟫ < c → IsLocallyRupert (F ∪ G)
+
+/-- **Two parallel faces with a largest ratio of the widths.** The vertices of a solid are in two parallel planes, `F` in one of them and `G` in the
+other. For a direction `m` in these planes, compare the widths of the two faces in the direction `m`. Suppose that at `m = l` the ratio of the widths of
+`F` and `G` is at least as large as for all directions close to `l`. (Exchange `F` and `G` for a smallest ratio.)
+Both faces have two ends in the direction `l`, right and left, and each end is a vertex or an edge. Look
+at the solid from above, along the normal `n` of the planes. If no line on the screen meets all four ends, then the solid is locally Rupert.
+
+If both faces have inner points, then the ratio has a largest value, by compactness. So there is always at least one such `l`.
+
+Why: Look along the direction `d` that is parallel to the planes and perpendicular to `l`. The ratio does not increase when we turn `l` a little. This says that for any
+two points over the ends of `F` there are two points over the ends of `G` such that the two chords are parallel, seen from above. They are not on one line.
+
+Suppose first that the chords are not perpendicular to `d`, so that both right points are deeper than the left points of the same chord, say. If they are also deeper
+than the left points of the other chord, then `ChordsOnTwoSidesOfAPlaneIsLocallyRupert` applies. If not, then one chord is as a whole at least as deep as the other. Move the two points that are
+in the wrong order along their edges, until they are at almost the same depth but in the right order. If this is possible, then we have chords as in that
+theorem again. If not, then after a small turn of `d` one face is deeper than the other at both ends, and `TwoSidesOfAQuadrilateralShadowIsLocallyRupert` applies.
+
+Now suppose that all chords of `F` over the ends are perpendicular to `d`. Then the ends of `F` are two vertices at the same depth. The
+line through them does not meet both ends of `G`. So again one face is deeper than the other at both ends, after a small turn of `d` to one of the two sides. -/
+def TwoParallelFacesWithLargestRatioIsLocallyRupert : Prop :=
+  ∀ (F G : Finset ℝ³) (n l : ℝ³) (a b : ℝ), ConvexIndependent ℝ ((↑) : ↥(F ∪ G) → ℝ³) → a ≠ b →
+    (∀ x ∈ F, ⟪n, x⟫ = a) → (∀ x ∈ G, ⟪n, x⟫ = b) → ⟪n, l⟫ = 0 → 0 < widthAlong F l → 0 < widthAlong G l →
+    IsLocalMaxOn (fun m => widthAlong F m / widthAlong G m) {m | ⟪n, m⟫ = 0} l →
+    (¬ ∃ (m : ℝ³) (c : ℝ), m ≠ 0 ∧ ⟪m, n⟫ = 0 ∧ (∃ x ∈ endToward F l, ⟪m, x⟫ = c) ∧ (∃ x ∈ endToward F (-l), ⟪m, x⟫ = c) ∧
+      (∃ x ∈ endToward G l, ⟪m, x⟫ = c) ∧ (∃ x ∈ endToward G (-l), ⟪m, x⟫ = c)) →
+    IsLocallyRupert (F ∪ G)
+
+/-- **Two parallel faces, outside of special positions.** The vertices of a solid are in two parallel planes, at least two of them (`F`) in one plane and at least three (`G`)
+in the other. Look at the solid from above, along the normal `n` of the planes. Suppose that on the screen
+
+- no line through two vertices of one face contains a vertex of the other face, and
+- no two lines through two vertices of one face each, with four different vertices, are parallel. The two lines can belong to the same face or to different faces.
+
+Then the solid is locally Rupert. The two faces can have any numbers of vertices, and nothing is assumed on their distance.
+
+The other solids with all vertices in two parallel planes are pyramids, for which see `FaceThatHidesTheRestIsLocallyRupert`, and tetrahedra, for which
+see `TetrahedronChainIsLocallyRupert`.
+
+Why: Take the direction with the largest ratio of the widths (`TwoParallelFacesWithLargestRatioIsLocallyRupert`). Edges over two of the four ends would be parallel. So at least three of
+the ends are vertices, and no line contains these three. -/
+def TwoParallelFacesOutsideSpecialPositionsIsLocallyRupert : Prop :=
+  ∀ (F G : Finset ℝ³) (n : ℝ³) (a b : ℝ), ConvexIndependent ℝ ((↑) : ↥(F ∪ G) → ℝ³) → a ≠ b →
+    (∀ x ∈ F, ⟪n, x⟫ = a) → (∀ x ∈ G, ⟪n, x⟫ = b) → 2 ≤ F.card → 3 ≤ G.card →
+    (∀ p ∈ F ∪ G, ∀ q ∈ F ∪ G, ∀ r ∈ F ∪ G, p ≠ q → ⟪n, p⟫ = ⟪n, q⟫ → ⟪n, r⟫ ≠ ⟪n, p⟫ → det3 n (q - p) (r - p) ≠ 0) →
+    (∀ p ∈ F ∪ G, ∀ q ∈ F ∪ G, ∀ r ∈ F ∪ G, ∀ s ∈ F ∪ G, p ≠ q → r ≠ s → p ≠ r → p ≠ s → q ≠ r → q ≠ s →
+      ⟪n, p⟫ = ⟪n, q⟫ → ⟪n, r⟫ = ⟪n, s⟫ → det3 n (q - p) (s - r) ≠ 0) →
+    IsLocallyRupert (F ∪ G)
+
 /-- **A face that hides the rest.** Suppose that along some direction `d` all vertices that are not on the face `⟪n, x⟫ = c` project to the inside
 of this face. Then the solid is locally Rupert.
 

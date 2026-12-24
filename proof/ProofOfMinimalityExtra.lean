@@ -120,6 +120,7 @@ public import MinimalityExtra.M12Fits
 public import MinimalityExtra.NearSeptopertClassicOfTables
 public import MinimalityExtra.MinkowskiSum
 public import MinimalityExtra.OddMove
+public import MinimalityExtra.ParallelFaces
 public import MinimalityExtra.SevenVertexSymmetries
 public import MinimalityExtra.TriakisNear
 public import MinimalityExtra.TriakisTetrahedronFamily
@@ -1456,3 +1457,15 @@ theorem TriakisTetrahedron.triakisTetrahedraAreNoperts_of_tables (hF : TriakisTe
 /-- info: 'MinimalityExtra.septopertHasSixSymmetries' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MinimalityExtra.septopertHasSixSymmetries
+
+/-- info: 'MinimalityExtra.chordsOnTwoSidesOfAPlaneIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MinimalityExtra.chordsOnTwoSidesOfAPlaneIsLocallyRupert
+
+/-- info: 'MinimalityExtra.twoParallelFacesWithLargestRatioIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MinimalityExtra.twoParallelFacesWithLargestRatioIsLocallyRupert
+
+/-- info: 'MinimalityExtra.twoParallelFacesOutsideSpecialPositionsIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MinimalityExtra.twoParallelFacesOutsideSpecialPositionsIsLocallyRupert
