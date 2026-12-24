@@ -35,8 +35,11 @@ Everything is proved against `IsRupert` from `MainTheorem.lean`;
   `SpecialTypes.lean`, `Cases.lean`).
 * Types 07, 14: two quadrilaterals sharing a vertex; the residual rectangle
   position is refuted from the facets.
-* Types 02, 18: normal-form frames and their special positions (`Type02*`,
-  `CaseC18*`).
+* Type 02: one sign-matrix SAT core (`H02.SAT.isRupert_type02`), and by hand the
+  rectangle positions it leaves out (`H02.SAT.isRupert_of_rectPos`, the corner
+  wedge).
+* Type 18: one sign-matrix SAT core (`H18.SAT.isRupert_type18`), and by hand the
+  tower positions it leaves out (`H18.SAT.isRupert_of_towerPos`, Theorem E*).
 * Types 09, 20: one sign-matrix SAT core each, with no position left out
   (`H09.SAT.isRupert_type09`, `H20.SAT.isRupert_type20`).
 * Type 08: one sign-matrix SAT core (`Type08SAT/`), and the right prisms over a
@@ -57,7 +60,7 @@ Everything is proved against `IsRupert` from `MainTheorem.lean`;
   `H29.type29_K1_OB6_false` (`Type29/Main.lean`).  Entry:
   `H29K.SAT.type29_false`.
 
-The SAT cores of types 08, 09, 16, 20, 21, 24 and 29 are tied to the geometry by
+The SAT cores of types 02, 08, 09, 16, 18, 20, 21, 24 and 29 are tied to the geometry by
 the shared bridge `SignSAT/`.  Some modules named after types 08, 16, 21 and 29
 hold general lemmas and definitions; the module table lists them.
 
@@ -343,7 +346,9 @@ checks an LRAT proof that the clauses have no satisfying assignment.
 | `Type16SAT/*` | type 16: data, one core (`ChkONEH*`, `LratONEH`, `LinkONEH`: `core16One`), the solids it leaves out (`PLSlide16`, `ResW16`, `ResA16`), and `Main16` (`isRupert_type16`) |
 | `Type21SAT/*` | type 21: data and certificates; `Main` (`type21_isRupert`) |
 | `Type24SAT/*` | type 24 off the obtuse corner: data; `K24`: one core (`ChkALL*`, `LinkALL`), the strata its class clauses exclude (`Par*`, `StrS2`, `Cube5`), and `OffOB1` (`T24.isRupert_offOB1`) |
-| `SignSAT/*` | the bridge from sign-matrix SAT cores to geometry, shared by types 08, 09, 16, 20, 21, 24 and 29: semantics, orientations, rules, tie views, class clauses (`ClassDec`); each type gives its data in `Shape` and `RuleData` |
+| `SignSAT/*` | the bridge from sign-matrix SAT cores to geometry, shared by types 02, 08, 09, 16, 18, 20, 21, 24 and 29: semantics, orientations, rules, tie views, class clauses (`ClassDec`, `CoreK`); each type gives its data in `Shape` and `RuleData` |
+| `Type02SAT/*` | type 02: data, one core, the positions it leaves out (`Rect`), and `Main` (`isRupert_type02`) |
+| `Type18SAT/*` | type 18: data, one core, the positions it leaves out (`Tower`), and `Main` (`isRupert_type18`) |
 | `Type09SAT/*`, `Type20SAT/*` | types 09 and 20: data and one core each; `Main` (`isRupert_type09`, `isRupert_type20`) |
 | `Type29SAT/*`, `Type29/SAT`, `Type29/KSAT` | type 29: data, and the single core (`KSAT/*ONEN*`, assembled in `KSAT/OneFinal`) |
 

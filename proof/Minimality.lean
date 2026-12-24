@@ -54,9 +54,10 @@ public import Minimality.CaseC18Step4
 public import Minimality.CaseC18Sp
 public import Minimality.CaseC18M
 public import Minimality.CaseC18Fo
+public import Minimality.Type18SAT.Main
 public import Minimality.CaseC18E
 public import Minimality.DepthSepTorque
-public import Minimality.QuadRect02
+public import Minimality.Type02SAT.Main
 public import Minimality.Type02Frame
 public import Minimality.Type02A
 public import Minimality.Type02B
@@ -289,7 +290,7 @@ theorem facet_card_le_four_of_isNopert (V F : Finset ℝ³) (h : IsNopert V) (hV
   exact h.2 (isRupert_of_card_seven_of_facet V F hV h.1 hFV hlt hfacet)
 
 /-- **No two quadrilateral facets sharing one vertex, with a right or obtuse apex settled**
-(Corollary T1 of the triangle-shadow lemma; types 02, 07, 14, 18): a 7-point nopert has no two quadrilateral
+(Corollary T1 of the triangle-shadow lemma; types 07, 14): a 7-point nopert has no two quadrilateral
 facets meeting in a
 single vertex, under general position at the line of their planes (`Minimality.TriGenTieO` or
 `Minimality.TriGenFarP`). In addition to everything that `Minimality.TriGenTieT` allows, the triple tie of case (c) (the far vertices and the shared vertex at one
@@ -373,8 +374,10 @@ Where the hard types are closed (each proof is complete):
 * Types 13, 19 (`Minimality.not_edgeRect_type13`, `…type19`), 07, 14 (`QuadTripleRect`), 10
   (`Minimality.type10_rightPrism`) and the other triangle-pair types (`Minimality.triGenPar_or_farP_idx`,
   `Minimality.edgePar_or_farP_idx`): residual special positions refuted from the facets.
-* Types 02, 18: normal-form frames (`Minimality/Type02*.lean`, `CaseC18*.lean`)
-  with their special positions.
+* Type 02: one sign-matrix SAT core (`Minimality.H02.SAT.isRupert_type02`), and by hand the rectangle positions
+  that it leaves out (`Minimality.H02.SAT.isRupert_of_rectPos`, the corner wedge).
+* Type 18: one sign-matrix SAT core (`Minimality.H18.SAT.isRupert_type18`), and by hand the tower positions that
+  it leaves out (`Minimality.H18.SAT.isRupert_of_towerPos`, Theorem E*).
 * Type 08: one sign-matrix SAT core (`Minimality.H08.SAT.isRupert_type08`), and the right prisms over a
   quadrilateral by `Minimality.Type08Sp.C2.k20_prism3`.
 * Type 16: one sign-matrix SAT core (`Minimality.H16.SAT.core16One`), and by hand the solids it leaves out
@@ -469,56 +472,6 @@ theorem quadPairPar14 {x : Fin 7 → ℝ³} (hx : Function.Injective x)
   · exact quadPair hx hN hR {0, 2, 3, 5} {1, 4, 5, 6} 5 (by decide) (by decide)
       (by decide) (by decide) (by decide) (Or.inr h)
   · exact hQ h
-
-/-- Type 02 of `quadPairPar07`: the quadrilaterals `0235`, `1246` at vertex `2`. Unlike types 07
-and 14, case (c) of the triple tie can occur, so `TriGenPar` does not give `TriGenTieO`; and
-`QuadTripleRect` is not refuted from the facets: of the four tie pairs `(a, b)` (`a` in `{0, 5}`,
-`b` in `{1, 6}`; far corners `3`, `4`) only `(0, 6)` and `(5, 1)` are killed (by `0134`/`3456` and
-`012`/`256`), while `(0, 1)` and `(5, 6)`, the vertical far edges `01`, `56` at the edge view `34`,
-are not (`KillL … 2 0 3 5 1 4 6` and `KillL … 2 5 3 0 6 4 1` are false). Hence what is left of
-Cor. T1 here is the acute case-(c) triple tie (`TriGenPar` holds, `TriGenTieO` fails) or
-`QuadTripleRect`. -/
-theorem quadPairPar02 {x : Fin 7 → ℝ³} (hx : Function.Injective x)
-    (hN : IsNopert (Finset.univ.image x)) {fs : List (Finset (Fin 7))}
-    (hfs : fs = Minimality.sevenTypeFaces 1) (hR : Minimality.RealizesFaces x fs) :
-    (Minimality.TriGenPar (Finset.univ.image x) (({0, 2, 3, 5} : Finset (Fin 7)).image x)
-        (({1, 2, 4, 6} : Finset (Fin 7)).image x) (x 2) ∧
-      ¬ Minimality.TriGenTieO (Finset.univ.image x) (({0, 2, 3, 5} : Finset (Fin 7)).image x)
-        (({1, 2, 4, 6} : Finset (Fin 7)).image x) (x 2)) ∨
-    Minimality.QuadTripleRect (Finset.univ.image x) (({0, 2, 3, 5} : Finset (Fin 7)).image x)
-      (({1, 2, 4, 6} : Finset (Fin 7)).image x) (x 2) := by
-  subst hfs
-  have hgen := noThreeCollinear_seven x hN hx
-  by_contra hcon
-  rcases Minimality.triGenPar_or_farP_quad_idx hx hgen {0, 2, 3, 5} {1, 2, 4, 6} 2 (by decide)
-    (by decide) (by decide) with h | h | h
-  · refine hcon (Or.inl ⟨h, fun hT => ?_⟩)
-    exact quadPair hx hN hR {0, 2, 3, 5} {1, 2, 4, 6} 2 (by decide) (by decide)
-      (by decide) (by decide) (by decide) (Or.inl hT)
-  · exact quadPair hx hN hR {0, 2, 3, 5} {1, 2, 4, 6} 2 (by decide) (by decide)
-      (by decide) (by decide) (by decide) (Or.inr h)
-  · exact hcon (Or.inr h)
-
-/-- Type 18 of `quadPairPar02`: the quadrilaterals `0356`, `1245` at vertex `5`. Here
-`QuadTripleRect` is refuted from the facets (`not_quadTripleRect_type18`), so what is left of
-Cor. T1 is exactly the acute case-(c) triple tie (`TriGenPar` holds, `TriGenTieO` fails). -/
-theorem quadPairPar18 {x : Fin 7 → ℝ³} (hx : Function.Injective x)
-    (hN : IsNopert (Finset.univ.image x)) {fs : List (Finset (Fin 7))}
-    (hfs : fs = Minimality.sevenTypeFaces 17) (hR : Minimality.RealizesFaces x fs) :
-    Minimality.TriGenPar (Finset.univ.image x) (({0, 3, 5, 6} : Finset (Fin 7)).image x)
-        (({1, 2, 4, 5} : Finset (Fin 7)).image x) (x 5) ∧
-      ¬ Minimality.TriGenTieO (Finset.univ.image x) (({0, 3, 5, 6} : Finset (Fin 7)).image x)
-        (({1, 2, 4, 5} : Finset (Fin 7)).image x) (x 5) := by
-  subst hfs
-  have hgen := noThreeCollinear_seven x hN hx
-  rcases Minimality.triGenPar_or_farP_quad_idx hx hgen {0, 3, 5, 6} {1, 2, 4, 5} 5 (by decide)
-    (by decide) (by decide) with h | h | h
-  · refine ⟨h, fun hT => ?_⟩
-    exact quadPair hx hN hR {0, 3, 5, 6} {1, 2, 4, 5} 5 (by decide) (by decide)
-      (by decide) (by decide) (by decide) (Or.inl hT)
-  · exact (quadPair hx hN hR {0, 3, 5, 6} {1, 2, 4, 5} 5 (by decide) (by decide)
-      (by decide) (by decide) (by decide) (Or.inr h)).elim
-  · exact (Minimality.not_quadTripleRect_type18 hx hgen hR h).elim
 
 /-- `CoreRest` (every `OB1` hole point outside `LCTriAny` and `Gen.FreeAny` is Rupert) from the leaves
 (`Wire60.coreRest_of_wire`, `B17Asm`, `Axis24`). -/
@@ -653,16 +606,7 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
     fun f hf h5 h7' => not_isNopert_of_realizes_big_face hx hN hR hf h5 h7'
   fin_cases k
   · exact big {1, 2, 4, 5, 6} (by decide) (by decide) (by decide)  -- type 01: Theorem A
-  · -- type 02: closed. `quadPairPar02` (Cor. T1 at the quadrilaterals 0235, 1246, sharing
-    -- vertex 2) leaves the acute case-(c) triple tie (`TriGenPar` but not `TriGenTieO`, vertex 2) or
-    -- `QuadTripleRect` there; neither needs any other general position. `QuadTripleRect` is `Minimality.isRupert_of_quadTripleRect02` (`QuadRect02.lean`); the
-    -- triple tie gives the normal-form frame `Frame02` (`Type02Frame.lean`, `frame02`), which is Rupert by
-    -- the sector theorems in Frame7 coordinates: `Type02A` (acute, generic rims), `Type02B` (acute,
-    -- vertical far edges), `Type02R` and `Type02FN`/`Type02FNB` (right far angle at `x3`, Lemma FN),
-    -- `Type02X` (exceptional sets X1, X2), `Type02V12` (both far edges vertical) and the assembly
-    -- `Type02Assemble.lean` (`type02_false`).
-    have hQ := quadPairPar02 hx hN rfl hR
-    exact Minimality.CaseC18.type02_false hx hN hR hQ
+  · exact hN.2 (Minimality.H02.SAT.isRupert_type02 hR)  -- type 02: one SAT core, and the corner wedge by hand
   · exact big {0, 2, 3, 4, 5, 6} (by decide) (by decide) (by decide)  -- type 03: Theorem A
   · exact big {1, 2, 3, 5, 6} (by decide) (by decide) (by decide)  -- type 04: Theorem A
   · -- type 05: `not_type05_of_isNopert_sv`; its general position (2 hypotheses) is asked off the
@@ -774,28 +718,7 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))
       (fun _ => Minimality.triGenPar_or_farP_idx hx hgen {0, 2, 4, 6} {1, 3, 6} 6
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))
-  · -- type 18: Cor. T1 at the quadrilaterals 0356, 1245 (sharing vertex 5). `quadPairPar18` (as
-    -- `quadPairPar02`, with `QuadTripleRect` refuted from the facets) is exactly the acute case-(c)
-    -- triple tie at 0356, 1245 (`TriGenPar` but not `TriGenTieO`, vertex 5), closed by the
-    -- normal-form frame `frame18` and `Frame18.isRupert_of_not_special'` (the edge
-    -- crossings and their Z-images, the families A and A^Z, the case W = F2, and the
-    -- vertex crossings V, V^Z at their own views with the pair partner T_A), off the special
-    -- positions `CaseC18Special' x` (`CaseC18M.lean`, with the view `m1-`,
-    -- and `CaseC18Sp.lean`): the codim-3 residual
-    -- of R1' (`A12 = A11`, `b+ ≤ a-`, `b- ≤ a+`, not `c+ < a+ ∧ c- < a-`, `D2p ≤ 0`, and for each
-    -- side `a∓ = b±` or the tie `g a∓ d∓ = A11 ∧ A22 a∓ ≥ A11 c∓`), the codim-2 set `L_M'`
-    -- (`d+ = A1 t+`, `g a- d- = A12`, `A11 t+ - g a- h+ > A12`, `A12 c- ≤ A22 a- ≤ A12 d+`, with
-    -- `A1 t- ≤ d-`, `a± < c±`) and its Z-image, and the codim-4 corners `a- = b+ = c-`,
-    -- `A12 = A22`, `g a- d- = A12`, `A11 t+ - g a- h+ < A12` and its Z-image. The other
-    -- equalities (`a∓ = b±`, `a± = c±`, `d± = A1 t±`, `D2 = 0`, the right angles) are no longer
-    -- special. Every position of `CaseC18Special'` is closed (the last ones by the first-order
-    -- bridge, `CaseC18Fo`/`CaseC18E`), assembled as `CaseC18Special'.isRupert`.
-    -- The chain is `CaseC18Sp`, `CaseC18M` and `CaseC18E`.
-    have hQ := quadPairPar18 hx hN rfl hR
-    by_cases hrest : Minimality.CaseC18.CaseC18Special' x
-    · exact hN.2 (Minimality.CaseC18.CaseC18Special'.isRupert hrest)
-    · obtain ⟨F⟩ := Minimality.CaseC18.frame18 hx (noThreeCollinear_seven x hN hx) hR hQ.1 hQ.2
-      exact hN.2 (F.isRupert_of_not_special' hx hrest)
+  · exact hN.2 (Minimality.H18.SAT.isRupert_type18 hR)  -- type 18: one SAT core, and Theorem E* by hand
   · -- type 19: `not_type19_of_isNopert_sv`; its general position (2 hypotheses) is asked off the
     -- special value of Lemma T′ (settled there). The vertex view has the triangle `046`
     -- (`triGenPar_or_farP_idx`); at the edge `35` of the quadrilaterals `0235`, `1356`,

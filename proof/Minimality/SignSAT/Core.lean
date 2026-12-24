@@ -46,7 +46,7 @@ private theorem isRupert_of_core_pos {chunks : List (List W)} {rows : List (List
     (rowWc_holds [] F (inj_of_fac F) hNR hG (fun _ h => absurd h List.not_mem_nil) (hall ch hch n hn))
 
 /-- The bracket of the mirror image. -/
-private theorem bq_mir (F : S0xFac Shape.nF fS x) (a b c d : Nat) :
+theorem bq_mir (F : S0xFac Shape.nF fS x) (a b c d : Nat) :
     Bq (geoF (mirFac F)) a b c d = -Bq (geoF F) a b c d := by
   simp only [Bq, geoF, geo0, ← mir_sub, mir_det3]
 

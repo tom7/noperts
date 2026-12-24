@@ -4146,7 +4146,7 @@ theorem eStar_cert {tp tm γ lam : ℝ} (h : EFam F tp tm γ lam) :
     exact Or.inl ⟨2, 3, a, b, c⟩
 
 /-- **Theorem E\*** for the normalised family (bridge `rupert_of_foCert_eventually`). -/
-private theorem rupert_of_EFam {tp tm γ lam : ℝ} (h : EFam F tp tm γ lam) :
+theorem rupert_of_EFam {tp tm γ lam : ℝ} (h : EFam F tp tm γ lam) :
     IsRupert (Finset.univ.image x) := by
   obtain ⟨ωc, m, d, hd⟩ := F.eStar_cert h
   exact F.rupert_of_foCert_eventually (-1) ⟨0, tm / (tp + tm), -1⟩ d ωc m
