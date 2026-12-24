@@ -38,6 +38,7 @@ public import MinimalityExtra.FlatNoperts
 public import MinimalityExtra.SeptopertSmallTriangle
 public import MinimalityExtra.PlanesAtCap
 public import MinimalityExtra.NearSeptopert
+public import MinimalityExtra.SeptopertRigid
 public import MinimalityExtra.Revolution
 public import MinimalityExtra.CompactFamily
 public import MinimalityExtra.RisingFaces
@@ -997,9 +998,11 @@ end MinimalityExtra
 #guard_msgs in #print axioms MinimalityExtra.symmetricLocallyRupertSolidsNearSeptopert
 /-- info: 'MinimalityExtra.nopertsNearSeptopertSatisfy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms MinimalityExtra.nopertsNearSeptopertSatisfy
--- This one has two hypotheses about the Septopert that are not proved yet.
-/-- info: 'MinimalityExtra.nopertsNearSeptopert_of' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in #print axioms MinimalityExtra.nopertsNearSeptopert_of
+/-- info: 'M7Rigid.hrig_m7' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms M7Rigid.hrig_m7
+-- This one has a hypothesis about the Septopert that is not proved yet: its contact fits are trivial.
+/-- info: 'M7Rigid.nopertsNearSeptopert_of_fits' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms M7Rigid.nopertsNearSeptopert_of_fits
 /-- info: 'MinimalityExtra.nopertsNearSeptopertM18' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms MinimalityExtra.nopertsNearSeptopertM18
 /-- info: 'MinimalityExtra.septopertM18FamilyOfNoperts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
