@@ -1,6 +1,6 @@
 module
 
-public import MinimalityExtra.SeptopertM18RigidLoads
+public import MinimalityExtra.RigidCover
 
 /-!
 # Certificates: the SeptopertM18 is rigid to first order off the degenerate views
@@ -15,10 +15,10 @@ of the triangle use a vertex that is no end point of the shadow of this face, an
 
 namespace M18Rigid
 
-/-- A tree of triangles. `cut i m μ β γ` puts a new corner `m`, `μ m = β y + γ z`, on the edge `y z` opposite to the corner `i`. -/
-inductive Tree where
-  | cut (i : ℕ) (m : MinimalityExtra.NearCover.V3) (μ β γ : ℕ) (l r : Tree)
-  | leaf (k : ℕ)
+open RigidCells
+
+/-- The vertices of the SeptopertM18, shifted by `(9, 9, 9)`. The apex is `0`. -/
+def vtx : Fin 7 → MinimalityExtra.NearCover.V3 := ![(-9, 18, 18), (18, -9, 18), (18, 18, -9), (26, 12, 12), (12, 26, 12), (12, 12, 26), (0, 0, 0)]
 
 def tab : List Rw := [
   ⟨(1, -1, 0), 0, [(-405, -405, -432), (27, 27, 108), (-8, -8, 15), (8, 8, -15), (-2, -2, 1), (2, 2, -1)]⟩,
