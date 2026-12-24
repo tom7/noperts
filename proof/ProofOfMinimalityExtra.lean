@@ -34,6 +34,7 @@ public import MinimalityExtra.QuadrilateralTwoSides
 public import MinimalityExtra.LinearDepth
 public import MinimalityExtra.FlatSolids
 public import MinimalityExtra.FlatRupert
+public import MinimalityExtra.FlatNoperts
 public import MinimalityExtra.Revolution
 public import MinimalityExtra.CompactFamily
 public import MinimalityExtra.RisingFaces
@@ -1105,3 +1106,27 @@ info: 'MinimalityExtra.sevenVertexNopertFacesStayApart' depends on axioms: [prop
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.septopertM18FamilyOfNoperts_of_tables
 /-- info: 'MinimalityExtra.passagesOfPulledSeptopertM18Shrink_of_tables' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.passagesOfPulledSeptopertM18Shrink_of_tables
+
+/--
+info: 'MinimalityExtra.flatNopertsExist' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.flatNopertsExist
+
+/--
+info: 'MinimalityExtra.noFlatnessConstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.noFlatnessConstant
+
+/--
+info: 'MinimalityExtra.widestInPlaneIsNotRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.widestInPlaneIsNotRupert
+
+/--
+info: 'MinimalityExtra.greatCircleIsNotRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.greatCircleIsNotRupert

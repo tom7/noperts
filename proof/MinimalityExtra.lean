@@ -4003,8 +4003,7 @@ between two planes with the distance `w`, orthogonal to the unit vector `u`, and
 have a distance greater than `w / c`. Needles are included. The number `c` is far from the best one.
 
 Compare `FlatSolidIsLocallyRupert`: That theorem has a much larger number, and gives a passage close to the trivial
-one, but does not allow short steep edges. A number that does not depend on `n` does not exist for convex bodies in
-place of polytopes, see `CoinIsNotRupert`. -/
+one, but does not allow short steep edges. The number has to depend on `n`, see `NoFlatnessConstant`. -/
 def FlatSolidIsRupert : Prop :=
   ∀ (V : Finset ℝ³) (u : ℝ³) (b w : ℝ) (x y : ℝ³), (interior (convexHull ℝ (V : Set ℝ³))).Nonempty → ‖u‖ = 1 →
     (∀ v ∈ V, b ≤ ⟪u, v⟫ ∧ ⟪u, v⟫ ≤ b + w) → x ∈ V → y ∈ V →
@@ -4076,6 +4075,51 @@ def SevenVertexNopertFacesStayApart : Prop :=
     ¬ IsRupert (Finset.univ.image v) →
     ∀ (n : ℝ³) (b : ℝ), ‖n‖ = 1 → (∀ i, ⟪n, v i⟫ ≤ b) →
       (Finset.univ.filter fun i => b - d * Metric.diam (Set.range v) < ⟪n, v i⟫).card ≤ 3
+
+/-- **Flat noperts exist.** For every `ε > 0` and every large number `n` there is a solid with `n` vertices, two of
+them with a distance of at least `1`, that lies between the planes `z = -ε` and `z = ε` and is not Rupert. It stays
+so under all small moves of its vertices. The number of vertices has to grow when `ε` goes to `0`, see
+`FlatSolidIsRupert`. The proof gives no explicit number `N` and no explicit solid. -/
+def FlatNopertsExist : Prop :=
+  ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∃ v : Fin n → ℝ³,
+    (∀ i, |v i 2| ≤ ε) ∧ (∃ i j, 1 ≤ ‖v i - v j‖) ∧
+    (∀ i, v i ∉ convexHull ℝ (v '' {j | j ≠ i})) ∧
+    (interior (convexHull ℝ (Set.range v))).Nonempty ∧
+    ∃ δ : ℝ, 0 < δ ∧ ∀ w : Fin n → ℝ³, (∀ i, ‖w i - v i‖ < δ) → ¬ IsRupert (Finset.univ.image w)
+
+/-- **No flatness is enough for all solids.** For every `c > 0` there is a solid that is not Rupert and lies between
+two planes whose distance `w` is less than `c` times the distance of two of its vertices. So the number in
+`FlatSolidIsRupert` has to depend on the number of vertices. -/
+def NoFlatnessConstant : Prop :=
+  ∀ c : ℝ, 0 < c → ∃ (V : Finset ℝ³) (u : ℝ³) (b w : ℝ) (x y : ℝ³),
+    (interior (convexHull ℝ (V : Set ℝ³))).Nonempty ∧ ‖u‖ = 1 ∧
+    (∀ v ∈ V, b ≤ ⟪u, v⟫ ∧ ⟪u, v⟫ ≤ b + w) ∧ x ∈ V ∧ y ∈ V ∧ w < c * ‖x - y‖ ∧ ¬ IsRupert V
+
+/-- **A body that is widest in all directions of a plane is not Rupert.** Let `K` be a nonempty compact set whose
+width is at most `d` in every direction, and equal to `d` in the directions orthogonal to `ν`. Then no shadow of `K`,
+turned and shifted in any way, lies in the interior of a shadow of `K`. `K` need not be convex. For `ν = 0` this is
+`ConstantWidthIsNotRupert`. An example is a body of constant width from which parts are cut off, such that the
+farthest points in the directions orthogonal to `ν` remain. -/
+def WidestInPlaneIsNotRupert : Prop :=
+  ∀ (K : Set ℝ³) (d : ℝ) (ν : ℝ³), K.Nonempty → IsCompact K →
+    (∀ u : ℝ³, ‖u‖ = 1 → Metric.diam ((fun p => ⟪u, p⟫) '' K) ≤ d) →
+    (∀ u : ℝ³, ‖u‖ = 1 → ⟪u, ν⟫ = 0 → d ≤ Metric.diam ((fun p => ⟪u, p⟫) '' K)) →
+    ∀ Ri ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ, ∀ o : EuclideanSpace ℝ (Fin 2),
+    ∀ Ro ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,
+      ¬ ({ o + proj_xy (Ri.toEuclideanLin p) | p ∈ K } ⊆
+        interior { proj_xy (Ro.toEuclideanLin p) | p ∈ K })
+
+/-- **A cut ball with a great circle is not Rupert.** Let `K` be a compact set in the ball with the center `z` and the
+radius `r` that contains a great circle of the sphere, the one in the plane orthogonal to `ν`. Then no shadow of `K`,
+turned and shifted in any way, lies in the interior of a shadow of `K`. Examples are the ball, a round disc, a flat
+double cone, and the part of the ball between two parallel planes on different sides of the center. -/
+def GreatCircleIsNotRupert : Prop :=
+  ∀ (K : Set ℝ³) (z ν : ℝ³) (r : ℝ), 0 ≤ r → IsCompact K → K ⊆ Metric.closedBall z r →
+    (∀ p : ℝ³, ‖p - z‖ = r → ⟪ν, p - z⟫ = 0 → p ∈ K) →
+    ∀ Ri ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ, ∀ o : EuclideanSpace ℝ (Fin 2),
+    ∀ Ro ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,
+      ¬ ({ o + proj_xy (Ri.toEuclideanLin p) | p ∈ K } ⊆
+        interior { proj_xy (Ro.toEuclideanLin p) | p ∈ K })
 
 end FlatSolids
 

@@ -11,6 +11,9 @@ public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import MinimalityExtra.RobustMargin
+public import MinimalityExtra.Revolution
+public import Mathlib.Analysis.Analytic.Uniqueness
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 /-!
 # Robust Noperts exist
@@ -31,8 +34,14 @@ runs over the unit circle.
   squares of linear forms that vanish at the points chosen before, times the form `⟪vw P m - vw Q m, ·⟫`.
   So the polynomials without the property form a set of smaller dimension (`dimH_bad`).  The degree is 57 for
   all `P`, `Q`, hence no compactness is needed here.
-* `exists_const`: by compactness, `f (vw P m) - f (vw Q m) + ⟪o, m⟫` is at least `c ‖P - Q‖` for some `m`.
+* `exists_in_band`: such an `m` exists also under the condition that the third coordinate of `vw P m` is less
+  than `β > 0` in absolute value.  For these `m` form an open part of the circle, not empty, and the functions are
+  analytic in the angle of `m`.
+* `exists_const`: by compactness, `f (vw P m) - f (vw Q m) + ⟪o, m⟫` is at least `c ‖P - Q‖` for some `m`, and
+  the third coordinate of `vw P m` is at most `β` in absolute value.  Here `c > 0` depends on `β`.
 * `exists_body`: `1 + a f` is a support function if `a` is small.
+* `margin_of_support`: a set in this body has a margin, if it reaches the support function in the directions whose
+  third coordinate is at most `β` in absolute value.
 * `eventually_vertex`, `eventually_interior`: being a vertex and having interior points survive small moves.
 -/
 
@@ -190,11 +199,13 @@ variable {J : Type*} [Fintype J] [DecidableEq J]
 /-- The homogeneous polynomial with the coefficients `c`. -/
 noncomputable def F (c : (J → Fin 3) → ℝ) (y : E3) : ℝ := ∑ σ, c σ * ∏ j, y (σ j)
 
-theorem contDiff_F (c : (J → Fin 3) → ℝ) : ContDiff ℝ 2 (F c) := by
-  have h : ∀ i, ContDiff ℝ 2 fun y : E3 => y i := fun i =>
+theorem contDiff_F_top (c : (J → Fin 3) → ℝ) : ContDiff ℝ (⊤ : WithTop ℕ∞) (F c) := by
+  have h : ∀ i, ContDiff ℝ (⊤ : WithTop ℕ∞) fun y : E3 => y i := fun i =>
     (EuclideanSpace.proj i : E3 →L[ℝ] ℝ).contDiff
   unfold F
   fun_prop
+
+theorem contDiff_F (c : (J → Fin 3) → ℝ) : ContDiff ℝ 2 (F c) := (contDiff_F_top c).of_le le_top
 
 theorem F_add (c c' : (J → Fin 3) → ℝ) : F (c + c') = F c + F c' := by
   ext y; simp [F, add_mul, Finset.sum_add_distrib]
@@ -414,8 +425,8 @@ theorem surj_deriv (N : ℕ) {P B : E3 × E3} (hP : Orth P) (hB : B ≠ 0)
 /-! ## The function -/
 
 /-- There is an odd polynomial that takes different values, up to a linear function, on any two different
-framed great circles, also to first order. -/
-theorem exists_poly : ∃ f : E3 → ℝ, ContDiff ℝ 2 f ∧ (∀ y, f (-y) = -f y) ∧
+framed great circles, also to first order. The first property says that `f` is analytic. -/
+theorem exists_poly : ∃ f : E3 → ℝ, ContDiff ℝ (⊤ : WithTop ℕ∞) f ∧ (∀ y, f (-y) = -f y) ∧
     (∀ P Q, Orth P → Orth Q → P ≠ Q → ∀ o : E2,
       ∃ m : E2, ‖m‖ = 1 ∧ f (vw P m) - f (vw Q m) + ⟪o, m⟫ ≠ 0) ∧
     (∀ P B, Orth P → B ≠ 0 → (∀ m, ⟪vw P m, vw B m⟫ = 0) → ∀ o : E2,
@@ -452,13 +463,144 @@ theorem exists_poly : ∃ f : E3 → ℝ, ContDiff ℝ 2 f ∧ (∀ y, f (-y) = 
   obtain ⟨c, hc⟩ := (dense_compl_of_dimH_lt_finrank
     ((dimH_union _ _).trans_lt (max_lt d1 d2))).nonempty
   rw [Set.mem_compl_iff, Set.mem_union, not_or] at hc
-  refine ⟨F c, contDiff_F c, F_neg odd_card c, fun P Q hP hQ hne o => ?_, fun P B hP hB hPB o => ?_⟩
+  refine ⟨F c, contDiff_F_top c, F_neg odd_card c, fun P Q hP hQ hne o => ?_, fun P B hP hB hPB o => ?_⟩
   · by_contra hcon
     push Not at hcon
     exact hc.1 ⟨(P, Q, o), ⟨hP, hQ, hne⟩, hcon⟩
   · by_contra hcon
     push Not at hcon
     exact hc.2 ⟨(P, B, o), ⟨hP, hB, hPB⟩, hcon⟩
+
+/-! ## Directions near the horizontal plane -/
+
+theorem vw_two (P : E3 × E3) (m : E2) : vw P m 2 = m 0 * P.1 2 + m 1 * P.2 2 := by simp [vw]
+
+theorem contDiff_vw (P : E3 × E3) : ContDiff ℝ (⊤ : WithTop ℕ∞) (vw P) := by
+  have h : ∀ i, ContDiff ℝ (⊤ : WithTop ℕ∞) fun m : E2 => m i := fun i =>
+    (EuclideanSpace.proj i : E2 →L[ℝ] ℝ).contDiff
+  exact ((h 0).smul contDiff_const).add ((h 1).smul contDiff_const)
+
+/-- The vector turned by a right angle. -/
+noncomputable def quarter (y : E2) : E2 := !₂[-y 1, y 0]
+
+theorem norm_quarter (y : E2) : ‖quarter y‖ = ‖y‖ := by
+  rw [EuclideanSpace.norm_eq, EuclideanSpace.norm_eq]
+  simp [quarter, Fin.sum_univ_two, add_comm]
+
+theorem inner_two (x y : E2) : ⟪x, y⟫ = x 0 * y 0 + x 1 * y 1 := by
+  simp [PiLp.inner_apply, Fin.sum_univ_two, mul_comm]
+
+theorem exists_unit_perp (y : E2) : ∃ m : E2, ‖m‖ = 1 ∧ ⟪m, y⟫ = 0 := by
+  by_cases hy : y = 0
+  · exact ⟨EuclideanSpace.single 0 1, by simp, by rw [hy, inner_zero_right]⟩
+  refine ⟨‖y‖⁻¹ • quarter y, ?_, ?_⟩
+  · rw [norm_smul, norm_inv, norm_norm, norm_quarter, inv_mul_cancel₀ (norm_ne_zero_iff.mpr hy)]
+  · rw [real_inner_smul_left, inner_two]; simp [quarter]; right; ring
+
+/-- Every great circle meets the horizontal plane. -/
+theorem exists_horizontal (P : E3 × E3) : ∃ m : E2, ‖m‖ = 1 ∧ vw P m 2 = 0 := by
+  obtain ⟨m, hm, h⟩ := exists_unit_perp !₂[P.1 2, P.2 2]
+  refine ⟨m, hm, ?_⟩
+  rw [inner_two] at h
+  rw [vw_two]; simpa using h
+
+theorem exists_angle {m : E2} (hm : ‖m‖ = 1) : ∃ θ, Revolution.dir θ = m := by
+  have h1 : ‖(⟨m 0, m 1⟩ : ℂ)‖ = 1 := by
+    have h := Complex.sq_norm (⟨m 0, m 1⟩ : ℂ)
+    rw [Complex.normSq_mk] at h
+    have h2 := sq_of_unit hm
+    have h3 := norm_nonneg (⟨m 0, m 1⟩ : ℂ)
+    nlinarith
+  have h0 : (⟨m 0, m 1⟩ : ℂ) ≠ 0 := norm_ne_zero_iff.mp (by rw [h1]; exact one_ne_zero)
+  refine ⟨Complex.arg ⟨m 0, m 1⟩, ?_⟩
+  ext i
+  fin_cases i
+  · simp [Revolution.dir, Complex.cos_arg h0, h1]
+  · simp [Revolution.dir, Complex.sin_arg, h1]
+
+theorem contDiff_dir : ContDiff ℝ (⊤ : WithTop ℕ∞) Revolution.dir := by
+  rw [contDiff_euclidean]
+  intro i
+  fin_cases i
+  · simpa [Revolution.dir] using Real.contDiff_cos
+  · simpa [Revolution.dir] using Real.contDiff_sin
+
+/-- An analytic function that is not zero on the whole circle is not zero on the part of the circle near the
+horizontal plane. -/
+theorem exists_in_band (P : E3 × E3) {φ : E2 → ℝ} (hφ : ContDiff ℝ (⊤ : WithTop ℕ∞) φ) {β : ℝ} (hβ : 0 < β)
+    (h : ∃ m : E2, ‖m‖ = 1 ∧ φ m ≠ 0) : ∃ m : E2, ‖m‖ = 1 ∧ |vw P m 2| < β ∧ φ m ≠ 0 := by
+  by_contra hcon
+  push Not at hcon
+  obtain ⟨m₀, hm₀, hz⟩ := exists_horizontal P
+  obtain ⟨θ₀, rfl⟩ := exists_angle hm₀
+  have ha : AnalyticOnNhd ℝ (φ ∘ Revolution.dir) Set.univ := (hφ.comp contDiff_dir).analyticOnNhd
+  have hc : Continuous fun θ => |vw P (Revolution.dir θ) 2| := by
+    simp only [vw_two, Revolution.dir]
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
+    fun_prop
+  have hev : φ ∘ Revolution.dir =ᶠ[𝓝 θ₀] fun _ => 0 := by
+    filter_upwards [hc.continuousAt.eventually_lt continuousAt_const
+      (by rw [hz, abs_zero]; exact hβ : |vw P (Revolution.dir θ₀) 2| < β)] with θ hθ
+    exact hcon _ (Revolution.norm_dir θ) hθ
+  have h0 := ha.eq_of_eventuallyEq analyticOnNhd_const hev
+  obtain ⟨m, hm, hne⟩ := h
+  obtain ⟨θ, rfl⟩ := exists_angle hm
+  exact hne (congrFun h0 θ)
+
+/-- A linear form of the plane is bounded by its values at the directions near the horizontal plane. -/
+theorem norm_le_of_band {P : E3 × E3} (hP : Orth P) {β : ℝ} (hβ : 0 < β) {η : E2} {M : ℝ}
+    (h : ∀ m : E2, ‖m‖ = 1 → |vw P m 2| ≤ β → |⟪η, m⟫| ≤ M) : ‖η‖ ≤ (1 + 2 / min β 1) * M := by
+  obtain ⟨s, hs⟩ : ∃ s, s = min β 1 := ⟨_, rfl⟩
+  have hs0 : 0 < s := hs ▸ lt_min hβ one_pos
+  have hs1 : s ≤ 1 := hs ▸ min_le_right _ _
+  have hsβ : s ≤ β := hs ▸ min_le_left _ _
+  obtain ⟨c, hc⟩ : ∃ c, c = √(1 - s ^ 2) := ⟨_, rfl⟩
+  have hc0 : 0 ≤ c := hc ▸ Real.sqrt_nonneg _
+  have hc2 : c ^ 2 = 1 - s ^ 2 := by rw [hc, Real.sq_sqrt (by nlinarith)]
+  have hc1 : c ≤ 1 := by nlinarith
+  obtain ⟨m, hm, hz⟩ := exists_horizontal P
+  have hm2 := sq_of_unit hm
+  have h1 := h m hm (by rw [hz, abs_zero]; exact hβ.le)
+  have hu : ‖c • m + s • quarter m‖ = 1 := by
+    have h2 : ‖c • m + s • quarter m‖ ^ 2 = 1 := by
+      rw [EuclideanSpace.real_norm_sq_eq, Fin.sum_univ_two]
+      simp [quarter]
+      linear_combination (c ^ 2 + s ^ 2) * hm2 + hc2
+    nlinarith [norm_nonneg (c • m + s • quarter m)]
+  have hq : |vw P (quarter m) 2| ≤ 1 := by
+    have h2 := PiLp.norm_apply_le (vw P (quarter m)) 2
+    rwa [hP.norm (by rw [norm_quarter, hm]), Real.norm_eq_abs] at h2
+  have hband : vw P (c • m + s • quarter m) 2 = s * vw P (quarter m) 2 := by
+    rw [vw_two] at hz
+    simp only [vw_two, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
+    linear_combination c * hz
+  have h3 := h _ hu (by
+    rw [hband, abs_mul, abs_of_pos hs0]
+    exact (mul_le_of_le_one_right hs0.le hq).trans hsβ)
+  rw [inner_add_right, inner_smul_right, inner_smul_right] at h3
+  have hη : ‖η‖ ^ 2 = ⟪η, m⟫ ^ 2 + ⟪η, quarter m⟫ ^ 2 := by
+    rw [EuclideanSpace.real_norm_sq_eq, Fin.sum_univ_two, inner_two, inner_two]
+    simp [quarter]
+    linear_combination -(η 0 ^ 2 + η 1 ^ 2) * hm2
+  obtain ⟨A, hA⟩ : ∃ A, A = ⟪η, m⟫ := ⟨_, rfl⟩
+  obtain ⟨B, hB⟩ : ∃ B, B = ⟪η, quarter m⟫ := ⟨_, rfl⟩
+  rw [← hA] at h1 h3 hη
+  rw [← hB] at h3 hη
+  have h4 : s * |B| ≤ 2 * M := by
+    have h5 : |c * A| ≤ M := by
+      rw [abs_mul, abs_of_nonneg hc0]
+      exact (mul_le_of_le_one_left (abs_nonneg _) hc1).trans h1
+    have h6 := abs_sub (c * A + s * B) (c * A)
+    rw [add_sub_cancel_left, abs_mul, abs_of_pos hs0] at h6
+    linarith
+  have h7 : |B| ≤ 2 / s * M := by
+    rw [div_mul_eq_mul_div, le_div_iff₀ hs0]; linarith
+  have h8 : ‖η‖ ≤ |A| + |B| := by
+    refine le_of_sq_le_sq ?_ (by positivity)
+    rw [hη]
+    nlinarith [sq_abs A, sq_abs B, mul_nonneg (abs_nonneg A) (abs_nonneg B)]
+  rw [← hs]
+  linarith
 
 /-! ## A uniform constant -/
 
@@ -500,26 +642,30 @@ theorem exists_lipschitz {f : E3 → ℝ} (hf : ContDiff ℝ 2 f) :
   refine ⟨L, L.2, fun u w hu hw => ?_⟩
   exact hL.norm_sub_le (by simp [hu]) (by simp [hw])
 
-theorem exists_const {f : E3 → ℝ} (hf : ContDiff ℝ 2 f) (hodd : ∀ y, f (-y) = -f y)
+/-- The bound holds with a direction `vw P m` near the horizontal plane, for every `β > 0`. -/
+theorem exists_const {f : E3 → ℝ} (hfa : ContDiff ℝ (⊤ : WithTop ℕ∞) f) (hodd : ∀ y, f (-y) = -f y)
     (H1 : ∀ P Q, Orth P → Orth Q → P ≠ Q → ∀ o : E2,
       ∃ m : E2, ‖m‖ = 1 ∧ f (vw P m) - f (vw Q m) + ⟪o, m⟫ ≠ 0)
     (H2 : ∀ P B, Orth P → B ≠ 0 → (∀ m, ⟪vw P m, vw B m⟫ = 0) → ∀ o : E2,
-      ∃ m : E2, ‖m‖ = 1 ∧ fderiv ℝ f (vw P m) (vw B m) + ⟪o, m⟫ ≠ 0) :
+      ∃ m : E2, ‖m‖ = 1 ∧ fderiv ℝ f (vw P m) (vw B m) + ⟪o, m⟫ ≠ 0) {β : ℝ} (hβ : 0 < β) :
     ∃ c : ℝ, 0 < c ∧ ∀ P Q, Orth P → Orth Q → ∀ o : E2,
-      ∃ m : E2, ‖m‖ = 1 ∧ c * ‖P - Q‖ ≤ f (vw P m) - f (vw Q m) + ⟪o, m⟫ := by
+      ∃ m : E2, ‖m‖ = 1 ∧ |vw P m 2| ≤ β ∧ c * ‖P - Q‖ ≤ f (vw P m) - f (vw Q m) + ⟪o, m⟫ := by
+  have hf : ContDiff ℝ 2 f := hfa.of_le le_top
+  have hin : ∀ o : E2, ContDiff ℝ (⊤ : WithTop ℕ∞) fun m : E2 => ⟪o, m⟫ := fun o => (innerSL ℝ o).contDiff
   by_contra hcon
   push Not at hcon
   choose P Q hP hQ o hlt using fun k : ℕ => hcon (1 / ((k : ℝ) + 1)) (by positivity)
   obtain ⟨d, hd⟩ : ∃ d : ℕ → ℝ, d = fun k => ‖P k - Q k‖ := ⟨_, rfl⟩
-  have habs : ∀ k (m : E2), ‖m‖ = 1 →
-      |f (vw (P k) m) - f (vw (Q k) m) + ⟪o k, m⟫| < 1 / ((k : ℝ) + 1) * d k := fun k m hm => by
-    have h1 := hlt k m hm
-    have h2 := hlt k (-m) (by rw [norm_neg, hm])
+  have habs : ∀ k (m : E2), ‖m‖ = 1 → |vw (P k) m 2| ≤ β →
+      |f (vw (P k) m) - f (vw (Q k) m) + ⟪o k, m⟫| < 1 / ((k : ℝ) + 1) * d k := fun k m hm hb => by
+    have h1 := hlt k m hm hb
+    have h2 := hlt k (-m) (by rw [norm_neg, hm]) (by rw [vw_neg, PiLp.neg_apply, abs_neg]; exact hb)
     rw [vw_neg, vw_neg, hodd, hodd, inner_neg_right] at h2
     rw [abs_lt, hd]
     constructor <;> linarith
   have hdpos : ∀ k, 0 < d k := fun k => by
-    have := (abs_nonneg _).trans_lt (habs k (EuclideanSpace.single 0 1) (by simp))
+    obtain ⟨m, hm, hz⟩ := exists_horizontal (P k)
+    have := (abs_nonneg _).trans_lt (habs k m hm (by rw [hz, abs_zero]; exact hβ.le))
     exact pos_of_mul_pos_right this (by positivity)
   obtain ⟨B, hB⟩ : ∃ B : ℕ → E3 × E3, B = fun k => (d k)⁻¹ • (P k - Q k) := ⟨_, rfl⟩
   obtain ⟨η, hη⟩ : ∃ η : ℕ → E2, η = fun k => (d k)⁻¹ • o k := ⟨_, rfl⟩
@@ -530,24 +676,20 @@ theorem exists_const {f : E3 → ℝ} (hf : ContDiff ℝ 2 f) (hodd : ∀ y, f (
   have hPQ : ∀ k, P k = Q k + d k • B k := fun k => by
     rw [hB]; simp only
     rw [smul_inv_smul₀ (hdpos k).ne']; abel
-  have hq : ∀ k (m : E2), ‖m‖ = 1 →
-      |(f (vw (P k) m) - f (vw (Q k) m)) / d k + ⟪η k, m⟫| < 1 / ((k : ℝ) + 1) := fun k m hm => by
+  have hq : ∀ k (m : E2), ‖m‖ = 1 → |vw (P k) m 2| ≤ β →
+      |(f (vw (P k) m) - f (vw (Q k) m)) / d k + ⟪η k, m⟫| < 1 / ((k : ℝ) + 1) := fun k m hm hb => by
     have : (f (vw (P k) m) - f (vw (Q k) m)) / d k + ⟪η k, m⟫ =
         (f (vw (P k) m) - f (vw (Q k) m) + ⟪o k, m⟫) / d k := by
       rw [hη]; simp only
       rw [inner_smul_left, conj_trivial]; ring
     rw [this, abs_div, abs_of_pos (hdpos k), div_lt_iff₀ (hdpos k)]
-    exact habs k m hm
+    exact habs k m hm hb
   obtain ⟨L, hL0, hL⟩ := exists_lipschitz hf
-  have hηb : ∀ k, ‖η k‖ ≤ 2 * L + 1 := fun k => by
-    by_cases h0 : η k = 0
-    · rw [h0, norm_zero]; positivity
-    have hpos := norm_pos_iff.mpr h0
-    obtain ⟨m, hm⟩ : ∃ m, m = ‖η k‖⁻¹ • η k := ⟨_, rfl⟩
-    have hm1 : ‖m‖ = 1 := by rw [hm, norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ hpos.ne']
-    have h1 : ⟪η k, m⟫ = ‖η k‖ := by
-      rw [hm, inner_smul_right, real_inner_self_eq_norm_sq]; field_simp
-    have h2 := (hq k m hm1).le.trans (div_le_one_of_le₀ (by linarith [k.cast_nonneg (α := ℝ)])
+  obtain ⟨D, hD⟩ : ∃ D, D = (1 + 2 / min β 1) * (2 * L + 1) := ⟨_, rfl⟩
+  have hηb : ∀ k, ‖η k‖ ≤ D := fun k => by
+    rw [hD]
+    refine norm_le_of_band (hP k) hβ fun m hm1 hb => ?_
+    have h2 := (hq k m hm1 hb).le.trans (div_le_one_of_le₀ (by linarith [k.cast_nonneg (α := ℝ)])
       (by positivity))
     have h3 : |(f (vw (P k) m) - f (vw (Q k) m)) / d k| ≤ 2 * L := by
       rw [abs_div, abs_of_pos (hdpos k), div_le_iff₀ (hdpos k)]
@@ -557,10 +699,10 @@ theorem exists_const {f : E3 → ℝ} (hf : ContDiff ℝ 2 f) (hodd : ∀ y, f (
       have h5 := norm_vw_le (B k) hm1
       rw [hB1 k] at h5
       nlinarith [mul_nonneg hL0 (hdpos k).le]
-    rw [h1] at h2
     have := abs_le.mp h2
     have := abs_le.mp h3
-    linarith
+    rw [abs_le]
+    constructor <;> linarith
   have hd2 : ∀ k, d k ≤ 2 := fun k => by
     have h : ∀ R : E3 × E3, Orth R → ‖R‖ ≤ 1 := fun R hR => by
       rw [Prod.norm_def, max_le_iff]
@@ -571,7 +713,7 @@ theorem exists_const {f : E3 → ℝ} (hf : ContDiff ℝ 2 f) (hodd : ∀ y, f (
     exact (norm_sub_le _ _).trans (by linarith [h _ (hP k), h _ (hQ k)])
   -- a convergent subsequence
   have hcomp := isCompact_orth.prod (isCompact_orth.prod ((isCompact_sphere (0 : E3 × E3) 1).prod
-    ((isCompact_Icc (a := (0 : ℝ)) (b := 2)).prod (isCompact_closedBall (0 : E2) (2 * L + 1)))))
+    ((isCompact_Icc (a := (0 : ℝ)) (b := 2)).prod (isCompact_closedBall (0 : E2) D))))
   obtain ⟨⟨P₀, Q₀, B₀, d₀, η₀⟩, ⟨hP₀, hQ₀, hB₀, hd₀, -⟩, φ, hφ, hlim⟩ :=
     hcomp.tendsto_subseq (x := fun k => (P k, Q k, B k, d k, η k)) fun k =>
       ⟨hP k, hQ k, by simp [hB1 k], ⟨(hdpos k).le, hd2 k⟩, by simpa using hηb k⟩
@@ -588,9 +730,10 @@ theorem exists_const {f : E3 → ℝ} (hf : ContDiff ℝ 2 f) (hodd : ∀ y, f (
     (continuous_vw.tendsto (_, m)).comp (hR.prodMk_nhds tendsto_const_nhds)
   have hB0 : B₀ ≠ 0 := by
     rintro rfl; simp at hB₀
-  have l0 : ∀ m : E2, ‖m‖ = 1 → Tendsto (fun k => (f (vw (P (φ k)) m) - f (vw (Q (φ k)) m)) / d (φ k) +
-      ⟪η (φ k), m⟫) atTop (𝓝 0) := fun m hm =>
-    squeeze_zero_norm (fun k => (hq (φ k) m hm).le)
+  have l0 : ∀ m : E2, ‖m‖ = 1 → |vw P₀ m 2| < β → Tendsto (fun k => (f (vw (P (φ k)) m) - f (vw (Q (φ k)) m)) / d (φ k) +
+      ⟪η (φ k), m⟫) atTop (𝓝 0) := fun m hm hb =>
+    squeeze_zero_norm' (((((EuclideanSpace.proj (2 : Fin 3) : E3 →L[ℝ] ℝ).continuous.abs.tendsto _).comp
+      (lv lP m)).eventually_lt_const hb).mono fun k hk => (hq (φ k) m hm hk.le).le)
       ((tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).comp hφ.tendsto_atTop)
   have lηm : ∀ m : E2, Tendsto (fun k => ⟪η (φ k), m⟫) atTop (𝓝 ⟪η₀, m⟫) := fun m =>
     lη.inner tendsto_const_nhds
@@ -621,7 +764,8 @@ theorem exists_const {f : E3 → ℝ} (hf : ContDiff ℝ 2 f) (hodd : ∀ y, f (
         simp [vw, smul_add, smul_smul]
       rw [h2, h2, inner_smul_left, inner_smul_right, conj_trivial] at h1
       simpa [hn] using h1
-    obtain ⟨m, hm, hne⟩ := H2 Q₀ B₀ hQ₀ hB0 hQB η₀
+    obtain ⟨m, hm, hb, hne⟩ := exists_in_band Q₀ (((hfa.fderiv_right (m := ⊤) le_top).comp
+      (contDiff_vw Q₀)).clm_apply (contDiff_vw B₀) |>.add (hin η₀)) hβ (H2 Q₀ B₀ hQ₀ hB0 hQB η₀)
     apply hne
     have hs := ((hf.contDiffAt (x := vw Q₀ m)).hasStrictFDerivAt
       ((hf.differentiable two_ne_zero _).hasFDerivAt) two_ne_zero).isLittleO
@@ -645,7 +789,7 @@ theorem exists_const {f : E3 → ℝ} (hf : ContDiff ℝ 2 f) (hodd : ∀ y, f (
         (𝓝 (fderiv ℝ f (vw Q₀ m) (vw B₀ m))) := ((fderiv ℝ f (vw Q₀ m)).continuous.tendsto _).comp (lv lB m)
     have h7 := (h5.add h6).add (lηm m)
     rw [zero_add] at h7
-    refine tendsto_nhds_unique (h7.congr fun k => ?_) (l0 m hm)
+    refine tendsto_nhds_unique (h7.congr fun k => ?_) (l0 m hm (by rw [hPQ0]; exact hb))
     simp only [Function.comp, hdiff, map_smul, smul_eq_mul]
     have := (hdpos (φ k)).ne'
     field_simp; ring
@@ -655,13 +799,15 @@ theorem exists_const {f : E3 → ℝ} (hf : ContDiff ℝ 2 f) (hodd : ∀ y, f (
       have h2 := tendsto_nhds_unique lP (h1.congr fun k => (hPQ (φ k)).symm)
       rw [h, left_eq_add, smul_eq_zero] at h2
       exact h2.elim h0 hB0
-    obtain ⟨m, hm, hne'⟩ := H1 P₀ Q₀ hP₀ hQ₀ hne (d₀ • η₀)
+    obtain ⟨m, hm, hb, hne'⟩ := exists_in_band P₀ (((hfa.comp (contDiff_vw P₀)).sub
+      (hfa.comp (contDiff_vw Q₀))).add (hin (d₀ • η₀))) hβ (H1 P₀ Q₀ hP₀ hQ₀ hne (d₀ • η₀))
     apply hne'
     have h1 := (((hf.continuous.tendsto _).comp (lv lP m)).sub
       ((hf.continuous.tendsto _).comp (lv lQ m))).div ld h0
-    have h2 := tendsto_nhds_unique (h1.add (lηm m)) (l0 m hm)
+    have h2 := tendsto_nhds_unique (h1.add (lηm m)) (l0 m hm hb)
     rw [inner_smul_left, conj_trivial]
     field_simp at h2
+    change f (vw P₀ m) - f (vw Q₀ m) + d₀ * ⟪η₀, m⟫ = 0
     linarith
 
 /-! ## The body -/
@@ -704,17 +850,14 @@ theorem exists_grad {f : E3 → ℝ} (hf : ContDiff ℝ 2 f) :
     nlinarith [sq_nonneg ‖w - u‖, mul_le_mul_of_nonneg_right h4 (by positivity : 0 ≤ ‖w - u‖ ^ 2 / 2),
       mul_nonneg hM0 (sq_nonneg ‖w - u‖)]
 
-/-- A function on the sphere that is quadratically close to linear functions is, up to a factor and the
+/-- A function on the sphere that is quadratically close to linear functions is, up to a small factor `a` and the
 constant 1, the support function of a strictly convex body. -/
-theorem exists_body {f : E3 → ℝ} (hf : Continuous f) {G : E3 → E3} {C : ℝ} (hC : 0 < C)
+theorem exists_body {f : E3 → ℝ} (hf : Continuous f) {G : E3 → E3} {C a : ℝ} (ha0 : 0 < a) (haC : a * C ≤ 1 / 2)
     (hG : ∀ u, ‖u‖ = 1 → ⟪u, G u⟫ = f u)
     (hT : ∀ u w, ‖u‖ = 1 → ‖w‖ = 1 → |f w - ⟪w, G u⟫| ≤ C * ‖w - u‖ ^ 2) :
-    ∃ (a : ℝ) (K : Set E3), 0 < a ∧ IsCompact K ∧ StrictConvex ℝ K ∧
+    ∃ K : Set E3, IsCompact K ∧ StrictConvex ℝ K ∧
       (∀ p ∈ K, ∀ u, ‖u‖ = 1 → ⟪u, p⟫ ≤ 1 + a * f u) ∧
       ∀ u, ‖u‖ = 1 → ∃ x ∈ K, ⟪u, x⟫ = 1 + a * f u := by
-  obtain ⟨a, ha⟩ : ∃ a, a = 1 / (2 * C) := ⟨_, rfl⟩
-  have ha0 : 0 < a := by rw [ha]; positivity
-  have haC : a * C = 1 / 2 := by rw [ha]; field_simp
   obtain ⟨X, hX⟩ : ∃ X : E3 → E3, X = fun u => u + a • G u := ⟨_, rfl⟩
   have hsq : ∀ u w : E3, ‖u‖ = 1 → ‖w‖ = 1 → ‖w - u‖ ^ 2 = 2 - 2 * ⟪w, u⟫ := fun u w hu hw => by
     rw [norm_sub_sq_real, hu, hw]; ring
@@ -726,7 +869,8 @@ theorem exists_body {f : E3 → ℝ} (hf : Continuous f) {G : E3 → E3} {C : �
     have h2 := hsq u w hu hw
     have h3 := mul_le_mul_of_nonneg_left h1.1 ha0.le
     have h4 := mul_le_mul_of_nonneg_left h1.2 ha0.le
-    have h5 : a * (C * ‖w - u‖ ^ 2) = 1 / 2 * ‖w - u‖ ^ 2 := by rw [← mul_assoc, haC]
+    have h5 : a * (C * ‖w - u‖ ^ 2) ≤ 1 / 2 * ‖w - u‖ ^ 2 := by
+      rw [← mul_assoc]; exact mul_le_mul_of_nonneg_right haC (sq_nonneg _)
     rw [hXi]
     constructor <;> nlinarith
   have htop : ∀ u, ‖u‖ = 1 → ⟪u, X u⟫ = 1 + a * f u := fun u hu => by
@@ -762,7 +906,7 @@ theorem exists_body {f : E3 → ℝ} (hf : Continuous f) {G : E3 → E3} {C : �
     rw [h6, h7] at h5
     nlinarith [sq_nonneg (‖y‖ - 1)]
   have hc : Continuous fun u => 1 + a * f u := by fun_prop
-  refine ⟨a, K, ha0, ?_, ?_, fun p hp => hp, fun u hu => ⟨X u, fun w hw => (hbd u w hu hw).1, htop u hu⟩⟩
+  refine ⟨K, ?_, ?_, fun p hp => hp, fun u hu => ⟨X u, fun w hw => (hbd u w hu hw).1, htop u hu⟩⟩
   · refine Metric.isCompact_of_isClosed_isBounded ?_ ?_
     · have : K = ⋂ u : E3, ⋂ _ : ‖u‖ = 1, {p | ⟪u, p⟫ ≤ 1 + a * f u} := by
         ext p; simp [K]
@@ -909,16 +1053,17 @@ theorem dist_le {A B : M₃} (hA : A ∈ SO3) (hB : B ∈ SO3) {x : E3} (hx : �
     sq_le_sq' (abs_le.mp (hc i)).1 (abs_le.mp (hc i)).2
   nlinarith [h 0, h 1, h 2, sq_nonneg e]
 
-/-- **A strictly convex body with a margin exists.** -/
-theorem exists_body_with_margin :
-    ∃ (K : Set E3) (c : ℝ), IsCompact K ∧ StrictConvex ℝ K ∧ 0 < c ∧ MinimalityExtra.HasMargin K c := by
-  obtain ⟨f, hf, hodd, H1, H2⟩ := exists_poly
-  obtain ⟨c, hc, hm⟩ := exists_const hf hodd H1 H2
-  obtain ⟨G, C, hC, hG, hT⟩ := exists_grad hf
-  obtain ⟨a, K, ha, hK, hs, hle, htop⟩ := exists_body hf.continuous hC hG hT
-  refine ⟨K, a * c / 36, hK, hs, by positivity, fun Ri hRi Ro hRo o => ?_⟩
-  obtain ⟨m, hm1, h⟩ := hm _ _ (orth_frame hRi) (orth_frame hRo) (a⁻¹ • o)
-  obtain ⟨p, hp, hpt⟩ := htop _ ((orth_frame hRi).norm hm1)
+/-- Let `1 + a f` be an upper bound for the support function of `K`, with equality in the directions whose third
+coordinate is at most `β` in absolute value. Then `K` has a margin, if `f` has the property in `exists_const`. -/
+theorem margin_of_support {f : E3 → ℝ} {a c β : ℝ} {K : Set E3} (ha : 0 < a) (hc : 0 < c)
+    (hm : ∀ P Q, Orth P → Orth Q → ∀ o : E2,
+      ∃ m : E2, ‖m‖ = 1 ∧ |vw P m 2| ≤ β ∧ c * ‖P - Q‖ ≤ f (vw P m) - f (vw Q m) + ⟪o, m⟫)
+    (hle : ∀ p ∈ K, ∀ u, ‖u‖ = 1 → ⟪u, p⟫ ≤ 1 + a * f u)
+    (htop : ∀ u, ‖u‖ = 1 → |u 2| ≤ β → ∃ x ∈ K, ⟪u, x⟫ = 1 + a * f u) :
+    MinimalityExtra.HasMargin K (a * c / 36) := by
+  intro Ri hRi Ro hRo o
+  obtain ⟨m, hm1, hb, h⟩ := hm _ _ (orth_frame hRi) (orth_frame hRo) (a⁻¹ • o)
+  obtain ⟨p, hp, hpt⟩ := htop _ ((orth_frame hRi).norm hm1) hb
   refine ⟨m, hm1, p, hp, fun q hq x hx => ?_⟩
   have h1 := hle q hq _ ((orth_frame hRo).norm hm1)
   rw [inner_sub_right, inner_add_right, ← inner_frame, ← inner_frame, hpt]
@@ -928,6 +1073,16 @@ theorem exists_body_with_margin :
     rw [inner_smul_left, conj_trivial, real_inner_comm]; field_simp
   rw [mul_add, h4] at h3
   linarith
+
+/-- **A strictly convex body with a margin exists.** -/
+theorem exists_body_with_margin :
+    ∃ (K : Set E3) (c : ℝ), IsCompact K ∧ StrictConvex ℝ K ∧ 0 < c ∧ MinimalityExtra.HasMargin K c := by
+  obtain ⟨f, hf, hodd, H1, H2⟩ := exists_poly
+  obtain ⟨c, hc, hm⟩ := exists_const hf hodd H1 H2 one_pos
+  obtain ⟨G, C, hC, hG, hT⟩ := exists_grad (hf.of_le le_top)
+  have ha : 0 < 1 / (2 * C) := by positivity
+  obtain ⟨K, hK, hs, hle, htop⟩ := exists_body hf.continuous ha (by field_simp; rfl) hG hT
+  exact ⟨K, _, hK, hs, by positivity, margin_of_support ha hc hm hle fun u hu _ => htop u hu⟩
 
 /-! ## Vertices and interior points survive small moves -/
 
