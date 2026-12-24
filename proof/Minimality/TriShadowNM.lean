@@ -193,7 +193,7 @@ m, M1, M2, C2 n, …, C2 1`, with `M1` over the far end `A` of the first chain b
 z_P`) and `M2` over the far end of the second chain below `Q = C2 n`.  The tests of the three far-side edges
 are the hypotheses `TiltOK` of `hVc`.  The depths have at most one local minimum of `s z` (at `M1` or `M2`)
 provided the apex is strictly above one of its two neighbours (`hapex`). -/
-theorem isLocallyRupert_triShadow_nm (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n : ℕ}
+theorem hasInwardMotion_triShadow_nm (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n : ℕ}
     (hm : 1 ≤ m) (hn : 1 ≤ n) (s : ℝ) (hs : s = 1 ∨ s = -1) {α β : ℝ} (hα : 0 < α)
     (hβ : 0 < β) (ca cz cb dz : ℕ → ℝ)
     (hca0 : ca 0 = 0) (hcb0 : cb 0 = 0) (hdz0 : dz 0 = cz 0)
@@ -216,7 +216,7 @@ theorem isLocallyRupert_triShadow_nm (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) 
         y ≠ oblPt O r1 r2 0 (cb l) (dz l) →
         s * ((cb (l + 1) - cb l) * (z - dz l) - (dz (l + 1) - dz l) * (b - cb l)) < 0))
     (hPM : s * zM1 < s * cz m) (hQM : s * zM2 < s * dz n)
-    (hapex : s * cz 1 < s * cz 0 ∨ s * dz 1 < s * dz 0) : IsLocallyRupert V := by
+    (hapex : s * cz 1 < s * cz 0 ∨ s * dz 1 < s * dz 0) : HasInwardMotion V := by
   have hNZ : NeZero (m + n + 3) := ⟨by omega⟩
   have hval : ∀ v : ℕ, v < m + n + 3 → ((v : ZMod (m + n + 3))).val = v := fun v hv => by
     rw [ZMod.val_natCast, Nat.mod_eq_of_lt hv]
@@ -527,7 +527,7 @@ theorem isLocallyRupert_triShadow_nm (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) 
     rcases hs with rfl | rfl
     · right; norm_num
     · left; norm_num
-  exact isLocallyRupert_of_tilted_localMax V ez v hez (k := m + n + 3) (by omega) x hxV hcyc hrest (-s) hs'
+  exact hasInwardMotion_of_tilted_localMax V ez v hez (k := m + n + 3) (by omega) x hxV hcyc hrest (-s) hs'
     (NmSeq m n s) (isOpen_nmSeq m n s) (fun z c hc hz => nmSeq_smul hc hz)
     (by rw [show (fun i => ⟪x i, ez⟫) = Z from funext hdepth]; exact hT)
     (fun z hz => nmSeq_localMin hm hn hz)

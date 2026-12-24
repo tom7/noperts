@@ -149,13 +149,13 @@ theorem lexAny_view36 (hC : 0 < ⟪F.N 2, x 6 - x 3⟫)
         linarith
 
 /-- Pair `(3, 2)` at `u = x 6 - x 3`: `z5, z0, z4 < z6 < z2` (`z6` separates `{2} | {5, 0, 4}`). -/
-private theorem isLocallyRupert_view36_pat2 (hC : 0 < ⟪F.N 2, x 6 - x 3⟫)
+private theorem hasInwardMotion_view36_pat2 (hC : 0 < ⟪F.N 2, x 6 - x 3⟫)
     (hpp : ParPairAt (fun i => x (cLink3 i)) (x 6 - x 3) 3 2)
     (hz5 : ⟪x 5, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫)
     (hz0 : ⟪x 0, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫)
     (hz4 : ⟪x 4, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫)
     (hz2 : ⟪x 6, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   have hz : DepthSepZ (fun i => ⟪x (cLink3 i), x 6 - x 3⟫) 3 2 := by
     left
     have hval : ((3 - 2 : ZMod 5).val) = 1 := by decide
@@ -167,7 +167,7 @@ private theorem isLocallyRupert_view36_pat2 (hC : 0 < ⟪F.N 2, x 6 - x 3⟫)
       · simpa only [show cLink3 (2 + 2) = 5 by decide, show cLink3 2 = 6 by decide] using hz5
       · simpa only [show cLink3 (2 + 3) = 0 by decide, show cLink3 2 = 6 by decide] using hz0
       · simpa only [show cLink3 (2 + 4) = 4 by decide, show cLink3 2 = 6 by decide] using hz4
-  refine isLocallyRupert_edgeView_link_torque F (EdgeViewLink.inj_of_fac24 F) (by norm_num)
+  refine hasInwardMotion_edgeView_link_torque F (EdgeViewLink.inj_of_fac24 F) (by norm_num)
     inj_cLink3 cyc_cLink3 (F₁ := 7) (F₂ := 8) (p := 3) (J := 6) (v₁ := 4) (v₂ := 2)
     (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
     (fun t ht => ?_) (fun t ht h7 h8 => ?_) hpp hz
@@ -185,7 +185,7 @@ private theorem isLocallyRupert_view36_pat2 (hC : 0 < ⟪F.N 2, x 6 - x 3⟫)
     · exact absurd rfl h8
 
 /-- **View 36, four depth facts.**  `z_i = ⟪x i, x 6 - x 3⟫`. -/
-theorem isLocallyRupert_view36_facts (hC : 0 < ⟪F.N 2, x 6 - x 3⟫)
+theorem hasInwardMotion_view36_facts (hC : 0 < ⟪F.N 2, x 6 - x 3⟫)
     (hpp1 : ParPairAt (fun i => x (cLink3 i)) (x 6 - x 3) 1 3)
     (hpp2 : ParPairAt (fun i => x (cLink3 i)) (x 6 - x 3) 3 2)
     (h26 : ⟪x 2, x 6 - x 3⟫ ≠ ⟪x 6, x 6 - x 3⟫)
@@ -193,14 +193,14 @@ theorem isLocallyRupert_view36_facts (hC : 0 < ⟪F.N 2, x 6 - x 3⟫)
     (h46 : ⟪x 4, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫)
     (h52 : ⟪x 5, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫)
     (h06 : ⟪x 0, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   set zf : Fin 5 → ℝ := fun i => ⟪x (idx552 i), x 6 - x 3⟫ with hzf
   have hne : rk552 zf 1 ≠ rk552 zf 4 := fun h => h26 (rk552_eq_of_eq zf 1 4 h)
   rcases fin_cover (rk552 zf) ((rk552_lt_iff zf 0 1).1 h02) ((rk552_lt_iff zf 2 4).1 h46)
       ((rk552_lt_iff zf 3 1).1 h52) ((rk552_lt_iff zf 0 4).1 h06) hne with hnv | ⟨a1, a2⟩ | ⟨a3, a4⟩
-  · exact Gen.lexAny_isLocallyRupert F (EdgeViewLink.inj_of_fac24 F) (lexAny_view36 F hC hnv)
-  · exact isLocallyRupert_tail_T36 F hC hpp1 ((rk552_lt_iff zf 2 1).2 a1) h02 h52 ((rk552_lt_iff zf 1 4).2 a2)
-  · exact isLocallyRupert_view36_pat2 F hC hpp2 ((rk552_lt_iff zf 3 4).2 a3) h06 h46 ((rk552_lt_iff zf 4 1).2 a4)
+  · exact Gen.lexAny_hasInwardMotion F (EdgeViewLink.inj_of_fac24 F) (lexAny_view36 F hC hnv)
+  · exact hasInwardMotion_tail_T36 F hC hpp1 ((rk552_lt_iff zf 2 1).2 a1) h02 h52 ((rk552_lt_iff zf 1 4).2 a2)
+  · exact hasInwardMotion_view36_pat2 F hC hpp2 ((rk552_lt_iff zf 3 4).2 a3) h06 h46 ((rk552_lt_iff zf 4 1).2 a4)
 
 end facets
 

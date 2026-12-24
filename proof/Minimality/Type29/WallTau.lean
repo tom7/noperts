@@ -133,7 +133,7 @@ def WallTauNT {x : Fin 7 → ℝ³} (N : NF29 x) : Prop :=
     0 < vDG3 (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2
 
 set_option maxHeartbeats 1600000 in
-theorem wallTau_ofT (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N)
+theorem wallTau_ofT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N)
     (ht : N.t < 1)
     (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N)
     (hOS : OrdStrict.WallOrdSN N)

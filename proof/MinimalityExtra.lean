@@ -10,6 +10,7 @@ public import MainTheorem
 public import Rupert.LocallyRupert
 public import Mathlib.Analysis.Convex.Intrinsic
 public import Mathlib.Analysis.Convex.Extreme
+public import Mathlib.Geometry.Euclidean.Angle.Unoriented.Affine
 public import Mathlib.LinearAlgebra.LinearIndependent.Basic
 public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 
@@ -1959,8 +1960,8 @@ view, and that no shadow fits into a shadow, even with contact, except when the 
 orientation. Then all point families close to `v` are Noperts. Both conditions are pointwise: compactness
 gives the uniform bounds.
 
-No explicit solid is known that satisfies the hypotheses. There is a proof on paper, not in Lean, that such
-solids with `n` vertices exist for all large `n`: polytopes inscribed in certain bodies of constant width. The
+A solid with 14 vertices and integer coordinates satisfies the hypotheses, given a table that a compiled program
+checks (`MinimalityExtra.Small14Far.small14IsRobustNopert_of_farTables`). `RobustNopertsExist` needs no table, but gives no explicit solid. The
 hypotheses exclude every symmetry (`MinimalityExtra.eq_id_of_rigid`). For solids with a central symmetry
 see `CentralRigidNopertIsRobust`. -/
 def RigidNopertIsRobust : Prop :=
@@ -1976,10 +1977,9 @@ close to the old vertices, such that `w` and all families close to `w` are Noper
 with exactly `N` vertices.
 
 It is not assumed that `v` has interior points, since this follows from rigidity
-(`MinimalityExtra.interior_nonempty_of_rigid`). It is not claimed that `w` satisfies the hypotheses again. No
-solid `v` has been proved in Lean to satisfy them. There is a proof on paper that such solids exist for all
-large `n`, without an explicit bound, and numerical experiments suggest that there are some with 9, 14 and
-16 vertices. -/
+(`MinimalityExtra.interior_nonempty_of_rigid`). It is not claimed that `w` satisfies the hypotheses again. A
+solid with 14 vertices satisfies them, given a checked table (see `RigidNopertIsRobust`). Numerical
+experiments suggest that there are some with 9 vertices. -/
 def RigidNopertVerticesCanBeSplit : Prop :=
   ∀ (n : ℕ) (v : Fin n → ℝ³), RigidToFirstOrder v →
     (∀ Ri ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ, ∀ Ro ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,
@@ -1993,9 +1993,9 @@ def RigidNopertVerticesCanBeSplit : Prop :=
 
 /-- **One robust Nopert gives robust Noperts with every larger number of vertices.** If `n` points in convex
 position satisfy the hypotheses of `RigidNopertIsRobust`, then for every `N ≥ n` there is a solid with `N`
-vertices such that all families close to it are Noperts with `N` vertices. As in
-`RigidNopertVerticesCanBeSplit`, no such `n` points are known in Lean; their existence for large `n` is
-proved on paper only. -/
+vertices such that all families close to it are Noperts with `N` vertices. Such points are known for `n = 14`,
+given a checked table, so given this table there are robust Noperts with every number of vertices from 14 on
+(`MinimalityExtra.RobustNopertsFrom14`). -/
 def RigidNopertGivesAllLargerNumbers : Prop :=
   ∀ (n : ℕ) (v : Fin n → ℝ³), RigidToFirstOrder v →
     (∀ Ri ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ, ∀ Ro ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,
@@ -2222,6 +2222,104 @@ def SeptopertIsLocallyUnique : Prop :=
       ∃ g : ℝ³ ≃ᵃⁱ[ℝ] ℝ³, ∀ (π : Equiv.Perm (Fin 3)) (i : Fin 7), ∃ j, ∀ k,
         g (w i) (π k) = g (w j) k
 
+/-- **Near Septopert Classic, only solids with its symmetry can be Noperts.** Move the seven vertices of
+Septopert Classic, all at once and in any directions, by less than some `ε > 0`. Then the new solid is Rupert,
+or it still has the symmetry of a triangular pyramid, in the sense of `SeptopertIsLocallyUnique`. No value of
+`ε` is given. The same then holds, with half of this `ε`, around every solid within `ε / 2` of Septopert Classic,
+in particular around the members of the symmetric family there. See `SeptopertClassicNeedsItsSymmetry` for
+moves of one vertex. -/
+def SeptopertClassicIsLocallyUnique : Prop :=
+  ∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin 7 → ℝ³,
+    (∀ i, ‖w i - (![!₂[-940638, 327651, 327651], !₂[327651, -940638, 327651],
+      !₂[327651, 327651, -940638], !₂[703968, 47788, 47788], !₂[47788, 703968, 47788],
+      !₂[47788, 47788, 703968], !₂[-514207, -514207, -514207]] : Fin 7 → ℝ³) i‖ < ε) →
+    IsRupert (Finset.univ.image w) ∨
+      ∃ g : ℝ³ ≃ᵃⁱ[ℝ] ℝ³, ∀ (π : Equiv.Perm (Fin 3)) (i : Fin 7), ∃ j, ∀ k,
+        g (w i) (π k) = g (w j) k
+
+/-- **Near the SeptopertM18, only solids with its symmetry can be Noperts.** Move the seven vertices of the
+SeptopertM18, all at once and in any directions, by less than some `ε > 0`. Then the new solid is Rupert, or it
+still has the symmetry of a triangular pyramid, in the sense of `SeptopertIsLocallyUnique`. No value of `ε` is
+given. The same then holds, with half of this `ε`, around every solid within `ε / 2` of the SeptopertM18. The
+coordinates are 32 times those of `septopertM18Pulled 0`. Not every symmetric solid nearby is a Nopert: pulling
+out one vertex along the axis keeps the symmetry and makes the solid locally Rupert
+(`PulledSeptopertM18IsLocallyRupert`). -/
+def SeptopertM18IsLocallyUnique : Prop :=
+  ∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin 7 → ℝ³,
+    (∀ i, ‖w i - (![!₂[-18, 9, 9], !₂[9, -18, 9],
+      !₂[9, 9, -18], !₂[17, 3, 3], !₂[3, 17, 3],
+      !₂[3, 3, 17], !₂[-9, -9, -9]] : Fin 7 → ℝ³) i‖ < ε) →
+    IsRupert (Finset.univ.image w) ∨
+      ∃ g : ℝ³ ≃ᵃⁱ[ℝ] ℝ³, ∀ (π : Equiv.Perm (Fin 3)) (i : Fin 7), ∃ j, ∀ k,
+        g (w i) (π k) = g (w j) k
+
+/-- **Views along an arc where a solid with a three-fold axis is only just rigid.** The solid has the apex `0`, the neighbors
+`p 0`, `p 1`, `p 2` of the apex, at distance `1` and with the same product `g` for any two of them, and the three vertices
+`x p i + x p j + z p k`. The SeptopertM18 is similar to the one with `x = 64/81`, `z = 22/81`, `g = 0`; `x₀` and `z₀` can be these
+numbers, or others with the inequalities below.
+
+Look along `p 2 - t p 0` with `0 ≤ t ≤ z / x`, or nearly so. For `g ≤ 0` the angles at the apex are at least right angles. Then no
+shadow fits into this one after a small rotation, not even with contact, except in the trivial way. One number `δ` serves for all
+these views and for all solids of this kind close to the first one. To first order there is a motion that keeps the shadow inside.
+Along it one edge at the apex becomes more nearly perpendicular to the view, so its shadow gets longer, but it already spans the
+outline there, because the angle at the apex is not acute. -/
+def ThreefoldArcIsRigid : Prop :=
+  ∀ x₀ z₀ : ℝ, 1 / 2 < x₀ → x₀ < 1 → 0 < z₀ → z₀ < x₀ ^ 2 → x₀ * (1 - x₀) < z₀ * (x₀ + z₀) →
+    z₀ ^ 3 < (x₀ ^ 2 + z₀ ^ 2) * (1 - x₀) →
+    ∃ δ : ℝ, 0 < δ ∧ ∀ x z g t b : ℝ, |x - x₀| < δ → |z - z₀| < δ → -δ < g → g ≤ 0 →
+      -δ < t → t < z₀ / x₀ + δ → |b| < δ →
+      ∀ p : Fin 3 → ℝ³, (∀ i, ⟪p i, p i⟫ = 1) → (∀ i j, i ≠ j → ⟪p i, p j⟫ = g) →
+      ∀ Ri ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ, ∀ Ro ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,
+        proj_xy (Ro.toEuclideanLin (p 2 - t • p 0 - b • p 1)) = 0 → (∀ i j, |(Ri - Ro) i j| < δ) →
+        ∀ o, ShadowFits ![0, p 0, p 1, p 2, z • p 0 + x • p 1 + x • p 2, x • p 0 + z • p 1 + x • p 2,
+          x • p 0 + x • p 1 + z • p 2] Ri o Ro → Ri = Ro ∧ o = 0
+
+/-- **Views along a mirror normal of a solid with a three-fold axis.** The solid has the apex `0`, the neighbors `p 0`, `p 1`, `p 2` of the
+apex, at distance `1` and with the same product `g` for any two of them, and the three vertices `x p i + x p j + z p k`. It has a mirror that
+exchanges `p 0` and `p 2`. The SeptopertM18 is similar to the one with `x = 64/81`, `z = 22/81`, `g = 0`.
+
+Look along `p 0 - p 2`, or nearly so. Suppose that a shadow fits into this one after a small rotation, perhaps with contact. Then it is
+the same shadow, not shifted: Either the two rotations are equal, or the inner copy is the mirror image of the outer one. One number `δ`
+serves for all these views and for all solids of this kind close to the first one. The angles at the apex can be a little smaller or
+larger than right angles. -/
+def ThreefoldMirrorNormalIsRigid : Prop :=
+  ∀ x₀ z₀ : ℝ, 0 < z₀ → z₀ < x₀ → x₀ < 1 → 1 < 2 * x₀ + z₀ →
+    ∃ δ : ℝ, 0 < δ ∧ ∀ x z g : ℝ, |x - x₀| < δ → |z - z₀| < δ → |g| < δ →
+      ∀ p : Fin 3 → ℝ³, (∀ i, ⟪p i, p i⟫ = 1) → (∀ i j, i ≠ j → ⟪p i, p j⟫ = g) →
+      ∀ Ri ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ, ∀ Ro ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,
+        (∀ i, |proj_xy (Ro.toEuclideanLin (p 0 - p 2)) i| < δ) → (∀ i j, |(Ri - Ro) i j| < δ) →
+        ∀ o, ShadowFits ![0, p 0, p 1, p 2, z • p 0 + x • p 1 + x • p 2, x • p 0 + z • p 1 + x • p 2,
+          x • p 0 + x • p 1 + z • p 2] Ri o Ro →
+          o = 0 ∧ (Ri = Ro ∨ (proj_xy (Ri.toEuclideanLin (p 0)) = proj_xy (Ro.toEuclideanLin (p 2)) ∧
+            proj_xy (Ri.toEuclideanLin (p 1)) = proj_xy (Ro.toEuclideanLin (p 1)) ∧
+            proj_xy (Ri.toEuclideanLin (p 2)) = proj_xy (Ro.toEuclideanLin (p 0))))
+
+open scoped EuclideanGeometry in
+/-- **Near the SeptopertM18, symmetric solids with acute angles at the apex are locally Rupert.** Here the solid `w` is close to the SeptopertM18
+and has the symmetry of a triangular pyramid, as in `SeptopertM18IsLocallyUnique`. The three angles at the apex are then equal, and one of
+them is named. `PulledSeptopertM18IsLocallyRupert` is about the solids in which only the apex moves. -/
+def AcuteSolidsNearSeptopertM18AreLocallyRupert : Prop :=
+  ∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin 7 → ℝ³,
+    (∀ i, ‖w i - (![!₂[-18, 9, 9], !₂[9, -18, 9],
+      !₂[9, 9, -18], !₂[17, 3, 3], !₂[3, 17, 3],
+      !₂[3, 3, 17], !₂[-9, -9, -9]] : Fin 7 → ℝ³) i‖ < ε) →
+    (∃ g : ℝ³ ≃ᵃⁱ[ℝ] ℝ³, ∀ (π : Equiv.Perm (Fin 3)) (i : Fin 7), ∃ j, ∀ k, g (w i) (π k) = g (w j) k) →
+    ∠ (w 0) (w 6) (w 1) < Real.pi / 2 → IsLocallyRupert (Finset.univ.image w)
+
+/-- **Near the SeptopertM12, only solids with its symmetry can be Noperts.** Move the seven vertices of the
+SeptopertM12, all at once and in any directions, by less than some `ε > 0`. Then the new solid is Rupert, or it
+still has the symmetry of a triangular pyramid, in the sense of `SeptopertIsLocallyUnique`. No value of `ε` is
+given. The same then holds, with half of this `ε`, around every solid within `ε / 2` of the SeptopertM12. The
+coordinates are 16 times those of the solid in `SeptopertM12.lean`. -/
+def SeptopertM12IsLocallyUnique : Prop :=
+  ∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin 7 → ℝ³,
+    (∀ i, ‖w i - (![!₂[-11, 7, 7], !₂[7, -11, 7],
+      !₂[7, 7, -11], !₂[12, 3, 3], !₂[3, 12, 3],
+      !₂[3, 3, 12], !₂[-5, -5, -5]] : Fin 7 → ℝ³) i‖ < ε) →
+    IsRupert (Finset.univ.image w) ∨
+      ∃ g : ℝ³ ≃ᵃⁱ[ℝ] ℝ³, ∀ (π : Equiv.Perm (Fin 3)) (i : Fin 7), ∃ j, ∀ k,
+        g (w i) (π k) = g (w j) k
+
 section EqualWidth
 
 /-- **No passage with equal widths.** If the inner and outer shadows of a nonempty convex body have
@@ -2292,6 +2390,17 @@ def NonSimplicialSevenVerticesLocallyRupert : Prop :=
       (face.extremePoints ℝ).ncard ≠ 3 →
       IsLocallyRupert vs
 
+/-- **Near a solid that is not a simplicial solid with seven vertices, every solid is locally Rupert.** Let seven points
+span a solid. Suppose that one of the points lies in the hull of the others, or that the solid has a face that is not a
+triangle. Then all solids spanned by seven points close to the given ones are locally Rupert. (Points may coincide, so
+solids with fewer vertices are included.) -/
+def NearNonSimplicialLocallyRupert : Prop :=
+  ∀ v : Fin 7 → ℝ³, (interior (convexHull ℝ (Set.range v))).Nonempty →
+    (¬ ConvexIndependent ℝ v ∨ ∃ face : Set ℝ³,
+      (IsExtreme ℝ (convexHull ℝ (Set.range v)) face ∧ (affineSpan ℝ face).finDim = 2 ∧ Convex ℝ face) ∧
+        (face.extremePoints ℝ).ncard ≠ 3) →
+    ∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin 7 → ℝ³, (∀ i, ‖w i - v i‖ < ε) → IsLocallyRupert (Finset.univ.image w)
+
 /-- **Rigid solids have no local passages.** Let the points `v` be rigid to first order at every view. Then
 `v` is not locally Rupert, and the same is true for all point families close to `v`. (With no points at all,
 every pose counts as a passage.) -/
@@ -2322,6 +2431,43 @@ def Strict7SeptHasOnlyGlobalPassages : Prop :=
   ∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin 7 → ℝ³,
     (∀ i, ‖w i - (![!₂[-112/125, 157/500, 311/1000], !₂[157/500, -179/200, 39/125], !₂[63/200, 31/100, -897/1000], !₂[331/500, 47/1000, 11/200], !₂[1/25, 329/500, 29/500], !₂[11/250, 53/1000, 327/500], !₂[-477/1000, -487/1000, -123/250]] : Fin 7 → ℝ³) i‖ < ε) →
     IsRupert (Finset.univ.image w) ∧ ¬ IsLocallyRupert (Finset.univ.image w)
+
+/-- Outer normals of the nine faces of the solid in `NineFacesNotLocallyRupert`. -/
+noncomputable def nineFaceNormals : Fin 9 → ℝ³ :=
+  ![!₂[124, 2009, 908], !₂[1943, 106, -6], !₂[-844, 879, 2019], !₂[1022, 1015, -1591],
+    !₂[-704, 1031, -1119], !₂[1575, -1412, 109], !₂[-1479, -273, -1440], !₂[-15, -1543, 1175],
+    !₂[-1397, -1431, 275]]
+
+/-- **A solid with nine faces that is not locally Rupert.** The polytope is given by nine planes, with explicit integer
+normals (`nineFaceNormals`). It has 14 vertices `v`, and each plane contains three of them that are linearly independent, so it carries a face. The
+solid is rigid to first order at every view. So it is not locally Rupert, and neither is any solid whose vertices are close to
+the points `v`. This solid is a candidate for a Nopert: no passage is known, but passages far from the trivial one are not excluded here. -/
+def NineFacesNotLocallyRupert : Prop :=
+  ∃ v : Fin 14 → ℝ³,
+    convexHull ℝ (Set.range v) = {x : ℝ³ | ∀ f, ⟪nineFaceNormals f, x⟫ ≤ 1000} ∧
+    (∀ i, v i ∉ convexHull ℝ (v '' {j | j ≠ i})) ∧
+    (∀ f, ∃ i j k, LinearIndependent ℝ ![v i, v j, v k] ∧
+      ∀ l ∈ ({i, j, k} : Set (Fin 14)), ⟪nineFaceNormals f, v l⟫ = 1000) ∧
+    RigidToFirstOrder v ∧
+    ∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin 14 → ℝ³, (∀ i, ‖w i - v i‖ < ε) → ¬ IsLocallyRupert (Finset.univ.image w)
+
+/-- Outer normals of the eight faces of the solid in `EightFacesNotLocallyRupert`. -/
+noncomputable def eightFaceNormals : Fin 8 → ℝ³ :=
+  ![!₂[32, -10, 26], !₂[-7, -39, 15], !₂[-26, -25, 30], !₂[45, 6, -5], !₂[-9, 10, 41],
+    !₂[-17, -26, -27], !₂[-20, 31, 3], !₂[-1, 14, -32]]
+
+/-- **A solid with eight faces that is not locally Rupert.** The polytope is given by eight planes, with explicit integer
+normals (`eightFaceNormals`). It has 12 vertices `v`, and each plane contains three of them that are linearly independent, so it carries a face. The
+solid is rigid to first order at every view. So it is not locally Rupert, and neither is any solid whose vertices are close to
+the points `v`. It is not claimed that it has no passages: numerically it has some, far from the trivial one. -/
+def EightFacesNotLocallyRupert : Prop :=
+  ∃ v : Fin 12 → ℝ³,
+    convexHull ℝ (Set.range v) = {x : ℝ³ | ∀ f, ⟪eightFaceNormals f, x⟫ ≤ 20} ∧
+    (∀ i, v i ∉ convexHull ℝ (v '' {j | j ≠ i})) ∧
+    (∀ f, ∃ i j k, LinearIndependent ℝ ![v i, v j, v k] ∧
+      ∀ l ∈ ({i, j, k} : Set (Fin 12)), ⟪eightFaceNormals f, v l⟫ = 20) ∧
+    RigidToFirstOrder v ∧
+    ∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin 12 → ℝ³, (∀ i, ‖w i - v i‖ < ε) → ¬ IsLocallyRupert (Finset.univ.image w)
 
 end LocallyRupert
 
@@ -2834,6 +2980,57 @@ def TwoSidesOfAQuadrilateralShadowIsLocallyRupert : Prop :=
     (∀ x ∈ V, ∀ y ∈ V, φ x = 0 → ψ y = 0 → (α x = 0 ∧ α y = 0) ∨ (β x = 0 ∧ β y = 0) → ⟪y, d⟫ < ⟪x, d⟫) →
     IsLocallyRupert V
 
+/-- The shadows of `v` and `w` along `u` lie on one side of the shadow of `V` (or in one corner): A line on the screen through both
+has the whole shadow on one side. Here `m` is a normal of this line. -/
+def IsOverOneSide (V : Finset ℝ³) (u v w : ℝ³) : Prop :=
+  ∃ m : ℝ³, m ≠ 0 ∧ ⟪m, u⟫ = 0 ∧ ⟪m, v⟫ = ⟪m, w⟫ ∧ ∀ x ∈ V, ⟪m, x⟫ ≤ ⟪m, v⟫
+
+/-- **Depths that go up and down like a linear function on the screen.** Look at a solid along `u`, and let `l` be a
+direction on the screen. Suppose that along each side of the shadow the depth `⟪u, x⟫` and the
+coordinate `⟪l, x⟫` change in the same sense. Then the solid is locally Rupert. A side along which both change by the same amount is
+allowed, too, also if this amount is zero.
+
+Why: A linear function on a convex polygon has one hill when we go around the boundary. So the depths have one hill. The condition
+survives a small change of the view, and so ties do not matter.
+
+There is nothing to check for vertices whose shadow is inside of the shadow of the solid. -/
+def DepthsLikeALinearFunctionIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (u l : ℝ³), ConvexIndependent ℝ ((↑) : V → ℝ³) → 3 ≤ V.card → u ≠ 0 → ⟪l, u⟫ = 0 →
+    (∀ v ∈ V, ∀ w ∈ V, v ≠ w → IsOverOneSide V u v w →
+      ⟪u, w - v⟫ = ⟪l, w - v⟫ ∨ 0 < ⟪l, w - v⟫ * ⟪u, w - v⟫) →
+    IsLocallyRupert V
+
+/-- **Two parallel faces, seen at an angle.** The vertices of a solid lie in the parallel planes `⟪n, x⟫ = 0` and `⟪n, x⟫ = 1`. Look along a
+direction `u` with `⟪n, u⟫ > 0`. A *bridge* is a side of the shadow from a vertex `g` of the first plane to a vertex `f` of the
+second one. If at every bridge `⟪u, f - g⟫` is negative or greater than `⟪u, u⟫ / ⟪n, u⟫`, then the solid is locally Rupert.
+There is no condition on the other sides, and none if there is no bridge. Vertices outside of the two planes are allowed if their
+shadows are strictly inside.
+
+For `n = (0, 0, 1 / h)` and `u = (-w, h)` the condition says that the horizontal vector from `g` to `f` has a product with `w` that is
+greater than `h ^ 2` or less than `-‖w‖ ^ 2`.
+
+Why: Let `l = u - (⟪u, u⟫ / ⟪n, u⟫) n`. This is a direction on the screen, and on each of the planes `⟪l, x⟫` and `⟪u, x⟫` differ by a constant.
+At a bridge they change in the same sense by assumption. So this is a case of `DepthsLikeALinearFunctionIsLocallyRupert`. -/
+def TwoParallelFacesAtAnAngleIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (n u : ℝ³), ConvexIndependent ℝ ((↑) : V → ℝ³) → 3 ≤ V.card → 0 < ⟪n, u⟫ →
+    (∀ v ∈ V, ⟪n, v⟫ = 0 ∨ ⟪n, v⟫ = 1 ∨ v ∈ interior {x : ℝ³ | ∃ t : ℝ, x + t • u ∈ convexHull ℝ (V : Set ℝ³)}) →
+    (∀ g ∈ V, ∀ f ∈ V, ⟪n, g⟫ = 0 → ⟪n, f⟫ = 1 → IsOverOneSide V u g f →
+      ⟪u, f - g⟫ < 0 ∨ ⟪u, u⟫ < ⟪n, u⟫ * ⟪u, f - g⟫) →
+    IsLocallyRupert V
+
+/-- **A face that hides the rest.** Suppose that along some direction `d` all vertices that are not on the face `⟪n, x⟫ = c` project to the inside
+of this face. Then the solid is locally Rupert.
+
+Examples are all pyramids, all pyramids cut off parallel to the base, and more generally all solids with the vertices on two parallel faces
+such that a translate of one face is in the inside of the other.
+
+Why: Choose `d` not perpendicular to the face. The outline is a plane polygon, seen at an angle. So the depth is a linear function on the screen. -/
+def FaceThatHidesTheRestIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (n d : ℝ³) (c : ℝ), ConvexIndependent ℝ ((↑) : V → ℝ³) → 3 ≤ V.card → ⟪n, d⟫ ≠ 0 →
+    (∀ v ∈ V, ⟪n, v⟫ = c ∨
+      v ∈ interior {x : ℝ³ | ∃ t : ℝ, x + t • d ∈ convexHull ℝ {y : ℝ³ | y ∈ V ∧ ⟪n, y⟫ = c}}) →
+    IsLocallyRupert V
+
 /-- **Some vertices with the same shadow are enough.** Look at a solid `V` along `d`. Let `W` be a set of vertices with the same shadow. If the
 view `d` of `W` is free, then `V` has a free view close to `d`, and `V` is locally Rupert.
 
@@ -2943,6 +3140,53 @@ def EdgesAreSidesOfFaces : Prop :=
   ∀ (V : Finset ℝ³) (m : ℕ) (φ : Fin m → ℝ³ →ᵃ[ℝ] ℝ) (n : Fin m → ℕ) (c : ∀ i, ZMod (n i) → ℝ³) (v w : ℝ³),
     ConvexIndependent ℝ ((↑) : V → ℝ³) → FaceCycles V φ c → 0 < m →
     (IsEdge V v w ↔ ∃ i k, c i k = v ∧ c i (k + 1) = w)
+
+/-- **Only the edges count.** This is `DepthsLikeALinearFunctionIsLocallyRupert` with a weaker assumption: The condition is needed only for the two ends
+of an edge of the solid that lies over a side of the shadow. If a face is seen from the side, then other pairs of its vertices are free.
+
+Why: After a small change of the view, each side of the shadow is the shadow of one edge. -/
+def EdgeDepthsLikeALinearFunctionIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (u l : ℝ³), ConvexIndependent ℝ ((↑) : V → ℝ³) → 3 ≤ V.card → u ≠ 0 → ⟪l, u⟫ = 0 →
+    (∀ v w, IsEdge V v w → IsOverOneSide V u v w →
+      ⟪u, w - v⟫ = ⟪l, w - v⟫ ∨ 0 < ⟪l, w - v⟫ * ⟪u, w - v⟫) →
+    IsLocallyRupert V
+
+/-- **All edges rise in two orthogonal directions together.** Let `u` and `l` be orthogonal. If each edge of a solid that rises in the direction `u` also
+rises in the direction `l`, and the other way round, and no edge is orthogonal to `u` or `l`, then the solid is locally Rupert.
+
+Why: Look along `u`. The depths change along the sides of the shadow like the linear function `l` on the screen. -/
+def EdgesRiseTogetherIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (u l : ℝ³), ConvexIndependent ℝ ((↑) : V → ℝ³) → 3 ≤ V.card → ⟪l, u⟫ = 0 →
+    (∀ v w, IsEdge V v w → 0 < ⟪l, w - v⟫ * ⟪u, w - v⟫) →
+    IsLocallyRupert V
+
+open Classical in
+/-- **All edges make small angles with a plane.** Let `n` be a unit vector, and suppose that no edge of the solid has the direction `n`. Let `θ` be the angle
+of an edge with the plane orthogonal to `n`. If the sum of `arcsin (tan θ)` over all edges is less than `π / 2`, then the solid is locally Rupert.
+(The sum below has each edge twice, once from each end, and so the bound is `π`.) The solid can have any number of vertices. For example, 15 edges with
+angles of at most 5.9 degrees are enough.
+
+Why: Let `a` be a unit vector in the plane. An edge with the part `p` in the plane and the height `h` rises together in the directions `a + n` and `a - n` if
+`|⟪a, p⟫| > |h|`. This fails only for `a` in two arcs, each of the length `2 arcsin (tan θ)`. All these arcs together do not cover the circle. So there is a
+direction `a` that is good for all edges; see `EdgesRiseTogetherIsLocallyRupert`. -/
+def SmallAnglesWithAPlaneIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (n : ℝ³), ConvexIndependent ℝ ((↑) : V → ℝ³) → 3 ≤ V.card → ‖n‖ = 1 →
+    (∀ v w, IsEdge V v w → w - v ≠ ⟪n, w - v⟫ • n) →
+    ∑ e ∈ (V ×ˢ V).filter (fun e => IsEdge V e.1 e.2),
+      Real.arcsin (|⟪n, e.2 - e.1⟫| / ‖e.2 - e.1 - ⟪n, e.2 - e.1⟫ • n‖) < Real.pi →
+    IsLocallyRupert V
+
+/-- **Flat solids are locally Rupert, with a number.** A solid has `N` vertices, and `n` is a unit vector. For each edge, let `h` be the height of the edge in the
+direction `n`, and let `p` be the length of its projection to the plane orthogonal to `n`. If `N (N - 1) h < 2 p` for all edges, then the
+solid is locally Rupert.
+
+For example, this is so if all vertices are between two planes with the distance `d`, and the projections of any two vertices to these planes have a distance
+greater than `N (N - 1) d / 2`. For seven vertices this is `21 d`. A short steep edge is not allowed. -/
+def FlatSolidIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (n : ℝ³), ConvexIndependent ℝ ((↑) : V → ℝ³) → 3 ≤ V.card → ‖n‖ = 1 →
+    (∀ v w, IsEdge V v w →
+      (V.card * (V.card - 1) : ℝ) * |⟪n, w - v⟫| < 2 * ‖w - v - ⟪n, w - v⟫ • n‖) →
+    IsLocallyRupert V
 
 end EdgeShadow
 
@@ -3122,7 +3366,150 @@ def QuadrilateralEdgeShadowIsLocallyRupert : Prop :=
     ¬ (⟪a - c, q - p⟫ = 0 ∧ ⟪b - c, q - p⟫ = 0) →
     IsLocallyRupert V
 
+/-- **An edge with two rising faces.** Let `p` be a vertex of a solid at which exactly four faces meet, and let these be the
+triangles `pqa`, `pac`, `pcb` and `pbq`. Call the direction from `p` to `q` up. Suppose that the faces beyond the sides `ac` and `bc` rise, that is, in the upward direction we
+move out of their planes. Then the solid is locally Rupert, with two possible exceptions:
+
+- both `a` and `b` are at least as high as `q` and `c`;
+- `a`, `b` and `c` have the same height.
+
+In the statement `α`, `β`, `γ`, `δ`, `ε`, `φ` are zero on the planes of the faces `pqa`, `pqb`, `pac`, `pbc` and of the faces beyond
+`ac` and `bc`, and negative inside. The last two may have any number of vertices, and any supporting planes will do.
+
+Why: Seen from above, `pqa` and `pqb` are edge-on, `pac` and `pbc` are hidden, and the faces beyond are visible. So the shadow is the
+quadrilateral `p`, `a`, `c`, `b`, and all other vertices project into its interior. The segment `ab` passes above the edge `pc`. If it
+passes below `qc`, it goes through the triangle `pqc`, and `QuadrilateralEdgeShadowIsLocallyRupert` applies. If it meets `qc` or passes
+above it, `QuadrilateralCornerIsLocallyRupert` applies, seen from `q` to `p`. -/
+def EdgeWithTwoRisingFacesIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (p q a b c : ℝ³) (α β γ δ ε φ : ℝ³ →ᵃ[ℝ] ℝ), p ∈ V → q ∈ V → a ∈ V → b ∈ V → c ∈ V →
+    [p, q, a, b, c].Nodup →
+    α p = 0 ∧ α q = 0 ∧ α a = 0 ∧ (∀ v ∈ V, v ≠ p → v ≠ q → v ≠ a → α v < 0) →
+    β p = 0 ∧ β q = 0 ∧ β b = 0 ∧ (∀ v ∈ V, v ≠ p → v ≠ q → v ≠ b → β v < 0) →
+    γ p = 0 ∧ γ a = 0 ∧ γ c = 0 ∧ (∀ v ∈ V, v ≠ p → v ≠ a → v ≠ c → γ v < 0) →
+    δ p = 0 ∧ δ b = 0 ∧ δ c = 0 ∧ (∀ v ∈ V, v ≠ p → v ≠ b → v ≠ c → δ v < 0) →
+    ε a = 0 ∧ ε c = 0 ∧ (∀ v ∈ V, ε v ≤ 0) ∧ ε p < ε q →
+    φ b = 0 ∧ φ c = 0 ∧ (∀ v ∈ V, φ v ≤ 0) ∧ φ p < φ q →
+    min ⟪a, q - p⟫ ⟪b, q - p⟫ < max ⟪q, q - p⟫ ⟪c, q - p⟫ →
+    ¬ (⟪a - c, q - p⟫ = 0 ∧ ⟪b - c, q - p⟫ = 0) →
+    IsLocallyRupert V
+
+/-- **An edge with a quadrilateral shadow.** Let `pqa` and `pqb` be the two faces at the edge `pq` of a solid. Call the direction from `p` to `q`
+up. Let `ac` and `cb` be two more edges, and suppose that at each of them one face falls and the other one rises. (A face rises if we
+move out of its plane when we go up.) Then the solid is locally Rupert, with three possible exceptions:
+
+- both `a` and `b` are at least as high as `q` and `c`;
+- both `a` and `b` are at most as high as `p` and `c`;
+- `a`, `b` and `c` have the same height.
+
+In the statement `α` and `β` are zero on the planes of `pqa` and `pqb` and negative inside. `γ` and `ε` belong to the falling and the rising
+face at `ac`, and `δ` and `φ` to those at `bc`. These four faces may have any number of vertices, and any number of faces may meet at `p` and `q`.
+
+Why: Seen from above, `pqa` and `pqb` are edge-on. A falling and a rising face with a common edge give a plane parallel to `pq`
+through this edge. So the shadow is the quadrilateral `p`, `a`, `c`, `b`, and all other vertices except `q` project into its interior. If `ab` passes through the
+triangle `pqc`, `QuadrilateralEdgeShadowIsLocallyRupert` applies. If it passes above `qc` or below `pc`,
+`QuadrilateralCornerIsLocallyRupert` applies, seen from `q` to `p` or from `p` to `q`.
+
+`EdgeWithTwoRisingFacesIsLocallyRupert` is the case where the falling faces are the triangles `pac` and `pcb`. Then `ab` passes above `pc`, and the second exception is
+impossible. -/
+def EdgeWithQuadrilateralShadowIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (p q a b c : ℝ³) (α β γ δ ε φ : ℝ³ →ᵃ[ℝ] ℝ), p ∈ V → q ∈ V → a ∈ V → b ∈ V → c ∈ V →
+    [p, q, a, b, c].Nodup →
+    α p = 0 ∧ α q = 0 ∧ α a = 0 ∧ (∀ v ∈ V, v ≠ p → v ≠ q → v ≠ a → α v < 0) →
+    β p = 0 ∧ β q = 0 ∧ β b = 0 ∧ (∀ v ∈ V, v ≠ p → v ≠ q → v ≠ b → β v < 0) →
+    γ a = 0 ∧ γ c = 0 ∧ γ q < γ p →
+    ε a = 0 ∧ ε c = 0 ∧ ε p < ε q →
+    (∀ v ∈ V, γ v ≤ 0 ∧ ε v ≤ 0 ∧ (γ v = 0 → ε v = 0 → v = a ∨ v = c)) →
+    δ b = 0 ∧ δ c = 0 ∧ δ q < δ p →
+    φ b = 0 ∧ φ c = 0 ∧ φ p < φ q →
+    (∀ v ∈ V, δ v ≤ 0 ∧ φ v ≤ 0 ∧ (δ v = 0 → φ v = 0 → v = b ∨ v = c)) →
+    min ⟪a, q - p⟫ ⟪b, q - p⟫ < max ⟪q, q - p⟫ ⟪c, q - p⟫ →
+    min ⟪p, q - p⟫ ⟪c, q - p⟫ < max ⟪a, q - p⟫ ⟪b, q - p⟫ →
+    ¬ (⟪a - c, q - p⟫ = 0 ∧ ⟪b - c, q - p⟫ = 0) →
+    IsLocallyRupert V
+
+/-- **A view next to a given view, with one hill.** Take a closed path `r 0, r 1, …` of at least four edges of a solid. At each edge let `F i` and
+`G i` be the outer normals of the two faces. Tilt the view `u` a little toward `v`, and suppose that `F i` is then visible and `G i` is hidden, for all `i`.
+So the path is the outline of the tilted view. If no two vertices of the path that are not neighbors are both peaks (at the view `u`, not lower than
+either neighbor), then the solid is locally Rupert.
+
+Only the outline of the tilted view and the heights at `u` itself are needed, so everything can be read off from signs. The main case is a
+view along an edge `pq`. The two faces at `pq` are edge-on, and there are tilts for all four choices of which of them are visible. So
+the corner of the outline can be `p`, or `q`, or both of them. The shadow may have any number of corners.
+
+Why: The outline and the strict inequalities between heights stay the same under small tilts, and a view whose outline has one peak has a small
+passage. -/
+def OneHillNextToAViewIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (u v : ℝ³) (k : ℕ) (r F G : ZMod k → ℝ³), u ≠ 0 → 4 ≤ k → Function.Injective r →
+    (∀ i, r i ∈ V ∧ ⟪F i, r (i + 1) - r i⟫ = 0 ∧ ⟪G i, r (i + 1) - r i⟫ = 0 ∧ 0 < det3 (F i) (G i) (r (i + 1) - r i)) →
+    (∀ i, ∀ w ∈ V, ⟪F i, w - r i⟫ ≤ 0 ∧ ⟪G i, w - r i⟫ ≤ 0 ∧
+      (⟪F i, w - r i⟫ = 0 → ⟪G i, w - r i⟫ = 0 → w = r i ∨ w = r (i + 1))) →
+    (∀ i, 0 < ⟪F i, u⟫ ∨ ⟪F i, u⟫ = 0 ∧ 0 < ⟪F i, v⟫) →
+    (∀ i, ⟪G i, u⟫ < 0 ∨ ⟪G i, u⟫ = 0 ∧ ⟪G i, v⟫ < 0) →
+    (∀ i j, j ≠ i → j ≠ i + 1 → i ≠ j + 1 →
+      ⟪r (i - 1), u⟫ ≤ ⟪r i, u⟫ → ⟪r (i + 1), u⟫ ≤ ⟪r i, u⟫ →
+      ⟪r (j - 1), u⟫ ≤ ⟪r j, u⟫ → ⟪r (j + 1), u⟫ ≤ ⟪r j, u⟫ → False) →
+    IsLocallyRupert V
+
 end Hinge
+
+section WidestPair
+
+/-- **Two vertices with all others between their walls.** Let `p` and `q` be two vertices of a solid. The *walls* are
+the planes through `p` and through `q` that are perpendicular to `pq`. Suppose that every other vertex is strictly
+between the walls. This is so if `pq` is the unique longest diagonal, or if the solid has a mirror, and `p` and `q` are
+a pair of mirror images that is farther from the mirror than all other vertices.
+
+Look along a direction `u` perpendicular to `pq`, and hold the picture such that `pq` is horizontal. For a vertex `v`, the
+number `⟪u × (q - p), v - p⟫` is its height above the line `pq`, up to a positive factor, and `⟪u, v - p⟫` is its depth
+relative to this line. Suppose that on the outline all vertices above the line are deeper than the line, and all vertices
+below it are less deep (or the other way around; this is the sign of `σ`). Then the solid is locally Rupert.
+
+This can be checked on a drawing. Project the solid along `pq` to a plane; the line `pq` becomes a point `A`.
+Draw two perpendicular lines through `A`, one in the direction of `u`. The vertices on the outline have to be in the
+interiors of two opposite right angles. In particular, the solid is locally Rupert if the images of all other vertices are
+in two opposite open right angles at `A`.
+
+Vertices on the line `pq` are allowed, and nothing is asked of them, or of the vertices inside the shadow. No symmetry is
+needed. For a solid with a mirror and a mirror pair `p`, `q`, the drawing is in the mirror plane, and `A` is
+the midpoint of `pq`.
+
+Why: Turn the solid about the line `pq`. On the screen every vertex moves straight up or down, and the speed is
+its depth. So all vertices of the outline off the line move towards the line. This is inward, since `p` and `q` are the
+leftmost and the rightmost point of the shadow: The normal of a support line at a vertex above `pq` points upward.
+So `pq` is a hinge as in `HingeIsLocallyRupert`. -/
+def WidestPairIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (p q u : ℝ³) (σ : ℝ), p ∈ V → q ∈ V → u ≠ 0 → ⟪u, q - p⟫ = 0 →
+    (∃ v ∈ V, cross (q - p) (v - p) ≠ 0) →
+    (∀ v ∈ V, cross (q - p) (v - p) ≠ 0 → 0 < ⟪q - p, v - p⟫ ∧ ⟪q - p, v - q⟫ < 0) →
+    (∀ m : ℝ³, m ≠ 0 → ⟪m, u⟫ = 0 → ∀ v ∈ V, (∀ w ∈ V, ⟪m, w⟫ ≤ ⟪m, v⟫) →
+      cross (q - p) (v - p) = 0 ∨ 0 < σ * (⟪cross u (q - p), v - p⟫ * ⟪u, v - p⟫)) →
+    IsLocallyRupert V
+
+/-- **A straight bipyramid is locally Rupert, with one kind of exception.** All vertices except `p` and `q` lie in a
+plane perpendicular to `pq`, and this plane meets the segment `pq` in an inner point `A`. (`A` need not be the midpoint,
+and it may be inside or outside the polygon of the other vertices, or on its boundary.) Let `B` be a vertex in the
+plane such that the line through `B` perpendicular to `AB` has all other vertices of the plane strictly on the side of
+`A`. For example, `B` is the only vertex farthest from `A`. Then the solid is locally Rupert, except possibly in this case: The line `BA` meets the opposite
+side of the polygon at a right angle in an inner point. In the statement, the opposite side has the ends `c` and `e`.
+
+So for a straight bipyramid that is not locally Rupert, the opposite side is perpendicular to `AB` for every such vertex
+`B`. An example of the exception is an acute triangle with the orthocenter `A`; whether these solids are locally Rupert is not
+said here. A regular polygon with center `A` is an exception if the number of its sides is odd, but not if it is even.
+
+Why: Look along a direction in the plane, almost perpendicular to `AB`. In the shadow, `p` and `q` are the
+left and the right end, `B` is at the top, and one vertex is lowest. If `B` is a little deeper than `A`, then we want the
+lowest vertex to be less deep, and conversely (`WidestPairIsLocallyRupert`). This fails for both senses of the small angle only if two lowest vertices are on
+different sides of the line `AB`. -/
+def StraightBipyramidIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (p q A B : ℝ³), p ∈ V → q ∈ V → p ≠ q → A ∈ openSegment ℝ p q →
+    (∀ v ∈ V, v ≠ p → v ≠ q → ⟪q - p, v - A⟫ = 0) →
+    B ∈ V → B ≠ p → B ≠ q → B ≠ A → (∀ v ∈ V, v ≠ B → ⟪B - A, v - A⟫ < ⟪B - A, B - A⟫) →
+    (∀ c ∈ V, ∀ e ∈ V, c ≠ p → c ≠ q → e ≠ p → e ≠ q → c ≠ e →
+      (∀ w ∈ V, ⟪B - A, c⟫ ≤ ⟪B - A, w⟫) → ⟪B - A, e - c⟫ = 0 →
+      ∀ t : ℝ, A + t • (B - A) ∉ openSegment ℝ c e) →
+    IsLocallyRupert V
+
+end WidestPair
 
 section LevelLine
 
@@ -3422,6 +3809,42 @@ def FiveTypesAreLocallyRupert : Prop :=
   VeryGenericSolidsAreLocallyRupert (F := 7) (V := 7)
     ![{3, 4, 0, 2}, {4, 3, 6}, {2, 0, 5, 1}, {0, 4, 5}, {4, 6, 5}, {3, 2, 1, 6}, {1, 5, 6}]
 
+/-- No two vertices are at the same height along a line in which two of the planes meet. -/
+def HasNoLevelVertices {F V : ℕ} (p : Fin V → ℝ³) (a : Fin F → ℝ³ →ᵃ[ℝ] ℝ) : Prop :=
+  ∀ i j, i ≠ j → ∀ v w, v ≠ w → ∀ x : ℝ³, x ≠ 0 → (a i).linear x = 0 → (a j).linear x = 0 → ⟪x, p v - p w⟫ ≠ 0
+
+/-- Every solid with these faces, in general position and without vertices at the same height, is locally Rupert. -/
+def UnlevelSolidsAreLocallyRupert {F V : ℕ} (I : Fin F → Finset (Fin V)) : Prop :=
+  ∀ (p : Fin V → ℝ³) (a : Fin F → ℝ³ →ᵃ[ℝ] ℝ), IsSolid I p a → InGeneralPosition a → HasNoLevelVertices p a →
+    IsLocallyRupert (univ.image p)
+
+/-- **Two more combinatorial types.** For these two lists of faces every solid in general position is locally Rupert if no two of its
+vertices are at the same height along a line in which two of the planes meet. The solids have eight and nine vertices, and seven faces.
+
+Why: As for `FiveTypesAreLocallyRupert`, but a view close to some `n i × n j` is now also good if the level of a corner of the outline meets
+the outline only in this corner and in the opposite edge (`LevelLineOfRimIsLocallyRupert`). If the edge between the faces `i` and `j`
+is on the outline, it is very short in such a view, and all its directions between those of the two neighboring edges occur. If no view is good, then
+the signs contradict each other, with 706 and 782 cases of the relations. Here the signs of the heights of the segments between
+any two vertices are needed too. -/
+def TwoUnlevelTypesAreLocallyRupert : Prop :=
+  UnlevelSolidsAreLocallyRupert (F := 7) (V := 8)
+    ![{1, 5, 4}, {5, 1, 6, 7}, {4, 5, 2, 3}, {4, 3, 0}, {7, 6, 0, 3, 2}, {1, 4, 0, 6}, {5, 7, 2}] ∧
+  UnlevelSolidsAreLocallyRupert (F := 7) (V := 9)
+    ![{1, 5, 7}, {5, 1, 6, 8}, {7, 5, 2, 3, 4}, {4, 3, 0}, {8, 6, 0, 3, 2}, {1, 7, 4, 0, 6}, {5, 8, 2}]
+
+/-- **Bipyramids over a pentagon with an edge with two rising faces.** Take a solid with the faces of a bipyramid over a pentagon, with the
+ring `0, 1, 2, 3, 4` and the poles `5` and `6`, in general position and without vertices at the same height. If the faces `236` and `046`
+rise along the edge from `1` to `5`, then the solid is locally Rupert.
+
+Why: These are the faces beyond the sides `26` and `06` of the triangles at `1`, so by `EdgeWithTwoRisingFacesIsLocallyRupert` only the
+case is left where `0` and `2` are higher than `5` and `6`. For this case we have no short reason. As for
+`TwoUnlevelTypesAreLocallyRupert`, if no view close to some `n i × n j` is good, then the signs contradict each other. -/
+def BipyramidWithRisingFacesIsLocallyRupert : Prop :=
+  ∀ (p : Fin 7 → ℝ³) (a : Fin 10 → ℝ³ →ᵃ[ℝ] ℝ),
+    IsSolid ![{0, 1, 5}, {1, 2, 5}, {2, 3, 5}, {3, 4, 5}, {4, 0, 5}, {1, 0, 6}, {2, 1, 6}, {3, 2, 6}, {4, 3, 6}, {0, 4, 6}]
+      p a → InGeneralPosition a → HasNoLevelVertices p a →
+    a 7 (p 1) < a 7 (p 5) → a 9 (p 1) < a 9 (p 5) → IsLocallyRupert (univ.image p)
+
 end SolidTypes
 
 section NeighborPlanes
@@ -3571,5 +3994,133 @@ def StieltjesDecomposition : Prop :=
     M.PosDef ∧ ∀ i j : Fin n, i ≠ j → M i j ≤ 0)
 
 end Stieltjes
+
+section FlatSolids
+
+/-- **Flat solids are Rupert.** For each number of vertices there is a number `c > 0` such that every solid whose width
+is less than `c` times its diameter is Rupert. Here `c = 1 / (132 (n³ + 1)² (n² + 1)²)` for `n` vertices: The solid is
+between two planes with the distance `w`, orthogonal to the unit vector `u`, and two of its vertices, `x` and `y`,
+have a distance greater than `w / c`. Needles are included. The number `c` is far from the best one.
+
+Compare `FlatSolidIsLocallyRupert`: That theorem has a much larger number, and gives a passage close to the trivial
+one, but does not allow short steep edges. The number has to depend on `n`, see `NoFlatnessConstant`. -/
+def FlatSolidIsRupert : Prop :=
+  ∀ (V : Finset ℝ³) (u : ℝ³) (b w : ℝ) (x y : ℝ³), (interior (convexHull ℝ (V : Set ℝ³))).Nonempty → ‖u‖ = 1 →
+    (∀ v ∈ V, b ≤ ⟪u, v⟫ ∧ ⟪u, v⟫ ≤ b + w) → x ∈ V → y ∈ V →
+    132 * ((V.card : ℝ) ^ 3 + 1) ^ 2 * ((V.card : ℝ) ^ 2 + 1) ^ 2 * w < ‖x - y‖ → IsRupert V
+
+/-- **A limit of noperts is solid or a point.** Let `v k` be solids with at most `n` vertices that are not Rupert, and
+suppose that the vertices converge to the points `w i`. If these are not all the same point, their convex hull has an
+interior. So the noperts with `n` vertices and the diameter `1` stay away from the flat solids. -/
+def LimitOfNopertsIsSolid : Prop :=
+  ∀ (n : ℕ) (v : ℕ → Fin n → ℝ³) (w : Fin n → ℝ³),
+    (∀ k, (interior (convexHull ℝ (Set.range (v k)))).Nonempty ∧ ¬ IsRupert (Finset.univ.image (v k))) →
+    Filter.Tendsto v Filter.atTop (nhds w) → ∀ i j, w i ≠ w j → (interior (convexHull ℝ (Set.range w))).Nonempty
+
+/-- **Solids of revolution that are not Rupert.** Let `K` be a nonempty compact set whose width in the direction `u`
+depends only on `|u 2|`, as for a solid of revolution about the third axis: It is `F |u 2|`. Suppose that `F` is
+largest at `s₀`, and is not less than `F 0` between `0` and `s₀`. Then no shadow of `K`, turned and shifted in any
+way, lies in the interior of a shadow of `K`. -/
+def RevolutionIsNotRupert : Prop :=
+  ∀ (K : Set ℝ³) (F : ℝ → ℝ) (s₀ : ℝ), K.Nonempty → IsCompact K → 0 ≤ s₀ →
+    (∀ u : ℝ³, ‖u‖ = 1 → Metric.diam ((fun p => ⟪u, p⟫) '' K) = F |u 2|) →
+    (∀ s, 0 ≤ s → s ≤ 1 → F s ≤ F s₀) → (∀ s, 0 ≤ s → s ≤ s₀ → F 0 ≤ F s) →
+    ∀ Ri ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ, ∀ o : EuclideanSpace ℝ (Fin 2),
+    ∀ Ro ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,
+      ¬ ({ o + proj_xy (Ri.toEuclideanLin p) | p ∈ K } ⊆
+        interior { proj_xy (Ro.toEuclideanLin p) | p ∈ K })
+
+/-- The round cylinder about the third axis with the radius `1` and the height `2 a`. For a small `a` it is a coin. -/
+def roundCylinder (a : ℝ) : Set ℝ³ := {p | p 0 ^ 2 + p 1 ^ 2 ≤ 1 ∧ |p 2| ≤ a}
+
+/-- **A coin is not Rupert.** No round cylinder is Rupert. The height `2 a` may be as small as one likes. So `FlatSolidIsRupert` with a number that does not depend on `n` is false for convex bodies. -/
+def CoinIsNotRupert : Prop :=
+  ∀ a : ℝ, 0 ≤ a →
+    ∀ Ri ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ, ∀ o : EuclideanSpace ℝ (Fin 2),
+    ∀ Ro ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,
+      ¬ ({ o + proj_xy (Ri.toEuclideanLin p) | p ∈ roundCylinder a } ⊆
+        interior { proj_xy (Ro.toEuclideanLin p) | p ∈ roundCylinder a })
+
+/-- The noperts spanned by `n` points, up to position and size: The first point is the origin, the diameter is `1`, the
+hull of the points has an interior, and it is not Rupert. Points may coincide or lie in the hull of the others, so
+noperts with fewer than `n` vertices are included. -/
+def nopertsOfDiameterOne (n : ℕ) [NeZero n] : Set (Fin n → ℝ³) :=
+  {v | v 0 = 0 ∧ Metric.diam (Set.range v) = 1 ∧ (interior (convexHull ℝ (Set.range v))).Nonempty ∧
+    ¬ IsRupert (Finset.univ.image v)}
+
+/-- **The noperts with at most `n` vertices form a compact family.** Each sequence of noperts spanned by `n` points,
+scaled to the diameter `1`, has a subsequence that converges to a nopert. The limit is a solid, since flat solids are
+Rupert (`LimitOfNopertsIsSolid`), and it is not Rupert, since being Rupert is an open condition. For `n ≤ 6` the family
+is empty. The limit can have fewer vertices than the members of the sequence, if several points converge to one point
+or a point converges to a point in the hull of the others; `RigidNopertVerticesCanBeSplit` gives such sequences, if a
+nopert with its hypotheses exists. For `n = 7` this is impossible (`SevenVertexNopertVerticesStayApart`). -/
+def NopertsAreCompact : Prop :=
+  ∀ (n : ℕ) [NeZero n], IsCompact (nopertsOfDiameterOne n)
+
+/-- **The vertices of a nopert with seven vertices stay apart.** There is a number `d > 0` such that in every nopert
+spanned by seven points, each of the points has at least the distance `d` times the diameter from the hull of the
+other six. So the seven points are the vertices of the nopert, and a limit of such noperts (of the diameter `1`) again
+has seven vertices. -/
+def SevenVertexNopertVerticesStayApart : Prop :=
+  ∃ d : ℝ, 0 < d ∧ ∀ v : Fin 7 → ℝ³, (interior (convexHull ℝ (Set.range v))).Nonempty →
+    ¬ IsRupert (Finset.univ.image v) →
+    ∀ i, ∀ p ∈ convexHull ℝ (v '' {i}ᶜ), d * Metric.diam (Set.range v) ≤ dist (v i) p
+
+/-- **The faces of a nopert with seven vertices stay apart.** There is a number `d > 0` such that in every nopert
+spanned by seven points, at most three of the points are closer to a supporting plane `⟪n, x⟫ = b` than `d` times the
+diameter. So the nopert has only triangular faces (`AnySevenVertexNopertIsSimplicial`), and two faces with a common
+edge stay away from a common plane: A limit of such noperts (of the diameter `1`) again has only triangular faces. -/
+def SevenVertexNopertFacesStayApart : Prop :=
+  ∃ d : ℝ, 0 < d ∧ ∀ v : Fin 7 → ℝ³, (interior (convexHull ℝ (Set.range v))).Nonempty →
+    ¬ IsRupert (Finset.univ.image v) →
+    ∀ (n : ℝ³) (b : ℝ), ‖n‖ = 1 → (∀ i, ⟪n, v i⟫ ≤ b) →
+      (Finset.univ.filter fun i => b - d * Metric.diam (Set.range v) < ⟪n, v i⟫).card ≤ 3
+
+/-- **Flat noperts exist.** For every `ε > 0` and every large number `n` there is a solid with `n` vertices, two of
+them with a distance of at least `1`, that lies between the planes `z = -ε` and `z = ε` and is not Rupert. It stays
+so under all small moves of its vertices. The number of vertices has to grow when `ε` goes to `0`, see
+`FlatSolidIsRupert`. The proof gives no explicit number `N` and no explicit solid. -/
+def FlatNopertsExist : Prop :=
+  ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∃ v : Fin n → ℝ³,
+    (∀ i, |v i 2| ≤ ε) ∧ (∃ i j, 1 ≤ ‖v i - v j‖) ∧
+    (∀ i, v i ∉ convexHull ℝ (v '' {j | j ≠ i})) ∧
+    (interior (convexHull ℝ (Set.range v))).Nonempty ∧
+    ∃ δ : ℝ, 0 < δ ∧ ∀ w : Fin n → ℝ³, (∀ i, ‖w i - v i‖ < δ) → ¬ IsRupert (Finset.univ.image w)
+
+/-- **No flatness is enough for all solids.** For every `c > 0` there is a solid that is not Rupert and lies between
+two planes whose distance `w` is less than `c` times the distance of two of its vertices. So the number in
+`FlatSolidIsRupert` has to depend on the number of vertices. -/
+def NoFlatnessConstant : Prop :=
+  ∀ c : ℝ, 0 < c → ∃ (V : Finset ℝ³) (u : ℝ³) (b w : ℝ) (x y : ℝ³),
+    (interior (convexHull ℝ (V : Set ℝ³))).Nonempty ∧ ‖u‖ = 1 ∧
+    (∀ v ∈ V, b ≤ ⟪u, v⟫ ∧ ⟪u, v⟫ ≤ b + w) ∧ x ∈ V ∧ y ∈ V ∧ w < c * ‖x - y‖ ∧ ¬ IsRupert V
+
+/-- **A body that is widest in all directions of a plane is not Rupert.** Let `K` be a nonempty compact set whose
+width is at most `d` in every direction, and equal to `d` in the directions orthogonal to `ν`. Then no shadow of `K`,
+turned and shifted in any way, lies in the interior of a shadow of `K`. `K` need not be convex. For `ν = 0` this is
+`ConstantWidthIsNotRupert`. An example is a body of constant width from which parts are cut off, such that the
+farthest points in the directions orthogonal to `ν` remain. -/
+def WidestInPlaneIsNotRupert : Prop :=
+  ∀ (K : Set ℝ³) (d : ℝ) (ν : ℝ³), K.Nonempty → IsCompact K →
+    (∀ u : ℝ³, ‖u‖ = 1 → Metric.diam ((fun p => ⟪u, p⟫) '' K) ≤ d) →
+    (∀ u : ℝ³, ‖u‖ = 1 → ⟪u, ν⟫ = 0 → d ≤ Metric.diam ((fun p => ⟪u, p⟫) '' K)) →
+    ∀ Ri ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ, ∀ o : EuclideanSpace ℝ (Fin 2),
+    ∀ Ro ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,
+      ¬ ({ o + proj_xy (Ri.toEuclideanLin p) | p ∈ K } ⊆
+        interior { proj_xy (Ro.toEuclideanLin p) | p ∈ K })
+
+/-- **A cut ball with a great circle is not Rupert.** Let `K` be a compact set in the ball with the center `z` and the
+radius `r` that contains a great circle of the sphere, the one in the plane orthogonal to `ν`. Then no shadow of `K`,
+turned and shifted in any way, lies in the interior of a shadow of `K`. Examples are the ball, a round disc, a flat
+double cone, and the part of the ball between two parallel planes on different sides of the center. -/
+def GreatCircleIsNotRupert : Prop :=
+  ∀ (K : Set ℝ³) (z ν : ℝ³) (r : ℝ), 0 ≤ r → IsCompact K → K ⊆ Metric.closedBall z r →
+    (∀ p : ℝ³, ‖p - z‖ = r → ⟪ν, p - z⟫ = 0 → p ∈ K) →
+    ∀ Ri ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ, ∀ o : EuclideanSpace ℝ (Fin 2),
+    ∀ Ro ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,
+      ¬ ({ o + proj_xy (Ri.toEuclideanLin p) | p ∈ K } ⊆
+        interior { proj_xy (Ro.toEuclideanLin p) | p ∈ K })
+
+end FlatSolids
 
 end MinimalityExtra

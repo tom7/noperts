@@ -56,7 +56,7 @@ private theorem isRupert_of_rimCell_scaled (V : Finset ℝ³) (x : ZMod 4 → �
     IsRupert V := by
   obtain ⟨c, hcA, hcu⟩ := rimCell_exists_unimodal Γ hΓ y hy hspan hAo hAc hA0 hg hg' hneg hpos
   obtain ⟨R, hR, hp, hin, μ, hμ, hz⟩ := hview c hcA
-  refine IsLocallyRupert.isRupert <| isLocallyRupert_of_genericUnimodalView V R hR x hxV hp hin ?_
+  refine HasInwardMotion.isRupert <| hasInwardMotion_of_genericUnimodalView V R hR x hxV hp hin ?_
   have : (fun i => (R.toEuclideanLin (x i)) 2) = fun i => μ * depth Γ y c i := funext hz
   rw [this]; exact isCyclicUnimodal_smul hμ hcu
 

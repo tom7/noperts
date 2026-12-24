@@ -104,7 +104,7 @@ noncomputable def YDG (N : NF29 x) (a b h c e k : ℝ) : ℝ³ := Y N (vDG1 a c 
 
 /-- **Rows at the view DG** (rim 1435).  Edge-on facets (3, 6) are handled by the tilt `w = (x 1 - x 3)`; the others are given as explicit
 polynomials. -/
-theorem rows_DG (N : NF29 x) (hN : IsLocalNopert (univ.image x)) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) (h3 : 0 < vDG3 a b h c e k)
+theorem rows_DG (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) (h3 : 0 < vDG3 a b h c e k)
     (f0 : dnF (ffp a b h c e k s t (vDG1 a c e k) (vDG2 a b h e) (vDG3 a b h c e k) 0) (tl N (x 1 - x 3) 0))
     (f1 : dnF (ffp a b h c e k s t (vDG1 a c e k) (vDG2 a b h e) (vDG3 a b h c e k) 1) (tl N (x 1 - x 3) 1))
     (f2 : dnF (ffp a b h c e k s t (vDG1 a c e k) (vDG2 a b h e) (vDG3 a b h c e k) 2) (tl N (x 1 - x 3) 2))

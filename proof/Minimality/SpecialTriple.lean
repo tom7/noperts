@@ -11,14 +11,14 @@ At the special value of Lemma T′ three faces are edge-on in one view `u0` and 
 a triangle. When the three corners are at one depth (the triple tie), the readings of
 Lemma T′ at the corners (`SpecialValue.lean`) can all fail; this case is closed by
 the sector criterion at `u0`, the ties broken lexicographically by the tilt.
-In Lean this is `isLocallyRupert_triShadow_lex` (`TripleTie.lean`) with explicit chains:
+In Lean this is `hasInwardMotion_triShadow_lex` (`TripleTie.lean`) with explicit chains:
 
-- `isLocallyRupert_levelTri_frame`: the *bare level triangle*. Both chains at the apex are single
+- `hasInwardMotion_levelTri_frame`: the *bare level triangle*. Both chains at the apex are single
   edges, every other point of the two apex sides lies strictly on the hidden side (a
   vertical companion over the apex included), every other point of the far side strictly
   on the other side. The cycle is the triangle of the three corners, whose lexicographic
   values are distinct for a suitable tilt.
-- `isLocallyRupert_levelTri_mid_frame`: the face on side 1 is two-sided with one middle on each
+- `hasInwardMotion_levelTri_mid_frame`: the face on side 1 is two-sided with one middle on each
   side of the level chord, side 2 is bare, the far side hidden: the
   sector is chosen by the angle of the shadow at the far corner of side 1.
 
@@ -179,16 +179,16 @@ apex `(0, 0, c)` and the far corners `(1, 0, c)`,
 `(0, 1, c)` are in `V`, at one depth `c`. Every other point of `V` lies in the shadow
 triangle: strictly inside, or on a side at the apex (`a = 0` or `b = 0`, `a + b < 1`; a
 vertical companion over the apex included) strictly on the side `s (z - c) < 0`, or strictly
-inside the far side strictly on the side `s (z - c) > 0`. Then `V` is locally Rupert: in the sector
+inside the far side strictly on the side `s (z - c) > 0`. Then `V` has an inward motion: in the sector
 hiding both apex sides and showing the far side bare, the silhouette is the triangle of the
 three corners, unimodal for a tilt that separates their tilt values. -/
-theorem isLocallyRupert_levelTri_frame (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V : Finset ℝ³)
+theorem hasInwardMotion_levelTri_frame (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V : Finset ℝ³)
     (c s : ℝ) (hs : s = 1 ∨ s = -1)
     (hv : oblPt O r1 r2 0 0 c ∈ V) (ha : oblPt O r1 r2 1 0 c ∈ V) (hb : oblPt O r1 r2 0 1 c ∈ V)
     (hV : ∀ y ∈ V, ∃ a b z, y = oblPt O r1 r2 a b z ∧ 0 ≤ a ∧ 0 ≤ b ∧
       ((a = 0 ∧ b = 0 ∧ z = c) ∨ (a = 1 ∧ b = 0 ∧ z = c) ∨ (a = 0 ∧ b = 1 ∧ z = c) ∨
         (a + b < 1 ∧ ((0 < a ∧ 0 < b) ∨ s * (z - c) < 0)) ∨
-        (0 < a ∧ 0 < b ∧ a + b = 1 ∧ 0 < s * (z - c)))) : IsLocallyRupert V := by
+        (0 < a ∧ 0 < b ∧ a + b = 1 ∧ 0 < s * (z - c)))) : HasInwardMotion V := by
   set n11 := r1 0 * r1 0 + r1 1 * r1 1 with hn11
   set n12 := r1 0 * r2 0 + r1 1 * r2 1 with hn12
   set n22 := r2 0 * r2 0 + r2 1 * r2 1 with hn22
@@ -203,7 +203,7 @@ theorem isLocallyRupert_levelTri_frame (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2
       · exact ⟨1, one_pos, h1⟩
   have hns : -s = 1 ∨ -s = -1 := by rcases hs with rfl | rfl <;> norm_num
   have hs2 : s * s = 1 := by rcases hs with rfl | rfl <;> norm_num
-  refine isLocallyRupert_triShadow_lex O r1 r2 hρ (m := 1) (n := 1) le_rfl le_rfl s hs (-s) hns
+  refine hasInwardMotion_triShadow_lex O r1 r2 hρ (m := 1) (n := 1) le_rfl le_rfl s hs (-s) hns
     (α := 1) (β := β) one_pos hβ (fun l => (l : ℝ)) (fun _ => c) (fun l => (l : ℝ)) (fun _ => c)
     (by simp) (by simp) rfl (fun l hl => by push_cast; linarith)
     (fun l hl => by push_cast; linarith) V ?_ ?_ ?_ (s * n11 + s * β * n12) (s * n12 + s * β * n22)
@@ -273,13 +273,13 @@ theorem isLocallyRupert_levelTri_frame (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2
 
 set_option maxHeartbeats 8000000 in
 /-- **The level triangle with a shown middle on side 1** (the frame). As
-`isLocallyRupert_levelTri_frame`, but the side `b = 0` shows the chain apex, `M = (am, 0, zm)`,
+`hasInwardMotion_levelTri_frame`, but the side `b = 0` shows the chain apex, `M = (am, 0, zm)`,
 `(1, 0, c)` (the middle `M` strictly on the side `s (z - c) > 0`), every other point of it
 strictly inside the side and strictly on the side `s (z - c) < 0`; the points inside the side
 `a = 0` are strictly on the side `t (z - c) > 0`; the far points strictly inside the far side
 satisfy `0 < (z - c) (s β - t α)`. The run is the chain `C1`; the far corner `(0, 1, c)` is
 not the top of the cycle when `s Q < s P` or `s Q < 0`, for the far tilt values `P`, `Q`. -/
-theorem isLocallyRupert_levelTri_mid_frame (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V : Finset ℝ³)
+theorem hasInwardMotion_levelTri_mid_frame (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V : Finset ℝ³)
     (c s t : ℝ) (hs : s = 1 ∨ s = -1) (ht : t = 1 ∨ t = -1) (am zm : ℝ) (ham : 0 < am)
     (ham1 : am < 1) (hzm : 0 < s * (zm - c)) {α β : ℝ} (hα : 0 < α) (hβ : 0 < β)
     (hv : oblPt O r1 r2 0 0 c ∈ V) (hm : oblPt O r1 r2 am 0 zm ∈ V)
@@ -292,7 +292,7 @@ theorem isLocallyRupert_levelTri_mid_frame (O r1 r2 : ℝ²) (hρ : 0 < cross2 r
     (hmode : s * (-t * α * (r1 0 * r2 0 + r1 1 * r2 1) + s * β * (r2 0 * r2 0 + r2 1 * r2 1)) <
         s * (-t * α * (r1 0 * r1 0 + r1 1 * r1 1) + s * β * (r1 0 * r2 0 + r1 1 * r2 1)) ∨
       s * (-t * α * (r1 0 * r2 0 + r1 1 * r2 1) + s * β * (r2 0 * r2 0 + r2 1 * r2 1)) < 0) :
-    IsLocallyRupert V := by
+    HasInwardMotion V := by
   have hs2 : s * s = 1 := by rcases hs with rfl | rfl <;> norm_num
   have ht2 : t * t = 1 := by rcases ht with rfl | rfl <;> norm_num
   set ca : ℕ → ℝ := fun l => if l = 0 then 0 else if l = 1 then am else 1 with hca
@@ -303,7 +303,7 @@ theorem isLocallyRupert_levelTri_mid_frame (O r1 r2 : ℝ²) (hρ : 0 < cross2 r
   have z0 : cz 0 = c := by simp [hcz]
   have z1 : cz 1 = zm := by simp [hcz]
   have z2 : cz 2 = c := by simp [hcz]
-  refine isLocallyRupert_triShadow_lex O r1 r2 hρ (m := 2) (n := 1) (by norm_num) le_rfl s hs t ht
+  refine hasInwardMotion_triShadow_lex O r1 r2 hρ (m := 2) (n := 1) (by norm_num) le_rfl s hs t ht
     hα hβ ca cz (fun l => (l : ℝ)) (fun _ => c) c0 (by simp) (by rw [z0])
     (fun l hl => by interval_cases l <;> simp [hca] <;> linarith)
     (fun l hl => by push_cast; linarith) V ?_ ?_ ?_ _ _ rfl rfl ?_
@@ -388,10 +388,10 @@ set_option maxHeartbeats 8000000 in
 /-- **The two-sided level triangle in the frame.** The three corners at depth `c`; the side `b = 0` is a
 two-sided face with exactly one point `(ap, 0, zp)` above and one `(an, 0, zn)` below the
 level chord; the points inside the side `a = 0` are strictly on the side `t (z - c) > 0`, the
-far points strictly inside the far side on the other side `t (z - c) < 0`. Then `V` is
-locally Rupert, at every angle of the shadow: the sector `s = -t` works unless the angle at the far
+far points strictly inside the far side on the other side `t (z - c) < 0`. Then `V` has
+an inward motion, at every angle of the shadow: the sector `s = -t` works unless the angle at the far
 corner `(1, 0)` is not acute and the one at `(0, 1)` not obtuse, and then `s = t` works. -/
-theorem isLocallyRupert_levelTri_two_frame (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V : Finset ℝ³)
+theorem hasInwardMotion_levelTri_two_frame (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V : Finset ℝ³)
     (c t : ℝ) (ht : t = 1 ∨ t = -1) (ap zp an zn : ℝ) (hap : 0 < ap) (hap1 : ap < 1)
     (han : 0 < an) (han1 : an < 1) (hzp : c < zp) (hzn : zn < c)
     (hv : oblPt O r1 r2 0 0 c ∈ V) (hmp : oblPt O r1 r2 ap 0 zp ∈ V)
@@ -401,7 +401,7 @@ theorem isLocallyRupert_levelTri_two_frame (O r1 r2 : ℝ²) (hρ : 0 < cross2 r
       ((a = 0 ∧ b = 0 ∧ z = c) ∨ (a = ap ∧ b = 0 ∧ z = zp) ∨ (a = an ∧ b = 0 ∧ z = zn) ∨
         (a = 1 ∧ b = 0 ∧ z = c) ∨ (a = 0 ∧ b = 1 ∧ z = c) ∨ (0 < a ∧ 0 < b ∧ a + b < 1) ∨
         (a = 0 ∧ 0 < b ∧ b < 1 ∧ 0 < t * (z - c)) ∨
-        (0 < a ∧ 0 < b ∧ a + b = 1 ∧ t * (z - c) < 0))) : IsLocallyRupert V := by
+        (0 < a ∧ 0 < b ∧ a + b = 1 ∧ t * (z - c) < 0))) : HasInwardMotion V := by
   set n11 := r1 0 * r1 0 + r1 1 * r1 1 with hn11
   set n12 := r1 0 * r2 0 + r1 1 * r2 1 with hn12
   set n22 := r2 0 * r2 0 + r2 1 * r2 1 with hn22
@@ -412,7 +412,7 @@ theorem isLocallyRupert_levelTri_two_frame (O r1 r2 : ℝ²) (hρ : 0 < cross2 r
   have core : ∀ s : ℝ, (s = 1 ∨ s = -1) → ∀ α β : ℝ, 0 < α → 0 < β →
       (∀ z : ℝ, t * (z - c) < 0 → 0 < (z - c) * (s * β - t * α)) →
       (s * (-t * α * n12 + s * β * n22) < s * (-t * α * n11 + s * β * n12) ∨
-        s * (-t * α * n12 + s * β * n22) < 0) → IsLocallyRupert V := by
+        s * (-t * α * n12 + s * β * n22) < 0) → HasInwardMotion V := by
     intro s hs α β hα hβ hfar hmode
     have key : ∀ am zm a' z', 0 < am → am < 1 → 0 < s * (zm - c) → 0 < a' → a' < 1 →
         s * (z' - c) < 0 → oblPt O r1 r2 am 0 zm ∈ V →
@@ -420,9 +420,9 @@ theorem isLocallyRupert_levelTri_two_frame (O r1 r2 : ℝ²) (hρ : 0 < cross2 r
           ((a = 0 ∧ b = 0 ∧ z = c) ∨ (a = am ∧ b = 0 ∧ z = zm) ∨ (a = a' ∧ b = 0 ∧ z = z') ∨
             (a = 1 ∧ b = 0 ∧ z = c) ∨ (a = 0 ∧ b = 1 ∧ z = c) ∨ (0 < a ∧ 0 < b ∧ a + b < 1) ∨
             (a = 0 ∧ 0 < b ∧ b < 1 ∧ 0 < t * (z - c)) ∨
-            (0 < a ∧ 0 < b ∧ a + b = 1 ∧ t * (z - c) < 0))) → IsLocallyRupert V := by
+            (0 < a ∧ 0 < b ∧ a + b = 1 ∧ t * (z - c) < 0))) → HasInwardMotion V := by
       intro am zm a' z' h1 h2 h3 h4 h5 h6 hmV hV'
-      refine isLocallyRupert_levelTri_mid_frame O r1 r2 hρ V c s t hs ht am zm h1 h2 h3 hα hβ hv hmV ha hb
+      refine hasInwardMotion_levelTri_mid_frame O r1 r2 hρ V c s t hs ht am zm h1 h2 h3 hα hβ hv hmV ha hb
         (fun y hy => ?_) hmode
       obtain ⟨a, b, z, rfl, hc⟩ := hV' y hy
       refine ⟨a, b, z, rfl, ?_⟩
@@ -461,7 +461,7 @@ theorem isLocallyRupert_levelTri_two_frame (O r1 r2 : ℝ²) (hρ : 0 < cross2 r
       · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h))))))
       · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr h))))))
   -- the sector `s = -t`: the far value at `(1, 0)` above that at `(0, 1)`
-  have neg : ∀ α β : ℝ, 0 < α → 0 < β → 0 < α * (n11 - n12) + β * (n12 - n22) → IsLocallyRupert V := by
+  have neg : ∀ α β : ℝ, 0 < α → 0 < β → 0 < α * (n11 - n12) + β * (n12 - n22) → HasInwardMotion V := by
     intro α β hα hβ h
     refine core (-t) hnt α β hα hβ (fun z hz => ?_) (Or.inl ?_)
     · have : 0 < -(t * (z - c)) * (α + β) := mul_pos (by linarith) (by linarith)
@@ -491,12 +491,12 @@ theorem isLocallyRupert_levelTri_two_frame (O r1 r2 : ℝ²) (hρ : 0 < cross2 r
 /-! ### Faces as point sets -/
 
 set_option maxHeartbeats 4000000 in
-/-- **The bare level triangle, faces as point sets.** The frame of `isLocallyRupert_levelTri_frame`
+/-- **The bare level triangle, faces as point sets.** The frame of `hasInwardMotion_levelTri_frame`
 given by coordinates `a`, `b` on `V`: `F1` (`b = 0`), `F2` (`a = 0`), `F3` (`a + b = 1`) are
 faces through the corners `p0 = F1 ∩ F2`, `p1 = F1 ∩ F3`, `p2 = F2 ∩ F3`, all at depth `c`;
 the other points of `F1`, `F2` are strictly on the side `s (z - c) < 0`, those of `F3`
-strictly on the other side. Then `V` is locally Rupert. -/
-theorem isLocallyRupert_levelTri_faces (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V F1 F2 F3 : Finset ℝ³)
+strictly on the other side. Then `V` has an inward motion. -/
+theorem hasInwardMotion_levelTri_faces (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (V F1 F2 F3 : Finset ℝ³)
     (a b : ℝ³ → ℝ) (hy : ∀ p ∈ V, p = oblPt O r1 r2 (a p) (b p) (p 2))
     (h1V : F1 ⊆ V) (h2V : F2 ⊆ V)
     (hb1 : ∀ p ∈ F1, b p = 0) (hb1' : ∀ p ∈ V, p ∉ F1 → 0 < b p)
@@ -508,7 +508,7 @@ theorem isLocallyRupert_levelTri_faces (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2
     (c s : ℝ) (hs : s = 1 ∨ s = -1) (hc0 : p0 2 = c) (hc1 : p1 2 = c) (hc2 : p2 2 = c)
     (hF1 : ∀ p ∈ F1, p ≠ p0 → p ≠ p1 → s * (p 2 - c) < 0)
     (hF2 : ∀ p ∈ F2, p ≠ p0 → p ≠ p2 → s * (p 2 - c) < 0)
-    (hF3 : ∀ p ∈ F3, p ≠ p1 → p ≠ p2 → 0 < s * (p 2 - c)) : IsLocallyRupert V := by
+    (hF3 : ∀ p ∈ F3, p ≠ p1 → p ≠ p2 → 0 < s * (p 2 - c)) : HasInwardMotion V := by
   have ha0 : ∀ p ∈ V, 0 ≤ a p := fun p hp => by
     by_cases h : p ∈ F2
     · rw [ha2 p h]
@@ -527,7 +527,7 @@ theorem isLocallyRupert_levelTri_faces (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2
     have := hy p2 (h2V hp2.1)
     have k := h3 p2 hp2.2; rw [ha2 p2 hp2.1] at k
     rwa [ha2 p2 hp2.1, show b p2 = 1 by linarith, hc2] at this
-  refine isLocallyRupert_levelTri_frame O r1 r2 hρ V c s hs (e0 ▸ h1V hp0.1) (e1 ▸ h1V hp1.1)
+  refine hasInwardMotion_levelTri_frame O r1 r2 hρ V c s hs (e0 ▸ h1V hp0.1) (e1 ▸ h1V hp1.1)
     (e2 ▸ h2V hp2.1) (fun y hy' => ⟨a y, b y, y 2, hy y hy', ha0 y hy', hb0 y hy', ?_⟩)
   by_cases y1 : y ∈ F1
   · by_cases ey0 : y = p0
@@ -555,11 +555,11 @@ theorem isLocallyRupert_levelTri_faces (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2
   exact Or.inr (Or.inr (Or.inr (Or.inl ⟨h3' y hy' y3, Or.inl ⟨ha2' y hy' y2, hb1' y hy' y1⟩⟩)))
 
 set_option maxHeartbeats 4000000 in
-/-- **The two-sided level triangle, faces as point sets.** As `isLocallyRupert_levelTri_faces`, but `F1` is
+/-- **The two-sided level triangle, faces as point sets.** As `hasInwardMotion_levelTri_faces`, but `F1` is
 two-sided: its vertices besides the corners are one point `mp` strictly above and one `mn`
 strictly below the level `c`; the other points of `F2` are strictly on the side
 `t (z - c) > 0`, those of `F3` strictly on the other side. -/
-theorem isLocallyRupert_levelTri_two_faces (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
+theorem hasInwardMotion_levelTri_two_faces (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
     (V F1 F2 F3 : Finset ℝ³)
     (a b : ℝ³ → ℝ) (hy : ∀ p ∈ V, p = oblPt O r1 r2 (a p) (b p) (p 2))
     (h1V : F1 ⊆ V) (h2V : F2 ⊆ V)
@@ -573,7 +573,7 @@ theorem isLocallyRupert_levelTri_two_faces (O r1 r2 : ℝ²) (hρ : 0 < cross2 r
     (mp mn : ℝ³) (hmp : mp ∈ F1) (hmn : mn ∈ F1) (hzp : c < mp 2) (hzn : mn 2 < c)
     (hF1 : ∀ p ∈ F1, p = p0 ∨ p = p1 ∨ p = mp ∨ p = mn)
     (hF2 : ∀ p ∈ F2, p ≠ p0 → p ≠ p2 → 0 < t * (p 2 - c))
-    (hF3 : ∀ p ∈ F3, p ≠ p1 → p ≠ p2 → t * (p 2 - c) < 0) : IsLocallyRupert V := by
+    (hF3 : ∀ p ∈ F3, p ≠ p1 → p ≠ p2 → t * (p 2 - c) < 0) : HasInwardMotion V := by
   have e0 : p0 = oblPt O r1 r2 0 0 c := by
     have := hy p0 (h1V hp0.1); rwa [ha2 p0 hp0.2, hb1 p0 hp0.1, hc0] at this
   have e1 : p1 = oblPt O r1 r2 1 0 c := by
@@ -597,7 +597,7 @@ theorem isLocallyRupert_levelTri_two_faces (O r1 r2 : ℝ²) (hρ : 0 < cross2 r
     have := hy mp (h1V hmp); rwa [hb1 mp hmp] at this
   have emn : mn = oblPt O r1 r2 (a mn) 0 (mn 2) := by
     have := hy mn (h1V hmn); rwa [hb1 mn hmn] at this
-  refine isLocallyRupert_levelTri_two_frame O r1 r2 hρ V c t ht (a mp) (mp 2) (a mn) (mn 2) kp.1 kp.2
+  refine hasInwardMotion_levelTri_two_frame O r1 r2 hρ V c t ht (a mp) (mp 2) (a mn) (mn 2) kp.1 kp.2
     kn.1 kn.2 hzp hzn (e0 ▸ h1V hp0.1) (emp ▸ h1V hmp) (emn ▸ h1V hmn) (e1 ▸ h1V hp1.1)
     (e2 ▸ h2V hp2.1) (fun y hy' => ⟨a y, b y, y 2, hy y hy', ?_⟩)
   by_cases y1 : y ∈ F1

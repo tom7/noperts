@@ -8,9 +8,10 @@ public import SeptopertM18.FarTree
 /-!
 # The SeptopertM18 fits into itself only near the trivial poses
 
-`shadowFits_septopertM18_of_farTables`: four valid far trees (`SolutionTree.Table.ValidFar`) for the ball `|w| ≤ 1/46`
-(`FarTablesValid`) give `ShadowFitsOnlyNearSymmetry (septopertM18Pulled 0) (1 / 23)`. This is a Lean proof; the
-validity of the trees is its only hypothesis, and the program `checkSeptopertM18Far` checks it as compiled code.
+`shadowFits_septopertM18_of_farTables`: four valid far trees (`SolutionTree.Table.ValidFar`) for the ball `|w| ≤ ρ`
+(`FarTablesValid ρ`) give `ShadowFitsOnlyNearSymmetry (septopertM18Pulled 0) (2 ρ)`. This is a Lean proof; the
+validity of the trees is its only hypothesis, and the program `checkSeptopertM18Far` checks it as compiled code for
+`ρ = 1/200`.
 With `PulledSeptopertM18HasOnlyLocalPassages` we get solids with small passages, all of them near the trivial poses.
 -/
 
@@ -52,23 +53,26 @@ theorem fitsWithin_of_shadowFits {Ri Ro : Matrix (Fin 3) (Fin 3) ℝ}
   exact himage ⟨v, hv, rfl⟩
 
 /-- **The SeptopertM18 fits into itself only near its trivial poses**, given valid far trees: Every entry of the
-inner rotation is within `1/23` of a trivial pose. (The remaining rotation is at most `2 arctan (1/46)`, about 2.5
-degrees.) -/
-theorem shadowFits_septopertM18_of_farTables (h : FarTablesValid) :
-    ShadowFitsOnlyNearSymmetry (septopertM18Pulled 0) (1 / 23) := by
+inner rotation is within `2 ρ` of a trivial pose. (The remaining rotation is at most `2 arctan ρ`. For `ρ = 1/200` this is
+about 0.573 degrees.) -/
+theorem shadowFits_septopertM18_of_farTables {ρ : ℚ} (hρ : 0 < ρ) (h : FarTablesValid ρ) :
+    ShadowFitsOnlyNearSymmetry (septopertM18Pulled 0) (2 * ρ) := by
+  have hρ' : (0 : ℝ) < ρ := by exact_mod_cast hρ
   intro Ri hRi Ro hRo o hfit
   have hfit' := fitsWithin_of_shadowFits hRi hRo hfit
   obtain ⟨g, hg, hn⟩ := nearTrivial_of_farTablesValid h _ hfit'
-  refine ⟨g, hg.1, ⟨0, ?_⟩, hn.abs_entry_lt (by norm_num) (by norm_num)⟩
-  have hv : septopertM18Pulled 0 = fun i => toR3 (vertexQ i) := funext septopertM18Pulled_zero
-  simpa [hv] using hg.2
+  refine ⟨g, hg.1, ⟨0, ?_⟩, hn.abs_entry_lt (by positivity) ?_⟩
+  · have hv : septopertM18Pulled 0 = fun i => toR3 (vertexQ i) := funext septopertM18Pulled_zero
+    simpa [hv] using hg.2
+  · rw [div_lt_iff₀ (by positivity)]
+    nlinarith [pow_pos hρ' 4]
 
 /-- **The pulled SeptopertM18 has only local passages**, given valid far trees: For all small `h > 0` it is locally
-Rupert, and all its passages are within `1/23` of its trivial poses. -/
-theorem pulled_septopertM18_of_farTables (h : FarTablesValid) :
+Rupert, and all its passages are within `2 ρ` of its trivial poses. -/
+theorem pulled_septopertM18_of_farTables {ρ : ℚ} (hρ : 0 < ρ) (h : FarTablesValid ρ) :
     ∃ h₀ : ℝ, 0 < h₀ ∧ ∀ h : ℝ, 0 < h → h < h₀ →
       IsLocallyRupert (Finset.univ.image (septopertM18Pulled h)) ∧
-      HasOnlyPassagesNearSymmetry (septopertM18Pulled h) (1 / 23) :=
-  pulledSeptopertM18HasOnlyLocalPassages _ (shadowFits_septopertM18_of_farTables h)
+      HasOnlyPassagesNearSymmetry (septopertM18Pulled h) (2 * ρ) :=
+  pulledSeptopertM18HasOnlyLocalPassages _ (shadowFits_septopertM18_of_farTables hρ h)
 
 end MinimalityExtra.OnlyLocalM18

@@ -230,13 +230,18 @@ theorem hasC3v_vertices : HasC3v (Set.range fun i : Fin 7 => toR3 (vertexQ i)) w
     refine (Matrix.mem_orthogonalGroup_iff (Fin 3) ℝ).mpr ?_
     simpa [mirrorQMat] using h
 
-/-- **All fits of the solid are near its trivial poses**, given four valid far trees: In every pose in which
-a shadow of the solid fits within `η` into a shadow of the solid, the inner rotation is close to a trivial pose over the
-outer rotation. The bound is the chord of the angle `2 arctan √ρ2`. -/
-theorem nearTrivial_of_valid_tables {η ρ2 : ℚ} (hη : 0 ≤ η) (table : ChartIndex → Table)
+/-- **The reduction of a fit**, given four valid far trees: Let a shadow of the solid fit within `η` into a shadow of the
+solid. Then there is an equivalent fit `q` whose view lies in the C3v view domain, and whose relative rotation lies in the C3v
+cell at that view and has a Cayley vector `w` with `|w|² ≤ ρ2`. Equivalent means here: If `q` is close to a trivial pose, so
+is `p`, with the same bound `κ`. With `κ = 0`: If `q` is a trivial pose, so is `p`. -/
+theorem exists_reduced_fit_of_valid_tables {η ρ2 : ℚ} (hη : 0 ≤ η) (table : ChartIndex → Table)
     (hchart : ∀ chart, (table chart).chart = chart) (hvalid : ∀ chart, (table chart).ValidFar η ρ2)
-    {κ : ℝ} (hκ : 4 * (ρ2 : ℝ) ≤ κ * (1 + ρ2)) (p : MatrixPose) (hfit : FitsWithin η p solid) :
-    NearTrivial (Set.range fun i : Fin 7 => toR3 (vertexQ i)) κ p.innerRot.val p.outerRot.val := by
+    (κ : ℝ) (p : MatrixPose) (hfit : FitsWithin η p solid) :
+    ∃ (q : MatrixPose) (w : Fin 3 → ℝ), FitsWithin η q solid ∧ InC3vViewDomain q.view ∧
+      InC3vCell q.view q.relativeRotation ∧ q.relativeRotation = cayleyMatrix (w 0) (w 1) (w 2) ∧
+      w 0 ^ 2 + w 1 ^ 2 + w 2 ^ 2 ≤ (ρ2 : ℝ) ∧
+      (NearTrivial (Set.range fun i : Fin 7 => toR3 (vertexQ i)) κ q.innerRot.val q.outerRot.val →
+        NearTrivial (Set.range fun i : Fin 7 => toR3 (vertexQ i)) κ p.innerRot.val p.outerRot.val) := by
   obtain ⟨chart, q, offset, hq, hbounded, hdom, hcell, hfits, hnear⟩ :=
     exists_atlas_reduces (η := η) (κ := κ) solid_c3 solid_mirror hasC3v_vertices p
   obtain ⟨hroot, hrows⟩ := hvalid chart
@@ -247,27 +252,75 @@ theorem nearTrivial_of_valid_tables {η ρ2 : ℚ} (hη : 0 ≤ η) (table : Cha
   obtain ⟨hc, hw⟩ := h q (by rw [AtlasInterval.rootInterval_toReal]; exact hq) hbounded hcell hdom trivial
     offset (hfits hfit)
   subst hc
+  have h1 : chartMatrix 0 = 1 := by
+    ext i j; fin_cases i <;> fin_cases j <;> simp [chartMatrix]
+  have hrel : (q.matrixPoseWithOffset 0 offset).relativeRotation = cayleyMatrix q.x q.y q.z := by
+    have hO := (Matrix.mem_orthogonalGroup_iff' (Fin 3) ℝ).mp (q.matrixPoseWithOffset 0 offset).outerRot.property.1
+    have e : (q.matrixPoseWithOffset 0 offset).outerRot.val * (q.matrixPoseWithOffset 0 offset).relativeRotation =
+        (q.matrixPoseWithOffset 0 offset).outerRot.val * cayleyMatrix q.x q.y q.z := by
+      rw [Noperts.Atlas.MatrixPose.outer_mul_relativeRotation]
+      show (rotRM_mat q.θ q.φ 0 * chartMatrix 0) * cayleyMatrix q.x q.y q.z = _
+      rw [h1, Matrix.mul_one]
+      rfl
+    have e' := congrArg (Matrix.transpose (q.matrixPoseWithOffset 0 offset).outerRot.val * ·) e
+    simpa only [← Matrix.mul_assoc, Matrix.star_eq_conjTranspose, hO, Matrix.one_mul] using e'
+  rw [h1, Matrix.one_mul] at hcell
+  refine ⟨q.matrixPoseWithOffset 0 offset, ![q.x, q.y, q.z], hfits hfit, hdom, ?_, hrel, hw, hnear⟩
+  rw [hrel]
+  exact hcell
+
+/-- **All fits of the solid are near its trivial poses**, given four valid far trees: In every pose in which
+a shadow of the solid fits within `η` into a shadow of the solid, the inner rotation is close to a trivial pose over the
+outer rotation. The bound is the chord of the angle `2 arctan √ρ2`. -/
+theorem nearTrivial_of_valid_tables {η ρ2 : ℚ} (hη : 0 ≤ η) (table : ChartIndex → Table)
+    (hchart : ∀ chart, (table chart).chart = chart) (hvalid : ∀ chart, (table chart).ValidFar η ρ2)
+    {κ : ℝ} (hκ : 4 * (ρ2 : ℝ) ≤ κ * (1 + ρ2)) (p : MatrixPose) (hfit : FitsWithin η p solid) :
+    NearTrivial (Set.range fun i : Fin 7 => toR3 (vertexQ i)) κ p.innerRot.val p.outerRot.val := by
+  obtain ⟨q, w, -, -, -, hrel, hw, hnear⟩ := exists_reduced_fit_of_valid_tables hη table hchart hvalid κ p hfit
   refine hnear ?_
-  have e : (q.matrixPoseWithOffset 0 offset).innerRot.val =
-      (q.matrixPoseWithOffset 0 offset).outerRot.val * cayleyMatrix q.x q.y q.z := by
-    show (rotRM_mat q.θ q.φ 0 * chartMatrix 0) * cayleyMatrix q.x q.y q.z = _
-    rw [show chartMatrix 0 = 1 from by
-      ext i j; fin_cases i <;> fin_cases j <;> simp [chartMatrix], Matrix.mul_one]
-    rfl
-  rw [e]
-  exact nearTrivial_mul (q.matrixPoseWithOffset 0 offset).outerRot.property.1 (sqNormLe_cayley_sub_one hw hκ)
+  rw [← Noperts.Atlas.MatrixPose.outer_mul_relativeRotation q, hrel]
+  exact nearTrivial_mul q.outerRot.property.1 (sqNormLe_cayley_sub_one hw hκ)
 
-/-- There are four valid far trees, one for each chart, for the ball of radius `1/46`. -/
-def FarTablesValid : Prop :=
+/-- A far tree for a ball is one for every larger ball. -/
+theorem Table.ValidFar.mono {η ρ2 ρ2' : ℚ} {table : Table} (h : table.ValidFar η ρ2) (hρ : ρ2 ≤ ρ2') :
+    table.ValidFar η ρ2' := by
+  refine ⟨h.1, fun i hi => ⟨(h.2 i hi).1, ?_⟩⟩
+  have h' := (h.2 i hi).2
+  generalize table.get i = row at h' ⊢
+  cases row with
+  | capLeaf => exact ⟨h'.1, le_trans h'.2 hρ⟩
+  | _ => exact h'
+
+/-- There are four valid far trees, one for each chart, for the ball of radius `ρ` (and the allowance 0: fits with
+contact). The program `checkSeptopertM18Far` checks this for `ρ = 1/200`. -/
+def FarTablesValid (ρ : ℚ) : Prop :=
   ∃ table : ChartIndex → Table, (∀ chart, (table chart).chart = chart) ∧
-    ∀ chart, (table chart).ValidFar 0 (1 / 46 ^ 2)
+    ∀ chart, (table chart).ValidFar 0 (ρ ^ 2)
 
-/-- Four valid far trees put all fits with contact within the operator norm `2 / √2117 < 1/23` of the trivial
-poses. -/
-theorem nearTrivial_of_farTablesValid (h : FarTablesValid) (p : MatrixPose) (hfit : FitsWithin 0 p solid) :
-    NearTrivial (Set.range fun i : Fin 7 => toR3 (vertexQ i)) (4 / 2117) p.innerRot.val p.outerRot.val := by
+/-- Far trees for a ball are far trees for every larger ball. -/
+theorem FarTablesValid.mono {ρ ρ' : ℚ} (h : FarTablesValid ρ) (h0 : 0 ≤ ρ) (hρ : ρ ≤ ρ') : FarTablesValid ρ' := by
   obtain ⟨table, hchart, hvalid⟩ := h
-  exact nearTrivial_of_valid_tables le_rfl table hchart hvalid (by norm_num) p (by simpa using hfit)
+  exact ⟨table, hchart, fun chart => (hvalid chart).mono (pow_le_pow_left₀ h0 hρ 2)⟩
+
+/-- `exists_reduced_fit_of_valid_tables` for the fits with contact. -/
+theorem exists_reduced_fit {ρ : ℚ} (h : FarTablesValid ρ) (κ : ℝ) (p : MatrixPose) (hfit : FitsWithin 0 p solid) :
+    ∃ (q : MatrixPose) (w : Fin 3 → ℝ), FitsWithin 0 q solid ∧ InC3vViewDomain q.view ∧
+      InC3vCell q.view q.relativeRotation ∧ q.relativeRotation = cayleyMatrix (w 0) (w 1) (w 2) ∧
+      w 0 ^ 2 + w 1 ^ 2 + w 2 ^ 2 ≤ (ρ : ℝ) ^ 2 ∧
+      (NearTrivial (Set.range fun i : Fin 7 => toR3 (vertexQ i)) κ q.innerRot.val q.outerRot.val →
+        NearTrivial (Set.range fun i : Fin 7 => toR3 (vertexQ i)) κ p.innerRot.val p.outerRot.val) := by
+  obtain ⟨table, hchart, hvalid⟩ := h
+  simpa using exists_reduced_fit_of_valid_tables le_rfl table hchart hvalid κ p (by simpa using hfit)
+
+/-- Four valid far trees put all fits with contact within the operator norm `2 ρ / √(1 + ρ²)` of the trivial poses. -/
+theorem nearTrivial_of_farTablesValid {ρ : ℚ} (h : FarTablesValid ρ) (p : MatrixPose) (hfit : FitsWithin 0 p solid) :
+    NearTrivial (Set.range fun i : Fin 7 => toR3 (vertexQ i)) (4 * (ρ : ℝ) ^ 2 / (1 + (ρ : ℝ) ^ 2))
+      p.innerRot.val p.outerRot.val := by
+  obtain ⟨table, hchart, hvalid⟩ := h
+  refine nearTrivial_of_valid_tables le_rfl table hchart hvalid (le_of_eq ?_) p (by simpa using hfit)
+  have : (1 : ℝ) + (ρ : ℝ) ^ 2 ≠ 0 := by positivity
+  push_cast
+  field_simp
 
 /-! ### Parallel executable checker -/
 

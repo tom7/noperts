@@ -60,7 +60,7 @@ private theorem uniQ3 {α : Type*} [LinearOrder α] (f : ZMod 5 → α) (hf : Fu
 /-! ### 2. The view lemma -/
 
 /-- **`BoxL2` at the increasing view.**  With `N0` lex-negative, `N2`, `N3`, `N7`
-lex-positive, `N4`, `N5` lex-negative and `z0 < z2 < z6`, `z0 < z4 < z3`: `IsLocallyRupert`. -/
+lex-positive, `N4`, `N5` lex-negative and `z0 < z2 < z6`, `z0 < z4 < z3`: `HasInwardMotion`. -/
 theorem boxA_view (F : S0xFac 9 s0x_S24 x) (u v1 v2 : ℝ³) (hu : u ≠ 0)
     (hd : Minimality.det3 u v1 v2 ≠ 0)
     (fN0 : LexPos3 (-⟪F.N 0, u⟫) (-⟪F.N 0, v1⟫) (-⟪F.N 0, v2⟫))
@@ -71,7 +71,7 @@ theorem boxA_view (F : S0xFac 9 s0x_S24 x) (u v1 v2 : ℝ³) (hu : u ≠ 0)
     (fN3 : LexPos3 ⟪F.N 3, u⟫ ⟪F.N 3, v1⟫ ⟪F.N 3, v2⟫)
     (o02 : zl u v1 v2 (x 0) < zl u v1 v2 (x 2)) (o26 : zl u v1 v2 (x 2) < zl u v1 v2 (x 6))
     (o04 : zl u v1 v2 (x 0) < zl u v1 v2 (x 4)) (o43 : zl u v1 v2 (x 4) < zl u v1 v2 (x 3)) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   have hinj := Minimality.H24.SAT.inj_of_fac F
   set zz : Fin 7 → Lex (ℝ × Lex (ℝ × ℝ)) := fun i => zl u v1 v2 (x i) with hzz
   have hzinj : ∀ i j : Fin 7, zz i = zz j → i = j := fun i j h => hinj (zl_inj' hd h)
@@ -88,12 +88,12 @@ theorem boxA_view (F : S0xFac 9 s0x_S24 x) (u v1 v2 : ℝ³) (hu : u ≠ 0)
 
 /-- **Half A.**  On RN7 with `⟨N7,-N0⟩ > 0`, `⟨N4,W⟩ < 0`, `⟨N3,W⟩ > 0`, `z2 < z6`
 (`⟨x2-x6,W⟩ < 0`, strict), `z0 < z4 < z3` at `W = V025`: the lex view `(W, v1, v2)`,
-`v1 = (x2 - x0) + N0` (so `z0 < z2`), is locally Rupert on the rims `0-2-6-4` / `0-2-6-3-4`. -/
+`v1 = (x2 - x0) + N0` (so `z0 < z2`), has an inward motion on the rims `0-2-6-4` / `0-2-6-3-4`. -/
 private theorem rn7_closed_A (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hRN : RN7 x F) (hb7 : 0 < ⟪F.N 7, -F.N 0⟫) (h4W : ⟪F.N 4, V025v x F⟫ < 0)
     (h3W : 0 < ⟪F.N 3, V025v x F⟫)
     (hz26 : ⟪x 2 - x 6, V025v x F⟫ < 0) (hz40 : 0 < ⟪x 4 - x 0, V025v x F⟫)
-    (hz43 : ⟪x 4 - x 3, V025v x F⟫ < 0) : IsLocallyRupert (univ.image x) := by
+    (hz43 : ⟪x 4 - x 3, V025v x F⟫ < 0) : HasInwardMotion (univ.image x) := by
   have hch := chamber24_of_hole hCR
   have hO : OB1 x := hCR.1
   have B := base_of_ob1 F hO
@@ -301,7 +301,7 @@ private theorem lt0_of_zt {t : ℝ} {a c : Fin 7} (h : zt x t a < zt x t c) : �
   unfold zt at h; rw [inner_sub_left, inner_sub_left] at h; linarith
 
 /-- **Closer of the circle-236 view (strict form).**  On the `g02 = g12 = 0`, `N7 < 0` slice, the lex view
-`(w7 t, eps (x2 - x6), -(E1 + E2))` is locally Rupert on the rim `0-1-2-3-4` as soon as `t > max(o3, t8)`,
+`(w7 t, eps (x2 - x6), -(E1 + E2))` has an inward motion on the rim `0-1-2-3-4` as soon as `t > max(o3, t8)`,
 `N3 . w7 t > 0`, `z2 <= z3`, and `0` is not a peak (`z0 < z1`, or `z0 < z4`, or `z0 = z4` broken by
 `eps`). -/
 private theorem rh4_w7_close (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hC : CbarIn x)
@@ -310,7 +310,7 @@ private theorem rh4_w7_close (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hC : CbarIn 
     (hN3 : 0 < ⟪F.N 3, w7 x t⟫) (h23 : zt x t 2 ≤ zt x t 3)
     (h0 : zt x t 0 < 0 ∨ zt x t 0 < zt x t 4 ∨
       (zt x t 0 = zt x t 4 ∧ ε * ⟪x 0 - x 4, x 2 - x 6⟫ < 0)) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   obtain ⟨hz2, hz02, hz42⟩ := rh4_z_facts F hO hg02 hg12 hN7 hab ht3
   have hinj := Minimality.H24.SAT.inj_of_fac F
   have hom := hC.1
@@ -329,7 +329,7 @@ private theorem rh4_w7_close (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hC : CbarIn 
   have hN6 := w7_f6_pos F ht6
   have hN8 : ⟪F.N 8, w7 x t⟫ < 0 := by
     rw [w7_f8]; exact mul_neg_of_pos_of_neg (neg_pos.2 (F.neg 8 2 (by decide))) (by linarith)
-  refine lexAny_isLocallyRupert F hinj ⟨5, inferInstance, c01234r, {0, 2, 3, 6}, {1, 4, 5, 7, 8}, w7 x t,
+  refine lexAny_hasInwardMotion F hinj ⟨5, inferInstance, c01234r, {0, 2, 3, 6}, {1, 4, 5, 7, 8}, w7 x t,
     w7v1 x ε, -(w7v2 x), by norm_num, c01234r_inj, cyc01234r, ?_, ?_, ?_⟩
   · intro s hs
     simp only [Finset.mem_insert, Finset.mem_singleton] at hs
@@ -379,7 +379,7 @@ def RH4Good (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
     (zt x t 0 < 0 ∨ zt x t 0 < zt x t 4 ∨ (zt x t 0 = zt x t 4 ∧ ε * ⟪x 0 - x 4, x 2 - x 6⟫ < 0))
 
 private theorem rh4_closed_of_good (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hC : CbarIn x)
-    (hS : RH4Slice x F) (hG : RH4Good x F) : IsLocallyRupert (univ.image x) := by
+    (hS : RH4Slice x F) (hG : RH4Good x F) : HasInwardMotion (univ.image x) := by
   obtain ⟨hab, g02, g12, -, hN7, -⟩ := hS
   obtain ⟨t, ε, hε, h3, h8, hN3, h23, h0⟩ := hG
   exact rh4_w7_close F hO hC g02 g12 hN7 hab.le hε h3 h8 hN3 h23 h0
@@ -398,7 +398,7 @@ def RN7m13_5 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
 def B1LCorner5 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop := RN7m13_5 x F ∨ RH4Rem x F
 
 theorem b1l_closed5 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hL1b : BoxL1b x F) (hc : ¬ B1LCorner5 x F) : IsLocallyRupert (univ.image x) := by
+    (hL1b : BoxL1b x F) (hc : ¬ B1LCorner5 x F) : HasInwardMotion (univ.image x) := by
   by_contra hR
   have h4 : B1LCorner4 x F := by
     by_contra h

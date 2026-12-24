@@ -80,7 +80,7 @@ theorem tieB2_of_not_hlex
 /-! ### The J0 chords on the J0 pieces and on the walls, Rupert form
 
 * J0 pieces.  The four codim-1 `J0` pieces fail their face chord only on `LociJ0` (S3: edge 26 parallel to 0345;
-  S4J0: foot of the farther vertex on the chord; S2J0).  The far-pair chord `isLocallyRupert_of_j0Chord` (Q45J0Edge.lean)
+  S4J0: foot of the farther vertex on the chord; S2J0).  The far-pair chord `hasInwardMotion_of_j0Chord` (Q45J0Edge.lean)
   needs neither S3 nor S4J0 to fail: it closes every J0 point off the S2 locus whose far segment `[x 6, x 2]`,
   projected along `N3`, misses the chord `[x 4, x 5]` (`J0PairOff`).
 * Walls.  On the wall `a5 = 1` of `K+, s ≤ 1` (resp. `a4 = 1` of `K-, t ≤ 1`) the branch sign `⟪N5, e5⟫` vanishes,

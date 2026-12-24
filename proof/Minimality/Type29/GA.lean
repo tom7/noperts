@@ -80,24 +80,24 @@ def H29GLinLeaf (T : Facets29 x) (X Y : Fin 9) (pat : Fin 9 → Bool) : Prop :=
 def H29GenResid (T : Facets29 x) : Prop :=
   (∀ i j pat, ¬ H29GSegLeaf T i j pat) ∧ (∀ X Y pat, ¬ H29GLinLeaf T X Y pat)
 
-theorem h29g_seg_isLocallyRupert (T : Facets29 x) {i j : Fin 7} {pat : Fin 9 → Bool}
-    (h : H29GSegLeaf T i j pat) : IsLocallyRupert (univ.image x) :=
+theorem h29g_seg_hasInwardMotion (T : Facets29 x) {i j : Fin 7} {pat : Fin 9 → Bool}
+    (h : H29GSegLeaf T i j pat) : HasInwardMotion (univ.image x) :=
   s0x_seg_rupert (s0x_fac29 T) T.inj _ h.1 h.2
 
-theorem h29g_lin_isLocallyRupert (T : Facets29 x) {X Y : Fin 9} {pat : Fin 9 → Bool}
-    (h : H29GLinLeaf T X Y pat) : IsLocallyRupert (univ.image x) :=
+theorem h29g_lin_hasInwardMotion (T : Facets29 x) {X Y : Fin 9} {pat : Fin 9 → Bool}
+    (h : H29GLinLeaf T X Y pat) : HasInwardMotion (univ.image x) :=
   s0x_lin_rupert (s0x_fac29 T) T.inj _ h.1 h.2
 
-theorem h29g_rule_isLocallyRupert (T : Facets29 x) (h : ¬ H29GenResid T) : IsLocallyRupert (univ.image x) := by
+theorem h29g_rule_hasInwardMotion (T : Facets29 x) (h : ¬ H29GenResid T) : HasInwardMotion (univ.image x) := by
   unfold H29GenResid at h
   by_cases hs : ∀ i j pat, ¬ H29GSegLeaf T i j pat
   · have hl : ¬ ∀ X Y pat, ¬ H29GLinLeaf T X Y pat := fun hl => h ⟨hs, hl⟩
     push Not at hl
     obtain ⟨X, Y, pat, hl⟩ := hl
-    exact h29g_lin_isLocallyRupert T hl
+    exact h29g_lin_hasInwardMotion T hl
   · push Not at hs
     obtain ⟨i, j, pat, hs⟩ := hs
-    exact h29g_seg_isLocallyRupert T hs
+    exact h29g_seg_hasInwardMotion T hs
 
 /-- Transport of `RobUni` from an explicit cycle to the computed one. -/
 theorem h29g_robUni_tr (pat : Fin 9 → Bool) {k : ℕ} (hk : h29g_k pat = k) (c : ZMod k → Fin 7)

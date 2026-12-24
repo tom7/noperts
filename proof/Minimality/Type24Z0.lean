@@ -11,14 +11,14 @@ public import Minimality.Type24SAT.K24.Par2546
 If some facet `t` of the nine facets of type 24 has a view `u` with `t` facing the viewer and every facet across
 an edge of `t` facing away, then the silhouette of the solid in direction `u` is the boundary of the facet `t`
 (a planar convex polygon: a triangle, or the quadrilateral `G`), its depths are robustly unimodal, and the
-solid is locally Rupert (`isLocallyRupert_of_closedCell`).  Lemma Z0 (cells `{Q}`, `{P}`, `{R}` of the base over a tent apex)
+solid has an inward motion (`hasInwardMotion_of_closedCell`).  Lemma Z0 (cells `{Q}`, `{P}`, `{R}` of the base over a tent apex)
 is the case of the facets `G`, `H`, `I` at a view in the cone of the apex; it needs no `x*`, no frame and no
 `caseC`.
 
 * `FacetCell24 fs`: the explicit Prop on the nine facet functionals (`fs = ![fA, fB, fF, fG, fE, fC, fH, fD, fI]`,
   the order of `s0x_S24`).
-* `isLocallyRupert_of_facetCell24`: `FacetCell24` gives `IsLocallyRupert`.
-* `rupert_or_resid24_noFacetCell`: locally Rupert, or `Resid24 x` and not `FacetCell24`.
+* `hasInwardMotion_of_facetCell24`: `FacetCell24` gives `HasInwardMotion`.
+* `rupert_or_resid24_noFacetCell`: an inward motion, or `Resid24 x` and not `FacetCell24`.
 -/
 
 set_option autoImplicit false
@@ -47,15 +47,15 @@ private theorem rim3_cyc : ∀ t : Fin 9, t ≠ 3 → S0xCycUD s0x_S24 (rim3 t) 
 
 private theorem rimG_cyc : S0xCycUD s0x_S24 rimG {3} (nb 3) := by decide
 
-/-- A triangular facet cell: locally Rupert. -/
+/-- A triangular facet cell: an inward motion. -/
 private theorem rupert_of_tri (F : S0xFac 9 s0x_S24 x) {t : Fin 9} (ht : t ≠ 3) {a : ℝ³}
-    (ha : CellAt F {t} (nb t) a) : IsLocallyRupert (univ.image x) := by
+    (ha : CellAt F {t} (nb t) a) : HasInwardMotion (univ.image x) := by
   obtain ⟨D⟩ := silL_of_cell F (rim3_cyc t ht) ha.cellLe ha
   have hu0 : a ≠ 0 := by
     rintro rfl
     have := ha.1 t (by simp)
     simp at this
-  exact s0x_sil_isLocallyRupert_lex (by norm_num) (Minimality.H24.SAT.inj_of_fac F) (rim3_inj t ht) hu0 D
+  exact s0x_sil_hasInwardMotion_lex (by norm_num) (Minimality.H24.SAT.inj_of_fac F) (rim3_inj t ht) hu0 D
     (Minimality.H24K.SAT.robUni_three _)
 
 /-- Planar quadrilateral, case 1: `z1, z3 <= z0, z2`. -/
@@ -124,9 +124,9 @@ private theorem exists_cell_nonconst (F : S0xFac 9 s0x_S24 x) {a : ℝ³} (ha : 
     positivity
   · exact ⟨a, ha, h0⟩
 
-/-- The quadrilateral facet cell: locally Rupert. -/
+/-- The quadrilateral facet cell: an inward motion. -/
 private theorem rupert_of_quadG (F : S0xFac 9 s0x_S24 x) {a : ℝ³} (ha : CellAt F {3} (nb 3) a) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   have hx := Minimality.H24.SAT.inj_of_fac F
   obtain ⟨a', ha', hne⟩ := exists_cell_nonconst F ha
   obtain ⟨al, be, hal, hbe, hab, hq⟩ := Minimality.T24.Par.par2546_quad F
@@ -137,7 +137,7 @@ private theorem rupert_of_quadG (F : S0xFac 9 s0x_S24 x) {a : ℝ³} (ha : CellA
   have hR : RobUni (fun i => ⟪x (rimG i), a'⟫) :=
     robUni_quad (z := fun i => ⟪x (rimG i), a'⟫) hal hbe hab (by simpa [rimG] using hr)
       (by simpa [rimG] using hne')
-  exact isLocallyRupert_of_closedCell (by norm_num) F hx (by decide) rimG_cyc ha' ha'.cellLe hR
+  exact hasInwardMotion_of_closedCell (by norm_num) F hx (by decide) rimG_cyc ha' ha'.cellLe hR
 
 /-- **The facet cell condition** on the nine facet functionals `fs` (in the order of `s0x_S24`, that is
 `![fA, fB, fF, fG, fE, fC, fH, fD, fI]`): some facet `t` faces a view `u` while every facet across an edge of `t`
@@ -151,9 +151,9 @@ def FacetCellF (F : S0xFac 9 s0x_S24 x) : Prop :=
   ∃ t : Fin 9, ∃ u : ℝ³, 0 < ⟪F.N t, u⟫ ∧ ∀ s ∈ nb t, ⟪F.N s, u⟫ < 0
 
 /-- **A facet cell closes the case** (Lemma Z0 at the solid's own apex). -/
-private theorem isLocallyRupert_of_facetCell24 (fs : Fin 9 → ℝ³ →ᵃ[ℝ] ℝ)
+private theorem hasInwardMotion_of_facetCell24 (fs : Fin 9 → ℝ³ →ᵃ[ℝ] ℝ)
     (h : ∀ t i, (i ∈ s0x_S24 t → fs t (x i) = 0) ∧ (i ∉ s0x_S24 t → fs t (x i) < 0))
-    (hz : FacetCell24 fs) : IsLocallyRupert (univ.image x) := by
+    (hz : FacetCell24 fs) : HasInwardMotion (univ.image x) := by
   obtain ⟨t, u, hu, hn⟩ := hz
   let F := Minimality.T24.mkFac24 fs h
   have hN : ∀ s, ⟪F.N s, u⟫ = (fs s).linear u := by
@@ -168,7 +168,7 @@ private theorem isLocallyRupert_of_facetCell24 (fs : Fin 9 → ℝ³ →ᵃ[ℝ]
   · subst ht; exact rupert_of_quadG F ha
   · exact rupert_of_tri F ht ha
 
-/-- **The type 24 branch, closed off the residual and the facet cells**: locally Rupert, or `Resid24 x` holds and no facet
+/-- **The type 24 branch, closed off the residual and the facet cells**: an inward motion, or `Resid24 x` holds and no facet
 has a cell (`FacetCell24`, which contains Lemma Z0's cells `{Q}`, `{P}`, `{R}` = the facets `G`, `H`, `I`). -/
 theorem rupert_or_resid24_noFacetCell {x : Fin 7 → ℝ³} (fA fB fC fD fE fF fG fH fI : ℝ³ →ᵃ[ℝ] ℝ)
     (hA : ∀ i, (i ∈ ({0, 1, 2} : Finset (Fin 7)) → fA (x i) = 0) ∧
@@ -189,7 +189,7 @@ theorem rupert_or_resid24_noFacetCell {x : Fin 7 → ℝ³} (fA fB fC fD fE fF f
       (i ∉ ({2, 3, 5} : Finset (Fin 7)) → fH (x i) < 0))
     (hI : ∀ i, (i ∈ ({3, 4, 6} : Finset (Fin 7)) → fI (x i) = 0) ∧
       (i ∉ ({3, 4, 6} : Finset (Fin 7)) → fI (x i) < 0)) :
-    IsLocallyRupert (univ.image x) ∨
+    HasInwardMotion (univ.image x) ∨
       (Resid24 x ∧ ¬ FacetCell24 ![fA, fB, fF, fG, fE, fC, fH, fD, fI]) := by
   have hh : ∀ t i, (i ∈ s0x_S24 t → ![fA, fB, fF, fG, fE, fC, fH, fD, fI] t (x i) = 0) ∧
       (i ∉ s0x_S24 t → ![fA, fB, fF, fG, fE, fC, fH, fD, fI] t (x i) < 0) := by
@@ -197,7 +197,7 @@ theorem rupert_or_resid24_noFacetCell {x : Fin 7 → ℝ³} (fA fB fC fD fE fF f
     fin_cases t
     exacts [hA i, hB i, hF i, hG i, hE i, hC i, hH i, hD i, hI i]
   by_cases hz : FacetCell24 ![fA, fB, fF, fG, fE, fC, fH, fD, fI]
-  · exact Or.inl (isLocallyRupert_of_facetCell24 _ hh hz)
+  · exact Or.inl (hasInwardMotion_of_facetCell24 _ hh hz)
   · rcases rupert_or_resid24 fA fB fC fD fE fF fG fH fI hA hB hC hD hE hF hG hH hI with h | h
     · exact Or.inl h
     · exact Or.inr ⟨h, hz⟩

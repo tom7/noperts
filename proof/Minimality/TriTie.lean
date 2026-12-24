@@ -17,7 +17,7 @@ highest. Every case comes down to one sequence fact
 (`localMax_unique_of_run`, in `TriShadow2Chord.lean`): if every position of a cyclic sequence outside a
 run has a strictly larger neighbour, and the run has no interior local
 minimum, the local maximum is unique. These conditions are strict at the
-untilted view, so `isLocallyRupert_of_tilted_localMax` applies without breaking the
+untilted view, so `hasInwardMotion_of_tilted_localMax` applies without breaking the
 tie by hand.
 -/
 
@@ -27,7 +27,7 @@ open Finset Filter Topology
 open scoped RealInnerProductSpace
 
 set_option maxHeartbeats 4000000 in
-/-- Shared prefix of `isLocallyRupert_triShadow_gen` and `isLocallyRupert_triShadow_lex`: all the
+/-- Shared prefix of `hasInwardMotion_triShadow_gen` and `hasInwardMotion_triShadow_lex`: all the
 structure of the triangle shadow, up to the depth sequence `Z` and its concavity facts; the
 run condition is supplied by the continuation `hfin`. -/
 theorem triShadow_core (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n : ℕ}
@@ -63,8 +63,8 @@ theorem triShadow_core (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n : ℕ}
       (∀ l : ℕ, m + 2 ≤ l → l ≤ m + (n) → t * Z (l : ZMod (m + n + 1)) <
         max (t * Z ((l - 1 : ℕ) : ZMod (m + n + 1))) (t * Z ((l + 1 : ℕ) : ZMod (m + n + 1)))) →
       (∀ v : ℕ, ((m + n + 1 + v : ℕ) : ZMod (m + n + 1)) = (v : ZMod (m + n + 1))) →
-      (ez : ℝ³) ≠ 0 → IsLocallyRupert V) :
-    IsLocallyRupert V := by
+      (ez : ℝ³) ≠ 0 → HasInwardMotion V) :
+    HasInwardMotion V := by
   have hNZ : NeZero (m + n + 1) := ⟨by omega⟩
   have hval : ∀ v : ℕ, v < m + n + 1 → ((v : ZMod (m + n + 1))).val = v := fun v hv => by
     rw [ZMod.val_natCast, Nat.mod_eq_of_lt hv]
@@ -297,7 +297,7 @@ theorem triShadow_core (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n : ℕ}
   exact hfin v hv x Z hx hZ hval hxV hcyc hrest (fun i => by rw [hdepth i, hZ]) hZ1 hZ2 hZk hconcZ hconvZ hw hez
 
 set_option maxHeartbeats 4000000 in
-/-- **Lemma T, general sectors and the tie.** As `isLocallyRupert_triShadow_tilt`, with
+/-- **Lemma T, general sectors and the tie.** As `hasInwardMotion_triShadow_tilt`, with
 the tilt `(-t α, s β)`: `t = s` is a mixed sector (as there), `t = -s` a
 same-sign sector (`C2` then lies on the other side of its ray). Instead of
 `s z_B < s z_A` it takes one of four modes, each with a run for
@@ -305,7 +305,7 @@ same-sign sector (`C2` then lies on the other side of its ray). Instead of
 strictly in `s z` to `A` (`t = s`); `C2` reversed rises strictly from `B`
 to the apex (any `t`); `C1` falls strictly from the apex (`t = -s`). The last
 three allow `z_A = z_B` ("Lemma T at the tie", cases (b) and (c)). -/
-theorem isLocallyRupert_triShadow_gen (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n : ℕ}
+theorem hasInwardMotion_triShadow_gen (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n : ℕ}
     (hm : 1 ≤ m) (hn : 1 ≤ n) (s : ℝ) (hs : s = 1 ∨ s = -1) (t : ℝ) (ht : t = 1 ∨ t = -1) {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (ca cz cb dz : ℕ → ℝ)
     (hca0 : ca 0 = 0) (hcb0 : cb 0 = 0) (hdz0 : dz 0 = cz 0)
     (hca : ∀ l, l < m → ca l < ca (l + 1)) (hcb : ∀ l, l < n → cb l < cb (l + 1))
@@ -323,7 +323,7 @@ theorem isLocallyRupert_triShadow_gen (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
         t * ((cb l - cb (l + 1)) * (z - dz (l + 1)) - (dz l - dz (l + 1)) * (b - cb (l + 1))) < 0))
     (hmode : (t = s ∧ s * dz n < s * cz m) ∨ (t = s ∧ ∀ l, l < m → s * cz l < s * cz (l + 1)) ∨
       (∀ j, j < n → s * dz (j + 1) < s * dz j) ∨ (t = -s ∧ ∀ l, l < m → s * cz (l + 1) < s * cz l)) :
-    IsLocallyRupert V := by
+    HasInwardMotion V := by
   refine triShadow_core O r1 r2 hρ hm hn s hs t ht hα hβ ca cz cb dz hca0 hcb0 hdz0 hca hcb V hC1V hC2V hVc ?_
   intro v hv x Z hx hZ hval hxV hcyc hrest hdepth hZ1 hZ2 hZk hconcZ hconvZ hw hez
   -- the run of the sequence lemma, by the mode
@@ -385,7 +385,7 @@ theorem isLocallyRupert_triShadow_gen (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
         · left; linarith
         · right; linarith
   obtain ⟨L, c, -, hR⟩ := hrun
-  exact isLocallyRupert_of_tilted_localMax V ez v hez (k := m + n + 1) (by omega) x hxV hcyc hrest s hs
+  exact hasInwardMotion_of_tilted_localMax V ez v hez (k := m + n + 1) (by omega) x hxV hcyc hrest s hs
     (RunSeq (m + n + 1) L c s) (isOpen_runSeq _ _ _ s) (fun z k hk hz => runSeq_smul hk hz)
     (by rw [show (fun i => ⟪x i, ez⟫) = Z from funext hdepth]; exact hR)
     (fun z hz => runSeq_localMax hz)
@@ -475,7 +475,7 @@ set_option maxHeartbeats 4000000 in
 /-- **Lemma T over a vertex, from chains, at the tie.** As
 `isRupert_vertex_frame`, but the far depths may tie when one of the cases of
 `VTie` holds (Lemma T at the tie, (b) and (c)). -/
-theorem isLocallyRupert_vertex_frame_tie (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
+theorem hasInwardMotion_vertex_frame_tie (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
     {z0 : ℝ}
     (hU1 : ∃ m ca cz, ChainOK Q1 z0 1 m ca cz) (hL1 : ∃ m ca cz, ChainOK Q1 z0 (-1) m ca cz)
     (hU2 : ∃ m ca cz, ChainOK Q2 z0 1 m ca cz) (hL2 : ∃ m ca cz, ChainOK Q2 z0 (-1) m ca cz)
@@ -489,7 +489,7 @@ theorem isLocallyRupert_vertex_frame_tie (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 
           a * cb n + b * ca m < ca m * cb n)))
     (hfarT : ∀ m ca cz n cb dz, ChainOK Q1 z0 1 m ca cz → ChainOK Q2 z0 1 n cb dz →
       cz m ≠ dz n ∨ VTie Q1 Q2 z0 (ca m) (cz m) (cb n) (dz n)) :
-    IsLocallyRupert V := by
+    HasInwardMotion V := by
   obtain ⟨m0, ca0, cz0, U1⟩ := hU1
   obtain ⟨n0, cb0, dz0, U2⟩ := hU2
   obtain ⟨m1, ca1, cz1, L1⟩ := hL1
@@ -501,7 +501,7 @@ theorem isLocallyRupert_vertex_frame_tie (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 
       ChainOK Q1 z0 s m ca cz → ChainOK Q2 z0 (-t) n cb dz →
       ((t = s ∧ s * dz n < s * cz m) ∨ (t = s ∧ ∀ l, l < m → s * cz l < s * cz (l + 1)) ∨
         (∀ j, j < n → s * dz (j + 1) < s * dz j) ∨ (t = -s ∧ ∀ l, l < m → s * cz (l + 1) < s * cz l)) →
-      ca m = ca0 m0 → cb n = cb0 n0 → IsLocallyRupert V := by
+      ca m = ca0 m0 → cb n = cb0 n0 → HasInwardMotion V := by
     intro s hs t ht m n ca cz cb dz C1 C2 hmode ea eb
     have hA0 := C1.far_pos
     have hB0 := C2.far_pos
@@ -534,7 +534,7 @@ theorem isLocallyRupert_vertex_frame_tie (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 
       rw [e]; exact this
     have q20 : Q2 0 z0 := by rw [← c20.2, ← c20.1]; exact C2.mem 0 (Nat.zero_le _)
     have q10 : Q1 0 z0 := by rw [← c10.2, ← c10.1]; exact C1.mem 0 (Nat.zero_le _)
-    refine isLocallyRupert_triShadow_gen O r1 r2 hρ C1.one_le C2.one_le s hs t ht one_pos one_pos ca cz cb dz
+    refine hasInwardMotion_triShadow_gen O r1 r2 hρ C1.one_le C2.one_le s hs t ht one_pos one_pos ca cz cb dz
       c10.1 c20.1 (by rw [c10.2, c20.2]) C1.inc C2.inc V (fun l hl => hV1 _ _ (C1.mem l hl))
       (fun l hl => hV2 _ _ (C2.mem l hl)) ?_ hmode
     intro y hy
@@ -766,7 +766,7 @@ theorem exists_strict_top_of_tri {Q1 Q2 : Finset ℝ³} {v p q e : ℝ³}
       · exact hst.2
 
 set_option maxHeartbeats 4000000 in
-/-- The core of `isLocallyRupert_edge_frame_tie` in the mixed sectors, for given chains and a
+/-- The core of `hasInwardMotion_edge_frame_tie` in the mixed sectors, for given chains and a
 mode of `isRupert_triShadow2_gen`. -/
 private theorem edge_core_gen (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
     (s : ℝ) (hs : s = 1 ∨ s = -1) {z1s z2s : ℝ} (hap : s * z2s < s * z1s)
@@ -780,17 +780,17 @@ private theorem edge_core_gen (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 
     (V : Finset ℝ³)
     (hV1 : ∀ a z, Q1 a z → oblPt O r1 r2 a 0 z ∈ V) (hV2 : ∀ b z, Q2 b z → oblPt O r1 r2 0 b z ∈ V)
     (hVc : ∀ y ∈ V, ∃ a b z, y = oblPt O r1 r2 a b z ∧
-      ((b = 0 ∧ Q1 a z) ∨ (a = 0 ∧ Q2 b z) ∨ (0 < a ∧ 0 < b ∧ a * cb n + b * ca m < ca m * cb n))) : IsLocallyRupert V := by
+      ((b = 0 ∧ Q1 a z) ∨ (a = 0 ∧ Q2 b z) ∨ (0 < a ∧ 0 < b ∧ a * cb n + b * ca m < ca m * cb n))) : HasInwardMotion V := by
   exact edge_core_gen_chord O r1 r2 hρ Q1 Q2 s hs hap C1 C2 hmode hap1 hap2 hQ1z2 hQ2z1 hpos1 hpos2
     1 (Or.inl rfl) V hV1 hV2 fun y hy => by
       obtain ⟨a, b, z, e, hc⟩ := hVc y hy
       exact ⟨a, b, z, e, hc.imp id (Or.imp id Or.inl)⟩
 
 set_option maxHeartbeats 4000000 in
-/-- The core of `isLocallyRupert_edge_frame_tie` in the same-sign sectors: both chains
+/-- The core of `hasInwardMotion_edge_frame_tie` in the same-sign sectors: both chains
 start at the apex vertex `z1s` that is higher in `s z`, and the other apex vertex
 `z2s` is an ordinary point of both faces (hidden inside the cycle). Modes: `C1`
-falls strictly from the apex, or `C2` does (`isLocallyRupert_triShadow_gen`, `t = -s`). -/
+falls strictly from the apex, or `C2` does (`hasInwardMotion_triShadow_gen`, `t = -s`). -/
 private theorem edge_same_core (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
     (s : ℝ) (hs : s = 1 ∨ s = -1) {z1s z2s : ℝ} (hap : s * z2s < s * z1s)
     {m n : ℕ} {ca cz cb dz : ℕ → ℝ}
@@ -803,7 +803,7 @@ private theorem edge_same_core (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2
     (hV1 : ∀ a z, Q1 a z → oblPt O r1 r2 a 0 z ∈ V) (hV2 : ∀ b z, Q2 b z → oblPt O r1 r2 0 b z ∈ V)
     (hVc : ∀ y ∈ V, ∃ a b z, y = oblPt O r1 r2 a b z ∧
       ((b = 0 ∧ Q1 a z) ∨ (a = 0 ∧ Q2 b z) ∨ (0 < a ∧ 0 < b ∧ a * cb n + b * ca m < ca m * cb n))) :
-    IsLocallyRupert V := by
+    HasInwardMotion V := by
   have hA0 := C1.far_pos
   have hB0 := C2.far_pos
   have c10 := C1.start; have c20 := C2.start
@@ -844,7 +844,7 @@ private theorem edge_same_core (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2
     intro z h; rcases hap2 z h with rfl | rfl
     · exact q10
     · exact hQ1z2
-  refine isLocallyRupert_triShadow_gen O r1 r2 hρ C1.one_le C2.one_le s hs (-s) hns one_pos one_pos ca cz
+  refine hasInwardMotion_triShadow_gen O r1 r2 hρ C1.one_le C2.one_le s hs (-s) hns one_pos one_pos ca cz
     cb dz c10.1 c20.1 (by rw [c10.2, c20.2]) C1.inc C2.inc V (fun l hl => hV1 _ _ (C1.mem l hl))
     (fun l hl => hV2 _ _ (C2.mem l hl)) ?_ ?_
   · intro y hy
@@ -878,7 +878,7 @@ def ETie (Q1 Q2 : ℝ → ℝ → Prop) (zx zx' A zA B zB : ℝ) : Prop :=
 set_option maxHeartbeats 8000000 in
 /-- **Lemma T over an edge, from chains, at the tie.** As `isRupert_edge_frame`,
 with "far depths distinct" weakened to "far depths distinct or `ETie`". -/
-theorem isLocallyRupert_edge_frame_tie (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
+theorem hasInwardMotion_edge_frame_tie (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
     {zx zx' : ℝ} (hxx : zx < zx')
     (hU1 : ∃ m ca cz, ChainOK Q1 zx' 1 m ca cz) (hL1 : ∃ m ca cz, ChainOK Q1 zx (-1) m ca cz)
     (hU2 : ∃ m ca cz, ChainOK Q2 zx' 1 m ca cz) (hL2 : ∃ m ca cz, ChainOK Q2 zx (-1) m ca cz)
@@ -893,7 +893,7 @@ theorem isLocallyRupert_edge_frame_tie (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2
           a * cb n + b * ca m < ca m * cb n)))
     (hfarT : ∀ m ca cz n cb dz, ChainOK Q1 zx' 1 m ca cz → ChainOK Q2 zx' 1 n cb dz →
       cz m ≠ dz n ∨ ETie Q1 Q2 zx zx' (ca m) (cz m) (cb n) (dz n)) :
-    IsLocallyRupert V := by
+    HasInwardMotion V := by
   obtain ⟨m0, ca0, cz0, U1⟩ := hU1
   obtain ⟨n0, cb0, dz0, U2⟩ := hU2
   obtain ⟨m1, ca1, cz1, L1⟩ := hL1
@@ -916,22 +916,22 @@ theorem isLocallyRupert_edge_frame_tie (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2
   have eL2 := U2.far_eq L2
   -- the two mixed cores (`s = 1`: `U1`, `L2`; `s = -1`: `L1`, `U2`) and the same-sign ones
   have mix1 : (1 * dz1 n1 < 1 * cz0 m0 ∨ (∀ l, l < m0 → 1 * cz0 l < 1 * cz0 (l + 1)) ∨
-      (∀ j, j < n1 → 1 * dz1 (j + 1) < 1 * dz1 j)) → IsLocallyRupert V := fun hmode =>
+      (∀ j, j < n1 → 1 * dz1 (j + 1) < 1 * dz1 j)) → HasInwardMotion V := fun hmode =>
     edge_core_gen O r1 r2 hρ Q1 Q2 1 (Or.inl rfl) (z1s := zx') (z2s := zx) (by linarith)
       U1 (by simpa using L2) hmode (fun z h => (hap1 z h).symm) (fun z h => (hap2 z h).symm)
       hQ1x hQ2x' hpos1 hpos2 V hV1 hV2 (conv eU1'.1 eU2.1)
   have mixm : (-1 * dz0 n0 < -1 * cz1 m1 ∨ (∀ l, l < m1 → -1 * cz1 l < -1 * cz1 (l + 1)) ∨
-      (∀ j, j < n0 → -1 * dz0 (j + 1) < -1 * dz0 j)) → IsLocallyRupert V := fun hmode =>
+      (∀ j, j < n0 → -1 * dz0 (j + 1) < -1 * dz0 j)) → HasInwardMotion V := fun hmode =>
     edge_core_gen O r1 r2 hρ Q1 Q2 (-1) (Or.inr rfl) (z1s := zx) (z2s := zx') (by linarith)
       L1 (by simpa using U2) hmode hap1 (fun z h => hap2 z h) hQ1x' hQ2x hpos1 hpos2 V hV1 hV2
       (conv eU1.1 eU2'.1)
   have same1 : ((∀ l, l < m0 → 1 * cz0 (l + 1) < 1 * cz0 l) ∨
-      (∀ j, j < n0 → 1 * dz0 (j + 1) < 1 * dz0 j)) → IsLocallyRupert V := fun hmode =>
+      (∀ j, j < n0 → 1 * dz0 (j + 1) < 1 * dz0 j)) → HasInwardMotion V := fun hmode =>
     edge_same_core O r1 r2 hρ Q1 Q2 1 (Or.inl rfl) (z1s := zx') (z2s := zx) (by linarith)
       U1 U2 hmode (fun z h => (hap1 z h).symm) (fun z h => (hap2 z h).symm) hQ1x hQ2x
       hpos1 hpos2 V hV1 hV2 (conv eU1'.1 eU2'.1)
   have samem : ((∀ l, l < m1 → -1 * cz1 (l + 1) < -1 * cz1 l) ∨
-      (∀ j, j < n1 → -1 * dz1 (j + 1) < -1 * dz1 j)) → IsLocallyRupert V := fun hmode =>
+      (∀ j, j < n1 → -1 * dz1 (j + 1) < -1 * dz1 j)) → HasInwardMotion V := fun hmode =>
     edge_same_core O r1 r2 hρ Q1 Q2 (-1) (Or.inr rfl) (z1s := zx) (z2s := zx') (by linarith)
       L1 L2 hmode hap1 hap2 hQ1x' hQ2x' hpos1 hpos2 V hV1 hV2 (conv eU1.1 eU2.1)
   -- the apex vertex that is a strict top in `s z` is the upper one for `s = 1`

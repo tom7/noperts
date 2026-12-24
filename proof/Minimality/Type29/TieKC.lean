@@ -444,10 +444,10 @@ variable {x : Fin 7 → ℝ³}
 /-- **Wall KC**: for `s < 1` the edge `x1 x5` is not parallel to the facet 234. -/
 def WallKCN (N : NF29 x) : Prop := N.s < 1 → N.a2 + N.h2 < 1
 
-theorem wallKC_of (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1) (hA : ChamberHA.WallHAN N) : WallKCN N := by
+theorem wallKC_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1) (hA : ChamberHA.WallHAN N) : WallKCN N := by
   intro hs
   refine lt_of_le_of_ne (Minimality.SlabAH.a2_add_h2_le_one N hN hD ht) fun hk => ?_
-  have hn : ¬ LexAny29 (s0x_fac29 N.facets) := fun h => hN.2 (Minimality.Gen.lexAny_isLocallyRupert _ N.inj h)
+  have hn : ¬ LexAny29 (s0x_fac29 N.facets) := fun h => hN.2 (Minimality.Gen.lexAny_hasInwardMotion _ N.inj h)
   have h1 := Minimality.SlabH0.h0_le_one N hN hD
   have hc := neg_pos.2 hD.ha2
   have hhk : N.h0 < N.h2 := by linarith

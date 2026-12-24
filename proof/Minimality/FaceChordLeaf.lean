@@ -18,13 +18,13 @@ are chord middles `m = A + s (B - A) + δ u` (`0 < s < 1`, `δ ≠ 0`).  If the 
 strictly convex at `u` with every other point strictly inside, the rim depths are distinct and
 strictly unimodal (or have a depth-separated pair, `UniOrSep`), and the rim vertex `w` farthest from
 the facet plane is unique with its foot (along `n`) off the chord `[A, B]` (Lemma H), then the hull
-is locally Rupert (`ONCIRC24.md`, `T2SC24.md` Lemma AS).
+has an inward motion (`ONCIRC24.md`, `T2SC24.md` Lemma AS).
 
-Route: the slide `isLocallyRupert_of_slideP` along the facet circle, `u + τ (B - A)` (`τ → 0⁺`): every test
+Route: the slide `hasInwardMotion_of_slideP` along the facet circle, `u + τ (B - A)` (`τ → 0⁺`): every test
 is strict at `u`, the middles stay over `A B` (`s - δ τ`), and the only persistent horizontal double
 normal would be along `n`, which `noPersistHDN_of_far_offChord` (Lemma H) excludes.
 
-* `isLocallyRupert_faceChord`: the core, for any `V`, any rim length `k ≥ 3`, any supporting plane
+* `hasInwardMotion_faceChord`: the core, for any `V`, any rim length `k ≥ 3`, any supporting plane
   `⟪n, ·⟫ ≤ κ` (generalizes `Minimality.T24.Quad05.isRupert_quadChord`).
 * `isRupert_faceChord_cyc`: the same with a cyclically unimodal rim.
 * `isRupert_faceChord_tri`: the leaf on a triangle facet `P Q R` of any `S0xFac` solid, view
@@ -82,8 +82,8 @@ the rim `c` is strictly convex with orientation `ρ` (`hcyc`), every point of `V
 rim is strictly inside (`hin`), each `m ∈ M` is a chord middle over `A B` (`hM`), the rim depths are
 distinct (`hinj`) and strictly unimodal or have a depth-separated pair (`hz`), the rim vertex `c w`
 uniquely minimizes `⟪n, ·⟫` on the rim (`hfar`), and its foot along `n` is off the chord `[A, B]`
-(`hoff`, Lemma H).  Then `V` is locally Rupert. -/
-theorem isLocallyRupert_faceChord {V M : Finset ℝ³} {k : ℕ} [NeZero k] (hk : 3 ≤ k) (c : ZMod k → ℝ³)
+(`hoff`, Lemma H).  Then `V` has an inward motion. -/
+theorem hasInwardMotion_faceChord {V M : Finset ℝ³} {k : ℕ} [NeZero k] (hk : 3 ≤ k) (c : ZMod k → ℝ³)
     (hcV : ∀ i, c i ∈ V) {n : ℝ³} {κ : ℝ} (hle : ∀ z ∈ V, ⟪n, z⟫ ≤ κ) {a : ZMod k}
     (hA : ⟪n, c a⟫ = κ) (hB : ⟪n, c (a + 1)⟫ = κ) {u : ℝ³} (hnu : ⟪n, u⟫ = 0) {ρ : ℝ}
     (hρ : ρ ≠ 0)
@@ -95,7 +95,7 @@ theorem isLocallyRupert_faceChord {V M : Finset ℝ³} {k : ℕ} [NeZero k] (hk 
     (hfar : ∀ m, m ≠ w → ⟪n, c w⟫ < ⟪n, c m⟫)
     (hoff : ⟪n, cross (c (a + 1) - c a) (c w - c a)⟫ ≠ 0 ∨
       ⟪c w - c a, c (a + 1) - c a⟫ < 0 ∨ ⟪c w - c (a + 1), c a - c (a + 1)⟫ < 0) :
-    IsLocallyRupert V := by
+    HasInwardMotion V := by
   classical
   have hk2 : 2 ≤ k := by omega
   set e : ℝ³ := c (a + 1) - c a with he
@@ -178,7 +178,7 @@ theorem isLocallyRupert_faceChord {V M : Finset ℝ³} {k : ℕ} [NeZero k] (hk 
   have hbad : NoPersistHDN c u e :=
     noPersistHDN_of_far_offChord (V := V) hk2 c hcinj hcV hle hA hB ⟨a, rfl⟩ htop ⟨w, rfl⟩
       (fun m hm => hfar m fun h => hm (by rw [h])) hnu hne hcross hoff
-  exact isLocallyRupert_of_slideP V M u e hu0 c hcV hcM hk ρ hρ
+  exact hasInwardMotion_of_slideP V M u e hu0 c hcV hcM hk ρ hρ
     (fun i j h1 h2 => Or.inl (hcyc i j h1 h2)) (fun y hy hyM hyc i => Or.inl (hin y hy hyM hyc i))
     hM' hinj hz hbad
 

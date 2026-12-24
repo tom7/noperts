@@ -8,7 +8,7 @@ public import Minimality.Type08S.C2K20A
 /-!
 # K20 / B: the generalized Theorem 8.1 (`k20_truncPrism_gen`)
 
-Copy of `isLocallyRupert_rightPrism_gen` (`Minimality/RightPrism.lean`) with: per-vertex top heights `hz j > 0`; the tilt
+Copy of `hasInwardMotion_rightPrism_gen` (`Minimality/RightPrism.lean`) with: per-vertex top heights `hz j > 0`; the tilt
 direction `v` given (generic for `p`); extra points certified only for the motion used (`hex`: for every spin `ψ` and
 centre `M`, eventually in `λ`, for every `κ`, eventually in `ε`).
 -/
@@ -35,7 +35,7 @@ theorem k20_truncPrism_gen {k : ℕ} [NeZero k] (p : ZMod k → ℝ²) (hp : IsC
     (v : ℝ²) (hv1 : ∀ i, cross2 (p (i + 1) - p i) v ≠ 0) (hv2 : ∀ i j, i ≠ j → ⟪v, p i - p j⟫ ≠ 0)
     (hex : ∀ (ψ : ℝ) (M : ℝ²), ∀ᶠ lam in atTop, ∀ κ : ℝ, ∀ᶠ ε in 𝓝[>] (0 : ℝ), ∀ y ∈ V,
       (∀ j, y ≠ liftPt (p j) 0) → (∀ j, y ≠ liftPt (p j) (hz j)) →
-      TiltCert V (ez + ε • liftPt v 0) (k20ω κ ψ v) (k20τ ψ lam M v) y) : IsLocallyRupert V := by
+      TiltCert V (ez + ε • liftPt v 0) (k20ω κ ψ v) (k20τ ψ lam M v) y) : HasInwardMotion V := by
   classical
   have hk := hp.1
   have hsm : ∀ j, cross2 (p j - p (j - 1)) v ≠ 0 := fun j => by
@@ -198,7 +198,7 @@ theorem k20_truncPrism_gen {k : ℕ} [NeZero k] (p : ZMod k → ℝ²) (hp : IsC
       · nlinarith only [hzj, h1]
       · nlinarith only [hzj, h2]
   obtain ⟨ε, hε, hεy⟩ := ((eventually_all.2 key).and (hexl κ)).exists
-  refine isLocallyRupert_of_tiltCert _ (ez + ε • liftPt v 0) ?_ ω τ fun x hx => ?_
+  refine hasInwardMotion_of_tiltCert _ (ez + ε • liftPt v 0) ?_ ω τ fun x hx => ?_
   · intro h0
     have := congrArg (· 2) h0
     simp [ez, liftPt] at this

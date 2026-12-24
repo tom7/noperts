@@ -547,7 +547,7 @@ theorem pcapGen_not_rupert {V : Array (KCap.KVec K)} {fr : Frame K} {pr : Params
       rw [abs_div, abs_neg, abs_mul, abs_of_pos hf.px, abs_of_pos (mul_pos hf.p2 hx0), div_le_iff₀ (mul_pos hf.p2 hx0)]
       linarith)
     (rb _ _ hf.q1 hf.f1 hr1) (rb _ _ hf.q2 hf.f2 hr2) rbz
-  refine hG p (xx / nx) ?_ ?_
+  refine (hG p (xx / nx) ?_ ?_).1
   · conv_lhs => rw [dec p.view]
     funext i
     simp only [uR, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]

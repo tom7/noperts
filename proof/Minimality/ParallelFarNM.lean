@@ -9,7 +9,7 @@ public import Minimality.TriShadowNM
 # The non-mixed tilt arcs from chains (both faces with a vertical far edge)
 
 The arcs `(−, +, −)` and `(+, −, +)`.  The frame theorem
-`isLocallyRupert_triShadow_nm` for chains `ChainOKc` of both faces with the same sign `s`, the far
+`hasInwardMotion_triShadow_nm` for chains `ChainOKc` of both faces with the same sign `s`, the far
 vertical of each face carrying exactly two points, the apex strictly above one of its two chain
 neighbours (`s z_apex > s z_{C1 1}` or `> s z_{C2 1}`).  The tests of the three far-side edges
 are independent of the tilt ratio.
@@ -104,7 +104,7 @@ theorem vertex_core_nm (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ �
     (hV1 : ∀ a z, Q1 a z → oblPt O r1 r2 a 0 z ∈ V) (hV2 : ∀ b z, Q2 b z → oblPt O r1 r2 0 b z ∈ V)
     (hVc : ∀ y ∈ V, ∃ a b z, y = oblPt O r1 r2 a b z ∧
       ((b = 0 ∧ Q1 a z) ∨ (a = 0 ∧ Q2 b z) ∨ (0 < a ∧ 0 < b ∧ a * cb n + b * ca m < ca m * cb n))) :
-    IsLocallyRupert V := by
+    HasInwardMotion V := by
   have hA0 := C1.far_pos
   have hB0 := C2.far_pos
   have c10 := C1.start; have c20 := C2.start
@@ -174,7 +174,7 @@ theorem vertex_core_nm (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ �
     · rcases hcard2 z hq with rfl | rfl
       · exact ⟨Or.inl h1, Or.inl (tiltOK_nm_chordQ hα hα hA0 hB0 hQM), Or.inr (Or.inr rfl)⟩
       · exact ⟨Or.inl h1, Or.inr (Or.inr rfl), Or.inr (Or.inl rfl)⟩
-  refine isLocallyRupert_triShadow_nm O r1 r2 hρ C1.one_le C2.one_le s hs hα hα ca cz cb dz c10.1 c20.1
+  refine hasInwardMotion_triShadow_nm O r1 r2 hρ C1.one_le C2.one_le s hs hα hα ca cz cb dz c10.1 c20.1
     (by rw [c10.2, c20.2]) C1.inc C2.inc V zM1 zM2 (hV1 _ _ hM1) (hV2 _ _ hM2)
     (fun l hl => hV1 _ _ (C1.mem l hl)) (fun l hl => hV2 _ _ (C2.mem l hl)) ?_ hPM hQM
     (by rw [c10.2, c20.2]; exact hapex)

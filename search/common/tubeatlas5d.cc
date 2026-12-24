@@ -61,11 +61,13 @@ TubeAtlas TubeAtlas::Load(const std::string &trees_dir, const std::string &bdd_j
   TubeAtlas atlas;
   const auto &codes = doc["codes"];
   for (rapidjson::SizeType code = 0; code < codes.Size(); code++) {
+    // trees_dir "none" = no tube table (radius 0 on every code triangle).
+    const bool none = trees_dir == "none";
     const std::string path = std::format("{}/tree.{}.json", trees_dir, code);
-    auto tree = tubetree::LoadCodeTreeJson(path);
-    CHECK(tree != nullptr) << "cannot load " << path;
+    auto tree = none ? nullptr : tubetree::LoadCodeTreeJson(path);
+    CHECK(none || tree != nullptr) << "cannot load " << path;
     const auto &tris = codes[code]["triangles"];
-    CHECK(tree->triangles.size() == tris.Size()) << path;
+    CHECK(none || tree->triangles.size() == tris.Size()) << path;
     for (rapidjson::SizeType t = 0; t < tris.Size(); t++) {
       Table table;
       table.code = code;
@@ -75,6 +77,7 @@ TubeAtlas TubeAtlas::Load(const std::string &trees_dir, const std::string &bdd_j
         table.triangle[i] = {BigRat(std::string_view(tris[t][i]["x"].GetString())),
                              BigRat(std::string_view(tris[t][i]["y"].GetString())),
                              BigRat(std::string_view(tris[t][i]["z"].GetString()))};
+        if (none) continue;
         const BigVecQ3 &tc = tree->triangles[t].triangle.corners[i];
         CHECK(tc.x == table.triangle[i][0] && tc.y == table.triangle[i][1] &&
               tc.z == table.triangle[i][2])
@@ -82,6 +85,14 @@ TubeAtlas TubeAtlas::Load(const std::string &trees_dir, const std::string &bdd_j
       }
       CHECK(geom5d::SignedTriangleValid(table.root, table.triangle))
           << "code " << code << " tri " << t << " is not in root " << table.root;
+      if (none) {
+        table.nodes.resize(1);
+        table.nodes[0].r_lower = table.nodes[0].r_upper = BigRat(0);
+        table.nodes[0].caps = 0;
+        for (int c = 0; c < 4; c++) table.nodes[0].children[c] = -1;
+        atlas.tables_.push_back(std::move(table));
+        continue;
+      }
       CHECK(tree->triangles[t].root != nullptr) << path;
       std::vector<BigRat> r_lower, r_upper;
       std::vector<uint32_t> caps;

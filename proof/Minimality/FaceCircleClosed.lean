@@ -12,7 +12,7 @@ public import Minimality.Type21Ridge
 * `H21.isRupert_faceCircleClosed`: a facet `f` whose
   normal is perpendicular to `u₀`, all other facings strict at `u₀`, and robustly unimodal rim
   depths at `u₀` give Rupert.  The cell next to `u₀` on the side of `f` is nonempty (tilt along
-  `±N f`), so `isLocallyRupert_of_closedCell` applies.  No hypothesis on horizontal double normals.
+  `±N f`), so `hasInwardMotion_of_closedCell` applies.  No hypothesis on horizontal double normals.
 * `noPersistHDN_of_far_offChord` (Lemma H): if the farthest rim vertex `w` from a
   face (strictly) has its foot off the chord `[A, B]` (three literals), the rim has no persistent
   double normal.

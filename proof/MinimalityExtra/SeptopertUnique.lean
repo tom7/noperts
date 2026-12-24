@@ -6,9 +6,11 @@ public import MinimalityExtra.RobustCriterion
 public import MinimalityExtra.SeptopertOdd
 
 /-!
-# Near the Septopert, a solid is Rupert or has the symmetry of the Septopert
+# Near a solid with the symmetry of the Septopert, a solid is Rupert or has this symmetry
 
-Let `X` be the seven vertices of the Septopert and `x` seven points close to them.
+Let `X` be a member of the family `Fam`: seven points with the symmetry of the Septopert, such as the Septopert
+and Septopert Classic.  The vertices 0, 3 and 6 are not on a line (`Spread`), and every mirror-odd displacement
+opens `X` (`OddServed`, tested by the kernel for each solid).  Let `x` be seven points close to `X`.
 
 * `exists_aligned`: among all copies of `x` take the one closest to `X`.  Its displacement `e` from `X` is
   small and orthogonal to all infinitesimal rigid motions of `X` (`Balanced`).
@@ -155,9 +157,6 @@ noncomputable def fam (a b c d h : ℝ) : Fin 7 → ℝ³ :=
 /-- The set of these solids. -/
 def Fam : Set (Fin 7 → ℝ³) := {x | ∃ a b c d h, x = fam a b c d h}
 
-theorem pts_septopert : pts septopert = fam (-7) 7 3 (-4) 7 := by
-  funext j; ext k; fin_cases j <;> fin_cases k <;> simp [pts, toR, septopert, fam]
-
 theorem fam_sym12 (a b c d h : ℝ) (j : Fin 7) :
     (permMat ps12).toEuclideanLin (fam a b c d h j) = fam a b c d h (ss12 j) := by
   ext k; rw [permMat_apply]; fin_cases j <;> fin_cases k <;> simp [ps12, ss12, fam]
@@ -168,27 +167,35 @@ theorem fam_sym02 (a b c d h : ℝ) (j : Fin 7) :
 
 /-! ## Odd infinitesimal rigid motions and symmetric displacements -/
 
+/-- The vertices 0, 3 and 6 are not on a line. -/
+def Spread (X : Fin 7 → ℝ³) : Prop :=
+  (X 3 0 - X 0 0) * (X 6 0 - X 0 1) - (X 3 1 - X 0 1) * (X 6 0 - X 0 0) ≠ 0
+
+variable {X : Fin 7 → ℝ³}
+
+
 /-- Adding an infinitesimal rigid motion that is odd under the mirror does not matter. -/
-theorem Served.add_rigid {d v : Fin 7 → ℝ³} (h : Served d) {m n t : ℝ}
-    (hv : ∀ j, v j = cross !₂[m, n, n] (pts septopert j) + !₂[0, t, -t]) : Served (d + v) := by
+theorem Served.add_rigid {d v : Fin 7 → ℝ³} (hX : X ∈ Fam) (h : Served X d) {m n t : ℝ}
+    (hv : ∀ j, v j = cross !₂[m, n, n] (X j) + !₂[0, t, -t]) : Served X (d + v) := by
+  obtain ⟨p, q, r, s, l, rfl⟩ := hX
   obtain ⟨w, T, ω, τ, hw, h⟩ := h
   refine ⟨w, T, ω + (2 : ℝ) • !₂[m, n, n], τ + (2 : ℝ) • !₂[0, t, -t], hw, fun i => ?_⟩
-  have e : openVel (permMat ps12) ss12 (pts septopert) (d + v) (ω + (2 : ℝ) • !₂[m, n, n])
-      (τ + (2 : ℝ) • !₂[0, t, -t]) i = openVel (permMat ps12) ss12 (pts septopert) d ω τ i := by
+  have e : openVel (permMat ps12) ss12 ((fam p q r s l)) (d + v) (ω + (2 : ℝ) • !₂[m, n, n])
+      (τ + (2 : ℝ) • !₂[0, t, -t]) i = openVel (permMat ps12) ss12 ((fam p q r s l)) d ω τ i := by
     ext k
     simp only [openVel, Pi.add_apply, map_add, hv, PiLp.add_apply, PiLp.sub_apply, permMat_apply]
-    fin_cases i <;> fin_cases k <;> simp [ps12, ss12, cross, pts, toR, septopert] <;> ring
+    fin_cases i <;> fin_cases k <;> simp [ps12, ss12, cross, fam] <;> ring
   rw [e]
   exact h i
 
-theorem Served.add_even {d f : Fin 7 → ℝ³} (h : Served d)
-    (hf : ∀ i, (permMat ps12).toEuclideanLin (f i) = f (ss12 i)) : Served (d + f) := by
+theorem Served.add_even {d f : Fin 7 → ℝ³} (h : Served X d)
+    (hf : ∀ i, (permMat ps12).toEuclideanLin (f i) = f (ss12 i)) : Served X (d + f) := by
   obtain ⟨w, T, ω, τ, hw, h⟩ := h
   exact ⟨w, T, ω, τ, hw, h.add_symmetric hf⟩
 
-/-- `d` is orthogonal to the infinitesimal rigid motions of the Septopert, in coordinates. -/
-def Balanced (d : Fin 7 → ℝ³) : Prop :=
-  (∀ k, ∑ j, d j k = 0) ∧ (∀ k, ∑ j, cross (pts septopert j) (d j) k = 0)
+/-- `d` is orthogonal to the infinitesimal rigid motions of `X`, in coordinates. -/
+def Balanced (X d : Fin 7 → ℝ³) : Prop :=
+  (∀ k, ∑ j, d j k = 0) ∧ (∀ k, ∑ j, cross (X j) (d j) k = 0)
 
 /-- The even part of a displacement. -/
 noncomputable def evenPart (d : Fin 7 → ℝ³) : Fin 7 → ℝ³ :=
@@ -201,67 +208,81 @@ theorem evenPart_sym (d : Fin 7 → ℝ³) (i : Fin 7) :
   fin_cases i <;> fin_cases k <;> simp [ps12, ss12] <;> ring
 
 /-- The infinitesimal rigid motions that are odd under the mirror. -/
-noncomputable def oddRigid (m n t : ℝ) : Fin 7 → ℝ³ :=
-  fun j => cross !₂[m, n, n] (pts septopert j) + !₂[0, t, -t]
+noncomputable def oddRigid (X : Fin 7 → ℝ³) (m n t : ℝ) : Fin 7 → ℝ³ :=
+  fun j => cross !₂[m, n, n] (X j) + !₂[0, t, -t]
 
-/-- Every displacement is the sum of a normalized odd one, an odd rigid motion and an even one. -/
-theorem exists_odd_form (d : Fin 7 → ℝ³) :
-    ∃ (a b : ℝ³) (m n t : ℝ), d = oddD a b + oddRigid m n t + evenPart d := by
-  obtain ⟨n, hn⟩ : ∃ n, 28 * n = (d 6 1 - d 6 2) - (d 0 1 - d 0 2) :=
-    ⟨((d 6 1 - d 6 2) - (d 0 1 - d 0 2)) / 28, by ring⟩
-  obtain ⟨m, hm⟩ : ∃ m, 22 * m = (d 3 1 - d 3 2) - (d 0 1 - d 0 2) - 20 * n :=
-    ⟨((d 3 1 - d 3 2) - (d 0 1 - d 0 2) - 20 * n) / 22, by ring⟩
-  obtain ⟨t, ht⟩ : ∃ t, 2 * t = (d 6 1 - d 6 2) - 14 * n + 14 * m :=
-    ⟨((d 6 1 - d 6 2) - 14 * n + 14 * m) / 2, by ring⟩
-  refine ⟨d 1 - evenPart d 1 - oddRigid m n t 1, d 4 - evenPart d 4 - oddRigid m n t 4, m, n, t, ?_⟩
+/-- Every displacement is the sum of a normalized odd one, an odd rigid motion and an even one.  This needs
+that the vertices 0, 3 and 6 are not on a line. -/
+theorem exists_odd_form {p q r s l : ℝ} (hN : (r - p) * (l - q) - (s - q) * (l - p) ≠ 0)
+    (d : Fin 7 → ℝ³) :
+    ∃ (a b : ℝ³) (m n t : ℝ), d = oddD a b + oddRigid (fam p q r s l) m n t + evenPart d := by
+  set N := (r - p) * (l - q) - (s - q) * (l - p) with hNd
+  obtain ⟨A, hA⟩ : ∃ A, 2 * A = (d 3 1 - d 3 2) - (d 0 1 - d 0 2) :=
+    ⟨((d 3 1 - d 3 2) - (d 0 1 - d 0 2)) / 2, by ring⟩
+  obtain ⟨B, hB⟩ : ∃ B, 2 * B = (d 6 1 - d 6 2) - (d 0 1 - d 0 2) :=
+    ⟨((d 6 1 - d 6 2) - (d 0 1 - d 0 2)) / 2, by ring⟩
+  obtain ⟨n, hn⟩ : ∃ n, n = (A * (l - q) - (s - q) * B) / N := ⟨_, rfl⟩
+  obtain ⟨m, hm⟩ : ∃ m, m = (A * (l - p) - (r - p) * B) / N := ⟨_, rfl⟩
+  have e1 : (r - p) * n - (s - q) * m = A := by rw [hn, hm]; field_simp; rw [hNd]; ring
+  have e2 : (l - p) * n - (l - q) * m = B := by rw [hn, hm]; field_simp; rw [hNd]; ring
+  obtain ⟨t, ht⟩ : ∃ t, 2 * t = (d 0 1 - d 0 2) - 2 * (p * n) + 2 * (q * m) :=
+    ⟨((d 0 1 - d 0 2) - 2 * (p * n) + 2 * (q * m)) / 2, by ring⟩
+  clear hn hm hN
+  refine ⟨d 1 - evenPart d 1 - oddRigid (fam p q r s l) m n t 1,
+    d 4 - evenPart d 4 - oddRigid (fam p q r s l) m n t 4, m, n, t, ?_⟩
   funext j; ext k
   simp only [evenPart, oddRigid, Pi.add_apply, PiLp.smul_apply, PiLp.add_apply, permMat_apply,
     smul_eq_mul]
   fin_cases j <;> fin_cases k <;>
-    simp [ps12, ss12, oddD, cross, pts, toR, septopert, permMat_apply] <;> linarith
+    simp [ps12, ss12, oddD, cross, fam, permMat_apply] <;> linarith
 
-/-- A balanced displacement that is even up to a rigid motion is even. -/
-theorem even_of_rigid {d : Fin 7 → ℝ³} (hd : Balanced d) {m n t : ℝ}
-    (h : d = oddRigid m n t + evenPart d) (j : Fin 7) (k : Fin 3) : d (ss12 j) k = d j (ps12 k) := by
-  have hc : ∀ j k, d j k = oddRigid m n t j k + evenPart d j k := fun j k => by
-    conv_lhs => rw [h]
-    rfl
+/-- A balanced displacement that is even up to an odd rigid motion is even: the rigid motion is orthogonal to
+the displacement and to its even part, so it vanishes. -/
+theorem even_of_rigid {X d : Fin 7 → ℝ³} (hX : X ∈ Fam) (hd : Balanced X d) {m n t : ℝ}
+    (h : d = oddRigid X m n t + evenPart d) (j : Fin 7) (k : Fin 3) : d (ss12 j) k = d j (ps12 k) := by
+  obtain ⟨p, q, r, s, l, rfl⟩ := hX
   obtain ⟨h1, h2⟩ := hd
-  have c01 := hc 0 1
-  have c10 := hc 1 0
-  have c11 := hc 1 1
-  have c12 := hc 1 2
-  have c31 := hc 3 1
-  have c40 := hc 4 0
-  have c41 := hc 4 1
-  have c42 := hc 4 2
-  have c61 := hc 6 1
-  have s0 := h1 0
   have s1 := h1 1
   have s2 := h1 2
   have r0 := h2 0
   have r1 := h2 1
   have r2 := h2 2
-  clear h hc h1 h2
-  simp [oddRigid, evenPart, permMat_apply, ps12, ss12, cross, pts, toR, septopert] at c01 c10 c11 c12 c31 c40 c41 c42 c61
-  simp [Fin.sum_univ_succ, cross, pts, toR, septopert] at s0 s1 s2 r0 r1 r2
-  have m0 : m = 0 := by linarith
-  have n0 : n = 0 := by linarith
-  have t0 : t = 0 := by linarith
-  subst m0 n0 t0
-  clear s0 s1 s2 r0 r1 r2
-  fin_cases j <;> fin_cases k <;> simp [ps12, ss12] <;> linarith
+  have o1 : ∑ j, ∑ k, oddRigid (fam p q r s l) m n t j k * d j k = 0 := by
+    simp [Fin.sum_univ_succ, cross, fam] at s1 s2 r0 r1 r2
+    simp [Fin.sum_univ_succ, oddRigid, cross, fam]
+    linear_combination m * r0 + n * r1 + n * r2 + t * s1 - t * s2
+  have o2 : ∑ j, ∑ k, oddRigid (fam p q r s l) m n t j k * evenPart d j k = 0 := by
+    simp [Fin.sum_univ_succ, oddRigid, evenPart, permMat_apply, ps12, ss12, cross, fam]
+    ring
+  have hc : ∀ j k, d j k = oddRigid (fam p q r s l) m n t j k + evenPart d j k := fun j k => by
+    conv_lhs => rw [h]
+    rfl
+  have o3 : ∑ j, ∑ k, oddRigid (fam p q r s l) m n t j k ^ 2 = 0 := by
+    have e : ∀ j k, oddRigid (fam p q r s l) m n t j k ^ 2 = oddRigid (fam p q r s l) m n t j k * d j k -
+        oddRigid (fam p q r s l) m n t j k * evenPart d j k := fun j k => by
+      linear_combination -oddRigid (fam p q r s l) m n t j k * hc j k
+    simp only [e, sum_sub_distrib, o1, o2, sub_zero]
+  have hz : ∀ j k, oddRigid (fam p q r s l) m n t j k = 0 := fun j k => by
+    have a := (sum_eq_zero_iff_of_nonneg fun j _ => sum_nonneg fun k _ => sq_nonneg _).mp o3 j (mem_univ j)
+    exact pow_eq_zero_iff two_ne_zero |>.mp
+      ((sum_eq_zero_iff_of_nonneg fun k _ => sq_nonneg _).mp a k (mem_univ k))
+  have hd : ∀ j k, d j k = evenPart d j k := fun j k => by rw [hc j k, hz, zero_add]
+  have e := congrArg (fun v : ℝ³ => v k) (evenPart_sym d j)
+  simp only [permMat_apply] at e
+  rw [hd, hd, e]
 
-/-- An orthogonal displacement opens the Septopert at the mirror `ps12`, or it is symmetric. -/
-theorem served_or_even (hO : OddServed) {d : Fin 7 → ℝ³} (hd : Balanced d) :
-    Served d ∨ ∀ j k, d (ss12 j) k = d j (ps12 k) := by
-  obtain ⟨a, b, m, n, t, h⟩ := exists_odd_form d
+/-- An orthogonal displacement opens `X` at the mirror `ps12`, or it is symmetric. -/
+theorem served_or_even (hX : X ∈ Fam) (hN : Spread X) (hO : OddServed X) {d : Fin 7 → ℝ³} (hd : Balanced X d) :
+    Served X d ∨ ∀ j k, d (ss12 j) k = d j (ps12 k) := by
+  obtain ⟨a, b, m, n, t, h⟩ : ∃ (a b : ℝ³) (m n t : ℝ), d = oddD a b + oddRigid X m n t + evenPart d := by
+    obtain ⟨p, q, r, s, l, rfl⟩ := hX
+    exact exists_odd_form (by simpa [Spread, fam] using hN) d
   by_cases hab : a ≠ 0 ∨ b ≠ 0
   · left
     rw [h]
-    exact ((hO a b hab).add_rigid fun j => rfl).add_even (evenPart_sym d)
+    exact ((hO a b hab).add_rigid hX fun j => rfl).add_even (evenPart_sym d)
   · push Not at hab
-    refine Or.inr (even_of_rigid hd (m := m) (n := n) (t := t) ?_)
+    refine Or.inr (even_of_rigid hX hd (m := m) (n := n) (t := t) ?_)
     have h0 : oddD 0 0 = 0 := by
       funext j; ext k; fin_cases j <;> fin_cases k <;> simp [oddD]
     rwa [hab.1, hab.2, h0, zero_add] at h
@@ -276,13 +297,14 @@ theorem rot_rot_rot (d : Fin 7 → ℝ³) : rot (rot (rot d)) = d := by
   simp only [rot, permMat_apply]
   fin_cases j <;> fin_cases k <;> rfl
 
-theorem Balanced.rot {d : Fin 7 → ℝ³} (h : Balanced d) : Balanced (rot d) := by
+theorem Balanced.rot {d : Fin 7 → ℝ³} (hX : X ∈ Fam) (h : Balanced X d) : Balanced X (rot d) := by
+  obtain ⟨p, q, r, s, l, rfl⟩ := hX
   obtain ⟨h1, h2⟩ := h
   have s0 := h1 0; have s1 := h1 1; have s2 := h1 2
   have r0 := h2 0; have r1 := h2 1; have r2 := h2 2
-  simp [Fin.sum_univ_succ, cross, pts, toR, septopert] at s0 s1 s2 r0 r1 r2
+  simp [Fin.sum_univ_succ, cross, fam] at s0 s1 s2 r0 r1 r2
   constructor <;> intro k <;> fin_cases k <;>
-    simp [Fin.sum_univ_succ, cross, pts, toR, septopert, NearSept.rot, permMat_apply, pr, sr2] <;> linarith
+    simp [Fin.sum_univ_succ, cross, fam, NearSept.rot, permMat_apply, pr, sr2] <;> linarith
 
 theorem cross_pr (a b : ℝ³) : cross ((permMat pr).toEuclideanLin a) ((permMat pr).toEuclideanLin b) =
     (permMat pr).toEuclideanLin (cross a b) := by
@@ -294,42 +316,43 @@ theorem inner_pr (a b : ℝ³) : ⟪(permMat pr).toEuclideanLin a, (permMat pr).
 theorem det3_pr (a b c : ℝ³) : det3 ((permMat pr).toEuclideanLin a) ((permMat pr).toEuclideanLin b)
     ((permMat pr).toEuclideanLin c) = det3 a b c := by rw [det3, cross_pr, inner_pr, det3]
 
-theorem pts_sr (j : Fin 7) : pts septopert (sr j) = (permMat pr).toEuclideanLin (pts septopert j) := by
-  ext k; rw [permMat_apply]; fin_cases j <;> fin_cases k <;> simp [pts, toR, septopert, sr, pr]
+theorem fam_sr (p q r s h : ℝ) (j : Fin 7) : fam p q r s h (sr j) = (permMat pr).toEuclideanLin (fam p q r s h j) := by
+  ext k; rw [permMat_apply]; fin_cases j <;> fin_cases k <;> simp [fam, sr, pr]
 
 /-- The rotation carries an opening at the mirror `ps12` to an opening at the mirror `ps02`. -/
-theorem opening_rot {w : ℝ³} {T : Fin 7 → Fin 3 → Fin 7} {d : Fin 7 → ℝ³} {ω τ : ℝ³}
-    (h : Opening (permMat ps12) ss12 w T (pts septopert) d ω τ) :
+theorem opening_rot (hX : X ∈ Fam) {w : ℝ³} {T : Fin 7 → Fin 3 → Fin 7} {d : Fin 7 → ℝ³} {ω τ : ℝ³}
+    (h : Opening (permMat ps12) ss12 w T (X) d ω τ) :
     Opening (permMat ps02) ss02 ((permMat pr).toEuclideanLin w) (fun i m => sr (T (sr2 i) m))
-      (pts septopert) (rot d) ((permMat pr).toEuclideanLin ω) ((permMat pr).toEuclideanLin τ) := by
+      (X) (rot d) ((permMat pr).toEuclideanLin ω) ((permMat pr).toEuclideanLin τ) := by
+  obtain ⟨p, q, r, s, l, rfl⟩ := hX
   have hs : ∀ i, sr2 (ss02 i) = ss12 (sr2 i) := by decide
   have hs' : ∀ i, ss02 i = sr (ss12 (sr2 i)) := by decide
-  have hv : ∀ i, openVel (permMat ps02) ss02 (pts septopert) (rot d) ((permMat pr).toEuclideanLin ω)
+  have hv : ∀ i, openVel (permMat ps02) ss02 ((fam p q r s l)) (rot d) ((permMat pr).toEuclideanLin ω)
       ((permMat pr).toEuclideanLin τ) i =
-      (permMat pr).toEuclideanLin (openVel (permMat ps12) ss12 (pts septopert) d ω τ (sr2 i)) := fun i => by
+      (permMat pr).toEuclideanLin (openVel (permMat ps12) ss12 ((fam p q r s l)) d ω τ (sr2 i)) := fun i => by
     have hc : ∀ q : ℝ³, (permMat ps02).toEuclideanLin ((permMat pr).toEuclideanLin q) =
         (permMat pr).toEuclideanLin ((permMat ps12).toEuclideanLin q) := fun q => by
       ext k; simp only [permMat_apply]; fin_cases k <;> rfl
-    simp only [openVel, rot, map_add, map_sub, ← cross_pr, ← pts_sr, hc, hs, ← hs']
+    simp only [openVel, rot, map_add, map_sub, ← cross_pr, ← fam_sr, hc, hs, ← hs']
   have hinj : ∀ a b, sr a = sr b ↔ a = b := by decide
-  have hL : ∀ v c a b, LeftOf (pts septopert) w v c a b → LeftOf (pts septopert)
+  have hL : ∀ v c a b, LeftOf ((fam p q r s l)) w v c a b → LeftOf ((fam p q r s l))
       ((permMat pr).toEuclideanLin w) ((permMat pr).toEuclideanLin v) (sr c) (sr a) (sr b) :=
-    fun v c a b h => by simpa only [LeftOf, pts_sr, ← map_sub, det3_pr, hinj] using h
+    fun v c a b h => by simpa only [LeftOf, fam_sr, ← map_sub, det3_pr, hinj] using h
   intro i
   obtain ⟨h0, h1, h2, h3⟩ := h (sr2 i)
   rw [hv, hs']
   refine ⟨?_, hL _ _ _ _ h1, hL _ _ _ _ h2, hL _ _ _ _ h3⟩
-  simpa only [pts_sr, ← map_sub, det3_pr] using h0
+  simpa only [fam_sr, ← map_sub, det3_pr] using h0
 
-theorem Served.opens {d : Fin 7 → ℝ³} (h : Served d) : Opens Fam (pts septopert) d := by
+theorem Served.opens {d : Fin 7 → ℝ³} (h : Served X d) : Opens Fam (X) d := by
   obtain ⟨w, T, ω, τ, hw, h⟩ := h
   refine ⟨_, permMat_orth (by decide), ss12, w, T, ω, τ, hw, ?_, h⟩
   rintro _ ⟨a, b, c, d, h, rfl⟩ i
   exact fam_sym12 ..
 
-theorem Served.opens_rot {d : Fin 7 → ℝ³} (h : Served d) : Opens Fam (pts septopert) (rot d) := by
+theorem Served.opens_rot {d : Fin 7 → ℝ³} (hX : X ∈ Fam) (h : Served X d) : Opens Fam (X) (rot d) := by
   obtain ⟨w, T, ω, τ, hw, h⟩ := h
-  refine ⟨_, permMat_orth (by decide), ss02, _, _, _, _, ?_, ?_, opening_rot h⟩
+  refine ⟨_, permMat_orth (by decide), ss02, _, _, _, _, ?_, ?_, opening_rot hX h⟩
   · intro h0
     refine hw ?_
     have e : ∀ k, (permMat pr).toEuclideanLin w k = 0 := fun k => by rw [h0]; rfl
@@ -375,18 +398,18 @@ theorem eq_zero_of_even {d : Fin 7 → ℝ³} (h1 : ∀ j k, d (ss12 j) k = d j 
   funext j; ext k
   fin_cases j <;> fin_cases k <;> simp <;> linarith
 
-theorem opens_of_transverse (hO : OddServed) {d : Fin 7 → ℝ³} (hb : Balanced d) (ht : Transverse d)
-    (h0 : d ≠ 0) : Opens Fam (pts septopert) d := by
-  rcases served_or_even hO hb with h | h1
+theorem opens_of_transverse (hX : X ∈ Fam) (hN : Spread X) (hO : OddServed X) {d : Fin 7 → ℝ³} (hb : Balanced X d) (ht : Transverse d)
+    (h0 : d ≠ 0) : Opens Fam (X) d := by
+  rcases served_or_even hX hN hO hb with h | h1
   · exact h.opens
-  rcases served_or_even hO hb.rot.rot with h | h2
-  · have := h.opens_rot
+  rcases served_or_even hX hN hO ((hb.rot hX).rot hX) with h | h2
+  · have := h.opens_rot hX
     rwa [rot_rot_rot] at this
   · exact absurd (eq_zero_of_even h1 h2 ht) h0
 
-theorem isClosed_balanced : IsClosed {d | Balanced d} := by
-  have e : {d | Balanced d} = (⋂ k, {d : Fin 7 → ℝ³ | ∑ j, d j k = 0}) ∩
-      ⋂ k, {d | ∑ j, cross (pts septopert j) (d j) k = 0} := by
+theorem isClosed_balanced : IsClosed {d | Balanced X d} := by
+  have e : {d | Balanced X d} = (⋂ k, {d : Fin 7 → ℝ³ | ∑ j, d j k = 0}) ∩
+      ⋂ k, {d | ∑ j, cross (X j) (d j) k = 0} := by
     ext d; simp [Balanced]
   rw [e]
   refine (isClosed_iInter fun k => ?_).inter (isClosed_iInter fun k => ?_)
@@ -398,15 +421,15 @@ theorem isClosed_transverse : IsClosed {d | Transverse d} := by
   refine IsClosed.and ?_ (IsClosed.and ?_ (IsClosed.and ?_ (IsClosed.and ?_ ?_))) <;>
     exact isClosed_eq (by fun_prop) continuous_const
 
-/-- **A common radius.** A member of the family near the Septopert, moved a little in a transverse direction,
+/-- **A common radius.** A member of the family near `X`, moved a little in a transverse direction,
 is Rupert. -/
-theorem exists_radius (hO : OddServed) : ∃ r > 0, ∀ x ∈ Fam, dist x (pts septopert) < r →
-    ∀ d, Balanced d → Transverse d → d ≠ 0 → ‖d‖ < r → IsRupert (univ.image (x + d)) := by
-  have hK : IsCompact (Metric.sphere (0 : Fin 7 → ℝ³) 1 ∩ {d | Balanced d ∧ Transverse d}) :=
+theorem exists_radius (hX : X ∈ Fam) (hN : Spread X) (hO : OddServed X) : ∃ r > 0, ∀ x ∈ Fam, dist x (X) < r →
+    ∀ d, Balanced X d → Transverse d → d ≠ 0 → ‖d‖ < r → IsRupert (univ.image (x + d)) := by
+  have hK : IsCompact (Metric.sphere (0 : Fin 7 → ℝ³) 1 ∩ {d | Balanced X d ∧ Transverse d}) :=
     (isCompact_sphere _ _).inter_right (isClosed_balanced.and isClosed_transverse)
-  obtain ⟨r, hr, H⟩ := exists_radius_of_openings (F := Fam) (x₀ := pts septopert) hK (by
+  obtain ⟨r, hr, H⟩ := exists_radius_of_openings (F := Fam) (x₀ := X) hK (by
     rintro d ⟨hd, hb, ht⟩
-    refine opens_of_transverse hO hb ht fun e => ?_
+    refine opens_of_transverse hX hN hO hb ht fun e => ?_
     rw [mem_sphere_zero_iff_norm, e, norm_zero] at hd
     exact zero_ne_one hd)
   refine ⟨r, hr, fun x hx hxr d hb ht h0 hdr => ?_⟩
@@ -417,7 +440,7 @@ theorem exists_radius (hO : OddServed) : ∃ r > 0, ∀ x ∈ Fam, dist x (pts s
   · intro k
     simp only [Pi.smul_apply, PiLp.smul_apply, smul_eq_mul, ← mul_sum, hb.1 k, mul_zero]
   · intro k
-    have e : ∀ j, cross (pts septopert j) ((‖d‖⁻¹ • d) j) k = ‖d‖⁻¹ * cross (pts septopert j) (d j) k :=
+    have e : ∀ j, cross (X j) ((‖d‖⁻¹ • d) j) k = ‖d‖⁻¹ * cross (X j) (d j) k :=
       fun j => by
         simp only [Pi.smul_apply]
         fin_cases k <;> simp [cross] <;> ring
@@ -435,8 +458,8 @@ theorem norm_le_of_coord {v : ℝ³} {c : ℝ} (h : ∀ k, |v k| ≤ c) : ‖v�
   nlinarith [h 0, h 1, h 2, abs_nonneg (v 0), abs_nonneg (v 1), abs_nonneg (v 2)]
 
 /-- The part of a displacement in the family: the averages over the symmetry group. -/
-theorem exists_fam_part {e : Fin 7 → ℝ³} (hB : Balanced e) {q : ℝ} (hq : ∀ j k, |e j k| ≤ q) :
-    ∃ a b c d h : ℝ, (∀ j k, |fam a b c d h j k| ≤ q) ∧ Balanced (e - fam a b c d h) ∧
+theorem exists_fam_part {e : Fin 7 → ℝ³} (hX : X ∈ Fam) (hB : Balanced X e) {q : ℝ} (hq : ∀ j k, |e j k| ≤ q) :
+    ∃ a b c d h : ℝ, (∀ j k, |fam a b c d h j k| ≤ q) ∧ Balanced X (e - fam a b c d h) ∧
       Transverse (e - fam a b c d h) := by
   have hE := fun j k => abs_le.mp (hq j k)
   obtain ⟨a, ha⟩ : ∃ a, 3 * a = e 0 0 + e 1 1 + e 2 2 := ⟨(e 0 0 + e 1 1 + e 2 2) / 3, by ring⟩
@@ -471,28 +494,29 @@ theorem exists_fam_part {e : Fin 7 → ℝ³} (hB : Balanced e) {q : ℝ} (hq : 
     · linarith [(hE 6 0).2, (hE 6 1).2, (hE 6 2).2]
   refine ⟨a, b, c, d, h, fun j k => ?_, ?_, ?_⟩
   · fin_cases j <;> fin_cases k <;> simpa [fam]
-  · obtain ⟨h1, h2⟩ := hB
+  · obtain ⟨p, q', r, s, l, rfl⟩ := hX
+    obtain ⟨h1, h2⟩ := hB
     have s0 := h1 0; have s1 := h1 1; have s2 := h1 2
     have r0 := h2 0; have r1 := h2 1; have r2 := h2 2
-    simp [Fin.sum_univ_succ, cross, pts, toR, septopert] at s0 s1 s2 r0 r1 r2
+    simp [Fin.sum_univ_succ, cross, fam] at s0 s1 s2 r0 r1 r2
     constructor <;> intro k <;> fin_cases k <;>
-      simp [Fin.sum_univ_succ, cross, pts, toR, septopert, fam] <;> linarith
+      simp [Fin.sum_univ_succ, cross, fam, fam] <;> linarith
   · refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [fam] <;> linarith
 
-/-- **Near the Septopert** every solid is Rupert or a copy of a member of the family; the vertices of
+/-- **Near the solid `X`** every solid is Rupert or a copy of a member of the family; the vertices of
 the copy are in the same order. -/
-theorem near_septopert (hO : OddServed) : ∃ ε : ℝ, 0 < ε ∧ ∀ x : Fin 7 → ℝ³,
-    (∀ i, ‖x i - pts septopert i‖ < ε) → IsRupert (univ.image x) ∨
+theorem near_member (hX : X ∈ Fam) (hN : Spread X) (hO : OddServed X) : ∃ ε : ℝ, 0 < ε ∧ ∀ x : Fin 7 → ℝ³,
+    (∀ i, ‖x i - X i‖ < ε) → IsRupert (univ.image x) ∨
       ∃ (g : ℝ³ ≃ᵃⁱ[ℝ] ℝ³) (a b c d h : ℝ), ∀ i, g (x i) = fam a b c d h i := by
-  obtain ⟨r, hr, H⟩ := exists_radius hO
+  obtain ⟨r, hr, H⟩ := exists_radius hX hN hO
   refine ⟨r / 13, by positivity, fun x hx => ?_⟩
-  obtain ⟨R, hR, t, hs, hm, hle⟩ := exists_aligned x (pts septopert)
-  set e : Fin 7 → ℝ³ := fun i => R.toEuclideanLin (x i) + t - pts septopert i with he
+  obtain ⟨R, hR, t, hs, hm, hle⟩ := exists_aligned x (X)
+  set e : Fin 7 → ℝ³ := fun i => R.toEuclideanLin (x i) + t - X i with he
   have hsmall : ∀ j k, |e j k| ≤ 3 * (r / 13) := by
     intro j k
     have h1 : ‖e j‖ ^ 2 ≤ ∑ i, ‖e i‖ ^ 2 :=
       single_le_sum (f := fun i => ‖e i‖ ^ 2) (fun _ _ => by positivity) (mem_univ j)
-    have h2 : ∑ i, ‖x i - pts septopert i‖ ^ 2 ≤ ∑ _i : Fin 7, (r / 13) ^ 2 :=
+    have h2 : ∑ i, ‖x i - X i‖ ^ 2 ≤ ∑ _i : Fin 7, (r / 13) ^ 2 :=
       sum_le_sum fun i _ => pow_le_pow_left₀ (norm_nonneg _) (hx i).le 2
     rw [sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul] at h2
     have h3 : ‖e j‖ ^ 2 ≤ (3 * (r / 13)) ^ 2 := by
@@ -500,7 +524,7 @@ theorem near_septopert (hO : OddServed) : ∃ ε : ℝ, 0 < ε ∧ ∀ x : Fin 7
       push_cast at this
       nlinarith [sq_nonneg (r / 13)]
     exact (PiLp.norm_apply_le (e j) k).trans (abs_le_of_sq_le_sq' h3 (by positivity)).2
-  have hB : Balanced e := by
+  have hB : Balanced X e := by
     constructor
     · intro k
       have := congrArg (fun v : ℝ³ => v k) hs
@@ -516,23 +540,24 @@ theorem near_septopert (hO : OddServed) : ∃ ε : ℝ, 0 < ε ∧ ∀ x : Fin 7
       · simpa using h0
       · simpa using h1
       · simpa using h2
-  obtain ⟨a, b, c, d, h, hfs, hBd, hTd⟩ := exists_fam_part hB hsmall
-  have hq : pts septopert + fam a b c d h = fam (-7 + a) (7 + b) (3 + c) (-4 + d) (7 + h) := by
-    rw [pts_septopert]
+  obtain ⟨a, b, c, d, h, hfs, hBd, hTd⟩ := exists_fam_part hX hB hsmall
+  obtain ⟨p, q, r', s, l, hX'⟩ := hX
+  have hq : X + fam a b c d h = fam (p + a) (q + b) (r' + c) (s + d) (l + h) := by
+    rw [hX']
     funext j; ext k; fin_cases j <;> fin_cases k <;> simp [fam]
   have hsum : ∀ i, R.toEuclideanLin (x i) + t =
-      (pts septopert + fam a b c d h + (e - fam a b c d h)) i := fun i => by
+      (X + fam a b c d h + (e - fam a b c d h)) i := fun i => by
     simp only [Pi.add_apply, Pi.sub_apply, he]; abel
   by_cases h0 : e - fam a b c d h = 0
   · right
     refine ⟨(so3Isometry hR).toAffineIsometryEquiv.trans (AffineIsometryEquiv.constVAdd ℝ ℝ³ t),
-      -7 + a, 7 + b, 3 + c, -4 + d, 7 + h, fun i => ?_⟩
+      p + a, q + b, r' + c, s + d, l + h, fun i => ?_⟩
     have := hsum i
     rw [h0, add_zero, hq] at this
     rw [← this, add_comm]
     rfl
   left
-  have hrup : IsRupert (univ.image (pts septopert + fam a b c d h + (e - fam a b c d h))) := by
+  have hrup : IsRupert (univ.image (X + fam a b c d h + (e - fam a b c d h))) := by
     refine H _ ⟨_, _, _, _, _, hq⟩ ?_ _ ?_ ?_ h0 ?_
     · rw [dist_eq_norm, add_sub_cancel_left, pi_norm_lt_iff hr]
       intro j
@@ -570,17 +595,27 @@ end NearSept
 
 namespace MinimalityExtra
 
-theorem septopertIsLocallyUnique_of_oddServed (hO : NearSept.OddServed) : SeptopertIsLocallyUnique := by
-  obtain ⟨ε, hε, H⟩ := NearSept.near_septopert hO
-  have e : SymReq.pts SymReq.septopert = ![!₂[-7, 7, 7], !₂[7, -7, 7], !₂[7, 7, -7], !₂[3, -4, -4],
-      !₂[-4, 3, -4], !₂[-4, -4, 3], !₂[7, 7, 7]] := by
-    funext j; fin_cases j <;> simp [SymReq.pts, SymReq.toR, SymReq.septopert]
-  rw [e] at H
+/-- If all odd displacements open the solid `X`, then every solid near `X` is Rupert or has the symmetry of
+the Septopert. -/
+theorem locallyUnique_of_oddServed {X : Fin 7 → ℝ³} (hX : X ∈ NearSept.Fam) (hN : NearSept.Spread X)
+    (hO : NearSept.OddServed X) : ∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin 7 → ℝ³, (∀ i, ‖w i - X i‖ < ε) →
+      IsRupert (Finset.univ.image w) ∨
+        ∃ g : ℝ³ ≃ᵃⁱ[ℝ] ℝ³, ∀ (π : Equiv.Perm (Fin 3)) (i : Fin 7), ∃ j, ∀ k,
+          g (w i) (π k) = g (w j) k := by
+  obtain ⟨ε, hε, H⟩ := NearSept.near_member hX hN hO
   refine ⟨ε, hε, fun w hw => ?_⟩
   rcases H w hw with h | ⟨g, a, b, c, d, h, hg⟩
   · left; convert h
   · refine Or.inr ⟨g, fun π i => ?_⟩
     obtain ⟨j, hj⟩ := NearSept.fam_perm a b c d h π i
     exact ⟨j, fun k => by rw [hg, hg, hj]⟩
+
+theorem septopertIsLocallyUnique_of_oddServed (hO : NearSept.OddServed (SymReq.pts SymReq.septopert)) :
+    SeptopertIsLocallyUnique := by
+  have e : SymReq.pts SymReq.septopert = ![!₂[-7, 7, 7], !₂[7, -7, 7], !₂[7, 7, -7], !₂[3, -4, -4],
+      !₂[-4, 3, -4], !₂[-4, -4, 3], !₂[7, 7, 7]] := by
+    funext j; fin_cases j <;> simp [SymReq.pts, SymReq.toR, SymReq.septopert]
+  rw [e] at hO
+  exact locallyUnique_of_oddServed ⟨-7, 7, 3, -4, 7, rfl⟩ (by norm_num [NearSept.Spread]) hO
 
 end MinimalityExtra

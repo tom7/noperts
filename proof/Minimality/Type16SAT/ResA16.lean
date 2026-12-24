@@ -18,7 +18,7 @@ leaves cover it, by the region of `p` and of the metric `e, h, L = ⟪E₁, E₁
 * `p ≤ 1`, `L < p (1 - b) h`: rim `0 2 4 5 1 6`, edge `24`, corner `6`, sign `-1`, at a view with
   `l₁ + (1 - b) l₀ < p (1 - b) l₂`, `l₀ + l₁ < p l₂`, `L l₂ < h l₁`, `e l₀ + b h l₁ < L l₂` (`rimN`, `rowsN`, `exN`).
 Every rim test and split row is factored into linear forms of the view, each positive by the view's inequalities.
-* `NF16.isLocallyRupert_PL_res1`: a normal form on the residue with `a = 1` is Rupert.
+* `NF16.hasInwardMotion_PL_res1`: a normal form on the residue with `a = 1` is Rupert.
 -/
 
 set_option autoImplicit false
@@ -437,13 +437,13 @@ private theorem rlN : ∀ i j : ZMod 6, i ≠ 1 → (j = i ∨ j = i + 1) → j 
       ([(0, 2, 0), (0, 2, 2), (4, 5, 4), (4, 5, 5), (5, 1, 5), (5, 1, 1), (1, 6, 1), (6, 0, 0)]
         : List (Fin 7 × Fin 7 × Fin 7)) := by decide
 
-/-- **The residue at `a = 1` is locally Rupert.**  A type 16 normal form on `Z` (`g = d = q = 1`) with `x 1 - x 6` orthogonal
-to `x 0 - x 3` and `x 0 - x 6`, `r = 1`, `⟪x 0 - x 3, x 6 - x 3⟫ = 0` and `a = 1` is locally Rupert: the leaf `F1` (`p > 1`),
+/-- **The residue at `a = 1` has an inward motion.**  A type 16 normal form on `Z` (`g = d = q = 1`) with `x 1 - x 6` orthogonal
+to `x 0 - x 3` and `x 0 - x 6`, `r = 1`, `⟪x 0 - x 3, x 6 - x 3⟫ = 0` and `a = 1` has an inward motion: the leaf `F1` (`p > 1`),
 `Da` (`p ≤ 1`, `p (1 - b) h ≤ L`) or `N` (`p ≤ 1`, `L < p (1 - b) h`). -/
-theorem isLocallyRupert_PL_res1 (N : NF16 x) (F : H21.S0xFac 8 Minimality.V2.fIdx x)
+theorem hasInwardMotion_PL_res1 (N : NF16 x) (F : H21.S0xFac 8 Minimality.V2.fIdx x)
     (hg : N.g = 1) (hd : N.d = 1) (hq : N.q = 1)
     (h1 : ⟪x 0 - x 3, x 1 - x 6⟫ = 0) (h2 : ⟪x 0 - x 6, x 1 - x 6⟫ = 0) (hr : N.r = 1)
-    (hc : ⟪x 0 - x 3, x 6 - x 3⟫ = 0) (ha1 : N.a = 1) : IsLocallyRupert (univ.image x) := by
+    (hc : ⟪x 0 - x 3, x 6 - x 3⟫ = 0) (ha1 : N.a = 1) : HasInwardMotion (univ.image x) := by
   obtain ⟨he, hh, hL⟩ := res_metric_pos N
   have ha := N.ha
   have hb := N.hb
@@ -453,7 +453,7 @@ theorem isLocallyRupert_PL_res1 (N : NF16 x) (F : H21.S0xFac 8 Minimality.V2.fId
     rw [hg, hd, hq] at t
     nlinarith
   rcases lt_or_ge 1 N.p with hp1 | hp1
-  · exact isLocallyRupert_res_split N F hg hd hq hr h1 h2 hc (k := 5) (by norm_num) labF1 (by decide) 1 0
+  · exact hasInwardMotion_res_split N F hg hd hq hr h1 h2 hc (k := 5) (by norm_num) labF1 (by decide) 1 0
       (by decide) (by decide) 1 (lF1 N.p ⟪N.E₁, N.E₁⟫ ⟪N.E₂, N.E₂⟫ ⟪N.E₃, N.E₃⟫)
       [(4, 1), (1, 5), (5, 3), (3, 0), (0, 4)] (by decide)
       (rimF1le _ _ _ _ _ _ ha hb hb1 he hh hL (by rw [ha1]; norm_num) hp (by linarith)) 4 1 5 (by decide)
@@ -463,14 +463,14 @@ theorem isLocallyRupert_PL_res1 (N : NF16 x) (F : H21.S0xFac 8 Minimality.V2.fId
   have hp1' : 0 ≤ 1 - N.p := by linarith
   rcases le_or_gt (N.p * (1 - N.b) * ⟪N.E₂, N.E₂⟫) ⟪N.E₃, N.E₃⟫ with hk | hk
   · obtain ⟨l0, l1, l2, p0, p1, p2, d1, d2, d3, d4⟩ := exDa _ _ _ _ _ hb hb1 hp hp1' he hh hL hk
-    exact isLocallyRupert_res_split N F hg hd hq hr h1 h2 hc (k := 5) (by norm_num) labAD (by decide) 4 2
+    exact hasInwardMotion_res_split N F hg hd hq hr h1 h2 hc (k := 5) (by norm_num) labAD (by decide) 4 2
       (by decide) (by decide) 1 ![l0, l1, l2]
       [(0, 2), (2, 5), (5, 1), (1, 6), (6, 0)] (by decide)
       (by rw [ha1]; exact rimDa _ _ _ _ _ hb hb1 hp hp1' p0 p1 p2 d3 d4) 5 6 0 (by decide)
       (by decide) (by decide) [(0, 2, 0), (0, 2, 2), (2, 5, 2), (5, 1, 1), (1, 6, 1), (1, 6, 6)] rlD
       (by rw [ha1]; exact rowsDa _ _ _ _ _ _ _ _ hb hb1 hh hL p0 p1 p2 d1 d2)
   · obtain ⟨l0, l1, l2, p0, p1, p2, n1, n2, n3, n4⟩ := exN _ _ _ _ _ hb hb1 hp he hh hL hk
-    exact isLocallyRupert_res_split N F hg hd hq hr h1 h2 hc (k := 6) (by norm_num) labN (by decide) 1 5
+    exact hasInwardMotion_res_split N F hg hd hq hr h1 h2 hc (k := 6) (by norm_num) labN (by decide) 1 5
       (by decide) (by decide) (-1) ![l0, l1, l2]
       [(0, 2), (2, 4), (4, 5), (5, 1), (1, 6), (6, 0)] (by decide)
       (by rw [ha1]; exact rimN _ _ _ _ _ hb hb1 hp hp1' p0 p1 p2 n1 n2) 6 2 4 (by decide)

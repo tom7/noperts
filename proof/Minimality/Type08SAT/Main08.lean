@@ -9,7 +9,7 @@ public import Minimality.Type08SAT.LinkEIGHT
 /-!
 # Type 08: every solid with the faces of type 08 is Rupert
 
-`isLocallyRupert_type08` (`LinkEIGHT.lean`) for the realizations of `sevenTypeFaces 7`.
+`hasInwardMotion_type08` (`LinkEIGHT.lean`) for the realizations of `sevenTypeFaces 7`.
 -/
 
 set_option autoImplicit false
@@ -38,8 +38,8 @@ noncomputable def fac08 (hR : RealizesFaces x (sevenTypeFaces 7)) : S0xFac 7 f08
   zero t := (face08 hR t).zero
   neg t := (face08 hR t).neg
 
-/-- **Type 08: every realizing solid is locally Rupert.** -/
-theorem isLocallyRupert_of_realizes08 (hR : RealizesFaces x (sevenTypeFaces 7)) : IsLocallyRupert (univ.image x) :=
-  isLocallyRupert_type08 (fac08 hR)
+/-- **Type 08: every realizing solid has an inward motion.** -/
+theorem hasInwardMotion_of_realizes08 (hR : RealizesFaces x (sevenTypeFaces 7)) : HasInwardMotion (univ.image x) :=
+  hasInwardMotion_type08 (fac08 hR)
 
 end Minimality.H08.SAT

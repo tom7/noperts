@@ -53,7 +53,7 @@ open Minimality.OffBandT2Res8
 theorem x0Pins_of_rows' (hdom : CoreRestDomain x F s t) (hT : Tail x) (hL : 0 ≤ Lam2 x)
     (hLD : 0 ≤ LamD (Yf x)) (hg' : gdet (x ∘ pi24) < 0) (hst : sigma542 F ≤ tau542 F)
     (hσ : sigma542 F = 0) (hτ0 : OffBandT2Wire.tauB (frameY x 1 0 2 6) s t = 0)
-    (hNR : ¬ IsLocallyRupert (univ.image x)) : X0Pins x := by
+    (hNR : ¬ HasInwardMotion (univ.image x)) : X0Pins x := by
   obtain ⟨hs1, ht1, hl, hd, he, hf, ha, hc, -, -⟩ := x0_data hdom hT hg' hσ hτ0
   have C := tailCtx_of hdom hT
   have H := C.facts
@@ -166,7 +166,7 @@ private theorem x0_close_all' (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s 
     (hdom : CoreRestDomain x F s t) (hT : Tail x) (hL : 0 ≤ Lam2 x) (hLD : 0 ≤ LamD (Yf x))
     (hg' : gdet (x ∘ pi24) < 0) (hst : sigma542 F ≤ tau542 F) (hσ : sigma542 F = 0)
     (hτ0 : OffBandT2Wire.tauB (frameY x 1 0 2 6) s t = 0) (hn : ¬ T24.Q45HalfPred F)
-    (hNR : ¬ IsLocallyRupert (univ.image x)) : False := by
+    (hNR : ¬ HasInwardMotion (univ.image x)) : False := by
   have hP := x0Pins_of_rows' hdom hT hL hLD hg' hst hσ hτ0 hNR
   rcases offBand4 hdom hT hL hLD hg' with hR | ⟨h02, -, -, h06⟩
   · exact hNR hR
@@ -183,7 +183,7 @@ private theorem x0_close_all' (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s 
     · exact (nz_pos hl0 hl1 he (Or.inr h)).le
   · rcases t2_rows hdom hT hL hLD hg' with hR | ⟨-, -, ⟨hR1, -, -, -⟩⟩
     · exact hNR hR
-    exact hNR (T24.EM.isLocallyRupert_of_lexAny F (e06_close hdom hT hg' hσ hτ0 hP hn hl1 hR1 h06))
+    exact hNR (T24.EM.hasInwardMotion_of_lexAny F (e06_close hdom hT hg' hσ hτ0 hP hn hl1 hR1 h06))
 
 end Close
 
@@ -496,7 +496,7 @@ private theorem x0_close_q45 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t
     (hτ0 : OffBandT2Wire.tauB (frameY x 1 0 2 6) s t = 0) (hq : T24.Q45HalfPred F)
     (hb1 : ¬ ((⟪x 4, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫ ∧ ⟪x 2, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫) ∧
       NzY (frameY x 1 0 2 6) < 0))
-    (hNR : ¬ IsLocallyRupert (univ.image x)) : False := by
+    (hNR : ¬ HasInwardMotion (univ.image x)) : False := by
   have hP := OffBandT2X0Final.x0Pins_of_rows' hdom hT hL hLD hg' hst hσ hτ0 hNR
   obtain ⟨hs1, ht1, hl0, hd, he, hf, ha, hc, hv, h1⟩ := x0_data hdom hT hg' hσ hτ0
   have hbr23 : ⟪x 6, x 6 - x 3⟫ ≤ ⟪x 2, x 6 - x 3⟫ → False := by
@@ -505,7 +505,7 @@ private theorem x0_close_q45 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t
         frameY x 1 0 2 6 4 1 / (frameY x 1 0 2 6 5 1 - 1) * (frameY x 1 0 2 6 5 1 - 1) := by
       field_simp [(by linarith : (0 : ℝ) < frameY x 1 0 2 6 5 1 - 1).ne']
     obtain ⟨ha1, hd1⟩ := q45_ad hdom ha hb hc hq
-    exact hNR (T24.EM.isLocallyRupert_of_lexAny F (OffBandT2X0Final.v5_close F hs1 ht1 hl0 hd1 (by rw [← ha]; exact ha1)
+    exact hNR (T24.EM.hasInwardMotion_of_lexAny F (OffBandT2X0Final.v5_close F hs1 ht1 hl0 hd1 (by rw [← ha]; exact ha1)
       he hf hv h1 hdom.2.2.2.2.2.2.1 hP hbr))
   rcases hpat with h | h | h
   · exact x0_close x F s t hdom hT hg' hσ h02 hτ0 hNR hP fun hneg => hb1 ⟨h, hneg⟩
@@ -526,7 +526,7 @@ theorem x0_close_final (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ
     (hQ : ¬ (T24.Q45HalfPred F ∧
       (⟪x 4, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫ ∧ ⟪x 2, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫) ∧
         NzY (frameY x 1 0 2 6) < 0))
-    (hNR : ¬ IsLocallyRupert (univ.image x)) : False := by
+    (hNR : ¬ HasInwardMotion (univ.image x)) : False := by
   by_cases hq : T24.Q45HalfPred F
   · exact x0_close_q45 x F s t hdom hT hL hLD hg' hst hσ h02 hpat hτ0 hq (fun h => hQ ⟨hq, h⟩) hNR
   · exact OffBandT2X0Final.x0_close_all' x F s t hdom hT hL hLD hg' hst hσ hτ0 hq hNR

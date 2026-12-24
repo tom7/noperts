@@ -195,7 +195,7 @@ set_option maxHeartbeats 400000 in
 /-- **`wallAK_ofT`**: proves `WallAKNT` on `1 ≤ k` using
     `CoreRows.CoreRowsNT`, `PerpV.WallPerpVNT` (for `X.V < 0`), `WallA185.WallGNN`
     (for `a > h * s` and `c > k`), and `OrdStrict` (for `κ > 0`). -/
-theorem wallAK_ofT (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N)
+theorem wallAK_ofT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N)
     (ht : N.t < 1)
     (hA : ChamberHA.WallHAN N)
     (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
@@ -514,7 +514,7 @@ theorem wallAK_ofT (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageG
         have hpos24 : 0 < ⟪x 4 - x 2, -Y_v⟫ := by
           rw [d24]; exact mul_pos (by linarith only [h7]) hYY_pos
         rw [inner_sub_left] at hpos24; linarith only [hpos24]
-      exact hN.2 (Minimality.Gen.lexAny_isLocallyRupert _ N.inj
+      exact hN.2 (Minimality.Gen.lexAny_hasInwardMotion _ N.inj
         (rim05642 N f0 f1 f2 f3 f4 f5 f5' f5'' f6 f7 f8 z05 z56 z46 z24))
     · -- Case 2: (W, -Y, -Z), rim 05142
       have f5'' : 0 < ⟪(s0x_fac29 N.facets).N 5, -Z⟫ := by
@@ -525,7 +525,7 @@ theorem wallAK_ofT (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageG
           rw [hYW] at d5; linarith only [d5]
         · have d5 : ⟪Y_v, -Y_v⟫ = ⟪x 5, -Y_v⟫ - ⟪x 1, -Y_v⟫ := inner_sub_left _ _ _
           rw [inner_neg_right] at d5; linarith only [d5, hYY_pos]
-      exact hN.2 (Minimality.Gen.lexAny_isLocallyRupert _ N.inj
+      exact hN.2 (Minimality.Gen.lexAny_hasInwardMotion _ N.inj
         (rim05142 N f0 f1 f2 f3 f4 f5 f5' f5'' f6 f7 f8 z05 z51 z14 hz42))
   -- (10): p₀ > 0 and a(k - 1) < k(1 - h)
   have hp0_pos : 0 < p0 := lt_of_lt_of_le (mul_pos (by linarith only [hq0_neg]) (by linarith only [hnu_neg])) h5

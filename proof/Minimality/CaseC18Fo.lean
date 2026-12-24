@@ -9,7 +9,7 @@ public import Minimality.FirstOrder
 /-!
 # Type 18, acute case (c): the first-order (spin) bridge in frame coordinates
 
-`isLocallyRupert_of_tiltCert` (`Tilt.lean`) is Lemma 1 in the *frame-free local-certificate form*: for
+`hasInwardMotion_of_tiltCert` (`Tilt.lean`) is Lemma 1 in the *frame-free local-certificate form*: for
 each vertex either a corner whose velocity points into the (convex) angle it makes with two other
 vertices, or a vertex strictly inside a triangle of three others, all read as determinants
 `det3 a b w` at the view `w`.  This file transports it to frame coordinates `C3` (`Dc`), for a
@@ -102,11 +102,11 @@ def FoCert (σ : ℝ) (u ωc m : C3) (j : Fin 7) : Prop :=
 
 /-- **The bridge, fixed view.**  A frame vector `u ≠ 0`, `σ = ±1`, a motion `(ωc, m)` (spin
 `ω = fvC ωc`, translation `fvC m` at the base point) and a local certificate at every vertex
-give a passage.  Proof: `isLocallyRupert_of_tiltCert` with `w = ε • fvC u` (`ε = sign (σ κ)`),
+give a passage.  Proof: `hasInwardMotion_of_tiltCert` with `w = ε • fvC u` (`ε = sign (σ κ)`),
 `ω = ε' • fvC ωc`, `τ = fvC m - cross ω base`; `det3_fvC`, `cross_fvC`. -/
 theorem rupert_of_foCert (σ : ℝ) (u ωc m : C3)
     (hu : u.x ≠ 0 ∨ u.y ≠ 0 ∨ u.z ≠ 0) (h : ∀ j, F.FoCert σ u ωc m j) :
-    IsLocallyRupert (Finset.univ.image x) := by
+    HasInwardMotion (Finset.univ.image x) := by
   classical
   have hκ := F.kap_ne
   set t := σ * F.kap with ht
@@ -131,7 +131,7 @@ theorem rupert_of_foCert (σ : ℝ) (u ωc m : C3)
   have hu' : ε • F.fvC u ≠ 0 := by
     intro h0
     rcases hεs with h | h <;> rw [h] at h0 <;> simp at h0 <;> exact hu0 h0
-  refine isLocallyRupert_of_tiltCert _ (ε • F.fvC u) hu' (F.fvC ωc)
+  refine hasInwardMotion_of_tiltCert _ (ε • F.fvC u) hu' (F.fvC ωc)
     (F.fvC m - cross (F.fvC ωc) F.base) ?_
   intro y hy
   obtain ⟨j, -, rfl⟩ := Finset.mem_image.mp hy
@@ -162,7 +162,7 @@ is `A + ε B` with `A, B` constants: `eventually_pos_affine` from `Tilt.lean`). 
 theorem rupert_of_foCert_eventually (σ : ℝ) (u d ωc m : C3)
     (hu : u.x ≠ 0 ∨ u.y ≠ 0 ∨ u.z ≠ 0)
     (h : ∀ᶠ ε in 𝓝[>] (0 : ℝ), ∀ j, F.FoCert σ (C3.tilt u d ε) ωc m j) :
-    IsLocallyRupert (Finset.univ.image x) := by
+    HasInwardMotion (Finset.univ.image x) := by
   have hne : ∀ᶠ ε in 𝓝[>] (0 : ℝ),
       (C3.tilt u d ε).x ≠ 0 ∨ (C3.tilt u d ε).y ≠ 0 ∨ (C3.tilt u d ε).z ≠ 0 := by
     rcases hu with hx | hy | hz

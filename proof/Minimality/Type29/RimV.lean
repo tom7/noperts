@@ -33,7 +33,7 @@ section geom
 variable {x : Fin 7 → ℝ³}
 
 /-- **Three statements for the ten failure modes of 02465**, at any view of the closed cone with a direction `d` into the open cone. -/
-theorem modesV (N : NF29 x) (hN : IsLocalNopert (univ.image x)) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) {v d : Fin 3 → ℝ}
+theorem modesV (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) {v d : Fin 3 → ℝ}
     (hv : ∀ i, 0 < (if i ∈ upV then (1 : ℝ) else -1) * ffp a b h c e k s t (v 0) (v 1) (v 2) i ∨
       (0 ≤ (if i ∈ upV then (1 : ℝ) else -1) * ffp a b h c e k s t (v 0) (v 1) (v 2) i ∧
         0 < (if i ∈ upV then (1 : ℝ) else -1) * ffp a b h c e k s t (d 0) (d 1) (d 2) i)) :

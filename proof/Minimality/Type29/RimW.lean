@@ -42,7 +42,7 @@ section geom
 variable {x : Fin 7 → ℝ³}
 
 /-- **Four statements for the ten failure modes of 12364**, at any view of the closed cone with a direction `d` into the open cone. -/
-theorem modesW (N : NF29 x) (hN : IsLocalNopert (univ.image x)) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) {v d : Fin 3 → ℝ}
+theorem modesW (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) {v d : Fin 3 → ℝ}
     (hv : ∀ i, 0 < (if i ∈ upW then (1 : ℝ) else -1) * ffp a b h c e k s t (v 0) (v 1) (v 2) i ∨
       (0 ≤ (if i ∈ upW then (1 : ℝ) else -1) * ffp a b h c e k s t (v 0) (v 1) (v 2) i ∧
         0 < (if i ∈ upW then (1 : ℝ) else -1) * ffp a b h c e k s t (d 0) (d 1) (d 2) i)) :
@@ -142,7 +142,7 @@ private theorem z64 (N : NF29 x) (hOB : OB6 x) {a b h c e k s t : ℝ} (L : Lt N
   linarith [mul_nonneg hsg.le p3]
 
 /-- **`z1 ≤ z2` at the view `x5 - x6`** (rim 1235), for `k ≤ 1 + c` and `q < 0`. -/
-theorem row12_C (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
+theorem row12_C (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (ht1 : t < 1) (h1 : h ≤ 1) (hg : k ≤ 1 + c)
     (hq : a * (1 - k) - c * (1 - h) < 0) (hu1 : 0 ≤ s * (k * b + h * e) - (1 - t) * (k * a - h * c)) :
     ⟪x 1 - x 2, x 5 - x 6⟫ ≤ 0 := by
@@ -188,7 +188,7 @@ theorem row12_C (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha2 : N.a2 < 0
     · right; constructor <;> simp [rimSgn, ffp] <;> linarith
 
 /-- The rows 0, 1 and 0, 2 of the rim 0142 at the line of the facets 015 and 023, `p = -F1 x F2`. -/
-private theorem rows_p (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
+private theorem rows_p (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (hL : h < a) (h1 : h ≤ 1) (hb : b - 1 < a - h) (hJ : h * c < a * (k - 1)) :
     ⟪x 1, Y N (a * (a * (1 - k) - c * (1 - h))) (-(h * (a * e + b * c) + a * (b * (1 - k) + e * (1 - h)))) (-(h * (a * (1 - k) - c * (1 - h))))⟫ ≤
       ⟪x 0, Y N (a * (a * (1 - k) - c * (1 - h))) (-(h * (a * e + b * c) + a * (b * (1 - k) + e * (1 - h)))) (-(h * (a * (1 - k) - c * (1 - h))))⟫ ∧
@@ -258,7 +258,7 @@ private theorem rows_p (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha2 : N
   exact ⟨r1, r2⟩
 
 /-- **`0 ≤ ⟪vW, p⟫`**, `p = -F1 x F2`, `P = a e - b J`: both rows of `rows_p`. -/
-theorem row_vp (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
+theorem row_vp (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (hL : h < a) (h1 : h ≤ 1) (hb : b - 1 < a - h) (hJ : h * c < a * (k - 1)) :
     0 ≤ ⟪Y N (k * a - h * c) (-(k * b + h * e)) 0, Y N (a * (a * (1 - k) - c * (1 - h)))
       (-(h * (a * e + b * c) + a * (b * (1 - k) + e * (1 - h)))) (-(h * (a * (1 - k) - c * (1 - h))))⟫ := by
@@ -274,7 +274,7 @@ theorem row_vp (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha2 : N.a2 < 0)
   exact add_nonneg (mul_nonneg (sub_nonneg.2 hhk.le) (sub_nonneg.2 r1)) (mul_nonneg H.hh.le (sub_nonneg.2 r2))
 
 /-- **The rim 12364 at `vW`, given `z2 < z1` there** and `K3`: the remaining statements follow from `row_vp`. -/
-theorem core_false (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
+theorem core_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (h1 : h ≤ 1) (hg : k ≤ 1 + c) (hb : b - 1 < a - h)
     (T6 : 0 < s * (b * (1 - k) + e * (1 - h)) + t * (a * (1 - k) - c * (1 - h)) + (a * e + b * c))
     (hJ : h * c < a * (k - 1)) (hu1 : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c))

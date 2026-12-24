@@ -385,15 +385,15 @@ theorem split_strict_rupert {k : ℕ} [NeZero k] (F : S0xFac m S x) (hx : Functi
     (hseg : NoBetween x) {c : ZMod k → Fin n} (hc : Function.Injective c) (hk : 3 ≤ k)
     {pat : Fin m → Bool} (hcyc : S0xCycOK S c pat) {w₀ : ℝ³} (hfs : StrictFac F pat w₀)
     (a cc : ZMod k) (σ : ℝ) (hca : cc ≠ a) (hca1 : cc ≠ a + 1)
-    (hrows : SplitRows (fun i => x (c i)) w₀ a cc σ) : IsLocallyRupert (univ.image x) := by
+    (hrows : SplitRows (fun i => x (c i)) w₀ a cc σ) : HasInwardMotion (univ.image x) := by
   rcases rim_of_fac F hx hc hk hcyc hfs with h | h
   · obtain ⟨w, hw, hf⟩ := split_core hk x hx hseg c hc w₀ h a cc σ hca hca1 hrows
-    exact FreeAt.isLocallyRupert hw hf
+    exact FreeAt.hasInwardMotion hw hf
   · have hc' : Function.Injective fun i : ZMod k => c (-i) := fun i j h => neg_injective (hc h)
     obtain ⟨w, hw, hf⟩ := split_core hk x hx hseg _ hc' w₀ h (-a - 1) (-cc) σ
       (fun e => hca1 (by linear_combination -e)) (fun e => hca (by linear_combination -e))
       (splitRows_rev (X := fun i => x (c i)) hrows)
-    exact FreeAt.isLocallyRupert hw hf
+    exact FreeAt.hasInwardMotion hw hf
 
 /-- **Split leaf at a menu or line view `u`** (facings lex at `(u, v)`, as `s0x_tope_rupert`;
 rows strict at `u`).  The actual view is `u + ε v`, then a further small perturbation. -/
@@ -401,7 +401,7 @@ theorem split_tope_rupert {k : ℕ} [NeZero k] (F : S0xFac m S x) (hx : Function
     (hseg : NoBetween x) {c : ZMod k → Fin n} {pat : Fin m → Bool} {u : ℝ³} (v : ℝ³)
     (hc : Function.Injective c) (hk : 3 ≤ k) (hcyc : S0xCycOK S c pat) (hfac : S0xFacOK F pat u v)
     (a cc : ZMod k) (σ : ℝ) (hca : cc ≠ a) (hca1 : cc ≠ a + 1)
-    (hrows : SplitRows (fun i => x (c i)) u a cc σ) : IsLocallyRupert (univ.image x) := by
+    (hrows : SplitRows (fun i => x (c i)) u a cc σ) : HasInwardMotion (univ.image x) := by
   have hF : ∀ᶠ ε in 𝓝[>] (0 : ℝ), StrictFac F pat (u + ε • v) := by
     refine eventually_all.2 fun t => ?_
     obtain ⟨h1, h2⟩ := hfac t
@@ -421,7 +421,7 @@ theorem split_tope_rupert' {k : ℕ} [NeZero k] (F : S0xFac m S x) (hx : Functio
     (hseg : NoBetween x) {c : ZMod k → Fin n} {pat : Fin m → Bool} {u : ℝ³}
     (hc : Function.Injective c) (hk : 3 ≤ k) (hcyc : S0xCycOK S c pat) (ht : S0xTope F pat u)
     (a cc : ZMod k) (σ : ℝ) (hca : cc ≠ a) (hca1 : cc ≠ a + 1)
-    (hrows : SplitRows (fun i => x (c i)) u a cc σ) : IsLocallyRupert (univ.image x) := by
+    (hrows : SplitRows (fun i => x (c i)) u a cc σ) : HasInwardMotion (univ.image x) := by
   obtain ⟨v, hv⟩ := ht
   exact split_tope_rupert F hx hseg v hc hk hcyc hv a cc σ hca hca1 hrows
 
@@ -462,7 +462,7 @@ theorem split_lex2_rupert {k : ℕ} [NeZero k] (F : S0xFac m S x) (hx : Function
     (hfac : ∀ t, (pat t = true → LP3 ⟪F.N t, u⟫ ⟪F.N t, d⟫ ⟪F.N t, w⟫) ∧
       (pat t = false → LP3 (-⟪F.N t, u⟫) (-⟪F.N t, d⟫) (-⟪F.N t, w⟫)))
     (a cc : ZMod k) (σ : ℝ) (hca : cc ≠ a) (hca1 : cc ≠ a + 1)
-    (hrows : LexRows (fun i => x (c i)) u d a cc σ) : IsLocallyRupert (univ.image x) := by
+    (hrows : LexRows (fun i => x (c i)) u d a cc σ) : HasInwardMotion (univ.image x) := by
   have e1 : ∀ ε : ℝ, ∀ p : ℝ³, ⟪p, u + ε • d⟫ = ⟪p, u⟫ + ε * ⟪p, d⟫ := by
     intro ε p; rw [inner_add_right, real_inner_smul_right]
   have hfacev : ∀ᶠ ε in 𝓝[>] (0 : ℝ), S0xFacOK F pat (u + ε • d) w := by

@@ -66,16 +66,16 @@ def LetterOK (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
 theorem letterOK_of_letter025 {F : S0xFac 9 s0x_S24 x} (hL : Letter025 x F) : LetterOK x F :=
   ⟨hL.2.2.2.2.1, hL.2.2.2.2.2.1, hL.2.2.2.2.2.2.1, letter025_not_fail hL⟩
 
-/-- **The letter closes.**  `LetterOK` at a core-rest point makes the point locally Rupert
+/-- **The letter closes.**  `LetterOK` at a core-rest point gives the point an inward motion
 (`G0c_lc025_or_fail`: `LCTriAny`, `LexAny` excluded, failure and tie by hypothesis). -/
 theorem rupert_of_letterOK {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hL : LetterOK x F) : IsLocallyRupert (univ.image x) := by
+    (hL : LetterOK x F) : HasInwardMotion (univ.image x) := by
   have hFC := noFC hCR
   obtain ⟨hO, -, -, -, hs, ht, hx3, -⟩ := hCR
   obtain ⟨hf1, hf5, hT, hnf⟩ := hL
   rcases G0c_lc025_or_fail hO hs ht hx3 hFC hf1 hf5 with h | h | h | h
-  · exact isLocallyRupert_of_LCTriAny F h
-  · exact T24.RCell.lexAny_isLocallyRupert F h
+  · exact hasInwardMotion_of_LCTriAny F h
+  · exact T24.RCell.lexAny_hasInwardMotion F h
   · exact absurd h hnf
   · exact absurd h hT
 
@@ -87,12 +87,12 @@ def B1LCorner7 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
   B1LCorner6 x F ∧ ¬ LetterOK x F ∧ ¬ LetterOK (x ∘ pi24) (sym24 F)
 
 theorem b1l_closed7 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hL1b : BoxL1b x F) (hc : ¬ B1LCorner7 x F) : IsLocallyRupert (univ.image x) := by
+    (hL1b : BoxL1b x F) (hc : ¬ B1LCorner7 x F) : HasInwardMotion (univ.image x) := by
   by_contra hR
   have h6 : B1LCorner6 x F := by
     by_contra h
     exact hR (b1l_closed6 F hCR hL1b h)
   refine hc ⟨h6, fun L => hR (rupert_of_letterOK hCR L), fun L => hR ?_⟩
-  exact isLocallyRupert_of_comp_pi24 (rupert_of_letterOK (coreRest_mirror hCR hR) L)
+  exact hasInwardMotion_of_comp_pi24 (rupert_of_letterOK (coreRest_mirror hCR hR) L)
 
 end Minimality.G13Corner7Proof

@@ -8,6 +8,14 @@
 #include "bignum/big-overloads.h"
 #include "solid.h"
 
+// A solid.h that defines SOLID_STRICT_LEAVES asks for certificate leaves with a positive slack (Lean's Box.ValidBy 0).
+// They also exclude the fits with contact.
+#ifdef SOLID_STRICT_LEAVES
+static constexpr bool kStrictLeaves = true;
+#else
+static constexpr bool kStrictLeaves = false;
+#endif
+
 namespace solve5d {
 
 namespace {
@@ -269,7 +277,8 @@ std::optional<rows5d::Leaf> Solver::TryLeaf(const Node &node) {
   if (s.triple >= 0 && s.margin > 0) {
     bool ok = true;
     if (opt_.exact_check) {
-      ok = exact5d::Valid(cert5d::ExactGlobalBox(pool, s, node.tri, node.box, job_.chart, atlas_->Root(job_.t)));
+      const auto gb = cert5d::ExactGlobalBox(pool, s, node.tri, node.box, job_.chart, atlas_->Root(job_.t));
+      ok = exact5d::Valid(gb) && (!kStrictLeaves || exact5d::DisplacementSlack(gb) > BigRat(0));
       if (!ok) stats_.exact_rejects++;
     }
     if (ok) {
@@ -282,8 +291,11 @@ std::optional<rows5d::Leaf> Solver::TryLeaf(const Node &node) {
   if (m.triples.size() < 2 || !(m.margin > 0)) return std::nullopt;
   const std::vector<BigRat> weights = cert5d::RationalWeights(m.w);
   if (opt_.exact_check &&
-      !exact5d::Valid(cert5d::ExactMixedBox(pool, m.triples, m.inner, weights, node.tri, node.box,
-                                            job_.chart, atlas_->Root(job_.t)))) {
+      [&] {
+        const auto mb = cert5d::ExactMixedBox(pool, m.triples, m.inner, weights, node.tri, node.box,
+                                              job_.chart, atlas_->Root(job_.t));
+        return !(exact5d::Valid(mb) && (!kStrictLeaves || exact5d::DisplacementSlack(mb) > BigRat(0)));
+      }()) {
     stats_.exact_rejects++;
     return std::nullopt;
   }

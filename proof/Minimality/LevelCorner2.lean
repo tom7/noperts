@@ -23,7 +23,7 @@ namespace Minimality.Split.LevelCorner
 open Minimality.Split
 open Minimality.Split.Corner (U U_ne row_A)
 open Minimality (pt pt_zero pt_one pt_two cross IsFrame orthoFrameMat orthoFrameMat_apply
-  isLocallyRupert_of_frame_image)
+  hasInwardMotion_of_frame_image)
 
 /-- `a e + b` is eventually positive as `e → ∞` when `a ≥ 0` and `b > 0` in case `a = 0`. -/
 private theorem lc2_ev_affine (a b : ℝ) (ha : 0 ≤ a) (hb : a = 0 → 0 < b) :
@@ -187,10 +187,10 @@ private theorem level_core2_rupert {n : ℕ} (x : Fin n → ℝ³) (c J M P W : 
     (hNj : ∀ i, i ≠ J → x i 1 < L ∨
       (x i 1 = L ∧ 0 < x i 2 ∧ x i 2 * x W 0 ≤ x W 2 * x i 0))
     (hW1 : x W 1 = 0) (hW2 : H < x W 2) (hWu : ∀ i, i ≠ W → x i 1 = 0 → x i 2 ≤ H) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   obtain ⟨s, hs⟩ :=
     (level_core2 x c J M P W L H hL hH hc hJ hM hQ hD hP1 hP2 hNj hW1 hW2 hWu).exists
-  exact FreeAt.isLocallyRupert (U_ne s) hs
+  exact FreeAt.hasInwardMotion (U_ne s) hs
 
 /-- **Level Corner Slide Lemma with several level points, Euclidean form.**  As
 `level_corner_euclid`, but instead of a unique level point: every point `i ≠ J` is short of `J`
@@ -208,7 +208,7 @@ theorem level_corner_euclid2 {n : ℕ} (x : Fin n → ℝ³) (c J M P W : Fin n)
         ⟪x i - x c, f⟫ * ⟪x W - x c, g⟫ ≤ ⟪x W - x c, f⟫ * ⟪x i - x c, g⟫))
     (hWe : ⟪x W - x c, e⟫ = 0) (hWf : ⟪f, f⟫ < ⟪x W - x c, f⟫)
     (hWu : ∀ i, i ≠ W → ⟪x i - x c, e⟫ = 0 → ⟪x i - x c, f⟫ ≤ ⟪f, f⟫) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   classical
   have hL : 0 < ‖e‖ := norm_pos_iff.2 he0
   have hH : 0 < ‖f‖ := norm_pos_iff.2 hf0
@@ -226,7 +226,7 @@ theorem level_corner_euclid2 {n : ℕ} (x : Fin n → ℝ³) (c J M P W : Fin n)
     · rw [hB, hC, real_inner_smul_left, real_inner_smul_right, hef]; ring
   set d : Fin n → ℝ³ := fun i => pt (‖g‖⁻¹ * ⟪x i - x c, g⟫) (‖e‖⁻¹ * ⟪x i - x c, e⟫)
     (‖f‖⁻¹ * ⟪x i - x c, f⟫) with hd
-  have hcR : IsLocallyRupert (univ.image d) := by
+  have hcR : HasInwardMotion (univ.image d) := by
     refine level_core2_rupert d c J M P W ‖e‖ ‖f‖ hL hH ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
     · simp [hd]
     · simp only [hd, he, hee, heg, hef, mul_zero]
@@ -266,7 +266,7 @@ theorem level_corner_euclid2 {n : ℕ} (x : Fin n → ℝ³) (c J M P W : Fin n)
       have := hWu i hi h0'
       rw [hff] at this
       rw [inv_mul_le_iff₀ hH]; linarith only [this]
-  apply isLocallyRupert_of_frame_image (univ.image x) (v := x c) hFr
+  apply hasInwardMotion_of_frame_image (univ.image x) (v := x c) hFr
   rw [Finset.image_image]
   convert hcR using 2
   funext i

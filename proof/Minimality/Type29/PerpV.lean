@@ -238,7 +238,7 @@ private theorem rimM01463_local (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.face
       rcases hz with h01 | h03 <;> linarith
 
 /-- Local copy of `PlanarRegion.rowE` (equation `(6)`). -/
-private theorem rowE_local (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (L : Lt N a b h c e k s t)
+private theorem rowE_local (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (L : Lt N a b h c e k s t)
     (hs : 0 ≤ s - 1) (ht : 0 < t)
     (g4 : h * e < k * (1 - b)) (g6 : 0 < (1 + c - k) * (1 - b) - e * (a - h))
     (h5 : ⟪x 5 - x 1, x 0 - x 5⟫ < 0) :
@@ -246,7 +246,7 @@ private theorem rowE_local (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (L :
   by_contra hcon
   push Not at hcon
   obtain ⟨h4, h03⟩ := hcon
-  have hn : ¬ LexAny29 (s0x_fac29 N.facets) := fun hlex => hN.2 (Minimality.Gen.lexAny_isLocallyRupert _ N.inj hlex)
+  have hn : ¬ LexAny29 (s0x_fac29 N.facets) := fun hlex => hN.2 (Minimality.Gen.lexAny_hasInwardMotion _ N.inj hlex)
   have hD : 0 < N.D ^ 2 := stageG_D2pos N
   have eW : x 0 - x 5 = Y N a (1 - b) (-h) := by
     simp only [Y]; rw [L.ha, L.hb, L.hh, N.x0, N.x1, N.x3, N.x4, N.x5]; simp only [nfP]; module
@@ -475,7 +475,7 @@ set_option maxHeartbeats 1600000 in
 /-- Step 5 of `perpV_core`: `Z . V <= 0`, by the lex view `(V, Y, -X)` on rims 14235 and 1235. -/
 private lemma perpV_zv_nonpos
     (x : Fin 7 → Euc(3)) (a b h c e k s t : ℝ) (N : NF29 x) :
-    (IsLocalNopert (image x univ)) →
+    (IsFirstOrderNopert (image x univ)) →
     (Lt N a b h c e k s t) →
     (Cvx a b h c e k s t) →
     (1 < s) →
@@ -657,13 +657,13 @@ private lemma perpV_zv_nonpos
       have : ⟪x 5 - x 1, -(x 5 - x 1)⟫ = -YY := by rw [inner_neg_right]
       rw [inner_sub_left] at this; linarith
     rcases lt_or_ge ⟪(s0x_fac29 N.facets).N 4, -(h • V)⟫ 0 with hf4_lt | hf4_ge
-    · exact hN.2 (Minimality.Gen.lexAny_isLocallyRupert _ N.inj
+    · exact hN.2 (Minimality.Gen.lexAny_hasInwardMotion _ N.inj
         (rim14235 N hf0 hf1 hf1' hf1'' hf2 hf3 hf4_lt hf5 hf6 hf7 hf8 z14 z21 z31 z51 z51'))
     · have hf4 : 0 < ⟪(s0x_fac29 N.facets).N 4, -(h • V)⟫ ∨
           (⟪(s0x_fac29 N.facets).N 4, -(h • V)⟫ = 0 ∧ 0 < ⟪(s0x_fac29 N.facets).N 4, -(x 5 - x 1)⟫) :=
         hf4_ge.lt_or_eq.imp id fun heq => ⟨heq.symm, by
           rw [Fq2 4, ffp_4]; exact mul_pos hD (by linarith [H.hk])⟩
-      exact hN.2 (Minimality.Gen.lexAny_isLocallyRupert _ N.inj
+      exact hN.2 (Minimality.Gen.lexAny_hasInwardMotion _ N.inj
         (rim1235 N hf0 hf1 hf1' hf1'' hf2 hf3 hf4 hf5 hf6 hf7 hf8 z21 z31 z51))
   exact hZV
 
@@ -671,7 +671,7 @@ set_option maxHeartbeats 1600000 in
 /-- Step 6 of `perpV_core`: `a v_Y <= b |Y|^2` (that is, `v <= b / a`), by `PRows.exchange2`. -/
 private lemma perpV_v_le
     (x : Fin 7 → Euc(3)) (a b h c e k s t : ℝ) (N : NF29 x) :
-    (IsLocalNopert (image x univ)) →
+    (IsFirstOrderNopert (image x univ)) →
     (OB6 x) →
     (Lt N a b h c e k s t) →
     (Cvx a b h c e k s t) →
@@ -773,7 +773,7 @@ private lemma perpV_v_le
 set_option maxHeartbeats 1600000 in
 /-- Core proof of the perpendicular rows `(4)`, `(5)`, `(7)`, with `DQ ≥ 0` and `h e < k (1 - b)`
     as hypotheses; used by `perpV`, `perpVT` and `PerpV0.perpV0`. -/
-theorem perpV_core (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x)
+theorem perpV_core (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (hs : 1 < s) (hh1 : h ≤ 1) (hhk : h < k) (hha : h < a)
     (hg : 0 < 1 + c - k) (hHM : k * b + h * e < a * e + b * c)
@@ -950,7 +950,7 @@ theorem perpV_core (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x
   exact ⟨hXV_neg, heq7, hZV, hvl⟩
 
 /-- Core proof of the perpendicular rows `(4)`, `(5)`, `(7)`. -/
-private theorem perpVT (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x)
+private theorem perpVT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (hs : 1 < s) (ht : t < 1) (hh1 : h ≤ 1) (hhk : h < k) (hha : h < a)
     (hg : 0 < 1 + c - k) (hHM : k * b + h * e < a * e + b * c)
@@ -992,7 +992,7 @@ private theorem perpVT (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : O
   exact perpV_core N hN hOB L H hs hh1 hhk hha hg hHM hordS hDQ hm1 hg4 hGpos hJ hahs hCP hYP hCY hUY hYT hQP
 
 /-- **`wallPerpV_ofT`**: proves `WallPerpVNT` from `Q58` antecedents. -/
-theorem wallPerpV_ofT (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N)
+theorem wallPerpV_ofT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N)
     (ht : N.t < 1)
     (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) (hGA : ChamberGA.WallGAN N)
     (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →

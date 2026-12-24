@@ -332,7 +332,7 @@ theorem h0_le_one_of_noLex (N : NF29 x) (hD : StageGDomain N) (hn : ¬ LexAny29 
   · exact (g5_neg_of_h2 N hD.ha2 hD.hb0 hg).le
 
 /-- **`h0 ≤ 1` is a hypothesis of type 29.** -/
-theorem h0_le_one (N : NF29 x) (hN : IsLocalNopert (Finset.univ.image x)) (hD : StageGDomain N) : N.h0 ≤ 1 :=
-  h0_le_one_of_noLex N hD fun h => hN.2 (Minimality.Gen.lexAny_isLocallyRupert _ N.inj h)
+theorem h0_le_one (N : NF29 x) (hN : IsFirstOrderNopert (Finset.univ.image x)) (hD : StageGDomain N) : N.h0 ≤ 1 :=
+  h0_le_one_of_noLex N hD fun h => hN.2 (Minimality.Gen.lexAny_hasInwardMotion _ N.inj h)
 
 end Minimality.SlabH0

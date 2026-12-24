@@ -67,7 +67,7 @@ section geom
 variable {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ}
 
 /-- **The exchange at `P = x3 - x4`**: the 0143 comparison at `T` puts `x0` above `x5`. -/
-theorem exchT (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x) (L : Lt N a b h c e k s t)
+theorem exchT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x) (L : Lt N a b h c e k s t)
     (H : Cvx a b h c e k s t) (G : GuardT a b h c e k s t)
     (h3 : 0 < (1 + c - k) * (b - 1) + e * (a - h)) (hT : 0 ≤ ⟪x 3 - x 4, TT x a h c e k⟫) :
     ⟪x 5 - x 6, x 3 - x 4⟫ ≤ 0 ∧ ⟪x 2 - x 0, x 3 - x 4⟫ ≤ 0 := by
@@ -108,7 +108,7 @@ theorem exchT (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x) (L 
   · linarith [E1 hc, up hc.le]
 
 /-- **`L > 0`** for `1 < m`. -/
-theorem L_pos (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x) (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
+theorem L_pos (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x) (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (G : GuardT a b h c e k s t) (h3 : 0 < (1 + c - k) * (b - 1) + e * (a - h)) (h34 : 0 ≤ ⟪x 3 - x 4, TT x a h c e k⟫) :
     0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c) := by
   by_contra hL
@@ -149,7 +149,7 @@ def WallBN (N : NF29 x) : Prop :=
       0 ≤ (1 - N.t) * (-N.a0 * (1 + -N.a2 - N.h2)) + N.s * (-N.b2 * (-N.a0 - N.h0) - N.h0 * (1 + -N.a2 - N.h2)) →
         (1 + -N.a2 - N.h2) * (N.b0 - 1) + -N.b2 * (-N.a0 - N.h0) ≤ 0)
 
-theorem wallB_of (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N) (ht1 : N.t < 1)
+theorem wallB_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (ht1 : N.t < 1)
     (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) (hGA : ChamberGA.WallGAN N) : WallBN N := by
   intro hs hq hhk hJ hne
   have h1 := Minimality.SlabH0.h0_le_one N hN hD

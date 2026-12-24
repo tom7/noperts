@@ -216,7 +216,7 @@ private theorem scalar_kge1_contra
   linarith
 
 /-- **`wallBranchK1_ofT`**: proves `WallBranchK1NT` from `Q58` antecedents. -/
-theorem wallBranchK1_ofT (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N)
+theorem wallBranchK1_ofT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N)
     (ht : N.t < 1)
     (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) (hGA : ChamberGA.WallGAN N)
     (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →

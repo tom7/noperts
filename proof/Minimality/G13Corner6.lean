@@ -158,7 +158,7 @@ private theorem boxA_view_dec (F : S0xFac 9 s0x_S24 x) (u v1 v2 : ℝ³) (hu : u
     (fN3 : LexPos3 ⟪F.N 3, u⟫ ⟪F.N 3, v1⟫ ⟪F.N 3, v2⟫)
     (o20 : zl u v1 v2 (x 2) < zl u v1 v2 (x 0)) (o62 : zl u v1 v2 (x 6) < zl u v1 v2 (x 2))
     (o04 : zl u v1 v2 (x 0) < zl u v1 v2 (x 4)) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   have hinj := Minimality.H24.SAT.inj_of_fac F
   set zz : Fin 7 → Lex (ℝ × Lex (ℝ × ℝ)) := fun i => zl u v1 v2 (x i) with hzz
   have hzinj : ∀ i j : Fin 7, zz i = zz j → i = j := fun i j h => hinj (zl_inj' hd h)
@@ -181,7 +181,7 @@ private theorem rn7_closed_tie (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreR
     (hRN : RN7 x F) (hb7 : 0 < ⟪F.N 7, -F.N 0⟫) (h4W : ⟪F.N 4, V025v x F⟫ < 0)
     (h3W : 0 < ⟪F.N 3, V025v x F⟫)
     (hz26 : ⟪x 2 - x 6, V025v x F⟫ = 0) (hz40 : 0 < ⟪x 4 - x 0, V025v x F⟫)
-    (hz43 : ⟪x 4 - x 3, V025v x F⟫ < 0) : IsLocallyRupert (univ.image x) := by
+    (hz43 : ⟪x 4 - x 3, V025v x F⟫ < 0) : HasInwardMotion (univ.image x) := by
   have hch := chamber24_of_hole hCR
   have hO : OB1 x := hCR.1
   have B := base_of_ob1 F hO
@@ -354,11 +354,11 @@ private theorem zlw_26_lt (F : S0xFac 9 s0x_S24 x) {t : ℝ} (hz : zt x t 2 = zt
   · apply zlw_eq0_lt1 hz
     linarith
 
-/-- **Left regime (rim `0-6-2-5`).**  `0 < t < t4`, `z2 = z6`, `z0 != z5`: locally Rupert, with
+/-- **Left regime (rim `0-6-2-5`).**  `0 < t < t4`, `z2 = z6`, `z0 != z5`: an inward motion, with
 no further depth inequality. -/
 private theorem t26_left (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) {t : ℝ} (h0 : 0 < t) (h6 : t6 x < t)
     (h4 : t < t4 x) (h8 : t < t8 x) (hz : zt x t 2 = zt x t 6) (hne : zt x t 0 ≠ zt x t 5) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   obtain ⟨u1, u2⟩ := zlw_26_lt F hz
   have hinj : ∀ ε : ℝ, ε ≠ 0 → Function.Injective
       (fun i : ZMod 4 => zlw x ε t ((![0, 6, 2, 5] : ZMod 4 → Fin 7) i)) := fun ε hε i j hij => by
@@ -366,15 +366,15 @@ private theorem t26_left (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) {t : ℝ} (h0 
     exact zlw_ne F hε t (fun h => hne' ((by decide : Function.Injective
       (![0, 6, 2, 5] : ZMod 4 → Fin 7)) h)) hij
   rcases lt_or_gt_of_ne hne with h | h
-  · exact isLocallyRupert_rim0625 F hC h0 h6 h4 h8
+  · exact hasInwardMotion_rim0625 F hC h0 h6 h4 h8
       (huni4_A _ (hinj 1 one_ne_zero) u1 (zlw_lt_of_zt_lt 1 t h))
-  · exact isLocallyRupert_rim0625 F hC h0 h6 h4 h8
+  · exact hasInwardMotion_rim0625 F hC h0 h6 h4 h8
       (huni4_B _ (hinj (-1) (by norm_num)) u2 (zlw_lt_of_zt_lt (-1) t h))
 
-/-- **Right regime (rim `0-4-6-2`).**  `t2 < t < o3`, `z2 = z6`, `z0 != z4`: locally Rupert. -/
+/-- **Right regime (rim `0-4-6-2`).**  `t2 < t < o3`, `z2 = z6`, `z0 != z4`: an inward motion. -/
 private theorem t26_right (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) {t : ℝ} (h2 : t2 x < t) (h6 : t6 x < t)
     (ho : t < omega3 x) (h8 : t < t8 x) (hz : zt x t 2 = zt x t 6) (hne : zt x t 0 ≠ zt x t 4) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   obtain ⟨u1, u2⟩ := zlw_26_lt F hz
   have hinj : ∀ ε : ℝ, ε ≠ 0 → Function.Injective
       (fun i : ZMod 4 => zlw x ε t ((![0, 4, 6, 2] : ZMod 4 → Fin 7) i)) := fun ε hε i j hij => by
@@ -382,17 +382,17 @@ private theorem t26_right (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) {t : ℝ} (h2
     exact zlw_ne F hε t (fun h => hne' ((by decide : Function.Injective
       (![0, 4, 6, 2] : ZMod 4 → Fin 7)) h)) hij
   rcases lt_or_gt_of_ne hne with h | h
-  · exact isLocallyRupert_rim0462 F hC h2 h6 ho h8
+  · exact hasInwardMotion_rim0462 F hC h2 h6 ho h8
       (huni4_C _ (hinj (-1) (by norm_num)) (Or.inr ⟨u2, zlw_lt_of_zt_lt (-1) t h⟩))
-  · exact isLocallyRupert_rim0462 F hC h2 h6 ho h8
+  · exact hasInwardMotion_rim0462 F hC h2 h6 ho h8
       (huni4_C _ (hinj 1 one_ne_zero) (Or.inl ⟨u1, zlw_lt_of_zt_lt 1 t h⟩))
 
 /-- **Middle regime (rim `0-4-6-2-5`).**  `t4 < t < t2`, `z2 = z6`, and
-`(z4 < z0 and z2 < z5)` or `(z5 < z0 and z6 < z4)`: locally Rupert. -/
+`(z4 < z0 and z2 < z5)` or `(z5 < z0 and z6 < z4)`: an inward motion. -/
 private theorem t26_mid (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) {t : ℝ} (h4 : t4 x < t) (h6 : t6 x < t)
     (h2 : t < t2 x) (h8 : t < t8 x) (hz : zt x t 2 = zt x t 6)
     (hc : (zt x t 4 < zt x t 0 ∧ zt x t 2 < zt x t 5) ∨ (zt x t 5 < zt x t 0 ∧ zt x t 6 < zt x t 4)) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   obtain ⟨u1, u2⟩ := zlw_26_lt F hz
   have hinj : ∀ ε : ℝ, ε ≠ 0 → Function.Injective
       (fun i : ZMod 5 => zlw x ε t ((![0, 4, 6, 2, 5] : ZMod 5 → Fin 7) i)) := fun ε hε i j hij => by
@@ -400,9 +400,9 @@ private theorem t26_mid (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) {t : ℝ} (h4 :
     exact zlw_ne F hε t (fun h => hne' ((by decide : Function.Injective
       (![0, 4, 6, 2, 5] : ZMod 5 → Fin 7)) h)) hij
   rcases hc with ⟨a, b⟩ | ⟨a, b⟩
-  · exact isLocallyRupert_rim04625 F hC h4 h6 h2 h8
+  · exact hasInwardMotion_rim04625 F hC h4 h6 h2 h8
       (huni5_I _ (hinj 1 one_ne_zero) (zlw_lt_of_zt_lt 1 t a) u1 (zlw_lt_of_zt_lt 1 t b))
-  · exact isLocallyRupert_rim04625 F hC h4 h6 h2 h8
+  · exact hasInwardMotion_rim04625 F hC h4 h6 h2 h8
       (huni5_II _ (hinj (-1) (by norm_num)) u2 (zlw_lt_of_zt_lt (-1) t b) (zlw_lt_of_zt_lt (-1) t a))
 
 /-- **The `t26` good set.**  A circle parameter `t` in the window
@@ -414,8 +414,8 @@ def T26Good (x : Fin 7 → ℝ³) : Prop :=
         (zt x t 5 < zt x t 0 ∧ zt x t 6 < zt x t 4))) ∨
      (t2 x < t ∧ zt x t 0 ≠ zt x t 4))
 
-private theorem isLocallyRupert_of_t26Good (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) (h : T26Good x) :
-    IsLocallyRupert (univ.image x) := by
+private theorem hasInwardMotion_of_t26Good (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) (h : T26Good x) :
+    HasInwardMotion (univ.image x) := by
   obtain ⟨t, h0, h6, h8, ho, hz, hc⟩ := h
   rcases hc with ⟨a, b⟩ | ⟨a, b, c⟩ | ⟨a, b⟩
   · exact t26_left F hC h0 h6 a h8 hz b
@@ -440,10 +440,10 @@ def RH4Rem6 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop := RH4Rem x F 
 def B1LCorner6 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop := RN7m13_6 x F ∨ RH4Rem6 x F
 
 theorem b1l_closed6 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hL1b : BoxL1b x F) (hc : ¬ B1LCorner6 x F) : IsLocallyRupert (univ.image x) := by
+    (hL1b : BoxL1b x F) (hc : ¬ B1LCorner6 x F) : HasInwardMotion (univ.image x) := by
   by_contra hR
   have hC := cbarIn_of_coreRestDomain hCR
-  have hT : ¬ T26Good x := fun h => hR (isLocallyRupert_of_t26Good F hC h)
+  have hT : ¬ T26Good x := fun h => hR (hasInwardMotion_of_t26Good F hC h)
   have h5 : B1LCorner5 x F := by
     by_contra h
     exact hR (b1l_closed5 F hCR hL1b h)

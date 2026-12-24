@@ -17,7 +17,7 @@ public import Minimality.Type24CoverOB1
 
 The four STRICT depth facts
 `z0 < z2`, `z4 < z6`, `z5 < z2`, `z0 < z6` (`z i = ⟪x i, x 6 - x 3⟫`) on the off-band half, from
-the conv-pair rows `A, C, R1, P36, R6 ≥ 0` (not locally Rupert), OB1 and positive definiteness.
+the conv-pair rows `A, C, R1, P36, R6 ≥ 0` (no inward motion), OB1 and positive definiteness.
 
 * Identities (all `ring`): `idS1`, `idS2`, `idF06`, `idI2`, `idI3`,
   `idI4a`, `idI4b`, `idOm1`.
@@ -264,20 +264,20 @@ theorem r6_of_not_rupert_of_Q (H : Facts Y s t)
     (hQ : 0 < (Y 4 0 + Y 4 1 + Y 4 2 - 1) -
       t * ((Y 4 0 - 1) * (Y 5 1 + Y 5 2) - (Y 5 0 - 1) * (Y 4 1 + Y 4 2)))
     (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
-    (hnot : ¬ IsLocallyRupert ((Finset.univ.image Y).image (emb E))) :
+    (hnot : ¬ HasInwardMotion ((Finset.univ.image Y).image (emb E))) :
     0 ≤ pr (Eᵀ * E) (Y 3 - Y 6) (rho4 Y) := by
   obtain ⟨hy_inj, ⟨_, hq₀⟩, hρ_mem⟩ := TailLamPos.rho4_mem_closure_cellSet H hw hg hQ
   have hσ_mem := PStarPivot36.sigma36_mem_closure_convSet H (y := TailLamPos.y0536 Y) rfl rfl rfl rfl
     hy_inj TailLamPos.hy_mem_image hq₀
   by_contra hlt
   push Not at hlt
-  exact hnot (isLocallyRupert_of_conv_pair_closure (by norm_num : 3 ≤ 4) E hE (TailLamPos.y0536 Y)
+  exact hnot (hasInwardMotion_of_conv_pair_closure (by norm_num : 3 ≤ 4) E hE (TailLamPos.y0536 Y)
     hy_inj (Finset.univ.image Y) TailLamPos.hy_mem_image hρ_mem hσ_mem hlt)
 
 /-- **R1, P36** at `0 ≤ LamD` (no `Lam > 0`, `t > 1`, `Om1` guards). -/
 theorem r1p36 (H : Facts Y s t) (hq1 : 1 < Y 3 1) (hLD : 0 ≤ LamD Y)
     (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
-    (hnot : ¬ IsLocallyRupert ((Finset.univ.image Y).image (emb E))) :
+    (hnot : ¬ HasInwardMotion ((Finset.univ.image Y).image (emb E))) :
     0 ≤ pr (Eᵀ * E) (Y 0 - Y 6) (rho1 Y) ∧ 0 ≤ pr (Eᵀ * E) (Y 3 - Y 6) (rho1 Y) := by
   obtain ⟨hw, hXi, hLam, hOm1, _⟩ := guards H hq1 hLD
   exact ⟨LamZeroRows.pstar_ge_of_not_rupert H hw hq1 hXi hLam hOm1 E hE hnot,
@@ -492,12 +492,12 @@ theorem pr_mirror (u v : Fin 3 → ℝ) :
     Fin.isValue, e0, e1, e2, e6, s0, s1, s2]
   ring
 
-theorem gram_of_not_rupert (hE : (frameE x 1 0 2 6).det ≠ 0) (hnot : ¬ IsLocallyRupert (univ.image x)) :
+theorem gram_of_not_rupert (hE : (frameE x 1 0 2 6).det ≠ 0) (hnot : ¬ HasInwardMotion (univ.image x)) :
     ∃ E : Matrix (Fin 3) (Fin 3) ℝ, 0 < E.det ∧ Eᵀ * E = Gm x ∧
-      ¬ IsLocallyRupert ((Finset.univ.image (frameY x 1 0 2 6)).image (emb E)) := by
+      ¬ HasInwardMotion ((Finset.univ.image (frameY x 1 0 2 6)).image (emb E)) := by
   by_contra hcon
   push Not at hcon
-  refine hnot (isLocallyRupert_of_frame x 1 0 2 6 hE fun E hE1 hE2 => hcon E hE1 ?_)
+  refine hnot (hasInwardMotion_of_frame x 1 0 2 6 hE fun E hE1 hE2 => hcon E hE1 ?_)
   rw [hE2, Gm_eq]
 
 end bridge
@@ -505,14 +505,14 @@ end bridge
 /-! ### The x-level theorem (general form) and the restated `OffBandStrict` -/
 
 /-- **General form**: on `CoreRestDomain ∩ Tail` with `0 ≤ Lam2`, `0 ≤ LamD`, `g' < 0`:
-locally Rupert, or the four strict depth facts at `u = x 6 - x 3`. -/
+an inward motion, or the four strict depth facts at `u = x 6 - x 3`. -/
 theorem offBand4 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (hdom : CoreRestDomain x F s t) (hT : Tail x) (hL : 0 ≤ Lam2 x) (hLD : 0 ≤ LamD (Yf x))
     (hg' : gdet (x ∘ pi24) < 0) :
-    IsLocallyRupert (univ.image x) ∨
+    HasInwardMotion (univ.image x) ∨
       (⟪x 0, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫ ∧ ⟪x 4, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫ ∧
        ⟪x 5, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫ ∧ ⟪x 0, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫) := by
-  by_cases hR : IsLocallyRupert (univ.image x)
+  by_cases hR : HasInwardMotion (univ.image x)
   · exact Or.inl hR
   right
   have C := tailCtx_of hdom hT
@@ -535,7 +535,7 @@ theorem offBand4 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
   have hR6 := r6_of_not_rupert_of_Q H hw C.hg hQ E hEp hnotE
   rw [hG] at hR1 hP36 hR6
   -- rows of the mirror: `A`, `C`
-  have hR'' : ¬ IsLocallyRupert (univ.image (x ∘ pi24)) := by rw [image_comp_pi24]; exact hR
+  have hR'' : ¬ HasInwardMotion (univ.image (x ∘ pi24)) := by rw [image_comp_pi24]; exact hR
   have hE' := frameE_det_ne_of_fac G'
   obtain ⟨E', hEp', hG', hnotE'⟩ := gram_of_not_rupert hE' hR''
   have hLD' : 0 ≤ LamD (Yf (x ∘ pi24)) := by rw [(lam_mirror hE).2]; exact hL
@@ -576,7 +576,7 @@ def OffBandTie26 : Prop :=
     CoreRestDomain x F s t → Tail x → ⟪F.N 0, x 3 - x 6⟫ < 0 → 0 ≤ Lam2 x →
       0 ≤ ⟪F.N 2, x 6 - x 3⟫ → 0 ≤ LamD (Yf x) → gdet (x ∘ pi24) < 0 →
       sigma542 F ≤ tau542 F → sigma542 F < 0 → ⟪x 2, x 6 - x 3⟫ = ⟪x 6, x 6 - x 3⟫ →
-      IsLocallyRupert (univ.image x)
+      HasInwardMotion (univ.image x)
 
 theorem offBandStrict_of_tie26 (h : OffBandTie26) : OffBandShape.OffBandStrict := by
   intro x F s t hdom hT hN0 hL hC hLD hg' hst hσ

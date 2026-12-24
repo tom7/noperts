@@ -1061,7 +1061,7 @@ set_option maxHeartbeats 3000000 in
 /-- **`wallK1_ofT`**: proves `WallK1.WallK1NT N` (i.e. `N.h2 < 1`
     on the main side, off the two ties) from root-level hypotheses ONLY, without the tie guard
     `t c ≠ s e`. -/
-theorem wallK1_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsLocalNopert (univ.image x))
+theorem wallK1_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x))
     (hD : StageGDomain N) (ht : N.t < 1)
     (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N)
     (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
@@ -1515,6 +1515,6 @@ theorem wallK1_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsLocalNopert (univ.
     NeedleMotion.needleRows_of_core N hCR hs1 hq hJ hm1ne hha hck hhk hh1 H.he hK_gt_h (hδ_of hs1 hq hJ hm1ne)
       (by linarith only [hgn1, H.ht]) ht hCP_raw hBC_raw
   exact hN.2 (NeedleMotion.k1_needle_motion hR H.hb hε_ub_b ha_lb_b hR_lb hR_ub_b hk_ge hk_ub_b hnu_neg
-    (by rw [sub_div]; exact hw_ub) hSZ hAK' hFar' (hfar_raw hk_ge)).isLocallyRupert
+    (by rw [sub_div]; exact hw_ub) hSZ hAK' hFar' (hfar_raw hk_ge))
 
 end Minimality.H29.WallK1Wrap

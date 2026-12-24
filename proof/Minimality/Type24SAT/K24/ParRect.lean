@@ -25,13 +25,13 @@ variable {x : Fin 7 → ℝ³}
 
 /-- **The rectangle piece of the wall.**  `D` a parallelogram, `E ∥ G`, `05 ⊥ 23` and `05 ⊥ 06`, and the front
 vertices (off `D`) all strictly beyond the plane through `0` orthogonal to `04`, or all strictly short of the plane
-through `4`: locally Rupert (Slide Lemma). -/
-theorem isLocallyRupert_eg_rect (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
+through `4`: an inward motion (Slide Lemma). -/
+theorem hasInwardMotion_eg_rect (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
     (hE : ⟪F.N 4, x 2 - x 3⟫ = 0) (hw : ⟪x 5 - x 0, x 2 - x 3⟫ = 0)
     (hs : ⟪x 5 - x 0, x 6 - x 0⟫ = 0)
     (hSl : (∀ i, i ∉ s0x_S24 3 → 0 < ⟪x i - x 0, x 4 - x 0⟫) ∨
       (∀ i, i ∉ s0x_S24 3 → ⟪x i - x 0, x 4 - x 0⟫ < ⟪x 4 - x 0, x 4 - x 0⟫)) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   have IS := F.inner_sub
   have hx := Minimality.H24.SAT.inj_of_fac F
   set d := x 2 - x 3 with hd

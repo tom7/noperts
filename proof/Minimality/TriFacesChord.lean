@@ -24,7 +24,7 @@ open scoped RealInnerProductSpace
 
 set_option maxHeartbeats 4000000 in
 /-- **Lemma T′ over a vertex, from chains.** -/
-theorem isLocallyRupert_vertex_frame_chord (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
+theorem hasInwardMotion_vertex_frame_chord (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
     {z0 : ℝ}
     (hU1 : ∃ m ca cz, ChainOK Q1 z0 1 m ca cz) (hL1 : ∃ m ca cz, ChainOK Q1 z0 (-1) m ca cz)
     (hU2 : ∃ m ca cz, ChainOK Q2 z0 1 m ca cz) (hL2 : ∃ m ca cz, ChainOK Q2 z0 (-1) m ca cz)
@@ -40,7 +40,7 @@ theorem isLocallyRupert_vertex_frame_chord (O r1 r2 : ℝ²) (hρ : 0 < cross2 r
         ∀ m ca cz n cb dz, ChainOK Q1 z0 1 m ca cz → ChainOK Q2 z0 1 n cb dz →
           a * cb n + b * ca m < ca m * cb n) ∨ (a = ac ∧ b = bc ∧ z = zc)))
     (hfar : ∀ m ca cz n cb dz, ChainOK Q1 z0 1 m ca cz → ChainOK Q2 z0 1 n cb dz → cz m ≠ dz n) :
-    IsLocallyRupert V := by
+    HasInwardMotion V := by
   obtain ⟨m0, ca0, cz0, U1⟩ := hU1
   obtain ⟨n0, cb0, dz0, U2⟩ := hU2
   obtain ⟨m1, ca1, cz1, L1⟩ := hL1
@@ -49,7 +49,7 @@ theorem isLocallyRupert_vertex_frame_chord (O r1 r2 : ℝ²) (hρ : 0 < cross2 r
   -- the core, for a sign `s` and chains `C1` (sign `s`) and `C2` (sign `-s`)
   have core : ∀ (s : ℝ), (s = 1 ∨ s = -1) → ∀ {m n : ℕ} {ca cz cb dz : ℕ → ℝ},
       ChainOK Q1 z0 s m ca cz → ChainOK Q2 z0 (-s) n cb dz → s * dz n < s * cz m →
-      ca m = ca0 m0 → cb n = cb0 n0 → IsLocallyRupert V := by
+      ca m = ca0 m0 → cb n = cb0 n0 → HasInwardMotion V := by
     intro s hs m n ca cz cb dz C1 C2 hAB ea eb
     have hA0 := C1.far_pos
     have hB0 := C2.far_pos
@@ -101,7 +101,7 @@ theorem isLocallyRupert_vertex_frame_chord (O r1 r2 : ℝ²) (hρ : 0 < cross2 r
             cb n * (s * (cb n * (zc - cz m) - bc * (dz n - cz m))) := by
           field_simp; ring
         rw [e]; nlinarith
-    refine isLocallyRupert_triShadow_tilt O r1 r2 hρ C1.one_le C2.one_le s hs hα hβ ca cz cb dz c10.1 c20.1
+    refine hasInwardMotion_triShadow_tilt O r1 r2 hρ C1.one_le C2.one_le s hs hα hβ ca cz cb dz c10.1 c20.1
       (by rw [c10.2, c20.2]) C1.inc C2.inc V (fun l hl => hV1 _ _ (C1.mem l hl))
       (fun l hl => hV2 _ _ (C2.mem l hl)) ?_ hAB
     intro y hy
@@ -168,7 +168,7 @@ theorem edge_core_gen_chord (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : 
     (hVc : ∀ y ∈ V, ∃ a b z, y = oblPt O r1 r2 a b z ∧
       ((b = 0 ∧ Q1 a z) ∨ (a = 0 ∧ Q2 b z) ∨ (0 < a ∧ 0 < b ∧ a * cb n + b * ca m < ca m * cb n) ∨
         (0 < a ∧ 0 < b ∧ a * cb n + b * ca m = ca m * cb n ∧
-          0 < σ * s * (cb n * (z - cz m) - b * (dz n - cz m))))) : IsLocallyRupert V := by
+          0 < σ * s * (cb n * (z - cz m) - b * (dz n - cz m))))) : HasInwardMotion V := by
   have hA0 := C1.far_pos
   have hB0 := C2.far_pos
   have c10 := C1.start; have c20 := C2.start
@@ -214,7 +214,7 @@ theorem edge_core_gen_chord (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : 
     · exact (by rw [← c20.2, ← c20.1]; exact C2.mem 0 (Nat.zero_le _))
   -- the tilt ratio, from the side `σ` of the chord points
   obtain ⟨α, β, hα, hβ, hsg⟩ := exists_tilt_sign hA0 hB0 hσ
-  refine isLocallyRupert_triShadow2_gen_tilt O r1 r2 hρ C1.one_le C2.one_le s hs hα hβ ca cz cb dz c10.1 c20.1
+  refine hasInwardMotion_triShadow2_gen_tilt O r1 r2 hρ C1.one_le C2.one_le s hs hα hβ ca cz cb dz c10.1 c20.1
     (by rw [c10.2, c20.2]; exact hap) C1.inc C2.inc V (fun l hl => hV1 _ _ (C1.mem l hl))
     (fun l hl => hV2 _ _ (C2.mem l hl)) ?_ hmode
   intro y hy
@@ -239,7 +239,7 @@ theorem edge_core_gen_chord (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : 
       fun h => absurd h ha.ne', fun h => absurd h hb.ne', fun h => absurd h ha.ne'⟩
 
 set_option maxHeartbeats 4000000 in
-/-- The core of `isLocallyRupert_edge_frame_chord`, for given chains. -/
+/-- The core of `hasInwardMotion_edge_frame_chord`, for given chains. -/
 theorem edge_core_chord (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
     (s : ℝ) (hs : s = 1 ∨ s = -1) {z1s z2s : ℝ} (hap : s * z2s < s * z1s)
     {m n : ℕ} {ca cz cb dz : ℕ → ℝ}
@@ -255,7 +255,7 @@ theorem edge_core_chord (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ 
     (hV1 : ∀ a z, Q1 a z → oblPt O r1 r2 a 0 z ∈ V) (hV2 : ∀ b z, Q2 b z → oblPt O r1 r2 0 b z ∈ V)
     (hVc : ∀ y ∈ V, ∃ a b z, y = oblPt O r1 r2 a b z ∧
       ((b = 0 ∧ Q1 a z) ∨ (a = 0 ∧ Q2 b z) ∨ (0 < a ∧ 0 < b ∧ a * cb n + b * ca m < ca m * cb n) ∨
-        (a = ac ∧ b = bc ∧ z = zc))) : IsLocallyRupert V := by
+        (a = ac ∧ b = bc ∧ z = zc))) : HasInwardMotion V := by
   -- the side `σ` on which the tilt ratio hides the chord point
   have hsD : s * (cb n * (zc - cz m) - bc * (dz n - cz m)) ≠ 0 :=
     mul_ne_zero (by rcases hs with rfl | rfl <;> norm_num) hch2
@@ -273,7 +273,7 @@ theorem edge_core_chord (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ 
 
 set_option maxHeartbeats 4000000 in
 /-- **Lemma T′ over an edge, from chains.** -/
-theorem isLocallyRupert_edge_frame_chord (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
+theorem hasInwardMotion_edge_frame_chord (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ → ℝ → Prop)
     {zx zx' : ℝ} (hxx : zx < zx')
     (hU1 : ∃ m ca cz, ChainOK Q1 zx' 1 m ca cz) (hL1 : ∃ m ca cz, ChainOK Q1 zx (-1) m ca cz)
     (hU2 : ∃ m ca cz, ChainOK Q2 zx' 1 m ca cz) (hL2 : ∃ m ca cz, ChainOK Q2 zx (-1) m ca cz)
@@ -290,7 +290,7 @@ theorem isLocallyRupert_edge_frame_chord (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 
         ∀ m ca cz n cb dz, ChainOK Q1 zx' 1 m ca cz → ChainOK Q2 zx' 1 n cb dz →
           a * cb n + b * ca m < ca m * cb n) ∨ (a = ac ∧ b = bc ∧ z = zc)))
     (hfar : ∀ m ca cz n cb dz, ChainOK Q1 zx' 1 m ca cz → ChainOK Q2 zx' 1 n cb dz → cz m ≠ dz n) :
-    IsLocallyRupert V := by
+    HasInwardMotion V := by
   obtain ⟨m0, ca0, cz0, U1⟩ := hU1
   obtain ⟨n0, cb0, dz0, U2⟩ := hU2
   have hne := hfar m0 ca0 cz0 n0 cb0 dz0 U1 U2

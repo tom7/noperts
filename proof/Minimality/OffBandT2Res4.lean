@@ -198,19 +198,19 @@ private theorem sig04_mem {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y
     exact h.ge
 
 open Minimality.HeadRowsC0234 in
-/-- **Row N5** on T2: `<x0 - x4, x5 - x2>_G ≥ 0` unless locally Rupert (conv pair on rim 0234 at `rho5`). -/
+/-- **Row N5** on T2: `<x0 - x4, x5 - x2>_G ≥ 0` unless there is an inward motion (conv pair on rim 0234 at `rho5`). -/
 theorem n5_of_not_rupert {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hs1 : 1 < s)
     (hσ : OffBandT2Wire.sigB Y s t = 0) (hτ : 0 ≤ OffBandT2Wire.tauB Y s t)
     (hA4 : 1 < Y 4 0 + Y 4 2)
     (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
-    (hnot : ¬ IsLocallyRupert ((Finset.univ.image Y).image (emb E))) :
+    (hnot : ¬ HasInwardMotion ((Finset.univ.image Y).image (emb E))) :
     0 ≤ ((Eᵀ * E) *ᵥ (Y 0 - Y 4)) ⬝ᵥ (Y 5 - Y 2) := by
   obtain ⟨hX, hF1, hF2⟩ := f12_Y H hs1 hσ hτ hA4
   obtain ⟨hq₀, hρ⟩ := n5Ray_mem H hσ hX hF1 hF2
   have hσ5 := sig04_mem H hq₀
   by_contra hlt
   push Not at hlt
-  exact hnot (isLocallyRupert_of_conv_pair_closure (by norm_num : 3 ≤ 4) E hE (y0234 Y)
+  exact hnot (hasInwardMotion_of_conv_pair_closure (by norm_num : 3 ≤ 4) E hE (y0234 Y)
     (y_inj H) (Finset.univ.image Y) y_mem hρ hσ5 hlt)
 
 /-! ## (3) The 9-row certificate -/
@@ -342,7 +342,7 @@ def OffBandT2Residual4 : Prop :=
       ((⟪x 4, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫ ∧ ⟪x 2, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫) ∨
         (⟪x 5, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫ ∧ ⟪x 6, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫) ∨
         (⟪x 2, x 6 - x 3⟫ = ⟪x 6, x 6 - x 3⟫ ∧ ⟪x 4, x 6 - x 3⟫ ≤ ⟪x 0, x 6 - x 3⟫ ∧
-          ⟪x 5, x 6 - x 3⟫ ≤ ⟪x 0, x 6 - x 3⟫)) → ¬ IsLocallyRupert (univ.image x) →
+          ⟪x 5, x 6 - x 3⟫ ≤ ⟪x 0, x 6 - x 3⟫)) → ¬ HasInwardMotion (univ.image x) →
       (CellA5 (shY (frameY x 1 0 2 6)) ∨ CellA8 (shY (frameY x 1 0 2 6)) ∨
           ∃ lam, CertOK9 (shY (frameY x 1 0 2 6)) lam)
 

@@ -56,18 +56,18 @@ private theorem sUH : ⟪F.N 7, x 3 - x 2⟫ = 0 := by
 end
 
 /-- Rim `![0,5,2,6]` at `(u, d1, d2)`: `U = {D,E,G,H,I}`, `Dn = {A,B,C,F}`. -/
-private theorem isLocallyRupert_rim0526 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (d1 d2 : ℝ³)
+private theorem hasInwardMotion_rim0526 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (d1 d2 : ℝ³)
     (hB : ⟪F.N 1, x 3 - x 2⟫ < 0)
     (hE : LexPos3 ⟪F.N 4, x 3 - x 2⟫ ⟪F.N 4, d1⟫ ⟪F.N 4, d2⟫)
     (hG : LexPos3 ⟪F.N 6, x 3 - x 2⟫ ⟪F.N 6, d1⟫ ⟪F.N 6, d2⟫)
     (hH : LexPos3 ⟪F.N 7, x 3 - x 2⟫ ⟪F.N 7, d1⟫ ⟪F.N 7, d2⟫)
     (hR : RobUniLex (fun i => (⟪x (cQuad32 i), x 3 - x 2⟫, ⟪x (cQuad32 i), d1⟫,
       ⟪x (cQuad32 i), d2⟫))) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   let U0 : Finset (Fin 9) := {3, 4, 6, 7, 8}
   let Dn0 : Finset (Fin 9) := {0, 1, 2, 5}
   have hcyc : S0xCycUD s0x_S24 cQuad32 U0 Dn0 := by decide
-  refine LexCell.isLocallyRupert_of_lexCell (by norm_num : 4 ≤ 4) F
+  refine LexCell.hasInwardMotion_of_lexCell (by norm_num : 4 ≤ 4) F
     (EdgeViewLink.inj_of_fac24 F) inj_cQuad32 hcyc (x 3 - x 2) d1 d2 ?_ ?_ hR
   · intro t ht
     simp only [U0, Finset.mem_insert, Finset.mem_singleton] at ht
@@ -86,18 +86,18 @@ private theorem isLocallyRupert_rim0526 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_
     · exact Or.inl (sUF F)
 
 /-- Rim `![0,5,3,6]` at `(u, d1, d2)`: `U = {D,E,I}`, `Dn = {A,B,C,F,G,H}`. -/
-private theorem isLocallyRupert_rim0536 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (d1 d2 : ℝ³)
+private theorem hasInwardMotion_rim0536 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (d1 d2 : ℝ³)
     (hB : ⟪F.N 1, x 3 - x 2⟫ < 0)
     (hE : LexPos3 ⟪F.N 4, x 3 - x 2⟫ ⟪F.N 4, d1⟫ ⟪F.N 4, d2⟫)
     (hG : LexPos3 (-⟪F.N 6, x 3 - x 2⟫) (-⟪F.N 6, d1⟫) (-⟪F.N 6, d2⟫))
     (hH : LexPos3 (-⟪F.N 7, x 3 - x 2⟫) (-⟪F.N 7, d1⟫) (-⟪F.N 7, d2⟫))
     (hR : RobUniLex (fun i => (⟪x (cQuad23 i), x 3 - x 2⟫, ⟪x (cQuad23 i), d1⟫,
       ⟪x (cQuad23 i), d2⟫))) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   let U0 : Finset (Fin 9) := {3, 4, 8}
   let Dn0 : Finset (Fin 9) := {0, 1, 2, 5, 6, 7}
   have hcyc : S0xCycUD s0x_S24 cQuad23 U0 Dn0 := by decide
-  refine LexCell.isLocallyRupert_of_lexCell (by norm_num : 4 ≤ 4) F
+  refine LexCell.hasInwardMotion_of_lexCell (by norm_num : 4 ≤ 4) F
     (EdgeViewLink.inj_of_fac24 F) inj_cQuad23 hcyc (x 3 - x 2) d1 d2 ?_ ?_ hR
   · intro t ht
     simp only [U0, Finset.mem_insert, Finset.mem_singleton] at ht
@@ -116,18 +116,18 @@ private theorem isLocallyRupert_rim0536 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_
     · exact hH
 
 /-- Rim `![0,5,3,2,6]` at `(u, d1, d2)`: `U = {D,E,H,I}`, `Dn = {A,B,C,F,G}`. -/
-private theorem isLocallyRupert_rim05326 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (d1 d2 : ℝ³)
+private theorem hasInwardMotion_rim05326 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (d1 d2 : ℝ³)
     (hB : ⟪F.N 1, x 3 - x 2⟫ < 0)
     (hE : LexPos3 ⟪F.N 4, x 3 - x 2⟫ ⟪F.N 4, d1⟫ ⟪F.N 4, d2⟫)
     (hG : LexPos3 (-⟪F.N 6, x 3 - x 2⟫) (-⟪F.N 6, d1⟫) (-⟪F.N 6, d2⟫))
     (hH : LexPos3 ⟪F.N 7, x 3 - x 2⟫ ⟪F.N 7, d1⟫ ⟪F.N 7, d2⟫)
     (hR : RobUniLex (fun i => (⟪x (c05326 i), x 3 - x 2⟫, ⟪x (c05326 i), d1⟫,
       ⟪x (c05326 i), d2⟫))) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   let U0 : Finset (Fin 9) := {3, 4, 7, 8}
   let Dn0 : Finset (Fin 9) := {0, 1, 2, 5, 6}
   have hcyc : S0xCycUD s0x_S24 c05326 U0 Dn0 := by decide
-  refine LexCell.isLocallyRupert_of_lexCell (by norm_num : 4 ≤ 5) F
+  refine LexCell.hasInwardMotion_of_lexCell (by norm_num : 4 ≤ 5) F
     (EdgeViewLink.inj_of_fac24 F) inj_c05326 hcyc (x 3 - x 2) d1 d2 ?_ ?_ hR
   · intro t ht
     simp only [U0, Finset.mem_insert, Finset.mem_singleton] at ht
@@ -200,8 +200,8 @@ private theorem seam_pierce {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t 
 private theorem seam_V3 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hB : ⟪F.N 1, x 3 - x 2⟫ < 0) (hE0 : ⟪F.N 4, x 3 - x 2⟫ = 0)
     (h52 : ⟪x 2, x 3 - x 2⟫ < ⟪x 5, x 3 - x 2⟫) (h60 : ⟪x 6, x 3 - x 2⟫ < ⟪x 0, x 3 - x 2⟫)
-    (hγ : 0 < ⟪F.N 6, x 6 - x 0⟫) : IsLocallyRupert (univ.image x) := by
-  refine isLocallyRupert_rim0526 F (x 6 - x 0) (x 6 - x 2) hB ?_ ?_ ?_ ?_
+    (hγ : 0 < ⟪F.N 6, x 6 - x 0⟫) : HasInwardMotion (univ.image x) := by
+  refine hasInwardMotion_rim0526 F (x 6 - x 0) (x 6 - x 2) hB ?_ ?_ ?_ ?_
   · refine Or.inr ⟨hE0, Or.inr ⟨?_, ?_⟩⟩
     · rw [F.inner_sub, F.zero 4 6 (by decide), F.zero 4 0 (by decide), sub_zero]
     · rw [F.inner_sub, F.zero 4 6 (by decide), zero_sub]; exact neg_pos.mpr (F.neg 4 2 (by decide))
@@ -217,8 +217,8 @@ private theorem seam_V3 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
 private theorem seam_V3' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hB : ⟪F.N 1, x 3 - x 2⟫ < 0) (hE0 : ⟪F.N 4, x 3 - x 2⟫ = 0)
     (h52 : ⟪x 2, x 3 - x 2⟫ < ⟪x 5, x 3 - x 2⟫) (h60 : ⟪x 6, x 3 - x 2⟫ < ⟪x 0, x 3 - x 2⟫)
-    (hε : ⟪F.N 4, x 5 - x 2⟫ < 0) : IsLocallyRupert (univ.image x) := by
-  refine isLocallyRupert_rim0526 F (x 2 - x 5) (x 2 - x 0) hB ?_ ?_ ?_ ?_
+    (hε : ⟪F.N 4, x 5 - x 2⟫ < 0) : HasInwardMotion (univ.image x) := by
+  refine hasInwardMotion_rim0526 F (x 2 - x 5) (x 2 - x 0) hB ?_ ?_ ?_ ?_
   · refine Or.inr ⟨hE0, Or.inl ?_⟩
     rw [← neg_sub, inner_neg_right]; exact neg_pos.mpr hε
   · refine Or.inr ⟨sUG F, Or.inr ⟨?_, ?_⟩⟩
@@ -238,8 +238,8 @@ private theorem seam_U4 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (L1 : ⟪x 5, x 3 - x 2⟫ < ⟪x 3, x 3 - x 2⟫ ∨ ⟪x 6, x 3 - x 2⟫ < ⟪x 3, x 3 - x 2⟫ ∨
       ⟪x 6, x 3 - x 2⟫ < ⟪x 0, x 3 - x 2⟫)
     (hε : 0 ≤ ⟪F.N 4, x 5 - x 2⟫) (hac : 0 < ⟪x 5 - x 0, x 5 - x 2⟫) :
-    IsLocallyRupert (univ.image x) := by
-  refine isLocallyRupert_rim0536 F (x 5 - x 2) (x 0 - x 2) hB ?_ ?_ ?_ ?_
+    HasInwardMotion (univ.image x) := by
+  refine hasInwardMotion_rim0536 F (x 5 - x 2) (x 0 - x 2) hB ?_ ?_ ?_ ?_
   · refine Or.inr ⟨hE0, ?_⟩
     rcases hε.lt_or_eq with h | h
     · exact Or.inl h
@@ -266,8 +266,8 @@ private theorem seam_Q1 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (h23 : ⟪x 2, x 3 - x 2⟫ < ⟪x 3, x 3 - x 2⟫) (h52 : ⟪x 2, x 3 - x 2⟫ < ⟪x 5, x 3 - x 2⟫)
     (h60 : ⟪x 6, x 3 - x 2⟫ < ⟪x 0, x 3 - x 2⟫)
     (hγ : ⟪F.N 6, x 6 - x 0⟫ ≤ 0) (hac : 0 < ⟪x 5 - x 0, x 6 - x 0⟫) :
-    IsLocallyRupert (univ.image x) := by
-  refine isLocallyRupert_rim05326 F (x 6 - x 0) (x 6 - x 2) hB ?_ ?_ ?_ ?_
+    HasInwardMotion (univ.image x) := by
+  refine hasInwardMotion_rim05326 F (x 6 - x 0) (x 6 - x 2) hB ?_ ?_ ?_ ?_
   · refine Or.inr ⟨hE0, Or.inr ⟨?_, ?_⟩⟩
     · rw [F.inner_sub, F.zero 4 6 (by decide), F.zero 4 0 (by decide), sub_zero]
     · rw [F.inner_sub, F.zero 4 6 (by decide), zero_sub]; exact neg_pos.mpr (F.neg 4 2 (by decide))
@@ -294,8 +294,8 @@ private theorem seam_A {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hB : ⟪F.N 1, x 3 - x 2⟫ < 0) (hE0 : ⟪F.N 4, x 3 - x 2⟫ = 0)
     (h5 : ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫)
     (h60 : ⟪x 6, x 3 - x 2⟫ < ⟪x 0, x 3 - x 2⟫) (h30 : ⟪x 3, x 3 - x 2⟫ < ⟪x 0, x 3 - x 2⟫) :
-    IsLocallyRupert (univ.image x) := by
-  refine isLocallyRupert_mid_viewA_g0 F hB hE0 (LexCell.robUniLex_four_of_mixed
+    HasInwardMotion (univ.image x) := by
+  refine hasInwardMotion_mid_viewA_g0 F hB hE0 (LexCell.robUniLex_four_of_mixed
     ⟨(2, 1), by decide, lexLt_s181 ?_⟩ ⟨(0, 3), by decide, lexLt_s181 ?_⟩)
   · simpa [cQuad23, h5] using h30
   · simpa [cQuad23] using h60
@@ -306,9 +306,9 @@ private theorem seam_P {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (h5 : ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫)
     (h52 : ⟪x 2, x 3 - x 2⟫ < ⟪x 5, x 3 - x 2⟫)
     (h60 : ⟪x 6, x 3 - x 2⟫ < ⟪x 0, x 3 - x 2⟫) (h40 : ⟪x 4, x 3 - x 2⟫ < ⟪x 0, x 3 - x 2⟫) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   have h64 := g0_z6_lt_z4 F hB hE0 h60.le
-  refine isLocallyRupert_mid_viewP_g0 F hB hE0 (robUniLex_pent_top _ (lexLt_s181 ?_) (lexLt_s181 ?_)
+  refine hasInwardMotion_mid_viewP_g0 F hB hE0 (robUniLex_pent_top _ (lexLt_s181 ?_) (lexLt_s181 ?_)
     (lexLt_s181 ?_) (lexLt_s181 ?_) (lexLt_s181 ?_) (lexLt_s181 ?_) (lexLt_s181 ?_))
   · simpa [cPent32] using h52
   · simpa [cPent32] using h40
@@ -326,15 +326,15 @@ def MidG0SeamR : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t
   ⟪F.N 6, x 6 - x 0⟫ ≤ 0 → 0 ≤ ⟪F.N 4, x 5 - x 2⟫ →
   ⟪x 5 - x 0, x 5 - x 2⟫ ≤ 0 → ⟪x 5 - x 0, x 6 - x 0⟫ ≤ 0 →
   ⟪x 0, x 3 - x 2⟫ ≤ ⟪x 3, x 3 - x 2⟫ → ⟪x 0, x 3 - x 2⟫ ≤ ⟪x 4, x 3 - x 2⟫ →
-  IsLocallyRupert (univ.image x)
+  HasInwardMotion (univ.image x)
 
 /-- The `T056` part of the seam at `g = 0` (`z5 = z6 = z0`). -/
 def MidG0SeamT056 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
   MidShape x F s t → gdet x = 0 → ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫ →
-  ⟪x 6, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫ → IsLocallyRupert (univ.image x)
+  ⟪x 6, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫ → HasInwardMotion (univ.image x)
 
 /-- `MidG0SeamT056` discharged via `MidT056ObtusePlug` (when `0 ≤ L2`) and
-`isLocallyRupert_rim0536` at `l • (x 5 - x 2) + (x 6 - x 2)` for small `l > 0` (when `L2 < 0`). -/
+`hasInwardMotion_rim0536` at `l • (x 5 - x 2) + (x 6 - x 2)` for small `l > 0` (when `L2 < 0`). -/
 theorem midG0SeamT056 : MidG0SeamT056 := by
   intro x F s t hM hg h5 h6
   obtain ⟨hdom, hb⟩ := hM
@@ -400,7 +400,7 @@ theorem midG0SeamT056 : MidG0SeamT056 := by
     have h5' : l * L1 ≤ l * |L1| := mul_le_mul_of_nonneg_left h4 hl.le
     linarith
   let d1 : ℝ³ := l • (x 5 - x 2) + (x 6 - x 2)
-  refine isLocallyRupert_rim0536 F d1 0 hB ?_ ?_ ?_ ?_
+  refine hasInwardMotion_rim0536 F d1 0 hB ?_ ?_ ?_ ?_
   · refine Or.inr ⟨hE0, Or.inl ?_⟩
     dsimp [d1]
     rw [inner_add_right, real_inner_smul_right]
@@ -469,7 +469,7 @@ private theorem midG0Seam_of (oR : MidG0SeamR) (oT : MidG0SeamT056) : MidG0Seam 
 theorem middle_rupert_4 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (hM : MidShape x F s t) (hg : 0 ≤ gdet x)
     (oR : MidG0SeamR) (oT : MidG0SeamT056) (oO : MidT056ObtuseOpen) :
-    IsLocallyRupert (univ.image x) :=
+    HasInwardMotion (univ.image x) :=
   middle_rupert_3 hM hg (midG0Seam_of oR oT) oO
 
 end Minimality.MidG0Seam

@@ -167,7 +167,7 @@ section geom
 variable {x : Fin 7 → ℝ³}
 
 /-- The row 1, 4 of the rim 0143 at the line of the facets 023 and 346. -/
-private theorem row_Drc (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
+private theorem row_Drc (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (hD : D3 a b h c e k s t < 0)
     (hr2 : (s - 1) * (b * (1 - k) + e * (1 - h)) + t * (a * (1 - k) - c * (1 - h)) < 0)
     (T6 : 0 < s * (b * (1 - k) + e * (1 - h)) + t * (a * (1 - k) - c * (1 - h)) + (a * e + b * c))
@@ -202,7 +202,7 @@ private theorem row_Drc (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha2 : 
          · simp [rimSgn, ffp]; linarith)
 
 /-- **`0 ≤ (1 - t) ⟪B, B⟫ + t ⟪B, C⟫`**, i.e. `0 ≤ ⟪x1 - x4, x4 - x6⟫`: the row 1, 4 of the rim 0143 at the line of the facets 023 and 346. -/
-private theorem row_Dc (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
+private theorem row_Dc (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (ht1 : t < 1) (hD : D3 a b h c e k s t < 0)
     (hr2 : (s - 1) * (b * (1 - k) + e * (1 - h)) + t * (a * (1 - k) - c * (1 - h)) < 0)
     (T6 : 0 < s * (b * (1 - k) + e * (1 - h)) + t * (a * (1 - k) - c * (1 - h)) + (a * e + b * c))
@@ -215,7 +215,7 @@ private theorem row_Dc (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : O
   have g8 := mul_pos hsg T6
   simp [ffp]; linarith
 
-theorem w3c_false (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
+theorem w3c_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (ht1 : t < 1) (h1 : h ≤ 1) (hg : k ≤ 1 + c) (hb : b - 1 < a - h)
     (T6 : 0 < s * (b * (1 - k) + e * (1 - h)) + t * (a * (1 - k) - c * (1 - h)) + (a * e + b * c))
     (R : RegionW3c a b h c e k s t) : False := by
@@ -386,7 +386,7 @@ theorem w3c_false (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x)
 def WallJTieN (N : NF29 x) : Prop :=
   1 ≤ N.s → N.h0 * -N.a2 ≤ -N.a0 * (N.h2 - 1) → N.t * -N.a2 = N.s * -N.b2 → False
 
-theorem wallJTie_of (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N) (ht1 : N.t < 1)
+theorem wallJTie_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (ht1 : N.t < 1)
     (hMH : ChamberMH.WallMHN N) : WallJTieN N := by
   intro hs1 hJ htie
   have h1 := Minimality.SlabH0.h0_le_one N hN hD

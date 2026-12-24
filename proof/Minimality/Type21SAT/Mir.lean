@@ -57,9 +57,9 @@ theorem chir_mir (x : Fin 7 → ℝ³) :
   rw [← mir_sub, ← mir_sub, ← mir_sub, mir_det3]
 
 /-- **Case A, both chiralities.**  If the numbered clauses of core A are unsatisfiable, every shape with `Facets21 x`
-and `D`, `H` not parallel is locally Rupert (the other chirality by the reflection). -/
+and `D`, `H` not parallel has an inward motion (the other chirality by the reflection). -/
 theorem caseA_all (hA : CoreUnsatA) {x : Fin 7 → ℝ³} (T : Facets21 x)
-    (hDH : ¬ ∃ r : ℝ, T.f046.N = r • T.f235.N) : IsLocallyRupert (univ.image x) := by
+    (hDH : ¬ ∃ r : ℝ, T.f046.N = r • T.f235.N) : HasInwardMotion (univ.image x) := by
   by_cases hc : 0 < det3 (x 0 - x 2) (x 3 - x 2) (x 6 - x 2)
   · exact caseA_of_unsat_T hA T hc hDH
   · have hne := T.det_ne
@@ -67,7 +67,7 @@ theorem caseA_all (hA : CoreUnsatA) {x : Fin 7 → ℝ³} (T : Facets21 x)
       lt_of_le_of_ne (not_lt.mp hc) hne
     have hc' : 0 < det3 (mir (x 0) - mir (x 2)) (mir (x 3) - mir (x 2)) (mir (x 6) - mir (x 2)) := by
       rw [chir_mir]; linarith
-    refine isLocallyRupert_of_mir (caseA_of_unsat_T hA T.mir' hc' ?_)
+    refine hasInwardMotion_of_mir (caseA_of_unsat_T hA T.mir' hc' ?_)
     rintro ⟨r, hr⟩
     apply hDH
     refine ⟨r, ?_⟩

@@ -191,7 +191,7 @@ end
 open Minimality.T24 Minimality.T24.SAT in
 theorem middle_rupert_8 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (hM : MidShape x F s t) (hg : 0 ≤ gdet x) (oR6 : MidG0SeamR.MidG0SeamR6) :
-    IsLocallyRupert (univ.image x) :=
+    HasInwardMotion (univ.image x) :=
   middle_rupert_7 hM hg oR6 midG0SeamRT1H_proof
 
 end Minimality.MidG0SeamT1B

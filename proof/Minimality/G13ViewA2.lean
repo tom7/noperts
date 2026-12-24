@@ -325,7 +325,7 @@ with the lower levels positive). -/
 private theorem g13_viewA_rupert_noAltLex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
     (hc : 1 < Yf x 4 2) (hF2 : G13F2 x) (hNA : G13NoAltLex x)
     (hF4 : LexPos3 ⟪F.N 6, uViewA x⟫ ⟪F.N 6, v1A x⟫ ⟪F.N 6, v2A x⟫) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   have hω : 0 < omega4 x := hC.2.1
   obtain ⟨hN7, hN8, hN3⟩ := facings_A F hc
   have hN2 : 0 < ⟪F.N 2, uViewA x⟫ := N2_u0_pos F (by linarith)
@@ -364,7 +364,7 @@ levels negative); unimodality is the named Prop `G13Uni5`.  Orientation handled 
 private theorem g13_viewA_rupert_5rim {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
     (hc : 1 < Yf x 4 2)
     (hN6 : LexPos3 (-⟪F.N 6, uViewA x⟫) (-⟪F.N 6, v1A x⟫) (-⟪F.N 6, v2A x⟫))
-    (hU : G13Uni5 x) : IsLocallyRupert (univ.image x) := by
+    (hU : G13Uni5 x) : HasInwardMotion (univ.image x) := by
   have hω : 0 < omega4 x := hC.2.1
   obtain ⟨hN7, hN8, hN3⟩ := facings_A F hc
   have hN2 : 0 < ⟪F.N 2, uViewA x⟫ := N2_u0_pos F (by linarith)
@@ -405,7 +405,7 @@ private theorem g13_viewA_rupert_5rim {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S2
 private theorem g13_viewA_rupert_all {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
     (hc : 1 < Yf x 4 2) (hF2 : G13F2 x)
     (hA : LPA x (F.N 6) → G13NoAltLex x) (hB : LPA x (-F.N 6) → G13Uni5 x) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   rcases LPv_trich (uViewA x) (v1A x) (v2A x) (F.N 6) with h | h | h
   · exact g13_viewA_rupert_noAltLex F hC hc hF2 (hA h) h
   · refine g13_viewA_rupert_5rim F hC hc ?_ (hB h)
@@ -419,7 +419,7 @@ private theorem g13_viewA_rupert_all {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24
 theorem g13_viewA_rupert_all' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x)
     (hc : 1 < Yf x 4 2) (hF2 : G13F2 x)
     (hA : LPA x (F.N 6) → G13NoAlt x) (hT : G13TieNoAlt x)
-    (hB : LPA x (-F.N 6) → G13NoTwoMax5 x) : IsLocallyRupert (univ.image x) :=
+    (hB : LPA x (-F.N 6) → G13NoTwoMax5 x) : HasInwardMotion (univ.image x) :=
   g13_viewA_rupert_all F hC hc hF2 (fun h => noAltLex_of_noAlt (hA h) hT)
     (fun h => uni5_of_noTwoMax F hC.2.1 (hB h))
 

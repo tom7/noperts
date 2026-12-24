@@ -90,7 +90,7 @@ variable {x : Fin 7 → ℝ³}
 def WallMHN (N : NF29 x) : Prop :=
   1 ≤ N.s → -N.a0 * (1 - N.h2) ≤ -N.a2 * (1 - N.h0) → N.h0 < N.h2 → N.b0 * N.h2 + N.h0 * -N.b2 < -N.a0 * -N.b2 + N.b0 * -N.a2
 
-theorem wallMH_of (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N) (hC : ¬ StageGCells N) (ht1 : N.t < 1)
+theorem wallMH_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (hC : ¬ StageGCells N) (ht1 : N.t < 1)
     (hg : N.a2 + N.h2 ≤ 1) (hP : P1456N N) : WallMHN N := by
   intro hs hq hhk
   by_contra hM

@@ -97,10 +97,10 @@ def split0OK (e pp mask : Nat) (cl : List LitW) : Bool :=
   decide (e < nV ∧ pp < 2 ^ Shape.nF ∧ mask < 2 ^ Shape.nF - 1) && sigOK pp mask sigp && cycChk pp (patCyc.getD pp []) &&
     cycChk pp cyc && coversW cl (splitLits0 e pp mask sigp cyc)
 
-/-- **Soundness of family 40, kind 0**: a menu split rule row that passes the check is true of the real data, if the shape is
-not locally Rupert. -/
+/-- **Soundness of family 40, kind 0**: a menu split rule row that passes the check is true of the real data, if the shape has
+no inward motion. -/
 theorem split0OK_sound {x : Fin 7 → ℝ³} (F : S0xFac Shape.nF fS x) (hx : Function.Injective x)
-    (hNR : ¬ IsLocallyRupert (univ.image x)) (hG : GeoOK (geoF F)) {e pp mask : Nat} {cl : List LitW}
+    (hNR : ¬ HasInwardMotion (univ.image x)) (hG : GeoOK (geoF F)) {e pp mask : Nat} {cl : List LitW}
     (h : split0OK e pp mask cl = true) : HoldsW (rhoW (geoF F)) cl := by
   by_contra hn
   apply hNR
@@ -135,10 +135,10 @@ def split1OK (t f sd pp zs1 : Nat) (cl : List LitW) : Bool :=
   decide (tieParOK t f sd pp zs1) && cycChk pp (patCyc.getD pp []) && cycChk pp cyc &&
     coversW cl (splitLits1 t f sd pp zs1 cyc)
 
-/-- **Soundness of family 40, kind 1**: a tie split rule row that passes the check is true of the real data, if the shape is
-not locally Rupert. -/
+/-- **Soundness of family 40, kind 1**: a tie split rule row that passes the check is true of the real data, if the shape has
+no inward motion. -/
 theorem split1OK_sound {x : Fin 7 → ℝ³} (F : S0xFac Shape.nF fS x) (hx : Function.Injective x)
-    (hNR : ¬ IsLocallyRupert (univ.image x)) (hG : GeoOK (geoF F)) {t f sd pp zs1 : Nat} {cl : List LitW}
+    (hNR : ¬ HasInwardMotion (univ.image x)) (hG : GeoOK (geoF F)) {t f sd pp zs1 : Nat} {cl : List LitW}
     (h : split1OK t f sd pp zs1 cl = true) : HoldsW (rhoW (geoF F)) cl := by
   by_contra hn
   apply hNR

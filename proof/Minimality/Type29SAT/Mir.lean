@@ -82,10 +82,10 @@ theorem isRupert_of_mir {x : Fin 7 → ℝ³} (h : IsRupert (univ.image fun i =>
   funext i
   simp [Mx_lin, mir_mir]
 
-/-- **Being locally Rupert passes to the mirror image.** -/
-theorem isLocallyRupert_of_mir {x : Fin 7 → ℝ³}
-    (h : IsLocallyRupert (univ.image fun i => mir (x i))) : IsLocallyRupert (univ.image x) := by
-  have := isLocallyRupert_image_similarity 0 1 one_ne_zero Mx Mx_mem _ h
+/-- **Having an inward motion passes to the mirror image.** -/
+theorem hasInwardMotion_of_mir {x : Fin 7 → ℝ³}
+    (h : HasInwardMotion (univ.image fun i => mir (x i))) : HasInwardMotion (univ.image x) := by
+  have := hasInwardMotion_image_similarity 0 1 one_ne_zero Mx Mx_mem _ h
   convert this using 1
   rw [Finset.image_image]
   congr 1

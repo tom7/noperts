@@ -558,7 +558,7 @@ theorem arc_not_rupert_m12 {c : Cert} (hc : certCheck V fr m12Params c = true) (
     (by rw [abs_div, abs_of_pos (by norm_num : (0 : ℝ) < 3)]; linarith)
     (by rw [abs_div, abs_of_pos (by norm_num : (0 : ℝ) < 3)]; linarith)
     (by rw [abs_div, abs_of_pos (by norm_num : (0 : ℝ) < 3)]; linarith)
-  refine hG p (xx / 9) ?_ ?_
+  refine (hG p (xx / 9) ?_ ?_).1
   · conv_lhs => rw [dec p.view]
     funext i
     simp only [uR, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]

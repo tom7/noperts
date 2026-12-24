@@ -24,7 +24,7 @@ variable {x : Fin 7 → ℝ³}
 theorem csl5_strict (F : S0xFac 9 s0x_S24 x) (hx : Function.Injective x)
     (h02 : ⟪x 2 - x 5, x 0 - x 5⟫ = 0) (h03 : ⟪x 3 - x 5, x 0 - x 5⟫ = 0) (h23 : ⟪x 2 - x 5, x 3 - x 5⟫ = 0)
     (h1 : ⟪x 1 - x 2, x 2 - x 5⟫ < 0) (h6 : ⟪x 6 - x 2, x 2 - x 5⟫ < 0)
-    (h4 : 0 < ⟪x 4 - x 3, x 3 - x 5⟫) : IsLocallyRupert (univ.image x) := by
+    (h4 : 0 < ⟪x 4 - x 3, x 3 - x 5⟫) : HasInwardMotion (univ.image x) := by
   refine csl_corner F hx 5 2 3 0 6 3 2 (by decide) (by decide) (by decide) h23 h02 h03 (by decide) (by decide)
     (by decide) (by decide) ?_ 4 h4
   intro i hi hi2
@@ -37,7 +37,7 @@ theorem csl5_level (F : S0xFac 9 s0x_S24 x) (hx : Function.Injective x)
     (h02 : ⟪x 2 - x 5, x 0 - x 5⟫ = 0) (h03 : ⟪x 3 - x 5, x 0 - x 5⟫ = 0) (h23 : ⟪x 2 - x 5, x 3 - x 5⟫ = 0)
     (h1 : ⟪x 1 - x 2, x 2 - x 5⟫ = 0) (h6 : ⟪x 6 - x 2, x 2 - x 5⟫ = 0)
     (h46a : ⟪x 4 - x 0, x 6 - x 4⟫ = 0) (h46b : ⟪x 5 - x 0, x 6 - x 4⟫ = 0)
-    (h4 : 0 < ⟪x 4 - x 3, x 3 - x 5⟫) : IsLocallyRupert (univ.image x) := by
+    (h4 : 0 < ⟪x 4 - x 3, x 3 - x 5⟫) : HasInwardMotion (univ.image x) := by
   have ne : ∀ i j : Fin 7, i ≠ j → x i - x j ≠ 0 := fun i j h => sub_ne_of_ne hx h
   have h32 : ⟪x 3 - x 5, x 2 - x 5⟫ = 0 := by rw [real_inner_comm]; exact h23
   have h30 : ⟪x 0 - x 5, x 3 - x 5⟫ = 0 := by rw [real_inner_comm]; exact h03

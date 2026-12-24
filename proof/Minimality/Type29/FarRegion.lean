@@ -80,7 +80,7 @@ theorem hg_x2 (N : NF29 x) (L : Lt N a b h c e k s t) : (h * (1 + c - k)) • (x
   rw [L.hc, L.he, L.hk, N.x1, N.x2, N.x3, N.x4, N.x5]; simp only [nfP]; module
 
 /-- **`x2` is below `x3` at `Q`** in the region. -/
-theorem belowFT (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
+theorem belowFT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (R : RegionFar0T a b h c e k s t) : ⟪x 2 - x 3, QQ x h k⟫ < 0 := by
   have G := R.toGuardT
   obtain ⟨-, h5, h34⟩ : ⟪x 4 - x 1, TT x a h c e k⟫ ≤ 0 ∧ ⟪x 5 - x 1, TT x a h c e k⟫ ≤ 0 ∧ 0 ≤ ⟪x 3 - x 4, TT x a h c e k⟫ := by

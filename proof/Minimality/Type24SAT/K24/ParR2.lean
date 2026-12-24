@@ -16,7 +16,7 @@ With `T = ⟪x 3 - x 6, x 2 - x 0⟫`:
   Negative diagonal form: `z 0 - z 2` at `u_CH` (`T ≤ 0`), or `z 0 - z 4` on the open cell (`X 2 = 0`: then
   `N_C` is a negative multiple of `e`); the positive one is at any point of the open cell.
 * The box corner `X 2 = 0`, `X 6 = |e|²` with `T > 0` is `C ∥ I` (`box_ci`) outside that stratum's exclusion.
-What remains (`isLocallyRupert_eg_par`): the box corner with `T ≤ 0`, `R₄'`.
+What remains (`hasInwardMotion_eg_par`): the box corner with `T ≤ 0`, `R₄'`.
 -/
 
 set_option autoImplicit false
@@ -203,11 +203,11 @@ private theorem rect_p2 (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
 
 open Minimality.RimCell in
 /-- **`R''`, `X 2 < 0`, `T > 0`: leaf V12536 at the view along `02`.** -/
-private theorem isLocallyRupert_eg_R2v (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
+private theorem hasInwardMotion_eg_R2v (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
     (hE : ⟪F.N 4, x 2 - x 3⟫ = 0) (hw : ⟪x 5 - x 0, x 2 - x 3⟫ = 0)
     (hs : ⟪x 5 - x 0, x 6 - x 0⟫ = 0) (h2 : ⟪x 2 - x 0, x 4 - x 0⟫ < 0)
     (h6 : ⟪x 4 - x 0, x 4 - x 0⟫ ≤ ⟪x 6 - x 0, x 4 - x 0⟫) (hT : 0 < ⟪x 3 - x 6, x 2 - x 0⟫) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   have IS := F.inner_sub
   have hx := Minimality.H24.SAT.inj_of_fac F
   obtain ⟨heg, -, -, -, -⟩ := rect_frame F hP hE hw hs
@@ -247,7 +247,7 @@ private theorem isLocallyRupert_eg_R2v (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 
       · exact Or.inl (by rw [s02, zF2]; linarith)
       · exact Or.inl (by rw [s02, zG2]; linarith)
       · exact Or.inl (by rw [s02, zH2]; linarith))
-  refine isLocallyRupert_of_closedCell (u₀ := x 0 - x 2) (by norm_num) F hx (by decide) cyc12536 hAV ?_ ?_
+  refine hasInwardMotion_of_closedCell (u₀ := x 0 - x 2) (by norm_num) F hx (by decide) cyc12536 hAV ?_ ?_
   · refine ⟨fun t ht => ?_, fun t ht => ?_⟩
     · simp only [U12536, Finset.mem_insert, Finset.mem_singleton] at ht
       rcases ht with rfl | rfl | rfl | rfl | rfl | rfl
@@ -287,13 +287,13 @@ open Minimality.RimCell in
 /-- **`R''`, `T ≤ 0` or `X 2 = 0`, not the box corner: leaf P0264 (Q4).**  The closed cell contains the view
 `u_CH` along `C ∩ H`; for `T ≤ 0` the negative diagonal form is `z 0 - z 2` at `u_CH`, for `X 2 = 0` it is
 `z 0 - z 4` on the whole open cell (`N_C` is then a negative multiple of `e`). -/
-theorem isLocallyRupert_eg_R2c (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
+theorem hasInwardMotion_eg_R2c (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
     (hE : ⟪F.N 4, x 2 - x 3⟫ = 0) (hw : ⟪x 5 - x 0, x 2 - x 3⟫ = 0)
     (hs : ⟪x 5 - x 0, x 6 - x 0⟫ = 0) (h2 : ⟪x 2 - x 0, x 4 - x 0⟫ ≤ 0)
     (h6 : ⟪x 4 - x 0, x 4 - x 0⟫ ≤ ⟪x 6 - x 0, x 4 - x 0⟫)
     (hT : ⟪x 3 - x 6, x 2 - x 0⟫ ≤ 0 ∨ ⟪x 2 - x 0, x 4 - x 0⟫ = 0)
     (hnb : ⟪x 2 - x 0, x 4 - x 0⟫ < 0 ∨ ⟪x 4 - x 0, x 4 - x 0⟫ < ⟪x 6 - x 0, x 4 - x 0⟫) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   have IS := F.inner_sub
   have hx := Minimality.H24.SAT.inj_of_fac F
   obtain ⟨heg, hen, hng, hCg, hIg⟩ := rect_frame F hP hE hw hs
@@ -532,7 +532,7 @@ theorem isLocallyRupert_eg_R2c (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - 
         rw [he_def, show x 4 - x 0 = -(x 0 - x 4) by abel, inner_neg_left]; linarith
       rw [h1]; linarith [mul_nonneg hlam hea, mul_pos_of_neg_of_neg hnu hDa]
   rcases hT with hT | h20
-  · exact isLocallyRupert_of_closedCell_q4 F hx (by decide) cyc0264 ha hcl ha.cellLe
+  · exact hasInwardMotion_of_closedCell_q4 F hx (by decide) cyc0264 ha hcl ha.cellLe
       ⟨(0, 1), by decide, by simp only [c0, c1]; exact hf1 hT⟩ hpos
   -- `X 2 = 0`: `N_C = aC e + bC N_D` with `bC = 0` (from `f_C 2 = 0`) and `aC < 0`, so `z 0 < z 4` on the cell
   obtain ⟨aC, bC, hCab⟩ := orth_decomp he0 hn3 hg0 hen heg hng hCg
@@ -554,7 +554,7 @@ theorem isLocallyRupert_eg_R2c (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - 
   rw [eC, hbC, zero_mul, add_zero] at hCa
   have hea : 0 < ⟪e, a⟫ := by
     by_contra h; push Not at h; linarith [mul_nonneg_of_nonpos_of_nonpos haC.le h]
-  refine isLocallyRupert_of_closedCell_q4 F hx (by decide) cyc0264 ha ha.cellLe ha.cellLe
+  refine hasInwardMotion_of_closedCell_q4 F hx (by decide) cyc0264 ha ha.cellLe ha.cellLe
     ⟨(0, 3), by decide, ?_⟩ hpos
   simp only [c0, c3]
   rw [show x 0 - x 4 = -e by rw [he_def]; abel, inner_neg_left]; linarith
@@ -589,32 +589,32 @@ theorem box_ci (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
     inner_sub_right, inner_sub_right, heg, real_inner_comm (x 6 - x 0) (x 4 - x 0), h6]; ring
 
 /-- The stratum `D` parallelogram, `E ∥ G`, outside the box corner `R₄` (`R ∩ {X 2 = 0, X 6 = |e|²}`). -/
-theorem isLocallyRupert_eg_par4 (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
+theorem hasInwardMotion_eg_par4 (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
     (hE : ⟪F.N 4, x 2 - x 3⟫ = 0)
     (hR : ¬ (⟪x 5 - x 0, x 2 - x 3⟫ = 0 ∧ ⟪x 5 - x 0, x 6 - x 0⟫ = 0 ∧ 0 ≤ ⟪x 6 - x 0, x 2 - x 3⟫ ∧
       ⟪x 2 - x 0, x 4 - x 0⟫ = 0 ∧ ⟪x 6 - x 0, x 4 - x 0⟫ = ⟪x 4 - x 0, x 4 - x 0⟫)) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   by_cases hR2 : ⟪x 5 - x 0, x 2 - x 3⟫ = 0 ∧ ⟪x 5 - x 0, x 6 - x 0⟫ = 0 ∧ 0 ≤ ⟪x 6 - x 0, x 2 - x 3⟫ ∧
       ⟪x 2 - x 0, x 4 - x 0⟫ ≤ 0 ∧ ⟪x 4 - x 0, x 4 - x 0⟫ ≤ ⟪x 6 - x 0, x 4 - x 0⟫
   swap
-  · exact isLocallyRupert_eg_notR2 F hP hE hR2
+  · exact hasInwardMotion_eg_notR2 F hP hE hR2
   obtain ⟨hw, hs, hh, h2, h6⟩ := hR2
   rcases h2.lt_or_eq with h2 | h2
   · by_cases hT : 0 < ⟪x 3 - x 6, x 2 - x 0⟫
-    · exact isLocallyRupert_eg_R2v F hP hE hw hs h2 h6 hT
-    · exact isLocallyRupert_eg_R2c F hP hE hw hs h2.le h6 (Or.inl (not_lt.1 hT)) (Or.inl h2)
+    · exact hasInwardMotion_eg_R2v F hP hE hw hs h2 h6 hT
+    · exact hasInwardMotion_eg_R2c F hP hE hw hs h2.le h6 (Or.inl (not_lt.1 hT)) (Or.inl h2)
   · rcases h6.lt_or_eq with h6' | h6'
-    · exact isLocallyRupert_eg_R2c F hP hE hw hs h2.le h6 (Or.inr h2) (Or.inr h6')
+    · exact hasInwardMotion_eg_R2c F hP hE hw hs h2.le h6 (Or.inr h2) (Or.inr h6')
     · exact absurd ⟨hw, hs, hh, h2, h6'.symm⟩ hR
 
 open Minimality.H24K.SAT in
-/-- The image of `isLocallyRupert_eg_par4` under `σ = (2 6)(4 5)`. -/
-private theorem isLocallyRupert_ci_par4 (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
+/-- The image of `hasInwardMotion_eg_par4` under `σ = (2 6)(4 5)`. -/
+private theorem hasInwardMotion_ci_par4 (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
     (hC : ⟪F.N 2, x 6 - x 3⟫ = 0)
     (hR : ¬ (⟪x 4 - x 0, x 6 - x 3⟫ = 0 ∧ ⟪x 4 - x 0, x 2 - x 0⟫ = 0 ∧ 0 ≤ ⟪x 2 - x 0, x 6 - x 3⟫ ∧
       ⟪x 6 - x 0, x 5 - x 0⟫ = 0 ∧ ⟪x 2 - x 0, x 5 - x 0⟫ = ⟪x 5 - x 0, x 5 - x 0⟫)) :
-    IsLocallyRupert (univ.image x) := by
-  have h := isLocallyRupert_eg_par4 (facSig F) (x := x ∘ wallSig)
+    HasInwardMotion (univ.image x) := by
+  have h := hasInwardMotion_eg_par4 (facSig F) (x := x ∘ wallSig)
     (by show x 3 = x 5 + x 4 - x 0; rw [hP]; abel) hC hR
   have e : Finset.univ.image (x ∘ wallSig) = Finset.univ.image x := by
     ext y
@@ -627,43 +627,43 @@ private theorem isLocallyRupert_ci_par4 (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4
 /-- **The stratum `D` parallelogram, `E ∥ G`**, every case except the box corner with `T ≤ 0`:
 `R₄' = R ∩ {X 2 = 0, X 6 = |e|², T ≤ 0}` (`D` a rectangle, `C ∥ I` and `E ∥ G` both perpendicular to `D`).
 On the box corner with `T > 0` the corner is `C ∥ I` (`box_ci`) outside that stratum's exclusion. -/
-private theorem isLocallyRupert_eg_par (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
+private theorem hasInwardMotion_eg_par (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
     (hE : ⟪F.N 4, x 2 - x 3⟫ = 0)
     (hR : ¬ (⟪x 5 - x 0, x 2 - x 3⟫ = 0 ∧ ⟪x 5 - x 0, x 6 - x 0⟫ = 0 ∧ 0 ≤ ⟪x 6 - x 0, x 2 - x 3⟫ ∧
       ⟪x 2 - x 0, x 4 - x 0⟫ = 0 ∧ ⟪x 6 - x 0, x 4 - x 0⟫ = ⟪x 4 - x 0, x 4 - x 0⟫ ∧
       ⟪x 3 - x 6, x 2 - x 0⟫ ≤ 0)) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   by_cases h4 : ⟪x 5 - x 0, x 2 - x 3⟫ = 0 ∧ ⟪x 5 - x 0, x 6 - x 0⟫ = 0 ∧ 0 ≤ ⟪x 6 - x 0, x 2 - x 3⟫ ∧
       ⟪x 2 - x 0, x 4 - x 0⟫ = 0 ∧ ⟪x 6 - x 0, x 4 - x 0⟫ = ⟪x 4 - x 0, x 4 - x 0⟫
   swap
-  · exact isLocallyRupert_eg_par4 F hP hE h4
+  · exact hasInwardMotion_eg_par4 F hP hE h4
   obtain ⟨hw, hs, hh, h2, h6⟩ := h4
   have hT : 0 < ⟪x 3 - x 6, x 2 - x 0⟫ := by
     by_contra hT; exact hR ⟨hw, hs, hh, h2, h6, not_lt.1 hT⟩
-  refine isLocallyRupert_ci_par4 F hP (box_ci F hP hE hw hs h2 h6) fun h => ?_
+  refine hasInwardMotion_ci_par4 F hP (box_ci F hP hE hw hs h2 h6) fun h => ?_
   have : ⟪x 2 - x 0, x 6 - x 3⟫ = -⟪x 3 - x 6, x 2 - x 0⟫ := by
     rw [real_inner_comm, show x 6 - x 3 = -(x 3 - x 6) by abel, inner_neg_left]
   linarith [h.2.2.1]
 
 /-- **The `E ∥ G` stratum from the SAT-level facts**: `KD0435 = KD0534 = 0` and `E:23 = 0`, outside `R₄'`. -/
-theorem isLocallyRupert_parEG (F : S0xFac 9 s0x_S24 x)
+theorem hasInwardMotion_parEG (F : S0xFac 9 s0x_S24 x)
     (hD : det3 (x 0 - x 4) (x 3 - x 5) (F.N 3) = 0 ∧ det3 (x 0 - x 5) (x 3 - x 4) (F.N 3) = 0)
     (hEG : ⟪F.N 4, x 2 - x 3⟫ = 0)
     (hR : ¬ (⟪x 5 - x 0, x 2 - x 3⟫ = 0 ∧ ⟪x 5 - x 0, x 6 - x 0⟫ = 0 ∧ 0 ≤ ⟪x 6 - x 0, x 2 - x 3⟫ ∧
       ⟪x 2 - x 0, x 4 - x 0⟫ = 0 ∧ ⟪x 6 - x 0, x 4 - x 0⟫ = ⟪x 4 - x 0, x 4 - x 0⟫ ∧
       ⟪x 3 - x 6, x 2 - x 0⟫ ≤ 0)) :
-    IsLocallyRupert (univ.image x) :=
-  isLocallyRupert_eg_par F (par_of_KD F hD) hEG hR
+    HasInwardMotion (univ.image x) :=
+  hasInwardMotion_eg_par F (par_of_KD F hD) hEG hR
 
 open Minimality.H24K.SAT in
-/-- **The stratum `D` parallelogram, `C ∥ I`** (the image of `isLocallyRupert_eg_par` under `σ = (2 6)(4 5)`). -/
-private theorem isLocallyRupert_ci_par (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
+/-- **The stratum `D` parallelogram, `C ∥ I`** (the image of `hasInwardMotion_eg_par` under `σ = (2 6)(4 5)`). -/
+private theorem hasInwardMotion_ci_par (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
     (hC : ⟪F.N 2, x 6 - x 3⟫ = 0)
     (hR : ¬ (⟪x 4 - x 0, x 6 - x 3⟫ = 0 ∧ ⟪x 4 - x 0, x 2 - x 0⟫ = 0 ∧ 0 ≤ ⟪x 2 - x 0, x 6 - x 3⟫ ∧
       ⟪x 6 - x 0, x 5 - x 0⟫ = 0 ∧ ⟪x 2 - x 0, x 5 - x 0⟫ = ⟪x 5 - x 0, x 5 - x 0⟫ ∧
       ⟪x 3 - x 2, x 6 - x 0⟫ ≤ 0)) :
-    IsLocallyRupert (univ.image x) := by
-  have h := isLocallyRupert_eg_par (facSig F) (x := x ∘ wallSig)
+    HasInwardMotion (univ.image x) := by
+  have h := hasInwardMotion_eg_par (facSig F) (x := x ∘ wallSig)
     (by show x 3 = x 5 + x 4 - x 0; rw [hP]; abel) hC hR
   have e : Finset.univ.image (x ∘ wallSig) = Finset.univ.image x := by
     ext y
@@ -675,14 +675,14 @@ private theorem isLocallyRupert_ci_par (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 
 
 /-- **The `C ∥ I` stratum from the SAT-level facts**: `KD0435 = KD0534 = 0` and `C:36 = 0`, outside the image
 of `R₄'`. -/
-theorem isLocallyRupert_parCI (F : S0xFac 9 s0x_S24 x)
+theorem hasInwardMotion_parCI (F : S0xFac 9 s0x_S24 x)
     (hD : det3 (x 0 - x 4) (x 3 - x 5) (F.N 3) = 0 ∧ det3 (x 0 - x 5) (x 3 - x 4) (F.N 3) = 0)
     (hCI : ⟪F.N 2, x 3 - x 6⟫ = 0)
     (hR : ¬ (⟪x 4 - x 0, x 6 - x 3⟫ = 0 ∧ ⟪x 4 - x 0, x 2 - x 0⟫ = 0 ∧ 0 ≤ ⟪x 2 - x 0, x 6 - x 3⟫ ∧
       ⟪x 6 - x 0, x 5 - x 0⟫ = 0 ∧ ⟪x 2 - x 0, x 5 - x 0⟫ = ⟪x 5 - x 0, x 5 - x 0⟫ ∧
       ⟪x 3 - x 2, x 6 - x 0⟫ ≤ 0)) :
-    IsLocallyRupert (univ.image x) :=
-  isLocallyRupert_ci_par F (par_of_KD F hD)
+    HasInwardMotion (univ.image x) :=
+  hasInwardMotion_ci_par F (par_of_KD F hD)
     (by rw [show x 6 - x 3 = -(x 3 - x 6) by abel, inner_neg_right, hCI, neg_zero]) hR
 
 end Minimality.T24.Par

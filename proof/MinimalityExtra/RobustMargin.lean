@@ -289,9 +289,11 @@ theorem vertex_of_frontier (hK : IsCompact K) (hs : StrictConvex ℝ K) {n : ℕ
   rintro _ ⟨j, hj, rfl⟩
   exact ⟨hfK (hv j), fun h => hj (hinj h)⟩
 
+/-- Inscribed polytopes with nearly the same margin. Finitely many boundary points can be prescribed as
+vertices. -/
 theorem inscribed (hK : IsCompact K) (hs : StrictConvex ℝ K) {c c' : ℝ} (h : HasMargin K c)
-    (hc' : 0 ≤ c') (hlt : c' < c) :
-    ∃ N : ℕ, ∀ n ≥ N, ∃ v : Fin n → ℝ³, (∀ i, v i ∈ frontier K) ∧
+    (hc' : 0 ≤ c') (hlt : c' < c) {F₀ : Set ℝ³} (hF₀ : F₀.Finite) (hF₀K : F₀ ⊆ frontier K) :
+    ∃ N : ℕ, ∀ n ≥ N, ∃ v : Fin n → ℝ³, (∀ i, v i ∈ frontier K) ∧ F₀ ⊆ Set.range v ∧
       (∀ i, v i ∉ convexHull ℝ (v '' {j | j ≠ i})) ∧ HasMargin (Set.range v) c' := by
   classical
   obtain ⟨x, hx, y, hy, hxy⟩ := Set.not_subsingleton_iff.mp (not_subsingleton (hc'.trans_lt hlt) h)
@@ -299,21 +301,24 @@ theorem inscribed (hK : IsCompact K) (hs : StrictConvex ℝ K) {c c' : ℝ} (h :
     ⟨_, hs hx hy hxy (by norm_num : (0 : ℝ) < 1 / 2) (by norm_num : (0 : ℝ) < 1 / 2) (by norm_num)⟩
   have : Infinite (frontier K) := (frontier_infinite hK hi).to_subtype
   obtain ⟨F, hF, hFK, hnet⟩ := exists_net hK hs ⟨x, hx⟩ (sub_pos.mpr hlt)
-  obtain ⟨F', hF'⟩ : ∃ F' : Finset (frontier K), F ⊆ Subtype.val '' (F' : Set (frontier K)) :=
-    ⟨(hF.preimage Subtype.val_injective.injOn).toFinset, fun p hp => ⟨⟨p, hFK hp⟩, by simpa using hp, rfl⟩⟩
+  obtain ⟨F', hF'⟩ : ∃ F' : Finset (frontier K), F ∪ F₀ ⊆ Subtype.val '' (F' : Set (frontier K)) :=
+    ⟨((hF.union hF₀).preimage Subtype.val_injective.injOn).toFinset, fun p hp =>
+      ⟨⟨p, Set.union_subset hFK hF₀K hp⟩, by simpa using hp, rfl⟩⟩
   refine ⟨F'.card, fun n hn => ?_⟩
   obtain ⟨S, hFS, hS⟩ := Infinite.exists_superset_card_eq F' n hn
   let e := (S.equivFinOfCardEq hS).symm
   let v : Fin n → ℝ³ := fun i => (e i).1.1
   have hv : ∀ i, v i ∈ frontier K := fun i => (e i).1.2
   have hinj : Function.Injective v := fun i j hij => e.injective (Subtype.ext (Subtype.ext hij))
-  refine ⟨v, hv, vertex_of_frontier hK hs hinj hv, ?_⟩
-  have h1 := margin_of_nearby h (by linarith : c - c' ≤ c)
-    (hnet (Set.range v) (Set.finite_range v) ?_ (by rintro _ ⟨i, rfl⟩; exact hv i))
-  · rwa [sub_sub_cancel] at h1
-  · intro p hp
+  have hrange : F ∪ F₀ ⊆ Set.range v := by
+    intro p hp
     obtain ⟨q, hq, rfl⟩ := hF' hp
     exact ⟨e.symm ⟨q, hFS hq⟩, by simp [v]⟩
+  refine ⟨v, hv, Set.subset_union_right.trans hrange, vertex_of_frontier hK hs hinj hv, ?_⟩
+  have h1 := margin_of_nearby h (by linarith : c - c' ≤ c)
+    (hnet (Set.range v) (Set.finite_range v) (Set.subset_union_left.trans hrange)
+      (by rintro _ ⟨i, rfl⟩; exact hv i))
+  rwa [sub_sub_cancel] at h1
 
 end inscribed
 
@@ -468,19 +473,35 @@ namespace MinimalityExtra
 theorem marginOfNearbySolid : MarginOfNearbySolid := fun _ _ _ _ hK hδ h =>
   Margin.margin_of_nearby hK hδ h
 
-theorem inscribedPolytopesHaveMargin : InscribedPolytopesHaveMargin := fun _ _ _ hK hs h hc' hlt =>
-  Margin.inscribed hK hs h hc' hlt
+theorem inscribedPolytopesHaveMargin : InscribedPolytopesHaveMargin := by
+  intro K c c' hK hs h hc' hlt
+  obtain ⟨N, hN⟩ := Margin.inscribed hK hs h hc' hlt Set.finite_empty (Set.empty_subset _)
+  refine ⟨N, fun n hn => ?_⟩
+  obtain ⟨v, h1, -, h2, h3⟩ := hN n hn
+  exact ⟨v, h1, h2, h3⟩
 
 theorem marginImpliesRigid : MarginImpliesRigid := fun _ _ _ hc h =>
   ⟨Margin.rigid_of_margin hc h, fun _ hRi _ hRo _ hfit => Margin.eq_of_fit hc h hRi hRo hfit⟩
 
-theorem robustNopertsFromMargin : RobustNopertsFromMargin := by
-  intro K c hK hs hc h
-  obtain ⟨N, hN⟩ := Margin.inscribed hK hs h (half_pos hc).le (half_lt_self hc)
+/-- `RobustNopertsFromMargin`, where finitely many boundary points are prescribed as vertices. -/
+theorem exists_robust_nopert_through {K : Set ℝ³} {c : ℝ} (hK : IsCompact K) (hs : StrictConvex ℝ K)
+    (hc : 0 < c) (h : HasMargin K c) {F₀ : Set ℝ³} (hF₀ : F₀.Finite) (hF₀K : F₀ ⊆ frontier K) :
+    ∃ N : ℕ, ∀ n ≥ N, ∃ v : Fin n → ℝ³, (∀ i, v i ∈ frontier K) ∧ F₀ ⊆ Set.range v ∧
+      (∀ i, v i ∉ convexHull ℝ (v '' {j | j ≠ i})) ∧
+      (interior (convexHull ℝ (Set.range v))).Nonempty ∧
+      ∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin n → ℝ³, (∀ i, ‖w i - v i‖ < ε) → ¬ IsRupert (Finset.univ.image w) := by
+  obtain ⟨N, hN⟩ := Margin.inscribed hK hs h (half_pos hc).le (half_lt_self hc) hF₀ hF₀K
   refine ⟨N, fun n hn => ?_⟩
-  obtain ⟨v, h1, h2, h3⟩ := hN n hn
+  obtain ⟨v, h1, h0, h2, h3⟩ := hN n hn
   obtain ⟨h4, h5⟩ := marginImpliesRigid n v _ (half_pos hc) h3
   obtain ⟨-, -, _, ⟨i, -⟩, -⟩ := h3 1 (one_mem _) 1 (one_mem _) 0
-  exact ⟨v, h1, h2, Margin.solid_of_rigid i.pos h4, rigidNopertIsRobust n v h4 h5⟩
+  exact ⟨v, h1, h0, h2, Margin.solid_of_rigid i.pos h4, rigidNopertIsRobust n v h4 h5⟩
+
+theorem robustNopertsFromMargin : RobustNopertsFromMargin := by
+  intro K c hK hs hc h
+  obtain ⟨N, hN⟩ := exists_robust_nopert_through hK hs hc h Set.finite_empty (Set.empty_subset _)
+  refine ⟨N, fun n hn => ?_⟩
+  obtain ⟨v, h1, -, h2⟩ := hN n hn
+  exact ⟨v, h1, h2⟩
 
 end MinimalityExtra

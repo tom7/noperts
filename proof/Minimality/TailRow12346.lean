@@ -16,7 +16,7 @@ and `σ = ![0, a - p - (a * q - b * p), c * p - a * r]`:
   interior direction `(|a + c - 1| + 1) • (Y 0 - Y 1) + b • (Y 2 - Y 1)`.
 - Under `(S1) p ≤ a`, `(S2) c * p ≤ a * r`, `(S3) 0 ≤ a * (q - 1) + p * (1 - b)`,
   all 5 `convSet` determinants are `≥ 0`, so `σ ∈ closure (convSet y)`.
-- Hence `0 < E.det` and `¬ IsLocallyRupert ((Finset.univ.image Y).image (emb E))` imply
+- Hence `0 < E.det` and `¬ HasInwardMotion ((Finset.univ.image Y).image (emb E))` imply
   `0 ≤ ((Eᵀ * E) *ᵥ σ) ⬝ᵥ (Y 0 - Y 6)`.
 -/
 
@@ -343,7 +343,7 @@ private theorem sigma_mem_closure_convSet {Y : Fin 7 → Fin 3 → ℝ} {s t : �
 on the tail rim cycle `(Y 1, Y 2, Y 3, Y 4, Y 6)`, under `Facts Y s t`, tail `g < 0`,
 `CbarIn` piece `0 < a + c - 1`, strict `(C1)` (`E23v5 > 0`), and cutting literals
 `(S1) p ≤ a`, `(S2) c * p ≤ a * r`, `(S3) 0 ≤ a * (q - 1) + p * (1 - b)`,
-`0 < E.det` and `¬ IsLocallyRupert ((Finset.univ.image Y).image (emb E))` imply
+`0 < E.det` and `¬ HasInwardMotion ((Finset.univ.image Y).image (emb E))` imply
 `0 ≤ ((Eᵀ * E) *ᵥ ![0, a - p - (a * q - b * p), c * p - a * r]) ⬝ᵥ (Y 0 - Y 6)`. -/
 theorem t12346_of_not_rupert {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
     (hg : (Matrix.of ![Y 4 - Y 0, Y 6 - Y 0, Y 3 - Y 2]).det < 0)
@@ -353,14 +353,14 @@ theorem t12346_of_not_rupert {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Fact
     (hS2 : Y 4 2 * Y 3 0 ≤ Y 4 0 * Y 3 2)
     (hS3 : 0 ≤ Y 4 0 * (Y 3 1 - 1) + Y 3 0 * (1 - Y 4 1))
     (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
-    (hnot : ¬ IsLocallyRupert ((Finset.univ.image Y).image (emb E))) :
+    (hnot : ¬ HasInwardMotion ((Finset.univ.image Y).image (emb E))) :
     0 ≤ ((Eᵀ * E) *ᵥ ![0, Y 4 0 - Y 3 0 - (Y 4 0 * Y 3 1 - Y 4 1 * Y 3 0),
         Y 4 2 * Y 3 0 - Y 4 0 * Y 3 2]) ⬝ᵥ (Y 0 - Y 6) := by
   obtain ⟨hq₀, hρ⟩ := rho_mem_closure_cellSet H hg hA4 hC1
   have hσ := sigma_mem_closure_convSet H hq₀ hS1 hS2 hS3
   by_contra hlt
   push Not at hlt
-  exact hnot (isLocallyRupert_of_conv_pair_closure (by norm_num : 3 ≤ 5) E hE (y12346 Y)
+  exact hnot (hasInwardMotion_of_conv_pair_closure (by norm_num : 3 ≤ 5) E hE (y12346 Y)
     (y12346_inj H) (Finset.univ.image Y) y12346_mem hρ hσ hlt)
 
 end Minimality.TailRow12346

@@ -22,11 +22,11 @@ def AnyFaceChord {N nf : ℕ} {S : Fin nf → Finset (Fin N)} {x : Fin N → ℝ
     (F : S0xFac nf S x) : Prop :=
   ∃ t : Fin nf, FaceChordView F t
 
-/-- Every generic `FaceChordView` on any facet of an `S0xFac` solid yields `IsLocallyRupert`. -/
-theorem anyFaceChord_isLocallyRupert {N nf : ℕ} {S : Fin nf → Finset (Fin N)} {x : Fin N → ℝ³}
-    (F : S0xFac nf S x) (h : AnyFaceChord F) : IsLocallyRupert (univ.image x) := by
+/-- Every generic `FaceChordView` on any facet of an `S0xFac` solid yields `HasInwardMotion`. -/
+theorem anyFaceChord_hasInwardMotion {N nf : ℕ} {S : Fin nf → Finset (Fin N)} {x : Fin N → ℝ³}
+    (F : S0xFac nf S x) (h : AnyFaceChord F) : HasInwardMotion (univ.image x) := by
   rcases h with ⟨t, ht⟩
-  exact isLocallyRupert_of_faceChordView F ht
+  exact hasInwardMotion_of_faceChordView F ht
 
 /-- Generic lexicographic closed-cell leaf (`k ≥ 4`) for any `S0xFac` facet family. -/
 def LexAny {m n : ℕ} {S : Fin m → Finset (Fin n)} {x : Fin n → ℝ³}
@@ -37,12 +37,12 @@ def LexAny {m n : ℕ} {S : Fin m → Finset (Fin n)} {x : Fin n → ℝ³}
     (∀ t ∈ Dn, LexPos3 (-⟪F.N t, b⟫) (-⟪F.N t, d1⟫) (-⟪F.N t, d2⟫)) ∧
     RobUniLex (fun i => (⟪x (c i), b⟫, ⟪x (c i), d1⟫, ⟪x (c i), d2⟫))
 
-/-- Every generic lexicographic closed-cell leaf (`k ≥ 4`) yields `IsLocallyRupert`. -/
-theorem lexAny_isLocallyRupert {m n : ℕ} {S : Fin m → Finset (Fin n)} {x : Fin n → ℝ³}
+/-- Every generic lexicographic closed-cell leaf (`k ≥ 4`) yields `HasInwardMotion`. -/
+theorem lexAny_hasInwardMotion {m n : ℕ} {S : Fin m → Finset (Fin n)} {x : Fin n → ℝ³}
     (F : S0xFac m S x) (hx : Function.Injective x) (h : LexAny F) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   rcases h with ⟨k, _, c, U, Dn, b, d1, d2, hk, hc, hcyc, hU, hD, hR⟩
-  exact Minimality.LexCell.isLocallyRupert_of_lexCell hk F hx hc hcyc b d1 d2 hU hD hR
+  exact Minimality.LexCell.hasInwardMotion_of_lexCell hk F hx hc hcyc b d1 d2 hU hD hR
 
 /-- Generic tope split-pair view (`k ≥ 3`) for any `S0xFac` facet family. -/
 def SplitAny {m n : ℕ} {S : Fin m → Finset (Fin n)} {x : Fin n → ℝ³}
@@ -52,11 +52,11 @@ def SplitAny {m n : ℕ} {S : Fin m → Finset (Fin n)} {x : Fin n → ℝ³}
     3 ≤ k ∧ Function.Injective c ∧ S0xCycOK S c pat ∧ S0xFacOK F pat u v ∧
     cc ≠ a ∧ cc ≠ a + 1 ∧ SplitRows (fun i => x (c i)) u a cc σ
 
-/-- Every generic tope split-pair view (`k ≥ 3`) yields `IsLocallyRupert`, given facet separation. -/
-theorem splitAny_isLocallyRupert {m n : ℕ} {S : Fin m → Finset (Fin n)} {x : Fin n → ℝ³}
+/-- Every generic tope split-pair view (`k ≥ 3`) yields `HasInwardMotion`, given facet separation. -/
+theorem splitAny_hasInwardMotion {m n : ℕ} {S : Fin m → Finset (Fin n)} {x : Fin n → ℝ³}
     (F : S0xFac m S x) (hx : Function.Injective x)
     (hsep : ∀ i j : Fin n, j ≠ i → ∃ t : Fin m, i ∈ S t ∧ j ∉ S t)
-    (h : SplitAny F) : IsLocallyRupert (univ.image x) := by
+    (h : SplitAny F) : HasInwardMotion (univ.image x) := by
   rcases h with ⟨k, hne, c, pat, u, v, a, cc, σ, hk, hc, hcyc, hfac, hca, hca1, hrows⟩
   have := hne
   exact split_tope_rupert F hx (noBetween_of_fac F hsep) v hc hk hcyc hfac a cc σ hca hca1 hrows
@@ -80,14 +80,14 @@ def EdgePlaneAny {n : ℕ} (x : Fin n → ℝ³) : Prop :=
           Split.det3 (x (lab (i + 1)) - x (lab i)) (x (lab (a + 1)) - x (lab a)) w +
         s * Split.edgePlaneSpin (fun i => x (lab i)) w a i j
 
-/-- Every generic Edge-Plane view yields `IsLocallyRupert` (`FreeAt.isLocallyRupert`; `w ≠ 0` follows from the edge condition
+/-- Every generic Edge-Plane view yields `HasInwardMotion` (`FreeAt.hasInwardMotion`; `w ≠ 0` follows from the edge condition
 `hD`).  No injectivity of `x`, no facets. -/
-theorem edgePlaneAny_isLocallyRupert {n : ℕ} {x : Fin n → ℝ³} (h : EdgePlaneAny x) :
-    IsLocallyRupert (univ.image x) := by
+theorem edgePlaneAny_hasInwardMotion {n : ℕ} {x : Fin n → ℝ³} (h : EdgePlaneAny x) :
+    HasInwardMotion (univ.image x) := by
   rcases h with ⟨k, hne, lab, w, a, s, α, μ, hk, hinj, hrim, hhid, hD, hrows⟩
   have hw : w ≠ 0 := by
     rintro rfl
     simp at hD
-  exact FreeAt.isLocallyRupert hw (freeAt_of_edgePlane hk x w lab hinj hrim hhid a s α μ hD hrows)
+  exact FreeAt.hasInwardMotion hw (freeAt_of_edgePlane hk x w lab hinj hrim hhid a s α μ hD hrows)
 
 end Minimality.Gen

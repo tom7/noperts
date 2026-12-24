@@ -369,7 +369,7 @@ theorem not_e5Res {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F
 /-- The merged tie residue (no `q` split, no `E5Res` hypothesis). -/
 def C2ResTie : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), C2Asm.C2Ctx x F s t →
-    0 < ⟪F.N 3, C2E9.bE9 x⟫ → C2CrownA.Cell2TieRes x → IsLocallyRupert (univ.image x)
+    0 < ⟪F.N 3, C2E9.bE9 x⟫ → C2CrownA.Cell2TieRes x → HasInwardMotion (univ.image x)
 
 /-- **Absorption**: `C2ResTieQ1 ∧ C2ResTieE5 ↔ C2ResTie`. -/
 theorem c2ResTie_iff : C2ResTie ↔ C2Asm.C2ResTieQ1 ∧ C2Asm.C2ResTieE5 := by

@@ -6,7 +6,7 @@ public import Minimality.Type29.Edge34B
 /-!
 # Type 29: no view sees exactly one triangular facet
 
-A view that sees one triangular facet and no other has a triangular rim, and three depths are always unimodal: the solid is locally Rupert, for every metric (`triangle_false`, all eight triangular facets).
+A view that sees one triangular facet and no other has a triangular rim, and three depths are always unimodal: the solid has an inward motion, for every metric (`triangle_false`, all eight triangular facets).
 (Facet 015, and facets 012, 035 at one tangent view, were known: `isRupert_of_triangle015_cell`, `isRupert_of_chamber015023Triangle`.)
 
 `wallK`: at the common direction of the facets 015 and 023 this gives, for `h c < a (k - 1)`, the polynomial inequality `0 ≤ k P + e h q`, `P = h M + a p`.
@@ -32,7 +32,7 @@ section geom
 variable {x : Fin 7 → ℝ³}
 
 /-- **No view of a Nopert sees exactly one triangular facet.** -/
-theorem triangle_false (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (f : Fin 9) (hf : f ≠ 5) (q : ℝ³)
+theorem triangle_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (f : Fin 9) (hf : f ≠ 5) (q : ℝ³)
     (h : CellAt (s0x_fac29 N.facets) {f} (univ.erase f) q) : False := by
   have hcyc := (by decide : ∀ f : Fin 9, f ≠ 5 → S0xCycUD s0x_S29 (triCyc f) {f} (univ.erase f)) f hf
   have hinj := (by decide : ∀ f : Fin 9, Function.Injective (triCyc f)) f
@@ -42,10 +42,10 @@ theorem triangle_false (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (f : Fin
     have hp := h.1 f (by simp)
     rw [he, inner_zero_right] at hp
     exact lt_irrefl 0 hp
-  exact hN.2 (s0x_sil_isLocallyRupert_lex le_rfl N.inj hinj hq D (by intro _ b c d hb hbc hcd hd; omega))
+  exact hN.2 (s0x_sil_hasInwardMotion_lex le_rfl N.inj hinj hq D (by intro _ b c d hb hbc hcd hd; omega))
 
 /-- The same at a view `v` of the closed cell, with a direction `d` into the open cell, in coordinates. -/
-theorem triangle_false' (N : NF29 x) (hN : IsLocalNopert (univ.image x)) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t)
+theorem triangle_false' (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t)
     (f : Fin 9) (hf : f ≠ 5) {v d : Fin 3 → ℝ}
     (hv : ∀ i, 0 < (if i = f then (1 : ℝ) else -1) * ffp a b h c e k s t (v 0) (v 1) (v 2) i ∨
       (0 ≤ (if i = f then (1 : ℝ) else -1) * ffp a b h c e k s t (v 0) (v 1) (v 2) i ∧
@@ -103,7 +103,7 @@ theorem D3_neg {a b h c e k s t : ℝ} (H : Cvx a b h c e k s t) (hL : h < a) (h
     linarith
 
 /-- **A wall**: if `h c < a (k - 1)` then `0 ≤ k P + e h q`, else some view sees only the facet 012. -/
-theorem wallK (N : NF29 x) (hN : IsLocalNopert (univ.image x)) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t)
+theorem wallK (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t)
     (H : Cvx a b h c e k s t) (hL : h < a) (h1 : h ≤ 1) (hb : b - 1 < a - h) (hJ : h * c < a * (k - 1)) :
     0 ≤ k * (h * (a * e + b * c) + a * (b * (1 - k) + e * (1 - h))) + e * (h * (a * (1 - k) - c * (1 - h))) := by
   by_contra hcon

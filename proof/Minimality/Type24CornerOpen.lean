@@ -49,7 +49,7 @@ def DiagGram (x : Fin 7 → ℝ³) : Prop :=
 def CoreRestDomain (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop :=
   OB1 x ∧ Hole24 x F ∧ ¬ LCTriAny F ∧ ¬ Gen.FreeAny x ∧
   0 < s ∧ 0 < t ∧ x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0) ∧
-  ¬ IsLocallyRupert (univ.image x)
+  ¬ HasInwardMotion (univ.image x)
 
 /-! ### Satisfiability / Non-vacuity Checks -/
 

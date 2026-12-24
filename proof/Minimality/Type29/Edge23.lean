@@ -33,7 +33,7 @@ structure WallJ23 (a b h c e k s t : ℝ) : Prop where
 section geom
 variable {x : Fin 7 → ℝ³}
 
-theorem caseA_false23 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hOB : OB6 x)
+theorem caseA_false23 (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hOB : OB6 x)
     {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (R : WallJ23 a b h c e k s t)
     (hC : 0 ≤ ⟪x 5 - x 6, x 3 - x 4⟫) (h05 : ⟪x 0 - x 5, x 3 - x 4⟫ ≤ 0) : False := by
   obtain ⟨hJ, -, -, g1, g2⟩ := R
@@ -81,7 +81,7 @@ theorem caseA_false23 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha2 : N.
 /-- `WallJ23` in the letters of the normal form. -/
 def WallJ23N (N : NF29 x) : Prop := WallJ23 (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t
 
-theorem wallJ23_false (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hOB : OB6 x) (h1 : N.h0 ≤ 1) (R : WallJ23N N) : False := by
+theorem wallJ23_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hOB : OB6 x) (h1 : N.h0 ≤ 1) (R : WallJ23N N) : False := by
   have H := cvx_of N ha2 hb0
   have L : Lt N (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
   rcases cases34 N hN hOB R.hL (by linarith [R.hMH]) with ⟨hC, h05⟩ | ⟨hC, h20⟩

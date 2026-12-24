@@ -9,8 +9,8 @@ public import Minimality.Type29NF
 # Type 29, class K2a on `Z1`, case B: the Slide Lemma leaf
 
 * `Minimality.NF29.caseB_data`: the coordinate tables of the rectangle `1456`.
-* `Minimality.NF29.isLocallyRupert_Z1_caseB_slide`: on `Z1` with the edge `14` orthogonal to the facet
-  `015` (case B), the slab hypothesis at one end of the edge `15` makes the solid locally Rupert.
+* `Minimality.NF29.hasInwardMotion_Z1_caseB_slide`: on `Z1` with the edge `14` orthogonal to the facet
+  `015` (case B), the slab hypothesis at one end of the edge `15` gives the solid an inward motion.
 -/
 
 set_option autoImplicit false
@@ -118,16 +118,16 @@ macro "cb_close" : tactic => `(tactic| first
 /-- **Type 29 on `Z1`, case B, by the Slide Lemma.**  A type 29 normal form on the stratum `Z1`
 (`s = t = 1`, `a0 + h0 = 0`: the quad `1456` a parallelogram, the facets `015` and `346` parallel)
 in which the edge `x1 - x4` is orthogonal to the facet `015` (both inner products zero: case B, so
-`1456` is a rectangle orthogonal to both facets) is locally Rupert as soon as the deep vertices `0, 2, 3`
+`1456` is a rectangle orthogonal to both facets) has an inward motion as soon as the deep vertices `0, 2, 3`
 all lie strictly beyond the plane through `x1` orthogonal to the edge `15`, or all strictly before
 the plane through `x5` orthogonal to it.  (K) holds at the wall `015` (edge `15`) or at the wall
 `346` (edge `46`) by `kdich`; all of it is `Slide.slide_walls` with the walls `015` (deep vertex `0`)
 and `346` (deep vertex `3`).  No class hypothesis (`a2`, `b0`, `V`) is used. -/
-theorem isLocallyRupert_Z1_caseB_slide (N : NF29 x) (hZ : N.s = 1 ∧ N.t = 1 ∧ N.a0 + N.h0 = 0)
+theorem hasInwardMotion_Z1_caseB_slide (N : NF29 x) (hZ : N.s = 1 ∧ N.t = 1 ∧ N.a0 + N.h0 = 0)
     (hB : ⟪x 1 - x 4, x 0 - x 1⟫ = 0 ∧ ⟪x 1 - x 4, x 0 - x 5⟫ = 0)
     (hSl : (∀ p ∈ ({0, 2, 3} : Finset (Fin 7)), 0 < ⟪x p - x 1, x 5 - x 1⟫) ∨
       (∀ q ∈ ({0, 2, 3} : Finset (Fin 7)), 0 < ⟪x q - x 5, x 1 - x 5⟫)) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   obtain ⟨ℓ, k, m, ω, W, hℓ, hk, hω, hW0, hE10, hE20, e12, w2, w1, eℓ, ek, tX, tG, tY⟩ :=
     caseB_data N hZ hB
   obtain ⟨hs, ht, hz⟩ := hZ

@@ -10,11 +10,11 @@ public import Minimality.PStarPivot
 The facts proved here:
 * **`r2_of_not_rupert`** (and **`r2_of_tr024`**):
   `0 ≤ ((Eᵀ * E) *ᵥ (Y 0 - Y 5)) ⬝ᵥ ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1]`
-  using `RimCell.isLocallyRupert_of_conv_pair_closure` on `y = ![Y 0, Y 5, Y 3, Y 6]`,
+  using `RimCell.hasInwardMotion_of_conv_pair_closure` on `y = ![Y 0, Y 5, Y 3, Y 6]`,
   `ρ₁ = ![Y 3 0, 0, Y 3 1 + Y 3 2 - 1]`, `σ = Y 0 - Y 5`.
 * **`r3_of_not_rupert`**:
   `0 ≤ ((Eᵀ * E) *ᵥ (Y 0 - Y 5)) ⬝ᵥ ![Y 3 0 * (Y 4 0 + Y 4 1 + Y 4 2 - 1), Y 4 1 * (Y 3 0 + (Y 3 1 + Y 3 2 - 1)), (Y 3 1 + Y 3 2 - 1) * (Y 4 0 + Y 4 2 - 1) - Y 3 0 * Y 4 1]`
-  from `Facts Y s t`, `0 < W`, `g < 0`, `0 < Lam`, `0 < E.det`, `¬ IsLocallyRupert`.
+  from `Facts Y s t`, `0 < W`, `g < 0`, `0 < Lam`, `0 < E.det`, `¬ HasInwardMotion`.
 -/
 
 namespace Minimality.TailLamPos
@@ -506,7 +506,7 @@ theorem r4_of_not_rupert_of_Q {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Fac
     (hQ : 0 < (Y 4 0 + Y 4 1 + Y 4 2 - 1) -
       t * ((Y 4 0 - 1) * (Y 5 1 + Y 5 2) - (Y 5 0 - 1) * (Y 4 1 + Y 4 2)))
     (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
-    (hnot : ¬ IsLocallyRupert ((Finset.univ.image Y).image (emb E))) :
+    (hnot : ¬ HasInwardMotion ((Finset.univ.image Y).image (emb E))) :
     0 ≤ ((Eᵀ * E) *ᵥ (Y 0 - Y 6)) ⬝ᵥ
       ![Y 3 0 * (Y 4 0 + Y 4 1 + Y 4 2 - 1),
         Y 4 1 * (Y 3 0 + (Y 3 1 + Y 3 2 - 1)),
@@ -515,7 +515,7 @@ theorem r4_of_not_rupert_of_Q {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Fac
   have hσ_mem := PStarPivot.sigma06_mem_closure_convSet H rfl rfl rfl rfl hy_inj hy_mem_image hq₀
   by_contra hlt
   push Not at hlt
-  exact hnot (isLocallyRupert_of_conv_pair_closure (by norm_num : 3 ≤ 4) E hE (y0536 Y) hy_inj
+  exact hnot (hasInwardMotion_of_conv_pair_closure (by norm_num : 3 ≤ 4) E hE (y0536 Y) hy_inj
     (Finset.univ.image Y) hy_mem_image hρ_mem hσ_mem hlt)
 
 end Minimality.TailLamPos

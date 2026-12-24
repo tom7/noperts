@@ -840,8 +840,8 @@ theorem no_edge_cell_live (N : NF29 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hV : N
     not_liveE24a2 N ha2 hV hn, not_liveE15a N hV hn, not_liveE15a2 N ha2 hb0 hV hn⟩
 
 /-- The Nopert form on the Stage G domain. -/
-theorem no_edge_cell_live_of_nopert (N : NF29 x) (hN : IsLocalNopert (Finset.univ.image x)) (hD : StageGDomain N) :
+theorem no_edge_cell_live_of_nopert (N : NF29 x) (hN : IsFirstOrderNopert (Finset.univ.image x)) (hD : StageGDomain N) :
     ¬ LiveE01 N ∧ ¬ LiveE03a N ∧ ¬ LiveE24 N ∧ ¬ LiveE02a N ∧ ¬ LiveE24a2 N ∧ ¬ LiveE15a N ∧ ¬ LiveE15a2 N :=
-  no_edge_cell_live N hD.ha2 hD.hb0 hD.hV fun h => hN.2 (Minimality.Gen.lexAny_isLocallyRupert _ N.inj h)
+  no_edge_cell_live N hD.ha2 hD.hb0 hD.hV fun h => hN.2 (Minimality.Gen.lexAny_hasInwardMotion _ N.inj h)
 
 end Minimality.EdgeStrata

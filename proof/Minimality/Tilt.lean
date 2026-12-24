@@ -173,11 +173,6 @@ theorem hasInwardMotion_of_tiltCert (V : Finset ℝ³) (w : ℝ³) (hw : w ≠ 0
     · rw [hsub, hsub]; exact hpos h2
     · rw [hsub, hsub]; exact hpos h3
 
-/-- `hasInwardMotion_of_tiltCert`, as a passage. -/
-theorem isLocallyRupert_of_tiltCert (V : Finset ℝ³) (w : ℝ³) (hw : w ≠ 0) (ω τ : ℝ³)
-    (h : ∀ x ∈ V, TiltCert V w ω τ x) : IsLocallyRupert V :=
-  (hasInwardMotion_of_tiltCert V w hw ω τ h).isLocallyRupert
-
 /-- The sign facts of Lemma 8.0 for one determinant test. -/
 def TiltSign (a b u₀ v : ℝ³) : Prop :=
   0 < det3 a b u₀ ∨ (det3 a b u₀ = 0 ∧ 0 < det3 a b v)
@@ -240,17 +235,6 @@ theorem hasInwardMotion_of_tilted_unimodal' (V : Finset ℝ³) (u₀ v : ℝ³) 
     exact cross2_proj_rot_pos hR hr hRw (h2 y hy hyx i)
   · simp only [hdepth]
     exact hQs _ _ (inv_pos.mpr hr) hQε
-
-/-- `hasInwardMotion_of_tilted_unimodal'`, as a passage. -/
-theorem isLocallyRupert_of_tilted_unimodal' (V : Finset ℝ³) (u₀ v : ℝ³) (hu₀ : u₀ ≠ 0) {k : ℕ}
-    [NeZero k] (hk : 3 ≤ k) (x : ZMod k → ℝ³) (hxV : ∀ i, x i ∈ V)
-    (hcyc : ∀ i j, j ≠ i → j ≠ i + 1 → TiltSign (x (i + 1) - x i) (x j - x i) u₀ v)
-    (hrest : ∀ y ∈ V, (∀ j, y ≠ x j) → ∀ i, TiltSign (x (i + 1) - x i) (y - x i) u₀ v)
-    (Q : (ZMod k → ℝ) → Prop) (hQo : IsOpen {z | Q z})
-    (hQs : ∀ z : ZMod k → ℝ, ∀ c : ℝ, 0 < c → Q z → Q (fun i => c * z i))
-    (hQe : ∀ᶠ ε in 𝓝[>] (0 : ℝ), Q fun i => ⟪x i, u₀ + ε • v⟫)
-    (hQu : ∀ z, Function.Injective z → Q z → IsCyclicUnimodal z) : IsLocallyRupert V :=
-  (hasInwardMotion_of_tilted_unimodal' V u₀ v hu₀ hk x hxV hcyc hrest Q hQo hQs hQe hQu).isLocallyRupert
 
 /-- **Corollary 8.0′ (robust unimodality).**  In Lemma 8.0, if the limit depths
 `⟪x i, u₀⟫` satisfy an open, scale-invariant condition `Q` that forces cyclic

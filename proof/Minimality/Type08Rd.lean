@@ -10,7 +10,7 @@ public import Minimality.SlideDS
 * `pt a b c`: a point of `ℝ³` by its coordinates.
 * `IsFrame S T N`: an orthonormal frame, of either orientation; `orthoFrameMat` is the matrix with
   rows `S`, `T`, `N`.
-* `isLocallyRupert_of_frame_image`: Rupertness transported back from the frame coordinates
+* `hasInwardMotion_of_frame_image`: Rupertness transported back from the frame coordinates
   `x ↦ (⟪x − v, S⟫, ⟪x − v, T⟫, ⟪x − v, N⟫)`.
 -/
 
@@ -71,6 +71,28 @@ theorem isLocallyRupert_of_frame_image (V : Finset ℝ³) {v S T N : ℝ³} (hF 
   have hAt : Aᵀ ∈ Matrix.orthogonalGroup (Fin 3) ℝ := by
     rw [Matrix.mem_orthogonalGroup_iff, Matrix.transpose_transpose]; exact hAA
   have := isLocallyRupert_image_similarity v 1 one_ne_zero Aᵀ hAt _ h
+  rw [Finset.image_image] at this
+  have hcomp : ((fun x => v + (1 : ℝ) • Aᵀ.toEuclideanLin x) ∘
+      fun x => A.toEuclideanLin (x - v)) = id := by
+    funext x
+    simp only [Function.comp_apply, one_smul, id]
+    have : Aᵀ.toEuclideanLin (A.toEuclideanLin (x - v)) = x - v := by
+      simp [Matrix.toLpLin_apply, Matrix.mulVec_mulVec, hAA]
+    rw [this]; abel
+  rwa [hcomp, Finset.image_id] at this
+
+/-- An inward motion, transported back from the frame coordinates `x ↦ (⟪x − v, S⟫, ⟪x − v, T⟫,
+⟪x − v, N⟫)` (an isometry, possibly orientation-reversing). -/
+theorem hasInwardMotion_of_frame_image (V : Finset ℝ³) {v S T N : ℝ³} (hF : IsFrame S T N)
+    (h : HasInwardMotion (V.image fun x => (orthoFrameMat S T N).toEuclideanLin (x - v))) : HasInwardMotion V := by
+  classical
+  set A := orthoFrameMat S T N
+  have hA : A ∈ Matrix.orthogonalGroup (Fin 3) ℝ :=
+    (Matrix.mem_orthogonalGroup_iff (Fin 3) ℝ).mpr hF.mul_transpose
+  have hAA : Aᵀ * A = 1 := (Matrix.mem_orthogonalGroup_iff' (Fin 3) ℝ).mp hA
+  have hAt : Aᵀ ∈ Matrix.orthogonalGroup (Fin 3) ℝ := by
+    rw [Matrix.mem_orthogonalGroup_iff, Matrix.transpose_transpose]; exact hAA
+  have := hasInwardMotion_image_similarity v 1 one_ne_zero Aᵀ hAt _ h
   rw [Finset.image_image] at this
   have hcomp : ((fun x => v + (1 : ℝ) • Aᵀ.toEuclideanLin x) ∘
       fun x => A.toEuclideanLin (x - v)) = id := by

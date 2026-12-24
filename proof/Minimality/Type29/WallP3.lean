@@ -70,7 +70,7 @@ private theorem wallDelta_of (N : NF29 x) (hD : StageGDomain N) (hGN : WallA185.
   linarith only [e1, e2]
 
 /-- The root hypotheses give `WallA28NT` (inputs as for `WallQ68.wallNeedle2_root`, plus `WallE01N`, `WallAKNT`). -/
-private theorem wallA28_rootT (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N)
+private theorem wallA28_rootT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N)
     (ht : N.t < 1) (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) (hOS : OrdStrict.WallOrdSN N)
     (hGN : WallA185.WallGNN N) (hCR : CoreRows.CoreRowsNT N) (hM : WallM.WallMN1T N)
     (hUU : WallH4U.WallUUN N) (hFS : WallFarSNT N) (hK2 : WallK2SNT N)
@@ -94,7 +94,7 @@ private theorem wallA28_rootT (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (
     exact (hFS hs hq hJ hm1ne (hck hs hq hJ)).2 hk1
 
 /-- Glue: the root walls give the explicit hypotheses of `WallK1Wrap.wallK1_ofT` (pattern of `WallQ72.wallA28_root`). -/
-private theorem wallK1_rootT (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N)
+private theorem wallK1_rootT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N)
     (ht : N.t < 1) (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) (hOS : OrdStrict.WallOrdSN N)
     (hGN : WallA185.WallGNN N) (hCR : CoreRows.CoreRowsNT N)
     (hUU : WallH4U.WallUUN N) (hFS : WallFarSNT N) (hK2 : WallK2SNT N)
@@ -118,7 +118,7 @@ private theorem wallK1_rootT (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (h
 
 /-- **The main side** (`1 < s`, `q < 0`, `J < 0`) is impossible, given the tie-free root walls: for `k < 1` two walls put
 `g` on both sides of 10, and `k < 1` is itself a wall. -/
-theorem openP3_full (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1)
+theorem openP3_full (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1)
     (hs : 1 < N.s) (hq : -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0) (hJ : -N.a0 * (N.h2 - 1) < N.h0 * -N.a2)
     (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) (hGA : ChamberGA.WallGAN N) (hOS : OrdStrict.WallOrdSN N)
     (hWC : WallCK.WallCKN N) (hGN : WallA185.WallGNN N) (h14 : WallA185.Wall14NN N)

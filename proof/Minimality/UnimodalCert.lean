@@ -12,7 +12,7 @@ Theorem 7.3 (`exists_firstOrderInward_of_unimodal`) gives, at a view whose
 silhouette is a strictly convex counterclockwise polygon `x` with cyclically
 unimodal depths and no horizontal double normal (every other point strictly
 inside), a strictly inward first-order motion.  Propositions 8.8 and 8.9
-(`isLocallyRupert_of_chords`, `isRupert_of_edgeChords`) ask instead for *local
+(`hasInwardMotion_of_chords`, `isRupert_of_edgeChords`) ask instead for *local
 certificates* `TiltCert` at the view, plus strict inward motion of the
 polygon's corners across their edges.  This file bridges the two
 (`exists_tiltCert_of_firstOrderInward`, for any strictly inward first-order
@@ -31,12 +31,12 @@ with Theorem 7.3), frame-free at the view `u₀` with `R u₀ = r e_z`, `r > 0`:
   direction `t` that achieves this (`exists_inner_ne_zero`); the corners' tests
   are strict and survive.
 
-Corollaries: `isLocallyRupert_of_chords_of_firstOrderInward` (Proposition 8.8 with a
+Corollaries: `hasInwardMotion_of_chords_of_firstOrderInward` (Proposition 8.8 with a
 strictly convex silhouette of `K′` at `u₀` and a strictly inward first-order
 motion of `K′`, the middles lying over silhouette edges of `K′`) and
 `isRupert_of_edgeChords_of_firstOrderInward` (Theorem 8.9 likewise, for `K_v`
 with `v` a silhouette corner and `A`, `B` its neighbours); their unimodal forms
-`isLocallyRupert_of_chords_unimodal`, `isRupert_of_edgeChords_unimodal` ("`K′` has a
+`hasInwardMotion_of_chords_unimodal`, `isRupert_of_edgeChords_unimodal` ("`K′` has a
 unimodal silhouette at `u₀` without horizontal double normal").  The
 depth-separated forms (Theorem 8.10) are in `DepthSeparated.lean`.
 -/
@@ -299,9 +299,9 @@ middles at the view `u₀` (`R u₀ = r e_z`, `r > 0`), each over a silhouette e
 `[x i, x (i + 1)]` of the rest `K′`: `m = x i + s (x (i + 1) − x i) + δ u₀`,
 `0 < s < 1`, `δ ≠ 0`.  If the silhouette of `K′` at `u₀` is the strictly
 convex counterclockwise polygon `x` (every other point of `K′` strictly inside)
-and some first-order motion of the rotated `K′` is strictly inward, then `V` is
-locally Rupert. -/
-theorem isLocallyRupert_of_chords_of_firstOrderInward (V M : Finset ℝ³) (R : Matrix (Fin 3) (Fin 3) ℝ)
+and some first-order motion of the rotated `K′` is strictly inward, then `V` has
+an inward motion. -/
+theorem hasInwardMotion_of_chords_of_firstOrderInward (V M : Finset ℝ³) (R : Matrix (Fin 3) (Fin 3) ℝ)
     (hR : R ∈ SO3) {u₀ : ℝ³} {r : ℝ} (hr : 0 < r) (hRu : R.toEuclideanLin u₀ = r • ez)
     {k : ℕ} [NeZero k] (x : ZMod k → ℝ³) (hxV : ∀ i, x i ∈ V) (hxM : ∀ i, x i ∉ M)
     (hp : IsCcwPolygon (fun i => proj_xy (R.toEuclideanLin (x i))))
@@ -309,12 +309,12 @@ theorem isLocallyRupert_of_chords_of_firstOrderInward (V M : Finset ℝ³) (R : 
       interior (convexHull ℝ (Set.range fun i => proj_xy (R.toEuclideanLin (x i)))))
     (hFO : ∃ ω τ : ℝ³, FirstOrderInward ((V \ M).image R.toEuclideanLin) ω τ)
     (hM : ∀ m ∈ M, ∃ i : ZMod k, ∃ s δ : ℝ, 0 < s ∧ s < 1 ∧ δ ≠ 0 ∧
-      m = x i + s • (x (i + 1) - x i) + δ • u₀) : IsLocallyRupert V := by
+      m = x i + s • (x (i + 1) - x i) + δ • u₀) : HasInwardMotion V := by
   classical
   obtain ⟨ω, τ, hcert, hedge⟩ := exists_tiltCert_of_firstOrderInward (V \ M) R hR hr hRu x
     (fun i => mem_sdiff.mpr ⟨hxV i, hxM i⟩) hp
     (fun v hv hvx => hin v (mem_sdiff.mp hv).1 (mem_sdiff.mp hv).2 hvx) hFO
-  refine isLocallyRupert_of_chords V M u₀ ω τ (ne_zero_of_rot_eq hr hRu)
+  refine hasInwardMotion_of_chords V M u₀ ω τ (ne_zero_of_rot_eq hr hRu)
     (fun y hy hyM => (hcert y (mem_sdiff.mpr ⟨hy, hyM⟩)).mono sdiff_subset) fun m hm => ?_
   obtain ⟨i, s, δ, hs0, hs1, hδ, rfl⟩ := hM m hm
   exact ⟨x i, hxV i, x (i + 1), hxV _, x (i - 1), hxV _, s, δ, hs0, hs1, hδ, rfl,
@@ -373,9 +373,9 @@ theorem isRupert_of_edgeChords_of_firstOrderInward (V M : Finset ℝ³) (R : Mat
       ((erase_subset _ _).trans sdiff_subset)) hM
 
 /-- **Proposition 8.8 with a unimodal `K′`.**  As
-`isLocallyRupert_of_chords_of_firstOrderInward`, with `K′` unimodal at `u₀` and
+`hasInwardMotion_of_chords_of_firstOrderInward`, with `K′` unimodal at `u₀` and
 without horizontal double normal (Theorem 7.3). -/
-theorem isLocallyRupert_of_chords_unimodal (V M : Finset ℝ³) (R : Matrix (Fin 3) (Fin 3) ℝ)
+theorem hasInwardMotion_of_chords_unimodal (V M : Finset ℝ³) (R : Matrix (Fin 3) (Fin 3) ℝ)
     (hR : R ∈ SO3) {u₀ : ℝ³} {r : ℝ} (hr : 0 < r) (hRu : R.toEuclideanLin u₀ = r • ez)
     {k : ℕ} [NeZero k] (x : ZMod k → ℝ³) (hxV : ∀ i, x i ∈ V) (hxM : ∀ i, x i ∉ M)
     (hp : IsCcwPolygon (fun i => proj_xy (R.toEuclideanLin (x i))))
@@ -385,9 +385,9 @@ theorem isLocallyRupert_of_chords_unimodal (V M : Finset ℝ³) (R : Matrix (Fin
     (hnd : ¬ HasHorizontalDoubleNormal (fun i => proj_xy (R.toEuclideanLin (x i)))
       (fun i => (R.toEuclideanLin (x i)) 2))
     (hM : ∀ m ∈ M, ∃ i : ZMod k, ∃ s δ : ℝ, 0 < s ∧ s < 1 ∧ δ ≠ 0 ∧
-      m = x i + s • (x (i + 1) - x i) + δ • u₀) : IsLocallyRupert V := by
+      m = x i + s • (x (i + 1) - x i) + δ • u₀) : HasInwardMotion V := by
   classical
-  exact isLocallyRupert_of_chords_of_firstOrderInward V M R hR hr hRu x hxV hxM hp hin
+  exact hasInwardMotion_of_chords_of_firstOrderInward V M R hR hr hRu x hxV hxM hp hin
     (exists_firstOrderInward_image_of_unimodal (V \ M) R x
       (fun i => mem_sdiff.mpr ⟨hxV i, hxM i⟩) hp
       (fun v hv hvx => hin v (mem_sdiff.mp hv).1 (mem_sdiff.mp hv).2 hvx) hz hnd) hM

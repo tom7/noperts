@@ -24,7 +24,7 @@ open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Min
 def OffBandL : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
     CoreRestDomain x F s t → Tail x → ⟪F.N 0, x 3 - x 6⟫ < 0 → 0 ≤ Lam2 x →
-      0 ≤ ⟪F.N 2, x 6 - x 3⟫ → 0 ≤ LamD (Yf x) → IsLocallyRupert (univ.image x)
+      0 ≤ ⟪F.N 2, x 6 - x 3⟫ → 0 ≤ LamD (Yf x) → HasInwardMotion (univ.image x)
 
 theorem offBand_of_L (h : OffBandL) : TailClassBOffBandOpen := by
   intro x F s t hdom hT hr hL hC
@@ -47,18 +47,18 @@ def OffBandHalf : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
     CoreRestDomain x F s t → Tail x → ⟪F.N 0, x 3 - x 6⟫ < 0 → 0 ≤ Lam2 x →
       0 ≤ ⟪F.N 2, x 6 - x 3⟫ → 0 ≤ LamD (Yf x) → gdet (x ∘ pi24) < 0 →
-      sigma542 F ≤ tau542 F → IsLocallyRupert (univ.image x)
+      sigma542 F ≤ tau542 F → HasInwardMotion (univ.image x)
 
 /-- Residue: the mirror lies on the seam `g' = 0`. -/
 def OffBandSeamTie : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
     CoreRestDomain x F s t → Tail x → ⟪F.N 0, x 3 - x 6⟫ < 0 → 0 ≤ Lam2 x →
       0 ≤ ⟪F.N 2, x 6 - x 3⟫ → 0 ≤ LamD (Yf x) → gdet (x ∘ pi24) = 0 →
-      IsLocallyRupert (univ.image x)
+      HasInwardMotion (univ.image x)
 
 /-- `mirror_or_hole` remembering that the mirror facet data is `sym24 F` as functions. -/
 private theorem mirror_or_hole' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    IsLocallyRupert (univ.image (x ∘ pi24)) ∨
+    HasInwardMotion (univ.image (x ∘ pi24)) ∨
       ∃ G : S0xFac 9 s0x_S24 (x ∘ pi24), (∀ t y, G.f t y = F.f (sig24 t) y) ∧ Hole24 (x ∘ pi24) G := by
   have hh : ∀ t i, (i ∈ s0x_S24 t → facAff532 (sym24 F) t ((x ∘ pi24) i) = 0) ∧
       (i ∉ s0x_S24 t → facAff532 (sym24 F) t ((x ∘ pi24) i) < 0) :=
@@ -71,21 +71,21 @@ private theorem mirror_or_hole' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
 
 theorem mirror_dom' {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (hdom : CoreRestDomain x F s t) :
-    IsLocallyRupert (univ.image x) ∨ ∃ G : S0xFac 9 s0x_S24 (x ∘ pi24),
+    HasInwardMotion (univ.image x) ∨ ∃ G : S0xFac 9 s0x_S24 (x ∘ pi24),
       (∀ t y, G.f t y = F.f (sig24 t) y) ∧ CoreRestDomain (x ∘ pi24) G t s := by
   obtain ⟨hO, hH, _, _, hs, ht, hx3, _⟩ := hdom
   rcases mirror_or_hole' F with hR | ⟨G, hGf, hG⟩
-  · exact Or.inl (isLocallyRupert_of_comp_pi24 hR)
+  · exact Or.inl (hasInwardMotion_of_comp_pi24 hR)
   have hO' : H24K.SAT.OB1 (x ∘ pi24) := (Minimality.T24.A19.ob1_comp_pi24 x).2 hO
   have hx3' : (x ∘ pi24) 3 - (x ∘ pi24) 0 = t • ((x ∘ pi24) 4 - (x ∘ pi24) 0)
       + s • ((x ∘ pi24) 5 - (x ∘ pi24) 0) := by
     simpa [pi24, add_comm] using hx3
   by_cases hL : Minimality.T24.Kenobi.LCTriAny G
-  · exact Or.inl (isLocallyRupert_of_comp_pi24 (Minimality.T24.Kenobi.isLocallyRupert_of_LCTriAny G hL))
+  · exact Or.inl (hasInwardMotion_of_comp_pi24 (Minimality.T24.Kenobi.hasInwardMotion_of_LCTriAny G hL))
   by_cases hF : Gen.FreeAny (x ∘ pi24)
-  · exact Or.inl (isLocallyRupert_of_comp_pi24 (Gen.freeAny_isLocallyRupert hF))
-  by_cases hRup : IsLocallyRupert (univ.image (x ∘ pi24))
-  · exact Or.inl (isLocallyRupert_of_comp_pi24 hRup)
+  · exact Or.inl (hasInwardMotion_of_comp_pi24 (Gen.freeAny_hasInwardMotion hF))
+  by_cases hRup : HasInwardMotion (univ.image (x ∘ pi24))
+  · exact Or.inl (hasInwardMotion_of_comp_pi24 hRup)
   · exact Or.inr ⟨G, hGf, hO', hG, hL, hF, ht, hs, hx3', hRup⟩
 
 /-- Mirror swaps `Lam2` and `LamD`. -/
@@ -192,7 +192,7 @@ theorem offBandL_of (h1 : OffBandHalf) (h2 : OffBandSeamTie) : OffBandL := by
       have hT' : Tail (x ∘ pi24) := hlt
       have hr' := h1 (x ∘ pi24) G t s hd hT' hB (by rw [hlam.1]; exact hLD) hO
         (by rw [hlam.2]; exact hL) (by rw [hcc]; exact hT) hsig
-      exact isLocallyRupert_of_comp_pi24 hr'
+      exact hasInwardMotion_of_comp_pi24 hr'
   · exact h2 x F s t hdom hT hr hL hC hLD heq
 
 end Minimality.OffBandWlog

@@ -10,7 +10,7 @@ public import Minimality.Type18SAT.RuleData
 
 `TowerPos x nD nE` (`nD`, `nE` normals of the facets `0356`, `1245`): the facet `1425` is a rectangle, the edges `01` and `26`
 are perpendicular to it, the line of the planes `0356`, `1245` is orthogonal to `35` and `45`, and `x 0`, `x 6` lie behind `x 3`
-seen from `x 5` along `35`.  At these positions no view of the core works.  `isLocallyRupert_of_towerPos`: they are the normalised
+seen from `x 5` along `35`.  At these positions no view of the core works.  `hasInwardMotion_of_towerPos`: they are the normalised
 family of `Frame7.rupert_of_EFam` (Theorem E*).  `towerClause_iff`: the class clause of the core says exactly that `x` is not such
 a position.
 -/
@@ -32,12 +32,12 @@ def TowerPos (x : Fin 7 → ℝ³) (nD nE : ℝ³) : Prop :=
     ⟪x 3 - x 5, cross nD nE⟫ = 0 ∧ ⟪x 4 - x 5, cross nD nE⟫ = 0 ∧
     ⟪x 0 - x 3, x 3 - x 5⟫ < 0 ∧ 0 < ⟪x 3 - x 5, x 3 - x 6⟫
 
-/-- **The tower positions are locally Rupert**: `x` is in the family of `Frame7.rupert_of_EFam`. -/
-theorem isLocallyRupert_of_towerPos (hx : Function.Injective x) {nA nD nE : ℝ³}
+/-- **The tower positions have an inward motion**: `x` is in the family of `Frame7.rupert_of_EFam`. -/
+theorem hasInwardMotion_of_towerPos (hx : Function.Injective x) {nA nD nE : ℝ³}
     (hA : ∀ i ∈ ({1, 4} : Finset (Fin 7)), ⟪nA, x i - x 0⟫ = 0) (hA3 : ⟪nA, x 3 - x 0⟫ < 0) (hA5 : ⟪nA, x 5 - x 0⟫ < 0)
     (hD : ∀ i ∈ ({0, 3, 6} : Finset (Fin 7)), ⟪nD, x i - x 5⟫ = 0) (hD1 : ⟪nD, x 1 - x 5⟫ < 0)
     (hE : ∀ i ∈ ({1, 2, 4} : Finset (Fin 7)), ⟪nE, x i - x 5⟫ = 0)
-    (hE' : ∀ i ∈ ({0, 3, 6} : Finset (Fin 7)), ⟪nE, x i - x 5⟫ < 0) (h : TowerPos x nD nE) : IsLocallyRupert (univ.image x) := by
+    (hE' : ∀ i ∈ ({0, 3, 6} : Finset (Fin 7)), ⟪nE, x i - x 5⟫ < 0) (h : TowerPos x nD nE) : HasInwardMotion (univ.image x) := by
   obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11⟩ := h
   have A1 := hA 1 (by decide); have A4 := hA 4 (by decide)
   have D0 := hD 0 (by decide); have D3 := hD 3 (by decide); have D6 := hD 6 (by decide)
@@ -319,12 +319,12 @@ theorem towerClause_iff (F : S0xFac Shape.nF fS x) : ¬ HoldsW (rhoW (geoF F)) t
     vv_line_geoF F 32 (by decide) (s := 3) (t := 4) rfl, or_false, not_or, not_not, not_le]
   rfl
 
-/-- **The stratum of the core is locally Rupert.** -/
-theorem isLocallyRupert_of_clause (F : S0xFac Shape.nF fS x) :
-    ∀ C ∈ [towerClause], ¬ HoldsW (rhoW (geoF F)) C → IsLocallyRupert (univ.image x) := by
+/-- **The stratum of the core has an inward motion.** -/
+theorem hasInwardMotion_of_clause (F : S0xFac Shape.nF fS x) :
+    ∀ C ∈ [towerClause], ¬ HoldsW (rhoW (geoF F)) C → HasInwardMotion (univ.image x) := by
   intro C hC h
   obtain rfl := List.mem_singleton.1 hC
-  refine isLocallyRupert_of_towerPos (inj_of_fac F) (nA := F.N 0) (nD := F.N 3) (nE := F.N 4) ?_ (fn F 0 (by decide) (by decide))
+  refine hasInwardMotion_of_towerPos (inj_of_fac F) (nA := F.N 0) (nD := F.N 3) (nE := F.N 4) ?_ (fn F 0 (by decide) (by decide))
     (fn F 0 (by decide) (by decide)) ?_ (fn F 3 (by decide) (by decide)) ?_ ?_ ((towerClause_iff F).1 h)
   · exact fun i hi => fz F 0 ((by decide : ∀ i ∈ ({1, 4} : Finset (Fin 7)), i ∈ f18 0) i hi) (by decide)
   · exact fun i hi => fz F 3 ((by decide : ∀ i ∈ ({0, 3, 6} : Finset (Fin 7)), i ∈ f18 3) i hi) (by decide)

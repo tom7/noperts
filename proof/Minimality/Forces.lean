@@ -8,7 +8,7 @@ public import Minimality.Tilt
 /-!
 # Lemma 7.1 at a view, frame-free
 
-`isLocallyRupert_of_no_forces`: the force side of Lemma 7.1 (corner forces) stated at
+`hasInwardMotion_of_no_forces`: the force side of Lemma 7.1 (corner forces) stated at
 a view `w` without a rotation or an explicit silhouette. A force system is a
 family `F v` (`v ∈ V`) of vectors orthogonal to `w` with `⟪F v, y - v⟫ ≤ 0`
 for every `y ∈ V` (so `F v` lies in the normal cone of the shadow at the
@@ -95,19 +95,19 @@ theorem force_mem_cone {v y₀ y₁ w F : ℝ³} (hD : 0 < det3 (y₁ - v) (y₀
   simp only [smul_neg, neg_smul]
 
 /-- **Lemma 7.1 at a view, frame-free.** If every force system at the view `w`
-(see the module docstring) vanishes, `V` is locally Rupert. -/
-theorem isLocallyRupert_of_no_forces (V : Finset ℝ³) (hsol : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty)
+(see the module docstring) vanishes, `V` has an inward motion. -/
+theorem hasInwardMotion_of_no_forces (V : Finset ℝ³) (hsol : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty)
     (w : ℝ³) (hw : w ≠ 0)
     (h : ∀ F : ℝ³ → ℝ³, (∀ v ∈ V, ⟪F v, w⟫ = 0) → (∀ v ∈ V, ∀ y ∈ V, ⟪F v, y - v⟫ ≤ 0) →
       ∑ v ∈ V, F v = 0 → ∑ v ∈ V, ⟪v, w⟫ • F v = 0 → ∑ v ∈ V, ⟪cross v (F v), w⟫ = 0 →
       ∀ v ∈ V, F v = 0) :
-    IsLocallyRupert V := by
+    HasInwardMotion V := by
   classical
   obtain ⟨R, hR, r, hr, hRw⟩ := exists_rotation_to_ez_pos w hw
   set g := so3Isometry hR
   by_contra hnot
   have hno : ∀ ω τ : ℝ³, ¬ FirstOrderInward (V.image R.toEuclideanLin) ω τ := fun ω τ hfo =>
-    hnot (isLocallyRupert_of_firstOrderInward_image V R hR ω τ hfo)
+    hnot (hasInwardMotion_of_firstOrderInward_image V R hR ω τ hfo)
   obtain ⟨f, hfN, ⟨v₀, hv₀, hf₀⟩, hE1, hE2, hE3⟩ :=
     exists_forces_of_not_firstOrderInward (V.image R.toEuclideanLin)
       (interior_proj_convexHull_nonempty V hR hsol) hno

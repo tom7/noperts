@@ -7,9 +7,9 @@ public import Minimality.SignSAT.ClassDec
 /-!
 # The shared SAT bridge (12): from a core with class clauses to the theorem about the type
 
-A class clause leaves out a stratum of positions, where the leaves of the core give nothing.  `isLocallyRupert_of_coreK` takes the
+A class clause leaves out a stratum of positions, where the leaves of the core give nothing.  `hasInwardMotion_of_coreK` takes the
 core, the checks of its rows and of the chain of orientations, and a proof by hand for the solids at which a class clause is
-false; it gives `IsRupert` for every realization of the faces.  As in `isLocallyRupert_of_core`, the two signs of the chirality bracket
+false; it gives `IsRupert` for every realization of the faces.  As in `hasInwardMotion_of_core`, the two signs of the chirality bracket
 are exchanged by the reflection `mir`.
 -/
 
@@ -19,7 +19,7 @@ set_option linter.unusedSectionVars false
 open scoped RealInnerProductSpace
 open Finset
 open Minimality Minimality.H21
-open Minimality.H29.SAT (V evalL mirFac isLocallyRupert_of_mir)
+open Minimality.H29.SAT (V evalL mirFac hasInwardMotion_of_mir)
 open Minimality.H16T.SAT
 namespace Minimality.SignSAT
 
@@ -39,16 +39,16 @@ theorem eq_zero_of_orth3 {a b c z : ℝ³} (ha : a ≠ 0) (hb : b ≠ 0) (hc : c
 variable [Shape] [ShapeOK] [OriTabOK] [TabOK] [LinesOK] [RuleData] [RuleOK] [TieData] [TieOK]
 variable {x : Fin 7 → ℝ³}
 
-/-- **A checked core with the class clauses `Cs` proves its type**, if every solid at which one of them is false is locally Rupert (`hS`). -/
-theorem isLocallyRupert_of_coreK {chunks : List (List W)} {rows : List (List Nat)} {Cs : List (List LitW)} (hA : CoreUnsat rows)
+/-- **A checked core with the class clauses `Cs` proves its type**, if every solid at which one of them is false has an inward motion (`hS`). -/
+theorem hasInwardMotion_of_coreK {chunks : List (List W)} {rows : List (List Nat)} {Cs : List (List LitW)} (hA : CoreUnsat rows)
     (hall : ∀ ch ∈ rows, ∀ n ∈ ch, rowSK [] Cs chunks n = true) {c : Nat × Nat × Nat × Nat}
     {st : List (Nat × Nat × Nat × Nat × Nat)} (hst : chainOK c st = true) {t : Nat × Nat × Nat}
     (ht : freeOK c t = true)
-    (hS : ∀ {y : Fin 7 → ℝ³} (F : S0xFac Shape.nF fS y), ∀ C ∈ Cs, ¬ HoldsW (rhoW (geoF F)) C → IsLocallyRupert (univ.image y))
+    (hS : ∀ {y : Fin 7 → ℝ³} (F : S0xFac Shape.nF fS y), ∀ C ∈ Cs, ¬ HoldsW (rhoW (geoF F)) C → HasInwardMotion (univ.image y))
     {fs : List (Finset (Fin 7))} (hfs : ∀ t, fS t ∈ fs) (hR : RealizesFaces x fs) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   have pos : ∀ {y : Fin 7 → ℝ³} (F : S0xFac Shape.nF fS y), 0 < Bq (geoF F) c.1 c.2.1 c.2.2.1 c.2.2.2 →
-      IsLocallyRupert (univ.image y) := by
+      HasInwardMotion (univ.image y) := by
     intro y F hc
     by_cases hC : ∀ C ∈ Cs, HoldsW (rhoW (geoF F)) C
     · exact caseSK_of_unsat chunks rows [] Cs hA hall F (geoOK_of_ori F fun hF => oriOK_of_chain hF hst hc)
@@ -58,7 +58,7 @@ theorem isLocallyRupert_of_coreK {chunks : List (List W)} {rows : List (List Nat
       exact hS F C hm hC
   have F := facOf hfs hR
   rcases lt_or_gt_of_ne (bq_ne_of_free (facOK_geoF F) ht) with h | h
-  · exact isLocallyRupert_of_mir (pos (mirFac F) (by rw [bq_mir]; exact neg_pos.2 h))
+  · exact hasInwardMotion_of_mir (pos (mirFac F) (by rw [bq_mir]; exact neg_pos.2 h))
   · exact pos F h
 
 /-! ### What the literals of a class clause say -/

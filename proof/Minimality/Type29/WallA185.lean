@@ -61,7 +61,7 @@ def Wall14NN (N : NF29 x) : Prop :=
       N.s * (N.t * (-N.a2 - N.h2) - (N.s - 1) * -N.b2) * (-N.b2 * (-N.a0 - N.h0) - N.h0 * N.t * (1 + -N.a2 - N.h2))
 
 /-- Helper: derive the common sign bundle from `Q57` antecedents. -/
-private theorem main_bundle (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N)
+private theorem main_bundle (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N)
     (ht : N.t < 1)
     (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) (hGA : ChamberGA.WallGAN N)
     (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
@@ -137,7 +137,7 @@ private theorem main_bundle (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD
   exact ⟨H, h1, hhk, hha, hg, hLpos, hGpos, hCP, hYP, hCY, hUC, hUY, hUB, hahs, hYT⟩
 
 /-- **`wallGN_of`**: proves `WallGNN` from `Q57` antecedents. -/
-theorem wallGN_of (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N)
+theorem wallGN_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N)
     (ht : N.t < 1)
     (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) (hGA : ChamberGA.WallGAN N)
     (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
@@ -154,7 +154,7 @@ theorem wallGN_of (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGD
   exact ⟨hGpos, hahs⟩
 
 /-- **`wallHKC_of`**: proves `WallHKCN` (`¬ (N.h0 = 1 ∧ N.h2 = 1)`) using only `hD` and `ht`. -/
-theorem wallHKC_of (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N)
+theorem wallHKC_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N)
     (ht : N.t < 1) : WallHKCN N := by
   rintro ⟨hh1, hk1⟩
   have H := cvx_of N hD.ha2 hD.hb0
@@ -166,7 +166,7 @@ theorem wallHKC_of (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageG
   exact WallHKClose.wallHK_false N hN hD.hOB L H hh1 hk1 ht hnnz
 
 /-- **`wall14N_of`**: proves `Wall14NN` from `Q57` antecedents. -/
-theorem wall14N_of (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N)
+theorem wall14N_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N)
     (ht : N.t < 1)
     (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) (hGA : ChamberGA.WallGAN N)
     (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →

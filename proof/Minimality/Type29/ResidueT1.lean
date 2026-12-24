@@ -632,7 +632,7 @@ private theorem N4_coef (N : NF29 x) (ht : N.t = 1) (S : ShapeT1 N.a0 N.b0 N.h0 
 
 /-- **The stratum `ResidueT1` is empty**, with no tie hypotheses: for `p < q` the segment leaf, for `p >= q`
 the lexicographic tilt at the line view. -/
-private theorem residueT1_false (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
+private theorem residueT1_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (hOB : OB6 x) (hZ : ¬ Z29 x) (hC : CellT1Slab N) (hR : ResidueT1 N) : False := by
   obtain ⟨ht, -, -, -, hUC, hBC⟩ := hR
   have S := shapeT1_of N ha2 hb0 hC ht
@@ -641,7 +641,7 @@ private theorem residueT1_false (N : NF29 x) (hN : IsLocalNopert (univ.image x))
     · exact h
     · exact absurd ⟨h, hUC, hBC⟩ hZ
   rcases lt_or_ge (N.b0 + N.h0) (N.b2 + N.h2) with hp | hpq
-  · exact hN.2 (h29g_seg_isLocallyRupert N.facets (leafCResT1 N ht hUC hBC hw S hp))
+  · exact hN.2 (h29g_seg_hasInwardMotion N.facets (leafCResT1 N ht hUC hBC hw S hp))
   · obtain ⟨w, hw2, hw8, hw0, hw4⟩ := exists_tiltResT1 ((s0x_fac29 N.facets).N 2)
       ((s0x_fac29 N.facets).N 8) (VLResT1 N) ((s0x_fac29 N.facets).N 0)
       ((s0x_fac29 N.facets).N 4) (VL_cross_ne N) (VL_f2 N ht) (VL_f8 N)
@@ -671,10 +671,10 @@ private theorem residueT1_false (N : NF29 x) (hN : IsLocalNopert (univ.image x))
       · have h0 := VL_f4_zero N ht hq
         exact lexLeafA N ht hUC hBC hw S hpq w hF0 (Or.inr ⟨h0, hw4 h0⟩) d2 d8
       · exact lexLeafA N ht hUC hBC hw S hpq w hF0 (Or.inl (VL_f4_pos N ht S hq)) d2 d8
-    exact hN.2 (Minimality.Gen.lexAny_isLocallyRupert _ N.inj hL)
+    exact hN.2 (Minimality.Gen.lexAny_hasInwardMotion _ N.inj hL)
 
 /-- **The cell `CellT1Slab` is empty** on the domain of Stage G (class `K1a`, `OB6`, off `Z29`). -/
-theorem not_cellT1Slab_all (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha2 : N.a2 < 0)
+theorem not_cellT1Slab_all (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (ha2 : N.a2 < 0)
     (hb0 : 0 < N.b0) (hOB : OB6 x) (hZ : ¬ Z29 x) : ¬ CellT1Slab N :=
   fun hC => residueT1_false N hN ha2 hb0 hOB hZ hC (residueT1_of_cellT1Slab N hN hb0 hOB hC)
 

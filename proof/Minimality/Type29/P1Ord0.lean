@@ -61,7 +61,7 @@ private lemma kappa_gap_id0 (a b h c e k : ℝ) :
   ring
 
 /-- Case A of `exchange2` is impossible at `q = 0`. -/
-private theorem caseA0_false (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x)
+private theorem caseA0_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x)
     (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (hs1 : 1 < s) (hq0 : a * (1 - k) = c * (1 - h)) (hk1 : k < 1) (hhk : h < k) (hha : h < a)
@@ -93,7 +93,7 @@ private theorem caseA0_false (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (h
     exact caseA_neg0 N hN hOB ha2 hb0 L H hJ hha hhk.le hs1.le (by linarith) h1 hm hZh hF4 hC h05 h02
 
 /-- Case (B) rows at `q = 0` (case (A) excluded). -/
-theorem caseB0_rows (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x)
+theorem caseB0_rows (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x)
     (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (hs1 : 1 < s) (hq0 : a * (1 - k) = c * (1 - h)) (hk1 : k < 1) (hhk : h < k) (hha : h < a)
@@ -110,7 +110,7 @@ theorem caseB0_rows (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 
   · exact hB
 
 /-- Strict order at `q = 0`. -/
-theorem ordS0 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x)
+theorem ordS0 (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x)
     (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (hs1 : 1 < s) (hq0 : a * (1 - k) = c * (1 - h)) (hk1 : k < 1) (hhk : h < k) (hha : h < a)

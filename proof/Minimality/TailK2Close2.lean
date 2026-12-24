@@ -197,7 +197,7 @@ theorem isRupert_tailK2' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : �
   have f2 := tailK2_f2_x H (Gm x) (Gm_symm x) hW hgdet hA4 hpa hR4 hT hu
   have f0 := tailK2_f0 (x := x) (fun h => absurd (hx h) (by decide))
     (by simpa [Gm] using hOB02)
-  exact IsLocallyRupert.isRupert <| isLocallyRupert_tailK2_facts F hs ht hx3 hf6
+  exact HasInwardMotion.isRupert <| hasInwardMotion_tailK2_facts F hs ht hx3 hf6
     ⟨hq1, hbq, hsum, hA4, hg', hb3'⟩ ((z_lt_iff H hE 2 3).2 f1) ((z_lt_iff H hE 3 4).2 f2) f0
 
 end Minimality.TailK2Close2

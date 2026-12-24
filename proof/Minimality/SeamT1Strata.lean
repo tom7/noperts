@@ -27,9 +27,9 @@ open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Min
   Minimality.SeamGeView32 Minimality.SeamUniform Minimality.SeamT1Neg Minimality.SeamT1Pos Minimality.T24.SeamCarve Minimality.T24.Corner Minimality.T24.Stmt
   Minimality.MidG0SeamT1 Minimality.MidG0SeamT1B Minimality.SeamT1Wire
 
-theorem isLocallyRupert_seam_t1_s_one {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+theorem hasInwardMotion_seam_t1_s_one {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hs1 : s = 1) (ht : t = 1) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hg : gdet x = 0) : IsLocallyRupert (Finset.univ.image x) := by
+    (hg : gdet x = 0) : HasInwardMotion (Finset.univ.image x) := by
   subst hs1 ht
   have hE0 := mid_hE0 F hg
   have hP : x 3 = x 4 + x 5 - x 0 := by
@@ -43,8 +43,8 @@ theorem isLocallyRupert_seam_t1_s_one {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S2
   by_cases hR : (⟪x 5 - x 0, x 2 - x 3⟫ = 0 ∧ ⟪x 5 - x 0, x 6 - x 0⟫ = 0 ∧
       0 ≤ ⟪x 6 - x 0, x 2 - x 3⟫ ∧ ⟪x 2 - x 0, x 4 - x 0⟫ = 0 ∧
       ⟪x 6 - x 0, x 4 - x 0⟫ = ⟪x 4 - x 0, x 4 - x 0⟫)
-  · exact T24.Par.isLocallyRupert_box_of_facets F hP hE hR.1 hR.2.1 hR.2.2.2.1 hR.2.2.2.2
-  · exact T24.Par.isLocallyRupert_eg_par4 F hP hE hR
+  · exact T24.Par.hasInwardMotion_box_of_facets F hP hE hR.1 hR.2.1 hR.2.2.2.1 hR.2.2.2.2
+  · exact T24.Par.hasInwardMotion_eg_par4 F hP hE hR
 
 /-! ### identities (I1)-(I3) -/
 
@@ -112,7 +112,7 @@ private theorem core_gt' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : �
     (hS : ¬ (frameY x 1 0 2 6 3 0 ≤ frameY x 1 0 2 6 4 0 ∧ frameY x 1 0 2 6 4 1 ≤ frameY x 1 0 2 6 3 1 ∧
      frameY x 1 0 2 6 4 2 ≤ frameY x 1 0 2 6 3 2 ∧
      (frameY x 1 0 2 6 3 0 < frameY x 1 0 2 6 4 0 ∨ frameY x 1 0 2 6 4 2 < frameY x 1 0 2 6 3 2))) :
-    IsLocallyRupert (Finset.univ.image x) := by
+    HasInwardMotion (Finset.univ.image x) := by
   have hs : 0 < s := by linarith
   have ht0 : 0 < t := by rw [ht]; norm_num
   obtain ⟨B, A, C, hB, hA0, hA1⟩ := seam_base0 F hs ht0 hx3 hg
@@ -141,7 +141,7 @@ private theorem core_gt' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : �
     intro I hI; rw [Set.mem_singleton_iff] at hI; subst hI; rfl
   have hTD : ∀ I ∈ ({I43} : Set (EdgeInst 9 7 s0x_S24)), I.Dn = {2, 3, 5, 8} := by
     intro I hI; rw [Set.mem_singleton_iff] at hI; subst hI; rfl
-  refine isLocallyRupert_edgeOn_closedTie' F (EdgeViewLink.inj_of_fac24 F) (u := x 3 - x 4) ∅ {3, 8}
+  refine hasInwardMotion_edgeOn_closedTie' F (EdgeViewLink.inj_of_fac24 F) (u := x 3 - x 4) ∅ {3, 8}
     (by simp) (zd34 F) (x 2 - x 3) ⟨by simp, wedge38 F⟩ {I43} (Set.finite_singleton _) ?_ ?_ ?_ ?_
     (cover43 (x := x) (x 3 - x 4) f25 f65 f53)
   · intro I hI; rw [Set.mem_singleton_iff] at hI; subst hI; exact cyc43
@@ -162,7 +162,7 @@ private theorem core_gt' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : �
 
 /-! ### wrappers (both orientations) -/
 
-theorem isLocallyRupert_seam_t1_s_gt_one' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+theorem hasInwardMotion_seam_t1_s_gt_one' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hs1 : 1 < s) (ht : t = 1) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hg : gdet x = 0)
     (h5 : ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫)
@@ -174,10 +174,10 @@ theorem isLocallyRupert_seam_t1_s_gt_one' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0
     (hS : ¬ (frameY x 1 0 2 6 3 0 ≤ frameY x 1 0 2 6 4 0 ∧ frameY x 1 0 2 6 4 1 ≤ frameY x 1 0 2 6 3 1 ∧
      frameY x 1 0 2 6 4 2 ≤ frameY x 1 0 2 6 3 2 ∧
      (frameY x 1 0 2 6 3 0 < frameY x 1 0 2 6 4 0 ∨ frameY x 1 0 2 6 4 2 < frameY x 1 0 2 6 3 2))) :
-    IsLocallyRupert (Finset.univ.image x) := by
+    HasInwardMotion (Finset.univ.image x) := by
   have R : Rows x := ⟨h5, ha5, ha56, h40, h40'⟩
   rcases lt_or_gt_of_ne (Minimality.SeamGeView32.Delta_ne' F) with hneg | hpos
-  · refine isLocallyRupert_neg _ ?_
+  · refine hasInwardMotion_neg _ ?_
     let x' : Fin 7 → ℝ³ := fun i => -x i
     have himg : (Finset.univ.image x).image Neg.neg = Finset.univ.image x' := by
       ext v; simp [x']

@@ -228,8 +228,8 @@ theorem eventually_innerShadow_rotCurve_subset (V : Finset ℝ³) (ω τ : ℝ³
 ### Solids with an inward motion
 
 `HasInwardMotion V` is the common conclusion of the first-order criteria: at some view there is a
-strictly inward first-order motion.  It depends only on the hull and is invariant under rigid
-motions, and it gives passages arbitrarily close to the trivial position
+strictly inward first-order motion.  It depends only on the hull and is invariant under
+similarities (`hasInwardMotion_image_similarity`), and it gives passages arbitrarily close to the trivial position
 (`HasInwardMotion.exists_passages_near`), in particular one passage (`HasInwardMotion.isRupert`).
 -/
 
@@ -296,13 +296,8 @@ theorem hasInwardMotion_of_firstOrderInward_image (V : Finset ℝ³) (Q : Matrix
     HasInwardMotion V :=
   ⟨Q, hQ, ω, τ, h⟩
 
-/-- `hasInwardMotion_of_firstOrderInward_image`, as a passage. -/
-theorem isLocallyRupert_of_firstOrderInward_image (V : Finset ℝ³) (Q : Matrix (Fin 3) (Fin 3) ℝ)
-    (hQ : Q ∈ SO3) (ω τ : ℝ³) (h : FirstOrderInward (V.image Q.toEuclideanLin) ω τ) :
-    IsLocallyRupert V :=
-  (hasInwardMotion_of_firstOrderInward_image V Q hQ ω τ h).isLocallyRupert
-
-/-- Having an inward motion is invariant under rotating the points. -/
+/-- Having an inward motion is invariant under rotating the points (converse direction of
+`hasInwardMotion_image_rotation`). -/
 theorem hasInwardMotion_of_hasInwardMotion_image_rotation (R : Matrix (Fin 3) (Fin 3) ℝ)
     (hR : R ∈ SO3) (V : Finset ℝ³) (h : HasInwardMotion (V.image R.toEuclideanLin)) :
     HasInwardMotion V := by
@@ -366,6 +361,12 @@ theorem hasInwardMotion_congr_hull {V V' : Finset ℝ³}
   rw [← himg]
   exact hfo.isInwardAt_of_mem_convexHull (himg ▸ subset_convexHull ℝ _ hv)
 
+/-- `hasInwardMotion_congr_hull`, one direction. -/
+theorem hasInwardMotion_of_convexHull_eq {V W : Finset ℝ³}
+    (h : convexHull ℝ (V : Set ℝ³) = convexHull ℝ (W : Set ℝ³)) (hV : HasInwardMotion V) :
+    HasInwardMotion W :=
+  (hasInwardMotion_congr_hull h).1 hV
+
 /-- Having an inward motion is invariant under translating the points: the offset velocity changes
 by `-ω × Qc`. -/
 theorem hasInwardMotion_of_hasInwardMotion_image_add (c : ℝ³) (V : Finset ℝ³)
@@ -398,6 +399,124 @@ theorem hasInwardMotion_of_hasInwardMotion_image_add (c : ℝ³) (V : Finset ℝ
     simp only [screenVel, map_add, proj_xy_add', ← hc', smul_add]
     abel
   exact this ▸ hq
+
+/-- A point that moves strictly inwards still does so after `x ↦ c + s • x`, `s ≠ 0`. -/
+private theorem isInwardAt_homothety {S : Set ℝ²} {p d c : ℝ²} {s : ℝ} (hs : s ≠ 0) (h : IsInwardAt S p d) :
+    IsInwardAt ((fun x => c + s • x) '' S) (c + s • p) (s • d) := by
+  obtain ⟨ε, hε, hin⟩ := h
+  refine ⟨ε, hε, ?_⟩
+  let f : ℝ² ≃ₜ ℝ² := (Homeomorph.smulOfNeZero s hs).trans (Homeomorph.addLeft c)
+  have hf : (fun x => c + s • x) = f := by funext x; simp [f]
+  rw [hf, ← f.image_interior]
+  refine ⟨_, hin, ?_⟩
+  rw [← hf]
+  simp only [smul_add, smul_smul, mul_comm s ε]
+  abel
+
+/-- An inward motion survives a rotation, a shift and a nonzero scaling (also a negative one). -/
+private theorem hasInwardMotion_image_similarity_rotation (c : ℝ³) (s : ℝ) (hs : s ≠ 0)
+    (M : Matrix (Fin 3) (Fin 3) ℝ) (hM : M ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ)
+    (V : Finset ℝ³) (h : HasInwardMotion V) :
+    HasInwardMotion (V.image fun x => c + s • M.toEuclideanLin x) := by
+  obtain ⟨Q, hQ, ω, τ, hF⟩ := h
+  have hMM : M.transpose * M = 1 := (Matrix.mem_orthogonalGroup_iff' (Fin 3) ℝ).mp hM.1
+  have hMt : M.transpose ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ := by
+    rw [Matrix.mem_specialOrthogonalGroup_iff, Matrix.mem_orthogonalGroup_iff]
+    exact ⟨by simpa using hMM, by simpa using (Matrix.mem_specialOrthogonalGroup_iff.mp hM).2⟩
+  set Q' := Q * M.transpose with hQ'
+  set c' : ℝ³ := Q'.toEuclideanLin c with hc'
+  have key : ∀ x : ℝ³, Q'.toEuclideanLin (c + s • M.toEuclideanLin x) = c' + s • Q.toEuclideanLin x := by
+    intro x
+    rw [map_add, map_smul, hc']
+    congr 2
+    simp only [hQ', Matrix.toLpLin_apply, Matrix.mulVec_mulVec, Matrix.mul_assoc, hMM, mul_one]
+  have hP : ∀ y : ℝ³, proj_xy (c' + s • y) = proj_xy c' + s • proj_xy y := by
+    intro y; ext i; fin_cases i <;> simp [proj_xy]
+  have hset : ((V.image fun x => c + s • M.toEuclideanLin x).image Q'.toEuclideanLin : Finset ℝ³) =
+      (V.image Q.toEuclideanLin).image fun y => c' + s • y := by
+    rw [Finset.image_image, Finset.image_image]
+    exact Finset.image_congr fun x _ => key x
+  have hhull : proj_xy '' convexHull ℝ (((V.image Q.toEuclideanLin).image fun y => c' + s • y : Finset ℝ³) : Set ℝ³) =
+      (fun p => proj_xy c' + s • p) '' (proj_xy '' convexHull ℝ ((V.image Q.toEuclideanLin : Finset ℝ³) : Set ℝ³)) := by
+    let g : ℝ³ →ᵃ[ℝ] ℝ³ := (AffineEquiv.constVAdd ℝ ℝ³ c').toAffineMap.comp (s • LinearMap.id : ℝ³ →ₗ[ℝ] ℝ³).toAffineMap
+    have hg : (fun y : ℝ³ => c' + s • y) = g := by funext y; simp [g]
+    rw [Finset.coe_image, hg, ← g.image_convexHull, ← hg, Set.image_image, Set.image_image]
+    simp only [hP]
+  refine ⟨Q', mul_mem hQ hMt, ω, s • τ - (crossMatrix ω).toEuclideanLin c', ?_⟩
+  rw [hset]
+  intro y hy
+  obtain ⟨x, hx, rfl⟩ := Finset.mem_image.1 hy
+  rw [hhull, hP]
+  have hv : screenVel ω (s • τ - (crossMatrix ω).toEuclideanLin c') (c' + s • x) = s • screenVel ω τ x := by
+    have : (crossMatrix ω).toEuclideanLin (c' + s • x) + (s • τ - (crossMatrix ω).toEuclideanLin c') =
+        s • ((crossMatrix ω).toEuclideanLin x + τ) := by
+      rw [map_add, map_smul, smul_add]; abel
+    rw [screenVel, this, screenVel]
+    exact projL.map_smul s _
+  rw [hv]
+  exact isInwardAt_homothety hs (hF x hx)
+
+/-- **Having an inward motion is invariant under similarities** `x ↦ c + s M x` (`s ≠ 0`, `M` orthogonal). -/
+theorem hasInwardMotion_image_similarity (c : ℝ³) (s : ℝ) (hs : s ≠ 0)
+    (M : Matrix (Fin 3) (Fin 3) ℝ) (hM : M ∈ Matrix.orthogonalGroup (Fin 3) ℝ)
+    (V : Finset ℝ³) (h : HasInwardMotion V) :
+    HasInwardMotion (V.image fun x => c + s • M.toEuclideanLin x) := by
+  -- `s M = (s det M) (det M · M)`, and `det M · M` is a rotation
+  have hdet : M.det * M.det = 1 := by
+    simpa using congrArg Matrix.det ((Matrix.mem_orthogonalGroup_iff (Fin 3) ℝ).mp hM)
+  have hrot : M.det • M ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ := by
+    rw [Matrix.mem_specialOrthogonalGroup_iff, Matrix.mem_orthogonalGroup_iff]
+    refine ⟨?_, ?_⟩
+    · simp [smul_smul, hdet,
+        (Matrix.mem_orthogonalGroup_iff (Fin 3) ℝ).mp hM]
+    · rw [Matrix.det_smul, Fintype.card_fin]
+      linear_combination (M.det * M.det + 1) * hdet
+  have := hasInwardMotion_image_similarity_rotation c (s * M.det)
+    (mul_ne_zero hs (left_ne_zero_of_mul_eq_one hdet)) _ hrot V h
+  simpa [smul_smul, mul_assoc, hdet] using this
+
+/-- Having an inward motion is invariant under a nonzero scaling. -/
+theorem hasInwardMotion_image_smul (t : ℝ) (ht : t ≠ 0) (V : Finset ℝ³) (h : HasInwardMotion V) :
+    HasInwardMotion (V.image fun x => t • x) := by
+  simpa [Matrix.toLpLin_apply] using
+    hasInwardMotion_image_similarity 0 t ht 1 (Submonoid.one_mem _) V h
+
+/-- Having an inward motion is invariant under translation. -/
+theorem hasInwardMotion_image_add (c : ℝ³) (V : Finset ℝ³) (h : HasInwardMotion V) :
+    HasInwardMotion (V.image fun x => c + x) := by
+  simpa [Matrix.toLpLin_apply] using
+    hasInwardMotion_image_similarity c 1 one_ne_zero 1 (Submonoid.one_mem _) V h
+
+/-- Having an inward motion is invariant under rotating the points. -/
+theorem hasInwardMotion_image_rotation (Q : Matrix (Fin 3) (Fin 3) ℝ)
+    (hQ : Q ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ) (V : Finset ℝ³) (h : HasInwardMotion V) :
+    HasInwardMotion (V.image Q.toEuclideanLin) := by
+  simpa using hasInwardMotion_image_similarity 0 1 one_ne_zero Q hQ.1 V h
+
+/-!
+### First-order noperts
+-/
+
+/-- A *first-order nopert*: a finite set of points that do not all lie in one plane and whose convex
+hull has no inward motion. Every nopert, and every local nopert, is a first-order nopert. -/
+def IsFirstOrderNopert (V : Finset ℝ³) : Prop :=
+  ¬ Coplanar ℝ (V : Set ℝ³) ∧ ¬ HasInwardMotion V
+
+/-- Every local nopert is a first-order nopert. -/
+theorem _root_.IsLocalNopert.isFirstOrderNopert {V : Finset ℝ³} (h : IsLocalNopert V) :
+    IsFirstOrderNopert V :=
+  ⟨h.1, fun hV => h.2 hV.isLocallyRupert⟩
+
+/-- The convex hull of a first-order nopert has nonempty interior. -/
+theorem IsFirstOrderNopert.interior_nonempty {V : Finset ℝ³} (h : IsFirstOrderNopert V) :
+    (interior (convexHull ℝ (V : Set ℝ³))).Nonempty :=
+  (not_coplanar_iff_interior_convexHull_nonempty _).mp h.1
+
+/-- `IsFirstOrderNopert` in terms of the interior of the hull, as `isLocalNopert_iff`. -/
+theorem isFirstOrderNopert_iff (V : Finset ℝ³) :
+    IsFirstOrderNopert V ↔
+      (interior (convexHull ℝ (V : Set ℝ³))).Nonempty ∧ ¬ HasInwardMotion V := by
+  rw [IsFirstOrderNopert, not_coplanar_iff_interior_convexHull_nonempty]
 
 end Minimality
 

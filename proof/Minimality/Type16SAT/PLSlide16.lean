@@ -20,13 +20,13 @@ lie before the plane through `x 5`: the slab hypothesis of the Slide Lemma holds
 the (K) condition holds at one of the two walls by `kdich`.
 
 * `NF16.pl_data`: the coordinate tables on `PL`.
-* `NF16.isLocallyRupert_PL_slide_le`: a normal form on `PL` with `r ≤ 1` and (`r < 1` or `c ≠ 0`) is Rupert (no other
+* `NF16.hasInwardMotion_PL_slide_le`: a normal form on `PL` with `r ≤ 1` and (`r < 1` or `c ≠ 0`) is Rupert (no other
   hypothesis; `a, p, r > 0` and `b < 1` come from the normal form); at `r = 1` the residue of the wall is `c = 0`.
   Only the coordinate `X_4 = (1 - r) ℓ - p c` of the case `c ≤ 0` needs `r < 1`; at `r = 1` it is `-p c > 0` for `c < 0`.
-* `NF16.isLocallyRupert_PL_slide`: the case `r < 1`.
+* `NF16.hasInwardMotion_PL_slide`: the case `r < 1`.
 * `NF16.zshape_nf`, `NF16.r_lt_one`: `ZShape16` gives `g = d = q = 1`; `C [0134] < 0` gives `r < 1`
   (`NF16.r_eq_one`: `C [0134] = 0` gives `r = 1`).
-* `H16.SAT.isLocallyRupert_PL16`: the leaf for a type 16 shape with `C [0134] < 0`, both inner products zero and `ZShape16`.
+* `H16.SAT.hasInwardMotion_PL16`: the leaf for a type 16 shape with `C [0134] < 0`, both inner products zero and `ZShape16`.
 -/
 
 set_option autoImplicit false
@@ -121,10 +121,10 @@ macro "pl_close" : tactic => `(tactic| first
 set_option maxHeartbeats 1000000 in
 /-- **Type 16 on `PL` with `r ≤ 1`, by the Slide Lemma**: the Slide Lemma leaf with `r ≤ 1` and (`r < 1` or
 `⟪x 0 - x 3, x 6 - x 3⟫ ≠ 0`, `c ≠ 0`); at `r = 1` the residue is `c = 0`. -/
-theorem isLocallyRupert_PL_slide_le (N : NF16 x) (hg : N.g = 1) (hd : N.d = 1) (hq : N.q = 1)
+theorem hasInwardMotion_PL_slide_le (N : NF16 x) (hg : N.g = 1) (hd : N.d = 1) (hq : N.q = 1)
     (h1 : ⟪x 0 - x 3, x 1 - x 6⟫ = 0) (h2 : ⟪x 0 - x 6, x 1 - x 6⟫ = 0) (hr1 : N.r ≤ 1)
     (hc0 : N.r < 1 ∨ ⟪x 0 - x 3, x 6 - x 3⟫ ≠ 0) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   obtain ⟨ℓ, h, c, ω, W, hℓ, hh, hω, hW0, hE20, hE30, eℓ, eh, e23, w2, w3, tA, tB, tY⟩ :=
     pl_data N hg hd hq h1 h2
   have ha := N.ha
@@ -189,11 +189,11 @@ theorem isLocallyRupert_PL_slide_le (N : NF16 x) (hg : N.g = 1) (hd : N.d = 1) (
       rw [inner_neg_neg, eℓ]
       intro i hi; fin_cases i <;> simp [tA, tY] at hi ⊢ <;> pl_close
 
-/-- **Type 16 on `PL` with `r < 1`**, a special case of `isLocallyRupert_PL_slide_le`. -/
-private theorem isLocallyRupert_PL_slide (N : NF16 x) (hg : N.g = 1) (hd : N.d = 1) (hq : N.q = 1)
+/-- **Type 16 on `PL` with `r < 1`**, a special case of `hasInwardMotion_PL_slide_le`. -/
+private theorem hasInwardMotion_PL_slide (N : NF16 x) (hg : N.g = 1) (hd : N.d = 1) (hq : N.q = 1)
     (h1 : ⟪x 0 - x 3, x 1 - x 6⟫ = 0) (h2 : ⟪x 0 - x 6, x 1 - x 6⟫ = 0) (hr1 : N.r < 1) :
-    IsLocallyRupert (univ.image x) :=
-  isLocallyRupert_PL_slide_le N hg hd hq h1 h2 hr1.le (Or.inl hr1)
+    HasInwardMotion (univ.image x) :=
+  hasInwardMotion_PL_slide_le N hg hd hq h1 h2 hr1.le (Or.inl hr1)
 
 /-- **The stratum `Z` from the shape entries.**  Three of the 18 entries of `ZShape16` give
 `g = d = q = 1`: `[0 1 5 | 3 6] = (1 - g) D`, `[0 1 6 | 3 5] = (d - 1) D`, and the facet `036` takes
@@ -253,13 +253,13 @@ open Minimality
 
 /-- **Type 16 on `PL`.**  A type 16 shape with `C [0134] < 0` (`C = [3056]`), with `x 1 - x 6`
 orthogonal to `x 0 - x 3` and `x 0 - x 6` (`¬ CaseT16`) and the shape entries of `Z` zero (for any
-facet family) is locally Rupert. -/
-theorem isLocallyRupert_PL16 {x : Fin 7 → ℝ³} (T : Type16 x) (F : H21.S0xFac 8 Minimality.V2.fIdx x)
+facet family) has an inward motion. -/
+theorem hasInwardMotion_PL16 {x : Fin 7 → ℝ³} (T : Type16 x) (F : H21.S0xFac 8 Minimality.V2.fIdx x)
     (hb2 : C16 x * br16 x 0 1 3 4 < 0) (hT : ¬ CaseT16 x) (hZ : ZShape16 x F) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   have N := T.toNF
   obtain ⟨hg, hd, hq⟩ := N.zshape_nf F hZ
   simp only [CaseT16, not_or, not_not] at hT
-  exact N.isLocallyRupert_PL_slide hg hd hq hT.1 hT.2 (N.r_lt_one hg hd hq hb2)
+  exact N.hasInwardMotion_PL_slide hg hd hq hT.1 hT.2 (N.r_lt_one hg hd hq hb2)
 
 end Minimality.H16.SAT

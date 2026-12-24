@@ -2444,7 +2444,7 @@ set_option maxHeartbeats 1200000 in
 /-- **`wallA28_ofT`**: on the main side, off ties, `-N.a0 < 28`
     on BOTH sides of `k = 1`, without the tie guard `t c ≠ s e`. Uses `WallA64.a64_basic`,
     `a28_scale`, `a28_rate_lt`/`ge`, `NeedleMotion.a28_needle_motion`, `WallAKNT`. -/
-theorem wallA28_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N)
+theorem wallA28_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N)
     (ht : N.t < 1)
     (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N)
     (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
@@ -2672,6 +2672,6 @@ theorem wallA28_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsLocalNopert (univ
   exact hN.2 (NeedleMotion.a28_needle_motion hR H.hb hge hε_lt hR1 hkR.2 hkR.1 (by rw [sub_div]; exact hw_ub)
     (fun hk1 => ⟨hHyp hs hq hJ hm1ne hk1, hE01 hs hq hJ hm1ne⟩)
     (fun hk1 => ⟨(hge1 hk1).1.le, hBK1 hs hq hJ hm1ne hk1, hSZS hs hq hJ hm1ne hk1, (hAK hs hq hJ hm1ne hk1).2,
-      hFar hs hq hJ hm1ne hk1, hfge_raw hk1⟩)).isLocallyRupert
+      hFar hs hq hJ hm1ne hk1, hfge_raw hk1⟩))
 
 end Minimality.H29.WallA28

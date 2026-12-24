@@ -198,11 +198,11 @@ private theorem zl_lt_of_zt_lt' {t : ℝ} (v1 v2 : ℝ³) {i j : Fin 7} (h : zt 
 
 /-- Rim bridge `0-5-3-6` at the lex view `(w7 t, E0, E1)`, `0 < t <= t4`, `t < t2`, `t < t6`,
 `N3 . w7(t) >= 0` (the `E0` tilt puts `G`, `E` UP, `D` DOWN). -/
-private theorem isLocallyRupert_rim0536_E0 (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) {t : ℝ}
+private theorem hasInwardMotion_rim0536_E0 (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) {t : ℝ}
     (ht0 : 0 < t) (ht2 : t < t2 x) (ht4 : t ≤ t4 x) (ht6 : t < t6 x)
     (hN3 : 0 ≤ ⟪F.N 3, w7 x t⟫)
     (h05 : zt x t 0 < zt x t 5) (hII : ¬ (zt x t 3 ≤ zt x t 5 ∧ zt x t 3 ≤ zt x t 6)) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   have ht3 : t < omega3 x := lt_trans ht2 (t2_lt_o3 hC)
   have ht8 : t < t8 x := lt_trans ht6 (t6_lt_t8 F)
   have hN8 : 0 < ⟪F.N 8, w7 x t⟫ := w7_f8_pos F ht8
@@ -272,28 +272,28 @@ private theorem isLocallyRupert_rim0536_E0 (F : S0xFac 9 s0x_S24 x) (hC : CbarIn
 
 /-! ### 1d. Dispatch at `t*` without `hN3`, and the cell theorem -/
 
-/-- **Dispatch at `t*`, no `hN3`.**  With `q > 1`, `z0 < z5` at `w7(t*)`: locally Rupert or weak pattern II. -/
-theorem isLocallyRupert_or_patII7' (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) (hFC : ¬ Minimality.T24.Z0.FacetCellF F)
+/-- **Dispatch at `t*`, no `hN3`.**  With `q > 1`, `z0 < z5` at `w7(t*)`: an inward motion or weak pattern II. -/
+theorem hasInwardMotion_or_patII7' (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) (hFC : ¬ Minimality.T24.Z0.FacetCellF F)
     (hq : 1 < Yf x 3 1) (hz : zt x (tstar x) 0 < zt x (tstar x) 5) :
-    IsLocallyRupert (univ.image x) ∨ PatII7w x := by
+    HasInwardMotion (univ.image x) ∨ PatII7w x := by
   by_cases hII : PatII7w x
   · exact Or.inr hII
   · left
     rcases le_or_gt (t6 x) (t4 x) with h | h
     · have e : tstar x = t6 x := min_eq_right h
-      exact isLocallyRupert_rim0536_w7 F hC (ε := -1) (by norm_num) (tstar_pos F hC hq)
+      exact hasInwardMotion_rim0536_w7 F hC (ε := -1) (by norm_num) (tstar_pos F hC hq)
         (min_le_left _ _) (min_le_right _ _)
         (by rw [e]; exact w7_f3_pos F le_rfl (t6_lt_t8 F).le) hz hII
     · have e : tstar x = t4 x := min_eq_left h.le
       have hN := n3_w7_t4_nonneg F hC hFC h
       rcases hN.lt_or_eq with hp | hz0
-      · exact isLocallyRupert_rim0536_w7 F hC (ε := -1) (by norm_num) (tstar_pos F hC hq)
+      · exact hasInwardMotion_rim0536_w7 F hC (ε := -1) (by norm_num) (tstar_pos F hC hq)
           (min_le_left _ _) (min_le_right _ _) (by rw [e]; exact hp) hz hII
       · have ht42 := t4_lt_t2_of_n3_zero F hC hz0.symm
         have hz' : zt x (t4 x) 0 < zt x (t4 x) 5 := by rw [e] at hz; exact hz
         have hII' : ¬ (zt x (t4 x) 3 ≤ zt x (t4 x) 5 ∧ zt x (t4 x) 3 ≤ zt x (t4 x) 6) := by
           intro hh; apply hII; unfold PatII7w; rw [e]; exact hh
-        exact isLocallyRupert_rim0536_E0 F hC (t4_pos hC) ht42 le_rfl h hz0.le hz' hII'
+        exact hasInwardMotion_rim0536_E0 F hC (t4_pos hC) ht42 le_rfl h hz0.le hz' hII'
 
 /-! ### 2. The `pi24` mirror cell (second disjunct of `G10DUCore`) -/
 

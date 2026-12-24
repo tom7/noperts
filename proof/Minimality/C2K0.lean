@@ -313,7 +313,7 @@ def C2ResK0R : Prop :=
   ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), C2Asm.C2Ctx x F s t →
     ⟪F.N 3, C2E9.bE9 x⟫ = 0 → ⟪x 0, C2E9.bE9 x⟫ = ⟪x 2, C2E9.bE9 x⟫ →
     ⟪x 3, C2E9.bE9 x⟫ = ⟪x 0, C2E9.bE9 x⟫ →
-    IsLocallyRupert (univ.image x)
+    HasInwardMotion (univ.image x)
 
 theorem c2ResK0_of_R (hR : C2ResK0R) : C2Asm.C2ResK0 := by
   intro x F s t C hk

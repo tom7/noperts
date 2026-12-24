@@ -14,12 +14,12 @@ the two chord ends `A = x 0`, `B = x 1` have equal depth.  On the side of the ci
 of `F` is hidden, the rim is `A, B ++ R`, with the rim edge `A → B` an edge of `F`.  If the cycle with
 the chord merged into one entry (`skipAt z 0`: `A` deleted, `B` carrying the common level) is strictly
 unimodal, then a tilt that leaves the plane on the hidden side and moves along the circle in the
-direction that continues the step `x (-1) → A` gives a strictly unimodal rim, so `V` is locally Rupert.  The
+direction that continues the step `x (-1) → A` gives a strictly unimodal rim, so `V` has an inward motion.  The
 core is `isCyclicUnimodal_of_tieMerge`.
 
-* `isLocallyRupert_levelChord'`: tilt form (any tilt `v`; rows `TiltSignS σ` at `(u₀, v)`, the chain edge
+* `hasInwardMotion_levelChord'`: tilt form (any tilt `v`; rows `TiltSignS σ` at `(u₀, v)`, the chain edge
   `A → B` by `tiltSignS_edge`).
-* `isLocallyRupert_levelChord`: rows strict at `u₀` (`u₀` is not an event of the rim `A, B ++ R`), the
+* `hasInwardMotion_levelChord`: rows strict at `u₀` (`u₀` is not an event of the rim `A, B ++ R`), the
   other points of `F`'s plane strictly on one side of `AB`; the tilt is constructed.
 
 Not here: the converse of the geometric statement, and chord ties of longer chains (a quad `F`
@@ -61,9 +61,9 @@ points of `V` whose first edge `A = x 0 → B = x 1` is an edge of `F` (both end
 `hdir` its direction on the screen line, `hchain` the other points of the plane on the
 `σ⟪n, v⟫`-positive side), the other rows are `TiltSignS σ` tests at `(u₀, v)`.  At `u₀` the chord
 ends have equal depth (`htie`), the cycle with the chord merged (`skipAt z 0`) is cyclically
-unimodal, and `v` orders `A`, `B` so that `A` continues the step from `x (-1)`.  Then `V` is
-locally Rupert. -/
-theorem isLocallyRupert_levelChord' (V : Finset ℝ³) (n u₀ v : ℝ³) (h σ : ℝ) (hσ : σ = 1 ∨ σ = -1)
+unimodal, and `v` orders `A`, `B` so that `A` continues the step from `x (-1)`.  Then `V` has
+an inward motion. -/
+theorem hasInwardMotion_levelChord' (V : Finset ℝ³) (n u₀ v : ℝ³) (h σ : ℝ) (hσ : σ = 1 ∨ σ = -1)
     (hn : n ≠ 0) (hu₀ : u₀ ≠ 0) (hu : ⟪n, u₀⟫ = 0) (hV : ∀ y ∈ V, ⟪n, y⟫ ≤ h)
     {N : ℕ} [NeZero N] (hN : 2 ≤ N) (x : ZMod (N + 1) → ℝ³) (hxV : ∀ i, x i ∈ V)
     (hA : ⟪n, x 0⟫ = h) (hB : ⟪n, x 1⟫ = h)
@@ -75,7 +75,7 @@ theorem isLocallyRupert_levelChord' (V : Finset ℝ³) (n u₀ v : ℝ³) (h σ 
     (htie : ⟪x 0, u₀⟫ = ⟪x 1, u₀⟫)
     (hU : IsCyclicUnimodal (skipAt (fun i => ⟪x i, u₀⟫) 0))
     (hv : (⟪x (-1), u₀⟫ < ⟪x 0, u₀⟫ ∧ 0 < ⟪x 1 - x 0, v⟫) ∨
-      (⟪x 0, u₀⟫ < ⟪x (-1), u₀⟫ ∧ ⟪x 1 - x 0, v⟫ < 0)) : IsLocallyRupert V := by
+      (⟪x 0, u₀⟫ < ⟪x (-1), u₀⟫ ∧ ⟪x 1 - x 0, v⟫ < 0)) : HasInwardMotion V := by
   set z₀ : ZMod (N + 1) → ℝ := fun i => ⟪x i, u₀⟫ with hz₀
   have key : ∀ i, ∀ y ∈ V, y ≠ x i → y ≠ x (i + 1) →
       TiltSignS σ (x (i + 1) - x i) (y - x i) u₀ v := by
@@ -92,7 +92,7 @@ theorem isLocallyRupert_levelChord' (V : Finset ℝ³) (n u₀ v : ℝ³) (h σ 
   have hxinj := injective_of_skipAt_tie hU.1 htie h01
   have e1 : ∀ (ε : ℝ) (p : ℝ³), ⟪p, u₀ + ε • v⟫ = ⟪p, u₀⟫ + ε * ⟪p, v⟫ := by
     intro ε p; rw [inner_add_right, inner_smul_right]
-  refine isLocallyRupert_of_tilted_unimodal_σ V u₀ v hu₀ (by omega) x hxV σ hσ
+  refine hasInwardMotion_of_tilted_unimodal_σ V u₀ v hu₀ (by omega) x hxV σ hσ
     (fun i j hj1 hj2 => key i (x j) (hxV j) (fun e => hj1 (hxinj e)) (fun e => hj2 (hxinj e)))
     (fun y hy hyx i => key i y hy (hyx i) (hyx (i + 1)))
     (TieMergeQ z₀ 0) (isOpen_tieMergeQ z₀ 0) ?_ ?_ ?_
@@ -129,14 +129,14 @@ theorem isLocallyRupert_levelChord' (V : Finset ℝ³) (n u₀ v : ℝ³) (h σ 
   · rintro z hz ⟨h1, h2⟩
     exact isCyclicUnimodal_of_tieMerge hN hU hz h1 h2
 
-/-- **Lemma LC (level chord).**  The set-up of `isLocallyRupert_levelChord'` with all
+/-- **Lemma LC (level chord).**  The set-up of `hasInwardMotion_levelChord'` with all
 rows strict at `u₀` (the rim `A, B ++ R` is strictly convex at the chord-tie view and every other
 point is strictly inside: `u₀` is not an event) and the other points of `F`'s plane strictly on one
 side of the edge `AB` (sign `s`).  If the chord ends have equal depth at `u₀` and the cycle with the
-chord merged into one entry is cyclically unimodal, `V` is locally Rupert.  The tilt is
+chord merged into one entry is cyclically unimodal, `V` has an inward motion.  The tilt is
 `v = σ s n ± (B - A)`: off the circle on the side where the rest of `F` is hidden, along the
 circle in the direction where `A` continues the step from `x (-1)`. -/
-theorem isLocallyRupert_levelChord (V : Finset ℝ³) (n u₀ : ℝ³) (h σ s : ℝ) (hσ : σ = 1 ∨ σ = -1)
+theorem hasInwardMotion_levelChord (V : Finset ℝ³) (n u₀ : ℝ³) (h σ s : ℝ) (hσ : σ = 1 ∨ σ = -1)
     (hn : n ≠ 0) (hu₀ : u₀ ≠ 0) (hu : ⟪n, u₀⟫ = 0) (hV : ∀ y ∈ V, ⟪n, y⟫ ≤ h)
     {N : ℕ} [NeZero N] (hN : 2 ≤ N) (x : ZMod (N + 1) → ℝ³) (hxV : ∀ i, x i ∈ V)
     (hA : ⟪n, x 0⟫ = h) (hB : ⟪n, x 1⟫ = h)
@@ -145,7 +145,7 @@ theorem isLocallyRupert_levelChord (V : Finset ℝ³) (n u₀ : ℝ³) (h σ s :
     (hR : ∀ i : ZMod (N + 1), i ≠ 0 → ∀ y ∈ V, y ≠ x i → y ≠ x (i + 1) →
       0 < σ * det3 (x (i + 1) - x i) (y - x i) u₀)
     (htie : ⟪x 0, u₀⟫ = ⟪x 1, u₀⟫)
-    (hU : IsCyclicUnimodal (skipAt (fun i => ⟪x i, u₀⟫) 0)) : IsLocallyRupert V := by
+    (hU : IsCyclicUnimodal (skipAt (fun i => ⟪x i, u₀⟫) 0)) : HasInwardMotion V := by
   have h01 : x 1 - x 0 ≠ 0 := by
     intro e
     rw [e] at hdir
@@ -176,9 +176,9 @@ theorem isLocallyRupert_levelChord (V : Finset ℝ³) (n u₀ : ℝ³) (h σ s :
     intro t
     rw [inner_add_right, inner_smul_right, inner_smul_right, real_inner_comm, hd0]; ring
   rcases lt_or_gt_of_ne hne with hlt | hgt
-  · exact isLocallyRupert_levelChord' V n u₀ _ h σ hσ hn hu₀ hu hV hN x hxV hA hB hdir (hch 1)
+  · exact hasInwardMotion_levelChord' V n u₀ _ h σ hσ hn hu₀ hu hV hN x hxV hA hB hdir (hch 1)
       (hrow _) htie hU (Or.inl ⟨hlt, by rw [hBv]; linarith⟩)
-  · exact isLocallyRupert_levelChord' V n u₀ _ h σ hσ hn hu₀ hu hV hN x hxV hA hB hdir (hch (-1))
+  · exact hasInwardMotion_levelChord' V n u₀ _ h σ hσ hn hu₀ hu hV hN x hxV hA hB hdir (hch (-1))
       (hrow _) htie hU (Or.inr ⟨hgt, by rw [hBv]; linarith⟩)
 
 end Minimality

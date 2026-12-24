@@ -88,13 +88,13 @@ private theorem ev_lexLt_inner (p q : ℝ³) (b d1 d2 : ℝ³)
 /-- **Lemma LXC (lexicographic closed cell).**  Facet signs are decided lexicographically at the
 point `b + ε d1 + ε² d2` (`ε → 0+`), and the rim depths are `RobUniLex` in the lexicographic
 order on `(⟪·,b⟫, ⟪·,d1⟫, ⟪·,d2⟫)`. -/
-theorem isLocallyRupert_of_lexCell {k : ℕ} [NeZero k] (hk : 4 ≤ k) (F : S0xFac m S x)
+theorem hasInwardMotion_of_lexCell {k : ℕ} [NeZero k] (hk : 4 ≤ k) (F : S0xFac m S x)
     (hx : Function.Injective x) {c : ZMod k → Fin n} (hc : Function.Injective c)
     {U Dn : Finset (Fin m)} (hcyc : S0xCycUD S c U Dn) (b d1 d2 : ℝ³)
     (hU : ∀ t ∈ U, LexPos3 ⟪F.N t, b⟫ ⟪F.N t, d1⟫ ⟪F.N t, d2⟫)
     (hD : ∀ t ∈ Dn, LexPos3 (-⟪F.N t, b⟫) (-⟪F.N t, d1⟫) (-⟪F.N t, d2⟫))
     (hR : RobUniLex (fun i => (⟪x (c i), b⟫, ⟪x (c i), d1⟫, ⟪x (c i), d2⟫))) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   have e1 : ∀ (y : ℝ³) ε, ⟪y, b + ε • d1 + ε ^ 2 • d2⟫ = ⟪y, b⟫ + ε * ⟪y, d1⟫ + ε ^ 2 * ⟪y, d2⟫ := by
     intro y ε; simp only [inner_add_right, inner_smul_right]
   have hcell : ∀ᶠ ε in 𝓝[>] (0 : ℝ), CellAt F U Dn (b + ε • d1 + ε ^ 2 • d2) := by
@@ -132,6 +132,6 @@ theorem isLocallyRupert_of_lexCell {k : ℕ} [NeZero k] (hk : 4 ≤ k) (F : S0xF
     exact hε B b' (Finset.mem_range.2 (by omega)) c' (Finset.mem_range.2 (by omega)) d'
       (Finset.mem_range.2 h4) h1 h2 h3 h4
   obtain ⟨ε, h1, h2⟩ := (hcell.and hrob).exists
-  exact isLocallyRupert_of_closedCell hk F hx hc hcyc h1 h1.cellLe h2
+  exact hasInwardMotion_of_closedCell hk F hx hc hcyc h1 h1.cellLe h2
 
 end Minimality.LexCell

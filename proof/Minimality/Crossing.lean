@@ -117,15 +117,6 @@ theorem hasInwardMotion_of_crossing (V W : Finset ℝ³) (hWV : W ⊆ V) (N : �
     (by rwa [← Finset.image_image])
   rwa [← Finset.image_image] at this
 
-/-- `hasInwardMotion_of_crossing`, as a passage. -/
-theorem isLocallyRupert_of_crossing (V W : Finset ℝ³) (hWV : W ⊆ V) (N : ℝ³) (c : ℝ)
-    (hWN : ∀ w ∈ W, ⟪N, w⟫ = c) {a b d : ℝ³} (ha : a ∈ W) (hb : b ∈ W) (hd : d ∈ W)
-    (hind : AffineIndependent ℝ ![a, b, d]) (u₀ : ℝ³) (hu₀ : ⟪N, u₀⟫ ≠ 0)
-    (hcross : ∀ v ∈ V, v ∉ W → ∃ t : ℝ, ∃ μ : ℝ³ → ℝ, (∀ w ∈ W, 0 < μ w) ∧
-      ∑ w ∈ W, μ w = 1 ∧ v + t • u₀ = ∑ w ∈ W, μ w • w) :
-    IsLocallyRupert V :=
-  (hasInwardMotion_of_crossing V W hWV N c hWN ha hb hd hind u₀ hu₀ hcross).isLocallyRupert
-
 /-- **Corollary 5.3 (pyramids).** If all points of `V` but one are coplanar
 (and `conv V` is solid), `V` is Rupert. -/
 theorem hasInwardMotion_of_pyramid (V : Finset ℝ³) (E : ℝ³)
@@ -166,13 +157,6 @@ theorem hasInwardMotion_of_pyramid (V : Finset ℝ³) (E : ℝ³)
   refine ⟨1, fun _ => 1 / (W.card : ℝ), fun _ _ => by positivity, ?_, ?_⟩
   · rw [Finset.sum_const, nsmul_eq_mul]; field_simp
   · rw [hvE, one_smul, add_sub_cancel]
-
-/-- `hasInwardMotion_of_pyramid`, as a passage. -/
-theorem isLocallyRupert_of_pyramid (V : Finset ℝ³) (E : ℝ³)
-    (hint : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty)
-    (hplane : Coplanar ℝ ((V.erase E : Finset ℝ³) : Set ℝ³)) :
-    IsLocallyRupert V :=
-  (hasInwardMotion_of_pyramid V E hint hplane).isLocallyRupert
 
 /-- A point of the relative interior of a polytope is a combination of all its
 points with positive weights. -/

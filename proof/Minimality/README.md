@@ -58,7 +58,7 @@ Everything is proved against `IsRupert` from `MainTheorem.lean`;
   the Slide Lemma leave only class K1 on the obtuse corner `OB6`
   (`H29K.SAT.rupert_or_K1OB`), which is closed by the flat assembly
   `H29.type29_K1_OB6_false` (`Type29/Main.lean`).  Entry:
-  `H29K.SAT.isLocallyRupert_type29`.
+  `H29K.SAT.hasInwardMotion_type29`.
 
 The SAT cores of types 02, 08, 09, 16, 18, 20, 21, 24 and 29 are tied to the geometry by
 the shared bridge `SignSAT/`.  Some modules named after types 08, 16, 21 and 29
@@ -77,8 +77,12 @@ hold general lemmas and definitions; the module table lists them.
   arbitrarily close to the trivial position
   (`HasInwardMotion.exists_passages_near`), so solids with at most six
   vertices are locally Rupert (`MinimalityExtra/LocallyRupert.lean`).
-  All 29 non-simplicial 7-vertex types are locally Rupert too
-  (`isLocallyRupert_of_face_ne_three` in `Minimality.lean`).
+  All 29 non-simplicial 7-vertex types have an inward motion too
+  (`hasInwardMotion_of_face_ne_three` in `Minimality.lean`), so they are
+  locally Rupert (`isLocallyRupert_of_face_ne_three`), and so are all solids
+  close to them (`MinimalityExtra/NearNonSimplicial.lean`, by
+  `InwardOpen.lean`).  The per-type theorems assume a *first-order nopert*
+  (`IsFirstOrderNopert`), a solid without an inward motion.
 
 **L2–L5. Planar silhouettes** (step 2)
 * L2, the screen motion of a plane — `screenVel_of_depth_eq`,

@@ -608,7 +608,7 @@ theorem eStar_cert {tp tm γ lam : ℝ} (h : EFam F tp tm γ lam) :
 
 /-- **Theorem E\*** for the normalised family (bridge `rupert_of_foCert_eventually`). -/
 theorem rupert_of_EFam {tp tm γ lam : ℝ} (h : EFam F tp tm γ lam) :
-    IsLocallyRupert (Finset.univ.image x) := by
+    HasInwardMotion (Finset.univ.image x) := by
   obtain ⟨ωc, m, d, hd⟩ := F.eStar_cert h
   exact F.rupert_of_foCert_eventually (-1) ⟨0, tm / (tp + tm), -1⟩ d ωc m
     (Or.inr (Or.inr (by norm_num))) hd

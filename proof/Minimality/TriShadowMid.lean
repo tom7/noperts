@@ -7,7 +7,7 @@ public import Minimality.TriShadow
 /-!
 # Lemma T with a middle vertex on the far side (both faces with a vertical far edge)
 
-`isLocallyRupert_triShadow_tilt` with one extra vertex `M` of `V` inserted in the cycle between the
+`hasInwardMotion_triShadow_tilt` with one extra vertex `M` of `V` inserted in the cycle between the
 far end `P = C1 m` of the first chain and the far end `Q = C2 n` of the second:
 `C1, M, C2 reversed`.  The far side of the shadow is then the two segments `P M` and `M Q`,
 one of which is parallel to the view line: `M` is the other end of the vertical far edge of
@@ -37,10 +37,10 @@ noncomputable def triZM (m n : ℕ) (cz dz : ℕ → ℝ) (zM : ℝ) (v : ℕ) :
   if v ≤ m then cz v else if v = m + 1 then zM else dz (m + n + 2 - v)
 
 set_option maxHeartbeats 4000000 in
-/-- The shared part of `isLocallyRupert_triShadow_mid` and `isLocallyRupert_triShadow_midP`: the cycle
+/-- The shared part of `hasInwardMotion_triShadow_mid` and `hasInwardMotion_triShadow_midP`: the cycle
 `C1 0, …, C1 m, M, C2 n, …, C2 1` passes all the tilted tests.  There is a depth sequence `Z`,
-concave along `C1` below its far end and convex along `C2` below its far end, such that `V` is
-locally Rupert as soon as `Z` satisfies some open, scale-invariant condition `P` forcing a unique local
+concave along `C1` below its far end and convex along `C2` below its far end, such that `V` has
+an inward motion as soon as `Z` satisfies some open, scale-invariant condition `P` forcing a unique local
 maximum.  (`K = m + n + 2` is a variable, so that callers may write it in another form.) -/
 theorem triShadow_mid_core (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n K : ℕ} (hK : K = m + n + 2)
     (hm : 1 ≤ m) (hn : 1 ≤ n) (s : ℝ) (hs : s = 1 ∨ s = -1) {α β : ℝ} (hα : 0 < α)
@@ -75,7 +75,7 @@ theorem triShadow_mid_core (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n K : �
         (∀ (z : ZMod K → ℝ) (c : ℝ), 0 < c → P z → P fun i => c * z i) →
         (∀ z : ZMod K → ℝ, P z → ∀ a b : ZMod K, s * z (a - 1) < s * z a →
           s * z (a + 1) < s * z a → s * z (b - 1) < s * z b → s * z (b + 1) < s * z b → a = b) →
-        P Z → IsLocallyRupert V := by
+        P Z → HasInwardMotion V := by
   subst hK
   have hNZ : NeZero (m + n + 2) := ⟨by omega⟩
   have hval : ∀ v : ℕ, v < m + n + 2 → ((v : ZMod (m + n + 2))).val = v := fun v hv => by
@@ -334,7 +334,7 @@ theorem triShadow_mid_core (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n K : �
   have hez : (ez : ℝ³) ≠ 0 := by
     intro h; have := congrArg (fun x : ℝ³ => x 2) h; simp [ez] at this
   refine ⟨Z, hZ1, hZM, hZ2, hZk, hconcZ, hconvZ, fun P hP hsmul hloc hZP => ?_⟩
-  exact isLocallyRupert_of_tilted_localMax V ez v hez (k := m + n + 2) (by omega) x hxV hcyc hrest s hs
+  exact hasInwardMotion_of_tilted_localMax V ez v hez (k := m + n + 2) (by omega) x hxV hcyc hrest s hs
     P hP (fun z c hc hz => hsmul z c hc hz)
     (by rw [show (fun i => ⟪x i, ez⟫) = Z from funext hdepth]; exact hZP) hloc
 
@@ -346,7 +346,7 @@ depths satisfy `s z_M < s z_P` and either `s z_Q < s z_M`, or `s z_Q` below its 
 `s dz (n - 1)` (then `M` and `Q` may tie in depth, as in the rectangle of
 two vertical far edges: the unimodality criterion only needs `Q` not to be a
 local maximum). -/
-theorem isLocallyRupert_triShadow_mid (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n : ℕ}
+theorem hasInwardMotion_triShadow_mid (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n : ℕ}
     (hm : 1 ≤ m) (hn : 1 ≤ n) (s : ℝ) (hs : s = 1 ∨ s = -1) {α β : ℝ} (hα : 0 < α)
     (hβ : 0 < β) (ca cz cb dz : ℕ → ℝ)
     (hca0 : ca 0 = 0) (hcb0 : cb 0 = 0) (hdz0 : dz 0 = cz 0)
@@ -368,7 +368,7 @@ theorem isLocallyRupert_triShadow_mid (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
         y ≠ oblPt O r1 r2 0 (cb l) (dz l) →
         s * ((cb l - cb (l + 1)) * (z - dz (l + 1)) - (dz l - dz (l + 1)) * (b - cb (l + 1))) < 0))
     (hPM : s * zM < s * cz m)
-    (hMQ : s * dz n < s * zM ∨ s * dz n < s * dz (n - 1)) : IsLocallyRupert V := by
+    (hMQ : s * dz n < s * zM ∨ s * dz n < s * dz (n - 1)) : HasInwardMotion V := by
   obtain ⟨Z, hZ1, hZM, hZ2, hZk, hconcZ, hconvZ, fin⟩ := triShadow_mid_core O r1 r2 hρ
     (K := m + n + 2) rfl hm hn s hs hα hβ ca cz cb dz hca0 hcb0 hdz0 hca hcb V aM bM zM hMV hM1 hM2
     hC1V hC2V hVc

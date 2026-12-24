@@ -146,13 +146,13 @@ private theorem sigS5_mem {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y
 /-- Row (label 5): conv-pair on the cycle 0234 with ray `rayS5` and cone vector `sigS5`. -/
 private theorem label5_of_not_rupert {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hx1 : 0 < (Y 4 2)*s + (Y 5 2)*t - (Y 5 2)) (hx2 : 0 < -(Y 4 0)*(Y 4 2)*(Y 5 2)*s*t - (Y 4 0)*(Y 5 2)^2*t^2 + (Y 4 0)*(Y 5 2)^2*t - (Y 4 1)*(Y 4 2)*(Y 5 2)*s^2 - (Y 4 1)*(Y 4 2)*(Y 5 2)*s*t + (Y 4 1)*(Y 4 2)*(Y 5 2)*s - (Y 4 1)*(Y 5 2)^2*s*t - (Y 4 1)*(Y 5 2)^2*t^2 + (Y 4 1)*(Y 5 2)^2*t + (Y 4 2)^2*(Y 5 0)*s*t + (Y 4 2)^2*(Y 5 1)*s^2 + (Y 4 2)^2*(Y 5 1)*s*t - (Y 4 2)^2*(Y 5 1)*s - (Y 4 2)^2*s^2 - (Y 4 2)^2*s*t + (Y 4 2)^2*s + (Y 4 2)*(Y 5 0)*(Y 5 2)*t^2 - (Y 4 2)*(Y 5 0)*(Y 5 2)*t + (Y 4 2)*(Y 5 1)*(Y 5 2)*s*t + (Y 4 2)*(Y 5 1)*(Y 5 2)*t^2 - (Y 4 2)*(Y 5 1)*(Y 5 2)*t - (Y 4 2)*(Y 5 2)*s*t + (Y 4 2)*(Y 5 2)*s - (Y 4 2)*(Y 5 2)*t^2 + 2*(Y 4 2)*(Y 5 2)*t - (Y 4 2)*(Y 5 2)) (hx3 : 0 < (Y 4 0)*(Y 4 2)*(Y 5 1)*s^2 - (Y 4 0)*(Y 4 2)*(Y 5 1)*s - (Y 4 0)*(Y 4 2)*(Y 5 2)*s*t - (Y 4 0)*(Y 4 2)*s^2 + (Y 4 0)*(Y 4 2)*s + (Y 4 0)*(Y 5 1)*(Y 5 2)*s*t - (Y 4 0)*(Y 5 2)^2*t^2 + (Y 4 0)*(Y 5 2)^2*t - (Y 4 0)*(Y 5 2)*s*t + (Y 4 0)*(Y 5 2)*s + (Y 4 0)*(Y 5 2)*t - (Y 4 0)*(Y 5 2) - (Y 4 1)*(Y 4 2)*(Y 5 0)*s^2 + (Y 4 1)*(Y 4 2)*(Y 5 0)*s - (Y 4 1)*(Y 4 2)*(Y 5 2)*s^2 - (Y 4 1)*(Y 4 2)*(Y 5 2)*s*t + (Y 4 1)*(Y 4 2)*(Y 5 2)*s - (Y 4 1)*(Y 5 0)*(Y 5 2)*s*t - (Y 4 1)*(Y 5 2)^2*s*t - (Y 4 1)*(Y 5 2)^2*t^2 + (Y 4 1)*(Y 5 2)^2*t + (Y 4 1)*(Y 5 2)*s + (Y 4 1)*(Y 5 2)*t - (Y 4 1)*(Y 5 2) + (Y 4 2)^2*(Y 5 0)*s*t + (Y 4 2)^2*(Y 5 1)*s^2 + (Y 4 2)^2*(Y 5 1)*s*t - (Y 4 2)^2*(Y 5 1)*s - (Y 4 2)^2*s^2 - (Y 4 2)^2*s*t + (Y 4 2)^2*s + (Y 4 2)*(Y 5 0)*(Y 5 2)*t^2 - (Y 4 2)*(Y 5 0)*(Y 5 2)*t - (Y 4 2)*(Y 5 0)*s*t + (Y 4 2)*(Y 5 1)*(Y 5 2)*s*t + (Y 4 2)*(Y 5 1)*(Y 5 2)*t^2 - (Y 4 2)*(Y 5 1)*(Y 5 2)*t - (Y 4 2)*(Y 5 1)*s^2 - (Y 4 2)*(Y 5 1)*s*t + (Y 4 2)*(Y 5 1)*s - (Y 4 2)*(Y 5 2)*s*t + (Y 4 2)*(Y 5 2)*s - (Y 4 2)*(Y 5 2)*t^2 + 2*(Y 4 2)*(Y 5 2)*t - (Y 4 2)*(Y 5 2) + (Y 4 2)*s^2 + (Y 4 2)*s*t - (Y 4 2)*s - (Y 5 0)*(Y 5 2)*t^2 + (Y 5 0)*(Y 5 2)*t - (Y 5 1)*(Y 5 2)*s*t - (Y 5 1)*(Y 5 2)*t^2 + (Y 5 1)*(Y 5 2)*t + (Y 5 2)*s*t - (Y 5 2)*s + (Y 5 2)*t^2 - 2*(Y 5 2)*t + (Y 5 2)) (hx4 : 0 < -(Y 4 1)*(Y 5 2)*s + (Y 4 2)*(Y 5 1)*s - (Y 4 2)*s - (Y 5 2)*t + (Y 5 2)) (hx5 : 0 < (Y 4 0)*(Y 4 2)*(Y 5 1)*s - (Y 4 0)*(Y 4 2)*s - (Y 4 0)*(Y 5 2)*t + (Y 4 0)*(Y 5 2) - (Y 4 1)*(Y 4 2)*(Y 5 0)*s - (Y 4 1)*(Y 4 2)*(Y 5 2)*s - (Y 4 1)*(Y 5 2)*t + (Y 4 1)*(Y 5 2) + (Y 4 2)^2*(Y 5 1)*s - (Y 4 2)^2*s - (Y 4 2)*(Y 5 1)*s - (Y 4 2)*(Y 5 2)*t + (Y 4 2)*(Y 5 2) + (Y 4 2)*s + (Y 5 2)*t - (Y 5 2))
     (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
-    (hnot : ¬ IsLocallyRupert ((Finset.univ.image Y).image (emb E))) :
+    (hnot : ¬ HasInwardMotion ((Finset.univ.image Y).image (emb E))) :
     0 ≤ ((Eᵀ * E) *ᵥ sigS5 Y) ⬝ᵥ rayS5 Y := by
   obtain ⟨hq₀, hρ⟩ := rayS5_mem H hx1 hx2 hx3 hx4 hx5
   have hσ := sigS5_mem H  hq₀
   by_contra hlt
   push Not at hlt
-  exact hnot (isLocallyRupert_of_conv_pair_closure (by norm_num : 3 ≤ 4) E hE (yS5 Y)
+  exact hnot (hasInwardMotion_of_conv_pair_closure (by norm_num : 3 ≤ 4) E hE (yS5 Y)
     (yS5_inj H) (Finset.univ.image Y) yS5_mem hρ hσ hlt)
 
 /-! ## Label 6: cycle 63521 -/
@@ -269,13 +269,13 @@ theorem sigS6_mem {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (h
 /-- Row (label 6): conv-pair on the cycle 63521 with ray `rayS6` and cone vector `sigS6`. -/
 private theorem label6_of_not_rupert {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hx1 : 0 < s - 1) (hx2 : 0 < -(Y 4 0)*(Y 5 2)*s + (Y 4 0)*(Y 5 2) + (Y 4 2)*(Y 5 0)*s - (Y 4 2)*(Y 5 0) + (Y 5 2)*s + (Y 5 2)*t - (Y 5 2)) (hx3 : 0 < -(Y 4 0)*(Y 5 1)*s + (Y 4 0)*(Y 5 1) - (Y 4 0)*(Y 5 2)*s + (Y 4 0)*(Y 5 2) + (Y 4 0)*s - (Y 4 0) + (Y 4 1)*(Y 5 0)*s - (Y 4 1)*(Y 5 0) + (Y 4 2)*(Y 5 0)*s - (Y 4 2)*(Y 5 0) + (Y 5 0)*t + (Y 5 1)*s + (Y 5 1)*t - (Y 5 1) + (Y 5 2)*s + (Y 5 2)*t - (Y 5 2) - s - t + 1) (hx4 : 0 < (Y 4 2)*s - (Y 4 2) + (Y 5 2)*t) (hx5 : 0 < (Y 4 0)*(Y 5 2)*t - (Y 4 2)*(Y 5 0)*t + (Y 4 2)*s + (Y 4 2)*t - (Y 4 2)) (hx570 : 0 < -(Y 4 0)*(Y 5 1)*s + (Y 4 0)*s + (Y 4 1)*(Y 5 0)*s + (Y 5 0)*t + (Y 5 1)*s + (Y 5 1)*t - (Y 5 1) - s - t + 1) (hx6 : 0 < -(Y 4 0)*s + (Y 4 0) - (Y 5 0)*t + s + t - 1) (hx7 : 0 < (Y 4 1)*s - (Y 4 1) + (Y 5 1)*t) (hx8 : 0 < -(Y 4 0)*(Y 5 1)*s + (Y 4 0)*(Y 5 1) + (Y 4 1)*(Y 5 0)*s - (Y 4 1)*(Y 5 0) + (Y 5 1)*s + (Y 5 1)*t - (Y 5 1))
     (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
-    (hnot : ¬ IsLocallyRupert ((Finset.univ.image Y).image (emb E))) :
+    (hnot : ¬ HasInwardMotion ((Finset.univ.image Y).image (emb E))) :
     0 ≤ ((Eᵀ * E) *ᵥ sigS6 Y) ⬝ᵥ rayS6 Y := by
   obtain ⟨hq₀, hρ⟩ := rayS6_mem H hx1 hx2 hx3 hx4 hx5 hx6 hx7 hx8
   have hσ := sigS6_mem H hx570 hq₀
   by_contra hlt
   push Not at hlt
-  exact hnot (isLocallyRupert_of_conv_pair_closure (by norm_num : 3 ≤ 5) E hE (yS6 Y)
+  exact hnot (hasInwardMotion_of_conv_pair_closure (by norm_num : 3 ≤ 5) E hE (yS6 Y)
     (yS6_inj H) (Finset.univ.image Y) yS6_mem hρ hσ hlt)
 
 /-! ## P4 with its three trivial guards derived from `1 < s` -/
@@ -284,7 +284,7 @@ private theorem label6_of_not_rupert {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (
 `hx4 (r > c)`, `hx7 (q > b)` follow from `1 < s`; the remaining six are named-split hypotheses. -/
 theorem p4_of_not_rupert {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hs1 : 1 < s) (hx2 : 0 < -(Y 4 0)*(Y 5 2)*s + (Y 4 0)*(Y 5 2) + (Y 4 2)*(Y 5 0)*s - (Y 4 2)*(Y 5 0) + (Y 5 2)*s + (Y 5 2)*t - (Y 5 2)) (hx3 : 0 < -(Y 4 0)*(Y 5 1)*s + (Y 4 0)*(Y 5 1) - (Y 4 0)*(Y 5 2)*s + (Y 4 0)*(Y 5 2) + (Y 4 0)*s - (Y 4 0) + (Y 4 1)*(Y 5 0)*s - (Y 4 1)*(Y 5 0) + (Y 4 2)*(Y 5 0)*s - (Y 4 2)*(Y 5 0) + (Y 5 0)*t + (Y 5 1)*s + (Y 5 1)*t - (Y 5 1) + (Y 5 2)*s + (Y 5 2)*t - (Y 5 2) - s - t + 1) (hx5 : 0 < (Y 4 0)*(Y 5 2)*t - (Y 4 2)*(Y 5 0)*t + (Y 4 2)*s + (Y 4 2)*t - (Y 4 2)) (hx570 : 0 < -(Y 4 0)*(Y 5 1)*s + (Y 4 0)*s + (Y 4 1)*(Y 5 0)*s + (Y 5 0)*t + (Y 5 1)*s + (Y 5 1)*t - (Y 5 1) - s - t + 1) (hx6 : 0 < -(Y 4 0)*s + (Y 4 0) - (Y 5 0)*t + s + t - 1)  (hx8 : 0 < -(Y 4 0)*(Y 5 1)*s + (Y 4 0)*(Y 5 1) + (Y 4 1)*(Y 5 0)*s - (Y 4 1)*(Y 5 0) + (Y 5 1)*s + (Y 5 1)*t - (Y 5 1))
     (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
-    (hnot : ¬ IsLocallyRupert ((Finset.univ.image Y).image (emb E))) :
+    (hnot : ¬ HasInwardMotion ((Finset.univ.image Y).image (emb E))) :
     0 ≤ ((Eᵀ * E) *ᵥ sigS6 Y) ⬝ᵥ rayS6 Y :=
   label6_of_not_rupert H (hx1 := sub_pos.2 hs1)
     (hx4 := by nlinarith [mul_pos H.p42 (sub_pos.2 hs1), mul_pos H.p52 H.ht])
@@ -295,7 +295,7 @@ theorem p4_of_not_rupert {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y 
 (row `<Y3 - Y4, R5>_G >= 0`).  The five guards `hx1` .. `hx5` are raw polynomial hypotheses. -/
 theorem l5_of_not_rupert {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hx1 : 0 < (Y 4 2)*s + (Y 5 2)*t - (Y 5 2)) (hx2 : 0 < -(Y 4 0)*(Y 4 2)*(Y 5 2)*s*t - (Y 4 0)*(Y 5 2)^2*t^2 + (Y 4 0)*(Y 5 2)^2*t - (Y 4 1)*(Y 4 2)*(Y 5 2)*s^2 - (Y 4 1)*(Y 4 2)*(Y 5 2)*s*t + (Y 4 1)*(Y 4 2)*(Y 5 2)*s - (Y 4 1)*(Y 5 2)^2*s*t - (Y 4 1)*(Y 5 2)^2*t^2 + (Y 4 1)*(Y 5 2)^2*t + (Y 4 2)^2*(Y 5 0)*s*t + (Y 4 2)^2*(Y 5 1)*s^2 + (Y 4 2)^2*(Y 5 1)*s*t - (Y 4 2)^2*(Y 5 1)*s - (Y 4 2)^2*s^2 - (Y 4 2)^2*s*t + (Y 4 2)^2*s + (Y 4 2)*(Y 5 0)*(Y 5 2)*t^2 - (Y 4 2)*(Y 5 0)*(Y 5 2)*t + (Y 4 2)*(Y 5 1)*(Y 5 2)*s*t + (Y 4 2)*(Y 5 1)*(Y 5 2)*t^2 - (Y 4 2)*(Y 5 1)*(Y 5 2)*t - (Y 4 2)*(Y 5 2)*s*t + (Y 4 2)*(Y 5 2)*s - (Y 4 2)*(Y 5 2)*t^2 + 2*(Y 4 2)*(Y 5 2)*t - (Y 4 2)*(Y 5 2)) (hx3 : 0 < (Y 4 0)*(Y 4 2)*(Y 5 1)*s^2 - (Y 4 0)*(Y 4 2)*(Y 5 1)*s - (Y 4 0)*(Y 4 2)*(Y 5 2)*s*t - (Y 4 0)*(Y 4 2)*s^2 + (Y 4 0)*(Y 4 2)*s + (Y 4 0)*(Y 5 1)*(Y 5 2)*s*t - (Y 4 0)*(Y 5 2)^2*t^2 + (Y 4 0)*(Y 5 2)^2*t - (Y 4 0)*(Y 5 2)*s*t + (Y 4 0)*(Y 5 2)*s + (Y 4 0)*(Y 5 2)*t - (Y 4 0)*(Y 5 2) - (Y 4 1)*(Y 4 2)*(Y 5 0)*s^2 + (Y 4 1)*(Y 4 2)*(Y 5 0)*s - (Y 4 1)*(Y 4 2)*(Y 5 2)*s^2 - (Y 4 1)*(Y 4 2)*(Y 5 2)*s*t + (Y 4 1)*(Y 4 2)*(Y 5 2)*s - (Y 4 1)*(Y 5 0)*(Y 5 2)*s*t - (Y 4 1)*(Y 5 2)^2*s*t - (Y 4 1)*(Y 5 2)^2*t^2 + (Y 4 1)*(Y 5 2)^2*t + (Y 4 1)*(Y 5 2)*s + (Y 4 1)*(Y 5 2)*t - (Y 4 1)*(Y 5 2) + (Y 4 2)^2*(Y 5 0)*s*t + (Y 4 2)^2*(Y 5 1)*s^2 + (Y 4 2)^2*(Y 5 1)*s*t - (Y 4 2)^2*(Y 5 1)*s - (Y 4 2)^2*s^2 - (Y 4 2)^2*s*t + (Y 4 2)^2*s + (Y 4 2)*(Y 5 0)*(Y 5 2)*t^2 - (Y 4 2)*(Y 5 0)*(Y 5 2)*t - (Y 4 2)*(Y 5 0)*s*t + (Y 4 2)*(Y 5 1)*(Y 5 2)*s*t + (Y 4 2)*(Y 5 1)*(Y 5 2)*t^2 - (Y 4 2)*(Y 5 1)*(Y 5 2)*t - (Y 4 2)*(Y 5 1)*s^2 - (Y 4 2)*(Y 5 1)*s*t + (Y 4 2)*(Y 5 1)*s - (Y 4 2)*(Y 5 2)*s*t + (Y 4 2)*(Y 5 2)*s - (Y 4 2)*(Y 5 2)*t^2 + 2*(Y 4 2)*(Y 5 2)*t - (Y 4 2)*(Y 5 2) + (Y 4 2)*s^2 + (Y 4 2)*s*t - (Y 4 2)*s - (Y 5 0)*(Y 5 2)*t^2 + (Y 5 0)*(Y 5 2)*t - (Y 5 1)*(Y 5 2)*s*t - (Y 5 1)*(Y 5 2)*t^2 + (Y 5 1)*(Y 5 2)*t + (Y 5 2)*s*t - (Y 5 2)*s + (Y 5 2)*t^2 - 2*(Y 5 2)*t + (Y 5 2)) (hx4 : 0 < -(Y 4 1)*(Y 5 2)*s + (Y 4 2)*(Y 5 1)*s - (Y 4 2)*s - (Y 5 2)*t + (Y 5 2)) (hx5 : 0 < (Y 4 0)*(Y 4 2)*(Y 5 1)*s - (Y 4 0)*(Y 4 2)*s - (Y 4 0)*(Y 5 2)*t + (Y 4 0)*(Y 5 2) - (Y 4 1)*(Y 4 2)*(Y 5 0)*s - (Y 4 1)*(Y 4 2)*(Y 5 2)*s - (Y 4 1)*(Y 5 2)*t + (Y 4 1)*(Y 5 2) + (Y 4 2)^2*(Y 5 1)*s - (Y 4 2)^2*s - (Y 4 2)*(Y 5 1)*s - (Y 4 2)*(Y 5 2)*t + (Y 4 2)*(Y 5 2) + (Y 4 2)*s + (Y 5 2)*t - (Y 5 2))
     (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
-    (hnot : ¬ IsLocallyRupert ((Finset.univ.image Y).image (emb E))) :
+    (hnot : ¬ HasInwardMotion ((Finset.univ.image Y).image (emb E))) :
     0 ≤ ((Eᵀ * E) *ᵥ sigS5 Y) ⬝ᵥ rayS5 Y :=
   label5_of_not_rupert H hx1 hx2 hx3 hx4 hx5 E hE hnot
 

@@ -26,7 +26,7 @@ theorem slideLemma : SlideLemma := by
 /-- Proof of `SlideLemmaTriangularWalls`. -/
 theorem slideLemmaTriangularWalls : SlideLemmaTriangularWalls := by
   intro n x a b a' b' p q e g nQ he hg hb' he0 hg0 hn0 heg hen hgn hD hZ hp hpG hpu hq hqG hqu hSl
-  exact IsLocallyRupert.isRupert <| Minimality.Split.Slide.slide_walls x a b a' b' p q e g nQ
+  exact Minimality.HasInwardMotion.isRupert <| Minimality.Split.Slide.slide_walls x a b a' b' p q e g nQ
     (fun i => ⟪x i - x a, e⟫) (fun i => ⟪x i - x a, nQ⟫) (fun i => ⟪x i - x a, g⟫)
     (fun _ => rfl) (fun _ => rfl) (fun _ => rfl) he hg hb' he0 hg0 hn0 heg hen hgn hD hZ
     hp hpG hpu hq hqG hqu hSl

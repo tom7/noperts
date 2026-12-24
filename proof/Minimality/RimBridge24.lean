@@ -12,7 +12,7 @@ set_option linter.unusedSimpArgs false
 
 One public copy of the helpers that `G13ViewA2`, `W7Mid`, `W6Circle`, `W6Views` used to carry as private copies
 (originally from `CircleViews2`): facing signs along a rim edge to lex-positive edge determinants, and the
-resulting `IsLocallyRupert` bridges `isLocallyRupert_of_rimFacings` / `rimAny`.  (Named `RimBridge24` since `RimBridge` is the
+resulting `HasInwardMotion` bridges `hasInwardMotion_of_rimFacings` / `rimAny`.  (Named `RimBridge24` since `RimBridge` is the
 generic S0xFac version.)
 -/
 
@@ -106,8 +106,8 @@ private theorem det3_cross_eq_zero_of_cross_zero {d a b : ℝ³}
     simp only [Minimality.det3_expand]; ring
   rw [h, Minimality.det3, hcr, inner_zero_left]
 
-/-- Rim bridge: a rim in `x` whose consecutive edges lie on two facets with the given facings, plus lex-unimodal heights, gives `IsLocallyRupert`. -/
-private theorem isLocallyRupert_of_rimFacings {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+/-- Rim bridge: a rim in `x` whose consecutive edges lie on two facets with the given facings, plus lex-unimodal heights, gives `HasInwardMotion`. -/
+private theorem hasInwardMotion_of_rimFacings {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (u₀ v₁ v₂ : ℝ³) (hu₀ : u₀ ≠ 0)
     {k : ℕ} [NeZero k] (hk : 3 ≤ k) (r : ZMod k → Fin 7) (hr_inj : Function.Injective r)
     (a b : ZMod k → Fin 9)
@@ -126,7 +126,7 @@ private theorem isLocallyRupert_of_rimFacings {x : Fin 7 → ℝ³} (F : S0xFac 
       LexPos3 ⟪x (r (i + 1)) - x (r i), u₀⟫
               ⟪x (r (i + 1)) - x (r i), v₁⟫
               ⟪x (r (i + 1)) - x (r i), v₂⟫) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   have hedge : ∀ i : ZMod k, ∃ l : ℝ, l < 0 ∧
       x (r (i + 1)) - x (r i) = l • Minimality.cross (F.N (a i)) (F.N (b i)) := by
     intro i
@@ -150,7 +150,7 @@ private theorem isLocallyRupert_of_rimFacings {x : Fin 7 → ℝ³} (F : S0xFac 
     have h0 : Minimality.det3 (x (r (i + 1)) - x (r i)) (F.N (a i)) (F.N (b i)) = 0 := by
       rw [heq, sub_self]; simp [Minimality.det3_expand]
     linarith [hrim i]
-  refine isLocallyRupert_of_lex3_unimodal (univ.image x) u₀ v₁ v₂ hu₀ hk
+  refine hasInwardMotion_of_lex3_unimodal (univ.image x) u₀ v₁ v₂ hu₀ hk
     (fun i => x (r i)) (fun i => mem_image_of_mem x (mem_univ _)) ?_ ?_ huni
   · intro i j hji hji1
     obtain ⟨l, hl0, hl⟩ := hedge i
@@ -177,7 +177,7 @@ theorem det3_neg_left (e u v : ℝ³) :
   simp only [Minimality.det3_expand]
   simp only [PiLp.neg_apply]; ring
 
-/-- Orientation-free rim bridge: the same conclusion as `isLocallyRupert_of_rimFacings` when the edge determinants have either uniform sign. -/
+/-- Orientation-free rim bridge: the same conclusion as `hasInwardMotion_of_rimFacings` when the edge determinants have either uniform sign. -/
 theorem rimAny {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (u₀ v₁ v₂ : ℝ³) (hu₀ : u₀ ≠ 0)
     {k : ℕ} [NeZero k] (hk : 3 ≤ k) (r : ZMod k → Fin 7) (hr_inj : Function.Injective r)
@@ -198,12 +198,12 @@ theorem rimAny {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
       LexPos3 ⟪x (r (i + 1)) - x (r i), u₀⟫
               ⟪x (r (i + 1)) - x (r i), v₁⟫
               ⟪x (r (i + 1)) - x (r i), v₂⟫) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   rcases lt_or_gt_of_ne hσ with hneg | hpos
   · have e1 : ∀ i : ZMod k, -i - 1 + 1 = -i := fun i => by ring
     have e2 : ∀ i : ZMod k, -(i + 1) = -i - 1 := fun i => by ring
     have e3 : ∀ i : ZMod k, -(i - 1) = -i + 1 := fun i => by ring
-    refine isLocallyRupert_of_rimFacings F u₀ v₁ v₂ hu₀ hk (fun i => r (-i))
+    refine hasInwardMotion_of_rimFacings F u₀ v₁ v₂ hu₀ hk (fun i => r (-i))
       (hr_inj.comp neg_injective) (fun i => a (-i - 1)) (fun i => b (-i - 1)) ?_ ?_ ?_ ?_ ?_ ?_
     · intro i
       obtain ⟨h1, h2⟩ := ha_mem (-i - 1)
@@ -233,7 +233,7 @@ theorem rimAny {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
             ⟪x (r (-(i + 1))) - x (r (-i)), v₂⟫
       rw [e3, e2]
       exact h.symm
-  · refine isLocallyRupert_of_rimFacings F u₀ v₁ v₂ hu₀ hk r hr_inj a b ha_mem hb_mem ?_ hfaceA hfaceB huni
+  · refine hasInwardMotion_of_rimFacings F u₀ v₁ v₂ hu₀ hk r hr_inj a b ha_mem hb_mem ?_ hfaceA hfaceB huni
     intro i
     have h := hrim i
     by_contra hge

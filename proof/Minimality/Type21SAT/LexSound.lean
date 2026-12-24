@@ -23,7 +23,7 @@ attribute [local instance] Minimality.H21.SAT.shape Minimality.H21.SAT.ruleData
 namespace Minimality.H21.SAT
 open Minimality.H29.SAT
 
-/-- **The core of the lex rule soundness**: all literals of the lex rule clause false (with `D ∥ H`) gives a locally Rupert shape. -/
+/-- **The core of the lex rule soundness**: all literals of the lex rule clause false (with `D ∥ H`) gives a shape with an inward motion. -/
 private theorem lex_core {x : Fin 7 → ℝ³} (F : S0xFac 8 S21 x) (hx : Function.Injective x) (hG : GeoOK (geoF F))
     (hpar : ∃ r : ℝ, F.N 3 = r • F.N 7)
     (e pp mask d ep zi : Nat) (cyc : List Nat) (he : e < 36) (hd : d < 21) (hmask : mask < 255)
@@ -32,7 +32,7 @@ private theorem lex_core {x : Fin 7 → ℝ³} (F : S0xFac 8 S21 x) (hx : Functi
     (hdin : dinDH d = true) (hcyc : cycChk pp (patCyc.getD pp []) = true)
     (hlen : 3 < (patCyc.getD pp []).length) (halt : altChk (patCyc.getD pp []) cyc = true)
     (hno : ∀ l ∈ lexLits e pp mask d ep zi cyc, evalL (rho (geoF F)) l = false) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   set L := patCyc.getD pp [] with hL
   have : NeZero L.length := ⟨by omega⟩
   obtain ⟨hk3, hinj, hcycOK⟩ := cycFacts (k := L.length) rfl hcyc
@@ -189,9 +189,9 @@ private theorem lex_core {x : Fin 7 → ℝ³} (F : S0xFac 8 S21 x) (hx : Functi
   have hU := robUniL_of_alt (geoF F) (geoF_x F) (u := u) (δ := δ) hu.symm ((vv_lt _ hd).trans hδ.symm) hA hrf
   exact s0x_lex2_rupert F hx hinj hk3 hcycOK hune hfac hU
 
-/-- **A lex rule row that passes the check is true of the real data**, if the shape is not locally Rupert and `D ∥ H`. -/
+/-- **A lex rule row that passes the check is true of the real data**, if the shape has no inward motion and `D ∥ H`. -/
 theorem lexOK_sound {x : Fin 7 → ℝ³} (F : S0xFac 8 S21 x) (hx : Function.Injective x)
-    (hNR : ¬ IsLocallyRupert (univ.image x)) (hG : GeoOK (geoF F)) (hpar : ∃ r : ℝ, F.N 3 = r • F.N 7)
+    (hNR : ¬ HasInwardMotion (univ.image x)) (hG : GeoOK (geoF F)) (hpar : ∃ r : ℝ, F.N 3 = r • F.N 7)
     {p : List Nat} {cl : List Lit} (h : lexOK p cl = true) : Holds (rho (geoF F)) cl := by
   by_contra hn
   apply hNR

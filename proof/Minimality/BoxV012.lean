@@ -8,7 +8,7 @@ public import Minimality.G13Final
 set_option linter.unusedSimpArgs false
 
 /-!
-# BoxV012: V012-lex consequences of `¬ IsLocallyRupert` on `BoxL2`, `BoxL1a`
+# BoxV012: V012-lex consequences of `¬ HasInwardMotion` on `BoxL2`, `BoxL1a`
 -/
 
 namespace Minimality.BoxV012Proof
@@ -208,7 +208,7 @@ theorem v012_rim02635 (F : S0xFac 9 s0x_S24 x) (u v1 v2 : ℝ³) (hu : u ≠ 0)
     (hN7 : LexPos3 ⟪F.N 7, u⟫ ⟪F.N 7, v1⟫ ⟪F.N 7, v2⟫)
     (hN6 : LexPos3 ⟪F.N 6, u⟫ ⟪F.N 6, v1⟫ ⟪F.N 6, v2⟫)
     (huni : UniC (fun i : ZMod 5 => zl u v1 v2 (x ((![0, 2, 6, 3, 5] : ZMod 5 → Fin 7) i)))) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   refine rimAny F u v1 v2 hu (by decide : 3 ≤ 5) ![0, 2, 6, 3, 5]
     (by decide : Function.Injective (![0, 2, 6, 3, 5] : ZMod 5 → Fin 7)) ![0, 5, 8, 3, 3]
     ![2, 7, 7, 6, 2] ?_ ?_ (orientSign x) (orientSign_ne_zero x) ?_ ?_ ?_ (uniC_lpv u v1 v2 _ huni)
@@ -247,7 +247,7 @@ theorem v012_rim02634 (F : S0xFac 9 s0x_S24 x) (u v1 v2 : ℝ³) (hu : u ≠ 0)
     (hN7 : LexPos3 ⟪F.N 7, u⟫ ⟪F.N 7, v1⟫ ⟪F.N 7, v2⟫)
     (hN3 : LexPos3 ⟪F.N 3, u⟫ ⟪F.N 3, v1⟫ ⟪F.N 3, v2⟫)
     (huni : UniC (fun i : ZMod 5 => zl u v1 v2 (x ((![0, 2, 6, 3, 4] : ZMod 5 → Fin 7) i)))) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   refine rimAny F u v1 v2 hu (by decide : 3 ≤ 5) ![0, 2, 6, 3, 4]
     (by decide : Function.Injective (![0, 2, 6, 3, 4] : ZMod 5 → Fin 7)) ![0, 5, 8, 8, 4]
     ![2, 7, 7, 3, 3] ?_ ?_ (orientSign x) (orientSign_ne_zero x) ?_ ?_ ?_ (uniC_lpv u v1 v2 _ huni)
@@ -288,7 +288,7 @@ theorem v012_rim026435 (F : S0xFac 9 s0x_S24 x) (u v1 v2 : ℝ³) (hu : u ≠ 0)
     (hN8 : LexPos3 ⟪F.N 8, u⟫ ⟪F.N 8, v1⟫ ⟪F.N 8, v2⟫)
     (hN6 : LexPos3 ⟪F.N 6, u⟫ ⟪F.N 6, v1⟫ ⟪F.N 6, v2⟫)
     (huni : UniC (fun i : ZMod 6 => zl u v1 v2 (x ((![0, 2, 6, 4, 3, 5] : ZMod 6 → Fin 7) i)))) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   refine rimAny F u v1 v2 hu (by decide : 3 ≤ 6) ![0, 2, 6, 4, 3, 5]
     (by decide : Function.Injective (![0, 2, 6, 4, 3, 5] : ZMod 6 → Fin 7)) ![0, 5, 4, 3, 3, 3]
     ![2, 7, 8, 8, 6, 2] ?_ ?_ (orientSign x) (orientSign_ne_zero x) ?_ ?_ ?_ (uniC_lpv u v1 v2 _ huni)
@@ -391,7 +391,7 @@ private theorem boxL2_n6_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRes
 private theorem boxL2_pp (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hb : BoxL2 x F) {τ : ℝ} (hτ : 0 < τ)
     (h3 : LPv (V012 x) (v1p F τ) (v2p F τ) (F.N 3)) (h8 : LPv (V012 x) (v1p F τ) (v2p F τ) (F.N 8)) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   have hN4 := boxL2_n4_neg F hCR hb
   obtain ⟨hO, _⟩ := hCR
   have B := base_of_ob1 F hO
@@ -409,7 +409,7 @@ private theorem boxL2_pp (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDom
 private theorem boxL2_nn (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hb : BoxL2 x F) {τ : ℝ} (hτ : 0 < τ)
     (h3 : LPv (V012 x) (v1p F τ) (v2p F τ) (-F.N 3)) (h8 : LPv (V012 x) (v1p F τ) (v2p F τ) (-F.N 8)) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   have hN6 := boxL2_n6_pos F hCR hb
   have hch := chamber24_of_hole hCR
   obtain ⟨hO, _⟩ := hCR
@@ -434,7 +434,7 @@ private theorem boxL2_nn (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDom
     (inj_rim (by decide : Function.Injective (![0, 2, 6, 3, 5] : ZMod 5 → Fin 7)) zz hzinj) o20 o62 hL
 
 private theorem boxL2_pn (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hR : ¬ IsLocallyRupert (univ.image x)) (hb : BoxL2 x F) {τ : ℝ} (hτ : 0 < τ)
+    (hR : ¬ HasInwardMotion (univ.image x)) (hb : BoxL2 x F) {τ : ℝ} (hτ : 0 < τ)
     (hτ0 : 0 < ⟪x 4 - x 0, v1p F τ⟫)
     (h3 : LPv (V012 x) (v1p F τ) (v2p F τ) (F.N 3)) (h8 : LPv (V012 x) (v1p F τ) (v2p F τ) (-F.N 8)) :
     h012 x 4 < 1 ∧ h012 x 4 ≤ h012 x 3 ∧ h012 x 6 ≤ h012 x 3 := by
@@ -462,7 +462,7 @@ private theorem boxL2_pn (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDom
   exact lt_asymm this hk.1
 
 private theorem boxL2_np (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hR : ¬ IsLocallyRupert (univ.image x)) (hb : BoxL2 x F) {τ : ℝ} (hτ : 0 < τ)
+    (hR : ¬ HasInwardMotion (univ.image x)) (hb : BoxL2 x F) {τ : ℝ} (hτ : 0 < τ)
     (hτc : Yf x 4 2 < Yf x 3 2 → 0 < ⟪x 3 - x 4, v1p F τ⟫)
     (h3 : LPv (V012 x) (v1p F τ) (v2p F τ) (-F.N 3)) (h8 : LPv (V012 x) (v1p F τ) (v2p F τ) (F.N 8)) :
     h012 x 3 < 1 ∧ h012 x 3 < h012 x 4 ∧ h012 x 4 < 1 ∧ h012 x 6 ≤ h012 x 4 ∧ Yf x 4 2 < Yf x 3 2 := by
@@ -531,7 +531,7 @@ def BoxL2V012 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
     h012 x 3 < 1 ∧ h012 x 3 < h012 x 4 ∧ h012 x 6 ≤ h012 x 4 ∧ Yf x 4 2 < Yf x 3 2)
 
 theorem boxL2_v012 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hR : ¬ IsLocallyRupert (univ.image x)) (hb : BoxL2 x F) : BoxL2V012 x F := by
+    (hR : ¬ HasInwardMotion (univ.image x)) (hb : BoxL2 x F) : BoxL2V012 x F := by
   have hn4 := boxL2_n4_neg F hCR hb
   have hn6 := boxL2_n6_pos F hCR hb
   have hCR' := hCR
@@ -569,7 +569,7 @@ theorem boxL2_v012 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x 
 /-! ### 5. `BoxL1` -/
 
 theorem h4_ge_one (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hR : ¬ IsLocallyRupert (univ.image x)) (hN4 : ⟪F.N 4, V012 x⟫ ≤ 0) (hK : K7 x F) :
+    (hR : ¬ HasInwardMotion (univ.image x)) (hN4 : ⟪F.N 4, V012 x⟫ ≤ 0) (hK : K7 x F) :
     1 ≤ h012 x 4 := by
   by_contra h; push Not at h
   rcases hN4.lt_or_eq with h4 | h4

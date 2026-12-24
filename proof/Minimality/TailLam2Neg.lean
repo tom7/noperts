@@ -90,7 +90,7 @@ private theorem tail_lam2_neg_rupert_frame {x : Fin 7 → ℝ³} (F : S0xFac 9 s
     (hLam2 : LamD (frameY (x ∘ pi24) 1 0 2 6) < 0)
     (hno : ¬ FacetCellF F)
     (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det) :
-    IsLocallyRupert ((Finset.univ.image (frameY (x ∘ pi24) 1 0 2 6)).image (emb E)) :=
+    HasInwardMotion ((Finset.univ.image (frameY (x ∘ pi24) 1 0 2 6)).image (emb E)) :=
   tail_lam_neg_rupert (sym24 F) (s := t) (t := s) ht hs
     (by simpa [pi24, add_comm] using hx3) hLam2 (fun h => hno (facetCellF_sym F h)) E hE
 
@@ -101,8 +101,8 @@ theorem tail_lam2_neg_rupert {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hLam2 : (1 - frameY x 1 0 2 6 3 2) * aD (frameY x 1 0 2 6) 2
         + frameY x 1 0 2 6 3 2 * aD (frameY x 1 0 2 6) 6 < 0)
     (hno : ¬ FacetCellF F) :
-    IsLocallyRupert (univ.image x) := by
-  apply isLocallyRupert_of_comp_pi24
+    HasInwardMotion (univ.image x) := by
+  apply hasInwardMotion_of_comp_pi24
   have hdet' : (frameE (x ∘ pi24) 1 0 2 6).det ≠ 0 := by
     have : frameE (x ∘ pi24) 1 0 2 6 = (frameE x 1 0 2 6).submatrix id sg := by
       ext a c
@@ -110,7 +110,7 @@ theorem tail_lam2_neg_rupert {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
         simp [frameE, sg, pi24, Equiv.swap_apply_def, Function.comp]
     rw [this, Matrix.det_permute']
     simpa [sg] using hdet
-  refine isLocallyRupert_of_frame _ 1 0 2 6 hdet' fun E hE _ => ?_
+  refine hasInwardMotion_of_frame _ 1 0 2 6 hdet' fun E hE _ => ?_
   exact tail_lam2_neg_rupert_frame F hs ht hx3 (by rw [lamD_pi24 hdet]; exact hLam2) hno E hE
 
 /-- `tail_lam_neg_rupert` in the same conclusion shape. -/
@@ -120,7 +120,7 @@ theorem tail_lam_neg_rupert' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hdet : (frameE x 1 0 2 6).det ≠ 0)
     (hLam : LamD (frameY x 1 0 2 6) < 0)
     (hno : ¬ FacetCellF F) :
-    IsLocallyRupert (univ.image x) :=
-  isLocallyRupert_of_frame _ 1 0 2 6 hdet fun E hE _ => tail_lam_neg_rupert F hs ht hx3 hLam hno E hE
+    HasInwardMotion (univ.image x) :=
+  hasInwardMotion_of_frame _ 1 0 2 6 hdet fun E hE _ => tail_lam_neg_rupert F hs ht hx3 hLam hno E hE
 
 end Minimality.TailLam2Neg

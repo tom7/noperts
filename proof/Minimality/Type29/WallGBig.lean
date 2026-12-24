@@ -32,7 +32,7 @@ def WallGBigNT (N : NF29 x) : Prop :=
   (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
   N.h2 < 1 → 10 < 1 + -N.a2 - N.h2
 
-theorem wallGBig_ofT (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N)
+theorem wallGBig_ofT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N)
     (ht : N.t < 1)
     (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) (hOS : OrdStrict.WallOrdSN N)
     (hGN : WallA185.WallGNN N) (h14 : WallA185.Wall14NN N) (hK2S : Consolidate.WallK2SNT N)

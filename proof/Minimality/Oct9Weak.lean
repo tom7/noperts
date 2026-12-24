@@ -106,19 +106,6 @@ theorem hasInwardMotion_of_tilted_unimodal_σ (V : Finset ℝ³) (u₀ v : ℝ³
         simpa using hz hij
       exact IsCyclicUnimodal.of_neg (hQu _ hinj hQ)
 
-/-- `hasInwardMotion_of_tilted_unimodal_σ`, as a passage. -/
-theorem isLocallyRupert_of_tilted_unimodal_σ (V : Finset ℝ³) (u₀ v : ℝ³) (hu₀ : u₀ ≠ 0) {k : ℕ}
-    [NeZero k] (hk : 3 ≤ k) (x : ZMod k → ℝ³) (hxV : ∀ i, x i ∈ V) (σ : ℝ)
-    (hσ : σ = 1 ∨ σ = -1)
-    (hcyc : ∀ i j, j ≠ i → j ≠ i + 1 → TiltSignS σ (x (i + 1) - x i) (x j - x i) u₀ v)
-    (hrest : ∀ y ∈ V, (∀ j, y ≠ x j) → ∀ i, TiltSignS σ (x (i + 1) - x i) (y - x i) u₀ v)
-    (Q : (ZMod k → ℝ) → Prop) (hQo : IsOpen {z | Q z})
-    (hQs : ∀ z : ZMod k → ℝ, ∀ c : ℝ, 0 < c → Q z → Q (fun i => c * z i))
-    (hQe : ∀ᶠ ε in 𝓝[>] (0 : ℝ), Q fun i => ⟪x i, u₀ + ε • v⟫)
-    (hQu : ∀ z, Function.Injective z → Q z → IsCyclicUnimodal z) : IsLocallyRupert V :=
-  (hasInwardMotion_of_tilted_unimodal_σ V u₀ v hu₀ hk x hxV σ hσ hcyc hrest Q hQo hQs hQe
-    hQu).isLocallyRupert
-
 private theorem isCyclicUnimodal_of_unique {k : ℕ} [NeZero k] {z : ZMod k → ℝ}
     (hinj : Function.Injective z) (m : ZMod k) (hm : z (m - 1) < z m ∧ z (m + 1) < z m)
     (ho : ∀ i, i ≠ m → ¬(z (i - 1) < z i ∧ z (i + 1) < z i)) : IsCyclicUnimodal z := by

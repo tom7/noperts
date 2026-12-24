@@ -657,7 +657,7 @@ variable {x : Fin 7 → ℝ³}
 set_option maxHeartbeats 8000000 in
 /-- **`tailInputs_ofT`**: on the main side, off both ties, with `1 < s` and `k < 1`, the reduced inputs
 hold with `θ = g l / k`, `z = 1/g` (`g = 1+c-k`, `l = h/(a-h)`), `r = (s-1) l`. -/
-theorem tailInputs_ofT (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N)
+theorem tailInputs_ofT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N)
     (ht : N.t < 1)
     (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) (hOS : OrdStrict.WallOrdSN N)
     (hGN : WallA185.WallGNN N) (h14 : WallA185.Wall14NN N) (hK2S : Consolidate.WallK2SNT N)

@@ -45,7 +45,7 @@ def OffBandT2Residual12 : Prop :=
       OffBandT2Wire.tauB (frameY x 1 0 2 6) s t = 0 → T24.Q45HalfPred F →
       (⟪x 4, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫ ∧ ⟪x 2, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫) →
       Minimality.OffBandT2Res8.NzY (frameY x 1 0 2 6) < 0 →
-      ¬ IsLocallyRupert (univ.image x) →
+      ¬ HasInwardMotion (univ.image x) →
       (CellA5 (shY (frameY x 1 0 2 6)) ∨ CellA8 (shY (frameY x 1 0 2 6)) ∨
           ∃ lam, CertOK9 (shY (frameY x 1 0 2 6)) lam)
 

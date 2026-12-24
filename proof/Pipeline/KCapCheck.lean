@@ -493,14 +493,24 @@ theorem cramer3 (s : ℝ) (u c0 c1 c2 : Fin 3 → ℝ) :
   funext i
   fin_cases i <;> simp [rcross, rdot] <;> ring
 
-theorem Leaf.checkBy_soundOf (uP wP : PVec K) (red : KPoly K 5 → KPoly K 5) (V : Array (KVec K)) (l : Leaf)
+/-- The polynomial of an entry (outer choices, inner choices) of the list of tuples. -/
+def Leaf.entryPoly (V : Array (KVec K)) (l : Leaf) (cd : ChartData K) (e : (Fin l.n → ℕ) × List ℕ) : KPoly K 5 :=
+  l.tuplePoly V cd ((List.range l.n).map (l.L V cd)) (fun k => if h : k < l.n then e.1 ⟨k, h⟩ else 0) (fun k => e.2.getD k 0)
+
+/-- What a checked leaf says at a point of its box: Directions with weights that satisfy the conditions of
+`balanced_pose_not_rupert_hull`, and an entry of the list of tuples whose polynomial has the witness sum as its value. -/
+theorem Leaf.checkBy_witness (uP wP : PVec K) (red : KPoly K 5 → KPoly K 5) (V : Array (KVec K)) (l : Leaf)
     (box : Box) (h : l.checkBy V red (chartDataOf uP wP V) box = true) (hw : ∀ i, 0 ≤ (box i).2)
     (y : Fin 5 → ℝ) (hy : KPoly.InBox box y)
-    (hred : ∀ q, 0 ≤ KPoly.eval 5 (red q) y → 0 ≤ KPoly.eval 5 q y)
-    (S : Set ℝ³) (hS : S = convexHull ℝ {v | ∃ vj ∈ V.toList.map kval, v = Cap.toEuc vj})
-    (p : MatrixPose) (ξ : ℝ) (hview : p.view = ξ • uP.eval y)
-    (hR : p.relativeRotation = cayleyMatrix (wP.eval y 0) (wP.eval y 1) (wP.eval y 2)) :
-    ¬ RupertPose p S := by
+    (S : Set ℝ³) (hS : S = convexHull ℝ {v | ∃ vj ∈ V.toList.map kval, v = Cap.toEuc vj}) :
+    ∃ e ∈ (tuples l.n fun k => l.S k).zip l.inner, ∃ (c : Fin l.n → Fin 3 → ℝ) (lam : Fin l.n → ℝ)
+      (i j : Fin l.n → Fin 3 → ℝ), nonnegOn (red (l.entryPoly V (chartDataOf uP wP V) e)) box = true ∧
+      (∀ k, 0 ≤ lam k) ∧ ∑ k, lam k • rcross (uP.eval y) (c k) = 0 ∧
+      (∃ k, 0 < lam k ∧ rcross (uP.eval y) (c k) ≠ 0) ∧ (∀ k, Cap.toEuc (i k) ∈ S) ∧
+      (∀ k, ∀ v ∈ V.toList.map kval, rdot v (rcross (uP.eval y) (c k)) ≤ rdot (j k) (rcross (uP.eval y) (c k))) ∧
+      KPoly.eval 5 (l.entryPoly V (chartDataOf uP wP V) e) y =
+        ∑ k, lam k * (rdot (rcayleyNum (wP.eval y) (i k)) (rcross (uP.eval y) (c k)) -
+          (1 + rdot (wP.eval y) (wP.eval y)) * rdot (j k) (rcross (uP.eval y) (c k))) := by
   set cd := chartDataOf uP wP V with hcd
   unfold Leaf.checkBy at h
   simp only [Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq, List.all_eq_true] at h
@@ -559,7 +569,9 @@ theorem Leaf.checkBy_soundOf (uP wP : PVec K) (red : KPoly K 5 → KPoly K 5) (V
   set it := l.inner[idx] with hit
   have hzip : ((tuples n fun k => l.S k).zip l.inner)[idx]'(by simp [hidx, hidx']) =
       ((tuples n fun k => l.S k)[idx], it) := by simp [hit]
-  have htk := htup _ (List.getElem_mem (by simp [hidx, hidx'] : idx < ((tuples n fun k => l.S k).zip l.inner).length))
+  have hin := List.getElem_mem (by simp [hidx, hidx'] : idx < ((tuples n fun k => l.S k).zip l.inner).length)
+  have htk := htup _ hin
+  rw [hzip, hT] at hin
   rw [hzip, hT] at htk
   have hitv := hinn it (List.getElem_mem hidx')
   have hiv : ∀ k < n, l.innerValid V (it.getD k 0) := by
@@ -575,8 +587,7 @@ theorem Leaf.checkBy_soundOf (uP wP : PVec K) (red : KPoly K 5 → KPoly K 5) (V
       have hb := hbl _ (l.blend_mem (it.getD k 0 - V.size) (by omega))
       exact ⟨hb.1.1.1, hb.1.1.2, hb.1.2, hb.2⟩
   rw [tuplePolyC_eq] at htk
-  have hP0 := hred _ (eval_lowerDeg_nonneg htk hw hy)
-  rw [eval_tuplePolyOf uP wP V l _ _ hiv y] at hP0
+  have hP0 := eval_tuplePolyOf uP wP V l (fun k => if h : k < n then jm ⟨k, h⟩ else 0) (fun k => it.getD k 0) hiv y
   -- The weights.
   have hlam : ∀ k : Fin n, 0 ≤ lamR k := by
     intro k
@@ -588,9 +599,8 @@ theorem Leaf.checkBy_soundOf (uP wP : PVec K) (red : KPoly K 5 → KPoly K 5) (V
         simp only [Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq] at hshape
         rcases hshape with ⟨h2'', -⟩ | h3' <;> omega))) hw hy
   have hd_eval : ∀ k, (l.d V cd k).eval y = rcross u (c k) := fun k => by rw [eval_d]; rfl
-  apply balanced_pose_not_rupert_hull (ι := Fin n) (V.toList.map kval) S hS p u ξ hview w hR
-    (fun k => c k) (fun k => lamR k) (fun k => l.innerPt V (it.getD k 0)) (fun k => kval (vertex V (jm k)))
-    hlam
+  refine ⟨_, hin, fun k => c k, fun k => lamR k, fun k => l.innerPt V (it.getD k 0), fun k => kval (vertex V (jm k)),
+    htk, hlam, ?_, ?_, ?_, ?_, ?_⟩
   · -- Balance.
     rw [Fin.sum_univ_eq_sum_range (fun k => lamR k • rcross u (c k)) n]
     unfold Leaf.shapeOk at hshape
@@ -644,6 +654,18 @@ theorem Leaf.checkBy_soundOf (uP wP : PVec K) (red : KPoly K 5 → KPoly K 5) (V
       rw [dite_eq_left k.isLt]
     simp only [e] at hP0
     exact hP0
+
+theorem Leaf.checkBy_soundOf (uP wP : PVec K) (red : KPoly K 5 → KPoly K 5) (V : Array (KVec K)) (l : Leaf)
+    (box : Box) (h : l.checkBy V red (chartDataOf uP wP V) box = true) (hw : ∀ i, 0 ≤ (box i).2)
+    (y : Fin 5 → ℝ) (hy : KPoly.InBox box y)
+    (hred : ∀ q, 0 ≤ KPoly.eval 5 (red q) y → 0 ≤ KPoly.eval 5 q y)
+    (S : Set ℝ³) (hS : S = convexHull ℝ {v | ∃ vj ∈ V.toList.map kval, v = Cap.toEuc vj})
+    (p : MatrixPose) (ξ : ℝ) (hview : p.view = ξ • uP.eval y)
+    (hR : p.relativeRotation = cayleyMatrix (wP.eval y 0) (wP.eval y 1) (wP.eval y 2)) :
+    ¬ RupertPose p S := by
+  obtain ⟨e, -, c, lam, i, j, hck, hlam, hbal, hpos, hi, hmax, hval⟩ := l.checkBy_witness uP wP red V box h hw y hy S hS
+  exact balanced_pose_not_rupert_hull (V.toList.map kval) S hS p _ ξ hview _ hR c lam i j hlam hbal hpos hi hmax
+    (hval ▸ hred _ (eval_lowerDeg_nonneg hck hw hy))
 
 theorem Leaf.check_soundOf (uP wP : PVec K) (id : ChartId) (V : Array (KVec K)) (l : Leaf)
     (box : Box) (h : l.check V (chartDataOf uP wP V) id box = true) (hw : ∀ i, 0 ≤ (box i).2)

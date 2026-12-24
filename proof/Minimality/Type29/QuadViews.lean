@@ -203,7 +203,7 @@ private theorem Y_self (N : NF29 x) {v1 v2 v3 : ℝ} (h3 : 0 < v3) :
   linarith
 
 /-- **Rim 1435** (the link of `x6`): in a Nopert `x1, x3` lie weakly above `x4, x5` along `v = -Y`. -/
-theorem rows1435 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) {v1 v2 v3 : ℝ} (w : ℝ³) (h3 : 0 < v3)
+theorem rows1435 (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) {v1 v2 v3 : ℝ} (w : ℝ³) (h3 : 0 < v3)
     (f0 : Dn N v1 v2 v3 w 0) (f1 : Dn N v1 v2 v3 w 1) (f2 : Dn N v1 v2 v3 w 2) (f3 : Dn N v1 v2 v3 w 3)
     (f4 : Dn N v1 v2 v3 w 4) (f6 : Dn N v1 v2 v3 w 6) (f7 : Up N v1 v2 v3 w 7) (f8 : Up N v1 v2 v3 w 8) :
     ⟪x 1, Y N v1 v2 v3⟫ ≤ ⟪x 4, Y N v1 v2 v3⟫ ∧ ⟪x 1, Y N v1 v2 v3⟫ ≤ ⟪x 5, Y N v1 v2 v3⟫ ∧
@@ -223,7 +223,7 @@ theorem rows1435 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) {v1 v2 v3 : �
     linarith only [mul_pos h3 (by linarith : 0 < N.s + N.t - 1), hS, g7, g8, hn, h3]
   have hc := cross1435 hv1 hv2 h3 hs hQ
   by_contra hcon
-  refine hN.2 (Minimality.Gen.lexAny_isLocallyRupert _ N.inj (lexAny_quad N cycSlab_inj cycSlab_ud (Y N v1 v2 v3) w ?_ ?_ ?_ ?_))
+  refine hN.2 (Minimality.Gen.lexAny_hasInwardMotion _ N.inj (lexAny_quad N cycSlab_inj cycSlab_ud (Y N v1 v2 v3) w ?_ ?_ ?_ ?_))
   · intro i hi
     simp only [mem_insert, mem_singleton] at hi
     rcases hi with rfl | rfl | rfl
@@ -243,7 +243,7 @@ theorem rows1435 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) {v1 v2 v3 : �
     exact hcon
 
 /-- **Rim 1235** (the link of `x0`): in a Nopert `x2, x5` lie weakly above `x1, x3` along `v = -Y`. -/
-theorem rows1235 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha2 : N.a2 < 0) {v1 v2 v3 : ℝ} (w : ℝ³)
+theorem rows1235 (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (ha2 : N.a2 < 0) {v1 v2 v3 : ℝ} (w : ℝ³)
     (h3 : 0 < v3) (f0 : Dn N v1 v2 v3 w 0) (f1 : Dn N v1 v2 v3 w 1) (f2 : Dn N v1 v2 v3 w 2) (f3 : Dn N v1 v2 v3 w 3)
     (f4 : Up N v1 v2 v3 w 4) (f6 : Up N v1 v2 v3 w 6) (f7 : Up N v1 v2 v3 w 7) (f8 : Up N v1 v2 v3 w 8) :
     ⟪x 2, Y N v1 v2 v3⟫ ≤ ⟪x 1, Y N v1 v2 v3⟫ ∧ ⟪x 2, Y N v1 v2 v3⟫ ≤ ⟪x 3, Y N v1 v2 v3⟫ ∧
@@ -275,7 +275,7 @@ theorem rows1235 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha2 : N.a2 < 
         linear_combination v1 * hz
       rw [e]; exact h)
   by_contra hcon
-  refine hN.2 (Minimality.Gen.lexAny_isLocallyRupert _ N.inj (lexAny_quad N cyc1235_inj cyc1235_ud (Y N v1 v2 v3) w ?_ ?_ ?_ ?_))
+  refine hN.2 (Minimality.Gen.lexAny_hasInwardMotion _ N.inj (lexAny_quad N cyc1235_inj cyc1235_ud (Y N v1 v2 v3) w ?_ ?_ ?_ ?_))
   · intro i hi
     simp only [mem_insert, mem_singleton] at hi
     rcases hi with rfl | rfl | rfl | rfl | rfl
@@ -297,7 +297,7 @@ theorem rows1235 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha2 : N.a2 < 
     exact hc ⟨by linarith, by linarith, by linarith, by linarith⟩
 
 /-- **Rim 0143** (the link of `x2`): in a Nopert `x1, x3` lie weakly above `x0, x4` along `v = -Y`. -/
-theorem rows0143 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hb0 : 0 < N.b0) {v1 v2 v3 : ℝ} (w : ℝ³)
+theorem rows0143 (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hb0 : 0 < N.b0) {v1 v2 v3 : ℝ} (w : ℝ³)
     (h3 : 0 < v3) (f0 : Dn N v1 v2 v3 w 0) (f1 : Up N v1 v2 v3 w 1) (f2 : Dn N v1 v2 v3 w 2) (f3 : Up N v1 v2 v3 w 3)
     (f4 : Dn N v1 v2 v3 w 4) (f6 : Dn N v1 v2 v3 w 6) (f7 : Up N v1 v2 v3 w 7) (f8 : Up N v1 v2 v3 w 8) :
     ⟪x 1, Y N v1 v2 v3⟫ ≤ ⟪x 0, Y N v1 v2 v3⟫ ∧ ⟪x 1, Y N v1 v2 v3⟫ ≤ ⟪x 4, Y N v1 v2 v3⟫ ∧
@@ -328,7 +328,7 @@ theorem rows0143 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hb0 : 0 < N.b
         linear_combination (-v2) * hz
       rw [e]; exact h)
   by_contra hcon
-  refine hN.2 (Minimality.Gen.lexAny_isLocallyRupert _ N.inj (lexAny_quad N SlabT.cyc0143_inj SlabT.cyc0143_ud (Y N v1 v2 v3) w ?_ ?_ ?_ ?_))
+  refine hN.2 (Minimality.Gen.lexAny_hasInwardMotion _ N.inj (lexAny_quad N SlabT.cyc0143_inj SlabT.cyc0143_ud (Y N v1 v2 v3) w ?_ ?_ ?_ ?_))
   · intro i hi
     simp only [mem_insert, mem_singleton] at hi
     rcases hi with rfl | rfl | rfl | rfl | rfl

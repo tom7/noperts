@@ -28,7 +28,7 @@ section geom
 variable {x : Fin 7 → ℝ³}
 
 /-- **Any row of the rims 0143, 1235, 1435** at any view `v` of the closed cone, with a direction `d` that enters the open cone from `v`. -/
-theorem row_gen (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
+theorem row_gen (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
     (L : Lt N a b h c e k s t) (m : Fin 3) {v d : Fin 3 → ℝ}
     (hv : ∀ i, 0 < -rimSgn m i * ffp a b h c e k s t (v 0) (v 1) (v 2) i ∨
       (0 ≤ -rimSgn m i * ffp a b h c e k s t (v 0) (v 1) (v 2) i ∧ 0 < -rimSgn m i * ffp a b h c e k s t (d 0) (d 1) (d 2) i)) (j : Fin 4) :

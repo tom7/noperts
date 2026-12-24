@@ -71,10 +71,10 @@ private theorem offDH_of_nonpar (F : S0xFac 8 S21 x) (h : ¬ ∃ r : ℝ, F.N 3 
     h6a h6b
 
 /-- **Top theorem for core A, for `Facets21`.**  If the numbered clauses of core A are unsatisfiable, every shape with
-`Facets21 x` of the chirality of `S0` and facets `D`, `H` not parallel is locally Rupert. -/
+`Facets21 x` of the chirality of `S0` and facets `D`, `H` not parallel has an inward motion. -/
 theorem caseA_of_unsat_T (hA : CoreUnsatA) (T : Facets21 x)
     (hchir : 0 < det3 (x 0 - x 2) (x 3 - x 2) (x 6 - x 2))
-    (hDH : ¬ ∃ r : ℝ, T.f046.N = r • T.f235.N) : IsLocallyRupert (univ.image x) :=
+    (hDH : ¬ ∃ r : ℝ, T.f046.N = r • T.f235.N) : HasInwardMotion (univ.image x) :=
   caseA_of_unsat hA (toS0xFac T) hchir (offDH_of_nonpar (toS0xFac T) hDH)
 
 end Minimality.H21.SAT

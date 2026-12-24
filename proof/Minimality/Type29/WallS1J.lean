@@ -124,7 +124,7 @@ def WallS1JN (N : NF29 x) : Prop :=
     (N.t * -N.a2 = N.s * -N.b2 ∨
       N.t * (N.h2 * -N.a0 - N.h0 * -N.a2) + (N.s - 1) * (N.h2 * N.b0 + N.h0 * -N.b2) ≤ 0) → False
 
-private theorem wallS1J_of (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N) (ht1 : N.t < 1)
+private theorem wallS1J_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (ht1 : N.t < 1)
     (hHA : ChamberHA.WallHAN N) : WallS1JN N := by
   intro hs1 hJ hor
   have h1 := Minimality.SlabH0.h0_le_one N hN hD
@@ -175,7 +175,7 @@ private theorem wallS1J_of (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD 
 /-- **P2b in the shape of `Type29.Final.openP2b`**: `s < 1`, `q < 0`, `J ≥ 0` is empty, given the root walls `Chamber.WallsN`
 (`J = 0` needs `1 < s` by `WallsN.hs`), `ChamberHA.WallHAN` and `ChamberJ.WallJN` (`J > 0` gives the tie or `Nj ≤ 0`; its middle
 case `a2 + h2 = 1` is killed by `TieKC.wallKC_of`). -/
-theorem openP2b_of (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1)
+theorem openP2b_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1)
     (hs : N.s < 1) (hq : -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0) (hJ : N.h0 * -N.a2 ≤ -N.a0 * (N.h2 - 1))
     (hWs : Chamber.WallsN N) (hHA : ChamberHA.WallHAN N) (hWJ : ChamberJ.WallJN N) : False := by
   have h1 := Minimality.SlabH0.h0_le_one N hN hD

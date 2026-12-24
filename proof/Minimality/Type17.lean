@@ -36,11 +36,11 @@ local notation "dec_rfl" => of_decide_eq_true rfl
 set_option maxHeartbeats 4000000 in
 /-- **Theorem H (type 17).** Seven labelled points, no three collinear, with
 facets `0246`, `2345` (quadrilaterals), `136`, `034`, given by functionals
-negative off them, are locally Rupert, given `TriGenPar` (or `TriGenFarP`) at the lines
+negative off them, have an inward motion, given `TriGenPar` (or `TriGenFarP`) at the lines
 of the planes of `136` and `2345` and of `0246` and `136`, and at the special
 value where the deciding number of the first is 1, `EdgeFar` along `24` (for
 Lemma T′ over that edge). -/
-theorem isLocallyRupert_type17 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
+theorem hasInwardMotion_type17 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
     (hgen : NoThreeCollinear (univ.image x)) (fA fB fD fE : ℝ³ →ᵃ[ℝ] ℝ)
     (hA : ∀ i, (i ∈ ({0, 2, 4, 6} : Finset (Fin 7)) → fA (x i) = 0) ∧
       (i ∉ ({0, 2, 4, 6} : Finset (Fin 7)) → fA (x i) < 0))
@@ -61,7 +61,7 @@ theorem isLocallyRupert_type17 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
       (({1, 3, 6} : Finset (Fin 7)).image x) (x 6) ∨
       TriGenFarP (univ.image x) (({0, 2, 4, 6} : Finset (Fin 7)).image x)
       (({1, 3, 6} : Finset (Fin 7)).image x) (x 6)) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   classical
   set V := univ.image x with hV
   have hxV : ∀ i, x i ∈ V := fun i => Finset.mem_image_of_mem x (Finset.mem_univ i)
@@ -89,7 +89,7 @@ theorem isLocallyRupert_type17 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
   rcases le_or_gt (fB (x 0) / fB (x 6) + fD (x 0) / fD (x 4)) 1 with hle | hgt
   · rcases hle.lt_or_eq with hlt | heq
     · -- `s < 1`: the plain view along the planes of `136` and `2345`, the tie allowed
-      refine isLocallyRupert_of_facets_vertex_tieS_or V hgen QD QB (sub _) (sub _)
+      refine hasInwardMotion_of_facets_vertex_tieS_or V hgen QD QB (sub _) (sub _)
         (isFacet_of_index x _ fD hD) (isFacet_of_index x _ fB hB) (x 3) hiP
         ⟨x 6, (memQ _ 6).mpr dec_rfl, hx.ne dec_rfl⟩
         ⟨x 4, (memQ _ 4).mpr dec_rfl, hx.ne dec_rfl⟩
@@ -157,7 +157,7 @@ theorem isLocallyRupert_type17 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
             (Δ * fD (x 4)) * (fB (x 6) * fA (x 3)) := by
           linear_combination key0 + (Δ3 * fA (x 3)) * hs
         exact mul_left_cancel₀ (mul_ne_zero hΔ nd4) this
-      refine isLocallyRupert_of_facets_edge_chord V hgen QA QB (sub _) (sub _) (isFacet_of_index x _ fA hA)
+      refine hasInwardMotion_of_facets_edge_chord V hgen QA QB (sub _) (sub _) (isFacet_of_index x _ fA hA)
         (isFacet_of_index x _ fB hB) (x 2) (x 4) (hx.ne dec_rfl) ?_
         (hT1.2 heq) (x 6) (x 3) ((memQ _ 6).mpr dec_rfl) ((memQ _ 3).mpr dec_rfl)
         (mt (memQ _ _).mp dec_rfl) (mt (memQ _ _).mp dec_rfl) (x 1) (hxV 1) (mt
@@ -187,7 +187,7 @@ theorem isLocallyRupert_type17 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
     have hivhT2 : QA ∩ QD = {x 6} := by
       rw [inter, show ({0, 2, 4, 6} ∩ {1, 3, 6} : Finset (Fin 7)) = {6} by decide]
       simp
-    refine isLocallyRupert_of_facets_vertex_tieS_or V hgen QA QD (sub _) (sub _) (isFacet_of_index x _ fA hA)
+    refine hasInwardMotion_of_facets_vertex_tieS_or V hgen QA QD (sub _) (sub _) (isFacet_of_index x _ fA hA)
       (isFacet_of_index x _ fD hD) (x 6) hivhT2
       ⟨x 4, (memQ _ 4).mpr dec_rfl, hx.ne dec_rfl⟩
       ⟨x 3, (memQ _ 3).mpr dec_rfl, hx.ne dec_rfl⟩

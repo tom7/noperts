@@ -9,9 +9,9 @@ public import Minimality.Type24ViewGen
 # Type24Kenobi
 
 The Kenobi reduction for type 24 OB1. A generic level-chord letter at the foot of the apex of a facet (LCRows,
-isLocallyRupert_of_LCRows, LC4 form lcRows_of_four), LCTriAny (some facet, chord, apex satisfies the letter),
+hasInwardMotion_of_LCRows, LC4 form lcRows_of_four), LCTriAny (some facet, chord, apex satisfies the letter),
 instances LC046_06 / LC012_02 / LC025_02 / LC235_23 (facet indices 4, 0, 2, 6 of s0x_S24), the named residue
-KenobiOpen, kenobi (OB1 hole points are locally Rupert given KenobiOpen) and open24Rupert_of_kenobi (type 24 open
+KenobiOpen, kenobi (OB1 hole points have an inward motion given KenobiOpen) and open24Rupert_of_kenobi (type 24 open
 statement reduced to KenobiOpen). -/
 
 @[expose] public section
@@ -84,9 +84,9 @@ def LCRows {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (f : Fin 9) (a b c : F
 
 /-- **Kenobi level-chord letter** (generic): triangle-or-larger facet `f ∋ a, b, c`, chord `a-b`, view the
 foot of `c` on `ab`. -/
-private theorem isLocallyRupert_of_LCRows {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {f : Fin 9} {a b c : Fin 7}
+private theorem hasInwardMotion_of_LCRows {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {f : Fin 9} {a b c : Fin 7}
     (ha : a ∈ s0x_S24 f) (hb : b ∈ s0x_S24 f) (hc : c ∈ s0x_S24 f)
-    (h : LCRows F f a b c) : IsLocallyRupert (univ.image x) := by
+    (h : LCRows F f a b c) : HasInwardMotion (univ.image x) := by
   obtain ⟨N, hNZ, r, σ, s, hN, hσ, hr0, hr1, hdir, hF, hR, hU⟩ := h
   set m := footVec (x a) (x b) (x c) with hm
   have hnb : F.N f ≠ 0 := by
@@ -98,7 +98,7 @@ private theorem isLocallyRupert_of_LCRows {x : Fin 7 → ℝ³} (F : S0xFac 9 s0
   have hperp : ⟪F.N f, m⟫ = 0 :=
     footVec_perp (kfacet_perp F ha hc) (kfacet_perp F hb hc)
   have htie : ⟪x (r 0), m⟫ = ⟪x (r 1), m⟫ := by rw [hr0, hr1]; exact footVec_tie hab
-  refine isLocallyRupert_levelChord (univ.image x) (F.N f) m ⟪F.N f, x a⟫ σ s hσ hnb hm0 hperp ?_ hN
+  refine hasInwardMotion_levelChord (univ.image x) (F.N f) m ⟪F.N f, x a⟫ σ s hσ hnb hm0 hperp ?_ hN
     (fun i => x (r i)) (fun i => mem_image_of_mem x (mem_univ _)) ?_ ?_ ?_ ?_ ?_ htie hU
   · intro y hy
     obtain ⟨q, -, rfl⟩ := Finset.mem_image.1 hy
@@ -123,10 +123,10 @@ of `f` (apex; for a triangle facet the third vertex) satisfies the level-chord r
 def LCTriAny {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
   ∃ (f : Fin 9) (a b c : Fin 7), a ∈ s0x_S24 f ∧ b ∈ s0x_S24 f ∧ c ∈ s0x_S24 f ∧ LCRows F f a b c
 
-theorem isLocallyRupert_of_LCTriAny {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h : LCTriAny F) :
-    IsLocallyRupert (univ.image x) := by
+theorem hasInwardMotion_of_LCTriAny {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h : LCTriAny F) :
+    HasInwardMotion (univ.image x) := by
   obtain ⟨f, a, b, c, ha, hb, hc, h⟩ := h
-  exact isLocallyRupert_of_LCRows F ha hb hc h
+  exact hasInwardMotion_of_LCRows F ha hb hc h
 
 theorem lcTriAny_of_012_02 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h : LC012_02 F) : LCTriAny F :=
   ⟨0, 0, 2, 1, by decide, by decide, by decide, h⟩

@@ -165,7 +165,7 @@ theorem cvx_of (N : NF29 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) :
     x24 := by nlinarith [N.hE24] }
 
 /-- **The row of the rim 0143 on the pair 3, 4**, at a view of its closed cone; the facets that may contain the view are 015, 023, 1456, 234. -/
-theorem row34 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
+theorem row34 (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) {v0 v1 v2 : ℝ}
     (f0 : 0 < ffp a b h c e k s t v0 v1 v2 0) (f1 : ffp a b h c e k s t v0 v1 v2 1 ≤ 0)
     (f2 : 0 ≤ ffp a b h c e k s t v0 v1 v2 2) (f3 : ffp a b h c e k s t v0 v1 v2 3 < 0)
@@ -257,7 +257,7 @@ theorem diff_Y (N : NF29 x) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) (
   unfold Y; module
 
 /-- **Case B is impossible when `h c ≤ a (k - 1)`**: `z3 ≤ z2` by the rim 0143 at the edge 23, `z2 ≤ z0`, and `z0 < z3` by `OB6`. -/
-theorem caseB_false23 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hOB : OB6 x)
+theorem caseB_false23 (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hOB : OB6 x)
     {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (h1 : h ≤ 1)
     (hJ : h * c ≤ a * (k - 1)) (hC : ⟪x 5 - x 6, x 3 - x 4⟫ ≤ 0) (h20 : ⟪x 2 - x 0, x 3 - x 4⟫ ≤ 0) : False := by
   have hk1 : 1 < k := by
@@ -281,7 +281,7 @@ theorem caseB_false23 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha2 : N.
   linarith
 
 /-- The common direction of the facets 015 and 023 is in the closed cone of the rim 0143. -/
-private theorem row_0 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
+private theorem row_0 (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (hq : a * (1 - k) - c * (1 - h) < 0) (hJ : a * (k - 1) ≤ h * c) (hD : D3 a b h c e k s t < 0) :
     0 ≤ ⟪x 3 - x 4, Y N (-(a * (a * (1 - k) - c * (1 - h)))) (h * (a * e + b * c) + a * (b * (1 - k) + e * (1 - h)))
@@ -325,7 +325,7 @@ private theorem row_0 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha2 : N.
   exact row34 N hN ha2 hb0 L H f0 e1.le e2.ge f3 f4 f5.le f6 (by rw [e7]; exact hD) f8
 
 /-- **Case A is impossible** at the common direction of the facets 015 and 023. -/
-private theorem caseA_false (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hOB : OB6 x)
+private theorem caseA_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hOB : OB6 x)
     {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (hL : h < a)
     (hq : a * (1 - k) - c * (1 - h) < 0) (hJ : a * (k - 1) ≤ h * c) (hD : D3 a b h c e k s t < 0)
     (hC : 0 ≤ ⟪x 5 - x 6, x 3 - x 4⟫) (h05 : ⟪x 0 - x 5, x 3 - x 4⟫ ≤ 0) : False := by
@@ -387,7 +387,7 @@ private theorem caseA_false (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha
       exact mul_nonneg hX.le (mul_nonneg (by linarith [H.hst]) (by linarith))
 
 /-- **Case B is impossible** at the common direction of the facets 015 and 023. -/
-private theorem caseB_false (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hOB : OB6 x)
+private theorem caseB_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hOB : OB6 x)
     {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (ht1 : t < 1) (h1 : h ≤ 1)
     (hq : a * (1 - k) - c * (1 - h) < 0) (hJ : a * (k - 1) ≤ h * c) (hD : D3 a b h c e k s t < 0)
     (hC : ⟪x 5 - x 6, x 3 - x 4⟫ ≤ 0) (h20 : ⟪x 2 - x 0, x 3 - x 4⟫ ≤ 0) : False := by
@@ -418,7 +418,7 @@ private theorem caseB_false (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha
   linarith
 
 /-- The two cases of the exchange, with the tie `⟪x5 - x6, P⟫ = 0` in either. -/
-theorem cases34 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x)
+theorem cases34 (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x)
     (h1 : N.h0 < -N.a0) (h2 : N.h2 * N.b0 - N.h0 * N.b2 < N.a0 * N.b2 - N.a2 * N.b0) :
     (0 ≤ ⟪x 5 - x 6, x 3 - x 4⟫ ∧ ⟪x 0 - x 5, x 3 - x 4⟫ ≤ 0) ∨
     (⟪x 5 - x 6, x 3 - x 4⟫ ≤ 0 ∧ ⟪x 2 - x 0, x 3 - x 4⟫ ≤ 0) := by
@@ -447,7 +447,7 @@ example : Region34 (53/2) (1/2) (1/4) (251/4) (3/2) (3/2) (141/4) (1) := by
 
 def Region34N (N : NF29 x) : Prop := Region34 (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t
 
-theorem region34_false (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hOB : OB6 x)
+theorem region34_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hOB : OB6 x)
     (ht1 : N.t < 1) (h1 : N.h0 ≤ 1) (R : Region34N N) : False := by
   have L : Lt N (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
   have H := cvx_of N ha2 hb0

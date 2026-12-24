@@ -100,10 +100,10 @@ private theorem classALits_of0 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s
       pBj1 := pBj1_of0 H C.hA4 hr1 hnD
       pBj3 := pBj3_of H hq1 hL }
 
-private theorem isLocallyRupert_tailA0 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
+private theorem hasInwardMotion_tailA0 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (C : TailCtx x F s t) (hA : ClassA0 x F) (hap : Yf x 4 0 < Yf x 3 0)
     (L : ClassALits (Yf x)) :
-    IsLocallyRupert (Finset.univ.image x) := by
+    HasInwardMotion (Finset.univ.image x) := by
   have hE := frameE_det_ne_of_fac F
   have H : Facts (Yf x) s t := C.facts
   have hx := EdgeViewLink.inj_of_fac24 F
@@ -121,10 +121,10 @@ private theorem isLocallyRupert_tailA0 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S
   by_contra hnot
   obtain ⟨E, hEp, hG, hnotE⟩ : ∃ E : Matrix (Fin 3) (Fin 3) ℝ, 0 < E.det ∧
       Eᵀ * E = (frameE x 1 0 2 6)ᵀ * frameE x 1 0 2 6 ∧
-      ¬ IsLocallyRupert ((Finset.univ.image (Yf x)).image (emb E)) := by
+      ¬ HasInwardMotion ((Finset.univ.image (Yf x)).image (emb E)) := by
     by_contra hcon
     push Not at hcon
-    exact hnot (isLocallyRupert_of_frame x 1 0 2 6 hE hcon)
+    exact hnot (hasInwardMotion_of_frame x 1 0 2 6 hE hcon)
   have rK := k02_gen_of_not_rupert H L.hDel hWDG hW L.h4 L.h5 L.hc E hEp hnotE
   have rP := Minimality.LamZeroRows.pstar36_ge_of_not_rupert H hW C.hq1 L.hXi L.hLam L.hOm1 E hEp hnotE
   have r5 := Minimality.TailRowsC.row5A_x01_of_not_rupert H hr1 hd5 L.hN E hEp hnotE
@@ -204,10 +204,10 @@ private theorem isLocallyRupert_tailA0 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S
           simp only [cr36, Pi.sub_apply] at pB0 ⊢
           linarith
 
-theorem isLocallyRupert_tailA0' {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
+theorem hasInwardMotion_tailA0' {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (C : TailCtx x F s t) (hA : ClassA0 x F) (hap : Yf x 4 0 < Yf x 3 0)
-    (hL : 0 ≤ LamD (Yf x)) : IsLocallyRupert (Finset.univ.image x) :=
-  isLocallyRupert_tailA0 C hA hap (classALits_of0 C hA hL)
+    (hL : 0 ≤ LamD (Yf x)) : HasInwardMotion (Finset.univ.image x) :=
+  hasInwardMotion_tailA0 C hA hap (classALits_of0 C hA hL)
 
 /-! ### (C) `D = 0`, `p < a`: the class C K2 closer with `0 <= D` -/
 
@@ -242,7 +242,7 @@ private theorem tailK2_S30 (p q r a b c : ℝ) (hp : 0 < p) (hb : 0 < b) (hk : 0
   have h4 : 0 < (a + c - 1) * (a * (q - 1) + p * (1 - b)) := by linarith
   exact (pos_iff_pos_of_mul_pos h4).1 hk
 
-private theorem isLocallyRupert_tailK20' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem hasInwardMotion_tailK20' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hs : 0 < s) (ht : 0 < t) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hf6 : 0 < ⟪F.N 6, x 0 - x 6⟫)
     (hOB : ∀ a b : Fin 3, a ≠ b → frameGram x 1 0 2 6 a b ≤ 0)
@@ -259,7 +259,7 @@ private theorem isLocallyRupert_tailK20' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x
         (Yf x 3 1 + Yf x 3 2 - 1) * (Yf x 4 0 + Yf x 4 2 - 1) - Yf x 3 0 * Yf x 4 1])
     (hT : 0 ≤ ((Gm x) *ᵥ ![0, Yf x 4 0 - Yf x 3 0 - (Yf x 4 0 * Yf x 3 1 - Yf x 4 1 * Yf x 3 0),
         Yf x 4 2 * Yf x 3 0 - Yf x 4 0 * Yf x 3 2]) ⬝ᵥ (Yf x 0 - Yf x 6)) :
-    IsLocallyRupert (Finset.univ.image x) := by
+    HasInwardMotion (Finset.univ.image x) := by
   have hE := Minimality.MidG0SeamS.frameE_det_ne F
   have H : Facts (Yf x) s t := facts_of_fac F hs ht hx3
   have hx := EdgeViewLink.inj_of_fac24 F
@@ -297,7 +297,7 @@ private theorem isLocallyRupert_tailK20' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x
   have f2 := tailK2_f2_x H (Gm x) (Gm_symm x) hW hgdet hA4 hpa hR4 hT hu
   have f0 := tailK2_f0 (x := x) (fun h => absurd (hx h) (by decide))
     (by simpa [Gm] using hOB02)
-  exact isLocallyRupert_tailK2_facts F hs ht hx3 hf6
+  exact hasInwardMotion_tailK2_facts F hs ht hx3 hf6
     ⟨hq1, hbq, hsum, hA4, hg', hb3'⟩ ((z_lt_iff H hE 2 3).2 f1) ((z_lt_iff H hE 3 4).2 f2) f0
 
 private theorem tailK2_rupert0 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
@@ -306,7 +306,7 @@ private theorem tailK2_rupert0 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s
     (hN : 0 ≤ (Yf x 3 1 - 1) * (Yf x 4 2 - Yf x 3 2) - Yf x 3 2 * (Yf x 4 1 - Yf x 3 1))
     (hQq : 0 < (Yf x 4 0 + Yf x 4 1 + Yf x 4 2 - 1) -
       t * ((Yf x 4 0 - 1) * (Yf x 5 1 + Yf x 5 2) - (Yf x 5 0 - 1) * (Yf x 4 1 + Yf x 4 2))) :
-    IsLocallyRupert (Finset.univ.image x) := by
+    HasInwardMotion (Finset.univ.image x) := by
   have hE := frameE_det_ne_of_fac F
   have H : Facts (Yf x) s t := C.facts
   have hr1 := (facA_iff F).1 hC.facing0
@@ -342,16 +342,16 @@ private theorem tailK2_rupert0 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s
   by_contra hnot
   obtain ⟨E, hEp, hG, hnotE⟩ : ∃ E : Matrix (Fin 3) (Fin 3) ℝ, 0 < E.det ∧
       Eᵀ * E = (frameE x 1 0 2 6)ᵀ * frameE x 1 0 2 6 ∧
-      ¬ IsLocallyRupert ((Finset.univ.image (Yf x)).image (emb E)) := by
+      ¬ HasInwardMotion ((Finset.univ.image (Yf x)).image (emb E)) := by
     by_contra hcon
     push Not at hcon
-    exact hnot (isLocallyRupert_of_frame x 1 0 2 6 hE hcon)
+    exact hnot (hasInwardMotion_of_frame x 1 0 2 6 hE hcon)
   have r5 := Minimality.TailRowsC.row5A_x01_of_not_rupert H hr1 hd5 hN E hEp hnotE
   have r4 := Minimality.TailLamPos.r4_of_not_rupert_of_Q H hW hgdet hQq E hEp hnotE
   have rT := Minimality.TailRow12346.t12346_of_not_rupert H hgdet hA4 hK.hC1 hpa
     (by linarith) (by linarith) E hEp hnotE
   rw [hG, ← Gm_eq] at r5 r4 rT
-  exact hnot (isLocallyRupert_tailK20' F C.hs C.ht C.hx3 hf6 C.hGo C.hq1 hr1 hbq hA4 hgdet hD hA r5 r4 rT)
+  exact hnot (hasInwardMotion_tailK20' F C.hs C.ht C.hx3 hf6 C.hGo C.hq1 hr1 hbq hA4 hgdet hD hA r5 r4 rT)
 
 private theorem lam_neg_of_bq0 {x : Fin 7 → ℝ³} {s t : ℝ} (H : Facts (Yf x) s t)
     (hb : Yf x 4 1 = Yf x 3 1) (hq : 1 < Yf x 3 1)
@@ -415,13 +415,13 @@ private theorem hbq_of_lam0 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t 
 private theorem tailK2_lampos0 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (C : TailCtx x F s t) (hC : ClassC0 x F) (hK : CellK2 x) (hLam : 0 ≤ LamF x)
     (hN : 0 ≤ (Yf x 3 1 - 1) * (Yf x 4 2 - Yf x 3 2) - Yf x 3 2 * (Yf x 4 1 - Yf x 3 1)) :
-    IsLocallyRupert (Finset.univ.image x) :=
+    HasInwardMotion (Finset.univ.image x) :=
   tailK2_rupert0 C hC hK (hbq_of_lam0 C hC hK hLam) hN (qq_pos_of_lam_nonneg C.facts hLam)
 
 private theorem tailK2_lamneg0 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (C : TailCtx x F s t) (hC : ClassC0 x F) (hK : CellK2 x) (hLam : LamF x < 0)
     (hmw : MW x) (hEO : LamF x < 0 → EORows x) :
-    IsLocallyRupert (Finset.univ.image x) := by
+    HasInwardMotion (Finset.univ.image x) := by
   have hE := frameE_det_ne_of_fac F
   have H : Facts (Yf x) s t := C.facts
   have hD : 0 ≤ Yf x 4 0 * (1 - Yf x 3 2) - Yf x 3 0 * (1 - Yf x 4 2) := by
@@ -447,10 +447,10 @@ private theorem tailK2_lamneg0 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s
   by_contra hnot
   obtain ⟨E, hEp, hG, hnotE⟩ : ∃ E : Matrix (Fin 3) (Fin 3) ℝ, 0 < E.det ∧
       Eᵀ * E = (frameE x 1 0 2 6)ᵀ * frameE x 1 0 2 6 ∧
-      ¬ IsLocallyRupert ((Finset.univ.image (Yf x)).image (emb E)) := by
+      ¬ HasInwardMotion ((Finset.univ.image (Yf x)).image (emb E)) := by
     by_contra hcon
     push Not at hcon
-    exact hnot (isLocallyRupert_of_frame x 1 0 2 6 hE hcon)
+    exact hnot (hasInwardMotion_of_frame x 1 0 2 6 hE hcon)
   have rT := Minimality.TailRow12346.t12346_of_not_rupert H hgdet hA4 hK.hC1 hpa
     (by linarith) (by linarith) E hEp hnotE
   obtain ⟨e4, e5⟩ := hEO hLam E hEp hnotE
@@ -484,7 +484,7 @@ private theorem tailK2_all0 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t 
     (C : TailCtx x F s t) (hC : ClassC0 x F) (hK : CellK2 x)
     (hN : 0 ≤ (Yf x 3 1 - 1) * (Yf x 4 2 - Yf x 3 2) - Yf x 3 2 * (Yf x 4 1 - Yf x 3 1))
     (hmw : MW x) (hEO : LamF x < 0 → EORows x) :
-    IsLocallyRupert (Finset.univ.image x) := by
+    HasInwardMotion (Finset.univ.image x) := by
   by_cases h : 0 ≤ LamF x
   · exact tailK2_lampos0 C hC hK h hN
   · exact tailK2_lamneg0 C hC hK (not_le.mp h) hmw hEO
@@ -512,7 +512,7 @@ private theorem mw_of0 {x : Fin 7 → ℝ³} {s t : ℝ} (H : Facts (Yf x) s t)
 
 private theorem tailK2_final0 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (C : TailCtx x F s t) (hC : ClassC0 x F) (hK : CellK2 x) (hEO : LamF x < 0 → EORows x) :
-    IsLocallyRupert (Finset.univ.image x) := by
+    HasInwardMotion (Finset.univ.image x) := by
   have H : Facts (Yf x) s t := C.facts
   have hD : 0 ≤ Yf x 4 0 * (1 - Yf x 3 2) - Yf x 3 0 * (1 - Yf x 4 2) := by
     have := hC.hD; rwa [Dcls_eq H] at this
@@ -522,7 +522,7 @@ private theorem tailK2_final0 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s 
 
 theorem tailK2_closed0' {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (C : TailCtx x F s t) (hC : ClassC0 x F) (hK : CellK2 x) :
-    IsLocallyRupert (Finset.univ.image x) :=
+    HasInwardMotion (Finset.univ.image x) :=
   tailK2_final0 C hC hK fun hL => Minimality.TailK2Closed.eoRows_of' C (Minimality.TailK2EO.t_gt_one C hK) hL
 
 end Minimality.TailTies

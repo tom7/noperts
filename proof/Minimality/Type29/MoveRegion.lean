@@ -141,12 +141,12 @@ private theorem rimM1205 (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) {v
       linarith
 
 /-- **The row of the moving view**, strict form: at `W = -a' X + b' Y` between `x5 - x6` and `x1 - x4`. -/
-private theorem rowW0 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (hs : 1 < s)
+private theorem rowW0 (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (hs : 1 < s)
     (hg : 0 < 1 + c - k) (h1 : h ≤ 1) (hq : a * (1 - k) - c * (1 - h) ≤ 0) (hL : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c))
     {a' b' : ℝ} (ha : 0 < a') (hb : 0 < b') (hab : s * b' < (1 - t) * a')
     (z5 : 0 < ⟪x 5 - x 1, b' • (x 5 - x 1) - a' • (x 4 - x 1)⟫) (z4 : ⟪x 4 - x 1, b' • (x 5 - x 1) - a' • (x 4 - x 1)⟫ < 0)
     (z3 : ⟪x 3 - x 1, b' • (x 5 - x 1) - a' • (x 4 - x 1)⟫ < 0) (z2 : ⟪x 2 - x 1, b' • (x 5 - x 1) - a' • (x 4 - x 1)⟫ < 0) : False := by
-  have hn : ¬ LexAny29 (s0x_fac29 N.facets) := fun hlex => hN.2 (Minimality.Gen.lexAny_isLocallyRupert _ N.inj hlex)
+  have hn : ¬ LexAny29 (s0x_fac29 N.facets) := fun hlex => hN.2 (Minimality.Gen.lexAny_hasInwardMotion _ N.inj hlex)
   have hD := stageG_D2pos N
   have eY : b' • (x 5 - x 1) - a' • (x 4 - x 1) = Y N a' (-b') 0 := by simp only [Y]; module
   have eZ : x 3 - x 1 = Y N 0 0 (-1) := by simp only [Y]; module
@@ -256,7 +256,7 @@ private theorem eps1 {p q : ℝ} (hp : p < 0) : ∃ d, 0 < d ∧ ∀ ε, 0 < ε 
   linarith [mul_le_mul_of_nonneg_left (le_abs_self q) h0.le, mul_nonneg h0.le (abs_nonneg q)]
 
 /-- **The row of the moving view**: `0 ≤ ⟪x2 - x1, W⟫` at `W = -a' X + b' Y` between `x5 - x6` and `x1 - x4`, if `x5` is not below `x1`, and `x3`, `x4` are. -/
-theorem rowW (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (hs : 1 < s)
+theorem rowW (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (hs : 1 < s)
     (hg : 0 < 1 + c - k) (h1 : h ≤ 1) (hq : a * (1 - k) - c * (1 - h) ≤ 0) (hL : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c))
     {a' b' : ℝ} (ha : 0 < a') (hb : 0 ≤ b') (hab : s * b' < (1 - t) * a')
     (z5 : 0 ≤ ⟪x 5 - x 1, b' • (x 5 - x 1) - a' • (x 4 - x 1)⟫) (z4 : ⟪x 4 - x 1, b' • (x 5 - x 1) - a' • (x 4 - x 1)⟫ < 0)

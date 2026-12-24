@@ -55,7 +55,7 @@ theorem fld_hh0 (N : NF29 x) (hD : StageGDomain N) : 0 < (parOf N).h := by
   have H : Cvx (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t := cvx_of N hD.ha2 hD.hb0
   exact H.hh
 
-theorem fld_hhk (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N)
+theorem fld_hhk (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N)
     (hB : WallG10T.Branch N) : (parOf N).h < (parOf N).k := by
   have H : Cvx (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t := cvx_of N hD.ha2 hD.hb0
   have h1 := Minimality.SlabH0.h0_le_one N hN hD
@@ -63,7 +63,7 @@ theorem fld_hhk (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDom
 
 theorem fld_hk1 (N : NF29 x) (hk : N.h2 < 1) : (parOf N).k < 1 := hk
 
-theorem fld_hl0 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N)
+theorem fld_hl0 (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N)
     (hB : WallG10T.Branch N) (hA : ChamberHA.WallHAN N) : 0 < (parOf N).l := by
   have H : Cvx (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t := cvx_of N hD.ha2 hD.hb0
   have hhk := fld_hhk N hN hD hB
@@ -86,13 +86,13 @@ theorem fld_hf0 (N : NF29 x) (hB : WallG10T.Branch N) (hGN : WallA185.WallGNN N)
   rw [parOf_g] at hg
   rw [parOf_f]; exact div_pos H.he (by linarith)
 
-theorem fld_hr0 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N)
+theorem fld_hr0 (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N)
     (hB : WallG10T.Branch N) (hA : ChamberHA.WallHAN N) : 0 < (parOf N).r := by
   have hl := fld_hl0 N hN hD hB hA
   rw [parOf_l] at hl
   rw [parOf_r]; exact mul_pos (by linarith only [hB.1]) hl
 
-theorem fld_hr1 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N)
+theorem fld_hr1 (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N)
     (hB : WallG10T.Branch N) (hA : ChamberHA.WallHAN N) (hGN : WallA185.WallGNN N) :
     (parOf N).r < 1 := by
   have H : Cvx (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t := cvx_of N hD.ha2 hD.hb0
@@ -103,7 +103,7 @@ theorem fld_hr1 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDom
   rw [parOf_r, ← mul_div_assoc, div_lt_one hp]
   nlinarith only [hgn2]
 
-theorem fld_hd0 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N)
+theorem fld_hd0 (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N)
     (hB : WallG10T.Branch N) (hA : ChamberHA.WallHAN N) (hK2S : Consolidate.WallK2SNT N) : 0 < (parOf N).d := by
   have H : Cvx (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t := cvx_of N hD.ha2 hD.hb0
   have hhk := fld_hhk N hN hD hB
@@ -136,7 +136,7 @@ theorem fld_hδ0 (N : NF29 x) (hD : StageGDomain N)
     field_simp; ring
   rw [key]; exact div_pos (by linarith) hgp
 
-theorem fld_hqJ (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N)
+theorem fld_hqJ (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N)
     (hB : WallG10T.Branch N) (hA : ChamberHA.WallHAN N) (hGN : WallA185.WallGNN N) :
     (parOf N).r * (parOf N).f < (parOf N).q * (parOf N).J := by
   have hl := fld_hl0 N hN hD hB hA
@@ -152,7 +152,7 @@ theorem fld_hqJ (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDom
   linarith
 
 theorem fld_hca (N : NF29 x) (hB : WallG10T.Branch N) (hk : N.h2 < 1) (hK2S : Consolidate.WallK2SNT N)
-    (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N) (hA : ChamberHA.WallHAN N) :
+    (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (hA : ChamberHA.WallHAN N) :
     (parOf N).c < (parOf N).a := by
   have hhk := fld_hhk N hN hD hB
   have hha : N.h0 < -N.a0 := hA.ha (by linarith only [hB.2.1]) hhk
@@ -160,14 +160,14 @@ theorem fld_hca (N : NF29 x) (hB : WallG10T.Branch N) (hk : N.h2 < 1) (hK2S : Co
   rw [parOf_c, parOf_a N h0 hha]
   exact ((hK2S hB.1 hB.2.1 hB.2.2.1 hB.2.2.2).2 hk).2.1
 
-theorem fld_hb0 (N : NF29 x) (hD : StageGDomain N) (hN : IsLocalNopert (univ.image x))
+theorem fld_hb0 (N : NF29 x) (hD : StageGDomain N) (hN : IsFirstOrderNopert (univ.image x))
     (hB : WallG10T.Branch N) (hA : ChamberHA.WallHAN N) : 0 < (parOf N).b := by
   have H : Cvx (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t := cvx_of N hD.ha2 hD.hb0
   have hhk := fld_hhk N hN hD hB
   have hha : N.h0 < -N.a0 := hA.ha (by linarith only [hB.2.1]) hhk
   rw [parOf_b N (fld_hh0 N hD) hha]; exact H.hb
 
-theorem fld_hba (N : NF29 x) (hD : StageGDomain N) (hN : IsLocalNopert (univ.image x))
+theorem fld_hba (N : NF29 x) (hD : StageGDomain N) (hN : IsFirstOrderNopert (univ.image x))
     (hB : WallG10T.Branch N) (hk : N.h2 < 1) (hA : ChamberHA.WallHAN N) (hK2S : Consolidate.WallK2SNT N) :
     (parOf N).b < (parOf N).a := by
   have H : Cvx (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t := cvx_of N hD.ha2 hD.hb0
@@ -180,13 +180,13 @@ theorem fld_hba (N : NF29 x) (hD : StageGDomain N) (hN : IsLocalNopert (univ.ima
   have : N.h2 * N.b0 < N.h2 * -N.a0 := by nlinarith only [h2, H.he, H.hc, mul_pos H.hh H.he, mul_pos H.hh H.hc]
   exact lt_of_mul_lt_mul_left this hkp.le
 
-theorem fld_ht1 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N)
+theorem fld_ht1 (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N)
     (hB : WallG10T.Branch N) (hA : ChamberHA.WallHAN N) (ht : N.t < 1) : (parOf N).t < 1 := by
   have hhk := fld_hhk N hN hD hB
   have hha : N.h0 < -N.a0 := hA.ha (by linarith only [hB.2.1]) hhk
   rw [parOf_t N (fld_hh0 N hD) hha]; exact ht
 
-theorem fld_hden (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N)
+theorem fld_hden (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N)
     (hB : WallG10T.Branch N) (hA : ChamberHA.WallHAN N) :
     0 < (parOf N).c * (1 - (parOf N).h) - (parOf N).a * (parOf N).n := by
   have hhk := fld_hhk N hN hD hB
@@ -783,7 +783,7 @@ theorem close_of {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x
   have hz' : (parOf N).z ≤ 1 / 10 := by
     have : (parOf N).z = 1 / (1 + -N.a2 - N.h2) := rfl
     rw [this, div_le_div_iff₀ (by linarith) (by norm_num)]; linarith
-  have h1 : N.h0 ≤ 1 := Minimality.SlabH0.h0_le_one N hN.isLocalNopert hD
+  have h1 : N.h0 ≤ 1 := Minimality.SlabH0.h0_le_one N hN.isLocalNopert.isFirstOrderNopert hD
   have LtN : Lt N (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t :=
     ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
   have hYY_pos : 0 < ⟪x 5 - x 1, x 5 - x 1⟫ :=

@@ -20,7 +20,7 @@ fails at `6`, the frame `x1; x4, x5, x6` and `fA ≤ 0` at `x2, x3` give `Q1`; i
 fails at `2`, the frame `x5; x1, x2, x4` and `fD x6 < 0` give `Q2`.
 At the tie (`x6` on the far side in `P`) the plane of `156` is parallel to `04`
 (`ParallelEdge.lean`), and `P` works by Lemma T′ over the edge
-(`isLocallyRupert_of_facets_edge_chord`), `x2` being strictly inside (frame
+(`hasInwardMotion_of_facets_edge_chord`), `x2` being strictly inside (frame
 `x1; x4, x5, x6`), given `EdgeFar` along `04` there.
 -/
 
@@ -36,11 +36,11 @@ local notation "dec_rfl" => of_decide_eq_true rfl
 set_option maxHeartbeats 8000000 in
 /-- **Theorem J (type 23).** Seven labelled points, no three collinear, with facets
 `0345` (a quadrilateral), `014`, `125`, `156`, `456`, given by functionals
-negative off them, are locally Rupert, given no other segment parallel to `04` (`EdgePar`)
+negative off them, have an inward motion, given no other segment parallel to `04` (`EdgePar`)
 and `TriGenPar` at the lines of the planes of `014` and `156` and of `0345` and
 `125`, and `EdgeFar` along `04` when `fA x6 / fA x1 + fD x6 / fD x5 = 1` (the
 special value, where Lemma T′ over that edge is used). -/
-theorem isLocallyRupert_type23 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
+theorem hasInwardMotion_type23 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
     (hgen : NoThreeCollinear (univ.image x))
     (hsol : (interior (convexHull ℝ ((univ.image x : Finset ℝ³) : Set ℝ³))).Nonempty) (fA fD fE fH fK : ℝ³ →ᵃ[ℝ] ℝ)
     (hA : ∀ i, (i ∈ ({0, 3, 4, 5} : Finset (Fin 7)) → fA (x i) = 0) ∧
@@ -67,7 +67,7 @@ theorem isLocallyRupert_type23 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
       (({1, 2, 5} : Finset (Fin 7)).image x) (x 5) ∨
       TriGenFarP (univ.image x) (({0, 3, 4, 5} : Finset (Fin 7)).image x)
       (({1, 2, 5} : Finset (Fin 7)).image x) (x 5)) :
-    IsLocallyRupert (univ.image x) := by
+    HasInwardMotion (univ.image x) := by
   classical
   set V := univ.image x with hV
   have hxV : ∀ i, x i ∈ V := fun i => Finset.mem_image_of_mem x (Finset.mem_univ i)
@@ -106,7 +106,7 @@ theorem isLocallyRupert_type23 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
   rcases lt_or_ge (fA (x 6) / fA (x 1) + fD (x 6) / fD (x 5)) 1 with h6lt | h6gt
   · by_cases h2lt : fA (x 2) / fA (x 1) + fD (x 2) / fD (x 5) < 1
     · -- the view `P` along the edge `04`
-      refine isLocallyRupert_of_facets_edge_tri_or V hgen QD QA (sub _) (sub _) (isFacet_of_index x _ fD hD)
+      refine hasInwardMotion_of_facets_edge_tri_or V hgen QD QA (sub _) (sub _) (isFacet_of_index x _ fD hD)
         (isFacet_of_index x _ fA hA) (x 0) (x 4) (hx.ne dec_rfl) ?_
         ⟨x 1, (memQ _ 1).mpr dec_rfl, mt (memQ _ _).mp dec_rfl⟩
         ⟨x 5, (memQ _ 5).mpr dec_rfl, mt (memQ _ _).mp dec_rfl⟩
@@ -165,7 +165,7 @@ theorem isLocallyRupert_type23 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
       have hivhT2 : QA ∩ QE = {x 5} := by
         rw [inter, show ({0, 3, 4, 5} ∩ {1, 2, 5} : Finset (Fin 7)) = {5} by decide]
         simp
-      refine isLocallyRupert_of_facets_vertex_tieS_or V hgen QA QE (sub _) (sub _) (isFacet_of_index x _ fA hA)
+      refine hasInwardMotion_of_facets_vertex_tieS_or V hgen QA QE (sub _) (sub _) (isFacet_of_index x _ fA hA)
         (isFacet_of_index x _ fE hE) (x 5) hivhT2
         ⟨x 4, (memQ _ 4).mpr dec_rfl, hx.ne dec_rfl⟩
         ⟨x 1, (memQ _ 1).mpr dec_rfl, hx.ne dec_rfl⟩
@@ -247,7 +247,7 @@ theorem isLocallyRupert_type23 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
       simp
     rcases h6gt.lt_or_eq with h6lt' | h6eq
     · -- `P_6 > 1`: `x3` strictly inside, the view `Q1` by Lemma T (the tie allowed)
-      refine isLocallyRupert_of_facets_vertex_tieS_or V hgen QD QH (sub _) (sub _)
+      refine hasInwardMotion_of_facets_vertex_tieS_or V hgen QD QH (sub _) (sub _)
         (isFacet_of_index x _ fD hD) (isFacet_of_index x _ fH hH) (x 1) hiv
         ⟨x 4, (memQ _ 4).mpr dec_rfl, hx.ne dec_rfl⟩
         ⟨x 5, (memQ _ 5).mpr dec_rfl, hx.ne dec_rfl⟩
@@ -291,7 +291,7 @@ theorem isLocallyRupert_type23 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
         nlinarith only [this, hA3]
     -- `P_6 = 1`: the view `P` along the edge `04` has `x6` on its far side and `x2`
     -- strictly inside; Lemma T′ over the edge
-    refine isLocallyRupert_of_facets_edge_chord V hgen QD QA (sub _) (sub _) (isFacet_of_index x _ fD hD)
+    refine hasInwardMotion_of_facets_edge_chord V hgen QD QA (sub _) (sub _) (isFacet_of_index x _ fD hD)
       (isFacet_of_index x _ fA hA) (x 0) (x 4) (hx.ne dec_rfl) ?_
       (hT1.2 h6eq.symm) (x 1) (x 5) ((memQ _ 1).mpr dec_rfl) ((memQ _ 5).mpr dec_rfl)
       (mt (memQ _ _).mp dec_rfl) (mt (memQ _ _).mp dec_rfl) (x 6) (hxV 6) (mt (memQ _ _).mp dec_rfl)

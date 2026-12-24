@@ -400,7 +400,7 @@ def OffBandT2Residual5 : Prop :=
           ⟪x 5, x 6 - x 3⟫ ≤ ⟪x 0, x 6 - x 3⟫)) →
       (OffBandT2Wire.tauB (frameY x 1 0 2 6) s t = 0 ∨
         (T24.Q45HalfPred F ∧ T24.Q45.Q45Special' F ∧
-          frameY x 1 0 2 6 4 0 < frameY x 1 0 2 6 3 0)) → ¬ IsLocallyRupert (univ.image x) →
+          frameY x 1 0 2 6 4 0 < frameY x 1 0 2 6 3 0)) → ¬ HasInwardMotion (univ.image x) →
       (CellA5 (shY (frameY x 1 0 2 6)) ∨ CellA8 (shY (frameY x 1 0 2 6)) ∨
           ∃ lam, CertOK9 (shY (frameY x 1 0 2 6)) lam)
 
