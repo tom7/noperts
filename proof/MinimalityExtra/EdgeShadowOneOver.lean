@@ -18,6 +18,8 @@ the shadow is the quadrilateral `p a w b`, and a small tilt of the view gives a 
   not contain `q`, then the height of `w` is at most `X s + Y t`, where `X + Y > 1` and `s, t < 0` are at most the
   heights of `a` and `b` over `p`. This is a contradiction.
 * If `w` is lower than both, turn the solid upside down. Then `q` takes the part of `p`.
+* If `w` is level with `a` but not with `b`, then the tilt decides which one is higher. In the first two cases the tilt
+  can be close to the direction from `a` to `p`. If this direction is not perpendicular to `wa`, one of the two cases applies.
 -/
 
 open scoped RealInnerProductSpace
@@ -223,6 +225,10 @@ theorem coords_unique {A B d : ℝ³} (hD : det3 A B d ≠ 0) {x y : ℝ × ℝ 
   have g3 := (mul_eq_zero.1 f3).resolve_right hD
   exact Prod.ext (by linarith) (Prod.ext (by linarith) (by linarith))
 
+/-- `x` is lower than `y` in the direction `q - p`, or after a small tilt of this direction by `v`. -/
+def LowerAt (p q v x y : ℝ³) : Prop :=
+  ⟪x, q - p⟫ < ⟪y, q - p⟫ ∨ ⟪x, q - p⟫ = ⟪y, q - p⟫ ∧ 0 < ⟪y - x, v⟫
+
 /-- A generic view close to `d = q - p`, tilted by `k (a - p) + l (b - p)`, and what the coordinates `c` say about it. -/
 theorem exists_tilted_view {V : Finset ℝ³} {p q a b : ℝ³} (k l : ℝ) (hp : p ∈ V) (hq : q ∈ V)
     (hD : det3 (a - p) (b - p) (q - p) ≠ 0)
@@ -233,7 +239,7 @@ theorem exists_tilted_view {V : Finset ℝ³} {p q a b : ℝ³} (k l : ℝ) (hp 
       (∀ x ∈ V, ∀ y ∈ V, ∀ z ∈ V, x ≠ y → x ≠ z → y ≠ z → det3 (y - x) (z - x) w ≠ 0) ∧
       (∀ x ∈ V, ∀ y ∈ V, ∀ z ∈ V, br (c x) (c y) (c z) < 0 → 0 < det3 (y - x) (z - x) (σ • w)) ∧
       (∀ x y, RimEdge V (σ • w) x y → ∀ z ∈ V, SideK k l (c x) (c y) (c z)) ∧
-      (∀ x ∈ V, ∀ y ∈ V, ⟪x, q - p⟫ < ⟪y, q - p⟫ → ⟪x, w⟫ < ⟪y, w⟫) ∧
+      (∀ x ∈ V, ∀ y ∈ V, LowerAt p q (k • (a - p) + l • (b - p)) x y → ⟪x, w⟫ < ⟪y, w⟫) ∧
       (∀ x ∈ V, ∀ y ∈ V, x ≠ y → ⟪x, w⟫ ≠ ⟪y, w⟫) ∧
       0 < ⟪q - p, w⟫ ∧
       ∀ x ∈ V, ⟪x, w⟫ = ⟪p, w⟫ + dep ⟪a - p, w⟫ ⟪b - p, w⟫ ⟪q - p, w⟫ (c x) := by
@@ -316,7 +322,10 @@ theorem exists_tilted_view {V : Finset ℝ³} {p q a b : ℝ³} (k l : ℝ) (hp 
       by_contra hcon
       have := h4 (Or.inr ⟨by linarith, by linarith⟩)
       linarith
-  · have := hpos _ (hM2 x hx y hy) (by left; rw [inner_sub_left]; linarith)
+  · have := hpos _ (hM2 x hx y hy) (by
+      rcases h with h | ⟨h, h'⟩
+      · left; rw [inner_sub_left]; linarith
+      · right; exact ⟨by rw [inner_sub_left]; linarith, h'⟩)
     rw [inner_sub_left] at this
     linarith
   · have : ⟪x - p, w⟫ = dep ⟪A, w⟫ ⟪B, w⟫ ⟪d, w⟫ (c x) := by
@@ -426,11 +435,11 @@ theorem br_neg (h : QuadShadow V p q a b w c) : ∀ z ∈ V, z ≠ w →
     · nlinarith [mul_pos o2 (sub_pos.2 hA)]
 
 /-- The height of `w` is between those of `a` and `b`. -/
-theorem hasInwardMotion_of_between (h : QuadShadow V p q a b w c) (h1 : ⟪a, q - p⟫ < ⟪w, q - p⟫)
-    (h2 : ⟪w, q - p⟫ < ⟪b, q - p⟫) : HasInwardMotion V := by
+theorem hasInwardMotion_of_between (h : QuadShadow V p q a b w c) {k l : ℝ} (hk : 0 < k) (hl : l < 0)
+    (h1 : LowerAt p q (k • (a - p) + l • (b - p)) a w) (h2 : LowerAt p q (k • (a - p) + l • (b - p)) w b) : HasInwardMotion V := by
   classical
   obtain ⟨w', σ, hσ, hw0, hgen, hbr, hside, hord, hinj, hd0, hdep⟩ :=
-    exists_tilted_view 2 (-1) h.hp h.hq h.hD h.hline c h.hc
+    exists_tilted_view k l h.hp h.hq h.hD h.hline c h.hc
   obtain ⟨npw, -, naw, nbw⟩ := h.ne_w
   have rbw : RimEdge V (σ • w') b w :=
     ⟨h.hb, h.hw, nbw, fun z hz z1 z2 => hbr b h.hb w h.hw z hz ((h.br_neg z hz z2).1 z1)⟩
@@ -474,7 +483,7 @@ theorem hasInwardMotion_of_between (h : QuadShadow V p q a b w c) (h1 : ⟪a, q 
   have Dy := h.nonneg y hy
   have Dz := h.nonneg z hz
   rcases Dy.1.lt_or_eq with h3 | h3
-  · exact no_peak_lowerA (by norm_num) hd0 Dx.2 Dz.2 h3 (h.farA y hy hyw hya)
+  · exact no_peak_lowerA hl hd0 Dx.2 Dz.2 h3 (h.farA y hy hyw hya)
       ((h.side y hy hyw).resolve_left h3.ne') sa1 sb1 sp1 (hside x y hxy z hz) sb2 sp2 sa2 l1 l2
   · have hle : ⟪top, w'⟫ ≤ ⟪y, w'⟫ := by
       have t0 := (mem_filter.1 htop).2
@@ -482,28 +491,28 @@ theorem hasInwardMotion_of_between (h : QuadShadow V p q a b w c) (h1 : ⟪a, q 
       have key : dep ⟪a - p, w'⟫ ⟪b - p, w'⟫ ⟪q - p, w'⟫ (c top) ≤ dep ⟪a - p, w'⟫ ⟪b - p, w'⟫ ⟪q - p, w'⟫ (c y) := by
         rcases le_total (c y).2.1 (c top).2.1 with h4 | h4
         · by_cases hyb : y = b
-          · refine upper_leftK (by norm_num) hd0 Dx.1 h3.symm (by rw [hyb, h.cb]; norm_num) sp1 sa1
+          · refine upper_leftK hk hd0 Dx.1 h3.symm (by rw [hyb, h.cb]; norm_num) sp1 sa1
               (hside x y hxy top htopV) t0 ?_ l1
             by_cases htb : top = b
             · rw [htb, hyb]
             · rw [hyb, h.cb]; exact (h.farB top htopV ntw htb).le
-          · exact upper_rightK (by norm_num) hd0 Dz.1 h3.symm (h.farB y hy hyw hyb) sb2 sa2
+          · exact upper_rightK hk hd0 Dz.1 h3.symm (h.farB y hy hyw hyb) sb2 sa2
               (hside y z hyz top htopV) t0 h4 l2
         · rcases Dy.2.lt_or_eq with h5 | h5
-          · exact upper_leftK (by norm_num) hd0 Dx.1 h3.symm h5 sp1 sa1 (hside x y hxy top htopV) t0 h4 l1
-          · exact upper_rightK (by norm_num) hd0 Dz.1 h3.symm (by linarith) sb2 sa2 (hside y z hyz top htopV) t0
+          · exact upper_leftK hk hd0 Dx.1 h3.symm h5 sp1 sa1 (hside x y hxy top htopV) t0 h4 l1
+          · exact upper_rightK hk hd0 Dz.1 h3.symm (by linarith) sb2 sa2 (hside y z hyz top htopV) t0
               (by linarith [(h.nonneg top htopV).2]) l2
       linarith [hdep y hy, hdep top htopV]
     exact hinj y hy top htopV hyt (le_antisymm (hmax y (mem_filter.2 ⟨hy, h3.symm⟩)) hle)
 
 /-- `w` is higher than `a` and `b`, and `p` and `w` are on a supporting plane that does not contain `q`. -/
-theorem hasInwardMotion_of_above (h : QuadShadow V p q a b w c) (h1 : ⟪a, q - p⟫ < ⟪w, q - p⟫)
-    (h2 : ⟪b, q - p⟫ < ⟪w, q - p⟫) {r s : ℝ} (hr : r ≤ 0) (hs : s ≤ 0)
+theorem hasInwardMotion_of_above (h : QuadShadow V p q a b w c) {k l : ℝ} (hk : k < 0) (hl : l < 0)
+    (h1 : LowerAt p q (k • (a - p) + l • (b - p)) a w) (h2 : LowerAt p q (k • (a - p) + l • (b - p)) b w) {r s : ℝ} (hr : r ≤ 0) (hs : s ≤ 0)
     (hplane : ∀ v ∈ V, r * (c v).1 + s * (c v).2.1 ≤ (c v).2.2)
     (hwp : (c w).2.2 = r * (c w).1 + s * (c w).2.1) : HasInwardMotion V := by
   classical
   obtain ⟨w', σ, hσ, hw0, hgen, hbr, hside, hord, hinj, hd0, hdep⟩ :=
-    exists_tilted_view (-1) (-1) h.hp h.hq h.hD h.hline c h.hc
+    exists_tilted_view k l h.hp h.hq h.hD h.hline c h.hc
   obtain ⟨npw, -, naw, nbw⟩ := h.ne_w
   have rbw : RimEdge V (σ • w') b w :=
     ⟨h.hb, h.hw, nbw, fun z hz z1 z2 => hbr b h.hb w h.hw z hz ((h.br_neg z hz z2).1 z1)⟩
@@ -539,7 +548,7 @@ theorem hasInwardMotion_of_above (h : QuadShadow V p q a b w c) (h1 : ⟪a, q - 
   have Dy := h.nonneg y hy
   have Dz := h.nonneg z hz
   rcases Dy.1.lt_or_eq with h3 | h3
-  · exact no_peak_lowerA (by norm_num) hd0 Dx.2 Dz.2 h3 (h.farA y hy hyw hya)
+  · exact no_peak_lowerA hl hd0 Dx.2 Dz.2 h3 (h.farA y hy hyw hya)
       ((h.side y hy hyw).resolve_left h3.ne') sa1 sb1 sp1 (hside x y hxy z hz) sb2 sp2 sa2 l1 l2
   by_cases hyb : y = b
   · -- the next vertex is `w`
@@ -553,7 +562,7 @@ theorem hasInwardMotion_of_above (h : QuadShadow V p q a b w c) (h1 : ⟪a, q - 
     rw [hzw] at l2'
     linarith
   rcases Dy.2.lt_or_eq with h4 | h4
-  · exact no_peak_lowerB (by norm_num) hd0 Dx.1 Dz.1 h4 (h.farB y hy hyw hyb) h3.symm sa1 sp1 sb1
+  · exact no_peak_lowerB hk hd0 Dx.1 Dz.1 h4 (h.farB y hy hyw hyb) h3.symm sa1 sp1 sb1
       (hside x y hxy z hz) sb2 sp2 sa2 l1 l2
   rcases h.over_p hy h3.symm h4.symm with e | e
   · -- the corner `p`
@@ -600,12 +609,14 @@ theorem hasInwardMotion_of_above (h : QuadShadow V p q a b w c) (h1 : ⟪a, q - 
       have hz1 : z1 = 0 := by linarith [sb2.1]
       subst hz1
       have := sp2.2 (by ring)
-      exact ⟨rfl, by linarith⟩
+      refine ⟨rfl, le_antisymm ?_ Dz.2⟩
+      by_contra hcon
+      linarith [mul_neg_of_neg_of_pos hk (not_le.1 hcon)]
     rcases nz hz'.1 hz'.2 with e | e
     · rw [e, h.cp] at sa2
       simp only [SideK, br, secK] at sa2
       have := sa2.2 (by ring)
-      norm_num at this
+      linarith
     · exact hyz.2.2.1 e.symm
 
 /-- The solid upside down. -/
@@ -631,14 +642,14 @@ theorem flip (h : QuadShadow V p q a b w c) :
   outer := h.outer
 
 /-- The supporting plane `α = 0` in coordinates. -/
-theorem hasInwardMotion_of_above' (h : QuadShadow V p q a b w c) (h1 : ⟪a, q - p⟫ < ⟪w, q - p⟫)
-    (h2 : ⟪b, q - p⟫ < ⟪w, q - p⟫) {α : ℝ³ →ᵃ[ℝ] ℝ} (hα : ∀ v ∈ V, α v ≤ 0) (αp : α p = 0) (αw : α w = 0)
+theorem hasInwardMotion_of_above' (h : QuadShadow V p q a b w c) {k l : ℝ} (hk : k < 0) (hl : l < 0)
+    (h1 : LowerAt p q (k • (a - p) + l • (b - p)) a w) (h2 : LowerAt p q (k • (a - p) + l • (b - p)) b w) {α : ℝ³ →ᵃ[ℝ] ℝ} (hα : ∀ v ∈ V, α v ≤ 0) (αp : α p = 0) (αw : α w = 0)
     (αq : α q < 0) : HasInwardMotion V := by
   have e : ∀ v ∈ V, α v = (c v).1 * α a + (c v).2.1 * α b + (c v).2.2 * α q := fun v hv => by
     rw [affine_combo α (h.hc v hv), αp]; ring
   have k1 : -(α a / α q) * α q = -α a := by rw [neg_mul, div_mul_cancel₀ _ αq.ne]
   have k2 : -(α b / α q) * α q = -α b := by rw [neg_mul, div_mul_cancel₀ _ αq.ne]
-  refine h.hasInwardMotion_of_above h1 h2 (r := -(α a / α q)) (s := -(α b / α q))
+  refine h.hasInwardMotion_of_above hk hl h1 h2 (r := -(α a / α q)) (s := -(α b / α q))
     (neg_nonpos.2 (div_nonneg_of_nonpos (hα a h.ha) αq.le)) (neg_nonpos.2 (div_nonneg_of_nonpos (hα b h.hb) αq.le))
     (fun v hv => ?_) ?_
   · have h3 := hα v hv
@@ -654,6 +665,26 @@ theorem hasInwardMotion_of_above' (h : QuadShadow V p q a b w c) (h1 : ⟪a, q -
       linear_combination -h3 - (c w).1 * k1 - (c w).2.1 * k2
     linarith [(mul_eq_zero.1 h4).resolve_right αq.ne]
 
+/-- `w` is level with `a`, and higher than `b`. -/
+theorem hasInwardMotion_of_level (h : QuadShadow V p q a b w c) (h1 : ⟪a, q - p⟫ = ⟪w, q - p⟫)
+    (h2 : ⟪b, q - p⟫ < ⟪w, q - p⟫) (hne : ⟪w - a, a - p⟫ ≠ 0) {α : ℝ³ →ᵃ[ℝ] ℝ} (hα : ∀ v ∈ V, α v ≤ 0) (αp : α p = 0)
+    (αw : α w = 0) (αq : α q < 0) : HasInwardMotion V := by
+  -- a small number `δ`, such that a multiple of `b - p` does not matter
+  have small : ∀ x y : ℝ, 0 < x → ∃ δ : ℝ, 0 < δ ∧ 0 < x + δ * y := fun x y hx => by
+    refine ⟨x / (2 * (|y| + 1)), by positivity, ?_⟩
+    have h3 : x / (2 * (|y| + 1)) * (2 * (|y| + 1)) = x := div_mul_cancel₀ _ (by positivity)
+    have h4 : 0 < x / (2 * (|y| + 1)) := by positivity
+    nlinarith [mul_nonneg h4.le (show 0 ≤ y + |y| by linarith [neg_abs_le y])]
+  rcases lt_or_gt_of_ne hne with hn | hn
+  · obtain ⟨δ, hδ, hpos⟩ := small (-⟪w - a, a - p⟫) (-⟪w - a, b - p⟫) (by linarith)
+    refine h.hasInwardMotion_of_above' (k := -1) (l := -δ) (by norm_num) (by linarith) (Or.inr ⟨h1, ?_⟩) (Or.inl h2) hα αp αw αq
+    rw [inner_add_right, real_inner_smul_right, real_inner_smul_right]
+    linarith
+  · obtain ⟨δ, hδ, hpos⟩ := small ⟪w - a, a - p⟫ (-⟪w - a, b - p⟫) hn
+    refine h.swap.hasInwardMotion_of_between (k := δ) (l := -1) hδ (by norm_num) (Or.inl h2) (Or.inr ⟨h1.symm, ?_⟩)
+    rw [← neg_sub w a, inner_neg_left, inner_add_right, real_inner_smul_right, real_inner_smul_right]
+    linarith
+
 end QuadShadow
 
 /-- **Two neighboring faces with all vertices but one.** `w` is on a common supporting plane with `p` that does not contain `q`,
@@ -666,7 +697,8 @@ theorem hasInwardMotion_of_twoFacesButOne {V : Finset ℝ³} {φ ψ α β : ℝ�
     (amin : ∀ v ∈ V, v ≠ w → v ≠ a → ψ a < ψ v) (bmin : ∀ v ∈ V, v ≠ w → v ≠ b → φ b < φ v)
     (hα : ∀ v ∈ V, α v ≤ 0) (αp : α p = 0) (αw : α w = 0) (αq : α q < 0)
     (hβ : ∀ v ∈ V, β v ≤ 0) (βq : β q = 0) (βw : β w = 0) (βp : β p < 0)
-    (tab : ⟪a, q - p⟫ ≠ ⟪b, q - p⟫) (taw : ⟪a, q - p⟫ ≠ ⟪w, q - p⟫) (tbw : ⟪b, q - p⟫ ≠ ⟪w, q - p⟫) :
+    (tabw : ¬ (⟪a, q - p⟫ = ⟪w, q - p⟫ ∧ ⟪b, q - p⟫ = ⟪w, q - p⟫))
+    (taw : ⟪a, q - p⟫ = ⟪w, q - p⟫ → ⟪w - a, a - p⟫ ≠ 0) (tbw : ⟪b, q - p⟫ = ⟪w, q - p⟫ → ⟪w - b, b - p⟫ ≠ 0) :
     HasInwardMotion V := by
   classical
   have hline := cross_ne_zero_of_convexIndependent hci
@@ -740,33 +772,72 @@ theorem hasInwardMotion_of_twoFacesButOne {V : Finset ℝ³} {φ ψ α β : ℝ�
       rcases hside v hv hne with h | h <;> rw [h]
       · exact ⟨by linarith, fun e => by linarith⟩
       · exact ⟨by linarith, fun e => by linarith⟩
-    have hab : ⟪a - b, q - p⟫ ≠ 0 := by rw [inner_sub_left]; exact sub_ne_zero.2 tab
-    by_cases hz : (c w).1 + (c w).2.1 = 1 → 0 ≤ (c w).2.2
-    · refine hasInwardMotion_of_edgeShadow hp hq ha hb hD hline (fun v hv => ⟨_, _, _, hc v, n1 v hv, n2 v hv, ?_⟩) hab
+    -- `w` is not over the side `ab`
+    have hw1 : (c w).1 + (c w).2.1 = 1 → (c w).2.2 = 0 := fun h1 => by
+      have e1 := affine_combo α (hc w)
+      have e2 := affine_combo β (hc w)
+      rw [αp, αw] at e1
+      rw [βq, βw] at e2
+      have a1 := mul_nonpos_of_nonneg_of_nonpos w1.le (hα a ha)
+      have a2 := mul_nonpos_of_nonneg_of_nonpos w2.le (hα b hb)
+      have b1 := mul_nonpos_of_nonneg_of_nonpos w1.le (hβ a ha)
+      have b2 := mul_nonpos_of_nonneg_of_nonpos w2.le (hβ b hb)
+      have e3 : (c w).2.2 * β p = (c w).1 * β a + (c w).2.1 * β b := by linear_combination e2 - β p * h1
+      refine le_antisymm ?_ ?_
+      · by_contra hcon
+        linarith [mul_neg_of_pos_of_neg (not_le.1 hcon) αq]
+      · by_contra hcon
+        linarith [mul_pos_of_neg_of_neg (not_le.1 hcon) βp]
+    have hall : ∀ v ∈ V, (c v).1 + (c v).2.1 ≤ 1 ∧ ((c v).1 + (c v).2.1 = 1 → (c v).2.2 = 0) := fun v hv => by
       by_cases hvw : v = w
-      · rw [hvw]; exact ⟨hin, hz⟩
-      · exact ⟨(tri v hv hvw).1, fun h => ((tri v hv hvw).2 h).ge⟩
-    · push Not at hz
+      · rw [hvw]; exact ⟨hin, hw1⟩
+      · exact tri v hv hvw
+    have hC : ∀ v ∈ V, ∃ x y z : ℝ, v - p = x • (a - p) + y • (b - p) + z • (q - p) ∧
+        0 ≤ x ∧ 0 ≤ y ∧ x + y ≤ 1 ∧ (x + y = 1 → 0 ≤ z) := fun v hv =>
+      ⟨_, _, _, hc v, n1 v hv, n2 v hv, (hall v hv).1, fun h => ((hall v hv).2 h).ge⟩
+    by_cases hab : ⟪a - b, q - p⟫ = 0
+    swap
+    · exact hasInwardMotion_of_edgeShadow hp hq ha hb hD hline hC hab
+    have hba : ⟪b - a, q - p⟫ = 0 := by rw [← neg_sub, inner_neg_left, hab, neg_zero]
+    rcases lt_or_ge 0 ⟪q - a, q - p⟫ with hh | hh
+    · exact LevelShadow.hasInwardMotion ⟨hp, hq, ha, hb, hD, hline, hC, hba, hh⟩
+    · -- turn the solid upside down
       have hD' : det3 (a - q) (b - q) (p - q) ≠ 0 := by
         have e : det3 (a - q) (b - q) (p - q) = -det3 (a - p) (b - p) (q - p) := by
           simp only [det3_expand, PiLp.sub_apply]; ring
         rw [e]; exact neg_ne_zero.2 hD
-      refine hasInwardMotion_of_edgeShadow hq hp ha hb hD' hline
-        (fun v hv => ⟨(c v).1, (c v).2.1, 1 - (c v).1 - (c v).2.1 - (c v).2.2, ?_, n1 v hv, n2 v hv, ?_⟩)
-        (by rw [hneg]; exact neg_ne_zero.2 hab)
+      have hdd : 0 < ⟪q - p, q - p⟫ :=
+        real_inner_self_pos.2 (sub_ne_zero.2 (by rintro rfl; exact αq.ne αp))
+      refine LevelShadow.hasInwardMotion ⟨hq, hp, ha, hb, hD', hline,
+        fun v hv => ⟨(c v).1, (c v).2.1, 1 - (c v).1 - (c v).2.1 - (c v).2.2, ?_, n1 v hv, n2 v hv, (hall v hv).1,
+          fun h => by linarith [(hall v hv).2 h]⟩, by rw [hneg, hba, neg_zero], ?_⟩
       · calc v - q = (v - p) - (q - p) := by abel
           _ = _ := by rw [hc v]; module
-      by_cases hvw : v = w
-      · rw [hvw]; exact ⟨hin, fun h => by linarith [hz.2]⟩
-      · exact ⟨(tri v hv hvw).1, fun h => by linarith [(tri v hv hvw).2 h]⟩
+      · rw [hneg]
+        have : ⟪q - p, q - p⟫ = ⟪q - a, q - p⟫ - ⟪p - a, q - p⟫ := by rw [← inner_sub_left]; congr 1; abel
+        linarith
   · -- the shadow is a quadrilateral
     have Q : QuadShadow V p q a b w c := ⟨hp, hq, ha, hb, hw, hD, hline, fun v _ => hc v,
       fun v hv => ⟨n1 v hv, n2 v hv⟩, hside, f1, f2, w1, w2, hout⟩
-    rcases lt_or_gt_of_ne taw with h1 | h1 <;> rcases lt_or_gt_of_ne tbw with h2 | h2
-    · exact Q.hasInwardMotion_of_above' h1 h2 hα αp αw αq
-    · exact Q.hasInwardMotion_of_between h1 h2
-    · exact Q.swap.hasInwardMotion_of_between h2 h1
-    · exact Q.flip.hasInwardMotion_of_above' (by rw [hneg, hneg]; linarith) (by rw [hneg, hneg]; linarith) hβ βq βw βp
+    have hup : ∀ x : ℝ³, ⟪x, q - p⟫ = 0 → ⟪x, a - q⟫ = ⟪x, a - p⟫ ∧ ⟪x, b - q⟫ = ⟪x, b - p⟫ := fun x hx => by
+      rw [show a - q = (a - p) - (q - p) by abel, show b - q = (b - p) - (q - p) by abel, inner_sub_right _ (a - p),
+        inner_sub_right _ (b - p), hx]
+      exact ⟨sub_zero _, sub_zero _⟩
+    have m1 : (-1 : ℝ) < 0 := by norm_num
+    rcases lt_trichotomy ⟪a, q - p⟫ ⟪w, q - p⟫ with h1 | h1 | h1 <;>
+      rcases lt_trichotomy ⟪b, q - p⟫ ⟪w, q - p⟫ with h2 | h2 | h2
+    · exact Q.hasInwardMotion_of_above' m1 m1 (Or.inl h1) (Or.inl h2) hα αp αw αq
+    · exact Q.swap.hasInwardMotion_of_level h2 h1 (tbw h2) hα αp αw αq
+    · exact Q.hasInwardMotion_of_between one_pos m1 (Or.inl h1) (Or.inl h2)
+    · exact Q.hasInwardMotion_of_level h1 h2 (taw h1) hα αp αw αq
+    · exact absurd ⟨h1, h2⟩ tabw
+    · refine Q.flip.hasInwardMotion_of_level (by rw [hneg, hneg, h1]) (by rw [hneg, hneg]; linarith) ?_ hβ βq βw βp
+      rw [(hup (w - a) (by rw [inner_sub_left, h1, sub_self])).1]; exact taw h1
+    · exact Q.swap.hasInwardMotion_of_between one_pos m1 (Or.inl h2) (Or.inl h1)
+    · refine Q.flip.swap.hasInwardMotion_of_level (by rw [hneg, hneg, h2]) (by rw [hneg, hneg]; linarith) ?_ hβ βq βw βp
+      rw [(hup (w - b) (by rw [inner_sub_left, h2, sub_self])).2]; exact tbw h2
+    · exact Q.flip.hasInwardMotion_of_above' m1 m1 (Or.inl (by rw [hneg, hneg]; linarith))
+        (Or.inl (by rw [hneg, hneg]; linarith)) hβ βq βw βp
 
 /-! ### The statement of `MinimalityExtra.lean` -/
 

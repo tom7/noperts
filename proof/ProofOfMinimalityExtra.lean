@@ -30,6 +30,9 @@ public import MinimalityExtra.SilhouetteCodes
 public import MinimalityExtra.CornerWedge
 public import MinimalityExtra.TorqueForms
 public import MinimalityExtra.TwoDisjointFaces
+public import MinimalityExtra.QuadrilateralTwoSides
+public import MinimalityExtra.FreeCorners
+public import MinimalityExtra.SymmetricBipyramid
 public import MinimalityExtra.VertexOverBoundary
 public import MinimalityExtra.FaceCircleSkeleton
 public import MinimalityExtra.FaceNormal
@@ -45,11 +48,29 @@ public import MinimalityExtra.EdgeShadow
 public import MinimalityExtra.EdgeShadowLevel
 public import MinimalityExtra.EdgeShadowTwoEdges
 public import MinimalityExtra.EdgeShadowOneOver
+public import MinimalityExtra.EdgeShadowVertex
+public import MinimalityExtra.EdgeShadowSides
+public import MinimalityExtra.EdgeShadowOneFace
+public import MinimalityExtra.EdgeShadowTree
+public import MinimalityExtra.DifferenceBody
+public import MinimalityExtra.HalfTurnBipyramid
+public import MinimalityExtra.CombinatorialCube
+public import MinimalityExtra.SidePlanes
+public import MinimalityExtra.TwistedSeptopertSlide
+public import MinimalityExtra.SolidTypes
+public import MinimalityExtra.VertexSplitting
+public import MinimalityExtra.ConstantWidth
+public import MinimalityExtra.RobustMargin
+public import MinimalityExtra.RobustNopertsExist
 public import MinimalityExtra.PlaneView
 public import MinimalityExtra.EdgeQuadShadow
 public import MinimalityExtra.Hinge
+public import MinimalityExtra.ScreenAxis
+public import MinimalityExtra.LevelLine
+public import MinimalityExtra.OnlyLocalM18
 public import MinimalityExtra.QuadrilateralShadow
 public import MinimalityExtra.OnlyGlobal
+public import MinimalityExtra.OnlyLocal
 public import MinimalityExtra.StrictSeptOnlyGlobal
 public import MinimalityExtra.ThirdTurn
 public import MinimalityExtra.SymmetricTricapped
@@ -407,6 +428,26 @@ info: 'MinimalityExtra.hingeIsLocallyRupert' depends on axioms: [propext, Classi
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.hingeIsLocallyRupert
+/--
+info: 'MinimalityExtra.screenAxisIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.screenAxisIsLocallyRupert
+/--
+info: 'MinimalityExtra.faceAxisIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.faceAxisIsLocallyRupert
+/--
+info: 'MinimalityExtra.levelLineIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.levelLineIsLocallyRupert
+/--
+info: 'MinimalityExtra.levelLineOfRimIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.levelLineOfRimIsLocallyRupert
 
 /--
 info: 'MinimalityExtra.quadrilateralEdgeShadowIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -435,6 +476,73 @@ info: 'MinimalityExtra.twoFacesWithAllVerticesButOneIsLocallyRupert' depends on 
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.twoFacesWithAllVerticesButOneIsLocallyRupert
+/--
+info: 'MinimalityExtra.twoFacesWithACommonVertexIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.twoFacesWithACommonVertexIsLocallyRupert
+/--
+info: 'MinimalityExtra.threeFacesWithAllVerticesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.threeFacesWithAllVerticesIsLocallyRupert
+/--
+info: 'MinimalityExtra.twoDisjointFacesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.twoDisjointFacesIsLocallyRupert
+/--
+info: 'MinimalityExtra.twoSidesOfAQuadrilateralShadowIsLocallyRupert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.twoSidesOfAQuadrilateralShadowIsLocallyRupert
+/--
+info: 'MinimalityExtra.freeViewOfSomeVerticesIsEnough' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.freeViewOfSomeVerticesIsEnough
+/--
+info: 'MinimalityExtra.threeParallelFacesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.threeParallelFacesIsLocallyRupert
+/--
+info: 'MinimalityExtra.threeFacesWithSidesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.threeFacesWithSidesIsLocallyRupert
+/--
+info: 'MinimalityExtra.faceAndFarthestVertexIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.faceAndFarthestVertexIsLocallyRupert
+/--
+info: 'MinimalityExtra.oneFaceWithNeighborsIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.oneFaceWithNeighborsIsLocallyRupert
+/--
+info: 'MinimalityExtra.oneFaceAndDegreeThreeIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.oneFaceAndDegreeThreeIsLocallyRupert
+/--
+info: 'MinimalityExtra.treeOfFacesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.treeOfFacesIsLocallyRupert
+/--
+info: 'MinimalityExtra.edgesAreSidesOfFaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.edgesAreSidesOfFaces
+/--
+info: 'MinimalityExtra.combinatorialCubeIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.combinatorialCubeIsLocallyRupert
 /--
 info: 'MinimalityExtra.planeViewIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/
@@ -474,6 +582,23 @@ info: 'MinimalityExtra.symmetricTricappedTetrahedronIsLocallyRupert' depends on 
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.symmetricTricappedTetrahedronIsLocallyRupert
+/--
+info: 'MinimalityExtra.bipyramidWithHalfTurnIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.bipyramidWithHalfTurnIsLocallyRupert
+/--
+info: 'MinimalityExtra.symmetricBipyramidIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.symmetricBipyramidIsLocallyRupert
+/--
+info: 'MinimalityExtra.symmetricSevenVertexNopertIsCappedOctahedron' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.symmetricSevenVertexNopertIsCappedOctahedron
 /--
 info: 'MinimalityExtra.rigidIsNotLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/
@@ -534,6 +659,63 @@ info: 'MinimalityExtra.rigidNopertIsRobust' depends on axioms: [propext, Classic
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.rigidNopertIsRobust
+
+/--
+info: 'MinimalityExtra.rigidNopertVerticesCanBeSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.rigidNopertVerticesCanBeSplit
+/--
+info: 'MinimalityExtra.rigidNopertGivesAllLargerNumbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.rigidNopertGivesAllLargerNumbers
+
+/--
+info: 'MinimalityExtra.constantWidthIsNotRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.constantWidthIsNotRupert
+/--
+info: 'MinimalityExtra.differenceBodyIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.differenceBodyIsRupert
+/--
+info: 'MinimalityExtra.constantWidthShadowsFitOnlyIfEqual' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.constantWidthShadowsFitOnlyIfEqual
+/--
+info: 'MinimalityExtra.marginOfNearbySolid' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.marginOfNearbySolid
+/--
+info: 'MinimalityExtra.inscribedPolytopesHaveMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.inscribedPolytopesHaveMargin
+/--
+info: 'MinimalityExtra.marginImpliesRigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.marginImpliesRigid
+/--
+info: 'MinimalityExtra.robustNopertsFromMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.robustNopertsFromMargin
+/--
+info: 'MinimalityExtra.bodyWithMarginExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.bodyWithMarginExists
+/--
+info: 'MinimalityExtra.robustNopertsExist' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.robustNopertsExist
 /--
 info: 'MinimalityExtra.centralRigidNopertIsRobust' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/
@@ -557,3 +739,108 @@ info: 'MinimalityExtra.rigidNopertWithAxisIsNotIsolated' depends on axioms: [pro
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.rigidNopertWithAxisIsNotIsolated
+
+/--
+info: 'MinimalityExtra.fitsNearSymmetryBoundPassages' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.fitsNearSymmetryBoundPassages
+/--
+info: 'MinimalityExtra.fitsNearSymmetryIsStable' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.fitsNearSymmetryIsStable
+/--
+info: 'MinimalityExtra.pulledSeptopertIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.pulledSeptopertIsLocallyRupert
+/--
+info: 'MinimalityExtra.pulledSeptopertM18IsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.pulledSeptopertM18IsLocallyRupert
+/--
+info: 'MinimalityExtra.pulledSeptopertHasOnlyLocalPassages' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.pulledSeptopertHasOnlyLocalPassages
+/--
+info: 'MinimalityExtra.pulledSeptopertM18HasOnlyLocalPassages' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.pulledSeptopertM18HasOnlyLocalPassages
+
+/--
+info: 'MinimalityExtra.faceSidePlanesMeetHasTriangularShadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.faceSidePlanesMeetHasTriangularShadow
+
+/--
+info: 'MinimalityExtra.capSidePlanesMeetHasTriangularShadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.capSidePlanesMeetHasTriangularShadow
+
+/--
+info: 'MinimalityExtra.capIsHidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.capIsHidden
+
+/--
+info: 'MinimalityExtra.nopertFaceSidePlanes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.nopertFaceSidePlanes
+
+/--
+info: 'MinimalityExtra.nopertDegreeThreeVertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.nopertDegreeThreeVertex
+
+/--
+info: 'MinimalityExtra.capsOfSevenVertexNoperts' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.capsOfSevenVertexNoperts
+
+/--
+info: 'MinimalityExtra.newVertexInFreeZoneIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.newVertexInFreeZoneIsLocallyRupert
+
+/--
+info: 'MinimalityExtra.pushOutwardStaysOutOfFreeZone' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.pushOutwardStaysOutOfFreeZone
+
+/--
+info: 'MinimalityExtra.turnedSeptopertIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.turnedSeptopertIsLocallyRupert
+
+/--
+info: 'MinimalityExtra.twistedSeptopertIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.twistedSeptopertIsLocallyRupert
+
+/--
+info: 'MinimalityExtra.fiveTypesAreLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.fiveTypesAreLocallyRupert
+
+/--
+info: 'MinimalityExtra.OnlyLocalM18.shadowFits_septopertM18_of_farTables' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.OnlyLocalM18.shadowFits_septopertM18_of_farTables

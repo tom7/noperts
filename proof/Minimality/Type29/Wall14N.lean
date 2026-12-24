@@ -119,7 +119,7 @@ private theorem rimW1235 (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) {v
     simp at b1 b2 b3 b4; linarith
 
 /-- Reproof of `MoveRegion.rowW0` (strict `b' > 0, Y.W > 0, A.W < 0`). -/
-private theorem rowW0 (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k s t)
+private theorem rowW0 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (L : Lt N a b h c e k s t)
     (H : Cvx a b h c e k s t) (hs : 1 < s) (hg : 0 < 1 + c - k) (h1 : h ≤ 1)
     (hq : a * (1 - k) - c * (1 - h) ≤ 0) (hL : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c))
     {a' b' : ℝ} (ha : 0 < a') (hb : 0 < b') (hab : s * b' < (1 - t) * a')
@@ -127,7 +127,7 @@ private theorem rowW0 (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b 
     (z4 : ⟪x 4 - x 1, b' • (x 5 - x 1) - a' • (x 4 - x 1)⟫ < 0)
     (z3 : ⟪x 3 - x 1, b' • (x 5 - x 1) - a' • (x 4 - x 1)⟫ < 0)
     (z2 : ⟪x 2 - x 1, b' • (x 5 - x 1) - a' • (x 4 - x 1)⟫ < 0) : False := by
-  have hn : ¬ LexAny29 (s0x_fac29 N.facets) := fun hlex => hN.2 (Minimality.Gen.lexAny_isRupert _ N.inj hlex)
+  have hn : ¬ LexAny29 (s0x_fac29 N.facets) := fun hlex => hN.2 (Minimality.Gen.lexAny_isLocallyRupert _ N.inj hlex)
   have hD := stageG_D2pos N
   have eY : b' • (x 5 - x 1) - a' • (x 4 - x 1) = Y N a' (-b') 0 := by simp only [Y]; module
   have eZ : x 3 - x 1 = Y N 0 0 (-1) := by simp only [Y]; module
@@ -224,7 +224,7 @@ private theorem rowW0 (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b 
         (by linarith) (by linarith) (by linarith)
 
 /-- Reproof of `MoveRegion.rowW` (allows `b' = 0` and `Y.W = 0`). -/
-theorem rowW (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k s t)
+theorem rowW (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (L : Lt N a b h c e k s t)
     (H : Cvx a b h c e k s t) (hs : 1 < s) (hg : 0 < 1 + c - k) (h1 : h ≤ 1)
     (hq : a * (1 - k) - c * (1 - h) ≤ 0) (hL : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c))
     {a' b' : ℝ} (ha : 0 < a') (hb : 0 ≤ b') (hab : s * b' < (1 - t) * a')
@@ -256,7 +256,7 @@ theorem rowW (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k s
   · exact k3 ε h0 l3
 
 /-- **`X.Y < 0`** on `c ≤ k * s`. -/
-private theorem XY_neg (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k s t)
+private theorem XY_neg (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (L : Lt N a b h c e k s t)
     (H : Cvx a b h c e k s t) (hs : 1 < s) (hg : 0 < 1 + c - k) (h1 : h ≤ 1)
     (hq : a * (1 - k) - c * (1 - h) ≤ 0) (hL : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c))
     (hcks : c ≤ k * s)
@@ -338,7 +338,7 @@ private theorem XY_neg (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b
 
 set_option maxHeartbeats 800000 in
 /-- **`Wall14N`**: on `c ≤ k * s`, `e(a - h) - htg > 0` and the quadratic wall `(14)` holds. -/
-theorem wall14 (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k s t)
+theorem wall14 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (L : Lt N a b h c e k s t)
     (H : Cvx a b h c e k s t) (hs : 1 < s) (ht1 : t < 1) (hg : 0 < 1 + c - k) (h1 : h ≤ 1)
     (hah : h < a) (hhs : h * s < a) (hq : a * (1 - k) - c * (1 - h) ≤ 0)
     (hL : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c))

@@ -45,15 +45,8 @@ theorem sevenVertexNopertTypes : SevenVertexNopertTypes := fun V hcard hsol hR =
 
 theorem sevenVertexLocalNopertTypes : SevenVertexLocalNopertTypes := by
   intro V hcard hsol hR
-  by_cases hT : TriangularFaces V
-  · rcases types_of_isLocalNopert ((isLocalNopert_iff V).mpr ⟨hsol, hR⟩) hT hcard with h | h | h
-    · exact Or.inl h
-    · exact Or.inr (Or.inl h)
-    · exact Or.inr (Or.inr (Or.inl h))
-  · unfold TriangularFaces at hT
-    push Not at hT
-    obtain ⟨face, hface, hne⟩ := hT
-    exact Or.inr (Or.inr (Or.inr (type29_of_not_isLocallyRupert V hcard hsol hR face hface hne)))
+  exact types_of_isLocalNopert ((isLocalNopert_iff V).mpr ⟨hsol, hR⟩)
+    (fun face hface => by_contra fun hne => hR (isLocallyRupert_of_face_ne_three V hcard hsol face hface hne)) hcard
 
 end MinimalityExtra
 

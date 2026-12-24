@@ -29,7 +29,7 @@ variable {x : Fin 7 → ℝ³}
 def WallE01N (N : NF29 x) : Prop :=
   1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → (1 - N.t) * -N.a0 ≤ N.s * (N.b0 + N.h0)
 
-theorem wallE01_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
+theorem wallE01_of (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N)
     (hA : ChamberHA.WallHAN N) (hCK : WallCKN N) : WallE01N N := by
   intro hs hq
   have H := cvx_of N hD.ha2 hD.hb0

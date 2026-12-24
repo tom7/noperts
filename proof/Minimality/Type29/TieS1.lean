@@ -28,7 +28,7 @@ section geom
 variable {x : Fin 7 → ℝ³}
 
 /-- The case `h < a`: the row `3, 4` of the rim 0143 along the edge 15. -/
-theorem s1_false_of_lt (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hOB : OB6 x) (hs : N.s = 1)
+theorem s1_false_of_lt (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hOB : OB6 x) (hs : N.s = 1)
     (h1 : N.h0 ≤ 1) (hg : N.a2 + N.h2 ≤ 1) (hq : 0 < g5 N) (hL : N.h0 < -N.a0) : False := by
   have H := cvx_of N ha2 hb0
   have L : Lt N (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
@@ -162,13 +162,13 @@ theorem s1_lex_of_ge (N : NF29 x) (hb0 : 0 < N.b0) (hs : N.s = 1) (h1 : N.h0 ≤
 def WallS1N (x : Fin 7 → ℝ³) (N : NF29 x) : Prop :=
   N.s = 1 → -N.a2 * (1 - N.h0) < -N.a0 * (1 - N.h2) → -N.a0 ≤ N.h0 ∧ ⟪x 3 - x 6, x 4 - x 6⟫ = 0
 
-theorem wallS1_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N) (hg : N.a2 + N.h2 ≤ 1) : WallS1N x N := by
+theorem wallS1_of (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N) (hg : N.a2 + N.h2 ≤ 1) : WallS1N x N := by
   intro hs hq
   have h1 := Minimality.SlabH0.h0_le_one N hN hD
   have hq' : 0 < g5 N := by unfold g5; linarith
   have hL : -N.a0 ≤ N.h0 := not_lt.1 fun h => s1_false_of_lt N hN hD.ha2 hD.hb0 hD.hOB hs h1 hg hq' h
   refine ⟨hL, le_antisymm hD.hOB.1 (not_lt.1 fun h => ?_)⟩
-  exact hN.2 (Minimality.Gen.lexAny_isRupert _ N.inj (s1_lex_of_ge N hD.hb0 hs h1 hq' hL h))
+  exact hN.2 (Minimality.Gen.lexAny_isLocallyRupert _ N.inj (s1_lex_of_ge N hD.hb0 hs h1 hq' hL h))
 
 end geom
 

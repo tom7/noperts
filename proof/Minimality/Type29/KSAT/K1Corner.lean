@@ -37,7 +37,7 @@ def CornerZ (x : Fin 7 → ℝ³) : Prop :=
 /-- **The Corner Slide Lemma at the trirectangular corner `6` of a type 29 shape.**  `J, M, K` are the three
 corner neighbours, `tg` the triangular facet `6 J M`, `te` a facet through `6, M, K` missing `J` (so its normal is
 parallel to `x J - x 6`), `tf` a facet through `6, J, K` missing `M`.  If every deep vertex `i < 3` off `te`
-is strictly short of `J` along `6 → J`, and some vertex `q` is beyond `M` along `6 → M`, the shape is Rupert. -/
+is strictly short of `J` along `6 → J`, and some vertex `q` is beyond `M` along `6 → M`, the shape is locally Rupert. -/
 private theorem csl29 (F : S0xFac 9 s0x_S29 x) (J M K : Fin 7) (tg te tf : Fin 9)
     (hJ6 : J ≠ 6) (hM6 : M ≠ 6) (hK6 : K ≠ 6)
     (hJM : ⟪x J - x 6, x M - x 6⟫ = 0) (hJK : ⟪x J - x 6, x K - x 6⟫ = 0)
@@ -48,8 +48,8 @@ private theorem csl29 (F : S0xFac 9 s0x_S29 x) (J M K : Fin 7) (tg te tf : Fin 9
     (hte3 : ∀ i : Fin 7, 3 ≤ i.val → i ∉ s0x_S29 te → i = J)
     (hNj : ∀ i : Fin 7, i.val < 3 → i ∉ s0x_S29 te → ⟪x i - x J, x J - x 6⟫ < 0)
     (q : Fin 7) (hOm : 0 < ⟪x q - x M, x M - x 6⟫) :
-    IsRupert (univ.image x) := by
-  refine IsLocallyRupert.isRupert <| csl_corner F (inj_of_fac F) 6 J M K tg te tf hJ6 hM6 hK6 hJM hJK hMK hg hKg hte htf ?_ q hOm
+    IsLocallyRupert (univ.image x) := by
+  refine csl_corner F (inj_of_fac F) 6 J M K tg te tf hJ6 hM6 hK6 hJM hJK hMK hg hKg hte htf ?_ q hOm
   intro i hi hiJ
   by_cases h3 : i.val < 3
   · exact hNj i h3 hi
@@ -70,7 +70,7 @@ private theorem lcsl29 (F : S0xFac 9 s0x_S29 x) (J M K P Wv : Fin 7) (tg te tf :
     (hlev : ⟪F.N te, x P - x J⟫ = 0)
     (hNj : ∀ i : Fin 7, i.val < 3 → i ∉ s0x_S29 te → i ≠ P → ⟪x i - x J, x J - x 6⟫ < 0)
     (hWf : 0 < ⟪x Wv - x M, x M - x 6⟫) :
-    IsRupert (univ.image x) :=
+    IsLocallyRupert (univ.image x) :=
   Minimality.Gen.lcsl_facet F (inj_of_fac F) 6 J M K P Wv tg te tf hJ6 hM6 hK6 hJM hJK hMK hg hKg hte hJte htf hPtf hlev
     (fun i hi hiJ hiP => by
       by_cases h3 : i.val < 3
@@ -150,8 +150,8 @@ def OrdOK (J M K : Fin 7) (tg te tf : Fin 9) : Prop :=
 private theorem cslOrds_ok : ∀ o ∈ cslOrds, OrdOK o.1 o.2.1 o.2.2.1 o.2.2.2.1 o.2.2.2.2.1 o.2.2.2.2.2 := by
   unfold OrdOK; decide
 
-/-- **CSL clause bridge.**  On `Z`, a non-Rupert type 29 shape satisfies every CSL clause. -/
-private theorem cslC_true (F : S0xFac 9 s0x_S29 x) (hZ : CornerZ x) (hNR : ¬ IsRupert (univ.image x))
+/-- **CSL clause bridge.**  On `Z`, a type 29 shape that is not locally Rupert satisfies every CSL clause. -/
+private theorem cslC_true (F : S0xFac 9 s0x_S29 x) (hZ : CornerZ x) (hNR : ¬ IsLocallyRupert (univ.image x))
     (J M K : Fin 7) (tg te tf : Fin 9) (ho : (J, M, K, tg, te, tf) ∈ cslOrds) (q : Fin 7) (hq : q.val < 3) :
     HoldsW (rhoW (geoF F)) (cslC J.val M.val q.val) := by
   have hok := cslOrds_ok _ ho
@@ -202,8 +202,8 @@ private theorem lcslOrds_ok : ∀ o ∈ lcslOrds, LOrdOK o.1 o.2.1 o.2.2.1 o.2.2
   rcases ho with rfl | rfl | rfl | rfl <;>
     (dsimp only; refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide)
 
-/-- **LCSL clause bridge.**  On `Z`, a non-Rupert type 29 shape satisfies every LCSL clause. -/
-private theorem lcslC_true (F : S0xFac 9 s0x_S29 x) (hZ : CornerZ x) (hNR : ¬ IsRupert (univ.image x))
+/-- **LCSL clause bridge.**  On `Z`, a type 29 shape that is not locally Rupert satisfies every LCSL clause. -/
+private theorem lcslC_true (F : S0xFac 9 s0x_S29 x) (hZ : CornerZ x) (hNR : ¬ IsLocallyRupert (univ.image x))
     (J M K P R Wv : Fin 7) (tg te tf : Fin 9) (ho : (J, M, K, P, R, Wv, tg, te, tf) ∈ lcslOrds) :
     HoldsW (rhoW (geoF F)) (lcslC P.val R.val J.val M.val Wv.val) := by
   have hok := lcslOrds_ok _ ho
@@ -249,8 +249,8 @@ def clausesK1 : List (List LitW) :=
    cslC 3 5 0, cslC 3 5 1, cslC 3 5 2, cslC 5 3 0, cslC 5 3 1, cslC 5 3 2,
    lcslC 0 2 3 4 1, lcslC 0 2 3 5 1, lcslC 2 0 3 4 1, lcslC 2 0 3 5 1]
 
-/-- **The soundness obligation of `rowSK` for the corner clauses**: every one holds on a non-Rupert shape on `Z`. -/
-theorem clausesK1_true (F : S0xFac 9 s0x_S29 x) (hZ : CornerZ x) (hNR : ¬ IsRupert (univ.image x)) :
+/-- **The soundness obligation of `rowSK` for the corner clauses**: every one holds on a shape that is not locally Rupert on `Z`. -/
+theorem clausesK1_true (F : S0xFac 9 s0x_S29 x) (hZ : CornerZ x) (hNR : ¬ IsLocallyRupert (univ.image x)) :
     ∀ C ∈ clausesK1, HoldsW (rhoW (geoF F)) C := by
   intro C hC
   simp only [clausesK1, List.mem_cons, List.not_mem_nil, or_false] at hC

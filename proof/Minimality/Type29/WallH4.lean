@@ -79,7 +79,7 @@ def WallH4N (N : NF29 x) : Prop :=
   1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 → N.t * -N.a2 ≠ N.s * -N.b2 →
     (1 - N.t) * (1 + -N.a2) + N.s * -N.b2 ≠ N.s * N.h2 → N.h0 * (1 + -N.a2) ≤ N.h2 * -N.a0
 
-theorem wallH4_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N) (hP : P356N N)
+theorem wallH4_of (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N) (hP : P356N N)
     (hA : ChamberHA.WallHAN N) (hB : ChamberB.WallBN N) : WallH4N N := by
   intro hs hq hJ htie hne
   have H := cvx_of N hD.ha2 hD.hb0

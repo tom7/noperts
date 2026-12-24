@@ -92,7 +92,7 @@ private theorem frT (x : Fin 7 → ℝ³) :
   rw [show x 3 - x 1 = (x 3 - x 4) + (x 4 - x 1) by abel]; module
 
 /-- **Row (13)**: `(A - X) D ≤ 0`, via `Far.row_D`. -/
-private theorem row13_0 (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
+private theorem row13_0 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (hg : 0 < 1 + c - k) (hJ : a * (k - 1) - h * c < 0) (hk1 : k < 1) (hs1 : 1 < s)
     (hKh : h ≤ k * a - h * c) (hm1 : 0 < (1 + c - k) * (1 - b) - e * (a - h))
     (hL : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c))
@@ -150,7 +150,7 @@ private theorem row13_0 (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a 
 /-- **Piece P1 closed** (`q = 0`).  Root walls: `WallsN`, `WallMHN`, `WallHAN`, `WallHKCN` (as in
 `openP1_of`), `WallGAN` (`c > k`, `h s ≤ a`), `P356N` (`K ≥ h`, `u ≥ 0`), `¬ StageGCells` (the cell III of the
 strict order). -/
-theorem openP1_full (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1)
+theorem openP1_full (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1)
     (hq : -N.a0 * (1 - N.h2) = -N.a2 * (1 - N.h0))
     (hWs : Chamber.WallsN N) (hWM : ChamberMH.WallMHN N) (hWA : ChamberHA.WallHAN N) (hHKC : WallA185.WallHKCN N)
     (hWG : ChamberGA.WallGAN N) (hP : Planes.P356N N) (hC : ¬ StageGCells N) : False := by
@@ -201,7 +201,7 @@ theorem openP1_full (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDoma
         · rw [Minimality.EdgeTie.facing_eq, slk_356, slk_356]; exact mul_neg_of_pos_of_neg (stageG_D2pos N) (by simp; linarith)
       rcases WallH4.h4_or_tie H.ha H.hh hb hha H.hst (by linarith) hE' (fun h => hP hs (by rw [← mul_assoc]; exact h)) with h | h
       · linarith
-      · have := Tie356.tie356_h4_le N (fun h => hN.2 (Minimality.Gen.lexAny_isRupert _ N.inj h)) hD.hOB L
+      · have := Tie356.tie356_h4_le N (fun h => hN.2 (Minimality.Gen.lexAny_isLocallyRupert _ N.inj h)) hD.hOB L
           H.hb H.hh H.hc H.he H.hk (by linarith only [H.x2F7, H.ht, H.he, hs, hq, hJ0, hk1]) hha hs H.ht ht (by linarith only [H.x2F7, hq, hJ0, hk1])
           (by linarith [H.x0F8]) h
         linarith

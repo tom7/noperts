@@ -123,7 +123,7 @@ def S0xSeg.Cond {k : ℕ} [NeZero k] (F : S0xFac m S x) (s : S0xSeg n m k) : Pro
 
 /-- **Segment-view leaf** (type-free). -/
 theorem s0x_seg_rupert {k : ℕ} [NeZero k] (F : S0xFac m S x) (hx : Function.Injective x)
-    (s : S0xSeg n m k) (hg : s.Good S) (hC : s.Cond F) : IsRupert (univ.image x) := by
+    (s : S0xSeg n m k) (hg : s.Good S) (hC : s.Cond F) : IsLocallyRupert (univ.image x) := by
   classical
   obtain ⟨hij, hk, hc, hcyc, hup, hdn, htilt⟩ := hg
   obtain ⟨hlit, hU⟩ := hC
@@ -175,7 +175,7 @@ theorem s0x_seg_rupert {k : ℕ} [NeZero k] (F : S0xFac m S x) (hx : Function.In
         fun h => Or.inl (by rw [hu]; linarith [l2 h])⟩
   obtain ⟨D⟩ := s0x_silL (k := k) F hcyc hfac
   have hu0 : x s.j - x s.i ≠ 0 := fun h => hij (hx (sub_eq_zero.1 h)).symm
-  exact (s0x_sil_isLocallyRupert_lex hk hx hc hu0 D hU).isRupert
+  exact s0x_sil_isLocallyRupert_lex hk hx hc hu0 D hU
 
 /-! ### Line views -/
 
@@ -205,7 +205,7 @@ def S0xLin.Cond {k : ℕ} [NeZero k] (F : S0xFac m S x) (s : S0xLin n m k) : Pro
 
 /-- **Line-view leaf** (type-free). -/
 theorem s0x_lin_rupert {k : ℕ} [NeZero k] (F : S0xFac m S x) (hx : Function.Injective x)
-    (s : S0xLin n m k) (hg : s.Good S) (hC : s.Cond F) : IsRupert (univ.image x) := by
+    (s : S0xLin n m k) (hg : s.Good S) (hC : s.Cond F) : IsLocallyRupert (univ.image x) := by
   obtain ⟨hXY, hk, hc, hcyc, t0, ht0X, ht0Y⟩ := hg
   obtain ⟨hstr, hU⟩ := hC
   set u := cross (F.N s.X) (F.N s.Y) with hu
@@ -239,7 +239,7 @@ theorem s0x_lin_rupert {k : ℕ} [NeZero k] (F : S0xFac m S x) (hx : Function.In
     obtain ⟨a, b⟩ := hstr t htX htY
     exact ⟨fun h => Or.inl (a h), fun h => Or.inl (by linarith [b h])⟩
   obtain ⟨D⟩ := s0x_silL (k := k) F hcyc hfac
-  exact (s0x_sil_isLocallyRupert_lex hk hx hc hu0 D hU).isRupert
+  exact s0x_sil_isLocallyRupert_lex hk hx hc hu0 D hU
 
 end H21
 end Minimality

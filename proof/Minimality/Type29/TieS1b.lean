@@ -441,12 +441,12 @@ variable {x : Fin 7 → ℝ³}
 def WallS1bN (x : Fin 7 → ℝ³) (N : NF29 x) : Prop :=
   N.s = 1 → -N.a2 * (1 - N.h0) < -N.a0 * (1 - N.h2) → N.h0 = 1 ∧ ⟪x 3 - x 6, x 5 - x 6⟫ = 0
 
-theorem wallS1b_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N) (hW : TieS1.WallS1N x N) : WallS1bN x N := by
+theorem wallS1b_of (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N) (hW : TieS1.WallS1N x N) : WallS1bN x N := by
   intro hs hq
   have h1 := Minimality.SlabH0.h0_le_one N hN hD
   have hq' : 0 < g5 N := by unfold g5; linarith
   obtain ⟨hL, hUB⟩ := hW hs hq
-  have no : ¬ LexAny29 (s0x_fac29 N.facets) := fun h => hN.2 (Minimality.Gen.lexAny_isRupert _ N.inj h)
+  have no : ¬ LexAny29 (s0x_fac29 N.facets) := fun h => hN.2 (Minimality.Gen.lexAny_isLocallyRupert _ N.inj h)
   have z0 : ⟪x 0 - x 6, x 6 - x 4⟫ = 0 := by
     rcases lt_trichotomy 0 ⟪x 0 - x 6, x 6 - x 4⟫ with h | h | h
     · exact (no (t2_A N hs hq' hUB h)).elim

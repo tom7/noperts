@@ -102,7 +102,7 @@ private lemma inner_N_Y (N : NF29 x) (L : Lt N a b h c e k s t) (v0 v1 v2 : ℝ)
 
 /-- **Row D (`k < 1`)**: at `D = x 2 - x 3`, if `0 < ⟪B, D⟫`, `0 < ⟪C, D⟫`,
     and `0 < ⟪x 0 - x 5, D⟫`, then `⟪x 2 - x 4, D⟫ ≤ 0`. -/
-theorem row_D (N : NF29 x) (hN : IsNopert (univ.image x))
+theorem row_D (N : NF29 x) (hN : IsLocalNopert (univ.image x))
     (L : Lt N a b h c e k s t) (hg : 0 < 1 + c - k)
     (hJ : a * (k - 1) - h * c < 0) (hk1 : k < 1)
     (hBD : 0 < ⟪x 4 - x 6, x 2 - x 3⟫)
@@ -112,7 +112,7 @@ theorem row_D (N : NF29 x) (hN : IsNopert (univ.image x))
   by_contra h24
   push Not at h24
   have hD := stageG_D2pos N
-  have hn : ¬ LexAny29 (s0x_fac29 N.facets) := fun hlex => hN.2 (Minimality.Gen.lexAny_isRupert _ N.inj hlex)
+  have hn : ¬ LexAny29 (s0x_fac29 N.facets) := fun hlex => hN.2 (Minimality.Gen.lexAny_isLocallyRupert _ N.inj hlex)
   set F := s0x_fac29 N.facets with hF
   have p0 : 0 < ⟪F.N 0, x 2 - x 3⟫ := edge_pos F 0 (by decide) (by decide)
   have p1 : 0 < ⟪F.N 1, x 2 - x 3⟫ := by
@@ -153,7 +153,7 @@ theorem row_D (N : NF29 x) (hN : IsNopert (univ.image x))
 /-- **Row R (`1 ≤ k`)**: at `Rn = -((1 + c - k) • (x 4 - x 1) + e • (x 5 - x 1))`
     (a positive multiple of `R`), if `0 < ⟪B, Rn⟫`, `0 < ⟪C, Rn⟫`, and `0 < ⟪x 0 - x 5, Rn⟫`,
     then `⟪x 2 - x 4, Rn⟫ ≤ 0`. At `k = 1`, form `023` vanishes and `-P = x 4 - x 3` decides it. -/
-theorem row_R (N : NF29 x) (hN : IsNopert (univ.image x))
+theorem row_R (N : NF29 x) (hN : IsLocalNopert (univ.image x))
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (ht1 : t < 1) (hg : 0 < 1 + c - k) (hh1 : h ≤ 1)
     (hk1 : 1 ≤ k)
@@ -164,7 +164,7 @@ theorem row_R (N : NF29 x) (hN : IsNopert (univ.image x))
   by_contra h24
   push Not at h24
   have hD := stageG_D2pos N
-  have hn : ¬ LexAny29 (s0x_fac29 N.facets) := fun hlex => hN.2 (Minimality.Gen.lexAny_isRupert _ N.inj hlex)
+  have hn : ¬ LexAny29 (s0x_fac29 N.facets) := fun hlex => hN.2 (Minimality.Gen.lexAny_isLocallyRupert _ N.inj hlex)
   set F := s0x_fac29 N.facets with hF
   set g := 1 + c - k with hg_def
   set Rn : ℝ³ := -(g • (x 4 - x 1) + e • (x 5 - x 1)) with hRn_def

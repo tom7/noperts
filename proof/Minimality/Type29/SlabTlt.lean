@@ -290,7 +290,7 @@ private theorem N4_coef (N : NF29 x) (ht : N.t = 1) (S : ShapeR N.a0 N.b0 N.h0 N
   linarith only [mul_nonneg hneg hs.le, S.hb2, hbs, hneg, hs]
 
 /-- **No Nopert on the stratum `t = 1`, `x3 - x6` and `x4 - x6` both perpendicular to `x5 - x6`** (for every `s`). -/
-theorem rightAngles_false (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
+theorem rightAngles_false (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (hp1 : N.b0 + N.h0 < 1) (hOB : OB6 x) (hZ : ¬ Z29 x) (ht : N.t = 1) (hUC : ⟪x 3 - x 6, x 5 - x 6⟫ = 0)
     (hBC : ⟪x 4 - x 6, x 5 - x 6⟫ = 0) : False := by
   have S : ShapeR N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 :=
@@ -300,7 +300,7 @@ theorem rightAngles_false (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a
     · exact h
     · exact absurd ⟨h, hUC, hBC⟩ hZ
   rcases lt_or_ge (N.b0 + N.h0) (N.b2 + N.h2) with hp | hpq
-  · exact hN.2 (h29g_seg_isRupert N.facets (leafCResT1 N ht hUC hBC hw S hp))
+  · exact hN.2 (h29g_seg_isLocallyRupert N.facets (leafCResT1 N ht hUC hBC hw S hp))
   · obtain ⟨w, hw2, hw8, hw0, hw4⟩ := exists_tiltResT1 ((s0x_fac29 N.facets).N 2)
       ((s0x_fac29 N.facets).N 8) (VLResT1 N) ((s0x_fac29 N.facets).N 0)
       ((s0x_fac29 N.facets).N 4) (VL_cross_ne N) (VL_f2 N ht) (VL_f8 N)
@@ -330,7 +330,7 @@ theorem rightAngles_false (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a
       · have h0 := VL_f4_zero N ht hq
         exact lexLeafA N ht hUC hBC hw S hpq w hF0 (Or.inr ⟨h0, hw4 h0⟩) d2 d8
       · exact lexLeafA N ht hUC hBC hw S hpq w hF0 (Or.inl (VL_f4_pos N ht S hq)) d2 d8
-    exact hN.2 (Minimality.Gen.lexAny_isRupert _ N.inj hL)
+    exact hN.2 (Minimality.Gen.lexAny_isLocallyRupert _ N.inj hL)
 
 end T1Right
 
@@ -665,7 +665,7 @@ private theorem exists_mu (N : NF29 x) (hBC : ⟪x 4 - x 6, x 5 - x 6⟫ = 0) :
   nlinarith [mul_nonneg hε.le (sub_nonneg.2 (le_abs_self g))]
 
 /-- **Rim 1435.**  Views in the plane of 346 with facets 015, 035 weakly down. -/
-theorem viewA_closed (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N) (ht : 1 ≤ N.t)
+theorem viewA_closed (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N) (ht : 1 ≤ N.t)
     (hg : N.b0 + N.h0 < 1) {p q : ℝ} (hp : 0 < p) (hq : 0 < q) (f0 : wf N p q 0 < 0)
     (f1 : wf N p q 1 ≤ 0) (f2 : wf N p q 2 < 0) (f3 : wf N p q 3 ≤ 0) (f4 : wf N p q 4 < 0)
     (hrim : q * (1 - N.s) ≤ p * N.s) : False := by
@@ -674,7 +674,7 @@ theorem viewA_closed (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDom
   have hA := algA_first p q N.s N.t _ _ _ _ hp hq N.hs h1 hS hc hv hrim
   have hB := algA_second N.s N.t _ _ _ N.hs ht h1 hS hc
   simp only [inner_sub_left] at hA
-  suffices hL : LexAny29 (s0x_fac29 N.facets) from hN.2 (Minimality.Gen.lexAny_isRupert _ N.inj hL)
+  suffices hL : LexAny29 (s0x_fac29 N.facets) from hN.2 (Minimality.Gen.lexAny_isLocallyRupert _ N.inj hL)
   by_cases hc0 : ⟪x 5 - x 6, W N p q⟫ = 0
   · obtain ⟨hUC, hBC⟩ := htie hc0
     rcases eq_or_lt_of_le ht with ht1 | ht1
@@ -709,7 +709,7 @@ theorem cyc0143_ud : S0xCycUD s0x_S29 cyc0143 ({1, 3, 5, 7, 8} : Finset (Fin 9))
   fin_cases i <;> decide
 
 /-- **Rim 0143.**  Views in the plane of 346 with facets 015, 035 up; 012 and 023 may be edge-on. -/
-theorem viewB_closed (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N) (ht : 1 ≤ N.t)
+theorem viewB_closed (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N) (ht : 1 ≤ N.t)
     (hh1 : N.h0 ≤ 1) (hg : N.b0 + N.h0 < 1) {p q : ℝ} (hp : 0 < p) (hq : 0 < q) (f0 : wf N p q 0 ≤ 0)
     (f1 : 0 < wf N p q 1) (f2 : wf N p q 2 ≤ 0) (f3 : 0 < wf N p q 3) (f4 : wf N p q 4 < 0)
     (hC : q * (N.b0 * (1 - N.s) - -N.a0 * N.t) ≤ p * (-N.a0 * N.t + N.b0 * N.s)) : False := by
@@ -736,7 +736,7 @@ theorem viewB_closed (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDom
   have hw7 : 0 < ⟪(s0x_fac29 N.facets).N 7, x 4 - x 0⟫ := by
     rw [(s0x_fac29 N.facets).inner_sub, (s0x_fac29 N.facets).zero 7 4 (by decide)]
     linarith [(s0x_fac29 N.facets).neg 7 0 (by decide)]
-  suffices hL : LexAny29 (s0x_fac29 N.facets) from hN.2 (Minimality.Gen.lexAny_isRupert _ N.inj hL)
+  suffices hL : LexAny29 (s0x_fac29 N.facets) from hN.2 (Minimality.Gen.lexAny_isLocallyRupert _ N.inj hL)
   refine GenQuad.lexAny_of_clauses (s0x_fac29 N.facets) (k := 4) (le_refl 4)
     (c := cyc0143) cyc0143_inj (U := {1, 3, 5, 7, 8}) (Dn := {0, 2, 4, 6}) cyc0143_ud (W N p q) (x 4 - x 0) 0 ?_ ?_ ?_
   · intro i hi
@@ -818,7 +818,7 @@ private theorem exists_small (A B C X Y Z : ℝ) (hA : 0 < A) (hB : 0 < B) (hC :
 /-! ### The three views -/
 
 /-- `E3 ≤ 0`: the view edge-on to 035 (or close to `-(x4 - x6)` if `p3 ≤ 0`). -/
-private theorem closed_E3_nonpos (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N) (ht : 1 ≤ N.t)
+private theorem closed_E3_nonpos (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N) (ht : 1 ≤ N.t)
     (hE : E3 N ≤ 0) : False := by
   obtain ⟨hS, hd, hf, hM, hP, hQ, hJ4, hJ5, hR, hD2, hP0⟩ := stageG_pos N hD.hb0
   have hg := bh_lt_one N ht
@@ -876,7 +876,7 @@ private theorem closed_E3_nonpos (N : NF29 x) (hN : IsNopert (univ.image x)) (hD
     · linarith only [mul_pos hε hs0, hs1, hε, hs0]
 
 /-- `r, Bst > 0`, `D2 ≤ P0`: the view edge-on to 023 (Cell I, with its ties and without its bounds). -/
-private theorem closed_023 (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N) (ht : 1 ≤ N.t) (hh1 : N.h0 ≤ 1)
+private theorem closed_023 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N) (ht : 1 ≤ N.t) (hh1 : N.h0 ≤ 1)
     (hr : 0 < r N) (hB : 0 < Bst N) (hPD : D2 N ≤ P0 N) : False := by
   obtain ⟨hS, hd, hf, hM, hP, hQ, hJ4, hJ5, hR, hD2, hP0⟩ := stageG_pos N hD.hb0
   have he := neg_pos.2 N.hb2
@@ -893,7 +893,7 @@ private theorem closed_023 (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : Sta
   · linarith [rimB_eq N, mul_pos hM hP0]
 
 /-- `1 ≤ s`, `E3 > 0`, `Bst ≤ 0`: a view close to the one edge-on to 015. -/
-private theorem closed_015 (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N) (ht : 1 ≤ N.t) (hh1 : N.h0 ≤ 1)
+private theorem closed_015 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N) (ht : 1 ≤ N.t) (hh1 : N.h0 ≤ 1)
     (hs : 1 ≤ N.s) (hE : 0 < E3 N) (hB : Bst N ≤ 0) : False := by
   obtain ⟨hS, hd, hf, hM, hP, hQ, hJ4, hJ5, hR, hD2, hP0⟩ := stageG_pos N hD.hb0
   have hg := bh_lt_one N ht
@@ -958,7 +958,7 @@ private theorem D2_le_P0 (N : NF29 x) (hl : ¬ EdgeTie.LiveE02a N) (hk : N.h0 < 
     simp only [slk_346]; unfold P0 D2 d f S at hn; ev_simp3; linarith
 
 /-- **A type-29 Nopert on the Stage G domain has `t < 1`.** -/
-theorem t_lt_one (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N) : N.t < 1 := by
+theorem t_lt_one (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N) : N.t < 1 := by
   by_contra ht
   push Not at ht
   have hT := edgeTieResid N hN hD

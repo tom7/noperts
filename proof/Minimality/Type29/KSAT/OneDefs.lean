@@ -11,7 +11,7 @@ public import Minimality.Type29.KSAT.NfZB
 # Type 29: the statement of the single SAT core, and the bridge from its rows
 
 * `Core29One`: chirality `0 < [0123]`, `[0245] ≤ 0`, off the region of the hand proof (class K1a on `OB6` off `Z`) and off
-  the region of the Slide leaf: Rupert.
+  the region of the Slide leaf: locally Rupert.
 * `core29One_of_unsat`: unsatisfiable rows that pass the row check `rowSK unitsOne clausesOne` prove `Core29One`.
 -/
 
@@ -34,10 +34,10 @@ def K1aOBr (x : Fin 7 → ℝ³) : Prop :=
 /-- The region of the Slide leaf: on `Z1`, the edge `14` orthogonal to the facet `015`, no overhang at one end of `15`. -/
 def SlideStr (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S29 x) : Prop := ¬ K2NZ F ∧ CaseB x ∧ ¬ CaseBRes x
 
-/-- **The single core**: chirality `0 < [0123]`, `[0245] ≤ 0` (`V ≤ 0`), off the two hand regions: Rupert. -/
+/-- **The single core**: chirality `0 < [0123]`, `[0245] ≤ 0` (`V ≤ 0`), off the two hand regions: locally Rupert. -/
 def Core29One : Prop :=
   ∀ {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x), 0 < det3 (x 1 - x 0) (x 2 - x 0) (x 3 - x 0) →
-    det3 (x 2 - x 0) (x 4 - x 0) (x 5 - x 0) ≤ 0 → ¬ K1aOBr x → ¬ SlideStr x F → IsRupert (univ.image x)
+    det3 (x 2 - x 0) (x 4 - x 0) (x 5 - x 0) ≤ 0 → ¬ K1aOBr x → ¬ SlideStr x F → IsLocallyRupert (univ.image x)
 
 /-! ### From the core's rows to `Core29One` -/
 
@@ -280,7 +280,7 @@ private theorem clausesSlide_true (F : S0xFac 9 s0x_S29 x) (h : CaseBRes x) :
       have : ¬ 0 < ⟪x 1 - x 5, x 3 - x 5⟫ := by rw [real_inner_comm]; linarith
       simpa [evalL, rho, v9, v16] using this
 
-private theorem clausesOne_true (F : S0xFac 9 s0x_S29 x) (hNR : ¬ IsRupert (univ.image x)) (hK : ¬ K1aOBr x)
+private theorem clausesOne_true (F : S0xFac 9 s0x_S29 x) (hNR : ¬ IsLocallyRupert (univ.image x)) (hK : ¬ K1aOBr x)
     (hS : ¬ SlideStr x F) : ∀ C ∈ clausesOne, HoldsW (rhoW (geoF F)) C := by
   intro C hC
   simp only [clausesOne, List.mem_append, List.mem_map] at hC
@@ -303,7 +303,7 @@ theorem core29One_of_unsat (chunks : List (List W)) (rows : List (List Nat)) (hA
     (hall : ∀ ch ∈ rows, ∀ n ∈ ch, rowSK unitsOne clausesOne chunks n = true) : Core29One := by
   intro x F hc h0 hK hS
   by_contra hNR
-  exact hNR (IsLocallyRupert.isRupert <| caseSK_of_unsat chunks rows unitsOne clausesOne hA hall F (geoOK_of F hc) (unitsOne_true F h0)
+  exact hNR (caseSK_of_unsat chunks rows unitsOne clausesOne hA hall F (geoOK_of F hc) (unitsOne_true F h0)
     (clausesOne_true F hNR hK hS))
 
 end Minimality.H29K.SAT

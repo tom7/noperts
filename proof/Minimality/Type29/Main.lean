@@ -55,9 +55,9 @@ open scoped RealInnerProductSpace
 namespace Minimality.H29
 
 /-- **Type 29, flat assembly of the stage-G walls**: class K1a on `OB6` off `Z` contains no nopert.  One `have` per hypothesis of `Final.stageG_false`. -/
-private theorem type29_domain_false {x : Fin 7 → ℝ³} {N : NF29 x} (hN : IsNopert (univ.image x)) (hD : StageGDomain N) :
+private theorem type29_domain_false {x : Fin 7 → ℝ³} {N : NF29 x} (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N) :
     False := by
-  have hC := not_stageGCells_of_genResid N hN hD (by_contra fun h => hN.2 (h29g_rule_isRupert N.facets h))
+  have hC := not_stageGCells_of_genResid N hN hD (by_contra fun h => hN.2 (h29g_rule_isLocallyRupert N.facets h))
   have hT := edgeTieResid N hN hD
   have ht := SlabT.t_lt_one N hN hD
   have ha := SlabT.a2_add_h2_le_one_of hT ht
@@ -93,7 +93,7 @@ private theorem sigma_V {x : Fin 7 → ℝ³} (N : NF29 x) : N.sigma.V = -N.V :=
   ring
 
 /-- **Type 29, class K1 on the obtuse corner, off `Z`**: no nopert.  The mirror labelling reduces K1b to K1a. -/
-theorem type29_K1_OB6_false {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x))
+theorem type29_K1_OB6_false {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsLocalNopert (univ.image x))
     (hK1 : K1_29 N) (hZ : ¬ Z29 x) (hOB : OB6 x) : False := by
   rcases hK1 with ⟨ha, hb, hv⟩ | ⟨ha, hb, hv⟩
   · exact type29_domain_false (N := N) hN ⟨ha, hb, hv, hOB, hZ⟩

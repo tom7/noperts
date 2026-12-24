@@ -97,7 +97,7 @@ private theorem rim036415L (N : NF29 x) {q q2 q3 : ℝ³}
 
 set_option maxHeartbeats 1600000 in
 /-- `row12_0`: `(O-Z)Y <= 0` at `q = 0` (A205 3a), by rim `036415` at the lex view `(-Y, -X, Z)`. -/
-theorem row12_0 (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
+theorem row12_0 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (hs1 : 1 < s) (ht1 : t < 1) (hhk : h < k) (hk1 : k < 1)
     (hq0 : a * (1 - k) = c * (1 - h))
@@ -107,7 +107,7 @@ theorem row12_0 (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
   by_contra hcon
   push Not at hcon
   have hD : 0 < N.D ^ 2 := stageG_D2pos N
-  have hn : ¬ LexAny29 (s0x_fac29 N.facets) := fun hlex => hN.2 (Minimality.Gen.lexAny_isRupert _ N.inj hlex)
+  have hn : ¬ LexAny29 (s0x_fac29 N.facets) := fun hlex => hN.2 (Minimality.Gen.lexAny_isLocallyRupert _ N.inj hlex)
   have hS_pos : 0 < s + t - 1 := by linarith [H.hst]
   have hsm1 : 0 < s - 1 := sub_pos.2 hs1
   have hg : 0 < 1 + c - k := by linarith [H.hc]

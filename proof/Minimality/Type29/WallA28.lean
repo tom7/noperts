@@ -4,6 +4,7 @@ public import MathlibSubset
 public import Minimality.Type29.WallA64
 public import Minimality.Type29.WallAK
 public import Minimality.Type29.WallNeedle
+public import Minimality.Type29.NeedleClose
 
 /-!
 # Type 29: Finite cutoff `a < 28` (`WallA28N`)
@@ -2281,11 +2282,10 @@ private lemma a28w_D_lb {x : Fin 7 → ℝ³} (N : NF29 x) (hOAP_raw : 0 ≤ ⟪
 
 set_option linter.unusedVariables false in
 set_option maxHeartbeats 1000000 in
-/-- The branch `k < 1` is impossible (a block of `wallA28_ofT`). -/
+/-- Bounds for `k` and `R` in the branch `k < 1` (a block of `wallA28_ofT`). -/
 private lemma a28w_k_lt_one {x : Fin 7 → ℝ³} {N : NF29 x}
     (hW18_raw : N.h2 < 1 → ⟪x 0 - x 3, x 4 - x 1 + ((N.b0 * (1 - N.h2) + -N.b2 * (1 - N.h0)) /
-      -(-N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0))) • (x 5 - x 1)⟫ ≤ 0)
-    (hflt_raw : N.h2 < 1 → ⟪x 2 - x 4, x 2 - x 3⟫ ≤ 0) :
+      -(-N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0))) • (x 5 - x 1)⟫ ≤ 0) :
     let a := -N.a0; let b := N.b0; let h := N.h0; let c := -N.a2; let e := -N.b2; let k := N.h2
     let s := N.s; let t := N.t; let ε := 1 / (s - 1); let g := 1 + c - k; let u := g * ε
     let C := (c - k) * ε; let r := (a - h) * ε; let R := r / h; let E := e / u
@@ -2302,47 +2302,32 @@ private lemma a28w_k_lt_one {x : Fin 7 → ℝ³} {N : NF29 x}
       (hs1_ne : s - 1 ≠ 0) (hε_pos : 0 < ε) (hg_pos : 0 < g) (hne_g : 1 + c - k ≠ 0)
       (hu_pos : 0 < u) (hE_pos : 0 < E) (hR1 : 1 < R) (hr_pos : 0 < r) (hE_lt1 : E < 1)
       (hδ_nn : 0 ≤ δ) (hYY_pos : 0 < YY) (hBY : ⟪B_old, Y_v⟫ = 0) (hYB : ⟪Y_v, B_old⟫ = 0)
-      (hHY : ⟪H_v, Y_v⟫ = 0) (hYH : ⟪Y_v, H_v⟫ = 0) (hBB : ⟪B_old, B_old⟫ = u ^ 2 * Nn * YY)
-      (hBH : ⟪B_old, H_v⟫ = u * Dn * YY) (hHB : ⟪H_v, B_old⟫ = u * Dn * YY)
-      (hHH : ⟪H_v, H_v⟫ = Ln * YY) (hZ_BH : Z = H_v + (1 / g) • B_old + v • Y_v)
-      (hX_BH' : X = (ε / u) • B_old + (ε * (x_ - E)) • Y_v) (hP_BH : P = H_v + w • Y_v)
-      (hnu_eq : nu = ε * (x_ - E)) (hNn_pos : 0 < Nn) (hYT_sc : w ≤ (a - h) / (s - 1) / h * x_)
-      (hx_pos : 0 < x_) (hw_ub : v - nu ≤ 1 / a) (hN_le_w : Nn ≤ v - nu) (hN_le_D : Nn ≤ Dn)
+      (hHY : ⟪H_v, Y_v⟫ = 0) (hBB : ⟪B_old, B_old⟫ = u ^ 2 * Nn * YY)
+      (hHB : ⟪H_v, B_old⟫ = u * Dn * YY) (hZ_BH : Z = H_v + (1 / g) • B_old + v • Y_v)
+      (hX_BH' : X = (ε / u) • B_old + (ε * (x_ - E)) • Y_v) (hnu_eq : nu = ε * (x_ - E))
+      (hNn_pos : 0 < Nn) (hx_pos : 0 < x_) (hN_le_w : Nn ≤ v - nu)
       (hD_lb_ex : (1 - v) * (v - nu) / (1 + 1 / (s - 1)) ≤ Dn)
       (hD_le_RN : Dn ≤ (a - h) * (1 / (s - 1)) / h * Nn)
       (hRD_le_L : (a - h) * (1 / (s - 1)) / h * Dn ≤ Ln)
       (hD_Ckw : Dn ≤ ((c - k) * (1 / (s - 1)) / k + 1) * (v - nu)) (hw_pos : 0 < w)
-      (hDn_pos : 0 < Dn) (hR_eq_sc : (a - h) / (s - 1) / h = R)
-      (hL_le_Rstar : Ln ≤ R * Dn + ε * (R * Nn - Dn)) (hε_lt : 1 / (s - 1) < 79 / 1000)
+      (hDn_pos : 0 < Dn) (hε_lt : 1 / (s - 1) < 79 / 1000)
       (hrh_lt : (a - h) * (1 / (s - 1)) - h < 112 / 100)
-      (hr_lt : (a - h) * (1 / (s - 1)) < 212 / 100)
       (hδ_lt : 1 - b - (a - h) * (1 / (s - 1)) * (e / ((1 + c - k) * (1 / (s - 1)))) < 89 / 1000)
-      (hD_lb : 893 / 1000 * (v - nu) < Dn)
       (hzv_gt : 83 / 100 < 1 - (1 - b - (a - h) * (1 / (s - 1)) * (e / ((1 + c - k) * (1 / (s -
         1))))) - (a - h) * (1 / (s - 1)) * x_ + h * (v - nu) - v)
       (hzv_ge_aw : (a - 1 - 1 / (s - 1)) * (v - nu) ≤ 1 - (1 - b - (a - h) * (1 / (s - 1)) * (e /
         ((1 + c - k) * (1 / (s - 1))))) - (a - h) * (1 / (s - 1)) * x_ + h * (v - nu) - v)
       (hdenom : 245 / 280 * a ≤ (a - 1 - 1 / (s - 1)) * (1 - (1 - b - (a - h) * (1 / (s - 1)) * (e /
-        ((1 + c - k) * (1 / (s - 1))))))) (hv_ub_a : v ≤ 1 / a)
+        ((1 + c - k) * (1 / (s - 1)))))))
+      (hv_ub_a : v ≤ 1 / a)
       (hOA_sc : (k * R - C) * Dn + (k - h) * (Ln - R * Dn) ≤ (1 - δ - r * x_ + h * w - (k * w - C *
         x_ - ε * E)) * w)
-      (close : R < 326 / 100 → (1 ≤ k → k * R < u + 1) → ∀ (K d c0 : ℝ), K = max 1 k → 884 / 1000 <
-        k → 0 ≤ 1 - b - (a - h) * (1 / (s - 1)) * (e / ((1 + c - k) * (1 / (s - 1)))) → (c - k) * (1
-        / (s - 1)) - k * (⟪(1 + c - k) • (x 4 - x 1) + e • (x 5 - x 1) - ((1 + c - k) * (⟪x 4 - x 1,
-        x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫) + e) • (x 5 - x 1), x 3 - x 4 - (⟪x 3 - x 1, x 5 - x 1⟫
-        / ⟪x 5 - x 1, x 5 - x 1⟫ - ⟪x 4 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫) • (x 5 - x 1)⟫ /
-        ⟪x 5 - x 1, x 5 - x 1⟫ / ((1 + c - k) * (1 / (s - 1))) / (⟪(1 + c - k) • (x 4 - x 1) + e •
-        (x 5 - x 1) - ((1 + c - k) * (⟪x 4 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫) + e) • (x 5 -
-        x 1), (1 + c - k) • (x 4 - x 1) + e • (x 5 - x 1) - ((1 + c - k) * (⟪x 4 - x 1, x 5 - x 1⟫ /
-        ⟪x 5 - x 1, x 5 - x 1⟫) + e) • (x 5 - x 1)⟫ / ⟪x 5 - x 1, x 5 - x 1⟫ / ((1 + c - k) * (1 /
-        (s - 1))) ^ 2)) < d → k < 1 ∧ K = 1 ∧ d = 79 / 1000 ∧ c0 = 201 / 1000 ∨ 1 ≤ k ∧ K ≤ 1038 /
-        1000 ∧ d = 11 / 1000 ∧ c0 = 160 / 1000 → False) (hk1 : k < 1),
-    False := by
-  intro a b h c e k s t ε g u C r R E δ YY X Y_v Z P nu v w x_ F B_old H_v Nn Dn Ln hge hq hJ hs H
-    h1 hhk hm1ne hK2S hs1_ne hε_pos hg_pos hne_g hu_pos hE_pos hR1 hr_pos hE_lt1 hδ_nn hYY_pos hBY
-    hYB hHY hYH hBB hBH hHB hHH hZ_BH hX_BH' hP_BH hnu_eq hNn_pos hYT_sc hx_pos hw_ub hN_le_w
-    hN_le_D hD_lb_ex hD_le_RN hRD_le_L hD_Ckw hw_pos hDn_pos hR_eq_sc hL_le_Rstar hε_lt hrh_lt hr_lt
-    hδ_lt hD_lb hzv_gt hzv_ge_aw hdenom hv_ub_a hOA_sc close hk1
+      (hk1 : k < 1),
+    884 / 1000 < k ∧ R < 326 / 100 := by
+  intro a b h c e k s t ε g u C r R E δ YY X Y_v Z P nu v w x_ F B_old H_v Nn Dn Ln hge hq hJ hs H h1
+    hhk hm1ne hK2S hs1_ne hε_pos hg_pos hne_g hu_pos hE_pos hR1 hr_pos hE_lt1 hδ_nn hYY_pos hBY hYB
+    hHY hBB hHB hZ_BH hX_BH' hnu_eq hNn_pos hx_pos hN_le_w hD_lb_ex hD_le_RN hRD_le_L hD_Ckw hw_pos
+    hDn_pos hε_lt hrh_lt hδ_lt hzv_gt hzv_ge_aw hdenom hv_ub_a hOA_sc hk1
   · -- Branch 1: k < 1
     obtain ⟨-, hca⟩ := (hK2S hs hq hJ hm1ne).2 hk1
     have hCr : C < r := by dsimp only [C, r]; nlinarith only [hca, hhk, hε_pos]
@@ -2391,59 +2376,12 @@ private lemma a28w_k_lt_one {x : Fin 7 → ℝ³} {N : NF29 x}
     obtain ⟨hkR_C, hR_lt, hk_gt⟩ := a28_rate_lt hge H.hh h1 H.hk hk1 hR1
       (by dsimp only [R]; field_simp [H.hh.ne']) (by dsimp only [r, ε]) hCr
       hε_pos hε_lt hv_28 hrh_lt hdenom hw_pos hNn_pos.le hN_le_w hDn_pos.le hD_le_RN hD_Ckw hOA_bd hW18_base
-    have hW18_x : (1 - k) * (1 - δ) * (a - 1 - ε) * w ≤
-        u * (1 - h) * ((r + ε) * Nn + (1 - h) * Dn - x_ * (83 : ℝ) / 100) :=
-      of_W18_x (a := a) (c := c) (g := g) (zv := 1 - δ - r * x_ + h * w - v) (L := lam18 / ε - E) hk1 h1 H.ha rfl rfl hε_pos
-        hzv_gt (by
-          have e1 : x_ + lam18 / ε - E = x_ + (lam18 / ε - E) := by ring
-          rw [← e1]; exact hW18_full) hx_pos (by linarith only [hδ_lt]) hden_pos hlam18_lb hzv_ge_aw
-    have hfar_lt_sc : u ^ 2 * Nn ≤ (2 * k - 1) * u * Dn + k * (1 - k) * Ln + w ^ 2 / 4 := by
-      have eAX : x 2 - x 4 = k • H_v + (-u / u) • B_old + (k * w - u * x_) • Y_v := by
-        have eA0 : x 2 - x 1 = (-c) • X + (-e) • Y_v + k • Z := by
-          dsimp only [X, Y_v, Z]; rw [N.x2, N.x1, N.x3, N.x4, N.x5]; simp only [nfP]; module
-        rw [show x 2 - x 4 = (x 2 - x 1) - X by dsimp only [X]; module, eA0, hX_BH', hZ_BH]
-        have hcY : -c * (ε * (x_ - E)) + -e + k * v - ε * (x_ - E) = k * w - u * x_ := by
-          have hv_eq : v = w + ε * (x_ - E) := by rw [← hnu_eq]; dsimp only [w]; ring
-          have huE : u * E = e := by dsimp only [E]; field_simp [hu_pos.ne']
-          have hck_u : (c - k + 1) * ε = u := by dsimp only [u, g]; ring
-          rw [hv_eq]; nlinarith only [huE, hck_u]
-        calc (-c) • ((ε / u) • B_old + (ε * (x_ - E)) • Y_v) + (-e) • Y_v + k • (H_v + (1 / g) • B_old + v • Y_v) -
-              ((ε / u) • B_old + (ε * (x_ - E)) • Y_v)
-            = k • H_v + ((-c - 1) * (ε / u) + k * (1 / g)) • B_old +
-                (-c * (ε * (x_ - E)) + -e + k * v - ε * (x_ - E)) • Y_v := by module
-          _ = k • H_v + (-u / u) • B_old + (k * w - u * x_) • Y_v := by
-              rw [hcY]; congr 2; congr 1; dsimp only [u, g, ε]; field_simp [hs1_ne, hne_g]; ring
-      have eAZ : x 2 - x 3 = (k - 1) • H_v + (-u / u) • B_old + ((k - 1) * w - u * x_) • Y_v := by
-        rw [show x 2 - x 3 = (x 2 - x 4) - P by dsimp only [P]; module, eAX, hP_BH]; module
-      have hdot : ⟪x 2 - x 4, x 2 - x 3⟫ =
-          (u ^ 2 * Nn - (2 * k - 1) * u * Dn + k * (k - 1) * Ln +
-            (k * w - u * x_) * ((k - 1) * w - u * x_)) * YY := by
-        rw [eAX, eAZ]
-        simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right,
-                   hHY, hYH, hBY, hYB, hBH, hHB, hHH, hBB, show ⟪Y_v, Y_v⟫ = YY from rfl]
-        field_simp [hu_pos.ne']; ring
-      rw [hdot] at hflt_raw
-      have hle : u ^ 2 * Nn - (2 * k - 1) * u * Dn + k * (k - 1) * Ln +
-          (k * w - u * x_) * ((k - 1) * w - u * x_) ≤ 0 := by
-        exact nonpos_of_mul_nonpos_left (hflt_raw hk1) hYY_pos
-      have hsq : -(k * w - u * x_) * ((k - 1) * w - u * x_) ≤ w ^ 2 / 4 := by
-        linarith only [sq_nonneg (u * x_ - (2 * k - 1) * w / 2)]
-      linarith only [hle, hsq]
-    have hexc := a28_excursion_lt hge H.hh h1 hk_gt hk1 hhk hR1 hR_lt
-      (by dsimp only [R]; field_simp [H.hh.ne']) (by dsimp only [r, ε]) hC_eq hCr hr_lt hu_pos hε_pos hε_lt
-      hkR_C hdenom hw_pos hw_ub hNn_pos hN_le_w hD_lb hN_le_D hD_le_RN hL_le_Rstar rfl
-      (by rwa [hR_eq_sc] at hYT_sc) hW18_x hfar_lt_sc
-    exact close hR_lt (fun h => absurd h (not_le_of_gt hk1))
-      1 ((79 : ℝ) / 1000) ((201 : ℝ) / 1000) (max_eq_left hk1.le).symm hk_gt hδ_nn hexc
-      (Or.inl ⟨hk1, rfl, rfl, rfl⟩)
+    exact ⟨hk_gt, hR_lt⟩
 
 set_option linter.unusedVariables false in
 set_option maxHeartbeats 1000000 in
-/-- The branch `1 ≤ k` is impossible (a block of `wallA28_ofT`). -/
-private lemma a28w_one_le_k {x : Fin 7 → ℝ³} {N : NF29 x} (hAK : WallAK.WallAKNT N)
-    (hfge_raw : 1 ≤ N.h2 → ⟪(1 + -N.a2 - N.h2) • (x 4 - x 1) + -N.b2 • (x 5 - x 1), (1 + -N.a2 -
-      N.h2) • (x 4 - x 1) + -N.b2 • (x 5 - x 1)⟫ ≤ N.h2 * ⟪(1 + -N.a2 - N.h2) • (x 4 - x 1) + -N.b2
-      • (x 5 - x 1), x 3 - x 4⟫) :
+/-- Bounds for `k` and `R` in the branch `1 ≤ k` (a block of `wallA28_ofT`). -/
+private lemma a28w_one_le_k {x : Fin 7 → ℝ³} {N : NF29 x} (hAK : WallAK.WallAKNT N) :
     let a := -N.a0; let b := N.b0; let h := N.h0; let c := -N.a2; let e := -N.b2; let k := N.h2
     let s := N.s; let t := N.t; let ε := 1 / (s - 1); let g := 1 + c - k; let u := g * ε
     let C := (c - k) * ε; let r := (a - h) * ε; let R := r / h; let E := e / u
@@ -2460,28 +2398,14 @@ private lemma a28w_one_le_k {x : Fin 7 → ℝ³} {N : NF29 x} (hAK : WallAK.Wal
         e → 1 ≤ k → k * a - h * c < h * s)
       (hFar : 1 < s → a * (1 - k) - c * (1 - h) < 0 → a * (k - 1) < h * c → (1 - b) * g ≠ (a - h) *
         e → 1 ≤ k → (g * (k * b + h * e) + e * (k * a - h * c)) * (h * c + a * (1 - k)) ≤ (a - h) *
-        (g * (h * (1 + e) - k * (1 - b)) + e * (k * a - h * c))) (hs1_ne : s - 1 ≠ 0)
-      (hε_pos : 0 < ε) (hg_pos : 0 < g) (hne_g : 1 + c - k ≠ 0) (hu_pos : 0 < u) (hE_pos : 0 < E)
-      (hR1 : 1 < R) (hE_lt1 : E < 1) (hδ_nn : 0 ≤ δ) (hYY_pos : 0 < YY) (hBY : ⟪B_old, Y_v⟫ = 0)
-      (hYB : ⟪Y_v, B_old⟫ = 0) (hYH : ⟪Y_v, H_v⟫ = 0) (hBB : ⟪B_old, B_old⟫ = u ^ 2 * Nn * YY)
-      (hBH : ⟪B_old, H_v⟫ = u * Dn * YY) (hP_BH : P = H_v + w • Y_v) (hNn_pos : 0 < Nn)
-      (hw_ub : v - nu ≤ 1 / a) (hw_pos : 0 < w) (hε_lt : 1 / (s - 1) < 79 / 1000)
-      (hrh_lt : (a - h) * (1 / (s - 1)) - h < 112 / 100) (hD_lb : 893 / 1000 * (v - nu) < Dn)
-      (close : R < 326 / 100 → (1 ≤ k → k * R < u + 1) → ∀ (K d c0 : ℝ), K = max 1 k → 884 / 1000 <
-        k → 0 ≤ 1 - b - (a - h) * (1 / (s - 1)) * (e / ((1 + c - k) * (1 / (s - 1)))) → (c - k) * (1
-        / (s - 1)) - k * (⟪(1 + c - k) • (x 4 - x 1) + e • (x 5 - x 1) - ((1 + c - k) * (⟪x 4 - x 1,
-        x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫) + e) • (x 5 - x 1), x 3 - x 4 - (⟪x 3 - x 1, x 5 - x 1⟫
-        / ⟪x 5 - x 1, x 5 - x 1⟫ - ⟪x 4 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫) • (x 5 - x 1)⟫ /
-        ⟪x 5 - x 1, x 5 - x 1⟫ / ((1 + c - k) * (1 / (s - 1))) / (⟪(1 + c - k) • (x 4 - x 1) + e •
-        (x 5 - x 1) - ((1 + c - k) * (⟪x 4 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫) + e) • (x 5 -
-        x 1), (1 + c - k) • (x 4 - x 1) + e • (x 5 - x 1) - ((1 + c - k) * (⟪x 4 - x 1, x 5 - x 1⟫ /
-        ⟪x 5 - x 1, x 5 - x 1⟫) + e) • (x 5 - x 1)⟫ / ⟪x 5 - x 1, x 5 - x 1⟫ / ((1 + c - k) * (1 /
-        (s - 1))) ^ 2)) < d → k < 1 ∧ K = 1 ∧ d = 79 / 1000 ∧ c0 = 201 / 1000 ∨ 1 ≤ k ∧ K ≤ 1038 /
-        1000 ∧ d = 11 / 1000 ∧ c0 = 160 / 1000 → False) (hk1 : 1 ≤ k),
-    False := by
-  intro a b h c e k s t ε g u C r R E δ YY X Y_v Z P nu v w x_ F B_old H_v Nn Dn hge hq hJ hs H
-    hm1ne hK2S hSZS hFar hs1_ne hε_pos hg_pos hne_g hu_pos hE_pos hR1 hE_lt1 hδ_nn hYY_pos hBY hYB
-    hYH hBB hBH hP_BH hNn_pos hw_ub hw_pos hε_lt hrh_lt hD_lb close hk1
+        (g * (h * (1 + e) - k * (1 - b)) + e * (k * a - h * c)))
+      (hs1_ne : s - 1 ≠ 0) (hε_pos : 0 < ε) (hg_pos : 0 < g) (hne_g : 1 + c - k ≠ 0)
+      (hu_pos : 0 < u) (hE_pos : 0 < E) (hR1 : 1 < R) (hE_lt1 : E < 1) (hδ_nn : 0 ≤ δ)
+      (hε_lt : 1 / (s - 1) < 79 / 1000) (hrh_lt : (a - h) * (1 / (s - 1)) - h < 112 / 100)
+      (hk1 : 1 ≤ k),
+    k < 1038 / 1000 ∧ R < 326 / 100 := by
+  intro a b h c e k s t ε g u C r R E δ YY X Y_v Z P nu v w x_ F B_old H_v Nn Dn hge hq hJ hs H hm1ne
+    hK2S hSZS hFar hs1_ne hε_pos hg_pos hne_g hu_pos hE_pos hR1 hE_lt1 hδ_nn hε_lt hrh_lt hk1
   · -- Branch 2: 1 ≤ k
     have hkR_gt_u : u < k * R := by
       have hK_eq : k * a - h * c = h * (1 + g * (k * R / u - 1)) := by
@@ -2514,33 +2438,13 @@ private lemma a28w_one_le_k {x : Fin 7 → ℝ³} {N : NF29 x} (hAK : WallAK.Wal
       rw [← hLHS_id, ← hRHS_id]; exact h1'
     obtain ⟨hk_lt, hR_lt⟩ := a28_rate_ge hge H.hh hk1 hε_pos hε_lt hE_pos hE_lt1 hδ_nn
       hR1 hrh_lt hkR_gt_u hkR_lt_u1 (hAK hs hq hJ hm1ne hk1).2 hfar_wall_sc
-    have hfar_ge_sc : u ^ 2 * Nn ≤ k * u * Dn + k ^ 2 * w ^ 2 / 4 := by
-      have hF_eq' : F = B_old + (u * x_) • Y_v := by
-        dsimp only [B_old]
-        have hx_m : g * nu + e = u * x_ := by dsimp only [x_, u, E, ε]; field_simp [hs1_ne, hne_g]
-        rw [hx_m]; module
-      have hdot : ⟪F, F⟫ - k * ⟪F, P⟫ = (u ^ 2 * Nn - k * u * Dn + u * x_ * (u * x_ - k * w)) * YY := by
-        rw [hF_eq', hP_BH]
-        simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right,
-                   hBY, hYB, hYH, hBH, hBB, show ⟪Y_v, Y_v⟫ = YY from rfl]; ring
-      have hraw : ⟪F, F⟫ - k * ⟪F, P⟫ ≤ 0 := by linarith only [hfge_raw hk1]
-      rw [hdot] at hraw
-      have hle : u ^ 2 * Nn - k * u * Dn + u * x_ * (u * x_ - k * w) ≤ 0 := by
-        exact nonpos_of_mul_nonpos_left hraw hYY_pos
-      have hsq : -u * x_ * (u * x_ - k * w) ≤ k ^ 2 * w ^ 2 / 4 := by
-        linarith only [sq_nonneg (u * x_ - k * w / 2)]
-      linarith only [hle, hsq]
-    have hC_eq : C = u - ε := by dsimp only [C, u, g]; ring
-    have hexc := a28_excursion_ge hge hk1 hk_lt hε_pos hC_eq hw_pos hw_ub hD_lb hNn_pos rfl hfar_ge_sc
-    exact close hR_lt (fun _ => hkR_lt_u1)
-      k ((11 : ℝ) / 1000) ((160 : ℝ) / 1000) (max_eq_right hk1).symm (by linarith only [hk1]) hδ_nn hexc
-      (Or.inr ⟨hk1, hk_lt.le, rfl, rfl⟩)
+    exact ⟨hk_lt, hR_lt⟩
 
 set_option maxHeartbeats 1200000 in
 /-- **`wallA28_ofT`**: on the main side, off ties, `-N.a0 < 28`
     on BOTH sides of `k = 1`, without the tie guard `t c ≠ s e`. Uses `WallA64.a64_basic`,
-    `a28_scale`, `a28_rate_lt`/`ge`, `a28_excursion_lt`/`ge`, `a28_needle_close`, `WallAKNT`. -/
-theorem wallA28_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N)
+    `a28_scale`, `a28_rate_lt`/`ge`, `NeedleMotion.a28_needle_motion`, `WallAKNT`. -/
+theorem wallA28_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N)
     (ht : N.t < 1)
     (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N)
     (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
@@ -2565,7 +2469,9 @@ theorem wallA28_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.imag
     (hE01 : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
       (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
         (1 - N.t) * -N.a0 ≤ N.s * (N.b0 + N.h0))
-    (hAK : WallAK.WallAKNT N) :
+    (hAK : WallAK.WallAKNT N) (hBK1 : BranchK1.WallBranchK1NT N)
+    (hHyp : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+      (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 → N.h2 < 1 → G10.Par.Hyp (WallG10.parOf N)) :
     WallA28NT N := by
   intro hs hq hJ hm1ne
   by_contra hge; push Not at hge
@@ -2747,27 +2653,25 @@ theorem wallA28_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsNopert (univ.imag
     a28w_D_lb N hOAP_raw hge hq hJ hs ht H h1 hm1ne hE01 hs1_pos hs1_ne hε_pos hg_pos hne_g hu_pos
       hδ_nn hE_eq_u hYY_pos hCP_raw hYP hBY hHY hYH hBH hHH hZ_BH hX_BH' hP_BH hnu_eq hεE hUY_raw_sc
       hOB_sc hD_lb_ex hw_pos hv_ub_a hz_le_1d
-  -- Case split: k < 1 vs 1 ≤ k
-  have hYT_norm : w ≤ R * x_ := by rwa [hR_eq_sc] at hYT_sc
-  have close (hR_lt : R < (326 : ℝ) / 100) (hkR_lt_u1 : 1 ≤ k → k * R < u + 1) :=
-    a28_needle_close N hN LtN hge H.hh h1 H.hk H.he hs hhk hck hYY_pos
-      rfl rfl rfl rfl rfl rfl rfl rfl rfl hNn_pos hDn_pos hpn_pos hN_le_D hN_le_w
-      hD_lb_945 hD_lb_ex hN_cy_le_w hw_pos hw_ub hv_ub_a hx_pos hx_le_w
-      hUY_raw_sc (by convert hz_le_1d using 1)
-      hr_h hε_lt hR1 hR_lt hkR_lt_u1 hD_le_RN hRD_le_L hL_le_Rstar
-      hE_lt1 hJ_pos hYT_norm hXP_pos hAC_sc
-      (by simpa only [show (a - h) * (1 / (s - 1)) / h = R by rfl,
-                      show (a - h) * (1 / (s - 1)) = r by rfl,
-                      show (c - k) * (1 / (s - 1)) = C by rfl,
-                      show e / ((1 + c - k) * (1 / (s - 1))) = E by rfl] using hOA_sc)
-  rcases lt_or_ge k 1 with hk1 | hk1
-  exact a28w_k_lt_one hW18_raw hflt_raw hge hq hJ hs H h1 hhk hm1ne hK2S hs1_ne hε_pos hg_pos hne_g
-    hu_pos hE_pos hR1 hr_pos hE_lt1 hδ_nn hYY_pos hBY hYB hHY hYH hBB hBH hHB hHH hZ_BH hX_BH' hP_BH
-    hnu_eq hNn_pos hYT_sc hx_pos hw_ub hN_le_w hN_le_D hD_lb_ex hD_le_RN hRD_le_L hD_Ckw hw_pos
-    hDn_pos hR_eq_sc hL_le_Rstar hε_lt hrh_lt hr_lt hδ_lt hD_lb hzv_gt hzv_ge_aw hdenom hv_ub_a
-    hOA_sc close hk1
-  exact a28w_one_le_k hAK hfge_raw hge hq hJ hs H hm1ne hK2S hSZS hFar hs1_ne hε_pos hg_pos hne_g
-    hu_pos hE_pos hR1 hE_lt1 hδ_nn hYY_pos hBY hYB hYH hBB hBH hP_BH hNn_pos hw_ub hw_pos hε_lt
-    hrh_lt hD_lb close hk1
+  -- Bounds for `k` and `R`: `k < 1` or `1 ≤ k`
+  have hlt (hk1 : k < 1) : 884 / 1000 < k ∧ R < 326 / 100 :=
+    a28w_k_lt_one hW18_raw hge hq hJ hs H h1 hhk hm1ne hK2S hs1_ne hε_pos hg_pos hne_g
+      hu_pos hE_pos hR1 hr_pos hE_lt1 hδ_nn hYY_pos hBY hYB hHY hBB hHB hZ_BH hX_BH' hnu_eq hNn_pos
+      hx_pos hN_le_w hD_lb_ex hD_le_RN hRD_le_L hD_Ckw hw_pos hDn_pos hε_lt hrh_lt hδ_lt hzv_gt
+      hzv_ge_aw hdenom hv_ub_a hOA_sc hk1
+  have hge1 (hk1 : 1 ≤ k) : k < 1038 / 1000 ∧ R < 326 / 100 :=
+    a28w_one_le_k hAK hge hq hJ hs H hm1ne hK2S hSZS hFar hs1_ne hε_pos hg_pos hne_g
+      hu_pos hE_pos hR1 hE_lt1 hδ_nn hε_lt hrh_lt hk1
+  have hkR : 884 / 1000 < k ∧ R < 326 / 100 := by
+    rcases lt_or_ge k 1 with hk1 | hk1
+    · exact hlt hk1
+    · exact ⟨by linarith only [hk1], (hge1 hk1).2⟩
+  have hR : NeedleMotion.NeedleRows N :=
+    NeedleMotion.needleRows_of_core N hCR hs hq hJ hm1ne hha hck hhk h1 H.he (hK2S hs hq hJ hm1ne).1
+      (hδ_of hs hq hJ hm1ne) (by linarith only [hgn.1, H.ht]) ht hCP_raw hBC_raw
+  exact hN.2 (NeedleMotion.a28_needle_motion hR H.hb hge hε_lt hR1 hkR.2 hkR.1 (by rw [sub_div]; exact hw_ub)
+    (fun hk1 => ⟨hHyp hs hq hJ hm1ne hk1, hE01 hs hq hJ hm1ne⟩)
+    (fun hk1 => ⟨(hge1 hk1).1.le, hBK1 hs hq hJ hm1ne hk1, hSZS hs hq hJ hm1ne hk1, (hAK hs hq hJ hm1ne hk1).2,
+      hFar hs hq hJ hm1ne hk1, hfge_raw hk1⟩)).isLocallyRupert
 
 end Minimality.H29.WallA28

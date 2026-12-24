@@ -30,7 +30,7 @@ section geom
 variable {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ}
 
 /-- The rim 0143 at `D = x2 - x3`, for `0 ≤ J`. -/
-theorem rowsD (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (L : Lt N a b h c e k s t)
+theorem rowsD (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (L : Lt N a b h c e k s t)
     (H : Cvx a b h c e k s t) (hg : 0 < 1 + c - k) (hah : h < a) (hJ : h * c ≤ a * (k - 1)) :
     ⟪x 0 - x 1, x 2 - x 3⟫ ≤ 0 ∧ ⟪x 4 - x 1, x 2 - x 3⟫ ≤ 0 ∧ 0 ≤ ⟪x 3 - x 4, x 2 - x 3⟫ := by
   have hk1 : 0 < k - 1 := pos_of_mul_pos_right ((mul_pos H.hh H.hc).trans_le hJ) H.ha.le
@@ -119,7 +119,7 @@ theorem belowJ (N : NF29 x) (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
   linarith
 
 /-- The rim 1235 at `Q`, for `L ≤ 0`. -/
-theorem rowsQ (N : NF29 x) (hN : IsNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (L : Lt N a b h c e k s t)
+theorem rowsQ (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (L : Lt N a b h c e k s t)
     (H : Cvx a b h c e k s t) (hg : 0 < 1 + c - k) (hhk : h < k)
     (hNn : 0 < t * (k * a - h * c) + (s - 1) * (k * b + h * e)) (hL : s * (k * b + h * e) - (1 - t) * (k * a - h * c) ≤ 0) :
     0 ≤ ⟪x 2 - x 3, QQ x h k⟫ := by
@@ -185,7 +185,7 @@ def WallJN (N : NF29 x) : Prop :=
   -N.a0 * (1 - N.h2) ≤ -N.a2 * (1 - N.h0) → N.h0 < N.h2 → N.h0 * -N.a2 ≤ -N.a0 * (N.h2 - 1) →
     N.t * -N.a2 = N.s * -N.b2 ∨ (N.s < 1 ∧ N.a2 + N.h2 = 1) ∨ N.t * (N.h2 * -N.a0 - N.h0 * -N.a2) + (N.s - 1) * (N.h2 * N.b0 + N.h0 * -N.b2) ≤ 0
 
-theorem wallJ_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N) (ht1 : N.t < 1) (hgl : N.a2 + N.h2 ≤ 1)
+theorem wallJ_of (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N) (ht1 : N.t < 1) (hgl : N.a2 + N.h2 ≤ 1)
     (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) : WallJN N := by
   intro hq hhk hJ
   by_contra hne

@@ -337,8 +337,8 @@ theorem isRupert_iff_of_card_le_six (V : Finset ℝ³) (hV : V.card ≤ 6) :
 /-! ### Every 7-vertex nopert is simplicial: the case split
 
 `anySevenVertexNopertIsSimplicial` proves `AnySevenVertexNopertIsSimplicial` (`MainTheorem.lean`)
-down to the combinatorial types. For all types except 29 the solid is even locally Rupert
-(`type29_of_not_isLocallyRupert`). General steps: at most 6 points (`Minimality.isLocallyRupert_of_card_le_six`), a
+down to the combinatorial types. The solid is even locally Rupert
+(`isLocallyRupert_of_face_ne_three`). General steps: at most 6 points (`Minimality.isLocallyRupert_of_card_le_six`), a
 point inside the hull of the others (`isLocallyRupert_of_mem_convexHull_erase`), faces of 5 or more
 vertices (Theorem A, `facet_card_le_four_of_isLocalNopert`), a 2-dimensional extreme face is a facet
 (`Minimality.exists_facet_of_isExtreme`, `Minimality/FaceBridge.lean`), and the classification into
@@ -833,13 +833,15 @@ theorem type29_of_not_isLocallyRupert (V : Finset ℝ³) (hcard : V.card ≤ 7)
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))
   · exact h29 rfl  -- type 29
 
-/-- **Every 7-vertex nopert is simplicial**: `type29_of_not_isLocallyRupert`, and type 29. -/
-theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := by
+/-- **A solid with at most 7 points and a non-triangular face is locally Rupert**: `type29_of_not_isLocallyRupert`,
+and type 29. -/
+theorem isLocallyRupert_of_face_ne_three (V : Finset ℝ³) (hcard : V.card ≤ 7)
+    (hsol : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) (face : Set ℝ³)
+    (hface : IsExtreme ℝ (convexHull ℝ (V : Set ℝ³)) face ∧ (affineSpan ℝ face).finDim = 2 ∧ Convex ℝ face)
+    (hne : (face.extremePoints ℝ).ncard ≠ 3) : IsLocallyRupert V := by
   classical
-  intro V hcard hsol hnR face hface
-  by_contra hne
-  obtain ⟨x, hx, rfl, hR⟩ :=
-    type29_of_not_isLocallyRupert V hcard hsol (fun h => hnR h.isRupert) face hface hne
+  by_contra hnR
+  obtain ⟨x, hx, rfl, hR⟩ := type29_of_not_isLocallyRupert V hcard hsol hnR face hface hne
   -- type 29: the octahedron `O = K − 6` with the cap `6` (`Minimality.type29_cap`) has the normal form `N`.
   -- Class K1 on the obtuse corner `OB6` (all three face angles at vertex 6 non-acute), off the stratum `Z` where they are
   -- right, is `Minimality.H29.type29_K1_OB6_false`; everything else is one SAT core and the Slide Lemma
@@ -847,10 +849,16 @@ theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := b
   have hvert : ∀ v ∈ Finset.univ.image x,
       v ∉ convexHull ℝ (((Finset.univ.image x).erase v : Finset ℝ³) : Set ℝ³) := fun v hv hin =>
     hnR (Minimality.isLocallyRupert_of_mem_convexHull_erase
-      (by rw [Finset.card_image_of_injective _ hx]; simp) hsol hv hin).isRupert
+      (by rw [Finset.card_image_of_injective _ hx]; simp) hsol hv hin)
   obtain ⟨F, hd⟩ := Minimality.type29_cap hx hvert hR
-  exact Minimality.H29K.SAT.type29_false (Minimality.IsCap29.toNF29 hx F hd)
-    ((isNopert_iff _).2 ⟨hsol, hnR⟩) hnR
+  exact hnR (Minimality.H29K.SAT.isLocallyRupert_type29 (Minimality.IsCap29.toNF29 hx F hd)
+    ((isLocalNopert_iff _).2 ⟨hsol, hnR⟩).1)
+
+/-- **Every 7-vertex nopert is simplicial** (`isLocallyRupert_of_face_ne_three`). -/
+theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := by
+  intro V hcard hsol hnR face hface
+  by_contra hne
+  exact hnR (isLocallyRupert_of_face_ne_three V hcard hsol face hface hne).isRupert
 
 end
 

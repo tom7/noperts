@@ -428,22 +428,22 @@ private theorem lexAny_tie_g43 (N : NF29 x) (hb0 : 0 < N.b0) (hC : CellT1Slab N)
 
 /-! ### The cell closes, off the residue stratum -/
 
-theorem residueT1_of_cellT1Slab (N : NF29 x) (hN : IsNopert (univ.image x)) (hb0 : 0 < N.b0)
+theorem residueT1_of_cellT1Slab (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hb0 : 0 < N.b0)
     (hOB : OB6 x) (hC : CellT1Slab N) : ResidueT1 N := by
   by_cases hT : TieT1 N
   · by_cases ht1 : 1 < N.t
-    · exact absurd (Minimality.Gen.lexAny_isRupert _ N.inj (lexAny_tie_t_gt N hb0 hC ht1 hT)) hN.2
+    · exact absurd (Minimality.Gen.lexAny_isLocallyRupert _ N.inj (lexAny_tie_t_gt N hb0 hC ht1 hT)) hN.2
     · have ht : N.t = 1 := le_antisymm (not_lt.1 ht1) hC.2.1
       refine ⟨ht, hT.1, ?_, ?_, (tie_right_angles N hOB hC hT ht).1, (tie_right_angles N hOB hC hT ht).2⟩
       · by_contra hneg
-        exact hN.2 (Minimality.Gen.lexAny_isRupert _ N.inj
+        exact hN.2 (Minimality.Gen.lexAny_isLocallyRupert _ N.inj
           (lexAny_tie_g43 N hb0 hC hT.1 (not_le.1 hneg)))
       · by_contra hneg
-        exact hN.2 (Minimality.Gen.lexAny_isRupert _ N.inj
+        exact hN.2 (Minimality.Gen.lexAny_isLocallyRupert _ N.inj
           (lexAny_tie_g45 N hb0 hC hT.1 (not_le.1 hneg)))
   · rcases V8_leaf N hb0 hOB hC hT with h | h
-    · exact absurd (h29g_lin_isRupert N.facets h) hN.2
-    · exact absurd (h29g_lin_isRupert N.facets h) hN.2
+    · exact absurd (h29g_lin_isLocallyRupert N.facets h) hN.2
+    · exact absurd (h29g_lin_isLocallyRupert N.facets h) hN.2
 
 /-! ### Satisfiability (raw shape coordinates `(a0, b0, h0, a2, b2, h2, s, t)`) -/
 

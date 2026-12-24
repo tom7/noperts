@@ -101,7 +101,7 @@ private theorem rim12364 (N : NF29 x) {q q2 q3 : ℝ³}
       | (simp at m1 m2 m3 m4; exact key_not_rev z46 z46' m4)
 
 /-- **`C.P ≤ 0`**, via `PRows.exchange2` + `(1 - t) * K < s * κ`. -/
-theorem CP_nonpos (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
+theorem CP_nonpos (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (hs1 : 1 < s)
     (hhk : h < k) (hah : h < a) (hHM : k * b + h * e < a * e + b * c)
@@ -160,7 +160,7 @@ theorem CP_nonpos (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
   · exact hcp
 
 /-- **`U.C < 0`**, via the lex view `(-C, U, B)` on rim `12364`. -/
-theorem UC_neg (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
+theorem UC_neg (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x)
     (hZ : ¬ Z29 x) (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (ht1 : t < 1) (hg : 0 < 1 + c - k)
     (hL : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c))
@@ -211,7 +211,7 @@ theorem UC_neg (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
       simp only [inner_neg_right]
       linarith
     exact neg_of_mul_neg_right (by linarith [mul_pos H.ht hCC]) hS.le
-  refine hN.2 (Minimality.Gen.lexAny_isRupert _ N.inj (rim12364 N
+  refine hN.2 (Minimality.Gen.lexAny_isLocallyRupert _ N.inj (rim12364 N
     (q := -(x 5 - x 6)) (q2 := x 3 - x 6) (q3 := x 4 - x 6) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_))
   · rw [FC 0]; refine mul_neg_of_pos_of_neg hD ?_; simp [ffp]; linarith
   · rw [FC 1]; refine mul_neg_of_pos_of_neg hD ?_; simp [ffp]; linarith [mul_pos H.hs H.hh]
@@ -337,7 +337,7 @@ private theorem rim02365L (N : NF29 x) {q : ℝ³} (f0 : ⟪(s0x_fac29 N.facets)
       linarith only [z36, m4, z23, m3, z65]
 
 /-- `rowUY'` with `q ≤ 0`. -/
-private theorem rowUY0 (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b h c e k s t)
+private theorem rowUY0 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (L : Lt N a b h c e k s t)
     (hs1 : 0 < s - 1) (hg : 0 < 1 + c - k) (hq : a * (1 - k) - c * (1 - h) ≤ 0)
     (hCY : 0 < ⟪x 5 - x 6, x 5 - x 1⟫) (hDY : ⟪x 2 - x 3, x 5 - x 1⟫ < 0) :
     0 ≤ ⟪x 3 - x 6, x 5 - x 1⟫ := by
@@ -345,7 +345,7 @@ private theorem rowUY0 (N : NF29 x) (hN : IsNopert (univ.image x)) (L : Lt N a b
   push Not at hu
   have hD := stageG_D2pos N
   simp only [inner_sub_left (x _) (x _) (x 5 - x 1)] at hu hCY hDY
-  refine hN.2 (Minimality.Gen.lexAny_isRupert (s0x_fac29 N.facets) N.inj (rim02365L N (q := x 5 - x 1)
+  refine hN.2 (Minimality.Gen.lexAny_isLocallyRupert (s0x_fac29 N.facets) N.inj (rim02365L N (q := x 5 - x 1)
     (edge_neg _ 0 (by decide) (by decide)) (edge_zero _ 1 (by decide) (by decide)) ?_
     (edge_pos _ 3 (by decide) (by decide)) (edge_neg _ 4 (by decide) (by decide))
     (edge_zero _ 5 (by decide) (by decide)) ?_ ?_ (edge_pos _ 8 (by decide) (by decide))
@@ -382,7 +382,7 @@ open Minimality.H29.WallGN
 
 variable {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ}
 
-theorem wallGN_signs0 (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
+theorem wallGN_signs0 (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x)
     (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (G : GuardT a b h c e k s t)
     (hL : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c))
@@ -508,7 +508,7 @@ variable {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ}
 
 /-- **`Y.P > 0`, `C.Y > 0`, `D.Y < 0`, `U.Y ≥ 0`, `U.B < 0`, `a > h * s`**.
     Works for all `m1` (both `m1 > 0` via `rowsT'` and `m1 ≤ 0` via `rowsT`). -/
-theorem wallGN_signs (N : NF29 x) (hN : IsNopert (univ.image x)) (hOB : OB6 x)
+theorem wallGN_signs (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hOB : OB6 x)
     (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (G : GuardT a b h c e k s t)
     (hL : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c))

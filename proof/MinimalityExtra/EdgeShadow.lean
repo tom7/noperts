@@ -20,7 +20,8 @@ collinear images and no two have the same depth. Then the rim is a strictly conv
 vertex of the rim is higher than both of its neighbors, then `V` has an inward first-order motion. The
 rim does not have to be listed: The condition is about the pairs `RimEdge V w x y`.
 
-**The shadow along an edge** (`hasInwardMotion_of_edgeShadow`). Let the shadow along the edge `pq` be a triangle
+**The shadow along an edge** (`hasInwardMotion_of_edgeShadow`; `hasInwardMotion_of_cornerShadow` allows a corner with only
+one vertex `p`, for a view along any direction `d`). Let the shadow along the edge `pq` be a triangle
 `pab`, with no vertex below the side `ab`, and let `b` be higher than `a`. Tilt the view so that the
 side `pa` shows the lower chain of its face, the side `pb` the upper chain, and `ab` nothing but the
 points `a` and `b`. The lower chain is convex, so it has no peak between its ends. The upper chain is concave, so it
@@ -478,18 +479,18 @@ private theorem det3_coords (A B C n : ℝ³) (a1 b1 c1 a2 b2 c2 : ℝ) :
 theorem cross_smul_self (v : ℝ³) (r : ℝ) : cross v (r • v) = 0 := by
   ext i; fin_cases i <;> simp [cross] <;> ring
 
-/-- The shadow along `pq` is the triangle `pab`, no vertex is below the side `ab`, and `b` is higher than `a`.
-The coordinates `c v` of the vertices `v` are given. -/
-theorem hasInwardMotion_of_coords {V : Finset ℝ³} {p q a b : ℝ³} (hp : p ∈ V) (hq : q ∈ V) (ha : a ∈ V)
-    (hb : b ∈ V) (hD : det3 (a - p) (b - p) (q - p) ≠ 0)
+/-- The shadow along `d` is the triangle `pab`, no vertex is below the side `ab`, and `b` is higher than `a`.
+The coordinates `c v` of the vertices `v` are given. There may be one vertex `p` over its corner, or two. -/
+theorem hasInwardMotion_of_coords {V : Finset ℝ³} {p a b d : ℝ³} (hp : p ∈ V) (ha : a ∈ V)
+    (hb : b ∈ V) (hD : det3 (a - p) (b - p) d ≠ 0)
     (hline : ∀ x ∈ V, ∀ y ∈ V, ∀ z ∈ V, x ≠ y → x ≠ z → y ≠ z → cross (y - x) (z - x) ≠ 0)
     (c : ℝ³ → ℝ × ℝ × ℝ)
-    (hc : ∀ v ∈ V, v - p = (c v).1 • (a - p) + (c v).2.1 • (b - p) + (c v).2.2 • (q - p))
-    (hdom : ∀ v ∈ V, Dom (c v)) (hab : ⟪a, q - p⟫ < ⟪b, q - p⟫) : HasInwardMotion V := by
+    (hc : ∀ v ∈ V, v - p = (c v).1 • (a - p) + (c v).2.1 • (b - p) + (c v).2.2 • d)
+    (hdom : ∀ v ∈ V, Dom (c v)) (hab : ⟪a, d⟫ < ⟪b, d⟫) : HasInwardMotion V := by
   classical
   set A := a - p with hA
   set B := b - p with hB
-  set d := q - p with hd
+  have hd : d ≠ 0 := by rintro rfl; exact hD (by simp [det3])
   -- the orientation
   obtain ⟨σ, hσ, hσD⟩ : ∃ σ : ℝ, (σ = 1 ∨ σ = -1) ∧ σ * det3 A B d < 0 := by
     rcases lt_or_gt_of_ne hD with h | h
@@ -517,7 +518,6 @@ theorem hasInwardMotion_of_coords {V : Finset ℝ³} {p q a b : ℝ³} (hp : p �
     have g3 := (mul_eq_zero.1 f3).resolve_right hD
     exact Prod.ext (by linarith) (Prod.ext (by linarith) (by linarith))
   have cp : c p = (0, 0, 0) := huniq p hp _ (by simp)
-  have cq : c q = (0, 0, 1) := huniq q hq _ (by simp [hd])
   have ca : c a = (1, 0, 0) := huniq a ha _ (by simp [hA])
   have cb : c b = (0, 1, 0) := huniq b hb _ (by simp [hB])
   have cinj : ∀ x ∈ V, ∀ y ∈ V, c x = c y → x = y := by
@@ -527,11 +527,11 @@ theorem hasInwardMotion_of_coords {V : Finset ℝ³} {p q a b : ℝ³} (hp : p �
     exact sub_left_injective this
   -- the view
   let M : Finset ℝ³ := ((V ×ˢ V ×ˢ V).image fun t => σ • cross (t.2.1 - t.1) (t.2.2 - t.1)) ∪
-    (V ×ˢ V).image fun t => t.2 - t.1
+    insert d ((V ×ˢ V).image fun t => t.2 - t.1)
   have hM3 : ∀ x ∈ V, ∀ y ∈ V, ∀ z ∈ V, σ • cross (y - x) (z - x) ∈ M := fun x hx y hy z hz =>
     mem_union_left _ (mem_image.2 ⟨(x, y, z), by simp [hx, hy, hz], rfl⟩)
   have hM2 : ∀ x ∈ V, ∀ y ∈ V, y - x ∈ M := fun x hx y hy =>
-    mem_union_right _ (mem_image.2 ⟨(x, y), by simp [hx, hy], rfl⟩)
+    mem_union_right _ (mem_insert_of_mem (mem_image.2 ⟨(x, y), by simp [hx, hy], rfl⟩))
   obtain ⟨w, hpos, hgen⟩ := exists_generic_view M d ((2 : ℝ) • A - B)
   have hin : ∀ s t u : ℝ³, ⟪σ • cross s t, u⟫ = σ * det3 s t u := fun s t u => by
     rw [real_inner_smul_left]; rfl
@@ -596,29 +596,71 @@ theorem hasInwardMotion_of_coords {V : Finset ℝ³} {p q a b : ℝ³} (hp : p �
     have := hgen _ (hM2 x hx y hy) (sub_ne_zero.2 hne.symm)
     rw [inner_sub_left] at this
     exact this (by linarith)
-  have hpq : p ≠ q := by rintro rfl; exact hD (by simp [hd, det3])
-  have hd0 : 0 < ⟪d, w⟫ := by
-    apply hpos _ (hM2 p hp q hq)
-    left
-    exact real_inner_self_pos.2 (sub_ne_zero.2 hpq.symm)
+  have hd0 : 0 < ⟪d, w⟫ :=
+    hpos _ (mem_union_right _ (mem_insert_self _ _)) (Or.inl (real_inner_self_pos.2 hd))
   have hAB : ⟪A, w⟫ < ⟪B, w⟫ := by
     have := hpos _ (hM2 a ha b hb) (by left; rw [inner_sub_left]; linarith)
     rw [hA, hB, inner_sub_left, inner_sub_left]
     rw [inner_sub_left] at this
     linarith
   have hw0 : w ≠ 0 := by rintro rfl; simp at hd0
-  -- the points that are not on the lines through `p, q` and `a, b`
-  have hO : ∀ z ∈ V, z ≠ p → z ≠ q → 0 < 2 * (c z).2.1 + (c z).1 := by
-    intro z hz h1 h2
-    have D := hdom z hz
-    rcases (show 0 ≤ 2 * (c z).2.1 + (c z).1 by linarith [D.1, D.2.1]).lt_or_eq with h | h
-    · exact h
-    · exfalso
-      have e1 : (c z).1 = 0 := by linarith [D.1, D.2.1]
-      have e2 : (c z).2.1 = 0 := by linarith [D.1, D.2.1]
-      apply hline p hp q hq z hz hpq h1.symm h2.symm
-      rw [hc z hz, e1, e2, zero_smul, zero_smul, zero_add, zero_add]
-      exact cross_smul_self _ _
+  -- the first edge of the rim starts at `p`, or it is the edge between the two vertices over the corner
+  have hstart : ∃ e₁ e₂, RimEdge V (σ • w) e₁ e₂ ∧ (c e₁).1 = 0 ∧ (c e₂).1 = 0 := by
+    by_cases hq : ∃ q ∈ V, q ≠ p ∧ (c q).1 = 0 ∧ (c q).2.1 = 0
+    · obtain ⟨q, hq, hqp, q1, q2⟩ := hq
+      have hqd : q - p = (c q).2.2 • d := by rw [hc q hq, q1, q2]; module
+      have q3 : (c q).2.2 ≠ 0 := fun h => hqp (cinj q hq p hp (by rw [cp]; exact Prod.ext q1 (Prod.ext q2 h)))
+      have hO : ∀ z ∈ V, z ≠ p → z ≠ q → 0 < 2 * (c z).2.1 + (c z).1 := by
+        intro z hz h1 h2
+        have D := hdom z hz
+        refine lt_of_le_of_ne (by linarith [D.1, D.2.1]) fun h => ?_
+        have e1 : (c z).1 = 0 := by linarith [D.1, D.2.1]
+        have e2 : (c z).2.1 = 0 := by linarith [D.1, D.2.1]
+        apply hline p hp q hq z hz hqp.symm h1.symm h2.symm
+        rw [show z - p = ((c z).2.2 / (c q).2.2) • (q - p) by
+          rw [hqd, hc z hz, e1, e2, smul_smul, div_mul_cancel₀ _ q3]; module]
+        exact cross_smul_self _ _
+      rcases lt_or_gt_of_ne q3 with h | h
+      · refine ⟨q, p, ⟨hq, hp, hqp, fun z hz h1 h2 => hlex q hq p hp z hz (Or.inr ?_)⟩, q1, by rw [cp]⟩
+        rw [cp]
+        simp only [br, sec, q1, q2]
+        exact ⟨by ring, by linarith [mul_neg_of_neg_of_pos h (hO z hz h2 h1)]⟩
+      · refine ⟨p, q, ⟨hp, hq, hqp.symm, fun z hz h1 h2 => hlex p hp q hq z hz (Or.inr ?_)⟩, by rw [cp], q1⟩
+        rw [cp]
+        simp only [br, sec, q1, q2]
+        exact ⟨by ring, by linarith [mul_pos h (hO z hz h1 h2)]⟩
+    · push Not at hq
+      have pos2 : ∀ z ∈ V, z ≠ p → (c z).1 = 0 → 0 < (c z).2.1 := fun z hz h h1 =>
+        lt_of_le_of_ne (hdom z hz).2.1 (hq z hz h h1).symm
+      -- the neighbor of `p` on the upper chain: the steepest line
+      obtain ⟨z, hz, hmax⟩ := exists_max_image (V.filter fun z => (c z).1 = 0 ∧ z ≠ p)
+        (fun z => (c z).2.2 / (c z).2.1) ⟨b, by
+          refine mem_filter.2 ⟨hb, by rw [cb], ?_⟩
+          rintro rfl; rw [cp] at cb; simp at cb⟩
+      obtain ⟨hzV, z1, hzp⟩ := mem_filter.1 hz
+      have z2 := pos2 z hzV hzp z1
+      refine ⟨p, z, ⟨hp, hzV, hzp.symm, fun t ht h1 h2 => hlex p hp z hzV t ht ?_⟩, by rw [cp], z1⟩
+      rw [cp]
+      simp only [br, sec, z1]
+      rcases (hdom t ht).1.lt_or_eq with t1 | t1
+      · left; linarith [mul_pos z2 t1]
+      · right
+        have t2 := pos2 t ht h1 t1.symm
+        have h3 := hmax t (mem_filter.2 ⟨ht, t1.symm, h1⟩)
+        rw [div_le_div_iff₀ t2 z2] at h3
+        refine ⟨by rw [← t1]; ring, ?_⟩
+        rw [← t1]
+        have h4 : (c t).2.2 * (c z).2.1 ≠ (c z).2.2 * (c t).2.1 := by
+          intro h4
+          apply hline p hp z hzV t ht hzp.symm h1.symm h2.symm
+          rw [show t - p = ((c t).2.1 / (c z).2.1) • (z - p) by
+            rw [hc t ht, hc z hzV, z1, ← t1, show (c t).2.2 = (c t).2.1 / (c z).2.1 * (c z).2.2 by
+              field_simp; linarith]
+            simp only [zero_smul, zero_add, smul_add, smul_smul]
+            rw [div_mul_cancel₀ _ z2.ne']]
+          exact cross_smul_self _ _
+        have := lt_of_le_of_ne h3 h4
+        linarith
   have hE : ∀ y ∈ V, y ≠ a → 0 < (c y).1 → (c y).1 + (c y).2.1 = 1 → 0 < (c y).2.2 := by
     intro y hy h1 h2 h3
     refine lt_of_le_of_ne ((hdom y hy).2.2.2 h3) fun h => ?_
@@ -643,18 +685,13 @@ theorem hasInwardMotion_of_coords {V : Finset ℝ³} {p q a b : ℝ³} (hp : p �
     have h3 := hdep y hy
     have h4 := hdep top htopV
     exact hdinj y hy top htopV hne (by linarith)
-  refine hasInwardMotion_of_localPeaks (p := p) (q := q) (r := a) (top := top) hσ hw0 ?_
-    ⟨hp, hq, hpq, fun z hz h1 h2 => ?_⟩ ha ?_ ?_ ?_
+  obtain ⟨e₁, e₂, hstart, he₁, he₂⟩ := hstart
+  refine hasInwardMotion_of_localPeaks (p := e₁) (q := e₂) (r := a) (top := top) hσ hw0 ?_ hstart ha ?_ ?_ ?_
   · intro x hx y hy z hz h1 h2 h3 h0
     apply hgen _ (hM3 x hx y hy z hz) (smul_ne_zero hσ0 (hline x hx y hy z hz h1 h2 h3))
     rw [hin, h0, mul_zero]
-  · apply hlex p hp q hq z hz
-    right
-    rw [cp, cq]
-    simp only [br, sec]
-    exact ⟨by ring, by linarith [hO z hz h1 h2]⟩
-  · rintro rfl; rw [cp] at ca; simp at ca
-  · rintro rfl; rw [cq] at ca; simp at ca
+  · rintro rfl; rw [ca] at he₁; simp at he₁
+  · rintro rfl; rw [ca] at he₂; simp at he₂
   · intro x y z hxy hyz hyt
     by_contra hcon
     push Not at hcon
@@ -766,17 +803,17 @@ theorem exists_coords {A B C : ℝ³} (h : det3 A B C ≠ 0) (v : ℝ³) :
   simp only [smul_smul, inv_mul_cancel₀ h, one_smul, smul_add] at this
   simpa only [div_eq_inv_mul] using this
 
-/-- The shadow along `pq` is the triangle `pab`, no vertex is below the side `ab`, and `a` and `b` have different
-heights. It is enough that no three points of `V` are on a line. -/
-theorem hasInwardMotion_of_edgeShadow {V : Finset ℝ³} {p q a b : ℝ³} (hp : p ∈ V) (hq : q ∈ V)
-    (ha : a ∈ V) (hb : b ∈ V) (hD : det3 (a - p) (b - p) (q - p) ≠ 0)
+/-- The shadow along `d` is the triangle `pab`, no vertex is below the side `ab`, and `a` and `b` have different
+heights. The vertex `p` may be the only one over its corner. It is enough that no three points of `V` are on a line. -/
+theorem hasInwardMotion_of_cornerShadow {V : Finset ℝ³} {p a b d : ℝ³} (hp : p ∈ V)
+    (ha : a ∈ V) (hb : b ∈ V) (hD : det3 (a - p) (b - p) d ≠ 0)
     (hline : ∀ x ∈ V, ∀ y ∈ V, ∀ z ∈ V, x ≠ y → x ≠ z → y ≠ z → cross (y - x) (z - x) ≠ 0)
-    (hV : ∀ v ∈ V, ∃ x y z : ℝ, v - p = x • (a - p) + y • (b - p) + z • (q - p) ∧
+    (hV : ∀ v ∈ V, ∃ x y z : ℝ, v - p = x • (a - p) + y • (b - p) + z • d ∧
       0 ≤ x ∧ 0 ≤ y ∧ x + y ≤ 1 ∧ (x + y = 1 → 0 ≤ z))
-    (hab : ⟪a - b, q - p⟫ ≠ 0) : HasInwardMotion V := by
+    (hab : ⟪a - b, d⟫ ≠ 0) : HasInwardMotion V := by
   classical
   have hV' : ∀ v : ℝ³, ∃ c : ℝ × ℝ × ℝ, v ∈ V →
-      v - p = c.1 • (a - p) + c.2.1 • (b - p) + c.2.2 • (q - p) ∧ Dom c := by
+      v - p = c.1 • (a - p) + c.2.1 • (b - p) + c.2.2 • d ∧ Dom c := by
     intro v
     by_cases hv : v ∈ V
     · obtain ⟨x, y, z, h, h'⟩ := hV v hv
@@ -785,13 +822,22 @@ theorem hasInwardMotion_of_edgeShadow {V : Finset ℝ³} {p q a b : ℝ³} (hp :
   choose c hc using hV'
   rw [inner_sub_left] at hab
   rcases lt_or_gt_of_ne hab with h | h
-  · exact hasInwardMotion_of_coords hp hq ha hb hD hline c (fun v hv => (hc v hv).1)
+  · exact hasInwardMotion_of_coords hp ha hb hD hline c (fun v hv => (hc v hv).1)
       (fun v hv => (hc v hv).2) (by linarith)
-  · refine hasInwardMotion_of_coords hp hq hb ha (by rw [det3_swap]; exact neg_ne_zero.2 hD) hline
+  · refine hasInwardMotion_of_coords hp hb ha (by rw [det3_swap]; exact neg_ne_zero.2 hD) hline
       (fun v => ((c v).2.1, (c v).1, (c v).2.2)) (fun v hv => ?_) (fun v hv => ?_) (by linarith)
     · rw [(hc v hv).1]; module
     · obtain ⟨h1, h2, h3, h4⟩ := (hc v hv).2
       exact ⟨h2, h1, by simp only; linarith, fun e => h4 (by simp only at e; linarith)⟩
+
+/-- The same along an edge `pq`. -/
+theorem hasInwardMotion_of_edgeShadow {V : Finset ℝ³} {p q a b : ℝ³} (hp : p ∈ V) (_ : q ∈ V)
+    (ha : a ∈ V) (hb : b ∈ V) (hD : det3 (a - p) (b - p) (q - p) ≠ 0)
+    (hline : ∀ x ∈ V, ∀ y ∈ V, ∀ z ∈ V, x ≠ y → x ≠ z → y ≠ z → cross (y - x) (z - x) ≠ 0)
+    (hV : ∀ v ∈ V, ∃ x y z : ℝ, v - p = x • (a - p) + y • (b - p) + z • (q - p) ∧
+      0 ≤ x ∧ 0 ≤ y ∧ x + y ≤ 1 ∧ (x + y = 1 → 0 ≤ z))
+    (hab : ⟪a - b, q - p⟫ ≠ 0) : HasInwardMotion V :=
+  hasInwardMotion_of_cornerShadow hp ha hb hD hline hV hab
 
 end Minimality.EdgeShadow
 

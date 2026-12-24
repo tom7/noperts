@@ -44,11 +44,6 @@ theorem lexAny_isLocallyRupert {m n : ℕ} {S : Fin m → Finset (Fin n)} {x : F
   rcases h with ⟨k, _, c, U, Dn, b, d1, d2, hk, hc, hcyc, hU, hD, hR⟩
   exact Minimality.LexCell.isLocallyRupert_of_lexCell hk F hx hc hcyc b d1 d2 hU hD hR
 
-/-- `lexAny_isLocallyRupert`, for `IsRupert`. -/
-theorem lexAny_isRupert {m n : ℕ} {S : Fin m → Finset (Fin n)} {x : Fin n → ℝ³}
-    (F : S0xFac m S x) (hx : Function.Injective x) (h : LexAny F) : IsRupert (univ.image x) :=
-  (lexAny_isLocallyRupert F hx h).isRupert
-
 /-- Generic tope split-pair view (`k ≥ 3`) for any `S0xFac` facet family. -/
 def SplitAny {m n : ℕ} {S : Fin m → Finset (Fin n)} {x : Fin n → ℝ³}
     (F : S0xFac m S x) : Prop :=

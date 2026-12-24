@@ -38,7 +38,7 @@ def Holds (N : NF29 x) (r : Row) : Prop :=
   ⟪x r.1.1, Y N (r.2 0) (r.2 1) (r.2 2)⟫ ≤ ⟪x r.1.2, Y N (r.2 0) (r.2 1) (r.2 2)⟫
 
 /-- A rim of at least four vertices that fails at a view of its closed cone has a failure mode there. -/
-theorem rim_mode (N : NF29 x) (hN : IsNopert (univ.image x)) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t)
+theorem rim_mode (N : NF29 x) (hN : IsLocalNopert (univ.image x)) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t)
     {m : ℕ} [NeZero m] (hm : 4 ≤ m) {cyc : ZMod m → Fin 7} (hc : Function.Injective cyc) {U D : Finset (Fin 9)}
     (hcyc : S0xCycUD s0x_S29 cyc U D) {v I : Fin 3 → ℝ}
     (hU : ∀ i ∈ U, 0 ≤ ffp a b h c e k s t (v 0) (v 1) (v 2) i ∧ 0 < ffp a b h c e k s t (I 0) (I 1) (I 2) i)
@@ -50,7 +50,7 @@ theorem rim_mode (N : NF29 x) (hN : IsNopert (univ.image x)) {a b h c e k s t : 
   have key : ∀ (w : Fin 3 → ℝ) (i : Fin 9), ⟪(s0x_fac29 N.facets).N i, Y N (w 0) (w 1) (w 2)⟫ =
       N.D ^ 2 * ffp a b h c e k s t (w 0) (w 1) (w 2) i := by
     intro w i; rw [inner_Y, ff_eq L]
-  refine hN.2 (Minimality.Gen.lexAny_isRupert _ N.inj (GenQuad.lexAny_of_clauses (s0x_fac29 N.facets) hm hc hcyc
+  refine hN.2 (Minimality.Gen.lexAny_isLocallyRupert _ N.inj (GenQuad.lexAny_of_clauses (s0x_fac29 N.facets) hm hc hcyc
     (Y N (v 0) (v 1) (v 2)) (Y N (I 0) (I 1) (I 2)) 0 (fun i hi => ?_) (fun i hi => ?_) ?_))
   · obtain ⟨h1, h2⟩ := hU i hi
     rw [key, key]

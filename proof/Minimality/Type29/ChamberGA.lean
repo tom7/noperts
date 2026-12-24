@@ -67,7 +67,7 @@ structure WallGA (a h c e k s t : ℝ) : Prop where
 def WallGAN (N : NF29 x) : Prop :=
   1 ≤ N.s → -N.a0 * (1 - N.h2) ≤ -N.a2 * (1 - N.h0) → N.h0 < N.h2 → WallGA (-N.a0) N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t
 
-theorem wallGA_of (N : NF29 x) (hN : IsNopert (univ.image x)) (hD : StageGDomain N) (hC : ¬ StageGCells N) (ht1 : N.t < 1)
+theorem wallGA_of (N : NF29 x) (hN : IsLocalNopert (univ.image x)) (hD : StageGDomain N) (hC : ¬ StageGCells N) (ht1 : N.t < 1)
     (hg : N.a2 + N.h2 ≤ 1) (hP : P1456N N) (hE36 : Edge36N N) (hA : ChamberHA.WallHAN N) : WallGAN N := by
   intro hs hq hhk
   have h1 := Minimality.SlabH0.h0_le_one N hN hD
