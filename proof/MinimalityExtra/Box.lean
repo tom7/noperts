@@ -39,13 +39,63 @@ instance (σ : ℕ) (X Y : Fin 8) : Decidable (Nb σ X Y) := by unfold Nb; infer
 
 def sl : List ℤ := [-1, 0, 1]
 
+private def all8 (f : Fin 8 → Bool) : Bool :=
+  f 0 && f 1 && f 2 && f 3 && f 4 && f 5 && f 6 && f 7
+
+private theorem all8_iff (f : Fin 8 → Bool) : all8 f = true ↔ ∀ i, f i = true := by
+  simp only [all8, Bool.and_eq_true, Fin.forall_fin_succ, IsEmpty.forall_iff, and_true, and_assoc]
+  rfl
+
+private def sokB (e0 e1 e2 : ℤ) (X Y : Fin 8) : Bool :=
+  all8 fun M => decide (M = X) || decide (M = Y) || all8 fun M' => decide (M' = X) || decide (M' = Y) ||
+    decide (0 < (cc0 X Y M + cc0 X Y M') * e0 ∨ 0 < (cc1 X Y M + cc1 X Y M') * e1 ∨
+      0 < (cc2 X Y M + cc2 X Y M') * e2)
+
+private theorem sokB_of {e0 e1 e2 : ℤ} {X Y : Fin 8} (h : Sok e0 e1 e2 X Y) :
+    sokB e0 e1 e2 X Y = true := by
+  refine (all8_iff _).2 fun M => ?_
+  by_cases h1 : M = X
+  · simp only [h1, decide_true, Bool.true_or]
+  by_cases h2 : M = Y
+  · simp only [h2, decide_true, Bool.true_or, Bool.or_true]
+  rw [decide_eq_false h1, decide_eq_false h2, Bool.false_or, Bool.false_or]
+  refine (all8_iff _).2 fun M' => ?_
+  by_cases h3 : M' = X
+  · simp only [h3, decide_true, Bool.true_or]
+  by_cases h4 : M' = Y
+  · simp only [h4, decide_true, Bool.true_or, Bool.or_true]
+  rw [decide_eq_false h3, decide_eq_false h4, Bool.false_or, Bool.false_or]
+  exact decide_eq_true (h M M' h1 h2 h3 h4)
+
+private def c0B (e0 e1 e2 : ℤ) : Bool :=
+  all8 fun X => all8 fun Y => decide (X = Y) || !sokB e0 e1 e2 X Y ||
+    all8 fun Z => decide (Y = Z) || decide (Z = X) || !sokB e0 e1 e2 Y Z
+
+private theorem c0B_all : ∀ e0 ∈ sl, ∀ e1 ∈ sl, ∀ e2 ∈ sl, (e0 = 0 ∨ e1 = 0 ∨ e2 = 0) →
+    c0B e0 e1 e2 = true := by decide +kernel
+
 theorem C0 : ∀ e0 ∈ sl, ∀ e1 ∈ sl, ∀ e2 ∈ sl, (e0 = 0 ∨ e1 = 0 ∨ e2 = 0) →
     ∀ X Y Z : Fin 8, X ≠ Y → Y ≠ Z → Z ≠ X → Sok e0 e1 e2 X Y → ¬ Sok e0 e1 e2 Y Z := by
-  decide +kernel
+  intro e0 h0 e1 h1 e2 h2 hz X Y Z hXY hYZ hZX s1 s2
+  have h := (all8_iff _).1 ((all8_iff _).1 (c0B_all e0 h0 e1 h1 e2 h2 hz) X) Y
+  rw [decide_eq_false hXY, sokB_of s1, Bool.not_true, Bool.false_or, Bool.false_or] at h
+  have h := (all8_iff _).1 h Z
+  rw [decide_eq_false hYZ, decide_eq_false hZX, sokB_of s2] at h
+  exact Bool.false_ne_true h
+
+private def c1B (e0 e1 e2 : ℤ) : Bool :=
+  all8 fun X => all8 fun Y => decide (X = Y) || !sokB e0 e1 e2 X Y ||
+    decide (Nb (tidx e0 e1 e2) X Y)
+
+private theorem c1B_all : ∀ e0 ∈ sl, ∀ e1 ∈ sl, ∀ e2 ∈ sl, e0 ≠ 0 → e1 ≠ 0 → e2 ≠ 0 →
+    c1B e0 e1 e2 = true := by decide +kernel
 
 theorem C1 : ∀ e0 ∈ sl, ∀ e1 ∈ sl, ∀ e2 ∈ sl, e0 ≠ 0 → e1 ≠ 0 → e2 ≠ 0 →
     ∀ X Y : Fin 8, X ≠ Y → Sok e0 e1 e2 X Y → Nb (tidx e0 e1 e2) X Y := by
-  decide +kernel
+  intro e0 h0 e1 h1 e2 h2 n0 n1 n2 X Y hXY s1
+  have h := (all8_iff _).1 ((all8_iff _).1 (c1B_all e0 h0 e1 h1 e2 h2 n0 n1 n2) X) Y
+  rw [decide_eq_false hXY, sokB_of s1, Bool.not_true, Bool.false_or, Bool.false_or] at h
+  exact of_decide_eq_true h
 
 
 def sl' : List ℤ := [-1, 1]
@@ -85,8 +135,32 @@ def W2 (σ : ℕ) (A x0 x1 : Fin 8) : Prop :=
 instance (σ : ℕ) (A x0 x1 : Fin 8) : Decidable (W2 σ A x0 x1) := by
   unfold W2; infer_instance
 
+private def stepB (σ : ℕ) (prev x : Fin 8) (f : Fin 8 → Bool) : Bool :=
+  all8 fun y => !decide (Nb σ x y ∧ y.val ≠ prev.val) || f y
+
+private theorem stepB_sound {σ : ℕ} {prev x : Fin 8} {f : Fin 8 → Bool} (h : stepB σ prev x f = true)
+    (y : Fin 8) (hy : Nb σ x y ∧ y.val ≠ prev.val) : f y = true := by
+  have := (all8_iff _).1 h y
+  simpa only [hy, decide_true, Bool.not_true, Bool.false_or, and_self, ne_eq,
+    not_false_eq_true] using this
+
+private def walkB (σ : ℕ) (A : Fin 8) : Bool :=
+  !decide (A.val ≠ σ ∧ A.val ≠ σ ^^^ 7) ||
+  all8 fun x0 => all8 fun x1 => !decide (Nb σ x0 x1) ||
+    stepB σ x0 x1 fun x2 => stepB σ x1 x2 fun x3 => stepB σ x2 x3 fun x4 => stepB σ x3 x4 fun x5 =>
+      decide (A = x0 ∨ A = x1 ∨ A = x2 ∨ A = x3 ∨ A = x4 ∨ A = x5)
+
+private theorem walkB_all : ∀ σ < 8, all8 (walkB σ) = true := by decide +kernel
+
 theorem Cwalk : ∀ σ < 8, ∀ A : Fin 8, (A.val ≠ σ ∧ A.val ≠ σ ^^^ 7) →
-    ∀ x0 x1 : Fin 8, Nb σ x0 x1 → W2 σ A x0 x1 := by decide +kernel
+    ∀ x0 x1 : Fin 8, Nb σ x0 x1 → W2 σ A x0 x1 := by
+  intro σ hσ A hA x0 x1 h01
+  have h := (all8_iff _).1 (walkB_all σ hσ) A
+  simp only [walkB, decide_eq_true hA, Bool.not_true, Bool.false_or] at h
+  have h := (all8_iff _).1 ((all8_iff _).1 h x0) x1
+  simp only [decide_eq_true h01, Bool.not_true, Bool.false_or] at h
+  intro x2 h2 x3 h3 x4 h4 x5 h5
+  exact of_decide_eq_true (stepB_sound (stepB_sound (stepB_sound (stepB_sound h x2 h2) x3 h3) x4 h4) x5 h5)
 
 
 theorem Cex' : ∀ σ < 8, ∀ A : Fin 8, (A.val ^^^ σ = 1 ∨ A.val ^^^ σ = 2 ∨ A.val ^^^ σ = 4) →

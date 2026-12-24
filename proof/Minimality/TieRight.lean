@@ -98,7 +98,7 @@ theorem tie_core_right {ι : Type*} (J : Finset ι) (l ζ M P X1 X2 T : ι → �
     rw [hμdef, mul_sum]
     refine sum_le_sum fun j hj => ?_
     have : η * κ ≤ ζ j * M j := mul_le_mul (hζ j hj) (hM j hj) hκ.le (hη.le.trans (hζ j hj))
-    nlinarith [hl j hj]
+    linarith only [mul_le_mul_of_nonneg_left this (hl j hj)]
   have hA : η * κ * μ ≤ δ * K * ν := by
     have e3 : -M3 ≤ K := (neg_le_abs M3).trans hM3
     have eb : -Mb ≤ K := (neg_le_abs Mb).trans hMb
@@ -116,7 +116,7 @@ theorem tie_core_right {ι : Type*} (J : Finset ι) (l ζ M P X1 X2 T : ι → �
   -- (B) E2 dotted with `p`
   have hζsum : ∑ j ∈ J, l j * ζ j ≤ Z * μ := by
     rw [hμdef, mul_sum]
-    exact sum_le_sum fun j hj => by nlinarith [hl j hj, hζZ j hj]
+    exact sum_le_sum fun j hj => by linarith only [mul_le_mul_of_nonneg_left (hζZ j hj) (hl j hj)]
   have sB : -(L * δ * Z * μ) ≤ ∑ j ∈ J, l j * ζ j * P j := by
     rw [hμdef, mul_sum, ← sum_neg_distrib]
     refine sum_le_sum fun j hj => ?_
@@ -124,7 +124,7 @@ theorem tie_core_right {ι : Type*} (J : Finset ι) (l ζ M P X1 X2 T : ι → �
     have h1 : l j * ζ j * (P j + L * δ) ≥ 0 := mul_nonneg (mul_nonneg (hl j hj) hz) (by linarith [hP j hj])
     have h2 : l j * (L * δ) * ζ j ≤ l j * (L * δ) * Z :=
       mul_le_mul_of_nonneg_left (hζZ j hj) (mul_nonneg (hl j hj) (mul_nonneg hL hδ.le))
-    nlinarith
+    linarith only [h1, h2]
   have hB : κ3 * P3 + κ2 * Pb ≤ L * Z * μ := by
     have : δ * (κ3 * P3 + κ2 * Pb) ≤ δ * (L * Z * μ) := by
       have e : δ * (κ3 * P3 + κ2 * Pb) = -(∑ j ∈ J, l j * ζ j * P j) := by linarith
@@ -146,7 +146,7 @@ theorem tie_core_right {ι : Type*} (J : Finset ι) (l ζ M P X1 X2 T : ι → �
   -- (D) `π3 = O(δ ν)`
   have hD : π3 * c3 ≤ (K + L * Z) * μ + L * δ * ν := by
     have : π3 * P3 ≤ π3 * (-c3) := mul_le_mul_of_nonneg_left hP3 h3
-    nlinarith
+    linarith only [this, hC, hB]
   set Q := ((K + L * Z) * a + L) / c3 with hQ
   have hπ3 : π3 ≤ δ * ν * Q := by
     have hKL : 0 ≤ K + L * Z := by positivity
@@ -176,10 +176,10 @@ theorem tie_core_right {ι : Type*} (J : Finset ι) (l ζ M P X1 X2 T : ι → �
         rw [show l j * ζ j * (P j + L * δ) = l j * (ζ j * (P j + L * δ)) by ring]
         exact mul_le_mul_of_nonneg_left e1 hW0
       have e4 : l j * (-K) ≤ l j * T j := mul_le_mul_of_nonneg_left hTj hlj
-      nlinarith
+      linarith only [e2, e3, e4, hLl]
     · have e4 : l j * (-(L * δ)) ≤ l j * T j := mul_le_mul_of_nonneg_left h2 hlj
       have : 0 ≤ W * (l j * ζ j * (P j + L * δ)) := mul_nonneg hW0 hq
-      nlinarith
+      linarith only [e4, this]
   have sT : -(L * δ) * μ - W * (∑ j ∈ J, l j * ζ j * P j + L * δ * ∑ j ∈ J, l j * ζ j) ≤
       ∑ j ∈ J, l j * T j := by
     have e : ∑ j ∈ J, (-(L * δ) * l j - W * (l j * ζ j * (P j + L * δ))) =
@@ -571,7 +571,7 @@ theorem tie_no_forces_right (V X : Finset ℝ³) (v a b a0 b1 m p : ℝ³) (nb0 
       have e2 : σ * ⟪a0 - a, tw v ε⟫ = σ * (a0 2 - a 2) + ε * (σ * ⟪a0 - a, v⟫) := hζε a0 ε
       rw [e1, e2, hδε, hc1def]
       have hεD : 0 ≤ ε * D := mul_nonneg hε.le hD.le
-      nlinarith
+      exact mul_le_mul_of_nonneg_right h hεD
   have evSplit : ∀ᶠ ε in 𝓝[>] (0 : ℝ), ∀ j ∈ J, c2 ≤ ⟪tgen nb0 nb1 (tw v ε) j, p⟫ ∨
       0 < ⟪cross (j.1 - b) (tgen nb0 nb1 (tw v ε) j), tw v ε⟫ := by
     refine (eventually_all_finset J).2 fun j hj => ?_
@@ -613,7 +613,7 @@ theorem tie_no_forces_right (V X : Finset ℝ³) (v a b a0 b1 m p : ℝ³) (nb0 
     have h3 : ε * (-|⟪tgen' nb0 nb1 v j, p⟫|) ≤ ε * ⟪tgen' nb0 nb1 v j, p⟫ :=
       mul_le_mul_of_nonneg_left h1 hε0.le
     have h4 : ε * |⟪tgen' nb0 nb1 v j, p⟫| ≤ ε * sp := mul_le_mul_of_nonneg_left h2 hε0.le
-    nlinarith
+    linarith only [h0, h3, h4]
   · intro j hj
     rcases hsplitε j hj with h | h
     · exact Or.inl h
@@ -624,7 +624,7 @@ theorem tie_no_forces_right (V X : Finset ℝ³) (v a b a0 b1 m p : ℝ³) (nb0 
     have : |⟪cross v (a0 - a), p⟫| ≤ sp := by
       rw [hsp]; have := sum_nonneg fun j (_ : j ∈ J) => abs_nonneg ⟪tgen' nb0 nb1 v j, p⟫; linarith
     exact mul_le_mul_of_nonneg_left this hε0.le
-  · rw [hδε]; nlinarith
+  · rw [hδε]; linarith only [hsmallε]
 
 theorem isRupert_of_tie_right (V X : Finset ℝ³) (v a b a0 b1 m p : ℝ³) (nb0 nb1 : ℝ³ → ℝ³)
     (hsol : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) (hv : v 2 = 0)

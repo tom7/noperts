@@ -25,9 +25,9 @@ private theorem cap16 {l X j k Y B M c0 c1 R0 z m : ℝ}
   have hj : 0 < j := by linarith
   have hY : 0 < Y := by
     by_contra h; push Not at h
-    nlinarith [mul_nonpos_of_nonneg_of_nonpos hX.le h, sq_nonneg k]
+    linarith only [hXY, mul_nonpos_of_nonneg_of_nonpos hX.le h, sq_nonneg k]
   have hB1' : 0 ≤ 1 - B := by linarith
-  have hM0 : 0 < M := by nlinarith [mul_nonneg (by linarith : (0:ℝ) ≤ 1 + l) hB1']
+  have hM0 : 0 < M := by linarith only [hM, hl, mul_nonneg (by linarith : (0:ℝ) ≤ 1 + l) hB1']
   have hW : 0 < M + 1 := by linarith
   have hN : 0 ≤ (Y + k) * (1 - X) + (X + k) * j :=
     add_nonneg (mul_nonneg (by linarith) hi) (mul_nonneg (by linarith) hj.le)
@@ -35,7 +35,7 @@ private theorem cap16 {l X j k Y B M c0 c1 R0 z m : ℝ}
     by_contra h; push Not at h
     have := mul_neg_of_neg_of_pos h hXY
     linarith
-  have hc0pos : 0 < c0 := by rw [hc0]; nlinarith [mul_pos hX hW]
+  have hc0pos : 0 < c0 := by rw [hc0]; linarith only [mul_pos hX hW, hB0]
   have hc1e : c1 = B + (M + 1) / (1 + m) := by
     rw [hc1]; field_simp; ring
   have hc1pos : 0 < c1 := by rw [hc1e]; positivity
@@ -48,9 +48,9 @@ private theorem cap16 {l X j k Y B M c0 c1 R0 z m : ℝ}
   have e3 : (c0 - c1) * (Y + (X * (j - k) + k) + k * (j - k))
       = (M + 1) * ((X + k) * (X * (j - k) + k)) := by
     linear_combination (-(c0 - c1)) * e2 + (X * Y - k ^ 2) * e4 + (M + 1) * X * hm
-  have hU : 0 < X * (j - k) + k := by nlinarith [mul_pos hX hh0]
+  have hU : 0 < X * (j - k) + k := by linarith only [mul_pos hX hh0, hk]
   have hP : 0 < Y + (X * (j - k) + k) + k * (j - k) := by
-    nlinarith [mul_nonneg hk hh0.le]
+    linarith only [hY, hU, mul_nonneg hk hh0.le]
   have hF : 0 < (X + k) * (X * (j - k) + k) := mul_pos (by linarith) hU
   have hc01 : c1 ≤ c0 := by
     by_contra h; push Not at h
@@ -98,7 +98,7 @@ private theorem cap16 {l X j k Y B M c0 c1 R0 z m : ℝ}
     rw [mul_one, this, hRb, hR0, hFd, hTd, hUd, hWd, hc0X]
     ring
   have hbr : 0 ≤ M - 1 + (1 + l) * B + 2 * (j - k) := by
-    nlinarith [mul_nonneg (by linarith : (0:ℝ) ≤ 1 + l) hB1']
+    linarith only [mul_nonneg (by linarith : (0:ℝ) ≤ 1 + l) hB1', hM, hl, hh0]
   have hPhi' : Wd * (c0 - X - k) ^ 2 ≤ c0 * (Rb - (T - a1)) := by
     rw [mul_one] at hPhi
     rw [hPhi]
@@ -188,11 +188,11 @@ private theorem metric3a {l i j k Y B M : ℝ}
   have hδ : 0 ≤ 1 - B := by linarith
   have t1 : 0 ≤ (M + B) * j * (i + k) := by positivity
   have t2 : 0 ≤ (1 - B) * j ^ 2 := by positivity
-  have capA : (M + B) * (Y * i + (l - i) * k) ≤ (1 - B) * ((l - i) * Y) := by nlinarith
+  have capA : (M + B) * (Y * i + (l - i) * k) ≤ (1 - B) * ((l - i) * Y) := by linarith only [cap7, t1, t2]
   obtain ⟨κ, hκ⟩ : ∃ κ, κ * Y = k * (M + B) := ⟨k * (M + B) / Y, by field_simp⟩
   have hκ0 : 0 ≤ κ := by
     by_contra h; push Not at h
-    nlinarith [mul_neg_of_neg_of_pos h hY, mul_nonneg hk hE.le]
+    linarith only [hκ, mul_neg_of_neg_of_pos h hY, mul_nonneg hk hE.le]
   have hA : (M + B) * i ≤ (l - i) * ((1 - B) - κ) := by
     have e : Y * ((l - i) * ((1 - B) - κ)) - Y * ((M + B) * i)
         = (1 - B) * ((l - i) * Y) - (M + B) * (Y * i + (l - i) * k) := by
@@ -204,17 +204,17 @@ private theorem metric3a {l i j k Y B M : ℝ}
     have := nonneg_of_mul_nonneg_right h0 hg
     linarith
   have hδκ : 0 ≤ (1 - B) - κ := by linarith
-  have hB' : i * ((M + B) + (1 - B) - κ) ≤ l * ((1 - B) - κ) := by nlinarith
+  have hB' : i * ((M + B) + (1 - B) - κ) ≤ l * ((1 - B) - κ) := by linarith only [hA]
   have hiW : i * (M + 1) ≤ l * (1 - B) := by
-    nlinarith [mul_nonneg hκ0 hg.le]
+    linarith only [hB', mul_nonneg hκ0 hg.le]
   refine ⟨hiW, ?_⟩
   have hiM : i * M ^ 2 ≤ l * ((1 - B) - κ) * (M + B) := by
     have h1 : i * M ^ 2 ≤ i * (M + B) ^ 2 := by
       apply mul_le_mul_of_nonneg_left _ hi
-      nlinarith
+      exact pow_le_pow_left₀ hM.le (by linarith only [hB0]) 2
     have h2 : i * (M + B) ^ 2 = (i * (M + B)) * (M + B) := by ring
     have h3 : (M + B) * i ≤ l * ((1 - B) - κ) := by
-      nlinarith [mul_nonneg hi hδκ]
+      linarith only [hA, mul_nonneg hi hδκ]
     have h4 : (i * (M + B)) * (M + B) ≤ (l * ((1 - B) - κ)) * (M + B) :=
       mul_le_mul_of_nonneg_right (by linarith) hE.le
     linarith
@@ -224,14 +224,13 @@ private theorem metric3a {l i j k Y B M : ℝ}
     have : 0 ≤ Y * (k * κ * (M + B) + Y - 2 * k * (M + B)) := by rw [e]; positivity
     have := nonneg_of_mul_nonneg_right this hY
     linarith
-  nlinarith [mul_nonneg hκ0 (mul_nonneg hE.le (sub_nonneg.2 hkl.le)), mul_nonneg hB0.le hB0.le,
-    mul_nonneg hl.le (mul_nonneg hB0.le hB0.le), mul_nonneg hj hB0.le]
+  linarith only [hiM, h2k, mul_nonneg hκ0 (mul_nonneg hE.le (sub_nonneg.2 hkl.le)), mul_nonneg hl.le (mul_nonneg hB0.le hB0.le), mul_nonneg hj hB0.le]
 
 /-- `Δ W ≥ l D`. -/
 theorem delta_W {l i B M : ℝ} (hl : 0 < l)
     (hiW : i * (M + 1) ≤ l * (1 - B)) :
     l * ((M + B) - l * (1 - B)) ≤ ((l - i) * (1 - i) - i ^ 2) * (M + 1) := by
-  nlinarith [mul_le_mul_of_nonneg_left hiW (by linarith : (0:ℝ) ≤ 1 + l)]
+  linarith only [mul_le_mul_of_nonneg_left hiW (by linarith : (0:ℝ) ≤ 1 + l)]
 
 private theorem F27 {l h B M A1 B1 : ℝ} (hl : 0 < l) (hh0 : 0 < h) (hh1 : h < 1)
     (hB0 : 0 < B) (hB1 : B ≤ 1) (hM : l + h + (1 + l) * (1 - B) < M)
@@ -240,26 +239,26 @@ private theorem F27 {l h B M A1 B1 : ℝ} (hl : 0 < l) (hh0 : 0 < h) (hh1 : h < 
     (M + 1) * (1 + l) * ((1 + l) * (M + B) - l * (1 - B) * M) - h * (1 + l) ^ 2 * B
       ≤ (M + 1) * ((1 + l) ^ 2 * A1 + (1 - h) * (B1 - A1)) := by
   have hδ : 0 ≤ 1 - B := by linarith
-  have hM0 : 0 < M := by nlinarith [mul_nonneg (by linarith : (0:ℝ) ≤ 1 + l) hδ]
+  have hM0 : 0 < M := by linarith only [hM, hl, hh0, mul_nonneg (by linarith : (0:ℝ) ≤ 1 + l) hδ]
   have hW : 0 < M + 1 := by linarith
   have hBl : (M + B) + (1 + l) * B ≤ B1 := by
     apply le_of_mul_le_mul_right _ hM0
-    rw [hB1d]; nlinarith [mul_nonneg (sq_nonneg B) (by linarith : (0:ℝ) ≤ 1 + l)]
+    rw [hB1d]; linarith only [mul_nonneg (sq_nonneg B) (by linarith : (0:ℝ) ≤ 1 + l)]
   have hEA : ((M + B) - A1) * (M + 1) = l * (1 - B) * M + B := by linear_combination (-1) * hA1
   have hT : 0 ≤ (M + 1) * (B1 - A1) - ((M + 1) * (1 + l) * B + (l * (1 - B) * M + B)) := by
-    nlinarith [mul_nonneg hW.le (sub_nonneg.2 hBl)]
+    linarith only [mul_nonneg hW.le (sub_nonneg.2 hBl), hEA]
   have t1 : 0 ≤ (1 - h) * ((M + 1) * (B1 - A1) - ((M + 1) * (1 + l) * B + (l * (1 - B) * M + B))) :=
     mul_nonneg (by linarith) hT
-  have hlM : 0 ≤ M - l := by nlinarith [mul_nonneg (by linarith : (0:ℝ) ≤ 1 + l) hδ]
+  have hlM : 0 ≤ M - l := by linarith only [hM, hh0, hl, mul_nonneg (by linarith : (0:ℝ) ≤ 1 + l) hδ]
   have t2 : 0 ≤ l * (1 - B) * M * ((1 + l) * (M - l) + (1 - h)) := by
     apply mul_nonneg (by positivity)
-    nlinarith [mul_nonneg (by linarith : (0:ℝ) ≤ 1 + l) hlM]
+    linarith only [hh1, mul_nonneg (by linarith : (0:ℝ) ≤ 1 + l) hlM]
   have t3 : 0 ≤ B * (1 - h) * ((1 + l) * (M - l) + 1) := by
-    apply mul_nonneg (by nlinarith)
-    nlinarith [mul_nonneg (by linarith : (0:ℝ) ≤ 1 + l) hlM]
+    apply mul_nonneg (mul_nonneg hB0.le (by linarith only [hh1]))
+    linarith only [mul_nonneg (by linarith : (0:ℝ) ≤ 1 + l) hlM]
   have hε : (1 + l) ^ 2 * (A1 * (M + 1)) = (1 + l) ^ 2 * (M * ((M + B) - l * (1 - B) + 1)) := by
     rw [hA1]
-  nlinarith [t1, t2, t3, hε]
+  linarith only [t1, t2, t3, hε]
 
 private theorem F28' {l h μ B M : ℝ} (hl : 0 < l) (hh0 : 0 < h) (hB1 : B ≤ 1)
     (hM : l + h + (1 + l) * (1 - B) < M) (hhμ : h ≤ l * μ) (hμ0 : 0 < μ)
@@ -267,17 +266,17 @@ private theorem F28' {l h μ B M : ℝ} (hl : 0 < l) (hh0 : 0 < h) (hB1 : B ≤ 
     (μ + h) * ((M + B) - l * (1 - B) + 1) ≤ (1 + l) * (M + 1) := by
   have hδ : 0 ≤ 1 - B := by linarith
   have hD1 : 0 < (M + B) - l * (1 - B) + 1 := by
-    nlinarith [mul_nonneg (by linarith : (0:ℝ) ≤ 1 + l) hδ]
-  have a1 : μ + h ≤ (1 + l) * μ := by nlinarith
-  have a2 : (M + B) - l * (1 - B) + 1 ≤ (M + 1) + 1 := by nlinarith [mul_nonneg hl.le hδ]
-  have a3 : μ * ((M + 1) + 1) ≤ M + 1 := by nlinarith
+    linarith only [hM, hh0, hl, mul_nonneg (by linarith : (0:ℝ) ≤ 1 + l) hδ]
+  have a1 : μ + h ≤ (1 + l) * μ := by linarith only [hhμ]
+  have a2 : (M + B) - l * (1 - B) + 1 ≤ (M + 1) + 1 := by linarith only [hB1, mul_nonneg hl.le hδ]
+  have a3 : μ * ((M + 1) + 1) ≤ M + 1 := by linarith only [hμM]
   have b1 : (μ + h) * ((M + B) - l * (1 - B) + 1) ≤ (1 + l) * μ * ((M + B) - l * (1 - B) + 1) :=
     mul_le_mul_of_nonneg_right a1 hD1.le
   have b2 : (1 + l) * μ * ((M + B) - l * (1 - B) + 1) ≤ (1 + l) * μ * ((M + 1) + 1) :=
     mul_le_mul_of_nonneg_left a2 (by positivity)
   have b3 : (1 + l) * (μ * ((M + 1) + 1)) ≤ (1 + l) * (M + 1) :=
     mul_le_mul_of_nonneg_left a3 (by linarith)
-  nlinarith
+  linarith only [b1, b2, b3]
 
 set_option maxHeartbeats 1000000 in
 private theorem cmp {l h μ B M ν B1 aL bL S : ℝ} (hl : 0 < l) (hh0 : 0 < h) (hh1 : h < 1)
@@ -291,16 +290,16 @@ private theorem cmp {l h μ B M ν B1 aL bL S : ℝ} (hl : 0 < l) (hh0 : 0 < h) 
     (1 + l) * ((1 + l) * (M + B) - l * (1 - B) * M - h * (M + B)) < aL + bL + 2 * S ∧
       S ^ 2 ≤ aL * bL ∧ 0 ≤ S := by
   have hδ : 0 ≤ 1 - B := by linarith
-  have hM0 : 0 < M := by nlinarith [mul_nonneg (by linarith : (0:ℝ) ≤ 1 + l) hδ]
+  have hM0 : 0 < M := by linarith only [hM, hl, hh0, mul_nonneg (by linarith : (0:ℝ) ≤ 1 + l) hδ]
   have hW : 0 < M + 1 := by linarith
-  have hMμ : 0 < M - μ := by nlinarith [mul_pos hμ0 hM0]
+  have hMμ : 0 < M - μ := by linarith only [hμM, hμ0, mul_pos hμ0 hM0]
   have hD1 : 0 < (M + B) - l * (1 - B) + 1 := by
-    nlinarith [mul_nonneg (by linarith : (0:ℝ) ≤ 1 + l) hδ]
+    linarith only [hM, hl, hh0, mul_nonneg (by linarith : (0:ℝ) ≤ 1 + l) hδ]
   have hν0 : 0 < ν := by
     have : 0 < ν * (M + 1) := by rw [hν]; exact hD1
     exact (mul_pos_iff_of_pos_right hW).1 this
-  have hlM : l < M := by nlinarith [mul_nonneg (by linarith : (0:ℝ) ≤ 1 + l) hδ]
-  have hQM : l + h < M := by nlinarith [mul_nonneg (by linarith : (0:ℝ) ≤ 1 + l) hδ]
+  have hlM : l < M := by linarith only [hM, hh0, mul_nonneg (by linarith : (0:ℝ) ≤ 1 + l) hδ]
+  have hQM : l + h < M := by linarith only [hM, mul_nonneg (by linarith : (0:ℝ) ≤ 1 + l) hδ]
   have haL' : aL = l * (l + h) * ν * (1 + μ) * (M - μ) := by
     apply mul_right_cancel₀ hW.ne'
     linear_combination haL - (l * (l + h) * (1 + μ) * (M - μ)) * hν
@@ -311,11 +310,11 @@ private theorem cmp {l h μ B M ν B1 aL bL S : ℝ} (hl : 0 < l) (hh0 : 0 < h) 
     have e2 : bL * ((M - μ) * M) = (1 - h) * ((M + B) + l * B + h) * (M + B) * (1 + μ) * M := by
       linear_combination M * hbL
     have p1 : ((M + B) + l * B) * (M - μ) ≤ ((M + B) + l * B + h) * ((1 + μ) * M) :=
-      mul_le_mul hz (by nlinarith) hMμ.le (by positivity)
+      mul_le_mul hz (by linarith only [hμ0, mul_pos hμ0 hM0]) hMμ.le (by positivity)
     have p2 : 0 ≤ (1 - h) * (M + B) := mul_nonneg (by linarith) (by linarith)
     have := mul_le_mul_of_nonneg_left p1 p2
     apply le_of_mul_le_mul_right _ (mul_pos hMμ hM0)
-    rw [e1, e2]; nlinarith
+    rw [e1, e2]; linarith only [this]
   -- first square plus cross term
   have hK : ν * (M * ((l + h) * ((l + h) + 2 * (1 - h)) - h * (1 + μ))) < aL + 2 * S := by
     rw [haL', hS]
@@ -327,7 +326,10 @@ private theorem cmp {l h μ B M ν B1 aL bL S : ℝ} (hl : 0 < l) (hh0 : 0 < h) 
       apply mul_pos (by positivity); linarith
     have t2 : 0 ≤ M * (l * μ - h) * ((l + h) + 2 * (1 - h) - 1 - μ) := by
       apply mul_nonneg (mul_nonneg hM0.le (by linarith))
-      nlinarith
+      have hμ1 : μ < 1 := by
+        by_contra hn; push Not at hn
+        linarith only [mul_le_mul_of_nonneg_right hn (by linarith only [hM0] : (0:ℝ) ≤ M + 2), hμM]
+      linarith only [hhμ, mul_nonneg (by linarith only [hl] : (0:ℝ) ≤ 1 + l) (by linarith only [hμ1] : (0:ℝ) ≤ 1 - μ)]
     have : 0 < ν * (l * (1 + μ) * μ * (M - (l + h)) + M * (l * μ - h) * ((l + h) + 2 * (1 - h) - 1 - μ)) :=
       mul_pos hν0 (by linarith)
     linarith
