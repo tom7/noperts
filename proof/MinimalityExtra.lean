@@ -2882,6 +2882,58 @@ def CombinatorialCubeIsLocallyRupert : Prop :=
 
 end CombinatorialCube
 
+section SolidTypes
+
+/-! ## Solids of a given combinatorial type -/
+
+/-- The points `p v` are the vertices of a solid whose faces have the sets of vertices `I f`: The affine function `a f` is zero on
+the vertices of the face `f` and negative on all others. -/
+def IsSolid {F V : ℕ} (I : Fin F → Finset (Fin V)) (p : Fin V → ℝ³) (a : Fin F → ℝ³ →ᵃ[ℝ] ℝ) : Prop :=
+  ∀ f v, (v ∈ I f → a f (p v) = 0) ∧ (v ∉ I f → a f (p v) < 0)
+
+/-- Any three of the planes meet in one point, and two lines in which two of the planes meet are never perpendicular. -/
+def InGeneralPosition {F : ℕ} (a : Fin F → ℝ³ →ᵃ[ℝ] ℝ) : Prop :=
+  (∀ i j k, i ≠ j → i ≠ k → j ≠ k → LinearIndependent ℝ ![(a i).linear, (a j).linear, (a k).linear]) ∧
+  ∀ i j k l, i ≠ j → k ≠ l → ({i, j} : Finset (Fin F)) ≠ {k, l} → ∀ x y : ℝ³, x ≠ 0 → y ≠ 0 →
+    (a i).linear x = 0 → (a j).linear x = 0 → (a k).linear y = 0 → (a l).linear y = 0 → ⟪x, y⟫ ≠ 0
+
+/-- Every solid with these faces, in general position, is locally Rupert. -/
+def GenericSolidsAreLocallyRupert {F V : ℕ} (I : Fin F → Finset (Fin V)) : Prop :=
+  ∀ (p : Fin V → ℝ³) (a : Fin F → ℝ³ →ᵃ[ℝ] ℝ), IsSolid I p a → InGeneralPosition a → IsLocallyRupert (univ.image p)
+
+/-- General position, and the directions of two lines, in each of which two of the planes meet, and the normal of one of the planes are never
+parallel to a common plane. -/
+def InVeryGeneralPosition {F : ℕ} (a : Fin F → ℝ³ →ᵃ[ℝ] ℝ) : Prop :=
+  InGeneralPosition a ∧ ∀ i j k l m, i ≠ j → k ≠ l → ({i, j} : Finset (Fin F)) ≠ {k, l} → ∀ x y : ℝ³, x ≠ 0 → y ≠ 0 →
+    (a i).linear x = 0 → (a j).linear x = 0 → (a k).linear y = 0 → (a l).linear y = 0 →
+    LinearIndependent ℝ ![(innerₛₗ ℝ x : ℝ³ →ₗ[ℝ] ℝ), innerₛₗ ℝ y, (a m).linear]
+
+/-- Every solid with these faces, in very general position, is locally Rupert. -/
+def VeryGenericSolidsAreLocallyRupert {F V : ℕ} (I : Fin F → Finset (Fin V)) : Prop :=
+  ∀ (p : Fin V → ℝ³) (a : Fin F → ℝ³ →ᵃ[ℝ] ℝ), IsSolid I p a → InVeryGeneralPosition a → IsLocallyRupert (univ.image p)
+
+/-- **Five combinatorial types.** For the first two of these lists of faces every solid in general position is locally Rupert, for the
+other three every solid in very general position. The solids have at most eight vertices and eight faces.
+
+Why: The signs of the determinants of three normals `n i` and of the products `⟪n i × n j, n k × n l⟫` determine, for every view close to
+some `n i × n j`, which faces are visible and how the heights go up and down along the rim. If no such view has a rim with one hill, then
+the signs contradict the relations that they satisfy in every solid. For the last three types also the views close to `n k × (n i × n j)` are
+needed, where the faces `i` and `j` have an edge in common, and with them the signs of `det (n i × n j, n k × n l, n m)`. This is a finite
+computation for each type, with 133 to 1439 cases of the relations. -/
+def FiveTypesAreLocallyRupert : Prop :=
+  GenericSolidsAreLocallyRupert (F := 8) (V := 8)
+    ![{1, 7, 5, 4}, {7, 1, 6}, {4, 5, 2, 3}, {4, 3, 0}, {3, 2, 6, 0}, {4, 0, 6}, {5, 7, 6, 2}, {6, 1, 4}] ∧
+  GenericSolidsAreLocallyRupert (F := 8) (V := 8)
+    ![{1, 5, 4, 7}, {5, 1, 6, 2}, {4, 5, 2}, {7, 4, 3, 0}, {2, 6, 0, 3}, {7, 0, 6}, {4, 2, 3}, {1, 7, 6}] ∧
+  VeryGenericSolidsAreLocallyRupert (F := 7) (V := 8)
+    ![{1, 5, 4, 7}, {5, 1, 6}, {4, 5, 2, 3}, {7, 4, 3, 0}, {3, 2, 6, 0}, {1, 7, 0, 6}, {5, 6, 2}] ∧
+  VeryGenericSolidsAreLocallyRupert (F := 8) (V := 8)
+    ![{1, 5, 4, 7}, {5, 1, 6}, {4, 5, 2, 3}, {7, 4, 3, 0}, {3, 2, 6, 0}, {7, 0, 6}, {5, 6, 2}, {1, 7, 6}] ∧
+  VeryGenericSolidsAreLocallyRupert (F := 7) (V := 7)
+    ![{3, 4, 0, 2}, {4, 3, 6}, {2, 0, 5, 1}, {0, 4, 5}, {4, 6, 5}, {3, 2, 1, 6}, {1, 5, 6}]
+
+end SolidTypes
+
 section NeighborPlanes
 
 /-! ## The three planes around a triangle

@@ -50,6 +50,7 @@ public import MinimalityExtra.HalfTurnBipyramid
 public import MinimalityExtra.CombinatorialCube
 public import MinimalityExtra.SidePlanes
 public import MinimalityExtra.TwistedSeptopert
+public import MinimalityExtra.SolidTypes
 public import MinimalityExtra.PlaneView
 public import MinimalityExtra.EdgeQuadShadow
 public import MinimalityExtra.Hinge
@@ -674,3 +675,9 @@ info: 'MinimalityExtra.twistedSeptopertIsLocallyRupert' depends on axioms: [prop
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.twistedSeptopertIsLocallyRupert
+
+/--
+info: 'MinimalityExtra.fiveTypesAreLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.fiveTypesAreLocallyRupert
