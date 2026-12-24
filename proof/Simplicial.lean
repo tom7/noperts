@@ -20,10 +20,10 @@ Goal: every nopert with at most seven points is similar to a member of the Septo
 `IsNopert.exists_simplicialType` (`MinimalityExtra/Simplicial/Nopert.lean`) proves that it then has one of the
 five types 30 to 34 of `MinimalityExtra/Simplicial/Types.lean`. Types 31 and 32 are proved: every such solid has a
 triangular shadow (`MinimalityExtra/Simplicial/Chain.lean`). What remains is stated, one file per type, and
-is OPEN (`sorry`):
+is OPEN (`sorry`), each with the hypotheses that are left after the proved cases:
 
-* `isRupert_type30`, `isRupert_type33`: every solid of these types is Rupert;
-* `inFamily_type34`: a nopert of type 34 is in the family.
+* `isRupert_type30_open`, `isRupert_type33_open`: every solid of these types is Rupert;
+* `inFamily_type34_open`: a nopert of type 34 is in the family.
 
 `nearSeptopert` is proved: it is type 34 near the Septopert. The goal implies it (`nearSeptopert_of_goal`),
 and the assembly does not use it.
