@@ -2278,6 +2278,72 @@ def TwoFacesWithAllVerticesIsLocallyRupert : Prop :=
 
 end EdgeShadow
 
+/-! ## The view perpendicular to a plane through vertices -/
+
+section PlaneView
+
+open Finset
+
+/-- **Looking perpendicular to a plane.** Cut a solid `V` by the plane `⟪n, y⟫ = c` and look along `n`. Let
+`r` be the rim of the shadow: The points `r i` are its corners in counterclockwise order, and all other
+vertices are strictly inside. Suppose that
+
+* at most three corners of the rim are in the plane,
+* the corners above the plane have one peak: Except for two neighbors `p` and `p + 1`, each of them has a
+  higher neighbor,
+* the corners below the plane have one valley, in the same sense.
+
+Then `V` is locally Rupert. The depths above and below the plane may have ties at the peak and at the valley.
+There is no condition on the vertices inside the shadow. The assumption `c ≤ ⟪n, r p⟫` only excludes that the
+whole rim is below the plane.
+
+Why: The corners in the plane are the only problem, since they have equal depths. They form at most two
+chains on the rim, with at most two edges in all, and two such edges are not parallel. So a small tilt of the
+view makes both chains descend from the side of the peak to the side of the valley. The tilted view has one
+hill. -/
+def PlaneViewIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (n : ℝ³) (c : ℝ) (k : ℕ) (_ : NeZero k) (r : ZMod k → ℝ³), 3 ≤ k →
+    Function.Injective r → (∀ i, r i ∈ V) →
+    (∀ i, ∀ v ∈ V, v ≠ r i → v ≠ r (i + 1) → 0 < det3 (r (i + 1) - r i) (v - r i) n) →
+    #{i | ⟪n, r i⟫ = c} ≤ 3 →
+    (∃ p, c ≤ ⟪n, r p⟫ ∧ ∀ i, c < ⟪n, r i⟫ → i ≠ p → i ≠ p + 1 →
+      ⟪n, r i⟫ < ⟪n, r (i - 1)⟫ ∨ ⟪n, r i⟫ < ⟪n, r (i + 1)⟫) →
+    (∃ q, ∀ i, ⟪n, r i⟫ < c → i ≠ q → i ≠ q + 1 →
+      ⟪n, r (i - 1)⟫ < ⟪n, r i⟫ ∨ ⟪n, r (i + 1)⟫ < ⟪n, r i⟫) →
+    IsLocallyRupert V
+
+/-- `m` is an outer normal of the points `x`, and the points that are extreme along `m` are those with
+labels in `t`. For three labels this says that `t` is a triangular face, with outer normal `m`. -/
+def IsOuterNormal (x : Fin 7 → ℝ³) (t : Finset (Fin 7)) (m : ℝ³) : Prop :=
+  ∀ i ∈ t, ∀ j, (j ∈ t → ⟪m, x j⟫ = ⟪m, x i⟫) ∧ (j ∉ t → ⟪m, x j⟫ < ⟪m, x i⟫)
+
+/-- **An edge of a hub with an angle of at most 90 degrees.** The vertex `0` of a solid with seven vertices is
+joined to all others, in the cyclic order `1, 4, 2, 5, 3, 6`, and the vertices `4` and `6` have degree 3: The
+six triangles at `0` and the triangles `124` and `136` are faces. (An example is a tetrahedron `0123` with
+caps on the three faces at `0`. Nothing is assumed about the rest of the surface.) Let `m` and `m'` be the
+outer normals of the two faces at the edge `01`. If `⟪m, m'⟫ ≤ 0`, that is, if the dihedral angle at `01` is at
+most 90 degrees, the solid is locally Rupert. This is proved for solids in general position to the plane `E`
+through `0`, `1`, `5`: No three vertices are in a plane perpendicular to `E`.
+
+`AcuteEdgeLemma` is about any solid, but it needs all vertices between the two planes perpendicular to
+the edge at its ends. There is no such condition here.
+
+Why: Look perpendicular to `E`. The vertices `2` and `4` are on one side of `E`, and `3` and `6` on the other
+one. The angle at `01` makes `01` a side of the shadow. The edge `24` is a side of the shadow too, or else the
+line through `2` and `4` separates `0` from `1` there, and then one of `2` and `4` is inside the triangle that
+the other one forms with `0` and `1`. So `2` and `4` are neighbors on the rim or not both on it. The same holds
+for `3` and `6`, and `PlaneViewIsLocallyRupert` applies. -/
+def RightHubEdgeIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (m m' : ℝ³), IsOuterNormal x {0, 1, 4} m → IsOuterNormal x {0, 1, 6} m' →
+    ⟪m, m'⟫ ≤ 0 →
+    (∀ t ∈ ({{0, 4, 2}, {0, 2, 5}, {0, 5, 3}, {0, 3, 6}, {1, 2, 4}, {1, 3, 6}} : Finset (Finset (Fin 7))),
+      ∃ l, IsOuterNormal x t l) →
+    (∀ i j k, i ≠ j → i ≠ k → j ≠ k →
+      det3 (x j - x i) (x k - x i) (cross (x 1 - x 0) (x 5 - x 0)) ≠ 0) →
+    IsLocallyRupert (univ.image x)
+
+end PlaneView
+
 section SevenVertexTypes
 
 /-! There are five types of solids with seven vertices and only triangular faces. Two of them are

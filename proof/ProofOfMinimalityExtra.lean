@@ -42,6 +42,8 @@ public import MinimalityExtra.LocallyRupert
 public import MinimalityExtra.LocallyRupertSeven
 public import MinimalityExtra.AcuteCorner
 public import MinimalityExtra.EdgeShadow
+public import MinimalityExtra.PlaneView
+public import MinimalityExtra.HubEdge
 public import MinimalityExtra.TetrahedronChain
 public import MinimalityExtra.SevenVertexTypes
 public import MinimalityExtra.MirrorSolid
@@ -384,6 +386,16 @@ info: 'MinimalityExtra.twoFacesWithAllVerticesIsLocallyRupert' depends on axioms
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.twoFacesWithAllVerticesIsLocallyRupert
+/--
+info: 'MinimalityExtra.planeViewIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.planeViewIsLocallyRupert
+/--
+info: 'MinimalityExtra.rightHubEdgeIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.rightHubEdgeIsLocallyRupert
 /--
 info: 'MinimalityExtra.sevenVertexNopertTypes' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/
