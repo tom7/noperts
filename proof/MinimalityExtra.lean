@@ -1960,8 +1960,8 @@ view, and that no shadow fits into a shadow, even with contact, except when the 
 orientation. Then all point families close to `v` are Noperts. Both conditions are pointwise: compactness
 gives the uniform bounds.
 
-A solid with 10 vertices and integer coordinates satisfies the hypotheses, given a table that a compiled program
-checks (`MinimalityExtra.Small10Far.small10IsRobustNopert_of_farTables`). `RobustNopertsExist` needs no table, but gives no explicit solid. The
+A solid with 9 vertices and integer coordinates satisfies the hypotheses, given a table that a compiled program
+checks (`MinimalityExtra.Small9Far.small9IsRobustNopert_of_farTables`). `RobustNopertsExist` needs no table, but gives no explicit solid. The
 hypotheses exclude every symmetry (`MinimalityExtra.eq_id_of_rigid`). For solids with a central symmetry
 see `CentralRigidNopertIsRobust`. -/
 def RigidNopertIsRobust : Prop :=
@@ -1978,8 +1978,7 @@ with exactly `N` vertices.
 
 It is not assumed that `v` has interior points, since this follows from rigidity
 (`MinimalityExtra.interior_nonempty_of_rigid`). It is not claimed that `w` satisfies the hypotheses again. A
-solid with 10 vertices satisfies them, given a checked table (see `RigidNopertIsRobust`). Numerical
-experiments suggest that there are some with 9 vertices. -/
+solid with 9 vertices satisfies them, given a checked table (see `RigidNopertIsRobust`). -/
 def RigidNopertVerticesCanBeSplit : Prop :=
   ∀ (n : ℕ) (v : Fin n → ℝ³), RigidToFirstOrder v →
     (∀ Ri ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ, ∀ Ro ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,
@@ -1993,9 +1992,9 @@ def RigidNopertVerticesCanBeSplit : Prop :=
 
 /-- **One robust Nopert gives robust Noperts with every larger number of vertices.** If `n` points in convex
 position satisfy the hypotheses of `RigidNopertIsRobust`, then for every `N ≥ n` there is a solid with `N`
-vertices such that all families close to it are Noperts with `N` vertices. Such points are known for `n = 10`,
-given a checked table, so given this table there are robust Noperts with every number of vertices from 10 on
-(`MinimalityExtra.RobustNopertsFrom10`). -/
+vertices such that all families close to it are Noperts with `N` vertices. Such points are known for `n = 9`,
+given a checked table, so given this table there are robust Noperts with every number of vertices from 9 on
+(`MinimalityExtra.Small9Far.robustNopertsFrom_nine_of_farTables`). -/
 def RigidNopertGivesAllLargerNumbers : Prop :=
   ∀ (n : ℕ) (v : Fin n → ℝ³), RigidToFirstOrder v →
     (∀ Ri ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ, ∀ Ro ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,

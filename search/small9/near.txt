@@ -1,4 +1,4 @@
-cap 1/9216
+cap 1/30976
 piece 1 1 1
 piece 1 1 -1
 piece 1 -1 1

@@ -1,4 +1,4 @@
-// small10: no symmetry, 4 charts, views in the octant roots 0..3.
+// small9: no symmetry, 4 charts, views in the octant roots 0..3.
 #ifndef _NOPERT_SOLID_H
 #define _NOPERT_SOLID_H
 

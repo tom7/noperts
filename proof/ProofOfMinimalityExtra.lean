@@ -39,8 +39,8 @@ public import MinimalityExtra.SeptopertSmallTriangle
 public import MinimalityExtra.PlanesAtCap
 public import MinimalityExtra.SlidingSides
 public import MinimalityExtra.Counterforces
-public import MinimalityExtra.Small10Far
-public import MinimalityExtra.RobustNopertsFrom10
+public import MinimalityExtra.RobustNopertsFrom
+public import MinimalityExtra.Small9Far
 public import MinimalityExtra.ThreefoldEdge
 public import MinimalityExtra.ThreefoldFace
 public import MinimalityExtra.FamilyDomain
@@ -1231,26 +1231,33 @@ info: 'MinimalityExtra.slidingSideWithVerticesOverItIsLocallyRupert' depends on 
 #guard_msgs in
 #print axioms MinimalityExtra.slidingSideWithVerticesOverItIsLocallyRupert
 
-/-- info: 'MinimalityExtra.small10_near' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in #print axioms MinimalityExtra.small10_near
-/-- info: 'MinimalityExtra.rigid_small10' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in #print axioms MinimalityExtra.rigid_small10
+/-- info: 'MinimalityExtra.small9_near' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms MinimalityExtra.small9_near
+/-- info: 'MinimalityExtra.rigid_small9' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms MinimalityExtra.rigid_small9
 
--- A robust Nopert with 10 vertices. Its hypothesis `Small10.FarTablesValid` is checked by the native program `checkSmall10Far`.
+-- From one solid with `n` vertices to robust Noperts with every number of vertices from `n` on.
 /--
-info: 'MinimalityExtra.Small10Far.small10IsRobustNopert_of_farTables' depends on axioms: [propext,
+info: 'MinimalityExtra.robustNopertsFrom_of_far_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.robustNopertsFrom_of_far_near
+
+-- A robust Nopert with 9 vertices. Its hypothesis `Small9.FarTablesValid` is checked by the native program `checkSmall9Far`.
+/--
+info: 'MinimalityExtra.Small9Far.small9IsRobustNopert_of_farTables' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.Small9Far.small9IsRobustNopert_of_farTables
+
+-- Robust Noperts with every number of vertices from 9 on, from the same table.
+/--
+info: 'MinimalityExtra.Small9Far.robustNopertsFrom_nine_of_farTables' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 -/
 #guard_msgs in
-#print axioms MinimalityExtra.Small10Far.small10IsRobustNopert_of_farTables
-
--- Robust Noperts with every number of vertices from 10 on, from the same table.
-/--
-info: 'MinimalityExtra.robustNopertsFrom10_of_farTables' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in
-#print axioms MinimalityExtra.robustNopertsFrom10_of_farTables
+#print axioms MinimalityExtra.Small9Far.robustNopertsFrom_nine_of_farTables
 
 /-- info: 'MinimalityExtra.symmetricNopertsSatisfy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms MinimalityExtra.symmetricNopertsSatisfy

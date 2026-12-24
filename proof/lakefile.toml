@@ -3,7 +3,7 @@ defaultTargets = ["Noperts", "SeptopertClassic", "SeptopertM18", "ChippedM18", "
   "MinimalityExtra", "ProofOfMinimalityExtra",
   "NopertND",
   "DeltoidalHexecontahedron", "PentagonalHexecontahedron", "SnubDodecahedron", "SnubCube", "Nopert231",
-  "constructSeptopertClassic", "checkSeptopertClassicCap", "constructSeptopertM18", "checkSeptopertM18Cap", "checkSeptopertM18Arc", "checkSeptopertM18ArcFit", "checkSeptopertM18CapFit", "checkSeptopertM18Far", "checkSeptopertFar", "checkSeptopertArcFit", "checkSeptopertCapFit", "checkNineFacesFar", "checkSmall14Far", "checkSmall10Far", "checkSeptopertFamilyCubes", "constructChippedM18", "checkChippedM18Cap", "checkChippedM18Arc", "checkSeptopertM12Arc", "checkSeptopertM12Axis", "checkSeptopertM12PCap", "constructSeptopertM12", "checkSeptopertArc", "checkSeptopertAxis", "checkSeptopertPCap", "constructSeptopert", "constructDeltoidalHexecontahedron",
+  "constructSeptopertClassic", "checkSeptopertClassicCap", "constructSeptopertM18", "checkSeptopertM18Cap", "checkSeptopertM18Arc", "checkSeptopertM18ArcFit", "checkSeptopertM18CapFit", "checkSeptopertM18Far", "checkSeptopertFar", "checkSeptopertArcFit", "checkSeptopertCapFit", "checkNineFacesFar", "checkSmall14Far", "checkSmall9Far", "checkSeptopertFamilyCubes", "constructChippedM18", "checkChippedM18Cap", "checkChippedM18Arc", "checkSeptopertM12Arc", "checkSeptopertM12Axis", "checkSeptopertM12PCap", "constructSeptopertM12", "checkSeptopertArc", "checkSeptopertAxis", "checkSeptopertPCap", "constructSeptopert", "constructDeltoidalHexecontahedron",
   "constructPentagonalHexecontahedron", "constructSnubDodecahedron", "constructSnubCube",
   "checkSnubCubeCap", "checkSnubCubeCurveCap", "constructNopert231",
   "SeptopertFamily", "checkSeptopertFamily", "SeptopertShell", "SeptopertShellNative",
@@ -182,8 +182,8 @@ root = "checkSeptopertM18Far"
 buildType = "release"
 
 [[lean_lib]]
-name = "Small10"
-globs = ["Small10.+"]
+name = "Small9"
+globs = ["Small9.+"]
 
 [[lean_exe]]
 name = "checkSeptopertFar"
@@ -206,8 +206,8 @@ root = "checkSeptopertFamilyCubes"
 buildType = "release"
 
 [[lean_exe]]
-name = "checkSmall10Far"
-root = "checkSmall10Far"
+name = "checkSmall9Far"
+root = "checkSmall9Far"
 buildType = "release"
 
 [[lean_lib]]
