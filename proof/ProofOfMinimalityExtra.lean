@@ -41,6 +41,7 @@ public import MinimalityExtra.LimitRows
 public import MinimalityExtra.LocallyRupert
 public import MinimalityExtra.LocallyRupertSeven
 public import MinimalityExtra.AcuteCorner
+public import MinimalityExtra.EdgeShadow
 public import MinimalityExtra.TetrahedronChain
 public import MinimalityExtra.SevenVertexTypes
 public import MinimalityExtra.MirrorSolid
@@ -373,6 +374,16 @@ info: 'MinimalityExtra.triangularCornerIsLocallyRupert' depends on axioms: [prop
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.triangularCornerIsLocallyRupert
+/--
+info: 'MinimalityExtra.triangularEdgeShadowIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.triangularEdgeShadowIsLocallyRupert
+/--
+info: 'MinimalityExtra.twoFacesWithAllVerticesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.twoFacesWithAllVerticesIsLocallyRupert
 /--
 info: 'MinimalityExtra.sevenVertexNopertTypes' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/

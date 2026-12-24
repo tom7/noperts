@@ -2232,6 +2232,52 @@ def TriangularCornerIsLocallyRupert : Prop :=
 
 end AcuteCorner
 
+section EdgeShadow
+
+open scoped RealInnerProductSpace
+
+/-! ## A triangular shadow along an edge -/
+
+/-- **A triangular shadow along an edge.** Let `V` be the vertices of a solid, and look along its edge `pq`.
+Suppose that the shadow is the triangle `pab`, that no vertex lies below the side `ab` (`q` is above `p`),
+and that `a` and `b` do not have the same height. Then the solid is locally Rupert. The two faces at `pq`
+are seen from the side, and they may have any number of vertices.
+
+Why: Let `b` be higher than `a`. Tilt the view a little, so that the face over `pa` becomes visible from below, and the
+face over `pb` from above. Then the rim consists of the lower boundary of the first face from `a` to `p`, the edge
+`pq`, the upper boundary of the second face from `q` to `b`, and the edge `ba`. The first is convex
+and the second is concave, so the rim has only one peak.
+
+The number of peaks is 1 for one of the two ways to tilt, and the comparison of `a` and `b` decides which.
+If `a` and `b` have the same height, both may fail. See also `TriangularCornerIsLocallyRupert`, which has no condition on
+the heights but asks that no vertex lies below the sides `pa` and `pb`. -/
+def TriangularEdgeShadowIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (p q a b : ℝ³), p ∈ V → q ∈ V → a ∈ V → b ∈ V →
+    ConvexIndependent ℝ ((↑) : V → ℝ³) → AffineIndependent ℝ ![p, a, b, q] →
+    (∀ v ∈ V, ∃ y ∈ convexHull ℝ {p, a, b}, ∃ t : ℝ, v = y + t • (q - p) ∧ (y ∈ segment ℝ a b → 0 ≤ t)) →
+    ⟪a - b, q - p⟫ ≠ 0 →
+    IsLocallyRupert V
+
+/-- **Two neighboring faces that contain all vertices.** Suppose that every vertex of a solid lies on one of two
+faces with a common edge `pq`. (The faces are given by affine functions `φ` and `ψ` that are zero on them and
+negative on the other vertices.) Then the solid is locally Rupert, except perhaps if the vertices `a` and `b` of the two
+faces farthest from the edge span a line perpendicular to it.
+
+All pyramids are of this kind: Take the base and one of the other faces. An example that is not a
+pyramid is the solid with 8 vertices and the faces 157, 5162, 75234, 430, 2603, 17406: The two pentagons contain
+all the vertices.
+
+If a face has two farthest vertices, then it is enough that the lowest ones `a` and `b` do not have the same height
+in the direction `q - p`. The condition here asks this for all pairs. -/
+def TwoFacesWithAllVerticesIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (φ ψ : ℝ³ →ᵃ[ℝ] ℝ) (p q : ℝ³), ConvexIndependent ℝ ((↑) : V → ℝ³) →
+    p ∈ V → q ∈ V → p ≠ q → φ p = 0 → φ q = 0 → ψ p = 0 → ψ q = 0 →
+    (∀ v ∈ V, φ v ≤ 0 ∧ ψ v ≤ 0 ∧ (φ v = 0 ∨ ψ v = 0)) →
+    (∀ a ∈ V, ∀ b ∈ V, (∀ v ∈ V, ψ a ≤ ψ v) → (∀ v ∈ V, φ b ≤ φ v) → ⟪a - b, q - p⟫ ≠ 0) →
+    IsLocallyRupert V
+
+end EdgeShadow
+
 section SevenVertexTypes
 
 /-! There are five types of solids with seven vertices and only triangular faces. Two of them are
