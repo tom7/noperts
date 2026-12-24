@@ -120,17 +120,31 @@ theorem cayley_mulVec (x y z : ℝ) (p : Fin 3 → ℝ) : (1 + x ^ 2 + y ^ 2 + z
   ext i
   fin_cases i <;> simp [cayleyMatrix, cayleyDenom, dotProduct, Fin.sum_univ_three] <;> field_simp <;> ring
 
-/-- **No fit near the trivial poses, for one view.** `w` is the view, that is, the third row of `Ro`, or its opposite. -/
-theorem cayley_eq_zero_of_noFit {D : Dat} {L : ℕ} {vs : List V3} (hv : Scaled v L vs) (hrows : rowsOk D.tab vs = true)
+/-- The direction `c × u`. -/
+def dirv (c : V3) (u : Fin 3 → ℝ) : Fin 3 → ℝ :=
+  ![(c.2.1 : ℝ) * u 2 - c.2.2 * u 1, c.2.2 * u 0 - c.1 * u 2, c.1 * u 1 - c.2.1 * u 0]
+
+theorem dirv_dot_self (c : V3) (u : Fin 3 → ℝ) : dirv c u ⬝ᵥ u = 0 := by
+  simp [dirv, dotProduct, Fin.sum_univ_three]; ring
+
+/-- `T` is a shift for a fit of the copy turned by `A`, seen from the direction `u`: in each direction `m` orthogonal to `u`, every upper bound of the
+points is also one of the turned and shifted points. -/
+def FitShift (v : Fin n → ℝ³) (A : Matrix (Fin 3) (Fin 3) ℝ) (u T : Fin 3 → ℝ) : Prop :=
+  ∀ m : Fin 3 → ℝ, m ⬝ᵥ u = 0 → ∀ i : Fin n, ∀ b : ℝ, (∀ j, m ⬝ᵥ (v j).ofLp ≤ b) → m ⬝ᵥ (A *ᵥ (v i).ofLp + T) ≤ b
+
+/-- **No fit near the trivial poses, for one view**, if every row follows from the fit (`hrow`). `w` is the view, that is, the third row of `Ro`, or
+its opposite. -/
+theorem cayley_eq_zero_of_rows {D : Dat} {L : ℕ} (hL : 0 < L)
     {Ro : Matrix (Fin 3) (Fin 3) ℝ} (hRo : Ro ∈ specialOrthogonalGroup (Fin 3) ℝ) {w : Fin 3 → ℝ} (hw : w = Ro 2 ∨ w = -Ro 2)
     (hg : NoFit D (w 0, w 1, w 2)) {x y z : ℝ} (hx : (D.R : ℝ) ^ 2 * (x ^ 2 + y ^ 2 + z ^ 2) ≤ 1) {o : EuclideanSpace ℝ (Fin 2)}
-    (h : ShadowFits v (Ro * cayleyMatrix x y z) o Ro) : x = 0 ∧ y = 0 ∧ z = 0 := by
+    (h : ShadowFits v (Ro * cayleyMatrix x y z) o Ro)
+    (hrow : ∀ T, FitShift v (cayleyMatrix x y z) w T → ∀ r ∈ D.tab, 0 ≤ rdot r.n₁ (w 0, w 1, w 2) → rdot r.n₂ (w 0, w 1, w 2) ≤ 0 →
+      ∃ i : Fin n, ((r.P.1 : ℝ) = L * v i 0 ∧ (r.P.2.1 : ℝ) = L * v i 1 ∧ (r.P.2.2 : ℝ) = L * v i 2) ∧
+        dirv r.c w ⬝ᵥ (cayleyMatrix x y z *ᵥ (v i).ofLp + T) ≤ dirv r.c w ⬝ᵥ (v i).ofLp) : x = 0 ∧ y = 0 ∧ z = 0 := by
   by_contra hne
-  obtain ⟨hL, hlen, hv⟩ := hv
   have hL' : (0 : ℝ) < L := by exact_mod_cast hL
   obtain ⟨T, hfit⟩ := frame_of_shadowFits hRo h
-  replace hfit : ∀ m : Fin 3 → ℝ, m ⬝ᵥ w = 0 → ∀ i : Fin n, ∀ b : ℝ,
-      (∀ j, m ⬝ᵥ (v j).ofLp ≤ b) → m ⬝ᵥ (cayleyMatrix x y z *ᵥ (v i).ofLp + T) ≤ b := by
+  replace hfit : FitShift v (cayleyMatrix x y z) w T := by
     rcases hw with rfl | rfl
     · exact hfit
     · exact fun m hm => hfit m (by simpa using hm)
@@ -139,34 +153,15 @@ theorem cayley_eq_zero_of_noFit {D : Dat} {L : ℕ} {vs : List V3} (hv : Scaled 
     (L * (1 + x ^ 2 + y ^ 2 + z ^ 2) / 2 * T 0, L * (1 + x ^ 2 + y ^ 2 + z ^ 2) / 2 * T 1, L * (1 + x ^ 2 + y ^ 2 + z ^ 2) / 2 * T 2)
     (by simpa using hne) hx ?_
   intro r hr h₁ h₂
-  have hk := List.all_eq_true.mp hrows r hr
-  simp only [Bool.and_eq_true, List.all_eq_true, decide_eq_true_eq, List.contains_iff_mem] at hk
-  obtain ⟨⟨⟨hP, hall⟩, h0⟩, hpos⟩ := hk
-  obtain ⟨i, hi, hPi⟩ := List.mem_iff_getElem.mp hP
-  have hv' : ∀ j : Fin n, ∃ q ∈ vs, (q.1 : ℝ) = L * v j 0 ∧ (q.2.1 : ℝ) = L * v j 1 ∧ (q.2.2 : ℝ) = L * v j 2 := by
-    intro j
-    refine ⟨vs[j.1]'(hlen ▸ j.2), List.getElem_mem _, ?_⟩
-    have := hv j
-    rwa [List.getD_eq_getElem _ _ (hlen ▸ j.2)] at this
-  obtain ⟨p0, p1, p2⟩ := hv ⟨i, hlen ▸ hi⟩
-  rw [List.getD_eq_getElem _ _ hi, hPi] at p0 p1 p2
-  have hf := hfit ![(r.c.2.1 : ℝ) * w 2 - r.c.2.2 * w 1, r.c.2.2 * w 0 - r.c.1 * w 2, r.c.1 * w 1 - r.c.2.1 * w 0]
-    (by simp [dotProduct, Fin.sum_univ_three]; ring) ⟨i, hlen ▸ hi⟩
-    (![(r.c.2.1 : ℝ) * w 2 - r.c.2.2 * w 1, r.c.2.2 * w 0 - r.c.1 * w 2, r.c.1 * w 1 - r.c.2.1 * w 0] ⬝ᵥ (v ⟨i, hlen ▸ hi⟩).ofLp) (fun j => by
-      obtain ⟨q, hq, q0, q1, q2⟩ := hv' j
-      have k := extreme_of_row (hall q hq).1 (hall q hq).2 h0 hpos h₁ h₂
-      rw [q0, q1, q2, p0, p1, p2] at k
-      refine le_of_mul_le_mul_left (a := (L : ℝ)) ?_ hL'
-      simp only [dotProduct, Fin.sum_univ_three, Matrix.cons_val]
-      linarith)
-  have hc := cayley_mulVec x y z (v ⟨i, hlen ▸ hi⟩).ofLp
-  generalize v ⟨i, hlen ▸ hi⟩ = p at p0 p1 p2 hf hc
+  obtain ⟨i, ⟨p0, p1, p2⟩, hf⟩ := hrow T hfit r hr h₁ h₂
+  have hc := cayley_mulVec x y z (v i).ofLp
+  generalize v i = p at p0 p1 p2 hf hc
   generalize cayleyMatrix x y z *ᵥ p.ofLp = q at hf hc
   have c0 := congrFun hc 0
   have c1 := congrFun hc 1
   have c2 := congrFun hc 2
   simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Matrix.cons_val] at c0 c1 c2
-  simp only [dotProduct, Fin.sum_univ_three, Matrix.cons_val, Pi.add_apply] at hf
+  simp only [dirv, dotProduct, Fin.sum_univ_three, Matrix.cons_val, Pi.add_apply] at hf
   have hf' := mul_le_mul_of_nonneg_left hf (mul_pos hL' hd).le
   simp only [rowv]
   rw [p0, p1, p2]
@@ -175,6 +170,40 @@ theorem cayley_eq_zero_of_noFit {D : Dat} {L : ℕ} {vs : List V3} (hv : Scaled 
   refine le_of_eq_of_le ?_ hf'
   linear_combination (-(L : ℝ) * (r.c.2.1 * w 2 - r.c.2.2 * w 1)) * c0 - (L * (r.c.2.2 * w 0 - r.c.1 * w 2)) * c1 -
     (L * (r.c.1 * w 1 - r.c.2.1 * w 0)) * c2
+
+/-- An ordinary row: the point is extreme for both normals. -/
+theorem row_of_extreme {L : ℕ} {vs : List V3} (hv : Scaled v L vs) {r : Rw} (hk : rowsOk [r] vs = true) {A : Matrix (Fin 3) (Fin 3) ℝ}
+    {w T : Fin 3 → ℝ} (hfit : FitShift v A w T) (h₁ : 0 ≤ rdot r.n₁ (w 0, w 1, w 2)) (h₂ : rdot r.n₂ (w 0, w 1, w 2) ≤ 0) :
+    ∃ i : Fin n, ((r.P.1 : ℝ) = L * v i 0 ∧ (r.P.2.1 : ℝ) = L * v i 1 ∧ (r.P.2.2 : ℝ) = L * v i 2) ∧
+      dirv r.c w ⬝ᵥ (A *ᵥ (v i).ofLp + T) ≤ dirv r.c w ⬝ᵥ (v i).ofLp := by
+  obtain ⟨hL, hlen, hv⟩ := hv
+  have hL' : (0 : ℝ) < L := by exact_mod_cast hL
+  simp only [rowsOk, List.all_cons, List.all_nil, Bool.and_true, Bool.and_eq_true, List.all_eq_true, decide_eq_true_eq,
+    List.contains_iff_mem] at hk
+  obtain ⟨⟨⟨hP, hall⟩, h0⟩, hpos⟩ := hk
+  obtain ⟨i, hi, hPi⟩ := List.mem_iff_getElem.mp hP
+  have hv' : ∀ j : Fin n, ∃ q ∈ vs, (q.1 : ℝ) = L * v j 0 ∧ (q.2.1 : ℝ) = L * v j 1 ∧ (q.2.2 : ℝ) = L * v j 2 := by
+    intro j
+    refine ⟨vs[j.1]'(hlen ▸ j.2), List.getElem_mem _, ?_⟩
+    have := hv j
+    rwa [List.getD_eq_getElem _ _ (hlen ▸ j.2)] at this
+  have hp := hv ⟨i, hlen ▸ hi⟩
+  rw [List.getD_eq_getElem _ _ hi, hPi] at hp
+  refine ⟨⟨i, hlen ▸ hi⟩, hp, hfit _ (dirv_dot_self _ _) _ _ fun j => ?_⟩
+  obtain ⟨q, hq, q0, q1, q2⟩ := hv' j
+  have k := extreme_of_row (hall q hq).1 (hall q hq).2 h0 hpos h₁ h₂
+  rw [q0, q1, q2, hp.1, hp.2.1, hp.2.2] at k
+  refine le_of_mul_le_mul_left (a := (L : ℝ)) ?_ hL'
+  simp only [dirv, dotProduct, Fin.sum_univ_three, Matrix.cons_val]
+  linarith
+
+/-- **No fit near the trivial poses, for one view.** `w` is the view, that is, the third row of `Ro`, or its opposite. -/
+theorem cayley_eq_zero_of_noFit {D : Dat} {L : ℕ} {vs : List V3} (hv : Scaled v L vs) (hrows : rowsOk D.tab vs = true)
+    {Ro : Matrix (Fin 3) (Fin 3) ℝ} (hRo : Ro ∈ specialOrthogonalGroup (Fin 3) ℝ) {w : Fin 3 → ℝ} (hw : w = Ro 2 ∨ w = -Ro 2)
+    (hg : NoFit D (w 0, w 1, w 2)) {x y z : ℝ} (hx : (D.R : ℝ) ^ 2 * (x ^ 2 + y ^ 2 + z ^ 2) ≤ 1) {o : EuclideanSpace ℝ (Fin 2)}
+    (h : ShadowFits v (Ro * cayleyMatrix x y z) o Ro) : x = 0 ∧ y = 0 ∧ z = 0 :=
+  cayley_eq_zero_of_rows hv.1 hRo hw hg hx h fun _ hfit r hr =>
+    row_of_extreme hv (by simpa [rowsOk] using List.all_eq_true.mp hrows r hr) hfit
 
 /-- **No fit near the trivial poses**, given the test for the views `u` with `u₃ ≥ 0`. -/
 theorem cayley_eq_zero_of_shadowFits {D : Dat} {L : ℕ} {vs : List V3} (hv : Scaled v L vs) (hrows : rowsOk D.tab vs = true)
