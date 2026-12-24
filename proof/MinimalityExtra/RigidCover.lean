@@ -76,10 +76,12 @@ def arcF (ed : Fin 3 → V3) (a b s : ℤ) (i j k : Fin 3) : List V3 :=
 def mirF (ed : Fin 3 → V3) (i j k : Fin 3) : List V3 := [ed k, neg (ed k), add3 (ed i) (ed j), neg (add3 (ed i) (ed j))]
 def perms : List (Fin 3 × Fin 3 × Fin 3) := [(0, 1, 2), (0, 2, 1), (1, 0, 2), (1, 2, 0), (2, 0, 1), (2, 1, 0)]
 
+/-- All views with this support are multiples of one difference `q i - q j`, the normal of a mirror. -/
+def zMir (ed : Fin 3 → V3) (T : Tri) (m : Msk) : Bool := perms.any fun π => (mirF ed π.1 π.2.1 π.2.2).all (nnOn T m)
+
 /-- All views with this support are degenerate. -/
 def zOK (ed : Fin 3 → V3) (a b : ℕ) (T : Tri) (m : Msk) : Bool :=
-  perms.any fun π => (arcF ed a b 1 π.1 π.2.1 π.2.2).all (nnOn T m) || (arcF ed a b (-1) π.1 π.2.1 π.2.2).all (nnOn T m) ||
-    (mirF ed π.1 π.2.1 π.2.2).all (nnOn T m)
+  (perms.any fun π => (arcF ed a b 1 π.1 π.2.1 π.2.2).all (nnOn T m) || (arcF ed a b (-1) π.1 π.2.1 π.2.2).all (nnOn T m)) || zMir ed T m
 
 theorem ip_smul3 (k : ℤ) (f : V3) (u : ℝ³) : ip (smul3 k f) u = k * ip f u := by simp [ip, smul3]; ring
 
@@ -91,18 +93,37 @@ theorem arc_div {x y n a b : ℝ} (hn : 0 < n) (hb : 0 < b) (h1 : x ≤ 0) (h2 :
   rw [div_mul_div_comm, ← neg_div, div_le_div_iff₀ hn (mul_pos hb hn)]
   nlinarith [mul_nonneg h hn.le]
 
-theorem zOK_sound {ed : Fin 3 → V3} {n a b : ℕ} (hco : Coord ed n q) (hb : 0 < b) {T : Tri} {m : Msk} (h : zOK ed a b T m = true) {p q' r : ℝ} (hp : Wt m.1 p) (hq : Wt m.2.1 q') (hr : Wt m.2.2 r) :
-    Degenerate (a / b) q (pt T p q' r) := by
+/-- The bound `c` for the arcs is arbitrary. For `c < 0` there are no arcs, and only the normals of the mirrors are degenerate. -/
+theorem zMir_sound {ed : Fin 3 → V3} {n : ℕ} (hco : Coord ed n q) {T : Tri} {m : Msk} (h : zMir ed T m = true) (c : ℝ) {p q' r : ℝ}
+    (hp : Wt m.1 p) (hq : Wt m.2.1 q') (hr : Wt m.2.2 r) : Degenerate c q (pt T p q' r) := by
   have nn : ∀ {f}, nnOn T m f = true → 0 ≤ ip f (pt T p q' r) := fun h => nnOn_ip h hp hq hr
-  simp only [zOK, List.any_eq_true, Bool.or_eq_true, List.all_eq_true] at h
+  simp only [zMir, List.any_eq_true, List.all_eq_true] at h
   obtain ⟨⟨i, j, k⟩, hπ, h⟩ := h
   obtain ⟨hij, hik, hjk⟩ := perms_ne _ hπ
   have hu := expand hco hij hik hjk (pt T p q' r)
-  simp only [arcF, mirF, List.forall_mem_cons, List.not_mem_nil, false_imp_iff, implies_true, and_true] at h
+  simp only [mirF, List.forall_mem_cons, List.not_mem_nil, false_imp_iff, implies_true, and_true] at h
+  obtain ⟨h1, h2, h3, h4⟩ := h
+  have h1 := nn h1; have h2 := nn h2; have h3 := nn h3; have h4 := nn h4
+  simp only [ip_neg, ip_add3] at h1 h2 h3 h4
+  exact deg_mirror hij hu (by rw [show ip (ed k) (pt T p q' r) = 0 by linarith, zero_div])
+    (by rw [← add_div, show ip (ed i) (pt T p q' r) + ip (ed j) (pt T p q' r) = 0 by linarith, zero_div])
+
+theorem zOK_sound {ed : Fin 3 → V3} {n a b : ℕ} (hco : Coord ed n q) (hb : 0 < b) {T : Tri} {m : Msk} (h : zOK ed a b T m = true) {p q' r : ℝ} (hp : Wt m.1 p) (hq : Wt m.2.1 q') (hr : Wt m.2.2 r) :
+    Degenerate (a / b) q (pt T p q' r) := by
+  have nn : ∀ {f}, nnOn T m f = true → 0 ≤ ip f (pt T p q' r) := fun h => nnOn_ip h hp hq hr
+  rw [zOK, Bool.or_eq_true] at h
+  rcases h with h | h
+  swap
+  · exact zMir_sound hco h _ hp hq hr
+  simp only [List.any_eq_true, Bool.or_eq_true, List.all_eq_true] at h
+  obtain ⟨⟨i, j, k⟩, hπ, h⟩ := h
+  obtain ⟨hij, hik, hjk⟩ := perms_ne _ hπ
+  have hu := expand hco hij hik hjk (pt T p q' r)
+  simp only [arcF, List.forall_mem_cons, List.not_mem_nil, false_imp_iff, implies_true, and_true] at h
   have hn : (0 : ℝ) < n := by exact_mod_cast hco.1
   have hb : (0 : ℝ) < b := by exact_mod_cast hb
   have hc : (0 : ℝ) ≤ a / b := by positivity
-  rcases h with (⟨h1, h2, h3, h4, h5⟩ | ⟨h1, h2, h3, h4, h5⟩) | ⟨h1, h2, h3, h4⟩
+  rcases h with ⟨h1, h2, h3, h4, h5⟩ | ⟨h1, h2, h3, h4, h5⟩
   · have h1 := nn h1; have h2 := nn h2; have h3 := nn h3; have h4 := nn h4; have h5 := nn h5
     simp only [ip_neg, ip_smul3, ip_add3] at h1 h2 h3 h4 h5
     push_cast at h1 h2 h3 h4 h5
@@ -115,10 +136,6 @@ theorem zOK_sound {ed : Fin 3 → V3} {n a b : ℕ} (hco : Coord ed n q) (hb : 0
     rw [neg_div] at k1 k2
     rw [neg_div, neg_div, mul_neg, neg_neg] at k3
     exact deg_arc hc hij hu (by rw [show ip (ed k) (pt T p q' r) = 0 by linarith, zero_div]) (Or.inr ⟨neg_nonpos.1 k1, neg_nonneg.1 k2, k3⟩)
-  · have h1 := nn h1; have h2 := nn h2; have h3 := nn h3; have h4 := nn h4
-    simp only [ip_neg, ip_add3] at h1 h2 h3 h4
-    exact deg_mirror hij hu (by rw [show ip (ed k) (pt T p q' r) = 0 by linarith, zero_div])
-      (by rw [← add_div, show ip (ed i) (pt T p q' r) + ip (ed j) (pt T p q' r) = 0 by linarith, zero_div])
 
 /-! ### The view along an edge
 
@@ -289,10 +306,12 @@ theorem exists_msk {p q r : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q) (hr : 0 ≤ r) (h
   · exact ⟨(true, true, false), by decide, hp, hq, hr.symm⟩
   · exact ⟨(true, true, true), by decide, hp, hq, hr⟩
 
-theorem leafOK_sound {tab : List Rw} {ed : Fin 3 → V3} {n a b : ℕ} (hco : Coord ed n q) (hb : 0 < b) {E : V3} {X l : List Cell}
+/-- The test of a leaf, for any test `z` of the supports that need no cell. -/
+theorem leafOK_sound_of {tab : List Rw} {c : ℝ} {z : Tri → Msk → Bool}
+    (hz : ∀ T m, z T m = true → ∀ p q' r : ℝ, Wt m.1 p → Wt m.2.1 q' → Wt m.2.2 r → Good v sd c q (pt T p q' r)) {E : V3} {X l : List Cell}
     (hE : ∀ t : ℝ, 0 < t → Rigid v sd (pt (E, E, E) t t t)) (hX : ∀ C ∈ X, loadsOK v tab C = true ∧ rowsOK v sd tab C = true)
-    (hl : ∀ C ∈ l, loadsOK v tab C = true ∧ rowsOK v sd tab C = true) {T : Tri} {k : ℕ} (h : leafOK (zOK ed a b) E X l T k = true)
-    {x y z : ℝ} (hp : 0 ≤ x) (hq : 0 ≤ y) (hr : 0 ≤ z) (h0 : pt T x y z ≠ 0) : Good v sd (a / b) q (pt T x y z) := by
+    (hl : ∀ C ∈ l, loadsOK v tab C = true ∧ rowsOK v sd tab C = true) {T : Tri} {k : ℕ} (h : leafOK z E X l T k = true)
+    {x y t : ℝ} (hp : 0 ≤ x) (hq : 0 ≤ y) (hr : 0 ≤ t) (h0 : pt T x y t ≠ 0) : Good v sd c q (pt T x y t) := by
   obtain ⟨m, hm, wp, wq, wr⟩ := exists_msk hp hq hr (by rintro ⟨rfl, rfl, rfl⟩; exact h0 (by simp [pt]))
   unfold leafOK at h
   split at h
@@ -306,7 +325,7 @@ theorem leafOK_sound {tab : List Rw} {ed : Fin 3 → V3} {n a b : ℕ} (hco : Co
       left
       rw [← hT]
       exact cell_sound k1 k2 h wp wq wr
-    · exact Or.inr (zOK_sound hco hb h wp wq wr)
+    · exact hz _ _ h _ _ _ wp wq wr
     · left
       split at h
       · cases h
@@ -314,6 +333,28 @@ theorem leafOK_sound {tab : List Rw} {ed : Fin 3 → V3} {n a b : ℕ} (hco : Co
         obtain ⟨s, t, hs, ht, e⟩ := ends_sound hx wp wq wr
         rw [e]
         exact extraOK_sound hE hX h hs ht
+
+theorem leafOK_sound {tab : List Rw} {ed : Fin 3 → V3} {n a b : ℕ} (hco : Coord ed n q) (hb : 0 < b) {E : V3} {X l : List Cell}
+    (hE : ∀ t : ℝ, 0 < t → Rigid v sd (pt (E, E, E) t t t)) (hX : ∀ C ∈ X, loadsOK v tab C = true ∧ rowsOK v sd tab C = true)
+    (hl : ∀ C ∈ l, loadsOK v tab C = true ∧ rowsOK v sd tab C = true) {T : Tri} {k : ℕ} (h : leafOK (zOK ed a b) E X l T k = true)
+    {x y z : ℝ} (hp : 0 ≤ x) (hq : 0 ≤ y) (hr : 0 ≤ z) (h0 : pt T x y z ≠ 0) : Good v sd (a / b) q (pt T x y z) :=
+  leafOK_sound_of (fun _ _ h _ _ _ hp hq hr => Or.inr (zOK_sound hco hb h hp hq hr)) hE hX hl h hp hq hr h0
+
+/-- All views with this support are positive multiples of `E`. -/
+def edgeAt (E : V3) (T : Tri) (m : Msk) : Bool :=
+  match ends T m with
+  | none => false
+  | some x => veq x.1 E && veq x.2 E
+
+theorem edgeAt_sound {E : V3} (hE : ∀ t : ℝ, 0 < t → Rigid v sd (pt (E, E, E) t t t)) {T : Tri} {m : Msk} (h : edgeAt E T m = true)
+    {p q' r : ℝ} (hp : Wt m.1 p) (hq : Wt m.2.1 q') (hr : Wt m.2.2 r) : Rigid v sd (pt T p q' r) := by
+  unfold edgeAt at h
+  split at h
+  · cases h
+  · rename_i x hx
+    obtain ⟨s, t, hs, ht, e⟩ := ends_sound hx hp hq hr
+    rw [e]
+    exact extraOK_sound (tab := []) (X := []) hE (by simp) (by simpa [extraOK] using h) hs ht
 
 theorem rot_pt (T : Tri) (i : ℕ) {p q r : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q) (hr : 0 ≤ r) :
     ∃ p' q' r' : ℝ, 0 ≤ p' ∧ 0 ≤ q' ∧ 0 ≤ r' ∧ pt T p q r = pt (rot T i) p' q' r' := by

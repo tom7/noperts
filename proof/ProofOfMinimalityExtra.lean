@@ -116,7 +116,7 @@ public import MinimalityExtra.RobustNopertsFrom14
 public import MinimalityExtra.QuadrilateralShadow
 public import MinimalityExtra.LevelSide
 public import MinimalityExtra.TricappedNoperts
-public import MinimalityExtra.NearSeptopertClassic
+public import MinimalityExtra.SeptopertClassicRigid
 public import MinimalityExtra.OddMove
 public import MinimalityExtra.Rhombicosidodecahedron
 public import MinimalityExtra.SeptopertNotIsolated
@@ -1362,9 +1362,11 @@ info: 'MinimalityExtra.levelSideWithHigherNeighborIsLocallyRupert' depends on ax
 
 /-- info: 'ThreefoldNear.Base.eventually_not_isRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms ThreefoldNear.Base.eventually_not_isRupert
--- This one has two hypotheses about Septopert Classic that are not proved yet.
-/-- info: 'MinimalityExtra.nopertsNearSeptopertClassic_of' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in #print axioms MinimalityExtra.nopertsNearSeptopertClassic_of
+/-- info: 'ClassicRigid.hrig_classic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms ClassicRigid.hrig_classic
+-- This one has a hypothesis about Septopert Classic that is not proved yet: its contact fits are trivial.
+/-- info: 'MinimalityExtra.nopertsNearSeptopertClassic_of_fits' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.nopertsNearSeptopertClassic_of_fits
 
 -- Centrally symmetric noperts with an odd move are not isolated; the rhombicosidodecahedron; the Septopert.
 /-- info: 'MinimalityExtra.nopertWithOddMoveIsNotIsolated' depends on axioms: [propext, Classical.choice, Quot.sound] -/

@@ -12,7 +12,8 @@ Septopert Classic is strictly rigid (`Base.eventually_not_isRupert`). So near Se
 Septopert Classic has slightly obtuse angles at its apex, and its small triangle has more than half the size of the large one. So, unlike for the
 Septopert (`NopertsNearSeptopert`), there is no condition on the angles or on the triangles.
 
-The two hypotheses `hfit` and `hrig` are statements about the single solid Septopert Classic. They are not proved here.
+The two hypotheses `hfit` and `hrig` are statements about the single solid Septopert Classic. `hrig` is proved in `SeptopertClassicRigid.lean`;
+`hfit` is not proved yet.
 -/
 
 @[expose] public section
