@@ -93,6 +93,7 @@ public import MinimalityExtra.NineFacesRigid
 public import MinimalityExtra.EightFacesRigid
 public import MinimalityExtra.OnlyLocalM18
 public import MinimalityExtra.Small14Far
+public import MinimalityExtra.RobustNopertsFrom14
 public import MinimalityExtra.QuadrilateralShadow
 public import MinimalityExtra.OnlyGlobal
 public import MinimalityExtra.OnlyLocal
@@ -1045,6 +1046,13 @@ info: 'MinimalityExtra.Small14Far.small14IsRobustNopert_of_farTables' depends on
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.Small14Far.small14IsRobustNopert_of_farTables
+
+-- Robust Noperts with every number of vertices from 14 on, from the same table.
+/--
+info: 'MinimalityExtra.robustNopertsFrom14_of_farTables' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.robustNopertsFrom14_of_farTables
 
 /--
 info: 'MinimalityExtra.flatSolidIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound]

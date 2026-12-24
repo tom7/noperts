@@ -1960,8 +1960,8 @@ view, and that no shadow fits into a shadow, even with contact, except when the 
 orientation. Then all point families close to `v` are Noperts. Both conditions are pointwise: compactness
 gives the uniform bounds.
 
-No explicit solid is known that satisfies the hypotheses. There is a proof on paper, not in Lean, that such
-solids with `n` vertices exist for all large `n`: polytopes inscribed in certain bodies of constant width. The
+A solid with 14 vertices and integer coordinates satisfies the hypotheses, given a table that a compiled program
+checks (`MinimalityExtra.Small14Far.small14IsRobustNopert_of_farTables`). `RobustNopertsExist` needs no table, but gives no explicit solid. The
 hypotheses exclude every symmetry (`MinimalityExtra.eq_id_of_rigid`). For solids with a central symmetry
 see `CentralRigidNopertIsRobust`. -/
 def RigidNopertIsRobust : Prop :=
@@ -1977,10 +1977,9 @@ close to the old vertices, such that `w` and all families close to `w` are Noper
 with exactly `N` vertices.
 
 It is not assumed that `v` has interior points, since this follows from rigidity
-(`MinimalityExtra.interior_nonempty_of_rigid`). It is not claimed that `w` satisfies the hypotheses again. No
-solid `v` has been proved in Lean to satisfy them. There is a proof on paper that such solids exist for all
-large `n`, without an explicit bound, and numerical experiments suggest that there are some with 9, 14 and
-16 vertices. -/
+(`MinimalityExtra.interior_nonempty_of_rigid`). It is not claimed that `w` satisfies the hypotheses again. A
+solid with 14 vertices satisfies them, given a checked table (see `RigidNopertIsRobust`). Numerical
+experiments suggest that there are some with 9 vertices. -/
 def RigidNopertVerticesCanBeSplit : Prop :=
   ∀ (n : ℕ) (v : Fin n → ℝ³), RigidToFirstOrder v →
     (∀ Ri ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ, ∀ Ro ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,
@@ -1994,9 +1993,9 @@ def RigidNopertVerticesCanBeSplit : Prop :=
 
 /-- **One robust Nopert gives robust Noperts with every larger number of vertices.** If `n` points in convex
 position satisfy the hypotheses of `RigidNopertIsRobust`, then for every `N ≥ n` there is a solid with `N`
-vertices such that all families close to it are Noperts with `N` vertices. As in
-`RigidNopertVerticesCanBeSplit`, no such `n` points are known in Lean; their existence for large `n` is
-proved on paper only. -/
+vertices such that all families close to it are Noperts with `N` vertices. Such points are known for `n = 14`,
+given a checked table, so given this table there are robust Noperts with every number of vertices from 14 on
+(`MinimalityExtra.RobustNopertsFrom14`). -/
 def RigidNopertGivesAllLargerNumbers : Prop :=
   ∀ (n : ℕ) (v : Fin n → ℝ³), RigidToFirstOrder v →
     (∀ Ri ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ, ∀ Ro ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,
