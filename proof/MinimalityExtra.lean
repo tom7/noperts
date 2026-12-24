@@ -1960,8 +1960,8 @@ view, and that no shadow fits into a shadow, even with contact, except when the 
 orientation. Then all point families close to `v` are Noperts. Both conditions are pointwise: compactness
 gives the uniform bounds.
 
-A solid with 14 vertices and integer coordinates satisfies the hypotheses, given a table that a compiled program
-checks (`MinimalityExtra.Small14Far.small14IsRobustNopert_of_farTables`). `RobustNopertsExist` needs no table, but gives no explicit solid. The
+A solid with 10 vertices and integer coordinates satisfies the hypotheses, given a table that a compiled program
+checks (`MinimalityExtra.Small10Far.small10IsRobustNopert_of_farTables`). `RobustNopertsExist` needs no table, but gives no explicit solid. The
 hypotheses exclude every symmetry (`MinimalityExtra.eq_id_of_rigid`). For solids with a central symmetry
 see `CentralRigidNopertIsRobust`. -/
 def RigidNopertIsRobust : Prop :=
@@ -1978,7 +1978,7 @@ with exactly `N` vertices.
 
 It is not assumed that `v` has interior points, since this follows from rigidity
 (`MinimalityExtra.interior_nonempty_of_rigid`). It is not claimed that `w` satisfies the hypotheses again. A
-solid with 14 vertices satisfies them, given a checked table (see `RigidNopertIsRobust`). Numerical
+solid with 10 vertices satisfies them, given a checked table (see `RigidNopertIsRobust`). Numerical
 experiments suggest that there are some with 9 vertices. -/
 def RigidNopertVerticesCanBeSplit : Prop :=
   ∀ (n : ℕ) (v : Fin n → ℝ³), RigidToFirstOrder v →
@@ -1993,9 +1993,9 @@ def RigidNopertVerticesCanBeSplit : Prop :=
 
 /-- **One robust Nopert gives robust Noperts with every larger number of vertices.** If `n` points in convex
 position satisfy the hypotheses of `RigidNopertIsRobust`, then for every `N ≥ n` there is a solid with `N`
-vertices such that all families close to it are Noperts with `N` vertices. Such points are known for `n = 14`,
-given a checked table, so given this table there are robust Noperts with every number of vertices from 14 on
-(`MinimalityExtra.RobustNopertsFrom14`). -/
+vertices such that all families close to it are Noperts with `N` vertices. Such points are known for `n = 10`,
+given a checked table, so given this table there are robust Noperts with every number of vertices from 10 on
+(`MinimalityExtra.RobustNopertsFrom10`). -/
 def RigidNopertGivesAllLargerNumbers : Prop :=
   ∀ (n : ℕ) (v : Fin n → ℝ³), RigidToFirstOrder v →
     (∀ Ri ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ, ∀ Ro ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,
@@ -2336,6 +2336,40 @@ def NopertsNearSeptopertSatisfy : Prop :=
       (∃ g : ℝ³ ≃ᵃⁱ[ℝ] ℝ³, ∀ (π : Equiv.Perm (Fin 3)) (i : Fin 7), ∃ j, ∀ k, g (w i) (π k) = g (w j) k) ∧
         (Real.pi / 2 ≤ ∠ (w 0) (w 6) (w 1) ∧ Real.pi / 2 ≤ ∠ (w 1) (w 6) (w 2) ∧ Real.pi / 2 ≤ ∠ (w 2) (w 6) (w 0)) ∧
         dist (w 0) (w 1) ≤ 2 * dist (w 3) (w 4)
+
+open scoped RealInnerProductSpace EuclideanGeometry in
+/-- **Necessary conditions for a symmetric Nopert.** The solid has an apex `a`, three vertices `p 0`, `p 1`, `p 2` next to it, and three
+more vertices `q 0`, `q 1`, `q 2`, with `q k` opposite to `p k`. It has the symmetry of a triangular pyramid: Every permutation of the
+indices comes from a motion or a reflection that fixes `a`. And its faces are those of the Septopert. By symmetry it is enough to name
+one face of each kind, with an outer normal `n`: the triangle `a`, `p 0`, `p 1`, the triangle `p 0`, `p 1`, `q 2`, and the triangle
+`q 0`, `q 1`, `q 2`. (The fourth kind `p 0`, `q 1`, `q 2` follows.)
+
+If such a solid is not locally Rupert, in particular if it is a Nopert, then four things hold:
+* The angles at the apex are at least 90 degrees.
+* The sides of the triangle `q` are at least half as long as those of the triangle `p`.
+* The edge from `p 2` to `q 1` and the edge from `p 0` to `q 2` do not form an acute angle, as vectors.
+* `q 2` is closer than `p 0` to the plane of the face `a`, `p 1`, `p 2`, which is opposite to `p 0`.
+
+The solid can be far from the Septopert, and the Septopert is on the boundary of the first two conditions. The four conditions are not
+sufficient, as far as we know: In experiments, a fifth one appears.
+
+Why: If the third or fourth condition fails, there is a view next to the edge from `p 0` to `q 2` with one hill
+(`OneHillNextToAViewIsLocallyRupert`). If the second fails, the shadow along the axis is a triangle
+(`TriangularShadowIsLocallyRupert`). If only the first fails, the apex is an acute corner (`AcuteCornerIsLocallyRupert`).
+See `NopertsNearSeptopertSatisfy` for solids near the Septopert, where the symmetry
+is a conclusion. -/
+def SymmetricNopertsSatisfy : Prop :=
+  ∀ (a : ℝ³) (p q : Fin 3 → ℝ³),
+    (∀ π : Equiv.Perm (Fin 3), ∃ g : ℝ³ ≃ᵃⁱ[ℝ] ℝ³, g a = a ∧ ∀ k, g (p k) = p (π k) ∧ g (q k) = q (π k)) →
+    (∃ n : ℝ³, ⟪n, p 0 - a⟫ = 0 ∧ ⟪n, p 1 - a⟫ = 0 ∧ ⟪n, p 2 - a⟫ < 0 ∧ ∀ k, ⟪n, q k - a⟫ < 0) →
+    (∃ n : ℝ³, ⟪n, p 1 - p 0⟫ = 0 ∧ ⟪n, q 2 - p 0⟫ = 0 ∧ ⟪n, a - p 0⟫ < 0 ∧ ⟪n, p 2 - p 0⟫ < 0 ∧
+      ⟪n, q 0 - p 0⟫ < 0 ∧ ⟪n, q 1 - p 0⟫ < 0) →
+    (∃ n : ℝ³, ⟪n, q 1 - q 0⟫ = 0 ∧ ⟪n, q 2 - q 0⟫ = 0 ∧ ⟪n, a - q 0⟫ < 0 ∧ ∀ k, ⟪n, p k - q 0⟫ < 0) →
+    ¬ IsLocallyRupert {a, p 0, p 1, p 2, q 0, q 1, q 2} →
+      Real.pi / 2 ≤ ∠ (p 0) a (p 1) ∧
+      dist (p 0) (p 1) ≤ 2 * dist (q 0) (q 1) ∧
+      ⟪q 1 - p 2, q 2 - p 0⟫ ≤ 0 ∧
+      ∀ n : ℝ³, ⟪n, p 1 - a⟫ = 0 → ⟪n, p 2 - a⟫ = 0 → 0 < ⟪n, p 0 - a⟫ → ⟪n, q 2 - a⟫ < ⟪n, p 0 - a⟫
 
 /-- **Near the SeptopertM12, only solids with its symmetry can be Noperts.** Move the seven vertices of the
 SeptopertM12, all at once and in any directions, by less than some `ε > 0`. Then the new solid is Rupert, or it
@@ -3608,6 +3642,70 @@ def LevelLineOfRimIsLocallyRupert : Prop :=
     IsLocallyRupert V
 
 end LevelLine
+
+section SlidingSides
+
+/-- The *side* `pq` of the shadow along `u`: All other points of `V` are strictly on the left of the line from `p`
+to `q`, seen from the side of `u`. -/
+def IsStrictSide (V : Finset ℝ³) (p q u : ℝ³) : Prop :=
+  ∀ v ∈ V, v ≠ p → v ≠ q → 0 < det3 (q - p) (v - p) u
+
+/-- The height of `v` above the plane through `p` and `q` that contains the direction perpendicular to `pq` and `u`,
+up to a positive factor. Here `u` is up. This is the least steep plane through `pq`. -/
+noncomputable def heightAboveSide (p q u v : ℝ³) : ℝ :=
+  ⟪cross u (q - p), cross (v - p) (q - p)⟫
+
+/-- The conditions of `FiveSidedShadowWithSlidingSidesIsFree` on the corners `a`, `b`, `c`, `d`, `e` of a shadow with five
+sides, counterclockwise, seen from the side of `u`. Take `u` as up if `σ` is positive, and as down if it is negative.
+- In the shadow, the direction from `a` to `b` is less than half a turn counterclockwise from the direction from `d` to `e`.
+- `a` and `c` are higher than `b`, and `b` is higher than `d`. Also, `e` is higher than `d`.
+- Through each of the lines `de` and `ab` take the plane that contains the horizontal direction perpendicular to the
+  line. Then `b` is above the plane at `de`, `a` is below the plane at `de`, and `e` is above the plane at `ab`.
+- The last inequality compares the heights of `c` above the two planes. In the motion for which the lines `ab` and
+  `de` slide along themselves, it says that `c` moves to the inner side of the line `cd`. -/
+def HasSlidingSides (a b c d e u : ℝ³) (σ : ℝ) : Prop :=
+  0 < det3 (e - d) (b - a) u ∧
+  (0 < σ * ⟪u, a - b⟫ ∧ 0 < σ * ⟪u, c - b⟫ ∧ 0 < σ * ⟪u, b - d⟫ ∧ 0 < σ * ⟪u, e - d⟫) ∧
+  0 < σ * heightAboveSide d e u b ∧ σ * heightAboveSide d e u a < 0 ∧ 0 < σ * heightAboveSide a b u e ∧
+  det3 (d - c) (e - d) u * ⟪u, e - d⟫ * heightAboveSide a b u c <
+    det3 (b - a) (d - c) u * ⟪u, a - b⟫ * heightAboveSide d e u c
+
+/-- **A shadow with five sides that opens.** Let the shadow along `u` be a pentagon `abcde`, with all other vertices
+strictly inside. If the strict inequalities `HasSlidingSides` hold, then the view is free, and so the solid is locally
+Rupert.
+
+Why: Turn the solid about `u`, and add a velocity on the screen that depends linearly on the height. There is exactly
+one such motion for which the lines `ab` and `de` both slide along themselves on the screen. The solid gets a small
+passage if each end of each side moves to the inner side of the (old) line of this side. For the sides `bc`, `cd` and `ea` these
+are six conditions. Four of them are in `HasSlidingSides`, and the other two (`c` at the side `bc`, and `d` at the side
+`cd`) follow. For `ab` and `de` the ends stay on the lines, and a small shift moves them to the inside. -/
+def FiveSidedShadowWithSlidingSidesIsFree : Prop :=
+  ∀ (V : Finset ℝ³) (a b c d e u : ℝ³) (σ : ℝ), a ∈ V → b ∈ V → c ∈ V → d ∈ V → e ∈ V →
+    IsStrictSide V a b u → IsStrictSide V b c u → IsStrictSide V c d u → IsStrictSide V d e u → IsStrictSide V e a u →
+    HasSlidingSides a b c d e u σ → FreeAt V u ∧ IsLocallyRupert V
+
+/-- **A view next to a given view, with five sides.** Tilt the view `u` a little toward `w`, and suppose that the shadow is
+then the pentagon `abcde`, with all other vertices strictly inside. At `u` itself some vertices may be on the sides. If the
+strict inequalities `HasSlidingSides` hold at `u`, then the solid is locally Rupert. -/
+def SlidingSidesNextToAViewIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (a b c d e u w : ℝ³) (σ : ℝ), a ∈ V → b ∈ V → c ∈ V → d ∈ V → e ∈ V →
+    (∀ s ∈ [(a, b), (b, c), (c, d), (d, e), (e, a)], ∀ v ∈ V, v ≠ s.1 → v ≠ s.2 →
+      0 < det3 (s.2 - s.1) (v - s.1) u ∨ det3 (s.2 - s.1) (v - s.1) u = 0 ∧ 0 < det3 (s.2 - s.1) (v - s.1) w) →
+    HasSlidingSides a b c d e u σ → IsLocallyRupert V
+
+/-- **A shadow with five sides, and vertices over a sliding side.** As `FiveSidedShadowWithSlidingSidesIsFree`, but now
+other vertices may project into the side `ab`, if all of them are above the edge `ab`, or all of them are below it. (This is
+the sign of `τ`.) Then the solid is locally Rupert.
+
+Why: Tilt the view about the line `ab`, so that these vertices move to the inside. -/
+def SlidingSideWithVerticesOverItIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (a b c d e u : ℝ³) (σ τ : ℝ), a ∈ V → b ∈ V → c ∈ V → d ∈ V → e ∈ V →
+    (∀ v ∈ V, v ≠ a → v ≠ b →
+      0 < det3 (b - a) (v - a) u ∨ ∃ t : ℝ, 0 < τ * t ∧ v + t • u ∈ openSegment ℝ a b) →
+    IsStrictSide V b c u → IsStrictSide V c d u → IsStrictSide V d e u → IsStrictSide V e a u →
+    HasSlidingSides a b c d e u σ → IsLocallyRupert V
+
+end SlidingSides
 
 section SevenVertexTypes
 

@@ -37,7 +37,13 @@ public import MinimalityExtra.FlatRupert
 public import MinimalityExtra.FlatNoperts
 public import MinimalityExtra.SeptopertSmallTriangle
 public import MinimalityExtra.PlanesAtCap
+public import MinimalityExtra.SlidingSides
+public import MinimalityExtra.Small10Far
+public import MinimalityExtra.RobustNopertsFrom10
+public import MinimalityExtra.ThreefoldEdge
+public import MinimalityExtra.SymmetricNoperts
 public import MinimalityExtra.NearSeptopert
+public import MinimalityExtra.SeptopertRigid
 public import MinimalityExtra.Revolution
 public import MinimalityExtra.CompactFamily
 public import MinimalityExtra.RisingFaces
@@ -999,9 +1005,11 @@ end MinimalityExtra
 #guard_msgs in #print axioms MinimalityExtra.symmetricLocallyRupertSolidsNearSeptopert
 /-- info: 'MinimalityExtra.nopertsNearSeptopertSatisfy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms MinimalityExtra.nopertsNearSeptopertSatisfy
--- This one has two hypotheses about the Septopert that are not proved yet.
-/-- info: 'MinimalityExtra.nopertsNearSeptopert_of' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in #print axioms MinimalityExtra.nopertsNearSeptopert_of
+/-- info: 'M7Rigid.hrig_m7' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms M7Rigid.hrig_m7
+-- This one has a hypothesis about the Septopert that is not proved yet: its contact fits are trivial.
+/-- info: 'M7Rigid.nopertsNearSeptopert_of_fits' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms M7Rigid.nopertsNearSeptopert_of_fits
 /-- info: 'MinimalityExtra.nopertsNearSeptopertM18' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms MinimalityExtra.nopertsNearSeptopertM18
 /-- info: 'MinimalityExtra.septopertM18FamilyOfNoperts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -1151,3 +1159,49 @@ info: 'MinimalityExtra.greatCircleIsNotRupert' depends on axioms: [propext, Clas
 
 /-- info: 'MinimalityExtra.planesAtCapMeetHasTriangularShadow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms MinimalityExtra.planesAtCapMeetHasTriangularShadow
+
+/--
+info: 'MinimalityExtra.fiveSidedShadowWithSlidingSidesIsFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.fiveSidedShadowWithSlidingSidesIsFree
+
+/--
+info: 'MinimalityExtra.slidingSidesNextToAViewIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.slidingSidesNextToAViewIsLocallyRupert
+
+/--
+info: 'MinimalityExtra.slidingSideWithVerticesOverItIsLocallyRupert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.slidingSideWithVerticesOverItIsLocallyRupert
+
+/-- info: 'MinimalityExtra.small10_near' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms MinimalityExtra.small10_near
+/-- info: 'MinimalityExtra.rigid_small10' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms MinimalityExtra.rigid_small10
+
+-- A robust Nopert with 10 vertices. Its hypothesis `Small10.FarTablesValid` is checked by the native program `checkSmall10Far`.
+/--
+info: 'MinimalityExtra.Small10Far.small10IsRobustNopert_of_farTables' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.Small10Far.small10IsRobustNopert_of_farTables
+
+-- Robust Noperts with every number of vertices from 10 on, from the same table.
+/--
+info: 'MinimalityExtra.robustNopertsFrom10_of_farTables' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.robustNopertsFrom10_of_farTables
+
+/-- info: 'MinimalityExtra.symmetricNopertsSatisfy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms MinimalityExtra.symmetricNopertsSatisfy
+/-- info: 'ThreefoldNear.isLocallyRupert_cap_edge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms ThreefoldNear.isLocallyRupert_cap_edge

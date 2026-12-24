@@ -8,18 +8,22 @@ public import MinimalityExtra.RigidAtView
 /-!
 # First-order rigidity of a polytope at the views of a triangle
 
-The vertices `vtx` are integer points: the vertices of the SeptopertM18, shifted and scaled. A *row* is a direction `c` and a vertex `P`. At the
-view `u` it stands for the screen direction `m = c × u`. If `P` is extreme in the direction `m`, and a second direction `e × u` separates `P`
-from all other extreme vertices, then a motion `(ω, τ)` with `0 < m · (ω × P + τ)` moves all extreme vertices outward for a direction close
-to `m` (`exists_outward`).
+`v` is a list of seven integer points, the vertices of a solid. A *row* is a direction `c` and a vertex `P`. At the view `u` it stands for the
+screen direction `m = c × u`. If `P` is extreme in the direction `m`, and a second direction `e × u` separates `P` from all other extreme
+vertices, then a motion `(ω, τ)` with `0 < m · (ω × P + τ)` moves all extreme vertices outward for a direction close to `m` (`exists_outward`).
+
+A solid can have *side rows* `(n, P)` in addition (`sd`): a motion with `0 < n · (ω × P + τ)` counts as moving outward at each view orthogonal
+to `n`, whatever the other vertices do. `Rigid v sd u` says that each nonzero motion moves outward at the view `u`, in one of the two ways.
+Without side rows this is `RigidAt`. As `(c × u) × n = 0` if `c` and `u` are orthogonal to `n`, a side row is used as a row with a direction `c`
+orthogonal to `n`.
 
 A certificate has loads `≥ 0` on the rows for each corner `a_i` of a triangle of views, with `∑ load · c = κ a_i`. At `u = ∑ s_i a_i` the
 loads are combined with the weights `s_i`. The sum of `load · m` is zero, so `τ` cancels, and the sum of `load · m · (ω × P)` is
-`∑ s_i s_j F_ij · ω` over the pairs `i ≤ j`. The checker `cellOK` tests that `F_ij · ω ≥ 0` for all axes `ω` of an octant, and `> 0` for
+`∑ s_i s_j F_ij · ω` over the pairs `i ≤ j`. The checker `certOK` tests that `F_ij · ω ≥ 0` for all axes `ω` of an octant, and `> 0` for
 one pair of corners with positive weights. So some row has `0 < m · (ω × P + τ)`.
 
 The support of `u`, that is the corners with positive weight, is part of the test: at a view on an edge or at a corner of the triangle a face can
-be edge-on, and then the vertex of a row may be no end point of the shadow of this face.
+be edge-on, and then the vertex of a row may be no end point of the shadow of this face. A side row is valid only at supports orthogonal to `n`.
 -/
 
 @[expose] public section
@@ -27,7 +31,7 @@ be edge-on, and then the vertex of a row may be no end point of the shadow of th
 open Filter Topology
 open scoped RealInnerProductSpace
 
-namespace M18Rigid
+namespace RigidCells
 
 open Robust MinimalityExtra MinimalityExtra.NearCover
 
@@ -137,8 +141,8 @@ theorem exists_outward {ι : Type*} [Finite ι] {v : ι → ℝ³} {u m m' ω τ
   refine ⟨m + ε • m', by simp [inner_add_left, real_inner_smul_left, hm, hm'], fun i hi => ?_⟩
   exact (hε i).resolve_right (not_lt.2 (hi p))
 
-/-- The vertices of the SeptopertM18, shifted by `(9, 9, 9)`. The apex is `0`. -/
-def vtx : Fin 7 → V3 := ![(-9, 18, 18), (18, -9, 18), (18, 18, -9), (26, 12, 12), (12, 26, 12), (12, 12, 26), (0, 0, 0)]
+variable {v : Fin 7 → V3} {sd : List (V3 × Fin 7)}
+
 def ixs : List (Fin 7) := [0, 1, 2, 3, 4, 5, 6]
 theorem mem_ixs : ∀ j : Fin 7, j ∈ ixs := by decide
 
@@ -149,25 +153,25 @@ structure Rw where
   (es : List V3)
 
 /-- The vertex of the row is extreme alone, except for the vertices in `sk`. -/
-def rowOK (sk : List (Fin 7)) (T : Tri) (m : Msk) (r : Rw) : Bool :=
+def rowOK (v : Fin 7 → V3) (sk : List (Fin 7)) (T : Tri) (m : Msk) (r : Rw) : Bool :=
   r.es.any fun e => ixs.all fun j => decide (j = r.p) || sk.any (fun k => decide (j = k)) ||
-    fv (sub (vtx r.p) (vtx j)) fun d => fv (cr d r.c) fun f =>
+    fv (sub (v r.p) (v j)) fun d => fv (cr d r.c) fun f =>
       posOn T m f || (nnOn T m f && nnOn T m (neg f) && posOn T m (cr d e))
 
 /-- The motion `(ω, τ)` moves the vertex `P` outward. -/
 noncomputable def val (c P : V3) (u ω τ : ℝ³) : ℝ := ⟪cross (toR c) u, cross ω (toR P) + τ⟫
 
-def Out (u ω τ : ℝ³) : Prop :=
-  ∃ n : ℝ³, ⟪n, u⟫ = 0 ∧ ∀ i, (∀ j, ⟪n, toR (vtx j)⟫ ≤ ⟪n, toR (vtx i)⟫) → 0 < ⟪n, cross ω (toR (vtx i)) + τ⟫
+def Out (v : Fin 7 → V3) (u ω τ : ℝ³) : Prop :=
+  ∃ n : ℝ³, ⟪n, u⟫ = 0 ∧ ∀ i, (∀ j, ⟪n, toR (v j)⟫ ≤ ⟪n, toR (v i)⟫) → 0 < ⟪n, cross ω (toR (v i)) + τ⟫
 
 theorem ip_neg (f : V3) (u : ℝ³) : ip (neg f) u = - ip f u := by simp [ip, neg]; ring
 
-theorem rowOK_out {sk : List (Fin 7)} {T : Tri} {m : Msk} {r : Rw} (h : rowOK sk T m r = true) {p q s : ℝ} (hp : Wt m.1 p)
-    (hq : Wt m.2.1 q) (hs : Wt m.2.2 s) {ω τ : ℝ³} (hv : 0 < val r.c (vtx r.p) (pt T p q s) ω τ)
-    (hk : ∀ k ∈ sk, val r.c (vtx r.p) (pt T p q s) ω τ ≤ val r.c (vtx k) (pt T p q s) ω τ) : Out (pt T p q s) ω τ := by
+theorem rowOK_out {sk : List (Fin 7)} {T : Tri} {m : Msk} {r : Rw} (h : rowOK v sk T m r = true) {p q s : ℝ} (hp : Wt m.1 p)
+    (hq : Wt m.2.1 q) (hs : Wt m.2.2 s) {ω τ : ℝ³} (hv : 0 < val r.c (v r.p) (pt T p q s) ω τ)
+    (hk : ∀ k ∈ sk, val r.c (v r.p) (pt T p q s) ω τ ≤ val r.c (v k) (pt T p q s) ω τ) : Out v (pt T p q s) ω τ := by
   simp only [rowOK, List.any_eq_true, List.all_eq_true, fv_eq, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq] at h
   obtain ⟨e, -, he⟩ := h
-  refine exists_outward (v := fun j => toR (vtx j)) (m := cross (toR r.c) (pt T p q s)) (m' := cross (toR e) (pt T p q s)) (p := r.p)
+  refine exists_outward (v := fun j => toR (v j)) (m := cross (toR r.c) (pt T p q s)) (m' := cross (toR e) (pt T p q s)) (p := r.p)
     (inner_cross_self _ _) (inner_cross_self _ _) fun j => ?_
   rcases he j (mem_ixs j) with (rfl | ⟨k, hk1, rfl⟩) | h1 | ⟨⟨h1, h2⟩, h3⟩
   · exact Or.inl hv
@@ -181,6 +185,59 @@ theorem rowOK_out {sk : List (Fin 7)} {T : Tri} {m : Msk} {r : Rw} (h : rowOK sk
     rw [ip_neg] at k2
     rw [← inner_cross_sub] at k1 k2 k3
     exact Or.inr (Or.inr ⟨by linarith, by linarith⟩)
+
+/-- The side `(n, P)` of the list has the vertex of the row, `n` is orthogonal to the views of the support, and `c × u` is a positive multiple
+of `n` there. -/
+def sideOK (sd : List (V3 × Fin 7)) (T : Tri) (m : Msk) (r : Rw) : Bool :=
+  sd.any fun s => decide (r.p = s.2) && decide (dot s.1 r.c = 0) && nnOn T m s.1 && nnOn T m (neg s.1) && posOn T m (cr s.1 r.c)
+
+/-- The motion moves all extreme vertices outward in some direction, or it moves the vertex of a side outward, at a view orthogonal to its normal. -/
+def Moved (v : Fin 7 → V3) (sd : List (V3 × Fin 7)) (u ω τ : ℝ³) : Prop :=
+  Out v u ω τ ∨ ∃ s ∈ sd, ⟪toR s.1, u⟫ = 0 ∧ 0 < ⟪toR s.1, cross ω (toR (v s.2)) + τ⟫
+
+/-- Rigidity to first order, with side rows. -/
+def Rigid (v : Fin 7 → V3) (sd : List (V3 × Fin 7)) (u : ℝ³) : Prop := ∀ ω τ : ℝ³, ω ≠ 0 → Moved v sd u ω τ
+
+theorem Rigid.rigidAt {u : ℝ³} (h : Rigid v [] u) : RigidAt (fun i => toR (v i)) u := fun ω τ h0 =>
+  (h ω τ h0).resolve_right (by simp)
+
+theorem inner_toR (f : V3) (u : ℝ³) : ⟪toR f, u⟫ = ip f u := by simp only [inner3]; simp [toR, ip]
+
+theorem sideOK_moved {T : Tri} {m : Msk} {r : Rw} (h : sideOK sd T m r = true) {p q s : ℝ} (hp : Wt m.1 p)
+    (hq : Wt m.2.1 q) (hs : Wt m.2.2 s) {ω τ : ℝ³} (hv : 0 < val r.c (v r.p) (pt T p q s) ω τ) : Moved v sd (pt T p q s) ω τ := by
+  simp only [sideOK, List.any_eq_true, Bool.and_eq_true, decide_eq_true_eq] at h
+  obtain ⟨⟨n, k⟩, hk, ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩ := h
+  have k3 := nnOn_ip h3 hp hq hs
+  have k4 := nnOn_ip h4 hp hq hs
+  have k5 := posOn_ip h5 hp hq hs
+  rw [ip_neg] at k4
+  have hu : ip n (pt T p q s) = 0 := le_antisymm (by linarith) k3
+  refine Or.inr ⟨(n, k), hk, by rw [inner_toR]; exact hu, ?_⟩
+  have hc : (n.1 : ℝ) * r.c.1 + n.2.1 * r.c.2.1 + n.2.2 * r.c.2.2 = 0 := by exact_mod_cast h2
+  simp only at h1
+  rw [val, h1] at hv
+  generalize pt T p q s = u at *
+  generalize cross ω (toR (v k)) + τ = w at *
+  -- `|n|² (c × u) = ((n × c) · u) n`
+  have e : ((n.1 : ℝ) ^ 2 + n.2.1 ^ 2 + n.2.2 ^ 2) * ⟪cross (toR r.c) u, w⟫ = ip (cr n r.c) u * ⟪toR n, w⟫ := by
+    simp only [ip] at hu
+    simp only [inner3, ip]
+    simp only [cross, toR, cr, PiLp.toLp_apply, Matrix.cons_val]
+    push_cast
+    linear_combination ((r.c.2.1 * n.2.2 - r.c.2.2 * n.2.1) * w 0 + (r.c.2.2 * n.1 - r.c.1 * n.2.2) * w 1 + (r.c.1 * n.2.1 - r.c.2.1 * n.1) * w 2) * hu -
+      ((u 1 * n.2.2 - u 2 * n.2.1) * w 0 + (u 2 * n.1 - u 0 * n.2.2) * w 1 + (u 0 * n.2.1 - u 1 * n.1) * w 2) * hc
+  have hn : 0 ≤ (n.1 : ℝ) ^ 2 + n.2.1 ^ 2 + n.2.2 ^ 2 := by positivity
+  have h0 : 0 ≤ ip (cr n r.c) u * ⟪toR n, w⟫ := by rw [← e]; positivity
+  rcases (nonneg_of_mul_nonneg_right h0 k5).eq_or_lt with h | h
+  · -- then `n = 0`, but `n × c ≠ 0`
+    exfalso
+    rw [← h, mul_zero] at e
+    have e := (mul_eq_zero.1 e).resolve_right hv.ne'
+    have a1 : (n.1 : ℝ) = 0 := by nlinarith [sq_nonneg (n.1 : ℝ), sq_nonneg (n.2.1 : ℝ), sq_nonneg (n.2.2 : ℝ)]
+    have a2 : (n.2.1 : ℝ) = 0 := by nlinarith [sq_nonneg (n.1 : ℝ), sq_nonneg (n.2.1 : ℝ), sq_nonneg (n.2.2 : ℝ)]
+    have a3 : (n.2.2 : ℝ) = 0 := by nlinarith [sq_nonneg (n.1 : ℝ), sq_nonneg (n.2.1 : ℝ), sq_nonneg (n.2.2 : ℝ)]
+    simp [ip, cr, a1, a2, a3] at k5
+  · exact h
 
 /-! ### Loads -/
 
@@ -386,15 +443,15 @@ def nthRw : List Rw → ℕ → Rw
   | _ :: l, n + 1 => nthRw l n
 
 /-- Reads `n` loads of `w` bits, each after the number of its row (6 bits). -/
-def dec (tab : List Rw) (w : ℕ) : ℕ → ℕ → List Ent → (List Ent → ℕ → Bool) → Bool
+def dec (v : Fin 7 → V3) (tab : List Rw) (w : ℕ) : ℕ → ℕ → List Ent → (List Ent → ℕ → Bool) → Bool
   | 0, x, L, k => k L x
   | n + 1, x, L, k => fn (x % 64) fun r => fn (x / 64 % 2 ^ w) fun l => fn (x / 2 ^ (6 + w)) fun y =>
-      fv (nthRw tab r).c fun c => fv (vtx (nthRw tab r).p) fun P => dec tab w n y (⟨r, l, c, P⟩ :: L) k
+      fv (nthRw tab r).c fun c => fv (v (nthRw tab r).p) fun P => dec v tab w n y (⟨r, l, c, P⟩ :: L) k
 
-def IsRow (tab : List Rw) (e : Ent) : Prop := e.c = (nthRw tab e.r).c ∧ e.P = vtx (nthRw tab e.r).p
+def IsRow (v : Fin 7 → V3) (tab : List Rw) (e : Ent) : Prop := e.c = (nthRw tab e.r).c ∧ e.P = v (nthRw tab e.r).p
 
-theorem dec_sound {tab : List Rw} {w n x : ℕ} {L : List Ent} {k : List Ent → ℕ → Bool} (h : dec tab w n x L k = true)
-    (hL : ∀ e ∈ L, IsRow tab e) : ∃ L' y, (∀ e ∈ L', IsRow tab e) ∧ k L' y = true := by
+theorem dec_sound {tab : List Rw} {w n x : ℕ} {L : List Ent} {k : List Ent → ℕ → Bool} (h : dec v tab w n x L k = true)
+    (hL : ∀ e ∈ L, IsRow v tab e) : ∃ L' y, (∀ e ∈ L', IsRow v tab e) ∧ k L' y = true := by
   induction n generalizing x L with
   | zero => exact ⟨L, x, hL, h⟩
   | succ n ih =>
@@ -416,10 +473,10 @@ structure Cell where
 
 def Cell.T (C : Cell) : Tri := (C.a, C.b, C.c)
 
-def certOK (tab : List Rw) (C : Cell) (σ : V3) (x : ℕ) : Bool :=
+def certOK (v : Fin 7 → V3) (tab : List Rw) (C : Cell) (σ : V3) (x : ℕ) : Bool :=
   fn (x % 4096) fun w => fn (x / 8192 % 2 ^ w) fun κ => fz (bif Nat.beq (x / 4096 % 2) 0 then (κ : ℤ) else -(κ : ℤ)) fun κ =>
-  fn (x / 2 ^ (13 + w)) fun x => dec tab w (x % 64) (x / 64) [] fun L₀ x => dec tab w (x % 64) (x / 64) [] fun L₁ x =>
-  dec tab w (x % 64) (x / 64) [] fun L₂ _ =>
+  fn (x / 2 ^ (13 + w)) fun x => dec v tab w (x % 64) (x / 64) [] fun L₀ x => dec v tab w (x % 64) (x / 64) [] fun L₁ x =>
+  dec v tab w (x % 64) (x / 64) [] fun L₂ _ =>
     inSet C.U₀ L₀ && inSet C.U₁ L₁ && inSet C.U₂ L₂ && num C.T σ κ C.ms L₀ L₁ L₂
 
 def octs : List V3 := [(1, 1, 1), (-1, 1, 1), (1, -1, 1), (-1, -1, 1), (1, 1, -1), (-1, 1, -1), (1, -1, -1), (-1, -1, -1)]
@@ -441,7 +498,7 @@ theorem all2_sound {f : V3 → ℕ → Bool} {l : List V3} {xs : List ℕ} (h : 
       · exact ⟨x, h.1⟩
       · exact ih h.2 hσ
 
-def loadsOK (tab : List Rw) (C : Cell) : Bool := all2 (certOK tab C) octs C.cs
+def loadsOK (v : Fin 7 → V3) (tab : List Rw) (C : Cell) : Bool := all2 (certOK v tab C) octs C.cs
 
 def rng : ℕ → List ℕ
   | 0 => []
@@ -455,20 +512,20 @@ theorem mem_rng {n k : ℕ} (h : k < n) : k ∈ rng n := by
     · exact List.mem_cons_self ..
 
 /-- The rows in the set `U` satisfy `f`. -/
-def setOK (f : Rw → Bool) (tab : List Rw) (U : ℕ) : Bool := decide (U < 2 ^ 60) && (rng 60).all fun r => !Nat.testBit U r || f (nthRw tab r)
+def setOK (f : Rw → Bool) (tab : List Rw) (U : ℕ) : Bool := decide (U < 2 ^ 64) && (rng 64).all fun r => !Nat.testBit U r || f (nthRw tab r)
 
 theorem setOK_sound {f : Rw → Bool} {tab : List Rw} {U : ℕ} (h : setOK f tab U = true) {r : ℕ} (hr : Nat.testBit U r = true) :
     f (nthRw tab r) = true := by
   simp only [setOK, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true, Bool.or_eq_true, Bool.not_eq_true'] at h
-  have h1 : r < 60 := by
+  have h1 : r < 64 := by
     by_contra hc
     rw [Nat.testBit_lt_two_pow (h.1.trans_le (Nat.pow_le_pow_right (by norm_num) (not_lt.1 hc)))] at hr
     cases hr
   exact (h.2 r (mem_rng h1)).resolve_left (by simp [hr])
 
-def rowsOK (tab : List Rw) (C : Cell) : Bool :=
-  C.ms.all fun m => (!m.1 || setOK (rowOK [] C.T m) tab C.U₀) && (!m.2.1 || setOK (rowOK [] C.T m) tab C.U₁) &&
-    (!m.2.2 || setOK (rowOK [] C.T m) tab C.U₂)
+def rowsOK (v : Fin 7 → V3) (sd : List (V3 × Fin 7)) (tab : List Rw) (C : Cell) : Bool :=
+  C.ms.all fun m => (!m.1 || setOK (fun r => rowOK v [] C.T m r || sideOK sd C.T m r) tab C.U₀) && (!m.2.1 || setOK (fun r => rowOK v [] C.T m r || sideOK sd C.T m r) tab C.U₁) &&
+    (!m.2.2 || setOK (fun r => rowOK v [] C.T m r || sideOK sd C.T m r) tab C.U₂)
 
 theorem exists_oct (ω : ℝ³) : ∃ σ ∈ octs, Sgn σ ∧ Oct σ ω := by
   rcases le_total 0 (ω 0) with h0 | h0 <;> rcases le_total 0 (ω 1) with h1 | h1 <;> rcases le_total 0 (ω 2) with h2 | h2
@@ -482,10 +539,10 @@ theorem exists_oct (ω : ℝ³) : ∃ σ ∈ octs, Sgn σ ∧ Oct σ ω := by
   · exact ⟨(-1, -1, -1), by simp [octs], by simp [Sgn], by simp [Oct, *]⟩
 
 /-- Some row of the cell moves outward. -/
-theorem loads_sound {tab : List Rw} {C : Cell} (h : loadsOK tab C = true) {m : Msk} (hm : m ∈ C.ms) {p q r : ℝ} (hp : Wt m.1 p)
+theorem loads_sound {tab : List Rw} {C : Cell} (h : loadsOK v tab C = true) {m : Msk} (hm : m ∈ C.ms) {p q r : ℝ} (hp : Wt m.1 p)
     (hq : Wt m.2.1 q) (hr : Wt m.2.2 r) {ω : ℝ³} (h0 : ω ≠ 0) (τ : ℝ³) :
     ∃ i, ((m.1 = true ∧ Nat.testBit C.U₀ i = true) ∨ (m.2.1 = true ∧ Nat.testBit C.U₁ i = true) ∨
-      (m.2.2 = true ∧ Nat.testBit C.U₂ i = true)) ∧ 0 < val (nthRw tab i).c (vtx (nthRw tab i).p) (pt C.T p q r) ω τ := by
+      (m.2.2 = true ∧ Nat.testBit C.U₂ i = true)) ∧ 0 < val (nthRw tab i).c (v (nthRw tab i).p) (pt C.T p q r) ω τ := by
   obtain ⟨σ, h1, h2, h3⟩ := exists_oct ω
   obtain ⟨x, hx⟩ := all2_sound h h1
   simp only [certOK, fn_eq, fz_eq] at hx
@@ -500,17 +557,19 @@ theorem loads_sound {tab : List Rw} {C : Cell} (h : loadsOK tab C = true) {m : M
   · exact ⟨e.r, Or.inr (Or.inr ⟨hb, i2 e he⟩), by rwa [(l2 e he).1, (l2 e he).2] at hv⟩
 
 /-- **A cell that passes the test is rigid to first order** at all views whose support is in its list. -/
-theorem cell_sound {tab : List Rw} {C : Cell} (h : loadsOK tab C = true) (h' : rowsOK tab C = true) {m : Msk} (hm : m ∈ C.ms) {p q r : ℝ}
-    (hp : Wt m.1 p) (hq : Wt m.2.1 q) (hr : Wt m.2.2 r) : RigidAt (fun i => toR (vtx i)) (pt C.T p q r) := by
+theorem cell_sound {tab : List Rw} {C : Cell} (h : loadsOK v tab C = true) (h' : rowsOK v sd tab C = true) {m : Msk} (hm : m ∈ C.ms) {p q r : ℝ}
+    (hp : Wt m.1 p) (hq : Wt m.2.1 q) (hr : Wt m.2.2 r) : Rigid v sd (pt C.T p q r) := by
   intro ω τ h0
   obtain ⟨i, hi, hv⟩ := loads_sound h hm hp hq hr h0 τ
   simp only [rowsOK, List.all_eq_true, Bool.and_eq_true, Bool.or_eq_true, Bool.not_eq_true'] at h'
   obtain ⟨⟨k0, k1⟩, k2⟩ := h' m hm
-  have key : rowOK [] C.T m (nthRw tab i) = true := by
+  have key : (rowOK v [] C.T m (nthRw tab i) || sideOK sd C.T m (nthRw tab i)) = true := by
     rcases hi with ⟨a, b⟩ | ⟨a, b⟩ | ⟨a, b⟩
-    · exact setOK_sound (k0.resolve_left (by simp [a])) b
-    · exact setOK_sound (k1.resolve_left (by simp [a])) b
-    · exact setOK_sound (k2.resolve_left (by simp [a])) b
-  exact rowOK_out key hp hq hr hv (by simp)
+    · exact setOK_sound (f := fun r => rowOK v [] C.T m r || sideOK sd C.T m r) (k0.resolve_left (by simp [a])) b
+    · exact setOK_sound (f := fun r => rowOK v [] C.T m r || sideOK sd C.T m r) (k1.resolve_left (by simp [a])) b
+    · exact setOK_sound (f := fun r => rowOK v [] C.T m r || sideOK sd C.T m r) (k2.resolve_left (by simp [a])) b
+  rcases (Bool.or_eq_true_iff ..).1 key with key | key
+  · exact Or.inl (rowOK_out key hp hq hr hv (by simp))
+  · exact sideOK_moved key hp hq hr hv
 
-end M18Rigid
+end RigidCells
