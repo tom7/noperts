@@ -2380,17 +2380,20 @@ indices comes from a motion or a reflection that fixes `a`. And its faces are th
 one face of each kind, with an outer normal `n`: the triangle `a`, `p 0`, `p 1`, the triangle `p 0`, `p 1`, `q 2`, and the triangle
 `q 0`, `q 1`, `q 2`. (The fourth kind `p 0`, `q 1`, `q 2` follows.)
 
-If such a solid is not locally Rupert, in particular if it is a Nopert, then four things hold:
+If such a solid is not locally Rupert, in particular if it is a Nopert, then five things hold:
 * The angles at the apex are at least 90 degrees.
 * The sides of the triangle `q` are at least half as long as those of the triangle `p`.
 * The edge from `p 2` to `q 1` and the edge from `p 0` to `q 2` do not form an acute angle, as vectors.
 * `q 2` is closer than `p 0` to the plane of the face `a`, `p 1`, `p 2`, which is opposite to `p 0`.
+* Go from `a` in the direction of the midpoint of the edge `p 0`, `p 1`. In this direction, `q 1` (and by symmetry `q 0`) is farther away than
+  `p 0` and `p 1`.
 
-The solid can be far from the Septopert, and the Septopert is on the boundary of the first two conditions. The four conditions are not
-sufficient, as far as we know: In experiments, a fifth one appears.
+The solid can be far from the Septopert, and the Septopert is on the boundary of the first two conditions. The five conditions are not
+sufficient: `ThreefoldNear.isLocallyRupert_cap_face` gives more solids that are locally Rupert.
 
 Why: If the third or fourth condition fails, there is a view next to the edge from `p 0` to `q 2` with one hill
-(`OneHillNextToAViewIsLocallyRupert`). If the second fails, the shadow along the axis is a triangle
+(`OneHillNextToAViewIsLocallyRupert`). If the fifth fails, there is one next to the direction from `a` to the midpoint, or else two sides of
+the shadow can slide along themselves (`FiveSidedShadowWithSlidingSidesIsFree`). If the second fails, the shadow along the axis is a triangle
 (`TriangularShadowIsLocallyRupert`). If only the first fails, the apex is an acute corner (`AcuteCornerIsLocallyRupert`).
 See `NopertsNearSeptopertSatisfy` for solids near the Septopert, where the symmetry
 is a conclusion. -/
@@ -2405,7 +2408,8 @@ def SymmetricNopertsSatisfy : Prop :=
       Real.pi / 2 ≤ ∠ (p 0) a (p 1) ∧
       dist (p 0) (p 1) ≤ 2 * dist (q 0) (q 1) ∧
       ⟪q 1 - p 2, q 2 - p 0⟫ ≤ 0 ∧
-      ∀ n : ℝ³, ⟪n, p 1 - a⟫ = 0 → ⟪n, p 2 - a⟫ = 0 → 0 < ⟪n, p 0 - a⟫ → ⟪n, q 2 - a⟫ < ⟪n, p 0 - a⟫
+      (∀ n : ℝ³, ⟪n, p 1 - a⟫ = 0 → ⟪n, p 2 - a⟫ = 0 → 0 < ⟪n, p 0 - a⟫ → ⟪n, q 2 - a⟫ < ⟪n, p 0 - a⟫) ∧
+      0 < ⟪q 1 - p 0, midpoint ℝ (p 0) (p 1) - a⟫
 
 /-- **Near the SeptopertM12, only solids with its symmetry can be Noperts.** Move the seven vertices of the
 SeptopertM12, all at once and in any directions, by less than some `ε > 0`. Then the new solid is Rupert, or it

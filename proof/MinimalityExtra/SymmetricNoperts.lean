@@ -3,14 +3,15 @@ module
 public import MinimalityExtra
 public import MinimalityExtra.NearSeptopert
 public import MinimalityExtra.ThreefoldEdge
+public import MinimalityExtra.ThreefoldFace
 
 /-!
 # Necessary conditions for a symmetric Nopert
 
 Proof of `SymmetricNopertsSatisfy`. The symmetry gives the form `a + s • cap x z P` with unit vectors `P k` that have the same product `g` for any
-two of them (`exists_cap`). The three faces give `0 < z < x` and `1 < 2 x + z` (`shape_of_faces`). In these terms the four conditions are `g ≤ 0`,
-`1 / 2 ≤ x - z`, an inequality for a polynomial, and `x < 1`. They follow from `isLocallyRupert_cap`, `isLocallyRupert_cap_small` and
-`isLocallyRupert_cap_edge`.
+two of them (`exists_cap`). The three faces give `0 < z < x` and `1 < 2 x + z` (`shape_of_faces`). In these terms the five conditions are `g ≤ 0`,
+`1 / 2 ≤ x - z`, an inequality for a polynomial, `x < 1`, and `0 < faceK x z g`. They follow from `isLocallyRupert_cap`,
+`isLocallyRupert_cap_small`, `isLocallyRupert_cap_edge` and `isLocallyRupert_cap_face`.
 -/
 
 @[expose] public section
@@ -226,7 +227,10 @@ theorem _root_.MinimalityExtra.symmetricNopertsSatisfy : SymmetricNopertsSatisfy
   have hE : (1 - g) * (x ^ 2 + 2 * x * z - x - z) + g * (2 * x + z - 1) ^ 2 ≤ 0 := by
     by_contra! h
     exact hL (isLocallyRupert_cap_edge hs hP hg hg' hz hzx hn (Or.inr h))
-  refine ⟨?_, ?_, ?_, ?_⟩
+  have hK : 0 < ThreefoldFace.faceK x z g := by
+    by_contra! h
+    exact hL (isLocallyRupert_cap_face hs hP hg hg' hz hzx hn (Or.inl h))
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · rw [angle_iff, hp, hp, real_inner_smul_left, real_inner_smul_right, E.h01, ← mul_assoc]
     exact mul_nonpos_of_nonneg_of_nonpos (mul_pos hs hs).le hg0
   · have d1 : p 0 - p 1 = s • (P 0 - P 1) := by rw [smul_sub, ← hp, ← hp]; abel
@@ -252,6 +256,18 @@ theorem _root_.MinimalityExtra.symmetricNopertsSatisfy : SymmetricNopertsSatisfy
     rw [hp, hq, real_inner_smul_right, real_inner_smul_right, inner_add_right, real_inner_smul_right, real_inner_smul_right, Fin.sum_univ_three,
       inner_add_right, inner_add_right, m1, m2]
     nlinarith
+  · have d1 : q 1 - p 0 = s • comb P ![x - 1, z, x] := by
+      rw [← sub_sub_sub_cancel_right (q 1) (p 0) a, hq, hp, Fin.sum_univ_three]
+      change _ = s • ((x - 1) • P 0 + z • P 1 + x • P 2); module
+    have d2 : midpoint ℝ (p 0) (p 1) - a = (s / 2) • comb P ![1, 1, 0] := by
+      have h0 := eq_add_of_sub_eq' (hp 0)
+      have h1 := eq_add_of_sub_eq' (hp 1)
+      rw [midpoint_eq_smul_add, h0, h1, invOf_eq_inv]
+      change _ = (s / 2) • ((1 : ℝ) • P 0 + (1 : ℝ) • P 1 + (0 : ℝ) • P 2); module
+    rw [d1, d2, real_inner_smul_left, real_inner_smul_right, inner_comb hP, ← mul_assoc]
+    refine mul_pos (mul_pos hs (half_pos hs)) (lt_of_lt_of_eq hK ?_)
+    simp only [ThreefoldFace.faceK, ht, dt_mk, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+    ring
 
 /-- The hypotheses hold for the Septopert. -/
 theorem septopert_hypotheses : ∃ (a : ℝ³) (p q : Fin 3 → ℝ³),

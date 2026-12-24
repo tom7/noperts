@@ -41,6 +41,7 @@ public import MinimalityExtra.SlidingSides
 public import MinimalityExtra.Small10Far
 public import MinimalityExtra.RobustNopertsFrom10
 public import MinimalityExtra.ThreefoldEdge
+public import MinimalityExtra.ThreefoldFace
 public import MinimalityExtra.SymmetricNoperts
 public import MinimalityExtra.FamilyCubes
 public import MinimalityExtra.NearSeptopert
@@ -1198,6 +1199,8 @@ info: 'MinimalityExtra.robustNopertsFrom10_of_farTables' depends on axioms: [pro
 #guard_msgs in #print axioms MinimalityExtra.symmetricNopertsSatisfy
 /-- info: 'ThreefoldNear.isLocallyRupert_cap_edge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms ThreefoldNear.isLocallyRupert_cap_edge
+/-- info: 'ThreefoldNear.isLocallyRupert_cap_face' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms ThreefoldNear.isLocallyRupert_cap_face
 
 -- One `ε` for a region of the Septopert's family. The hypothesis `NearSept.Cube.CubeTablesValid` is checked by the native
 -- program `checkSeptopertFamilyCubes`.
