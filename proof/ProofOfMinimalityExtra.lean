@@ -49,6 +49,7 @@ public import MinimalityExtra.EdgeShadowVertex
 public import MinimalityExtra.HalfTurnBipyramid
 public import MinimalityExtra.CombinatorialCube
 public import MinimalityExtra.SidePlanes
+public import MinimalityExtra.TwistedSeptopert
 public import MinimalityExtra.PlaneView
 public import MinimalityExtra.EdgeQuadShadow
 public import MinimalityExtra.Hinge
@@ -661,3 +662,15 @@ info: 'MinimalityExtra.pushOutwardStaysOutOfFreeZone' depends on axioms: [propex
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.pushOutwardStaysOutOfFreeZone
+
+/--
+info: 'MinimalityExtra.turnedSeptopertIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.turnedSeptopertIsLocallyRupert
+
+/--
+info: 'MinimalityExtra.twistedSeptopertIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.twistedSeptopertIsLocallyRupert

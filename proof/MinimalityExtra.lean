@@ -2802,6 +2802,51 @@ def BipyramidWithHalfTurnIsLocallyRupert : Prop :=
   ∀ (V : Finset ℝ³) (c n : ℝ³), IsPentagonalBipyramid V → ‖n‖ = 1 →
     (∀ v ∈ V, (2 : ℝ) • (c + ⟪n, v - c⟫ • n) - v ∈ V) → IsLocallyRupert V
 
+section TwistedSeptopert
+
+/-- **Turning the base triangle of the Septopert.** The Septopert has the vertices `(7, 7, 7)`, the permutations of
+`(-7, 7, 7)`, and the permutations of `(-4, -4, 3)`. The last three form its base triangle. Turn this triangle in its plane, about the
+axis `(1, 1, 1)`, by any angle that is not a multiple of 60 degrees, and keep the other four vertices. The new solid is locally
+Rupert.
+
+The points with `x + y + z = -5` and `x ^ 2 + y ^ 2 + z ^ 2 = 41` are the circle through the base triangle, and a cyclic permutation of the
+coordinates is a third of a turn about the axis. Two of the coordinates are equal exactly for the multiples of 60 degrees; there the
+solid has mirrors. The solids here have only the third turns as symmetries, and the angle can be as small as we like.
+
+Why: Look along a side of the triangle above the base. The shadow is a pentagon: one corner is the shadow of
+this side, two corners come from the base triangle, one is the shadow of the apex `(7, 7, 7)`, and the last one is a vertex at the same
+depth as the apex. In the
+Septopert a third corner has this depth too. The turn moves this corner out of the mirror plane, to the same side as the other corner from
+the base. Now three corners of the shadow can be moved inward by a rotation about an axis in the plane of the shadow, and the two
+corners with equal depth are left. They can be moved inward by a smaller motion after a small tilt of the view that
+makes the edge between them look shorter. -/
+def TurnedSeptopertIsLocallyRupert : Prop :=
+  ∀ x y z : ℝ, x + y + z = -5 → x ^ 2 + y ^ 2 + z ^ 2 = 41 → x ≠ y → y ≠ z → z ≠ x →
+    IsLocallyRupert ({!₂[7, 7, 7], !₂[-7, 7, 7], !₂[7, -7, 7], !₂[7, 7, -7], !₂[x, y, z], !₂[y, z, x],
+      !₂[z, x, y]} : Finset ℝ³)
+
+/-- **Two triangles and an apex, with a third turn and no mirror.** The solid has an apex `O = (0, 0, h)`, a regular triangle
+`A₁ A₂ A₃` of circumradius `1` at height `0`, and a regular triangle `B₁ B₂ B₃` of circumradius `r` at height `-k`, all around the same axis. For
+`ψ = 0` the triangles are opposite to each other (`B₁` is opposite to `A₁`), and the solid has mirrors, as the Septopert. The triangle
+`B` is turned by an angle `ψ`, less than 60 degrees in either direction and not `0`. Suppose that `B₁` is below the plane `O A₂ A₃` (so
+the triangles `O Aᵢ Aⱼ` are faces). The solid is locally Rupert in each of these two cases:
+
+* `k < 2 h (1 - r cos (60° - |ψ|))`: in the shadow along `A₂ A₃`, the side at `A₁` that goes down is less steep than the side from `A₂ A₃` to `O`.
+* `h ^ 2 < 1 / 2`, so that this shadow has an obtuse angle at `O`, and `r cos (30° - |ψ|) < √3 / 2`.
+
+`TurnedSeptopertIsLocallyRupert` is in the first case, with `r = 1 / 2` and `h ^ 2 = 1 / 2` (a right angle at `O`). -/
+def TwistedSeptopertIsLocallyRupert : Prop :=
+  ∀ r h k ψ : ℝ, 0 < r → 0 < h → 0 < k → 0 < |ψ| → |ψ| < Real.pi / 3 →
+    2 * h * (r * Real.cos ψ) < h + k →
+    (k < 2 * h * (1 - r * Real.cos (Real.pi / 3 - |ψ|)) ∨
+      (h ^ 2 < 1 / 2 ∧ r * Real.cos (Real.pi / 6 - |ψ|) < √3 / 2)) →
+    IsLocallyRupert (insert !₂[0, 0, h]
+      ((univ.image fun j : Fin 3 => !₂[Real.cos (2 * Real.pi * j / 3), Real.sin (2 * Real.pi * j / 3), 0]) ∪
+        univ.image fun j : Fin 3 => !₂[r * Real.cos (Real.pi + ψ + 2 * Real.pi * j / 3),
+          r * Real.sin (Real.pi + ψ + 2 * Real.pi * j / 3), -k]))
+
+end TwistedSeptopert
+
 section CombinatorialCube
 
 /-! ## Solids of the type of the cube -/
