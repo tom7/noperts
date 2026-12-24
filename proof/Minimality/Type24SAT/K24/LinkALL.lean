@@ -17,6 +17,8 @@ public import Minimality.Type24SAT.K24.ProofALL
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 
+open Minimality.SignSAT
+attribute [local instance] Minimality.H24.SAT.shape Minimality.H24.SAT.ruleData Minimality.H24.SAT.tieData
 namespace Minimality.H24K.SAT
 open Finset Minimality.H21
 open Minimality.T24.SAT (s0x_S24)
@@ -55,7 +57,7 @@ private theorem allOKALL : ∀ ch ∈ rowsALL, ∀ n ∈ ch, rowSK [] clausesAll
   · exact List.all_eq_true.mp chkALL23 n hn
 
 /-- **The numbered clauses of core ALL are unsatisfiable**, from the kernel-checked LRAT certificate. -/
-private theorem coreUnsatALL : Minimality.H24.SAT.CoreUnsat rowsALL := by
+private theorem coreUnsatALL : CoreUnsat rowsALL := by
   intro ρ hρ
   apply ALLunsat ρ
   intro c hc
@@ -67,6 +69,6 @@ private theorem coreUnsatALL : Minimality.H24.SAT.CoreUnsat rowsALL := by
 theorem coreAll24 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hchir : det3 (x 1 - x 0) (x 2 - x 0) (x 6 - x 0) < 0)
     (hO : ¬ OB1 x) : IsRupert (univ.image x) := by
   by_contra hR
-  exact hR (caseSK_of_unsat chunksALL rowsALL [] clausesAll coreUnsatALL allOKALL F hchir (by simp) (clausesAll_true F hO hR))
+  exact hR (caseSK_of_unsat chunksALL rowsALL [] clausesAll coreUnsatALL allOKALL F (H24.SAT.geoOK_of F hchir) (by simp) (clausesAll_true F hO hR))
 
 end Minimality.H24K.SAT

@@ -3,7 +3,7 @@ module
 
 public import Minimality.SATBlocks
 public import Minimality.Type16SAT.DataONEH
-public import Minimality.Type16SAT.KDec2X16
+public import Minimality.SignSAT.ClassDec
 
 @[expose] public section
 
@@ -23,15 +23,15 @@ namespace Minimality.H16K.SAT
 open Minimality.H16T.SAT Minimality.H16.SAT Minimality.H29.SAT
 
 /-- Chunk 0 of core ONEH: all rows pass. -/
-theorem chkONEH0 : (rowsONEH0.all (rowSK2X unitsONEH clauseONEH clause2ONEH chunksONEH)) = true := by decide_blocks
+theorem chkONEH0 : (rowsONEH0.all (rowSK unitsONEH [clauseONEH, clause2ONEH] chunksONEH)) = true := by decide_blocks
 
 /-- Chunk 1 of core ONEH: all rows pass. -/
-theorem chkONEH1 : (rowsONEH1.all (rowSK2X unitsONEH clauseONEH clause2ONEH chunksONEH)) = true := by decide_blocks
+theorem chkONEH1 : (rowsONEH1.all (rowSK unitsONEH [clauseONEH, clause2ONEH] chunksONEH)) = true := by decide_blocks
 
 /-- Chunk 2 of core ONEH: all rows pass. -/
-theorem chkONEH2 : (rowsONEH2.all (rowSK2X unitsONEH clauseONEH clause2ONEH chunksONEH)) = true := by decide_blocks
+theorem chkONEH2 : (rowsONEH2.all (rowSK unitsONEH [clauseONEH, clause2ONEH] chunksONEH)) = true := by decide_blocks
 
 /-- Chunk 3 of core ONEH: all rows pass. -/
-theorem chkONEH3 : (rowsONEH3.all (rowSK2X unitsONEH clauseONEH clause2ONEH chunksONEH)) = true := by decide_blocks
+theorem chkONEH3 : (rowsONEH3.all (rowSK unitsONEH [clauseONEH, clause2ONEH] chunksONEH)) = true := by decide_blocks
 
 end Minimality.H16K.SAT

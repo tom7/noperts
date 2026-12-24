@@ -7,15 +7,12 @@ public import Minimality.Sym24Transport
 public import Minimality.TheoremP24
 public import Minimality.TorqueLeaves
 public import Minimality.Type24SAT.K24.Wire24
-public import Minimality.Type24SAT.Tie.TRule
+public import Minimality.Type24SAT.Facets24
 
 @[expose] public section
 
 /-!
 # Edge-view tilts with the torque route (Lemma EV-Tilt) and the back diagonal (Lemma BD)
-
-From the Carbon consult A10 (nopert229 scratch `carbon/CARBON-RESPONSES.md`, "A10 to Q10", Rank 1),
-checked and corrected here.
 
 **Theorem 8.10 on a cell, torque form (type-free).**
 * `cell_rim_dets`: at a view `u` of an open rim cell (`CellAt F U Dn u`, rim `c` with

@@ -1,6 +1,6 @@
 module
 
-public import Minimality.Type24SAT.Geo.Top
+public import Minimality.Type24SAT.Facets24
 public import Minimality.GenericLeaves
 
 @[expose] public section

@@ -1,7 +1,8 @@
 module
 
 public import Minimality.Type08SAT.Prism08
-public import Minimality.Type08SAT.KDecK
+public import Minimality.SignSAT.ClassDec
+public import Minimality.Type08SAT.Top
 public import Minimality.Type29SAT.Mir
 
 @[expose] public section
@@ -22,7 +23,7 @@ open Minimality.H29.SAT
 open Minimality.SignSAT
 attribute [local instance] Minimality.H08.SAT.shape Minimality.H08.SAT.ruleData Minimality.H08.SAT.tieData
 namespace Minimality.H08.SAT
-open Minimality.H16T.SAT Minimality.H08K.SAT
+open Minimality.H16T.SAT
 
 variable {x : Fin 7 → ℝ³}
 

@@ -12,7 +12,7 @@ public import Minimality.Type29.KSAT.NfZB
 
 * `Core29One`: chirality `0 < [0123]`, `[0245] ≤ 0`, off the region of the hand proof (class K1a on `OB6` off `Z`) and off
   the region of the Slide leaf: Rupert.
-* `core29One_of_unsat`: unsatisfiable rows that pass the row check `rowKs unitsOne clausesOne` prove `Core29One`.
+* `core29One_of_unsat`: unsatisfiable rows that pass the row check `rowSK unitsOne clausesOne` prove `Core29One`.
 -/
 
 set_option autoImplicit false
@@ -298,12 +298,12 @@ private theorem clausesOne_true (F : S0xFac 9 s0x_S29 x) (hNR : ¬ IsRupert (uni
     · obtain ⟨l, hl, hh⟩ := offB_true F hB
       exact ⟨l, List.mem_append_left _ hl, hh⟩
 
-/-- **The row bridge**: an unsatisfiable set of rows that all pass the row check `rowKs unitsOne clausesOne` proves `Core29One`. -/
+/-- **The row bridge**: an unsatisfiable set of rows that all pass the row check `rowSK unitsOne clausesOne` proves `Core29One`. -/
 theorem core29One_of_unsat (chunks : List (List W)) (rows : List (List Nat)) (hA : CoreUnsat rows)
-    (hall : ∀ ch ∈ rows, ∀ n ∈ ch, rowKs unitsOne clausesOne chunks n = true) : Core29One := by
+    (hall : ∀ ch ∈ rows, ∀ n ∈ ch, rowSK unitsOne clausesOne chunks n = true) : Core29One := by
   intro x F hc h0 hK hS
   by_contra hNR
-  exact hNR (caseKs_of_unsat chunks rows unitsOne clausesOne hA hall F hc (unitsOne_true F h0)
+  exact hNR (caseSK_of_unsat chunks rows unitsOne clausesOne hA hall F (geoOK_of F hc) (unitsOne_true F h0)
     (clausesOne_true F hNR hK hS))
 
 end Minimality.H29K.SAT

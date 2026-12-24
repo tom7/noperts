@@ -22,7 +22,7 @@ namespace Minimality.H29K.SAT
 open Minimality.H29.SAT Minimality.H29T.SAT
 
 /-- Every row of core ONEN passes the check. -/
-private theorem allOKONEN : ∀ ch ∈ rowsONEN, ∀ n ∈ ch, rowKs unitsOne clausesOne chunksONEN n = true := by
+private theorem allOKONEN : ∀ ch ∈ rowsONEN, ∀ n ∈ ch, rowSK unitsOne clausesOne chunksONEN n = true := by
   intro ch hch n hn
   simp only [rowsONEN, List.mem_cons, List.not_mem_nil, or_false] at hch
   rcases hch with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl

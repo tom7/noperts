@@ -5,17 +5,15 @@ public import Minimality.SilS0XC
 @[expose] public section
 
 /-!
-# Type 24, layer L1: the tree's facet structure gives `Convex24`, `QuadD` and the frame sign `hdet`
+# Type 24: the facets and their orientations
 
-`s0x_S24` is the facet family of type 24 (`A..I = 0..8`, the order of `Sem24.faces`), and an
-`F : S0xFac 9 s0x_S24 y` (the generic machinery of `Minimality.SilS0XC`, as `s0x_fac29` for type 29) on `y : Fin 7 → ℝ³`
-is nine affine functionals vanishing on the facet's vertices and negative at the others.  `ext y : ℕ → ℝ³` is the
-`ℕ`-indexed configuration of Sem24.
+`s0x_S24` is the facet family of type 24 (`A..I = 0..8`).  An `F : S0xFac 9 s0x_S24 y` (the generic machinery of
+`Minimality.SilS0XC`) on `y : Fin 7 → ℝ³` is nine affine functionals vanishing on the facet's vertices and negative at the
+others.  So the points are distinct (`H24.SAT.inj_of_fac`).
 
-The structure fixes the combinatorics but not the orientation: `Convex24 (ext y)` holds exactly for the orientation of
-the labelled reference shape (the mirror image has all `cv` negative).  The chirality hypothesis is the single bracket
-`[0126] < 0`, `det3 (y 1 - y 0) (y 2 - y 0) (y 6 - y 0) < 0` (the cap facet `012` against `6`, `sig 0 = 1`); the other
-eight orientations follow along a spanning tree of the facet adjacency (`step`), as the Ori chain of Type16SAT.
+The structure fixes the combinatorics but not the orientation.  The chirality hypothesis is the single bracket `[0126] < 0`,
+`det3 (y 1 - y 0) (y 2 - y 0) (y 6 - y 0) < 0` (the cap facet `012` against `6`); the orientations of the other eight facets
+follow along a spanning tree of the facet adjacency (`step24`, `ori24_aux`).
 -/
 
 set_option autoImplicit false
@@ -168,3 +166,19 @@ theorem ori24_aux (F : S0xFac 9 s0x_S24 y) (h : det3 (y 1 - y 0) (y 2 - y 0) (y 
 end
 
 end Minimality.T24.SAT
+
+namespace Minimality.H24.SAT
+open Minimality Minimality.H21 Minimality.T24.SAT
+
+/-- The points of a type 24 shape are distinct (each pair is separated by a facet). -/
+theorem inj_of_fac {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Function.Injective x := by
+  have key : ∀ i j : Fin 7, i ≠ j → ∃ t : Fin 9, i ∈ s0x_S24 t ∧ j ∉ s0x_S24 t := by decide +kernel
+  intro i j hij
+  by_contra hne
+  obtain ⟨t, hi, hj⟩ := key i j hne
+  have h1 := F.zero t i hi
+  have h2 := F.neg t j hj
+  rw [hij] at h1
+  linarith
+
+end Minimality.H24.SAT

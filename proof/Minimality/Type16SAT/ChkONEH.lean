@@ -6,7 +6,8 @@ public import Minimality.Type16SAT.ChkONEHB
 public import Minimality.Type16SAT.ChkONEHC
 public import Minimality.Type16SAT.ChkONEHD
 public import Minimality.Type16SAT.Cls16
-public import Minimality.Type16SAT.KDecX16
+public import Minimality.SignSAT.ClassDec
+public import Minimality.Type16SAT.Top
 
 @[expose] public section
 
@@ -32,7 +33,7 @@ namespace Minimality.H16K.SAT
 open Minimality.H16T.SAT Minimality.H16.SAT Minimality.H29.SAT
 
 /-- Every row of core ONEH passes the check. -/
-private theorem allOKONEH : ∀ ch ∈ rowsONEH, ∀ n ∈ ch, rowSK2X unitsONEH clauseONEH clause2ONEH chunksONEH n = true := by
+private theorem allOKONEH : ∀ ch ∈ rowsONEH, ∀ n ∈ ch, rowSK unitsONEH [clauseONEH, clause2ONEH] chunksONEH n = true := by
   intro ch hch n hn
   simp only [rowsONEH, List.mem_cons, List.not_mem_nil, or_false] at hch
   rcases hch with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
@@ -399,7 +400,7 @@ private theorem clause2ONEH_true (F : S0xFac 8 V2.fIdx x) (hC : 0 < C16 x) (h : 
 /-- **Core ONEH gives `Core16One`**, from the unsatisfiability of its numbered clauses. -/
 theorem rupert_of_core_dataONEH (hU : CoreUnsat rowsONEH) : Core16One := by
   intro y F hC h0 hA hB
-  exact caseSK2X_of_unsat chunksONEH rowsONEH unitsONEH clauseONEH clause2ONEH hU allOKONEH F hC
-    (unitsONEH_true F h0) (clauseONEH_true F hC hA) (clause2ONEH_true F hC hB)
+  exact caseSK_of_unsat chunksONEH rowsONEH unitsONEH [clauseONEH, clause2ONEH] hU allOKONEH F (geoOK_of F hC)
+    (unitsONEH_true F h0) (by simpa using ⟨clauseONEH_true F hC hA, clause2ONEH_true F hC hB⟩)
 
 end Minimality.H16K.SAT

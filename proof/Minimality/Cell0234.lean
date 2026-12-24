@@ -5,7 +5,7 @@ public import Minimality.SAT.Lit
 public import Minimality.SATBlocks
 public import Minimality.Sym24Transport
 public import Minimality.Type24SAT.K24.Wire24
-public import Minimality.Type24SAT.Tie.TRule
+public import Minimality.Type24SAT.Facets24
 
 @[expose] public section
 

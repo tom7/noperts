@@ -25,8 +25,10 @@ open scoped RealInnerProductSpace
 open Finset
 open Minimality Minimality.H21
 
+open Minimality.SignSAT
+attribute [local instance] Minimality.H24.SAT.shape Minimality.H24.SAT.ruleData Minimality.H24.SAT.tieData
 namespace Minimality.H24K.SAT
-open Minimality.H29.SAT Minimality.H24.SAT Minimality.H24T.SAT
+open Minimality.H29.SAT Minimality.H24.SAT Minimality.H16T.SAT
 open Minimality.T24.SAT (s0x_S24)
 
 variable {x : Fin 7 → ℝ³}
@@ -82,27 +84,27 @@ private theorem vvs (F : S0xFac 9 s0x_S24 x) :
   have e5 : (geoF F).x 5 = x 5 := geoF_x F 5
   have e6 : (geoF F).x 6 = x 6 := geoF_x F 6
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-    simp [H24.SAT.Geo.vv, H24.SAT.Geo.dv, H24.SAT.EA, H24.SAT.EB, H24.SAT.edges, e0, e1, e2, e3, e4, e5, e6]
+    simp [Geo.vv, Geo.dv, EA, EB, edges, e0, e1, e2, e3, e4, e5, e6]
 
 /-- `neT e f` fails only if the two edges are orthogonal. -/
 private theorem neT_zero (F : S0xFac 9 s0x_S24 x) {e f : Nat} {C : List LitW} (hs : neT e f ⊆ C)
     (h : ∀ l ∈ C, evalW (rhoW (geoF F)) l = false) : ⟪(geoF F).vv e, (geoF F).vv f⟫ = 0 := by
   have h1 := h _ (hs (List.mem_cons_self ..))
   have h2 := h _ (hs (List.mem_cons_of_mem _ (List.mem_cons_self ..)))
-  simp [evalW, rhoW_base, H24.SAT.rho] at h1 h2
+  simp [evalW, rhoW_base, rho] at h1 h2
   exact le_antisymm h1 h2
 
 private theorem tp_pos (F : S0xFac 9 s0x_S24 x) {e f : Nat} {C : List LitW} (hs : (false, W.base (V.tp e f)) ∈ C)
     (h : ∀ l ∈ C, evalW (rhoW (geoF F)) l = false) : 0 < ⟪(geoF F).vv e, (geoF F).vv f⟫ := by
   have h1 := h _ hs
-  simpa [evalW, rhoW_base, H24.SAT.rho] using h1
+  simpa [evalW, rhoW_base, rho] using h1
 
 private theorem tq_neg (F : S0xFac 9 s0x_S24 x) {e f : Nat} {C : List LitW} (hs : (false, W.base (V.tq e f)) ∈ C)
     (h : ∀ l ∈ C, evalW (rhoW (geoF F)) l = false) : ⟪(geoF F).vv e, (geoF F).vv f⟫ < 0 := by
   have h1 := h _ hs
-  simpa [evalW, rhoW_base, H24.SAT.rho] using h1
+  simpa [evalW, rhoW_base, rho] using h1
 
-private theorem not_holds {g : H24.SAT.Geo} {C : List LitW} (h : ¬ HoldsW (rhoW g) C) :
+private theorem not_holds {g : Geo} {C : List LitW} (h : ¬ HoldsW (rhoW g) C) :
     ∀ l ∈ C, evalW (rhoW g) l = false := fun l hl => by
   by_contra hc; exact h ⟨l, hl, by simpa using hc⟩
 
@@ -126,8 +128,8 @@ private theorem clauseCS_true (F : S0xFac 9 s0x_S24 x) (hR : ¬ IsRupert (univ.i
   have a15_16 := tq_neg F (e := 15) (f := 16) (by decide) h
   rw [v15, v16] at a15_16
   exact hR (Cube5.csl5_strict F (H24.SAT.inj_of_fac F)
-    (by simp only [H24.SAT.inn3, PiLp.sub_apply] at a4_13 ⊢; linarith) (by simp only [H24.SAT.inn3, PiLp.sub_apply] at a4_16 ⊢; linarith) (by simp only [H24.SAT.inn3, PiLp.sub_apply] at a13_16 ⊢; linarith) (by simp only [H24.SAT.inn3, PiLp.sub_apply] at a6_13 ⊢; linarith) 
-    (by simp only [H24.SAT.inn3, PiLp.sub_apply] at a13_14 ⊢; linarith) (by simp only [H24.SAT.inn3, PiLp.sub_apply] at a15_16 ⊢; linarith))
+    (by simp only [SignSAT.inn3, PiLp.sub_apply] at a4_13 ⊢; linarith) (by simp only [SignSAT.inn3, PiLp.sub_apply] at a4_16 ⊢; linarith) (by simp only [SignSAT.inn3, PiLp.sub_apply] at a13_16 ⊢; linarith) (by simp only [SignSAT.inn3, PiLp.sub_apply] at a6_13 ⊢; linarith) 
+    (by simp only [SignSAT.inn3, PiLp.sub_apply] at a13_14 ⊢; linarith) (by simp only [SignSAT.inn3, PiLp.sub_apply] at a15_16 ⊢; linarith))
 
 /-- `clauseCS'` holds. -/
 private theorem clauseCS'_true (F : S0xFac 9 s0x_S24 x) (hR : ¬ IsRupert (univ.image x)) : HoldsW (rhoW (geoF F)) clauseCS' := by
@@ -147,12 +149,12 @@ private theorem clauseCS'_true (F : S0xFac 9 s0x_S24 x) (hR : ¬ IsRupert (univ.
   have a15_16 := tq_neg F (e := 15) (f := 16) (by decide) h
   rw [v15, v16] at a15_16
   exact hR (T24.Sym.isRupert_of_comp_pi24 (Cube5.csl5_strict (T24.Sym.sym24 F) (H24.SAT.inj_of_fac (T24.Sym.sym24 F))
-    (by show ⟪x 6 - x 4, x 0 - x 4⟫ = 0; simp only [H24.SAT.inn3, PiLp.sub_apply] at a3_19 ⊢; linarith) 
-    (by show ⟪x 3 - x 4, x 0 - x 4⟫ = 0; simp only [H24.SAT.inn3, PiLp.sub_apply] at a3_15 ⊢; linarith) 
-    (by show ⟪x 6 - x 4, x 3 - x 4⟫ = 0; simp only [H24.SAT.inn3, PiLp.sub_apply] at a15_19 ⊢; linarith) 
-    (by show ⟪x 1 - x 6, x 6 - x 4⟫ < 0; simp only [H24.SAT.inn3, PiLp.sub_apply] at a10_19 ⊢; linarith) 
-    (by show ⟪x 2 - x 6, x 6 - x 4⟫ < 0; simp only [H24.SAT.inn3, PiLp.sub_apply] at a14_19 ⊢; linarith) 
-    (by show 0 < ⟪x 5 - x 3, x 3 - x 4⟫; simp only [H24.SAT.inn3, PiLp.sub_apply] at a15_16 ⊢; linarith)))
+    (by show ⟪x 6 - x 4, x 0 - x 4⟫ = 0; simp only [SignSAT.inn3, PiLp.sub_apply] at a3_19 ⊢; linarith) 
+    (by show ⟪x 3 - x 4, x 0 - x 4⟫ = 0; simp only [SignSAT.inn3, PiLp.sub_apply] at a3_15 ⊢; linarith) 
+    (by show ⟪x 6 - x 4, x 3 - x 4⟫ = 0; simp only [SignSAT.inn3, PiLp.sub_apply] at a15_19 ⊢; linarith) 
+    (by show ⟪x 1 - x 6, x 6 - x 4⟫ < 0; simp only [SignSAT.inn3, PiLp.sub_apply] at a10_19 ⊢; linarith) 
+    (by show ⟪x 2 - x 6, x 6 - x 4⟫ < 0; simp only [SignSAT.inn3, PiLp.sub_apply] at a14_19 ⊢; linarith) 
+    (by show 0 < ⟪x 5 - x 3, x 3 - x 4⟫; simp only [SignSAT.inn3, PiLp.sub_apply] at a15_16 ⊢; linarith)))
 
 /-- `clauseLV` holds. -/
 private theorem clauseLV_true (F : S0xFac 9 s0x_S24 x) (hR : ¬ IsRupert (univ.image x)) : HoldsW (rhoW (geoF F)) clauseLV := by
@@ -176,8 +178,8 @@ private theorem clauseLV_true (F : S0xFac 9 s0x_S24 x) (hR : ¬ IsRupert (univ.i
   have a15_16 := tq_neg F (e := 15) (f := 16) (by decide) h
   rw [v15, v16] at a15_16
   exact hR (Cube5.csl5_level F (H24.SAT.inj_of_fac F)
-    (by simp only [H24.SAT.inn3, PiLp.sub_apply] at a4_13 ⊢; linarith) (by simp only [H24.SAT.inn3, PiLp.sub_apply] at a4_16 ⊢; linarith) (by simp only [H24.SAT.inn3, PiLp.sub_apply] at a13_16 ⊢; linarith) (by simp only [H24.SAT.inn3, PiLp.sub_apply] at a6_13 ⊢; linarith) 
-    (by simp only [H24.SAT.inn3, PiLp.sub_apply] at a13_14 ⊢; linarith) (by simp only [H24.SAT.inn3, PiLp.sub_apply] at a3_19 ⊢; linarith) (by simp only [H24.SAT.inn3, PiLp.sub_apply] at a4_19 ⊢; linarith) (by simp only [H24.SAT.inn3, PiLp.sub_apply] at a15_16 ⊢; linarith))
+    (by simp only [SignSAT.inn3, PiLp.sub_apply] at a4_13 ⊢; linarith) (by simp only [SignSAT.inn3, PiLp.sub_apply] at a4_16 ⊢; linarith) (by simp only [SignSAT.inn3, PiLp.sub_apply] at a13_16 ⊢; linarith) (by simp only [SignSAT.inn3, PiLp.sub_apply] at a6_13 ⊢; linarith) 
+    (by simp only [SignSAT.inn3, PiLp.sub_apply] at a13_14 ⊢; linarith) (by simp only [SignSAT.inn3, PiLp.sub_apply] at a3_19 ⊢; linarith) (by simp only [SignSAT.inn3, PiLp.sub_apply] at a4_19 ⊢; linarith) (by simp only [SignSAT.inn3, PiLp.sub_apply] at a15_16 ⊢; linarith))
 
 /-- `clauseLV'` holds. -/
 private theorem clauseLV'_true (F : S0xFac 9 s0x_S24 x) (hR : ¬ IsRupert (univ.image x)) : HoldsW (rhoW (geoF F)) clauseLV' := by
@@ -201,14 +203,14 @@ private theorem clauseLV'_true (F : S0xFac 9 s0x_S24 x) (hR : ¬ IsRupert (univ.
   have a15_16 := tq_neg F (e := 15) (f := 16) (by decide) h
   rw [v15, v16] at a15_16
   exact hR (T24.Sym.isRupert_of_comp_pi24 (Cube5.csl5_level (T24.Sym.sym24 F) (H24.SAT.inj_of_fac (T24.Sym.sym24 F))
-    (by show ⟪x 6 - x 4, x 0 - x 4⟫ = 0; simp only [H24.SAT.inn3, PiLp.sub_apply] at a3_19 ⊢; linarith) 
-    (by show ⟪x 3 - x 4, x 0 - x 4⟫ = 0; simp only [H24.SAT.inn3, PiLp.sub_apply] at a3_15 ⊢; linarith) 
-    (by show ⟪x 6 - x 4, x 3 - x 4⟫ = 0; simp only [H24.SAT.inn3, PiLp.sub_apply] at a15_19 ⊢; linarith) 
-    (by show ⟪x 1 - x 6, x 6 - x 4⟫ = 0; simp only [H24.SAT.inn3, PiLp.sub_apply] at a10_19 ⊢; linarith) 
-    (by show ⟪x 2 - x 6, x 6 - x 4⟫ = 0; simp only [H24.SAT.inn3, PiLp.sub_apply] at a14_19 ⊢; linarith) 
-    (by show ⟪x 5 - x 0, x 2 - x 5⟫ = 0; simp only [H24.SAT.inn3, PiLp.sub_apply] at a4_13 ⊢; linarith) 
-    (by show ⟪x 4 - x 0, x 2 - x 5⟫ = 0; simp only [H24.SAT.inn3, PiLp.sub_apply] at a3_13 ⊢; linarith) 
-    (by show 0 < ⟪x 5 - x 3, x 3 - x 4⟫; simp only [H24.SAT.inn3, PiLp.sub_apply] at a15_16 ⊢; linarith)))
+    (by show ⟪x 6 - x 4, x 0 - x 4⟫ = 0; simp only [SignSAT.inn3, PiLp.sub_apply] at a3_19 ⊢; linarith) 
+    (by show ⟪x 3 - x 4, x 0 - x 4⟫ = 0; simp only [SignSAT.inn3, PiLp.sub_apply] at a3_15 ⊢; linarith) 
+    (by show ⟪x 6 - x 4, x 3 - x 4⟫ = 0; simp only [SignSAT.inn3, PiLp.sub_apply] at a15_19 ⊢; linarith) 
+    (by show ⟪x 1 - x 6, x 6 - x 4⟫ = 0; simp only [SignSAT.inn3, PiLp.sub_apply] at a10_19 ⊢; linarith) 
+    (by show ⟪x 2 - x 6, x 6 - x 4⟫ = 0; simp only [SignSAT.inn3, PiLp.sub_apply] at a14_19 ⊢; linarith) 
+    (by show ⟪x 5 - x 0, x 2 - x 5⟫ = 0; simp only [SignSAT.inn3, PiLp.sub_apply] at a4_13 ⊢; linarith) 
+    (by show ⟪x 4 - x 0, x 2 - x 5⟫ = 0; simp only [SignSAT.inn3, PiLp.sub_apply] at a3_13 ⊢; linarith) 
+    (by show 0 < ⟪x 5 - x 3, x 3 - x 4⟫; simp only [SignSAT.inn3, PiLp.sub_apply] at a15_16 ⊢; linarith)))
 
 /-- `clauseS2` holds: as `0-1-2` is obtuse and `01` orthogonal to `26`, the acute angle at `1` is `2-1-6`. -/
 private theorem clauseS2_true (F : S0xFac 9 s0x_S24 x) (hO : ¬ OB1 x) (hR : ¬ IsRupert (univ.image x)) :
@@ -221,7 +223,7 @@ private theorem clauseS2_true (F : S0xFac 9 s0x_S24 x) (hO : ¬ OB1 x) (hR : ¬ 
   have e2 : (geoF F).x 2 = x 2 := geoF_x F 2
   have e6 : (geoF F).x 6 = x 6 := geoF_x F 6
   have n3 : (geoF F).N 3 = F.N 3 := geoF_N F 3
-  simp [evalW, rhoW_base, H24.SAT.rho, H24.SAT.Geo.atom, e2, e6, n3] at d1 d2
+  simp [evalW, rhoW_base, rho, Geo.atom, e2, e6, n3] at d1 d2
   have dD : ⟪F.N 3, x 2 - x 6⟫ = 0 := le_antisymm (by simpa using d1) (by simpa using d2)
   have a0_14 := neT_zero F (e := 0) (f := 14) (by decide) h
   rw [v0, v14] at a0_14
@@ -235,11 +237,11 @@ private theorem clauseS2_true (F : S0xFac 9 s0x_S24 x) (hO : ¬ OB1 x) (hR : ¬ 
   rw [v0, v6] at a0_6
   have ac : 0 < ⟪x 2 - x 1, x 6 - x 1⟫ := by
     by_contra hc
-    refine hO ⟨?_, ?_, not_lt.1 hc⟩ <;> simp only [H24.SAT.inn3, PiLp.sub_apply] at a0_14 a0_6 ⊢ <;> linarith
-  exact hR (S2.s2_rupert F (by simp only [H24.SAT.inn3, PiLp.sub_apply] at a2_13 ⊢; linarith) (by simp only [H24.SAT.inn3, PiLp.sub_apply] at a2_14 ⊢; linarith)
-    (by simp only [H24.SAT.inn3, PiLp.sub_apply] at a2_19 ⊢; linarith)
-    (by rw [← neg_sub (x 2) (x 6), inner_neg_right, dD, neg_zero]) (by simp only [H24.SAT.inn3, PiLp.sub_apply] at a0_14 ⊢; linarith)
-    (by simp only [H24.SAT.inn3, PiLp.sub_apply] at a0_6 ⊢; linarith) ac)
+    refine hO ⟨?_, ?_, not_lt.1 hc⟩ <;> simp only [SignSAT.inn3, PiLp.sub_apply] at a0_14 a0_6 ⊢ <;> linarith
+  exact hR (S2.s2_rupert F (by simp only [SignSAT.inn3, PiLp.sub_apply] at a2_13 ⊢; linarith) (by simp only [SignSAT.inn3, PiLp.sub_apply] at a2_14 ⊢; linarith)
+    (by simp only [SignSAT.inn3, PiLp.sub_apply] at a2_19 ⊢; linarith)
+    (by rw [← neg_sub (x 2) (x 6), inner_neg_right, dD, neg_zero]) (by simp only [SignSAT.inn3, PiLp.sub_apply] at a0_14 ⊢; linarith)
+    (by simp only [SignSAT.inn3, PiLp.sub_apply] at a0_6 ⊢; linarith) ac)
 
 /-- `clauseS2'` holds: as `0-1-6` is obtuse and `01` orthogonal to `26`, the acute angle at `1` is `2-1-6`. -/
 private theorem clauseS2'_true (F : S0xFac 9 s0x_S24 x) (hO : ¬ OB1 x) (hR : ¬ IsRupert (univ.image x)) :
@@ -252,7 +254,7 @@ private theorem clauseS2'_true (F : S0xFac 9 s0x_S24 x) (hO : ¬ OB1 x) (hR : ¬
   have e2 : (geoF F).x 2 = x 2 := geoF_x F 2
   have e6 : (geoF F).x 6 = x 6 := geoF_x F 6
   have n3 : (geoF F).N 3 = F.N 3 := geoF_N F 3
-  simp [evalW, rhoW_base, H24.SAT.rho, H24.SAT.Geo.atom, e2, e6, n3] at d1 d2
+  simp [evalW, rhoW_base, rho, Geo.atom, e2, e6, n3] at d1 d2
   have dD : ⟪F.N 3, x 2 - x 6⟫ = 0 := le_antisymm (by simpa using d1) (by simpa using d2)
   have a0_14 := neT_zero F (e := 0) (f := 14) (by decide) h
   rw [v0, v14] at a0_14
@@ -266,14 +268,14 @@ private theorem clauseS2'_true (F : S0xFac 9 s0x_S24 x) (hO : ¬ OB1 x) (hR : ¬
   rw [v0, v10] at a0_10
   have ac : 0 < ⟪x 2 - x 1, x 6 - x 1⟫ := by
     by_contra hc
-    refine hO ⟨?_, ?_, not_lt.1 hc⟩ <;> simp only [H24.SAT.inn3, PiLp.sub_apply] at a0_14 a0_10 ⊢ <;> linarith
+    refine hO ⟨?_, ?_, not_lt.1 hc⟩ <;> simp only [SignSAT.inn3, PiLp.sub_apply] at a0_14 a0_10 ⊢ <;> linarith
   exact hR (T24.Sym.isRupert_of_comp_pi24 (S2.s2_rupert (T24.Sym.sym24 F)
-    (by show ⟪x 3 - x 0, x 4 - x 6⟫ = 0; simp only [H24.SAT.inn3, PiLp.sub_apply] at a2_19 ⊢; linarith)
-    (by show ⟪x 3 - x 0, x 2 - x 6⟫ = 0; simp only [H24.SAT.inn3, PiLp.sub_apply] at a2_14 ⊢; linarith)
-    (by show ⟪x 3 - x 0, x 2 - x 5⟫ = 0; simp only [H24.SAT.inn3, PiLp.sub_apply] at a2_13 ⊢; linarith)
+    (by show ⟪x 3 - x 0, x 4 - x 6⟫ = 0; simp only [SignSAT.inn3, PiLp.sub_apply] at a2_19 ⊢; linarith)
+    (by show ⟪x 3 - x 0, x 2 - x 6⟫ = 0; simp only [SignSAT.inn3, PiLp.sub_apply] at a2_14 ⊢; linarith)
+    (by show ⟪x 3 - x 0, x 2 - x 5⟫ = 0; simp only [SignSAT.inn3, PiLp.sub_apply] at a2_13 ⊢; linarith)
     (by show ⟪F.N 3, x 2 - x 6⟫ = 0; exact dD)
-    (by show ⟪x 1 - x 0, x 2 - x 6⟫ = 0; simp only [H24.SAT.inn3, PiLp.sub_apply] at a0_14 ⊢; linarith)
-    (by show 0 < ⟪x 1 - x 0, x 6 - x 1⟫; simp only [H24.SAT.inn3, PiLp.sub_apply] at a0_10 ⊢; linarith)
+    (by show ⟪x 1 - x 0, x 2 - x 6⟫ = 0; simp only [SignSAT.inn3, PiLp.sub_apply] at a0_14 ⊢; linarith)
+    (by show 0 < ⟪x 1 - x 0, x 6 - x 1⟫; simp only [SignSAT.inn3, PiLp.sub_apply] at a0_10 ⊢; linarith)
     (by show 0 < ⟪x 6 - x 1, x 2 - x 1⟫; rw [real_inner_comm]; exact ac)))
 
 /-- **The class clauses hold** for a shape off `OB1` that is not Rupert. -/

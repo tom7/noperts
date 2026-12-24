@@ -1,12 +1,11 @@
 module
 
 public import Minimality.SignSAT.SSplit
-public import Minimality.Type08SAT.RuleData
 
 @[expose] public section
 
 /-!
-# Type 08: the rule QFAC (family 45)
+# The shared SAT bridge, tie rows (7): the rule QFAC (family 45)
 
 `Q(u; e1, e2)` is the sign of `det3 (d e1) (d e2) u`, the variable of the split rows.  If the edges `e1`, `e2` both lie in one
 facet `A`, then `d e1 × d e2 = κ N_A`, so `Q = sign κ * sign ⟪N_A, u⟫`.  The sign of `κ` is forced, or it is the `kv` atom of two
@@ -16,11 +15,11 @@ opposite sides of a quadrilateral.  At a line view `⟪N_A, u⟫` is the facing 
 
 set_option autoImplicit false
 open scoped RealInnerProductSpace
-
-open Minimality.SignSAT
-attribute [local instance] Minimality.H08.SAT.shape Minimality.H08.SAT.ruleData Minimality.H08.SAT.tieData
-namespace Minimality.H08.SAT
+set_option linter.concreteInstances false
+set_option linter.unusedSectionVars false
 open Minimality Minimality.H21 Minimality.H29.SAT Minimality.H16T.SAT
+namespace Minimality.SignSAT
+variable [Shape] [ShapeOK] [OriTabOK] [TabOK] [LinesOK] [RuleData] [RuleOK] [TieData] [TieOK]
 
 /-- The sign of `det3 (d e1) (d e2) (N A)` for two edges of facet `A`. -/
 def kapS (A e1 e2 : Nat) : S3 := if oppSides A e1 e2 then atomS (V.kv A e1 e2) else cS (Aconst A e1 e2)
@@ -37,8 +36,8 @@ def rows45 (kind key e1 e2 A : Nat) : List (List LitW) :=
 
 /-- The check of a family 45 row. -/
 def chk45 (kind key e1 e2 A : Nat) (cl : List LitW) : Bool :=
-  decide (A < 7) && inFe A e1 && inFe A e2 && (oppSides A e1 e2 || decide (Aconst A e1 e2 ≠ 0)) &&
-  (decide (kind = 0 ∧ key < 30) || decide (kind = 1 ∧ key / 32 < 7 ∧ key % 32 < 21)) &&
+  decide (A < Shape.nF) && inFe A e1 && inFe A e2 && (oppSides A e1 e2 || decide (Aconst A e1 e2 ≠ 0)) &&
+  (decide (kind = 0 ∧ key < nV) || decide (kind = 1 ∧ key / 32 < Shape.nF ∧ key % 32 < 21)) &&
   anyCovW cl (rows45 kind key e1 e2 A)
 
 /-- `kapS` tells the truth. -/
@@ -53,8 +52,8 @@ private theorem kapS_sound {g : Geo} (hO : OriOK g) {A e1 e2 : Nat} (h : oppSide
     exact Sg3_of_mulpos (rho_proper g) (Aconst_sound hO A e1 e2 (h.resolve_left ho))
 
 /-- `facU` tells the truth. -/
-private theorem facU_sound {g : Geo} (hG : GeoOK g) {kind key A : Nat} (hA : A < 7)
-    (h : (kind = 0 ∧ key < 30) ∨ (kind = 1 ∧ key / 32 < 7 ∧ key % 32 < 21)) :
+private theorem facU_sound {g : Geo} (hG : GeoOK g) {kind key A : Nat} (hA : A < Shape.nF)
+    (h : (kind = 0 ∧ key < nV) ∨ (kind = 1 ∧ key / 32 < Shape.nF ∧ key % 32 < 21)) :
     Sg3 (rho g) (facU kind key A) ⟪g.N A, qvVec g kind key⟫ := by
   rcases h with ⟨rfl, hk⟩ | ⟨rfl, ht, hf⟩
   · simpa [facU, qvVec] using Fe_sound hG hk hA
@@ -89,4 +88,4 @@ theorem chk45_sound {g : Geo} (hG : GeoOK g) {kind key e1 e2 A : Nat} {cl : List
       (facU_sound hG hA hv))) (SgW_zero hP) (SgW_zero hP) ?_
   rw [Qv]; ring
 
-end Minimality.H08.SAT
+end Minimality.SignSAT

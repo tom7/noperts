@@ -154,7 +154,7 @@ private theorem clausesEIGHT_true (F : S0xFac 7 f08 x) (h : NotPrism x) :
 /-- **The core gives `Core08`**, from the unsatisfiability of its numbered clauses. -/
 theorem rupert_of_core_dataEIGHT (hU : CoreUnsat rowsEIGHT) : Core08 := by
   intro y F hC hP
-  exact caseSK_of_unsat chunksEIGHT rowsEIGHT [] clausesEIGHT hU allOKEIGHT F hC (fun _ h => absurd h List.not_mem_nil)
+  exact caseSK_of_unsat chunksEIGHT rowsEIGHT [] clausesEIGHT hU allOKEIGHT F (geoOK_of F hC) (fun _ h => absurd h List.not_mem_nil)
     (clausesEIGHT_true F hP)
 
 end Minimality.H08K.SAT

@@ -2,7 +2,8 @@
 module
 
 public meta import Minimality.SAT.Data
-public import Minimality.Type16SAT.KDec16
+public import Minimality.SignSAT.ClassDec
+public import Minimality.Type16SAT.RuleData
 
 @[expose] public section
 
@@ -15,7 +16,7 @@ the number of parameters, the parameters, and a code for each literal, `2 i + (1
 -/
 
 set_option maxRecDepth 100000
-open Minimality.H16K.SAT Minimality.H16T.SAT Minimality.H16.SAT Minimality.H29.SAT
+open Minimality.H16T.SAT Minimality.H16.SAT Minimality.H29.SAT
 
 open Minimality.SignSAT
 attribute [local instance] Minimality.H16.SAT.shape Minimality.H16.SAT.ruleData Minimality.H16.SAT.tieData

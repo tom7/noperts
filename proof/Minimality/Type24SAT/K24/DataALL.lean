@@ -2,7 +2,7 @@
 module
 
 public meta import Minimality.SAT.Data
-public import Minimality.Type24SAT.Tie.TCore
+public import Minimality.Type16SAT.TCore
 
 @[expose] public section
 
@@ -15,9 +15,10 @@ the number of parameters, the parameters, and a code for each literal, `2 i + (1
 -/
 
 set_option maxRecDepth 100000
-open Minimality.H24.SAT Minimality.H29.SAT
+open Minimality.H29.SAT
 
 namespace Minimality.H24T.SAT
+open Minimality.H16T.SAT
 
 /-- Names, chunk 0. -/
 noncomputable def namesALL0 : List W := prefix_terms% W V "

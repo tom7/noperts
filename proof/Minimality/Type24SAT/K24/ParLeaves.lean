@@ -1,7 +1,7 @@
 module
 
 public import Minimality.RimCellClosed
-public import Minimality.Type24SAT.Geo.Top
+public import Minimality.Type24SAT.Facets24
 
 @[expose] public section
 

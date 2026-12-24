@@ -2,6 +2,7 @@ module
 
 public import MathlibSubset
 public import Minimality.GenericCorner
+public import Minimality.SignSAT.ClassDec
 public import Minimality.Type29.SAT.Top
 public import Minimality.Type29SAT.Nf
 
@@ -86,9 +87,6 @@ private theorem dv_EI (F : S0xFac 9 s0x_S29 x) (a b : Fin 7) (h : a < b) :
     (geoF F).dv (EI a.val b.val) = x a - x b := by
   obtain ⟨h1, h2, -⟩ := EI_ok a b h
   simp only [Geo.dv, h1, h2, geoF_x]
-
-/-- A lifted variable keeps its value. -/
-theorem rhoW_base (g : Geo) (v : V) : rhoW g (W.base v) = rho g v := rfl
 
 /-- A false `T:e.f~-` literal (`(false, tq e f)`) says `⟪d_e, d_f⟫ < 0`. -/
 private theorem tq_false {g : Geo} {e f : Nat} (he : e < 21) (hf : f < 21)
@@ -245,13 +243,13 @@ private theorem lcslC_true (F : S0xFac 9 s0x_S29 x) (hZ : CornerZ x) (hNR : ¬ I
 /-! ### Part 3: the clause list -/
 
 /-- **All corner clauses**: the 12 CSL clauses (4 orderings, `q = 0, 1, 2`) and the 4 LCSL clauses.  A core may use
-any subset (`rowKs` accepts a family 26 row covering one of them). -/
+any subset (`rowSK` accepts a family 26 row covering one of them). -/
 def clausesK1 : List (List LitW) :=
   [cslC 3 4 0, cslC 3 4 1, cslC 3 4 2, cslC 4 3 0, cslC 4 3 1, cslC 4 3 2,
    cslC 3 5 0, cslC 3 5 1, cslC 3 5 2, cslC 5 3 0, cslC 5 3 1, cslC 5 3 2,
    lcslC 0 2 3 4 1, lcslC 0 2 3 5 1, lcslC 2 0 3 4 1, lcslC 2 0 3 5 1]
 
-/-- **The soundness obligation of `rowKs` for the corner clauses**: every one holds on a non-Rupert shape on `Z`. -/
+/-- **The soundness obligation of `rowSK` for the corner clauses**: every one holds on a non-Rupert shape on `Z`. -/
 theorem clausesK1_true (F : S0xFac 9 s0x_S29 x) (hZ : CornerZ x) (hNR : ¬ IsRupert (univ.image x)) :
     ∀ C ∈ clausesK1, HoldsW (rhoW (geoF F)) C := by
   intro C hC

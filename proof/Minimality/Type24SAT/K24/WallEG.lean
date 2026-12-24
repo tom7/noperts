@@ -2,7 +2,6 @@ module
 
 public import Minimality.WallSil
 public import Minimality.Type24SAT.Facets24
-public import Minimality.Type24SAT.Geo.Top
 public import Minimality.SilS0XB
 
 @[expose] public section

@@ -20,12 +20,12 @@ namespace Minimality.H29K.SAT
 open Minimality.H29.SAT Minimality.H29T.SAT
 
 /-- Chunk 24 of core ONEN: all rows pass. -/
-theorem chkONEN24 : (rowsONEN24.all (rowKs unitsOne clausesOne chunksONEN)) = true := by decide_blocks
+theorem chkONEN24 : (rowsONEN24.all (rowSK unitsOne clausesOne chunksONEN)) = true := by decide_blocks
 
 /-- Chunk 25 of core ONEN: all rows pass. -/
-theorem chkONEN25 : (rowsONEN25.all (rowKs unitsOne clausesOne chunksONEN)) = true := by decide_blocks
+theorem chkONEN25 : (rowsONEN25.all (rowSK unitsOne clausesOne chunksONEN)) = true := by decide_blocks
 
 /-- Chunk 26 of core ONEN: all rows pass. -/
-theorem chkONEN26 : (rowsONEN26.all (rowKs unitsOne clausesOne chunksONEN)) = true := by decide_blocks
+theorem chkONEN26 : (rowsONEN26.all (rowSK unitsOne clausesOne chunksONEN)) = true := by decide_blocks
 
 end Minimality.H29K.SAT

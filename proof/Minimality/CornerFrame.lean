@@ -2,7 +2,7 @@ module
 
 public import MathlibSubset
 public import Minimality.RimCellView
-public import Minimality.Type24SAT.Tie.TRule
+public import Minimality.SplitRows
 
 @[expose] public section
 set_option autoImplicit false

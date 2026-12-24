@@ -20,27 +20,27 @@ namespace Minimality.H29K.SAT
 open Minimality.H29.SAT Minimality.H29T.SAT
 
 /-- Chunk 10 of core ONEN: all rows pass. -/
-theorem chkONEN10 : (rowsONEN10.all (rowKs unitsOne clausesOne chunksONEN)) = true := by decide_blocks
+theorem chkONEN10 : (rowsONEN10.all (rowSK unitsOne clausesOne chunksONEN)) = true := by decide_blocks
 
 /-- Chunk 11 of core ONEN: all rows pass. -/
-theorem chkONEN11 : (rowsONEN11.all (rowKs unitsOne clausesOne chunksONEN)) = true := by decide_blocks
+theorem chkONEN11 : (rowsONEN11.all (rowSK unitsOne clausesOne chunksONEN)) = true := by decide_blocks
 
 /-- Chunk 12 of core ONEN: all rows pass. -/
-theorem chkONEN12 : (rowsONEN12.all (rowKs unitsOne clausesOne chunksONEN)) = true := by decide_blocks
+theorem chkONEN12 : (rowsONEN12.all (rowSK unitsOne clausesOne chunksONEN)) = true := by decide_blocks
 
 /-- Chunk 13 of core ONEN: all rows pass. -/
-theorem chkONEN13 : (rowsONEN13.all (rowKs unitsOne clausesOne chunksONEN)) = true := by decide_blocks
+theorem chkONEN13 : (rowsONEN13.all (rowSK unitsOne clausesOne chunksONEN)) = true := by decide_blocks
 
 /-- Chunk 14 of core ONEN: all rows pass. -/
-theorem chkONEN14 : (rowsONEN14.all (rowKs unitsOne clausesOne chunksONEN)) = true := by decide_blocks
+theorem chkONEN14 : (rowsONEN14.all (rowSK unitsOne clausesOne chunksONEN)) = true := by decide_blocks
 
 /-- Chunk 15 of core ONEN: all rows pass. -/
-theorem chkONEN15 : (rowsONEN15.all (rowKs unitsOne clausesOne chunksONEN)) = true := by decide_blocks
+theorem chkONEN15 : (rowsONEN15.all (rowSK unitsOne clausesOne chunksONEN)) = true := by decide_blocks
 
 /-- Chunk 16 of core ONEN: all rows pass. -/
-theorem chkONEN16 : (rowsONEN16.all (rowKs unitsOne clausesOne chunksONEN)) = true := by decide_blocks
+theorem chkONEN16 : (rowsONEN16.all (rowSK unitsOne clausesOne chunksONEN)) = true := by decide_blocks
 
 /-- Chunk 17 of core ONEN: all rows pass. -/
-theorem chkONEN17 : (rowsONEN17.all (rowKs unitsOne clausesOne chunksONEN)) = true := by decide_blocks
+theorem chkONEN17 : (rowsONEN17.all (rowSK unitsOne clausesOne chunksONEN)) = true := by decide_blocks
 
 end Minimality.H29K.SAT
