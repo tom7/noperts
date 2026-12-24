@@ -2356,8 +2356,7 @@ open scoped RealInnerProductSpace
 /-- **A triangular shadow along an edge.** Let `V` be the vertices of a solid, and look along its edge `pq`.
 Suppose that the shadow is the triangle `pab`, and that no vertex lies below the side `ab` (`q` is above `p`).
 If `a` and `b` have different heights, then the solid is locally Rupert. If they have the same height, then this is
-still true if `q` is higher and the shadow has no right angle at `a` or `b`. The two faces at `pq`
-are seen from the side, and they may have any number of vertices.
+still true if `q` is higher. The two faces at `pq` are seen from the side, and they may have any number of vertices.
 
 Why, for different heights: Let `b` be higher than `a`. Tilt the view a little, so that the face over `pa` becomes visible
 from below, and the face over `pb` from above. Then the rim consists of the lower boundary of the first face from `a` to `p`,
@@ -2366,7 +2365,9 @@ and the second is concave, so the rim has only one peak.
 
 Why, for the same height: Tilt the view so that both faces become visible from above. Then all vertices of the rim
 except `a` and `b` are higher than these two. Turn the solid so that the high points move inward. Then `a` and `b` hardly move, and
-a small motion in the plane of the shadow takes them inside as well.
+a small motion in the plane of the shadow takes them inside as well. If the shadow has a right angle at `a`, this fails, and
+the plane has to move more: It turns about `b`, so that `a` moves along the side `ap`. This side is not straight in the tilted view, so
+`a` moves inward.
 
 See also `TriangularCornerIsLocallyRupert`, which has no condition on the heights but asks that no vertex lies below
 the sides `pa` and `pb`. -/
@@ -2374,13 +2375,12 @@ def TriangularEdgeShadowIsLocallyRupert : Prop :=
   ∀ (V : Finset ℝ³) (p q a b : ℝ³), p ∈ V → q ∈ V → a ∈ V → b ∈ V →
     ConvexIndependent ℝ ((↑) : V → ℝ³) → AffineIndependent ℝ ![p, a, b, q] →
     (∀ v ∈ V, ∃ y ∈ convexHull ℝ {p, a, b}, ∃ t : ℝ, v = y + t • (q - p) ∧ (y ∈ segment ℝ a b → 0 ≤ t)) →
-    (⟪a - b, q - p⟫ = 0 → 0 < ⟪q - a, q - p⟫ ∧ ⟪p - a, b - a⟫ ≠ 0 ∧ ⟪p - b, b - a⟫ ≠ 0) →
+    (⟪a - b, q - p⟫ = 0 → 0 < ⟪q - a, q - p⟫) →
     IsLocallyRupert V
 
 /-- **Two neighboring faces that contain all vertices.** Suppose that every vertex of a solid lies on one of two
 faces with a common edge `pq`. (The faces are given by affine functions `φ` and `ψ` that are zero on them and
-negative on the other vertices.) Then the solid is locally Rupert, with one possible exception: Each of the two faces has
-only one vertex farthest from the edge, `a` and `b`, and the line `ab` is normal to one of the two faces.
+negative on the other vertices.) Then the solid is locally Rupert.
 
 All pyramids are of this kind: Take the base and one of the other faces. An example that is not a
 pyramid is the solid with 8 vertices and the faces 157, 5162, 75234, 430, 2603, 17406: The two pentagons contain
@@ -2389,15 +2389,7 @@ def TwoFacesWithAllVerticesIsLocallyRupert : Prop :=
   ∀ (V : Finset ℝ³) (φ ψ : ℝ³ →ᵃ[ℝ] ℝ) (p q : ℝ³), ConvexIndependent ℝ ((↑) : V → ℝ³) →
     p ∈ V → q ∈ V → p ≠ q → φ p = 0 → φ q = 0 → ψ p = 0 → ψ q = 0 →
     (∀ v ∈ V, φ v ≤ 0 ∧ ψ v ≤ 0 ∧ (φ v = 0 ∨ ψ v = 0)) → (∃ v ∈ V, φ v ≠ 0) → (∃ v ∈ V, ψ v ≠ 0) →
-    (∀ a ∈ V, ∀ b ∈ V, (∀ v ∈ V, v ≠ a → ψ a < ψ v) → (∀ v ∈ V, v ≠ b → φ b < φ v) →
-      ⟪b - a, q - p⟫ = 0 → ⟪p - a, b - a⟫ ≠ 0 ∧ ⟪p - b, b - a⟫ ≠ 0) →
     IsLocallyRupert V
-
-/-- The level position at the common edge `pq` of the faces `φ = 0` and `ψ = 0`: Each of the two faces has only one vertex
-farthest from the edge, `a` and `b`, and the line `ab` is normal to one of the two faces. -/
-def LevelException (V : Finset ℝ³) (φ ψ : ℝ³ →ᵃ[ℝ] ℝ) (p q : ℝ³) : Prop :=
-  ∃ a ∈ V, ∃ b ∈ V, (∀ v ∈ V, v ≠ a → ψ a < ψ v) ∧ (∀ v ∈ V, v ≠ b → φ b < φ v) ∧
-    ⟪b - a, q - p⟫ = 0 ∧ (⟪p - a, b - a⟫ = 0 ∨ ⟪p - b, b - a⟫ = 0)
 
 /-- **Two edges of a face.** Suppose that every vertex of a solid lies on one of three faces `χ = 0`, `φ = 0`, `ψ = 0`.
 (The affine functions are not positive on the solid.) The face `χ` has the edge `pq` in common with `φ`, and the edge `rs` in
@@ -2406,11 +2398,10 @@ meet. The faces `φ` and `ψ` have a vertex `m` in common outside of `χ`, and `
 supporting plane contains `m` and `q`, but not `p`. In the same way `n` is a common vertex, and `ns` is an edge of the face `ψ`.
 (`n = m` is allowed.)
 
-Then the shadow along `pq` or the shadow along `rs` is a triangle, and the solid is locally Rupert. The exception is the
-level position of `TwoFacesWithAllVerticesIsLocallyRupert`, at one of the two edges.
+Then the shadow along `pq` or the shadow along `rs` is a triangle, and the solid is locally Rupert.
 
 An example is every solid with 8 vertices and the faces 157, 5162, 752, 304, 2603, 17406, 7234 in which the edges 16 and 47
-are not parallel (outside of the exception): Take `χ` = 17406, `φ` = 5162, `ψ` = 7234, `p`, `q` = 1, 6, `r`, `s` = 4, 7 and
+are not parallel: Take `χ` = 17406, `φ` = 5162, `ψ` = 7234, `p`, `q` = 1, 6, `r`, `s` = 4, 7 and
 `m = n` = 2. -/
 def TwoEdgesOfAFaceIsLocallyRupert : Prop :=
   ∀ (V : Finset ℝ³) (χ φ ψ : ℝ³ →ᵃ[ℝ] ℝ) (p q r s m n : ℝ³), ConvexIndependent ℝ ((↑) : V → ℝ³) →
@@ -2420,14 +2411,14 @@ def TwoEdgesOfAFaceIsLocallyRupert : Prop :=
     φ r ≠ φ s → ψ p ≠ ψ q → (segment ℝ p r ∩ segment ℝ q s).Nonempty →
     (φ m = 0 ∧ ψ m = 0 ∧ χ m < 0) → (φ n = 0 ∧ ψ n = 0 ∧ χ n < 0) →
     (∃ α : ℝ³ →ᵃ[ℝ] ℝ, (∀ v ∈ V, α v ≤ 0) ∧ α m = 0 ∧ α q = 0 ∧ α p < 0) →
-    (∃ β : ℝ³ →ᵃ[ℝ] ℝ, (∀ v ∈ V, β v ≤ 0) ∧ β n = 0 ∧ β s = 0 ∧ β r < 0) →
-    ¬ LevelException V χ φ p q → ¬ LevelException V χ ψ r s → IsLocallyRupert V
+    (∃ β : ℝ³ →ᵃ[ℝ] ℝ, (∀ v ∈ V, β v ≤ 0) ∧ β n = 0 ∧ β s = 0 ∧ β r < 0) → IsLocallyRupert V
 
 /-- **Two neighboring faces that contain all vertices but one.** Suppose that every vertex of a solid, except `w`, lies on
 one of two faces `φ = 0` and `ψ = 0` with a common edge `pq`. Suppose that `w` lies on a common face with `p` that does not
 contain `q`, and on one with `q` that does not contain `p`. (A supporting plane is enough in place of a face.) Then the
 solid is locally Rupert, if it is not in a special position: Each of the two faces has only one vertex farthest from the edge,
-`a` and `b`, and no two of `a`, `b`, `w` have the same height along `pq`.
+`a` and `b`. The vertices `a`, `b`, `w` do not all have the same height along `pq`. If `w` is level with `a`, then the line `wa`
+is not normal to the face with `a`, and the same for `b`.
 
 An example is every solid with 8 vertices and the faces 154, 51627, 457, 304, 2603, 1406, 7234 outside of these positions:
 Take the faces 51627 and 2603. The vertex `w` = 4 is on the face 7234 with `p` = 2, and on the face 1406 with `q` = 6. -/
@@ -2439,7 +2430,9 @@ def TwoFacesWithAllVerticesButOneIsLocallyRupert : Prop :=
     (ψ b = 0 ∧ φ b < 0 ∧ ∀ v ∈ V, v ≠ w → v ≠ b → φ b < φ v) →
     (∃ α : ℝ³ →ᵃ[ℝ] ℝ, (∀ v ∈ V, α v ≤ 0) ∧ α p = 0 ∧ α w = 0 ∧ α q < 0) →
     (∃ β : ℝ³ →ᵃ[ℝ] ℝ, (∀ v ∈ V, β v ≤ 0) ∧ β q = 0 ∧ β w = 0 ∧ β p < 0) →
-    ⟪a, q - p⟫ ≠ ⟪b, q - p⟫ → ⟪a, q - p⟫ ≠ ⟪w, q - p⟫ → ⟪b, q - p⟫ ≠ ⟪w, q - p⟫ → IsLocallyRupert V
+    ¬ (⟪a, q - p⟫ = ⟪w, q - p⟫ ∧ ⟪b, q - p⟫ = ⟪w, q - p⟫) →
+    (⟪a, q - p⟫ = ⟪w, q - p⟫ → ⟪w - a, a - p⟫ ≠ 0) → (⟪b, q - p⟫ = ⟪w, q - p⟫ → ⟪w - b, b - p⟫ ≠ 0) →
+    IsLocallyRupert V
 
 end EdgeShadow
 

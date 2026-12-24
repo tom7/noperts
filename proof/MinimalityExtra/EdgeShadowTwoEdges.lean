@@ -194,18 +194,9 @@ theorem hasInwardMotion_of_twoEdges {V : Finset ℝ³} {χ φ ψ α β : ℝ³ �
     (hX : (segment ℝ p r ∩ segment ℝ q s).Nonempty)
     (φm : φ m = 0) (ψm : ψ m = 0) (χm : χ m < 0) (φn : φ n = 0) (ψn : ψ n = 0) (χn : χ n < 0)
     (αm : α m = 0) (αq : α q = 0) (αp : α p < 0) (hα : ∀ v ∈ V, α v ≤ 0)
-    (βn : β n = 0) (βs : β s = 0) (βr : β r < 0) (hβ : ∀ v ∈ V, β v ≤ 0)
-    (e1 : ¬ MinimalityExtra.LevelException V χ φ p q) (e2 : ¬ MinimalityExtra.LevelException V χ ψ r s) : HasInwardMotion V := by
+    (βn : β n = 0) (βs : β s = 0) (βr : β r < 0) (hβ : ∀ v ∈ V, β v ≤ 0) : HasInwardMotion V := by
   have hpq : p ≠ q := by rintro rfl; exact hψ rfl
   have hrs : r ≠ s := by rintro rfl; exact hφ rfl
-  have ex : ∀ (f g : ℝ³ →ᵃ[ℝ] ℝ) (x y : ℝ³), ¬ MinimalityExtra.LevelException V f g x y →
-      ∀ a ∈ V, ∀ b ∈ V, (∀ v ∈ V, v ≠ a → g a < g v) → (∀ v ∈ V, v ≠ b → f b < f v) →
-        ⟪b - a, y - x⟫ = 0 → ⟪x - a, b - a⟫ ≠ 0 ∧ ⟪x - b, b - a⟫ ≠ 0 := by
-    intro f g x y h a ha b hb h1 h2 h3
-    by_contra hc
-    refine h ⟨a, ha, b, hb, h1, h2, h3, ?_⟩
-    by_contra hc'
-    exact hc (not_or.1 hc')
   rcases closer_or_closer φp φq ψr ψs (hV q hq).2.2.1 (hV s hs).2.1 hφ hψ hX with h | h
   · obtain ⟨t, ht⟩ : ∃ t, φ t ≠ 0 := by
       by_cases h0 : φ r = 0
@@ -213,7 +204,7 @@ theorem hasInwardMotion_of_twoEdges {V : Finset ℝ³} {χ φ ψ α β : ℝ³ �
       · exact ⟨r, h0⟩
     obtain ⟨a, ha, b, hb, hS⟩ := triangularAt_of_closer hci hq hm hV χp χq φp φq ht φm ψm χm αm αq αp hα
       (hV p hp).2.2.1 h
-    exact hS.hasInwardMotion hci hr hs hrs χr χs ψr ψs hb ha (ex _ _ _ _ e2)
+    exact hS.hasInwardMotion hci hr hs hrs χr χs ψr ψs hb ha
   · obtain ⟨t, ht⟩ : ∃ t, ψ t ≠ 0 := by
       by_cases h0 : ψ p = 0
       · exact ⟨q, fun h1 => hψ (h0.trans h1.symm)⟩
@@ -221,16 +212,16 @@ theorem hasInwardMotion_of_twoEdges {V : Finset ℝ³} {χ φ ψ α β : ℝ³ �
     obtain ⟨a, ha, b, hb, hS⟩ := triangularAt_of_closer hci hs hn
       (fun v hv => ⟨(hV v hv).1, (hV v hv).2.2.1, (hV v hv).2.1, by have := (hV v hv).2.2.2; tauto⟩)
       χr χs ψr ψs ht ψn φn χn βn βs βr hβ (hV r hr).2.1 h
-    exact hS.hasInwardMotion hci hp hq hpq χp χq φp φq hb ha (ex _ _ _ _ e1)
+    exact hS.hasInwardMotion hci hp hq hpq χp χq φp φq hb ha
 
 /-! ### The statement of `MinimalityExtra.lean` -/
 
 theorem _root_.MinimalityExtra.twoEdgesOfAFaceIsLocallyRupert :
     MinimalityExtra.TwoEdgesOfAFaceIsLocallyRupert := by
   rintro V χ φ ψ p q r s m n hci hp hq hr hs hm hn hV ⟨χp, χq, φp, φq⟩ ⟨χr, χs, ψr, ψs⟩ hφ hψ hX ⟨φm, ψm, χm⟩
-    ⟨φn, ψn, χn⟩ ⟨α, hα, αm, αq, αp⟩ ⟨β, hβ, βn, βs, βr⟩ e1 e2
+    ⟨φn, ψn, χn⟩ ⟨α, hα, αm, αq, αp⟩ ⟨β, hβ, βn, βs, βr⟩
   exact (hasInwardMotion_of_twoEdges hci hp hq hr hs hm hn hV χp χq φp φq χr χs ψr ψs hφ hψ hX φm ψm χm φn ψn χn
-    αm αq αp hα βn βs βr hβ e1 e2).isLocallyRupert
+    αm αq αp hα βn βs βr hβ).isLocallyRupert
 
 end Minimality.EdgeShadow
 

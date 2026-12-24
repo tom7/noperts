@@ -20,6 +20,7 @@ plane, of size `ε`, which takes care of `a` and `b`.
 * If the angle at `a` is obtuse, or a vertex lies over `a`, then `u = v` works, with `v` on the side of `b`.
 * If the angles at `a` and `b` are acute, and no vertex is over `a` or `b`, then `v` points slightly to the side of `a`, and `u` to
   the side of `b`. Then the shadow of `ab` becomes shorter.
+* If the angle at `a` is a right angle, and no vertex is over `a`, then the motion of the plane is not small: It turns the shadow about `b`.
 
 There are often two peaks here, so the one-hill criterion does not apply.
 -/
@@ -609,13 +610,317 @@ theorem LevelShadow.hasInwardMotion_of_acute {V : Finset ℝ³} {p q a b : ℝ³
     · rintro rfl
       exact nb ⟨x, hx, ζ, hpos, by rw [show x - b = (x - a) - (b - a) by abel, hxa]; module⟩
 
-/-- **Level corners.** The shadow along `pq` is the triangle `pab`, no vertex is below the side `ab`, and `a` and `b` have the
-same height, below `q`. If the triangle `pab` has no right angle at `a` or `b` (in the shadow), or if there are vertices over both
-`a` and `b`, then `V` has an inward first-order motion. -/
-theorem LevelShadow.hasInwardMotion {V : Finset ℝ³} {p q a b : ℝ³} (h : LevelShadow V p q a b)
-    (hne : (⟪p - a, b - a⟫ ≠ 0 ∧ ⟪p - b, b - a⟫ ≠ 0) ∨
-      ((∃ y ∈ V, ∃ s : ℝ, 0 < s ∧ y - a = s • (q - p)) ∧ ∃ y ∈ V, ∃ s : ℝ, 0 < s ∧ y - b = s • (q - p))) :
+/-! ### A right angle -/
+
+/-- The velocity of `o + X`, tested on a normal of the view `w`. -/
+theorem inner_turnVel (n w u d X t : ℝ³) (ε ρ : ℝ) (hn : ⟪n, w⟫ = 0) :
+    ⟪n, cross (cross w u + ρ • d) X + ε • t⟫ =
+      ⟪X, w⟫ * ⟪n, u⟫ + ρ * ⟪n, cross d X⟫ + ε * ⟪n, t⟫ := by
+  simp only [PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial, cross, PiLp.add_apply,
+    PiLp.smul_apply, smul_eq_mul, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at hn ⊢
+  linear_combination (-(X 0 * u 0 + X 1 * u 1 + X 2 * u 2)) * hn
+
+/-- **Motions near a view, with a turn.** The view `d` is tilted to `d + ε v`. The motion moves the point `x` by
+`⟪x - o, d + ε v⟫ u + ρ d × (x - o) + ε t`. So it contains a turn in the plane of the shadow about the point `o`, and this turn does not
+become small with `ε` (as it does in `hasInwardMotion_of_tilt`). For each vertex `x` and each normal `n` of `d` one of four
+reasons shows that near `n` the motion is inward at `x`, or that `x` is not on the rim there. The last reason is for a vertex `x`
+that moves along the rim at `ε = 0`, in the direction of another vertex `y`. (Or it does not move, if `σ = 0`.) -/
+theorem hasInwardMotion_of_turn {V : Finset ℝ³} {o d u v t p₁ p₂ p₃ : ℝ³} {ρ : ℝ} (hd : d ≠ 0)
+    (h1 : p₁ ∈ V) (h2 : p₂ ∈ V) (h3 : p₃ ∈ V) (hdet : det3 (p₂ - p₁) (p₃ - p₁) d ≠ 0)
+    (h : ∀ x ∈ V, ∀ n : ℝ³, ‖n‖ = 1 → ⟪n, d⟫ = 0 →
+      (∃ y ∈ V, ⟪n, x⟫ < ⟪n, y⟫) ∨
+      (∃ y ∈ convexHull ℝ (V : Set ℝ³), ∃ s : ℝ, y - x = s • d ∧ s * ⟪n, v⟫ < 0) ∨
+      ⟪x - o, d⟫ * ⟪n, u⟫ + ρ * ⟪n, cross d (x - o)⟫ < 0 ∨
+      (⟪x - o, d⟫ = 0 ∧ ∃ y ∈ V, ∃ σ δ : ℝ, 0 ≤ σ ∧ ρ • cross d (x - o) = σ • (y - x) - δ • d ∧
+        ⟪x - o, v⟫ * ⟪n, u⟫ + δ * ⟪n, v⟫ + ⟪n, t⟫ < 0)) :
     HasInwardMotion V := by
+  classical
+  -- the statement near one normal
+  have loc : ∀ n ∈ Metric.sphere (0 : ℝ³) 1, ∀ᶠ z : ℝ × ℝ³ in 𝓝 ((0 : ℝ), n), ∀ x ∈ V, 0 < z.1 →
+      ⟪z.2, d + z.1 • v⟫ = 0 → (∀ y ∈ V, ⟪z.2, y⟫ ≤ ⟪z.2, x⟫) →
+      ⟪x - o, d + z.1 • v⟫ * ⟪z.2, u⟫ + ρ * ⟪z.2, cross d (x - o)⟫ + z.1 * ⟪z.2, t⟫ < 0 := by
+    intro n hn
+    have hn1 : ‖n‖ = 1 := by simpa using hn
+    rw [eventually_all_finset]
+    intro x hx
+    have pos : ∀ g : ℝ × ℝ³ → ℝ, Continuous g → g (0, n) < 0 → ∀ᶠ z in 𝓝 ((0 : ℝ), n), g z < 0 :=
+      fun g hg h0 => hg.continuousAt.eventually (gt_mem_nhds h0)
+    by_cases hnd : ⟪n, d⟫ = 0
+    swap
+    · have : ∀ᶠ z : ℝ × ℝ³ in 𝓝 ((0 : ℝ), n), ⟪z.2, d + z.1 • v⟫ ≠ 0 := by
+        have hc : Continuous fun z : ℝ × ℝ³ => ⟪z.2, d + z.1 • v⟫ := by fun_prop
+        exact hc.continuousAt.eventually_ne (by simpa using hnd)
+      exact this.mono fun z hz _ h0 => absurd h0 hz
+    have hnv : ∀ z : ℝ × ℝ³, ⟪z.2, d + z.1 • v⟫ = 0 → ⟪z.2, d⟫ = -(z.1 * ⟪z.2, v⟫) := by
+      intro z hz
+      rw [inner_add_right, real_inner_smul_right] at hz
+      linarith
+    rcases h x hx n hn1 hnd with ⟨y, hy, hlt⟩ | ⟨y, hy, s, hs, hlt⟩ | hlt | ⟨hz, y, hy, σ, δ, hσ, he, hlt⟩
+    · have := pos (fun z => ⟪z.2, x⟫ - ⟪z.2, y⟫) (by fun_prop) (by simpa using hlt)
+      exact this.mono fun z hz _ _ hmax => absurd (hmax y hy) (by linarith)
+    · have := pos (fun z => s * ⟪z.2, v⟫) (by fun_prop) hlt
+      refine this.mono fun z hz h0 hw hmax => ?_
+      have h1 := le_of_mem_convexHull hy hmax
+      have h2 : ⟪z.2, y - x⟫ = s * ⟪z.2, d⟫ := by rw [hs, real_inner_smul_right]
+      rw [inner_sub_right, hnv z hw] at h2
+      nlinarith
+    · refine (pos (fun z => ⟪x - o, d + z.1 • v⟫ * ⟪z.2, u⟫ + ρ * ⟪z.2, cross d (x - o)⟫ + z.1 * ⟪z.2, t⟫)
+        (by fun_prop) ?_).mono fun z hz _ _ _ => hz
+      simpa only [zero_smul, add_zero, zero_mul] using hlt
+    · refine (pos (fun z => ⟪x - o, v⟫ * ⟪z.2, u⟫ + δ * ⟪z.2, v⟫ + ⟪z.2, t⟫) (by fun_prop) hlt).mono
+        fun z hz' h0 hw hmax => ?_
+      have h4 : ρ * ⟪z.2, cross d (x - o)⟫ = σ * (⟪z.2, y⟫ - ⟪z.2, x⟫) + δ * (z.1 * ⟪z.2, v⟫) := by
+        rw [← real_inner_smul_right, he, inner_sub_right, real_inner_smul_right, real_inner_smul_right, inner_sub_right,
+          hnv z hw]
+        ring
+      have h5 := mul_nonneg hσ (sub_nonneg.2 (hmax y hy))
+      rw [h4, inner_add_right, hz, real_inner_smul_right]
+      have := mul_neg_of_pos_of_neg h0 hz'
+      linarith
+  have ev := ((isCompact_sphere (0 : ℝ³) 1).eventually_forall_of_forall_eventually
+    (P := fun ε n => ∀ x ∈ V, 0 < ε → ⟪n, d + ε • v⟫ = 0 → (∀ y ∈ V, ⟪n, y⟫ ≤ ⟪n, x⟫) →
+      ⟪x - o, d + ε • v⟫ * ⟪n, u⟫ + ρ * ⟪n, cross d (x - o)⟫ + ε * ⟪n, t⟫ < 0) loc)
+  have ev1 : ∀ᶠ ε : ℝ in 𝓝 0, d + ε • v ≠ 0 := by
+    have hc : Continuous fun ε : ℝ => d + ε • v := by fun_prop
+    exact hc.continuousAt.eventually_ne (by simpa using hd)
+  have ev2 : ∀ᶠ ε : ℝ in 𝓝 0, det3 (p₂ - p₁) (p₃ - p₁) (d + ε • v) ≠ 0 := by
+    have hc : Continuous fun ε : ℝ => det3 (p₂ - p₁) (p₃ - p₁) (d + ε • v) := by
+      simp only [det3]; fun_prop
+    exact hc.continuousAt.eventually_ne (by simpa using hdet)
+  obtain ⟨ε, ⟨hε1, hε2, hε3⟩, hε⟩ := (((ev.and (ev1.and ev2)).filter_mono nhdsWithin_le_nhds).and
+    (self_mem_nhdsWithin : Set.Ioi (0 : ℝ) ∈ 𝓝[>] 0)).exists
+  set ω := cross (d + ε • v) u + ρ • d with hω
+  refine hasInwardMotion_of_normals (ω := ω) (τ := ε • t - cross ω o) hε2 h1 h2 h3 hε3 fun x hx n hn hw hmax => ?_
+  have e : cross ω x + (ε • t - cross ω o) = cross ω (x - o) + ε • t := by
+    ext i; fin_cases i <;> simp [cross] <;> ring
+  rw [e, hω, inner_turnVel _ _ _ _ _ _ _ _ hw]
+  exact hε1 n (by simpa using hn) x hx hε hw hmax
+
+/-- The shadow has a right angle at `a`, and no other vertex is over `a`. We tilt the view such that both sides at `p` show the upper boundary.
+The motion moves high points in the direction from `p` to `a`, and it turns the shadow about `b`, so that `a` moves
+toward `p`. This does not move `a` across the side `pa`, because this side is not straight in the tilted view: The vertices next to `a` are
+farther inside. -/
+theorem LevelShadow.hasInwardMotion_of_right {V : Finset ℝ³} {p q a b : ℝ³} (h : LevelShadow V p q a b)
+    (ha : ⟪p - a, b - a⟫ = 0) (na : ¬ ∃ y ∈ V, ∃ s : ℝ, 0 < s ∧ y - a = s • (q - p)) : HasInwardMotion V := by
+  obtain ⟨α, β, ζp, hβ, hζq, hpa, hα, hE, he, hd⟩ := h.frame
+  rw [hα] at ha
+  obtain rfl : α = 0 := (mul_eq_zero.1 ha).resolve_right hE.ne'
+  have hV := h.coords hpa
+  have hline := h.hline
+  have hdet := h.hD
+  have haV := h.ha
+  have hbV := h.hb
+  have hpV := h.hp
+  have hqV := h.hq
+  have hed := h.level
+  have hqa : q - a = β • cross (q - p) (b - a) + (1 + ζp) • (q - p) := by
+    rw [show q - a = (p - a) + (q - p) by abel, hpa]; module
+  have hba : b = a + (b - a) := by abel
+  generalize 1 + ζp = ζq at hζq hqa
+  generalize b - a = e at *
+  generalize q - p = d at *
+  set f := β • cross d e with hf
+  have hD : 0 < ⟪d, d⟫ := real_inner_self_pos.2 hd
+  have hfd : ⟪f, d⟫ = 0 := by rw [hf, real_inner_smul_left, inner_cross_left, mul_zero]
+  set G := β ^ 2 * ⟪d, d⟫ with hG
+  have hG0 : 0 < G := by positivity
+  set σ := ζq * ⟪d, d⟫ / (2 * (1 + G)) with hσ
+  have hσ0 : 0 < σ := by positivity
+  have hσG : 2 * (σ * (1 + G)) = ζq * ⟪d, d⟫ := by rw [hσ]; field_simp
+  have hk : 0 < σ * ζq := mul_pos hσ0 hζq
+  -- the turn
+  have turn : ∀ (x : ℝ³) (r s ζ : ℝ), x - a = r • e + s • f + ζ • d →
+      (-(β * σ)) • cross d (x - b) = (σ * (1 - r)) • f + (σ * s * G) • e - (σ * s * β ^ 2 * ⟪e, d⟫) • d := by
+    intro x r s ζ hx
+    have h1 : x - b = (r - 1) • e + s • f + ζ • d := by
+      rw [hba, show x - (a + e) = (x - a) - e by abel, hx]; module
+    have h2 : cross d (cross d e) = ⟪e, d⟫ • d - ⟪d, d⟫ • e := by
+      ext i; fin_cases i <;> 
+        simp only [cross, PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial, PiLp.sub_apply,
+          PiLp.smul_apply, smul_eq_mul, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Fin.zero_eta,
+          Fin.mk_one, Fin.reduceFinMk] <;> ring
+    have h3 : ∀ g : ℝ³, cross d ((r - 1) • e + s • β • g + ζ • d) = (r - 1) • cross d e + (s * β) • cross d g := by
+      intro g
+      ext i; fin_cases i <;> simp [cross] <;> ring
+    rw [h1, hf, h3, h2, hG]
+    module
+  refine hasInwardMotion_of_turn (o := b) (d := d) (u := -f) (v := (1 / 2 : ℝ) • e - f)
+    (t := (-(σ * ζq / 4)) • e + (σ * ζq / 8) • f) (ρ := -(β * σ)) hd hpV haV hbV hdet fun x hx n hn hnd => ?_
+  by_cases hmax : ∃ y ∈ V, ⟪n, x⟫ < ⟪n, y⟫
+  · exact Or.inl hmax
+  push Not at hmax
+  right
+  obtain ⟨r, s, ζ, hxa, hr, hs, hrs, hζ⟩ := hV x hx
+  rw [mul_zero, add_zero] at hxa
+  set X := ⟪n, e⟫ with hX
+  set Y := ⟪n, f⟫ with hY
+  -- `n` is not normal to both `e` and `f`
+  have hXY : X ≠ 0 ∨ Y ≠ 0 := by
+    by_contra hcon
+    push Not at hcon
+    have hdt : det3 e (cross d e) d ≠ 0 := by
+      have : det3 e (cross d e) d = ⟪e, e⟫ * ⟪d, d⟫ - ⟪e, d⟫ * ⟪e, d⟫ := by
+        simp only [det3, PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial, cross,
+          Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+        ring
+      rw [this, hed, mul_zero, sub_zero]
+      exact (mul_pos hE hD).ne'
+    obtain ⟨n1, n2, n3, h⟩ := exists_coords hdt n
+    have h2 : ⟪n, cross d e⟫ = 0 := by
+      have := hcon.2
+      rw [hY, hf, real_inner_smul_right] at this
+      exact (mul_eq_zero.1 this).resolve_left hβ
+    have h3 : ⟪n, n⟫ = 0 := by
+      nth_rw 2 [h]
+      rw [inner_add_right, inner_add_right, real_inner_smul_right, real_inner_smul_right, real_inner_smul_right,
+        h2, hnd, ← hX, hcon.1]
+      ring
+    rw [inner_self_eq_zero.1 h3, norm_zero] at hn
+    exact zero_ne_one hn
+  have iv : ⟪n, (1 / 2 : ℝ) • e - f⟫ = 1 / 2 * X - Y := by rw [inner_sub_right, real_inner_smul_right]
+  have iu : ⟪n, -f⟫ = -Y := by rw [inner_neg_right]
+  have it : ⟪n, (-(σ * ζq / 4)) • e + (σ * ζq / 8) • f⟫ = -(σ * ζq / 4) * X + σ * ζq / 8 * Y := by
+    rw [inner_add_right, real_inner_smul_right, real_inner_smul_right]
+  -- the values at the vertices
+  have val : ∀ (y : ℝ³) (k l m : ℝ), y - a = k • e + l • f + m • d → ⟪n, y⟫ = ⟪n, a⟫ + (k * X + l * Y) := by
+    intro y k l m h
+    have h1 : ⟪n, y - a⟫ = k * X + l * Y := by
+      rw [h, inner_add_right, inner_add_right, real_inner_smul_right n e k, real_inner_smul_right n f l,
+        real_inner_smul_right n d m, hnd, mul_zero, add_zero]
+    rw [inner_sub_right] at h1
+    linarith
+  have vx := val x _ _ _ hxa
+  have m0 := hmax a haV
+  have m1 := hmax b hbV
+  have m2 := hmax p hpV
+  rw [val b 1 0 0 (by rw [hba]; module)] at m1
+  rw [val p 0 1 ζp (by rw [hpa, one_smul])] at m2
+  rw [vx] at m0 m1 m2
+  have hxd : ⟪x - b, d⟫ = ζ * ⟪d, d⟫ := by
+    rw [hba, show x - (a + e) = (x - a) - e by abel, hxa]
+    simp only [inner_sub_left, inner_add_left, real_inner_smul_left, hed, hfd]
+    ring
+  -- the motion for `ε = 0`
+  have hturn : -(β * σ) * ⟪n, cross d (x - b)⟫ = σ * ((1 - r) * Y + s * G * X) := by
+    rw [← real_inner_smul_right, turn x r s ζ hxa, hed]
+    simp only [inner_sub_right, inner_add_right, real_inner_smul_right, hnd, ← hX, ← hY]
+    ring
+  -- the point of the solid over `x` in the triangle `a`, `b`, `q`
+  have hH : a + r • e + s • (q - a) ∈ convexHull ℝ (V : Set ℝ³) := by
+    have h1 := (convex_convexHull ℝ (V : Set ℝ³)).sum_mem (t := Finset.univ) (w := ![1 - r - s, r, s])
+      (z := ![a, b, q]) (by intro i _; fin_cases i <;> simp <;> linarith)
+      (by simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]; ring)
+      (by intro i _; fin_cases i <;> exact subset_convexHull ℝ _ (by simpa))
+    convert h1 using 1
+    simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+    rw [show r • b = r • a + r • e by rw [← smul_add, ← hba]]
+    module
+  have hHx : a + r • e + s • (q - a) - x = (s * ζq - ζ) • d := by
+    rw [show a + r • e + s • (q - a) - x = r • e + s • (q - a) - (x - a) by abel, hxa, hqa]; module
+  rcases hs.lt_or_eq with hs0 | hs0
+  · -- `x` is over the side `pa` or `pb`, or inside
+    obtain ⟨k1, k2⟩ := max_corner (r := r) (s := s) (X := X) (W := Y) hr hs0 hrs (by linarith) (by linarith)
+    rcases lt_or_ge ζ (s * ζq) with hlt | hge
+    · left
+      refine ⟨_, hH, _, hHx, ?_⟩
+      rw [iv]
+      exact mul_neg_of_pos_of_neg (by linarith)
+        (neg_at_corner (α := 0) hXY (by linarith) (by linarith) ⟨by norm_num, by norm_num⟩)
+    · right; left
+      rw [hxd, iu, hturn]
+      rcases k1.lt_or_eq with hY0 | hY0
+      · -- `x` is over the side `pb`
+        have hrs1 : 1 - r = s := by
+          by_contra hcon
+          have h1 : 0 < 1 - r - s := lt_of_le_of_ne (by linarith) fun h0 => hcon (by linarith)
+          have := mul_le_mul_of_nonneg_left k2 hr
+          linarith [mul_pos h1 hY0]
+        rw [hrs1]
+        have h1 : s * ζq * ⟪d, d⟫ * Y ≤ ζ * ⟪d, d⟫ * Y := by gcongr
+        have h2 : σ * (s * Y + s * G * X) ≤ σ * (s * Y + s * G * Y) := by gcongr
+        have h3 : 0 < σ * (1 + G) * (s * Y) := by positivity
+        have h4 : s * ζq * ⟪d, d⟫ * Y = 2 * (σ * (1 + G) * (s * Y)) := by linear_combination (-(s * Y)) * hσG
+        linarith
+      · -- `x` is over the side `pa`
+        have hXn : X < 0 := lt_of_le_of_ne (by linarith) (hXY.resolve_right (by rw [← hY0]; simp))
+        rw [← hY0]
+        have := mul_neg_of_pos_of_neg (show 0 < σ * (s * G) by positivity) hXn
+        linarith
+  · -- `x` is over the side `ab`
+    subst hs0
+    have hζ0 := hζ rfl
+    simp only [zero_mul, add_zero, zero_smul] at hxa hrs hHx hH m0 m1 m2 hturn
+    rcases hζ0.lt_or_eq with hpos | h0
+    · rcases lt_or_ge 0 (1 / 2 * X - Y) with hW | hW
+      · exact Or.inl ⟨_, hH, _, hHx, by rw [iv, zero_sub]; exact mul_neg_of_neg_of_pos (neg_neg_of_pos hpos) hW⟩
+      · -- `x` is over `b`
+        have r0 : 0 < r := lt_of_le_of_ne hr fun h0 => na ⟨x, hx, ζ, hpos, by rw [hxa, ← h0]; module⟩
+        have a1 : 0 ≤ X := nonneg_of_mul_nonneg_right (show 0 ≤ r * X by linarith) r0
+        have hY0 : 0 < Y := by
+          refine lt_of_le_of_ne (by linarith) fun h0 => ?_
+          have : X = 0 := by linarith
+          rcases hXY with h | h
+          · exact h this
+          · exact h h0.symm
+        have r1 : r = 1 := by
+          by_contra hcon
+          have : 0 < X := by
+            by_contra hc
+            have : X = 0 := le_antisymm (not_lt.1 hc) a1
+            rw [this] at m2; linarith
+          linarith [mul_pos (sub_pos.2 (lt_of_le_of_ne hrs hcon)) this]
+        right; left
+        rw [hxd, iu, hturn, r1]
+        have := mul_pos (mul_pos hpos hD) hY0
+        linarith
+    · -- `x` is `a` or `b`
+      subst h0
+      rw [zero_smul, add_zero] at hxa
+      have hr01 : r = 0 ∨ r = 1 := by
+        by_contra hcon
+        push Not at hcon
+        refine hline a haV x hx b hbV ?_ ?_ ?_ ?_
+        · intro h
+          rw [← h, sub_self] at hxa
+          exact (smul_ne_zero hcon.1 he) hxa.symm
+        · intro h; rw [hba] at h; exact he (by simpa using h)
+        · intro h
+          have : (r - 1) • e = 0 := by
+            rw [sub_smul, ← hxa, h]; nth_rw 1 [hba]; module
+          exact (smul_ne_zero (sub_ne_zero.2 hcon.2) he) this
+        · rw [hxa, show b - a = e by rw [hba]; abel]; ext i; fin_cases i <;> simp [cross] <;> ring
+      rcases hr01 with rfl | rfl
+      · -- `a` moves toward `p`
+        rcases (show Y ≤ 0 by linarith).lt_or_eq with hY0 | hY0
+        · right; left
+          rw [hxd, hturn]
+          linarith [mul_neg_of_pos_of_neg hσ0 hY0]
+        · have hXn : X < 0 := lt_of_le_of_ne (by linarith) (hXY.resolve_right (by rw [hY0]; simp))
+          right; right
+          refine ⟨by rw [hxd]; ring, q, hqV, σ, σ * ζq, hσ0.le, ?_, ?_⟩
+          · rw [turn x 0 0 0 (by rw [hxa]; module)]
+            rw [zero_smul, sub_eq_zero] at hxa
+            rw [hxa, hqa]; module
+          · rw [iu, iv, it, hY0]
+            linarith [mul_neg_of_pos_of_neg hk hXn]
+      · -- `b` does not move for `ε = 0`
+        have hxb : x - b = 0 := by rw [hba, show x - (a + e) = (x - a) - e by abel, hxa]; module
+        right; right
+        refine ⟨by rw [hxb, inner_zero_left], x, hx, 0, 0, le_rfl, ?_, ?_⟩
+        · rw [turn x 1 0 0 (by rw [hxa]; module)]; module
+        · rw [hxb, inner_zero_left, it]
+          have h1 : 0 ≤ X := by linarith
+          have h2 : Y - 2 * X < 0 := by
+            rcases h1.lt_or_eq with h1 | h1
+            · linarith
+            · have : Y ≠ 0 := hXY.resolve_left (by rw [← h1]; simp)
+              have := lt_of_le_of_ne (show Y ≤ 0 by linarith) this
+              linarith
+          linarith [mul_neg_of_pos_of_neg hk h2]
+
+/-- **Level corners.** The shadow along `pq` is the triangle `pab`, no vertex is below the side `ab`, and `a` and `b` have the
+same height, below `q`. Then `V` has an inward first-order motion. -/
+theorem LevelShadow.hasInwardMotion {V : Finset ℝ³} {p q a b : ℝ³} (h : LevelShadow V p q a b) : HasInwardMotion V := by
   have hE : 0 < ⟪b - a, b - a⟫ := by obtain ⟨_, _, _, _, _, _, _, hE, _⟩ := h.frame; exact hE
   -- the same numbers from the other side
   have s1 : ⟪p - b, b - a⟫ = ⟪p - a, b - a⟫ - ⟪b - a, b - a⟫ := by
@@ -623,20 +928,22 @@ theorem LevelShadow.hasInwardMotion {V : Finset ℝ³} {p q a b : ℝ³} (h : Le
   have s2 : ⟪p - b, a - b⟫ = ⟪b - a, b - a⟫ - ⟪p - a, b - a⟫ := by
     rw [← neg_sub b a, inner_neg_right, s1]; ring
   have s3 : ⟪a - b, a - b⟫ = ⟪b - a, b - a⟫ := by rw [← neg_sub b a, inner_neg_neg]
+  by_cases ua : ∃ y ∈ V, ∃ s : ℝ, 0 < s ∧ y - a = s • (q - p)
+  · rcases lt_or_ge ⟪p - a, b - a⟫ ⟪b - a, b - a⟫ with h1 | h1
+    · exact h.hasInwardMotion_of_side h1 (Or.inr ua)
+    · by_cases ub : ∃ y ∈ V, ∃ s : ℝ, 0 < s ∧ y - b = s • (q - p)
+      · exact h.swap.hasInwardMotion_of_side (by linarith) (Or.inr ub)
+      rcases h1.lt_or_eq with h1 | h1
+      · exact h.swap.hasInwardMotion_of_side (by linarith) (Or.inl (by linarith))
+      · exact h.swap.hasInwardMotion_of_right (by linarith) ub
   rcases lt_trichotomy ⟪p - a, b - a⟫ 0 with h0 | h0 | h0
   · exact h.hasInwardMotion_of_side (by linarith) (Or.inl h0)
-  · rcases hne with hne | hne
-    · exact absurd h0 hne.1
-    · exact h.hasInwardMotion_of_side (by linarith) (Or.inr hne.1)
+  · exact h.hasInwardMotion_of_right h0 ua
+  by_cases ub : ∃ y ∈ V, ∃ s : ℝ, 0 < s ∧ y - b = s • (q - p)
+  · exact h.swap.hasInwardMotion_of_side (by linarith) (Or.inr ub)
   rcases lt_trichotomy ⟪p - a, b - a⟫ ⟪b - a, b - a⟫ with h1 | h1 | h1
-  · by_cases ua : ∃ y ∈ V, ∃ s : ℝ, 0 < s ∧ y - a = s • (q - p)
-    · exact h.hasInwardMotion_of_side h1 (Or.inr ua)
-    by_cases ub : ∃ y ∈ V, ∃ s : ℝ, 0 < s ∧ y - b = s • (q - p)
-    · exact h.swap.hasInwardMotion_of_side (by linarith) (Or.inr ub)
-    exact h.hasInwardMotion_of_acute h0 h1 ua ub
-  · rcases hne with hne | hne
-    · exact absurd (by linarith) hne.2
-    · exact h.swap.hasInwardMotion_of_side (by linarith) (Or.inr hne.2)
+  · exact h.hasInwardMotion_of_acute h0 h1 ua ub
+  · exact h.swap.hasInwardMotion_of_right (by linarith) ub
   · exact h.swap.hasInwardMotion_of_side (by linarith) (Or.inl (by linarith))
 
 /-! ### Two faces with all vertices -/
@@ -798,14 +1105,11 @@ theorem TriangularAt.coords {V : Finset ℝ³} {φ ψ : ℝ³ →ᵃ[ℝ] ℝ} {
       calc v - b = (v - p) - (b - p) := by abel
         _ = _ := by rw [h]; module
 
-/-- **A triangular shadow along the edge of two faces.** The only exception left: Each of the two faces has just one farthest
-vertex, `a` and `b`, and the line `ab` is normal to one of the faces. -/
+/-- **A triangular shadow along the edge of two faces.** -/
 theorem TriangularAt.hasInwardMotion {V : Finset ℝ³} {φ ψ : ℝ³ →ᵃ[ℝ] ℝ} {p q : ℝ³}
     (hci : ConvexIndependent ℝ ((↑) : V → ℝ³)) (hp : p ∈ V) (hq : q ∈ V) (hpq : p ≠ q)
     (φp : φ p = 0) (φq : φ q = 0) (ψp : ψ p = 0) (ψq : ψ q = 0)
-    {a₀ b₀ : ℝ³} (ha₀ : a₀ ∈ V) (hb₀ : b₀ ∈ V) (hS₀ : TriangularAt V φ ψ a₀ b₀)
-    (hex : ∀ a ∈ V, ∀ b ∈ V, (∀ v ∈ V, v ≠ a → ψ a < ψ v) → (∀ v ∈ V, v ≠ b → φ b < φ v) →
-      ⟪b - a, q - p⟫ = 0 → ⟪p - a, b - a⟫ ≠ 0 ∧ ⟪p - b, b - a⟫ ≠ 0) :
+    {a₀ b₀ : ℝ³} (ha₀ : a₀ ∈ V) (hb₀ : b₀ ∈ V) (hS₀ : TriangularAt V φ ψ a₀ b₀) :
     HasInwardMotion V := by
   classical
   have hline := cross_ne_zero_of_convexIndependent hci
@@ -832,78 +1136,24 @@ theorem TriangularAt.hasInwardMotion {V : Finset ℝ³} {φ ψ : ℝ³ →ᵃ[�
   by_cases t' : ⟪a' - b', p - q⟫ = 0
   swap
   · exact hasInwardMotion_of_edgeShadow hq hp ha' hb' hD' hline hc' t'
-  have ea : ψ a' = ψ a := le_antisymm (amin' a ha) (amin a' ha')
-  have eb : φ b' = φ b := le_antisymm (bmin' b hb) (bmin b' hb')
-  obtain ⟨za, hza⟩ := oa a' ha' ea
-  obtain ⟨zb, hzb⟩ := ob b' hb' eb
-  have hdd : 0 < ⟪q - p, q - p⟫ := real_inner_self_pos.2 (sub_ne_zero.2 hpq.symm)
   have hneg : ∀ x : ℝ³, ⟪x, p - q⟫ = -⟪x, q - p⟫ := fun x => by rw [← neg_sub q p, inner_neg_right]
-  have ia : ⟪a', q - p⟫ - ⟪a, q - p⟫ = za * ⟪q - p, q - p⟫ := by
-    rw [← inner_sub_left, hza, real_inner_smul_left]
-  have ib : ⟪b', q - p⟫ - ⟪b, q - p⟫ = zb * ⟪q - p, q - p⟫ := by
-    rw [← inner_sub_left, hzb, real_inner_smul_left]
-  have la := alow a' ha' ea
+  have la := alow a' ha' (le_antisymm (amin' a ha) (amin a' ha'))
+  have hdd : 0 < ⟪q - p, q - p⟫ := real_inner_self_pos.2 (sub_ne_zero.2 hpq.symm)
   have iq : ⟪q, q - p⟫ - ⟪p, q - p⟫ = ⟪q - p, q - p⟫ := by rw [← inner_sub_left]
   rw [inner_sub_left] at t
   rw [hneg, inner_sub_left] at t'
-  have hzz : za = zb := by
-    have : (za - zb) * ⟪q - p, q - p⟫ = 0 := by linarith
-    linarith [(mul_eq_zero.1 this).resolve_right hdd.ne']
-  have hz0 : 0 ≤ za := by by_contra hcon; push Not at hcon; nlinarith
-  -- the exception
-  have key : (za = 0 → (⟪p - a, b - a⟫ ≠ 0 ∧ ⟪p - b, b - a⟫ ≠ 0) ∧ a' = a ∧ b' = b) := by
-    intro h0
-    have e1 : a' = a := by rw [h0, zero_smul] at hza; exact sub_eq_zero.1 hza
-    have e2 : b' = b := by rw [← hzz, h0, zero_smul] at hzb; exact sub_eq_zero.1 hzb
-    refine ⟨hex a ha b hb (fun v hv hva => lt_of_le_of_ne (amin v hv) fun h => hva ?_)
-      (fun v hv hvb => lt_of_le_of_ne (bmin v hv) fun h => hvb ?_) (by rw [inner_sub_left]; linarith), e1, e2⟩
-    · obtain ⟨z, hz⟩ := oa v hv h.symm
-      have h1 := alow v hv h.symm
-      have h2 := ahigh v hv (by rw [e1]; exact h.symm)
-      rw [hneg, hneg, e1] at h2
-      have h3 : ⟪v, q - p⟫ - ⟪a, q - p⟫ = z * ⟪q - p, q - p⟫ := by
-        rw [← inner_sub_left, hz, real_inner_smul_left]
-      have h4 : z = 0 := (mul_eq_zero.1 (show z * ⟪q - p, q - p⟫ = 0 by linarith)).resolve_right hdd.ne'
-      rw [h4, zero_smul] at hz
-      exact sub_eq_zero.1 hz
-    · obtain ⟨z, hz⟩ := ob v hv h.symm
-      have h1 := blow v hv h.symm
-      have h2 := bhigh v hv (by rw [e2]; exact h.symm)
-      rw [hneg, hneg, e2] at h2
-      have h3 : ⟪v, q - p⟫ - ⟪b, q - p⟫ = z * ⟪q - p, q - p⟫ := by
-        rw [← inner_sub_left, hz, real_inner_smul_left]
-      have h4 : z = 0 := (mul_eq_zero.1 (show z * ⟪q - p, q - p⟫ = 0 by linarith)).resolve_right hdd.ne'
-      rw [h4, zero_smul] at hz
-      exact sub_eq_zero.1 hz
   rcases lt_or_ge 0 ⟪q - a, q - p⟫ with hh | hh
-  · refine LevelShadow.hasInwardMotion ⟨hp, hq, ha, hb, hD, hline, hc, by rw [inner_sub_left]; linarith, hh⟩ ?_
-    rcases hz0.lt_or_eq with hz | hz
-    · exact Or.inr ⟨⟨a', ha', za, hz, hza⟩, b', hb', zb, hzz ▸ hz, hzb⟩
-    · exact Or.inl (key hz.symm).1
+  · exact LevelShadow.hasInwardMotion ⟨hp, hq, ha, hb, hD, hline, hc, by rw [inner_sub_left]; linarith, hh⟩
   · -- turn the solid upside down
     rw [inner_sub_left] at hh
-    refine LevelShadow.hasInwardMotion ⟨hq, hp, ha', hb', hD', hline, hc', by rw [hneg, inner_sub_left]; linarith,
-      by rw [hneg, inner_sub_left]; linarith⟩ ?_
-    rcases hz0.lt_or_eq with hz | hz
-    · refine Or.inr ⟨⟨a, ha, za, hz, ?_⟩, b, hb, zb, hzz ▸ hz, ?_⟩
-      · rw [← neg_sub a' a, hza]; module
-      · rw [← neg_sub b' b, hzb]; module
-    · obtain ⟨⟨k1, k2⟩, e1, e2⟩ := key hz.symm
-      have hlev : ⟪q - p, b - a⟫ = 0 := by rw [real_inner_comm, inner_sub_left]; linarith
-      refine Or.inl ?_
-      rw [e1, e2]
-      constructor
-      · rw [show q - a = (p - a) + (q - p) by abel, inner_add_left, hlev, add_zero]; exact k1
-      · rw [show q - b = (p - b) + (q - p) by abel, inner_add_left, hlev, add_zero]; exact k2
+    exact LevelShadow.hasInwardMotion ⟨hq, hp, ha', hb', hD', hline, hc', by rw [hneg, inner_sub_left]; linarith,
+      by rw [hneg, inner_sub_left]; linarith⟩
 
-/-- **Two neighboring faces with all the vertices.** The only exception left: Each of the two faces has just one farthest
-vertex, `a` and `b`, and the line `ab` is normal to one of the faces. -/
+/-- **Two neighboring faces with all the vertices.** -/
 theorem hasInwardMotion_of_twoFaces {V : Finset ℝ³} {φ ψ : ℝ³ →ᵃ[ℝ] ℝ} {p q : ℝ³}
     (hci : ConvexIndependent ℝ ((↑) : V → ℝ³)) (hp : p ∈ V) (hq : q ∈ V) (hpq : p ≠ q)
     (φp : φ p = 0) (φq : φ q = 0) (ψp : ψ p = 0) (ψq : ψ q = 0)
-    (hV : ∀ v ∈ V, φ v ≤ 0 ∧ ψ v ≤ 0 ∧ (φ v = 0 ∨ ψ v = 0)) (hφ : ∃ v ∈ V, φ v ≠ 0) (hψ : ∃ v ∈ V, ψ v ≠ 0)
-    (hex : ∀ a ∈ V, ∀ b ∈ V, (∀ v ∈ V, v ≠ a → ψ a < ψ v) → (∀ v ∈ V, v ≠ b → φ b < φ v) →
-      ⟪b - a, q - p⟫ = 0 → ⟪p - a, b - a⟫ ≠ 0 ∧ ⟪p - b, b - a⟫ ≠ 0) :
+    (hV : ∀ v ∈ V, φ v ≤ 0 ∧ ψ v ≤ 0 ∧ (φ v = 0 ∨ ψ v = 0)) (hφ : ∃ v ∈ V, φ v ≠ 0) (hψ : ∃ v ∈ V, ψ v ≠ 0) :
     HasInwardMotion V := by
   obtain ⟨a, ha, amin⟩ := exists_min_image V ψ ⟨p, hp⟩
   obtain ⟨b, hb, bmin⟩ := exists_min_image V φ ⟨p, hp⟩
@@ -913,7 +1163,7 @@ theorem hasInwardMotion_of_twoFaces {V : Finset ℝ³} {φ ψ : ℝ³ →ᵃ[ℝ
   have hφb : φ b < 0 := (bmin v hv).trans_lt (lt_of_le_of_ne (hV v hv).1 h1)
   refine TriangularAt.hasInwardMotion hci hp hq hpq φp φq ψp ψq ha hb
     ⟨fun v hv => ⟨(hV v hv).1, (hV v hv).2.1⟩, (hV a ha).2.2.resolve_right hψa.ne, hψa,
-      (hV b hb).2.2.resolve_left hφb.ne, hφb, fun v hv => ?_, fun v hv _ => (hV v hv).2.2⟩ hex
+      (hV b hb).2.2.resolve_left hφb.ne, hφb, fun v hv => ?_, fun v hv _ => (hV v hv).2.2⟩
   rcases (hV v hv).2.2 with h | h <;> rw [h]
   · nlinarith [mul_nonneg (sub_nonneg.2 (amin v hv)) (neg_nonneg.2 hφb.le)]
   · nlinarith [mul_nonneg (sub_nonneg.2 (bmin v hv)) (neg_nonneg.2 hψa.le)]
@@ -947,15 +1197,14 @@ theorem _root_.MinimalityExtra.triangularEdgeShadowIsLocallyRupert :
       have hr0 : r = 0 := by linarith
       exact ⟨m, n, hm, hn, hmn, by rw [this, hr0]; simp⟩
   by_cases t : ⟪a - b, q - p⟫ = 0
-  · obtain ⟨h1, h2, h3⟩ := hab t
-    exact (LevelShadow.hasInwardMotion ⟨hp, hq, ha, hb, hD, hline, hc,
-      by rw [← neg_sub, inner_neg_left, t, neg_zero], h1⟩ (Or.inl ⟨h2, h3⟩)).isLocallyRupert
+  · exact (LevelShadow.hasInwardMotion ⟨hp, hq, ha, hb, hD, hline, hc,
+      by rw [← neg_sub, inner_neg_left, t, neg_zero], hab t⟩).isLocallyRupert
   · exact (hasInwardMotion_of_edgeShadow hp hq ha hb hD hline hc t).isLocallyRupert
 
 theorem _root_.MinimalityExtra.twoFacesWithAllVerticesIsLocallyRupert :
     MinimalityExtra.TwoFacesWithAllVerticesIsLocallyRupert :=
-  fun _ _ _ _ _ hci hp hq hpq φp φq ψp ψq hV hφ hψ hex =>
-    (hasInwardMotion_of_twoFaces hci hp hq hpq φp φq ψp ψq hV hφ hψ hex).isLocallyRupert
+  fun _ _ _ _ _ hci hp hq hpq φp φq ψp ψq hV hφ hψ =>
+    (hasInwardMotion_of_twoFaces hci hp hq hpq φp φq ψp ψq hV hφ hψ).isLocallyRupert
 
 end Minimality.EdgeShadow
 
