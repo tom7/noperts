@@ -915,7 +915,4 @@ theorem twistedSeptopert {r h k ψ : ℝ} (hr : 0 < r) (h0 : 0 < h) (k0 : 0 < k)
 theorem _root_.MinimalityExtra.turnedSeptopertIsLocallyRupert : MinimalityExtra.TurnedSeptopertIsLocallyRupert :=
   fun _ _ _ hs hq hxy hyz hzx => TwistedSeptopert.turnedSeptopert hs hq hxy hyz hzx
 
-theorem _root_.MinimalityExtra.twistedSeptopertIsLocallyRupert : MinimalityExtra.TwistedSeptopertIsLocallyRupert :=
-  fun _ _ _ _ hr h0 k0 hψ hψ' hface hc => TwistedSeptopert.twistedSeptopert hr h0 k0 hψ hψ' hface hc
-
 end MinimalityExtra.TwistedSeptopert

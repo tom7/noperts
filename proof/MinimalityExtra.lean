@@ -11,6 +11,7 @@ public import Rupert.LocallyRupert
 public import Mathlib.Analysis.Convex.Intrinsic
 public import Mathlib.Analysis.Convex.Extreme
 public import Mathlib.LinearAlgebra.LinearIndependent.Basic
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 
 /-!
 # Side results of the work on 7-vertex Noperts
@@ -2060,6 +2061,21 @@ def RigidNopertWithAxisIsNotIsolated : Prop :=
     ∀ ε : ℝ, 0 < ε → ∃ w : Fin n → ℝ³, (∀ i, ‖w i - v i‖ < ε) ∧ ¬ IsRupert (Finset.univ.image w) ∧
       ¬ ∃ (r : ℝ) (f : ℝ³ →ᵃⁱ[ℝ] ℝ³), Set.range w = (fun x => r • f x) '' Set.range v
 
+section DifferenceBody
+
+/-- **The difference body of a Rupert solid is Rupert.** The *difference body* of a solid is the set of all
+differences `a - b` of two of its points, a classical notion of convex geometry. If the solid `V` is Rupert, so is
+every solid `D` with the same hull as the differences of the points of `V`; and the same holds for locally Rupert.
+So a solid is a nopert if its difference body is one. Many solids have the same difference body.
+
+Why: `-V` has a passage with the same two rotations as `V`, and passages with the same rotations can be added. -/
+def DifferenceBodyIsRupert : Prop :=
+  ∀ V D : Finset ℝ³,
+    convexHull ℝ (D : Set ℝ³) = convexHull ℝ {x | ∃ a ∈ V, ∃ b ∈ V, x = a - b} →
+    (IsRupert V → IsRupert D) ∧ (IsLocallyRupert V → IsLocallyRupert D)
+
+end DifferenceBody
+
 section ConstantWidth
 
 /-- **A body of constant width is not Rupert.** Let `K` be a nonempty compact set whose width is the same
@@ -2769,6 +2785,165 @@ def ThreeFacesWithSidesIsLocallyRupert : Prop :=
     (∃ i, HasSideFromTo φ c (a i) (a (i + 1)) (a (i + 2))) → (∃ i, HasSideFromTo φ c (a i) (a (i + 2)) (a (i + 1))) →
     (∀ i, ¬ TwoFacesAreLevel V (φ (a i)) (φ (a (i + 1)))) → ¬ ThreeFacesAreLevel V (fun i => φ (a i)) → IsLocallyRupert V
 
+/-- The face `φ = 0` is higher than the face `ψ = 0` at both ends, where up is the direction `d`. Look along `d`, the direction of
+the line where the two planes meet. Each face is seen as a segment. The ends of the two segments that are nearest to this line are one pair of ends,
+and the farthest ones are the other pair. In each pair, every vertex over the end of the first face is higher than every
+vertex over the end of the second face. -/
+def IsHigherAtBothEnds (V : Finset ℝ³) (φ ψ : ℝ³ →ᵃ[ℝ] ℝ) (d : ℝ³) : Prop :=
+  ∀ x ∈ V, ∀ y ∈ V, φ x = 0 → ψ y = 0 →
+    ((∀ v ∈ V, φ v = 0 → ψ v ≤ ψ x) ∧ (∀ v ∈ V, ψ v = 0 → φ v ≤ φ y)) ∨
+      ((∀ v ∈ V, φ v = 0 → ψ x ≤ ψ v) ∧ (∀ v ∈ V, ψ v = 0 → φ y ≤ φ v)) → ⟪y, d⟫ < ⟪x, d⟫
+
+/-- **Two disjoint faces that contain all vertices.** Suppose that every vertex of a solid lies on one of two faces, that
+the faces have no common vertex, and that their planes are not parallel. Look along the line where the planes meet. Both faces are seen from the
+side, so the shadow is a quadrilateral, and the two faces are opposite sides of it. If one of the faces is higher than the other at
+both ends (`IsHigherAtBothEnds`), then the solid is locally Rupert.
+
+There may be further vertices, if they are seen inside the shadow: Seen along the line, they are in front of or behind an interior point
+of the convex hull of the two faces. The condition that `ψ` is not constant on the face `φ = 0`, and the reverse, says that the planes are not
+parallel. (It also excludes a "face" that is only an edge along the line.)
+
+Why: Let the face `φ` be the higher one. Tilt the view a little, so that `φ` becomes visible from below and `ψ` from above. Then the rim
+consists of the upper boundary of `φ`, the lower boundary of `ψ`, and two connections at the ends. The upper boundary has one peak. The lower boundary has
+no peak inside, and its ends are lower than their neighbors on `φ`. So the rim has one peak.
+
+If the faces have a common vertex, see `TwoFacesWithACommonVertexIsLocallyRupert`. -/
+def TwoDisjointFacesIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (φ ψ : ℝ³ →ᵃ[ℝ] ℝ) (d : ℝ³), ConvexIndependent ℝ ((↑) : V → ℝ³) →
+    φ.linear d = 0 → ψ.linear d = 0 →
+    (∀ v ∈ V, φ v ≤ 0 ∧ ψ v ≤ 0 ∧ ¬ (φ v = 0 ∧ ψ v = 0)) →
+    (∀ v ∈ V, φ v = 0 ∨ ψ v = 0 ∨
+      ∃ t : ℝ, v + t • d ∈ interior (convexHull ℝ {u : ℝ³ | u ∈ V ∧ (φ u = 0 ∨ ψ u = 0)})) →
+    (∃ u ∈ V, ∃ v ∈ V, φ u = 0 ∧ φ v = 0 ∧ ψ u ≠ ψ v) → (∃ u ∈ V, ∃ v ∈ V, ψ u = 0 ∧ ψ v = 0 ∧ φ u ≠ φ v) →
+    IsHigherAtBothEnds V φ ψ d ∨ IsHigherAtBothEnds V ψ φ d → IsLocallyRupert V
+
+/-- **Two opposite sides of a quadrilateral shadow.** The shadow of a solid along `d` is a quadrilateral with the sides `φ = 0`, `α = 0`,
+`ψ = 0`, `β = 0` in this order. Other vertices may lie over the sides `φ` and `ψ`, but not over the inside of the sides `α` and `β`. If
+at both of the sides `α` and `β` the vertices over the end on `φ` are higher than those over the end on `ψ`, then the solid is locally Rupert.
+
+This contains `TwoDisjointFacesIsLocallyRupert`. It also applies to two parallel faces that contain all vertices. Then `d` can be any
+direction in their planes. -/
+def TwoSidesOfAQuadrilateralShadowIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (φ ψ α β : ℝ³ →ᵃ[ℝ] ℝ) (d : ℝ³), ConvexIndependent ℝ ((↑) : V → ℝ³) →
+    φ.linear d = 0 → ψ.linear d = 0 → α.linear d = 0 → β.linear d = 0 →
+    (∀ v ∈ V, φ v ≤ 0 ∧ ψ v ≤ 0 ∧ α v ≤ 0 ∧ β v ≤ 0) →
+    (∀ v ∈ V, ¬ (φ v = 0 ∧ ψ v = 0) ∧ ¬ (α v = 0 ∧ β v = 0)) →
+    (∀ v ∈ V, α v = 0 ∨ β v = 0 → φ v = 0 ∨ ψ v = 0) →
+    (∃ v ∈ V, φ v = 0 ∧ α v = 0) → (∃ v ∈ V, φ v = 0 ∧ β v = 0) →
+    (∃ v ∈ V, ψ v = 0 ∧ α v = 0) → (∃ v ∈ V, ψ v = 0 ∧ β v = 0) →
+    (∀ x ∈ V, ∀ y ∈ V, φ x = 0 → ψ y = 0 → (α x = 0 ∧ α y = 0) ∨ (β x = 0 ∧ β y = 0) → ⟪y, d⟫ < ⟪x, d⟫) →
+    IsLocallyRupert V
+
+/-- **Some vertices with the same shadow are enough.** Look at a solid `V` along `d`. Let `W` be a set of vertices with the same shadow. If the
+view `d` of `W` is free, then `V` has a free view close to `d`, and `V` is locally Rupert.
+
+For example, `W` can consist of one vertex over each corner of the shadow. If several vertices lie over a corner, we may choose. Vertices over a
+side need no condition, and so faces that are seen from the side may have any number of vertices.
+
+Why: Let `ω` be the rotation of a strictly inward motion of `W` at `d`. Tilt the view from `d` toward `ω × d`. Let `v = m + s d` be a vertex
+over the boundary of the shadow, with `m` in the convex hull of `W`. The motion moves `m` inward. The velocity of `v` differs from that of `m`
+by `s (ω × d)`. If this difference points outward, then the tilt moves `v` away from the boundary to the inside of the shadow. So `v` is still on the
+rim only if it moves inward. -/
+def FreeViewOfSomeVerticesIsEnough : Prop :=
+  ∀ (V W : Finset ℝ³) (d : ℝ³), W ⊆ V → W.Nonempty →
+    (∀ v ∈ V, ∃ s : ℝ, v + s • d ∈ convexHull ℝ (W : Set ℝ³)) → FreeAt W d → IsLocallyRupert V
+
+/-- `v` and `w` are the ends of an edge of the solid `V`: One can put a plane at the solid that touches it in no other vertices. -/
+def IsEdge (V : Finset ℝ³) (v w : ℝ³) : Prop :=
+  v ∈ V ∧ w ∈ V ∧ v ≠ w ∧ ∃ χ : ℝ³ →ᵃ[ℝ] ℝ, χ v = 0 ∧ χ w = 0 ∧ ∀ x ∈ V, x ≠ v → x ≠ w → χ x < 0
+
+/-- The vertices `v` and `w` and all common vertices of the faces `φ = 0` and `ψ = 0` have the same height along the line where the planes of
+the two faces meet (its direction is `d`). -/
+def IsLevelTriangle (V : Finset ℝ³) (φ ψ : ℝ³ →ᵃ[ℝ] ℝ) (v w : ℝ³) : Prop :=
+  ∃ d : ℝ³, d ≠ 0 ∧ φ.linear d = 0 ∧ ψ.linear d = 0 ∧ ⟪v, d⟫ = ⟪w, d⟫ ∧ ∀ c ∈ V, φ c = 0 → ψ c = 0 → ⟪c, d⟫ = ⟪w, d⟫
+
+/-- **A face and a vertex.** The vertex `v` is not on the face `φ = 0`. It is on another face `ψ = 0` that has a common vertex `c` with
+the first face. Two more supporting planes `χ₁ = 0` and `χ₂ = 0` at `v` contain only one other vertex `w` together, and `w` is on the face `φ = 0`. Suppose
+that the inner normal of `φ = 0` is a combination of the outer normals of the other three planes, and that the coefficients `β₁`, `β₂` of the last
+two are not negative. (Then `v` is a vertex farthest from the face `φ = 0`.) Then the solid is locally Rupert, except if `v`, `w` and `c` are
+level.
+
+Why: Look along the line where the planes `φ = 0` and `ψ = 0` meet. The shadow is a triangle: Its third side goes through `v` and `w`, with the outer normal
+`β₁ χ₁ + β₂ χ₂`. If `β₁` or `β₂` is zero, then the third side is a whole face. This face has the edge `vw`, so its other
+vertices are all on one side of `vw`, and this is enough. -/
+def FaceAndFarthestVertexIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (φ ψ χ₁ χ₂ : ℝ³ →ᵃ[ℝ] ℝ) (v w c : ℝ³) (α β₁ β₂ : ℝ), ConvexIndependent ℝ ((↑) : V → ℝ³) →
+    (∀ x ∈ V, φ x ≤ 0 ∧ ψ x ≤ 0 ∧ χ₁ x ≤ 0 ∧ χ₂ x ≤ 0) → v ∈ V → w ∈ V → c ∈ V →
+    φ v < 0 → ψ v = 0 → χ₁ v = 0 → χ₂ v = 0 → φ w = 0 → χ₁ w = 0 → χ₂ w = 0 → φ c = 0 → ψ c = 0 →
+    (∀ x ∈ V, χ₁ x = 0 → χ₂ x = 0 → x = v ∨ x = w) → 0 ≤ β₁ → 0 ≤ β₂ →
+    (∀ x, φ x + α * ψ x + β₁ * χ₁ x + β₂ * χ₂ x = φ v) → ¬ IsLevelTriangle V φ ψ v w → IsLocallyRupert V
+
+/-- The vertex `v` is on a face `ψ = 0` that has a common vertex with the face `φ = 0`, and each edge at `v` that is not on the face
+`ψ = 0` ends on the face `φ = 0`. The last line excludes level triangles. -/
+def IsGoodFor (V : Finset ℝ³) (φ : ℝ³ →ᵃ[ℝ] ℝ) (v : ℝ³) : Prop :=
+  ∃ ψ : ℝ³ →ᵃ[ℝ] ℝ, (∀ x ∈ V, ψ x ≤ 0) ∧ (∃ x ∈ V, ψ x ≠ 0) ∧ ψ v = 0 ∧ (∃ c ∈ V, φ c = 0 ∧ ψ c = 0) ∧
+    (∀ w, IsEdge V v w → ψ w ≠ 0 → φ w = 0) ∧
+    ∀ w, IsEdge V v w → ψ w ≠ 0 → ¬ IsLevelTriangle V φ ψ v w
+
+/-- **One face with a neighbor face at each vertex.** Let `φ = 0` be a face of a solid. Suppose that each vertex `v` that is not on this face
+lies on a face that has a common vertex with it, and that all edges at `v` that are not on this second face end on the first face. Then the solid
+is locally Rupert, outside of special positions of codimension 2 (`IsLevelTriangle`). It is enough to know this for one of the vertices farthest
+from the face.
+
+Why: Let `v` be a vertex farthest from the first face. Turn a plane about the point `v`, from the position parallel to the first face toward the second face, until
+it touches the solid in a vertex that is not on the second face. Then it contains an edge `vw` that is not on the second face. So `w` is on the first face. The two faces and
+the plane are parallel to one line, and along this line the shadow is a triangle.
+
+`TwoFacesWithACommonVertexIsLocallyRupert` is a case of this, up to the special positions: If two faces contain all vertices, then every vertex that is not on the first one
+is on the second one, and every edge that is not on the second one has an end on the first one. -/
+def OneFaceWithNeighborsIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (φ : ℝ³ →ᵃ[ℝ] ℝ), ConvexIndependent ℝ ((↑) : V → ℝ³) → (∀ x ∈ V, φ x ≤ 0) →
+    (∃ v ∈ V, φ v ≠ 0 ∧ (∀ x ∈ V, φ v ≤ φ x) ∧ IsGoodFor V φ v) → IsLocallyRupert V
+
+/-- The vertex `v` has degree 3: It is on the three faces `χ i = 0`, and the edge at `v` that is not on the face `i` ends at the vertex `y i`. -/
+def IsVertexOfDegreeThree (V : Finset ℝ³) (v : ℝ³) (χ : ZMod 3 → ℝ³ →ᵃ[ℝ] ℝ) (y : ZMod 3 → ℝ³) : Prop :=
+  v ∈ V ∧ ∀ i, (∀ x ∈ V, χ i x ≤ 0) ∧ χ i v = 0 ∧ y i ∈ V ∧ χ i (y i) < 0 ∧ χ (i + 1) (y i) = 0 ∧ χ (i + 2) (y i) = 0
+
+/-- **One face, if the other vertices have degree 3.** Let `φ = 0` be a face of a solid. Suppose that each vertex `v` that is not on this face has degree 3,
+that one of the faces at `v` has a common vertex with the face `φ = 0`, and that the edge at `v` that is not on this face ends on the face `φ = 0`. Then the solid is
+locally Rupert, outside of special positions of codimension 2.
+
+An example is every solid with 8 vertices and the faces 1754, 716, 4523, 430, 3260, 1406, 5762 outside of these positions: Take the face
+1406. The other vertices are 2, 3, 5, 7. The edges 26, 34, 54, 71 end on 1406, and the faces 4523, 3260, 5762, 5762 opposite to them have a vertex in common with 1406. -/
+def OneFaceAndDegreeThreeIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (φ : ℝ³ →ᵃ[ℝ] ℝ), ConvexIndependent ℝ ((↑) : V → ℝ³) → (∀ x ∈ V, φ x ≤ 0) → (∃ v ∈ V, φ v ≠ 0) →
+    (∀ v ∈ V, φ v ≠ 0 → ∃ χ y, IsVertexOfDegreeThree V v χ y ∧ (∃ c ∈ V, φ c = 0 ∧ χ 0 c = 0) ∧ φ (y 0) = 0 ∧
+      ¬ IsLevelTriangle V φ (χ 0) v (y 0)) → IsLocallyRupert V
+
+/-- The vertex `v` is behind the face `g`, seen from the face `f`: It is in a set `S` of vertices that contains no vertex of any other neighbor
+of `f` in the graph `T`, and one can leave `S` only over edges that end on `f` or are common edges of `g` and another neighbor of `g`. -/
+def IsBehind (V : Finset ℝ³) {ι : Type} (φ : ι → ℝ³ →ᵃ[ℝ] ℝ) (T : SimpleGraph ι) (f g : ι) (v : ℝ³) : Prop :=
+  ∃ S : Set ℝ³, v ∈ S ∧ (∀ x ∈ S, ∀ f', T.Adj f f' → f' ≠ g → φ f' x ≠ 0) ∧
+    ∀ x ∈ S, ∀ y, IsEdge V x y → y ∈ S ∨ φ f y = 0 ∨
+      ∃ g', T.Adj g g' ∧ g' ≠ f ∧ φ g x = 0 ∧ φ g y = 0 ∧ φ g' x = 0 ∧ φ g' y = 0
+
+/-- **A tree of faces.** Choose some faces `φ i = 0` of a solid and connect some pairs of them by a graph `T` without cycles. Connected
+faces have a common vertex, and neither of them contains the other. At least one face has two neighbors in `T`. Suppose that for each
+face `f` with at least two neighbors, some vertex farthest from `f` is good for `f` (`IsGoodFor`) or is behind some neighbor of `f`
+(`IsBehind`). Then the solid is locally Rupert.
+
+Why: Turn a direction from the inner normal of `f` to the outer normal of another neighbor `f'`. The highest vertex moves from the vertex farthest from `f`
+to the face `f'`. If the farthest vertex is behind `g`, then the highest vertex must go over an edge of `g` and some neighbor `g'` of `g`. Suppose that the
+vertex farthest from `g` is also behind `f`. Then in the same way each `g'` leads to some `f'`, and one would go on forever among finitely many faces. So
+two faces cannot block each other. In a graph without cycles, one cannot walk forever without turning back. So for one of the faces the
+farthest vertex is not behind a neighbor. Then it is good, and this is the case of `OneFaceWithNeighborsIsLocallyRupert`. -/
+def TreeOfFacesIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (ι : Type) (_ : Finite ι) (φ : ι → ℝ³ →ᵃ[ℝ] ℝ) (T : SimpleGraph ι), ConvexIndependent ℝ ((↑) : V → ℝ³) →
+    T.IsAcyclic → (∀ i, ∀ x ∈ V, φ i x ≤ 0) →
+    (∀ i j, T.Adj i j → (∃ x ∈ V, φ i x = 0 ∧ φ j x = 0) ∧ ∃ x ∈ V, φ i x = 0 ∧ φ j x ≠ 0) →
+    (∃ f g g', T.Adj f g ∧ T.Adj f g' ∧ g ≠ g') →
+    (∀ f, (∃ g g', T.Adj f g ∧ T.Adj f g' ∧ g ≠ g') → ∃ v ∈ V, (∀ x ∈ V, φ f v ≤ φ f x) ∧
+      (IsGoodFor V (φ f) v ∨ ∃ g, T.Adj f g ∧ IsBehind V φ T f g v)) →
+    IsLocallyRupert V
+
+/-- **The edges of a solid are the sides of its faces.** If the faces of a solid are given by their cycles (`FaceCycles`, at least one face), then two vertices
+are the ends of an edge (`IsEdge`) exactly if they are neighbors in one of the cycles. So the list has all edges. (This makes it possible to check
+the hypotheses of `TreeOfFacesIsLocallyRupert` with the list of faces.) -/
+def EdgesAreSidesOfFaces : Prop :=
+  ∀ (V : Finset ℝ³) (m : ℕ) (φ : Fin m → ℝ³ →ᵃ[ℝ] ℝ) (n : Fin m → ℕ) (c : ∀ i, ZMod (n i) → ℝ³) (v w : ℝ³),
+    ConvexIndependent ℝ ((↑) : V → ℝ³) → FaceCycles V φ c → 0 < m →
+    (IsEdge V v w ↔ ∃ i k, c i k = v ∧ c i (k + 1) = w)
+
 end EdgeShadow
 
 /-! ## The view perpendicular to a plane through vertices -/
@@ -3042,6 +3217,26 @@ def BipyramidWithHalfTurnIsLocallyRupert : Prop :=
   ∀ (V : Finset ℝ³) (c n : ℝ³), IsPentagonalBipyramid V → ‖n‖ = 1 →
     (∀ v ∈ V, (2 : ℝ) • (c + ⟪n, v - c⟫ • n) - v ∈ V) → IsLocallyRupert V
 
+/-- **A symmetric pentagonal bipyramid is locally Rupert.** The solid has a symmetry `g` that moves some vertex. The
+combinatorial structure has 20 symmetries, and `g` can be a rotation or a reflection. So a nopert of this type has no symmetry at all.
+
+Why: Suppose first that `g` turns the pentagon, or fixes all its vertices and exchanges the apexes `5` and `6`. Then the pentagon
+is flat and perpendicular to the line `56`, and the shadow along this line is the pentagon with both apexes inside. This is
+the case of `CoplanarSilhouetteIsRupert`. Otherwise `g` fixes one vertex of the pentagon and exchanges the others in pairs. If it fixes
+the apexes, it is a mirror with three vertices in it (`MirrorWithThreeVerticesIsLocallyRupert`). If it exchanges the
+apexes, it is a half-turn (`BipyramidWithHalfTurnIsLocallyRupert`): In a mirror, the edge of the pentagon opposite to
+the fixed vertex and the segment `56` would be parallel, but no face contains four vertices. -/
+def SymmetricBipyramidIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (g : ℝ³ →ᵃⁱ[ℝ] ℝ³), IsPentagonalBipyramid V → (∀ v ∈ V, g v ∈ V) →
+    (∃ v ∈ V, g v ≠ v) → IsLocallyRupert V
+
+/-- **A symmetric nopert with seven vertices is an octahedron with one cap.** If a solid spanned by at most seven points is not
+locally Rupert and has a symmetry that moves one of the points, then it has the type of the Septopert. This combines
+`SevenVertexLocalNopertTypes` with `SymmetricTricappedTetrahedronIsLocallyRupert` and `SymmetricBipyramidIsLocallyRupert`. -/
+def SymmetricSevenVertexNopertIsCappedOctahedron : Prop :=
+  ∀ (vs : Finset ℝ³) (g : ℝ³ →ᵃⁱ[ℝ] ℝ³), vs.card ≤ 7 → (interior (convexHull ℝ (vs : Set ℝ³))).Nonempty →
+    ¬ IsLocallyRupert vs → (∀ v ∈ vs, g v ∈ vs) → (∃ v ∈ vs, g v ≠ v) → IsCappedOctahedron vs
+
 section TwistedSeptopert
 
 /-- **Turning the base triangle of the Septopert.** The Septopert has the vertices `(7, 7, 7)`, the permutations of
@@ -3069,17 +3264,14 @@ def TurnedSeptopertIsLocallyRupert : Prop :=
 `A₁ A₂ A₃` of circumradius `1` at height `0`, and a regular triangle `B₁ B₂ B₃` of circumradius `r` at height `-k`, all around the same axis. For
 `ψ = 0` the triangles are opposite to each other (`B₁` is opposite to `A₁`), and the solid has mirrors, as the Septopert. The triangle
 `B` is turned by an angle `ψ`, less than 60 degrees in either direction and not `0`. Suppose that `B₁` is below the plane `O A₂ A₃` (so
-the triangles `O Aᵢ Aⱼ` are faces). The solid is locally Rupert in each of these two cases:
+the triangles `O Aᵢ Aⱼ` are faces). Then the solid is locally Rupert.
 
-* `k < 2 h (1 - r cos (60° - |ψ|))`: in the shadow along `A₂ A₃`, the side at `A₁` that goes down is less steep than the side from `A₂ A₃` to `O`.
-* `h ^ 2 < 1 / 2`, so that this shadow has an obtuse angle at `O`, and `r cos (30° - |ψ|) < √3 / 2`.
+All motions are in views close to the direction of `A₂ A₃`. The solids with `ψ = 0`, which include the Septopert, are not covered.
 
-`TurnedSeptopertIsLocallyRupert` is in the first case, with `r = 1 / 2` and `h ^ 2 = 1 / 2` (a right angle at `O`). -/
+`TurnedSeptopertIsLocallyRupert` is the special case `r = 1 / 2` and `h ^ 2 = 1 / 2` (a right angle at `O` in the shadow along `A₂ A₃`). -/
 def TwistedSeptopertIsLocallyRupert : Prop :=
   ∀ r h k ψ : ℝ, 0 < r → 0 < h → 0 < k → 0 < |ψ| → |ψ| < Real.pi / 3 →
     2 * h * (r * Real.cos ψ) < h + k →
-    (k < 2 * h * (1 - r * Real.cos (Real.pi / 3 - |ψ|)) ∨
-      (h ^ 2 < 1 / 2 ∧ r * Real.cos (Real.pi / 6 - |ψ|) < √3 / 2)) →
     IsLocallyRupert (insert !₂[0, 0, h]
       ((univ.image fun j : Fin 3 => !₂[Real.cos (2 * Real.pi * j / 3), Real.sin (2 * Real.pi * j / 3), 0]) ∪
         univ.image fun j : Fin 3 => !₂[r * Real.cos (Real.pi + ψ + 2 * Real.pi * j / 3),
@@ -3099,25 +3291,16 @@ def IsCombinatorialCube (v : Fin 2 → Fin 2 → Fin 2 → ℝ³) (a b c : Fin 2
     (j = s → b s (v i j k) = 0) ∧ (j ≠ s → b s (v i j k) < 0) ∧
     (k = s → c s (v i j k) = 0) ∧ (k ≠ s → c s (v i j k) < 0)
 
-/-- **A cube in general position is locally Rupert.** The solid has the combinatorial type of the cube. The
-position is general in two respects. The planes of two opposite faces and of any third face meet in one point (for
-three faces at a vertex this is always so). And no two edges are perpendicular, unless they belong to the same one
-of the three families of four edges (for these nothing is assumed).
+/-- **Every combinatorial cube is locally Rupert.** The solid has the combinatorial type of the cube, and there is no other
+condition: Faces may be parallel or perpendicular, and edges may have equal directions.
 
 Why: Either some view shows exactly one face, which then is the whole shadow, or the planes of the faces lie as in
 a slightly perturbed cube, up to a mirror image. Then take three edges that form a path and have different
-directions. Close to one of these three directions there is a view with one hill. -/
+directions. Close to one of these three directions there is a view with one hill. Only the prisms with one end
+perpendicular to the side edges (such as the boxes) may have no view with one hill, and these are locally Rupert for
+another reason: Look almost along the side edges, and combine a small tilt with a larger turn about the side edges and a shift. -/
 def CombinatorialCubeIsLocallyRupert : Prop :=
   ∀ (v : Fin 2 → Fin 2 → Fin 2 → ℝ³) (a b c : Fin 2 → ℝ³ →ᵃ[ℝ] ℝ), IsCombinatorialCube v a b c →
-    (∀ s, LinearIndependent ℝ ![(a 0).linear, (a 1).linear, (b s).linear]) →
-    (∀ s, LinearIndependent ℝ ![(a 0).linear, (a 1).linear, (c s).linear]) →
-    (∀ s, LinearIndependent ℝ ![(b 0).linear, (b 1).linear, (a s).linear]) →
-    (∀ s, LinearIndependent ℝ ![(b 0).linear, (b 1).linear, (c s).linear]) →
-    (∀ s, LinearIndependent ℝ ![(c 0).linear, (c 1).linear, (a s).linear]) →
-    (∀ s, LinearIndependent ℝ ![(c 0).linear, (c 1).linear, (b s).linear]) →
-    (∀ j k i' k', ⟪v 1 j k - v 0 j k, v i' 1 k' - v i' 0 k'⟫ ≠ 0) →
-    (∀ j k i' j', ⟪v 1 j k - v 0 j k, v i' j' 1 - v i' j' 0⟫ ≠ 0) →
-    (∀ i k i' j', ⟪v i 1 k - v i 0 k, v i' j' 1 - v i' j' 0⟫ ≠ 0) →
     IsLocallyRupert (univ.image fun e : Fin 2 × Fin 2 × Fin 2 => v e.1 e.2.1 e.2.2)
 
 end CombinatorialCube
