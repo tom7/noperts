@@ -1,6 +1,7 @@
 module
 
 public import Minimality.PlateRule
+public import Minimality.UnimodalCert
 public import Minimality.Cases
 public import Minimality.Planar
 public import Minimality.GenericCorner
@@ -9,15 +10,14 @@ public import Minimality.Type24SAT.K24.ParLeaves
 @[expose] public section
 
 set_option autoImplicit false
-open scoped RealInnerProductSpace
-open Finset
+open scoped RealInnerProductSpace Topology
+open Finset Filter
 open Minimality Minimality.H21 Minimality.CSLCorner Minimality.T24.SAT
 
 /-! # Type 24, stratum S2: edge 03 orthogonal to the plane 2456, edge 01 orthogonal to 26
 
 Coordinates: 0 = (0,0,h0), 1 = (g,0,k), 2 = (w,m,0), 3 = (0,0,-h3), 4 = (0,-p,0), 5 = (0,q,0), 6 = (w,-r,0).
-* `g ≤ w`: explicit passage. Seen along 03 the shadow is the level trapezoid 2456; the inner copy turns about the
-  axis normal to the facet 0345, the outer one (much less) about the direction of 26.
+* `g ≤ w`: an inward motion at a view close to the edge 03 (`level`).
 * `w < g`: ordinary view `(0,1,c)`, second level along `±X`; rim 01234 or 0125. -/
 namespace Minimality.S2
 variable {x : Fin 7 → ℝ³}
@@ -57,322 +57,295 @@ structure PosS2 (h0 h3 p q w m r g k : ℝ) : Prop where
   m : 0 < m
   r : 0 < r
 
-/-- A point with positive barycentric coordinates in the shadow of three vertices is a positive combination. -/
-theorem posComb_tri (V : Finset ℝ³) (R : Matrix (Fin 3) (Fin 3) ℝ) {P1 P2 P3 : ℝ³} (h1 : P1 ∈ V) (h2 : P2 ∈ V)
-    (h3 : P3 ∈ V) {a1 b1 a2 b2 a3 b3 : ℝ} (e1 : proj_xy (R.toEuclideanLin P1) = !₂[a1, b1])
-    (e2 : proj_xy (R.toEuclideanLin P2) = !₂[a2, b2]) (e3 : proj_xy (R.toEuclideanLin P3) = !₂[a3, b3])
-    (hD : (a2 - a1) * (b3 - b1) - (a3 - a1) * (b2 - b1) ≠ 0) {l1 l2 l3 : ℝ} (p1 : 0 < l1) (p2 : 0 < l2) (p3 : 0 < l3)
-    (hs : l1 + l2 + l3 = 1) :
-    PosComb V R !₂[l1 * a1 + l2 * a2 + l3 * a3, l1 * b1 + l2 * b2 + l3 * b3] := by
-  set D := (a2 - a1) * (b3 - b1) - (a3 - a1) * (b2 - b1) with hDd
-  have hl : l1 = 1 - l2 - l3 := by linarith
-  refine posComb_of_bary V R P1 P2 P3 h1 h2 h3
-    (fun z => 1 - ((z 0 - a1) * (b3 - b1) - (a3 - a1) * (z 1 - b1)) / D -
-      ((a2 - a1) * (z 1 - b1) - (z 0 - a1) * (b2 - b1)) / D)
-    (fun z => ((z 0 - a1) * (b3 - b1) - (a3 - a1) * (z 1 - b1)) / D)
-    (fun z => ((a2 - a1) * (z 1 - b1) - (z 0 - a1) * (b2 - b1)) / D) (fun z => by ring) ?_ _ ?_ ?_ ?_
-  · intro z
-    rw [e1, e2, e3]
-    ext i
-    fin_cases i
-    · simp; field_simp; rw [hDd]; ring
-    · simp; field_simp; rw [hDd]; ring
-  · have : (1 - ((l1 * a1 + l2 * a2 + l3 * a3 - a1) * (b3 - b1) - (a3 - a1) * (l1 * b1 + l2 * b2 + l3 * b3 - b1)) / D -
-      ((a2 - a1) * (l1 * b1 + l2 * b2 + l3 * b3 - b1) - (l1 * a1 + l2 * a2 + l3 * a3 - a1) * (b2 - b1)) / D) = l1 := by
-      field_simp; rw [hDd, hl]; ring
-    simpa [this] using p1
-  · have : (((l1 * a1 + l2 * a2 + l3 * a3 - a1) * (b3 - b1) - (a3 - a1) * (l1 * b1 + l2 * b2 + l3 * b3 - b1)) / D) = l2 := by
-      field_simp; rw [hDd, hl]; ring
-    simpa [this] using p2
-  · have : (((a2 - a1) * (l1 * b1 + l2 * b2 + l3 * b3 - b1) - (l1 * a1 + l2 * a2 + l3 * a3 - a1) * (b2 - b1)) / D) = l3 := by
-      field_simp; rw [hDd, hl]; ring
-    simpa [this] using p3
+/-! ### `g ≤ w`
 
-theorem solid (H : Crd x X Y Z a b d h0 h3 p q w m r g k) (P : PosS2 h0 h3 p q w m r g k) :
-    (interior (convexHull ℝ ((univ.image x : Finset ℝ³) : Set ℝ³))).Nonempty := by
-  rw [← not_coplanar_iff_interior_convexHull_nonempty]
-  intro hc
-  obtain ⟨N, hN, c, hNc⟩ := exists_plane_of_coplanar hc
-  have hv : ∀ i j, ⟪N, x i - x j⟫ = 0 := fun i j => by
-    rw [inner_sub_right, hNc _ (by simp), hNc _ (by simp), sub_self]
-  have e1 := hv 0 3
-  have e2 := hv 2 6
-  have e3 := hv 2 0
-  rw [H.inner] at e1 e2 e3
-  simp at e1 e2 e3
-  have z1 : ⟪N, Z⟫ = 0 := e1.resolve_right (by linarith [P.h0, P.h3])
-  have z2 : ⟪N, Y⟫ = 0 := e2.resolve_right (by linarith [P.m, P.r])
-  rw [z1, z2] at e3
-  have z3 : ⟪N, X⟫ = 0 := by simpa [P.w.ne'] using e3
-  apply hN
-  have := H.ex N
-  rw [real_inner_comm, z3, real_inner_comm, z2, real_inner_comm, z1] at this
-  simpa using this
+Let `0 ≤ k`. Look along `(ε, η, 1)` with `0 < ε ≪ η ≪ 1`, close to the direction of the edge 03. The shadow is the
+trapezoid 4625 with one more corner: the vertex 0 projects just outside the edge 45. A turn about the first axis contracts the
+trapezoid in the direction of the parallel sides 45 and 26, and pushes the vertex 0 along the side 45. Because the corner 0
+stands out by the order `ε`, a sideways shift of the order `ε` moves all five corners strictly inwards.
+The case `k ≤ 0` follows by the half-turn about the first axis. -/
 
-/-- Left end of the outer shadow: triangle 3, 4, 5. -/
-theorem leftC {V : Finset ℝ³} {R2 : Matrix (Fin 3) (Fin 3) ℝ} {P3 P4 P5 : ℝ³} (m3 : P3 ∈ V) (m4 : P4 ∈ V) (m5 : P5 ∈ V)
-    {u s C δ : ℝ} (q3 : proj_xy (R2.toEuclideanLin P3) = !₂[u - h3 * s, b])
-    (q4 : proj_xy (R2.toEuclideanLin P4) = !₂[u, b - p]) (q5 : proj_xy (R2.toEuclideanLin P5) = !₂[u, b + q])
-    (h3s : 0 < h3 * s) (pp : 0 < p) (pq : 0 < q) (hδ0 : 0 < δ) (hδ3 : δ < h3 * s * (1 - C))
-    (y : ℝ) (y1 : -(C * p) ≤ y) (y2 : y ≤ C * q) : PosComb V R2 !₂[u - δ, b + y] := by
-  set l := δ / (h3 * s) with hl
-  have l0 : 0 < l := div_pos hδ0 h3s
-  have l1 : l < 1 - C := by rw [hl, div_lt_iff₀ h3s]; linarith
-  have le : l * (h3 * s) = δ := by rw [hl]; exact div_mul_cancel₀ _ h3s.ne'
-  have pq' : 0 < p + q := by linarith
-  have := posComb_tri V R2 m3 m4 m5 q3 q4 q5
-    (l1 := l) (l2 := (q * (1 - l) - y) / (p + q)) (l3 := (p * (1 - l) + y) / (p + q))
-    (by have := mul_pos h3s pq'; intro h; apply this.ne'; linear_combination h) l0
-    (div_pos (by nlinarith) pq') (div_pos (by nlinarith) pq') (by field_simp; ring)
-  convert this using 2
-  ext i; fin_cases i
-  · simp; field_simp; linear_combination (p + q) * le
-  · simp; field_simp; ring
+/-- The vertices of S2 in the standard frame. -/
+def pt (h0 h3 p q w m r g k : ℝ) : Fin 7 → ℝ³ :=
+  ![!₂[0, 0, h0], !₂[g, 0, k], !₂[w, m, 0], !₂[0, 0, -h3], !₂[0, -p, 0], !₂[0, q, 0], !₂[w, -r, 0]]
 
-/-- Right end of the outer shadow: triangle 3, 6, 2. -/
-theorem rightC {V : Finset ℝ³} {R2 : Matrix (Fin 3) (Fin 3) ℝ} {P3 P6 P2 : ℝ³} (m3 : P3 ∈ V) (m6 : P6 ∈ V) (m2 : P2 ∈ V)
-    {u s C c δ : ℝ} (q3 : proj_xy (R2.toEuclideanLin P3) = !₂[u - h3 * s, b])
-    (q6 : proj_xy (R2.toEuclideanLin P6) = !₂[u + c * w, b - r]) (q2 : proj_xy (R2.toEuclideanLin P2) = !₂[u + c * w, b + m])
-    (h3s : 0 < h3 * s) (pw : 0 < w) (hc : 0 < c) (pm : 0 < m) (pr : 0 < r) (hκ : 0 < 1 - C)
-    (hδ : w * (1 - c) < δ) (hδw : δ - w * (1 - c) < w * c * (1 - C))
-    (y : ℝ) (y1 : -(C * r) ≤ y) (y2 : y ≤ C * m) : PosComb V R2 !₂[u + w - δ, b + y] := by
-  have L : 0 < w * c + h3 * s := by positivity
-  set l := (δ - w * (1 - c)) / (w * c + h3 * s) with hl
-  have l0 : 0 < l := div_pos (by linarith) L
-  have l1 : l < 1 - C := by rw [hl, div_lt_iff₀ L]; nlinarith [mul_pos h3s hκ]
-  have le : l * (w * c + h3 * s) = δ - w * (1 - c) := by rw [hl]; field_simp
-  have pq' : 0 < r + m := by linarith
-  have := posComb_tri V R2 m3 m6 m2 q3 q6 q2
-    (l1 := l) (l2 := (m * (1 - l) - y) / (r + m)) (l3 := (r * (1 - l) + y) / (r + m))
-    (by have := mul_pos L pq'; intro h; apply this.ne'; linear_combination h) l0
-    (div_pos (by nlinarith) pq') (div_pos (by nlinarith) pq') (by field_simp; ring)
-  convert this using 2
-  ext i; fin_cases i
-  · simp; field_simp; linear_combination (r + m) * le
-  · simp; field_simp; ring
+/-- A triple product with the view `(ε, η, 1)` is a determinant on the screen. -/
+theorem det3_view (a1 a2 a3 b1 b2 b3 ε η : ℝ) :
+    det3 !₂[a1, a2, a3] !₂[b1, b2, b3] !₂[ε, η, 1] =
+      (a1 - ε * a3) * (b2 - η * b3) - (a2 - η * a3) * (b1 - ε * b3) := by
+  simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
 
-/-- **Level passage**, `g ≤ w`: inner copy turned by `(C, S)` about `X`, outer copy by `(c, s)` about `Y`, inner copy
-shifted by `-δ X`. -/
-theorem passage (H : Crd x X Y Z a b d h0 h3 p q w m r g k) (P : PosS2 h0 h3 p q w m r g k) (hg : g ≤ w)
-    {C S c s δ : ℝ} (hcs : c ^ 2 + s ^ 2 = 1) (hC : 0 < C) (hc : 0 < c) (hs : 0 < s)
-    (hδ : w * (1 - c) < δ) (hδ3 : δ < h3 * s * (1 - C)) (hδw : δ - w * (1 - c) < w * c * (1 - C))
-    (s0 : S * h0 ≤ C * q) (s3 : S * h3 ≤ C * p) (kq : S * k ≤ C * q) (km : S * k ≤ C * m) (kp : -(C * p) ≤ S * k)
-    (kr : -(C * r) ≤ S * k) (hS : 0 ≤ S) (hc1 : c ≤ 1) :
-    innerShadow (frameMat X (C • Y + S • Z)) !₂[c * a + s * d - δ - a, b - C * b - S * d]
-        (convexHull ℝ ((univ.image x : Finset ℝ³) : Set ℝ³)) ⊆
-      interior (outerShadow (frameMat (c • X + s • Z) Y) (convexHull ℝ ((univ.image x : Finset ℝ³) : Set ℝ³))) := by
+theorem vec_sub (a1 a2 a3 b1 b2 b3 : ℝ) :
+    (!₂[a1, a2, a3] : ℝ³) - !₂[b1, b2, b3] = !₂[a1 - b1, a2 - b2, a3 - b3] := by
+  ext i; fin_cases i <;> simp
+
+/-- The velocity of a point under the motion used here. -/
+theorem vel (ε a t x y z : ℝ) :
+    cross !₂[1, ε * a, -ε] !₂[x, y, z] + !₂[-(ε * t), 0, 0] =
+      !₂[ε * a * z + ε * y - ε * t, -ε * x - z, y - ε * a * x] := by
+  ext i; fin_cases i <;> simp [cross] <;> ring
+
+/-- The certificates of the five corners and of the hidden vertex 3. The vertex 1 is not used. -/
+theorem certs {V : Finset ℝ³} (P : PosS2 h0 h3 p q w m r g k)
+    (hV : ∀ i, i ≠ 1 → pt h0 h3 p q w m r g k i ∈ V) {ε η a t : ℝ} (hε : 0 < ε) (hη : 0 < η)
+    (y1 : 2 * (η * h0) < p) (y2 : η * h0 < q) (ht : 2 * t = η * h0) (ha : 0 < p * (a * h0 - t) - 2 * h0 ^ 2)
+    (e1 : 0 < w * η * p + ε * t * (p - r)) (e2 : 0 < w * η * q + ε * t * (q - m))
+    (e3 : 0 < w * (η * r + ε * (η * a - 1) * w) - (p - r) * (ε ^ 2 * a * w - ε * t))
+    (e4 : 0 < w * (η * m - ε * (η * a - 1) * w) - (q - m) * (ε ^ 2 * a * w - ε * t))
+    (e5 : 0 < t - ε * a * w) (e6 : 0 < w * (p - η * h0) + ε * h0 * (p - r))
+    (e7 : 0 < w * (q + η * h0) - ε * h0 * (m - q)) (e8 : 0 < w * (η * h3 + p) - (p - r) * ε * h3)
+    (e9 : 0 < w * (q - η * h3) - (q + r) * ε * h3) (i : Fin 7) (hi : i ≠ 1) :
+    TiltCert V !₂[ε, η, 1] !₂[1, ε * a, -ε] !₂[-(ε * t), 0, 0] (pt h0 h3 p q w m r g k i) := by
   obtain ⟨p0, p3, pp, pq, pw, pg, pm, pr⟩ := P
-  have YX : ⟪Y, X⟫ = 0 := by rw [real_inner_comm]; exact H.XY
-  have ZX : ⟪Z, X⟫ = 0 := by rw [real_inner_comm]; exact H.XZ
-  have ZY : ⟪Z, Y⟫ = 0 := by rw [real_inner_comm]; exact H.YZ
-  have o3 : ⟪c • X + s • Z, c • X + s • Z⟫ = 1 := by
-    simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, H.XX, H.ZZ, H.XZ, ZX]
-    linear_combination hcs
-  have o4 : ⟪c • X + s • Z, Y⟫ = 0 := by
-    simp only [inner_add_left, real_inner_smul_left, H.XY, ZY]; ring
-  set V := univ.image x with hV
-  have mem : ∀ i, x i ∈ V := fun i => by simp [hV]
-  set R2 := frameMat (c • X + s • Z) Y with hR2
-  set u := c * a + s * d with hu
-  have out : ∀ i, proj_xy (R2.toEuclideanLin (x i)) =
-      !₂[u + c * (![0, g, w, 0, 0, 0, w] : Fin 7 → ℝ) i + s * (![h0, k, 0, -h3, 0, 0, 0] : Fin 7 → ℝ) i,
-         b + (![0, 0, m, 0, -p, q, -r] : Fin 7 → ℝ) i] := by
-    intro i
-    rw [hR2, proj_frameMat, inner_add_left, real_inner_smul_left, real_inner_smul_left, H.cX, H.cY, H.cZ]
-    congr 2; rw [hu]; ring
-  have q2 := out 2; have q3 := out 3; have q4 := out 4; have q5 := out 5; have q6 := out 6
-  simp only [show (![0, g, w, 0, 0, 0, w] : Fin 7 → ℝ) 2 = w from rfl, show (![0, g, w, 0, 0, 0, w] : Fin 7 → ℝ) 3 = 0 from rfl,
-    show (![0, g, w, 0, 0, 0, w] : Fin 7 → ℝ) 4 = 0 from rfl, show (![0, g, w, 0, 0, 0, w] : Fin 7 → ℝ) 5 = 0 from rfl,
-    show (![0, g, w, 0, 0, 0, w] : Fin 7 → ℝ) 6 = w from rfl,
-    show (![h0, k, 0, -h3, 0, 0, 0] : Fin 7 → ℝ) 2 = 0 from rfl, show (![h0, k, 0, -h3, 0, 0, 0] : Fin 7 → ℝ) 3 = -h3 from rfl,
-    show (![h0, k, 0, -h3, 0, 0, 0] : Fin 7 → ℝ) 4 = 0 from rfl, show (![h0, k, 0, -h3, 0, 0, 0] : Fin 7 → ℝ) 5 = 0 from rfl,
-    show (![h0, k, 0, -h3, 0, 0, 0] : Fin 7 → ℝ) 6 = 0 from rfl,
-    show (![0, 0, m, 0, -p, q, -r] : Fin 7 → ℝ) 2 = m from rfl, show (![0, 0, m, 0, -p, q, -r] : Fin 7 → ℝ) 3 = 0 from rfl,
-    show (![0, 0, m, 0, -p, q, -r] : Fin 7 → ℝ) 4 = -p from rfl, show (![0, 0, m, 0, -p, q, -r] : Fin 7 → ℝ) 5 = q from rfl,
-    show (![0, 0, m, 0, -p, q, -r] : Fin 7 → ℝ) 6 = -r from rfl] at q2 q3 q4 q5 q6
-  have hκ : 0 < 1 - C := by
-    have h1 : 0 < δ := lt_of_le_of_lt (mul_nonneg pw.le (by linarith)) hδ
-    by_contra h
-    have := mul_nonneg (mul_pos p3 hs).le (sub_nonneg.2 (le_of_not_gt h) |> fun h => (by linarith : (0:ℝ) ≤ -(1 - C)))
-    nlinarith
-  have hδ0 : 0 < δ := lt_of_le_of_lt (mul_nonneg pw.le (by linarith)) hδ
-  have h3s := mul_pos p3 hs
-  have q2' : proj_xy (R2.toEuclideanLin (x 2)) = !₂[u + c * w, b + m] := by rw [q2]; congr 2; ring
-  have q3' : proj_xy (R2.toEuclideanLin (x 3)) = !₂[u - h3 * s, b] := by rw [q3]; congr 2 <;> ring_nf
-  have q4' : proj_xy (R2.toEuclideanLin (x 4)) = !₂[u, b - p] := by rw [q4]; congr 2; ring
-  have q5' : proj_xy (R2.toEuclideanLin (x 5)) = !₂[u, b + q] := by rw [q5]; congr 2; ring
-  have q6' : proj_xy (R2.toEuclideanLin (x 6)) = !₂[u + c * w, b - r] := by rw [q6]; congr 2; ring
-  have left := leftC (C := C) (mem 3) (mem 4) (mem 5) q3' q4' q5' h3s pp pq hδ0 hδ3
-  have right := rightC (C := C) (mem 3) (mem 6) (mem 2) q3' q6' q2' h3s pw hc pm pr hκ hδ hδw
-  refine innerShadow_subset_of_pos_combinations V (solid H ⟨p0, p3, pp, pq, pw, pg, pm, pr⟩)
-    (frameMat_mem_SO3 _ _ o3 H.YY o4) !₂[u - δ - a, b - C * b - S * d] ?_
-  intro v hv
-  obtain ⟨i, -, rfl⟩ := Finset.mem_image.1 hv
-  have e : !₂[u - δ - a, b - C * b - S * d] + proj_xy ((frameMat X (C • Y + S • Z)).toEuclideanLin (x i)) =
-      !₂[u - δ + (![0, g, w, 0, 0, 0, w] : Fin 7 → ℝ) i, b + (C * (![0, 0, m, 0, -p, q, -r] : Fin 7 → ℝ) i +
-        S * (![h0, k, 0, -h3, 0, 0, 0] : Fin 7 → ℝ) i)] := by
-    rw [proj_frameMat, inner_add_left, real_inner_smul_left, real_inner_smul_left, H.cX, H.cY, H.cZ]
-    ext j; fin_cases j
-    · simp; ring
-    · simp; ring
-  rw [e]
-  change PosComb V R2 _
-  have Cq := mul_pos hC pq; have Cp := mul_pos hC pp; have Cm := mul_pos hC pm; have Cr := mul_pos hC pr
-  have Sh0 := mul_nonneg hS p0.le; have Sh3 := mul_nonneg hS p3.le
+  have m0 : (!₂[0, 0, h0] : ℝ³) ∈ V := hV 0 (by decide)
+  have m2 : (!₂[w, m, 0] : ℝ³) ∈ V := hV 2 (by decide)
+  have m4 : (!₂[0, -p, 0] : ℝ³) ∈ V := hV 4 (by decide)
+  have m5 : (!₂[0, q, 0] : ℝ³) ∈ V := hV 5 (by decide)
+  have m6 : (!₂[w, -r, 0] : ℝ³) ∈ V := hV 6 (by decide)
+  have hη0 : 0 < η * h0 := mul_pos hη p0
+  have t0 : 0 < t := by linarith
+  have hs : 0 < a * h0 - t := by
+    have : 0 < p * (a * h0 - t) := by nlinarith [sq_nonneg h0]
+    exact pos_of_mul_pos_right this pp.le
+  have ε0 : 0 < ε * h0 := mul_pos hε p0
   fin_cases i
-  · convert left (S * h0) (by linarith) s0 using 3 <;> simp
-  · have hC2 := PosComb.convex V R2 (left (S * k) kp kq) (right (S * k) kr km)
-      (show 0 ≤ 1 - g / w by rw [sub_nonneg, div_le_one pw]; exact hg) (div_pos pg pw).le (by ring)
-    have hC3 : PosComb V R2 ((1 - g / w) • !₂[u - δ, b + S * k] + (g / w) • !₂[u + w - δ, b + S * k]) := hC2
-    have e3 : (1 - g / w) • !₂[u - δ, b + S * k] + (g / w) • !₂[u + w - δ, b + S * k] = !₂[u - δ + g, b + S * k] := by
-      ext j; fin_cases j
-      · simp; field_simp; ring
-      · simp; ring
-    rw [e3] at hC3
-    simpa using hC3
-  · convert right (C * m) (by linarith) le_rfl using 3 <;> simp; ring
-  · convert left (S * -h3) (by linarith) (by linarith) using 3 <;> simp
-  · convert left (C * -p) (by linarith) (by linarith) using 3 <;> simp
-  · convert left (C * q) (by linarith) le_rfl using 3 <;> simp
-  · convert right (C * -r) (by linarith) (by linarith) using 3 <;> simp; ring
+  · -- vertex 0, between 5 and 4
+    refine Or.inl ⟨_, m5, _, m4, ?_, ?_, ?_⟩ <;> simp only [pt, Matrix.cons_val_zero, Fin.zero_eta, vel, vec_sub, det3_view]
+    · have := mul_pos ε0 (add_pos pp pq); linarith
+    · have h1 : 0 < (p - 2 * (η * h0)) * (a * h0 - t) := mul_pos (by linarith) hs
+      have := mul_pos hε (show 0 < (p - η * h0) * (a * h0 - t) - h0 ^ 2 by linarith)
+      linarith
+    · have h1 : 0 < (q + η * h0) * (a * h0 - t) := mul_pos (by linarith) hs
+      have := mul_pos hε (show 0 < (q + η * h0) * (a * h0 - t) + h0 ^ 2 by positivity)
+      linarith
+  · exact absurd rfl hi
+  · -- vertex 2, between 6 and 5
+    refine Or.inl ⟨_, m6, _, m5, ?_, ?_, ?_⟩ <;> simp [pt, vel, vec_sub, det3_view]
+    · have := mul_pos pw (add_pos pm pr); linarith
+    · linarith
+    · have := mul_pos (mul_pos hε (add_pos pm pr)) e5; linarith
+  · -- vertex 3, inside 4 6 5
+    refine Or.inr ⟨_, m4, _, m6, _, m5, ?_, ?_, ?_, ?_⟩ <;> simp [pt, vec_sub, det3_view]
+    · have := mul_pos pw (add_pos pp pq); linarith
+    · linarith
+    · linarith
+    · have := mul_pos (mul_pos hε p3) (add_pos pp pq); linarith
+  · -- vertex 4, between 0 and 6
+    refine Or.inl ⟨_, m0, _, m6, ?_, ?_, ?_⟩ <;> simp [pt, vel, vec_sub, det3_view]
+    · linarith
+    · linarith
+    · have := mul_pos hε (show 0 < h0 * (η * p) - t * (p - η * h0) by
+        have := mul_pos t0 (show 0 < p + η * h0 by linarith)
+        have e : h0 * (η * p) = 2 * t * p := by rw [ht]; ring
+        linarith)
+      linarith
+  · -- vertex 5, between 2 and 0
+    refine Or.inl ⟨_, m2, _, m0, ?_, ?_, ?_⟩ <;> simp [pt, vel, vec_sub, det3_view]
+    · linarith
+    · have := mul_pos hε (show 0 < h0 * (η * q) - t * (q + η * h0) by
+        have := mul_pos t0 (show 0 < q - η * h0 by linarith)
+        have e : h0 * (η * q) = 2 * t * q := by rw [ht]; ring
+        linarith)
+      linarith
+    · linarith
+  · -- vertex 6, between 4 and 2
+    refine Or.inl ⟨_, m4, _, m2, ?_, ?_, ?_⟩ <;> simp [pt, vel, vec_sub, det3_view]
+    · have := mul_pos pw (add_pos pm pr); linarith
+    · have := mul_pos (mul_pos hε (add_pos pm pr)) e5; linarith
+    · linarith
 
-/-- For small angles and shift the two positions of `passage` are close together. -/
-theorem passage_near (X Y Z : ℝ³) (a b d : ℝ) {ε : ℝ} (hε : 0 < ε) :
-    ∃ η : ℝ, 0 < η ∧ ∀ C S c s δ : ℝ, |C - 1| < η → |S| < η → |c - 1| < η → |s| < η → |δ| < η →
-      (∀ i j, |(frameMat X (C • Y + S • Z) - frameMat (c • X + s • Z) Y) i j| < ε) ∧
-        ‖!₂[c * a + s * d - δ - a, b - C * b - S * d]‖ < ε := by
-  have hM : ∀ i j, ∀ᶠ v : ℝ × ℝ × ℝ × ℝ × ℝ in nhds (1, 0, 1, 0, 0),
-      |(frameMat X (v.1 • Y + v.2.1 • Z) - frameMat (v.2.2.1 • X + v.2.2.2.1 • Z) Y) i j| < ε := by
-    intro i j
-    have hc : Continuous fun v : ℝ × ℝ × ℝ × ℝ × ℝ =>
-        |(frameMat X (v.1 • Y + v.2.1 • Z) - frameMat (v.2.2.1 • X + v.2.2.2.1 • Z) Y) i j| := by
-      fin_cases i <;> fin_cases j <;> simp [frameMat, cross] <;> fun_prop
-    exact hc.continuousAt.eventually_lt_const (by simpa using hε)
-  have ho : ∀ᶠ v : ℝ × ℝ × ℝ × ℝ × ℝ in nhds (1, 0, 1, 0, 0),
-      ‖!₂[v.2.2.1 * a + v.2.2.2.1 * d - v.2.2.2.2 - a, b - v.1 * b - v.2.1 * d]‖ < ε := by
-    have hc : Continuous fun v : ℝ × ℝ × ℝ × ℝ × ℝ =>
-        ‖!₂[v.2.2.1 * a + v.2.2.2.1 * d - v.2.2.2.2 - a, b - v.1 * b - v.2.1 * d]‖ := by
-      simp only [EuclideanSpace.norm_eq, Fin.sum_univ_two]
-      simp
-      fun_prop
-    refine hc.continuousAt.eventually_lt_const ?_
-    have e : (!₂[1 * a + 0 * d - 0 - a, b - 1 * b - 0 * d] : ℝ²) = 0 := by
-      ext i; fin_cases i <;> simp
-    change ‖(!₂[1 * a + 0 * d - 0 - a, b - 1 * b - 0 * d] : ℝ²)‖ < ε
-    rw [e, norm_zero]; exact hε
-  obtain ⟨η, η0, h⟩ := Metric.eventually_nhds_iff.1
-    ((Filter.eventually_all.2 fun i => Filter.eventually_all.2 (hM i)).and ho)
-  refine ⟨η, η0, fun C S c s δ h1 h2 h3 h4 h5 => h (y := (C, S, c, s, δ)) ?_⟩
-  simp only [Prod.dist_eq, Real.dist_eq, sub_zero, max_lt_iff]
-  exact ⟨h1, h2, h3, h4, h5⟩
+/-- A continuous function that is positive at 0 is positive at all small positive numbers. -/
+theorem ev_pos {f : ℝ → ℝ} (hf : Continuous f) (h : 0 < f 0) : ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < f ε :=
+  (hf.continuousAt.eventually (lt_mem_nhds h)).filter_mono nhdsWithin_le_nhds
 
-set_option maxHeartbeats 800000 in
-/-- `g ≤ w`: small angles for `passage` exist, as small as we like, so there are passages arbitrarily close to the
-trivial position. No condition on the angles at 1. -/
-theorem level_near (H : Crd x X Y Z a b d h0 h3 p q w m r g k) (P : PosS2 h0 h3 p q w m r g k) (hg : g ≤ w)
-    {ε : ℝ} (hε : 0 < ε) :
-    ∃ R₁ ∈ SO3, ∃ o : ℝ², ∃ R₂ ∈ SO3, (∀ i j, |(R₁ - R₂) i j| < ε) ∧ ‖o‖ < ε ∧
-      innerShadow R₁ o (convexHull ℝ ((univ.image x : Finset ℝ³) : Set ℝ³)) ⊆
-        interior (outerShadow R₂ (convexHull ℝ ((univ.image x : Finset ℝ³) : Set ℝ³))) := by
+theorem ev_self : ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < ε := self_mem_nhdsWithin
+
+/-- The vertex 1 is hidden if `0 < k`: it lies inside the triangle 425 or inside 462. -/
+theorem cert1 {V : Finset ℝ³} (P : PosS2 h0 h3 p q w m r g k)
+    (hV : ∀ i, i ≠ 1 → pt h0 h3 p q w m r g k i ∈ V) (hg : g ≤ w) (hk : 0 < k) :
+    ∀ᶠ η in 𝓝[>] (0 : ℝ), ∀ᶠ ε in 𝓝[>] (0 : ℝ), ∀ ω τ : ℝ³, TiltCert V !₂[ε, η, 1] ω τ (pt h0 h3 p q w m r g k 1) := by
+  obtain ⟨p0, p3, pp, pq, pw, pg, pm, pr⟩ := P
+  have m2 : (!₂[w, m, 0] : ℝ³) ∈ V := hV 2 (by decide)
+  have m4 : (!₂[0, -p, 0] : ℝ³) ∈ V := hV 4 (by decide)
+  have m5 : (!₂[0, q, 0] : ℝ³) ∈ V := hV 5 (by decide)
+  have m6 : (!₂[w, -r, 0] : ℝ³) ∈ V := hV 6 (by decide)
+  have hgw : 0 ≤ w - g := by linarith
+  rcases lt_or_ge (g * (m + p)) (w * p) with h | h
+  · filter_upwards [self_mem_nhdsWithin, ev_pos (f := fun η => w * p - g * (m + p) - w * η * k) (by fun_prop) (by simpa using h)]
+      with η (hη : 0 < η) h1
+    have wk : 0 < w * η * k := by positivity
+    filter_upwards [self_mem_nhdsWithin, ev_pos (f := fun ε => g - ε * k) (by fun_prop) (by simpa using pg),
+      ev_pos (f := fun ε => q * (w - g) + m * g + w * η * k + (q - m) * (ε * k)) (by fun_prop) (by
+        have := mul_nonneg pq.le hgw
+        have := mul_pos pm pg
+        simp only [zero_mul, mul_zero, add_zero]; linarith)] with ε (hε : 0 < ε) h2 h3 ω τ
+    refine Or.inr ⟨_, m4, _, m2, _, m5, ?_, ?_, ?_, ?_⟩ <;> simp [pt, vec_sub, det3_view]
+    · have := mul_pos pw (add_pos pp pq); linarith
+    · have := mul_pos (add_pos pm pp) (mul_pos hε hk); linarith
+    · linarith
+    · have := mul_pos (add_pos pp pq) h2; linarith
+  · filter_upwards [self_mem_nhdsWithin, ev_pos (f := fun η => p * (w - g) + r * g - w * η * k) (by fun_prop) (by
+        have := mul_nonneg pp.le hgw
+        have := mul_pos pr pg
+        simp only [mul_zero, zero_mul, sub_zero]; linarith)] with η (hη : 0 < η) h1
+    filter_upwards [self_mem_nhdsWithin, ev_pos (f := fun ε => η * w - ε * (p + m)) (by fun_prop) (by
+        have := mul_pos hη pw
+        simpa using this),
+      ev_pos (f := fun ε => p * (w - g) + r * g - w * η * k + (p - r) * (ε * k)) (by fun_prop) (by simpa using h1)]
+      with ε (hε : 0 < ε) h2 h3 ω τ
+    refine Or.inr ⟨_, m4, _, m6, _, m2, ?_, ?_, ?_, ?_⟩ <;> simp [pt, vec_sub, det3_view]
+    · have := mul_pos pw (add_pos pm pr); linarith
+    · linarith
+    · have := mul_pos (add_pos pm pr) (show 0 < w - g + ε * k by positivity); linarith
+    · have := mul_pos hk h2; linarith
+
+/-- Suitable `ε`, `η`, `a`, `t` for `certs` exist, also with one more condition on `η` and `ε`. -/
+theorem exists_certs {V : Finset ℝ³} (P : PosS2 h0 h3 p q w m r g k)
+    (hV : ∀ i, i ≠ 1 → pt h0 h3 p q w m r g k i ∈ V) {C : ℝ → ℝ → Prop}
+    (hC : ∀ᶠ η in 𝓝[>] (0 : ℝ), ∀ᶠ ε in 𝓝[>] (0 : ℝ), C η ε) :
+    ∃ ε η a t : ℝ, C η ε ∧ ∀ i, i ≠ 1 →
+      TiltCert V !₂[ε, η, 1] !₂[1, ε * a, -ε] !₂[-(ε * t), 0, 0] (pt h0 h3 p q w m r g k i) := by
   obtain ⟨p0, p3, pp, pq, pw, pg, pm, pr⟩ := id P
-  obtain ⟨η, η0, near⟩ := passage_near X Y Z a b d hε
-  set M := h0 + h3 + |k| with hM
-  have hMp : 0 < M := by positivity
-  have k1 := le_abs_self k
-  have k2 := neg_abs_le k
-  have ak := abs_nonneg k
-  obtain ⟨μ, μ0, μq, μp, μm, μr⟩ : ∃ μ : ℝ, 0 < μ ∧ μ ≤ q ∧ μ ≤ p ∧ μ ≤ m ∧ μ ≤ r :=
-    ⟨min (min q p) (min m r), by positivity, (min_le_left _ _).trans (min_le_left _ _),
-      (min_le_left _ _).trans (min_le_right _ _), (min_le_right _ _).trans (min_le_left _ _),
-      (min_le_right _ _).trans (min_le_right _ _)⟩
-  -- inner angle: slope `t`
-  obtain ⟨t, t0, t1, tM, tη⟩ : ∃ t : ℝ, 0 < t ∧ t ≤ 1 / 2 ∧ 4 * t * M ≤ μ ∧ 4 * t ≤ η :=
-    ⟨min (min (1 / 2) (η / 4)) (μ / (4 * M)), by positivity, (min_le_left _ _).trans (min_le_left _ _), by
-      have := min_le_right (min (1 / 2) (η / 4)) (μ / (4 * M))
-      rw [le_div_iff₀ (by positivity)] at this; linarith, by
-      linarith [(min_le_left (min (1 / 2) (η / 4)) (μ / (4 * M))).trans (min_le_right _ _)]⟩
-  have T : 0 < 1 + t ^ 2 := by positivity
-  set C := (1 - t ^ 2) / (1 + t ^ 2) with hC
-  set S := 2 * t / (1 + t ^ 2) with hS
-  have C0 : 0 < C := div_pos (by nlinarith) T
-  have S0 : 0 < S := by positivity
-  have hCS : C ^ 2 + S ^ 2 = 1 := by rw [hC, hS]; field_simp; ring
-  have SM : S * M ≤ C * μ := by
-    rw [hC, hS, div_mul_eq_mul_div, div_mul_eq_mul_div, div_le_div_iff_of_pos_right T]
-    have : t ^ 2 * μ ≤ 1 / 4 * μ := mul_le_mul_of_nonneg_right (by nlinarith) μ0.le
-    linarith
-  have hκ : 0 < 1 - C := by
-    have : 1 - C = 2 * t ^ 2 / (1 + t ^ 2) := by rw [hC]; field_simp; ring
-    rw [this]; positivity
-  set κ := 1 - C with hκd
-  have κ1 : κ < 1 := by linarith
-  obtain ⟨σ, σ0, σ1, σ2, σ3⟩ : ∃ σ : ℝ, 0 < σ ∧ σ ≤ κ / 4 ∧ 4 * w * σ ≤ κ * h3 ∧ 4 * w * σ ≤ η :=
-    ⟨min (κ / 4) (min (κ * h3) η / (4 * w)), by positivity, min_le_left _ _, by
-      have := min_le_right (κ / 4) (min (κ * h3) η / (4 * w))
-      rw [le_div_iff₀ (by positivity)] at this; linarith [min_le_left (κ * h3) η], by
-      have := min_le_right (κ / 4) (min (κ * h3) η / (4 * w))
-      rw [le_div_iff₀ (by positivity)] at this; linarith [min_le_right (κ * h3) η]⟩
-  have Sg : 0 < 1 + σ ^ 2 := by positivity
-  set c := (1 - σ ^ 2) / (1 + σ ^ 2) with hc
-  set s := 2 * σ / (1 + σ ^ 2) with hs
-  have s0 : 0 < s := by positivity
-  have c0 : 0 < c := div_pos (by nlinarith) Sg
-  have hcs : c ^ 2 + s ^ 2 = 1 := by rw [hc, hs]; field_simp; ring
-  have c1 : 1 - c = σ * s := by rw [hc, hs]; field_simp; ring
-  have c2 : 0 < σ * s := by positivity
-  have wσ : 0 < w * (σ * s) := by positivity
-  have c3 : σ * s < c * κ := by
-    rw [hc, hs, ← mul_div_assoc, div_mul_eq_mul_div, div_lt_div_iff_of_pos_right Sg]
-    nlinarith
-  have CS : ∀ y z, |y| ≤ M → μ ≤ z → S * y ≤ C * z ∧ -(C * z) ≤ S * y := by
-    intro y z hy hz
-    have h1 := mul_le_mul_of_nonneg_left hy S0.le
-    have h2 := mul_le_mul_of_nonneg_left hz C0.le
-    have h3 := mul_le_mul_of_nonneg_left (le_abs_self y) S0.le
-    have h4 := mul_le_mul_of_nonneg_left (neg_abs_le y) S0.le
-    constructor <;> linarith
-  have b0 : |h0| ≤ M := by rw [abs_of_pos p0]; linarith
-  have b3 : |h3| ≤ M := by rw [abs_of_pos p3]; linarith
-  have bk : |k| ≤ M := by linarith
-  -- everything is small
-  have St : S ≤ 2 * t := div_le_self (by positivity) (by nlinarith)
-  have κt : κ ≤ t := by
-    have : κ = 2 * t ^ 2 / (1 + t ^ 2) := by rw [hκd, hC]; field_simp; ring
-    rw [this, div_le_iff₀ T]; nlinarith
-  have sσ : s ≤ 2 * σ := div_le_self (by positivity) (by nlinarith)
-  have s1 : s < 1 := by linarith
-  have σs : σ * s < σ := by nlinarith
-  obtain ⟨hnear, hoff⟩ := near C S c s (2 * w * (σ * s)) (by rw [abs_sub_comm, abs_of_pos hκ]; linarith)
-    (by rw [abs_of_pos S0]; linarith) (by rw [abs_sub_comm, c1, abs_of_pos c2]; linarith)
-    (by rw [abs_of_pos s0]; linarith) (by
-      rw [abs_of_pos (by positivity)]
-      have := mul_lt_mul_of_pos_left σs pw
-      nlinarith)
-  have YX : ⟪Y, X⟫ = 0 := by rw [real_inner_comm]; exact H.XY
-  have ZX : ⟪Z, X⟫ = 0 := by rw [real_inner_comm]; exact H.XZ
-  have ZY : ⟪Z, Y⟫ = 0 := by rw [real_inner_comm]; exact H.YZ
-  refine ⟨_, frameMat_mem_SO3 X (C • Y + S • Z) H.XX ?_ ?_, _, _, frameMat_mem_SO3 (c • X + s • Z) Y ?_ H.YY ?_,
-    hnear, hoff, ?_⟩
-  · simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, H.YY, H.ZZ, H.YZ, ZY]
-    linear_combination hCS
-  · simp only [inner_add_right, real_inner_smul_right, H.XY, H.XZ]; ring
-  · simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, H.XX, H.ZZ, H.XZ, ZX]
-    linear_combination hcs
-  · simp only [inner_add_left, real_inner_smul_left, H.XY, ZY]; ring
-  refine passage H P hg (C := C) (S := S) (c := c) (s := s) (δ := 2 * w * (σ * s)) hcs C0 c0 s0 ?_ ?_ ?_
-    (CS _ _ b0 μq).1 (CS _ _ b3 μp).1 (CS _ _ bk μq).1 (CS _ _ bk μm).1 (CS _ _ bk μp).2 (CS _ _ bk μr).2 S0.le
-    (by linarith)
-  · rw [c1]; linarith
-  · have := mul_le_mul_of_nonneg_right σ2 s0.le
-    have h : 0 < κ * h3 * s := by positivity
-    nlinarith
-  · rw [c1]
-    have := mul_lt_mul_of_pos_left c3 pw
-    linarith
+  obtain ⟨η, hη, hCη, y1, y2, y3⟩ := (ev_self.and (hC.and
+    ((ev_pos (f := fun η => p - 2 * (η * h0)) (by fun_prop) (by simpa using pp)).and
+    ((ev_pos (f := fun η => q - η * h0) (by fun_prop) (by simpa using pq)).and
+      (ev_pos (f := fun η => q - η * h3) (by fun_prop) (by simpa using pq)))))).exists
+  obtain ⟨t, ht⟩ : ∃ t, t = η * h0 / 2 := ⟨_, rfl⟩
+  obtain ⟨a, ha⟩ : ∃ a, a = η / 2 + 5 * h0 / p := ⟨_, rfl⟩
+  have hη0 : 0 < η * h0 := mul_pos hη p0
+  have t0 : 0 < t := by linarith
+  have sq : p * (a * h0 - t) = 5 * h0 ^ 2 := by rw [ha, ht]; field_simp; ring
+  obtain ⟨ε, hε, hc, e1, e2, e3, e4, e5, e6, e7, e8, e9⟩ := (ev_self.and (hCη.and
+    ((ev_pos (f := fun ε => w * η * p + ε * t * (p - r)) (by fun_prop) (by simp; positivity)).and
+    ((ev_pos (f := fun ε => w * η * q + ε * t * (q - m)) (by fun_prop) (by simp; positivity)).and
+    ((ev_pos (f := fun ε => w * (η * r + ε * (η * a - 1) * w) - (p - r) * (ε ^ 2 * a * w - ε * t)) (by fun_prop)
+      (by simp; positivity)).and
+    ((ev_pos (f := fun ε => w * (η * m - ε * (η * a - 1) * w) - (q - m) * (ε ^ 2 * a * w - ε * t)) (by fun_prop)
+      (by simp; positivity)).and
+    ((ev_pos (f := fun ε => t - ε * a * w) (by fun_prop) (by simpa using t0)).and
+    ((ev_pos (f := fun ε => w * (p - η * h0) + ε * h0 * (p - r)) (by fun_prop)
+      (by simpa using mul_pos pw (show 0 < p - η * h0 by linarith))).and
+    ((ev_pos (f := fun ε => w * (q + η * h0) - ε * h0 * (m - q)) (by fun_prop) (by simp; positivity)).and
+    ((ev_pos (f := fun ε => w * (η * h3 + p) - (p - r) * ε * h3) (by fun_prop) (by simp; positivity)).and
+      (ev_pos (f := fun ε => w * (q - η * h3) - (q + r) * ε * h3) (by fun_prop)
+        (by simpa using mul_pos pw y3)))))))))))).exists
+  exact ⟨ε, η, a, t, hc, certs P hV hε hη (by linarith) (by linarith) (by linarith)
+    (by rw [sq]; have := pow_pos p0 2; linarith) e1 e2 e3 e4 e5 e6 e7 e8 e9⟩
 
-/-- `g ≤ w`: the solid is locally Rupert (`level_near`). -/
-theorem level (H : Crd x X Y Z a b d h0 h3 p q w m r g k) (P : PosS2 h0 h3 p q w m r g k) (hg : g ≤ w) :
-    IsLocallyRupert (univ.image x) := fun _ hε => level_near H P hg hε
+theorem view_ne (ε η : ℝ) : (!₂[ε, η, 1] : ℝ³) ≠ 0 := fun h => by
+  simpa using congrArg (fun v : ℝ³ => v 2) h
+
+/-- The standard solid, `0 < k`. -/
+theorem pt_pos (P : PosS2 h0 h3 p q w m r g k) (hg : g ≤ w) (hk : 0 < k) :
+    HasInwardMotion (univ.image (pt h0 h3 p q w m r g k)) := by
+  have hV : ∀ i, i ≠ 1 → pt h0 h3 p q w m r g k i ∈ univ.image (pt h0 h3 p q w m r g k) := fun i _ =>
+    mem_image_of_mem _ (mem_univ i)
+  obtain ⟨ε, η, a, t, h1, h⟩ := exists_certs P hV (cert1 P hV hg hk)
+  refine hasInwardMotion_of_tiltCert _ _ (view_ne ε η) !₂[1, ε * a, -ε] !₂[-(ε * t), 0, 0] fun x hx => ?_
+  obtain ⟨i, -, rfl⟩ := mem_image.1 hx
+  by_cases hi : i = 1
+  · rw [hi]; exact h1 _ _
+  · exact h i hi
+
+/-- The standard solid, `k = 0`: the vertex 1 lies in the trapezoid 4625. -/
+theorem pt_zero (P : PosS2 h0 h3 p q w m r g 0) (hg : g ≤ w) :
+    HasInwardMotion (univ.image (pt h0 h3 p q w m r g 0)) := by
+  set f := pt h0 h3 p q w m r g 0 with hf
+  have hV : ∀ i, i ≠ 1 → f i ∈ (univ.erase 1).image f := fun i hi =>
+    mem_image_of_mem _ (mem_erase.2 ⟨hi, mem_univ i⟩)
+  obtain ⟨ε, η, a, t, -, h⟩ := exists_certs P hV (C := fun _ _ => True) (by simp)
+  have hW : HasInwardMotion ((univ.erase 1).image f) := by
+    refine hasInwardMotion_of_tiltCert _ _ (view_ne ε η) !₂[1, ε * a, -ε] !₂[-(ε * t), 0, 0] fun x hx => ?_
+    obtain ⟨i, hi, rfl⟩ := mem_image.1 hx
+    exact h i (mem_erase.1 hi).1
+  refine (hasInwardMotion_congr_hull ?_).1 hW
+  refine Set.Subset.antisymm (convexHull_mono (by exact_mod_cast image_subset_image (erase_subset _ _))) ?_
+  refine convexHull_min (fun x hx => ?_) (convex_convexHull ℝ _)
+  obtain ⟨i, -, rfl⟩ := mem_image.1 (mem_coe.1 hx)
+  have S : ∀ i, i ≠ 1 → f i ∈ convexHull ℝ (((univ.erase 1).image f : Finset ℝ³) : Set ℝ³) := fun i hi =>
+    subset_convexHull ℝ _ (mem_coe.2 (hV i hi))
+  by_cases hi : i = 1
+  swap
+  · exact S i hi
+  subst hi
+  obtain ⟨p0, p3, pp, pq, pw, pg, pm, pr⟩ := P
+  have K := convex_convexHull ℝ (((univ.erase 1).image f : Finset ℝ³) : Set ℝ³)
+  have hpq := add_pos pp pq
+  have hmr := add_pos pm pr
+  have hA := K (S 4 (by decide)) (S 5 (by decide)) (div_pos pq hpq).le (div_pos pp hpq).le (by field_simp; ring)
+  have hB := K (S 6 (by decide)) (S 2 (by decide)) (div_pos pm hmr).le (div_pos pr hmr).le (by field_simp)
+  have hC := K hA hB (show 0 ≤ 1 - g / w by rw [sub_nonneg, div_le_one pw]; exact hg) (div_pos pg pw).le (by ring)
+  convert hC using 1
+  ext j; fin_cases j <;> simp [hf, pt] <;> field_simp <;> ring
+
+/-- The half-turn about the first axis. -/
+theorem turn_mem : (!![1, 0, 0; 0, -1, 0; 0, 0, -1] : Matrix (Fin 3) (Fin 3) ℝ) ∈ SO3 := by
+  rw [Matrix.mem_specialOrthogonalGroup_iff, Matrix.mem_orthogonalGroup_iff]
+  constructor
+  · ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three]
+  · simp [Matrix.det_fin_three]
+
+theorem image_comp (f : Fin 7 → ℝ³) (s : Equiv.Perm (Fin 7)) : univ.image (f ∘ s) = univ.image f := by
+  rw [← image_image, image_univ_equiv]
+
+/-- The standard solid. -/
+theorem pt_hasInwardMotion (P : PosS2 h0 h3 p q w m r g k) (hg : g ≤ w) :
+    HasInwardMotion (univ.image (pt h0 h3 p q w m r g k)) := by
+  rcases lt_trichotomy k 0 with hk | rfl | hk
+  · refine hasInwardMotion_of_hasInwardMotion_image_rotation _ turn_mem _ ?_
+    have P' : PosS2 h3 h0 q p w r m g (-k) := ⟨P.h3, P.h0, P.q, P.p, P.w, P.g, P.r, P.m⟩
+    have e : (univ.image (pt h0 h3 p q w m r g k)).image
+        (!![1, 0, 0; 0, -1, 0; 0, 0, -1] : Matrix (Fin 3) (Fin 3) ℝ).toEuclideanLin =
+        univ.image (pt h3 h0 q p w r m g (-k)) := by
+      rw [image_image, ← image_comp _ (Equiv.swap 0 3 * Equiv.swap 4 5 * Equiv.swap 2 6)]
+      congr 1
+      funext i
+      fin_cases i <;> ext j <;> fin_cases j <;>
+        simp [pt, Matrix.toLpLin_apply, dotProduct, Fin.sum_univ_three, Equiv.swap_apply_def]
+    rw [e]
+    exact pt_pos P' hg (by linarith)
+  · exact pt_zero P hg
+  · exact pt_pos P hg hk
+
+/-- A solid that a rotation and a shift take to a standard one. -/
+theorem of_frame {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R ∈ SO3) (c : ℝ³) (s : Equiv.Perm (Fin 7))
+    (P : PosS2 h0 h3 p q w m r g k) (hg : g ≤ w)
+    (h : ∀ i, c + R.toEuclideanLin (x i) = pt h0 h3 p q w m r g k (s i)) : HasInwardMotion (univ.image x) := by
+  refine hasInwardMotion_of_hasInwardMotion_image_rotation R hR _ (hasInwardMotion_of_hasInwardMotion_image_add c _ ?_)
+  rw [image_image, image_image, show ((c + ·) ∘ R.toEuclideanLin) ∘ x = pt h0 h3 p q w m r g k ∘ s from funext h, image_comp]
+  exact pt_hasInwardMotion P hg
+
+/-- **Stratum S2, `g ≤ w`**: the solid has an inward motion. -/
+theorem level (H : Crd x X Y Z a b d h0 h3 p q w m r g k)
+    (P : PosS2 h0 h3 p q w m r g k) (hg : g ≤ w) : HasInwardMotion (univ.image x) := by
+  have hx : ⟪X, cross X Y⟫ = 0 := by simp [cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
+  have hy : ⟪Y, cross X Y⟫ = 0 := by simp [cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
+  have hL : ⟪cross X Y, cross X Y⟫ = ⟪X, X⟫ * ⟪Y, Y⟫ - ⟪X, Y⟫ ^ 2 := by
+    simp only [cross, PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial]
+    simp; ring
+  obtain ⟨D, hD⟩ : ∃ D, D = ⟪Z, cross X Y⟫ := ⟨_, rfl⟩
+  have hc : cross X Y = D • Z := by
+    have := H.ex (cross X Y)
+    rwa [hx, hy, ← hD, zero_smul, zero_smul, zero_add, zero_add] at this
+  have D2 : D * D = 1 := by
+    rw [H.XX, H.YY, H.XY, hc, real_inner_smul_left, real_inner_smul_right, H.ZZ] at hL
+    linarith
+  have hR := frameMat_mem_SO3 X Y H.XX H.YY H.XY
+  have co : ∀ v, (frameMat X Y).toEuclideanLin v = !₂[⟪X, v⟫, ⟪Y, v⟫, D * ⟪Z, v⟫] := by
+    intro v
+    have h3 : D * ⟪Z, v⟫ = ⟪cross X Y, v⟫ := by rw [hc, real_inner_smul_left]
+    rw [h3]
+    ext i
+    fin_cases i <;>
+      simp [frameMat, Matrix.toLpLin_apply, dotProduct, Fin.sum_univ_three, PiLp.inner_apply] <;> ring
+  rcases mul_self_eq_one_iff.1 D2 with hD1 | hD1
+  · refine of_frame hR !₂[-a, -b, -d] (Equiv.refl _) P hg fun i => ?_
+    rw [co, hD1, H.cX, H.cY, H.cZ]
+    fin_cases i <;> ext j <;> fin_cases j <;> simp [pt]
+  · have P' : PosS2 h3 h0 p q w m r g (-k) := ⟨P.h3, P.h0, P.p, P.q, P.w, P.g, P.m, P.r⟩
+    refine of_frame hR !₂[-a, -b, d] (Equiv.swap 0 3) P' hg fun i => ?_
+    rw [co, hD1, H.cX, H.cY, H.cZ]
+    fin_cases i <;> ext j <;> fin_cases j <;> simp [pt, Equiv.swap_apply_def]
 
 /-- A view with strict facings, except for facets that are edge-on and strict at the second level, lies in the closure
 of an open cell. -/
@@ -897,7 +870,7 @@ theorem s2_rupert (F : S0xFac 9 s0x_S24 x) (h25 : ⟪x 3 - x 0, x 5 - x 2⟫ = 0
     rw [h, real_inner_comm X, real_inner_comm Y, real_inner_comm Z]
     simp only [inner_sub_right]; ring
   rcases le_or_gt (⟪X, x 1⟫ - ⟪X, x 0⟫) (⟪X, x 2⟫ - ⟪X, x 0⟫) with hg | hg
-  · exact level H P hg
+  · exact (level H P hg).isLocallyRupert
   · rw [prod] at hob hac
     rw [Y1] at hob
     rw [X6, Y1, Z6] at hac
