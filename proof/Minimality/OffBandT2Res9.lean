@@ -347,7 +347,7 @@ def OffBandT2Residual9 : Prop :=
             J52Tie x) ∧
           (ResB2T x s ∨
             (ResJ0b F s ∧ Q45S2AdjJ0 x (x 3 - x 4) (x 4 - x 0) ∧
-              ¬ J0TiltOK F (x 3 - x 4) (x 4 - x 0))))) → ¬ IsRupert (univ.image x) →
+              ¬ J0TiltOK F (x 3 - x 4) (x 4 - x 0))))) → ¬ IsLocallyRupert (univ.image x) →
       (CellA5 (shY (frameY x 1 0 2 6)) ∨ CellA8 (shY (frameY x 1 0 2 6)) ∨
           ∃ lam, CertOK9 (shY (frameY x 1 0 2 6)) lam)
 
@@ -370,7 +370,7 @@ theorem residual8_of_residual9 (h : OffBandT2Residual9) : OffBandT2Residual8 := 
   · exact (hnB (Or.inl hB)).elim
   have C := tailCtx_of hdom hT
   have hσ' : F.f 8 (x 2) = F.f 8 (x 5) := by unfold sigma542 at hσ; linarith
-  exact absurd (T24.EM.isRupert_of_lexAny F
+  exact absurd (T24.EM.isLocallyRupert_of_lexAny F
     (lexAny_f4tie_J F C.hx3 hs1 C.ht hσ' h4t C.hE hA hNT (fun e => hnB (Or.inr e)))) hNR
 
 end Res9

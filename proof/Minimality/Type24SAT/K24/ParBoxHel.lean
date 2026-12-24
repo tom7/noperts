@@ -78,7 +78,7 @@ theorem box_hel {L c y2 y6 xi ze b r : ℝ} (hL : 0 < L) (hc : 0 < c) (hy6 : 0 <
     (h : ∀ i : Fin 7, i ≠ 0 →
       LexTiltCert (univ.image (boxCfg L c y2 y6 xi ze b)) !₂[-L, 0, 0] !₂[0, -r, -1] 0 ω τ
         (boxCfg L c y2 y6 xi ze b i)) :
-    IsRupert (univ.image (boxCfg L c y2 y6 xi ze b)) := by
+    IsLocallyRupert (univ.image (boxCfg L c y2 y6 xi ze b)) := by
   have hD : 0 < hD (boxCfg L c y2 y6 xi ze b) 4 0 3 6 := by
     simp only [hD, Minimality.Split.det3, boxCfg]
     simp

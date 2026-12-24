@@ -752,10 +752,10 @@ theorem tail_cuts {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F
   have eA := TailK2Wire.Acell_eq C.facts
   have hD : 0 ≤ TailK2Wire.Dcls x := by
     by_contra h
-    exact hR (TailClassALits.isRupert_tailA' C ⟨hfac, not_le.1 h⟩ hL)
+    exact hR (TailClassALits.isLocallyRupert_tailA' C ⟨hfac, not_le.1 h⟩ hL)
   refine ⟨eD ▸ hD, fun h0 => ?_, fun ⟨hJ, hK⟩ => ?_⟩
   · by_contra hap
-    exact hR (TailTies.isRupert_tailA0' C ⟨hfac, (eD.trans h0).le⟩ (not_le.1 hap) hL)
+    exact hR (TailTies.isLocallyRupert_tailA0' C ⟨hfac, (eD.trans h0).le⟩ (not_le.1 hap) hL)
   · exact hR (TailTies.tailK2_closed0' C ⟨hfac, hD⟩ ⟨eA ▸ hJ, hK⟩)
 
 end Tail

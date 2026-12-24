@@ -100,8 +100,8 @@ theorem close36' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hx : Function.I
     (hcov : ∀ w : ℝ³, (∀ a b, 0 < ⟪x b - x a, x 3 - x 6⟫ → 0 < ⟪x b - x a, w⟫) →
       (∀ a b, a ≠ b → ⟪x b - x a, w⟫ ≠ 0) →
       ∃ I ∈ T, DepthSepZ (fun i => ⟪x (I.c i), w⟫) I.a I.b) :
-    IsRupert (Finset.univ.image x) := by
-  refine isRupert_edgeOn_closedTie' F hx (u := x 3 - x 6)
+    IsLocallyRupert (Finset.univ.image x) := by
+  refine isLocallyRupert_edgeOn_closedTie' F hx (u := x 3 - x 6)
     ∅ {7, 8} ?_ ?_ (x 1 - x 6) ?_ T hT ?_ ?_ ?_ hpp hcov
   · intro t ht; simp at ht
   · intro t ht

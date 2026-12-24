@@ -11,10 +11,10 @@ public import Minimality.Sym24Transport
 /-!
 # Type 24, off `OB1`: the class clauses of the single core ALL
 
-The core `ALL` (`LinkALL`) refutes "type 24, `[0126] < 0`, some face angle at `1` acute, not Rupert" from the clauses of this file.
-Each is true of a shape that is not Rupert, because its negation is a stratum with a hand proof:
+The core `ALL` (`LinkALL`) refutes "type 24, `[0126] < 0`, some face angle at `1` acute, not locally Rupert" from the clauses of this file.
+Each is true of a shape that is not locally Rupert, because its negation is a stratum with a hand proof:
 * `clauseOB1`: some face angle at `1` is acute (the only hypothesis);
-* `clauseStrE`, `clauseStrC`: the parallel stratum (`Par.isRupert_par`);
+* `clauseStrE`, `clauseStrC`: the parallel stratum (`Par.isLocallyRupert_par`);
 * `clauseCS`, `clauseLV`: a cube corner at `5` (`Cube5.csl5_strict`, `Cube5.csl5_level`), and the images under `pi24`;
 * `clauseS2`: `03` orthogonal to the plane `2456`, `01` orthogonal to `26` (`S2.s2_rupert`), and the image.
 The views are the edges `0 = 01`, `2 = 03`, `3 = 04`, `4 = 05`, `6 = 12`, `10 = 16`, `13 = 25`, `14 = 26`, `15 = 34`, `16 = 35`, `19 = 46`.
@@ -108,10 +108,10 @@ private theorem not_holds {g : Geo} {C : List LitW} (h : ¬ HoldsW (rhoW g) C) :
     ∀ l ∈ C, evalW (rhoW g) l = false := fun l hl => by
   by_contra hc; exact h ⟨l, hl, by simpa using hc⟩
 
-/-! ### The clauses hold for a shape that is not Rupert -/
+/-! ### The clauses hold for a shape that is not locally Rupert -/
 
 /-- `clauseCS` holds. -/
-private theorem clauseCS_true (F : S0xFac 9 s0x_S24 x) (hR : ¬ IsRupert (univ.image x)) : HoldsW (rhoW (geoF F)) clauseCS := by
+private theorem clauseCS_true (F : S0xFac 9 s0x_S24 x) (hR : ¬ IsLocallyRupert (univ.image x)) : HoldsW (rhoW (geoF F)) clauseCS := by
   by_contra hn
   have h := not_holds hn
   obtain ⟨v0, v2, v3, v4, v6, v10, v13, v14, v15, v16, v19⟩ := vvs F
@@ -132,7 +132,7 @@ private theorem clauseCS_true (F : S0xFac 9 s0x_S24 x) (hR : ¬ IsRupert (univ.i
     (by simp only [SignSAT.inn3, PiLp.sub_apply] at a13_14 ⊢; linarith) (by simp only [SignSAT.inn3, PiLp.sub_apply] at a15_16 ⊢; linarith))
 
 /-- `clauseCS'` holds. -/
-private theorem clauseCS'_true (F : S0xFac 9 s0x_S24 x) (hR : ¬ IsRupert (univ.image x)) : HoldsW (rhoW (geoF F)) clauseCS' := by
+private theorem clauseCS'_true (F : S0xFac 9 s0x_S24 x) (hR : ¬ IsLocallyRupert (univ.image x)) : HoldsW (rhoW (geoF F)) clauseCS' := by
   by_contra hn
   have h := not_holds hn
   obtain ⟨v0, v2, v3, v4, v6, v10, v13, v14, v15, v16, v19⟩ := vvs F
@@ -148,7 +148,7 @@ private theorem clauseCS'_true (F : S0xFac 9 s0x_S24 x) (hR : ¬ IsRupert (univ.
   rw [v14, v19] at a14_19
   have a15_16 := tq_neg F (e := 15) (f := 16) (by decide) h
   rw [v15, v16] at a15_16
-  exact hR (T24.Sym.isRupert_of_comp_pi24 (Cube5.csl5_strict (T24.Sym.sym24 F) (H24.SAT.inj_of_fac (T24.Sym.sym24 F))
+  exact hR (T24.Sym.isLocallyRupert_of_comp_pi24 (Cube5.csl5_strict (T24.Sym.sym24 F) (H24.SAT.inj_of_fac (T24.Sym.sym24 F))
     (by show ⟪x 6 - x 4, x 0 - x 4⟫ = 0; simp only [SignSAT.inn3, PiLp.sub_apply] at a3_19 ⊢; linarith) 
     (by show ⟪x 3 - x 4, x 0 - x 4⟫ = 0; simp only [SignSAT.inn3, PiLp.sub_apply] at a3_15 ⊢; linarith) 
     (by show ⟪x 6 - x 4, x 3 - x 4⟫ = 0; simp only [SignSAT.inn3, PiLp.sub_apply] at a15_19 ⊢; linarith) 
@@ -157,7 +157,7 @@ private theorem clauseCS'_true (F : S0xFac 9 s0x_S24 x) (hR : ¬ IsRupert (univ.
     (by show 0 < ⟪x 5 - x 3, x 3 - x 4⟫; simp only [SignSAT.inn3, PiLp.sub_apply] at a15_16 ⊢; linarith)))
 
 /-- `clauseLV` holds. -/
-private theorem clauseLV_true (F : S0xFac 9 s0x_S24 x) (hR : ¬ IsRupert (univ.image x)) : HoldsW (rhoW (geoF F)) clauseLV := by
+private theorem clauseLV_true (F : S0xFac 9 s0x_S24 x) (hR : ¬ IsLocallyRupert (univ.image x)) : HoldsW (rhoW (geoF F)) clauseLV := by
   by_contra hn
   have h := not_holds hn
   obtain ⟨v0, v2, v3, v4, v6, v10, v13, v14, v15, v16, v19⟩ := vvs F
@@ -182,7 +182,7 @@ private theorem clauseLV_true (F : S0xFac 9 s0x_S24 x) (hR : ¬ IsRupert (univ.i
     (by simp only [SignSAT.inn3, PiLp.sub_apply] at a13_14 ⊢; linarith) (by simp only [SignSAT.inn3, PiLp.sub_apply] at a3_19 ⊢; linarith) (by simp only [SignSAT.inn3, PiLp.sub_apply] at a4_19 ⊢; linarith) (by simp only [SignSAT.inn3, PiLp.sub_apply] at a15_16 ⊢; linarith))
 
 /-- `clauseLV'` holds. -/
-private theorem clauseLV'_true (F : S0xFac 9 s0x_S24 x) (hR : ¬ IsRupert (univ.image x)) : HoldsW (rhoW (geoF F)) clauseLV' := by
+private theorem clauseLV'_true (F : S0xFac 9 s0x_S24 x) (hR : ¬ IsLocallyRupert (univ.image x)) : HoldsW (rhoW (geoF F)) clauseLV' := by
   by_contra hn
   have h := not_holds hn
   obtain ⟨v0, v2, v3, v4, v6, v10, v13, v14, v15, v16, v19⟩ := vvs F
@@ -202,7 +202,7 @@ private theorem clauseLV'_true (F : S0xFac 9 s0x_S24 x) (hR : ¬ IsRupert (univ.
   rw [v3, v13] at a3_13
   have a15_16 := tq_neg F (e := 15) (f := 16) (by decide) h
   rw [v15, v16] at a15_16
-  exact hR (T24.Sym.isRupert_of_comp_pi24 (Cube5.csl5_level (T24.Sym.sym24 F) (H24.SAT.inj_of_fac (T24.Sym.sym24 F))
+  exact hR (T24.Sym.isLocallyRupert_of_comp_pi24 (Cube5.csl5_level (T24.Sym.sym24 F) (H24.SAT.inj_of_fac (T24.Sym.sym24 F))
     (by show ⟪x 6 - x 4, x 0 - x 4⟫ = 0; simp only [SignSAT.inn3, PiLp.sub_apply] at a3_19 ⊢; linarith) 
     (by show ⟪x 3 - x 4, x 0 - x 4⟫ = 0; simp only [SignSAT.inn3, PiLp.sub_apply] at a3_15 ⊢; linarith) 
     (by show ⟪x 6 - x 4, x 3 - x 4⟫ = 0; simp only [SignSAT.inn3, PiLp.sub_apply] at a15_19 ⊢; linarith) 
@@ -213,7 +213,7 @@ private theorem clauseLV'_true (F : S0xFac 9 s0x_S24 x) (hR : ¬ IsRupert (univ.
     (by show 0 < ⟪x 5 - x 3, x 3 - x 4⟫; simp only [SignSAT.inn3, PiLp.sub_apply] at a15_16 ⊢; linarith)))
 
 /-- `clauseS2` holds: as `0-1-2` is obtuse and `01` orthogonal to `26`, the acute angle at `1` is `2-1-6`. -/
-private theorem clauseS2_true (F : S0xFac 9 s0x_S24 x) (hO : ¬ OB1 x) (hR : ¬ IsRupert (univ.image x)) :
+private theorem clauseS2_true (F : S0xFac 9 s0x_S24 x) (hO : ¬ OB1 x) (hR : ¬ IsLocallyRupert (univ.image x)) :
     HoldsW (rhoW (geoF F)) clauseS2 := by
   by_contra hn
   have h := not_holds hn
@@ -244,7 +244,7 @@ private theorem clauseS2_true (F : S0xFac 9 s0x_S24 x) (hO : ¬ OB1 x) (hR : ¬ 
     (by simp only [SignSAT.inn3, PiLp.sub_apply] at a0_6 ⊢; linarith) ac)
 
 /-- `clauseS2'` holds: as `0-1-6` is obtuse and `01` orthogonal to `26`, the acute angle at `1` is `2-1-6`. -/
-private theorem clauseS2'_true (F : S0xFac 9 s0x_S24 x) (hO : ¬ OB1 x) (hR : ¬ IsRupert (univ.image x)) :
+private theorem clauseS2'_true (F : S0xFac 9 s0x_S24 x) (hO : ¬ OB1 x) (hR : ¬ IsLocallyRupert (univ.image x)) :
     HoldsW (rhoW (geoF F)) clauseS2' := by
   by_contra hn
   have h := not_holds hn
@@ -269,7 +269,7 @@ private theorem clauseS2'_true (F : S0xFac 9 s0x_S24 x) (hO : ¬ OB1 x) (hR : ¬
   have ac : 0 < ⟪x 2 - x 1, x 6 - x 1⟫ := by
     by_contra hc
     refine hO ⟨?_, ?_, not_lt.1 hc⟩ <;> simp only [SignSAT.inn3, PiLp.sub_apply] at a0_14 a0_10 ⊢ <;> linarith
-  exact hR (T24.Sym.isRupert_of_comp_pi24 (S2.s2_rupert (T24.Sym.sym24 F)
+  exact hR (T24.Sym.isLocallyRupert_of_comp_pi24 (S2.s2_rupert (T24.Sym.sym24 F)
     (by show ⟪x 3 - x 0, x 4 - x 6⟫ = 0; simp only [SignSAT.inn3, PiLp.sub_apply] at a2_19 ⊢; linarith)
     (by show ⟪x 3 - x 0, x 2 - x 6⟫ = 0; simp only [SignSAT.inn3, PiLp.sub_apply] at a2_14 ⊢; linarith)
     (by show ⟪x 3 - x 0, x 2 - x 5⟫ = 0; simp only [SignSAT.inn3, PiLp.sub_apply] at a2_13 ⊢; linarith)
@@ -278,10 +278,10 @@ private theorem clauseS2'_true (F : S0xFac 9 s0x_S24 x) (hO : ¬ OB1 x) (hR : ¬
     (by show 0 < ⟪x 1 - x 0, x 6 - x 1⟫; simp only [SignSAT.inn3, PiLp.sub_apply] at a0_10 ⊢; linarith)
     (by show 0 < ⟪x 6 - x 1, x 2 - x 1⟫; rw [real_inner_comm]; exact ac)))
 
-/-- **The class clauses hold** for a shape off `OB1` that is not Rupert. -/
-theorem clausesAll_true (F : S0xFac 9 s0x_S24 x) (hO : ¬ OB1 x) (hR : ¬ IsRupert (univ.image x)) :
+/-- **The class clauses hold** for a shape off `OB1` that is not locally Rupert. -/
+theorem clausesAll_true (F : S0xFac 9 s0x_S24 x) (hO : ¬ OB1 x) (hR : ¬ IsLocallyRupert (univ.image x)) :
     ∀ C ∈ clausesAll, HoldsW (rhoW (geoF F)) C := by
-  have hS : ¬ ParStr x F := fun h => hR (T24.Par.isRupert_par F h.1 h.2)
+  have hS : ¬ ParStr x F := fun h => hR (T24.Par.isLocallyRupert_par F h.1 h.2)
   have h1 := clausesOne_true F hO hS
   intro C hC
   simp only [clausesAll, List.mem_cons, List.not_mem_nil, or_false] at hC

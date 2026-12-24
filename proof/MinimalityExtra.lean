@@ -2110,12 +2110,12 @@ def HasFaces (vs : Finset ℝ³) (fs : List (Finset (Fin 7))) : Prop :=
   ∃ x : Fin 7 → ℝ³, Function.Injective x ∧ Finset.univ.image x = vs ∧
     ∀ f ∈ fs, ∃ φ : ℝ³ →ᵃ[ℝ] ℝ, ∀ i, (i ∈ f → φ (x i) = 0) ∧ (i ∉ f → φ (x i) < 0)
 
-/-- **Non-simplicial solids with seven vertices are locally Rupert, with two possible exceptions.**
+/-- **Non-simplicial solids with seven vertices are locally Rupert, with one possible exception.**
 A solid spanned by at most seven points that has a face with more than three corners, and is not of
-type 24 or type 29 (the two lists of faces), has passages arbitrarily close to the trivial position.
+type 29 (the list of faces), has passages arbitrarily close to the trivial position.
 An example is the pyramid over a hexagon. The faces are described as in
-`AnySevenVertexNopertIsSimplicial`. Solids of types 24 and 29 are Rupert as well, but for them the
-proof uses passages that do not come from a first-order motion, and we do not know if they are all
+`AnySevenVertexNopertIsSimplicial`. Solids of type 29 are Rupert as well, but for some of them the
+proof uses passages that are not close to the trivial position, and we do not know if they are all
 locally Rupert. -/
 def NonSimplicialSevenVerticesLocallyRupert : Prop :=
   ∀ vs : Finset ℝ³, vs.card ≤ 7 → (interior (convexHull ℝ (vs : Set ℝ³))).Nonempty →
@@ -2123,8 +2123,6 @@ def NonSimplicialSevenVerticesLocallyRupert : Prop :=
       IsExtreme ℝ (convexHull ℝ (vs : Set ℝ³)) face ∧ (affineSpan ℝ face).finDim = 2 ∧
         Convex ℝ face →
       (face.extremePoints ℝ).ncard ≠ 3 →
-      ¬ HasFaces vs [{0, 1, 2}, {0, 1, 6}, {0, 2, 5}, {0, 3, 4, 5}, {0, 4, 6}, {1, 2, 6},
-        {2, 3, 5}, {2, 3, 6}, {3, 4, 6}] →
       ¬ HasFaces vs [{0, 1, 2}, {0, 1, 5}, {0, 2, 3}, {0, 3, 5}, {1, 2, 4}, {1, 4, 5, 6},
         {2, 3, 4}, {3, 4, 6}, {3, 5, 6}] →
       IsLocallyRupert vs
@@ -2378,15 +2376,13 @@ def SevenVertexNopertTypes : Prop :=
     ¬ IsRupert vs →
     IsTricappedTetrahedron vs ∨ IsPentagonalBipyramid vs ∨ IsCappedOctahedron vs
 
-/-- **A solid with at most seven vertices that is not locally Rupert has one of five types**: the
-three types of `SevenVertexNopertTypes`, or one of the two exceptions in
+/-- **A solid with at most seven vertices that is not locally Rupert has one of four types**: the
+three types of `SevenVertexNopertTypes`, or the exception in
 `NonSimplicialSevenVerticesLocallyRupert`. -/
 def SevenVertexLocalNopertTypes : Prop :=
   ∀ vs : Finset ℝ³, vs.card ≤ 7 → (interior (convexHull ℝ (vs : Set ℝ³))).Nonempty →
     ¬ IsLocallyRupert vs →
     IsTricappedTetrahedron vs ∨ IsPentagonalBipyramid vs ∨ IsCappedOctahedron vs ∨
-      HasFaces vs [{0, 1, 2}, {0, 1, 6}, {0, 2, 5}, {0, 3, 4, 5}, {0, 4, 6}, {1, 2, 6},
-        {2, 3, 5}, {2, 3, 6}, {3, 4, 6}] ∨
       HasFaces vs [{0, 1, 2}, {0, 1, 5}, {0, 2, 3}, {0, 3, 5}, {1, 2, 4}, {1, 4, 5, 6},
         {2, 3, 4}, {3, 4, 6}, {3, 5, 6}]
 

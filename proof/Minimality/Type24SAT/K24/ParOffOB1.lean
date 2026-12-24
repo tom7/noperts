@@ -8,8 +8,8 @@ public import Minimality.Type24SAT.K24.ParBox
 /-!
 # Type 24: the parallel-pair stratum
 
-`D` a parallelogram with `E ∥ G` or `C ∥ I` is Rupert: `Minimality.T24.Par.isRupert_par` (class- and `OB1`-free), including
-the box corner `ParBox` (`isRupert_parBox`): `D` a rectangle with `E, G, C, I` all perpendicular to it (`X 2 = 0`,
+`D` a parallelogram with `E ∥ G` or `C ∥ I` is locally Rupert: `Minimality.T24.Par.isLocallyRupert_par` (class- and `OB1`-free), including
+the box corner `ParBox` (`isLocallyRupert_parBox`): `D` a rectangle with `E, G, C, I` all perpendicular to it (`X 2 = 0`,
 `X 6 = |e|²` in the notation of `ParR2`).  The SAT core ONES (`LinkONES`) leaves out exactly this stratum.
 -/
 
@@ -23,7 +23,7 @@ open Minimality Minimality.H21 Minimality.T24.SAT
 variable {x : Fin 7 → ℝ³}
 
 open Minimality.H24K.SAT in
-/-- The `σ`-image of the box corner (the exclusion of `isRupert_parCI`) has `E ∥ G`: `E:23 = 0`
+/-- The `σ`-image of the box corner (the exclusion of `isLocallyRupert_parCI`) has `E ∥ G`: `E:23 = 0`
 (`box_ci` in the `σ` frame). -/
 private theorem eg_of_ciBox (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
     (hC : ⟪F.N 2, x 3 - x 6⟫ = 0)
@@ -37,16 +37,16 @@ private theorem eg_of_ciBox (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0
     hw hs h2 h6
 
 /-- **The parallel-pair stratum of type 24**: `D` a parallelogram (`KD0435 = KD0534 = 0`) and `E ∥ G` (`E:23 = 0`)
-or `C ∥ I` (`C:36 = 0`): Rupert.  No class, `OB1` or acuteness hypothesis. -/
-theorem isRupert_par (F : S0xFac 9 s0x_S24 x)
+or `C ∥ I` (`C:36 = 0`): locally Rupert.  No class, `OB1` or acuteness hypothesis. -/
+theorem isLocallyRupert_par (F : S0xFac 9 s0x_S24 x)
     (hD : det3 (x 0 - x 4) (x 3 - x 5) (F.N 3) = 0 ∧ det3 (x 0 - x 5) (x 3 - x 4) (F.N 3) = 0)
     (hPar : ⟪F.N 4, x 2 - x 3⟫ = 0 ∨ ⟪F.N 2, x 3 - x 6⟫ = 0) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   by_cases hEG : ⟪F.N 4, x 2 - x 3⟫ = 0
   · by_cases hB : ParBox x
-    · exact isRupert_parBox F (par_of_KD F hD) hEG hB
-    · exact isRupert_parEG F hD hEG hB
+    · exact isLocallyRupert_parBox F (par_of_KD F hD) hEG hB
+    · exact isLocallyRupert_parEG F hD hEG hB
   have hCI : ⟪F.N 2, x 3 - x 6⟫ = 0 := hPar.resolve_left hEG
-  exact isRupert_parCI F hD hCI fun hR => hEG (eg_of_ciBox F (par_of_KD F hD) hCI hR)
+  exact isLocallyRupert_parCI F hD hCI fun hR => hEG (eg_of_ciBox F (par_of_KD F hD) hCI hR)
 
 end Minimality.T24.Par

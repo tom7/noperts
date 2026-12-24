@@ -144,7 +144,7 @@ def MidG0SeamRT1 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s
   t = 1 →
   ⟪x 5 - x 0, x 5 - x 2⟫ ≤ 0 → ⟪x 5 - x 0, x 6 - x 0⟫ ≤ 0 →
   ⟪x 0, x 3 - x 2⟫ ≤ ⟪x 3, x 3 - x 2⟫ → ⟪x 0, x 3 - x 2⟫ ≤ ⟪x 4, x 3 - x 2⟫ →
-  ⟪x 1, x 0 - x 6⟫ < ⟪x 2, x 0 - x 6⟫ → IsRupert (univ.image x)
+  ⟪x 1, x 0 - x 6⟫ < ⟪x 2, x 0 - x 6⟫ → IsLocallyRupert (univ.image x)
 
 private theorem midG0SeamRG0_of (o : MidG0SeamRT1) : MidG0SeamRG0 := by
   intro x F s t hM hg h5 h60 hγ _ ha5 ha0 h30 h40 h12
@@ -155,7 +155,7 @@ private theorem midG0SeamRG0_of (o : MidG0SeamRT1) : MidG0SeamRG0 := by
 theorem middle_rupert_6 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (hM : MidShape x F s t) (hg : 0 ≤ gdet x)
     (oR6 : MidG0SeamR.MidG0SeamR6) (oT1 : MidG0SeamRT1) :
-    IsRupert (univ.image x) :=
+    IsLocallyRupert (univ.image x) :=
   MidG0SeamR.middle_rupert_5 hM hg oR6 (midG0SeamRG0_of oT1) MidG0Seam.midG0SeamT056
 
 end Minimality.MidG0SeamT1

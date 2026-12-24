@@ -12,13 +12,13 @@ public import Minimality.Type24SAT.K24.WallCI
 `u₀ = x 2 - x 3` (the ray `E^H = G^H` when `E ∥ G`).  Depths `z i = ⟪x i, u₀⟫`.
 * `eg_decomp`: `E ∥ G` (`⟪N_E, x 2 - x 3⟫ = 0`) and the parallelogram give
   `x 4 - x 0 = -q (x 2 - x 3) + u (x 6 - x 0)` with `0 < q < 1`, `0 < u < 1`.
-* `isRupert_eg_offWall`: if moreover `⟪x 5 - x 0, x 2 - x 3⟫ ≠ 0` (edge `05` not perpendicular to
-  edge `23`), the solid is Rupert: for `< 0` the rim `0 5 3 6` (leaf P0536) has mixed diagonal signs
+* `isLocallyRupert_eg_offWall`: if moreover `⟪x 5 - x 0, x 2 - x 3⟫ ≠ 0` (edge `05` not perpendicular to
+  edge `23`), the solid is locally Rupert: for `< 0` the rim `0 5 3 6` (leaf P0536) has mixed diagonal signs
   at `u₀`, for `> 0` the rim `0 4 6 2 5` (leaf V04625) is robustly unimodal at `u₀`.
   No obtuse, off-OB1 or acute hypothesis.
 * `isRupert_ci_offWall`: the image under `σ = (2 6)(4 5)` (`C ∥ I`, view along `63`, tie `z 4 = z 0`).
-* `isRupert_eg_wall` / `isRupert_ci_wall`: on the wall, with `s = ⟪x 5 - x 0, x 6 - x 0⟫` and
-  `h = ⟪x 6 - x 0, x 2 - x 3⟫`: Rupert if `s < 0`, `h < 0`, or `h, s > 0` (views `d`, `d + t (x 6 - x 0)`,
+* `isLocallyRupert_eg_wall` / `isRupert_ci_wall`: on the wall, with `s = ⟪x 5 - x 0, x 6 - x 0⟫` and
+  `h = ⟪x 6 - x 0, x 2 - x 3⟫`: locally Rupert if `s < 0`, `h < 0`, or `h, s > 0` (views `d`, `d + t (x 6 - x 0)`,
   `d + t (x 0 - x 6)` with the rims `0 5 3 6` and `0 5 3 2 6`).  Open: the wall with `s = 0, h ≥ 0`
   (`D` a rectangle perpendicular to `E` and `G`) or `h = 0, s ≥ 0` (`23` perpendicular to `05` and `06`).
 -/
@@ -197,13 +197,13 @@ theorem eg_decomp (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
   exact ⟨q, u, hq0, hq1, hu0, hu1, hdec⟩
 
 open Minimality.RimCell in
-/-- **Type 24, `D` a parallelogram, `E ∥ G`, off the wall: Rupert.**  `E ∥ G` is stated as
+/-- **Type 24, `D` a parallelogram, `E ∥ G`, off the wall: locally Rupert.**  `E ∥ G` is stated as
 `⟪N_E, x 2 - x 3⟫ = 0` (edge `23` parallel to `E`); the wall is `⟪x 5 - x 0, x 2 - x 3⟫ = 0`
 (edge `05` perpendicular to edge `23`).  One view, `x 2 - x 3`: leaf P0536 on one side, leaf V04625
 on the other. -/
-theorem isRupert_eg_offWall (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
+theorem isLocallyRupert_eg_offWall (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
     (hE : ⟪F.N 4, x 2 - x 3⟫ = 0) (hw : ⟪x 5 - x 0, x 2 - x 3⟫ ≠ 0) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   obtain ⟨q, u, hq0, hq1, hu0, hu1, hdec⟩ := eg_decomp F hP hE
   have IS := F.inner_sub
   have hx := Minimality.H24.SAT.inj_of_fac F
@@ -286,7 +286,7 @@ theorem isRupert_eg_offWall (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0
     have c1 : c0536 1 = 5 := rfl
     have c2 : c0536 2 = 3 := rfl
     have c3 : c0536 3 = 6 := rfl
-    refine isRupert_of_closedCell le_rfl F hx (by decide) cyc0536 hA hle
+    refine isLocallyRupert_of_closedCell le_rfl F hx (by decide) cyc0536 hA hle
       (robUni_four_of_mixed ?_ ⟨(0, 1), by decide, by simp only [c0, c1]; linarith⟩)
     rcases lt_or_ge ⟪x 0, d⟫ ⟪x 6, d⟫ with h6 | h6
     · exact ⟨(0, 3), by decide, by simp only [c0, c3]; linarith⟩
@@ -325,7 +325,7 @@ theorem isRupert_eg_offWall (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0
         · rw [dG]
         · rw [dH]
         · rw [dI]; linarith
-    refine isRupert_of_closedCell (by norm_num) F hx (by decide) cyc04625 hA hle
+    refine isLocallyRupert_of_closedCell (by norm_num) F hx (by decide) cyc04625 hA hle
       (robUni_v5 _ ⟪x 0, d⟫ ⟪x 4, d⟫ ⟪x 6, d⟫ ⟪x 2, d⟫ ⟪x 5, d⟫ rfl rfl rfl rfl rfl (by linarith)
         ?_ ?_ ?_ ?_)
     · intro h; linarith [mul_nonneg (sub_nonneg.2 hu1.le) (sub_nonneg.2 h)]
@@ -336,13 +336,13 @@ theorem isRupert_eg_offWall (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0
 open Minimality.RimCell in
 /-- **The wall `05 ⊥ 23`.**  Type 24, `D` a parallelogram, `E ∥ G`, `⟪x 5 - x 0, x 2 - x 3⟫ = 0`,
 and with `s = ⟪x 5 - x 0, x 6 - x 0⟫`, `h = ⟪x 6 - x 0, x 2 - x 3⟫`: `s < 0`, or `h < 0`, or
-`h > 0` and `s > 0`.  Then Rupert: for `h < 0` leaf P0536 at `d = x 2 - x 3`; for `s < 0` leaf
+`h > 0` and `s > 0`.  Then locally Rupert: for `h < 0` leaf P0536 at `d = x 2 - x 3`; for `s < 0` leaf
 P0536 at `d + t (x 6 - x 0)`; for `h, s > 0` the rim `0 5 3 2 6` at `d + t (x 0 - x 6)` (small `t > 0`). -/
-theorem isRupert_eg_wall (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
+theorem isLocallyRupert_eg_wall (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
     (hE : ⟪F.N 4, x 2 - x 3⟫ = 0) (hw : ⟪x 5 - x 0, x 2 - x 3⟫ = 0)
     (hs : ⟪x 5 - x 0, x 6 - x 0⟫ < 0 ∨ ⟪x 6 - x 0, x 2 - x 3⟫ < 0 ∨
       (0 < ⟪x 6 - x 0, x 2 - x 3⟫ ∧ 0 < ⟪x 5 - x 0, x 6 - x 0⟫)) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   obtain ⟨q, u, hq0, hq1, hu0, hu1, hdec⟩ := eg_decomp F hP hE
   have IS := F.inner_sub
   have hx := Minimality.H24.SAT.inj_of_fac F
@@ -425,7 +425,7 @@ theorem isRupert_eg_wall (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
   · -- s < 0: P0536 at d + t (x 6 - x 0)
     by_cases hh : ⟪x 6 - x 0, d⟫ < 0
     · -- already mixed at d
-      refine isRupert_of_closedCell (u₀ := d) le_rfl F hx (by decide) cyc0536 hAP ?_
+      refine isLocallyRupert_of_closedCell (u₀ := d) le_rfl F hx (by decide) cyc0536 hAP ?_
         (robUni_four_of_mixed ?_ ?_)
       · refine ⟨fun t ht => ?_, fun t ht => ?_⟩
         · simp only [U0536, Finset.mem_insert, Finset.mem_singleton] at ht
@@ -467,7 +467,7 @@ theorem isRupert_eg_wall (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
       · rw [lin]; linarith
       · rw [lin]; linarith
     obtain ⟨t, ⟨h1, h2, h3, h4⟩, ht⟩ := hev.exists
-    refine isRupert_of_closedCell (u₀ := d + t • (x 6 - x 0)) le_rfl F hx (by decide) cyc0536 hAP ?_
+    refine isLocallyRupert_of_closedCell (u₀ := d + t • (x 6 - x 0)) le_rfl F hx (by decide) cyc0536 hAP ?_
       (robUni_four_of_mixed ⟨(2, 3), by decide, ?_⟩ ⟨(0, 1), by decide, ?_⟩)
     · refine ⟨fun r hr => ?_, fun r hr => ?_⟩
       · simp only [U0536, Finset.mem_insert, Finset.mem_singleton] at hr
@@ -485,7 +485,7 @@ theorem isRupert_eg_wall (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
     · simp only [c0, c1]; rw [← inner_sub_left, lin, f05]
       rw [show x 0 - x 5 = -(x 5 - x 0) by abel, inner_neg_left]; linarith [mul_pos ht (neg_pos.2 hs)]
   · -- h < 0: P0536 at d
-    refine isRupert_of_closedCell (u₀ := d) le_rfl F hx (by decide) cyc0536 hAP ?_
+    refine isLocallyRupert_of_closedCell (u₀ := d) le_rfl F hx (by decide) cyc0536 hAP ?_
       (robUni_four_of_mixed ?_ ?_)
     · refine ⟨fun t ht => ?_, fun t ht => ?_⟩
       · simp only [U0536, Finset.mem_insert, Finset.mem_singleton] at ht
@@ -551,7 +551,7 @@ theorem isRupert_eg_wall (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
     have r2 : c05326 2 = 3 := rfl
     have r3 : c05326 3 = 2 := rfl
     have r4 : c05326 4 = 6 := rfl
-    refine isRupert_of_closedCell (u₀ := d + t • (x 0 - x 6)) (by norm_num) F hx (by decide) cyc05326 hAR ?_
+    refine isLocallyRupert_of_closedCell (u₀ := d + t • (x 0 - x 6)) (by norm_num) F hx (by decide) cyc05326 hAR ?_
       (robUni_v5b _ ?_ ?_ ?_)
     · have N60 : ∀ r, ⟪F.N r, x 0 - x 6⟫ = -⟪F.N r, x 6 - x 0⟫ := fun r => by
         rw [show x 0 - x 6 = -(x 6 - x 0) by abel, inner_neg_right]

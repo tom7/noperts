@@ -8,7 +8,7 @@ public import Minimality.Type24SAT.Facets24
 /-!
 # Edge views with an end hidden: the link rim (Lemma E23 of the type 24 band residue)
 
-General part: a closed-cell leaf (`isRupert_of_closedCell`) on a 5-rim whose depths at `u₀` have one
+General part: a closed-cell leaf (`isLocallyRupert_of_closedCell`) on a 5-rim whose depths at `u₀` have one
 valley and one peak: rim positions `0..4`, `z 0` the minimum, `z 0 < z 1`, `z 0 < z 4 < z 3 < z 2`,
 and the tie `z 1 = z 2` excluded (the peak is `2` or `1`).
 

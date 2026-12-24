@@ -30,7 +30,7 @@ noncomputable def Lam2 (x : Fin 7 → ℝ³) : ℝ :=
   (1 - Yf x 3 2) * aD (Yf x) 2 + Yf x 3 2 * aD (Yf x) 6
 
 theorem lam2_neg_close {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
-    (C : TailCtx x F s t) (hL2 : Lam2 x < 0) : IsRupert (univ.image x) :=
+    (C : TailCtx x F s t) (hL2 : Lam2 x < 0) : IsLocallyRupert (univ.image x) :=
   Minimality.TailLam2Neg.tail_lam2_neg_rupert F C.hs C.ht C.hx3
     (T24.TailCerts.frameE_det_ne_of_fac F) hL2 C.hnf
 

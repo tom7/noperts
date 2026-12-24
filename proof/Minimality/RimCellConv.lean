@@ -28,11 +28,11 @@ is the cone of views along which every consecutive triple of the rim turns left 
   are positive is open, and closed because weak positivity in the limit plus
   `edge_pos_of_weak` gives strict positivity.  No turning numbers; connectedness of `[0,1]` only.
 * `isRupert_of_conv_pair`: **(2)**.  `p` interior to a cell `A` (orientation inequalities of the
-  rim `y`), `c ∈ convSet y`, `((Eᵀ E) c) ⬝ᵥ p = 0` (views orthogonal): `E Y` is Rupert.
+  rim `y`), `c ∈ convSet y`, `((Eᵀ E) c) ⬝ᵥ p = 0` (views orthogonal): `E Y` is locally Rupert.
   Generic perturbation of `p` (and `c`, to keep orthogonality) gives distinct depths; the
   equator lemma `isCyclicUnimodal_perp` finishes.
-* `isRupert_of_conv_pair_closure`: **(3)**, the checkable form: `ρ ∈ closure A`,
-  `σ ∈ closure (convSet y)`, `((Eᵀ E) σ) ⬝ᵥ ρ < 0` give Rupert, where `A = cellSet Y y`.
+* `isLocallyRupert_of_conv_pair_closure`: **(3)**, the checkable form: `ρ ∈ closure A`,
+  `σ ∈ closure (convSet y)`, `((Eᵀ E) σ) ⬝ᵥ ρ < 0` give locally Rupert, where `A = cellSet Y y`.
 -/
 
 set_option autoImplicit false
@@ -357,7 +357,7 @@ theorem convSet_combo {k : ℕ} (y : ZMod k → Fin 3 → ℝ) {p c : Fin 3 → 
   · rw [← h]; nlinarith
   · nlinarith [mul_pos h (hc i), mul_nonneg (sub_nonneg.mpr h1) (hp i).le]
 
-/-- The open-cell unimodal view of `isRupert_of_conv_pair_closure` (the checkable form). -/
+/-- The open-cell unimodal view of `isLocallyRupert_of_conv_pair_closure` (the checkable form). -/
 private theorem exists_unimodal_of_conv_pair_closure {k : ℕ} [NeZero k] (hk : 3 ≤ k)
     (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
     (y : ZMod k → Fin 3 → ℝ) (hy : Function.Injective y) (Y : Finset (Fin 3 → ℝ))
@@ -388,15 +388,15 @@ private theorem exists_unimodal_of_conv_pair_closure {k : ℕ} [NeZero k] (hk : 
 
 /-- **(3) of Lemma N, the checkable form.**  If `ρ` is in the closure of the cell `A` of the rim
 `y` and `σ` in the closure of the cone `Conv(R) = convSet y` with `((Eᵀ E) σ) ⬝ᵥ ρ < 0`, then
-`E Y` is Rupert. -/
-theorem isRupert_of_conv_pair_closure {k : ℕ} [NeZero k] (hk : 3 ≤ k)
+`E Y` is locally Rupert. -/
+theorem isLocallyRupert_of_conv_pair_closure {k : ℕ} [NeZero k] (hk : 3 ≤ k)
     (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
     (y : ZMod k → Fin 3 → ℝ) (hy : Function.Injective y) (Y : Finset (Fin 3 → ℝ))
     (hyY : ∀ i, y i ∈ Y) {ρ σ : Fin 3 → ℝ} (hρ : ρ ∈ closure (cellSet Y y))
     (hσ : σ ∈ closure (convSet y)) (hneg : ((Eᵀ * E) *ᵥ σ) ⬝ᵥ ρ < 0) :
-    IsRupert (Y.image (emb E)) := by
+    IsLocallyRupert (Y.image (emb E)) := by
   obtain ⟨q, hqA, hz⟩ := exists_unimodal_of_conv_pair_closure hk E hE y hy Y hyY hρ hσ hneg
-  exact isRupert_of_rimCell_zmod hk E hE y hy Y hyY q
+  exact isLocallyRupert_of_rimCell_zmod hk E hE y hy Y hyY q
     (ne_zero_of_edge hk y q (edge_of_cell hy hyY hqA)) hqA hz
 
 end Minimality.RimCell

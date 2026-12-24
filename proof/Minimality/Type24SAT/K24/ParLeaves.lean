@@ -60,7 +60,7 @@ open Minimality.RimCell in
 /-- **Leaf V01234** (vertex; ray `E^I` in `E ∥ G`). -/
 theorem leaf_V01234 (F : S0xFac 9 s0x_S24 x) {a u : ℝ³} (ha : CellAt F U01234 D01234 a)
     (hu : CellLe F U01234 D01234 u) (hR : RobUni fun i => ⟪x (c01234 i), u⟫) :
-    IsRupert (univ.image x) :=
-  isRupert_of_closedCell (by norm_num) F (Minimality.H24.SAT.inj_of_fac F) (by decide) cyc01234 ha hu hR
+    IsLocallyRupert (univ.image x) :=
+  isLocallyRupert_of_closedCell (by norm_num) F (Minimality.H24.SAT.inj_of_fac F) (by decide) cyc01234 ha hu hR
 
 end Minimality.T24.Par

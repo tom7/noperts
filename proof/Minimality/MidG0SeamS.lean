@@ -83,7 +83,7 @@ def MidG0SeamR6' : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s
   ¬ (frameY x 1 0 2 6 3 0 ≤ frameY x 1 0 2 6 4 0 ∧ frameY x 1 0 2 6 4 1 ≤ frameY x 1 0 2 6 3 1 ∧
      frameY x 1 0 2 6 4 2 ≤ frameY x 1 0 2 6 3 2 ∧
      (frameY x 1 0 2 6 3 0 < frameY x 1 0 2 6 4 0 ∨ frameY x 1 0 2 6 4 2 < frameY x 1 0 2 6 3 2)) →
-  IsRupert (univ.image x)
+  IsLocallyRupert (univ.image x)
 
 /-- Shared setup: the Gram entries and the h-expansions. -/
 private theorem setup {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hO : Minimality.H24K.SAT.OB1 x) :

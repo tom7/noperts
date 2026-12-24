@@ -72,7 +72,7 @@ private theorem ev_parPairFO {k : ℕ} [NeZero k] {p : ZMod k → ℝ³} {u d : 
     simp only [det3_add_smul, h1, zero_add]
     nlinarith [mul_neg_of_pos_of_neg hpos' hε]
 
-theorem isRupert_edgeOn_closedTie' (F : S0xFac m S x) (hx : Function.Injective x) {u : ℝ³}
+theorem isLocallyRupert_edgeOn_closedTie' (F : S0xFac m S x) (hx : Function.Injective x) {u : ℝ³}
     (Zu Zd : Finset (Fin m)) (hZu : ∀ t ∈ Zu, ⟪F.N t, u⟫ = 0) (hZd : ∀ t ∈ Zd, ⟪F.N t, u⟫ = 0)
     (d₀ : ℝ³) (hd₀Z : (∀ t ∈ Zu, 0 < ⟪F.N t, d₀⟫) ∧ ∀ t ∈ Zd, ⟪F.N t, d₀⟫ < 0)
     (T : Set (EdgeInst m n S)) (hT : T.Finite)
@@ -83,7 +83,7 @@ theorem isRupert_edgeOn_closedTie' (F : S0xFac m S x) (hx : Function.Injective x
     (hcov : ∀ w : ℝ³, (∀ a b, 0 < ⟪x b - x a, u⟫ → 0 < ⟪x b - x a, w⟫) →
       (∀ a b, a ≠ b → ⟪x b - x a, w⟫ ≠ 0) →
       ∃ I ∈ T, DepthSepZ (fun i => ⟪x (I.c i), w⟫) I.a I.b) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   set O : Set ℝ³ := {d | ((∀ t ∈ Zu, 0 < ⟪F.N t, d⟫) ∧ ∀ t ∈ Zd, ⟪F.N t, d⟫ < 0) ∧
     ∀ I ∈ T, ParPairFO (fun i => x (I.c i)) u d I.a I.b} with hO
   have hOopen : IsOpen O := by
@@ -158,7 +158,7 @@ theorem isRupert_edgeOn_closedTie' (F : S0xFac m S x) (hx : Function.Injective x
       intro ε' h
       rw [← h, inner_sub_left, sub_pos]
     rw [key ε₁ h₁, key ε hε']
-  refine isRupert_of_cellTilt_depthSep_torque F hx I.hk I.hc (hcyc I hIT)
+  refine isLocallyRupert_of_cellTilt_depthSep_torque F hx I.hk I.hc (hcyc I hIT)
     (ev_cellAt_tilt F (U := I.U) (Dn := I.Dn) ?_ ?_) hds (Or.inr (hdW I hIT))
   · intro t ht
     rcases hU I hIT t ht with h | h
@@ -358,13 +358,13 @@ private theorem pp32d' {x : Fin 7 → ℝ³} {d : ℝ³}
 
 /-- **Seam view-32 closer at `t = 1`** (the tie literals `g1, g2` of the seam cover are first order):
 `kappa = 1 - A - s B > 0`, where `A, B` are the frame coordinates of `x 4 - x 0`. -/
-theorem isRupert_seam_t1_kappa_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+theorem isLocallyRupert_seam_t1_kappa_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hs : 0 < s) (ht : t = 1) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hg : gdet x = 0) (hD : 0 < Delta x)
     (h60 : ⟪x 6, x 3 - x 2⟫ < ⟪x 0, x 3 - x 2⟫)
     (h5 : ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫)
     (hκ : ∀ B A : ℝ, Coord x B A s t → 0 < 1 - A - s * B) :
-    IsRupert (Finset.univ.image x) := by
+    IsLocallyRupert (Finset.univ.image x) := by
   have ht0 : 0 < t := by rw [ht]; norm_num
   obtain ⟨B, A, C, hB, hA0, hA1⟩ := seam_base0 F hs ht0 hx3 hg
   have hk := hκ B A C
@@ -389,7 +389,7 @@ theorem isRupert_seam_t1_kappa_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x
   have h2c := lit1_h2c C ht
   have h2d := lit1_h2d C ht
   obtain ⟨z6, z7, -⟩ := tie32_data F
-  refine isRupert_edgeOn_closedTie' F (EdgeViewLink.inj_of_fac24 F)
+  refine isLocallyRupert_edgeOn_closedTie' F (EdgeViewLink.inj_of_fac24 F)
     (u := x 2 - x 3) {4} {6, 7} ?_ ?_ (x 4 - x 2) ?_ {I32a, I32c, I32d}
     (((Set.finite_singleton _).insert _).insert _) ?_ ?_ ?_ ?_ ?_
   · intro t ht; rw [Finset.mem_singleton] at ht; subst ht; exact fE

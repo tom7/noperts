@@ -211,11 +211,11 @@ private theorem leafIII (hG1 : ⟪F.N 6, x 0 - x 6⟫ = 0) (hG2 : ⟪F.N 6, x 6 
     (h61 : ⟪x 6, x 0 - x 6⟫ < ⟪x 1, x 0 - x 6⟫) (h12 : ⟪x 1, x 0 - x 6⟫ < ⟪x 2, x 0 - x 6⟫)
     (h23 : ⟪x 2, x 0 - x 6⟫ < ⟪x 3, x 0 - x 6⟫) (h34 : ⟪x 3, x 0 - x 6⟫ < ⟪x 4, x 0 - x 6⟫)
     (h40 : ⟪x 4, x 0 - x 6⟫ < ⟪x 0, x 0 - x 6⟫) (h60 : ⟪x 6, x 0 - x 6⟫ < ⟪x 0, x 0 - x 6⟫) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   let U0 : Finset (Fin 9) := {0, 1, 2, 3, 6}
   let Dn0 : Finset (Fin 9) := {4, 5, 7, 8}
   have hcyc : S0xCycUD s0x_S24 c123406 U0 Dn0 := by decide
-  refine LexCell.isRupert_of_lexCell (by norm_num : 4 ≤ 6) F
+  refine LexCell.isLocallyRupert_of_lexCell (by norm_num : 4 ≤ 6) F
     (EdgeViewLink.inj_of_fac24 F) inj_c123406 hcyc (x 0 - x 6) (x 6 - x 4) (x 2 - x 0) ?_ ?_ ?_
   · intro t ht
     simp only [U0, Finset.mem_insert, Finset.mem_singleton] at ht
@@ -258,11 +258,11 @@ private theorem leafII (hG1 : ⟪F.N 6, x 0 - x 6⟫ = 0)
     (h61 : ⟪x 6, x 0 - x 6⟫ < ⟪x 1, x 0 - x 6⟫) (h12 : ⟪x 1, x 0 - x 6⟫ < ⟪x 2, x 0 - x 6⟫)
     (h25 : ⟪x 2, x 0 - x 6⟫ < ⟪x 5, x 0 - x 6⟫) (h35 : ⟪x 3, x 0 - x 6⟫ < ⟪x 5, x 0 - x 6⟫)
     (h43 : ⟪x 4, x 0 - x 6⟫ < ⟪x 3, x 0 - x 6⟫) (h64 : ⟪x 6, x 0 - x 6⟫ < ⟪x 4, x 0 - x 6⟫) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   let U0 : Finset (Fin 9) := {0, 1, 2, 3, 4}
   let Dn0 : Finset (Fin 9) := {5, 6, 7, 8}
   have hcyc : S0xCycUD s0x_S24 c125346 U0 Dn0 := by decide
-  refine LexCell.isRupert_of_lexCell (by norm_num : 4 ≤ 6) F
+  refine LexCell.isLocallyRupert_of_lexCell (by norm_num : 4 ≤ 6) F
     (EdgeViewLink.inj_of_fac24 F) inj_c125346 hcyc (x 0 - x 6) (x 0 - x 5) 0 ?_ ?_ ?_
   · intro t ht
     simp only [U0, Finset.mem_insert, Finset.mem_singleton] at ht
@@ -410,11 +410,11 @@ private theorem leafIa (hF : LexPos3 ⟪F.N 5, x 5 - x 0⟫ ⟪F.N 5, x 4 - x 0�
     (l61 : LexLt3 (Tr199 x 6) (Tr199 x 1)) (l12 : LexLt3 (Tr199 x 1) (Tr199 x 2))
     (l25 : LexLt3 (Tr199 x 2) (Tr199 x 5)) (l53 : LexLt3 (Tr199 x 5) (Tr199 x 3))
     (l43 : LexLt3 (Tr199 x 4) (Tr199 x 3)) (l64 : LexLt3 (Tr199 x 6) (Tr199 x 4)) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   let U0 : Finset (Fin 9) := {5, 6, 7, 8}
   let Dn0 : Finset (Fin 9) := {0, 1, 2, 3, 4}
   have hcyc : S0xCycUD s0x_S24 c125346 U0 Dn0 := by decide
-  refine LexCell.isRupert_of_lexCell (by norm_num : 4 ≤ 6) F
+  refine LexCell.isLocallyRupert_of_lexCell (by norm_num : 4 ≤ 6) F
     (EdgeViewLink.inj_of_fac24 F) inj_c125346 hcyc (x 5 - x 0) (x 4 - x 0) (x 2 - x 3) ?_ ?_ ?_
   · intro t ht
     simp only [U0, Finset.mem_insert, Finset.mem_singleton] at ht
@@ -435,11 +435,11 @@ private theorem leafIb (hF : LexPos3 (-⟪F.N 5, x 5 - x 0⟫) (-⟪F.N 5, x 4 -
     (l62 : LexLt3 (Tr199 x 6) (Tr199 x 2)) (l25 : LexLt3 (Tr199 x 2) (Tr199 x 5))
     (l53 : LexLt3 (Tr199 x 5) (Tr199 x 3)) (l43 : LexLt3 (Tr199 x 4) (Tr199 x 3))
     (l64 : LexLt3 (Tr199 x 6) (Tr199 x 4)) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   let U0 : Finset (Fin 9) := {6, 7, 8}
   let Dn0 : Finset (Fin 9) := {0, 1, 2, 3, 4, 5}
   have hcyc : S0xCycUD s0x_S24 c25346 U0 Dn0 := by decide
-  refine LexCell.isRupert_of_lexCell (by norm_num : 4 ≤ 5) F
+  refine LexCell.isLocallyRupert_of_lexCell (by norm_num : 4 ≤ 5) F
     (EdgeViewLink.inj_of_fac24 F) inj_c25346 hcyc (x 5 - x 0) (x 4 - x 0) (x 2 - x 3) ?_ ?_ ?_
   · intro t ht
     simp only [U0, Finset.mem_insert, Finset.mem_singleton] at ht
@@ -466,11 +466,11 @@ private theorem leafIc (hF : LexPos3 ⟪F.N 5, x 5 - x 0⟫ ⟪F.N 5, x 4 - x 0�
     (l61 : LexLt3 (Tr199 x 6) (Tr199 x 1)) (l12 : LexLt3 (Tr199 x 1) (Tr199 x 2))
     (l25 : LexLt3 (Tr199 x 2) (Tr199 x 5)) (l53 : LexLt3 (Tr199 x 5) (Tr199 x 3))
     (l63 : LexLt3 (Tr199 x 6) (Tr199 x 3)) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   let U0 : Finset (Fin 9) := {5, 6, 7}
   let Dn0 : Finset (Fin 9) := {0, 1, 2, 3, 4, 8}
   have hcyc : S0xCycUD s0x_S24 c12536 U0 Dn0 := by decide
-  refine LexCell.isRupert_of_lexCell (by norm_num : 4 ≤ 5) F
+  refine LexCell.isLocallyRupert_of_lexCell (by norm_num : 4 ≤ 5) F
     (EdgeViewLink.inj_of_fac24 F) inj_c12536 hcyc (x 5 - x 0) (x 4 - x 0) (x 2 - x 3) ?_ ?_ ?_
   · intro t ht
     simp only [U0, Finset.mem_insert, Finset.mem_singleton] at ht
@@ -496,11 +496,11 @@ private theorem leafId (hF : LexPos3 (-⟪F.N 5, x 5 - x 0⟫) (-⟪F.N 5, x 4 -
     (hI : LexPos3 (-⟪F.N 8, x 5 - x 0⟫) (-⟪F.N 8, x 4 - x 0⟫) (-⟪F.N 8, x 2 - x 3⟫))
     (l62 : LexLt3 (Tr199 x 6) (Tr199 x 2)) (l25 : LexLt3 (Tr199 x 2) (Tr199 x 5))
     (l53 : LexLt3 (Tr199 x 5) (Tr199 x 3)) (l63 : LexLt3 (Tr199 x 6) (Tr199 x 3)) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   let U0 : Finset (Fin 9) := {6, 7}
   let Dn0 : Finset (Fin 9) := {0, 1, 2, 3, 4, 5, 8}
   have hcyc : S0xCycUD s0x_S24 c2536 U0 Dn0 := by decide
-  refine LexCell.isRupert_of_lexCell (by norm_num : 4 ≤ 4) F
+  refine LexCell.isLocallyRupert_of_lexCell (by norm_num : 4 ≤ 4) F
     (EdgeViewLink.inj_of_fac24 F) inj_c2536 hcyc (x 5 - x 0) (x 4 - x 0) (x 2 - x 3) ?_ ?_ ?_
   · intro t ht
     simp only [U0, Finset.mem_insert, Finset.mem_singleton] at ht
@@ -532,7 +532,7 @@ private theorem caseI (F : S0xFac 9 s0x_S24 x) {s : ℝ} (hs : 0 < s)
     (hE0 : ⟪F.N 4, x 3 - x 2⟫ = 0) (h5 : ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫)
     (ha5 : ⟪x 5 - x 0, x 5 - x 2⟫ ≤ 0) (ha0 : ⟪x 5 - x 0, x 6 - x 0⟫ ≤ 0)
     (hq : ⟪x 4 - x 0, x 6 - x 0⟫ ≤ 0)
-    (hRes : 1 < s → 0 ≤ ⟪F.N 7, x 5 - x 0⟫) : IsRupert (univ.image x) := by
+    (hRes : 1 < s → 0 ≤ ⟪F.N 7, x 5 - x 0⟫) : IsLocallyRupert (univ.image x) := by
   obtain ⟨al, be, hal, hbe, hsum, hsal, hu, ha, hb, hG4, hG6⟩ := t1_core F hs rfl hx3 hE0 h5 ha5 ha0
   have hx := EdgeViewLink.inj_of_fac24 F
   have ne : ∀ i j : Fin 7, i ≠ j → x i - x j ≠ 0 :=
@@ -730,7 +730,7 @@ private theorem caseII199 (F : S0xFac 9 s0x_S24 x) {s : ℝ} (hs : 0 < s) (hs1 :
     (hq : 0 < ⟪x 4 - x 0, x 6 - x 0⟫)
     (h60 : ⟪x 6, x 3 - x 2⟫ < ⟪x 0, x 3 - x 2⟫)
     (h61 : ⟪x 6, x 0 - x 6⟫ < ⟪x 1, x 0 - x 6⟫) (h12 : ⟪x 1, x 0 - x 6⟫ < ⟪x 2, x 0 - x 6⟫) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   obtain ⟨h66, d35, d34, d40, d64, d60, hG6, hG4⟩ := depth_facts F hs hx3 hE0 h5 ha5 ha0 hq h60
   have h23 := h23_of_z h60
   have hG1 : ⟪F.N 6, x 0 - x 6⟫ = 0 := by
@@ -746,7 +746,7 @@ private theorem caseIII199 (F : S0xFac 9 s0x_S24 x) {s : ℝ} (hs : 0 < s) (hs1 
     (hq : 0 < ⟪x 4 - x 0, x 6 - x 0⟫)
     (h60 : ⟪x 6, x 3 - x 2⟫ < ⟪x 0, x 3 - x 2⟫)
     (h61 : ⟪x 6, x 0 - x 6⟫ < ⟪x 1, x 0 - x 6⟫) (h12 : ⟪x 1, x 0 - x 6⟫ < ⟪x 2, x 0 - x 6⟫) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   obtain ⟨h66, d35, d34, d40, d64, d60, hG6, hG4⟩ := depth_facts F hs hx3 hE0 h5 ha5 ha0 hq h60
   have h23 := h23_of_z h60
   have hn6 : 0 < ⟪x 6 - x 0, x 6 - x 0⟫ :=
@@ -790,8 +790,8 @@ private theorem midG0SeamRT1_of_H (oH : MidG0SeamRT1H) : MidG0SeamRT1 := by
     by_cases hR : (⟪x 5 - x 0, x 2 - x 3⟫ = 0 ∧ ⟪x 5 - x 0, x 6 - x 0⟫ = 0 ∧
         0 ≤ ⟪x 6 - x 0, x 2 - x 3⟫ ∧ ⟪x 2 - x 0, x 4 - x 0⟫ = 0 ∧
         ⟪x 6 - x 0, x 4 - x 0⟫ = ⟪x 4 - x 0, x 4 - x 0⟫)
-    · exact T24.Par.isRupert_box_of_facets F hP hE hR.1 hR.2.1 hR.2.2.2.1 hR.2.2.2.2
-    · exact T24.Par.isRupert_eg_par4 F hP hE hR
+    · exact T24.Par.isLocallyRupert_box_of_facets F hP hE hR.1 hR.2.1 hR.2.2.2.1 hR.2.2.2.2
+    · exact T24.Par.isLocallyRupert_eg_par4 F hP hE hR
   have h61 := h61_of_ob1 hx hO06
   by_cases hq : ⟪x 4 - x 0, x 6 - x 0⟫ ≤ 0
   · exact caseI F hs hx3 hE0 h5 ha5 ha0 hq
@@ -813,7 +813,7 @@ open Finset Minimality Minimality.H21 Minimality.T24 Minimality.T24.SAT Minimali
 theorem middle_rupert_7 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (hM : MidShape x F s t) (hg : 0 ≤ gdet x)
     (oR6 : MidG0SeamR.MidG0SeamR6) (oH : MidG0SeamRT1H) :
-    IsRupert (univ.image x) :=
+    IsLocallyRupert (univ.image x) :=
   MidG0SeamT1.middle_rupert_6 hM hg oR6 (midG0SeamRT1_of_H oH)
 
 end Minimality.MidG0SeamT1B

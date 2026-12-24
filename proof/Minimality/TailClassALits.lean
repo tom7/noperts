@@ -221,9 +221,9 @@ private theorem classALits_of {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s 
       pBj1 := pBj1_of H C.hA4 hr1 hnD
       pBj3 := pBj3_of H hq1 hL }
 
-theorem isRupert_tailA' {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
+theorem isLocallyRupert_tailA' {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (C : TailCtx x F s t) (hA : ClassA x F) (hL : 0 ≤ LamD (Yf x)) :
-    IsRupert (Finset.univ.image x) :=
-  isRupert_tailA C hA (classALits_of C hA hL)
+    IsLocallyRupert (Finset.univ.image x) :=
+  isLocallyRupert_tailA C hA (classALits_of C hA hL)
 
 end Minimality.TailClassALits

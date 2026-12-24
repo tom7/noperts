@@ -9,7 +9,7 @@ public import Minimality.MidQuad2
 # Plugging `T056Obtuse` into `MidAssembly`
 
 Derives `al2, be2, ga2, P` and all three `RobUniLex` hypotheses of
-`T056Obtuse.isRupert_T056_obtuse` directly from `Facts`, `1 < b3`, `0 < gdet`,
+`T056Obtuse.isLocallyRupert_T056_obtuse` directly from `Facts`, `1 < b3`, `0 < gdet`,
 `MidT056` (`⟪x 5 - x 0, x 3 - x 2⟫ = 0`, `⟪x 6 - x 0, x 3 - x 2⟫ = 0`), and
 `¬ MidAcute` (`0 ≤ ⟪x 2 - x 5, x 5 - x 0⟫`, `0 ≤ ⟪x 2 - x 6, x 6 - x 0⟫`).
 -/
@@ -196,7 +196,7 @@ private theorem midT056Obtuse_of_coeffs {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_
     (hT5 : ⟪x 5 - x 0, x 3 - x 2⟫ = 0)
     (hT6 : ⟪x 6 - x 0, x 3 - x 2⟫ = 0)
     (hL2 : 0 ≤ ⟪x 2 - x 6, x 6 - x 0⟫) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   have huF : ⟪F.N 5, x 3 - x 2⟫ < 0 := by
     rw [F.inner_sub, F.zero 5 2 (by decide), sub_zero]
     exact F.neg 5 3 (by decide)
@@ -330,7 +330,7 @@ private theorem midT056Obtuse_of_coeffs {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_
     have : ⟪x 3 - x 2, -u⟫ = -⟪u, u⟫ := by rw [inner_neg_right]
     rw [inner_sub_left] at this
     linarith
-  refine isRupert_T056_obtuse F hal2 hga2_neg hga2_gt hP1 hP2 huF huG huH huI ?_ ?_ ?_
+  refine isLocallyRupert_T056_obtuse F hal2 hga2_neg hga2_gt hP1 hP2 huF huG huH huI ?_ ?_ ?_
   · intro hlt
     refine robUniLex_four_of_mixed ?_ ?_
     · exact ⟨(2, 3), by decide, lexLt3_of_fst_eq_snd_lt hz23_eq hu32_neg⟩
@@ -361,7 +361,7 @@ private theorem midT056Obtuse_of_Y {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x
     (hT5 : ⟪x 5 - x 0, x 3 - x 2⟫ = 0)
     (hT6 : ⟪x 6 - x 0, x 3 - x 2⟫ = 0)
     (hL2 : 0 ≤ ⟪x 2 - x 6, x 6 - x 0⟫) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   have hlift : ∀ {a b c : ℝ} {v : Fin 7},
       a • (Y 5 - Y 0) + b • (Y 6 - Y 0) + c • (Y 3 - Y 2) = Y v - Y 0 →
       a • (x 5 - x 0) + b • (x 6 - x 0) + c • (x 3 - x 2) = x v - x 0 := by
@@ -442,7 +442,7 @@ theorem midT056Obtuse_of_facts {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hT5 : ⟪x 5 - x 0, x 3 - x 2⟫ = 0)
     (hT6 : ⟪x 6 - x 0, x 3 - x 2⟫ = 0)
     (hL2 : 0 ≤ ⟪x 2 - x 6, x 6 - x 0⟫) :
-    IsRupert (univ.image x) :=
+    IsLocallyRupert (univ.image x) :=
   midT056Obtuse_of_Y F (frameY x 1 0 2 6) rfl (facts_of_fac F hs ht hx3) hb3 hg hT5 hT6 hL2
 
 end Minimality.MidT056ObtusePlug

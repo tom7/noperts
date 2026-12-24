@@ -49,7 +49,7 @@ private theorem csl29 (F : S0xFac 9 s0x_S29 x) (J M K : Fin 7) (tg te tf : Fin 9
     (hNj : ∀ i : Fin 7, i.val < 3 → i ∉ s0x_S29 te → ⟪x i - x J, x J - x 6⟫ < 0)
     (q : Fin 7) (hOm : 0 < ⟪x q - x M, x M - x 6⟫) :
     IsRupert (univ.image x) := by
-  refine csl_corner F (inj_of_fac F) 6 J M K tg te tf hJ6 hM6 hK6 hJM hJK hMK hg hKg hte htf ?_ q hOm
+  refine IsLocallyRupert.isRupert <| csl_corner F (inj_of_fac F) 6 J M K tg te tf hJ6 hM6 hK6 hJM hJK hMK hg hKg hte htf ?_ q hOm
   intro i hi hiJ
   by_cases h3 : i.val < 3
   · exact hNj i h3 hi

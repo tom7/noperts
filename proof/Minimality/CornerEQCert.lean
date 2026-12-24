@@ -191,7 +191,7 @@ theorem isRupert_of_neg_leaf (L : ι → EQLeaf Y) (E : Matrix (Fin 3) (Fin 3) �
     IsRupert (Y.image (emb E)) := by
   obtain ⟨i, hneg⟩ := exists_neg_leaf L (Eᵀ * E) (gram_symm E) hpos
   have : NeZero (L i).k := ⟨by have := (L i).hk; omega⟩
-  exact isRupert_of_conv_pair_closure (L i).hk E hE (L i).y (L i).hy Y (L i).hyY (L i).hρ
+  exact IsLocallyRupert.isRupert <| isLocallyRupert_of_conv_pair_closure (L i).hk E hE (L i).y (L i).hy Y (L i).hyY (L i).hρ
     (L i).hσ hneg
 
 private theorem gram_psd (E : Matrix (Fin 3) (Fin 3) ℝ) : (Eᵀ * E).PosSemidef := by

@@ -184,7 +184,7 @@ private theorem q45_half_cell_local {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 
     (s t : ℝ) (hs0 : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
     (hdecomp : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hsign : Q45HalfHyp F s t) :
-    IsRupert (univ.image x) ∨ Q45Special' F := by
+    IsLocallyRupert (univ.image x) ∨ Q45Special' F := by
   set kJ := det3 (x 5 - x 6) (x 2 - x 6) (x 4 - x 6)
   set Ω := det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1)
   have h_om := omega_ne_zero F
@@ -200,7 +200,7 @@ private theorem q45_half_cell_local {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 
             · by_cases hs3 : F.f 3 (x 2) ≠ F.f 3 (x 6)
               · by_cases hs4 : ¬ Q45S4LocusB1 F
                 · by_cases hs2 : ¬ Q45S2LocusB1 x
-                  · exact Or.inl (isRupert_of_faceChordView F (q45_B1 F ha5 s t hs0 ht hst hdecomp hs_lt h6hi htie (not_not.mp hs2) hs3 (not_not.mp hs4)))
+                  · exact Or.inl (isLocallyRupert_of_faceChordView F (q45_B1 F ha5 s t hs0 ht hst hdecomp hs_lt h6hi htie (not_not.mp hs2) hs3 (not_not.mp hs4)))
                   · exact Or.inr (Or.inl ⟨hlex, Or.inr (Or.inr (Or.inr (not_not.mp hs2)))⟩)
                 · exact Or.inr (Or.inl ⟨hlex, Or.inr (Or.inr (Or.inl (not_not.mp hs4)))⟩)
               · exact Or.inr (Or.inl ⟨hlex, Or.inr (Or.inl (not_not.mp hs3))⟩)
@@ -209,7 +209,7 @@ private theorem q45_half_cell_local {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 
           · by_cases hs3 : F.f 3 (x 2) ≠ F.f 3 (x 6)
             · by_cases hs4 : ¬ Q45S4LocusBs1 F
               · by_cases hs2 : ¬ Q45S2LocusBs1 x
-                · exact Or.inl (isRupert_of_faceChordView F (q45_Bs1 F ha5 s t ht hdecomp hs_eq h6hi htie (not_not.mp hs2) hs3 (not_not.mp hs4)))
+                · exact Or.inl (isLocallyRupert_of_faceChordView F (q45_Bs1 F ha5 s t ht hdecomp hs_eq h6hi htie (not_not.mp hs2) hs3 (not_not.mp hs4)))
                 · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (not_not.mp hs2))))))))))))
               · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (Or.inr (Or.inr (Or.inr (Or.inl (not_not.mp hs4))))))))))
             · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (Or.inr (Or.inr (Or.inl (not_not.mp hs3)))))))))
@@ -219,7 +219,7 @@ private theorem q45_half_cell_local {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 
         by_cases hs3 : F.f 3 (x 2) ≠ F.f 3 (x 6)
         · by_cases hs4 : ¬ Q45S4LocusJ0 F
           · by_cases hs2 : ¬ Q45S2LocusJ0_e5 x
-            · exact Or.inl (isRupert_of_faceChordView F (q45_Kplus_s_le_one F ha5 s t hs0 ht hst hdecomp hk_neg hs h6lo (not_not.mp hs2) hs3 (not_not.mp hs4)))
+            · exact Or.inl (isLocallyRupert_of_faceChordView F (q45_Kplus_s_le_one F ha5 s t hs0 ht hst hdecomp hk_neg hs h6lo (not_not.mp hs2) hs3 (not_not.mp hs4)))
             · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (not_not.mp hs2)))))))))
           · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (not_not.mp hs4))))))))
         · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (not_not.mp hs3)))))))
@@ -231,7 +231,7 @@ private theorem q45_half_cell_local {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 
           · by_cases hs3 : F.f 3 (x 2) ≠ F.f 3 (x 6)
             · by_cases hs4 : ¬ Q45S4LocusB2 F
               · by_cases hs2 : ¬ Q45S2LocusB2 x
-                · exact Or.inl (isRupert_of_faceChordView F (q45_B2 F ha34 s t ht hdecomp hs h6hi htie (not_not.mp hs2) hs3 (not_not.mp hs4)))
+                · exact Or.inl (isLocallyRupert_of_faceChordView F (q45_B2 F ha34 s t ht hdecomp hs h6hi htie (not_not.mp hs2) hs3 (not_not.mp hs4)))
                 · exact Or.inr (Or.inr (Or.inl ⟨hlex, Or.inr (Or.inr (Or.inr (not_not.mp hs2)))⟩))
               · exact Or.inr (Or.inr (Or.inl ⟨hlex, Or.inr (Or.inr (Or.inl (not_not.mp hs4)))⟩))
             · exact Or.inr (Or.inr (Or.inl ⟨hlex, Or.inr (Or.inl (not_not.mp hs3))⟩))
@@ -240,7 +240,7 @@ private theorem q45_half_cell_local {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 
         by_cases hs3 : F.f 3 (x 2) ≠ F.f 3 (x 6)
         · by_cases hs4 : ¬ Q45S4LocusJ0 F
           · by_cases hs2 : ¬ Q45S2LocusJ0_e34 x
-            · exact Or.inl (isRupert_of_faceChordView F (q45_Kplus_s_gt_one F ha34 s t hs0 ht hst hdecomp hk_neg hs h6lo (not_not.mp hs2) hs3 (not_not.mp hs4)))
+            · exact Or.inl (isLocallyRupert_of_faceChordView F (q45_Kplus_s_gt_one F ha34 s t hs0 ht hst hdecomp hk_neg hs h6lo (not_not.mp hs2) hs3 (not_not.mp hs4)))
             · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (not_not.mp hs2))))))))))
           · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (not_not.mp hs4))))))))
         · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (not_not.mp hs3)))))))
@@ -249,7 +249,7 @@ private theorem q45_half_cell_local {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 
     by_cases hs3 : F.f 3 (x 2) ≠ F.f 3 (x 6)
     · by_cases hs4 : ¬ Q45S4LocusJ0 F
       · by_cases hs2 : ¬ Q45S2LocusJ0_e5 x
-        · exact Or.inl (isRupert_of_faceChordView F (q45_K0 F hK0_signs.1 hK0_signs.2 s t hs0 ht hst hdecomp hk0 (not_not.mp hs2) hs3 (not_not.mp hs4)))
+        · exact Or.inl (isLocallyRupert_of_faceChordView F (q45_K0 F hK0_signs.1 hK0_signs.2 s t hs0 ht hst hdecomp hk0 (not_not.mp hs2) hs3 (not_not.mp hs4)))
         · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (not_not.mp hs2)))))))))
       · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (not_not.mp hs4))))))))
     · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (not_not.mp hs3)))))))
@@ -264,7 +264,7 @@ private theorem q45_half_cell_local {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 
             · by_cases hs3 : F.f 3 (x 2) ≠ F.f 3 (x 6)
               · by_cases hs4 : ¬ Q45S4LocusC1 F
                 · by_cases hs2 : ¬ Q45S2LocusC1 x
-                  · exact Or.inl (isRupert_of_faceChordView F (q45_C1 F ha4 s t hs0 ht hst hdecomp ht_lt h2hi htie (not_not.mp hs2) hs3 (not_not.mp hs4)))
+                  · exact Or.inl (isLocallyRupert_of_faceChordView F (q45_C1 F ha4 s t hs0 ht hst hdecomp ht_lt h2hi htie (not_not.mp hs2) hs3 (not_not.mp hs4)))
                   · exact Or.inr (Or.inr (Or.inr (Or.inl ⟨hlex, Or.inr (Or.inr (Or.inr (not_not.mp hs2)))⟩)))
                 · exact Or.inr (Or.inr (Or.inr (Or.inl ⟨hlex, Or.inr (Or.inr (Or.inl (not_not.mp hs4)))⟩)))
               · exact Or.inr (Or.inr (Or.inr (Or.inl ⟨hlex, Or.inr (Or.inl (not_not.mp hs3))⟩)))
@@ -273,7 +273,7 @@ private theorem q45_half_cell_local {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 
           · by_cases hs3 : F.f 3 (x 2) ≠ F.f 3 (x 6)
             · by_cases hs4 : ¬ Q45S4LocusCt1 F
               · by_cases hs2 : ¬ Q45S2LocusCt1 x
-                · exact Or.inl (isRupert_of_faceChordView F (q45_Ct1 F ha4 s t hs0 hdecomp ht_eq h2hi htie (not_not.mp hs2) hs3 (not_not.mp hs4)))
+                · exact Or.inl (isLocallyRupert_of_faceChordView F (q45_Ct1 F ha4 s t hs0 hdecomp ht_eq h2hi htie (not_not.mp hs2) hs3 (not_not.mp hs4)))
                 · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (not_not.mp hs2))))))))))))
               · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (not_not.mp hs4)))))))))))
             · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (Or.inr (Or.inr (Or.inl (not_not.mp hs3)))))))))
@@ -287,7 +287,7 @@ private theorem q45_half_cell_local {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 
                 ⟪quad (x 6) (x 4) (x 5) (x 2) i - quad (x 6) (x 4) (x 5) (x 2) j, x 4 - x 0⟫ ≠ 0 ∨
                 ⟪quad (x 6) (x 4) (x 5) (x 2) i - quad (x 6) (x 4) (x 5) (x 2) j, x 5 - x 0⟫ ≠ 0 := by
                 intro i j hij; exact ((not_not.mp hs2) i j hij).symm
-              exact Or.inl (isRupert_of_faceChordView F (q45_Kminus_t_le_one F ha4 s t hs0 ht hst hdecomp hk_pos ht1_le h2lo hs2' hs3 (not_not.mp hs4)))
+              exact Or.inl (isLocallyRupert_of_faceChordView F (q45_Kminus_t_le_one F ha4 s t hs0 ht hst hdecomp hk_pos ht1_le h2lo hs2' hs3 (not_not.mp hs4)))
             · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (not_not.mp hs2)))))))))
           · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (not_not.mp hs4))))))))
         · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (not_not.mp hs3)))))))
@@ -299,7 +299,7 @@ private theorem q45_half_cell_local {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 
           · by_cases hs3 : F.f 3 (x 2) ≠ F.f 3 (x 6)
             · by_cases hs4 : ¬ Q45S4LocusC2 F
               · by_cases hs2 : ¬ Q45S2LocusC2 x
-                · exact Or.inl (isRupert_of_faceChordView F (q45_C2 F ha35 s t hs0 hdecomp ht1_gt h2hi htie (not_not.mp hs2) hs3 (not_not.mp hs4)))
+                · exact Or.inl (isLocallyRupert_of_faceChordView F (q45_C2 F ha35 s t hs0 hdecomp ht1_gt h2hi htie (not_not.mp hs2) hs3 (not_not.mp hs4)))
                 · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨hlex, Or.inr (Or.inr (Or.inr (not_not.mp hs2)))⟩))))
               · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨hlex, Or.inr (Or.inr (Or.inl (not_not.mp hs4)))⟩))))
             · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨hlex, Or.inr (Or.inl (not_not.mp hs3))⟩))))
@@ -309,17 +309,17 @@ private theorem q45_half_cell_local {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 
         by_cases hs3 : F.f 3 (x 2) ≠ F.f 3 (x 6)
         · by_cases hs4 : ¬ Q45S4LocusJ0 F
           · by_cases hs2 : ¬ Q45S2LocusJ0_e35 x
-            · exact Or.inl (isRupert_of_faceChordView F (q45_Kminus_t_gt_one F ha35 s t hs0 ht hst hdecomp hk_pos ht1_gt h2lo (not_not.mp hs2) hs3 (not_not.mp hs4)))
+            · exact Or.inl (isLocallyRupert_of_faceChordView F (q45_Kminus_t_gt_one F ha35 s t hs0 ht hst hdecomp hk_pos ht1_gt h2lo (not_not.mp hs2) hs3 (not_not.mp hs4)))
             · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (not_not.mp hs2))))))))))
           · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (not_not.mp hs4))))))))
         · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (not_not.mp hs3)))))))
 
-/-- Global cell-first Q45-Half dispatcher (`IsRupert ∨ Q45Special' F`), obtaining `s, t` from
+/-- Global cell-first Q45-Half dispatcher (`IsLocallyRupert ∨ Q45Special' F`), obtaining `s, t` from
 `lemmaM_quad_decomp F`. -/
 theorem q45_half_cell {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hsign : ∀ s t : ℝ, 0 < s → 0 < t → 1 < s + t →
       x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0) → Q45HalfHyp F s t) :
-    IsRupert (univ.image x) ∨ Q45Special' F := by
+    IsLocallyRupert (univ.image x) ∨ Q45Special' F := by
   obtain ⟨s, t, hs0, ht, hst, hdecomp⟩ := lemmaM_quad_decomp F
   exact q45_half_cell_local F s t hs0 ht hst hdecomp (hsign s t hs0 ht hst hdecomp)
 

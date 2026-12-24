@@ -7,7 +7,7 @@ public import Minimality.LevelCorner
 @[expose] public section
 
 /-!
-# The X = 0 stratum of the off-band tie T2 is Rupert (cube corners at x4 / x5)
+# The X = 0 stratum of the off-band tie T2 is locally Rupert (cube corners at x4 / x5)
 
 On the pinned X = 0 family (`X0Pins`: `u = x5 - x2 ⟂ α = x4 - x0, β = x5 - x0`, right angles of the quad 0435 at
 x4 and x5) the vertices x4 and x5 are Euclidean cube corners.  The Corner Slide Lemma closes `lam < 1` (corner 4,
@@ -85,14 +85,14 @@ private theorem corner_coords {n : ℕ} (x : Fin n → ℝ³) (c J M : Fin n) (g
     (hef : ⟪x J - x c, x M - x c⟫ = 0) (heg : ⟪x J - x c, g⟫ = 0) (hfg : ⟪x M - x c, g⟫ = 0)
     (hx : ∀ i, k i • (x i - x c) = a i • g + b i • (x J - x c) + q i • (x M - x c))
     (hk : ∀ i, 0 < k i) (hD : ∀ i, i ≠ c → i ≠ J → i ≠ M → 0 < a i) (hQ : ∀ i, 0 ≤ b i ∧ 0 ≤ q i)
-    (hNj : ∀ i, i ≠ J → b i < k i) (hOm : ∃ j, k j < q j) : IsRupert (univ.image x) := by
+    (hNj : ∀ i, i ≠ J → b i < k i) (hOm : ∃ j, k j < q j) : IsLocallyRupert (univ.image x) := by
   have he0 : x J - x c ≠ 0 := sub_ne_zero.2 hJ
   have hf0 : x M - x c ≠ 0 := sub_ne_zero.2 hM
   have hG := real_inner_self_pos.2 hg0
   have hE := real_inner_self_pos.2 he0
   have hF := real_inner_self_pos.2 hf0
   have C := fun i => coord_inner (hx i) hef heg hfg
-  refine IsLocallyRupert.isRupert <| Minimality.Split.Corner.corner_euclid x c J M _ _ g rfl rfl he0 hf0 hg0 hef heg hfg ?_ ?_ ?_ ?_
+  refine Minimality.Split.Corner.corner_euclid x c J M _ _ g rfl rfl he0 hf0 hg0 hef heg hfg ?_ ?_ ?_ ?_
   · intro i h1 h2 h3; exact tr_pos (hk i) hG (C i).1 (hD i h1 h2 h3)
   · intro i
     exact ⟨tr_nonneg (hk i) hE (C i).2.1 (hQ i).1, tr_nonneg (hk i) hF (C i).2.2 (hQ i).2⟩
@@ -107,14 +107,14 @@ private theorem level_coords {n : ℕ} (x : Fin n → ℝ³) (c J M P W : Fin n)
     (hk : ∀ i, 0 < k i) (hD : ∀ i, i ≠ c → i ≠ J → i ≠ M → 0 < a i) (hQ : ∀ i, 0 ≤ b i ∧ 0 ≤ q i)
     (hPe : b P = k P) (hPf : 0 < q P) (hNj : ∀ i, i ≠ J → i ≠ P → b i < k i)
     (hWe : b W = 0) (hWf : k W < q W) (hWu : ∀ i, i ≠ W → b i = 0 → q i ≤ k i) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   have he0 : x J - x c ≠ 0 := sub_ne_zero.2 hJ
   have hf0 : x M - x c ≠ 0 := sub_ne_zero.2 hM
   have hG := real_inner_self_pos.2 hg0
   have hE := real_inner_self_pos.2 he0
   have hF := real_inner_self_pos.2 hf0
   have C := fun i => coord_inner (hx i) hef heg hfg
-  refine IsLocallyRupert.isRupert <| Minimality.Split.LevelCorner.level_corner_euclid x c J M P W _ _ g rfl rfl he0 hf0 hg0 hef heg hfg
+  refine Minimality.Split.LevelCorner.level_corner_euclid x c J M P W _ _ g rfl rfl he0 hf0 hg0 hef heg hfg
     ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
   · intro i h1 h2 h3; exact tr_pos (hk i) hG (C i).1 (hD i h1 h2 h3)
   · intro i
@@ -172,7 +172,7 @@ variable (hinj : Function.Injective x) (hs : 1 < s) (ht : 1 < t) (hl : 0 < lam) 
 include hinj hs ht hl hd he hf h6 h1 hx3 hP
 
 /-- Call A: `lam < 1`, corner 4, J = 3, M = 6, depth `x0 - x4`, witness 2. -/
-private theorem x0_rupert_lt (hlt : lam < 1) : IsRupert (univ.image x) := by
+private theorem x0_rupert_lt (hlt : lam < 1) : IsLocallyRupert (univ.image x) := by
   obtain ⟨o1, o2, o3, -, -, -⟩ := x0_orth h6 hx3 hP
   have hD0 : 0 < d + e + f - 1 := by linarith
   have ht0 : 0 < t := by linarith
@@ -213,7 +213,7 @@ private theorem x0_rupert_lt (hlt : lam < 1) : IsRupert (univ.image x) := by
   · show t * lam < t; nlinarith
 
 /-- Call B: `1 < lam`, corner 5, J = 3, M = 2, depth `x0 - x5`, witness 6. -/
-private theorem x0_rupert_gt (hgt : 1 < lam) : IsRupert (univ.image x) := by
+private theorem x0_rupert_gt (hgt : 1 < lam) : IsLocallyRupert (univ.image x) := by
   obtain ⟨-, -, -, o1, o2, o3⟩ := x0_orth h6 hx3 hP
   have hD0 : 0 < d + e + f - 1 := by linarith
   have ht0 : 0 < t := by linarith
@@ -250,7 +250,7 @@ private theorem x0_rupert_gt (hgt : 1 < lam) : IsRupert (univ.image x) := by
 
 /-- Call C: `lam = 1` (needs `1 < d`), Level Corner Slide at corner 4, J = 6, M = 0, depth `x3 - x4`,
 level point 2, wall point 5. -/
-private theorem x0_rupert_eq (heq : lam = 1) (hd1 : 1 < d) : IsRupert (univ.image x) := by
+private theorem x0_rupert_eq (heq : lam = 1) (hd1 : 1 < d) : IsLocallyRupert (univ.image x) := by
   obtain ⟨o1, o2, o3, -, -, -⟩ := x0_orth h6 hx3 hP
   subst heq
   have hD0 : 0 < d + e + f - 1 := by linarith
@@ -294,8 +294,8 @@ private theorem x0_rupert_eq (heq : lam = 1) (hd1 : 1 < d) : IsRupert (univ.imag
   · intro i hi h0; fin_cases i <;> simp at hi h0 ⊢ <;>
       rcases h0 with h0 | h0 <;> linarith
 
-/-- **x0_rupert**: the pinned X = 0 family is Rupert for every `|u|`, given `1 < d` when `lam = 1`. -/
-private theorem x0_rupert (hd1 : lam = 1 → 1 < d) : IsRupert (univ.image x) := by
+/-- **x0_rupert**: the pinned X = 0 family is locally Rupert for every `|u|`, given `1 < d` when `lam = 1`. -/
+private theorem x0_rupert (hd1 : lam = 1 → 1 < d) : IsLocallyRupert (univ.image x) := by
   rcases lt_trichotomy lam 1 with h | h | h
   · exact x0_rupert_lt hinj hs ht hl hd he hf h6 h1 hx3 hP h
   · exact x0_rupert_eq hinj hs ht hl hd he hf h6 h1 hx3 hP h (hd1 h)

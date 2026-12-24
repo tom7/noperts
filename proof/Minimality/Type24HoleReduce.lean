@@ -19,9 +19,9 @@ namespace Minimality.T24
 /-!
 # Type 24: the reduction to `Hole24`
 
-`type24_rupert_or_hole`: a type-24 solid is Rupert or lies in `Hole24`, from
+`type24_rupert_or_hole`: a type-24 solid is locally Rupert or lies in `Hole24`, from
 1. `Z0.rupert_or_resid24_noFacetCell` (SAT, no facet cell),
-2. `Minimality.isRupert_type24_outside_Cbar''` (closes `¬ CbarIn`, Lemma CV),
+2. `Minimality.isLocallyRupert_type24_outside_Cbar''` (closes `¬ CbarIn`, Lemma CV),
 3. the generic leaves (face chord, lex cell, split cell, Edge-Plane),
 4. `Q45.q45_half_cell` (closes `Q45-Half` off `Q45Special'`).
 -/
@@ -38,7 +38,7 @@ the special locus `Q45Special'`. -/
 def Hole24 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
   HoleLeaf x F ∧ Resid24 x ∧ (Q45HalfPred F → Q45.Q45Special' F)
 
-/-- Main type-24 reduction: every type-24 solid is Rupert or lies in `Hole24` (for some facet witness
+/-- Main type-24 reduction: every type-24 solid is locally Rupert or lies in `Hole24` (for some facet witness
 `mkFac24 fs hh`). -/
 theorem type24_rupert_or_hole {x : Fin 7 → ℝ³}
     (fA fB fC fD fE fF fG fH fI : ℝ³ →ᵃ[ℝ] ℝ)
@@ -60,7 +60,7 @@ theorem type24_rupert_or_hole {x : Fin 7 → ℝ³}
       (i ∉ ({2, 3, 5} : Finset (Fin 7)) → fH (x i) < 0))
     (hI : ∀ i, (i ∈ ({3, 4, 6} : Finset (Fin 7)) → fI (x i) = 0) ∧
       (i ∉ ({3, 4, 6} : Finset (Fin 7)) → fI (x i) < 0)) :
-    IsRupert (univ.image x) ∨
+    IsLocallyRupert (univ.image x) ∨
       ∃ hh : ∀ t i, (i ∈ s0x_S24 t → ![fA, fB, fF, fG, fE, fC, fH, fD, fI] t (x i) = 0) ∧
         (i ∉ s0x_S24 t → ![fA, fB, fF, fG, fE, fC, fH, fD, fI] t (x i) < 0),
         Hole24 x (mkFac24 ![fA, fB, fF, fG, fE, fC, fH, fD, fI] hh) := by
@@ -70,21 +70,21 @@ theorem type24_rupert_or_hole {x : Fin 7 → ℝ³}
     fin_cases t
     exacts [hA i, hB i, hF i, hG i, hE i, hC i, hH i, hD i, hI i]
   by_cases hEP : Gen.EdgePlaneAny x
-  · exact Or.inl (Gen.edgePlaneAny_isRupert hEP)
+  · exact Or.inl (Gen.edgePlaneAny_isLocallyRupert hEP)
   rcases rupert_or_resid24_noFacetCell fA fB fC fD fE fF fG fH fI hA hB hC hD hE hF hG hH hI with
     hRup | ⟨hres, hz⟩
   · exact Or.inl hRup
   by_cases hCbar : CbarIn x
   swap
-  · exact Or.inl (Minimality.isRupert_type24_outside_Cbar''
+  · exact Or.inl (Minimality.isLocallyRupert_type24_outside_Cbar''
       (Minimality.Type24.ofAffine x fA fB fC fD fE fF hA hB hC hD hE hF) hCbar)
   set F := mkFac24 ![fA, fB, fF, fG, fE, fC, fH, fD, fI] hh with hFdef
   by_cases hAfc : RCell.AnyFaceChord F
-  · exact Or.inl (RCell.anyFaceChord_isRupert F hAfc)
+  · exact Or.inl (RCell.anyFaceChord_isLocallyRupert F hAfc)
   by_cases hLex : RCell.LexAny F
-  · exact Or.inl (RCell.lexAny_isRupert F hLex)
+  · exact Or.inl (RCell.lexAny_isLocallyRupert F hLex)
   by_cases hSp : RCell.SplitAny24 F
-  · exact Or.inl (RCell.splitAny24_isRupert F hSp)
+  · exact Or.inl (RCell.splitAny24_isLocallyRupert F hSp)
   have hfc : ¬ FacetCellF F := fun h => hz ((facetCellF_iff_facetCell24 _ hh).1 h)
   by_cases hHalf : Q45HalfPred F
   · rcases Q45.q45_half_cell F hHalf with hRup | hS

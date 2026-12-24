@@ -53,10 +53,7 @@ theorem sevenVertexLocalNopertTypes : SevenVertexLocalNopertTypes := by
   · unfold TriangularFaces at hT
     push Not at hT
     obtain ⟨face, hface, hne⟩ := hT
-    obtain ⟨x, hx, hV, h | h⟩ :=
-      type24_or_type29_of_not_isLocallyRupert V hcard hsol hR face hface hne
-    · exact Or.inr (Or.inr (Or.inr (Or.inl ⟨x, hx, hV, h⟩)))
-    · exact Or.inr (Or.inr (Or.inr (Or.inr ⟨x, hx, hV, h⟩)))
+    exact Or.inr (Or.inr (Or.inr (type29_of_not_isLocallyRupert V hcard hsol hR face hface hne)))
 
 end MinimalityExtra
 

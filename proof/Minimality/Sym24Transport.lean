@@ -48,9 +48,9 @@ noncomputable def sym24 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
 @[simp] theorem sym24_f {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fin 9) :
     (sym24 F).f t = F.f (sig24 t) := rfl
 
-/-- `IsRupert` transfers along the relabelling. -/
-theorem isRupert_of_comp_pi24 {x : Fin 7 → ℝ³} (h : IsRupert (univ.image (x ∘ pi24))) :
-    IsRupert (univ.image x) := by
+/-- `IsLocallyRupert` transfers along the relabelling. -/
+theorem isLocallyRupert_of_comp_pi24 {x : Fin 7 → ℝ³} (h : IsLocallyRupert (univ.image (x ∘ pi24))) :
+    IsLocallyRupert (univ.image x) := by
   rwa [Minimality.CaseC18.isRupert_image_comp_perm] at h
 
 /-- `LexAny` transfers along the `(2 6)(4 5)` symmetry `sym24`. -/

@@ -114,7 +114,7 @@ structure T1Ctx (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Pro
 
 /-- Seam gap `t = 1` with every binder available at `γ = 0`. -/
 def SeamT1R6' : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), T1Ctx x F s t → IsRupert (univ.image x)
+  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), T1Ctx x F s t → IsLocallyRupert (univ.image x)
 
 
 /-! ### (2) positive `kappa` -/
@@ -125,22 +125,22 @@ theorem pos_any {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hg : gdet x = 0) (h60 : ⟪x 6, x 3 - x 2⟫ < ⟪x 0, x 3 - x 2⟫)
     (h5 : ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫)
     (hκ : ∀ B A : ℝ, Coord x B A s t → 0 < 1 - A - s * B) :
-    IsRupert (Finset.univ.image x) := by
+    IsLocallyRupert (Finset.univ.image x) := by
   rcases lt_or_gt_of_ne (Minimality.SeamGeView32.Delta_ne' F) with hneg | hpos
-  · refine isRupert_neg _ ?_
+  · refine isLocallyRupert_neg _ ?_
     let x' : Fin 7 → ℝ³ := fun i => -x i
     have himg : (Finset.univ.image x).image Neg.neg = Finset.univ.image x' := by
       ext v; simp [x']
     rw [himg]
     have hY : frameY x' 1 0 2 6 = frameY x 1 0 2 6 := fY_neg (frameE_det_ne F)
-    refine isRupert_seam_t1_kappa_pos (facNeg F) hs ht ?_ ?_ ?_ ?_ ?_ ?_
+    refine isLocallyRupert_seam_t1_kappa_pos (facNeg F) hs ht ?_ ?_ ?_ ?_ ?_ ?_
     · simp only [x']; linear_combination (norm := module) -hx3
     · unfold gdet; rw [hY]; exact hg
     · rw [show x' = fun i => -x i from rfl, Delta_neg']; linarith
     · simp only [x', i1']; exact h60
     · simp only [x', i1']; exact h5
     · intro B A C; exact hκ B A (coord_neg C)
-  · exact isRupert_seam_t1_kappa_pos F hs ht hx3 hg hpos h60 h5 hκ
+  · exact isLocallyRupert_seam_t1_kappa_pos F hs ht hx3 hg hpos h60 h5 hκ
 
 
 end Minimality.SeamT1Wire

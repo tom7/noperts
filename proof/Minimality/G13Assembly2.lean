@@ -11,7 +11,7 @@ set_option linter.unusedSimpArgs false
 
 /-!
 # G13Assembly2: `ChainTailG13_leaf2` verbatim from `g13_generic` (view A, at `x` and mirror) and tie-stratum Props.
-`¬ IsRupert` comes from `CoreRestDomain` (its last conjunct).
+`¬ IsLocallyRupert` comes from `CoreRestDomain` (its last conjunct).
 -/
 
 namespace Minimality.G13Assembly2
@@ -32,7 +32,7 @@ variable {x : Fin 7 → ℝ³}
 def G13b1 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
   0 < ⟪F.N 4, V012 x⟫ ∧ ⟪F.N 7, V012 x⟫ < 0
 
-/-- The hypotheses of `ChainTailG13_leaf2`, plus `¬ IsRupert`. -/
+/-- The hypotheses of `ChainTailG13_leaf2`, plus `¬ IsLocallyRupert`. -/
 def G13Hyp (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ) : Prop :=
     CoreRestDomain x F s t ∧ ¬ FacetCellF (sym24 F) ∧
     (0 ≤ S5_num x ∨ 0 ≤ S4'_num x ∨ 0 ≤ S3''_num x) ∧
@@ -59,9 +59,9 @@ theorem s0xFac_ext {y : Fin 7 → ℝ³} (A B : S0xFac 9 s0x_S24 y) (h1 : A.f = 
     A = B := by
   cases A; cases B; simp_all
 
-/-- The mirror of a `CoreRestDomain` point, at `sym24 F`, unless Rupert. -/
+/-- The mirror of a `CoreRestDomain` point, at `sym24 F`, unless locally Rupert. -/
 theorem coreRest_mirror {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : CoreRestDomain x F s t)
-    (hR : ¬ IsRupert (univ.image x)) : CoreRestDomain (x ∘ pi24) (sym24 F) t s := by
+    (hR : ¬ IsLocallyRupert (univ.image x)) : CoreRestDomain (x ∘ pi24) (sym24 F) t s := by
   rcases Minimality.OffBandWlog.mirror_dom' h with h' | ⟨G, hGf, hG⟩
   · exact absurd h' hR
   have hf : G.f = (sym24 F).f := funext fun t => funext (hGf t)

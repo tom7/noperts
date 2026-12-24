@@ -12,13 +12,13 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 /-!
 # Rim cells of any size: the vertex leaf
 
-* `isRupert_of_rimCell_zmod`: for a rim `y : ZMod k → ℝ³` (`k ≥ 3`) of a point set `Y` in shape
+* `isLocallyRupert_of_rimCell_zmod`: for a rim `y : ZMod k → ℝ³` (`k ≥ 3`) of a point set `Y` in shape
   coordinates, a view `c` satisfying the strict orientation inequalities and having cyclically
-  unimodal depths realises `E Y` as Rupert (the `ZMod k` version of `exists_view_of_rimCell`).
+  unimodal depths realises `E Y` as locally Rupert (the `ZMod k` version of `exists_view_of_rimCell`).
 * `isOpen_setOf_isCyclicUnimodal`: cyclic unimodality is an open condition on depth vectors.
 * `isRupert_of_rimCell_vertex`: **the vertex leaf.**  If the orientation inequalities hold on an
   open set `A` of views and the depths at a point `g` of `closure A` are cyclically unimodal, then
-  `E Y` is Rupert.
+  `E Y` is locally Rupert.
 -/
 
 set_option autoImplicit false
@@ -79,19 +79,19 @@ theorem exists_view_of_rimCell_zmod {k : ℕ} [NeZero k] (hk : 3 ≤ k)
     field_simp
     linarith
 
-/-- **A rim cell of any size with unimodal depths gives Rupert.**  `y : ZMod k → ℝ³` (`k ≥ 3`)
+/-- **A rim cell of any size with unimodal depths gives locally Rupert.**  `y : ZMod k → ℝ³` (`k ≥ 3`)
 is the rim in shape coordinates, all in `Y`; `c ≠ 0` lies strictly left of every rim edge
 against every other point of `Y`; the depths `((Eᵀ E) c) ⬝ᵥ y i` are cyclically unimodal. -/
-theorem isRupert_of_rimCell_zmod {k : ℕ} [NeZero k] (hk : 3 ≤ k)
+theorem isLocallyRupert_of_rimCell_zmod {k : ℕ} [NeZero k] (hk : 3 ≤ k)
     (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
     (y : ZMod k → Fin 3 → ℝ) (hy : Function.Injective y) (Y : Finset (Fin 3 → ℝ))
     (hyY : ∀ i, y i ∈ Y) (c : Fin 3 → ℝ) (hc : c ≠ 0)
     (hcell : ∀ i : ZMod k, ∀ v ∈ Y, v ≠ y i → v ≠ y (i + 1) →
       0 < (Matrix.of ![y (i + 1) - y i, v - y i, c]).det)
     (hz : IsCyclicUnimodal (fun i => ((Eᵀ * E) *ᵥ c) ⬝ᵥ y i)) :
-    IsRupert (Y.image (emb E)) := by
+    IsLocallyRupert (Y.image (emb E)) := by
   obtain ⟨R, hR, hp, hin, μ, hμ, hzμ⟩ := exists_view_of_rimCell_zmod hk E hE y hy Y hyY c hc hcell
-  refine isRupert_of_genericUnimodalView (Y.image (emb E)) R hR (fun i => emb E (y i))
+  refine isLocallyRupert_of_genericUnimodalView (Y.image (emb E)) R hR (fun i => emb E (y i))
     (fun i => Finset.mem_image_of_mem _ (hyY i)) hp hin ?_
   have : (fun i => (R.toEuclideanLin (emb E (y i))) 2) =
       fun i => μ * (((Eᵀ * E) *ᵥ c) ⬝ᵥ y i) := funext hzμ

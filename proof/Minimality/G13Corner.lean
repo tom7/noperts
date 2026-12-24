@@ -267,7 +267,7 @@ private theorem v012_rim2350 (F : S0xFac 9 s0x_S24 x) (u v1 v2 : ℝ³) (hu : u 
     (hN2 : LexPos3 ⟪F.N 2, u⟫ ⟪F.N 2, v1⟫ ⟪F.N 2, v2⟫)
     (hN6 : LexPos3 ⟪F.N 6, u⟫ ⟪F.N 6, v1⟫ ⟪F.N 6, v2⟫)
     (huni : UniC (fun i : ZMod 4 => zl u v1 v2 (x ((![0, 2, 3, 5] : ZMod 4 → Fin 7) i)))) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   refine rimAny F u v1 v2 hu (by decide : 3 ≤ 4) ![0, 2, 3, 5]
     (by decide : Function.Injective (![0, 2, 3, 5] : ZMod 4 → Fin 7)) ![0, 7, 3, 3]
     ![2, 6, 6, 2] ?_ ?_ (orientSign x) (orientSign_ne_zero x) ?_ ?_ ?_ (uniC_lpv u v1 v2 _ huni)
@@ -302,7 +302,7 @@ theorem v012_rim0264 (F : S0xFac 9 s0x_S24 x) (u v1 v2 : ℝ³) (hu : u ≠ 0)
     (hN8 : LexPos3 ⟪F.N 8, u⟫ ⟪F.N 8, v1⟫ ⟪F.N 8, v2⟫)
     (hN3 : LexPos3 ⟪F.N 3, u⟫ ⟪F.N 3, v1⟫ ⟪F.N 3, v2⟫)
     (huni : UniC (fun i : ZMod 4 => zl u v1 v2 (x ((![0, 2, 6, 4] : ZMod 4 → Fin 7) i)))) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   refine rimAny F u v1 v2 hu (by decide : 3 ≤ 4) ![0, 2, 6, 4]
     (by decide : Function.Injective (![0, 2, 6, 4] : ZMod 4 → Fin 7)) ![0, 5, 4, 4]
     ![2, 7, 8, 3] ?_ ?_ (orientSign x) (orientSign_ne_zero x) ?_ ?_ ?_ (uniC_lpv u v1 v2 _ huni)
@@ -331,12 +331,12 @@ theorem v012_rim0264 (F : S0xFac 9 s0x_S24 x) (u v1 v2 : ℝ³) (hu : u ≠ 0)
 /-! ### 6. Closing lemmas at the flipped view -/
 
 /-- **F-0235 / Case 1A.**  At the flipped view `(V012, v1'(τ), v2'(τ))`, `N7` and `N3` lex-negative give
-`IsRupert`
+`IsLocallyRupert`
 (rim `0-2-3-5` is strictly unimodal by `z2 < z0` and the strict `L2`; if `N6` is lex-negative, facet 2 is a facet cell). -/
 theorem flip_close (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t) {τ : ℝ} (hτ : 0 < τ)
     (hN7 : LexPos3 (-⟪F.N 7, V012 x⟫) (-⟪F.N 7, v1p F τ⟫) (-⟪F.N 7, v2p F τ⟫))
     (hN3 : LexPos3 (-⟪F.N 3, V012 x⟫) (-⟪F.N 3, v1p F τ⟫) (-⟪F.N 3, v2p F τ⟫)) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   have hch := chamber24_of_hole hCR
   have hFC := noFC hCR
   obtain ⟨hO, _⟩ := hCR
@@ -377,7 +377,7 @@ theorem v1t_close (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F
     (hN7 : LexPos3 (-⟪F.N 7, V012 x⟫) (-⟪F.N 7, v1t F τ⟫) (-⟪F.N 7, v2t F τ⟫))
     (hN3 : LexPos3 (-⟪F.N 3, V012 x⟫) (-⟪F.N 3, v1t F τ⟫) (-⟪F.N 3, v2t F τ⟫))
     (o23 : zl (V012 x) (v1t F τ) (v2t F τ) (x 2) < zl (V012 x) (v1t F τ) (v2t F τ) (x 3)) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   have hFC := noFC hCR
   obtain ⟨hO, _⟩ := hCR
   have B := base_of_ob1 F hO
@@ -410,7 +410,7 @@ theorem flip_pos_close (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomai
     (hN7 : LexPos3 (-⟪F.N 7, V012 x⟫) (-⟪F.N 7, v1p F τ⟫) (-⟪F.N 7, v2p F τ⟫))
     (hN3 : LexPos3 ⟪F.N 3, V012 x⟫ ⟪F.N 3, v1p F τ⟫ ⟪F.N 3, v2p F τ⟫)
     (hN6 : LexPos3 ⟪F.N 6, V012 x⟫ ⟪F.N 6, v1p F τ⟫ ⟪F.N 6, v2p F τ⟫)
-    (hh3 : h012 x 3 < 1) (hh4 : h012 x 4 < 1) : IsRupert (univ.image x) := by
+    (hh3 : h012 x 3 < 1) (hh4 : h012 x 4 < 1) : IsLocallyRupert (univ.image x) := by
   have hCR' := hCR
   obtain ⟨hO, _⟩ := hCR
   have B := base_of_ob1 F hO
@@ -442,7 +442,7 @@ private theorem stepA_lex (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDo
     (hN4 : LexPos3 (-⟪F.N 4, V012 x⟫) (-⟪F.N 4, v1t F τ⟫) (-⟪F.N 4, v2t F τ⟫))
     (hN7 : LexPos3 (-⟪F.N 7, V012 x⟫) (-⟪F.N 7, v1t F τ⟫) (-⟪F.N 7, v2t F τ⟫))
     (hN3 : LexPos3 ⟪F.N 3, V012 x⟫ ⟪F.N 3, v1t F τ⟫ ⟪F.N 3, v2t F τ⟫) (hh4 : h012 x 4 < 1) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   have hch := chamber24_of_hole hCR
   have hCR' := hCR
   obtain ⟨hO, _⟩ := hCR
@@ -534,7 +534,7 @@ theorem facet2_false {F : S0xFac 9 s0x_S24 x} (hFC : ¬ FacetCellF F) {u v1 v2 :
 /-- `N3.V = 0` and `⟨N3, -N0⟩ = 0` (Case 1B, third subcase). -/
 private theorem n3zero_b0 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hN4 : ⟪F.N 4, V012 x⟫ < 0) (hh4 : h012 x 4 < 1) (hK : K7 x F)
-    (h3 : ⟪F.N 3, V012 x⟫ = 0) (hb : ⟪F.N 3, -F.N 0⟫ = 0) : IsRupert (univ.image x) := by
+    (h3 : ⟪F.N 3, V012 x⟫ = 0) (hb : ⟪F.N 3, -F.N 0⟫ = 0) : IsLocallyRupert (univ.image x) := by
   have hCR' := hCR
   have hFC := noFC hCR
   obtain ⟨hO, _⟩ := hCR
@@ -576,7 +576,7 @@ private theorem n3zero_b0 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDo
 /-- `N3.V = 0` sub-corner of the `K7` closure (Case 1B). -/
 private theorem n3zero_closed (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hN4 : ⟪F.N 4, V012 x⟫ < 0) (hh4 : h012 x 4 < 1) (hK : K7 x F)
-    (h3 : ⟪F.N 3, V012 x⟫ = 0) : IsRupert (univ.image x) := by
+    (h3 : ⟪F.N 3, V012 x⟫ = 0) : IsLocallyRupert (univ.image x) := by
   have hCR' := hCR
   obtain ⟨hO, _⟩ := hCR
   have B := base_of_ob1 F hO
@@ -595,9 +595,9 @@ private theorem n3zero_closed (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRe
     exact stepA_lex F hCR' hτ (fN4 _ _) h7 (Or.inr ⟨h3, Or.inl (by rw [inner_v1t_gen]; exact he)⟩) hh4
 
 /-- **Closed corner.**  `N4.V < 0`, `h4 < 1` and `K7`
-(`N7.V < 0`, or `N7.V = 0` with `⟨N7, -N0⟩ < 0`): `IsRupert`, for every sign of `N3.V`. -/
+(`N7.V < 0`, or `N7.V = 0` with `⟨N7, -N0⟩ < 0`): `IsLocallyRupert`, for every sign of `N3.V`. -/
 theorem corner_k7_closed (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hN4 : ⟪F.N 4, V012 x⟫ < 0) (hh4 : h012 x 4 < 1) (hK : K7 x F) : IsRupert (univ.image x) := by
+    (hN4 : ⟪F.N 4, V012 x⟫ < 0) (hh4 : h012 x 4 < 1) (hK : K7 x F) : IsLocallyRupert (univ.image x) := by
   have hCR' := hCR
   obtain ⟨hO, _⟩ := hCR
   obtain ⟨ev7t, ev7p⟩ := k7_ev F hK
@@ -629,7 +629,7 @@ theorem ev7p_small (F : S0xFac 9 s0x_S24 x) (h7 : ⟪F.N 7, V012 x⟫ = 0) :
 
 /-- **(b)** `N7.V = 0`, `N3.V < 0`: flipped view, small `τ`. -/
 theorem b_close (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (h7 : ⟪F.N 7, V012 x⟫ = 0) (h3 : ⟪F.N 3, V012 x⟫ < 0) : IsRupert (univ.image x) := by
+    (h7 : ⟪F.N 7, V012 x⟫ = 0) (h3 : ⟪F.N 3, V012 x⟫ < 0) : IsLocallyRupert (univ.image x) := by
   obtain ⟨τ, h7', hτ⟩ := ((ev7p_small F h7).and small_pos).exists
   exact flip_close F hCR hτ h7' (Or.inl (neg_pos.2 h3))
 
@@ -637,7 +637,7 @@ theorem b_close (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s
 theorem c_close (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hN4 : ⟪F.N 4, V012 x⟫ < 0) (hh4 : h012 x 4 < 1)
     (h7 : ⟪F.N 7, V012 x⟫ = 0) (hb7 : 0 ≤ ⟪F.N 7, -F.N 0⟫)
-    (h3 : 0 < ⟪F.N 3, V012 x⟫) (h8 : 0 < ⟪F.N 8, V012 x⟫) : IsRupert (univ.image x) := by
+    (h3 : 0 < ⟪F.N 3, V012 x⟫) (h8 : 0 < ⟪F.N 8, V012 x⟫) : IsLocallyRupert (univ.image x) := by
   obtain ⟨hO, _⟩ := hCR
   have B := base_of_ob1 F hO
   have hinj := Minimality.H24.SAT.inj_of_fac F

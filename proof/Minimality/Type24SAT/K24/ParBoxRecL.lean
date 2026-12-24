@@ -172,7 +172,7 @@ private theorem recL_pt1b {L c y xi ze p q r : ℝ} (hL : 0 < L) (hc : 0 < c) (h
 /-- Recipe L: `y2 = y6`, `b ≤ y2`. -/
 theorem rec_L {L c y2 y6 xi ze b : ℝ} (hL : 0 < L) (hc : 0 < c) (hy6 : 0 < y6) (hy : y2 = y6)
     (hxi : 0 < xi) (hze : 0 < ze) (hlo : y6 * xi + y2 * ze < b) (hhi : b < y2 * (1 - xi) + y6 * (1 - ze))
-    (hb : b ≤ y2) : IsRupert (univ.image (boxCfg L c y2 y6 xi ze b)) := by
+    (hb : b ≤ y2) : IsLocallyRupert (univ.image (boxCfg L c y2 y6 xi ze b)) := by
   rw [← hy] at hy6 hlo hhi ⊢
   set y := y2 with hydef
   obtain ⟨B4, hB4d⟩ : ∃ B4 : ℝ, B4 = y + c * (1 + 2 * c * y / L) / L + 1 := ⟨_, rfl⟩

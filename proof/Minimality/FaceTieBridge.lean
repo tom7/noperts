@@ -24,8 +24,8 @@ that are edge-on at `u` (`⟪N t, u⟫ = 0`), to be tilted up / down.  `hOne`: s
 all of `Zd` down.  For each instance in the finite family `T` (rim cell, parallel pair at `u`), every
 facet of `U` is strictly up at `u` or in `Zu`, every facet of `Dn` is strictly down or in `Zd`.  Hypothesis
 `hcov` is the cover: every strict total refinement `w` of the weak depth order of `u` separates some
-instance's depths.  Then Rupert; depth ties at `u` are allowed. -/
-theorem isRupert_edgeOn_closedTie (F : S0xFac m S x) (hx : Function.Injective x) {u : ℝ³}
+instance's depths.  Then locally Rupert; depth ties at `u` are allowed. -/
+theorem isLocallyRupert_edgeOn_closedTie (F : S0xFac m S x) (hx : Function.Injective x) {u : ℝ³}
     (Zu Zd : Finset (Fin m)) (hZu : ∀ t ∈ Zu, ⟪F.N t, u⟫ = 0) (hZd : ∀ t ∈ Zd, ⟪F.N t, u⟫ = 0)
     (hOne : ∃ d₀ : ℝ³, (∀ t ∈ Zu, 0 < ⟪F.N t, d₀⟫) ∧ ∀ t ∈ Zd, ⟪F.N t, d₀⟫ < 0)
     (T : Set (EdgeInst m n S)) (hT : T.Finite)
@@ -36,7 +36,7 @@ theorem isRupert_edgeOn_closedTie (F : S0xFac m S x) (hx : Function.Injective x)
     (hcov : ∀ w : ℝ³, (∀ a b, 0 < ⟪x b - x a, u⟫ → 0 < ⟪x b - x a, w⟫) →
       (∀ a b, a ≠ b → ⟪x b - x a, w⟫ ≠ 0) →
       ∃ I ∈ T, DepthSepZ (fun i => ⟪x (I.c i), w⟫) I.a I.b) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   set O : Set ℝ³ := {d | (∀ t ∈ Zu, 0 < ⟪F.N t, d⟫) ∧ ∀ t ∈ Zd, ⟪F.N t, d⟫ < 0} with hO
   have hOopen : IsOpen O := by
     have e : O = (⋂ t ∈ Zu, {d : ℝ³ | 0 < ⟪F.N t, d⟫}) ∩ ⋂ t ∈ Zd, {d : ℝ³ | ⟪F.N t, d⟫ < 0} := by
@@ -98,7 +98,7 @@ theorem isRupert_edgeOn_closedTie (F : S0xFac m S x) (hx : Function.Injective x)
       intro ε' h
       rw [← h, inner_sub_left, sub_pos]
     rw [key ε₁ h₁, key ε hε']
-  refine isRupert_of_cellTilt_depthSep_torque F hx I.hk I.hc (hcyc I hIT)
+  refine isLocallyRupert_of_cellTilt_depthSep_torque F hx I.hk I.hc (hcyc I hIT)
     (ev_cellAt_tilt F (U := I.U) (Dn := I.Dn) ?_ ?_) hds (Or.inr (hdW I hIT))
   · intro t ht
     rcases hU I hIT t ht with h | h

@@ -337,8 +337,8 @@ theorem isRupert_iff_of_card_le_six (V : Finset ℝ³) (hV : V.card ≤ 6) :
 /-! ### Every 7-vertex nopert is simplicial: the case split
 
 `anySevenVertexNopertIsSimplicial` proves `AnySevenVertexNopertIsSimplicial` (`MainTheorem.lean`)
-down to the combinatorial types. For all types except 24 and 29 the solid is even locally Rupert
-(`type24_or_type29_of_not_isLocallyRupert`). General steps: at most 6 points (`Minimality.isLocallyRupert_of_card_le_six`), a
+down to the combinatorial types. For all types except 29 the solid is even locally Rupert
+(`type29_of_not_isLocallyRupert`). General steps: at most 6 points (`Minimality.isLocallyRupert_of_card_le_six`), a
 point inside the hull of the others (`isLocallyRupert_of_mem_convexHull_erase`), faces of 5 or more
 vertices (Theorem A, `facet_card_le_four_of_isLocalNopert`), a 2-dimensional extreme face is a facet
 (`Minimality.exists_facet_of_isExtreme`, `Minimality/FaceBridge.lean`), and the classification into
@@ -361,7 +361,7 @@ Where the hard types are closed (each proof is complete):
   (the Slide Lemma and split leaves, `Minimality.H16.SAT.isLocallyRupert_PL_le`).
 * Types 09, 20 and 21: the sign-matrix SAT route, with no position left out.
 * Type 24: `not_type24_closed`; closed off the obtuse corner `OB1` by one sign-matrix SAT core
-  (`Minimality.T24.isRupert_offOB1`), and on `OB1` by the chain of `type24_coreRest`, ending in
+  (`Minimality.T24.isLocallyRupert_offOB1`), and on `OB1` by the chain of `type24_coreRest`, ending in
   `Minimality.LeafB.Final.leafBRestP1T_proof'`.
 * Type 29: one SAT core and the Slide Lemma (`Minimality/Type29/KSAT/OneFinal.lean`), except
   class K1 on the obtuse corner `OB6`: the flat assembly `Minimality.H29.type29_K1_OB6_false`
@@ -450,7 +450,7 @@ theorem quadPairPar14 {x : Fin 7 → ℝ³} (hx : Function.Injective x)
       (by decide) (by decide) (by decide) (Or.inr h)
   · exact hQ h
 
-/-- `CoreRest` (every `OB1` hole point outside `LCTriAny` and `Gen.FreeAny` is Rupert) from the leaves
+/-- `CoreRest` (every `OB1` hole point outside `LCTriAny` and `Gen.FreeAny` is locally Rupert) from the leaves
 (`Wire60.coreRest_of_wire`, `B17Asm`, `Axis24`). -/
 private theorem type24_coreRest : Minimality.T24.ChamberAssembly.CoreRest := by
   have hP1 := Minimality.A76.leafBRestP1_of Minimality.LeafB.Final.leafBRestP1T_proof'
@@ -526,12 +526,12 @@ private theorem type24_coreRest : Minimality.T24.ChamberAssembly.CoreRest := by
     Minimality.LeafE.c2ResK0R_closed hTie hRem
     Minimality.Axis24.rgt1Empty_mixRB hML hTT
 
-/-- **Type 24 is closed**: no 7-point Nopert realizes the faces of type 24 (general and special
-positions).  Off the obtuse corner `OB1`: one SAT core (`T24.isRupert_offOB1`).  On `OB1`: region lemmas leave
+/-- **Type 24 is closed**: no 7-point local nopert realizes the faces of type 24 (general and special
+positions).  Off the obtuse corner `OB1`: one SAT core (`T24.isLocallyRupert_offOB1`).  On `OB1`: region lemmas leave
 `Minimality.T24.Hole24` (`T24.type24_rupert_or_hole`), which `type24_coreRest` closes; its last leaf is leaf b
 (`LeafB.Final.leafBRestP1T_proof'`). -/
 theorem not_type24_closed {x : Fin 7 → ℝ³}
-    (hN : IsNopert (Finset.univ.image x))
+    (hN : IsLocalNopert (Finset.univ.image x))
     (hR : Minimality.RealizesFaces x (Minimality.sevenTypeFaces 23)) : False := by
   obtain ⟨fA, hfA⟩ := hR {0, 1, 2} (by decide)
   obtain ⟨fB, hfB⟩ := hR {0, 1, 6} (by decide)
@@ -554,16 +554,15 @@ theorem not_type08_closed {x : Fin 7 → ℝ³} (_hx : Function.Injective x)
     (hR : Minimality.RealizesFaces x (Minimality.sevenTypeFaces 7)) : False :=
   hN.2 (Minimality.H08.SAT.isLocallyRupert_of_realizes08 hR)
 
-/-- **A local nopert with at most 7 points and a non-triangular face has type 24 or 29.** The case split
-into the 29 non-simplicial types (section comment above), except for the two hardest ones. -/
-theorem type24_or_type29_of_not_isLocallyRupert (V : Finset ℝ³) (hcard : V.card ≤ 7)
+/-- **A local nopert with at most 7 points and a non-triangular face has type 29.** The case split
+into the 29 non-simplicial types (section comment above), except for type 29. -/
+theorem type29_of_not_isLocallyRupert (V : Finset ℝ³) (hcard : V.card ≤ 7)
     (hsol : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) (hnR : ¬ IsLocallyRupert V) (face : Set ℝ³)
     (hface : IsExtreme ℝ (convexHull ℝ (V : Set ℝ³)) face ∧ (affineSpan ℝ face).finDim = 2 ∧
       Convex ℝ face)
     (hne : (face.extremePoints ℝ).ncard ≠ 3) :
     ∃ x : Fin 7 → ℝ³, Function.Injective x ∧ Finset.univ.image x = V ∧
-      (Minimality.RealizesFaces x (Minimality.sevenTypeFaces 23) ∨
-        Minimality.RealizesFaces x (Minimality.sevenTypeFaces 28)) := by
+      Minimality.RealizesFaces x (Minimality.sevenTypeFaces 28) := by
   classical
   obtain ⟨hext, hdim, hconv⟩ := hface
   -- at most six points are locally Rupert
@@ -584,10 +583,8 @@ theorem type24_or_type29_of_not_isLocallyRupert (V : Finset ℝ³) (hcard : V.ca
     Minimality.exists_sevenType _ h7 hvert F hFV.subset (by omega) hfacet
   have big : ∀ f ∈ Minimality.sevenTypeFaces k, 5 ≤ f.card → f.card < 7 → False :=
     fun f hf h5 h7' => not_isLocalNopert_of_realizes_big_face hx hN hR hf h5 h7'
-  by_cases h24 : k = 23
-  · exact ⟨x, hx, rfl, Or.inl (h24 ▸ hR)⟩
   by_cases h29 : k = 28
-  · exact ⟨x, hx, rfl, Or.inr (h29 ▸ hR)⟩
+  · exact ⟨x, hx, rfl, h29 ▸ hR⟩
   exfalso
   fin_cases k
   · exact big {1, 2, 4, 5, 6} (by decide) (by decide) (by decide)  -- type 01: Theorem A
@@ -760,7 +757,7 @@ theorem type24_or_type29_of_not_isLocallyRupert (V : Finset ℝ³) (hcard : V.ca
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)))
       (fun _ => (Minimality.triGenPar_or_farP_idx hx hgen {0, 3, 4, 5} {1, 2, 5} 5
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)))
-  · exact h24 rfl  -- type 24
+  · exact not_type24_closed hN hR  -- type 24
   · -- type 25: `not_type25_of_isLocalNopert`; its general position (3 hypotheses) holds always: the
     -- edge view `13` has two triangles (`edgePar_or_farP_idx`), the vertex views a triangle
     -- (`triGenPar_or_farP_idx`): closed, no special position is left
@@ -836,27 +833,24 @@ theorem type24_or_type29_of_not_isLocallyRupert (V : Finset ℝ³) (hcard : V.ca
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))
   · exact h29 rfl  -- type 29
 
-/-- **Every 7-vertex nopert is simplicial**: `type24_or_type29_of_not_isLocallyRupert`, and types 24
-and 29. -/
+/-- **Every 7-vertex nopert is simplicial**: `type29_of_not_isLocallyRupert`, and type 29. -/
 theorem anySevenVertexNopertIsSimplicial : AnySevenVertexNopertIsSimplicial := by
   classical
   intro V hcard hsol hnR face hface
   by_contra hne
-  obtain ⟨x, hx, rfl, hR | hR⟩ :=
-    type24_or_type29_of_not_isLocallyRupert V hcard hsol (fun h => hnR h.isRupert) face hface hne
-  · -- type 24: closed (`not_type24_closed`)
-    exact not_type24_closed ((isNopert_iff _).2 ⟨hsol, hnR⟩) hR
-  · -- type 29: the octahedron `O = K − 6` with the cap `6` (`Minimality.type29_cap`) has the normal form `N`.
-    -- Class K1 on the obtuse corner `OB6` (all three face angles at vertex 6 non-acute), off the stratum `Z` where they are
-    -- right, is `Minimality.H29.type29_K1_OB6_false`; everything else is one SAT core and the Slide Lemma
-    -- (`Minimality/Type29/KSAT/OneFinal.lean`)
-    have hvert : ∀ v ∈ Finset.univ.image x,
-        v ∉ convexHull ℝ (((Finset.univ.image x).erase v : Finset ℝ³) : Set ℝ³) := fun v hv hin =>
-      hnR (Minimality.isLocallyRupert_of_mem_convexHull_erase
-        (by rw [Finset.card_image_of_injective _ hx]; simp) hsol hv hin).isRupert
-    obtain ⟨F, hd⟩ := Minimality.type29_cap hx hvert hR
-    exact Minimality.H29K.SAT.type29_false (Minimality.IsCap29.toNF29 hx F hd)
-      ((isNopert_iff _).2 ⟨hsol, hnR⟩) hnR
+  obtain ⟨x, hx, rfl, hR⟩ :=
+    type29_of_not_isLocallyRupert V hcard hsol (fun h => hnR h.isRupert) face hface hne
+  -- type 29: the octahedron `O = K − 6` with the cap `6` (`Minimality.type29_cap`) has the normal form `N`.
+  -- Class K1 on the obtuse corner `OB6` (all three face angles at vertex 6 non-acute), off the stratum `Z` where they are
+  -- right, is `Minimality.H29.type29_K1_OB6_false`; everything else is one SAT core and the Slide Lemma
+  -- (`Minimality/Type29/KSAT/OneFinal.lean`)
+  have hvert : ∀ v ∈ Finset.univ.image x,
+      v ∉ convexHull ℝ (((Finset.univ.image x).erase v : Finset ℝ³) : Set ℝ³) := fun v hv hin =>
+    hnR (Minimality.isLocallyRupert_of_mem_convexHull_erase
+      (by rw [Finset.card_image_of_injective _ hx]; simp) hsol hv hin).isRupert
+  obtain ⟨F, hd⟩ := Minimality.type29_cap hx hvert hR
+  exact Minimality.H29K.SAT.type29_false (Minimality.IsCap29.toNF29 hx F hd)
+    ((isNopert_iff _).2 ⟨hsol, hnR⟩) hnR
 
 end
 

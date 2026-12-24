@@ -116,7 +116,7 @@ def UB1 : Finset (Fin 9) := {0, 4, 5}
 def DB1 : Finset (Fin 9) := {2, 3, 7, 8}
 private theorem cycB1 : S0xCycUD s0x_S24 (quad 6 4 0 2) UB1 DB1 := by decide
 
-/-- The corner cell `B1` as a lex cell (`lexAny_of_closedCell_q4`); `q45_B1_cell` is its Rupert corollary. -/
+/-- The corner cell `B1` as a lex cell (`lexAny_of_closedCell_q4`); `q45_B1_cell` is its locally Rupert corollary. -/
 theorem q45_B1_cell_lex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (ha5 : ⟪F.N 5, x 5 - x 0⟫ < 0)
     (s t : ℝ) (hs0 : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
@@ -206,8 +206,8 @@ theorem q45_B1_cell {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hs1 : s < 1)
     (hlex : ∃ i ∈ ({4, 2} : Finset (Fin 7)), ∃ j ∈ ({6, 0} : Finset (Fin 7)),
       ⟪x i - x j, x 5 - x 0⟫ < 0 ∨ (⟪x i - x j, x 5 - x 0⟫ = 0 ∧ 0 < ⟪x i - x j, x 4 - x 0⟫)) :
-    IsRupert (univ.image x) :=
-  Gen.lexAny_isRupert F (inj_of_fac24 F) (q45_B1_cell_lex F ha5 s t hs0 ht hst hdecomp hs1 hlex)
+    IsLocallyRupert (univ.image x) :=
+  Gen.lexAny_isLocallyRupert F (inj_of_fac24 F) (q45_B1_cell_lex F ha5 s t hs0 ht hst hdecomp hs1 hlex)
 
 def UB2 : Finset (Fin 9) := {2, 3, 5, 8}
 def DB2 : Finset (Fin 9) := {6, 7}
@@ -219,7 +219,7 @@ def UC2 : Finset (Fin 9) := {3, 4, 5, 6}
 def DC2 : Finset (Fin 9) := {7, 8}
 private theorem cycC2 : S0xCycUD s0x_S24 (quad 6 4 3 2) UC2 DC2 := by decide
 
-/-- The corner cell `B2` as a lex cell (`lexAny_of_closedCell_q4`); `q45_B2_cell` is its Rupert corollary. -/
+/-- The corner cell `B2` as a lex cell (`lexAny_of_closedCell_q4`); `q45_B2_cell` is its locally Rupert corollary. -/
 theorem q45_B2_cell_lex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (ha34 : ⟪F.N 5, x 3 - x 4⟫ < 0)
     (s t : ℝ) (ht : 0 < t)
@@ -311,10 +311,10 @@ theorem q45_B2_cell {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hs1 : 1 < s)
     (hlex : ∃ i ∈ ({3, 2} : Finset (Fin 7)), ∃ j ∈ ({6, 5} : Finset (Fin 7)),
       ⟪x i - x j, x 3 - x 4⟫ < 0 ∨ (⟪x i - x j, x 3 - x 4⟫ = 0 ∧ ⟪x i - x j, x 5 - x 0⟫ < 0)) :
-    IsRupert (univ.image x) :=
-  Gen.lexAny_isRupert F (inj_of_fac24 F) (q45_B2_cell_lex F ha34 s t ht hdecomp hs1 hlex)
+    IsLocallyRupert (univ.image x) :=
+  Gen.lexAny_isLocallyRupert F (inj_of_fac24 F) (q45_B2_cell_lex F ha34 s t ht hdecomp hs1 hlex)
 
-/-- The corner cell `C1` as a lex cell (`lexAny_of_closedCell_q4`); `q45_C1_cell` is its Rupert corollary. -/
+/-- The corner cell `C1` as a lex cell (`lexAny_of_closedCell_q4`); `q45_C1_cell` is its locally Rupert corollary. -/
 theorem q45_C1_cell_lex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (ha4 : ⟪F.N 5, x 4 - x 0⟫ < 0)
     (s t : ℝ) (hs0 : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
@@ -401,10 +401,10 @@ theorem q45_C1_cell {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (ht1 : t < 1)
     (hlex : ∃ i ∈ ({6, 5} : Finset (Fin 7)), ∃ j ∈ ({0, 2} : Finset (Fin 7)),
       ⟪x i - x j, x 4 - x 0⟫ < 0 ∨ (⟪x i - x j, x 4 - x 0⟫ = 0 ∧ 0 < ⟪x i - x j, x 5 - x 0⟫)) :
-    IsRupert (univ.image x) :=
-  Gen.lexAny_isRupert F (inj_of_fac24 F) (q45_C1_cell_lex F ha4 s t hs0 ht hst hdecomp ht1 hlex)
+    IsLocallyRupert (univ.image x) :=
+  Gen.lexAny_isLocallyRupert F (inj_of_fac24 F) (q45_C1_cell_lex F ha4 s t hs0 ht hst hdecomp ht1 hlex)
 
-/-- The corner cell `C2` as a lex cell (`lexAny_of_closedCell_q4`); `q45_C2_cell` is its Rupert corollary. -/
+/-- The corner cell `C2` as a lex cell (`lexAny_of_closedCell_q4`); `q45_C2_cell` is its locally Rupert corollary. -/
 theorem q45_C2_cell_lex {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (ha35 : ⟪F.N 5, x 3 - x 5⟫ < 0)
     (s t : ℝ) (hs0 : 0 < s)
@@ -495,7 +495,7 @@ theorem q45_C2_cell {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (ht1 : 1 < t)
     (hlex : ∃ i ∈ ({6, 3} : Finset (Fin 7)), ∃ j ∈ ({4, 2} : Finset (Fin 7)),
       ⟪x i - x j, x 3 - x 5⟫ < 0 ∨ (⟪x i - x j, x 3 - x 5⟫ = 0 ∧ ⟪x i - x j, x 4 - x 0⟫ < 0)) :
-    IsRupert (univ.image x) :=
-  Gen.lexAny_isRupert F (inj_of_fac24 F) (q45_C2_cell_lex F ha35 s t hs0 hdecomp ht1 hlex)
+    IsLocallyRupert (univ.image x) :=
+  Gen.lexAny_isLocallyRupert F (inj_of_fac24 F) (q45_C2_cell_lex F ha35 s t hs0 hdecomp ht1 hlex)
 
 end Minimality.T24.Q45

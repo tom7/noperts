@@ -253,12 +253,12 @@ theorem cover32_two {m : ℕ} {S : Fin m → Finset (Fin 7)} {x : Fin 7 → ℝ�
 /-! ### (6) The closer, frame form -/
 
 /-- **Uniform view-32 closer on the seam**: three instances, no `f62`, no `K1`, no `hQ`. -/
-private theorem isRupert_seam32_two {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem isLocallyRupert_seam32_two {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hs : 0 < s) (ht1 : 1 < t) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hg : gdet x = 0) (hD : 0 < Delta x)
     (h60 : ⟪x 6, x 3 - x 2⟫ < ⟪x 0, x 3 - x 2⟫)
     (h5 : ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫) :
-    IsRupert (Finset.univ.image x) := by
+    IsLocallyRupert (Finset.univ.image x) := by
   obtain ⟨B, A, C, hB, hA0, hA1⟩ := seam_base0 F hs (by linarith) hx3 hg
   have hDv := Dv_pos_free F hs (by linarith) hx3 hD
   have hom := one_sub_sB_pos F C hD hDv
@@ -279,7 +279,7 @@ private theorem isRupert_seam32_two {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 
   have g1d := lit_g1d C hA0 ht1 hDv
   have g2d := lit_g2d C hA0 ht1 hDv
   obtain ⟨z6, z7, hOne⟩ := tie32_data F
-  refine Minimality.FaceTieBridge.isRupert_edgeOn_closedTie F (EdgeViewLink.inj_of_fac24 F)
+  refine Minimality.FaceTieBridge.isLocallyRupert_edgeOn_closedTie F (EdgeViewLink.inj_of_fac24 F)
     (u := x 2 - x 3) {4} {6, 7} ?_ ?_ hOne {I32a, I32c, I32d}
     (((Set.finite_singleton _).insert _).insert _) ?_ ?_ ?_ ?_ ?_
   · intro t ht; rw [Finset.mem_singleton] at ht; subst ht; exact fE
@@ -331,28 +331,28 @@ private theorem isRupert_seam32_two {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 
 /-! ### (7) x-level, both orientations -/
 
 /-- Positive orientation. -/
-private theorem isRupert_seam_uniform_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem isLocallyRupert_seam_uniform_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hs : 0 < s) (ht1 : 1 < t) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hg : gdet x = 0) (hD : 0 < Delta x)
     (h5 : ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫)
     (h60 : ⟪x 6, x 3 - x 2⟫ < ⟪x 0, x 3 - x 2⟫) :
-    IsRupert (Finset.univ.image x) :=
-  isRupert_seam32_two F hs ht1 hx3 hg hD h60 h5
+    IsLocallyRupert (Finset.univ.image x) :=
+  isLocallyRupert_seam32_two F hs ht1 hx3 hg hD h60 h5
 
 /-- Negative orientation, by `x ↦ -x`. -/
-private theorem isRupert_seam_uniform_neg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+private theorem isLocallyRupert_seam_uniform_neg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hs : 0 < s) (ht1 : 1 < t) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hg : gdet x = 0) (hD : Delta x < 0)
     (h5 : ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫)
     (h60 : ⟪x 6, x 3 - x 2⟫ < ⟪x 0, x 3 - x 2⟫) :
-    IsRupert (Finset.univ.image x) := by
-  refine isRupert_neg _ ?_
+    IsLocallyRupert (Finset.univ.image x) := by
+  refine isLocallyRupert_neg _ ?_
   let x' : Fin 7 → ℝ³ := fun i => -x i
   have himg : (Finset.univ.image x).image Neg.neg = Finset.univ.image x' := by
     ext v; simp [x']
   rw [himg]
   have hY : frameY x' 1 0 2 6 = frameY x 1 0 2 6 := fY_neg (frameE_det_ne F)
-  refine isRupert_seam_uniform_pos (facNeg F) hs ht1 ?_ ?_ ?_ ?_ ?_
+  refine isLocallyRupert_seam_uniform_pos (facNeg F) hs ht1 ?_ ?_ ?_ ?_ ?_
   · simp only [x']; linear_combination (norm := module) -hx3
   · unfold gdet; rw [hY]; exact hg
   · rw [show x' = fun i => -x i from rfl, Delta_neg']; linarith
@@ -361,15 +361,15 @@ private theorem isRupert_seam_uniform_neg {x : Fin 7 → ℝ³} (F : S0xFac 9 s0
 
 /-- **Uniform seam closer** (x-level, both orientations): on `gdet x = 0` with `0 < s`, `1 < t`,
 `h5`, `h60`, view `x 2 - x 3` closes; no K1, no `hQ`, no `s > 1`, no `c >= r`, no case rows. -/
-theorem isRupert_seam_uniform {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+theorem isLocallyRupert_seam_uniform {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hs : 0 < s) (ht1 : 1 < t) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hg : gdet x = 0)
     (h5 : ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫)
     (h60 : ⟪x 6, x 3 - x 2⟫ < ⟪x 0, x 3 - x 2⟫) :
-    IsRupert (Finset.univ.image x) := by
+    IsLocallyRupert (Finset.univ.image x) := by
   rcases lt_or_gt_of_ne (Minimality.SeamGeView32.Delta_ne' F) with hneg | hpos
-  · exact isRupert_seam_uniform_neg F hs ht1 hx3 hg hneg h5 h60
-  · exact isRupert_seam_uniform_pos F hs ht1 hx3 hg hpos h5 h60
+  · exact isLocallyRupert_seam_uniform_neg F hs ht1 hx3 hg hneg h5 h60
+  · exact isLocallyRupert_seam_uniform_pos F hs ht1 hx3 hg hpos h5 h60
 
 /-! ### Satisfiability of the frame-level literals (exact shape `x7` of `SeamView32Frame`; `x7 1` is a
 placeholder, so this is the algebraic part only, not an `S0xFac`) -/

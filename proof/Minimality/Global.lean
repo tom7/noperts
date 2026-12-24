@@ -32,15 +32,15 @@ theorem outerShadow_convexHull (V : Finset ℝ³) (R : Matrix (Fin 3) (Fin 3) �
   rw [e, LinearMap.image_convexHull, Finset.coe_image]
   rfl
 
-/-- **Global passage, barycentric form.** If every inner vertex
-`o + P(R₁ v)` is a combination of the outer vertices `P(R₂ w)` with all
-weights positive, `V` is Rupert. -/
-theorem isRupert_of_pos_combinations (V : Finset ℝ³)
+/-- **Passage, barycentric form.** If every inner vertex `o + P(R₁ v)` is a combination of the outer
+vertices `P(R₂ w)` with all weights positive, the inner shadow lies in the interior of the outer one. -/
+theorem innerShadow_subset_of_pos_combinations (V : Finset ℝ³)
     (hsol : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty)
-    {R₁ R₂ : Matrix (Fin 3) (Fin 3) ℝ} (hR₁ : R₁ ∈ SO3) (hR₂ : R₂ ∈ SO3) (o : ℝ²)
+    {R₁ R₂ : Matrix (Fin 3) (Fin 3) ℝ} (hR₂ : R₂ ∈ SO3) (o : ℝ²)
     (h : ∀ v ∈ V, ∃ μ : ℝ³ → ℝ, (∀ w ∈ V, 0 < μ w) ∧ ∑ w ∈ V, μ w = 1 ∧
       o + proj_xy (R₁.toEuclideanLin v) = ∑ w ∈ V, μ w • proj_xy (R₂.toEuclideanLin w)) :
-    IsRupert V := by
+    innerShadow R₁ o (convexHull ℝ (V : Set ℝ³)) ⊆
+      interior (outerShadow R₂ (convexHull ℝ (V : Set ℝ³))) := by
   classical
   set φ : ℝ³ → ℝ² := fun w => proj_xy (R₂.toEuclideanLin w)
   set I := interior (convexHull ℝ ((V.image φ : Finset ℝ²) : Set ℝ²))
@@ -69,10 +69,19 @@ theorem isRupert_of_pos_combinations (V : Finset ℝ³)
     exact (convex_convexHull ℝ _).interior hp hq ha hb hab
   have hhull : convexHull ℝ (V : Set ℝ³) ⊆ {p : ℝ³ | o + proj_xy (R₁.toEuclideanLin p) ∈ I} :=
     convexHull_min (fun v hv => hvert v hv) hconv
-  refine (isRupert_iff_shadows V).mpr ⟨R₁, hR₁, o, R₂, hR₂, ?_⟩
   rw [outerShadow_convexHull]
   rintro x ⟨p, hp, rfl⟩
   exact hhull hp
+
+/-- **Global passage, barycentric form**: `innerShadow_subset_of_pos_combinations` for two rotations. -/
+theorem isRupert_of_pos_combinations (V : Finset ℝ³)
+    (hsol : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty)
+    {R₁ R₂ : Matrix (Fin 3) (Fin 3) ℝ} (hR₁ : R₁ ∈ SO3) (hR₂ : R₂ ∈ SO3) (o : ℝ²)
+    (h : ∀ v ∈ V, ∃ μ : ℝ³ → ℝ, (∀ w ∈ V, 0 < μ w) ∧ ∑ w ∈ V, μ w = 1 ∧
+      o + proj_xy (R₁.toEuclideanLin v) = ∑ w ∈ V, μ w • proj_xy (R₂.toEuclideanLin w)) :
+    IsRupert V :=
+  (isRupert_iff_shadows V).mpr
+    ⟨R₁, hR₁, o, R₂, hR₂, innerShadow_subset_of_pos_combinations V hsol hR₂ o h⟩
 
 end Minimality
 

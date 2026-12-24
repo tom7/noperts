@@ -66,12 +66,12 @@ variable {x : Fin 7 → ℝ³}
 
 open Minimality.RimCell in
 /-- **The piece `23 ⊥ 06`, `k > 0`.**  Type 24, `D` a parallelogram, `E ∥ G`,
-`⟪x 6 - x 0, x 2 - x 3⟫ = 0` and `⟪x 6 - x 3, x 6 - x 0⟫ > 0`: Rupert (leaf P0536 at
+`⟪x 6 - x 0, x 2 - x 3⟫ = 0` and `⟪x 6 - x 3, x 6 - x 0⟫ > 0`: locally Rupert (leaf P0536 at
 `x 2 - x 3 + t (x 3 - x 6)`, small `t > 0`). -/
-theorem isRupert_eg_h0k (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
+theorem isLocallyRupert_eg_h0k (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
     (hE : ⟪F.N 4, x 2 - x 3⟫ = 0) (hh : ⟪x 6 - x 0, x 2 - x 3⟫ = 0)
     (hk : 0 < ⟪x 6 - x 3, x 6 - x 0⟫) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   obtain ⟨q, u, hq0, hq1, hu0, hu1, hdec⟩ := eg_decomp F hP hE
   have IS := F.inner_sub
   have hx := Minimality.H24.SAT.inj_of_fac F
@@ -158,7 +158,7 @@ theorem isRupert_eg_h0k (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
     · rw [lin]; linarith
     · rw [lin]; linarith
   obtain ⟨t, ⟨h1, h2, h3, h4, h5⟩, ht⟩ := hev.exists
-  refine isRupert_of_closedCell (u₀ := d + t • (x 3 - x 6)) le_rfl F hx (by decide) cyc0536 hAP ?_
+  refine isLocallyRupert_of_closedCell (u₀ := d + t • (x 3 - x 6)) le_rfl F hx (by decide) cyc0536 hAP ?_
     (robUni_four_of_mixed ⟨(2, 1), by decide, ?_⟩ ⟨(0, 3), by decide, ?_⟩)
   · refine ⟨fun r hr => ?_, fun r hr => ?_⟩
     · simp only [U0536, Finset.mem_insert, Finset.mem_singleton] at hr
@@ -177,12 +177,12 @@ theorem isRupert_eg_h0k (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
 
 open Minimality.RimCell in
 /-- **The piece `23 ⊥ 06`, `k ≤ 0`, `s > 0`.**  Type 24, `D` a parallelogram, `E ∥ G`,
-`⟪x 6 - x 0, x 2 - x 3⟫ = 0`, `⟪x 5 - x 0, x 6 - x 0⟫ > 0`, `⟪x 6 - x 3, x 6 - x 0⟫ ≤ 0`: Rupert
+`⟪x 6 - x 0, x 2 - x 3⟫ = 0`, `⟪x 5 - x 0, x 6 - x 0⟫ > 0`, `⟪x 6 - x 3, x 6 - x 0⟫ ≤ 0`: locally Rupert
 (leaf V01234 at the view `x 0 - x 6` along the edge `06`). -/
-theorem isRupert_eg_h0s (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
+theorem isLocallyRupert_eg_h0s (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
     (hE : ⟪F.N 4, x 2 - x 3⟫ = 0) (hh : ⟪x 6 - x 0, x 2 - x 3⟫ = 0)
     (hs : 0 < ⟪x 5 - x 0, x 6 - x 0⟫) (hk : ⟪x 6 - x 3, x 6 - x 0⟫ ≤ 0) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   obtain ⟨q, u, hq0, hq1, hu0, hu1, hdec⟩ := eg_decomp F hP hE
   have IS := F.inner_sub
   have hx := Minimality.H24.SAT.inj_of_fac F
@@ -343,13 +343,13 @@ theorem isRupert_eg_h0s (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
       rw [inner_sub_left] at this; have := mul_pos hu0 hW; linarith
 
 /-- **The wall piece `S`: `23 ⊥ 06`.**  Type 24, `D` a parallelogram, `E ∥ G`,
-`⟪x 6 - x 0, x 2 - x 3⟫ = 0` and `⟪x 5 - x 0, x 6 - x 0⟫ > 0`: Rupert. -/
-theorem isRupert_eg_h0 (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
+`⟪x 6 - x 0, x 2 - x 3⟫ = 0` and `⟪x 5 - x 0, x 6 - x 0⟫ > 0`: locally Rupert. -/
+theorem isLocallyRupert_eg_h0 (F : S0xFac 9 s0x_S24 x) (hP : x 3 = x 4 + x 5 - x 0)
     (hE : ⟪F.N 4, x 2 - x 3⟫ = 0) (hh : ⟪x 6 - x 0, x 2 - x 3⟫ = 0)
     (hs : 0 < ⟪x 5 - x 0, x 6 - x 0⟫) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   rcases lt_or_ge 0 ⟪x 6 - x 3, x 6 - x 0⟫ with hk | hk
-  · exact isRupert_eg_h0k F hP hE hh hk
-  · exact isRupert_eg_h0s F hP hE hh hs hk
+  · exact isLocallyRupert_eg_h0k F hP hE hh hk
+  · exact isLocallyRupert_eg_h0s F hP hE hh hs hk
 
 end Minimality.T24.Par

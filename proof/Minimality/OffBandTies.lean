@@ -9,9 +9,9 @@ public import Minimality.LeafB24b
 /-!
 # The off-band ties `z2 = z6` (T1) and `sigma542 = 0` (T2)
 
-* `isRupert_view36_tie32`: at view `u₀ = x 6 - x 3` with `z5, z0, z4 < z6 = z2`, a parallel pair
+* `isLocallyRupert_view36_tie32`: at view `u₀ = x 6 - x 3` with `z5, z0, z4 < z6 = z2`, a parallel pair
   `(3, 2)` of the rim `0 4 6 2 5` along the tilts `c (x 4 - x 3) + (x 2 - x 3)` (`c > 0`) gives
-  Rupert: the tilt with `c = l μ` (`l ∈ {1, 2}`, `μ` small) puts `u₀ + ε d` in the open cell
+  locally Rupert: the tilt with `c = l μ` (`l ∈ {1, 2}`, `μ` small) puts `u₀ + ε d` in the open cell
   `ULink3 / DLink3` (facets 7, 8 back), breaks the tie (`⟪x 2 - x 6, d⟫ > 0`) and keeps the torque
   nonzero.  (One may also use `b₁ = x 2 - x 6`; `x 2 - x 3 = b₁ + u₀` gives the same views.)
 * T1: `offBandTie26_proof : OffBandDepths.OffBandTie26` (ALL of `z2 = z6`, not only the low part).
@@ -111,12 +111,12 @@ private theorem dsz13 (u : ℝ³) (hz4 : ⟪x 4, u⟫ < ⟪x 2, u⟫) (hz0 : ⟪
 
 /-- View `u₀ = x 6 - x 3`, rim `0 4 6 2 5`, tilt `d c = c (x 4 - x 3) + (x 2 - x 3)` (`c > 0`): the up
 facets `1 2 4 5` strictly up at `u₀`, `3 6` strictly down, `7 8` edge-on and back along `d c`.
-A pair depth-separated along the tilts `d (l μ)`, `l ∈ {1, 2}`, gives Rupert. -/
+A pair depth-separated along the tilts `d (l μ)`, `l ∈ {1, 2}`, gives locally Rupert. -/
 private theorem engine (hC : 0 < ⟪F.N 2, x 6 - x 3⟫) {μ : ℝ} (hμ : 0 < μ) {a b : ZMod 5}
     (hds : ∀ l : ℝ, (l = 1 ∨ l = 2) → ∀ᶠ ε in 𝓝[>] (0 : ℝ),
       DepthSepAt (fun i => x (cLink3 i))
         (x 6 - x 3 + ε • ((l * μ) • (x 4 - x 3) + (x 2 - x 3))) a b) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   have hW0 : Wv (x (cLink3 (a + 1)) - x (cLink3 a)) (x (cLink3 b) - x (cLink3 a)) ≠ 0 := by
     obtain ⟨ε, hε⟩ := (hds 1 (Or.inl rfl)).exists
     exact Wv_ne_zero_of_parPairAt (p := fun i => x (cLink3 i)) (by norm_num)
@@ -136,7 +136,7 @@ private theorem engine (hC : 0 < ⟪F.N 2, x 6 - x 3⟫) {μ : ℝ} (hμ : 0 < �
     rw [smul_smul]
   rw [e] at hW
   have hlμ : 0 < l * μ := mul_pos (by rcases hl with rfl | rfl <;> norm_num) hμ
-  refine isRupert_of_cellTilt_depthSep_torque F (EdgeViewLink.inj_of_fac24 F) (k := 5) (by norm_num)
+  refine isLocallyRupert_of_cellTilt_depthSep_torque F (EdgeViewLink.inj_of_fac24 F) (k := 5) (by norm_num)
     inj_cLink3 cyc_cLink3 (ev_cellAt_tilt F ?_ ?_) (hds l hl) hW
   · intro t ht
     simp only [ULink3, Finset.mem_insert, Finset.mem_singleton] at ht
@@ -159,14 +159,14 @@ private theorem engine (hC : 0 < ⟪F.N 2, x 6 - x 3⟫) {μ : ℝ} (hμ : 0 < �
       rw [F.inner_sub, F.zero 8 6 (by decide), F.zero 8 3 (by decide)]; simp
 
 /-- **The tie `z2 = z6` at view `x 6 - x 3`**: pair `(3, 2)` along the tilt. -/
-private theorem isRupert_view36_tie32 (hC : 0 < ⟪F.N 2, x 6 - x 3⟫)
+private theorem isLocallyRupert_view36_tie32 (hC : 0 < ⟪F.N 2, x 6 - x 3⟫)
     (hpp : ∀ c : ℝ, 0 < c → ∀ᶠ ε in 𝓝[>] (0 : ℝ), ParPairAt (fun i => x (cLink3 i))
       (x 6 - x 3 + ε • (c • (x 4 - x 3) + (x 2 - x 3))) 3 2)
     (hz5 : ⟪x 5, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫)
     (hz0 : ⟪x 0, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫)
     (hz4 : ⟪x 4, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫)
     (h26 : ⟪x 2, x 6 - x 3⟫ = ⟪x 6, x 6 - x 3⟫) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   have h26' : x 2 ≠ x 6 := fun h => absurd (EdgeViewLink.inj_of_fac24 F h) (by decide)
   set B := x 2 - x 6 with hBdef
   set P := ⟪B, x 4 - x 3⟫ with hP
@@ -208,12 +208,12 @@ needed (`g' < 0` gives the strict `0 < ⟪N2, x6 - x3⟫`). -/
 private theorem offBandTie26_gen {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (hdom : CoreRestDomain x F s t) (hT : Tail x) (hL : 0 ≤ Lam2 x) (hLD : 0 ≤ LamD (Yf x))
     (hg' : gdet (x ∘ pi24) < 0) (hσ : sigma542 F < 0)
-    (h26 : ⟪x 2, x 6 - x 3⟫ = ⟪x 6, x 6 - x 3⟫) : IsRupert (univ.image x) := by
+    (h26 : ⟪x 2, x 6 - x 3⟫ = ⟪x 6, x 6 - x 3⟫) : IsLocallyRupert (univ.image x) := by
   rcases offBand4 hdom hT hL hLD hg' with hR | ⟨_, h46, h52, h06⟩
   · exact hR
   have C := tailCtx_of hdom hT
   have hpp := parPair32_of F C.hs C.ht C.hx3 hσ
-  exact isRupert_view36_tie32 F (n2u_pos F hg') (fun c _ => FaceCircle.ev_parPairAt _ hpp)
+  exact isLocallyRupert_view36_tie32 F (n2u_pos F hg') (fun c _ => FaceCircle.ev_parPairAt _ hpp)
     (by linarith) h06 h46 h26
 
 private theorem offBandTie26_proof : OffBandDepths.OffBandTie26 :=
@@ -423,21 +423,21 @@ def OffBandETieLow : Prop :=
         (⟪x 5, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫ ∧ ⟪x 6, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫) ∨
         (⟪x 2, x 6 - x 3⟫ = ⟪x 6, x 6 - x 3⟫ ∧ ⟪x 4, x 6 - x 3⟫ ≤ ⟪x 0, x 6 - x 3⟫ ∧
           ⟪x 5, x 6 - x 3⟫ ≤ ⟪x 0, x 6 - x 3⟫)) →
-      IsRupert (univ.image x)
+      IsLocallyRupert (univ.image x)
 
 /-- The depth trichotomy at view `x 6 - x 3` (four strict facts): the lex cell, or one of the
 three residual patterns. -/
 private theorem view36_cases {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC : 0 < ⟪F.N 2, x 6 - x 3⟫)
     (h02 : ⟪x 0, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫) (h46 : ⟪x 4, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫)
     (h52 : ⟪x 5, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫) (h06 : ⟪x 0, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫) :
-    IsRupert (univ.image x) ∨
+    IsLocallyRupert (univ.image x) ∨
       ((⟪x 4, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫ ∧ ⟪x 2, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫) ∨
         (⟪x 5, x 6 - x 3⟫ < ⟪x 6, x 6 - x 3⟫ ∧ ⟪x 6, x 6 - x 3⟫ < ⟪x 2, x 6 - x 3⟫) ∨
         (⟪x 2, x 6 - x 3⟫ = ⟪x 6, x 6 - x 3⟫ ∧ ⟪x 4, x 6 - x 3⟫ ≤ ⟪x 0, x 6 - x 3⟫ ∧
           ⟪x 5, x 6 - x 3⟫ ≤ ⟪x 0, x 6 - x 3⟫)) := by
   set zf : Fin 5 → ℝ := fun i => ⟪x (idx552 i), x 6 - x 3⟫ with hzf
-  have lex : NoViol (rk552 zf) → IsRupert (univ.image x) := fun hnv =>
-    Gen.lexAny_isRupert F (EdgeViewLink.inj_of_fac24 F) (lexAny_view36 F hC hnv)
+  have lex : NoViol (rk552 zf) → IsLocallyRupert (univ.image x) := fun hnv =>
+    Gen.lexAny_isLocallyRupert F (EdgeViewLink.inj_of_fac24 F) (lexAny_view36 F hC hnv)
   by_cases h26 : ⟪x 2, x 6 - x 3⟫ = ⟪x 6, x 6 - x 3⟫
   · by_cases hlow : ⟪x 4, x 6 - x 3⟫ ≤ ⟪x 0, x 6 - x 3⟫ ∧ ⟪x 5, x 6 - x 3⟫ ≤ ⟪x 0, x 6 - x 3⟫
     · exact Or.inr (Or.inr (Or.inr ⟨h26, hlow⟩))
@@ -465,7 +465,7 @@ private theorem view36_cases {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hC 
 private theorem offBandETie_hi {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (hdom : CoreRestDomain x F s t) (hT : Tail x) (hL : 0 ≤ Lam2 x) (hLD : 0 ≤ LamD (Yf x))
     (hg' : gdet (x ∘ pi24) < 0) (hσ : sigma542 F = 0) (hb : F.f 4 (x 2) < F.f 4 (x 5)) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   rcases offBand4 hdom hT hL hLD hg' with hR | ⟨h02, h46, h52, h06⟩
   · exact hR
   have C := tailCtx_of hdom hT
@@ -482,7 +482,7 @@ private theorem offBandETie_hi {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s
     filter_upwards [pp32 (l * 1), FaceCircle.ev_depthSepZ (p := fun i => x (cLink3 i))
       ((l * 1) • (x 4 - x 3) + (x 2 - x 3)) (dsz32 (x 6 - x 3) a3 h06 h46 a4)] with ε h1 h2
     exact depthSepAt_of h1 h2
-  · exact isRupert_view36_tie32 F hC (fun c _ => pp32 c) (by linarith) h06 h46 h26
+  · exact isLocallyRupert_view36_tie32 F hC (fun c _ => pp32 c) (by linarith) h06 h46 h26
 
 private theorem offBandETie_of_low (h : OffBandETieLow) : OffBandShape.OffBandETie := by
   intro x F s t hdom hT hN0 hL hC hLD hg' hst hσ

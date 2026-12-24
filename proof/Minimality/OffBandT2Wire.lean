@@ -137,7 +137,7 @@ private theorem l5_Y {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
     (hA4 : 1 < Y 4 0 + Y 4 2) (hL : 0 ≤ (1 - Y 3 2) * aD Y 2 + Y 3 2 * aD Y 6)
     (hσ : sigB Y s t = 0) (hG : gam46 Y < 0)
     (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
-    (hnot : ¬ IsRupert ((Finset.univ.image Y).image (emb E))) :
+    (hnot : ¬ IsLocallyRupert ((Finset.univ.image Y).image (emb E))) :
     0 ≤ ((Eᵀ * E) *ᵥ sigS5 Y) ⬝ᵥ rayS5 Y := by
   obtain ⟨e30, e31, e32⟩ := x3coordsS H
   have hY0 := H.hY0; have hY1 := H.hY1; have hY2 := H.hY2; have hY6 := H.hY6
@@ -215,7 +215,7 @@ theorem xy_T2 {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hs1 :
 theorem p4_Y {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) (hs1 : 1 < s)
     (hσ : sigB Y s t = 0) (hτ : 0 ≤ tauB Y s t) (hA4 : 1 < Y 4 0 + Y 4 2) (hN : P4N Y)
     (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
-    (hnot : ¬ IsRupert ((Finset.univ.image Y).image (emb E))) :
+    (hnot : ¬ IsLocallyRupert ((Finset.univ.image Y).image (emb E))) :
     0 ≤ ((Eᵀ * E) *ᵥ sigS6 Y) ⬝ᵥ rayS6 Y := by
   obtain ⟨e30, e31, e32⟩ := x3coordsS H
   have hY0 := H.hY0; have hY1 := H.hY1; have hY2 := H.hY2; have hY6 := H.hY6
@@ -235,7 +235,7 @@ private theorem l2_Y {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
     (hA4 : 1 < Y 4 0 + Y 4 2) (hs1 : 1 < s) (hσ : sigB Y s t = 0) (hτ : 0 ≤ tauB Y s t)
     (hN : L2N Y)
     (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
-    (hnot : ¬ IsRupert ((Finset.univ.image Y).image (emb E))) :
+    (hnot : ¬ IsLocallyRupert ((Finset.univ.image Y).image (emb E))) :
     0 ≤ ((Eᵀ * E) *ᵥ (Y 3 - Y 5)) ⬝ᵥ (![Y 5 0 + Y 5 1 - 1, 0, Y 5 2]) := by
   obtain ⟨e30, e31, e32⟩ := x3coordsS H
   have hY0 := H.hY0; have hY1 := H.hY1; have hY2 := H.hY2; have hY6 := H.hY6
@@ -262,9 +262,9 @@ private theorem l2_Y {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
 section xlevel
 variable {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
 
-theorem row_of (F : S0xFac 9 s0x_S24 x) {u v : Fin 3 → ℝ} (hR : ¬ IsRupert (univ.image x))
+theorem row_of (F : S0xFac 9 s0x_S24 x) {u v : Fin 3 → ℝ} (hR : ¬ IsLocallyRupert (univ.image x))
     (k : ∀ E : Matrix (Fin 3) (Fin 3) ℝ, 0 < E.det →
-      ¬ IsRupert ((Finset.univ.image (frameY x 1 0 2 6)).image (emb E)) →
+      ¬ IsLocallyRupert ((Finset.univ.image (frameY x 1 0 2 6)).image (emb E)) →
       0 ≤ ((Eᵀ * E) *ᵥ u) ⬝ᵥ v) : 0 ≤ pr (Gm x) u v := by
   obtain ⟨E, hEp, hGE, hnotE⟩ := gram_of_not_rupert (frameE_det_ne_of_fac F) hR
   have := k E hEp hnotE
@@ -274,7 +274,7 @@ theorem row_of (F : S0xFac 9 s0x_S24 x) {u v : Fin 3 → ℝ} (hR : ¬ IsRupert 
 
 /-- **L5 row** on `T2` with `Gamma_46 < 0` (no raw guards). -/
 theorem l5_of_T2 (hdom : CoreRestDomain x F s t) (hT : Tail x) (hL : 0 ≤ Lam2 x)
-    (hσ : sigma542 F = 0) (hG : gam46 (frameY x 1 0 2 6) < 0) (hR : ¬ IsRupert (univ.image x)) :
+    (hσ : sigma542 F = 0) (hG : gam46 (frameY x 1 0 2 6) < 0) (hR : ¬ IsLocallyRupert (univ.image x)) :
     0 ≤ pr (Gm x) (sigS5 (frameY x 1 0 2 6)) (rayS5 (frameY x 1 0 2 6)) := by
   have C := tailCtx_of hdom hT
   exact row_of F hR fun E hE hn =>
@@ -290,7 +290,7 @@ theorem tau_of_T2 (hdom : CoreRestDomain x F s t) (hst : sigma542 F ≤ tau542 F
 /-- **L2 row** (`T0536`) on `T2`; named guard `L2N`. -/
 theorem l2_of_T2 (hdom : CoreRestDomain x F s t) (hT : Tail x) (hg' : gdet (x ∘ pi24) < 0)
     (hst : sigma542 F ≤ tau542 F) (hσ : sigma542 F = 0) (hN : L2N (frameY x 1 0 2 6))
-    (hR : ¬ IsRupert (univ.image x)) :
+    (hR : ¬ IsLocallyRupert (univ.image x)) :
     0 ≤ pr (Gm x) (frameY x 1 0 2 6 3 - frameY x 1 0 2 6 5)
       ![frameY x 1 0 2 6 5 0 + frameY x 1 0 2 6 5 1 - 1, 0, frameY x 1 0 2 6 5 2] := by
   have C := tailCtx_of hdom hT

@@ -23,15 +23,15 @@ open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt
   Minimality.MidAssembly
 
 /-- View A: `LexCell` on rim `![0,5,3,6]` at `(x3 - x2, x0 - x2, 0)`. -/
-private theorem isRupert_mid_viewA {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+private theorem isLocallyRupert_mid_viewA {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hB : ⟪F.N 1, x 3 - x 2⟫ < 0) (hE : 0 < ⟪F.N 4, x 3 - x 2⟫)
     (hR : RobUniLex (fun i => (⟪x (cQuad23 i), x 3 - x 2⟫, ⟪x (cQuad23 i), x 0 - x 2⟫,
       ⟪x (cQuad23 i), (0 : ℝ³)⟫))) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   let U0 : Finset (Fin 9) := {3, 4, 8}
   let Dn0 : Finset (Fin 9) := {0, 1, 2, 5, 6, 7}
   have hcyc : S0xCycUD s0x_S24 cQuad23 U0 Dn0 := by decide
-  refine LexCell.isRupert_of_lexCell (by norm_num : 4 ≤ 4) F
+  refine LexCell.isLocallyRupert_of_lexCell (by norm_num : 4 ≤ 4) F
     (EdgeViewLink.inj_of_fac24 F) inj_cQuad23 hcyc (x 3 - x 2) (x 0 - x 2) 0 ?_ ?_ hR
   · intro t ht
     simp only [U0, Finset.mem_insert, Finset.mem_singleton] at ht
@@ -66,15 +66,15 @@ private theorem isRupert_mid_viewA {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x
         exact neg_pos.mpr (F.neg 7 0 (by decide))
 
 /-- View A at `g = 0` (facet E edge-on at `u`, up by the tilt `x0 - x2`). -/
-theorem isRupert_mid_viewA_g0 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+theorem isLocallyRupert_mid_viewA_g0 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hB : ⟪F.N 1, x 3 - x 2⟫ < 0) (hE0 : ⟪F.N 4, x 3 - x 2⟫ = 0)
     (hR : RobUniLex (fun i => (⟪x (cQuad23 i), x 3 - x 2⟫, ⟪x (cQuad23 i), x 0 - x 2⟫,
       ⟪x (cQuad23 i), (0 : ℝ³)⟫))) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   let U0 : Finset (Fin 9) := {3, 4, 8}
   let Dn0 : Finset (Fin 9) := {0, 1, 2, 5, 6, 7}
   have hcyc : S0xCycUD s0x_S24 cQuad23 U0 Dn0 := by decide
-  refine LexCell.isRupert_of_lexCell (by norm_num : 4 ≤ 4) F
+  refine LexCell.isLocallyRupert_of_lexCell (by norm_num : 4 ≤ 4) F
     (EdgeViewLink.inj_of_fac24 F) inj_cQuad23 hcyc (x 3 - x 2) (x 0 - x 2) 0 ?_ ?_ hR
   · intro t ht
     simp only [U0, Finset.mem_insert, Finset.mem_singleton] at ht
@@ -111,15 +111,15 @@ theorem isRupert_mid_viewA_g0 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
         exact neg_pos.mpr (F.neg 7 0 (by decide))
 
 /-- View B: `LexCell` on rim `![0,5,2,6]` at `(x3 - x2, x2 - x0, 0)`. -/
-private theorem isRupert_mid_viewB {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
+private theorem isLocallyRupert_mid_viewB {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     (hB : ⟪F.N 1, x 3 - x 2⟫ < 0) (hE : 0 < ⟪F.N 4, x 3 - x 2⟫)
     (hR : RobUniLex (fun i => (⟪x (cQuad32 i), x 3 - x 2⟫, ⟪x (cQuad32 i), x 2 - x 0⟫,
       ⟪x (cQuad32 i), (0 : ℝ³)⟫))) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   let U0 : Finset (Fin 9) := {3, 4, 6, 7, 8}
   let Dn0 : Finset (Fin 9) := {0, 1, 2, 5}
   have hcyc : S0xCycUD s0x_S24 cQuad32 U0 Dn0 := by decide
-  refine LexCell.isRupert_of_lexCell (by norm_num : 4 ≤ 4) F
+  refine LexCell.isLocallyRupert_of_lexCell (by norm_num : 4 ≤ 4) F
     (EdgeViewLink.inj_of_fac24 F) inj_cQuad32 hcyc (x 3 - x 2) (x 2 - x 0) 0 ?_ ?_ hR
   · intro t ht
     simp only [U0, Finset.mem_insert, Finset.mem_singleton] at ht
@@ -181,12 +181,12 @@ theorem mid_firstkey {z0 z2 z3 z5 z6 a0 a2 a3 m5 m6 : ℝ}
     · nlinarith [mul_le_mul_of_nonneg_left h3 hm5.le, mul_le_mul_of_nonneg_left h4 hm6.le,
         mul_le_mul_of_nonneg_left h ha0.le, mul_lt_mul_of_pos_left h23 ha3]
 
-/-- Every middle shape with `g > 0` off `T056` is Rupert (views A / B). -/
-private theorem isRupert_mid_notT056 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+/-- Every middle shape with `g > 0` off `T056` is locally Rupert (views A / B). -/
+private theorem isLocallyRupert_mid_notT056 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hs : 0 < s) (ht : 0 < t) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hB : ⟪F.N 1, x 3 - x 2⟫ < 0) (hE : 0 < ⟪F.N 4, x 3 - x 2⟫)
     (hT : ¬ (⟪x 5 - x 0, x 3 - x 2⟫ = 0 ∧ ⟪x 6 - x 0, x 3 - x 2⟫ = 0)) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   obtain ⟨a0, a2, a3, m5, m6, ha0, ha2, ha3, hm5, hm6, hasum, hmsum, heq⟩ :=
     hpierce_of_facts F hs ht hx3
   have hdot := congrArg (fun v => ⟪v, x 3 - x 2⟫) heq
@@ -201,9 +201,9 @@ private theorem isRupert_mid_notT056 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24
     by_contra hc; push Not at hc
     exact hT ⟨by rw [inner_sub_left, hc.1, sub_self], by rw [inner_sub_left, hc.2, sub_self]⟩
   have hA : (⟪x 0, x 3 - x 2⟫ < ⟪x 5, x 3 - x 2⟫ ∨ ⟪x 0, x 3 - x 2⟫ < ⟪x 6, x 3 - x 2⟫) →
-      IsRupert (univ.image x) := by
+      IsLocallyRupert (univ.image x) := by
     intro hn
-    refine isRupert_mid_viewA F hB hE (LexCell.robUniLex_four_of_mixed ?_ ?_)
+    refine isLocallyRupert_mid_viewA F hB hE (LexCell.robUniLex_four_of_mixed ?_ ?_)
     · rcases hn with h | h
       · exact ⟨(0, 1), by decide, Or.inl (by simpa [cQuad23] using sub_pos.mpr h)⟩
       · exact ⟨(0, 3), by decide, Or.inl (by simpa [cQuad23] using sub_pos.mpr h)⟩
@@ -213,9 +213,9 @@ private theorem isRupert_mid_notT056 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24
       · exact ⟨(0, 1), by decide, Or.inl (by simpa [cQuad23] using sub_pos.mpr h)⟩
       · exact ⟨(0, 3), by decide, Or.inl (by simpa [cQuad23] using sub_pos.mpr h)⟩
   have hBv : (⟪x 5, x 3 - x 2⟫ < ⟪x 0, x 3 - x 2⟫ ∨ ⟪x 6, x 3 - x 2⟫ < ⟪x 0, x 3 - x 2⟫) →
-      IsRupert (univ.image x) := by
+      IsLocallyRupert (univ.image x) := by
     intro hp
-    refine isRupert_mid_viewB F hB hE (LexCell.robUniLex_four_of_mixed ?_ ?_)
+    refine isLocallyRupert_mid_viewB F hB hE (LexCell.robUniLex_four_of_mixed ?_ ?_)
     · rcases L2 with h | h | h | h
       · exact ⟨(0, 1), by decide, Or.inl (by simpa [cQuad32] using sub_pos.mpr h)⟩
       · exact ⟨(0, 3), by decide, Or.inl (by simpa [cQuad32] using sub_pos.mpr h)⟩
@@ -233,11 +233,11 @@ private theorem isRupert_mid_notT056 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24
     · exact hA (Or.inr h')
 
 /-- **The `g = 0` half**: at `g = 0`, view A closes whenever `z0 < z5` or `z0 < z6`. -/
-theorem isRupert_mid_g0_up {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+theorem isLocallyRupert_mid_g0_up {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hs : 0 < s) (ht : 0 < t) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
     (hB : ⟪F.N 1, x 3 - x 2⟫ < 0) (hE0 : ⟪F.N 4, x 3 - x 2⟫ = 0)
     (hn : ⟪x 0, x 3 - x 2⟫ < ⟪x 5, x 3 - x 2⟫ ∨ ⟪x 0, x 3 - x 2⟫ < ⟪x 6, x 3 - x 2⟫) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   obtain ⟨a0, a2, a3, m5, m6, ha0, ha2, ha3, hm5, hm6, hasum, hmsum, heq⟩ :=
     hpierce_of_facts F hs ht hx3
   have hdot := congrArg (fun v => ⟪v, x 3 - x 2⟫) heq
@@ -248,7 +248,7 @@ theorem isRupert_mid_g0_up {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t :
     have hpos : 0 < ⟪x 3 - x 2, x 3 - x 2⟫ := real_inner_self_pos.mpr hne
     rw [inner_sub_left] at hpos; linarith
   obtain ⟨L1, -⟩ := mid_firstkey ha0 ha2 ha3 hm5 hm6 hasum hmsum hdot h23
-  refine isRupert_mid_viewA_g0 F hB hE0 (LexCell.robUniLex_four_of_mixed ?_ ?_)
+  refine isLocallyRupert_mid_viewA_g0 F hB hE0 (LexCell.robUniLex_four_of_mixed ?_ ?_)
   · rcases hn with h | h
     · exact ⟨(0, 1), by decide, Or.inl (by simpa [cQuad23] using sub_pos.mpr h)⟩
     · exact ⟨(0, 3), by decide, Or.inl (by simpa [cQuad23] using sub_pos.mpr h)⟩
@@ -272,7 +272,7 @@ open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt
 theorem middle_rupert_2 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (hM : MidShape x F s t) (hg : 0 ≤ gdet x)
     (o0 : MidG0Open) (oO : MidT056ObtuseOpen) :
-    IsRupert (univ.image x) := by
+    IsLocallyRupert (univ.image x) := by
   have hM' := hM
   obtain ⟨⟨_, _, _, _, hs, ht, hx3, _⟩, hb⟩ := hM
   rcases hg.eq_or_lt with hg0 | hgp
@@ -281,8 +281,8 @@ theorem middle_rupert_2 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : �
   have hE := mid_hE F hgp
   by_cases hT : MidT056 x
   · by_cases ha : MidAcute x
-    · exact T056Acute.isRupert_T056_acute_of_facts F hs ht hx3 hB hE hT.1 hT.2 ha
+    · exact T056Acute.isLocallyRupert_T056_acute_of_facts F hs ht hx3 hB hE hT.1 hT.2 ha
     · exact oO x F s t hM' hgp hT ha
-  · exact isRupert_mid_notT056 F hs ht hx3 hB hE hT
+  · exact isLocallyRupert_mid_notT056 F hs ht hx3 hB hE hT
 
 end Minimality.MidTwoView

@@ -175,42 +175,42 @@ private theorem s2a_of_full' {B D : ℝ³} (h : ∀ i j : ZMod 4, i ≠ j →
   fun i => h i (i + 1) (zmod4_ne_succ i)
 
 /-- **The J0b piece**, all three stages of `q45_res{E,T,U}_local` with `ha34` supplied (no `a4, a5 ≥ 1`) and the S3
-cell closed by `c1 < 1`: Rupert, or an adjacent S2 pair with the lex tilt failing. -/
+cell closed by `c1 < 1`: locally Rupert, or an adjacent S2 pair with the lex tilt failing. -/
 theorem j0b_close (F : S0xFac 9 s0x_S24 x) (ha34 : ⟪F.N 5, x 3 - x 4⟫ < 0)
     (s t : ℝ) (hs0 : 0 < s) (ht : 0 < t) (hst : 1 < s + t)
     (hdecomp : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hJ : ResJ0b F s)
     (hc1 : ∀ α β a b c1 : ℝ, x 2 - x 6 = α • (x 4 - x 0) + β • (x 5 - x 0) →
       x 1 - x 0 = a • (x 4 - x 0) + b • (x 5 - x 0) + c1 • (x 6 - x 0) → c1 < 1) :
-    IsRupert (univ.image x) ∨
+    IsLocallyRupert (univ.image x) ∨
       (Q45S2AdjJ0 x (x 3 - x 4) (x 4 - x 0) ∧ ¬ J0TiltOK F (x 3 - x 4) (x 4 - x 0)) := by
   obtain ⟨hk, hs, h6, hL⟩ := hJ
   by_cases hT : J0TiltOK F (x 3 - x 4) (x 4 - x 0)
   · obtain ⟨u, ρ, h3, hx, hu, hlex, -⟩ := q45_Kplus_s_gt_one_j0ww F ha34 s t hs0 ht hst hdecomp hk hs h6
       (fun _ => True) (Filter.Eventually.of_forall fun _ => trivial)
-    exact Or.inl (T24.EM.isRupert_of_lexAny F (lexAny_of_j0TiltLex F h3 hx.1 hu hlex hT))
+    exact Or.inl (T24.EM.isLocallyRupert_of_lexAny F (lexAny_of_j0TiltLex F h3 hx.1 hu hlex hT))
   by_cases hadj : Q45S2AdjJ0 x (x 3 - x 4) (x 4 - x 0)
   · exact Or.inr ⟨hadj, hT⟩
   refine Or.inl ?_
   by_cases hs2 : Q45S2LocusJ0_e34 x
   · obtain ⟨u, ρ, h3, hx, hu, -, -⟩ := q45_Kplus_s_gt_one_j0w F ha34 s t hs0 ht hst hdecomp hk hs h6
       (s2a_of_not_adj' hadj)
-    exact T24.EM.isRupert_of_lexAny F (lexAny_of_j0_s2opp F h3 hx hu (s2a_of_not_adj' hadj) hs2)
+    exact T24.EM.isLocallyRupert_of_lexAny F (lexAny_of_j0_s2opp F h3 hx hu (s2a_of_not_adj' hadj) hs2)
   obtain ⟨u, ρ, hc, hx⟩ := q45_Kplus_s_gt_one_j0 F ha34 s t hs0 ht hst hdecomp hk hs h6 (not_not.mp hs2)
   by_cases hS4 : Q45S4LocusJ0 F
-  · exact T24.EM.isRupert_of_lexAny F (lexAny_of_j0Chord_s4 F hc hx hS4)
+  · exact T24.EM.isLocallyRupert_of_lexAny F (lexAny_of_j0Chord_s4 F hc hx hS4)
   by_cases hoff : J0PairOff F
-  · exact isRupert_of_j0Chord F hc hoff
+  · exact isLocallyRupert_of_j0Chord F hc hoff
   have hS3 : F.f 3 (x 2) = F.f 3 (x 6) := by
     rcases hL with h | h | h
     · exact h
     · exact absurd h hS4
     · exact absurd h hs2
   by_cases hmid : J0MidLex x (x 3 - x 4) (x 4 - x 0)
-  · exact T24.EM.isRupert_of_lexAny F
+  · exact T24.EM.isLocallyRupert_of_lexAny F
       (spa5b_cell_c1 hk hs hS3 hs2 hoff hmid (spa5b_hv_of_S4 hS3 hS4) hdecomp ht hc1)
   · obtain ⟨u', ρ', h3, hx', hu, hlex, -⟩ := q45_Kplus_s_gt_one_j0w F ha34 s t hs0 ht hst hdecomp hk hs h6
       (s2a_of_full' (not_not.mp hs2))
-    exact T24.EM.isRupert_of_lexAny F (lexAny_of_j0_lexNoMid F h3 hx' hu hlex hmid)
+    exact T24.EM.isLocallyRupert_of_lexAny F (lexAny_of_j0_lexNoMid F h3 hx' hu hlex hmid)
 
 /-! ## (5) Residual6 and the wiring -/
 
@@ -233,7 +233,7 @@ def OffBandT2Residual6 : Prop :=
           0 < OffBandT2Wire.tauB (frameY x 1 0 2 6) s t ∧ kOm x < 0 ∧ 1 < s ∧
           (ResB2T x s ∨
             (ResJ0b F s ∧ Q45S2AdjJ0 x (x 3 - x 4) (x 4 - x 0) ∧
-              ¬ J0TiltOK F (x 3 - x 4) (x 4 - x 0))))) → ¬ IsRupert (univ.image x) →
+              ¬ J0TiltOK F (x 3 - x 4) (x 4 - x 0))))) → ¬ IsLocallyRupert (univ.image x) →
       (CellA5 (shY (frameY x 1 0 2 6)) ∨ CellA8 (shY (frameY x 1 0 2 6)) ∨
           ∃ lam, CertOK9 (shY (frameY x 1 0 2 6)) lam)
 
@@ -255,7 +255,7 @@ theorem residual5_of_residual6 (h : OffBandT2Residual6) : OffBandT2Residual5 := 
   have hst' : 1 < s + t := by linarith [H.hst]
   have ha34 : ⟪F.N 5, x 3 - x 4⟫ < 0 := ((hQ s t C.hs C.ht hst' C.hx3).1 hk).2 hs1
   have hc1 := c1_lt_frame H hap hs1
-  suffices hR : IsRupert (univ.image x) ∨ (ResB2T x s ∨
+  suffices hR : IsLocallyRupert (univ.image x) ∨ (ResB2T x s ∨
       (ResJ0b F s ∧ Q45S2AdjJ0 x (x 3 - x 4) (x 4 - x 0) ∧ ¬ J0TiltOK F (x 3 - x 4) (x 4 - x 0))) by
     rcases hR with hR | hR
     · exact absurd hR hNR
@@ -273,7 +273,7 @@ theorem residual5_of_residual6 (h : OffBandT2Residual6) : OffBandT2Residual5 := 
     · exact Or.inr (Or.inr ⟨⟨hk, hs1, h6lo, hLo⟩, hR⟩)
   simp only [LociJ0, not_or] at hLo
   obtain ⟨hs3, hs4, hs2⟩ := hLo
-  exact Or.inl (Minimality.FaceChord.isRupert_of_faceChordView F
+  exact Or.inl (Minimality.FaceChord.isLocallyRupert_of_faceChordView F
     (q45_Kplus_s_gt_one F ha34 s t C.hs C.ht hst' C.hx3 hk hs1 h6lo (not_not.mp hs2) hs3 (not_not.mp hs4)))
 
 end Minimality.OffBandT2Res6

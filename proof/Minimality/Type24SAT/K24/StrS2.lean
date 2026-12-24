@@ -154,19 +154,17 @@ theorem rightC {V : Finset ℝ³} {R2 : Matrix (Fin 3) (Fin 3) ℝ} {P3 P6 P2 : 
 /-- **Level passage**, `g ≤ w`: inner copy turned by `(C, S)` about `X`, outer copy by `(c, s)` about `Y`, inner copy
 shifted by `-δ X`. -/
 theorem passage (H : Crd x X Y Z a b d h0 h3 p q w m r g k) (P : PosS2 h0 h3 p q w m r g k) (hg : g ≤ w)
-    {C S c s δ : ℝ} (hCS : C ^ 2 + S ^ 2 = 1) (hcs : c ^ 2 + s ^ 2 = 1) (hC : 0 < C) (hc : 0 < c) (hs : 0 < s)
+    {C S c s δ : ℝ} (hcs : c ^ 2 + s ^ 2 = 1) (hC : 0 < C) (hc : 0 < c) (hs : 0 < s)
     (hδ : w * (1 - c) < δ) (hδ3 : δ < h3 * s * (1 - C)) (hδw : δ - w * (1 - c) < w * c * (1 - C))
     (s0 : S * h0 ≤ C * q) (s3 : S * h3 ≤ C * p) (kq : S * k ≤ C * q) (km : S * k ≤ C * m) (kp : -(C * p) ≤ S * k)
-    (kr : -(C * r) ≤ S * k) (hS : 0 ≤ S) (hc1 : c ≤ 1) : IsRupert (univ.image x) := by
+    (kr : -(C * r) ≤ S * k) (hS : 0 ≤ S) (hc1 : c ≤ 1) :
+    innerShadow (frameMat X (C • Y + S • Z)) !₂[c * a + s * d - δ - a, b - C * b - S * d]
+        (convexHull ℝ ((univ.image x : Finset ℝ³) : Set ℝ³)) ⊆
+      interior (outerShadow (frameMat (c • X + s • Z) Y) (convexHull ℝ ((univ.image x : Finset ℝ³) : Set ℝ³))) := by
   obtain ⟨p0, p3, pp, pq, pw, pg, pm, pr⟩ := P
   have YX : ⟪Y, X⟫ = 0 := by rw [real_inner_comm]; exact H.XY
   have ZX : ⟪Z, X⟫ = 0 := by rw [real_inner_comm]; exact H.XZ
   have ZY : ⟪Z, Y⟫ = 0 := by rw [real_inner_comm]; exact H.YZ
-  have o1 : ⟪C • Y + S • Z, C • Y + S • Z⟫ = 1 := by
-    simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, H.YY, H.ZZ, H.YZ, ZY]
-    linear_combination hCS
-  have o2 : ⟪X, C • Y + S • Z⟫ = 0 := by
-    simp only [inner_add_right, real_inner_smul_right, H.XY, H.XZ]; ring
   have o3 : ⟪c • X + s • Z, c • X + s • Z⟫ = 1 := by
     simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, H.XX, H.ZZ, H.XZ, ZX]
     linear_combination hcs
@@ -206,7 +204,7 @@ theorem passage (H : Crd x X Y Z a b d h0 h3 p q w m r g k) (P : PosS2 h0 h3 p q
   have q6' : proj_xy (R2.toEuclideanLin (x 6)) = !₂[u + c * w, b - r] := by rw [q6]; congr 2; ring
   have left := leftC (C := C) (mem 3) (mem 4) (mem 5) q3' q4' q5' h3s pp pq hδ0 hδ3
   have right := rightC (C := C) (mem 3) (mem 6) (mem 2) q3' q6' q2' h3s pw hc pm pr hκ hδ hδw
-  refine isRupert_of_pos_combinations V (solid H ⟨p0, p3, pp, pq, pw, pg, pm, pr⟩) (frameMat_mem_SO3 _ _ H.XX o1 o2)
+  refine innerShadow_subset_of_pos_combinations V (solid H ⟨p0, p3, pp, pq, pw, pg, pm, pr⟩)
     (frameMat_mem_SO3 _ _ o3 H.YY o4) !₂[u - δ - a, b - C * b - S * d] ?_
   intro v hv
   obtain ⟨i, -, rfl⟩ := Finset.mem_image.1 hv
@@ -238,11 +236,46 @@ theorem passage (H : Crd x X Y Z a b d h0 h3 p q w m r g k) (P : PosS2 h0 h3 p q
   · convert left (C * q) (by linarith) le_rfl using 3 <;> simp
   · convert right (C * -r) (by linarith) (by linarith) using 3 <;> simp; ring
 
+/-- For small angles and shift the two positions of `passage` are close together. -/
+theorem passage_near (X Y Z : ℝ³) (a b d : ℝ) {ε : ℝ} (hε : 0 < ε) :
+    ∃ η : ℝ, 0 < η ∧ ∀ C S c s δ : ℝ, |C - 1| < η → |S| < η → |c - 1| < η → |s| < η → |δ| < η →
+      (∀ i j, |(frameMat X (C • Y + S • Z) - frameMat (c • X + s • Z) Y) i j| < ε) ∧
+        ‖!₂[c * a + s * d - δ - a, b - C * b - S * d]‖ < ε := by
+  have hM : ∀ i j, ∀ᶠ v : ℝ × ℝ × ℝ × ℝ × ℝ in nhds (1, 0, 1, 0, 0),
+      |(frameMat X (v.1 • Y + v.2.1 • Z) - frameMat (v.2.2.1 • X + v.2.2.2.1 • Z) Y) i j| < ε := by
+    intro i j
+    have hc : Continuous fun v : ℝ × ℝ × ℝ × ℝ × ℝ =>
+        |(frameMat X (v.1 • Y + v.2.1 • Z) - frameMat (v.2.2.1 • X + v.2.2.2.1 • Z) Y) i j| := by
+      fin_cases i <;> fin_cases j <;> simp [frameMat, cross] <;> fun_prop
+    exact hc.continuousAt.eventually_lt_const (by simpa using hε)
+  have ho : ∀ᶠ v : ℝ × ℝ × ℝ × ℝ × ℝ in nhds (1, 0, 1, 0, 0),
+      ‖!₂[v.2.2.1 * a + v.2.2.2.1 * d - v.2.2.2.2 - a, b - v.1 * b - v.2.1 * d]‖ < ε := by
+    have hc : Continuous fun v : ℝ × ℝ × ℝ × ℝ × ℝ =>
+        ‖!₂[v.2.2.1 * a + v.2.2.2.1 * d - v.2.2.2.2 - a, b - v.1 * b - v.2.1 * d]‖ := by
+      simp only [EuclideanSpace.norm_eq, Fin.sum_univ_two]
+      simp
+      fun_prop
+    refine hc.continuousAt.eventually_lt_const ?_
+    have e : (!₂[1 * a + 0 * d - 0 - a, b - 1 * b - 0 * d] : ℝ²) = 0 := by
+      ext i; fin_cases i <;> simp
+    change ‖(!₂[1 * a + 0 * d - 0 - a, b - 1 * b - 0 * d] : ℝ²)‖ < ε
+    rw [e, norm_zero]; exact hε
+  obtain ⟨η, η0, h⟩ := Metric.eventually_nhds_iff.1
+    ((Filter.eventually_all.2 fun i => Filter.eventually_all.2 (hM i)).and ho)
+  refine ⟨η, η0, fun C S c s δ h1 h2 h3 h4 h5 => h (y := (C, S, c, s, δ)) ?_⟩
+  simp only [Prod.dist_eq, Real.dist_eq, sub_zero, max_lt_iff]
+  exact ⟨h1, h2, h3, h4, h5⟩
+
 set_option maxHeartbeats 800000 in
-/-- `g ≤ w`: small angles for `passage` exist. No condition on the angles at 1. -/
-theorem level (H : Crd x X Y Z a b d h0 h3 p q w m r g k) (P : PosS2 h0 h3 p q w m r g k) (hg : g ≤ w) :
-    IsRupert (univ.image x) := by
+/-- `g ≤ w`: small angles for `passage` exist, as small as we like, so there are passages arbitrarily close to the
+trivial position. No condition on the angles at 1. -/
+theorem level_near (H : Crd x X Y Z a b d h0 h3 p q w m r g k) (P : PosS2 h0 h3 p q w m r g k) (hg : g ≤ w)
+    {ε : ℝ} (hε : 0 < ε) :
+    ∃ R₁ ∈ SO3, ∃ o : ℝ², ∃ R₂ ∈ SO3, (∀ i j, |(R₁ - R₂) i j| < ε) ∧ ‖o‖ < ε ∧
+      innerShadow R₁ o (convexHull ℝ ((univ.image x : Finset ℝ³) : Set ℝ³)) ⊆
+        interior (outerShadow R₂ (convexHull ℝ ((univ.image x : Finset ℝ³) : Set ℝ³))) := by
   obtain ⟨p0, p3, pp, pq, pw, pg, pm, pr⟩ := id P
+  obtain ⟨η, η0, near⟩ := passage_near X Y Z a b d hε
   set M := h0 + h3 + |k| with hM
   have hMp : 0 < M := by positivity
   have k1 := le_abs_self k
@@ -253,10 +286,11 @@ theorem level (H : Crd x X Y Z a b d h0 h3 p q w m r g k) (P : PosS2 h0 h3 p q w
       (min_le_left _ _).trans (min_le_right _ _), (min_le_right _ _).trans (min_le_left _ _),
       (min_le_right _ _).trans (min_le_right _ _)⟩
   -- inner angle: slope `t`
-  obtain ⟨t, t0, t1, tM⟩ : ∃ t : ℝ, 0 < t ∧ t ≤ 1 / 2 ∧ 4 * t * M ≤ μ :=
-    ⟨min (1 / 2) (μ / (4 * M)), by positivity, min_le_left _ _, by
-      have := min_le_right (1 / 2) (μ / (4 * M))
-      rw [le_div_iff₀ (by positivity)] at this; linarith⟩
+  obtain ⟨t, t0, t1, tM, tη⟩ : ∃ t : ℝ, 0 < t ∧ t ≤ 1 / 2 ∧ 4 * t * M ≤ μ ∧ 4 * t ≤ η :=
+    ⟨min (min (1 / 2) (η / 4)) (μ / (4 * M)), by positivity, (min_le_left _ _).trans (min_le_left _ _), by
+      have := min_le_right (min (1 / 2) (η / 4)) (μ / (4 * M))
+      rw [le_div_iff₀ (by positivity)] at this; linarith, by
+      linarith [(min_le_left (min (1 / 2) (η / 4)) (μ / (4 * M))).trans (min_le_right _ _)]⟩
   have T : 0 < 1 + t ^ 2 := by positivity
   set C := (1 - t ^ 2) / (1 + t ^ 2) with hC
   set S := 2 * t / (1 + t ^ 2) with hS
@@ -272,10 +306,12 @@ theorem level (H : Crd x X Y Z a b d h0 h3 p q w m r g k) (P : PosS2 h0 h3 p q w
     rw [this]; positivity
   set κ := 1 - C with hκd
   have κ1 : κ < 1 := by linarith
-  obtain ⟨σ, σ0, σ1, σ2⟩ : ∃ σ : ℝ, 0 < σ ∧ σ ≤ κ / 4 ∧ 4 * w * σ ≤ κ * h3 :=
-    ⟨min (κ / 4) (κ * h3 / (4 * w)), by positivity, min_le_left _ _, by
-      have := min_le_right (κ / 4) (κ * h3 / (4 * w))
-      rw [le_div_iff₀ (by positivity)] at this; linarith⟩
+  obtain ⟨σ, σ0, σ1, σ2, σ3⟩ : ∃ σ : ℝ, 0 < σ ∧ σ ≤ κ / 4 ∧ 4 * w * σ ≤ κ * h3 ∧ 4 * w * σ ≤ η :=
+    ⟨min (κ / 4) (min (κ * h3) η / (4 * w)), by positivity, min_le_left _ _, by
+      have := min_le_right (κ / 4) (min (κ * h3) η / (4 * w))
+      rw [le_div_iff₀ (by positivity)] at this; linarith [min_le_left (κ * h3) η], by
+      have := min_le_right (κ / 4) (min (κ * h3) η / (4 * w))
+      rw [le_div_iff₀ (by positivity)] at this; linarith [min_le_right (κ * h3) η]⟩
   have Sg : 0 < 1 + σ ^ 2 := by positivity
   set c := (1 - σ ^ 2) / (1 + σ ^ 2) with hc
   set s := 2 * σ / (1 + σ ^ 2) with hs
@@ -298,7 +334,32 @@ theorem level (H : Crd x X Y Z a b d h0 h3 p q w m r g k) (P : PosS2 h0 h3 p q w
   have b0 : |h0| ≤ M := by rw [abs_of_pos p0]; linarith
   have b3 : |h3| ≤ M := by rw [abs_of_pos p3]; linarith
   have bk : |k| ≤ M := by linarith
-  refine passage H P hg (C := C) (S := S) (c := c) (s := s) (δ := 2 * w * (σ * s)) hCS hcs C0 c0 s0 ?_ ?_ ?_
+  -- everything is small
+  have St : S ≤ 2 * t := div_le_self (by positivity) (by nlinarith)
+  have κt : κ ≤ t := by
+    have : κ = 2 * t ^ 2 / (1 + t ^ 2) := by rw [hκd, hC]; field_simp; ring
+    rw [this, div_le_iff₀ T]; nlinarith
+  have sσ : s ≤ 2 * σ := div_le_self (by positivity) (by nlinarith)
+  have s1 : s < 1 := by linarith
+  have σs : σ * s < σ := by nlinarith
+  obtain ⟨hnear, hoff⟩ := near C S c s (2 * w * (σ * s)) (by rw [abs_sub_comm, abs_of_pos hκ]; linarith)
+    (by rw [abs_of_pos S0]; linarith) (by rw [abs_sub_comm, c1, abs_of_pos c2]; linarith)
+    (by rw [abs_of_pos s0]; linarith) (by
+      rw [abs_of_pos (by positivity)]
+      have := mul_lt_mul_of_pos_left σs pw
+      nlinarith)
+  have YX : ⟪Y, X⟫ = 0 := by rw [real_inner_comm]; exact H.XY
+  have ZX : ⟪Z, X⟫ = 0 := by rw [real_inner_comm]; exact H.XZ
+  have ZY : ⟪Z, Y⟫ = 0 := by rw [real_inner_comm]; exact H.YZ
+  refine ⟨_, frameMat_mem_SO3 X (C • Y + S • Z) H.XX ?_ ?_, _, _, frameMat_mem_SO3 (c • X + s • Z) Y ?_ H.YY ?_,
+    hnear, hoff, ?_⟩
+  · simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, H.YY, H.ZZ, H.YZ, ZY]
+    linear_combination hCS
+  · simp only [inner_add_right, real_inner_smul_right, H.XY, H.XZ]; ring
+  · simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, H.XX, H.ZZ, H.XZ, ZX]
+    linear_combination hcs
+  · simp only [inner_add_left, real_inner_smul_left, H.XY, ZY]; ring
+  refine passage H P hg (C := C) (S := S) (c := c) (s := s) (δ := 2 * w * (σ * s)) hcs C0 c0 s0 ?_ ?_ ?_
     (CS _ _ b0 μq).1 (CS _ _ b3 μp).1 (CS _ _ bk μq).1 (CS _ _ bk μm).1 (CS _ _ bk μp).2 (CS _ _ bk μr).2 S0.le
     (by linarith)
   · rw [c1]; linarith
@@ -308,6 +369,10 @@ theorem level (H : Crd x X Y Z a b d h0 h3 p q w m r g k) (P : PosS2 h0 h3 p q w
   · rw [c1]
     have := mul_lt_mul_of_pos_left c3 pw
     linarith
+
+/-- `g ≤ w`: the solid is locally Rupert (`level_near`). -/
+theorem level (H : Crd x X Y Z a b d h0 h3 p q w m r g k) (P : PosS2 h0 h3 p q w m r g k) (hg : g ≤ w) :
+    IsLocallyRupert (univ.image x) := fun _ hε => level_near H P hg hε
 
 /-- A view with strict facings, except for facets that are edge-on and strict at the second level, lies in the closure
 of an open cell. -/
@@ -587,7 +652,7 @@ theorem facets (H : Crd x X Y Z a b d h0 h3 p q w m r g k) (F : S0xFac 9 s0x_S24
 /-- **Ordinary view.** `w < g`, angle 0-1-2 obtuse, angle 2-1-6 acute. -/
 theorem view (H : Crd x X Y Z a b d h0 h3 p q w m r g k) (P : PosS2 h0 h3 p q w m r g k) (F : S0xFac 9 s0x_S24 x)
     (hT : p * ((g - w) * h0 + w * k) < r * g * h0) (hg : w < g)
-    (ho : 0 < g * (w - g) + k * (h0 - k)) (hac : m * r < (g - w) ^ 2 + k ^ 2) : IsRupert (univ.image x) := by
+    (ho : 0 < g * (w - g) + k * (h0 - k)) (hac : m * r < (g - w) ^ 2 + k ^ 2) : IsLocallyRupert (univ.image x) := by
   obtain ⟨p0, p3, pp, pq, pw, pg, pm, pr⟩ := P
   have he : 0 < g - w := by linarith
   have hk' : 0 < k * (h0 - k) := by nlinarith [mul_pos pg he]
@@ -719,7 +784,7 @@ theorem view (H : Crd x X Y Z a b d h0 h3 p q w m r g k) (P : PosS2 h0 h3 p q w 
         simp only [mem_insert, mem_singleton] at ht
         rcases ht with rfl | rfl | rfl | rfl
         exacts [Or.inl s1, Or.inr s3, Or.inl s5, Or.inl s6'])
-    refine isRupert_of_closedCell (by norm_num) F inj (by decide) cyc0125' ha (u₀ := Y + c • Z) ⟨?_, ?_⟩ ?_
+    refine isLocallyRupert_of_closedCell (by norm_num) F inj (by decide) cyc0125' ha (u₀ := Y + c • Z) ⟨?_, ?_⟩ ?_
     · intro t ht
       simp only [mem_insert, mem_singleton] at ht
       rcases ht with rfl | rfl
@@ -734,7 +799,7 @@ theorem view (H : Crd x X Y Z a b d h0 h3 p q w m r g k) (P : PosS2 h0 h3 p q w 
 acute: Rupert. -/
 theorem s2_rupert (F : S0xFac 9 s0x_S24 x) (h25 : ⟪x 3 - x 0, x 5 - x 2⟫ = 0) (h26 : ⟪x 3 - x 0, x 6 - x 2⟫ = 0)
     (h46 : ⟪x 3 - x 0, x 6 - x 4⟫ = 0) (hD : ⟪F.N 3, x 6 - x 2⟫ = 0) (h01 : ⟪x 1 - x 0, x 6 - x 2⟫ = 0)
-    (hob : 0 < ⟪x 1 - x 0, x 2 - x 1⟫) (hac : 0 < ⟪x 2 - x 1, x 6 - x 1⟫) : IsRupert (univ.image x) := by
+    (hob : 0 < ⟪x 1 - x 0, x 2 - x 1⟫) (hac : 0 < ⟪x 2 - x 1, x 6 - x 1⟫) : IsLocallyRupert (univ.image x) := by
   have inj := Minimality.H24.SAT.inj_of_fac F
   have ne : ∀ i j : Fin 7, i ≠ j → x i - x j ≠ 0 := fun i j h => sub_ne_of_ne inj h
   -- the frame
