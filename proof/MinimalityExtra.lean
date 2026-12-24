@@ -3206,6 +3206,65 @@ def QuadrilateralEdgeShadowIsLocallyRupert : Prop :=
 
 end Hinge
 
+section WidestPair
+
+/-- **Two vertices with all others between their walls.** Let `p` and `q` be two vertices of a solid. The *walls* are
+the planes through `p` and through `q` that are perpendicular to `pq`. Suppose that every other vertex is strictly
+between the walls. This is so if `pq` is the unique longest diagonal, or if the solid has a mirror, and `p` and `q` are
+a pair of mirror images that is farther from the mirror than all other vertices.
+
+Look along a direction `u` perpendicular to `pq`, and hold the picture such that `pq` is horizontal. For a vertex `v`, the
+number `⟪u × (q - p), v - p⟫` is its height above the line `pq`, up to a positive factor, and `⟪u, v - p⟫` is its depth
+relative to this line. Suppose that on the outline all vertices above the line are deeper than the line, and all vertices
+below it are less deep (or the other way around; this is the sign of `σ`). Then the solid is locally Rupert.
+
+This can be checked on a drawing. Project the solid along `pq` to a plane; the line `pq` becomes a point `A`.
+Draw two perpendicular lines through `A`, one in the direction of `u`. The vertices on the outline have to be in the
+interiors of two opposite right angles. In particular, the solid is locally Rupert if the images of all other vertices are
+in two opposite open right angles at `A`.
+
+Vertices on the line `pq` are allowed, and nothing is asked of them, or of the vertices inside the shadow. No symmetry is
+needed. For a solid with a mirror and a mirror pair `p`, `q`, the drawing is in the mirror plane, and `A` is
+the midpoint of `pq`.
+
+Why: Turn the solid about the line `pq`. On the screen every vertex moves straight up or down, and the speed is
+its depth. So all vertices of the outline off the line move towards the line. This is inward, since `p` and `q` are the
+leftmost and the rightmost point of the shadow: The normal of a support line at a vertex above `pq` points upward.
+So `pq` is a hinge as in `HingeIsLocallyRupert`. -/
+def WidestPairIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (p q u : ℝ³) (σ : ℝ), p ∈ V → q ∈ V → u ≠ 0 → ⟪u, q - p⟫ = 0 →
+    (∃ v ∈ V, cross (q - p) (v - p) ≠ 0) →
+    (∀ v ∈ V, cross (q - p) (v - p) ≠ 0 → 0 < ⟪q - p, v - p⟫ ∧ ⟪q - p, v - q⟫ < 0) →
+    (∀ m : ℝ³, m ≠ 0 → ⟪m, u⟫ = 0 → ∀ v ∈ V, (∀ w ∈ V, ⟪m, w⟫ ≤ ⟪m, v⟫) →
+      cross (q - p) (v - p) = 0 ∨ 0 < σ * (⟪cross u (q - p), v - p⟫ * ⟪u, v - p⟫)) →
+    IsLocallyRupert V
+
+/-- **A straight bipyramid is locally Rupert, with one kind of exception.** All vertices except `p` and `q` lie in a
+plane perpendicular to `pq`, and this plane meets the segment `pq` in an inner point `A`. (`A` need not be the midpoint,
+and it may be inside or outside the polygon of the other vertices, or on its boundary.) Let `B` be a vertex in the
+plane such that the line through `B` perpendicular to `AB` has all other vertices of the plane strictly on the side of
+`A`. For example, `B` is the only vertex farthest from `A`. Then the solid is locally Rupert, except possibly in this case: The line `BA` meets the opposite
+side of the polygon at a right angle in an inner point. In the statement, the opposite side has the ends `c` and `e`.
+
+So for a straight bipyramid that is not locally Rupert, the opposite side is perpendicular to `AB` for every such vertex
+`B`. An example of the exception is an acute triangle with the orthocenter `A`; whether these solids are locally Rupert is not
+said here. A regular polygon with center `A` is an exception if the number of its sides is odd, but not if it is even.
+
+Why: Look along a direction in the plane, almost perpendicular to `AB`. In the shadow, `p` and `q` are the
+left and the right end, `B` is at the top, and one vertex is lowest. If `B` is a little deeper than `A`, then we want the
+lowest vertex to be less deep, and conversely (`WidestPairIsLocallyRupert`). This fails for both senses of the small angle only if two lowest vertices are on
+different sides of the line `AB`. -/
+def StraightBipyramidIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (p q A B : ℝ³), p ∈ V → q ∈ V → p ≠ q → A ∈ openSegment ℝ p q →
+    (∀ v ∈ V, v ≠ p → v ≠ q → ⟪q - p, v - A⟫ = 0) →
+    B ∈ V → B ≠ p → B ≠ q → B ≠ A → (∀ v ∈ V, v ≠ B → ⟪B - A, v - A⟫ < ⟪B - A, B - A⟫) →
+    (∀ c ∈ V, ∀ e ∈ V, c ≠ p → c ≠ q → e ≠ p → e ≠ q → c ≠ e →
+      (∀ w ∈ V, ⟪B - A, c⟫ ≤ ⟪B - A, w⟫) → ⟪B - A, e - c⟫ = 0 →
+      ∀ t : ℝ, A + t • (B - A) ∉ openSegment ℝ c e) →
+    IsLocallyRupert V
+
+end WidestPair
+
 section LevelLine
 
 /-- **A level line from a vertex to the opposite edge.** Look at a solid along `u`. A corner `T` of the

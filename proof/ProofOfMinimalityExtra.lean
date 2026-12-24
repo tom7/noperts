@@ -65,6 +65,7 @@ public import MinimalityExtra.RobustNopertsExist
 public import MinimalityExtra.PlaneView
 public import MinimalityExtra.EdgeQuadShadow
 public import MinimalityExtra.Hinge
+public import MinimalityExtra.WidestPair
 public import MinimalityExtra.ScreenAxis
 public import MinimalityExtra.LevelLine
 public import MinimalityExtra.NineFacesRigid
@@ -885,3 +886,14 @@ info: 'MinimalityExtra.septopertM12IsLocallyUnique' depends on axioms: [propext,
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.septopertM12IsLocallyUnique
+
+/--
+info: 'MinimalityExtra.widestPairIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.widestPairIsLocallyRupert
+/--
+info: 'MinimalityExtra.straightBipyramidIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.straightBipyramidIsLocallyRupert
