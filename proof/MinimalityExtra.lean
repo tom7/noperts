@@ -2337,6 +2337,40 @@ def NopertsNearSeptopertSatisfy : Prop :=
         (Real.pi / 2 ≤ ∠ (w 0) (w 6) (w 1) ∧ Real.pi / 2 ≤ ∠ (w 1) (w 6) (w 2) ∧ Real.pi / 2 ≤ ∠ (w 2) (w 6) (w 0)) ∧
         dist (w 0) (w 1) ≤ 2 * dist (w 3) (w 4)
 
+open scoped RealInnerProductSpace EuclideanGeometry in
+/-- **Necessary conditions for a symmetric Nopert.** The solid has an apex `a`, three vertices `p 0`, `p 1`, `p 2` next to it, and three
+more vertices `q 0`, `q 1`, `q 2`, with `q k` opposite to `p k`. It has the symmetry of a triangular pyramid: Every permutation of the
+indices comes from a motion or a reflection that fixes `a`. And its faces are those of the Septopert. By symmetry it is enough to name
+one face of each kind, with an outer normal `n`: the triangle `a`, `p 0`, `p 1`, the triangle `p 0`, `p 1`, `q 2`, and the triangle
+`q 0`, `q 1`, `q 2`. (The fourth kind `p 0`, `q 1`, `q 2` follows.)
+
+If such a solid is not locally Rupert, in particular if it is a Nopert, then four things hold:
+* The angles at the apex are at least 90 degrees.
+* The sides of the triangle `q` are at least half as long as those of the triangle `p`.
+* The edge from `p 2` to `q 1` and the edge from `p 0` to `q 2` do not form an acute angle, as vectors.
+* `q 2` is closer than `p 0` to the plane of the face `a`, `p 1`, `p 2`, which is opposite to `p 0`.
+
+The solid can be far from the Septopert, and the Septopert is on the boundary of the first two conditions. The four conditions are not
+sufficient, as far as we know: In experiments, a fifth one appears.
+
+Why: If the third or fourth condition fails, there is a view next to the edge from `p 0` to `q 2` with one hill
+(`OneHillNextToAViewIsLocallyRupert`). If the second fails, the shadow along the axis is a triangle
+(`TriangularShadowIsLocallyRupert`). If only the first fails, the apex is an acute corner (`AcuteCornerIsLocallyRupert`).
+See `NopertsNearSeptopertSatisfy` for solids near the Septopert, where the symmetry
+is a conclusion. -/
+def SymmetricNopertsSatisfy : Prop :=
+  ∀ (a : ℝ³) (p q : Fin 3 → ℝ³),
+    (∀ π : Equiv.Perm (Fin 3), ∃ g : ℝ³ ≃ᵃⁱ[ℝ] ℝ³, g a = a ∧ ∀ k, g (p k) = p (π k) ∧ g (q k) = q (π k)) →
+    (∃ n : ℝ³, ⟪n, p 0 - a⟫ = 0 ∧ ⟪n, p 1 - a⟫ = 0 ∧ ⟪n, p 2 - a⟫ < 0 ∧ ∀ k, ⟪n, q k - a⟫ < 0) →
+    (∃ n : ℝ³, ⟪n, p 1 - p 0⟫ = 0 ∧ ⟪n, q 2 - p 0⟫ = 0 ∧ ⟪n, a - p 0⟫ < 0 ∧ ⟪n, p 2 - p 0⟫ < 0 ∧
+      ⟪n, q 0 - p 0⟫ < 0 ∧ ⟪n, q 1 - p 0⟫ < 0) →
+    (∃ n : ℝ³, ⟪n, q 1 - q 0⟫ = 0 ∧ ⟪n, q 2 - q 0⟫ = 0 ∧ ⟪n, a - q 0⟫ < 0 ∧ ∀ k, ⟪n, p k - q 0⟫ < 0) →
+    ¬ IsLocallyRupert {a, p 0, p 1, p 2, q 0, q 1, q 2} →
+      Real.pi / 2 ≤ ∠ (p 0) a (p 1) ∧
+      dist (p 0) (p 1) ≤ 2 * dist (q 0) (q 1) ∧
+      ⟪q 1 - p 2, q 2 - p 0⟫ ≤ 0 ∧
+      ∀ n : ℝ³, ⟪n, p 1 - a⟫ = 0 → ⟪n, p 2 - a⟫ = 0 → 0 < ⟪n, p 0 - a⟫ → ⟪n, q 2 - a⟫ < ⟪n, p 0 - a⟫
+
 /-- **Near the SeptopertM12, only solids with its symmetry can be Noperts.** Move the seven vertices of the
 SeptopertM12, all at once and in any directions, by less than some `ε > 0`. Then the new solid is Rupert, or it
 still has the symmetry of a triangular pyramid, in the sense of `SeptopertIsLocallyUnique`. No value of `ε` is

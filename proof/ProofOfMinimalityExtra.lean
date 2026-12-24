@@ -40,6 +40,8 @@ public import MinimalityExtra.PlanesAtCap
 public import MinimalityExtra.SlidingSides
 public import MinimalityExtra.Small10Far
 public import MinimalityExtra.RobustNopertsFrom10
+public import MinimalityExtra.ThreefoldEdge
+public import MinimalityExtra.SymmetricNoperts
 public import MinimalityExtra.NearSeptopert
 public import MinimalityExtra.SeptopertRigid
 public import MinimalityExtra.Revolution
@@ -1190,3 +1192,8 @@ info: 'MinimalityExtra.robustNopertsFrom10_of_farTables' depends on axioms: [pro
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.robustNopertsFrom10_of_farTables
+
+/-- info: 'MinimalityExtra.symmetricNopertsSatisfy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms MinimalityExtra.symmetricNopertsSatisfy
+/-- info: 'ThreefoldNear.isLocallyRupert_cap_edge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms ThreefoldNear.isLocallyRupert_cap_edge
