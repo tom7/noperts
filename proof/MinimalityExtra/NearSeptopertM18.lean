@@ -23,17 +23,6 @@ namespace ThreefoldNear
 
 open Robust ArcCap MinimalityExtra
 
-theorem image_reindex {w v : Fin 7 → ℝ³} (h : ∀ i, w (![6, 0, 1, 2, 3, 4, 5] i) = v i) : Finset.univ.image w = Finset.univ.image v := by
-  have hs : ∀ j : Fin 7, ∃ i : Fin 7, ![(6 : Fin 7), 0, 1, 2, 3, 4, 5] i = j := by decide
-  ext y
-  simp only [Finset.mem_image, Finset.mem_univ, true_and]
-  constructor
-  · rintro ⟨j, rfl⟩
-    obtain ⟨i, rfl⟩ := hs j
-    exact ⟨i, (h i).symm⟩
-  · rintro ⟨i, rfl⟩
-    exact ⟨_, h i⟩
-
 theorem angle_iff (a b c : ℝ³) : Real.pi / 2 ≤ ∠ a b c ↔ ⟪a - b, c - b⟫ ≤ 0 :=
   (InnerProductGeometry.inner_nonpos_iff_pi_div_two_le_angle (x := a - b) (y := c - b)).symm
 

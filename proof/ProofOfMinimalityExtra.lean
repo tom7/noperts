@@ -116,6 +116,7 @@ public import MinimalityExtra.RobustNopertsFrom14
 public import MinimalityExtra.QuadrilateralShadow
 public import MinimalityExtra.LevelSide
 public import MinimalityExtra.TricappedNoperts
+public import MinimalityExtra.NearSeptopertClassic
 public import MinimalityExtra.OnlyGlobal
 public import MinimalityExtra.OnlyLocal
 public import MinimalityExtra.StrictSeptOnlyGlobal
@@ -996,9 +997,9 @@ theorem threefoldArcIsRigid : ThreefoldArcIsRigid := by
 
 theorem threefoldMirrorNormalIsRigid : ThreefoldMirrorNormalIsRigid := by
   intro x₀ z₀ h1 h2 h3 h4
-  obtain ⟨δ, hδ, H⟩ := MirrorCap.mirror_cap h1 h2 h3 h4
+  obtain ⟨δ, hδ, H⟩ := MirrorCap.mirror_cap (g₀ := 0) h1 h2 h3 h4 (by norm_num) (Or.inl rfl)
   exact ⟨δ, hδ, fun x z g a1 a2 a3 p hp hg Ri hRi Ro hRo hU hd o hf =>
-    H x z g a1 a2 a3 (p 0) (p 1) (p 2)
+    H x z g a1 a2 (by rwa [sub_zero]) (p 0) (p 1) (p 2)
       ⟨hp 0, hp 1, hp 2, hg 0 1 (by decide), hg 0 2 (by decide), hg 1 2 (by decide)⟩ Ri hRi Ro hRo hU hd o hf⟩
 
 end MinimalityExtra
@@ -1355,3 +1356,9 @@ info: 'MinimalityExtra.levelSideWithHigherNeighborIsLocallyRupert' depends on ax
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.degreeThreeVertexWithQuadrilateralShadowIsLocallyRupert
 /-- info: 'MinimalityExtra.anglesAtCapsOfTricappedNoperts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.anglesAtCapsOfTricappedNoperts
+
+/-- info: 'ThreefoldNear.Base.eventually_not_isRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms ThreefoldNear.Base.eventually_not_isRupert
+-- This one has two hypotheses about Septopert Classic that are not proved yet.
+/-- info: 'MinimalityExtra.nopertsNearSeptopertClassic_of' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms MinimalityExtra.nopertsNearSeptopertClassic_of

@@ -12,10 +12,11 @@ import MinimalityExtra.RobustNopertsExist
 
 `capSolid x z p₀ p₁ p₂` (see `ArcCap.lean`) has a mirror that exchanges `p₀` and `p₂`. `mirror_cap`: at views close to the normal
 `p₀ - p₂` of this mirror, the only fits with a small change of the pose are the trivial one and the mirror image of the trivial one. The
-angles at the apex are close to right angles, on either side.
+angles at the apex are right angles or a little obtuse; for solids nearby they may be on either side.
 
 At the normal the outline is the pentagon with the corners `0`, `p₀` (over `p₂`), `x p₀ + z p₁ + x p₂`, `x p₀ + x p₁ + z p₂` (over its mirror
-image) and `p₁`. The rows of its five sides give `RigidAlong` (`rigidAlong_cap`).
+image) and `p₁`. In the frame of `(p₀ + p₂) / 2` and `p₁` it does not depend on the angle at the apex. The rows of its five sides give `RigidAlong`
+(`rigidAlong_cap`).
 -/
 
 @[expose] public section
@@ -79,158 +80,169 @@ theorem mirror_model (c g h x z : ℝ) : Mirror flip (model c g h x z) := by
   intro i
   fin_cases i <;> simp [flip, model, capSolid] <;> constructor <;> ring
 
-theorem model_right (r x z : ℝ) : model r 0 r x z = ![!₂[0, 0, 0], !₂[r, 0, r], !₂[0, 1, 0], !₂[r, 0, -r],
-    !₂[(x + z) * r, x, -((x - z) * r)], !₂[2 * x * r, z, 0], !₂[(x + z) * r, x, (x - z) * r]] := by
-  funext i
-  ext j
-  fin_cases i <;> fin_cases j <;> simp [model, capSolid] <;> ring
+/-- The shadow of `capSolid x z` along `p₀ - p₂` in the oblique frame `(p₀ + p₂) / 2`, `p₁`: the first coordinate. It does not depend on the angle
+at the apex. -/
+def outX (x z : ℝ) : Fin 7 → ℝ := ![0, 1, 0, 1, x + z, 2 * x, x + z]
 
-/-- The nine rows leave only the zero motion. -/
-theorem finish {r x z a b c d e f : ℝ} (hr : 0 < r) (hr2 : 2 * r ^ 2 = 1) (hz : 0 < z) (hzx : z < x) (hx1 : x < 1)
-    (hxz : 1 < 2 * x + z) (c1 : 0 ≤ e) (c2 : 0 ≤ f) (c3 : 0 ≤ e + b) (c4 : (1 - x) * (e + b) + (x + z) * r * (f + d) ≤ 0)
-    (c5 : z * (e + a * (2 * x * r) + b * z) + -((2 * x - 1) * r) * (f + c * (2 * x * r) + d * z) ≤ 0)
-    (c6 : 1 * (e + a * (2 * x * r) + b * z) + r * (f + c * (2 * x * r) + d * z) ≤ 0) (c7 : 0 ≤ d)
-    (c8 : 0 ≤ a * z ^ 2 + (b + c) * z * -((2 * x - 1) * r) + d * (-((2 * x - 1) * r)) ^ 2)
-    (c9 : 0 ≤ a * 1 ^ 2 + (b + c) * 1 * r + d * r ^ 2) :
+/-- The second coordinate. -/
+def outY (x z : ℝ) : Fin 7 → ℝ := ![0, 0, 1, 0, x, z, x]
+
+/-- The height over the plane of the mirror, divided by the height of `p₀`. -/
+def height (x z : ℝ) : Fin 7 → ℝ := ![0, 1, 0, -1, z - x, 0, x - z]
+
+theorem model_eq (c g h x z : ℝ) (i : Fin 7) : model c g h x z i 0 = c * outX x z i ∧ model c g h x z i 1 = g * outX x z i + outY x z i ∧
+    model c g h x z i 2 = h * height x z i := by
+  fin_cases i <;> simp only [model, capSolid, outX, outY, height, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Matrix.cons_val, Matrix.cons_val_zero,
+    Matrix.cons_val_one, PiLp.add_apply, PiLp.smul_apply, PiLp.zero_apply, smul_eq_mul] <;> refine ⟨?_, ?_, ?_⟩ <;> ring
+
+theorem flip_eq (x z : ℝ) (i : Fin 7) : outX x z (flip i) = outX x z i ∧ outY x z (flip i) = outY x z i ∧ height x z (flip i) = -height x z i := by
+  fin_cases i <;> simp [outX, outY, height, flip]
+
+/-- **The rows leave only the zero motion.** The motion is written in the oblique frame, and `g` is the product of two unit edges at the apex. At a
+right angle (`g = 0`) the rows `c7`, `c4` give `d = f = 0` at once. At an obtuse angle `c7` gives `0 ≤ c`, then `c8` gives `0 ≤ a`, and `c6` is a sum
+of terms that are not negative. -/
+theorem finish {x z g k a b c d e f : ℝ} (hk : 0 < k) (hz : 0 < z) (hzx : z < x) (hx1 : x < 1) (hxz : 1 < 2 * x + z)
+    (hg : g = 0 ∨ g < 0 ∧ 1 ≤ 2 * x ∧ 0 ≤ g * z + k * (2 * x - 1) ∧ 0 < z + g * (2 * x - 1))
+    (c1 : 0 ≤ e) (c2 : 0 ≤ f) (c3 : 0 ≤ e + b) (c4 : (1 - x) * (e + b) + (x + z) * (f + d) ≤ 0)
+    (c5 : z * (e + 2 * x * a + z * b) - (2 * x - 1) * (f + 2 * x * c + z * d) ≤ 0)
+    (c6 : (e + 2 * x * a + z * b) + (f + 2 * x * c + z * d) ≤ 0) (c7 : 0 ≤ k * d - g * c)
+    (c8 : 0 ≤ (z + g * (2 * x - 1)) * (z * a - (2 * x - 1) * c) - (g * z + k * (2 * x - 1)) * (z * b - (2 * x - 1) * d))
+    (c9 : 0 ≤ a + c + (b + d) / 2) :
     a = 0 ∧ b = 0 ∧ c = 0 ∧ d = 0 ∧ e = 0 ∧ f = 0 := by
   have hx : 0 < x := hz.trans hzx
-  have q0 : 0 ≤ (1 - x) * (e + b) := mul_nonneg (by linarith) c3
-  have hpos : 0 < (x + z) * r := mul_pos (by linarith) hr
-  have q1 : 0 ≤ (x + z) * r * f := mul_nonneg hpos.le c2
-  have q2 : 0 ≤ (x + z) * r * d := mul_nonneg hpos.le c7
-  have f0 : f = 0 := (mul_eq_zero.1 (by linarith : (x + z) * r * f = 0)).resolve_left hpos.ne'
-  have d0 : d = 0 := (mul_eq_zero.1 (by linarith : (x + z) * r * d = 0)).resolve_left hpos.ne'
-  have b0 : b = -e := by
-    have := (mul_eq_zero.1 (by linarith : (1 - x) * (e + b) = 0)).resolve_left (by linarith)
-    linarith
-  subst f0 d0 b0
-  obtain ⟨s, hs⟩ : ∃ s, s = -e + c := ⟨_, rfl⟩
-  obtain rfl : c = s + e := by linarith
-  have hxr : 0 < 2 * x * r := by positivity
-  have g1 : 0 ≤ a + s * r := by linear_combination c9
-  have g2 : 0 ≤ 2 * x * r * (a + s * r) := mul_nonneg hxr.le g1
-  have g3 : (1 - z + x) * e + 2 * x * r * (a + s * r) ≤ 0 := by linear_combination c6 - x * e * hr2
-  have e0 : e = 0 := by
-    have h1 : 0 ≤ (1 - z + x) * e := mul_nonneg (by linarith) c1
-    exact (mul_eq_zero.1 (by linarith : (1 - z + x) * e = 0)).resolve_left (by linarith)
-  subst e0
-  have a0 : a = -(s * r) := by
-    have := (mul_eq_zero.1 (by linarith : 2 * x * r * (a + s * r) = 0)).resolve_left hxr.ne'
-    linarith
-  subst a0
-  have s1 : 0 ≤ x * (2 * x + z - 1) * s := by linear_combination c5 + x * (2 * x + z - 1) * s * hr2
-  have s2 : 0 ≤ z * r * (2 * x + z - 1) * (-s) := by linear_combination c8
-  have s0 : s = 0 := by
-    have h1 : 0 < x * (2 * x + z - 1) := mul_pos hx (by linarith)
-    have h2 : 0 < z * r * (2 * x + z - 1) := mul_pos (by positivity) (by linarith)
-    have h3 := nonneg_of_mul_nonneg_right s1 h1
-    have h4 := nonneg_of_mul_nonneg_right s2 h2
-    linarith
-  subst s0
-  simp
+  have h1 : 0 ≤ (1 - x) * (e + b) := mul_nonneg (by linarith) c3
+  have h2 : f + d ≤ 0 := by
+    by_contra! h
+    linarith [mul_pos (by linarith : 0 < x + z) h]
+  have h3 : 0 ≤ b + d := by
+    by_contra! h
+    linarith [mul_neg_of_pos_of_neg (by linarith : 0 < x - z) h, mul_nonneg hx.le c9]
+  rcases hg with rfl | ⟨hg, hs, hW, hV⟩
+  · have d0 : d = 0 := by
+      have h4 : 0 ≤ d := by
+        by_contra! h
+        linarith [mul_neg_of_pos_of_neg hk h]
+      linarith
+    subst d0
+    obtain rfl : f = 0 := by linarith
+    have hb : e + b = 0 := (mul_eq_zero.1 (by linarith : (1 - x) * (e + b) = 0)).resolve_left (by linarith)
+    obtain rfl : e = 0 := by linarith
+    obtain rfl : b = 0 := by linarith
+    have ha : a = -c := by
+      have h4 : 0 ≤ x * (a + c) := mul_nonneg hx.le (by linarith)
+      have := (mul_eq_zero.1 (by linarith : x * (a + c) = 0)).resolve_left hx.ne'
+      linarith
+    subst ha
+    have p1 : 0 < x * (2 * x + z - 1) := mul_pos hx (by linarith)
+    have p2 : 0 < z * (2 * x + z - 1) := mul_pos hz (by linarith)
+    have q1 : 0 ≤ c := nonneg_of_mul_nonneg_right (by linarith : 0 ≤ x * (2 * x + z - 1) * c) p1
+    have q2 : 0 ≤ -c := nonneg_of_mul_nonneg_right (by linarith : 0 ≤ z * (2 * x + z - 1) * -c) p2
+    obtain rfl : c = 0 := by linarith
+    simp
+  · have hd : 0 ≤ -d := by linarith
+    have hc : 0 ≤ c := by
+      by_contra! h
+      linarith [mul_pos_of_neg_of_neg hg h, mul_nonneg hk.le hd]
+    have hb : 0 ≤ b := by linarith
+    have ha : 0 ≤ a := by
+      have q1 : 0 ≤ (g * z + k * (2 * x - 1)) * (z * b - (2 * x - 1) * d) :=
+        mul_nonneg hW (by linarith [mul_nonneg hz.le hb, mul_nonneg (by linarith : 0 ≤ 2 * x - 1) hd])
+      have q2 : 0 ≤ z * a - (2 * x - 1) * c := nonneg_of_mul_nonneg_right (by linarith) hV
+      exact nonneg_of_mul_nonneg_right (by linarith [mul_nonneg (by linarith : 0 ≤ 2 * x - 1) hc] : 0 ≤ z * a) hz
+    have r1 := mul_nonneg hx.le ha
+    have r2 := mul_nonneg hx.le hc
+    have r3 := mul_nonneg hz.le h3
+    obtain rfl : a = 0 := (mul_eq_zero.1 (by linarith : x * a = 0)).resolve_left hx.ne'
+    obtain rfl : c = 0 := (mul_eq_zero.1 (by linarith : x * c = 0)).resolve_left hx.ne'
+    have hbd : b + d = 0 := (mul_eq_zero.1 (by linarith : z * (b + d) = 0)).resolve_left hz.ne'
+    have d0 : 0 ≤ d := nonneg_of_mul_nonneg_right (by linarith : 0 ≤ k * d) hk
+    exact ⟨rfl, by linarith, rfl, by linarith, by linarith, by linarith⟩
 
-/-- The pentagon: a linear form is at most `B` on the shadow if it is so at the five corners. -/
-theorem pent_le {r x z m0 m1 B : ℝ} (h0 : 0 ≤ B) (h1 : m0 * r ≤ B) (h2 : m1 ≤ B) (h5 : m0 * (2 * x * r) + m1 * z ≤ B)
-    (h6 : m0 * ((x + z) * r) + m1 * x ≤ B) (j : Fin 7) : m0 * model r 0 r x z j 0 + m1 * model r 0 r x z j 1 ≤ B := by
-  rw [model_right]
-  fin_cases j <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Matrix.cons_val, Matrix.cons_val_zero, Matrix.cons_val_one,
-    mul_zero, mul_one, add_zero, zero_add] <;> assumption
+/-- **The rows at a corner in the oblique frame.** `μ` is a direction in which the corner `i` is extreme, and `ν` one in which only this corner (with its
+mirror image) is extreme. The motion has the matrix `(α, β; γ, δ)` and the offset `(ε, φ)` in the oblique frame. -/
+theorem corner_oblique {c g h k x z a b d ε φ γ' : ℝ} (hc : 0 < c) (hh : 0 < h) (hk : k = c ^ 2 + g ^ 2)
+    (K : ∀ m0 m1 : ℝ, ∃ i, (∀ j, m0 * model c g h x z j 0 + m1 * model c g h x z j 1 ≤ m0 * model c g h x z i 0 + m1 * model c g h x z i 1) ∧
+      (model c g h x z i 2 = 0 → m0 * (c * ε + a * model c g h x z i 0 + c * b * model c g h x z i 1)
+        + m1 * (φ + g * ε + γ' * model c g h x z i 0 + d * model c g h x z i 1) ≤ 0) ∧
+      (model c g h x z i 2 ≠ 0 → 0 ≤ a * m0 ^ 2 + (c * b + γ') * m0 * m1 + d * m1 ^ 2))
+    (i : Fin 7) (μ0 μ1 ν0 ν1 : ℝ) (hm : ∀ j, μ0 * outX x z j + μ1 * outY x z j ≤ μ0 * outX x z i + μ1 * outY x z i)
+    (hn : ∀ j, j = i ∨ j = flip i ∨ ν0 * outX x z j + ν1 * outY x z j < ν0 * outX x z i + ν1 * outY x z i) :
+    (height x z i = 0 → μ0 * (ε + (a + g * b) * outX x z i + b * outY x z i) +
+      μ1 * (φ + (c * γ' + g * d - g * (a + g * b)) * outX x z i + (d - g * b) * outY x z i) ≤ 0) ∧
+    (height x z i ≠ 0 → 0 ≤ μ0 * ((a + g * b) * (μ0 - g * μ1) + b * (k * μ1 - g * μ0)) +
+      μ1 * ((c * γ' + g * d - g * (a + g * b)) * (μ0 - g * μ1) + (d - g * b) * (k * μ1 - g * μ0))) := by
+  obtain ⟨m0, rfl⟩ : ∃ m0, μ0 = c * m0 + g * μ1 := ⟨(μ0 - g * μ1) / c, by field_simp; ring⟩
+  obtain ⟨n0, rfl⟩ : ∃ n0, ν0 = c * n0 + g * ν1 := ⟨(ν0 - g * ν1) / c, by field_simp; ring⟩
+  subst hk
+  have C := corner K i m0 μ1 n0 ν1 (fun j => by
+    rw [(model_eq c g h x z j).1, (model_eq c g h x z j).2.1, (model_eq c g h x z i).1, (model_eq c g h x z i).2.1]
+    linarith [hm j]) (fun j => by
+    rw [(model_eq c g h x z j).1, (model_eq c g h x z j).2.1, (model_eq c g h x z i).1, (model_eq c g h x z i).2.1,
+      (model_eq c g h x z j).2.2, (model_eq c g h x z i).2.2]
+    rcases hn j with rfl | rfl | h1
+    · exact Or.inl ⟨rfl, rfl, fun h => h, fun h => h⟩
+    · obtain ⟨e0, e1, e2⟩ := flip_eq x z i
+      rw [e0, e1, e2]
+      exact Or.inl ⟨rfl, rfl, fun h => by rw [mul_neg, h, neg_zero], fun h => by rw [mul_neg]; exact neg_ne_zero.2 h⟩
+    · exact Or.inr (by linarith))
+  rw [(model_eq c g h x z i).1, (model_eq c g h x z i).2.1, (model_eq c g h x z i).2.2] at C
+  refine ⟨fun h0 => ?_, fun h0 => ?_⟩
+  · have h1 := C.1 (by rw [h0, mul_zero])
+    linarith
+  · have h1 := mul_nonneg (sq_nonneg c) (C.2 (mul_ne_zero hh.ne' h0))
+    linarith
 
-/-- The values of `model` at the corners. -/
-theorem model_values (r x z : ℝ) :
-    (model r 0 r x z 0 0 = 0 ∧ model r 0 r x z 0 1 = 0 ∧ model r 0 r x z 0 2 = 0) ∧
-    (model r 0 r x z 1 0 = r ∧ model r 0 r x z 1 1 = 0 ∧ model r 0 r x z 1 2 = r) ∧
-    (model r 0 r x z 2 0 = 0 ∧ model r 0 r x z 2 1 = 1 ∧ model r 0 r x z 2 2 = 0) ∧
-    (model r 0 r x z 3 0 = r ∧ model r 0 r x z 3 1 = 0 ∧ model r 0 r x z 3 2 = -r) ∧
-    (model r 0 r x z 4 0 = (x + z) * r ∧ model r 0 r x z 4 1 = x ∧ model r 0 r x z 4 2 = -((x - z) * r)) ∧
-    (model r 0 r x z 5 0 = 2 * x * r ∧ model r 0 r x z 5 1 = z ∧ model r 0 r x z 5 2 = 0) ∧
-    (model r 0 r x z 6 0 = (x + z) * r ∧ model r 0 r x z 6 1 = x ∧ model r 0 r x z 6 2 = (x - z) * r) := by
-  rw [model_right]
-  simp
-
-theorem rigidAlong_cap {r x z : ℝ} (hr : 0 < r) (hr2 : 2 * r ^ 2 = 1) (hz : 0 < z) (hzx : z < x) (hx1 : x < 1)
-    (hxz : 1 < 2 * x + z) : RigidAlong (model r 0 r x z) := by
-  intro a b c d e f K
+/-- **The solid is rigid at the normal of the mirror**, at a right angle (`g = 0`) and at an obtuse one. For `g < 0` the two last conditions say that
+the direction normal to the side from `p₀` to `x p₀ + z p₁ + x p₂` lies between the edges `p₀ + p₂` and `-p₁`, up to scale. -/
+theorem rigidAlong_cap {c g h x z : ℝ} (hc : 0 < c) (hh : 0 < h) (hc2 : c ^ 2 = (1 + g) / 2 - g ^ 2) (hg1 : g < 1) (hz : 0 < z) (hzx : z < x)
+    (hx1 : x < 1) (hxz : 1 < 2 * x + z)
+    (hg : g = 0 ∨ g < 0 ∧ 1 ≤ 2 * x ∧ 0 ≤ g * z + (1 + g) / 2 * (2 * x - 1) ∧ 0 < z + g * (2 * x - 1)) : RigidAlong (model c g h x z) := by
+  intro a b' γ' d e' f' K
+  obtain ⟨b, rfl⟩ : ∃ b, b' = c * b := ⟨b' / c, by field_simp⟩
+  obtain ⟨e, rfl⟩ : ∃ e, e' = c * e := ⟨e' / c, by field_simp⟩
+  obtain ⟨f, rfl⟩ : ∃ f, f' = f + g * e := ⟨f' - g * e, by ring⟩
   have hx : 0 < x := hz.trans hzx
-  have p1 : 0 < r * z := mul_pos hr hz
-  have p2 : 0 < r * x := mul_pos hr hx
-  have p3 : 0 < r * ((x - z) * (2 * x + z - 1)) := mul_pos hr (mul_pos (by linarith) (by linarith))
-  have p4 : 0 < r * (2 * x + z - 1) := mul_pos hr (by linarith)
-  have p5 : 0 < r * z * (1 - z) := mul_pos p1 (by linarith)
-  have p6 : 0 < r * x * (1 - z) := mul_pos p2 (by linarith)
-  have p7 : 0 < r * x * x := mul_pos p2 hx
-  have r0 : r ≠ 0 := hr.ne'
-  have s0 : (x - z) * r ≠ 0 := mul_ne_zero (by linarith) r0
-  have C := corner K
-  obtain ⟨⟨a0, a1, a2⟩, ⟨b0, b1, b2⟩, ⟨c0, c1, c2⟩, ⟨d0, d1, d2⟩, ⟨e0, e1, e2⟩, ⟨f0, f1, f2⟩, ⟨g0, g1, g2⟩⟩ := model_values r x z
-  -- directions in which one corner is extreme
-  have n0 : ∀ j, (model r 0 r x z j 0 = model r 0 r x z 0 0 ∧ model r 0 r x z j 1 = model r 0 r x z 0 1 ∧
-      (model r 0 r x z 0 2 = 0 → model r 0 r x z j 2 = 0) ∧ (model r 0 r x z 0 2 ≠ 0 → model r 0 r x z j 2 ≠ 0)) ∨
-      (-1) * model r 0 r x z j 0 + (-1) * model r 0 r x z j 1 < (-1) * model r 0 r x z 0 0 + (-1) * model r 0 r x z 0 1 := by
-    intro j
-    fin_cases j <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]
-    · exact Or.inl (by simp)
-    all_goals right; simp only [a0, a1, b0, b1, c0, c1, d0, d1, e0, e1, f0, f1, g0, g1]; linarith
-  have n2 : ∀ j, (model r 0 r x z j 0 = model r 0 r x z 2 0 ∧ model r 0 r x z j 1 = model r 0 r x z 2 1 ∧
-      (model r 0 r x z 2 2 = 0 → model r 0 r x z j 2 = 0) ∧ (model r 0 r x z 2 2 ≠ 0 → model r 0 r x z j 2 ≠ 0)) ∨
-      (-x) * model r 0 r x z j 0 + ((x + z) * r) * model r 0 r x z j 1
-        < (-x) * model r 0 r x z 2 0 + ((x + z) * r) * model r 0 r x z 2 1 := by
-    intro j
-    fin_cases j <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]
-    pick_goal 3
-    · exact Or.inl (by simp)
-    all_goals right; simp only [a0, a1, b0, b1, c0, c1, d0, d1, e0, e1, f0, f1, g0, g1]; linarith
-  have n5 : ∀ j, (model r 0 r x z j 0 = model r 0 r x z 5 0 ∧ model r 0 r x z j 1 = model r 0 r x z 5 1 ∧
-      (model r 0 r x z 5 2 = 0 → model r 0 r x z j 2 = 0) ∧ (model r 0 r x z 5 2 ≠ 0 → model r 0 r x z j 2 ≠ 0)) ∨
-      (z + 1) * model r 0 r x z j 0 + (r - (2 * x - 1) * r) * model r 0 r x z j 1
-        < (z + 1) * model r 0 r x z 5 0 + (r - (2 * x - 1) * r) * model r 0 r x z 5 1 := by
-    intro j
-    fin_cases j <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]
-    pick_goal 6
-    · exact Or.inl (by simp)
-    all_goals right; simp only [a0, a1, b0, b1, c0, c1, d0, d1, e0, e1, f0, f1, g0, g1]; linarith
-  have n1 : ∀ j, (model r 0 r x z j 0 = model r 0 r x z 1 0 ∧ model r 0 r x z j 1 = model r 0 r x z 1 1 ∧
-      (model r 0 r x z 1 2 = 0 → model r 0 r x z j 2 = 0) ∧ (model r 0 r x z 1 2 ≠ 0 → model r 0 r x z j 2 ≠ 0)) ∨
-      z * model r 0 r x z j 0 + (-1 - (2 * x - 1) * r) * model r 0 r x z j 1
-        < z * model r 0 r x z 1 0 + (-1 - (2 * x - 1) * r) * model r 0 r x z 1 1 := by
-    intro j
-    fin_cases j <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]
-    pick_goal 2
-    · exact Or.inl (by simp)
-    pick_goal 3
-    · exact Or.inl ⟨by rw [d0, b0], by rw [d1, b1], fun h => absurd (b2 ▸ h) r0, fun _ => by rw [d2]; exact neg_ne_zero.2 r0⟩
-    all_goals right; simp only [a0, a1, b0, b1, c0, c1, e0, e1, f0, f1, g0, g1]; linarith
-  have n6 : ∀ j, (model r 0 r x z j 0 = model r 0 r x z 6 0 ∧ model r 0 r x z j 1 = model r 0 r x z 6 1 ∧
-      (model r 0 r x z 6 2 = 0 → model r 0 r x z j 2 = 0) ∧ (model r 0 r x z 6 2 ≠ 0 → model r 0 r x z j 2 ≠ 0)) ∨
-      (2 - x) * model r 0 r x z j 0 + (r + (x + z) * r) * model r 0 r x z j 1
-        < (2 - x) * model r 0 r x z 6 0 + (r + (x + z) * r) * model r 0 r x z 6 1 := by
-    intro j
-    fin_cases j <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]
-    pick_goal 7
-    · exact Or.inl (by simp)
-    pick_goal 5
-    · exact Or.inl ⟨by rw [e0, g0], by rw [e1, g1], fun h => absurd (g2 ▸ h) s0, fun _ => by rw [e2]; exact neg_ne_zero.2 s0⟩
-    all_goals right; simp only [a0, a1, b0, b1, c0, c1, d0, d1, f0, f1, g0, g1]; linarith
-  -- the rows
-  have c1' := (C 0 (-1) 0 _ _ (by rw [a0, a1]; exact pent_le (by linarith) (by linarith) (by linarith) (by linarith) (by linarith)) n0).1 a2
-  have c2' := (C 0 0 (-1) _ _ (by rw [a0, a1]; exact pent_le (by linarith) (by linarith) (by linarith) (by linarith) (by linarith)) n0).1 a2
-  have c3 := (C 2 (-1) 0 _ _ (by rw [c0, c1]; exact pent_le (by linarith) (by linarith) (by linarith) (by linarith) (by linarith)) n2).1 c2
-  have c4 := (C 2 (1 - x) ((x + z) * r) _ _
-    (by rw [c0, c1]; exact pent_le (by linarith) (by linarith) (by linarith) (by linarith) (by linarith)) n2).1 c2
-  have c5 := (C 5 z (-((2 * x - 1) * r)) _ _
-    (by rw [f0, f1]; exact pent_le (by linarith) (by linarith) (by linarith) (by linarith) (by linarith)) n5).1 f2
-  have c6 := (C 5 1 r _ _ (by rw [f0, f1]; exact pent_le (by linarith) (by linarith) (by linarith) (by linarith) (by linarith)) n5).1 f2
-  have c7 := (C 1 0 (-1) _ _ (by rw [b0, b1]; exact pent_le (by linarith) (by linarith) (by linarith) (by linarith) (by linarith)) n1).2
-    (by rw [b2]; exact r0)
-  have c8 := (C 1 z (-((2 * x - 1) * r)) _ _
-    (by rw [b0, b1]; exact pent_le (by linarith) (by linarith) (by linarith) (by linarith) (by linarith)) n1).2 (by rw [b2]; exact r0)
-  have c9 := (C 6 1 r _ _ (by rw [g0, g1]; exact pent_le (by linarith) (by linarith) (by linarith) (by linarith) (by linarith)) n6).2
-    (by rw [g2]; exact s0)
-  rw [a0, a1] at c1' c2'
-  rw [c0, c1] at c3 c4
-  rw [f0, f1] at c5 c6
-  clear n0 n1 n2 n5 n6 C K a0 a1 a2 b0 b1 b2 c0 c1 c2 d0 d1 d2 e0 e1 e2 f0 f1 f2 g0 g1 g2 s0
-  exact finish hr hr2 hz hzx hx1 hxz (by linarith) (by linarith) (by linarith) (by linarith) c5 c6 (by linarith) c8 c9
+  have p1 : 0 < (x - z) * (2 * x + z - 1) := mul_pos (by linarith) (by linarith)
+  have p2 : 0 < (x - z) * (2 * x + z) := mul_pos (by linarith) (by linarith)
+  have p3 : 0 < x * z := mul_pos hx hz
+  have C := corner_oblique hc hh (k := (1 + g) / 2) (by linarith) K
+  have r0 := fun μ0 μ1 hm => C 0 μ0 μ1 (-1) (-1) hm (by
+    intro j; fin_cases j <;> simp [outX, outY, flip] <;> linarith)
+  have r1 := fun μ0 μ1 hm => C 1 μ0 μ1 z (-(2 * x)) hm (by
+    intro j; fin_cases j <;> simp [outX, outY, flip] <;> linarith)
+  have r2 := fun μ0 μ1 hm => C 2 μ0 μ1 (-x) (x + z) hm (by
+    intro j; fin_cases j <;> simp [outX, outY, flip] <;> linarith)
+  have r5 := fun μ0 μ1 hm => C 5 μ0 μ1 (1 + z) (2 - 2 * x) hm (by
+    intro j; fin_cases j <;> simp [outX, outY, flip] <;> linarith)
+  have r4 := fun μ0 μ1 hm => C 4 μ0 μ1 (2 - x) (1 + x + z) hm (by
+    intro j; fin_cases j <;> simp [outX, outY, flip] <;> linarith)
+  have c1 := (r0 (-1) 0 (by intro j; fin_cases j <;> simp [outX, outY] <;> linarith)).1 rfl
+  have c2 := (r0 0 (-1) (by intro j; fin_cases j <;> simp [outX, outY] <;> linarith)).1 rfl
+  have c3 := (r2 (-1) 0 (by intro j; fin_cases j <;> simp [outX, outY] <;> linarith)).1 rfl
+  have c4 := (r2 (1 - x) (x + z) (by intro j; fin_cases j <;> simp [outX, outY] <;> linarith)).1 rfl
+  have c5 := (r5 z (-(2 * x - 1)) (by intro j; fin_cases j <;> simp [outX, outY] <;> linarith)).1 rfl
+  have c6 := (r5 1 1 (by intro j; fin_cases j <;> simp [outX, outY] <;> linarith)).1 rfl
+  have h1 : height x z 1 ≠ 0 := one_ne_zero
+  have h4 : height x z 4 ≠ 0 := by change z - x ≠ 0; linarith
+  have c7 := (r1 0 (-1) (by intro j; fin_cases j <;> simp [outX, outY] <;> linarith)).2 h1
+  have c8 := (r1 z (-(2 * x - 1)) (by intro j; fin_cases j <;> simp [outX, outY] <;> linarith)).2 h1
+  have c9 := (r4 1 1 (by intro j; fin_cases j <;> simp [outX, outY] <;> linarith)).2 h4
+  clear r0 r1 r2 r4 r5 C K
+  simp only [outX, outY, Matrix.cons_val, Matrix.cons_val_zero] at c1 c2 c3 c4 c5 c6
+  obtain ⟨α, hα⟩ : ∃ α, α = a + g * b := ⟨_, rfl⟩
+  obtain ⟨γ, hγ⟩ : ∃ γ, γ = c * γ' + g * d - g * α := ⟨_, rfl⟩
+  obtain ⟨δ, hδ⟩ : ∃ δ, δ = d - g * b := ⟨_, rfl⟩
+  rw [← hα] at c1 c2 c3 c4 c5 c6 c7 c8 c9
+  rw [← hγ, ← hδ] at c1 c2 c3 c4 c5 c6 c7 c8 c9
+  have c9' : 0 ≤ α + γ + (b + δ) / 2 :=
+    nonneg_of_mul_nonneg_right (by linarith : 0 ≤ (1 - g) * (α + γ + (b + δ) / 2)) (by linarith)
+  obtain ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩ := finish (a := α) (b := b) (c := γ) (d := δ) (e := e) (f := f) (k := (1 + g) / 2)
+    (by linarith [sq_nonneg g, pow_pos hc 2]) hz hzx hx1 hxz hg (by linarith) (by linarith) (by linarith) (by linarith) (by linarith)
+    (by linarith) (by linarith) (by linarith) c9'
+  obtain rfl : a = 0 := by linarith
+  obtain rfl : d = 0 := by linarith
+  have : γ' = 0 := (mul_eq_zero.1 (by linarith : c * γ' = 0)).resolve_left hc.ne'
+  simp [this]
 
 /-! ## The frame of the mirror -/
 
@@ -336,49 +348,51 @@ theorem continuous_capSolid {X : Type*} [TopologicalSpace X] {x z : X → ℝ} {
     ((hx.smul h0).add (hz.smul h1)).add (hx.smul h2), ((hx.smul h0).add (hx.smul h1)).add (hz.smul h2)]
 
 /-- The solids in the frame of the mirror depend continuously on the parameters. -/
-theorem exists_near (x₀ z₀ : ℝ) {η : ℝ} (hη : 0 < η) : ∃ δ : ℝ, 0 < δ ∧ ∀ x z g : ℝ, |x - x₀| < δ → |z - z₀| < δ → |g| < δ →
-    ∀ i, ‖model √((1 + g) / 2 - g ^ 2) g √((1 - g) / 2) x z i - model √(1 / 2) 0 √(1 / 2) x₀ z₀ i‖ < η := by
-  have hev : ∀ᶠ q : ℝ × ℝ × ℝ in 𝓝 (x₀, z₀, 0), ∀ i, ‖model √((1 + q.2.2) / 2 - q.2.2 ^ 2) q.2.2 √((1 - q.2.2) / 2) q.1 q.2.1 i
-      - model √(1 / 2) 0 √(1 / 2) x₀ z₀ i‖ < η := by
+theorem exists_near (x₀ z₀ g₀ : ℝ) {η : ℝ} (hη : 0 < η) : ∃ δ : ℝ, 0 < δ ∧ ∀ x z g : ℝ, |x - x₀| < δ → |z - z₀| < δ → |g - g₀| < δ →
+    ∀ i, ‖model √((1 + g) / 2 - g ^ 2) g √((1 - g) / 2) x z i - model √((1 + g₀) / 2 - g₀ ^ 2) g₀ √((1 - g₀) / 2) x₀ z₀ i‖ < η := by
+  have hev : ∀ᶠ q : ℝ × ℝ × ℝ in 𝓝 (x₀, z₀, g₀), ∀ i, ‖model √((1 + q.2.2) / 2 - q.2.2 ^ 2) q.2.2 √((1 - q.2.2) / 2) q.1 q.2.1 i
+      - model √((1 + g₀) / 2 - g₀ ^ 2) g₀ √((1 - g₀) / 2) x₀ z₀ i‖ < η := by
     rw [eventually_all]
     intro i
     have h1 : Continuous fun q : ℝ × ℝ × ℝ =>
         model √((1 + q.2.2) / 2 - q.2.2 ^ 2) q.2.2 √((1 - q.2.2) / 2) q.1 q.2.1 i :=
       continuous_capSolid (by fun_prop) (by fun_prop) (continuous_vec (by fun_prop) (by fun_prop) (by fun_prop))
         (continuous_vec (by fun_prop) (by fun_prop) (by fun_prop)) (continuous_vec (by fun_prop) (by fun_prop) (by fun_prop)) i
-    have h2 := (h1.tendsto (x₀, z₀, 0)).eventually (Metric.ball_mem_nhds _ hη)
-    have h3 : (1 + (0 : ℝ)) / 2 - 0 ^ 2 = 1 / 2 := by norm_num
-    have h4 : (1 - (0 : ℝ)) / 2 = 1 / 2 := by norm_num
-    simp only [h3, h4] at h2
-    exact h2
+    exact (h1.tendsto (x₀, z₀, g₀)).eventually (Metric.ball_mem_nhds _ hη)
   obtain ⟨δ, hδ, hball⟩ := Metric.eventually_nhds_iff.1 hev
   refine ⟨δ, hδ, fun x z g ex ez eg i => hball (y := (x, z, g)) ?_ i⟩
-  rw [Prod.dist_eq, Prod.dist_eq, Real.dist_eq, Real.dist_eq, Real.dist_eq, sub_zero]
+  rw [Prod.dist_eq, Prod.dist_eq, Real.dist_eq, Real.dist_eq, Real.dist_eq]
   exact max_lt ex (max_lt ez eg)
 
-/-- **The mirror cap.** Take a solid `capSolid x₀ z₀` with a right angle at the apex, `0 < z₀ < x₀ < 1` and `1 < 2 x₀ + z₀`. Then there is a
-`δ > 0` with the following property. Let `x`, `z` be within `δ` of `x₀`, `z₀`, and let the angles at the apex be close to right
-angles, on either side. If a shadow of `capSolid x z` fits into its shadow at a view close to the mirror normal `p₀ - p₂`, even with contact, and
-the two rotations differ by less than `δ` in each entry, then the offset is zero, and the fit is trivial or it is the mirror image of the
-trivial one. -/
-theorem mirror_cap {x₀ z₀ : ℝ} (hz : 0 < z₀) (hzx : z₀ < x₀) (hx1 : x₀ < 1) (hxz : 1 < 2 * x₀ + z₀) :
-    ∃ δ : ℝ, 0 < δ ∧ ∀ x z g : ℝ, |x - x₀| < δ → |z - z₀| < δ → |g| < δ → ∀ p₀ p₁ p₂ : ℝ³, Edges g p₀ p₁ p₂ →
+/-- **The mirror cap.** Take a solid `capSolid x₀ z₀` with `0 < z₀ < x₀ < 1` and `1 < 2 x₀ + z₀`, where two unit edges at the apex have the product
+`g₀`. The angle is a right angle (`g₀ = 0`) or an obtuse one with the conditions of `rigidAlong_cap`. Then there is a `δ > 0` with the following
+property. Let `x`, `z`, `g` be within `δ` of `x₀`, `z₀`, `g₀`; for `g₀ = 0` the angles may be on either side of the right angle. If a shadow of
+`capSolid x z` fits into its shadow at a view close to the mirror normal `p₀ - p₂`, even with contact, and the two rotations differ by less than `δ` in
+each entry, then the offset is zero, and the fit is trivial or it is the mirror image of the trivial one. -/
+theorem mirror_cap {x₀ z₀ g₀ : ℝ} (hz : 0 < z₀) (hzx : z₀ < x₀) (hx1 : x₀ < 1) (hxz : 1 < 2 * x₀ + z₀) (hg₀ : |g₀| < 1 / 4)
+    (hg : g₀ = 0 ∨ g₀ < 0 ∧ 1 ≤ 2 * x₀ ∧ 0 ≤ g₀ * z₀ + (1 + g₀) / 2 * (2 * x₀ - 1) ∧ 0 < z₀ + g₀ * (2 * x₀ - 1)) :
+    ∃ δ : ℝ, 0 < δ ∧ ∀ x z g : ℝ, |x - x₀| < δ → |z - z₀| < δ → |g - g₀| < δ → ∀ p₀ p₁ p₂ : ℝ³, Edges g p₀ p₁ p₂ →
       ∀ Ri ∈ SO3, ∀ Ro ∈ SO3, (∀ i, |sh Ro (p₀ - p₂) i| < δ) → (∀ i j, |(Ri - Ro) i j| < δ) →
       ∀ o, (∀ i, o + sh Ri (capSolid x z p₀ p₁ p₂ i) ∈
         convexHull ℝ (Set.range fun j => sh Ro (capSolid x z p₀ p₁ p₂ j))) →
       o = 0 ∧ (Ri = Ro ∨ (sh Ri p₀ = sh Ro p₂ ∧ sh Ri p₁ = sh Ro p₁ ∧ sh Ri p₂ = sh Ro p₀)) := by
-  have r0 : 0 < √(1 / 2 : ℝ) := by positivity
-  have r2 : 2 * √(1 / 2 : ℝ) ^ 2 = 1 := by rw [Real.sq_sqrt (by norm_num)]; norm_num
-  obtain ⟨η, hη, key⟩ := MirrorView.exists_radius (v := model √(1 / 2) 0 √(1 / 2) x₀ z₀) (σ := flip) (by
-    intro i
+  have g1 := abs_lt.1 hg₀
+  have g3 : g₀ ^ 2 ≤ 1 / 16 := by nlinarith
+  have k1 : 0 < (1 + g₀) / 2 - g₀ ^ 2 := by linarith
+  have r0 : 0 < √((1 - g₀) / 2) := Real.sqrt_pos.2 (by linarith)
+  obtain ⟨η, hη, key⟩ := MirrorView.exists_radius (v := model √((1 + g₀) / 2 - g₀ ^ 2) g₀ √((1 - g₀) / 2) x₀ z₀) (σ := flip) (by
+    intro i h0
+    rw [(model_eq _ _ _ _ _ i).2.2] at h0
+    replace h0 := (mul_eq_zero.1 h0).resolve_left r0.ne'
     have h1 : ¬ (x₀ - z₀ = 0) := by intro h; linarith
-    rw [model_right]
-    fin_cases i <;> simp [flip, h1]) (rigidAlong_cap r0 r2 hz hzx hx1 hxz)
-  obtain ⟨δ, hδ, hball⟩ := exists_near x₀ z₀ hη
-  refine ⟨min (min δ (η / 4)) (1 / 4), by positivity, ?_⟩
+    have h2 : ¬ (z₀ - x₀ = 0) := by intro h; linarith
+    fin_cases i <;> simp [height, h1, h2] at h0 <;> rfl)
+    (rigidAlong_cap (Real.sqrt_pos.2 k1) r0 (Real.sq_sqrt k1.le) (by linarith) hz hzx hx1 hxz hg)
+  obtain ⟨δ, hδ, hball⟩ := exists_near x₀ z₀ g₀ hη
+  refine ⟨min (min δ (η / 4)) (1 / 4 - |g₀|), lt_min (by positivity) (by linarith), ?_⟩
   intro x z g ex ez eg p₀ p₁ p₂ E Ri hRi Ro hRo hU hd o hfit
   simp only [lt_min_iff] at ex ez eg hU hd
-  have eg' := abs_lt.1 eg.2
+  have eg' : -(1 / 4) < g ∧ g < 1 / 4 := abs_lt.1 (by linarith [abs_sub_abs_le_abs_sub g g₀, eg.2])
   have g2 : g ^ 2 ≤ 1 / 16 := by nlinarith
   have hnear := hball x z g ex.1.1 ez.1.1 eg.1.1
   have hc : 0 < √((1 + g) / 2 - g ^ 2) := Real.sqrt_pos.2 (by linarith)

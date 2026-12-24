@@ -61,7 +61,7 @@ theorem no_pass_near_sides {x₀ z₀ : ℝ} (hx1 : x₀ < 1) (hz : 0 < z₀) (h
     (hrig : ∀ u, u ≠ 0 → ¬ Degenerate (z₀ / x₀) q u → RigidWithSides x₀ z₀ q u) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ (x z g : ℝ) (p : Fin 3 → ℝ³), 1 / 2 ≤ x - z → |x - x₀| < ε → |z - z₀| < ε → |g| < ε → g ≤ 0 → Sym g p →
       (∀ i, ‖p i - q i‖ < ε) → ∀ Ri ∈ SO3, ∀ Ro ∈ SO3, ∀ o, ¬ Pass (cap x z p) Ri o Ro := by
-  refine no_pass_near_of (P := fun x z => 1 / 2 ≤ x - z) (by linarith) hx1 hz hzx hk hS hq hfit
+  refine no_pass_near_of_right (P := fun x z => 1 / 2 ≤ x - z) (by linarith) hx1 hz hzx hk hS hq hfit
     fun x z g p R hR Ri Ro o hdeg lx lz lg lp hp hxz hRi hRo lRi lRo hP =>
       (hrig _ (view_ne hR) hdeg).no_limit hx1 hz hxz₀ hq lx lz lg lp hp hxz hR (fun i j hij h0 => hdeg ⟨i, j, hij, ?_⟩) hRi hRo lRi lRo hP
   -- a view parallel to a side is degenerate
@@ -158,11 +158,10 @@ theorem labels_up_m7 : ∀ a b c d : Fin 7, sqdM7 b a = 196 → sqdM7 c a = 196 
 
 theorem labels_low_m7 : ∀ (e : Fin 7) (k : Fin 3), sqdM7 e (up k) = 342 → e = low k := by decide
 
-theorem base_m7 : Base m7 sqdM7 (11 / 14) (2 / 7) 14 edgesM7 where
+theorem base_m7 : Base m7 sqdM7 (11 / 14) (2 / 7) 0 14 edgesM7 where
   sq_norm i j := by
     rw [← real_inner_self_eq_norm_sq, inner3]
     fin_cases i <;> fin_cases j <;> simp [m7, sqdM7] <;> norm_num
-  le := by decide
   labels σ h := by
     obtain ⟨h6, ρ, h0, h1, h2⟩ := labels_up_m7 (σ 6) (σ 0) (σ 1) (σ 2) (h 0 6) (h 1 6) (h 2 6) (h 0 1) (h 0 2) (h 1 2)
     have hu : ∀ k, σ (up k) = up (ρ k) := by
@@ -172,6 +171,8 @@ theorem base_m7 : Base m7 sqdM7 (11 / 14) (2 / 7) 14 edgesM7 where
     rw [← hu, h]
     revert k; decide
   one_le := by norm_num
+  g_ge := by norm_num
+  g_le := le_rfl
   sym := sym_edgesM7
   eq := m7_eq
 
@@ -217,6 +218,7 @@ theorem eventually_shape_m7 {ε : ℝ} (hε : 0 < ε) : ∀ᶠ w in 𝓝 m7, Sym
       (AnglesAndTriangles w ↔ g ≤ 0 ∧ 1 / 2 ≤ x - z) := by
   filter_upwards [base_m7.eventually_shape (lt_min hε (by norm_num : (0 : ℝ) < 1 / 100))] with w h1 hs
   obtain ⟨x, z, g, s, p, ex, ez, eg, hs0, hp, ep, hw, -⟩ := h1 hs
+  rw [sub_zero] at eg
   refine ⟨x, z, g, s, p, ex, ez, eg, hs0, hp, ep, image_reindex hw, ?_⟩
   have hx := abs_lt.1 (ex.trans_le (min_le_right _ _))
   have hz := abs_lt.1 (ez.trans_le (min_le_right _ _))

@@ -10,16 +10,20 @@ import MinimalityExtra.PassageSymmetry
 /-!
 # Solids with a three-fold axis near a given one
 
-`cap x z p` is `capSolid x z (p 0) (p 1) (p 2)` (`ArcCap.lean`). Take `x₀`, `z₀` as in `arc_cap` and perpendicular unit vectors `q`. Two facts about
-the one solid `cap x₀ z₀ q` are hypotheses in `no_pass_near`:
+`cap x z p` is `capSolid x z (p 0) (p 1) (p 2)` (`ArcCap.lean`). `Sym g p` says that the three edges `p` at the apex are unit vectors, any two with the
+product `g`. Two facts about one solid `cap x₀ z₀ q` are hypotheses here:
 
 * a shadow fits into a shadow, even with contact, only if the two poses differ by a permutation of the three edges at the apex;
-* the solid is rigid to first order (`Robust.RigidAt`) at all views, except the mirror normals `q i - q j` and the arcs
-  `q j - t (q i)`, `0 ≤ t ≤ z₀ / x₀`.
+* the solid is rigid to first order (`Robust.RigidAt`) at all views, except certain degenerate ones.
 
-Then all solids `cap x z p` close to it, for which the angles at the apex are at least right angles, have no passage. The proof takes a limit of
-passages. The inner poses can be corrected by the permutation, so both poses have the same limit. Then `RigidAt.no_limit`, `mirror_cap` and
-`arc_cap` exclude the three kinds of views.
+Then the solids `cap x z p` close to it have no passage. The proof takes a limit of passages. The inner poses can be corrected by the permutation, so
+both poses have the same limit. Then `RigidAt.no_limit` excludes the views that are not degenerate, and `mirror_cap` the normals `q i - q j` of the
+mirrors.
+
+* `no_pass_near_strict`: only the mirror normals are degenerate. The angles at the apex of `cap x₀ z₀ q` are right or a little obtuse, and there is no
+  condition on the solids nearby.
+* `no_pass_near`: right angles at the apex. Then the arcs `q j - t (q i)`, `0 ≤ t ≤ z₀ / x₀`, may be degenerate too. The solids nearby must have angles
+  of at least 90 degrees, and `arc_cap` excludes the arcs.
 -/
 
 @[expose] public section
@@ -237,46 +241,52 @@ theorem arc_cap_all {x₀ z₀ : ℝ} (hx : 1 / 2 < x₀) (hx1 : x₀ < 1) (hz :
 
 /-! ## The composition -/
 
-/-- The views where `cap x₀ z₀ q` need not be rigid to first order: the mirror normals and the six arcs. -/
-def Degenerate (τ : ℝ) (q : Fin 3 → ℝ³) (u : ℝ³) : Prop :=
-  ∃ i j, i ≠ j ∧ ∃ c : ℝ, u = c • (q i - q j) ∨ ∃ t, 0 ≤ t ∧ t ≤ τ ∧ u = c • (q j - t • q i)
+theorem tendsto_cap {x z : ℕ → ℝ} {p : ℕ → Fin 3 → ℝ³} {x₀ z₀ : ℝ} {q : Fin 3 → ℝ³} (lx : Tendsto x atTop (𝓝 x₀)) (lz : Tendsto z atTop (𝓝 z₀))
+    (lp : ∀ i, Tendsto (fun k => p k i) atTop (𝓝 (q i))) (i : Fin 7) : Tendsto (fun k => cap (x k) (z k) (p k) i) atTop (𝓝 (cap x₀ z₀ q i)) := by
+  rcases cap_cases i with h | ⟨l, h⟩ | ⟨l, h⟩ <;> simp only [h]
+  · exact tendsto_const_nhds
+  · exact lp l
+  · exact (lx.smul (tendsto_finsetSum _ fun j _ => lp j)).add ((lz.sub lx).smul (lp l))
 
-/-- **The composition.** Solids `cap x z p` near `cap x₀ z₀ q`, with angles of at least 90 degrees at the apex and with a property `P x z`, have no
-passage, if two facts hold: The fits of `cap x₀ z₀ q`, even with contact, are only the trivial ones (`hfit`). And passages of solids with the
-property `P` do not tend to a pose of `cap x₀ z₀ q` with a view that is not degenerate, if both rotations have the same limit (`hno`). -/
-theorem no_pass_near_of {P : ℝ → ℝ → Prop} {x₀ z₀ : ℝ} (hx : 1 / 2 < x₀) (hx1 : x₀ < 1) (hz : 0 < z₀) (hzx : z₀ < x₀ ^ 2)
-    (hk : x₀ * (1 - x₀) < z₀ * (x₀ + z₀)) (hS : z₀ ^ 3 < (x₀ ^ 2 + z₀ ^ 2) * (1 - x₀)) {q : Fin 3 → ℝ³} (hq : Sym 0 q)
+/-- The normals of the three mirrors. -/
+def MirrorNormal (q : Fin 3 → ℝ³) (u : ℝ³) : Prop := ∃ i j, i ≠ j ∧ ∃ c : ℝ, u = c • (q i - q j)
+
+/-- **The composition.** Solids `cap x z p` near `cap x₀ z₀ q`, with a property `P x z g`, have no passage, if two facts hold: The fits of
+`cap x₀ z₀ q`, even with contact, are only the trivial ones (`hfit`). And passages of solids with the property `P` do not tend to a pose of
+`cap x₀ z₀ q` with a view that is not a mirror normal, if both rotations have the same limit (`hno`). The angles at the apex of `cap x₀ z₀ q` are right
+angles or a little obtuse. `hW` and `hV` are conditions of `mirror_cap`; for right angles they follow from the others. -/
+theorem no_pass_near_of {P : ℝ → ℝ → ℝ → Prop} {x₀ z₀ g₀ : ℝ} (hx : 1 / 2 < x₀) (hx1 : x₀ < 1) (hz : 0 < z₀) (hzx : z₀ < x₀)
+    (hg₀ : -(1 / 10) ≤ g₀) (hg₀0 : g₀ ≤ 0) (hW : 0 ≤ g₀ * z₀ + (1 + g₀) / 2 * (2 * x₀ - 1)) (hV : 0 < z₀ + g₀ * (2 * x₀ - 1))
+    {q : Fin 3 → ℝ³} (hq : Sym g₀ q)
     (hfit : ∀ Ri ∈ SO3, ∀ Ro ∈ SO3, ∀ o : ℝ², (∀ i, o + sh Ri (cap x₀ z₀ q i) ∈ convexHull ℝ (Set.range fun j => sh Ro (cap x₀ z₀ q j))) →
       ∃ π : Equiv.Perm (Fin 3), ∀ i, sh Ri (q i) = sh Ro (q (π i)))
-    (hno : ∀ (x z g : ℕ → ℝ) (p : ℕ → Fin 3 → ℝ³), ∀ R ∈ SO3, ∀ (Ri Ro : ℕ → M₃) (o : ℕ → ℝ²), ¬ Degenerate (z₀ / x₀) q (view R) →
-      Tendsto x atTop (𝓝 x₀) → Tendsto z atTop (𝓝 z₀) → Tendsto g atTop (𝓝 0) → (∀ i, Tendsto (fun k => p k i) atTop (𝓝 (q i))) →
-      (∀ k, Sym (g k) (p k)) → (∀ k, P (x k) (z k)) → (∀ k, Ri k ∈ SO3) → (∀ k, Ro k ∈ SO3) → Tendsto Ri atTop (𝓝 R) → Tendsto Ro atTop (𝓝 R) →
+    (hno : ∀ (x z g : ℕ → ℝ) (p : ℕ → Fin 3 → ℝ³), ∀ R ∈ SO3, ∀ (Ri Ro : ℕ → M₃) (o : ℕ → ℝ²), ¬ MirrorNormal q (view R) →
+      Tendsto x atTop (𝓝 x₀) → Tendsto z atTop (𝓝 z₀) → Tendsto g atTop (𝓝 g₀) → (∀ i, Tendsto (fun k => p k i) atTop (𝓝 (q i))) →
+      (∀ k, Sym (g k) (p k)) → (∀ k, P (x k) (z k) (g k)) → (∀ k, Ri k ∈ SO3) → (∀ k, Ro k ∈ SO3) → Tendsto Ri atTop (𝓝 R) → Tendsto Ro atTop (𝓝 R) →
       (∀ k, Pass (cap (x k) (z k) (p k)) (Ri k) (o k) (Ro k)) → False) :
-    ∃ ε : ℝ, 0 < ε ∧ ∀ (x z g : ℝ) (p : Fin 3 → ℝ³), P x z → |x - x₀| < ε → |z - z₀| < ε → |g| < ε → g ≤ 0 → Sym g p →
+    ∃ ε : ℝ, 0 < ε ∧ ∀ (x z g : ℝ) (p : Fin 3 → ℝ³), P x z g → |x - x₀| < ε → |z - z₀| < ε → |g - g₀| < ε → Sym g p →
       (∀ i, ‖p i - q i‖ < ε) → ∀ Ri ∈ SO3, ∀ Ro ∈ SO3, ∀ o, ¬ Pass (cap x z p) Ri o Ro := by
+  have hside : g₀ = 0 ∨ g₀ < 0 ∧ 1 ≤ 2 * x₀ ∧ 0 ≤ g₀ * z₀ + (1 + g₀) / 2 * (2 * x₀ - 1) ∧ 0 < z₀ + g₀ * (2 * x₀ - 1) :=
+    hg₀0.eq_or_lt.imp_right fun h => ⟨h, by linarith, hW, hV⟩
   by_contra hcon
-  have key : ∀ k : ℕ, ∃ (x z g : ℝ) (p : Fin 3 → ℝ³), P x z ∧ |x - x₀| < 1 / ((k : ℝ) + 1) ∧ |z - z₀| < 1 / ((k : ℝ) + 1) ∧
-      |g| < 1 / ((k : ℝ) + 1) ∧ g ≤ 0 ∧ Sym g p ∧ (∀ i, ‖p i - q i‖ < 1 / ((k : ℝ) + 1)) ∧
+  have key : ∀ k : ℕ, ∃ (x z g : ℝ) (p : Fin 3 → ℝ³), P x z g ∧ |x - x₀| < 1 / ((k : ℝ) + 1) ∧ |z - z₀| < 1 / ((k : ℝ) + 1) ∧
+      |g - g₀| < 1 / ((k : ℝ) + 1) ∧ Sym g p ∧ (∀ i, ‖p i - q i‖ < 1 / ((k : ℝ) + 1)) ∧
       ∃ Ri ∈ SO3, ∃ Ro ∈ SO3, ∃ o, Pass (cap x z p) Ri o Ro := by
     intro k
     by_contra hk
-    exact hcon ⟨1 / ((k : ℝ) + 1), by positivity, fun x z g p h0 h1 h2 h3 h4 h5 h6 Ri hRi Ro hRo o hp =>
-      hk ⟨x, z, g, p, h0, h1, h2, h3, h4, h5, h6, Ri, hRi, Ro, hRo, o, hp⟩⟩
-  choose x z g p hP₀ ex ez eg hg0 hs ep Ri hRi Ro hRo o hp using key
+    exact hcon ⟨1 / ((k : ℝ) + 1), by positivity, fun x z g p h0 h1 h2 h3 h5 h6 Ri hRi Ro hRo o hp =>
+      hk ⟨x, z, g, p, h0, h1, h2, h3, h5, h6, Ri, hRi, Ro, hRo, o, hp⟩⟩
+  choose x z g p hP₀ ex ez eg hs ep Ri hRi Ro hRo o hp using key
   have l0 : Tendsto (fun k : ℕ => 1 / ((k : ℝ) + 1)) atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
   have lx : Tendsto x atTop (𝓝 x₀) := tendsto_iff_norm_sub_tendsto_zero.2
     (squeeze_zero (fun _ => norm_nonneg _) (fun k => (ex k).le) l0)
   have lz : Tendsto z atTop (𝓝 z₀) := tendsto_iff_norm_sub_tendsto_zero.2
     (squeeze_zero (fun _ => norm_nonneg _) (fun k => (ez k).le) l0)
-  have lg : Tendsto g atTop (𝓝 0) := squeeze_zero_norm (fun k => (eg k).le) l0
+  have lg : Tendsto g atTop (𝓝 g₀) := tendsto_iff_norm_sub_tendsto_zero.2
+    (squeeze_zero (fun _ => norm_nonneg _) (fun k => (eg k).le) l0)
   have lp : ∀ i, Tendsto (fun k => p k i) atTop (𝓝 (q i)) := fun i => tendsto_iff_norm_sub_tendsto_zero.2
     (squeeze_zero (fun _ => norm_nonneg _) (fun k => (ep k i).le) l0)
-  have lw : ∀ i, Tendsto (fun k => cap (x k) (z k) (p k) i) atTop (𝓝 (cap x₀ z₀ q i)) := by
-    intro i
-    rcases cap_cases i with h | ⟨l, h⟩ | ⟨l, h⟩ <;> simp only [h]
-    · exact tendsto_const_nhds
-    · exact lp l
-    · exact (lx.smul (tendsto_finsetSum _ fun j _ => lp j)).add ((lz.sub lx).smul (lp l))
+  have lw := tendsto_cap lx lz lp
   -- the limit is a fit
   have hb : ∃ C, ∀ k i, ‖cap (x k) (z k) (p k) i‖ ≤ C := by
     have h1 : ∀ i, ∃ C, ∀ k, ‖cap (x k) (z k) (p k) i‖ ≤ C := fun i => by
@@ -314,7 +324,7 @@ theorem no_pass_near_of {P : ℝ → ℝ → Prop} {x₀ z₀ : ℝ} (hx : 1 / 2
   obtain ⟨π, hπ⟩ := hfit A hA R hR o₀ hfits
   -- correct the inner poses by `π`
   obtain ⟨N, hN⟩ : ∃ N : ℕ, ∀ k ≥ N, |g (φ k)| ≤ 1 / 4 := by
-    have h1 := (lg.comp hφ').abs.eventually (gt_mem_nhds (by norm_num : |(0 : ℝ)| < 1 / 4))
+    have h1 := (lg.comp hφ').abs.eventually (gt_mem_nhds (abs_lt.2 ⟨by linarith, by linarith⟩ : |g₀| < 1 / 4))
     obtain ⟨N, hN⟩ := eventually_atTop.1 h1
     exact ⟨N, fun k hk => (hN k hk).le⟩
   have hturn := fun k : ℕ => exists_turned (hN (k + N) (by omega)) (hs (φ (k + N))) π (hRi (φ (k + N))) (hp (φ (k + N)))
@@ -332,7 +342,7 @@ theorem no_pass_near_of {P : ℝ → ℝ → Prop} {x₀ z₀ : ℝ} (hx : 1 / 2
       refine tendsto_nhds_unique (tendsto_sh lQ ((lp (π j)).comp hθ)) ?_
       exact (tendsto_sh (lA.comp hψN) ((lp j).comp hθ)).congr fun k => (hQs (ψ k) j).symm
     obtain ⟨e0, e1, e2, e01, e02, e12⟩ := hq.edges
-    exact eq_of_sh_eq (by norm_num) le_rfl e0 e1 e2 e01 e02 e12 hA' hR (h1 0) (h1 1) (h1 2)
+    exact eq_of_sh_eq hg₀ hg₀0 e0 e1 e2 e01 e02 e12 hA' hR (h1 0) (h1 1) (h1 2)
   rw [hA'R] at lQ
   have ld : Tendsto (fun k => Q (ψ k) - Ro (θ k)) atTop (𝓝 0) := by simpa using lQ.sub lR'
   have hP : ∀ k, Pass (cap (x (θ k)) (z (θ k)) (p (θ k))) (Q (ψ k)) (o (θ k)) (Ro (θ k)) := fun k => hQp (ψ k)
@@ -344,81 +354,138 @@ theorem no_pass_near_of {P : ℝ → ℝ → Prop} {x₀ z₀ : ℝ} (hx : 1 / 2
     intro δ hδ
     have h1 := ld.norm.eventually (gt_mem_nhds (by simpa using hδ : ‖(0 : M₃)‖ < δ))
     exact h1.mono fun k hk i j => (Matrix.norm_lt_iff hδ).1 hk i j
-  have hx0 : 0 < x₀ := by linarith
-  have hzx' : z₀ < x₀ := by nlinarith
-  -- three kinds of views
-  by_cases hdeg : Degenerate (z₀ / x₀) q (view R)
-  · obtain ⟨i, j, hij, c, hc | ⟨t, ht0, ht1, hc⟩⟩ := hdeg <;> obtain ⟨ρ, rfl, rfl⟩ := exists_perm i j hij
-    · -- a mirror normal
-      have hU := sh_eq_zero_of_view hR hc
-      obtain ⟨δ, hδ, H⟩ := mirror_cap hz hzx' hx1 (by linarith)
-      have lU : Tendsto (fun k => sh (Ro (θ k)) (p (θ k) (ρ 0) - p (θ k) (ρ 2))) atTop (𝓝 0) := by
-        rw [← hU]
-        exact tendsto_sh lR' (((lp (ρ 0)).sub (lp (ρ 2))).comp hθ)
-      have hUs : ∀ᶠ k in atTop, ‖sh (Ro (θ k)) (p (θ k) (ρ 0) - p (θ k) (ρ 2))‖ < δ :=
-        lU.norm.eventually (gt_mem_nhds (by simpa using hδ))
-      obtain ⟨k, k1, k2, k3, k4, k5⟩ := ((small (tendsto_sub_nhds_zero_iff.2 lx) hδ).and
-        ((small (tendsto_sub_nhds_zero_iff.2 lz) hδ).and ((small lg hδ).and (hUs.and (dsmall hδ))))).exists
-      have hPρ := Pass.range (hP k) (cap_perm _ _ _ ρ) (cap_perm' _ _ _ ρ)
-      obtain ⟨o0, hr⟩ := H _ _ _ k1 k2 k3 _ _ _ ((hs (θ k)).perm ρ).edges _ (hQ (ψ k)) _ (hRo (θ k))
-        (fun i => (PiLp.norm_apply_le _ i).trans_lt k4) k5 _ (Pass.hull hPρ)
-      rw [o0] at hPρ
-      rcases hr with hr | ⟨r0, r1, r2⟩
-      · exact Pass.false_of_eq hPρ fun j => ⟨j, by rw [hr]⟩
-      · refine Pass.false_of_eq hPρ fun j => ⟨MirrorCap.flip j, ?_⟩
-        fin_cases j <;> simp only [cap, capSolid, MirrorCap.flip, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Matrix.cons_val,
-          sh_zero_right, ArcCap.sh_add_right, sh_smul_right, r0, r1, r2] <;> abel
-    · -- an arc
-      have hU := sh_eq_zero_of_view hR hc
-      obtain ⟨δ, hδ, H⟩ := arc_cap hx hx1 hz hzx hk hS
-      have ht2 : t ≤ 1 := ht1.trans ((div_le_one hx0).2 hzx'.le)
-      let E : ℕ → ℝ² := fun k => sh (Ro (θ k)) (p (θ k) (ρ 0))
-      let F : ℕ → ℝ² := fun k => sh (Ro (θ k)) (p (θ k) (ρ 1))
-      let y : ℕ → ℝ² := fun k => sh (Ro (θ k)) (p (θ k) (ρ 2) - t • p (θ k) (ρ 0))
-      have lE : Tendsto E atTop (𝓝 (sh R (q (ρ 0)))) := tendsto_sh lR' ((lp _).comp hθ)
-      have lF : Tendsto F atTop (𝓝 (sh R (q (ρ 1)))) := tendsto_sh lR' ((lp _).comp hθ)
-      have ly : Tendsto y atTop (𝓝 0) := by
-        rw [← hU]
-        exact tendsto_sh lR' (((lp (ρ 2)).sub ((lp (ρ 0)).const_smul t)).comp hθ)
-      have hD : sh R (q (ρ 0)) 0 * sh R (q (ρ 1)) 1 - sh R (q (ρ 0)) 1 * sh R (q (ρ 1)) 0 ≠ 0 := by
-        have hU' : sh R (q (ρ 2) - t • q (ρ 0) - (0 : ℝ) • q (ρ 1)) = 0 := by rw [zero_smul, sub_zero]; exact hU
-        obtain ⟨g00, g01, g11⟩ := (hq.perm ρ).edges.gram hR hU'
-        obtain ⟨s0, s1⟩ := sq_bounds (g := 0) (t := t) (b := 0) (by norm_num) le_rfl (abs_le.2 ⟨by linarith, by linarith⟩) (by norm_num)
-        have h1 := half_le_abs_det (by norm_num) le_rfl s0 s1 g00 g01 g11
-        intro h2
-        simp only [Function.comp] at h1
-        rw [h2, abs_zero] at h1
-        norm_num at h1
-      have co : ∀ (j : Fin 2) {f : ℕ → ℝ²} {f₀ : ℝ²}, Tendsto f atTop (𝓝 f₀) → Tendsto (fun k => f k j) atTop (𝓝 (f₀ j)) :=
-        fun j f f₀ h => ((PiLp.continuous_apply 2 _ j).tendsto f₀).comp h
-      have lD := ((co 0 lE).mul (co 1 lF)).sub ((co 1 lE).mul (co 0 lF))
-      have lα : Tendsto (fun k => cX (E k) (F k) (y k)) atTop (𝓝 0) := by
-        have := (((co 0 ly).mul (co 1 lF)).sub ((co 1 ly).mul (co 0 lF))).div lD hD
-        simp only [PiLp.zero_apply, zero_mul, sub_zero, zero_div] at this
-        exact this
-      have lβ : Tendsto (fun k => cY (E k) (F k) (y k)) atTop (𝓝 0) := by
-        have := (((co 0 lE).mul (co 1 ly)).sub ((co 1 lE).mul (co 0 ly))).div lD hD
-        simp only [PiLp.zero_apply, mul_zero, sub_zero, zero_div] at this
-        exact this
-      have ab : ∀ {f : ℕ → ℝ}, Tendsto f atTop (𝓝 0) → ∀ᶠ k in atTop, |f k| < δ := fun hf =>
-        hf.abs.eventually (gt_mem_nhds (by simpa using hδ))
-      obtain ⟨k, k1, k2, k3, k4, k5, k6, k7⟩ := ((small (tendsto_sub_nhds_zero_iff.2 lx) hδ).and
-        ((small (tendsto_sub_nhds_zero_iff.2 lz) hδ).and ((small lg hδ).and ((ab lα).and ((ab lβ).and
-          ((dsmall hδ).and (lD.eventually_ne hD))))))).exists
-      have hPρ := Pass.range (hP k) (cap_perm _ _ _ ρ) (cap_perm' _ _ _ ρ)
-      have hy := eq_coord k7 (y k)
-      have hV : sh (Ro (θ k)) (p (θ k) (ρ 2) - (t + cX (E k) (F k) (y k)) • p (θ k) (ρ 0) - cY (E k) (F k) (y k) • p (θ k) (ρ 1)) = 0 := by
-        have h1 : p (θ k) (ρ 2) - (t + cX (E k) (F k) (y k)) • p (θ k) (ρ 0) - cY (E k) (F k) (y k) • p (θ k) (ρ 1) =
-            (p (θ k) (ρ 2) - t • p (θ k) (ρ 0)) - (cX (E k) (F k) (y k) • p (θ k) (ρ 0) + cY (E k) (F k) (y k) • p (θ k) (ρ 1)) := by module
-        rw [h1, sh_sub_right, ArcCap.sh_add_right, sh_smul_right, sh_smul_right]
-        exact sub_eq_zero.2 hy
-      have k4' := abs_lt.1 k4
-      obtain ⟨hr, o0⟩ := H _ _ _ _ _ k1 k2 (abs_lt.1 k3).1 (hg0 _) (by linarith) (by linarith) k5 _ _ _ ((hs (θ k)).perm ρ).edges _
-        (hQ (ψ k)) _ (hRo (θ k)) hV k6 _ (Pass.hull hPρ)
-      rw [o0] at hPρ
-      exact Pass.false_of_eq hPρ fun j => ⟨j, by rw [hr]⟩
+  by_cases hdeg : MirrorNormal q (view R)
+  · obtain ⟨i, j, hij, c, hc⟩ := hdeg
+    obtain ⟨ρ, rfl, rfl⟩ := exists_perm i j hij
+    have hU := sh_eq_zero_of_view hR hc
+    obtain ⟨δ, hδ, H⟩ := mirror_cap hz hzx hx1 (by linarith) (abs_lt.2 ⟨by linarith, by linarith⟩) hside
+    have lU : Tendsto (fun k => sh (Ro (θ k)) (p (θ k) (ρ 0) - p (θ k) (ρ 2))) atTop (𝓝 0) := by
+      rw [← hU]
+      exact tendsto_sh lR' (((lp (ρ 0)).sub (lp (ρ 2))).comp hθ)
+    have hUs : ∀ᶠ k in atTop, ‖sh (Ro (θ k)) (p (θ k) (ρ 0) - p (θ k) (ρ 2))‖ < δ :=
+      lU.norm.eventually (gt_mem_nhds (by simpa using hδ))
+    obtain ⟨k, k1, k2, k3, k4, k5⟩ := ((small (tendsto_sub_nhds_zero_iff.2 lx) hδ).and
+      ((small (tendsto_sub_nhds_zero_iff.2 lz) hδ).and ((small (tendsto_sub_nhds_zero_iff.2 lg) hδ).and (hUs.and (dsmall hδ))))).exists
+    have hPρ := Pass.range (hP k) (cap_perm _ _ _ ρ) (cap_perm' _ _ _ ρ)
+    obtain ⟨o0, hr⟩ := H _ _ _ k1 k2 k3 _ _ _ ((hs (θ k)).perm ρ).edges _ (hQ (ψ k)) _ (hRo (θ k))
+      (fun i => (PiLp.norm_apply_le _ i).trans_lt k4) k5 _ (Pass.hull hPρ)
+    rw [o0] at hPρ
+    rcases hr with hr | ⟨r0, r1, r2⟩
+    · exact Pass.false_of_eq hPρ fun j => ⟨j, by rw [hr]⟩
+    · refine Pass.false_of_eq hPρ fun j => ⟨MirrorCap.flip j, ?_⟩
+      fin_cases j <;> simp only [cap, capSolid, MirrorCap.flip, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Matrix.cons_val,
+        sh_zero_right, ArcCap.sh_add_right, sh_smul_right, r0, r1, r2] <;> abel
   · exact hno (x ∘ θ) (z ∘ θ) (g ∘ θ) (fun k => p (θ k)) R hR (fun k => Q (ψ k)) (fun k => Ro (θ k)) (fun k => o (θ k)) hdeg (lx.comp hθ)
       (lz.comp hθ) (lg.comp hθ) (fun i => (lp i).comp hθ) (fun k => hs (θ k)) (fun k => hP₀ (θ k)) (fun k => hQ (ψ k)) (fun k => hRo (θ k)) lQ lR' hP
+
+/-- **Symmetric solids near a strictly rigid one have no passage.** `cap x₀ z₀ q` has only the trivial fits, even with contact, and it is rigid to first
+order at all views except the three mirror normals. Then the solids `cap x z p` close to it have no passage. There is no condition on their angles or
+on their sides. -/
+theorem no_pass_near_strict {x₀ z₀ g₀ : ℝ} (hx : 1 / 2 < x₀) (hx1 : x₀ < 1) (hz : 0 < z₀) (hzx : z₀ < x₀)
+    (hg₀ : -(1 / 10) ≤ g₀) (hg₀0 : g₀ ≤ 0) (hW : 0 ≤ g₀ * z₀ + (1 + g₀) / 2 * (2 * x₀ - 1)) (hV : 0 < z₀ + g₀ * (2 * x₀ - 1))
+    {q : Fin 3 → ℝ³} (hq : Sym g₀ q)
+    (hfit : ∀ Ri ∈ SO3, ∀ Ro ∈ SO3, ∀ o : ℝ², (∀ i, o + sh Ri (cap x₀ z₀ q i) ∈ convexHull ℝ (Set.range fun j => sh Ro (cap x₀ z₀ q j))) →
+      ∃ π : Equiv.Perm (Fin 3), ∀ i, sh Ri (q i) = sh Ro (q (π i)))
+    (hrig : ∀ u, u ≠ 0 → ¬ MirrorNormal q u → RigidAt (cap x₀ z₀ q) u) :
+    ∃ ε : ℝ, 0 < ε ∧ ∀ (x z g : ℝ) (p : Fin 3 → ℝ³), |x - x₀| < ε → |z - z₀| < ε → |g - g₀| < ε → Sym g p →
+      (∀ i, ‖p i - q i‖ < ε) → ∀ Ri ∈ SO3, ∀ Ro ∈ SO3, ∀ o, ¬ Pass (cap x z p) Ri o Ro := by
+  obtain ⟨ε, hε, H⟩ := no_pass_near_of (P := fun _ _ _ => True) hx hx1 hz hzx hg₀ hg₀0 hW hV hq hfit
+    fun x z g p R hR Ri Ro o hdeg lx lz _ lp _ _ hRi hRo lRi lRo hP =>
+      (hrig _ (view_ne hR) hdeg).no_limit hR lRo (tendsto_cap lx lz lp) hRi hRo (by simpa using lRi.sub lRo) hP
+  exact ⟨ε, hε, fun x z g p => H x z g p trivial⟩
+
+/-! ## A right angle at the apex -/
+
+/-- The views where `cap x₀ z₀ q` need not be rigid to first order, if the angles at the apex are right angles: the mirror normals and the six arcs. -/
+def Degenerate (τ : ℝ) (q : Fin 3 → ℝ³) (u : ℝ³) : Prop :=
+  ∃ i j, i ≠ j ∧ ∃ c : ℝ, u = c • (q i - q j) ∨ ∃ t, 0 ≤ t ∧ t ≤ τ ∧ u = c • (q j - t • q i)
+
+/-- Passages do not tend to a pose with a view on one of the six arcs, if the angles at the apex are at least right angles. -/
+theorem arc_no_limit {x₀ z₀ : ℝ} (hx : 1 / 2 < x₀) (hx1 : x₀ < 1) (hz : 0 < z₀) (hzx : z₀ < x₀ ^ 2)
+    (hk : x₀ * (1 - x₀) < z₀ * (x₀ + z₀)) (hS : z₀ ^ 3 < (x₀ ^ 2 + z₀ ^ 2) * (1 - x₀)) {q : Fin 3 → ℝ³} (hq : Sym 0 q)
+    {x z g : ℕ → ℝ} {p : ℕ → Fin 3 → ℝ³} {R : M₃} (hR : R ∈ SO3) {Ri Ro : ℕ → M₃} {o : ℕ → ℝ²} {i j : Fin 3} (hij : i ≠ j) {c t : ℝ} (ht0 : 0 ≤ t)
+    (ht1 : t ≤ z₀ / x₀) (hc : view R = c • (q j - t • q i)) (lx : Tendsto x atTop (𝓝 x₀)) (lz : Tendsto z atTop (𝓝 z₀))
+    (lg : Tendsto g atTop (𝓝 0)) (lp : ∀ i, Tendsto (fun k => p k i) atTop (𝓝 (q i))) (hs : ∀ k, Sym (g k) (p k)) (hg0 : ∀ k, g k ≤ 0)
+    (hRi : ∀ k, Ri k ∈ SO3) (hRo : ∀ k, Ro k ∈ SO3) (lRi : Tendsto Ri atTop (𝓝 R)) (lRo : Tendsto Ro atTop (𝓝 R))
+    (hP : ∀ k, Pass (cap (x k) (z k) (p k)) (Ri k) (o k) (Ro k)) : False := by
+  obtain ⟨ρ, rfl, rfl⟩ := exists_perm i j hij
+  have ld : Tendsto (fun k => Ri k - Ro k) atTop (𝓝 0) := by simpa using lRi.sub lRo
+  have small : ∀ {y : ℕ → ℝ} {δ : ℝ}, Tendsto y atTop (𝓝 0) → 0 < δ → ∀ᶠ k in atTop, |y k| < δ := fun hy hδ =>
+    hy.abs.eventually (gt_mem_nhds (by simpa using hδ))
+  have dsmall : ∀ {δ : ℝ}, 0 < δ → ∀ᶠ k in atTop, ∀ i j, |(Ri k - Ro k) i j| < δ := by
+    intro δ hδ
+    have h1 := ld.norm.eventually (gt_mem_nhds (by simpa using hδ : ‖(0 : M₃)‖ < δ))
+    exact h1.mono fun k hk i j => (Matrix.norm_lt_iff hδ).1 hk i j
+  have hx0 : 0 < x₀ := by linarith
+  have hzx' : z₀ < x₀ := by nlinarith
+  have hU := sh_eq_zero_of_view hR hc
+  obtain ⟨δ, hδ, H⟩ := arc_cap hx hx1 hz hzx hk hS
+  have ht2 : t ≤ 1 := ht1.trans ((div_le_one hx0).2 hzx'.le)
+  let E : ℕ → ℝ² := fun k => sh (Ro k) (p k (ρ 0))
+  let F : ℕ → ℝ² := fun k => sh (Ro k) (p k (ρ 1))
+  let y : ℕ → ℝ² := fun k => sh (Ro k) (p k (ρ 2) - t • p k (ρ 0))
+  have lE : Tendsto E atTop (𝓝 (sh R (q (ρ 0)))) := tendsto_sh lRo ((lp _))
+  have lF : Tendsto F atTop (𝓝 (sh R (q (ρ 1)))) := tendsto_sh lRo ((lp _))
+  have ly : Tendsto y atTop (𝓝 0) := by
+    rw [← hU]
+    exact tendsto_sh lRo (((lp (ρ 2)).sub ((lp (ρ 0)).const_smul t)))
+  have hD : sh R (q (ρ 0)) 0 * sh R (q (ρ 1)) 1 - sh R (q (ρ 0)) 1 * sh R (q (ρ 1)) 0 ≠ 0 := by
+    have hU' : sh R (q (ρ 2) - t • q (ρ 0) - (0 : ℝ) • q (ρ 1)) = 0 := by rw [zero_smul, sub_zero]; exact hU
+    obtain ⟨g00, g01, g11⟩ := (hq.perm ρ).edges.gram hR hU'
+    obtain ⟨s0, s1⟩ := sq_bounds (g := 0) (t := t) (b := 0) (by norm_num) le_rfl (abs_le.2 ⟨by linarith, by linarith⟩) (by norm_num)
+    have h1 := half_le_abs_det (by norm_num) le_rfl s0 s1 g00 g01 g11
+    intro h2
+    simp only [Function.comp] at h1
+    rw [h2, abs_zero] at h1
+    norm_num at h1
+  have co : ∀ (j : Fin 2) {f : ℕ → ℝ²} {f₀ : ℝ²}, Tendsto f atTop (𝓝 f₀) → Tendsto (fun k => f k j) atTop (𝓝 (f₀ j)) :=
+    fun j f f₀ h => ((PiLp.continuous_apply 2 _ j).tendsto f₀).comp h
+  have lD := ((co 0 lE).mul (co 1 lF)).sub ((co 1 lE).mul (co 0 lF))
+  have lα : Tendsto (fun k => cX (E k) (F k) (y k)) atTop (𝓝 0) := by
+    have := (((co 0 ly).mul (co 1 lF)).sub ((co 1 ly).mul (co 0 lF))).div lD hD
+    simp only [PiLp.zero_apply, zero_mul, sub_zero, zero_div] at this
+    exact this
+  have lβ : Tendsto (fun k => cY (E k) (F k) (y k)) atTop (𝓝 0) := by
+    have := (((co 0 lE).mul (co 1 ly)).sub ((co 1 lE).mul (co 0 ly))).div lD hD
+    simp only [PiLp.zero_apply, mul_zero, sub_zero, zero_div] at this
+    exact this
+  have ab : ∀ {f : ℕ → ℝ}, Tendsto f atTop (𝓝 0) → ∀ᶠ k in atTop, |f k| < δ := fun hf =>
+    hf.abs.eventually (gt_mem_nhds (by simpa using hδ))
+  obtain ⟨k, k1, k2, k3, k4, k5, k6, k7⟩ := ((small (tendsto_sub_nhds_zero_iff.2 lx) hδ).and
+    ((small (tendsto_sub_nhds_zero_iff.2 lz) hδ).and ((small lg hδ).and ((ab lα).and ((ab lβ).and
+      ((dsmall hδ).and (lD.eventually_ne hD))))))).exists
+  have hPρ := Pass.range (hP k) (cap_perm _ _ _ ρ) (cap_perm' _ _ _ ρ)
+  have hy := eq_coord k7 (y k)
+  have hV : sh (Ro k) (p k (ρ 2) - (t + cX (E k) (F k) (y k)) • p k (ρ 0) - cY (E k) (F k) (y k) • p k (ρ 1)) = 0 := by
+    have h1 : p k (ρ 2) - (t + cX (E k) (F k) (y k)) • p k (ρ 0) - cY (E k) (F k) (y k) • p k (ρ 1) =
+        (p k (ρ 2) - t • p k (ρ 0)) - (cX (E k) (F k) (y k) • p k (ρ 0) + cY (E k) (F k) (y k) • p k (ρ 1)) := by module
+    rw [h1, sh_sub_right, ArcCap.sh_add_right, sh_smul_right, sh_smul_right]
+    exact sub_eq_zero.2 hy
+  have k4' := abs_lt.1 k4
+  obtain ⟨hr, o0⟩ := H _ _ _ _ _ k1 k2 (abs_lt.1 k3).1 (hg0 _) (by linarith) (by linarith) k5 _ _ _ ((hs k).perm ρ).edges _
+    (hRi k) _ (hRo k) hV k6 _ (Pass.hull hPρ)
+  rw [o0] at hPρ
+  exact Pass.false_of_eq hPρ fun j => ⟨j, by rw [hr]⟩
+
+/-- `no_pass_near_of` for a solid with right angles at the apex and neighbors with angles of at least 90 degrees. `hno` is needed only off the six arcs. -/
+theorem no_pass_near_of_right {P : ℝ → ℝ → Prop} {x₀ z₀ : ℝ} (hx : 1 / 2 < x₀) (hx1 : x₀ < 1) (hz : 0 < z₀) (hzx : z₀ < x₀ ^ 2)
+    (hk : x₀ * (1 - x₀) < z₀ * (x₀ + z₀)) (hS : z₀ ^ 3 < (x₀ ^ 2 + z₀ ^ 2) * (1 - x₀)) {q : Fin 3 → ℝ³} (hq : Sym 0 q)
+    (hfit : ∀ Ri ∈ SO3, ∀ Ro ∈ SO3, ∀ o : ℝ², (∀ i, o + sh Ri (cap x₀ z₀ q i) ∈ convexHull ℝ (Set.range fun j => sh Ro (cap x₀ z₀ q j))) →
+      ∃ π : Equiv.Perm (Fin 3), ∀ i, sh Ri (q i) = sh Ro (q (π i)))
+    (hno : ∀ (x z g : ℕ → ℝ) (p : ℕ → Fin 3 → ℝ³), ∀ R ∈ SO3, ∀ (Ri Ro : ℕ → M₃) (o : ℕ → ℝ²), ¬ Degenerate (z₀ / x₀) q (view R) →
+      Tendsto x atTop (𝓝 x₀) → Tendsto z atTop (𝓝 z₀) → Tendsto g atTop (𝓝 0) → (∀ i, Tendsto (fun k => p k i) atTop (𝓝 (q i))) →
+      (∀ k, Sym (g k) (p k)) → (∀ k, P (x k) (z k)) → (∀ k, Ri k ∈ SO3) → (∀ k, Ro k ∈ SO3) → Tendsto Ri atTop (𝓝 R) → Tendsto Ro atTop (𝓝 R) →
+      (∀ k, Pass (cap (x k) (z k) (p k)) (Ri k) (o k) (Ro k)) → False) :
+    ∃ ε : ℝ, 0 < ε ∧ ∀ (x z g : ℝ) (p : Fin 3 → ℝ³), P x z → |x - x₀| < ε → |z - z₀| < ε → |g| < ε → g ≤ 0 → Sym g p →
+      (∀ i, ‖p i - q i‖ < ε) → ∀ Ri ∈ SO3, ∀ Ro ∈ SO3, ∀ o, ¬ Pass (cap x z p) Ri o Ro := by
+  obtain ⟨ε, hε, H⟩ := no_pass_near_of (P := fun x z g => P x z ∧ g ≤ 0) hx hx1 hz (by nlinarith) (by norm_num) le_rfl (by linarith)
+    (by linarith) hq hfit fun x z g p R hR Ri Ro o hm lx lz lg lp hs hP₀ hRi hRo lRi lRo hP => by
+      by_cases hdeg : Degenerate (z₀ / x₀) q (view R)
+      · obtain ⟨i, j, hij, c, hc | ⟨t, ht0, ht1, hc⟩⟩ := hdeg
+        · exact hm ⟨i, j, hij, c, hc⟩
+        · exact arc_no_limit hx hx1 hz hzx hk hS hq hR hij ht0 ht1 hc lx lz lg lp hs (fun k => (hP₀ k).2) hRi hRo lRi lRo hP
+      · exact hno x z g p R hR Ri Ro o hdeg lx lz lg lp hs (fun k => (hP₀ k).1) hRi hRo lRi lRo hP
+  exact ⟨ε, hε, fun x z g p h0 h1 h2 h3 h4 => H x z g p ⟨h0, h4⟩ h1 h2 (by rwa [sub_zero])⟩
 
 /-- **Solids with a three-fold axis near a given one, with angles of at least 90 degrees at the apex, have no passage**, if two facts hold for the
 given one: its fits, even with contact, are only the trivial ones, and it is rigid to first order away from the degenerate views. -/
@@ -429,12 +496,9 @@ theorem no_pass_near {x₀ z₀ : ℝ} (hx : 1 / 2 < x₀) (hx1 : x₀ < 1) (hz 
     (hrig : ∀ u, u ≠ 0 → ¬ Degenerate (z₀ / x₀) q u → RigidAt (cap x₀ z₀ q) u) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ (x z g : ℝ) (p : Fin 3 → ℝ³), |x - x₀| < ε → |z - z₀| < ε → |g| < ε → g ≤ 0 → Sym g p →
       (∀ i, ‖p i - q i‖ < ε) → ∀ Ri ∈ SO3, ∀ Ro ∈ SO3, ∀ o, ¬ Pass (cap x z p) Ri o Ro := by
-  obtain ⟨ε, hε, H⟩ := no_pass_near_of (P := fun _ _ => True) hx hx1 hz hzx hk hS hq hfit
-    fun x z g p R hR Ri Ro o hdeg lx lz _ lp _ _ hRi hRo lRi lRo hP => (hrig _ (view_ne hR) hdeg).no_limit hR lRo (fun i => by
-      rcases cap_cases i with h | ⟨l, h⟩ | ⟨l, h⟩ <;> simp only [h]
-      · exact tendsto_const_nhds
-      · exact lp l
-      · exact (lx.smul (tendsto_finsetSum _ fun j _ => lp j)).add ((lz.sub lx).smul (lp l))) hRi hRo (by simpa using lRi.sub lRo) hP
+  obtain ⟨ε, hε, H⟩ := no_pass_near_of_right (P := fun _ _ => True) hx hx1 hz hzx hk hS hq hfit
+    fun x z g p R hR Ri Ro o hdeg lx lz _ lp _ _ hRi hRo lRi lRo hP =>
+      (hrig _ (view_ne hR) hdeg).no_limit hR lRo (tendsto_cap lx lz lp) hRi hRo (by simpa using lRi.sub lRo) hP
   exact ⟨ε, hε, fun x z g p => H x z g p trivial⟩
 
 /-- The edges of the SeptopertM18 at its apex, divided by their length `27 / 32`. -/
