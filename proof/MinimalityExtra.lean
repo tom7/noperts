@@ -2321,6 +2321,22 @@ def SymmetricLocallyRupertSolidsNearSeptopert : Prop :=
     ∠ (w 0) (w 6) (w 1) = Real.pi / 2 ∧ ∠ (w 1) (w 6) (w 2) = Real.pi / 2 ∧
     ∠ (w 2) (w 6) (w 0) = Real.pi / 2 ∧ IsLocallyRupert (Finset.univ.image w)
 
+open scoped EuclideanGeometry in
+/-- **Necessary conditions for a Nopert near the Septopert.** Move the seven vertices of the Septopert, all at once and in any
+directions, by less than some `ε > 0`. If the new solid is not Rupert, then three things hold. It still has the symmetry of a
+triangular pyramid, in the sense of `SeptopertIsLocallyUnique`. The three angles at the apex `w 6` are at least 90 degrees.
+And the sides of the small triangle `w 3`, `w 4`, `w 5` are at least half as long as those of the large triangle `w 0`, `w 1`,
+`w 2`. The Septopert itself has right angles and the ratio one half, so it is on the boundary of both conditions. No value
+of `ε` is given. We do not know whether the three conditions are also sufficient. -/
+def NopertsNearSeptopertSatisfy : Prop :=
+  ∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin 7 → ℝ³,
+    (∀ i, ‖w i - (![!₂[-7, 7, 7], !₂[7, -7, 7], !₂[7, 7, -7], !₂[3, -4, -4], !₂[-4, 3, -4],
+      !₂[-4, -4, 3], !₂[7, 7, 7]] : Fin 7 → ℝ³) i‖ < ε) →
+    ¬ IsRupert (Finset.univ.image w) →
+      (∃ g : ℝ³ ≃ᵃⁱ[ℝ] ℝ³, ∀ (π : Equiv.Perm (Fin 3)) (i : Fin 7), ∃ j, ∀ k, g (w i) (π k) = g (w j) k) ∧
+        (Real.pi / 2 ≤ ∠ (w 0) (w 6) (w 1) ∧ Real.pi / 2 ≤ ∠ (w 1) (w 6) (w 2) ∧ Real.pi / 2 ≤ ∠ (w 2) (w 6) (w 0)) ∧
+        dist (w 0) (w 1) ≤ 2 * dist (w 3) (w 4)
+
 /-- **Near the SeptopertM12, only solids with its symmetry can be Noperts.** Move the seven vertices of the
 SeptopertM12, all at once and in any directions, by less than some `ε > 0`. Then the new solid is Rupert, or it
 still has the symmetry of a triangular pyramid, in the sense of `SeptopertIsLocallyUnique`. No value of `ε` is

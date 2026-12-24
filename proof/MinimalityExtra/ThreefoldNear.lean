@@ -241,24 +241,28 @@ theorem arc_cap_all {x₀ z₀ : ℝ} (hx : 1 / 2 < x₀) (hx1 : x₀ < 1) (hz :
 def Degenerate (τ : ℝ) (q : Fin 3 → ℝ³) (u : ℝ³) : Prop :=
   ∃ i j, i ≠ j ∧ ∃ c : ℝ, u = c • (q i - q j) ∨ ∃ t, 0 ≤ t ∧ t ≤ τ ∧ u = c • (q j - t • q i)
 
-/-- **Solids with a three-fold axis near a given one, with angles of at least 90 degrees at the apex, have no passage**, if two facts hold for the
-given one: its fits, even with contact, are only the trivial ones, and it is rigid to first order away from the degenerate views. -/
-theorem no_pass_near {x₀ z₀ : ℝ} (hx : 1 / 2 < x₀) (hx1 : x₀ < 1) (hz : 0 < z₀) (hzx : z₀ < x₀ ^ 2)
+/-- **The composition.** Solids `cap x z p` near `cap x₀ z₀ q`, with angles of at least 90 degrees at the apex and with a property `P x z`, have no
+passage, if two facts hold: The fits of `cap x₀ z₀ q`, even with contact, are only the trivial ones (`hfit`). And passages of solids with the
+property `P` do not tend to a pose of `cap x₀ z₀ q` with a view that is not degenerate, if both rotations have the same limit (`hno`). -/
+theorem no_pass_near_of {P : ℝ → ℝ → Prop} {x₀ z₀ : ℝ} (hx : 1 / 2 < x₀) (hx1 : x₀ < 1) (hz : 0 < z₀) (hzx : z₀ < x₀ ^ 2)
     (hk : x₀ * (1 - x₀) < z₀ * (x₀ + z₀)) (hS : z₀ ^ 3 < (x₀ ^ 2 + z₀ ^ 2) * (1 - x₀)) {q : Fin 3 → ℝ³} (hq : Sym 0 q)
     (hfit : ∀ Ri ∈ SO3, ∀ Ro ∈ SO3, ∀ o : ℝ², (∀ i, o + sh Ri (cap x₀ z₀ q i) ∈ convexHull ℝ (Set.range fun j => sh Ro (cap x₀ z₀ q j))) →
       ∃ π : Equiv.Perm (Fin 3), ∀ i, sh Ri (q i) = sh Ro (q (π i)))
-    (hrig : ∀ u, u ≠ 0 → ¬ Degenerate (z₀ / x₀) q u → RigidAt (cap x₀ z₀ q) u) :
-    ∃ ε : ℝ, 0 < ε ∧ ∀ (x z g : ℝ) (p : Fin 3 → ℝ³), |x - x₀| < ε → |z - z₀| < ε → |g| < ε → g ≤ 0 → Sym g p →
+    (hno : ∀ (x z g : ℕ → ℝ) (p : ℕ → Fin 3 → ℝ³), ∀ R ∈ SO3, ∀ (Ri Ro : ℕ → M₃) (o : ℕ → ℝ²), ¬ Degenerate (z₀ / x₀) q (view R) →
+      Tendsto x atTop (𝓝 x₀) → Tendsto z atTop (𝓝 z₀) → Tendsto g atTop (𝓝 0) → (∀ i, Tendsto (fun k => p k i) atTop (𝓝 (q i))) →
+      (∀ k, Sym (g k) (p k)) → (∀ k, P (x k) (z k)) → (∀ k, Ri k ∈ SO3) → (∀ k, Ro k ∈ SO3) → Tendsto Ri atTop (𝓝 R) → Tendsto Ro atTop (𝓝 R) →
+      (∀ k, Pass (cap (x k) (z k) (p k)) (Ri k) (o k) (Ro k)) → False) :
+    ∃ ε : ℝ, 0 < ε ∧ ∀ (x z g : ℝ) (p : Fin 3 → ℝ³), P x z → |x - x₀| < ε → |z - z₀| < ε → |g| < ε → g ≤ 0 → Sym g p →
       (∀ i, ‖p i - q i‖ < ε) → ∀ Ri ∈ SO3, ∀ Ro ∈ SO3, ∀ o, ¬ Pass (cap x z p) Ri o Ro := by
   by_contra hcon
-  have key : ∀ k : ℕ, ∃ (x z g : ℝ) (p : Fin 3 → ℝ³), |x - x₀| < 1 / ((k : ℝ) + 1) ∧ |z - z₀| < 1 / ((k : ℝ) + 1) ∧
+  have key : ∀ k : ℕ, ∃ (x z g : ℝ) (p : Fin 3 → ℝ³), P x z ∧ |x - x₀| < 1 / ((k : ℝ) + 1) ∧ |z - z₀| < 1 / ((k : ℝ) + 1) ∧
       |g| < 1 / ((k : ℝ) + 1) ∧ g ≤ 0 ∧ Sym g p ∧ (∀ i, ‖p i - q i‖ < 1 / ((k : ℝ) + 1)) ∧
       ∃ Ri ∈ SO3, ∃ Ro ∈ SO3, ∃ o, Pass (cap x z p) Ri o Ro := by
     intro k
     by_contra hk
-    exact hcon ⟨1 / ((k : ℝ) + 1), by positivity, fun x z g p h1 h2 h3 h4 h5 h6 Ri hRi Ro hRo o hp =>
-      hk ⟨x, z, g, p, h1, h2, h3, h4, h5, h6, Ri, hRi, Ro, hRo, o, hp⟩⟩
-  choose x z g p ex ez eg hg0 hs ep Ri hRi Ro hRo o hp using key
+    exact hcon ⟨1 / ((k : ℝ) + 1), by positivity, fun x z g p h0 h1 h2 h3 h4 h5 h6 Ri hRi Ro hRo o hp =>
+      hk ⟨x, z, g, p, h0, h1, h2, h3, h4, h5, h6, Ri, hRi, Ro, hRo, o, hp⟩⟩
+  choose x z g p hP₀ ex ez eg hg0 hs ep Ri hRi Ro hRo o hp using key
   have l0 : Tendsto (fun k : ℕ => 1 / ((k : ℝ) + 1)) atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
   have lx : Tendsto x atTop (𝓝 x₀) := tendsto_iff_norm_sub_tendsto_zero.2
     (squeeze_zero (fun _ => norm_nonneg _) (fun k => (ex k).le) l0)
@@ -413,7 +417,25 @@ theorem no_pass_near {x₀ z₀ : ℝ} (hx : 1 / 2 < x₀) (hx1 : x₀ < 1) (hz 
         (hQ (ψ k)) _ (hRo (θ k)) hV k6 _ (Pass.hull hPρ)
       rw [o0] at hPρ
       exact Pass.false_of_eq hPρ fun j => ⟨j, by rw [hr]⟩
-  · exact (hrig _ (view_ne hR) hdeg).no_limit hR lR' (fun i => (lw i).comp hθ) (fun k => hQ (ψ k)) (fun k => hRo (θ k)) ld hP
+  · exact hno (x ∘ θ) (z ∘ θ) (g ∘ θ) (fun k => p (θ k)) R hR (fun k => Q (ψ k)) (fun k => Ro (θ k)) (fun k => o (θ k)) hdeg (lx.comp hθ)
+      (lz.comp hθ) (lg.comp hθ) (fun i => (lp i).comp hθ) (fun k => hs (θ k)) (fun k => hP₀ (θ k)) (fun k => hQ (ψ k)) (fun k => hRo (θ k)) lQ lR' hP
+
+/-- **Solids with a three-fold axis near a given one, with angles of at least 90 degrees at the apex, have no passage**, if two facts hold for the
+given one: its fits, even with contact, are only the trivial ones, and it is rigid to first order away from the degenerate views. -/
+theorem no_pass_near {x₀ z₀ : ℝ} (hx : 1 / 2 < x₀) (hx1 : x₀ < 1) (hz : 0 < z₀) (hzx : z₀ < x₀ ^ 2)
+    (hk : x₀ * (1 - x₀) < z₀ * (x₀ + z₀)) (hS : z₀ ^ 3 < (x₀ ^ 2 + z₀ ^ 2) * (1 - x₀)) {q : Fin 3 → ℝ³} (hq : Sym 0 q)
+    (hfit : ∀ Ri ∈ SO3, ∀ Ro ∈ SO3, ∀ o : ℝ², (∀ i, o + sh Ri (cap x₀ z₀ q i) ∈ convexHull ℝ (Set.range fun j => sh Ro (cap x₀ z₀ q j))) →
+      ∃ π : Equiv.Perm (Fin 3), ∀ i, sh Ri (q i) = sh Ro (q (π i)))
+    (hrig : ∀ u, u ≠ 0 → ¬ Degenerate (z₀ / x₀) q u → RigidAt (cap x₀ z₀ q) u) :
+    ∃ ε : ℝ, 0 < ε ∧ ∀ (x z g : ℝ) (p : Fin 3 → ℝ³), |x - x₀| < ε → |z - z₀| < ε → |g| < ε → g ≤ 0 → Sym g p →
+      (∀ i, ‖p i - q i‖ < ε) → ∀ Ri ∈ SO3, ∀ Ro ∈ SO3, ∀ o, ¬ Pass (cap x z p) Ri o Ro := by
+  obtain ⟨ε, hε, H⟩ := no_pass_near_of (P := fun _ _ => True) hx hx1 hz hzx hk hS hq hfit
+    fun x z g p R hR Ri Ro o hdeg lx lz _ lp _ _ hRi hRo lRi lRo hP => (hrig _ (view_ne hR) hdeg).no_limit hR lRo (fun i => by
+      rcases cap_cases i with h | ⟨l, h⟩ | ⟨l, h⟩ <;> simp only [h]
+      · exact tendsto_const_nhds
+      · exact lp l
+      · exact (lx.smul (tendsto_finsetSum _ fun j _ => lp j)).add ((lz.sub lx).smul (lp l))) hRi hRo (by simpa using lRi.sub lRo) hP
+  exact ⟨ε, hε, fun x z g p => H x z g p trivial⟩
 
 /-- The edges of the SeptopertM18 at its apex, divided by their length `27 / 32`. -/
 noncomputable def edgesM18 : Fin 3 → ℝ³ := ![!₂[-1 / 3, 2 / 3, 2 / 3], !₂[2 / 3, -1 / 3, 2 / 3], !₂[2 / 3, 2 / 3, -1 / 3]]
