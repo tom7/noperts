@@ -104,6 +104,7 @@ public import MinimalityExtra.WidestPair
 public import MinimalityExtra.ScreenAxis
 public import MinimalityExtra.LevelLine
 public import MinimalityExtra.NineFacesRigid
+public import MinimalityExtra.NineFacesFar
 public import MinimalityExtra.EightFacesRigid
 public import MinimalityExtra.OnlyLocalM18
 public import MinimalityExtra.Small14Far
@@ -1245,3 +1246,26 @@ info: 'MinimalityExtra.septopertFamilyIsLocallyUnique_of_tables' depends on axio
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.septopertFamilyIsLocallyUnique_of_tables
+
+-- Noperts with nine faces. The hypothesis `NineFaces.FarTablesValid` is checked by the native program `checkNineFacesFar`.
+/--
+info: 'MinimalityExtra.NineFacesFar.nineFacesIsRobustNopert_of_farTables' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.NineFacesFar.nineFacesIsRobustNopert_of_farTables
+/--
+info: 'MinimalityExtra.NineFacesFar.nopertsWithNineFaces_of_farTables' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.NineFacesFar.nopertsWithNineFaces_of_farTables
+/--
+info: 'MinimalityExtra.NineFacesFar.existsNopertWithNineFaces_of_farTables' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.NineFacesFar.existsNopertWithNineFaces_of_farTables

@@ -2556,6 +2556,28 @@ def NineFacesNotLocallyRupert : Prop :=
     RigidToFirstOrder v ∧
     ∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin 14 → ℝ³, (∀ i, ‖w i - v i‖ < ε) → ¬ IsLocallyRupert (Finset.univ.image w)
 
+/-- **A solid with nine faces that is not Rupert**, given by half-spaces: The set where nine linear inequalities hold is the convex hull
+of finitely many points, it has interior points, and it is not Rupert. No inequality is superfluous: the nine normals are different, and
+each of the nine planes contains three linearly independent points of the solid, so it carries a face. So ten is not the least number of
+faces of a solid that is not Rupert. This is proved from the hypothesis of `NopertsWithNineFaces`. -/
+def ExistsNopertWithNineFaces : Prop :=
+  ∃ n : Fin 9 → ℝ³, let K : Set ℝ³ := {x | ∀ f, ⟪n f, x⟫ ≤ 1}
+    Function.Injective n ∧ (interior K).Nonempty ∧
+    (∀ f, ∃ x ∈ K, ∃ y ∈ K, ∃ z ∈ K, LinearIndependent ℝ ![x, y, z] ∧ ⟪n f, x⟫ = 1 ∧ ⟪n f, y⟫ = 1 ∧ ⟪n f, z⟫ = 1) ∧
+    ∃ vs : Finset ℝ³, convexHull ℝ vs = K ∧ ¬ IsRupert vs
+
+/-- **All solids with nine faces close to an explicit one are not Rupert.** Take the solid of `NineFacesNotLocallyRupert` and move its nine
+planes a little, each in any direction. The new solid has nine faces again, and it is not Rupert. This is proved from the hypothesis
+that the far tables of the solid are valid (`MinimalityExtra.NineFacesFar.nopertsWithNineFaces_of_farTables`). The program
+`checkNineFacesFar` tests this hypothesis. -/
+def NopertsWithNineFaces : Prop :=
+  ∃ ε : ℝ, 0 < ε ∧ ∀ n : Fin 9 → ℝ³, (∀ f, ‖n f - nineFaceNormals f‖ < ε) →
+    let K : Set ℝ³ := {x | ∀ f, ⟪n f, x⟫ ≤ 1000}
+    Function.Injective n ∧ (interior K).Nonempty ∧
+    (∀ f, ∃ x ∈ K, ∃ y ∈ K, ∃ z ∈ K, LinearIndependent ℝ ![x, y, z] ∧
+      ⟪n f, x⟫ = 1000 ∧ ⟪n f, y⟫ = 1000 ∧ ⟪n f, z⟫ = 1000) ∧
+    ∃ vs : Finset ℝ³, convexHull ℝ vs = K ∧ ¬ IsRupert vs
+
 /-- Outer normals of the eight faces of the solid in `EightFacesNotLocallyRupert`. -/
 noncomputable def eightFaceNormals : Fin 8 → ℝ³ :=
   ![!₂[32, -10, 26], !₂[-7, -39, 15], !₂[-26, -25, 30], !₂[45, 6, -5], !₂[-9, 10, 41],
