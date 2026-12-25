@@ -6743,4 +6743,54 @@ def ObtuseTipOfMirrorSolidThatIsNotLocallyRupert : Prop :=
 
 end AcuteTip
 
+section ViewsNextToTheTip
+
+open scoped RealInnerProductSpace
+
+/-- **A view in the plane of a face at the tip.** The solid is an octahedron with a cap `x 6` on the face `x 0`, `x 1`, `x 2`, as in `IsCappedOctahedron`. (This is the type of the
+Septopert.) Take the face `x 0`, `x 1`, `x 6` at the tip, and look along the direction `u` in its plane that is perpendicular to the edge `x 3 x 4`. If the two vertices `x 2` and `x 5` are
+strictly inside the shadow, then the solid is locally Rupert. By symmetry, this holds for each of the three faces at the tip. There is no condition on the angles.
+
+Strictly inside means that the line through the vertex parallel to `u` meets the interior of the solid. In inequalities: For each `m ≠ 0` with `⟪m, u⟫ = 0`, some vertex `x i` has
+`⟪m, x 2⟫ < ⟪m, x i⟫`. If the edge `x 3 x 4` is perpendicular to the face, then `u = 0`, and the condition is false.
+
+Why: The three vertices of the face are seen on a line. If this view is along a side of the face, then both faces at this side are seen as segments, so `x 2` or `x 5` is on the boundary of
+the shadow. So one vertex of the face is seen strictly between the two others, `q` and `q'`. Tilt the view such that it goes inside. The outline then has corners only at `q`, `q'`, `x 3`
+and `x 4`. The last two have the same height at `u`, and a second tilt that does not depend on the first one makes either of them the higher one. If there are two hills for both choices, then
+all four have the same height. Then they are in a plane, and there is one hill after every tilt. -/
+def HiddenPairAtATipFaceIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (u : ℝ³),
+    (∀ f ∈ ([{0, 1, 6}, {1, 2, 6}, {0, 2, 6}, {0, 1, 5}, {1, 2, 3}, {0, 2, 4}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}] : List (Finset (Fin 7))),
+      ∃ φ : ℝ³ →ᵃ[ℝ] ℝ, ∀ i, (i ∈ f → φ (x i) = 0) ∧ (i ∉ f → φ (x i) < 0)) →
+    u = cross (cross (x 0 - x 6) (x 1 - x 6)) (x 3 - x 4) →
+    (∃ t : ℝ, x 2 + t • u ∈ interior (convexHull ℝ (Set.range x))) →
+    (∃ t : ℝ, x 5 + t • u ∈ interior (convexHull ℝ (Set.range x))) →
+    IsLocallyRupert (Finset.univ.image x)
+
+/-- **Two views along edges that cannot both be blocked.** The solid is an octahedron with a cap `x 6` on the face `x 0`, `x 1`, `x 2`, as in `IsCappedOctahedron`. The vertex `x 1` is next to
+the tip, and `x 3` and `x 5` are its two neighbors away from the tip. Suppose that `x 3` is behind `x 1` in the direction from the tip to `x 0` and ahead of it in the direction from the tip to
+`x 2`, and that it is the other way around for `x 5`. For the vertex `x 4`, suppose the following about the view along the edge `x 3 x 1`, up from `x 3` to `x 1`:
+- `x 4` is strictly inside the shadow (the line through `x 4` parallel to the edge meets the interior of the solid), or
+- `x 4` and `x 5` are strictly on the same side of the plane through `x 0`, `x 1`, `x 3`, and `x 4` is higher than `x 0` or higher than `x 5`.
+
+Suppose the same about the view along `x 5 x 1`, with `x 0` and `x 2` exchanged, and `x 3` and `x 5`. Then the solid is locally Rupert. There is no condition on the angles at the tip.
+
+Why: Look along `x 3 x 1`, and tilt the view such that `x 1` is inside the shadow. The outline is `x 3`, `x 2`, `x 6`, `x 0`, `x 4`, `x 5`, or a part of it. The heights increase from `x 2` to
+`x 6` to `x 0`, and `x 4` is not a valley. So if there are two hills, then `x 3` is not lower than `x 5`: `⟪x 3 - x 5, x 1 - x 3⟫ ≥ 0`. In the same way, the view along `x 5 x 1` gives
+`⟪x 5 - x 3, x 1 - x 5⟫ ≥ 0`. The sum of the two left sides is `-‖x 3 - x 5‖ ^ 2`. -/
+def TwoEdgesNextToTheTipIsLocallyRupert : Prop :=
+  ∀ x : Fin 7 → ℝ³,
+    (∀ f ∈ ([{0, 1, 6}, {1, 2, 6}, {0, 2, 6}, {0, 1, 5}, {1, 2, 3}, {0, 2, 4}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}] : List (Finset (Fin 7))),
+      ∃ φ : ℝ³ →ᵃ[ℝ] ℝ, ∀ i, (i ∈ f → φ (x i) = 0) ∧ (i ∉ f → φ (x i) < 0)) →
+    ⟪x 3 - x 1, x 0 - x 6⟫ < 0 → 0 < ⟪x 3 - x 1, x 2 - x 6⟫ → ⟪x 5 - x 1, x 2 - x 6⟫ < 0 → 0 < ⟪x 5 - x 1, x 0 - x 6⟫ →
+    ((∃ t : ℝ, x 4 + t • (x 1 - x 3) ∈ interior (convexHull ℝ (Set.range x))) ∨
+      (∃ φ : ℝ³ →ᵃ[ℝ] ℝ, φ (x 0) = 0 ∧ φ (x 1) = 0 ∧ φ (x 3) = 0 ∧ 0 < φ (x 4) ∧ 0 < φ (x 5)) ∧
+        min ⟪x 0, x 1 - x 3⟫ ⟪x 5, x 1 - x 3⟫ < ⟪x 4, x 1 - x 3⟫) →
+    ((∃ t : ℝ, x 4 + t • (x 1 - x 5) ∈ interior (convexHull ℝ (Set.range x))) ∨
+      (∃ φ : ℝ³ →ᵃ[ℝ] ℝ, φ (x 2) = 0 ∧ φ (x 1) = 0 ∧ φ (x 5) = 0 ∧ 0 < φ (x 4) ∧ 0 < φ (x 3)) ∧
+        min ⟪x 2, x 1 - x 5⟫ ⟪x 3, x 1 - x 5⟫ < ⟪x 4, x 1 - x 5⟫) →
+    IsLocallyRupert (Finset.univ.image x)
+
+end ViewsNextToTheTip
+
 end MinimalityExtra

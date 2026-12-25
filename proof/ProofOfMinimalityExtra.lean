@@ -162,6 +162,7 @@ public import MinimalityExtra.EdgeOnSection
 public import MinimalityExtra.MirrorTip
 public import MinimalityExtra.LongerChord
 public import MinimalityExtra.AcuteAngle
+public import MinimalityExtra.TipFaceView
 public import MinimalityExtra.EdgeSlab
 public import MinimalityExtra.ThirdTurnMirrors
 public import MinimalityExtra.TricappedSideTurn
@@ -2203,3 +2204,17 @@ theorem MinimalityExtra.doubleNormalIsLocallyRupert : MinimalityExtra.DoubleNorm
 
 /-- info: 'MinimalityExtra.obtuseTipOfMirrorSolidThatIsNotLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.obtuseTipOfMirrorSolidThatIsNotLocallyRupert
+
+-- An octahedron with one cap: a view in the plane of a face at the tip, and two views along edges.
+theorem MinimalityExtra.hiddenPairAtATipFaceIsLocallyRupert : MinimalityExtra.HiddenPairAtATipFaceIsLocallyRupert :=
+  fun _ _ H hu h2 h5 => Minimality.TipFaceView.isLocallyRupert_of_face_view H
+    (by rw [hu, Minimality.TipFaceView.cross_eq, Minimality.TipFaceView.cross_eq]) h2 h5
+
+theorem MinimalityExtra.twoEdgesNextToTheTipIsLocallyRupert : MinimalityExtra.TwoEdgesNextToTheTipIsLocallyRupert :=
+  fun _ H hA hB hC hD h3 h5 => Minimality.TipFaceView.isLocallyRupert_of_two_edges H hA hB hC hD h3 h5
+
+/-- info: 'MinimalityExtra.hiddenPairAtATipFaceIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.hiddenPairAtATipFaceIsLocallyRupert
+
+/-- info: 'MinimalityExtra.twoEdgesNextToTheTipIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoEdgesNextToTheTipIsLocallyRupert
