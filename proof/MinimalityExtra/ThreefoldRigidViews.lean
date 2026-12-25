@@ -183,7 +183,7 @@ variable {x z : ℝ}
 theorem Rough.r_bd (R : Rough x z g) : -(2 / 5) < -(z + 2 * x * g - g) ∧ -(z + 2 * x * g - g) < -(1 / 10) := by
   obtain ⟨a, b, c, d, e, f⟩ := R
   have h1 : 0 < (2 * x - 1) * (g + 1 / 20) := mul_pos (by linarith) (by linarith)
-  have h2 : 0 < (2 * x - 1) * -g := mul_pos (by linarith) (by linarith)
+  have h2 : 0 ≤ (2 * x - 1) * -g := mul_nonneg (by linarith) (by linarith)
   constructor <;> linarith
 
 /-- The forces at `p 1`, `p 2` and the vertex opposite to `p 0` are strict. -/
@@ -223,7 +223,7 @@ theorem edge_torque {g s r : ℝ} {k : Fin 7} (hk : k = 0 ∧ s = 1 - g ∨ k = 
 
 /-- **The view along the edge `p 0` is rigid to first order.** One of the two vertices `p 0`, `0` with the same shadow does not move outward, and for each of
 them there is a system of forces. -/
-theorem rigidAt_edge (h : Sym g p) (R : Rough x z g) : RigidAt (pts x z p) (comb p ![1, 0, 0]) := by
+theorem rigidAt_edge (h : Sym g p) (R : Rough x z g) (hg : g < 0) : RigidAt (pts x z p) (comb p ![1, 0, 0]) := by
   intro ω τ hω
   by_contra hcon
   push Not at hcon
@@ -357,7 +357,7 @@ theorem rigidAt_perm {u : ℝ³} (π : Equiv.Perm (Fin 3)) (h : RigidAt (cap x z
   h.range (cap_perm' x z p π) (cap_perm x z p π)
 
 /-- **If the 55 cones are loaded, then all views except the normals of the mirrors are rigid to first order.** -/
-theorem rigidAt_of_systems (h : Sym g p) (R : Rough x z g) (h2 : 1 / 2 < x - z) (hW : 14 * z < 9 * (2 * x - 1)) (S : SystemsAt (Loaded x z g) x z) {u : ℝ³}
+theorem rigidAt_of_systems (h : Sym g p) (R : Rough x z g) (hg : g < 0) (h2 : 1 / 2 < x - z) (hW : 14 * z < 9 * (2 * x - 1)) (S : SystemsAt (Loaded x z g) x z) {u : ℝ³}
     (hu : u ≠ 0) (hM : ¬ MirrorNormal p u) : RigidAt (cap x z p) u := by
   have g0 : -(1 / 2) < g := by linarith [R.g0]
   have g1 : g < 1 := by linarith [R.g1]
@@ -380,7 +380,7 @@ theorem rigidAt_of_systems (h : Sym g p) (R : Rough x z g) (h2 : 1 / 2 < x - z) 
     rcases T' with h3 | ⟨k, h3⟩ | ⟨k, h3⟩ | h3
     · exact absurd (by rw [h3]; simp [comb]) hc
     · rw [h3, comb_smul]
-      exact rigidAt_cap ((rigidAt_edge hq R).smul k)
+      exact rigidAt_cap ((rigidAt_edge hq R hg).smul k)
     · refine absurd ⟨π 0, π 2, fun h4 => by simpa using π.injective h4, k, ?_⟩ hcM
       rw [← comb_perm p c π, h3, comb_smul, comb_eq]; simp [sub_eq_add_neg]
     · exact rigidAt_cap (rigidAt_of_loaded hq g0 g1 hc h3)

@@ -58,7 +58,7 @@ structure Rough (x z g : ℝ) : Prop where
   z0 : 1 / 5 < z
   z1 : z < 2 / 5
   g0 : -(1 / 20) < g
-  g1 : g < 0
+  g1 : g ≤ 0
 
 /-- `G` holds on the ray of `X`. -/
 def On1 (G : (Fin 3 → ℝ) → Prop) (X : Fin 3 → ℝ) : Prop := ∀ l : ℝ, 0 < l → G (l • X)

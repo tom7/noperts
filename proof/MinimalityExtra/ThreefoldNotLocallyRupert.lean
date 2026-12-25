@@ -33,10 +33,12 @@ local instance : FirstCountableTopology M₃ :=
 
 variable {x z g : ℝ} {p : Fin 3 → ℝ³}
 
-/-- **From rigid views to the solid.** The solid may be scaled and shifted. -/
-theorem not_isLocallyRupert_of_views (hz : 0 < z) (hzx : z < x) (hx1 : x < 1) (hxz : 1 < 2 * x + z) (hg : |g| < 1 / 4)
+/-- **From the limit views to the solid.** If passages of `cap x z p` cannot tend to a pose whose view is not the normal of a mirror, the solid is not locally Rupert.
+It may be scaled and shifted. -/
+theorem not_isLocallyRupert_of_limits (hz : 0 < z) (hzx : z < x) (hx1 : x < 1) (hxz : 1 < 2 * x + z) (hg : |g| < 1 / 4)
     (hside : g = 0 ∨ g < 0 ∧ 1 ≤ 2 * x ∧ 0 ≤ g * z + (1 + g) / 2 * (2 * x - 1) ∧ 0 < z + g * (2 * x - 1)) (hp : Sym g p)
-    (hrig : ∀ u, u ≠ 0 → ¬ MirrorNormal p u → RigidAt (cap x z p) u) {s : ℝ} (hs : 0 < s) (a : ℝ³) :
+    (hno : ∀ R ∈ SO3, ¬ MirrorNormal p (view R) → ∀ (Ri Ro : ℕ → M₃) (o : ℕ → ℝ²), (∀ k, Ri k ∈ SO3) → (∀ k, Ro k ∈ SO3) → Tendsto Ri atTop (𝓝 R) →
+      Tendsto Ro atTop (𝓝 R) → (∀ k, Pass (cap x z p) (Ri k) (o k) (Ro k)) → False) {s : ℝ} (hs : 0 < s) (a : ℝ³) :
     ¬ IsLocallyRupert (Finset.univ.image fun i => a + s • cap x z p i) := by
   intro hL
   have key : ∀ k : ℕ, ∃ Ri ∈ SO3, ∃ Ro ∈ SO3, ∃ o, (∀ i j, |(Ri - Ro) i j| < 1 / ((k : ℝ) + 1)) ∧ Pass (cap x z p) Ri o Ro := by
@@ -51,7 +53,7 @@ theorem not_isLocallyRupert_of_views (hz : 0 < z) (hzx : z < x) (hx1 : x < 1) (h
   replace ld := ld.comp hφ.tendsto_atTop
   by_cases hdeg : MirrorNormal p (view R)
   swap
-  · exact (hrig _ (view_ne hR) hdeg).no_limit hR lR (w := fun _ => cap x z p) (fun _ => tendsto_const_nhds) (fun k => hRi _) (fun k => hRo _) ld fun k => hP _
+  · exact hno R hR hdeg _ _ _ (fun k => hRi (φ k)) (fun k => hRo (φ k)) (by simpa using ld.add lR) lR fun k => hP _
   obtain ⟨i, j, hij, c, hc⟩ := hdeg
   obtain ⟨ρ, rfl, rfl⟩ := exists_perm i j hij
   have hU := sh_eq_zero_of_view hR hc
@@ -72,9 +74,25 @@ theorem not_isLocallyRupert_of_views (hz : 0 < z) (hzx : z < x) (hx1 : x < 1) (h
     fin_cases j <;> simp only [cap, ArcCap.capSolid, MirrorCap.flip, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Matrix.cons_val,
       ArcCap.sh_zero_right, ArcCap.sh_add_right, ArcCap.sh_smul_right, r0, r1, r2] <;> abel
 
+/-- **From rigid views to the solid.** -/
+theorem not_isLocallyRupert_of_views (hz : 0 < z) (hzx : z < x) (hx1 : x < 1) (hxz : 1 < 2 * x + z) (hg : |g| < 1 / 4)
+    (hside : g = 0 ∨ g < 0 ∧ 1 ≤ 2 * x ∧ 0 ≤ g * z + (1 + g) / 2 * (2 * x - 1) ∧ 0 < z + g * (2 * x - 1)) (hp : Sym g p)
+    (hrig : ∀ u, u ≠ 0 → ¬ MirrorNormal p u → RigidAt (cap x z p) u) {s : ℝ} (hs : 0 < s) (a : ℝ³) :
+    ¬ IsLocallyRupert (Finset.univ.image fun i => a + s • cap x z p i) :=
+  not_isLocallyRupert_of_limits hz hzx hx1 hxz hg hside hp (fun _ hR hdeg _ _ _ hRi hRo lRi lRo hP =>
+    (hrig _ (view_ne hR) hdeg).no_limit hR lRo (fun _ => tendsto_const_nhds) hRi hRo (by simpa using lRi.sub lRo) hP) hs a
+
 /-! ### The tetrahedron of parameters -/
 
 theorem InT0.tight (h : InT0 x z g) : 14 * z < 9 * (2 * x - 1) := by
+  obtain ⟨a, b, c, d, ha, hb, hc, hd, h1, hx, hz, hg⟩ := h
+  linarith
+
+theorem InT0.neg (h : InT0 x z g) : g < 0 := by
+  obtain ⟨a, b, c, d, ha, hb, hc, hd, h1, hx, hz, hg⟩ := h
+  linarith
+
+theorem InT1.neg (h : InT1 x z g) : g < 0 := by
   obtain ⟨a, b, c, d, ha, hb, hc, hd, h1, hx, hz, hg⟩ := h
   linarith
 
@@ -89,13 +107,13 @@ theorem inT0_iff : InT0 x z g ↔ 84000 * x + 45000 * z + 59000 * g < 79003 ∧ 
       (270000 * x - 297000 * z - 23000 * g - 127841) / 12366, (-1000 * g - 1) / 27, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> linarith
 
 /-- **From forces to the solid.** If the 55 cones are loaded, the solid is not locally Rupert. -/
-theorem not_isLocallyRupert_of_systems (R : Rough x z g) (h : 1 / 2 < x - z) (hW : 14 * z < 9 * (2 * x - 1)) (S : SystemsAt (Loaded x z g) x z) (hp : Sym g p) {s : ℝ} (hs : 0 < s) (a : ℝ³) :
+theorem not_isLocallyRupert_of_systems (R : Rough x z g) (g1 : g < 0) (h : 1 / 2 < x - z) (hW : 14 * z < 9 * (2 * x - 1)) (S : SystemsAt (Loaded x z g) x z) (hp : Sym g p) {s : ℝ} (hs : 0 < s) (a : ℝ³) :
     ¬ IsLocallyRupert (Finset.univ.image fun i => a + s • cap x z p i) := by
-  obtain ⟨x0, x1, z0, z1, g0, g1⟩ := id R
+  obtain ⟨x0, x1, z0, z1, g0, -⟩ := id R
   have h1 : 0 < (g + 1 / 20) * z := mul_pos (by linarith) (by linarith)
   have h2 : 0 < (g + 1 / 20) * (2 * x - 1) := mul_pos (by linarith) (by linarith)
   exact not_isLocallyRupert_of_views (by linarith) (by linarith) (by linarith) (by linarith) (abs_lt.2 ⟨by linarith, by linarith⟩)
-    (Or.inr ⟨g1, by linarith, by linarith, by linarith⟩) hp (fun _ hu hM => rigidAt_of_systems hp R h hW S hu hM) hs a
+    (Or.inr ⟨g1, by linarith, by linarith, by linarith⟩) hp (fun _ hu hM => rigidAt_of_systems hp R g1 h hW S hu hM) hs a
 
 /-! ### Rational coordinates -/
 
@@ -131,8 +149,8 @@ theorem not_isLocallyRupert_solidC {c : ℝ} (h : InT0 x z ((c ^ 2 - 2 * c) / (1
   have hs : 0 < √(1 + 2 * c ^ 2) := Real.sqrt_pos.2 (by positivity)
   rw [solidC_eq]
   rcases h with h | h
-  · exact not_isLocallyRupert_of_systems h.good.2.1 h.good.2.2 h.tight (systems h) (sym_edgesC c) hs 0
-  · exact not_isLocallyRupert_of_systems h.good.2.1 h.good.2.2 h.tight (systems1 h) (sym_edgesC c) hs 0
+  · exact not_isLocallyRupert_of_systems h.good.2.1 h.neg h.good.2.2 h.tight (systems h) (sym_edgesC c) hs 0
+  · exact not_isLocallyRupert_of_systems h.good.2.1 h.neg h.good.2.2 h.tight (systems1 h) (sym_edgesC c) hs 0
 
 /-- Septopert Classic is one of these solids, scaled and shifted, with the vertices in another order. -/
 theorem classic_eq_solidC (i : Fin 7) : classic (![6, 0, 1, 2, 3, 4, 5] i) =

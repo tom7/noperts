@@ -132,6 +132,7 @@ public import MinimalityExtra.IntegerSolid
 public import MinimalityExtra.Small8Robust
 public import MinimalityExtra.ThreefoldForces
 public import MinimalityExtra.ThreefoldForcesWide
+public import MinimalityExtra.ThreefoldRightAngles
 public import MinimalityExtra.ThreefoldNotLocallyRupert
 public import MinimalityExtra.SidePlane
 public import MinimalityExtra.CommonDepth
@@ -1041,6 +1042,14 @@ theorem solidsAroundSeptopertClassicAreNotLocallyRupert : SolidsAroundSeptopertC
 
 /-- info: 'MinimalityExtra.solidsAroundSeptopertClassicAreNotLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms solidsAroundSeptopertClassicAreNotLocallyRupert
+
+theorem rightAngledSolidsAroundSeptopertM18AreNotLocallyRupert : RightAngledSolidsAroundSeptopertM18AreNotLocallyRupert := by
+  refine ⟨fun x z h => ?_, ThreefoldRigid.inR_iff.1 ThreefoldRigid.inR_m18⟩
+  have h' := ThreefoldRigid.not_isLocallyRupert_solidC_zero (ThreefoldRigid.inR_iff.2 h)
+  simpa [ThreefoldRigid.solidC] using h'
+
+/-- info: 'MinimalityExtra.rightAngledSolidsAroundSeptopertM18AreNotLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms rightAngledSolidsAroundSeptopertM18AreNotLocallyRupert
 
 end MinimalityExtra
 

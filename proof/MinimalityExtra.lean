@@ -2130,6 +2130,20 @@ def SolidsAroundSeptopertClassicAreNotLocallyRupert : Prop :=
         !₂[703968, 47788, 47788], !₂[47788, 703968, 47788], !₂[47788, 47788, 703968]] : Fin 7 → EuclideanSpace ℝ (Fin 3)) i =
       !₂[-514207, -514207, -514207] + (426431 : ℝ) • solid x z c i
 
+/-- **Solids around the SeptopertM18 with right angles at the apex are not locally Rupert.** The solid has the apex `0`,
+the vertices `-eᵢ` next to it, and the vertices `-(z eᵢ + x eⱼ + x eₖ)` opposite to them, for the unit vectors `e₀, e₁, e₂`.
+Three linear inequalities say that `(x, z)` lies inside a small triangle; for `x - z = 1 / 2`, one of its sides, the
+triangle of the last three vertices is half as large as the triangle of the first three. The pair `(64 / 81, 22 / 81)`,
+which gives the SeptopertM18, is inside. The solids of `SolidsAroundSeptopertClassicAreNotLocallyRupert` have obtuse angles at
+the apex; these are their limits. Nothing is said about passages far from the trivial position. -/
+def RightAngledSolidsAroundSeptopertM18AreNotLocallyRupert : Prop :=
+  let Inside (x z : ℝ) : Prop :=
+    206590000 * x + 107540000 * z < 193858679 ∧ 24927489 < 20871250 * x + 31483750 * z ∧ 1 / 2 < x - z
+  (∀ x z : ℝ, Inside x z → ¬ IsLocallyRupert (Finset.univ.image
+    (![0, !₂[-1, 0, 0], !₂[0, -1, 0], !₂[0, 0, -1], !₂[-z, -x, -x], !₂[-x, -z, -x], !₂[-x, -x, -z]] :
+      Fin 7 → EuclideanSpace ℝ (Fin 3)))) ∧
+    Inside (64 / 81) (22 / 81)
+
 section TriakisTetrahedra
 
 /-- **Which triakis tetrahedra are locally Rupert.** The points `p = (1,1,1), (1,-1,-1), (-1,1,-1), (-1,-1,1)` span a regular tetrahedron, and
