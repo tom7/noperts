@@ -4645,6 +4645,33 @@ def CombinatorialCubeIsLocallyRupert : Prop :=
 
 end CombinatorialCube
 
+section FewFaces
+
+/-! ## Solids with few faces -/
+
+/-- **Solids with at most six faces are locally Rupert.** Let six or fewer linear inequalities cut out a bounded set
+with interior points. Then it is the convex hull of finitely many points, and it has passages arbitrarily close to the
+trivial position.
+
+Why: A solid with at most six vertices is locally Rupert (`AtMostSixVerticesLocallyRupert`). With seven vertices some
+face has four corners (`NonSimplicialSevenVerticesLocallyRupert`). There are never more than eight vertices, and with
+eight either two neighboring faces contain all of them (`TwoFacesWithAllVerticesIsLocallyRupert`) or the solid has the
+type of the cube (`CombinatorialCubeIsLocallyRupert`). -/
+def SolidsWithAtMostSixFacesAreLocallyRupert : Prop :=
+  ∀ n : ℕ, n ≤ 6 → ∀ (N : Fin n → ℝ³) (c : Fin n → ℝ),
+    let K : Set ℝ³ := {x | ∀ f, ⟪N f, x⟫ ≤ c f}
+    Bornology.IsBounded K → (interior K).Nonempty → ∃ vs : Finset ℝ³, convexHull ℝ vs = K ∧ IsLocallyRupert vs
+
+/-- **A Nopert has at least seven faces.** If a solid is given by `n` linear inequalities and is not Rupert, then
+`n ≥ 7`. (See `SolidsWithAtMostSixFacesAreLocallyRupert`. There are Noperts with eight faces if the hypothesis of
+`NopertsWithEightFaces` holds.) -/
+def NopertsHaveAtLeastSevenFaces : Prop :=
+  ∀ (n : ℕ) (N : Fin n → ℝ³) (c : Fin n → ℝ) (vs : Finset ℝ³),
+    convexHull ℝ (vs : Set ℝ³) = {x | ∀ f, ⟪N f, x⟫ ≤ c f} → (interior (convexHull ℝ (vs : Set ℝ³))).Nonempty →
+    ¬ IsRupert vs → 7 ≤ n
+
+end FewFaces
+
 section SolidTypes
 
 /-! ## Solids of a given combinatorial type -/

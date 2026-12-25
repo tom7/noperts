@@ -3,6 +3,7 @@ module
 public import MinimalityExtra.NoUnimodal
 public import MinimalityExtra.Sanity
 public import MinimalityExtra.MetricUniform
+public import MinimalityExtra.SixFaces
 public import MinimalityExtra.TetraViews
 public import MinimalityExtra.Chirotope
 public import MinimalityExtra.MetricFreedom
@@ -1769,3 +1770,15 @@ info: 'MinimalityExtra.robustNopertsFrom_eight_of_farTables' depends on axioms: 
 
 /-- info: 'MinimalityExtra.ThreefoldNormalForm.sevenFacesWithSymmetryOfOrderThree' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ThreefoldNormalForm.sevenFacesWithSymmetryOfOrderThree
+
+/--
+info: 'MinimalityExtra.solidsWithAtMostSixFacesAreLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MinimalityExtra.solidsWithAtMostSixFacesAreLocallyRupert
+
+/--
+info: 'MinimalityExtra.nopertsHaveAtLeastSevenFaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MinimalityExtra.nopertsHaveAtLeastSevenFaces
