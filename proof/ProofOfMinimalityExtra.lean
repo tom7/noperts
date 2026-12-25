@@ -172,6 +172,7 @@ public import MinimalityExtra.FoldedRoof
 public import MinimalityExtra.ReciprocalViews
 public import MinimalityExtra.LeverInAnyDirection
 public import MinimalityExtra.EdgeToTheCap
+public import MinimalityExtra.ParallelTrianglesBox
 public import MinimalityExtra.TiltedRoof
 public import MinimalityExtra.ContactMirror
 public import MinimalityExtra.AffineFamilyNear
@@ -2352,3 +2353,27 @@ theorem MinimalityExtra.affineImageNearSeptopertFamilyIsRupertOrSymmetric : Mini
 
 /-- info: 'MinimalityExtra.edgeToTheCapIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.edgeToTheCapIsLocallyRupert
+
+theorem MinimalityExtra.twoParallelTrianglesReflectionIsRupert : MinimalityExtra.TwoParallelTrianglesReflectionIsRupert :=
+  fun p _ _ hli hm h h0 h2 hR hc hab hne hD => MinimalityExtra.ParallelTriangles.isRupert_of_reflection
+    (MinimalityExtra.ContactMirror.det3_ne_zero (by convert hli using 1; funext i; fin_cases i <;> rfl)) hc hab hm (h 0) (h 1) (h 2) h0 h2 (by linarith) hD hne
+
+theorem MinimalityExtra.twoParallelTrianglesNopertHasEqualProducts : MinimalityExtra.TwoParallelTrianglesNopertHasEqualProducts := by
+  intro p h m hli hm hh hR hN
+  obtain ⟨h1, t, ht, h2, h3, h4⟩ := MinimalityExtra.ParallelTriangles.equal_products
+    (MinimalityExtra.ContactMirror.det3_ne_zero (by convert hli using 1; funext i; fin_cases i <;> rfl)) hm (hh 0).1 (hh 1).1 (hh 2).1 (hh 0).2 (hh 1).2 (hh 2).2 (by linarith) hN
+  exact ⟨h1, by linarith, by linarith, by linarith⟩
+
+theorem MinimalityExtra.twoParallelTrianglesNearSeptopertAreRupertOrSymmetric : MinimalityExtra.TwoParallelTrianglesNearSeptopertAreRupertOrSymmetric :=
+  fun p _ _ hli h z hN => MinimalityExtra.ParallelTriangles.box
+    (MinimalityExtra.ContactMirror.det3_ne_zero (by convert hli using 1; funext i; fin_cases i <;> rfl)) (h 0).1 (h 1).1 (h 2).1 (h 0).2 (h 1).2 (h 2).2
+    (z 0).1 (z 1).1 (z 2).1 (z 0).2 (z 1).2 (z 2).2 hN
+
+/-- info: 'MinimalityExtra.twoParallelTrianglesReflectionIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoParallelTrianglesReflectionIsRupert
+
+/-- info: 'MinimalityExtra.twoParallelTrianglesNopertHasEqualProducts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoParallelTrianglesNopertHasEqualProducts
+
+/-- info: 'MinimalityExtra.twoParallelTrianglesNearSeptopertAreRupertOrSymmetric' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoParallelTrianglesNearSeptopertAreRupertOrSymmetric

@@ -7232,4 +7232,51 @@ def EdgeToTheCapIsLocallyRupert : Prop :=
 
 end LeverInAnyDirection
 
+-- At the end of the section `AffineImagesOfTheFamily`, or in a new section:
+
+section TwoParallelTriangles
+
+open scoped RealInnerProductSpace
+
+/-- A tip `0`, a triangle `p 0`, `p 1`, `p 2`, and a second triangle that is parallel to the first one, reversed, and smaller by the factor `m`: its vertices are `H - m p i` with `H = h 0 p 0 + h 1 p 1 + h 2 p 2`.
+The solids `0`, `p i`, `(z, x, x)`, `(x, z, x)`, `(x, x, z)` of `AffineImageOfSeptopertFamilyIsRupertOrSymmetric` are the case `h 0 = h 1 = h 2 = x`, `m = x - z`. -/
+noncomputable def twoParallelTriangles (p : Fin 3 → ℝ³) (h : Fin 3 → ℝ) (m : ℝ) : Finset ℝ³ :=
+  {0, p 0, p 1, p 2, (h 0 - m) • p 0 + h 1 • p 1 + h 2 • p 2, h 0 • p 0 + (h 1 - m) • p 1 + h 2 • p 2, h 0 • p 0 + h 1 • p 1 + (h 2 - m) • p 2}
+
+/-- **Two parallel triangles and a tip: a reflection.** Suppose that `p 0 - p 1` is perpendicular to `p 2`, and that `p 1` is not shorter than `p 0`. If the coefficient `h 0` is not much larger than `h 1`, precisely
+if `(h 0 - h 1) ‖p 1 - p 0‖² ≤ (h 0 + h 1 - m) (‖p 1‖² - ‖p 0‖²)`, then the solid is Rupert. The only exception is `‖p 0‖ = ‖p 1‖`, `h 0 = h 1`: Then the solid may have a mirror that exchanges `p 0` and `p 1`.
+
+The lengths can be very different, and the angles at the tip can be acute or obtuse.
+
+Why: If `m < 1 / 2`, there is a view between `p 0`, `p 1`, `p 2` with a triangular shadow. Otherwise reflect the solid in the plane through `0` and `p 2` that is perpendicular to `p 1 - p 0`. The images of `p 0` and `p 1` are on
+the line through `p 0` and `p 1`. Look nearly along the direction where the image of `p 1` is seen at the tip. Then the copy fits. The contacts are `0`, `p 2`, and in the two cases of equality one more vertex
+(`CopyWithContactsInATriangleIsRupert`). -/
+def TwoParallelTrianglesReflectionIsRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (h : Fin 3 → ℝ) (m : ℝ), LinearIndependent ℝ p → 0 < m → (∀ i, m < h i) → h 0 < 1 → h 2 < 1 → 1 + m < h 0 + h 1 + h 2 →
+    ⟪p 0, p 2⟫ = ⟪p 1, p 2⟫ → ‖p 0‖ ≤ ‖p 1‖ → (‖p 0‖ ≠ ‖p 1‖ ∨ h 0 ≠ h 1) →
+    (h 0 - h 1) * ‖p 1 - p 0‖ ^ 2 ≤ (h 0 + h 1 - m) * (‖p 1‖ ^ 2 - ‖p 0‖ ^ 2) → IsRupert (twoParallelTriangles p h m)
+
+/-- **Two parallel triangles and a tip: necessary conditions.** If such a solid is not Rupert, then the second triangle is at least half as large as the first one, and the three products `⟪p i, p j⟫` are equal and not positive.
+The lengths of the `p i` can be different.
+
+Why: If one of these conditions fails, then there is a view with a triangular shadow, or a view with one hill: along an edge at the tip, or along the parallel edges of the two triangles. -/
+def TwoParallelTrianglesNopertHasEqualProducts : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (h : Fin 3 → ℝ) (m : ℝ), LinearIndependent ℝ p → 0 < m → (∀ i, m < h i ∧ h i < 1) → 1 + m < h 0 + h 1 + h 2 →
+    ¬ IsRupert (twoParallelTriangles p h m) → 1 / 2 ≤ m ∧ ⟪p 0, p 1⟫ ≤ 0 ∧ ⟪p 0, p 1⟫ = ⟪p 1, p 2⟫ ∧ ⟪p 1, p 2⟫ = ⟪p 0, p 2⟫
+
+/-- **Uniqueness of the family of the Septopert among solids with two parallel triangles.** Let the coefficients be close to those of the Septopert, which has `h i = 11 / 14` and `h i - m = 2 / 7`:
+`774/1000 ≤ h i ≤ 808/1000` and `253/1000 ≤ h i - m ≤ 305/1000`. The vectors `p i` are arbitrary, with any lengths and angles. If the solid is not Rupert, then it is in the family of the Septopert: the three `h i` are equal,
+and the three vectors have the same length and the same angles.
+
+Why: By `TwoParallelTrianglesNopertHasEqualProducts` the three products are equal. By `TwoParallelTrianglesReflectionIsRupert` the longer of two vectors has the smaller coefficient, and the lengths are nearly equal. Now take the
+shortest vector `p i` and the longest vector `p j`, and let `p k` be the third one. Turn a copy about the axis `p k`, and look at the solid and the copy along two different directions perpendicular to `p k`. If the copy does not
+fit, then the lengths of `p i` and `p j` differ by a certain amount, and `ChordAndTwoVerticesIsRupert` applies to the chord from `p i` to `p j`. This uses that the vertex opposite `p k` is not too low, seen from
+the direction where `p k` and `p j` have the same depth. Otherwise there is a view with one hill. -/
+def TwoParallelTrianglesNearSeptopertAreRupertOrSymmetric : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (h : Fin 3 → ℝ) (m : ℝ), LinearIndependent ℝ p → (∀ i, 774 / 1000 ≤ h i ∧ h i ≤ 808 / 1000) → (∀ i, 253 / 1000 ≤ h i - m ∧ h i - m ≤ 305 / 1000) →
+    ¬ IsRupert (twoParallelTriangles p h m) →
+    (h 0 = h 1 ∧ h 1 = h 2) ∧ (‖p 0‖ = ‖p 1‖ ∧ ‖p 1‖ = ‖p 2‖) ∧ ⟪p 0, p 1⟫ = ⟪p 1, p 2⟫ ∧ ⟪p 1, p 2⟫ = ⟪p 0, p 2⟫
+
+end TwoParallelTriangles
+
 end MinimalityExtra
