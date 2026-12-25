@@ -101,7 +101,7 @@ globs = ["ProofOfMinimalityExtra"]
 
 [[lean_lib]]
 name = "NopertND"
-globs = ["NopertND", "Nopert2D", "Nopert3D", "Nopert4D", "Nopert5D", "Nopert6D", "Duopyramid.+", "Simplex5.+", "TriTet6.+"]
+globs = ["NopertND", "Nopert2D", "Nopert3D", "Nopert4D", "Nopert5D", "Nopert6D", "NopertHighD", "Duopyramid.+", "Simplex5.+", "SimplexN.+", "TriTet6.+"]
 
 [[lean_lib]]
 name = "Tests"
