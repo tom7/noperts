@@ -2551,6 +2551,100 @@ def SymmetricNopertsLieInCubes : Prop :=
       ∃ (s : ℝ) (g : ℝ³ ≃ᵃⁱ[ℝ] ℝ³), 0 < s ∧
         ∀ i, (![p 0, p 1, p 2, q 0, q 1, q 2, a] : Fin 7 → ℝ³) i = g (s • septopertFamilyMember t i)
 
+section SeptopertRegion
+
+/-- The cosine of the angles at the apex of `symmetricSeptopert (x, z, m)`. -/
+noncomputable def septopertCos (m : ℝ) : ℝ := (1 - 2 * m) / (m ^ 2 + 2)
+
+/-- **The symmetric solids with the faces of the Septopert, up to similarity.** The three numbers are `c = (x, z, m)`. The apex is `0` (the last
+point). Its neighbors `p 0`, `p 1`, `p 2` are `(-m, 1, 1)` and its permutations. The other three vertices are
+`q k = z • p k + x • (p i + p j)`, where `i`, `j`, `k` are different. The formulas define seven points for any three numbers. The solid has the faces of
+the Septopert if `-1 < m < 2`, `0 < z < x` and `1 < 2 x + z` (`SymmetricSeptopertHasFaces`). -/
+noncomputable def symmetricSeptopert (c : ℝ × ℝ × ℝ) : Fin 7 → ℝ³ :=
+  let (x, z, m) := c
+  ![!₂[-m, 1, 1], !₂[1, -m, 1], !₂[1, 1, -m],
+    !₂[2 * x - m * z, z + x * (1 - m), z + x * (1 - m)], !₂[z + x * (1 - m), 2 * x - m * z, z + x * (1 - m)],
+    !₂[z + x * (1 - m), z + x * (1 - m), 2 * x - m * z], 0]
+
+/-- **Three walls.** Conditions for the solid with the numbers `x`, `z` and the cosine `g` at the apex.
+
+* `half`: The triangle `q 0`, `q 1`, `q 2` is at least half as large as the triangle `p 0`, `p 1`, `p 2`.
+* `edge`: The angle between `q 1 - p 2` and `q 2 - p 0` is at least 90 degrees.
+* `face`: Look along `p 0 + r p 1`, and move the solid such that on the screen the edges `p 0 p 1` and `p 2 q 1` slide along their own lines. If the first
+  expression is positive (`p 1` is above the least steep plane through `p 2` and `q 1`), then the second one is not negative (`q 0` does not move to the
+  inner side of the line `q 0 p 2`). -/
+structure SeptopertWalls (x z g : ℝ) : Prop where
+  half : 1 / 2 ≤ x - z
+  edge : (1 - g) * (x ^ 2 + 2 * x * z - x - z) + g * (2 * x + z - 1) ^ 2 ≤ 0
+  face : ∀ r : ℝ,
+    0 < (2 * x ^ 2 - 2 * x + 1 + x * z - z + g * (4 * x ^ 2 + 2 * x * z - 5 * x - z + 1)) * r -
+      ((1 + g) * (x * (1 - x)) + x * z - g * (1 - x - z ^ 2)) →
+    0 ≤ (g ^ 2 * (2 * x ^ 2 - 3 * x + z + 1) + g * (4 * x ^ 2 + 6 * x * z - 2 * x + z ^ 2 - 5 * z) +
+        (2 * x ^ 2 + 2 * x * z - 3 * x + z ^ 2 + 1)) +
+      (g ^ 2 * (14 * x ^ 2 + 12 * x * z - 13 * x + 2 * z ^ 2 - 7 * z + 2) + g * (4 * x ^ 2 + 4 * x * z - 6 * x + 2 * z ^ 2 + 4) +
+        (-2 * x ^ 2 + 3 * x - z - 2)) * r +
+      (g ^ 2 * (2 * x ^ 2 - 2 * x + 1) + g * (4 * x ^ 2 + 6 * x * z - 4 * x + z ^ 2 - 3 * z) +
+        (2 * x ^ 2 + 2 * x * z - 2 * x + z ^ 2 - z + 1)) * r ^ 2
+
+/-- **The region for the symmetric Noperts with the faces of the Septopert.** It is a closed and bounded set of triples `(x, z, m)`. The condition
+`1 / 2 ≤ m` is one more wall: The angles at the apex are at least 90 degrees. The conditions `m ≤ 2`, `0 ≤ z` and `x ≤ 1` only cut off
+parts far away. -/
+def septopertRegion : Set (ℝ × ℝ × ℝ) :=
+  {c | (1 / 2 ≤ c.2.2 ∧ c.2.2 ≤ 2) ∧ 0 ≤ c.2.1 ∧ c.1 ≤ 1 ∧ SeptopertWalls c.1 c.2.1 (septopertCos c.2.2)}
+
+/-- The solids `symmetricSeptopert (x, z, m)` have the symmetry and the faces of the Septopert, if the three numbers satisfy simple inequalities. All
+triples in the region satisfy them. -/
+def SymmetricSeptopertHasFaces : Prop :=
+  (∀ x z m : ℝ, -1 < m → m < 2 → 0 < z → z < x → 1 < 2 * x + z →
+    let v := symmetricSeptopert (x, z, m)
+    IsSymmetricSeptopertType (v 6) ![v 0, v 1, v 2] ![v 3, v 4, v 5]) ∧
+  ∀ c ∈ septopertRegion, c.2.2 < 2 ∧ 0 < c.2.1 ∧ c.2.1 < c.1 ∧ 1 < 2 * c.1 + c.2.1
+
+/-- **Outside the region, every symmetric solid with the faces of the Septopert is locally Rupert.** This is about all solids outside, also those
+far away. It is not claimed that the solids in the region are Noperts. (By computation, the region also contains some Rupert solids, next to one of its
+corners.)
+
+Why: Each condition of the region comes from one kind of passage. See `SymmetricNopertsSatisfy` and `ThreefoldNear.isLocallyRupert_cap_face`. -/
+def OutsideSeptopertRegionIsLocallyRupert : Prop :=
+  ∀ x z m : ℝ, -1 < m → m < 2 → 0 < z → z < x → 1 < 2 * x + z → (x, z, m) ∉ septopertRegion →
+    IsLocallyRupert (Finset.univ.image (symmetricSeptopert (x, z, m)))
+
+/-- **Every symmetric Nopert with the faces of the Septopert is similar to a solid of the region.** By `NopertWithThirdTurnHasMirrors`, this
+includes all Noperts with at most seven vertices and a third of a turn. `SymmetricNopertsLieInCubes` uses the same conditions, and gives small cubes
+instead of the exact inequalities. -/
+def SymmetricNopertsLieInRegion : Prop :=
+  ∀ (a : ℝ³) (p q : Fin 3 → ℝ³), IsSymmetricSeptopertType a p q → ¬ IsLocallyRupert {a, p 0, p 1, p 2, q 0, q 1, q 2} →
+    ∃ c ∈ septopertRegion, ∃ (s : ℝ) (g : ℝ³ ≃ᵃⁱ[ℝ] ℝ³), 0 < s ∧
+      ∀ i, (![p 0, p 1, p 2, q 0, q 1, q 2, a] : Fin 7 → ℝ³) i = g (s • symmetricSeptopert c i)
+
+/-- The numbers `(x, z, m)` of Septopert Classic. -/
+noncomputable def septopertClassicNumbers : ℝ × ℝ × ℝ :=
+  (253036491799 / 318920147073, 88035437539 / 318920147073, 426431 / 841858)
+
+/-- Septopert Classic is in the region: Scale the solid with its numbers by `841858`, and move the apex to `(-514207, -514207, -514207)`. -/
+def SeptopertClassicIsInRegion : Prop :=
+  septopertClassicNumbers ∈ septopertRegion ∧
+  ∀ i, (841858 : ℝ) • symmetricSeptopert septopertClassicNumbers i + !₂[-514207, -514207, -514207] =
+    (![!₂[-940638, 327651, 327651], !₂[327651, -940638, 327651], !₂[327651, 327651, -940638],
+      !₂[703968, 47788, 47788], !₂[47788, 703968, 47788], !₂[47788, 47788, 703968], !₂[-514207, -514207, -514207]] : Fin 7 → ℝ³) i
+
+/-- **The island of Septopert Classic is enclosed.** Change the three numbers continuously, from a triple in the region (for example that of Septopert
+Classic) to a triple outside. Then there is a locally Rupert solid on the way, before the end. This holds for all paths: Solids on the way may
+also be flat or have other faces.
+
+The second part says the same for a connected set of triples: If it contains no locally Rupert solid and meets the region, it is in the region. So
+all Noperts that can be reached from Septopert Classic through Noperts of the family are in the region.
+
+Why: The region is closed. All its solids have the faces of the Septopert, and so do the solids next to it. Those next to it and outside are locally
+Rupert (`OutsideSeptopertRegionIsLocallyRupert`). So a path that leaves the region meets one of them right after it leaves. -/
+def SeptopertRegionIsEnclosed : Prop :=
+  (∀ γ : unitInterval → ℝ × ℝ × ℝ, Continuous γ → γ 0 ∈ septopertRegion → γ 1 ∉ septopertRegion →
+    ∃ t < 1, IsLocallyRupert (Finset.univ.image (symmetricSeptopert (γ t)))) ∧
+  ∀ S : Set (ℝ × ℝ × ℝ), IsPreconnected S → (S ∩ septopertRegion).Nonempty →
+    (∀ c ∈ S, ¬ IsLocallyRupert (Finset.univ.image (symmetricSeptopert c))) → S ⊆ septopertRegion
+
+end SeptopertRegion
+
 /-- **Near every symmetric Nopert with the faces of the Septopert, only solids with the same kind of symmetry can be Noperts.** There is one
 number `ε > 0` for all these Noperts: Take any of them, and move its seven vertices, all at once and in any directions, by less than `ε` times
 the length of the edge from `p 0` to `p 1`. Then the new solid is Rupert, or it still has the symmetry of a triangular pyramid, in the sense of

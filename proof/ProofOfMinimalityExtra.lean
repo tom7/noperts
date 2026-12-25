@@ -150,6 +150,7 @@ public import MinimalityExtra.RadiiWall
 public import MinimalityExtra.CoveringFaces
 public import MinimalityExtra.FrontFaceMarks
 public import MinimalityExtra.FacePairWall
+public import MinimalityExtra.SeptopertRegion
 public import MinimalityExtra.ThreefoldForces
 public import MinimalityExtra.ThreefoldForcesWide
 public import MinimalityExtra.ThreefoldRightAngles
@@ -1865,3 +1866,19 @@ theorem MinimalityExtra.pointsCloseToAChordMidpointAreLocallyRupert :
 
 /-- info: 'MinimalityExtra.wallForTwoFacesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.wallForTwoFacesIsLocallyRupert
+
+-- The region of the symmetric noperts with the faces of the Septopert.
+/-- info: 'MinimalityExtra.symmetricSeptopertHasFaces' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.symmetricSeptopertHasFaces
+
+/-- info: 'MinimalityExtra.outsideSeptopertRegionIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.outsideSeptopertRegionIsLocallyRupert
+
+/-- info: 'MinimalityExtra.symmetricNopertsLieInRegion' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.symmetricNopertsLieInRegion
+
+/-- info: 'MinimalityExtra.septopertClassicIsInRegion' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.septopertClassicIsInRegion
+
+/-- info: 'MinimalityExtra.septopertRegionIsEnclosed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.septopertRegionIsEnclosed
