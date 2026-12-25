@@ -4908,6 +4908,27 @@ def OutlinesOfTricappedNoperts : Prop :=
       (∀ t ∈ ({{1, 2, 4}, {2, 3, 5}, {1, 3, 6}} : Finset (Finset (Fin 7))), ∀ m m', IsOuterNormal x {1, 2, 3} m → IsOuterNormal x t m' → ⟪m, m'⟫ = 0) ∧
         ∠ (x 2) (x 1) (x 3) ≤ Real.pi / 2 ∧ ∠ (x 1) (x 2) (x 3) ≤ Real.pi / 2 ∧ ∠ (x 1) (x 3) (x 2) ≤ Real.pi / 2)
 
+/-- **A pentagon with a level side.** The shadow of seven points along `u` is a pentagon `r 0, …, r 4`. The corners `r 0` and `r 1` have the same height, and no
+corner is higher than they are, or no corner is lower. The feet of the corners on the line through `r 0` and `r 1` are in the order `r 1, r 2, r 3, r 4, r 0`.
+Then the solid is locally Rupert. -/
+def PentagonWithLevelSideIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (u : ℝ³) (r : Fin 5 → Fin 7), HasOutline x u r → ⟪u, x (r 1) - x (r 0)⟫ = 0 →
+    ((∀ i, 0 ≤ ⟪u, x (r i) - x (r 0)⟫) ∨ ∀ i, ⟪u, x (r i) - x (r 0)⟫ ≤ 0) →
+    (∀ i, i ≠ 0 → ⟪x (r 1) - x (r 0), x (r (i + 1)) - x (r i)⟫ < 0) → IsLocallyRupert (Finset.univ.image x)
+
+/-- **The view perpendicular to the plane `012`, for a tetrahedron with three caps.** The labels are those of `OutlinesOfTricappedNoperts`: The hub is `0`, and the
+caps `5` and `6` are on `023` and `013`. Look perpendicular to the plane through the hub and the corners `1` and `2` of the base. Suppose that the outline is the pentagon
+`1 2 5 0 6` around the corner `3`, that `5` and `6` are not on different sides of the plane, and that the foot of `0` on the line `12` is between the feet of `6` and `5`.
+If the solid is not locally Rupert, one of the angles `216` and `125` is not acute.
+
+Why: If both are acute, the feet on `12` are in the order `1 6 0 5 2`. Tilt the view a little about `12`, so that `0` moves to the side of `5` and `6`. Then turn the
+solid about the line `12`. All three move into the shadow. The proof uses only the outline, not the faces. Other names of the corners of the base give the other two pentagons. -/
+def TricappedNopertsHaveAWideAngleAtASide : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (u : ℝ³), ¬ IsLocallyRupert (Finset.univ.image x) → ⟪u, x 1 - x 0⟫ = 0 → ⟪u, x 2 - x 0⟫ = 0 →
+    HasOutline x u ![1, 2, 5, 0, 6] → 0 ≤ ⟪u, x 5 - x 0⟫ * ⟪u, x 6 - x 0⟫ →
+    0 < ⟪x 2 - x 1, x 0 - x 6⟫ → 0 < ⟪x 2 - x 1, x 5 - x 0⟫ →
+    Real.pi / 2 ≤ EuclideanGeometry.angle (x 2) (x 1) (x 6) ∨ Real.pi / 2 ≤ EuclideanGeometry.angle (x 1) (x 2) (x 5)
+
 /-- **A vertex of degree 3 with a quadrilateral shadow.** Let `c` be a vertex of a solid with exactly three neighbors `d`, `p`, `r`. Look along the edge from `c` to `d`.
 Suppose that the shadow has at most four corners: `c`, `p`, `r` and perhaps one more vertex `q`, and that all other vertices except `d` project
 into its interior. If one of the angles `pcd` and `rcd` is acute, then the solid is locally Rupert.

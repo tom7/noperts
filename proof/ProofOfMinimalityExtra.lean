@@ -135,6 +135,7 @@ public import MinimalityExtra.ThreefoldForcesWide
 public import MinimalityExtra.ThreefoldRightAngles
 public import MinimalityExtra.ThreefoldNotLocallyRupert
 public import MinimalityExtra.SidePlane
+public import MinimalityExtra.PentagonLevelSide
 public import MinimalityExtra.CommonDepth
 public import MinimalityExtra.TouchingChords
 public import MinimalityExtra.LargestRatio
@@ -1602,3 +1603,8 @@ info: 'MinimalityExtra.robustNopertsFrom_eight_of_farTables' depends on axioms: 
 #guard_msgs (whitespace := lax) in #print axioms IsSemialgebraic.image_removeNth
 /-- info: 'IsSemialgebraic.finite_union_intervals' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms IsSemialgebraic.finite_union_intervals
+
+/-- info: 'MinimalityExtra.pentagonWithLevelSideIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.pentagonWithLevelSideIsLocallyRupert
+/-- info: 'MinimalityExtra.tricappedNopertsHaveAWideAngleAtASide' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedNopertsHaveAWideAngleAtASide
