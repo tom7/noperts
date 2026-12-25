@@ -161,6 +161,7 @@ public import MinimalityExtra.LevelSideConverging
 public import MinimalityExtra.EdgeOnSection
 public import MinimalityExtra.MirrorTip
 public import MinimalityExtra.LongerChord
+public import MinimalityExtra.EdgeSlab
 public import MinimalityExtra.ThirdTurnMirrors
 public import MinimalityExtra.TricappedSideTurn
 public import MinimalityExtra.ChordRoom
@@ -2171,3 +2172,26 @@ theorem MinimalityExtra.chordsAtAnObtuseCornerIsLocallyRupert : MinimalityExtra.
 -- A view along the line through two vertices: three vertices around a corner of the shadow.
 /-- info: 'Minimality.EdgeViewFan.fan_of_edgeView' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms Minimality.EdgeViewFan.fan_of_edgeView
+
+-- An axis parallel to the screen with at most two lowest and at most two highest vertices, and double normals.
+theorem MinimalityExtra.edgeSlabIsLocallyRupert : MinimalityExtra.EdgeSlabIsLocallyRupert :=
+  fun _ _ _ _ _ _ _ _ hflat hturn hlow htop =>
+    Minimality.EdgeSlab.isLocallyRupert hflat hturn (fun v => Set.ext_iff.1 hlow v) fun v => Set.ext_iff.1 htop v
+
+theorem MinimalityExtra.doubleNormalIsLocallyRupert : MinimalityExtra.DoubleNormalIsLocallyRupert :=
+  fun _ _ _ _ _ p q _ hu hoff hlow htop hp hq hquad =>
+    Minimality.EdgeSlab.isLocallyRupert_of_doubleNormal (n := q - p) (by rw [real_inner_comm]; exact hu) hoff
+      (fun v => Set.ext_iff.1 hlow v) (fun v => Set.ext_iff.1 htop v) hp (by rwa [add_sub_cancel]) hquad
+
+/-- info: 'MinimalityExtra.edgeSlabIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.edgeSlabIsLocallyRupert
+
+/-- info: 'MinimalityExtra.doubleNormalIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.doubleNormalIsLocallyRupert
+
+-- An example with crossing edges, where `ScreenAxisIsLocallyRupert` does not apply at the same view.
+/-- info: 'Minimality.EdgeSlab.isLocallyRupert_crossing' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.EdgeSlab.isLocallyRupert_crossing
+
+/-- info: 'Minimality.EdgeSlab.not_separated_crossing' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.EdgeSlab.not_separated_crossing

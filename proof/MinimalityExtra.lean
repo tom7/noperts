@@ -6650,4 +6650,61 @@ def LongerChordAwayFromTheTipIsLocallyRupert : Prop :=
 
 end TypeWithMirror
 
+section EdgeSlab
+
+open scoped RealInnerProductSpace in
+/-- **A turn about an axis parallel to the screen, with at most two lowest and at most two highest vertices.** This is
+`ScreenAxisIsLocallyRupert` without its last hypothesis. Look at a solid along `u`, call the direction `n` up, and turn the solid a
+little about the line through `o` with the direction `n`. Suppose that every vertex on the outline moves strictly into the shadow, except
+
+- the vertex `o`, if `o` is a vertex;
+- the lowest and the highest vertices, for the horizontal support lines.
+
+In other words: On one of the two sides of the outline from the bottom to the top, all vertices are deeper than `o`, and on the other side, all are less deep.
+Suppose that the lowest vertices are `c` and `d`, and the highest ones are `a` and `b`. (`c = d` and `a = b` are allowed.) Then the solid is
+locally Rupert. The edges `ab` and `cd` may cross if we look along `n`, and they may be parallel.
+
+Why: If the edges cross and are not parallel, tilt the view a little, such that we see the solid from slightly above or from slightly below. Then
+the two edges are not horizontal on the screen any more, and their slopes change by different amounts. So the turn moves their ends a little inward or
+outward. A small second motion (a tilt of the solid, a turn on the screen and a shift) corrects this for all four ends. It exists
+for one of the two tilts, unless the crossing point has the same depth as the axis. But then we can move the axis a little to the front or to the back.
+
+If the edges are parallel, or one of them is a single vertex, tilt the view, and also tilt the axis such that it is
+perpendicular to the edges on the screen. After this, no point of one edge is straight above a point of the other one, and
+`ScreenAxisIsLocallyRupert` applies.
+
+If `n` is not orthogonal to `u`, then the axis is a hinge as in `HingeIsLocallyRupert`. -/
+def EdgeSlabIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (a b c d u n o : ℝ³), (∃ v ∈ V, ∃ w ∈ V, ⟪n, v⟫ ≠ ⟪n, w⟫) →
+    (∀ m : ℝ³, ⟪m, u⟫ = 0 → (∀ c : ℝ, m ≠ c • n) → ∀ v ∈ V, (∀ w ∈ V, ⟪m, w⟫ ≤ ⟪m, v⟫) →
+      v = o ∨ ⟪m, cross n (v - o)⟫ < 0) →
+    {v | v ∈ V ∧ ∀ w ∈ V, ⟪n, v⟫ ≤ ⟪n, w⟫} = {c, d} →
+    {v | v ∈ V ∧ ∀ w ∈ V, ⟪n, w⟫ ≤ ⟪n, v⟫} = {a, b} →
+    IsLocallyRupert V
+
+open scoped RealInnerProductSpace in
+/-- **A double normal with all other vertices in two opposite right angles.** Let `p` and `q` be two points of a solid such that the
+planes through `p` and through `q` perpendicular to `pq` have the solid between them. Suppose that the plane through `p` meets the solid in a vertex or
+in an edge, and that `p` is not an end of this edge. Suppose the same for `q`.
+
+Project the solid along `pq` to a plane; the line `pq` becomes a point `A`. If the images of all vertices that are not on the line `pq`
+are in two opposite open right angles at `A`, then the solid is locally Rupert. (The ends of the edges count as well. The direction `u` is
+a leg of the right angles. The number `⟪u × (q - p), v - p⟫` is the position of the vertex `v` along the other leg, up to a positive factor.)
+
+The longest diagonal is such a segment. So in a Nopert, the picture along the longest diagonal does not have all vertices in two
+opposite open right angles.
+
+Why: If `p` and `q` are vertices, this is a case of `WidestPairIsLocallyRupert`. Otherwise, look along `u`, with `pq`
+vertical. The vertices on the right side of `pq` are deeper than `pq`, and those on the left side are less deep. An edge through `p` or `q` has one end on
+each side. So the turn about the line `pq` is as in `EdgeSlabIsLocallyRupert`. -/
+def DoubleNormalIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (a b c d p q u : ℝ³), ⟪u, q - p⟫ = 0 → (∃ v ∈ V, cross (q - p) (v - p) ≠ 0) →
+    {v | v ∈ V ∧ ∀ w ∈ V, ⟪q - p, v⟫ ≤ ⟪q - p, w⟫} = {c, d} →
+    {v | v ∈ V ∧ ∀ w ∈ V, ⟪q - p, w⟫ ≤ ⟪q - p, v⟫} = {a, b} →
+    p ∈ openSegment ℝ c d → q ∈ openSegment ℝ a b →
+    (∀ v ∈ V, cross (q - p) (v - p) ≠ 0 → 0 < ⟪cross u (q - p), v - p⟫ * ⟪u, v - p⟫) →
+    IsLocallyRupert V
+
+end EdgeSlab
+
 end MinimalityExtra
