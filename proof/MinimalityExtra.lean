@@ -5530,6 +5530,49 @@ def QuadrilateralOutlineAlternates : Prop :=
     ¬ IsLocallyRupert (Finset.univ.image x) →
     max ⟪x (r 1), u⟫ ⟪x (r 3), u⟫ ≤ min ⟪x (r 0), u⟫ ⟪x (r 2), u⟫ ∨ max ⟪x (r 0), u⟫ ⟪x (r 2), u⟫ ≤ min ⟪x (r 1), u⟫ ⟪x (r 3), u⟫
 
+open scoped RealInnerProductSpace NNReal in
+/-- **A pentagon with a triangle in front.** The shadow of a solid along `u` is the pentagon `r 0, …, r 4`. Suppose that the plane of `r 0`, `r 2`, `r 3` is in front of the corners `r 1` and `r 4`:
+It has a normal `m` toward the viewer, and `r 1` and `r 4` are behind it. For example, this holds if `r 0`, `r 2`, `r 3` is a visible face. If the heights increase strictly along one of the paths
+`r 0, r 1, r 2` or `r 0, r 4, r 3` or `r 3, r 2, r 1` or `r 2, r 3, r 4`, then the solid is locally Rupert. (Up is the direction `u`, toward the viewer.)
+
+Why: On such a path, two corners have a higher neighbor. So only one pair of corners that are not neighbors can still be two peaks. The other diagonal of these four corners is `r 0 r 2` or
+`r 0 r 3`. It is in the front plane, so at the crossing it is above the segment between the two peaks. But its ends are not higher than the peaks. This is a contradiction, so the outline has
+one hill. -/
+def PentagonWithATriangleInFrontIsLocallyRupert : Prop :=
+  ∀ (n : ℕ) (x : Fin n → ℝ³) (u : ℝ³) (r : Fin 5 → Fin n), Function.Injective r → HasOutline x u r →
+    ∀ m : ℝ³, 0 < ⟪m, u⟫ → ⟪m, x (r 2) - x (r 0)⟫ = 0 → ⟪m, x (r 3) - x (r 0)⟫ = 0 → ⟪m, x (r 1) - x (r 0)⟫ < 0 → ⟪m, x (r 4) - x (r 0)⟫ < 0 →
+    let h := fun i => ⟪x (r i), u⟫
+    (h 0 < h 1 ∧ h 1 < h 2 ∨ h 0 < h 4 ∧ h 4 < h 3 ∨ h 3 < h 2 ∧ h 2 < h 1 ∨ h 2 < h 3 ∧ h 3 < h 4) →
+    IsLocallyRupert (Finset.univ.image x)
+
+open scoped RealInnerProductSpace NNReal in
+/-- **A lever at a vertex of degree 5.** The vertex `5` of a solid with seven vertices is joined to `0 1 2 3 4`, in this cyclic order, by five triangles. The vertex `6` is the last one. (An example is
+a bipyramid over a pentagon, with the apexes `5` and `6`. Nothing is assumed about the faces at `6`.) Let `e = x c - x 6`, where `c` is one of the five vertices. The
+hypotheses are about the shape only. They do not change under linear maps:
+* Next to `e` there are views with the pentagon `5, m + 1, m + 2, m + 3, m + 4` as the outline.
+* `Q` is the set of views in which the quadrilateral `k - 1, 5, k + 1, 6` is the outline and its diagonal from `k - 1` to `k + 1` is in front of the diagonal `56`, for the two neighbors `k` of `c`.
+* `above i j` says that `x i - x j` is the sum of a positive multiple of `e` and a vector in the closed convex cone of `Q`. This holds for the two steps of one of four paths of the pentagon.
+
+Then the solid is locally Rupert. An example is given by the points `(-2, -2, -4)`, `(3, -3, -2)`, `(5, 1, 2)`, `(-2, 6, 7)`, `(-6, 2, 1)`, `(2, 1, -4)`, `(0, -4, -1)`, with `c = 3` and `m = 1`: `3` is
+above `2`, and `2` is above `5`.
+
+Why: Suppose that it is not locally Rupert. In a quadrilateral outline, one pair of opposite corners is then above the other pair (`QuadrilateralOutlineAlternates`), and it is the pair in front. So
+`⟪u, e⟫ ≥ 0` for all `u` in `Q`. Therefore `x i - x j` has a positive product with `e` if `above i j`. This is the lever: At the view `e`, `i` is higher than `j`. The triangle
+`5, m + 2, m + 3` is visible, because `6` is behind `c`. So `PentagonWithATriangleInFrontIsLocallyRupert` applies to a view next to `e`. -/
+def LeverAtAVertexIsLocallyRupert : Prop :=
+  ∀ x : Fin 7 → ℝ³, Function.Injective x →
+    let v : Fin 5 → Fin 7 := Fin.castAdd 2
+    (∀ i, ∃ n, IsOuterNormal x {v i, v (i + 1), 5} n) →
+    ∀ c m : Fin 5, m ≠ c →
+    let e := x (v c) - x 6
+    e ∈ closure {w | HasOutline x w ![5, v (m + 1), v (m + 2), v (m + 3), v (m + 4)]} →
+    let Q := {u : ℝ³ | ∃ k, (k = c - 1 ∨ k = c + 1) ∧ HasOutline x u ![v (k - 1), 5, v (k + 1), 6] ∧
+      ∃ y ∈ segment ℝ (x (v (k - 1))) (x (v (k + 1))), ∃ z ∈ segment ℝ (x 5) (x 6), u = y - z}
+    let above := fun i j => ∃ a : ℝ, 0 < a ∧ x i - x j - a • e ∈ closure (Submodule.span ℝ≥0 Q : Set ℝ³)
+    (above (v (m + 1)) 5 ∧ above (v (m + 2)) (v (m + 1)) ∨ above (v (m + 4)) 5 ∧ above (v (m + 3)) (v (m + 4)) ∨
+      above (v (m + 2)) (v (m + 3)) ∧ above (v (m + 1)) (v (m + 2)) ∨ above (v (m + 3)) (v (m + 2)) ∧ above (v (m + 4)) (v (m + 3))) →
+    IsLocallyRupert (Finset.univ.image x)
+
 /-- **Quadrilateral shadows of a bipyramid over a pentagon.** The solid is a bipyramid over the pentagon `0 1 2 3 4` with the apexes `5` and `6`. The pentagon does not have to be
 flat. Then for at least two vertices `k` of the pentagon there is a view in which the four neighbors of `k` are the outline, and the other three vertices are strictly inside. If
 the solid is not locally Rupert, then in all these views the two apexes are both at least as high as the two neighbors of `k` in the pentagon, or both at most as high.

@@ -144,6 +144,8 @@ public import MinimalityExtra.ChordWalls
 public import MinimalityExtra.ChordWallsMirror
 public import MinimalityExtra.AltitudeWall
 public import MinimalityExtra.AltitudeWallMirror
+public import MinimalityExtra.LeverPentagon
+public import MinimalityExtra.ClosingMoves
 public import MinimalityExtra.ThirdTurnMirrors
 public import MinimalityExtra.TricappedSideTurn
 public import MinimalityExtra.ChordRoom
@@ -1977,3 +1979,14 @@ theorem MinimalityExtra.altitudeWallIsLocallyRupert : MinimalityExtra.AltitudeWa
 -- A solid of type 34 with a mirror that is not locally Rupert is behind four more walls.
 /-- info: 'MinimalityExtra.AltitudeWall.altitudeWalls_of_mirror' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.AltitudeWall.altitudeWalls_of_mirror
+
+-- A pentagon as the outline: four paths, and a condition on the shape at a vertex of degree 5.
+/-- info: 'MinimalityExtra.pentagonWithATriangleInFrontIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.pentagonWithATriangleInFrontIsLocallyRupert
+
+/-- info: 'MinimalityExtra.leverAtAVertexIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.leverAtAVertexIsLocallyRupert
+
+-- Moves of the vertices that close all contacts.
+/-- info: 'MinimalityExtra.closingMoveKeepsNopert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.closingMoveKeepsNopert
