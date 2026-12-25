@@ -10,12 +10,14 @@ public import Minimality.Witnesses
 public import MinimalityExtra.Simplicial.Types
 
 /-!
-# Two views of an octahedron with one cap: in the plane of a face at the tip, and along two edges
+# Two views of an octahedron with one cap: in the plane of a face at the tip, and along an edge
 
 * `exists_tilt`: a view in general position next to `u`, tilted toward `v`. All strict signs are kept, and a vertex that is strictly inside the shadow at `u` stays inside.
 * `isLocallyRupert_of_face_view`: look along a direction in the plane of a face `0 1 6`, perpendicular to the edge `3 4`. If the vertices `2` and `5` are strictly inside the shadow,
   then the solid is locally Rupert.
-* `le_of_edgeView`: the inequality that a view along an edge gives for a solid that is not locally Rupert. `isLocallyRupert_of_two_edges` adds two of them.
+* `le_of_edgeView`: the inequality that a view along an edge gives for a solid that is not locally Rupert. `isLocallyRupert_of_edge` applies it to an edge next
+  to the tip whose lower end has an acute angle.
+* `inner_lt_of_dist_le`, `lowest_of_farthest`: in the view along `a - p`, where `p` is the vertex farthest from `a`, the vertex `p` is strictly lower than all others.
 -/
 
 @[expose] public section
@@ -546,7 +548,35 @@ theorem isLocallyRupert_of_face_view (H : ∀ f ∈ TypeOfFaces.capFaces, ∃ φ
   · exact main 0 6 1 (by simp) h1 h2
   · linarith
 
-/-! ## Two edge views -/
+/-! ## The view from a vertex away from the farthest vertex -/
+
+/-- If `q` is at most as far from `a` as `p` is, then `q` is strictly higher than `p` in the view along `a - p`. So "at most as high as `p` in the view along `a - p`" is a relation without
+cycles: the distance to `a` increases along it. -/
+theorem inner_lt_of_dist_le {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {a p q : E} (hq : q ≠ p) (h : dist a q ≤ dist a p) :
+    ⟪p, a - p⟫ < ⟪q, a - p⟫ := by
+  rw [dist_eq_norm, dist_eq_norm] at h
+  have h1 := mul_self_le_mul_self (norm_nonneg _) h
+  have h2 := real_inner_self_pos.2 (sub_ne_zero.2 hq)
+  rw [← real_inner_self_eq_norm_mul_norm, ← real_inner_self_eq_norm_mul_norm] at h1
+  simp only [inner_sub_left, inner_sub_right] at *
+  linarith [real_inner_comm a p, real_inner_comm a q, real_inner_comm p q]
+
+/-- **The farthest vertex is the lowest one.** Let `p` be a point of `V` farthest from `a`. In the view along `a - p`, the point `p` is strictly lower than all other points of `V`. -/
+theorem lowest_of_farthest {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {V : Finset E} {a p : E} 
+    (h : ∀ q ∈ V, dist a q ≤ dist a p) : ∀ q ∈ V, q ≠ p → ⟪p, a - p⟫ < ⟪q, a - p⟫ :=
+  fun q hq hqp => inner_lt_of_dist_le hqp (h q hq)
+
+/-- From each vertex `a` of a solid there is a view along `a - p`, for another vertex `p`, in which `p` is strictly lower than all others. -/
+theorem exists_lowest_of_farthest {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {V : Finset E} (hV : V.Nontrivial) (a : E) :
+    ∃ p ∈ V, p ≠ a ∧ ∀ q ∈ V, q ≠ p → ⟪p, a - p⟫ < ⟪q, a - p⟫ := by
+  obtain ⟨b, hb, hba⟩ := hV.exists_ne a
+  obtain ⟨p, hp, h⟩ := V.exists_max_image (dist a) ⟨b, hb⟩
+  refine ⟨p, hp, fun e => ?_, lowest_of_farthest h⟩
+  have := h b hb
+  rw [e, dist_self] at this
+  exact hba (dist_le_zero.1 this).symm
+
+/-! ## The view along an edge next to the tip -/
 
 /-- **The view along an edge `p₃ p₁`.** Tilt it such that `p₁` is inside the shadow. Around the corner `p₃` the other vertices are in the order `p₂`, `p₆`, `p₀`, `p₅` (`σ` is the
 orientation), and `p₂`, `p₆`, `p₀` are higher and higher. The last vertex `p₄` is inside, or it is on the side of `p₅` and higher than `p₀` or `p₅`. If the solid has no inward
@@ -715,15 +745,12 @@ theorem same_side {a b c p q : ℝ³} (φ : ℝ³ →ᵃ[ℝ] ℝ) (ha : φ a = 
   have h2 : 0 < (det4 a b c p * det4 a b c q) * (κ * κ) := by linarith
   exact (pos_iff_pos_of_mul_pos h2).2 (mul_self_pos.2 fun h0 => by rw [h0] at h2; simp at h2)
 
-/-- **The two edges `1 3` and `1 5`.** -/
-theorem isLocallyRupert_of_two_edges (H : ∀ f ∈ TypeOfFaces.capFaces, ∃ φ : ℝ³ →ᵃ[ℝ] ℝ, ∀ i, (i ∈ f → φ (x i) = 0) ∧ (i ∉ f → φ (x i) < 0))
-    (hA : ⟪x 3 - x 1, x 0 - x 6⟫ < 0) (hB : 0 < ⟪x 3 - x 1, x 2 - x 6⟫) (hC : ⟪x 5 - x 1, x 2 - x 6⟫ < 0) (hD : 0 < ⟪x 5 - x 1, x 0 - x 6⟫)
+/-- **The edge `1 3`.** The angle of the face `1 3 5` at `3` is acute, so `x 5` is higher than `x 3` in the view along this edge. Then `le_of_edgeView` gives an inward motion. -/
+theorem isLocallyRupert_of_edge (H : ∀ f ∈ TypeOfFaces.capFaces, ∃ φ : ℝ³ →ᵃ[ℝ] ℝ, ∀ i, (i ∈ f → φ (x i) = 0) ∧ (i ∉ f → φ (x i) < 0))
+    (hA : ⟪x 3 - x 1, x 0 - x 6⟫ < 0) (hB : 0 < ⟪x 3 - x 1, x 2 - x 6⟫) (h35 : 0 < ⟪x 1 - x 3, x 5 - x 3⟫)
     (h3 : (∃ t : ℝ, x 4 + t • (x 1 - x 3) ∈ interior (convexHull ℝ (Set.range x))) ∨
       (∃ φ : ℝ³ →ᵃ[ℝ] ℝ, φ (x 0) = 0 ∧ φ (x 1) = 0 ∧ φ (x 3) = 0 ∧ 0 < φ (x 4) ∧ 0 < φ (x 5)) ∧
-        min ⟪x 0, x 1 - x 3⟫ ⟪x 5, x 1 - x 3⟫ < ⟪x 4, x 1 - x 3⟫)
-    (h5 : (∃ t : ℝ, x 4 + t • (x 1 - x 5) ∈ interior (convexHull ℝ (Set.range x))) ∨
-      (∃ φ : ℝ³ →ᵃ[ℝ] ℝ, φ (x 2) = 0 ∧ φ (x 1) = 0 ∧ φ (x 5) = 0 ∧ 0 < φ (x 4) ∧ 0 < φ (x 3)) ∧
-        min ⟪x 2, x 1 - x 5⟫ ⟪x 3, x 1 - x 5⟫ < ⟪x 4, x 1 - x 5⟫) :
+        min ⟪x 0, x 1 - x 3⟫ ⟪x 5, x 1 - x 3⟫ < ⟪x 4, x 1 - x 3⟫) :
     IsLocallyRupert (Finset.univ.image x) := by
   classical
   obtain ⟨ε, hε, hP⟩ := exists_sign H
@@ -732,13 +759,11 @@ theorem isLocallyRupert_of_two_edges (H : ∀ f ∈ TypeOfFaces.capFaces, ∃ φ
   obtain ⟨V, hV⟩ : ∃ V, V = Finset.univ.image x := ⟨_, rfl⟩
   have cV : (V : Set ℝ³) = Set.range x := by rw [hV]; simp
   rw [← hV] at hcol ⊢
-  rw [← cV] at h3 h5
+  rw [← cV] at h3
   have mem : ∀ i, x i ∈ V := fun i => by rw [hV]; exact Finset.mem_image_of_mem _ (Finset.mem_univ i)
   have F1 := hP (0, 6, 1) (by decide)
-  have F2 := hP (1, 6, 2) (by decide)
   have F3 := hP (1, 2, 3) (by decide)
   have F4 := hP (1, 3, 5) (by decide)
-  have F5 := hP (0, 1, 5) (by decide)
   refine HasInwardMotion.isLocallyRupert ?_
   by_contra hN
   have ee : ε * ε = 1 := by rcases hε with rfl | rfl <;> norm_num
@@ -748,7 +773,7 @@ theorem isLocallyRupert_of_two_edges (H : ∀ f ∈ TypeOfFaces.capFaces, ∃ φ
     exact ⟨i, rfl⟩
   have nc : ∀ i j k : Fin 7, i ≠ j → i ≠ k → j ≠ k → cross (x j - x i) (x k - x i) ≠ 0 := fun i j k h1 h2 h3 =>
     hcol _ (mem i) _ (mem j) _ (mem k) (inj.ne h1) (inj.ne h2) (inj.ne h3)
-  -- the signs around the vertices `3` and `5`
+  -- the signs around the vertex `3`
   have s1 : ∀ i, i ≠ 1 → i ≠ 2 → i ≠ 3 → 0 < ε * det3 (x 2 - x 3) (x i - x 3) (x 1 - x 3) := fun i a b c => by
     have := F3 i a b c
     have e : det4 (x 1) (x 2) (x 3) (x i) = det3 (x 2 - x 3) (x i - x 3) (x 1 - x 3) := by
@@ -759,29 +784,11 @@ theorem isLocallyRupert_of_two_edges (H : ∀ f ∈ TypeOfFaces.capFaces, ∃ φ
     have e : det4 (x 1) (x 3) (x 5) (x i) = det3 (x i - x 3) (x 5 - x 3) (x 1 - x 3) := by
       rw [det4_eq]; simp only [det3_expand, PiLp.sub_apply]; ring
     rwa [← e]
-  have s3 : ∀ i, i ≠ 0 → i ≠ 1 → i ≠ 5 → 0 < -ε * det3 (x 0 - x 5) (x i - x 5) (x 1 - x 5) := fun i a b c => by
-    have := F5 i a b c
-    have e : det4 (x 0) (x 1) (x 5) (x i) = -det3 (x 0 - x 5) (x i - x 5) (x 1 - x 5) := by
-      rw [det4_eq]; simp only [det3_expand, PiLp.sub_apply]; ring
-    simp only at this
-    rw [e] at this; linarith
-  have s4 : ∀ i, i ≠ 1 → i ≠ 3 → i ≠ 5 → 0 < -ε * det3 (x i - x 5) (x 3 - x 5) (x 1 - x 5) := fun i a b c => by
-    have := F4 i a b c
-    have e : det4 (x 1) (x 3) (x 5) (x i) = -det3 (x i - x 5) (x 3 - x 5) (x 1 - x 5) := by
-      rw [det4_eq]; simp only [det3_expand, PiLp.sub_apply]; ring
-    simp only at this
-    rw [e] at this; linarith
   have s5 : 0 < ε * det3 (x 6 - x 3) (x 0 - x 3) (x 1 - x 3) := by
     have := F1 3 (by decide) (by decide) (by decide)
     have e : det4 (x 0) (x 6) (x 1) (x 3) = det3 (x 6 - x 3) (x 0 - x 3) (x 1 - x 3) := by
       rw [det4_eq]; simp only [det3_expand, PiLp.sub_apply]; ring
     rwa [← e]
-  have s6 : 0 < -ε * det3 (x 6 - x 5) (x 2 - x 5) (x 1 - x 5) := by
-    have := F2 5 (by decide) (by decide) (by decide)
-    have e : det4 (x 1) (x 6) (x 2) (x 5) = -det3 (x 6 - x 5) (x 2 - x 5) (x 1 - x 5) := by
-      rw [det4_eq]; simp only [det3_expand, PiLp.sub_apply]; ring
-    simp only at this
-    rw [e] at this; linarith
   have r1 : ⟪x 5, x 1 - x 3⟫ ≤ ⟪x 3, x 1 - x 3⟫ := by
     refine le_of_edgeView (V := V) (p₀ := x 0) (p₁ := x 1) (p₂ := x 2) (p₄ := x 4) (p₆ := x 6) hε rfl hcol (mem 0) (mem 1) (mem 2) (mem 3) (mem 4) (mem 5) (mem 6)
       (fun z hz => ?_) (s1 0 (by decide) (by decide) (by decide)) (s1 4 (by decide) (by decide) (by decide)) (s1 5 (by decide) (by decide) (by decide))
@@ -802,31 +809,7 @@ theorem isLocallyRupert_of_two_edges (H : ∀ f ∈ TypeOfFaces.capFaces, ∃ φ
         calc 0 < _ := g
           _ = (ε * ε) * (det3 (x 0 - x 3) (x 4 - x 3) (x 1 - x 3) * det3 (x 0 - x 3) (x 5 - x 3) (x 1 - x 3)) := by rw [ee]; ring
           _ = _ := by ring
-  have r2 : ⟪x 3, x 1 - x 5⟫ ≤ ⟪x 5, x 1 - x 5⟫ := by
-    refine le_of_edgeView (V := V) (σ := -ε) (p₀ := x 2) (p₁ := x 1) (p₂ := x 0) (p₄ := x 4) (p₆ := x 6) (by rcases hε with rfl | rfl <;> simp) rfl hcol
-      (mem 2) (mem 1) (mem 0) (mem 5) (mem 4) (mem 3) (mem 6)
-      (fun z hz => ?_) (s3 2 (by decide) (by decide) (by decide)) (s3 4 (by decide) (by decide) (by decide)) (s3 3 (by decide) (by decide) (by decide))
-      (s3 6 (by decide) (by decide) (by decide)) (s4 2 (by decide) (by decide) (by decide)) (s4 4 (by decide) (by decide) (by decide))
-      (s4 6 (by decide) (by decide) (by decide)) s6 ?_ ?_ ?_ hN
-    · obtain ⟨i, rfl⟩ := all z hz
-      fin_cases i <;> simp
-    · simp only [inner_sub_left, inner_sub_right, real_inner_comm] at *; linarith
-    · simp only [inner_sub_left, inner_sub_right, real_inner_comm] at *; linarith
-    · rcases h5 with h | ⟨⟨φ, f0, f1, f3, f4, f5⟩, h⟩
-      · exact Or.inl (inner_of_interior h)
-      · refine Or.inr ⟨?_, min_lt_iff.1 h⟩
-        have g := same_side φ f0 f1 f3 f4 f5 (nc 2 1 5 (by decide) (by decide) (by decide))
-        have e : ∀ i, det4 (x 2) (x 1) (x 5) (x i) = det3 (x 2 - x 5) (x i - x 5) (x 1 - x 5) * -1 := fun i => by
-          rw [det4_eq]; simp only [det3_expand, PiLp.sub_apply]; ring
-        rw [e, e] at g
-        refine (pos_iff_pos_of_mul_pos (?_ : 0 < _ * (-ε * det3 (x 2 - x 5) (x 3 - x 5) (x 1 - x 5)))).2 (s4 2 (by decide) (by decide) (by decide))
-        calc 0 < _ := g
-          _ = (ε * ε) * (det3 (x 2 - x 5) (x 4 - x 5) (x 1 - x 5) * det3 (x 2 - x 5) (x 3 - x 5) (x 1 - x 5)) := by rw [ee]; ring
-          _ = _ := by ring
-  have h35 : x 3 - x 5 ≠ 0 := sub_ne_zero.2 (inj.ne (by decide))
-  have p := real_inner_self_pos.2 h35
-  have e : ⟪x 3 - x 5, x 3 - x 5⟫ = (⟪x 5, x 1 - x 3⟫ - ⟪x 3, x 1 - x 3⟫) + (⟪x 3, x 1 - x 5⟫ - ⟪x 5, x 1 - x 5⟫) := by
-    simp only [inner3, PiLp.sub_apply]; ring
+  rw [real_inner_comm, inner_sub_left] at h35
   linarith
 
 /-! ## Examples in integers -/
@@ -867,12 +850,12 @@ example : IsLocallyRupert (Finset.univ.image (ofInt sampleFace)) := by
     · rw [det4_ofInt]; exact_mod_cast (by decide +kernel : det4Z (sampleFace 0) (sampleFace 1) (sampleFace 2) (sampleFace 3) ≠ 0)
     · ext i; fin_cases i <;> simp [ofInt, sampleFace] <;> norm_num
 
-/-- An example for `isLocallyRupert_of_two_edges`. The vertex `4` is on the outline in the first view, and strictly inside the shadow in the second view. -/
+/-- An example for `isLocallyRupert_of_edge`. The vertex `4` is on the outline in the view. -/
 def sampleEdges : Fin 7 → Fin 3 → ℤ := ![![-3, 1, 0], ![2, -5, 1], ![3, -1, -8], ![2, -7, 0], ![-5, -2, -2], ![-4, -4, 0], ![0, 0, 0]]
 
 example : IsLocallyRupert (Finset.univ.image (ofInt sampleEdges)) := by
-  refine isLocallyRupert_of_two_edges (faces_of_int (by decide +kernel)) ?_ ?_ ?_ ?_ (Or.inr ⟨⟨(innerSL ℝ (!₂[-8, -5, 10] : ℝ³)).toLinearMap.toAffineMap +
-      AffineMap.const ℝ ℝ³ (-19), ?_, ?_, ?_, ?_, ?_⟩, ?_⟩) (Or.inl ⟨1, ?_⟩)
+  refine isLocallyRupert_of_edge (faces_of_int (by decide +kernel)) ?_ ?_ ?_ (Or.inr ⟨⟨(innerSL ℝ (!₂[-8, -5, 10] : ℝ³)).toLinearMap.toAffineMap +
+      AffineMap.const ℝ ℝ³ (-19), ?_, ?_, ?_, ?_, ?_⟩, ?_⟩)
   · simp [inner3, ofInt, sampleEdges]; norm_num
   · simp [inner3, ofInt, sampleEdges]; norm_num
   · simp [inner3, ofInt, sampleEdges]; norm_num
@@ -882,10 +865,5 @@ example : IsLocallyRupert (Finset.univ.image (ofInt sampleEdges)) := by
   · simp [inner3, ofInt, sampleEdges]; norm_num
   · simp [inner3, ofInt, sampleEdges]; norm_num
   · simp [inner3, ofInt, sampleEdges]; norm_num
-  · simp [inner3, ofInt, sampleEdges]; norm_num
-  · refine interior_of_weights (i := 0) (j := 1) (k := 2) (l := 3) (14 / 59) (29 / 59) (11 / 59) (5 / 59) ?_ (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-      (by norm_num) ?_
-    · rw [det4_ofInt]; exact_mod_cast (by decide +kernel : det4Z (sampleEdges 0) (sampleEdges 1) (sampleEdges 2) (sampleEdges 3) ≠ 0)
-    · ext i; fin_cases i <;> simp [ofInt, sampleEdges] <;> norm_num
 
 end Minimality.TipFaceView

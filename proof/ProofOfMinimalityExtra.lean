@@ -2206,19 +2206,19 @@ theorem MinimalityExtra.doubleNormalIsLocallyRupert : MinimalityExtra.DoubleNorm
 /-- info: 'MinimalityExtra.obtuseTipOfMirrorSolidThatIsNotLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.obtuseTipOfMirrorSolidThatIsNotLocallyRupert
 
--- An octahedron with one cap: a view in the plane of a face at the tip, and two views along edges.
+-- An octahedron with one cap: a view in the plane of a face at the tip, and a view along an edge.
 theorem MinimalityExtra.hiddenPairAtATipFaceIsLocallyRupert : MinimalityExtra.HiddenPairAtATipFaceIsLocallyRupert :=
   fun _ _ H hu h2 h5 => Minimality.TipFaceView.isLocallyRupert_of_face_view H
     (by rw [hu, Minimality.TipFaceView.cross_eq, Minimality.TipFaceView.cross_eq]) h2 h5
 
-theorem MinimalityExtra.twoEdgesNextToTheTipIsLocallyRupert : MinimalityExtra.TwoEdgesNextToTheTipIsLocallyRupert :=
-  fun _ H hA hB hC hD h3 h5 => Minimality.TipFaceView.isLocallyRupert_of_two_edges H hA hB hC hD h3 h5
+theorem MinimalityExtra.edgeNextToTheTipIsLocallyRupert : MinimalityExtra.EdgeNextToTheTipIsLocallyRupert :=
+  fun _ H hA hB h35 h3 => Minimality.TipFaceView.isLocallyRupert_of_edge H hA hB h35 h3
 
 /-- info: 'MinimalityExtra.hiddenPairAtATipFaceIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.hiddenPairAtATipFaceIsLocallyRupert
 
-/-- info: 'MinimalityExtra.twoEdgesNextToTheTipIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoEdgesNextToTheTipIsLocallyRupert
+/-- info: 'MinimalityExtra.edgeNextToTheTipIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.edgeNextToTheTipIsLocallyRupert
 
 -- The outer faces of a tetrahedron with three caps.
 /-- info: 'MinimalityExtra.outerFacesOfTricappedNoperts' depends on axioms: [propext, Classical.choice, Quot.sound] -/

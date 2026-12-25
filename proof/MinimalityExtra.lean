@@ -6767,28 +6767,27 @@ def HiddenPairAtATipFaceIsLocallyRupert : Prop :=
     (∃ t : ℝ, x 5 + t • u ∈ interior (convexHull ℝ (Set.range x))) →
     IsLocallyRupert (Finset.univ.image x)
 
-/-- **Two views along edges that cannot both be blocked.** The solid is an octahedron with a cap `x 6` on the face `x 0`, `x 1`, `x 2`, as in `IsCappedOctahedron`. The vertex `x 1` is next to
-the tip, and `x 3` and `x 5` are its two neighbors away from the tip. Suppose that `x 3` is behind `x 1` in the direction from the tip to `x 0` and ahead of it in the direction from the tip to
-`x 2`, and that it is the other way around for `x 5`. For the vertex `x 4`, suppose the following about the view along the edge `x 3 x 1`, up from `x 3` to `x 1`:
+/-- **A view along an edge next to the tip.** The solid is an octahedron with a cap `x 6` on the face `x 0`, `x 1`, `x 2`, as in `IsCappedOctahedron`. The vertex `x 1` is next to the tip, and
+`x 1`, `x 3`, `x 5` is the face opposite to the tip at this vertex. Suppose that `x 3` is behind `x 1` in the direction from the tip to `x 0` and ahead of it in the direction from the tip to
+`x 2`, and that the angle of the face `x 1`, `x 3`, `x 5` at `x 3` is acute. For the vertex `x 4`, suppose the following about the view along the edge `x 3 x 1`, up from `x 3` to `x 1`:
 - `x 4` is strictly inside the shadow (the line through `x 4` parallel to the edge meets the interior of the solid), or
 - `x 4` and `x 5` are strictly on the same side of the plane through `x 0`, `x 1`, `x 3`, and `x 4` is higher than `x 0` or higher than `x 5`.
 
-Suppose the same about the view along `x 5 x 1`, with `x 0` and `x 2` exchanged, and `x 3` and `x 5`. Then the solid is locally Rupert. There is no condition on the angles at the tip.
+Then the solid is locally Rupert. There is no condition on the angles at the tip.
+
+By symmetry the same holds with `x 0` and `x 2` exchanged, and `x 3` and `x 5`. A triangle does not have two angles of at least 90 degrees, so the condition on the angle is true for at least
+one of the edges `x 1 x 3` and `x 1 x 5`. It is true for the longer one, and for both if they have the same length.
 
 Why: Look along `x 3 x 1`, and tilt the view such that `x 1` is inside the shadow. The outline is `x 3`, `x 2`, `x 6`, `x 0`, `x 4`, `x 5`, or a part of it. The heights increase from `x 2` to
-`x 6` to `x 0`, and `x 4` is not a valley. So if there are two hills, then `x 3` is not lower than `x 5`: `⟪x 3 - x 5, x 1 - x 3⟫ ≥ 0`. In the same way, the view along `x 5 x 1` gives
-`⟪x 5 - x 3, x 1 - x 5⟫ ≥ 0`. The sum of the two left sides is `-‖x 3 - x 5‖ ^ 2`. -/
-def TwoEdgesNextToTheTipIsLocallyRupert : Prop :=
+`x 6` to `x 0`, and `x 4` is not a valley. The acute angle says that `x 5` is higher than `x 3`. So there is one hill. -/
+def EdgeNextToTheTipIsLocallyRupert : Prop :=
   ∀ x : Fin 7 → ℝ³,
     (∀ f ∈ ([{0, 1, 6}, {1, 2, 6}, {0, 2, 6}, {0, 1, 5}, {1, 2, 3}, {0, 2, 4}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}] : List (Finset (Fin 7))),
       ∃ φ : ℝ³ →ᵃ[ℝ] ℝ, ∀ i, (i ∈ f → φ (x i) = 0) ∧ (i ∉ f → φ (x i) < 0)) →
-    ⟪x 3 - x 1, x 0 - x 6⟫ < 0 → 0 < ⟪x 3 - x 1, x 2 - x 6⟫ → ⟪x 5 - x 1, x 2 - x 6⟫ < 0 → 0 < ⟪x 5 - x 1, x 0 - x 6⟫ →
+    ⟪x 3 - x 1, x 0 - x 6⟫ < 0 → 0 < ⟪x 3 - x 1, x 2 - x 6⟫ → 0 < ⟪x 1 - x 3, x 5 - x 3⟫ →
     ((∃ t : ℝ, x 4 + t • (x 1 - x 3) ∈ interior (convexHull ℝ (Set.range x))) ∨
       (∃ φ : ℝ³ →ᵃ[ℝ] ℝ, φ (x 0) = 0 ∧ φ (x 1) = 0 ∧ φ (x 3) = 0 ∧ 0 < φ (x 4) ∧ 0 < φ (x 5)) ∧
         min ⟪x 0, x 1 - x 3⟫ ⟪x 5, x 1 - x 3⟫ < ⟪x 4, x 1 - x 3⟫) →
-    ((∃ t : ℝ, x 4 + t • (x 1 - x 5) ∈ interior (convexHull ℝ (Set.range x))) ∨
-      (∃ φ : ℝ³ →ᵃ[ℝ] ℝ, φ (x 2) = 0 ∧ φ (x 1) = 0 ∧ φ (x 5) = 0 ∧ 0 < φ (x 4) ∧ 0 < φ (x 3)) ∧
-        min ⟪x 2, x 1 - x 5⟫ ⟪x 3, x 1 - x 5⟫ < ⟪x 4, x 1 - x 5⟫) →
     IsLocallyRupert (Finset.univ.image x)
 
 end ViewsNextToTheTip
