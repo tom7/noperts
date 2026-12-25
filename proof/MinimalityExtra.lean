@@ -4859,6 +4859,37 @@ def TricappedNopertsSatisfy : Prop :=
         ∀ b ∈ ({1, 2, 3} : Finset (Fin 7)),
           Metric.infDist (x b) line[ℝ, x a, y] ≤ Metric.infDist z line[ℝ, x a, y]
 
+open scoped EuclideanGeometry
+
+/-- `HasOutline x u r` says that the shadow of the points `x` along `u` is a convex polygon with the corners `r 0, r 1, …, r k`, in this order, and that all
+other points project strictly inside: For each side of the closed path `r` there is a direction `m` perpendicular to `u` in which the two ends of
+the side are the farthest points, and all others are strictly less far. -/
+def HasOutline (x : Fin 7 → ℝ³) (u : ℝ³) {k : ℕ} (r : Fin (k + 1) → Fin 7) : Prop :=
+  u ≠ 0 ∧ ∀ i, ∃ m : ℝ³, ⟪m, u⟫ = 0 ∧ ⟪m, x (r (i + 1)) - x (r i)⟫ = 0 ∧ ∀ j, j ≠ r i → j ≠ r (i + 1) → ⟪m, x j - x (r i)⟫ < 0
+
+/-- **Outlines that a tetrahedron with three caps must have.** The solid is a tetrahedron `0123` with the caps `4` on `012`, `5` on `023` and `6` on `013`.
+Suppose that it is not locally Rupert.
+* For each of the corners `1`, `2`, `3` of the base there is a view in which the five neighbors of this corner are the outline. (The corner itself
+  is hidden, and the last cap is in front.)
+* There is a view in which the six neighbors of the hub `0` are the outline, with one possible exception: The three faces `124`, `235`, `136` at the base are perpendicular
+  to the base `123`, and no angle of the base is obtuse.
+
+Why: Suppose that a view of the first kind does not exist, for the corner `3`. Look along a direction that moves from `x 1 - x 3` to `x 2 - x 3`. Every face changes only once
+between visible and hidden, and somewhere on the way the shadow is the triangle `012` or `124` (`TriangularShadowIsLocallyRupert`). For the second kind, look
+from the base toward the hub. Each of the three faces `124`, `235`, `136` is visible from two corners of the base. If they are never visible together, then there is a view in which
+all three are hidden, and the shadow is the triangle `123`, or there is a view in which all three are seen from the side. In this case tilt the view, so that only one of
+the three caps comes out behind its side of the triangle. This view has one hill, unless the opposite corner of the base is not higher than the others. So
+all three corners have the same height. -/
+def OutlinesOfTricappedNoperts : Prop :=
+  ∀ x : Fin 7 → ℝ³,
+    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x t m) →
+    ¬ IsLocallyRupert (Finset.univ.image x) →
+    (∃ u, HasOutline x u ![2, 3, 6, 0, 4]) ∧ (∃ u, HasOutline x u ![1, 3, 5, 0, 4]) ∧ (∃ u, HasOutline x u ![1, 2, 5, 0, 6]) ∧
+    ((∃ u, HasOutline x u ![1, 4, 2, 5, 3, 6]) ∨
+      (∀ t ∈ ({{1, 2, 4}, {2, 3, 5}, {1, 3, 6}} : Finset (Finset (Fin 7))), ∀ m m', IsOuterNormal x {1, 2, 3} m → IsOuterNormal x t m' → ⟪m, m'⟫ = 0) ∧
+        ∠ (x 2) (x 1) (x 3) ≤ Real.pi / 2 ∧ ∠ (x 1) (x 2) (x 3) ≤ Real.pi / 2 ∧ ∠ (x 1) (x 3) (x 2) ≤ Real.pi / 2)
+
 /-- **A vertex of degree 3 with a quadrilateral shadow.** Let `c` be a vertex of a solid with exactly three neighbors `d`, `p`, `r`. Look along the edge from `c` to `d`.
 Suppose that the shadow has at most four corners: `c`, `p`, `r` and perhaps one more vertex `q`, and that all other vertices except `d` project
 into its interior. If one of the angles `pcd` and `rcd` is acute, then the solid is locally Rupert.
