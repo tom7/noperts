@@ -12,10 +12,12 @@ the quadratic form `form` in `(t, r)` and in `(1, a, b)`. It is bounded below on
 
 * In the view it is concave (`gap_view`).
 * In `a` and in `b` it is quadratic. Only a positive square coefficient costs something, a quarter of its product with the squared
-  width (`form_box`).
+  width (`formX_box`). This is a case of the general principle `chord_box`.
 * The pairs `(t, r)` of a box are the combinations `α (t₀, r₀) + β (t₁, r₁)` with `α, β ≥ 0`. A quadratic form is not negative on them if
-  its three coefficients in `α`, `β` are not negative: the values at the two ends, and the polar form (`form_ray`).
+  its three coefficients in `α`, `β` are not negative: the values at the two ends, and the polar form (`formX_ray`).
   If `r₀ = 0` the polar form is the condition on the derivative at the identity. If `r₀ r₁ > 0`, it follows from the other two.
+
+The inequalities of the cell come in as additional terms, with multipliers (`formX`).
 -/
 
 namespace CompactSeptopert
@@ -79,13 +81,46 @@ theorem bump_le {x g z : ℝ} (hx : 0 ≤ x) (hx' : x ≤ 1) (h1 : 0 ≤ z * g) 
     _ ≤ 1 * (z * g) := mul_le_mul_of_nonneg_right h3 h1
     _ = _ := one_mul _
 
-/-- The bound for `a` and `b`. Here `4 form ≥ …` at the corners, with the four choices of penalties; the right choice depends on the signs of
-the square coefficients. -/
-theorem form_box (W : Fin 3 → Fin 3 → ℝ) (h t2 tr r2 e : ℝ) (hr : 0 ≤ r2) {a₀ a₁ b₀ b₁ a b : ℝ}
+/-- **The general principle.** If a function is, in each variable separately, bounded below on the box by the chord between its values at the two ends minus a penalty, then it is
+bounded below on the box by its least value at the corners minus all penalties. -/
+theorem chord_box {k : ℕ} (F : (Fin k → ℝ) → ℝ) (lo hi pen : Fin k → ℝ) (m : ℝ)
+    (hF : ∀ i x, (∀ j, lo j ≤ x j ∧ x j ≤ hi j) → ∃ w, 0 ≤ w ∧ w ≤ 1 ∧
+      (1 - w) * F (Function.update x i (lo i)) + w * F (Function.update x i (hi i)) - pen i ≤ F x)
+    (hm : ∀ x, (∀ j, x j = lo j ∨ x j = hi j) → m ≤ F x) {x : Fin k → ℝ} (hx : ∀ j, lo j ≤ x j ∧ x j ≤ hi j) : m - ∑ i, pen i ≤ F x := by
+  classical
+  have key : ∀ (s : Finset (Fin k)) (x : Fin k → ℝ), (∀ j, lo j ≤ x j ∧ x j ≤ hi j) → (∀ j ∉ s, x j = lo j ∨ x j = hi j) → m - ∑ i ∈ s, pen i ≤ F x := by
+    intro s
+    induction s using Finset.induction_on with
+    | empty => intro x _ h; simpa using hm x fun j => h j (Finset.notMem_empty j)
+    | insert i s hi' ih =>
+      intro x hx h
+      have hl := (hx i).1.trans (hx i).2
+      have u : ∀ v, (v = lo i ∨ v = hi i) → m - ∑ i ∈ s, pen i ≤ F (Function.update x i v) := by
+        intro v hv
+        refine ih _ (fun j => ?_) fun j hj => ?_
+        · rcases eq_or_ne j i with rfl | hji
+          · rw [Function.update_self]; rcases hv with rfl | rfl <;> constructor <;> linarith
+          · rw [Function.update_of_ne hji]; exact hx j
+        · rcases eq_or_ne j i with rfl | hji
+          · rw [Function.update_self]; exact hv
+          · rw [Function.update_of_ne hji]; exact h j (by simp [hji, hj])
+      obtain ⟨w, h0, h1, hw⟩ := hF i x hx
+      have e0 := mul_le_mul_of_nonneg_left (u _ (Or.inl rfl)) (by linarith : 0 ≤ 1 - w)
+      have e1 := mul_le_mul_of_nonneg_left (u _ (Or.inr rfl)) h0
+      rw [Finset.sum_insert hi']
+      linarith
+  exact key Finset.univ x hx fun j hj => absurd (Finset.mem_univ j) hj
+
+/-- The form, with the sign `σ` of `t r`, plus the contribution of the multipliers: `x2` for `t²`, and affine functions of `a`, `b` for `t r` and `r²`. -/
+def formX (σ : ℝ) (W : Fin 3 → Fin 3 → ℝ) (h x2 : ℝ) (y z : Fin 3 → ℝ) (t2 tr r2 e a b : ℝ) : ℝ :=
+  form W h t2 (σ * tr) r2 e a b + (t2 * x2 + tr * (y 0 + y 1 * a + y 2 * b) + r2 * (z 0 + z 1 * a + z 2 * b))
+
+/-- The bound for `a` and `b`. The hypothesis is about the corners `c` of the rectangle and the four choices `k` of penalties; the right choice depends on the signs of the square
+coefficients. -/
+theorem formX_box (σ : ℝ) (W : Fin 3 → Fin 3 → ℝ) (h x2 : ℝ) (y z : Fin 3 → ℝ) (t2 tr r2 e m : ℝ) (hr : 0 ≤ r2) {a₀ a₁ b₀ b₁ a b : ℝ}
     (ha : a₀ ≤ a) (ha' : a ≤ a₁) (hb : b₀ ≤ b) (hb' : b ≤ b₁)
-    (hF : ∀ a' ∈ ({a₀, a₁} : Set ℝ), ∀ b' ∈ ({b₀, b₁} : Set ℝ), ∀ y ∈ ({0, 1} : Set ℝ), ∀ z ∈ ({0, 1} : Set ℝ),
-      r2 * (y * ((a₁ - a₀) ^ 2 * (W 1 1 - W 0 0 - W 2 2 - h)) + z * ((b₁ - b₀) ^ 2 * (W 2 2 - W 0 0 - W 1 1 - h))) ≤
-        4 * form W h t2 tr r2 e a' b') : 0 ≤ form W h t2 tr r2 e a b := by
+    (hF : ∀ k < 4, ∀ c < 4, r2 * (((k % 2 : ℕ) : ℝ) * ((a₁ - a₀) ^ 2 * (W 1 1 - W 0 0 - W 2 2 - h)) + ((k / 2 : ℕ) : ℝ) * ((b₁ - b₀) ^ 2 * (W 2 2 - W 0 0 - W 1 1 - h))) + 4 * m ≤
+        4 * formX σ W h x2 y z t2 tr r2 e (if c % 2 = 0 then a₀ else a₁) (if c < 2 then b₀ else b₁)) : m ≤ formX σ W h x2 y z t2 tr r2 e a b := by
   have par : ∀ {l u v : ℝ}, l ≤ v → v ≤ u → ∃ x, 0 ≤ x ∧ x ≤ 1 ∧ v = l + x * (u - l) := by
     intro l u v h1 h2
     rcases eq_or_lt_of_le (h1.trans h2) with h3 | h3
@@ -94,89 +129,44 @@ theorem form_box (W : Fin 3 → Fin 3 → ℝ) (h t2 tr r2 e : ℝ) (hr : 0 ≤ 
       have : u - l ≠ 0 := by linarith
       field_simp; ring
   obtain ⟨x, hx, hx', rfl⟩ := par ha ha'
-  obtain ⟨y, hy, hy', rfl⟩ := par hb hb'
-  have pick : ∀ g : ℝ, ∃ z ∈ ({0, 1} : Set ℝ), 0 ≤ z * g ∧ g ≤ z * g := by
+  obtain ⟨x', hy, hy', rfl⟩ := par hb hb'
+  have pick : ∀ g : ℝ, ∃ j < 2, 0 ≤ ((j : ℕ) : ℝ) * g ∧ g ≤ ((j : ℕ) : ℝ) * g := by
     intro g
     rcases le_total 0 g with h | h
-    · exact ⟨1, by simp, by linarith, by linarith⟩
-    · exact ⟨0, by simp, by linarith, by linarith⟩
-  obtain ⟨z, hz, hz1, hz2⟩ := pick ((a₁ - a₀) ^ 2 * (W 1 1 - W 0 0 - W 2 2 - h))
-  obtain ⟨z', hz', hz1', hz2'⟩ := pick ((b₁ - b₀) ^ 2 * (W 2 2 - W 0 0 - W 1 1 - h))
-  have key : 4 * form W h t2 tr r2 e (a₀ + x * (a₁ - a₀)) (b₀ + y * (b₁ - b₀)) =
-      (1 - x) * (1 - y) * (4 * form W h t2 tr r2 e a₀ b₀) + (1 - x) * y * (4 * form W h t2 tr r2 e a₀ b₁) +
-      x * (1 - y) * (4 * form W h t2 tr r2 e a₁ b₀) + x * y * (4 * form W h t2 tr r2 e a₁ b₁) -
+    · exact ⟨1, by norm_num, by simpa using h, by simp⟩
+    · exact ⟨0, by norm_num, by simp, by simpa using h⟩
+  obtain ⟨j, hj, hz1, hz2⟩ := pick ((a₁ - a₀) ^ 2 * (W 1 1 - W 0 0 - W 2 2 - h))
+  obtain ⟨j', hj', hz1', hz2'⟩ := pick ((b₁ - b₀) ^ 2 * (W 2 2 - W 0 0 - W 1 1 - h))
+  have key : 4 * (formX σ W h x2 y z t2 tr r2 e (a₀ + x * (a₁ - a₀)) (b₀ + x' * (b₁ - b₀)) - m) =
+      (1 - x) * (1 - x') * (4 * formX σ W h x2 y z t2 tr r2 e a₀ b₀ - 4 * m) + (1 - x) * x' * (4 * formX σ W h x2 y z t2 tr r2 e a₀ b₁ - 4 * m) +
+      x * (1 - x') * (4 * formX σ W h x2 y z t2 tr r2 e a₁ b₀ - 4 * m) + x * x' * (4 * formX σ W h x2 y z t2 tr r2 e a₁ b₁ - 4 * m) -
       r2 * (4 * (x * (1 - x)) * ((a₁ - a₀) ^ 2 * (W 1 1 - W 0 0 - W 2 2 - h)) +
-        4 * (y * (1 - y)) * ((b₁ - b₀) ^ 2 * (W 2 2 - W 0 0 - W 1 1 - h))) := by
-    unfold form; ring
-  refine nonneg_of_mul_nonneg_right ?_ (four_pos : (0 : ℝ) < 4)
+        4 * (x' * (1 - x')) * ((b₁ - b₀) ^ 2 * (W 2 2 - W 0 0 - W 1 1 - h))) := by
+    unfold formX form; ring
+  have g := fun c hc => hF (j + 2 * j') (by omega) c hc
+  rw [show (j + 2 * j') % 2 = j by omega, show (j + 2 * j') / 2 = j' by omega] at g
+  have g0 := g 0 (by norm_num); have g1 := g 1 (by norm_num); have g2 := g 2 (by norm_num); have g3 := g 3 (by norm_num)
+  norm_num at g0 g1 g2 g3
+  suffices 0 ≤ 4 * (formX σ W h x2 y z t2 tr r2 e (a₀ + x * (a₁ - a₀)) (b₀ + x' * (b₁ - b₀)) - m) by linarith
   rw [key]
-  exact comb_nonneg hx hx' hy hy' (hF a₀ (Or.inl rfl) b₀ (Or.inl rfl) z hz z' hz') (hF a₀ (Or.inl rfl) b₁ (Or.inr rfl) z hz z' hz')
-    (hF a₁ (Or.inr rfl) b₀ (Or.inl rfl) z hz z' hz') (hF a₁ (Or.inr rfl) b₁ (Or.inr rfl) z hz z' hz')
+  exact comb_nonneg hx hx' hy hy' (by linarith) (by linarith) (by linarith) (by linarith)
     (mul_le_mul_of_nonneg_left (add_le_add (bump_le hx hx' hz1 hz2) (bump_le hy hy' hz1' hz2')) hr)
 
 /-- The form on the combinations of two pairs `(t, r)`. -/
-theorem form_ray (W : Fin 3 → Fin 3 → ℝ) (h e a b t₀ r₀ t₁ r₁ α β : ℝ) (hα : 0 ≤ α) (hβ : 0 ≤ β)
-    (h0 : 0 ≤ form W h (t₀ ^ 2) (t₀ * r₀) (r₀ ^ 2) e a b) (h1 : 0 ≤ form W h (t₁ ^ 2) (t₁ * r₁) (r₁ ^ 2) e a b)
-    (h2 : 0 ≤ form W h (2 * t₀ * t₁) (t₀ * r₁ + t₁ * r₀) (2 * r₀ * r₁) e a b) :
-    0 ≤ form W h ((α * t₀ + β * t₁) ^ 2) ((α * t₀ + β * t₁) * (α * r₀ + β * r₁)) ((α * r₀ + β * r₁) ^ 2) e a b := by
-  have : form W h ((α * t₀ + β * t₁) ^ 2) ((α * t₀ + β * t₁) * (α * r₀ + β * r₁)) ((α * r₀ + β * r₁) ^ 2) e a b =
-      α ^ 2 * form W h (t₀ ^ 2) (t₀ * r₀) (r₀ ^ 2) e a b + β ^ 2 * form W h (t₁ ^ 2) (t₁ * r₁) (r₁ ^ 2) e a b +
-      α * β * form W h (2 * t₀ * t₁) (t₀ * r₁ + t₁ * r₀) (2 * r₀ * r₁) e a b := by
-    unfold form; ring
+theorem formX_ray (σ : ℝ) (W : Fin 3 → Fin 3 → ℝ) (h x2 : ℝ) (y z : Fin 3 → ℝ) (e a b t₀ r₀ t₁ r₁ α β m : ℝ) (hα : 0 ≤ α) (hβ : 0 ≤ β)
+    (h0 : m ≤ formX σ W h x2 y z (t₀ * t₀) (t₀ * r₀) (r₀ * r₀) e a b) (h1 : m ≤ formX σ W h x2 y z (t₁ * t₁) (t₁ * r₁) (r₁ * r₁) e a b)
+    (h2 : m ≤ formX σ W h x2 y z (t₀ * t₁ + t₁ * t₀) (t₀ * r₁ + t₁ * r₀) (r₀ * r₁ + r₁ * r₀) e a b) :
+    (α ^ 2 + β ^ 2 + α * β) * m ≤
+      formX σ W h x2 y z ((α * t₀ + β * t₁) ^ 2) ((α * t₀ + β * t₁) * (α * r₀ + β * r₁)) ((α * r₀ + β * r₁) ^ 2) e a b := by
+  have : formX σ W h x2 y z ((α * t₀ + β * t₁) ^ 2) ((α * t₀ + β * t₁) * (α * r₀ + β * r₁)) ((α * r₀ + β * r₁) ^ 2) e a b =
+      α ^ 2 * formX σ W h x2 y z (t₀ * t₀) (t₀ * r₀) (r₀ * r₀) e a b + β ^ 2 * formX σ W h x2 y z (t₁ * t₁) (t₁ * r₁) (r₁ * r₁) e a b +
+      α * β * formX σ W h x2 y z (t₀ * t₁ + t₁ * t₀) (t₀ * r₁ + t₁ * r₀) (r₀ * r₁ + r₁ * r₀) e a b := by
+    unfold formX form; ring
   rw [this]
-  positivity
-
-/-- **The box.** Contacts `c k`, `s k` with `∑ c k = 0`, not all parallel; corner views `N i`; the box `[a₀, a₁] × [b₀, b₁]` (for the vector part
-`(e, a, b)`), and the ends `(t₀, r₀)`, `(t₁, r₁)`. The hypothesis `hF` is a finite list of inequalities: for each corner view, each end or the
-polar form (`ray`), each corner of the rectangle, and each choice of the penalties `y`, `z`. -/
-theorem good_of_box {ι κ : Type*} [Fintype ι] [Fintype κ] (c : ι → Fin 3 → ℝ) (s : ι → Fin 7) (hc : ∑ k, c k = 0)
-    (hpar : ∃ k l, c k ⨯₃ c l ≠ 0)
-    (N : κ → Fin 3 → ℝ) (W : κ → Fin 3 → Fin 3 → ℝ) (h : κ → ℝ)
-    (hW : ∀ v i l, W v i l = ∑ k, (N v ⨯₃ c k) i * vR (s k) l) (hh : ∀ v, ∑ k, H (N v ⨯₃ c k) ≤ h v)
-    {e a₀ a₁ b₀ b₁ t₀ r₀ t₁ r₁ : ℝ} (he : e ≠ 0) (hrr : 0 ≤ r₀ * r₁)
-    (hF : ∀ v, ∀ ray ∈ ({(t₀ ^ 2, t₀ * r₀, r₀ ^ 2), (t₁ ^ 2, t₁ * r₁, r₁ ^ 2),
-        (2 * t₀ * t₁, t₀ * r₁ + t₁ * r₀, 2 * r₀ * r₁)} : Set (ℝ × ℝ × ℝ)),
-      ∀ a' ∈ ({a₀, a₁} : Set ℝ), ∀ b' ∈ ({b₀, b₁} : Set ℝ), ∀ y ∈ ({0, 1} : Set ℝ), ∀ z ∈ ({0, 1} : Set ℝ),
-      ray.2.2 * (y * ((a₁ - a₀) ^ 2 * (W v 1 1 - W v 0 0 - W v 2 2 - h v)) +
-          z * ((b₁ - b₀) ^ 2 * (W v 2 2 - W v 0 0 - W v 1 1 - h v))) ≤
-        4 * form (W v) (h v) ray.1 ray.2.1 ray.2.2 e a' b')
-    {n : Fin 3 → ℝ} (hn : n ≠ 0) (w : κ → ℝ) (hw : ∀ v, 0 ≤ w v) (hnw : n = ∑ v, w v • N v)
-    {a b α β : ℝ} (ha : a₀ ≤ a) (ha' : a ≤ a₁) (hb : b₀ ≤ b) (hb' : b ≤ b₁) (hα : 0 ≤ α) (hβ : 0 ≤ β) :
-    Good n (α * t₀ + β * t₁) ((α * r₀ + β * r₁) • ev 0 (a / e) (b / e)) := by
-  refine good_of_gap c s hc ?_ ?_
-  · by_contra hcon
-    push Not at hcon
-    obtain ⟨k, l, hkl⟩ := hpar
-    apply hkl
-    obtain ⟨j, hj⟩ : ∃ j, n j ≠ 0 := by
-      by_contra hall; push Not at hall; exact hn (funext hall)
-    -- both are parallel to `n`
-    have p : ∀ x : Fin 3 → ℝ, n ⨯₃ x = 0 → ∀ i, n j * x i = x j * n i := by
-      intro x hx i
-      have e0 := congrFun hx 0
-      have e1 := congrFun hx 1
-      have e2 := congrFun hx 2
-      simp [crossProduct] at e0 e1 e2
-      fin_cases j <;> fin_cases i <;> simp <;> linarith
-    have u := p _ (hcon k)
-    have v := p _ (hcon l)
-    have z : ∀ i i', n j * n j * (c k i * c l i' - c k i' * c l i) = 0 := by
-      intro i i'
-      linear_combination (n j * c l i') * u i + (c k j * n i) * v i' - (n j * c l i) * u i' - (c k j * n i') * v i
-    have z' : ∀ i i', c k i * c l i' - c k i' * c l i = 0 := fun i i' =>
-      (mul_eq_zero.mp (z i i')).resolve_left (mul_ne_zero hj hj)
-    funext i
-    fin_cases i <;> simp [crossProduct, z']
-  · have hg : ∀ v, 0 ≤ gap c s (N v) (α * t₀ + β * t₁) ((α * r₀ + β * r₁) • ev 0 (a / e) (b / e)) := by
-      intro v
-      have hf := form_ray (W v) (h v) e a b t₀ r₀ t₁ r₁ α β hα hβ
-        (form_box (W v) (h v) _ _ _ e (sq_nonneg r₀) ha ha' hb hb' (hF v (_, _, _) (by simp)))
-        (form_box (W v) (h v) _ _ _ e (sq_nonneg r₁) ha ha' hb hb' (hF v (_, _, _) (by simp)))
-        (form_box (W v) (h v) _ _ _ e (by linarith) ha ha' hb hb' (hF v (_, _, _) (by simp)))
-      have := hf.trans (le_gap c s (N v) (W v) (h v) _ _ e a b (hW v) (hh v) he)
-      exact nonneg_of_mul_nonneg_right this (by positivity)
-    rw [hnw]
-    exact (Finset.sum_nonneg fun v _ => mul_nonneg (hw v) (hg v)).trans (gap_view _ w (fun v _ => hw v) N c s _ _)
+  have e0 := mul_le_mul_of_nonneg_left h0 (sq_nonneg α)
+  have e1 := mul_le_mul_of_nonneg_left h1 (sq_nonneg β)
+  have e2 := mul_le_mul_of_nonneg_left h2 (mul_nonneg hα hβ)
+  linarith
 
 end CompactSeptopert
 
